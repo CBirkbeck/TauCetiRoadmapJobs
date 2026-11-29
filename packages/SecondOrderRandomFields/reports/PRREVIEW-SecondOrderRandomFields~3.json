@@ -1,0 +1,16 @@
+{
+ "review": {
+  "status": "accepted",
+  "reviewer": "independent-review-PRREVIEW-SecondOrderRandomFields~3",
+  "head": "ebeb2a9918dcaa3a95a937946074fdc42cdc9298",
+  "pr": 3226,
+  "folder": "SecondOrderRandomFields",
+  "date": "2026-11-29",
+  "findings": 0,
+  "blocking": 0,
+  "corrections": 0,
+  "format_notes": 3,
+  "notes": "incremental re-review of 133 changed lines since a3b63cc. Checked: each of the previous remarks (R01, R02, C01-C03, N01, N02), all repaired; the changed passages (Summary, 2.2 converse, 3.1 strictness route, 3.2 Check, 5.1 Check, 5.2 route for d = 1, Downstream consumers, Scope and ownership, supplier contracts, Prior formalization) and the restated Lean statement spectralIntegral_properties; the 5.1 Check recomputed over 300 draws; the Levy-Khintchine triplet convention read in InfinitelyDivisibleLawsAndTriangularArrays 3.1-3.2 on main; MathematicalStatisticsFoundations 9.6 and PowerSpectraAndWienerKhinchin (open head) sections resolved; two locators read in Gneiting (2013) arXiv v5. Automatic checks: targeted elaboration passes with 75 sorry warnings only; dependency check 0 problems; one form check set aside as a false positive (heading followed only by #check lines). Pull request text agrees with the head. Three format notes; four points for the human reviewers.",
+  "text": "086eede6b97bcf7b"
+ }
+}
