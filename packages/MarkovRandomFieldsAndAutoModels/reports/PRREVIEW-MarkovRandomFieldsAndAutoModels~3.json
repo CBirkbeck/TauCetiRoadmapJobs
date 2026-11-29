@@ -1,0 +1,16 @@
+{
+ "review": {
+  "status": "needs_changes",
+  "reviewer": "independent-review-PRREVIEW-MarkovRandomFieldsAndAutoModels~3",
+  "head": "fbfc7542ce198818e7a94d609e10333ea739a62a",
+  "pr": 3228,
+  "folder": "MarkovRandomFieldsAndAutoModels",
+  "date": "2026-11-29",
+  "findings": 1,
+  "blocking": 1,
+  "corrections": 0,
+  "format_notes": 1,
+  "notes": "incremental re-review of 143 changed lines since 3c088ad. All previous points (R01, R02, C01, C02, N01, the measurability question) are repaired. Recomputed exactly every rewritten Check (1.2, 1.4, 2.1, 4.1, 4.3, 5.2); checked the three changed Lean statements by #check against the README; opened lintegral_const_mul' at the pin and HiddenMarkovModels 6.1 on main. One finding: the Check of 2.2 still quotes V_12(1,1) = -2.288 for the law of 2.1's Check, whose value is now log(2/3). Automatic checks all pass; elaboration gives 37 sorry warnings only; depcheck 0 problems; nothing changed outside the folder. No source text could be read legally, so no locator was verified.",
+  "text": "c0b8de486472b84f"
+ }
+}
