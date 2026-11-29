@@ -1,0 +1,16 @@
+{
+ "review": {
+  "status": "accepted",
+  "reviewer": "independent-review-PRREVIEW-RealFunctionsDerivativesAndVariation~5",
+  "head": "4d41a128b7d98204b3330581b7cb00988f1e6cd2",
+  "pr": 2971,
+  "folder": "RealFunctionsDerivativesAndVariation",
+  "date": "2026-11-29",
+  "findings": 0,
+  "blocking": 0,
+  "corrections": 1,
+  "format_notes": 0,
+  "notes": "incremental re-review of 6 changed lines since 56cdcad: the added reference (Goffman-Neugebauer-Nishiura 1961) checked against Crossref (authors, title, journal, volume, year agree; pages not confirmed); the non-normality route of 7.3 recomputed; the previous report had no finding, its question is answered; ownership re-read against NonabsoluteIntegration, now on main (one small correction: the 'no roadmap on main consumes this one' sentence is out of date); dependency check 0 problems; Suggested.lean elaborates with 50 sorry warnings only; automatic checks pass except one form check set aside as a false positive; no source text readable, so no locator verified.",
+  "text": "f0caa6eb97a03a9e"
+ }
+}
