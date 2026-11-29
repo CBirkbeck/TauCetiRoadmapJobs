@@ -1,0 +1,16 @@
+{
+ "review": {
+  "status": "needs_changes",
+  "reviewer": "independent-review-PRREVIEW-UniformWildKernelBounds~22",
+  "head": "56d1dec8339afe376dbd362d31d697af2ec9fe41",
+  "pr": 3292,
+  "folder": "RiemannHypothesisForDirichletLFunctions/UniformWildKernelBounds",
+  "date": "2026-11-29",
+  "findings": 1,
+  "blocking": 1,
+  "corrections": 0,
+  "format_notes": 1,
+  "notes": "incremental re-review of 37 changed lines since 45909a9. Checked: the previous finding R01 (repaired: the level groups now ramify at v0, and the derivation of the class-level Greenberg-Wiles inequality was recomputed, with the values 81, 27, 81 of the added example); the changed Setting against HeckeIdealsAndTaylorWilesRelations 3.13a and 4.2a on main; the three added formal-proof locators opened at the cited commit (SelZ and its four instances, TwZ, HidaSetting.S, Lev, D0); ArithmeticGaloisDuality R02.5.1 on main; the pull request text against the head. One new finding (P2): an added sentence says the inequality fails as soon as L_0 omits the unramified classes, and an instance in the same model gives 27 = 27. The seeded sample falls outside the changed passages. Automatic checks all passed; dependency check 0 problems; Suggested.lean elaborates with no messages and declares nothing. Not checked: the head of the other open pull request reported to touch this roadmap.",
+  "text": "5bcbeb5725dd652b"
+ }
+}
