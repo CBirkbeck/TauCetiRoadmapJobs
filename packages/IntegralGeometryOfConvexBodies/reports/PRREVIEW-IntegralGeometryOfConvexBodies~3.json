@@ -1,0 +1,16 @@
+{
+ "review": {
+  "status": "accepted",
+  "reviewer": "independent-review-PRREVIEW-IntegralGeometryOfConvexBodies~3",
+  "head": "c9b855f628d1812f83c9d9f9ddeb7989cfcb04f0",
+  "pr": 3227,
+  "folder": "IntegralGeometryOfConvexBodies",
+  "date": "2026-11-29",
+  "findings": 0,
+  "blocking": 0,
+  "corrections": 2,
+  "format_notes": 2,
+  "notes": "Full re-review. The four findings and the corrections of the previous review are repaired. Every statement recomputed on degenerate cases (table in the report); none false. Seeded sample of 15 targets: none of the four cited books is legally readable, so 0 locators verified; statements of Hadwiger, Crofton, Kubota, the principal kinematic formula and the Steiner normalization compared with Tropp's lecture notes and Last-Penrose instead. Suggested.lean elaborates at the pins with 43 sorry warnings and no error; one-tactic probe closed none of the 43. Dependency check: 0 problems. 9 of 9 cross-roadmap citations resolve on main. Automatic checks: one form check (closing section comment over #check lines) set aside as a false positive.",
+  "text": "e7d01694ae8849aa"
+ }
+}
