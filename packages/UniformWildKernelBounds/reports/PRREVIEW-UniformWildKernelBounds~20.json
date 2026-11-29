@@ -1,0 +1,16 @@
+{
+ "review": {
+  "status": "needs_changes",
+  "reviewer": "independent-review-PRREVIEW-UniformWildKernelBounds~20",
+  "head": "45909a997b5855123352d161e6e75f3488aab917",
+  "pr": 3292,
+  "folder": "RiemannHypothesisForDirichletLFunctions/UniformWildKernelBounds",
+  "date": "2026-11-29",
+  "findings": 1,
+  "blocking": 1,
+  "corrections": 0,
+  "format_notes": 1,
+  "notes": "review of the change against main: 73 changed lines since dad3cab. Recomputed every added passage of 3.15 (the seeded sample's 3.15): the cocycle-to-class translation of (GW), (LC), (UC) and of the conclusion of (c0), both Checks of (GWcl), Sel1 meet B1 = Bd1; resolved the 5 cited sections of ProfiniteCohomology and ArithmeticGaloisDuality on main; opened 3 [FormalProof] declarations. One P2 finding: the Route's derivation of (GWcl) from the Greenberg-Wiles formula fails at the auxiliary place v0 outside S (computed instance: 81 against 27). Automatic checks all passed; depcheck 0 problems; Suggested.lean elaborates, exit 0, no declarations. One format note on untouched text, one question.",
+  "text": "cfa75148822bbcf6"
+ }
+}
