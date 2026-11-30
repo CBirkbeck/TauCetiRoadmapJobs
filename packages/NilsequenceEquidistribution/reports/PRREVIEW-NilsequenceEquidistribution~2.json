@@ -1,0 +1,16 @@
+{
+ "review": {
+  "status": "needs_changes",
+  "reviewer": "independent-review-PRREVIEW-NilsequenceEquidistribution~2",
+  "head": "0e5b29b7178306710da922d272c4fe904efe25a0",
+  "pr": 3272,
+  "folder": "NilsequenceEquidistribution",
+  "date": "2026-11-30",
+  "findings": 3,
+  "blocking": 3,
+  "corrections": 4,
+  "format_notes": 2,
+  "notes": "Full re-review. All eight findings, five corrections and three format notes of the previous review are repaired at this head. New findings: the many-shifts lemma of 0.2 lacks a lower bound on the sides (counterexample with sides (1, N)); the rational-conjugates statement of 2.3 drops the coordinate bound of GT Lemma A.13 (Heisenberg counterexample); refined_bracket_polynomial and IsSmooth.mul choose their constants after the dimension. Sample: 0.1-0.5, 1.2, 2.1, 2.4-2.6, 3.2, 4.1-4.4 checked against GT, Leng, LSS and the Green-Tao erratum (71 locators); the erratum was fetched through the sources service, which recorded it in the package manifest as GT-E. Automatic checks: targeted elaboration clean (10 sorry warnings, theorems only); dependency check 0 problems; four identifier hits and one dropped-binder lead set aside as false positives. One-tactic probe closed nothing; a scratch proof confirmed the repaired equidistribution definition in dimension 0. Not opened: Tao-Vu, the openai/math repository.",
+  "text": "ab990d51ab53f46e"
+ }
+}
