@@ -1,0 +1,16 @@
+{
+ "review": {
+  "status": "accepted",
+  "reviewer": "independent-review-PRREVIEW-ArtinAlgebras~17",
+  "head": "3b6c90569a83bc90734be3a94bf71c65584b8a97",
+  "pr": 3312,
+  "folder": "RepresentationTheory/ArtinAlgebras",
+  "date": "2026-11-30",
+  "findings": 0,
+  "blocking": 0,
+  "corrections": 1,
+  "format_notes": 1,
+  "notes": "incremental re-review of 0 changed lines since 3b6c905; this round checked the pull request's title and description against the head and the change from the base: every sentence holds (README-only, two milestones in 3.3, Needs line, the three reference sentences, Mathlib link at the pinned commit and line). Previous C02 (description) repaired; previous C01 (Stacks Lemma 13.27.5 cited for the actions) and N01 (two locators missing from References) not repaired, carried as one small correction and one format note. Locators reread: INP Prop. 2.14(2) p. 14, Stacks 06XU. Declarations opened at the pins: extClass_naturality, exists_extClass_eq. Automatic checks all pass; Suggested.lean elaborates with 26 sorry warnings only; depcheck 0 problems; no change outside the folder; no overlap with open pull requests.",
+  "text": "f99c954a777e3d26"
+ }
+}
