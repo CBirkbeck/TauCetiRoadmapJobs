@@ -1,0 +1,16 @@
+{
+ "review": {
+  "status": "accepted",
+  "reviewer": "independent-review-PRREVIEW-NilmanifoldsAndNilsequences~3",
+  "head": "7eed09286de5a2acca5101eee48b4e928fd3fa67",
+  "pr": 3270,
+  "folder": "NilmanifoldsAndNilsequences",
+  "date": "2026-11-30",
+  "findings": 0,
+  "blocking": 0,
+  "corrections": 0,
+  "format_notes": 0,
+  "notes": "incremental re-review of 4 changed lines since 01de711: the corrected last sentence of the Check of 2.4 was recomputed (first axis {(t, -t^2)} is not a subgroup, second axis is) together with the product polynomials it cites; the previous small correction C01 is repaired and the previous review had no finding; the sampled section 2.4 changes only in that Check, which has no locator; automatic checks all passed; dependency check 0 problems, no UPWARD or CYCLE; Suggested.lean (unchanged) elaborates with 23 sorry warnings only; pull request text agrees with the head; no change outside the folder.",
+  "text": "48aa71033a11482e"
+ }
+}
