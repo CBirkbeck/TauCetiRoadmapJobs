@@ -1,0 +1,27 @@
+{
+ "review": {
+  "status": "accepted",
+  "reviewer": "independent-review-PRREVIEW-SelmerBoundsForAnticyclotomicTwists~12",
+  "head": "2e0177e684034d60873b17afd569e1ba9df88ef0",
+  "pr": 3298,
+  "folder": "ShortGRH/SelmerBoundsForAnticyclotomicTwists",
+  "date": "2026-11-30",
+  "findings": 0,
+  "blocking": 0,
+  "corrections": 2,
+  "format_notes": 1,
+  "notes": "review of the change against main: 404 changed lines since 30bd232. Checked: the new Layer 6 (6.1, 6.2, 6.3), the 'In standard terms' paragraphs of 3.1, 4.1, 4.6, 4.7, 4.8, 5.4, the rewritten Summary and the notes on names in 1.1, 2.3, 3.1, 3.2, each recomputed on small cases (adversarial table of 25 rows with values); sample targets 3.1, 4.1, 4.7, 4.8, 5.4, 6.1, 6.2 in the change and 3.7 as affected, the other sample targets untouched; 30 cross-roadmap citations resolved on main or at this head; merge base against head: no layer or item removed, Layer 6 added; dependency check 0 problems (no UPWARD or CYCLE); Suggested.lean elaborates with no output and declares nothing; the worker's automatic checks all passed. The folder is unchanged since the previous review (no findings); its small correction and format note are carried over. Two small corrections (downstream consumers omit the uses of Layer 6; the description does not state the six suppliers gained), one format note (no Bloch-Kato locator), one question (the negative claim about [ShortProof], whose files were not read). Not verifiable: Bloch-Kato (1990) and [ShortProof] texts.",
+  "text": "dcc6604f8b63abc6",
+  "carried": {
+   "from": "2e0177e684034d60873b17afd569e1ba9df88ef0",
+   "head": "902929b6871fbcacba77809f08b28f93c1a46b44",
+   "findings": 2,
+   "lines": 5,
+   "folders": [
+    "ShortGRH/SelmerBoundsForAnticyclotomicTwists"
+   ],
+   "corrections": true,
+   "onto": "d4715c683a122005fb63e6e8a9597e291c0b3438"
+  }
+ }
+}
