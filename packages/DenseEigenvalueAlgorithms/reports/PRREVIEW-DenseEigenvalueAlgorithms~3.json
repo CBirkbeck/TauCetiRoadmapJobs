@@ -1,0 +1,16 @@
+{
+ "review": {
+  "status": "accepted",
+  "reviewer": "independent-review-PRREVIEW-DenseEigenvalueAlgorithms~3",
+  "head": "bc3b432d9441247e6ceb0bc8e3faa78683204ab6",
+  "pr": 3258,
+  "folder": "DenseEigenvalueAlgorithms",
+  "date": "2026-11-30",
+  "findings": 0,
+  "blocking": 0,
+  "corrections": 0,
+  "format_notes": 0,
+  "notes": "incremental re-review of 8 changed lines since 8cdf39e: the one changed passage (the Tau Ceti bullet of the scope's inputs) checked against 2.1, 'From Tau Ceti' and five Tau Ceti declarations opened at the pin; previous C01 repaired; no seeded-sample target falls in the change; adversarial rows computed for the rank and the rectangular factorization the bullet cites; automatic checks all passed, depcheck 0 problems, Suggested.lean elaborates with 31 sorry warnings only; pull request text agrees with the head; book sources unreadable, left to the human reviewers.",
+  "text": "f75f41fa1b82768a"
+ }
+}
