@@ -1,0 +1,46 @@
+schema = "tauceti-roadmap-sources/v1"
+roadmap = "OscillationMatricesAndSmallVibrations"
+
+[[source]]
+id = "FominZelevinsky2000"
+authors = "Sergey Fomin, Andrei Zelevinsky"
+title = "Total positivity: tests and parametrizations"
+year = 1999
+arxiv = "math/9912128v1"
+locator_scheme = "theorem"
+locator = "Theorem 30"
+url = "https://arxiv.org/abs/math/9912128v1"
+fetched_from = "https://arxiv.org/pdf/math/9912128v1"
+fetched_at = "2026-11-30T21:56:32Z"
+sha256 = "5732d5aa941dca15027f278ba6a418399b2b52f16d0e0b42a9b170f336adf1ca"
+licence_class = "open-repository"
+status = "certified"
+accessed = "2026-11-30"
+version_note = "arXiv v1"
+cited_for = ["1.1, 1.2"]
+
+[[source]]
+id = "Pinkus1996"
+locator_scheme = "theorem"
+locator = "Proposition 5.1, Theorems 5.2-5.4"
+url = "https://pinkus.net.technion.ac.il/files/2021/02/tp.pdf"
+fetched_from = "https://pinkus.net.technion.ac.il/files/2021/02/tp.pdf"
+fetched_at = "2026-11-30T21:56:34Z"
+sha256 = "6750801814ef2f4fb4971b0f9a437866ebf95a21fb31add4b3d1494c3be4abdb"
+licence_class = "author-page"
+status = "certified"
+accessed = "2026-11-30"
+cited_for = ["1.1, 1.2, 2.1, 2.2"]
+
+[[source]]
+id = "Pinkus1998"
+locator_scheme = "theorem"
+locator = "Theorem 1"
+url = "https://pinkus.net.technion.ac.il/files/2021/02/interlace.pdf"
+fetched_from = "https://pinkus.net.technion.ac.il/files/2021/02/interlace.pdf"
+fetched_at = "2026-11-30T21:56:36Z"
+sha256 = "ba7e302289fb74626347fc0ec660e3ee153fafcebc51d11ce5c30f3ad4b74c97"
+licence_class = "author-page"
+status = "certified"
+accessed = "2026-11-30"
+cited_for = ["2.3"]
