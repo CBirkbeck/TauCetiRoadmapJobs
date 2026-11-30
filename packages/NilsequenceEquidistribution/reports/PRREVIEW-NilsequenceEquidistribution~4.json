@@ -1,0 +1,16 @@
+{
+ "review": {
+  "status": "accepted",
+  "reviewer": "independent-review-PRREVIEW-NilsequenceEquidistribution~4",
+  "head": "157ad9bc99702deeae00594f3b95e33700e1f689",
+  "pr": 3272,
+  "folder": "NilsequenceEquidistribution",
+  "date": "2026-11-30",
+  "findings": 0,
+  "blocking": 0,
+  "corrections": 1,
+  "format_notes": 1,
+  "notes": "incremental re-review of 109 changed lines since 0e5b29b. Checked: the three previous findings (R01 many-shifts lower bound, R02 bound on psi(tau) in rational conjugates, R03 quantifier order in refined_bracket_polynomial and IsSmooth.mul), four small corrections and two format notes, all repaired; counterexamples recomputed; changed passages read against Leng (Lemmas 2.2, 3.1, 3.2, 4.2, Cor. 3.1), LSS (proof of Thm 5.4, Step 5) and GT (Cor. 1.20, Lemmas A.13, A.14); sampled targets 2.3, 2.4, 2.6, 4.1, 4.3, 4.4 where the diff touches them; NilmanifoldsAndNilsequences 2.4 resolved at its open head. Suggested.lean elaborates with only sorry warnings (10, all theorems); elaborated types of the two changed theorems compared with the README; one-tactic probe closes neither. Dependency check: 0 problems. The one failed automatic check (four backticked names) is a false positive: they are a supplier's declarations. No change outside the folder.",
+  "text": "382ed8afa3d5cd30"
+ }
+}
