@@ -1,0 +1,16 @@
+{
+ "review": {
+  "status": "accepted",
+  "reviewer": "independent-review-PRREVIEW-SimulatedAnnealing~5",
+  "head": "f33fc261d9985a1dd858641e2e918631af28cf43",
+  "pr": 2709,
+  "folder": "SimulatedAnnealing",
+  "date": "2026-11-30",
+  "findings": 0,
+  "blocking": 0,
+  "corrections": 1,
+  "format_notes": 1,
+  "notes": "incremental re-review of 65 changed lines since 9706ca8. Checked: the previous R01 (repaired), C01 (repaired) and N01 (partly repaired, one line left); every claim of the added prior-formalization bullet against MCMC/PF/LinearAlgebra/Matrix/PerronFrobenius/Ergodicity.lean at commits 581afc0 and 41fb7c3 (9 declarations, definitions and proofs read, the one sorry located, both repository trees searched for further uses of the products); computed instances for the product order, weak and strong ergodicity; the narrowed 'Not there' sentence; the pull-request description against the head (one out-of-date sentence: MarkovChainMixing is on main, small correction); MarkovChainMixing 1.2 resolved on main; dependency check 0 problems, no UPWARD or CYCLE; automatic checks all passed; Suggested.lean unchanged and elaborates with 8 sorry warnings only. Seeded sample: no sampled target falls in a changed passage; the two cited sources remain unreadable (reported to the human reviewers).",
+  "text": "6e3d436cf422fa70"
+ }
+}
