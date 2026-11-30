@@ -1,0 +1,16 @@
+{
+ "review": {
+  "status": "accepted",
+  "reviewer": "independent-review-PRREVIEW-GroupTestingAndDisjunctMatrices~2",
+  "head": "173b125e7cbca0312f11ae0321156715f8d93012",
+  "pr": 3359,
+  "folder": "GroupTestingAndDisjunctMatrices",
+  "date": "2026-11-30",
+  "findings": 0,
+  "blocking": 0,
+  "corrections": 0,
+  "format_notes": 0,
+  "notes": "incremental re-review of 4 changed lines since b344dcb. Checked: R01 repaired (Layer 1 example recomputed on the columns {1,2},{1,3},{2,3}: containment holds, equality does not); C01 repaired (Nat.choose_symm opened at Mathlib/Data/Nat/Choose/Basic.lean line 195 at the pin). Suggested.lean unchanged and elaborates with sorry as the only warning; automatic checks rerun, all pass; depcheck 0 problems; no change outside the folder; title and description read against the head, nothing contradicted. The seeded sample falls outside the changed passages except 1.1 and 2.2, which the changed lines cite and which were recomputed.",
+  "text": "d45839bd3f39672b"
+ }
+}
