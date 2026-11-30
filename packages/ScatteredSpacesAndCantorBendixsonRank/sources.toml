@@ -1,0 +1,47 @@
+schema = "tauceti-roadmap-sources/v1"
+roadmap = "ScatteredSpacesAndCantorBendixsonRank"
+
+[[source]]
+id = "AlvarezSamaniegoMerino2018"
+authors = "Borys Álvarez-Samaniego, Andrés Merino"
+title = "Countable ordinal spaces and compact countable subsets of a metric space"
+year = 2018
+venue = "The Australian Journal of Mathematical Analysis and Applications16 (2019), No. 2, Article No. 12, 11 pp"
+arxiv = "1803.00400v2"
+locator_scheme = "theorem"
+locator = "Theorem 2.1"
+url = "https://arxiv.org/abs/1803.00400v2"
+fetched_from = "https://arxiv.org/pdf/1803.00400v2"
+fetched_at = "2026-11-30T22:09:50Z"
+sha256 = "b161c69671723b9023b214e097c81ae7b5412b2331cbc2eca6278c89f2ac15c9"
+licence_class = "open-repository"
+status = "certified"
+accessed = "2026-11-30"
+version_note = "arXiv v2"
+cited_for = ["3.2"]
+
+[[source]]
+id = "MazurkiewiczSierpinski1920"
+locator_scheme = "page"
+locator = "p. 18"
+url = "https://eudml.org/doc/212609"
+fetched_from = "https://matwbn.icm.edu.pl/ksiazki/fm/fm1/fm114.pdf"
+fetched_at = "2026-11-30T22:12:21Z"
+sha256 = "f7086eff7e43a07ceb06f8aa91b0fab5e929e0192ec611895b87a3d9d29399b4"
+licence_class = "institutional"
+status = "certified"
+accessed = "2026-11-30"
+cited_for = ["2.2, 3.2"]
+
+[[source]]
+id = "PelczynskiSemadeni1959"
+locator_scheme = "page"
+locator = "p. 214"
+url = "https://eudml.org/doc/216936"
+fetched_from = "https://matwbn.icm.edu.pl/ksiazki/sm/sm18/sm18113.pdf"
+fetched_at = "2026-11-30T22:15:08Z"
+sha256 = "de16c504dcdc88cd31771816c774090e91d183575c0dfcccc4e64e0a2598cd26"
+licence_class = "institutional"
+status = "certified"
+accessed = "2026-11-30"
+cited_for = ["1.4, 4.1, 4.2"]
