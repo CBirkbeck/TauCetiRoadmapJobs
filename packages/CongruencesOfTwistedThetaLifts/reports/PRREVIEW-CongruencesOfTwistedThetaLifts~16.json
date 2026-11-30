@@ -1,0 +1,16 @@
+{
+ "review": {
+  "status": "accepted",
+  "reviewer": "independent-review-PRREVIEW-CongruencesOfTwistedThetaLifts~16",
+  "head": "9b3fcb6ab3394c6a09f10a0ae1bd912581ac8f2b",
+  "pr": 3298,
+  "folder": "ShortGRH/CongruencesOfTwistedThetaLifts",
+  "date": "2026-11-30",
+  "findings": 0,
+  "blocking": 0,
+  "corrections": 0,
+  "format_notes": 2,
+  "notes": "incremental re-review of 0 changed lines since 9b3fcb6; this round checked the pull request's title and description against the head: the supplier entry (five new suppliers, counted at the merge base and the head), the in-pull-request sections cited (previous C01 repaired), the 4.1 correction entry (recomputed with 8.6), the file counts (22 READMEs, 4 Suggested.lean) and that no Needs line of Layers 1-7 names Layer 8. No sampled target falls in a changed passage. Automatic checks passed; dependency check 0 problems; Suggested.lean elaborates with no message (no declaration). Two format notes carried over. The quoted description is cut inside 'How it was checked'.",
+  "text": "60b5eb6bc9cc3393"
+ }
+}
