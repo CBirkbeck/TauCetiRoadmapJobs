@@ -1,0 +1,16 @@
+{
+ "review": {
+  "status": "accepted",
+  "reviewer": "independent-review-PRREVIEW-CompressedSensingRecovery~3",
+  "head": "ee73a236040cd941e146bfa31cb56c7edb8534b6",
+  "pr": 3315,
+  "folder": "CompressedSensingRecovery",
+  "date": "2026-11-30",
+  "findings": 0,
+  "blocking": 0,
+  "corrections": 0,
+  "format_notes": 1,
+  "notes": "incremental re-review of 122 changed lines since 096fd4a: all seven previous findings, both small corrections and the format note verified repaired; every changed Check and route recomputed (adversarial table, 10 rows); six cross-roadmap citations resolved on main or at the open heads; dependency check 0 problems; Suggested.lean elaborates with 30 sorry warnings and no error; no change outside the folder; pull request text agrees with the head. Foucart-Rauhut unreadable (paywalled), so its locators, including the changed one of 2.2, are not verified. One automatic check set aside as a false positive; the pull-request numbers in the README are a format note.",
+  "text": "570d0b99d8b8a572"
+ }
+}
