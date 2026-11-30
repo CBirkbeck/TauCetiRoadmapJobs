@@ -1,0 +1,16 @@
+{
+ "review": {
+  "status": "needs_changes",
+  "reviewer": "independent-review-PRREVIEW-StrongPerfectGraphTheorem~1",
+  "head": "992852287c9582324dcd5be6269073e80c14ecd4",
+  "pr": 3296,
+  "folder": "StrongPerfectGraphTheorem",
+  "date": "2026-11-30",
+  "findings": 2,
+  "blocking": 2,
+  "corrections": 3,
+  "format_notes": 2,
+  "notes": "Full review. Seeded sample: the 15 named sections. Trotignon (Lemmas 2.1, 4.1, 7.1; sections 3, 10, 11) and Cornuejols (section 3) were checked at their locators. About 45 CRST statements were compared with arXiv v1, because the journal text could not be read legally; journal numbers and pages are not verifiable. About 40 Checks were recomputed by enumeration in Python, together with the counts of CRST 5.7 and of Berge graphs on at most six vertices; all agree. Suggested.lean elaborates with sorry warnings only. The dependency check reports 0 problems. A one-tactic probe found isBerge_compl closes by simp. Automatic checks set aside: the TeX hits inside wrapped code spans, 'so far' on line 80, and the supplier name isPerfect_compl_iff. Findings: R01, the arrangement follows CRST sections 2-24 one to one and is labelled with them; R02, sixteen targets are given only by number and page.",
+  "text": "7982cf2205919f64"
+ }
+}
