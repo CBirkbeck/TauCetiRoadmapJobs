@@ -1,0 +1,16 @@
+{
+ "review": {
+  "status": "accepted",
+  "reviewer": "independent-review-PRREVIEW-ProbabilisticAndMetricNumberTheory~9",
+  "head": "aef6e3ec89d68003f00e1cb9211f2501bcbb1a55",
+  "pr": 3267,
+  "folder": "ProbabilisticAndMetricNumberTheory",
+  "date": "2026-11-30",
+  "findings": 0,
+  "blocking": 0,
+  "corrections": 2,
+  "format_notes": 1,
+  "notes": "review of the change against main: 99 changed lines since 00f252b. Checked the new section 2.5a (five statements, circlePolynomial, six Checks), the Summary, scope and Mathlib-contract sentences and the six new Suggested.lean declarations: 6 locators read in TAO-HOFA-1.1 (the seeded sample falls in no changed passage), statements recomputed by hand and numerically, 4 Mathlib declarations opened at the pin, ownership searched on main and at the open heads, automatic checks all passed, depcheck 0 problems, Suggested.lean elaborates with sorry warnings only, one-tactic probe closes none. Two small corrections (route of the leading-coefficient theorem; untouched text: finite van der Corput inequality also stated by ExplicitZetaBounds 4.2) and one format note.",
+  "text": "4aae553046969ab4"
+ }
+}
