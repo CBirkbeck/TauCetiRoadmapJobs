@@ -1,0 +1,35 @@
+{
+ "review": {
+  "status": "accepted",
+  "reviewer": "independent-review-PRREVIEW-PoincareBendixson~4",
+  "head": "11a25c21182dc30d82f3013903d511571694b2bc",
+  "pr": 3293,
+  "folder": "PoincareBendixson",
+  "date": "2026-11-30",
+  "findings": 0,
+  "blocking": 0,
+  "corrections": 1,
+  "format_notes": 0,
+  "notes": "incremental re-review of 140 changed lines since e5ad41f. Checked: the three previous findings (half-plane Check of 4.1 recomputed on two curves; the new 7.3 theorem Flow.exists_fixed_mem_of_closure_subset tested on four instances and its route; the Scope paraphrase read against arXiv:1604.05241v1 p. 10) and the previous small correction and format notes, all repaired; the changed supplier citations (ArcwiseConnectedness 4.1 at its open head, Mathlib Path.symm and unitInterval.symm_bijective at the pin); every name newly attached to a README item against its declaration; the pull request text against the head. Automatic checks all passed; dependency check 0 problems; Suggested.lean elaborates with 43 sorry warnings only; one-tactic probe closes nothing on the new theorem. Deferred D01 stands. Ciesielski 2012/1994 and Smith 1995 remain unread (reported to the human reviewers).",
+  "deferred": [
+   {
+    "id": "D01",
+    "severity": "P2",
+    "title": "The ω-limit set of a bounded forward solution has two owners: this roadmap (1.1, 2.3) and LyapunovStabilityOfODEs 2.2",
+    "where": "LyapunovStabilityOfODEs 2.2 and Scope must cite PoincareBendixson 1.1, 2.3",
+    "raised": "PRREVIEW-PoincareBendixson~1"
+   }
+  ],
+  "text": "7fe03e1ab4f3edb1",
+  "carried": {
+   "from": "11a25c21182dc30d82f3013903d511571694b2bc",
+   "head": "db4998e3aa3c8e7123b88f8c64a634f39eb7dd70",
+   "findings": 1,
+   "lines": 12,
+   "folders": [
+    "PoincareBendixson"
+   ],
+   "corrections": true
+  }
+ }
+}
