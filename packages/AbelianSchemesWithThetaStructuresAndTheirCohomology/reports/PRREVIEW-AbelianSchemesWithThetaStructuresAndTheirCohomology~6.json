@@ -1,0 +1,27 @@
+{
+ "review": {
+  "status": "accepted",
+  "reviewer": "independent-review-PRREVIEW-AbelianSchemesWithThetaStructuresAndTheirCohomology~6",
+  "head": "6ebb9366ad3fbd84089a979a193837f287f92ab9",
+  "pr": 3298,
+  "folder": "ShortGRH/AbelianSchemesWithThetaStructuresAndTheirCohomology",
+  "date": "2026-11-30",
+  "findings": 0,
+  "blocking": 0,
+  "corrections": 2,
+  "format_notes": 1,
+  "notes": "review of the change against main: 687 changed lines since 30bd232. Both findings of the previous review are repaired (10.1/3.7 restricted to signed frames with a reflection; no file changed outside the roadmap folders). Checked Layer 10 (12 sections) and the paragraphs added to Layers 1-9 with a computed adversarial table; the seeded sample where it falls in changed text (3.7, 8.2, 9.2, 10.2, 10.7, 10.9, 10.10, 10.12); 34 cross-roadmap section citations resolved on main or at this head; merge-base record kept (9 layers, none removed); depcheck 0 problems; Suggested.lean unchanged, elaborates with sorry the only warning; automatic checks all passed. Two external sources (Mumford 1966, Shimura 1971) not readable.",
+  "text": "913735476ce0e7dd",
+  "carried": {
+   "from": "6ebb9366ad3fbd84089a979a193837f287f92ab9",
+   "head": "1df8e37537f354a4635d2710e187651bebfcfb1b",
+   "findings": 2,
+   "lines": 37,
+   "folders": [
+    "ShortGRH/AbelianSchemesWithThetaStructuresAndTheirCohomology"
+   ],
+   "corrections": true,
+   "onto": "952d141f45f2acae2538c16f7a2e63eee93fad22"
+  }
+ }
+}
