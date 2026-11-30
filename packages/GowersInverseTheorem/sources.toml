@@ -1,0 +1,38 @@
+schema = "tauceti-roadmap-sources/v1"
+roadmap = "GowersInverseTheorem"
+
+[[source]]
+id = "LSS"
+authors = "James Leng, Ashwin Sah, Mehtaab Sawhney"
+title = "Quasipolynomial bounds on the inverse theorem for the Gowers $U^{s+1}[N]$-norm"
+year = 2024
+arxiv = "2402.17994v3"
+locator_scheme = "theorem"
+locator = "Theorem 1.2"
+url = "https://arxiv.org/abs/2402.17994v3"
+fetched_from = "https://arxiv.org/pdf/2402.17994v3"
+fetched_at = "2026-11-30T09:38:09Z"
+sha256 = "12439e0bda174047274fa49d0c578fad528b25a7205c172c70ca683d1fba6005"
+licence_class = "open-repository"
+status = "certified"
+accessed = "2026-11-30"
+version_note = "arXiv v3"
+cited_for = ["8.3"]
+
+[[source]]
+id = "GTZ"
+authors = "Ben Green, Terence Tao, Tamar Ziegler"
+title = "An inverse theorem for the Gowers U^{s+1}[N]-norm"
+year = 2010
+arxiv = "1009.3998v5"
+locator_scheme = "theorem"
+locator = "Theorem 1.3"
+url = "https://arxiv.org/abs/1009.3998v5"
+fetched_from = "https://arxiv.org/pdf/1009.3998v5"
+fetched_at = "2026-11-30T09:38:14Z"
+sha256 = "24b5b74b1c4f31986bfc75955f8528e81753efc0c45bd99bc23fee58171a4711"
+licence_class = "open-repository"
+status = "certified"
+accessed = "2026-11-30"
+version_note = "arXiv v5"
+cited_for = ["8.3"]
