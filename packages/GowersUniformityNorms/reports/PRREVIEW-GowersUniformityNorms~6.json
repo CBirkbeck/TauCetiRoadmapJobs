@@ -1,0 +1,16 @@
+{
+ "review": {
+  "status": "accepted",
+  "reviewer": "independent-review-PRREVIEW-GowersUniformityNorms~6",
+  "head": "5178f29b147ec34ac7b7b52e64b5de942a065991",
+  "pr": 3266,
+  "folder": "GowersUniformityNorms",
+  "date": "2026-11-30",
+  "findings": 0,
+  "blocking": 0,
+  "corrections": 0,
+  "format_notes": 0,
+  "notes": "incremental re-review of 15 changed lines since a9b1e5d. Previous R01 (Haar-direction formula false at k = 0) repaired by k ≥ 1 in README 2.3 and (hk : 1 ≤ k) in Suggested.lean; formula recomputed for k = 1 (ν = δ₀, ν = μ) and by change of variables for k ≥ 1; N01 and N02 repaired. Elaboration: 27 sorry warnings only; elaborated type of the changed theorem compared with the README. Dependency check: 0 problems. Automatic checks all passed; no change outside the folder; title and description read against the head. No sampled target falls in the changed passages other than 2.3.",
+  "text": "de2b6784c2f838e8"
+ }
+}
