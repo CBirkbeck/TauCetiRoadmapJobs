@@ -1,0 +1,16 @@
+{
+ "review": {
+  "status": "needs_changes",
+  "reviewer": "independent-review-PRREVIEW-NilpotentLieHeightsAndFiltrations~1",
+  "head": "ebb1ef1e84357500ab58cd8e6e418fc91b5fd97b",
+  "pr": 3269,
+  "folder": "NilpotentLieHeightsAndFiltrations",
+  "date": "2026-11-30",
+  "findings": 3,
+  "blocking": 3,
+  "corrections": 5,
+  "format_notes": 2,
+  "notes": "Full review. Sampled targets 0.3, 1.5, 2.2, 2.3, 3.1, 3.4, 4.2, 4.3, 5.1, 5.2, 6.1, 7.3, 7.4, 7.5, 8.2 and every other statement recomputed by hand (adversarial table in the report). Sources read at their locators: Green-Tao arXiv:0709.3562v6 (Definitions 2.1, 2.3, 2.4, A.1, Lemmas A.2, A.3) and Green-Tao-Ziegler arXiv:1009.3998v5 (Definitions 6.7-6.9, Examples 6.10-6.14); three source issues recorded; Corwin-Greenleaf, Reutenauer and Serre not readable. Findings: 4.2 vanishing bullet false without i_j >= 1 (Heisenberg counterexample); sorry in the proof fields of the definition lowerCentralFiltration; statable parts of three headlines absent from Suggested.lean and not named in its docstring. Suggested.lean elaborates with sorry the only warning; no binder lost; one-tactic probe closes none of the 19 theorems. Dependency check: 0 problems, no UPWARD or CYCLE. Library citations opened at the pins (Mathlib 1b1ccf4b, Tau Ceti 2fd255d): all exist. Cross-roadmap citations resolved on main (ScatteringDiagrams 0.4, ComplexKahlerGeometry 8.2, RepresentationTheory/LieGroups 3.3 and 5.3). Automatic checks: the sorry-in-definition hit is real (R02); TeX hits are a format note; the placeholder-marker hit on the Lyndon word xxx' is a false positive. No change outside the folder. The pull request's title and description agree with the head.",
+  "text": "29b2582cad4dfae8"
+ }
+}
