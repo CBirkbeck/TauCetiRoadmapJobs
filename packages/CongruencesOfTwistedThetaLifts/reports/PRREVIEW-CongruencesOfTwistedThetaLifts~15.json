@@ -1,0 +1,24 @@
+{
+ "review": {
+  "status": "accepted",
+  "reviewer": "independent-review-PRREVIEW-CongruencesOfTwistedThetaLifts~15",
+  "head": "9b3fcb6ab3394c6a09f10a0ae1bd912581ac8f2b",
+  "pr": 3298,
+  "folder": "ShortGRH/CongruencesOfTwistedThetaLifts",
+  "date": "2026-11-30",
+  "findings": 0,
+  "blocking": 0,
+  "corrections": 1,
+  "format_notes": 2,
+  "notes": "incremental re-review of 0 changed lines since 11d52a8. Checked: the one file changed outside the folder (scope list of CrystallineRepresentationsAndKisinModules) against this roadmap's five citations of that roadmap, all of §7.2 or Layer 7, with §7.2 (c), (d), (f) read at this head against their use in 8.4; the title and description against the head and the merge base (supplier counts, the 4.1 method line, file counts), giving one small correction (sections added to three sibling roadmaps that Layer 8 needs are not named); the record (Layers 1-7 kept, Layer 8 added); no sampled target lies in a changed passage. Automatic checks passed apart from the outside-folder list of the family's own folders (set aside); depcheck 0 problems, no UPWARD or CYCLE; Suggested.lean elaborates with no message and declares nothing. Two format notes carried over.",
+  "text": "b2b7ebca808a56ae",
+  "carried": {
+   "from": "9b3fcb6ab3394c6a09f10a0ae1bd912581ac8f2b",
+   "head": "9b3fcb6ab3394c6a09f10a0ae1bd912581ac8f2b",
+   "findings": 1,
+   "lines": 0,
+   "folders": [],
+   "corrections": true
+  }
+ }
+}
