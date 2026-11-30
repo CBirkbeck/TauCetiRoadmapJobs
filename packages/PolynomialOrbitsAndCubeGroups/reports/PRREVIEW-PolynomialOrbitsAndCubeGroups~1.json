@@ -1,0 +1,16 @@
+{
+ "review": {
+  "status": "needs_changes",
+  "reviewer": "independent-review-PRREVIEW-PolynomialOrbitsAndCubeGroups~1",
+  "head": "3b8584f18e18aac8e93399b9e6292acad77ec7c5",
+  "pr": 3271,
+  "folder": "PolynomialOrbitsAndCubeGroups",
+  "date": "2026-11-30",
+  "findings": 4,
+  "blocking": 4,
+  "corrections": 5,
+  "format_notes": 3,
+  "notes": "Full review. All 15 sampled targets computed; source locators read in Green-Tao arithmetic regularity (arXiv:1002.2028v3), Linear equations in primes (arXiv:math/0606088v2) and polynomial orbits (arXiv:0709.3562v6); Leibman 2005 (two papers), Bergelson 1987 and Bergelson-Leibman 1996 not readable. Suppliers resolved at the open heads of NilmanifoldsAndNilsequences, ProbabilisticAndMetricNumberTheory and AmenableGroups; dependency check 0 problems; Suggested.lean elaborates with sorry warnings only; the automatic hit on a sorry inside weightedFiltration is real (R04); no check set aside. One-tactic probes run on a scratch copy. The sources service, run as the brief gives it, created packages/PolynomialOrbitsAndCubeGroups/sources.toml with three entries (GT-AR, GT-LEP, GT-PO).",
+  "text": "42b7ced33a0c4236"
+ }
+}

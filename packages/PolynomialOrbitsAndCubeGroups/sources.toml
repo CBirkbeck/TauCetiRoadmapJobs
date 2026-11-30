@@ -1,0 +1,56 @@
+schema = "tauceti-roadmap-sources/v1"
+roadmap = "PolynomialOrbitsAndCubeGroups"
+
+[[source]]
+id = "GT-AR"
+authors = "Ben Green, Terence Tao"
+title = "An arithmetic regularity lemma, associated counting lemma, and applications"
+year = 2010
+arxiv = "1002.2028v3"
+locator_scheme = "theorem"
+locator = "Theorem 1.11"
+url = "https://arxiv.org/abs/1002.2028v3"
+fetched_from = "https://arxiv.org/pdf/1002.2028v3"
+fetched_at = "2026-11-30T03:27:05Z"
+sha256 = "7371fb74a056fd82fa70be7ff9a8bf11a6a9d3d171273d405a84b6d0c562e44d"
+licence_class = "open-repository"
+status = "certified"
+accessed = "2026-11-30"
+version_note = "arXiv v3"
+cited_for = ["6.1"]
+
+[[source]]
+id = "GT-LEP"
+authors = "Ben Green, Terence Tao"
+title = "Linear Equations in Primes"
+year = 2006
+arxiv = "math/0606088v2"
+locator_scheme = "section"
+locator = "Appendix E"
+url = "https://arxiv.org/abs/math/0606088v2"
+fetched_from = "https://arxiv.org/pdf/math/0606088v2"
+fetched_at = "2026-11-30T03:27:12Z"
+sha256 = "4cc772cfa6f2f9fa2af82d07b6323669c8150ac1911e83a245cc667f956500f5"
+licence_class = "open-repository"
+status = "certified"
+accessed = "2026-11-30"
+version_note = "arXiv v2"
+cited_for = ["0.2"]
+
+[[source]]
+id = "GT-PO"
+authors = "Ben Green, Terence Tao"
+title = "The quantitative behaviour of polynomial orbits on nilmanifolds"
+year = 2007
+arxiv = "0709.3562v6"
+locator_scheme = "theorem"
+locator = "Theorem 2.9"
+url = "https://arxiv.org/abs/0709.3562v6"
+fetched_from = "https://arxiv.org/pdf/0709.3562v6"
+fetched_at = "2026-11-30T03:27:17Z"
+sha256 = "728af2688defdd5020b63086e7d5e65319f084dfd7618ee5079473d1a5d8adf0"
+licence_class = "open-repository"
+status = "certified"
+accessed = "2026-11-30"
+version_note = "arXiv v6"
+cited_for = ["5.2"]
