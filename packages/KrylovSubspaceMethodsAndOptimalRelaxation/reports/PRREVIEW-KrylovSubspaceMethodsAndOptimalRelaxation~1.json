@@ -1,0 +1,16 @@
+{
+ "review": {
+  "status": "accepted",
+  "reviewer": "independent-review-PRREVIEW-KrylovSubspaceMethodsAndOptimalRelaxation~1",
+  "head": "a328cb94fe05a967af35f214ceded640fc933863",
+  "pr": 3320,
+  "folder": "KrylovSubspaceMethodsAndOptimalRelaxation",
+  "date": "2026-11-30",
+  "findings": 0,
+  "blocking": 0,
+  "corrections": 4,
+  "format_notes": 2,
+  "notes": "Full review. Every statement derived or instantiated and every numerical Check recomputed (one third-digit value off in the negative control of 4.3). Seeded sample of 15 targets: locators read in SaE (Theorems 6.1, 6.3, 6.4) and in the SIAM 2003 edition of SaI (Proposition 6.5, Theorems 1.33 and 5.10, Proposition 6.32, section 9.2.1, Algorithms 9.1-9.2); TB, V, Ha, SB, G, LS, P, QSS and the January 2000 manuscript of SaI could not be read legally and are listed as not verifiable. Supplier citations resolved on main (IterativeMethodsForLinearSystems) and at the open heads of the four supplier roadmaps; 17 copied definitions agree with their owners. Dependency check: 0 problems. Suggested.lean elaborates with sorry the only warning; one-tactic probe closes none of the 28 admitted theorems. Automatic checks: one TeX hit kept as a format note; unresolved-name and dropped-binder leads set aside as false positives.",
+  "text": "49a4c5a3fe1c7516"
+ }
+}
