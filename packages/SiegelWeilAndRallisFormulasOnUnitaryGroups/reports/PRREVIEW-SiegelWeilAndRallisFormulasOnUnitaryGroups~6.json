@@ -1,0 +1,16 @@
+{
+ "review": {
+  "status": "accepted",
+  "reviewer": "independent-review-PRREVIEW-SiegelWeilAndRallisFormulasOnUnitaryGroups~6",
+  "head": "6ebb9366ad3fbd84089a979a193837f287f92ab9",
+  "pr": 3298,
+  "folder": "ShortGRH/SiegelWeilAndRallisFormulasOnUnitaryGroups",
+  "date": "2026-11-30",
+  "findings": 0,
+  "blocking": 0,
+  "corrections": 4,
+  "format_notes": 2,
+  "notes": "review of the change against main: 587 changed lines since 30bd232. Checked Layer 7 (7.1-7.5) and the new In standard terms paragraphs of 1.4, 1.5, 2.1, 2.6, 2.7, 3.3, 3.5, 4.2, 4.3, 4.4, 4.5, 5.1, 6.1, 6.8, 6.9 by computation (rank-one doubling integrals at split and inert places, mass ratio, local densities, Hecke functional equation) and against 36 cited supplier sections on main and in the sibling folders; README record at the merge base kept (6 layers, no item removed); seeded sample: ShortProof declarations of 14 sections found at 72fead1, Rallis 1984 Thm I.1.1 and Wu 2013 Prop 3.1 read; dependency check 0 problems; automatic checks pass (outside-folder flags on the 21 sibling folders set aside); Suggested.lean elaborates with no messages. Small corrections: 6.8 attribution of the two-term formula, 6.8 scope of the Schwartz-vector claim, 7.1 (a) inducing-character wording, overview supplier list.",
+  "text": "e1c6f7688361b255"
+ }
+}
