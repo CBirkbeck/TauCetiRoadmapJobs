@@ -1,0 +1,16 @@
+{
+ "review": {
+  "status": "accepted",
+  "reviewer": "independent-review-PRREVIEW-DiscSelfMapsAndDenjoyWolff~1",
+  "head": "62350ae82d9c01f08b3d5ffb36d7bdf16d451002",
+  "pr": 3340,
+  "folder": "DiscSelfMapsAndDenjoyWolff",
+  "date": "2026-11-30",
+  "findings": 0,
+  "blocking": 0,
+  "corrections": 2,
+  "format_notes": 1,
+  "notes": "Full review. All 15 sampled targets and the remaining one (4.1) read against Abate chapters 1.2 and 1.3 at their locators (20 of 20 locators correct); every statement recomputed on degenerate and extremal instances (adversarial table in the report); 14 cited Mathlib and Tau Ceti declarations opened at the pins; Suggested.lean elaborates with 12 sorry warnings only; one-tactic probe closes no theorem; dependency check 0 problems; automatic checks all passed, none set aside; no overlap with roadmaps on main or open. Two source issues recorded (Abate Lemma 1.2.4 equality clause at z = 0; proof of Theorem 1.2.11). Outside repositories named under Prior formalization were not opened.",
+  "text": "0fad78ccddf3bc29"
+ }
+}
