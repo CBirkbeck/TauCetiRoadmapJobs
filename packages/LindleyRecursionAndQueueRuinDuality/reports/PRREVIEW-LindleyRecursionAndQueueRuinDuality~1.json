@@ -1,0 +1,16 @@
+{
+ "review": {
+  "status": "accepted",
+  "reviewer": "independent-review-PRREVIEW-LindleyRecursionAndQueueRuinDuality~1",
+  "head": "bbbf52021c63b83d2266c916e3514a5f585906a2",
+  "pr": 3277,
+  "folder": "LindleyRecursionAndQueueRuinDuality",
+  "date": "2026-11-30",
+  "findings": 0,
+  "blocking": 0,
+  "corrections": 1,
+  "format_notes": 2,
+  "notes": "Full review. Seeded sample 1.1-4.1: all statements and every numerical Check recomputed exactly (enumeration of the pathwise identity and the Skorokhod conditions, exact laws of W_8 for three step laws, the stationary law of the -1/0/+2 walk, the M/M/1 invariance value and its wrong-rate variant). Locators: 7 of 7 into Adan-Resing and 2 of 2 into Kevei read at the text; 10 into Durrett not verifiable (the sources service refused the cited address). 43 library declarations opened at the pins; RuinTheory 1.1, 1.3, 3.1, 4.2 resolved at its open head. Dependency check: 0 problems. Suggested.lean elaborates with sorry as the only warning; no theorem closes under the one-tactic probe. Automatic checks all passed; none set aside. One small correction (the lambda >= mu Check of 4.1 needs mu > 0), two format notes.",
+  "text": "a3ff685c5601c308"
+ }
+}
