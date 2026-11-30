@@ -1,0 +1,16 @@
+{
+ "review": {
+  "status": "accepted",
+  "reviewer": "independent-review-PRREVIEW-DenseEigenvalueAlgorithms~1",
+  "head": "77ff50d82e1ea663a71d82130bc29c8f05b7165b",
+  "pr": 3258,
+  "folder": "DenseEigenvalueAlgorithms",
+  "date": "2026-11-30",
+  "findings": 0,
+  "blocking": 0,
+  "corrections": 4,
+  "format_notes": 2,
+  "notes": "Full review. Every statement and Check recomputed by hand or by a pure-Python QR step (4.1, 4.3, 5.2, 5.4, 6.2 numerics agree). None of the five cited books is legally readable: all book locators are unverified; real Schur form, Hessenberg preservation, deflation, Wilkinson's shift and the implicit Q theorem were checked against restatements in Arbenz's cached lecture notes. Supplier sections resolved on main and at the open head of MatrixFactorizationsAndSparseElimination (copied definitions identical). Automatic checks all passed, targeted build included; depcheck 0 problems. One-tactic probe on a scratch file against the built module: the rank target of 2.1 closes from the pinned libraries (C01). Pinned Tau Ceti already has the operator-level rectangular singular value factorization (C02).",
+  "text": "a26511590c847412"
+ }
+}
