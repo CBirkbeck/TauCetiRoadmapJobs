@@ -1,0 +1,16 @@
+{
+ "review": {
+  "status": "needs_changes",
+  "reviewer": "independent-review-PRREVIEW-DispersiveHarmonicAnalysis~1",
+  "head": "608a80cb7e0cf6bcb44237cc441fdf7b13f2b861",
+  "pr": 3288,
+  "folder": "DispersiveHarmonicAnalysis",
+  "date": "2026-11-30",
+  "findings": 1,
+  "blocking": 1,
+  "corrections": 1,
+  "format_notes": 1,
+  "notes": "Full review. One P1: the fractional chain rule of 4.1 and its Lean statement are false for general C1 F (smoothed-indicator counterexample, s=1/8, p=2, p1=p2=4). Seeded sample of 15 sections computed; 21 locators read in 8 sources (Grafakos-Oh, Li, Visan, Killip-Visan, CKSTT, MPTT, Bak-Seeger, Coifman-Meyer AIF); Kenig-Ponce-Vega 1991, Stein, Muscalu-Schlag, Grafakos-Torres, Mitsis, Constantin-Saut and others not readable legally. 21 library declarations opened at the pins, all as cited. Automatic checks all passed; dependency check 0 problems; Suggested.lean elaborates with sorry warnings only; one-tactic probe closes none of the 13 theorems; none set aside.",
+  "text": "8466dc6ff7463a1b"
+ }
+}
