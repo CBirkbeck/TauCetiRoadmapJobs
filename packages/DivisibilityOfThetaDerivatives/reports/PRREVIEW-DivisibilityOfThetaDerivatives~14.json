@@ -1,0 +1,16 @@
+{
+ "review": {
+  "status": "accepted",
+  "reviewer": "independent-review-PRREVIEW-DivisibilityOfThetaDerivatives~14",
+  "head": "2ff7e366efdacd74dd969c02cd48f9af4c77a260",
+  "pr": 3298,
+  "folder": "ShortGRH/DivisibilityOfThetaDerivatives",
+  "date": "2026-11-30",
+  "findings": 0,
+  "blocking": 0,
+  "corrections": 0,
+  "format_notes": 0,
+  "notes": "incremental re-review of 11 changed lines since 9b3fcb6. Checked: the Needs line of 4.2, the ownership bullet and the removed supplier-contract entry against ThetaFunctionsAndUnitsOfCMLattices 5.2, 5.4, 5.5 at this head and ArithmeticVolumesAndIntegralFormsOnUnitaryShimuraVarieties 8.5 (a) on main; the class mean recomputed numerically for d = 7 (both sides 1.4265019667895); the README at the merge base compared for the dropped supplier, which the description states; the previous review had no findings. Seeded sample: none of its targets falls in the changed passages. Automatic checks all pass; dependency check 0 problems; Suggested.lean elaborates with no messages (no declarations); no change outside the pull request's own folders. One question to the author (Katz 1981 locator) carried.",
+  "text": "c5c47c9531a937aa"
+ }
+}
