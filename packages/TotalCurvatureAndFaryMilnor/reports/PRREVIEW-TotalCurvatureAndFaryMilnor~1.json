@@ -1,0 +1,16 @@
+{
+ "review": {
+  "status": "accepted",
+  "reviewer": "independent-review-PRREVIEW-TotalCurvatureAndFaryMilnor~1",
+  "head": "d250d9fae973fd13a71a38199ef5c208b725a470",
+  "pr": 3336,
+  "folder": "TotalCurvatureAndFaryMilnor",
+  "date": "2026-11-30",
+  "findings": 0,
+  "blocking": 0,
+  "corrections": 3,
+  "format_notes": 3,
+  "notes": "Full review. All 12 sampled targets (1.1-4.4) read against Sullivan (arXiv:math/0606007v2), Petrunin-Zamora Barrera (arXiv:2012.11814v7) and Petrunin-Stadler (arXiv:2203.15137v2) at their locators: 22 of 22 layer locators confirmed, one page slip. Adversarial table with computed values for every target and definition; no false statement found. 26 library declarations opened at the pins. Automatic checks all passed, none set aside; dependency check 0 problems; Suggested.lean elaborates with sorry the only warning; one-tactic probe closes none of the 12 theorems. Primary 1929-1950 papers and the external Lean repositories named in the README were not read. One source gap recorded (Petrunin-Zamora Barrera, proof of Theorem 4.9). The sources service recorded the three fetched texts in the package's sources.toml, which did not exist before.",
+  "text": "0811415bf667db44"
+ }
+}
