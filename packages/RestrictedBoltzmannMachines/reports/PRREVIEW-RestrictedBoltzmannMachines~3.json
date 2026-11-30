@@ -1,0 +1,16 @@
+{
+ "review": {
+  "status": "accepted",
+  "reviewer": "independent-review-PRREVIEW-RestrictedBoltzmannMachines~3",
+  "head": "1ae89d1f88c99431fc56c5e184d11c6c9ff81568",
+  "pr": 2980,
+  "folder": "RestrictedBoltzmannMachines",
+  "date": "2026-11-30",
+  "findings": 0,
+  "blocking": 0,
+  "corrections": 2,
+  "format_notes": 3,
+  "notes": "incremental re-review of 59 changed lines since 5e94446 (README only: a paragraph and a section on prior Lean formalizations; no statement, layer or Lean declaration changed). Checked: every claim of the new section against mkaratarakis/HNBM at a9a7755 and or4nge19/MCMC at 581afc0 (13 named declarations located and read, the sorry-free import closures, the setting, the licences), the paper's future-work statement in arXiv:2512.07766v2, and the comparison of Doeblin's bound with 4.1 on the standard example and at theta = 0. The paper's DOI does not resolve (C01); the description omits the new section (C02). Previous report had no finding. Automatic checks all pass; depcheck 0 problems; Suggested.lean elaborates with 10 sorry warnings only; nothing changed outside the folder. Seeded sample falls in no changed passage.",
+  "text": "ba228cf2f1d5d1e5"
+ }
+}
