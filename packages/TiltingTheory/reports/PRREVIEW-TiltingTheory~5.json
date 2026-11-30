@@ -1,0 +1,16 @@
+{
+ "review": {
+  "status": "accepted",
+  "reviewer": "independent-review-PRREVIEW-TiltingTheory~5",
+  "head": "d2fba928c238736d2254b17b217210028d896060",
+  "pr": 3310,
+  "folder": "RepresentationTheory/TiltingTheory",
+  "date": "2026-11-30",
+  "findings": 0,
+  "blocking": 0,
+  "corrections": 0,
+  "format_notes": 0,
+  "notes": "incremental re-review of 8 changed lines since 7dfb933: four bibliography entries (Bass, KRS, W94, Ha88) checked against the in-text citations of T0.1, T0.3, T3.1, T3.3; previous C01 and N01 repaired, no previous finding; KRS Theorem 4.2 read at arXiv v1 (line 451); Bass p. 478, W94 and Ha88 p. 103 not readable; adversarial rows computed for T0.1, T0.3, T3.1 item 3; automatic checks all passed, depcheck 0 problems, Suggested.lean elaborates with six sorry warnings only; pull request text agrees with the head; no change outside the folder.",
+  "text": "3fe65b0dc3864d30"
+ }
+}
