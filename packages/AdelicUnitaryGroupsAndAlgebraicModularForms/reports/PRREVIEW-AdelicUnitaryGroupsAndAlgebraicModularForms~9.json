@@ -1,0 +1,16 @@
+{
+ "review": {
+  "status": "accepted",
+  "reviewer": "independent-review-PRREVIEW-AdelicUnitaryGroupsAndAlgebraicModularForms~9",
+  "head": "11d52a8f85050e94f475b9df673f476587a4ec79",
+  "pr": 3298,
+  "folder": "ShortGRH/AdelicUnitaryGroupsAndAlgebraicModularForms",
+  "date": "2026-11-30",
+  "findings": 0,
+  "blocking": 0,
+  "corrections": 0,
+  "format_notes": 0,
+  "notes": "incremental re-review of 0 changed lines since 9e43b4f; this round checked the pull request's title and description against the head. Previous C01 (four Suggested.lean docstrings change, not two) is repaired; the description's statements on this roadmap (two new suppliers, newly cited sections of existing suppliers, the sections of it that seven sibling roadmaps cite, 22 folders, no heading removed, no Lean declaration changed) were each recomputed from the diff against main and agree. No seeded sample target falls in a changed passage (none changed). Automatic checks all pass; depcheck 42 roadmaps, 353 edges, 0 problems; Suggested.lean elaborates with exit 0 and no output (no declaration). One adversarial row computed for 6.6 (a), cited by the only file changed since 9e43b4f. One question for the human reviewers: the merge order after #3225.",
+  "text": "af9ba86a198f9874"
+ }
+}
