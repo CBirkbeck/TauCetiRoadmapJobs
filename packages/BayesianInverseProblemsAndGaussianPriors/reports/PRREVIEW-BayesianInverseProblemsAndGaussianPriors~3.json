@@ -1,0 +1,16 @@
+{
+ "review": {
+  "status": "accepted",
+  "reviewer": "independent-review-PRREVIEW-BayesianInverseProblemsAndGaussianPriors~3",
+  "head": "6b515c1712723da5719c10831526bfc92f78b6ab",
+  "pr": 3261,
+  "folder": "BayesianInverseProblemsAndGaussianPriors",
+  "date": "2026-11-30",
+  "findings": 0,
+  "blocking": 0,
+  "corrections": 2,
+  "format_notes": 1,
+  "notes": "Full re-review. Previous findings R01 (Mercer owned by RandomMatrices 8.3) and R02 (Douglas and Kakutani unowned) are repaired, as are its three corrections and three notes. Sample: all 13 subsections; 31 of 31 locators into St correct, 2 into LSZ by number (arXiv v1); Su (22 locators), LPS (7) and DPZ not readable. Adversarial table of 23 rows with computed values; Checks recomputed numerically. 17 library declarations opened at the pins; cross-roadmap citations resolved on main and at the open head of RegularizationOfLinearIllPosedProblems; eight copied definitions agree with their owners. Automatic checks all passed; dependency check 0 problems; Suggested.lean elaborates with 25 sorry warnings only; one-tactic probe closes none of the 25 statements; elaborated types compared with the README. Two small corrections (condDistrib/posterior need a standard Borel space of unknowns; file pointer for hilbertSchmidtEnergy) and one format note.",
+  "text": "ee0902883a5a6eca"
+ }
+}
