@@ -1,0 +1,27 @@
+{
+ "review": {
+  "status": "accepted",
+  "reviewer": "independent-review-PRREVIEW-PadicComparisonForFunctorCohomology~7",
+  "head": "2e0177e684034d60873b17afd569e1ba9df88ef0",
+  "pr": 3298,
+  "folder": "ShortGRH/PadicComparisonForFunctorCohomology",
+  "date": "2026-11-30",
+  "findings": 0,
+  "blocking": 0,
+  "corrections": 4,
+  "format_notes": 1,
+  "notes": "review of the change against main: 373 changed lines since 30bd232. The folder's text is unchanged since the previous review's head; its three small corrections and one format note stand unrepaired (none blocking) and one small correction on the pull request's description is added (three suppliers gained, not stated). Checked: every statement the diff adds or changes (Layer 8, the In standard terms paragraphs, the remarks in 2.1, 4.3, 6.3, 7.1, 7.3, 7.4), recomputed with an adversarial table; the sampled targets falling in changed or affected text (2.1, 4.3, 6.3, 6.5, 7.1, 7.3, 8.2, 8.4) with Scholze (2013) and Bhatt-Scholze (2017) read at their locators; 23 cross-roadmap citations resolved at this head and on main; merge base against head layer by layer (no layer or item removed, Layer 8 added); dependency check 0 problems; automatic checks pass (the outside-folder flag on the 21 sibling folders set aside: they are the pull request's own); Suggested.lean elaborates with no warning and has no declaration. Not read: sample targets 1.2, 1.3, 3.1, 4.1, 5.4, 6.4, 7.2 (untouched, unaffected); Bhatt-Morrow-Scholze (2018) and Faltings (1988).",
+  "text": "ef885d88125c1889",
+  "carried": {
+   "from": "2e0177e684034d60873b17afd569e1ba9df88ef0",
+   "head": "94164b91cb405b77afa7586a26f8d9e2f9f8df87",
+   "findings": 3,
+   "lines": 15,
+   "folders": [
+    "ShortGRH/PadicComparisonForFunctorCohomology"
+   ],
+   "corrections": true,
+   "onto": "a5b9ecfef8647da5fee72603068d25f70dd72d3a"
+  }
+ }
+}
