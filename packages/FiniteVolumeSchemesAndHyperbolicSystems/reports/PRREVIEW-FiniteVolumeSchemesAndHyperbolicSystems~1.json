@@ -1,0 +1,16 @@
+{
+ "review": {
+  "status": "needs_changes",
+  "reviewer": "independent-review-PRREVIEW-FiniteVolumeSchemesAndHyperbolicSystems~1",
+  "head": "1d83ba8f1f7242fdc8688079aadf2d4e887cbf82",
+  "pr": 3254,
+  "folder": "FiniteVolumeSchemesAndHyperbolicSystems",
+  "date": "2026-11-30",
+  "findings": 2,
+  "blocking": 2,
+  "corrections": 2,
+  "format_notes": 2,
+  "notes": "Full review. Adversarial pass computed by hand on every statement and Check (22 table rows); one Check recomputed numerically. Suggested.lean elaborated: 43 sorry warnings only; one-tactic probe closes none of the 43 targets; elaborated types compared with the README. Suppliers resolved on main (HamiltonJacobiAndConservationLaws 5.1, 5.4, 6.1-6.4; GeometricMeasureTheory 3.3); five Tau Ceti declarations opened at the pin; dependency check 0 problems; automatic checks all passed, none set aside. Seeded source sample (15 targets) and all 62 locators NOT verified: no cited source was legally readable. Ownership checked against the open pull requests listed and main: nothing shared.",
+  "text": "82690d7241e2a15b"
+ }
+}
