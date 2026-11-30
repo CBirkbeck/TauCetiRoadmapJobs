@@ -1,0 +1,16 @@
+{
+ "review": {
+  "status": "accepted",
+  "reviewer": "independent-review-PRREVIEW-DivisibilityOfThetaDerivatives~10",
+  "head": "7660caf4ed152c9480d2b20e1493dc9156d28b6c",
+  "pr": 3298,
+  "folder": "ShortGRH/DivisibilityOfThetaDerivatives",
+  "date": "2026-11-30",
+  "findings": 0,
+  "blocking": 0,
+  "corrections": 0,
+  "format_notes": 0,
+  "notes": "review of the change against main: 270 changed lines since 30bd232. Checked that the head repairs R01, C01, C02 and N01 of the previous review (all repaired); reviewed the rewritten 6.1 (a), (c) with its method and Needs lines, the new paragraph In standard terms of 5.5, the ownership bullets, the References and the display of D_p in 3.1 against ThetaFunctionsAndUnitsOfCMLattices 6.2 and 6.4 at this head and against the formal proof (Sharpness/Cases, LeastValuation); adversarial table with computed values; record of the five base layers kept; no supplier added; dependency check 0 problems; automatic checks all pass; Suggested.lean elaborates with no messages. One question to the author (Katz 1981 locator); Katz, Chowla-Selberg and Shimura not legally readable.",
+  "text": "2f3f5f89d2bfbd8d"
+ }
+}
