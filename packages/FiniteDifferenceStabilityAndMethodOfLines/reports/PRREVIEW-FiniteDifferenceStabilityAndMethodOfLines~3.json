@@ -1,0 +1,16 @@
+{
+ "review": {
+  "status": "accepted",
+  "reviewer": "independent-review-PRREVIEW-FiniteDifferenceStabilityAndMethodOfLines~3",
+  "head": "b4eab296abe2d4faa2b7215dbf809698b9c11073",
+  "pr": 3318,
+  "folder": "FiniteDifferenceStabilityAndMethodOfLines",
+  "date": "2026-11-30",
+  "findings": 0,
+  "blocking": 0,
+  "corrections": 1,
+  "format_notes": 0,
+  "notes": "incremental re-review of 95 changed lines since 5427ee8: R01 repaired (the Shu-Osher theorem for autonomous fields is cited from NonlinearStabilityOfTimeSteppingSchemes 3.1, now on main; the coefficient correspondence of 7.2 recomputed against its definitions), the four earlier corrections and two format notes repaired; changed Checks of 1.2, 1.5 and 7.3 recomputed; [GST] 2.2, (2.9), Lemma 2.1, p. 92 read in the authors' copy; the additions about [Is] could not be read; automatic checks all pass, depcheck 0 problems, Suggested.lean elaborates with 48 sorry warnings only; one small correction on the description (that roadmap is on main, not an open pull request).",
+  "text": "61b5ab7c32412f9e"
+ }
+}
