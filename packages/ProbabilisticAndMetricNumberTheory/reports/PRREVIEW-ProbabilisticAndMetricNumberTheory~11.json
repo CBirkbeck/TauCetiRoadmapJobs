@@ -1,0 +1,16 @@
+{
+ "review": {
+  "status": "accepted",
+  "reviewer": "independent-review-PRREVIEW-ProbabilisticAndMetricNumberTheory~11",
+  "head": "517882c03d7e9eb8f7996631cb98784e02b7df05",
+  "pr": 3267,
+  "folder": "ProbabilisticAndMetricNumberTheory",
+  "date": "2026-11-30",
+  "findings": 0,
+  "blocking": 0,
+  "corrections": 1,
+  "format_notes": 0,
+  "notes": "incremental re-review of 2 changed lines since 2bc3877: the reworded second small-N case of the route for weyl_sum_leading_coefficient_inverse (README line 2960) recomputed (both failing hypotheses of vinogradov_lemma give N <= C''delta^(-C''), also at delta = 1; q = 1 then works), so the previous format note is repaired; previous small correction on the two owners of the finite van der Corput inequality carried (untouched text, repair in ExplicitZetaBounds). Seeded sample falls in no changed passage. Automatic checks all passed; depcheck 0 problems; Suggested.lean elaborates with 71 sorry warnings and no error; title and description still describe the head; nothing changed outside the folder.",
+  "text": "4aae553046969ab4"
+ }
+}
