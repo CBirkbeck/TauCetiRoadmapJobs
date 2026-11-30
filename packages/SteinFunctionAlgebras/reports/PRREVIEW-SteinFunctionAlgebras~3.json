@@ -1,0 +1,16 @@
+{
+ "review": {
+  "status": "accepted",
+  "reviewer": "independent-review-PRREVIEW-SteinFunctionAlgebras~3",
+  "head": "cdd8be27578b0573051337a405edc1e3b0b6352c",
+  "pr": 3185,
+  "folder": "SteinFunctionAlgebras",
+  "date": "2026-11-30",
+  "findings": 0,
+  "blocking": 0,
+  "corrections": 4,
+  "format_notes": 3,
+  "notes": "Full re-review. The seven findings of the previous review are repaired. Sample: sections 0.2, 1.2, 2.2, 2.3, 3.1-3.3, 4.1-4.4, 5.1-5.4, with the adversarial table (19 rows). Sources read: Forstneric2018, DemaillyAG, Benoist arXiv:2410.05521v2 (11 locators); Grauert-Remmert 1979 Chapter V not readable (paywalled). Supplier citations resolved on main (RealAnalyticGeometry, ComplexKahlerGeometry, ComplexManifolds, ComplexComparisonPartII); dependency check 0 problems; Suggested.lean elaborates with sorry only; one-tactic probe closes none of the eight theorems; 11 library declarations opened at the pins. One automatic check set aside as a false positive (a supplier's declaration name). Small corrections: ownership of the Oka principle, Biholomorphism versus Mathlib Diffeomorph, a docstring pointer, the n = 0 case of a Check.",
+  "text": "f532e98b25ddb49f"
+ }
+}
