@@ -1,0 +1,16 @@
+{
+ "review": {
+  "status": "accepted",
+  "reviewer": "independent-review-PRREVIEW-GibbsMeasuresAndTheIsingModel~4",
+  "head": "7d76c930ce8e4d96500e78d85a7537931a469dc7",
+  "pr": 3327,
+  "folder": "GibbsMeasuresAndTheIsingModel",
+  "date": "2026-11-30",
+  "findings": 0,
+  "blocking": 0,
+  "corrections": 2,
+  "format_notes": 2,
+  "notes": "review of the change against main: 144 changed lines since ab26f20. Checked: the rewritten Prior formalization, the added scope sentence, the two rewrapped code spans and the Georgii reference; every declaration the map names (59) opened in or4nge19/GibbsMeasure at 5700da9 with file and line, their statements and Georgii numbers compared with the map; repository pin, licence, fork relation, absence of sorry and axiom, and the transitive imports of its root module (469 of 480 files reached: one README sentence false as written, small correction); the upstream repository's file list at 8543dfa; adversarial rows with computed values (field and sign conventions, half total variation, the (8.8) and (8.40) hypotheses, r' against delta at log 3 and 0.88); record comparison with the merge base (no layer or item removed); dependency check 0 problems; Suggested.lean (unchanged) elaborates with 33 sorry warnings and no error; pull request text agrees with the head; one scanner hit set aside as a false positive. The previous review had no finding; its format note stands in untouched text. Georgii's book and Friedli-Velenik not read.",
+  "text": "1eda1ab331a74a1c"
+ }
+}
