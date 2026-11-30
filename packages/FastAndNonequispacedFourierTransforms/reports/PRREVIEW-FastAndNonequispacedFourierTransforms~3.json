@@ -1,0 +1,16 @@
+{
+ "review": {
+  "status": "accepted",
+  "reviewer": "independent-review-PRREVIEW-FastAndNonequispacedFourierTransforms~3",
+  "head": "1d5403d23cf09f629118cc539b32fa0765d8bc87",
+  "pr": 3232,
+  "folder": "FastAndNonequispacedFourierTransforms",
+  "date": "2026-11-30",
+  "findings": 0,
+  "blocking": 0,
+  "corrections": 0,
+  "format_notes": 0,
+  "notes": "incremental re-review of 70 changed lines since b6101a2: the previous report's C01-C04 and N01-N03 all repaired, checked against SamplingAndDiscreteFourierAnalysis, HankelFormsAndRealMomentProblems and QuadratureRulesAndPeanoKernels on main and against TauCeti.fourierCoeffOn_iteratedDeriv at the pin; values recomputed for the four changed passages (Bluestein route, band-limited aliasing, seminorm identity, transposed against adjoint NFFT); Suggested.lean elaborates with 30 sorry warnings only; dependency check 0 problems; pull-request text agrees with the head; one automatic form check (a section header over the #check block) set aside as a false positive; no source readable legally, so no locator of the seeded sample was checked against its text",
+  "text": "1b6e44a0e1f54db1"
+ }
+}
