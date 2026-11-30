@@ -1,0 +1,27 @@
+{
+ "review": {
+  "status": "accepted",
+  "reviewer": "independent-review-PRREVIEW-AuxiliaryAlgebraAndAnalysisForThetaLifts~7",
+  "head": "7660caf4ed152c9480d2b20e1493dc9156d28b6c",
+  "pr": 3298,
+  "folder": "ShortGRH/AuxiliaryAlgebraAndAnalysisForThetaLifts",
+  "date": "2026-11-30",
+  "findings": 0,
+  "blocking": 0,
+  "corrections": 2,
+  "format_notes": 1,
+  "notes": "review of the change against main: 289 changed lines since 30bd232. Checked the new Layer 4 (4.1, 4.2), the In-standard-terms paragraphs of 1.2 and 2.2, the summary, conventions and lists, by computation on small cases (C2, C3, C6 at l = 2, 3; GL1, GL2 over Q_p; C((t))); the previous finding (files outside the roadmap folders) is repaired, as are three of four other remarks; 7 supplier sections resolved on main, 13 library declarations opened at the pins; sampled sources of Layer 4 (Serre, Tits, Tamagawa) not readable, Higman's criterion checked against Webb Prop. 11.3.4; automatic checks all passed, depcheck 0 problems, Suggested.lean elaborates with 12 sorry warnings only.",
+  "text": "2efef0dbe6215aac",
+  "carried": {
+   "from": "7660caf4ed152c9480d2b20e1493dc9156d28b6c",
+   "head": "52702e1ef8aec2e922587e170b7f2008b08fab3b",
+   "findings": 2,
+   "lines": 5,
+   "folders": [
+    "ShortGRH/AuxiliaryAlgebraAndAnalysisForThetaLifts"
+   ],
+   "corrections": true,
+   "onto": "f75084133c0e13927dd2d8c6e0967d74fdcbcbc3"
+  }
+ }
+}
