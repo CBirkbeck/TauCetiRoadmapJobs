@@ -1,0 +1,26 @@
+{
+ "review": {
+  "status": "accepted",
+  "reviewer": "independent-review-PRREVIEW-PadicComparisonForFunctorCohomology~8",
+  "head": "c9858498d405fae78eef3cb7d22aaa3706b973d1",
+  "pr": 3298,
+  "folder": "ShortGRH/PadicComparisonForFunctorCohomology",
+  "date": "2026-11-30",
+  "findings": 0,
+  "blocking": 0,
+  "corrections": 1,
+  "format_notes": 1,
+  "notes": "incremental re-review of 15 changed lines since 2e0177e: the repairs of the previous C01 (8.1 (a) and the Summary), C02 (2.1 remark) and C04 (description) verified, the previous C03 and N01 carried unchanged; citations of the changed passages resolved (CohomologyOfFunctorsOnTestRings §8.3 (b) at this head, EtaleCohomologyFoundations §§F.4.4, F.4.6 and DiamondsAndVStacks §§D2.7, D2.8 on main); Scholze (2013) Theorems 1.3, 1.6, 5.1, 8.4 read; title and description checked against the head (this roadmap's supplier paragraph, the counts 22, 122 and 243, the Layer 8 bullets): no sentence contradicted; automatic checks all pass, depcheck 0 problems, Suggested.lean elaborates with no warning and has no declaration.",
+  "text": "1dbb0fd6b0e47784",
+  "carried": {
+   "from": "c9858498d405fae78eef3cb7d22aaa3706b973d1",
+   "head": "ec29acc8cf915b1fc223b14c985c13f98ea54ff2",
+   "findings": 1,
+   "lines": 5,
+   "folders": [
+    "ShortGRH/PadicComparisonForFunctorCohomology"
+   ],
+   "corrections": true
+  }
+ }
+}
