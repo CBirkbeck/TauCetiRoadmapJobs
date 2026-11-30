@@ -1,0 +1,16 @@
+{
+ "review": {
+  "status": "needs_changes",
+  "reviewer": "independent-review-PRREVIEW-MatrixFunctionsAndMatrixEquations~1",
+  "head": "61b7ff9f02df41c48f2820afff36af65486bd5c6",
+  "pr": 3256,
+  "folder": "MatrixFunctionsAndMatrixEquations",
+  "date": "2026-11-30",
+  "findings": 3,
+  "blocking": 3,
+  "corrections": 7,
+  "format_notes": 1,
+  "notes": "Full review. Adversarial pass computed by hand over every statement and Check of the seven layers (all 15 sampled subsections); three Checks assert false mathematics (5.2 orientation, 7.2 sign, 2.1 sum). All stated theorems and Lean statements hold on the instances tried. Supplier citations resolved on main and at one open head; dependency check 0 problems; pinned declarations opened; 72 elaborated signatures compared; one-tactic probe elaborated on a copy (one corollary closes by a single exact). The automatic build hit (unused section variable) is real and is a small correction. No cited source could be read legally: 0 of 97 locators checked against a text, requests filed; wording and arrangement not compared.",
+  "text": "36353894ee8c05a0"
+ }
+}
