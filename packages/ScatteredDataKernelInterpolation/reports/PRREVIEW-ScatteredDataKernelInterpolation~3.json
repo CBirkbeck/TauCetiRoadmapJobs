@@ -1,0 +1,16 @@
+{
+ "review": {
+  "status": "needs_changes",
+  "reviewer": "independent-review-PRREVIEW-ScatteredDataKernelInterpolation~3",
+  "head": "1de6b093c8d804d90ff0ea5079465ecba8279dbb",
+  "pr": 3241,
+  "folder": "ScatteredDataKernelInterpolation",
+  "date": "2026-11-30",
+  "findings": 2,
+  "blocking": 2,
+  "corrections": 1,
+  "format_notes": 1,
+  "notes": "Full review of the repaired head. Earlier findings: four of five repaired, the route of 3.2 partly (R01: wrong sign for odd m, divergent integral for -sqrt t with m = 2). New: the factor (2pi)^k in the route of 2.2 contradicts 2.1 (R02). Adversarial pass over every statement with computed values (35 table rows); all stated theorems held on the instances tried. Seeded sample of 15 targets: no locator could be checked, since Wendland 2004, Fornberg-Flyer 2015 and Plonka-Potts-Steidl-Tasche 2018 are not legally readable (listed under Not verifiable). Suggested.lean elaborated at the pins with 32 sorry warnings only; one-tactic probe closed none of the 32; elaborated types compared with the README. Dependency check: 0 problems; citations resolved on main and at the head of SecondOrderRandomFields (#3226), the one open supplier. Automatic checks: the pull-request numbers became a format note; the empty-section-header check was set aside as a false positive.",
+  "text": "93de8e2e499cff83"
+ }
+}
