@@ -1,0 +1,36 @@
+{
+ "review": {
+  "status": "accepted",
+  "reviewer": "independent-review-PRREVIEW-IdelicReciprocityCountsAndCyclotomicClassGroups~9",
+  "head": "7660caf4ed152c9480d2b20e1493dc9156d28b6c",
+  "pr": 3298,
+  "folder": "ShortGRH/IdelicReciprocityCountsAndCyclotomicClassGroups",
+  "date": "2026-11-30",
+  "findings": 0,
+  "blocking": 0,
+  "corrections": 3,
+  "format_notes": 1,
+  "notes": "review of the change against main: 433 changed lines since 30bd232. The folder is unchanged since the previous review (no findings there). Recomputed every statement of the new Layer 11 (11.1 (a)-(f), 11.2 (a)-(c), 11.3 (a)-(d)) and of the nine 'In standard terms' paragraphs on small cases (Q(i) with Z/2, Q_l with Z_l and Z_l(1), Q(sqrt(-23)) at 3); the seeded sample falls in the change at 4.4, 4.5, 4.6, 11.1 and 11.3, all checked. Resolved 17 cited headings on main and 7 at this head; Milne ADT I 2.3 and 2.8 read in the author's copy; four [ShortProof] declarations of 4.4-4.6 found at the cited commit. The 10 layers of the README on main are kept with their items. Dependency check: 0 problems; Suggested.lean (no declarations, unchanged) elaborates with no output; no change outside the family's 22 folders. Automatic checks: two TeX-syntax hits set aside as false positives (code spans over a line break, untouched text). Three small corrections (index chain in 11.2 (c); SelmerBoundsForAnticyclotomicTwists 6.2 (b) restates 11.2 (a); description omits this roadmap's new suppliers) and one format note, none blocking. Serre, Galois Cohomology, not readable. Scope of [ShortProof] left to the human reviewers.",
+  "text": "2f3f5f89d2bfbd8d",
+  "carried": {
+   "from": "7660caf4ed152c9480d2b20e1493dc9156d28b6c",
+   "head": "a9a922bba34ae5345751db15fd8e7b7878361af1",
+   "findings": 3,
+   "lines": 18,
+   "folders": [
+    "ShortGRH/IdelicReciprocityCountsAndCyclotomicClassGroups"
+   ],
+   "corrections": true,
+   "onto": "370a5966f3fac483156944f351d3cf5f0ef1565f"
+  },
+  "deferred": [
+   {
+    "id": "D01",
+    "severity": "",
+    "title": "C02: SelmerBoundsForAnticyclotomicTwists §6.2 (b) must cite IdelicReciprocityCountsAndCyclotomicClassGroups 11.2 (a) in place of its own Kummer and Hilbert 90 proof and name it on its *Needs:* line, a",
+    "where": "SelmerBoundsForAnticyclotomicTwists §6.2 (b), (c), which this pull request adds",
+    "raised": "PRREVIEW-IdelicReciprocityCountsAndCyclotomicClassGroups~9"
+   }
+  ]
+ }
+}
