@@ -1,0 +1,26 @@
+{
+ "review": {
+  "status": "accepted",
+  "reviewer": "independent-review-PRREVIEW-QuantumGroupsAtRootsOfUnity~5",
+  "head": "80c204b8aca39eda3007d9efe1a1776f82465c93",
+  "pr": 3300,
+  "folder": "QuantumGroupsAtRootsOfUnity",
+  "date": "2026-11-30",
+  "findings": 0,
+  "blocking": 0,
+  "corrections": 3,
+  "format_notes": 0,
+  "notes": "incremental re-review of 93 changed lines since 32ba878. Checked: the previous finding R01 and C01, C02, N01, N02 (all repaired); the changed passages 3.1, Layer 5 opening, 5.1, 5.2, scope and supplier contracts against KacMoodyPartII at its open head (Conventions, 0.1, 1.2, 5.2, 5.4, 5.6, scope) and QuantumEnvelopingAlgebras 1.0, 1.4, 3.2 on main; the changed definition qWeylDim by a probe (eval₂ of T n is q^n, same map as the former specialize) and #check of the two theorems using it; the sampled target 5.1 falls in changed text, its Lusztig 1993 locator unreadable. Automatic checks all passed; depcheck 0 problems; Suggested.lean elaborates with 15 sorry warnings only; no change outside the folder. Three small corrections: nondegeneracy of Lusztig's form is QuantumEnvelopingAlgebras 1.0's, not KacMoodyPartII 5.4's; two stale dependency sentences; the description omits the new citations.",
+  "text": "057d3529dd78f225",
+  "carried": {
+   "from": "80c204b8aca39eda3007d9efe1a1776f82465c93",
+   "head": "6c180f29c6f463cb746e942abf6d11b8bd381d07",
+   "findings": 3,
+   "lines": 37,
+   "folders": [
+    "QuantumGroupsAtRootsOfUnity"
+   ],
+   "corrections": true
+  }
+ }
+}
