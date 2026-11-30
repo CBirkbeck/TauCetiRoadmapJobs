@@ -1,0 +1,16 @@
+{
+ "review": {
+  "status": "accepted",
+  "reviewer": "independent-review-PRREVIEW-EigenvalueApproximationAndAdaptiveFiniteElements~3",
+  "head": "f60280891aac1c9df017b922df1b6024d0c816b8",
+  "pr": 3253,
+  "folder": "EigenvalueApproximationAndAdaptiveFiniteElements",
+  "date": "2026-11-30",
+  "findings": 0,
+  "blocking": 0,
+  "corrections": 2,
+  "format_notes": 2,
+  "notes": "Full review of a repaired head. Previous finding R01 (contraction of 6.1 in the gradient norm) is repaired; previous corrections C01-C05 and notes N01-N02 repaired, C06 addressed by a docstring. Seeded sample 1.1-7.2: all 22 Ern-Guermond II locators confirmed in the open-archive text (page numbers not checked); Boffi, Cascon-Kreuzer-Nochetto-Siebert, Verfurth, Brenner-Scott and Bartels could not be read legally and are listed as not verifiable. Adversarial table with computed values for every sampled target and headline; numerical Checks of 3.1, 3.2, 4.2, 5.1, 5.2 and 7.1 recomputed and reproduced. Suggested.lean elaborates with 24 sorry warnings only; 35 local copies agree with their suppliers; dependency check 0 problems; no change outside the folder. Automatic checks: the TeX-subscript hit is a format note; the definition-by-choice hit (neighbouring cell) set aside as a false positive. Two small corrections (plain convergence does not name its problem; the module docstring does not name the unstated target), two format notes, three questions for the author.",
+  "text": "d5cd9e59436d85fd"
+ }
+}
