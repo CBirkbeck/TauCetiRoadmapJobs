@@ -1,0 +1,16 @@
+{
+ "review": {
+  "status": "accepted",
+  "reviewer": "independent-review-PRREVIEW-HeatEquationOnTheLineAndWidder~1",
+  "head": "fe87db08f8e772e2bcd051ad1b2fc19e6fbe7522",
+  "pr": 3341,
+  "folder": "HeatEquationOnTheLineAndWidder",
+  "date": "2026-11-30",
+  "findings": 0,
+  "blocking": 0,
+  "corrections": 1,
+  "format_notes": 3,
+  "notes": "Full review. All eleven sampled targets (1.1 to 4.4) recomputed by hand and compared with Suggested.lean; 8 source locators read in 5 texts (Angenent's two note pages, arXiv:1204.1926, arXiv:1712.04091, arXiv:1501.01481); Widder 1944, Widder 1963 and Tychonoff 1935 not readable; 15 Tau Ceti and 16 Mathlib declarations located at the pins; 6 cross-roadmap citations resolved on main; dependency check 0 problems; Suggested.lean elaborates with sorry as the only warning; one-tactic probe closes none of the eleven theorems; the worker's automatic checks all passed; the README's account of outside Lean repositories was not checked.",
+  "text": "21f380a0adaa575a"
+ }
+}
