@@ -1,0 +1,16 @@
+{
+ "review": {
+  "status": "accepted",
+  "reviewer": "independent-review-PRREVIEW-AlmostPeriodicityAndBohrSets~5",
+  "head": "5b8ff517bfb8912ad116d35e0bdee8df48e29cb6",
+  "pr": 3191,
+  "folder": "AlmostPeriodicityAndBohrSets",
+  "date": "2026-11-30",
+  "findings": 0,
+  "blocking": 0,
+  "corrections": 0,
+  "format_notes": 0,
+  "notes": "incremental re-review of 0 changed lines since 5b8ff51; this round read the pull request's title and description against the head: the numerical claims (Bogolyubov total dimension 4/alpha^2 and radius 1/2, Bogolyubov-Ruzsa rank O(L^4) and radius e^{-O(L)}), the scope of Freiman-Ruzsa, the suppliers and boundaries, the pins and the provenance all agree with the README and Suggested.lean; no sentence contradicted. Cross-roadmap citations re-resolved (CompactGroupsPartII 5.1 and FourierAnalyticAdditiveCombinatorics at their open heads, AmenableGroups on main and at its open revision). Automatic checks all passed; depcheck 0 problems, no UPWARD or CYCLE; Suggested.lean elaborates with 20 sorry warnings only; no change outside the folder. Seeded sample not reopened: no changed passage. Books of Layers 8-10 and de Leeuw-Glicksberg 1961 not readable, left to the human reviewers.",
+  "text": "4b04b3c9ac824bb2"
+ }
+}
