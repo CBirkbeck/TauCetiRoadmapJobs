@@ -1,0 +1,21 @@
+schema = "tauceti-roadmap-sources/v1"
+roadmap = "SegalBargmannSpaceAndCoherentStates"
+
+[[source]]
+id = "Hall2000"
+authors = "Brian C. Hall"
+title = "Holomorphic Methods in Mathematical Physics"
+year = 1999
+venue = "Contemporary Mathematics, Volume 260, pp. 1-59"
+arxiv = "quant-ph/9912054v2"
+locator_scheme = "theorem"
+locator = "Theorem 3.4"
+url = "https://arxiv.org/abs/quant-ph/9912054v2"
+fetched_from = "https://arxiv.org/pdf/quant-ph/9912054v2"
+fetched_at = "2026-11-30T03:54:44Z"
+sha256 = "648218cdd94c7005fe16e669e6f7701c18c89baca60da1b7b27fd29e9a648d4e"
+licence_class = "open-repository"
+status = "certified"
+accessed = "2026-11-30"
+version_note = "arXiv v2"
+cited_for = ["1.2"]
