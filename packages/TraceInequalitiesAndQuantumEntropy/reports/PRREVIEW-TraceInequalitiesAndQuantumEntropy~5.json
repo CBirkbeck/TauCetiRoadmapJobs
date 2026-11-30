@@ -1,0 +1,16 @@
+{
+ "review": {
+  "status": "accepted",
+  "reviewer": "independent-review-PRREVIEW-TraceInequalitiesAndQuantumEntropy~5",
+  "head": "3bad7e0a1662938479cdb1854b4353bf33239949",
+  "pr": 2975,
+  "folder": "TraceInequalitiesAndQuantumEntropy",
+  "date": "2026-11-30",
+  "findings": 0,
+  "blocking": 0,
+  "corrections": 0,
+  "format_notes": 0,
+  "notes": "incremental re-review of 4 changed lines since 0c9fa0c. Checked: the one changed sentence of Scope and ownership (trace superadditivity, now with hypotheses and an owner), recomputed on five instances and derived from the majorization it cites; the cited EigenvalueAndSingularValueInequalities Section 4.1 opened on main; the pull request text against the head; no change outside the folder. Dependency check: 0 problems, no UPWARD or CYCLE line. Elaboration of Suggested.lean: exit 0, 36 sorry warnings and nothing else. Automatic checks: all pass except one form check set aside as a false positive (the section comment heading the #check lines). No seeded-sample section is touched by the diff. Five of the seven cited books remain unread (reported to the human reviewers).",
+  "text": "a585fb08f3c07f1b"
+ }
+}
