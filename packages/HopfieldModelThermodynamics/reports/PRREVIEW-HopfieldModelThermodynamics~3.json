@@ -1,0 +1,16 @@
+{
+ "review": {
+  "status": "accepted",
+  "reviewer": "independent-review-PRREVIEW-HopfieldModelThermodynamics~3",
+  "head": "ff40931cb4c3ce763ff7d64ddbc25be5b477a459",
+  "pr": 3007,
+  "folder": "HopfieldModelThermodynamics",
+  "date": "2026-11-30",
+  "findings": 0,
+  "blocking": 0,
+  "corrections": 3,
+  "format_notes": 2,
+  "notes": "incremental re-review of 55 changed lines since af6708e: the added 'Prior formalization' passage of the scope section, README only. Every claim about the outside repositories was checked at the commits named (SpinGlass dc1d382: 14 declarations, no sorry or axiom, root imports, index; Refactor branch c001b46; HopfieldNet2 2be5b57; MCMC 581afc0); the four mathematical correspondences were recomputed (adversarial table). Previous R01 and C01 remain repaired. Seeded sample not in the changed passage. Automatic checks all passed; dependency check 0 problems; Suggested.lean elaborates with ten sorry warnings only; no change outside the folder. Talagrand's book not readable (locators checked against the repository only).",
+  "text": "138661a573dee310"
+ }
+}
