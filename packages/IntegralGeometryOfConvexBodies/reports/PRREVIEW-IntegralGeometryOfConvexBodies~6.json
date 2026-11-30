@@ -1,0 +1,16 @@
+{
+ "review": {
+  "status": "accepted",
+  "reviewer": "independent-review-PRREVIEW-IntegralGeometryOfConvexBodies~6",
+  "head": "519122a78bf84d7ecfb5d7183b5eb18c78cc67aa",
+  "pr": 3227,
+  "folder": "IntegralGeometryOfConvexBodies",
+  "date": "2026-11-30",
+  "findings": 0,
+  "blocking": 0,
+  "corrections": 0,
+  "format_notes": 0,
+  "notes": "incremental re-review of 5 changed lines since 62c5838. Checked: the previous small correction C01 is repaired by the new sentence of 7.2, which was computed on the empty set, d = 0, a convex body, the L-shape, two discs and the frame against eulerChar_spec and abs_convexRingExtension_intrinsicVolume_le; Suggested.lean unchanged and elaborates with 43 sorry warnings and no error; dependency check 0 problems; no change outside the folder; title and description still agree with the head. The seeded sample's locators (Schneider-Weil, Kiderlen, Adler-Taylor, Chiu-Stoyan-Kendall-Mecke) could not be read legally and are listed under Not verifiable. One automatic form check (closing section comment over #check lines) set aside as a false positive.",
+  "text": "1768fa542df8bc37"
+ }
+}
