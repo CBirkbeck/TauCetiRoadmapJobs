@@ -1,0 +1,20 @@
+schema = "tauceti-roadmap-sources/v1"
+roadmap = "TiltingTheory"
+
+[[source]]
+id = "KRS"
+authors = "Henning Krause"
+title = "Krull-Schmidt categories and projective covers"
+year = 2014
+arxiv = "1410.2822v1"
+locator_scheme = "theorem"
+locator = "Theorem 4.2"
+url = "https://arxiv.org/abs/1410.2822v1"
+fetched_from = "https://arxiv.org/pdf/1410.2822v1"
+fetched_at = "2026-11-30T13:29:55Z"
+sha256 = "afd7c90b0712933f0ff47945d34d626669c47e44b2dd5b8ce26f1c5ec1fafe65"
+licence_class = "open-repository"
+status = "certified"
+accessed = "2026-11-30"
+version_note = "arXiv v1"
+cited_for = ["T0.1"]
