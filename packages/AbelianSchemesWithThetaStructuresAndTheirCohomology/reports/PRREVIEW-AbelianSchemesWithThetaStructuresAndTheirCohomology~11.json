@@ -1,0 +1,16 @@
+{
+ "review": {
+  "status": "accepted",
+  "reviewer": "independent-review-PRREVIEW-AbelianSchemesWithThetaStructuresAndTheirCohomology~11",
+  "head": "1baa1adf9dbbf8e91fcb90b3e6fc70ab2d3f5a69",
+  "pr": 3298,
+  "folder": "ShortGRH/AbelianSchemesWithThetaStructuresAndTheirCohomology",
+  "date": "2026-11-30",
+  "findings": 0,
+  "blocking": 0,
+  "corrections": 0,
+  "format_notes": 1,
+  "notes": "incremental re-review of 87 changed lines since 9b3fcb6. Checked: the changed passages of the Summary, 9.8 (c), 10.1 (a), 10.11 (c) and 10.12, recomputed (adjoint, similitude factor, symmetry and positivity of h_J on an explicit n = 2 instance and in general; the jump and weight conventions on Q_l(-h) and the cyclotomic character; independence of the local datum); the sampled sections 9.8 and 10.1, the first against the formal statement it cites, the second against PELModuli M0.5 and M5.5 on main; 9 cross-roadmap citations resolved; the previous report's two small corrections (both repaired in the description) and its format note (carried); the pull request's text against the head; automatic checks all at 0 (the 25 sibling files reported outside the folder are the pull request's own); depcheck 0 problems; Suggested.lean elaborates with sorry as the only warning.",
+  "text": "c5c47c9531a937aa"
+ }
+}
