@@ -1,0 +1,16 @@
+{
+ "review": {
+  "status": "accepted",
+  "reviewer": "independent-review-PRREVIEW-AdelicUnitaryGroupsAndAlgebraicModularForms~10",
+  "head": "9b3fcb6ab3394c6a09f10a0ae1bd912581ac8f2b",
+  "pr": 3298,
+  "folder": "ShortGRH/AdelicUnitaryGroupsAndAlgebraicModularForms",
+  "date": "2026-11-30",
+  "findings": 0,
+  "blocking": 0,
+  "corrections": 0,
+  "format_notes": 0,
+  "notes": "incremental re-review of 0 changed lines since 11d52a8; the folder is unchanged, so the round read the pull request's title and description against the head: the two new suppliers (SmoothRepresentationsOfLocalGroups §SR.1.2, ReductiveGroupsPartII RG2.4.4, both resolved on main), the newly cited sections of existing suppliers, and the sections of this roadmap that seven sibling roadmaps newly cite all agree with the base-to-head comparison; 22 folders each gain a last comparison layer, 4 Suggested.lean files change (none here), no metadata.toml. One adversarial row computed for 8.4 (a), (b) on S3 with K of order 2. No seeded sample target falls in a changed passage. Automatic checks all pass; depcheck 0 problems, no UPWARD or CYCLE; Suggested.lean elaborates with exit 0 and no output (no declaration). The only change since 11d52a8 is five lines of the CrystallineRepresentationsAndKisinModules README, which do not mention this roadmap. Merge order after #3225 left to the human reviewers.",
+  "text": "4395d58f6a96d9bc"
+ }
+}
