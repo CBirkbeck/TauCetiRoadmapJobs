@@ -1,0 +1,16 @@
+{
+ "review": {
+  "status": "accepted",
+  "reviewer": "independent-review-PRREVIEW-RealFunctionsDerivativesAndVariation~7",
+  "head": "02288e197892aaeec9a75c5d46a7c1be6aa88115",
+  "pr": 2971,
+  "folder": "RealFunctionsDerivativesAndVariation",
+  "date": "2026-11-30",
+  "findings": 0,
+  "blocking": 0,
+  "corrections": 1,
+  "format_notes": 0,
+  "notes": "incremental re-review of 21 changed lines since 4d41a12. Checked: the previous small correction (repaired: Downstream consumers and Beyond this roadmap now name NonabsoluteIntegration); each clause of the two changed passages against NonabsoluteIntegration on main (one inexact clause, C01: the image estimate serves uniqueness, not the ACG* characterization); adversarial rows with computed values for 3.1, 2.2 and HasLusinN, which the changed text cites; the pull request's title and description against the head; dependency check 0 problems, no UPWARD or CYCLE; Suggested.lean elaborates with exit 0 and 50 sorry warnings only; nothing changed outside the folder. Seeded sample: no target falls in the changed passages; no source text could be read legally, so no locator is verified (reported under Not verifiable and to the human reviewers). One automatic check set aside as a false positive (section comment over the closing #check block).",
+  "text": "0a35b4070da6e3b1"
+ }
+}
