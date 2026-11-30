@@ -1,0 +1,16 @@
+{
+ "review": {
+  "status": "accepted",
+  "reviewer": "independent-review-PRREVIEW-BridgelandStability~2",
+  "head": "9f358897d3d14ab3d61a2ae68eee89d71ca6bbf1",
+  "pr": 3351,
+  "folder": "BridgelandStability",
+  "date": "2026-11-30",
+  "findings": 0,
+  "blocking": 0,
+  "corrections": 0,
+  "format_notes": 1,
+  "notes": "incremental re-review of 95 changed lines since 27fa8ec. Checked: R01-R04, C01-C02, N01-N02 of the previous review all repaired; the A2-quiver Check of 1.2 recomputed (Hom/Ext vanishing for every pair of slices, mono+epi non-iso); Lemma 5.2 in 2.2 against Bridgeland 2007 lines 572-580 and by the half-plane argument; Bayer Lemma 2.9 hypothesis against Bayer 2019 lines 177-181; exists_tStructure and exists_complexAddAction computed (aisle/coaisle/heart, ray condition, action axioms) and probed with one tactic (none closes); #check of the four theorems shows IsTriangulated, Module.Free, Module.Finite; Tau Ceti heart declarations and RankDegree confirmed on Tau Ceti main; Suggested.lean elaborates with sorry the only warning (4, all theorems); depcheck 0 problems, no UPWARD or CYCLE; TeX scanner hit at line 479 set aside (multi-line code span); pull request text not contradicted; no change outside the folder.",
+  "text": "d2b2cbd59a661a59"
+ }
+}
