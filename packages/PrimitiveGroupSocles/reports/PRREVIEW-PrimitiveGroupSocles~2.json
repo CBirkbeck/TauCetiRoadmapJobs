@@ -1,0 +1,26 @@
+{
+ "review": {
+  "status": "accepted",
+  "reviewer": "independent-review-PRREVIEW-PrimitiveGroupSocles~2",
+  "head": "37f2dec23c00f0a871f861bc77d39cf6352a91e3",
+  "pr": 3294,
+  "folder": "PrimitiveGroupSocles",
+  "date": "2026-11-30",
+  "findings": 0,
+  "blocking": 0,
+  "corrections": 2,
+  "format_notes": 1,
+  "notes": "Full review. Previous findings R01-R03 and corrections C01-C06 repaired; N01 (locators for sections 2.1, 3.1-3.3, 4.1-4.2, 5.2) repeated as a format note. Seeded sample: all 13 sections 1.1-5.2 recomputed (adversarial table with values), including the proof steps of Burnside's theorem; no source locator could be checked because none of the four cited texts is legally readable (listed under Not verifiable). Automatic checks all passed; dependency check 0 problems, no UPWARD or CYCLE; Suggested.lean elaborates with 23 sorry warnings only; 36 library names checked at the pins; one-tactic padding probe closes nothing (one declaration closes with a short term and has an unused primality hypothesis: C01; one has an unneeded transitivity hypothesis: C02). Overlap: finite socle alternatives owned by ArithmeticDynamicsPartII 7.5a and cited; FiniteGroupInvariants definitions cited; FiniteTwoTransitiveGroups is a consumer.",
+  "text": "cd006b92230281b5",
+  "carried": {
+   "from": "37f2dec23c00f0a871f861bc77d39cf6352a91e3",
+   "head": "24dc81aa42b5b655f8d32c94597e65829b37648f",
+   "findings": 2,
+   "lines": 26,
+   "folders": [
+    "PrimitiveGroupSocles"
+   ],
+   "corrections": true
+  }
+ }
+}
