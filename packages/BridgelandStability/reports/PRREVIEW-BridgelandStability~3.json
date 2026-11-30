@@ -1,0 +1,16 @@
+{
+ "review": {
+  "status": "accepted",
+  "reviewer": "independent-review-PRREVIEW-BridgelandStability~3",
+  "head": "06b2f2f02bd04d03c1c3df2f098317be76c82d82",
+  "pr": 3351,
+  "folder": "BridgelandStability",
+  "date": "2026-11-30",
+  "findings": 0,
+  "blocking": 0,
+  "corrections": 1,
+  "format_notes": 2,
+  "notes": "Full review. Seeded sample of 15 sections recomputed and checked against Bridgeland 2007 and 2008, Bayer 2019, Bayer-Macri-Stellari 2016, Huybrechts 2014 and Seidel-Thomas 2001 at their locators (31 locators); Happel-Reiten-Smalo and Kontsevich-Soibelman not read. Library names opened at the pinned Mathlib and Tau Ceti; the heart declarations and RankDegree confirmed on Tau Ceti main. EtaleDualityAndPerverseSheaves 2.3 and ZigzagPreprojective 8.2 resolved on main. Dependency check: 0 problems. Suggested.lean elaborates with four sorry warnings on theorems; one-tactic probe closes none. Automatic checks all passed; the signature comparison's dropped-binder leads are false positives.",
+  "text": "c2e62f1dd698031c"
+ }
+}
