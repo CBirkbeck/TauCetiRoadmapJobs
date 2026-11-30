@@ -1,0 +1,16 @@
+{
+ "review": {
+  "status": "accepted",
+  "reviewer": "independent-review-PRREVIEW-MatrixFunctionsAndMatrixEquations~3",
+  "head": "abc7f4e41b17f979dd6c8d4b196aeaf375ecfc63",
+  "pr": 3256,
+  "folder": "MatrixFunctionsAndMatrixEquations",
+  "date": "2026-11-30",
+  "findings": 0,
+  "blocking": 0,
+  "corrections": 2,
+  "format_notes": 1,
+  "notes": "incremental re-review of 147 changed lines since 61b7ff9. All eleven previous remarks (R01-R03, C01-C07, N01) verified repaired at this head. Changed passages recomputed: the convergent-partial-sums criterion of 2.1 and its Abel route, the three changed Checks of 2.1, 5.2 and 7.2, Rice's formula over RCLike, the proved Gramian sanity check, the new keldysh_global and the new route of keldysh_simple. Automatic checks all passed; dependency check 0 problems; Suggested.lean elaborates with sorry as the only warning (44 sorry, 3 proved); one-tactic probe on the two changed sorry statements closes neither. New citation of ChebyshevSeriesAndRationalApproximation 8.1-8.2 resolved at its open head. Seeded sample: no cited source readable legally (0 locators checked; GT tried again, no legal copy), reported under Not verifiable and to the human reviewers. Two small corrections (docstring list of prose headlines incomplete; order of left chains in the matrix form of 7.2) and one format note, none blocking.",
+  "text": "7828b0fa70e0638b"
+ }
+}
