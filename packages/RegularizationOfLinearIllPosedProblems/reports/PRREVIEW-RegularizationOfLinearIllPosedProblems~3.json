@@ -1,0 +1,16 @@
+{
+ "review": {
+  "status": "accepted",
+  "reviewer": "independent-review-PRREVIEW-RegularizationOfLinearIllPosedProblems~3",
+  "head": "f026bf5c4699832130acc78502e5acbb50330fe2",
+  "pr": 3239,
+  "folder": "RegularizationOfLinearIllPosedProblems",
+  "date": "2026-11-30",
+  "findings": 0,
+  "blocking": 0,
+  "corrections": 0,
+  "format_notes": 0,
+  "notes": "incremental re-review of 21 changed lines since e8728c4. Checked: both small corrections of the previous review repaired (the scope and downstream bullets now name BayesianInverseProblemsAndGaussianPriors, whose Layers 1, 3-5 and section 5.3 were resolved at its open head and whose alpha = gamma/c normalisation was recomputed against 4.1; the approximation-number contract now gives ApproximationNumber/Basic.lean, where singularValue is defined at line 77 of the pin). Suggested.lean elaborates (exit 0, 43 sorry warnings, nothing else); dependency check 0 problems, no UPWARD or CYCLE; automatic checks all passed; no change outside the folder; description agrees with the head. The seeded sample does not fall in the changed passages; the locators into Kress, Engl-Hanke-Neubauer and Hansen remain unreadable legally (for the human reviewers).",
+  "text": "0e436d3574ad94b8"
+ }
+}
