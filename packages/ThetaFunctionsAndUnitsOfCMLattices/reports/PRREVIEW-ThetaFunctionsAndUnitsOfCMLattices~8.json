@@ -1,0 +1,28 @@
+{
+ "review": {
+  "status": "accepted",
+  "reviewer": "independent-review-PRREVIEW-ThetaFunctionsAndUnitsOfCMLattices~8",
+  "head": "ec29acc8cf915b1fc223b14c985c13f98ea54ff2",
+  "pr": 3298,
+  "folder": "ShortGRH/ThetaFunctionsAndUnitsOfCMLattices",
+  "date": "2026-11-30",
+  "findings": 0,
+  "blocking": 0,
+  "corrections": 1,
+  "format_notes": 0,
+  "notes": "incremental re-review of 4 changed lines since f49cfb2: the previous C01 (Milne's definition of art, p. 76 not p. 78) is repaired in both places, checked against MilneCM line 3197 (page 76) and lines 3679-3680; of the seeded sample only 6.5 falls in the change. Title and description checked against the head: 22 layers, 122 sections, 243 paragraphs, the supplier list of this folder and the bullet for Layer 6 agree; one small correction (the description gives this roadmap's 5.4 as Kronecker's limit formula, which is 5.1). Automatic checks all passed; depcheck 0 problems; Suggested.lean elaborates with sorry as the only warning.",
+  "text": "1dbb0fd6b0e47784",
+  "carried": {
+   "from": "ec29acc8cf915b1fc223b14c985c13f98ea54ff2",
+   "head": "ec29acc8cf915b1fc223b14c985c13f98ea54ff2",
+   "findings": 1,
+   "lines": 0,
+   "folders": [],
+   "corrections": true
+  },
+  "rewrote": {
+   "from": "1dbb0fd6b0e47784",
+   "to": "1dbb0fd6b0e47784"
+  }
+ }
+}
