@@ -1,0 +1,16 @@
+{
+ "review": {
+  "status": "needs_changes",
+  "reviewer": "independent-review-PRREVIEW-ParametricApproximationAndModelReduction~2",
+  "head": "cef6aebe7eef1997f72e8208010fa70313f53edb",
+  "pr": 3325,
+  "folder": "ParametricApproximationAndModelReduction",
+  "date": "2026-11-30",
+  "findings": 2,
+  "blocking": 2,
+  "corrections": 4,
+  "format_notes": 4,
+  "notes": "incremental re-review of 2 changed lines since cba2635: one sentence added to README 2.3, Suggested.lean unchanged. Previous R01 (exists_eim_greedy false at X = Empty, M = 0; re-derived False in Lean at this head) and R02 (Besov headline needs tau < p) are not repaired and are carried. The new citation of CompressedSensingRecovery 2.2 was resolved at that roadmap's open head and compared numerically with 2.3 (the two statements differ in constant and range: small correction); the pull request's description checked against the head. Of the seeded sample only 2.3 falls in the change. Dependency check 0 problems; elaboration clean with 36 sorry warnings; automatic checks fail on form only (TeX syntax outside code spans, one pull-request number in the README).",
+  "text": "f4e11610b3298f07"
+ }
+}
