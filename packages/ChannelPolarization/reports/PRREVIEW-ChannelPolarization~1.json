@@ -1,0 +1,16 @@
+{
+ "review": {
+  "status": "accepted",
+  "reviewer": "independent-review-PRREVIEW-ChannelPolarization~1",
+  "head": "5bfa2bbe6b38f8688bf9a748d8efe77bbb43a680",
+  "pr": 3356,
+  "folder": "ChannelPolarization",
+  "date": "2026-11-30",
+  "findings": 0,
+  "blocking": 0,
+  "corrections": 4,
+  "format_notes": 2,
+  "notes": "Full review. All 15 sampled targets (1.1-1.7, 2.1-2.5, 3.1-3.3) checked against arXiv:0807.3917v5 and arXiv:0807.3806v3 at their locators; every locator agrees. Adversarial pass computed: 1.2-1.7 and 2.5 on 45 channels from the Lean definitions, 3.2 from the definition for n = 2, 3 against both digit orders, all Examples and Checks recomputed. Suggested.lean elaborates with 12 sorry warnings only; one-tactic probe closes none of the 12 theorems; 14 Mathlib names checked at the pin; ChannelCoding citations resolved at its open head (nine copied definitions identical); dependency check 0 problems; automatic checks all passed. Four small corrections (two route attributions, one route sentence false on probability-0 outputs, a definition count in the description) and two format notes. Outside Lean developments named in the README were not opened.",
+  "text": "835ca14664eb21ec"
+ }
+}
