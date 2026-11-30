@@ -1,0 +1,16 @@
+{
+ "review": {
+  "status": "accepted",
+  "reviewer": "independent-review-PRREVIEW-HolomorphicDiscreteSeriesOfUnitaryGroups~6",
+  "head": "6ebb9366ad3fbd84089a979a193837f287f92ab9",
+  "pr": 3298,
+  "folder": "ShortGRH/HolomorphicDiscreteSeriesOfUnitaryGroups",
+  "date": "2026-11-30",
+  "findings": 0,
+  "blocking": 0,
+  "corrections": 3,
+  "format_notes": 2,
+  "notes": "review of the change against main: 742 changed lines since 30bd232; checked the new Layer 9 (9.1-9.10) and the twenty In standard terms paragraphs by recomputing each proof route against Layers 1-8 (adversarial table with computed values); the record is kept (0 layers or items removed, no Layer 1-8 Needs line cites Layer 9); 22 cross-roadmap citations resolved on main or at this head; seeded sample of 15 targets: GGP arXiv v1 section 12 p. 44 read, the other Origin sources not legally readable (listed); depcheck 0 problems; the worker's automatic checks all passed (a manual rerun flagged the PR's own sibling folders, set aside); Suggested.lean unchanged, elaborates with only the sorry warning. Small corrections: 9.9 closing-paragraph exponents off by |R| when read with the Fock datum's shifts; Suggested.lean docstring silent on Layer 9; description does not name the added suppliers.",
+  "text": "47f01473324af2b2"
+ }
+}
