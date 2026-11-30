@@ -1,0 +1,16 @@
+{
+ "review": {
+  "status": "needs_changes",
+  "reviewer": "independent-review-PRREVIEW-CohomologyOfFunctorsOnTestRings~5",
+  "head": "53ce7227d78da1ac09614ca6088980ccfc0c6933",
+  "pr": 3298,
+  "folder": "ShortGRH/CohomologyOfFunctorsOnTestRings",
+  "date": "2026-11-30",
+  "findings": 1,
+  "blocking": 1,
+  "corrections": 2,
+  "format_notes": 1,
+  "notes": "review of the change against main: 582 changed lines since 30bd232. Checked every statement and proof route of the new Layer 8 (8.1-8.9) and every new In standard terms paragraph by computation. Checked against the cited supplier sections on main (PrismaticCohomology, ArcTopologyAndDescent, SchemeAndStackFoundations, EtaleCohomologyFoundations, IndexTheory, ComplexComparisonPartII, ComplexKahlerGeometry) and PadicComparisonForFunctorCohomology Layer 8 at this head; BM21 Prop 5.2, Lemma 5.3, Thm 5.4; Stacks 09YQ, 01KD-01KF; ShortProof IsGaloisCovering/IsTangentPoly; Mathlib pin. Record kept (7 layers, no item removed). Dependency check clean (0 problems); Suggested.lean unchanged and elaborates silently. Automatic checks: the outside-folder check is real (R01: umbrella tooling and umbrellas/GRH.toml); the process-word hit at README line 1148 was set aside as a false positive. Sample targets 2.2, 2.5, 2.7, 4.1, 6.3, 7.3, 7.4 are outside the change. Mathematics sound; the only blocking item is the tooling change outside the roadmap folders.",
+  "text": "3ae778f1ba2fd86d"
+ }
+}
