@@ -1,0 +1,16 @@
+{
+ "review": {
+  "status": "needs_changes",
+  "reviewer": "independent-review-PRREVIEW-LocallyCompactAbelianGroups~1",
+  "head": "7432f87d1a2421b074cd589506ea6e258acfed70",
+  "pr": 3280,
+  "folder": "LocallyCompactAbelianGroups",
+  "date": "2026-11-29",
+  "findings": 4,
+  "blocking": 4,
+  "corrections": 8,
+  "format_notes": 4,
+  "notes": "Full review. Adversarial pass over every README theorem, Check and worked example and all 79 Suggested.lean declarations (no false mathematics found). Seeded sample of 15 sections: only Bruhat 1961 (Numdam) was legally readable and was checked (§2.7, §1.7); Hewitt-Ross, Rudin, Deitmar-Echterhoff, Morris, Armacost, Reiter-Stegeman, Bourbaki, Weil 1953/1964, Moskowitz 1967 and van Kampen 1935 not verifiable. 52 cited Mathlib names elaborated at the pin; 9 cited Tau Ceti declarations and 5 files absent at the pinned Tau Ceti (R01). Cross-roadmap citations to VonNeumannAlgebras L11, BanachAlgebras 7.5, AnalyticNumberTheoryPartII 5.3g/h/k, HeisenbergImprimitivity 2.1/2.3, ArithmeticStatisticsPartVII, ArithmeticGaloisDuality, OperatorKTheory, CompactGroups L5 resolved on main. Dependency check: 0 problems. Elaboration: 70 sorry warnings only; repaired copy (no set_option, def fields proved, public import Mathlib) elaborates with 65; drafts of the absent 2.7/4.4/4.5 headlines elaborate. Automatic checks: set_option, sorry in def bodies and import form confirmed real (R02, R03, N01); undeclared-name flags subsumed in R01; none set aside.",
+  "text": "f3b91bb5ebda4332"
+ }
+}
