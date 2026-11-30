@@ -1,0 +1,48 @@
+schema = "tauceti-roadmap-sources/v1"
+roadmap = "NonnegativePolynomialsAndSumsOfSquares"
+
+[[source]]
+id = "Tan2018"
+authors = "Ze Kang Tan"
+title = "Degree bound of Pólya Positivstellenstaz"
+year = 2018
+arxiv = "1802.02752v1"
+locator_scheme = "equation"
+locator = "(1)-(2)"
+url = "https://arxiv.org/abs/1802.02752v1"
+fetched_from = "https://arxiv.org/pdf/1802.02752v1"
+fetched_at = "2026-11-30T21:53:46Z"
+sha256 = "4d687b2129a9dd55e68cf824ddc59b18f23e3c704c2ac746fea528415c48e9e9"
+licence_class = "open-repository"
+status = "certified"
+accessed = "2026-11-30"
+version_note = "arXiv v1"
+cited_for = ["4.1"]
+
+[[source]]
+id = "Reznick2000"
+locator_scheme = "section"
+locator = "§5b"
+url = "https://reznick.web.illinois.edu/hil17.pdf"
+fetched_from = "https://reznick.web.illinois.edu/hil17.pdf"
+fetched_at = "2026-11-30T22:02:24Z"
+sha256 = "35fb2b6a29df8218f2e607fb943c9a7a201f8237596f496675c269eea2526f1a"
+licence_class = "author-page"
+status = "certified"
+accessed = "2026-11-30"
+cited_for = ["1.1"]
+
+[[source]]
+id = "PowersReznick2001"
+authors = "Victoria Powers, Bruce Reznick"
+title = "A new bound for Pólya's Theorem with applications to polynomials positive on polyhedra"
+year = 2001
+venue = "Journal of Pure and Applied Algebra 164"
+doi = "10.1016/S0022-4049(00)00155-9"
+locator_scheme = "theorem"
+locator = "Theorem 1"
+url = "https://doi.org/10.1016/S0022-4049(00)00155-9"
+licence_class = "none"
+status = "uncertified"
+version_note = "paywalled; cited by its locator without the text"
+cited_for = ["4.1"]
