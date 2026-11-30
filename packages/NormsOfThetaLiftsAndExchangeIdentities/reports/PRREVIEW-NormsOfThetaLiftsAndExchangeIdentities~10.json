@@ -1,0 +1,27 @@
+{
+ "review": {
+  "status": "accepted",
+  "reviewer": "independent-review-PRREVIEW-NormsOfThetaLiftsAndExchangeIdentities~10",
+  "head": "7660caf4ed152c9480d2b20e1493dc9156d28b6c",
+  "pr": 3298,
+  "folder": "ShortGRH/NormsOfThetaLiftsAndExchangeIdentities",
+  "date": "2026-11-30",
+  "findings": 0,
+  "blocking": 0,
+  "corrections": 3,
+  "format_notes": 0,
+  "notes": "review of the change against main: 287 changed lines since 30bd232. Folder unchanged since the previous review's head; its two small corrections are unrepaired and repeated, one added (a new supplier, PadicFamilies, not named in the description). Recomputed 8.1 (a)-(d) and 8.2 (a), (b) on instances, the In standard terms paragraphs of 1.4, 2.3, 2.5, 6.3 and the Conventions additions; resolved 26 cross-roadmap citations at this head and on main; record against the merge base intact (7 layers, no heading removed). Dependency check: 0 problems. Suggested.lean elaborates with no output and declares nothing. Automatic checks: only the TeX-syntax scanner fired, false positives (code spans across line breaks). Seeded sample: its sections cite only [ShortProof], not readable through the sources service; Rallis (1984b) read for 2.3.",
+  "text": "dcc6604f8b63abc6",
+  "carried": {
+   "from": "7660caf4ed152c9480d2b20e1493dc9156d28b6c",
+   "head": "c3c0629abb684b8af17cd778cb54bb65607abb86",
+   "findings": 3,
+   "lines": 18,
+   "folders": [
+    "ShortGRH/NormsOfThetaLiftsAndExchangeIdentities"
+   ],
+   "corrections": true,
+   "onto": "a9a922bba34ae5345751db15fd8e7b7878361af1"
+  }
+ }
+}
