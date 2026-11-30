@@ -1,0 +1,16 @@
+{
+ "review": {
+  "status": "accepted",
+  "reviewer": "independent-review-PRREVIEW-PerfectSamplingAndMixingTimes~1",
+  "head": "bf5911bcada2326141ed9d67c618ec1b048f553c",
+  "pr": 3332,
+  "folder": "PerfectSamplingAndMixingTimes",
+  "date": "2026-11-30",
+  "findings": 0,
+  "blocking": 0,
+  "corrections": 1,
+  "format_notes": 2,
+  "notes": "Full review. Seeded sample 1.1-3.1: all nine targets recomputed (hand computation; exact enumeration for 1.3, 1.4 with the Lean convention sigma * Fin.cycleRange k for n <= 4, and the range identity of 2.4 on all noise words of length <= 10). Locators read in Levin-Peres (Example 6.10, Definition 6.13, Propositions 6.14 and 6.21, Example 6.15, Notes to Chapter 6, Example 22.8) and Wilson arXiv:math/9910050 Section 3; Propp-Wilson 1996 could not be read legally (paywalled, preprint not fetched), listed under Not verifiable and asked as a question. Automatic checks all passed, none set aside; dependency check 0 problems; Suggested.lean elaborates with 11 sorry warnings only; one-tactic probe closes no theorem; 14 library declarations opened at the pins; supplier citations resolved against MarkovChainMixing on main and CouplingFromThePast at its open head.",
+  "text": "d817fe0d30cfb062"
+ }
+}
