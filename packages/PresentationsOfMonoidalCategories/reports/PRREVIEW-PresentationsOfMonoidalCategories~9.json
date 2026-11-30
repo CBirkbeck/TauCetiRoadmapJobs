@@ -1,0 +1,16 @@
+{
+ "review": {
+  "status": "accepted",
+  "reviewer": "independent-review-PRREVIEW-PresentationsOfMonoidalCategories~9",
+  "head": "9ecf0b692fe6e0b2497dfcc1412b123f5c5e3e6b",
+  "pr": 3307,
+  "folder": "PresentationsOfMonoidalCategories",
+  "date": "2026-11-30",
+  "findings": 0,
+  "blocking": 0,
+  "corrections": 2,
+  "format_notes": 0,
+  "notes": "review of the change against main: 2 changed lines since 699d335. Checked the one changed contract line: IsSplitSimpleFamily.exists_homDual resolves to PivotalSpherical 3.3 on main (README 160, Suggested.lean 89), is absent from the pinned Tau Ceti and Mathlib, and was tested on X = S+S, X = S_j, R = 0, for direction and for generality against 2.1-2.2. The earlier remark about b.homDual is repaired. The record keeps every layer and id. The PR text matches the head. Gate rerun all 0 OK; depcheck 0 problems; Suggested.lean unchanged, elaborates with 2 sorry warnings. The seeded sample lies outside the changed text. Two untouched-text corrections: the Layer 0 triangle example (counterexample over Q) and 'proposed' Ocneanu rigidity roadmap.",
+  "text": "2ab232e924bbc20e"
+ }
+}
