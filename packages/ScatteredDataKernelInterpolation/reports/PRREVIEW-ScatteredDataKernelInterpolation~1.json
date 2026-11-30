@@ -1,0 +1,16 @@
+{
+ "review": {
+  "status": "needs_changes",
+  "reviewer": "independent-review-PRREVIEW-ScatteredDataKernelInterpolation~1",
+  "head": "7c6ac355b6d370a3e3e30d25b2a2b51a33905828",
+  "pr": 3241,
+  "folder": "ScatteredDataKernelInterpolation",
+  "date": "2026-11-30",
+  "findings": 5,
+  "blocking": 5,
+  "corrections": 3,
+  "format_notes": 2,
+  "notes": "Full review. Adversarial pass over every statement with computed values (32 table rows); all stated theorems held on the instances tried; four false sentences beside the results (summary, two Checks of 1.4, route of 3.2) and one shared ownership with open SecondOrderRandomFields (#3226). Seeded sample of 15 targets: no locator could be checked, since Wendland 2004, Fornberg-Flyer 2015 and Plonka-Potts-Steidl-Tasche 2018 are not legally readable (listed under Not verifiable). Suggested.lean elaborated at the pins with 32 sorry warnings only; one-tactic probe closed none of the 32; a Lean probe confirmed the counterexample of R02. Dependency check: 0 problems; all cross-roadmap citations resolved on main (SpecialFunctionsMotionGroupsBessel is on main, not open). Automatic checks: TeX syntax and pull-request numbers became format notes and C01; the empty-section-header check was set aside.",
+  "text": "be58c6815bb6aa29"
+ }
+}
