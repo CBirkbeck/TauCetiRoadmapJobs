@@ -1,0 +1,16 @@
+{
+ "review": {
+  "status": "accepted",
+  "reviewer": "independent-review-PRREVIEW-FunctorOfPoints~3",
+  "head": "684de563c4452781b390637b980cf2141717d446",
+  "pr": 2465,
+  "folder": "FunctorOfPoints",
+  "date": "2026-11-30",
+  "findings": 0,
+  "blocking": 0,
+  "corrections": 6,
+  "format_notes": 4,
+  "notes": "Full re-review. Previous findings R01-R12 checked passage by passage: ten repaired, two partly (form only). Seeded sample of 15 targets plus all headline statements: 16 source locators read in the text (14 Stacks tags, Strickland Definition 2.42 and Proposition 3.3); Demazure-Gabriel, Jantzen, Eisenbud-Harris, EGA II, BLR not readable. 46 library declarations opened at the pins, 17 cross-roadmap citations resolved. Suggested.lean elaborates with sorry the only warning; one-tactic probe closes nothing; dependency check 0 problems; targeted build passes; one form check failed (three backticked names: two are library declarations, set aside; one is a proposed name, format note).",
+  "text": "ac94c6a40bd5e565"
+ }
+}
