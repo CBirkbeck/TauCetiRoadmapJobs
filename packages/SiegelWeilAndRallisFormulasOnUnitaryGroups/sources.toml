@@ -1,0 +1,36 @@
+schema = "tauceti-roadmap-sources/v1"
+roadmap = "SiegelWeilAndRallisFormulasOnUnitaryGroups"
+
+[[source]]
+id = "Wu2013"
+authors = "Chenyan Wu"
+title = "Irreducibility of Theta Lifting for Unitary Groups"
+year = 2013
+arxiv = "1409.0770v1"
+locator_scheme = "theorem"
+locator = "Proposition 3.1"
+url = "https://arxiv.org/abs/1409.0770v1"
+fetched_from = "https://arxiv.org/pdf/1409.0770v1"
+fetched_at = "2026-11-30T05:11:22Z"
+sha256 = "10c77933acca181c29d401e30c9b3885358844806dcb2f71dcdd5f84737d2e25"
+licence_class = "open-repository"
+status = "certified"
+accessed = "2026-11-30"
+version_note = "arXiv v1"
+cited_for = ["6.8"]
+
+[[source]]
+id = "Rallis1984Howe"
+authors = "Stephen Rallis"
+title = "On the Howe duality conjecture"
+year = 1984
+locator_scheme = "theorem"
+locator = "Theorem I.1.1"
+url = "http://www.numdam.org/item/CM_1984__51_3_333_0/"
+fetched_from = "https://www.numdam.org/item/CM_1984__51_3_333_0.pdf"
+fetched_at = "2026-11-30T05:11:29Z"
+sha256 = "1314569a6f1972aea916e4f3a110d26017b95f413671b0e64f4afa0e6c22653c"
+licence_class = "open-repository"
+status = "certified"
+accessed = "2026-11-30"
+cited_for = ["6.8"]
