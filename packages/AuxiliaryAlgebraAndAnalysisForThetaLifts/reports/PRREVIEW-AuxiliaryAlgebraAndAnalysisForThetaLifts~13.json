@@ -1,0 +1,28 @@
+{
+ "review": {
+  "status": "accepted",
+  "reviewer": "independent-review-PRREVIEW-AuxiliaryAlgebraAndAnalysisForThetaLifts~13",
+  "head": "c9858498d405fae78eef3cb7d22aaa3706b973d1",
+  "pr": 3298,
+  "folder": "ShortGRH/AuxiliaryAlgebraAndAnalysisForThetaLifts",
+  "date": "2026-11-30",
+  "findings": 0,
+  "blocking": 0,
+  "corrections": 1,
+  "format_notes": 1,
+  "notes": "incremental re-review of 0 changed lines since 9b3fcb6; the title and the full description were read against the diff from the merge base and this head: 9 sentences bearing on this roadmap checked (Layer 4, the supplier gained, the sections of ModularCharactersAndBlocks, the 2.2 remark, five Suggested.lean docstrings, 22 roadmaps, 122 sections), one count wrong (247 paragraphs In standard terms; 243 at the head: C01). Adversarial rows computed for 4.1 (a), 4.1 (c)-(d) and 4.2 (b). Automatic checks all passed; dependency check 0 problems; Suggested.lean elaborates with 12 sorry warnings only. Seeded sample: no target falls in a changed passage. Format note on the Tamagawa locator carried.",
+  "text": "3c726a5f2cd50034",
+  "carried": {
+   "from": "c9858498d405fae78eef3cb7d22aaa3706b973d1",
+   "head": "c9858498d405fae78eef3cb7d22aaa3706b973d1",
+   "findings": 1,
+   "lines": 0,
+   "folders": [],
+   "corrections": true
+  },
+  "rewrote": {
+   "from": "c5c47c9531a937aa",
+   "to": "3c726a5f2cd50034"
+  }
+ }
+}
