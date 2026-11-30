@@ -1,0 +1,16 @@
+{
+ "review": {
+  "status": "needs_changes",
+  "reviewer": "independent-review-PRREVIEW-LocallyConvexDuality~13",
+  "head": "d28018da6d9e1250357d9107bbe84855d09c10e0",
+  "pr": 3281,
+  "folder": "LocallyConvexDuality",
+  "date": "2026-11-29",
+  "findings": 5,
+  "blocking": 5,
+  "corrections": 3,
+  "format_notes": 3,
+  "notes": "Full review at d28018d. Seeded sample 0.1, 1.4, 1.5, 2.2, 2.6, 2.7, 3.1, 3.5, 3.6, 4.3, 5.1, 5.2, 6.1, 6.2, 6.4: ds1949 (§§2, 3, 8, 9; Props 2, 4, 10, 11; Th. 1), bourbaki1950 (lines 38-39, 154-160) and grothendieck1952 (cross-references into Grothendieck 1955 and 1954) read; the books, Grothendieck 1954/1955, Palamodov 1971 and Wengenroth 1996 are not legally readable (listed). Automatic checks: targeted build passes; the set_option, import form and one undeclared code-font name confirmed; dependency check on the candidate order 0 problems. lake env lean: exit 0, 54 sorry warnings only; the one-tactic probe closes none, polarTopology_finite closes in two lines. In scratch copies: Lean derives False from IsFinalLocallyConvex.continuous_iff (R01), and the section 6.5 Palamodov criterion is statable at the pin (R05). 22 cited Tau Ceti names and 6 files absent at pin 2fd255d (R02). 12 cross-roadmap citations resolved on main; overlap with Hyperfunctions section 2.0e (R04).",
+  "text": "44beebd153a1ccf2"
+ }
+}
