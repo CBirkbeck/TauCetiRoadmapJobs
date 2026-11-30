@@ -1,0 +1,16 @@
+{
+ "review": {
+  "status": "needs_changes",
+  "reviewer": "independent-review-PRREVIEW-KLRAlgebras~3",
+  "head": "a2e87585501d23efabdd43104bfc7f3a19a06637",
+  "pr": 3242,
+  "folder": "KLRAlgebras",
+  "date": "2026-11-30",
+  "findings": 3,
+  "blocking": 3,
+  "corrections": 5,
+  "format_notes": 2,
+  "notes": "Full review. All 13 sampled sections checked; 35 locators read in Kang-Kashiwara, Khovanov-Lauda I and II, both Rouquier papers and Brundan 2016 (all found); Lusztig Cor. 3.1.9 and KMPY Prop. B.1 not readable. 27 library declarations opened at the pins; supplier sections of KacMoody, QuantumEnvelopingAlgebras and GrothendieckEulerForms resolved on main. Dependency check clean (0 problems). Suggested.lean elaborates with 12 sorry warnings only. Findings: false isomorphism in Kato's theorem (0.3); demazure defined as sorry and a sorry inside Seq.swap; V(Lambda), the divided-power form of f and V_A(Lambda) owned also by open KacMoodyPartII (#3308). Automatic checks: the sorry-in-definition check is real (R02); the TODO word and the four Provenance names were set aside as false positives.",
+  "text": "29dd7c8bdbf1985b"
+ }
+}
