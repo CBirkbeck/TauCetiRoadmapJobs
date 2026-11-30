@@ -1,0 +1,27 @@
+{
+ "review": {
+  "status": "accepted",
+  "reviewer": "independent-review-PRREVIEW-ZeroFreeRegionsAndPrimesInShortWindows~7",
+  "head": "b61272b552f5e7841b94678c3508a07bd302f3fd",
+  "pr": 3298,
+  "folder": "ShortGRH/ZeroFreeRegionsAndPrimesInShortWindows",
+  "date": "2026-11-30",
+  "findings": 0,
+  "blocking": 0,
+  "corrections": 4,
+  "format_notes": 1,
+  "notes": "review of the change against main: 356 changed lines since 30bd232. Checked: every statement of the new Layer 4 (4.1-4.4), the five In standard terms paragraphs and the amended sentences of 1.4, 2.1, 3.2, 3.5, recomputed against 22 supplier sections on main and 12 Mathlib declarations at the pin; theta transformation of 4.4 (c) verified numerically for four complex characters; exponents of 4.3 recomputed. The folder text is unchanged since the previous review, which had no finding; its four small corrections, format note and question stand. Seeded sample: all 15 sections fall under the adversarial table where changed or affected; no source locator could be checked against a text (Montgomery-Vaughan, Jutila, Heath-Brown have no legal copy; Davenport has no locator). Automatic checks all passed; dependency check 0 problems; Suggested.lean elaborates with six sorry warnings only, unchanged by the pull request, one-tactic probe closes none. Left to humans: the most-cited source was not read; 4.1 (c) names AnalyticNumberTheoryPartI 0.34 as a supposition only.",
+  "text": "306953b88e8e0540",
+  "carried": {
+   "from": "b61272b552f5e7841b94678c3508a07bd302f3fd",
+   "head": "9e43b4f8f9414e543a2e8d56d290b4d787c20312",
+   "findings": 4,
+   "lines": 50,
+   "folders": [
+    "ShortGRH/ZeroFreeRegionsAndPrimesInShortWindows"
+   ],
+   "corrections": true,
+   "onto": "7c9eae688809562e194db588695e92094bbbf311"
+  }
+ }
+}
