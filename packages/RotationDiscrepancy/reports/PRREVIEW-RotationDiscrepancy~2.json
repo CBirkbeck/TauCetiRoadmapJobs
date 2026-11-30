@@ -1,0 +1,16 @@
+{
+ "review": {
+  "status": "accepted",
+  "reviewer": "independent-review-PRREVIEW-RotationDiscrepancy~2",
+  "head": "a9a0ff5c92255cbe89affceed57fc59c287b7ebc",
+  "pr": 3248,
+  "folder": "RotationDiscrepancy",
+  "date": "2026-11-30",
+  "findings": 0,
+  "blocking": 0,
+  "corrections": 3,
+  "format_notes": 2,
+  "notes": "incremental re-review of 98 changed lines since 199e365. Checked: each of the eight previous remarks against this head (R01, R02, C01, C03, N02, N03 repaired; C02 partly, carried as a small correction; N01 carried as a format note); the changed passages (summary bound and Schmidt sentence, Needs lines of 1.1, 1.3, 1.4, 3.2, the Equidistribution contract, the moved partQuot_goldenRatio, the renamed badly-approximable statement); Equidistribution 3.1, 3.2, 3.5 resolved on main; elaboration of Suggested.lean (16 sorry warnings, no error) and #check of the five changed statements; one-tactic probe of the moved statement; recomputation of the digit and quotient bounds and the golden bound for phi and sqrt 2, N < 400 and N = 1000; dependency check (0 problems); overlap with CircleHomeomorphismsAndDenjoy read; pull request description against the head. The seeded sample's locators are unchanged by the diff; Niederreiter's text remains unreadable legally. Automatic checks: import form (format note), three supplier names set aside as false positives.",
+  "text": "edfa1a0a7dcab64a"
+ }
+}
