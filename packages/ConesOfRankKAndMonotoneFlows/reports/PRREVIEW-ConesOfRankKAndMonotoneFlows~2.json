@@ -1,0 +1,26 @@
+{
+ "review": {
+  "status": "accepted",
+  "reviewer": "independent-review-PRREVIEW-ConesOfRankKAndMonotoneFlows~2",
+  "head": "a5e2772a4657092d230ca90f244ad93d2828c375",
+  "pr": 3295,
+  "folder": "ConesOfRankKAndMonotoneFlows",
+  "date": "2026-11-30",
+  "findings": 0,
+  "blocking": 0,
+  "corrections": 2,
+  "format_notes": 1,
+  "notes": "Full review. Both findings and all corrections of the previous review are repaired at this head. Seeded sample: all 13 sections (1.1-5.2) recomputed; 23 locators of FengWangWu2017 read at the text; Sanchez 2009 is paywalled (uncertified) and not verifiable. 17 Mathlib and 3 Tau Ceti declarations opened at the pins; PoincareBendixson 1.1, 1.2, 2.1, 2.3, 3.1, 5.3, 5.5 resolved at its open head. Automatic checks all passed; dependency check 0 problems; Suggested.lean elaborates with 22 sorry warnings only; one-tactic probe closes no theorem. Two small corrections (summary quadratic-cone headline omits finite dimension; unused Lean hypotheses) and one format note. For the human reviewers: Sanchez 2009 unread.",
+  "text": "0447ceb28beb9791",
+  "carried": {
+   "from": "a5e2772a4657092d230ca90f244ad93d2828c375",
+   "head": "d68f5bf9d2af1c0c2ffa60453a6bb2a5613ab51c",
+   "findings": 2,
+   "lines": 27,
+   "folders": [
+    "ConesOfRankKAndMonotoneFlows"
+   ],
+   "corrections": true
+  }
+ }
+}
