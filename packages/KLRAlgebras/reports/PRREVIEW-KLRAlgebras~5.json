@@ -1,0 +1,16 @@
+{
+ "review": {
+  "status": "accepted",
+  "reviewer": "independent-review-PRREVIEW-KLRAlgebras~5",
+  "head": "ec59b0fce45e05e98f55d1f3125c1619e08dd741",
+  "pr": 3242,
+  "folder": "KLRAlgebras",
+  "date": "2026-11-30",
+  "findings": 0,
+  "blocking": 0,
+  "corrections": 2,
+  "format_notes": 3,
+  "notes": "Full review of a repaired head. All three findings and seven remarks of the previous review are repaired. Seeded sample (0.1, 0.2, 0.3, 1.1, 1.2, 1.3, 4.1, 4.2, 4.3, 5.1, 5.2, 6.1, 6.2) and all Lean headlines recomputed, 28 table rows with values; 46 source locators checked against the text in 7 sources (Khovanov-Lauda I and II, Rouquier 2008 and 2012, Kang-Kashiwara, Brundan 2016, Webster); 24 library declarations opened at the pins; citations of KacMoody, QuantumEnvelopingAlgebras, GrothendieckEulerForms (main) and KacMoodyPartII (open head) resolved. Dependency check: 0 problems, no UPWARD or CYCLE. Suggested.lean elaborates with 17 sorry warnings on theorems only; one-tactic probe closes none. Automatic checks: two form checks set aside as false positives (the word TODO describing Mathlib's file; five names of the external formalization in the Provenance table). One source error and two misprints recorded for Khovanov-Lauda I. Not verified: the external repositories under Provenance, and four texts cited for background only.",
+  "text": "fe40fc0c1e42c45a"
+ }
+}
