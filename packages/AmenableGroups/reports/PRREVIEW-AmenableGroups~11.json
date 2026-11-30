@@ -1,0 +1,16 @@
+{
+ "review": {
+  "status": "accepted",
+  "reviewer": "independent-review-PRREVIEW-AmenableGroups~11",
+  "head": "8ddfa10115635e252addae0c3cc2410a8d6d4340",
+  "pr": 3268,
+  "folder": "AmenableGroups",
+  "date": "2026-11-30",
+  "findings": 0,
+  "blocking": 0,
+  "corrections": 2,
+  "format_notes": 1,
+  "notes": "incremental re-review of 0 changed lines since 8ddfa10; this round read the pull request's title and description against the head and the folder's change against the base (7 declarations and 10 headings added, none removed). Two small corrections to the description: the new Provenance section and three references are unstated; the consumer sentence names one open roadmap (PolynomialOrbitsAndCubeGroups) whose Needs cite only 9.6. One format note carried on untouched text. Seeded sample: no target lies in a changed passage. Automatic checks all passed; depcheck 0 problems, no UPWARD or CYCLE; Suggested.lean elaborates with nine sorry warnings only; elaborated signatures compared with the description. Adversarial table has computed rows for 9.2, 9.4, 9.6 and the consumer citation.",
+  "text": "4b2990d8775c2248"
+ }
+}
