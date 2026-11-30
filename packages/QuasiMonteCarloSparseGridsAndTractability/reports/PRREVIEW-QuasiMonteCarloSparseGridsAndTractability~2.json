@@ -1,0 +1,16 @@
+{
+ "review": {
+  "status": "accepted",
+  "reviewer": "independent-review-PRREVIEW-QuasiMonteCarloSparseGridsAndTractability~2",
+  "head": "7e76ac4f36aec9d1208253077169e90188664530",
+  "pr": 3238,
+  "folder": "QuasiMonteCarloSparseGridsAndTractability",
+  "date": "2026-11-30",
+  "findings": 0,
+  "blocking": 0,
+  "corrections": 3,
+  "format_notes": 2,
+  "notes": "Full re-review. The three findings, five corrections and six notes of the review at d3661d1 are repaired. Seeded sample: 1.1-1.3, 2.4, 6.2, 6.3 checked against Caflisch and Bungartz-Griebel (24 locators read at their authors' pages; one page off by one); 2.1, 3.2, 3.4, 4.1-4.4, 5.1, 5.2 rest on Dick-Kuo-Sloan and Novak-Wozniakowski, which could not be read legally (listed under Not verifiable and for the human reviewers). Adversarial table with computed values for every statement; changed Checks recomputed (Hlawka-Zaremba identity -0.01038293 on both sides, D* 0.36, tensor counts, lattice values 0.00979453 and 0.00542482, dimension formulas). Automatic checks all passed; depcheck 0 problems; Suggested.lean elaborates with 42 sorry warnings only; one-tactic probe closes none of the 42 theorems; elaborated binders compared for 101 declarations. Overlap check against five open and four main roadmaps: nothing owned twice.",
+  "text": "00a9a9822f584a3d"
+ }
+}
