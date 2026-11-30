@@ -1,0 +1,16 @@
+{
+ "review": {
+  "status": "accepted",
+  "reviewer": "independent-review-PRREVIEW-QueueingNetworksAndReversibility~1",
+  "head": "fd0c615efbb36a9b5ff1cf5654867c18459a3520",
+  "pr": 3279,
+  "folder": "QueueingNetworksAndReversibility",
+  "date": "2026-11-30",
+  "findings": 0,
+  "blocking": 0,
+  "corrections": 2,
+  "format_notes": 3,
+  "notes": "Full review. All ten sampled targets and all 13 theorems of Suggested.lean checked by exact rational computation at degenerate and worked instances (values in the report's table); every README Check recomputed. Kelly Chapter 1 and Adan-Resing 7.5 read at their locators (7 locators); Kelly Chapters 2 and 3 (19 locators) not readable from a legal copy and listed as not verifiable. Suggested.lean elaborates with 13 sorry warnings only; one-tactic probe closes none; 27 library names and 14 cross-roadmap citations resolved; dependency check 0 problems; automatic checks all passed; overlap read against QueueingModels, TimeReversalOfMarkovChains, ContinuousTimeMarkovChains: nothing shared.",
+  "text": "72285eacec08c97c"
+ }
+}
