@@ -1,0 +1,15 @@
+schema = "tauceti-roadmap-sources/v1"
+roadmap = "CardinalInvariantsOfTopologicalSpaces"
+
+[[source]]
+id = "Juhasz1983"
+locator_scheme = "theorem"
+locator = "2.15"
+url = "https://ir.cwi.nl/pub/12982"
+fetched_from = "https://ir.cwi.nl/pub/12982/12982D.pdf"
+fetched_at = "2026-11-30T21:32:34Z"
+sha256 = "16620170cee81d604421ad2e251da70d80b6d02865b3cf6d08e75d18b166a7e9"
+licence_class = "institutional"
+status = "certified"
+accessed = "2026-11-30"
+cited_for = ["2.1"]
