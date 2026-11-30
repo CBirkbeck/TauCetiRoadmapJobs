@@ -1,0 +1,16 @@
+{
+ "review": {
+  "status": "accepted",
+  "reviewer": "independent-review-PRREVIEW-CircleHomeomorphismsAndDenjoy~1",
+  "head": "a9802f84700cdf0cbbabd3093dfefa7beb772ae8",
+  "pr": 3338,
+  "folder": "CircleHomeomorphismsAndDenjoy",
+  "date": "2026-11-30",
+  "findings": 0,
+  "blocking": 0,
+  "corrections": 3,
+  "format_notes": 2,
+  "notes": "Full review. Sample: all eleven targets 1.1-4.3 read against Navas (arXiv:math/0607481v3) at 14 locators, all confirmed; Denjoy 1932 not read (cited through Navas). Adversarial table computed for every target and definition (degenerate cases, the non-coprime counterexample to 2.2, exact recount of the 2.2 combinatorial Check, numerical test of 4.1 on an Arnold map). 26 Mathlib declarations opened at the pin; pinned Tau Ceti has none of the roadmap's objects. Cross-roadmap citations resolved on main; closest roadmaps read (RotationDiscrepancy, PoincareBendixson, MathematicalBilliards, ClassicalErgodicTheory, IntegrableSystems). Dependency check: 0 problems. Automatic checks all passed; Suggested.lean elaborates with sorry as the only warning; one-tactic probe (rfl, simp, infer_instance, decide) closes none of the 11 theorems. Two source issues recorded for Navas. Note for the operator: the sources service, run as the brief gives it, created the package's sources.toml with one entry (Navas2011); the review made no other manifest edit.",
+  "text": "07a59655d0df5751"
+ }
+}
