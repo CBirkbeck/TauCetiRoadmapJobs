@@ -1,0 +1,27 @@
+{
+ "review": {
+  "status": "accepted",
+  "reviewer": "independent-review-PRREVIEW-CohomologyOfFunctorsOnTestRings~7",
+  "head": "7660caf4ed152c9480d2b20e1493dc9156d28b6c",
+  "pr": 3298,
+  "folder": "ShortGRH/CohomologyOfFunctorsOnTestRings",
+  "date": "2026-11-30",
+  "findings": 0,
+  "blocking": 0,
+  "corrections": 2,
+  "format_notes": 1,
+  "notes": "review of the change against main: 591 changed lines since 30bd232. Checked: every statement and route of the new Layer 8 (8.1-8.9) and every 'In standard terms' paragraph, with computed instances in the adversarial table; the previous review's finding (tooling files outside the roadmap folders) and its two corrections and format note, all repaired at this head; the seeded sample where it falls in the change (8.7, 8.8, and the changed paragraphs of 5.2, 5.6, 6.1); BM21 Prop. 5.2, Lemma 5.3, Thm. 5.4 and Stacks 01KD-01KF read at their locators; Mathlib universallyClosed_eq_universallySpecializing at the pin; all cited supplier sections resolved on main and PadicComparisonForFunctorCohomology 8.1, 8.2 at this head; [ShortProof] IsGaloisCovering at the cited commit; the 7 layers of main kept; dependency check 0 problems; Suggested.lean elaborates silently and is unchanged. Automatic checks: one process-word hit (README line 1148, untouched text) set aside as a false positive. Two small corrections concern the pull request description (suppliers gained by this roadmap not stated; the umbrella sentence holds only with another pull request); one format note (cite ArcTopologyAndDescent 6.1 in the route of 8.1). Not opened: Stacks 09YQ, Atiyah-Bott II. Left to humans: the stated merge order on another pull request.",
+  "text": "ef885d88125c1889",
+  "carried": {
+   "from": "7660caf4ed152c9480d2b20e1493dc9156d28b6c",
+   "head": "f75084133c0e13927dd2d8c6e0967d74fdcbcbc3",
+   "findings": 2,
+   "lines": 2,
+   "folders": [
+    "ShortGRH/CohomologyOfFunctorsOnTestRings"
+   ],
+   "corrections": true,
+   "onto": "94164b91cb405b77afa7586a26f8d9e2f9f8df87"
+  }
+ }
+}
