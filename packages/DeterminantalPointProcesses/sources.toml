@@ -1,0 +1,34 @@
+schema = "tauceti-roadmap-sources/v1"
+roadmap = "DeterminantalPointProcesses"
+
+[[source]]
+id = "BBK"
+locator_scheme = "theorem"
+locator = "Theorem 5.2.17"
+url = "https://hal.science/hal-02460214v2"
+fetched_from = "https://inria.hal.science/hal-02460214/document"
+fetched_at = "2026-11-29T23:58:49Z"
+sha256 = "ae1e3cc0aa8823cff5fa264cb9efe3461f2a686cbe497d04f7e18cf3de70c86e"
+licence_class = "open-repository"
+status = "certified"
+accessed = "2026-11-29"
+cited_for = ["5.1"]
+
+[[source]]
+id = "LMR"
+authors = "Frédéric Lavancier, Jesper Møller, Ege Rubak"
+title = "Determinantal point process models and statistical inference : Extended version"
+year = 2012
+doi = "10.1111/rssb.12096"
+arxiv = "1205.4818v5"
+locator_scheme = "theorem"
+locator = "Theorem 1"
+url = "https://arxiv.org/abs/1205.4818v5"
+fetched_from = "https://arxiv.org/pdf/1205.4818v5"
+fetched_at = "2026-11-29T23:58:54Z"
+sha256 = "9cde0ece28e30f19ff8e91134f5df0d754845d1cee41102d31ea4dfa691dba52"
+licence_class = "open-repository"
+status = "certified"
+accessed = "2026-11-29"
+version_note = "arXiv v5"
+cited_for = ["5.1"]
