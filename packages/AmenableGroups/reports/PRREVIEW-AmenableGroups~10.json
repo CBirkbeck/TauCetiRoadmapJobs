@@ -1,0 +1,16 @@
+{
+ "review": {
+  "status": "accepted",
+  "reviewer": "independent-review-PRREVIEW-AmenableGroups~10",
+  "head": "8ddfa10115635e252addae0c3cc2410a8d6d4340",
+  "pr": 3268,
+  "folder": "AmenableGroups",
+  "date": "2026-11-30",
+  "findings": 0,
+  "blocking": 0,
+  "corrections": 0,
+  "format_notes": 1,
+  "notes": "incremental re-review of 35 changed lines since 3b03290. Checked: R01 repaired (the action on functionals of the 9.6 route recomputed as a left action, on S3 and in general, and against 9.4 and the push-forward step); C01 repaired (Convexity.IsConvexSet.of_convexCombPair_mem opened at the pin, Set.lean:190, and the set equivalence proved in a test file); N01 repaired; the new attribution of 9.4 read against BDHV Theorem G.1.7 in the cached open-archive copy (Day 1961 itself unreadable). Suggested.lean unchanged and elaborates with nine sorry warnings only; dependency check 0 problems; every automatic check passed; pull request text agrees with the head. One format note carried on untouched text.",
+  "text": "a9164d6d2fb7d84a"
+ }
+}
