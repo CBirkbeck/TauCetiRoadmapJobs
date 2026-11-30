@@ -1,0 +1,16 @@
+{
+ "review": {
+  "status": "accepted",
+  "reviewer": "independent-review-PRREVIEW-StochasticOrders~4",
+  "head": "97b7655236f5723b8b0b23a88486f670de6c97f4",
+  "pr": 3055,
+  "folder": "StochasticOrders",
+  "date": "2026-11-30",
+  "findings": 0,
+  "blocking": 0,
+  "corrections": 0,
+  "format_notes": 1,
+  "notes": "incremental re-review of 14 changed lines since 1dbbdb2. The previous report had no finding. Checked: the restated sanity check not_meanResidualLifeLE_cauchy against Mathlib's cauchyMeasure at the pin (same density as the former hand-written one; first moment diverges, ln(1+R^2)/(2 pi); scale 0 is the Dirac law, scale 1 is used), the README Check of 3.5 and the new supplier-contract line, the pull request text against this head, the elaboration (exit 0, 50 sorry warnings, no error), the dependency check (0 problems) and the automatic checks (all passed). The seeded sample falls in the change only at 3.5, whose changed sentence has no locator; the four cited books could not be read (reported to the human reviewers). One format note: Tau Ceti's not_integrable_id_cauchyMeasure gives the sanity check in one step and could be named in the supplier contracts.",
+  "text": "11c881bf322035a7"
+ }
+}
