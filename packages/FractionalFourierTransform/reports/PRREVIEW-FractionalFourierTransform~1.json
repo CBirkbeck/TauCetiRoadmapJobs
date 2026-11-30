@@ -1,0 +1,16 @@
+{
+ "review": {
+  "status": "accepted",
+  "reviewer": "independent-review-PRREVIEW-FractionalFourierTransform~1",
+  "head": "403475a06111955211bbe8f97cc8b143dd7f1178",
+  "pr": 3283,
+  "folder": "FractionalFourierTransform",
+  "date": "2026-11-30",
+  "findings": 0,
+  "blocking": 0,
+  "corrections": 1,
+  "format_notes": 1,
+  "notes": "Full review. All nine sampled targets (1.1 to 3.3) recomputed by hand, with values in the adversarial table; 11 of 11 source locators read at the text (Toft-Bhimani-Manna and Neyt-Toft through the sources service from arXiv, Bultheel-Martinez at the journal's own open article page, which the service could not classify); QuantumHarmonicOscillator 4.0, 4.1, 4.2 and four roadmaps on main resolved; 20 Tau Ceti and 27 Mathlib names checked at the pins; Suggested.lean elaborates with 9 sorry warnings only; the one-tactic probe closes none of the 9 theorems; dependency check 0 problems; the automatic checks all passed, none set aside. Two source issues recorded for Bultheel-Martinez. One licence question for the human reviewers.",
+  "text": "913790387ca4c5fa"
+ }
+}
