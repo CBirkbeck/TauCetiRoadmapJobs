@@ -1,0 +1,16 @@
+{
+ "review": {
+  "status": "accepted",
+  "reviewer": "independent-review-PRREVIEW-NormsOfThetaLiftsAndExchangeIdentities~11",
+  "head": "1baa1adf9dbbf8e91fcb90b3e6fc70ab2d3f5a69",
+  "pr": 3298,
+  "folder": "ShortGRH/NormsOfThetaLiftsAndExchangeIdentities",
+  "date": "2026-11-30",
+  "findings": 0,
+  "blocking": 0,
+  "corrections": 0,
+  "format_notes": 0,
+  "notes": "incremental re-review of 78 changed lines since 7660caf. Checked: the three small corrections of the previous review (all repaired; it had no finding); the new hypothesis of 8.1 (d) with its proof route and its example, recomputed on four instances (swap algebra, scalar algebra, a nilpotent non-example, a = (2+i)/(2-i) at l = 5); the Needs line of 2.2 against AdelicUnitaryGroupsAndAlgebraicModularForms 6.4 (c) at this head; the paragraphs of 1.4 and the Layer 8 introduction against 8.1 (d); the full pull-request description against the head. No seeded-sample target falls in the changed passages; [ShortProof] is not readable. Automatic checks all passed; depcheck 0 problems; Suggested.lean elaborates with no output and declares nothing.",
+  "text": "c5c47c9531a937aa"
+ }
+}
