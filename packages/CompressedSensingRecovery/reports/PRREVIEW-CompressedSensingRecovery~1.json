@@ -1,0 +1,16 @@
+{
+ "review": {
+  "status": "needs_changes",
+  "reviewer": "independent-review-PRREVIEW-CompressedSensingRecovery~1",
+  "head": "096fd4a26f5247ee2d9b5479d9d01294c41475a2",
+  "pr": 3315,
+  "folder": "CompressedSensingRecovery",
+  "date": "2026-11-30",
+  "findings": 7,
+  "blocking": 7,
+  "corrections": 2,
+  "format_notes": 1,
+  "notes": "Full review. Adversarial pass over all 30 theorems and every definition and Check, values recomputed; four false sentences beside the results (Checks of 1.1, 1.5, 4.3 and a remark of 4.2) and three uncited second owners (Welch bound = EquiangularLinesAndTwoGraphs 4.3 on main; Stechkin = ParametricApproximationAndModelReduction 2.3, open; compressive width = minimal error of QuasiMonteCarloSparseGridsAndTractability 4.1, open). Seeded sample of 15 targets: the mathematics checked independently; their Foucart-Rauhut locators could not be verified because the book is paywalled (pages are consistent with the public chapter page ranges); Martinsson-Tropp Theorem 8.4, DeVore (2.18)-(2.19) and Nesterov-Nemirovski section 1.2 verified against the text. 12 cross-roadmap citations resolved, 11 local copies agree with their owners. Dependency check: 0 problems. Suggested.lean elaborates with 30 sorry warnings and no error; one-tactic probe closes none. The one automatic check that failed (a section heading over the #check pins) set aside as a false positive.",
+  "text": "bce131770918f2b3"
+ }
+}
