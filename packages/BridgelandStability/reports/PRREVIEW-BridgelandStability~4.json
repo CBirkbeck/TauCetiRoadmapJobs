@@ -1,0 +1,16 @@
+{
+ "review": {
+  "status": "accepted",
+  "reviewer": "independent-review-PRREVIEW-BridgelandStability~4",
+  "head": "aea865a12389e14609bf659563c1d80d6b40de4c",
+  "pr": 3351,
+  "folder": "BridgelandStability",
+  "date": "2026-11-30",
+  "findings": 0,
+  "blocking": 0,
+  "corrections": 1,
+  "format_notes": 1,
+  "notes": "incremental re-review of 26 changed lines since 06b2f2f: the diff only re-breaks lines (three Lean lines brought to at most 100 characters, four README code spans rejoined); no statement changed. Checked: the previous remarks (no findings; C01 unused hypotheses not repaired and repeated, N01 long lines repaired, N02 locator not repaired and repeated as N01); the changed passages recomputed (Convention 1 binders, the quiver Check of 2.1, the tilt of 7.2 against the action formula, and the three re-broken declarations by their elaborated types); Suggested.lean elaborates with four sorry warnings only, no set_option; dependency check 0 problems; automatic checks all passed; pull request text consistent with the head; nothing changed outside the folder. Source issues of the previous review are not repeated (no source reopened).",
+  "text": "c2e62f1dd698031c"
+ }
+}
