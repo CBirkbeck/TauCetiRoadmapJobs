@@ -1,0 +1,16 @@
+{
+ "review": {
+  "status": "accepted",
+  "reviewer": "independent-review-PRREVIEW-RungeKuttaOrderTheoryAndBSeries~2",
+  "head": "de81f644133ef16e76c21b2d7c270467cf5de080",
+  "pr": 3240,
+  "folder": "RungeKuttaOrderTheoryAndBSeries",
+  "date": "2026-11-30",
+  "findings": 0,
+  "blocking": 0,
+  "corrections": 1,
+  "format_notes": 0,
+  "notes": "incremental re-review of 92 changed lines since bb8d5e6. The previous report had no findings; its three small corrections and two format notes are repaired, each repair recomputed (scalar autonomous merge at order four, the subtree conjunct of exists_equiv_finiteRootedTree against Mathlib's RootedTree.subtrees at the pin, the three Layer 8 theorems without hf, the reworded Check of 7.4). Automatic checks rerun: all pass; depcheck 0 problems; Suggested.lean elaborates with 43 sorry warnings only; one-tactic probe closed none of the four changed theorems. Seeded sample: 8.1-8.3 fall in the change, their statements recomputed; no source locator could be checked (no cited book readable legally). One small correction on the pull request description (three boundary roadmaps are now on main).",
+  "text": "391b0d32136dbc1a"
+ }
+}
