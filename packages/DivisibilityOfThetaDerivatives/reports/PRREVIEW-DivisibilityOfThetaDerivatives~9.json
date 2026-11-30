@@ -1,0 +1,16 @@
+{
+ "review": {
+  "status": "needs_changes",
+  "reviewer": "independent-review-PRREVIEW-DivisibilityOfThetaDerivatives~9",
+  "head": "6ebb9366ad3fbd84089a979a193837f287f92ab9",
+  "pr": 3298,
+  "folder": "ShortGRH/DivisibilityOfThetaDerivatives",
+  "date": "2026-11-30",
+  "findings": 1,
+  "blocking": 1,
+  "corrections": 2,
+  "format_notes": 1,
+  "notes": "review of the change against main: 240 changed lines since 30bd232. Checked the ten new In standard terms paragraphs (2.1, 4.1, 4.2, 4.6, 4.7, 4.8, 4.10, 4.11, 5.2, 5.6), the new Layer 6 (6.1) and the new overview and scope lines against ThetaFunctionsAndUnitsOfCMLattices Layer 6 and WeilRepresentationsOnBanachSpacesOfData Layer 10 at this head. Formulas were recomputed: theta through sigma_W, g'', translation by the point (0,0), the counterexample at p = 2, the bounds of 6.1 (b), and the Chowla-Selberg identities for d = 7. The seeded sample was checked where it falls in the change (2.1, 4.8, 4.10, 5.6, 6.1) and where changed text cites it (2.4, 4.4, 5.5). The record is kept: no layer or item removed. Dependency check clean (0 problems); Suggested.lean unchanged and elaborates clean; no changes outside the pull request's folders. The TeX-syntax hits at lines 632-633 are false positives (one code span across a line break). Katz 1981, Chowla-Selberg 1967 and Shimura 1971 could not be read legally. Finding R01 (P2): the formal group law of y is owned both by 6.1 (a) and Owned here and by ThetaFunctionsAndUnitsOfCMLattices §6.4 (b).",
+  "text": "47f01473324af2b2"
+ }
+}
