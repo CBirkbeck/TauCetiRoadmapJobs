@@ -1,0 +1,16 @@
+{
+ "review": {
+  "status": "needs_changes",
+  "reviewer": "independent-review-PRREVIEW-PeckOrdersAndGaussianUnimodality~1",
+  "head": "162cb595d8ec0397b7e608e6576c0b33e4d8c96e",
+  "pr": 3326,
+  "folder": "PeckOrdersAndGaussianUnimodality",
+  "date": "2026-11-30",
+  "findings": 3,
+  "blocking": 3,
+  "corrections": 6,
+  "format_notes": 2,
+  "notes": "Full review. The seeded sample was empty (no targets found by heading), so every statement, formula and Check of Layers 1-4 was recomputed by hand (adversarial table in the report). Suggested.lean elaborates at the pins with sorry warnings only; repairs for the sorried definition bodies were elaborated on a scratch copy. Dependency check: 0 problems. Automatic checks: sorry in two definition bodies (real, R02), change outside the folder (real, R03), target heading form (format note N01). The one exact source locator (Stanley 1980, Lemma 1.1) could not be read legally; no source text was compared.",
+  "text": "94be948c608e8c0a"
+ }
+}
