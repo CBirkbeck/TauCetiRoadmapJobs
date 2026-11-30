@@ -1,0 +1,34 @@
+schema = "tauceti-roadmap-sources/v1"
+roadmap = "IntegralRepresentationsOfGeneralLinearGroups"
+
+[[source]]
+id = "Casselman1980"
+authors = "W. Casselman"
+title = "The unramified principal series of p-adic groups I. The spherical function"
+year = "1980"
+locator_scheme = "theorem"
+locator = "Propositions 2.4, 2.5"
+url = "http://www.numdam.org/item/CM_1980__40_3_387_0/"
+fetched_from = "https://www.numdam.org/item/CM_1980__40_3_387_0.pdf"
+fetched_at = "2026-11-30T02:07:30Z"
+sha256 = "6d6f152d691316cea9145e63d43399c3a4f95aa29f042fb002895b2ae0fc1a73"
+licence_class = "open-repository"
+status = "certified"
+accessed = "2026-11-30"
+cited_for = ["7.6"]
+
+[[source]]
+id = "Tadic1986"
+authors = "M. Tadić"
+title = "Classification of unitary representations in irreducible representations of general linear group (non-archimedean case)"
+year = "1986"
+locator_scheme = "theorem"
+locator = "Theorem D; Theorem 2.5"
+url = "http://www.numdam.org/item/ASENS_1986_4_19_3_335_0/"
+fetched_from = "https://www.numdam.org/item/ASENS_1986_4_19_3_335_0.pdf"
+fetched_at = "2026-11-30T02:07:56Z"
+sha256 = "15ab6a6dbb045332ce5bd15e9531635d2e9fe28a015b52b128917f7fdad3c40a"
+licence_class = "open-repository"
+status = "certified"
+accessed = "2026-11-30"
+cited_for = ["6.8", "7.8"]
