@@ -1,0 +1,24 @@
+{
+ "review": {
+  "status": "accepted",
+  "reviewer": "independent-review-PRREVIEW-OneSidedPrimeSumBoundsAndAdmissibleData~12",
+  "head": "7660caf4ed152c9480d2b20e1493dc9156d28b6c",
+  "pr": 3298,
+  "folder": "ShortGRH/OneSidedPrimeSumBoundsAndAdmissibleData",
+  "date": "2026-11-30",
+  "findings": 0,
+  "blocking": 0,
+  "corrections": 1,
+  "format_notes": 2,
+  "notes": "review of the change against main: 509 changed lines since 30bd232. Checked: every added statement (Layer 7, 7.1-7.4 with Checks; the ten 'In standard terms' paragraphs; the naming paragraphs of 1.1-1.3; the overview) recomputed on explicit instances; the seeded sample where it falls in changed text (0.2, 1.1, 1.3, 1.4, 4.1, 6.2); 12 cross-roadmap citations resolved on main and at this head (AdelicUnitaryGroupsAndAlgebraicModularForms 8.6 re-read, since that README changed after the previous review); 12 library declarations opened at the pins; Layers 0-6 compared with the merge base (nothing removed or renumbered); automatic checks all passed; dependency check 0 problems; Suggested.lean (unchanged) elaborates with three sorry warnings only; one-tactic probe closes nothing. The folder is unchanged since the previous review, whose small correction (description) and format note (symbol C_q) stand. [ShortProof] was not opened; the changed passages carry no locator into it.",
+  "text": "ba317cb504d7bfb2",
+  "carried": {
+   "from": "7660caf4ed152c9480d2b20e1493dc9156d28b6c",
+   "head": "7660caf4ed152c9480d2b20e1493dc9156d28b6c",
+   "findings": 1,
+   "lines": 0,
+   "folders": [],
+   "corrections": true
+  }
+ }
+}
