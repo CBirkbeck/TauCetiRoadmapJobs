@@ -1,0 +1,16 @@
+{
+ "review": {
+  "status": "accepted",
+  "reviewer": "independent-review-PRREVIEW-CompositeThetaLiftsAndShortForms~10",
+  "head": "6ebb9366ad3fbd84089a979a193837f287f92ab9",
+  "pr": 3298,
+  "folder": "ShortGRH/CompositeThetaLiftsAndShortForms",
+  "date": "2026-11-30",
+  "findings": 0,
+  "blocking": 0,
+  "corrections": 2,
+  "format_notes": 2,
+  "notes": "review of the change against main: 142 changed lines since 30bd232. Checked every added passage (Summary parenthetical and paragraph, Conventions labels and colength gloss, 3.5 and 4.9 In standard terms, Layer 6 / 6.1, scope and supplier contracts) by computation against OneSidedPrimeSumBoundsAndAdmissibleData 1.1 and 7.3, AdelicUnitaryGroupsAndAlgebraicModularForms 6.6, ThetaLiftChainsAndTheSeesawIdentity 2.10, AutomorphicFormsOnReductiveGroups 7.5, WeilRepresentationsOnBanachSpacesOfData 9.3 and 10.7, ThetaLiftsForDefiniteUnitaryGroups 2.2, and five ShortProof declarations (smith_normal_form, exists_heckePolyOp_lift, exists_colengthDvd_gaugeLe_compositeLift, exists_err_gaugeLe_compositeLift, integralSourceForms). Seeded sample checked where it falls in changed or affected text (6.1, 4.8, 2.4); the others are untouched. Record: merge-base layers 1-5 all kept, Layer 6 added. Dependency check 0 problems; elaboration of Suggested.lean clean (no declarations); no change outside the family folders; TeX scan hits are false positives (code spans across line breaks in untouched Layer 1).",
+  "text": "fe2adae27aaa930a"
+ }
+}
