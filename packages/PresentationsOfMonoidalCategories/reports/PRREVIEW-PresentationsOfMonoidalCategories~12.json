@@ -1,0 +1,26 @@
+{
+ "review": {
+  "status": "accepted",
+  "reviewer": "independent-review-PRREVIEW-PresentationsOfMonoidalCategories~12",
+  "head": "30aca939616c343533c529fa17c89b5e775a45bd",
+  "pr": 3307,
+  "folder": "PresentationsOfMonoidalCategories",
+  "date": "2026-11-30",
+  "findings": 0,
+  "blocking": 0,
+  "corrections": 1,
+  "format_notes": 0,
+  "notes": "incremental re-review of 6 changed lines since 97f58b1: the rewritten Downstream consumers bullet checked item by item against the OcneanuRigidity README on main (its Layer 5-8 dependency lines, 5.1, 5.5 and supplier contract); the previous report had no finding, its C01 is repaired and its C02 (untouched line 203) is carried as C01; title and description checked against the head and the diff against main, no contradiction; none of the seeded targets lies in the changed text; automatic checks all pass, dependency check 0 problems, Suggested.lean elaborates with two sorry warnings only.",
+  "text": "574b902592647e34",
+  "carried": {
+   "from": "30aca939616c343533c529fa17c89b5e775a45bd",
+   "head": "7bc8c89306c6948e122bc9645500ab55bb52a279",
+   "findings": 1,
+   "lines": 5,
+   "folders": [
+    "PresentationsOfMonoidalCategories"
+   ],
+   "corrections": true
+  }
+ }
+}
