@@ -1,0 +1,28 @@
+{
+ "review": {
+  "status": "accepted",
+  "reviewer": "independent-review-PRREVIEW-CohomologyOfFunctorsOnTestRings~12",
+  "head": "c9858498d405fae78eef3cb7d22aaa3706b973d1",
+  "pr": 3298,
+  "folder": "ShortGRH/CohomologyOfFunctorsOnTestRings",
+  "date": "2026-11-30",
+  "findings": 0,
+  "blocking": 0,
+  "corrections": 1,
+  "format_notes": 1,
+  "notes": "incremental re-review of 0 changed lines since 9b3fcb6; checked the title and the full description against this head (27 files, 22 folders, 5 Suggested.lean; this roadmap's supplier bullet, the Layer 8 bullets and example), the sibling citations of Layer 8 at this head, and this README's citations of sections the pull request adds to siblings (C01: the bullet omits PadicComparisonForFunctorCohomology Layer 8, cited in 7.5). Adversarial rows computed for 7.5/8.9 on the projective line and for the cited sibling section. Automatic checks all passed; depcheck 0 problems; lake env lean on Suggested.lean silent. No seeded sample target falls in a changed passage.",
+  "text": "1dbb0fd6b0e47784",
+  "carried": {
+   "from": "c9858498d405fae78eef3cb7d22aaa3706b973d1",
+   "head": "c9858498d405fae78eef3cb7d22aaa3706b973d1",
+   "findings": 1,
+   "lines": 0,
+   "folders": [],
+   "corrections": true
+  },
+  "rewrote": {
+   "from": "3c726a5f2cd50034",
+   "to": "1dbb0fd6b0e47784"
+  }
+ }
+}
