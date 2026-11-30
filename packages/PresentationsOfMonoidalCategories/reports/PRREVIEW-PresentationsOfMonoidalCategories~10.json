@@ -1,0 +1,16 @@
+{
+ "review": {
+  "status": "accepted",
+  "reviewer": "independent-review-PRREVIEW-PresentationsOfMonoidalCategories~10",
+  "head": "f645425c14c77616fa74b92f7dc44c753abd7d34",
+  "pr": 3299,
+  "folder": "PresentationsOfMonoidalCategories",
+  "date": "2026-11-30",
+  "findings": 0,
+  "blocking": 0,
+  "corrections": 1,
+  "format_notes": 1,
+  "notes": "review of the change against main: 268 changed lines since 699d335. Checked that the head repairs the previous review's remarks (all but one in untouched text); recomputed the PreFSymbols/PreRSymbols splits, the fourth- and first-slot pentagon reductions of 1.4, the hexagon lemmas and four slot reductions of 4.4, the Layer 0 counterexample and the generating sets of the Checks (A4, D(S3)); seeded sample: 14 locators read in Kitaev2006 and EGNO2015, the rest have no source locator; Suggested.lean elaborates with five sorry warnings only, one-tactic probes on the three reductions fail; dependency check 0 problems; automatic checks: one hit set aside as a false positive (a name marked as proposed); pull-request text agrees with the head.",
+  "text": "e67fc8c3a6ae53f9"
+ }
+}
