@@ -1,0 +1,16 @@
+{
+ "review": {
+  "status": "needs_changes",
+  "reviewer": "independent-review-PRREVIEW-ThetaLiftChainsAndTheSeesawIdentity~11",
+  "head": "6ebb9366ad3fbd84089a979a193837f287f92ab9",
+  "pr": 3298,
+  "folder": "ShortGRH/ThetaLiftChainsAndTheSeesawIdentity",
+  "date": "2026-11-30",
+  "findings": 1,
+  "blocking": 1,
+  "corrections": 1,
+  "format_notes": 1,
+  "notes": "review of the change against main: 506 changed lines since 30bd232. Checked Layer 4 (4.1-4.3), the new In standard terms paragraphs, the overview, Conventions and scope text against about 60 cited supplier sections (WeilRep Layers 2, 6, 7, 8, 10; AdelicUnitary 1.1, 1.3, 4.4, 5.1, 8.5, 8.6; HDS 8.1, 8.2, 9.9; SecondMoments 5.1, 5.3, 6.4; MetaplecticAutomorphicForms 3.3, 3.8, 6.15) and against [ShortProof] at 72fead1 (declarations of 21 sections found; tripleWeil characters match 4.1 (a)). Seeded sample: 2.16, 4.2 and 4.3 checked in full, the untouched sampled sections at their [ShortProof] locators; Godement exp. 10 section 4 and Wang arXiv v1 opened; Gross (1999) not found legally. Adversarial table of 23 rows. Record kept: no layer or item removed. One finding: 4.2 (d) restates SecondMoments 5.3 (b) and makes the two roadmaps supply each other (P2). Automatic checks: dependency check 0 problems (the family is not in the merge order; R01 found by reading); TeX and process-word hits set aside as false positives. Suggested.lean unchanged, elaborates with no messages.",
+  "text": "e1c6f7688361b255"
+ }
+}
