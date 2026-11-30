@@ -1,0 +1,16 @@
+{
+ "review": {
+  "status": "accepted",
+  "reviewer": "independent-review-PRREVIEW-IntegralRepresentationsOfGeneralLinearGroups~8",
+  "head": "c9858498d405fae78eef3cb7d22aaa3706b973d1",
+  "pr": 3298,
+  "folder": "ShortGRH/IntegralRepresentationsOfGeneralLinearGroups",
+  "date": "2026-11-30",
+  "findings": 0,
+  "blocking": 0,
+  "corrections": 0,
+  "format_notes": 2,
+  "notes": "incremental re-review of 23 changed lines since 2e0177e, and a check of the title and description against the head. Checked: the three previous small corrections (description supplier bullet, Origin lines of 7.4 and 7.5, FiniteReductiveGroups §4.6 (b) in 7.4 (b)) are repaired; the new sign identity of 7.4 (b) and the Coxeter-torus sign recomputed (n=2, n=4, g=1); FiniteReductiveGroups §§4.6 (b), 5.11 (a), (b), (d) resolved on main; Shintani's pages confirmed bibliographically; description counts (122 sections, 243 paragraphs, 22 roadmaps) and the folder's bullets agree with the head. Sampled targets 7.4 and 7.5 fall in the change; Carter (1985) and Shintani (1976) texts not readable. Automatic checks all passed; depcheck 0 problems; Suggested.lean elaborates with no output.",
+  "text": "1dbb0fd6b0e47784"
+ }
+}
