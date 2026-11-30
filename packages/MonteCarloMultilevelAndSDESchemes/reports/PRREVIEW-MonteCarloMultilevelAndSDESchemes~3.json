@@ -1,0 +1,16 @@
+{
+ "review": {
+  "status": "accepted",
+  "reviewer": "independent-review-PRREVIEW-MonteCarloMultilevelAndSDESchemes~3",
+  "head": "4b8a62593dac0d3b43af8e4ad6e33f0e9a96657e",
+  "pr": 3236,
+  "folder": "MonteCarloMultilevelAndSDESchemes",
+  "date": "2026-11-30",
+  "findings": 0,
+  "blocking": 0,
+  "corrections": 1,
+  "format_notes": 0,
+  "notes": "incremental re-review of 21 changed lines since 5d89572. Checked: the four previous remarks (R01, C02, C03 repaired; C01, a page number in 2.4, not repaired and carried as a small correction); the rewritten negative control of 3.3 recomputed (remainder set {(0),(1),(0,1,1),(1,1,1)}, right side 2W^2 - t); the allocation Check of 2.3 recomputed in all twelve cases (MSE/eps^2 0.646-0.977, cost ratios 19.56-60.95); two [G] locators read (p. 265 sketch, section 5.1 examples); the seeded sample where it falls in the changed passages (2.3, 3.3). Dependency check 0 problems; Suggested.lean elaborates with 22 sorry warnings only and is unchanged; no change outside the folder; description agrees with the head. One automatic check (section comment over the #check pins) set aside as a false positive. KP, LPS, AG, DKS texts not readable legally.",
+  "text": "53ebac2643c382c1"
+ }
+}
