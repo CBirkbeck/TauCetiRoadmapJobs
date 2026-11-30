@@ -1,0 +1,16 @@
+{
+ "review": {
+  "status": "accepted",
+  "reviewer": "independent-review-PRREVIEW-RankOneConverse~5",
+  "head": "a6915d9705cc6a016b9f0733cc5258ef7c1e5653",
+  "pr": 1805,
+  "folder": "RankOneConverse",
+  "date": "2026-11-30",
+  "findings": 0,
+  "blocking": 0,
+  "corrections": 0,
+  "format_notes": 0,
+  "notes": "incremental re-review of 20 changed lines since 279dc14. Previous R01 (Suggested.lean did not elaborate at the pins), C01, C02 and N01 are all repaired. Checked: the changed README passages (overview sentence, §5.1 route, Needs and Check, Layer 5 dependencies, the MetaplecticAutomorphicForms scope sentence, From Tau Ceti, From EllipticCurves, the bfh-1990 link); the four Tau Ceti torsion declarations and Mathlib padicEquiv opened at the pin (Tau Ceti 2fd255d) and the hypothesis l not in u^(l-1) computed at p=2,3,5; MetaplecticAutomorphicForms 8.85 and its consumer paragraph on main; sample target 5.1 against skinner-2020 line 902 and poonen-stoll Theorems 5, 8 and Corollaries 6, 7, 9; elaboration of Suggested.lean (exit 0, sorry the only warning); elaborated signatures against §4.1; dependency check 0 problems; automatic checks all passed; nothing changed outside the folder; pull request text agrees with the head. bfh-1990 remains uncertified and unread. One licence question (bsw-2026 preprint) left for the human reviewers.",
+  "text": "d25361b797c4deb3"
+ }
+}
