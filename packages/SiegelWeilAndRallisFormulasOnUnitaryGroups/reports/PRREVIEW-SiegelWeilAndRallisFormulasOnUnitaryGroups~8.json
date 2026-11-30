@@ -1,0 +1,16 @@
+{
+ "review": {
+  "status": "accepted",
+  "reviewer": "independent-review-PRREVIEW-SiegelWeilAndRallisFormulasOnUnitaryGroups~8",
+  "head": "ec29acc8cf915b1fc223b14c985c13f98ea54ff2",
+  "pr": 3298,
+  "folder": "ShortGRH/SiegelWeilAndRallisFormulasOnUnitaryGroups",
+  "date": "2026-11-30",
+  "findings": 0,
+  "blocking": 0,
+  "corrections": 0,
+  "format_notes": 2,
+  "notes": "incremental re-review of 25 changed lines since b61272b. Checked: the three changed README passages (overview list of Layer 7's roadmaps, 6.8 'In standard terms', 7.1 (a)) against Wu2013 Prop. 3.1, Rallis1984Howe Thm I.1.1, ThetaKernelsForUnitaryDualPairs 5.7c (i), (ii) and MetaplecticAutomorphicForms 6.2; the previous C01-C05 are repaired, N01-N02 carried as format notes; the pull request's title and description read in full against the head, nothing contradicted; seeded sample checked where it falls in changed text (7.1); automatic checks all passed; depcheck 0 problems; Suggested.lean elaborates with no messages and declares nothing.",
+  "text": "1dbb0fd6b0e47784"
+ }
+}
