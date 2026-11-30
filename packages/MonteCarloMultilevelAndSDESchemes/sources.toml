@@ -1,0 +1,33 @@
+schema = "tauceti-roadmap-sources/v1"
+roadmap = "MonteCarloMultilevelAndSDESchemes"
+
+[[source]]
+id = "G"
+authors = "Michael B. Giles"
+title = "Multilevel Monte Carlo methods"
+year = 2015
+venue = "Acta Numerica 24"
+doi = "10.1017/S096249291500001X"
+locator_scheme = "theorem"
+locator = "Theorem 2.1"
+url = "https://people.maths.ox.ac.uk/gilesm/files/acta15.pdf"
+fetched_from = "https://people.maths.ox.ac.uk/gilesm/files/acta15.pdf"
+fetched_at = "2026-11-30T00:37:43Z"
+sha256 = "20feb5ace1d15085afda6c744d8f62aa4db874bc3568d8929b7b0ce93563daaa"
+licence_class = "author-page"
+status = "certified"
+accessed = "2026-11-30"
+cited_for = ["2.3"]
+
+[[source]]
+id = "C"
+locator_scheme = "equation"
+locator = "(2.13)-(2.15)"
+url = "https://www.math.ucla.edu/~caflisch/Pubs/Pubs1995-1999/actaNumerica1998.pdf"
+fetched_from = "https://www.math.ucla.edu/~caflisch/Pubs/Pubs1995-1999/actaNumerica1998.pdf"
+fetched_at = "2026-11-30T00:39:06Z"
+sha256 = "a70c55314963aaf7b334079ddbfcb255c1d79b47933f169b805250b69cc7052c"
+licence_class = "author-page"
+status = "certified"
+accessed = "2026-11-30"
+cited_for = ["1.1"]
