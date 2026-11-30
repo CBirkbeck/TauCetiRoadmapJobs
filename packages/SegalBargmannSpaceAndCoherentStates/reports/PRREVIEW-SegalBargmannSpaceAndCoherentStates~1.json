@@ -1,0 +1,16 @@
+{
+ "review": {
+  "status": "accepted",
+  "reviewer": "independent-review-PRREVIEW-SegalBargmannSpaceAndCoherentStates~1",
+  "head": "3dd59887d9b9403112c1b07ee429bb832cac605b",
+  "pr": 3282,
+  "folder": "SegalBargmannSpaceAndCoherentStates",
+  "date": "2026-11-30",
+  "findings": 0,
+  "blocking": 0,
+  "corrections": 0,
+  "format_notes": 2,
+  "notes": "Full review. Seeded sample 1.1-1.2, 2.1-2.3, 3.1-3.5: every statement, Check and example recomputed by hand (adversarial table of 14 rows with values). 16 of 16 Hall (arXiv:quant-ph/9912054v2) locators read in the text; Bargmann 1961 and Klauder 1960 are cited through Hall and were not read. 23 Mathlib names elaborated with #check and 10 Tau Ceti declarations read at the pin; pinned libraries searched for the objects (none). Supplier citations resolved on main and at the open head of QuantumHarmonicOscillator; dependency check 0 problems. Suggested.lean elaborates with sorry as the only warning; one-tactic probe closes none of the 10 theorems; elaborated signatures compared with the README. Automatic checks all passed; none set aside. Left to humans: one-variable t=1 scope, single source read, two external Lean developments not opened.",
+  "text": "01f9c2cafe88ce78"
+ }
+}
