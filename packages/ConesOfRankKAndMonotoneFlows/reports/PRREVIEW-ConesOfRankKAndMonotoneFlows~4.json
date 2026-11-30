@@ -1,0 +1,26 @@
+{
+ "review": {
+  "status": "accepted",
+  "reviewer": "independent-review-PRREVIEW-ConesOfRankKAndMonotoneFlows~4",
+  "head": "1b51043feaee34a47dc0464c3bcb0b4851cc3100",
+  "pr": 3295,
+  "folder": "ConesOfRankKAndMonotoneFlows",
+  "date": "2026-11-30",
+  "findings": 0,
+  "blocking": 0,
+  "corrections": 2,
+  "format_notes": 1,
+  "notes": "Full review. The previous review's three findings, two corrections and two format notes are repaired at this head. Sample: all 15 sampled sections recomputed; 22 locators of Feng-Wang-Wu and 4 of van den Berg-Munao-Vandervorst read at the text; Sanchez 2009 not readable (uncertified). 13 PoincareBendixson sections resolved at its open head; 24 library declarations opened at the pins. Suggested.lean elaborates with 37 sorry warnings only; dependency check 0 problems; automatic checks all passed; one-tactic probe run on a copy (one basic lemma closes from one library lemma, raised as a small correction).",
+  "text": "2feebd16ef02f0ae",
+  "carried": {
+   "from": "1b51043feaee34a47dc0464c3bcb0b4851cc3100",
+   "head": "e70015dda1abd3d87c7fcc0674c2f47629baabac",
+   "findings": 2,
+   "lines": 17,
+   "folders": [
+    "ConesOfRankKAndMonotoneFlows"
+   ],
+   "corrections": true
+  }
+ }
+}
