@@ -1,0 +1,16 @@
+{
+ "review": {
+  "status": "needs_changes",
+  "reviewer": "independent-review-PRREVIEW-GaussQuadratureErrorsAndExtrapolation~1",
+  "head": "adbda3d660cb744ba771bfe8fe0b892dd2831567",
+  "pr": 3322,
+  "folder": "GaussQuadratureErrorsAndExtrapolation",
+  "date": "2026-11-30",
+  "findings": 1,
+  "blocking": 1,
+  "corrections": 2,
+  "format_notes": 4,
+  "notes": "Full review. All 14 sampled targets (1.1-5.4) recomputed numerically and by hand; one false expression in the Check of 2.2 (R01, P2). The six cited books are paywalled and not readable legally, so none of the README's own locators was checked against its text; 2.2, 5.1-5.4 were checked against Trefethen, SIAM Review 2008 (author page), and Xiang-Bornemann 2012 (arXiv). 22 supplier section citations resolved (6 roadmaps on main, 1 open new roadmap); 9 local copies verbatim. Dependency check: 0 problems. Suggested.lean elaborates with 18 sorry warnings only; one-tactic probe closes none. Automatic checks: only the TeX-syntax scan failed (format note); none set aside.",
+  "text": "8003386f95f3fa39"
+ }
+}
