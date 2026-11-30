@@ -1,0 +1,16 @@
+{
+ "review": {
+  "status": "needs_changes",
+  "reviewer": "independent-review-PRREVIEW-NormalAndPoissonApproximationForDependentSums~1",
+  "head": "5af577d535f6cebfa301b5acb724d86cc686251d",
+  "pr": 3278,
+  "folder": "NormalAndPoissonApproximationForDependentSums",
+  "date": "2026-11-30",
+  "findings": 1,
+  "blocking": 1,
+  "corrections": 1,
+  "format_notes": 1,
+  "notes": "Full review. Seeded sample 1.1, 1.2, 2.1, 2.2, 3.1, 3.2, 4.1, 4.2, 5.1, 5.2, 5.3: 25 locators read in Ross (arXiv:1109.1880v1), Arratia-Goldstein-Gordon (author's page copy) and Chatterjee (arXiv:1404.1392v1); every Check and the variance count of 1.2 recomputed exactly; Poisson bounds of Layer 5 compared with exact laws. Automatic checks all passed; dependency check 0 problems; Suggested.lean elaborates with sorry the only warning; one-tactic probe closes nothing; 12 supplier citations resolved on main. One P2 finding (false rate sentence for the 3.2 bound), one small correction (b3 versus the source's b3'), one format note; five source issues recorded.",
+  "text": "bfdd9c257e388c36"
+ }
+}
