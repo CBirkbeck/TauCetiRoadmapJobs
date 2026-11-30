@@ -1,0 +1,27 @@
+{
+ "review": {
+  "status": "accepted",
+  "reviewer": "independent-review-PRREVIEW-ThetaFunctionsAndUnitsOfCMLattices~7",
+  "head": "f49cfb20f33900006644cfc4f8afff7fe63f386b",
+  "pr": 3298,
+  "folder": "ShortGRH/ThetaFunctionsAndUnitsOfCMLattices",
+  "date": "2026-11-30",
+  "findings": 0,
+  "blocking": 0,
+  "corrections": 1,
+  "format_notes": 0,
+  "notes": "review of the change against main: 584 changed lines since 30bd232. Checked that the head repairs the previous review's finding (Lerch's formula, now 6.6 (d) with a route), its three small corrections and its format note; read 6.6 (d) and its route against Mathlib (Bohr-Mollerup, the derivative of zeta at 0, the Hurwitz zeta function) and AnalyticNumberTheoryPartII 4.12 and 4.15; recomputed Lerch's formula at four arguments and the formulas of 6.6 at d = 7, 23, 31; checked the Milne and NIST DLMF locators (one page number wrong: small correction). Seeded sample: 13 of 15 targets fall in the change, 1.5 and 4.1 untouched. Automatic checks all passed; dependency check 0 problems; Suggested.lean elaborates with sorry as the only warning; one-tactic probe closes nothing. Three cited texts (Shimura 1971, Selberg-Chowla 1967, Siegel 1961) could not be read.",
+  "text": "7ff35ebb7710a97b",
+  "carried": {
+   "from": "f49cfb20f33900006644cfc4f8afff7fe63f386b",
+   "head": "945b001c19be64063b89f7f246364c15cef03769",
+   "findings": 1,
+   "lines": 4,
+   "folders": [
+    "ShortGRH/ThetaFunctionsAndUnitsOfCMLattices"
+   ],
+   "corrections": true,
+   "onto": "902929b6871fbcacba77809f08b28f93c1a46b44"
+  }
+ }
+}
