@@ -1,0 +1,16 @@
+{
+ "review": {
+  "status": "accepted",
+  "reviewer": "independent-review-PRREVIEW-CommutingMatricesAndSchursBound~1",
+  "head": "2ec587d4f725f7b523d342aa6ee8162e2b990c44",
+  "pr": 3347,
+  "folder": "CommutingMatricesAndSchursBound",
+  "date": "2026-11-30",
+  "findings": 0,
+  "blocking": 0,
+  "corrections": 2,
+  "format_notes": 3,
+  "notes": "Full review. All ten sampled targets (1.0-4.2) instantiated on degenerate cases with computed values; Check counts recomputed (8 and 233 commutative subalgebras, 88/7456/945 commuting pairs, 14/412/78 cyclic matrices, the five Frobenius pairs, the McCoy examples). Bergman (arXiv:1309.0053) and Christensen (arXiv:funct-an/9702017) locators read at the text; Gantmacher, Wedderburn and Mirzakhani not readable from a legal copy (listed under Not verifiable). 17 Mathlib and 6 Tau Ceti declarations opened at the pins. Automatic checks all passed; dependency check 0 problems; Suggested.lean elaborates with 9 sorry warnings only; one-tactic probe closes no theorem. Small corrections: cite ClassicalArithmeticCompletion 3.41/3.49 for the invariant-factor decomposition; name the Cayley-Hamilton supplier in 4.1.",
+  "text": "fa8e06dfd9ec6385"
+ }
+}
