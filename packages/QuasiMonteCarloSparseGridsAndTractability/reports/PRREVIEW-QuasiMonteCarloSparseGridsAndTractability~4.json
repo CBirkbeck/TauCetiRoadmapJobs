@@ -1,0 +1,16 @@
+{
+ "review": {
+  "status": "accepted",
+  "reviewer": "independent-review-PRREVIEW-QuasiMonteCarloSparseGridsAndTractability~4",
+  "head": "2b356dc4d2fd6bd7070b677d35b38a69a4a7c3f8",
+  "pr": 3238,
+  "folder": "QuasiMonteCarloSparseGridsAndTractability",
+  "date": "2026-11-30",
+  "findings": 0,
+  "blocking": 0,
+  "corrections": 1,
+  "format_notes": 1,
+  "notes": "incremental re-review of 20 changed lines since 79a7c2b. Checked: the previous format note N01 (repaired; Caflisch (5.8) read in the cached text, variations recomputed for s = 2, 3: 7 against 10 at xyz, 1 against 1 at (1-x)(1-y)(1-z)); the new sentence of 4.1 against minimalError in Suggested.lean and compressiveWidth at the open head of CompressedSensingRecovery (equal in finite dimension); elaboration exits 0 with 42 sorry warnings only; dependency check 0 problems; automatic checks pass except a pull-request number in the README (format note N01); description lacks the pointer to CompressedSensingRecovery (small correction C01). DKS and NW not readable legally.",
+  "text": "0ad6b983e4bea0da"
+ }
+}
