@@ -1,0 +1,28 @@
+{
+ "review": {
+  "status": "accepted",
+  "reviewer": "independent-review-PRREVIEW-AdelicUnitaryGroupsAndAlgebraicModularForms~12",
+  "head": "9b3fcb6ab3394c6a09f10a0ae1bd912581ac8f2b",
+  "pr": 3298,
+  "folder": "ShortGRH/AdelicUnitaryGroupsAndAlgebraicModularForms",
+  "date": "2026-11-30",
+  "findings": 0,
+  "blocking": 0,
+  "corrections": 1,
+  "format_notes": 0,
+  "notes": "incremental re-review of 0 changed lines since 9b3fcb6. Checked: the pull request's title and description against the head and the merge base (suppliers on Needs lines, newly cited sections, sibling citations of this roadmap, the 22 folders, the 4 Lean docstring changes, no metadata.toml); one small correction (the description counts two new suppliers; AnalyticNumberTheoryPartII, ArithmeticLocallySymmetricSpaces and AutomorphicFormsOnReductiveGroups also move from remarks onto Needs lines of Layer 8). 17 cross-roadmap headings resolved on main or at the head. No target of the seeded sample falls in a changed passage. Automatic checks rerun: all pass except the listing of the sibling folders as outside changes, set aside as a false positive; dependency check 0 problems; Suggested.lean elaborates with no output. Adversarial rows computed for 8.4 (a), (b) on S3 with a non-normal subgroup and on Z/2.",
+  "text": "88399c63a77f843e",
+  "carried": {
+   "from": "9b3fcb6ab3394c6a09f10a0ae1bd912581ac8f2b",
+   "head": "9b3fcb6ab3394c6a09f10a0ae1bd912581ac8f2b",
+   "findings": 1,
+   "lines": 0,
+   "folders": [],
+   "corrections": true
+  },
+  "rewrote": {
+   "from": "60b5eb6bc9cc3393",
+   "to": "88399c63a77f843e"
+  }
+ }
+}
