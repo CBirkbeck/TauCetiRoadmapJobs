@@ -1,0 +1,16 @@
+{
+ "review": {
+  "status": "accepted",
+  "reviewer": "independent-review-PRREVIEW-IdelicReciprocityCountsAndCyclotomicClassGroups~8",
+  "head": "6ebb9366ad3fbd84089a979a193837f287f92ab9",
+  "pr": 3298,
+  "folder": "ShortGRH/IdelicReciprocityCountsAndCyclotomicClassGroups",
+  "date": "2026-11-30",
+  "findings": 0,
+  "blocking": 0,
+  "corrections": 3,
+  "format_notes": 1,
+  "notes": "review of the change against main: 433 changed lines since 30bd232. Checked Layer 11 (11.1-11.3) and the nine new In-standard-terms paragraphs by computation (Q(i) with Z/2, Q(sqrt-23) at 3, Q_l with Z_l and Z_l(1)); the seeded sample where it falls in the change (5.1, 10.1, 10.7, 11.1); the record (all 10 base layers and items kept); every new cross-roadmap citation on main, at sibling heads and at the open ArithmeticGaloisDuality revision; Milne ADT I 2.3 and 2.8 at the author's copy; dependency check (0 problems); gate re-run (two TeX false positives, sibling folders); Suggested.lean unchanged and elaborates clean. Small corrections: 11.2 (c) index chain under the infinite-index-as-0 reading; SelmerBoundsForAnticyclotomicTwists 6.2 (b) restates 11.2 (a) (repair there); description omits new suppliers.",
+  "text": "47f01473324af2b2"
+ }
+}
