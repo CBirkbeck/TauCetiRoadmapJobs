@@ -1,0 +1,27 @@
+{
+ "review": {
+  "status": "accepted",
+  "reviewer": "independent-review-PRREVIEW-HolomorphicDiscreteSeriesOfUnitaryGroups~7",
+  "head": "7660caf4ed152c9480d2b20e1493dc9156d28b6c",
+  "pr": 3298,
+  "folder": "ShortGRH/HolomorphicDiscreteSeriesOfUnitaryGroups",
+  "date": "2026-11-30",
+  "findings": 0,
+  "blocking": 0,
+  "corrections": 4,
+  "format_notes": 2,
+  "notes": "review of the change against main: 742 changed lines since 30bd232. Recomputed every statement and proof route of the new Layer 9 (9.1-9.10) and of the In standard terms paragraphs against Layers 1-8 (adversarial table with computed values, including the sampled 3.7, 5.3, 6.1, 6.3, 7.4, 9.2, 9.3, 9.7, 9.8; the sampled 2.1, 2.6, 3.3, 7.3 are untouched and unaffected). Resolved 14 supplier sections on main and 8 at this head. The folder is unchanged since the previous review, which had no findings; its three small corrections (exponents in the closing paragraph of 9.9, Suggested.lean docstring without Layer 9, description not naming the new suppliers) and two format notes stand. One new small correction: 9.4 (a), (b) is a case of RowTowerAndRallisIdentities 5.2a on main, not cited. Record kept: 0 headings removed, 0 layer ids changed. Automatic checks all passed; dependency check 0 problems; lake env lean on Suggested.lean gives only the sorry warning at 55:8. One source locator read (Gan-Gross-Prasad arXiv v1 section 12); Flensted-Jensen 1980, Sun 2007, Harish-Chandra 1966, Weil 1965, Knapp, Wallach, Godement, Li not readable legally (listed under Not verifiable and for the human reviewers). Overlap check read eight closest roadmaps; no object with two owners.",
+  "text": "ba317cb504d7bfb2",
+  "carried": {
+   "from": "7660caf4ed152c9480d2b20e1493dc9156d28b6c",
+   "head": "49b1504c98bf7b4b2600ae6a2015fd9399c8e52e",
+   "findings": 4,
+   "lines": 36,
+   "folders": [
+    "ShortGRH/HolomorphicDiscreteSeriesOfUnitaryGroups"
+   ],
+   "corrections": true,
+   "onto": "52702e1ef8aec2e922587e170b7f2008b08fab3b"
+  }
+ }
+}
