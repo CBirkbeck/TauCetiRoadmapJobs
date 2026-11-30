@@ -1,0 +1,16 @@
+{
+ "review": {
+  "status": "needs_changes",
+  "reviewer": "independent-review-PRREVIEW-FiniteGibbsPointProcesses~3",
+  "head": "f211b23ee7d4a4e1981092d75298a59b14d0fb26",
+  "pr": 3229,
+  "folder": "FiniteGibbsPointProcesses",
+  "date": "2026-11-29",
+  "findings": 2,
+  "blocking": 2,
+  "corrections": 2,
+  "format_notes": 2,
+  "notes": "Full re-review. Earlier finding R01 and corrections C01-C05, N01-N02 checked passage by passage: all repaired. Sample of 15 targets (1.1, 1.3, 2.1, 3.1, 4.1, 4.3, 5.1, 5.3, 5.4, 6.3, 7.2, 7.3, 8.1, 8.2, 8.3) plus all 12 headline theorems instantiated on degenerate cases; all numerical Checks recomputed. Sources read: Dereudre (arXiv 1701.08105v2) and Hairer-Mattingly (arXiv 0810.2777v1), 13 locators; the six other sources are paywalled or unresolved and listed as not verifiable. Pinned Mathlib and Tau Ceti opened for 7 declarations; Mathlib's Finset.instMeasurableSpace found to clash with the roadmap's sigma-algebra (R01); integral_compositeScore false for non-measurable rho (R02). Suggested.lean elaborates with 53 sorry warnings only; 105 elaborated types compared with the README; 13 one-tactic probes, none closed. Dependency check: 0 problems. Automatic checks: two set aside as false positives (PointProcesses named as a boundary, not a supplier; a section comment heading #check lines).",
+  "text": "6ebac9c9a4a9deb0"
+ }
+}
