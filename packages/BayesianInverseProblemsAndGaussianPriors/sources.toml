@@ -1,0 +1,53 @@
+schema = "tauceti-roadmap-sources/v1"
+roadmap = "BayesianInverseProblemsAndGaussianPriors"
+
+[[source]]
+id = "LSZ"
+authors = "K. J. H. Law, A. M. Stuart, K. C. Zygalakis"
+title = "Data Assimilation: A Mathematical Introduction"
+year = 2015
+arxiv = "1506.07825v1"
+locator_scheme = "theorem"
+locator = "Lemma 1.30"
+url = "https://arxiv.org/abs/1506.07825v1"
+fetched_from = "https://arxiv.org/pdf/1506.07825v1"
+fetched_at = "2026-11-30T02:40:34Z"
+sha256 = "1db668b4c846794153343b3866b49bb3bec426d84ed4e12a02218b8e7edbcc74"
+licence_class = "open-repository"
+status = "certified"
+accessed = "2026-11-30"
+version_note = "arXiv v1"
+cited_for = ["4.2"]
+
+[[source]]
+id = "Su"
+authors = "T.J. Sullivan"
+title = "Introduction to Uncertainty Quantification"
+year = 2015
+venue = "Texts in Applied Mathematics"
+doi = "10.1007/978-3-319-23395-6"
+locator_scheme = "theorem"
+locator = "Theorem 2.51"
+url = "https://doi.org/10.1007/978-3-319-23395-6"
+licence_class = "none"
+status = "uncertified"
+version_note = "paywalled; cited by its locator without the text"
+cited_for = ["1.2"]
+
+[[source]]
+id = "St"
+authors = "A. M. Stuart"
+title = "Inverse problems: a Bayesian perspective"
+year = 2010
+venue = "Acta Numerica 19, 451-559"
+doi = "10.1017/S0962492910000061"
+locator_scheme = "theorem"
+locator = "Theorem 6.13"
+url = "http://stuart.caltech.edu/publications/pdf/stuart15c.pdf"
+fetched_from = "http://stuart.caltech.edu/publications/pdf/stuart15c.pdf"
+fetched_at = "2026-11-30T02:42:35Z"
+sha256 = "b932b034d3d574f105e0a7fc48c5d14a7b4ba49151c1757805caa8f26598f2a4"
+licence_class = "author-page"
+status = "certified"
+accessed = "2026-11-30"
+cited_for = ["1.2"]

@@ -1,0 +1,16 @@
+{
+ "review": {
+  "status": "needs_changes",
+  "reviewer": "independent-review-PRREVIEW-BayesianInverseProblemsAndGaussianPriors~1",
+  "head": "965b583c189c02539a35287d556a50dd6e19c776",
+  "pr": 3261,
+  "folder": "BayesianInverseProblemsAndGaussianPriors",
+  "date": "2026-11-30",
+  "findings": 2,
+  "blocking": 2,
+  "corrections": 3,
+  "format_notes": 3,
+  "notes": "Full review. Sample: all 13 sections (1.1-5.3); all 29 locators into Stuart (Acta Numerica 2010) read at the text, one page wrong; 2 locators into Law-Stuart-Zygalakis checked by number in arXiv v1; Sullivan (paywalled) and Lord-Powell-Shardlow (no legal copy) not readable. Adversarial table: 21 rows with computed values; all 23 Lean statements and the README Checks recomputed and found true. Suggested.lean elaborates with 23 sorry warnings only; one-tactic probe closes none; no sorried data, no set_option. Dependency check: 0 problems, no UPWARD or CYCLE. Automatic checks all passed; none set aside. Findings: Mercer's theorem duplicates RandomMatrices 8.3 on main (P2); the route of Feldman-Hajek uses Kakutani's dichotomy and Douglas's factorization, unowned, with sources that give no proof (P2). The sources manifest of the package was created by this review (St, LSZ certified; Su uncertified).",
+  "text": "05dd717b6a58e6af"
+ }
+}
