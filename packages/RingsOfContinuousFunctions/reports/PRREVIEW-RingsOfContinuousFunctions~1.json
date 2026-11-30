@@ -1,0 +1,16 @@
+{
+ "review": {
+  "status": "accepted",
+  "reviewer": "independent-review-PRREVIEW-RingsOfContinuousFunctions~1",
+  "head": "e249a597a912407480541b33cdadeba5cf1cd088",
+  "pr": 3345,
+  "folder": "RingsOfContinuousFunctions",
+  "date": "2026-11-30",
+  "findings": 0,
+  "blocking": 0,
+  "corrections": 1,
+  "format_notes": 3,
+  "notes": "Full review. All eleven statements recomputed on degenerate spaces (empty, indiscrete two-point, Sierpinski, co-countable line, discrete) and through their routes; adversarial table in the report. Sample: 3.3 verified against Deb Ray-Mondal Theorem 1.1 and 2.2 against Henriksen-Martinez-Woods 1.2(d); the Walus thesis (8 of 11 locators; targets 2.1, 3.1, 3.2, 3.5, 5.1) could not be read through the source service and is listed as not verifiable and flagged to the human reviewers. 21 Mathlib declarations opened at the pin; no duplicate in Mathlib, Tau Ceti or other roadmaps. Automatic checks all passed; dependency check 0 problems; Suggested.lean elaborates with sorry the only warning; #check of all 22 declarations compared with the README; one-tactic probe closes none of the 11 theorems.",
+  "text": "b75005bff2b52b9c"
+ }
+}
