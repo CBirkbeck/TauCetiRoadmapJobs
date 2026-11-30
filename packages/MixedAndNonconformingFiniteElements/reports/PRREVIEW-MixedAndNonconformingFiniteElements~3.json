@@ -1,0 +1,16 @@
+{
+ "review": {
+  "status": "accepted",
+  "reviewer": "independent-review-PRREVIEW-MixedAndNonconformingFiniteElements~3",
+  "head": "c6f473da346e70815e6e26588f09c49cbe405401",
+  "pr": 3262,
+  "folder": "MixedAndNonconformingFiniteElements",
+  "date": "2026-11-30",
+  "findings": 0,
+  "blocking": 0,
+  "corrections": 0,
+  "format_notes": 0,
+  "notes": "incremental re-review of 147 changed lines since ca393a7. All nine earlier remarks (R01-R03, C01-C04, N01-N02) verified repaired. Checked: the new pair of commuting projections of 6.2 against Ern-Guermond I Theorem 23.12 and II Lemma 51.10 in the HAL texts; Remarks 54.6 and 54.10; the new divergence theorem on a simplex (two computed instances, the outward normal, muHE[0]) and its supplier GeometricMeasureTheory 6.2 on main; the Mathlib declarations newly named, at the pin; the lifting without reflexivity of Q. Suggested.lean elaborates with 33 sorry warnings only; one-tactic probe on the three changed theorems closes none; dependency check 0 problems; no change outside the folder; pull request text agrees with the head. One automatic check (choice in SimplicialMesh.neighbor) set aside. Not read: Hinze et al. 2009, Arnold 2018, Springer page numbers.",
+  "text": "3292568c4eebf518"
+ }
+}
