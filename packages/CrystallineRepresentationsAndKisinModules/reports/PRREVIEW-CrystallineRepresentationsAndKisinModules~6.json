@@ -1,0 +1,16 @@
+{
+ "review": {
+  "status": "accepted",
+  "reviewer": "independent-review-PRREVIEW-CrystallineRepresentationsAndKisinModules~6",
+  "head": "6ebb9366ad3fbd84089a979a193837f287f92ab9",
+  "pr": 3298,
+  "folder": "ShortGRH/CrystallineRepresentationsAndKisinModules",
+  "date": "2026-11-30",
+  "findings": 0,
+  "blocking": 0,
+  "corrections": 3,
+  "format_notes": 1,
+  "notes": "review of the change against main: 604 changed lines since 30bd232; read every added and changed passage (Layer 7, the eighteen 'In standard terms' paragraphs, the rewritten overview and the prose of 1.3, 2.1, 3.1 and 5.6, scope and supplier lists) and compared the merge-base README layer by layer (6 layers kept, 1 added, no statement removed); resolved 28 cited sections in 8 supplier roadmaps; adversarial table with computed cases for 7.1-7.6 and the standard-terms paragraphs; seeded sample checked where it falls in changed text (1.3, 2.1, 3.7, 4.1, 5.6, 6.4, 7.2, 7.4, 7.6), the untouched targets left outside; Brinon-Conrad (2009) opened for wording and contents; automatic checks all passed, direction check 0 problems, Suggested.lean (unchanged, no declarations) elaborates with no messages",
+  "text": "fe2adae27aaa930a"
+ }
+}
