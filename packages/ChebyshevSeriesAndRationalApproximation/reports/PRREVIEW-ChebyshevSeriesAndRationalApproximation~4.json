@@ -1,0 +1,16 @@
+{
+ "review": {
+  "status": "accepted",
+  "reviewer": "independent-review-PRREVIEW-ChebyshevSeriesAndRationalApproximation~4",
+  "head": "849dcd4d5c6e7435fed97d99d7b6f18349ad1fa3",
+  "pr": 3260,
+  "folder": "ChebyshevSeriesAndRationalApproximation",
+  "date": "2026-11-30",
+  "findings": 0,
+  "blocking": 0,
+  "corrections": 0,
+  "format_notes": 0,
+  "notes": "incremental re-review of 29 changed lines since adb8026. Checked: both small corrections of the previous review repaired (the route of 6.1 now derived from 6.2 as stated, with constant pi, each step recomputed; hdim and FiniteDimensional dropped from the three statements of 1.3-1.4, with the new sentence of 1.1 verified in the degenerate cases); the sampled 1.1 and 1.4 where the diff touches them (Wendland, DeVore-Lorentz, Han-Atkinson unreadable, checked mathematically only); elaboration of Suggested.lean (48 sorry warnings, nothing else); one-tactic probe on the three changed theorems (none closes); dependency check (0 problems, no UPWARD or CYCLE); no change outside the folder; title and description agree with the head. Two automatic checks set aside as false positives (choice in pade among pairs with one quotient; the closing #check section).",
+  "text": "b68fa48aba248d2e"
+ }
+}
