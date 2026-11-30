@@ -48,3 +48,36 @@ licence_class = "author-page"
 status = "certified"
 accessed = "2026-11-30"
 cited_for = ["3.5"]
+
+[[source]]
+id = "Kantor1985"
+authors = "William M. Kantor"
+title = "Homogeneous designs and geometric lattices"
+year = 1985
+doi = "10.1016/0097-3165(85)90022-6"
+locator_scheme = "section"
+locator = "§2 pp. 67-68; §3 pp. 68-69; §5 proof of Theorem 3 p. 73"
+url = "https://darkwing.uoregon.edu/~kantor/PAPERS/homogeneousdes.pdf"
+fetched_from = "https://darkwing.uoregon.edu/~kantor/PAPERS/homogeneousdes.pdf"
+fetched_at = "2026-11-30T04:39:10Z"
+sha256 = "36532c56e2af68c0b043c3b21818dbc71fe5ce250e9f380315e122842de308a2"
+licence_class = "author-page"
+status = "certified"
+accessed = "2026-11-30"
+cited_for = ["2.5", "4.1", "4.2", "4.4", "4.5", "4.6", "5.2", "5.4", "5.5"]
+
+[[source]]
+id = "Mathieu1873"
+authors = "Émile Mathieu"
+title = "Sur la fonction cinq fois transitive de 24 quantités"
+year = 1873
+locator_scheme = "page"
+locator = "pp. 34-35, 41, 45"
+url = "https://www.numdam.org/item/JMPA_1873_2_18__25_0/"
+fetched_from = "https://www.numdam.org/item/JMPA_1873_2_18__25_0.pdf"
+fetched_at = "2026-11-30T04:39:11Z"
+sha256 = "da299c8c785d0beb4c40164a68175384bf5e406997b8c9b7a926eb03b712ca27"
+licence_class = "open-repository"
+status = "certified"
+accessed = "2026-11-30"
+cited_for = ["4.1"]

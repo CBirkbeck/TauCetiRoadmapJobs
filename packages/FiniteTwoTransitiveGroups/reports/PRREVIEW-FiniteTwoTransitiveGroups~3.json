@@ -1,0 +1,26 @@
+{
+ "review": {
+  "status": "accepted",
+  "reviewer": "independent-review-PRREVIEW-FiniteTwoTransitiveGroups~3",
+  "head": "ab9236dc22d3b21432272df0530dd0fb12d1a2cb",
+  "pr": 3297,
+  "folder": "FiniteTwoTransitiveGroups",
+  "date": "2026-11-30",
+  "findings": 0,
+  "blocking": 0,
+  "corrections": 1,
+  "format_notes": 0,
+  "notes": "incremental re-review of 94 changed lines since 7a753e8. Checked: the six previous remarks (R01, C02, C03, N01, N02 repaired; C01 partly repaired and carried as a small correction); the four new source locators against the texts (Tits1960 p. 68; CameronClassicalGroups Theorem 1.5, Corollary 2.5, proof of Theorem 2.11(d)); the new route of 4.6 that the group of order 1512 is all of MulAut T, step by step, and the new Lean statement by enumeration of PSL2(8) with Frobenius (1512, 28 points, one orbit on ordered pairs, two-point stabilizer 2); normalizer_range_toModuleAut without finiteness on F2, F3, F4, Q; four library names at the pin; elaboration of Suggested.lean (34 sorry warnings, nothing else); one-tactic probe on the two changed statements; the dependency check (0 problems, no UPWARD or CYCLE); the automatic checks (all passed); the pull request text against the head.",
+  "text": "5d0ae6c770a5f369",
+  "carried": {
+   "from": "ab9236dc22d3b21432272df0530dd0fb12d1a2cb",
+   "head": "268693fa95e4f3c61402811fee0723050bdfb432",
+   "findings": 1,
+   "lines": 51,
+   "folders": [
+    "FiniteTwoTransitiveGroups"
+   ],
+   "corrections": true
+  }
+ }
+}
