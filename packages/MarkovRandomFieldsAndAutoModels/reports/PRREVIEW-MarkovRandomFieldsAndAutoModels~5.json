@@ -1,0 +1,16 @@
+{
+ "review": {
+  "status": "accepted",
+  "reviewer": "independent-review-PRREVIEW-MarkovRandomFieldsAndAutoModels~5",
+  "head": "c847633ec6388195d4b343e646208c6a04cfd903",
+  "pr": 3228,
+  "folder": "MarkovRandomFieldsAndAutoModels",
+  "date": "2026-11-30",
+  "findings": 0,
+  "blocking": 0,
+  "corrections": 1,
+  "format_notes": 1,
+  "notes": "incremental re-review of 26 changed lines since fbfc754: previous R01 (stale value in the Check of 2.2) and N01 repaired and recomputed; the new Prior-formalization paragraph checked against the two cited public repositories at their commits (6 declarations, licence, toolchain), giving one small correction and one format note; Doeblin instance of 6.4 recomputed; Suggested.lean elaborates with 37 sorry warnings only; dependency check 0 problems; automatic checks all pass; nothing changed outside the folder; pull-request text agrees with the head; source locators not verifiable (no legal text), as before.",
+  "text": "98e87e04ae601adf"
+ }
+}
