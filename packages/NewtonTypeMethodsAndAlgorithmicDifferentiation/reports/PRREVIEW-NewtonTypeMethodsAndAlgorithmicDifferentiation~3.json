@@ -1,0 +1,16 @@
+{
+ "review": {
+  "status": "accepted",
+  "reviewer": "independent-review-PRREVIEW-NewtonTypeMethodsAndAlgorithmicDifferentiation~3",
+  "head": "94a7dc48504b8c59ef1e8f56a9c6263d78835d70",
+  "pr": 3237,
+  "folder": "NewtonTypeMethodsAndAlgorithmicDifferentiation",
+  "date": "2026-11-30",
+  "findings": 0,
+  "blocking": 0,
+  "corrections": 0,
+  "format_notes": 0,
+  "notes": "incremental re-review of 20 changed lines since 6adb14c (README only). Previous format note N01 repaired: the three central-difference figures of the 7.2 Check recomputed (1.02e-3, 1.02e-5, 1.02e-7) and the pairing value 11470.6747. The reworded scope sentence on interval analysis checked against IntervalArithmeticAndVerifiedEnclosures at its open head (boundary citation of 1.1 and 2.3 only, no supply). Dependency check: 0 problems, no UPWARD or CYCLE. Elaboration: 38 sorry warnings, nothing else. One automatic form check set aside as a false positive (header over the #check lines). Pull request text agrees with the head; no change outside the folder. No source text readable legally: locators unchecked, reported to the human reviewers.",
+  "text": "d3dee4a63d3480b5"
+ }
+}
