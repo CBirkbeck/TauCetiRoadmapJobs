@@ -1,0 +1,16 @@
+{
+ "review": {
+  "status": "accepted",
+  "reviewer": "independent-review-PRREVIEW-OneSidedPrimeSumBoundsAndAdmissibleData~11",
+  "head": "6ebb9366ad3fbd84089a979a193837f287f92ab9",
+  "pr": 3298,
+  "folder": "ShortGRH/OneSidedPrimeSumBoundsAndAdmissibleData",
+  "date": "2026-11-30",
+  "findings": 0,
+  "blocking": 0,
+  "corrections": 1,
+  "format_notes": 1,
+  "notes": "review of the change against main: 509 changed lines since 30bd232. Checked every statement the change adds (Layer 7: 7.1-7.4 with their Checks; ten In standard terms paragraphs; naming paragraphs of 1.1-1.3; overview) with computed instances, all true. Layers 0-6 compared with the merge base: nothing removed or renumbered. 12 cross-roadmap citations resolved on main, at this head and at the open revision that touches them; 16 Mathlib and Tau Ceti declarations opened at the pins. Seeded sample: the changed sections recomputed, the untouched ones (2.2, 3.1-3.6) spot-checked and unaffected. Automatic checks all passed; depcheck 0 problems; Suggested.lean (unchanged) elaborates with sorry warnings only; simp probe closes none. One small correction (the description omits this roadmap's new suppliers) and one format note (reused constant symbol). [ShortProof] not opened; its provenance sentences are not verified.",
+  "text": "e1c6f7688361b255"
+ }
+}
