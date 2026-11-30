@@ -1,0 +1,16 @@
+{
+ "review": {
+  "status": "accepted",
+  "reviewer": "independent-review-PRREVIEW-ScatteredSpacesAndCantorBendixsonRank~1",
+  "head": "794e2ba37b1cc71bb45a8ca6f0c8cf456f1c459e",
+  "pr": 3355,
+  "folder": "ScatteredSpacesAndCantorBendixsonRank",
+  "date": "2026-11-30",
+  "findings": 0,
+  "blocking": 0,
+  "corrections": 0,
+  "format_notes": 2,
+  "notes": "Full review. Seeded sample: all eleven targets 1.1-4.2 recomputed on degenerate and non-Hausdorff instances and each route followed; three sources read at their locators (arXiv:1803.00400 Theorem 2.1 and Definition 1.2; Mazurkiewicz-Sierpinski p. 18-19 and Pelczynski-Semadeni Lemma 1 and Main theorem, both as OCR of scans). 31 library declarations opened at the pins. Automatic checks all passed; dependency check 0 problems; Suggested.lean elaborates with sorry as the only warning; one-tactic probe closes nothing. One source error recorded (alpha = 0 not excluded in the 1920 statement). One licence question for the human reviewers.",
+  "text": "65be50edc0eec956"
+ }
+}
