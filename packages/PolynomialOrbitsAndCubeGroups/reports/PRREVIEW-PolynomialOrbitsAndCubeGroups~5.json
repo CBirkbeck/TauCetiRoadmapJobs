@@ -1,0 +1,16 @@
+{
+ "review": {
+  "status": "accepted",
+  "reviewer": "independent-review-PRREVIEW-PolynomialOrbitsAndCubeGroups~5",
+  "head": "edbd8735edd6ca4eb278ba7df05b7332fbee8914",
+  "pr": 3271,
+  "folder": "PolynomialOrbitsAndCubeGroups",
+  "date": "2026-11-30",
+  "findings": 0,
+  "blocking": 0,
+  "corrections": 0,
+  "format_notes": 1,
+  "notes": "incremental re-review of 9 changed lines since efbccde: the two small corrections of the previous report (constant of the van der Corput step of 5.2, compactness of the translates) are repaired and were recomputed against GT-PO Corollary 4.2 and (7.3); no statement, section or supplier changed; none of the seeded sample falls in the changed passage; dependency check 0 problems; Suggested.lean elaborates with 15 sorry warnings only; automatic checks all passed; description read against the head; one format note carried (Bergelson 1987 without locator).",
+  "text": "4d2b00284441c7e0"
+ }
+}
