@@ -1,0 +1,16 @@
+{
+ "review": {
+  "status": "accepted",
+  "reviewer": "independent-review-PRREVIEW-DeterminantalPointProcesses~4",
+  "head": "5023a4a3638e704afb80e851987cb3068fa15729",
+  "pr": 3230,
+  "folder": "DeterminantalPointProcesses",
+  "date": "2026-11-30",
+  "findings": 0,
+  "blocking": 0,
+  "corrections": 1,
+  "format_notes": 3,
+  "notes": "Full review. Previous review's seven small corrections and one format note all applied. Seeded sample (1.1, 1.3, 1.4, 2.2, 2.3, 2.4, 3.1, 3.2, 3.3, 4.1, 4.2, 5.1, 6.1, 7.1, 7.3) plus 1.2, 2.1, 4.3, 7.2 and the three new Lean statements recomputed; all numerical Checks recomputed and agree. 26 BBK items and 8 LMR preprint results read at their locators; HKPV and the LMR journal numbering not verifiable. Supplier copies compared token for token with the open heads of SpatialPointProcessFoundations and SecondOrderRandomFields; RandomMatrices 8.3, OperatorIdeals and AnalyticNumberTheoryPartI resolved on main. Dependency check: 0 problems. Suggested.lean elaborates with 44 sorry warnings and no error; one-tactic probe closes none. Automatic checks: one set aside as a false positive (a directory name inside an external repository's file paths).",
+  "text": "82eb7068a0dfaa82"
+ }
+}
