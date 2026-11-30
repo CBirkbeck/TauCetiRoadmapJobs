@@ -1,0 +1,16 @@
+{
+ "review": {
+  "status": "accepted",
+  "reviewer": "independent-review-PRREVIEW-DispersiveHarmonicAnalysis~2",
+  "head": "d5e7c1aa76f744de424122ce8293fb8227b66e59",
+  "pr": 3288,
+  "folder": "DispersiveHarmonicAnalysis",
+  "date": "2026-11-30",
+  "findings": 0,
+  "blocking": 0,
+  "corrections": 0,
+  "format_notes": 0,
+  "notes": "incremental re-review of 141 changed lines since 608a80c. Checked: R01 repaired (§4.1 and its Lean statement now carry a majorant G of F' along segments; recomputed the counterexample against the new statement, the special forms, §4.3, and that a non-measurable G does no harm); C01 repaired (Coifman–Meyer Théorème 1 read at p. 179, range r ≥ 1 confirmed on the page image, dilation reduction computed); N01 repaired; §8.2 L⁸ routes computed; PDE §8.1 resolved on main for the Hardy–Littlewood–Sobolev citation; consumers NonlinearSchrodingerEquations and SemilinearWaveEquations read at their heads; seeded sample checked where it falls in the changed passages (2.2, 4.1, 8.2); automatic checks all passed; depcheck 0 problems; Suggested.lean elaborates with 13 sorry warnings only; pull request text agrees with the head. Not verifiable: Christ–Weinstein Prop. 3.1 and Kenig–Ponce–Vega 1991 (unreadable).",
+  "text": "d77be68f68d0db3c"
+ }
+}
