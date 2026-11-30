@@ -1,0 +1,16 @@
+{
+ "review": {
+  "status": "accepted",
+  "reviewer": "independent-review-PRREVIEW-IntegralGeometryOfConvexBodies~5",
+  "head": "62c583814b95f460fce04221301b8ffbd0292d00",
+  "pr": 3227,
+  "folder": "IntegralGeometryOfConvexBodies",
+  "date": "2026-11-30",
+  "findings": 0,
+  "blocking": 0,
+  "corrections": 1,
+  "format_notes": 0,
+  "notes": "incremental re-review of 62 changed lines since c9b855f: the previous review's two small corrections and two format notes are repaired; the new third clause of eulerChar_spec (|eulerChar K| <= 2^convexRingIndex K - 1) recomputed on the empty set, d = 0, a convex body, the L-shape, two disjoint discs and the frame, and found to be the j = 0 case of 7.2 (one small correction); changed Checks and Summary recomputed; title and description read against the head; elaboration at the pins gives 43 sorry warnings and no error; one-tactic probe on eulerChar_spec closes nothing; dependency check 0 problems; no change outside the folder; one automatic form check set aside as a false positive; the four cited books remain unreadable, so no source locator was verified (reported to the human reviewers).",
+  "text": "1768fa542df8bc37"
+ }
+}
