@@ -1,0 +1,16 @@
+{
+ "review": {
+  "status": "needs_changes",
+  "reviewer": "independent-review-PRREVIEW-ParametricApproximationAndModelReduction~1",
+  "head": "cba2635a9a691431b81afcd9d8a12214ac8df884",
+  "pr": 3325,
+  "folder": "ParametricApproximationAndModelReduction",
+  "date": "2026-11-30",
+  "findings": 2,
+  "blocking": 2,
+  "corrections": 2,
+  "format_notes": 3,
+  "notes": "Full review. Sample: 1.1, 1.2, 1.3, 2.2 checked against CD (HAL preprint) and 8.1, 8.3 against DHP (arXiv v1) by equation and theorem number; 3.1, 3.2, 4.2, 4.3 (QMN), 5.1, 5.2, 6.1, 6.3 (BGW), 7.1 (Su) checked as mathematics only, their texts not readable (BGW and LPS asked for; QMN and Su paywalled). Adversarial table of 30 rows with computed values. Suggested.lean elaborates with 36 sorry warnings only; one-tactic probe closes none of the 36; a Lean probe derives False from exists_eim_greedy at X = Empty, M = 0 (R01). Besov headline of 8.2 undefined at tau = p and unsupported for tau > p (R02). Dependency check: 0 problems; no change outside the folder; ten copied definitions agree with their owners; no second owner found on main or at the open heads. The only failed automatic check (TeX-style sub/superscripts outside code spans) is real and is format note N01.",
+  "text": "f4e11610b3298f07"
+ }
+}
