@@ -1,0 +1,16 @@
+{
+ "review": {
+  "status": "needs_changes",
+  "reviewer": "independent-review-PRREVIEW-BackwardErrorAnalysisOfMatrixAlgorithms~1",
+  "head": "8c95a2bb03ad323deaab94bdcd48b1bf68255b24",
+  "pr": 3319,
+  "folder": "BackwardErrorAnalysisOfMatrixAlgorithms",
+  "date": "2026-11-30",
+  "findings": 1,
+  "blocking": 1,
+  "corrections": 5,
+  "format_notes": 3,
+  "notes": "Full review. All 15 sampled targets and all 44 sorried statements recomputed by hand (adversarial table); the LU and Cholesky counterexample Checks recomputed numerically (values reproduced with per-operation errors; not attained by a single rounding function on the printed data). Sources: only HM (HAL text) could be read, 6 locators checked, 2 theorem numbers differ; H, D, TB, SS, M have no legal copy and are listed as not verifiable (the sources service recorded HM in the package manifest and the five missing texts in the needs-references file). Elaboration: exit 0, 44 sorry warnings only; one-tactic probe closes none. Dependency check: 0 problems. Supplier citations resolved on main and at four open heads; local copies agree verbatim. One automatic form check set aside as a false positive.",
+  "text": "35363d7b77e6a4d4"
+ }
+}
