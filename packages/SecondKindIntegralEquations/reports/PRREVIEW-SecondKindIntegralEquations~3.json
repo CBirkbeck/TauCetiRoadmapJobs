@@ -1,0 +1,16 @@
+{
+ "review": {
+  "status": "accepted",
+  "reviewer": "independent-review-PRREVIEW-SecondKindIntegralEquations~3",
+  "head": "34d7074e88bc9acd865c4ab06acf80d5d5b7c2bc",
+  "pr": 3257,
+  "folder": "SecondKindIntegralEquations",
+  "date": "2026-11-30",
+  "findings": 0,
+  "blocking": 0,
+  "corrections": 2,
+  "format_notes": 2,
+  "notes": "incremental re-review of 96 changed lines since 6b7e81c. Checked: each of the four previous findings, four small corrections and one format note against this head (all repaired); the changed passages of sections 1.1, 2.1, 3.2, 4.1, 4.3, the Summary, the Scope and the supplier contracts, with the scalar Check of 3.2 and the dual-element Check of 2.1 recomputed; the cited sections of BanachAlgebras 8.1, AsymptoticExpansions 10.1, ConditioningAndPerturbation 1.1 and QuadratureRulesAndPeanoKernels 4.1 on main; the pull request text against the head. Automatic checks rerun: all pass; dependency check 0 problems; Suggested.lean elaborates with 26 sorry warnings and no error (only a docstring changed). Seeded sample: no source text readable (Kress, Atkinson, Atkinson-Han, Brunner paywalled), so the locators, including the new Kress Lemma 4.14, are listed as not verifiable. Two small corrections (boundedness of the finite-rank operator in the route of 2.1; an overstated clause in the Check of 3.2) and two format notes, none blocking.",
+  "text": "0f2a0e70392b2201"
+ }
+}
