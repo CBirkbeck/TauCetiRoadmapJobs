@@ -1,0 +1,16 @@
+{
+ "review": {
+  "status": "accepted",
+  "reviewer": "independent-review-PRREVIEW-SecondMomentsOfPoincareSeries~14",
+  "head": "ec29acc8cf915b1fc223b14c985c13f98ea54ff2",
+  "pr": 3298,
+  "folder": "ShortGRH/SecondMomentsOfPoincareSeries",
+  "date": "2026-11-30",
+  "findings": 0,
+  "blocking": 0,
+  "corrections": 0,
+  "format_notes": 1,
+  "notes": "incremental re-review of 0 changed lines since b61272b; checked the pull request's title and description against this head (counts 22/122/243, the suppliers gained against the merge-base README, the sibling sections cited that the pull request adds, the sentence on 3.1): no sentence contradicted, no change of the folder unstated. Re-resolved the cited sibling sections changed since b61272b (AdelicUnitaryGroupsAndAlgebraicModularForms 7.1, 8.4, 8.5; ThetaLiftChainsAndTheSeesawIdentity 2.19, 4.2; HolomorphicDiscreteSeriesOfUnitaryGroups 9.3): 6.1, hypothesis (H) of 6.2 and the standard reading of 5.3 still agree with them. Seeded sample: no sampled target falls in a changed passage. Automatic checks all passed; dependency check 0 problems; Suggested.lean elaborates with exit 0 and declares nothing. One format note carried over (N01).",
+  "text": "1dbb0fd6b0e47784"
+ }
+}
