@@ -1,0 +1,24 @@
+{
+ "review": {
+  "status": "accepted",
+  "reviewer": "independent-review-PRREVIEW-ThetaLiftChainsAndTheSeesawIdentity~12",
+  "head": "f49cfb20f33900006644cfc4f8afff7fe63f386b",
+  "pr": 3298,
+  "folder": "ShortGRH/ThetaLiftChainsAndTheSeesawIdentity",
+  "date": "2026-11-30",
+  "findings": 0,
+  "blocking": 0,
+  "corrections": 1,
+  "format_notes": 2,
+  "notes": "review of the change against main: 525 changed lines since 30bd232. Checked: Layer 4 (4.1-4.3), the In standard terms paragraphs, the overview, the Conventions paragraph on standard objects and the scope text, recomputed (27 table rows: determinant characters and seesaw pair of 4.1, Poincare series and projection of 4.2, coefficient identities of 4.3) and read against about 55 supplier sections at this head and on main; the previous review's R01, C01 and N01 are all repaired; Godement exp. 10 Theoremes 5 and 5 bis and Wang Theorem 4.5 read at their locators; the seeded sample read where it falls in changed or affected text (1.1, 2.3, 2.15, 2.18, 3.7, 3.13, 3.20); the ShortProof Lean files, Gross (1999), Li (1990) and Petersson (1930) not readable. Automatic checks all passed; dependency check 0 problems; Suggested.lean elaborates with no message and declares nothing. One small correction (the description omits the new supplier MetaplecticAutomorphicForms), two format notes; one scope question for the human reviewers.",
+  "text": "846bf1911c5f892b",
+  "carried": {
+   "from": "f49cfb20f33900006644cfc4f8afff7fe63f386b",
+   "head": "f49cfb20f33900006644cfc4f8afff7fe63f386b",
+   "findings": 1,
+   "lines": 0,
+   "folders": [],
+   "corrections": true
+  }
+ }
+}
