@@ -1,0 +1,16 @@
+{
+ "review": {
+  "status": "needs_changes",
+  "reviewer": "independent-review-PRREVIEW-RotationDiscrepancy~1",
+  "head": "199e365debfaaad11be78256b798ffd7420d9d14",
+  "pr": 3248,
+  "folder": "RotationDiscrepancy",
+  "date": "2026-11-30",
+  "findings": 2,
+  "blocking": 2,
+  "corrections": 3,
+  "format_notes": 3,
+  "notes": "Full review. Seeded sample 1.1-3.5: every statement checked by hand and numerically (50-digit decimals; all README Checks with single values reproduced). Sources read: CP, Huv, dF, MS (arXiv) at their locators; Niederreiter (14 of 21 locators) not readable legally, listed under Not verifiable and for the human reviewers. Suggested.lean copy elaborated: 16 sorry warnings, no error; #check shows the three golden-ratio statements bind phi as an arbitrary real (R01, P1). Summary states the quotient bound under q_l <= N instead of N < q_{l+1} (R02, P2). Dependency check: 0 problems. Automatic checks: import form is a format note; three flagged README names are a supplier's (false positive). One-tactic probe: no padding at the pin.",
+  "text": "edfa1a0a7dcab64a"
+ }
+}
