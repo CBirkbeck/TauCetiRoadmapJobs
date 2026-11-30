@@ -1,0 +1,184 @@
+schema = "tauceti-roadmap-sources/v1"
+roadmap = "DispersiveHarmonicAnalysis"
+
+[[source]]
+id = "GrafakosOh"
+authors = "Loukas Grafakos, Seungly Oh"
+title = "The Kato-Ponce Inequality"
+year = 2013
+arxiv = "1303.5144v1"
+locator_scheme = "theorem"
+locator = "Theorem 1"
+url = "https://arxiv.org/abs/1303.5144v1"
+fetched_from = "https://arxiv.org/pdf/1303.5144v1"
+fetched_at = "2026-11-30T04:13:30Z"
+sha256 = "5425f8090508fb1a2a777ade101d558ebbe81e76410c1373a350edb21b7926fe"
+licence_class = "open-repository"
+status = "certified"
+accessed = "2026-11-30"
+version_note = "arXiv v1"
+cited_for = ["3.1"]
+
+[[source]]
+id = "Li"
+authors = "Dong Li"
+title = "On Kato-Ponce and fractional Leibniz"
+year = 2016
+venue = "Revista Matematica Iberoamericana, Volume 35, Issue 1, 2019, pp. 23--100"
+doi = "10.4171/rmi/1049"
+arxiv = "1609.01780v2"
+locator_scheme = "theorem"
+locator = "Theorem 1.1"
+url = "https://arxiv.org/abs/1609.01780v2"
+fetched_from = "https://arxiv.org/pdf/1609.01780v2"
+fetched_at = "2026-11-30T04:13:37Z"
+sha256 = "4f7f88d856f8ebcf1333e33cb823ab4aeb3daac8bf8aa7a8bdd1335ec5204de2"
+licence_class = "open-repository"
+status = "certified"
+accessed = "2026-11-30"
+version_note = "arXiv v2"
+cited_for = ["3.2"]
+
+[[source]]
+id = "Visan"
+authors = "Monica Visan"
+title = "The defocusing energy-critical nonlinear Schrödinger equation in higher dimensions"
+year = 2005
+arxiv = "math/0508298v2"
+locator_scheme = "theorem"
+locator = "Proposition A.1"
+url = "https://arxiv.org/abs/math/0508298v2"
+fetched_from = "https://arxiv.org/pdf/math/0508298v2"
+fetched_at = "2026-11-30T04:13:43Z"
+sha256 = "1f2051ad583541f4256b5b96608ba7a1dfec48c3bf7e5a9fd579cbd40f330959"
+licence_class = "open-repository"
+status = "certified"
+accessed = "2026-11-30"
+version_note = "arXiv v2"
+cited_for = ["4.2"]
+
+[[source]]
+id = "CKSTT"
+authors = "Jim Colliander, Mark Keel, Gigliola Staffilani, Hideo Takaoka, Terry Tao"
+title = "Global well-posedness and scattering for the energy-critical nonlinear Schrödinger equation in R^3"
+year = 2004
+arxiv = "math/0402129v7"
+locator_scheme = "theorem"
+locator = "Lemma 3.4"
+url = "https://arxiv.org/abs/math/0402129v7"
+fetched_from = "https://arxiv.org/pdf/math/0402129v7"
+fetched_at = "2026-11-30T04:13:49Z"
+sha256 = "e6204998c1e6514f6d31edb566e7b4f54b582fc8831676b75931531ab6e2dee2"
+licence_class = "open-repository"
+status = "certified"
+accessed = "2026-11-30"
+version_note = "arXiv v7"
+cited_for = ["9.1"]
+
+[[source]]
+id = "MPTT"
+authors = "Camil Muscalu, Jill Pipher, Terence Tao, Christoph Thiele"
+title = "Bi-parameter paraproducts"
+year = 2003
+venue = "Acta Math. 193 (2004), no. 2, 269-296"
+arxiv = "math/0310367v2"
+locator_scheme = "theorem"
+locator = "display (4)"
+url = "https://arxiv.org/abs/math/0310367v2"
+fetched_from = "https://arxiv.org/pdf/math/0310367v2"
+fetched_at = "2026-11-30T04:13:54Z"
+sha256 = "0e947fd4b4e00274734dde2bd4c7b0b9fcda8ef972be077b27dc79aa5591fbe0"
+licence_class = "open-repository"
+status = "certified"
+accessed = "2026-11-30"
+version_note = "arXiv v2"
+cited_for = ["2.2"]
+
+[[source]]
+id = "BakSeeger"
+authors = "Bak"
+title = "Extensions of the Stein-Tomas theorem"
+year = 2011
+arxiv = "1004.4948v1"
+locator_scheme = "theorem"
+locator = "Theorem 1.1"
+url = "https://arxiv.org/abs/1004.4948v1"
+fetched_from = "https://arxiv.org/pdf/1004.4948v1"
+fetched_at = "2026-11-30T04:14:11Z"
+sha256 = "7c652c5d83924b32b439cc196e912d4501ff9f8ee5eff3af5e9717fcb0959672"
+licence_class = "open-repository"
+status = "certified"
+accessed = "2026-11-30"
+version_note = "arXiv v1"
+cited_for = ["6.2"]
+
+[[source]]
+id = "GrafakosTorres"
+authors = "Loukas Grafakos, Rodolfo H. Torres"
+title = "Multilinear Calderón–Zygmund Theory"
+year = 2002
+venue = "Advances in Mathematics 165"
+doi = "10.1006/aima.2001.2028"
+locator_scheme = "theorem"
+locator = "Theorem 3"
+url = "https://doi.org/10.1006/aima.2001.2028"
+licence_class = "none"
+status = "uncertified"
+version_note = "paywalled; cited by its locator without the text"
+cited_for = ["2.1"]
+
+[[source]]
+id = "ChristWeinstein"
+authors = "F.M Christ, M.I Weinstein"
+title = "Dispersion of small amplitude solutions of the generalized Korteweg-de Vries equation"
+year = 1991
+venue = "Journal of Functional Analysis 100"
+doi = "10.1016/0022-1236(91)90103-C"
+locator_scheme = "theorem"
+locator = "Proposition 3.1"
+url = "https://doi.org/10.1016/0022-1236(91)90103-C"
+licence_class = "none"
+status = "uncertified"
+version_note = "paywalled; cited by its locator without the text"
+cited_for = ["4.1"]
+
+[[source]]
+id = "AgmonHormander"
+authors = "S. Agmon, L. Hörmander"
+title = "Asymptotic properties of solutions of differential equations with simple characteristics"
+year = 1976
+venue = "Journal d'Analyse Mathématique 30"
+doi = "10.1007/BF02786703"
+locator_scheme = "theorem"
+locator = "Theorem 2.1"
+url = "https://doi.org/10.1007/BF02786703"
+licence_class = "none"
+status = "uncertified"
+version_note = "paywalled; cited by its locator without the text"
+cited_for = ["6.1"]
+
+[[source]]
+id = "KillipVisan"
+locator_scheme = "theorem"
+locator = "Lemma A.11"
+url = "https://www.math.ucla.edu/~visan/ClayLectureNotes.pdf"
+fetched_from = "https://www.math.ucla.edu/~visan/ClayLectureNotes.pdf"
+fetched_at = "2026-11-30T04:15:07Z"
+sha256 = "abcfcaa86510799949aeb073ad686f652b505eff62348edc56c1703a759939d6"
+licence_class = "author-page"
+status = "certified"
+accessed = "2026-11-30"
+cited_for = ["4.1"]
+
+[[source]]
+id = "CoifmanMeyerAIF"
+locator_scheme = "theorem"
+locator = "Théorème 1"
+url = "http://www.numdam.org/item/AIF_1978__28_3_177_0/"
+fetched_from = "https://www.numdam.org/item/AIF_1978__28_3_177_0.pdf"
+fetched_at = "2026-11-30T04:15:07Z"
+sha256 = "824916f5dc996fa447ab7d951373ec771c143559a8909eb5bb3d5e1c9ecf27a3"
+licence_class = "open-repository"
+status = "certified"
+accessed = "2026-11-30"
+cited_for = ["2.2"]
