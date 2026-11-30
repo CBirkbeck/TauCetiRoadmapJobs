@@ -1,0 +1,35 @@
+{
+ "review": {
+  "status": "accepted",
+  "reviewer": "independent-review-PRREVIEW-PoincareBendixson~2",
+  "head": "8751732e25c734d55df9d46e981de05887d5cdee",
+  "pr": 3293,
+  "folder": "PoincareBendixson",
+  "date": "2026-11-30",
+  "findings": 0,
+  "blocking": 0,
+  "corrections": 1,
+  "format_notes": 1,
+  "notes": "Full review. Previous remarks: C01-C04 and N01 repaired, R01 deferred (D01 stands: LyapunovStabilityOfODEs 2.2 does not yet cite 1.1, 2.3). All 14 sampled targets and every headline put through the adversarial pass with computed values (24 rows), including the four-step route for the uniqueness of connecting orbits. Sources: FengWangWu2017 (arXiv v1) read at both locators; Teschl2012 (12 of 16 locator sites) and Smith1995 not readable legally, listed as not verifiable. 28 Mathlib and 43 Tau Ceti declarations opened at the pins; no duplication. Automatic checks all passed; dependency check 0 problems; Suggested.lean elaborates with 21 sorry warnings only; one-tactic probe closes 0 of 21 theorems; elaborated signatures compared with the README. One small correction (README 5.2 alternative (iii) versus omegaLimit_trichotomy) and one format note.",
+  "deferred": [
+   {
+    "id": "D01",
+    "severity": "P2",
+    "title": "The ω-limit set of a bounded forward solution has two owners: this roadmap (1.1, 2.3) and LyapunovStabilityOfODEs 2.2",
+    "where": "LyapunovStabilityOfODEs 2.2 and Scope must cite PoincareBendixson 1.1, 2.3",
+    "raised": "PRREVIEW-PoincareBendixson~1"
+   }
+  ],
+  "text": "179c87de20c4e688",
+  "carried": {
+   "from": "8751732e25c734d55df9d46e981de05887d5cdee",
+   "head": "62f6708f6f8c1ce19fe626994178c08b39a324a6",
+   "findings": 1,
+   "lines": 7,
+   "folders": [
+    "PoincareBendixson"
+   ],
+   "corrections": true
+  }
+ }
+}
