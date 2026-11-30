@@ -1,0 +1,26 @@
+{
+ "review": {
+  "status": "accepted",
+  "reviewer": "independent-review-PRREVIEW-StrongPerfectGraphTheorem~2",
+  "head": "fc0b7b9dbda71fcb8137943eed4ccbb0a72b8afa",
+  "pr": 3296,
+  "folder": "StrongPerfectGraphTheorem",
+  "date": "2026-11-30",
+  "findings": 0,
+  "blocking": 0,
+  "corrections": 2,
+  "format_notes": 1,
+  "notes": "Full review. Previous findings R01, R02 and remarks C01-C03, N01, N02 all repaired. Sample of 15 sections checked: Trotignon (6 locators) and Cornuejols (5 locators) against their texts with pages; about 45 CRST statements and definitions against arXiv math/0212070v1, the journal text being unreadable here (journal numbers and pages not verifiable; reported to the human reviewers). Adversarial pass computed: all labelled graphs on at most 5 vertices (perfect = Berge = 1, 2, 8, 64, 1012; decomposition theorem with 0 counterexamples), about 30 named graphs, and every claim of the eleven-vertex counterexample to the printed CRST 9.3. Library names opened at the pins (40 Mathlib, 3 Tau Ceti); cross-roadmap citations resolved on main; dependency check 0 problems; elaboration of Suggested.lean gives 21 sorry warnings only; one-tactic probe closes nothing. Automatic checks all passed. Two small corrections (Koenig's simple-graph corollary is a target of GraphConnectivityAndFlows 6.9; the note on arXiv v1 omits numbering shifts) and one format note.",
+  "text": "83c71ff07fb86449",
+  "carried": {
+   "from": "fc0b7b9dbda71fcb8137943eed4ccbb0a72b8afa",
+   "head": "eeb03f02cd40f15da77ddd3c69bd9d7d3424a1cf",
+   "findings": 2,
+   "lines": 29,
+   "folders": [
+    "StrongPerfectGraphTheorem"
+   ],
+   "corrections": true
+  }
+ }
+}
