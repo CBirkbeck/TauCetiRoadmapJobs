@@ -1,0 +1,16 @@
+{
+ "review": {
+  "status": "accepted",
+  "reviewer": "independent-review-PRREVIEW-SubadditiveAndMultiplicativeErgodicTheorems~6",
+  "head": "191f80188cd454fc06492610a740956903f5dc08",
+  "pr": 2973,
+  "folder": "SubadditiveAndMultiplicativeErgodicTheorems",
+  "date": "2026-11-30",
+  "findings": 0,
+  "blocking": 0,
+  "corrections": 0,
+  "format_notes": 0,
+  "notes": "incremental re-review of 30 changed lines since 1627c1f. Checked: the changed locator sentence of Furstenberg's formula in 6.3 against the authors' draft of Benoist-Quint (Thm 4.28(a), statement and first-moment definition; printed page not checked) and by two computed examples (the irreducible monomial pair: both sides 0; the diagonal pair: integrals -0.2027 and +0.2027, maximum equals the exponent); the new links to HyperbolicDynamicsAndThermodynamicFormalism (on main, scope paragraph excludes Lyapunov exponents and Pesin theory); Projectivization.instTopologicalSpace at the pin. Viana Thm 6.8 and Prop 6.7 could not be read (not verifiable). Sample target 6.3 falls in the change; the other sampled targets are untouched. Dependency check: 0 problems, no UPWARD or CYCLE. Elaboration: 33 sorry warnings, no error; Suggested.lean unchanged. Automatic checks pass except the pull-request-number rule (two Mathlib pull-request numbers in Prior formalization, set aside as a false positive). Pull request text still accurate. No change outside the folder.",
+  "text": "5921db77b455b165"
+ }
+}
