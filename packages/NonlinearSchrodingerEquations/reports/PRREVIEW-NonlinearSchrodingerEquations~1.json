@@ -1,0 +1,16 @@
+{
+ "review": {
+  "status": "needs_changes",
+  "reviewer": "independent-review-PRREVIEW-NonlinearSchrodingerEquations~1",
+  "head": "d8a19a977afd202ec4f9907eb7b2bcffabc7e5af",
+  "pr": 3289,
+  "folder": "NonlinearSchrodingerEquations",
+  "date": "2026-11-30",
+  "findings": 1,
+  "blocking": 1,
+  "corrections": 3,
+  "format_notes": 3,
+  "notes": "Full review. Sample: 15 seeded targets; 31 locators checked in Tao (author's preprint), Kato 1987, Ginibre-Velo 1985, Tsutsumi 1985, Cazenave-Fang-Han, Machihara-Miyazaki-Ozawa, Ikeda et al., Killip-Visan; Cazenave 2003 and nine paywalled or refused texts not verifiable. Adversarial table of 28 rows with computed values. Automatic checks all passed; dependency check 0 problems; Suggested.lean elaborates with sorry warnings only; one-tactic probe closes none of the 15 theorems; 21 Tau Ceti declarations confirmed at 34bc930 (newer than the pin). One P2 finding: the Check of 8.2 uses an inference that fails below alpha = 4/d.",
+  "text": "53d587b9b4813b06"
+ }
+}
