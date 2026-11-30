@@ -1,0 +1,33 @@
+{
+ "review": {
+  "status": "accepted",
+  "reviewer": "independent-review-PRREVIEW-IdelicReciprocityCountsAndCyclotomicClassGroups~10",
+  "head": "c9858498d405fae78eef3cb7d22aaa3706b973d1",
+  "pr": 3298,
+  "folder": "ShortGRH/IdelicReciprocityCountsAndCyclotomicClassGroups",
+  "date": "2026-11-30",
+  "findings": 0,
+  "blocking": 0,
+  "corrections": 1,
+  "format_notes": 1,
+  "notes": "incremental re-review of 18 changed lines since 7660caf: the three changed hunks of the README (1.5 (a), 2.2 (b), the chain of indices of 11.2 (c) and its route, recomputed on Q_l with Z_l and Z_l(1)); the previous small corrections accounted for (C01, C03 repaired; C02 deferred as D01; N01 restated); the title and description read against the head and the merge base (one section missing from a list: C01); citations of the sibling roadmaps changed since 7660caf resolved again; automatic checks all passed, depcheck 0 problems, Suggested.lean elaborates with no output; the seeded source sample falls in no changed passage.",
+  "deferred": [
+   {
+    "id": "D01",
+    "severity": "",
+    "title": "C02: SelmerBoundsForAnticyclotomicTwists §6.2 (b) must cite IdelicReciprocityCountsAndCyclotomicClassGroups 11.2 (a) in place of its own Kummer and Hilbert 90 proof and name it on its *Needs:* line, a",
+    "where": "SelmerBoundsForAnticyclotomicTwists §6.2 (b), (c), which this pull request adds",
+    "raised": "PRREVIEW-IdelicReciprocityCountsAndCyclotomicClassGroups~9"
+   }
+  ],
+  "text": "1dbb0fd6b0e47784",
+  "carried": {
+   "from": "c9858498d405fae78eef3cb7d22aaa3706b973d1",
+   "head": "c9858498d405fae78eef3cb7d22aaa3706b973d1",
+   "findings": 1,
+   "lines": 0,
+   "folders": [],
+   "corrections": true
+  }
+ }
+}
