@@ -1,0 +1,16 @@
+{
+ "review": {
+  "status": "accepted",
+  "reviewer": "independent-review-PRREVIEW-NilsequenceEquidistribution~5",
+  "head": "157ad9bc99702deeae00594f3b95e33700e1f689",
+  "pr": 3272,
+  "folder": "NilsequenceEquidistribution",
+  "date": "2026-11-30",
+  "findings": 0,
+  "blocking": 0,
+  "corrections": 1,
+  "format_notes": 1,
+  "notes": "incremental re-review of 0 changed lines since 157ad9b; this round read the pull request's title and description against the head. The previous report's small correction and format note (both on the description) are repaired. One small correction: the description's sentence on the smallness alternative of 3.2 and 4.3 reverses the one-parameter and multiparameter cases (checked against README 3.2, 4.3 and GT Theorems 8.6, 10.2 and the erratum). One format note: the Layer 0 line omits 0.5. Adversarial rows computed for 0.2 (both counterexamples), 3.2 and 4.3. Dependency check: 0 problems, no UPWARD or CYCLE. Elaboration of Suggested.lean at the pins: 10 sorry warnings only. Automatic checks: four supplier names reported as undeclared set aside as false positives. No change outside the folder.",
+  "text": "421de0af798b6b6a"
+ }
+}
