@@ -1,0 +1,16 @@
+{
+ "review": {
+  "status": "accepted",
+  "reviewer": "independent-review-PRREVIEW-SymmetricChainDecompositions~2",
+  "head": "a1b46363ae0662952a3ff5ee6cd89551c4d73d99",
+  "pr": 3316,
+  "folder": "SymmetricChainDecompositions",
+  "date": "2026-11-30",
+  "findings": 0,
+  "blocking": 0,
+  "corrections": 2,
+  "format_notes": 3,
+  "notes": "Full re-review. Previous findings R01-R04 repaired; earlier corrections repaired (locators in part). All 14 sampled targets recomputed (symmetric chain decompositions of eight products of chains, strong Sperner by exhaustion on four, Hansel's complement property for n <= 8 with the negative control, Dedekind numbers for n <= 4, divisor bounds for five m). Suggested.lean elaborates with sorry the only warning; one-tactic probe closes no admitted theorem; 15 Mathlib declarations opened at the pin; dependency check 0 problems; automatic checks all passed. No cited source could be read legally (St13, dBTK51, Han66, GK76): locators, wording and arrangement not compared, flagged to the human reviewers. Overlap by object with ArithmeticDynamicsPartII 5.10 on main raised as a small correction.",
+  "text": "df7b1440c338f0b1"
+ }
+}
