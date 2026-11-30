@@ -1,0 +1,20 @@
+schema = "tauceti-roadmap-sources/v1"
+roadmap = "BlochLandauAndSchottky"
+
+[[source]]
+id = "Simonic2015"
+authors = "Aleksander Simonič"
+title = "The Ahlfors lemma and Picard's theorems"
+year = 2015
+arxiv = "1506.07019v1"
+locator_scheme = "theorem"
+locator = "Theorem 8"
+url = "https://arxiv.org/abs/1506.07019v1"
+fetched_from = "https://arxiv.org/pdf/1506.07019v1"
+fetched_at = "2026-11-30T17:45:16Z"
+sha256 = "90ecc7e241f08402f81c1b62b13d79c8dc01febe15fcb4af328b2bbf335339bb"
+licence_class = "open-repository"
+status = "certified"
+accessed = "2026-11-30"
+version_note = "arXiv v1"
+cited_for = ["1.2"]
