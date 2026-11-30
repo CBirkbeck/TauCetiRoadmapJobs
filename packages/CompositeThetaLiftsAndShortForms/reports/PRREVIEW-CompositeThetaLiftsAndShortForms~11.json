@@ -1,0 +1,27 @@
+{
+ "review": {
+  "status": "accepted",
+  "reviewer": "independent-review-PRREVIEW-CompositeThetaLiftsAndShortForms~11",
+  "head": "6ebb9366ad3fbd84089a979a193837f287f92ab9",
+  "pr": 3298,
+  "folder": "ShortGRH/CompositeThetaLiftsAndShortForms",
+  "date": "2026-11-30",
+  "findings": 0,
+  "blocking": 0,
+  "corrections": 2,
+  "format_notes": 2,
+  "notes": "review of the change against main: 142 changed lines since 30bd232. Checked every added passage (Summary, Conventions colength gloss, 3.5 and 4.9 In standard terms, Layer 6 with 6.1, scope and supplier contracts) by computation (19 table rows with values) and against the cited supplier sections (9 citations resolved) and 5 formal declarations of [ShortProof] in 4 files; sampled 6.1 and 2.4 checked, the other seeded targets lie in untouched unaffected text. Record kept: Layers 1-5 and all items present, Layer 6 added. Dependency check 0 problems; Suggested.lean elaborates with no output and declares nothing. Automatic TeX-syntax hits (lines 381, 533) set aside as false positives. Two small corrections (description omits the new supplier; one on untouched text) and two format notes, none blocking.",
+  "text": "f6e943c07723f047",
+  "carried": {
+   "from": "6ebb9366ad3fbd84089a979a193837f287f92ab9",
+   "head": "f00c3ab7a078780a198015dcf88b34b266f98835",
+   "findings": 1,
+   "lines": 8,
+   "folders": [
+    "ShortGRH/CompositeThetaLiftsAndShortForms"
+   ],
+   "corrections": true,
+   "onto": "f49cfb20f33900006644cfc4f8afff7fe63f386b"
+  }
+ }
+}
