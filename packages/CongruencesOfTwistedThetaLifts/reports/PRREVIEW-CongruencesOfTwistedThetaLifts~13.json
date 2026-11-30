@@ -1,0 +1,27 @@
+{
+ "review": {
+  "status": "accepted",
+  "reviewer": "independent-review-PRREVIEW-CongruencesOfTwistedThetaLifts~13",
+  "head": "6ebb9366ad3fbd84089a979a193837f287f92ab9",
+  "pr": 3298,
+  "folder": "ShortGRH/CongruencesOfTwistedThetaLifts",
+  "date": "2026-11-30",
+  "findings": 0,
+  "blocking": 0,
+  "corrections": 2,
+  "format_notes": 2,
+  "notes": "review of the change against main: 611 changed lines since 30bd232. Checked: Layer 8 (8.1-8.9), the Conventions comparison, the eleven 'In standard terms' paragraphs, the corrected 4.1 method sentence and the remarks added to 4.1, 4.2, 5.3, each recomputed (adversarial table with values) and read against 30 cited supplier sections at this head and on main; seeded sample 1.1, 1.5, 2.8, 4.2, 4.3, 5.3 in changed text, 3.7 as cited by 8.5, the rest untouched and unaffected; source lines BellaicheChenevier2009 1462, Urban2001 1057-1065, Minguez2008 73; merge-base layers 1-7 all kept, Layer 8 added; automatic checks all passed; depcheck 45 roadmaps, 391 edges, 0 problems; Suggested.lean (unchanged, no declarations) elaborates with no message. Earlier correction on the description's 4.1 entry repaired; two small corrections (prime-norm condition in 8.8 (b) and 4.3; six new suppliers not named in the description) and two format notes remain, none blocking. Scope fact on [ShortProof] left to the human reviewers.",
+  "text": "a44fa61fffa194aa",
+  "carried": {
+   "from": "6ebb9366ad3fbd84089a979a193837f287f92ab9",
+   "head": "5678ff04cba7df615024d89e53a200283dadabbb",
+   "findings": 2,
+   "lines": 10,
+   "folders": [
+    "ShortGRH/CongruencesOfTwistedThetaLifts"
+   ],
+   "corrections": true,
+   "onto": "f00c3ab7a078780a198015dcf88b34b266f98835"
+  }
+ }
+}
