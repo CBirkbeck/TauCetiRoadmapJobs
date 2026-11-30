@@ -1,0 +1,16 @@
+{
+ "review": {
+  "status": "accepted",
+  "reviewer": "independent-review-PRREVIEW-BlochLandauAndSchottky~3",
+  "head": "783f3e0e540504650912fe00e6d345d23a64ee61",
+  "pr": 3335,
+  "folder": "BlochLandauAndSchottky",
+  "date": "2026-11-30",
+  "findings": 0,
+  "blocking": 0,
+  "corrections": 0,
+  "format_notes": 1,
+  "notes": "incremental re-review of 83 changed lines since 4eb5e8a. Checked: the repair of R01 (the density of the route of 2.1 at critical points, recomputed for n = 2 and n >= 3 and on f = z + z^2), the repairs of C01-C03 and N01-N02, the eight library declarations the diff names (opened at the pins or resolved by #check), Simonic2015 at section 5.1, Theorem 11 and Theorem 13, the pull request's description against the head, the dependency check (0 problems), the elaboration of Suggested.lean (seven sorry warnings only); the worker's automatic checks all passed. Seeded sample checked where it falls in the changed passages (1.2, 2.1, 2.2, 3.2).",
+  "text": "9dd7cff9e92707af"
+ }
+}
