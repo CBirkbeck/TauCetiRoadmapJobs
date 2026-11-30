@@ -1,0 +1,16 @@
+{
+ "review": {
+  "status": "accepted",
+  "reviewer": "independent-review-PRREVIEW-CongruencesOfTwistedThetaLifts~18",
+  "head": "c9858498d405fae78eef3cb7d22aaa3706b973d1",
+  "pr": 3298,
+  "folder": "ShortGRH/CongruencesOfTwistedThetaLifts",
+  "date": "2026-11-30",
+  "findings": 0,
+  "blocking": 0,
+  "corrections": 0,
+  "format_notes": 2,
+  "notes": "incremental re-review of 0 changed lines since 9b3fcb6. Checked: the pull request's title and full description against this head (22 folders, 27 files, 5 Suggested.lean files, the five new suppliers counted at the merge base and the head, the nine sibling sections added by this pull request that the roadmap cites, no route Needs line citing Layer 8); the 8 files changed outside the folder since 9b3fcb6 touch no section this roadmap cites; 8.6 (a) and 8.8 recomputed on instances; the worker's automatic checks passed; depcheck 0 problems, no UPWARD or CYCLE; Suggested.lean elaborates with no message (no declaration). No sampled source target falls in a changed passage. Two format notes carried from the previous review.",
+  "text": "1dbb0fd6b0e47784"
+ }
+}
