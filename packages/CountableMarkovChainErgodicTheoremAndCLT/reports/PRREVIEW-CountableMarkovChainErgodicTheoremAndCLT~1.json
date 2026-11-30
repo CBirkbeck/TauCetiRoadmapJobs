@@ -1,0 +1,16 @@
+{
+ "review": {
+  "status": "accepted",
+  "reviewer": "independent-review-PRREVIEW-CountableMarkovChainErgodicTheoremAndCLT~1",
+  "head": "04f2279504d8dc6c68d18fd6a58d309e74e5ff20",
+  "pr": 3333,
+  "folder": "CountableMarkovChainErgodicTheoremAndCLT",
+  "date": "2026-11-30",
+  "findings": 0,
+  "blocking": 0,
+  "corrections": 2,
+  "format_notes": 2,
+  "notes": "Full review. Seeded sample 1.1, 1.2, 2.1, 2.2, 2.3, 2.4, 3.1, 3.2: every Check recomputed (exact rationals for the two-state, path, coboundary, exchange and four-state chains at every reference state; by hand for the success-run, random-walk and descending chains); all agree. Eight Durrett locators and two Jones locators read at the text. 15 Mathlib names elaborated and 9 Tau Ceti declarations opened at the pins; cross-roadmap citations resolved on main and at the open head of MCMCAsymptoticVariance. Suggested.lean elaborates with only the eight sorry warnings; one-tactic probe closes none; elaborated types compared with the README. Dependency check: 0 problems. Automatic checks all passed; none set aside. Durrett was read from the cached copy certified for other roadmaps (the sources service declined the address for this manifest); the service recorded Jones2004 in this roadmap's manifest when fetching it. Outside formal repositories named in the README were not opened.",
+  "text": "ab91617d5ef08f85"
+ }
+}
