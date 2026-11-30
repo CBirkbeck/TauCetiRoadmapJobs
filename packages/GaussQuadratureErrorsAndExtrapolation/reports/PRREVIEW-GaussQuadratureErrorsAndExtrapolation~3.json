@@ -1,0 +1,16 @@
+{
+ "review": {
+  "status": "accepted",
+  "reviewer": "independent-review-PRREVIEW-GaussQuadratureErrorsAndExtrapolation~3",
+  "head": "180b7d6a087b85b95435861fa9b0a575d5447655",
+  "pr": 3322,
+  "folder": "GaussQuadratureErrorsAndExtrapolation",
+  "date": "2026-11-30",
+  "findings": 0,
+  "blocking": 0,
+  "corrections": 2,
+  "format_notes": 1,
+  "notes": "Full re-review. Previous R01 repaired; C01, C02, N01-N04 of the previous review addressed. All 14 sampled targets recomputed numerically (Gauss, Radau, Lobatto, Euler-Maclaurin, Romberg, Clenshaw-Curtis, analytic and bounded-variation rates; sweep with 0 violations). Trefethen 2008 read in its journal text and in the archived report: Theorem 4.5 as published has 32/15 and 1 - rho^-2, which the README misdescribes (C01, C02). The six books could not be read (Not verifiable). Elaboration: 18 sorry warnings only; one-tactic probe closes nothing; dependency check 0 problems; automatic checks all passed; 9 local copies verbatim; 22 supplier citations resolved.",
+  "text": "91c8c7e6507a8db5"
+ }
+}
