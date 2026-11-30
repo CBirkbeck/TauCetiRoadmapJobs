@@ -1,0 +1,16 @@
+{
+ "review": {
+  "status": "accepted",
+  "reviewer": "independent-review-PRREVIEW-UniformWildKernelBounds~23",
+  "head": "8c8e887f47c5d9d10dd94ea141efd14b875f5056",
+  "pr": 3292,
+  "folder": "RiemannHypothesisForDirichletLFunctions/UniformWildKernelBounds",
+  "date": "2026-11-30",
+  "findings": 0,
+  "blocking": 0,
+  "corrections": 0,
+  "format_notes": 1,
+  "notes": "incremental re-review of 2 changed lines since 56d1dec: the previous R01 is repaired ('can fail ... when' in the Route of 3.15); the example (81 against 27, and 81 = 81 with 17 in the ramification set) and the equality instance 27 = 27 were recomputed; ArithmeticGaloisDuality R02.5.1 and R02.4.4 resolved on main; none of the fifteen sampled sections is touched by the change; automatic checks all passed, dependency check 0 problems, Suggested.lean elaborates with no messages and declares nothing; title and description agree with the head; one format note carried on untouched text; the head of #3027 was not available.",
+  "text": "5bcbeb5725dd652b"
+ }
+}
