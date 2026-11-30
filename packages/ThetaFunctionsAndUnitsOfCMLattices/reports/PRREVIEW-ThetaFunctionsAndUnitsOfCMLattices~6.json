@@ -1,0 +1,16 @@
+{
+ "review": {
+  "status": "needs_changes",
+  "reviewer": "independent-review-PRREVIEW-ThetaFunctionsAndUnitsOfCMLattices~6",
+  "head": "6ebb9366ad3fbd84089a979a193837f287f92ab9",
+  "pr": 3298,
+  "folder": "ShortGRH/ThetaFunctionsAndUnitsOfCMLattices",
+  "date": "2026-11-30",
+  "findings": 1,
+  "blocking": 1,
+  "corrections": 3,
+  "format_notes": 1,
+  "notes": "review of the change against main: 560 changed lines since 30bd232. Checked the new Layer 6, the eighteen 'In standard terms' paragraphs and the summary by computation: model invariants and change of variables; the Klein form and Siegel function identities (12 numerical cases); Weber's cubic; the formal-group expansion; the Artin normalisation against Milne CM 9.10, 9.17 and p. 78; Chowla-Selberg at d = 7 and 23. Seeded sample checked where it falls in the change (1.2, 1.4, 2.3, 3.2, 3.3, 3.4, 3.6, 4.2, 5.3, 5.4, 5.5, 6.2, 6.5; 2.1 and 4.1 untouched). NIST DLMF 25.11 read; Shimura 1971, Selberg-Chowla 1967 and Siegel 1961 not readable. One finding: the 6.6 (b) route uses Lerch's formula, which nothing provides. Automatic checks: one TeX hit (a code span wrapping a line, untouched) and the PR's own sibling folders set aside as false positives; dependency check 0 problems; Suggested.lean unchanged, elaborates with sorry only.",
+  "text": "e1c6f7688361b255"
+ }
+}

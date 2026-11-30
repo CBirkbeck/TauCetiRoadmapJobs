@@ -1,0 +1,34 @@
+schema = "tauceti-roadmap-sources/v1"
+roadmap = "ThetaFunctionsAndUnitsOfCMLattices"
+
+[[source]]
+id = "NISTDLMF"
+authors = "NIST"
+title = "NIST Digital Library of Mathematical Functions, §25.11 Hurwitz Zeta Function"
+year = "2026"
+locator_scheme = "equation"
+locator = "(25.11.17), (25.11.18)"
+url = "https://dlmf.nist.gov/25.11"
+fetched_from = "https://dlmf.nist.gov/25.11"
+fetched_at = "2026-11-30T02:44:20Z"
+sha256 = "6aedbcb01746ba97a9bac3b8a6e78fc4906aa0f180ffef5e0fd4dfb0d05eb9ca"
+licence_class = "institutional"
+status = "certified"
+accessed = "2026-11-30"
+cited_for = ["6.6"]
+
+[[source]]
+id = "MilneCM"
+authors = "J. S. Milne"
+title = "Complex Multiplication"
+year = "2020"
+locator_scheme = "theorem"
+locator = "Theorem 9.17; p. 78"
+url = "https://www.jmilne.org/math/CourseNotes/CM.pdf"
+fetched_from = "https://www.jmilne.org/math/CourseNotes/CM.pdf"
+fetched_at = "2026-11-30T02:44:41Z"
+sha256 = "0ac337a885d72f6938f15724b897f568fe350d0d754d0b52370b8f3a01d2e2b5"
+licence_class = "open-repository"
+status = "certified"
+accessed = "2026-11-30"
+cited_for = ["5.3", "6.5"]
