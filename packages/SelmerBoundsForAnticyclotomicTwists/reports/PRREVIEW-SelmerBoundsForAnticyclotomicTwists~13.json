@@ -1,0 +1,16 @@
+{
+ "review": {
+  "status": "accepted",
+  "reviewer": "independent-review-PRREVIEW-SelmerBoundsForAnticyclotomicTwists~13",
+  "head": "ec29acc8cf915b1fc223b14c985c13f98ea54ff2",
+  "pr": 3298,
+  "folder": "ShortGRH/SelmerBoundsForAnticyclotomicTwists",
+  "date": "2026-11-30",
+  "findings": 0,
+  "blocking": 0,
+  "corrections": 0,
+  "format_notes": 1,
+  "notes": "incremental re-review of 5 changed lines since 2e0177e: the changed consumer bullet was checked clause by clause against CongruencesOfTwistedThetaLifts §§1.1, 8.4 and its supplier contract at this head; previous C01 and C02 repaired, N01 (no Bloch–Kato locator in 6.1) carried as a format note; title and description checked against the head and the merge-base README (six new suppliers, newly cited sections, Layer 6 headings); the earlier question on [ShortProof] settled by reading the repository at 72fead1; the seeded sample does not fall in the change; automatic checks all passed, depcheck 0 problems, Suggested.lean elaborates with no output.",
+  "text": "1dbb0fd6b0e47784"
+ }
+}
