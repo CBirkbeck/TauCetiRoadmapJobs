@@ -1,0 +1,16 @@
+{
+ "review": {
+  "status": "accepted",
+  "reviewer": "independent-review-PRREVIEW-QuadraticMajoranaHamiltonians~3",
+  "head": "22462490d58358db6c1f1ac109e8e318b51e1e20",
+  "pr": 3249,
+  "folder": "QuadraticMajoranaHamiltonians",
+  "date": "2026-11-30",
+  "findings": 0,
+  "blocking": 0,
+  "corrections": 5,
+  "format_notes": 3,
+  "notes": "Full re-review. Previous findings R01-R03 repaired. All 15 sampled targets and the headlines recomputed by hand (adversarial table with values in the report). 24 Kitaev locators read against arXiv:cond-mat/0010440v2; Haber's notes (host timed out three times) and Lieb-Schultz-Mattis (paywalled) not verifiable. 11 pinned Tau Ceti declarations opened; later-Tau-Ceti names read on Tau Ceti main; cross-roadmap citations resolved on main. Dependency check: 0 problems, no UPWARD or CYCLE. Suggested.lean elaborates with 31 sorry warnings only; one-tactic probe closes none of the 31 theorems; the omitted bivector comparison elaborates on a scratch copy (C01). Automatic check on undeclared code-font names: 3 false positives (later Tau Ceti declarations), 16 proposed names kept as a format note.",
+  "text": "f94e2e28d264807f"
+ }
+}
