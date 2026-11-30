@@ -1,0 +1,16 @@
+{
+ "review": {
+  "status": "accepted",
+  "reviewer": "independent-review-PRREVIEW-SecondKindIntegralEquations~4",
+  "head": "2b3a7787c5dda5b69802ee19a59d6913287b1e0a",
+  "pr": 3257,
+  "folder": "SecondKindIntegralEquations",
+  "date": "2026-11-30",
+  "findings": 0,
+  "blocking": 0,
+  "corrections": 0,
+  "format_notes": 0,
+  "notes": "incremental re-review of 22 changed lines since 34d7074. The previous report had no findings; its two small corrections (the bounded finite-rank operator TQ in the route of 2.1, the closing clause of the Check of 3.2) and two format notes are repaired, and the rewritten route of 2.1 was recomputed step by step (injectivity, the contradiction 0 = 1, the symmetric case, a discontinuous pairing on l2). Automatic checks all pass; dependency check 0 problems; Suggested.lean elaborates with 26 sorry warnings only (no Lean change). Pull request text agrees with the head. Source locators remain unverifiable (Kress and the other three books unreadable), left to the human reviewers.",
+  "text": "0f2a0e70392b2201"
+ }
+}
