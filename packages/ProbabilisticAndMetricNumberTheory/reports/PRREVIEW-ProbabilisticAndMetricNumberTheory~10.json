@@ -1,0 +1,16 @@
+{
+ "review": {
+  "status": "accepted",
+  "reviewer": "independent-review-PRREVIEW-ProbabilisticAndMetricNumberTheory~10",
+  "head": "2bc38778827808c846f45b6faf36565146d18307",
+  "pr": 3267,
+  "folder": "ProbabilisticAndMetricNumberTheory",
+  "date": "2026-11-30",
+  "findings": 0,
+  "blocking": 0,
+  "corrections": 1,
+  "format_notes": 1,
+  "notes": "incremental re-review of 4 changed lines since aef6e3e. Checked: the rewritten route of weyl_sum_leading_coefficient_inverse (choice of H, both small-N cases, the lag-count threshold and the hypotheses of vinogradov_lemma, all recomputed) and the new circlePolynomial/torusPolynomial sentence against the two Lean definitions; previous C01 and N01 repaired, previous C02 (untouched text, ExplicitZetaBounds 4.2) carried as a small correction. The seeded sample falls in no changed passage; no new locator. Automatic checks all passed; dependency check 0 problems; Suggested.lean (unchanged) elaborates with 71 sorry warnings only; pull request text still matches the head.",
+  "text": "4aae553046969ab4"
+ }
+}
