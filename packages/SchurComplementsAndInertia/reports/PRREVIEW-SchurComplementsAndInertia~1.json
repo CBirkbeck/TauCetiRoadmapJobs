@@ -1,0 +1,16 @@
+{
+ "review": {
+  "status": "accepted",
+  "reviewer": "independent-review-PRREVIEW-SchurComplementsAndInertia~1",
+  "head": "6473d634cb252fb7fe2f1f97c26f6455099c52eb",
+  "pr": 3361,
+  "folder": "SchurComplementsAndInertia",
+  "date": "2026-11-30",
+  "findings": 0,
+  "blocking": 0,
+  "corrections": 0,
+  "format_notes": 1,
+  "notes": "Full review. All nine sampled targets recomputed by hand (every Check and negative control, routes re-derived, degenerate and singular cases); 8 locators read in BS, FGK, Ga; Styan, Kulkarni, Strang-Nguyen and Smith not readable (listed under Not verifiable). 33 library declarations checked by #check at the pins, 4 more read in source; one-tactic probe closes none of the 9 theorems; automatic checks all passed; depcheck 0 problems; overlap with TotalNonnegativityAndBidiagonalFactorization 1.3 (Desnanot-Jacobi, special case of 2.2) read and already stated in Scope.",
+  "text": "6d5993112f104b85"
+ }
+}
