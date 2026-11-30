@@ -1,0 +1,26 @@
+{
+ "review": {
+  "status": "accepted",
+  "reviewer": "independent-review-PRREVIEW-KacMoodyPartII~5",
+  "head": "7a65e375ceeb48ab761b8131f1f264c6691f217f",
+  "pr": 3308,
+  "folder": "KacMoodyPartII",
+  "date": "2026-11-30",
+  "findings": 0,
+  "blocking": 0,
+  "corrections": 2,
+  "format_notes": 1,
+  "notes": "Full review. Previous R01 and C01-C05, N01 repaired. Seeded sample of 15 targets checked: 41 locators read in Banff, Kashiwara 1993, Kashiwara 1996, Beck-Nakajima, Tingley, Lenart-Postnikov, and Saito via Kimura's restatement; Saito, Lusztig 1993/1996/1990 and Joseph not readable. Every Check recomputed; the finite-type route of 6.3 (bar-unitriangularity, integrality, Weyl lattices) and the two-out-of-three argument of 5.1 verified by hand. Suggested.lean elaborates with seven sorry warnings only; one-tactic probe closes none; 55 elaborated signatures read. Dependency check: 42 roadmaps, 349 edges, 0 problems. Automatic checks all passed. Supplier citations resolved on main (QuantumEnvelopingAlgebras, KacMoody, RootSystems) and at the open head of QuantumGroupsAtRootsOfUnity.",
+  "text": "b2613c2c82e6d29b",
+  "carried": {
+   "from": "7a65e375ceeb48ab761b8131f1f264c6691f217f",
+   "head": "36356076c91684af60dd396352478c1beaaf9f49",
+   "findings": 2,
+   "lines": 21,
+   "folders": [
+    "KacMoodyPartII"
+   ],
+   "corrections": true
+  }
+ }
+}
