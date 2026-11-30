@@ -1,0 +1,16 @@
+{
+ "review": {
+  "status": "needs_changes",
+  "reviewer": "independent-review-PRREVIEW-GowersUniformityNorms~5",
+  "head": "a9b1e5de6c16aad67383398bb201637eca999761",
+  "pr": 3266,
+  "folder": "GowersUniformityNorms",
+  "date": "2026-11-30",
+  "findings": 1,
+  "blocking": 1,
+  "corrections": 0,
+  "format_notes": 2,
+  "notes": "incremental re-review of 47 changed lines since f1c344a. Checked: the previous finding R01 (repaired), C01, C02 (repaired), N01 (partly), N02 (repaired, new problem); the changed passages of the overview, 2.1, 2.3 and 7.1 recomputed; the new theorem dirBoxNorm_pow_of_isHaarDirection is false at k = 0 (False derived in Lean on a copy of the file; holds for k >= 1); of the seeded sample only 2.3 falls in the change; elaboration gives 27 sorry warnings and nothing else; one-tactic probe does not close the new theorem; dependency check 0 problems; the text scan's 2 hits are line-broken code spans (format note); pull request text agrees with the head; no change outside the folder; sources not reopened.",
+  "text": "de2b6784c2f838e8"
+ }
+}
