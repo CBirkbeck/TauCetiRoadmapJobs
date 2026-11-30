@@ -1,0 +1,16 @@
+{
+ "review": {
+  "status": "accepted",
+  "reviewer": "independent-review-PRREVIEW-KalmanLQGAndSeparation~2",
+  "head": "10b16afb27a9f2ad155f93a7139c64579a98a84e",
+  "pr": 3303,
+  "folder": "KalmanLQGAndSeparation",
+  "date": "2026-11-30",
+  "findings": 0,
+  "blocking": 0,
+  "corrections": 1,
+  "format_notes": 1,
+  "notes": "incremental re-review of 18 changed lines since 39fd190. Checked: R01 repaired (the Check of 2.2 on Qc now names the zero policy; value 3, P(0)=1, mean cost 3 and the S variant recomputed, positive parts simulated); the duality range j <= N; the Le Ny institution in the References; removal of the uncited Anderson-Moore entry (no remaining citation). Suggested.lean unchanged and elaborates with sorry the only warning; dependency check 0 problems; automatic checks all passed; no change outside the folder. One small correction (description still says Polytechnique Montreal) and one carried format note. Seeded sample: only the Check of 2.2 falls in the changed text; other locators stand as in the previous review.",
+  "text": "e3442238fea6bfb3"
+ }
+}
