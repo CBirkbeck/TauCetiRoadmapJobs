@@ -1,0 +1,16 @@
+{
+ "review": {
+  "status": "accepted",
+  "reviewer": "independent-review-PRREVIEW-NormsOfThetaLiftsAndExchangeIdentities~9",
+  "head": "6ebb9366ad3fbd84089a979a193837f287f92ab9",
+  "pr": 3298,
+  "folder": "ShortGRH/NormsOfThetaLiftsAndExchangeIdentities",
+  "date": "2026-11-30",
+  "findings": 0,
+  "blocking": 0,
+  "corrections": 2,
+  "format_notes": 0,
+  "notes": "review of the change against main: 287 changed lines since 30bd232; checked the new Layer 8 (8.1 (a)-(d), 8.2 (a)-(b)) with computed instances, the In standard terms paragraphs of 1.4, 2.3, 2.5 and 6.3, the notes in 2.5, 3.1 and 6.1, and the Conventions additions; resolved all 27 cross-roadmap sections the change cites (main, this head, head of #3027); merge-base record kept (7 layers, no heading or item removed); seeded sample checked where changed (1.4, 2.5, 3.1, 6.1, 6.3, 8.2); Rallis 1984b read on Numdam; [ShortProof], Katz 1978 and Li 1992 not readable; depcheck 0 problems; Suggested.lean unchanged and elaborates with no output; TeX-syntax scanner hits are false positives (code spans across line breaks in untouched text); PR description read against the head (one sentence corrected, C02).",
+  "text": "e1c6f7688361b255"
+ }
+}
