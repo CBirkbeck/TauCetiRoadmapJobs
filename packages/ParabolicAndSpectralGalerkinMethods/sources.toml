@@ -1,0 +1,65 @@
+schema = "tauceti-roadmap-sources/v1"
+roadmap = "ParabolicAndSpectralGalerkinMethods"
+
+[[source]]
+id = "STW"
+authors = "J. Shen, T. Tang, L.-L. Wang"
+title = "Spectral Methods"
+year = 2011
+venue = "Springer Series in Computational Mathematics"
+doi = "10.1007/978-3-540-71041-7"
+locator_scheme = "theorem"
+locator = "Theorem 2.2"
+url = "https://doi.org/10.1007/978-3-540-71041-7"
+licence_class = "none"
+status = "uncertified"
+version_note = "paywalled; cited by its locator without the text"
+cited_for = ["5.2"]
+
+[[source]]
+id = "CHQZ"
+authors = "C. Canuto, M. Y. Hussaini, A. Quarteroni, T. A. Zang"
+title = "Spectral Methods"
+year = 2006
+venue = "Scientific Computation"
+doi = "10.1007/978-3-540-30726-6"
+locator_scheme = "theorem"
+locator = "(5.1.16)"
+url = "https://doi.org/10.1007/978-3-540-30726-6"
+licence_class = "none"
+status = "uncertified"
+version_note = "paywalled; cited by its locator without the text"
+cited_for = ["5.3"]
+
+[[source]]
+id = "EG3"
+authors = "A. Ern, J.-L. Guermond"
+title = "Finite Elements III"
+year = 2021
+venue = "Texts in Applied Mathematics"
+doi = "10.1007/978-3-030-57348-5"
+locator_scheme = "theorem"
+locator = "Theorem 66.9"
+url = "https://hal.science/hal-03226051v1"
+fetched_from = "https://hal.science/hal-03226051/document"
+fetched_at = "2026-11-30T02:24:51Z"
+sha256 = "b7d7e0d27dded970b444573503fff94f8886e77f8ba581e62997bdd37104a72a"
+licence_class = "open-repository"
+status = "certified"
+accessed = "2026-11-30"
+cited_for = ["1.2"]
+
+[[source]]
+id = "BARTELS"
+authors = "S. Bartels"
+title = "Numerical Methods for Nonlinear Partial Differential Equations"
+year = 2015
+venue = "Springer Series in Computational Mathematics"
+doi = "10.1007/978-3-319-13797-1"
+locator_scheme = "theorem"
+locator = "Theorem 3.10"
+url = "https://doi.org/10.1007/978-3-319-13797-1"
+licence_class = "none"
+status = "uncertified"
+version_note = "paywalled; cited by its locator without the text"
+cited_for = ["2.2"]
