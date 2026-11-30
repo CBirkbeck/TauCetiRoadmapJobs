@@ -1,0 +1,16 @@
+{
+ "review": {
+  "status": "needs_changes",
+  "reviewer": "independent-review-PRREVIEW-GalerkinMethodsAndLagrangeFiniteElements~2",
+  "head": "6cc94c4d3cfffc7dbc5831c6b0846c3143124ccf",
+  "pr": 3234,
+  "folder": "GalerkinMethodsAndLagrangeFiniteElements",
+  "date": "2026-11-30",
+  "findings": 1,
+  "blocking": 1,
+  "corrections": 1,
+  "format_notes": 0,
+  "notes": "incremental re-review of 60 changed lines since 6e7cadb. Checked: each of the seven previous remarks against the head (all repaired; the repair of C02 dropped 1 ≤ s from the L² rate and made it false at k = 0, the new R01); the changed passages of 1.2, 1.3, 1.4, 4.2, 6.2, 6.3 with computed instances; Ern–Guermond II Lemma 26.9 and Section 26.1 read in the open deposit; PDE §1.6 resolved on main; three open consumer roadmaps read for ownership; automatic checks all passed, dependency check 0 problems, elaboration 42 sorry warnings and nothing else, one-tactic probe on the four changed theorems closes none; pull request text not contradicted.",
+  "text": "18024213125b61c3"
+ }
+}
