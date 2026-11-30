@@ -1,0 +1,16 @@
+{
+ "review": {
+  "status": "needs_changes",
+  "reviewer": "independent-review-PRREVIEW-ExpanderGraphs~4",
+  "head": "a3c83ade3320107b6ce9502b8dfcf307919079da",
+  "pr": 3311,
+  "folder": "ExpanderGraphs",
+  "date": "2026-11-30",
+  "findings": 1,
+  "blocking": 1,
+  "corrections": 0,
+  "format_notes": 0,
+  "notes": "review of the change against main: 598 changed lines since 366a40c. Confirmed that the pull request adds a second copy of the roadmap ExpanderGraphs, which main gained after the branch was cut (folder absent at the merge base, present on main since 35d32ecb, no merge of main on the branch, add/add conflicts in README.md and Suggested.lean); this is the single P1 finding and, as the second-copy rule prescribes, the remaining steps (seeded source sample, padding probe, wording comparison) were skipped. The report lists the layer ids main defines that this text lacks or reuses for other subjects, and what this text has that main lacks (vertex expansion, random bipartite and pairing-model regular graphs). Automatic checks: only a form check (TeX delimiters) was reported failing; no change outside the folder.",
+  "text": "dd845c903ab546bf"
+ }
+}
