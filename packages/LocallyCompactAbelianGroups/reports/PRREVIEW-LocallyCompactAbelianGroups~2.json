@@ -1,0 +1,26 @@
+{
+ "review": {
+  "status": "accepted",
+  "reviewer": "independent-review-PRREVIEW-LocallyCompactAbelianGroups~2",
+  "head": "2eebc35e68236d8e1bef0e00f7fa31ff1bde9f81",
+  "pr": 3280,
+  "folder": "LocallyCompactAbelianGroups",
+  "date": "2026-11-30",
+  "findings": 0,
+  "blocking": 0,
+  "corrections": 4,
+  "format_notes": 2,
+  "notes": "Full review. Previous findings R01-R04 repaired. Every README theorem, Check and worked example and all 64 Suggested.lean statements recomputed (adversarial table, 40 rows); no false statement. Sample: 15 seeded targets; locators of 0.4 (Tao), 2.7 (Bruhat) and 4.5 (Jakobsen) verified against the texts, plus Jakobsen for 4.2; the other twelve cite only texts with no legal copy (Hewitt-Ross, Rudin, Deitmar-Echterhoff, Morris, Armacost, Moskowitz, Reiter-Stegeman, Weil, Bourbaki) and are listed as not verifiable. Automatic checks all passed; dependency check 0 problems, no UPWARD or CYCLE; lake env lean on Suggested.lean gives 64 sorry warnings only; one-tactic probe closes none (one statement holds by unfolding, C01). Cited Mathlib and Tau Ceti declarations opened at the pins; cross-roadmap citations resolved on main. For the humans: Hewitt-Ross (largest locator share, 21 of 74) not readable.",
+  "text": "013ef0d853f6ebfe",
+  "carried": {
+   "from": "2eebc35e68236d8e1bef0e00f7fa31ff1bde9f81",
+   "head": "4fdaea087538a15e6001f49167ee835e1a857c69",
+   "findings": 4,
+   "lines": 93,
+   "folders": [
+    "LocallyCompactAbelianGroups"
+   ],
+   "corrections": true
+  }
+ }
+}
