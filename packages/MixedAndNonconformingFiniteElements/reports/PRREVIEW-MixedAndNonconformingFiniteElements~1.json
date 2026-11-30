@@ -1,0 +1,16 @@
+{
+ "review": {
+  "status": "needs_changes",
+  "reviewer": "independent-review-PRREVIEW-MixedAndNonconformingFiniteElements~1",
+  "head": "ca393a7a214628b5a8811309d673b6b4d0154c0c",
+  "pr": 3262,
+  "folder": "MixedAndNonconformingFiniteElements",
+  "date": "2026-11-30",
+  "findings": 3,
+  "blocking": 3,
+  "corrections": 4,
+  "format_notes": 2,
+  "notes": "Full review. Sample: all 15 seeded targets recomputed; 1.2, 2.1, 2.2, 2.3, 4.3, 5.1, 6.1, 6.2, 6.3, 7.1, 7.2 read against the authors' HAL deposits of Ern-Guermond I and II (theorem numbers and hypotheses; printed pages differ from the deposit and were not checked); 3.1-3.3 (Hinze et al.) and 8.1 (Arnold) not readable legally, checked by independent derivation only. R01 (P1): the L2-bounded commuting projection of 6.2 with the broken L2 projection as divergence does not exist (counterexample; Theorem 23.12 commutes with J_h^b). R02 (P2): map_polyDiv_raviartThomas false at d = 0 (negation proved on a scratch copy). R03 (P2): 4.2 and 6.1 need a divergence theorem on a simplex that Mathlib lacks at the pin. Automatic checks: Suggested.lean elaborates with 32 sorry warnings only; dependency check 0 problems; the one scanner hit (choice in SimplicialMesh.neighbor) is a format note; one-tactic probe closes none of the 32 sorried theorems; elaborated types of all 87 declarations compared with the README.",
+  "text": "1065eedb8a1a21b2"
+ }
+}
