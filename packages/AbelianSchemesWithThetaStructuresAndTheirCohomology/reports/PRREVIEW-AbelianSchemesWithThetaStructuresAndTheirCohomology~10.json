@@ -1,0 +1,28 @@
+{
+ "review": {
+  "status": "accepted",
+  "reviewer": "independent-review-PRREVIEW-AbelianSchemesWithThetaStructuresAndTheirCohomology~10",
+  "head": "9b3fcb6ab3394c6a09f10a0ae1bd912581ac8f2b",
+  "pr": 3298,
+  "folder": "ShortGRH/AbelianSchemesWithThetaStructuresAndTheirCohomology",
+  "date": "2026-11-30",
+  "findings": 0,
+  "blocking": 0,
+  "corrections": 2,
+  "format_notes": 1,
+  "notes": "incremental re-review of 0 changed lines since 9b3fcb6. Checked: the pull request's title and description against the head and the merge base (supplier names, Needs lines and supplier list at base and head; the summary of Layer 10 against 10.1, 10.2, 10.5 and the headings); previous C01 repaired in the description, N01 carried. Two small corrections on the description: PELModuli is a sixth new supplier it does not state; two summary sentences state an identification where 10.5 gives a surjection with non-zero kernel and 10.2 an injection. 16 citations of PELModuli and AbelianSchemesAndArithmeticModuli resolved on main. Dependency check: 0 problems. Elaboration: sorry the only warning. Automatic checks all passed; the seeded sample lies in untouched text and was not read again.",
+  "text": "c5c47c9531a937aa",
+  "carried": {
+   "from": "9b3fcb6ab3394c6a09f10a0ae1bd912581ac8f2b",
+   "head": "9b3fcb6ab3394c6a09f10a0ae1bd912581ac8f2b",
+   "findings": 2,
+   "lines": 0,
+   "folders": [],
+   "corrections": true
+  },
+  "rewrote": {
+   "from": "1a3d1ab8acc6aa46",
+   "to": "c5c47c9531a937aa"
+  }
+ }
+}
