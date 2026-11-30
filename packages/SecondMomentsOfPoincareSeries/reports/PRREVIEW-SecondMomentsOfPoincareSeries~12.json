@@ -1,0 +1,16 @@
+{
+ "review": {
+  "status": "accepted",
+  "reviewer": "independent-review-PRREVIEW-SecondMomentsOfPoincareSeries~12",
+  "head": "b61272b552f5e7841b94678c3508a07bd302f3fd",
+  "pr": 3298,
+  "folder": "ShortGRH/SecondMomentsOfPoincareSeries",
+  "date": "2026-11-30",
+  "findings": 0,
+  "blocking": 0,
+  "corrections": 0,
+  "format_notes": 1,
+  "notes": "review of the change against main: 413 changed lines since 30bd232. Checked: the previous review's finding (6.1 (a), (b) now derived from AdelicUnitaryGroupsAndAlgebraicModularForms 8.4 (a), (b)) and its three small corrections are repaired; the statements of Layer 6 and of the 'In standard terms' paragraphs recomputed (adversarial table with values); 18 cross-roadmap citations resolved at this head or on main; Mathlib HeckeRing and Tau Ceti HeckeCosetModule.mul, instRingHeckeRing opened at the pins; the two ShortProof locators of 6.4 read in the source file; the dependency check (0 problems), all automatic checks passed, Suggested.lean elaborates with no messages and declares nothing. One format note (Petersson 1930 cited without a locator in 6.4). Petersson (1930) could not be read; the open roadmaps of another pull request closest in vocabulary were not available to read.",
+  "text": "dcc6604f8b63abc6"
+ }
+}
