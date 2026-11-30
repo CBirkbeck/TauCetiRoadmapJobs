@@ -1,0 +1,56 @@
+schema = "tauceti-roadmap-sources/v1"
+roadmap = "RefinedMinimaxLowerBounds"
+
+[[source]]
+id = "DuchiWainwright2013"
+authors = "John C. Duchi, Martin J. Wainwright"
+title = "Distance-based and continuum Fano inequalities with applications to statistical estimation"
+year = 2013
+arxiv = "1311.2669v2"
+locator_scheme = "theorem"
+locator = "Corollary 1"
+url = "https://arxiv.org/abs/1311.2669v2"
+fetched_from = "https://arxiv.org/pdf/1311.2669v2"
+fetched_at = "2026-11-30T04:43:19Z"
+sha256 = "3aeeb9899f1f8611769a811c776c1b1f7daee354ae716788a8b16f74b3af475e"
+licence_class = "open-repository"
+status = "certified"
+accessed = "2026-11-30"
+version_note = "arXiv v2"
+cited_for = ["1.2"]
+
+[[source]]
+id = "Guntuboyina2011"
+authors = "Adityanand Guntuboyina"
+title = "Lower bounds for the minimax risk using $f$-divergences and applications"
+year = 2010
+arxiv = "1002.0042v2"
+locator_scheme = "equation"
+locator = "(12)"
+url = "https://arxiv.org/abs/1002.0042v2"
+fetched_from = "https://arxiv.org/pdf/1002.0042v2"
+fetched_at = "2026-11-30T04:43:25Z"
+sha256 = "affc7e116ea219544b8dd564060295b609c68bd70320465065644926f7229ebd"
+licence_class = "open-repository"
+status = "certified"
+accessed = "2026-11-30"
+version_note = "arXiv v2"
+cited_for = ["1.3"]
+
+[[source]]
+id = "Canonne2020"
+authors = "Clément L. Canonne"
+title = "A short note on learning discrete distributions"
+year = 2020
+arxiv = "2002.11457v3"
+locator_scheme = "theorem"
+locator = "Theorem 1"
+url = "https://arxiv.org/abs/2002.11457v3"
+fetched_from = "https://arxiv.org/pdf/2002.11457v3"
+fetched_at = "2026-11-30T04:43:31Z"
+sha256 = "35c939b682a2073e5622654dceb3a852d485812a59efc135e136435ea621ef61"
+licence_class = "open-repository"
+status = "certified"
+accessed = "2026-11-30"
+version_note = "arXiv v3"
+cited_for = ["3.2"]
