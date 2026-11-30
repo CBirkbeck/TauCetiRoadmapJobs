@@ -1,0 +1,16 @@
+{
+ "review": {
+  "status": "accepted",
+  "reviewer": "independent-review-PRREVIEW-ArtinAlgebras~18",
+  "head": "bd74d605ed16bf557a79198b80bd168acf0056f3",
+  "pr": 3312,
+  "folder": "RepresentationTheory/ArtinAlgebras",
+  "date": "2026-11-30",
+  "findings": 0,
+  "blocking": 0,
+  "corrections": 0,
+  "format_notes": 0,
+  "notes": "incremental re-review of 19 changed lines since 3b6c905. Checked: previous C01 and N01, both repaired; the rewritten abelian-specialization sentence of 3.3 against Stacks Lemma 13.27.5 (Stacks06XU lines 4425-4428) and Mathlib extClass_naturality at the pin (both directions instantiated, pushout and pullback, on the Z/4 sequence); the new INP Prop. 2.14(2) p. 14 reference against INP lines 925-931; the new Stacks reference entry; the pull request's title and description against the head. No seeded-sample target lies in a changed passage. Automatic checks all pass; Suggested.lean elaborates with 26 sorry warnings only; depcheck 42 roadmaps, 346 edges, 0 problems.",
+  "text": "f99c954a777e3d26"
+ }
+}
