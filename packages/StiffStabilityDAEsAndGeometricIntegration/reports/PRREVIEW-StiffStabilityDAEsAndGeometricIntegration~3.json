@@ -1,0 +1,16 @@
+{
+ "review": {
+  "status": "accepted",
+  "reviewer": "independent-review-PRREVIEW-StiffStabilityDAEsAndGeometricIntegration~3",
+  "head": "fc49202d04aa27f7c7605d4c501222cd39a24f87",
+  "pr": 3321,
+  "folder": "StiffStabilityDAEsAndGeometricIntegration",
+  "date": "2026-11-30",
+  "findings": 0,
+  "blocking": 0,
+  "corrections": 5,
+  "format_notes": 3,
+  "notes": "Full re-review. Previous findings R01-R03 and corrections C01-C04, N01 checked passage by passage: all repaired. Seeded sample of 15 targets: no source readable legally (HW, HLW paywalled; Kunkel-Mehrmann and Hochbruck-Ostermann landing pages only), so 0 locators verified against the texts; every sampled statement and every Check recomputed (exact rational arithmetic for the Pade table, the six families for s <= 3, the algebraic stability matrices and the differentiation index; floating point for the DAE orders, divergence, exponential Euler, splitting and symmetric BCH values). Suggested.lean elaborates with 45 sorry warnings and nothing else; one-tactic probe closes none. Dependency check: 42 roadmaps, 347 edges, 0 problems. Cross-roadmap citations resolved on main and at the open heads of RungeKuttaOrderTheoryAndBSeries and MatrixFunctionsAndMatrixEquations. Automatic checks: pull-request numbers in the README are real and raised as a format note; none set aside. For the humans: the largest-share source untested for wording and arrangement; the author's prior formalization lean-NASC not compared.",
+  "text": "f80dd323018dde50"
+ }
+}
