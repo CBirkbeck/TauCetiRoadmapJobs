@@ -1,0 +1,36 @@
+schema = "tauceti-roadmap-sources/v1"
+roadmap = "ConesOfRankKAndMonotoneFlows"
+
+[[source]]
+id = "FengWangWu2017"
+authors = "Lirui Feng, Yi Wang, Jianhong Wu"
+title = "Monotone semiflows with respect to high-rank cones on a Banach space"
+year = 2016
+arxiv = "1603.05129v1"
+doi = "10.1137/16M1064295"
+locator_scheme = "theorem"
+locator = "Theorem B"
+url = "https://arxiv.org/abs/1603.05129v1"
+fetched_from = "https://arxiv.org/pdf/1603.05129v1"
+fetched_at = "2026-11-30T00:29:11Z"
+sha256 = "e90c59890c69682c8736a3d2b7d9e065b53640fc12414a9f5284a9f0fcca7a2c"
+licence_class = "open-repository"
+status = "certified"
+accessed = "2026-11-30"
+version_note = "arXiv v1, the only arXiv version; the README cites its numbering; published in SIAM J. Math. Anal. 49 (2017)"
+cited_for = ["2.1", "2.2", "3.1", "3.2", "3.3", "4.2", "4.3", "5.1", "5.2"]
+
+[[source]]
+id = "Sanchez2009"
+authors = "Luis A. Sanchez"
+title = "Cones of rank 2 and the Poincaré–Bendixson property for a new class of monotone systems"
+year = 2009
+venue = "Journal of Differential Equations 246"
+doi = "10.1016/j.jde.2008.10.015"
+locator_scheme = "theorem"
+locator = "Theorem 1"
+url = "https://doi.org/10.1016/j.jde.2008.10.015"
+licence_class = "none"
+status = "uncertified"
+version_note = "paywalled; cited by its locator without the text"
+cited_for = ["1.1", "1.2", "2.1", "3.1", "4.1", "4.2", "5.1", "5.2"]
