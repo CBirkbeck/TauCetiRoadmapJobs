@@ -1,0 +1,27 @@
+{
+ "review": {
+  "status": "accepted",
+  "reviewer": "independent-review-PRREVIEW-GaloisRepresentationsOfUnitaryEigenforms~7",
+  "head": "7660caf4ed152c9480d2b20e1493dc9156d28b6c",
+  "pr": 3298,
+  "folder": "ShortGRH/GaloisRepresentationsOfUnitaryEigenforms",
+  "date": "2026-11-30",
+  "findings": 0,
+  "blocking": 0,
+  "corrections": 3,
+  "format_notes": 0,
+  "notes": "review of the change against main: 669 changed lines since 30bd232; the folder is unchanged since the previous review (no findings there; its three small corrections are unrepaired and restated); every added or changed passage (Layer 10, the In standard terms paragraphs, opening, Conventions, 5.1, 7.3, 9.1, 9.2) re-derived against the definitions it compares and the supplier sections it cites on main and in this pull request, with computed instances per statement; merge-base README compared layer by layer and deletion by deletion (nothing removed); seeded sample checked where it falls in the change (1.1, 1.4, 6.4, 8.4, 9.3, 10.1, 10.6, 10.8), the rest untouched; automatic checks all passed; dependency check 0 problems; Suggested.lean unchanged and elaborates with no output; no external source text read (10.6 attributions have no locator; ShortProof not read)",
+  "text": "2efef0dbe6215aac",
+  "carried": {
+   "from": "7660caf4ed152c9480d2b20e1493dc9156d28b6c",
+   "head": "f93e24f8323092796a9f912c82e9865c6ec6f053",
+   "findings": 3,
+   "lines": 16,
+   "folders": [
+    "ShortGRH/GaloisRepresentationsOfUnitaryEigenforms"
+   ],
+   "corrections": true,
+   "onto": "49b1504c98bf7b4b2600ae6a2015fd9399c8e52e"
+  }
+ }
+}
