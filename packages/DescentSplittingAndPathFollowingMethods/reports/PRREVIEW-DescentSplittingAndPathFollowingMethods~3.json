@@ -1,0 +1,16 @@
+{
+ "review": {
+  "status": "accepted",
+  "reviewer": "independent-review-PRREVIEW-DescentSplittingAndPathFollowingMethods~3",
+  "head": "540018b2dae749a6450ec641d134b118083bafa4",
+  "pr": 3231,
+  "folder": "DescentSplittingAndPathFollowingMethods",
+  "date": "2026-11-30",
+  "findings": 0,
+  "blocking": 0,
+  "corrections": 1,
+  "format_notes": 0,
+  "notes": "incremental re-review of 4 changed lines since e441923. Checked: both changed README passages (overview line 26, References line 778); previous N01 repaired, previous C01 not repaired and carried as a small correction (PDHG metric is display (5.6) p. 212 in the authors' HAL copy, 9 Chambolle-Pock locators recomputed with journal pages; the journal's own pages not readable); NonlinearProgrammingOptimality resolved on main; pull request text against the head; adversarial rows with computed values for pdhg_gap_le and the route of pdhg_weakTendsto; dependency check 0 problems, no UPWARD or CYCLE; automatic checks all pass; elaboration of Suggested.lean gives 38 sorry warnings only; no change outside the folder. Springer sources (Nocedal-Wright, Nesterov, Bauschke-Combettes) remain not verifiable.",
+  "text": "377ff52fc2ed6d1f"
+ }
+}
