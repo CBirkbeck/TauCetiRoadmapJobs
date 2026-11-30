@@ -1,0 +1,16 @@
+{
+ "review": {
+  "status": "accepted",
+  "reviewer": "independent-review-PRREVIEW-AuxiliaryAlgebraAndAnalysisForThetaLifts~9",
+  "head": "9b3fcb6ab3394c6a09f10a0ae1bd912581ac8f2b",
+  "pr": 3298,
+  "folder": "ShortGRH/AuxiliaryAlgebraAndAnalysisForThetaLifts",
+  "date": "2026-11-30",
+  "findings": 0,
+  "blocking": 0,
+  "corrections": 0,
+  "format_notes": 1,
+  "notes": "incremental re-review of 0 changed lines since 9e43b4f. Checked: the pull request's title and description against the diff from the merge base and this head (22 folders with a last comparison layer; the supplier gained, SmoothRepresentationsOfLocalGroups SR.1.1, SR.1.2, SR.4.1, and ModularCharactersAndBlocks 1.1, 2.3, 3.1, resolved on main; the characteristic-0 restriction in 2.2; docstring-only change of Suggested.lean; no metadata.toml, no heading removed); 4.2 (a) recomputed on GL_1; the two READMEs changed outside the folder do not name this roadmap; the automatic checks all passed; depcheck 0 problems; Suggested.lean elaborates with 12 sorry warnings only. The seeded sample falls in no changed passage. One format note carried (Tamagawa 1963 without a locator). Not readable: Serre 1977, Tits 1979, Tamagawa 1963.",
+  "text": "4395d58f6a96d9bc"
+ }
+}
