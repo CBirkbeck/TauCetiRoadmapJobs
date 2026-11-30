@@ -1,0 +1,16 @@
+{
+ "review": {
+  "status": "needs_changes",
+  "reviewer": "independent-review-PRREVIEW-GowersInverseTheorem~1",
+  "head": "0cd5f16db46170575276909465ff769b03ba55b3",
+  "pr": 3273,
+  "folder": "GowersInverseTheorem",
+  "date": "2026-11-30",
+  "findings": 7,
+  "blocking": 7,
+  "corrections": 3,
+  "format_notes": 3,
+  "notes": "Full review. Seeded sample (0.1, 0.3, 1.1, 1.3, 1.4, 2.1, 2.2, 3.1, 3.2, 4.1, 4.3, 7.1, 7.3, 8.1, 8.3) read against Leng-Sah-Sawhney arXiv:2402.17994v3 and Green-Tao-Ziegler arXiv:1009.3998v5 (31 and 14 locators). Adversarial pass computed: bounds at delta = 1/2 (R01), sign instance for 4.3 (R02), residue partition counts (R03), S without nonzero frequency (R04). Supplier sections and names resolved at the heads of #3191, #3266, #3267, #3269-#3272 and on main; dependency check 0 problems; Suggested.lean elaborates with 10 sorry warnings, one of them inside the definition weightedFiltration (R06). One automatic check set aside as a false positive (a supplier's name sharing a prefix with a restated definition). Not opened: Green-Tao U^3 paper, openai/math.",
+  "text": "ae09518a9ac0bccc"
+ }
+}
