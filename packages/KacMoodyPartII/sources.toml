@@ -1,0 +1,40 @@
+schema = "tauceti-roadmap-sources/v1"
+roadmap = "KacMoodyPartII"
+
+[[source]]
+id = "Kimura2012"
+authors = "Yoshiyuki Kimura"
+title = "Quantum Unipotent Subgroup and dual canonical basis"
+year = 2010
+venue = "Kyoto J. Math. 52, no. 2 (2012), 277-331"
+doi = "10.1215/21562261-1550976"
+arxiv = "1010.4242v1"
+locator_scheme = "theorem"
+locator = "Proposition 4.25"
+url = "https://arxiv.org/abs/1010.4242v1"
+fetched_from = "https://arxiv.org/pdf/1010.4242v1"
+fetched_at = "2026-11-30T06:45:32Z"
+sha256 = "2d755db76eddb2e7a3f8ebbd80fed303a1575eeb7d3e3cb9579a07b16ec6fcad"
+licence_class = "open-repository"
+status = "certified"
+accessed = "2026-11-30"
+version_note = "arXiv v1"
+cited_for = ["6.3"]
+
+[[source]]
+id = "Leclerc2004"
+authors = "Bernard Leclerc"
+title = "Dual canonical bases, quantum shuffles and q-characters"
+year = 2002
+arxiv = "math/0209133v3"
+locator_scheme = "theorem"
+locator = "Lemma 37"
+url = "https://arxiv.org/abs/math/0209133v3"
+fetched_from = "https://arxiv.org/pdf/math/0209133v3"
+fetched_at = "2026-11-30T06:45:38Z"
+sha256 = "a31dd2f6c7145bda0ca8c4695d002de5b722a317bdea20048bea346b3e730a86"
+licence_class = "open-repository"
+status = "certified"
+accessed = "2026-11-30"
+version_note = "arXiv v3"
+cited_for = ["6.3"]
