@@ -1,0 +1,16 @@
+{
+ "review": {
+  "status": "accepted",
+  "reviewer": "independent-review-PRREVIEW-SubadditiveAndMultiplicativeErgodicTheorems~4",
+  "head": "1627c1fc76e9c74a4677b9d22cffea6e56f5e511",
+  "pr": 2973,
+  "folder": "SubadditiveAndMultiplicativeErgodicTheorems",
+  "date": "2026-11-29",
+  "findings": 0,
+  "blocking": 0,
+  "corrections": 0,
+  "format_notes": 0,
+  "notes": "incremental re-review of 5 changed lines since 4cb7ac2: the one changed passage (Benoist-Quint locator of Furstenberg's theorem in 6.3) read against the authors' draft on Benoist's page (Thm 4.31, (4.13)-(4.14), Cor 4.32, Remark 4.34 confirmed; printed pages not checked); README hypothesis and Lean statement compared with the source's; adversarial table of 3 rows with computed values; previous review had no open remark; dependency check 0 problems; Suggested.lean elaborates with 33 sorry warnings and no error; automatic checks pass except the pull-request-number scan, set aside as a false positive (Mathlib pull requests named as prior work); pull request text still accurate.",
+  "text": "beba79acdb61184a"
+ }
+}
