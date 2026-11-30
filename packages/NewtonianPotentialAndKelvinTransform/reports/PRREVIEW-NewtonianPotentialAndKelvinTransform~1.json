@@ -1,0 +1,16 @@
+{
+ "review": {
+  "status": "needs_changes",
+  "reviewer": "independent-review-PRREVIEW-NewtonianPotentialAndKelvinTransform~1",
+  "head": "50f446b2bb8babf17198ea84b367acb03fdf027f",
+  "pr": 3343,
+  "folder": "NewtonianPotentialAndKelvinTransform",
+  "date": "2026-11-30",
+  "findings": 1,
+  "blocking": 1,
+  "corrections": 4,
+  "format_notes": 2,
+  "notes": "Full review. Sample: all eleven targets 1.1-5.1; 14 Axler-Bourdon-Ramey locators read at the text and correct; Kellogg (Layers 4-5 and part of 1.1) not legally readable, listed as not verifiable, its statements checked by computation. Adversarial table with computed values for every statement. 15 Tau Ceti and 9 Mathlib declarations opened at the pins; cross-roadmap citations to PDE, SpecialFunctionsLegendre, PositiveMass, Hyperfunctions resolved on main. Automatic checks all passed; dependency check 0 problems; Suggested.lean elaborates with sorry as the only warning; one-tactic probe closes 0 of 11 theorems. One P2 finding: a false reason in the first Check of 2.1 (ball averages of the kernel about 0 are finite).",
+  "text": "2c300475dddc1b6b"
+ }
+}
