@@ -1,0 +1,16 @@
+{
+ "review": {
+  "status": "accepted",
+  "reviewer": "independent-review-PRREVIEW-HermiteExpansionsOfTemperedDistributions~1",
+  "head": "112ce2f935bf1629b080adb9ed68672f9e83c6df",
+  "pr": 3328,
+  "folder": "HermiteExpansionsOfTemperedDistributions",
+  "date": "2026-11-30",
+  "findings": 0,
+  "blocking": 0,
+  "corrections": 0,
+  "format_notes": 2,
+  "notes": "Sample: all ten targets 1.1-3.4 recomputed (adversarial table in the report). Sources: arXiv:1702.07067v2 Theorem 1 and p. 1 read at the locator; Reed-Simon I and Simon 1971 not readable (cited second-hand). 31 Mathlib and 9 Tau Ceti declarations opened at the pins; QuantumHarmonicOscillator 4.0 read at its open head. Suggested.lean elaborates with sorry as the only warning; one-tactic probe closes none of the ten theorems. Automatic checks all passed; dependency check 0 problems; no change outside the folder.",
+  "text": "399a5f4301cc9704"
+ }
+}
