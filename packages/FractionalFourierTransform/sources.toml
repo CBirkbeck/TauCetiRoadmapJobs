@@ -1,0 +1,38 @@
+schema = "tauceti-roadmap-sources/v1"
+roadmap = "FractionalFourierTransform"
+
+[[source]]
+id = "TBM"
+authors = "Joachim Toft, Divyang Bhimani, Ramesh Manna"
+title = "Fractional Fourier transforms, harmonic oscillator propagators and Strichartz estimates on Pilipovic and modulation spaces"
+year = 2021
+arxiv = "2111.09575v5"
+locator_scheme = "equation"
+locator = "(0.3)-(0.5)"
+url = "https://arxiv.org/abs/2111.09575v5"
+fetched_from = "https://arxiv.org/pdf/2111.09575v5"
+fetched_at = "2026-11-30T04:04:18Z"
+sha256 = "90ffcff4394e117babeb7ede4907a9504f6667b535104543a1ba892fcd42d407"
+licence_class = "open-repository"
+status = "certified"
+accessed = "2026-11-30"
+version_note = "arXiv v5"
+cited_for = ["3.1"]
+
+[[source]]
+id = "NeytToft"
+authors = "Lenny Neyt, Joachim Toft"
+title = "Fractional symplectic Fourier transforms and their actions on function and distribution spaces"
+year = 2026
+arxiv = "2610.15744v1"
+locator_scheme = "equation"
+locator = "(1.11)-(1.14)"
+url = "https://arxiv.org/abs/2610.15744v1"
+fetched_from = "https://arxiv.org/pdf/2610.15744v1"
+fetched_at = "2026-11-30T04:04:24Z"
+sha256 = "9ef887d38baf3e117c6b2ada354d5f1b20af4001bab0dd5a7b35762169547c18"
+licence_class = "open-repository"
+status = "certified"
+accessed = "2026-11-30"
+version_note = "arXiv v1"
+cited_for = ["1.1, 2.1, 3.1"]
