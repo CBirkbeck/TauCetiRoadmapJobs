@@ -1,0 +1,128 @@
+schema = "tauceti-roadmap-sources/v1"
+roadmap = "LocallyCompactAbelianGroups"
+
+[[source]]
+id = "bruhat1961"
+authors = "François Bruhat"
+title = "Distributions sur un groupe localement compact et applications à l'étude des représentations des groupes p-adiques"
+year = 1961
+venue = "Bulletin de la Société Mathématique de France 89 (1961), 43–75"
+locator_scheme = "section"
+locator = "§§1–2, §9"
+url = "http://www.numdam.org/item/BSMF_1961__89__43_0/"
+fetched_from = "https://www.numdam.org/item/BSMF_1961__89__43_0.pdf"
+fetched_at = "2026-11-30T00:03:24Z"
+sha256 = "526b70a10fa50f6d83096a32791c0e8233cfed2b4b65c1ca9309a16fae7bb0df"
+licence_class = "open-repository"
+status = "certified"
+accessed = "2026-11-30"
+cited_for = ["2.7", "Downstream consumers"]
+
+[[source]]
+id = "tao2012hilbert5"
+authors = "Terence Tao"
+title = "Hilbert's fifth problem and related topics"
+year = 2012
+version_note = "draft on the author's page; the published book (2014) was not checked against it"
+locator_scheme = "theorem"
+locator = "Definition 1.5.6; Exercises 1.5.6, 1.5.8"
+url = "https://terrytao.wordpress.com/wp-content/uploads/2012/03/hilbert-book.pdf"
+fetched_from = "https://terrytao.wordpress.com/wp-content/uploads/2012/03/hilbert-book.pdf"
+fetched_at = "2026-11-30T00:07:05Z"
+sha256 = "16eb4ea51e4036aa264ee050066f10d88c68fb3bdcccc9884856efd67b76e6e2"
+licence_class = "author-page"
+status = "certified"
+accessed = "2026-11-30"
+cited_for = ["0.4"]
+
+[[source]]
+id = "jakobsen2017"
+authors = "Mads Sielemann Jakobsen"
+title = "On a (no longer) new Segal algebra - a review of the Feichtinger algebra"
+year = 2016
+arxiv = "1608.04566v2"
+locator_scheme = "section"
+locator = "§3, p. 8; §5, p. 30; Remark 5.10"
+url = "https://arxiv.org/abs/1608.04566v2"
+fetched_from = "https://arxiv.org/pdf/1608.04566v2"
+fetched_at = "2026-11-30T00:07:11Z"
+sha256 = "f11a13ea30a8efcd864baa6ec87bc0b6016b1af2c7e035e355c438e082e7fa33"
+licence_class = "open-repository"
+status = "certified"
+accessed = "2026-11-30"
+version_note = "arXiv v2"
+cited_for = ["4.2", "4.5"]
+
+[[source]]
+id = "deitmar-echterhoff2014"
+authors = "Anton Deitmar, Siegfried Echterhoff"
+title = "Principles of Harmonic Analysis"
+year = 2014
+venue = "Universitext"
+doi = "10.1007/978-3-319-05792-7"
+locator_scheme = "section"
+locator = "§§1.5, 3.6, 4.2"
+url = "https://doi.org/10.1007/978-3-319-05792-7"
+licence_class = "none"
+status = "uncertified"
+version_note = "paywalled; cited by its locator without the text"
+cited_for = ["1.2", "4.3"]
+
+[[source]]
+id = "hewitt-ross1970"
+authors = "Edwin Hewitt, Kenneth A. Ross"
+title = "Abstract Harmonic Analysis"
+year = 1970
+venue = "Grundlehren der mathematischen Wissenschaften"
+doi = "10.1007/978-3-642-62008-9"
+locator_scheme = "section"
+locator = "§31"
+url = "https://doi.org/10.1007/978-3-642-62008-9"
+licence_class = "none"
+status = "uncertified"
+version_note = "paywalled; cited by its locator without the text"
+cited_for = ["4.4"]
+
+[[source]]
+id = "weil1964"
+authors = "André Weil"
+title = "Sur certains groupes d'opérateurs unitaires"
+year = 1964
+venue = "Acta Mathematica 111"
+doi = "10.1007/BF02391012"
+locator_scheme = "section"
+locator = "§§2–4"
+url = "https://doi.org/10.1007/BF02391012"
+licence_class = "none"
+status = "uncertified"
+version_note = "paywalled; cited by its locator without the text"
+cited_for = ["4.3", "4.4"]
+
+[[source]]
+id = "weil1974"
+authors = "André Weil"
+title = "Basic Number Theory"
+year = 1974
+doi = "10.1007/978-3-642-61945-8"
+locator_scheme = "chapter"
+locator = "Ch. VII §3"
+url = "https://doi.org/10.1007/978-3-642-61945-8"
+licence_class = "none"
+status = "uncertified"
+version_note = "paywalled; cited by its locator without the text"
+cited_for = ["2.3"]
+
+[[source]]
+id = "hewitt-ross1979"
+authors = "Edwin Hewitt, Kenneth A. Ross"
+title = "Abstract Harmonic Analysis"
+year = 1979
+venue = "Grundlehren der mathematischen Wissenschaften"
+doi = "10.1007/978-1-4419-8638-2"
+locator_scheme = "section"
+locator = "§§5, 9, 23–25"
+url = "https://doi.org/10.1007/978-1-4419-8638-2"
+licence_class = "none"
+status = "uncertified"
+version_note = "paywalled; cited by its locator without the text"
+cited_for = ["0.1", "2.2"]
