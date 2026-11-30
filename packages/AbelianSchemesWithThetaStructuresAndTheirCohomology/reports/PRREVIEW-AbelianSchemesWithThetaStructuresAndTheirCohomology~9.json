@@ -1,0 +1,24 @@
+{
+ "review": {
+  "status": "accepted",
+  "reviewer": "independent-review-PRREVIEW-AbelianSchemesWithThetaStructuresAndTheirCohomology~9",
+  "head": "9b3fcb6ab3394c6a09f10a0ae1bd912581ac8f2b",
+  "pr": 3298,
+  "folder": "ShortGRH/AbelianSchemesWithThetaStructuresAndTheirCohomology",
+  "date": "2026-11-30",
+  "findings": 0,
+  "blocking": 0,
+  "corrections": 1,
+  "format_notes": 1,
+  "notes": "incremental re-review of 0 changed lines since 9b3fcb6: the pull request's title and description were read against the head (step 8). Checked against the merge base 30bd232: 22 folders and 26 files changed, one comparison layer added per README, four Suggested.lean files changed in docstrings only, no metadata.toml; this roadmap's five new suppliers and their sections, and PotentialAutomorphyInfrastructurePartII §3.6, as the description lists them; no supplier dropped. One small correction: the description does not say that 10.10 and 10.11 need sections this pull request adds to CohomologyOfFunctorsOnTestRings (§8.3) and CrystallineRepresentationsAndKisinModules (§§7.2-7.4). Seeded sample not read again (sections untouched). Automatic checks all passed; depcheck 0 problems; Suggested.lean elaborates with sorry as the only warning; adversarial row recomputed for 1.2 (a), (c). One format note carried over.",
+  "text": "60b5eb6bc9cc3393",
+  "carried": {
+   "from": "9b3fcb6ab3394c6a09f10a0ae1bd912581ac8f2b",
+   "head": "9b3fcb6ab3394c6a09f10a0ae1bd912581ac8f2b",
+   "findings": 1,
+   "lines": 0,
+   "folders": [],
+   "corrections": true
+  }
+ }
+}
