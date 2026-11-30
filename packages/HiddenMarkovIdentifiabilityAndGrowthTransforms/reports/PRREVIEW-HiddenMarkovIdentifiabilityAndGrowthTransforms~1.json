@@ -1,0 +1,16 @@
+{
+ "review": {
+  "status": "accepted",
+  "reviewer": "independent-review-PRREVIEW-HiddenMarkovIdentifiabilityAndGrowthTransforms~1",
+  "head": "90a2568219d379834e8a7f651f28c6620a5fe168",
+  "pr": 3305,
+  "folder": "HiddenMarkovIdentifiabilityAndGrowthTransforms",
+  "date": "2026-11-30",
+  "findings": 0,
+  "blocking": 0,
+  "corrections": 1,
+  "format_notes": 2,
+  "notes": "Full review. All ten sampled targets (1.1-4.3) re-derived by hand and tested in exact rational arithmetic on the Lean definitions (400 random models incl. likelihood 0 and unnormalized densities for 2.1, 2.2, 3.1, 3.2; 300 for 4.1; the 3125-model grid for 4.3); every Check recomputed. Locators: 9 of 14 read (Rabiner, AHK v3, AMR, Faigle-Schonhuth, Zubia-Jansen); 5 Baum-Sell locators not verifiable (msp.org). 16 Mathlib names opened at the pin; 11 copied definitions identical to HiddenMarkovModels on main. Suggested.lean elaborates with ten sorry warnings only; one-tactic probe closes nothing. Automatic checks all passed; depcheck 0 problems; no change outside the folder. One small correction (equality case of the route of 1.1), two format notes.",
+  "text": "1683cd1af80cb6df"
+ }
+}
