@@ -1,0 +1,24 @@
+{
+ "review": {
+  "status": "accepted",
+  "reviewer": "independent-review-PRREVIEW-GaloisRepresentationsOfUnitaryEigenforms~8",
+  "head": "11d52a8f85050e94f475b9df673f476587a4ec79",
+  "pr": 3298,
+  "folder": "ShortGRH/GaloisRepresentationsOfUnitaryEigenforms",
+  "date": "2026-11-30",
+  "findings": 0,
+  "blocking": 0,
+  "corrections": 1,
+  "format_notes": 0,
+  "notes": "incremental re-review of 16 changed lines since 7660caf. Checked: the two changed passages (README opening on compatibility above l, against 10.5 (a) and BaseChangeAndGaloisRepresentationsForUnitaryGroups §15.1 on main; the Suggested.lean docstring paragraph on the readings 10.4-10.6, against the pinned Mathlib and Tau Ceti), which repair the previous C01 and C02; the previous C03 (description omits this roadmap's five new suppliers) is not repaired and is carried as C01. Title and description read against the head: no sentence contradicted. Seeded sample: 10.5 read in full, the other targets untouched. Automatic checks all passed; dependency check 0 problems, no UPWARD or CYCLE; lake env lean on Suggested.lean gives no output (no declarations). [ShortProof] not read (flagged to the human reviewers).",
+  "text": "4395d58f6a96d9bc",
+  "carried": {
+   "from": "11d52a8f85050e94f475b9df673f476587a4ec79",
+   "head": "11d52a8f85050e94f475b9df673f476587a4ec79",
+   "findings": 1,
+   "lines": 0,
+   "folders": [],
+   "corrections": true
+  }
+ }
+}
