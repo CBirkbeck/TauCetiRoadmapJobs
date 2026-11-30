@@ -1,0 +1,16 @@
+{
+ "review": {
+  "status": "accepted",
+  "reviewer": "independent-review-PRREVIEW-WeilRepresentationsOnBanachSpacesOfData~6",
+  "head": "6ebb9366ad3fbd84089a979a193837f287f92ab9",
+  "pr": 3298,
+  "folder": "ShortGRH/WeilRepresentationsOnBanachSpacesOfData",
+  "date": "2026-11-30",
+  "findings": 0,
+  "blocking": 0,
+  "corrections": 2,
+  "format_notes": 1,
+  "notes": "review of the change against main: 710 changed lines since 30bd232; every statement of the new Layer 10 (10.1-10.9) and every new In standard terms paragraph checked by computation, with the splitting characters against ThetaKernelsForUnitaryDualPairs 4.4a, the Levi law against 3.3b and the Satake reading of 9.3 against 3.21a; the corrected 6.15 (c) checked against 6.1 and the formal proof's tripleWeil; seeded targets in changed text checked (2.3, 6.15, 7.2, 10.5), the other eleven are in untouched text; 28 cross-roadmap citations resolved on main or at this head, and unchanged at the open revision of ThetaKernelsForUnitaryDualPairs and MetaplecticAutomorphicForms; layer record kept (9 layers, 0 headings removed, Layer 10 added); automatic checks all passed; depcheck 45 roadmaps, 389 edges, 0 problems; Suggested.lean unchanged and elaborates with no output",
+  "text": "e1c6f7688361b255"
+ }
+}
