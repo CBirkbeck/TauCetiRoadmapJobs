@@ -1,0 +1,16 @@
+{
+ "review": {
+  "status": "accepted",
+  "reviewer": "independent-review-PRREVIEW-DescentSplittingAndPathFollowingMethods~2",
+  "head": "e4419238216b0f86974a5d02130d95427e40f3d3",
+  "pr": 3231,
+  "folder": "DescentSplittingAndPathFollowingMethods",
+  "date": "2026-11-30",
+  "findings": 0,
+  "blocking": 0,
+  "corrections": 1,
+  "format_notes": 1,
+  "notes": "Full re-review. Previous R01 (vacuous lower bounds of 4.2) and R02 (Check of 1.1) repaired; previous C01 (metric of the PDHG route is (5.6), p. 212) not repaired and raised again as C01. Adversarial pass over every statement with computed values (23 table rows); all numeric Checks of 1.2, 2.1, 2.2, 3.1, 3.2, 4.1, 4.2, 7, 8.2-8.7 recomputed. Seeded sample: 1.1, 1.2, 2.2, 3.1, 3.2, 4.1, 4.2, 5.1, 5.2, 6.2, 8.1, 8.2, 8.3, 8.4, 8.6; their locators are into Nocedal-Wright, Nesterov 2018 and Bauschke-Combettes (Springer, unreadable, listed as not verifiable); 10 locators checked in Chambolle-Pock and Boumal from the sources cache. Automatic checks all passed; depcheck 0 problems; Suggested.lean elaborates with 38 sorry warnings only; 78 signatures compared; supplier citations resolved on main and at open heads; no duplication in the pinned libraries or other roadmaps. Two questions for the author on Bauschke-Combettes item numbers.",
+  "text": "377ff52fc2ed6d1f"
+ }
+}
