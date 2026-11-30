@@ -1,0 +1,27 @@
+{
+ "review": {
+  "status": "accepted",
+  "reviewer": "independent-review-PRREVIEW-CrystallineRepresentationsAndKisinModules~7",
+  "head": "6ebb9366ad3fbd84089a979a193837f287f92ab9",
+  "pr": 3298,
+  "folder": "ShortGRH/CrystallineRepresentationsAndKisinModules",
+  "date": "2026-11-30",
+  "findings": 0,
+  "blocking": 0,
+  "corrections": 5,
+  "format_notes": 1,
+  "notes": "review of the change against main: 604 changed lines since 30bd232. Checked: the new Layer 7 (7.1-7.6) and the eighteen 'In standard terms' paragraphs, each recomputed on test cases (p = 2 and 3, ramified and unramified K, Q_p(1), Q_p(-1), Q_p(-d), ranks of Z_f(T), the Breuil-Kisin chart for pi = -p, p, sqrt p); 30 cited sections of 8 supplier roadmaps opened on main (GaloisRepresentationsOfUnitaryEigenforms at this head); the seeded sample where it falls in changed text (1.5, 2.1, 3.3, 4.1, 4.4, 4.5, 6.2, 7.1), the untouched targets being outside this review; Caruso 2019 (arXiv v1) opened at Theorem 4.3.6 for the literature form of 7.2 (b) and for wording (0 shared 7-word sequences in 8,486 added words); merge-base README against head layer by layer (6 layers kept, 1 added, no item removed); automatic checks all passed; depcheck 0 problems; Suggested.lean elaborates with no message and has no declaration. No finding. Five small corrections (a locator for the published equivalence in 7.2, the Lean docstring, the description's five new suppliers, one section pointer in 4.1, one untouched ownership bullet) and one format note. Fontaine's 1994 papers, the most attributed works, were not opened: flagged to the human reviewers.",
+  "text": "cd6a661225a55b4d",
+  "carried": {
+   "from": "6ebb9366ad3fbd84089a979a193837f287f92ab9",
+   "head": "a5b9ecfef8647da5fee72603068d25f70dd72d3a",
+   "findings": 4,
+   "lines": 13,
+   "folders": [
+    "ShortGRH/CrystallineRepresentationsAndKisinModules"
+   ],
+   "corrections": true,
+   "onto": "5678ff04cba7df615024d89e53a200283dadabbb"
+  }
+ }
+}
