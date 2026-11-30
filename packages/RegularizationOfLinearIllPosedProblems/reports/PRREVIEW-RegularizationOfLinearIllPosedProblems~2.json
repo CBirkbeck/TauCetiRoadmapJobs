@@ -1,0 +1,16 @@
+{
+ "review": {
+  "status": "accepted",
+  "reviewer": "independent-review-PRREVIEW-RegularizationOfLinearIllPosedProblems~2",
+  "head": "e8728c47fa8832c8e0ebfeb8ddec0d4060f0275f",
+  "pr": 3239,
+  "folder": "RegularizationOfLinearIllPosedProblems",
+  "date": "2026-11-30",
+  "findings": 0,
+  "blocking": 0,
+  "corrections": 2,
+  "format_notes": 0,
+  "notes": "incremental re-review of 112 changed lines since c508ef9. Checked: all nine previous remarks (R01, C01-C04, N01-N04) repaired; the rewritten 1.1 route and Conventions against BanachSpaceTheory §4.5 on main; the new target eq_zero_of_isLittleO_tikhonov_noisy by an independent proof, its negative control and a #check of its signature; the rewritten Checks of 3.1 and 4.2 recomputed; GaussianLinearModels §1.1 on main; overlap with the new open roadmaps BayesianInverseProblemsAndGaussianPriors and SecondKindIntegralEquations; the description against the head. Automatic checks all passed; dependency check 0 problems; Suggested.lean elaborates with 43 sorry warnings only. Sample locators in changed passages (Kress Thm 15.16, EHN Prop 5.3) not readable legally. Two small corrections: the Bayesian roadmap now exists as an open pull request; the file path of singularValue.",
+  "text": "3dadc3da84ee3484"
+ }
+}
