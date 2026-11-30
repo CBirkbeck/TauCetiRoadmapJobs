@@ -1,0 +1,33 @@
+schema = "tauceti-roadmap-sources/v1"
+roadmap = "ArtinAlgebras"
+
+[[source]]
+id = "INP"
+authors = "Osamu Iyama, Hiroyuki Nakaoka, Yann Palu"
+title = "Auslander--Reiten theory in extriangulated categories"
+year = 2018
+arxiv = "1805.03776v3"
+locator_scheme = "theorem"
+locator = "Prop. 2.14(2)"
+url = "https://arxiv.org/abs/1805.03776v3"
+fetched_from = "https://arxiv.org/pdf/1805.03776v3"
+fetched_at = "2026-11-30T12:44:21Z"
+sha256 = "ac958bfb0b89f8ba49beaca38b78227093e89291ac7746d689dd5add83df8669"
+licence_class = "open-repository"
+status = "certified"
+accessed = "2026-11-30"
+version_note = "arXiv v3"
+cited_for = ["3.3"]
+
+[[source]]
+id = "Stacks06XU"
+locator_scheme = "tag"
+locator = "06XU"
+url = "https://stacks.math.columbia.edu/tag/06XU"
+fetched_from = "https://stacks.math.columbia.edu/download/derived.pdf#nameddest=06XU"
+fetched_at = "2026-11-30T12:44:25Z"
+sha256 = "3d6c5169149c3a8556cab5bbfc5ce27ca34607fb1d5da49456277f4410ddcae3"
+licence_class = "open-repository"
+status = "certified"
+accessed = "2026-11-30"
+cited_for = ["3.3"]
