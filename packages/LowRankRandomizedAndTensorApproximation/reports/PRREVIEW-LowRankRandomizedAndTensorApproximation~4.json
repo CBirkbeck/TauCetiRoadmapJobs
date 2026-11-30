@@ -1,0 +1,16 @@
+{
+ "review": {
+  "status": "accepted",
+  "reviewer": "independent-review-PRREVIEW-LowRankRandomizedAndTensorApproximation~4",
+  "head": "875845a0b003aa7428e4cc8542a9042ba4658e4c",
+  "pr": 3263,
+  "folder": "LowRankRandomizedAndTensorApproximation",
+  "date": "2026-11-30",
+  "findings": 0,
+  "blocking": 0,
+  "corrections": 1,
+  "format_notes": 0,
+  "notes": "incremental re-review of 13 changed lines since d085059: the three changed *Needs:* lines (4.2, 5.1, 6.1) on lower semicontinuity of Matrix.rank through minors were checked by computed instances and against the pinned Tau Ceti, which already has Matrix.isClosed_setOfPred_rank_le (one small correction); the sampled targets 4.2 and 6.1 change only in those lines, with no locator; automatic checks all passed; dependency check 0 problems; Suggested.lean elaborates with 42 sorry warnings only; title and description agree with the head; nothing changed outside the folder.",
+  "text": "793694d5e1702475"
+ }
+}
