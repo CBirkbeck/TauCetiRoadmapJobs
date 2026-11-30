@@ -1,0 +1,20 @@
+schema = "tauceti-roadmap-sources/v1"
+roadmap = "ArcwiseConnectedness"
+
+[[source]]
+id = "Cantor1895"
+authors = "Georg Cantor"
+title = "Beiträge zur Begründung der transfiniten Mengenlehre"
+year = 1895
+venue = "Mathematische Annalen 46 (1895), 481-512"
+doi = "10.1007/BF02124929"
+locator_scheme = "section"
+locator = "§9 (p. 504), §11 (p. 511)"
+url = "https://gdz.sub.uni-goettingen.de/download/pdf/PPN235181684_0046/LOG_0044.pdf"
+fetched_from = "https://gdz.sub.uni-goettingen.de/download/pdf/PPN235181684_0046/LOG_0044.pdf"
+fetched_at = "2026-11-30T16:35:09Z"
+sha256 = "24216e2c7c587cf5fd64bd185ad351c2cabdfa52f0a95f3fe1fbde2e5ed5deba"
+licence_class = "open-repository"
+status = "certified"
+accessed = "2026-11-30"
+cited_for = ["1.2"]
