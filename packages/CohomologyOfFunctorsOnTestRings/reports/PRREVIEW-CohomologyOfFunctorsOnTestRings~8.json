@@ -1,0 +1,16 @@
+{
+ "review": {
+  "status": "accepted",
+  "reviewer": "independent-review-PRREVIEW-CohomologyOfFunctorsOnTestRings~8",
+  "head": "9e43b4f8f9414e543a2e8d56d290b4d787c20312",
+  "pr": 3298,
+  "folder": "ShortGRH/CohomologyOfFunctorsOnTestRings",
+  "date": "2026-11-30",
+  "findings": 0,
+  "blocking": 0,
+  "corrections": 0,
+  "format_notes": 1,
+  "notes": "incremental re-review of 2 changed lines since 7660caf: the reworded sentence of the method paragraph of 5.5 read against 2.1 (b), 2.3 (d), 5.2, 5.5 (a)-(c) and recomputed on an algebraically closed field (seeded sample: 5.5 only falls in the change); title and description checked against the head (six new suppliers and ArcTopologyAndDescent 3.10 match the Layer 8 Needs lines; 26 files, 4 Suggested.lean docstrings, no metadata.toml, nothing outside the 22 folders); previous C01 and C02 repaired, N01 carried as a format note; automatic checks all passed; depcheck 0 problems; Suggested.lean elaborates silently and declares nothing.",
+  "text": "af9ba86a198f9874"
+ }
+}
