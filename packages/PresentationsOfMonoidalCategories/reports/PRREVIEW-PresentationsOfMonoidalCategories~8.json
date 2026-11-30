@@ -1,0 +1,16 @@
+{
+ "review": {
+  "status": "accepted",
+  "reviewer": "independent-review-PRREVIEW-PresentationsOfMonoidalCategories~8",
+  "head": "228ff74ab2e9d54744c2a31c9a527fc6552d022a",
+  "pr": 3299,
+  "folder": "PresentationsOfMonoidalCategories",
+  "date": "2026-11-30",
+  "findings": 0,
+  "blocking": 0,
+  "corrections": 8,
+  "format_notes": 2,
+  "notes": "review of the change against main: 188 changed lines since 699d335. Checked the new items 1.4 and 4.4, the PreFSymbols split in 0.1 and 1.2, the untouched passages they affect (Layer 0 example on unit blocks, How to read the build, the Suggested.lean docstring), the four new Suggested.lean declarations and the pull request's text. Recomputed the associahedron lemma, both slot reductions, the unit-index cases, both hexagon lemmas and the slot-1-and-4 counter-Check; all correct. Sample: 13 locators verified (Kitaev2006 x6, EGNO2015 x7) for 0.1, 1.2, 1.3, 2.3, 3.1, 3.2, 3.3, 3.4, 4.1, 5.3 and 6.3; 0.2, 2.1, 4.3, 5.1 and 5.2 carry no source locator (2.1 resolves to PivotalSpherical 3.3 on main). Automatic checks rerun: all 0, OK; depcheck 45 roadmaps, 386 edges, 0 problems; Suggested.lean elaborates with 3 sorry warnings; one-tactic probes fail. Eight small corrections (side of multiplication in 1.4, the triangle-forces example, Lean narrower than the README, ofGenerators padding, 4.4 neither stated nor explained in Suggested.lean, stale How to read the build, missing G in the S3 Checks, untouched b.homDual) and two format notes; earlier findings: none.",
+  "text": "2fd2b4780ea183fe"
+ }
+}
