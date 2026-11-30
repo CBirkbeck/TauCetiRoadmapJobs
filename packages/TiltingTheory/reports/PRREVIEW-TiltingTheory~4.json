@@ -1,0 +1,16 @@
+{
+ "review": {
+  "status": "accepted",
+  "reviewer": "independent-review-PRREVIEW-TiltingTheory~4",
+  "head": "7dfb933538d0f1662001687bbd1732ab5808cf1b",
+  "pr": 3310,
+  "folder": "RepresentationTheory/TiltingTheory",
+  "date": "2026-11-30",
+  "findings": 0,
+  "blocking": 0,
+  "corrections": 1,
+  "format_notes": 1,
+  "notes": "incremental re-review of 75 changed lines since 4a6f6c3. Checked: the previous R01 (repaired: T3.1 item 2 now cites DGAInfinity §5.1, read on main), C01, C02, N01, N02 (all repaired); the changed passages of T0.1, T0.3, T3.1–T3.3, the supplier contracts and references; the three changed Lean declarations (elaborated types compared, one-tactic probe closes neither sorried theorem); the new locators (Krause Krull–Schmidt Theorem 4.2 read; Bass, Weibel, Happel not readable); the pull request text against the head; the automatic checks (all passed), the elaboration (six sorry warnings only) and the dependency check (0 problems). One small correction (third-party link for Weibel), one format note, two questions.",
+  "text": "3fe65b0dc3864d30"
+ }
+}
