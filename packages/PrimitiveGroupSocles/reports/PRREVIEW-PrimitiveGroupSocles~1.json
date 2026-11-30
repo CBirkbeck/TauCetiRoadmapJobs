@@ -1,0 +1,16 @@
+{
+ "review": {
+  "status": "needs_changes",
+  "reviewer": "independent-review-PRREVIEW-PrimitiveGroupSocles~1",
+  "head": "2f30083d782c323a432c0bbf17168374c82d125a",
+  "pr": 3294,
+  "folder": "PrimitiveGroupSocles",
+  "date": "2026-11-29",
+  "findings": 3,
+  "blocking": 3,
+  "corrections": 6,
+  "format_notes": 3,
+  "notes": "Full review. Sample: all 13 seeded sections (1.1-5.2) checked mathematically with computed instances; no source locator verifiable (Dixon-Mortimer paywalled, Cameron 1999 and 1981 on unclassified or 403 hosts, Burnside 1911 only on archive.org). Automatic checks all passed; dependency check 0 problems; Suggested.lean elaborates with only sorry warnings; universes printed for the existential theorems (R01, counterexample proved in Lean); padding probe found two one-term declarations; statability of the absent regular-normal criteria confirmed by elaboration; cross-roadmap citations resolved on main (FiniteGroupInvariants, ArithmeticDynamicsPartII) and at the FiniteTwoTransitiveGroups head. Findings: R01 P1 universe of V in exists_affine_of_regular_normal and exists_affine_int_of_regular_normal; R02 P2 double ownership with ArithmeticDynamicsPartII 7.5a on main; R03 P2 statable headline criteria absent from Suggested.lean.",
+  "text": "8daf4f467363b86d"
+ }
+}
