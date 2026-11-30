@@ -1,0 +1,16 @@
+{
+ "review": {
+  "status": "accepted",
+  "reviewer": "independent-review-PRREVIEW-QuasiMonteCarloSparseGridsAndTractability~3",
+  "head": "79a7c2b71f47c305323d2c7ccf1e7501160afccd",
+  "pr": 3238,
+  "folder": "QuasiMonteCarloSparseGridsAndTractability",
+  "date": "2026-11-30",
+  "findings": 0,
+  "blocking": 0,
+  "corrections": 0,
+  "format_notes": 1,
+  "notes": "incremental re-review of 36 changed lines since 7e76ac4. Checked: the five remarks of the previous review (C01-C03, N01, N02; it had no findings) are repaired; tensorComplexity_tractable_iff without the hypothesis 0 < lam 1 recomputed in the newly admitted cases (lam 1 = 0, lam = 0) and probed with one tactic (does not close); Caflisch (5.8) and Theorem 5.1 and Bungartz-Griebel Lemma 3.7 p. 175 read in the cached texts; the new link to QuadratureRulesAndPeanoKernels resolved on main; title and description against the head; elaboration exits 0 with 42 sorry warnings only; dependency check 0 problems, no UPWARD or CYCLE; automatic checks passed; no change outside the folder. Seeded sample checked where it falls in the changed passages (1.2, 4.4); DKS and NW not readable legally.",
+  "text": "0ad6b983e4bea0da"
+ }
+}
