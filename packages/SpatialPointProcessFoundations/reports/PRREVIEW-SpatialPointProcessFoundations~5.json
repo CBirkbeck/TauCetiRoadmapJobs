@@ -1,0 +1,16 @@
+{
+ "review": {
+  "status": "accepted",
+  "reviewer": "independent-review-PRREVIEW-SpatialPointProcessFoundations~5",
+  "head": "829694e5ed58413d2ef4642839d5dbaed62a1457",
+  "pr": 3223,
+  "folder": "SpatialPointProcessFoundations",
+  "date": "2026-11-30",
+  "findings": 0,
+  "blocking": 0,
+  "corrections": 0,
+  "format_notes": 0,
+  "notes": "incremental re-review of 4 changed lines since 2ffc9e8: the previous small correction (docstring of the window form of reduced Palm kernels) and format note (heading 'Beyond this roadmap') are both repaired; the window form recomputed on overlapping windows (6 = 6, 9 = 9); no link to the old heading anchor of this README anywhere; Suggested.lean elaborates with exit 0 and 57 sorry warnings only; dependency check 0 problems; no change outside the folder; pull-request text agrees with the head. No source text could be read (0 locators verified), reported under Not verifiable and to the human reviewers. Two automatic checks set aside as false positives (an external repository's directory name; a section comment followed by #check lines).",
+  "text": "f7599cf46dc6e220"
+ }
+}
