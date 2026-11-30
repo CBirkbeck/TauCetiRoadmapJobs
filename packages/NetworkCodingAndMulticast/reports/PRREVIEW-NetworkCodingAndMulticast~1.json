@@ -1,0 +1,16 @@
+{
+ "review": {
+  "status": "accepted",
+  "reviewer": "independent-review-PRREVIEW-NetworkCodingAndMulticast~1",
+  "head": "d743bb16675bd78ab96710f8522d534fb314a37d",
+  "pr": 3358,
+  "folder": "NetworkCodingAndMulticast",
+  "date": "2026-11-30",
+  "findings": 0,
+  "blocking": 0,
+  "corrections": 1,
+  "format_notes": 3,
+  "notes": "Full review. Seeded sample: all eleven targets 1.1, 2.1, 2.2, 3.1-3.3, 4.1-4.5 recomputed (degenerate cases, butterfly counts over F2 and F3, routing attainments, field-size bounds, every written-out route); adversarial table in the report. Source locators not verifiable: Ho et al. 2006 and Sanders-Egner-Tolhuizen 2003 could not be read from a legal place (listed under Not verifiable and for the human reviewers). 14 library declarations opened at the pins; one supplier-contract file name is wrong (C01). Automatic checks all passed; dependency check 0 problems; Suggested.lean elaborates with sorry as the only warning; elaborated types compared with the README; one-tactic probe (rfl, simp, decide, infer_instance, omega, aesop) closes none of the 11 theorems. No overlap with main or open pull requests; no change outside the folder.",
+  "text": "af35f6fde6962d89"
+ }
+}
