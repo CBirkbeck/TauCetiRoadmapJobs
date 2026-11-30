@@ -1,0 +1,16 @@
+{
+ "review": {
+  "status": "needs_changes",
+  "reviewer": "independent-review-PRREVIEW-TotalNonnegativityAndBidiagonalFactorization~1",
+  "head": "8a23f986b5088fec4b477d1aac14f6a39671f42b",
+  "pr": 3337,
+  "folder": "TotalNonnegativityAndBidiagonalFactorization",
+  "date": "2026-11-30",
+  "findings": 2,
+  "blocking": 2,
+  "corrections": 2,
+  "format_notes": 1,
+  "notes": "Full review. All twelve sampled targets checked against FZ (arXiv math/9912128 v1), Choudhury (arXiv 2103.05624 v3, v4) and Fallat-Vishwakarma (arXiv 2305.16485 v4): 18 locators read; Choudhury's arXiv numbering differs from the README's by one in sections 4 and 5 (C01). Every statement and Check recomputed in exact arithmetic (counts 909, 597, 5945, 488, 2562, 2210, 124 reproduced; 3.1 exhaustive to length 6; 2.1, 2.4 formula, 3.2, 3.3, 4.1 on random and exhaustive samples); no false statement found. Findings: Lindstrom's lemma used without owner while NonintersectingPathsAndLGV 1.2 (open) owns it; the triangular test in the route of 2.6 has no target, supplier or locator. Automatic checks all passed; dependency check 0 problems; Suggested.lean elaborates with 12 sorry warnings only; one-tactic probe closes none; pinned declarations opened in Mathlib and Tau Ceti. Journal printing of Choudhury and Pinkus's book not read; FV read from the cached arXiv PDF because the sources service did not finish extracting it.",
+  "text": "5cc0113c4b991ada"
+ }
+}
