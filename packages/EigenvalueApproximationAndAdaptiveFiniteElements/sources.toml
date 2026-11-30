@@ -1,0 +1,50 @@
+schema = "tauceti-roadmap-sources/v1"
+roadmap = "EigenvalueApproximationAndAdaptiveFiniteElements"
+
+[[source]]
+id = "ErnGuermondII"
+authors = "Alexandre Ern, Jean-Luc Guermond"
+title = "Finite Elements II"
+year = 2021
+venue = "Texts in Applied Mathematics"
+doi = "10.1007/978-3-030-56923-5"
+locator_scheme = "theorem"
+locator = "Theorem 34.12"
+url = "https://hal.science/hal-03226050v1"
+fetched_from = "https://hal.science/hal-03226050/document"
+fetched_at = "2026-11-30T01:44:08Z"
+sha256 = "3448746c6994a58a783177ca0517de8597ed9ec715423e61ee96580a388575ec"
+licence_class = "open-repository"
+status = "certified"
+accessed = "2026-11-30"
+cited_for = ["4.1"]
+
+[[source]]
+id = "BrennerScott2008"
+authors = "Susanne C. Brenner, L. Ridgway Scott"
+title = "The Mathematical Theory of Finite Element Methods"
+year = 2008
+venue = "Texts in Applied Mathematics"
+doi = "10.1007/978-0-387-75934-0"
+locator_scheme = "theorem"
+locator = "Theorem 9.5.18"
+url = "https://doi.org/10.1007/978-0-387-75934-0"
+licence_class = "none"
+status = "uncertified"
+version_note = "paywalled; cited by its locator without the text"
+cited_for = ["6.1"]
+
+[[source]]
+id = "Bartels2015"
+authors = "Sören Bartels"
+title = "Numerical Methods for Nonlinear Partial Differential Equations"
+year = 2015
+venue = "Springer Series in Computational Mathematics"
+doi = "10.1007/978-3-319-13797-1"
+locator_scheme = "theorem"
+locator = "Theorem 5.7"
+url = "https://doi.org/10.1007/978-3-319-13797-1"
+licence_class = "none"
+status = "uncertified"
+version_note = "paywalled; cited by its locator without the text"
+cited_for = ["7.1"]
