@@ -1,0 +1,16 @@
+{
+ "review": {
+  "status": "needs_changes",
+  "reviewer": "independent-review-PRREVIEW-AdelicUnitaryGroupsAndAlgebraicModularForms~5",
+  "head": "53ce7227d78da1ac09614ca6088980ccfc0c6933",
+  "pr": 3298,
+  "folder": "ShortGRH/AdelicUnitaryGroupsAndAlgebraicModularForms",
+  "date": "2026-11-30",
+  "findings": 2,
+  "blocking": 2,
+  "corrections": 2,
+  "format_notes": 1,
+  "notes": "review of the change against main: 732 changed lines since 30bd232. Checked: Layer 8 (8.1-8.8) and the sixteen In standard terms paragraphs, against 31 supplier citations on main and at this head and against computed instances; the seeded sample where the change touches it (1.1, 3.1, 3.2, 5.2, 6.1, 7.1, 7.2, 7.10, 8.1, 8.2, 8.4, 8.6; 2.3, 3.9, 6.5 untouched and unaffected); the README at 30bd232 layer by layer (no id or statement removed); four pinned declarations and one ShortProof definition. Automatic checks: only the out-of-folder check fails (four tooling and umbrella files, R02); depcheck 0 problems; Suggested.lean unchanged, elaborates with exit 0. Findings: 8.2 restates the unitary group scheme owned by HermitianFormsAndLattices 0.1 (R01); changes outside the roadmap folders (R02).",
+  "text": "3ae778f1ba2fd86d"
+ }
+}
