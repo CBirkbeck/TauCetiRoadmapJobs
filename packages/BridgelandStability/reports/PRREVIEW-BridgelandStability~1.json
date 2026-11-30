@@ -1,0 +1,16 @@
+{
+ "review": {
+  "status": "needs_changes",
+  "reviewer": "independent-review-PRREVIEW-BridgelandStability~1",
+  "head": "27fa8ec713cd63b063b1b290b16b84370c239939",
+  "pr": 3351,
+  "folder": "BridgelandStability",
+  "date": "2026-11-30",
+  "findings": 4,
+  "blocking": 4,
+  "corrections": 2,
+  "format_notes": 2,
+  "notes": "Full review. All 15 sampled targets checked against the texts of Bridgeland 2007, Bayer 2019, Bayer-Macri-Stellari App. A, Bridgeland K3 and Huybrechts (arXiv); Happel-Reiten-Smalo and Kontsevich-Soibelman not read. Findings: R01 (P1) P(phi) of a bare slicing is not abelian (A2-quiver counterexample; Bridgeland Lemma 5.2 needs the central charge); R02 (P1) two sorry'd definitions in Suggested.lean; R03 (P2) Bayer Lemma 2.9 hypothesis fails at x = 0; R04 (P2) IsTriangulated missing from every Lean statement. Dependency check: 0 problems. Suggested.lean elaborates with sorry warnings only; repaired existence forms for R02 elaborate on a copy. Automatic checks: sorry-in-definition confirmed (R02); TeX hit at line 460 set aside as a false positive (multi-line code span). Cited Tau Ceti heart declarations exist on Tau Ceti main but not at the pin (C01).",
+  "text": "d2b2cbd59a661a59"
+ }
+}
