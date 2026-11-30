@@ -1,0 +1,16 @@
+{
+ "review": {
+  "status": "needs_changes",
+  "reviewer": "independent-review-PRREVIEW-SecondKindIntegralEquations~1",
+  "head": "6b7e81c69f64c621d9a34aa03c8d8e5079e0f0b1",
+  "pr": 3257,
+  "folder": "SecondKindIntegralEquations",
+  "date": "2026-11-30",
+  "findings": 4,
+  "blocking": 4,
+  "corrections": 4,
+  "format_notes": 1,
+  "notes": "Full review. Adversarial pass over all 15 sampled targets and every Lean statement, with computed values (degenerate cases, the scalar and 2x2 examples, the numerical Checks of 5.2, 7.2 and 7.3 recomputed). Findings: a false sentence in the proof route of 2.1 (biorthogonal bases of the two nullspaces need not exist), a false Check in 3.2 (a=0, s=-1/2), double ownership of '0 is a spectral value of a compact operator' with BanachAlgebras 8.1 on main, and an overclaim in the Summary. Source locators: none verifiable, the four cited books (Kress, Atkinson, Atkinson-Han, Brunner) are paywalled; the sources service recorded Kress as uncertified. Library declarations checked at the pins (Mathlib 1b1ccf4, Tau Ceti 2fd255d); cross-roadmap citations resolved on main and at open heads. Automatic checks all passed; dependency check 0 problems; Suggested.lean elaborates with 26 sorry warnings only; one-tactic probe closes none of the sorried theorems; #check of all 38 declarations compared with the README.",
+  "text": "9ce045fb54d3c38b"
+ }
+}
