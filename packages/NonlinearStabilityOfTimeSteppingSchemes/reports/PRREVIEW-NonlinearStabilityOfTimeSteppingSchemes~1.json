@@ -1,0 +1,16 @@
+{
+ "review": {
+  "status": "accepted",
+  "reviewer": "independent-review-PRREVIEW-NonlinearStabilityOfTimeSteppingSchemes~1",
+  "head": "d148efe345768f2e1ac625c1ea057b768f2bcbca",
+  "pr": 3304,
+  "folder": "NonlinearStabilityOfTimeSteppingSchemes",
+  "date": "2026-11-30",
+  "findings": 0,
+  "blocking": 0,
+  "corrections": 2,
+  "format_notes": 2,
+  "notes": "Full review. All nine sampled targets (1.1-1.3, 2.1, 2.2, 3.1, 3.2, 4.1, 4.2) re-derived by hand against the elaborated Lean statements and every Check recomputed; 19 locators read in the five cited texts (Dekker 1982, Gottlieb-Shu-Tadmor 2001, Gottlieb 2005, Suli 2022, Butcher 2006); 16 Mathlib declarations opened at the pin; copied definitions compared with OneStepMethodsForODEs and LinearMultistepMethods on main; dependency check 0 problems; automatic checks all passed; Suggested.lean elaborates with sorry warnings only; one-tactic probe closes none of the ten theorems; lean-NASC claims checked at the named commit. Not read: Burrage-Butcher 1979, Dahlquist 1978, Hundsdorfer-Spijker.",
+  "text": "e8eb71f5ad4a874e"
+ }
+}
