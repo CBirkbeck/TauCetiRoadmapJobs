@@ -1,0 +1,16 @@
+{
+ "review": {
+  "status": "accepted",
+  "reviewer": "independent-review-PRREVIEW-CardinalInvariantsOfTopologicalSpaces~2",
+  "head": "680fadce4df37f91b275a92fa0037d7acbbbee92",
+  "pr": 3348,
+  "folder": "CardinalInvariantsOfTopologicalSpaces",
+  "date": "2026-11-30",
+  "findings": 0,
+  "blocking": 0,
+  "corrections": 0,
+  "format_notes": 0,
+  "notes": "incremental re-review of 16 changed lines since c72c261. Checked: R01 repaired (both halves of the new sentence of the route of 3.1 computed on [0,1] with closed-interval and half-open bases, and against the Lean hypothesis); C01 repaired (Juhasz1983 Definitions 1.6-1.9 carry + omega, 1.14 and 1.15 do not); N01 (notes on printed p. 153) and N02 repaired. Seeded sample checked where it falls in the changed passages (1.1, 3.1). Automatic checks all passed; dependency check 0 problems, no UPWARD or CYCLE; Suggested.lean unchanged and elaborates with sorry the only warning; pull request text read against the head, nothing contradicted; no change outside the folder.",
+  "text": "dcd831438a87fadc"
+ }
+}
