@@ -1,0 +1,16 @@
+{
+ "review": {
+  "status": "needs_changes",
+  "reviewer": "independent-review-PRREVIEW-AbelianSchemesWithThetaStructuresAndTheirCohomology~5",
+  "head": "53ce7227d78da1ac09614ca6088980ccfc0c6933",
+  "pr": 3298,
+  "folder": "ShortGRH/AbelianSchemesWithThetaStructuresAndTheirCohomology",
+  "date": "2026-11-30",
+  "findings": 2,
+  "blocking": 2,
+  "corrections": 1,
+  "format_notes": 1,
+  "notes": "review of the change against main: 682 changed lines since 30bd232. Checked: all of Layer 10 (10.1-10.12) with computed instances, the In standard terms paragraphs and name notes added to 2.1, 3.1, 3.2, 3.7, 4.5, 5.1, 5.2, 6.1, 7.4, 7.5, 8.1, 8.2, 8.4, 9.2, 9.3, 9.5, 9.6, 9.8; the seeded sample where it falls in the change (2.1, 3.1, 3.7, 6.1, 9.3, 9.5, 9.8, 10.7; 5.4 and 6.2 as used by 10.3); 31 cross-roadmap section citations resolved (20 read against their use); record of the merge-base README kept (9 layers, 0 headings removed); no route Needs line cites Layer 10. Findings: 10.1 (a) and the 3.7 paragraph give signature (1, n-1) to totally definite matrices with signed frames (x, 1); the pull request changes the umbrella generator, its tests and docs and umbrellas/GRH.toml outside the roadmap folders. Dependency check: 45 roadmaps, 393 edges, 0 problems. Suggested.lean unchanged; lake env lean: only the sorry warning. Automatic checks: the outside-folder check failed and is real. Mumford 1966 and Shimura 1971 (Origins of 10.3, 10.5) not legally readable.",
+  "text": "3ae778f1ba2fd86d"
+ }
+}
