@@ -1,0 +1,16 @@
+{
+ "review": {
+  "status": "accepted",
+  "reviewer": "independent-review-PRREVIEW-AdelicUnitaryGroupsAndAlgebraicModularForms~11",
+  "head": "9b3fcb6ab3394c6a09f10a0ae1bd912581ac8f2b",
+  "pr": 3298,
+  "folder": "ShortGRH/AdelicUnitaryGroupsAndAlgebraicModularForms",
+  "date": "2026-11-30",
+  "findings": 0,
+  "blocking": 0,
+  "corrections": 0,
+  "format_notes": 0,
+  "notes": "incremental re-review of 0 changed lines since 9b3fcb6. Checked: the pull request's title and description against the head (the two new suppliers and where they are cited, the newly cited sections of existing suppliers, the sections of this roadmap that seven sibling roadmaps cite, the 22 last layers, the four Suggested.lean files, no metadata change), all agreeing; 12 cited headings resolved on main or at this head; the 7 layer ids of the merge base kept; 8.4 (a), (b) recomputed on S3 with K = A3 and K of order 2. No seeded-sample target falls in a changed passage. Automatic checks pass except the listing, as changes outside the folder, of the pull request's own 21 sibling folders, set aside; depcheck 0 problems, no UPWARD or CYCLE; Suggested.lean elaborates with no output (no declaration).",
+  "text": "b2b7ebca808a56ae"
+ }
+}
