@@ -1,0 +1,16 @@
+{
+ "review": {
+  "status": "accepted",
+  "reviewer": "independent-review-PRREVIEW-CouplingFromThePast~2",
+  "head": "abda9514ce63545d8921d2a7ee2e598d82f32136",
+  "pr": 2793,
+  "folder": "CouplingFromThePast",
+  "date": "2026-11-30",
+  "findings": 0,
+  "blocking": 0,
+  "corrections": 3,
+  "format_notes": 0,
+  "notes": "incremental re-review of 14 changed lines since aa8fbf5: the added paragraph on related formal work was checked against the cited files of or4nge19/MCMC and hendrydong/FormalizeSampling (paths, four declaration names, statements; one attribution imprecise, C03) and Suggested.lean compared with them for reuse (none); the two earlier small corrections are not repaired and repeated (C01, C02); supplier citations re-resolved on main (MarkovChainMixing 1.1-1.3, 4.1, MarkovChainsAndRenewal 0.4, 3.4) and the three copied definitions compared again; map_backwardMap_apply recomputed on the three-state walk; automatic checks all pass, dependency check 0 problems, Suggested.lean elaborates with 11 sorry warnings only; pull request text agrees with the head.",
+  "text": "26016dfa02154e4b"
+ }
+}
