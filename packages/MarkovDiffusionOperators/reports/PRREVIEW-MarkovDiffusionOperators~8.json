@@ -1,0 +1,16 @@
+{
+ "review": {
+  "status": "accepted",
+  "reviewer": "independent-review-PRREVIEW-MarkovDiffusionOperators~8",
+  "head": "153a31e8b27392d59aa891698b1faba678d250d2",
+  "pr": 3148,
+  "folder": "MarkovDiffusionOperators",
+  "date": "2026-11-30",
+  "findings": 0,
+  "blocking": 0,
+  "corrections": 1,
+  "format_notes": 1,
+  "notes": "incremental re-review of 6 changed lines since e8ab424. Checked: the three format notes of the previous review (two repaired, the Helffer-Sjostrand locator not); the changed Needs line of Layer 9 against the Layer 9 item, the supplier contract and the description; the 'after the pinned commit' sentence against the pinned Tau Ceti and the current Tau Ceti (six of seven paths exist as written; Entropy.lean is Entropy/Basic.lean: C01); the restated Gaussian profile against the Tau Ceti definition. Automatic checks all passed; depcheck 0 problems; Suggested.lean elaborates with ten sorry warnings only. The seeded sample falls outside the changed passages and its [BGL] locators remain unreadable.",
+  "text": "dbe3f1e4db57054d"
+ }
+}
