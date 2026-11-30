@@ -1,0 +1,16 @@
+{
+ "review": {
+  "status": "accepted",
+  "reviewer": "independent-review-PRREVIEW-SelmerBoundsForAnticyclotomicTwists~11",
+  "head": "6ebb9366ad3fbd84089a979a193837f287f92ab9",
+  "pr": 3298,
+  "folder": "ShortGRH/SelmerBoundsForAnticyclotomicTwists",
+  "date": "2026-11-30",
+  "findings": 0,
+  "blocking": 0,
+  "corrections": 1,
+  "format_notes": 1,
+  "notes": "review of the change against main: 404 changed lines since 30bd232. Checked Layer 6 (6.1-6.3) statement by statement on small cases, the In-standard-terms paragraphs of 3.1, 4.1, 4.6, 4.7, 4.8, 5.4, the notes on names in 1.1, 2.3, 3.1, 3.2 and the rewritten Summary; the seeded sample where it falls in the change (3.1, 3.2, 4.7, 4.8, 5.4, 6.1; 2.7 and 5.1 read as relied on); 28 supplier sections resolved on main or at this head; merge base against head: no layer or item removed; dependency check 0 problems; Suggested.lean elaborates cleanly (no declarations); automatic checks pass (one outside-folder flag on the pull request's own sibling folders set aside); Bloch-Kato (1990) not readable; [ShortProof] read as a file tree only.",
+  "text": "e1c6f7688361b255"
+ }
+}
