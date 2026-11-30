@@ -1,0 +1,16 @@
+{
+ "review": {
+  "status": "accepted",
+  "reviewer": "independent-review-PRREVIEW-BranchingProcessesAndRandomGraphs~1",
+  "head": "e51fdeea386f293e5312c421825a10e90729952e",
+  "pr": 3302,
+  "folder": "BranchingProcessesAndRandomGraphs",
+  "date": "2026-11-30",
+  "findings": 0,
+  "blocking": 0,
+  "corrections": 6,
+  "format_notes": 2,
+  "notes": "Full review. All twelve sampled targets (1.1-1.3, 2.1-2.4, 3.1, 3.2, 4.1, 4.2, 5.1) checked at their locators in van der Hofstad (author's copy) and Lyons-Peres (authors' copy); Durrett could not be read (secondary citation, listed as not verifiable). Adversarial table with computed values for every statement; 2.1-2.3 and 3.1 recomputed by exact enumeration for n <= 5, 2.4 for n <= 8. 28 library declarations opened at the pins; PopulationDynamics, BernoulliPercolation and RandomGraphs citations resolved on main. Dependency check: 0 problems. Suggested.lean elaborates with twelve sorry warnings only; one-tactic probe closes none. Automatic checks: all passed, none set aside. One source erratum (Lyons-Peres, p. 141, the case n = 1, p = 1).",
+  "text": "f0bb33497222b55a"
+ }
+}
