@@ -1,0 +1,16 @@
+{
+ "review": {
+  "status": "accepted",
+  "reviewer": "independent-review-PRREVIEW-NewtonianPotentialAndKelvinTransform~2",
+  "head": "b790a6ce126a89bfd06e0f201fd2c07ce2c57365",
+  "pr": 3343,
+  "folder": "NewtonianPotentialAndKelvinTransform",
+  "date": "2026-11-30",
+  "findings": 0,
+  "blocking": 0,
+  "corrections": 2,
+  "format_notes": 0,
+  "notes": "incremental re-review of 49 changed lines since 50f446b (README only). Checked: all seven previous remarks (R01, C01-C04, N01, N02) repaired; the new reason in the Check of 2.1 recomputed (ball average (n/2) r^(2-n)); the Conventions sentence on G_n(0), the new clause in the route of 4.3 and the Layer 2 example recomputed; the two namespaced Mathlib names opened at the pin; SpecialFunctionsLegendre 2.2 resolved on main; description read against the head (two small corrections on the 2.2 citation). Automatic checks all passed; depcheck 0 problems; Suggested.lean elaborates with 11 sorry warnings only. Kellogg remains unread (not verifiable).",
+  "text": "2c300475dddc1b6b"
+ }
+}
