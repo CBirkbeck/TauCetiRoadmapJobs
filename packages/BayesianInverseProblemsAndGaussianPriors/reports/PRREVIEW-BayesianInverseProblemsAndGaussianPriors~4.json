@@ -1,0 +1,16 @@
+{
+ "review": {
+  "status": "accepted",
+  "reviewer": "independent-review-PRREVIEW-BayesianInverseProblemsAndGaussianPriors~4",
+  "head": "69b66ffa6a6cdbb72b1c7cd03ee9b50f50e58b8d",
+  "pr": 3261,
+  "folder": "BayesianInverseProblemsAndGaussianPriors",
+  "date": "2026-11-30",
+  "findings": 0,
+  "blocking": 0,
+  "corrections": 0,
+  "format_notes": 0,
+  "notes": "incremental re-review of 70 changed lines since 6b515c1: the previous C01, C02 and N01 are repaired (3.2 restricts the identification with condDistrib and posterior to a nonempty standard Borel X; hilbertSchmidtEnergy placed in HilbertSchmidt/Basic.lean; library pins are #check lines); no statement changed. Checked: St Theorem 6.31 at its locator, 5 library declarations at the pins, the dependency check (0 problems), elaboration (25 sorry warnings only), the pull-request text against the head; the automatic checks all passed.",
+  "text": "ee0902883a5a6eca"
+ }
+}
