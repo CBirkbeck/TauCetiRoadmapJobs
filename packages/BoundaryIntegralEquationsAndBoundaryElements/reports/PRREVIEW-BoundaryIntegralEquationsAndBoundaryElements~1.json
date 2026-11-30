@@ -1,0 +1,16 @@
+{
+ "review": {
+  "status": "needs_changes",
+  "reviewer": "independent-review-PRREVIEW-BoundaryIntegralEquationsAndBoundaryElements~1",
+  "head": "c21f9d843c62810aed007124b3c00384bd97102c",
+  "pr": 3323,
+  "folder": "BoundaryIntegralEquationsAndBoundaryElements",
+  "date": "2026-11-30",
+  "findings": 2,
+  "blocking": 2,
+  "corrections": 1,
+  "format_notes": 2,
+  "notes": "Full review. Adversarial pass over all 15 sampled sections and every Suggested.lean statement with computed values (circle, ellipse, sphere, shell, two balls, interval). R01: the shell negative control of 3.2 is false. R02: outer normal and divergence theorem on Lipschitz domains are owned by GeometricMeasureTheory 6.2 on main and Tau Ceti's outerNormal, uncited. Sources: Ern-Guermond I read on HAL (Theorem 3.10 verified); Sauter-Schwab and Kress paywalled, 57 locators not verifiable. Elaboration: 26 sorry warnings only; one-tactic probe closed none. Dependency check: 0 problems. Automatic checks: one TeX subscript, raised as a format note; none set aside.",
+  "text": "05e9f886d43ebc06"
+ }
+}
