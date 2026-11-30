@@ -1,0 +1,16 @@
+{
+ "review": {
+  "status": "accepted",
+  "reviewer": "independent-review-PRREVIEW-BrauerOvalsAndMinimalGersgorinSets~1",
+  "head": "131cc497acc272136fed041269353909c49afeb3",
+  "pr": 3357,
+  "folder": "BrauerOvalsAndMinimalGersgorinSets",
+  "date": "2026-11-30",
+  "findings": 0,
+  "blocking": 0,
+  "corrections": 2,
+  "format_notes": 2,
+  "notes": "All 11 sampled targets recomputed (statements, routes, Checks) with degenerate cases; locators read in Ostrowski 1951, Varga 1965, Varga-Krautstengl 1999 and pages 113, 118-133 of Varga 2001; Theorems A, B, C and (2.4) of Varga 2001 (pages 114-117) not verifiable in a legal copy. 12 library declarations opened at the pins, 5 cross-roadmap citations resolved on main. Automatic checks all passed, dependency check 0 problems, Suggested.lean elaborates with sorry only, one-tactic probe closes none of the 11 theorems.",
+  "text": "944e6b9a3953a5e1"
+ }
+}
