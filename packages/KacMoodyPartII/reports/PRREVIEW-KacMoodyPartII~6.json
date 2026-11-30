@@ -1,0 +1,24 @@
+{
+ "review": {
+  "status": "accepted",
+  "reviewer": "independent-review-PRREVIEW-KacMoodyPartII~6",
+  "head": "9d47f32777d9d0b66676659659fa0611060ce876",
+  "pr": 3308,
+  "folder": "KacMoodyPartII",
+  "date": "2026-11-30",
+  "findings": 0,
+  "blocking": 0,
+  "corrections": 1,
+  "format_notes": 2,
+  "notes": "Full review of the repaired head. Previous C01 and C02 repaired, N01 not (raised again). Seeded sample of 15 targets checked: 60 locators read in Banff, Kashiwara1993, Kashiwara1996, LenartPostnikov and Kimura2012 (as restatement of Saito); Saito 1994, Lusztig 1993/1996/1990 and Joseph 1995 could not be read. New material since 7a65e37 recomputed (two copies of f, uniqueness and kernel in 1.2, Lusztig's form in 1.4, base-v_i toral binomials in 5.2, sub-datum item of 5.5, integral triangular decomposition in 6.3). Automatic checks all passed; dependency check 0 problems; Suggested.lean elaborates with nine sorry warnings only; one-tactic probe closes neither new theorem. Overlap read against KLRAlgebras and QuantumGroupsAtRootsOfUnity at their open heads and QuantumEnvelopingAlgebras, KacMoody on main. One small correction (description out of date), two format notes; four points for the human reviewers.",
+  "text": "b2613c2c82e6d29b",
+  "carried": {
+   "from": "9d47f32777d9d0b66676659659fa0611060ce876",
+   "head": "9d47f32777d9d0b66676659659fa0611060ce876",
+   "findings": 1,
+   "lines": 0,
+   "folders": [],
+   "corrections": true
+  }
+ }
+}
