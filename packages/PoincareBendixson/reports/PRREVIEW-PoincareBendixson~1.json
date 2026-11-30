@@ -1,0 +1,25 @@
+{
+ "review": {
+  "status": "needs_changes",
+  "reviewer": "independent-review-PRREVIEW-PoincareBendixson~1",
+  "head": "dbd41fce1be0b250bb8488ec43e97a17f04862d2",
+  "pr": 3293,
+  "folder": "PoincareBendixson",
+  "date": "2026-11-29",
+  "findings": 1,
+  "blocking": 1,
+  "corrections": 4,
+  "format_notes": 1,
+  "notes": "Full review. Sample: all 14 seeded targets (1.1-5.5) plus every Suggested.lean declaration in the adversarial table, with computed values; no false statement or Check found. Locators: Feng-Wang-Wu (arXiv v1) verified at section 2 p. 6 and proof of Theorem 5.1; Teschl2012 (12 locator sites) and Smith1995 not readable through the sources service and listed in needs-references. Library: 19 Mathlib and 31 Tau Ceti declarations opened at the pins, all cited names exist. Automatic checks all passed; depcheck 0 problems; lake env lean gives sorry-only warnings; one-tactic probe closes 0 of 20 theorems. Finding R01 (P2): the omega-limit set of a bounded forward solution is owned both here (1.1, 2.3) and by LyapunovStabilityOfODEs 2.2.",
+  "text": "a91e8c47a300ea79",
+  "deferred": [
+   {
+    "id": "D01",
+    "severity": "P2",
+    "title": "The ω-limit set of a bounded forward solution has two owners: this roadmap (1.1, 2.3) and LyapunovStabilityOfODEs 2.2",
+    "where": "LyapunovStabilityOfODEs 2.2 and Scope must cite PoincareBendixson 1.1, 2.3",
+    "raised": "PRREVIEW-PoincareBendixson~1"
+   }
+  ]
+ }
+}
