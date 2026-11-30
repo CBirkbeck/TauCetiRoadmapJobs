@@ -1,0 +1,16 @@
+{
+ "review": {
+  "status": "needs_changes",
+  "reviewer": "independent-review-PRREVIEW-ChebyshevSeriesAndRationalApproximation~1",
+  "head": "93a7a000d27f9232e83047970f8ba084cd866286",
+  "pr": 3260,
+  "folder": "ChebyshevSeriesAndRationalApproximation",
+  "date": "2026-11-30",
+  "findings": 2,
+  "blocking": 2,
+  "corrections": 2,
+  "format_notes": 2,
+  "notes": "Full review. All 15 sampled targets and every other statement checked by computation (degenerate cases, numerics for the Checks); source text read only for Trefethen Chapters 3-4 (samples 3.2, 3.3), in two editions; the other sampled locators (DeVore-Lorentz, Baker-Graves-Morris, Trefethen Chapters 8-27) are listed as not verifiable. Findings: a false Check in 8.2 (Pade pairs of cos z) and a false step in the route of 4.3 (the rotation average is (S_n+S_0)/2); the stated theorems hold. Dependency check clean (0 problems), 15 supplier citations resolved on main, six local copies verbatim, Suggested.lean elaborates with 48 sorry warnings only, one-tactic probe closes nothing. Two automatic checks set aside (choice in `pade` among equal quotients; a section of #check lines). Ownership against the open pull requests searched by object with the roadmaps tools; nothing shared.",
+  "text": "ff1c86ddb8a0dd8b"
+ }
+}
