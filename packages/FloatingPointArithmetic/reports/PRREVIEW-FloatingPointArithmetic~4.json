@@ -1,0 +1,16 @@
+{
+ "review": {
+  "status": "accepted",
+  "reviewer": "independent-review-PRREVIEW-FloatingPointArithmetic~4",
+  "head": "b3e21bd39859cbf35cbecb43faff12c42d2185bc",
+  "pr": 3233,
+  "folder": "FloatingPointArithmetic",
+  "date": "2026-11-30",
+  "findings": 0,
+  "blocking": 0,
+  "corrections": 1,
+  "format_notes": 0,
+  "notes": "incremental re-review of 63 changed lines since f2328c0. Previous R01 (Priest's bound false in radix >= 4) repaired: the README bullet and abs_priestSum_sub_sum_le now assume radix 2. Recomputed: radix-2 bound exhaustively for three terms at p = 5 (174,720 triples, 7 tie rules, max ratio 0.4848) and by search up to 128 terms at p = 10 (max 0.4995); both new negative controls (decimal 1642 vs 1640, radix 4 -60 vs -59); violations found in every radix 4 to 16. One small correction (Priest's example: Kahan returns 3 only under ties to even or up). Gate: all checks pass; depcheck 0 problems; Suggested.lean elaborates with 36 sorry warnings and no error; #check of the changed signature compared with the README; one-tactic probe does not close. Pull request text agrees with the head. New locators into M and H not verifiable (paywalled / no legal copy).",
+  "text": "e6958dfe1f9d1fcf"
+ }
+}
