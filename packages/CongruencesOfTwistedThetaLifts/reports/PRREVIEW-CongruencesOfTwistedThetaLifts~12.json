@@ -1,0 +1,16 @@
+{
+ "review": {
+  "status": "accepted",
+  "reviewer": "independent-review-PRREVIEW-CongruencesOfTwistedThetaLifts~12",
+  "head": "6ebb9366ad3fbd84089a979a193837f287f92ab9",
+  "pr": 3298,
+  "folder": "ShortGRH/CongruencesOfTwistedThetaLifts",
+  "date": "2026-11-30",
+  "findings": 0,
+  "blocking": 0,
+  "corrections": 3,
+  "format_notes": 2,
+  "notes": "review of the change against main: 611 changed lines since 30bd232. Checked every statement of the new Layer 8 (8.1-8.9), the comparison added to the Conventions and the eleven paragraphs In standard terms (1.1, 1.2, 1.3, 1.5, 2.1, 2.8, 3.1, 4.1, 4.3, 6.5, 6.9), plus the reworded sentences of 4.1, 4.2 and 5.3, with computed instances. Resolved 31 cited sections at this head and on main; no layer or item of the merge-base README removed or renumbered. Sample: 2.8, 3.1, 4.3, 6.5, 6.9, 8.8, 8.9 checked where the change touches them (BellaicheChenevier2009 Thm 1.5.5, Urban2001 Thm 3.5, Minguez2008 Thm 1 read at their locators); 2.3, 2.6, 3.2, 3.3, 3.5, 4.4, 5.4, 7.1 untouched and unaffected. Automatic checks all passed; dependency check 0 problems; Suggested.lean (unchanged, no declarations) elaborates with exit 0. Small corrections: the prime-norm condition missing from the description of Taylor-Wiles places (8.8 (b), 4.3), and two omissions in the pull-request description (the corrected 4.1 method sentence, six new suppliers). Format notes: locators for two new source citations; cite Mathlib groupCohomologyIsoExt in 8.5 (b).",
+  "text": "fe2adae27aaa930a"
+ }
+}
