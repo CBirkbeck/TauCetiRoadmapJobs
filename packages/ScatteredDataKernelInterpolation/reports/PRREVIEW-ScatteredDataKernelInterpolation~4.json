@@ -1,0 +1,16 @@
+{
+ "review": {
+  "status": "accepted",
+  "reviewer": "independent-review-PRREVIEW-ScatteredDataKernelInterpolation~4",
+  "head": "3aa766d27794e5bfb5b6780cfd939714604c4bfb",
+  "pr": 3241,
+  "folder": "ScatteredDataKernelInterpolation",
+  "date": "2026-11-30",
+  "findings": 0,
+  "blocking": 0,
+  "corrections": 1,
+  "format_notes": 1,
+  "notes": "incremental re-review of 69 changed lines since 1de6b09. Checked: both previous findings repaired (3.2 route recomputed for phi = -t + e^{-t}, m = 1, and phi = -sqrt t, m = 2; the (2pi)^{-k} factor of 2.2 and 2.4 rederived by parts), the previous small correction repaired, the format note partly; the summary's added hypotheses against 1.4 and 3.2; SecondOrderRandomFields sections 3.1, 3.3, 3.4 resolved on main; dependency check 0 problems; Suggested.lean elaborates with 32 sorry warnings only; two automatic hits, one a format note, one set aside. No source text readable: the seeded sample and the new locator sentence of 5.2 are listed as not verifiable. One small correction: the description still lists SecondOrderRandomFields as an open supplier.",
+  "text": "93de8e2e499cff83"
+ }
+}
