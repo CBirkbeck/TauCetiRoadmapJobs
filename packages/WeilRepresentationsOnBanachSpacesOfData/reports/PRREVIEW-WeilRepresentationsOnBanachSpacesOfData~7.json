@@ -1,0 +1,27 @@
+{
+ "review": {
+  "status": "accepted",
+  "reviewer": "independent-review-PRREVIEW-WeilRepresentationsOnBanachSpacesOfData~7",
+  "head": "b61272b552f5e7841b94678c3508a07bd302f3fd",
+  "pr": 3298,
+  "folder": "ShortGRH/WeilRepresentationsOnBanachSpacesOfData",
+  "date": "2026-11-30",
+  "findings": 0,
+  "blocking": 0,
+  "corrections": 2,
+  "format_notes": 1,
+  "notes": "review of the change against main: 710 changed lines since 30bd232. The folder is unchanged since the head the previous review read, so its two small corrections and one format note stand unrepaired. Recomputed every statement of the new Layer 10 and the In standard terms paragraphs (Schrodinger, Fock and mixed-model comparisons, splitting characters against ThetaKernelsForUnitaryDualPairs 3.3b, 3.21a, 4.4a, the lift against MetaplecticAutomorphicForms 0.15, 5.6, the corrected 6.15 (c) against 6.1); seeded targets in changed text: 4.2, 5.4, 6.1, 7.2, 9.3, 10.2, 10.5, 10.7, 10.8. Layers of the merge base all kept. Automatic checks all passed; dependency check 0 problems; Suggested.lean elaborates with no output. [ShortProof] not opened this round (the change adds no locator into it).",
+  "text": "57f04b547137f3d0",
+  "carried": {
+   "from": "b61272b552f5e7841b94678c3508a07bd302f3fd",
+   "head": "370a5966f3fac483156944f351d3cf5f0ef1565f",
+   "findings": 2,
+   "lines": 10,
+   "folders": [
+    "ShortGRH/WeilRepresentationsOnBanachSpacesOfData"
+   ],
+   "corrections": true,
+   "onto": "f93e24f8323092796a9f912c82e9865c6ec6f053"
+  }
+ }
+}
