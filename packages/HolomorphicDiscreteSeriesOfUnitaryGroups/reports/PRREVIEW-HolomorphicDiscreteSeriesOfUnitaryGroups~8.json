@@ -1,0 +1,28 @@
+{
+ "review": {
+  "status": "accepted",
+  "reviewer": "independent-review-PRREVIEW-HolomorphicDiscreteSeriesOfUnitaryGroups~8",
+  "head": "c9858498d405fae78eef3cb7d22aaa3706b973d1",
+  "pr": 3298,
+  "folder": "ShortGRH/HolomorphicDiscreteSeriesOfUnitaryGroups",
+  "date": "2026-11-30",
+  "findings": 0,
+  "blocking": 0,
+  "corrections": 1,
+  "format_notes": 2,
+  "notes": "incremental re-review of 36 changed lines since 7660caf. Checked: the three repairs (9.9 closing paragraph recomputed against 8.1 (b), 8.2 (a) and WeilRepresentationsOnBanachSpacesOfData 2.4 (b), 6.2 (b); the 9.4 sentence against RowTowerAndRallisIdentities 5.2a on main; the Suggested.lean docstring against both pinned libraries); title and full description against the head (one small correction: this roadmap's new suppliers are not named). No seeded-sample target falls in the changed passages. Elaboration: sorry the only warning. Dependency check: 0 problems. Automatic checks: all passed.",
+  "text": "1dbb0fd6b0e47784",
+  "carried": {
+   "from": "c9858498d405fae78eef3cb7d22aaa3706b973d1",
+   "head": "c9858498d405fae78eef3cb7d22aaa3706b973d1",
+   "findings": 1,
+   "lines": 0,
+   "folders": [],
+   "corrections": true
+  },
+  "rewrote": {
+   "from": "1dbb0fd6b0e47784",
+   "to": "1dbb0fd6b0e47784"
+  }
+ }
+}
