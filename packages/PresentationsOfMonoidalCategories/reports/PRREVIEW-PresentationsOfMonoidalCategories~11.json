@@ -1,0 +1,26 @@
+{
+ "review": {
+  "status": "accepted",
+  "reviewer": "independent-review-PRREVIEW-PresentationsOfMonoidalCategories~11",
+  "head": "97f58b1db1c106dd085a1df32537a8bd86561640",
+  "pr": 3307,
+  "folder": "PresentationsOfMonoidalCategories",
+  "date": "2026-11-30",
+  "findings": 0,
+  "blocking": 0,
+  "corrections": 2,
+  "format_notes": 0,
+  "notes": "review of the change against main: 6 changed lines since 699d335. Checked the three changed sentences: IsSplitSimpleFamily.exists_homDual resolves to PivotalSpherical 3.3 on main (computed on S i ⊞ S i with two bases and in the degenerate cases); the Ocneanu rigidity roadmap is on main and its Layers 5-8 cite this roadmap for everything the two sentences list; both links resolve. Previous review's C02 repaired, its C01 (untouched line 203) carried as an untouched-text correction. No layer or id removed, nothing outside the folder. None of the fifteen seeded targets lies in changed or affected text. Automatic checks all pass, dependency check 0 problems, Suggested.lean elaborates with two sorry warnings only. Two scanner leads set aside as false positives.",
+  "text": "b532af185a4c6f83",
+  "carried": {
+   "from": "97f58b1db1c106dd085a1df32537a8bd86561640",
+   "head": "30aca939616c343533c529fa17c89b5e775a45bd",
+   "findings": 1,
+   "lines": 6,
+   "folders": [
+    "PresentationsOfMonoidalCategories"
+   ],
+   "corrections": true
+  }
+ }
+}
