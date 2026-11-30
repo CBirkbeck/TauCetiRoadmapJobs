@@ -1,0 +1,16 @@
+{
+ "review": {
+  "status": "accepted",
+  "reviewer": "independent-review-PRREVIEW-NilpotentLieHeightsAndFiltrations~4",
+  "head": "e9e4fe290c22015a959fc058e565dfeb94e3093d",
+  "pr": 3269,
+  "folder": "NilpotentLieHeightsAndFiltrations",
+  "date": "2026-11-30",
+  "findings": 0,
+  "blocking": 0,
+  "corrections": 0,
+  "format_notes": 0,
+  "notes": "incremental re-review of 12 changed lines since 77a2b20. Checked: the previous small correction C01 and format notes N01, N02 are repaired; the finite-to-arbitrary alphabet reduction of 5.1 (split injection by killing letters) and the two bounds of 7.1 (denominators n!*lcm(1..n) on XY, XXY, degree 4; g(rho) about 18.1 < 19; k = 0 and n = 0) recomputed; CombinatoricsOfWords 2.1, 2.3, 4.1 names resolved at its open head; dependency check 0 problems; Suggested.lean elaborates with sorry the only warning (21); no line over 100 characters; no change outside the folder; title and description agree with the head. One automatic check set aside as a false positive (the Lyndon word xxx' read as a marker). Casselman's notes could not be fetched this round; the sentence about their finite alphabet rests on the previous review's reading.",
+  "text": "5976bd2819c6211c"
+ }
+}
