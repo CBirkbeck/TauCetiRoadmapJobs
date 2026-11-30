@@ -1,0 +1,16 @@
+{
+ "review": {
+  "status": "needs_changes",
+  "reviewer": "independent-review-PRREVIEW-GowersUniformityNorms~2",
+  "head": "d03a50fac7d2e9ab7ce39677bffbfc97be88a226",
+  "pr": 3266,
+  "folder": "GowersUniformityNorms",
+  "date": "2026-11-30",
+  "findings": 1,
+  "blocking": 1,
+  "corrections": 6,
+  "format_notes": 1,
+  "notes": "Full review. Every statement of the README and all 47 declarations of Suggested.lean recomputed on degenerate cases (k = 0, 1, 2; empty Q; s = 0; single index; ZMod N examples); the proof routes of 2.4, Layer 5, 7.1 and 7.3 rederived. Seeded sample of 15 targets: the four with a source locator (2.1/2.2 conventions, 2.2, 7.1, 7.3) read against Kravitz-Kuca-Leng arXiv:2407.08636v3 (OCR text, displays partly illegible); the others carry no locator and were checked by computation. 26 Mathlib names elaborated at the pin; one-tactic probes run on a scratch copy; Suggested.lean elaborates with sorry as the only warning; dependency check: 0 problems; no change outside the folder. One finding: the uniqueness of the invariant probability measure (0.2, eq_of_isAddLeftInvariant) is Mathlib's MeasureTheory.measure_eq_sub_vadd.",
+  "text": "3b57e750083bb6c0"
+ }
+}
