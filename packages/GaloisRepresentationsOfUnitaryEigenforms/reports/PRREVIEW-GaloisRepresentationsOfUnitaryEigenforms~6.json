@@ -1,0 +1,16 @@
+{
+ "review": {
+  "status": "accepted",
+  "reviewer": "independent-review-PRREVIEW-GaloisRepresentationsOfUnitaryEigenforms~6",
+  "head": "6ebb9366ad3fbd84089a979a193837f287f92ab9",
+  "pr": 3298,
+  "folder": "ShortGRH/GaloisRepresentationsOfUnitaryEigenforms",
+  "date": "2026-11-30",
+  "findings": 0,
+  "blocking": 0,
+  "corrections": 3,
+  "format_notes": 0,
+  "notes": "review of the change against main: 669 changed lines since 30bd232; checked every added or changed passage (Layer 10, the In standard terms paragraphs, opening, Conventions, 5.1, 7.3, 9.1, 9.2) against the supplier sections it cites on main and at #3027, with computed instances for each statement; merge-base README compared layer by layer (no layer or item removed); seeded sample checked where it falls in the change (5.1, 7.3, 9.1, 9.3, 10.6, 10.8), the rest untouched; automatic checks all passed; dependency check 0 problems; Suggested.lean unchanged and elaborates clean; no external source text read (10.6 attributions have no locator)",
+  "text": "47f01473324af2b2"
+ }
+}
