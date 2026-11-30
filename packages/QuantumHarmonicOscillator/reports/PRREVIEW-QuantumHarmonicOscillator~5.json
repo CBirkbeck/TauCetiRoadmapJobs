@@ -1,0 +1,16 @@
+{
+ "review": {
+  "status": "accepted",
+  "reviewer": "independent-review-PRREVIEW-QuantumHarmonicOscillator~5",
+  "head": "7c5e87773351397dd0ee964db3245804d2a02ae6",
+  "pr": 3033,
+  "folder": "QuantumHarmonicOscillator",
+  "date": "2026-11-30",
+  "findings": 0,
+  "blocking": 0,
+  "corrections": 1,
+  "format_notes": 2,
+  "notes": "incremental re-review of 30 changed lines since bcfd53e. Checked: the rewritten step (e) of 4.0 (direct remainder bound replacing completeness of Schwartz space), every inequality recomputed, with instances f = h3, F = {3} and F empty, words of length 1 and 2; the two new Mathlib inputs (tendsto_tsum_compl_atTop_zero, WithSeminorms.tendsto_nhds) and TauCeti.hasSum_hermiteFunctionLp_expansion opened at the pin; the new scope clause naming SegalBargmannSpaceAndCoherentStates read against that roadmap's open head (small correction: it uses the ladder theorem in an Example only). Previous C01 repaired; previous N01 not repaired and raised again as a format note. Seeded sample: only 4.0 falls in the changed text; no source locator is touched. Suggested.lean unchanged and elaborates with sorry the only warning; automatic checks all passed; dependency check 0 problems, no UPWARD or CYCLE; no change outside the folder; title and description agree with the head.",
+  "text": "d893ddf554cba389"
+ }
+}
