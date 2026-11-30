@@ -1,0 +1,16 @@
+{
+ "review": {
+  "status": "needs_changes",
+  "reviewer": "independent-review-PRREVIEW-QuantumGroupsAtRootsOfUnity~1",
+  "head": "26664fc827a758662571726bc40bf678a072393e",
+  "pr": 3300,
+  "folder": "QuantumGroupsAtRootsOfUnity",
+  "date": "2026-11-30",
+  "findings": 3,
+  "blocking": 3,
+  "corrections": 6,
+  "format_notes": 2,
+  "notes": "Full review. Seeded sample of 15 targets (0.3, 1.1, 1.4, 2.3, 3.4, 4.1, 4.2, 4.3, 6.2, 6.3, 8.1, 9.2, 9.4, 9.5, 10.2) checked; Sawin2006 (arXiv math/0308281v2), AST2018 with its supplementary notes (arXiv 1503.00224v4), EO2018 (arXiv 1801.04409v4) and Rowell2006 (arXiv math/0503226v3) read at their locators (25 locators); Lusztig 1990/1991/1993, Saito 1994, Kaneda 1998, Paradowski 1994, Andersen 1992, Andersen-Polo-Wen 1991 and Jantzen 1996 not readable. Adversarial table of 32 rows with computed values. Automatic checks: the missing Suggested.lean is real (R03); dependency check 0 problems; the four unresolved Lean names are absent at the pin (R02). Findings: unowned crystal-basis input of Layer 5 (P1), seven absent Tau Ceti supplier declarations (P2), no Suggested.lean (P2).",
+  "text": "ccefb28b769ecbf6"
+ }
+}
