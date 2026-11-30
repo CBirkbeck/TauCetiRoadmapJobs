@@ -1,0 +1,16 @@
+{
+ "review": {
+  "status": "accepted",
+  "reviewer": "independent-review-PRREVIEW-FastAndNonequispacedFourierTransforms~2",
+  "head": "b6101a203b43402b16039578312a9e99e8bf6f6d",
+  "pr": 3232,
+  "folder": "FastAndNonequispacedFourierTransforms",
+  "date": "2026-11-30",
+  "findings": 0,
+  "blocking": 0,
+  "corrections": 4,
+  "format_notes": 3,
+  "notes": "Full re-review. The previous finding (range in the third Check of 5.3) and its six small corrections are repaired. Every stated theorem and every numerical Check of Layers 1-7 was recomputed from the Lean definitions (index maps, radix-2 factorizations for t = 0..6, costs for t = 0..8, aliasing, interpolation, Sobolev ratios, window-method errors, Hankel ranks and pencils); all agree. Suggested.lean elaborates with 30 sorry warnings only; the one-tactic probe closes none of the 30 theorems; the dependency check reports 0 problems; supplier citations resolved on main. The seeded sample (1.3, 2.1, 2.2, 2.3, 2.4, 3.1, 4.1, 4.2, 5.1, 5.2, 6.1, 6.2, 6.4, 7.1, 7.2) was checked mathematically but not against the sources: none of the six cited books could be read legally, so 0 locators were verified and wording and arrangement were not compared. One automatic form check (a section header above the #check block) set aside as a false positive. Four points for the human reviewers: scope (fast algorithms as theorems; textbook sources), a disclosed prior formalization, the untested main source.",
+  "text": "640535ab395e6b86"
+ }
+}
