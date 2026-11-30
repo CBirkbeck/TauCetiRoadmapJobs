@@ -1,0 +1,16 @@
+{
+ "review": {
+  "status": "accepted",
+  "reviewer": "independent-review-PRREVIEW-MarkovRandomFieldsAndAutoModels~6",
+  "head": "05c992c956d13e11deb0b0bde73028f31331cb7a",
+  "pr": 3228,
+  "folder": "MarkovRandomFieldsAndAutoModels",
+  "date": "2026-11-30",
+  "findings": 0,
+  "blocking": 0,
+  "corrections": 1,
+  "format_notes": 0,
+  "notes": "incremental re-review of 8 changed lines since c847633; both remarks of the previous review (C01, N01, on the description of two external formalizations in Prior formalization) are repaired, each checked against the cited file at the commit the README names (GibbsMeasure 5700da9, MCMC 581afc0); one small correction to the pull request's description, which keeps the old phrase; adversarial rows with computed values for the canonical potential of a three-site chain and for the two changed sentences; Suggested.lean unchanged and elaborated at the pins with 37 sorry warnings and no error; automatic checks all pass; dependency check 0 problems; nothing changed outside the folder; the seeded sample falls in no changed passage and no source text could be read legally (left to the human reviewers).",
+  "text": "98e87e04ae601adf"
+ }
+}
