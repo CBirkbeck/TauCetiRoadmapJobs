@@ -1,0 +1,24 @@
+{
+ "review": {
+  "status": "accepted",
+  "reviewer": "independent-review-PRREVIEW-AbelianSchemesWithThetaStructuresAndTheirCohomology~7",
+  "head": "9e43b4f8f9414e543a2e8d56d290b4d787c20312",
+  "pr": 3298,
+  "folder": "ShortGRH/AbelianSchemesWithThetaStructuresAndTheirCohomology",
+  "date": "2026-11-30",
+  "findings": 0,
+  "blocking": 0,
+  "corrections": 1,
+  "format_notes": 1,
+  "notes": "incremental re-review of 37 changed lines since 6ebb936. Checked: the previous two small corrections (both repaired) and format note (partly repaired, carried); the rewritten 10.6 and the changed sentence of 8.1, with the argument recomputed (c = 1, multiplier 1, eigenvalues roots of unity, PELModuli §M2.2 read on main); the title and description against the head (one small correction: four Suggested.lean docstrings change, the description names two; the five new suppliers of this folder confirmed against the merge-base README); no seeded sample target falls in the changed passages; automatic checks all passed; dependency check 0 problems; Suggested.lean elaborates with sorry as the only warning.",
+  "text": "af9ba86a198f9874",
+  "carried": {
+   "from": "9e43b4f8f9414e543a2e8d56d290b4d787c20312",
+   "head": "9e43b4f8f9414e543a2e8d56d290b4d787c20312",
+   "findings": 1,
+   "lines": 0,
+   "folders": [],
+   "corrections": true
+  }
+ }
+}
