@@ -1,0 +1,26 @@
+{
+ "review": {
+  "status": "accepted",
+  "reviewer": "independent-review-PRREVIEW-ZeroFreeRegionsAndPrimesInShortWindows~8",
+  "head": "1baa1adf9dbbf8e91fcb90b3e6fc70ab2d3f5a69",
+  "pr": 3298,
+  "folder": "ShortGRH/ZeroFreeRegionsAndPrimesInShortWindows",
+  "date": "2026-11-30",
+  "findings": 0,
+  "blocking": 0,
+  "corrections": 2,
+  "format_notes": 2,
+  "notes": "incremental re-review of 81 changed lines since b61272b. Checked: the restated 4.2 (a) (identity of the twisted prime sum with the sum of lambda_q computed for four pairs (q, d); the tail integral computed for two pairs (A, y); the Siegel-Walfisz signatures of AnalyticNumberTheoryPartI 0.32 read on main); the new sentences on OneSidedPrimeSumBoundsAndAdmissibleData 3.7 and 6.2 against that README at this head; the trimmed Needs lines of 4.2 and 4.3; the new locators of 4.1 and 4.4 (not verifiable: no legal copy of Montgomery-Vaughan or Davenport). The previous review had no finding; of its four small corrections and one format note, three are repaired and two are carried (description lacks this folder's new suppliers; no Check on the root number). Automatic checks all passed; depcheck 0 problems; Suggested.lean elaborates with six sorry warnings only and is unchanged. The pull request's description read against the head.",
+  "text": "c5c47c9531a937aa",
+  "carried": {
+   "from": "1baa1adf9dbbf8e91fcb90b3e6fc70ab2d3f5a69",
+   "head": "bfc8a162ce0022eee4a8aba3fce1a1c11980bb93",
+   "findings": 2,
+   "lines": 14,
+   "folders": [
+    "ShortGRH/ZeroFreeRegionsAndPrimesInShortWindows"
+   ],
+   "corrections": true
+  }
+ }
+}
