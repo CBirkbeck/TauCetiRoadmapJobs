@@ -1,0 +1,27 @@
+{
+ "review": {
+  "status": "accepted",
+  "reviewer": "independent-review-PRREVIEW-SiegelWeilAndRallisFormulasOnUnitaryGroups~7",
+  "head": "b61272b552f5e7841b94678c3508a07bd302f3fd",
+  "pr": 3298,
+  "folder": "ShortGRH/SiegelWeilAndRallisFormulasOnUnitaryGroups",
+  "date": "2026-11-30",
+  "findings": 0,
+  "blocking": 0,
+  "corrections": 5,
+  "format_notes": 2,
+  "notes": "review of the change against main: 587 changed lines since 30bd232. Checked Layer 7 (7.1-7.5) and the new or rewritten passages of Layers 1-6 by computation (Levi equivariance and s0, zero terms along graphs, unramified doubling factor at split and inert places against 1.5 (b), Hecke's equation in absolute values, local densities, mass ratio) and against 34 supplier sections on main or in the pull request's sibling folders; Wu 2013 Prop. 3.1 and Rallis 1984 Thm I.1.1 read at the text; the README at the merge base keeps all six layers; dependency check 0 problems; automatic checks all passed; Suggested.lean elaborates with no messages and declares nothing. The folder is unchanged since the previous review; its four small corrections and two format notes are still open, and one correction on the pull request's description is added. Tate 1950 and Platonov-Rapinchuk 1994 not read.",
+  "text": "306953b88e8e0540",
+  "carried": {
+   "from": "b61272b552f5e7841b94678c3508a07bd302f3fd",
+   "head": "7c9eae688809562e194db588695e92094bbbf311",
+   "findings": 5,
+   "lines": 25,
+   "folders": [
+    "ShortGRH/SiegelWeilAndRallisFormulasOnUnitaryGroups"
+   ],
+   "corrections": true,
+   "onto": "945b001c19be64063b89f7f246364c15cef03769"
+  }
+ }
+}
