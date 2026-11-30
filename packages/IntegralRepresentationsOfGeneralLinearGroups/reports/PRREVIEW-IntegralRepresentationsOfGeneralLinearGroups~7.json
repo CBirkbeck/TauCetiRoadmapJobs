@@ -1,0 +1,27 @@
+{
+ "review": {
+  "status": "accepted",
+  "reviewer": "independent-review-PRREVIEW-IntegralRepresentationsOfGeneralLinearGroups~7",
+  "head": "2e0177e684034d60873b17afd569e1ba9df88ef0",
+  "pr": 3298,
+  "folder": "ShortGRH/IntegralRepresentationsOfGeneralLinearGroups",
+  "date": "2026-11-30",
+  "findings": 0,
+  "blocking": 0,
+  "corrections": 3,
+  "format_notes": 1,
+  "notes": "review of the change against main: 769 changed lines since 30bd232. Checked: the previous finding is repaired (7.6 (a) cites LocalFactorsOfTwistsAndTypes §2.1 (b), (d), resolved on main and at the open head revising it); the two new Checks of 7.4 and 7.7 recomputed; every statement of Layer 7 and the In standard terms paragraphs of Layers 1-6 recomputed on instances (adversarial table, 21 rows); locators read in Tadic1986 (Theorem D, Theorem 2.5) and Casselman1980 (Propositions 2.4, 2.5); Green 1955, Shintani 1976, Carter 1985, Goodman-Wallach, Fulton-Harris not readable legally. Automatic checks all passed; dependency check 0 problems, no UPWARD or CYCLE; Suggested.lean (no declarations, unchanged) elaborates with exit 0. Small corrections: the description omits the suppliers this roadmap gains; two Origin lines lack locators; 7.4 (b) does not name FiniteReductiveGroups §4.6 (b). One format note on untouched text.",
+  "text": "dcc6604f8b63abc6",
+  "carried": {
+   "from": "2e0177e684034d60873b17afd569e1ba9df88ef0",
+   "head": "d4715c683a122005fb63e6e8a9597e291c0b3438",
+   "findings": 3,
+   "lines": 23,
+   "folders": [
+    "ShortGRH/IntegralRepresentationsOfGeneralLinearGroups"
+   ],
+   "corrections": true,
+   "onto": "c3c0629abb684b8af17cd778cb54bb65607abb86"
+  }
+ }
+}
