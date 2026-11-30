@@ -1,0 +1,16 @@
+{
+ "review": {
+  "status": "accepted",
+  "reviewer": "independent-review-PRREVIEW-KLRAlgebras~6",
+  "head": "c577a491775c6ff88a0bd5dacdb39d6632b429dd",
+  "pr": 3242,
+  "folder": "KLRAlgebras",
+  "date": "2026-11-30",
+  "findings": 0,
+  "blocking": 0,
+  "corrections": 1,
+  "format_notes": 1,
+  "notes": "incremental re-review of 77 changed lines since ec59b0f. Checked: the previous report's two small corrections and three format notes (all repaired; it had no finding); the changed passages of sections 0.1, 0.3, 1.3, 4.1, 6.1, Scope and the supplier contracts, with nine recomputed rows; the two changed source locators read in the text (Khovanov-Lauda I Prop. 3.11(2), Khovanov-Lauda II final section); the KacMoodyPartII citations (0.1, 1.2, 5.2, 6.3, 6.4) resolved at its open head; RootPairing.demazureOperator opened at the pin; dependency check 0 problems, no UPWARD or CYCLE; Suggested.lean elaborates with 17 sorry warnings on theorems only, the diff adding docstrings and no statement; the automatic checks' two kinds of hit set aside as false positives (Mathlib's own TODO, names of the external formalization in Provenance); title and description read against the head (one stale clause, C01); no change outside the folder.",
+  "text": "fe40fc0c1e42c45a"
+ }
+}
