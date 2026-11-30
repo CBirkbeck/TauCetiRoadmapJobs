@@ -1663,12 +1663,6 @@
       "needs": "For an elliptic curve with good reduction at p ≥ 5 and E(ℚ)[p] = 0, compare finite Sel_p with Sel_(p∞)[p] and prove that a local mod-p Kummer image outside the image of E(ℚ_p)[p], using E(ℚ_p)[p∞] = E(ℚ_p)[p], detects a nonzero rational localization."
     },
     {
-      "slug": "formal-group-p-torsion",
-      "supplier": "EllipticCurves",
-      "section": "Layer 1 and Layer 4",
-      "needs": "For an elliptic curve over ℚ_p with p ≥ 3 and an integral Weierstrass model, prove that the kernel of reduction E₁(ℚ_p) ≅ Ê(pℤ_p) has no nonzero torsion, by the formal-group torsion valuation bound or the formal-logarithm isomorphism Ê(pℤ_p) ≅ pℤ_p, so that reduction is injective on E(ℚ_p)[p^∞]."
-    },
-    {
       "slug": "unramified-augmentation-divisor",
       "supplier": "PadicMeasuresIwasawaAlgebras",
       "section": "4.2, 4.6 and 5.2",
