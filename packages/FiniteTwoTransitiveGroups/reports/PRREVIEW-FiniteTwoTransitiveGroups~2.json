@@ -1,0 +1,16 @@
+{
+ "review": {
+  "status": "needs_changes",
+  "reviewer": "independent-review-PRREVIEW-FiniteTwoTransitiveGroups~2",
+  "head": "7a753e8c6bad2965c9fc6a55f027caffa73f484b",
+  "pr": 3297,
+  "folder": "FiniteTwoTransitiveGroups",
+  "date": "2026-11-30",
+  "findings": 1,
+  "blocking": 1,
+  "corrections": 3,
+  "format_notes": 2,
+  "notes": "Full review. Previous findings R01 and R02 repaired; C01 partly (carried). One P2: a false sentence in the route of 3.3 (order of the image of SU3(q) when 3 divides q+1). Seeded sample of 15 sections checked: 11 source locators read against CameronClassicalGroups, KemperLuebeckMagaard2001 and Tits1960; DixonMortimer1996, Cameron 1981, Liebeck 1987 and Liebeck-Praeger-Saxl not readable. Recomputed by enumeration: the Ree identities and norm route at q = 3, 27, the order and action of reeGroup 0, all explicit groups and isomorphisms of 2.4, Sp(2m,2) on quadratic forms for m = 2, 3, 4, the pinned M11, M12, M24 models, PSL2(11) on 11 points, the group of order 1512 on 28 points; the ATLAS data of 4.2, 4.4, 4.5 not recomputed this round. About 80 library declarations and 20 cross-roadmap citations resolved at the pins and on main. Automatic checks all passed; dependency check 0 problems; Suggested.lean elaborates with 33 sorry warnings only; one-tactic probe closes none of the 33 theorems.",
+  "text": "5d0ae6c770a5f369"
+ }
+}
