@@ -1,0 +1,16 @@
+{
+ "review": {
+  "status": "accepted",
+  "reviewer": "independent-review-PRREVIEW-PeckOrdersAndGaussianUnimodality~2",
+  "head": "873bcac45b55595c5573193d77a05cfe72658ebf",
+  "pr": 3326,
+  "folder": "PeckOrdersAndGaussianUnimodality",
+  "date": "2026-11-30",
+  "findings": 0,
+  "blocking": 0,
+  "corrections": 4,
+  "format_notes": 3,
+  "notes": "Full re-review. Previous findings R01-R03 repaired. All 14 sampled targets recomputed (adversarial table); 4.2 and 4.3 recomputed exactly for L(m,n), m,n <= 4; Gaussian coefficient lists recomputed. Source locators: 7 of 9 read (St13 author's version, Len14, Ek18); St80, Pr82a, Pr82b paywalled and not read. Automatic checks all passed; Suggested.lean elaborates with 10 sorry warnings only; one-tactic probe closes none; dependency check 0 problems. Pinned Tau Ceti has the commutation formula and eigenspace dimension symmetry used in 3.2 (C02).",
+  "text": "9365e44393a57537"
+ }
+}
