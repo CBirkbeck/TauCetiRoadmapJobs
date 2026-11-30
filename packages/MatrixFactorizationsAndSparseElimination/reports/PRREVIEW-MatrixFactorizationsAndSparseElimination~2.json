@@ -1,0 +1,16 @@
+{
+ "review": {
+  "status": "accepted",
+  "reviewer": "independent-review-PRREVIEW-MatrixFactorizationsAndSparseElimination~2",
+  "head": "dfcf4821b1d8c80f7f585d2984cb7cf7a82475f9",
+  "pr": 3235,
+  "folder": "MatrixFactorizationsAndSparseElimination",
+  "date": "2026-11-30",
+  "findings": 0,
+  "blocking": 0,
+  "corrections": 0,
+  "format_notes": 0,
+  "notes": "incremental re-review of 70 changed lines since 2d712c5. The previous review had no findings; its three small corrections and four format notes are all repaired and each repair was recomputed (junk-value identity for the condition number at singular matrices, the norms of the identity of order 2, the growth-factor docstring at A = 0, Liu's theorem on a three-vertex graph with a fill edge) or checked at the pins (Matrix.IsHermitian.roots_charpoly_eq_eigenvalues₀, Matrix.charpoly_toLin', TauCeti.conditionNumber). The new citations of EigenvalueAndSingularValueInequalities (Conventions, main) and RegularizationOfLinearIllPosedProblems §2.1 (open head) resolve. Suggested.lean elaborates with 43 sorry warnings and no error; the newly proved Check elaborates. Dependency check: 0 problems; no change outside the folder. Pull-request description agrees with the head. Two automatic-check hits set aside as false positives (same as the previous round). Seeded sample: the two sampled sections the diff touches (4.4, 7.3) cite Higham 1996 and the Davis-Rajamanickam-Sid-Lakhdar survey, neither readable from a legal copy; recorded under Not verifiable and for the human reviewers.",
+  "text": "82269fcd97dae11a"
+ }
+}
