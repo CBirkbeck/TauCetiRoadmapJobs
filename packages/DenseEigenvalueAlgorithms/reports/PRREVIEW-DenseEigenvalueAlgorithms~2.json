@@ -1,0 +1,16 @@
+{
+ "review": {
+  "status": "accepted",
+  "reviewer": "independent-review-PRREVIEW-DenseEigenvalueAlgorithms~2",
+  "head": "8cdf39ed312dbcaab4e193ae9ddaab05cd209dd7",
+  "pr": 3258,
+  "folder": "DenseEigenvalueAlgorithms",
+  "date": "2026-11-30",
+  "findings": 0,
+  "blocking": 0,
+  "corrections": 1,
+  "format_notes": 0,
+  "notes": "incremental re-review of 79 changed lines since 77ff50d. Checked: the previous report's four small corrections and two format notes (all repaired); the changed passages of 2.1 (route through the Tau Ceti rectangular factorization, opened at the pin; rank now proved), the Check of 4.3 (norms recomputed: sqrt(2 - sqrt 2) and sqrt 2), the negative control of 5.2 (last row (0, +-0.5, 1.5) recomputed), the module docstring; Suggested.lean elaborates with 31 sorry warnings only; automatic checks all passed; depcheck 0 problems; description agrees with the head. Seeded sample: only 2.1 falls in the changed passages and its book locators are not legally readable. One small correction: the scope's list of Tau Ceti inputs still names only the square decomposition.",
+  "text": "f75f41fa1b82768a"
+ }
+}
