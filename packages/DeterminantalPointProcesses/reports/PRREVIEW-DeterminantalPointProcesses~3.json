@@ -1,0 +1,16 @@
+{
+ "review": {
+  "status": "accepted",
+  "reviewer": "independent-review-PRREVIEW-DeterminantalPointProcesses~3",
+  "head": "84a735a0db93313a4f9bf3c0942e2750e5131d05",
+  "pr": 3230,
+  "folder": "DeterminantalPointProcesses",
+  "date": "2026-11-30",
+  "findings": 0,
+  "blocking": 0,
+  "corrections": 7,
+  "format_notes": 1,
+  "notes": "Full re-review. Previous findings R01-R04 and corrections C01-C08 all repaired. Adversarial pass over every statement with computed values (20 table rows); all numerical Checks recomputed. Sources: 25 BBK locators (hal-02460214) verified at item and page, 10 LMR results verified in arXiv:1205.4818v5 under preprint numbering; HKPV not readable (no legal copy), LMR journal numbering not readable. Elaboration: 41 sorry warnings, no error, no set_option, no sorry'd data; one-tactic probes close no theorem (one follows from another target of the file). cauchyCovariance elaborates with CFC.rpow on the complex numbers (small correction). 31 supplier copies agree with SpatialPointProcessFoundations and SecondOrderRandomFields at their open heads. Dependency check: 47 roadmaps, 415 edges, 0 problems. Automatic check on dropped names set aside as a false positive (directory names of an external repository). Fetching the sources through the sources service recorded entries BBK and LMR in the package's sources.toml and a missing-text entry for HKPV.",
+  "text": "fb7b4542fa1354e4"
+ }
+}
