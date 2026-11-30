@@ -1,0 +1,16 @@
+{
+ "review": {
+  "status": "accepted",
+  "reviewer": "independent-review-PRREVIEW-DeterminantalPointProcesses~6",
+  "head": "c756d2b7b83d82ee7aa50bb0d695cb8c7bba1432",
+  "pr": 3230,
+  "folder": "DeterminantalPointProcesses",
+  "date": "2026-11-30",
+  "findings": 0,
+  "blocking": 0,
+  "corrections": 1,
+  "format_notes": 2,
+  "notes": "incremental re-review of 73 changed lines since 5023a4a. Checked: the previous small correction (route of the central limit theorem against RandomMatrices 8.3 on main) and three format notes, all repaired; the new Lyapunov route of 4.2 recomputed (third-moment bound, ratio 1/sigma); the two new BBK locators (Remarks 5.1.2 and 5.1.7) read at the text with their hypotheses; no Lean statement changed. Seeded sample checked where it falls in the changed passages (2.3, 4.2); HKPV not readable. Elaboration: 44 sorry warnings, no error, no set_option, no sorry'd data. Dependency check: 0 problems, no UPWARD or CYCLE. The 25 copied declarations agree with the suppliers now on main. Automatic checks: TeX hits real (format note); dropped-name hits are file paths of an external repository (false positive). One small correction: the description lists two suppliers as open that are on main.",
+  "text": "b35a9981602b8ae7"
+ }
+}
