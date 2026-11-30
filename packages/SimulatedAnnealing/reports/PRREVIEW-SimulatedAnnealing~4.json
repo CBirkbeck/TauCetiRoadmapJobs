@@ -1,0 +1,16 @@
+{
+ "review": {
+  "status": "needs_changes",
+  "reviewer": "independent-review-PRREVIEW-SimulatedAnnealing~4",
+  "head": "9706ca8353f9283c9af0b14ab665deb96a9a4441",
+  "pr": 2709,
+  "folder": "SimulatedAnnealing",
+  "date": "2026-11-30",
+  "findings": 1,
+  "blocking": 1,
+  "corrections": 1,
+  "format_notes": 1,
+  "notes": "incremental re-review of 54 changed lines since 90371a5: the added prior-formalization passage of the scope section was checked claim by claim against the cited repositories at the cited commits (13 declarations in 7 files, the import closure searched for sorry, licences and toolchain); one claim is false (the MCMC repository has inhomogeneous products and weak and strong ergodicity), R01 (P2). No statement or Lean declaration changed; the seeded sample falls in no changed passage and its source texts remain unreadable. Automatic checks all passed, dependency check 0 problems, Suggested.lean elaborates with 8 sorry warnings only. Pull-request text read against the head: one omission (C01). Previous format note on line lengths carried.",
+  "text": "0c1675a3e42f72c0"
+ }
+}
