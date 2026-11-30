@@ -1,0 +1,16 @@
+{
+ "review": {
+  "status": "accepted",
+  "reviewer": "independent-review-PRREVIEW-SemiringSchemes~3",
+  "head": "78131a7d75c7491e203ba839e12004dba9c5a9d0",
+  "pr": 2466,
+  "folder": "SemiringSchemes",
+  "date": "2026-11-30",
+  "findings": 0,
+  "blocking": 0,
+  "corrections": 5,
+  "format_notes": 5,
+  "notes": "Full re-review of a repaired head. Previous findings R01-R03, R05, R06 repaired; R04, R08, R09 reduced to format notes; R07 mostly repaired. Sample: all 15 seeded targets (0.2, 0.3, 0.4, 1.1, 1.2, 2.2, 2.3, 3.2, 4.2, 4.3, 4.4, 4.5, 5.3, 5.4, 6.4) plus every other section recomputed; 62 source locators read at the text in TV05, BJ24, GG13, DiklichZelich2026, Mar07 (Demazure-Gabriel, Golan, Katsov not read). About 55 Mathlib and Tau Ceti declarations opened at the pins; 7 FunctorOfPoints citations resolved at its open head. Dependency check: 0 problems. Suggested.lean elaborates with 12 sorry warnings only; one-tactic probe closes none of the 12 theorems. Automatic checks: the one failing check (code-font names not declared) flagged two Mathlib names, set aside as false positives. Accepted with 5 small corrections (zero-semiring case of the 0.4 Pitfall, ambiguous topology in 5.3, a locator parenthesis in 0.4, README/Lean difference in the principal precoverage, outdated description) and 5 format notes.",
+  "text": "5b43053225292252"
+ }
+}
