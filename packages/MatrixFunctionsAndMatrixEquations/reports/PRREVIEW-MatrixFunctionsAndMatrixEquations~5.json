@@ -1,0 +1,16 @@
+{
+ "review": {
+  "status": "accepted",
+  "reviewer": "independent-review-PRREVIEW-MatrixFunctionsAndMatrixEquations~5",
+  "head": "1fe279e26644d3196646ce8867dc2768f8326e99",
+  "pr": 3256,
+  "folder": "MatrixFunctionsAndMatrixEquations",
+  "date": "2026-11-30",
+  "findings": 0,
+  "blocking": 0,
+  "corrections": 0,
+  "format_notes": 0,
+  "notes": "incremental re-review of 51 changed lines since abc7f4e. Checked: the previous C01, C02, N01 (all repaired); the new statement tendsto_sum_smul_sub_pow_iff (radius 0 and top, empty index type, J_1(1) and J_2(1) with alternating and 1/(k+1)^2 coefficients, both directions, the limit conjunct, derivative-series indexing); the matrix form of Keldysh with reversed left chains and its new Check and negative control on J_2(0) - zI; the description's counts (57 named headlines, 48 theorems, 45 sorry) against the head. Automatic checks rerun: all pass; depcheck 0 problems; Suggested.lean elaborates with 45 sorry warnings only; one-tactic probe does not close the new theorem. No cited source readable (H08, GT): locators unverified, left to the human reviewers.",
+  "text": "e4199e007ecb8a80"
+ }
+}
