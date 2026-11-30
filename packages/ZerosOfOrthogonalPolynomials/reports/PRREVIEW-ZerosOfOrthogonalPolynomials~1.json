@@ -1,0 +1,16 @@
+{
+ "review": {
+  "status": "needs_changes",
+  "reviewer": "independent-review-PRREVIEW-ZerosOfOrthogonalPolynomials~1",
+  "head": "6abc34761398f80a77f1b45ccbfb32936ea5fcbd",
+  "pr": 3243,
+  "folder": "ZerosOfOrthogonalPolynomials",
+  "date": "2026-11-30",
+  "findings": 3,
+  "blocking": 3,
+  "corrections": 4,
+  "format_notes": 3,
+  "notes": "Full review. All 11 sampled sections and every headline recomputed (Jacobi and Laguerre equations, discriminant, monic recurrence coefficients in exact arithmetic for n <= 6 and 8 parameter pairs; moments; every Check). DLMF Table 18.8.1 and 18.9.2 read and correct; Szegő, Stieltjes, Nevai and Van Assche could not be read. Suggested.lean elaborates at the pins with 18 sorry warnings only; one-tactic probe closes nothing; dependency check clean. Findings: missing hypothesis in 1.3; the Jacobi-measure identification also owned by open ParabolicAndSpectralGalerkinMethods 6.1; three route inputs cited as Tau Ceti declarations absent at the pin. Automatic checks: import form and undeclared proposed names became format notes; three supplier names set aside as false positives.",
+  "text": "d86dae340ecfa0de"
+ }
+}
