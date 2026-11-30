@@ -1,0 +1,16 @@
+{
+ "review": {
+  "status": "accepted",
+  "reviewer": "independent-review-PRREVIEW-HallAlgebraOfFiniteAbelianPGroups~1",
+  "head": "08cbcff643f8bf5a921613c318c60c11b0ae181e",
+  "pr": 3344,
+  "folder": "HallAlgebraOfFiniteAbelianPGroups",
+  "date": "2026-11-30",
+  "findings": 0,
+  "blocking": 0,
+  "corrections": 2,
+  "format_notes": 4,
+  "notes": "Full review. Seeded sample 1.1, 1.2, 2.1, 2.2, 3.1, 3.2, 4.1: all locators read in the text (Schiffmann arXiv:math/0611617v2, Tarnauceanu-Toth arXiv:1507.00532v2, Venkateswaran arXiv:1407.3755v2) and supported; Macdonald's book not read (cited without locators). Independent brute-force enumeration of subgroups by type and cotype at p=2 (size <=5), p=3 (<=4), p=5 (<=3), in the Lean indexing: symmetry, associativity, both explicit counts including the vanishing clause, unitriangularity and the Hall polynomial values all agree. Library declarations opened at the pins; supplier sections resolved on main. Automatic checks all passed; dependency check 0 problems; Suggested.lean elaborates with seven sorry warnings only; one-tactic probe closes nothing. The sources service recorded the three fetched texts in the package's sources.toml as a side effect of the fetch command; no other file was changed.",
+  "text": "78ee07e814c32d06"
+ }
+}
