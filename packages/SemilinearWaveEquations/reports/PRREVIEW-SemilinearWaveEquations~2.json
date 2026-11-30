@@ -1,0 +1,16 @@
+{
+ "review": {
+  "status": "needs_changes",
+  "reviewer": "independent-review-PRREVIEW-SemilinearWaveEquations~2",
+  "head": "1ac05449e0881fbba9cced8cbdfe0ee42cbd24a0",
+  "pr": 3309,
+  "folder": "SemilinearWaveEquations",
+  "date": "2026-11-30",
+  "findings": 4,
+  "blocking": 4,
+  "corrections": 6,
+  "format_notes": 3,
+  "notes": "Full review. Sample: 15 seeded targets; 31 locators read in the text (Tao's author preprint chapters 2-3, Ginibre-Velo 1989, Bahouri-Shatah 1998, Struwe 1988), all at the stated pages; sections 2.2, 2.3, 5.3, 6.1, 6.4, 7.1 checked by computation only because their sources are paywalled or not found. Adversarial table of 23 rows with computed values. 13 Mathlib declarations opened at the pin; supplier sections of PDE, SymmetricHyperbolicSystems, IncompressibleFluids (main) and DispersiveHarmonicAnalysis (open head) resolved. Dependency check: 0 problems. Suggested.lean elaborates with sorry warnings only; the worker's automatic checks all passed. Findings: scattering statements vacuous (unconstrained limit function), non-concentration theorem false for t0 <= 0, Lorentz-invariance target missing a global hypothesis, Moser estimate duplicates CompressibleEulerEquations 4.3.",
+  "text": "53f2ee716ea6acb9"
+ }
+}
