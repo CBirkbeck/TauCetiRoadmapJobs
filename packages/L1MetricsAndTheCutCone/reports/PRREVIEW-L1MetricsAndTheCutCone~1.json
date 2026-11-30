@@ -1,0 +1,16 @@
+{
+ "review": {
+  "status": "needs_changes",
+  "reviewer": "independent-review-PRREVIEW-L1MetricsAndTheCutCone~1",
+  "head": "0f903dda266fe367c5805934f3eb32045896a4e8",
+  "pr": 3350,
+  "folder": "L1MetricsAndTheCutCone",
+  "date": "2026-11-30",
+  "findings": 2,
+  "blocking": 2,
+  "corrections": 4,
+  "format_notes": 3,
+  "notes": "Full review. Seeded sample of 14 targets: 1.1, 1.2, 4.3 checked against M13 at its locators; the DL93 locators are not verifiable (host in no licence class, request recorded); 1.0, 3.1, 3.4 recomputed. Every statement recomputed at degenerate cases, including an exact enumeration of the five-point cut cone (5005 sets, 40 forms) and cycle decompositions for n up to 17. Automatic checks all passed; dependency check 0 problems; Suggested.lean elaborates with sorry the only warning; one-tactic probes close none of the 12 theorems. Findings: a false claim that the five-point examples make both implications strict (R01), and a false positivity claim in the route of 3.2 (R02). The sources service recorded M13 in the package manifest when fetching it.",
+  "text": "b0c55f279b03c266"
+ }
+}
