@@ -1,0 +1,16 @@
+{
+ "review": {
+  "status": "accepted",
+  "reviewer": "independent-review-PRREVIEW-AbelianSchemesWithThetaStructuresAndTheirCohomology~8",
+  "head": "9b3fcb6ab3394c6a09f10a0ae1bd912581ac8f2b",
+  "pr": 3298,
+  "folder": "ShortGRH/AbelianSchemesWithThetaStructuresAndTheirCohomology",
+  "date": "2026-11-30",
+  "findings": 0,
+  "blocking": 0,
+  "corrections": 0,
+  "format_notes": 1,
+  "notes": "incremental re-review of 0 changed lines since 9e43b4f. Checked the pull request's title and description against the head: the five new suppliers and the section named without use (merge-base README against head), the four Suggested.lean files changed in docstrings only, the 22 folders each gaining one comparison layer, the two passages changed outside the folder since 9e43b4f. Previous C01 repaired; N01 (ragged line breaks) carried as a format note. Adversarial rows computed for the Lean headline 1.2 (a), (c) (index 1 and index 4 cases). Seeded sample untouched, not read again. Automatic checks all passed; depcheck 0 problems; Suggested.lean elaborates with sorry as the only warning.",
+  "text": "4395d58f6a96d9bc"
+ }
+}
