@@ -1,0 +1,16 @@
+{
+ "review": {
+  "status": "needs_changes",
+  "reviewer": "independent-review-PRREVIEW-GowersInverseTheorem~2",
+  "head": "ab46108154f76fdf4af266906d773bb8d287999a",
+  "pr": 3273,
+  "folder": "GowersInverseTheorem",
+  "date": "2026-11-30",
+  "findings": 3,
+  "blocking": 3,
+  "corrections": 1,
+  "format_notes": 2,
+  "notes": "Full re-review. The seven findings, three corrections and three format notes of the previous review are repaired. New findings: 5.2 false for N <= s (missing lower bound on N); 8.2 located in LSS section 12 and GTZ Theorem 7.4, both of which assume s >= 3, while the roadmap uses it for s = 2; the route of 3.3 counts 11^d residues modulo Z^d where there can be more (15 for d = 1, eps = 0.07). Seeded sample of 15 targets and all sampled locators read against LSS (arXiv:2402.17994v3, 34 locators) and GTZ (arXiv:1009.3998v5, 13 locators). Automatic checks: targeted elaboration passes with nine sorry warnings, dependency check 0 problems, one-tactic probe closes none of the nine theorems; one form check (a supplier's name in code font) set aside as a false positive. Not opened: Green-Tao U^3 paper, GTZ U^4 paper, Green-Tao Linear equations in primes, openai/math.",
+  "text": "f0f6226afc87fb80"
+ }
+}
