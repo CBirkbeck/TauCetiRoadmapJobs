@@ -1,0 +1,16 @@
+{
+ "review": {
+  "status": "accepted",
+  "reviewer": "independent-review-PRREVIEW-CongruencesOfTwistedThetaLifts~14",
+  "head": "11d52a8f85050e94f475b9df673f476587a4ec79",
+  "pr": 3298,
+  "folder": "ShortGRH/CongruencesOfTwistedThetaLifts",
+  "date": "2026-11-30",
+  "findings": 0,
+  "blocking": 0,
+  "corrections": 0,
+  "format_notes": 2,
+  "notes": "incremental re-review of 10 changed lines since 6ebb936: the two changed sentences (4.3 In standard terms, 8.8 (b)) checked against the definition of Frobenius data and Taylor-Wiles places (Conventions, 4.3, GaloisRepresentationsOfUnitaryEigenforms 9.1) and PotentialAutomorphyInfrastructurePartII 4.1, with a computed instance (Nv = 7 and control Nv = 25, l = 3); both previous small corrections repaired, two format notes carried; title and description read against the head and the merge base (five suppliers gained plus CrystallineRepresentationsAndKisinModules 7.2, confirmed by comparing roadmap names); sampled targets 4.3 and 8.8 fall in the change; worker's automatic checks passed, depcheck 0 problems, Suggested.lean elaborates with no message; outside-folder list set aside (the family's own folders).",
+  "text": "af9ba86a198f9874"
+ }
+}
