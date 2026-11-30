@@ -1,0 +1,16 @@
+{
+ "review": {
+  "status": "needs_changes",
+  "reviewer": "independent-review-PRREVIEW-NilsequenceEquidistribution~1",
+  "head": "31271bcb1c6fd8091a95d37051d69a338c9eb208",
+  "pr": 3272,
+  "folder": "NilsequenceEquidistribution",
+  "date": "2026-11-30",
+  "findings": 8,
+  "blocking": 8,
+  "corrections": 5,
+  "format_notes": 3,
+  "notes": "Full review. All 15 sampled targets (0.3-0.5, 1.2, 2.2-2.6, 3.1, 3.2, 4.1-4.4) and 0.1, 0.2, 1.1, 2.1 checked against Green-Tao (arXiv:0709.3562v6), Leng (arXiv:2312.10772v5) and Leng-Sah-Sawhney (arXiv:2402.17994v3): 58 locators opened. Adversarial table with computed values in the report. Suggested.lean elaborates at the pins with only sorry warnings (one on a definition, R07); Lean probes in a scratch copy confirmed R01, R02 and the repair of R07. Dependency check: 0 problems, no UPWARD or CYCLE line. Cross-roadmap citations resolved at the open heads and on main. Two P1 findings (the kernel convention in Leng's theorem; negative Lipschitz constant in the Lean equidistribution predicate), six P2. Scanner leads set aside: four supplier names listed in the supplier contracts, one dropped-binder lead. Not verifiable: Tao-Vu (cited through Leng), the Green-Tao erratum arXiv:1311.6170, the openai/math repository named under Provenance.",
+  "text": "23cf573b9a782fc5"
+ }
+}
