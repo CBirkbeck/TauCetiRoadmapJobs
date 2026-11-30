@@ -1,0 +1,16 @@
+{
+ "review": {
+  "status": "accepted",
+  "reviewer": "independent-review-PRREVIEW-NormalAndPoissonApproximationForDependentSums~2",
+  "head": "f039b39753565b6cce7de57a1bfdf20b346a99ab",
+  "pr": 3278,
+  "folder": "NormalAndPoissonApproximationForDependentSums",
+  "date": "2026-11-30",
+  "findings": 0,
+  "blocking": 0,
+  "corrections": 0,
+  "format_notes": 1,
+  "notes": "incremental re-review of 31 changed lines since 5af577d. Checked: R01 repaired (exact second moment e2 + 2e1 + 1 - r^(n-1) verified by exact enumeration at n = 2..5; Examples values 3.05, 7.40, 162, 0.458, 0.143, 0.0452 recomputed; rate 1/s confirmed at alpha = 1 and 3/2), C01 repaired by the locator sentence, N01 repaired; Lean statement of 3.2 agrees with the README; elaboration clean (12 sorry warnings only); one-tactic probe closes nothing; dependency check 0 problems; automatic checks all passed; pull request text not contradicted. Seeded sample: 3.2 and 4.1 fall in the change; their source locators rest on the previous review's reading and were not re-opened.",
+  "text": "bfdd9c257e388c36"
+ }
+}
