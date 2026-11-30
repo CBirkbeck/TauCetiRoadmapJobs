@@ -1,0 +1,16 @@
+{
+ "review": {
+  "status": "accepted",
+  "reviewer": "independent-review-PRREVIEW-OscillationMatricesAndSmallVibrations~2",
+  "head": "ce54424cdd6ba0adda43dedc29834e457f555d9f",
+  "pr": 3353,
+  "folder": "OscillationMatricesAndSmallVibrations",
+  "date": "2026-11-30",
+  "findings": 0,
+  "blocking": 0,
+  "corrections": 2,
+  "format_notes": 1,
+  "notes": "incremental re-review of 28 changed lines since 3be3358. Checked: the previous finding R01 and the previous C01, C02, N01 (all repaired); exact recomputation of K, D K D and G for three strings (one, two and three beads); the new citation of ClassicalErgodicTheory 8.6 item 1 read on main; Pinkus 1996 Theorem 5.2 read for the changed convention sentence; the pull request text against the head; the automatic checks (all passed), the dependency check (0 problems) and the elaboration of Suggested.lean (10 sorry warnings only). Gantmacher could not be read from a legal copy (for the human reviewers).",
+  "text": "239aedd4ddb7184d"
+ }
+}
