@@ -1,0 +1,54 @@
+schema = "tauceti-roadmap-sources/v1"
+roadmap = "BrauerOvalsAndMinimalGersgorinSets"
+
+[[source]]
+id = "Ostrowski1951"
+locator_scheme = "theorem"
+locator = "Satz III"
+url = "https://www.numdam.org/item/CM_1951__9__209_0/"
+fetched_from = "https://www.numdam.org/item/CM_1951__9__209_0.pdf"
+fetched_at = "2026-11-30T22:20:22Z"
+sha256 = "9c098f9c314a48c2b4673d57a3047d49388ed16c7fabcdc25fa7dcfcbc735393"
+licence_class = "open-repository"
+status = "certified"
+accessed = "2026-11-30"
+cited_for = ["1.2"]
+
+[[source]]
+id = "Varga1965"
+locator_scheme = "theorem"
+locator = "Theorem 1"
+url = "https://www.math.kent.edu/~varga/pub/paper_29.pdf"
+fetched_from = "https://www.math.kent.edu/~varga/pub/paper_29.pdf"
+fetched_at = "2026-11-30T22:26:50Z"
+sha256 = "2e7a3eb1b694f47131d84da90b771001b68bfa5494e67a791914582ba1ec711e"
+licence_class = "author-page"
+status = "certified"
+accessed = "2026-11-30"
+cited_for = ["3.1"]
+
+[[source]]
+id = "Varga2001"
+locator_scheme = "theorem"
+locator = "Theorem B"
+url = "https://www.math.kent.edu/~varga/pub/paper_229.pdf"
+fetched_from = "https://www.math.kent.edu/~varga/pub/paper_229.pdf"
+fetched_at = "2026-11-30T22:23:07Z"
+sha256 = "93cbc80552e331211c4d21ea57ebf8d1bedac46f9e25238391ab2c196bb66cb2"
+licence_class = "author-page"
+status = "certified"
+accessed = "2026-11-30"
+cited_for = ["1.3"]
+
+[[source]]
+id = "VargaKrautstengl1999"
+locator_scheme = "theorem"
+locator = "Theorem 2.1"
+url = "https://www.math.kent.edu/~varga/pub/paper_225.pdf"
+fetched_from = "https://www.math.kent.edu/~varga/pub/paper_225.pdf"
+fetched_at = "2026-11-30T22:24:10Z"
+sha256 = "18ef8fae50080715cd36160978f9366fde08c866833e7c82b2b2f388b373bcee"
+licence_class = "author-page"
+status = "certified"
+accessed = "2026-11-30"
+cited_for = ["1.4"]
