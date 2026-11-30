@@ -1,0 +1,16 @@
+{
+ "review": {
+  "status": "needs_changes",
+  "reviewer": "independent-review-PRREVIEW-NilpotentLieHeightsAndFiltrations~2",
+  "head": "ab0f0a253a9bcb10b381eb2558073fc6af87bf2c",
+  "pr": 3269,
+  "folder": "NilpotentLieHeightsAndFiltrations",
+  "date": "2026-11-30",
+  "findings": 3,
+  "blocking": 3,
+  "corrections": 2,
+  "format_notes": 1,
+  "notes": "Full re-review. The previous review's three findings, five corrections and two notes are repaired. Recomputed every statement of the README and all 22 sorried theorems of Suggested.lean (27-row table with values), including the 15 sampled targets; 13 source locators read in GT (arXiv v6) and GTZ (arXiv v5); 31 library declarations checked at the pins; cross-roadmap citations resolved on main; dependency check 0 problems; Suggested.lean elaborates with sorry the only warning; one-tactic probe closes nothing. Findings are ownership: Witt's formula (AnabelianGeometryAndNonabelianChabauty 7.3 on main), Lyndon words and their count (open CombinatoricsOfWords, pull request 2949), and the height lemmas of 0.1 already in pinned Mathlib and Tau Ceti. One automatic check (a placeholder-marker scan hitting the Lyndon word xxx') set aside as a false positive. Corwin-Greenleaf, Reutenauer, Serre and openai/math not read.",
+  "text": "29b2582cad4dfae8"
+ }
+}
