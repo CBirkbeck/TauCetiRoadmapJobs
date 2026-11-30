@@ -1,0 +1,16 @@
+{
+ "review": {
+  "status": "accepted",
+  "reviewer": "independent-review-PRREVIEW-FirstDirichletEigenvalueAndFaberKrahn~2",
+  "head": "f3d733d0088c5bf17b596d673495db910fc13d14",
+  "pr": 3220,
+  "folder": "FirstDirichletEigenvalueAndFaberKrahn",
+  "date": "2026-11-30",
+  "findings": 0,
+  "blocking": 0,
+  "corrections": 0,
+  "format_notes": 0,
+  "notes": "incremental re-review of 17 changed lines since 863ab8a: R01 (coercivity on bounded sets fails in dimension 0) repaired in the Summary, 1.3 and its first Check; the new dimension-0 Check recomputed (quotient 0/1, no coercivity datum) and compared with 1.3 and the dimension-0 cases of Layer 3; N01 repaired in the module docstring; Mathlib IsCoercive and Tau Ceti firstDirichletEigenvalue_pos opened at the pins; automatic checks all passed, dependency check 0 problems, Suggested.lean elaborates with sorry the only warning; title and description agree with the head; nothing changed outside the folder.",
+  "text": "c15965395aa1a95e"
+ }
+}
