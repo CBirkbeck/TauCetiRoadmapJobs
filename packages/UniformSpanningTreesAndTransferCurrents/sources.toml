@@ -1,0 +1,53 @@
+schema = "tauceti-roadmap-sources/v1"
+roadmap = "UniformSpanningTreesAndTransferCurrents"
+
+[[source]]
+id = "Ly"
+authors = "Russell Lyons"
+title = "Determinantal probability measures"
+year = 2002
+venue = "Publ. Math. Inst. HauteÉtudes Sci. 98 (2003), 167-212."
+arxiv = "math/0204325v4"
+locator_scheme = "theorem"
+locator = "Theorem 5.1"
+url = "https://arxiv.org/abs/math/0204325v4"
+fetched_from = "https://arxiv.org/pdf/math/0204325v4"
+fetched_at = "2026-11-30T03:38:53Z"
+sha256 = "c85c3abfd53ac9317addaaa206e88c8a6ac19cdcf5fccbab00f3bad18f83c399"
+licence_class = "open-repository"
+status = "certified"
+accessed = "2026-11-30"
+version_note = "arXiv v4"
+cited_for = ["3.1"]
+
+[[source]]
+id = "BP"
+authors = "Robert Burton, Robin Pemantle"
+title = "Local Characteristics, Entropy and Limit Theorems for Spanning Trees and Domino Tilings via Transfer-Impedances"
+year = 2004
+venue = "Ann. Prob., 21, 1329 - 1371 (1993)"
+arxiv = "math/0404048v1"
+locator_scheme = "theorem"
+locator = "Theorem 1.1"
+url = "https://arxiv.org/abs/math/0404048v1"
+fetched_from = "https://arxiv.org/pdf/math/0404048v1"
+fetched_at = "2026-11-30T03:38:59Z"
+sha256 = "5ac77ebeb5a5e81b043c13563717fdf6a203dfbb18a9ee9cd30bbded7bba39a0"
+licence_class = "open-repository"
+status = "certified"
+accessed = "2026-11-30"
+version_note = "arXiv v1"
+cited_for = ["3.2"]
+
+[[source]]
+id = "LP"
+locator_scheme = "page"
+locator = "p. 108"
+url = "https://rdlyons.pages.iu.edu/prbtree/book.pdf"
+fetched_from = "https://rdlyons.pages.iu.edu/prbtree/book.pdf"
+fetched_at = "2026-11-30T03:41:36Z"
+sha256 = "5c9a799b2333b58c7f8b29a608567bd1133713c934ec6cf654386dc1b01fbaf5"
+licence_class = "author-page"
+status = "certified"
+accessed = "2026-11-30"
+cited_for = ["3.2"]
