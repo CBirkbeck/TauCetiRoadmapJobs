@@ -1,0 +1,16 @@
+{
+ "review": {
+  "status": "accepted",
+  "reviewer": "independent-review-PRREVIEW-DecisionTreeComplexityPartII~1",
+  "head": "13d298e775511f3556772ddfbb5a6cd28b79774d",
+  "pr": 3330,
+  "folder": "DecisionTreeComplexityPartII",
+  "date": "2026-11-30",
+  "findings": 0,
+  "blocking": 0,
+  "corrections": 2,
+  "format_notes": 1,
+  "notes": "Full review. Seeded sample (1.1, 1.2, 2.1, 2.2, 3.1, 4.1, 4.2, 4.3): all nine source locators read in the Buhrman-de Wolf preprint (author page) and Huang arXiv:1907.00847v1; every theorem and every numerical Check recomputed exactly on small and degenerate cases (n = 0, m = 0, k = 0; all functions on at most 4 variables for 1.1, monotone for 2.1, symmetric profiles to n = 7, 11748 composition pairs counted with the six-variable ones sampled, every vertex set of the cube to dimension 4, the three families for small k, aligned and unaligned Rubinstein). Suggested.lean elaborates with sorry the only warning; #check of the 8 theorems agrees with the README; one-tactic probe closes none. 9 Mathlib declarations opened at the pin; the 15 copied definitions agree with DecisionTreeComplexity on main; dependency check 0 problems; automatic checks all passed. Not verified: the outside-repository claims (cslib, cslib-frontier, formal-conjectures) at statement level. Two source issues recorded. One scope question for the human reviewers.",
+  "text": "0f7a575a722b228a"
+ }
+}
