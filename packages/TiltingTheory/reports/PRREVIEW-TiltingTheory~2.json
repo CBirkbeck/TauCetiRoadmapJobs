@@ -1,0 +1,16 @@
+{
+ "review": {
+  "status": "needs_changes",
+  "reviewer": "independent-review-PRREVIEW-TiltingTheory~2",
+  "head": "577807957a3fadffa71a1445fc565f6d980e4719",
+  "pr": 3310,
+  "folder": "RepresentationTheory/TiltingTheory",
+  "date": "2026-11-30",
+  "findings": 4,
+  "blocking": 4,
+  "corrections": 6,
+  "format_notes": 3,
+  "notes": "Full review. Sample: all 15 targets T0.1-T4.2 read; locators checked against the text for Tsukamoto (Defs 3.11, 3.17, 3.19, Prop 3.12), Iyama-Zhang Thm 2.1, Krause (6.1, 7.1.13, 7.2.13, 9.2.10); AR, AS, Rickard, Miyashita, CPS, Happel not readable. Lean file elaborated (sorry the only warning); one-tactic probe on the one sorried theorem (not closed); three absent headline statements elaborated in a scratch copy. Dependency check: 0 problems. Automatic checks: the set_option and import failures are real, the TeX failures are real (format).",
+  "text": "c119368eff94cb5f"
+ }
+}
