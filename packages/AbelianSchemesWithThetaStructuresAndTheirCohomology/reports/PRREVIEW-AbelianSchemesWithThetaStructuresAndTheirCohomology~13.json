@@ -1,0 +1,28 @@
+{
+ "review": {
+  "status": "accepted",
+  "reviewer": "independent-review-PRREVIEW-AbelianSchemesWithThetaStructuresAndTheirCohomology~13",
+  "head": "11fa869acace3a6ff55f90581f92de5ac2cbe9de",
+  "pr": 3298,
+  "folder": "ShortGRH/AbelianSchemesWithThetaStructuresAndTheirCohomology",
+  "date": "2026-12-01",
+  "findings": 0,
+  "blocking": 0,
+  "corrections": 1,
+  "format_notes": 1,
+  "notes": "incremental re-review of 0 changed lines since 2ff7e36. Checked: the pull request's title and description against the head and the change against the base (counts 22/122/243 recomputed; the six bullets on Layer 10 read against 10.1, 10.2, 10.5, 10.9, 10.10-10.12; the supplier paragraph against the README at the merge base and every Needs line of Layer 10); one small correction, the description omits the citation of GaloisRepresentationsOfUnitaryEigenforms 10.3 in 10.12 (b). Sibling changes since 2ff7e36 read where this roadmap cites them. Adversarial rows: 10.5 on S3 with K of order 2, the counts, the supplier paragraph, 10.12 (b) against 10.3. Seeded sample: no sampled section changed; 10.5 and 10.12 reread. Dependency check: 0 problems, no UPWARD or CYCLE. Elaboration: sorry the only warning. Automatic checks all passed. Format note N01 carried over.",
+  "text": "d401ea136c332218",
+  "carried": {
+   "from": "11fa869acace3a6ff55f90581f92de5ac2cbe9de",
+   "head": "11fa869acace3a6ff55f90581f92de5ac2cbe9de",
+   "findings": 1,
+   "lines": 0,
+   "folders": [],
+   "corrections": true
+  },
+  "rewrote": {
+   "from": "517e94f58306fefa",
+   "to": "d401ea136c332218"
+  }
+ }
+}
