@@ -1,0 +1,16 @@
+{
+ "review": {
+  "status": "needs_changes",
+  "reviewer": "independent-review-PRREVIEW-StratifiedAlgebras~1",
+  "head": "3041ee9412c52925247811dadb7eb39e7ae9dbd4",
+  "pr": 3393,
+  "folder": "RepresentationTheory/StratifiedAlgebras",
+  "date": "2026-12-01",
+  "findings": 2,
+  "blocking": 2,
+  "corrections": 2,
+  "format_notes": 4,
+  "notes": "Full review. Sampled targets S0.3, S0.4, S1.1, S1.2, S1.3, S2.1, S2.4, S3.2, S4.2, S5.2, S6.1, S6.2, S6.4, S7.2 and the two-vertex calculation checked against 17 readable sources (about 50 locators); Fri04, MSX, APT, DR92, DRQ89 not readable. Adversarial pass computed on the worked examples and on the S1.3/S4.4 proof route (holds). Suggested.lean elaborates with three sorry warnings; one-tactic probe closes its theorems; two headline theorems shown statable in a scratch file (R01); set_option on line 29 (R02). Dependency check: 0 problems; no change outside the folder. Automatic checks: set_option, LaTeX and import results are all real; none set aside.",
+  "text": "71fe7e562ff567ff"
+ }
+}
