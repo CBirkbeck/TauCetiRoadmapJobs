@@ -1,0 +1,16 @@
+{
+ "review": {
+  "status": "accepted",
+  "reviewer": "independent-review-PRREVIEW-PruferDomains~1",
+  "head": "e96314558b49b2bcc00f285fb31b6a4e11ac8ce1",
+  "pr": 3405,
+  "folder": "PruferDomains",
+  "date": "2026-12-01",
+  "findings": 0,
+  "blocking": 0,
+  "corrections": 1,
+  "format_notes": 1,
+  "notes": "Full review. All 13 sampled targets (1.1-4.3) read against Gotti's two lecture notes (author's page) and Lombardi-Quitte arXiv:1605.04832v4 at their locators; every statement, route and Check recomputed by hand (fields, zero ideal, zero polynomial, k[x,y], Z[x], Z[sqrt -5], Z[2i], k[t^2,t^3]); 47 cited Mathlib declarations opened or #checked at the pin; Suggested.lean elaborates with sorry as the only warning; one-tactic probes close none of the theorems; dependency check 0 problems; automatic checks all passed; no Prufer domain in pinned Mathlib, pinned Tau Ceti, main or the open heads.",
+  "text": "7459cd575422a442"
+ }
+}
