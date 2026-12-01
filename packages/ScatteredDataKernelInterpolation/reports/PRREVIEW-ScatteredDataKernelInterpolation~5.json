@@ -1,0 +1,16 @@
+{
+ "review": {
+  "status": "accepted",
+  "reviewer": "independent-review-PRREVIEW-ScatteredDataKernelInterpolation~5",
+  "head": "28bd002dd893983ef7c39cf2d10eb6a3b3e31913",
+  "pr": 3241,
+  "folder": "ScatteredDataKernelInterpolation",
+  "date": "2026-12-01",
+  "findings": 0,
+  "blocking": 0,
+  "corrections": 0,
+  "format_notes": 1,
+  "notes": "incremental re-review of 22 changed lines since 3aa766d: the diff turns four mentions of SecondOrderRandomFields into links and changes no statement. Checked: the cited sections 3.1, 3.3, 3.4 of SecondOrderRandomFields on main against the routes of 1.3 and 1.4 (exponent inequality computed for d = 0..4, the converse on psi = exp(-t) and a constant); previous C01 repaired (description lists the supplier on main), previous N01 not repaired (Mathlib pull-request numbers, kept as a format note); the description's counts and pins against the head; dependency check 0 problems, no UPWARD or CYCLE; Suggested.lean elaborates with 32 sorry warnings only; two automatic-check hits, one real (format), one set aside. No source text readable, so no locator of the seeded sample was verified; left to the human reviewers.",
+  "text": "9eed3a5078fc925a"
+ }
+}
