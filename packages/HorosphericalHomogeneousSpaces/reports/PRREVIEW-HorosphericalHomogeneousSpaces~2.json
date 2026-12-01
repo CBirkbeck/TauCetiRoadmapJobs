@@ -1,0 +1,16 @@
+{
+ "review": {
+  "status": "accepted",
+  "reviewer": "independent-review-PRREVIEW-HorosphericalHomogeneousSpaces~2",
+  "head": "2367f968a26857ffc30de51d390e9cb094d37489",
+  "pr": 3141,
+  "folder": "HorosphericalHomogeneousSpaces",
+  "date": "2026-12-01",
+  "findings": 0,
+  "blocking": 0,
+  "corrections": 2,
+  "format_notes": 0,
+  "notes": "Full re-review. Previous R01 and C01-C04 repaired. Seeded sample 0.1, 0.2, 0.3, 2.1, 2.2: 11 Pas06 and 9 MT26 locators verified in the cached texts; Milne (published), Humphreys, Borel locators not verifiable. 24 pinned Tau Ceti declarations opened; 13 ReductiveGroups and 5 FlagVarieties citations resolved on main; depcheck 0 problems; automatic checks all passed; Suggested.lean elaborates with sorry as the only warning; one-tactic probe: exists_standard_conjugate closes from the library (C01); unused hypotheses on exists_isNormalizer and characterKernelOf_injective (C02). Characteristic-zero scope left to the human reviewers.",
+  "text": "396bd07f1c8446ae"
+ }
+}
