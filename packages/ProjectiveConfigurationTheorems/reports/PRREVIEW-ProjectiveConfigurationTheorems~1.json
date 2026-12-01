@@ -1,0 +1,16 @@
+{
+ "review": {
+  "status": "accepted",
+  "reviewer": "independent-review-PRREVIEW-ProjectiveConfigurationTheorems~1",
+  "head": "14f7c69467cb01c375abe1fc93c86a1928841242",
+  "pr": 3406,
+  "folder": "ProjectiveConfigurationTheorems",
+  "date": "2026-12-01",
+  "findings": 0,
+  "blocking": 0,
+  "corrections": 1,
+  "format_notes": 1,
+  "notes": "Full review. Sample: all nine targets (1.1-1.3, 2.1-2.3, 3.1, 3.2, 4.1). Schultz read from the author's page: 11 locators agree, 4 misprints registered; Hartshorne (third-party copy) and Bordg (AFP pages not fetchable) not verifiable. Exact recomputation: determinant identity of 3.1 at 300 integer hexagons, Desargues/Pappus/Fano/Pascal enumerated on the literal hypotheses over F2 and F3 (0 failures), every Check, the quaternion counterexample, the Menelaus determinant. 22 library declarations opened at the pins; 1 cross-roadmap citation resolved. Automatic checks all passed; depcheck 0 problems; Suggested.lean elaborates with sorry only, 13 signatures compared, one-tactic probe closes none of the 8 theorems. Human questions: scope (classical subject, course-notes sources), Hartshorne link to a third party's copy, prior formalisations not opened.",
+  "text": "f6ec25313649981b"
+ }
+}
