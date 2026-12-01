@@ -1,0 +1,16 @@
+{
+ "review": {
+  "status": "accepted",
+  "reviewer": "independent-review-PRREVIEW-PrimitiveGroupSocles~3",
+  "head": "4bec8920be73345f7b77c0098a6a4cdcdd0ab56c",
+  "pr": 3366,
+  "folder": "PrimitiveGroupSocles",
+  "date": "2026-12-01",
+  "findings": 0,
+  "blocking": 0,
+  "corrections": 3,
+  "format_notes": 2,
+  "notes": "review of the change against main: 385 changed lines since b8a3244. Recomputed every added or restated statement, Check and Lean declaration (quasi-primitive Layer 2 and the base-point isomorphism K ≃* L, multiple primitivity in 1.3, the 1.4 automorphism statements, the affine-space form of 3.1, irreducibility in 3.2, recognition for every modulus in 3.3, the generalised 4.2, 5.1, 5.2) with a 30-row adversarial table. Compared the README at the merge base with the head layer by layer: no layer or item removed, ids and subjects kept. Earlier remarks: C01 and C02 repaired, N01 not repaired (N02). Seeded sample 1.1-5.2: mathematics recomputed; no locator verifiable (Dixon-Mortimer paywalled, Cameron 1981 HTTP 403, Cameron 1999 and Burnside not on a legal host). Gate re-run: all checks pass; depcheck 0 problems, no UPWARD or CYCLE; Suggested.lean elaborates with 29 sorry warnings only; #check of the 14 new or restated declarations compared with the README; one-tactic probe: isPretransitive_range_constVAddHom closes by one term (C01). Not blocking: three small corrections (that one-term declaration, the description's 'two regular normal subgroups', a docstring attributing the quasi-primitive form to Dixon-Mortimer 4.3B) and two format notes (five undeclared code-font names, missing locators).",
+  "text": "79277af47ddabe60"
+ }
+}
