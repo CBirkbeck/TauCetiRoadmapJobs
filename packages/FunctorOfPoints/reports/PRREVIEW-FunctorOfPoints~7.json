@@ -1,0 +1,16 @@
+{
+ "review": {
+  "status": "accepted",
+  "reviewer": "independent-review-PRREVIEW-FunctorOfPoints~7",
+  "head": "c9214e360751e59a6ea8294518cfd95ba020f1c1",
+  "pr": 2465,
+  "folder": "FunctorOfPoints",
+  "date": "2026-12-01",
+  "findings": 0,
+  "blocking": 0,
+  "corrections": 1,
+  "format_notes": 2,
+  "notes": "Full re-review. Previous R01 and C01-C05 repaired, N01 partly. Seeded sample (1.1, 1.2, 1.4, 1.5, 2.2, 2.4, 2.6, 2.7, 3.3, 3.4, 3.5, 4.6, 5.4, 7.1, 7.4) checked: 40 Stacks tags and 3 Strickland locators read; Demazure-Gabriel, Jantzen, Eisenbud-Harris, EGA II, BLR not readable. 59 library declarations opened at the pins; the pinned Mathlib lacks the DescentData/DescentDataAsCoalgebra comparison. Targeted build passes (19 admitted theorems, sorry the only warning); one-tactic probe fails on all 19; all 43 elaborated signatures compared, no binder lost. Dependency check: 0 problems, no UPWARD or CYCLE. Automatic hits: Nonempty conclusion of descentData_equiv_coalgebra (C01); six backticked names set aside (two library names, four proposed names). Adversarial table in the report.",
+  "text": "9f9f59b8b6d1ac47"
+ }
+}
