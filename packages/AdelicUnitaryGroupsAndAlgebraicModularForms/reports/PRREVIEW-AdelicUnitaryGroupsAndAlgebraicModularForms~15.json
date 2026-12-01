@@ -1,0 +1,16 @@
+{
+ "review": {
+  "status": "accepted",
+  "reviewer": "independent-review-PRREVIEW-AdelicUnitaryGroupsAndAlgebraicModularForms~15",
+  "head": "11fa869acace3a6ff55f90581f92de5ac2cbe9de",
+  "pr": 3298,
+  "folder": "ShortGRH/AdelicUnitaryGroupsAndAlgebraicModularForms",
+  "date": "2026-12-01",
+  "findings": 0,
+  "blocking": 0,
+  "corrections": 0,
+  "format_notes": 1,
+  "notes": "incremental re-review of 3 changed lines since 2ff7e36: the Suggested.lean docstring bullet on 7.13 now agrees with 7.1 and 7.13 (previous C01 repaired; recomputed on S3 with K = <s>); previous N01 carried as a format note. Title and description checked against the head: 22 folders, 122 comparison sections and 243 'In standard terms' paragraphs counted, this roadmap's Layer 8 bullets and the two new suppliers (SmoothRepresentationsOfLocalGroups SR.1.2, ReductiveGroupsPartII RG2.4.4) confirmed; the quoted description is cut inside this roadmap's supplier paragraph and the rest was not read. No seeded-sample target falls in the change. Automatic checks all pass; depcheck 0 problems; lake env lean on Suggested.lean exits 0 with no output.",
+  "text": "517e94f58306fefa"
+ }
+}
