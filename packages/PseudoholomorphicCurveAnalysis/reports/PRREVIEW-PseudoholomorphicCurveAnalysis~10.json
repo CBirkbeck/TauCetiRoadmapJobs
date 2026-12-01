@@ -1,0 +1,16 @@
+{
+ "review": {
+  "status": "needs_changes",
+  "reviewer": "independent-review-PRREVIEW-PseudoholomorphicCurveAnalysis~10",
+  "head": "f9cc0f73425b733d2cd188e9bf63e0ab5ca5b10f",
+  "pr": 3362,
+  "folder": "PseudoholomorphicCurveAnalysis",
+  "date": "2026-11-30",
+  "findings": 1,
+  "blocking": 1,
+  "corrections": 3,
+  "format_notes": 1,
+  "notes": "review of the change against main: 38 changed lines since b8a3244. Checked by computation the new PH5.2 step 'Charts for varying j_m': the divergence form and positivity of A_m, the j_m-holomorphy of u_m + i v_m, uniform Beltrami scale, holomorphic-transition upgrade to C^infinity, pull-back of the equation and Lp bounds. One P2: the primitive of dv_m o j_m needs Omega simply connected (annular witness with period -/+2 pi eps_m + O(eps_m^2)). Three small corrections (u_m used for two maps; uniformity credited to PDE 5.1's global estimate, which states no constant dependence; interior case is Wendl Corollary 2.110) and one format note (Needs line). PDE 4.2 (D17) and 5.1 (E20) resolved on main and at the open PDE head. Seeded sample checked where it falls in the change: 5.2, 2.4, 3.1. Merge base vs head: no layer or heading removed or retitled. Automatic checks all passed; depcheck 0 problems; Suggested.lean unchanged and elaborates with sorry as the only warning. McDuff-Salamon p. 572 not readable.",
+  "text": "25cfe73c4a62468f"
+ }
+}
