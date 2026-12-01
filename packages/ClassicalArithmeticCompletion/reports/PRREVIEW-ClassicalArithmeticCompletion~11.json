@@ -1,0 +1,31 @@
+{
+ "review": {
+  "status": "accepted",
+  "reviewer": "independent-review-PRREVIEW-ClassicalArithmeticCompletion~11",
+  "head": "344f8b70712dbf59a963b15343cf6a4e3b15890a",
+  "pr": 3391,
+  "folder": "ClassicalArithmeticCompletion",
+  "date": "2026-12-01",
+  "findings": 0,
+  "blocking": 0,
+  "corrections": 2,
+  "format_notes": 0,
+  "notes": "incremental re-review of 0 changed lines since 673e3d9. Checked the pull request's title and description against the head (A1 and S17 rows, diff size 20 files +94/-69, merge base, dates of the two predicates, commits since the audit): previous C01 repaired; one small correction, the S17 row does not say that the AdelicAlgebraicGroups consumer row drops §7.26 and AA.3.4. Checked the changed consumer row against §7.26 and this README's six AdelicAlgebraicGroups citations: previous C02 repaired there; one small correction on untouched text (SL1 of a division algebra constructed in §7.26 and in AA.3.4). Resolved AA.1.2, AA.3.4, AA.4.2 and the two qualified declaration names at this head. Seeded sample not opened: no changed passage in the folder. Automatic checks all passed; dependency check 0 problems; Suggested.lean elaborates with 45 sorry warnings and no error, unchanged against main. One question for the human reviewers (the restated Approximation block).",
+  "text": "d09924329b33bc16",
+  "carried": {
+   "from": "344f8b70712dbf59a963b15343cf6a4e3b15890a",
+   "head": "82975692c4656f0dc2ceb15a78d8834980c850e9",
+   "findings": 2,
+   "lines": 7,
+   "folders": [
+    "ClassicalArithmeticCompletion"
+   ],
+   "corrections": true,
+   "onto": "07741620672c134b2fdc9619070f822b3e661be4"
+  },
+  "rewrote": {
+   "from": "d1a78b5b56b4922d",
+   "to": "d5f0857d34e64d99"
+  }
+ }
+}
