@@ -1,0 +1,16 @@
+{
+ "review": {
+  "status": "needs_changes",
+  "reviewer": "independent-review-PRREVIEW-PlanarOrientationDynamics~1",
+  "head": "0c7b22854632cbd74f38b13db30f42864630776c",
+  "pr": 3396,
+  "folder": "PlanarOrientationDynamics",
+  "date": "2026-12-01",
+  "findings": 3,
+  "blocking": 3,
+  "corrections": 3,
+  "format_notes": 2,
+  "notes": "Full review. All 13 sampled targets PO1.1-PO5.2 and the Checks recomputed (adversarial table in the report); no false statement found. README has no source locators (R02); Gaffney et al. 2022 (HAL) and Walker et al. 2022 (arXiv v1) read and compared, Jeffery 1922 unreadable. ExteriorStokesResistance ES7.2 resolves nowhere (R01, P1). Suggested.lean elaborates with 4 sorry warnings only; headlines of PO3.3, PO3.4, PO4.2 and period minimality absent (R03); 5 theorems proved in file (C01). Library citations opened at the pins; PA citations resolved at the open PeriodicAveragingForODEs head. Dependency check: 0 problems. Automatic checks: three import-form failures, real, reported as a format note.",
+  "text": "2485d7e446c65f19"
+ }
+}
