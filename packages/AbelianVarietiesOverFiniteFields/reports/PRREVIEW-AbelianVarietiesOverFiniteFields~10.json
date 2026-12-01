@@ -1,0 +1,24 @@
+{
+ "review": {
+  "status": "accepted",
+  "reviewer": "independent-review-PRREVIEW-AbelianVarietiesOverFiniteFields~10",
+  "head": "7e07ecc15501c44ed7e8b457b5db4738766bf0f8",
+  "pr": 3391,
+  "folder": "AbelianVarietiesOverFiniteFields",
+  "date": "2026-12-01",
+  "findings": 0,
+  "blocking": 0,
+  "corrections": 2,
+  "format_notes": 0,
+  "notes": "review of the change against main: 2 changed lines since e4921d5. Checked: the one changed link (README line 2439) resolves to Completed/GlobalNumberFields Layer 11 on main and at the open GlobalNumberFields revision; all nine relative links resolve; headings and Suggested.lean unchanged since the merge base; pinned Tau Ceti Orders/Gorenstein.lean opened; adversarial rows computed for the changed link and for 8.4 on Z[i], Z[2i] and the cubic regression order; dependency check 0 problems; elaboration gives only the four sorry warnings; the worker's automatic checks all passed. No sampled section lies in changed or affected text, so no source locator was re-read. Two small corrections: the description's insertion/deletion count (64/40 against 60/37 at head), and, in untouched text, the trace-dual criterion credited to a layer that does not state it.",
+  "text": "2208ad22149b63e4",
+  "carried": {
+   "from": "7e07ecc15501c44ed7e8b457b5db4738766bf0f8",
+   "head": "7e07ecc15501c44ed7e8b457b5db4738766bf0f8",
+   "findings": 1,
+   "lines": 0,
+   "folders": [],
+   "corrections": true
+  }
+ }
+}
