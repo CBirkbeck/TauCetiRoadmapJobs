@@ -1,0 +1,16 @@
+{
+ "review": {
+  "status": "accepted",
+  "reviewer": "independent-review-PRREVIEW-AdelicAlgebraicGroups~31",
+  "head": "7e07ecc15501c44ed7e8b457b5db4738766bf0f8",
+  "pr": 3391,
+  "folder": "AdelicAlgebraicGroups",
+  "date": "2026-12-01",
+  "findings": 0,
+  "blocking": 0,
+  "corrections": 2,
+  "format_notes": 0,
+  "notes": "review of the change against main: 2 changed lines since e4921d5. Checked the one changed consumer-table row against ClassicalArithmeticCompletion section 7.44, its Suggested.lean and its supplier contract at this head: the predicate and the semisimple theorem match AA.4.2 (Suggested.lean lines 350 and 375). Previous review: no findings to check. None of the seeded sample (15 sections) falls in the changed text. Automatic checks all passed; dependency check 0 problems, including for the new ClassicalArithmeticCompletion edge to AA.1.2 and AA.4.2; Suggested.lean (unchanged) elaborates with only sorry warnings. Description checked against the head. Overlap check read 8 roadmaps. Two small corrections (supplied-target cell incomplete; untouched section 7.26 clause), no format notes.",
+  "text": "b01631b9d0d16de6"
+ }
+}
