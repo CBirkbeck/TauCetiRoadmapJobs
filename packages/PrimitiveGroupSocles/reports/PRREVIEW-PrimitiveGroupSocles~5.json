@@ -1,0 +1,16 @@
+{
+ "review": {
+  "status": "accepted",
+  "reviewer": "independent-review-PRREVIEW-PrimitiveGroupSocles~5",
+  "head": "6cd482e801d5f58fb581d0abdc5dc0e557b0cf5d",
+  "pr": 3366,
+  "folder": "PrimitiveGroupSocles",
+  "date": "2026-12-01",
+  "findings": 0,
+  "blocking": 0,
+  "corrections": 0,
+  "format_notes": 1,
+  "notes": "incremental re-review of 38 changed lines since c2ee518. Previous R01 (sorry'd definition mulEquivOfNe) repaired by the existence theorem IsMinimalNormal.exists_mulEquiv_of_ne: recomputed (homomorphism identity, A5 x A5 instance, uniqueness), elaborated type compared with README 2.2, one-tactic probe (simp, infer_instance, aesop, refl witness) does not close it. Previous N01 repaired, N02 partly (format note N01). Automatic checks all passed; lake env lean of Suggested.lean: 32 sorry warnings only, no sorry'd data, no set_option; depcheck 0 problems; no change outside the folder; title and description agree with the head. No cited source is legally readable: 0 locators verified against text (see Not verifiable and For the human reviewers).",
+  "text": "d85f2d21d0df044f"
+ }
+}
