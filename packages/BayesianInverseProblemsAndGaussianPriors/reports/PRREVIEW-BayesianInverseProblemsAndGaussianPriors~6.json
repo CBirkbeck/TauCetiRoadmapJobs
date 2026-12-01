@@ -1,0 +1,16 @@
+{
+ "review": {
+  "status": "accepted",
+  "reviewer": "independent-review-PRREVIEW-BayesianInverseProblemsAndGaussianPriors~6",
+  "head": "26560d56b3acb863441283204a9a492821c825bb",
+  "pr": 3261,
+  "folder": "BayesianInverseProblemsAndGaussianPriors",
+  "date": "2026-12-01",
+  "findings": 0,
+  "blocking": 0,
+  "corrections": 0,
+  "format_notes": 0,
+  "notes": "incremental re-review of 10 changed lines since 69b66ff: one README paragraph naming Statlib as a related library. Its claims were checked against the Statlib repository at commit 8c95743 (the two files named, the definition of its squared Hellinger distance, the licence) and against 1.2 (Gaussian shift instances computed); all hold. The previous review had no findings, corrections or notes to account for. No statement of the README or Suggested.lean changed; Suggested.lean elaborates at the pins with 25 sorry warnings and nothing else. The worker's build failure came from unreadable objects in the shared Mathlib build while other jobs rebuilt it and is set aside. Dependency check: 0 problems, no UPWARD or CYCLE. The pull request's description already states the change. Su, LPS and DPZ remain unread.",
+  "text": "484b07a52af7b37f"
+ }
+}
