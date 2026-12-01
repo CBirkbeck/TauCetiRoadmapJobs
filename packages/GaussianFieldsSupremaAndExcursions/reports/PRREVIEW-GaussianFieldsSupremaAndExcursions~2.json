@@ -1,0 +1,16 @@
+{
+ "review": {
+  "status": "accepted",
+  "reviewer": "independent-review-PRREVIEW-GaussianFieldsSupremaAndExcursions~2",
+  "head": "f79fa6193ba95610f42dc097e760c306fb174ab3",
+  "pr": 3385,
+  "folder": "GaussianFieldsSupremaAndExcursions",
+  "date": "2026-12-01",
+  "findings": 0,
+  "blocking": 0,
+  "corrections": 0,
+  "format_notes": 0,
+  "notes": "incremental re-review of 135 changed lines since d7045e7. Checked: the repairs of R01, R02, C01, C02, N01, N02 of the previous report, each recomputed (1.2 third conjunct with the second-order hypothesis, the three other conjuncts for an arbitrary field, the new negative control on Option R, the uncentred form of 2.2 by splitting off the mean, the new Check of 2.2, the Summary against 4.3, the gradient bound of 6.4 and its citation of SecondOrderRandomFields 1.5 on main, the ball of 5.3). Elaboration of Suggested.lean at the pins: exit 0, 28 sorry warnings only; #check of the two changed theorems; one-tactic probe on both, neither closes. Automatic checks pass; dependency check 0 problems, no UPWARD or CYCLE line (the roadmap is not in the merge order yet). Pull-request text agrees with the head. No source text could be read legally (as in the previous review), so no locator of the seeded sample was verified against a source; reported to the human reviewers.",
+  "text": "5c7baa71c38bfa28"
+ }
+}
