@@ -1,0 +1,16 @@
+{
+ "review": {
+  "status": "accepted",
+  "reviewer": "independent-review-PRREVIEW-SpatialLinearPredictionAndLikelihood~2",
+  "head": "1c27b8a466f28463bee253dfda3817d02ace02fc",
+  "pr": 3386,
+  "folder": "SpatialLinearPredictionAndLikelihood",
+  "date": "2026-12-01",
+  "findings": 0,
+  "blocking": 0,
+  "corrections": 0,
+  "format_notes": 1,
+  "notes": "Full re-review. The previous review's six small corrections and one format note are all repaired. Adversarial pass over every statement with degenerate cases (empty index sets, p = 0, q = 0, q = n, singular covariance, non-CND kernel, bounded sample sizes); over 45 numerical Checks recomputed and agreeing; all 15 sampled targets checked mathematically, none against its source text, since none of the eight cited works could be read legally (listed under Not verifiable). Elaboration: 51 sorry warnings only; 79 elaborated signatures compared with the README; one-tactic probe closes none of the 51 theorems. Dependency check: 0 problems; 14 supplier citations and six local copies resolved on main and at the open revisions; no change outside the folder. One automatic form check set aside as a false positive (section comment over the #check pins). Human reviewers: sources untested, self-strengthened Mardia-Marshall hypotheses, reuse of the author's Apache-2.0 lean-MSSS statements, no source manifest.",
+  "text": "9f1c6b9e8c4800bb"
+ }
+}
