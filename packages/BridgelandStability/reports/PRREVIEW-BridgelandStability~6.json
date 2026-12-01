@@ -1,0 +1,16 @@
+{
+ "review": {
+  "status": "needs_changes",
+  "reviewer": "independent-review-PRREVIEW-BridgelandStability~6",
+  "head": "bad54a35a90a2ce51111213400d8348cafe4ad41",
+  "pr": 3351,
+  "folder": "BridgelandStability",
+  "date": "2026-12-01",
+  "findings": 1,
+  "blocking": 1,
+  "corrections": 1,
+  "format_notes": 1,
+  "notes": "Full review. Seeded sample (0.1-0.4, 2.2, 3.2-3.4, 4.1, 4.3, 5.2, 7.1-7.3, 8.1) and every other section recomputed; 34 locators read in Bridgeland 2007 and 2008, Bayer 2019, Bayer-Macri-Stellari 2016 and Huybrechts 2014 (fetched through the sources service, which recorded the five entries in the package manifest); Happel-Reiten-Smalo unread. 31 library declarations opened at the pins; cross-roadmap citations resolved on main. Automatic checks all passed; depcheck 0 problems; Suggested.lean elaborates with sorry as the only warning; one-tactic probe closes nothing. R01 (P2): the 8.1 flagship calculation is statable at the pins (a statement was elaborated on a scratch copy, after building two pinned Tau Ceti modules) but absent from Suggested.lean. Previous review's C01 and N01 repaired.",
+  "text": "1081f1d6293a4cf2"
+ }
+}

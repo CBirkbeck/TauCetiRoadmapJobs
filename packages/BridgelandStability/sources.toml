@@ -1,0 +1,92 @@
+schema = "tauceti-roadmap-sources/v1"
+roadmap = "BridgelandStability"
+
+[[source]]
+id = "Bayer2019"
+authors = "Arend Bayer"
+title = "A short proof of the deformation property of Bridgeland stability conditions"
+year = 2016
+arxiv = "1606.02169v3"
+locator_scheme = "theorem"
+locator = "Theorem 1.2"
+url = "https://arxiv.org/abs/1606.02169v3"
+fetched_from = "https://arxiv.org/pdf/1606.02169v3"
+fetched_at = "2026-12-01T15:15:02Z"
+sha256 = "c60758aee9e0727c5618a34b6cd8e3d4e8a533a675b6f8336b5fa51c3b243210"
+licence_class = "open-repository"
+status = "certified"
+accessed = "2026-12-01"
+version_note = "arXiv v3"
+cited_for = ["review"]
+
+[[source]]
+id = "Bridgeland2007"
+authors = "Tom Bridgeland"
+title = "Stability conditions on triangulated categories"
+year = 2002
+arxiv = "math/0212237v3"
+locator_scheme = "theorem"
+locator = "Theorem 1.2"
+url = "https://arxiv.org/abs/math/0212237v3"
+fetched_from = "https://arxiv.org/pdf/math/0212237v3"
+fetched_at = "2026-12-01T15:15:08Z"
+sha256 = "b89ccebefa07d6176c9a64771c0dacb2639179f8f6aa351f63b5c4510d252fb9"
+licence_class = "open-repository"
+status = "certified"
+accessed = "2026-12-01"
+version_note = "arXiv v3"
+cited_for = ["review"]
+
+[[source]]
+id = "BridgelandK3"
+authors = "Tom Bridgeland"
+title = "Stability conditions on K3 surfaces"
+year = 2003
+arxiv = "math/0307164v2"
+locator_scheme = "theorem"
+locator = "Proposition 9.3"
+url = "https://arxiv.org/abs/math/0307164v2"
+fetched_from = "https://arxiv.org/pdf/math/0307164v2"
+fetched_at = "2026-12-01T15:15:14Z"
+sha256 = "75d7a95d1d6b1fb5e9a869650ae1e24c200819bcf4484078a6ccf92a73bee5df"
+licence_class = "open-repository"
+status = "certified"
+accessed = "2026-12-01"
+version_note = "arXiv v2"
+cited_for = ["review"]
+
+[[source]]
+id = "BMS2016"
+authors = "Arend Bayer, Emanuele Macrì, Paolo Stellari"
+title = "The Space of Stability Conditions on Abelian Threefolds, and on some Calabi-Yau Threefolds"
+year = 2014
+arxiv = "1410.1585v2"
+locator_scheme = "theorem"
+locator = "Proposition A.5"
+url = "https://arxiv.org/abs/1410.1585v2"
+fetched_from = "https://arxiv.org/pdf/1410.1585v2"
+fetched_at = "2026-12-01T15:15:21Z"
+sha256 = "9347d9e725469c753425ff9505edbfcd0f452bf0ce2004991398c6972303ebdd"
+licence_class = "open-repository"
+status = "certified"
+accessed = "2026-12-01"
+version_note = "arXiv v2"
+cited_for = ["review"]
+
+[[source]]
+id = "Huybrechts2014"
+authors = "Daniel Huybrechts"
+title = "Introduction to stability conditions"
+year = 2011
+arxiv = "1111.1745v2"
+locator_scheme = "theorem"
+locator = "Proposition 1.17"
+url = "https://arxiv.org/abs/1111.1745v2"
+fetched_from = "https://arxiv.org/pdf/1111.1745v2"
+fetched_at = "2026-12-01T15:15:27Z"
+sha256 = "f818da806d855bff31ce66b9f79cb43d408d53191fe06af8003a1ab40f179601"
+licence_class = "open-repository"
+status = "certified"
+accessed = "2026-12-01"
+version_note = "arXiv v2"
+cited_for = ["review"]
