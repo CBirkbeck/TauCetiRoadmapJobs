@@ -1,0 +1,24 @@
+{
+ "review": {
+  "status": "accepted",
+  "reviewer": "independent-review-PRREVIEW-ClassicalArithmeticCompletion~10",
+  "head": "673e3d9b3728424ef311539996b509bfdb677ac8",
+  "pr": 3391,
+  "folder": "ClassicalArithmeticCompletion",
+  "date": "2026-12-01",
+  "findings": 0,
+  "blocking": 0,
+  "corrections": 2,
+  "format_notes": 0,
+  "notes": "review of the change against main: 15 changed lines since e4921d5. Checked the previous review's remarks (R01, C01, N01 repaired; C02 untouched text, carried), the changed passages of section 7.44, its Needs line, the Layer 7 scope paragraph, the new AdelicAlgebraicGroups contract and the ownership-index rows against AdelicAlgebraicGroups AA.1.2 and AA.4.2, both Suggested.lean files and the pinned Tau Ceti point topology; 11 table rows with computed values. Seeded sample: none of the 15 targets lies in the change, locators not opened. Automatic checks all passed; depcheck 0 problems; elaboration exit 0 with 45 sorry warnings. Two small corrections: the description is written for the earlier head; untouched text of section 7.26 against AA.3.4.",
+  "text": "95ee162cd9830ac7",
+  "carried": {
+   "from": "673e3d9b3728424ef311539996b509bfdb677ac8",
+   "head": "673e3d9b3728424ef311539996b509bfdb677ac8",
+   "findings": 1,
+   "lines": 0,
+   "folders": [],
+   "corrections": true
+  }
+ }
+}
