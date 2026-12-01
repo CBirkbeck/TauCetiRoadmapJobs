@@ -1,0 +1,27 @@
+{
+ "review": {
+  "status": "accepted",
+  "reviewer": "independent-review-PRREVIEW-LocalVariationalFieldTheory~5",
+  "head": "82975692c4656f0dc2ceb15a78d8834980c850e9",
+  "pr": 3391,
+  "folder": "LocalVariationalFieldTheory",
+  "date": "2026-12-01",
+  "findings": 0,
+  "blocking": 0,
+  "corrections": 3,
+  "format_notes": 0,
+  "notes": "incremental re-review of 2 changed lines since 673e3d9. Checked: the six repaired link fragments of the Downstream consumers paragraph against the target headings on main, at this head and at the open RelativisticQuantumFieldTheory revision (all resolve; link texts agree with the target layers); all 29 relative links of the README (3 stale fragments remain in untouched text); the previous review's four small corrections (one repaired, three carried); the pull request's title and description against the 6-line change of this folder and the 20-file change (agree); automatic checks all passed; dependency check 0 problems, no UPWARD or CYCLE; Suggested.lean elaborates with four sorry warnings only. Seeded source sample lies in untouched text and was not re-read; Anderson's text not read (licence question for the human reviewers).",
+  "text": "16f750bd8dd29870",
+  "carried": {
+   "from": "82975692c4656f0dc2ceb15a78d8834980c850e9",
+   "head": "80333b9e9017416296aaf4f8ccceb99027c9b717",
+   "findings": 3,
+   "lines": 55,
+   "folders": [
+    "LocalVariationalFieldTheory"
+   ],
+   "corrections": true,
+   "onto": "02bb88d543c276021aa57161ac7d52b6bcd816e8"
+  }
+ }
+}
