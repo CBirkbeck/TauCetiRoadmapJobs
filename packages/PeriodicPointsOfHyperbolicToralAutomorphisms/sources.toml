@@ -1,0 +1,41 @@
+schema = "tauceti-roadmap-sources/v1"
+roadmap = "PeriodicPointsOfHyperbolicToralAutomorphisms"
+
+[[source]]
+id = "LSV"
+authors = "Douglas Lind, Klaus Schmidt, Evgeny Verbitskiy"
+title = "Homoclinic points, atoral polynomials, and periodic points of algebraic Z^d-actions"
+year = 2011
+venue = "Ergodic Theory & Dynam. Systems 33 (2013), No. 4, 1060-1081"
+arxiv = "1108.4989v2"
+locator_scheme = "theorem"
+locator = "Example 4.1"
+url = "https://arxiv.org/abs/1108.4989v2"
+fetched_from = "https://arxiv.org/pdf/1108.4989v2"
+fetched_at = "2026-12-01T00:24:57Z"
+sha256 = "a42ab4f1b83e6b026e0cb99067901d75150a71bda59a272c0b52858643b3d669"
+licence_class = "open-repository"
+status = "certified"
+accessed = "2026-12-01"
+version_note = "arXiv v2"
+cited_for = ["4.1"]
+
+[[source]]
+id = "BRW"
+authors = "Michael Baake, John A. G. Roberts, Alfred Weiss"
+title = "Periodic orbits of linear endomorphisms on the 2-torus and its lattices"
+year = 2008
+venue = "Nonlinearity 21 (2008) 2427-2446"
+doi = "10.1088/0951-7715/21/10/012"
+arxiv = "0808.3489v1"
+locator_scheme = "theorem"
+locator = "Example 2"
+url = "https://arxiv.org/abs/0808.3489v1"
+fetched_from = "https://arxiv.org/pdf/0808.3489v1"
+fetched_at = "2026-12-01T00:25:03Z"
+sha256 = "752e1569d9cff485589cef0389b21245922357f4c61b706ba14b754a434fdce6"
+licence_class = "open-repository"
+status = "certified"
+accessed = "2026-12-01"
+version_note = "arXiv v1"
+cited_for = ["2.2"]
