@@ -1,0 +1,16 @@
+{
+ "review": {
+  "status": "accepted",
+  "reviewer": "independent-review-PRREVIEW-FunctorOfPoints~11",
+  "head": "f06817bd80128ad812735c635e2677f72160de21",
+  "pr": 2465,
+  "folder": "FunctorOfPoints",
+  "date": "2026-12-01",
+  "findings": 0,
+  "blocking": 0,
+  "corrections": 0,
+  "format_notes": 0,
+  "notes": "incremental re-review of 15 changed lines since 37a2358. Checked: the three previous remarks (R01 set_option removed and erw used, C01 README and docstring say naturality and invertibility hold by construction, N01 long line broken), all repaired; Suggested.lean elaborated at the pins with sorry the only warning (23 admitted theorems), no set_option, no line over 100 characters; elaborated types of the four descent-comparison declarations keep their binders; dependency check 0 problems, no UPWARD or CYCLE; no change outside the folder; pull request text agrees with the head. No sampled source target lies in the changed passages. Six backticked-name hits of the automatic checks set aside as false positives (two library names, four declared proposed names).",
+  "text": "3fdda31751fdda9c"
+ }
+}
