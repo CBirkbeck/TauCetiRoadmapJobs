@@ -165,3 +165,40 @@ status = "certified"
 accessed = "2026-11-19"
 version_note = "arXiv v7; numbering as in arXiv v7"
 cited_for = ["6.5"]
+
+[[source]]
+id = "MOS2009"
+authors = "Volodymyr Mazorchuk, Serge Ovsienko, Catharina Stroppel"
+title = "Quadratic duals, Koszul dual functors, and applications"
+year = 2006
+venue = "Trans. Amer. Math. Soc. 361 (2009), no. 3, 1129-1172"
+arxiv = "math/0603475v3"
+locator_scheme = "theorem"
+locator = "Theorem 12"
+url = "https://arxiv.org/abs/math/0603475v3"
+fetched_from = "https://arxiv.org/pdf/math/0603475v3"
+fetched_at = "2026-11-30T23:55:29Z"
+sha256 = "eb93ac6838e806eae36ce7a44198c03e856ccccdc75cfd35788663494596152c"
+licence_class = "open-repository"
+status = "certified"
+accessed = "2026-11-30"
+version_note = "arXiv v3"
+cited_for = ["11.2a"]
+
+[[source]]
+id = "LPWZ2009"
+authors = "D. -M. Lu, J. H. Palmieri, Q. -S. Wu, J. J. Zhang"
+title = "A-infinity structure on Ext-algebras"
+year = 2006
+arxiv = "math/0606144v1"
+locator_scheme = "theorem"
+locator = "Theorem A"
+url = "https://arxiv.org/abs/math/0606144v1"
+fetched_from = "https://arxiv.org/pdf/math/0606144v1"
+fetched_at = "2026-11-30T23:55:34Z"
+sha256 = "f0f633eb09f00d0595ae8138f048bc4ea84ee458cc3fd92682869029ab079e23"
+licence_class = "open-repository"
+status = "certified"
+accessed = "2026-11-30"
+version_note = "arXiv v1"
+cited_for = ["11 Examples"]
