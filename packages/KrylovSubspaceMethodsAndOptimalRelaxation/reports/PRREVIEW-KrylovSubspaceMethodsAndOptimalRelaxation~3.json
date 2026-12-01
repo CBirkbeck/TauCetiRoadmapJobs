@@ -1,0 +1,16 @@
+{
+ "review": {
+  "status": "accepted",
+  "reviewer": "independent-review-PRREVIEW-KrylovSubspaceMethodsAndOptimalRelaxation~3",
+  "head": "8dc72083f81ef91da0df884ea8d2c53be066d0e8",
+  "pr": 3320,
+  "folder": "KrylovSubspaceMethodsAndOptimalRelaxation",
+  "date": "2026-12-01",
+  "findings": 0,
+  "blocking": 0,
+  "corrections": 1,
+  "format_notes": 1,
+  "notes": "incremental re-review of 0 changed lines since 8dc7208; this round read the pull request's title and description against the head: supplier sections resolved on main and at the two open heads (20 citations), the 17 copied definitions compared with their owners (identical), the counts of sorry (28) and proved Checks (5), the pins and imports; one small correction (the consuming sections named for the two open suppliers) and one format note (the Needs line of 5.4). No seeded-sample target falls in a changed passage. Automatic checks all passed, dependency check 0 problems, Suggested.lean elaborates with sorry the only warning (28). Adversarial row computed for 5.4 at n = 2.",
+  "text": "07bdd4b7929f6120"
+ }
+}
