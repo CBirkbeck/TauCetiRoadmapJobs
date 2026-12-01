@@ -1,0 +1,33 @@
+{
+ "review": {
+  "status": "accepted",
+  "reviewer": "independent-review-PRREVIEW-IntegralHeckeAndGaloisDeterminants~12",
+  "head": "82975692c4656f0dc2ceb15a78d8834980c850e9",
+  "pr": 3391,
+  "folder": "IntegralHeckeAndGaloisDeterminants",
+  "date": "2026-12-01",
+  "findings": 0,
+  "blocking": 0,
+  "corrections": 1,
+  "format_notes": 1,
+  "notes": "incremental re-review of 0 changed lines since 673e3d9; this round read the pull request's title and description against the head: the B2 row, the file counts (20 files: 18 READMEs and two Suggested.lean files of other folders) and the statements about this folder agree with it; the previous report had no findings and its correction on the description's line counts is repaired. Recomputed the absolute-irreducibility comparison with ArithmeticGaloisRepresentations 1.7 on Q8 (rational quaternion and complex 2-dimensional representations), resolved the two cross-roadmap citations, all automatic checks passed, depcheck 0 problems, Suggested.lean elaborates with 20 sorry warnings only. One small correction (SemisimpleAlgebras anchor, untouched text) and one format note carried.",
+  "text": "16f750bd8dd29870",
+  "carried": {
+   "from": "82975692c4656f0dc2ceb15a78d8834980c850e9",
+   "head": "82975692c4656f0dc2ceb15a78d8834980c850e9",
+   "findings": 1,
+   "lines": 0,
+   "folders": [],
+   "corrections": true
+  },
+  "deferred": [
+   {
+    "id": "D01",
+    "severity": "",
+    "title": "C01: The open revision of SemisimpleAlgebras has to add the line `<a id=\"layer-0-the-jacobson-radical-and-the-semisimplicity-criterion-supporting-api-optional\"></a>` before its renamed heading `## Lay",
+    "where": "SemisimpleAlgebras revision keeps its old Layer 0 anchor before the renamed heading",
+    "raised": "PRREVIEW-IntegralHeckeAndGaloisDeterminants~12"
+   }
+  ]
+ }
+}
