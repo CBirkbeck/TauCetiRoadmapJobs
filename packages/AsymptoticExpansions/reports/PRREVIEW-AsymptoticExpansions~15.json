@@ -1,0 +1,30 @@
+{
+ "review": {
+  "status": "accepted",
+  "reviewer": "independent-review-PRREVIEW-AsymptoticExpansions~15",
+  "head": "344f8b70712dbf59a963b15343cf6a4e3b15890a",
+  "pr": 3391,
+  "folder": "AsymptoticExpansions",
+  "date": "2026-12-01",
+  "findings": 0,
+  "blocking": 0,
+  "corrections": 2,
+  "format_notes": 0,
+  "notes": "incremental re-review of 0 changed lines since 7e07ecc; this round checked the pull request's title and description against the head (E4 row, target statement, shared-folder order right; diff totals stale: 94/69 not 88/59, C01). Previous review had no finding; its small correction on untouched text is kept as C02 (Lean probe rerun: rfl times out, simp only [neg_mul] closes). Pinned Mathlib and Tau Ceti searched for the Laplace names (none); Mathlib pull request 40582 open at 90482cd; Check of 3.3 recomputed at x = 10. Automatic checks all passed; depcheck 0 problems, no UPWARD or CYCLE; Suggested.lean elaborates with 39 sorry warnings only. No seeded-sample target lies in a changed passage.",
+  "text": "56141c3a036ffbb7",
+  "carried": {
+   "from": "344f8b70712dbf59a963b15343cf6a4e3b15890a",
+   "head": "07741620672c134b2fdc9619070f822b3e661be4",
+   "findings": 2,
+   "lines": 6,
+   "folders": [
+    "AsymptoticExpansions"
+   ],
+   "corrections": true
+  },
+  "rewrote": {
+   "from": "d09924329b33bc16",
+   "to": "ab891b4c28f1087c"
+  }
+ }
+}
