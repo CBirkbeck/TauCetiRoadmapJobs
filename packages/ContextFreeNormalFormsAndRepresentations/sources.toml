@@ -1,0 +1,15 @@
+schema = "tauceti-roadmap-sources/v1"
+roadmap = "ContextFreeNormalFormsAndRepresentations"
+
+[[source]]
+id = "ABB1997"
+locator_scheme = "theorem"
+locator = "Theorem 4.3"
+url = "http://www-igm.univ-mlv.fr/~berstel/Articles/1997CFLPDA.pdf"
+fetched_from = "http://www-igm.univ-mlv.fr/~berstel/Articles/1997CFLPDA.pdf"
+fetched_at = "2026-12-01T07:00:14Z"
+sha256 = "937f794b84683e7fd541a3a4c9ad36758e428b7a7167c3a5405e0aadd7f02695"
+licence_class = "author-page"
+status = "certified"
+accessed = "2026-12-01"
+cited_for = ["4.3"]
