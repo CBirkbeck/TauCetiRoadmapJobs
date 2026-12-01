@@ -1,0 +1,24 @@
+{
+ "review": {
+  "status": "accepted",
+  "reviewer": "independent-review-PRREVIEW-HilbertModularSurfaces~9",
+  "head": "673e3d9b3728424ef311539996b509bfdb677ac8",
+  "pr": 3391,
+  "folder": "HilbertModularSurfaces",
+  "date": "2026-12-01",
+  "findings": 0,
+  "blocking": 0,
+  "corrections": 1,
+  "format_notes": 0,
+  "notes": "review of the change against main: 6 changed lines since e4921d5. Checked: the three relinked rows of Scope and ownership (links resolve under Completed/, GlobalNumberFields Layers 2 and 11 and AnalyticToricGeometry Layers 0, 2, 3 exist with the stated subjects, also at the open GlobalNumberFields revision); 14 Tau Ceti declarations at the pin; the narrow class group exact sequence computed for Q(sqrt 3), Q(sqrt 5), Q(sqrt 2) against the README's class numbers; sampled section 0.2 against lmfdb-component line 90 (other sampled targets lie in untouched, unaffected text); layers at merge base and head identical; automatic checks all passed; depcheck 0 problems; Suggested.lean elaborates with sorry the only warning; previous review had no open finding. One small correction: the description's insertion and deletion count is out of date (64/40 at this head).",
+  "text": "95ee162cd9830ac7",
+  "carried": {
+   "from": "673e3d9b3728424ef311539996b509bfdb677ac8",
+   "head": "673e3d9b3728424ef311539996b509bfdb677ac8",
+   "findings": 1,
+   "lines": 0,
+   "folders": [],
+   "corrections": true
+  }
+ }
+}
