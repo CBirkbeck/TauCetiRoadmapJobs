@@ -1,0 +1,38 @@
+schema = "tauceti-roadmap-sources/v1"
+roadmap = "PlanarDeformingSwimmers"
+
+[[source]]
+id = "Gaffney2022"
+authors = "Eamonn A. Gaffney, Mohit P. Dalwadi, Clément Moreau, Kenta Ishimoto, Benjamin J. Walker"
+title = "Canonical orbits for rapidly deforming planar microswimmers in shear flow"
+year = 2022
+venue = "Physical Review Fluids 7"
+doi = "10.1103/PhysRevFluids.7.L022101"
+locator_scheme = "equation"
+locator = "(1)-(5); SI (7)-(21)"
+url = "https://hal.science/hal-05050448v1"
+fetched_from = "https://hal.science/hal-05050448/document"
+fetched_at = "2026-12-01T15:51:13Z"
+sha256 = "4ad5b7a27cd4a7217f1ef754d86927252520a5ed3ff0c86bb919a045f7705434"
+licence_class = "open-repository"
+status = "certified"
+accessed = "2026-12-01"
+cited_for = ["PS2-PS5"]
+
+[[source]]
+id = "Walker2022"
+authors = "Benjamin J. Walker, Kenta Ishimoto, Eamonn A. Gaffney, Clément Moreau, Mohit P. Dalwadi"
+title = "Effects of rapid yawing on simple swimmer models and planar Jeffery's orbits"
+year = 2022
+venue = "Physical Review Fluids 7"
+doi = "10.1103/PhysRevFluids.7.023101"
+locator_scheme = "section"
+locator = "Appendix C"
+url = "https://hal.science/hal-05050439v1"
+fetched_from = "https://hal.science/hal-05050439/document"
+fetched_at = "2026-12-01T15:51:33Z"
+sha256 = "845d32bd17520274cf2b40d2aebfda45b37432ec109cf1a631a4a604d1bbc5d9"
+licence_class = "open-repository"
+status = "certified"
+accessed = "2026-12-01"
+cited_for = ["PS3.1"]
