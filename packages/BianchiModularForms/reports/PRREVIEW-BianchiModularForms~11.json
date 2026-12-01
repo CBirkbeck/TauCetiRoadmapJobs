@@ -1,0 +1,16 @@
+{
+ "review": {
+  "status": "accepted",
+  "reviewer": "independent-review-PRREVIEW-BianchiModularForms~11",
+  "head": "673e3d9b3728424ef311539996b509bfdb677ac8",
+  "pr": 3391,
+  "folder": "BianchiModularForms",
+  "date": "2026-12-01",
+  "findings": 0,
+  "blocking": 0,
+  "corrections": 0,
+  "format_notes": 0,
+  "notes": "review of the change against main: 2 changed lines since e4921d5. The one changed line (README 2478) repoints the global-number-fields link to Completed/GlobalNumberFields/README.md; the target exists, Layers 2 and 9 there and the nine named Tau Ceti declarations resolve at the pin. Folder identical to the head the previous review accepted. Automatic checks all passed; depcheck 0 problems (no UPWARD/CYCLE); Suggested.lean elaborates with only two sorry warnings; no change outside the pull request's own 18 folders; no seeded-sample target falls in the changed or affected text; description agrees with the head.",
+  "text": "95ee162cd9830ac7"
+ }
+}
