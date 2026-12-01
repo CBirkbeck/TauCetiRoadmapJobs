@@ -1,0 +1,16 @@
+{
+ "review": {
+  "status": "accepted",
+  "reviewer": "independent-review-PRREVIEW-BodiesOfConstantWidth~3",
+  "head": "8b4ce1626fb7d742264c4b704a922361998ee820",
+  "pr": 3360,
+  "folder": "BodiesOfConstantWidth",
+  "date": "2026-11-30",
+  "findings": 0,
+  "blocking": 0,
+  "corrections": 2,
+  "format_notes": 3,
+  "notes": "Full re-review. Earlier R01 (inputs of 2.3 unowned) and C01 (Jung owner) repaired; earlier N01 not taken up. All twelve sampled targets (1.1-1.5, 2.1-2.7) recomputed at degenerate cases (w<0, w=0, zero space, n=1,3,4, empty set, non-convex K) with values in the table; routes of 2.4-2.6 rederived by hand (difference quotients, variation-of-constants identity, gluing and the 2*pi/n bound, disc intersection in step 5); 22 Hynd locators read in the arXiv v2 text and Harrell Corollary 2; 43 Mathlib and 2 Tau Ceti names elaborated at the pin; supplier sections of MeanWidthAndCauchyFormulas, ConvexAnalysisAndDuality and TopologicalDataAnalysis resolved on main; dependency check 0 problems; Suggested.lean elaborates with 12 sorry warnings only; one-tactic probes close none of the 12 theorems; automatic checks all passed, none set aside. Small corrections: an Example sentence drops 'convex'; step 4 of 2.6 rests on Hynd's (3.1), unproved in the source (argument supplied). Nine source issues recorded.",
+  "text": "46a0939add9a4abf"
+ }
+}
