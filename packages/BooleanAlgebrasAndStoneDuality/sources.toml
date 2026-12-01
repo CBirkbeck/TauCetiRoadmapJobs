@@ -1,0 +1,38 @@
+schema = "tauceti-roadmap-sources/v1"
+roadmap = "BooleanAlgebrasAndStoneDuality"
+
+[[source]]
+id = "GvG"
+authors = "Mai Gehrke, Sam van Gool"
+title = "Topological Duality for Distributive Lattices: Theory and Applications"
+year = 2022
+arxiv = "2203.03286v5"
+locator_scheme = "theorem"
+locator = "Cor. 3.43"
+url = "https://arxiv.org/abs/2203.03286v5"
+fetched_from = "https://arxiv.org/pdf/2203.03286v5"
+fetched_at = "2026-12-01T17:08:40Z"
+sha256 = "23dc86f73e765d9dd0765566943a35961b56175e443e11a2ecd9c29142be7312"
+licence_class = "open-repository"
+status = "certified"
+accessed = "2026-12-01"
+version_note = "arXiv v5"
+cited_for = ["2.1"]
+
+[[source]]
+id = "MW"
+authors = "Tonatiuh Matos-Wiederhold"
+title = "An alternative to back-and-forth"
+year = 2020
+arxiv = "2008.07460v1"
+locator_scheme = "section"
+locator = "§4"
+url = "https://arxiv.org/abs/2008.07460v1"
+fetched_from = "https://arxiv.org/pdf/2008.07460v1"
+fetched_at = "2026-12-01T17:08:43Z"
+sha256 = "b003390226369dc689208ad5a06b6c4166c42d8a6781ed3e5b66b2047188c3a4"
+licence_class = "open-repository"
+status = "certified"
+accessed = "2026-12-01"
+version_note = "arXiv v1"
+cited_for = ["4.3"]
