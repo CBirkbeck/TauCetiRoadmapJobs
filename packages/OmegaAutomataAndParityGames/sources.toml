@@ -1,0 +1,58 @@
+schema = "tauceti-roadmap-sources/v1"
+roadmap = "OmegaAutomataAndParityGames"
+
+[[source]]
+id = "Wilke"
+authors = "Thomas Wilke"
+title = "ω-Automata"
+year = 2016
+arxiv = "1609.03062v1"
+locator_scheme = "theorem"
+locator = "Theorem 5"
+url = "https://arxiv.org/abs/1609.03062v1"
+fetched_from = "https://arxiv.org/pdf/1609.03062v1"
+fetched_at = "2026-12-01T02:19:05Z"
+sha256 = "39b0187c170fe9ac29fdc1ef73dd04ee798dc93b2bf3c1e12fce5ec4b47a6e32"
+licence_class = "open-repository"
+status = "certified"
+accessed = "2026-12-01"
+version_note = "arXiv v1"
+cited_for = ["3.1"]
+
+[[source]]
+id = "LeRoux"
+authors = "Stephane Le Roux"
+title = "Memoryless Determinacy of Infinite Parity Games: Another Simple Proof"
+year = 2018
+arxiv = "1803.00655v2"
+locator_scheme = "theorem"
+locator = "Theorem 3"
+url = "https://arxiv.org/abs/1803.00655v2"
+fetched_from = "https://arxiv.org/pdf/1803.00655v2"
+fetched_at = "2026-12-01T02:19:11Z"
+sha256 = "7495548ae9646f9010bcc98d3f58568b9eb77747c8c9167d44ed20a50ece00b1"
+licence_class = "open-repository"
+status = "certified"
+accessed = "2026-12-01"
+version_note = "arXiv v2"
+cited_for = ["1.2"]
+
+[[source]]
+id = "CCFL"
+authors = "Antonio Casares, Thomas Colcombet, Nathanaël Fijalkow, Karoliina Lehtinen"
+title = "From Muller to Parity and Rabin Automata: Optimal Transformations Preserving (History) Determinism"
+year = 2023
+venue = "TheoretiCS, Volume 3 (April 24, 2024) theoretics:11336"
+doi = "10.46298/theoretics.24.12"
+arxiv = "2305.04323v3"
+locator_scheme = "section"
+locator = "Section 2.2"
+url = "https://arxiv.org/abs/2305.04323v3"
+fetched_from = "https://arxiv.org/pdf/2305.04323v3"
+fetched_at = "2026-12-01T02:19:23Z"
+sha256 = "1bc832ef63a2e79ae1eb05735cf963869f1d39d6cf6f6e3b0d34a204af36093f"
+licence_class = "open-repository"
+status = "certified"
+accessed = "2026-12-01"
+version_note = "arXiv v3"
+cited_for = ["3.3"]
