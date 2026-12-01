@@ -1,0 +1,16 @@
+{
+ "review": {
+  "status": "accepted",
+  "reviewer": "independent-review-PRREVIEW-MathematicalStatisticsAsymptotic~10",
+  "head": "7e07ecc15501c44ed7e8b457b5db4738766bf0f8",
+  "pr": 3391,
+  "folder": "MathematicalStatisticsAsymptotic",
+  "date": "2026-12-01",
+  "findings": 0,
+  "blocking": 0,
+  "corrections": 1,
+  "format_notes": 0,
+  "notes": "review of the change against main: 5 changed lines since e4921d5. Checked the rewritten Bahadur-Kiefer boundary item against LawOfTheIteratedLogarithm (overview, 2.1, 2.2, 3.1, 3.2, scope) and StochasticCalculus 6.3 (brownian_lil) on main and at this head, against 5.8 of this README, and against the pinned Mathlib and Tau Ceti (no probabilistic law of the iterated logarithm). Adversarial rows computed for the changed clauses, the Kiefer constant and 5.8. Seeded sample: no sampled section in or affected by the change; 0 locators rechecked. The previous review raised no finding. Dependency check 0 problems; worker gate passed; local rerun flags only the PR's own seventeen other folders (false positive); lake env lean exit 0, 87 sorry warnings only. One small correction: the description's diff size (64/40) against the head's 60/37.",
+  "text": "2208ad22149b63e4"
+ }
+}
