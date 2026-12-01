@@ -1,0 +1,16 @@
+{
+ "review": {
+  "status": "accepted",
+  "reviewer": "independent-review-PRREVIEW-StrongPerfectGraphTheorem~4",
+  "head": "fdafe88e557e500ce02fe240e6d1f5480e16d3ff",
+  "pr": 3296,
+  "folder": "StrongPerfectGraphTheorem",
+  "date": "2026-12-01",
+  "findings": 0,
+  "blocking": 0,
+  "corrections": 0,
+  "format_notes": 0,
+  "notes": "incremental re-review of 7 changed lines since a4ac1c5. Checked: both format notes of the previous review are applied (docstring of IsMinimalImperfect.not_isProperHomogeneousPair; Check of 7.4); the prism (1,1,3) recomputed by enumeration (0 skew partitions of 254 partitions, exactly 1 proper 2-join), consistent with the Checks of 3.1 and 7.1-7.3; the docstring against README 3.2; title and description against the head (nothing contradicted); Suggested.lean elaborates with 21 sorry warnings only; depcheck 0 problems, no UPWARD or CYCLE; no change outside the folder; automatic checks all passed. The seeded sample falls in the changed passages only at 3.2, whose sources (CRST journal text, Chvatal-Sbihi) are not readable here. One question to the author carried over (13.6 in the References).",
+  "text": "4c1119452906f8c8"
+ }
+}
