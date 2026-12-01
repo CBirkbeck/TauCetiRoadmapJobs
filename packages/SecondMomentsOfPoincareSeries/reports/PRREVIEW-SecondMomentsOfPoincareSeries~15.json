@@ -1,0 +1,16 @@
+{
+ "review": {
+  "status": "accepted",
+  "reviewer": "independent-review-PRREVIEW-SecondMomentsOfPoincareSeries~15",
+  "head": "11fa869acace3a6ff55f90581f92de5ac2cbe9de",
+  "pr": 3298,
+  "folder": "ShortGRH/SecondMomentsOfPoincareSeries",
+  "date": "2026-12-01",
+  "findings": 0,
+  "blocking": 0,
+  "corrections": 0,
+  "format_notes": 1,
+  "notes": "incremental re-review of 0 changed lines since ec29acc. Checked: the pull request's title and description against this head (counts 22 layers, 122 sections, 243 paragraphs recomputed; this roadmap's entry, its suppliers and the sibling sections it cites; the three renamings of the last commit against this README's citations of DivisibilityOfThetaDerivatives §1.1 (b), §1.4, §1.5 and the family index); the automatic checks (all passed), the dependency check (0 problems), the elaboration of Suggested.lean (exit 0, no messages; the file declares nothing). No locator of the seeded sample falls in a changed passage. One format note carried over.",
+  "text": "d401ea136c332218"
+ }
+}
