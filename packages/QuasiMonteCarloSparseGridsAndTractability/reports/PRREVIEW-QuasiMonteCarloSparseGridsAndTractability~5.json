@@ -1,0 +1,16 @@
+{
+ "review": {
+  "status": "accepted",
+  "reviewer": "independent-review-PRREVIEW-QuasiMonteCarloSparseGridsAndTractability~5",
+  "head": "f26c85b6f08fc93ae79a66163fe4f0f0705cd5c8",
+  "pr": 3238,
+  "folder": "QuasiMonteCarloSparseGridsAndTractability",
+  "date": "2026-12-01",
+  "findings": 0,
+  "blocking": 0,
+  "corrections": 0,
+  "format_notes": 0,
+  "notes": "incremental re-review of 4 changed lines since 2b356dc: the previous report had no findings; its C01 (description now names CompressedSensingRecovery as related, not consumed) and N01 (pull-request number removed from README 4.1) are repaired. Checked: the reworded sentence of 4.1 against minimalError/algorithmError in Suggested.lean and against CompressedSensingRecovery 6.1 at its open head (values 0, 1 and 1/sqrt 2 on both sides); title and description against the head; no change outside the folder; elaboration exits 0 with 42 sorry warnings only; dependency check 0 problems; automatic checks all passed. No seeded-sample locator falls in the changed lines; DKS and NW remain unreadable legally (reported to the human reviewers).",
+  "text": "bcba500493daa3c9"
+ }
+}
