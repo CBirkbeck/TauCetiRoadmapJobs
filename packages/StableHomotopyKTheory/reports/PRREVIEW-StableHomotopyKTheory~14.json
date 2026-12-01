@@ -1,0 +1,31 @@
+{
+ "review": {
+  "status": "accepted",
+  "reviewer": "independent-review-PRREVIEW-StableHomotopyKTheory~14",
+  "head": "80333b9e9017416296aaf4f8ccceb99027c9b717",
+  "pr": 3391,
+  "folder": "StableHomotopyKTheory",
+  "date": "2026-12-01",
+  "findings": 0,
+  "blocking": 0,
+  "corrections": 1,
+  "format_notes": 0,
+  "notes": "incremental re-review of 0 changed lines since f45d14a. Checked the pull request's title and full description (with its merge-order block) against this head: link count 20 with this roadmap once, 18 READMEs, 3 Suggested.lean files, 21 files, no target removed, shared-folder order stated; all agree. Folder differs from main in one link (README line 2854), which resolves on main and at the open revision of OrthogonalSpinGroups; 0C recomputed on F_2^2 and on the hyperbolic plane over Z. Automatic checks all passed; depcheck 0 problems, no UPWARD or CYCLE; Suggested.lean elaborates with 11 sorry warnings only. Seeded sample lies in untouched text and was not opened. One small correction carried over in untouched text (HomotopyTheoryOfCategories named but nonexistent).",
+  "text": "dda415ed975bed44",
+  "carried": {
+   "from": "80333b9e9017416296aaf4f8ccceb99027c9b717",
+   "head": "ef622848c5393069e5e79e973cd1e3a7c55b4760",
+   "findings": 1,
+   "lines": 5,
+   "folders": [
+    "StableHomotopyKTheory"
+   ],
+   "corrections": true,
+   "onto": "5a7d9096f1eaba1edfda6cb55eb4cbf0e75c176e"
+  },
+  "rewrote": {
+   "from": "ab32b74cba0facf6",
+   "to": "dda415ed975bed44"
+  }
+ }
+}
