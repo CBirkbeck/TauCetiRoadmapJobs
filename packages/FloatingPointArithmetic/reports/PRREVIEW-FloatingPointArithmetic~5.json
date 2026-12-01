@@ -1,0 +1,16 @@
+{
+ "review": {
+  "status": "accepted",
+  "reviewer": "independent-review-PRREVIEW-FloatingPointArithmetic~5",
+  "head": "34f2bef848d4c37fbeb935b9d028246d725b5cc2",
+  "pr": 3382,
+  "folder": "FloatingPointArithmetic",
+  "date": "2026-12-01",
+  "findings": 0,
+  "blocking": 0,
+  "corrections": 0,
+  "format_notes": 0,
+  "notes": "review of the change against main: 6 changed lines since b8a3244. The changed Check of 6.3 (Priest's example) was recomputed in exact arithmetic for p = 3, 4, 5, 6, 10, 24, 53 under six tie rules: Kahan 3 (even, up), 0 (away), 2 (zero, down, odd); Priest 2 always; order dependence confirmed over all 30 orders at p = 6. Previous C01 repaired. Automatic checks all passed; depcheck 0 problems; Suggested.lean (unchanged) elaborates with 36 sorry warnings and no error; nothing changed outside the folder; layers and headings unchanged. Seeded sample: only 6.3 falls in the change, its locator into M is uncertified and not verifiable. Overlap: IntervalArithmeticAndVerifiedEnclosures and BackwardErrorAnalysisOfMatrixAlgorithms read, nothing shared.",
+  "text": "c19caccabe8162ef"
+ }
+}
