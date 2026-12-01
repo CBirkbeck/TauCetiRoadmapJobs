@@ -1,0 +1,16 @@
+{
+ "review": {
+  "status": "accepted",
+  "reviewer": "independent-review-PRREVIEW-EigenvalueApproximationAndAdaptiveFiniteElements~6",
+  "head": "48a4148d63b39dba0f66d1caa04a3659a65cc226",
+  "pr": 3253,
+  "folder": "EigenvalueApproximationAndAdaptiveFiniteElements",
+  "date": "2026-12-01",
+  "findings": 0,
+  "blocking": 0,
+  "corrections": 0,
+  "format_notes": 0,
+  "notes": "incremental re-review of 6 changed lines since ce61a7b (two entries of the References). Checked: the new statement that Ern-Guermond II pages are the Springer edition's, against the publisher's chapter page ranges (Crossref, chapters 34, 47, 48, 52) and the open-archive copy, for all 20 page locators; the exponent of the optimal rate against (34.28) recomputed on the 1D example; the new details of the Augsburg preprint of Cascon-Kreuzer-Nochetto-Siebert could not be read (repository refused the connection), left as a question. The previous report had no finding. Automatic checks pass except the rule against choice in a definition, set aside as a false positive; Suggested.lean elaborates with 24 sorry warnings only; dependency check 0 problems; no file changed outside the folder; title and description agree with the head.",
+  "text": "d5cd9e59436d85fd"
+ }
+}
