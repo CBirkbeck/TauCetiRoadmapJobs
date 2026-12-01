@@ -1,0 +1,16 @@
+{
+ "review": {
+  "status": "accepted",
+  "reviewer": "independent-review-PRREVIEW-LowRankRandomizedAndTensorApproximation~6",
+  "head": "6f0e5b6242149b785bb5b32a73957b941b025ae1",
+  "pr": 3263,
+  "folder": "LowRankRandomizedAndTensorApproximation",
+  "date": "2026-12-01",
+  "findings": 0,
+  "blocking": 0,
+  "corrections": 0,
+  "format_notes": 0,
+  "notes": "incremental re-review of 13 changed lines since 93a6d99: the two mentions of MatrixFactorizationsAndSparseElimination are now links (the roadmap is on main and its Conventions section says what is attributed to it; cited for conventions, not as a supplier) and the Lim reference says it is cited by the journal's printed pages (the arXiv version, pages 1-208 against the journal's 555-764, is indeed paginated differently; Lim (3.41)-(3.43) read in the arXiv version and support 4.1-4.2; the journal's page numbers themselves could not be read). No statement changed; adversarial rows computed for the norm conventions and the Lim-cited statements of 4.1-4.2. Suggested.lean elaborates with 42 sorry warnings and nothing else; dependency check 0 problems; all automatic checks passed; pull request text agrees with the head; nothing changed outside the folder. Hackbusch 2012/2015, Foucart-Rauhut and Trefethen-Bau remain unreadable (for the human reviewers).",
+  "text": "58238fd73d52d542"
+ }
+}
