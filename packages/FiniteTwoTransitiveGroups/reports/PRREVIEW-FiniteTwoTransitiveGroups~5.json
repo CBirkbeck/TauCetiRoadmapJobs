@@ -1,0 +1,26 @@
+{
+ "review": {
+  "status": "accepted",
+  "reviewer": "independent-review-PRREVIEW-FiniteTwoTransitiveGroups~5",
+  "head": "84e4da25e39a41e18dede31a8b343d0fa6aa9272",
+  "pr": 3369,
+  "folder": "FiniteTwoTransitiveGroups",
+  "date": "2026-12-01",
+  "findings": 0,
+  "blocking": 0,
+  "corrections": 2,
+  "format_notes": 0,
+  "notes": "review of the change against main: 449 changed lines since b8a3244. Checked that the head repairs the previous review's R01 (ownership of the Ree fixed-point structure returned to CFSGBasicProperties 5.1, with (S1)-(S3) stated in the supplier contract) and its C01-C03; rechecked the changed statements, routes and Checks of 1.2, 1.3, 2.1, 2.4, 2.5, Layer 3 and 3.5, recomputing for m = 0 against the pinned Tau Ceti matrices (27 conjugated root elements are tau-fixed normal forms, 27 of 729 normal forms fixed, n0/n1/w0 permutations, (n0 n1)^3 = D r D) and the 2.4 Checks for q = 31, 59. Seeded sample where it falls in the change: 1.3 (Cameron p. 20), 2.5 (Kantor p. 73), 3.5 (Kemper-Luebeck-Magaard pp. 3-4), plus Cameron Cor. 2.5; other sample sources not readable or untouched. Automatic checks all passed; depcheck 0 problems; elaboration 37 sorry warnings only. Two small corrections: the description omits the new supplier ReductiveGroups Layer 7; the Needs line of 3.5 lists that layer as a requirement though the route uses it only as an alternative.",
+  "text": "e1ea27df6e8fa108",
+  "carried": {
+   "from": "84e4da25e39a41e18dede31a8b343d0fa6aa9272",
+   "head": "87160349bd2d069004723abec5a85d36d4a7e0bb",
+   "findings": 2,
+   "lines": 16,
+   "folders": [
+    "FiniteTwoTransitiveGroups"
+   ],
+   "corrections": true
+  }
+ }
+}
