@@ -1,0 +1,16 @@
+{
+ "review": {
+  "status": "accepted",
+  "reviewer": "independent-review-PRREVIEW-ImpartialGamesWythoffAndOctalPeriodicity~1",
+  "head": "2bc9a1dd50ec55353511ec15c08a1124b79a5a02",
+  "pr": 3374,
+  "folder": "ImpartialGamesWythoffAndOctalPeriodicity",
+  "date": "2026-12-01",
+  "findings": 0,
+  "blocking": 0,
+  "corrections": 1,
+  "format_notes": 2,
+  "notes": "All 12 sampled targets recomputed with an independent exact mirror of the Lean definitions (octal, Lasker, misère Nim, Moore, Wythoff P-positions, row bounds and rows, Guy-Smith on all codes of length <= 3, the no-split bound on all codes of length <= 4); every proof route read step by step. Locators read in the text: Siegel arXiv:math/0612616v2 (Def. 2.3, Thm 2.4 with proof, Figure 4, examples), Landman 2002 (Lemmas 1-2, section 3), Wythoff visions (Thms 1-2, section 6.1). Ferguson's notes could not be read legally (author's page 404; the README's link is a third party's copy), so 1.1, 1.2, 2.1, 2.2, 2.3 and the Ferguson half of 4.3 are checked mathematically only. Nine cited Mathlib/core declarations checked at the pin; Suggested.lean elaborates with sorry the only warning; one-tactic probe closes none of the 12 theorems; automatic checks all passed; dependency check 0 problems; no overlap with main or open pull requests.",
+  "text": "6ddae13b81872b4b"
+ }
+}
