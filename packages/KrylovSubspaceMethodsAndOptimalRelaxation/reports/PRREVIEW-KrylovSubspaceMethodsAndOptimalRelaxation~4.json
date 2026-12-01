@@ -1,0 +1,16 @@
+{
+ "review": {
+  "status": "accepted",
+  "reviewer": "independent-review-PRREVIEW-KrylovSubspaceMethodsAndOptimalRelaxation~4",
+  "head": "5263631d14165ff4914a8d703f177316c252fa3f",
+  "pr": 3320,
+  "folder": "KrylovSubspaceMethodsAndOptimalRelaxation",
+  "date": "2026-12-01",
+  "findings": 0,
+  "blocking": 0,
+  "corrections": 0,
+  "format_notes": 1,
+  "notes": "incremental re-review of 46 changed lines since 8dc7208: both previous remarks (C01 on the description's consuming sections, N01 on the Needs line of 5.4) are repaired; the changed dependency paragraph was read clause by clause against the Needs lines, the new links against main, the four changed supplier citations against main and the open head of DenseEigenvalueAlgorithms, and the four copied definitions against their owners; the Greenbaum-Ptak-Strakos statement was recomputed for n = 2; the seeded sample falls in the change only at the Needs line of 5.4, whose source locators remain not verifiable (no legal copy); automatic checks all pass, the dependency check shows 0 problems, Suggested.lean elaborates with 28 sorry warnings and nothing else; the title and description agree with the head.",
+  "text": "587eec83eae6fc0e"
+ }
+}
