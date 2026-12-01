@@ -1,0 +1,16 @@
+{
+ "review": {
+  "status": "accepted",
+  "reviewer": "independent-review-PRREVIEW-BallsIntoBinsAndTwoChoices~2",
+  "head": "72dbc2580de889fd15b04d5f8c78d1ea6959c56b",
+  "pr": 3370,
+  "folder": "BallsIntoBinsAndTwoChoices",
+  "date": "2026-12-01",
+  "findings": 0,
+  "blocking": 0,
+  "corrections": 2,
+  "format_notes": 0,
+  "notes": "incremental re-review of 10 changed lines since b83b315. Checked: the three previous remarks (R01, C01, N01) are repaired; the restricted convention recomputed on a small allocation and at i = 0, t = 0; the new scope item recomputed against EntropyMethodAndProductConcentration 1.2 on main (upper tail agrees for p > 0, differs at p = 0: small correction; lower tail not a case); the maxSubsetSum body compared with main's MeansMajorizationAndDiscreteInequalities; the pull request's text read against the head (one omission: small correction). No source locator falls in the changed passages, so the seeded sample stands as verified at b83b315. Automatic checks all passed; dependency check 0 problems; Suggested.lean elaborates with sorry as the only warning; no change outside the folder.",
+  "text": "2312425b1030f7d0"
+ }
+}
