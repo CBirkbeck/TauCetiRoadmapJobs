@@ -1,0 +1,16 @@
+{
+ "review": {
+  "status": "accepted",
+  "reviewer": "independent-review-PRREVIEW-SecondOrderRandomFields~7",
+  "head": "9ba892fd71689e6743cfc930b3d8c5ec50c0b189",
+  "pr": 3383,
+  "folder": "SecondOrderRandomFields",
+  "date": "2026-12-01",
+  "findings": 0,
+  "blocking": 0,
+  "corrections": 0,
+  "format_notes": 0,
+  "notes": "review of the change against main: 30 changed lines since b8a3244. Checked: all 8 renamed citations resolved on main (SpecialFunctionsHigherSpheres 3.1, 4.1-4.3; SpecialFunctionsMotionGroupsBessel 5.3, 6.1) with conventions and constants recomputed (7 table rows); Gneiting (2013) read at (4), Theorem 1 and (13)-(15) for the sampled sections 3.1 and 7.1, book locators not verifiable; layers and Lean declarations unchanged; dependency check 0 problems; Suggested.lean elaborates with sorry warnings only; pull request text agrees with the head. One automatic form check set aside as a false positive.",
+  "text": "d90147ded854392b"
+ }
+}

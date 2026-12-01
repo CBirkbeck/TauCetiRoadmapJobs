@@ -1,0 +1,22 @@
+schema = "tauceti-roadmap-sources/v1"
+roadmap = "SecondOrderRandomFields"
+
+[[source]]
+id = "Gneiting2013"
+authors = "Tilmann Gneiting"
+title = "Strictly and non-strictly positive definite functions on spheres"
+year = 2011
+venue = "Bernoulli 2013, Vol. 19, No. 4, 1327-1349"
+doi = "10.3150/12-BEJSP06"
+arxiv = "1111.7077v5"
+locator_scheme = "theorem"
+locator = "Theorem 1"
+url = "https://arxiv.org/abs/1111.7077v5"
+fetched_from = "https://arxiv.org/pdf/1111.7077v5"
+fetched_at = "2026-12-01T07:57:24Z"
+sha256 = "2e4be27bbb112c5e0b08ef9650ecc77fedb17d4ab9ab954e935c82952cd0c5ce"
+licence_class = "open-repository"
+status = "certified"
+accessed = "2026-12-01"
+version_note = "arXiv v5"
+cited_for = ["7.1"]
