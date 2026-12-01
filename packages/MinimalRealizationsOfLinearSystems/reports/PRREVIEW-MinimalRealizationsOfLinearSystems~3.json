@@ -1,0 +1,16 @@
+{
+ "review": {
+  "status": "accepted",
+  "reviewer": "independent-review-PRREVIEW-MinimalRealizationsOfLinearSystems~3",
+  "head": "f2cdbb8404b2b7149355ac63208eef8e6056dc96",
+  "pr": 3365,
+  "folder": "MinimalRealizationsOfLinearSystems",
+  "date": "2026-12-01",
+  "findings": 0,
+  "blocking": 0,
+  "corrections": 1,
+  "format_notes": 1,
+  "notes": "Full re-review. Previous R01 (Sontag Theorem 27 not owned) repaired by section 2.3; previous N01, N02 repaired. Sample: all ten sections 1.1-3.4; 20 Sontag locators and 1 De Schutter locator read at the source (author pages); 46 Mathlib names and 7 LinearSystemsAndControl declarations resolved; elaboration clean (10 sorry warnings only), one-tactic probe closes nothing, depcheck 0 problems, automatic checks all passed. Own exact tests over F2, F3, F5 of 2.1, 2.3, 3.1, 3.2, 3.4 with no violation. One small correction (title omits 2.3), one format note (supplier names without full namespace). Outside Lean repositories and the README's random-instance counts not verified.",
+  "text": "4203628983f068b5"
+ }
+}
