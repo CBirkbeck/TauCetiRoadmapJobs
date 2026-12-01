@@ -1,0 +1,16 @@
+{
+ "review": {
+  "status": "accepted",
+  "reviewer": "independent-review-PRREVIEW-StiffStabilityDAEsAndGeometricIntegration~5",
+  "head": "3957dba546427e34bd92e3a3d154a9bfd2f44ec2",
+  "pr": 3321,
+  "folder": "StiffStabilityDAEsAndGeometricIntegration",
+  "date": "2026-12-01",
+  "findings": 0,
+  "blocking": 0,
+  "corrections": 0,
+  "format_notes": 1,
+  "notes": "incremental re-review of 3 changed lines since a2dc27e: the one changed sentence (References, Kunkel-Mehrmann edition numbering) answers the previous review's question and is consistent with the eight three-part locators in 4.1-4.3; the edition could not be read legally (publisher landing page), so the sentence and all source locators are under Not verifiable. Statements 4.1 and 4.2, which the changed locators accompany, recomputed (table). Automatic checks all passed; depcheck 0 problems; Suggested.lean elaborates with 45 sorry warnings only; description agrees with the head; nothing changed outside the folder. Previous format note on the module-system header carried over.",
+  "text": "674a45180ef9e230"
+ }
+}
