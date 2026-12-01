@@ -1,0 +1,16 @@
+{
+ "review": {
+  "status": "accepted",
+  "reviewer": "independent-review-PRREVIEW-ThetaFunctionsAndUnitsOfCMLattices~9",
+  "head": "11fa869acace3a6ff55f90581f92de5ac2cbe9de",
+  "pr": 3298,
+  "folder": "ShortGRH/ThetaFunctionsAndUnitsOfCMLattices",
+  "date": "2026-12-01",
+  "findings": 0,
+  "blocking": 0,
+  "corrections": 0,
+  "format_notes": 0,
+  "notes": "incremental re-review of 74 changed lines since ec29acc: the renaming of the sigma function of 1.2 to the reduced theta function (Summary, notation table, headings of Layer 1, 1.2, 6.1, statement 1.2 (b), comparison paragraphs, Suggested.lean docstring) checked for consistency, against ModularCurvesPartII 1.4a and ThetaChainsOnDefiniteUnitaryGroups 3.1a/3.1c on main, against the pinned libraries and against [ShortProof] Lib/CM/Sigma/Basic.lean; the comparison identity and the sign recomputed; previous C01 (description section number) repaired; description read against the head; seeded sample falls in the change only at 6.1; automatic checks all passed, depcheck 0 problems, Suggested.lean elaborates with sorry the only warning; Shimura 1971, Selberg-Chowla 1967, Siegel 1961 not readable (untouched).",
+  "text": "517e94f58306fefa"
+ }
+}
