@@ -1,0 +1,16 @@
+{
+ "review": {
+  "status": "accepted",
+  "reviewer": "independent-review-PRREVIEW-PeriodicPointsOfHyperbolicToralAutomorphisms~2",
+  "head": "243ad4ecd159283fe7a92d2377f7a455cfc09ec1",
+  "pr": 3363,
+  "folder": "PeriodicPointsOfHyperbolicToralAutomorphisms",
+  "date": "2026-12-01",
+  "findings": 0,
+  "blocking": 0,
+  "corrections": 1,
+  "format_notes": 1,
+  "notes": "incremental re-review of 18 changed lines since 59e42ab. Checked: R01 and R02 of the previous review repaired and recomputed (zeta series of !![-3,1;-1,0] to order 5 both ways: 1,5,15,40,105,275; swap conjugate of the cat matrix equals the square of the golden map); previous small corrections C01, C02 and format note N02 repaired, C03 and N01 carried over as C01 and N01; BRW Example 2 and Table 1 and LSV Example 4.1 re-read at their locators; three Tau Ceti declarations opened at the pin; dependency check 0 problems; Suggested.lean elaborates with sorry the only warning; automatic checks all passed; pull request text consistent with the head; nothing changed outside the folder.",
+  "text": "a12d05b92c49f577"
+ }
+}
