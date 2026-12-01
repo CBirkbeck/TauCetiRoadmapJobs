@@ -1,0 +1,16 @@
+{
+ "review": {
+  "status": "accepted",
+  "reviewer": "independent-review-PRREVIEW-CohomologyOfFunctorsOnTestRings~13",
+  "head": "11fa869acace3a6ff55f90581f92de5ac2cbe9de",
+  "pr": 3298,
+  "folder": "ShortGRH/CohomologyOfFunctorsOnTestRings",
+  "date": "2026-12-01",
+  "findings": 0,
+  "blocking": 0,
+  "corrections": 0,
+  "format_notes": 1,
+  "notes": "incremental re-review of 0 changed lines since c985849, and of the pull request's title and description. Checked: the previous C01 (repaired in the description) and N01 (carried as a format note); the description's bullet and supplier sentence on this roadmap against the Needs lines of Layer 8; the description's counts (22 roadmaps, 122 sections, 243 paragraphs) against the head; sibling citations of Layer 8 resolved; adversarial rows computed for 8.9 (a), 8.9 (b)/(c) with 7.5, and 8.3; automatic checks all passed; dependency check 0 problems; Suggested.lean elaborates silently (no declarations). No sampled section falls in a changed passage. The part of the description after the cut was not checked (one question on the count of Suggested.lean files).",
+  "text": "d401ea136c332218"
+ }
+}
