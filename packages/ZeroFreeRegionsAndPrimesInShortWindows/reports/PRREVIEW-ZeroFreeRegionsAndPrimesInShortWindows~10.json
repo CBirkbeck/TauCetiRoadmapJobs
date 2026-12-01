@@ -1,0 +1,28 @@
+{
+ "review": {
+  "status": "accepted",
+  "reviewer": "independent-review-PRREVIEW-ZeroFreeRegionsAndPrimesInShortWindows~10",
+  "head": "11fa869acace3a6ff55f90581f92de5ac2cbe9de",
+  "pr": 3298,
+  "folder": "ShortGRH/ZeroFreeRegionsAndPrimesInShortWindows",
+  "date": "2026-12-01",
+  "findings": 0,
+  "blocking": 0,
+  "corrections": 1,
+  "format_notes": 3,
+  "notes": "incremental re-review of 0 changed lines since 2d8dc9a; this round read the pull request's title and description against the head: nine sentences about this folder checked, eight hold, one is a small correction (the summary bullet says 'imply' where 4.4 (b) and 4.1 (b) give 1.3 and 1.4 with another power of l or threshold); the previous C01 (suppliers of Layer 4 not named) is repaired in the description; 19 supplier section headings resolved on main and the sibling sections of OneSidedPrimeSumBoundsAndAdmissibleData at this head; description counts recomputed (22 layers, 122 sections, 243 paragraphs, 7 Suggested.lean); automatic checks all passed; depcheck 0 problems; Suggested.lean elaborates with six sorry warnings only; no source text readable legally (Montgomery-Vaughan, Davenport), seeded sample falls on unchanged passages",
+  "text": "1c4ba5506012be45",
+  "carried": {
+   "from": "11fa869acace3a6ff55f90581f92de5ac2cbe9de",
+   "head": "11fa869acace3a6ff55f90581f92de5ac2cbe9de",
+   "findings": 1,
+   "lines": 0,
+   "folders": [],
+   "corrections": true
+  },
+  "rewrote": {
+   "from": "d401ea136c332218",
+   "to": "1c4ba5506012be45"
+  }
+ }
+}
