@@ -1,0 +1,16 @@
+{
+ "review": {
+  "status": "accepted",
+  "reviewer": "independent-review-PRREVIEW-MarkovRandomFieldsAndAutoModels~7",
+  "head": "05c992c956d13e11deb0b0bde73028f31331cb7a",
+  "pr": 3228,
+  "folder": "MarkovRandomFieldsAndAutoModels",
+  "date": "2026-12-01",
+  "findings": 0,
+  "blocking": 0,
+  "corrections": 0,
+  "format_notes": 0,
+  "notes": "incremental re-review of 0 changed lines since 05c992c; this round read the pull request's title and description against the head: every sentence agrees (new roadmap, suppliers on main with sections resolved on main, 37 sorry, pins Mathlib 1b1ccf4 and Tau Ceti 2fd255d, the three cited repositories), and the previous small correction C01 (GibbsMeasure site sets) is repaired. Adversarial rows computed for Doeblin's bound of 6.4 (two-state kernel, N = 1, 2, 0). Automatic checks all pass; depcheck 0 problems; Suggested.lean elaborates with 37 sorry warnings and nothing else. Seeded sample not re-read: no passage changed and no source text is legally readable (left to the human reviewers); lean-MSSS not opened.",
+  "text": "f2644c3e344d88cf"
+ }
+}
