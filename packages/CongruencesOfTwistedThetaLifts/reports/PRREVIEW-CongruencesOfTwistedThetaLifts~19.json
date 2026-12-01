@@ -1,0 +1,16 @@
+{
+ "review": {
+  "status": "accepted",
+  "reviewer": "independent-review-PRREVIEW-CongruencesOfTwistedThetaLifts~19",
+  "head": "11fa869acace3a6ff55f90581f92de5ac2cbe9de",
+  "pr": 3298,
+  "folder": "ShortGRH/CongruencesOfTwistedThetaLifts",
+  "date": "2026-12-01",
+  "findings": 0,
+  "blocking": 0,
+  "corrections": 0,
+  "format_notes": 3,
+  "notes": "incremental re-review of 65 changed lines since c985849: the renaming of the even classes of 4.1 (1) to even cocycles was read line by line (headings of Layer 4, 4.1, 4.2, 8.6, notation table, statements, Suggested.lean docstring) and found complete, with no statement, section number or Needs line changed; adversarial rows computed for 4.1 (1), 8.6 (c), 4.4 and two sentences of the description; no sampled target's statement or locator is changed; the previous review had no finding, its two format notes are carried and one is added (old heading anchors); the full description was read against the head and agrees; automatic checks passed, depcheck 0 problems, Suggested.lean elaborates with no message (no declaration).",
+  "text": "517e94f58306fefa"
+ }
+}
