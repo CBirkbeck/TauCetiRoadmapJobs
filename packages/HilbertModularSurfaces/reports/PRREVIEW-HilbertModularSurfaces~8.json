@@ -1,0 +1,16 @@
+{
+ "review": {
+  "status": "accepted",
+  "reviewer": "independent-review-PRREVIEW-HilbertModularSurfaces~8",
+  "head": "7e07ecc15501c44ed7e8b457b5db4738766bf0f8",
+  "pr": 3391,
+  "folder": "HilbertModularSurfaces",
+  "date": "2026-12-01",
+  "findings": 0,
+  "blocking": 0,
+  "corrections": 0,
+  "format_notes": 0,
+  "notes": "review of the change against main: 6 changed lines since e4921d5. Three supplier-table links (README lines 1913, 1914, 1920) repointed to Completed/GlobalNumberFields and Completed/AnalyticToricGeometry: the links resolve, GlobalNumberFields Layers 2 and 11 and AnalyticToricGeometry Layers 0, 2, 3 exist with the cited subjects, and the open GlobalNumberFields revision keeps them. The six Tau Ceti declarations of the narrow-class-group row and three toric ones were opened at the pin. The exact sequence Cl+ -> Cl was computed for Q(sqrt 3), Q(sqrt 5) and Q(sqrt 2) against the README's h+ values. The seeded sample lies outside the changed and affected text. The automatic checks all pass, depcheck reports 0 problems, and Suggested.lean elaborates with only four sorry warnings. The layer record is unchanged, no file changes outside the named folders, and the description is accurate for this folder. The previous review had no open finding.",
+  "text": "b01631b9d0d16de6"
+ }
+}
