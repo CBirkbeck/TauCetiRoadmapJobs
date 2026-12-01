@@ -1,0 +1,16 @@
+{
+ "review": {
+  "status": "accepted",
+  "reviewer": "independent-review-PRREVIEW-ParametricApproximationAndModelReduction~4",
+  "head": "9e7c68676c595c92f529afb5699788791e934f70",
+  "pr": 3325,
+  "folder": "ParametricApproximationAndModelReduction",
+  "date": "2026-12-01",
+  "findings": 0,
+  "blocking": 0,
+  "corrections": 0,
+  "format_notes": 0,
+  "notes": "incremental re-review of 62 changed lines since db278e2. Checked: R01 of the previous review repaired (the two Mathlib lemmas opened at the pin, Positive.lean:433 and :444; the proof of isUnit_of_re_coercive elaborates; scope and supplier contract corrected); C01 repaired (balanced truncation example recomputed: sup error 0.0476204 at omega = 0.9274, bound 0.055518); the DHP numbering note compared with arXiv v1 (printed text unread). Suggested.lean elaborates with 35 sorry warnings only; dependency check 0 problems, no UPWARD or CYCLE; automatic checks all passed; nothing changed outside the folder; the description agrees with the head. Seeded sample falls in the changed passages only at 5.3, whose source BGW is unreadable.",
+  "text": "224b884ac94c9190"
+ }
+}
