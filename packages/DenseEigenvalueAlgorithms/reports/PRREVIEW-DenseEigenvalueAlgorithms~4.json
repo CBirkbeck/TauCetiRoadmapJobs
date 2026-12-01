@@ -1,0 +1,16 @@
+{
+ "review": {
+  "status": "accepted",
+  "reviewer": "independent-review-PRREVIEW-DenseEigenvalueAlgorithms~4",
+  "head": "bc3b432d9441247e6ceb0bc8e3faa78683204ab6",
+  "pr": 3258,
+  "folder": "DenseEigenvalueAlgorithms",
+  "date": "2026-12-01",
+  "findings": 0,
+  "blocking": 0,
+  "corrections": 1,
+  "format_notes": 1,
+  "notes": "incremental re-review of 0 changed lines since bc3b432; this round read the pull request's title and description against the head: supplier list, Tau Ceti declarations, boundary paragraph (9 cross-roadmap citations resolved on main), counts (31 sorry, 4 proved Checks, 50 declarations), imports and pins all agree, except that the description still calls KrylovMethodsAndOrthogonalPolynomials an open pull request although it is on main (C01). Automatic checks all passed; depcheck 0 problems; Suggested.lean elaborates with 31 sorry warnings only. Adversarial rows computed for the shifted QR step of 5.2. The five cited books remain unreadable (for the human reviewers); the seeded sample was not checked against them.",
+  "text": "61f2191aeaadadde"
+ }
+}
