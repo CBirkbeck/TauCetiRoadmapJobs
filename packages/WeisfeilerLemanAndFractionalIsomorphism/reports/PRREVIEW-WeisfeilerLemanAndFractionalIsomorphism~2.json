@@ -1,0 +1,16 @@
+{
+ "review": {
+  "status": "accepted",
+  "reviewer": "independent-review-PRREVIEW-WeisfeilerLemanAndFractionalIsomorphism~2",
+  "head": "2c1f60caccc3a8581fa1a675b53fbd6d8cc0a077",
+  "pr": 3372,
+  "folder": "WeisfeilerLemanAndFractionalIsomorphism",
+  "date": "2026-12-01",
+  "findings": 0,
+  "blocking": 0,
+  "corrections": 1,
+  "format_notes": 0,
+  "notes": "Full re-review. Previous R01 (one vertex type) and N01-N03 repaired. All 11 sampled targets and 20 source locators checked against DGR, GKMS, AKRV, DJR; every route re-derived for rectangular X; exhaustive Checks recomputed on all graphs with at most 7 vertices (refinement classes 152/156 and 1022/1044, forests, asymmetric graphs) and the Lovasz Checks on all pairs with at most 5 vertices; cited Mathlib and Tau Ceti declarations opened at the pins; GraphSpectra 3.9 and SpectralGraphBounds 1.1 resolved on main; dependency check 0 problems; Suggested.lean elaborates with ten sorry warnings only; one-tactic probe closes none; automatic checks all passed. One small correction (source lines of 2.3 and 2.4). Prior-formalization repositories and primary sources not read.",
+  "text": "80af99e928e052e5"
+ }
+}
