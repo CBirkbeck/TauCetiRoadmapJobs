@@ -1,0 +1,16 @@
+{
+ "review": {
+  "status": "accepted",
+  "reviewer": "independent-review-PRREVIEW-DGAInfinity~5",
+  "head": "f0f8d8343a63b54ec3e8fb5228cf87bc37e6008e",
+  "pr": 3364,
+  "folder": "DGAInfinity",
+  "date": "2026-11-30",
+  "findings": 0,
+  "blocking": 0,
+  "corrections": 3,
+  "format_notes": 2,
+  "notes": "review of the change against main: 153 changed lines since b8a3244. Checked: every statement the diff adds to Layer 11 recomputed (quadratic approximation, diagonal Ext, supports and shifts, truncation on the quiver 1->2->3, the defect count for the diagonal projection, the four new examples); 11 locators read in Mazorchuk-Ovsienko-Stroppel and Lu-Palmieri-Wu-Zhang (arXiv); sampled sections falling in the change: 11.1, 11.2, 11.2b; Beilinson-Ginzburg-Soergel Theorem 2.12.6 not readable (a question to the author). Record against the merge base: no layer or item removed. Automatic checks all pass; depcheck 0 problems; Suggested.lean unchanged and elaborates with only the three sorry warnings. Three small corrections (Needs pointers, overview hypothesis, module category in 11.2b) and two format notes.",
+  "text": "04ad8d36c1676138"
+ }
+}
