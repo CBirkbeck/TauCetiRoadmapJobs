@@ -1,0 +1,16 @@
+{
+ "review": {
+  "status": "needs_changes",
+  "reviewer": "independent-review-PRREVIEW-ClassicalArithmeticCompletion~9",
+  "head": "7e07ecc15501c44ed7e8b457b5db4738766bf0f8",
+  "pr": 3391,
+  "folder": "ClassicalArithmeticCompletion",
+  "date": "2026-12-01",
+  "findings": 1,
+  "blocking": 1,
+  "corrections": 2,
+  "format_notes": 1,
+  "notes": "review of the change against main: 8 changed lines since e4921d5. Checked the new §7.44 ownership paragraph (README:14698), the added Needs entry (:14729) and the new AdelicAlgebraicGroups contract (:16890) against AdelicAlgebraicGroups AA.1.2 (:679) and AA.4.2 (:3786, :4073, :4104) on main and at the #3027 head; compared the two Suggested.lean declarations (CAC :677/:690 vs AA :350/:375): same predicate and same theorem. R01 (P2): the new text names AdelicAlgebraicGroups as owner and says nothing is planned here, but Scope :16692, the ownership index :16915, §7.44 :14696/:14714 and Suggested.lean :677/:690 (docstring :22) still make this roadmap the owner. C01: the finite-products API clause is attributed to AA.4.2, which does not state it. C02 (untouched text): §7.26 builds SL1(C) itself while AA.3.4 builds SL1(D) and lists §7.26 as its consumer. N01: the AA theorem name looks like one of this roadmap's own names. Dependency check: 42 roadmaps, 351 edges, 0 problems. Gate on my run: only the backticked-name hit (N01) and the PR's own other folders (set aside). Elaboration: exit 0, 45 sorry warnings, 0 errors; Suggested.lean unchanged since the merge base; signature file elaborates except two spurious docstring words. Seeded sample: none of the 15 targets falls in the change; statements recomputed, locators not reopened. Overlap: #2772 changes only two reference lines (no conflict); the other main roadmaps (ShimuraVarieties, SieveMethodsAndPrimePatterns, OrthogonalTamagawaAndLatticeMass) cite AdelicAlgebraicGroups §4.2 for strong approximation.",
+  "text": "b01631b9d0d16de6"
+ }
+}
