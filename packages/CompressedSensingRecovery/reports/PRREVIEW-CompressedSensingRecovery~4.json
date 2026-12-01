@@ -1,0 +1,16 @@
+{
+ "review": {
+  "status": "accepted",
+  "reviewer": "independent-review-PRREVIEW-CompressedSensingRecovery~4",
+  "head": "29f7f9a60a15e61f6009b4ed9747e570a77f9b24",
+  "pr": 3315,
+  "folder": "CompressedSensingRecovery",
+  "date": "2026-12-01",
+  "findings": 0,
+  "blocking": 0,
+  "corrections": 0,
+  "format_notes": 1,
+  "notes": "incremental re-review of 16 changed lines since ee73a23: the previous format note (pull-request numbers and a merge-order reason in the README) is repaired; the four changed README passages were read against the Lean statement of 2.2, the Needs line of 2.3 and the two cited sections at their open heads (ParametricApproximationAndModelReduction 2.3, QuasiMonteCarloSparseGridsAndTractability 4.1); the factor comparison of 2.2 and the m = 0 width of 6.1 recomputed; dependency check 0 problems; Suggested.lean elaborates with 30 sorry warnings and no error; no change outside the folder; pull-request text agrees with the head; one automatic form check (a section header over #check pins) set aside as a false positive; Foucart-Rauhut and Novak-Wozniakowski not readable, no changed locator.",
+  "text": "570d0b99d8b8a572"
+ }
+}
