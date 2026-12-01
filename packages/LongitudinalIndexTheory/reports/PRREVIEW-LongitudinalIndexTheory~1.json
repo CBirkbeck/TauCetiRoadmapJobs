@@ -1,0 +1,16 @@
+{
+ "review": {
+  "status": "needs_changes",
+  "reviewer": "independent-review-PRREVIEW-LongitudinalIndexTheory~1",
+  "head": "83bb31f5d7502ab8648718c700938c10d0051c2f",
+  "pr": 3409,
+  "folder": "LongitudinalIndexTheory",
+  "date": "2026-12-01",
+  "findings": 2,
+  "blocking": 2,
+  "corrections": 7,
+  "format_notes": 2,
+  "notes": "Full review. All 15 sampled targets read against their sources (Debord-Skandalis arXiv:1907.05258v1, Nistor-Weinstein-Xu arXiv:funct-an/9702004v1, Carrillo Rouse arXiv:0803.2060v1, Debord-Lescure-Nistor arXiv:math/0609438v2, Connes 1994 author's version, Connes-Skandalis on J-STAGE): 41 locators, 2 slips. Findings: R01 (P2) the Hilbert module of Lo3.2 is not finitely generated projective when the algebroid has positive rank; R02 (P2) the conjugate-structure Check of Lo6.2 holds only for orientable N. Adversarial table with computed values for every sampled target, the Lean statements and the headline theorems. Supplier sections of the eleven cited roadmaps opened on main; Fo6.3 used in the form of the open revision named in the description. Dependency check: 42 roadmaps, 353 edges, 0 problems. Targeted build succeeds with 7 sorry warnings only; signatures compared; one-tactic probe closes none of the 7 sorried theorems. The worker's automatic checks all passed; ten citation-resolver leads set aside as false positives (supplier subsections numbered under layer labels).",
+  "text": "3030ff8c401a389b"
+ }
+}
