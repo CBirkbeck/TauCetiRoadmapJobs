@@ -1,0 +1,26 @@
+{
+ "review": {
+  "status": "accepted",
+  "reviewer": "independent-review-PRREVIEW-PseudoholomorphicCurveAnalysis~11",
+  "head": "774ac30bbc02b8440428ffdfb451c948b87cb617",
+  "pr": 3362,
+  "folder": "PseudoholomorphicCurveAnalysis",
+  "date": "2026-12-01",
+  "findings": 0,
+  "blocking": 0,
+  "corrections": 1,
+  "format_notes": 1,
+  "notes": "review of the change against main: 47 changed lines since b8a3244. Checked: the earlier finding R01 and remarks C01-C03, N01 are all repaired at this head; the new PH5.2 step (interior Beltrami charts, boundary charts, pull-back) recomputed, 12 table rows with values; seeded sample target 5.2 (the only one in changed or affected text); Wendl Corollary 2.110 read at its locator (printed pp. 80-81); PDE 1.4, 4.2, 5.1 resolved on main and at the open PDE head; Mathlib inverse function theorem opened at the pin; automatic checks all passed; depcheck 0 problems; Suggested.lean elaborates with sorry warnings only (unchanged); title and description agree with the head. Not verifiable: McDuff-Salamon p. 572 (not openly available). One small correction (inverse function theorem at a boundary point needs an extension across the real line) and one format note.",
+  "text": "34183fcf42f26eb6",
+  "carried": {
+   "from": "774ac30bbc02b8440428ffdfb451c948b87cb617",
+   "head": "a17148a276418baa75d4ac8225b45df22e962837",
+   "findings": 1,
+   "lines": 18,
+   "folders": [
+    "PseudoholomorphicCurveAnalysis"
+   ],
+   "corrections": true
+  }
+ }
+}
