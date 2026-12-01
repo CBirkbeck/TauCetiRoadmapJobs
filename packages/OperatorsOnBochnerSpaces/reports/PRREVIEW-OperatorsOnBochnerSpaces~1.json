@@ -1,0 +1,16 @@
+{
+ "review": {
+  "status": "accepted",
+  "reviewer": "independent-review-PRREVIEW-OperatorsOnBochnerSpaces~1",
+  "head": "30de5f6b20207b881d00254722fe573f9197dc71",
+  "pr": 3390,
+  "folder": "OperatorsOnBochnerSpaces",
+  "date": "2026-12-01",
+  "findings": 0,
+  "blocking": 0,
+  "corrections": 4,
+  "format_notes": 3,
+  "notes": "Full review. Seeded sample of 15 targets: every locator into Analysis in Banach Spaces I is not verifiable (paywalled, not cached); 7 locators in Arendt-Kreuter, McNicholl, Gijswijt-van Neerven and Lions-Peetre checked against the text. Adversarial pass computed on all layers (24 table rows). Suggested.lean elaborates at the pins (exit 0, 72 sorry warnings only); one-tactic probe closed 0 of 72; 101 signatures compared. Dependency check: 0 problems. 10 supplier roadmaps resolved on main. Automatic checks all passed. README Lean blocks need a Tau Ceti later than the pin and were not elaborated (C01).",
+  "text": "b89f8497dbe2bd5b"
+ }
+}
