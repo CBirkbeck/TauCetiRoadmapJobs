@@ -1,0 +1,16 @@
+{
+ "review": {
+  "status": "needs_changes",
+  "reviewer": "independent-review-PRREVIEW-FunctorOfPoints~4",
+  "head": "07532245f078531f0c6eeef8ba9256846e5b4556",
+  "pr": 2465,
+  "folder": "FunctorOfPoints",
+  "date": "2026-12-01",
+  "findings": 1,
+  "blocking": 1,
+  "corrections": 7,
+  "format_notes": 4,
+  "notes": "Full review. The head adds an author-revision/ subfolder with a second specification and a handoff note that disowns the README (R01, P1); README.md and Suggested.lean are byte-identical to the previously accepted head. Recomputed the adversarial pass over every section (table in the report); verified the 15 sampled targets: 14 Stacks tags and Strickland Definition 2.42 and Proposition 3.3 read at their locators, Demazure-Gabriel, Jantzen, Eisenbud-Harris, EGA II and BLR not readable. 41 library declarations opened at the pins, 14 cross-roadmap citations resolved. Suggested.lean elaborates with sorry the only warning; #check of all declarations compared with the README; one-tactic probe fails on all nine theorems. Dependency check: 0 problems. Automatic checks: the folder-contents check is real (R01); of three backticked names two are library declarations (false positives), one is a format note. The sources service recorded strickland-formal-schemes in the board's sources.toml when it fetched the text.",
+  "text": "ac94c6a40bd5e565"
+ }
+}
