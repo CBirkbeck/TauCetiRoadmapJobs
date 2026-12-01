@@ -1,0 +1,27 @@
+{
+ "review": {
+  "status": "accepted",
+  "reviewer": "independent-review-PRREVIEW-AnalyticNumberTheoryPartI~27",
+  "head": "7e07ecc15501c44ed7e8b457b5db4738766bf0f8",
+  "pr": 3391,
+  "folder": "AnalyticNumberTheoryPartI",
+  "date": "2026-12-01",
+  "findings": 0,
+  "blocking": 0,
+  "corrections": 1,
+  "format_notes": 2,
+  "notes": "review of the change against main: 2 changed lines since e4921d5. Checked the added sentence and Needs entry of §0.34c against Tau Ceti Matrix.det_gram_le_prod_norm_sq at the pin (Hadamard.lean line 115), SuccessiveMinima §0.1 target 0.1.2 on main, and green2026 (Theorem 1.1, (2.1), (4.1), (4.2)); no seeded sample target lies in changed or affected text. Automatic checks all passed; depcheck 0 problems; Suggested.lean elaborates with 62 sorry warnings only. Head unchanged since the previous review, whose one small correction and two format notes remain open and do not block. One licence fact (host of green2026) for the human reviewers.",
+  "text": "ad23a7083f351485",
+  "carried": {
+   "from": "7e07ecc15501c44ed7e8b457b5db4738766bf0f8",
+   "head": "f45d14aa8be52760c9d4666265aaeca59f84e82e",
+   "findings": 1,
+   "lines": 4,
+   "folders": [
+    "AnalyticNumberTheoryPartI"
+   ],
+   "corrections": true,
+   "onto": "79f556f25cdf05cecbce8e452a1e6333b8a00326"
+  }
+ }
+}
