@@ -1,0 +1,16 @@
+{
+ "review": {
+  "status": "accepted",
+  "reviewer": "independent-review-PRREVIEW-BianchiModularForms~10",
+  "head": "7e07ecc15501c44ed7e8b457b5db4738766bf0f8",
+  "pr": 3391,
+  "folder": "BianchiModularForms",
+  "date": "2026-12-01",
+  "findings": 0,
+  "blocking": 0,
+  "corrections": 0,
+  "format_notes": 0,
+  "notes": "review of the change against main: 2 changed lines since e4921d5. Checked: the changed link now resolves to Completed/GlobalNumberFields/README.md, where it was broken at the merge base; the bullet's Layers 2 and 9 and all nine cited Tau Ceti declarations, opened at the pin; the previous review's Doset finding, repaired on main. Gate: all checks passed. Dependency check: 0 problems, no UPWARD or CYCLE line. Elaboration: two sorry warnings only. Nothing changed outside the pull request's 18 named folders. The seeded sample does not fall in the changed passages (0 locators re-read). Overlap: nothing shared. False positive set aside: the outside-folder check, rerun by hand, lists the pull request's own folders.",
+  "text": "b01631b9d0d16de6"
+ }
+}
