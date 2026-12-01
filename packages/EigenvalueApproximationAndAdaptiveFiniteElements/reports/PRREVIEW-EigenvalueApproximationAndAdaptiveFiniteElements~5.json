@@ -1,0 +1,16 @@
+{
+ "review": {
+  "status": "accepted",
+  "reviewer": "independent-review-PRREVIEW-EigenvalueApproximationAndAdaptiveFiniteElements~5",
+  "head": "ce61a7bc69a3aa5fdf906964ca23097ef718f07e",
+  "pr": 3253,
+  "folder": "EigenvalueApproximationAndAdaptiveFiniteElements",
+  "date": "2026-12-01",
+  "findings": 0,
+  "blocking": 0,
+  "corrections": 0,
+  "format_notes": 0,
+  "notes": "incremental re-review of 27 changed lines since 26883ce. The previous report had no finding; its C01, N01 and N02 are repaired. Checked: the rewritten comparison of the 6.2 quasi-norm with ApproximationSpaces AS-A03 to AS-A05 on main, the two changed Checks recomputed (zero on V_k(M0) for M0 in the class, top for the empty class; the pointer to the last Check), the mathematics of the new sentence on the supremum over N > 0, ErnGuermondII (34.26)-(34.28) at lines 6028-6055. Elaboration: 24 sorry warnings and the #check pins only. Dependency check: 0 problems. Automatic checks pass except the choice-in-a-definition rule on the supplier's neighbouring-cell definition, set aside as a false positive. Pull-request text not contradicted. Cascon-Kreuzer-Nochetto-Siebert (the new locators Lemma 6.8 and (6.6)), Verfurth, Boffi, Brenner-Scott and Bartels unread: one question for the author, flagged to the human reviewers.",
+  "text": "d5cd9e59436d85fd"
+ }
+}
