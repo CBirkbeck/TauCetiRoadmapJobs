@@ -1,0 +1,16 @@
+{
+ "review": {
+  "status": "accepted",
+  "reviewer": "independent-review-PRREVIEW-PseudoholomorphicCurveAnalysis~12",
+  "head": "a17148a276418baa75d4ac8225b45df22e962837",
+  "pr": 3362,
+  "folder": "PseudoholomorphicCurveAnalysis",
+  "date": "2026-12-01",
+  "findings": 0,
+  "blocking": 0,
+  "corrections": 0,
+  "format_notes": 1,
+  "notes": "incremental re-review of 18 changed lines since 774ac30: PH5.2's boundary chart now extends the map minus the identity across the real line by PH1.1's order-2 reflection before the inverse function theorem; recomputed the reflection (coefficients -3, 4; C1 not C2), the C1 convergence of the extension, the sign of its imaginary part, and the image of the half-disc; previous C01 repaired, previous N01 (PDE 1.4 missing from the supplier contract sentence) not repaired and carried as a format note. Title and description read against the head: no contradiction, nothing unstated. Seeded sample: only 5.2 falls in the change. Automatic checks all passed; depcheck 0 problems; Suggested.lean elaborates with six sorry warnings only. McDuff-Salamon not readable (for the human reviewers).",
+  "text": "bb8f921d962bed2f"
+ }
+}
