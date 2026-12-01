@@ -1,0 +1,16 @@
+{
+ "review": {
+  "status": "accepted",
+  "reviewer": "independent-review-PRREVIEW-IndecomposableContinua~1",
+  "head": "7c324047acc0bb490983d1cbc05b383d971a01cd",
+  "pr": 3404,
+  "folder": "IndecomposableContinua",
+  "date": "2026-12-01",
+  "findings": 0,
+  "blocking": 0,
+  "corrections": 2,
+  "format_notes": 3,
+  "notes": "Full review. Every statement, Check and proof route re-derived by hand at the stated generality (one-point, Sierpinski, discrete and arc instances; Knaster maps at p = 0, 1, 2, 3); adversarial table in the report. Sample: all ten sampled targets; 4 of 26 locators read against the text (Lipham, Darji-Kato, Charatonik-Krupski-Pyrih); Bankston, Eberhart and Sturm (22 locators) could not be read from an accepted place and are listed as not verifiable, with a reference request written. Pinned Mathlib and Tau Ceti searched by object: no duplicate; all cited supplier declarations opened. Suggested.lean elaborates with sorry as the only warning; one-tactic probe closes none of the ten theorems; dependency check 0 problems. The one automatic text hit (a roadmap name on the not-to-cite list, in the scope section) is real and raised as small correction C01. Left to humans: standing of the unrefereed sources, host classification, resemblance to a credited Apache-2.0 formalisation.",
+  "text": "e9fcf8520bcf0b9a"
+ }
+}
