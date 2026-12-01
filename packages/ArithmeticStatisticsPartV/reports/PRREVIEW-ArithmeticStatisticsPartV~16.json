@@ -1,0 +1,27 @@
+{
+ "review": {
+  "status": "accepted",
+  "reviewer": "independent-review-PRREVIEW-ArithmeticStatisticsPartV~16",
+  "head": "f11fdd61316446c7f4bc38bf837a3683f38950bb",
+  "pr": 3391,
+  "folder": "ArithmeticStatisticsPartV",
+  "date": "2026-12-01",
+  "findings": 0,
+  "blocking": 0,
+  "corrections": 4,
+  "format_notes": 1,
+  "notes": "incremental re-review of 0 changed lines since 7e07ecc. Checked: the folder is identical to 7e07ecc (one README line against the merge base, the HeightsAndUnits link, which resolves with its anchor); the pull request's title and description against the head (one small correction: it says no Suggested.lean changes and gives 64/40 lines, the head changes two Suggested.lean files, removes one declaration, 88/59 lines in 20 files); previous report had no finding, its three untouched-text corrections and format note carried; adversarial row recomputed for integerLattice_largestMinimum; automatic checks pass (only the pull request's own other folders flagged); depcheck 0 problems; Suggested.lean elaborates with 41 sorry warnings only. Seeded source sample not re-read: it falls in untouched, settled text.",
+  "text": "ace9d52075c7d33e",
+  "carried": {
+   "from": "f11fdd61316446c7f4bc38bf837a3683f38950bb",
+   "head": "344f8b70712dbf59a963b15343cf6a4e3b15890a",
+   "findings": 4,
+   "lines": 12,
+   "folders": [
+    "ArithmeticStatisticsPartV"
+   ],
+   "corrections": true,
+   "onto": "c61c403629e9a2941bf02d5febd4064318a3ce77"
+  }
+ }
+}

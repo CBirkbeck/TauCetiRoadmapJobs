@@ -73,3 +73,22 @@ status = "certified"
 accessed = "2026-11-08"
 version_note = "arXiv v3"
 cited_for = ["3.30"]
+
+[[source]]
+id = "ref5"
+authors = "Manjul Bhargava, Arul Shankar, Jacob Tsimerman"
+title = "On the Davenport-Heilbronn theorems and second order terms"
+year = 2010
+venue = "Inventiones Mathematicae 193 (2013), 439-499"
+arxiv = "1005.0672v3"
+locator_scheme = "theorem"
+locator = "Theorem 27"
+url = "https://arxiv.org/abs/1005.0672v3"
+fetched_from = "https://arxiv.org/pdf/1005.0672v3"
+fetched_at = "2026-12-01T15:38:11Z"
+sha256 = "d45b16cdb6b34655634f4305416ad68083d6e6e5674907aefc85a30ac8937f74"
+licence_class = "open-repository"
+status = "certified"
+accessed = "2026-12-01"
+version_note = "arXiv v3; locators use the arXiv v3 numbering and pagination (38 pp.), not the published pagination"
+cited_for = ["3.2", "3.5", "3.6", "Secondary cubic supplier contracts"]
