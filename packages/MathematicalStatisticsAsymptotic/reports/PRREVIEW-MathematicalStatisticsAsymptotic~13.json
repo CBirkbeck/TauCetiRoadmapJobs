@@ -1,0 +1,37 @@
+{
+ "review": {
+  "status": "accepted",
+  "reviewer": "independent-review-PRREVIEW-MathematicalStatisticsAsymptotic~13",
+  "head": "80333b9e9017416296aaf4f8ccceb99027c9b717",
+  "pr": 3391,
+  "folder": "MathematicalStatisticsAsymptotic",
+  "date": "2026-12-01",
+  "findings": 0,
+  "blocking": 0,
+  "corrections": 1,
+  "format_notes": 0,
+  "notes": "incremental re-review of 0 changed lines since 673e3d9. Checked: the folder is unchanged since 673e3d9; the one passage changed against main (Bahadur-Kiefer boundary item) re-resolved against LawOfTheIteratedLogarithm, StochasticCalculus 6.3 and 5.8 at this head, with computed rows; title and description read against the head (one small correction: the description predates the last commit, three Suggested.lean files and 21 files change, LocalVariationalFieldTheory changes unstated); seeded sample not in the changed passage, 0 source locators; automatic checks all passed; depcheck 0 problems; Suggested.lean elaborates, exit 0, 87 sorry warnings only; deferred D01 stands.",
+  "deferred": [
+   {
+    "id": "D01",
+    "severity": "",
+    "title": "C01: In `TauCetiRoadmap/LawOfTheIteratedLogarithm/README.md`, line 33, \"MathematicalStatisticsAsymptotic names the absence of a law of the iterated logarithm as the obstacle to the Bahadur–Kiefer theo",
+    "where": "LawOfTheIteratedLogarithm README overview, lines 33–35, which this pull request leaves unchanged",
+    "raised": "PRREVIEW-MathematicalStatisticsAsymptotic~11"
+   }
+  ],
+  "text": "ab32b74cba0facf6",
+  "carried": {
+   "from": "80333b9e9017416296aaf4f8ccceb99027c9b717",
+   "head": "80333b9e9017416296aaf4f8ccceb99027c9b717",
+   "findings": 1,
+   "lines": 0,
+   "folders": [],
+   "corrections": true
+  },
+  "rewrote": {
+   "from": "ef5521e23aefe8b3",
+   "to": "ab32b74cba0facf6"
+  }
+ }
+}
