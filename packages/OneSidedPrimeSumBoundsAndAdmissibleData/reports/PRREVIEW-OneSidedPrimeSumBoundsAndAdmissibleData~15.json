@@ -1,0 +1,16 @@
+{
+ "review": {
+  "status": "accepted",
+  "reviewer": "independent-review-PRREVIEW-OneSidedPrimeSumBoundsAndAdmissibleData~15",
+  "head": "11fa869acace3a6ff55f90581f92de5ac2cbe9de",
+  "pr": 3298,
+  "folder": "ShortGRH/OneSidedPrimeSumBoundsAndAdmissibleData",
+  "date": "2026-12-01",
+  "findings": 0,
+  "blocking": 0,
+  "corrections": 0,
+  "format_notes": 4,
+  "notes": "incremental re-review of 0 changed lines since 2ff7e36. Checked: the pull request's title and full description against this head (Layer 7 bullets, suppliers gained and lost, unchanged statements of 3.7, 6.2, 6.3, 6.4, the transform added to 0.2: all agree); the changes outside the folder in roadmaps this README cites (ZeroFreeRegionsAndPrimesInShortWindows 4.2 (a) now for t >= 1, computed against 0.1; renamings in DivisibilityOfThetaDerivatives; a docstring in AdelicUnitaryGroupsAndAlgebraicModularForms); cross-roadmap citations resolved at this head; the record against the merge base (no layer or item removed). Seeded sample lies in untouched text, no locator changed. Automatic checks all passed; depcheck 0 problems; Suggested.lean elaborates with sorry the only warning. Four format notes carried over from the previous review.",
+  "text": "d401ea136c332218"
+ }
+}
