@@ -1,0 +1,27 @@
+{
+ "review": {
+  "status": "accepted",
+  "reviewer": "independent-review-PRREVIEW-VonNeumannAlgebras~55",
+  "head": "f45d14aa8be52760c9d4666265aaeca59f84e82e",
+  "pr": 3391,
+  "folder": "VonNeumannAlgebras",
+  "date": "2026-12-01",
+  "findings": 0,
+  "blocking": 0,
+  "corrections": 2,
+  "format_notes": 1,
+  "notes": "review of the change against main: 6 changed lines since e4921d5. Checked: the one added sentence of Layer 5 (its mathematics recomputed on M2, the zero algebra, C and B(l2); its library names opened at the pins, where the cited Tau Ceti file and declarations are absent: small correction C01, description C02, format note N01); the merge-base README against the head (identical headings, no item removed); the seeded sample 13.1 and 13.2 (24 locators in six cached sources, four Checks recomputed); the dependency check (0 problems); elaboration of Suggested.lean (33 sorry warnings only); both automatic flags are real and are C01 and N01. The previous review had no findings; its two corrections and note are unrepaired and raised again. Not verifiable: tomiyama-1957, Jones page numbers, Takesaki, the uncertified sources.",
+  "text": "5b6a977ac1b3577f",
+  "carried": {
+   "from": "f45d14aa8be52760c9d4666265aaeca59f84e82e",
+   "head": "f11fdd61316446c7f4bc38bf837a3683f38950bb",
+   "findings": 2,
+   "lines": 6,
+   "folders": [
+    "VonNeumannAlgebras"
+   ],
+   "corrections": true,
+   "onto": "3fdfb7112b662da5f94225f3d79b3478982e99ff"
+  }
+ }
+}
