@@ -1,0 +1,16 @@
+{
+ "review": {
+  "status": "needs_changes",
+  "reviewer": "independent-review-PRREVIEW-SpatialCoxAndClusterProcesses~2",
+  "head": "a3c4fc2ac8bb78bc2ad1bd91f834d440b9399099",
+  "pr": 3389,
+  "folder": "SpatialCoxAndClusterProcesses",
+  "date": "2026-12-01",
+  "findings": 1,
+  "blocking": 1,
+  "corrections": 2,
+  "format_notes": 1,
+  "notes": "Full re-review. Previous R01, C01, C02, N01-N03 all repaired. One P2: the bound g >= 1 of 4.2 fails where rho(x)rho(y) is infinite (pairCorrelationOf gives 0 there), realised by a shot-noise Cox process with weights of infinite mean; 5.4 needs alpha*kappa > 0 likewise. Adversarial pass over every statement with computed values (24 table rows); 16 Last-Penrose locators read and agree; the other ten sources have no legal copy (not verifiable). Supplier sections resolved on main and local copies compared (identical bodies). Suggested.lean elaborates with sorry the only warning (37); #check of all 64 signatures; one-tactic probe closes none. Dependency check: 0 problems. Automatic checks: one hit, set aside as a false positive (a directory name in an external repository path). Pull-request text agrees with the head.",
+  "text": "2e38fa8c480bafff"
+ }
+}
