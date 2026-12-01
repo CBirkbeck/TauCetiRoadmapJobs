@@ -1,0 +1,16 @@
+{
+ "review": {
+  "status": "accepted",
+  "reviewer": "independent-review-PRREVIEW-ArtinRepresentations~8",
+  "head": "7e07ecc15501c44ed7e8b457b5db4738766bf0f8",
+  "pr": 3391,
+  "folder": "ArtinRepresentations",
+  "date": "2026-12-01",
+  "findings": 0,
+  "blocking": 0,
+  "corrections": 2,
+  "format_notes": 1,
+  "notes": "review of the change against main: 21 changed lines since e4921d5 (nine links repointed to archived roadmaps, one cross-reference clause in 9.1); the previous review left no finding. Checked: the new 9.1 clause against ArithmeticGaloisRepresentations 1.7 and 4.1 on main (n = 0, n = 1, the C3 action over F2, F_{p^2}^x on F_p^2: the notions agree); every relative link of the README resolves (84 links, 19 targets); the layer ids and names beside the repointed links against the archived PolynomialGaloisGroups, LocalFieldsRamification, LocalGaloisGroups and Chebotarev READMEs and the pinned Tau Ceti (stale LocalFieldsRamification layer ids and HasseArf.lean pointer: C01; PolynomialGaloisGroups ownership above degree 5: C02); seeded sample where it meets the change: 9.3's Deligne-Serre Lemma 3.2 p. 513 verified in the Numdam text, 7.7's Serre Linear Representations 7.2 publisher-only. The worker's checks all pass; depcheck --movable: 42 roadmaps, 357 edges, 0 problems, no UPWARD or CYCLE; Suggested.lean (unchanged) elaborates with 11 sorry warnings only; the pull request text agrees with the head for this folder; nothing changed outside the named folders; no other open pull request changes this roadmap.",
+  "text": "b01631b9d0d16de6"
+ }
+}
