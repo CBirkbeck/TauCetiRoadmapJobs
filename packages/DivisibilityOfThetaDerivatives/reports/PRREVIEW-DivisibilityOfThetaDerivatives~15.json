@@ -1,0 +1,16 @@
+{
+ "review": {
+  "status": "accepted",
+  "reviewer": "independent-review-PRREVIEW-DivisibilityOfThetaDerivatives~15",
+  "head": "11fa869acace3a6ff55f90581f92de5ac2cbe9de",
+  "pr": 3298,
+  "folder": "ShortGRH/DivisibilityOfThetaDerivatives",
+  "date": "2026-12-01",
+  "findings": 0,
+  "blocking": 0,
+  "corrections": 0,
+  "format_notes": 0,
+  "notes": "incremental re-review of 33 changed lines since 2ff7e36: the renaming of the function sigma of a CM lattice to 'reduced theta function' in the overview, the table of notation, 2.1, the scope paragraph and the ownership list. Checked: the transformation law and sigma = sigma_W*exp(-s2 z^2/2) recomputed (general l, Z[i], s2 = G2 - pi/Im tau); the cited sections 1.2, 6.1, 6.2, 6.4, 6.5, 6.6 of ThetaFunctionsAndUnitsOfCMLattices resolved at this head; every remaining 'sigma' in the README read; the pull request's title and description against the head. The seeded sample does not fall in the changed passages; no source locator changed. Automatic checks all pass; dependency check 0 problems; Suggested.lean elaborates with no messages (no declaration, headlines named as not statable). The previous review had no finding; one question to the author (Katz 1981 locator) is carried.",
+  "text": "517e94f58306fefa"
+ }
+}
