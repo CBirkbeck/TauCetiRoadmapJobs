@@ -1,0 +1,16 @@
+{
+ "review": {
+  "status": "accepted",
+  "reviewer": "independent-review-PRREVIEW-SpatialLinearPredictionAndLikelihood~1",
+  "head": "67a00c6e5cffa19a9e35d8f854e42e6791609961",
+  "pr": 3386,
+  "folder": "SpatialLinearPredictionAndLikelihood",
+  "date": "2026-12-01",
+  "findings": 0,
+  "blocking": 0,
+  "corrections": 6,
+  "format_notes": 1,
+  "notes": "Full review. Adversarial pass over all 56 theorems and 28 definitions with degenerate cases; the numerical Checks of Layers 1-6 recomputed (over 40 values) and agreeing; Suggested.lean elaborated at Mathlib 1b1ccf4 and Tau Ceti 2fd255d with 56 sorry warnings only; elaborated types of all 84 declarations compared with the README; 7 one-tactic probes (4 statements close in one line: small correction C01). Supplier citations (14 sections on main, 3 open neighbours) resolved; six local copies identical to their owners; dependency check 0 problems; no change outside the folder. Seeded sample of 15 targets: mathematics checked, but 0 of 70 source locators verified against text, because none of the eight cited works could be read legally (listed under Not verifiable). Automatic checks: the letI in one theorem signature is a format note; the section-header hit over the #check block was set aside as a false positive. Left to the human reviewers: sources unread (wording and arrangement not compared), the Mardia-Marshall theorem stated under hypotheses the roadmap strengthened itself, and the prior formalization lean-MSSS by the author.",
+  "text": "02cadcc7be5d6169"
+ }
+}
