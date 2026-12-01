@@ -1,0 +1,16 @@
+{
+ "review": {
+  "status": "accepted",
+  "reviewer": "independent-review-PRREVIEW-SplinesAndMultiresolution~4",
+  "head": "409561677035a7b70c7ae2e2ef75932e5dd679ad",
+  "pr": 3317,
+  "folder": "SplinesAndMultiresolution",
+  "date": "2026-12-01",
+  "findings": 0,
+  "blocking": 0,
+  "corrections": 0,
+  "format_notes": 1,
+  "notes": "incremental re-review of 22 changed lines since 31c2dc2: the previous R01 (route of the continuity theorem of 1.3) is repaired; the new two-case route (recurrence where x0 < xn, Hermite-Genocchi integral near constant tuples) was checked case by case and the new negative-control Check recomputed (divided difference 1/3, integral 0); the Lean statement of continuousOn_dividedDifference is unchanged and matches the README. Seeded sample: only 1.3 falls in the changed passages; its locator [DL, Ch. 4, (f), p. 120] is paywalled and not verifiable. Elaboration of Suggested.lean: 42 sorry warnings, no error. Dependency check: 0 problems. Automatic checks: all passed. No file outside the folder changed; pull request text agrees with the head.",
+  "text": "e31ddb90779af400"
+ }
+}
