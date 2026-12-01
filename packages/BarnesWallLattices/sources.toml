@@ -1,0 +1,38 @@
+schema = "tauceti-roadmap-sources/v1"
+roadmap = "BarnesWallLattices"
+
+[[source]]
+id = "GP"
+authors = "Elena Grigorescu, Chris Peikert"
+title = "List Decoding Barnes-Wall Lattices"
+year = 2011
+arxiv = "1112.1994v2"
+locator_scheme = "theorem"
+locator = "Theorem 1.2"
+url = "https://arxiv.org/abs/1112.1994v2"
+fetched_from = "https://arxiv.org/pdf/1112.1994v2"
+fetched_at = "2026-12-01T06:53:21Z"
+sha256 = "70db8ce900d9567b3d3cf849e174c102c0ba086dcf4181b0add6039272e7d473"
+licence_class = "open-repository"
+status = "certified"
+accessed = "2026-12-01"
+version_note = "arXiv v2"
+cited_for = ["3.3"]
+
+[[source]]
+id = "NRS"
+authors = "Gabriele Nebe, E. M. Rains, N. J. A. Sloane"
+title = "The invariants of the Clifford groups"
+year = 2000
+arxiv = "math/0001038v2"
+locator_scheme = "theorem"
+locator = "Theorem 1.2"
+url = "https://arxiv.org/abs/math/0001038v2"
+fetched_from = "https://arxiv.org/pdf/math/0001038v2"
+fetched_at = "2026-12-01T06:53:27Z"
+sha256 = "bf3ebc3539c2e902eb846a0764e2a1c714845300431c7bb98362bdbcd74aa087"
+licence_class = "open-repository"
+status = "certified"
+accessed = "2026-12-01"
+version_note = "arXiv v2"
+cited_for = ["3.3"]

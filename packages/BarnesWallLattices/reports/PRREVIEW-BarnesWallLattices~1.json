@@ -1,0 +1,16 @@
+{
+ "review": {
+  "status": "accepted",
+  "reviewer": "independent-review-PRREVIEW-BarnesWallLattices~1",
+  "head": "4c04b14e9c6d52cffa76a407f389643c52159060",
+  "pr": 3380,
+  "folder": "BarnesWallLattices",
+  "date": "2026-12-01",
+  "findings": 0,
+  "blocking": 0,
+  "corrections": 0,
+  "format_notes": 1,
+  "notes": "Full review. Sample: all eleven sampled targets 1.1-1.5, 2.1-2.2, 3.1-3.4 (they are also the headline theorems), each recomputed exactly in small cases (Gram determinants n<=4, divisibility, dual matrix, minima and minimal-vector counts 4/24/240/4320, all affine bijections n<=3, E8 Gram data, lists at radius N/2 for n<=3, subspace vectors n<=4) and every route re-derived. 16 source locators read at their place in Grigorescu-Peikert (arXiv:1112.1994v2) and Nebe-Rains-Sloane (arXiv:math/0001038v2), both fetched through the sources service, which recorded them in the package manifest. 11 library declarations opened at the pins. Suggested.lean elaborates with sorry as the only warning; one-tactic probe closes none of the 11 theorems; elaborated types agree with the README. Dependency check: 0 problems. Automatic checks all passed; none set aside. Two source issues recorded (neither affects a stated result). Not verified: the second file of the public Lean development described in the README; Barnes-Wall 1959.",
+  "text": "d5aa2546d821122f"
+ }
+}
