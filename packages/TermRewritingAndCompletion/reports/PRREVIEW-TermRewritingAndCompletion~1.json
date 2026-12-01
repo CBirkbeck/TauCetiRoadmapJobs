@@ -1,0 +1,16 @@
+{
+ "review": {
+  "status": "needs_changes",
+  "reviewer": "independent-review-PRREVIEW-TermRewritingAndCompletion~1",
+  "head": "ecee1426e98a5d331ca66e1615aa5dd7deb3ef85",
+  "pr": 3377,
+  "folder": "TermRewritingAndCompletion",
+  "date": "2026-12-01",
+  "findings": 1,
+  "blocking": 1,
+  "corrections": 4,
+  "format_notes": 0,
+  "notes": "Full review. All 12 sampled targets recomputed; 17 locators read in Klop 1990 and Klop 1987 (CWI repository), all agree; the ISR 2026 slides were unreachable (not verifiable). The 65/15/50 overlap count of the ten group rules and the six-precedence Check were recomputed. 22 library declarations opened at the pins; supplier WellQuasiOrdersAndKruskal read at its open head (definitions verbatim, theorem statements identical). Suggested.lean elaborates with eight sorry warnings only; no theorem closes by one tactic. Automatic checks all passed; dependency check 0 problems. One finding (P2): 3.3 and two API facts of 1.1 restate the supplier's own API.",
+  "text": "a3963b91f859e25d"
+ }
+}
