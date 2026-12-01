@@ -1,0 +1,16 @@
+{
+ "review": {
+  "status": "accepted",
+  "reviewer": "independent-review-PRREVIEW-AbelianVarietiesOverFiniteFields~9",
+  "head": "7e07ecc15501c44ed7e8b457b5db4738766bf0f8",
+  "pr": 3391,
+  "folder": "AbelianVarietiesOverFiniteFields",
+  "date": "2026-12-01",
+  "findings": 0,
+  "blocking": 0,
+  "corrections": 0,
+  "format_notes": 0,
+  "notes": "review of the change against main: 2 changed lines since e4921d5. The only change repoints the GlobalNumberFields supplier link (README line 2439) from a missing path to Completed/GlobalNumberFields/README.md. The new link resolves, the target's Layer 11 exists, and IsGorenstein via the trace dual is at the pinned Tau Ceti Orders/Gorenstein.lean. All nine relative links in the README resolve. 11 layers kept, no heading or declaration changed, Suggested.lean unchanged. No sampled section lies in changed or affected text. The previous review had no findings. Dependency check: 13 roadmaps, 178 edges, 0 problems. The gate's outside-folder hits are the pull request's own 17 folders. Elaboration: four sorry warnings only. Adversarial rows cover the link, the cited Gorenstein criterion (Z[i] and the Q(cube root of 2) regression order) and the headline theorems waterhouse, weakEquiv_iff_one_mem and finite_pic.",
+  "text": "b01631b9d0d16de6"
+ }
+}
