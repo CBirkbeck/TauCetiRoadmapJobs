@@ -1,0 +1,40 @@
+schema = "tauceti-roadmap-sources/v1"
+roadmap = "EntropyCountingInGraphs"
+
+[[source]]
+id = "Galvin2014"
+authors = "David Galvin"
+title = "Three tutorial lectures on entropy and counting"
+year = 2014
+arxiv = "1406.7872v1"
+locator_scheme = "theorem"
+locator = "Theorem 5.1"
+url = "https://arxiv.org/abs/1406.7872v1"
+fetched_from = "https://arxiv.org/pdf/1406.7872v1"
+fetched_at = "2026-12-01T01:37:29Z"
+sha256 = "e4bb6110ed418b92eb4bf6fb99b3021677d83219dace3cfd847534d7b5404919"
+licence_class = "open-repository"
+status = "certified"
+accessed = "2026-12-01"
+version_note = "arXiv v1"
+cited_for = ["1.1"]
+
+[[source]]
+id = "Zhao2010"
+authors = "Yufei Zhao"
+title = "The Number of Independent Sets in a Regular Graph"
+year = 2009
+venue = "Combin. Probab. Comput. 19 (2010), 315-320"
+doi = "10.1017/S0963548309990538"
+arxiv = "0909.3354v1"
+locator_scheme = "theorem"
+locator = "Lemma, §2"
+url = "https://arxiv.org/abs/0909.3354v1"
+fetched_from = "https://arxiv.org/pdf/0909.3354v1"
+fetched_at = "2026-12-01T01:37:36Z"
+sha256 = "ae4f8e0e4d3e9258356c6a0c704f2231d45e63b297c2979a3dc9be785d8c4ca3"
+licence_class = "open-repository"
+status = "certified"
+accessed = "2026-12-01"
+version_note = "arXiv v1"
+cited_for = ["3.1"]

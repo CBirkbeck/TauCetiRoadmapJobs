@@ -1,0 +1,16 @@
+{
+ "review": {
+  "status": "accepted",
+  "reviewer": "independent-review-PRREVIEW-EntropyCountingInGraphs~1",
+  "head": "7867459d388a3d96def5e28d634a8623ff510830",
+  "pr": 3368,
+  "folder": "EntropyCountingInGraphs",
+  "date": "2026-12-01",
+  "findings": 0,
+  "blocking": 0,
+  "corrections": 2,
+  "format_notes": 3,
+  "notes": "Full review. All 8 sampled targets (1.1-1.3, 2.1-2.3, 3.1, 3.2) read against Galvin2014 (arXiv:1406.7872v1) and Zhao2010 (arXiv:0909.3354v1) at their locators: 14 locators agree. Every statement recomputed on degenerate and small instances (values in the report's table); every route step followed. 25 Mathlib and 2 Tau Ceti declarations opened at the pins; 7 cross-roadmap citations resolved, the open supplier EntropyAndSourceCoding at its head. Dependency check: 0 problems. Suggested.lean elaborates with sorry as the only warning; one-tactic probe closes none of the 8 theorems. Automatic checks all passed, none set aside. Not verified: the README's description of external public Lean repositories.",
+  "text": "c39da4897487ad82"
+ }
+}
