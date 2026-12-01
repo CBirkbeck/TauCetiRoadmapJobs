@@ -1,0 +1,16 @@
+{
+ "review": {
+  "status": "needs_changes",
+  "reviewer": "independent-review-PRREVIEW-RationalTwoTorsionTwoConverse~1",
+  "head": "fe3deeeb094a617bd815ed2817a8595536a457c1",
+  "pr": 3403,
+  "folder": "RationalTwoTorsionTwoConverse",
+  "date": "2026-12-01",
+  "findings": 3,
+  "blocking": 3,
+  "corrections": 3,
+  "format_notes": 4,
+  "notes": "Full review. Read the whole README and Suggested.lean and the preprint (OAI) fetched from the authors' repository; the 15 sampled targets agree with the preprint in statement and hypotheses, and 54 locators in number and page. Recomputed the README's worked examples and Checks in Layers 0-8 (all correct). Findings: the Lean quadratic corank identity is false without a hypothesis that theta generates K (P1); one proof route reproduces and three passages follow the preprint's sentences (P2); Layers 0 and 3-8 follow the preprint's sections and titles (P2). Elaboration: 7 sorry warnings only; one-tactic probes close nothing; dependency check 0 problems. Automatic checks: the two failures (TeX-style syntax, a pull-request number) are real and are format notes. Cross-roadmap section ids resolved for 52 suppliers; RankOneConverse 4.1 read at its open head. Waldspurger 1981 and the other secondary sources were not opened. Scope (unrefereed October 2026 preprint), licence of the host and six undeclared supplier requests are left to the human reviewers.",
+  "text": "e36b94be06d93612"
+ }
+}
