@@ -1,0 +1,16 @@
+{
+ "review": {
+  "status": "needs_changes",
+  "reviewer": "independent-review-PRREVIEW-PeriodicPointsOfHyperbolicToralAutomorphisms~1",
+  "head": "59e42ab5e100a4dd7d3862434d25e386e007654e",
+  "pr": 3363,
+  "folder": "PeriodicPointsOfHyperbolicToralAutomorphisms",
+  "date": "2026-11-30",
+  "findings": 2,
+  "blocking": 2,
+  "corrections": 3,
+  "format_notes": 2,
+  "notes": "Full review. All 13 sampled targets and the six headline theorems recomputed (degenerate cases, the four sign cases of 2.2, every numerical Check); two false sentences found (a Check of 2.2, an Example of Layer 0). 11 source locators read in BRW (arXiv:0808.3489v1) and LSV (arXiv:1108.4989); Adler-Palais not readable. 27 Mathlib and 2 Tau Ceti declarations opened at the pins; 9 declarations newer than the pin read on Tau Ceti main. 9 cross-roadmap citations resolved on main. Dependency check: 0 problems. Automatic checks all passed; one-tactic probe closes none of the six theorems; elaborated signatures compared with the README.",
+  "text": "a12d05b92c49f577"
+ }
+}
