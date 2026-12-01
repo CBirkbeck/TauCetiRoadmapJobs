@@ -1,0 +1,20 @@
+schema = "tauceti-roadmap-sources/v1"
+roadmap = "FunctorOfPoints"
+
+[[source]]
+id = "strickland-formal-schemes"
+authors = "Neil P. Strickland"
+title = "Formal schemes and formal groups"
+year = 2000
+arxiv = "math/0011121v1"
+locator_scheme = "theorem"
+locator = "Definition 2.42; Proposition 3.3"
+url = "https://arxiv.org/abs/math/0011121v1"
+fetched_from = "https://arxiv.org/pdf/math/0011121v1"
+fetched_at = "2026-12-01T03:30:19Z"
+sha256 = "8499eea49181039f99ea75f0b7695841960678db5eaa7396e3dea130dcd81372"
+licence_class = "open-repository"
+status = "certified"
+accessed = "2026-12-01"
+version_note = "arXiv v1"
+cited_for = ["6.1, 6.3"]
