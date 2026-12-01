@@ -1,0 +1,27 @@
+{
+ "review": {
+  "status": "accepted",
+  "reviewer": "independent-review-PRREVIEW-LocalVariationalFieldTheory~4",
+  "head": "673e3d9b3728424ef311539996b509bfdb677ac8",
+  "pr": 3391,
+  "folder": "LocalVariationalFieldTheory",
+  "date": "2026-12-01",
+  "findings": 0,
+  "blocking": 0,
+  "corrections": 4,
+  "format_notes": 0,
+  "notes": "review of the change against main: 6 changed lines since e4921d5. Checked: the three repointed HopfRinow links (file and Layer 1 anchor resolve at head and on main; HopfRinow Layer 1 states the nondegenerate Levi-Civita/metric-family/variation contract of 6.3; variation identity and density formulas recomputed on conformal, scaling and Lorentzian test metrics); README headings identical to the merge base; folder unchanged since the previous review's head, which had no findings; all 29 relative links (9 stale anchors, C01 and C04); sample target 6.3: Baer-Gauduchon-Moroianu Theorem 5.1 read at p.14; other sampled targets lie in untouched text; automatic checks all passed; depcheck 0 problems; lake env lean on Suggested.lean, four sorry warnings only; one-tactic probe (two real-field theorems close by one exact, C03); pull request text agrees with head; overlap with RQFT, NoncompactQuantumSymmetry, SpinGeometry, HeegaardFloer, ComplexKahlerGeometry: nothing shared. Anderson's text not read (licence question for humans).",
+  "text": "be43b6c4db1e8338",
+  "carried": {
+   "from": "673e3d9b3728424ef311539996b509bfdb677ac8",
+   "head": "3fdfb7112b662da5f94225f3d79b3478982e99ff",
+   "findings": 1,
+   "lines": 2,
+   "folders": [
+    "LocalVariationalFieldTheory"
+   ],
+   "corrections": true,
+   "onto": "b16647f4626774b512b39a2b92514c03c8507811"
+  }
+ }
+}
