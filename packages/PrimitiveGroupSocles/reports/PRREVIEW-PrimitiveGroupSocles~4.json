@@ -1,0 +1,16 @@
+{
+ "review": {
+  "status": "needs_changes",
+  "reviewer": "independent-review-PRREVIEW-PrimitiveGroupSocles~4",
+  "head": "c2ee518a37ce032f5d4090bebe8c126fbc51723d",
+  "pr": 3366,
+  "folder": "PrimitiveGroupSocles",
+  "date": "2026-12-01",
+  "findings": 1,
+  "blocking": 1,
+  "corrections": 0,
+  "format_notes": 2,
+  "notes": "review of the change against main: 430 changed lines since b8a3244. Every statement, Check and Lean declaration the change adds or restates was recomputed (21 table rows with values); the previous review's three small corrections are repaired. One finding (P1): IsMinimalNormal.mulEquivOfNe is a definition with body sorry, and the theorem after it mentions it; repair is to restore the existential theorem of the previous head. Elaboration: 33 sorry warnings only, no set_option; one-tactic probe closes none of the 6 new theorems; dependency check 0 problems, no change outside the folder; README record against the merge base kept (5 layers, no item removed). Sources: none of the four cited texts legally readable (seeded sample locators unverified; mathematics recomputed independently).",
+  "text": "d85f2d21d0df044f"
+ }
+}
