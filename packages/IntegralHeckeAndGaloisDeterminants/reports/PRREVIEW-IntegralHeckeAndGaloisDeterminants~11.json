@@ -1,0 +1,24 @@
+{
+ "review": {
+  "status": "accepted",
+  "reviewer": "independent-review-PRREVIEW-IntegralHeckeAndGaloisDeterminants~11",
+  "head": "673e3d9b3728424ef311539996b509bfdb677ac8",
+  "pr": 3391,
+  "folder": "IntegralHeckeAndGaloisDeterminants",
+  "date": "2026-12-01",
+  "findings": 0,
+  "blocking": 0,
+  "corrections": 2,
+  "format_notes": 1,
+  "notes": "review of the change against main: 4 changed lines since e4921d5. The one added sentence (README 1.2, lines 1714-1716) was checked against ArithmeticGaloisRepresentations 1.7 on main and on six computed instances (d=0, a character, 1+1 over F_2, Z/4 on Q^2, S_3 standard, a non-representation family); Chenevier Def.-Prop. 2.18 and Def. 2.19 read at their locators; the seeded sample lies outside the changed and affected passages. Previous review had no findings; folder unchanged since. Automatic checks all passed; depcheck 42 roadmaps, 348 edges, 0 problems; Suggested.lean elaborates, exit 0, 20 sorry warnings only. Pull request text read: line counts out of date (C02). One untouched-text correction (SemisimpleAlgebras anchor), one format note (backticked proposed name).",
+  "text": "95ee162cd9830ac7",
+  "carried": {
+   "from": "673e3d9b3728424ef311539996b509bfdb677ac8",
+   "head": "673e3d9b3728424ef311539996b509bfdb677ac8",
+   "findings": 1,
+   "lines": 0,
+   "folders": [],
+   "corrections": true
+  }
+ }
+}
