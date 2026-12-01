@@ -1,0 +1,16 @@
+{
+ "review": {
+  "status": "accepted",
+  "reviewer": "independent-review-PRREVIEW-SmallRamificationAndAbelianVarietyBaseCases~10",
+  "head": "80333b9e9017416296aaf4f8ccceb99027c9b717",
+  "pr": 3391,
+  "folder": "SmallRamificationAndAbelianVarietyBaseCases",
+  "date": "2026-12-01",
+  "findings": 0,
+  "blocking": 0,
+  "corrections": 0,
+  "format_notes": 3,
+  "notes": "incremental re-review of 0 changed lines since 673e3d9; this round checked the pull request's title and description against the head: the previous small correction on the description is repaired (B2 row location, 21 files, three Suggested.lean files; diff stat recomputed: 21 files, 18 READMEs, 3 Lean files); the cited ArithmeticGaloisRepresentations §1.7 re-resolved on main and the span and matrix forms of absolute irreducibility recomputed on Q8 in SL2(F3) and on a cyclic subgroup; automatic checks all passed; depcheck 0 problems, no UPWARD or CYCLE; Suggested.lean elaborates with 13 sorry warnings only; no sampled source target lies in changed text; three format notes carried from untouched text; one licence question for a human.",
+  "text": "ab32b74cba0facf6"
+ }
+}
