@@ -1,0 +1,16 @@
+{
+ "review": {
+  "status": "needs_changes",
+  "reviewer": "independent-review-PRREVIEW-PeriodicAveragingForODEs~1",
+  "head": "adf2a3be9fb94fe60485568ef2d7b1eea7df78da",
+  "pr": 3395,
+  "folder": "PeriodicAveragingForODEs",
+  "date": "2026-12-01",
+  "findings": 1,
+  "blocking": 1,
+  "corrections": 6,
+  "format_notes": 2,
+  "notes": "Full review. All eleven sampled targets PA1.1 to PA4.3, the headline bound and the four worked examples were recomputed by hand (corrector bounds, residual 4 eps P L M, Gronwall comparison, closed constant at L>0 and L=0, rescalings, forcing substitution); all sound. No source locator exists in the README and the one textbook cited is paywalled, so no statement was compared with a source. 24 library declarations opened at the pins; the finding is that PA2.1 re-plans TauCeti.flowOfLipschitz. Suggested.lean elaborates with sorry the only warning; two of seven sorried theorems close with one term. Dependency check: 0 problems. Three automatic checks failed, all on the import lines, reported as one format note; none set aside. A source-fetch attempt for the textbook created a manifest file in the board package; it was removed again, since this review edits no manifest.",
+  "text": "423421bd177fa0af"
+ }
+}
