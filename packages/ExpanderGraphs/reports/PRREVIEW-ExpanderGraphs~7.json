@@ -1,0 +1,37 @@
+{
+ "review": {
+  "status": "accepted",
+  "reviewer": "independent-review-PRREVIEW-ExpanderGraphs~7",
+  "head": "344f8b70712dbf59a963b15343cf6a4e3b15890a",
+  "pr": 3391,
+  "folder": "ExpanderGraphs",
+  "date": "2026-12-01",
+  "findings": 0,
+  "blocking": 0,
+  "corrections": 1,
+  "format_notes": 2,
+  "notes": "incremental re-review of 9 changed lines since 673e3d9: the new wording of 7.1 (PGL₂ q as Mathlib's PGL(2, ZMod q), pslInPGL q as the range of Matrix.SpecialLinearGroup.toPGL) checked by rfl in a probe file at the Mathlib pin; the five names of the Needs line of 7.1 checked with #check; group orders computed for q = 2, 3, 11; the comment over the closing #check lines; the pull request's title and description read against the head (sizes recomputed; the E2 entries omit the edit to 7.1: C01). Automatic checks all passed; Suggested.lean elaborates with 26 sorry warnings and no error; depcheck 0 problems. Previous C01 and C03 repaired, C02 deferred (D01 stands), N01 carried. Seeded sample: only 7.1 falls in the changed passages; its DSV locators are unchanged and DSV could not be read.",
+  "deferred": [
+   {
+    "id": "D01",
+    "severity": "",
+    "title": "C02: the generated merge-order block, which the worker writes and this repair may not edit, would have to list `ExpanderGraphs`: this pull request → #3311, instead of placing #3311 under \"Also changed",
+    "where": "the generated merge-order block of this pull request's description",
+    "raised": "PRREVIEW-ExpanderGraphs~6"
+   }
+  ],
+  "text": "d09924329b33bc16",
+  "carried": {
+   "from": "344f8b70712dbf59a963b15343cf6a4e3b15890a",
+   "head": "344f8b70712dbf59a963b15343cf6a4e3b15890a",
+   "findings": 1,
+   "lines": 0,
+   "folders": [],
+   "corrections": true
+  },
+  "rewrote": {
+   "from": "ab891b4c28f1087c",
+   "to": "d1a78b5b56b4922d"
+  }
+ }
+}
