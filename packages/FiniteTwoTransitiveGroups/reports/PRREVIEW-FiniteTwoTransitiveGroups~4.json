@@ -1,0 +1,16 @@
+{
+ "review": {
+  "status": "needs_changes",
+  "reviewer": "independent-review-PRREVIEW-FiniteTwoTransitiveGroups~4",
+  "head": "e26de7d9ae733732a6b26751f5061b96238e5521",
+  "pr": 3369,
+  "folder": "FiniteTwoTransitiveGroups",
+  "date": "2026-12-01",
+  "findings": 1,
+  "blocking": 1,
+  "corrections": 3,
+  "format_notes": 0,
+  "notes": "review of the change against main: 421 changed lines since b8a3244. Checked every changed statement, route and Check of 1.2, 1.3, 2.1, 2.4, 2.5, the Layer 3 bound and 3.5; recomputed the new Ree material over GF(3), GF(27), GF(243) against the pinned Tau Ceti matrices and enumerated the m = 0 group (4245696 elements, 1512 tau-fixed, 54 upper triangular, 27 unitriangular, 364 singular lines in one orbit); 2.4 Checks for q = 31, 59 and the F9 model computed; all correct. Seeded sample where it falls in the change: 2.5 (Kantor p. 73) and 3.5 (Kemper-Luebeck-Magaard pp. 3-5) verified, 2.4, 3.3 and 5.1 sources not readable; Cameron Cor. 2.5 and p. 20, Tits p. 68, Kantor p. 67 also checked. Automatic checks all passed; depcheck 0 problems; elaboration 37 sorry warnings only; one-tactic probe closes none of the five new or changed statements. One P2 finding: 3.5 makes this roadmap a second owner of the Ree fixed-point structure and ambient Bruhat cells owned by CFSGBasicProperties 5.1, and hands them back to that supplier. Three small corrections: new 1.2 Lean names absent from README, TauCeti.fixedSubgroup dropped from the Tau Ceti contract, layer-level Dependencies of Layers 2 and 3 cite each other. Previous review's C01 repaired on main.",
+  "text": "b03a77ede4e04af2"
+ }
+}
