@@ -1,0 +1,16 @@
+{
+ "review": {
+  "status": "needs_changes",
+  "reviewer": "independent-review-PRREVIEW-FunctorOfPoints~10",
+  "head": "37a23587c3724847243a644e55b3559b9dbe4a09",
+  "pr": 2465,
+  "folder": "FunctorOfPoints",
+  "date": "2026-12-01",
+  "findings": 1,
+  "blocking": 1,
+  "corrections": 1,
+  "format_notes": 1,
+  "notes": "incremental re-review of 70 changed lines since f73d1dc. Checked: the three previous remarks (all repaired; the repair of N01 introduced a set_option); the changed §1.4 passage and the four new Lean declarations (unit identity recomputed by naturality and the triangle identity, types compared with the README, one-tactic probe fails on the new admitted theorem); elaboration at the pins (sorry the only warning, 23 admitted theorems, but one set_option at Suggested.lean line 204, needed as written; an erw variant without the option elaborates on a copy of the file); dependency check 0 problems; no change outside the folder; pull request text agrees with the head. No sampled target lies in the changed passages. Six README-name hits and the lost-binder leads set aside as false positives.",
+  "text": "3fdda31751fdda9c"
+ }
+}
