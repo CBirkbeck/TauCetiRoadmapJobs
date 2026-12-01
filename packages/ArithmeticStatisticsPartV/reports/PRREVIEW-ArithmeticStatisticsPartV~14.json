@@ -1,0 +1,16 @@
+{
+ "review": {
+  "status": "accepted",
+  "reviewer": "independent-review-PRREVIEW-ArithmeticStatisticsPartV~14",
+  "head": "7e07ecc15501c44ed7e8b457b5db4738766bf0f8",
+  "pr": 3391,
+  "folder": "ArithmeticStatisticsPartV",
+  "date": "2026-12-01",
+  "findings": 0,
+  "blocking": 0,
+  "corrections": 3,
+  "format_notes": 1,
+  "notes": "review of the change against main: 2 changed lines since e4921d5. Checked: the re-pointed HeightsAndUnits link (file and anchor resolve under Completed/, old path absent at the merge base); the other citation in the same line (GeometryOfNumbersAndQuadraticArithmetic, valid through its old-numbering map); ref99 Theorems 1.6 and 3.1 against arXiv:1701.02458v1; the Tau Ceti declaration realising HeightsAndUnits 2.1 (ZLattice.exists_basis_gauge_le); adversarial rows for integerLattice_largestMinimum; the pull request's text for this folder; overlaps and closest roadmaps. Worker gate: every check passed; depcheck 0 problems; lake env lean exit 0 with 41 sorry warnings only; nothing changed outside the named folders. The seeded sample falls outside the change and was not re-verified. Three small corrections (all untouched text: the norm in which 1 is a shortest vector, HeightsAndUnits missing from the supplier contracts, duplicate references [5]/[91]) and one format note.",
+  "text": "b01631b9d0d16de6"
+ }
+}
