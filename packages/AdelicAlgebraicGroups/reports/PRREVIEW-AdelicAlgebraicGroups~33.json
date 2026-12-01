@@ -1,0 +1,27 @@
+{
+ "review": {
+  "status": "accepted",
+  "reviewer": "independent-review-PRREVIEW-AdelicAlgebraicGroups~33",
+  "head": "f11fdd61316446c7f4bc38bf837a3683f38950bb",
+  "pr": 3391,
+  "folder": "AdelicAlgebraicGroups",
+  "date": "2026-12-01",
+  "findings": 0,
+  "blocking": 0,
+  "corrections": 2,
+  "format_notes": 0,
+  "notes": "incremental re-review of 2 changed lines since 7e07ecc: the one changed README row (Downstream consumers, ClassicalArithmeticCompletion) checked against AA.1.2, AA.4.2, Suggested.lean lines 340-385 and ClassicalArithmeticCompletion at this head; previous small corrections C01 and C02 repaired, C03 carried; title and description checked against the head (one small correction: they say no Lean file changes and give 64/40, the head changes two Suggested.lean files, 88/59); automatic checks all passed; depcheck 0 problems; Suggested.lean elaborates with sorry warnings only (19); no sampled source locator falls in the changed passage.",
+  "text": "ace9d52075c7d33e",
+  "carried": {
+   "from": "f11fdd61316446c7f4bc38bf837a3683f38950bb",
+   "head": "c61c403629e9a2941bf02d5febd4064318a3ce77",
+   "findings": 2,
+   "lines": 2,
+   "folders": [
+    "AdelicAlgebraicGroups"
+   ],
+   "corrections": true,
+   "onto": "63c8ea44a20cd7557585a8ac4dfaff12fe75d655"
+  }
+ }
+}
