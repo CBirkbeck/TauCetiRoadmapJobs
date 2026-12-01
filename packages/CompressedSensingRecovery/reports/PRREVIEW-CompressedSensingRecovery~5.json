@@ -1,0 +1,16 @@
+{
+ "review": {
+  "status": "accepted",
+  "reviewer": "independent-review-PRREVIEW-CompressedSensingRecovery~5",
+  "head": "753e074314b3eba68ca4824a665a091983999dd1",
+  "pr": 3315,
+  "folder": "CompressedSensingRecovery",
+  "date": "2026-12-01",
+  "findings": 0,
+  "blocking": 0,
+  "corrections": 0,
+  "format_notes": 0,
+  "notes": "incremental re-review of 17 changed lines since 29f7f9a: the previous format note (ambiguous 2.3) is repaired; the three changed sentences on Stechkin's bound (README 2.2, Not owned, the 2.2 docstring) were checked against ParametricApproximationAndModelReduction 2.3 at its open head with computed factors (0.5774 <= 0.7071 at s = 2, q = 2; q = 1 outside the owner's range and immediate); no seeded sample target falls in a changed passage; Foucart-Rauhut unreadable (paywalled), left to the human reviewers; dependency check 0 problems; Suggested.lean elaborates with 30 sorry warnings only; automatic checks pass except one empty-section-header false positive (the #check block); title and description agree with the head.",
+  "text": "31107b27680c44a4"
+ }
+}
