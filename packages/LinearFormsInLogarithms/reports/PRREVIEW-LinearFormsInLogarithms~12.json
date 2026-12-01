@@ -1,0 +1,24 @@
+{
+ "review": {
+  "status": "accepted",
+  "reviewer": "independent-review-PRREVIEW-LinearFormsInLogarithms~12",
+  "head": "f45d14aa8be52760c9d4666265aaeca59f84e82e",
+  "pr": 3391,
+  "folder": "LinearFormsInLogarithms",
+  "date": "2026-12-01",
+  "findings": 0,
+  "blocking": 0,
+  "corrections": 2,
+  "format_notes": 0,
+  "notes": "review of the change against main: 37 changed lines since e4921d5. Checked: the changed passages (3.1 and its In Tau Ceti line, the 3.5 sentence, the suggested-homes bullet, the consumer interface name, the import, docstring and #check of Suggested.lean) against Tau Ceti at pin 2fd255d (House.lean line 402), Mathlib, IntegralIwasawaTheory 4.1b on main and Waldschmidt Proposition 3.14 p. 83 (the one sampled target with a locator in changed text); the previous review's R01, C01, C02, N01 repaired, C03 and C04 carried as small corrections; automatic checks all passed; elaboration exit 0 with 72 sorry warnings only; depcheck 0 problems; 9 layers kept.",
+  "text": "596fe766a04392c2",
+  "carried": {
+   "from": "f45d14aa8be52760c9d4666265aaeca59f84e82e",
+   "head": "f45d14aa8be52760c9d4666265aaeca59f84e82e",
+   "findings": 1,
+   "lines": 0,
+   "folders": [],
+   "corrections": true
+  }
+ }
+}
