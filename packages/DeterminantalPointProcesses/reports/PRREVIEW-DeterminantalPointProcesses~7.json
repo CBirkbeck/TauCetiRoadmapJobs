@@ -1,0 +1,16 @@
+{
+ "review": {
+  "status": "accepted",
+  "reviewer": "independent-review-PRREVIEW-DeterminantalPointProcesses~7",
+  "head": "c3aac77d980e30c884229052fbd72633407d62c6",
+  "pr": 3230,
+  "folder": "DeterminantalPointProcesses",
+  "date": "2026-12-01",
+  "findings": 0,
+  "blocking": 0,
+  "corrections": 0,
+  "format_notes": 0,
+  "notes": "incremental re-review of 60 changed lines since c756d2b. Checked: the previous small correction C01 and format notes N01, N02, all repaired; the reworded count law and central-limit route of 4.2, with computed values (two-eigenvalue generating function 0.53625 both sides, Lyapunov ratio) and LMR preprint Theorem 2.6 and (2.9) read at the locator; the five new relative links and every cited supplier section resolved on main; the description against the head; dependency check 0 problems, no UPWARD or CYCLE; elaboration with 44 sorry warnings and no error, no set_option, no sorry'd data; no change outside the folder. Automatic checks: the five dropped-name hits are directory names of an external repository, set aside. HKPV locators not readable; one question to the author on LMR (3.7) carried over.",
+  "text": "84a617458dd63c6b"
+ }
+}
