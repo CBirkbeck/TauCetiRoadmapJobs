@@ -1,0 +1,16 @@
+{
+ "review": {
+  "status": "accepted",
+  "reviewer": "independent-review-PRREVIEW-BackwardErrorAnalysisOfMatrixAlgorithms~5",
+  "head": "83b02d49d9494573df2100a0854e2b012f014d31",
+  "pr": 3319,
+  "folder": "BackwardErrorAnalysisOfMatrixAlgorithms",
+  "date": "2026-12-01",
+  "findings": 0,
+  "blocking": 0,
+  "corrections": 0,
+  "format_notes": 2,
+  "notes": "incremental re-review of 31 changed lines since 9290f84: the five new links to MatrixFactorizationsAndSparseElimination resolve on main; its Conventions and sections 2.1-2.2, 3.1, 4.1, 5.1-5.2, 6.1 exist there; the local copies of entryMax, householder and IsLeastSquaresSolution are identical to main's, with values computed on degenerate instances; its scope leaves rounding errors to others, nothing shared. The previous report had no finding; its format note is carried. No source locator falls in the changed lines. Dependency check: 0 problems, no UPWARD or CYCLE. Elaboration: exit 0, 44 sorry warnings only. Automatic checks pass except one form check set aside as a false positive. Pull request text agrees with the head. Locators into H, D, TB, SS, M not verifiable (no legal copy).",
+  "text": "6f4118bcc87b493d"
+ }
+}
