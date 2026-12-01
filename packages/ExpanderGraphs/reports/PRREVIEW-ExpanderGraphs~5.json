@@ -1,0 +1,16 @@
+{
+ "review": {
+  "status": "accepted",
+  "reviewer": "independent-review-PRREVIEW-ExpanderGraphs~5",
+  "head": "7e07ecc15501c44ed7e8b457b5db4738766bf0f8",
+  "pr": 3391,
+  "folder": "ExpanderGraphs",
+  "date": "2026-12-01",
+  "findings": 0,
+  "blocking": 0,
+  "corrections": 2,
+  "format_notes": 1,
+  "notes": "review of the change against main: 6 changed lines since e4921d5. Checked: the new From Mathlib bullet against Mathlib 1b1ccf4 (Matrix.ProjGenLinGroup, PGL notation, SpecialLinearGroup.toPGL in Projective.lean lines 41, 46, 49, 100) and by elaborating rfl identities for PGL₂ q and pslInPGL q; the removed sentence was false at the pin; affected §7.1 and sampled 7.2, 7.3, with group orders computed for q = 2, 3, 5, 7, 11, 13 and the 7.3 bound at p = 5 (DSV not readable legally, so its locators were not checked; other sample targets lie outside the change); layer record unchanged (9 layers); dependency check 0 problems; lake env lean on Suggested.lean: sorry warnings only; one form flag (section comment over #check pins) set aside as a false positive; previous R01 (second copy) concerned another pull request's text and does not arise. Small corrections: §7.1 still lists PGL₂/pslInPGL as its own definitions; merge order against the conflicting rewrite of this folder not stated. Format note: PGL(n, R) notation is scoped to MatrixGroups.",
+  "text": "b01631b9d0d16de6"
+ }
+}
