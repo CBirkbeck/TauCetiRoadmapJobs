@@ -1,0 +1,16 @@
+{
+ "review": {
+  "status": "accepted",
+  "reviewer": "independent-review-PRREVIEW-SmallRamificationAndAbelianVarietyBaseCases~8",
+  "head": "7e07ecc15501c44ed7e8b457b5db4738766bf0f8",
+  "pr": 3391,
+  "folder": "SmallRamificationAndAbelianVarietyBaseCases",
+  "date": "2026-12-01",
+  "findings": 0,
+  "blocking": 0,
+  "corrections": 1,
+  "format_notes": 3,
+  "notes": "review of the change against main: 4 changed lines since e4921d5. Checked: the one added sentence (ArithmeticGaloisRepresentations §1.7 on main defines absolute irreducibility in Burnside's form with the comparison over the algebraic closure), recomputed against this roadmap's matrix definition on three two-dimensional examples; the affected paragraph and §2.0 against Suggested.lean lines 107-113 and Mathlib at the pin; the previous review's two format notes (in untouched text, not repaired); the pull request text (two sentences wrong, C01). The seeded sample lies outside the changed text and was not reread. Automatic checks all passed; dependency check 0 problems, no UPWARD or CYCLE line; lake env lean on Suggested.lean: 13 sorry warnings only.",
+  "text": "2208ad22149b63e4"
+ }
+}
