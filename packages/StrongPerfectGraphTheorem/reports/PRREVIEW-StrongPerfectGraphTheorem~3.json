@@ -1,0 +1,16 @@
+{
+ "review": {
+  "status": "accepted",
+  "reviewer": "independent-review-PRREVIEW-StrongPerfectGraphTheorem~3",
+  "head": "a4ac1c5f12be26212edcd457a835444375133155",
+  "pr": 3296,
+  "folder": "StrongPerfectGraphTheorem",
+  "date": "2026-12-01",
+  "findings": 0,
+  "blocking": 0,
+  "corrections": 0,
+  "format_notes": 2,
+  "notes": "Full re-review. Previous corrections C01 and C02 repaired; N01 carried over. Seeded sample of 15 sections checked against CRST arXiv v1 (about 45 statements), Trotignon (6 locators) and Cornuejols (4 locators); the journal text of CRST and Chvatal-Sbihi could not be read. Enumeration of all labelled graphs on at most 6 vertices (Berge = perfect, decomposition theorem, skew partitions) and about 25 named graphs, including every Check added in this revision. Suggested.lean elaborates with 21 sorry warnings only; one-tactic probe closes none of the 21 theorems; dependency check 0 problems; automatic checks all passed; no change outside the folder.",
+  "text": "4c1119452906f8c8"
+ }
+}
