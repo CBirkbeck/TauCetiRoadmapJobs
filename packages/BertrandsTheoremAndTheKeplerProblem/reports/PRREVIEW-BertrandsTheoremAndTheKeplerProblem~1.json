@@ -1,0 +1,16 @@
+{
+ "review": {
+  "status": "accepted",
+  "reviewer": "independent-review-PRREVIEW-BertrandsTheoremAndTheKeplerProblem~1",
+  "head": "436ea63d4f73cd6c75f5d7eb4c8e934b1bb6f6c3",
+  "pr": 3402,
+  "folder": "BertrandsTheoremAndTheKeplerProblem",
+  "date": "2026-12-01",
+  "findings": 0,
+  "blocking": 0,
+  "corrections": 3,
+  "format_notes": 0,
+  "notes": "Full review. Sample: all eight targets (1.1, 1.2, 1.3, 2.1, 3.1, 3.2, 3.3, 3.4) recomputed by hand, with every Check and worked example, and compared with the elaborated Lean signatures. Sources: all six cited arXiv texts fetched and read at 13 locators; all support the statements. Suppliers: IntegrableSystems 4.2-4.3 and SpecialFunctionsBessel 5.1 on main, LyapunovStabilityOfODEs 1.1, 1.2, 4.1, 5.3 at its open head; copied definitions identical to their owners. Dependency check: 0 problems, no UPWARD or CYCLE. Elaboration: sorry the only warning; one-tactic probe closes none of the 8 theorems; 27 cited library names checked at the pins. Automatic checks all passed. Three small corrections about lemma names in proof routes. Not verified: the five external Lean developments listed under prior formalization.",
+  "text": "1abe9f5a094ac196"
+ }
+}
