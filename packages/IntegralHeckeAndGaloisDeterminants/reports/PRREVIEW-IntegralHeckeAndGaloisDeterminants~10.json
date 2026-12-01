@@ -1,0 +1,16 @@
+{
+ "review": {
+  "status": "accepted",
+  "reviewer": "independent-review-PRREVIEW-IntegralHeckeAndGaloisDeterminants~10",
+  "head": "7e07ecc15501c44ed7e8b457b5db4738766bf0f8",
+  "pr": 3391,
+  "folder": "IntegralHeckeAndGaloisDeterminants",
+  "date": "2026-12-01",
+  "findings": 0,
+  "blocking": 0,
+  "corrections": 1,
+  "format_notes": 1,
+  "notes": "review of the change against main: 4 changed lines since e4921d5. Checked the one added sentence of section 1.2 against ArithmeticGaloisRepresentations section 1.7 on main (Burnside form, V nonzero, equivalence with irreducibility over the algebraic closure) and computed both predicates on six instances; verified the seeded target 1.2 against Chenevier Definition-Proposition 2.18 and Definition 2.19 (pp. 32-33), recording a source error in the splitness equivalence; merge-base README against head (no layer, item or heading changed); automatic checks all passed; dependency check 0 problems; lake env lean exits 0 with 20 sorry warnings only; pull-request text agrees with the head. One small correction on untouched text (SemisimpleAlgebras Layer 0 anchor renamed by open revision #989) and one format note (proposed name in code font).",
+  "text": "b01631b9d0d16de6"
+ }
+}
