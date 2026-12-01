@@ -1,0 +1,16 @@
+{
+ "review": {
+  "status": "accepted",
+  "reviewer": "independent-review-PRREVIEW-RelativisticQuantumFieldTheory~12",
+  "head": "e9f279f2028551db85df0859cb6bc055e5ed097c",
+  "pr": 3394,
+  "folder": "RelativisticQuantumFieldTheory",
+  "date": "2026-12-01",
+  "findings": 0,
+  "blocking": 0,
+  "corrections": 0,
+  "format_notes": 1,
+  "notes": "review of the change against main: 5 changed lines since 244e895. Checked: the two added paragraphs (4.1, 4.3) and the added two-state Check of 4.3, each recomputed (norm, cyclicity determinant, moments, Cesaro defect t(1-t)(a-b)^2); affected untouched passages 4.6, 4.14, 7.5 step 5 read against them; the seeded sample falls outside the changed lines and adds no locator; record comparison (12 layers kept, nothing removed); pull request text agrees with the head; automatic checks all pass; dependency check 0 problems; Suggested.lean elaborates with 14 sorry warnings only; overlap read of NoncompactQuantumSymmetry, QuantumFoundations, LocalVariationalFieldTheory, ConstructiveFieldTheoryPhi4, nothing shared; the earlier review's two remarks are repaired at this head.",
+  "text": "ca409db6ec9cbcc3"
+ }
+}
