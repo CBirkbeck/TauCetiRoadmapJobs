@@ -1,0 +1,16 @@
+{
+ "review": {
+  "status": "accepted",
+  "reviewer": "independent-review-PRREVIEW-StableHomotopyKTheory~12",
+  "head": "7e07ecc15501c44ed7e8b457b5db4738766bf0f8",
+  "pr": 3391,
+  "folder": "StableHomotopyKTheory",
+  "date": "2026-12-01",
+  "findings": 0,
+  "blocking": 0,
+  "corrections": 2,
+  "format_notes": 0,
+  "notes": "review of the change against main: 2 changed lines since e4921d5. Checked the one changed link (OrthogonalSpinGroups now under Completed/): it resolves on main, milestone 0C there and at the open revision's head is the bilinear dictionary with the ring-level isometry-group base change the README cites it for, and the revision keeps the folder; the 0C dictionary was recomputed over F2 (orders 2 and 6, so 2 must be invertible) and over Z for section 4.27's form J. Resolved the changed paragraph's citations (GrothendieckEulerForms Layer 2, IntegralLattices 0A/0E/2C/6A, BordismFormalGroups F6.2/F6.5, EllipticCohomology E4.A, section 7.31) and its Mathlib and Tau Ceti declarations at the pins; all relative links resolve. Record kept: no layer, item or declaration changed. Automatic checks all passed; depcheck 0 problems, no UPWARD or CYCLE; Suggested.lean (unchanged) elaborates with sorry warnings only. Seeded sample lies outside the change and was not checked. Earlier review's C01-C03 concern another pull request's section 4.24a, absent here; its C04 (HomotopyTheoryOfCategories) stands as an untouched-text correction. Two small corrections (description diffstat; untouched text), no format notes.",
+  "text": "2208ad22149b63e4"
+ }
+}
