@@ -1,0 +1,27 @@
+{
+ "review": {
+  "status": "accepted",
+  "reviewer": "independent-review-PRREVIEW-ArtinRepresentations~9",
+  "head": "673e3d9b3728424ef311539996b509bfdb677ac8",
+  "pr": 3391,
+  "folder": "ArtinRepresentations",
+  "date": "2026-12-01",
+  "findings": 0,
+  "blocking": 0,
+  "corrections": 3,
+  "format_notes": 1,
+  "notes": "review of the change against main: 21 changed lines since e4921d5. Folder identical to the head the previous review read; checks rerun at this head. Checked: the new clause of 9.1 against ArithmeticGaloisRepresentations 1.7 and 4.1 (zero space, lines, C3 over F2, F_{p^2}^x over F_p); all 84 relative links (19 targets) resolve; the nine repointed links against the archived roadmaps (LocalFieldsRamification layers, PolynomialGaloisGroups scope, Chebotarev declarations at the pin); Deligne-Serre Lemma 3.2 p. 513 read at the text; seeded sample falls in changed text only at 9.1, whose changed clause has no source locator. Automatic checks all pass; depcheck 42 roadmaps, 357 edges, 0 problems, no UPWARD or CYCLE; lake env lean on Suggested.lean: 11 sorry warnings only, file unchanged since the merge base. No layer or item removed. Three small corrections (stale layer ids beside the LocalFieldsRamification links; transitive-group ownership overstated above degree 5; description's diff size and two sentences describe an earlier head) and one format note (1.7 missing from 9.1's Needs line). Publisher-only sources (neukirch1999, Serre's Linear Representations) not readable: left to the human reviewers.",
+  "text": "f740e33fc72041f9",
+  "carried": {
+   "from": "673e3d9b3728424ef311539996b509bfdb677ac8",
+   "head": "7970f0dd09a5d377334c6793e0297be0ef0f30b6",
+   "findings": 3,
+   "lines": 15,
+   "folders": [
+    "ArtinRepresentations"
+   ],
+   "corrections": true,
+   "onto": "f45d14aa8be52760c9d4666265aaeca59f84e82e"
+  }
+ }
+}
