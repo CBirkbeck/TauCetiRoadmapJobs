@@ -1,0 +1,16 @@
+{
+ "review": {
+  "status": "accepted",
+  "reviewer": "independent-review-PRREVIEW-SatoTateGroups~7",
+  "head": "7e07ecc15501c44ed7e8b457b5db4738766bf0f8",
+  "pr": 3391,
+  "folder": "SatoTateGroups",
+  "date": "2026-12-01",
+  "findings": 0,
+  "blocking": 0,
+  "corrections": 3,
+  "format_notes": 0,
+  "notes": "review of the change against main: 2 changed lines since e4921d5. Checked the one changed line (Chebotarev link now to Completed/Chebotarev, resolves; Layers 12 and 14 there and the pinned hasNaturalDensity_frobeniusPrimeSet and wienerIkehara match the bullet), all 15 relative links of the README, the description against the head, and the README layers at the merge base against the head (11 and 11, none removed). Seeded sample: no target lies in changed or affected text. Automatic checks all passed; depcheck 42 roadmaps, 366 edges, 0 problems; lake env lean of Suggested.lean exit 0 with 37 sorry warnings only. Three small corrections, two on untouched text (8.2 endField vs E_A of GL2-type 1.4, false for J0(23); Chebotarev contract scope and Layer 12 pointer) and the description's diff count (60/37, not 64/40).",
+  "text": "2208ad22149b63e4"
+ }
+}
