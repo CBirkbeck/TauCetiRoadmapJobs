@@ -1,0 +1,16 @@
+{
+ "review": {
+  "status": "needs_changes",
+  "reviewer": "independent-review-PRREVIEW-BallsIntoBinsAndTwoChoices~1",
+  "head": "b83b3150ff23e6170afba67beaf1e2f811272dcf",
+  "pr": 3370,
+  "folder": "BallsIntoBinsAndTwoChoices",
+  "date": "2026-12-01",
+  "findings": 1,
+  "blocking": 1,
+  "corrections": 1,
+  "format_notes": 1,
+  "notes": "Full review. Sample: all ten targets (1.1, 1.2, 2.1, 2.2, 2.3, 3.1, 4.1, 4.2, 4.3, 4.4) read against the five cited sources, fetched from their authors' pages (19 locators, all support the statements; the survey's inequality signs and the thesis's factor read through a lossy extraction). Every statement, route constant and Check recomputed by hand; five Checks also evaluated on the Lean definitions. Suggested.lean elaborates with sorry as the only warning, no lost binder, no theorem closes under the one-tactic probe. Automatic checks all passed; dependency check 0 problems; no change outside the folder. One P2 finding (a Conventions inequality false at i = 0), one small correction (Bennett's inequality on main contains the upper half of 1.1), one format note. The README's claims about five external Lean repositories were not checked.",
+  "text": "2312425b1030f7d0"
+ }
+}
