@@ -1,0 +1,16 @@
+{
+ "review": {
+  "status": "accepted",
+  "reviewer": "independent-review-PRREVIEW-FunctorOfPoints~8",
+  "head": "f73d1dc405578fe4766e449c7b6cddde2be3d6ce",
+  "pr": 2465,
+  "folder": "FunctorOfPoints",
+  "date": "2026-12-01",
+  "findings": 0,
+  "blocking": 0,
+  "corrections": 2,
+  "format_notes": 1,
+  "notes": "Full re-review. Previous C01, N01, N02 repaired. Sample: 15 seeded targets; 40 Stacks tags checked by number and title (13 by statement) and 6 Strickland locators; Demazure-Gabriel, Jantzen, Eisenbud-Harris, EGA II, BLR not readable. New descent comparison (descentCoalgebraHom, descentToCoalgebra, its equivalence and Beck compatibility) recomputed: directions and triangle-identity compatibility hold. Elaboration at the pins: sorry the only warning (23 admitted theorems); one-tactic probe fails on all 23; elaborated types of 51 declarations compared, no binder lost. Dependency check: 0 problems. Automatic checks set aside: the build failure (shared Mathlib build cache unreadable when the check ran; intact on re-elaboration) and six backticked names (two library declarations, four declared proposed names).",
+  "text": "878d1fc63e1213ac"
+ }
+}
