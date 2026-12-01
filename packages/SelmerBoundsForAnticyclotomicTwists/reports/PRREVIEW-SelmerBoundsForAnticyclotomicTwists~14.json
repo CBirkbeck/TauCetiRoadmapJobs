@@ -1,0 +1,16 @@
+{
+ "review": {
+  "status": "accepted",
+  "reviewer": "independent-review-PRREVIEW-SelmerBoundsForAnticyclotomicTwists~14",
+  "head": "11fa869acace3a6ff55f90581f92de5ac2cbe9de",
+  "pr": 3298,
+  "folder": "ShortGRH/SelmerBoundsForAnticyclotomicTwists",
+  "date": "2026-12-01",
+  "findings": 0,
+  "blocking": 0,
+  "corrections": 0,
+  "format_notes": 1,
+  "notes": "incremental re-review of 0 changed lines since ec29acc. Checked: the pull request's title and description against this head (22 roadmaps with a comparison layer, 122 sections, 243 paragraphs 'In standard terms', the bullet for Layer 6 and 6.1-6.3, all confirmed by count against the merge base); the three renamings in sibling roadmaps against this README (no replaced name used here; 13 citations of the changed siblings resolved, ids and subjects kept); one adversarial row for 6.2 (a), (d) at m = 0 and equivariant form. Seeded sample: no changed passage to fall in. Dependency check 0 problems; Suggested.lean elaborates with no output; every automatic check passed. Format note N01 (Bloch-Kato 1990 without locator) carried over. The description beyond its first 22,000 characters was not read.",
+  "text": "d401ea136c332218"
+ }
+}
