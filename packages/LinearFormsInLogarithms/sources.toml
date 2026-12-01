@@ -1,0 +1,15 @@
+schema = "tauceti-roadmap-sources/v1"
+roadmap = "LinearFormsInLogarithms"
+
+[[source]]
+id = "W00"
+locator_scheme = "theorem"
+locator = "Proposition 3.14"
+url = "https://webusers.imj-prg.fr/~michel.waldschmidt/articles/pdf/dalag.pdf"
+fetched_from = "https://webusers.imj-prg.fr/~michel.waldschmidt/articles/pdf/dalag.pdf"
+fetched_at = "2026-12-01T14:12:28Z"
+sha256 = "e04a822f5b5d61be78c290f508ee7c8a28766e060ef4ec62377d068a942e3d59"
+licence_class = "author-page"
+status = "certified"
+accessed = "2026-12-01"
+cited_for = ["3.1"]
