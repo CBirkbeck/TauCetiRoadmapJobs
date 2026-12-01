@@ -1,0 +1,25 @@
+{
+ "review": {
+  "status": "accepted",
+  "reviewer": "independent-review-PRREVIEW-IdelicReciprocityCountsAndCyclotomicClassGroups~11",
+  "head": "11fa869acace3a6ff55f90581f92de5ac2cbe9de",
+  "pr": 3298,
+  "folder": "ShortGRH/IdelicReciprocityCountsAndCyclotomicClassGroups",
+  "date": "2026-12-01",
+  "findings": 0,
+  "blocking": 0,
+  "corrections": 0,
+  "format_notes": 1,
+  "notes": "incremental re-review of 0 changed lines since c985849. Checked: the folder diff is empty; the three renamings made in other roadmaps of the family since c985849 touch no name or section this README cites (citations of GaloisRepresentationsOfUnitaryEigenforms resolved again at the head); the pull request's title and description read against the head and the merge base 30bd232 (the previous small correction on ClassFieldTheory §13.1 is withdrawn: the base already cites that section in 2.3); adversarial rows computed for 11.3 (a); all automatic checks passed; depcheck 0 problems; lake env lean on Suggested.lean exit 0 with no output; seeded source sample falls in no changed passage, no locator opened. Deferred D01 stands. One format note (letter A in Layer 11).",
+  "deferred": [
+   {
+    "id": "D01",
+    "severity": "",
+    "title": "C02: SelmerBoundsForAnticyclotomicTwists §6.2 (b) must cite IdelicReciprocityCountsAndCyclotomicClassGroups 11.2 (a) in place of its own Kummer and Hilbert 90 proof and name it on its *Needs:* line, a",
+    "where": "SelmerBoundsForAnticyclotomicTwists §6.2 (b), (c), which this pull request adds",
+    "raised": "PRREVIEW-IdelicReciprocityCountsAndCyclotomicClassGroups~9"
+   }
+  ],
+  "text": "d401ea136c332218"
+ }
+}
