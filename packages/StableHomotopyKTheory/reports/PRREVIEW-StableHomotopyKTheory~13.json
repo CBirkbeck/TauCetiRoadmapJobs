@@ -1,0 +1,16 @@
+{
+ "review": {
+  "status": "accepted",
+  "reviewer": "independent-review-PRREVIEW-StableHomotopyKTheory~13",
+  "head": "f45d14aa8be52760c9d4666265aaeca59f84e82e",
+  "pr": 3391,
+  "folder": "StableHomotopyKTheory",
+  "date": "2026-12-01",
+  "findings": 0,
+  "blocking": 0,
+  "corrections": 1,
+  "format_notes": 0,
+  "notes": "review of the change against main: 2 changed lines since e4921d5. Checked: the one changed line (README line 2854, the OrthogonalSpinGroups link now under Completed/) resolves on main and at that roadmap's open revision, and milestone 0C there is what the README cites it for; all 11 relative links of the README resolve; the pull request's text against the head (the earlier small correction on the diff size is repaired: 77 insertions, 52 deletions, 19 files); README at the merge base against the head (no layer, item or declaration changed); dependency check (42 roadmaps, 350 edges, 0 problems); Suggested.lean elaborates with 11 sorry warnings only; automatic checks all passed. One small correction in untouched text (a cited roadmap, HomotopyTheoryOfCategories, exists nowhere). The seeded sample lies in untouched, unaffected text and was not checked against sources.",
+  "text": "5b6a977ac1b3577f"
+ }
+}
