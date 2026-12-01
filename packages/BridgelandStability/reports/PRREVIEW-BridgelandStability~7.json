@@ -1,0 +1,16 @@
+{
+ "review": {
+  "status": "accepted",
+  "reviewer": "independent-review-PRREVIEW-BridgelandStability~7",
+  "head": "fbceb09be938752d48ebcf42186bfc7bbb08b89f",
+  "pr": 3351,
+  "folder": "BridgelandStability",
+  "date": "2026-12-01",
+  "findings": 0,
+  "blocking": 0,
+  "corrections": 1,
+  "format_notes": 0,
+  "notes": "incremental re-review of 50 changed lines since bad54a3. Previous R01 (the vector-space example absent from Suggested.lean), C01 (wall route) and N01 (Bayer Lemma 4.2 in the references) are all repaired. Checked: the new theorem exists_homeomorph_stabilityCondition_fgModuleCat against README 8.1 and the action of 5.2 (values at l = 0, 1, 2, i; v[k] = 1 from finrank_of and the degree-zero forward map; the instance topology is that of C), its elaborated binders by #check, the one-tactic probe (simp, rfl, infer_instance, exact? all fail); the new argument of 7.3 recomputed; Bayer Lemma 4.2 and Bridgeland K3 Proposition 9.3 read at the text; elaboration gives five sorry warnings only; depcheck 0 problems; automatic checks all passed; no file outside the folder; pull request text consistent with the head. One small correction: two docstring sentences about [IsTriangulated C] do not describe the new theorem.",
+  "text": "1081f1d6293a4cf2"
+ }
+}
