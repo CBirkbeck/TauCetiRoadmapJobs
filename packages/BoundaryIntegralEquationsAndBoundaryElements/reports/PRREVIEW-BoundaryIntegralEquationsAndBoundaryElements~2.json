@@ -1,0 +1,16 @@
+{
+ "review": {
+  "status": "needs_changes",
+  "reviewer": "independent-review-PRREVIEW-BoundaryIntegralEquationsAndBoundaryElements~2",
+  "head": "de2b96f24a65bc483ef3ddfde3e9c898a75ed943",
+  "pr": 3323,
+  "folder": "BoundaryIntegralEquationsAndBoundaryElements",
+  "date": "2026-12-01",
+  "findings": 1,
+  "blocking": 1,
+  "corrections": 1,
+  "format_notes": 1,
+  "notes": "Full re-review. Previous findings R01 and R02 repaired, C01/N01/N02 applied. One P2: the Check of 1.1 states growth log 2 per doubling where the quadrature grows by 4 log 2. Sample: all 15 seeded targets computed in the adversarial table; source text read only for Ern-Guermond I (HAL), Sauter-Schwab and Kress paywalled and listed as not verifiable. Automatic checks all passed; Suggested.lean elaborates with 27 sorry warnings only; one-tactic probe closes none; depcheck 0 problems; no change outside the folder; pull request text agrees with the head.",
+  "text": "1c6a98c2fd814db9"
+ }
+}
