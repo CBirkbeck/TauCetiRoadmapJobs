@@ -1,0 +1,75 @@
+schema = "tauceti-roadmap-sources/v1"
+roadmap = "WeisfeilerLemanAndFractionalIsomorphism"
+
+[[source]]
+id = "DGR"
+authors = "Holger Dell, Martin Grohe, Gaurav Rattan"
+title = "Lovász Meets Weisfeiler and Leman"
+year = 2018
+arxiv = "1802.08876v2"
+locator_scheme = "theorem"
+locator = "Theorem 1"
+url = "https://arxiv.org/abs/1802.08876v2"
+fetched_from = "https://arxiv.org/pdf/1802.08876v2"
+fetched_at = "2026-12-01T02:18:37Z"
+sha256 = "f7c2b1455f3a9961c0544f02a67630e7f0ea918225037d63a94df0fc55560ab3"
+licence_class = "open-repository"
+status = "certified"
+accessed = "2026-12-01"
+version_note = "arXiv v2"
+cited_for = ["1.2"]
+
+[[source]]
+id = "GKMS"
+authors = "Martin Grohe, Kristian Kersting, Martin Mladenov, Erkal Selman"
+title = "Dimension Reduction via Colour Refinement"
+year = 2013
+arxiv = "1307.5697v2"
+locator_scheme = "theorem"
+locator = "Theorem 4.1"
+url = "https://arxiv.org/abs/1307.5697v2"
+fetched_from = "https://arxiv.org/pdf/1307.5697v2"
+fetched_at = "2026-12-01T02:18:43Z"
+sha256 = "ba402ab740163c62fe6d39c20cd7a60a36a8130ec56b31deffa9186f150c26a2"
+licence_class = "open-repository"
+status = "certified"
+accessed = "2026-12-01"
+version_note = "arXiv v2"
+cited_for = ["1.1"]
+
+[[source]]
+id = "AKRV"
+authors = "V. Arvind, Johannes Köbler, Gaurav Rattan, Oleg Verbitsky"
+title = "Graph Isomorphism, Color Refinement, and Compactness"
+year = 2015
+arxiv = "1502.01255v3"
+locator_scheme = "theorem"
+locator = "Corollary 10"
+url = "https://arxiv.org/abs/1502.01255v3"
+fetched_from = "https://arxiv.org/pdf/1502.01255v3"
+fetched_at = "2026-12-01T02:18:51Z"
+sha256 = "e710f1e06fb32d5f11346266562e46daa96d6644b758a44060c324424116bd39"
+licence_class = "open-repository"
+status = "certified"
+accessed = "2026-12-01"
+version_note = "arXiv v3"
+cited_for = ["3.2"]
+
+[[source]]
+id = "DJR"
+authors = "Anuj Dawar, Tomáš Jakl, Luca Reggio"
+title = "Lovász-Type Theorems and Game Comonads"
+year = 2021
+doi = "10.1109/LICS52264.2021.9470609"
+arxiv = "2105.03274v1"
+locator_scheme = "theorem"
+locator = "Section 3"
+url = "https://arxiv.org/abs/2105.03274v1"
+fetched_from = "https://arxiv.org/pdf/2105.03274v1"
+fetched_at = "2026-12-01T02:18:56Z"
+sha256 = "0b28ad8f556ad468a9cb13cd693261fe31a0411fb899c746cb2e58e421be1f2b"
+licence_class = "open-repository"
+status = "certified"
+accessed = "2026-12-01"
+version_note = "arXiv v1"
+cited_for = ["2.3"]
