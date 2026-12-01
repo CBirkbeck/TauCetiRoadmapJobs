@@ -1,0 +1,47 @@
+schema = "tauceti-roadmap-sources/v1"
+roadmap = "GardenOfEdenTheorem"
+
+[[source]]
+id = "CeccheriniCoornaert2018"
+authors = "Tullio Ceccherini-Silberstein, Michel Coornaert"
+title = "The Garden of Eden theorem: old and new"
+year = 2017
+venue = "Handbook of group actions. V, 55-106, Adv. Lect. Math. (ALM), 48, Int. Press, Somerville, MA, [2020], \\c{opyright}2020"
+arxiv = "1707.08898v3"
+locator_scheme = "theorem"
+locator = "Theorem 5.18"
+url = "https://arxiv.org/abs/1707.08898v3"
+fetched_from = "https://arxiv.org/pdf/1707.08898v3"
+fetched_at = "2026-12-01T01:25:11Z"
+sha256 = "f22bc172d0e71b923d8b07abedae1b6ddef401887d4d1aecdc8b07818dbc34df"
+licence_class = "open-repository"
+status = "certified"
+accessed = "2026-12-01"
+version_note = "arXiv v3"
+cited_for = ["3.1"]
+
+[[source]]
+id = "Kari2026L4"
+locator_scheme = "section"
+locator = "lecture 4"
+url = "https://users.utu.fi/jkari/wp-content/uploads/sites/1251/2026/01/lecture4.pdf"
+fetched_from = "https://users.utu.fi/jkari/wp-content/uploads/sites/1251/2026/01/lecture4.pdf"
+fetched_at = "2026-12-01T01:27:32Z"
+sha256 = "56fc3494e9d480c5638d5e96e3068e45afb972c4ee4cda224ca1ab7a956d1af3"
+licence_class = "author-page"
+status = "certified"
+accessed = "2026-12-01"
+cited_for = ["3.4"]
+
+[[source]]
+id = "Kari2026L5"
+locator_scheme = "section"
+locator = "lecture 5"
+url = "https://users.utu.fi/jkari/wp-content/uploads/sites/1251/2026/01/lecture5.pdf"
+fetched_from = "https://users.utu.fi/jkari/wp-content/uploads/sites/1251/2026/01/lecture5.pdf"
+fetched_at = "2026-12-01T01:29:24Z"
+sha256 = "28deb41a1dabbbddf4fa4c134245878a6ea78e76e1659115cca75568198c6571"
+licence_class = "author-page"
+status = "certified"
+accessed = "2026-12-01"
+cited_for = ["3.3"]
