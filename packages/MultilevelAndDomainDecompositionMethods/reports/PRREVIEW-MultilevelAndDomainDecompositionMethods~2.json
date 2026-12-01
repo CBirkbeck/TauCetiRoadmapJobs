@@ -1,0 +1,16 @@
+{
+ "review": {
+  "status": "accepted",
+  "reviewer": "independent-review-PRREVIEW-MultilevelAndDomainDecompositionMethods~2",
+  "head": "5848e709fa236925932882ec67b18ff7978a44f1",
+  "pr": 3324,
+  "folder": "MultilevelAndDomainDecompositionMethods",
+  "date": "2026-12-01",
+  "findings": 0,
+  "blocking": 0,
+  "corrections": 0,
+  "format_notes": 2,
+  "notes": "Full re-review. The previous finding (invertibility in the W-cycle statement of 2.2, positive definiteness in 5.2) and all four small corrections and three format notes are repaired. Adversarial pass computed for every statement, including the new work recursion of 4.2; the README's numerical Checks reproduced. Sample: 9 of 84 locators read (all in XZ, arXiv v2); Ha, BS and TW are paywalled, so the sampled targets 1.2-1.4, 2.2, 3.1, 3.2, 4.1, 5.2, 5.3, 7.1, 7.3, 8.2, 8.3 are under Not verifiable. Automatic checks all passed; dependency check 0 problems; Suggested.lean elaborates with 33 sorry warnings only; one-tactic probe closes none; cross-roadmap citations resolved on main and at the open heads.",
+  "text": "274eaea3f07ba5cf"
+ }
+}
