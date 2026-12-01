@@ -1,0 +1,16 @@
+{
+ "review": {
+  "status": "accepted",
+  "reviewer": "independent-review-PRREVIEW-AsymptoticExpansions~13",
+  "head": "7e07ecc15501c44ed7e8b457b5db4738766bf0f8",
+  "pr": 3391,
+  "folder": "AsymptoticExpansions",
+  "date": "2026-12-01",
+  "findings": 0,
+  "blocking": 0,
+  "corrections": 1,
+  "format_notes": 0,
+  "notes": "review of the change against main: 3 changed lines since e4921d5. Checked the changed scope-boundary clause against Mathlib pull request #40582 at its head 90482cd (laplace is a Bochner integral over Ioi 0, LaplaceConvergent is Integrable) and against the pinned Mathlib (no laplace, LaplaceConvergent or HasLaplace: the text on main was false); checked its consistency with the Conventions paragraph and the Mathlib supplier contract, and the absolute-convergence hypotheses of 3.3, 4.2, 5.2, 5.4 in README and Suggested.lean; computed a conditionally but not absolutely convergent Laplace integral confirming the exclusion. No seeded-sample target falls in the changed or affected text. Automatic checks all passed; depcheck 0 problems; Suggested.lean elaborates with 39 sorry warnings only. One small correction on untouched text (supplier contract: integrand shapes differ by neg_mul, verified by a Lean probe). Overlap check: nothing shared; ArithmeticDirichletSeriesPartII owns HasLaplace, this roadmap defines no Laplace transform.",
+  "text": "b01631b9d0d16de6"
+ }
+}
