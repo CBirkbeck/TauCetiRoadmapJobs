@@ -1,0 +1,45 @@
+schema = "tauceti-roadmap-sources/v1"
+roadmap = "SpatialCoxAndClusterProcesses"
+
+[[source]]
+id = "DVJ2"
+authors = "Daley"
+title = "An Introduction to the Theory of Point Processes"
+year = 2008
+venue = "Probability and Its Applications"
+doi = "10.1007/978-0-387-49835-5"
+locator_scheme = "theorem"
+locator = "Proposition 12.3.VII"
+url = "https://doi.org/10.1007/978-0-387-49835-5"
+licence_class = "none"
+status = "uncertified"
+version_note = "paywalled; cited by its locator without the text"
+cited_for = ["1.5"]
+
+[[source]]
+id = "K"
+authors = "Kallenberg"
+title = "Random Measures, Theory and Applications"
+year = 2017
+venue = "Probability Theory and Stochastic Modelling"
+doi = "10.1007/978-3-319-41598-7"
+locator_scheme = "theorem"
+locator = "Theorem 6.27"
+url = "https://doi.org/10.1007/978-3-319-41598-7"
+licence_class = "none"
+status = "uncertified"
+version_note = "paywalled; cited by its locator without the text"
+cited_for = ["1.5"]
+
+[[source]]
+id = "LP"
+locator_scheme = "theorem"
+locator = "Theorem 13.7"
+url = "https://stoch.math.kit.edu/img/Last/lastpenrose2017.pdf"
+fetched_from = "https://stoch.math.kit.edu/img/Last/lastpenrose2017.pdf"
+fetched_at = "2026-12-01T11:14:47Z"
+sha256 = "04423f7ad07ca1d07178c307c14558df7d6a309519759a4229396c11945d9c3e"
+licence_class = "author-page"
+status = "certified"
+accessed = "2026-12-01"
+cited_for = ["1.1"]

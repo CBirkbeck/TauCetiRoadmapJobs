@@ -1,0 +1,16 @@
+{
+ "review": {
+  "status": "needs_changes",
+  "reviewer": "independent-review-PRREVIEW-SpatialCoxAndClusterProcesses~1",
+  "head": "e8de485f0b47c0a9f4d788112de4ec45435af359",
+  "pr": 3389,
+  "folder": "SpatialCoxAndClusterProcesses",
+  "date": "2026-12-01",
+  "findings": 1,
+  "blocking": 1,
+  "corrections": 2,
+  "format_notes": 3,
+  "notes": "Full review. One P2: the two results of 3.5 (mixing of stationary Gaussian fields, ergodicity of log-Gaussian Cox processes) are statable at the pins (elaborated on a copy, sorry the only warning) but absent from Suggested.lean. Adversarial pass over every statement with recomputed values (all Checks recomputed agree). Sample: all 15 seeded targets; 14 locators checked against Last-Penrose (read from an author's page), all agree; the other ten sources (MW, MSW, MW07, DVJ1, DVJ2, K, CSKM, vL, IPSS, D) had no legal copy and are listed as not verifiable, with requests recorded in the scratch needs-references file; the sources service recorded LP (certified) and DVJ2, K (uncertified) in the package manifest. Suppliers (SpatialPointProcessFoundations, SecondOrderRandomFields, ClassicalErgodicTheory, all on main) resolved section by section; local copies identical to the suppliers'. Dependency check: 0 problems. Suggested.lean elaborates with sorry the only warning; #check of all 62 declarations on a copy. Automatic checks: two flagged; one became a small correction (one of its three hits set aside as a file path in an external repository), the other a format note. Pull-request text agrees with the head.",
+  "text": "d3a08bae0963f1cc"
+ }
+}
