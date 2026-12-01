@@ -1,0 +1,16 @@
+{
+ "review": {
+  "status": "needs_changes",
+  "reviewer": "independent-review-PRREVIEW-ParametricApproximationAndModelReduction~3",
+  "head": "db278e20d890af7410b26a1c193adb9220854395",
+  "pr": 3325,
+  "folder": "ParametricApproximationAndModelReduction",
+  "date": "2026-12-01",
+  "findings": 1,
+  "blocking": 1,
+  "corrections": 1,
+  "format_notes": 0,
+  "notes": "Full review of a repaired head. Both earlier findings (4.3 on the empty space, the range of tau in the Besov headline of 8.2) and the four earlier corrections are repaired. New finding R01 (P2): the first target of 2.1 (invertibility under a coercive real part, with the bound by 1/r) is Mathlib's ContinuousLinearMap.isUnit_of_forall_le_norm_inner_map with antilipschitz_of_forall_le_inner_map at the pin (derived in a scratch file, no error), while the scope section says the library does not cover it. Seeded sample: 1.3, 2.1, 2.2, 2.3 read in CD (HAL preprint) and 8.1, 8.2, 8.3 in DHP (arXiv v1) by theorem and equation number; 3.2, 4.2, 4.3 (QMN), 5.1-5.3, 6.3 (BGW), 7.1 (Su) checked as mathematics and numerically only, their texts unreadable. Adversarial table of 28 rows with computed values; every rewritten numerical Check recomputed (one grid value differs in the fourth digit, C01). Suggested.lean elaborates with 36 sorry warnings only; one-tactic probe closes none of the 36. Dependency check: 0 problems; nothing changed outside the folder; ten copied definitions agree with their owners; no second owner found on main or at the open heads. Automatic checks: all passed.",
+  "text": "ab4eb464780b67f5"
+ }
+}
