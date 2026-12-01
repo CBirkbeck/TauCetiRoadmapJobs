@@ -1,0 +1,16 @@
+{
+ "review": {
+  "status": "accepted",
+  "reviewer": "independent-review-PRREVIEW-FoliationCStarAlgebras~3",
+  "head": "31f75e65838342a9e94adf1770caa0cae18fd1bd",
+  "pr": 3408,
+  "folder": "FoliationCStarAlgebras",
+  "date": "2026-12-01",
+  "findings": 0,
+  "blocking": 0,
+  "corrections": 1,
+  "format_notes": 1,
+  "notes": "review of the change against main: 51 changed lines since 887bd4e. Checked: every changed statement of Fo6.3 and Fo6.4 recomputed (source fibres, isotropy, the two comparison maps, the restriction to a fibre, the new Check on rational rotations against Fo6.1 and Fo6.2), with the adversarial table; the two sampled targets that fall in the change (6.3, 6.4) and both locators of the changed text read at their pages (Connes 1994 III.4.alpha p. 239; Kordyukov Example 2.7 p. 6); untouched passages citing the suspension groupoid reread; LongitudinalIndexTheory's use of Fo6.3 read at its open head; the automatic checks all passed, the dependency check shows 0 problems, Suggested.lean (unchanged) elaborates with 5 sorry warnings only; the description agrees with the head. One small correction (the Check Torus should say theta irrational) and one format note (P nonempty).",
+  "text": "e2768fdfc97bc192"
+ }
+}
