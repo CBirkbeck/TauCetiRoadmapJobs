@@ -1,0 +1,16 @@
+{
+ "review": {
+  "status": "accepted",
+  "reviewer": "independent-review-PRREVIEW-AsymptoticExpansions~14",
+  "head": "7e07ecc15501c44ed7e8b457b5db4738766bf0f8",
+  "pr": 3391,
+  "folder": "AsymptoticExpansions",
+  "date": "2026-12-01",
+  "findings": 0,
+  "blocking": 0,
+  "corrections": 1,
+  "format_notes": 0,
+  "notes": "review of the change against main: 3 changed lines since e4921d5. Checked the one changed clause (scope boundary: laplace and LaplaceConvergent attributed to Mathlib pull request #40582) against that pull request's file at 90482cd, the pinned Mathlib and Tau Ceti (neither declares the names), the Conventions and supplier-contract passages on the same object, and the integrability hypotheses of 3.3, 4.2, 5.2, 5.4 in README and Suggested.lean; adversarial table with computed values (a conditionally convergent Laplace integral, a Watson check at x=10, two Lean probes). No seeded-sample target lies in changed or affected text. Automatic checks all passed; depcheck 0 problems; Suggested.lean elaborates with 39 sorry warnings only. One small correction on untouched text (supplier contract: 'exactly this shape ... by definition' holds only up to neg_mul). The other open pull request's copy of this folder was not readable here.",
+  "text": "ad23a7083f351485"
+ }
+}
