@@ -1,0 +1,16 @@
+{
+ "review": {
+  "status": "accepted",
+  "reviewer": "independent-review-PRREVIEW-StiffStabilityDAEsAndGeometricIntegration~4",
+  "head": "a2dc27e9a6fb98fd44ba6b6d761c8d27df4c0712",
+  "pr": 3321,
+  "folder": "StiffStabilityDAEsAndGeometricIntegration",
+  "date": "2026-12-01",
+  "findings": 0,
+  "blocking": 0,
+  "corrections": 0,
+  "format_notes": 1,
+  "notes": "incremental re-review of 129 changed lines since fc49202. Checked: the previous report's five small corrections and three format notes (all repaired except the module-system header, kept as a format note); the changed 9.1 statements recomputed (Lie-Trotter for Lipschitz fields, Strang for C2 fields, analytically and numerically, ratios 4 and 8); the 8.3-8.5 prose against the Lean signatures; the 2.3 route against MatrixFunctionsAndMatrixEquations 4.1 at its open head; the description against the head. Automatic checks all passed; depcheck 0 problems; Suggested.lean elaborates with 45 sorry warnings only. No source readable legally: locators unverified, as in the previous review.",
+  "text": "674a45180ef9e230"
+ }
+}
