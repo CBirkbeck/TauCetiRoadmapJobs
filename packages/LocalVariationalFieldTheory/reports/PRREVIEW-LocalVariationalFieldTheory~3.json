@@ -1,0 +1,16 @@
+{
+ "review": {
+  "status": "accepted",
+  "reviewer": "independent-review-PRREVIEW-LocalVariationalFieldTheory~3",
+  "head": "7e07ecc15501c44ed7e8b457b5db4738766bf0f8",
+  "pr": 3391,
+  "folder": "LocalVariationalFieldTheory",
+  "date": "2026-12-01",
+  "findings": 0,
+  "blocking": 0,
+  "corrections": 4,
+  "format_notes": 0,
+  "notes": "review of the change against main: 6 changed lines since e4921d5. Checked: the three repointed HopfRinow links (target file and Layer 1 anchor resolve at head and on main; HopfRinow Layer 1 still states the nondegenerate Levi-Civita/metric-family contract and the connection-variation identity, recomputed on a conformal test); merge-base README against head (no layer, item, heading or statement removed or changed); every relative link of the README (7 stale anchors, C01 and C04, pre-existing); previous review's findings (form finding repaired, padding finding not repaired: C03, untouched); gate run here (all zero except the folder-scope check, set aside as the 17 sibling folders are this pull request's own); depcheck 0 problems; lake env lean on Suggested.lean, four sorry warnings only; #check of all seven declarations; one-tactic probe (both real-field theorems close by one exact); overlap with RQFT, NoncompactQuantumSymmetry, SpinGeometry, ComplexKahlerGeometry, HeegaardFloer: nothing shared. Seeded sample lies outside the changed and affected text and was not re-checked; Anderson's text not legally readable through the sources service this round.",
+  "text": "b01631b9d0d16de6"
+ }
+}
