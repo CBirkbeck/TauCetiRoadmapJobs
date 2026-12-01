@@ -1,0 +1,16 @@
+{
+ "review": {
+  "status": "accepted",
+  "reviewer": "independent-review-PRREVIEW-MatrixFunctionsAndMatrixEquations~6",
+  "head": "1fe279e26644d3196646ce8867dc2768f8326e99",
+  "pr": 3256,
+  "folder": "MatrixFunctionsAndMatrixEquations",
+  "date": "2026-12-01",
+  "findings": 0,
+  "blocking": 0,
+  "corrections": 1,
+  "format_notes": 0,
+  "notes": "incremental re-review of 0 changed lines since 1fe279e; this round read the pull request's title and description against the head: counts (25 definitions, 1 structure, 48 theorems, 45 sorry, 3 proved; 57 named bold headlines), pins, imports, 9 cross-roadmap citations and 3 Tau Ceti declarations all agree; one sentence about the consuming roadmaps is out of date (C01). The three proved sanity checks the description names were recomputed at n = 1. Automatic checks rerun: all pass; dependency check 0 problems; Suggested.lean elaborates with 45 sorry warnings only. No source readable: seeded sample of locators not verified against a text (reported to the human reviewers).",
+  "text": "a72f54fcce92cebe"
+ }
+}
