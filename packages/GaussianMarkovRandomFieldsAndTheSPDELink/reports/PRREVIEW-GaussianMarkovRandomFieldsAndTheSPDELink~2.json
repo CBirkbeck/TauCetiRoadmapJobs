@@ -1,0 +1,16 @@
+{
+ "review": {
+  "status": "accepted",
+  "reviewer": "independent-review-PRREVIEW-GaussianMarkovRandomFieldsAndTheSPDELink~2",
+  "head": "b6313f027454cfcd418c4bd875dd33b21b5f10e4",
+  "pr": 3387,
+  "folder": "GaussianMarkovRandomFieldsAndTheSPDELink",
+  "date": "2026-12-01",
+  "findings": 0,
+  "blocking": 0,
+  "corrections": 0,
+  "format_notes": 0,
+  "notes": "incremental re-review of 48 changed lines since ce463f1. Previous C01, C02, N01, N02 all repaired. Recomputed the strengthened 5.3 strictness theorem (no b 0 = 0): degenerate cases b = delta_0, tau2 = 0, zeros of P*, and the four directional widths (no lattice set has all four equal to 1). Resolved the new citation of MarkovRandomFieldsAndAutoModels 1.2-1.3 at its open head. Seeded sample within the changed passages: 1.1 (Check recomputed), 2.1 (no external source). Automatic checks all pass; depcheck 0 problems; Suggested.lean elaborates with 36 sorry warnings only; one-tactic probe does not close the changed theorem. Pull request text agrees with the head. No source text readable: locators, wording and arrangement not checked (for the human reviewers).",
+  "text": "0e9fe2d8a63ab5e8"
+ }
+}
