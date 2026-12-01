@@ -1,0 +1,16 @@
+{
+ "review": {
+  "status": "accepted",
+  "reviewer": "independent-review-PRREVIEW-AuxiliaryAlgebraAndAnalysisForThetaLifts~14",
+  "head": "11fa869acace3a6ff55f90581f92de5ac2cbe9de",
+  "pr": 3298,
+  "folder": "ShortGRH/AuxiliaryAlgebraAndAnalysisForThetaLifts",
+  "date": "2026-12-01",
+  "findings": 0,
+  "blocking": 0,
+  "corrections": 0,
+  "format_notes": 1,
+  "notes": "incremental re-review of 0 changed lines since c985849. Checked: the title and the description (as quoted, cut in the paragraph on CohomologyOfFunctorsOnTestRings) against the diff from the merge base and the head: 22 comparison layers, 122 sections, 243 paragraphs 'In standard terms' recounted (previous C01 repaired); the three replaced names do not occur in this folder and it cites no section of the changed siblings; 7 supplier sections resolved on main; depcheck 0 problems; Suggested.lean elaborates with 12 sorry warnings only; automatic checks all passed. Seeded sample: no target falls in a changed passage, 0 source locators read. Adversarial rows recomputed for 4.1 (a) and 4.2 (b). One format note carried (Tamagawa 1963 without a locator).",
+  "text": "d401ea136c332218"
+ }
+}
