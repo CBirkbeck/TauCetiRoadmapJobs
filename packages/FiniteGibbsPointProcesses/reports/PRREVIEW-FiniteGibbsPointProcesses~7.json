@@ -1,0 +1,16 @@
+{
+ "review": {
+  "status": "accepted",
+  "reviewer": "independent-review-PRREVIEW-FiniteGibbsPointProcesses~7",
+  "head": "d8cbbf5ca774cf93af6db7440504cf07640a7e08",
+  "pr": 3229,
+  "folder": "FiniteGibbsPointProcesses",
+  "date": "2026-12-01",
+  "findings": 0,
+  "blocking": 0,
+  "corrections": 0,
+  "format_notes": 0,
+  "notes": "incremental re-review of 9 changed lines since 1fb67a8: the three supplier mentions of SpatialPointProcessFoundations became links; the cited sections 1.1, 1.2, 2.1, 4.3, 5.1-5.4 were resolved on main and the Janossy normalisation of its 5.3 recomputed against the bridge of 1.2; four local copies compared with the supplier's Lean; previous C01 (description) repaired; Suggested.lean elaborates with 53 sorry warnings only; dependency check 0 problems; no change outside the folder; the seeded sample falls in untouched passages (0 locators read); two automatic checks set aside as false positives (PointProcesses named as a boundary, the #check section header).",
+  "text": "58fae69b592d0a35"
+ }
+}
