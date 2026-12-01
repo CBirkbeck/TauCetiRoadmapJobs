@@ -1,0 +1,16 @@
+{
+ "review": {
+  "status": "needs_changes",
+  "reviewer": "independent-review-PRREVIEW-FunctorOfPoints~6",
+  "head": "85fad51692aea6c64d10876b37f31d02bce057fa",
+  "pr": 2465,
+  "folder": "FunctorOfPoints",
+  "date": "2026-12-01",
+  "findings": 1,
+  "blocking": 1,
+  "corrections": 5,
+  "format_notes": 3,
+  "notes": "Full review of the rewritten head. Previous finding (two specifications in the folder) repaired; previous corrections repaired except locators (partly). Sample: all 15 seeded targets; 33 Stacks tags resolved by number and title, 16 read by statement; Strickland Definition 2.42, Propositions 2.47 and 3.3 read. 31 library declarations opened at the pins; 15 cross-roadmap citations resolved. Suggested.lean elaborates with sorry the only warning (15 admitted theorems, 1 proved by unfolding); one-tactic probe fails on all 15; elaborated types compared with the README, no binder lost. Statability probes on scratch copies: the fpqc stack theorem for modules elaborates (R01, P2: statable headline absent), as do the valuative and formally-unramified comparisons (C01, C02). Dependency check: 0 problems, no UPWARD or CYCLE. Automatic checks: build passes; the one failed form check (seven backticked names) set aside as two library names and five declared proposals. Demazure-Gabriel, Jantzen, Eisenbud-Harris, EGA II, BLR not readable. Human questions: native redevelopment beside Mathlib's scheme theory, overlap of the affine descent theorem with SchemeAndStackFoundations 1.1, provenance, author's approval request.",
+  "text": "b81425cb80e0edd6"
+ }
+}
