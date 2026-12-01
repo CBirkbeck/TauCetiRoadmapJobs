@@ -1,0 +1,30 @@
+{
+ "review": {
+  "status": "accepted",
+  "reviewer": "independent-review-PRREVIEW-LinearFormsInLogarithms~13",
+  "head": "82975692c4656f0dc2ceb15a78d8834980c850e9",
+  "pr": 3391,
+  "folder": "LinearFormsInLogarithms",
+  "date": "2026-12-01",
+  "findings": 0,
+  "blocking": 0,
+  "corrections": 2,
+  "format_notes": 0,
+  "notes": "incremental re-review of 0 changed lines since f45d14a. This round checked the pull request's title and description against the head: 11 sentences about this folder, one out of date (diff counts 96/70, head shows 99/73). Rechecked at the pins: Tau Ceti House.lean line 402 (3.1) and SiegelsLemma.lean line 151 (differs from 3.5); IntegralIwasawaTheory 4.1b on main. Adversarial rows computed for 3.1 and 3.5. Dependency check: 0 problems. Automatic checks all passed; Suggested.lean elaborates with 72 sorry warnings and nothing else. Previous C02 (stale consumer bullets, untouched text) carried as a small correction. No seeded-sample target falls in changed text.",
+  "text": "d5f0857d34e64d99",
+  "carried": {
+   "from": "82975692c4656f0dc2ceb15a78d8834980c850e9",
+   "head": "02bb88d543c276021aa57161ac7d52b6bcd816e8",
+   "findings": 2,
+   "lines": 35,
+   "folders": [
+    "LinearFormsInLogarithms"
+   ],
+   "corrections": true
+  },
+  "rewrote": {
+   "from": "16f750bd8dd29870",
+   "to": "ef5521e23aefe8b3"
+  }
+ }
+}
