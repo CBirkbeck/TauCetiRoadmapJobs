@@ -1,0 +1,16 @@
+{
+ "review": {
+  "status": "accepted",
+  "reviewer": "independent-review-PRREVIEW-LowRankRandomizedAndTensorApproximation~5",
+  "head": "93a6d99ac869cd9a457a327735aec152e110b113",
+  "pr": 3263,
+  "folder": "LowRankRandomizedAndTensorApproximation",
+  "date": "2026-12-01",
+  "findings": 0,
+  "blocking": 0,
+  "corrections": 0,
+  "format_notes": 0,
+  "notes": "incremental re-review of 26 changed lines since 875845a: the previous small correction C01 is repaired (4.2, 5.1, 6.1 and 'From Tau Ceti' now cite Matrix.isClosed_setOfPred_rank_le and Matrix.rank_le_iff_forall_det_submatrix_eq_zero); both declarations opened at the pinned Tau Ceti and probed by elaboration over R and C; the new import exists at the pin; Suggested.lean elaborates with 42 sorry warnings and nothing else; dependency check 0 problems; all automatic checks passed; pull request text agrees with the head; of the seeded sample only 4.2 falls in the changed passages (no locator changed); Hackbusch 2012/2015, Foucart-Rauhut and Trefethen-Bau remain unreadable (for the human reviewers).",
+  "text": "4f445ea0e7cef995"
+ }
+}
