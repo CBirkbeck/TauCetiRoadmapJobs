@@ -1,0 +1,16 @@
+{
+ "review": {
+  "status": "accepted",
+  "reviewer": "independent-review-PRREVIEW-StratifiedAlgebras~2",
+  "head": "3d490e8f20bf0cd564327991012a3f0eb30a8c68",
+  "pr": 3393,
+  "folder": "RepresentationTheory/StratifiedAlgebras",
+  "date": "2026-12-01",
+  "findings": 0,
+  "blocking": 0,
+  "corrections": 3,
+  "format_notes": 1,
+  "notes": "Full re-review. Previous findings R01 (headlines absent) and R02 (set_option) repaired. Seeded sample of 15 targets checked: 41 locators read in 13 sources (GKP, FKR, C, MPW, AHLU, AHLUfd, FM, Ch, ZC, CK, Tsu, Stroppel, K21); Fri04, MSX, DRQ89, CPS88, APT not readable. The three Lean headlines, S1.3/S4.4 and the two-vertex and S_k(2,2) calculations recomputed by hand; adversarial table with values in the report. Suggested.lean elaborates with three sorry warnings; one-tactic probe leaves all three open; 18 elaborated types compared with the README. Dependency check: 0 problems. Automatic checks: only the import form failed (format note). 13 cross-roadmap citations resolved on main; overlap check found nothing shared.",
+  "text": "71fe7e562ff567ff"
+ }
+}
