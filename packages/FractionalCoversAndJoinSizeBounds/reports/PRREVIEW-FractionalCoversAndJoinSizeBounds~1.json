@@ -1,0 +1,16 @@
+{
+ "review": {
+  "status": "accepted",
+  "reviewer": "independent-review-PRREVIEW-FractionalCoversAndJoinSizeBounds~1",
+  "head": "665ef57794632fd52927d8d12fe83e36771de17d",
+  "pr": 3373,
+  "folder": "FractionalCoversAndJoinSizeBounds",
+  "date": "2026-12-01",
+  "findings": 0,
+  "blocking": 0,
+  "corrections": 1,
+  "format_notes": 1,
+  "notes": "Full review. Seeded sample 1.1, 1.2, 2.1, 2.2, 2.3, 3.1, 3.2, 4.1: all eight statements, routes, Checks and examples recomputed on degenerate instances; locators of Madiman-Tetali, Ngo and Ngo-Re-Rudra read at the text (9 locators); Koutris and Abiteboul-Hull-Vianu not readable from a legal place (listed as not verifiable). 18 Mathlib names and 5 cross-roadmap citations opened at the pins or heads. Automatic checks all passed; dependency check 0 problems; Suggested.lean elaborates with sorry warnings only; one-tactic probe closes 0 of 8 theorems.",
+  "text": "653bfdc6886cac8a"
+ }
+}
