@@ -1,0 +1,16 @@
+{
+ "review": {
+  "status": "accepted",
+  "reviewer": "independent-review-PRREVIEW-ScatteredDataKernelInterpolation~6",
+  "head": "64b3ed19809b4c510b02dabfee2175113f1e467d",
+  "pr": 3241,
+  "folder": "ScatteredDataKernelInterpolation",
+  "date": "2026-12-01",
+  "findings": 0,
+  "blocking": 0,
+  "corrections": 1,
+  "format_notes": 0,
+  "notes": "incremental re-review of 7 changed lines since 28bd002: the one rewritten sentence of 'Prior formalization' checked against the pinned Mathlib (Reproducing.lean already has the submodule instance, no Mercer material: small correction C01); previous N01 partly repaired (pull-request numbers gone). Adversarial row computed for the 4.3 error bound the passage cites. Dependency check 0 problems; Suggested.lean elaborates with 32 sorry warnings and no error; pull request text agrees with the head; one automatic check set aside as a false positive. No sampled section falls in the change; no source text was readable, so no locator was verified.",
+  "text": "9eed3a5078fc925a"
+ }
+}
