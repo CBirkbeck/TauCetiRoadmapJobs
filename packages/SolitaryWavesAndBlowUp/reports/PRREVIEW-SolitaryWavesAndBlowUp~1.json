@@ -1,0 +1,16 @@
+{
+ "review": {
+  "status": "accepted",
+  "reviewer": "independent-review-PRREVIEW-SolitaryWavesAndBlowUp~1",
+  "head": "13186cd119018b9766a0679a5efcb45c55693cd7",
+  "pr": 3384,
+  "folder": "SolitaryWavesAndBlowUp",
+  "date": "2026-12-01",
+  "findings": 0,
+  "blocking": 0,
+  "corrections": 0,
+  "format_notes": 0,
+  "notes": "Full review. Every formula, constant, exponent and Check of the README recomputed (adversarial table, 29 rows with values; one numerical check of the linearized solution of 4.4). Sources: 41 locators read in Ohta, De Bievre-Genoud-Rota Nodari, Chang-Gustafson-Nakanishi-Tsai, Lions 1984 parts 1 and 2, Killip-Visan and Raphael, all agree; of the seeded sample, the locators into Cazenave, Frank, Tao Appendix B, Berestycki-Lions, Weinstein, Grillakis-Shatah-Strauss, Cazenave-Lions and Hmidi-Keraani could not be read legally and are listed as not verifiable. 37 library declarations opened at the pins, all at the cited lines. Supplier citations resolved against NonlinearSchrodingerEquations at its open head and eleven roadmaps on main. Automatic checks all passed; targeted build succeeds with sorry warnings only; dependency check 0 problems; one-tactic probe closes none of the 16 theorems. One question for the author; two source issues in Raphael 2013 recorded.",
+  "text": "72e044f35e27c917"
+ }
+}
