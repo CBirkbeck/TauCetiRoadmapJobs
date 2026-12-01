@@ -1,0 +1,16 @@
+{
+ "review": {
+  "status": "needs_changes",
+  "reviewer": "independent-review-PRREVIEW-PlanarDeformingSwimmers~1",
+  "head": "ca8dd18d10e3c8391c183a576c77d7373aeb12e2",
+  "pr": 3397,
+  "folder": "PlanarDeformingSwimmers",
+  "date": "2026-12-01",
+  "findings": 2,
+  "blocking": 2,
+  "corrections": 5,
+  "format_notes": 3,
+  "notes": "Full review. All 15 sampled targets PS1.1-PS5.4 recomputed (boundary trace, three-mode balance, xi=1/2, local-drag law, sigma, body-free limit, worked examples) and found correct. Main-paper equations (1)-(5) and the filament formula read in the open-archive copy of Gaffney et al. 2022; Walker et al. 2022 Appendix C read; the Supplemental Material and Gray-Hancock 1955 could not be read. PA and PO citations resolved at the heads of their open pull requests; the one Tau Ceti declaration opened at the pin. ExteriorStokesResistance (ES1-ES7.2) exists nowhere: R01 (P1). Suggested.lean elaborates with sorry as its only warning but states no headline theorem: R02 (P2). Dependency check: 0 problems (it cannot see the missing supplier). Automatic checks: three import-form hits, all real, reported as one format note. No change outside the folder.",
+  "text": "e4fce53a3e08cfcc"
+ }
+}
