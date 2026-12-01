@@ -1,0 +1,16 @@
+{
+ "review": {
+  "status": "needs_changes",
+  "reviewer": "independent-review-PRREVIEW-GaussianFieldsSupremaAndExcursions~1",
+  "head": "d7045e79134d785cead9ec2134761b3fe9b701f7",
+  "pr": 3385,
+  "folder": "GaussianFieldsSupremaAndExcursions",
+  "date": "2026-12-01",
+  "findings": 2,
+  "blocking": 2,
+  "corrections": 2,
+  "format_notes": 2,
+  "notes": "Full review. Sample of 15 targets: no source locator could be checked against the text (Adler-Taylor 2007, Gaetan-Guyon 2010 and van Lieshout 2019 are not legally readable; listed under Not verifiable), so every sampled statement was checked by computation instead (adversarial table, 19 rows with values). R01 (P1): canonicalCoveringNumber_properties is false without a second-order hypothesis (explicit counterexample). R02 (P2): a Check of 2.2 miscomputes the canonical distance and wrongly says centring is needed. Elaboration at the pins: exit 0, 28 sorry warnings only; #check of all 51 declarations; one-tactic probe closes none of the 28 theorems. Dependency check: 0 problems. 8 suppliers and 18 cited sections resolved on main or at the open head; library declarations opened at the pins. The one automatic check that failed (a section comment with no declaration under it) is real and is a format note; none set aside.",
+  "text": "5c7baa71c38bfa28"
+ }
+}
