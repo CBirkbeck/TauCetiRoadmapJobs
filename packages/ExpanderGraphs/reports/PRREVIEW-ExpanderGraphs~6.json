@@ -1,0 +1,36 @@
+{
+ "review": {
+  "status": "accepted",
+  "reviewer": "independent-review-PRREVIEW-ExpanderGraphs~6",
+  "head": "673e3d9b3728424ef311539996b509bfdb677ac8",
+  "pr": 3391,
+  "folder": "ExpanderGraphs",
+  "date": "2026-12-01",
+  "findings": 0,
+  "blocking": 0,
+  "corrections": 3,
+  "format_notes": 1,
+  "notes": "review of the change against main: 6 changed lines since e4921d5. Checked: the new From Mathlib bullet against the pinned Mathlib (Matrix.ProjGenLinGroup, the scoped PGL notation, SpecialLinearGroup.toPGL in Projective.lean lines 41, 46, 49, 100) and by elaborating rfl identities for PGL₂ q and pslInPGL q; the removed sentence was false at the pin; affected §7.1 and sampled 7.2, 7.3 with group orders by brute force for q = 2, 3, 5, 7, 11 and the 7.3 bound at p = 5, 7 (DSV not readable legally, so its locators were not checked; the other sample targets lie outside the change); layer record unchanged (9 layers); dependency check 0 problems; lake env lean on Suggested.lean: 26 sorry warnings, no error; one form flag (section comment over the #check pins) set aside as a false positive; the previous review had no finding and the folder is unchanged since its head. Small corrections: §7.1 does not name the Mathlib objects; no merge order stated against the conflicting rewrite of this folder; the description's diff size is of an earlier head. Format note: PGL(n, R) is notation scoped to MatrixGroups.",
+  "text": "95ee162cd9830ac7",
+  "carried": {
+   "from": "673e3d9b3728424ef311539996b509bfdb677ac8",
+   "head": "b16647f4626774b512b39a2b92514c03c8507811",
+   "findings": 3,
+   "lines": 9,
+   "folders": [
+    "ExpanderGraphs"
+   ],
+   "corrections": true,
+   "onto": "7970f0dd09a5d377334c6793e0297be0ef0f30b6"
+  },
+  "deferred": [
+   {
+    "id": "D01",
+    "severity": "",
+    "title": "C02: the generated merge-order block, which the worker writes and this repair may not edit, would have to list `ExpanderGraphs`: this pull request → #3311, instead of placing #3311 under \"Also changed",
+    "where": "the generated merge-order block of this pull request's description",
+    "raised": "PRREVIEW-ExpanderGraphs~6"
+   }
+  ]
+ }
+}
