@@ -1,0 +1,24 @@
+{
+ "review": {
+  "status": "accepted",
+  "reviewer": "independent-review-PRREVIEW-SmallRamificationAndAbelianVarietyBaseCases~9",
+  "head": "673e3d9b3728424ef311539996b509bfdb677ac8",
+  "pr": 3391,
+  "folder": "SmallRamificationAndAbelianVarietyBaseCases",
+  "date": "2026-12-01",
+  "findings": 0,
+  "blocking": 0,
+  "corrections": 1,
+  "format_notes": 3,
+  "notes": "review of the change against main: 4 changed lines since e4921d5. The one added sentence (ArithmeticGaloisRepresentations §1.7 defines the same absolute irreducibility in Burnside's form) was read against §1.7 on main and recomputed on four two-dimensional examples (order-3 element over F2, S3 = GL2(F2), trivial, rotation over Q); the affected sentences and Suggested.lean lines 107-113 agree with it. No sampled target lies in changed or affected text, so no source locator was reread. Automatic checks all passed; depcheck 0 problems, no UPWARD or CYCLE; Suggested.lean elaborates with 13 sorry warnings only. No layer, item or declaration removed. One small correction (the description's location of the edit, its diff size and its claim of a changed Suggested.lean do not match the head) and three format notes, two in untouched text. A licence question on two source hosts is left to the human reviewers.",
+  "text": "5b6a977ac1b3577f",
+  "carried": {
+   "from": "673e3d9b3728424ef311539996b509bfdb677ac8",
+   "head": "673e3d9b3728424ef311539996b509bfdb677ac8",
+   "findings": 1,
+   "lines": 0,
+   "folders": [],
+   "corrections": true
+  }
+ }
+}
