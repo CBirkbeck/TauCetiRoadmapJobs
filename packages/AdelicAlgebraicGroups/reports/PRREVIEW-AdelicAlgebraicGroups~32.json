@@ -1,0 +1,27 @@
+{
+ "review": {
+  "status": "accepted",
+  "reviewer": "independent-review-PRREVIEW-AdelicAlgebraicGroups~32",
+  "head": "7e07ecc15501c44ed7e8b457b5db4738766bf0f8",
+  "pr": 3391,
+  "folder": "AdelicAlgebraicGroups",
+  "date": "2026-12-01",
+  "findings": 0,
+  "blocking": 0,
+  "corrections": 3,
+  "format_notes": 0,
+  "notes": "review of the change against main: 2 changed lines since e4921d5. Checked: the one changed consumer-table row against ClassicalArithmeticCompletion 7.44, 7.26 and its supplier contract at this head and against both Suggested.lean files; the sampled section 4.2 (the only one the change affects) at 4 source locators (rapinchuk Definition p.7 and Theorem 2.3, arthur Theorem 2.1(a), borel 2.6); the other 14 sampled sections are untouched and unaffected. Adversarial table: 8 rows with computed values. Automatic checks all passed; Suggested.lean elaborates with sorry as the only warning (19); dependency check 0 problems. Previous review's two small corrections stand unrepaired (same head) as C01 and C03; new C02: the description lists three ownership edits to ClassicalArithmeticCompletion that the head lacks.",
+  "text": "ad23a7083f351485",
+  "carried": {
+   "from": "7e07ecc15501c44ed7e8b457b5db4738766bf0f8",
+   "head": "79f556f25cdf05cecbce8e452a1e6333b8a00326",
+   "findings": 2,
+   "lines": 2,
+   "folders": [
+    "AdelicAlgebraicGroups"
+   ],
+   "corrections": true,
+   "onto": "774bec43ce60f95e012e7f31b4b4b01b02bf7b11"
+  }
+ }
+}
