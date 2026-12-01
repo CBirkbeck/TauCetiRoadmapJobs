@@ -1,0 +1,16 @@
+{
+ "review": {
+  "status": "accepted",
+  "reviewer": "independent-review-PRREVIEW-GaussianMarkovRandomFieldsAndTheSPDELink~1",
+  "head": "ce463f13e56fa9480f59e0d68f3c905524f8a61f",
+  "pr": 3387,
+  "folder": "GaussianMarkovRandomFieldsAndTheSPDELink",
+  "date": "2026-12-01",
+  "findings": 0,
+  "blocking": 0,
+  "corrections": 2,
+  "format_notes": 2,
+  "notes": "Full review. Every statement of README.md and Suggested.lean recomputed (hand computation plus numerical recomputation of the Checks of Layers 1-7); Suggested.lean elaborates with sorry as the only warning; all 36 sorried theorems resist rfl, simp and infer_instance; elaborated signatures of all declarations compared with the README; 10 local copies compared with their owners' Suggested.lean; cross-roadmap citations resolved on main and at the head of the open MarkovRandomFieldsAndAutoModels pull request; dependency check 0 problems. None of the seven cited sources could be read legally (five failed, two paywalled), so no locator of the seeded sample was checked against a text and the wording and arrangement comparisons were not made: see Not verifiable and For the human reviewers. The automatic check on a section header without a declaration is reported as a format note.",
+  "text": "53bf934e1c00d5fd"
+ }
+}
