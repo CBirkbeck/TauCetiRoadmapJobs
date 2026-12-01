@@ -1,0 +1,28 @@
+{
+ "review": {
+  "status": "accepted",
+  "reviewer": "independent-review-PRREVIEW-AnalyticNumberTheoryPartI~28",
+  "head": "f11fdd61316446c7f4bc38bf837a3683f38950bb",
+  "pr": 3391,
+  "folder": "AnalyticNumberTheoryPartI",
+  "date": "2026-12-01",
+  "findings": 0,
+  "blocking": 0,
+  "corrections": 1,
+  "format_notes": 2,
+  "notes": "incremental re-review of 4 changed lines since 7e07ecc. Checked: the two changed README passages (the Hadamard sentence of 0.34c and the Landau-Siegel proof-route note) against Tau Ceti Matrix.det_gram_le_prod_norm_sq at the pin and SuccessiveMinima 0.1.2 on main, with computed instances for the square-root Gram argument; the previous small correction is repaired, the two format notes are carried. None of the fifteen seeded targets lies in the changed text. Title and description read against the head: correct for this folder, but they say no Suggested.lean changes and give 64/40 lines while the head changes two Suggested.lean files and 88/59 lines (one small correction). Automatic checks all passed; depcheck 0 problems; Suggested.lean elaborates with sorry as the only warning (62).",
+  "text": "3953038cd1f1fa79",
+  "carried": {
+   "from": "f11fdd61316446c7f4bc38bf837a3683f38950bb",
+   "head": "f11fdd61316446c7f4bc38bf837a3683f38950bb",
+   "findings": 1,
+   "lines": 0,
+   "folders": [],
+   "corrections": true
+  },
+  "rewrote": {
+   "from": "ace9d52075c7d33e",
+   "to": "3953038cd1f1fa79"
+  }
+ }
+}
