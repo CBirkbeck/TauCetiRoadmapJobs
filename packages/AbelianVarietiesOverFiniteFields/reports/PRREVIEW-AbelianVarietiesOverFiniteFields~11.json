@@ -1,0 +1,30 @@
+{
+ "review": {
+  "status": "accepted",
+  "reviewer": "independent-review-PRREVIEW-AbelianVarietiesOverFiniteFields~11",
+  "head": "f11fdd61316446c7f4bc38bf837a3683f38950bb",
+  "pr": 3391,
+  "folder": "AbelianVarietiesOverFiniteFields",
+  "date": "2026-12-01",
+  "findings": 0,
+  "blocking": 0,
+  "corrections": 3,
+  "format_notes": 0,
+  "notes": "incremental re-review of 0 changed lines since 7e07ecc; checked: the folder's one-line change against main (the GlobalNumberFields link resolves to the archived roadmap, Layer 11), the pull request's title and description against the head (two small corrections: it says no Suggested.lean changes while two outside this folder do, and its line count is 64/40 against 88/59), the previous review's two small corrections (line count not repaired; trace-dual attribution carried), adversarial rows for 8.4 on Z[sqrt5] and on an order in QxQ, the dependency check (0 problems), elaboration (sorry warnings only), every automatic check passed; no seeded-sample section lies in changed text, so no source was re-read.",
+  "text": "ace9d52075c7d33e",
+  "carried": {
+   "from": "f11fdd61316446c7f4bc38bf837a3683f38950bb",
+   "head": "63c8ea44a20cd7557585a8ac4dfaff12fe75d655",
+   "findings": 3,
+   "lines": 4,
+   "folders": [
+    "AbelianVarietiesOverFiniteFields"
+   ],
+   "corrections": true
+  },
+  "rewrote": {
+   "from": "3953038cd1f1fa79",
+   "to": "56141c3a036ffbb7"
+  }
+ }
+}
