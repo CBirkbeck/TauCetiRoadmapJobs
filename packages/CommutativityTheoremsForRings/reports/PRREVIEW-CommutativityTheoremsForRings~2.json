@@ -1,0 +1,16 @@
+{
+ "review": {
+  "status": "accepted",
+  "reviewer": "independent-review-PRREVIEW-CommutativityTheoremsForRings~2",
+  "head": "34adfa162d2dc3d45f39bad9530b5add406bd320",
+  "pr": 3401,
+  "folder": "CommutativityTheoremsForRings",
+  "date": "2026-12-01",
+  "findings": 0,
+  "blocking": 0,
+  "corrections": 1,
+  "format_notes": 0,
+  "notes": "incremental re-review of 19 changed lines since 4ccb6fa. Checked: R01 of the previous report (field conclusion of Artin-Zorn at 0 = 1) repaired in the Summary, in 3.2 and in its route; the previous small correction on the route of 3.1 repaired, with the degree-one case left as a new small correction. Seeded sample where it falls in the change: 3.1 and 3.2 against Ban25 (Definition 30.1.1, Theorems 30.3.1 and 30.3.3, Claim 30.3.2, printed pp. 483-484). Finite.isDomain_to_isField and isCyclic_subgroup_units opened at the pinned Mathlib. Automatic checks all passed; dependency check 0 problems; Suggested.lean elaborates with sorry the only warning (11); no Lean statement changed; no file changed outside the folder; pull request text not contradicted by the head. Kaplansky 1951, Herstein 1953 and Herstein 1957 remain unread (not verifiable).",
+  "text": "749787399ed69759"
+ }
+}
