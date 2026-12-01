@@ -1,0 +1,16 @@
+{
+ "review": {
+  "status": "accepted",
+  "reviewer": "independent-review-PRREVIEW-GaussQuadratureErrorsAndExtrapolation~4",
+  "head": "659bb65a05c57df45e35b8c7b97ed05684f8b955",
+  "pr": 3322,
+  "folder": "GaussQuadratureErrorsAndExtrapolation",
+  "date": "2026-12-01",
+  "findings": 0,
+  "blocking": 0,
+  "corrections": 0,
+  "format_notes": 0,
+  "notes": "incremental re-review of 37 changed lines since 180b7d6. The previous report had no finding; its C01, C02 and N01 are repaired. Checked: the changed passages of 5.3, 5.4, the References, the deferred-topics list and one docstring against the journal text of Trefethen 2008 (Theorem 4.5 with (4.13), (4.14), p. 77; (4.5); Theorem 5.1, (5.1), p. 78; proof pp. 78-80); the Gauss errors and bounds of 5.3 and 5.4 recomputed; the pull request text against the head; automatic checks all passed; dependency check 0 problems; elaboration 18 sorry warnings only. Not verifiable: the six books and the archived report (not reopened).",
+  "text": "a72dbdd8d84dda07"
+ }
+}
