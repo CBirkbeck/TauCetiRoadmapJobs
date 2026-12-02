@@ -1,0 +1,16 @@
+{
+ "review": {
+  "status": "accepted",
+  "reviewer": "independent-review-PRREVIEW-SpatialCoxAndClusterProcesses~3",
+  "head": "9187f92713b2cee780b53240eddb7024610fcf0d",
+  "pr": 3389,
+  "folder": "SpatialCoxAndClusterProcesses",
+  "date": "2026-12-02",
+  "findings": 0,
+  "blocking": 0,
+  "corrections": 1,
+  "format_notes": 0,
+  "notes": "Full re-review. The previous round's finding R01, corrections C01 and C02 and note N01 are all repaired. Adversarial table of 26 rows with computed values covering the 15 sampled targets, the headline theorems and the new Laplace-functional criterion for mixing (both directions rederived). 14 locators checked against Last-Penrose, all agreeing; the other ten sources could not be read legally and are listed as not verifiable. Supplier sections resolved on main (SpatialPointProcessFoundations, SecondOrderRandomFields, ClassicalErgodicTheory, StandardDistributions); 23 local copies identical to the suppliers' definitions. Suggested.lean elaborates with 38 sorry warnings only; one-tactic probe closes none. Dependency check: 0 problems; no change outside the folder. One automatic check (a dropped roadmap name inside an external file path) set aside as a false positive. One small correction (joint measurability in the existence bullet of 3.1). Left to humans: overlap with the open PointProcesses proposal, the licence of lean-MSSS, the unread sources.",
+  "text": "bbcdf0d9d4227dd6"
+ }
+}
