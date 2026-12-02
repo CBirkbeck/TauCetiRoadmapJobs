@@ -1,0 +1,16 @@
+{
+ "review": {
+  "status": "accepted",
+  "reviewer": "independent-review-PRREVIEW-EntropyMethodAndProductConcentration~5",
+  "head": "19e49eb257862c065aa550413beccba3e624bd3d",
+  "pr": 3446,
+  "folder": "EntropyMethodAndProductConcentration",
+  "date": "2026-12-02",
+  "findings": 0,
+  "blocking": 0,
+  "corrections": 0,
+  "format_notes": 1,
+  "notes": "review of the change against main: 2 changed lines since 32638b4. The one changed sentence (the constant-variable Check of 1.4, Paley-Zygmund) was recomputed on both forms for m > 0, m = 0, theta = 0, 1/2 and the endpoint theta = 1, and is true; the sentence it replaces was false (Y = 1, theta = 1/2 gives 1/4 < 1). The other Checks of 1.4 and the two Lean signatures were evaluated against it. Dependency check: 0 problems, no UPWARD or CYCLE. Suggested.lean unchanged, elaborates with sorry the only warning (45 declarations). No layer, heading or declaration removed; nothing changed outside the folder. The automatic check about a section comment without a declaration was set aside (it is the block of #check pins). Sources: the changed sentence has no locator; the seeded sample lies in untouched, unaffected text and the cited books (BLM 2013, Ledoux 2001) could not be read legally, so no locator was checked. One format note (an unwrapped 140-character line).",
+  "text": "4e1bcbca3566d6e7"
+ }
+}
