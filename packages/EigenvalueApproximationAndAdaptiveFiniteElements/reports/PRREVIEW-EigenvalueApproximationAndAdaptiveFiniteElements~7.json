@@ -1,0 +1,16 @@
+{
+ "review": {
+  "status": "accepted",
+  "reviewer": "independent-review-PRREVIEW-EigenvalueApproximationAndAdaptiveFiniteElements~7",
+  "head": "1bf553b0d7bef6508d6983371f55ae8c65a728a5",
+  "pr": 3253,
+  "folder": "EigenvalueApproximationAndAdaptiveFiniteElements",
+  "date": "2026-12-02",
+  "findings": 0,
+  "blocking": 0,
+  "corrections": 0,
+  "format_notes": 0,
+  "notes": "incremental re-review of 69 changed lines since 48a4148. Checked: the re-parenthesised residual indicator of Layer 4 (elaborated body printed, rfl probe, the one-dimensional Check of 4.2 recomputed for N = 4..64 and found to match only the corrected form; the 9 other set integrals of Suggested.lean read for the same scope slip, none); the new links to GalerkinMethodsAndLagrangeFiniteElements and MixedAndNonconformingFiniteElements and every section cited from them, resolved on main; the pull request's text against the head. Automatic checks pass except the choice-in-a-definition rule on the copied neighbour definition, set aside as a false positive; Suggested.lean elaborates with 24 sorry warnings only; dependency check 0 problems. No seeded locator falls in the changed passages. Three questions carried; unread sources left to the human reviewers.",
+  "text": "0cbe3ebbab1087cc"
+ }
+}
