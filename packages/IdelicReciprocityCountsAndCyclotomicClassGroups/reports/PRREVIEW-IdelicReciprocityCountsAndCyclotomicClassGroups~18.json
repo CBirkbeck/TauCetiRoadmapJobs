@@ -1,0 +1,16 @@
+{
+ "review": {
+  "status": "accepted",
+  "reviewer": "independent-review-PRREVIEW-IdelicReciprocityCountsAndCyclotomicClassGroups~18",
+  "head": "08d5774ad0d9d18498a63d5c711b50b6a2164795",
+  "pr": 3429,
+  "folder": "ShortGRH/IdelicReciprocityCountsAndCyclotomicClassGroups",
+  "date": "2026-12-02",
+  "findings": 0,
+  "blocking": 0,
+  "corrections": 2,
+  "format_notes": 1,
+  "notes": "incremental re-review of 0 changed lines since 85c96fe. Checked: the title and description against the head (one sentence out of date: the injectivity route is Brinon's, not Caruso's); the supplier changes since 85c96fe in CrystallineRepresentationsAndKisinModules and PadicPeriodRings against every use of 'potentially crystalline' and every supplier citation in the folder (all still true; one sentence of 5.1 wider than the supplier's stated case, small correction); the seeded target 5.1 reread, the other sampled locators untouched and not reopened; automatic checks all passed; depcheck 0 problems; lake env lean on Suggested.lean clean (no declarations).",
+  "text": "33c2d914e334bda9"
+ }
+}
