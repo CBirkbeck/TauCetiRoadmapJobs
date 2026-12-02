@@ -1,0 +1,16 @@
+{
+ "review": {
+  "status": "needs_changes",
+  "reviewer": "independent-review-PRREVIEW-InfiniteVolumeGibbsPointProcesses~1",
+  "head": "cfa88b0bea492356cb913f59c47959397700c230",
+  "pr": 3441,
+  "folder": "InfiniteVolumeGibbsPointProcesses",
+  "date": "2026-12-02",
+  "findings": 3,
+  "blocking": 3,
+  "corrections": 1,
+  "format_notes": 0,
+  "notes": "Full review. All 15 sampled targets and every headline checked on computed instances (table in the report). Sources: Dereudre read in its arXiv version (31 locators checked by number; printed pages not checked), Calka read on HAL (1 locator); Daley and Vere-Jones, Georgii, Chiu-Stoyan-Kendall-Mecke and Moller-Waagepetersen could not be read and are listed as not verifiable. Supplier sections resolved on main and at the open head of FiniteGibbsPointProcesses; 30 local copies identical to their suppliers' declarations. Suggested.lean elaborates with 34 sorry warnings only; a one-tactic probe closes none of them. Dependency check: 0 problems; no change outside the folder. One automatic check (a dropped roadmap name) set aside as a false positive: it matched a file path of the prior formalisation.",
+  "text": "fa8054f3d399616c"
+ }
+}
