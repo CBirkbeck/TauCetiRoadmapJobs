@@ -1,0 +1,16 @@
+{
+ "review": {
+  "status": "accepted",
+  "reviewer": "independent-review-PRREVIEW-CongruencesOfTwistedThetaLifts~22",
+  "head": "14d8d671bc12e902d9c8bc27382a5cc4cdad90e4",
+  "pr": 3415,
+  "folder": "ShortGRH/CongruencesOfTwistedThetaLifts",
+  "date": "2026-12-02",
+  "findings": 0,
+  "blocking": 0,
+  "corrections": 0,
+  "format_notes": 2,
+  "notes": "incremental re-review of 0 changed lines since 06d5fff. Checked: the pull request's title and description against the head and the family's diff (15 retitled headings, 5 Lean files with docstring-only changes, 4 places in the family index, remaining uses of 'seesaw', 'Kisin' and 'odd class', the 8 repair commits since 06d5fff); 4.1 (1) against the amended IdelicReciprocityCountsAndCyclotomicClassGroups 10.1 (1), with a computed example; the quoted title of its 11.3. No seeded-sample target falls in a changed passage. Automatic checks all passed; depcheck 0 problems; Suggested.lean elaborates with no output. Two format notes carried from the previous review on untouched text.",
+  "text": "fbfc73035ac3df06"
+ }
+}
