@@ -1,0 +1,16 @@
+{
+ "review": {
+  "status": "accepted",
+  "reviewer": "independent-review-PRREVIEW-ZeroSumStochasticGames~1",
+  "head": "43450dd581310ceedd760a3960c1087c5ab7103f",
+  "pr": 3424,
+  "folder": "ZeroSumStochasticGames",
+  "date": "2026-12-02",
+  "findings": 0,
+  "blocking": 0,
+  "corrections": 3,
+  "format_notes": 2,
+  "notes": "Full review. All ten sampled targets (1.1 to 6.1) recomputed by hand in degenerate cases; 11 of 11 Renault 2019 locators verified against the arXiv text; the 6 Szepesvari-Littman 1996 locators not verifiable (no legal copy). 15 library declarations opened at the pins, 9 supplier citations resolved on main, 13 copied declarations compared with the suppliers. Automatic checks all passed; dependency check 0 problems; Suggested.lean elaborates with 9 sorry warnings only; one-tactic probe closes none of the 9 theorems; elaborated signatures of all 41 declarations compared with the README.",
+  "text": "06b2284684ad1de9"
+ }
+}

@@ -1,0 +1,17 @@
+schema = "tauceti-roadmap-sources/v1"
+roadmap = "ZeroSumStochasticGames"
+
+[[source]]
+id = "Renault2019"
+arxiv = "1905.06577v1"
+locator_scheme = "theorem"
+locator = "Proposition 1.3"
+url = "https://arxiv.org/abs/1905.06577v1"
+fetched_from = "https://arxiv.org/pdf/1905.06577v1"
+fetched_at = "2026-12-02T03:54:23Z"
+sha256 = "9035075314a1979951c9f2255a4bd27816e161e628fe414dc8196aa94c1564bf"
+licence_class = "open-repository"
+status = "certified"
+accessed = "2026-12-02"
+version_note = "arXiv v1"
+cited_for = ["3.1"]
