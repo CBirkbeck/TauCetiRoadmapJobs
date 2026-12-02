@@ -1,0 +1,16 @@
+{
+ "review": {
+  "status": "accepted",
+  "reviewer": "independent-review-PRREVIEW-FiniteVolumeSchemesAndHyperbolicSystems~5",
+  "head": "d4da6c6d96b2cfb9b67b4ab99931bbea6ddd5c3a",
+  "pr": 3254,
+  "folder": "FiniteVolumeSchemesAndHyperbolicSystems",
+  "date": "2026-12-02",
+  "findings": 0,
+  "blocking": 0,
+  "corrections": 0,
+  "format_notes": 0,
+  "notes": "incremental re-review of 2 changed lines since d15933c: the parenthesized L1 integral of lintegral_sub_le_of_flux (6.1) was checked against README 6.1 through its elaborated type and on a sharp instance (transport against zero flux, both sides 2t; before the change the right side was infinite); the other integrals of Suggested.lean were read for the same slip, none found; the previous report had no remark to carry; automatic checks all passed, elaboration gives 43 sorry warnings and nothing else, dependency check 0 problems, no change outside the folder; pull request text agrees with the head; seeded sample not verifiable, no cited source being legally readable (0 locators checked).",
+  "text": "bbc4518ade7d81b5"
+ }
+}
