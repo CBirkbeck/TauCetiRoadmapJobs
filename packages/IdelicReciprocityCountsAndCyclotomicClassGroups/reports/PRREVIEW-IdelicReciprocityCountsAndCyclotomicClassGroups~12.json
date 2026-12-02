@@ -1,0 +1,16 @@
+{
+ "review": {
+  "status": "accepted",
+  "reviewer": "independent-review-PRREVIEW-IdelicReciprocityCountsAndCyclotomicClassGroups~12",
+  "head": "06d5fffb6e70d1bf6ac31f14a97bc196e4900541",
+  "pr": 3415,
+  "folder": "ShortGRH/IdelicReciprocityCountsAndCyclotomicClassGroups",
+  "date": "2026-12-02",
+  "findings": 0,
+  "blocking": 0,
+  "corrections": 1,
+  "format_notes": 1,
+  "notes": "review of the change against main: 50 changed lines since 3bbfe1e; every changed line read against the merge base (renaming of odd classes to odd cocycles in the overview, symbol table, Layer 10, 10.1, 10.7, 11.3 and the Suggested.lean docstring; one rewritten sentence of 10.1 (1), checked against New.Selmer.shaOdd at the pinned commit of the main source); adversarial rows at e = 0 including a CM field with even unramified homomorphisms (C01); citations touched resolved (GaloisRepresentationsOfUnitaryEigenforms 9.2, ClassFieldTheory 13.1, ArithmeticGaloisDuality R02.4.2) and no cited heading of the other renamed roadmaps retitled; layers and ids kept; description checked against the head; seeded sample falls in no changed passage; automatic checks all passed, dependency check 0 problems, lake env lean on Suggested.lean clean; previous N01 not repaired (untouched text), D01 stands",
+  "text": "e2c4909dac621f2e"
+ }
+}
