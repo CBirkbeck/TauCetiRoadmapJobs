@@ -1,0 +1,16 @@
+{
+ "review": {
+  "status": "accepted",
+  "reviewer": "independent-review-PRREVIEW-OneSidedPrimeSumBoundsAndAdmissibleData~18",
+  "head": "14d8d671bc12e902d9c8bc27382a5cc4cdad90e4",
+  "pr": 3415,
+  "folder": "ShortGRH/OneSidedPrimeSumBoundsAndAdmissibleData",
+  "date": "2026-12-02",
+  "findings": 0,
+  "blocking": 0,
+  "corrections": 0,
+  "format_notes": 6,
+  "notes": "incremental re-review of 0 changed lines since 06d5fff. Checked: the pull request's title and description against this head (the folder's 7 changed lines against main, the 15 retitled headings, the 4 index passages, the 5 Suggested.lean files changed in docstrings only); 5.2 against ThetaLiftChainsAndTheSeesawIdentity 3.20 at this head and the 11 cited sections of that roadmap; no sampled target lies in changed text; automatic checks all passed; depcheck 0 problems; Suggested.lean elaborates with three sorry warnings only; the GRH target-list count of the description was not verifiable.",
+  "text": "fbfc73035ac3df06"
+ }
+}
