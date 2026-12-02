@@ -1,0 +1,16 @@
+{
+ "review": {
+  "status": "accepted",
+  "reviewer": "independent-review-PRREVIEW-AbelianSchemesWithThetaStructuresAndTheirCohomology~16",
+  "head": "fc041d6a438bfa377250557421ac61633f4a3f69",
+  "pr": 3429,
+  "folder": "ShortGRH/AbelianSchemesWithThetaStructuresAndTheirCohomology",
+  "date": "2026-12-02",
+  "findings": 0,
+  "blocking": 0,
+  "corrections": 3,
+  "format_notes": 1,
+  "notes": "incremental re-review of 26 changed lines since e5bfa10. Checked: the previous finding R01 (repaired: the Conventions now use the comparison-map predicate of PadicPeriodRings 4.3, defined at this head without finite dimension; computed on the trivial line over Qbar_l, the zero representation and a ramified finite-order character) and corrections C01, C02 (repaired); the changed Conventions, the Origin and proof route of 10.11 and the new supplier-list entry against 9.7, 9.8, 10.11, 10.12 and the cited sections of PadicPeriodRings 4.1-4.3, CrystallineRepresentationsAndKisinModules 3.1 and 7.2 (a)-(g), PadicComparisonForFunctorCohomology 7.6, ArithmeticGaloisRepresentations 1.5; seeded sample where it falls in changed text (9.8, 10.11; no source locator changed); pull request title and description against the head; dependency check 0 problems, no UPWARD or CYCLE; Suggested.lean elaborates with sorry as the only warning; automatic checks all passed; no change outside the pull request's own folders.",
+  "text": "746c89d4469eecf4"
+ }
+}
