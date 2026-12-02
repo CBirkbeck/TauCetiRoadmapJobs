@@ -1,0 +1,27 @@
+{
+ "review": {
+  "status": "accepted",
+  "reviewer": "independent-review-PRREVIEW-NormsOfThetaLiftsAndExchangeIdentities~14",
+  "head": "06d5fffb6e70d1bf6ac31f14a97bc196e4900541",
+  "pr": 3415,
+  "folder": "ShortGRH/NormsOfThetaLiftsAndExchangeIdentities",
+  "date": "2026-12-02",
+  "findings": 0,
+  "blocking": 0,
+  "corrections": 1,
+  "format_notes": 0,
+  "notes": "review of the change against main: 10 changed lines since 3bbfe1e. Checked the five changed passages (the renaming of 7.3 (a) to the gluing identity in the Layer 7 introduction, the heading and statement of 7.3 and the module docstring; the new sentence naming what the formal proof calls it) and the passages depending on 7.3 (a) (overview formula, 7.1 (d), (e), 7.3 (d), method of 7.4), with computed values in the adversarial table; the new sentence verified against the formal proof's file at the pinned commit; citations of 7.3 resolved; no layer, id or declaration removed; no seeded-sample target lies in changed or affected text. Dependency check: 0 problems. Elaboration of Suggested.lean: exit 0, no output (no declarations). Automatic checks: all passed. One small correction (docstring cites 7.3 (c) for the orthogonality, which is 7.3 (b)); the previous review had no finding.",
+  "text": "2dd7ac807c58ab3f",
+  "carried": {
+   "from": "06d5fffb6e70d1bf6ac31f14a97bc196e4900541",
+   "head": "efe6d2870d95b863a49b0c3f15dd75b466de0268",
+   "findings": 1,
+   "lines": 2,
+   "folders": [
+    "ShortGRH/NormsOfThetaLiftsAndExchangeIdentities"
+   ],
+   "corrections": true,
+   "onto": "c67bb3a1281334478dfffec6fe615b351b603efe"
+  }
+ }
+}
