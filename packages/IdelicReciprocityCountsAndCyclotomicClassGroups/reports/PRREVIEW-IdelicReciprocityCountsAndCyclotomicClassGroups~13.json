@@ -1,0 +1,27 @@
+{
+ "review": {
+  "status": "accepted",
+  "reviewer": "independent-review-PRREVIEW-IdelicReciprocityCountsAndCyclotomicClassGroups~13",
+  "head": "06d5fffb6e70d1bf6ac31f14a97bc196e4900541",
+  "pr": 3415,
+  "folder": "ShortGRH/IdelicReciprocityCountsAndCyclotomicClassGroups",
+  "date": "2026-12-02",
+  "findings": 0,
+  "blocking": 0,
+  "corrections": 2,
+  "format_notes": 1,
+  "notes": "review of the change against main: 50 changed lines since 3bbfe1e. All changed lines read against the merge base (renaming odd classes -> odd cocycles; the rewritten sentence of 10.1 (1); the Suggested.lean docstring). Sampled targets 10.1, 10.7, 11.3 checked against the 15 cited declarations of the formal proof source (statements of 10.7, 10.7 (a), (b) and shaOdd read in full); the other twelve sampled targets lie in untouched text. Adversarial table with computed values (Q(sqrt-3,sqrt229), Q(sqrt-23), Q(i)). Record: 11 layers kept. Suggested.lean elaborates with no output; automatic checks all passed; depcheck 42 roadmaps, 351 edges, 0 problems. Two small corrections (name at e = 0; description claims a title change of CrystallineRepresentationsAndKisinModules that the head lacks) and one format note on untouched text.",
+  "text": "eb26cc0108f79ec4",
+  "carried": {
+   "from": "06d5fffb6e70d1bf6ac31f14a97bc196e4900541",
+   "head": "8efe9d53b71824c2c7e0b17974f5a594c3086a26",
+   "findings": 2,
+   "lines": 11,
+   "folders": [
+    "ShortGRH/IdelicReciprocityCountsAndCyclotomicClassGroups"
+   ],
+   "corrections": true,
+   "onto": "efe6d2870d95b863a49b0c3f15dd75b466de0268"
+  }
+ }
+}
