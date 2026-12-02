@@ -1,0 +1,16 @@
+{
+ "review": {
+  "status": "needs_changes",
+  "reviewer": "independent-review-PRREVIEW-RelativisticQuantumFieldTheory~13",
+  "head": "e2aa8d949a97c2c50490f285b04ebbeb6d727427",
+  "pr": 3465,
+  "folder": "RelativisticQuantumFieldTheory",
+  "date": "2026-12-02",
+  "findings": 1,
+  "blocking": 1,
+  "corrections": 1,
+  "format_notes": 0,
+  "notes": "review of the change against main: 10 changed lines since 418e313. The four added paragraphs (7.1, 7.2, 7.5) and the two added Checks of 7.1 were recomputed (nine table rows with values), and the untouched sentences of 7.1 and 7.5 they refer to were read against them. One P2 finding: the converse positivity comparison of 7.1 is given no hypothesis but permutation symmetry and fails there (explicit counterexample computed). One small correction on the wording of the second positivity domain. The seeded sample falls outside the changed text; the change adds no locator; os75 has no readable text in the cache. Automatic checks all pass, dependency check 0 problems, Suggested.lean elaborates with 14 sorry warnings only; no Lean line changed. Pull request text agrees with the head.",
+  "text": "f875f6f37e8f3352"
+ }
+}
