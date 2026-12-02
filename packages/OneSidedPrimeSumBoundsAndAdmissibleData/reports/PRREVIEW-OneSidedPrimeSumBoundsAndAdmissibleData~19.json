@@ -1,0 +1,16 @@
+{
+ "review": {
+  "status": "accepted",
+  "reviewer": "independent-review-PRREVIEW-OneSidedPrimeSumBoundsAndAdmissibleData~19",
+  "head": "59c91a9df0cbb8110e3a5dd56ede95b2ec3e64ed",
+  "pr": 3415,
+  "folder": "ShortGRH/OneSidedPrimeSumBoundsAndAdmissibleData",
+  "date": "2026-12-02",
+  "findings": 0,
+  "blocking": 0,
+  "corrections": 0,
+  "format_notes": 6,
+  "notes": "incremental re-review of 0 changed lines since 14d8d67; this round read the pull request's title and description against this head: the row on this folder against its 7 changed lines, the count of corrected passages (five bullets), the fifteen retitled headings, the four places of the family index, the five Suggested.lean files (module docstrings only), the new bullet on IdelicReciprocityCountsAndCyclotomicClassGroups 5.1 (2) against that README. Section 3.20 of ThetaLiftChainsAndTheSeesawIdentity and section 7.1 of IdelicReciprocityCountsAndCyclotomicClassGroups resolved at this head. Automatic checks all passed; dependency check 0 problems; Suggested.lean elaborates with three sorry warnings only. The seeded sample falls in no changed passage. No previous finding to repair; six format notes carried.",
+  "text": "133848b58a73cfb1"
+ }
+}
