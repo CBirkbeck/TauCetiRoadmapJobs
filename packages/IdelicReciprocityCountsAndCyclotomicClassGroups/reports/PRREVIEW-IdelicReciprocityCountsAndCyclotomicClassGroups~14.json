@@ -1,0 +1,16 @@
+{
+ "review": {
+  "status": "accepted",
+  "reviewer": "independent-review-PRREVIEW-IdelicReciprocityCountsAndCyclotomicClassGroups~14",
+  "head": "14d8d671bc12e902d9c8bc27382a5cc4cdad90e4",
+  "pr": 3415,
+  "folder": "ShortGRH/IdelicReciprocityCountsAndCyclotomicClassGroups",
+  "date": "2026-12-02",
+  "findings": 0,
+  "blocking": 0,
+  "corrections": 0,
+  "format_notes": 1,
+  "notes": "incremental re-review of 11 changed lines since 06d5fff: the new sentence of 10.1 (1) and the docstring bullet of Suggested.lean checked against 10.7 (a), 11.3 (a) and GaloisRepresentationsOfUnitaryEigenforms 9.2 with two computed instances; previous C01 and C02 repaired, N01 carried; title and description compared with the diff against the merge base (fifteen headings, the title, four index places, five Suggested.lean files): none contradicted; seeded sample checked where it falls in the change (10.1); automatic checks all passed, depcheck 0 problems, Suggested.lean elaborates with no output; [ShortProof] not reopened this round.",
+  "text": "fbfc73035ac3df06"
+ }
+}
