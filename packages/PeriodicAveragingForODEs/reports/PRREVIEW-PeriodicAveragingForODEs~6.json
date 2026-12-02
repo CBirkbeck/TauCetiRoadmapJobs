@@ -1,0 +1,16 @@
+{
+ "review": {
+  "status": "accepted",
+  "reviewer": "independent-review-PRREVIEW-PeriodicAveragingForODEs~6",
+  "head": "ffc20f599e9b9128f2f1045d2010b6efe28ec3d0",
+  "pr": 3395,
+  "folder": "PeriodicAveragingForODEs",
+  "date": "2026-12-02",
+  "findings": 0,
+  "blocking": 0,
+  "corrections": 3,
+  "format_notes": 3,
+  "notes": "incremental re-review of 95 changed lines since be60b2a. Checked: the new PA3.0 bounded-corrector comparison recomputed (residual, Gronwall bound at L=0 and L>0, initial value), its Lean statement against the README and its elaborated type, its nonperiodic Check, the derivation of the PA3.3 constant from PA3.0 with the PA3.1 bounds, the added dependency lines, the scope and supplier sentences changed, the pull request text. Previous format notes accounted for (one repaired, one partly, one not). Automatic checks: three import-form failures, real, reported as a format note; dependency check 0 problems; Suggested.lean elaborates with sorry the only warning (7); one-tactic probe does not close the new theorem. Seeded sample: the one source with locators could not be read legally, so no locator was checked against the text.",
+  "text": "222051f8f1a0b11a"
+ }
+}
