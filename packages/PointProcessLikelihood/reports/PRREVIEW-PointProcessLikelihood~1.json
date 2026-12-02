@@ -1,0 +1,16 @@
+{
+ "review": {
+  "status": "needs_changes",
+  "reviewer": "independent-review-PRREVIEW-PointProcessLikelihood~1",
+  "head": "3ba58cf4aeb62a141b9232c3915849d06649c1de",
+  "pr": 3440,
+  "folder": "PointProcessLikelihood",
+  "date": "2026-12-02",
+  "findings": 3,
+  "blocking": 3,
+  "corrections": 4,
+  "format_notes": 1,
+  "notes": "Full review. Findings: R01 (P2) window theorems of Layers 1-2 lack a hypothesis on the state space (counterexample on the countable-cocountable space, masses 1 vs 0.600424); R02 (P2) the MLE theorem of 2.4 maximizes over closure(Theta) while B1-B5 constrain only Theta (explicit family, P(T_n = boundary point) -> 0.2007); R03 (P2) Kakutani's dichotomy also stated by the open BayesianInverseProblemsAndGaussianPriors roadmap. Seeded sample (1.1, 1.2, 1.4, 1.6, 1.7, 2.1-2.5, 3.1, 3.2, 4.2, 4.4, 4.5): mathematics recomputed, 31 numerical Checks agree; no source locator verified against its text (all six books paywalled or unavailable: Not verifiable). Automatic checks: dependency check 0 problems; Suggested.lean elaborates with 23 sorry warnings only; one-tactic probe closes 0 of 23; 13 local copies identical to suppliers; 25 cross-roadmap citations resolved. The mentions of the unmerged PointProcesses proposal are a small correction (C01) and the ownership of the eight copied declarations is flagged to the human reviewers; TeX-style exponents are a format note. One false lead set aside (TemporalPointMeasure.IsTimeSimple is declared).",
+  "text": "681b488654a577eb"
+ }
+}
