@@ -1,0 +1,16 @@
+{
+ "review": {
+  "status": "accepted",
+  "reviewer": "independent-review-PRREVIEW-EllipsoidalFiguresOfEquilibrium~1",
+  "head": "9e9377bcffafd813e695fa27f82a6c7680a65b7a",
+  "pr": 3455,
+  "folder": "EllipsoidalFiguresOfEquilibrium",
+  "date": "2026-12-02",
+  "findings": 0,
+  "blocking": 0,
+  "corrections": 0,
+  "format_notes": 2,
+  "notes": "Full review. All 11 sampled targets and every headline recomputed numerically (index symbols and Jacobi's integral by quadrature, the interior potential from its definition at interior and boundary points, both roots by bisection, derivative factorisations by finite differences, every worked value and enclosure). Sources read at their locators: DLMF 19.21.8-9, Yoshida (7)-(13) and p. 1, Braviner-Ogilvie (3)-(4) and p. 4; Lamb (1906) and Kellogg (1929) could not be read from a permitted host and are listed as not verifiable (17 of 27 locators). every cited library name checked at the pins; Suggested.lean elaborates with sorry as the only warning; one-tactic probes close nothing; dependency check 0 problems; automatic checks all passed; no overlap with roadmaps on main or open.",
+  "text": "6529a9bd871cff2e"
+ }
+}
