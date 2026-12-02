@@ -1,0 +1,25 @@
+{
+ "review": {
+  "status": "accepted",
+  "reviewer": "independent-review-PRREVIEW-CompositeThetaLiftsAndShortForms~21",
+  "head": "59c91a9df0cbb8110e3a5dd56ede95b2ec3e64ed",
+  "pr": 3415,
+  "folder": "ShortGRH/CompositeThetaLiftsAndShortForms",
+  "date": "2026-12-02",
+  "findings": 0,
+  "blocking": 0,
+  "corrections": 0,
+  "format_notes": 2,
+  "notes": "incremental re-review of 0 changed lines since 14d8d67; the pull request's title and description were read against the head and the diff against the base (five corrected passages, fifteen retitled headings, four index places, five Lean docstrings, the 5.1 (2) hypothesis: all agree); previous C01 repaired; D01 stands (deferred); seeded sample not in changed text; all automatic checks pass; depcheck 0 problems; Suggested.lean elaborates with no output; two format notes carried.",
+  "deferred": [
+   {
+    "id": "D01",
+    "severity": "",
+    "title": "C01: In `TauCetiRoadmap/ShortGRH/README.md`, line 135 (\"the chain `Θ_ϑ` applied to the Poincaré series of a ramified source form\") should name the image under the Poincaré map, as 3.20 does.",
+    "where": "the family's own text of ShortGRH/README.md, upper-bound paragraph (line 135)",
+    "raised": "PRREVIEW-CompositeThetaLiftsAndShortForms~19"
+   }
+  ],
+  "text": "133848b58a73cfb1"
+ }
+}
