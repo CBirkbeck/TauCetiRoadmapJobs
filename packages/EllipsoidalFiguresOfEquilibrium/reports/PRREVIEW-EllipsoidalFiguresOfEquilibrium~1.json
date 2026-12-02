@@ -8,9 +8,9 @@
   "date": "2026-12-02",
   "findings": 0,
   "blocking": 0,
-  "corrections": 0,
+  "corrections": 1,
   "format_notes": 2,
-  "notes": "Full review. All 11 sampled targets and every headline recomputed numerically (index symbols and Jacobi's integral by quadrature, the interior potential from its definition at interior and boundary points, both roots by bisection, derivative factorisations by finite differences, every worked value and enclosure). Sources read at their locators: DLMF 19.21.8-9, Yoshida (7)-(13) and p. 1, Braviner-Ogilvie (3)-(4) and p. 4; Lamb (1906) and Kellogg (1929) could not be read from a permitted host and are listed as not verifiable (17 of 27 locators). every cited library name checked at the pins; Suggested.lean elaborates with sorry as the only warning; one-tactic probes close nothing; dependency check 0 problems; automatic checks all passed; no overlap with roadmaps on main or open.",
+  "notes": "Full review. All 11 sampled targets (1.1-3.4) recomputed: identities, interior potential, homoeoid, equilibrium conditions, spheroid formulas, Maclaurin's function, both derivative factorisations, the closed form of Jacobi's integral, all enclosures and every decimal in the Checks and Examples, by independent quadrature and bisection. Locators read in Yoshida2023, BravinerOgilvie2014 and DLMF19.21; Lamb (1906) could not be read through the sources service (Internet Archive download host unclassified) and Kellogg1929 is uncertified, so their article, equation and page numbers are not verified. 41 cited library declarations checked with #check at the pins; Suggested.lean elaborates with 12 sorry warnings only; none of the 12 theorems closes with simp or rfl. Dependency check: 0 problems. Automatic checks all passed; none set aside. Neighbours read: EllipticIntegrals, SpecialFunctionsLame (main), NewtonianPotentialAndKelvinTransform, SelfGravitatingSphericalEquilibria, PlanarOrientationDynamics (open); nothing shared.",
   "text": "6529a9bd871cff2e"
  }
 }
