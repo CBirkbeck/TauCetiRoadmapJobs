@@ -1,0 +1,16 @@
+{
+ "review": {
+  "status": "accepted",
+  "reviewer": "independent-review-PRREVIEW-CrystallineRepresentationsAndKisinModules~24",
+  "head": "3f99e9ed85d0b5a7fd6529a4c7d3a887d46b6a33",
+  "pr": 3415,
+  "folder": "ShortGRH/CrystallineRepresentationsAndKisinModules",
+  "date": "2026-12-02",
+  "findings": 0,
+  "blocking": 0,
+  "corrections": 0,
+  "format_notes": 1,
+  "notes": "review of the change against main: 53 changed lines since bcac449. Every changed line read against the merge base and against 5.1 (c), 5.6, 5.8, 5.9, the scope section and the Suggested.lean docstring; the change renames 'Kisin module' N(L) to 'value-field module' and alters no statement, id, citation or Lean declaration. Seeded sample: 5.6, 5.8, 5.9 fall in the change by their headings only; their [ShortProof] locators are unchanged and could not be opened through the sources service (not verifiable). Automatic checks all passed; dependency check 0 problems; Suggested.lean elaborates with no message. Description recomputed for this folder (15 headings, 4 index places, 5 Lean files, docstrings only). One format note on untouched text; one question on the family index; folder rename left to the human reviewers.",
+  "text": "fbfc73035ac3df06"
+ }
+}
