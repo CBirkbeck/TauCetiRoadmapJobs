@@ -1,0 +1,16 @@
+{
+ "review": {
+  "status": "accepted",
+  "reviewer": "independent-review-PRREVIEW-ConvolutionLayersAdjointsAndSpectra~2",
+  "head": "d7844bff70e0dc742a023055c30885d74f224c59",
+  "pr": 3422,
+  "folder": "ConvolutionLayersAdjointsAndSpectra",
+  "date": "2026-12-02",
+  "findings": 0,
+  "blocking": 0,
+  "corrections": 1,
+  "format_notes": 0,
+  "notes": "incremental re-review of 17 changed lines since 591adc9. Checked: the three remarks of the previous review (two small corrections, one format note; it had no finding) are repaired; the rewritten Check of 4.3 recomputed on windows {1},{1},{2}, {1},{1},{1} and the empty family; the rewritten scope sentence checked against MeasureTheory.convolution and AddMonoidAlgebra at the pin (one small correction: AddMonoidAlgebra over a matrix ring is not single-channel); the new namespace and docstring of Suggested.lean, with the 23 elaborated signatures unchanged; elaboration exit 0 with 11 sorry warnings only; dependency check 0 problems; the worker's automatic checks all passed; pull request title and description not contradicted by the head; no change outside the folder. The seeded source sample falls outside the changed passages (no changed passage carries a locator). Goodfellow-Bengio-Courville remains unread.",
+  "text": "6906ca3b4b83e7b1"
+ }
+}
