@@ -1,0 +1,16 @@
+{
+ "review": {
+  "status": "accepted",
+  "reviewer": "independent-review-PRREVIEW-CongruencesOfTwistedThetaLifts~23",
+  "head": "59c91a9df0cbb8110e3a5dd56ede95b2ec3e64ed",
+  "pr": 3415,
+  "folder": "ShortGRH/CongruencesOfTwistedThetaLifts",
+  "date": "2026-12-02",
+  "findings": 0,
+  "blocking": 0,
+  "corrections": 0,
+  "format_notes": 2,
+  "notes": "incremental re-review of 0 changed lines since 14d8d67. Checked the pull request's title and description against the head (the new bullet on Idelic 5.1 (2), the count of five corrected passages, fifteen retitled headings, five Lean files with docstring-only changes, four index places, the remaining uses of the former names); this roadmap's citations of CrystallineRepresentationsAndKisinModules 7.2 (c), (d), (f) after main's rewrite and of the Idelic sections; no citation of Idelic 5.1 here. No target of the seeded sample falls in a changed passage. Automatic checks all passed; depcheck 0 problems; Suggested.lean elaborates with no output (no declarations). Two format notes on untouched text carried over.",
+  "text": "133848b58a73cfb1"
+ }
+}
