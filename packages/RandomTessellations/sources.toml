@@ -1,0 +1,48 @@
+schema = "tauceti-roadmap-sources/v1"
+roadmap = "RandomTessellations"
+
+[[source]]
+id = "SW"
+authors = "Rolf Schneider, Wolfgang Weil"
+title = "Stochastic and Integral Geometry"
+year = 2008
+venue = "Probability and Its Applications"
+doi = "10.1007/978-3-540-78859-1"
+locator_scheme = "theorem"
+locator = "Theorem 10.2.1"
+url = "https://doi.org/10.1007/978-3-540-78859-1"
+licence_class = "none"
+status = "uncertified"
+version_note = "paywalled; cited by its locator without the text"
+cited_for = ["1.2"]
+
+[[source]]
+id = "C"
+authors = "Calka"
+title = "Some Classical Problems in Random Geometry"
+year = 2019
+venue = "Lecture Notes in Mathematics"
+doi = "10.1007/978-3-030-13547-8_1"
+locator_scheme = "section"
+locator = "1.3.4"
+url = "https://hal.science/hal-02377523v1"
+fetched_from = "https://hal.science/hal-02377523/document"
+fetched_at = "2026-12-02T17:44:41Z"
+sha256 = "9758c1b0a3186a15016c5308ec9f3b0aede0c86b5da0a509f96fe3c1c33f5536"
+licence_class = "open-repository"
+status = "certified"
+accessed = "2026-12-02"
+cited_for = ["6.2"]
+
+[[source]]
+id = "LP"
+locator_scheme = "theorem"
+locator = "Theorem 9.6"
+url = "https://stoch.math.kit.edu/img/Last/lastpenrose2017.pdf"
+fetched_from = "https://stoch.math.kit.edu/img/Last/lastpenrose2017.pdf"
+fetched_at = "2026-12-02T17:45:55Z"
+sha256 = "04423f7ad07ca1d07178c307c14558df7d6a309519759a4229396c11945d9c3e"
+licence_class = "author-page"
+status = "certified"
+accessed = "2026-12-02"
+cited_for = ["2.4"]

@@ -1,0 +1,16 @@
+{
+ "review": {
+  "status": "accepted",
+  "reviewer": "independent-review-PRREVIEW-RandomTessellations~1",
+  "head": "f1bee54a6a94f716541394c46f18c5ca826ebfd3",
+  "pr": 3452,
+  "folder": "RandomTessellations",
+  "date": "2026-12-02",
+  "findings": 0,
+  "blocking": 0,
+  "corrections": 2,
+  "format_notes": 2,
+  "notes": "Full review. All 15 sampled targets and every Lean statement recomputed in degenerate cases (d = 0..3, gamma <= 0, k > d, empty sets); no failure. Locators read and confirmed in Last-Penrose (8), Baccelli-Blaszczyszyn-Karray (4) and Calka's Coupier chapter (2, HAL numbering); Schneider-Weil (71 of 123 locators), Chiu et al. and Calka's Kendall-Molchanov chapter not readable legally, listed as not verifiable. 30 supplier sections and the copied definitions resolved on main and at the open head of RandomClosedSetsAndBooleanModels; dependency check shows no upward or cyclic line. Suggested.lean elaborates with 37 sorry warnings only; no theorem closes with one tactic; binders checked with #check. Automatic checks: one form hit (a formula outside a code span), raised as a format note. Corrections: IntegralGeometryOfConvexBodies is on main but still called open; a 6.3 bullet is titled with face intensities but states specific volumes.",
+  "text": "90f4d3723afd339d"
+ }
+}
