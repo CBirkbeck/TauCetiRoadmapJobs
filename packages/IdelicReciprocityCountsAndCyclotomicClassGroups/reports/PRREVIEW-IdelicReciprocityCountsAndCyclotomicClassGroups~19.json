@@ -1,0 +1,16 @@
+{
+ "review": {
+  "status": "accepted",
+  "reviewer": "independent-review-PRREVIEW-IdelicReciprocityCountsAndCyclotomicClassGroups~19",
+  "head": "f7cdf3fc02340e78f56a75040303c1a12d5175c2",
+  "pr": 3429,
+  "folder": "ShortGRH/IdelicReciprocityCountsAndCyclotomicClassGroups",
+  "date": "2026-12-02",
+  "findings": 0,
+  "blocking": 0,
+  "corrections": 0,
+  "format_notes": 1,
+  "notes": "incremental re-review of 6 changed lines since 08d5774: the added argument in 5.1 (2) (a lattice in a class is potentially crystalline, for any Z_p-algebra O) recomputed on O = Z_p, Z_p[x], Z_p x Z_p, F_p, the zero ring and an infinite-rank control, and read against CrystallineRepresentationsAndKisinModules 3.1 and 7.2 (g) at this head; both small corrections of the previous review repaired; supplier changes outside the folder read (7.2 (e) proof now cites 7.2 (g); PadicPeriodRings 4.1 exponent inclusion recomputed); title and description read against the head; automatic checks all passed, dependency check 0 problems, Suggested.lean elaborates with no output (it declares nothing). Source locators of the seeded sample are untouched and were not reopened.",
+  "text": "1b73a547c8a370fe"
+ }
+}
