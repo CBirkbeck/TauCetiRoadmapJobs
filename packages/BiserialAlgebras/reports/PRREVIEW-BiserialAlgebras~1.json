@@ -1,0 +1,16 @@
+{
+ "review": {
+  "status": "needs_changes",
+  "reviewer": "independent-review-PRREVIEW-BiserialAlgebras~1",
+  "head": "0810995eb073dee48d5f35cbf02df33126342bba",
+  "pr": 3435,
+  "folder": "RepresentationTheory/BiserialAlgebras",
+  "date": "2026-12-02",
+  "findings": 1,
+  "blocking": 1,
+  "corrections": 5,
+  "format_notes": 4,
+  "notes": "Full review. One finding (P2): Layer 4.1 sets enumeration algorithms as a target. Seeded sample of 15 targets checked: 51 locators read in 11 sources (EG71, CB25, CB18, S18, S15, BD17, BDF09, BTCB24, Schr, ABL11, ES20); 14 cited texts could not be read legally and are listed as not verifiable. Adversarial table of 32 rows with computed values. 17 library declarations opened at the pins; no duplication of Mathlib, Tau Ceti or another roadmap. Dependency check: 0 problems. Suggested.lean elaborates with ten sorry warnings only; one-tactic probes run on a copy (isTame_of_special follows from two other targets). Automatic checks: the import-form failures are real and reported as a format note; the dropped-binder leads are false positives. Pull request text agrees with the head.",
+  "text": "7a848aaee9d73961"
+ }
+}
