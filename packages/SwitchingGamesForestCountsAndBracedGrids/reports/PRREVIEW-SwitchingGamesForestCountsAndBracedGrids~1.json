@@ -1,0 +1,16 @@
+{
+ "review": {
+  "status": "needs_changes",
+  "reviewer": "independent-review-PRREVIEW-SwitchingGamesForestCountsAndBracedGrids~1",
+  "head": "8d40f79c3dc4bc66f35b55845f5d25c091b96b26",
+  "pr": 3461,
+  "folder": "SwitchingGamesForestCountsAndBracedGrids",
+  "date": "2026-12-02",
+  "findings": 1,
+  "blocking": 1,
+  "corrections": 0,
+  "format_notes": 2,
+  "notes": "Full review. Sample: 1.1, 2.0, 2.1, 2.2, 3.1, 3.2, 4.0, 4.1. Sources read at their locators: Berczi-Kovacs and Frank arXiv:2510.23614v2 (definition and (1.5), Theorems 7.1, 7.2) and Power arXiv:2009.03150v2 (section 2); Edmonds 1965 not readable (host unclassified), requested. Every theorem recomputed independently: all graphs on at most 5 vertices for 1.1 and 3.1, at most 4 for 3.2, all 92 labelled matroids on at most 4 elements for 2.1 and 2.2, all bracings with m, n at most 3 for 4.1; no disagreement. Suppliers MatroidOptimization 3.3, 3.4 and TuttePolynomialAndArrangements 4.1 resolved on main; 27 Mathlib names opened at the pin; dependency check 0 problems; Suggested.lean elaborates with 7 sorry warnings only; simp and rfl probes close nothing; automatic checks all passed. One P2: the partition form of the tree-packing condition in 3.1 and Scope is false on the empty vertex type that 3.1 includes.",
+  "text": "0dc263b7d5eccca0"
+ }
+}
