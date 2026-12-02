@@ -1,0 +1,16 @@
+{
+ "review": {
+  "status": "accepted",
+  "reviewer": "independent-review-PRREVIEW-LevelOneAutomorphicFormsForClassicalGroups~6",
+  "head": "ed0a93cda72df12e376cb2380005cff6eb8aad6d",
+  "pr": 2285,
+  "folder": "LevelOneAutomorphicFormsForClassicalGroups",
+  "date": "2026-12-02",
+  "findings": 0,
+  "blocking": 0,
+  "corrections": 0,
+  "format_notes": 1,
+  "notes": "incremental re-review of 5 changed lines since bbf27d2: the repaired locator of §1.3 checked against CT20 §1.1, §1.4 and §3.2 at the text (both previous small corrections repaired; the format note on the headings of 4.13 and 4.17 carried over); the pull request's title and description read against the head and the folder's change, no sentence contradicted; no seeded-sample target falls in the changed passage; automatic checks all passed, dependency check 0 problems (no UPWARD or CYCLE), Suggested.lean elaborates with sorry the only warning; accepted conditional on the nine declared gaps.",
+  "text": "89db0f2c6c26e8e7"
+ }
+}
