@@ -1,0 +1,28 @@
+{
+ "review": {
+  "status": "accepted",
+  "reviewer": "independent-review-PRREVIEW-SelmerBoundsForAnticyclotomicTwists~18",
+  "head": "59c91a9df0cbb8110e3a5dd56ede95b2ec3e64ed",
+  "pr": 3415,
+  "folder": "ShortGRH/SelmerBoundsForAnticyclotomicTwists",
+  "date": "2026-12-02",
+  "findings": 0,
+  "blocking": 0,
+  "corrections": 1,
+  "format_notes": 2,
+  "notes": "incremental re-review of 0 changed lines since 14d8d67; the pull request's title and description read against this head (headings count, family index, five Suggested.lean docstrings, the five corrected passages, the new openness hypothesis of Idelic 5.1 (2) against the supplier's Conventions, 3.1 and 7.2 (g), and against this README's standing open-image hypothesis); one small correction on the family index wording, two format notes carried; no previous finding; seeded sample falls in untouched text, 0 new locators; diff outside the pull request's own folders empty; depcheck 0 problems; Suggested.lean elaborates with no output; automatic checks all passed.",
+  "text": "3009bc1f2f88bd80",
+  "carried": {
+   "from": "59c91a9df0cbb8110e3a5dd56ede95b2ec3e64ed",
+   "head": "59c91a9df0cbb8110e3a5dd56ede95b2ec3e64ed",
+   "findings": 1,
+   "lines": 0,
+   "folders": [],
+   "corrections": true
+  },
+  "rewrote": {
+   "from": "133848b58a73cfb1",
+   "to": "3009bc1f2f88bd80"
+  }
+ }
+}
