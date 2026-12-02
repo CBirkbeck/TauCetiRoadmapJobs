@@ -1,0 +1,16 @@
+{
+ "review": {
+  "status": "accepted",
+  "reviewer": "independent-review-PRREVIEW-PadicHodgeRegulators~9",
+  "head": "e412571136b9f75256cb87fd1feb49bc0423f1a7",
+  "pr": 3432,
+  "folder": "PadicHodgeRegulators",
+  "date": "2026-12-02",
+  "findings": 0,
+  "blocking": 0,
+  "corrections": 3,
+  "format_notes": 1,
+  "notes": "review of the change against main: 119 changed lines since 059d4e2. Checked: every changed statement of §§1.0–1.4, 1.7 and the Conventions by computation on Tate twists and on K=Frac W(F̄_p) and K=C_p; Kato2004 §§9.1–9.3 read at its locator (Numdam); of the seeded sample only §1.3 lies in the change (HK2011, LZ2014 locators confirmed); supplier sections PadicPeriodRings §§2,4.2–4.3, NoncommutativeAndEquivariantIwasawa §F.6, ArithmeticGaloisDuality §R02.1.2 opened on main; merge-base README compared item by item (nothing removed); automatic checks pass except one TeX-syntax hit (format note); elaboration exits 0 with sorry the only warning; dependency check 0 problems; Kato1993 not readable (question for the author).",
+  "text": "322bfb37263034ba"
+ }
+}
