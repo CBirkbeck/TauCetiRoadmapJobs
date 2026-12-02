@@ -1,0 +1,16 @@
+{
+ "review": {
+  "status": "accepted",
+  "reviewer": "independent-review-PRREVIEW-PadicPeriodRings~7",
+  "head": "17964de80410f361c8c2367f279249a19b9d894b",
+  "pr": 3429,
+  "folder": "PadicPeriodRings",
+  "date": "2026-12-02",
+  "findings": 0,
+  "blocking": 0,
+  "corrections": 3,
+  "format_notes": 0,
+  "notes": "review of the change against main: 26 changed lines since 059d4e2. Checked: the new maximal-period passage of §4.1 (definition of A_max, the map A_cris→A_max, φ(A_max)⊆A_cris, θ, continuity of the Galois action, injectivity into B_dR⁺) by computation at p=2,3 and K=K₀; the seeded sample where it falls in the change (§4.1): the Colmez locator read in both author-posted texts (the title cited and the locator cited belong to two different papers: small correction); ownership of A_max/B_max against PadicHodgeTheory §0.5, the ShortGRH family and the open heads; the previous review had no findings. Automatic checks all passed; dependency check 0 problems; Suggested.lean (unchanged) elaborates with 14 sorry warnings only. One correction concerns untouched text.",
+  "text": "bc064ca4f9b9d754"
+ }
+}
