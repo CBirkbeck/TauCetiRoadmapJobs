@@ -1,0 +1,16 @@
+{
+ "review": {
+  "status": "needs_changes",
+  "reviewer": "independent-review-PRREVIEW-RationalTwoTorsionTwoConverse~2",
+  "head": "cbd2ee319eab700a88fa195e31a19fb5bcbdfc5e",
+  "pr": 3403,
+  "folder": "RationalTwoTorsionTwoConverse",
+  "date": "2026-12-02",
+  "findings": 1,
+  "blocking": 1,
+  "corrections": 2,
+  "format_notes": 3,
+  "notes": "Full re-review of a repaired head. Previous findings R01-R03 and corrections C01-C03 checked one by one: all repaired. Whole README read; Checks and worked examples recomputed (two by script). Seeded sample of 15 targets and 9 further statements compared with the preprint at their locators; 2 locators in Jetchev-Kane. 42 Tau Ceti and 14 Mathlib declarations opened at the pins. 56 cited roadmaps resolved; supplier sections read where a contract or request depends on them. Dependency check: 0 problems. Suggested.lean elaborates with sorry warnings only; one-tactic probe closes none of the 7 theorems. Automatic checks all passed. Wording searched mechanically for shared runs with the preprint (longest prose run 10 words). Not read: Waldspurger 1981 (no open copy), Cornut-Jetchev 2013.",
+  "text": "e36b94be06d93612"
+ }
+}
