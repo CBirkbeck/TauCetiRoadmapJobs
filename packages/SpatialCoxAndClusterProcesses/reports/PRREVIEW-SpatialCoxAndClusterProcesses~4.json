@@ -1,0 +1,16 @@
+{
+ "review": {
+  "status": "accepted",
+  "reviewer": "independent-review-PRREVIEW-SpatialCoxAndClusterProcesses~4",
+  "head": "8a2cf62201174af22b68d0c0250f498b1329a128",
+  "pr": 3389,
+  "folder": "SpatialCoxAndClusterProcesses",
+  "date": "2026-12-02",
+  "findings": 0,
+  "blocking": 0,
+  "corrections": 0,
+  "format_notes": 0,
+  "notes": "incremental re-review of 13 changed lines since 9187f92: the rewritten existence bullet of 3.1 (previous C01, repaired) checked with three computed instances (non-integrable jointly measurable field, non-measurable modification and its version, non-locally-finite reference measure); seeded sample falls in the change only at 3.1, whose locators (MW, vL) are unreadable; Suggested.lean elaborates with 38 sorry warnings only; dependency check 0 problems; pull-request text agrees with the head; one automatic hit (a path in an external repository) set aside as a false positive.",
+  "text": "bbcdf0d9d4227dd6"
+ }
+}
