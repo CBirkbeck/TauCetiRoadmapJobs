@@ -1,0 +1,16 @@
+{
+ "review": {
+  "status": "needs_changes",
+  "reviewer": "independent-review-PRREVIEW-TurningPointsAndUniformAiryExpansions~1",
+  "head": "1e1e0c761c4c66f118955e38bbd136cb1941896b",
+  "pr": 3471,
+  "folder": "TurningPointsAndUniformAiryExpansions",
+  "date": "2026-12-02",
+  "findings": 3,
+  "blocking": 3,
+  "corrections": 3,
+  "format_notes": 3,
+  "notes": "Full review. Seeded sample of 15 targets (2.2-2.4, 3.1, 4.1, 5.1-5.3, 6.2, 6.3, 7.1, 8.1-8.4) checked by computation and against DLMF 2.4(v) and 2.8(iii) (19 equation numbers agree); Olver, Wong and Hall could not be read legally and are listed as not verifiable. Layer 1 constants, the Langer-variable Checks, the Olver coefficients for constant psi and the quartic-well Bohr-Sommerfeld Check were recomputed. Suggested.lean elaborates with 28 sorry warnings only; simp closes none of the 28; dependency check 0 problems; no change outside the folder. Automatic checks: the one hit (a section header with only #check lines) is real and is a format note. Findings: R01 Volterra theorem assumes continuity its uses violate; R02 target 8.4 lacks the hypotheses that make it true; R03 the Bi half of Olver's expansion is statable but absent.",
+  "text": "e1a393d760d11d87"
+ }
+}
