@@ -1,0 +1,16 @@
+{
+ "review": {
+  "status": "accepted",
+  "reviewer": "independent-review-PRREVIEW-PadicPeriodRings~13",
+  "head": "f7cdf3fc02340e78f56a75040303c1a12d5175c2",
+  "pr": 3429,
+  "folder": "PadicPeriodRings",
+  "date": "2026-12-02",
+  "findings": 0,
+  "blocking": 0,
+  "corrections": 0,
+  "format_notes": 1,
+  "notes": "incremental re-review of 9 changed lines since 4177703: the previous C01, C02 and N01 are repaired; the corrected inclusion I^n ⊆ x^(n-1)A_max + pA_max of §4.1 was recomputed (p=2, p=3, n=1, general generator) and Brinon's Lemma 3 and Proposition 1 reread in the HAL manuscript; the description was read against the head; automatic checks all passed, depcheck 0 problems, Suggested.lean elaborates with 14 sorry warnings only; one format note (uncited Caruso reference entry).",
+  "text": "1b73a547c8a370fe"
+ }
+}
