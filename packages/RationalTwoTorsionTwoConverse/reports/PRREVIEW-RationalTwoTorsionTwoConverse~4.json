@@ -1,0 +1,16 @@
+{
+ "review": {
+  "status": "needs_changes",
+  "reviewer": "independent-review-PRREVIEW-RationalTwoTorsionTwoConverse~4",
+  "head": "b0ef9b87abd4145942937c8cfe87f713875946d2",
+  "pr": 3403,
+  "folder": "RationalTwoTorsionTwoConverse",
+  "date": "2026-12-02",
+  "findings": 1,
+  "blocking": 1,
+  "corrections": 0,
+  "format_notes": 1,
+  "notes": "incremental re-review of 127 changed lines since cb18cce. Checked: the previous R01, C01, C02 and question (all repaired); the changed passages of §§1.1, 5.4, 8.1 and of the supplier contracts (the new request gap:waldspurger-packet-existence, and the requests for the twist, U(t) and V(t)) by computed examples; pointers resolved on main (AutomorphicSpectralTheory §§2.6, 3.5, HalfIntegralWeightModularForms §§4.5, 5.6); OAI Prop. 7.1 and §3.5 read at their locators. No sampled target lies in a changed passage. One finding: the new request does not fix the packet's normalization and is false in the usual one at F = 37a, t = 1 (L(F,1) = 0, L(F⊗χ₋₄,1) ≈ 2.451). Automatic checks all passed; depcheck 0 problems; Suggested.lean elaborates with sorry warnings only; no change outside the folder; pull-request text agrees with the head.",
+  "text": "e36b94be06d93612"
+ }
+}
