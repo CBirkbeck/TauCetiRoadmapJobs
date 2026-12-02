@@ -1,0 +1,20 @@
+schema = "tauceti-roadmap-sources/v1"
+roadmap = "SquaredRectanglesAndElectricalNetworks"
+
+[[source]]
+id = "An"
+authors = "Stuart E. Anderson"
+title = "Compound Perfect Squared Squares of the Order Twenties"
+year = 2013
+arxiv = "1303.0599v3"
+locator_scheme = "section"
+locator = "1925; 1937-1939"
+url = "https://arxiv.org/abs/1303.0599v3"
+fetched_from = "https://arxiv.org/pdf/1303.0599v3"
+fetched_at = "2026-12-02T16:51:53Z"
+sha256 = "2eb51d8d65572ab101127f2df3299aa03b85136bf9ad35a97e0b2d2cfc73c21e"
+licence_class = "open-repository"
+status = "certified"
+accessed = "2026-12-02"
+version_note = "arXiv v3"
+cited_for = ["Worked example"]
