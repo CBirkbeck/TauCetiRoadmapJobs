@@ -1,0 +1,27 @@
+{
+ "review": {
+  "status": "accepted",
+  "reviewer": "independent-review-PRREVIEW-WeilRepresentationsOnBanachSpacesOfData~11",
+  "head": "cd6473b743f31efc57f76cd398a06e6efd36d692",
+  "pr": 3415,
+  "folder": "ShortGRH/WeilRepresentationsOnBanachSpacesOfData",
+  "date": "2026-12-02",
+  "findings": 0,
+  "blocking": 0,
+  "corrections": 1,
+  "format_notes": 2,
+  "notes": "review of the change against main: 25 changed lines since 3bbfe1e. Every changed passage read against the statement it names, with degenerate cases computed: the 7.4 and 8.8 headings, the label of 7.4 (c), the overview, the layer guide, the Layer 7 and 8 introductions and the Suggested.lean docstring. The folder is unchanged since the previously reviewed head; its small correction and two format notes are carried. Checked against the head: the family's citations of 7.4 and 8.8, the README at the merge base (86 headings kept, two retitled with the same id and subject) and the description. Seeded sample checked where it falls in the change (7.4, 8.8, 8.10); the sources of the Origin lines of 7.4 and 8.8 could not be read legally. Automatic checks all passed; dependency check 0 problems; Suggested.lean elaborates with no output.",
+  "text": "e23db95443af5b16",
+  "carried": {
+   "from": "cd6473b743f31efc57f76cd398a06e6efd36d692",
+   "head": "14d8d671bc12e902d9c8bc27382a5cc4cdad90e4",
+   "findings": 1,
+   "lines": 6,
+   "folders": [
+    "ShortGRH/WeilRepresentationsOnBanachSpacesOfData"
+   ],
+   "corrections": true,
+   "onto": "57ba2ea2ff5f173cbbf35d13d2cdc2af070d6db8"
+  }
+ }
+}
