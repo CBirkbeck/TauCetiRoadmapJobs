@@ -1,0 +1,16 @@
+{
+ "review": {
+  "status": "needs_changes",
+  "reviewer": "independent-review-PRREVIEW-ZeroSumStochasticGames~2",
+  "head": "9914d6df463c44ed5a305016f2e7e71f508b7fb0",
+  "pr": 3424,
+  "folder": "ZeroSumStochasticGames",
+  "date": "2026-12-02",
+  "findings": 1,
+  "blocking": 1,
+  "corrections": 2,
+  "format_notes": 0,
+  "notes": "incremental re-review of 47 changed lines since 43450dd. All five previous remarks checked: C01, C02, C03, N01 repaired, N02 partly (the new Layer 2 example states the sup-norm error at k = 2 as 0.354; it is 0.5, R01). Recomputed the new examples: value iteration on Renault's Example 1 at all three states, matching pennies fixed point, Big Match worst sequences for M = 2 and T = 1, 2, 4, 10 over all 2^T sequences in exact rationals (all agree). Seeded sample checked where it falls in the changed passages (1.2, 2.2, 5.1, 6.1); Renault p. 2-3 locator verified; Szepesvari-Littman still unreadable. Automatic checks all passed; dependency check 0 problems; Suggested.lean elaborates with 9 sorry warnings only; #check of the 4 touched declarations compared with the README; description checked against the head (one stale sentence, C01).",
+  "text": "06b2284684ad1de9"
+ }
+}
