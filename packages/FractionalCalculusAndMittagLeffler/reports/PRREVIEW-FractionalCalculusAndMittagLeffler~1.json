@@ -1,0 +1,16 @@
+{
+ "review": {
+  "status": "needs_changes",
+  "reviewer": "independent-review-PRREVIEW-FractionalCalculusAndMittagLeffler~1",
+  "head": "4a088eb95ee1ba935b29130594cd9b036b2365f6",
+  "pr": 3470,
+  "folder": "FractionalCalculusAndMittagLeffler",
+  "date": "2026-12-02",
+  "findings": 1,
+  "blocking": 1,
+  "corrections": 4,
+  "format_notes": 2,
+  "notes": "Full review. Adversarial pass over all 29 Lean statements and 3 definitions with computed values; 22 numerical Checks recomputed. Sample 1.1-6.3: mathematics recomputed, but only DLMF 10.46.3 could be read; Diethelm, Gorenflo-Kilbas-Mainardi-Rogosin and Mathai-Haubold are paywalled (recorded uncertified by the sources service), Evangelista-Lenzi, Schilling-Song-Vondracek and Pollard had no readable legal copy. 14 library declarations opened at the pins. Automatic checks all passed; dependency check 0 problems; Suggested.lean elaborates, one-tactic probe closes none of the 29 theorems. One finding (P2): tools (i) and (iii) of 6.1 are already in the pinned Tau Ceti.",
+  "text": "afe0bc2bf1b22dbb"
+ }
+}
