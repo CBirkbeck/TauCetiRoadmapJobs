@@ -1,0 +1,16 @@
+{
+ "review": {
+  "status": "needs_changes",
+  "reviewer": "independent-review-PRREVIEW-BiserialAlgebras~4",
+  "head": "af08b38db93eafd01670968d31c8be335917c6f3",
+  "pr": 3435,
+  "folder": "RepresentationTheory/BiserialAlgebras",
+  "date": "2026-12-02",
+  "findings": 1,
+  "blocking": 1,
+  "corrections": 1,
+  "format_notes": 1,
+  "notes": "incremental re-review of 40 changed lines since ec17938. Checked: the previous small correction on the socle quotient in 6.2 (repaired, recomputed on four algebras); the new Layer 10 item 3 against BD77 section 1, ES20 section 8 and Propositions 5.2 and 6.2, M22 Theorem 2.1 and Erdmann's Numdam article (the separable-extension construction recomputed and correct; the summand criterion it ends with is unowned and unsourced: R01, P2); the new BR87 page locators against the scan (seeded sample 2.2, 4.1, 6.1, 6.2 where changed); ModularCharactersAndBlocks Layers 4, 6, 7 on main; the pull request text (one correction). AKO and the E90 front matter could not be read. Automatic checks all passed; dependency check 0 problems; Suggested.lean elaborates with nine sorry warnings and is unchanged.",
+  "text": "e5c03353663ea5f6"
+ }
+}
