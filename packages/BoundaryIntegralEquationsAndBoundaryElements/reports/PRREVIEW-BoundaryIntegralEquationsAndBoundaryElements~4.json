@@ -1,0 +1,16 @@
+{
+ "review": {
+  "status": "accepted",
+  "reviewer": "independent-review-PRREVIEW-BoundaryIntegralEquationsAndBoundaryElements~4",
+  "head": "70a6e9ee76750cb7a2d6e2bdd21027658cd20733",
+  "pr": 3323,
+  "folder": "BoundaryIntegralEquationsAndBoundaryElements",
+  "date": "2026-12-02",
+  "findings": 0,
+  "blocking": 0,
+  "corrections": 0,
+  "format_notes": 0,
+  "notes": "incremental re-review of 2 changed lines since cc2cea4: the one changed README line (second Check of 5.3) recomputed for n = 1, 2, 3, 10 and found true; previous format note N01 repaired, no previous finding outstanding; Suggested.lean unchanged, elaborated with 27 sorry warnings and nothing else; dependency check 0 problems; automatic checks all passed; pull request text reread against the head; no source locator in the changed line, Kress and Sauter-Schwab remain unread (paywalled), reported to the human reviewers.",
+  "text": "97051106527fc548"
+ }
+}
