@@ -1,0 +1,16 @@
+{
+ "review": {
+  "status": "accepted",
+  "reviewer": "independent-review-PRREVIEW-CompositeThetaLiftsAndShortForms~18",
+  "head": "06d5fffb6e70d1bf6ac31f14a97bc196e4900541",
+  "pr": 3415,
+  "folder": "ShortGRH/CompositeThetaLiftsAndShortForms",
+  "date": "2026-12-02",
+  "findings": 0,
+  "blocking": 0,
+  "corrections": 1,
+  "format_notes": 2,
+  "notes": "review of the change against main: 4 changed lines since 3bbfe1e. The two renamed lines (Summary; Not owned here) were checked against ThetaLiftChainsAndTheSeesawIdentity 2.19, 3.20, 4.2 and its scope at this head; no use of the old name is left. The record was compared with the merge base (6 layers kept, 0 headings changed). The description was checked against this head (15 retitled headings, 3 index hunks, Lean changes only in module docstrings). The seeded sample lies in untouched, unaffected text and was not re-checked. All of the worker's automatic checks pass; depcheck 0 problems; Suggested.lean elaborates with no output. The overlap check read ThetaLiftChainsAndTheSeesawIdentity, OneSidedPrimeSumBoundsAndAdmissibleData, the ShortGRH index and LocalGainOfThetaChains. C01: the Summary calls the image under the Poincaré map 'the Poincaré series'. N01 and N02 are carried over in untouched text.",
+  "text": "e2c4909dac621f2e"
+ }
+}
