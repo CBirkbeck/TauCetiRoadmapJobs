@@ -1,0 +1,16 @@
+{
+ "review": {
+  "status": "accepted",
+  "reviewer": "independent-review-PRREVIEW-SymmetricFunctions~4",
+  "head": "4516fc13e01fee5b24394ec05a42a60c805eb7d5",
+  "pr": 3416,
+  "folder": "SymmetricFunctions",
+  "date": "2026-12-02",
+  "findings": 0,
+  "blocking": 0,
+  "corrections": 0,
+  "format_notes": 0,
+  "notes": "incremental re-review of 0 changed lines since 4516fc1; this round read the pull request's title and description against the head: layer bullets against the README headings and scope section, the counts of Suggested.lean (9 sorried theorems, 7 definitions, 4 Tau Ceti imports), the three suppliers against the supplier contracts, the 'not at the pins' claims by search of the pinned Mathlib and Tau Ceti, the boundary paragraph against the scope section; the previous small correction (description citing a Mathlib pull request) is repaired. Adversarial rows computed for the major-index formula, Gale-Ryser and MacMahon. Elaboration: nine sorry warnings only. Dependency check: 0 problems. Automatic checks all passed. Seeded sample: no changed passage, no locator re-checked; Macdonald and Stanley remain unreadable (for the human reviewers).",
+  "text": "f4d02aeff7cbd939"
+ }
+}
