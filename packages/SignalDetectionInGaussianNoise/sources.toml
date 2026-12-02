@@ -1,0 +1,86 @@
+schema = "tauceti-roadmap-sources/v1"
+roadmap = "SignalDetectionInGaussianNoise"
+
+[[source]]
+id = "Nowak-ECE830-L8"
+locator_scheme = "section"
+locator = "§3"
+url = "https://nowak.ece.wisc.edu/ece830/ece830_lecture8.pdf"
+fetched_from = "https://nowak.ece.wisc.edu/ece830/ece830_lecture8.pdf"
+fetched_at = "2026-12-02T04:17:51Z"
+sha256 = "205da05620ae015387965fc5b5de8ccb78cd8886d97ec8be8889547c805b1a38"
+licence_class = "author-page"
+status = "certified"
+accessed = "2026-12-02"
+cited_for = ["1.1, 1.2"]
+
+[[source]]
+id = "Nowak-ECE830-L6"
+locator_scheme = "theorem"
+locator = "Lemma 1"
+url = "https://nowak.ece.wisc.edu/ece830/ece830_fall11_lecture6.pdf"
+fetched_from = "https://nowak.ece.wisc.edu/ece830/ece830_fall11_lecture6.pdf"
+fetched_at = "2026-12-02T04:17:52Z"
+sha256 = "716d78c0e26a306901afe01a5bdc2b5796a7f6cc5d2b4aa796be3dbf48f40af0"
+licence_class = "author-page"
+status = "certified"
+accessed = "2026-12-02"
+cited_for = ["1.2"]
+
+[[source]]
+id = "MedlockOppenheim"
+arxiv = "2012.08391v1"
+locator_scheme = "equation"
+locator = "Eq. (7)"
+url = "https://arxiv.org/abs/2012.08391v1"
+fetched_from = "https://arxiv.org/pdf/2012.08391v1"
+fetched_at = "2026-12-02T04:17:55Z"
+sha256 = "99206911e0e07199be094db4140c27b434741853036e6c045c207dce81797f2e"
+licence_class = "open-repository"
+status = "certified"
+accessed = "2026-12-02"
+version_note = "arXiv v1"
+cited_for = ["3.1"]
+
+[[source]]
+id = "FINDCHIRP"
+arxiv = "gr-qc/0509116v2"
+locator_scheme = "equation"
+locator = "Eqs. (4.1)-(4.2)"
+url = "https://arxiv.org/abs/gr-qc/0509116v2"
+fetched_from = "https://arxiv.org/pdf/gr-qc/0509116v2"
+fetched_at = "2026-12-02T04:18:02Z"
+sha256 = "e4a85b807fb2c1f465f2e7cb1c989b03eee1b8d7e2fa36ebdf93eec1d6bb0eb3"
+licence_class = "open-repository"
+status = "certified"
+accessed = "2026-12-02"
+version_note = "arXiv v2"
+cited_for = ["4.2"]
+
+[[source]]
+id = "Schniter-EE806"
+locator_scheme = "section"
+locator = "slide Likelihood ratio"
+url = "https://phil-schniter.web.app/ee806/handouts/noncoherentAM4.pdf"
+fetched_from = "https://phil-schniter.web.app/ee806/handouts/noncoherentAM4.pdf"
+fetched_at = "2026-12-02T04:18:03Z"
+sha256 = "055d677fe0cf87170b15008ba6a0f50a48cca0ea59f32aaf83fea937f704a6c6"
+licence_class = "author-page"
+status = "certified"
+accessed = "2026-12-02"
+cited_for = ["4.1, 4.3"]
+
+[[source]]
+id = "Fawcett2006"
+authors = "Tom Fawcett"
+title = "An introduction to ROC analysis"
+year = 2006
+venue = "Pattern Recognition Letters 27"
+doi = "10.1016/j.patrec.2005.10.010"
+locator_scheme = "page"
+locator = "p. 868"
+url = "https://doi.org/10.1016/j.patrec.2005.10.010"
+licence_class = "none"
+status = "uncertified"
+version_note = "paywalled; cited by its locator without the text"
+cited_for = ["2.1"]
