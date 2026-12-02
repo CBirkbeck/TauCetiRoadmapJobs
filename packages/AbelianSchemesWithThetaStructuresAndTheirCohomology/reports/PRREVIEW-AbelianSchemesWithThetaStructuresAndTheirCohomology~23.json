@@ -1,0 +1,16 @@
+{
+ "review": {
+  "status": "accepted",
+  "reviewer": "independent-review-PRREVIEW-AbelianSchemesWithThetaStructuresAndTheirCohomology~23",
+  "head": "ca897085ace0a798e9b5a99a9b2c336cb0fc50d4",
+  "pr": 3459,
+  "folder": "ShortGRH/AbelianSchemesWithThetaStructuresAndTheirCohomology",
+  "date": "2026-12-02",
+  "findings": 0,
+  "blocking": 0,
+  "corrections": 2,
+  "format_notes": 0,
+  "notes": "review of the change against main: 32 changed lines since 0ae9dc4. Checked: the new definition of 4.1 against AbelianSchemesAndArithmeticModuli A0.1, A1.2 (2), A3.2 (1) on main and at that roadmap's open revision; both directions of the divisibility criterion on computed instances; the source definition at its locator ([ShortProof] Lib/Shimura/AbelianScheme/Basic); the pinned Tau Ceti and Tau Ceti main for the AbelianScheme structure (on main, not at the pin: small correction); the affected sections 4.2, 4.3; the layer record (10 layers kept); the dependency check (0 problems); the automatic checks (all passed); elaboration of Suggested.lean (sorry the only warning); the pull request's text. Of the seeded sample only 4.1 is changed and 4.2, 4.3 affected. Two small corrections, none blocking.",
+  "text": "75387014542064cc"
+ }
+}
