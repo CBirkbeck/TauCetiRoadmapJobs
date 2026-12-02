@@ -1,0 +1,16 @@
+{
+ "review": {
+  "status": "accepted",
+  "reviewer": "independent-review-PRREVIEW-CrystallineRepresentationsAndKisinModules~25",
+  "head": "59c91a9df0cbb8110e3a5dd56ede95b2ec3e64ed",
+  "pr": 3415,
+  "folder": "ShortGRH/CrystallineRepresentationsAndKisinModules",
+  "date": "2026-12-02",
+  "findings": 0,
+  "blocking": 0,
+  "corrections": 0,
+  "format_notes": 1,
+  "notes": "incremental re-review of 0 changed lines since 3f99e9e. Checked: the pull request's title and description against this head and the diff from main (title in README, Suggested.lean and index; 15 retitled headings; index in four places; five Suggested.lean files with docstring changes only; the five corrected passages; the residual uses of 'Kisin module'); the one change outside the folder (5.1 (2) of IdelicReciprocityCountsAndCyclotomicClassGroups, openness of the image) against the Conventions, 3.1 and 7.2 (g) here and PadicPeriodRings 4.3 on main, with the trivial group as instance; automatic checks all passed; depcheck 35 roadmaps, 266 edges, 0 problems; Suggested.lean elaborates with exit 0 and no message. The seeded sample lies in untouched text and was not read again. One format note carried (notation row for iota).",
+  "text": "133848b58a73cfb1"
+ }
+}
