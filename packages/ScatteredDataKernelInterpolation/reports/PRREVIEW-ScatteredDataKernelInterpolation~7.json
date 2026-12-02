@@ -1,0 +1,16 @@
+{
+ "review": {
+  "status": "accepted",
+  "reviewer": "independent-review-PRREVIEW-ScatteredDataKernelInterpolation~7",
+  "head": "60845ee75a7dacf402355e54f95923f73b9fc1e6",
+  "pr": 3241,
+  "folder": "ScatteredDataKernelInterpolation",
+  "date": "2026-12-02",
+  "findings": 0,
+  "blocking": 0,
+  "corrections": 0,
+  "format_notes": 0,
+  "notes": "incremental re-review of 9 changed lines since 64b3ed1. Checked: the previous small correction C01 (repaired: the rewritten Related work sentence agrees with the pinned Mathlib: instRKHSSubmodule in Reproducing.lean line 523, no Mercer file); the 4.3 error bound recomputed on a two-centre Gaussian instance (P^2 = 0.1132, bound sharp); the pull request text against the head; dependency check 0 problems, no UPWARD or CYCLE; Suggested.lean elaborates with 32 sorry warnings and no error; one automatic form check set aside as a false positive. No source text readable: the seeded sample's locators are under Not verifiable.",
+  "text": "9eed3a5078fc925a"
+ }
+}
