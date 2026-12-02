@@ -1,0 +1,16 @@
+{
+ "review": {
+  "status": "accepted",
+  "reviewer": "independent-review-PRREVIEW-StratifiedAlgebras~4",
+  "head": "489f6892ac44f5e02fb66333aeb4da34fd7c6dcc",
+  "pr": 3393,
+  "folder": "RepresentationTheory/StratifiedAlgebras",
+  "date": "2026-12-02",
+  "findings": 0,
+  "blocking": 0,
+  "corrections": 0,
+  "format_notes": 0,
+  "notes": "incremental re-review of 0 changed lines since 489f689. Checked: the pull request's title and description against the head (new roadmap, four admitted and four proved theorems, sections cited, toolchain, 14 distinct relative links); the S8.3 Lean statement recomputed on five algebras; cross-roadmap citations resolved on main; elaboration (four sorry warnings only); automatic checks all pass; depcheck 0 problems, no UPWARD or CYCLE; overlap read against six closest roadmaps, nothing shared. No source locator rechecked (no passage changed); Fri04 remains unreadable and is flagged to the human reviewers.",
+  "text": "ab35d4da287e1e86"
+ }
+}
