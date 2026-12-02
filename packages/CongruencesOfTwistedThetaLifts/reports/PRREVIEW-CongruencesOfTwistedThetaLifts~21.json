@@ -1,0 +1,16 @@
+{
+ "review": {
+  "status": "accepted",
+  "reviewer": "independent-review-PRREVIEW-CongruencesOfTwistedThetaLifts~21",
+  "head": "06d5fffb6e70d1bf6ac31f14a97bc196e4900541",
+  "pr": 3415,
+  "folder": "ShortGRH/CongruencesOfTwistedThetaLifts",
+  "date": "2026-12-02",
+  "findings": 0,
+  "blocking": 0,
+  "corrections": 0,
+  "format_notes": 2,
+  "notes": "review of the change against main: 102 changed lines since 3bbfe1e. Checked: every changed word (33 renamings of odd classes to odd cocycles, the rest rewrapping); the statements of 4.1, 4.4, 6.1 (a), 8.6 recomputed against IdelicReciprocityCountsAndCyclotomicClassGroups 10.1, 10.7, 11.3 at head and GaloisRepresentationsOfUnitaryEigenforms 9.2; of the seeded sample, 6.1 and 6.5 lie in changed passages (Greither 1992 Thm 3.2 read on Numdam, Bellaiche-Chenevier Thm 1.5.5 and Urban Thm 3.5 in the cache), the other thirteen targets are untouched and unaffected; description against head; automatic checks all passed; depcheck 0 problems; Suggested.lean elaborates with no output (no declarations). Two format notes on untouched text.",
+  "text": "e2c4909dac621f2e"
+ }
+}
