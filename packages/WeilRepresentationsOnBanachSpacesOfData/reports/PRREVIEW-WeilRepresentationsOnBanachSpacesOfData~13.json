@@ -1,0 +1,28 @@
+{
+ "review": {
+  "status": "accepted",
+  "reviewer": "independent-review-PRREVIEW-WeilRepresentationsOnBanachSpacesOfData~13",
+  "head": "ff95b0a2130f7b462447ffea837d85ab4379c317",
+  "pr": 3415,
+  "folder": "ShortGRH/WeilRepresentationsOnBanachSpacesOfData",
+  "date": "2026-12-02",
+  "findings": 0,
+  "blocking": 0,
+  "corrections": 1,
+  "format_notes": 2,
+  "notes": "incremental re-review of 0 changed lines since 14d8d67; the folder's diff since that head is empty, so the round read the title and description against this head and the diff with main (table rows, heading and file counts, the bullet on the formal proof's names, the family index). One small correction: the description says the family index keeps 'the Poincaré series of a ramified source form', which the head's index no longer contains. 7.4 (c) recomputed on three instances. Automatic checks all passed; depcheck 0 problems, no UPWARD or CYCLE; Suggested.lean elaborates with exit 0 and no output. Seeded sample lies in unchanged text and was not re-read.",
+  "text": "eeb00358313c88bd",
+  "carried": {
+   "from": "ff95b0a2130f7b462447ffea837d85ab4379c317",
+   "head": "ff95b0a2130f7b462447ffea837d85ab4379c317",
+   "findings": 1,
+   "lines": 0,
+   "folders": [],
+   "corrections": true
+  },
+  "rewrote": {
+   "from": "3009bc1f2f88bd80",
+   "to": "eeb00358313c88bd"
+  }
+ }
+}
