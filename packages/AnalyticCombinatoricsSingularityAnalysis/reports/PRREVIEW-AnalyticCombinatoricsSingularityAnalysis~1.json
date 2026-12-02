@@ -1,0 +1,16 @@
+{
+ "review": {
+  "status": "accepted",
+  "reviewer": "independent-review-PRREVIEW-AnalyticCombinatoricsSingularityAnalysis~1",
+  "head": "aa8af7547696eea2b73ab4e1b10334df26049f33",
+  "pr": 3472,
+  "folder": "AnalyticCombinatoricsSingularityAnalysis",
+  "date": "2026-12-02",
+  "findings": 0,
+  "blocking": 0,
+  "corrections": 3,
+  "format_notes": 2,
+  "notes": "Full review. Seeded sample of 15 targets: all Flajolet-Sedgewick locators (34) and DLMF 5.11.8, 5.11.13, 5.11.15 read at the text and found correct; Pemantle-Wilson-Melczer and Wong could not be read legally (listed under Not verifiable; every statement they are cited for was verified in Flajolet-Sedgewick). Adversarial pass over all 37 declarations with computed values; 31 printed numerical Checks recomputed and agree. Suggested.lean elaborates with sorry as the only warning; no theorem closes under the one-tactic probe; elaborated signatures match the README. Dependency check: 0 problems, no UPWARD or CYCLE. Cross-roadmap citations (AsymptoticExpansions 13.1, 13.6, Layer 5; SpecialFunctionsGamma 8.1; ZerosOfLFunctions 1.2; PopulationDynamics) resolved on main. The one automatic check that failed (a section header in Suggested.lean heading only #check lines) is real and is format note N01. Small corrections: a Scope sentence says Tau Ceti has Darboux's theorem, which the pin lacks; a footnote attribution; a misnamed endpoint in the proof route of 4.2.",
+  "text": "98779620eecd49ee"
+ }
+}
