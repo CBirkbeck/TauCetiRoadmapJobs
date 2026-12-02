@@ -1,0 +1,16 @@
+{
+ "review": {
+  "status": "accepted",
+  "reviewer": "independent-review-PRREVIEW-RandomClosedSetsAndBooleanModels~3",
+  "head": "06ec2b3c8dd31b52b351e0cbefa6f975b4caaf8a",
+  "pr": 3439,
+  "folder": "RandomClosedSetsAndBooleanModels",
+  "date": "2026-12-02",
+  "findings": 0,
+  "blocking": 0,
+  "corrections": 1,
+  "format_notes": 0,
+  "notes": "incremental re-review of 146 changed lines since ac278b6. Checked: the four previous remarks (R01, C01, C02, N01), all repaired; the restated 3.2 and 3.3 against MeasureTheory.Measure.IsAtom at the pinned Tau Ceti and against SchattenClassesAndSchurMultipliers 7.1 on main; the rewritten Check of 5.4 and route of 5.2 recomputed; the Last-Penrose (17.8) locator read in the text; the automatic checks (all passed), the dependency check (0 problems), elaboration (39 sorry warnings only), the one-tactic probe on the two restated theorems; the pull request's title and description against the head. Adversarial table: 7 rows with computed values. One small correction (a sentence of the Conventions true for sigma-finite measures only). Schneider-Weil, Molchanov, Kiderlen and Chiu et al. remain unread (paywalled).",
+  "text": "4baf4b033e7e6762"
+ }
+}
