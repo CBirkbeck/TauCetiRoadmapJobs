@@ -1,0 +1,16 @@
+{
+ "review": {
+  "status": "accepted",
+  "reviewer": "independent-review-PRREVIEW-OneSidedPrimeSumBoundsAndAdmissibleData~17",
+  "head": "06d5fffb6e70d1bf6ac31f14a97bc196e4900541",
+  "pr": 3415,
+  "folder": "ShortGRH/OneSidedPrimeSumBoundsAndAdmissibleData",
+  "date": "2026-12-02",
+  "findings": 0,
+  "blocking": 0,
+  "corrections": 0,
+  "format_notes": 5,
+  "notes": "review of the change against main: 14 changed lines since 3bbfe1e. The seven changed README lines (the seesaw identity renamed the chain identity) were read against ThetaLiftChainsAndTheSeesawIdentity 3.20 at this head and against the formal declarations cited by 5.2 and 5.3 (seesaw_identity, seesawConst, span_short_integralRamified_eq_top at 72fead1); facts 5.2 (a), (c) and the method of 5.3 recomputed; no sampled target lies in changed or affected text; 8 layers kept; description accurate for this folder; automatic checks all passed; depcheck 0 problems; Suggested.lean elaborates with sorry the only warning; no previous finding to repair; 5 format notes (4 on untouched text).",
+  "text": "e23db95443af5b16"
+ }
+}
