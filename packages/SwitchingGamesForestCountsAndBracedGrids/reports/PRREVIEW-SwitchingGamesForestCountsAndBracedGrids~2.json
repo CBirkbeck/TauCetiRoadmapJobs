@@ -1,0 +1,16 @@
+{
+ "review": {
+  "status": "accepted",
+  "reviewer": "independent-review-PRREVIEW-SwitchingGamesForestCountsAndBracedGrids~2",
+  "head": "d4e2fbc553e917d9f18a2576c017d9a5b4cc7da4",
+  "pr": 3461,
+  "folder": "SwitchingGamesForestCountsAndBracedGrids",
+  "date": "2026-12-02",
+  "findings": 0,
+  "blocking": 0,
+  "corrections": 0,
+  "format_notes": 1,
+  "notes": "incremental re-review of 8 changed lines since 8d40f79. R01 (partition form of Nash-Williams-Tutte false on the empty vertex type) repaired in 3.1 and Scope by restricting to nonempty V; recomputed on one vertex, one edge, a disconnected graph, K4, C5 and k = 0, 1, 2. Both earlier format notes repaired (3.2 locator p. 16; Layer 1 title in Suggested.lean). Seeded sample checked where it falls in the change (3.1, 3.2). Automatic checks all passed; depcheck 0 problems; Suggested.lean elaborates with 7 sorry warnings only; no change outside the folder; title and description consistent with the head. One format note (two unwrapped lines). Edmonds 1965 still not readable (left to the human reviewers).",
+  "text": "0dc263b7d5eccca0"
+ }
+}
