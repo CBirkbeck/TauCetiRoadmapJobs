@@ -1,0 +1,16 @@
+{
+ "review": {
+  "status": "accepted",
+  "reviewer": "independent-review-PRREVIEW-NormalizationLayersAndScaleInvariance~1",
+  "head": "d2382c12027930d1390ad9f9ff090f565320adec",
+  "pr": 3418,
+  "folder": "NormalizationLayersAndScaleInvariance",
+  "date": "2026-12-02",
+  "findings": 0,
+  "blocking": 0,
+  "corrections": 2,
+  "format_notes": 2,
+  "notes": "Full review. All 11 sampled targets (1.1-1.4, 2.1-2.5, 3.1, 3.2) recomputed by hand with degenerate cases (n = 0, 1, 2, constant inputs, eps = 0, eps < 0, xhat = 0) and every numerical Check re-evaluated; all agree with the README and the Lean statements. All seven cited arXiv texts read at their locators (21 locators; one page number off by one, C02). 24 Mathlib names of the supplier contracts opened at the pin; Tau Ceti finiteMean found to be the roadmap's empirical mean (C01, confirmed by elaboration). Suggested.lean elaborates with sorry as the only warning; signatures compared; one-tactic probe closes none of the 10 theorems. Automatic checks all passed; dependency check 0 problems. Overlap read against SoftmaxCrossEntropyAndAttention, RobustnessCertificates, FirstOrderOptimization: nothing shared. Credited outside formalizations not opened (not verifiable). Scope left to the human reviewers.",
+  "text": "b87ca554807846d9"
+ }
+}
