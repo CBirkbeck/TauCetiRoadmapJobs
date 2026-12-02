@@ -1,0 +1,16 @@
+{
+ "review": {
+  "status": "needs_changes",
+  "reviewer": "independent-review-PRREVIEW-RandomClosedSetsAndBooleanModels~1",
+  "head": "ac278b658327e87b9bb81e5b5187ff07aa9f3c79",
+  "pr": 3439,
+  "folder": "RandomClosedSetsAndBooleanModels",
+  "date": "2026-12-02",
+  "findings": 1,
+  "blocking": 1,
+  "corrections": 2,
+  "format_notes": 1,
+  "notes": "Full review. Sample: all 15 seeded sections; the Last-Penrose and Baccelli-Blaszczyszyn-Karray locators (23) were read in the text and confirmed except one item (N01); Schneider-Weil, Molchanov, Kiderlen and Chiu et al. are paywalled and unread, so 2.3, 3.1-3.3 and 5.1-5.4 were checked mathematically only. Adversarial pass over all 39 Lean statements with every numerical Check recomputed. Automatic checks all passed; dependency check 0 problems; Suggested.lean elaborates with 39 sorry warnings only; #check signature pass lost no binder; one-tactic probe closes none of the 39. Supplier sections resolved on main and at the open head of IntegralGeometryOfConvexBodies; ownership searched in all open heads. R01 (P2): Lyapunov's theorem and the atomless clause of 3.3 restricted to standard Borel spaces by the proof route.",
+  "text": "59ab73372be27e7b"
+ }
+}
