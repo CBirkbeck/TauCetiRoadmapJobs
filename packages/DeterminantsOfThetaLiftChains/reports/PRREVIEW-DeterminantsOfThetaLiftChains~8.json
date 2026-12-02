@@ -1,0 +1,27 @@
+{
+ "review": {
+  "status": "accepted",
+  "reviewer": "independent-review-PRREVIEW-DeterminantsOfThetaLiftChains~8",
+  "head": "06d5fffb6e70d1bf6ac31f14a97bc196e4900541",
+  "pr": 3415,
+  "folder": "ShortGRH/DeterminantsOfThetaLiftChains",
+  "date": "2026-12-02",
+  "findings": 0,
+  "blocking": 0,
+  "corrections": 1,
+  "format_notes": 0,
+  "notes": "review of the change against main: 14 changed lines since 3bbfe1e. Checked: the renamed citation in 5.9 against WeilRepresentationsOnBanachSpacesOfData 7.4 (c) and 6.8 at this head; 5.9 (a), (b) and the two seesaw steps against ShortProof DiagonalTurns.lean (5 declarations); merge-base README against head (no layer or heading removed or retitled); Suggested.lean elaborates with no output and declares nothing; dependency check 0 problems; pull-request text agrees with the diff. The previous review had no findings. One small correction (wording of the first step of the method of 5.9). The TeX-syntax hit at line 329 is inside a code span and was set aside. Seesaw.lean and Flip.lean of ShortProof were not read directly. The other 14 seeded targets lie in untouched, unaffected sections.",
+  "text": "3e2f9b5582ae753d",
+  "carried": {
+   "from": "06d5fffb6e70d1bf6ac31f14a97bc196e4900541",
+   "head": "c67bb3a1281334478dfffec6fe615b351b603efe",
+   "findings": 1,
+   "lines": 19,
+   "folders": [
+    "ShortGRH/DeterminantsOfThetaLiftChains"
+   ],
+   "corrections": true,
+   "onto": "c52730107772a8838ac576c6c2e9b0fe2d5b1568"
+  }
+ }
+}
