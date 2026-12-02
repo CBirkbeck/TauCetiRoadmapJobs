@@ -41,3 +41,16 @@ status = "certified"
 accessed = "2026-12-02"
 version_note = "arXiv, latest version"
 cited_for = ["4.1"]
+
+[[source]]
+id = "Brinon22"
+locator_scheme = "theorem"
+locator = "Lemmas 1-3, Proposition 1, Theorem 1"
+url = "https://hal.science/hal-03138049v1/file/Frobenius.pdf"
+fetched_from = "https://hal.science/hal-03138049v1/file/Frobenius.pdf"
+fetched_at = "2026-12-02T11:03:18Z"
+sha256 = "baab86395cb4f121f233703fdb0720d91b0845de70397d4716bcaa0af375806b"
+licence_class = "open-repository"
+status = "certified"
+accessed = "2026-12-02"
+cited_for = ["4.1"]
