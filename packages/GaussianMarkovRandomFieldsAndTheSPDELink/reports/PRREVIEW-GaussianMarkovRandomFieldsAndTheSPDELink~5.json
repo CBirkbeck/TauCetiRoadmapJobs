@@ -1,0 +1,16 @@
+{
+ "review": {
+  "status": "accepted",
+  "reviewer": "independent-review-PRREVIEW-GaussianMarkovRandomFieldsAndTheSPDELink~5",
+  "head": "5e3d52fdddd18ad7b1d66dd07d5a34b28829c958",
+  "pr": 3387,
+  "folder": "GaussianMarkovRandomFieldsAndTheSPDELink",
+  "date": "2026-12-02",
+  "findings": 0,
+  "blocking": 0,
+  "corrections": 0,
+  "format_notes": 0,
+  "notes": "incremental re-review of 21 changed lines since d86e19a. Checked: the previous small correction C01 (attribution of the cosine eigenvectors to GraphSpectra 2.2) is repaired in the route of 4.2 and in the supplier contract; the rewritten route recomputed for n = 0..7 (DᵀD equals the path Laplacian, one zero eigenvalue, product of the nonzero eigenvalues n + 1, eigenvector residual at most 2.3e-15); GraphSpectra 2.2 read on main (a multiset statement, vectors only in its proof sketch); the pull request's description agrees with the head; seeded sample within the change: 4.2 only, its source locator unreadable (no cited source could be read legally, as before). Automatic checks all pass; dependency check 0 problems, no UPWARD or CYCLE; lake env lean on Suggested.lean exit 0 with 35 sorry warnings only; no change outside the folder.",
+  "text": "38ff9f7a96e2e77b"
+ }
+}
