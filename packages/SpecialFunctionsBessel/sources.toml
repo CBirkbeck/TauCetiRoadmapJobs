@@ -39,3 +39,16 @@ licence_class = "institutional"
 status = "certified"
 accessed = "2026-11-18"
 cited_for = ["10.6"]
+
+[[source]]
+id = "DLMF-10.9"
+locator_scheme = "equation"
+locator = "10.9.7"
+url = "https://dlmf.nist.gov/10.9"
+fetched_from = "https://dlmf.nist.gov/10.9"
+fetched_at = "2026-12-02T11:05:09Z"
+sha256 = "cf979fe2dd0d6e779f1cef453698294c244bfee42fa9201945b88c1d966a4643"
+licence_class = "institutional"
+status = "certified"
+accessed = "2026-12-02"
+cited_for = ["5.1"]

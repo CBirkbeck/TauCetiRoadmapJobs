@@ -1,0 +1,16 @@
+{
+ "review": {
+  "status": "accepted",
+  "reviewer": "independent-review-PRREVIEW-SpecialFunctionsBessel~12",
+  "head": "5e626c984cd9344ff4258366a0a6b6f17cac9d6f",
+  "pr": 3436,
+  "folder": "SpecialFunctionsBessel",
+  "date": "2026-12-02",
+  "findings": 0,
+  "blocking": 0,
+  "corrections": 0,
+  "format_notes": 1,
+  "notes": "review of the change against main: 2 changed lines since a650241. Checked: the one changed statement (besselY_eq_schlafli, 5.1 of the seeded sample) against DLMF 10.9.7 at its locator, against README 5.1 and AnalyticNumberTheoryPartI 3.23b on main; recomputed at six (nu, z) for both the head's parse and the merge base's (same value); Mathlib's integral notation precedence opened at the pin; the other 19 integrals of Suggested.lean read for the same pattern (none); elaboration clean (50 sorry warnings, no error); dependency check 0 problems; automatic checks all passed; README identical to the merge base. One format note on untouched text (rounded decimals in the Checks of 10.6).",
+  "text": "9c30388d4b4c8f7c"
+ }
+}
