@@ -1,0 +1,16 @@
+{
+ "review": {
+  "status": "accepted",
+  "reviewer": "independent-review-PRREVIEW-BoundaryIntegralEquationsAndBoundaryElements~3",
+  "head": "cc2cea45f537a3e9ade571bc222569d074eb62a4",
+  "pr": 3323,
+  "folder": "BoundaryIntegralEquationsAndBoundaryElements",
+  "date": "2026-12-02",
+  "findings": 0,
+  "blocking": 0,
+  "corrections": 0,
+  "format_notes": 1,
+  "notes": "incremental re-review of 40 changed lines since de2b96f. Previous R01 (rate 4 log 2 in the Check of 1.1), C01 (c = pi^2/6 in the Check of 5.3) and N01 (Needs line of 3.2) all repaired; values recomputed (4 log 2 = 2.7726; 1 - sum k^-2 = 0, -0.25, -0.361, -0.550). New links and citations of GalerkinMethodsAndLagrangeFiniteElements resolved on main (sections 1.2, 1.3); SecondKindIntegralEquations 2.1 resolved at its open head. Dependency check: 0 problems. Elaboration: 27 sorry warnings, nothing else. Automatic checks: one TeX-subscript hit, real, a format note. Pull request text agrees with the head. Sauter-Schwab and Kress locators remain unverifiable (paywalled), reported to the human reviewers.",
+  "text": "97051106527fc548"
+ }
+}
