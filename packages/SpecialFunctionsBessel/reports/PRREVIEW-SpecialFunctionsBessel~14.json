@@ -1,0 +1,16 @@
+{
+ "review": {
+  "status": "accepted",
+  "reviewer": "independent-review-PRREVIEW-SpecialFunctionsBessel~14",
+  "head": "dcb44a4cdb6a736f238f588b44b4f72d089f3a51",
+  "pr": 3436,
+  "folder": "SpecialFunctionsBessel",
+  "date": "2026-12-02",
+  "findings": 0,
+  "blocking": 0,
+  "corrections": 0,
+  "format_notes": 0,
+  "notes": "incremental re-review of 8 changed lines since 5e626c9: the six truncated decimals in the Checks of 10.6 and the five unchanged ones recomputed in 50-digit arithmetic (zeros of the cross-product 10.21.49 at nu = 0 and 0.3, lambda = 2; expansion 10.21.50 with 10.21.51 and 10.21.52), all leading digits agree; DLMF 10.21.48-10.21.52 read in the cached text; previous format note N01 repaired; no seeded-sample target falls in the change; automatic checks all passed; depcheck 0 problems; Suggested.lean elaborates with 50 sorry warnings and no error; description agrees with the head.",
+  "text": "89249d1917a97cc1"
+ }
+}
