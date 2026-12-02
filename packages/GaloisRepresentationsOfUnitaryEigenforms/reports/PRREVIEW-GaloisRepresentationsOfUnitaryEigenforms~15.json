@@ -1,0 +1,16 @@
+{
+ "review": {
+  "status": "accepted",
+  "reviewer": "independent-review-PRREVIEW-GaloisRepresentationsOfUnitaryEigenforms~15",
+  "head": "08d5774ad0d9d18498a63d5c711b50b6a2164795",
+  "pr": 3429,
+  "folder": "ShortGRH/GaloisRepresentationsOfUnitaryEigenforms",
+  "date": "2026-12-02",
+  "findings": 0,
+  "blocking": 0,
+  "corrections": 1,
+  "format_notes": 0,
+  "notes": "incremental re-review of 0 changed lines since 85c96fe; this round read the pull request's title and description against the head: one sentence is out of date (it names Caruso's Frobenius isomorphisms as the injectivity route, PadicPeriodRings §4.1 now follows Brinon), a small correction. Checked: the supplier sections cited here (PadicPeriodRings §§4.1, 4.3; CrystallineRepresentationsAndKisinModules §§1.3, 3.1, 7.2-7.4) after their changes since 85c96fe; the three changed Suggested.lean files differ from the base in comments only; no change outside the pull request's own folders. Seeded sample: no target in a changed passage, not rechecked. Automatic checks all passed; depcheck 0 problems, no UPWARD or CYCLE; lake env lean on Suggested.lean silent, exit 0.",
+  "text": "33c2d914e334bda9"
+ }
+}
