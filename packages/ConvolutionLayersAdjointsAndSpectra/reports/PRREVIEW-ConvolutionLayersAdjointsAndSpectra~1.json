@@ -1,0 +1,16 @@
+{
+ "review": {
+  "status": "accepted",
+  "reviewer": "independent-review-PRREVIEW-ConvolutionLayersAdjointsAndSpectra~1",
+  "head": "591adc9021c40138087015618ac7f6b5c6a76e03",
+  "pr": 3422,
+  "folder": "ConvolutionLayersAdjointsAndSpectra",
+  "date": "2026-12-02",
+  "findings": 0,
+  "blocking": 0,
+  "corrections": 2,
+  "format_notes": 1,
+  "notes": "Full review. Sample: all eleven targets 1.1-4.3 recomputed on degenerate and small instances with every Check re-evaluated (adversarial table in the report); 16 locators read in Dumoulin-Visin, Sedghi-Gupta-Long and Bertoin et al., all agree; Goodfellow-Bengio-Courville locators not verifiable (no legal copy through the sources service). All 59 Mathlib supplier names and the Tau Ceti convolution located at the pins. Automatic checks all passed; Suggested.lean elaborates with 11 sorry warnings only; #check of 23 declarations matches the README; one-tactic probe closes none; dependency check 0 problems. Two small corrections (an ambiguous Check in 4.3; Mathlib's MeasureTheory.convolution described as single-channel) and one format note (namespace and module docstring). For humans: five results proved here without a refereed source, credits to outside Lean repositories.",
+  "text": "6906ca3b4b83e7b1"
+ }
+}
