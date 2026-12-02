@@ -1,0 +1,16 @@
+{
+ "review": {
+  "status": "accepted",
+  "reviewer": "independent-review-PRREVIEW-AbelianSchemesWithThetaStructuresAndTheirCohomology~18",
+  "head": "85c96fefece8bafc58d464b63c9db667c8854c4a",
+  "pr": 3429,
+  "folder": "ShortGRH/AbelianSchemesWithThetaStructuresAndTheirCohomology",
+  "date": "2026-12-02",
+  "findings": 0,
+  "blocking": 0,
+  "corrections": 0,
+  "format_notes": 1,
+  "notes": "incremental re-review of 40 changed lines since fc041d6. Checked: the three small corrections of the previous review (10.11 proof route, Needs lines of 9.7 and 10.11, Conventions sentence on 10.11) are repaired; supplier citations PadicPeriodRings 4.2-4.3 and CrystallineRepresentationsAndKisinModules 3.1, 7.2(f), 7.2(g) resolved at this head; adversarial rows with computed values for the changed route (trivial representation, ramified finite-order character, N = 0, Tate twist); seeded sample: 9.8 in affected text, no source locator changed; dependency check 0 problems; Suggested.lean unchanged and elaborates with sorry as the only warning; automatic checks all passed; title and description not contradicted by the head.",
+  "text": "b9f4f8dbe22b1599"
+ }
+}
