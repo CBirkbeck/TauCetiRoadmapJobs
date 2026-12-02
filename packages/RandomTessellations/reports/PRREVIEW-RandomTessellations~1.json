@@ -8,9 +8,9 @@
   "date": "2026-12-02",
   "findings": 0,
   "blocking": 0,
-  "corrections": 2,
-  "format_notes": 2,
-  "notes": "Full review. All 15 sampled targets and every Lean statement recomputed in degenerate cases (d = 0..3, gamma <= 0, k > d, empty sets); no failure. Locators read and confirmed in Last-Penrose (8), Baccelli-Blaszczyszyn-Karray (4) and Calka's Coupier chapter (2, HAL numbering); Schneider-Weil (71 of 123 locators), Chiu et al. and Calka's Kendall-Molchanov chapter not readable legally, listed as not verifiable. 30 supplier sections and the copied definitions resolved on main and at the open head of RandomClosedSetsAndBooleanModels; dependency check shows no upward or cyclic line. Suggested.lean elaborates with 37 sorry warnings only; no theorem closes with one tactic; binders checked with #check. Automatic checks: one form hit (a formula outside a code span), raised as a format note. Corrections: IntegralGeometryOfConvexBodies is on main but still called open; a 6.3 bullet is titled with face intensities but states specific volumes.",
+  "corrections": 5,
+  "format_notes": 1,
+  "notes": "Full review. All 15 sampled targets and every Lean statement recomputed on instances (d = 0..3, gamma <= 0, k = 0, d and k > d, square, hexagonal and cubic lattices, an axis-parallel hyperplane process); no failure. Locators read and confirmed in Last-Penrose (8) and Baccelli-Blaszczyszyn-Karray (4); Calka's Coupier chapter (2) confirmed in content in the HAL numbering. Schneider-Weil (71 of 123 locators), Chiu et al. and Calka's Kendall-Molchanov chapter not readable legally, listed as not verifiable. Supplier sections resolved on main and at the open head of RandomClosedSetsAndBooleanModels; copied definitions compared with their owners; dependency check shows no upward or cyclic line. Suggested.lean elaborates with 37 sorry warnings only; no theorem closes with one tactic; binders checked with #check. Automatic checks: one form hit (a formula outside a code span), raised as a format note. Corrections: IntegralGeometryOfConvexBodies is on main but still called open; a 6.3 bullet titled as face intensities states specific volumes; the relations of 3.1-3.2 omit the finiteness their Lean statements assume; a Conventions sentence on distinct flats fails at k = d; a Calka locator in 5.3 points one subsection early. One source misprint recorded.",
   "text": "90f4d3723afd339d"
  }
 }
