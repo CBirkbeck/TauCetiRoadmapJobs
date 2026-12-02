@@ -1,16 +1,16 @@
 {
  "review": {
-  "status": "accepted",
+  "status": "needs_changes",
   "reviewer": "independent-review-PRREVIEW-SpatialPointPatternStatistics~1",
   "head": "7c60c63ca8006a6c8620b3c4afc1f647a1554e4d",
   "pr": 3451,
   "folder": "SpatialPointPatternStatistics",
   "date": "2026-12-02",
-  "findings": 0,
-  "blocking": 0,
+  "findings": 1,
+  "blocking": 1,
   "corrections": 3,
-  "format_notes": 2,
-  "notes": "Full review. Adversarial pass over every statement of the README and all 23 sorried theorems, with computed values (22 table rows, the 15 sampled targets included); none false. Suggested.lean elaborates with 23 sorry warnings only; #check of all 71 declarations and a one-tactic probe on a copy of the file (none closes). 22 local copies identical to their owners; 27 cross-roadmap citations resolved on main and at the open head of SpatialCoxAndClusterProcesses; dependency check 0 problems; automatic checks all passed; no change outside the folder. None of the nine cited sources could be read from a legal place: 0 source locators checked, wording and arrangement not compared; flagged to the human reviewers. Small corrections: ergodic case of 4.5 statable and absent; free normalisation in the mark-weighted estimator; description lists DeterminantalPointProcesses as open though it is on main.",
+  "format_notes": 1,
+  "notes": "Full review. Every statement of Suggested.lean and every Check recomputed by hand or numerically (adversarial table in the report); no false statement found. One P2: the ergodic case of the consistency theorem (4.5) is statable at the pins (verified by elaborating a statement) but absent from Suggested.lean. Supplier citations resolved on main and at the open head of SpatialCoxAndClusterProcesses; 21 local copies compared with their owners (identical). Dependency check: 0 problems. Elaboration: exit 0, 23 sorry warnings only; one-tactic probe closes none. Automatic checks all passed. None of the nine cited sources could be read legally (paywalled or network failure), so the 15 sampled locators and the wording and arrangement comparison are not verified.",
   "text": "275534fe18273e00"
  }
 }
