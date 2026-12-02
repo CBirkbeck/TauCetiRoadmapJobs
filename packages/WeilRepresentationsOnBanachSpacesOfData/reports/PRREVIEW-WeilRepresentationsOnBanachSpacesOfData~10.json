@@ -1,0 +1,16 @@
+{
+ "review": {
+  "status": "accepted",
+  "reviewer": "independent-review-PRREVIEW-WeilRepresentationsOnBanachSpacesOfData~10",
+  "head": "06d5fffb6e70d1bf6ac31f14a97bc196e4900541",
+  "pr": 3415,
+  "folder": "ShortGRH/WeilRepresentationsOnBanachSpacesOfData",
+  "date": "2026-12-02",
+  "findings": 0,
+  "blocking": 0,
+  "corrections": 1,
+  "format_notes": 2,
+  "notes": "review of the change against main: 25 changed lines since 3bbfe1e. Every changed passage read against the statement it names, with degenerate cases computed: the 7.4 and 8.8 headings, the label of 7.4 (c), the overview, the layer guide, the Layer 7 and 8 introductions and the Suggested.lean docstring. Checked against the head: the family's citations of 7.4 and 8.8, the README at the merge base layer by layer (10 layers and 71 sections kept) and the description. Seeded sample checked where it falls in the change (7.4; 8.1 and 8.10 where named). Automatic checks all passed; dependency check 0 problems; Suggested.lean elaborates with no output.",
+  "text": "e2c4909dac621f2e"
+ }
+}
