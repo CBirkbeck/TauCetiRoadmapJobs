@@ -1,0 +1,16 @@
+{
+ "review": {
+  "status": "needs_changes",
+  "reviewer": "independent-review-PRREVIEW-SymmetricFunctions~1",
+  "head": "e0909550e1b904de6f5eeae49bb220aefcd0f036",
+  "pr": 3416,
+  "folder": "SymmetricFunctions",
+  "date": "2026-12-02",
+  "findings": 2,
+  "blocking": 2,
+  "corrections": 3,
+  "format_notes": 4,
+  "notes": "Full review. Sample: all 15 seeded sections plus every other section, each recomputed on small cases (table in the report). Sources: 34 Grinberg-Reiner locators and Aguiar-Bergeron-Sottile Theorem 4.1 read at the locator and confirmed; Macdonald, Stanley, Gessel, Zelevinsky, Knutson, Loehr-Remmel, Malvenuto-Reutenauer and Luoto-Mykytiuk-van Willigenburg not readable legally (not verifiable). Library: 183 backticked names searched at the pins, about fifty Tau Ceti names absent at the pinned commit 2fd255d (R01, P2); the q-hook formula of section 3.3 is already a target of FiniteReductiveGroups 5.5 on main (R02, P2). Dependency check: 42 roadmaps, 350 edges, 0 problems. Suggested.lean elaborates at the pins with nine sorry warnings only; one-tactic probe closes none of the nine theorems. Automatic checks: the one failed check (a Mathlib pull-request number in the README) is real and is format note N01; none set aside. No change outside the folder. The sources service, run with the command of the brief, created the roadmap's source manifest with seven entries (two read, five uncertified); one entry it resolved to the wrong paper from a mistaken arXiv id of mine was removed again.",
+  "text": "377935dce7520157"
+ }
+}
