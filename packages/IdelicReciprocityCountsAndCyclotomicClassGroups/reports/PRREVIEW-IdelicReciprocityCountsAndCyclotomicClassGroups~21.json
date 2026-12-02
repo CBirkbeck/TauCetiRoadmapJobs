@@ -1,0 +1,16 @@
+{
+ "review": {
+  "status": "accepted",
+  "reviewer": "independent-review-PRREVIEW-IdelicReciprocityCountsAndCyclotomicClassGroups~21",
+  "head": "59c91a9df0cbb8110e3a5dd56ede95b2ec3e64ed",
+  "pr": 3415,
+  "folder": "ShortGRH/IdelicReciprocityCountsAndCyclotomicClassGroups",
+  "date": "2026-12-02",
+  "findings": 0,
+  "blocking": 0,
+  "corrections": 0,
+  "format_notes": 2,
+  "notes": "incremental re-review of 11 changed lines since 3f99e9e: the one changed passage, 5.1 (2), now assumes open image of Gamma, which repairs the previous small correction C01; checked against CrystallineRepresentationsAndKisinModules Conventions and 7.2 (g) at this head and on four computed instances (trivial group excluded, Z_p(1), a quadratic twist, O = Z_p x Z_p); dependent text (5.1 (b), In standard terms, 5.2) not made wrong. Title and description read against the folder's change and the head: no sentence contradicted, nothing unstated. Seeded sample: no target in or citing the changed passage. Automatic checks all passed; depcheck 0 problems, no UPWARD or CYCLE; Suggested.lean (no declarations) elaborates silently. Two format notes carried (letter A reused; Needs line of 5.1 lacks 7.2). [ShortProof] not opened.",
+  "text": "133848b58a73cfb1"
+ }
+}
