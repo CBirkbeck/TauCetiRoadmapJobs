@@ -1,0 +1,16 @@
+{
+ "review": {
+  "status": "accepted",
+  "reviewer": "independent-review-PRREVIEW-AbelianSchemesAndArithmeticModuli~10",
+  "head": "997969b80723e9f29464511031f640d4c99f9a8b",
+  "pr": 3463,
+  "folder": "AbelianSchemesAndArithmeticModuli",
+  "date": "2026-12-02",
+  "findings": 0,
+  "blocking": 0,
+  "corrections": 1,
+  "format_notes": 1,
+  "notes": "review of the change against main: 7 changed lines since 418e313. Checked the added sentences of A1.2 against A1.2(2), Suggested.lean, the pinned Tau Ceti (the cited AbelianScheme/BaseChange.lean is absent at the pin 2fd255d) and Tau Ceti main (four declarations carry the hypothesis; removal is sound once (2) is an instance). No source locator in the changed passage; seeded sample has no member in it. Automatic checks all passed; depcheck 0 problems; Suggested.lean elaborates with 21 sorry warnings only; title and description match the diff; no change outside the folder. One small correction (pin and line-anchored link), one format note (timeless wording).",
+  "text": "c83fe5958521d9c1"
+ }
+}
