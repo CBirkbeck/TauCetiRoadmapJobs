@@ -1,0 +1,16 @@
+{
+ "review": {
+  "status": "accepted",
+  "reviewer": "independent-review-PRREVIEW-AbelianSchemesAndArithmeticModuli~12",
+  "head": "9421bbce9de09ae0f2f57ab08c4e637fea5d1dfb",
+  "pr": 3463,
+  "folder": "AbelianSchemesAndArithmeticModuli",
+  "date": "2026-12-02",
+  "findings": 0,
+  "blocking": 0,
+  "corrections": 0,
+  "format_notes": 2,
+  "notes": "incremental re-review of 11 changed lines since 997969b: the rewritten paragraph of README A1.2 only. The previous report had no finding; its small correction C01 and format note N01 are both repaired. The four declarations named were opened on Tau Ceti's main branch (BaseChange.lean lines 64, 71, 81, 88, each carrying the hypothesis; the directory is absent at the pin 2fd255d, as the text says). No seeded-sample target lies in the changed passage. Dependency check: 0 problems. Suggested.lean (unchanged) elaborates with exit 0 and 21 sorry warnings only. One automatic form check (a backticked name not declared in Suggested.lean) set aside as a false positive: the name is a Tau Ceti main declaration, presented as such. Title and description agree with the head.",
+  "text": "39df9d8f301d5788"
+ }
+}
