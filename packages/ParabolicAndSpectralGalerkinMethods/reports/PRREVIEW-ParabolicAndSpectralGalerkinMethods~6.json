@@ -1,0 +1,16 @@
+{
+ "review": {
+  "status": "accepted",
+  "reviewer": "independent-review-PRREVIEW-ParabolicAndSpectralGalerkinMethods~6",
+  "head": "47da32544846842270ce419fff06ec694ef81736",
+  "pr": 3259,
+  "folder": "ParabolicAndSpectralGalerkinMethods",
+  "date": "2026-12-02",
+  "findings": 0,
+  "blocking": 0,
+  "corrections": 0,
+  "format_notes": 0,
+  "notes": "incremental re-review of 9 changed lines since d0d86da: the previous format note N01 (the phrase 'the open roadmap') is repaired in README 5.2 and in Scope and ownership; both reworded sentences were checked against FastAndNonequispacedFourierTransforms 5.2-5.3 at its open head (unspecified constant, full norms, band -N <= k < N, integer m >= 1). No statement, locator or supplier changed. Seeded sample: only 5.2 is touched, with its paywalled locators unchanged. Automatic checks all passed; depcheck 0 problems, no UPWARD or CYCLE; Suggested.lean elaborates with 35 sorry warnings and nothing else; no change outside the folder; title and description agree with the head.",
+  "text": "16531aa881f98cdd"
+ }
+}
