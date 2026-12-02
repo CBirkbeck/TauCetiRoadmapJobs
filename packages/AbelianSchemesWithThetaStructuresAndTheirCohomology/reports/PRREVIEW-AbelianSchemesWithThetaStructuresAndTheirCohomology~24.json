@@ -1,0 +1,16 @@
+{
+ "review": {
+  "status": "accepted",
+  "reviewer": "independent-review-PRREVIEW-AbelianSchemesWithThetaStructuresAndTheirCohomology~24",
+  "head": "b554e61a5c28c01ce213a9873d1b9e6cea7244e7",
+  "pr": 3459,
+  "folder": "ShortGRH/AbelianSchemesWithThetaStructuresAndTheirCohomology",
+  "date": "2026-12-02",
+  "findings": 0,
+  "blocking": 0,
+  "corrections": 0,
+  "format_notes": 0,
+  "notes": "incremental re-review of 5 changed lines since ca89708: previous C01 and C02 both repaired (4.1 and the description now place TauCeti.AlgebraicGeometry.AbelianScheme on Tau Ceti's main branch, later than the pin); checked the pinned Tau Ceti (no AbelianScheme) and Tau Ceti main (structure at AbelianScheme/Basic.lean line 72); supplier citations A0.1 and A1.2 (2) resolved on main; of the seeded sample only 4.1 is in the changed text; automatic checks all passed; depcheck 0 problems; Suggested.lean elaborates with sorry the only warning; nothing changed outside the folder; title and description agree with the head.",
+  "text": "4ea094717dcb6778"
+ }
+}
