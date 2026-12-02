@@ -1,0 +1,16 @@
+{
+ "review": {
+  "status": "accepted",
+  "reviewer": "independent-review-PRREVIEW-FiniteDifferenceStabilityAndMethodOfLines~6",
+  "head": "3aded72772475f378bd9811cecddbc74e348bca4",
+  "pr": 3318,
+  "folder": "FiniteDifferenceStabilityAndMethodOfLines",
+  "date": "2026-12-02",
+  "findings": 0,
+  "blocking": 0,
+  "corrections": 0,
+  "format_notes": 0,
+  "notes": "incremental re-review of 26 changed lines since 3abbf78; checked that the previous small correction C01 is repaired (supplier placements in §5.2, §5.3, §6.2, §7.3 now match in the README's contracts and in the description); recomputed the new claim of §5.3 that the two-stage tableau of the θ-method has stability function (1+(1−θ)z)/(1−θz) under OneStepMethodsForODEs §5.1, with θ = 0, 1/2, 1; resolved OneStepMethodsForODEs §5.1, LaxEquivalenceAndFiniteDifferenceSchemes §§2.3, 2.5 and the MatrixFactorizationsAndSparseElimination links on main. Automatic checks all pass; dependency check 0 problems; Suggested.lean (unchanged) elaborates with 48 sorry warnings and no error. No source locator checked (the changed passages carry none; the cited books could not be read).",
+  "text": "802688a7c3665d95"
+ }
+}
