@@ -1,0 +1,16 @@
+{
+ "review": {
+  "status": "accepted",
+  "reviewer": "independent-review-PRREVIEW-StratifiedAlgebras~3",
+  "head": "489f6892ac44f5e02fb66333aeb4da34fd7c6dcc",
+  "pr": 3393,
+  "folder": "RepresentationTheory/StratifiedAlgebras",
+  "date": "2026-12-02",
+  "findings": 0,
+  "blocking": 0,
+  "corrections": 0,
+  "format_notes": 0,
+  "notes": "incremental re-review of 56 changed lines since 3d490e8. Previous C01, C02, C03, N01 all repaired. Checked: the new Lean theorem of S6.2 against AHLUfd Theorems 2.1 and 3.1 (both sides, n = 1, zero module, one-tactic probe fails); the rewritten S4.3 against C Theorem 2.1.1, C 1.2.7 (1.1) and MPW Theorem 2; the new DOIs of DRQ89 and R91 at Crossref; the pull request description against the head (four admitted statements, eight theorems). Elaboration: four sorry warnings only. Automatic checks all pass; depcheck 0 problems, no UPWARD or CYCLE. Seeded sample checked where it falls in the changed passages (S4.3, S6.2); the other rows stand as in the previous review. Fri04 not readable.",
+  "text": "deb8d629d608e8fc"
+ }
+}
