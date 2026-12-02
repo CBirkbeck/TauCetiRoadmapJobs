@@ -1,0 +1,16 @@
+{
+ "review": {
+  "status": "accepted",
+  "reviewer": "independent-review-PRREVIEW-PadicHodgeTheory~5",
+  "head": "17964de80410f361c8c2367f279249a19b9d894b",
+  "pr": 3429,
+  "folder": "PadicHodgeTheory",
+  "date": "2026-12-02",
+  "findings": 0,
+  "blocking": 0,
+  "corrections": 3,
+  "format_notes": 1,
+  "notes": "review of the change against main: 13 changed lines since 059d4e2. Checked the two rewritten paragraphs of §0.5 against PadicPeriodRings §4.1 at this head (every imported carrier and injective map is stated there), against Colmez, Espaces de Banach de dimension finie (§8.5, Rem. 8.13, Prop. 8.14, pp.60-62) and Brinon-Conrad Thm. 9.1.5 at the text, and against five affected untouched passages; seven adversarial rows with computed values. No sampled section falls in the change. Record: 10 layers kept, no heading or Lean declaration changed. Automatic checks all passed; Suggested.lean elaborates with sorry the only warning; depcheck 0 problems, no UPWARD or CYCLE. Previous review had no findings. Three small corrections (A_max no longer described in §0.5; Colmez title differs between §0.5 and the supplier; description sentence on consumers) and one format note (supplier contract list); one question on the proof route of Prop. 8.14; ownership change flagged for the human reviewers.",
+  "text": "bc064ca4f9b9d754"
+ }
+}
