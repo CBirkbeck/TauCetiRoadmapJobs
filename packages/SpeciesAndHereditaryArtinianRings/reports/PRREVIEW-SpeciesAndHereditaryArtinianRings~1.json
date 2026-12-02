@@ -1,0 +1,16 @@
+{
+ "review": {
+  "status": "accepted",
+  "reviewer": "independent-review-PRREVIEW-SpeciesAndHereditaryArtinianRings~1",
+  "head": "d63808eaf70d2e75c1328234799deb8032fda2f1",
+  "pr": 3433,
+  "folder": "RepresentationTheory/SpeciesAndHereditaryArtinianRings",
+  "date": "2026-12-02",
+  "findings": 0,
+  "blocking": 0,
+  "corrections": 3,
+  "format_notes": 6,
+  "notes": "Full review. No headed targets, so the sample was chosen by item: 21 locators read in Lemay (arXiv v1), Oppermann, Saroch, Ren and Generalov-Tursunbaev; DRS, Dlab-Ringel 1976/1978 and Schofield 1985/1987 not readable. Conventions, both triangular-ring examples, the dimension-sequence recurrences and the I2(5) dual-side lists recomputed. Suggested.lean elaborates with five sorry warnings only; one-step probe shows realComplex_finiteType follows from realComplex_count. Dependency check: 0 problems. Automatic checks: import form and letI are format notes; no duplication in the pins or other roadmaps. Human questions: Layer 7.3 rests on two November 2026 preprints; external Lean repository not compared.",
+  "text": "a8c1c605b9335e6a"
+ }
+}
