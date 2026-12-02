@@ -1,0 +1,16 @@
+{
+ "review": {
+  "status": "accepted",
+  "reviewer": "independent-review-PRREVIEW-GibbsSpecificationsGeneralSpinAndPseudolikelihood~4",
+  "head": "f08134eb428f0d3f18677bbbce151a14216fc940",
+  "pr": 3388,
+  "folder": "GibbsSpecificationsGeneralSpinAndPseudolikelihood",
+  "date": "2026-12-02",
+  "findings": 0,
+  "blocking": 0,
+  "corrections": 0,
+  "format_notes": 0,
+  "notes": "incremental re-review of 5 changed lines since 0853e5d: the uniqueness sentence of the proof route of 4.1 (previous small correction C01) is repaired; the pi-system of cylinders on the windows [-n,n] with the empty set was computed on E={a,b} (intersections, generation, probabilities from (3.3)) and matched against IsStationaryMarkovChain at the head. Suggested.lean unchanged and elaborates with 32 sorry warnings only; dependency check 0 problems; pull request text agrees with the head; no change outside the folder. One automatic form check set aside as a false positive. No cited source is readable from a legal place (left to the human reviewers, as before).",
+  "text": "6bd8c7d19331b29b"
+ }
+}
