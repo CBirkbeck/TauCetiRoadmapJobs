@@ -1,0 +1,72 @@
+schema = "tauceti-roadmap-sources/v1"
+roadmap = "FractionalCalculusAndMittagLeffler"
+
+[[source]]
+id = "diethelm2010"
+authors = "Kai Diethelm"
+title = "The Analysis of Fractional Differential Equations"
+year = 2010
+venue = "Lecture Notes in Mathematics"
+doi = "10.1007/978-3-642-14574-2"
+locator_scheme = "theorem"
+locator = "Theorem 2.2"
+url = "https://doi.org/10.1007/978-3-642-14574-2"
+licence_class = "none"
+status = "uncertified"
+version_note = "paywalled; cited by its locator without the text"
+cited_for = ["1.1"]
+
+[[source]]
+id = "gkmr2014"
+authors = "Rudolf Gorenflo, Anatoly A. Kilbas, Francesco Mainardi, Sergei V. Rogosin"
+title = "Mittag-Leffler Functions, Related Topics and Applications"
+year = 2014
+venue = "Springer Monographs in Mathematics"
+doi = "10.1007/978-3-662-43930-2"
+locator_scheme = "equation"
+locator = "(4.10.1)"
+url = "https://doi.org/10.1007/978-3-662-43930-2"
+licence_class = "none"
+status = "uncertified"
+version_note = "paywalled; cited by its locator without the text"
+cited_for = ["4.3"]
+
+[[source]]
+id = "mathaihaubold2008"
+authors = "A. M. Mathai, Hans J. Haubold"
+title = "Special Functions for Applied Scientists"
+year = 2008
+doi = "10.1007/978-0-387-75894-7"
+locator_scheme = "equation"
+locator = "(2.2.1)"
+url = "https://doi.org/10.1007/978-0-387-75894-7"
+licence_class = "none"
+status = "uncertified"
+version_note = "paywalled; cited by its locator without the text"
+cited_for = ["4.1"]
+
+[[source]]
+id = "dlmf"
+locator_scheme = "section"
+locator = "10.46"
+url = "https://dlmf.nist.gov/10.46"
+fetched_from = "https://dlmf.nist.gov/10.46"
+fetched_at = "2026-12-02T20:43:31Z"
+sha256 = "d054c160e1ac4c69e28c6f8f11789dd2ee0f5dd094f51d8846122db186ad7fb0"
+licence_class = "institutional"
+status = "certified"
+accessed = "2026-12-02"
+cited_for = ["4.1"]
+
+[[source]]
+id = "pollard1948"
+locator_scheme = "page"
+locator = "1115"
+url = "https://projecteuclid.org/journals/bulletin-of-the-american-mathematical-society/volume-54/issue-12/The-completely-monotonic-character-of-the-Mittag-Leffler-function-Eax/bams/1183513273.full"
+fetched_from = "https://projecteuclid.org/journals/bulletin-of-the-american-mathematical-society/volume-54/issue-12/The-completely-monotonic-character-of-the-Mittag-Leffler-function-Eax/bams/1183513273.full"
+fetched_at = "2026-12-02T20:43:42Z"
+sha256 = "3b5f8af8d7be013cd8c9c98e8262a50b50a8c3d00390ebcf9795839ceb9378ca"
+licence_class = "open-repository"
+status = "certified"
+accessed = "2026-12-02"
+cited_for = ["6.1"]
