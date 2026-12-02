@@ -1,0 +1,16 @@
+{
+ "review": {
+  "status": "accepted",
+  "reviewer": "independent-review-PRREVIEW-DeterminantsOfThetaLiftChains~9",
+  "head": "14d8d671bc12e902d9c8bc27382a5cc4cdad90e4",
+  "pr": 3415,
+  "folder": "ShortGRH/DeterminantsOfThetaLiftChains",
+  "date": "2026-12-02",
+  "findings": 0,
+  "blocking": 0,
+  "corrections": 0,
+  "format_notes": 0,
+  "notes": "incremental re-review of 19 changed lines since 06d5fff: the reworded method paragraph of 5.9 checked against WeilRepresentationsOnBanachSpacesOfData 7.4 (c) and the two steps of the formal proof that apply it (DiagonalTurns.lean, source lines 349 and 382), which repairs the previous small correction C01; the rewrap of 2.1 (d) compared word by word; the pull request's title and description read against the head and the whole change (15 retitled headings, 5 Suggested.lean docstrings, 4 places in the family index, no change outside the ShortGRH family); the worker's automatic checks all passed; dependency check 0 problems; Suggested.lean elaborates with no output and declares nothing; adversarial table of 5 rows with computed values.",
+  "text": "fbfc73035ac3df06"
+ }
+}
