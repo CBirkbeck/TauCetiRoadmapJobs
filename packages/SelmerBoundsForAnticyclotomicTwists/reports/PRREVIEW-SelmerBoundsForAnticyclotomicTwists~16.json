@@ -1,0 +1,24 @@
+{
+ "review": {
+  "status": "accepted",
+  "reviewer": "independent-review-PRREVIEW-SelmerBoundsForAnticyclotomicTwists~16",
+  "head": "06d5fffb6e70d1bf6ac31f14a97bc196e4900541",
+  "pr": 3415,
+  "folder": "ShortGRH/SelmerBoundsForAnticyclotomicTwists",
+  "date": "2026-12-02",
+  "findings": 0,
+  "blocking": 0,
+  "corrections": 1,
+  "format_notes": 2,
+  "notes": "review of the change against main: 41 changed lines since 3bbfe1e. Checked: the eight renamed passages against CrystallineRepresentationsAndKisinModules 2.1, 2.3, 5.1, 5.6, 5.8, 5.9 at this head; the new sentence of 3.3a against the formal proof's kisinModule and kisinLoc at its pinned commit; of the seeded sample, 3.7 (the only target in changed text) with CEGS2022 section 3.1 at its locator; the description against the head (one small correction: the announced title change of CrystallineRepresentationsAndKisinModules is not at this head, and the family index changes in three places, not four). Automatic checks all passed; dependency check 0 problems; Suggested.lean elaborates with no output and declares nothing.",
+  "text": "e23db95443af5b16",
+  "carried": {
+   "from": "06d5fffb6e70d1bf6ac31f14a97bc196e4900541",
+   "head": "06d5fffb6e70d1bf6ac31f14a97bc196e4900541",
+   "findings": 1,
+   "lines": 0,
+   "folders": [],
+   "corrections": true
+  }
+ }
+}
