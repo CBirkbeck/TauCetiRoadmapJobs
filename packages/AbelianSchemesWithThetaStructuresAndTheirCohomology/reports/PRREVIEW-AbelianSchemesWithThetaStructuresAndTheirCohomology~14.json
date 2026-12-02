@@ -1,0 +1,16 @@
+{
+ "review": {
+  "status": "needs_changes",
+  "reviewer": "independent-review-PRREVIEW-AbelianSchemesWithThetaStructuresAndTheirCohomology~14",
+  "head": "e5bfa1067b6f9472dd1347a519c2b58dcfc64438",
+  "pr": 3429,
+  "folder": "ShortGRH/AbelianSchemesWithThetaStructuresAndTheirCohomology",
+  "date": "2026-12-02",
+  "findings": 1,
+  "blocking": 1,
+  "corrections": 2,
+  "format_notes": 1,
+  "notes": "review of the change against main: 6 changed lines since 059d4e2. Checked the changed Conventions sentence on 'crystalline' against 9.7, 9.8, 10.11, the list of results taken from other roadmaps, PadicPeriodRings 4.1-4.3, CrystallineRepresentationsAndKisinModules 3.1 and 7.2, PadicComparisonForFunctorCohomology 7.6 at this head, and the [ShortProof] pointers of 9.7; of the seeded sample only 9.8 lies in affected text. One finding (P2): the new convention names a predicate not defined on the Qbar_l-coefficient representations of 9.7 (b) and 9.8 (b). Two small corrections (description bullets on PadicPeriodRings 4.1 and PadicHodgeTheory 0.5 not in this head; supplier list lacks PadicPeriodRings 4.3), one format note on untouched text. Automatic checks all passed; depcheck 0 problems; Suggested.lean elaborates with sorry the only warning.",
+  "text": "bc064ca4f9b9d754"
+ }
+}
