@@ -1,0 +1,16 @@
+{
+ "review": {
+  "status": "accepted",
+  "reviewer": "independent-review-PRREVIEW-ZeroSumStochasticGames~3",
+  "head": "ed64b7d6844da0ae2370416ed4e91ba508fcbf05",
+  "pr": 3424,
+  "folder": "ZeroSumStochasticGames",
+  "date": "2026-12-02",
+  "findings": 0,
+  "blocking": 0,
+  "corrections": 0,
+  "format_notes": 1,
+  "notes": "incremental re-review of 10 changed lines since 9914d6d. Checked: the repair of R01 (Layer 2 example recomputed exactly at all three states for k = 1, 2, 3: sup-norm error 1/2 = gamma^2 * 2 at k = 2, T^2 0 = 9/11, fixed point 4 - 2 sqrt 2), the repairs of C01 (description) and C02 (docstring of Matrix.payoff, against the supplier on main and the pinned Mathlib); Renault's Example 1 at its locator; the title and description against this head; automatic checks all passed; elaboration gives 9 sorry warnings and nothing else; dependency check 0 problems, no UPWARD or CYCLE. One format note (a 144-character docstring line). Szepesvari-Littman 1996 remains unread (for the human reviewers).",
+  "text": "e37be91fd727c5b8"
+ }
+}
