@@ -1,0 +1,16 @@
+{
+ "review": {
+  "status": "accepted",
+  "reviewer": "independent-review-PRREVIEW-SymmetricFunctions~2",
+  "head": "edbec12ad73b557670a6e3cb33da84536513d403",
+  "pr": 3416,
+  "folder": "SymmetricFunctions",
+  "date": "2026-12-02",
+  "findings": 0,
+  "blocking": 0,
+  "corrections": 1,
+  "format_notes": 6,
+  "notes": "Full re-review. Both findings of the previous review (pin drift of about fifty Tau Ceti names; q-hook formula owned by FiniteReductiveGroups 5.5) are repaired, as are its corrections and notes. Sample: all 15 seeded sections recomputed (adversarial table, 30 rows with values); 17 Grinberg-Reiner locators and 1 Aguiar-Bergeron-Sottile locator read at the text; Macdonald, Stanley, Gessel, Knutson, Zelevinsky, Loehr-Remmel, Malvenuto-Reutenauer and Luoto et al. not readable, so sections whose only locators are there were verified by computation. Every backticked library name resolves at the pins; 16 declarations opened; 13 cross-roadmap sections resolved on main. Automatic checks all passed; dependency check 0 problems; Suggested.lean elaborates with nine sorry warnings only; one-tactic probe closes none of the nine theorems. One small correction (two Dependencies paragraphs credit Tau Ceti with the stable ring and Hopf structure of SchurWeyl 7.5 and 7.7) and six format notes.",
+  "text": "517c6a74b5ddf8be"
+ }
+}
