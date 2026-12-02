@@ -1,0 +1,16 @@
+{
+ "review": {
+  "status": "accepted",
+  "reviewer": "independent-review-PRREVIEW-BiserialAlgebras~6",
+  "head": "605a7d6db6f90cc3740fb9022637b5e8b3e3ed19",
+  "pr": 3435,
+  "folder": "RepresentationTheory/BiserialAlgebras",
+  "date": "2026-12-02",
+  "findings": 0,
+  "blocking": 0,
+  "corrections": 1,
+  "format_notes": 1,
+  "notes": "incremental re-review of 46 changed lines since af08b38. Previous R01 (unowned summand criterion for dihedral-block tameness) repaired by withdrawing the transfer; previous C01 and N01 repaired. Recomputed the rewritten Layer 10 item 3 against ES20 Examples 8.2-8.4 and Propositions 5.2, 6.2: loop elimination for r=1, dimension 10 and socle quotient 8 of Lambda(1,1,b) for all b, special-biserial conditions, the Layer 5 replacement for the border loop, the symmetrizing form. Seeded sample: no sampled section changed, only reference entries. Automatic checks all passed; dependency check 0 problems; Suggested.lean elaborates with nine sorry warnings only; nothing changed outside the folder; pull request text agrees with the head. AKO, E90 and M22 statements in the background paragraph not read this round.",
+  "text": "a8ddb986f158aa7c"
+ }
+}
