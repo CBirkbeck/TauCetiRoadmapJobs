@@ -1,0 +1,16 @@
+{
+ "review": {
+  "status": "needs_changes",
+  "reviewer": "independent-review-PRREVIEW-DirichletPadicLFunctions~7",
+  "head": "b1574114e169743fe344fb3803686455ca70c167",
+  "pr": 3457,
+  "folder": "DirichletPadicLFunctions",
+  "date": "2026-12-02",
+  "findings": 4,
+  "blocking": 4,
+  "corrections": 2,
+  "format_notes": 1,
+  "notes": "review of the change against main: 41 changed lines since 1632de0. Checked the new section 2.6a, tameKummerCongruence, the new reference and the description. Suggested.lean fails to elaborate at line 199 (the binder name is a reserved token under the file's open scoped ContDiff; reproduced, and it elaborates once renamed). Congruence recomputed in 2740 cases with no failure, plus 90 dyadic cases showing the exclusion of p=2 is unnecessary; principal character confirmed as a negative control. Lean form is the Z_p-valued case of the README's statement over O; a general form elaborates at the pins. Kubota-Leopoldt read in the GDZ scan: Satz 3 p.336 does not state the congruence, Satz 5 p.339 gives the bound for p>=5. Seeded sample: only 2.6a lies in changed text. Dependency check 0 problems; nothing outside the folder; no layer or item removed. 1 P1, 3 P2, 2 small corrections, 1 format note.",
+  "text": "d476144f4d5825d6"
+ }
+}
