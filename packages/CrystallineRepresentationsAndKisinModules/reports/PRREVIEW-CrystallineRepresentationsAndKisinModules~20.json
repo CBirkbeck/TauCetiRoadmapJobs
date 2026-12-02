@@ -1,0 +1,16 @@
+{
+ "review": {
+  "status": "accepted",
+  "reviewer": "independent-review-PRREVIEW-CrystallineRepresentationsAndKisinModules~20",
+  "head": "08d5774ad0d9d18498a63d5c711b50b6a2164795",
+  "pr": 3429,
+  "folder": "ShortGRH/CrystallineRepresentationsAndKisinModules",
+  "date": "2026-12-02",
+  "findings": 0,
+  "blocking": 0,
+  "corrections": 2,
+  "format_notes": 0,
+  "notes": "incremental re-review of 3 changed lines since b84efed: the previous small correction (route of 7.2 (e)) is repaired; recomputed the route against 3.2 (c), 7.2 (c), 7.2 (g), 3.3 (b) and the Layer 7 convention; seeded sample checked where it falls in the change (7.2, Caruso2019 Theorem 4.3.6 at line 2663); description read against the head (one sentence on the supplier's Frobenius-injectivity route is out of date); automatic checks all passed, Suggested.lean elaborates with no error or warning, dependency check 0 problems, no change outside the pull request's own folders.",
+  "text": "33c2d914e334bda9"
+ }
+}
