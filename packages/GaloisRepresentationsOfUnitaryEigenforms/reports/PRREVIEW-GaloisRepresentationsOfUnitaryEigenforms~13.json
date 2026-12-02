@@ -1,0 +1,16 @@
+{
+ "review": {
+  "status": "accepted",
+  "reviewer": "independent-review-PRREVIEW-GaloisRepresentationsOfUnitaryEigenforms~13",
+  "head": "fc041d6a438bfa377250557421ac61633f4a3f69",
+  "pr": 3429,
+  "folder": "ShortGRH/GaloisRepresentationsOfUnitaryEigenforms",
+  "date": "2026-12-02",
+  "findings": 0,
+  "blocking": 0,
+  "corrections": 2,
+  "format_notes": 1,
+  "notes": "incremental re-review of 22 changed lines since e5bfa10. Checked: the previous finding R01 and small corrections C01, C02 (all repaired); the changed Conventions sentence, the route of 10.3 (b) and the module docstring against PadicPeriodRings §4.3 and CrystallineRepresentationsAndKisinModules §§3.1, 6.4, 7.2 at this head, with the argument of §7.2 (g) recomputed and the predicates evaluated on the trivial, cyclotomic and a ramified finite-order character; of the seeded sample only 10.3 lies in the changed passages; the pinned libraries searched for crystalline carriers (none); the pull request's text against the head (one small correction); files changed outside the folder all in folders the pull request owns. Automatic checks all passed; dependency check 0 problems, no UPWARD or CYCLE; Suggested.lean elaborates with no output and declares nothing.",
+  "text": "746c89d4469eecf4"
+ }
+}
