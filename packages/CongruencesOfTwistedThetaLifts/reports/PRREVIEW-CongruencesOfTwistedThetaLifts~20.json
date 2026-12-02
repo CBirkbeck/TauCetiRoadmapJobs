@@ -1,0 +1,16 @@
+{
+ "review": {
+  "status": "accepted",
+  "reviewer": "independent-review-PRREVIEW-CongruencesOfTwistedThetaLifts~20",
+  "head": "06d5fffb6e70d1bf6ac31f14a97bc196e4900541",
+  "pr": 3415,
+  "folder": "ShortGRH/CongruencesOfTwistedThetaLifts",
+  "date": "2026-12-02",
+  "findings": 0,
+  "blocking": 0,
+  "corrections": 0,
+  "format_notes": 2,
+  "notes": "review of the change against main: 102 changed lines since 3bbfe1e. Word diff of the folder: the change renames the odd classes Sha_e(O, nu) to odd cocycles and quotes the retitled heading of IdelicReciprocityCountsAndCyclotomicClassGroups 11.3; no statement, hypothesis, section number or dependency changes. Checked the changed statements of 4.1, 4.4, 6.1 (a) and 8.6 (c) and the reworded Needs lines against IdelicReciprocityCountsAndCyclotomicClassGroups 10.1, 10.7 and 11.3 and GaloisRepresentationsOfUnitaryEigenforms 9.2 at head, with computed instances (l = 2 odd coboundary, Q(sqrt -23) at l = 3). The seeded sample lies outside the changed and affected passages. The description was read against the head. Automatic checks all passed; depcheck 0 problems; Suggested.lean (unchanged, no declarations) elaborates with no message. Previous format notes N01 and N02 are carried as untouched-text notes; N03 is dropped.",
+  "text": "e2c4909dac621f2e"
+ }
+}
