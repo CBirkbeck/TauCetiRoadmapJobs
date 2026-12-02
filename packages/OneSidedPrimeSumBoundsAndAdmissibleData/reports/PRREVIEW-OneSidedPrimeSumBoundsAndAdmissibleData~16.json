@@ -1,0 +1,16 @@
+{
+ "review": {
+  "status": "accepted",
+  "reviewer": "independent-review-PRREVIEW-OneSidedPrimeSumBoundsAndAdmissibleData~16",
+  "head": "06d5fffb6e70d1bf6ac31f14a97bc196e4900541",
+  "pr": 3415,
+  "folder": "ShortGRH/OneSidedPrimeSumBoundsAndAdmissibleData",
+  "date": "2026-12-02",
+  "findings": 0,
+  "blocking": 0,
+  "corrections": 0,
+  "format_notes": 5,
+  "notes": "review of the change against main: 14 changed lines since 3bbfe1e. Checked: the 7 renamed lines against ThetaLiftChainsAndTheSeesawIdentity §3.20 at head (heading retitled, statement unchanged) and against the [ShortProof] declarations of 5.2 and 5.3 at 72fead1 (seesawConst : ℂˣ, seesaw_identity); 5.2 Facts (a) and (c) recomputed; the seeded sample where it falls in changed text (5.2); cited supplier sections untouched by the pull request; the description against this folder; the record (8 layers kept, 0 headings changed); overlaps and ownership. Automatic checks all passed; depcheck 42 roadmaps, 347 edges, 0 problems; Suggested.lean elaborates with sorry the only warning. One format note on the c_ss symbol and four carried-over notes on untouched text.",
+  "text": "e2c4909dac621f2e"
+ }
+}
