@@ -1,0 +1,16 @@
+{
+ "review": {
+  "status": "accepted",
+  "reviewer": "independent-review-PRREVIEW-NormsOfThetaLiftsAndExchangeIdentities~13",
+  "head": "06d5fffb6e70d1bf6ac31f14a97bc196e4900541",
+  "pr": 3415,
+  "folder": "ShortGRH/NormsOfThetaLiftsAndExchangeIdentities",
+  "date": "2026-12-02",
+  "findings": 0,
+  "blocking": 0,
+  "corrections": 1,
+  "format_notes": 0,
+  "notes": "review of the change against main: 10 changed lines since 3bbfe1e. Checked the renaming of 7.3 (a) to the gluing identity (Layer 7 introduction, 7.3 heading and label, module docstring) against 7.1 (d), (e), 7.3 (d) and the 7.4 method, with computed values; the new sentence against [ShortProof] GluingMaps.lean lines 1049-1053 at the pinned commit (accurate); links to the renamed heading on main and at open heads (none); citations into the roadmaps the pull request changes (ThetaLiftChainsAndTheSeesawIdentity 2.5, 2.7, 3.5; DeterminantsOfThetaLiftChains 2.1, 2.2; WeilRepresentationsOnBanachSpacesOfData 5.3, 5.4, 6.9, 8.10, 9.3: unaffected); no seeded-sample target falls in the changed text. Previous review had no remark. Automatic checks: all passed; depcheck 0 problems; Suggested.lean elaborates with no output. One small correction: the docstring locates the orthogonality to false lifts as 7.3 (c) instead of (b).",
+  "text": "e2c4909dac621f2e"
+ }
+}
