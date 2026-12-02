@@ -1,0 +1,16 @@
+{
+ "review": {
+  "status": "accepted",
+  "reviewer": "independent-review-PRREVIEW-SignalDetectionInGaussianNoise~3",
+  "head": "4a0b608279f97ae0ce594f96bbeca1d484411bc6",
+  "pr": 3425,
+  "folder": "SignalDetectionInGaussianNoise",
+  "date": "2026-12-02",
+  "findings": 0,
+  "blocking": 0,
+  "corrections": 0,
+  "format_notes": 2,
+  "notes": "incremental re-review of 29 changed lines since c354846. Checked: the previous report's three small corrections and three format notes (all repaired, one format note partly); the seeded sample where it falls in the changed passages (1.3, 3.1) against MedlockOppenheim lines 49-53, 127, 167; the newly cited Matrix.PosDef.star_dotProduct_mulVec_mul_le opened at the pin and instantiated on three matrices; the pull request's title and description against the head; the automatic checks (all passed), the dependency check (0 problems, no UPWARD or CYCLE) and the elaboration of Suggested.lean (11 sorry warnings only). Fawcett2006 and Modiano's lectures could not be read; two questions (scope, licence) are left for the human reviewers.",
+  "text": "9c1e598d9089679f"
+ }
+}
