@@ -1,0 +1,35 @@
+{
+ "review": {
+  "status": "accepted",
+  "reviewer": "independent-review-PRREVIEW-CompositeThetaLiftsAndShortForms~19",
+  "head": "06d5fffb6e70d1bf6ac31f14a97bc196e4900541",
+  "pr": 3415,
+  "folder": "ShortGRH/CompositeThetaLiftsAndShortForms",
+  "date": "2026-12-02",
+  "findings": 0,
+  "blocking": 0,
+  "corrections": 1,
+  "format_notes": 2,
+  "notes": "review of the change against main: 4 changed lines since 3bbfe1e. Checked: the two renamed lines (seesaw identity -> chain identity) against ThetaLiftChainsAndTheSeesawIdentity 2.19, 3.20, 4.2 (c) and its scope at this head; residual uses of the old name (none); the record (6 layers, no heading changed); the description against the folder diff; the dependency check (0 problems, no UPWARD or CYCLE); elaboration of Suggested.lean (exit 0, no output; it declares nothing). The automatic checks all pass. The seeded sample lies in untouched, unaffected text and was not checked. Same head as the previous review: its small correction and two format notes are carried over unrepaired.",
+  "text": "e2c4909dac621f2e",
+  "carried": {
+   "from": "06d5fffb6e70d1bf6ac31f14a97bc196e4900541",
+   "head": "cd6473b743f31efc57f76cd398a06e6efd36d692",
+   "findings": 1,
+   "lines": 5,
+   "folders": [
+    "ShortGRH/CompositeThetaLiftsAndShortForms"
+   ],
+   "corrections": true
+  },
+  "deferred": [
+   {
+    "id": "D01",
+    "severity": "",
+    "title": "C01: In `TauCetiRoadmap/ShortGRH/README.md`, line 135 (\"the chain `Θ_ϑ` applied to the Poincaré series of a ramified source form\") should name the image under the Poincaré map, as 3.20 does.",
+    "where": "the family's own text of ShortGRH/README.md, upper-bound paragraph (line 135)",
+    "raised": "PRREVIEW-CompositeThetaLiftsAndShortForms~19"
+   }
+  ]
+ }
+}
