@@ -1,0 +1,16 @@
+{
+ "review": {
+  "status": "accepted",
+  "reviewer": "independent-review-PRREVIEW-AbelianSchemesAndArithmeticModuli~13",
+  "head": "4a734a96d4181f18d79c3fdf57e7b751dd3264bd",
+  "pr": 3463,
+  "folder": "AbelianSchemesAndArithmeticModuli",
+  "date": "2026-12-02",
+  "findings": 0,
+  "blocking": 0,
+  "corrections": 1,
+  "format_notes": 0,
+  "notes": "incremental re-review of 9 changed lines since 9421bbc, all in README A1.2. Checked: both format notes of the previous review are repaired; the four named declarations opened at Tau Ceti commit 0c703d5 (BaseChange.lean lines 64, 71, 81, 88, each with the explicit hypothesis; names, namespace and commit exact); one small correction (the 'Examples are' sentence does not say what the declarations exemplify). No seeded-sample target lies in the changed passage. Dependency check: 0 problems. Elaboration of Suggested.lean: 21 sorry warnings only, file unchanged. One form check (backticked name not declared in the Lean file) set aside as a false positive: the name is a Tau Ceti declaration later than the pin. Pull request title and description agree with the head; no change outside the folder.",
+  "text": "49eb74e4f0b482d1"
+ }
+}
