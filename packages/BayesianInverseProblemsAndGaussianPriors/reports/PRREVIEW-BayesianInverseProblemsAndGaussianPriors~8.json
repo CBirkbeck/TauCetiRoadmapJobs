@@ -1,0 +1,16 @@
+{
+ "review": {
+  "status": "accepted",
+  "reviewer": "independent-review-PRREVIEW-BayesianInverseProblemsAndGaussianPriors~8",
+  "head": "d77f4dcaf0360b4234445019797f47aa700dc57b",
+  "pr": 3261,
+  "folder": "BayesianInverseProblemsAndGaussianPriors",
+  "date": "2026-12-02",
+  "findings": 0,
+  "blocking": 0,
+  "corrections": 0,
+  "format_notes": 1,
+  "notes": "incremental re-review of 47 changed lines since 26560d5: the one-sided Kakutani dichotomy of 1.2 (README item, route, two new Checks, Lean statement) recomputed on three instances and found true; the consumer PointProcessLikelihood read at its head and its citation of 1.2 agrees; pinned Mathlib and Tau Ceti searched for an existing dichotomy (none); Suggested.lean elaborates with 25 sorry warnings only; one-tactic probe does not close the changed theorem; automatic checks pass; dependency check with the candidate order shows 0 problems; pull-request text agrees with the head. The previous review had no findings. Seeded sample: only 1.2 falls in the change; its changed passages carry no source locator (format note). Su, LPS, DPZ unreadable as before.",
+  "text": "916d59fcc60b640a"
+ }
+}
