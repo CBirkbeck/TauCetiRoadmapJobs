@@ -1,0 +1,107 @@
+schema = "tauceti-roadmap-sources/v1"
+roadmap = "SymmetricFunctions"
+
+[[source]]
+id = "GrinbergReiner"
+arxiv = "1409.8356v7"
+locator_scheme = "theorem"
+locator = "Theorem 2.5.1"
+url = "https://arxiv.org/abs/1409.8356v7"
+fetched_from = "https://arxiv.org/pdf/1409.8356v7"
+fetched_at = "2026-12-02T00:59:08Z"
+sha256 = "4b0fa40d2ef2623edb7282b3c58d40a2ef157bb90192b7b88ea0f0d4c318c717"
+licence_class = "open-repository"
+status = "certified"
+accessed = "2026-12-02"
+version_note = "arXiv v7"
+cited_for = ["1.5"]
+
+[[source]]
+id = "AguiarBergeronSottile"
+arxiv = "math/0310016"
+locator_scheme = "theorem"
+locator = "Theorem 4.1"
+url = "https://arxiv.org/abs/math/0310016"
+fetched_from = "https://arxiv.org/pdf/math/0310016"
+fetched_at = "2026-12-02T00:59:57Z"
+sha256 = "f495cc5aaa033e4e1b96ee9bc09a1fca86520537daea3ac934f77eb867af4170"
+licence_class = "open-repository"
+status = "certified"
+accessed = "2026-12-02"
+version_note = "arXiv, latest version"
+cited_for = ["5.5"]
+
+[[source]]
+id = "GKLLRT"
+arxiv = "hep-th/9407124"
+locator_scheme = "section"
+locator = "whole paper"
+url = "https://arxiv.org/abs/hep-th/9407124"
+fetched_from = "https://arxiv.org/pdf/hep-th/9407124"
+fetched_at = "2026-12-02T01:00:05Z"
+sha256 = "03840d835da4c3fe0df8799d58e1c2ce3f6a210d68cf33a903262d3fba78702b"
+licence_class = "open-repository"
+status = "certified"
+accessed = "2026-12-02"
+version_note = "arXiv, latest version"
+cited_for = ["5.4"]
+
+[[source]]
+id = "LoehrRemmel"
+authors = "Nicholas A. Loehr, Jeffrey B. Remmel"
+title = "A computational and combinatorial exposé of plethystic calculus"
+year = 2010
+venue = "Journal of Algebraic Combinatorics 33"
+doi = "10.1007/s10801-010-0238-4"
+locator_scheme = "section"
+locator = "whole paper"
+url = "https://doi.org/10.1007/s10801-010-0238-4"
+licence_class = "none"
+status = "uncertified"
+version_note = "paywalled; cited by its locator without the text"
+cited_for = ["4.3"]
+
+[[source]]
+id = "MalvenutoReutenauer"
+authors = "C. Malvenuto, C. Reutenauer"
+title = "Duality between Quasi-Symmetrical Functions and the Solomon Descent Algebra"
+year = 1995
+venue = "Journal of Algebra 177"
+doi = "10.1006/jabr.1995.1336"
+locator_scheme = "section"
+locator = "whole paper"
+url = "https://doi.org/10.1006/jabr.1995.1336"
+licence_class = "none"
+status = "uncertified"
+version_note = "paywalled; cited by its locator without the text"
+cited_for = ["5.1"]
+
+[[source]]
+id = "Zelevinsky"
+authors = "Zelevinsky"
+title = "Representations of Finite Classical Groups"
+year = 1981
+venue = "Lecture Notes in Mathematics"
+doi = "10.1007/bfb0090287"
+locator_scheme = "section"
+locator = "4.20"
+url = "https://doi.org/10.1007/bfb0090287"
+licence_class = "none"
+status = "uncertified"
+version_note = "paywalled; cited by its locator without the text"
+cited_for = ["2.1"]
+
+[[source]]
+id = "Knutson"
+authors = "Knutson"
+title = "λ-Rings and the Representation Theory of the Symmetric Group"
+year = 1973
+venue = "Lecture Notes in Mathematics"
+doi = "10.1007/bfb0069217"
+locator_scheme = "chapter"
+locator = "Chapter I"
+url = "https://doi.org/10.1007/bfb0069217"
+licence_class = "none"
+status = "uncertified"
+version_note = "paywalled; cited by its locator without the text"
+cited_for = ["4.2"]
