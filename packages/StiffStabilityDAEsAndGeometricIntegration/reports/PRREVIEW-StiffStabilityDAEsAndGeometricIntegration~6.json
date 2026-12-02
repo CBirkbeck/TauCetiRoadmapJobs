@@ -1,0 +1,16 @@
+{
+ "review": {
+  "status": "accepted",
+  "reviewer": "independent-review-PRREVIEW-StiffStabilityDAEsAndGeometricIntegration~6",
+  "head": "ee43bad02a192428a151462b4ee02134ff6e6c6c",
+  "pr": 3321,
+  "folder": "StiffStabilityDAEsAndGeometricIntegration",
+  "date": "2026-12-02",
+  "findings": 0,
+  "blocking": 0,
+  "corrections": 0,
+  "format_notes": 1,
+  "notes": "incremental re-review of 36 changed lines since 3957dba: the change links four mentions of MatrixFunctionsAndMatrixEquations and re-wraps the overview; the link target and its section 4.1 were resolved on main, the Pade convention shared with that section was recomputed at (0,1) and (1,1) and agrees; no source locator falls in the changed passages (no source readable legally); dependency check 0 problems; automatic checks all passed; Suggested.lean unchanged, elaborates with 45 sorry warnings only; description agrees with the head; previous report had no finding, its format note N01 carried.",
+  "text": "0af59ee96a81daf4"
+ }
+}
