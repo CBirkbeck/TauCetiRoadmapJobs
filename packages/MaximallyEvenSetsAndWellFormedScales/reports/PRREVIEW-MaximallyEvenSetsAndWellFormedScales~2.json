@@ -1,0 +1,16 @@
+{
+ "review": {
+  "status": "accepted",
+  "reviewer": "independent-review-PRREVIEW-MaximallyEvenSetsAndWellFormedScales~2",
+  "head": "a6082dd59971ddc3db1a7d67d457c9a988d06e16",
+  "pr": 3456,
+  "folder": "MaximallyEvenSetsAndWellFormedScales",
+  "date": "2026-12-02",
+  "findings": 0,
+  "blocking": 0,
+  "corrections": 1,
+  "format_notes": 1,
+  "notes": "incremental re-review of 21 changed lines since 6c8490c. Previous R01, C01, C02, N01, N02 all repaired. Recomputed the new Myhill remark of 1.1 on every subset of Z/c for c <= 12 (375 coprime maximally even sets all Myhill, 87 non-coprime none); checked the new route sentence of 4.2 against Equidistribution 4.3 and 4.4 on main and numerically for sqrt 2, N = 3..7; opened Nat.gcd_eq_gcd_ab, Real.num_convergent, Real.den_convergent at the pins; well-formed attribution read in Amiot. Automatic checks all passed; depcheck 0 problems; Suggested.lean (unchanged) elaborates with sorry as the only warning. One small correction (description omits Equidistribution 4.3), one format note (no Tau Ceti entry in the supplier contracts).",
+  "text": "273fae53cc68e62c"
+ }
+}
