@@ -1,0 +1,16 @@
+{
+ "review": {
+  "status": "accepted",
+  "reviewer": "independent-review-PRREVIEW-BiserialAlgebras~3",
+  "head": "ec17938a60be9f4088f26f00a7f389a5309eee1a",
+  "pr": 3435,
+  "folder": "RepresentationTheory/BiserialAlgebras",
+  "date": "2026-12-02",
+  "findings": 0,
+  "blocking": 0,
+  "corrections": 1,
+  "format_notes": 0,
+  "notes": "incremental re-review of 85 changed lines since 0810995. All ten earlier remarks (R01, C01-C05, N01-N04) are repaired and both earlier questions are settled by the change. Changed passages reviewed in full: the finiteness statement of 4.1, the explicit deduction in 5.2 (recomputed: determinant 1 - phi*psi on J/J^2), the new Layer 6.2 on socle quotients of self-injective algebras and its use in Layer 10 (checked against ES20: introduction, section 2, Propositions 5.2 and 6.2, Theorems 2 and 8.1, Corollary 3), the S18 locators of 2.1, the ZigzagPreprojective citation. Adversarial table of 11 rows with computed values. One small correction (6.2 attributes the string property of A/soc A to Layer 2.2, whose ideal omits the socles of uniserial projectives), one question to the author (whether E90's presentations presuppose tameness), no format note. Automatic checks all passed; dependency check 0 problems; Suggested.lean elaborates with nine sorry warnings only. Pull request text agrees with the head. For the humans: the head withdraws general biserial tameness from scope; three link hosts unclassified. The sources service recorded ES20 and S18 in the package manifest while fetching them; E90, VFCB98, Kr91, F06 and H21 could not be read legally.",
+  "text": "e5c03353663ea5f6"
+ }
+}

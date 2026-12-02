@@ -1,0 +1,32 @@
+schema = "tauceti-roadmap-sources/v1"
+roadmap = "BiserialAlgebras"
+
+[[source]]
+id = "ES20"
+arxiv = "1706.00688"
+locator_scheme = "theorem"
+locator = "Proposition 6.2"
+url = "https://arxiv.org/abs/1706.00688"
+fetched_from = "https://arxiv.org/pdf/1706.00688"
+fetched_at = "2026-12-02T11:15:24Z"
+sha256 = "73164415242993f3d6d5045568102c6c45d7a8aedc76ee5376456b31cf28343d"
+licence_class = "open-repository"
+status = "certified"
+accessed = "2026-12-02"
+version_note = "arXiv, latest version"
+cited_for = ["6.2"]
+
+[[source]]
+id = "S18"
+arxiv = "1612.00061"
+locator_scheme = "theorem"
+locator = "Definition 1.2"
+url = "https://arxiv.org/abs/1612.00061"
+fetched_from = "https://arxiv.org/pdf/1612.00061"
+fetched_at = "2026-12-02T11:16:26Z"
+sha256 = "655ba73f4266365bb171d0d58ce860e8344a3602c8546444d06b49b55782531e"
+licence_class = "open-repository"
+status = "certified"
+accessed = "2026-12-02"
+version_note = "arXiv, latest version"
+cited_for = ["2.1"]
