@@ -1,0 +1,16 @@
+{
+ "review": {
+  "status": "accepted",
+  "reviewer": "independent-review-PRREVIEW-PeriodicAveragingForODEs~7",
+  "head": "173c309c218eb7baf3783d09bb41e048ef322c34",
+  "pr": 3395,
+  "folder": "PeriodicAveragingForODEs",
+  "date": "2026-12-02",
+  "findings": 0,
+  "blocking": 0,
+  "corrections": 0,
+  "format_notes": 2,
+  "notes": "incremental re-review of 23 changed lines since ffc20f5. Checked: the three previous small corrections (corollary scope, the Mathlib joint-derivative lemma, the redundant continuity hypothesis) are repaired and the repairs recomputed (PA3.0 residual, PA3.3 from K=2PM and J=2PL, the gronwallBound and initial-mismatch form); hasStrictFDerivAt_uncurry_coprod opened at the pin; Suggested.lean elaborates with sorry the only warning; one-tactic probe on bounded_corrector_bound leaves the goal; dependency check 0 problems; three automatic checks about import form are real and reported as a format note; pull request text agrees with the head. Seeded sample: PA3.0 and PA3.1 by computation only, the textbook could not be read.",
+  "text": "222051f8f1a0b11a"
+ }
+}
