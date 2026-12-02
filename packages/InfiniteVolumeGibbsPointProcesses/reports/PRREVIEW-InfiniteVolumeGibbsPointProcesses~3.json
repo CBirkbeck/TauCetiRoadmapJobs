@@ -1,0 +1,16 @@
+{
+ "review": {
+  "status": "needs_changes",
+  "reviewer": "independent-review-PRREVIEW-InfiniteVolumeGibbsPointProcesses~3",
+  "head": "e4d49a5288a6fb8ee417a8e4ad8b09021c961c36",
+  "pr": 3441,
+  "folder": "InfiniteVolumeGibbsPointProcesses",
+  "date": "2026-12-02",
+  "findings": 2,
+  "blocking": 2,
+  "corrections": 5,
+  "format_notes": 0,
+  "notes": "Full review of the repaired head. The three findings and the correction of the previous review are repaired. Two P2 findings remain, both single sentences false as written (a Check of 1.2 on Bochner integrals of infinite measures; a parenthesis in the route of the compact level sets of 1.3, false on E 0); every stated theorem survived the adversarial pass. Sample: all 15 seeded targets plus the remaining headlines, 40 locators read in Dereudre (arXiv v2) and 1 in Calka (HAL); Daley and Vere-Jones, Georgii, Chiu-Stoyan-Kendall-Mecke and Moller-Waagepetersen could not be read. Supplier citations resolved on main and at the FiniteGibbsPointProcesses head; 30 local copies identical. Suggested.lean elaborates with 35 sorry warnings only; one-tactic probe closes none of the 35. Dependency check: 0 problems. Automatic checks: one scanner hit set aside as a false positive (a file path of the prior formalisation).",
+  "text": "07b06c0de153c33a"
+ }
+}

@@ -1,0 +1,53 @@
+schema = "tauceti-roadmap-sources/v1"
+roadmap = "InfiniteVolumeGibbsPointProcesses"
+
+[[source]]
+id = "Dereudre2019"
+authors = "David Dereudre"
+title = "Introduction to the theory of Gibbs point processes"
+year = 2017
+arxiv = "1701.08105v2"
+locator_scheme = "theorem"
+locator = "Theorem 5.2"
+url = "https://arxiv.org/abs/1701.08105v2"
+fetched_from = "https://arxiv.org/pdf/1701.08105v2"
+fetched_at = "2026-12-02T15:49:56Z"
+sha256 = "96f90832e22a3f3baa13e1d85be0fecf96a3d0fc71552583bad7295ca65abdad"
+licence_class = "open-repository"
+status = "certified"
+accessed = "2026-12-02"
+version_note = "arXiv v2"
+cited_for = ["3.4"]
+
+[[source]]
+id = "Calka2019"
+authors = "Calka"
+title = "Some Classical Problems in Random Geometry"
+year = 2019
+venue = "Lecture Notes in Mathematics"
+doi = "10.1007/978-3-030-13547-8_1"
+locator_scheme = "section"
+locator = "§1.5.2"
+url = "https://hal.science/hal-02377523v1"
+fetched_from = "https://hal.science/hal-02377523/document"
+fetched_at = "2026-12-02T15:50:12Z"
+sha256 = "9758c1b0a3186a15016c5308ec9f3b0aede0c86b5da0a509f96fe3c1c33f5536"
+licence_class = "open-repository"
+status = "certified"
+accessed = "2026-12-02"
+cited_for = ["4.1"]
+
+[[source]]
+id = "DaleyVereJones2008"
+authors = "Daley"
+title = "An Introduction to the Theory of Point Processes"
+year = 2008
+venue = "Probability and Its Applications"
+doi = "10.1007/978-0-387-49835-5"
+locator_scheme = "theorem"
+locator = "Theorem 12.2.IV"
+url = "https://doi.org/10.1007/978-0-387-49835-5"
+licence_class = "none"
+status = "uncertified"
+version_note = "paywalled; cited by its locator without the text"
+cited_for = ["2.1"]
