@@ -9,8 +9,8 @@
   "findings": 0,
   "blocking": 0,
   "corrections": 1,
-  "format_notes": 1,
-  "notes": "Full review. All twelve sampled targets (1.1-3.4) recomputed exactly on Moron's 33x32 and 65x47 rectangles, 69x61, their quarter turns, the 2x2 grid, a single tile and the rational-ratio tiling of 3.1; routes read against the supplier statements. 14 copied definitions compared with the three suppliers (two on main, one open head): identical. 11 Mathlib declarations opened at the pin. Suggested.lean elaborates with 12 sorry warnings only; one-tactic probe closes none. Dependency check: 0 problems. Automatic checks all passed. Sources: An read (3 locators confirmed); BSST, BL and Pu could not be read from a legal place (21 locators unverified, listed under Not verifiable and in the missing-text requests). One small correction (Mathlib's BoxIntegral partitions not cited in the scope), one format note.",
+  "format_notes": 2,
+  "notes": "Full review. Sample: all twelve targets 1.1-3.4 recomputed in exact rational arithmetic on twelve tilings (Moron 33x32 and 65x47, 69x61, quarter turns, 2x2 grid, single tiles, the rational-ratio tiling of 3.1); every route read against the eleven supplier statements, resolved on main and at the open head of UniformSpanningTreesAndTransferCurrents. Sources: Pu and An read at their locators; BSST and BL could not be read legally (Not verifiable; flagged to the human reviewers). Automatic checks all passed; dependency check 0 problems; Suggested.lean elaborates with 12 sorry warnings only; one-tactic probe closes none; ten Mathlib declarations opened at the pin. One source error recorded (Pu, Proof 2).",
   "text": "9c1609a13de38943"
  }
 }
