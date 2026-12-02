@@ -1,0 +1,16 @@
+{
+ "review": {
+  "status": "accepted",
+  "reviewer": "independent-review-PRREVIEW-SymmetricFunctions~3",
+  "head": "4516fc13e01fee5b24394ec05a42a60c805eb7d5",
+  "pr": 3416,
+  "folder": "SymmetricFunctions",
+  "date": "2026-12-02",
+  "findings": 0,
+  "blocking": 0,
+  "corrections": 1,
+  "format_notes": 0,
+  "notes": "incremental re-review of 34 changed lines since edbec12: the previous small correction and format notes N01-N05 are repaired (N06, an offer, not taken up); the new Tau Ceti citation aeval_hsymm_prod_eq_sum_finsuppAntidiag opened at the pin and its grouping claim computed for d = 2, n = 2; hook-content 'for every diagram' recomputed for (2,1) and (1,1,1) at n = 2; SchurWeyl 7.1, 7.2, 7.5, 7.7 resolved on main; sampled sections fall in the diff only at the Needs and Suggested-form lines of 1.5; automatic checks all passed, depcheck 0 problems, elaboration gives nine sorry warnings only; one small correction on the description (Mathlib pull request 6593 no longer cited in the README).",
+  "text": "517c6a74b5ddf8be"
+ }
+}
