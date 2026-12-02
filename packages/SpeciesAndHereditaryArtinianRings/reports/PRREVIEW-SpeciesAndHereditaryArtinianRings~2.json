@@ -1,0 +1,16 @@
+{
+ "review": {
+  "status": "accepted",
+  "reviewer": "independent-review-PRREVIEW-SpeciesAndHereditaryArtinianRings~2",
+  "head": "d4ae1c0d7c35a873565f34e006356a03340ba1e3",
+  "pr": 3433,
+  "folder": "RepresentationTheory/SpeciesAndHereditaryArtinianRings",
+  "date": "2026-12-02",
+  "findings": 0,
+  "blocking": 0,
+  "corrections": 2,
+  "format_notes": 2,
+  "notes": "Full re-review. Previous review's three corrections and six format notes checked: all repaired except the docstring title. Seeded sample of 15 targets: 1.3, 2.1, 2.3 (Lemay part), 4.1 and 7.3 verified against Lemay (arXiv v1), Saroch, Ren and Generalov-Tursunbaev; 2.5, 3.1, 7.2 and the conventions recomputed; the Oppermann and Dowbor-Ringel-Simson locators of 2.3, 3.1, 3.3, 5.2, 5.3 and 6.2-6.5 could not be read (no legal copy reachable) and are listed as not verifiable. Automatic checks all passed; Suggested.lean elaborates with four sorry warnings only; one-tactic probe closes none of the four admitted theorems; dependency check 0 problems; cross-roadmap anchors and cited library files resolved at main and the pins; no duplicate owner of species, dimension sequences or the two classification theorems found on main or in open pull requests.",
+  "text": "a8c1c605b9335e6a"
+ }
+}
