@@ -1,0 +1,16 @@
+{
+ "review": {
+  "status": "needs_changes",
+  "reviewer": "independent-review-PRREVIEW-MarcinkiewiczSpaces~1",
+  "head": "44ca912d43ef06d1952a6c6f1a4bd19be9d9182d",
+  "pr": 3474,
+  "folder": "MarcinkiewiczSpaces",
+  "date": "2026-12-02",
+  "findings": 3,
+  "blocking": 3,
+  "corrections": 2,
+  "format_notes": 3,
+  "notes": "Full review. Every statement of the README recomputed on degenerate instances (19 rows); the headline theorems and 13 further targets checked against de Pagter-Sukochev, arXiv:1912.01162v1, the published counterpart; the thesis that carries all 12 locator sentences could not be read legally (institutional repository in no licence class), so no thesis locator is verified. Seven Tau Ceti declarations and one Mathlib name cited by the README are absent at the pins; the BanachSpaceTheory and NoncommutativeIntegration sections cited exist on main. Dependency check: 0 problems. The folder has no Suggested.lean, so the targeted build has no module; nothing was elaborated.",
+  "text": "c01a5008253054cb"
+ }
+}
