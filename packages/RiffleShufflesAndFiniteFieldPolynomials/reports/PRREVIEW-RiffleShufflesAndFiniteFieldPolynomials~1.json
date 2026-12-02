@@ -8,9 +8,9 @@
   "date": "2026-12-02",
   "findings": 0,
   "blocking": 0,
-  "corrections": 2,
+  "corrections": 3,
   "format_notes": 1,
-  "notes": "Full review. Seeded sample 1.1, 1.2, 1.3, 2.1, 3.1, 3.2, 3.3, 4.1, 4.2: 20 locators read in Stanley (arXiv math/9912025v4), Fulman (math/9712240v1, math/9910087v3, math/0102105v2) and Chebolu-Minac (1001.0409v6), all supporting. All nine theorems recomputed exhaustively on small cases with exact arithmetic, degenerate cases included; none failed. Suppliers resolved on main and at the open head of CombinatoricsOfWords; dependency check 0 problems; automatic checks passed; Suggested.lean elaborates with nine sorry warnings only; one-tactic probe closes nothing. Corrections: a false claim that the pins lack a Robinson-Schensted correspondence; the description calls SymmetricFunctions open. Not opened: the three primary papers attributed through Stanley and Fulman, and the external repositories credited as related formal work.",
+  "notes": "Full review. Seeded sample 1.1, 1.2, 1.3, 2.1, 3.1, 3.2, 3.3, 4.1, 4.2: 20 locators read in Stanley (arXiv math/9912025v4), Fulman (math/9712240v1, math/9910087v3, math/0102105v2) and Chebolu-Minac (1001.0409v6), all supporting. The nine theorems recomputed exhaustively with exact rationals on small cases as the Lean file states them, including q = 0, 1, n = 0, 1, k = 0, q^k < n and the 52-card Checks; the Gessel-Reutenauer map and its inverse checked for q <= 3, n <= 7. All cited library declarations opened at the pins; 13 cross-roadmap citations resolved on main (all four suppliers are on main); copied definitions identical to the suppliers'. Dependency check: 0 problems. Suggested.lean elaborates with nine sorry warnings only; one-tactic probe closes none. Automatic checks all passed. Three small corrections (a false claim that the pins lack RSK; the description calls two suppliers open that are on main; unneeded positivity hypotheses in 1.2 and 1.3) and one format note. Four misprints recorded in the sources. For the humans: licence of the credited atlas-lean repository; two targets with no source stating them.",
   "text": "a249ab94aba875f9"
  }
 }
