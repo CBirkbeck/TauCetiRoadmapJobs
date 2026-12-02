@@ -1,0 +1,16 @@
+{
+ "review": {
+  "status": "accepted",
+  "reviewer": "independent-review-PRREVIEW-SoftmaxCrossEntropyAndAttention~1",
+  "head": "b63601c070ca9a9912b4c47f2cd981fb5578b46a",
+  "pr": 3419,
+  "folder": "SoftmaxCrossEntropyAndAttention",
+  "date": "2026-12-02",
+  "findings": 0,
+  "blocking": 0,
+  "corrections": 3,
+  "format_notes": 2,
+  "notes": "Full review. All ten sampled targets (1.1-1.5, 2.1-2.5) recomputed at degenerate cases and against their Checks; 21 locators read in Nair, Gao-Pavel, Kim-Papamakarios-Mnih and Vaswani et al.; Goodfellow-Bengio-Courville not readable (listed under Not verifiable). 19 Mathlib and 5 Tau Ceti declarations checked at the pins; 11 cross-roadmap citations resolved; scratch elaboration with #check of all 31 declarations and a one-tactic probe (no theorem closes); automatic checks all passed; depcheck 0 problems. Three small corrections (StatisticalLearningTheory 1.3 not cited for the entropy-plus-divergence identity; maxAbsRowSum restates Mathlib's linfty operator norm; Scope omits StructuredBlockOperators Layer 5), two format notes. Four source issues recorded.",
+  "text": "3c219c75561477fb"
+ }
+}
