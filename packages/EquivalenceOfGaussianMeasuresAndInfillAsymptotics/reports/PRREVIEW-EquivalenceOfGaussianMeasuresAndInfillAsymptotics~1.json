@@ -1,0 +1,16 @@
+{
+ "review": {
+  "status": "needs_changes",
+  "reviewer": "independent-review-PRREVIEW-EquivalenceOfGaussianMeasuresAndInfillAsymptotics~1",
+  "head": "a64092bd719c6c8bbb6b7708c037e059d98d8936",
+  "pr": 3450,
+  "folder": "EquivalenceOfGaussianMeasuresAndInfillAsymptotics",
+  "date": "2026-12-02",
+  "findings": 2,
+  "blocking": 2,
+  "corrections": 2,
+  "format_notes": 3,
+  "notes": "Full review. R01 (P1): the lattice theorem 6.2 is false as stated (explicit counterexample with aliased spikes); R02 (P2): a Check of 6.1 is false for its own example. All 15 sampled targets were checked mathematically and their numerical Checks recomputed; no source locator could be verified because Stein 1999, Zhang 2004 and the Handbook chapter are not legally readable (listed under Not verifiable and for the human reviewers). Suggested.lean elaborates at the pins with sorry the only warning; the one-tactic probe closes none of the 26 theorems; dependency check 0 problems; 14 supplier sections resolved and 17 local copies verbatim; the one automatic-check hit (choice in gaussianFieldLaw) is kept as a format note.",
+  "text": "99ba38c42e690b5f"
+ }
+}
