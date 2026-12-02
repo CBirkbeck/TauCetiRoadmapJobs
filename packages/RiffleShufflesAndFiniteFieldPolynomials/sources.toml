@@ -1,0 +1,92 @@
+schema = "tauceti-roadmap-sources/v1"
+roadmap = "RiffleShufflesAndFiniteFieldPolynomials"
+
+[[source]]
+id = "Stanley2001"
+authors = "Richard P. Stanley"
+title = "Generalized Riffle Shuffles and Quasisymmetric Functions"
+year = 1999
+arxiv = "math/9912025v4"
+locator_scheme = "theorem"
+locator = "Theorem 2.1"
+url = "https://arxiv.org/abs/math/9912025v4"
+fetched_from = "https://arxiv.org/pdf/math/9912025v4"
+fetched_at = "2026-12-02T18:19:59Z"
+sha256 = "0db29470ae12f152a8711fe48e803308d46f10f57fb7e16432502a8bffa6d209"
+licence_class = "open-repository"
+status = "certified"
+accessed = "2026-12-02"
+version_note = "arXiv v4"
+cited_for = ["1.1"]
+
+[[source]]
+id = "Fulman1998"
+authors = "Jason Fulman"
+title = "The combinatorics of biased riffle shuffles"
+year = 1997
+arxiv = "math/9712240v1"
+locator_scheme = "theorem"
+locator = "Proposition 1"
+url = "https://arxiv.org/abs/math/9712240v1"
+fetched_from = "https://arxiv.org/pdf/math/9712240v1"
+fetched_at = "2026-12-02T18:20:05Z"
+sha256 = "c356e8cd2f38fc51ad2b3cfd6b0e48b53d7baad2c4708d664d9442ee9f6ee601"
+licence_class = "open-repository"
+status = "certified"
+accessed = "2026-12-02"
+version_note = "arXiv v1"
+cited_for = ["1.3"]
+
+[[source]]
+id = "Fulman2000"
+authors = "Jason Fulman"
+title = "Affine shuffles, shuffles with cuts, the Whitehouse module, and patience sorting"
+year = 1999
+arxiv = "math/9910087v3"
+locator_scheme = "theorem"
+locator = "Theorem 8"
+url = "https://arxiv.org/abs/math/9910087v3"
+fetched_from = "https://arxiv.org/pdf/math/9910087v3"
+fetched_at = "2026-12-02T18:20:11Z"
+sha256 = "c212565a12cd921f857a42dbebf6ee8c30226832f94814737441b67482c45167"
+licence_class = "open-repository"
+status = "certified"
+accessed = "2026-12-02"
+version_note = "arXiv v3"
+cited_for = ["3.3"]
+
+[[source]]
+id = "Fulman2002"
+authors = "Jason Fulman"
+title = "Applications of the Brauer complex: card shuffling, permutation statistics, and dynamical systems"
+year = 2001
+arxiv = "math/0102105v2"
+locator_scheme = "theorem"
+locator = "Section 1"
+url = "https://arxiv.org/abs/math/0102105v2"
+fetched_from = "https://arxiv.org/pdf/math/0102105v2"
+fetched_at = "2026-12-02T18:20:17Z"
+sha256 = "9db098ab3e61b4be93870a193518edafd3654b823d4cc9c62b548eef8e7ebc44"
+licence_class = "open-repository"
+status = "certified"
+accessed = "2026-12-02"
+version_note = "arXiv v2"
+cited_for = ["3.3"]
+
+[[source]]
+id = "CheboluMinac2011"
+authors = "Sunil K. Chebolu, Jan Minac"
+title = "Counting irreducible polynomials over finite fields using the inclusion-exclusion principle"
+year = 2010
+arxiv = "1001.0409v6"
+locator_scheme = "theorem"
+locator = "p. 1"
+url = "https://arxiv.org/abs/1001.0409v6"
+fetched_from = "https://arxiv.org/pdf/1001.0409v6"
+fetched_at = "2026-12-02T18:20:23Z"
+sha256 = "da40292af80cb915ed03314db4d47f5882eab885ac8b4fdb2e2bafed67ea680c"
+licence_class = "open-repository"
+status = "certified"
+accessed = "2026-12-02"
+version_note = "arXiv v6"
+cited_for = ["2.1"]
