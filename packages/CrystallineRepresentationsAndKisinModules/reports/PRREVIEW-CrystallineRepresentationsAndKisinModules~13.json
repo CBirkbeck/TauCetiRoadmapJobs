@@ -1,0 +1,16 @@
+{
+ "review": {
+  "status": "accepted",
+  "reviewer": "independent-review-PRREVIEW-CrystallineRepresentationsAndKisinModules~13",
+  "head": "06d5fffb6e70d1bf6ac31f14a97bc196e4900541",
+  "pr": 3415,
+  "folder": "ShortGRH/CrystallineRepresentationsAndKisinModules",
+  "date": "2026-12-02",
+  "findings": 0,
+  "blocking": 0,
+  "corrections": 1,
+  "format_notes": 1,
+  "notes": "review of the change against main: 49 changed lines since 3bbfe1e. Read every changed passage (overview, layer guide, notation row, the Layer 5, 5.6, 5.8 and 5.9 headings, the Origin lines of 5.1 and 5.7, the paragraph and definition of 5.6, downstream consumers, scope, Suggested.lean docstring) against 5.1 (c), 5.6, 5.8 and the formal proof's kisinModule; seeded sample where it falls in changed or affected text (5.1, 5.9, 7.6), plus Caruso2019 Thm 4.3.6; citations of Layer 5 and the four retitled heading anchors on main, at this head and at the open heads, none broken; previous review: its C01 needs no change (PadicHodgeRegulators 1.1 states corestriction), its N01 carried as untouched text; automatic checks all passed, folder-only outside-folder flags set aside as the family's own folders; depcheck 0 problems; Suggested.lean elaborates with exit 0 and has no declaration. One small correction (the titles still name Kisin modules), one format note (untouched text); folder rename left to the human reviewers.",
+  "text": "e2c4909dac621f2e"
+ }
+}
