@@ -1,0 +1,16 @@
+{
+ "review": {
+  "status": "accepted",
+  "reviewer": "independent-review-PRREVIEW-SpatialLinearPredictionAndLikelihood~3",
+  "head": "3486fb310b8c51e5aedd9dd5abb87b6bee03f4e8",
+  "pr": 3386,
+  "folder": "SpatialLinearPredictionAndLikelihood",
+  "date": "2026-12-02",
+  "findings": 0,
+  "blocking": 0,
+  "corrections": 0,
+  "format_notes": 0,
+  "notes": "incremental re-review of 72 changed lines since 1c27b8a: previous format note N01 repaired (pin block trimmed to 39 and grouped; README Mathlib contract matches it); the lower eigenvalue constant m of mardia_marshall and mardia_marshall_lattice elaborated as a natural number at 1c27b8a and is real at this head, agreeing with the README (checked by printing the elaborated types at both heads, and all 79 types with literal types shown: no other variable defaults to a natural number). Elaboration: 51 sorry warnings only. One-tactic probe on the two changed theorems: neither closes. Dependency check: 0 problems; no change outside the folder. Automatic checks: one form check (section header over the #check block) set aside as a false positive. No sampled source target lies in a changed passage; no cited source is legally readable (carried under Not verifiable and to the human reviewers). Pull request text agrees with the head.",
+  "text": "de444366c87b9e5a"
+ }
+}
