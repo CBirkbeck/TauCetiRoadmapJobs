@@ -1,0 +1,16 @@
+{
+ "review": {
+  "status": "accepted",
+  "reviewer": "independent-review-PRREVIEW-SelmerBoundsForAnticyclotomicTwists~17",
+  "head": "14d8d671bc12e902d9c8bc27382a5cc4cdad90e4",
+  "pr": 3415,
+  "folder": "ShortGRH/SelmerBoundsForAnticyclotomicTwists",
+  "date": "2026-12-02",
+  "findings": 0,
+  "blocking": 0,
+  "corrections": 0,
+  "format_notes": 2,
+  "notes": "incremental re-review of 0 changed lines since 06d5fff. Checked the pull request's title and description against the head: the supplier's new title (README, Suggested.lean, family index), the index's four changed places, the fifteen retitled headings, the five Suggested.lean files (docstrings only), the renamings in this folder (41 lines against the merge base, names only apart from the rewritten paragraph of 3.3a); all hold, and the previous C01 is repaired. One adversarial instance recomputed for 3.3a (E^{-1} lies in the localised module and not in N_A(L)). Automatic checks all passed; depcheck 42 roadmaps, 351 edges, 0 problems; Suggested.lean elaborates with no output. Seeded sample falls in untouched text only and was not re-verified. Two format notes carried over.",
+  "text": "fbfc73035ac3df06"
+ }
+}
