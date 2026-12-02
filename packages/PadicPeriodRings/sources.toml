@@ -26,3 +26,18 @@ licence_class = "author-page"
 status = "certified"
 accessed = "2026-12-02"
 cited_for = ["4.1"]
+
+[[source]]
+id = "Caruso19"
+arxiv = "1908.08424"
+locator_scheme = "section"
+locator = "§3.2.2, pp. 36–37"
+url = "https://arxiv.org/abs/1908.08424"
+fetched_from = "https://arxiv.org/pdf/1908.08424"
+fetched_at = "2026-12-02T09:12:32Z"
+sha256 = "09e352f2d316ee90e496e3586ae20333e4556230345d5f0d6ba97e58477919c9"
+licence_class = "open-repository"
+status = "certified"
+accessed = "2026-12-02"
+version_note = "arXiv, latest version"
+cited_for = ["4.1"]
