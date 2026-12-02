@@ -1,0 +1,16 @@
+{
+ "review": {
+  "status": "needs_changes",
+  "reviewer": "independent-review-PRREVIEW-PointProcessLikelihood~3",
+  "head": "634be2187d24aa08dbb4fb7740e003e33387fc1f",
+  "pr": 3440,
+  "folder": "PointProcessLikelihood",
+  "date": "2026-12-02",
+  "findings": 1,
+  "blocking": 1,
+  "corrections": 1,
+  "format_notes": 1,
+  "notes": "Full re-review. The three findings of the previous review are repaired. One new finding (P1): the maximum-likelihood theorem of 2.4 fails for a parameter set with infinitely many components (explicit family computed); convexity of the parameter set removes it. Adversarial table: 22 rows with computed values. Seeded sample of 15 targets: no locator could be read (five books paywalled, one not found), listed under Not verifiable. Suggested.lean elaborates with 22 sorry warnings only; one-tactic probe closes 0 of 22; dependency check 0 problems; 24 cross-roadmap citations resolved; no change outside the folder. Automatic check on dropped names set aside as a credit, not a supplier citation.",
+  "text": "5db8e2a7a2863fb4"
+ }
+}
