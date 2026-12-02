@@ -8,9 +8,9 @@
   "date": "2026-12-02",
   "findings": 2,
   "blocking": 2,
-  "corrections": 2,
+  "corrections": 4,
   "format_notes": 3,
-  "notes": "Full review. R01 (P1): the lattice theorem 6.2 is false as stated (explicit counterexample with aliased spikes); R02 (P2): a Check of 6.1 is false for its own example. All 15 sampled targets were checked mathematically and their numerical Checks recomputed; no source locator could be verified because Stein 1999, Zhang 2004 and the Handbook chapter are not legally readable (listed under Not verifiable and for the human reviewers). Suggested.lean elaborates at the pins with sorry the only warning; the one-tactic probe closes none of the 26 theorems; dependency check 0 problems; 14 supplier sections resolved and 17 local copies verbatim; the one automatic-check hit (choice in gaussianFieldLaw) is kept as a format note.",
+  "notes": "Full review. R01 (P1): the lattice theorem 6.2 is false as stated (explicit counterexample with aliased spikes, ratio at least 4/3 against c = 1); R02 (P2): the measurability Check of 6.1 is false for its own example. All 15 sampled targets were checked mathematically with computed values; Zhang (2004) was read from the author's page and 11 of its 12 locators verified; Stein (1999) and the Handbook chapter could not be read (33 and 4 locators unverified, flagged to the human reviewers). 19 cross-roadmap citations resolved, 15 local copies compared with their owners, 13 library declarations opened at the pins. Dependency check: 0 problems; Suggested.lean elaborates with 26 sorry warnings and no error; one-tactic probe closes none of the 26; the numerical Checks of 1.1, 1.2, 2.3, 3.2, 4.1, 5.1, 5.2, 6.1, 6.2, 7.1, 7.4 were recomputed and agree. The automatic check on choice in a definition is real and is raised as small correction C04.",
   "text": "99ba38c42e690b5f"
  }
 }
