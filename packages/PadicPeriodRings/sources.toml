@@ -1,0 +1,28 @@
+schema = "tauceti-roadmap-sources/v1"
+roadmap = "PadicPeriodRings"
+
+[[source]]
+id = "Colmez02"
+locator_scheme = "section"
+locator = "§8.5, Prop. 8.14"
+url = "https://webusers.imj-prg.fr/~pierre.colmez/jussieucorps.pdf"
+fetched_from = "https://webusers.imj-prg.fr/~pierre.colmez/jussieucorps.pdf"
+fetched_at = "2026-12-02T08:27:13Z"
+sha256 = "3675d316c726cde8f55d3d3582e270e94d2dc1d814196e7cbf7b38d42e3d0c63"
+licence_class = "author-page"
+status = "certified"
+accessed = "2026-12-02"
+cited_for = ["4.1"]
+
+[[source]]
+id = "Colmez98"
+locator_scheme = "section"
+locator = "III"
+url = "https://webusers.imj-prg.fr/~pierre.colmez/iwasawa-deRham.pdf"
+fetched_from = "https://webusers.imj-prg.fr/~pierre.colmez/iwasawa-deRham.pdf"
+fetched_at = "2026-12-02T08:27:16Z"
+sha256 = "8a454d9e6969a4c2e1b259d276af06ecf7445ef0fe066aa25bd7d8d698893f3e"
+licence_class = "author-page"
+status = "certified"
+accessed = "2026-12-02"
+cited_for = ["4.1"]
