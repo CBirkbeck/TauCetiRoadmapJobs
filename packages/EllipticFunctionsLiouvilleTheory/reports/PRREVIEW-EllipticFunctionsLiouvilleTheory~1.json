@@ -1,0 +1,16 @@
+{
+ "review": {
+  "status": "needs_changes",
+  "reviewer": "independent-review-PRREVIEW-EllipticFunctionsLiouvilleTheory~1",
+  "head": "c446a5b89abe3a97f0858a9da5ba63f53d76ce59",
+  "pr": 3469,
+  "folder": "EllipticFunctionsLiouvilleTheory",
+  "date": "2026-12-02",
+  "findings": 1,
+  "blocking": 1,
+  "corrections": 1,
+  "format_notes": 1,
+  "notes": "Full review. Adversarial pass over all 30 declarations with degenerate cases; every numerical Check of the README recomputed from theta series in double precision and found to agree. Suggested.lean elaborated (exit 0, 25 sorry warnings only); one-tactic probe closed none of the 25 theorems; #check of all 30 signatures agrees with the README. 19 library declarations opened at the pins; 7 cross-roadmap citations resolved on main; dependency check 0 problems; automatic checks all passed; no change outside the folder. Finding R01: five Tau Ceti files cited as formalized are absent at the pinned Tau Ceti 2fd255d (present on Tau Ceti main). Seeded source sample (13 sections) not verifiable: none of the six cited books could be read through the sources service.",
+  "text": "ef09d9c1f642f345"
+ }
+}
