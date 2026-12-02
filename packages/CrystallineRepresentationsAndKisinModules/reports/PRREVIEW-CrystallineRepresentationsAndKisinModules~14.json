@@ -1,0 +1,28 @@
+{
+ "review": {
+  "status": "accepted",
+  "reviewer": "independent-review-PRREVIEW-CrystallineRepresentationsAndKisinModules~14",
+  "head": "06d5fffb6e70d1bf6ac31f14a97bc196e4900541",
+  "pr": 3415,
+  "folder": "ShortGRH/CrystallineRepresentationsAndKisinModules",
+  "date": "2026-12-02",
+  "findings": 0,
+  "blocking": 0,
+  "corrections": 1,
+  "format_notes": 1,
+  "notes": "review of the change against main: 49 changed lines since 3bbfe1e. Every changed passage read against the definition of N(L) in 5.6, 5.1 (c), 5.8, 5.9 and the formal proof's declarations at its cited commit (Kisin/Modules.lean, FrameTheorem.lean, KummerChartDeRham.lean); seeded targets 5.1 and 5.8 checked, the other thirteen lie in untouched text; citations of the retitled sections resolved on main, at this head and at open heads; automatic checks all passed; depcheck 0 problems; Suggested.lean elaborates with no message (no declaration). One small correction (titles still name Kisin modules), one format note on untouched text; folder rename left to the human reviewers.",
+  "text": "e2c4909dac621f2e",
+  "carried": {
+   "from": "06d5fffb6e70d1bf6ac31f14a97bc196e4900541",
+   "head": "c52730107772a8838ac576c6c2e9b0fe2d5b1568",
+   "findings": 1,
+   "lines": 4,
+   "folders": [
+    "ShortGRH/CrystallineRepresentationsAndKisinModules"
+   ],
+   "corrections": true,
+   "outside": true,
+   "onto": "cd6473b743f31efc57f76cd398a06e6efd36d692"
+  }
+ }
+}
