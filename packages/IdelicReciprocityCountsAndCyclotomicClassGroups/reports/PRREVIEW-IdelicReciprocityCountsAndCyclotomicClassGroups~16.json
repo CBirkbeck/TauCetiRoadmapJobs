@@ -1,0 +1,16 @@
+{
+ "review": {
+  "status": "accepted",
+  "reviewer": "independent-review-PRREVIEW-IdelicReciprocityCountsAndCyclotomicClassGroups~16",
+  "head": "fc041d6a438bfa377250557421ac61633f4a3f69",
+  "pr": 3429,
+  "folder": "ShortGRH/IdelicReciprocityCountsAndCyclotomicClassGroups",
+  "date": "2026-12-02",
+  "findings": 0,
+  "blocking": 0,
+  "corrections": 1,
+  "format_notes": 1,
+  "notes": "incremental re-review of 6 changed lines since e5bfa10: the rewritten sentences of the Layer 5 introduction read against CrystallineRepresentationsAndKisinModules §3.1 and §7.2(g) and PadicPeriodRings §4.3 at this head, and against 5.1, 5.2 and 11.2; the four small corrections of the previous review are repaired; the description checked against the head; none of the fifteen sampled targets lies in the changed passages; automatic checks all passed, depcheck 0 problems, Suggested.lean elaborates with no output (it declares nothing).",
+  "text": "746c89d4469eecf4"
+ }
+}
