@@ -9,8 +9,8 @@
   "findings": 0,
   "blocking": 0,
   "corrections": 0,
-  "format_notes": 1,
-  "notes": "incremental re-review of 10 changed lines since 605a7d6. Checked: the previous small correction (scope sentence of Layer 10 item 3) and format note (module docstring on the dihedral group-algebra presentation), both repaired; the new sentence against ES20 Propositions 5.2, 6.2 and Examples 8.2-8.4 with dimensions recomputed for Lambda(2,1,b), Gamma(1,1,1), Omega(1,1,1); the four Mathlib carriers named in the docstring opened at the pin; no sampled section is changed by the diff; all automatic checks passed; dependency check 0 problems; Suggested.lean elaborates with nine sorry warnings only; title and description agree with the head; nothing changed outside the folder.",
+  "format_notes": 0,
+  "notes": "incremental re-review of 10 changed lines since 605a7d6: the previous C01 and N01 are both repaired; the new sentence of Layer 10 item 3 checked on Λ(2,1,b), Γ(1,1,1), Ω(1,1,1) (dimensions 11, 18, 12 from ES20 Examples 8.2–8.4); the four Mathlib carriers named in the module docstring opened at the pin; no Lean statement changed; all automatic checks passed, depcheck 0 problems, Suggested.lean elaborates with nine sorry warnings only; title and description agree with the head; no seeded-sample section changed.",
   "text": "9d21bcff70558b20"
  }
 }
