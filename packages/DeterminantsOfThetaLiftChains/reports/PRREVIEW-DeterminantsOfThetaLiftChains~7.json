@@ -1,0 +1,16 @@
+{
+ "review": {
+  "status": "accepted",
+  "reviewer": "independent-review-PRREVIEW-DeterminantsOfThetaLiftChains~7",
+  "head": "06d5fffb6e70d1bf6ac31f14a97bc196e4900541",
+  "pr": 3415,
+  "folder": "ShortGRH/DeterminantsOfThetaLiftChains",
+  "date": "2026-12-02",
+  "findings": 0,
+  "blocking": 0,
+  "corrections": 0,
+  "format_notes": 0,
+  "notes": "review of the change against main: 14 changed lines since 3bbfe1e. Checked: the renaming in 5.9 (method and Needs line) against the retitled WeilRepresentationsOnBanachSpacesOfData 7.4 (c) and 6.8 (c) at this head; 5.9, the one sample target in the change, against [ShortProof] at commit 72fead1 (DiagonalTurns.lean: both outer steps of a diagonal turn apply seesaw_periods; (a) and (b) match exists_transfersPeriods_of_turn and exists_transfersPeriods_first_last, factor vectorCountBound = #R^(2 n_m)), with degenerate cases m = 0, 1, 2 and the modulus equal to O_E; the four cited formal declarations of Seesaw.lean and Flip.lean; the README at the merge base against the head (6 layers, no heading or id changed); no other use of the old name; none of the 15 headings the pull request retitles is cited here; the pull-request text against the diff. Automatic checks: the build passes (Suggested.lean elaborates with no output and declares nothing), the dependency check reports 0 problems, and the one form scan (TeX syntax at line 329) is a false positive: a code span continued from line 328. Overlaps: none; the proportionality of periods is owned only by WeilRepresentationsOnBanachSpacesOfData 7.4 (c). One scope fact for the human reviewers: the main source is an unpublished formal proof.",
+  "text": "e2c4909dac621f2e"
+ }
+}
