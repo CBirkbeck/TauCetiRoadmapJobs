@@ -1,0 +1,27 @@
+{
+ "review": {
+  "status": "accepted",
+  "reviewer": "independent-review-PRREVIEW-ThetaLiftChainsAndTheSeesawIdentity~16",
+  "head": "cd6473b743f31efc57f76cd398a06e6efd36d692",
+  "pr": 3415,
+  "folder": "ShortGRH/ThetaLiftChainsAndTheSeesawIdentity",
+  "date": "2026-12-02",
+  "findings": 0,
+  "blocking": 0,
+  "corrections": 1,
+  "format_notes": 2,
+  "notes": "review of the change against main: 64 changed lines since 3bbfe1e. Checked: every changed passage (3.20 renamed the chain identity, 3.19 the tensor of evaluated data, 3.18 and Layer 3 retitled, the Origin lines of 3.12 and 3.19) against the formal proof's SeesawIdentity.lean, GoodDatum.lean and PoincareMap.lean at commit 72fead1; seeded targets 3.12 and 2.19 (the others lie in untouched, unaffected text); citations of the renamed sections in the family; the layers of the README on main (4 kept, 5 headings retitled, none removed); the description's counts. The folder is unchanged since the previously reviewed head 06d5fff. Automatic checks all passed; dependency check 0 problems; Suggested.lean elaborates with no message (it declares nothing). One small correction (the name of the 3.19 tensor also fits the term of 3.12), still open from the previous review, and two format notes on untouched text; none blocking.",
+  "text": "e23db95443af5b16",
+  "carried": {
+   "from": "cd6473b743f31efc57f76cd398a06e6efd36d692",
+   "head": "57ba2ea2ff5f173cbbf35d13d2cdc2af070d6db8",
+   "findings": 1,
+   "lines": 4,
+   "folders": [
+    "ShortGRH/ThetaLiftChainsAndTheSeesawIdentity"
+   ],
+   "corrections": true,
+   "onto": "8efe9d53b71824c2c7e0b17974f5a594c3086a26"
+  }
+ }
+}
