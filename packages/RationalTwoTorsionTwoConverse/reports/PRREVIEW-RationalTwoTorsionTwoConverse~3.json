@@ -1,0 +1,16 @@
+{
+ "review": {
+  "status": "accepted",
+  "reviewer": "independent-review-PRREVIEW-RationalTwoTorsionTwoConverse~3",
+  "head": "cb18cce68a910dc8bdba50ae865ed502008be950",
+  "pr": 3403,
+  "folder": "RationalTwoTorsionTwoConverse",
+  "date": "2026-12-02",
+  "findings": 0,
+  "blocking": 0,
+  "corrections": 3,
+  "format_notes": 1,
+  "notes": "Full re-review. Previous R01 (two unstated requests to HalfIntegralWeightModularForms) repaired; previous C01, C02, N01-N03 repaired. Sample: the 15 seeded targets (0.6, 1.3, 2.3, 3.5, 3.12, 4.1, 5.4, 5.6, 6.2, 6.3, 6.10, 8.8, 8.9, 9.3, 9.5) read against the OpenAI preprint at their locators, plus 6 others and Jetchev-Kane Lemma 2.2; all agree except one section number (C02) and one page (N01). Adversarial table of 31 rows with computed values. 22 Tau Ceti and 7 Mathlib declarations opened at the pins. Automatic checks all passed; dependency check 0 problems, no change outside the folder; Suggested.lean elaborates with seven sorry warnings only; one-tactic probe closes nothing. Three small corrections (three stale section pointers in the routes of 1.1 and 8.1; a wrong preprint section in the locator of 5.4; the description omits the nine requests to roadmaps on main) and one format note. Waldspurger 1981 not readable legally; scope, licence and the supplier requests left to the human reviewers.",
+  "text": "e36b94be06d93612"
+ }
+}
