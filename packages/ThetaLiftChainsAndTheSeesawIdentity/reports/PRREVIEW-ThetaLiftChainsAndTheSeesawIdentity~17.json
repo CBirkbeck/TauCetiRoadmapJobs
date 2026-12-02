@@ -1,0 +1,16 @@
+{
+ "review": {
+  "status": "accepted",
+  "reviewer": "independent-review-PRREVIEW-ThetaLiftChainsAndTheSeesawIdentity~17",
+  "head": "14d8d671bc12e902d9c8bc27382a5cc4cdad90e4",
+  "pr": 3415,
+  "folder": "ShortGRH/ThetaLiftChainsAndTheSeesawIdentity",
+  "date": "2026-12-02",
+  "findings": 0,
+  "blocking": 0,
+  "corrections": 0,
+  "format_notes": 2,
+  "notes": "incremental re-review of 4 changed lines since cd6473b: the renaming of the 3.19 object to 'the cut sum of evaluated data' (heading and defining sentence) checked against SeesawIdentity.lean of [ShortProof] at commit 72fead1 (seesawDatum = cutSum of evaluatedTensor; bounds B^{2m}, B^{2rho+2}); previous C01 repaired, N01 and N02 carried as format notes on untouched text; title and description read against the head and the diff against main (15 retitled headings, 5 Lean files with docstring changes only, 4 index passages, no declaration changed): no contradiction; seeded sample checked where it meets the change (3.12); automatic checks all passed; dependency check 0 problems; Suggested.lean elaborates with exit 0 and no message.",
+  "text": "fbfc73035ac3df06"
+ }
+}
