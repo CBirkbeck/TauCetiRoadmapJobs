@@ -1,0 +1,16 @@
+{
+ "review": {
+  "status": "needs_changes",
+  "reviewer": "independent-review-PRREVIEW-MarcinkiewiczSpaces~3",
+  "head": "ad57557a0632f4cc7464b567718c6cac873b144b",
+  "pr": 3474,
+  "folder": "MarcinkiewiczSpaces",
+  "date": "2026-12-03",
+  "findings": 1,
+  "blocking": 1,
+  "corrections": 5,
+  "format_notes": 3,
+  "notes": "Full review of a repaired head. All five findings of the previous review are repaired. One finding (P2): the finite-measure-class measure algebra of 4.8 is already owned by BochnerSpaces 3.3 on main and its separability is a Mathlib instance. Sample: all 15 seeded targets recomputed; 9 locators of de Pagter-Sukochev checked against the text (8 exact, Lemma 5.5(i) weaker than the statement); the 27 thesis locators are not verifiable (no legal copy). Dependency check: 0 problems. Suggested.lean elaborates with 12 sorry warnings only; one-tactic probe closes nothing. Automatic checks: the Mathlib submodule imports are a format note; the missing Eberlein-Smulian name is a false positive.",
+  "text": "a07fc6eb5ae1a5d9"
+ }
+}
