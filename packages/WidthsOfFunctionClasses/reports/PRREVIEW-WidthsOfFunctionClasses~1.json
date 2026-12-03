@@ -1,0 +1,16 @@
+{
+ "review": {
+  "status": "accepted",
+  "reviewer": "independent-review-PRREVIEW-WidthsOfFunctionClasses~1",
+  "head": "e51db02b285f61a492612e661a699517506d6ad0",
+  "pr": 3500,
+  "folder": "WidthsOfFunctionClasses",
+  "date": "2026-12-03",
+  "findings": 0,
+  "blocking": 0,
+  "corrections": 5,
+  "format_notes": 4,
+  "notes": "Full review. Seeded sample (1.1, 1.4, 2.0-2.6, 3.0-3.4, 4.1) and every other statement recomputed on small and degenerate instances; Checks reproduced numerically. Dung-Temlyakov-Ullrich read in the arXiv version (13 locators, statements agree; book pages not checkable); Pinkus 1985 and Foucart-Rauhut 2013 are paywalled and their 22 locators were not verified against the text. All supplier citations resolved on main or at open heads; dependency check 0 problems; automatic checks all passed; Suggested.lean elaborates with 18 sorry only; one-tactic probe closed 0 of 18; signatures compared, no lost binder.",
+  "text": "02111148fc16fe32"
+ }
+}
