@@ -1,0 +1,16 @@
+{
+ "review": {
+  "status": "accepted",
+  "reviewer": "independent-review-PRREVIEW-SplineApproximationAndTotalPositivity~2",
+  "head": "d9ecc2aec17439623f6fbd3783a79ab24485fe9b",
+  "pr": 3499,
+  "folder": "SplineApproximationAndTotalPositivity",
+  "date": "2026-12-03",
+  "findings": 0,
+  "blocking": 0,
+  "corrections": 2,
+  "format_notes": 1,
+  "notes": "Full re-review. Previous finding R01 (modulus form of Jackson only for p = infinity) and the two corrections and three format notes are repaired. Sample: all fifteen targets 1.1-6.3; no source text readable legally (Schumaker, DeVore-Lorentz, Wahba, Eubank), so 0 of 75 locators checked against text; every statement checked by argument and every numerical Check recomputed exactly (228480 Boehm cases, 291312 minors, 30240 expansions, smoothing-spline values for m = 1, 2, 3), Steklov-mean route and its Checks verified by hand. Suggested.lean elaborates with 17 sorry warnings only; one-tactic probe closes none. Dependency check: 0 problems. Automatic checks all passed. Two small corrections (Mathlib declarations named for the Steklov route; guide to the build against the Needs lines), one format note (reference list).",
+  "text": "a921055fadfed103"
+ }
+}
