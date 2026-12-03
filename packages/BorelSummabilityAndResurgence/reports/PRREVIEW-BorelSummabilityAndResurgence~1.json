@@ -1,0 +1,16 @@
+{
+ "review": {
+  "status": "needs_changes",
+  "reviewer": "independent-review-PRREVIEW-BorelSummabilityAndResurgence~1",
+  "head": "a7088075d68fca06e5233f6b272ebf21a9a13200",
+  "pr": 3489,
+  "folder": "BorelSummabilityAndResurgence",
+  "date": "2026-12-03",
+  "findings": 1,
+  "blocking": 1,
+  "corrections": 5,
+  "format_notes": 3,
+  "notes": "Full review. One P2: the Malgrange-Ramis characterization of 5.3 does not tie the cochain to the series. Seeded sample (15 targets) and all 22 Lean theorems checked by computation; statements compared with the HAL preprints of Loday-Richaud and Delabaere (printed page and item numbers of the Springer volumes not verifiable). Suggested.lean elaborates with 22 sorry warnings and no error; one-tactic probe closes nothing; dependency check 0 problems; no change outside the folder; AsymptoticExpansions 4.3 resolved on main; sibling IrregularSingularitiesOfLinearSystems read at its head. One automatic form check set aside (section comment over the #check lines).",
+  "text": "8a97ce00d378f710"
+ }
+}
