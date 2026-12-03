@@ -1,0 +1,16 @@
+{
+ "review": {
+  "status": "needs_changes",
+  "reviewer": "independent-review-PRREVIEW-BienaymeGaltonWatsonTrees~1",
+  "head": "a7c61de986391b6740336a88384b2008db629334",
+  "pr": 3511,
+  "folder": "BienaymeGaltonWatsonTrees",
+  "date": "2026-12-03",
+  "findings": 2,
+  "blocking": 2,
+  "corrections": 5,
+  "format_notes": 2,
+  "notes": "Full review. R01 (P1): bgwLaw_vertexCount_ne_zero binds j in ℕ∞, so its second conjunct says P(|T| = ∞) ≠ 0, false for every critical law. R02 (P2): the nested-list PlaneTree and its induction principle are also built by the open roadmap WellQuasiOrdersAndKruskal 1.1, uncited. Sample: all 15 seeded targets recomputed; 63 locators read in AD, J, JF, LG, N, K, LP (the two LP page numbers differ from the online version read); Pitman could not be fetched (not verifiable, each statement has a second locator that was read). Suggested.lean elaborates with sorry only; 22 signatures compared with the README; one-tactic probes run (BorelSpace closes by instance search). All supplier citations and 33 library declarations resolve at the pins; dependency check 0 problems. Automatic checks: two set aside as false positives (a code span broken across lines; external library names in the Prior work table), the import of two other roadmaps' modules kept as a format note.",
+  "text": "3ebe81e7531368ab"
+ }
+}
