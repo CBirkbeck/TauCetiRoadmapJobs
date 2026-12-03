@@ -1,0 +1,16 @@
+{
+ "review": {
+  "status": "accepted",
+  "reviewer": "independent-review-PRREVIEW-InfiniteVolumeGibbsPointProcesses~4",
+  "head": "b2dc0daa8ab5d9b862d11b7e97a72efa7ff7e2e5",
+  "pr": 3441,
+  "folder": "InfiniteVolumeGibbsPointProcesses",
+  "date": "2026-12-03",
+  "findings": 0,
+  "blocking": 0,
+  "corrections": 2,
+  "format_notes": 0,
+  "notes": "Full re-review. The 2 findings and 5 corrections of the previous review are repaired. All 15 sampled targets and every theorem of Suggested.lean went through the adversarial pass (E 0, z = 0, beta = 0, hard rods, Widom-Rowlinson boundary case, numerical Checks recomputed); 38 locators of Dereudre (arXiv v2) and 1 of Calka (HAL) read at the text; Daley and Vere-Jones (uncertified), Georgii, Chiu-Stoyan-Kendall-Mecke and Moller-Waagepetersen not readable. Suggested.lean elaborates with 35 sorry warnings only; one-tactic probe closes none; 30 local copies and 7 instances identical to the suppliers on main; dependency check 0 problems; all cross-roadmap citations resolved on main. One automatic check set aside as a false positive (a file path of the prior formalisation containing a dropped roadmap name). Two small corrections: routes of 3.3 are for atomless Lebesgue measure while the statements include d = 0; the Summary's J-function identity omits rho in (0, infinity).",
+  "text": "7bb91bfe909ab4b1"
+ }
+}
