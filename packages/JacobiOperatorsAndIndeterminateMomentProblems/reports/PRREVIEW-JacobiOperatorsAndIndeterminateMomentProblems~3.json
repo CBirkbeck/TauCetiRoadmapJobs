@@ -1,0 +1,16 @@
+{
+ "review": {
+  "status": "accepted",
+  "reviewer": "independent-review-PRREVIEW-JacobiOperatorsAndIndeterminateMomentProblems~3",
+  "head": "16021d34173acfd6e67b6d24e42beaf9bf8e8fcf",
+  "pr": 3487,
+  "folder": "JacobiOperatorsAndIndeterminateMomentProblems",
+  "date": "2026-12-03",
+  "findings": 0,
+  "blocking": 0,
+  "corrections": 0,
+  "format_notes": 0,
+  "notes": "incremental re-review of 42 changed lines since 46d5b1f. The previous review had no finding; its two small corrections (the spectral-measure item of the module docstring, the unneeded positivity hypothesis in firstKind_eq_monicThreeTerm and abs_le_of_norm_jacobiMin_le) are repaired. Recomputed: the monic form for every real a (induction with 0⁻¹ = 0, the two README examples, 2000 exact random cases with zeros, n ≤ 8), the converse bound of 2.5 from ‖T eₙ‖², the sign of the resolvent against SelfAdjointSpectralTheory SA-E05 and SA-E44 on main. Suggested.lean elaborates with 30 sorry warnings and nothing else; the two restated signatures were #checked and probed with one tactic (neither closes). Dependency check: 0 problems. One automatic form check (a section comment over the #check lines) set aside as a false positive. No source text of the cited books is legally readable; the change adds no locator. Title and description agree with the head.",
+  "text": "e355f4c89ec30e87"
+ }
+}
