@@ -1,0 +1,16 @@
+{
+ "review": {
+  "status": "accepted",
+  "reviewer": "independent-review-PRREVIEW-MarcinkiewiczSpaces~4",
+  "head": "8f9ed7d0c5962d8313c3d0999cd95043dececff1",
+  "pr": 3474,
+  "folder": "MarcinkiewiczSpaces",
+  "date": "2026-12-03",
+  "findings": 0,
+  "blocking": 0,
+  "corrections": 0,
+  "format_notes": 1,
+  "notes": "incremental re-review of 121 changed lines since ad57557. R01 repaired (4.8 cites BochnerSpaces 3.3 and Mathlib isSeparable_of_sigmaFinite, both opened); C01-C05, N02, N03 repaired; N01 (Mathlib submodule imports) remains a format note. Changed passages recomputed: layer cake and truncation for arbitrary measures (infinite-mass point, t = 0, infinite threshold), endpoint gaps for every dilation, finiteness and band matching in 4.1, the sigma-finite classification. Sample: seeded targets checked where they fall in the diff (1.2, 2.4, 3.4, 4.1); 2 dPS locators read; thesis locators not verifiable. Dependency check 0 problems; Suggested.lean elaborates with 12 sorry warnings only; one-tactic probe closes none of the three restated theorems. Automatic checks: import form is the format note; the Eberlein-Smulian name is a false positive.",
+  "text": "26644f841af67037"
+ }
+}
