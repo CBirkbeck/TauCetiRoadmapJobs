@@ -1,0 +1,16 @@
+{
+ "review": {
+  "status": "accepted",
+  "reviewer": "independent-review-PRREVIEW-AnalyticCombinatoricsSingularityAnalysis~2",
+  "head": "d65d3a1831ad30d72e057ab47a8a91115f18b677",
+  "pr": 3472,
+  "folder": "AnalyticCombinatoricsSingularityAnalysis",
+  "date": "2026-12-03",
+  "findings": 0,
+  "blocking": 0,
+  "corrections": 0,
+  "format_notes": 2,
+  "notes": "incremental re-review of 53 changed lines since aa8af75. Checked: the previous review's three small corrections and two format notes (all repaired); the corrected path of the 4.2 proof route, recomputed and read against Flajolet-Sedgewick pp. 421-422; the footnote citation of 2.1 against p. 381; the new supplier citation AsymptoticExpansions 13.3 resolved on main and at both open revisions and recomputed at alpha = -2; the new library claims opened at the pins (Mathlib RadiusLiminf.lean:66, Tau Ceti Laurent/Basic.lean, PowerSeries/Radius.lean:189); the pull request text against the head. Automatic checks all passed; dependency check 0 problems, no UPWARD or CYCLE; Suggested.lean elaborates with 25 sorry warnings only, no set_option. One sentence about Tau Ceti revisions later than the pin could not be verified. Two format notes, none blocking.",
+  "text": "7850713e028e12bb"
+ }
+}
