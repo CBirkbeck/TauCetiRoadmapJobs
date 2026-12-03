@@ -1,0 +1,16 @@
+{
+ "review": {
+  "status": "accepted",
+  "reviewer": "independent-review-PRREVIEW-EquivalenceOfGaussianMeasuresAndInfillAsymptotics~2",
+  "head": "b340f2801b93b05d6bc877581fa93d70cde2fe57",
+  "pr": 3450,
+  "folder": "EquivalenceOfGaussianMeasuresAndInfillAsymptotics",
+  "date": "2026-12-03",
+  "findings": 0,
+  "blocking": 0,
+  "corrections": 3,
+  "format_notes": 2,
+  "notes": "incremental re-review of 98 changed lines since a64092b. R01 and R02 of the previous review are repaired: the lattice theorem of 6.2 with the alias hypothesis was proved in outline and its counterexample Check recomputed (1.397, 1.416, 1.425, 1.422, 1.429); the measurability control of 6.1 recomputed. Seeded sample checked where it falls in the changed passages (6.2, 7.3). Automatic checks pass except the choice-defined gaussianFieldLaw (small correction C03); depcheck 0 problems; Suggested.lean elaborates with 26 sorry warnings and no error; one-tactic probe on the changed theorem closes nothing. Pull request text agrees with the head. Stein (1999) remains unreadable (left to the human reviewers).",
+  "text": "e7f70ce13e805be4"
+ }
+}
