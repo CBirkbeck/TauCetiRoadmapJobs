@@ -1,0 +1,16 @@
+{
+ "review": {
+  "status": "accepted",
+  "reviewer": "independent-review-PRREVIEW-InfinitelyDivisibleLawsAndTriangularArrays~5",
+  "head": "195fd2f43aa97aae3ecaf9593c1a4d3800cb35b7",
+  "pr": 3509,
+  "folder": "InfinitelyDivisibleLawsAndTriangularArrays",
+  "date": "2026-12-03",
+  "findings": 0,
+  "blocking": 0,
+  "corrections": 1,
+  "format_notes": 0,
+  "notes": "review of the change against main: 324 changed lines since 4fb50d2. Checked: every statement, proof route, Check and example of the new section 6.4 recomputed (adversarial table with values, including the headline without measurability of L and the Hamel-basis counterexample); Flajolet-Sedgewick Theorem VI.13 read at p. 435 (Korevaar and Resnick paywalled, not verifiable); 11 pinned declarations opened; 6 cross-roadmap citations resolved on main; dependency check 0 problems; automatic checks all passed; Suggested.lean elaborates with 55 sorry warnings only; signatures of the 5 new declarations compared with the README; one-tactic probe closes none; pull request text agrees with the head. None of the seeded sample's sections lies in the changed or affected text. One small correction (prose API of the mass function), no format note.",
+  "text": "15f862ed0e5da949"
+ }
+}
