@@ -1,0 +1,16 @@
+{
+ "review": {
+  "status": "needs_changes",
+  "reviewer": "independent-review-PRREVIEW-MarcinkiewiczSpaces~2",
+  "head": "c6226a7641a588f9f18a2c13d6e5e8066d2bb7c7",
+  "pr": 3474,
+  "folder": "MarcinkiewiczSpaces",
+  "date": "2026-12-03",
+  "findings": 5,
+  "blocking": 5,
+  "corrections": 6,
+  "format_notes": 3,
+  "notes": "Full re-review. Previous findings R01-R03 repaired. Every statement of the README and all 14 theorems of Suggested.lean recomputed (table of 24 rows); 6 locators of de Pagter-Sukochev checked against the text; thesis, Lotz, Kuehn and Meyer-Nieberg not readable. Suggested.lean elaborates with sorry warnings only; one-tactic probe closes nothing; dependency check clean (0 problems). New: one false Layer 4 lemma (P1), an inverted formula in the Lotz application, a missing sigma-finiteness hypothesis, and two objects already owned on main (SchattenClassesAndSchurMultipliers 7.1, VonNeumannAlgebras Layer 2). Two automatic-check leads set aside as false positives.",
+  "text": "a07fc6eb5ae1a5d9"
+ }
+}
