@@ -1,0 +1,16 @@
+{
+ "review": {
+  "status": "accepted",
+  "reviewer": "independent-review-PRREVIEW-SingularPerturbationOfODEs~3",
+  "head": "0b1bf3350b74cb38d66d1c9c0cfc2c2097955a03",
+  "pr": 3490,
+  "folder": "SingularPerturbationOfODEs",
+  "date": "2026-12-03",
+  "findings": 0,
+  "blocking": 0,
+  "corrections": 1,
+  "format_notes": 0,
+  "notes": "Full re-review. The four findings, two corrections and one format note of the previous review are repaired. All 15 sampled targets and every headline recomputed (adversarial table with values); the new Markus-Yamabe and boundary-value Checks reproduced numerically; Suggested.lean elaborates with 26 sorry warnings only; #check on all 33 declarations; one-tactic probe closes none; dependency check 0 problems; one automatic form check set aside as a false positive. No source locator could be checked: all seven cited books are paywalled Springer titles (listed under Not verifiable and for the human reviewers).",
+  "text": "f6f33091b8d029ab"
+ }
+}
