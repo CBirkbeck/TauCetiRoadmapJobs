@@ -1,0 +1,16 @@
+{
+ "review": {
+  "status": "accepted",
+  "reviewer": "independent-review-PRREVIEW-SingularPerturbationOfODEs~4",
+  "head": "9a78c400e997a4e90f89845be28cf9e3664f2b2c",
+  "pr": 3490,
+  "folder": "SingularPerturbationOfODEs",
+  "date": "2026-12-03",
+  "findings": 0,
+  "blocking": 0,
+  "corrections": 0,
+  "format_notes": 0,
+  "notes": "incremental re-review of 6 changed lines since 0b1bf33. Checked: the one changed passage (scope sentence on Tau Ceti material, README lines 814-817) against the pinned Tau Ceti 2fd255d (GlobalSolution, DysonSeries, Gronwall, LyapunovPerron/Basic opened); previous small correction C01 repaired, no previous finding; no remaining reference to the removed sentence; pull-request title and description consistent with the head; adversarial rows with computed values for the changed sentence and for norm_exp_add_le; dependency check 0 problems (no UPWARD or CYCLE); lake env lean on Suggested.lean exit 0 with 26 sorry warnings only; automatic checks pass except one form check set aside as a false positive (section comment holding 18 #check lines); no change outside the folder. Seeded sample: no sampled target falls in the changed passage; none of the seven cited books is legally readable, so no locator was compared with a text (reported to the human reviewers).",
+  "text": "8ccf4ef869b474ed"
+ }
+}
