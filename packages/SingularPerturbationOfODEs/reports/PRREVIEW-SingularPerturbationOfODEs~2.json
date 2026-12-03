@@ -1,0 +1,16 @@
+{
+ "review": {
+  "status": "needs_changes",
+  "reviewer": "independent-review-PRREVIEW-SingularPerturbationOfODEs~2",
+  "head": "3df08e09cc78f64c5b29ec12bbb9b4a2f41a76cd",
+  "pr": 3490,
+  "folder": "SingularPerturbationOfODEs",
+  "date": "2026-12-03",
+  "findings": 4,
+  "blocking": 4,
+  "corrections": 2,
+  "format_notes": 1,
+  "notes": "Full re-review. The previous review's R01-R03 are repaired (recomputed). New findings: exists_vasilieva_expansion is false for T < 0 (counterexample computed); the cut-off of the route of 3.5 does not give GlobalSlowFastHyp; the repelling case reverses time in g only; the headline of 4.2 is statable at the pins and absent (statement elaborated on a scratch copy). All 15 sampled targets and every headline passed through the adversarial pass with computed values; numerical Checks recomputed in closed form or by Runge-Kutta. Suggested.lean elaborates with 30 sorry warnings and nothing else; one-tactic probe closes nothing; dependency check 0 problems; no change outside the folder. No source locator was checked against a text: all seven cited books are paywalled (the sources service reports each as uncertified). Automatic checks: pull-request numbers in the README are real (format note); the empty-section report on the #check block is a false positive.",
+  "text": "409528e7bb511e49"
+ }
+}
