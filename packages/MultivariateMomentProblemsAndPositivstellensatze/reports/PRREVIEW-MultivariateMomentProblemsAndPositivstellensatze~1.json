@@ -1,0 +1,16 @@
+{
+ "review": {
+  "status": "needs_changes",
+  "reviewer": "independent-review-PRREVIEW-MultivariateMomentProblemsAndPositivstellensatze~1",
+  "head": "44e634e1fed48f7e2a5a1ae35763a4e67ee3ca41",
+  "pr": 3501,
+  "folder": "MultivariateMomentProblemsAndPositivstellensatze",
+  "date": "2026-12-03",
+  "findings": 1,
+  "blocking": 1,
+  "corrections": 5,
+  "format_notes": 4,
+  "notes": "Full review. All 22 theorems and 17 definitions of Suggested.lean recomputed on degenerate instances (table in the report); every README Check recomputed. Seeded sample of 15 targets: the two cited books (Schmudgen 2017, Lasserre 2010) are paywalled and unreadable, so no page locator was verified; 10 statements were compared with Schmudgen's arXiv lectures (arXiv:2008.12698), which confirm the book's numbers 12.45, 14.6, 17.29, 17.34, 17.37, 17.38. 16 pinned declarations opened; 13 cross-roadmap citations resolved; dependency check 0 problems; Suggested.lean elaborates with 22 sorry warnings and nothing else. The automatic checks' one hit (a section comment heading only #check lines) is a format note. Finding R01 (P2): the d >= 2 restriction of 5.5-5.6 rests on a false claim about HankelFormsAndRealMomentProblems.",
+  "text": "5ad23eebee5f7c51"
+ }
+}
