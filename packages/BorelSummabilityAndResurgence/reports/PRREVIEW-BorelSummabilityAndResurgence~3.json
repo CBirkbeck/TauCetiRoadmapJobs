@@ -1,0 +1,16 @@
+{
+ "review": {
+  "status": "accepted",
+  "reviewer": "independent-review-PRREVIEW-BorelSummabilityAndResurgence~3",
+  "head": "8f9ca1827a55786b4c9756fb535074357bbf82a1",
+  "pr": 3489,
+  "folder": "BorelSummabilityAndResurgence",
+  "date": "2026-12-03",
+  "findings": 0,
+  "blocking": 0,
+  "corrections": 1,
+  "format_notes": 0,
+  "notes": "incremental re-review of 46 changed lines since d7b0179. Checked: the previous report's two small corrections, format note and question (all repaired; it had no finding); the changed passages of 2.1, 2.6, 5.3, the Mathlib supplier lines and Prior formalization; the new 5.3 hypothesis against the Loday-Richaud HAL preprint; the two Mathlib lemmas and the Tau Ceti contour theorems at the pins; Suggested.lean elaborates with 23 sorry warnings and no error; dependency check 0 problems; no change outside the folder; pull request text agrees with the head. One automatic form check set aside as a false positive. One new small correction (the change of path in the 2.6 route also needs the scalar reduction).",
+  "text": "a4adbb3b9fb60317"
+ }
+}
