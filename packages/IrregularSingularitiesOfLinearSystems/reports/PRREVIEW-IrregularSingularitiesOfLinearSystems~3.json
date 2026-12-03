@@ -1,0 +1,16 @@
+{
+ "review": {
+  "status": "accepted",
+  "reviewer": "independent-review-PRREVIEW-IrregularSingularitiesOfLinearSystems~3",
+  "head": "2b6e9b29d9879050117b59bf3d0bb3eccbb043f3",
+  "pr": 3491,
+  "folder": "IrregularSingularitiesOfLinearSystems",
+  "date": "2026-12-03",
+  "findings": 0,
+  "blocking": 0,
+  "corrections": 0,
+  "format_notes": 0,
+  "notes": "incremental re-review of 11 changed lines since d7f2de6: the change is punctuation in four Checks (1.3, 1.5, 2.1, 2.8) and repairs the previous format note N01; the values of those four Checks were recomputed (table with values); no statement, locator, supplier or Lean declaration changed; dependency check 0 problems; Suggested.lean elaborates with 20 sorry warnings only; the one automatic check that failed (a section comment heading the #check lines) set aside as a false positive; pull-request text agrees with the head; nothing changed outside the folder.",
+  "text": "0f43676bc7addb17"
+ }
+}
