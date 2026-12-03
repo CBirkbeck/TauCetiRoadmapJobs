@@ -1,0 +1,50 @@
+schema = "tauceti-roadmap-sources/v1"
+roadmap = "IrregularSingularitiesOfLinearSystems"
+
+[[source]]
+id = "Sabbah2013"
+authors = "Claude Sabbah"
+title = "Introduction to Stokes structures"
+year = 2009
+venue = "Lecture Notes in mathematics vol. 2060, Springer Verlag, 2012. (Numbering 1.a, 1.b, etc. on the arXiv version changed to 1.1, 1.2, etc. in the published version)"
+doi = "10.1007/978-3-642-31695-1"
+arxiv = "0912.2762v5"
+locator_scheme = "theorem"
+locator = "Theorem 12.5"
+url = "https://arxiv.org/abs/0912.2762v5"
+fetched_from = "https://arxiv.org/pdf/0912.2762v5"
+fetched_at = "2026-12-03T07:26:39Z"
+sha256 = "1bc0b14b82757bd41bc6342077b263c08be8a6d97f2697ba1483eea3d3b7e078"
+licence_class = "open-repository"
+status = "certified"
+accessed = "2026-12-03"
+version_note = "arXiv v5"
+cited_for = ["2.3"]
+
+[[source]]
+id = "Wasow1985"
+authors = "W. Wasow"
+title = "Linear Turning Point Theory"
+year = 1985
+venue = "Applied Mathematical Sciences"
+doi = "10.1007/978-1-4612-1090-0"
+locator_scheme = "theorem"
+locator = "Theorem 3.3-1"
+url = "https://doi.org/10.1007/978-1-4612-1090-0"
+licence_class = "none"
+status = "uncertified"
+version_note = "paywalled; cited by its locator without the text"
+cited_for = ["2.3"]
+
+[[source]]
+id = "LodayRichaud2016"
+locator_scheme = "theorem"
+locator = "Theorem 3.5.6"
+url = "https://hal.science/hal-01011050"
+fetched_from = "https://hal.science/hal-01011050/document"
+fetched_at = "2026-12-03T07:26:54Z"
+sha256 = "3312bf5a7d4d3c7dc78312ab033716ac7f73a4cad56910bb88b58c00d4a013f3"
+licence_class = "open-repository"
+status = "certified"
+accessed = "2026-12-03"
+cited_for = ["4.1"]
