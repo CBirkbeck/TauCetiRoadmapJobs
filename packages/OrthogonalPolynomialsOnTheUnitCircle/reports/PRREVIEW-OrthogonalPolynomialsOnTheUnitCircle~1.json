@@ -1,0 +1,16 @@
+{
+ "review": {
+  "status": "accepted",
+  "reviewer": "independent-review-PRREVIEW-OrthogonalPolynomialsOnTheUnitCircle~1",
+  "head": "44c00fcf47ff605437749a8cb5b5757809f6aaa0",
+  "pr": 3502,
+  "folder": "OrthogonalPolynomialsOnTheUnitCircle",
+  "date": "2026-12-03",
+  "findings": 0,
+  "blocking": 0,
+  "corrections": 1,
+  "format_notes": 1,
+  "notes": "Full review. All 26 Lean statements and their conventions recomputed independently (recursion, norms, Toeplitz determinants, Christoffel-Darboux, Christoffel function, paraorthogonal zeros, CMV factors/basis/characteristic polynomial, Geronimus via the Schur algorithm on power series, exact strong theorem at m = 0, 1, 2); 29 locators of Simon's survey (arXiv:math/0502485v1) read at the text; Golinskii, Khrushchev, Ismail, Nikolski, Boettcher-Silbermann not readable (listed under Not verifiable). Supplier sections of PositiveDefiniteSequencesAndToeplitzForms (main) and NevanlinnaPickInterpolation (open head) resolved; dependency check 0 problems; Suggested.lean elaborates with 26 sorry warnings only; one-tactic probe closes nothing. One automatic form check (section comment over the #check block) set aside. C01: the harmonic-majorant step of 4.3 is on Tau Ceti main, not at the pin.",
+  "text": "6dcc2cfd38634adb"
+ }
+}
