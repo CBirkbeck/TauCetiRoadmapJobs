@@ -1,0 +1,16 @@
+{
+ "review": {
+  "status": "accepted",
+  "reviewer": "independent-review-PRREVIEW-AnalyticCombinatoricsSingularityAnalysis~3",
+  "head": "934d241014f1b671631db043a6b3009877d092b8",
+  "pr": 3472,
+  "folder": "AnalyticCombinatoricsSingularityAnalysis",
+  "date": "2026-12-03",
+  "findings": 0,
+  "blocking": 0,
+  "corrections": 0,
+  "format_notes": 0,
+  "notes": "incremental re-review of 13 changed lines since d65d3a1: both format notes of the previous review (N01, N02) repaired; the two reworded Scope bullets checked at the pins (Tau Ceti Laurent/Basic.lean, PowerSeries/Radius.lean:189, Mathlib RadiusLiminf.lean:66) and recomputed on instances (pole case via AsymptoticExpansions 13.6, alpha = 2 case of 3.3, Cauchy-Hadamard); AsymptoticExpansions 13.6 resolved on main and at both open revisions; seeded sample does not fall in the changed passages; automatic checks all passed; depcheck 0 problems; Suggested.lean elaborates with sorry the only warning (25), no set_option; pull request text agrees with the head; no change outside the folder.",
+  "text": "19b46b4ae53152ec"
+ }
+}
