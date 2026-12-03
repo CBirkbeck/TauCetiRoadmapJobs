@@ -1,0 +1,16 @@
+{
+ "review": {
+  "status": "needs_changes",
+  "reviewer": "independent-review-PRREVIEW-AsymptoticExpansions~16",
+  "head": "44509cf645932a300054b886fc35f7d21cfbad63",
+  "pr": 3508,
+  "folder": "AsymptoticExpansions",
+  "date": "2026-12-03",
+  "findings": 1,
+  "blocking": 1,
+  "corrections": 2,
+  "format_notes": 0,
+  "notes": "review of the change against main: 961 changed lines since 4fb50d2. Checked: every added statement of 4.4a, 5.6-5.9 and 6.3-6.5 recomputed (coefficients in exact arithmetic, numerical Checks by quadrature); the sampled targets 4.4a, 5.6, 5.7 and the affected sentence on 4.4; DLMF 1.14(iii) read at six locators; Tau Ceti and Mathlib declarations opened at the pins; three supplier sections on main resolved; record intact (13 layers, nothing removed); dependency check 0 problems; elaboration 48 sorry warnings only; one-tactic probe closes none of the 9 new theorems. One finding (P2): the Taylor remainder bound in the route of 6.3 omits a constant depending on Q. Two small corrections (two boundary pointers to roadmaps in open pull requests; one carried remark on untouched text). Hormander, Wong, Zworski, Grigis-Sjostrand, Arendt et al. and Cohen could not be read. Automatic TeX-syntax hits set aside as false positives (inside fenced blocks).",
+  "text": "5f4587da9dc8e66e"
+ }
+}
