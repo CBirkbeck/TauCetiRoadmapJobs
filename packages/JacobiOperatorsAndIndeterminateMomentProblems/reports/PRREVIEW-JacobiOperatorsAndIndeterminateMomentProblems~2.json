@@ -1,0 +1,16 @@
+{
+ "review": {
+  "status": "accepted",
+  "reviewer": "independent-review-PRREVIEW-JacobiOperatorsAndIndeterminateMomentProblems~2",
+  "head": "46d5b1f40196cdc18567bfe8a211de25e5481fb2",
+  "pr": 3487,
+  "folder": "JacobiOperatorsAndIndeterminateMomentProblems",
+  "date": "2026-12-03",
+  "findings": 0,
+  "blocking": 0,
+  "corrections": 2,
+  "format_notes": 0,
+  "notes": "Full re-review. Both earlier findings (R01 symmetrization formula of 3.5, R02 junk-value sentence in the module docstring) and all earlier corrections and notes are repaired. All fifteen sampled sections and every headline recomputed (adversarial table with values); numerical Checks reproduced, including the new Gaussian non-summability Check. Suggested.lean elaborates with 30 sorry warnings and no other message; one-tactic probe closes none of the 30 theorems; no variable lines. Dependency check: 0 problems, no UPWARD or CYCLE line; nothing changed outside the folder. Supplier citations resolved on main (SpecialFunctionsOrthogonalPolynomialsGeneral, UnboundedOperators, SelfAdjointSpectralTheory) and library declarations opened at the pins. The four cited books are not legally readable: page locators unverified; fourteen statements compared with Simon 1998 and Schmudgen's arXiv lectures, three Schmudgen 2017 theorem numbers confirmed through the latter, chapter page ranges through Crossref. One automatic form check set aside as a false positive (section comment over the #check lines). Left to humans: wording and section-level arrangement against Schmudgen 2017; comparison with lean-CKMA.",
+  "text": "e355f4c89ec30e87"
+ }
+}
