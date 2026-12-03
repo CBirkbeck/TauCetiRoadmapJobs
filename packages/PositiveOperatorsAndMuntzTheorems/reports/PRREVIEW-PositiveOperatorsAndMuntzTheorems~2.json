@@ -1,0 +1,16 @@
+{
+ "review": {
+  "status": "accepted",
+  "reviewer": "independent-review-PRREVIEW-PositiveOperatorsAndMuntzTheorems~2",
+  "head": "f5ab08d35941f3b579221690a1e9640af68ea972",
+  "pr": 3468,
+  "folder": "PositiveOperatorsAndMuntzTheorems",
+  "date": "2026-12-03",
+  "findings": 0,
+  "blocking": 0,
+  "corrections": 1,
+  "format_notes": 0,
+  "notes": "incremental re-review of 132 changed lines since 27e08fa. Checked: the new headline det_gram_sumElim_eq_mul_infDist_sq of 5.2 (four computed instances, Schur-complement route, Mathlib inputs opened at the pin, one-tactic probe fails, elaborated type against the README), the new route of the pointwise form of 2.3 (endpoints and interior), the reworded 1.4 attribution and Scope bullets, the earlier corrections C01 (partly repaired, raised again as a small correction), C02, N01, N02 (repaired) and both questions (answered). Automatic checks all passed; elaboration gives 31 sorry warnings and nothing else; dependency check 0 problems; nothing changed outside the folder; the pull request's text agrees with the head. No cited source is legally readable, so no locator of the sample was checked against a text.",
+  "text": "6f87db10b7b32993"
+ }
+}
