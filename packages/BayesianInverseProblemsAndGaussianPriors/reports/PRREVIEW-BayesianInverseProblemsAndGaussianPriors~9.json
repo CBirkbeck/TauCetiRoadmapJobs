@@ -1,0 +1,16 @@
+{
+ "review": {
+  "status": "needs_changes",
+  "reviewer": "independent-review-PRREVIEW-BayesianInverseProblemsAndGaussianPriors~9",
+  "head": "fddcee8a67b72c179c50a8495955ae9ad4700f19",
+  "pr": 3261,
+  "folder": "BayesianInverseProblemsAndGaussianPriors",
+  "date": "2026-12-03",
+  "findings": 1,
+  "blocking": 1,
+  "corrections": 0,
+  "format_notes": 0,
+  "notes": "incremental re-review of 46 changed lines since d77f4dc (README only). Checked: the new Shiryaev sentence of 1.2 against the section's own Checks (R01, P2: 'equivalent or mutually singular' is false for one-sided factors; counterexample computed); the six relinked citations and the rewritten supplier contract against RegularizationOfLinearIllPosedProblems 4.1 on main (agree; scalar instances computed); the renamed heading (no anchor cited); the pull request's description against the head (agrees). Previous format note N01 repaired. Shiryaev's book is paywalled and was not read. Automatic checks rerun: all pass; dependency check with the candidate order: 0 problems; Suggested.lean elaborates with 25 sorry warnings and no error.",
+  "text": "9f8967b66da56458"
+ }
+}
