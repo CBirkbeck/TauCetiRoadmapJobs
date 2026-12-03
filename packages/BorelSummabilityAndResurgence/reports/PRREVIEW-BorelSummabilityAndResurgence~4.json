@@ -1,0 +1,16 @@
+{
+ "review": {
+  "status": "accepted",
+  "reviewer": "independent-review-PRREVIEW-BorelSummabilityAndResurgence~4",
+  "head": "343fdbe6196a72ef7a90b5e37ec601d8e6a6479d",
+  "pr": 3489,
+  "folder": "BorelSummabilityAndResurgence",
+  "date": "2026-12-03",
+  "findings": 0,
+  "blocking": 0,
+  "corrections": 0,
+  "format_notes": 0,
+  "notes": "incremental re-review of 33 changed lines since 8f9ca18 (README only). Checked: the earlier C01 (change of path in the Cauchy-Heine continuation of 2.6) is repaired by the scalar reduction, with cauchyTheorem_starConvex added to the Needs line and the Tau Ceti contract; both cited Tau Ceti theorems opened at the pin (StarConvex.lean lines 115, 193); removal of the after-the-pin Borel-transform bullet is consistent with the description; Suggested.lean elaborates with 23 sorry warnings and no error; depcheck 0 problems; no change outside the folder; title and description agree with the head. One automatic form hit set aside as a false positive (section comment heading #check lines).",
+  "text": "bd38dc83f359ccda"
+ }
+}
