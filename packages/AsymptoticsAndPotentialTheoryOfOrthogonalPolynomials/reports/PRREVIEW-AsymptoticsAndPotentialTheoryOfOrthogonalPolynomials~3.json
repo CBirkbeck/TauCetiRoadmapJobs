@@ -1,0 +1,16 @@
+{
+ "review": {
+  "status": "accepted",
+  "reviewer": "independent-review-PRREVIEW-AsymptoticsAndPotentialTheoryOfOrthogonalPolynomials~3",
+  "head": "53b3dc85e41931e3b0ea6cef212100d759ea7bb7",
+  "pr": 3488,
+  "folder": "AsymptoticsAndPotentialTheoryOfOrthogonalPolynomials",
+  "date": "2026-12-03",
+  "findings": 0,
+  "blocking": 0,
+  "corrections": 0,
+  "format_notes": 0,
+  "notes": "incremental re-review of 3 changed lines since 8afd90e: the one changed passage (the route of the maximum principle for potentials in 1.1, now with the case of the zero measure) was recomputed on the zero measure and on the arcsine law; the previous small correction C01 is repaired; the pull request's text was read against this head and needs no change; automatic checks rerun (all pass but a section header over #check lines, set aside), dependency check 0 problems, Suggested.lean elaborates with 25 sorry warnings and nothing else. The seeded sample falls in the changed passage only at 1.1 (Conway, Lemma 5.9), which is not legally readable; no source text was read.",
+  "text": "dc13769dcefac6c6"
+ }
+}
