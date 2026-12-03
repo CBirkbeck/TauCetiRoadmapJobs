@@ -1,0 +1,16 @@
+{
+ "review": {
+  "status": "accepted",
+  "reviewer": "independent-review-PRREVIEW-AsymptoticsAndPotentialTheoryOfOrthogonalPolynomials~2",
+  "head": "8afd90e70189d9648525c50104d9d95986b285d7",
+  "pr": 3488,
+  "folder": "AsymptoticsAndPotentialTheoryOfOrthogonalPolynomials",
+  "date": "2026-12-03",
+  "findings": 0,
+  "blocking": 0,
+  "corrections": 1,
+  "format_notes": 0,
+  "notes": "incremental re-review of 135 changed lines since 177ecb7. Checked: each of the seven previous remarks (R01, C01-C04, N01, N02) against this head, all repaired; the new route of 2.2 through Bernstein's lemma of ChebyshevSeriesAndRationalApproximation 5.1 (identity |z-1|+|z+1| = |w|+1/|w| computed at six points, supplier statement read at its open head, no cycle); the reworded maximum principle of 1.1 and its continuity step (one small correction: the route's behaviour at infinity fails for the zero measure); the renamed regularity predicate; the repaired pointers on main; the pull request text against the head. Automatic checks rerun: all pass except an empty-section header over #check lines, set aside as a false positive; dependency check 0 problems; Suggested.lean elaborates with 25 sorry warnings only. No source text was legally readable, so no locator of the seeded sample (1.1, 2.2, 3.2 in the changed passages) was checked against a book; left to the human reviewers.",
+  "text": "dc13769dcefac6c6"
+ }
+}
