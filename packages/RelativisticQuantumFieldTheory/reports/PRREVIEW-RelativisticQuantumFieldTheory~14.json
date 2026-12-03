@@ -1,0 +1,16 @@
+{
+ "review": {
+  "status": "accepted",
+  "reviewer": "independent-review-PRREVIEW-RelativisticQuantumFieldTheory~14",
+  "head": "af7058632d4e069d0099fed130fe190000a388f8",
+  "pr": 3465,
+  "folder": "RelativisticQuantumFieldTheory",
+  "date": "2026-12-03",
+  "findings": 0,
+  "blocking": 0,
+  "corrections": 0,
+  "format_notes": 1,
+  "notes": "incremental re-review of 4 changed lines since e2aa8d9. Checked: previous R01 (converse positivity comparison) and C01 repaired; the two changed paragraphs of §7.1 recomputed (domain inclusion, admissibility of the reflected tensor product, consistency with §7.5 step 1 and the §7.1 Checks); pull request text against the head; gate rerun (all checks 0, OK); depcheck 0 problems; Suggested.lean elaborates with 14 sorry warnings only. Seeded sample meets the change only in §7.1. The two new locators into OS I and OS II could not be read (Project Euclid block page) and are listed as not verifiable.",
+  "text": "32cf8a5a86e96f0a"
+ }
+}
