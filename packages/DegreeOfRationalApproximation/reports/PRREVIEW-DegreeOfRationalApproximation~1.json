@@ -1,0 +1,16 @@
+{
+ "review": {
+  "status": "accepted",
+  "reviewer": "independent-review-PRREVIEW-DegreeOfRationalApproximation~1",
+  "head": "06709e8d8319f0090cd1daccea335ff55e8033b9",
+  "pr": 3498,
+  "folder": "DegreeOfRationalApproximation",
+  "date": "2026-12-03",
+  "findings": 0,
+  "blocking": 0,
+  "corrections": 1,
+  "format_notes": 1,
+  "notes": "Full review. All 15 sampled targets and all 18 Lean theorems were re-derived or recomputed (degenerate cases, routes, numerical Checks); the adversarial table has 24 rows with values. Suggested.lean elaborates with 18 sorry warnings and nothing else; the one-tactic probe closes none of the 18 theorems; the nine local copies match their owners verbatim. Dependency check: 0 problems, no UPWARD or CYCLE line; no change outside the folder. Cross-roadmap citations all resolve. None of the three cited books (Braess, Rivlin, Trefethen) could be read legally, so 0 of 35 source locators, no wording and no table of contents were checked against the text: listed under Not verifiable and flagged to the human reviewers. One automatic check (a section comment followed only by #check lines) set aside as a false positive. One small correction: two Tau Ceti files named as formalized are absent at the pin.",
+  "text": "3ad59b1c225fd24f"
+ }
+}
