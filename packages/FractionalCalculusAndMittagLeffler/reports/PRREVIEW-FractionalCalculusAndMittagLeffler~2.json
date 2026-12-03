@@ -1,0 +1,16 @@
+{
+ "review": {
+  "status": "accepted",
+  "reviewer": "independent-review-PRREVIEW-FractionalCalculusAndMittagLeffler~2",
+  "head": "85089bf80009216b67a5a6f3d7aaefc51a28098c",
+  "pr": 3470,
+  "folder": "FractionalCalculusAndMittagLeffler",
+  "date": "2026-12-03",
+  "findings": 0,
+  "blocking": 0,
+  "corrections": 2,
+  "format_notes": 0,
+  "notes": "Full re-review. Previous R01 repaired, C01/C03/C04/N01/N02 repaired, C02 partly (now C01). All 29 Lean statements re-derived at degenerate cases and junk values; 27 numerical Checks recomputed in double precision, all agree. Sampled targets 1.1-6.3: locators into Diethelm, GKMR, Mathai-Haubold are paywalled (uncertified) and unchecked against the text; DLMF 10.46.3 checked; Diethelm chapter page ranges confirmed via Crossref; facts of 3.3, 4.2, 6.2, 6.3 corroborated in arXiv:0805.3823 and arXiv:0909.0230. Pollard 1948 unreadable (Project Euclid stub, AMS 403). Automatic checks all passed; depcheck 0 problems; Suggested.lean elaborates with 29 sorry warnings only; one-tactic probe closes none; 11 library declarations opened at the pin; pin lacks fractionalIntegral/HasLaplace (present on Tau Ceti main). Two source errors recorded in arXiv:0909.0230 (not a roadmap source).",
+  "text": "efa2206b3f707967"
+ }
+}
