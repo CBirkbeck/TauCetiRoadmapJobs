@@ -1,0 +1,16 @@
+{
+ "review": {
+  "status": "accepted",
+  "reviewer": "independent-review-PRREVIEW-OrthogonalPolynomialsOnTheUnitCircle~2",
+  "head": "6f638da8b8b230bd9855e9ae13df8459feb61984",
+  "pr": 3502,
+  "folder": "OrthogonalPolynomialsOnTheUnitCircle",
+  "date": "2026-12-03",
+  "findings": 0,
+  "blocking": 0,
+  "corrections": 0,
+  "format_notes": 0,
+  "notes": "incremental re-review of 74 changed lines since 44c00fc. Both previous remarks (C01, N01) repaired: the harmonic-majorant step of 4.3 is now proved in the route from pinned declarations (recomputed on D = 1 + z, u = 2 + 2 Re z), the scope sentence about Tau Ceti checked at the pin (Hardy/RadialMean.lean:41, 59), Simon (2.4)-(2.5) read at its locator. NevanlinnaPickInterpolation citations resolved on main (sections 1.1-1.3, 2.1, 2.3, 2.4; three copied definitions identical). Dependency check: 0 problems, no UPWARD or CYCLE. Suggested.lean unchanged, elaborates with 26 sorry warnings only. Automatic checks: one form hit (section comment over the #check block), set aside as a false positive. Pull request text agrees with the head. Four book sources remain unread (reported to the human reviewers).",
+  "text": "8c2c40752a02ca5b"
+ }
+}
