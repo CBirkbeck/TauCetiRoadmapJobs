@@ -1,0 +1,16 @@
+{
+ "review": {
+  "status": "needs_changes",
+  "reviewer": "independent-review-PRREVIEW-MultivariateMomentProblemsAndPositivstellensatze~2",
+  "head": "9d07f417e82f6b72a1c767d15f5c3006f941e8d6",
+  "pr": 3501,
+  "folder": "MultivariateMomentProblemsAndPositivstellensatze",
+  "date": "2026-12-03",
+  "findings": 1,
+  "blocking": 1,
+  "corrections": 1,
+  "format_notes": 1,
+  "notes": "Full re-review. The previous review's R01, C01-C05 and N01-N04 are all repaired. All 15 sampled targets and every Lean statement recomputed on degenerate instances (d = 0, empty K, zero ring, infinite measures, signed weights); 11 statements compared with Schmuedgen's arXiv lectures (the two cited books are unreadable here); 22 Mathlib contract names and the Tau Ceti lemma opened at the pins; 14 cross-roadmap citations resolved; dependency check 0 problems; Suggested.lean elaborates with 22 sorry warnings only; one-tactic probe finds no padding; automatic checks all passed. One P2: the prose target of 2.3 and the Check of 4.1 on compactly supported measures omit 'finite' (counterexample: infinity times a point mass).",
+  "text": "aed9fc4a2d93d60e"
+ }
+}
