@@ -1,0 +1,16 @@
+{
+ "review": {
+  "status": "accepted",
+  "reviewer": "independent-review-PRREVIEW-RandomTessellations~2",
+  "head": "6776cdb8ef8b435ae228b6a57c524929817d8991",
+  "pr": 3452,
+  "folder": "RandomTessellations",
+  "date": "2026-12-03",
+  "findings": 0,
+  "blocking": 0,
+  "corrections": 2,
+  "format_notes": 0,
+  "notes": "incremental re-review of 36 changed lines since f1bee54: the previous review had no finding; of its five small corrections and one format note, three corrections and the note are repaired and two corrections (the k = d sentence of the Conventions, the Calka locator of 5.3) are carried over. Checked: the finiteness paragraph of 3.1 against the six Lean statements of Layer 3, with values on the square, hexagonal and cubic lattices; the m_d formula of 5.2 for d = 1, 2, 3; the retitled 6.3 target at k = 0 and k = d; the Calka passage in the open version; both changed supplier citations resolved (IntegralGeometryOfConvexBodies on main, RandomClosedSetsAndBooleanModels at its open head); the description against the head. Automatic checks all pass; dependency check 0 problems; Suggested.lean elaborates with 37 sorry warnings only. Schneider-Weil not readable (uncertified).",
+  "text": "8851520e6d09497b"
+ }
+}
