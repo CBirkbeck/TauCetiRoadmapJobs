@@ -1,0 +1,148 @@
+schema = "tauceti-roadmap-sources/v1"
+roadmap = "SymmetricGroupBlocks"
+
+[[source]]
+id = "ryba2021"
+authors = "Christopher Ryba"
+title = "Stable Centres I: Wreath Products"
+year = 2021
+arxiv = "2107.03752v1"
+locator_scheme = "theorem"
+locator = "Proposition 3.11"
+url = "https://arxiv.org/abs/2107.03752v1"
+fetched_from = "https://arxiv.org/pdf/2107.03752v1"
+fetched_at = "2026-12-03T16:51:46Z"
+sha256 = "ba24a4795cff52f6a3e6b302b427b875e0c2a9ca53fa17347c72522156ac9275"
+licence_class = "open-repository"
+status = "certified"
+accessed = "2026-12-03"
+version_note = "arXiv v1"
+cited_for = ["2.1"]
+
+[[source]]
+id = "wildon2010"
+authors = "Mark Wildon"
+title = "Vertices of Specht modules and blocks of the symmetric group"
+year = 2009
+arxiv = "0907.0811v1"
+locator_scheme = "theorem"
+locator = "Theorem 3.3"
+url = "https://arxiv.org/abs/0907.0811v1"
+fetched_from = "https://arxiv.org/pdf/0907.0811v1"
+fetched_at = "2026-12-03T16:51:51Z"
+sha256 = "1493b8fdbcec4c4150e2d2f2e340af862c212508700fd04b18a6478787f0de7c"
+licence_class = "open-repository"
+status = "certified"
+accessed = "2026-12-03"
+version_note = "arXiv v1"
+cited_for = ["2.3"]
+
+[[source]]
+id = "chuangrouquier2008"
+authors = "Joseph Chuang, Raphael Rouquier"
+title = "Derived equivalences for symmetric groups and sl\\_2-categorification"
+year = 2004
+arxiv = "math/0407205v2"
+locator_scheme = "theorem"
+locator = "Theorem 7.8"
+url = "https://arxiv.org/abs/math/0407205v2"
+fetched_from = "https://arxiv.org/pdf/math/0407205v2"
+fetched_at = "2026-12-03T16:52:01Z"
+sha256 = "ed58a42dae28a96c387dd5302f7c4624ae1f627d16a8c1a6d2dd7cf211e55900"
+licence_class = "open-repository"
+status = "certified"
+accessed = "2026-12-03"
+version_note = "arXiv v2"
+cited_for = ["2.3"]
+
+[[source]]
+id = "kmr2012"
+authors = "Alexnader Kleshchev, Andrew Mathas, Arun Ram"
+title = "Universal Specht modules for cyclotomic Hecke algebras"
+year = 2011
+doi = "10.1112/plms/pds019"
+arxiv = "1102.3519v1"
+locator_scheme = "theorem"
+locator = "Theorem 7.25"
+url = "https://arxiv.org/abs/1102.3519v1"
+fetched_from = "https://arxiv.org/pdf/1102.3519v1"
+fetched_at = "2026-12-03T16:52:07Z"
+sha256 = "c9146a0938f25dcb82326d58c067382a2879426ae77ca859671652f3bb58a9d5"
+licence_class = "open-repository"
+status = "certified"
+accessed = "2026-12-03"
+version_note = "arXiv v1"
+cited_for = ["Conventions"]
+
+[[source]]
+id = "james1976"
+authors = "G.D James"
+title = "On the decomposition matrices of the symmetric groups. II"
+year = 1976
+venue = "Journal of Algebra 43"
+doi = "10.1016/0021-8693(76)90143-5"
+locator_scheme = "theorem"
+locator = "Theorem A, p. 47"
+url = "https://doi.org/10.1016/0021-8693(76)90143-5"
+licence_class = "none"
+status = "uncertified"
+version_note = "paywalled; cited by its locator without the text"
+cited_for = ["2.4"]
+
+[[source]]
+id = "murphy1983"
+authors = "G.E Murphy"
+title = "The idempotents of the symmetric group and Nakayama's conjecture"
+year = 1983
+venue = "Journal of Algebra 81"
+doi = "10.1016/0021-8693(83)90219-3"
+locator_scheme = "page"
+locator = "pp. 258-265"
+url = "https://doi.org/10.1016/0021-8693(83)90219-3"
+licence_class = "none"
+status = "uncertified"
+version_note = "paywalled; cited by its locator without the text"
+cited_for = ["2.1"]
+
+[[source]]
+id = "grahamlehrer1996"
+authors = "J. J. Graham, G. I. Lehrer"
+title = "Cellular algebras"
+year = 1996
+venue = "Inventiones Mathematicae 123"
+doi = "10.1007/BF01232365"
+locator_scheme = "theorem"
+locator = "Proposition 3.6"
+url = "https://doi.org/10.1007/BF01232365"
+licence_class = "none"
+status = "uncertified"
+version_note = "paywalled; cited by its locator without the text"
+cited_for = ["1.5"]
+
+[[source]]
+id = "broue1986"
+locator_scheme = "theorem"
+locator = "Theorem (2.2)"
+url = "https://www.numdam.org/item/SB_1984-1985__27__159_0/"
+fetched_from = "https://www.numdam.org/item/SB_1984-1985__27__159_0.pdf"
+fetched_at = "2026-12-03T16:52:45Z"
+sha256 = "45b95aaec864e904ad9e6572cc80e24afd9cb994fd51353d321d39d3fcfdfd17"
+licence_class = "open-repository"
+status = "certified"
+accessed = "2026-12-03"
+cited_for = ["2.3"]
+
+[[source]]
+id = "james1978"
+authors = "G. D. James"
+title = "The Representation Theory of the Symmetric Groups"
+year = 1978
+venue = "Lecture Notes in Mathematics"
+doi = "10.1007/BFb0067708"
+locator_scheme = "section"
+locator = "Theorem 8.15"
+url = "https://doi.org/10.1007/BFb0067708"
+licence_class = "none"
+status = "uncertified"
+version_note = "paywalled; cited by its locator without the text"
+cited_for = ["1.2"]

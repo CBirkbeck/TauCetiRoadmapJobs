@@ -1,0 +1,16 @@
+{
+ "review": {
+  "status": "accepted",
+  "reviewer": "independent-review-PRREVIEW-SymmetricGroupBlocks~1",
+  "head": "ab2bee90deb49039a529e0aa2d6e3e808071b350",
+  "pr": 3512,
+  "folder": "SymmetricGroupBlocks",
+  "date": "2026-12-03",
+  "findings": 0,
+  "blocking": 0,
+  "corrections": 3,
+  "format_notes": 3,
+  "notes": "Full review. Sample: sections 1.1-1.5 and 2.1-2.4, every Check and proof sketch recomputed (abacus, residue counts, S3 and S4 matrices and label dictionaries, wreath-product Brauer computation, ladder lemmas, regularization). Ten locators verified against the text in five readable sources (Ryba, Wildon, Chuang-Rouquier, Kleshchev-Mathas-Ram, Broue); seven texts unreadable (James 1978, James 1976, James-Kerber, Murphy, Graham-Lehrer, Kleshchev-Nakano, Hemmer-Nakano) and listed as not verifiable. 23 library declarations opened at the pins, 19 cross-roadmap citations resolved on main, dependency check 0 problems, Suggested.lean elaborates with sorry as the only warning, one-tactic probe closes none of the 16 sorried theorems. Automatic checks: three hits on the import lines, kept as a format note; none set aside. No change outside the folder.",
+  "text": "4fa07d78bd4436d4"
+ }
+}
