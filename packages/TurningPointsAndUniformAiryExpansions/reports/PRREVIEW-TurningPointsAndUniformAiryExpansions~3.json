@@ -1,0 +1,16 @@
+{
+ "review": {
+  "status": "accepted",
+  "reviewer": "independent-review-PRREVIEW-TurningPointsAndUniformAiryExpansions~3",
+  "head": "304c6542228bd10fc3812ba2f894a8889b074927",
+  "pr": 3471,
+  "folder": "TurningPointsAndUniformAiryExpansions",
+  "date": "2026-12-03",
+  "findings": 0,
+  "blocking": 0,
+  "corrections": 0,
+  "format_notes": 0,
+  "notes": "incremental re-review of 37 changed lines since 873e640: the four small corrections of the previous review are repaired; the changed Check of 1.1 recomputed (Ai, Bi at -2, a1 and both roots by 60-digit series); the changed citations of 8.3, 8.4 and the docstring read against DLMF 2.4.17-2.4.21; the scope sentence on Tau Ceti checked at the pin 2fd255d; Suggested.lean elaborates with 24 sorry warnings only; automatic checks all passed; depcheck 0 problems; pull request text agrees with the head. Olver, Wong and Hall not readable (left to the human reviewers).",
+  "text": "5daea02b75987562"
+ }
+}
