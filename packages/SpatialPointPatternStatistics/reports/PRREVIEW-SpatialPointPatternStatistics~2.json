@@ -1,0 +1,16 @@
+{
+ "review": {
+  "status": "accepted",
+  "reviewer": "independent-review-PRREVIEW-SpatialPointPatternStatistics~2",
+  "head": "2f91bd5d0788fbf49d2b3e1226f1a9d656722b6a",
+  "pr": 3451,
+  "folder": "SpatialPointPatternStatistics",
+  "date": "2026-12-03",
+  "findings": 0,
+  "blocking": 0,
+  "corrections": 1,
+  "format_notes": 1,
+  "notes": "incremental re-review of 125 changed lines since 7c60c63. Previous R01 (ergodic case of 4.5 absent from Suggested.lean), C01 and C02 repaired; C03 and N01 not repaired and carried as one small correction and one format note. Both changed Lean statements recomputed (ergodic consistency including d = 0 and integrability of the observables; mark-weighted estimator with the normalisation tied to the ground intensity and typical mark law); all rewritten Checks recomputed (Mecke value 7.2, polar 3.5912, Poisson F = G values, mixed Poisson variance 5.25, Ripley means 0.1005, 1.0263 and quadrature 1.9731, Thomas 0.042916, space-time 0.00628). Elaboration exit 0 with 24 sorry warnings only; one-tactic probe on the two changed theorems closes neither; automatic checks all passed; dependency check 0 problems; no change outside the folder; pull request text agrees with the head (41 headlines, 24 Lean-named, 24 sorry). Seeded sample: no source readable from a legal place, so no locator verified; one question to the author on the new claim that Diggle (12.5) is in error.",
+  "text": "214008768ad581d1"
+ }
+}
