@@ -1,0 +1,16 @@
+{
+ "review": {
+  "status": "accepted",
+  "reviewer": "independent-review-PRREVIEW-RandomClosedSetsAndBooleanModels~4",
+  "head": "cf501d9c34c08b902a7d8b8b4edf64388c37ee83",
+  "pr": 3439,
+  "folder": "RandomClosedSetsAndBooleanModels",
+  "date": "2026-12-03",
+  "findings": 0,
+  "blocking": 0,
+  "corrections": 0,
+  "format_notes": 0,
+  "notes": "incremental re-review of 20 changed lines since 06ec2b3: the previous small correction (atomless vs null singletons, now scoped to sigma-finite measures) is repaired and was recomputed; IntegralGeometryOfConvexBodies resolved on main with every cited section, its 12 local copies and the IsPoissonRandomMeasure copy compared body for body with the suppliers on main (identical); the seeded sample falls in no changed passage; automatic checks all passed; depcheck 0 problems; Suggested.lean elaborates with 39 sorry warnings only; title and description agree with the head.",
+  "text": "e31525406143d9f2"
+ }
+}
