@@ -1,0 +1,16 @@
+{
+ "review": {
+  "status": "needs_changes",
+  "reviewer": "independent-review-PRREVIEW-IrregularSingularitiesOfLinearSystems~1",
+  "head": "e045dc5f8fc02a78bae1b7059a8821416a8effa6",
+  "pr": 3491,
+  "folder": "IrregularSingularitiesOfLinearSystems",
+  "date": "2026-12-03",
+  "findings": 2,
+  "blocking": 2,
+  "corrections": 4,
+  "format_notes": 2,
+  "notes": "Full review. Adversarial pass over every statement of the README and Suggested.lean, the Euler system recomputed through all layers; two false sentences found (the P/P^-1 exchange in the prose target of 1.2; the Summary's classification sentence without G(0)=1). Seeded sample of 15 targets checked against Sabbah (arXiv v5) and the author's 2014 HAL preprint of Loday-Richaud (numbering differs from the published volume, which is paywalled and unread; Wasow paywalled, uncertified). Suggested.lean elaborates with 20 sorry warnings and no error; one-tactic probe closes none; signatures compared. Dependency check: 0 problems. All cross-roadmap citations and nine Mathlib declarations resolved at main, the open head of BorelSummabilityAndResurgence and the pins. One automatic check (section header over the #check pins) set aside as a false positive. The sources service recorded three entries in the package's sources.toml while fetching; the Loday-Richaud entry points at the preprint, not the published text.",
+  "text": "0f43676bc7addb17"
+ }
+}
