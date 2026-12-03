@@ -1,0 +1,16 @@
+{
+ "review": {
+  "status": "accepted",
+  "reviewer": "independent-review-PRREVIEW-SpecialFunctionsOrthogonalPolynomialsGeneral~9",
+  "head": "6b519ae3920a5f8af73892f062002b6d21b3314d",
+  "pr": 3510,
+  "folder": "SpecialFunctionsOrthogonalPolynomialsGeneral",
+  "date": "2026-12-03",
+  "findings": 0,
+  "blocking": 0,
+  "corrections": 1,
+  "format_notes": 0,
+  "notes": "review of the change against main: 359 changed lines since 4fb50d2. Checked: every statement, route and Check of the new sections 6.4-6.7 recomputed in exact rational arithmetic (Lebesgue, Jacobi (0,1) and Chebyshev weights; Christoffel m=0,1,2; Uvarov n=0,1; Geronimus M=0,1 and the mirror case; Darboux forward and reverse) and the routes proved by hand; the six new Lean declarations compared with the README; elaboration gives 76 sorry warnings and nothing else; one-tactic probe closes none of the five new theorems; Mathlib route lemmas opened at the pin; automatic checks all pass; dependency check 0 problems; no layer or item of the merge-base README removed; pull-request text agrees with the head; overlap search of eight closest roadmaps, nothing shared. Seeded sample: only 6.6 lies in the change. Not verifiable: the Ismail, Gautschi and Chihara locators (no legal text). One small correction (kernel polynomials in 6.6 are proportional, not equal, to p_n).",
+  "text": "9230f5918c5fef6b"
+ }
+}
