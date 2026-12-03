@@ -1,0 +1,16 @@
+{
+ "review": {
+  "status": "accepted",
+  "reviewer": "independent-review-PRREVIEW-BorelSummabilityAndResurgence~2",
+  "head": "d7b0179d137259c6721322e37c7573167db17b19",
+  "pr": 3489,
+  "folder": "BorelSummabilityAndResurgence",
+  "date": "2026-12-03",
+  "findings": 0,
+  "blocking": 0,
+  "corrections": 2,
+  "format_notes": 1,
+  "notes": "Full re-review. Previous R01 and C01-C05, N02, N03 repaired; previous N01 partly (now C01: the Tau Ceti Borel.lean pointer is not at the pin). All 15 sampled sections checked against the authors' HAL preprints of Loday-Richaud and Delabaere (printed page and item numbers not verifiable: paywalled). Adversarial table of 25 rows with recomputed values (Euler truncation errors, level-one Laplace identities, Stokes jump, convolution identities, rsCoeff). Suggested.lean elaborates with 23 sorry warnings and no error; #check on all 44 declarations; one-tactic probe closes none; dependency check 0 problems; no change outside the folder; description agrees with the head. One automatic form check set aside as a false positive (section comment heading the #check lines).",
+  "text": "a4adbb3b9fb60317"
+ }
+}
