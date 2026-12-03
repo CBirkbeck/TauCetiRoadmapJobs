@@ -1,0 +1,16 @@
+{
+ "review": {
+  "status": "needs_changes",
+  "reviewer": "independent-review-PRREVIEW-ExpanderGraphsPartII~1",
+  "head": "6e21155955802e7e3f47f34cabeeade860bf1536",
+  "pr": 3460,
+  "folder": "ExpanderGraphsPartII",
+  "date": "2026-12-03",
+  "findings": 4,
+  "blocking": 4,
+  "corrections": 5,
+  "format_notes": 3,
+  "notes": "Full review. Sources: Vadhan's lecture notes (Def 4.1, Thm 4.2, Thm 4.4 with proof) and the author's dissertation (Def 27, Thm 31) read at their locators; sampled targets 1.1-1.4 carry no locator. Both headlines recomputed (union bound for 3.1; two-case first-moment bound and the N=2, D=3 count for 3.2). Suggested.lean elaborates with sorry the only warning; one-tactic probes on all 7 theorems (none closes); allPairings_nonempty_iff derived from two pinned Tau Ceti theorems in a scratch file. Dependency check: 0 problems. Automatic checks: only TeX delimiters flagged, raised as a format note. Ownership read against ExpanderGraphs, ExpanderConstructions, DirectedMatrixTreeAndBEST on main and ExpanderWalksAndCodes, ExpanderCodes open.",
+  "text": "e9d9ded553dceed7"
+ }
+}
