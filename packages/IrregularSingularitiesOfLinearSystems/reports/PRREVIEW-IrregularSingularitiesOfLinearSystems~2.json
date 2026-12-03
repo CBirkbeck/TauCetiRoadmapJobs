@@ -1,0 +1,16 @@
+{
+ "review": {
+  "status": "accepted",
+  "reviewer": "independent-review-PRREVIEW-IrregularSingularitiesOfLinearSystems~2",
+  "head": "d7f2de6eaea28a9720dd727b336ec831d86c4b21",
+  "pr": 3491,
+  "folder": "IrregularSingularitiesOfLinearSystems",
+  "date": "2026-12-03",
+  "findings": 0,
+  "blocking": 0,
+  "corrections": 0,
+  "format_notes": 1,
+  "notes": "incremental re-review of 148 changed lines since e045dc5. Checked: R01 and R02 repaired (both recomputed), C01-C04 and N01-N02 of the previous report repaired; the new open-arc flatness criterion of 2.1 and its six uses recomputed (true, sharp at length pi/r); the monodromy theorem without hA rederived; sampled locators in changed passages (2.1, 3.1) read in the 2014 Loday-Richaud preprint (published page numbers unverifiable); dependency check 0 problems; Suggested.lean elaborates with 20 sorry warnings only; pull-request text agrees with the head; the one automatic-check hit (section comment over #check lines) set aside as a false positive. One format note: stray punctuation left where file names were removed.",
+  "text": "0f43676bc7addb17"
+ }
+}
