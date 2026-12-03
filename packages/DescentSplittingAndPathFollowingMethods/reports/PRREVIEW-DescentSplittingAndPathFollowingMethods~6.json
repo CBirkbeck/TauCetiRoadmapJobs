@@ -1,0 +1,16 @@
+{
+ "review": {
+  "status": "accepted",
+  "reviewer": "independent-review-PRREVIEW-DescentSplittingAndPathFollowingMethods~6",
+  "head": "4fc7ff92e3999642b8e69f5428759f39f9f5f469",
+  "pr": 3231,
+  "folder": "DescentSplittingAndPathFollowingMethods",
+  "date": "2026-12-03",
+  "findings": 0,
+  "blocking": 0,
+  "corrections": 0,
+  "format_notes": 1,
+  "notes": "incremental re-review of 46 changed lines since a58153f. Checked: the new supplier citation SpectralSteepestDescent 5.1 (on main, statement and hypotheses match; applied to f and -f, instance computed); the new boundary with KrylovMethodsAndOrthogonalPolynomials 4.1 and 4.4 (on main, read; statements differ from 4.2 here); the two new Checks of 8.7 recomputed numerically (start-condition negative control: 0.883, 1.648, 0.832, 1.054; c = 0 case: bounds read 0 <= 0, decrement stays below beta, max -4.16e-4); pull request text against the head (accurate). Previous report had no findings. Automatic checks all pass; dependency check 0 problems, no UPWARD or CYCLE; elaboration of Suggested.lean gives 38 sorry warnings only; no change outside the folder. Seeded sample: only 8.7 falls in a changed passage and its Nesterov locators are not readable (paywalled), listed under Not verifiable. One format note (wording of the Needs line of 2.2).",
+  "text": "9aa04b0160fd81d2"
+ }
+}
