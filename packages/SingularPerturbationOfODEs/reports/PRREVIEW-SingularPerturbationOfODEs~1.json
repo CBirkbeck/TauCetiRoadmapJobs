@@ -1,0 +1,16 @@
+{
+ "review": {
+  "status": "needs_changes",
+  "reviewer": "independent-review-PRREVIEW-SingularPerturbationOfODEs~1",
+  "head": "b635b507ef3ad566ed4498e050a4237b6b27f667",
+  "pr": 3490,
+  "folder": "SingularPerturbationOfODEs",
+  "date": "2026-12-03",
+  "findings": 3,
+  "blocking": 3,
+  "corrections": 2,
+  "format_notes": 2,
+  "notes": "Full review. Adversarial pass over all 25 headline statements and the Checks, with values recomputed (closed forms and independent numerics); three P2 findings: false initial values in the route of 2.3, the route of 2.1 needs a Lipschitz coefficient that C1 data do not give, two numerical Checks do not reproduce. Suggested.lean elaborates (30 sorry warnings, no error); one-tactic probe closes none; dependency check 0 problems; no overlap with main or open heads. Source sample: none of the seven cited Springer books is legally readable, so no locator was checked against its text (listed under Not verifiable and for the human reviewers). One automatic check (section comment over #check lines) set aside as a false positive.",
+  "text": "64926d2c1002432c"
+ }
+}
