@@ -1,0 +1,16 @@
+{
+ "review": {
+  "status": "needs_changes",
+  "reviewer": "independent-review-PRREVIEW-JacobiOperatorsAndIndeterminateMomentProblems~1",
+  "head": "e43e9747a5ec886c00e737ddfde1f04fcd5f974b",
+  "pr": 3487,
+  "folder": "JacobiOperatorsAndIndeterminateMomentProblems",
+  "date": "2026-12-03",
+  "findings": 2,
+  "blocking": 2,
+  "corrections": 4,
+  "format_notes": 4,
+  "notes": "Full review. Sample: all 15 seeded sections; none of the four cited books (Schmudgen 2017, Schmudgen 2012, Ismail 2005, Koosis 1988) is legally readable, so no page locator was verified; statements were recomputed and six were compared with two open texts (Schmudgen's arXiv lectures, Simon 1998). Adversarial table of 21 rows with computed values; lognormal Checks recomputed at 150 digits and agree. Pinned declarations opened in Mathlib and Tau Ceti; 18 cross-roadmap citations resolved on main. Dependency check: 0 problems. Suggested.lean elaborates with 30 sorry warnings only; one-tactic probe closes none of the 30 theorems. One automatic form check set aside as a false positive (section comment above the #check lines). Findings: a wrong symmetrization formula in the route of 3.5 and a false docstring sentence on convergence of the Nevanlinna series. Left to humans: source independence against Schmudgen 2017 (not readable), the lean-CKMA licence note.",
+  "text": "ac5edd2d30a4ed31"
+ }
+}
