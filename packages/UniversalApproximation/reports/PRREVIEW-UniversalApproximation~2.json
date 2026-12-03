@@ -1,0 +1,16 @@
+{
+ "review": {
+  "status": "accepted",
+  "reviewer": "independent-review-PRREVIEW-UniversalApproximation~2",
+  "head": "91240490827f1568fd6d3da7bf9fc48b917f2b30",
+  "pr": 3507,
+  "folder": "UniversalApproximation",
+  "date": "2026-12-03",
+  "findings": 0,
+  "blocking": 0,
+  "corrections": 3,
+  "format_notes": 3,
+  "notes": "review of the change against main: 384 changed lines since 4fb50d2. Checked: the new section 2.3 (two definitions with their API, four theorems, two corollaries, 22 Checks, four routes) recomputed with degenerate cases (E = {0}, empty and zero direction sets, m = 0, c = 0); the criterion, duality, union, finite-set and plane statements read in Lin-Pinkus 1993 (Theorem 2.1, Propositions 3.1-3.5, Corollary 3.3, fetched from the author's page) and Pinkus1999 Theorem 3.2; the 20 Mathlib names of the 2.3 contract opened at the pin; elaboration (11 sorry warnings only), signatures compared, one-tactic probes on the four new theorems (all remain open); dependency check 0 problems; no change outside the folder; no layer or item of the merge-base README removed; title and description agree with the head; automatic checks all passed. Not verifiable: the 17 locators into Pinkus, Ridge Functions (2015), unreadable. Three small corrections and one format note are on untouched text (unrepaired remarks of the earlier review).",
+  "text": "674a3ffaf807b678"
+ }
+}
