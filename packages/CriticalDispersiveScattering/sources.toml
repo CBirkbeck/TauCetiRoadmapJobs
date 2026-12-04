@@ -1,0 +1,233 @@
+schema = "tauceti-roadmap-sources/v1"
+roadmap = "CriticalDispersiveScattering"
+
+[[source]]
+id = "KenigMerle2006"
+authors = "Carlos E. Kenig, Frank Merle"
+title = "Global well-posedness, scattering and blow-up for the energy-critical, focusing, non-linear Schrodinger equation in the radial case"
+year = 2006
+doi = "10.1007/s00222-006-0011-4"
+arxiv = "math/0610266v1"
+locator_scheme = "theorem"
+locator = "Theorem 1.1"
+url = "https://arxiv.org/abs/math/0610266v1"
+fetched_from = "https://arxiv.org/pdf/math/0610266v1"
+fetched_at = "2026-12-04T11:58:27Z"
+sha256 = "2adddf83e057f9a7f93678bf7a9c56de0eba7af3353feb804a7db5c63d3ee4c9"
+licence_class = "open-repository"
+status = "certified"
+accessed = "2026-12-04"
+version_note = "arXiv v1"
+cited_for = ["9.1"]
+
+[[source]]
+id = "KenigMerle2008"
+authors = "Carlos E. Kenig, Frank Merle"
+title = "Global well-posedness, scattering and blow-up for the energy critical focusing non-linear wave equation"
+year = 2006
+arxiv = "math/0610801v1"
+locator_scheme = "theorem"
+locator = "Theorem 1.1"
+url = "https://arxiv.org/abs/math/0610801v1"
+fetched_from = "https://arxiv.org/pdf/math/0610801v1"
+fetched_at = "2026-12-04T11:58:36Z"
+sha256 = "2c608d5432366902758fbd1d479cddae3440c2cb520a170b7876c42798d5f94a"
+licence_class = "open-repository"
+status = "certified"
+accessed = "2026-12-04"
+version_note = "arXiv v1"
+cited_for = ["9.2"]
+
+[[source]]
+id = "HolmerRoudenko2008"
+authors = "Justin Holmer, Svetlana Roudenko"
+title = "A sharp condition for scattering of the radial 3d cubic nonlinear Schroedinger equation"
+year = 2007
+doi = "10.1007/s00220-008-0529-y"
+arxiv = "math/0703235v2"
+locator_scheme = "theorem"
+locator = "Theorem 1.1"
+url = "https://arxiv.org/abs/math/0703235v2"
+fetched_from = "https://arxiv.org/pdf/math/0703235v2"
+fetched_at = "2026-12-04T11:58:42Z"
+sha256 = "eab295df3934003cacacc58df16b2dccc578989b046248cd3f4c5c1719a54d6e"
+licence_class = "open-repository"
+status = "certified"
+accessed = "2026-12-04"
+version_note = "arXiv v2"
+cited_for = ["9.3"]
+
+[[source]]
+id = "DuyckaertsHolmerRoudenko2008"
+authors = "Thomas Duyckaerts, Justin Holmer, Svetlana Roudenko"
+title = "Scattering for the non-radial 3D cubic nonlinear Schroedinger equation"
+year = 2007
+arxiv = "0710.3630v2"
+locator_scheme = "theorem"
+locator = "Theorem 1.1"
+url = "https://arxiv.org/abs/0710.3630v2"
+fetched_from = "https://arxiv.org/pdf/0710.3630v2"
+fetched_at = "2026-12-04T11:58:47Z"
+sha256 = "084d75b99f8be64074424174942d1c64b64e258b27379de0d00fc3b20a206ab8"
+licence_class = "open-repository"
+status = "certified"
+accessed = "2026-12-04"
+version_note = "arXiv v2"
+cited_for = ["9.3"]
+
+[[source]]
+id = "CKSTT2004"
+authors = "J. Colliander, M. Keel, G. Staffilani, H. Takaoka, T. Tao"
+title = "Global existence and scattering for rough solutions of a nonlinear Schroedinger equation on R^3"
+year = 2003
+arxiv = "math/0301260v2"
+locator_scheme = "theorem"
+locator = "Theorem 1.1"
+url = "https://arxiv.org/abs/math/0301260v2"
+fetched_from = "https://arxiv.org/pdf/math/0301260v2"
+fetched_at = "2026-12-04T11:58:53Z"
+sha256 = "119225a35ee2df15c814555f2ed65260f6a181bf15c7cad678fbdc36d6c97420"
+licence_class = "open-repository"
+status = "certified"
+accessed = "2026-12-04"
+version_note = "arXiv v2"
+cited_for = ["10.4"]
+
+[[source]]
+id = "TaoVisanZhang2007"
+authors = "Terence Tao, Monica Visan, Xiaoyi Zhang"
+title = "The nonlinear Schrödinger equation with combined power-type nonlinearities"
+year = 2005
+arxiv = "math/0511070v1"
+locator_scheme = "section"
+locator = "5.3"
+url = "https://arxiv.org/abs/math/0511070v1"
+fetched_from = "https://arxiv.org/pdf/math/0511070v1"
+fetched_at = "2026-12-04T11:59:01Z"
+sha256 = "d30a014e028a6fea69a42ca8447fcc068d7c641c89d28a3a6f05e169fc5369c8"
+licence_class = "open-repository"
+status = "certified"
+accessed = "2026-12-04"
+version_note = "arXiv v1"
+cited_for = ["10.2"]
+
+[[source]]
+id = "Keraani2001"
+authors = "Sahbi Keraani"
+title = "On the Defect of Compactness for the Strichartz Estimates of the Schrödinger Equations"
+year = 2001
+venue = "Journal of Differential Equations 175"
+doi = "10.1006/jdeq.2000.3951"
+locator_scheme = "theorem"
+locator = "Theorem 1.6"
+url = "https://doi.org/10.1006/jdeq.2000.3951"
+licence_class = "none"
+status = "uncertified"
+version_note = "paywalled; cited by its locator without the text"
+cited_for = ["2.3"]
+
+[[source]]
+id = "Bulut2010"
+authors = "Aynur Bulut"
+title = "Maximizers for the Strichartz Inequalities for the Wave Equation"
+year = 2009
+venue = "Differential and Integral Equations 23 (2010) 1035-1072"
+arxiv = "0905.1678v2"
+locator_scheme = "theorem"
+locator = "Theorem 1.1"
+url = "https://arxiv.org/abs/0905.1678v2"
+fetched_from = "https://arxiv.org/pdf/0905.1678v2"
+fetched_at = "2026-12-04T12:00:02Z"
+sha256 = "96a502e8fbae880782839e0245ac03156c1a112f9b18367a29d3f8231be8d70b"
+licence_class = "open-repository"
+status = "certified"
+accessed = "2026-12-04"
+version_note = "arXiv v2"
+cited_for = ["3.3"]
+
+[[source]]
+id = "LeRousseauLebeau2012"
+authors = "Jérôme Le Rousseau, Gilles Lebeau"
+title = "On Carleman estimates for elliptic and parabolic operators. Applications to unique continuation and control of parabolic equations"
+year = 2011
+venue = "ESAIM: Control, Optimisation and Calculus of Variations 18"
+doi = "10.1051/cocv/2011168"
+locator_scheme = "theorem"
+locator = "Theorem 4.2"
+url = "https://hal.science/hal-00351736v4"
+fetched_from = "https://hal.science/hal-00351736/document"
+fetched_at = "2026-12-04T12:00:06Z"
+sha256 = "d63924b632628c664e2788768aa98d49c8e148e862cfc891ba3b006811125b07"
+licence_class = "open-repository"
+status = "certified"
+accessed = "2026-12-04"
+cited_for = ["8.7"]
+
+[[source]]
+id = "TaoVisan2005"
+authors = "Terence Tao, Monica Visan"
+title = "Stability of energy-critical nonlinear Schrödinger equations in high dimensions"
+year = 2005
+arxiv = "math/0507005v2"
+locator_scheme = "theorem"
+locator = "Theorem 1.4"
+url = "https://arxiv.org/abs/math/0507005v2"
+fetched_from = "https://arxiv.org/pdf/math/0507005v2"
+fetched_at = "2026-12-04T12:00:13Z"
+sha256 = "7a504e7861730ed91f2ddbd069784466bb76c307a5f34ec3871ef3ca5f9f80be"
+licence_class = "open-repository"
+status = "certified"
+accessed = "2026-12-04"
+version_note = "arXiv v2"
+cited_for = ["4.3"]
+
+[[source]]
+id = "DodsonMurphy2017"
+authors = "Benjamin Dodson, Jason Murphy"
+title = "A new proof of scattering below the ground state for the 3d radial focusing cubic NLS"
+year = 2016
+venue = "Proc. Amer. Math. Soc. 145 (2017), no. 11, 4859-4867"
+arxiv = "1611.04195v1"
+locator_scheme = "theorem"
+locator = "Theorem 1.1"
+url = "https://arxiv.org/abs/1611.04195v1"
+fetched_from = "https://arxiv.org/pdf/1611.04195v1"
+fetched_at = "2026-12-04T12:00:20Z"
+sha256 = "e8eda4ce8451c9b9d5c73b32a301e9fd01bd77d7fdd68246a978552e1a870754"
+licence_class = "open-repository"
+status = "certified"
+accessed = "2026-12-04"
+version_note = "arXiv v1"
+cited_for = ["9.3"]
+
+[[source]]
+id = "DodsonMurphy2018"
+authors = "Benjamin Dodson, Jason Murphy"
+title = "A new proof of scattering below the ground state for the non-radial focusing NLS"
+year = 2017
+venue = "Math. Res. Lett. 25 (2018), no. 6, 1805-1825"
+arxiv = "1712.09962v1"
+locator_scheme = "theorem"
+locator = "Theorem 1.1"
+url = "https://arxiv.org/abs/1712.09962v1"
+fetched_from = "https://arxiv.org/pdf/1712.09962v1"
+fetched_at = "2026-12-04T12:00:28Z"
+sha256 = "9f0f6457abfb08b2e71c1792a50c6bb2eba0b067aacacbf8283866ac3fc5ef86"
+licence_class = "open-repository"
+status = "certified"
+accessed = "2026-12-04"
+version_note = "arXiv v1"
+cited_for = ["9.3"]
+
+[[source]]
+id = "KillipVisan2013"
+locator_scheme = "theorem"
+locator = "Theorem 3.8"
+url = "https://www.math.ucla.edu/~visan/ClayLectureNotes.pdf"
+fetched_from = "https://www.math.ucla.edu/~visan/ClayLectureNotes.pdf"
+fetched_at = "2026-12-04T12:03:31Z"
+sha256 = "abcfcaa86510799949aeb073ad686f652b505eff62348edc56c1703a759939d6"
+licence_class = "author-page"
+status = "certified"
+accessed = "2026-12-04"
+cited_for = ["4.3"]

@@ -1,0 +1,16 @@
+{
+ "review": {
+  "status": "needs_changes",
+  "reviewer": "independent-review-PRREVIEW-CriticalDispersiveScattering~1",
+  "head": "b3f7674467bd6c37258e42024d42e72067f32f0b",
+  "pr": 3517,
+  "folder": "CriticalDispersiveScattering",
+  "date": "2026-12-04",
+  "findings": 1,
+  "blocking": 1,
+  "corrections": 3,
+  "format_notes": 3,
+  "notes": "Full review. Whole README read and recomputed (exponents, scalings, constants and Checks of Layers 1-10); no false mathematics found. Seeded sample of 15 sections checked against Kenig-Merle 2006 and 2008, Killip-Visan, Holmer-Roudenko, Duyckaerts-Holmer-Roudenko, CKSTT, Tao-Visan-Zhang, Le Rousseau-Lebeau, Bulut (about 145 locators); Gerard, Gerard-Meyer-Oru, Trudinger, Keraani, Bahouri-Gerard, Levine, Kenig's CBMS lectures and Tao's book could not be read. Library declarations opened at the pins (14 Tau Ceti, 2 Mathlib) and 5 at the later Tau Ceti revision the README names; 46 cross-roadmap sections resolved on main. Dependency check: 0 problems. Targeted build passes; a scratch copy elaborated the missing cubic blow-up headline and a uniform-bound form with sorry only. Automatic checks: the TeX scan and the library-name scan set aside as false positives. Finding R01 (P2): statable headline (cubic blow-up for radial data) absent from Suggested.lean and not named in its docstring.",
+  "text": "a9f75b0d16dbfb2f"
+ }
+}
