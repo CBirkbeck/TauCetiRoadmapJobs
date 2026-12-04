@@ -1,0 +1,16 @@
+{
+ "review": {
+  "status": "accepted",
+  "reviewer": "independent-review-PRREVIEW-WeylsLawForDirichletEigenvalues~1",
+  "head": "b2aff1efe37261cb3a70f3b7d2c5d8f4d0670b6f",
+  "pr": 3529,
+  "folder": "WeylsLawForDirichletEigenvalues",
+  "date": "2026-12-04",
+  "findings": 0,
+  "blocking": 0,
+  "corrections": 2,
+  "format_notes": 2,
+  "notes": "Full review. All 12 sampled targets (1.1-3.3) checked: 17 locators read in Laugesen, Filonov-Levitin-Polterovich-Sher, Freitas-Lagace-Payette and Frank, all agree; Boulton-Levitin and Azarfar could not be read from a legal place (each target citing them also has a verified Laugesen locator). Adversarial table of 17 rows with computed values (box lattice counts recomputed, degenerate cases, constants). 24 Tau Ceti and 15 Mathlib supplier declarations opened at the pins. Copied PDE definitions identical to PDE on main and at its two open heads. Dependency check: 0 problems. Automatic checks all passed; scratch elaboration clean; one-tactic probe closes none of the 14 theorems. Two small corrections (2.3 stated for boxes only; 'countably many' against the sequence in IsEuclideanTile), two format notes, three points for the human reviewers.",
+  "text": "9702d14e33536faa"
+ }
+}
