@@ -1,0 +1,16 @@
+{
+ "review": {
+  "status": "needs_changes",
+  "reviewer": "independent-review-PRREVIEW-DoubleCategoriesOfRelations~1",
+  "head": "3c1fcb3496058bdcf3805ceeb3938156d673b936",
+  "pr": 3575,
+  "folder": "DoubleCategoriesOfRelations",
+  "date": "2026-12-04",
+  "findings": 5,
+  "blocking": 5,
+  "corrections": 6,
+  "format_notes": 1,
+  "notes": "Full review. All 15 sampled targets and every Hoshino-Nasu locator checked against the arXiv texts of La22, HN, LP and La26 (38 locators); Al located in an OCR text; CW paywalled (uncertified), GP99 and FS not readable. Adversarial table computed for every section; one statement fails (3.4, counterexample given). 14 Mathlib declarations opened at the pin; the cited Tau Ceti Biequivalence file is absent at the pin. Supplier sections resolved at the open heads of Equipments, CartesianDoubleCategories and BicategoriesOfRelations. Automatic checks all passed; dependency check 0 problems; Suggested.lean elaborates with 9 sorry warnings only; one-tactic probe closes 6 of 9 theorems. The binder-loss lead on 13 signatures was set aside as a false positive.",
+  "text": "ce598074e447a693"
+ }
+}
