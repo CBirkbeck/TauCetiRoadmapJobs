@@ -1,0 +1,16 @@
+{
+ "review": {
+  "status": "accepted",
+  "reviewer": "independent-review-PRREVIEW-BayesianInverseProblemsAndGaussianPriors~10",
+  "head": "e45f1718ab833b4660db98c757e3924480758901",
+  "pr": 3261,
+  "folder": "BayesianInverseProblemsAndGaussianPriors",
+  "date": "2026-12-04",
+  "findings": 0,
+  "blocking": 0,
+  "corrections": 0,
+  "format_notes": 0,
+  "notes": "incremental re-review of 2 changed lines since fddcee8: the one changed sentence of the Kakutani item of 1.2 was recomputed against the section's Checks (one-sided factors, Gaussian shifts, negative control) and the elaborated type of infinitePi_kakutani; previous R01 repaired; no source locator changed (Sh, Su, LPS, DPZ remain unread); the newly listed closest roadmap EquivalenceOfGaussianMeasuresAndInfillAsymptotics was read and cites this roadmap as owner; automatic checks all pass, dependency check 0 problems, Suggested.lean elaborates with 25 sorry warnings only; pull-request text agrees with the head.",
+  "text": "9f8967b66da56458"
+ }
+}
