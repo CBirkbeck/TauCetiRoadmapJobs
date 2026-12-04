@@ -1,0 +1,16 @@
+{
+ "review": {
+  "status": "accepted",
+  "reviewer": "independent-review-PRREVIEW-HartmanGrobmanTheorem~1",
+  "head": "0e18df3c7e79cffd3394799e608b84083e883526",
+  "pr": 3555,
+  "folder": "HartmanGrobmanTheorem",
+  "date": "2026-12-04",
+  "findings": 0,
+  "blocking": 0,
+  "corrections": 0,
+  "format_notes": 2,
+  "notes": "Full review. Sample: all eight targets (1.1, 1.2, 1.3, 2.1, 2.2, 3.1, 3.2, 3.3) read against Teschl's preliminary version and errata at their locators (15 locators, 4 errata entries); adversarial table with computed values for every statement; 47 library names checked at the pins; supplier sections resolved on main; Suggested.lean elaborates with sorry only; one-tactic probe closes none of the 8 theorems; dependency check 0 problems; automatic checks all passed. External repositories credited in the README and the Hartman and Grobman papers were not opened.",
+  "text": "9058d9b364807751"
+ }
+}
