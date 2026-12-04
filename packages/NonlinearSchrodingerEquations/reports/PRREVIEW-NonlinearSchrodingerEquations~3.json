@@ -1,0 +1,16 @@
+{
+ "review": {
+  "status": "needs_changes",
+  "reviewer": "independent-review-PRREVIEW-NonlinearSchrodingerEquations~3",
+  "head": "c8fb8c4bd96c974adf9a8d8fbf15aa65ce4a7b7e",
+  "pr": 3582,
+  "folder": "NonlinearSchrodingerEquations",
+  "date": "2026-12-04",
+  "findings": 2,
+  "blocking": 2,
+  "corrections": 2,
+  "format_notes": 2,
+  "notes": "review of the change against main: 900 changed lines since f53fe07. Checked: Layers 11-13, the revised Summary, Conventions, scope, supplier contracts and references, and the 12 new Lean declarations, with every formula recomputed (26 rows). Findings: the Summary's blow-up sentence omits finite variance and the condition on f (counterexample from the roadmap's own 12.3); two statable headlines (11.4 in dimension one, 12.3 global existence) are absent from Suggested.lean with no carrier named. The previous review had no finding; its one format note (8.2) is in untouched text and is repeated as such. Sample: the seeded targets in changed text (11.1, 13.3) cite only Cazenave 2003, which could not be read legally; Cazenave-Haraux 1980 was read and its two locators agree. 8 library declarations opened at the pins, 9 supplier sections resolved on main, dependency check 0 problems, elaboration with sorry warnings only, one-tactic probe closes none of the six new theorems, automatic checks all passed, no change outside the folder, pull request text agrees with the head. For the humans: the scope main excluded is widened in place; the main source was not read.",
+  "text": "6bfcc81121fc2919"
+ }
+}
