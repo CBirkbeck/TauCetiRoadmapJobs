@@ -1,0 +1,16 @@
+{
+ "review": {
+  "status": "accepted",
+  "reviewer": "independent-review-PRREVIEW-DifferentialPosets~1",
+  "head": "a593cbb409d26bcbe602f9b566a1f74115684c91",
+  "pr": 3550,
+  "folder": "DifferentialPosets",
+  "date": "2026-12-04",
+  "findings": 0,
+  "blocking": 0,
+  "corrections": 1,
+  "format_notes": 2,
+  "notes": "Full review. All eleven sampled targets (1.1, 1.2, 2.1-2.4, 3.1, 3.2, 4.1-4.3) were verified by reading the written proofs and by exact recomputation on Young's lattice, Z_1, Z_2 and three products (axioms, walk counts, chain sums, rank sizes, two-level characteristic polynomials); none could be checked against its source locator, because neither of Stanley's texts was readable through the sources service (listed under Not verifiable and for the human reviewers). 29 library declarations opened at the pins; no duplication in Mathlib, Tau Ceti, main or open heads; dependency check 0 problems; Suggested.lean elaborates with sorry as the only warning; one-tactic probe closes nothing; three downstream statements elaborated in scratch. Automatic checks all passed. One small correction (description against README on Theorem 8.9), two format notes.",
+  "text": "20a8e546c5f3e309"
+ }
+}
