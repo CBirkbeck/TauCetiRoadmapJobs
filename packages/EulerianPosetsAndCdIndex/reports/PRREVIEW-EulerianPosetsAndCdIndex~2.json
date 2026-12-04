@@ -1,0 +1,16 @@
+{
+ "review": {
+  "status": "accepted",
+  "reviewer": "independent-review-PRREVIEW-EulerianPosetsAndCdIndex~2",
+  "head": "eea52baf9145d8b2fab06eba927e61a03f137225",
+  "pr": 3547,
+  "folder": "EulerianPosetsAndCdIndex",
+  "date": "2026-12-04",
+  "findings": 0,
+  "blocking": 0,
+  "corrections": 0,
+  "format_notes": 0,
+  "notes": "incremental re-review of 34 changed lines since a18d34c. R01 (Hall-sum formula, now rank N >= 1) repaired and recomputed at N = 1, 2 and B_3; C01, C02, C03, N01 repaired. EC1 (author's version of 15 July 2011) was readable this round: all 21 README locators, covering the nine sampled targets, found at their places; Lemma 3.16.4 confirmed as the lemma proved in 2.3; step 4 of 3.1 recomputed; the gap the README reports in the printed proof of Thm. 3.16.9 confirmed and recorded as a source issue. Automatic checks all passed; dependency check 0 problems; Suggested.lean (unchanged) elaborates with 9 sorry warnings only; title and description agree with the head; no change outside the folder.",
+  "text": "7080c229d125a205"
+ }
+}
