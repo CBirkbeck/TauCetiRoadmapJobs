@@ -1,0 +1,22 @@
+schema = "tauceti-roadmap-sources/v1"
+roadmap = "EngineeredSpinChainsAndPerfectStateTransfer"
+
+[[source]]
+id = "Kay2010"
+authors = "Alastair Kay"
+title = "A Review of Perfect State Transfer and its Application as a Constructive Tool"
+year = 2009
+venue = "Int. J. Quantum Inf. 8, 641 (2010)"
+doi = "10.1142/S0219749910006514"
+arxiv = "0903.4274v3"
+locator_scheme = "theorem"
+locator = "Lemma 2"
+url = "https://arxiv.org/abs/0903.4274v3"
+fetched_from = "https://arxiv.org/pdf/0903.4274v3"
+fetched_at = "2026-12-04T19:52:54Z"
+sha256 = "9c0f7781270dd14777b9ef1851e7452c97bf68efee6c898cc162bc0c0a269b39"
+licence_class = "open-repository"
+status = "certified"
+accessed = "2026-12-04"
+version_note = "arXiv v3"
+cited_for = ["1.2"]

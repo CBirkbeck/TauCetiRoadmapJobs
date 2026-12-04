@@ -1,0 +1,16 @@
+{
+ "review": {
+  "status": "needs_changes",
+  "reviewer": "independent-review-PRREVIEW-EngineeredSpinChainsAndPerfectStateTransfer~1",
+  "head": "2d2c3bc3ed9b298b411e8ffbae3cff01ee15a7ee",
+  "pr": 3542,
+  "folder": "EngineeredSpinChainsAndPerfectStateTransfer",
+  "date": "2026-12-04",
+  "findings": 1,
+  "blocking": 1,
+  "corrections": 2,
+  "format_notes": 1,
+  "notes": "Full review. Seeded sample: all 12 targets (1.1-4.4) recomputed by hand with their Checks and routes; all 12 locators read in Kay's review (arXiv:0903.4274v3) at Lemmas 2-5, (4), (6), sections 2.3, 2.4, 2.5.1. One finding (P2): the Example of Layer 2 omits the persymmetry hypothesis and is refuted by the roadmap's own Check of 2.2. Suggested.lean elaborates with sorry as the only warning; one-tactic probe closed none of the 11 theorems; 18 cited Mathlib names resolved at the pin; seven copied definitions agree with their owners; supplier citations resolved on main and at the open heads of FiniteJacobiMatricesAndInverseSpectralProblems, SpectralQuantumWalks and OscillationMatricesAndSmallVibrations; dependency check 0 problems; automatic checks all passed. Five misprints in the source recorded. Not verified: the three external Lean repositories described under Prior formalization.",
+  "text": "18238dd3487f1108"
+ }
+}
