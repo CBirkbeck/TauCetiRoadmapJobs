@@ -1,0 +1,16 @@
+{
+ "review": {
+  "status": "needs_changes",
+  "reviewer": "independent-review-PRREVIEW-MacaulayHilbertFunctions~1",
+  "head": "c3b2628b0a0b26cba12de08de9ab62bdf2929b5d",
+  "pr": 3528,
+  "folder": "MacaulayHilbertFunctions",
+  "date": "2026-12-04",
+  "findings": 2,
+  "blocking": 2,
+  "corrections": 5,
+  "format_notes": 3,
+  "notes": "Full review. Seeded sample 1.1-3.6: every statement recomputed (1.1 and 1.2 exhaustively for d<=6, 2.1 on 282 lex segments, 2.2 on 22936 sets with monotone and non-monotone bounds, 3.3 on 239 O-sequences, 3.6 on 462 lists, worked examples of 3.1-3.6 by hand); all stated results hold. 24 locators read in Guntuerkuen, Favacchio, Blancafort, Dellaca, Hoefel-Mermin, Caviglia; Mermin-Peeva, Mermin's thesis and Gasharov not readable. Findings: route of 3.5 has an unowned step (P1); route of 3.4 uses numerical lemmas outside 1.2 (P2). Suggested.lean elaborates with sorry as the only warning; #check of all 18 declarations compared with the README; one-tactic probe closes none of the 8 theorems. Automatic checks all passed; dependency check 0 problems; 14 library declarations and 4 cross-roadmap citations resolved.",
+  "text": "70264f6f5251aac0"
+ }
+}
