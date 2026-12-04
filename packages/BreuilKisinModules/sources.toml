@@ -1,0 +1,50 @@
+schema = "tauceti-roadmap-sources/v1"
+roadmap = "BreuilKisinModules"
+
+[[source]]
+id = "Liu2008"
+authors = "Tong Liu"
+title = "On lattices in semi-stable representations: a proof of a conjecture of Breuil"
+year = 2008
+doi = "10.1112/S0010437X0700317X"
+locator_scheme = "theorem"
+locator = "main theorem (Breuil's conjecture); number to be read from the text"
+url = "https://www.math.purdue.edu/~tongliu/pub/INTEGRALMAIN.pdf"
+fetched_from = "https://www.math.purdue.edu/~tongliu/pub/INTEGRALMAIN.pdf"
+fetched_at = "2026-12-04T16:36:40Z"
+sha256 = "e7110bb52bee1cdd4d54c5a8d1fbe1fa875a1bf50ea6ca10485b2d6d58c27b61"
+licence_class = "author-page"
+status = "certified"
+accessed = "2026-12-04"
+resolution = "https://github.com/TauCetiProject/TauCetiRoadmapJobs/issues/25272#issuecomment-7417372250"
+
+[[source]]
+id = "BrinonTrihan2008"
+authors = "Olivier Brinon, Fabien Trihan"
+title = "Représentations Cristallines et $F$-Cristaux: le Cas d'un Corps Résiduel Imparfait"
+year = 2008
+doi = "10.4171/rsmup/119-4"
+locator_scheme = "theorem"
+locator = "main theorem (Kisin's embedding and lattices, finite p-basis case); number to be read from the text"
+url = "https://www.numdam.org/item/RSMUP_2008__119__141_0.pdf"
+fetched_from = "https://www.numdam.org/item/RSMUP_2008__119__141_0.pdf"
+fetched_at = "2026-12-04T16:36:41Z"
+sha256 = "c95cdfb17fd5e95d0e29868d055d08f20713d9a35d2258c46912c77f53a176da"
+licence_class = "open-repository"
+status = "certified"
+accessed = "2026-12-04"
+resolution = "https://github.com/TauCetiProject/TauCetiRoadmapJobs/issues/25272#issuecomment-7417372250"
+
+[[source]]
+id = "Kisin2006"
+authors = "Mark Kisin"
+title = "Crystalline representations and F-crystals"
+year = 2006
+doi = "10.1007/978-0-8176-4532-8_7"
+locator_scheme = "theorem"
+locator = "Proposition 2.1.12; Lemma 2.1.15; Proposition 2.1.5"
+sha256 = "0fa0c869f5ed7c02ea5a13ff7f0e6c8a3915be54f7942cb27efc88a62d456ea2"
+licence_class = "operator-local"
+status = "certified"
+local_name = "kisin2006.pdf"
+resolution = "https://github.com/TauCetiProject/TauCetiRoadmapJobs/issues/25272#issuecomment-7417406894"
