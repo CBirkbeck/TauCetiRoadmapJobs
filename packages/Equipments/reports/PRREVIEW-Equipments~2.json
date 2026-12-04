@@ -1,0 +1,16 @@
+{
+ "review": {
+  "status": "needs_changes",
+  "reviewer": "independent-review-PRREVIEW-Equipments~2",
+  "head": "517dba8a389a3102799570f29b66b58df84513fb",
+  "pr": 3572,
+  "folder": "Equipments",
+  "date": "2026-12-04",
+  "findings": 1,
+  "blocking": 1,
+  "corrections": 3,
+  "format_notes": 3,
+  "notes": "Full re-review. The three findings and nine other remarks of the previous review are repaired. One new finding (P2): the sentence of 3.5 that an equivalence of double categories transports the equipment property fails on a two-object double category equivalent to the terminal one. Seeded sample of 15 targets checked against the texts of Shulman (arXiv v2), Grandis-Pare 1999 and 2004, Wood 1982, Lambert 2022 and 2026, Hoshino-Nasu, Niefield; all cited Mathlib and Tau Ceti files and declarations opened at the pins; Suggested.lean elaborates with four sorry warnings, all theorems; one-tactic probe closes none; signatures compared; dependency check 0 problems; automatic checks all passed. Not verifiable: the journal numbering of Shulman; the description's claim about two other pull requests.",
+  "text": "ef69ff2ced831510"
+ }
+}
