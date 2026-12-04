@@ -1,0 +1,26 @@
+{
+ "review": {
+  "status": "accepted",
+  "reviewer": "independent-review-PRREVIEW-GlobalFields~2",
+  "head": "19ef97785db771d654ae4378f5d31db9db1d5968",
+  "pr": 3571,
+  "folder": "GlobalFields",
+  "date": "2026-12-04",
+  "findings": 0,
+  "blocking": 0,
+  "corrections": 1,
+  "format_notes": 2,
+  "notes": "Full review. Previous findings R01, R02 and remarks C01-C05, N01-N04 all repaired at this head. Adversarial pass recomputed for all 15 sampled targets (0.1, 0.4, 1.1, 1.4, 1.5, 1.6, 2.1, 2.2, 2.3, 2.5, 3.3, 3.4, 3.5, 4.1, 4.3) and the remaining sections; no false statement or Check found. Suggested.lean elaborates with 35 sorry warnings only; 57 elaborated signatures compared with the README; one-tactic probe closes nothing. Dependency check: 22 roadmaps, 103 edges, 0 problems; the worker's automatic checks all passed. Library names checked at the pins; 47 cross-roadmap sections resolved on main. Source locators: 0 of 37 checked, no cited text readable legally (Cassels, Weil, Tate, Artin, Artin-Whaples 1945 and 1946); wording and arrangement not compared; left to the human reviewers.",
+  "text": "0606c56c275a4bac",
+  "carried": {
+   "from": "19ef97785db771d654ae4378f5d31db9db1d5968",
+   "head": "28840544ba6cf65968f764d2ac9367399afc3db6",
+   "findings": 1,
+   "lines": 3,
+   "folders": [
+    "GlobalFields"
+   ],
+   "corrections": true
+  }
+ }
+}
