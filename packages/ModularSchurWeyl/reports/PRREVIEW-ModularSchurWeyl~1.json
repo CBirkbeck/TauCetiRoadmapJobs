@@ -1,0 +1,16 @@
+{
+ "review": {
+  "status": "needs_changes",
+  "reviewer": "independent-review-PRREVIEW-ModularSchurWeyl~1",
+  "head": "14ba541af7526eb6669ca310b0534f65e1312780",
+  "pr": 3520,
+  "folder": "ModularSchurWeyl",
+  "date": "2026-12-04",
+  "findings": 3,
+  "blocking": 3,
+  "corrections": 4,
+  "format_notes": 4,
+  "notes": "Full review. Seeded sample: the Layer 1 Check, recomputed (true), with every other Check and worked value of Layers 0-3. Sources read at their locators: Benson-Doty (arXiv:0805.1235v2) section 3 and Remark 4.6; Doty (arXiv:math/0610591v3) Lemmas 9-10, Proposition 11, Corollary 12, Propositions 14-15. Not readable: Green, Murphy 1995, Haerterich 1999, Akin-Buchsbaum-Weyman (paywalled), Kleshchev-Nakano (host unclassified). Cross-roadmap citations resolved in 7 roadmaps, 16 pinned Tau Ceti declarations opened. Suggested.lean elaborates with sorry as the only warning; one-tactic probes (simp, rfl) close neither statement; the commutative-ring form for n <= d elaborates on a scratch copy. Dependency check: 0 problems, no UPWARD or CYCLE. Automatic checks: all hits real and of form (LaTeX delimiters, commit-pinned links, import line); none set aside. Findings: two owners of the Schur-algebra/centralizer comparison (StratifiedAlgebras S8.2, pull request 3393); reverse commutant for d < n narrowed to fields; Suggested.lean lacks the commutative-ring headline for n <= d.",
+  "text": "78821d35658bd9bb"
+ }
+}
