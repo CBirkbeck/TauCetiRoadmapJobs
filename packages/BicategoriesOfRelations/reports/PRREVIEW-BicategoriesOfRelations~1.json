@@ -1,0 +1,16 @@
+{
+ "review": {
+  "status": "needs_changes",
+  "reviewer": "independent-review-PRREVIEW-BicategoriesOfRelations~1",
+  "head": "9d4da314a02b60dbaf0a2b44e7f567ee8705a8cf",
+  "pr": 3574,
+  "folder": "BicategoriesOfRelations",
+  "date": "2026-12-04",
+  "findings": 4,
+  "blocking": 4,
+  "corrections": 3,
+  "format_notes": 4,
+  "notes": "Full review. All 15 sampled targets and every Check recomputed (relations between types, meet-semilattice model); a counter-model to the Lean class built and three negations proved in Lean; Suggested.lean elaborated (18 sorry, nothing else); one-tactic probe closes none; a statable missing headline elaborated in scratch; dependency check 0 problems; library declarations opened at the pins (Biequivalence absent from pinned Tau Ceti); overlap read against 7 roadmaps (Beck-Chevalley shared with LogicFibrations). Sources: Gran and CKWW read; Carboni-Walters paywalled and Freyd-Scedrov unavailable, so their locators are not verified. Automatic check on Nonempty-iso names kept as a format note; dropped-binder leads set aside.",
+  "text": "1a0c35d2ec38af55"
+ }
+}
