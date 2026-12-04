@@ -1,0 +1,16 @@
+{
+ "review": {
+  "status": "accepted",
+  "reviewer": "independent-review-PRREVIEW-SymmetricGroupBlocks~2",
+  "head": "7abd9354918ba5ec8dd10376a2caf1a034b8451c",
+  "pr": 3512,
+  "folder": "SymmetricGroupBlocks",
+  "date": "2026-12-04",
+  "findings": 0,
+  "blocking": 0,
+  "corrections": 3,
+  "format_notes": 2,
+  "notes": "Full review of the repaired head. Previous review had no finding; its three small corrections are repaired (one partly). Seeded sample: all nine sections 1.1-2.4 recomputed, with the adversarial table (21 rows) and three downstream-use lines. Source locators read at the text: 10 in ryba2021, wildon2010, chuangrouquier2008, kmr2012, broue1986; james1978, james1976, jameskerber1981, murphy1983, grahamlehrer1996, Kleshchev-Nakano and Hemmer-Nakano not readable. 20 library declarations opened at the pins; 21 cross-roadmap citations resolved on main; ModularSchurWeyl read at its open head. Dependency check: 0 problems, no UPWARD or CYCLE line. Suggested.lean elaborates with 16 sorry warnings only; one-tactic probe: 16 of 16 fail. Automatic checks all passed; no change outside the folder; title and description agree with the head. Small corrections: a consumer roadmap that exists only on a personal fork; Nat.Partition.Dominates listed under Mathlib although it is Tau Ceti's at the pin; the Graham-Lehrer composition-factor bound of 1.5 has no supplier and should be a target. Format notes: docstring wording on unstated headlines; Lean names absent from the README.",
+  "text": "4fa07d78bd4436d4"
+ }
+}
