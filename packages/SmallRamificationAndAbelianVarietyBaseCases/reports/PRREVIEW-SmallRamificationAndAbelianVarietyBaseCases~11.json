@@ -1,0 +1,16 @@
+{
+ "review": {
+  "status": "accepted",
+  "reviewer": "independent-review-PRREVIEW-SmallRamificationAndAbelianVarietyBaseCases~11",
+  "head": "30bbd1b5196ed26d051eaa423c6cbf2191c198e7",
+  "pr": 3391,
+  "folder": "SmallRamificationAndAbelianVarietyBaseCases",
+  "date": "2026-12-04",
+  "findings": 0,
+  "blocking": 0,
+  "corrections": 0,
+  "format_notes": 3,
+  "notes": "incremental re-review of 0 changed lines since 80333b9; this round read the pull request's title and description (as far as quoted) against the head: the B2 row on this folder, the file counts (21 files, 18 READMEs, three Suggested.lean) and the sentences describing the five commits made since 80333b9 in other folders all agree with the head. The previous review had no finding; its three format notes on untouched text carry over. One adversarial row recomputed for the sentence the description's B2 row describes (GL2(F2) and its cyclic subgroup of order 3). Automatic checks all passed; dependency check 0 problems, no UPWARD or CYCLE; lake env lean on Suggested.lean gives 13 sorry warnings and nothing else. No sampled source locator lies in changed text, so none was reread.",
+  "text": "98151059a1303361"
+ }
+}
