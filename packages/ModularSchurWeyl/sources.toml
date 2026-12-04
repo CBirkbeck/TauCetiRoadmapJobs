@@ -1,0 +1,97 @@
+schema = "tauceti-roadmap-sources/v1"
+roadmap = "ModularSchurWeyl"
+
+[[source]]
+id = "BensonDoty"
+authors = "David Benson, Stephen Doty"
+title = "Schur-Weyl duality over finite fields"
+year = 2008
+venue = "Arch. Math. 93 (2009), 425-435"
+arxiv = "0805.1235v2"
+locator_scheme = "section"
+locator = "§3 (2),(3)"
+url = "https://arxiv.org/abs/0805.1235v2"
+fetched_from = "https://arxiv.org/pdf/0805.1235v2"
+fetched_at = "2026-12-04T11:49:21Z"
+sha256 = "a89a46d61b2ba011e18a8a48149ca1b4f5537d49cfadb508f254620e81650379"
+licence_class = "open-repository"
+status = "certified"
+accessed = "2026-12-04"
+version_note = "arXiv v2"
+cited_for = ["Layer 0, Layer 3"]
+
+[[source]]
+id = "DotySWpos"
+authors = "Stephen Doty"
+title = "Schur-Weyl duality in positive characteristic"
+year = 2006
+arxiv = "math/0610591v3"
+locator_scheme = "theorem"
+locator = "Lemmas 9-10, Prop 11, Cor 12, Props 14-15"
+url = "https://arxiv.org/abs/math/0610591v3"
+fetched_from = "https://arxiv.org/pdf/math/0610591v3"
+fetched_at = "2026-12-04T11:49:28Z"
+sha256 = "187a84c35624b1713db2f1b4e581ac4938a5bb0e12f2d99f26f4da834014184a"
+licence_class = "open-repository"
+status = "certified"
+accessed = "2026-12-04"
+version_note = "arXiv v3"
+cited_for = ["Layer 3"]
+
+[[source]]
+id = "Murphy1995"
+authors = "G.E. Murphy"
+title = "The Representations of Hecke Algebras of Type An"
+year = 1995
+venue = "Journal of Algebra 173"
+doi = "10.1006/jabr.1995.1079"
+locator_scheme = "theorem"
+locator = "Lemma 4.16"
+url = "https://doi.org/10.1006/jabr.1995.1079"
+licence_class = "none"
+status = "uncertified"
+version_note = "paywalled; cited by its locator without the text"
+cited_for = ["Layer 3"]
+
+[[source]]
+id = "GreenPolyReps"
+title = "Polynomial Representations of GLn(K): The Schur algebra"
+venue = "Lecture Notes in Mathematics"
+doi = "10.1007/978-3-540-46959-9_2"
+locator_scheme = "theorem"
+locator = "Theorem (2.6c); §6"
+url = "https://doi.org/10.1007/978-3-540-46959-9_2"
+licence_class = "none"
+status = "uncertified"
+version_note = "paywalled; cited by its locator without the text"
+cited_for = ["Layer 0, Layer 1"]
+
+[[source]]
+id = "Harterich1999"
+authors = "Martin H�rterich"
+title = "Murphy bases of generalized Temperley-Lieb algebras"
+year = 1999
+venue = "Archiv der Mathematik 72"
+doi = "10.1007/s000130050341"
+locator_scheme = "theorem"
+locator = "Lemma 3"
+url = "https://doi.org/10.1007/s000130050341"
+licence_class = "none"
+status = "uncertified"
+version_note = "paywalled; cited by its locator without the text"
+cited_for = ["Layer 3"]
+
+[[source]]
+id = "ABW1982"
+authors = "Kaan Akin, David A Buchsbaum, Jerzy Weyman"
+title = "Schur functors and Schur complexes"
+year = 1982
+venue = "Advances in Mathematics 44"
+doi = "10.1016/0001-8708(82)90039-1"
+locator_scheme = "section"
+locator = "none given"
+url = "https://doi.org/10.1016/0001-8708(82)90039-1"
+licence_class = "none"
+status = "uncertified"
+version_note = "paywalled; cited by its locator without the text"
+cited_for = ["Layer 2"]
