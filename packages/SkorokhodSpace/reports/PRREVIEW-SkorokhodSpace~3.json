@@ -1,0 +1,16 @@
+{
+ "review": {
+  "status": "accepted",
+  "reviewer": "independent-review-PRREVIEW-SkorokhodSpace~3",
+  "head": "85734ecbc2b07ab2cacbbb09a84f1864677082b8",
+  "pr": 3527,
+  "folder": "SkorokhodSpace",
+  "date": "2026-12-04",
+  "findings": 0,
+  "blocking": 0,
+  "corrections": 2,
+  "format_notes": 3,
+  "notes": "Full re-review of the repaired head. The previous finding (separability hypothesis in the mapping theorem 2.1) is repaired; previous corrections repaired except the sorry-bodied Prop instances (documented, bodies unchanged: C01). Seeded sample of 15 targets: K12 and DLG locators verified against the cached texts (6 locators); Billingsley, Ethier-Kurtz, Skorokhod 1956/1957, Aldous 1978 and Kallenberg not readable legally (listed under Not verifiable and for the human reviewers). Adversarial table with computed values for every item 1.1-4.6; all Checks recomputed. 23 Mathlib declarations opened at the pin; all supplier citations resolved on main (OptimalTransport, StochasticCalculus, LevyProcesses, InfinitelyDivisibleLawsAndTriangularArrays, MartingaleCentralLimitTheorem, MathematicalStatisticsAsymptotic) and BienaymeGaltonWatsonTrees at its open head. Dependency check: 22 roadmaps, 97 edges, 0 problems; no change outside the folder. Suggested.lean elaborates with sorry as the only warning; downstream first-passage statement elaborated in scratch; one-tactic probes stay open. Automatic checks: the sorry-bodied instance check is real (C01, Prop-valued, no data admitted); the import-form check is real (N01, form).",
+  "text": "f2166de095056ab3"
+ }
+}
