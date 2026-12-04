@@ -1,0 +1,26 @@
+{
+ "review": {
+  "status": "accepted",
+  "reviewer": "independent-review-PRREVIEW-EllipticCurves~8",
+  "head": "24f952d8c386136e08e29cd745ec5ae4405b78ae",
+  "pr": 2483,
+  "folder": "EllipticCurves",
+  "date": "2026-12-04",
+  "findings": 0,
+  "blocking": 0,
+  "corrections": 2,
+  "format_notes": 1,
+  "notes": "review of the change against main: 2924 changed lines since 7ec8279. Checked: every changed statement and Check recomputed (Nagell-Lutz identity and the factor 16, Weil-pairing orientation over F64, canonical heights on 37.a1, real periods of 32.a3, 37.a1, 11.a2, 11.a3, point counts, twists, Kraus witnesses, minimal-pair and abc values); the README at the merge base compared with the head layer by layer and item by item (12 layers kept, no item removed); 76 names of the 'Already in Tau Ceti' list found in their stated files at the pin, the pinned statements of lutz_nagell, IsSupersingular, canonicalHeight, the Hasse bound and Mathlib's LFunction read; sample: No schemes, Out of scope, Complex uniformisation, Already in Tau Ceti, Pinned sources (two mathlib pull requests and five source revisions resolved); Sutherland18783, MilneADT and BHKSSW locators read; AEC and ATAEC not readable. Automatic checks all passed; lake env lean gives four sorry warnings only; one-tactic probes close none of the four headlines; depcheck 22 roadmaps, 96 edges, 0 problems. Two small corrections (three pointers to the opening passage the Summary replaced; the description does not say it was replaced) and one format note on untouched text.",
+  "text": "f659af440160d186",
+  "carried": {
+   "from": "24f952d8c386136e08e29cd745ec5ae4405b78ae",
+   "head": "5e4170e78afcb38a094f22d03d0629ae24fa0edc",
+   "findings": 2,
+   "lines": 10,
+   "folders": [
+    "EllipticCurves"
+   ],
+   "corrections": true
+  }
+ }
+}
