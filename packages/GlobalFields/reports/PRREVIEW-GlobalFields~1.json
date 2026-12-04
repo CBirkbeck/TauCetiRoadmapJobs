@@ -1,0 +1,16 @@
+{
+ "review": {
+  "status": "needs_changes",
+  "reviewer": "independent-review-PRREVIEW-GlobalFields~1",
+  "head": "4b3daf412dd0ac32fece49a89c76f79a512b2000",
+  "pr": 3571,
+  "folder": "GlobalFields",
+  "date": "2026-12-04",
+  "findings": 2,
+  "blocking": 2,
+  "corrections": 5,
+  "format_notes": 4,
+  "notes": "Full review. Seeded sample 0.1-0.3, 1.2-1.4, 2.1, 2.4, 3.1, 3.2, 3.4, 3.6, 4.1-4.3: every locator not verifiable (Artin-Whaples blocked at AMS and Project Euclid; Cassels-Frohlich, Weil, Tate, Artin paywalled). Adversarial pass computed on all statements and Checks; findings: S-unit theorem statable but absent from Suggested.lean (probe elaborated), and false unit computations in the Checks of 3.4 (Q(sqrt2)) and 3.5. Elaboration: only sorry warnings (33); depcheck 0 problems; Tau Ceti and Mathlib names resolved at the pins; 47 supplier sections resolved on main. Automatic checks: sorry'd Prop-valued instances and four Tau Ceti names set aside as false positives; haveI and undeclared README names kept as format notes.",
+  "text": "158a12a9a9a6bfae"
+ }
+}
