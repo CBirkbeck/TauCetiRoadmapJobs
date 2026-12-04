@@ -1,0 +1,16 @@
+{
+ "review": {
+  "status": "accepted",
+  "reviewer": "independent-review-PRREVIEW-PresentationsOfMonoidalCategories~13",
+  "head": "8e4ad791f1e633f6ab0efab80b1df6b82dae74a2",
+  "pr": 3307,
+  "folder": "PresentationsOfMonoidalCategories",
+  "date": "2026-12-04",
+  "findings": 0,
+  "blocking": 0,
+  "corrections": 0,
+  "format_notes": 1,
+  "notes": "review of the change against main: 18 changed lines since 4fbe32d. Checked the four changed passages: the overview sentence and the Downstream consumers bullet against OcneanuRigidity on main (Dependencies of Layers 5-8, supplier contract), the renamed element s of S(G) in 4.4 against the hexagon lemmas and Suggested.lean with a computed Z/2 instance, and IsSplitSimpleFamily.exists_homDual against PivotalSpherical on main; title and description agree with the head. Previous C01 (triangle alone) is repaired at this head. Seeded sample: 4.4 has no source; 4.1 locators (Kitaev Def. E.29 p. 103, Fig. 20 p. 81) read in the text. Automatic checks rerun: all pass except one form check on a proposed name in code font in untouched text (format note N01); depcheck 0 problems, no UPWARD or CYCLE; Suggested.lean elaborates with five sorry warnings only. 7 layers kept; nothing changed outside the folder.",
+  "text": "cf8433ff2636459e"
+ }
+}
