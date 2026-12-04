@@ -1,0 +1,16 @@
+{
+ "review": {
+  "status": "accepted",
+  "reviewer": "independent-review-PRREVIEW-MultivariateMomentProblemsAndPositivstellensatze~3",
+  "head": "f5302d6df9413f1b7e153dfa5f86eaaf7349c08b",
+  "pr": 3501,
+  "folder": "MultivariateMomentProblemsAndPositivstellensatze",
+  "date": "2026-12-04",
+  "findings": 0,
+  "blocking": 0,
+  "corrections": 0,
+  "format_notes": 1,
+  "notes": "incremental re-review of 28 changed lines since 9d07f41: previous R01 (finite measure in 2.3, the Check of 4.1 and the scope bullet), C01 (pairwise-commute Mathlib theorem, opened at the pin) and N01 (Jacobi roadmap named by folder) all repaired; the changed locator of 3.4 compared with SchmudgenTenLectures Theorem 4.18; adversarial rows with computed values for the four changed passages; automatic checks all passed; dependency check 0 problems; elaboration 22 sorry warnings, no error; title and description agree with the head; the two cited books remain unreadable (for the human reviewers).",
+  "text": "aed9fc4a2d93d60e"
+ }
+}
