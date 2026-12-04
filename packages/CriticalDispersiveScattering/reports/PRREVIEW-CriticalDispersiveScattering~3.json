@@ -1,0 +1,16 @@
+{
+ "review": {
+  "status": "accepted",
+  "reviewer": "independent-review-PRREVIEW-CriticalDispersiveScattering~3",
+  "head": "3d7636efaeac2fa996d5d872cd4856b2c619d3dc",
+  "pr": 3517,
+  "folder": "CriticalDispersiveScattering",
+  "date": "2026-12-04",
+  "findings": 0,
+  "blocking": 0,
+  "corrections": 0,
+  "format_notes": 1,
+  "notes": "incremental re-review of 91 changed lines since b3f7674. Checked: R01 and C01-C03, N02-N03 of the previous review repaired, N01 carried as a format note; the three new Lean theorems (cubic blow-up above Q, non-scattering of e^{it}Q, and of W and (W,0) for d = 5) recomputed against the file's definitions (weak forms, exponents, integrability of W in d = 3, 4, 5, non-vacuity) and compared with their elaborated signatures; one-tactic probe closes none; the changed README passages of 6.1, 6.2, 7.1, 8.8, 9.1-9.4 recomputed; Holmer-Roudenko Theorem 1.1 and Kenig-Merle 2008 Theorem 1.1 reread; title and description match the head (13 theorems). Elaboration: sorry warnings only. Dependency check: 0 problems; no change outside the folder. The TeX scan hit (a display in an indented code block) set aside as a false positive.",
+  "text": "ddd603d52e690701"
+ }
+}
