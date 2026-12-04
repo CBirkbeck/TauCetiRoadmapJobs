@@ -1,0 +1,16 @@
+{
+ "review": {
+  "status": "accepted",
+  "reviewer": "independent-review-PRREVIEW-CyclicCoverDescent~3",
+  "head": "4941d3736fea751f87b7ecfd35facab5a3d474da",
+  "pr": 3467,
+  "folder": "CyclicCoverDescent",
+  "date": "2026-12-04",
+  "findings": 0,
+  "blocking": 0,
+  "corrections": 0,
+  "format_notes": 0,
+  "notes": "incremental re-review of 2 changed lines since 6cf7302: the one changed sentence of 0.1 checked against Suggested.lean (CoordRing, isDedekindDomain_coordRing declared, hypotheses match), against AlgebraicCurves 10.6 and 7.4 on main and the pinned Tau Ceti different-exponent lemma; genus recomputed from the local data for (p,d) = (3,2), (5,2), (p,1); both previous format notes repaired; automatic checks all passed, dependency check 0 problems, Suggested.lean elaborates with sorry the only warning; title and description agree with the head; Stoll 2002, Hartshorne and Stichtenoth not read.",
+  "text": "6d5ef9d126bf26ba"
+ }
+}
