@@ -1,0 +1,36 @@
+{
+ "review": {
+  "status": "accepted",
+  "reviewer": "independent-review-PRREVIEW-SelmerBoundsForAnticyclotomicTwists~20",
+  "head": "d7bbadba483e8f90043cc0f7c66fdb8a5efb6231",
+  "pr": 3533,
+  "folder": "ShortGRH/SelmerBoundsForAnticyclotomicTwists",
+  "date": "2026-12-04",
+  "findings": 0,
+  "blocking": 0,
+  "corrections": 2,
+  "format_notes": 1,
+  "notes": "review of the change against main: 20 changed lines since c5393aa. The change renames 'value-field module' to 'quasi-Kisin module' in 11 places; with the name put back the README equals main's and Suggested.lean is unchanged. Checked: 3.3a of the seeded sample (the only sampled target the change meets) against [ShortProof] Modules.lean and SidePoints.lean; the supplier's 5.6 at this head; the occurrence count in all changed files (30 at base, 29 replaced, one left in the supplier's 5.7: C02); the name against Moon arXiv:1808.01580 Def. 2.2 and Du-Liu-Moon-Shimizu arXiv:2203.03444 Def. 4.1 (C01); dependency check 22 roadmaps, 101 edges, 0 problems; elaboration clean; automatic checks all passed. Other sampled targets lie in untouched, unaffected text and were not re-checked.",
+  "text": "eda21ac1c9d2ebf5",
+  "carried": {
+   "from": "d7bbadba483e8f90043cc0f7c66fdb8a5efb6231",
+   "head": "0310cfa813b9ddee14060e890697c3018a60e4de",
+   "findings": 2,
+   "lines": 16,
+   "folders": [
+    "ShortGRH/SelmerBoundsForAnticyclotomicTwists"
+   ],
+   "corrections": true,
+   "onto": "9f5025568a42c604f6a7aaa0c846403a5abe9d17"
+  },
+  "deferred": [
+   {
+    "id": "D01",
+    "severity": "",
+    "title": "C02: the 30th occurrence, \"here for the value-field module of a Kummer chart\" in the *Origin* of CrystallineRepresentationsAndKisinModules 5.7, has to read \"quasi-Kisin module\".",
+    "where": "CrystallineRepresentationsAndKisinModules §5.7 Origin line, renamed by that folder's repair",
+    "raised": "PRREVIEW-SelmerBoundsForAnticyclotomicTwists~20"
+   }
+  ]
+ }
+}
