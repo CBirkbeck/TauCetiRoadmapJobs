@@ -1,0 +1,16 @@
+{
+ "review": {
+  "status": "accepted",
+  "reviewer": "independent-review-PRREVIEW-SteinerTripleSystemsAndQuasigroups~1",
+  "head": "3d135e766807933937ea262b6479e25c24d8e1a8",
+  "pr": 3565,
+  "folder": "SteinerTripleSystemsAndQuasigroups",
+  "date": "2026-12-04",
+  "findings": 0,
+  "blocking": 0,
+  "corrections": 3,
+  "format_notes": 4,
+  "notes": "Full review. All eleven sampled targets checked against Kettinger's notes and Gardner's sections 1.1, 1.2, 1.3, 3.3 at their locators; Moura's slides could not be read from a confirmed legal place (request recorded; every statement they support is also in a source that was read). Every README Check recomputed by an independent script (symmetric Latin squares of orders 0-5, the half-idempotent formula for n <= 8, Bose and Skolem systems up to v = 31, the 30 systems on seven points). Suggested.lean elaborates with sorry as the only warning; one-tactic probe closed none of the 11 theorems. Dependency check: 0 problems; sole supplier StronglyRegularGraphsAndDesigns is on main and its copied definition is identical. Automatic checks all passed. Fetching the sources through the sources service recorded five entries (K, G1-1, G1-2, G1-3, G3-3) in the package manifest; this review made no other change to it. Five source issues recorded; four points for the human reviewers.",
+  "text": "a62f90e523a5af09"
+ }
+}
