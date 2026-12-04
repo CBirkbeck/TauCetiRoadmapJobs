@@ -2,13 +2,230 @@ schema = "tauceti-roadmap-sources/v1"
 roadmap = "BreuilKisinModules"
 
 [[source]]
+id = "Liu2010"
+authors = "Tong Liu"
+title = "A note on lattices in semi-stable representations"
+year = 2007
+arxiv = "0709.4523v1"
+locator_scheme = "theorem"
+locator = "Theorem 2.3.1"
+url = "https://arxiv.org/abs/0709.4523v1"
+fetched_from = "https://arxiv.org/pdf/0709.4523v1"
+fetched_at = "2026-12-04T15:13:13Z"
+sha256 = "60abf5f554fa797e5817690e6c09d205899faedf1b0ca91074a523c5643c76c0"
+licence_class = "open-repository"
+status = "certified"
+accessed = "2026-12-04"
+version_note = "arXiv v1 (p ≥ 3); published in Math. Ann. 346 (2010), 117–138; numbering of the published version unchecked"
+cited_for = ["T3", "E2"]
+
+[[source]]
+id = "Liu2018"
+authors = "Tong Liu"
+title = "Compatibility of Kisin modules for different uniformizers"
+year = 2013
+arxiv = "1302.1888v1"
+locator_scheme = "theorem"
+locator = "Theorem 1.0.1"
+url = "https://arxiv.org/abs/1302.1888v1"
+fetched_from = "https://arxiv.org/pdf/1302.1888v1"
+fetched_at = "2026-12-04T15:13:20Z"
+sha256 = "7ee4e62a5d3ca559b3a02d1861076f774333b15a22baeda6eb187c7e4ce07e6d"
+licence_class = "open-repository"
+status = "certified"
+accessed = "2026-12-04"
+version_note = "arXiv v1; published in J. reine angew. Math. 740 (2018), 1–24; numbering of the published version unchecked"
+cited_for = ["T2"]
+
+[[source]]
+id = "Gao2023"
+authors = "Hui Gao"
+title = "Breuil-Kisin modules and integral $p$-adic Hodge theory"
+year = 2019
+venue = "J. Eur. Math. Soc. 25(2023), no.10,3979-4032"
+arxiv = "1905.08555v6"
+locator_scheme = "theorem"
+locator = "Theorem 7.1.7"
+url = "https://arxiv.org/abs/1905.08555v6"
+fetched_from = "https://arxiv.org/pdf/1905.08555v6"
+fetched_at = "2026-12-04T15:13:27Z"
+sha256 = "2b2ef8382d4cc7314fd75522607d3a117f2850d93ded1286f752eca31713e3e8"
+licence_class = "open-repository"
+status = "certified"
+accessed = "2026-12-04"
+version_note = "arXiv v6 (2025); covariant functors with HT(χ) = −1 (§1.4)"
+cited_for = ["T1", "T2", "T4", "E2"]
+
+[[source]]
+id = "CaisLiu2016"
+authors = "Bryden Cais, Tong Liu"
+title = "On F-crystalline representations"
+year = 2015
+arxiv = "1502.01604v1"
+locator_scheme = "theorem"
+locator = "Theorem 1.0.2"
+url = "https://arxiv.org/abs/1502.01604v1"
+fetched_from = "https://arxiv.org/pdf/1502.01604v1"
+fetched_at = "2026-12-04T15:13:39Z"
+sha256 = "af86fd1b45706994d9f37d1a1b1b06eaaaa19833bd5f817eb7b44fe23c08490b"
+licence_class = "open-repository"
+status = "certified"
+accessed = "2026-12-04"
+version_note = "arXiv v1; published in Doc. Math. 21 (2016); numbering of the published version unchecked"
+cited_for = ["Item 5 (Part II)"]
+
+[[source]]
+id = "BhattScholze2023"
+authors = "Bhargav Bhatt, Peter Scholze"
+title = "Prismatic $F$-crystals and crystalline Galois representations"
+year = 2021
+arxiv = "2106.14735v2"
+locator_scheme = "theorem"
+locator = "Theorem 7.9"
+url = "https://arxiv.org/abs/2106.14735v2"
+fetched_from = "https://arxiv.org/pdf/2106.14735v2"
+fetched_at = "2026-12-04T15:13:45Z"
+sha256 = "4cbfb297a15347c978f590cfc7b7dab3ab771509c588dc8fd928cff8b067ff59"
+licence_class = "open-repository"
+status = "certified"
+accessed = "2026-12-04"
+version_note = "arXiv v2"
+cited_for = ["T6", "T5"]
+
+[[source]]
+id = "DuLiu2026"
+authors = "Heng Du, Tong Liu"
+title = "A prismatic approach to $(\\varphi, \\hat G)$-modules and $F$-crystals"
+year = 2021
+arxiv = "2107.12240v3"
+locator_scheme = "theorem"
+locator = "Theorem 3.3.3"
+url = "https://arxiv.org/abs/2107.12240v3"
+fetched_from = "https://arxiv.org/pdf/2107.12240v3"
+fetched_at = "2026-12-04T15:13:52Z"
+sha256 = "634dac84317eedae62c7ef20b9e4b5bb3c3927394d21d31dd93293dbb4bcec8e"
+licence_class = "open-repository"
+status = "certified"
+accessed = "2026-12-04"
+version_note = "arXiv v3; published in J. Eur. Math. Soc. 28 (2026), 2581–2636; numbering of the published version unchecked"
+cited_for = ["T3", "T5", "E3"]
+
+[[source]]
+id = "LiuMoon2020"
+authors = "Tong Liu, Yong Suk Moon"
+title = "Relative crystalline representations and $p$-divisible groups in the small ramification case"
+year = 2019
+venue = "Alg. Number Th. 14 (2020) 2773-2789"
+doi = "10.2140/ant.2020.14.2773"
+arxiv = "1902.06546v4"
+locator_scheme = "theorem"
+locator = "Theorem 1.2"
+url = "https://arxiv.org/abs/1902.06546v4"
+fetched_from = "https://arxiv.org/pdf/1902.06546v4"
+fetched_at = "2026-12-04T15:13:57Z"
+sha256 = "1b615f9e2f5e4c09cec74cce69b26ce0fcc66fc166228dec75d3110a1e33bda6"
+licence_class = "open-repository"
+status = "certified"
+accessed = "2026-12-04"
+version_note = "arXiv v4"
+cited_for = ["Item 5 (Part II)"]
+
+[[source]]
+id = "DuLiuMoonShimizu2024"
+authors = "Heng Du, Tong Liu, Yong Suk Moon, Koji Shimizu"
+title = "Completed prismatic $F$-crystals and crystalline $\\mathbf{Z}_p$-local systems"
+year = 2022
+arxiv = "2203.03444v2"
+locator_scheme = "theorem"
+locator = "Theorem 3.29"
+url = "https://arxiv.org/abs/2203.03444v2"
+fetched_from = "https://arxiv.org/pdf/2203.03444v2"
+fetched_at = "2026-12-04T15:14:06Z"
+sha256 = "be5760fdbe88f69e11f630aaf8e551801a7abcef5d2f5715fb0f07b6927908f5"
+licence_class = "open-repository"
+status = "certified"
+accessed = "2026-12-04"
+version_note = "arXiv v2"
+cited_for = ["Item 5 (Part II)"]
+
+[[source]]
+id = "BMS2018"
+authors = "Bhargav Bhatt, Matthew Morrow, Peter Scholze"
+title = "Integral p-adic Hodge theory"
+year = 2018
+doi = "10.1007/s10240-019-00102-z"
+arxiv = "1602.03148v3"
+locator_scheme = "theorem"
+locator = "Theorem 4.4"
+url = "https://arxiv.org/abs/1602.03148v3"
+fetched_from = "https://arxiv.org/pdf/1602.03148v3"
+fetched_at = "2026-11-15T08:19:16Z"
+sha256 = "285f7d2088607688365ca92222dcf44c0acd6c4788dd872fe6a6191b9c4e072a"
+licence_class = "open-repository"
+status = "certified"
+accessed = "2026-12-04"
+version_note = "arXiv v3; published in Publ. Math. IHÉS 128 (2018), 219–397; the design checks that the numbering of §4 agrees"
+cited_for = ["T1", "T6", "T7", "E1"]
+
+[[source]]
+id = "Liu2007"
+authors = "Tong Liu"
+title = "Torsion p-adic Galois representations and a conjecture of Fontaine"
+year = 2007
+venue = "Annales Scientifiques de l’École Normale Supérieure 40"
+doi = "10.1016/j.ansens.2007.05.002"
+locator_scheme = "theorem"
+locator = "Theorem 3.2.2"
+url = "https://doi.org/10.1016/j.ansens.2007.05.002"
+licence_class = "none"
+status = "uncertified"
+version_note = "paywalled; cited by its locator without the text"
+cited_for = ["T3"]
+
+[[source]]
+id = "Kim2015"
+authors = "Wansu Kim"
+title = "The relative Breuil-Kisin classification of $p$-divisible groups and finite flat group schemes"
+year = 2015
+arxiv = "1201.0121v4"
+locator_scheme = "theorem"
+locator = "Corollary 6.3.1"
+url = "https://arxiv.org/abs/1201.0121v4"
+fetched_from = "https://arxiv.org/pdf/1201.0121v4"
+fetched_at = "2026-12-04T15:18:45Z"
+sha256 = "ee3e4a4b94d25a12d2c2da0c5d891d424f3d2ccd1854a4a79a67d311835b38d6"
+licence_class = "open-repository"
+status = "certified"
+accessed = "2026-12-04"
+version_note = "arXiv v4"
+cited_for = ["Item 5 (Part II)"]
+
+[[source]]
+id = "GaoImperfect"
+authors = "Hui Gao"
+title = "Integral $p$-adic Hodge theory in the imperfect residue field case"
+year = 2020
+arxiv = "2007.06879v2"
+locator_scheme = "theorem"
+locator = "Theorem 4.4.4"
+url = "https://arxiv.org/abs/2007.06879v2"
+fetched_from = "https://arxiv.org/pdf/2007.06879v2"
+fetched_at = "2026-12-04T15:18:58Z"
+sha256 = "109590d7f7ba0cf28cfa8aa027ea2f5bd8f432e7543b24a207fc68b92196fa56"
+licence_class = "open-repository"
+status = "certified"
+accessed = "2026-12-04"
+version_note = "arXiv v2"
+cited_for = ["Item 5 (Part II)"]
+
+[[source]]
 id = "Liu2008"
 authors = "Tong Liu"
 title = "On lattices in semi-stable representations: a proof of a conjecture of Breuil"
 year = 2008
 doi = "10.1112/S0010437X0700317X"
 locator_scheme = "theorem"
-locator = "main theorem (Breuil's conjecture); number to be read from the text"
+locator = "Theorem 2.3.5"
 url = "https://www.math.purdue.edu/~tongliu/pub/INTEGRALMAIN.pdf"
 fetched_from = "https://www.math.purdue.edu/~tongliu/pub/INTEGRALMAIN.pdf"
 fetched_at = "2026-12-04T16:36:40Z"
@@ -17,6 +234,8 @@ licence_class = "author-page"
 status = "certified"
 accessed = "2026-12-04"
 resolution = "https://github.com/TauCetiProject/TauCetiRoadmapJobs/issues/25272#issuecomment-7417372250"
+version_note = "author's version (30 pp., the author's page); published in Compositio Math. 144 (2008), 61–88; numbering of the published version unchecked; no page numbers cited"
+cited_for = ["T9", "E4"]
 
 [[source]]
 id = "BrinonTrihan2008"
@@ -25,7 +244,7 @@ title = "Représentations Cristallines et $F$-Cristaux: le Cas d'un Corps Résid
 year = 2008
 doi = "10.4171/rsmup/119-4"
 locator_scheme = "theorem"
-locator = "main theorem (Kisin's embedding and lattices, finite p-basis case); number to be read from the text"
+locator = "Corollary 4.18"
 url = "https://www.numdam.org/item/RSMUP_2008__119__141_0.pdf"
 fetched_from = "https://www.numdam.org/item/RSMUP_2008__119__141_0.pdf"
 fetched_at = "2026-12-04T16:36:41Z"
@@ -34,6 +253,8 @@ licence_class = "open-repository"
 status = "certified"
 accessed = "2026-12-04"
 resolution = "https://github.com/TauCetiProject/TauCetiRoadmapJobs/issues/25272#issuecomment-7417372250"
+version_note = "published version (Numdam), Rend. Sem. Mat. Univ. Padova 119 (2008), 141–172; also cited: Definition 4.16, Theorem 5.10, Theorem 6.10"
+cited_for = ["Item 5 (Part II)"]
 
 [[source]]
 id = "Kisin2006"
@@ -48,3 +269,5 @@ licence_class = "operator-local"
 status = "certified"
 local_name = "kisin2006.pdf"
 resolution = "https://github.com/TauCetiProject/TauCetiRoadmapJobs/issues/25272#issuecomment-7417406894"
+version_note = "author's version (34 pp.), the pagination FiniteFlatGroupsAndIntegralPadicHodgeTheory cites; published in Progress in Mathematics 253 (2006); theorem numbers cited, no page numbers"
+cited_for = ["T7", "E2"]
