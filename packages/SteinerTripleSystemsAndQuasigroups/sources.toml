@@ -1,0 +1,67 @@
+schema = "tauceti-roadmap-sources/v1"
+roadmap = "SteinerTripleSystemsAndQuasigroups"
+
+[[source]]
+id = "K"
+locator_scheme = "theorem"
+locator = "Theorem 1.1.3"
+url = "https://jakettinger.github.io/Expo/Design_Theory_Notes.pdf"
+fetched_from = "https://jakettinger.github.io/Expo/Design_Theory_Notes.pdf"
+fetched_at = "2026-12-04T20:30:54Z"
+sha256 = "0d74ab0059b392f2e5a9180c2b0019620252ad2de73c38f66bec8d4efcd04399"
+licence_class = "author-page"
+status = "certified"
+accessed = "2026-12-04"
+cited_for = ["4.3"]
+
+[[source]]
+id = "G1-1"
+locator_scheme = "section"
+locator = "1-1"
+url = "https://faculty.etsu.edu/gardnerr/Design-Theory/notes-Design-Theory-LR2/Design-Theory-LR2-1-1.pdf"
+fetched_from = "https://faculty.etsu.edu/gardnerr/Design-Theory/notes-Design-Theory-LR2/Design-Theory-LR2-1-1.pdf"
+fetched_at = "2026-12-04T20:30:56Z"
+sha256 = "c6bb0d74f7fe65f541623502516c0c0daf140038c41350633c2f0c6daa1f1553"
+licence_class = "author-page"
+status = "certified"
+accessed = "2026-12-04"
+cited_for = ["4.1"]
+
+[[source]]
+id = "G1-2"
+locator_scheme = "section"
+locator = "1-2"
+url = "https://faculty.etsu.edu/gardnerr/Design-Theory/notes-Design-Theory-LR2/Design-Theory-LR2-1-2.pdf"
+fetched_from = "https://faculty.etsu.edu/gardnerr/Design-Theory/notes-Design-Theory-LR2/Design-Theory-LR2-1-2.pdf"
+fetched_at = "2026-12-04T20:30:58Z"
+sha256 = "b9ba81b9863b9ad2155073d7e848b6276cefe42d2db1433c1016a7c612049f45"
+licence_class = "author-page"
+status = "certified"
+accessed = "2026-12-04"
+cited_for = ["4.1"]
+
+[[source]]
+id = "G1-3"
+locator_scheme = "section"
+locator = "1-3"
+url = "https://faculty.etsu.edu/gardnerr/Design-Theory/notes-Design-Theory-LR2/Design-Theory-LR2-1-3.pdf"
+fetched_from = "https://faculty.etsu.edu/gardnerr/Design-Theory/notes-Design-Theory-LR2/Design-Theory-LR2-1-3.pdf"
+fetched_at = "2026-12-04T20:30:59Z"
+sha256 = "92f26ca47c168678893e369d964e495785552d424fe59cc94b851968bc2a9346"
+licence_class = "author-page"
+status = "certified"
+accessed = "2026-12-04"
+cited_for = ["4.1"]
+
+[[source]]
+id = "G3-3"
+locator_scheme = "section"
+locator = "3-3"
+url = "https://faculty.etsu.edu/gardnerr/Design-Theory/notes-Design-Theory-LR2/Design-Theory-LR2-3-3.pdf"
+fetched_from = "https://faculty.etsu.edu/gardnerr/Design-Theory/notes-Design-Theory-LR2/Design-Theory-LR2-3-3.pdf"
+fetched_at = "2026-12-04T20:31:01Z"
+sha256 = "6b0c324578d71554caa7e2fee5819e9906d2f1d5ab9e416e37caf061ebd1c497"
+licence_class = "author-page"
+status = "certified"
+accessed = "2026-12-04"
+cited_for = ["4.1"]
