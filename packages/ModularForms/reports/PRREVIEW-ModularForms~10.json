@@ -1,0 +1,16 @@
+{
+ "review": {
+  "status": "accepted",
+  "reviewer": "independent-review-PRREVIEW-ModularForms~10",
+  "head": "2a3a11de63de5afb4050946bc68a434f74157b3e",
+  "pr": 3534,
+  "folder": "ModularForms",
+  "date": "2026-12-04",
+  "findings": 0,
+  "blocking": 0,
+  "corrections": 4,
+  "format_notes": 3,
+  "notes": "review of the change against main: 37 changed lines since c5393aa. Checked: every statement of the new subsection of 9.1 (conjugate form, nebentypus, Fourier, Sturm and imaginary-axis criteria, Checks) recomputed with instances; Rankin p. 257 and Booker abstract, Theorem 1.1, Remark 1.2(4) read at their locators; pinned Tau Ceti Conjugate, SelfDual and SturmBound files and Mathlib identity theorem opened; Fourier and Sturm criteria stated in scratch against the pins and elaborated; Suggested.lean unchanged and elaborates with sorry warnings only; dependency check 0 problems; README at the merge base keeps all 12 layers; automatic checks failed on form only (TeX in the new subsection). Not verifiable: Stein-Shakarchi (host unclassified), Sturm and Diamond-Shurman (uncertified). Two corrections and one note concern untouched text.",
+  "text": "d3b0b6b7d9f947ca"
+ }
+}
