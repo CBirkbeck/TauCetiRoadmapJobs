@@ -1,0 +1,15 @@
+schema = "tauceti-roadmap-sources/v1"
+roadmap = "ClassicalCalculusOfVariations"
+
+[[source]]
+id = "Liberzon2012"
+locator_scheme = "section"
+locator = "§2.3, §2.5.1, §2.6, §3.1"
+url = "http://liberzon.csl.illinois.edu/teaching/cvoc.pdf"
+fetched_from = "https://liberzon.csl.illinois.edu/teaching/cvoc.pdf"
+fetched_at = "2026-12-04T20:15:25Z"
+sha256 = "06cd456e649a235b43b14de63b1192cd9f545422036d5c82d95c02e1a9590f7c"
+licence_class = "author-page"
+status = "certified"
+accessed = "2026-12-04"
+cited_for = ["1.1-3.3"]
