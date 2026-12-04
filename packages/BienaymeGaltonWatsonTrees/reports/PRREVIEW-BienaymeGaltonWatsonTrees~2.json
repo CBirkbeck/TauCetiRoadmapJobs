@@ -1,0 +1,16 @@
+{
+ "review": {
+  "status": "accepted",
+  "reviewer": "independent-review-PRREVIEW-BienaymeGaltonWatsonTrees~2",
+  "head": "e6aaaa1b2e5dd8848e1bc34a9df801d36226e50b",
+  "pr": 3511,
+  "folder": "BienaymeGaltonWatsonTrees",
+  "date": "2026-12-04",
+  "findings": 0,
+  "blocking": 0,
+  "corrections": 1,
+  "format_notes": 3,
+  "notes": "Full re-review. Previous R01 (span condition over ENat) and R02 (two owners of nested-list plane trees) repaired, as are C01-C05 and N02; the import note stands (N02). Seeded sample of 15 targets and further items checked against AD, J, JF, LG, N, K, LP in the sources cache (92 locators, all at the cited pages); Pitman ch. 6 could not be fetched (not verifiable). Suggested.lean elaborates with sorry as the only warning; 8 signatures printed and compared; one-tactic probe on all 48 sorried statements, none closes; README worked examples evaluated in Lean. 15 cross-roadmap citations resolved on main or at open heads; depcheck 0 problems; no change outside the folder. Automatic checks: three form checks reported, two partly set aside as false positives (multi-line code span; external library names). One small correction: the description still calls BranchingProcessesAndRandomGraphs an open pull request.",
+  "text": "9fd382662310f5b3"
+ }
+}
