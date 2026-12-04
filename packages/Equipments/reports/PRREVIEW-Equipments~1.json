@@ -1,0 +1,16 @@
+{
+ "review": {
+  "status": "needs_changes",
+  "reviewer": "independent-review-PRREVIEW-Equipments~1",
+  "head": "17fe49f585c47085477103f640aa2ec54acb34dc",
+  "pr": 3572,
+  "folder": "Equipments",
+  "date": "2026-12-04",
+  "findings": 3,
+  "blocking": 3,
+  "corrections": 5,
+  "format_notes": 4,
+  "notes": "Full review. R01 (P1): the one sorried theorem of Suggested.lean is false over the axiom-free class; a counterexample and the proof of the negation elaborate at the pins. R02 (P2): the main theorem of 3.2 is statable once the class has its laws and is neither stated nor named in the docstring. R03 (P2): three Tau Ceti files of the supplier contract are absent at the pin; biequivalence (3.6, 4.2) has no carrier. Sample: all 15 seeded targets plus every other layer section; 34 source locators checked against the texts (Shulman arXiv v2, Grandis-Pare 1999 and 2004, Wood 1982, Niefield, Hoshino-Nasu, Lambert 2022 and 2026); 21 Mathlib declarations opened at the pin. Automatic checks: all passed; Suggested.lean elaborates with sorry the only warning; dependency check 0 problems. Not verified: the journal numbering of Shulman's paper, the Zulip thread.",
+  "text": "ea4e8e0f00e60c38"
+ }
+}
