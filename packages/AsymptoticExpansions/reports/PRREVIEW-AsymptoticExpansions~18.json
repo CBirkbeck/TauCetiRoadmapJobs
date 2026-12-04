@@ -1,0 +1,16 @@
+{
+ "review": {
+  "status": "accepted",
+  "reviewer": "independent-review-PRREVIEW-AsymptoticExpansions~18",
+  "head": "30bbd1b5196ed26d051eaa423c6cbf2191c198e7",
+  "pr": 3391,
+  "folder": "AsymptoticExpansions",
+  "date": "2026-12-04",
+  "findings": 0,
+  "blocking": 0,
+  "corrections": 0,
+  "format_notes": 0,
+  "notes": "incremental re-review of 6 changed lines since 344f8b7: the one changed sentence of the Mathlib supplier contract checked with a Lean probe at the pins (neg_mul and smul_eq_mul close the equality; neg_mul alone does not for the * form) and against the layers' integrals in the README and Suggested.lean; both small corrections of the previous review repaired; title and description read against the head (21 files, 18 READMEs, 3 Suggested.lean, E4 row all agree); automatic checks all passed; depcheck 0 problems; Suggested.lean elaborates with 39 sorry warnings only; no seeded-sample target lies in the changed passage.",
+  "text": "98151059a1303361"
+ }
+}
