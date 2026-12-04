@@ -1,0 +1,16 @@
+{
+ "review": {
+  "status": "accepted",
+  "reviewer": "independent-review-PRREVIEW-AsymptoticExpansions~17",
+  "head": "67cde3d58c9dab415b66fd1613b8d2cae8d1314e",
+  "pr": 3508,
+  "folder": "AsymptoticExpansions",
+  "date": "2026-12-04",
+  "findings": 0,
+  "blocking": 0,
+  "corrections": 1,
+  "format_notes": 0,
+  "notes": "incremental re-review of 2 changed lines since 44509cf: the previous R01 (Taylor remainder bound in the route of 6.3) is repaired and was recomputed on three instances (Q = 1/10 at k = 1, 2; Q = diag(1/10, -1/4) at k = 1, 2, 3); the previous C01 is repaired in the description; the previous C02 on untouched text is carried as C01. Suggested.lean is unchanged and elaborates with 48 sorry warnings and nothing else; dependency check 0 problems; the automatic checks fail only on 19 TeX-syntax hits inside fenced text blocks, set aside as false positives; no seeded-sample target lies in the changed passage; nothing changed outside the folder; overlap facts read (no dropped or revision-only id). Hörmander's text is not readable (reported to the human reviewers).",
+  "text": "a3418a6e3ecc76e7"
+ }
+}
