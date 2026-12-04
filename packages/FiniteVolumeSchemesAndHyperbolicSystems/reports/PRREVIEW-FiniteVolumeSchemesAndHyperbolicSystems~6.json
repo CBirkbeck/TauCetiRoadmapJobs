@@ -1,0 +1,16 @@
+{
+ "review": {
+  "status": "accepted",
+  "reviewer": "independent-review-PRREVIEW-FiniteVolumeSchemesAndHyperbolicSystems~6",
+  "head": "047ee06c7aaec0217a3dff88dbf9ed88115e5409",
+  "pr": 3254,
+  "folder": "FiniteVolumeSchemesAndHyperbolicSystems",
+  "date": "2026-12-04",
+  "findings": 0,
+  "blocking": 0,
+  "corrections": 0,
+  "format_notes": 0,
+  "notes": "incremental re-review of 26 changed lines since d4da6c6. Checked: the new hypothesis u 0 =ᵐ u₀ of kuznetsovForm_nonneg (README 6.2 and Suggested.lean agree; negative control recomputed, form −1/2 without it and 0 with it; all other hypotheses of the control verified; statement with the hypothesis checked at T ≤ 0 and with a non-measurable u(T)); the reworded negative control of 1.1 (eVariationOn 2 against gridTV 0, essVar 0 for both representatives). Previous report had no remarks. Sample targets 1.1 and 6.2 fall in the change but carry no new locator; no cited source is legally readable (all locators under Not verifiable). Automatic checks all passed; elaboration 43 sorry warnings, no error; depcheck 0 problems; no change outside the folder; title and description agree with the head.",
+  "text": "bbc4518ade7d81b5"
+ }
+}
