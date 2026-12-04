@@ -1,0 +1,16 @@
+{
+ "review": {
+  "status": "accepted",
+  "reviewer": "independent-review-PRREVIEW-DirichletPadicLFunctions~9",
+  "head": "0cc453c2faa18f70075f9fd7ba5177ffa391ca58",
+  "pr": 3457,
+  "folder": "DirichletPadicLFunctions",
+  "date": "2026-12-04",
+  "findings": 0,
+  "blocking": 0,
+  "corrections": 2,
+  "format_notes": 1,
+  "notes": "incremental re-review of 50 changed lines since ccac8a3. Checked: previous C01 repaired; the generalised §2.6a and kummerCongruence recomputed exactly in 5854 cases (p=2,3 with values in Z[i] and Z[zeta_3]; p=5,7 with Teichmueller twists), no failure of integrality or of the congruence mod p^(r+1), the modulus sharp, the conductor hypothesis necessary; the sup-norm bound of the proof at odd p and p=2; the dyadic aside (714 cases); symmetry in m,n; degenerate cases n=m and N=p. Suggested.lean elaborates at the pins (23 sorry warnings only); one-tactic probe does not close kummerCongruence. Automatic checks all passed; depcheck 22 roadmaps, 100 edges, 0 problems. Seeded sample falls in the change only at 2.6a: Kubota-Leopoldt locators unchanged from the previous review; Young Theorem 4.1 not readable (not verifiable). Title and description checked against the head (one small correction). Two small corrections, one format note.",
+  "text": "b7de3a7ef0815896"
+ }
+}
