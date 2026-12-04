@@ -1,0 +1,16 @@
+{
+ "review": {
+  "status": "needs_changes",
+  "reviewer": "independent-review-PRREVIEW-DoubleCategoricalQuantification~1",
+  "head": "24449aa3faed185e9abd074cd16a4aa5ad3fd562",
+  "pr": 3577,
+  "folder": "DoubleCategoricalQuantification",
+  "date": "2026-12-04",
+  "findings": 2,
+  "blocking": 2,
+  "corrections": 3,
+  "format_notes": 3,
+  "notes": "Full review. Source sample: all 15 seeded targets and every other La26 locator (52) read against arXiv:2608.00913v2; Aleiferi Props 4.3.2 and 5.2.3, Hoshino-Nasu Def 4.1.7 and Lemma 4.1.9, Shulman Thm 4.1, Patterson Def A.6 and Lemma A.7, Lambert-Patterson section 3 read in the cache; Jacobs, Mac Lane, Carboni-Walters, Hermida, Codd, Baader et al., Patterson 2023 not opened. Adversarial pass: every Check and formula recomputed (24 table rows); no false statement found. Findings: R01 (P2) pinned Mathlib has SetRel.preimage/core/image_subset_iff and Relation.map_le_iff_le_bicompl, which the README denies and Suggested.lean redefines; R02 (P2) the running example is the source's table, list and results. Supplier citations resolved at the heads of the five open supplier pull requests; dependency check 0 problems; Suggested.lean elaborates with sorry as the only warning (2); one-tactic probes run on a scratch copy. Automatic checks: one TeX-syntax hit set aside as a false positive (fenced block inside a list).",
+  "text": "b30811294483529e"
+ }
+}
