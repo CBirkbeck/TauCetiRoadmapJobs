@@ -1,0 +1,16 @@
+{
+ "review": {
+  "status": "accepted",
+  "reviewer": "independent-review-PRREVIEW-CrystallineRepresentationsAndKisinModules~28",
+  "head": "0310cfa813b9ddee14060e890697c3018a60e4de",
+  "pr": 3533,
+  "folder": "ShortGRH/CrystallineRepresentationsAndKisinModules",
+  "date": "2026-12-04",
+  "findings": 0,
+  "blocking": 0,
+  "corrections": 0,
+  "format_notes": 1,
+  "notes": "incremental re-review of 13 changed lines since d7bbadb: previous C01 and C02 repaired, N01 carried; the sentence added to 5.6 recomputed for Z_p(1) and Z_p(-1) over an arbitrary Kummer chart and checked against 5.8 (f)-(i); Moon Def. 2.2 and Du-Liu-Moon-Shimizu Def. 4.1 read at their locators; title and description checked against the head and the word diff from main (30 renamed places confirmed); automatic checks all passed, depcheck 0 problems, Suggested.lean elaborates with no message.",
+  "text": "521195a4dd471898"
+ }
+}
