@@ -18,3 +18,41 @@ status = "certified"
 accessed = "2026-11-30"
 version_note = "arXiv v1"
 cited_for = ["7.2"]
+
+[[source]]
+id = "Moon2021"
+authors = "Yong Suk Moon"
+title = "Extending $p$-divisible groups and Barsotti-Tate deformation ring in the relative case"
+year = 2019
+venue = "International Mathematics Research Notices, 2021 (2021) 13182-13201"
+doi = "10.1093/imrn/rnz371"
+arxiv = "1808.01580v2"
+locator_scheme = "theorem"
+locator = "Definition 2.2"
+url = "https://arxiv.org/abs/1808.01580v2"
+fetched_from = "https://arxiv.org/pdf/1808.01580v2"
+fetched_at = "2026-12-04T14:00:21Z"
+sha256 = "06b847fc62455687cb607f53c7e9d4883efd9910252e2253431a6c5bb7e8ada1"
+licence_class = "open-repository"
+status = "certified"
+accessed = "2026-12-04"
+version_note = "arXiv v2 (29 August 2019); the numbering of the IMRN version is not checked"
+cited_for = ["5.6"]
+
+[[source]]
+id = "DuLiuMoonShimizu2024"
+authors = "Heng Du, Tong Liu, Yong Suk Moon, Koji Shimizu"
+title = "Completed prismatic $F$-crystals and crystalline $\\mathbf{Z}_p$-local systems"
+year = 2024
+arxiv = "2203.03444v2"
+locator_scheme = "theorem"
+locator = "Definition 4.1"
+url = "https://arxiv.org/abs/2203.03444v2"
+fetched_from = "https://arxiv.org/pdf/2203.03444v2"
+fetched_at = "2026-12-04T14:00:32Z"
+sha256 = "be5760fdbe88f69e11f630aaf8e551801a7abcef5d2f5715fb0f07b6927908f5"
+licence_class = "open-repository"
+status = "certified"
+accessed = "2026-12-04"
+version_note = "arXiv v2 (2 February 2024)"
+cited_for = ["5.6"]
