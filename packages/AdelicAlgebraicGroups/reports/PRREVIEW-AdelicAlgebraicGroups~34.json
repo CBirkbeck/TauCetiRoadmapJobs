@@ -1,0 +1,30 @@
+{
+ "review": {
+  "status": "accepted",
+  "reviewer": "independent-review-PRREVIEW-AdelicAlgebraicGroups~34",
+  "head": "95402ac4bfa556fccaa3748b050a6026fc8075ed",
+  "pr": 3391,
+  "folder": "AdelicAlgebraicGroups",
+  "date": "2026-12-04",
+  "findings": 0,
+  "blocking": 0,
+  "corrections": 1,
+  "format_notes": 0,
+  "notes": "incremental re-review of 2 changed lines since f11fdd6: the one changed row of Downstream consumers (ClassicalArithmeticCompletion) checked against that roadmap's sections 7.26 and 7.44, its Needs lines, supplier contract and ownership index at this head, and against AA.3.4 and AA.4.2 here; both small corrections of the previous review are repaired; one small correction (the row omits the AA.3.4 comparison that section 7.26 now consumes). Title and description checked against the head (18 READMEs, 3 Suggested.lean files, 21 files): no contradiction in the quoted part. Automatic checks all passed; dependency check 0 problems, no UPWARD or CYCLE; Suggested.lean, identical to main's, elaborates with sorry warnings only (19). No seeded-sample section lies in the changed passage.",
+  "text": "0b2a7dc2f929e6cc",
+  "carried": {
+   "from": "95402ac4bfa556fccaa3748b050a6026fc8075ed",
+   "head": "db33e2f82979eba7b4a87f198ac4f4a6c19ef5a2",
+   "findings": 1,
+   "lines": 2,
+   "folders": [
+    "AdelicAlgebraicGroups"
+   ],
+   "corrections": true
+  },
+  "rewrote": {
+   "from": "d9634961611ec5cc",
+   "to": "0b2a7dc2f929e6cc"
+  }
+ }
+}
