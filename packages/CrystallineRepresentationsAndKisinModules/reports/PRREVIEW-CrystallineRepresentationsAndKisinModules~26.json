@@ -1,0 +1,16 @@
+{
+ "review": {
+  "status": "accepted",
+  "reviewer": "independent-review-PRREVIEW-CrystallineRepresentationsAndKisinModules~26",
+  "head": "d7bbadba483e8f90043cc0f7c66fdb8a5efb6231",
+  "pr": 3533,
+  "folder": "ShortGRH/CrystallineRepresentationsAndKisinModules",
+  "date": "2026-12-04",
+  "findings": 0,
+  "blocking": 0,
+  "corrections": 2,
+  "format_notes": 1,
+  "notes": "review of the change against main: 37 changed lines since c5393aa. Checked every renamed occurrence against main in the folder, SelmerBoundsForAnticyclotomicTwists and the family index (30 at main counted across line breaks, 29 renamed, 1 left in the Origin of 5.7); the reworded 5.6 sentence against 7.6, the scope section and FiniteFlatGroupsAndIntegralPadicHodgeTheory R07.4.2; the new name against its existing uses (Moon arXiv:1808.01580 Def. 2.2, Du-Liu-Moon-Shimizu arXiv:2203.03444v2 Def. 4.1), with the computed instance L = Z_p(1), where phi does not preserve N(L); the title and description against the head; the record (7 layers kept, 4 headings retitled with ids kept, no anchor links into them). Seeded sample: 5.6, 5.8 and 7.6 where the change touches them; the rest is untouched. Automatic checks all passed; depcheck 0 problems; Suggested.lean elaborates with no message.",
+  "text": "eda21ac1c9d2ebf5"
+ }
+}
