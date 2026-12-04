@@ -1,0 +1,109 @@
+schema = "tauceti-roadmap-sources/v1"
+roadmap = "DoubleCategoriesOfRelations"
+
+[[source]]
+id = "La22"
+authors = "Michael Lambert"
+title = "Double Categories of Relations"
+year = 2021
+arxiv = "2107.07621v2"
+locator_scheme = "theorem"
+locator = "Theorem 10.2"
+url = "https://arxiv.org/abs/2107.07621v2"
+fetched_from = "https://arxiv.org/pdf/2107.07621v2"
+fetched_at = "2026-12-04T22:16:57Z"
+sha256 = "44ea401e8f2042daa8cc01d5eabc163ca793b87a881af5c9736d1d8f5c49f922"
+licence_class = "open-repository"
+status = "certified"
+accessed = "2026-12-04"
+version_note = "arXiv v2"
+cited_for = ["3.5"]
+
+[[source]]
+id = "HN"
+authors = "Keisuke Hoshino, Hayato Nasu"
+title = "Double categories of relations relative to factorisation systems"
+year = 2023
+arxiv = "2310.19428v3"
+locator_scheme = "theorem"
+locator = "Theorem 4.2.9"
+url = "https://arxiv.org/abs/2310.19428v3"
+fetched_from = "https://arxiv.org/pdf/2310.19428v3"
+fetched_at = "2026-12-04T22:17:05Z"
+sha256 = "d16149e53a637410a0be54c5d3f6aeab912ec6990507cc0428ef610e03750e04"
+licence_class = "open-repository"
+status = "certified"
+accessed = "2026-12-04"
+version_note = "arXiv v3"
+cited_for = ["3.5"]
+
+[[source]]
+id = "LP"
+authors = "Michael Lambert, Evan Patterson"
+title = "Representing Knowledge and Querying Data using Double-Functorial Semantics"
+year = 2024
+venue = "EPTCS 429, 2025, pp. 174-189"
+doi = "10.4204/EPTCS.429.9"
+arxiv = "2403.19884v3"
+locator_scheme = "theorem"
+locator = "Theorem A.1"
+url = "https://arxiv.org/abs/2403.19884v3"
+fetched_from = "https://arxiv.org/pdf/2403.19884v3"
+fetched_at = "2026-12-04T22:17:08Z"
+sha256 = "bd2860a26e1569e4eda4ca78f7b5c9e8f93356c536b864932cd68a4262e14493"
+licence_class = "open-repository"
+status = "certified"
+accessed = "2026-12-04"
+version_note = "arXiv v3"
+cited_for = ["5.3"]
+
+[[source]]
+id = "La26"
+authors = "Michael Lambert"
+title = "Quantification in Double-Categorical Database Schemas"
+year = 2026
+arxiv = "2608.00913v2"
+locator_scheme = "theorem"
+locator = "Proposition 10.4"
+url = "https://arxiv.org/abs/2608.00913v2"
+fetched_from = "https://arxiv.org/pdf/2608.00913v2"
+fetched_at = "2026-12-04T22:17:15Z"
+sha256 = "d89a69a64d0376fd74a503606b150c264ebd700a739b506d5d48d479dbc6ab8e"
+licence_class = "open-repository"
+status = "certified"
+accessed = "2026-12-04"
+version_note = "arXiv v2"
+cited_for = ["1.4"]
+
+[[source]]
+id = "Al"
+authors = "Evangelia Aleiferi"
+title = "Cartesian Double Categories with an Emphasis on Characterizing Spans"
+year = 2018
+arxiv = "1809.06940v1"
+locator_scheme = "theorem"
+locator = "Proposition 5.2.3"
+url = "https://arxiv.org/abs/1809.06940v1"
+fetched_from = "https://arxiv.org/pdf/1809.06940v1"
+fetched_at = "2026-12-04T22:30:01Z"
+sha256 = "0be8a23173ace3bcd5925675a4d2f656e26d83ea8e837ec8ae03b2715b2cb39a"
+licence_class = "open-repository"
+status = "certified"
+accessed = "2026-12-04"
+version_note = "arXiv v1"
+cited_for = ["2.4"]
+
+[[source]]
+id = "CW"
+authors = "A. Carboni, R.F.C. Walters"
+title = "Cartesian bicategories I"
+year = 1987
+venue = "Journal of Pure and Applied Algebra 49"
+doi = "10.1016/0022-4049(87)90121-6"
+locator_scheme = "theorem"
+locator = "Theorem 2.4"
+url = "https://doi.org/10.1016/0022-4049(87)90121-6"
+licence_class = "none"
+status = "uncertified"
+version_note = "paywalled; cited by its locator without the text"
+cited_for = ["1.2"]
