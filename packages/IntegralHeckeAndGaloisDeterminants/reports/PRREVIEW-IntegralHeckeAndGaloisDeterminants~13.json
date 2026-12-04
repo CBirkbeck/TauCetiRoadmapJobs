@@ -1,0 +1,25 @@
+{
+ "review": {
+  "status": "accepted",
+  "reviewer": "independent-review-PRREVIEW-IntegralHeckeAndGaloisDeterminants~13",
+  "head": "30bbd1b5196ed26d051eaa423c6cbf2191c198e7",
+  "pr": 3391,
+  "folder": "IntegralHeckeAndGaloisDeterminants",
+  "date": "2026-12-04",
+  "findings": 0,
+  "blocking": 0,
+  "corrections": 0,
+  "format_notes": 1,
+  "notes": "incremental re-review of 0 changed lines since 8297569; checked the pull request's title and description (as quoted, up to the cut) against the head: B2 row, 18 READMEs, 21 files, three Suggested.lean files all agree; folder diff against the merge base is the one sentence of §1.2, recomputed on three instances against ArithmeticGaloisRepresentations §1.7 on main; previous report had no findings, its C01 is deferred as D01 (stands), its N01 carried; automatic checks passed, dependency check 0 problems (no UPWARD or CYCLE), Suggested.lean elaborates with 20 sorry warnings only; seeded sample lies outside the changed passages (none changed).",
+  "deferred": [
+   {
+    "id": "D01",
+    "severity": "",
+    "title": "C01: The open revision of SemisimpleAlgebras has to add the line `<a id=\"layer-0-the-jacobson-radical-and-the-semisimplicity-criterion-supporting-api-optional\"></a>` before its renamed heading `## Lay",
+    "where": "SemisimpleAlgebras revision keeps its old Layer 0 anchor before the renamed heading",
+    "raised": "PRREVIEW-IntegralHeckeAndGaloisDeterminants~12"
+   }
+  ],
+  "text": "98151059a1303361"
+ }
+}
