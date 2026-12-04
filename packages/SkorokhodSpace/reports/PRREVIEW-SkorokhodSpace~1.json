@@ -1,0 +1,16 @@
+{
+ "review": {
+  "status": "needs_changes",
+  "reviewer": "independent-review-PRREVIEW-SkorokhodSpace~1",
+  "head": "9e2bebb7b9288283054b805119bc14c0c354c71a",
+  "pr": 3527,
+  "folder": "SkorokhodSpace",
+  "date": "2026-12-04",
+  "findings": 1,
+  "blocking": 1,
+  "corrections": 3,
+  "format_notes": 4,
+  "notes": "Full review. Targeted build passes (sorry warnings only); dependency check 0 problems; one-tactic probe on all 54 sorry bodies closed none; a scratch statement of the mapping theorem without the separability hypothesis and a downstream first-passage statement elaborate. All Checks and degenerate cases recomputed (table in the report). Supplier citations resolved on main and at the open head of BienaymeGaltonWatsonTrees. Sources: K12 and Duquesne-Le Gall locators verified against the text (6 locators); Billingsley, Ethier-Kurtz, Skorokhod 1956/1957, Aldous 1978 and Kallenberg could not be read legally, so the seeded-sample locators into them are listed as not verifiable. Automatic checks: sorry-bodied Prop instances raised as a small correction, import form and a process word as format notes; external-library names in the prior-formalization table set aside.",
+  "text": "ad2582cf0caa5c42"
+ }
+}
