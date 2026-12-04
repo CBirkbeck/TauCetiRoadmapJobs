@@ -1,0 +1,16 @@
+{
+ "review": {
+  "status": "accepted",
+  "reviewer": "independent-review-PRREVIEW-LinearFormsInLogarithms~14",
+  "head": "30bbd1b5196ed26d051eaa423c6cbf2191c198e7",
+  "pr": 3391,
+  "folder": "LinearFormsInLogarithms",
+  "date": "2026-12-04",
+  "findings": 0,
+  "blocking": 0,
+  "corrections": 0,
+  "format_notes": 0,
+  "notes": "incremental re-review of 35 changed lines since 8297569 (README only: the Downstream consumers section and three sentences repeating its claims removed, one summary sentence rewritten). Checked: the rewritten sentences against IntegralIwasawaTheory §§4.1a-4.4 and DiophantineApproximationAndTranscendence on main, with computed instances for Baker's theorem over C_p; no remaining consumer claim and no inbound link to the removed heading; both previous small corrections repaired; 14 description sentences about this folder against the head, all true; dependency check 0 problems; automatic checks all passed; Suggested.lean elaborates (exit 0, 72 sorry warnings only). The seeded sample falls in no changed passage. One ownership question left to the human reviewers.",
+  "text": "98151059a1303361"
+ }
+}
