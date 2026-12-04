@@ -1,0 +1,16 @@
+{
+ "review": {
+  "status": "needs_changes",
+  "reviewer": "independent-review-PRREVIEW-EulerianPosetsAndCdIndex~1",
+  "head": "a18d34cc5393117054b4dc7d013a546fd00e63e1",
+  "pr": 3547,
+  "folder": "EulerianPosetsAndCdIndex",
+  "date": "2026-12-04",
+  "findings": 1,
+  "blocking": 1,
+  "corrections": 3,
+  "format_notes": 1,
+  "notes": "Full review. Seeded sample 1.1, 2.1, 2.2, 2.3, 2.4, 3.1, 3.2, 3.3, 3.4: every statement, Check and route recomputed (by hand and by an exact script: cd-indices of B_3, B_4, Q_m, joins; 2.3 on all subposets of B_3; span dimensions 1,1,2,3,5 for n=1..5); one false sentence in the route of 3.4 at rank 0 (R01). EC1, the only source with locators (23 of 23), could not be read through the sources service (URL not accepted as an author's page, no other legal copy), so no locator, wording or table-of-contents comparison was made: listed under Not verifiable and for the human reviewers. 16 library declarations opened at the pins; no duplication in Mathlib, Tau Ceti, main or open roadmaps. Automatic checks all passed; dependency check 0 problems; Suggested.lean elaborates with 9 sorry warnings only; one-tactic probe closed none of the 9 theorems.",
+  "text": "49d7e2cf0bfd7da7"
+ }
+}
