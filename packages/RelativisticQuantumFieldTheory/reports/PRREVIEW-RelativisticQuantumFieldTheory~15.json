@@ -1,0 +1,16 @@
+{
+ "review": {
+  "status": "accepted",
+  "reviewer": "independent-review-PRREVIEW-RelativisticQuantumFieldTheory~15",
+  "head": "2b6f96b61e1e1d7715b0badcbed30bba216d6f06",
+  "pr": 3465,
+  "folder": "RelativisticQuantumFieldTheory",
+  "date": "2026-12-04",
+  "findings": 0,
+  "blocking": 0,
+  "corrections": 0,
+  "format_notes": 1,
+  "notes": "incremental re-review of 7 changed lines since af70586: the earlier format note (OS I absent from the References and the Needs line of 7.1) is repaired and the OS II locator is now section V, equation (5.1), p. 290, consistent in its three places; the difference-variable form of the ordered positivity domain was computed for n=0,1,2 and for the reflected pairing; the seeded sample does not meet the changed passages; automatic checks rerun (all 0, OK), dependency check 0 problems, Suggested.lean elaborates with 14 sorry warnings only; pull request text agrees with the head; both Osterwalder-Schrader papers were unreadable from legal hosts, so the new locators are unchecked against the text (left to the human reviewers); one format note (OS I has no manifest key).",
+  "text": "e510aaf85419d62a"
+ }
+}
