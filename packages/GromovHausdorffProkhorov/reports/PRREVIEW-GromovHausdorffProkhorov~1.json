@@ -1,0 +1,16 @@
+{
+ "review": {
+  "status": "accepted",
+  "reviewer": "independent-review-PRREVIEW-GromovHausdorffProkhorov~1",
+  "head": "588c0e93034a3ddad2a8e899d250dff7ae6825db",
+  "pr": 3526,
+  "folder": "GromovHausdorffProkhorov",
+  "date": "2026-12-04",
+  "findings": 0,
+  "blocking": 0,
+  "corrections": 4,
+  "format_notes": 4,
+  "notes": "Full review. Sample: all 15 seeded targets plus the remaining items, each Check and worked value recomputed (adversarial table, 27 rows). Sources: ADH, M, EPW, GPW, HW, DLG fetched from arXiv through the sources service (which recorded them in the package's sources.toml) and 41 locators read at the text. Library: 46 declarations opened at the pinned Mathlib and Tau Ceti. Targeted build succeeded (sorry warnings and the module-system notice only); dependency check 0 problems; one-tactic probe closed two statements (C03); three downstream statements elaborated in scratch. Automatic checks: the import of another roadmap's module and the letI in two signatures are format notes N01 and N02; the undeclared-name hit is a Mathlib name without namespace, set aside. Not verified: the external prior-work library, and the paper HW cites for Polishness. Left to humans: separate roadmap or extension of OptimalTransport 15.6.",
+  "text": "b8783cdfefc7ae1e"
+ }
+}

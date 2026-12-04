@@ -1,0 +1,112 @@
+schema = "tauceti-roadmap-sources/v1"
+roadmap = "GromovHausdorffProkhorov"
+
+[[source]]
+id = "ADH"
+authors = "Romain Abraham, Jean-Francois Delmas, Patrick Hoscheit"
+title = "A note on Gromov-Hausdorff-Prokhorov distance between (locally) compact measure spaces"
+year = 2012
+venue = "Electronic Journal of Probability 18 (2013) 14"
+doi = "10.1214/EJP.v18-2116"
+arxiv = "1202.5464v1"
+locator_scheme = "theorem"
+locator = "Lemma 4.3"
+url = "https://arxiv.org/abs/1202.5464v1"
+fetched_from = "https://arxiv.org/pdf/1202.5464v1"
+fetched_at = "2026-12-04T12:43:08Z"
+sha256 = "05c7a1c20ce7686cad78d1823afd0dc059ffbb542eb18705ad7cf8d591ee2cbc"
+licence_class = "open-repository"
+status = "certified"
+accessed = "2026-12-04"
+version_note = "arXiv v1"
+cited_for = ["review"]
+
+[[source]]
+id = "M"
+authors = "Grégory Miermont"
+title = "Tessellations of random maps of arbitrary genus"
+year = 2007
+arxiv = "0712.3688v2"
+locator_scheme = "theorem"
+locator = "Proposition 8"
+url = "https://arxiv.org/abs/0712.3688v2"
+fetched_from = "https://arxiv.org/pdf/0712.3688v2"
+fetched_at = "2026-12-04T12:43:25Z"
+sha256 = "8a5682c6f92d595635e6d891451284a367e54c9bde4a0f1fb6784cdf287020be"
+licence_class = "open-repository"
+status = "certified"
+accessed = "2026-12-04"
+version_note = "arXiv v2"
+cited_for = ["review"]
+
+[[source]]
+id = "EPW"
+authors = "Steven N. Evans, Jim Pitman, Anita Winter"
+title = "Rayleigh processes, real trees, and root growth with re-grafting"
+year = 2004
+arxiv = "math/0402293v2"
+locator_scheme = "theorem"
+locator = "Lemma 2.3"
+url = "https://arxiv.org/abs/math/0402293v2"
+fetched_from = "https://arxiv.org/pdf/math/0402293v2"
+fetched_at = "2026-12-04T12:43:34Z"
+sha256 = "5becd636d246710fcfe9a5fb085cc4ac43775fd94f3634fce08089cae12a0608"
+licence_class = "open-repository"
+status = "certified"
+accessed = "2026-12-04"
+version_note = "arXiv v2"
+cited_for = ["review"]
+
+[[source]]
+id = "GPW"
+authors = "Andreas Greven, Peter Pfaffelhuber, Anita Winter"
+title = "Convergence in distribution of random metric measure spaces: (Lambda-coalescent measure trees)"
+year = 2006
+arxiv = "math/0609801v3"
+locator_scheme = "theorem"
+locator = "Definition 2.1"
+url = "https://arxiv.org/abs/math/0609801v3"
+fetched_from = "https://arxiv.org/pdf/math/0609801v3"
+fetched_at = "2026-12-04T12:44:11Z"
+sha256 = "983a095187a4cf9eec85443d196d8c8579e55ca313c71813de6ea3bd415780cf"
+licence_class = "open-repository"
+status = "certified"
+accessed = "2026-12-04"
+version_note = "arXiv v3"
+cited_for = ["review"]
+
+[[source]]
+id = "HW"
+authors = "Hui He, Matthias Winkel"
+title = "Gromov-Hausdorff-Prokhorov convergence of vertex cut-trees of n-leaf Galton-Watson trees"
+year = 2017
+arxiv = "1704.00044v1"
+locator_scheme = "theorem"
+locator = "Appendix A"
+url = "https://arxiv.org/abs/1704.00044v1"
+fetched_from = "https://arxiv.org/pdf/1704.00044v1"
+fetched_at = "2026-12-04T12:44:19Z"
+sha256 = "d41f2201843f64f81360e96f8a5e5b4c512281e0ec02a976fec6a069523e988e"
+licence_class = "open-repository"
+status = "certified"
+accessed = "2026-12-04"
+version_note = "arXiv v1"
+cited_for = ["review"]
+
+[[source]]
+id = "DLG"
+authors = "Thomas Duquesne, Jean-Francois Le Gall"
+title = "Probabilistic and fractal aspects of Levy trees"
+year = 2005
+arxiv = "math/0501079v1"
+locator_scheme = "theorem"
+locator = "Theorem 4.6"
+url = "https://arxiv.org/abs/math/0501079v1"
+fetched_from = "https://arxiv.org/pdf/math/0501079v1"
+fetched_at = "2026-12-04T12:44:43Z"
+sha256 = "595f28056e70a5c99e4675e6f891a896bb4d058a440a5550df3655d587c40778"
+licence_class = "open-repository"
+status = "certified"
+accessed = "2026-12-04"
+version_note = "arXiv v1"
+cited_for = ["review"]
