@@ -1,0 +1,16 @@
+{
+ "review": {
+  "status": "needs_changes",
+  "reviewer": "independent-review-PRREVIEW-PDE~21",
+  "head": "f6bd5f981fdc6ba95283850abdbb6f21c83d3d3f",
+  "pr": 3525,
+  "folder": "PDE",
+  "date": "2026-12-04",
+  "findings": 1,
+  "blocking": 1,
+  "corrections": 2,
+  "format_notes": 0,
+  "notes": "review of the change against main: 37 changed lines since b03a336. Recomputed the new block definition (partition of unity holds; base definition summed to 1 - psi), the four rewritten Checks of 7.1-7.3 and the untouched Checks that depend on the blocks (square function, orthogonality, f = 1, dilation); the dilation Check of 7.2 asserts a contribution of P_1 that is zero (R01, P2). Seeded sample: only 7.1 falls in the change; its two book locators (Bahouri-Chemin-Danchin, Grafakos) could not be read. Pinned ContDiffBump.littlewoodPaley opened and matches the new indexing; the description's declaration name is absent at the pin (C02). Consumers on main read: two aligned with the new convention, two quote the old one (C01). Automatic checks all passed; depcheck 0 problems; Suggested.lean unchanged and elaborates with 26 sorry warnings only.",
+  "text": "baad5d15d7e113ec"
+ }
+}
