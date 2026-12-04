@@ -1,0 +1,16 @@
+{
+ "review": {
+  "status": "accepted",
+  "reviewer": "independent-review-PRREVIEW-DirichletPadicLFunctions~8",
+  "head": "ccac8a3211f340db7cccc8c28911a6de1197870b",
+  "pr": 3457,
+  "folder": "DirichletPadicLFunctions",
+  "date": "2026-12-04",
+  "findings": 0,
+  "blocking": 0,
+  "corrections": 1,
+  "format_notes": 0,
+  "notes": "incremental re-review of 46 changed lines since b157411. Checked the repairs of R01-R04, C01, C02 and N01 of the previous report: all repaired. Suggested.lean elaborates at the pins with sorry as the only warning; one-tactic probes do not close tameKummerCongruence. Recomputed the congruence for every nonprincipal Z_p-valued character of levels 3, 4, 5, 12, 15 at the primes 2 to 13: 841 cases (816 at odd p), no failure, 324 failures modulo p^2, as the Check says. Tested the general-coefficient statement exactly in Q(zeta_3) and Q(i) at p=2 and p=3 (48 cases, including ramified K), no failure. Kubota-Leopoldt formula (4) p.336 and Satz 5 p.339 read in the GDZ scan and found to support the text. Seeded sample: none of its targets lies in the changed passages; section 2.6, which the change cites, was read. Automatic checks all passed; dependency check 0 problems; nothing outside the folder; no layer or item removed; description agrees with the head. One small correction (the README sentence on the Lean hypotheses omits characteristic zero).",
+  "text": "d5b479e88188a9fc"
+ }
+}
