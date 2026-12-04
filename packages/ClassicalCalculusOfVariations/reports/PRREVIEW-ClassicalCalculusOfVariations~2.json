@@ -1,0 +1,16 @@
+{
+ "review": {
+  "status": "accepted",
+  "reviewer": "independent-review-PRREVIEW-ClassicalCalculusOfVariations~2",
+  "head": "3c77c158ee7fbd4889990fb87d8abee964f6823f",
+  "pr": 3557,
+  "folder": "ClassicalCalculusOfVariations",
+  "date": "2026-12-04",
+  "findings": 0,
+  "blocking": 0,
+  "corrections": 1,
+  "format_notes": 2,
+  "notes": "Full re-review. Previous R01, C01-C03, N02, N03 repaired, N01 partly. All 12 sampled targets and the other Liberzon locators checked against the text (pages as printed); second source (Loewen) not readable. Adversarial table recomputed for all 12 statements, definitions and Checks (numerical Checks of 1.1, 2.1 and the Layer 1 example recomputed). 24 Mathlib and 3 Tau Ceti declarations found at the pins; six cross-roadmap citations resolved; dependency check 0 problems; Suggested.lean elaborates with sorry only; one-tactic probe closes 0 of 12; downstream probe statement elaborates. Automatic checks all passed; no change outside the folder.",
+  "text": "21d590d4af9ea417"
+ }
+}
