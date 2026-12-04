@@ -1,0 +1,34 @@
+schema = "tauceti-roadmap-sources/v1"
+roadmap = "BorsukPartitionProblem"
+
+[[source]]
+id = "KahnKalai1993"
+authors = "Jeff Kahn, Gil Kalai"
+title = "A counterexample to Borsuk's conjecture"
+year = 1993
+venue = "Bull. Amer. Math. Soc. (N.S.) 29 (1993) 60-62"
+arxiv = "math/9307229v1"
+locator_scheme = "theorem"
+locator = "Theorem 1"
+url = "https://arxiv.org/abs/math/9307229v1"
+fetched_from = "https://arxiv.org/pdf/math/9307229v1"
+fetched_at = "2026-12-04T19:42:37Z"
+sha256 = "d36f3d207f25584070684c86c719e941ad5f6bd57013ccdd98f066f6b12b5b20"
+licence_class = "open-repository"
+status = "certified"
+accessed = "2026-12-04"
+version_note = "arXiv v1"
+cited_for = ["3.7"]
+
+[[source]]
+id = "Pak2010"
+locator_scheme = "theorem"
+locator = "Theorem 3.2"
+url = "https://www.math.ucla.edu/~pak/geompol8.pdf"
+fetched_from = "https://www.math.ucla.edu/~pak/geompol8.pdf"
+fetched_at = "2026-12-04T19:43:12Z"
+sha256 = "2fa4730cdbcf16f401e3a708ba306dd5b19c4f85516a60aaa639056f51565879"
+licence_class = "author-page"
+status = "certified"
+accessed = "2026-12-04"
+cited_for = ["2.1"]

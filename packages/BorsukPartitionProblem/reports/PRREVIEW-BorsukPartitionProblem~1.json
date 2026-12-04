@@ -1,0 +1,16 @@
+{
+ "review": {
+  "status": "accepted",
+  "reviewer": "independent-review-PRREVIEW-BorsukPartitionProblem~1",
+  "head": "c8e7fddc155941ff7901d42a539b7b264580aba3",
+  "pr": 3541,
+  "folder": "BorsukPartitionProblem",
+  "date": "2026-12-04",
+  "findings": 0,
+  "blocking": 0,
+  "corrections": 0,
+  "format_notes": 2,
+  "notes": "Full review. All 14 sampled targets recomputed (exact integers for p = 13 and the other primes, brute-force distance formula and diameter for p <= 3, binomial estimate for p <= 400, Bertrand chain for 64 <= d <= 200000). 11 source locators read in Kahn-Kalai (arXiv v1) and Pak (author's page); both fetched through the sources service, which recorded them in the package's sources.toml. 22 Mathlib declarations opened at the pin; suppliers LinearAlgebraMethodInCombinatorics 2.4 and TopologicalCombinatorics 4.1 resolved on main. Automatic checks all passed; dependency check 0 problems; Suggested.lean elaborates with sorry only; one-tactic probe closes nothing. Not verified: the external Lean repositories named under Prior formalization.",
+  "text": "95afe6d4be6aa734"
+ }
+}
