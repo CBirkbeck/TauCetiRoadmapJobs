@@ -1,0 +1,16 @@
+{
+ "review": {
+  "status": "accepted",
+  "reviewer": "independent-review-PRREVIEW-AlgebraicGromovWittenTheory~7",
+  "head": "5aa032e01f7fef3916aba82c036964302b8bddb9",
+  "pr": 1998,
+  "folder": "AlgebraicGromovWittenTheory",
+  "date": "2026-12-04",
+  "findings": 0,
+  "blocking": 0,
+  "corrections": 4,
+  "format_notes": 3,
+  "notes": "Full review of the whole folder. Every Check recomputed; adversarial table of 30 rows covering the 15 sampled targets and the six headline groups. 41 source locators read in 8 fetched sources (all agree except two labels, C02); 22 library declarations opened at the pins; 30 cross-roadmap ids in 10 roadmaps resolved on main. Automatic checks all pass; dependency check 0 problems; Suggested.lean elaborates with no output and declares nothing (no headline statable at the pins, each named in the docstring). Overlap check: nothing shared. Small corrections: ambiguous supplier sentence, two locator labels, unclear sentence in 0.2, implicit stable-type hypothesis in 6.3. One source gap recorded (Kontsevich-Manin 1998 Thm 1.2 is proved by a sketch).",
+  "text": "09a4b19fe104af13"
+ }
+}
