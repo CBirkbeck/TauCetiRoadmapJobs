@@ -1,0 +1,16 @@
+{
+ "review": {
+  "status": "accepted",
+  "reviewer": "independent-review-PRREVIEW-RelativisticQuantumFieldTheory~16",
+  "head": "177b69fc23adbeb1d2dee5c28a65cae7df132331",
+  "pr": 3465,
+  "folder": "RelativisticQuantumFieldTheory",
+  "date": "2026-12-04",
+  "findings": 0,
+  "blocking": 0,
+  "corrections": 0,
+  "format_notes": 1,
+  "notes": "incremental re-review of 4 changed lines since 2b6f96b: the two changed README lines (page abbreviation in 7.1, manifest key os73 in References) read against the head and the source manifest (os73 not registered yet: format note N01); previous N01 partly repaired; seeded sample meets the change only in 7.1; OS I and OS II texts not readable (os75 cache is a block page), locators unchecked; automatic checks rerun, all 0 OK; depcheck 0 problems; Suggested.lean elaborates with 14 sorry warnings only; pull request text agrees with the head; nothing changed outside the folder.",
+  "text": "12d476a81659a5e0"
+ }
+}
