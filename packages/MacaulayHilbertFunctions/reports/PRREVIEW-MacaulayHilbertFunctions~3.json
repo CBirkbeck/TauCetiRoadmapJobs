@@ -1,0 +1,16 @@
+{
+ "review": {
+  "status": "needs_changes",
+  "reviewer": "independent-review-PRREVIEW-MacaulayHilbertFunctions~3",
+  "head": "94396b9ab6a4ea57b4cff399e50ff95e2f15d92d",
+  "pr": 3528,
+  "folder": "MacaulayHilbertFunctions",
+  "date": "2026-12-04",
+  "findings": 1,
+  "blocking": 1,
+  "corrections": 1,
+  "format_notes": 1,
+  "notes": "Full re-review. Both findings and all corrections and notes of the previous review are repaired. Seeded sample 1.1-3.5: every statement and Check recomputed (1.1 and 1.2 exhaustively for d<=6 including the new items 5 and 6; 2.1 on 486 lex segments; 2.2 on 8441 monotone cases with 910 non-monotone failures as controls, and the Bigatti-type formula and comparison of the route on 414 compressed sets; 3.3 on 239 O-sequences; 3.5 on 462 lists; worked examples of 3.1-3.5 by hand). One finding (P2): the Layer 3 example claims maximal growth from degree three, false since 2^<3> = 2 and H(4) = 0. 27 locators read in Blancafort, Guentuerkuen, Favacchio, Dellaca, Caviglia, Haiman-Sturmfels, Hoefel-Mermin; Mermin-Peeva, Mermin's thesis and Gasharov not readable. Suggested.lean elaborates with sorry as the only warning; #check signatures compared with the README; one-tactic probe closes none of the 8 theorems. Automatic checks all passed; dependency check 0 problems; 19 library declarations and 5 cross-roadmap citations resolved.",
+  "text": "72fe3353e822ae6a"
+ }
+}
