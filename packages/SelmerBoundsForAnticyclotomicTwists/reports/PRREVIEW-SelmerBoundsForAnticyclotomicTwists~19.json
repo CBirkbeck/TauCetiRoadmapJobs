@@ -1,0 +1,16 @@
+{
+ "review": {
+  "status": "accepted",
+  "reviewer": "independent-review-PRREVIEW-SelmerBoundsForAnticyclotomicTwists~19",
+  "head": "d7bbadba483e8f90043cc0f7c66fdb8a5efb6231",
+  "pr": 3533,
+  "folder": "ShortGRH/SelmerBoundsForAnticyclotomicTwists",
+  "date": "2026-12-04",
+  "findings": 0,
+  "blocking": 0,
+  "corrections": 2,
+  "format_notes": 1,
+  "notes": "review of the change against main: 20 changed lines since c5393aa. Checked: the rename is complete in this folder (11 occurrences at base, 0 at head; reverting the name gives the base text byte for byte); 3.3a against [ShortProof] Lib/PadicHodge/Kisin/Modules.lean and New/Congruences/Lifting/SidePoints.lean at the pinned commit; the new name against Kim arXiv:1201.0121 Def. 6.1.1 and Mocz arXiv:1709.06098 Def. 6.11 (C01); the description against the head (30 occurrences at base, 29 replaced, one left in the supplier's 5.7: C02); previous review's C01 repaired, its N01 folded into C01, its N02 carried as an untouched-text format note; the rest of the seeded sample lies in untouched text. Dependency check 0 problems; lake env lean exit 0 with no output; gate text checks pass, outside-folder flags on the pull request's own ShortGRH files set aside.",
+  "text": "eda21ac1c9d2ebf5"
+ }
+}
