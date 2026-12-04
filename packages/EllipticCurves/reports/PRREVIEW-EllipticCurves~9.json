@@ -1,0 +1,28 @@
+{
+ "review": {
+  "status": "accepted",
+  "reviewer": "independent-review-PRREVIEW-EllipticCurves~9",
+  "head": "5e4170e78afcb38a094f22d03d0629ae24fa0edc",
+  "pr": 2483,
+  "folder": "EllipticCurves",
+  "date": "2026-12-04",
+  "findings": 0,
+  "blocking": 0,
+  "corrections": 3,
+  "format_notes": 2,
+  "notes": "incremental re-review of 10 changed lines since 24f952d: the repaired Conventions definition of the isogeny structure and the two repointed sentences were checked against the pinned Tau Ceti (Isogeny/Basic.lean, Isogeny/InfinityPlace.lean, Isogeny/Degree.lean), with computed instances (identity, negation, Frobenius, a constant map); both previous small corrections are repaired, the previous format note is carried. The pull request's title and description were read against the head and the merge base: three small corrections (pull-request numbers said to be gone, the count of suppliers, one removed heading not named). Automatic checks all passed; dependency check 0 problems; Suggested.lean elaborates with four sorry warnings only; no file outside the folder changes. The seeded sample lies outside the changed passages and stands as in the previous review.",
+  "text": "d61ea3fee9d1e259",
+  "carried": {
+   "from": "5e4170e78afcb38a094f22d03d0629ae24fa0edc",
+   "head": "5e4170e78afcb38a094f22d03d0629ae24fa0edc",
+   "findings": 3,
+   "lines": 0,
+   "folders": [],
+   "corrections": true
+  },
+  "rewrote": {
+   "from": "c6c93cff7ff5aabc",
+   "to": "d61ea3fee9d1e259"
+  }
+ }
+}
