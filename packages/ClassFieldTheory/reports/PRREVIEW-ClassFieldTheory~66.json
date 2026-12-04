@@ -1,0 +1,16 @@
+{
+ "review": {
+  "status": "accepted",
+  "reviewer": "independent-review-PRREVIEW-ClassFieldTheory~66",
+  "head": "4a4c878b8d6df0eaf28c9216520091c8b1a01cde",
+  "pr": 3462,
+  "folder": "ClassFieldTheory",
+  "date": "2026-12-04",
+  "findings": 0,
+  "blocking": 0,
+  "corrections": 0,
+  "format_notes": 2,
+  "notes": "incremental re-review of 17 changed lines since 235da23. Checked: both format notes of the previous report on the changed text are repaired (LMFDB locator for the conductor-163 cubic Check, opened and agreeing: same field after x -> -x, disc 163^2, class group C2 x C2; scope item 9 now matches 13.1 and the two Lean statements); the A4 identification and the order-3 action recomputed; two format notes on untouched text carried over. Seeded sample falls in the change only at 13.1. Automatic checks all passed; depcheck 0 problems, no UPWARD or CYCLE; Suggested.lean elaborates with ten sorry warnings only; no change outside the folder; pull request text agrees with the head.",
+  "text": "ae5c2fa3a7137e48"
+ }
+}
