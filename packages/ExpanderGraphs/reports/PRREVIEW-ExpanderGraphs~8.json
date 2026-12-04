@@ -1,0 +1,16 @@
+{
+ "review": {
+  "status": "accepted",
+  "reviewer": "independent-review-PRREVIEW-ExpanderGraphs~8",
+  "head": "30bbd1b5196ed26d051eaa423c6cbf2191c198e7",
+  "pr": 3391,
+  "folder": "ExpanderGraphs",
+  "date": "2026-12-04",
+  "findings": 0,
+  "blocking": 0,
+  "corrections": 0,
+  "format_notes": 2,
+  "notes": "incremental re-review of 0 changed lines since 344f8b7. Checked: the pull request's title and description against the head (sizes recomputed: 21 files, 18 READMEs, 3 Suggested.lean; the E2 row and bullet now describe the edit to 7.1, so the previous C01 is repaired); the deferred D01 (resolved: no other open pull request changes this folder and the merge-order block has no line for it); the two rfl identifications of PGL₂ and pslInPGL with Mathlib's declarations at the pin; elaboration of Suggested.lean (26 sorry warnings, no error); the automatic checks (all passed) and the dependency check (0 problems). The seeded sample lies in unchanged text and was not rechecked; DSV is not readable. Two format notes carried over (scoped PGL notation; two names missing from the closing #check list).",
+  "text": "98151059a1303361"
+ }
+}
