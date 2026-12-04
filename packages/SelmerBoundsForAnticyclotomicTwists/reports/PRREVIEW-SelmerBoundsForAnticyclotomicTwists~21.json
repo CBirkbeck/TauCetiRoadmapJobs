@@ -1,0 +1,16 @@
+{
+ "review": {
+  "status": "accepted",
+  "reviewer": "independent-review-PRREVIEW-SelmerBoundsForAnticyclotomicTwists~21",
+  "head": "0310cfa813b9ddee14060e890697c3018a60e4de",
+  "pr": 3533,
+  "folder": "ShortGRH/SelmerBoundsForAnticyclotomicTwists",
+  "date": "2026-12-04",
+  "findings": 0,
+  "blocking": 0,
+  "corrections": 0,
+  "format_notes": 2,
+  "notes": "incremental re-review of 16 changed lines since d7bbadb. Checked: the overview gloss against the definitions of 3.3a and of CrystallineRepresentationsAndKisinModules 5.6; the two new source locators (Moon Definition 2.2, Du-Liu-Moon-Shimizu Definition 4.1) read in the cached texts; the revert diff of this folder, the supplier README and the family index against the merge base (30 occurrences of the old name, 0 at head); the title and description against this head (no correction); previous C01 and C02 repaired, D01 resolved, previous N01 carried as a format note; dependency check 0 problems; Suggested.lean elaborates with no output; the automatic checks all passed. The seeded sample does not meet the changed passages.",
+  "text": "521195a4dd471898"
+ }
+}
