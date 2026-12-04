@@ -1,0 +1,16 @@
+{
+ "review": {
+  "status": "accepted",
+  "reviewer": "independent-review-PRREVIEW-MacaulayHilbertFunctions~4",
+  "head": "c2f0765401113d8f02acff37639cbaa1db88654a",
+  "pr": 3528,
+  "folder": "MacaulayHilbertFunctions",
+  "date": "2026-12-04",
+  "findings": 0,
+  "blocking": 0,
+  "corrections": 0,
+  "format_notes": 0,
+  "notes": "incremental re-review of 9 changed lines since 94396b9: the three changed README passages (Convention 3, the general-form step of the route of 3.4, the example closing Layer 3) recomputed and found true; R01, C01 and N01 of the previous review repaired; Blancafort's set U_R(d, V) reread at its locator; Suggested.lean unchanged and elaborates with sorry as the only warning; dependency check 0 problems; automatic checks all passed; title and description read against the head; Mermin-Peeva, Mermin's thesis and Gasharov remain unread (for the human reviewers).",
+  "text": "72fe3353e822ae6a"
+ }
+}
