@@ -1,0 +1,53 @@
+schema = "tauceti-roadmap-sources/v1"
+roadmap = "NowhereZeroFlowsAndCycleDoubleCovers"
+
+[[source]]
+id = "DeVosNurse2023"
+authors = "Matt DeVos, Kathryn Nurse"
+title = "A short proof of Seymour's 6-flow theorem"
+year = 2023
+arxiv = "2307.04768v1"
+locator_scheme = "theorem"
+locator = "Theorem 1.2"
+url = "https://arxiv.org/abs/2307.04768v1"
+fetched_from = "https://arxiv.org/pdf/2307.04768v1"
+fetched_at = "2026-12-04T11:25:59Z"
+sha256 = "daf9501af98edcac85ea51c5a9a4cb6ac148e8d11aa354cc55d446a2966f9cc9"
+licence_class = "open-repository"
+status = "certified"
+accessed = "2026-12-04"
+version_note = "arXiv v1"
+cited_for = ["3.1"]
+
+[[source]]
+id = "Oum2026"
+authors = "Sang-il Oum"
+title = "A proof of the cycle double cover conjecture by OpenAI: An exposition"
+year = 2026
+arxiv = "2607.16356v3"
+locator_scheme = "theorem"
+locator = "Lemma 2.2"
+url = "https://arxiv.org/abs/2607.16356v3"
+fetched_from = "https://arxiv.org/pdf/2607.16356v3"
+fetched_at = "2026-12-04T11:26:05Z"
+sha256 = "b7f924c39b543cf3788e67583c2cbca900896a2b1865c1352cc99e5a22a29f2e"
+licence_class = "open-repository"
+status = "certified"
+accessed = "2026-12-04"
+version_note = "arXiv v3"
+cited_for = ["5.2"]
+
+[[source]]
+id = "Seymour1981"
+authors = "P.D Seymour"
+title = "Nowhere-zero 6-flows"
+year = 1981
+venue = "Journal of Combinatorial Theory, Series B 30"
+doi = "10.1016/0095-8956(81)90058-7"
+locator_scheme = "page"
+locator = "pp. 130-135"
+url = "https://doi.org/10.1016/0095-8956(81)90058-7"
+licence_class = "none"
+status = "uncertified"
+version_note = "paywalled; cited by its locator without the text"
+cited_for = ["3.1"]

@@ -1,0 +1,16 @@
+{
+ "review": {
+  "status": "needs_changes",
+  "reviewer": "independent-review-PRREVIEW-NowhereZeroFlowsAndCycleDoubleCovers~1",
+  "head": "a9319a0956c8280dde4f0b27f9e51f1c84200e89",
+  "pr": 3515,
+  "folder": "NowhereZeroFlowsAndCycleDoubleCovers",
+  "date": "2026-12-04",
+  "findings": 4,
+  "blocking": 4,
+  "corrections": 5,
+  "format_notes": 5,
+  "notes": "Full review. The seeded sample found no targets by heading, so every statement was checked by hand: adversarial table of 17 rows with computed values; the Layer 5 consistency lemma recomputed on all nowhere-zero (Z/2)^3-flows of six cubic multigraphs including the Petersen graph (28560 flows) and read in Oum arXiv:2607.16356v3 Propositions 14-15; DeVos-Nurse arXiv:2307.04768 read in full. Suggested.lean elaborates with sorry the only warning; one-tactic probe closes none of the 17 theorems; scratch statement of the missing flow-polynomial headline elaborates. Dependency check: 0 problems, no UPWARD or CYCLE line. Findings: isFlow_reorient_iff false without finite edge set (counterexample); flow-polynomial headline statable but absent; flow polynomial also owned by TuttePolynomialAndArrangements 4.5; integral and binary cycle modules of finite multigraphs owned by FreeGroupsAndLimitGroups 2.2a and present in the pinned Tau Ceti. Not verifiable: the OpenAI preprint, Diestel and the paywalled classical sources. Automatic checks: import form and target-heading form became format notes; two names flagged as undeclared are pinned Tau Ceti declarations and were set aside.",
+  "text": "6d9e97a2444ee4c9"
+ }
+}
