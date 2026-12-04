@@ -1,0 +1,31 @@
+{
+ "review": {
+  "status": "accepted",
+  "reviewer": "independent-review-PRREVIEW-ArithmeticStatisticsPartV~17",
+  "head": "95402ac4bfa556fccaa3748b050a6026fc8075ed",
+  "pr": 3391,
+  "folder": "ArithmeticStatisticsPartV",
+  "date": "2026-12-04",
+  "findings": 0,
+  "blocking": 0,
+  "corrections": 1,
+  "format_notes": 1,
+  "notes": "incremental re-review of 12 changed lines since f11fdd6: the new proof-route sentence of the largest-minimum bound recomputed (AM-GM bound n, the cubic example 1.8946 < 2, the sqrt 2 comparison of norms); the HeightsAndUnits 2.1 supplier contract compared clause by clause with ZLattice.exists_basis_gauge_le at the pinned Tau Ceti; the merge of reference [91] into [5] checked (no residual citation; Theorem 27, Remark 3, sections 7 and 9 read in the text, the page range of section 9 off by one page: C01); the pull request's title and description read against the head (21 files, 18 READMEs, three Suggested.lean, this folder's edits all named): no contradiction. Previous small corrections C01-C04 repaired, N01 carried. Gate passed apart from the files of the pull request's own other folders; depcheck 0 problems; Suggested.lean elaborates with 41 sorry warnings only. Seeded sample falls in untouched text settled by the earlier reviews.",
+  "text": "d9634961611ec5cc",
+  "carried": {
+   "from": "95402ac4bfa556fccaa3748b050a6026fc8075ed",
+   "head": "30bbd1b5196ed26d051eaa423c6cbf2191c198e7",
+   "findings": 1,
+   "lines": 2,
+   "folders": [
+    "ArithmeticStatisticsPartV"
+   ],
+   "corrections": true,
+   "onto": "db33e2f82979eba7b4a87f198ac4f4a6c19ef5a2"
+  },
+  "rewrote": {
+   "from": "0b2a7dc2f929e6cc",
+   "to": "98151059a1303361"
+  }
+ }
+}
