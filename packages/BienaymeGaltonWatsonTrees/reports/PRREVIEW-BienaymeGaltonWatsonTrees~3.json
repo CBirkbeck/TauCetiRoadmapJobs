@@ -1,0 +1,16 @@
+{
+ "review": {
+  "status": "accepted",
+  "reviewer": "independent-review-PRREVIEW-BienaymeGaltonWatsonTrees~3",
+  "head": "e6aaaa1b2e5dd8848e1bc34a9df801d36226e50b",
+  "pr": 3511,
+  "folder": "BienaymeGaltonWatsonTrees",
+  "date": "2026-12-04",
+  "findings": 0,
+  "blocking": 0,
+  "corrections": 0,
+  "format_notes": 3,
+  "notes": "incremental re-review of 0 changed lines since e6aaaa1. Checked: the pull request's title and description sentence by sentence against the head (layers, imports, suppliers, exclusions; no contradiction; the previous C01 on BranchingProcessesAndRandomGraphs is repaired in the description); 9 cross-roadmap citations of the description resolved on main or at the open head; four adversarial rows with computed values for statements the description cites (4.5 asymptotics on two laws, Dwass at n = 2, the FreeProbability comparison, the bridge 3.3); elaboration of Suggested.lean (exit 0, 48 sorry warnings only); dependency check 0 problems; automatic checks: three about form, two partly set aside as false positives, the rest carried as format notes N02 and N03. No source re-read: no passage changed. Not verified: the two Mathlib pull requests named in the description, Pitman ch. 6, the external library random-trees-lean.",
+  "text": "1957c66fb7f100ef"
+ }
+}
