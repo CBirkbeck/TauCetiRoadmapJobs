@@ -1,0 +1,16 @@
+{
+ "review": {
+  "status": "accepted",
+  "reviewer": "independent-review-PRREVIEW-NormsOfThetaLiftsAndExchangeIdentities~19",
+  "head": "6fbfb6cd1d806a3ed2d7e5f06cedeaac88a9bf79",
+  "pr": 3533,
+  "folder": "ShortGRH/NormsOfThetaLiftsAndExchangeIdentities",
+  "date": "2026-12-05",
+  "findings": 0,
+  "blocking": 0,
+  "corrections": 2,
+  "format_notes": 2,
+  "notes": "review of the change against main: 413 changed lines since c5393aa. Checked every changed passage: 8.2 (c) against AutomorphicPadicLFunctionsPartII §§0.1, 5.1, 5.2, 5.7, 5.8, 8.5 and IdelicReciprocityCountsAndCyclotomicClassGroups §§7.1, 7.5, 8.5 (ideal exponent, CM type, critical indices, period scaling, all computed); 8.1 against PadicFamilies §1.7 (congruence module of H_Z at aug_Z, computed on the README's Check and edge cases); 6.1 against OneSidedPrimeSumBounds §3.4, SelmerBounds §2.3 and Mathlib MonoidAlgebra.lift / lift_single (#check at the pin); 1.2, 4.5, 4.6, 5.2, 7.1, 7.3 against WeilRepresentations §§6.3, 6.4, 9.1, 9.2, 10.4, 10.7, HolomorphicDiscreteSeries §6.3, SiegelWeil §4.6, MetaplecticAutomorphicForms §§5.1, 6.15, AdelicUnitary §6.4; 2.7 against 4.2 (a). Seeded sample checked where it falls in changed text (1.2, 1.4, 2.7, 7.1, 7.3, 8.1). Record kept: no layer or item removed; old definitions of 6.1 and 8.1 kept as presentations to prove. Automatic checks all passed (a re-run's outside-folder flag lists only the family's own files: set aside). Depcheck 0 problems. Suggested.lean elaborates with no messages. Two small corrections (Cl_Q restated instead of cited from IdelicReciprocity §7.1; description omits the new suppliers of 8.2 (c)) and two format notes.",
+  "text": "9624729f3490f75c"
+ }
+}
