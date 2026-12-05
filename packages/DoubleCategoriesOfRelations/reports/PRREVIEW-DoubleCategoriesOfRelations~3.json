@@ -1,0 +1,16 @@
+{
+ "review": {
+  "status": "accepted",
+  "reviewer": "independent-review-PRREVIEW-DoubleCategoriesOfRelations~3",
+  "head": "61b302b18f75e190f1d006feda7d3a096c7c056c",
+  "pr": 3575,
+  "folder": "DoubleCategoriesOfRelations",
+  "date": "2026-12-05",
+  "findings": 0,
+  "blocking": 0,
+  "corrections": 1,
+  "format_notes": 0,
+  "notes": "incremental re-review of 99 changed lines since 56b137e. Checked: the seven previous remarks (R01-R03, C01, C02, N01, N02), all repaired; the changed passages of 1.1, 1.6, 2.1, 2.3, 4.1, 4.3, the scope and contracts, and the Lean additions HasPowerObjects and hasPowers_iff_hasPowerObjects; sampled targets 1.6 and 4.3 against La22 (Corollary 3.5, Remark 3.6, Definition 11.4, Theorem 11.5); citations of CartesianDoubleCategories 4.3, Equipments 2.3, BicategoriesOfRelations 0.3 and 3.1 resolved at their open heads; elaboration (18 sorry warnings, nothing else), #check of four signatures, one-tactic probe on the new theorem; dependency check 0 problems; no change outside the folder. Automatic checks: three hits on chosen data set aside (documented in the module docstring). One small correction: the pull request description still gives 17 sorry and lists the power-object form of 4.3 as not stated.",
+  "text": "54453053360c7c23"
+ }
+}
