@@ -1,0 +1,16 @@
+{
+ "review": {
+  "status": "accepted",
+  "reviewer": "independent-review-PRREVIEW-SurfaceGroupCharacterVarieties~7",
+  "head": "4c8217a3691af86ea53a80b727ca766f5ac7c9e0",
+  "pr": 3797,
+  "folder": "SurfaceGroupCharacterVarieties",
+  "date": "2026-12-05",
+  "findings": 0,
+  "blocking": 0,
+  "corrections": 0,
+  "format_notes": 1,
+  "notes": "incremental re-review of 110 changed lines since c5ac7ef. Checked: previous C01 and C03 repaired, C02 deferred (D01, resolved: no depends-on block in the live description), N01 carried as a format note; the general-k double-twist identities recomputed at 1900 (pair, k) cases over F_p for k=-9..9 and n=-5..5, the odd-k Check and the proof-sketch steps recomputed, doubleTwistPhi and doubleTwistElem probed in Lean at k=4 and k=3, Lean integer division checked at negative k; MacasiebPetersenVanLuijk2011 equation (5), Definitions 3.1-3.2, Lemmas 3.5-3.6, Proposition 3.7 read at their places; TanglesLongKnotsAndSatellites 6.2, 6.4 and GeometricTopologyPartII 7.2 resolved at their heads; title and description read against the head: no contradiction; automatic checks all passed, depcheck 0 problems, elaboration 29 sorry warnings and no error, one-tactic probe closes none of the three restated theorems.",
+  "text": "0887c83935343e3a"
+ }
+}
