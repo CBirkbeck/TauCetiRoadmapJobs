@@ -1,0 +1,16 @@
+{
+ "review": {
+  "status": "needs_changes",
+  "reviewer": "independent-review-PRREVIEW-Gl2LinkHomologyFunctoriality~2",
+  "head": "ea25a12412f79e95074cf7eda335d855b093ab41",
+  "pr": 3771,
+  "folder": "Gl2LinkHomologyFunctoriality",
+  "date": "2026-12-05",
+  "findings": 8,
+  "blocking": 8,
+  "corrections": 11,
+  "format_notes": 3,
+  "notes": "Full review. Seeded sample (0.3, 1.1, 1.2, 2.1, 2.2, 2.3, 4.3, 5.2, 5.3, 6.2, 6.3, 7.1, 7.3, 8.1, 8.3) plus the five headlines, with locators checked against the arXiv texts of Ehrig-Tubbenhauer-Wedrich, Morrison-Walker-Wedrich, Beliakova-Hogancamp-Putyra-Wehrli, Bar-Natan (2005, 2007), Blanchet, Mackaay-Stosic-Vaz and Queffelec-Rose (v1 only; published numbering not verifiable). Automatic checks: dependency check clean (22 roadmaps, 96 edges, 0 problems); Suggested.lean elaborates with six sorry warnings only; scanner hits on pull-request numbers, the sorry in circleTrace and the import form confirmed real (R08, N01, N02). Ownership checked against EquivariantKhovanovHomology, AnnularKhovanovHomology, SkeinLasagnaModules, KhovanovArcAlgebras, SurfacesInFourManifolds (open) and Foams, KhovanovHomology, DiagrammaticCoherence (main); two owners of the rank-two circle algebra (R04). Probes: one-term proofs of monic_circleRelation and of the Fin bound; circleTrace via AdjoinRoot.lastCoeff is sorry-free.",
+  "text": "8974c481bd6623a4"
+ }
+}
