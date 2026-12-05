@@ -1,0 +1,16 @@
+{
+ "review": {
+  "status": "accepted",
+  "reviewer": "independent-review-PRREVIEW-OneSidedPrimeSumBoundsAndAdmissibleData~20",
+  "head": "8ccf5b3f1519d0aeec191351cc20fd32503be4ee",
+  "pr": 3533,
+  "folder": "ShortGRH/OneSidedPrimeSumBoundsAndAdmissibleData",
+  "date": "2026-12-05",
+  "findings": 0,
+  "blocking": 0,
+  "corrections": 1,
+  "format_notes": 6,
+  "notes": "review of the change against main: 232 changed lines since c5393aa. Checked every changed passage: the derivation in 6.2 of the prime number theorem for R_q from ZerosOfLFunctions 8.7 (step by step, against that section on main, Tau Ceti ratModulusEquivZMod and its idealClass lemma, and the eight Mathlib declarations it names, and against [ShortProof]'s eventually_abs_primeRemainder_le), 7.2 (e) against ArakelovGeometryAndAbelianHeights 1.1 and 1.3 and FractionalIdeal.absNorm_span_singleton, 7.3 (e) against TauCeti.fittingIdeal, fittingIdeal_eq_minorsIdeal_ker and Submodule.minorsIdeal_eq_span_det, the remarks of 0.2, 1.2, 1.4 and 5.1 against DeterminantsOfThetaLiftChains 6.2-6.3 (head) and 3.3 (a), 4.2 (f), 5.4. Seeded sample: the targets in changed text (0.2, 1.2, 1.4, 6.2, 7.2) checked; the others are untouched. Record kept: 8 layers, no heading or lettered statement removed. Suggested.lean unchanged, elaborates with three sorry warnings only. Automatic checks all passed; dependency check 0 problems. Previous review's six format notes: two repaired, four carried as untouched-text notes. One small correction: the pointer in 0.2 to 6.2's use of the transform is stale.",
+  "text": "6c366c5cb49504ac"
+ }
+}
