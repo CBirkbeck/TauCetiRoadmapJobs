@@ -1,0 +1,16 @@
+{
+ "review": {
+  "status": "accepted",
+  "reviewer": "independent-review-PRREVIEW-BanachValuedMartingales~1",
+  "head": "c5b66f32baa913b51fe0196b680dc9ac9ccedf7b",
+  "pr": 3628,
+  "folder": "BanachValuedMartingales",
+  "date": "2026-12-05",
+  "findings": 0,
+  "blocking": 0,
+  "corrections": 3,
+  "format_notes": 3,
+  "notes": "Full review. Adversarial pass over every statement with recomputed constants (sections 2.1, 2.3, 5.2, 6.2, 6.3, 7.2, 8.1, 8.2). Seeded sample of 15 targets: their locators all rest on Analysis in Banach Spaces I, which is paywalled and was not read; Kemppainen (arXiv v3) and Friz-Zorin-Kranich (arXiv v2) were read and support sections 5.1, 5.2, 7.3; Gundy, Chatterji, Fefferman-Stein and the AiB errata could not be fetched. Automatic checks all passed; dependency check 0 problems; Suggested.lean elaborates with sorry the only warning; one-tactic probe closed none of the 71 admitted theorems; a downstream UMD statement elaborates against the file. 25 Tau Ceti names in the README exist only at commits later than the pin (small correction C01).",
+  "text": "d9b6c9a98dbd53f1"
+ }
+}
