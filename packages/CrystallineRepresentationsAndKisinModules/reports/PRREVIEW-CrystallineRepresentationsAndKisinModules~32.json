@@ -1,0 +1,16 @@
+{
+ "review": {
+  "status": "needs_changes",
+  "reviewer": "independent-review-PRREVIEW-CrystallineRepresentationsAndKisinModules~32",
+  "head": "67bfd4d95c089790774f898c097f38c784d63917",
+  "pr": 3533,
+  "folder": "ShortGRH/CrystallineRepresentationsAndKisinModules",
+  "date": "2026-12-05",
+  "findings": 1,
+  "blocking": 1,
+  "corrections": 2,
+  "format_notes": 2,
+  "notes": "review of the change against main: 1532 changed lines since c5393aa. Every added or changed passage read and recomputed (1.4 (g), 1.5 (c), 1.6 (c), 2.5, 3.4 (g)-(j), 3.5 (c)-(h), 3.7 (g), (h), 4.1 (e), (f), 4.2, 5.6 (a), 5.7 (a), (e), 5.8) against 29 supplier sections resolved on main; no false statement found. One P1 finding: the head removes Layer 7 (7.1-7.6, 29 statements on main, 5 of them now remarks), which PadicPeriodRings on main cites. Seeded sample checked where it falls in changed text; Caruso2019 Theorem 4.3.6 and Proposition 3.3.1 read at their locators; the formal-proof files could not be read this round (host in no licence class). Automatic checks all passed; dependency check 0 problems; Suggested.lean elaborates with no message and declares nothing. The three items of the previous review are repaired.",
+  "text": "6c366c5cb49504ac"
+ }
+}
