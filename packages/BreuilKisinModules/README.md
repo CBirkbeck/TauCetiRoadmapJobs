@@ -110,10 +110,21 @@ recognition over `A_inf`.
   absolute monodromy of PadicHodgeTheory §0.5, which has `N(log[π♭]) = −1/e` (PadicHodgeTheory §0.6
   records `N = −N_π/e`). `D_st(V) = (V ⊗ B_st)^{G_K}` carries the monodromy induced by this
   normalisation.
+- **The filtration of `D_st`.** The filtration of `K ⊗_{K₀} B_st`, and so of
+  `D_K = K ⊗_{K₀} D_st(V)` and of `B⁺_st` in the comparisons of Layer 3, is pulled back along the
+  embedding `K ⊗_{K₀} B_st → B_dR` of PadicPeriodRings §4.1 for the branch of the logarithm with
+  `log π = 0`: it sends `log[π♭]` to `log([π♭]/π)`, an element of `Fil¹B⁺_dR`, and it depends on `π`.
+  This is the branch of Kisin's and Breuil's theory (Kisin 2006, (1.1.1) and the proof of
+  Proposition 2.1.5), and the one for which 3.1 and 3.2 (b) hold. The branch `log_K(p) = 0` of
+  PadicHodgeTheory §0.5 sends `log[π♭]` to `log([π♭]/π) + log_K(π)`; on `D_K` it is the first
+  composed with `exp(log_K(π)N)`, so its filtration is `exp(−log_K(π)N)` applied to the one used
+  here. The two agree when `N = 0` or `log_K(π) = 0` (for instance `π = p`); the last Check of 3.2
+  separates them.
 - **Lattices.** A lattice is a finite free `ℤ_p`-module with a continuous action of the group named;
   "semistable lattice" means a `G_K`-stable lattice `T` with `T[1/p]` semistable, and "crystalline
-  lattice" one with `T[1/p]` crystalline. An `𝒪`-lattice for a finite extension `E/ℚ_p` is a
-  `ℤ_p`-lattice with a commuting `𝒪`-action; every functor here is `ℤ_p`-linear and carries that action.
+  lattice" one with `T[1/p]` crystalline. For a finite extension `F/ℚ_p` with ring of
+  integers `𝒪_F`, an `𝒪_F`-lattice is a `ℤ_p`-lattice with a commuting `𝒪_F`-action; every functor here
+  is `ℤ_p`-linear and carries that action.
 
 | Object | `ℤ_p` | `ℤ_p(1)` | `ℤ_p(−1)` |
 |---|---|---|---|
@@ -384,14 +395,14 @@ ring `S`, the filtered `(φ, N)`-module of the representation, and the monodromy
 `G_K`-action on `A_cris ⊗_{ι₁} 𝔐` explicitly. Layers 5 and 6 rest on this formula. Throughout, `V` is
 semistable with Hodge–Tate weights in `[−h, 0]`, `T ⊂ V` is a lattice, `𝔐 = 𝔐(T)` (effective of
 `E`-height `≤ h` by 1.2) and `D = D_st(V) = (V ⊗ B_st)^{G_K}`, an effective weakly admissible
-filtered `(φ, N)`-module with filtration jumps in `[0, h]`; the monodromy is normalised as in
-*Conventions*. In the contravariant sources this is the lattice `T^∨` with weights in `[0, h]` and
-`D = D*_st(T^∨[1/p])`. Liu 2008 fixes `p > 2` at the outset, and Hodge–Tate weights in `[0, p − 2]` from
-its §2.3 on. Neither restriction is used in the proofs of the statements cited from it in this layer
-(its Theorem 2.2.1 is Breuil's theorem, quoted there; its Remark 3.4.4 (2) notes the point for
-Lemma 3.4.3), and Liu 2018 (§2.3, Theorem 2.3.2) uses them for every `p` and every weight. Its
-Corollary 5.2.2, stated for the lattices of its Theorem 4.3.4, is cited in the rational form of
-Liu 2018, Theorem 2.3.2 (2).
+filtered `(φ, N)`-module with filtration jumps in `[0, h]`; its monodromy and its filtration (the
+branch `log π = 0`) are those of *Conventions*. In the contravariant sources this is the lattice `T^∨`
+with weights in `[0, h]` and `D = D*_st(T^∨[1/p])`. Liu 2008 fixes `p > 2` at the outset, and
+Hodge–Tate weights in `[0, p − 2]` from its §2.3 on. Neither restriction is used in the proofs of the
+statements cited from it in this layer (its Theorem 2.2.1 is Breuil's theorem, quoted there; its
+Remark 3.4.4 (2) notes the point for Lemma 3.4.3), and Liu 2018 (§2.3, Theorem 2.3.2) uses them for
+every `p` and every weight. Its Corollary 5.2.2, stated for the lattices of its Theorem 4.3.4, is cited
+in the rational form of Liu 2018, Theorem 2.3.2 (2).
 
 ### 3.1 Breuil's filtered `(φ, N)`-modules over `S`
 
@@ -425,7 +436,8 @@ recovered from `𝒟(D)` as `𝒟(D)/I₊S_{K₀}·𝒟(D)` through the unique `
 consists of the filtered `(φ, N)`-modules `𝒟` over `S_{K₀}` with `f_π(Fil^i 𝒟) = 0` for large `i` and
 `Fil^{i+1}𝒟 = {x : N(x) ∈ Fil^i 𝒟 and f_π(x) ∈ f_π(Fil^{i+1}𝒟)}` for every `i ≥ 0`. For every
 effective `D` there is a `G_K`-equivariant isomorphism
-`Hom_{S,Fil,φ,N}(𝒟(D), B̂⁺_st) ≅ Hom_{Fil,φ,N}(D, B⁺_st)` (Liu 2008, §2.2 and Theorem 2.2.1; Liu 2018,
+`Hom_{S,Fil,φ,N}(𝒟(D), B̂⁺_st) ≅ Hom_{Fil,φ,N}(D, B⁺_st)`, with the filtration of `K ⊗_{K₀} B⁺_st` of
+*Conventions* (Liu 2008, §2.2 and Theorem 2.2.1; Liu 2018,
 §2.3 and the proof of Lemma 3.1.1; Breuil 1997, §6 and Proposition 6.2.1.1; Breuil 1998,
 Proposition 4.1.1.2, the case `K = K₀`).
 
@@ -478,7 +490,7 @@ Let `𝓜 = 𝒪 ⊗_𝔖 𝔐` with Kisin's operator `N_∇` over `−uλ d/du`
   which also calls `α` an `S_{K₀}`-basis of `Fil^h 𝒟_𝔐`; the second Check below shows that it is not).
 
 *Proof route.* (a): `det φ` divides `φ(E)^{hd}`, a unit times a power of `p` in `S`; Griffiths
-transversality from `E·(1 ⊗ φ)(N x) = (c₀p/φ(λ))·N_∇((1 ⊗ φ)(x))` and the division property
+transversality from `E·(1 ⊗ φ)(N x) = (E(0)/φ(λ))·N_∇((1 ⊗ φ)(x))` and the division property
 `E^j x ∈ Fil^{i+j} ⟹ x ∈ Fil^i` (Liu 2008, Lemma 3.2.2, through `S ⊂ B⁺_dR`). (b): Kisin's
 `φ`-equivariant `ξ : D ⊗ 𝒪_{[0,r)} ≅ φ*𝓜 ⊗ 𝒪_{[0,r)}` (§R07.4.6, Kisin's Lemma 1.2.6) extends to
 `S_{K₀}`, which contains `𝒪_{[0,r)}` for `p^{−1/((p−1)e)} < r < p^{−1/(pe)}` (Liu 2008, (3.1.1)); the
@@ -503,6 +515,15 @@ FiniteFlatGroupsAndIntegralPadicHodgeTheory §§R07.4.6, R07.4.10, R07.4.13.
   `y₁ = x₁/E`, `y₂ = x₂/c_E`; `y₁ ∈ E^{−1}Fil¹S_{K₀}` says `x₁ ∈ Fil¹S_{K₀}`, and `y₂ ∈ E^{−1}Fil¹S_{K₀}`
   holds for every `x₂ ∈ S_{K₀}`.
 - `T = ℤ_p`: `𝔐 = 𝔖` and `N_∇ = −uλ d/du` kills `1`, so `N(s ⊗ 1) = N(s) ⊗ 1` and `𝒟_𝔐 = 𝒟(K₀)`.
+- The branch of *Conventions* is forced. Let `K = ℚ_p`, `π = p(1 + p)` and `T = T_π(−1)`, with basis
+  `f₀` (spanning `ℤ_p(1) ⊗ ℤ_p(−1)`) and `f₁`, where `g(f₀) = f₀` and `g(f₁) = χ(g)^{−1}(f₁ + c(g)f₀)`.
+  Then `D_st(V)` has the basis `y₀ = f₀`, `y₁ = f₀ ⊗ log[π♭] − f₁ ⊗ t`, with `φ(y₀) = y₀`, `φ(y₁) = py₁`
+  and `N(y₁) = y₀`. With the branch `log π = 0`, `y₁` goes to `f₀ ⊗ log([π♭]/π) − f₁ ⊗ t ∈ V ⊗ Fil¹B_dR`,
+  so `Fil¹D_K = ℚ_p·y₁`; with the branch `log p = 0` it is `ℚ_p·(y₁ − log(1 + p)·y₀)`, and
+  `log(1 + p) ≠ 0`. Now `𝔐(T) = 𝔖 ⊕ 𝔖{−1}` is also the module of `ℤ_p ⊕ ℤ_p(−1)` (1.1; 1.2,
+  *Checks*), and `Fil^i 𝒟_𝔐` and the `φ`-equivariant section of `𝒟_𝔐 → 𝒟_𝔐/I₊𝒟_𝔐` depend on `𝔐`
+  and `φ_𝔐` only; for `ℤ_p ⊕ ℤ_p(−1)` the line `Fil¹D_K` is the eigenline `φ = p`, which every
+  `φ`-isomorphism preserves. So (b) forces `Fil¹D_K = ℚ_p·y₁`: the line of the other branch is not `φ`-stable.
 
 ### 3.3 The Galois action on `A_cris ⊗ 𝒟` and the semistable comparison
 
@@ -752,17 +773,18 @@ Prove (Du–Liu, Lemmas 5.0.11–5.0.13, Proposition 4.3.1 and Theorem 5.0.14):
   `ℤ_p`-lattices with continuous `G_K`-action, with evaluations `e_γ : A^{(2)}_st[1/E]^∧_p → W(L̂♭)`
   satisfying 4.5 (b), and the equivalence is compatible with 4.5 through (c).
 
-*Proof route.* (a): Koshikawa's exactification of `(W⟦u, v⟧, ℕ²) → (𝒪_K, ℕ)` gives
-`W⟦u, v/u − 1⟧`, whose prismatic envelope along `(v/u − 1)/E` is `A^{(2)}_st`. (b): in
-`(A^{(2)})_perf`, `u₂ = [μ′]u₁` for a unit `μ′`, which gives a log structure on the perfection and
-inverse maps by the universal properties. (c) follows from (b) and the invariance of étale
+*Proof route.* (a): Koshikawa's exactification (PrismaticCohomologyPartIV §8.0a) of
+`(W⟦u, v⟧, ℕ²) → (𝒪_K, ℕ)` along the sum map `ℕ² → ℕ`, with monoid `M₂`, gives `W⟦u, v/u − 1⟧`,
+whose prismatic envelope along `(v/u − 1)/E` is `A^{(2)}_st`. (b): in `(A^{(2)})_perf`, `u₂ = [μ′]u₁`
+for a unit `μ′`, which gives a log structure on the perfection and inverse maps by the universal
+properties. (c) follows from (b) and the invariance of étale
 `φ`-modules under perfection (PrismaticCohomologyPartIII §7.8 (1)). (d) follows from 4.5 (a) and (c),
 applied to the self-products and triple products. It is proved this way rather than deduced from
 PrismaticCohomologyPartIV §8.74 (Laurent F-crystals on the absolute saturated log prismatic site
 and `p`-Kummer local systems) for `(Spf 𝒪_K, ℕ)`: that route would need the comparison of the strict
 site of 4.6 with the saturated site and the log diamond generic fibre, which nothing else here
 uses. *Needs:* 4.2, 4.5, 4.6;
-PrismaticCohomologyPartIII §7.8; PrismaticCohomologyPartIV §8.7.
+PrismaticCohomologyPartIII §7.8; PrismaticCohomologyPartIV §§8.0a, 8.7.
 
 **Checks.**
 
@@ -778,7 +800,7 @@ PrismaticCohomologyPartIII §7.8; PrismaticCohomologyPartIV §8.7.
 ### Dependencies
 
 Layer 3 (for 4.4); PrismaticCohomology §§0.62, 0.73, 0.76; PrismaticCohomologyPartIII §§7.6, 7.8, 7.12,
-7.25; PrismaticCohomologyPartIV §§8.7, 8.20; PadicHodgeTheory §0.5; PadicPeriodRings §§1.5, 4.1.
+7.25; PrismaticCohomologyPartIV §§8.0a, 8.7, 8.20; PadicHodgeTheory §0.5; PadicPeriodRings §§1.5, 4.1.
 
 ## Layer 5: `(φ, Ĝ)`-modules and the classification of semistable lattices
 
@@ -861,13 +883,14 @@ Lemma 3.1.1, Proposition 3.1.3, §3.1 and, for `p = 2`, §§4.2–4.3; Du–Liu,
 `(φ, Ĝ)`-structure that 5.2 gives for `ℤ_p(−1)`, the action of `G_K` on `ι_st(A^{(2)}_st)·𝔐₀(ℤ_p(−1))`
 (axiom (2) by 1.3 (a), axiom (3) by 3.3 (a)); then `M̂ ⊗ 𝔖{−b}` is effective and
 `T̂(M̂ ⊗ 𝔖{−b}) = T̂(M̂)(−b)` (5.1). For effective `M̂`, pass to Liu's module over `R̂` (5.1). (i) The
-comparison `W(R) ⊗_{R̂} (R̂ ⊗_{φ} M̂) ↪ W(C♭) ⊗ T̂(M̂)` is injective, `G_K`-equivariant, with cokernel
-killed by `φ(𝔱)^h` (1.3 (c) through `φ`). (ii) `R_{K₀} ⊗_{φ,𝔖} 𝔐` is then `G_K`-stable inside
-`B⁺_cris ⊗ T̂(M̂)`, and on the `φ`-equivariant section `D̄ ⊂ S_{K₀} ⊗_{φ,𝔖} 𝔐` of `𝒟/I₊𝒟` the group `Ĝ`
-acts with coefficients in `K₀⟦t⟧ ∩ R_{K₀}` (by 4.4 (c); Liu's 2007 Lemmas 7.1.3 and 7.3.1, as cited in
-Liu 2010, §3.1). (iii) For `p > 2`, `τ` acts on `D̄` by a matrix `A(t)` with `A(χ(g)t) = A(t)^{χ(g)}`
-for `g ∈ H_K`, and `A(0) = 1` by axiom (3); so `log A(t) = −N·t` defines `N` with `Nφ = pφN`, with the
-sign of 3.3 (a): `τ` acts on `D̄` by `exp(−tN)`, while `τ(log[π♭]) = log[π♭] + t`. Hence the vectors
+comparison `A_inf ⊗_{R̂} (R̂ ⊗_{φ} M̂) ↪ A_inf ⊗ T̂(M̂)` is injective, `G_K`-equivariant, with cokernel
+killed by `φ(𝔱)^h` (1.3 (c) through `φ`: `μ^h(A_inf ⊗ T) ⊆ M₁(T) ⊆ A_inf ⊗ T`). (ii) `R_{K₀} ⊗_{φ,𝔖} 𝔐`
+is then `G_K`-stable inside `B⁺_cris ⊗ T̂(M̂)`, and on the `φ`-equivariant section
+`D̄ ⊂ S_{K₀} ⊗_{φ,𝔖} 𝔐` of `𝒟/I₊𝒟` the group `Ĝ` acts with coefficients in `K₀⟦t⟧ ∩ R_{K₀}` (by
+4.4 (c); Liu's 2007 Lemmas 7.1.3 and 7.3.1, as cited in Liu 2010, §3.1). (iii) For `p > 2`, `τ` acts
+on `D̄` by a matrix `A(t)` with `A(χ(g)t) = A(t)^{χ(g)}` for `g ∈ H_K`, and `A(0) = 1` by axiom (3);
+so `log A(t) = −N·t` defines `N` with `Nφ = pφN`, with the sign of 3.3 (a): `τ` acts on `D̄` by
+`exp(−tN)`, while `τ(log[π♭]) = log[π♭] + t`. Hence the vectors
 `Σ_i γ_i(log[π♭]) ⊗ N^i(x)`, `x ∈ D̄`, are fixed by `τ` and by `H_K`, and span a `K₀`-subspace of
 `(B⁺_st ⊗ T̂(M̂))^{G_K}` of dimension `rk 𝔐`, so `T̂(M̂)[1/p]` is semistable. For `p = 2`, Liu's §4.2
 shows semistability over `K(π_l)` for large `l` and descends it (§4.3). Full faithfulness: a `G_K`-map
@@ -948,11 +971,13 @@ and `T` is a semistable lattice with weights in `[−h, 0]`.
 
 ### 6.1 The comparison over `A_cris` does not depend on the uniformiser
 
-Write `π♭ = ν·π′♭` with `ν ∈ (𝒪_C♭)^×`, so `log[ν] ∈ B⁺_cris`; let `S_π ⊂ A_cris` be the image of `S`
-under `u ↦ [π♭]`. Define `𝒮̃_{π,π′} ⊂ B⁺_cris` as the smallest subring containing `S_π[1/p]`,
-`S_{π′}[1/p]` and `log[ν]`, `𝒮_{π,π′}` the smallest containing `S_π[1/p]` and `S_{π′}[1/p]`, and
-`S̃_{π,π′} = 𝒮̃_{π,π′} ∩ A_inf`, `S_{π,π′} = 𝒮_{π,π′} ∩ A_inf`. Prove (Liu 2018, §2.2, Lemma 3.1.1,
-Corollary 3.1.2 and Lemma 3.1.3; Liu 2010, Lemma 3.2.2):
+Write `π♭ = ν·π′♭` with `ν ∈ (𝒪_C♭)^×`, and `log[ν] ∈ B⁺_cris` for the logarithm of PadicHodgeTheory
+§0.5 on `(𝒪_C♭)^×`, which is the series `log[x]` on `1 + 𝔪_C♭` and zero on the lifts of `k̄^×`, so that
+`log[π♭] = log[ν] + log[π′♭]` in `B_st`; let `S_π ⊂ A_cris` be the image of `S` under `u ↦ [π♭]`.
+Define `𝒮̃_{π,π′} ⊂ B⁺_cris` as the smallest subring containing `S_π[1/p]`, `S_{π′}[1/p]` and `log[ν]`,
+`𝒮_{π,π′}` the smallest containing `S_π[1/p]` and `S_{π′}[1/p]`, and `S̃_{π,π′} = 𝒮̃_{π,π′} ∩ A_inf`,
+`S_{π,π′} = 𝒮_{π,π′} ∩ A_inf`. Prove (Liu 2018, §2.2, Lemma 3.1.1, Corollary 3.1.2 and Lemma 3.1.3;
+Liu 2010, Lemma 3.2.2):
 
 - (a) there is an `A_cris`-linear isomorphism `A_cris ⊗_{S_π} 𝒟_π ≅ A_cris ⊗_{S_{π′}} 𝒟_{π′}`, compatible
   with `φ`, `G_K` (3.3 (a)) and the embeddings into `T ⊗ B⁺_cris` (3.3 (b));
@@ -964,7 +989,7 @@ Corollary 3.1.2 and Lemma 3.1.3; Liu 2010, Lemma 3.2.2):
 `exp(−log[π♭]N)ỹ` and `exp(−log[π′♭]N)ỹ` differ by `exp(−log[ν]N)`, a finite sum with coefficients in
 `B⁺_cris`; for crystalline `T`, `N = 0`. (c): `x ∈ A_inf` with `φ^n(x) ∈ ker θ` for all `n` lie in `μA_inf`
 (AInfCohomology §AI.0.2), and `μ` is a unit multiple of `φ(𝔱)`, the generator used in Liu's argument.
-*Needs:* 3.3; AInfCohomology §AI.0.2; PadicPeriodRings §3.
+*Needs:* 3.3; AInfCohomology §AI.0.2; PadicPeriodRings §3; PadicHodgeTheory §0.5.
 
 **Checks.**
 
@@ -975,7 +1000,8 @@ Corollary 3.1.2 and Lemma 3.1.3; Liu 2010, Lemma 3.2.2):
   `π_n = [ν̄^{1/pⁿ}]π′_n`; then `π♭ = ν̄·π′♭` and `[π♭] = [ν̄][π′♭]`. The `W`-algebra automorphism
   `u ↦ [ν̄]u` of `W[u]` carries the kernel of `u ↦ π` onto that of `u ↦ π′`, hence Breuil's ring for `π`
   onto that for `π′` compatibly with the two embeddings into `A_cris`, so `S_π = S_{π′}` and
-  `𝒮_{π,π′} = S_π[1/p]` (Liu 2018, Remark 2.2.2 (1), which asserts this for every `π/π′ ∈ W(k)^×`).
+  `𝒮_{π,π′} = S_π[1/p]` (Liu 2018, Remark 2.2.2 (1), which asserts this for every `π/π′ ∈ W(k)^×`);
+  as `ν = ν̄` is a lift of `k̄^×`, `log[ν] = 0` and `𝒮̃_{π,π′} = 𝒮_{π,π′}`.
 - A unit ratio that is not a Teichmüller representative does not give this. For `K = ℚ_p`, `p` odd,
   `π′ = p` and `π = p(1 + p)`, no choice of roots gives `[π♭] = [ν̄][π′♭]` with `ν̄ ∈ k^×`, since `θ` would
   give `1 + p = [ν̄]`. Nor is `S_π = S_{π′}`: `p` and `1 + p` are independent modulo `p`-th powers in
@@ -1006,15 +1032,20 @@ removes `φ(𝔱′)^h`. *Needs:* 1.3; 5.3, 5.4; 6.1; PrismaticCohomologyPartIII
 ### 6.3 Lattices in `D_st` and `D_dR`
 
 Define `M_st(T) ⊂ D_st(V)` as the image of `𝔐/u𝔐` under `𝔐/u𝔐 → 𝒟/I₊𝒟 ≅ s(D) ≅ D_st(V)` (3.3 (d)), and
-`M_dR(T) ⊂ D_dR(V) = K ⊗_{K₀} D_st(V)` as the image of `𝔖 ⊗_{φ,𝔖} 𝔐` in `𝒟/Fil¹S·𝒟 ≅ D_K`, which is
-`φ*𝔐/E·φ*𝔐`. Prove that `M_st(T)` is a `φ`-stable `W(k)`-lattice, `M_dR(T)` an `𝒪_K`-lattice, and that
-neither depends on `(π, π♭)` (Liu 2018, §§4.1–4.2 and Proposition 4.2.1 with `K′ = K`; Gao 2023,
-Proposition 7.1.11, for the lattice `φ*𝔐/Eφ*𝔐`, its statement only: the independence is Liu 2018,
-Proposition 4.2.1).
+`M_dR(T) ⊂ D_dR(V) = (V ⊗ B_dR)^{G_K}` as the image of `𝔖 ⊗_{φ,𝔖} 𝔐` in
+`𝒟/Fil¹S·𝒟 ≅ D_K ≅ D_dR(V)`, which is `φ*𝔐/E·φ*𝔐`; the last isomorphism is induced by the embedding
+`K ⊗_{K₀} B_st → B_dR` of *Conventions*, which depends on `π`. Prove that `M_st(T)` is a `φ`-stable
+`W(k)`-lattice in `D_st(V)`, `M_dR(T)` an `𝒪_K`-lattice in `D_dR(V)`, and that neither depends on
+`(π, π♭)` (Liu 2018, §§4.1–4.2 and Proposition 4.2.1 with `K′ = K`; Gao 2023, Proposition 7.1.11, for
+the lattice `φ*𝔐/Eφ*𝔐`, its statement only: the independence is Liu 2018, Proposition 4.2.1). Read in
+`D_K` instead, the lattices for `π` and for a second uniformiser `π′` differ by `exp(−log(π/π′)·N)`,
+`log` the logarithm of `𝒪_K^×` that vanishes on the Teichmüller lifts: the identification
+`D_K ≅ D_dR(V)` for `π′` is the one for `π` composed with `exp(log(π/π′)·N)`.
 
 *Proof route.* By 6.1 (a) the isomorphism `A_cris ⊗ 𝒟_π ≅ A_cris ⊗ 𝒟′_{π′}` is compatible with the two
-identifications of `D_st(V)`, and 6.2 identifies the integral structures; reduce modulo `I₊` and modulo
-`Fil¹`. *Needs:* 3.2, 3.3; 6.1, 6.2.
+identifications of `D_st(V)`, and 6.2 identifies the integral structures; reduce modulo `I₊`, and
+modulo `Fil¹B⁺_dR` inside `V ⊗ B⁺_dR`, where `A_cris ⊂ B⁺_dR` does not depend on `π`. *Needs:* 3.2, 3.3;
+6.1, 6.2; PadicPeriodRings §4.1.
 
 **Checks.**
 
@@ -1030,7 +1061,8 @@ identifications of `D_st(V)`, and 6.2 identifies the integral structures; reduce
 
 ### Dependencies
 
-Layers 1, 3 and 5; AInfCohomology §AI.0.2; PrismaticCohomologyPartIII §7.24; PadicPeriodRings §3.
+Layers 1, 3 and 5; AInfCohomology §AI.0.2; PrismaticCohomologyPartIII §7.24; PadicPeriodRings §§3,
+4.1; PadicHodgeTheory §0.5.
 
 ## Layer 7: Logarithmic prismatic F-crystals and semistable lattices
 
@@ -1256,8 +1288,9 @@ Nothing: the pinned Tau Ceti has no Breuil–Kisin, Kisin or `(φ, Ĝ)`-module m
 
 ### From TauCetiRoadmap.PrismaticCohomologyPartIV
 
-- §8.7 (log prisms and prelog prisms, the associated log prism), §8.20 (the absolute log prismatic site
-  and its strict variant; the covering property of the Breuil–Kisin log prism).
+- §8.0a (exactification of a surjection of integral monoids), §8.7 (log prisms and prelog prisms, the
+  associated log prism), §8.20 (the absolute log prismatic site and its strict variant; the covering
+  property of the Breuil–Kisin log prism).
 
 ### From TauCetiRoadmap.AInfCohomology
 
@@ -1273,11 +1306,12 @@ Nothing: the pinned Tau Ceti has no Breuil–Kisin, Kisin or `(φ, Ĝ)`-module m
 ### From TauCetiRoadmap.PadicPeriodRings, PadicHodgeTheory and PadicLocalLanglandsForGL2Qp
 
 - PadicPeriodRings §§1.5, 3, 4.1–4.3 (`B⁺_dR`, `A_cris`, `B⁺_cris`, `B_st`, `D_st`, `D_dR`, the semistable
-  and crystalline predicates).
-- PadicHodgeTheory §0.5 (`A_max`, `B_st` and its absolute monodromy), §0.6 (Breuil's ring, the
-  inverse limit `A_cris⟨X⟩^∧` with `g`, `φ` and `N_π`, and `B̂⁺_st`, its `G_K`-invariants, `B⁺_st` as the
-  union of the kernels of the powers of `N`, and the normalisation `N = −N_π/e`), §§3.4–3.5 (filtered
-  `(φ, N)`-modules and the semistable classification).
+  and crystalline predicates); from §4.1 also the embedding `K ⊗_{K₀} B_st → B_dR` for a chosen branch
+  of the logarithm, used here with `log π = 0` (*Conventions*), and its change under a change of branch.
+- PadicHodgeTheory §0.5 (`A_max`, `B_st` and its absolute monodromy, the logarithm on `(𝒪_C♭)^×` used
+  in 6.1), §0.6 (Breuil's ring, the inverse limit `A_cris⟨X⟩^∧` with `g`, `φ` and `N_π`, and `B̂⁺_st`,
+  its `G_K`-invariants, `B⁺_st` as the union of the kernels of the powers of `N`, and the normalisation
+  `N = −N_π/e`), §§3.4–3.5 (filtered `(φ, N)`-modules and the semistable classification).
 - What PadicHodgeTheory must provide (gap:breuil-ast-general-K): Breuil's ring `Â_st = A_cris⟨X⟩^∧`
   with `g(X) = [ε(g)](1 + X) − 1`, `φ(X) = (1 + X)^p − 1`, `N_π(X) = 1 + X`, the `S`-algebra structure
   `u ↦ [π♭](1 + X)^{−1}`, the filtration generated by the `Fil^a A_cris·γ_b(X)` with `a + b ≥ r`, and
@@ -1307,7 +1341,8 @@ Nothing: the pinned Tau Ceti has no Breuil–Kisin, Kisin or `(φ, Ĝ)`-module m
   Theorem 1.1.11, §7.1, Proposition 7.1.11; and, for what lies outside this roadmap, Theorem 6.2.4,
   Propositions 7.1.10–7.1.11, Theorem 7.3.1.
 - [Kisin2006] M. Kisin, *Crystalline representations and F-crystals*, Progr. Math. 253 (2006),
-  459–496 (author's version). Cited: Lemmas 1.2.2, 1.2.6, 2.1.10, 2.1.15; Propositions 2.1.5, 2.1.12.
+  459–496 (author's version). Cited: (1.1.1); Lemmas 1.2.2, 1.2.6, 2.1.10, 2.1.15; Propositions 2.1.5,
+  2.1.12.
 - [Liu2007] T. Liu, *Torsion p-adic Galois representations and a conjecture of Fontaine*, Ann. Sci. ÉNS
   40 (2007), 633–674. Cited, through Liu 2010: Lemmas 7.1.2, 7.1.3, 7.3.1.
 - [Liu2008] T. Liu, *On lattices in semi-stable representations: a proof of a conjecture of Breuil*,
