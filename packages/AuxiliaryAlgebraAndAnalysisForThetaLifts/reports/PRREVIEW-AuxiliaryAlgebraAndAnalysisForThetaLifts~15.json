@@ -1,0 +1,16 @@
+{
+ "review": {
+  "status": "accepted",
+  "reviewer": "independent-review-PRREVIEW-AuxiliaryAlgebraAndAnalysisForThetaLifts~15",
+  "head": "8ccf5b3f1519d0aeec191351cc20fd32503be4ee",
+  "pr": 3533,
+  "folder": "ShortGRH/AuxiliaryAlgebraAndAnalysisForThetaLifts",
+  "date": "2026-12-05",
+  "findings": 0,
+  "blocking": 0,
+  "corrections": 2,
+  "format_notes": 2,
+  "notes": "review of the change against main: 405 changed lines since c5393aa; checked the new route of 1.1 (b) from Amitsur's formula (IntegralHeckeAndGaloisDeterminants 0.2, 0.5), the restatement of 1.2 on projectivity over F_l[Delta] and its route and that of 4.1 (c) from the modular Artin theorem (ModularInduction 0.4, 1.3, 4.6, 4.7), the commensurator paragraph of 2.2, 15 cited library declarations at the pins, Chenevier (1.5) p. 14 against the text, the seeded sample where it falls in changed text (1.1, 1.2, 1.3, 2.2, 4.1) with computed rows for the rest, the description against the diff; dependency check 0 problems; Suggested.lean elaborates with 12 sorry warnings only, docstring changes only; automatic checks all passed; previous review had no finding, its format note on Tamagawa now an untouched-text note; Serre 1977 and Amitsur 1980 not legally readable",
+  "text": "5dcd0fab253dada2"
+ }
+}
