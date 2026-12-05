@@ -1,0 +1,16 @@
+{
+ "review": {
+  "status": "needs_changes",
+  "reviewer": "independent-review-PRREVIEW-LocalizationOfDGCategories~1",
+  "head": "2cf7cb8b49d8c180a80543bd8237728d1d2a86f4",
+  "pr": 3788,
+  "folder": "LocalizationOfDGCategories",
+  "date": "2026-12-05",
+  "findings": 4,
+  "blocking": 4,
+  "corrections": 9,
+  "format_notes": 3,
+  "notes": "Full review. Seeded sample (0.1, 1.2, 1.3, 2.2, 2.4, 3.4, 4.2, 4.5, 5.2, 5.4, 5.5, 6.1, 6.2, 6.3, 6.4) checked against BCL arXiv v3, Toen arXiv v7, Drinfeld arXiv v7, Schwede-Shipley arXiv v1, Pauksztello and Nicolas-Saorin arXiv v1, BIK; 70 locators read. Balmer 2010 not legally readable (outside sample). Suggested.lean elaborates with only sorry warnings; #check @ of all 13 declarations: two graded-Ore defs lost [GradedRing] and are sorry'd data (R01); repaired statements elaborate. One-tactic probes run; Tau Ceti approximation lemmas give two section-5.1 statements in three lines (C01). All 31 Mathlib and 33 Tau Ceti names of the README resolve at the pins (23 Tau Ceti modules built). Dependency check: 22 roadmaps, 96 edges, 0 problems. Overlap check against DGAInfinity, StablePeriodicCurved, RationalHomotopyModels, HopfologicalAlgebra, NoncommutativeAndEquivariantIwasawa (main) and the ModelCategoryTheory and InfinityCategoryTheory families and RealizationAndSimpleMindedCollections (open): no shared ownership. Automatic checks: sorry-in-def and import hits real (R01, N01), PR-number hits real (N02), two TeX hits are false positives (wrapped code spans).",
+  "text": "96f68777fb557aeb"
+ }
+}
