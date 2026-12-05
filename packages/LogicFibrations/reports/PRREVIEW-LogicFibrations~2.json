@@ -1,0 +1,16 @@
+{
+ "review": {
+  "status": "needs_changes",
+  "reviewer": "independent-review-PRREVIEW-LogicFibrations~2",
+  "head": "5e48f3c5fadcc3a438033db1432bd0def4c0d3ed",
+  "pr": 3576,
+  "folder": "LogicFibrations",
+  "date": "2026-12-05",
+  "findings": 2,
+  "blocking": 2,
+  "corrections": 0,
+  "format_notes": 3,
+  "notes": "Full re-review. Previous R01, C01-C05, N01-N02 all repaired. R01 (P2): reindexing functors, coherence isomorphisms and the pseudofunctor of fibres are owned by FunctorOfPoints 1.1-1.2 on main and are planned again in 0.1-0.2. R02 (P2): Lawvere's theorem 3.3 is statable in Suggested.lean with existing definitions (probe elaborated) but the docstring calls it not statable. Adversarial pass over all sampled targets (0.2, 0.3, 1.1-1.3, 2.1, 2.4, 2.6, 3.1, 3.4, 4.1, 4.2, 5.4, 6.1, 6.5) and headlines: all statements and Checks true. Suggested.lean elaborates with four sorry warnings, all theorems; one-tactic probe closes none. Dependency check: 0 problems. Automatic checks all passed. No cited source readable legally (Jacobs 1999, Lawvere 1970): 0 of 44 locators checked against text; Jacobs's section numbers corroborated only through citations in cached arXiv:2608.00913v2.",
+  "text": "5181e4005700614c"
+ }
+}
