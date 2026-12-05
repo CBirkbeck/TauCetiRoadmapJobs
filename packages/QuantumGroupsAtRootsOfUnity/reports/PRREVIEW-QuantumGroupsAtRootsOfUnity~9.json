@@ -1,0 +1,16 @@
+{
+ "review": {
+  "status": "needs_changes",
+  "reviewer": "independent-review-PRREVIEW-QuantumGroupsAtRootsOfUnity~9",
+  "head": "d325e48ec512c5079e0c2841926377589adb9a76",
+  "pr": 3300,
+  "folder": "QuantumGroupsAtRootsOfUnity",
+  "date": "2026-12-05",
+  "findings": 4,
+  "blocking": 4,
+  "corrections": 4,
+  "format_notes": 3,
+  "notes": "Full review. Findings: R01 overview's 'non-semisimple' and 'fusion exactly when G is semisimple' fail at q = ±1 in characteristic 0 (9.2, 3.2); R02 0.3 'finite iff semisimple' fails for the empty alcove (GL3, l = 2); R03 0.2 'W_l fixes X^W pointwise' is false (s_i.0 = -alpha_i); R04 the q = 1 statements on good filtrations and tilting modules are owned on main by LanglandsParameterStacks 4.1 and SheafTheoreticSmithTheory 3.3-3.4, uncited, and 7.3's Kempf vanishing has no named owner. Seeded sample of 15 targets checked: 35 source locators read in Sawin, Rowell, Andersen-Stroppel-Tubbenhauer, Andersen-Stroppel, Etingof-Ostrik, Ostrik, Andersen 2017, McGerty, none wrong; Lusztig 1993, Jantzen 1987, Jantzen 1996, Ringel, Andersen 1992, Barrett-Westbury not readable. 42 library names located at the pins, 31 cross-roadmap citations resolved. Dependency check: 0 problems. Suggested.lean elaborates with 16 sorry warnings only; one-tactic probe closes none. Automatic checks: one failed (pull-request number in the README), confirmed as a format note; none set aside.",
+  "text": "a10ba2224e50a816"
+ }
+}
