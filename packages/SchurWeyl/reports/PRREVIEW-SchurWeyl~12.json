@@ -1,0 +1,16 @@
+{
+ "review": {
+  "status": "needs_changes",
+  "reviewer": "independent-review-PRREVIEW-SchurWeyl~12",
+  "head": "0605cd21a35efe6c0fff4d3d0e628ae3831684d6",
+  "pr": 3794,
+  "folder": "RepresentationTheory/SchurWeyl",
+  "date": "2026-12-05",
+  "findings": 5,
+  "blocking": 5,
+  "corrections": 9,
+  "format_notes": 5,
+  "notes": "review of the change against main: 742 changed lines since 2b467e2. Checked the new Layer 10 (sections 10.1-10.8), its 35 Lean declarations (#check of each, one-tactic probe, elaboration: 39 sorry warnings, no error), and the edited overview, guide, consumer, scope and contract text. Seeded sample: 10.3, 10.6 and 10.7 fall in the changed text; Goldman 2009 (section 5.1) and DKSW (Theorems 4.10, 4.16) were read, and Procesi 1976/1984, Razmyslov, Sibirskii, Culler-Shalen, Donkin, Magnus and Domokos-Kuzmin-Zubkov had no legal copy; the twelve seeded targets in Layers 4-9 lie in untouched, unaffected text. Fricke and GL_2 triple identities computed on random integer triples, all Checks recomputed. Findings: duplication of NonabelianLevelStructures 5.1 integral_trace_coordinates, two dependency cycles through 10.7/10.8, an unowned good filtration in 10.8 step 5, a sigma/sigma-inverse error in the 10.2 sketch, a false 10.5 Check. Dependency check: 0 problems. Automatic checks: PR-number hits real (format note); Nonempty names and the unresolved partitionEquivYoungDiagram are real and in untouched text. Previous review's findings concerned PR 3027's section 8.4 (absent here) or untouched text (restated).",
+  "text": "9c4a0ee853c76086"
+ }
+}
