@@ -1,0 +1,16 @@
+{
+ "review": {
+  "status": "accepted",
+  "reviewer": "independent-review-PRREVIEW-DoubleCategoricalQuantification~2",
+  "head": "c072ccea12173d4d3f01779dfd95cde56c16d2f8",
+  "pr": 3577,
+  "folder": "DoubleCategoricalQuantification",
+  "date": "2026-12-05",
+  "findings": 0,
+  "blocking": 0,
+  "corrections": 4,
+  "format_notes": 2,
+  "notes": "Full re-review. Both findings of the previous review are repaired (Mathlib's SetRel and Relation.Map operators cited and no longer restated; running example replaced by the roadmap's own). Seeded sample 0.4, 1.2, 1.3, 1.4, 2.1, 2.2, 2.3, 3.1, 3.2, 3.3, 3.4, 4.1, 4.2, 4.4, 5.3 and all other sections recomputed, with values in the adversarial table; all 47 citations of La26 (arXiv v2) checked against the text, plus HN Lemma 4.1.9, Pa A.6 and A.7, Sh Theorem 4.1; Al, LP, Pa23, La22 and the non-open texts not opened. Mathlib declarations of the contract opened at the pin; supplier sections resolved at the five open heads. Dependency check: 0 problems. Suggested.lean elaborates with no warning and no sorry; no headline is statable at the pins and the docstring says so. Automatic checks: one TeX-syntax hit set aside as a false positive (a fenced block inside a list). Small corrections: three statements of 2.2 and 3.2 already targets of DoubleCategoriesOfRelations 1.2 and 2.1; depProd is Set.kernImage (Prod.map f g) up to currying; every theorem of Suggested.lean is proved in the file; one sentence of the description. Two format notes.",
+  "text": "5cc2e7dd23f1b879"
+ }
+}
