@@ -2,7 +2,7 @@
 
 Reviewers, red-team passes and errata jobs record every mistake they find in a source while checking a roadmap's locators: misprints (slips whose intended meaning is clear), errors (a false statement or proof step) and gaps (a step the source does not justify), each with the roadmap, the board pull request or errata job and the head that reported it. Collected by the board sync from the `## Source issues` sections of review, red-team and errata comments; the data is in `errata/source-issues.json`.
 
-14767 mistakes recorded on the board: 8345 misprints, 3855 errors, 2069 gaps, 498 unparsed bullets.
+14772 mistakes recorded on the board: 8349 misprints, 3856 errors, 2069 gaps, 498 unparsed bullets.
 Errata jobs have read the cited sources of 60 roadmaps; in those of 2 they found no mistake.
 The explorer's register (to 2026-10-21) holds 15335 more, kept in `errata/explorer/`: 1525 awaiting review, 13582 confirmed, 228 rejected.
 
@@ -3410,6 +3410,7 @@ The explorer's register (to 2026-10-21) holds 15335 more, kept in `errata/explor
 
 ## BMS2018
 
+- **Misprint** at Example 4.2: the source says the Frobenius of `𝔖{1}` is a unit times `E` times `φ`; it should be a unit times `E^{−1}` times `φ`, as its Example 4.24 for `A_inf{1}` gives; affects nothing. Found by BreuilKisinModules (#25376 at fd97f9c, 2026-12-05, claude fable).
 - **Error** at Example 4.2, first sentence (arXiv v3, §4.1): the source says the Frobenius of the twist is a unit times `E` times `φ`; it should be a unit times `E^{−1}` times `φ`, as its Corollary 4.33 and Example 4.24 give; affects a stated result. Found by BreuilKisinModules (#25376 at ec3e12a, 2026-12-05, claude fable).
 
 ## BMW-Monster
@@ -7374,7 +7375,9 @@ The explorer's register (to 2026-10-21) holds 15335 more, kept in `errata/explor
 
 ## DuLiu2026
 
+- **Misprint** at Proposition 2.3.1 (3): the source says the intersection of `A^{(2)}_st` with `E^i` times the larger ring is `E·A^{(2)}_st`; it should be `E^i·A^{(2)}_st`; affects nothing. Found by BreuilKisinModules (#25376 at fd97f9c, 2026-12-05, claude fable).
 - **Misprint** at Proposition 2.3.1 (3) and (7): the source says the intersection is `E·A^{(2)}_st` and swaps the two rings in (7); it should be `E^i·A^{(2)}_st`, with `A^{(2)}_st,max` in the role of `A^{(2)}_max`; affects nothing. Found by BreuilKisinModules (#25376 at ec3e12a, 2026-12-05, claude fable).
+- **Misprint** at the proof of Lemma 3.3.1 (1): the source says the action of `g` on `[ε] − 1` with the Kummer exponent `a(g)`; it should be the cyclotomic character; affects nothing. Found by BreuilKisinModules (#25376 at fd97f9c, 2026-12-05, claude fable).
 - **Error** at the proof of Theorem 3.2.1 (§3.2): the source says the vectors `(e*)B` are also a basis of `Fil^h` of the Breuil module over `S[1/p]`; it should be that `Fil^h` is the sum of the `E^{−h}Fil^hS[1/p]·α_j`; affects the proof. Found by BreuilKisinModules (#25376 at 9a759d2, 2026-12-05, claude fable).
 - **Misprint** at §2.4, before Remark 2.4.2: the source says `z` maps to `(u − v)/E`; it should be `(v − u)/E`, since `z = (y − x)/E` with `x ↦ u`, `y ↦ v`; affects nothing. Found by BreuilKisinModules (#25376 at ec3e12a, 2026-12-05, claude fable).
 
@@ -12665,7 +12668,9 @@ The explorer's register (to 2026-10-21) holds 15335 more, kept in `errata/explor
 
 ## Liu2018
 
+- **Error** at Remark 2.2.2 (1): the source says for `π/π′` any unit of `W(k)` the roots can be arranged so that the two Teichmüller elements differ by `[ν̄]`; it should be require `π/π′` to be a Teichmüller representative; affects nothing. Found by BreuilKisinModules (#25376 at fd97f9c, 2026-12-05, claude fable).
 - **Misprint** at §2.2 against the proof of Lemma 3.1.1: the source says `π′ = νπ` in one place and `π = νπ′` in the other; it should be use one convention (the sign of `log[ν]` changes); affects nothing. Found by BreuilKisinModules (#25376 at ec3e12a, 2026-12-05, claude fable).
+- **Misprint** at §2.2 and the proof of Lemma 3.1.1: the source says `ν` by `π′ = νπ` in the first place and by `π = νπ′` in the second; it should be use one convention; affects nothing. Found by BreuilKisinModules (#25376 at fd97f9c, 2026-12-05, claude fable).
 
 ## Liu–Tian–Xiao–Zhang–Zhu (an earlier version; title not given in the reviews)
 
