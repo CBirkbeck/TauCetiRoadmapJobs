@@ -1,0 +1,16 @@
+{
+ "review": {
+  "status": "needs_changes",
+  "reviewer": "independent-review-PRREVIEW-QuantumGroupsAtRootsOfUnity~11",
+  "head": "16258cd857874294fa8c51db51dfc2194ac22ef3",
+  "pr": 3300,
+  "folder": "QuantumGroupsAtRootsOfUnity",
+  "date": "2026-12-05",
+  "findings": 1,
+  "blocking": 1,
+  "corrections": 3,
+  "format_notes": 0,
+  "notes": "Full review. All findings, corrections and notes of the previous review (d325e48) are repaired. Seeded sample (0.2, 1.6, 1.7, 3.4, 4.2, 4.3, 5.1, 5.3, 5.5, 6.4, 7.1, 8.4, 9.2, 9.3, 10.2) checked; 21 source locators read this round (Hodge-Karuppuchamy-Scott, Ryom-Hansen, Bao-Wang, Bao-Song, Lan, Andersen 2017 and 2018, Andersen-Stroppel-Tubbenhauer); Lusztig 1993, Jantzen 1987 and Andersen 2003 not readable. Automatic checks all passed; dependency check 0 problems; Suggested.lean elaborates with 14 sorry warnings only; one-tactic probe closes none of the 14; no change outside the folder. One finding (P2): the Kempf-vanishing route of 7.1 uses Kashiwara's Demazure theorem, attributed to KacMoodyPartII, which excludes Demazure crystals.",
+  "text": "ee2c4a4ea3bb1942"
+ }
+}
