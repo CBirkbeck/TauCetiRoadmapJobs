@@ -1,0 +1,16 @@
+{
+ "review": {
+  "status": "needs_changes",
+  "reviewer": "independent-review-PRREVIEW-NonsymmetricTannakaReconstruction~1",
+  "head": "37f6c5212dd0e2b2b4439516ff5bbe0d6ca120a0",
+  "pr": 3786,
+  "folder": "NonsymmetricTannakaReconstruction",
+  "date": "2026-12-05",
+  "findings": 7,
+  "blocking": 7,
+  "corrections": 9,
+  "format_notes": 3,
+  "notes": "Full review. Seeded sample of 15 targets checked: 31 locators verified in EGNO (author's final version) and Deligne-Milne (Milne's text); Radford 1985, Takeuchi 1971, Schauenburg 1996 and Ulbrich 1989 not legally readable. Adversarial table with computed values over every Lean declaration and the sampled targets. Dependency check: 0 problems. Suggested.lean elaborates with sorry only; two probe statements show the monoidal fiber comparison is statable at the pins. Automatic checks: only the import-form rules failed (format note), plus an expected merge-order placement message. Findings: graded reconstruction false without k-linearity (P1); Lean statements weaker than the README; right-duals hypothesis missing in 7.1 and the summary; false Check in 4.2 over R; duplication of MotivesAndAlgebraicCycles 6.6 and of pinned Tau Ceti/Mathlib results in Layer 0; statable braided headline absent.",
+  "text": "f9c1a84bc214371c"
+ }
+}
