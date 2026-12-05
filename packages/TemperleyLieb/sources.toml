@@ -90,3 +90,42 @@ status = "certified"
 accessed = "2026-11-20"
 version_note = "arXiv v2"
 cited_for = ["Conventions", "3.5", "3.6"]
+
+[[source]]
+id = "cautis-kamnitzer-morrison-webs"
+authors = "Sabin Cautis, Joel Kamnitzer, Scott Morrison"
+title = "Webs and quantum skew Howe duality"
+year = 2012
+venue = "Mathematische Annalen, October 2014, Volume 360, Issue 1-2, pp. 351-390"
+doi = "10.1007/s00208-013-0984-4"
+arxiv = "1210.6437v4"
+locator_scheme = "theorem"
+locator = "Sections 1.1, 2.1-2.2; Theorem 3.3.1"
+url = "https://arxiv.org/abs/1210.6437v4"
+fetched_from = "https://arxiv.org/pdf/1210.6437v4"
+fetched_at = "2026-12-05T18:48:26Z"
+sha256 = "2340650e6f610ee6a8c5ba9eb6f6410629665f01619131652cc079483f5124d2"
+licence_class = "open-repository"
+status = "certified"
+accessed = "2026-12-05"
+version_note = "arXiv v4"
+cited_for = ["Scope and ownership"]
+
+[[source]]
+id = "egno-tensor-categories"
+authors = "Pavel Etingof, Shlomo Gelaki, Dmitri Nikshych, Victor Ostrik"
+title = "Tensor categories"
+year = 2015
+venue = "Mathematical Surveys and Monographs 205, American Mathematical Society"
+doi = "10.1090/surv/205"
+locator_scheme = "theorem"
+locator = "Example 2.3.8; equation (2.34); Exercise 8.4.3 with equations (8.11); Theorem 8.4.9"
+url = "https://math.mit.edu/~etingof/egnobookfinal.pdf"
+fetched_from = "https://math.mit.edu/~etingof/egnobookfinal.pdf"
+fetched_at = "2026-12-05T18:48:39Z"
+sha256 = "a40d076197b666d8b3b231ac59748a95f9b311d49ce57f4024c0da8308796db3"
+licence_class = "author-page"
+status = "certified"
+accessed = "2026-12-05"
+version_note = "authors' final version, posted with the publisher's permission; numbering as in the published book"
+cited_for = ["8.3"]

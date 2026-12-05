@@ -1,0 +1,16 @@
+{
+ "review": {
+  "status": "needs_changes",
+  "reviewer": "independent-review-PRREVIEW-TemperleyLieb~6",
+  "head": "4e43a01dccf7566ab42e24a0fc71d04e0213810c",
+  "pr": 3796,
+  "folder": "TemperleyLieb",
+  "date": "2026-12-05",
+  "findings": 1,
+  "blocking": 1,
+  "corrections": 7,
+  "format_notes": 4,
+  "notes": "review of the change against main: 547 changed lines since 2b467e2. Checked every Layer 8 statement and the three new Suggested.lean theorems by computation: the pairing (eta, omega) and its snakes; the spin model at q = 1 (cup -eta, cap -omega, generator sigma - 1); f3 against the symmetrizer; the Pluecker relation; the sign 3-cocycle and both hexagons for (sign, i^ab); the B-form J-conjugation; the GL2 and PGL2 gradings. Resolved all 39 new TauCeti names and the cited Mathlib names at the pins. Resolved the cross-roadmap citations: TemperleyLiebOperatorAlgebras 2.1, SchurWeyl Layer 8 and 9.3, ReductiveGroups 10B, QuantumGroupsAtRootsOfUnity 10.2, AnnularKhovanovHomology 4.3, KhovanovArcAlgebras 5.5. Seeded sample: 8.1, 8.7, 8.8 fall in the change and carry no locator; the others are untouched. Read Cautis-Kamnitzer-Morrison (arXiv) for the 8.10 attribution. Automatic checks all passed except the pull-request-number scan (real, a format note); depcheck 0 problems; Suggested.lean elaborates with eight sorry warnings only, and one-tactic probes close none of the new theorems. Finding R01: the strong monoidal forgetful functor of FGComoduleCat and the monoidal corestriction are also targets of the open NonsymmetricTannakaReconstruction Layer 0.1. Seven small corrections and four format notes, two of them on untouched text carried from the previous review.",
+  "text": "c8c2f4e7cfc9e352"
+ }
+}
