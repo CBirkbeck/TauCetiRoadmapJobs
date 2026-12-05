@@ -1,0 +1,97 @@
+schema = "tauceti-roadmap-sources/v1"
+roadmap = "Gl2LinkHomologyFunctoriality"
+
+[[source]]
+id = "etw"
+authors = "Michael Ehrig, Daniel Tubbenhauer, Paul Wedrich"
+title = "Functoriality of colored link homologies"
+year = 2017
+venue = "Proceedings of the London Mathematical Society 117-5 (2018), 996-1040"
+doi = "10.1112/plms.12154"
+arxiv = "1703.06691v2"
+locator_scheme = "theorem"
+locator = "Lemma 3.13"
+url = "https://arxiv.org/abs/1703.06691v2"
+fetched_from = "https://arxiv.org/pdf/1703.06691v2"
+fetched_at = "2026-12-05T12:21:37Z"
+sha256 = "bf04543df875ea13566383c4aff65fe8c326506ea6d60454278d51a486493e02"
+licence_class = "open-repository"
+status = "certified"
+accessed = "2026-12-05"
+version_note = "arXiv v2"
+cited_for = ["4.2"]
+
+[[source]]
+id = "bn"
+authors = "Dror Bar-Natan"
+title = "Khovanov's homology for tangles and cobordisms"
+year = 2004
+venue = "Geom. Topol. 9 (2005) 1443-1499"
+doi = "10.2140/gt.2005.9.1443"
+arxiv = "math/0410495v2"
+locator_scheme = "theorem"
+locator = "Lemmas 8.7-8.9"
+url = "https://arxiv.org/abs/math/0410495v2"
+fetched_from = "https://arxiv.org/pdf/math/0410495v2"
+fetched_at = "2026-12-05T12:21:50Z"
+sha256 = "7e8d5aad36eb62256206da2690cf3b59655793dab75d78e6229aeb62774cc6b1"
+licence_class = "open-repository"
+status = "certified"
+accessed = "2026-12-05"
+version_note = "arXiv v2"
+cited_for = ["5.3"]
+
+[[source]]
+id = "bla"
+authors = "Christian Blanchet"
+title = "An oriented model for Khovanov homology"
+year = 2014
+venue = "Journal of Knot Theory and Its Ramifications Vol. 19, N. 2 (2010) 291-312"
+arxiv = "1405.7246v1"
+locator_scheme = "theorem"
+locator = "Theorem 4.2"
+url = "https://arxiv.org/abs/1405.7246v1"
+fetched_from = "https://arxiv.org/pdf/1405.7246v1"
+fetched_at = "2026-12-05T12:21:55Z"
+sha256 = "e15c18a500c8e3b1e6de6075714e7e62aac3814ab61b4f6316e6724a5c6161f9"
+licence_class = "open-repository"
+status = "certified"
+accessed = "2026-12-05"
+version_note = "arXiv v1"
+cited_for = ["4.2"]
+
+[[source]]
+id = "qr"
+authors = "Hoel Queffelec, David E. V. Rose"
+title = "The $\\mathfrak{sl}_n$ foam 2-category: a combinatorial formulation of Khovanov-Rozansky homology via categorical skew Howe duality"
+year = 2014
+arxiv = "1405.5920v1"
+locator_scheme = "theorem"
+locator = "Proposition 4.11"
+url = "https://arxiv.org/abs/1405.5920v1"
+fetched_from = "https://arxiv.org/pdf/1405.5920v1"
+fetched_at = "2026-12-05T12:22:05Z"
+sha256 = "26d7326763166b6eed640e0bd07682bf14e8e498adbef9021ec988a0ba46e83c"
+licence_class = "open-repository"
+status = "certified"
+accessed = "2026-12-05"
+version_note = "arXiv v1"
+cited_for = ["3.1"]
+
+[[source]]
+id = "mww"
+authors = "Scott Morrison, Kevin Walker, Paul Wedrich"
+title = "Invariants of 4-manifolds from Khovanov-Rozansky link homology"
+year = 2019
+arxiv = "1907.12194v3"
+locator_scheme = "theorem"
+locator = "Theorem 1.1"
+url = "https://arxiv.org/abs/1907.12194v3"
+fetched_from = "https://arxiv.org/pdf/1907.12194v3"
+fetched_at = "2026-12-05T12:22:10Z"
+sha256 = "889b089469d6e12c42fea3770b2c3bb3de354bbc190cbc91bf5c39dbbd76e78c"
+licence_class = "open-repository"
+status = "certified"
+accessed = "2026-12-05"
+version_note = "arXiv v3"
+cited_for = ["8.1-8.3"]
