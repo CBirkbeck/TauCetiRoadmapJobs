@@ -123,9 +123,10 @@ normalisations of the literature.
 
 A `G_∞`-lattice `T` **has finite `E`-height** when `T ≅ T(𝔐)` for some Breuil–Kisin module `𝔐`. The
 notion allows poles: `T` has it exactly when some twist `T(−n)`, `n ≥ 0`, is `T(𝔑)` for an effective
-`𝔑`, which is finite `E`-height in the sense of Gao 2023, Definition 1.1.15, and of
-FiniteFlatGroupsAndIntegralPadicHodgeTheory §R07.4.12; so `ℤ_p(1) = T(𝔖{1})` has finite `E`-height here
-but not in that effective sense. Prove
+`𝔑`, which is finite `E`-height in the sense of Gao 2023, Definition 1.1.15; in the contravariant sense
+of FiniteFlatGroupsAndIntegralPadicHodgeTheory §R07.4.12 it says that `T(−n)^∨ = V_𝔖(𝔑)` has finite
+`E`-height. So `ℤ_p(1) = T(𝔖{1})` has finite `E`-height here but not in Gao's effective sense, while in
+the sense of §R07.4.12 it is `ℤ_p(1) = V_𝔖(𝔖{−1})` that has `E`-height `1`. Prove
 that the étale realisation `𝔐 ↦ T(𝔐)`, from Breuil–Kisin modules to `G_∞`-lattices, is fully
 faithful, so that such an `𝔐`, written `𝔐(T)`, is unique up to unique isomorphism and functorial in
 `T` (Bhatt–Scholze, Theorem 7.2; Kisin 2006, Proposition 2.1.12, on effective modules; Gao 2023,
@@ -307,9 +308,9 @@ of `𝔖`, because `ι` is a local homomorphism. *Needs:* 1.1, 1.3; FiniteFlatGr
   `ι₀(𝔖)[1/ι₀(E)]·(1 + [π♭]^{1/p})`, and `N ≠ 𝔖`.
 - Hypothesis (i) asks for pointwise fixedness; stability under `G_∞` is not enough. Let `k` be finite,
   `a ∈ ℤ_p^×` not a root of unity, and `x ∈ W(k̄)^× ⊂ A_inf` with `φ(x) = ax` (Lang's theorem). For
-  `T = ℤ_p` and `ι = ι₀`, `N = ι₀(𝔖)·x` is free of rank one, `(φ ⊗ 1)(N) = N` and `A_inf·N = A_inf`;
-  `G_∞` acts on `x` through `Gal(k̄/k)`, by scalars `a^{fν} ∈ ℤ_p^×` (`|k| = p^f`, `ν ∈ Ẑ`), so `N` is
-  `G_∞`-stable. But `N ≠ ι₀(𝔖)`: otherwise `x ∈ ι₀(𝔖) ∩ W(k̄) = W(k)`, whereas
+  `T = ℤ_p` and `ι = ι₀`, `N = ι₀(𝔖)·x` is free of rank one, `(φ ⊗ 1)(N)` spans `N` over `ι₀(𝔖)` and
+  `A_inf·N = A_inf`; `G_∞` acts on `x` through `Gal(k̄/k)`, by scalars `a^{fν} ∈ ℤ_p^×` (`|k| = p^f`,
+  `ν ∈ Ẑ`), so `N` is `G_∞`-stable. But `N ≠ ι₀(𝔖)`: otherwise `x ∈ ι₀(𝔖) ∩ W(k̄) = W(k)`, whereas
   `φ^f(x) = a^f x ≠ x`.
 
 ### 2.2 Recognition over `A_inf` by de Rham lattices
@@ -445,22 +446,35 @@ Let `𝓜 = 𝒪 ⊗_𝔖 𝔐` with Kisin's operator `N_∇` over `−uλ d/du`
   compatible with Kisin's identification of `D` with `𝓜/u𝓜` (Liu 2008, Corollary 3.2.3 and §3.4;
   Liu 2018, Theorem 2.3.2 (1); Du–Liu, §3.1 (2)–(3));
 - (c) with `φ_𝔐(e) = eA` in a basis `e` of `𝔐` and `AB = E^h` (`B` over `𝔖`), the vectors
-  `(1 ⊗ e)B` form an `𝔖`-basis of `Fil^h(𝔖 ⊗_{φ,𝔖} 𝔐) = {x : (1 ⊗ φ_𝔐)(x) ∈ E^h𝔐}` and an
-  `S_{K₀}`-basis of `Fil^h 𝒟_𝔐` (Du–Liu, proof of Theorem 3.2.1).
+  `α = (1 ⊗ e)B` form an `𝔖`-basis of `Fil^h(𝔖 ⊗_{φ,𝔖} 𝔐) = {x : (1 ⊗ φ_𝔐)(x) ∈ E^h𝔐}` and lie in
+  `Fil^h 𝒟_𝔐`; every `x ∈ 𝒟_𝔐` is uniquely `Σ_j y_j α_j` with `y_j ∈ E^{−h}S_{K₀}`, and `x` lies in
+  `Fil^h 𝒟_𝔐` if and only if every `y_j` lies in `E^{−h}Fil^h S_{K₀}` (Du–Liu, proof of Theorem 3.2.1,
+  which also calls `α` an `S_{K₀}`-basis of `Fil^h 𝒟_𝔐`; the second Check below shows that it is not).
 
 *Proof route.* (a): `det φ` divides `φ(E)^{hd}`, a unit times a power of `p` in `S`; Griffiths
 transversality from `E·(1 ⊗ φ)(N x) = (c₀p/φ(λ))·N_∇((1 ⊗ φ)(x))` and the division property
 `E^j x ∈ Fil^{i+j} ⟹ x ∈ Fil^i` (Liu 2008, Lemma 3.2.2, through `S ⊂ B⁺_dR`). (b): Kisin's
 `φ`-equivariant `ξ : D ⊗ 𝒪_{[0,r)} ≅ φ*𝓜 ⊗ 𝒪_{[0,r)}` (§R07.4.6, Kisin's Lemma 1.2.6) extends to
 `S_{K₀}`, which contains `𝒪_{[0,r)}` for `p^{−1/((p−1)e)} < r < p^{−1/(pe)}` (Liu 2008, (3.1.1)); the
-filtrations agree by 3.1. *Needs:* 1.2; 3.1; FiniteFlatGroupsAndIntegralPadicHodgeTheory §§R07.4.6,
-R07.4.10, R07.4.13.
+filtrations agree by 3.1. (c): `BA = AB = E^h`, so `Av ∈ E^h𝔖^d` exactly when `v ∈ B𝔖^d`; for
+`x = (1 ⊗ e)v` the coordinates on `α` are `y = E^{−h}Av`, and `(1 ⊗ φ_𝔐)(x) = eAv` lies in
+`Fil^h S_{K₀} ⊗_𝔖 𝔐` exactly when `y` has entries in `E^{−h}Fil^h S_{K₀}`. *Needs:* 1.2; 3.1;
+FiniteFlatGroupsAndIntegralPadicHodgeTheory §§R07.4.6, R07.4.10, R07.4.13.
 
 **Checks.**
 
 - `T = ℤ_p(−1)`, `𝔐 = 𝔖{−1}` with `φ(e) = c^{−1}Ee`: `Fil¹𝒟_𝔐 = 𝒟_𝔐` because `E ∈ Fil¹S`, and
   `Fil²𝒟_𝔐 = Fil¹S_{K₀}·(1 ⊗ e)` by the division property, matching 3.1, *Checks*, for the jump at `1`
-  of `D_st(ℚ_p(−1))`.
+  of `D_st(ℚ_p(−1))`. Read with `h = 2`, (c) agrees: `α = cE·(1 ⊗ e)`, and `s·(1 ⊗ e)` has coordinate
+  `s/(cE)`, which lies in `E^{−2}Fil²S_{K₀}` exactly when `s ∈ Fil¹S_{K₀}`.
+- `α` need not span `Fil^h 𝒟_𝔐` over `S_{K₀}`. For `T = ℤ_p ⊕ ℤ_p(−1)` and `h = 1`, `A = diag(1, c^{−1}E)`,
+  `B = diag(E, c)` and `Fil¹𝒟_𝔐 = Fil¹S_{K₀}·(1 ⊗ e₁) ⊕ S_{K₀}·(1 ⊗ e₂)`, while `α` spans
+  `E·S_{K₀}·(1 ⊗ e₁) ⊕ S_{K₀}·(1 ⊗ e₂)`. The two differ: every element of `S` is uniquely `Σ_j b_j E^j/j!`
+  with `b_j ∈ W[u]` of degree `< e` and `b_j → 0`; `f = Σ_{m≥0} p^{⌊m/2⌋}E^{p^m}/(p^m)!` lies in `Fil¹S`,
+  but `f = Eg` would give `g` the coefficient `p^{⌊m/2⌋−m}` at `j = p^m − 1`, unbounded denominators, so
+  `f ∉ E·S_{K₀}`. The criterion of (c) gives the right module: `x₁(1 ⊗ e₁) + x₂(1 ⊗ e₂)` has coordinates
+  `y₁ = x₁/E`, `y₂ = x₂/c`; `y₁ ∈ E^{−1}Fil¹S_{K₀}` says `x₁ ∈ Fil¹S_{K₀}`, and `y₂ ∈ E^{−1}Fil¹S_{K₀}`
+  holds for every `x₂ ∈ S_{K₀}`.
 - `T = ℤ_p`: `𝔐 = 𝔖` and `N_∇ = −uλ d/du` kills `1`, so `N(s ⊗ 1) = N(s) ⊗ 1` and `𝒟_𝔐 = 𝒟(K₀)`.
 
 ### 3.3 The Galois action on `A_cris ⊗ 𝒟` and the semistable comparison
@@ -474,7 +488,8 @@ Assume `T` is `G_K`-stable. Prove:
 - (b) the composite `A_cris ⊗_S 𝒟(D) ≅ (A_cris ⊗_{𝔖,ι₁} 𝔐)[1/p] ↪ T ⊗ B⁺_cris`, of `ι_S` (3.2) and of
   the inclusion `M₁(T) ⊆ A_inf ⊗ T` (1.3 (c) with `φ` applied: `M₁(T) = A_inf·(φ ⊗ 1)(M₀(T))`), is
   injective and `G_K`-equivariant (Liu 2018, Theorem 2.3.2 (2)–(3); Liu 2008, Lemma 5.2.1 and
-  Corollary 5.2.2; Liu 2010, (3.2.1); Du–Liu, §3.1 (5)–(6));
+  Corollary 5.2.2; Liu 2010, (3.2.1); Du–Liu, §3.1 (5)–(6), with `N` of the opposite sign, since their
+  `N_S = u·d/du`);
 - (c) hence for `g ∈ G_K` and `x ∈ 𝔖 ⊗_{φ,𝔖} 𝔐 ⊂ T ⊗ A_cris`, `g(x) = Σ_i γ_i(−log[ε(g)]) N^i(x)`;
 - (d) the image of `1 ⊗ D` under (b) is `s(D) = {Σ_n γ_n(−log[π♭]) N^n(y) : y ∈ D_st(V)} ⊂ V ⊗ B⁺_cris`,
   and `y ↦ Σ_n γ_n(−log[π♭]) N^n(y)` is a `φ`- and `N`-compatible isomorphism `D_st(V) ≅ s(D)`
@@ -642,8 +657,11 @@ descent data over `B^{(2)}`** is an étale `φ`-module `M` over `𝒪_ℰ` with 
   `(M, c) ↦ (W(C♭) ⊗_{𝒪_ℰ} M)^{φ=1}` with `G_K` acting through `c`; forgetting `c` is restriction to
   `G_∞` followed by Fontaine's equivalence;
 - (b) for `γ ∈ Ĝ` there is an evaluation `e_γ : B^{(2)} → W(L̂♭)` extending `ι^{(2)}_γ`, and the base
-  change of `c` along `e_γ` is the semilinear action of `γ` on `M` inside `W(C♭) ⊗ M ≅ W(C♭) ⊗ T`;
-  two descent data agree if and only if their evaluations at `τ` agree.
+  change of `c` along `e_γ`, an isomorphism `W(L̂♭) ⊗_{ι₀} M ≅ W(L̂♭) ⊗_{γ∘ι₀} M`, is the inverse of the
+  linearisation `a ⊗ m ↦ a·γ(m)` of the semilinear action of `γ` on `M` inside
+  `W(C♭) ⊗ M ≅ W(C♭) ⊗ T` (Du–Liu send the first of the two maps `𝔖 → A^{(2)}` through `γ`, and so
+  obtain the linearised action itself); two descent data agree if and only if their evaluations at `τ`
+  agree.
 
 *Proof route.* Laurent F-crystals on `Spf 𝒪_K` are `ℤ_p`-lattices with `G_K`-action
 (PrismaticCohomologyPartIII §7.8 (5)), and Laurent F-crystals are étale `φ`-modules over
@@ -773,19 +791,24 @@ that for every `g ∈ G_K`, acting diagonally on `W(C♭) ⊗ T`, `g(𝔐₀) �
 `T` is crystalline, `τ̃(𝔐₀) ⊆ ι_A(A^{(2)})·𝔐₀` for every lift `τ̃ ∈ G_K` of `τ` (Du–Liu, Theorem 3.2.1,
 Proposition 3.2.2 and Lemma 3.2.3).
 
-*Proof route.* Write `g(e) = eX_g` in a basis `e` of `𝔐₀`. (i) By 3.3 (c) on the basis `(1 ⊗ e)B` of
-3.2 (c) and Griffiths transversality, `g` acts on that basis by a matrix `Y_g` over `A^{(2)}_st,max[1/p]`
-(the terms `N^iγ_i(log[ε(g)])` are rewritten as `N^i E^i γ_i(log[ε(g)]/E)`, and `log[ε(g)]/E` lies in
-`A^{(2)}_st,max[1/p]`). (ii) `Aφ(X_g) = X_g g(A)` and `AB = E^h` give `E^h X_g = r^{−h}Aφ(X_g)g(B)` with
-`r = g(E)/E` a unit (4.3 (d)), so 4.2 (a) puts `X_g` over `A^{(2)}_st[1/p]`. (iii) `G_K` is
-topologically generated by `G_∞` and `τ̃`, and `X_{τ̃^{pⁿ}} → 1` in the closed subring `A^{(2)}_st` of
-`A^{(2)}_st,max`, so it suffices to treat `τ̃`. Its linearised action is a `φ`-equivariant isomorphism over
-`A^{(2)}_st[1/p]` which is the evaluation at `τ` of the descent datum over `B^{(2)}` of the étale
-`φ`-module of `T` (4.5 (b)), transported by 4.7 (c); hence `X_τ̃` has entries in
-`B^{(2)}_st ∩ A^{(2)}_st[1/p] = A^{(2)}_st`. Crystalline case: the prismatic F-crystal of `T`
-(PrismaticCohomologyPartIII §7.21) has a descent datum over `A^{(2)} = 𝔖^{(1)}` (§7.12 (5)), whose base
-change along `ι^{(2)}_τ̃ = ι_A` is the action of `τ̃` (4.5 (b)). *Needs:* 1.3, 1.4; 3.2, 3.3; 4.1–4.3,
-4.5, 4.7; PrismaticCohomologyPartIII §§7.12, 7.21.
+*Proof route.* Write `g(e) = eX_g` in a basis `e` of `𝔐₀`. (i) By 3.3 (c),
+`g(α_j) = Σ_i γ_i(−ℓ_g)N^i(α_j)` for the vectors `α = (1 ⊗ e)B` of 3.2 (c), `ℓ_g = log[ε(g)]`; write the
+term `i` as `γ_i(−ℓ_g/E)·E^iN^i(α_j)` for `i ≤ h` and as `(−ℓ_g/E)^i·γ_i(E)N^i(α_j)` for `i > h`. By
+Griffiths transversality `E^iN^i(α_j)` and `γ_i(E)N^i(α_j)` lie in `Fil^h 𝒟_𝔐`, so by 3.2 (c) their
+coordinates on `α` lie in `E^{−h}Fil^h S_{K₀}`, and in `p^{−c−h}O_max` for one `c` independent of `i`:
+through `ι_S` the `N^i(α_j)` stay in one `S`-lattice of `𝒟_𝔐` (`N` is nilpotent on `D` and `N(S) ⊆ S`),
+and `E^{−h}Fil^h S ⊆ p^{−h}O_max` because `E^{j−h}/j! = (E/p)^{j−h}·p^{j−h}/j!` with
+`v_p(p^{j−h}/j!) ≥ −h`. As `ℓ_g/E` lies in `A^{(2)}_st,max[1/p]` and its powers tend to `0` there, `g`
+acts on `α` by a matrix `Y_g` over `A^{(2)}_st,max[1/p]`. (ii) `Aφ(X_g) = X_g g(A)` and `AB = E^h` give
+`E^h X_g = r^{−h}Aφ(X_g)g(B)` with `r = g(E)/E` a unit (4.3 (d)), so 4.2 (a) puts `X_g` over
+`A^{(2)}_st[1/p]`. (iii) `G_K` is topologically generated by `G_∞` and `τ̃`, and `X_{τ̃^{pⁿ}} → 1` in
+the closed subring `A^{(2)}_st` of `A^{(2)}_st,max`, so it suffices to treat `τ̃`. Its linearised action
+is a `φ`-equivariant isomorphism over `A^{(2)}_st[1/p]` whose inverse is the evaluation at `τ` of the
+descent datum over `B^{(2)}` of the étale `φ`-module of `T` (4.5 (b)), transported by 4.7 (c); hence
+`X_τ̃` has entries in `B^{(2)}_st ∩ A^{(2)}_st[1/p] = A^{(2)}_st`. Crystalline case: the prismatic
+F-crystal of `T` (PrismaticCohomologyPartIII §7.21) has a descent datum over `A^{(2)} = 𝔖^{(1)}` (§7.12
+(5)), whose base change along `ι^{(2)}_τ̃ = ι_A` is the inverse of the linearised action of `τ̃` (4.5
+(b)). *Needs:* 1.3, 1.4; 3.2, 3.3; 4.1–4.3, 4.5, 4.7; PrismaticCohomologyPartIII §§7.12, 7.21.
 
 **Checks.**
 
@@ -1009,8 +1032,8 @@ Hodge–Tate weights in `[−h, 0]` and `O_Δ{n}` to `ℤ_p(n)`, such that (Du�
 Theorem 1.1.3 of the introduction):
 
 - (a) the value of the crystal of `T` at the Breuil–Kisin log prism is `𝔐(T)`;
-- (b) its descent datum over `A^{(2)}_st`, evaluated at `τ` (4.7 (d)), is the action of `τ` on
-  `A^{(2)}_st ⊗ 𝔐(T)` of the `(φ, Ĝ)`-module of `T` (5.4);
+- (b) its descent datum over `A^{(2)}_st`, evaluated at `τ` (4.7 (d)), is the inverse of the linearised
+  action of `τ` on `A^{(2)}_st ⊗ 𝔐(T)` of the `(φ, Ĝ)`-module of `T` (5.4);
 - (c) for crystalline `T`, the crystal of `T` is the pullback, along the functor forgetting log
   structures, of the prismatic F-crystal of `T` of PrismaticCohomologyPartIII §7.22, its descent datum
   being the base change along `A^{(2)} → A^{(2)}_st` of the descent datum over `A^{(2)}`.
@@ -1020,11 +1043,11 @@ Theorem 1.1.3 of the introduction):
 `f_γ` make `A^{(2)}_st ⊗ 𝔐` a `(φ, Ĝ)`-module: axiom (2) because `ι^{(2)}_γ` equalises the two maps for
 `γ ∈ H_K`, axiom (3) because both maps agree after reduction to `W(k̄)` (Du–Liu, Lemma 4.3.3 and §4.3);
 so `T` is semistable by 5.3. Full faithfulness: 1.1 and 4.5 (b). Essential surjectivity: for a
-semistable `T`, 5.2 and 5.4 give the `G_K`-action on `A^{(2)}_st·𝔐₀(T)`; the linearisation of `τ` is a
-descent datum over `A^{(2)}_st` by 4.7 (c)–(d), with the cocycle condition checked after the faithful
-evaluations of 4.5 (b). (c): both crystals have value `𝔐(T)` (1.4) and descent data inducing the same
-`τ`-action (5.2, crystalline case). *Needs:* 1.1, 1.4; 4.5–4.7; 5.2–5.4; 7.1, 7.2;
-PrismaticCohomologyPartIII §§7.12, 7.21, 7.22.
+semistable `T`, 5.2 and 5.4 give the `G_K`-action on `A^{(2)}_st·𝔐₀(T)`; the inverse of the
+linearisation of `τ` is a descent datum over `A^{(2)}_st` by 4.7 (c)–(d), with the cocycle condition
+checked after the faithful evaluations of 4.5 (b). (c): both crystals have value `𝔐(T)` (1.4) and
+descent data inducing the same `τ`-action (5.2, crystalline case). *Needs:* 1.1, 1.4; 4.5–4.7; 5.2–5.4;
+7.1, 7.2; PrismaticCohomologyPartIII §§7.12, 7.21, 7.22.
 
 **Checks.**
 
