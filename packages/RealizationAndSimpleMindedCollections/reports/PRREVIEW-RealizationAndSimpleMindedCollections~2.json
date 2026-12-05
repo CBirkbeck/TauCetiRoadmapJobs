@@ -1,0 +1,16 @@
+{
+ "review": {
+  "status": "needs_changes",
+  "reviewer": "independent-review-PRREVIEW-RealizationAndSimpleMindedCollections~2",
+  "head": "6d4613171bb46aa35fea79e0abaa7dd217d471a4",
+  "pr": 3787,
+  "folder": "RealizationAndSimpleMindedCollections",
+  "date": "2026-12-05",
+  "findings": 4,
+  "blocking": 4,
+  "corrections": 10,
+  "format_notes": 5,
+  "notes": "Full review of all 15 seeded targets. Sources read at their locators: Koenig-Yang, Keller (1994 and ICM 2006), Keller-Nicolas, BCKW, Klemenc, Sosnilo, Higher Algebra. No legal copy of BBD, Beilinson's Appendix, Le-Chen or Al-Nofayee (listed as not verifiable). Automatic checks: two form checks fired (pull-request numbers, imports), both real. Dependency check: 0 problems. Suggested.lean elaborates with only sorry warnings, and the one-tactic probe closes nothing. A scratch Lean proof shows the empty family is never a classical generator, which makes isSimpleMinded_of_hasLengthHeart false for the zero category. Cross-roadmap citations resolve on main and at the InfinityCategoryTheory head; no second owner was found.",
+  "text": "cd9cdf7055f383a4"
+ }
+}
