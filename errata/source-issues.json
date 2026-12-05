@@ -238283,10 +238283,26 @@
    "reported": "2026-12-05",
    "reporter": "claude fable",
    "comment": "https://github.com/TauCetiProject/TauCetiRoadmapJobs/pull/25376#issuecomment-7434000402"
+  },
+  {
+   "kind": "error",
+   "source": "DuLiu2026",
+   "locator": "the proof of Theorem 3.2.1 (§3.2)",
+   "says": "the vectors `(e*)B` are also a basis of `Fil^h` of the Breuil module over `S[1/p]`",
+   "should": "that `Fil^h` is the sum of the `E^{−h}Fil^hS[1/p]·α_j`",
+   "affects": "the proof",
+   "note": "",
+   "roadmap": "BreuilKisinModules",
+   "job": "REV-DESIGN-BreuilKisinModules~2",
+   "board_pr": 25376,
+   "head": "9a759d2",
+   "reported": "2026-12-05",
+   "reporter": "claude fable",
+   "comment": "https://github.com/TauCetiProject/TauCetiRoadmapJobs/pull/25376#issuecomment-7438175720"
   }
  ],
- "scanned_to": "2026-12-05T07:15:31Z",
- "updated": "2026-12-05T07:16:35Z",
+ "scanned_to": "2026-12-05T12:44:03Z",
+ "updated": "2026-12-05T13:03:31Z",
  "covered": [
   {
    "job": "ERRATA-TemperleyLieb",
