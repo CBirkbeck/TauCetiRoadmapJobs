@@ -1,0 +1,16 @@
+{
+ "review": {
+  "status": "needs_changes",
+  "reviewer": "independent-review-PRREVIEW-SurfaceGroupCharacterVarieties~5",
+  "head": "0262e22e16f1614ced7875fdb9a417dd45144add",
+  "pr": 3797,
+  "folder": "SurfaceGroupCharacterVarieties",
+  "date": "2026-12-05",
+  "findings": 2,
+  "blocking": 2,
+  "corrections": 8,
+  "format_notes": 3,
+  "notes": "review of the change against main: 625 changed lines since d1266a8. Checked: every identity, Check and Lean statement of the new Layer 0 recomputed (random points over F_1000003, worked examples by hand, the characteristic-2 claim of 0.5 by a rank computation over F_{2^16} with an odd-characteristic control), none false; seeded sample where it falls in the change (0.2 against Goldman2009 (2.2.8), 7.5 against Sikora2012 Example 48); Goldman2009 and MacasiebPetersenVanLuijk2011 read on arXiv, seven other new sources not readable here; merge-base record kept (7 layers, no heading removed); elaboration gives only sorry warnings (32); one-tactic probe closes 3 of 19 new theorems; dependency check reports 0 problems but misses the mutual supplier citation with TanglesLongKnotsAndSatellites (R01); NonabelianLevelStructures wrongly named a consumer (R02); previous review's C01 repaired, N01 partly; TeX scanner hits set aside as false positives, pull-request-number hits real.",
+  "text": "2b1de8d4cd81abbc"
+ }
+}
