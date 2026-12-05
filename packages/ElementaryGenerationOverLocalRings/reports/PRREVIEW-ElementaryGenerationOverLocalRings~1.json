@@ -1,0 +1,16 @@
+{
+ "review": {
+  "status": "needs_changes",
+  "reviewer": "independent-review-PRREVIEW-ElementaryGenerationOverLocalRings~1",
+  "head": "edc0bc870675b53db6bb3728e5f65334048f436f",
+  "pr": 3795,
+  "folder": "ElementaryGenerationOverLocalRings",
+  "date": "2026-12-05",
+  "findings": 5,
+  "blocking": 5,
+  "corrections": 6,
+  "format_notes": 5,
+  "notes": "Full review. Seeded sample: 0.1, 0.3, 0.4, 2.2-2.5, 3.1, 3.2, 4.1, 5.2, 5.3, 6.1, 6.2, 7.1. Most have no locator (R04). Verified Cohn 1966 section 7 (Prop. 7.3, p. 26) and Thm 6.1; Suslin 1977 Cor. 1.2, 1.4 and Lemma 1.3; Bass 1964 Thm 4.2(e); Weibel K-book III Lemmas 1.4 and 2.4 and Exercises 1.4 and 1.5. Vaserstein 1981, Klingenberg 1961 and Wilson 1972 are paywalled and not verified. Suggested.lean elaborates with only sorry warnings. Scratch probes: the iwahori closure proofs, the four absent headlines and a general-n PGL statement with its determinant clause all elaborate at the pins. Dependency check: 0 problems. Automatic checks: TeX, import and undeclared-name checks are real failures of form; the sorry-in-definition check is real (R05). Duplication found by object search against KTheoryLowDegrees 8.1/8.2, SchemeKTheoryOperations 3.6 and ClassicalArithmeticCompletion 7.27 on main (R01).",
+  "text": "1f62f7bff8e3c95d"
+ }
+}
