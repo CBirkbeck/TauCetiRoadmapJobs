@@ -1,0 +1,16 @@
+{
+ "review": {
+  "status": "accepted",
+  "reviewer": "independent-review-PRREVIEW-ModularSchurWeyl~2",
+  "head": "0290b4c9c2e759e86c09ad98f664100111c699f2",
+  "pr": 3520,
+  "folder": "ModularSchurWeyl",
+  "date": "2026-12-05",
+  "findings": 0,
+  "blocking": 0,
+  "corrections": 1,
+  "format_notes": 3,
+  "notes": "Full re-review. Previous findings R01-R03 repaired. Seeded sample (Layer 1 Check) recomputed; every statement, convention and Check recomputed with values in the adversarial table (20 rows). 14 source locators read (Benson-Doty, Doty, Krause, Jiang); Green, Murphy, Haerterich, Akin-Buchsbaum-Weyman, Kleshchev-Nakano not readable. 19 pinned declarations opened; 15 cross-roadmap sections resolved (SymmetricGroupBlocks and StratifiedAlgebras at their open heads). Automatic checks all passed; dependency check 0 problems; Suggested.lean elaborates with sorry as the only warning; one-tactic probes close nothing.",
+  "text": "dc68d64b96a826ec"
+ }
+}
