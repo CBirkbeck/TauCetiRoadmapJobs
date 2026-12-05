@@ -1,0 +1,55 @@
+schema = "tauceti-roadmap-sources/v1"
+roadmap = "BanachValuedMartingales"
+
+[[source]]
+id = "AiB1"
+authors = "Tuomas Hytönen, Jan van Neerven, Mark Veraar, Lutz Weis"
+title = "Analysis in Banach Spaces"
+year = 2016
+doi = "10.1007/978-3-319-48520-1"
+locator_scheme = "theorem"
+locator = "Chapter 3"
+url = "https://doi.org/10.1007/978-3-319-48520-1"
+licence_class = "none"
+status = "uncertified"
+version_note = "paywalled; cited by its locator without the text"
+cited_for = ["1.1"]
+
+[[source]]
+id = "Kemppainen"
+authors = "Mikko Kemppainen"
+title = "On the Rademacher maximal function"
+year = 2009
+venue = "Studia Math., 203(1):1-31, 2011"
+arxiv = "0912.3358v3"
+locator_scheme = "theorem"
+locator = "Theorem 6.2"
+url = "https://arxiv.org/abs/0912.3358v3"
+fetched_from = "https://arxiv.org/pdf/0912.3358v3"
+fetched_at = "2026-12-05T13:08:14Z"
+sha256 = "efd7ee3b885be1207143292cb7e19a8364f1b7852243abd09a5eac7898127aff"
+licence_class = "open-repository"
+status = "certified"
+accessed = "2026-12-05"
+version_note = "arXiv v3"
+cited_for = ["5.1"]
+
+[[source]]
+id = "FrizZorinKranich"
+authors = "Peter Friz, Pavel Zorin-Kranich"
+title = "Rough semimartingales and $p$-variation estimates for martingale transforms"
+year = 2020
+venue = "Ann. Probab. 51(2) (2023) 397-441"
+doi = "10.1214/22-AOP1598"
+arxiv = "2008.08897v2"
+locator_scheme = "theorem"
+locator = "Theorem 2.1"
+url = "https://arxiv.org/abs/2008.08897v2"
+fetched_from = "https://arxiv.org/pdf/2008.08897v2"
+fetched_at = "2026-12-05T13:08:21Z"
+sha256 = "03dc6ebb66b7ea0b57167dd2d72f66f2682324f7a357d86830382f84141e7d61"
+licence_class = "open-repository"
+status = "certified"
+accessed = "2026-12-05"
+version_note = "arXiv v2"
+cited_for = ["5.2"]
