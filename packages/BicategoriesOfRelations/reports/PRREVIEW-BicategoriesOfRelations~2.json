@@ -1,0 +1,16 @@
+{
+ "review": {
+  "status": "accepted",
+  "reviewer": "independent-review-PRREVIEW-BicategoriesOfRelations~2",
+  "head": "a9bcf2c4a44107dda23cc107d3e5148d151f40c8",
+  "pr": 3574,
+  "folder": "BicategoriesOfRelations",
+  "date": "2026-12-05",
+  "findings": 0,
+  "blocking": 0,
+  "corrections": 1,
+  "format_notes": 3,
+  "notes": "Full re-review. All four findings and seven minor remarks of the previous review are repaired at this head. Adversarial pass over every section (25 table rows with computed values); the full class CartesianBicategory was instantiated in Lean on the Prop model with tensor = and, with IsBicategoryOfRelations, no sorry. Sources: Gran Theorem 2.3 and Lemma 3.1 and CKWW 1.1 read at their locators; Carboni-Walters (paywalled) and Freyd-Scedrov (no legal copy) not verifiable, so the sampled targets of Layers 1-3 and 5 were checked as mathematics only. Supplier declarations opened at the Mathlib and Tau Ceti pins. Suggested.lean elaborates with 21 sorry warnings only; one-tactic probe closes none; nonempty_adjunction_iff closes by an anonymous-constructor term (C01). Dependency check: 0 problems. Automatic checks all passed; the dropped-binder lead on 32 signatures is a false positive.",
+  "text": "6aac2ddbce739114"
+ }
+}
