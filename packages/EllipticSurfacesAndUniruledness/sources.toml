@@ -1,0 +1,15 @@
+schema = "tauceti-roadmap-sources/v1"
+roadmap = "EllipticSurfacesAndUniruledness"
+
+[[source]]
+id = "stacks-0559"
+locator_scheme = "tag"
+locator = "0559"
+url = "https://stacks.math.columbia.edu/tag/0559"
+fetched_from = "https://stacks.math.columbia.edu/download/more-morphisms.pdf#nameddest=0559"
+fetched_at = "2026-12-05T15:11:13Z"
+sha256 = "59df05f5d52f453b17677398c72a51fe156367f460f6dcfdf764d9631b7c787c"
+licence_class = "open-repository"
+status = "certified"
+accessed = "2026-12-05"
+cited_for = ["2.4"]
