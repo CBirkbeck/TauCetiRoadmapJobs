@@ -1,0 +1,16 @@
+{
+ "review": {
+  "status": "accepted",
+  "reviewer": "independent-review-PRREVIEW-CartesianDoubleCategories~2",
+  "head": "f18aaa277e573b4443c76e5fd382943ac31db2fe",
+  "pr": 3573,
+  "folder": "CartesianDoubleCategories",
+  "date": "2026-12-05",
+  "findings": 0,
+  "blocking": 0,
+  "corrections": 1,
+  "format_notes": 2,
+  "notes": "Full re-review. The previous finding (theorems over a lawless structure) and its three corrections and two notes are repaired. All six theorems of Suggested.lean re-derived by hand from the laws of the class; elaboration gives six sorry warnings only; one-tactic probe closes none; elaborated types keep every binder. Seeded sample of 15 sections checked: 71 source locators read at the text in 8 sources (Al, La26, LP, Pa, Pa2, La22, HN, Ni), all resolving; GP99 not re-read. Every Equipments section cited exists at that roadmap's open head. Dependency check: 0 problems. Automatic checks all passed; the lost-binder report set aside as a false positive. Three points for the human reviewers (open supplier, two unrefereed sources, the copied carrier in Suggested.lean).",
+  "text": "20930719dc6d272f"
+ }
+}
