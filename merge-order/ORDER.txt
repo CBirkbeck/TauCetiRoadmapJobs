@@ -142,6 +142,7 @@ GeometricSatakeAndFusion
 FiniteFlatGroupsAndIntegralPadicHodgeTheoryPartII
 DiamondsAndVStacksPartII
 PrismaticCohomologyPartIV
+BreuilKisinModules
 FourManifolds
 K3Surfaces
 ArithmeticKTheory
