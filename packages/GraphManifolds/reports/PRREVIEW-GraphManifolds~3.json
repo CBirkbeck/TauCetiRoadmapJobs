@@ -1,0 +1,16 @@
+{
+ "review": {
+  "status": "needs_changes",
+  "reviewer": "independent-review-PRREVIEW-GraphManifolds~3",
+  "head": "96fb9d78dbd16800331ef9d97871a3f6adf740a6",
+  "pr": 3772,
+  "folder": "GraphManifolds",
+  "date": "2026-12-05",
+  "findings": 8,
+  "blocking": 8,
+  "corrections": 9,
+  "format_notes": 2,
+  "notes": "Full review. Seeded sample (1.3, 1.4, 2.1, 2.3, 2.6, 2.7, 3.2, 4.1, 4.2, 4.4, 5.1, 5.2, 5.6, 6.1, 6.2) checked: Hatcher locators verified (Prop. 2.1, 2.2(b), Thm 2.3, 2.6); Neumann 1981, Moser, Scott, Jankins-Neumann not readable, Neumann-Raymond and Waldhausen paywalled. Adversarial table with computed values for 27 statements. Suggested.lean elaborates with sorry-only warnings; probes: Waldhausen uniqueness statable, E8 determinant and plumbing comparison not one-tactic. Automatic checks: sorry'd def, imports and the GeometricTopologyPartII cycle are real; the TeX hit at README line 349 is a false positive (code span across a line break). Dependency check: CYCLE with GeometricTopologyPartII (and TanglesLongKnotsAndSatellites). Main findings: graph-manifold decomposition admits non-toral contact, making the JSJ headline false; relEulerNumber is sorry'd data.",
+  "text": "9da31b819807f81e"
+ }
+}
