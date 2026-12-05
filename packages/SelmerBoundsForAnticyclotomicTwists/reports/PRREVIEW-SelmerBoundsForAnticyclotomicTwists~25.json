@@ -1,0 +1,16 @@
+{
+ "review": {
+  "status": "accepted",
+  "reviewer": "independent-review-PRREVIEW-SelmerBoundsForAnticyclotomicTwists~25",
+  "head": "67bfd4d95c089790774f898c097f38c784d63917",
+  "pr": 3533,
+  "folder": "ShortGRH/SelmerBoundsForAnticyclotomicTwists",
+  "date": "2026-12-05",
+  "findings": 0,
+  "blocking": 0,
+  "corrections": 0,
+  "format_notes": 3,
+  "notes": "review of the change against main: 227 changed lines since c5393aa. Checked every changed passage: the valuation convention against all 30 uses of v (computed instances in the table), the Gauss valuation against Mathlib's Polynomial.gaussNorm and gaussNorm_mul at the pin, every citation replacing the dissolved Layer 7 of CrystallineRepresentationsAndKisinModules against the lettered statement named, the new citations of its 4.3, of NormsOfThetaLifts 4.2, of GaloisRepresentations 9.2 and Idelic 7.4, and the classes sentence of 3.1 against 4.6, 4.7 and Congruences 6.2 (c). Seeded sample: 3.3a, 4.8, 5.2, 6.1, 6.3 meet the change and were checked; the others are untouched. 7 [ShortProof] pointers read at the cited commit. Automatic checks all passed; depcheck 0 problems; Suggested.lean elaborates with no output; no change outside the family. Record against main: no heading, layer or Lean declaration removed. Previous review had no finding; its two format notes are carried.",
+  "text": "6c366c5cb49504ac"
+ }
+}
