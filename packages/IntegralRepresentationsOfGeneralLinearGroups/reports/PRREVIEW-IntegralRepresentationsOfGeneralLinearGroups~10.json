@@ -1,0 +1,16 @@
+{
+ "review": {
+  "status": "accepted",
+  "reviewer": "independent-review-PRREVIEW-IntegralRepresentationsOfGeneralLinearGroups~10",
+  "head": "8ccf5b3f1519d0aeec191351cc20fd32503be4ee",
+  "pr": 3533,
+  "folder": "ShortGRH/IntegralRepresentationsOfGeneralLinearGroups",
+  "date": "2026-12-05",
+  "findings": 0,
+  "blocking": 0,
+  "corrections": 2,
+  "format_notes": 3,
+  "notes": "review of the change against main: 251 changed lines since c5393aa. Checked the new proof routes of 2.4 (a)-(c), 4.4 (b), (c) and 5.3 (a), (b) against CompactGroups sections 0.1, 2.2, 2.3, 3.1, 4.1 and 6.2, FiniteReductiveGroups sections 5.2, 5.4 and 5.6 (b), ReductiveGroups Layer 7c and ten pinned Tau Ceti declarations, with computed instances; also the new 6.2 standard-terms paragraph against the ReductiveGroupsPartII examples, the shortened 7.1 and 7.3 routes, and the record against the merge base (no layer or lettered statement removed or changed). The seeded sample was checked where it falls in changed text (4.4, 5.2, 5.3, 7.1); Green (1955) could not be read. The worker's automatic checks all passed; gate re-run (outside-folder flags only the family's own files, a false positive); dependency check: 0 problems; Suggested.lean, unchanged and declaring nothing, elaborates with exit 0. The citations survive FiniteReductiveGroups at open pull request 3027. Two small corrections (stale Needs lines in 7.1, 7.3 and 5.3; the 5.2 remark on where the lift is used) and three format notes (two on untouched text carried from the previous review).",
+  "text": "6c366c5cb49504ac"
+ }
+}
