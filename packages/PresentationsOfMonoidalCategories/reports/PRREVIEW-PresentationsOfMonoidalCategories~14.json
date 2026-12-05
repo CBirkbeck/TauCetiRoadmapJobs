@@ -1,0 +1,24 @@
+{
+ "review": {
+  "status": "accepted",
+  "reviewer": "independent-review-PRREVIEW-PresentationsOfMonoidalCategories~14",
+  "head": "7d842341b9e5298bd2b06ddeac3175e870d33d00",
+  "pr": 3307,
+  "folder": "PresentationsOfMonoidalCategories",
+  "date": "2026-12-05",
+  "findings": 0,
+  "blocking": 0,
+  "corrections": 1,
+  "format_notes": 0,
+  "notes": "incremental re-review of 11 changed lines since 8e4ad79. Checked: the previous format note N01 (three proposed names in code font in 1.4 and 4.4) is repaired and the repair introduces no problem; the reworded first-slot reduction and constructor bullets of 1.4 (seeded target; the roadmap's own, no source locator) recomputed on the associahedron faces and on Z/2 with G = {1}; the 4.4 constructor bullet; the names kept in code font are declared in Suggested.lean; the removed names are cited by no other roadmap on main or at the open heads; title and description against the head (one small correction: the description does not mention the rewording). Automatic checks all pass; dependency check 0 problems, no UPWARD or CYCLE; Suggested.lean elaborates with five sorry warnings only; nothing changed outside the folder.",
+  "text": "cf8433ff2636459e",
+  "carried": {
+   "from": "7d842341b9e5298bd2b06ddeac3175e870d33d00",
+   "head": "7d842341b9e5298bd2b06ddeac3175e870d33d00",
+   "findings": 1,
+   "lines": 0,
+   "folders": [],
+   "corrections": true
+  }
+ }
+}
