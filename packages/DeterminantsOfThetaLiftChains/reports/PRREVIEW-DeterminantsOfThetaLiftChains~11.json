@@ -1,0 +1,16 @@
+{
+ "review": {
+  "status": "accepted",
+  "reviewer": "independent-review-PRREVIEW-DeterminantsOfThetaLiftChains~11",
+  "head": "8ccf5b3f1519d0aeec191351cc20fd32503be4ee",
+  "pr": 3533,
+  "folder": "ShortGRH/DeterminantsOfThetaLiftChains",
+  "date": "2026-12-05",
+  "findings": 0,
+  "blocking": 0,
+  "corrections": 2,
+  "format_notes": 1,
+  "notes": "review of the change against main: 174 changed lines since c5393aa. Checked every changed passage: the Gram-determinant convention against Mathlib LinearMap.normDet, normDet_sq and normDet_sq_eq_det_gram at the pin; the new proof route of 3.12 step by step against WeilRepresentationsOnBanachSpacesOfData 2.3, 6.4, 6.6 (c), 6.7 (a)-(c), 7.2, 7.3, AdelicUnitaryGroupsAndAlgebraicModularForms 4.2, 4.3 (c), 5.1, 5.2 (c), (d), IdelicReciprocityCountsAndCyclotomicClassGroups 7.1, 7.6 and Mathlib integral_integral_swap; the restated hypothesis of 3.12 against the grid squares of 5.3/5.8; the remarks of 3.9 and 3.10 against ThetaLiftsForDefiniteUnitaryGroups 6.10-6.12 on main and NormsOfThetaLiftsAndExchangeIdentities 4.2 (a); the functional-equation sentence of 3.6 against SiegelWeilAndRallisFormulasOnUnitaryGroups 6.9; the 5.5 origin against 5.5 (a); In standard terms against MetaplecticAutomorphicForms 6.15. Seeded sample checked where it falls in the change (3.6, 5.5, 3.11). Automatic checks all passed; depcheck 0 problems; Suggested.lean elaborates with exit 0 and declares nothing. Previous review had no remarks.",
+  "text": "5dcd0fab253dada2"
+ }
+}
