@@ -1,0 +1,16 @@
+{
+ "review": {
+  "status": "accepted",
+  "reviewer": "independent-review-PRREVIEW-DispersiveHarmonicAnalysis~3",
+  "head": "5494e5a4fc3e841e1180775ed59be4ab6d079df5",
+  "pr": 3791,
+  "folder": "DispersiveHarmonicAnalysis",
+  "date": "2026-12-05",
+  "findings": 0,
+  "blocking": 0,
+  "corrections": 1,
+  "format_notes": 0,
+  "notes": "review of the change against main: 485 changed lines since 2b467e2. Checked: Layer 10 (10.1-10.4) recomputed statement by statement with its Checks, the changed passages of 5.2, 6.3 and Layer 6 dependencies, summary, conventions, scope and supplier contracts; the five new Lean declarations (elaboration: 17 sorry warnings only; one-tactic probe closes none); seven Tau Ceti and five Mathlib declarations at the pins, two Tau Ceti declarations on its main branch; cross-roadmap citations on main; dependency check 0 problems; automatic checks all passed. Sample: 6.2 against Bak-Seeger Theorem 1.1; the Layer 10 locators into Stein and Muscalu-Schlag were not readable (listed as not verifiable). The previous review's findings were all repaired before this roadmap merged. One small correction (scope paragraph on RiemannianGeometry R5a.2).",
+  "text": "7fbdec4ec47f4968"
+ }
+}
