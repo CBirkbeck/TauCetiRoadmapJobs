@@ -1,0 +1,16 @@
+{
+ "review": {
+  "status": "accepted",
+  "reviewer": "independent-review-PRREVIEW-DivisibilityOfThetaDerivatives~16",
+  "head": "8ccf5b3f1519d0aeec191351cc20fd32503be4ee",
+  "pr": 3533,
+  "folder": "ShortGRH/DivisibilityOfThetaDerivatives",
+  "date": "2026-12-05",
+  "findings": 0,
+  "blocking": 0,
+  "corrections": 1,
+  "format_notes": 1,
+  "notes": "review of the change against main: 121 changed lines since c5393aa; every changed passage checked (Layer 1 overview, 1.2 identification of Phi x {+-1} with Gal(E/Q) and the new 1.2 (f), 1.4 (c), 2.1 numbers at a prime and the sigma_W sentence, the frame-operator readings of 2.5 and 4.1, 4.4, 4.7, 5.5 Needs, 6.1 method (a), (a), (c) and Needs) with computed values; Tau Ceti frameOperator, FormalGroup.invariantDerivation/derivative_subst_exp/constantCoeff_iterate_invariantDerivation/exp, WeierstrassCurve.formalGroup and Mathlib FormalGroup, IsArithFrobAt opened at the pins; the ShortProof lemma added to 1.2 read at 72fead1; supplier sections (ThetaFunctions 3.2, 4.3, 6.2, 6.4; WeilRep 3.4, 4.1; IdelicReciprocity 7.2; OneSided 2.2, 3.2, 3.3, 4.1) resolved at this head; record kept (6 layers, 99 lettered statements, 1.2 (f) added); seeded sample checked where it falls in changed text (2.1, 4.4, 5.5, 6.1); automatic checks pass; depcheck 0 problems; Suggested.lean unchanged, elaborates with no messages; Katz 1981, Neukirch, Chowla-Selberg, Shimura not readable; one small correction (description places 1.2 (f) among comparison-layer derivations) and one format note",
+  "text": "5dcd0fab253dada2"
+ }
+}
