@@ -1,0 +1,16 @@
+{
+ "review": {
+  "status": "accepted",
+  "reviewer": "independent-review-PRREVIEW-ZeroFreeRegionsAndPrimesInShortWindows~11",
+  "head": "8ccf5b3f1519d0aeec191351cc20fd32503be4ee",
+  "pr": 3533,
+  "folder": "ShortGRH/ZeroFreeRegionsAndPrimesInShortWindows",
+  "date": "2026-12-05",
+  "findings": 0,
+  "blocking": 0,
+  "corrections": 4,
+  "format_notes": 4,
+  "notes": "review of the change against main: 359 changed lines since c5393aa; checked every changed passage against the supplier sections it cites on main (RieszSumsOverPrimesAndExceptionalZeros 0.30b, 1.7b; ZerosOfLFunctions 6.4, 8.7; AnalyticNumberTheoryPartI 0.1, 0.30, 0.32, 0.34, 0.34a; AnalyticNumberTheoryPartII 5.29; AnalyticNumberTheoryPartIII 10.2, 10.3, 12.1) and 15 pinned Mathlib declarations; recomputed the new routes of 2.2 (b), 4.1 (d), 4.2 (a), (b), (d); record of main kept (no layer or lettered statement removed); seeded sample 1.1-4.4 checked where the change touches it, Montgomery-Vaughan, Davenport, Jutila and Heath-Brown not readable; automatic checks all passed; depcheck 0 problems; Suggested.lean elaborates with six sorry warnings only; previous review's N01-N03 not repaired (carried as format notes), its C01 no longer applies",
+  "text": "9624729f3490f75c"
+ }
+}
