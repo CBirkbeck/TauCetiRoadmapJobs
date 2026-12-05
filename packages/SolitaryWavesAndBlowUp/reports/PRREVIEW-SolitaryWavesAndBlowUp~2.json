@@ -1,0 +1,16 @@
+{
+ "review": {
+  "status": "accepted",
+  "reviewer": "independent-review-PRREVIEW-SolitaryWavesAndBlowUp~2",
+  "head": "9b90a9142e15d28819960e1fbf81a4d606222fe2",
+  "pr": 3804,
+  "folder": "SolitaryWavesAndBlowUp",
+  "date": "2026-12-05",
+  "findings": 0,
+  "blocking": 0,
+  "corrections": 2,
+  "format_notes": 1,
+  "notes": "review of the change against main: 898 changed lines since e6b04c9. Checked: every statement, identity and Check of the new Layers 9-10 recomputed (adversarial table with values); the 19 new Lean declarations compared with the README, elaboration with 27 sorry warnings only, one-tactic probe on the 11 new theorems (none closes); Layers 1-8 compared with the merge base (nothing removed or renumbered); supplier citations resolved on main (SemilinearWaveEquations, PDE, DispersiveHarmonicAnalysis, TopologicalCombinatorics, SchrodingerOperatorsAndSpectralTypes, VariationalMethods) and Mathlib declarations at the pin; dependency check 0 problems; automatic checks all passed, none set aside. Seeded sample: of its targets only 9.2, 9.3 and 10.4 lie in changed text; their sources (and all nine sources of the new layers) could not be read legally, so no locator of the new layers was checked against a text; this is recorded under Not verifiable and for the human reviewers. The pull request's description has two inaccuracies (small correction).",
+  "text": "3b0b9519d359f1cb"
+ }
+}
