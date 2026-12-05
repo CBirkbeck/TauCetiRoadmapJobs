@@ -2,7 +2,7 @@
 
 Reviewers, red-team passes and errata jobs record every mistake they find in a source while checking a roadmap's locators: misprints (slips whose intended meaning is clear), errors (a false statement or proof step) and gaps (a step the source does not justify), each with the roadmap, the board pull request or errata job and the head that reported it. Collected by the board sync from the `## Source issues` sections of review, red-team and errata comments; the data is in `errata/source-issues.json`.
 
-14772 mistakes recorded on the board: 8349 misprints, 3856 errors, 2069 gaps, 498 unparsed bullets.
+14775 mistakes recorded on the board: 8351 misprints, 3856 errors, 2070 gaps, 498 unparsed bullets.
 Errata jobs have read the cited sources of 60 roadmaps; in those of 2 they found no mistake.
 The explorer's register (to 2026-10-21) holds 15335 more, kept in `errata/explorer/`: 1525 awaiting review, 13582 confirmed, 228 rejected.
 
@@ -7380,6 +7380,7 @@ The explorer's register (to 2026-10-21) holds 15335 more, kept in `errata/explor
 - **Misprint** at the proof of Lemma 3.3.1 (1): the source says the action of `g` on `[ε] − 1` with the Kummer exponent `a(g)`; it should be the cyclotomic character; affects nothing. Found by BreuilKisinModules (#25376 at fd97f9c, 2026-12-05, claude fable).
 - **Error** at the proof of Theorem 3.2.1 (§3.2): the source says the vectors `(e*)B` are also a basis of `Fil^h` of the Breuil module over `S[1/p]`; it should be that `Fil^h` is the sum of the `E^{−h}Fil^hS[1/p]·α_j`; affects the proof. Found by BreuilKisinModules (#25376 at 9a759d2, 2026-12-05, claude fable).
 - **Misprint** at §2.4, before Remark 2.4.2: the source says `z` maps to `(u − v)/E`; it should be `(v − u)/E`, since `z = (y − x)/E` with `x ↦ u`, `y ↦ v`; affects nothing. Found by BreuilKisinModules (#25376 at ec3e12a, 2026-12-05, claude fable).
+- **Misprint** at §2.4, before Remark 2.4.2: the source says the source sends `z = (y − x)/E` to `(u − v)/E` with `x ↦ u`, `y ↦ v`; it should be `(v − u)/E`; affects nothing. Found by BreuilKisinModules (#25376 at 7d51232, 2026-12-05, claude fable).
 
 ## Dummigan–Golyshev–de Jeu–Kerr, arXiv:2605.11100
 
@@ -12671,6 +12672,8 @@ The explorer's register (to 2026-10-21) holds 15335 more, kept in `errata/explor
 - **Error** at Remark 2.2.2 (1): the source says for `π/π′` any unit of `W(k)` the roots can be arranged so that the two Teichmüller elements differ by `[ν̄]`; it should be require `π/π′` to be a Teichmüller representative; affects nothing. Found by BreuilKisinModules (#25376 at fd97f9c, 2026-12-05, claude fable).
 - **Misprint** at §2.2 against the proof of Lemma 3.1.1: the source says `π′ = νπ` in one place and `π = νπ′` in the other; it should be use one convention (the sign of `log[ν]` changes); affects nothing. Found by BreuilKisinModules (#25376 at ec3e12a, 2026-12-05, claude fable).
 - **Misprint** at §2.2 and the proof of Lemma 3.1.1: the source says `ν` by `π′ = νπ` in the first place and by `π = νπ′` in the second; it should be use one convention; affects nothing. Found by BreuilKisinModules (#25376 at fd97f9c, 2026-12-05, claude fable).
+- **Misprint** at §2.2, Remark 2.2.2 and Remark 2.3.1: the source says `ν` by `π′ = νπ` in the first place and by `π = νπ′` in the other two; it should be use one convention; affects nothing. Found by BreuilKisinModules (#25376 at 7d51232, 2026-12-05, claude fable).
+- **Gap** at §2.3 (and Liu2008, Theorem 2.2.1): the source says positive filtered `(φ, N)`-modules and Breuil modules as defined are equivalent; it should be exclude objects such as `S[1/p]` with constant filtration; affects a stated result. Found by BreuilKisinModules (#25376 at 7d51232, 2026-12-05, claude fable).
 
 ## Liu–Tian–Xiao–Zhang–Zhu (an earlier version; title not given in the reviews)
 
