@@ -1,0 +1,16 @@
+{
+ "review": {
+  "status": "needs_changes",
+  "reviewer": "independent-review-PRREVIEW-SurfaceGroupCharacterVarieties~8",
+  "head": "9ec6e918095a9c885ad0cb2d281b01fcfb5023e8",
+  "pr": 3797,
+  "folder": "SurfaceGroupCharacterVarieties",
+  "date": "2026-12-05",
+  "findings": 1,
+  "blocking": 1,
+  "corrections": 2,
+  "format_notes": 2,
+  "notes": "review of the change against main: 761 changed lines since d1266a8. Layer 0 read in full; new and changed statements recomputed (Fricke-Klein presentation and its GL2 form, multilinear Cayley-Hamilton at n = 2, section 0.8, the four-matrix identity; 200 random instances each over F_p); sampled targets 0.4, 0.5, 0.6 checked against Goldman2009, MacasiebPetersenVanLuijk2011, Vogt1889; SchurWeyl Layer 10 citations resolved at its open head, no cycle; automatic checks all passed; depcheck 0 problems; Suggested.lean elaborates with 29 sorry warnings only. One P2: the Fricke-Klein presentation is statable at the pins (scratch statement elaborates) but absent from Suggested.lean, whose docstring calls it not statable. Horowitz1972 and Magnus1980 not readable.",
+  "text": "014950b8a31fc077"
+ }
+}
