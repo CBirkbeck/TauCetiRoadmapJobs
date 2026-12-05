@@ -1,0 +1,16 @@
+{
+ "review": {
+  "status": "accepted",
+  "reviewer": "independent-review-PRREVIEW-CohomologyOfFunctorsOnTestRings~14",
+  "head": "8ccf5b3f1519d0aeec191351cc20fd32503be4ee",
+  "pr": 3533,
+  "folder": "ShortGRH/CohomologyOfFunctorsOnTestRings",
+  "date": "2026-12-05",
+  "findings": 0,
+  "blocking": 0,
+  "corrections": 1,
+  "format_notes": 2,
+  "notes": "review of the change against main: 338 changed lines since c5393aa. Checked the new derivations 8.5 (d), (e), 8.6 (c), 8.8 (c), (e) against EtaleCohomologyFoundations F.2.1, F.2.2, 0.9 and PadicComparisonForFunctorCohomology 2.1 (c), 5.1 (b), with computed degenerate cases and negative controls; the P^d comparison moved to 8.4; the non-circularity of the derivations through the Needs closure (no use of 4.3, 5.2, 5.5, 5.6 (b)); the fit with the consumer AbelianSchemesWithThetaStructuresAndTheirCohomology 10.10 (c). Sample in changed passages: Stacks Tags 095S, 0EYQ and Bhatt-Mathew Prop. 5.2, Thm. 5.4 verified; SGA 4 XII/XV/XVI paywalled (uncertified). Automatic checks: all passed; a run against main lists only the family's own sibling files (set aside). Dependency check: 0 problems. Suggested.lean unchanged, elaborates silently. Previous review's N01 (8.1 (a)) not repaired, raised as untouched-text N02. Small correction: the description omits the retitles of 3.4/8.3, the new 8.8 (c) route, the P^d move and the 1.4 (a) paragraph.",
+  "text": "5dcd0fab253dada2"
+ }
+}
