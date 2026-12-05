@@ -1,0 +1,16 @@
+{
+ "review": {
+  "status": "accepted",
+  "reviewer": "independent-review-PRREVIEW-SplinesAndMultiresolution~6",
+  "head": "0b2bb327a5da6422ebe58e0d0fe5ce774f620e10",
+  "pr": 3317,
+  "folder": "SplinesAndMultiresolution",
+  "date": "2026-12-05",
+  "findings": 0,
+  "blocking": 0,
+  "corrections": 0,
+  "format_notes": 0,
+  "notes": "incremental re-review of 10 changed lines since 3cb0799. Checked the three changed sentences: recomputed the N-th wavelet moments (N=2: -0.2165 for the printed mask, +0.2165 for its reversal; N=3: -0.2965 in both orientations), the Hoelder threshold (first nonempty range at N=5, below 0.0376) against the Lean hypothesis, and opened the cited prior formalization at commit 609a366 to confirm its Schoenberg-Whitney statement (same criterion, no source hypothesis, sorry). Previous report had no finding. Automatic checks all passed; depcheck 0 problems; Suggested.lean elaborates with 42 sorry warnings only; pull request text agrees with the head; no file changed outside the folder. Seeded sample: 6.2 and 6.3 fall in the changed passages (Checks only, no locator changed); no cited text has a legal copy, so no locator was read; two source sentences remain with the human reviewers.",
+  "text": "e31ddb90779af400"
+ }
+}
