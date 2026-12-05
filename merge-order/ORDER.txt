@@ -443,3 +443,4 @@ Varifolds
 CompressibleEulerEquations
 HardSphereDynamicsAndKineticLimits
 QuantumGroupsAtRootsOfUnity
+LocallyConvexDuality
