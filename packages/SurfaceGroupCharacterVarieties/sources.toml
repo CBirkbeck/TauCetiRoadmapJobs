@@ -159,3 +159,59 @@ status = "certified"
 accessed = "2026-11-08"
 version_note = "arXiv v2 (2004), the version read; published Invent. Math. 161 (2005), 177–218"
 cited_for = ["6.3: the adjoint criterion (Corollary 3.42) and characteristic zero (§2.2)", "6.3–6.4: reductive closures and complete reducibility", "6.4: topologically finitely generated subgroups (Remark 2.9)", "6.5: closed orbits of tuples", "6.7: irreducibility and products"]
+
+[[source]]
+id = "Goldman2009"
+authors = "William M. Goldman"
+title = "Trace Coordinates on Fricke spaces of some simple hyperbolic surfaces"
+year = 2009
+venue = "Handbook of Teichmüller theory. Vol. II, 611-684, IRMA Lect. Math. Theor. Phys., 13, Eur. Math. Soc., Zürich, 2009"
+arxiv = "0901.1404v1"
+locator_scheme = "section"
+locator = "§2.1, equation (2.1.1); §2.2, equations (2.2.1)–(2.2.5), Theorem 2.2.1 and (2.2.8); Theorem A of the introduction; §5.1, (5.1.1)–(5.1.2); §5.7"
+url = "https://arxiv.org/abs/0901.1404v1"
+fetched_from = "https://arxiv.org/pdf/0901.1404v1"
+fetched_at = "2026-12-05T12:36:33Z"
+sha256 = "1142e044c72eee44e9fb28c22e426db6c5ccee907645727366fa8fa7c7c463ce"
+licence_class = "open-repository"
+status = "certified"
+accessed = "2026-12-05"
+version_note = "arXiv v1"
+cited_for = ["0.1: SL2 trace identities", "0.2: the Fricke identity", "0.3: sum and product relations", "0.4: tr A^2", "0.5: trace polynomials of words and the four-matrix identity"]
+
+[[source]]
+id = "MacasiebPetersenVanLuijk2011"
+authors = "Melissa L. Macasieb, Kathleen L. Petersen, Ronald M. van Luijk"
+title = "On Character varieties of two-bridge knot groups"
+year = 2009
+doi = "10.1112/plms/pdr003"
+arxiv = "0902.2195v1"
+locator_scheme = "theorem"
+locator = "Definition 3.1; Lemma 3.6; Proposition 3.7 and equation (10) in its proof; §2.2; Proposition 3.8"
+url = "https://arxiv.org/abs/0902.2195v1"
+fetched_from = "https://arxiv.org/pdf/0902.2195v1"
+fetched_at = "2026-12-05T12:36:38Z"
+sha256 = "780f301974e02abb6f8a773d16b26ec8f595434084fede86aae90a9998967147"
+licence_class = "open-repository"
+status = "certified"
+accessed = "2026-12-05"
+version_note = "arXiv v1"
+cited_for = ["0.4: the Chebyshev recursion for powers", "0.7: the double-twist identities in Riley's normal form; knot groups and character curves"]
+
+[[source]]
+id = "Vogt1889"
+authors = "H. Vogt"
+title = "Sur les invariants fondamentaux des équations différentielles linéaires du second ordre"
+year = 1889
+venue = "Annales scientifiques de l'École normale supérieure 6"
+doi = "10.24033/asens.331"
+locator_scheme = "section"
+locator = "n° 1, formulas (1)–(3); n° 2; n° 3, equation (11); n° 4"
+url = "https://doi.org/10.24033/asens.331"
+fetched_from = "https://www.numdam.org/item/10.24033/asens.331.pdf"
+fetched_at = "2026-12-05T12:36:46Z"
+sha256 = "50ea41eca5664dba5c1c35eb554e3bcd137ff0996dbffaf22d09a0c66a396c12"
+licence_class = "open-repository"
+status = "certified"
+accessed = "2026-12-05"
+cited_for = ["0.1: the basic trace identity", "0.3: the three-generator relation", "0.4: tr A^n", "0.5: trace polynomials of words; reduction to products of at most three"]
