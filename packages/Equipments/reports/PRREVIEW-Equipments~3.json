@@ -1,0 +1,16 @@
+{
+ "review": {
+  "status": "accepted",
+  "reviewer": "independent-review-PRREVIEW-Equipments~3",
+  "head": "becbaf82e6140d13753f3b45bb2b09dc6727a160",
+  "pr": 3572,
+  "folder": "Equipments",
+  "date": "2026-12-05",
+  "findings": 0,
+  "blocking": 0,
+  "corrections": 0,
+  "format_notes": 1,
+  "notes": "incremental re-review of 37 changed lines since 517dba8: the previous R01 (3.5, transport of the equipment property along an equivalence) is repaired and its new statement, proof and negative Check were recomputed; C01-C03 and N01-N03 repaired; the sampled targets falling in the diff (2.4, 4.4) checked, 4.4 against Mathlib's Profunctor.whiskerLeft₂ at the pin; 4 locators read in Shulman arXiv v2 (Prop 6.8, Thm 7.8, Cor 7.9, Def C.1), fetched through the sources service, which recorded the entry Sh in the board manifest; automatic checks all passed; dependency check 0 problems, no UPWARD or CYCLE; Suggested.lean elaborates with 4 sorry warnings, all theorems; pull request text consistent with the head; no change outside the folder; one format note (an overlong README line).",
+  "text": "ef69ff2ced831510"
+ }
+}

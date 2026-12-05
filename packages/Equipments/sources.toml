@@ -1,0 +1,21 @@
+schema = "tauceti-roadmap-sources/v1"
+roadmap = "Equipments"
+
+[[source]]
+id = "Sh"
+authors = "Michael A. Shulman"
+title = "Framed bicategories and monoidal fibrations"
+year = 2007
+venue = "Theory Appl. Categ. 20 (2008), No. 18, 650--738"
+arxiv = "0706.1286v2"
+locator_scheme = "theorem"
+locator = "Definition C.1"
+url = "https://arxiv.org/abs/0706.1286v2"
+fetched_from = "https://arxiv.org/pdf/0706.1286v2"
+fetched_at = "2026-12-05T12:29:16Z"
+sha256 = "2e085ae8f142d2ef70f51bef291cdb425b52da66eaf0cfe3d541663faab79454"
+licence_class = "open-repository"
+status = "certified"
+accessed = "2026-12-05"
+version_note = "arXiv v2"
+cited_for = ["3.6"]
