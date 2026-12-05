@@ -1,0 +1,16 @@
+{
+ "review": {
+  "status": "accepted",
+  "reviewer": "independent-review-PRREVIEW-LongitudinalIndexTheory~2",
+  "head": "10aabed4e277471b5adac53eb866d0bda2716dbb",
+  "pr": 3409,
+  "folder": "LongitudinalIndexTheory",
+  "date": "2026-12-05",
+  "findings": 0,
+  "blocking": 0,
+  "corrections": 0,
+  "format_notes": 0,
+  "notes": "incremental re-review of 145 changed lines since 83bb31f. Checked: each of the 11 previous remarks (R01, R02, C01-C07, N01, N02) against the head, all repaired; the changed passages of Lo1.2, Lo1.3, Lo2.2, Lo2.3, Lo3.2, Lo3.3, Lo3.4 (d), Lo4.3, Lo5.1, Lo6.2, Lo6.3, the Conventions, the scope and the supplier contracts, with the seeded sample where it falls in them; 8 supplier sections opened on main (PseudodifferentialOperators 9.2, OperatorKTheory 3.1/3.4/4.2, OperatorAlgebraDynamics D4.Harmonic/D6, AlgebraicKTheory 3.2-3.3, IndexTheory Conventions); adversarial table of 10 rows with computed values; dependency check 0 problems, no UPWARD or CYCLE; automatic checks all passed; Suggested.lean elaborates with 7 sorry warnings only after the removal of one proved theorem; title and description agree with the head; nothing changed outside the folder. Two scope points are left to the human reviewers, unchanged from the previous review.",
+  "text": "3030ff8c401a389b"
+ }
+}
