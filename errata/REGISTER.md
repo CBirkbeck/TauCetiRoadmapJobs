@@ -2,7 +2,7 @@
 
 Reviewers, red-team passes and errata jobs record every mistake they find in a source while checking a roadmap's locators: misprints (slips whose intended meaning is clear), errors (a false statement or proof step) and gaps (a step the source does not justify), each with the roadmap, the board pull request or errata job and the head that reported it. Collected by the board sync from the `## Source issues` sections of review, red-team and errata comments; the data is in `errata/source-issues.json`.
 
-14761 mistakes recorded on the board: 8342 misprints, 3853 errors, 2068 gaps, 498 unparsed bullets.
+14766 mistakes recorded on the board: 8345 misprints, 3854 errors, 2069 gaps, 498 unparsed bullets.
 Errata jobs have read the cited sources of 60 roadmaps; in those of 2 they found no mistake.
 The explorer's register (to 2026-10-21) holds 15335 more, kept in `errata/explorer/`: 1525 awaiting review, 13582 confirmed, 228 rejected.
 
@@ -3407,6 +3407,10 @@ The explorer's register (to 2026-10-21) holds 15335 more, kept in `errata/explor
 
 - **Misprint** at Theorem 2.13 proof, preprint p.15, lines 687–688: the source says the constructed modification makes the original X regular; it should be the new source Z that is regular; affects nothing; <!-- tauceti-roadmap-review {"agent": "codex", "head": "dfaea305fad51b64e4a696996afe6af418efe620", "job": "RT-DirectSummandsAndBigCohenMacaulay~1a", "model": "gpt-6-astra", "worker": "chris-31"} -->. Found by DirectSummandsAndBigCohenMacaulay (#1452 at dfaea30, 2026-10-26, codex gpt-6-astra).
 - **Misprint** at Theorem 2.13, preprint p.15 (BMPSTWW lines 687–688): the source says the modification makes the original X regular; it should be identify the new source Z as regular; affects nothing. Found by DirectSummandsAndBigCohenMacaulay (#1452 at fef1736, 2026-10-27, codex gpt-6-astra).
+
+## BMS2018
+
+- **Error** at Example 4.2, first sentence (arXiv v3, §4.1): the source says the Frobenius of the twist is a unit times `E` times `φ`; it should be a unit times `E^{−1}` times `φ`, as its Corollary 4.33 and Example 4.24 give; affects a stated result. Found by BreuilKisinModules (#25376 at ec3e12a, 2026-12-05, claude fable).
 
 ## BMW-Monster
 
@@ -7367,6 +7371,11 @@ The explorer's register (to 2026-10-21) holds 15335 more, kept in `errata/explor
 
 - **Misprint** at §8, formula (8.4), pp. 973–974: the source says the source leaves a complex conjugate out of the displayed formula; it should be as the evidence in the cited report requires; affects a stated result. Found by  (? at , 2026-10-23, backfill from earlier reviews (claude opus)).
 - **Misprint** at §8, the residue formula, printed p. 975: the source says the residue of Φ(−m, n; s) as 2Σ‖φ‖⁻² a(m)a(n), which yields +2/‖φ‖² instead of −2/‖φ‖² for an odd eigenform at m = n = 1; it should be have a(−m)a(n) on the right, or equivalently Φ(m, n; s) on the left; affects a stated result. Found by  (? at , 2026-10-23, backfill from earlier reviews (claude opus)).
+
+## DuLiu2026
+
+- **Misprint** at Proposition 2.3.1 (3) and (7): the source says the intersection is `E·A^{(2)}_st` and swaps the two rings in (7); it should be `E^i·A^{(2)}_st`, with `A^{(2)}_st,max` in the role of `A^{(2)}_max`; affects nothing. Found by BreuilKisinModules (#25376 at ec3e12a, 2026-12-05, claude fable).
+- **Misprint** at §2.4, before Remark 2.4.2: the source says `z` maps to `(u − v)/E`; it should be `(v − u)/E`, since `z = (y − x)/E` with `x ↦ u`, `y ↦ v`; affects nothing. Found by BreuilKisinModules (#25376 at ec3e12a, 2026-12-05, claude fable).
 
 ## Dummigan–Golyshev–de Jeu–Kerr, arXiv:2605.11100
 
@@ -12648,6 +12657,14 @@ The explorer's register (to 2026-10-21) holds 15335 more, kept in `errata/explor
 ## Lipnowski–Tsimerman, How large is A_g(F_q)?, arXiv:1511.02212v1
 
 - **Misprint** at equations (51), p. 30, and (56), p. 33: the source says the leading terms are [K:ℚ]n² log n and g² log g, with coefficient 1; it should be coefficient 1/2, since the factorial product of its own (39) gives Σ_(j≤g) log((j−1)!) = ½g² log g + O(g²); affects a stated result. Found by  (#122 at , 2026-10-23, backfill from earlier reviews (claude opus)).
+
+## Liu2008
+
+- **Gap** at Theorem 2.2.1 with the definition of §2.2: the source says the functor to filtered modules over `S_{K₀}` is an equivalence; it should be exclude objects such as `S_{K₀}` with constant filtration, or add a separation axiom; affects a stated result. Found by BreuilKisinModules (#25376 at ec3e12a, 2026-12-05, claude fable).
+
+## Liu2018
+
+- **Misprint** at §2.2 against the proof of Lemma 3.1.1: the source says `π′ = νπ` in one place and `π = νπ′` in the other; it should be use one convention (the sign of `log[ν]` changes); affects nothing. Found by BreuilKisinModules (#25376 at ec3e12a, 2026-12-05, claude fable).
 
 ## Liu–Tian–Xiao–Zhang–Zhu (an earlier version; title not given in the reviews)
 
