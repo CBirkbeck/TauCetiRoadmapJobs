@@ -1,0 +1,16 @@
+{
+ "review": {
+  "status": "needs_changes",
+  "reviewer": "independent-review-PRREVIEW-DoubleCategoriesOfRelations~2",
+  "head": "56b137eb1bcb0bd30b5aa84f65371368f1b0b281",
+  "pr": 3575,
+  "folder": "DoubleCategoriesOfRelations",
+  "date": "2026-12-05",
+  "findings": 3,
+  "blocking": 3,
+  "corrections": 2,
+  "format_notes": 2,
+  "notes": "Full re-review. All five findings, six corrections and the format note of the previous review are repaired at this head. New findings: the adjunction in the first target of 4.3 is ill-typed (P2); 1.6 restates the theorem of CartesianDoubleCategories 4.3 without citing it (P2); the power-object form of 4.3 is statable at the pins with a five-line definition but the module docstring lists it as not statable (P2, scratch statement elaborated). Sample: all 15 seeded targets checked against La22, HN, LP and La26 at their locators (46 locators); CW, GP99 and FS not readable. Automatic checks: targeted elaboration gives 17 sorry warnings and nothing else; dependency check 0 problems; #check of all 44 declarations compared with the README; one-tactic probe closes none of the 17 theorems; the three choice-in-definition hits are a small correction; the lost-binder note set aside as a false positive. Supplier citations resolved at the open heads of Equipments, CartesianDoubleCategories and BicategoriesOfRelations.",
+  "text": "54453053360c7c23"
+ }
+}
