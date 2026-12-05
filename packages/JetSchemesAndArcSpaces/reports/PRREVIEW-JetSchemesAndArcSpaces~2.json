@@ -1,0 +1,16 @@
+{
+ "review": {
+  "status": "needs_changes",
+  "reviewer": "independent-review-PRREVIEW-JetSchemesAndArcSpaces~2",
+  "head": "9ef875fc1992fc166b6d87cc8fa961161376bf95",
+  "pr": 3792,
+  "folder": "JetSchemesAndArcSpaces",
+  "date": "2026-12-05",
+  "findings": 10,
+  "blocking": 10,
+  "corrections": 11,
+  "format_notes": 4,
+  "notes": "Full review. Seeded sample (0.1, 1.4, 2.2, 2.3, 3.1, 3.2, 3.3, 4.1, 4.4, 5.1, 5.2, 7.1-7.4) checked against Vojta 2007, Mustata 2001, Ein-Mustata 2004 and 2009, Ein-Lazarsfeld-Mustata 2004, Denef-Loeser 1999 and Ishii 2007 (arXiv, read without editing a manifest); no sampled target carries a locator in the README. Kollar-Mori, Elkik and Grauert-Riemenschneider were not readable. Elaboration: sorry warnings only; signature check of 24 declarations clean; Lean probes confirmed the Leibniz defect of hasseSchmidtAlgebra, one-line bodies for the two sorried instances, and that jetAlgebra.smooth closes by infer_instance. Dependency check: 0 problems. Six failed automatic checks reviewed, two set aside as false positives (TeX inside a wrapped code span; a docstring word counted as a declaration). Ten findings: four P1 (sorried data, Hasse-Schmidt relations, false 6.2 criterion, Tau Ceti declarations missing at the pin) and six P2 (7.3 and 7.2 missing hypotheses, discrepancy duplication with MultiplierIdealsOfPairsAndPointSeparation 9.10a, overview regularity claim, no locators, false P^1 Check).",
+  "text": "7ef7de2cb100625a"
+ }
+}

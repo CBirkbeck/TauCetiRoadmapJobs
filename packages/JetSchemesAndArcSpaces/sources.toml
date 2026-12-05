@@ -1,0 +1,243 @@
+schema = "tauceti-roadmap-sources/v1"
+roadmap = "JetSchemesAndArcSpaces"
+
+[[source]]
+id = "Vojta2007"
+authors = "Paul Vojta"
+title = "Jets via Hasse-Schmidt Derivations"
+year = 2004
+venue = "Diophantine Geometry, Proceedings, Edizioni della Normale, Pisa, 2007, pp. 335-361"
+arxiv = "math/0407113v3"
+locator_scheme = "theorem"
+locator = "Definition 1.3"
+url = "https://arxiv.org/abs/math/0407113v3"
+fetched_from = "https://arxiv.org/pdf/math/0407113v3"
+fetched_at = "2026-12-05T17:34:56Z"
+sha256 = "2562f97dd14671cd55474f6ab8af4581fe9f3568deda1649994bba5c2bfa51f2"
+licence_class = "open-repository"
+status = "certified"
+accessed = "2026-12-05"
+version_note = "arXiv v3"
+cited_for = ["0.2", "1.1", "1.2", "1.3", "1.4", "1.5", "2.1", "3.1", "3.2", "3.3", "4.1", "4.2", "4.3"]
+
+[[source]]
+id = "Mustata2001"
+authors = "Mircea Mustata"
+title = "Jet Schemes of Locally Complete Intersection Canonical Singularities"
+year = 2000
+venue = "Invent. Math. 145 (2001), no. 3, 397--424."
+doi = "10.1007/s002220100152"
+arxiv = "math/0008002v5"
+locator_scheme = "theorem"
+locator = "Theorem 0.1"
+url = "https://arxiv.org/abs/math/0008002v5"
+fetched_from = "https://arxiv.org/pdf/math/0008002v5"
+fetched_at = "2026-12-05T17:35:09Z"
+sha256 = "9ede4371838d42fc83df1778e4535909295758debffd258670a8411f7181c316"
+licence_class = "open-repository"
+status = "certified"
+accessed = "2026-12-05"
+version_note = "arXiv v5"
+cited_for = ["2.3", "6.3", "7.5"]
+
+[[source]]
+id = "EinMustata2004"
+authors = "Lawrence Ein, Mircea Mustaţǎ"
+title = "Inversion of adjunction for local complete intersection varieties"
+year = 2003
+venue = "Amer. J. Math. 126 (2004), 1355--1365."
+arxiv = "math/0301164v2"
+locator_scheme = "theorem"
+locator = "Theorem 1.3"
+url = "https://arxiv.org/abs/math/0301164v2"
+fetched_from = "https://arxiv.org/pdf/math/0301164v2"
+fetched_at = "2026-12-05T17:35:14Z"
+sha256 = "31257dc45de9a7122e6adbda76d321677979b4340d7b16ae38e5f491c50a8175"
+licence_class = "open-repository"
+status = "certified"
+accessed = "2026-12-05"
+version_note = "arXiv v2"
+cited_for = ["7.5"]
+
+[[source]]
+id = "EinMustata2009"
+authors = "Lawrence Ein, Mircea Mustata"
+title = "Jet schemes and singularities"
+year = 2006
+arxiv = "math/0612862v2"
+locator_scheme = "theorem"
+locator = "Theorem 6.2"
+url = "https://arxiv.org/abs/math/0612862v2"
+fetched_from = "https://arxiv.org/pdf/math/0612862v2"
+fetched_at = "2026-12-05T17:35:22Z"
+sha256 = "81c7935d9a34d0663f17d0f3f638d8014f96fae1989f340e1befe61a4802dcde"
+licence_class = "open-repository"
+status = "certified"
+accessed = "2026-12-05"
+version_note = "arXiv v2"
+cited_for = ["4.3", "4.4", "7.3", "7.4", "7.5"]
+
+[[source]]
+id = "EinLazarsfeldMustata2004"
+authors = "Lawrence Ein, Robert Lazarsfeld, Mircea Mustata"
+title = "Contact loci in arc spaces"
+year = 2003
+venue = "Compositio Math. 140 (2004), 1229-1244."
+arxiv = "math/0303268v4"
+locator_scheme = "section"
+locator = "Section 1"
+url = "https://arxiv.org/abs/math/0303268v4"
+fetched_from = "https://arxiv.org/pdf/math/0303268v4"
+fetched_at = "2026-12-05T17:35:27Z"
+sha256 = "26d74aafd952f521790c5faf0145804e37c126f4f63891bfce47bd1881742c83"
+licence_class = "open-repository"
+status = "certified"
+accessed = "2026-12-05"
+version_note = "arXiv v4"
+cited_for = ["7.1", "7.2"]
+
+[[source]]
+id = "DenefLoeser1999"
+authors = "J. Denef, F. Loeser"
+title = "Germs of arcs on singular algebraic varieties and motivic integration"
+year = 1998
+venue = "Invent. Math. 135 (1999), no. 1, 201--232"
+doi = "10.1007/s002220050284"
+arxiv = "math/9803039v1"
+locator_scheme = "theorem"
+locator = "Lemma 3.4"
+url = "https://arxiv.org/abs/math/9803039v1"
+fetched_from = "https://arxiv.org/pdf/math/9803039v1"
+fetched_at = "2026-12-05T17:35:33Z"
+sha256 = "b2374c2309126c184cbb6b7b82e4510b2cde9ff3d985325cd1dddd826f392613"
+licence_class = "open-repository"
+status = "certified"
+accessed = "2026-12-05"
+version_note = "arXiv v1"
+cited_for = ["7.3"]
+
+[[source]]
+id = "Ishii2007"
+authors = "Shihoko Ishii"
+title = "Jet schemes, arc spaces and the Nash problem"
+year = 2007
+arxiv = "0704.3327v1"
+locator_scheme = "theorem"
+locator = "Theorem 2.2"
+url = "https://arxiv.org/abs/0704.3327v1"
+fetched_from = "https://arxiv.org/pdf/0704.3327v1"
+fetched_at = "2026-12-05T17:35:50Z"
+sha256 = "3d7846d585d8d4e63ad05d8cc966b040602060f81b7d16a91840a848be333ed7"
+licence_class = "open-repository"
+status = "certified"
+accessed = "2026-12-05"
+version_note = "arXiv v1"
+cited_for = ["Layer 4"]
+
+[[source]]
+id = "Elkik1978"
+authors = "Renée Elkik"
+title = "Singularites rationnelles et deformations"
+year = 1978
+venue = "Inventiones Mathematicae 47"
+doi = "10.1007/BF01578068"
+locator_scheme = "page"
+locator = "139–147"
+url = "https://doi.org/10.1007/BF01578068"
+licence_class = "none"
+status = "uncertified"
+version_note = "paywalled; cited by its locator without the text"
+cited_for = ["7.4"]
+
+[[source]]
+id = "GrauertRiemenschneider1970"
+authors = "Hans Grauert, Oswald Riemenschneider"
+title = "Verschwindungss�tze f�r analytische Kohomologiegruppen auf komplexen R�umen"
+year = 1970
+venue = "Inventiones Mathematicae 11"
+doi = "10.1007/BF01403182"
+locator_scheme = "page"
+locator = "263–292"
+url = "https://doi.org/10.1007/BF01403182"
+licence_class = "none"
+status = "uncertified"
+version_note = "paywalled; cited by its locator without the text"
+cited_for = ["7.4"]
+
+[[source]]
+id = "BLR1990"
+authors = "Siegfried Bosch, Werner Lütkebohmert, Michel Raynaud"
+title = "Néron Models"
+year = 1990
+doi = "10.1007/978-3-642-51438-8"
+locator_scheme = "section"
+locator = "§7.6"
+url = "https://doi.org/10.1007/978-3-642-51438-8"
+licence_class = "none"
+status = "uncertified"
+version_note = "paywalled; cited by its locator without the text"
+cited_for = ["1.2"]
+
+[[source]]
+id = "Stacks05Y8"
+authors = "The Stacks project authors"
+title = "The Stacks project, Section 05Y8 (Restriction of scalars)"
+year = 2026
+locator_scheme = "tag"
+locator = "05Y8"
+url = "https://stacks.math.columbia.edu/tag/05Y8"
+fetched_from = "https://stacks.math.columbia.edu/download/criteria.pdf#nameddest=05Y8"
+fetched_at = "2026-12-05T17:37:43Z"
+sha256 = "f1d9946d39d17967dd9da00c65ed4829a6796a815c727f11c8475df8cd9517e3"
+licence_class = "open-repository"
+status = "certified"
+accessed = "2026-12-05"
+cited_for = ["1.2"]
+
+[[source]]
+id = "Stacks09CC"
+authors = "The Stacks project authors"
+title = "The Stacks project, Lemma 09CC (Koszul regular sequences in Noetherian local rings)"
+year = 2026
+locator_scheme = "tag"
+locator = "09CC"
+url = "https://stacks.math.columbia.edu/tag/09CC"
+fetched_from = "https://stacks.math.columbia.edu/download/more-algebra.pdf#nameddest=09CC"
+fetched_at = "2026-12-05T17:38:05Z"
+sha256 = "ab69179738e642603ddbde651f2838e1cb5d8711e8bcd7c447cbf02a8bb6a5d2"
+licence_class = "open-repository"
+status = "certified"
+accessed = "2026-12-05"
+cited_for = ["6.2"]
+
+[[source]]
+id = "Stacks00SW"
+authors = "The Stacks project authors"
+title = "The Stacks project, Section 00SW (Smooth ring maps)"
+year = 2026
+locator_scheme = "tag"
+locator = "00SW"
+url = "https://stacks.math.columbia.edu/tag/00SW"
+fetched_from = "https://stacks.math.columbia.edu/download/algebra.pdf#nameddest=00SW"
+fetched_at = "2026-12-05T17:38:28Z"
+sha256 = "b035a1f02104906a1820636cd332a0d7962fef3318d207a056634cb14dc86947"
+licence_class = "open-repository"
+status = "certified"
+accessed = "2026-12-05"
+cited_for = ["3.3"]
+
+[[source]]
+id = "EGAIV4"
+authors = "Alexander Grothendieck, Jean Dieudonné"
+title = "Éléments de géométrie algébrique IV. Étude locale des schémas et des morphismes de schémas, Quatrième partie"
+year = 1967
+locator_scheme = "section"
+locator = "§16.5"
+url = "http://www.numdam.org/item/PMIHES_1967__32__5_0/"
+fetched_from = "https://www.numdam.org/item/PMIHES_1967__32__5_0.pdf"
+fetched_at = "2026-12-05T17:38:49Z"
+sha256 = "b4277fb99c6edf8feec5b01f54368e4b8521bcd52871316c0edf6ff4ae69389e"
+licence_class = "open-repository"
+status = "certified"
+accessed = "2026-12-05"
+cited_for = ["2.1"]
