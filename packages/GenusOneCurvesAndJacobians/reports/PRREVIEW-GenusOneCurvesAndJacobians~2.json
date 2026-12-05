@@ -1,0 +1,16 @@
+{
+ "review": {
+  "status": "needs_changes",
+  "reviewer": "independent-review-PRREVIEW-GenusOneCurvesAndJacobians~2",
+  "head": "8a705ce56f7cd67eeb1c906c0d5aa90ff4cc28cc",
+  "pr": 3790,
+  "folder": "GenusOneCurvesAndJacobians",
+  "date": "2026-12-05",
+  "findings": 5,
+  "blocking": 5,
+  "corrections": 8,
+  "format_notes": 3,
+  "notes": "Full review. Seeded sample §§2.1, 2.3, 2.4, 2.5, 3.2, 4.1, 4.3, 5.1, 5.2, 5.3, 5.5, 5.6, 6.1, 6.2, 6.3 checked: 16 locators read in Fisher (arXiv v1), Cremona–Fisher–Stoll (arXiv v1), Cremona–Fisher (author page) and Bhargava–Shankar (arXiv v3); Silverman, Miranda, An et al., Weil and Cassels not legally readable (listed as not verifiable); §§5.1–5.3, 5.5, 5.6, 6.2 carry no locator. Every Check and worked example recomputed: two wrong values (§2.1 sign, §2.5 Jacobian), the §1.2 composition order reversed, the §5.4 homogeneous formula missing deg(p). Automatic checks: two real form failures (pull-request numbers, imports), none set aside; dependency check 0 problems; Suggested.lean elaborates with sorry warnings only; one-tactic probe closes four declarations; the §3.2 coset statement and the point doubling identity elaborate at the pins. Suppliers resolved on main and at the EllipticSurfacesAndUniruledness and EllipticCurves heads; no second owner found.",
+  "text": "147c3797a4f3e608"
+ }
+}
