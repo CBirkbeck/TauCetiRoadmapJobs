@@ -1,0 +1,16 @@
+{
+ "review": {
+  "status": "needs_changes",
+  "reviewer": "independent-review-PRREVIEW-AnnularKhovanovHomology~2",
+  "head": "969845a4851fde08f0254120083b3cec95cdcc59",
+  "pr": 3778,
+  "folder": "AnnularKhovanovHomology",
+  "date": "2026-12-05",
+  "findings": 7,
+  "blocking": 7,
+  "corrections": 5,
+  "format_notes": 4,
+  "notes": "Full review. Sampled targets 1.1, 3.1-3.6, 4.1, 5.2-5.5, 6.3, 7.1, 7.2 checked against arXiv texts of Asaeda-Przytycki-Sikora, Roberts, Grigsby-Licata-Wehrli, Auroux-Grigsby-Wehrli, Khovanov-Seidel, Beliakova-Putyra-Wehrli, Queffelec-Rose-Sartori, Rozansky (two papers), Willis and Grigsby-Ni (38 locators). Every statement passed adversarially; findings: sorry'd data in Suggested.lean (P1), the 3.7 state sum refuted by its own Check (P1), the 5.5 algebra mismatch with m=1 counterexample (P1), the 7.2/7.3 normalization not sphere-move invariant (P2), 7.3 coefficients beyond source (P2), the 4.4 Temperley-Lieb sign (P2), the 6.3 skein module basis (P2). Automatic checks all real: PR numbers, sorry bodies, missing import Mathlib, Nonempty conclusions, undeclared backticked name. Depcheck: 51 roadmaps, 231 edges, 0 problems. lake env lean Suggested.lean: exit 0, only sorry warnings; signatures of 14 declarations compared, no lost binders; scratch probe gave fullTwist a real body. Cross-roadmap citations (about 45) resolved on main and at open heads (read via roadmaps show, since the listed sibling checkouts were absent). No sources manifest edited.",
+  "text": "7f3ca5ff552ef751"
+ }
+}
