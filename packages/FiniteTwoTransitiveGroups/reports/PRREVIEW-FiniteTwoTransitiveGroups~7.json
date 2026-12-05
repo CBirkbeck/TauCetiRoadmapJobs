@@ -1,0 +1,16 @@
+{
+ "review": {
+  "status": "accepted",
+  "reviewer": "independent-review-PRREVIEW-FiniteTwoTransitiveGroups~7",
+  "head": "505b8eaebdda05344547672d8aa6e9384a503dd2",
+  "pr": 3369,
+  "folder": "FiniteTwoTransitiveGroups",
+  "date": "2026-12-05",
+  "findings": 0,
+  "blocking": 0,
+  "corrections": 0,
+  "format_notes": 2,
+  "notes": "incremental re-review of 19 changed lines since 8716034: the changed Needs lines of 2.4 and 5.5 and the Dependencies of Layers 2, 3 and 5 checked against the citations of their items and against the eight supplier sections on main (all resolve; no cycle from 2.4 needing 3.3); the one locator of the sampled section 5.5 read in Kantor1985 (printed p. 73); adversarial rows computed for 5.5 and 2.4; automatic checks all passed, depcheck 0 problems, Suggested.lean elaborates with 37 sorry warnings only; title and description agree with the head; the previous format note N01 is unchanged and carried, one new format note (Layer 3 Dependencies omit CFSGStatement).",
+  "text": "08a4535c24686328"
+ }
+}
