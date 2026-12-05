@@ -1,0 +1,16 @@
+{
+ "review": {
+  "status": "accepted",
+  "reviewer": "independent-review-PRREVIEW-SpecialFunctionsSpheroidal~2",
+  "head": "b6962ebb8b8ce2956632a87e8c11f7e5ef7a9be4",
+  "pr": 3535,
+  "folder": "SpecialFunctionsSpheroidal",
+  "date": "2026-12-05",
+  "findings": 0,
+  "blocking": 0,
+  "corrections": 0,
+  "format_notes": 1,
+  "notes": "incremental re-review of 29 changed lines since 58959e8. Checked: R01 repaired (Liouville substitution recomputed to DLMF 30.2.2), C01 repaired (bound (2N-1)!!/|w|^(N+1), term ratio 1/|z|^2), C02 repaired (oblate invariants recomputed), N01 repaired (five Needs lines, no cycle among the added internal edges); one format note on the Needs lines of 6.3 and 6.4; one question carried (Falloon-Abbott-Wang journal numbering, paywalled). Sampled sections 2.3, 4.5, 7.1 checked where the change falls in them. Elaboration: 31 sorry warnings and #check output only. Dependency check: 0 problems. No change outside the folder. The one automatic check that failed (section header followed only by #check lines) set aside as a false positive. Pull request text agrees with the head.",
+  "text": "3e70b9af574d7da4"
+ }
+}
