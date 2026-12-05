@@ -1,0 +1,16 @@
+{
+ "review": {
+  "status": "accepted",
+  "reviewer": "independent-review-PRREVIEW-SecondMomentsOfPoincareSeries~16",
+  "head": "8ccf5b3f1519d0aeec191351cc20fd32503be4ee",
+  "pr": 3533,
+  "folder": "ShortGRH/SecondMomentsOfPoincareSeries",
+  "date": "2026-12-05",
+  "findings": 0,
+  "blocking": 0,
+  "corrections": 2,
+  "format_notes": 1,
+  "notes": "review of the change against main: 166 changed lines since c5393aa. Checked: the new proof routes of 4.3 (b) (Heisenberg factorisation of HolomorphicDiscreteSeriesOfUnitaryGroups 2.3, density of E in the finite adeles) and 5.4 (a) (cyclotomic unramifiedness, HermitianFormsAndLattices 6.4 (b), the L-value and size bounds), recomputed; the new claims in Conventions, 2.1, 2.2, 3.1, 3.3 and 4.2 against the 15 supplier sections they cite; Mathlib Matrix.gram, Matrix.PosSemidef and Tau Ceti IsDedekindDomain.FiniteAdeleRing.denseRange_algebraMap at the pins; the record against the merge base (no layer or lettered statement removed); depcheck 0 problems; Suggested.lean elaborates with no messages; the pull request text. Seeded sample: 2.2, 3.3, 4.2 (changed) and 4.1, 4.4, 4.10 (affected) checked against the cited roadmaps; [ShortProof] not readable through the sources service. The worker's automatic checks all passed. Small corrections: restriction-of-scalars wording in the standard reading of 4.3; missing locators in 2.2. Format note on untouched text (Petersson 1930 without a locator).",
+  "text": "6c366c5cb49504ac"
+ }
+}
