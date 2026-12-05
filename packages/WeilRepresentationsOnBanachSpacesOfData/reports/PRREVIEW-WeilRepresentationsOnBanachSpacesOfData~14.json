@@ -1,0 +1,16 @@
+{
+ "review": {
+  "status": "accepted",
+  "reviewer": "independent-review-PRREVIEW-WeilRepresentationsOnBanachSpacesOfData~14",
+  "head": "8ccf5b3f1519d0aeec191351cc20fd32503be4ee",
+  "pr": 3533,
+  "folder": "ShortGRH/WeilRepresentationsOnBanachSpacesOfData",
+  "date": "2026-12-05",
+  "findings": 0,
+  "blocking": 0,
+  "corrections": 1,
+  "format_notes": 2,
+  "notes": "review of the change against main: 97 changed lines since c5393aa; checked every changed passage against the sections it cites: the proof route of 3.9 against AutomorphicLFunctionsAndLocalFactors AL.1.3.4 (conductor convention, transform formula, |γ|² = 1/#R, boundary cases), the derivation of 9.3 (a) from ThetaKernelsForUnitaryDualPairs 3.21a and 4.4a and SR.4.3 (transpose, moduli by unitarity, Satake computation, q^{k/2}c/α = q^k/β, n = 0 and n = m = 1 instances), the splitting-character reading of 3.1 against IdelicReciprocity 7.2 (b) and MetaplecticAutomorphicForms 3.3, the 3.4 paragraph on 7.2 against 1.2, 2.3, 2.4, 6.4, 10.2, 10.4 and HolomorphicDiscreteSeries 5.4 (c), 8.6, the Origin of 7.4 against MetaplecticAutomorphicForms 6.15 and SeesawForThetaChains 6.3; seeded targets in changed or cited text (6.10, 7.4, 9.1, 9.2, 1.2, 2.3, 10.2) checked, the others outside this review; cited ids kept at the open heads; depcheck 50 roadmaps, 242 edges, 0 problems; automatic checks passed (folder-boundary flags on the family's own folders set aside); Suggested.lean unchanged, elaborates with exit 0 and no output; one small correction (missing qualifier in a sentence of 3.4), two untouched-text format notes carried from the previous review",
+  "text": "6c366c5cb49504ac"
+ }
+}
