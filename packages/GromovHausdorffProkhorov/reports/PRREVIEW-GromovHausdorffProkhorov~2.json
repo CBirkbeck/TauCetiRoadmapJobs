@@ -1,0 +1,16 @@
+{
+ "review": {
+  "status": "accepted",
+  "reviewer": "independent-review-PRREVIEW-GromovHausdorffProkhorov~2",
+  "head": "b98e709e82cfd0a278876c2651142b8d2ab793f6",
+  "pr": 3800,
+  "folder": "GromovHausdorffProkhorov",
+  "date": "2026-12-05",
+  "findings": 0,
+  "blocking": 0,
+  "corrections": 0,
+  "format_notes": 3,
+  "notes": "review of the change against main: 98 changed lines since 4dad698. Checked every changed passage: 1.4 with its Hausdorff conjunct, the new 6.2 convergence target (route proved in scratch), the restated 7.2 tightness theorems, the Checks of 4.2 and 4.4 against He-Winkel, the distortion attribution against EPW and TopologicalDataAnalysis 5.4, the real scaling factor of 7.1; the earlier review's four corrections and three of its four notes are repaired. Elaboration: 71 sorry warnings only; dependency check 0 problems; no change outside the folder; no layer or item removed. Automatic checks: the import of another roadmap's module is untouched text (format note); a Mathlib name without namespace set aside as a false positive.",
+  "text": "5a6397d17dbf5e43"
+ }
+}
