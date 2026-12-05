@@ -1,0 +1,16 @@
+{
+ "review": {
+  "status": "accepted",
+  "reviewer": "independent-review-PRREVIEW-HolomorphicDiscreteSeriesOfUnitaryGroups~10",
+  "head": "8ccf5b3f1519d0aeec191351cc20fd32503be4ee",
+  "pr": 3533,
+  "folder": "ShortGRH/HolomorphicDiscreteSeriesOfUnitaryGroups",
+  "date": "2026-12-05",
+  "findings": 0,
+  "blocking": 0,
+  "corrections": 2,
+  "format_notes": 3,
+  "notes": "review of the change against main: 173 changed lines since c5393aa. Checked every changed passage: the 9.5 (b) route through DiscreteSeriesCoefficientsAndAutomorphicMetrics 8.3 (compact-dual normalisation of mu^c computed at the identity, U(1,1) density 1/(4 pi^3) on both sides), the root-cone redefinition and its equivalence with the old criterion (4.1 (c)), the smoothness criterion (4.1 (e)), the Lie-module identification (4.2 (a), elaborated in scratch at the pin), and the revised paragraphs of 1.1, 2.5, 4.2, 7.4 and 9.3. Supplier sections resolved on main and at this head; Tau Ceti and Mathlib declarations opened at the pins. Seeded sample: 9.3, 1.2, 1.4 checked where the change relies on them; the two repeated text locators (Harish-Chandra 1966, Knapp 1986) are paywalled. Previous format notes: N01 partly repaired, N02 not (untouched). Automatic checks all passed; dependency check 0 problems; Suggested.lean elaborates with only the sorry warning. Two small corrections (4.1 (c) identification paragraph not covered by Needs; unused large-gap hypothesis in 9.5 (b)), three format notes.",
+  "text": "6c366c5cb49504ac"
+ }
+}
