@@ -1,0 +1,16 @@
+{
+ "review": {
+  "status": "accepted",
+  "reviewer": "independent-review-PRREVIEW-StratifiedAlgebras~5",
+  "head": "be65cd3f29205f7615753b5e84d95590a34d8f74",
+  "pr": 3393,
+  "folder": "RepresentationTheory/StratifiedAlgebras",
+  "date": "2026-12-05",
+  "findings": 0,
+  "blocking": 0,
+  "corrections": 0,
+  "format_notes": 1,
+  "notes": "incremental re-review of 46 changed lines since 489f689. Checked: the rewritten S8.2 (Schur algebras are split quasihereditary) recomputed at r = 0, n = 1 and n = r = 2 in characteristic two and odd characteristic; the five K21 locators (Theorems 8.4.6, 8.4.11, 8.6.6, Proposition 8.5.12, Lemma 8.6.15) read in the author's text of 15 September 2021; the new supplier ModularSchurWeyl read at its open head for Layers 0-2 and for any citation back (none as a supplier, no cycle); ReductiveGroups 10B and 10D on main; the pinned Schur algebra and Weyl-module declarations; no other owner of Schur quasiheredity or Cauchy filtrations on main or at open heads. Seeded sample: no sampled target lies in a changed passage. Automatic checks all pass; dependency check 0 problems; Suggested.lean elaborates with four sorry warnings only, its declarations unchanged. Title and description read against the head: no contradiction. One format note (a pull-request URL in the README).",
+  "text": "6275a23b5a14dd95"
+ }
+}
