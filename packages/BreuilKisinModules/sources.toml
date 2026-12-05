@@ -53,7 +53,7 @@ sha256 = "2b2ef8382d4cc7314fd75522607d3a117f2850d93ded1286f752eca31713e3e8"
 licence_class = "open-repository"
 status = "certified"
 accessed = "2026-12-04"
-version_note = "arXiv v6 (2025); covariant functors with HT(χ) = −1 (§1.4)"
+version_note = "arXiv v6 (2025); covariant functors with HT(χ) = −1 (§1.4.6)"
 cited_for = ["1.1", "1.2", "1.4", "5.4", "6.3", "Scope and ownership"]
 
 [[source]]
@@ -280,7 +280,7 @@ year = 1998
 venue = "Ann. Sci. École Norm. Sup. (4) 31 (1998), no. 3, 281–327"
 locator_scheme = "theorem"
 locator = "Proposition 4.1.1.2"
-version_note = "published version (Numdam), printed pages 281–327; also cited: §4.1.1"
+version_note = "published version (Numdam), printed pages 281–327; the proposition is stated for K = K₀ (S built on u − p) and a strongly divisible lattice, and is cited as the unramified model of the comparison in 3.1"
 url = "https://www.numdam.org/item/ASENS_1998_4_31_3_281_0.pdf"
 fetched_from = "https://www.numdam.org/item/ASENS_1998_4_31_3_281_0.pdf"
 fetched_at = "2026-12-05T06:07:21Z"
@@ -300,5 +300,5 @@ locator_scheme = "section"
 locator = "§6"
 licence_class = "none"
 status = "uncertified"
-version_note = "paywalled (Springer); cited by its locator without the text; the statement used is the one given in Liu2008 Theorem 2.2.1 and Liu2018 §2.3, which attribute it to §6 of this paper"
+version_note = "paywalled (Springer); cited by its locator without the text; the statements used are those Liu2008 Theorem 2.2.1 and Liu2018 §2.3 attribute to §6 of this paper, and the unique (φ, N)-equivariant section that Liu2018, proof of Lemma 3.1.1, attributes to its Proposition 6.2.1.1; also cited: Proposition 6.2.1.1"
 cited_for = ["3.1"]

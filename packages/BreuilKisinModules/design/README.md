@@ -13,9 +13,10 @@ Galois structures that recover the lattice from it. Its headline theorems are th
 - If `V` is a semistable representation of `G_K` with Hodge–Tate weights in `[−a, b]` and `T ⊂ V` is
   a lattice stable under `G_{K_∞}`, `K_∞ = K(π^{1/p^∞})`, there is a unique Breuil–Kisin module `𝔐(T)`
   whose étale realisation is `T`; its Frobenius has poles of order at most `b` and zeros of order at
-  most `a` along `E(u)`, and both bounds are attained.
-- A finite free `𝔖`-submodule of `W(C♭) ⊗ T` of the right rank, fixed by `G_{K_∞}`, stable under
-  Frobenius up to powers of `E(u)` and spanning the same `A_inf`-module as `𝔐(T)` is `𝔐(T)`. For
+  most `a` along `E(u)`, and both orders are attained when `b` and `−a` are Hodge–Tate weights of
+  `V`.
+- A finite free `𝔖`-submodule of `W(C♭) ⊗ T` of the right rank, fixed pointwise by `G_{K_∞}`, stable
+  under Frobenius up to powers of `E(u)` and spanning the same `A_inf`-module as `𝔐(T)` is `𝔐(T)`. For
   crystalline `T`, the `A_inf`-span of `𝔐(T)` is the set of vectors of `T ⊗ A_inf[1/μ]` all of whose
   Frobenius translates lie in the de Rham lattice `D_dR(V) ⊗ B⁺_dR`.
 - (Liu; Du–Liu) `G_K`-stable lattices in semistable representations are equivalent to
@@ -56,8 +57,9 @@ logarithmic prismatic classification.
   `τ` and `H_K` topologically generate `Ĝ` and `τ(π_n) = ζ_{pⁿ}π_n` for a compatible system of primitive
   `pⁿ`-th roots of unity `ζ_{pⁿ}`, and take `ε` to be that system. For `p > 2`,
   `K_∞ ∩ K(μ_{p^∞}) = K` and `τ` generates `Gal(L/K(μ_{p^∞})) ≅ ℤ_p`; for `p = 2` such a `τ` exists after
-  this choice of `ε`, although it need not lie in `Gal(L/K(μ_{2^∞}))` (Liu 2010, §4.1; Du–Liu, §3.2). For `g ∈ G_K` put `ε(g) = g([π♭])/[π♭] ∈ A_inf^×`, a Teichmüller
-  lift of a `p`-power root of unity system, and write `log[ε(g)] = c(g)·t` with `c(g) ∈ ℤ_p`.
+  this choice of `ε`, although it need not lie in `Gal(L/K(μ_{2^∞}))` (Liu 2010, §4.1; Du–Liu, §3.2).
+  For `g ∈ G_K` put `ε(g) = g(π♭)/π♭ ∈ 𝒪_C♭`, a compatible system of `p`-power roots of unity, so
+  that `g([π♭]) = [ε(g)][π♭]` in `A_inf`, and write `log[ε(g)] = c(g)·t` with `c(g) ∈ ℤ_p`.
 - **Two embeddings.** `ι₀ : 𝔖 → A_inf` is `u ↦ [π♭]`, the coefficient inclusion on `W`, and
   `θ(ι₀(E)) = 0`. `ι₁ = φ ∘ ι₀` is `u ↦ [π♭]^p`, Frobenius on `W`; it is the map of prisms
   `(𝔖, (E)) → (A_inf, ker θ̃)` and `θ̃(ι₁(E)) = 0`. These are the maps `ι₀, ι₁` of
@@ -79,7 +81,7 @@ logarithmic prismatic classification.
   its statement translates.
 - **Hodge–Tate weights** are normalised by `HT(χ_cyc) = +1`, as in
   FiniteFlatGroupsAndIntegralPadicHodgeTheory (*Conventions*). Gao uses `HT(χ_cyc) = −1` with
-  covariant functors; the Hodge–Tate jumps of ShortGRH/CrystallineRepresentationsAndKisinModules
+  covariant functors; the Hodge–Tate jumps of CrystallineRepresentationsAndKisinModules
   are minus the weights used here. With `HT(χ_cyc) = +1` and covariant modules, a lattice with weights
   in `[−a, b]` has a Breuil–Kisin module with zero order `≤ a` and pole order `≤ b`, and the module is
   effective exactly when all weights are `≤ 0`.
@@ -92,7 +94,7 @@ logarithmic prismatic classification.
   unit multiple of `ξ̃`. Hence `𝔖{−1}` is effective with zero order exactly `1`, and `𝔖{1}` has pole
   order exactly `1`.
 - **Monodromy.** On `S` the monodromy is Breuil's `N(u) = −u`, and on `Â_st` it is `N(X) = 1 + X`
-  (§R07.4.31). On `B_st` Layer 3 uses the same normalisation, `N(log[π♭]) = 1`; it is `−e` times the
+  (3.1). On `B_st` Layer 3 uses the same normalisation, `N(log[π♭]) = 1`; it is `−e` times the
   absolute monodromy of PadicHodgeTheory §0.5, which has `N(log[π♭]) = −1/e` (PadicHodgeTheory §0.6
   records `N = −N_π/e`). `D_st(V) = (V ⊗ B_st)^{G_K}` carries the monodromy induced by this
   normalisation.
@@ -108,7 +110,7 @@ logarithmic prismatic classification.
 | zero order, pole order | `0, 0` | `0, 1` | `1, 0` |
 | `A_inf ⊗_{ι₀} 𝔐` inside `W(C♭) ⊗ T` | `A_inf ⊗ T` | `φ^{−1}(μ)^{−1}(A_inf ⊗ T)` | `φ^{−1}(μ)(A_inf ⊗ T)` |
 | `A_inf ⊗_{ι₁} 𝔐` inside `W(C♭) ⊗ T` | `A_inf ⊗ T` | `μ^{−1}(A_inf ⊗ T)` | `μ(A_inf ⊗ T)` |
-| ShortGRH jump; Gao's weight | `0` | `−1` | `1` |
+| jump in CrystallineRepresentationsAndKisinModules; Gao's weight | `0` | `−1` | `1` |
 
 ## Layer 1: Breuil–Kisin modules of semistable lattices
 
@@ -119,7 +121,11 @@ normalisations of the literature.
 
 ### 1.1 Lattices of finite `E`-height and their Breuil–Kisin modules
 
-A `G_∞`-lattice `T` **has finite `E`-height** when `T ≅ T(𝔐)` for some Breuil–Kisin module `𝔐`. Prove
+A `G_∞`-lattice `T` **has finite `E`-height** when `T ≅ T(𝔐)` for some Breuil–Kisin module `𝔐`. The
+notion allows poles: `T` has it exactly when some twist `T(−n)`, `n ≥ 0`, is `T(𝔑)` for an effective
+`𝔑`, which is finite `E`-height in the sense of Gao 2023, Definition 1.1.15, and of
+FiniteFlatGroupsAndIntegralPadicHodgeTheory §R07.4.12; so `ℤ_p(1) = T(𝔖{1})` has finite `E`-height here
+but not in that effective sense. Prove
 that the étale realisation `𝔐 ↦ T(𝔐)`, from Breuil–Kisin modules to `G_∞`-lattices, is fully
 faithful, so that such an `𝔐`, written `𝔐(T)`, is unique up to unique isomorphism and functorial in
 `T` (Bhatt–Scholze, Theorem 7.2; Kisin 2006, Proposition 2.1.12, on effective modules; Gao 2023,
@@ -193,7 +199,7 @@ Define `𝔐₀(T) ⊂ W(C♭) ⊗ T` as the image of `1 ⊗ 𝔐(T)` under the 
 `ι₁`-comparison. Write `M₀(T)` and `M₁(T)` for their `A_inf`-spans. Prove for `T` as in 1.2, with
 weights in `[−a, b]`:
 
-- (a) `𝔐₀(T)` is a free `ι₀(𝔖)`-submodule of rank `rk T`, fixed by `G_∞`, with
+- (a) `𝔐₀(T)` is a free `ι₀(𝔖)`-submodule of rank `rk T`, fixed pointwise by `G_∞`, with
   `(φ ⊗ 1)(𝔐₀(T)) ⊆ ι₀(E)^{−b} ι₀(𝔖)·𝔐₀(T)`; `A_inf ⊗_{𝔖,ι₀} 𝔐(T) → M₀(T)` is an isomorphism;
 - (b) `M₀(T)[1/φ^{−1}(μ)] = (A_inf ⊗ T)[1/φ^{−1}(μ)]` and `M₁(T)[1/μ] = (A_inf ⊗ T)[1/μ]`;
 - (c) if the weights lie in `[−h, 0]`, then `φ^{−1}(μ)^h (A_inf ⊗ T) ⊆ M₀(T) ⊆ A_inf ⊗ T`, and
@@ -223,7 +229,7 @@ R07.4.16.
 
 ### 1.4 The dictionary with other normalisations
 
-Prove the following identifications for a semistable lattice `T` (Gao 2023, §1.4, Definition 1.1.5,
+Prove the following identifications for a semistable lattice `T` (Gao 2023, §1.4.6, Definition 1.1.5,
 Remark 1.1.6 and Definition 1.1.15; Bhatt–Morrow–Scholze, Theorem 4.4; PrismaticCohomologyPartIII
 §7.25):
 
@@ -239,7 +245,8 @@ Remark 1.1.6 and Definition 1.1.15; Bhatt–Morrow–Scholze, Theorem 4.4; Prism
 
 **Checks.**
 
-- `ℤ_p(1)` has weight `1` here, weight `−1` for Gao and jump `−1` in ShortGRH; its module
+- `ℤ_p(1)` has weight `1` here, weight `−1` for Gao and jump `−1` in
+  CrystallineRepresentationsAndKisinModules; its module
   `𝔖{1}` is not effective, matching Gao's statement that the module of `χ_cyc^{−1}` has
   `E`-height `1`.
 
@@ -265,8 +272,8 @@ lattices.
 
 Let `T` be a `G_∞`-lattice of finite `E`-height and rank `d`, `ι ∈ {ι₀, ι₁}`, and `𝔐_ι(T)` the
 corresponding embedded module (`𝔐₀(T)` or `𝔐₁(T)`). Let `N ⊂ W(C♭) ⊗ T` be an `ι(𝔖)`-submodule such
-that (i) `N` is fixed by `G_∞`, (ii) `(φ ⊗ 1)(N) ⊆ ι(𝔖)[1/ι(E)]·N`, and (iii) `N` is free of rank `d`
-over `ι(𝔖)`. Prove:
+that (i) every element of `N` is fixed by `G_∞`, (ii) `(φ ⊗ 1)(N) ⊆ ι(𝔖)[1/ι(E)]·N`, and (iii) `N` is
+free of rank `d` over `ι(𝔖)`. Prove:
 
 - (a) if `A_inf·N = A_inf·𝔐_ι(T)`, then `N = 𝔐_ι(T)`;
 - (b) if `W(C♭)·N = W(C♭) ⊗ T` and `ι(E)^m N ⊆ ι(𝔖)·(φ ⊗ 1)(N)` for some `m`, then `N = 𝔐_ι(T)`.
@@ -298,6 +305,12 @@ of `𝔖`, because `ι` is a local homomorphism. *Needs:* 1.1, 1.3; FiniteFlatGr
 - Hypothesis (ii) is needed: for `T = ℤ_p`, `N = ι₀(𝔖)·(1 + [π♭]^{1/p})` satisfies (i), (iii) and (a)'s
   hypothesis (`1 + [π♭]^{1/p}` is a unit of `A_inf`), but `φ(1 + [π♭]^{1/p}) = 1 + [π♭]` is not in
   `ι₀(𝔖)[1/ι₀(E)]·(1 + [π♭]^{1/p})`, and `N ≠ 𝔖`.
+- Hypothesis (i) asks for pointwise fixedness; stability under `G_∞` is not enough. Let `k` be finite,
+  `a ∈ ℤ_p^×` not a root of unity, and `x ∈ W(k̄)^× ⊂ A_inf` with `φ(x) = ax` (Lang's theorem). For
+  `T = ℤ_p` and `ι = ι₀`, `N = ι₀(𝔖)·x` is free of rank one, `(φ ⊗ 1)(N) = N` and `A_inf·N = A_inf`;
+  `G_∞` acts on `x` through `Gal(k̄/k)`, by scalars `a^{fν} ∈ ℤ_p^×` (`|k| = p^f`, `ν ∈ Ẑ`), so `N` is
+  `G_∞`-stable. But `N ≠ ι₀(𝔖)`: otherwise `x ∈ ι₀(𝔖) ∩ W(k̄) = W(k)`, whereas
+  `φ^f(x) = a^f x ≠ x`.
 
 ### 2.2 Recognition over `A_inf` by de Rham lattices
 
@@ -335,10 +348,10 @@ minimality. (b): `Ξ` is the `B⁺_dR`-dual of `D_dR(V^∨) ⊗ B⁺_dR`, and `D
 
 ### Examples
 
-- For `T = T_p(G)^∨` of a `p`-divisible group `G` over `𝒪_K`, `D_dR(V) = K ⊗_{K₀} D(G_k)(W(k))[1/p]`
-  (FiniteFlatGroupsAndIntegralPadicHodgeTheory §R07.4.19), and 2.2 (a) describes `M₁(T)` as the
-  vectors of `T ⊗ A_inf[1/μ]` whose Frobenius translates lie in the `B⁺_dR`-span of the rational
-  Dieudonné module.
+- For `T = T_p(G)^∨` of a `p`-divisible group `G` over `𝒪_K`, `D_dR(V) = K ⊗_{K₀} D(G_k)(W(k))[1/p]`,
+  with `D` the contravariant Dieudonné crystal (FiniteFlatGroupsAndIntegralPadicHodgeTheory §R07.4.19),
+  and 2.2 (a) describes `M₁(T)` as the vectors of `T ⊗ A_inf[1/μ]` whose Frobenius translates lie in
+  the `B⁺_dR`-span of the rational Dieudonné module.
 
 ### Dependencies
 
@@ -360,30 +373,53 @@ filtered `(φ, N)`-module with filtration jumps in `[0, h]`; the monodromy is no
 
 Use Breuil's ring `S` of FiniteFlatGroupsAndIntegralPadicHodgeTheory §R07.4.1. Define, for `i ≥ 0`,
 `Fil^i S` as the `p`-adic closure of the ideal generated by the `E^j/j!` with `j ≥ i`; then
-`φ(Fil^i S) ⊆ p^i S` for `0 ≤ i ≤ p − 1` (these are the ideals and divided Frobenii `φ_i` of
-§R07.4.31), the continuous `W`-derivation `N` with `N(u) = −u` satisfies `Nφ = pφN` and
+`φ(Fil^i S) ⊆ p^i S` for `0 ≤ i ≤ p − 1` (for finite `K/ℚ_p` these are the ideals and divided Frobenii
+`φ_i` of §R07.4.31), the continuous `W`-derivation `N` with `N(u) = −u` satisfies `Nφ = pφN` and
 `N(Fil^i S) ⊆ Fil^{i−1} S`, and `S_{K₀} = S[1/p]`, `I₊S = S ∩ uK₀⟦u⟧`.
 
-Define the category of **Breuil modules**: finite free `S_{K₀}`-modules `𝒟` with a `φ`-semilinear
+Define the category of **filtered `(φ, N)`-modules over `S_{K₀}`** (Breuil's category; Liu 2018 calls its
+objects Breuil modules, a name FiniteFlatGroupsAndIntegralPadicHodgeTheory gives to the `S`-modules of
+its §R07.4.18 and §R07.4.34): finite free `S_{K₀}`-modules `𝒟` with a `φ`-semilinear
 `φ_𝒟` of invertible determinant, a decreasing filtration `(Fil^i 𝒟)_{i∈ℤ}` with `Fil⁰𝒟 = 𝒟` and
 `Fil^i S_{K₀}·Fil^j 𝒟 ⊆ Fil^{i+j} 𝒟`, and a `K₀`-linear `N_𝒟` over `N` with `N_𝒟 φ_𝒟 = pφ_𝒟 N_𝒟` and
-`N_𝒟(Fil^i 𝒟) ⊆ Fil^{i−1}𝒟`. For an effective filtered `(φ, N)`-module `D` over `K`
+`N_𝒟(Fil^i 𝒟) ⊆ Fil^{i−1}𝒟`. Write `f_π : 𝒟 → 𝒟/Fil¹S_{K₀}·𝒟` for the reduction along `u ↦ π`
+(`S_{K₀}/Fil¹S_{K₀} = K`). For an effective filtered `(φ, N)`-module `D` over `K`
 (PadicLocalLanglandsForGL2Qp §0.2) put `𝒟(D) = S_{K₀} ⊗_{K₀} D` with `φ ⊗ φ_D`, `N ⊗ 1 + 1 ⊗ N_D`,
 `Fil⁰ = 𝒟(D)` and inductively `Fil^{i+1} = {x : N(x) ∈ Fil^i and f_π(x) ∈ Fil^{i+1} D_K}`, where
-`f_π : 𝒟(D) → D_K` is induced by `u ↦ π`. Prove Breuil's theorem: `D ↦ 𝒟(D)` is an equivalence from
-effective filtered `(φ, N)`-modules to Breuil modules, and for weakly admissible `D` there is a
-`G_K`-equivariant isomorphism `Hom_{S,Fil,φ,N}(𝒟(D), Â_st[1/p]) ≅ Hom_{Fil,φ,N}(D, B⁺_st)`, with
-`Â_st` of §R07.4.31 (Liu 2008, §2.2 and Theorem 2.2.1; Liu 2018, §2.3; Breuil 1997, §6; Breuil 1998,
-§4.1.1 and Proposition 4.1.1.2).
+`f_π : 𝒟(D) → 𝒟(D)/Fil¹S_{K₀}·𝒟(D) = D_K`.
+
+Breuil's ring `Â_st` is the `p`-adic completion of the divided-power polynomial algebra `A_cris⟨X⟩`,
+with `g(X) = [ε(g)](1 + X) − 1` for `g ∈ G_K`, `φ(X) = (1 + X)^p − 1`, the `A_cris`-linear derivation
+`N` with `N(X) = 1 + X`, the filtration whose degree-`r` part is generated by the `Fil^a A_cris·γ_b(X)`
+with `a + b ≥ r`, and the `S`-algebra structure `u ↦ [π♭](1 + X)^{−1}`; `B̂⁺_st = Â_st[1/p]`. These are
+the rings of PadicHodgeTheory §0.6 (gap:breuil-ast-general-K) and, for finite `K/ℚ_p`, of
+FiniteFlatGroupsAndIntegralPadicHodgeTheory §R07.4.31.
+
+Prove Breuil's theorem in the following form. `D ↦ 𝒟(D)` is fully faithful; `D` with `φ` and `N` is
+recovered from `𝒟(D)` as `𝒟(D)/I₊S_{K₀}·𝒟(D)` through the unique `φ`-equivariant section, which is
+`N`-stable, and the filtration of `D_K` as `Fil^i D_K = f_π(Fil^i 𝒟(D))`. Hence the essential image
+consists of the filtered `(φ, N)`-modules `𝒟` over `S_{K₀}` with `f_π(Fil^i 𝒟) = 0` for large `i` and
+`Fil^{i+1}𝒟 = {x : N(x) ∈ Fil^i 𝒟 and f_π(x) ∈ f_π(Fil^{i+1}𝒟)}` for every `i ≥ 0`. For weakly
+admissible `D` there is a `G_K`-equivariant isomorphism
+`Hom_{S,Fil,φ,N}(𝒟(D), B̂⁺_st) ≅ Hom_{Fil,φ,N}(D, B⁺_st)` (Liu 2008, §2.2 and Theorem 2.2.1; Liu 2018,
+§2.3 and the proof of Lemma 3.1.1; Breuil 1997, §6 and Proposition 6.2.1.1; Breuil 1998,
+Proposition 4.1.1.2, the case `K = K₀`).
 
 *Proof route.* Breuil's construction: the `φ`-equivariant section of `𝒟 → 𝒟/I₊S_{K₀}𝒟` (unique, since
-`φ` is topologically nilpotent on `I₊S`) recovers `D` with `φ` and `N`, and `f_π` recovers the filtration
-of `D_K` (Breuil 1997, §6). For the Galois comparison, a homomorphism `𝒟(D) → Â_st[1/p]` sends `D`,
-on which `N` is nilpotent, into `B⁺_st`, the union of the kernels of the powers of `N` on `B̂⁺_st`
-(PadicHodgeTheory §0.6); compatibility with the filtrations is proved by induction on the filtration
-degree, and surjectivity by extending a map on `D` `S`-linearly (Breuil 1998, proof of
-Proposition 4.1.1.2). *Needs:* FiniteFlatGroupsAndIntegralPadicHodgeTheory §§R07.3.1, R07.4.1,
-R07.4.31; PadicLocalLanglandsForGL2Qp §0.2; PadicHodgeTheory §§0.5, 0.6; PadicPeriodRings §4.1.
+`φ` is topologically nilpotent on `I₊S`) recovers `D` with `φ` and `N` (Breuil 1997,
+Proposition 6.2.1.1). `f_π(Fil^i 𝒟(D)) = Fil^i D_K`: identify `S_{K₀}/Fil^i S_{K₀}` with
+`K[u − π]/(u − π)^i`, on which `N = −u d/du`, and lift `v ∈ Fil^i D_K` to an `x ∈ 𝒟(D)` congruent
+modulo `Fil^i S_{K₀}·𝒟(D)` to `exp(ℓN_D)v`, `ℓ = log(u/π)`; then `N(x) ∈ Fil^{i−1}S_{K₀}·𝒟(D)`
+because `N(ℓ) = −1`. A morphism `𝒟(D) → 𝒟(D′)` carries the section to the section, so it is
+`S_{K₀} ⊗ f` for a `(φ, N)`-map `f : D → D′`, which respects the filtrations of `D_K`, `D′_K` because
+`f_π` recovers them; the essential image follows by building `𝒟(D)` from the recovered `D`. For the
+Galois comparison, a homomorphism `𝒟(D) → B̂⁺_st` sends `D`, on which `N` is nilpotent, into `B⁺_st`, the
+union of the kernels of the powers of `N` on `B̂⁺_st` (PadicHodgeTheory §0.6); compatibility with the
+filtrations is proved by induction on the filtration degree, and surjectivity by extending a map on `D`
+`S`-linearly (the argument of Breuil 1998, proof of Proposition 4.1.1.2, written there for `K = K₀`
+and a strongly divisible lattice). *Needs:* FiniteFlatGroupsAndIntegralPadicHodgeTheory §§R07.3.1,
+R07.4.1, R07.4.31; PadicLocalLanglandsForGL2Qp §0.2; PadicHodgeTheory §§0.5, 0.6;
+gap:breuil-ast-general-K; PadicPeriodRings §4.1.
 
 **Checks.**
 
@@ -392,18 +428,22 @@ R07.4.31; PadicLocalLanglandsForGL2Qp §0.2; PadicHodgeTheory §§0.5, 0.6; Padi
   for `i ≥ 1`; a jump shifts the filtration of `S`.
 - `D = K₀e₀ ⊕ K₀e₁` with `N(e₁) = e₀`, `N(e₀) = 0`: `N_𝒟(1 ⊗ e₁) = 1 ⊗ e₀` while `N_𝒟(u ⊗ e₁) =
   −u ⊗ e₁ + u ⊗ e₀`; the monodromy of `𝒟(D)` is not `S_{K₀}`-linear, as Breuil's definition requires.
+- The functor is not essentially surjective onto the category as defined. `𝒟 = S_{K₀}` with `φ`, `N`
+  and `Fil^i 𝒟 = 𝒟` for every `i` satisfies every axiom (the determinant of `φ` is `1`), but
+  `f_π(Fil^i 𝒟) = K` for every `i`, whereas `f_π(Fil^i 𝒟(D)) = Fil^i D_K` is `0` for large `i`; so it is
+  no `𝒟(D)`, and the condition `f_π(Fil^i 𝒟) = 0` for large `i` of the essential image excludes it.
 
-### 3.2 Kisin modules give Breuil modules
+### 3.2 Kisin modules give filtered `(φ, N)`-modules over `S_{K₀}`
 
 Let `𝓜 = 𝒪 ⊗_𝔖 𝔐` with Kisin's operator `N_∇` over `−uλ d/du` (FiniteFlatGroupsAndIntegralPadicHodgeTheory
 §§R07.4.6, R07.4.10, R07.4.13). Define `𝒟_𝔐 = S_{K₀} ⊗_{φ,𝔖} 𝔐 = S_{K₀} ⊗_{φ,𝒪} 𝓜`, with
 `Fil^i 𝒟_𝔐 = {x : (1 ⊗ φ_𝔐)(x) ∈ Fil^i S_{K₀} ⊗_𝔖 𝔐}` and
 `N = N ⊗ 1 + (p/φ(λ))·(1 ⊗ N_∇)` (`φ(λ)` is a unit of `S_{K₀}`). Prove:
 
-- (a) `𝒟_𝔐` is a Breuil module (Liu 2008, Proposition 3.2.1);
-- (b) there is a unique isomorphism of Breuil modules `ι_S : 𝒟_𝔐 ≅ 𝒟(D)`, compatible with Kisin's
-  identification of `D` with `𝓜/u𝓜` (Liu 2008, Corollary 3.2.3 and §3.4; Liu 2018, Theorem 2.3.2 (1);
-  Du–Liu, §3.1 (2)–(3));
+- (a) `𝒟_𝔐` is a filtered `(φ, N)`-module over `S_{K₀}` (Liu 2008, Proposition 3.2.1);
+- (b) there is a unique isomorphism `ι_S : 𝒟_𝔐 ≅ 𝒟(D)` of filtered `(φ, N)`-modules over `S_{K₀}`,
+  compatible with Kisin's identification of `D` with `𝓜/u𝓜` (Liu 2008, Corollary 3.2.3 and §3.4;
+  Liu 2018, Theorem 2.3.2 (1); Du–Liu, §3.1 (2)–(3));
 - (c) with `φ_𝔐(e) = eA` in a basis `e` of `𝔐` and `AB = E^h` (`B` over `𝔖`), the vectors
   `(1 ⊗ e)B` form an `𝔖`-basis of `Fil^h(𝔖 ⊗_{φ,𝔖} 𝔐) = {x : (1 ⊗ φ_𝔐)(x) ∈ E^h𝔐}` and an
   `S_{K₀}`-basis of `Fil^h 𝒟_𝔐` (Du–Liu, proof of Theorem 3.2.1).
@@ -432,9 +472,9 @@ Assume `T` is `G_K`-stable. Prove:
   `A_cris ⊗_S 𝒟(D)` that extends the natural `G_∞`-action and commutes with `φ` and the filtration
   (Liu 2008, Lemma 5.1.1; Liu 2018, (2.3.1));
 - (b) the composite `A_cris ⊗_S 𝒟(D) ≅ (A_cris ⊗_{𝔖,ι₁} 𝔐)[1/p] ↪ T ⊗ B⁺_cris`, of `ι_S` (3.2) and of
-  the inclusion `M₁(T) ⊆ A_inf ⊗ T` (1.3 (c)), is injective and `G_K`-equivariant (Liu 2018,
-  Theorem 2.3.2 (2)–(3); Liu 2008, Lemma 5.2.1 and Corollary 5.2.2; Liu 2010, (3.2.1); Du–Liu, §3.1
-  (5)–(6));
+  the inclusion `M₁(T) ⊆ A_inf ⊗ T` (1.3 (c) with `φ` applied: `M₁(T) = A_inf·(φ ⊗ 1)(M₀(T))`), is
+  injective and `G_K`-equivariant (Liu 2018, Theorem 2.3.2 (2)–(3); Liu 2008, Lemma 5.2.1 and
+  Corollary 5.2.2; Liu 2010, (3.2.1); Du–Liu, §3.1 (5)–(6));
 - (c) hence for `g ∈ G_K` and `x ∈ 𝔖 ⊗_{φ,𝔖} 𝔐 ⊂ T ⊗ A_cris`, `g(x) = Σ_i γ_i(−log[ε(g)]) N^i(x)`;
 - (d) the image of `1 ⊗ D` under (b) is `s(D) = {Σ_n γ_n(−log[π♭]) N^n(y) : y ∈ D_st(V)} ⊂ V ⊗ B⁺_cris`,
   and `y ↦ Σ_n γ_n(−log[π♭]) N^n(y)` is a `φ`- and `N`-compatible isomorphism `D_st(V) ≅ s(D)`
@@ -444,13 +484,13 @@ Assume `T` is `G_K`-stable. Prove:
 and `φ(log[ε(g)]) = p log[ε(g)]`, with Griffiths transversality. (d): `N(log[π♭]) = 1` gives
 `N(Σ_n γ_n(−log[π♭])N^n y) = 0`, so the sum lies in `V ⊗ B⁺_cris`, and
 `g(log[π♭]) = log[π♭] + log[ε(g)]` gives the transformation law of (a). (b): by 3.1,
-`V^∨ = Hom_{S,Fil,φ,N}(𝒟(D), Â_st[1/p])`; specialising `X ↦ 0` is a `G_∞`-equivariant bijection onto
+`V^∨ = Hom_{S,Fil,φ,N}(𝒟(D), B̂⁺_st)`; specialising `X ↦ 0` is a `G_∞`-equivariant bijection onto
 `Hom_{A_cris,Fil,φ}(A_cris ⊗_S 𝒟(D), B⁺_cris)` (Liu 2008, Lemma 3.4.3), and it is `G_K`-equivariant for
-the action (a) because `g(X) = ε(g)X + ε(g) − 1` in `Â_st` (Liu 2008, Lemma 5.2.1); dualising gives an
+the action (a) because `g(X) = [ε(g)]X + [ε(g)] − 1` in `Â_st` (Liu 2008, Lemma 5.2.1); dualising gives an
 embedding which agrees with the one induced by `M₁(T)` on `𝔖 ⊗_{φ,𝔖} 𝔐`, because both restrict to
 Kisin's `G_∞`-equivariant comparison of §R07.4.13. *Needs:* 1.3; 3.1; 3.2;
-FiniteFlatGroupsAndIntegralPadicHodgeTheory §§R07.4.13, R07.4.31; PadicHodgeTheory §§0.5, 3.5;
-PadicPeriodRings §§3, 4.1–4.2.
+FiniteFlatGroupsAndIntegralPadicHodgeTheory §§R07.4.13, R07.4.31; PadicHodgeTheory §§0.5, 0.6, 3.5;
+gap:breuil-ast-general-K; PadicPeriodRings §§3, 4.1–4.2.
 
 **Checks.**
 
@@ -472,8 +512,8 @@ PadicPeriodRings §§3, 4.1–4.2.
 ### Dependencies
 
 Layer 1; FiniteFlatGroupsAndIntegralPadicHodgeTheory §§R07.3.1, R07.4.1, R07.4.6, R07.4.10, R07.4.13,
-R07.4.31; PadicLocalLanglandsForGL2Qp §0.2; PadicHodgeTheory §§0.5, 0.6, 3.5; PadicPeriodRings §§3,
-4.1–4.2.
+R07.4.31; PadicLocalLanglandsForGL2Qp §0.2; PadicHodgeTheory §§0.5, 0.6, 3.5 (with
+gap:breuil-ast-general-K); PadicPeriodRings §§3, 4.1–4.2.
 
 ## Layer 4: Prismatic and logarithmic self-products of the Breuil–Kisin prism
 
@@ -554,7 +594,7 @@ the proof of Theorem 3.2.1):
 and `ι₀(E)` generate `ker θ`), and the divided powers `γ_i(w)` land in `A_max` by the norm estimate of
 Proposition 2.4.3; injectivity reduces to the transcendence of `θ(μ/ι₀(E))` over `K` (Lemma 2.4.4).
 (b)–(c): `g(μ) = [ε]^{χ(g)} − 1` and `g(w) = (E/g(E))·([ε]^{χ(g)} − 1)/E`; `δ` commutes with `g`, and
-`u`, `μ` and all `δ^i(w)` lie in `W(𝔪_{C♭})`. (d): writing `ε(g) = [ε]^{c(g)}`,
+`u`, `μ` and all `δ^i(w)` lie in `W(𝔪_{C♭})`. (d): writing `[ε(g)] = [ε]^{c(g)}`,
 `g(E)/E = 1 + Σ_{i≥1} (E^{(i)}(u)/i!)·u^i([ε]^{c(g)} − 1)^{i−1}·([ε]^{c(g)} − 1)/E` lies in `A^{(2)}_st`,
 because `([ε]^{c(g)} − 1)/E` is `w` times an element of `ℤ_p⟦μ⟧`; `g(E)` is distinguished and divisible by `E`, so the ratio of two
 distinguished elements is a unit (PrismaticCohomology §0.62). *Needs:* 4.1, 4.2; PadicHodgeTheory §0.5 (`A_max`); PadicPeriodRings §§1.5, 4.1;
@@ -665,7 +705,12 @@ Prove (Du–Liu, Lemmas 5.0.11–5.0.13, Proposition 4.3.1 and Theorem 5.0.14):
 `W⟦u, v/u − 1⟧`, whose prismatic envelope along `(v/u − 1)/E` is `A^{(2)}_st`. (b): in
 `(A^{(2)})_perf`, `u₂ = [μ′]u₁` for a unit `μ′`, which gives a log structure on the perfection and
 inverse maps by the universal properties. (c) follows from (b) and the invariance of étale
-`φ`-modules under perfection (PrismaticCohomologyPartIII §7.8 (1)). *Needs:* 4.2, 4.5, 4.6;
+`φ`-modules under perfection (PrismaticCohomologyPartIII §7.8 (1)). (d) follows from 4.5 (a) and (c),
+applied to the self-products and triple products. It is proved this way rather than deduced from
+PrismaticCohomologyPartIV §8.74 (Laurent F-crystals on the absolute saturated log prismatic site
+and `p`-Kummer local systems) for `(Spf 𝒪_K, ℕ)`: that route would need the comparison of the strict
+site of 4.6 with the saturated site and the log diamond generic fibre, which nothing else here
+uses. *Needs:* 4.2, 4.5, 4.6;
 PrismaticCohomologyPartIII §7.8; PrismaticCohomologyPartIV §8.7.
 
 **Checks.**
@@ -702,12 +747,14 @@ height `≤ h` when `𝔐` is effective of `E`-height `≤ h`. Prove that `T̂(M
 `ℤ_p`-module with a `G_K`-action whose restriction to `G_∞` is `T(𝔐)` (continuity is part of 5.3), and
 that `M̂ ↦ R̂ ⊗_{φ,A^{(2)}_st} M̂` (4.4 (d)) carries `(φ, Ĝ)`-modules of height `≤ h` to Liu's
 `(φ, Ĝ)`-modules over `R̂`, whose contravariant realisation is `T̂(M̂)^∨` (Du–Liu, Definition 3.3.2 and
-§3.3; Liu 2010, Definition 2.2.3 and Lemma 3.1.1). *Needs:* 1.1; 4.2, 4.3, 4.4.
+§3.3; Liu 2010, Definition 2.2.3 and Lemma 3.1.1). *Needs:* 1.1; 4.2, 4.3, 4.4; 5.2 (for the
+twist in the API).
 
 The API:
 
 - `T̂` is compatible with `⊗` and duals (with the inverse transpose action), and with the twist by
-  `𝔖{n}` carrying the `(φ, Ĝ)`-structure of `ℤ_p(n)` from 5.4.
+  `𝔖{n}` carrying the `(φ, Ĝ)`-structure of `ℤ_p(n)` built from the one 5.2 gives for `ℤ_p(−1)` (the
+  action of `G_K` on `ι_st(A^{(2)}_st)·𝔐₀(ℤ_p(−1))`) and its dual.
 - A morphism of `(φ, Ĝ)`-modules is determined by its underlying morphism of Breuil–Kisin modules.
 
 **Checks.**
@@ -753,23 +800,31 @@ Prove that for every `(φ, Ĝ)`-module `M̂`, `T̂(M̂)[1/p]` is semistable, wit
 `[−h, 0]` when `M̂` has height `≤ h`, and that `T̂` is fully faithful (Liu 2010, Theorem 2.3.1 with
 Lemma 3.1.1, Proposition 3.1.3, §3.1 and, for `p = 2`, §§4.2–4.3; Du–Liu, proof of Theorem 3.3.3).
 
-*Proof route.* Pass to Liu's module over `R̂` (5.1). (i) The comparison
-`W(R) ⊗_{R̂} (R̂ ⊗_{φ} M̂) ↪ W(C♭) ⊗ T̂(M̂)` is injective, `G_K`-equivariant, with cokernel killed by
-`φ(𝔱)^h` (1.3 (c) through `φ`). (ii) `R_{K₀} ⊗_{φ,𝔖} 𝔐` is then `G_K`-stable inside `B⁺_cris ⊗ T̂(M̂)`,
-and on the `φ`-equivariant section `D̄ ⊂ S_{K₀} ⊗_{φ,𝔖} 𝔐` of `𝒟/I₊𝒟` the group `Ĝ` acts with
-coefficients in `K₀⟦t⟧ ∩ R_{K₀}` (by 4.4 (c); Liu's 2007 Lemmas 7.1.3 and 7.3.1, as cited in Liu 2010,
-§3.1). (iii) For `p > 2`, `τ` acts on `D̄` by a matrix `A(t)` with `A(χ(g)t) = A(t)^{χ(g)}` for
-`g ∈ H_K`, and `A(0) = 1` by axiom (3); so `log A(t) = N·t` defines `N` with `Nφ = pφN`, and the vectors
-`Σ_i γ_i(log[π♭]) ⊗ N^i(x)`, `x ∈ D̄`, span a `K₀`-subspace of `(B⁺_st ⊗ T̂(M̂))^{G_K}` of dimension
-`rk 𝔐`, so `T̂(M̂)[1/p]` is semistable. For `p = 2`, Liu's §4.2 shows semistability over `K(π_l)` for
-large `l` and descends it (§4.3). Full faithfulness: a `G_K`-map `T̂(M̂) → T̂(M̂′)` comes from a unique
-morphism of Breuil–Kisin modules (1.1), which is `Ĝ`-equivariant after extension because (i) is
-injective and `G_K`-equivariant. *Needs:* 1.1, 1.3; 3.1; 4.4; 5.1; PadicPeriodRings §§4.1–4.3.
+*Proof route.* It suffices to treat effective modules. If `𝔐` has pole order `≤ b`, give `𝔖{−1}` the
+`(φ, Ĝ)`-structure that 5.2 gives for `ℤ_p(−1)`, the action of `G_K` on `ι_st(A^{(2)}_st)·𝔐₀(ℤ_p(−1))`
+(axiom (2) by 1.3 (a), axiom (3) by 3.3 (a)); then `M̂ ⊗ 𝔖{−b}` is effective and
+`T̂(M̂ ⊗ 𝔖{−b}) = T̂(M̂)(−b)` (5.1). For effective `M̂`, pass to Liu's module over `R̂` (5.1). (i) The
+comparison `W(R) ⊗_{R̂} (R̂ ⊗_{φ} M̂) ↪ W(C♭) ⊗ T̂(M̂)` is injective, `G_K`-equivariant, with cokernel
+killed by `φ(𝔱)^h` (1.3 (c) through `φ`). (ii) `R_{K₀} ⊗_{φ,𝔖} 𝔐` is then `G_K`-stable inside
+`B⁺_cris ⊗ T̂(M̂)`, and on the `φ`-equivariant section `D̄ ⊂ S_{K₀} ⊗_{φ,𝔖} 𝔐` of `𝒟/I₊𝒟` the group `Ĝ`
+acts with coefficients in `K₀⟦t⟧ ∩ R_{K₀}` (by 4.4 (c); Liu's 2007 Lemmas 7.1.3 and 7.3.1, as cited in
+Liu 2010, §3.1). (iii) For `p > 2`, `τ` acts on `D̄` by a matrix `A(t)` with `A(χ(g)t) = A(t)^{χ(g)}`
+for `g ∈ H_K`, and `A(0) = 1` by axiom (3); so `log A(t) = −N·t` defines `N` with `Nφ = pφN`, with the
+sign of 3.3 (a): `τ` acts on `D̄` by `exp(−tN)`, while `τ(log[π♭]) = log[π♭] + t`. Hence the vectors
+`Σ_i γ_i(log[π♭]) ⊗ N^i(x)`, `x ∈ D̄`, are fixed by `τ` and by `H_K`, and span a `K₀`-subspace of
+`(B⁺_st ⊗ T̂(M̂))^{G_K}` of dimension `rk 𝔐`, so `T̂(M̂)[1/p]` is semistable. For `p = 2`, Liu's §4.2
+shows semistability over `K(π_l)` for large `l` and descends it (§4.3). Full faithfulness: a `G_K`-map
+`T̂(M̂) → T̂(M̂′)` comes from a unique morphism of Breuil–Kisin modules (1.1), which is `Ĝ`-equivariant
+after extension because (i) is injective and `G_K`-equivariant. *Needs:* 1.1, 1.3; 3.1, 3.3; 4.4; 5.1,
+5.2; PadicPeriodRings §§4.1–4.3.
 
 **Checks.**
 
 - Without axiom (3) the realisation can be potentially semistable and not semistable: the module
   of 5.1, *Checks*, is semistable only over `K₁` (Liu 2010, Theorem 4.2.2).
+- The sign in (iii): on `D̄ = K₀e₀ ⊕ K₀e₁` with `N(e₁) = e₀`, `N(e₀) = 0`, `log A(t) = −N·t` gives
+  `τ(e₁) = e₁ − t e₀`, so `τ(e₁ + log[π♭]e₀) = e₁ − t e₀ + (log[π♭] + t)e₀ = e₁ + log[π♭]e₀`; with
+  `log A(t) = N·t` the same vector would move to `e₁ + (log[π♭] + 2t)e₀`.
 - `A(0) = 1` is what makes `log A(t)` defined; for the module of 5.1, *Checks*, `A(0)` is the matrix
   of a generator of `Gal(K₁/K)`, of order `p`.
 
@@ -792,8 +847,9 @@ has weights `≤ 0`, and `𝔖{b}` carries the structure obtained from 5.2 for `
 **Checks.**
 
 - `T_π` and `ℤ_p(1) ⊕ ℤ_p` have the same Breuil–Kisin module `𝔖{1} ⊕ 𝔖` (1.2, *Checks*), whose
-  decomposition is canonical because `Hom_{G_∞}(ℤ_p, ℤ_p(1)) = 0`; on the `(φ, Ĝ)`-module of
-  `ℤ_p(1) ⊕ ℤ_p` the action of `τ` preserves it, on that of `T_π` it does not, since `T_π` is not split.
+  decomposition is canonical because `Hom_{G_∞}(ℤ_p, ℤ_p(1)) = 0` and `Hom_{G_∞}(ℤ_p(1), ℤ_p) = 0`;
+  on the `(φ, Ĝ)`-module of `ℤ_p(1) ⊕ ℤ_p` the action of `τ` preserves it, on that of `T_π` it does
+  not, since `T_π` is not split.
 - Rank zero: the zero module corresponds to the zero lattice.
 
 ### 5.5 The crystalline criterion
@@ -989,7 +1045,7 @@ Layers 1, 4 and 5; PrismaticCohomologyPartII §3.9; PrismaticCohomologyPartIII �
 
 ## Downstream consumers
 
-- **ShortGRH/CrystallineRepresentationsAndKisinModules.** Its module `M(L)` and value-field module `N(L)`
+- **CrystallineRepresentationsAndKisinModules.** Its module `M(L)` and value-field module `N(L)`
   (§5.6) play the parts of `M₀(L)` and `𝔐₀(L)` on the Kummer chart of a uniformiser (§7.6), with
   `Γ = Γ′ = G_K` and a lattice `L` with continuous crystalline action. Identifying them is a statement
   about that roadmap's objects and belongs there. Its inputs from here are 2.2 (c), applied with the forms
@@ -997,7 +1053,7 @@ Layers 1, 4 and 5; PrismaticCohomologyPartII §3.9; PrismaticCohomologyPartIII �
   §5.8 (c), (i) supply together with the `G_∞`-invariance of `N(L)`. Once the identification is made,
   1.2 contains its §5.8 (h) inclusion `E^{a(L)}φ(N(L)) ⊆ N(L)` (weights in `[−a, a]`) and adds the reverse
   inclusion `E^{a(L)}N(L) ⊆ 𝔖·φ(N(L))`.
-- **ShortGRH/SelmerBoundsForAnticyclotomicTwists** uses localised value-field modules built the same way
+- **SelmerBoundsForAnticyclotomicTwists** uses localised value-field modules built the same way
   (its §3.3a).
 - Roadmaps that cite FiniteFlatGroupsAndIntegralPadicHodgeTheory §R07.4.13 for lattices in semistable
   representations (AutomorphicGaloisRepresentations, HeckeStacksAndLocalShtukas,
@@ -1014,16 +1070,23 @@ Layers 1, 4 and 5; PrismaticCohomologyPartII §3.9; PrismaticCohomologyPartIII �
   contravariant effective lattice and §R07.4.16 the crystalline functor; on crystalline lattices the
   module here is that of §R07.4.16 (1.2 (a));
 - the recognition criteria over `𝔖` and over `A_inf` (Layer 2);
-- the Breuil modules over `S` attached to Kisin modules, Breuil's equivalence as used here, and the
-  monodromy formula for the `G_K`-action on `A_cris ⊗ 𝒟` (Layer 3); the ring `S` with `Fil¹S`, `φ₁`, `N`,
-  the ideals `Fil^{k−1}S` for `k ≤ p` and `Â_st` are FiniteFlatGroupsAndIntegralPadicHodgeTheory's
-  (§§R07.4.1, R07.4.31), and `B̂⁺_st` is PadicHodgeTheory's (§0.6);
+- the filtered `(φ, N)`-modules over `S_{K₀}` attached to Kisin modules, Breuil's full faithfulness
+  and recovery theorem, and the monodromy formula for the `G_K`-action on `A_cris ⊗ 𝒟` (Layer 3). The
+  ring `S` with `Fil¹S`, `φ₁` and `N` is FiniteFlatGroupsAndIntegralPadicHodgeTheory's (§R07.4.1, for
+  every `K` of *Conventions*); the ideals `Fil^{k−1}S` for `k ≤ p` and `Â_st` with its filtration are
+  stated there for finite `K/ℚ_p` (§R07.4.31). `Â_st` and `B̂⁺_st` are PadicHodgeTheory's (§0.6), which
+  constructs them for finite `K/ℚ_p`; for every `K` of *Conventions* they are asked of it by
+  gap:breuil-ast-general-K;
 - the rings `A^{(2)}_max`, `A^{(2)}_st`, `A^{(2)}_st,max`, `R_{K₀}`, `R̂`, their embeddings into `A_inf`, the
   strict absolute logarithmic prismatic site of `𝒪_K`, the logarithmic self-products of the
   Breuil–Kisin log prism and descent over them (Layer 4). `A^{(2)} = 𝔖^{(1)}` and `A^{(3)}` are
   PrismaticCohomologyPartIII's (§7.12 (3)); log prisms and the integral absolute log prismatic site
   are PrismaticCohomologyPartIV's (§§8.7, 8.20), of which Layer 4 uses the strict variant with the
-  strict flat topology;
+  strict flat topology. PrismaticCohomologyPartIV §§8.73–8.74 classify Laurent F-crystals on the
+  absolute saturated log prismatic site by `p`-Kummer local systems, which for `(Spf 𝒪_K, ℕ)` gives
+  `G_K`-lattices of the same kind as 4.7 (d); 4.7 (d) is proved here from 4.5 and 4.7 (b)–(c) on the
+  strict site, without the comparison of the two sites and the log diamond generic fibre that
+  deducing it from §8.74 would need;
 - `(φ, Ĝ)`-modules and their classification theorem and crystalline criterion (Layer 5);
 - the independence of the uniformiser for semistable lattices (Layer 6); the crystalline statement
   over `A_inf` is PrismaticCohomologyPartIII §7.24 (4);
@@ -1078,12 +1141,15 @@ Nothing: the pinned Tau Ceti has no Breuil–Kisin, Kisin or `(φ, Ĝ)`-module m
   §R07.4.6 (Kisin's `(φ, N_∇)`-modules, the cokernel formula and the comparison `ξ` of Kisin's
   Lemma 1.2.6), §R07.4.10, §R07.4.11 (full faithfulness and Kisin's Lemma 2.1.10), §R07.4.12,
   §R07.4.13 (semistable representations have finite `E`-height), §R07.4.15 (the twist `𝔖{1}`),
-  §R07.4.16 (the maps `ι₀, ι₁` and the crystalline functor), §R07.4.18 (Breuil modules of Kisin modules of height `≤ 1`), §R07.4.19, §R07.4.21, §R07.4.31 (`Fil^{k−1}S`,
+  §R07.4.16 (the maps `ι₀, ι₁` and the crystalline functor), §R07.4.18 (Breuil modules of Kisin
+  modules of height `≤ 1`), §R07.4.19, §R07.4.21, §R07.4.31 (for finite `K/ℚ_p`: `Fil^{k−1}S`,
   `φ_{k−1}`, `Â_st` with its `G_K`-action, Frobenius, monodromy and filtration), §R07.3.1.
 - Assumed of §R07.4.15: the Frobenius of `𝔖{1}` has a simple pole along `E`, as its construction from
   the divided conormal transitions gives, as §R07.4.16 (*Checks*) and AInfCohomology §AI.7 use, and as
-  *Conventions* pins. The section's sentence giving the Frobenius in a basis as `x ↦ c_E E φ(x)` must
-  read `x ↦ c_E E^{−1} φ(x)` (gap `bk-twist-frobenius-pole`).
+  *Conventions* pins.
+- What FiniteFlatGroupsAndIntegralPadicHodgeTheory must provide (gap:bk-twist-frobenius-pole): the
+  sentence of §R07.4.15 giving the Frobenius of `𝔖{1}` in a basis as `x ↦ c_E E φ(x)` must read
+  `x ↦ c_E E^{−1} φ(x)`, a simple pole along `E`. Needed by 1.2.
 
 ### From TauCetiRoadmap.PrismaticCohomologyPartIII
 
@@ -1113,9 +1179,16 @@ Nothing: the pinned Tau Ceti has no Breuil–Kisin, Kisin or `(φ, Ĝ)`-module m
 
 - PadicPeriodRings §§1.5, 3, 4.1–4.3 (`B⁺_dR`, `A_cris`, `B⁺_cris`, `B_st`, `D_st`, `D_dR`, the semistable
   and crystalline predicates).
-- PadicHodgeTheory §0.5 (`A_max`, `B_st` and its absolute monodromy), §0.6 (`B̂⁺_st`, its
-  `G_K`-invariants and the normalisation `N = −N_π/e`), §§3.4–3.5 (filtered `(φ, N)`-modules and the
-  semistable classification).
+- PadicHodgeTheory §0.5 (`A_max`, `B_st` and its absolute monodromy), §0.6 (Breuil's ring, the
+  inverse limit `A_cris⟨X⟩^∧` with `g`, `φ` and `N_π`, and `B̂⁺_st`, its `G_K`-invariants, `B⁺_st` as the
+  union of the kernels of the powers of `N`, and the normalisation `N = −N_π/e`), §§3.4–3.5 (filtered
+  `(φ, N)`-modules and the semistable classification).
+- What PadicHodgeTheory must provide (gap:breuil-ast-general-K): Breuil's ring `Â_st = A_cris⟨X⟩^∧`
+  with `g(X) = [ε(g)](1 + X) − 1`, `φ(X) = (1 + X)^p − 1`, `N_π(X) = 1 + X`, the `S`-algebra structure
+  `u ↦ [π♭](1 + X)^{−1}`, the filtration generated by the `Fil^a A_cris·γ_b(X)` with `a + b ≥ r`, and
+  `B̂⁺_st = Â_st[1/p]` with `B⁺_st` the union of the kernels of the powers of `N`, for every complete
+  discretely valued `K` of characteristic `0` with perfect residue field, not only finite `K/ℚ_p`
+  (§0.6). Needed by 3.1 and 3.3.
 - PadicLocalLanglandsForGL2Qp §0.2 (the carrier of filtered `(φ, N)`-modules and weak admissibility).
 
 ## References
@@ -1128,16 +1201,16 @@ Nothing: the pinned Tau Ceti has no Breuil–Kisin, Kisin or `(φ, Ĝ)`-module m
   representations*, arXiv:2106.14735v2. Cited: Proposition 5.3; Theorem 5.6; Theorem 7.2; Theorem 7.9;
   Remark 7.12.
 - [Breuil1997] C. Breuil, *Représentations p-adiques semi-stables et transversalité de Griffiths*,
-  Math. Ann. 307 (1997), 191–224. Cited: §6.
+  Math. Ann. 307 (1997), 191–224. Cited: §6, Proposition 6.2.1.1.
 - [Breuil1998] C. Breuil, *Construction de représentations p-adiques semi-stables*, Ann. Sci. ÉNS (4)
-  31 (1998), 281–327. Cited: §4.1.1, Proposition 4.1.1.2.
+  31 (1998), 281–327. Cited: Proposition 4.1.1.2 and its proof (the case `K = K₀`).
 - [DuLiu2026] H. Du, T. Liu, *A prismatic approach to (φ, Ĝ)-modules and F-crystals*, J. Eur. Math.
   Soc. 28 (2026); arXiv:2107.12240v3. Cited: §§2–5, Definitions 2.2.1, 3.3.2, 4.2.1, 5.0.6, 5.0.17;
   Lemmas 2.2.2–2.2.3, 2.2.10, 2.3.2, 2.3.4, 2.4.4, 3.2.3, 3.3.1, 4.2.6–4.2.8, 4.3.3, 5.0.10–5.0.13;
   Propositions 2.2.8, 2.2.13, 2.3.1, 2.4.3, 3.2.2, 4.3.1, 5.0.8, 5.0.16; Corollaries 2.2.9, 2.4.5,
   3.3.4, 4.1.9; Theorems 3.2.1, 3.3.3, 4.2.11, 5.0.14, 5.0.18.
 - [Gao2023] H. Gao, *Breuil–Kisin modules and integral p-adic Hodge theory*, J. Eur. Math. Soc. 25
-  (2023), 3979–4032; arXiv:1905.08555v6. Cited: §1.4, Definitions 1.1.5, 1.1.15, Remark 1.1.6,
+  (2023), 3979–4032; arXiv:1905.08555v6. Cited: §1.4.6, Definitions 1.1.5, 1.1.15, Remark 1.1.6,
   Theorem 1.1.11, §7.1, Proposition 7.1.11; and, for what is not planned here, Theorem 6.2.4,
   Propositions 7.1.10–7.1.11, Theorem 7.3.1.
 - [Kisin2006] M. Kisin, *Crystalline representations and F-crystals*, Progr. Math. 253 (2006),
