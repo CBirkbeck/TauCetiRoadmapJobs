@@ -1,0 +1,16 @@
+{
+ "review": {
+  "status": "needs_changes",
+  "reviewer": "independent-review-PRREVIEW-CohomologyOfGroupSchemesAndCurrentAlgebras~2",
+  "head": "6de8c959075b85277526ae1ae6750576718ed49d",
+  "pr": 3783,
+  "folder": "CohomologyOfGroupSchemesAndCurrentAlgebras",
+  "date": "2026-12-05",
+  "findings": 5,
+  "blocking": 5,
+  "corrections": 8,
+  "format_notes": 5,
+  "notes": "Full review. Seeded sample (1.1, 2.1, 2.2, 2.3, 2.5, 3.1, 3.2, 3.4, 4.1, 4.3, 4.4, 5.1, 5.2, 5.3, 5.5) checked by computation; none of the cited texts was legally readable (Takeuchi 1972/1979, Garland-Lepowsky, Cline-Parshall-Scott, Kumar paywalled; Hochschild 1961 blocked by Project Euclid; Hochschild-Serre on JSTOR; Jantzen and Milne not found), so 0 of 16 locators checked against text; Fishel-Grojnowski-Teleman 2008 read and consistent with 5.2/5.3. Suggested.lean elaborates with only sorry warnings; #check of all 13 declarations matches the README; one-tactic probes fail because the three stand-ins are sorry'd data (R01); an Ext-over-U(L) carrier probe elaborates at the pins. Dependency check: CYCLE with JetSchemesAndArcSpaces set aside as false positive (its subsection says nothing is taken from this roadmap); no UPWARD line. Automatic checks: sorry-in-def real (R01); Mathlib submodule imports, PR numbers and letI in signature real (format notes). 23 cross-roadmap citations resolved on main and at the JetSchemesAndArcSpaces head; Tau Ceti main declarations past the pin not verifiable.",
+  "text": "b0e2f8638a90ff6a"
+ }
+}
