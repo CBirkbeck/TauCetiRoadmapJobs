@@ -1,0 +1,16 @@
+{
+ "review": {
+  "status": "accepted",
+  "reviewer": "independent-review-PRREVIEW-SkorokhodSpace~4",
+  "head": "751a8396793fd27d222bfc08cc8da5c802a82aa1",
+  "pr": 3801,
+  "folder": "SkorokhodSpace",
+  "date": "2026-12-05",
+  "findings": 0,
+  "blocking": 0,
+  "corrections": 0,
+  "format_notes": 2,
+  "notes": "review of the change against main: 75 changed lines since c515f7f. Checked: the five remarks of the previous review against this head (C01, C02, N02, N03 repaired; N01 untouched); the new target of 4.3 by computed instances, by proof and against the supplier's definition; the three local-instance theorems by elaborated type; the Doob bound in the route of 4.2 against Mathlib's maximal_ineq at the pin; supplier sections on main and at the open revision; the record (no layer or item removed); the description against the head. Sample: of the seeded targets only 4.3 falls in the change; its one locator (Kallenberg, Lemma 7.3) is paywalled and not verifiable. Automatic checks: one form check fails (imports of other roadmaps' modules, untouched text, format note); dependency check 0 problems; Suggested.lean elaborates with sorry as the only warning.",
+  "text": "8176a16a2a87dd90"
+ }
+}
