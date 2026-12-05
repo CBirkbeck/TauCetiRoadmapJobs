@@ -6,17 +6,16 @@ id = "Liu2010"
 authors = "Tong Liu"
 title = "A note on lattices in semi-stable representations"
 year = 2007
-arxiv = "0709.4523v1"
 locator_scheme = "theorem"
 locator = "Theorem 2.3.1"
-url = "https://arxiv.org/abs/0709.4523v1"
-fetched_from = "https://arxiv.org/pdf/0709.4523v1"
-fetched_at = "2026-12-04T15:13:13Z"
-sha256 = "60abf5f554fa797e5817690e6c09d205899faedf1b0ca91074a523c5643c76c0"
-licence_class = "open-repository"
+url = "https://www.math.purdue.edu/~tongliu/pub/latticesnew2.pdf"
+fetched_from = "https://www.math.purdue.edu/~tongliu/pub/latticesnew2.pdf"
+fetched_at = "2026-12-05T05:47:27Z"
+sha256 = "40d9ad5c586dca503e35a4385ce0fd0437edeb6154309721119cf9d461a19f70"
+licence_class = "author-page"
 status = "certified"
-accessed = "2026-12-04"
-version_note = "arXiv v1 (p ≥ 3); published in Math. Ann. 346 (2010), 117–138; numbering of the published version unchecked"
+accessed = "2026-12-05"
+resolution = "https://github.com/TauCetiProject/TauCetiRoadmapJobs/issues/25330#issuecomment-7432691759"
 cited_for = ["T3", "E2"]
 
 [[source]]
@@ -233,8 +232,8 @@ sha256 = "e7110bb52bee1cdd4d54c5a8d1fbe1fa875a1bf50ea6ca10485b2d6d58c27b61"
 licence_class = "author-page"
 status = "certified"
 accessed = "2026-12-04"
-resolution = "https://github.com/TauCetiProject/TauCetiRoadmapJobs/issues/25272#issuecomment-7417372250"
 version_note = "author's version (30 pp., the author's page); published in Compositio Math. 144 (2008), 61–88; numbering of the published version unchecked; no page numbers cited"
+resolution = "https://github.com/TauCetiProject/TauCetiRoadmapJobs/issues/25272#issuecomment-7417372250"
 cited_for = ["T9", "E4"]
 
 [[source]]
@@ -252,8 +251,8 @@ sha256 = "c95cdfb17fd5e95d0e29868d055d08f20713d9a35d2258c46912c77f53a176da"
 licence_class = "open-repository"
 status = "certified"
 accessed = "2026-12-04"
-resolution = "https://github.com/TauCetiProject/TauCetiRoadmapJobs/issues/25272#issuecomment-7417372250"
 version_note = "published version (Numdam), Rend. Sem. Mat. Univ. Padova 119 (2008), 141–172; also cited: Definition 4.16, Theorem 5.10, Theorem 6.10"
+resolution = "https://github.com/TauCetiProject/TauCetiRoadmapJobs/issues/25272#issuecomment-7417372250"
 cited_for = ["Item 5 (Part II)"]
 
 [[source]]
@@ -268,6 +267,6 @@ sha256 = "0fa0c869f5ed7c02ea5a13ff7f0e6c8a3915be54f7942cb27efc88a62d456ea2"
 licence_class = "operator-local"
 status = "certified"
 local_name = "kisin2006.pdf"
-resolution = "https://github.com/TauCetiProject/TauCetiRoadmapJobs/issues/25272#issuecomment-7417406894"
 version_note = "author's version (34 pp.), the pagination FiniteFlatGroupsAndIntegralPadicHodgeTheory cites; published in Progress in Mathematics 253 (2006); theorem numbers cited, no page numbers"
+resolution = "https://github.com/TauCetiProject/TauCetiRoadmapJobs/issues/25272#issuecomment-7417406894"
 cited_for = ["T7", "E2"]
