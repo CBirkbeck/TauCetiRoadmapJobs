@@ -1,0 +1,16 @@
+{
+ "review": {
+  "status": "needs_changes",
+  "reviewer": "independent-review-PRREVIEW-EllipticSurfacesAndUniruledness~2",
+  "head": "5f5f31b33b7de7d05457a0f1bb4f6d7d93064f0f",
+  "pr": 3789,
+  "folder": "EllipticSurfacesAndUniruledness",
+  "date": "2026-12-05",
+  "findings": 3,
+  "blocking": 3,
+  "corrections": 7,
+  "format_notes": 3,
+  "notes": "Full review. Sample: all 15 seeded targets checked mathematically, plus every headline. Stacks 0BED, 0C5R, 0C5S read at their locators. Hartshorne, Kollár and Silverman are paywalled, and the Miranda author-page fetch did not complete. All supplier sections resolved on main, plus SchemeAndStackFoundations §0.9b and GenusOneCurvesAndJacobians at their heads. Suggested.lean elaborates with sorry warnings only; #check @ on all 23 declarations; the one-tactic probe closes nothing. The dependency check shows a real cycle with GenusOneCurvesAndJacobians (R01). The form scanners for imports, PR numbers and braced TeX are real (N01-N03). No checks set aside.",
+  "text": "2115cabcb9e2ac5d"
+ }
+}
