@@ -1,0 +1,16 @@
+{
+ "review": {
+  "status": "accepted",
+  "reviewer": "independent-review-PRREVIEW-SiegelWeilAndRallisFormulasOnUnitaryGroups~10",
+  "head": "8ccf5b3f1519d0aeec191351cc20fd32503be4ee",
+  "pr": 3533,
+  "folder": "ShortGRH/SiegelWeilAndRallisFormulasOnUnitaryGroups",
+  "date": "2026-12-05",
+  "findings": 0,
+  "blocking": 0,
+  "corrections": 2,
+  "format_notes": 3,
+  "notes": "review of the change against main: 605 changed lines since c5393aa. Checked: the four new proof routes (2.7 (a) from HermitianFormsAndLattices §2.5 (d); 3.3 (a) from §§6.1 (f), 6.1b, 6.5 (a); 3.5 (c), (d) from §6.4 (b); 6.9 from AnalyticNumberTheoryPartI §2.3a), recomputed with their constants; the Euler-factor form of 1.1 (g), 1.5 (b), (c); the new remarks of 1.4, 4.3, 5.1, 6.1 (d), 6.8 against ThetaKernelsForUnitaryDualPairs §6.11, LocalFactorsOfTwistsAndTypes §3.4, WeilRepresentationsOnBanachSpacesOfData §§2.3, 10.4, NormsOfThetaLifts §4.6, DeterminantsOfThetaLiftChains §3.6; the record (133 lettered statements, 7 layers, none lost); 28 cross-roadmap citations on main, at this head and at the open revision of the RiemannHypothesis family; seeded sample where it falls in the change, with Rallis 1984 Theorem I.1.1 and Wu 2013 Proposition 3.1 read; depcheck 0 problems; automatic checks all passed; Suggested.lean elaborates with no messages. Previous format notes N01, N02 not repaired, carried as N01-N03.",
+  "text": "6c366c5cb49504ac"
+ }
+}
