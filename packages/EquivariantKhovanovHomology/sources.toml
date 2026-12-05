@@ -1,0 +1,193 @@
+schema = "tauceti-roadmap-sources/v1"
+roadmap = "EquivariantKhovanovHomology"
+
+[[source]]
+id = "rasmussen2010"
+authors = "Jacob Rasmussen"
+title = "Khovanov homology and the slice genus"
+year = 2010
+venue = "Inventiones mathematicae 182"
+doi = "10.1007/s00222-010-0275-6"
+arxiv = "math/0402131v1"
+locator_scheme = "theorem"
+locator = "Theorem 4"
+url = "https://arxiv.org/abs/math/0402131v1"
+fetched_from = "https://arxiv.org/pdf/math/0402131v1"
+fetched_at = "2026-12-05T13:18:36Z"
+sha256 = "da5f17e5d649f48e39f8e58f1f7131e37fc57f45443a08456980ed4e23e040df"
+licence_class = "open-repository"
+status = "certified"
+accessed = "2026-12-05"
+version_note = "cited in the numbering of arXiv v1; the published Invent. Math. text is paywalled and its numbering was not checked"
+cited_for = ["5.3", "5.4", "6.2", "7.1", "7.3", "7.4", "7.5", "7.6"]
+
+[[source]]
+id = "lee2005"
+authors = "Eun Soo Lee"
+title = "An endomorphism of the Khovanov invariant"
+year = 2005
+venue = "Adv. Math. 197 (2005), 554-586"
+doi = "10.1016/j.aim.2004.10.015"
+arxiv = "math/0210213v3"
+locator_scheme = "theorem"
+locator = "Theorem 1.2"
+url = "https://arxiv.org/abs/math/0210213v3"
+fetched_from = "https://arxiv.org/pdf/math/0210213v3"
+fetched_at = "2026-12-05T13:18:46Z"
+sha256 = "12054162567b52cf3a621c6e29e0834691d354b4f66c812713e67ee366c821b3"
+licence_class = "open-repository"
+status = "certified"
+accessed = "2026-12-05"
+version_note = "cited in the numbering of arXiv v3; the published Adv. Math. text is paywalled and its numbering was not checked"
+cited_for = ["1.3", "5.3", "6.2", "7.6"]
+
+[[source]]
+id = "khovanov2006frob"
+authors = "Mikhail Khovanov"
+title = "Link homology and Frobenius extensions"
+year = 2006
+venue = "Fundamenta Mathematicae 190"
+doi = "10.4064/fm190-0-6"
+arxiv = "math/0411447v2"
+locator_scheme = "theorem"
+locator = "Proposition 3"
+url = "https://arxiv.org/abs/math/0411447v2"
+fetched_from = "https://arxiv.org/pdf/math/0411447v2"
+fetched_at = "2026-12-05T13:18:53Z"
+sha256 = "6246104f563abff67e7742cc113e4189c6afb6f6dfcaa9dbe6c31103c53208aa"
+licence_class = "open-repository"
+status = "certified"
+accessed = "2026-12-05"
+version_note = "arXiv v2; the paper has no numbered sections and is cited by its propositions, formula (5) and Example 3"
+cited_for = ["1.1", "1.2", "1.3", "1.4", "3.3"]
+
+[[source]]
+id = "barnatanmorrison2006"
+authors = "Dror Bar-Natan, Kim Morrison"
+title = "The Karoubi envelope and Lee's degeneration of Khovanov homology"
+year = 2006
+venue = "Algebr. Geom. Topol. 6 (2006) 1459-1469"
+doi = "10.2140/agt.2006.6.1459"
+arxiv = "math/0606542v4"
+locator_scheme = "section"
+locator = "§4"
+url = "https://arxiv.org/abs/math/0606542v4"
+fetched_from = "https://arxiv.org/pdf/math/0606542v4"
+fetched_at = "2026-12-05T13:19:07Z"
+sha256 = "5845d305c966c724e821b21841731bfb0576c91e3caca8316421b605096fdaab"
+licence_class = "open-repository"
+status = "certified"
+accessed = "2026-12-05"
+version_note = "arXiv v4"
+cited_for = ["5.1", "5.2"]
+
+[[source]]
+id = "barnatan2005tangles"
+authors = "Dror Bar-Natan"
+title = "Khovanov's homology for tangles and cobordisms"
+year = 2004
+venue = "Geom. Topol. 9 (2005) 1443-1499"
+doi = "10.2140/gt.2005.9.1443"
+arxiv = "math/0410495v2"
+locator_scheme = "section"
+locator = "§9.3"
+url = "https://arxiv.org/abs/math/0410495v2"
+fetched_from = "https://arxiv.org/pdf/math/0410495v2"
+fetched_at = "2026-12-05T13:19:16Z"
+sha256 = "7e8d5aad36eb62256206da2690cf3b59655793dab75d78e6229aeb62774cc6b1"
+licence_class = "open-repository"
+status = "certified"
+accessed = "2026-12-05"
+version_note = "arXiv v2"
+cited_for = ["1.3", "3.3"]
+
+[[source]]
+id = "mtv2007"
+authors = "Marco Mackaay, Paul Turner, Pedro Vaz"
+title = "A remark on Rasmussen's invariant of knots"
+year = 2005
+venue = "JKTR 16(3) (2007), 333-344"
+arxiv = "math/0509692v2"
+locator_scheme = "theorem"
+locator = "Proposition 3.1"
+url = "https://arxiv.org/abs/math/0509692v2"
+fetched_from = "https://arxiv.org/pdf/math/0509692v2"
+fetched_at = "2026-12-05T13:19:19Z"
+sha256 = "c3fdcf8cc72e366bcf98c2f9c5f801da625661a735c085f7f0964c42203956cc"
+licence_class = "open-repository"
+status = "certified"
+accessed = "2026-12-05"
+version_note = "arXiv v2, whose 2012 erratum withdraws the proof of Proposition 3.2 and Theorem 4.2"
+cited_for = ["5.3", "7.1"]
+
+[[source]]
+id = "khovanov2000"
+authors = "Mikhail Khovanov"
+title = "A categorification of the Jones polynomial"
+year = 1999
+venue = "Duke Math. J. 101 (2000), no. 3, 359--426"
+arxiv = "math/9908171v2"
+locator_scheme = "section"
+locator = "§2.2"
+url = "https://arxiv.org/abs/math/9908171v2"
+fetched_from = "https://arxiv.org/pdf/math/9908171v2"
+fetched_at = "2026-12-05T13:19:33Z"
+sha256 = "e10d8cc5c7024f54515e7345bb4139ab8d27651d050d22cba9079f16f1613420"
+licence_class = "open-repository"
+status = "certified"
+accessed = "2026-12-05"
+version_note = "arXiv v2"
+cited_for = ["1.4"]
+
+[[source]]
+id = "turner2006"
+authors = "Paul Turner"
+title = "Calculating Bar-Natan's characteristic two Khovanov homology"
+year = 2006
+venue = "J. Knot Theory Ramifications 15 (2006), 1335-1356"
+arxiv = "math/0411225v3"
+locator_scheme = "theorem"
+locator = "Theorem 3.2"
+url = "https://arxiv.org/abs/math/0411225v3"
+fetched_from = "https://arxiv.org/pdf/math/0411225v3"
+fetched_at = "2026-12-05T13:19:38Z"
+sha256 = "51332824394af6240e026e55bda638153ca06fd5bb318c728cf4a315851bb1e7"
+licence_class = "open-repository"
+status = "certified"
+accessed = "2026-12-05"
+version_note = "arXiv v3"
+cited_for = ["6.2"]
+
+[[source]]
+id = "piccirillo2020"
+authors = "Lisa Piccirillo"
+title = "The Conway knot is not slice"
+year = 2020
+venue = "Ann. of Math. 191 (2020), 581-591"
+arxiv = "1808.02923v1"
+locator_scheme = "theorem"
+locator = "Theorem 1.5"
+url = "https://arxiv.org/abs/1808.02923v1"
+fetched_from = "https://arxiv.org/pdf/1808.02923v1"
+fetched_at = "2026-12-05T13:19:48Z"
+sha256 = "233da6e9f24b062cc2cf8819e1f8130a047e59e2700d7042302a71ef94b4e61a"
+licence_class = "open-repository"
+status = "certified"
+accessed = "2026-12-05"
+version_note = "arXiv v1"
+cited_for = ["Scope and ownership"]
+
+[[source]]
+id = "kronheimermrowka1993"
+authors = "P.B. Kronheimer, T.S. Mrowka"
+title = "Gauge theory for embedded surfaces, I"
+year = 1993
+venue = "Topology 32"
+doi = "10.1016/0040-9383(93)90051-V"
+locator_scheme = "theorem"
+locator = ""
+url = "https://doi.org/10.1016/0040-9383(93)90051-V"
+licence_class = "none"
+status = "uncertified"
+version_note = "paywalled; cited by its locator without the text"
+cited_for = ["7.5"]

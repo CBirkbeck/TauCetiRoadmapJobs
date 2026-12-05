@@ -1,0 +1,16 @@
+{
+ "review": {
+  "status": "needs_changes",
+  "reviewer": "independent-review-PRREVIEW-EquivariantKhovanovHomology~2",
+  "head": "91199df19582ce2c8e258c365ab3766829fe6407",
+  "pr": 3774,
+  "folder": "EquivariantKhovanovHomology",
+  "date": "2026-12-05",
+  "findings": 3,
+  "blocking": 3,
+  "corrections": 5,
+  "format_notes": 3,
+  "notes": "Full review. Seeded sample of 15 sections checked against the arXiv texts of Rasmussen (math/0402131v1), Lee (math/0210213v3), Khovanov (math/0411447v2), Bar-Natan-Morrison (math/0606542v4), Bar-Natan (math/0410495v2) and Mackaay-Turner-Vaz (math/0509692v2, with its erratum); the published versions resolved only to arXiv. Adversarial table recomputed every Check and worked example. Automatic checks: sorry'd data confirmed (R01); Mathlib submodule imports and PR numbers confirmed as form (N01, N02); the failed targeted build was missing Tau Ceti object files (false positive): after building three modules, Suggested.lean elaborates with sorry as the only warning; #check @ of 41 declarations compared with the README. Dependency check: 0 problems. Overlap read against KhovanovHomology, Foams, CombinatorialHeegaardFloer and six open roadmaps; Foams §§0.8, 2.11 double ownership (R02).",
+  "text": "d0361f97caeb6cea"
+ }
+}
