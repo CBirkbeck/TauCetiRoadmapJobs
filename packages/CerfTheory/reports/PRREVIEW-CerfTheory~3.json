@@ -1,0 +1,16 @@
+{
+ "review": {
+  "status": "needs_changes",
+  "reviewer": "independent-review-PRREVIEW-CerfTheory~3",
+  "head": "2a9c340b801d35faf97305899903ffc2fd39250d",
+  "pr": 3782,
+  "folder": "CerfTheory",
+  "date": "2026-12-06",
+  "findings": 4,
+  "blocking": 4,
+  "corrections": 9,
+  "format_notes": 3,
+  "notes": "Full review. Seeded sample (1.1-1.3, 2.3, 2.4, 2.6, 2.7, 3.4, 3.5, 4.1, 4.2, 5.1-5.3, 6.2) checked: 37 locators read in Cerf 1970 (Numdam), Laudenbach arXiv 2306.12837v1, Gay-Kirby arXiv 1102.0750, Laudenbach-Poenaru (Numdam). Not readable: Cerf LNM 53, Gompf-Stipsicz, Milnor, Laudenbach 1973/74, Hatcher-Wagoner, Hirsch, Gluck, Smale. Automatic checks: import-form hits real (N01); dropped-names hits real (HomotopySpheres supplier, R02). Dependency check: 0 problems. Suggested.lean elaborates with sorry warnings only; #check of all 11 declarations done; the proposed relative statement elaborates. Findings: false ambient-openness headline (P1), forbidden HomotopySpheres supplier for handle moves with no other owner (P1), Laudenbach theorem missing orientation-preserving plus wrong orientation step in the Laudenbach-Poenaru route (P2), impossible auxiliary family in 4.2's route (P2).",
+  "text": "fab5d4ee2f8ea2e3"
+ }
+}
