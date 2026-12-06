@@ -1,0 +1,16 @@
+{
+ "review": {
+  "status": "accepted",
+  "reviewer": "independent-review-PRREVIEW-HilbertModularVarietiesAndShimuraCurves~23",
+  "head": "a98a092ea05fb74fa665bdde25859c2adabb5f81",
+  "pr": 4371,
+  "folder": "HilbertModularVarietiesAndShimuraCurves",
+  "date": "2026-12-06",
+  "findings": 0,
+  "blocking": 0,
+  "corrections": 2,
+  "format_notes": 2,
+  "notes": "review of the change against main: 45 changed lines since 14cbec9. Checked: every frame, stabilizer, transposition and Tate-cusp claim of the rewritten H5.1 and the F=Q Checks of H1.6, H2.2, H2.2b, recomputed by hand (adversarial table with values); citations of ModularCurves 5.1a and ShimuraVarieties P.4, 8.14 resolved at this head; BHW23 Definitions 5.2, 5.4, 5.7, Remark 5.8, 5.1.2 and Definition 8.17 read at their locators; README compared with the merge base (no layer or item removed); dependency check 0 problems; Suggested.lean elaborates with no warning and declares nothing. The one automatic check that failed (TeX braces outside a code span) is format note N01. Two small corrections: a supplier sentence crediting ShimuraVarieties P.4 with the transposed source p-level, and a description that does not name this roadmap.",
+  "text": "b05783ffd5610311"
+ }
+}
