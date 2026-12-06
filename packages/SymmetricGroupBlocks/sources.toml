@@ -146,3 +146,22 @@ licence_class = "none"
 status = "uncertified"
 version_note = "paywalled; cited by its locator without the text"
 cited_for = ["1.2"]
+
+[[source]]
+id = "okounkovvershik2005"
+authors = "A. M. Vershik, A. Yu. Okounkov"
+title = "A New Approach to the Representation Thoery of the Symmetric Groups. 2"
+year = 2005
+venue = "Zapiski Seminarod POMI (In Russian) v.307, 2004"
+arxiv = "math/0503040v3"
+locator_scheme = "section"
+locator = "Sections 4-5"
+url = "https://arxiv.org/abs/math/0503040v3"
+fetched_from = "https://arxiv.org/pdf/math/0503040v3"
+fetched_at = "2026-12-06T21:45:57Z"
+sha256 = "bf19d2e52303f20fd66004f6ca2f3b62b9dd46500b7a62410e2c8e7ba2fbc9ac"
+licence_class = "open-repository"
+status = "certified"
+accessed = "2026-12-06"
+version_note = "arXiv v3"
+cited_for = ["1.5"]
