@@ -1,0 +1,16 @@
+{
+ "review": {
+  "status": "accepted",
+  "reviewer": "independent-review-PRREVIEW-CongruencesOfTwistedThetaLifts~25",
+  "head": "67bfd4d95c089790774f898c097f38c784d63917",
+  "pr": 3533,
+  "folder": "ShortGRH/CongruencesOfTwistedThetaLifts",
+  "date": "2026-12-06",
+  "findings": 0,
+  "blocking": 0,
+  "corrections": 2,
+  "format_notes": 1,
+  "notes": "review of the change against main: 274 changed lines since c5393aa. Checked with computed instances: the new definitions of conjugate self-duality (1.2 (1)) and lift trace (1.3 (3)) and their criteria on traces with proof routes (positive and negative controls, every use of lift trace on semisimple representations), the tame exponent of 1.2 (3) through GaloisRepresentationsOfUnitaryEigenforms 8.4, the new paragraphs of 3.1, 4.3 and 6.5, 8.1 (a), (b) and its Check, the route of 8.3, the new citations in 8.4. Resolved 35 cross-roadmap citations at this head or on main (GaloisReps 1.5, 2.1, 8.4, 10.1, 10.4; Crystalline 3.1, 3.5, 4.2 (c); IntegralHecke 1.4, Layer 6; PotentialAutomorphyPartII 4.1); opened the Mathlib and Tau Ceti declarations at the pins. Record: 8 layers and 127 items kept with their ids; only 8.1 retitled, its anchor cited nowhere. Sample: 1.2, 1.3, 8.1, 8.3 changed and 2.5, 8.2, 8.8 affected checked; the rest untouched and unaffected; BellaicheChenevier2009 1.5.1/1.5.5 and Urban2001 Thm 1.1 read for 6.5. Automatic checks passed (own run: only the PR's own ShortGRH folders flagged as outside the folder, set aside); dependency check 0 problems; Suggested.lean unchanged, elaborates with exit 0. Small corrections: 3.1 paragraph omits e = 0; description out of date (Crystalline Layer 7 gone at head, this roadmap's move to 1.2 (1)/1.3 (3) unstated). Format note: wording in 1.2 (3).",
+  "text": "d422ac170a764189"
+ }
+}
