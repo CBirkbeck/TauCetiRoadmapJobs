@@ -445,6 +445,6 @@ HardSphereDynamicsAndKineticLimits
 QuantumGroupsAtRootsOfUnity
 LocallyConvexDuality
 ElementarySubgroupsOfChevalleyGroups
-TanglesLongKnotsAndSatellites
 CerfTheory
 GraphsOfSpaces
+TanglesLongKnotsAndSatellites
