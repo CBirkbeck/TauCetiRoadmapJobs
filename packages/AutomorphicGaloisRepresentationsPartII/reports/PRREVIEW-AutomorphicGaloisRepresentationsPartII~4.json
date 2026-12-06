@@ -1,0 +1,16 @@
+{
+ "review": {
+  "status": "accepted",
+  "reviewer": "independent-review-PRREVIEW-AutomorphicGaloisRepresentationsPartII~4",
+  "head": "4fe18bef13074ea7b246dbdb73bc3205ce6ebe20",
+  "pr": 3925,
+  "folder": "AutomorphicGaloisRepresentationsPartII",
+  "date": "2026-12-06",
+  "findings": 0,
+  "blocking": 0,
+  "corrections": 4,
+  "format_notes": 2,
+  "notes": "review of the change against main: 684 changed lines since 46866d3. Previous review had no findings. Checked: 144 heading ids unique and consecutive per layer, titles unchanged, all 385 section citations resolve and each names the section its old short name meant (ambiguous glosses read against the statements), no section-level cycle with layer references expanded, every changed line is a heading, dependency line, the How-to-read sentence or the Scope ids (token comparison), nine rewritten external layer citations resolve on main, no roadmap on main or in the 44 checked-out open heads uses a dotted AG2 id or heading anchor. Seeded sample: Bounded boundary comparison and degree shifting (AHTW 5.2.6-5.2.10 pp.74-78, 5.4.18 pp.104-107, ACC+ 2.3.5/2.3.7 statements) and P-ordinary arithmetic block comparison (Hevesi 4.25-4.29 pp.67-72, AHTW 5.4.12-5.4.13 pp.97-99) verified; ACC+ printed pages not verifiable. Gate rerun all 0 OK; depcheck 50 roadmaps, 277 edges, 0 problems; Suggested.lean unchanged, elaborates with sorry only. Corrections: AG2.6.2 needs omit AG2.2.1; AG2.1b.1 SR.0 / derived-extension should be SR.0d.1; description undercounts narrowed layer references; untouched AHTW p.97 -> pp.97-98. Two format notes on untouched text.",
+  "text": "d7c4871c864551d7"
+ }
+}
