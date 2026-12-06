@@ -1,0 +1,111 @@
+schema = "tauceti-roadmap-sources/v1"
+roadmap = "FourierRestrictionSpacesAndKdV"
+
+[[source]]
+id = "Guo2009"
+authors = "Zihua Guo"
+title = "Global Well-posedness of Korteweg-de Vries equation in $H^{-3/4}(\\R)$"
+year = 2008
+venue = "J. Math. Pures Appl. 91 (2009) 583-597"
+arxiv = "0810.3445v2"
+locator_scheme = "theorem"
+locator = "see README"
+url = "https://arxiv.org/abs/0810.3445v2"
+fetched_from = "https://arxiv.org/pdf/0810.3445v2"
+fetched_at = "2026-12-06T23:13:30Z"
+sha256 = "7384c818bad50ed7e73c47d07f1fde9d0b93e10122bf5035b096ab84cb9931f1"
+licence_class = "open-repository"
+status = "certified"
+accessed = "2026-12-06"
+version_note = "arXiv v2"
+cited_for = ["9.1"]
+
+[[source]]
+id = "BIT2011"
+authors = "Anatoli V. Babin, Alexei A. Ilyin, Edriss S. Titi"
+title = "On the regularization mechanism for the periodic Korteweg-de Vries equation"
+year = 2009
+arxiv = "0910.1389v2"
+locator_scheme = "theorem"
+locator = "see README"
+url = "https://arxiv.org/abs/0910.1389v2"
+fetched_from = "https://arxiv.org/pdf/0910.1389v2"
+fetched_at = "2026-12-06T23:12:28Z"
+sha256 = "b6958c0b155bb8463f85900c4beaf75b1cf399382101a720cc39edf82cfac52e"
+licence_class = "open-repository"
+status = "certified"
+accessed = "2026-12-06"
+version_note = "arXiv v2"
+cited_for = ["10.2"]
+
+[[source]]
+id = "KwonOh2012"
+authors = "Soonsik Kwon, Tadahiro Oh"
+title = "On unconditional well-posedness of modified KdV"
+year = 2010
+arxiv = "1007.0270v2"
+locator_scheme = "theorem"
+locator = "see README"
+url = "https://arxiv.org/abs/1007.0270v2"
+fetched_from = "https://arxiv.org/pdf/1007.0270v2"
+fetched_at = "2026-12-06T23:12:33Z"
+sha256 = "6979a20b31d1f83dd9018db484d7ea469fc0f2f6f7a14ef977626c77582083de"
+licence_class = "open-repository"
+status = "certified"
+accessed = "2026-12-06"
+version_note = "arXiv v2"
+cited_for = ["10.4"]
+
+[[source]]
+id = "ET2013"
+authors = "Burak Erdogan, Nikolaos Tzirakis"
+title = "Long time dynamics for forced and weakly damped KdV on the torus"
+year = 2011
+arxiv = "1108.3358v1"
+locator_scheme = "theorem"
+locator = "see README"
+url = "https://arxiv.org/abs/1108.3358v1"
+fetched_from = "https://arxiv.org/pdf/1108.3358v1"
+fetched_at = "2026-12-06T23:12:39Z"
+sha256 = "920e31c8cd4e036e953bef8e79b6950ad65b7fab7e577a958ede3816c7472ed4"
+licence_class = "open-repository"
+status = "certified"
+accessed = "2026-12-06"
+version_note = "arXiv v1"
+cited_for = ["11.3"]
+
+[[source]]
+id = "CKSTT2003"
+authors = "J. Colliander, M. Keel, G. Staffilani, H. Takaoka, T. Tao"
+title = "Sharp Global well-posedness for KdV and modified KdV on $\\R$ and $\\T$"
+year = 2001
+arxiv = "math/0110045v2"
+locator_scheme = "theorem"
+locator = "see README"
+url = "https://arxiv.org/abs/math/0110045v2"
+fetched_from = "https://arxiv.org/pdf/math/0110045v2"
+fetched_at = "2026-12-06T23:12:45Z"
+sha256 = "1aa2331cfe5ad1cd0a1baa8aa2d1c82a845b04fa0ff45d4b37782720ca8ae845"
+licence_class = "open-repository"
+status = "certified"
+accessed = "2026-12-06"
+version_note = "arXiv v2"
+cited_for = ["9.4"]
+
+[[source]]
+id = "LiWu2009"
+authors = "Yongsheng Li, Yifei Wu"
+title = "Global Attractor for Weakly Damped Forced KdV Equation in Low Regularity on T"
+year = 2009
+arxiv = "0910.4652v1"
+locator_scheme = "theorem"
+locator = "see README"
+url = "https://arxiv.org/abs/0910.4652v1"
+fetched_from = "https://arxiv.org/pdf/0910.4652v1"
+fetched_at = "2026-12-06T23:12:51Z"
+sha256 = "cd440e91c066893c738504c5c0988b90a68d89628e4ff9ffda513d3bb5b74bb6"
+licence_class = "open-repository"
+status = "certified"
+accessed = "2026-12-06"
+version_note = "arXiv v1"
+cited_for = ["11.4"]
