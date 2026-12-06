@@ -1,0 +1,16 @@
+{
+ "review": {
+  "status": "accepted",
+  "reviewer": "independent-review-PRREVIEW-AbelianSchemesWithThetaStructuresAndTheirCohomology~26",
+  "head": "67bfd4d95c089790774f898c097f38c784d63917",
+  "pr": 3533,
+  "folder": "ShortGRH/AbelianSchemesWithThetaStructuresAndTheirCohomology",
+  "date": "2026-12-06",
+  "findings": 0,
+  "blocking": 0,
+  "corrections": 1,
+  "format_notes": 0,
+  "notes": "review of the change against main: 248 changed lines since c5393aa. Checked: the new statements 10.4 (c) and 10.10 (c), with computed sign, semicharacter and degenerate-case witnesses; the sharpened hypothesis of 9.1; the citations moved from CrystallineRepresentationsAndKisinModules Layer 7 to its sections 3.1, 3.4, 3.5 and 3.7, against that roadmap at this head; the supplier sections of AbelianSchemesAndArithmeticModuli, ComplexComparisonPartII, CohomologyOfFunctorsOnTestRings and EtaleCohomologyFoundations; the record against the merge base (no layer, section or lettered statement removed); the seeded sample where it falls in changed or affected text (1.2, 5.1, 5.3, 9.8, 10.10, 10.11); Stacks Tags 0GKD and 03SN and Deligne 1969 Thm 4.9. The automatic checks passed (the flag on the family's own folders was set aside); the dependency check found 0 problems; Suggested.lean elaborates with only the sorry warning. One small correction: the description leaves out two changes to this folder.",
+  "text": "d422ac170a764189"
+ }
+}
