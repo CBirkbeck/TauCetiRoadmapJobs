@@ -1,0 +1,26 @@
+{
+ "review": {
+  "status": "accepted",
+  "reviewer": "independent-review-PRREVIEW-BreuilKisinModules~2",
+  "head": "5d9d6fe74ebaf428c0ec50b5aec4140f1015f30a",
+  "pr": 4056,
+  "folder": "BreuilKisinModules",
+  "date": "2026-12-06",
+  "findings": 0,
+  "blocking": 0,
+  "corrections": 6,
+  "format_notes": 0,
+  "notes": "Full second review at an unchanged head. Seeded sample (1.3, 2.2, 3.3, 4.1-4.5, 5.1, 5.2, 6.1, 6.3, 7.1-7.3) read against DuLiu2026, Liu2008, Liu2010, Liu2018, BMS2018, Kisin2006, Gao2023, BhattScholze2023 (about 75 locators); adversarial pass with computed values on every layer; about 45 supplier and consumer citations resolved on main; both declared gaps confirmed real and precise; pin claims of the Lean docstring checked. Automatic checks all passed; depcheck 0 problems; Suggested.lean elaborates with no output and declares nothing (no headline statable at the pins). Previous review had no findings; its four small corrections are unrepaired (same head and description) and are restated as C01-C04, with two new ones (C05 choice of tau for p > 2, C06 gloss in the Check of 4.2). Breuil1997, Liu2007 uncertified and Breuil1998 not opened.",
+  "text": "a6e390c4186d29a8",
+  "carried": {
+   "from": "5d9d6fe74ebaf428c0ec50b5aec4140f1015f30a",
+   "head": "334871bde4a9c41a585f437c83923f62c3d54ad6",
+   "findings": 6,
+   "lines": 23,
+   "folders": [
+    "BreuilKisinModules"
+   ],
+   "corrections": true
+  }
+ }
+}
