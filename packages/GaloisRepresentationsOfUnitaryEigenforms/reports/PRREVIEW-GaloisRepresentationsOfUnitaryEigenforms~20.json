@@ -1,0 +1,16 @@
+{
+ "review": {
+  "status": "accepted",
+  "reviewer": "independent-review-PRREVIEW-GaloisRepresentationsOfUnitaryEigenforms~20",
+  "head": "67bfd4d95c089790774f898c097f38c784d63917",
+  "pr": 3533,
+  "folder": "ShortGRH/GaloisRepresentationsOfUnitaryEigenforms",
+  "date": "2026-12-06",
+  "findings": 0,
+  "blocking": 0,
+  "corrections": 2,
+  "format_notes": 1,
+  "notes": "review of the change against main: 313 changed lines since c5393aa; checked every changed passage (Conventions semisimplicity, 2.1 (f), (g), 2.3, 1.2, 1.5, 5.1, 6.3, 6.4, 8.3, 8.4, 9.1, Layer 10 citations and the 7.3 derivation moved to 10.4) against the cited sections of CrystallineRepresentationsAndKisinModules and IdelicReciprocityCountsAndCyclotomicClassGroups at this head and of AutomorphicGaloisRepresentationsPartII, IntegralHeckeAndGaloisDeterminants, PotentialAutomorphyInfrastructurePartII and PadicLocalLanglandsForGL2Qp on main, and against 8 library declarations at the pins; record against the merge base (no layer or lettered statement removed); seeded sample where it falls in the change (1.2, 5.1, 6.4, 10.1, 10.3); automatic checks all passed; dependency check 0 problems; Suggested.lean unchanged and elaborates with no messages. Small corrections: the description's claim that CrystallineRepresentationsAndKisinModules keeps Layer 7, contradicted at this head; wording of the new sentence in 1.2.",
+  "text": "d422ac170a764189"
+ }
+}
