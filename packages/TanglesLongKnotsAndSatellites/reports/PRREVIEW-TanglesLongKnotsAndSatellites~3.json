@@ -1,0 +1,16 @@
+{
+ "review": {
+  "status": "needs_changes",
+  "reviewer": "independent-review-PRREVIEW-TanglesLongKnotsAndSatellites~3",
+  "head": "612210cffe7993354f13beeb781bfc42ea6e1faa",
+  "pr": 3779,
+  "folder": "TanglesLongKnotsAndSatellites",
+  "date": "2026-12-06",
+  "findings": 7,
+  "blocking": 7,
+  "corrections": 7,
+  "format_notes": 1,
+  "notes": "Full review. Seeded sample: all 15 targets read; MPvL (arXiv 0902.2195) checked at Props 2.1, 2.2, 3.7, Remark 2.3, section 2.3 (eqs 4-6, 4-plat table, symmetries), Lemma 7.3 and the fibred list; Hatcher Example 1.24 p. 47; Budney section 2, Figure 2. Riley 1984, Schubert 1953, Schultens, Hoste-Shanahan, Habegger-Lin, Burde-Zieschang, Rolfsen, Lickorish, Seifert 1950 not legally readable. Riley computations in exact Laurent arithmetic for 91 pairs (k in [-6,6], n in [-3,3]): integrality, ideal divisibility, u-degree, value at u=0 all hold; e2 sign in 6.4 item 5 wrong. Conjugacy of rho_(lambda,u) and rho_(1/lambda,u) solved at lambda=2. Suggested.lean elaborates with sorry warnings only; #check of six theorems matches README; one-tactic probe: none closes in one tactic. Automatic checks: import form (real, format note) and supplier cycle with GraphManifolds and GeometricTopologyPartII (real, P1); dependency check rerun with the same cycle. Cross-roadmap citations to GeometricTopology, GraphsOfSpaces, GraphManifolds, SurfaceGroupCharacterVarieties, AlgebraicTopology, FreeGroupsAndLimitGroups, DiagrammaticCoherence resolved; overlap read for GraphManifolds, GeometricTopologyPartII, GeometricTopology and revisions, FourDimensionalTorusSurgery, DiagrammaticCoherence, KhovanovHomology.",
+  "text": "feb9ed2680b725a2"
+ }
+}
