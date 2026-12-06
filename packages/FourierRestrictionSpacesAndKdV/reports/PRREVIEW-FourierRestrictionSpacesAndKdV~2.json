@@ -1,0 +1,16 @@
+{
+ "review": {
+  "status": "accepted",
+  "reviewer": "independent-review-PRREVIEW-FourierRestrictionSpacesAndKdV~2",
+  "head": "4f6e1a9e8d9f554c3eef9b0311562861c42cc281",
+  "pr": 3964,
+  "folder": "FourierRestrictionSpacesAndKdV",
+  "date": "2026-12-06",
+  "findings": 0,
+  "blocking": 0,
+  "corrections": 3,
+  "format_notes": 4,
+  "notes": "review of the change against main: 1253 changed lines since 07a895b. Checked: Layers 9-11, the revised Summary, Conventions, scope, supplier contracts and References, and the 13 new Lean declarations; every identity, exponent and constant recomputed (the normal-form identities (DP1), (DP2) numerically; the constant of 11.5 numerically, 0.18747 at gamma about 302); about 65 locators read in Guo (arXiv:0810.3445v2), CKSTT, Babin-Ilyin-Titi, Kwon-Oh, Erdogan-Tzirakis (arXiv:1108.3358v1) and Li-Wu; seeded sample 9.1, 9.5, 9.6, 10.2, 10.3, 11.1 checked, the sampled sections of Layers 1-8 are untouched. Not readable: Erdogan-Tzirakis's book and Kishimoto's survey. Supplier sections resolved on main (DispersiveHarmonicAnalysis 8.2-8.4, AnalyticNumberTheoryPartI 3.1); dependency check 0 problems; Suggested.lean elaborates with 26 sorry warnings only; one-tactic probe closes none of the eight new theorems; automatic checks: three TeX fragments only (format notes). Previous review had no findings; its small correction and format note are unrepaired in untouched text (C03, N02).",
+  "text": "27d4665a04fcb59d"
+ }
+}
