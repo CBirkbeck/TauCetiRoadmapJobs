@@ -1,0 +1,16 @@
+{
+ "review": {
+  "status": "accepted",
+  "reviewer": "independent-review-PRREVIEW-SymmetricGroupBlocks~3",
+  "head": "c52b91bab3e004a6f449a2fe6440082bf93518bb",
+  "pr": 3512,
+  "folder": "SymmetricGroupBlocks",
+  "date": "2026-12-06",
+  "findings": 0,
+  "blocking": 0,
+  "corrections": 3,
+  "format_notes": 4,
+  "notes": "incremental re-review of 18 changed lines since 7abd935: the new paragraph of 1.5 (triangular action of the additive Jucys-Murphy elements on the Murphy tableau basis, residue sequences, i-restriction) and the changed TypeAHeckeAlgebras contract sentence were recomputed on n=2 and on (2,1) at p=2,3 and checked against 2.1, 2.4 and TypeAHeckeAlgebras 1.6 on main; the Vershik-Okounkov link was read (Proposition 5.3, Theorem 5.8, Proposition 6.1). The seeded sample falls in the change only at 1.5. The previous report had no finding; its three small corrections and two format notes are not repaired and are carried. Automatic checks all passed; dependency check 0 problems; Suggested.lean (unchanged) elaborates with 16 sorry warnings only. Pull request text agrees with the head.",
+  "text": "4fa07d78bd4436d4"
+ }
+}
