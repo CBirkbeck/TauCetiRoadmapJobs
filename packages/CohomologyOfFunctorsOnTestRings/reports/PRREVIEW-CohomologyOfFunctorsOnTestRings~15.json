@@ -1,0 +1,24 @@
+{
+ "review": {
+  "status": "accepted",
+  "reviewer": "independent-review-PRREVIEW-CohomologyOfFunctorsOnTestRings~15",
+  "head": "a182f345fef3263b1d504ceae41eb5ab80b3f87e",
+  "pr": 3533,
+  "folder": "ShortGRH/CohomologyOfFunctorsOnTestRings",
+  "date": "2026-12-06",
+  "findings": 0,
+  "blocking": 0,
+  "corrections": 1,
+  "format_notes": 2,
+  "notes": "review of the change against main: 338 changed lines since c5393aa. The folder is unchanged since the head of the previous review. Checked: the added derivations 8.5 (d), (e), 8.6 (c), 8.8 (c), (e), the move of the P^d comparison to 8.4 and the 1.4 (a) paragraph, on degenerate cases (adversarial table, 13 rows with values) and against the suppliers as they are now (EtaleCohomologyFoundations F.2.1, F.2.2, 0.9; PadicComparisonForFunctorCohomology 2.1, 5.1; ArcTopologyAndDescent 6.1; ClassicalAdicEtaleCohomology 6.1); the sample where it falls in changed text; Stacks tags 095S/095T and 0EYQ/0EYU and Bhatt-Mathew 5.2-5.4 read in the text; all 38 [ShortProof] pointer paragraphs (246 names) resolved at 72fead1. Automatic checks all passed; depcheck 51 roadmaps, 251 edges, 0 problems; Suggested.lean elaborates silently and declares nothing (no headline statable, docstring says why). One small correction (description omits the retitling of 3.4 and 8.3 and four other changes) and two format notes (one on untouched text). SGA 4 not readable. For the humans: [ShortProof] is not a refereed text; the description's sentence on Layer 7 of CrystallineRepresentationsAndKisinModules disagrees with this head.",
+  "text": "f374d6fdfa4129dd",
+  "carried": {
+   "from": "a182f345fef3263b1d504ceae41eb5ab80b3f87e",
+   "head": "a182f345fef3263b1d504ceae41eb5ab80b3f87e",
+   "findings": 1,
+   "lines": 0,
+   "folders": [],
+   "corrections": true
+  }
+ }
+}
