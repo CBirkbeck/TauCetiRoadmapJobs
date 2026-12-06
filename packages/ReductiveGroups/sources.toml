@@ -623,3 +623,16 @@ licence_class = "open-repository"
 status = "certified"
 accessed = "2026-11-26"
 cited_for = ["3"]
+
+[[source]]
+id = "jantzen-1987"
+authors = "Jens Carsten Jantzen"
+title = "Representations of Algebraic Groups"
+year = 1987
+locator_scheme = "section"
+locator = "Part II, 1.19–1.20"
+url = "https://www.sciencedirect.com/science/book/9780123802453"
+licence_class = "none"
+status = "uncertified"
+version_note = "paywalled; cited by its locator without the text"
+cited_for = ["10A.2"]
