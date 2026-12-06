@@ -1,0 +1,16 @@
+{
+ "review": {
+  "status": "needs_changes",
+  "reviewer": "independent-review-PRREVIEW-SurfacesInFourManifolds~5",
+  "head": "9760931e50af22b806068f220e1238f6cc672aa3",
+  "pr": 3781,
+  "folder": "SurfacesInFourManifolds",
+  "date": "2026-12-06",
+  "findings": 7,
+  "blocking": 7,
+  "corrections": 6,
+  "format_notes": 4,
+  "notes": "Full review. Seeded sample of 15 sections (1.2, 2.3, 3.2, 3.4, 4.1-4.3, 5.1-5.3, 6.1-6.3, 7.1, 7.2): the 5 external locators in them (Hirsch x4, Gompf-Stipsicz 1.2.3) and all 10 in the README are not legally readable (Springer paywall, AMS 403, Rolfsen none, msp.org unclassified). Adversarial table of 31 rows with computed values; 3 downstream-use lines. Automatic checks: the cycle with KnottedSurfaceMovies (R03) and the sorry'd def (R01) are real findings; imports, PR numbers and the unused-section-variable warning are format notes; none set aside. Elaboration: exit 0 with 11 sorry warnings and 1 lint warning; #check of all 21 declarations compared with the README. Library: Mathlib immersion normal form and Tau Ceti SmoothIsotopy, band/sublevel manifolds, normal bundle and fundamental-class API opened at the pins; 48 TauCeti names resolved; supplier sections on main and KnottedSurfaceMovies at its head resolved.",
+  "text": "ed629822e585f6e1"
+ }
+}
