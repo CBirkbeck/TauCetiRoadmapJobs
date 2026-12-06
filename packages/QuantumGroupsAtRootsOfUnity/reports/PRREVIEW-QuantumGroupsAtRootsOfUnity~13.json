@@ -1,0 +1,28 @@
+{
+ "review": {
+  "status": "accepted",
+  "reviewer": "independent-review-PRREVIEW-QuantumGroupsAtRootsOfUnity~13",
+  "head": "482f5e6179e8b8718340d96a45a47a2ed924557d",
+  "pr": 3300,
+  "folder": "QuantumGroupsAtRootsOfUnity",
+  "date": "2026-12-06",
+  "findings": 0,
+  "blocking": 0,
+  "corrections": 1,
+  "format_notes": 1,
+  "notes": "incremental re-review of 12 changed lines since a18e1c1: the rewritten paragraph of 'How to read the build' on Suggested.lean checked clause by clause against the Lean file (linkage relation of 7.2, five corollaries of 10.4-10.5) with computed instances; previous C01 and C02 repaired, N01 carried; title and description read against the head (one omitted supplier, SchurWeyl 9.3: C01); TemperleyLieb 8.1-8.6 and ReductiveGroups 10A.2 resolved at their open heads; dependency check 0 problems; Suggested.lean elaborates with 19 sorry warnings only; automatic checks all passed; no change outside the folder.",
+  "text": "fd8c2d3411656558",
+  "carried": {
+   "from": "482f5e6179e8b8718340d96a45a47a2ed924557d",
+   "head": "482f5e6179e8b8718340d96a45a47a2ed924557d",
+   "findings": 1,
+   "lines": 0,
+   "folders": [],
+   "corrections": true
+  },
+  "rewrote": {
+   "from": "1ae2ccc2bbbd0648",
+   "to": "fd8c2d3411656558"
+  }
+ }
+}
