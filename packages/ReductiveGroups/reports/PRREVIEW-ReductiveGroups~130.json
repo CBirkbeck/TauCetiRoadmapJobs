@@ -1,0 +1,16 @@
+{
+ "review": {
+  "status": "needs_changes",
+  "reviewer": "independent-review-PRREVIEW-ReductiveGroups~130",
+  "head": "e894524f1bffd426f0d5f0f2908826913f7dda7b",
+  "pr": 3917,
+  "folder": "ReductiveGroups",
+  "date": "2026-12-06",
+  "findings": 1,
+  "blocking": 1,
+  "corrections": 4,
+  "format_notes": 2,
+  "notes": "review of the change against main: 114 changed lines since 46866d3; checked the new §10A.2 (items 1–4 and its three Checks, by computation), the new QuantumEnvelopingAlgebras supplier subsection, and the scope, Layer 10 dependency and downstream-consumer paragraphs against QuantumEnvelopingAlgebras on main and QuantumGroupsAtRootsOfUnity and TemperleyLieb at their open heads; Tau Ceti FGComoduleCat and its symmetric and rigid instances at the pin; seeded sample 1.1 (Jantzen 1985 preprint), 8.1 and 8.2 (Conrad Def. 5.1.1, Def. 6.1.1, Rem. 6.1.2): all correct; worker's automatic checks all passed; dependency check 0 problems (it misses the two-way supply with QuantumEnvelopingAlgebras of R01); elaboration exit 0 with sorry warnings only; Jantzen 1987 Part II not readable.",
+  "text": "0008ec42feb7a94c"
+ }
+}
