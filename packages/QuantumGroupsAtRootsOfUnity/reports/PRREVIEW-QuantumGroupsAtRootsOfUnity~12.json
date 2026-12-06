@@ -1,0 +1,26 @@
+{
+ "review": {
+  "status": "accepted",
+  "reviewer": "independent-review-PRREVIEW-QuantumGroupsAtRootsOfUnity~12",
+  "head": "a18e1c1e4f7c6e07c0ad927b30f6cae492c68b94",
+  "pr": 3300,
+  "folder": "QuantumGroupsAtRootsOfUnity",
+  "date": "2026-12-06",
+  "findings": 0,
+  "blocking": 0,
+  "corrections": 2,
+  "format_notes": 1,
+  "notes": "Full review. Previous R01 and C01-C03 repaired. Seeded sample of 15 targets and the sections added since the previous head (1.8, mixed case of 9.3-9.4, 10.4-10.7) checked: 50 locators in 14 open sources read at their locators, none wrong; Lusztig 1993, Jantzen 1987, Andersen 2003, Kaneda 2000 not readable. Cross-roadmap citations resolved on main and at the open heads of TemperleyLieb and ReductiveGroups. Dependency check: 0 problems. Suggested.lean elaborates with 19 sorry warnings only; one-tactic probe closes none; elaborated types compared with the README. Automatic checks all passed. One question for the author (source of ampleness in 7.1); three points for the human reviewers.",
+  "text": "bebd46814a70223d",
+  "carried": {
+   "from": "a18e1c1e4f7c6e07c0ad927b30f6cae492c68b94",
+   "head": "482f5e6179e8b8718340d96a45a47a2ed924557d",
+   "findings": 2,
+   "lines": 12,
+   "folders": [
+    "QuantumGroupsAtRootsOfUnity"
+   ],
+   "corrections": true
+  }
+ }
+}
