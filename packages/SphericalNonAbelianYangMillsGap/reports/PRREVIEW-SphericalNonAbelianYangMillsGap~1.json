@@ -1,0 +1,16 @@
+{
+ "review": {
+  "status": "rejected",
+  "reviewer": "independent-review-PRREVIEW-SphericalNonAbelianYangMillsGap~1",
+  "head": "121ffd63abb0d7b2c465052843202f020c532da1",
+  "pr": 3912,
+  "folder": "SphericalNonAbelianYangMillsGap",
+  "date": "2026-12-06",
+  "findings": 6,
+  "blocking": 6,
+  "corrections": 2,
+  "format_notes": 1,
+  "notes": "Full review. The README has no source locator, so the seeded sample had no target to check; the three references were not opened. Adversarial table: 8 rows with computed values (curvature of the sphere, the headline, the Check, the three supplier contracts resolved against main). Automatic checks: the folder lacks Suggested.lean (real, finding R04), so no elaboration or one-tactic probe was possible; dependency check 0 problems; one change outside the folder (top-level README.md, finding R05). Rejected because the headline is the open Yang-Mills mass-gap problem with no published source.",
+  "text": "217a66dc1c372e2b"
+ }
+}
