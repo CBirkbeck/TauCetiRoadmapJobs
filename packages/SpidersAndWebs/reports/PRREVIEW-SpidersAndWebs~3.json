@@ -1,0 +1,16 @@
+{
+ "review": {
+  "status": "needs_changes",
+  "reviewer": "independent-review-PRREVIEW-SpidersAndWebs~3",
+  "head": "32c71a60be0090b4fa7d417e7fc48c8d327cda6f",
+  "pr": 4036,
+  "folder": "SpidersAndWebs",
+  "date": "2026-12-06",
+  "findings": 6,
+  "blocking": 6,
+  "corrections": 9,
+  "format_notes": 2,
+  "notes": "Full review. Seeded sample (0.2, 0.3, 0.4, 1.3, 1.5, 2.3, 3.1, 4.1, 5.1, 5.2, 5.5, 7.1, 7.2, 7.3, 9.4) checked against the arXiv texts of Cautis-Kamnitzer-Morrison, Elias, Kuperberg, Sikora-Westbury, Bodish-Elias-Rose-Tatham, Sartori-Tubbenhauer and Tubbenhauer-Vaz-Wedrich (about 90 locators). Adversarial table computed for every Check and headline. Suppliers resolved on main and at the open heads of QuantumGroupsAtRootsOfUnity, TemperleyLieb and TwoKacMoodyAlgebras. Tau Ceti and Mathlib declarations opened at the pins. Automatic checks all passed. Dependency check: 0 problems. Suggested.lean elaborated with #check of every declaration and one-tactic probes (none close).",
+  "text": "7caa7240da8e6688"
+ }
+}
