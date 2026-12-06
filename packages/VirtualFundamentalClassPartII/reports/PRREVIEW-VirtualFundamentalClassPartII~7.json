@@ -1,0 +1,16 @@
+{
+ "review": {
+  "status": "accepted",
+  "reviewer": "independent-review-PRREVIEW-VirtualFundamentalClassPartII~7",
+  "head": "1218a13878fadb4ff25ab4073eb996640a4be6af",
+  "pr": 4172,
+  "folder": "VirtualFundamentalClassPartII",
+  "date": "2026-12-06",
+  "findings": 0,
+  "blocking": 0,
+  "corrections": 2,
+  "format_notes": 2,
+  "notes": "review of the change against main: 14 changed lines since f141f54. Checked the repointing of chow_affine_bundle from SchemeAndStackFoundations §5.2 to §5.13 against that roadmap at this head and at the merge base. Checked stacks-chow-spaces Lemmas 25.1 and 27.3 with Situation 2.1, Stacks Lemma 42.36.3, and two vistoli1989 page heads. Checked the Needs and Dependencies lines and the record (no layer or item removed). The dependency check shows 0 problems; lake env lean on Suggested.lean exits 0 and the file is unchanged, declaring nothing. The gate rerun is clean except its listing of the other folders this pull request owns. None of the seeded sample falls in the changed text. Small corrections: 3.5 API bullet and the Layer 3/4 Dependencies still point to §5.2; the description names sections this head lacks. Format notes on untouched text: 8.1 page of Lemma 4.6, extraction line numbers.",
+  "text": "ce9a13f46f55ef60"
+ }
+}
