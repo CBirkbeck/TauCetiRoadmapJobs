@@ -1,0 +1,16 @@
+{
+ "review": {
+  "status": "accepted",
+  "reviewer": "independent-review-PRREVIEW-InjectiveMetricSpacesAndTightSpans~3",
+  "head": "1b83c0d4e81dd466e77021a776afe61a61c293f6",
+  "pr": 3911,
+  "folder": "InjectiveMetricSpacesAndTightSpans",
+  "date": "2026-12-06",
+  "findings": 0,
+  "blocking": 0,
+  "corrections": 2,
+  "format_notes": 1,
+  "notes": "Full re-review. Earlier R01, C01, N01 all repaired. Sample: all 12 sections 1.1-4.5 against Petrunin (arXiv:2007.09846v9, Lecture 3 and semisolutions) and Lang (arXiv:1107.5971v2), 35 locators, all agree. Adversarial pass with computed values on every statement; finite Checks recomputed exactly (13, 41, 71 and 19 tight-span grid points, four-point constants 4, 2, 0, 175 three-point pseudometrics). 26 library names elaborated at the pins. Suggested.lean elaborates with sorry as the only warning (14); one-tactic probe closes none. Dependency check: 0 problems. Automatic checks all passed. Pull request text agrees with the head. Overlap: ContinuumRandomTrees (open) plans the delta = 0 four-point condition and real trees (C01). Outside formalization repositories only spot-checked (two files).",
+  "text": "d4cf723e31520e87"
+ }
+}
