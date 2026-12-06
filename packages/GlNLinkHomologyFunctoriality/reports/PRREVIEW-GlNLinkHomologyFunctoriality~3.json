@@ -1,0 +1,16 @@
+{
+ "review": {
+  "status": "needs_changes",
+  "reviewer": "independent-review-PRREVIEW-GlNLinkHomologyFunctoriality~3",
+  "head": "5370d54f29ef5b6f96832ae8e5f30acead540e7c",
+  "pr": 3771,
+  "folder": "GlNLinkHomologyFunctoriality",
+  "date": "2026-12-06",
+  "findings": 1,
+  "blocking": 1,
+  "corrections": 4,
+  "format_notes": 1,
+  "notes": "Full review. Sampled sections 0.1, 0.2, 0.3, 1.2, 4.1, 4.2, 4.3, 6.1, 6.3, 7.2, 7.4, 7.5, 7.6, 8.2, 8.3 checked against Ehrig-Tubbenhauer-Wedrich arXiv v2, Morrison-Walker-Wedrich arXiv v3 (and v5 for the numbering note), Beliakova-Hogancamp-Putyra-Wehrli v2 and Robert-Wagner v3; Bar-Natan, Jacobsson and Blanchet locators also checked; about 77 locators in all. Every README Check recomputed; DG sign conventions compared with Tau Ceti dgComp_dgTensorHom and DGTwistedObject. Suggested.lean elaborates with only the sorry warning; #check matches the README; the one-tactic probe fails; Tau Ceti has only the compact-set disc theorem. Automatic checks: one substance failure (the supplier cycle with EquivariantGlNLinkHomology), confirmed by rerunning the dependency check, reported as R01; nothing set aside. Cross-roadmap citations resolved on main and at the heads of KnottedSurfaceMovies and EquivariantGlNLinkHomology; overlap read for 8 roadmaps.",
+  "text": "05545e0410279d4e"
+ }
+}
