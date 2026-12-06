@@ -1,0 +1,16 @@
+{
+ "review": {
+  "status": "needs_changes",
+  "reviewer": "independent-review-PRREVIEW-GeometricTopologyPartII~9",
+  "head": "974b51a557c35c5d4f7e2da18966977354a850ed",
+  "pr": 3784,
+  "folder": "GeometricTopologyPartII",
+  "date": "2026-12-06",
+  "findings": 2,
+  "blocking": 2,
+  "corrections": 9,
+  "format_notes": 3,
+  "notes": "Full review. Seeded sample: 1.5, 3.1, 4.1, 4.5 (Thurston notes ch. 4-6), 5.4, 9.1 (Boyer-Zhang arXiv), 7.1, 7.3, 7.4 (MPvL arXiv) checked against the text; 3.3, 5.2, 9.2, 11.1, 12.1, 12.2 sources not legally readable or cited without locators (math checked by computation). Extra: Hatcher notes 1.9-1.18, Hodgson-Masai, Boileau-Porti. Riley polynomials of 7.2 verified by exact computation. Elaboration: only sorry warnings; one-tactic probe: nothing closes; depcheck 0 problems. Automatic checks: PR-number and letI hits real (format notes), one dropped-name hit real (C07), three set aside. Findings: R01 cusp-shape sign convention vs Neumann-Zagier misstated (and mirror clause); R02 false integrality claim in 3.2 route.",
+  "text": "d6ff35629f5c48a3"
+ }
+}
