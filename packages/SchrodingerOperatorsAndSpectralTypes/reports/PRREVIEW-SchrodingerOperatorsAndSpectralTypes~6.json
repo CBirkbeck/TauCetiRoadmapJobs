@@ -1,0 +1,16 @@
+{
+ "review": {
+  "status": "accepted",
+  "reviewer": "independent-review-PRREVIEW-SchrodingerOperatorsAndSpectralTypes~6",
+  "head": "1218a13878fadb4ff25ab4073eb996640a4be6af",
+  "pr": 4172,
+  "folder": "SchrodingerOperatorsAndSpectralTypes",
+  "date": "2026-12-06",
+  "findings": 0,
+  "blocking": 0,
+  "corrections": 2,
+  "format_notes": 1,
+  "notes": "review of the change against main: 4 changed lines since f141f54. Checked the rewritten 3.3 Needs line against ComplexKahlerGeometry at this head (5.11 K5a.DistributionalAction builds the action; BundleDistribution, H^s_loc and interior regularity stay in 5.1, 5.4, 5.7); the seeded-sample target 3.3 against bms02 sec. 2.1 p. 4 and Theorem 2.3(i) p. 5; the adversarial rows for 3.3; the supplier contract and scope passages the move affects; the merge-base record (no layer or item removed); dependency check 0 problems; nothing outside the pull request's folders; Suggested.lean unchanged and elaborating with 13 sorry warnings only; the description against the head. Two small corrections (description describes untouched roadmaps; supplier contract still credits the action to K5a) and one untouched-text format note (extraction line locators).",
+  "text": "0c92dff1c87da860"
+ }
+}
