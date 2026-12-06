@@ -1,0 +1,16 @@
+{
+ "review": {
+  "status": "accepted",
+  "reviewer": "independent-review-PRREVIEW-EtaleMassFormula~8",
+  "head": "758c04fbef58d5889732fcec079a07d4374576d5",
+  "pr": 1820,
+  "folder": "EtaleMassFormula",
+  "date": "2026-12-06",
+  "findings": 0,
+  "blocking": 0,
+  "corrections": 6,
+  "format_notes": 3,
+  "notes": "incremental re-review of 39 changed lines since 3be13a5: the change is the generated STATUS.md and PROGRESS.md brought by a rebase on main; README.md and Suggested.lean are identical to 3be13a5 and the Tau Ceti pin is unchanged. Checked: the previous report had no finding and its five small corrections and three format notes stand; Suggested.lean elaborates with 23 sorry warnings only; dependency check 0 problems; MassFormula and LocalFieldsRamification citations resolved again on current main; the values STATUS.md cites (M_2, M_3, the transitive mass) recomputed; the description is out of date about #1818 (new small correction). The seeded sample falls in no changed passage. Bhargava 2007 not readable.",
+  "text": "1702d083a9f70d19"
+ }
+}
