@@ -1,0 +1,16 @@
+{
+ "review": {
+  "status": "needs_changes",
+  "reviewer": "independent-review-PRREVIEW-SurfaceBundlesAndMappingClassGroupsOfSpheres~5",
+  "head": "8d06f81c0f2ee7172f4502d3b081509b311fc627",
+  "pr": 3775,
+  "folder": "SurfaceBundlesAndMappingClassGroupsOfSpheres",
+  "date": "2026-12-06",
+  "findings": 5,
+  "blocking": 5,
+  "corrections": 9,
+  "format_notes": 5,
+  "notes": "Full review. Seeded sample of 15 targets: locators checked where legally readable (Hatcher, Notes on Basic 3-Manifold Topology, Thm 2.6; Hatcher, Algebraic Topology, Ex. 2.48); Farb-Margalit, Steenrod, Artin 1947 and Magnus 1934 not legally readable (listed as not verifiable). All cross-roadmap citations resolved on main and at the GraphsOfSpaces head; 27 Tau Ceti and 7 Mathlib declarations confirmed at the pins. Suggested.lean elaborates with sorry warnings only (also with import Mathlib); #check @ signatures match the README; all 8 theorems survive the one-tactic probe; README Checks of 2.2/2.3 confirmed by decide. Dependency check: 0 problems. Automatic checks: TeX hits at README 393-394 set aside (inside a code span); import and Nonempty-naming hits became format notes; excluded-supplier hits became R05. Findings: false convention Check in 5.2 (R01); GraphsOfSpaces interface in 6.1 (R02); double ownership with SurfaceGroupCharacterVarieties 2.1-2.3, 3.3 (R03); restatement of GeometricTopology 5.2 (R04); SurfaceTopology cited as supplier (R05).",
+  "text": "b5da0aa0a3ddd1d5"
+ }
+}
