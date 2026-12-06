@@ -1,0 +1,16 @@
+{
+ "review": {
+  "status": "needs_changes",
+  "reviewer": "independent-review-PRREVIEW-DimensionalStability3Plus1~1",
+  "head": "7dcb5a05d7f8f9d1526a7eb68fa96ac43dcf2d0f",
+  "pr": 3910,
+  "folder": "DimensionalStability3Plus1",
+  "date": "2026-12-06",
+  "findings": 9,
+  "blocking": 9,
+  "corrections": 2,
+  "format_notes": 2,
+  "notes": "Full review. The README has no source locators, so the seeded sample found no targets; none of the four references could be read (Ehrenfest and Golab and Landau-Lifshitz: no legal copy; Tangherlini: paywalled). Every scalar statement of Layers 1, 3 and 4 was recomputed (adversarial table, 17 rows). Supplier sections read on main: LyapunovStabilityOfODEs 3.1/5.2/5.3, HardyHilbertAndCarlemanInequalities 2.3 and its beyond-scope list, QuantumFoundations 8.1/9.5, SymplecticGeometry IntegrableSystems 4.2; open heads read: BertrandsTheoremAndTheKeplerProblem 1.2, HardyAndRellichInequalitiesInSeveralVariables 1.1 and the three other closest roadmaps. Dependency check: 0 problems. Automatic check confirmed as real: the folder has no Suggested.lean (R01), so no elaboration and no signature comparison were possible. The pull request also edits the top-level README.md (R02).",
+  "text": "c035b4f491816507"
+ }
+}
