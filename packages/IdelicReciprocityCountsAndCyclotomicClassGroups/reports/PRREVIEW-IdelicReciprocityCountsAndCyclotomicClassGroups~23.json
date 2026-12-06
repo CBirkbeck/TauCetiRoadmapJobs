@@ -1,0 +1,16 @@
+{
+ "review": {
+  "status": "accepted",
+  "reviewer": "independent-review-PRREVIEW-IdelicReciprocityCountsAndCyclotomicClassGroups~23",
+  "head": "67bfd4d95c089790774f898c097f38c784d63917",
+  "pr": 3533,
+  "folder": "ShortGRH/IdelicReciprocityCountsAndCyclotomicClassGroups",
+  "date": "2026-12-06",
+  "findings": 0,
+  "blocking": 0,
+  "corrections": 3,
+  "format_notes": 1,
+  "notes": "review of the change against main: 250 changed lines since c5393aa. Recomputed every changed statement on small cases: Art_K as the inverse of the library's absolute Artin map with its presentation (Q at p), Hilbert 90 transferred along Gamma -> Gal(Omega/K), E_N(U) as S-units (Q with N = 6, Q(i) with N = 2), the trace condition (Z/2 at 2 and 3), Hecke characters of type n as restrictions of Tau Ceti HeckeCharacter (Q, chi_-4), splitting of rank k via eta^k (Q(i)), the new proof routes of 5.2 (a)-(d) (Q_l, Q_l(mu_l), Q_2, Q_3) and 9.1 (Q(i), conductor (1+i)^3), and the 9.1 comparison with AutomorphicGaloisRepresentationsPartII AG2.0. Sample targets in the change: 1.1, 2.2, 7.3, 8.2, with 8.4, 8.5 and 11.3 affected; Milne CFT VI 4.8-4.9 read; Harris-Kudla-Sweet 1996 and Tate 1950 not readable. Resolved 26 cross-roadmap citations (CrystallineRepresentationsAndKisinModules sections at this head, which has no Layer 7; ProfiniteCohomology, ClassFieldTheory, AG2.0, BernoulliBounds, UniformWildKernelBounds on main) and 11 declarations at the pins. Record kept: 11 layers, headings and lettered statements unchanged. Automatic checks rerun: only the TeX scan fires, five hits inside code spans over a line break (false positives); dependency check 0 problems; no change outside the family's folders; Suggested.lean unchanged, declares nothing, elaborates with no output. Three small corrections (11.3 cites 'the definition of Art_E'; 5.2 credits 2.4 for Hilbert 90 over Q_l-bar; the description says Crystalline Layer 7 is kept) and one format note (5.2 and 11.2 repeat the same derivations), none blocking; one question on 9.1 against AG2.0. Scope of [ShortProof] left to the human reviewers.",
+  "text": "d422ac170a764189"
+ }
+}
