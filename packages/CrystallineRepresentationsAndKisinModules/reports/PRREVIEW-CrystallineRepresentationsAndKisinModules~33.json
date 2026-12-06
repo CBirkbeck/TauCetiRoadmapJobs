@@ -1,0 +1,24 @@
+{
+ "review": {
+  "status": "accepted",
+  "reviewer": "independent-review-PRREVIEW-CrystallineRepresentationsAndKisinModules~33",
+  "head": "619b15aa77493146306c29612be439783245ee4a",
+  "pr": 3533,
+  "folder": "ShortGRH/CrystallineRepresentationsAndKisinModules",
+  "date": "2026-12-06",
+  "findings": 0,
+  "blocking": 0,
+  "corrections": 1,
+  "format_notes": 1,
+  "notes": "review of the change against main: 1528 changed lines since c5393aa. The previous finding (Layer 7 removed) is repaired: Layer 7 has its six sections and 29 lettered statements, compared one by one with the README at the merge base (16 identical, 13 reworded, none weakened) and with the 22 statements of Layers 1-6 that prove them. Changed passages read in full; 19 table rows with computed values (1.5 (c) from the companion sequence, 3.5 (c)-(g), 3.7 (g) and the counterexample of 7.4 (d), 4.1 (e)-(f), 4.2 (a)-(d) on Z_p, Z_p(1), Z_p(-1), 5.6 (a), 5.7 (a), (e), 5.8). Sources: Caruso2019 Theorem 4.3.6 read at its locator; all 361 [ShortProof] declaration pointers resolve at commit 72fead1; supplier sections resolved on main. Automatic checks all passed; depcheck 0 problems; Suggested.lean elaborates with no message and declares nothing (every headline named as not statable). One small correction (the description's table omits 2.1 as newly citing FiniteFlatGroupsAndIntegralPadicHodgeTheory) and one format note.",
+  "text": "9624729f3490f75c",
+  "carried": {
+   "from": "619b15aa77493146306c29612be439783245ee4a",
+   "head": "619b15aa77493146306c29612be439783245ee4a",
+   "findings": 1,
+   "lines": 0,
+   "folders": [],
+   "corrections": true
+  }
+ }
+}
