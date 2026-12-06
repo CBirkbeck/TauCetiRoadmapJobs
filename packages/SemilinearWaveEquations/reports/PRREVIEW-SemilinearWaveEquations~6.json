@@ -1,0 +1,16 @@
+{
+ "review": {
+  "status": "accepted",
+  "reviewer": "independent-review-PRREVIEW-SemilinearWaveEquations~6",
+  "head": "58565f9dd6dec1332a2207181738d91939c9c452",
+  "pr": 3812,
+  "folder": "SemilinearWaveEquations",
+  "date": "2026-12-06",
+  "findings": 0,
+  "blocking": 0,
+  "corrections": 2,
+  "format_notes": 2,
+  "notes": "review of the change against main: 1109 changed lines since 5c47048. Checked: every statement, Check and route of the new Layers 9-11 by computation (22 table rows with values); the sampled targets 9.2, 10.4, 11.1 and 11.3 (the other sampled sections are untouched); 31 source locators against Ginibre-Velo 1987 I and II (Numdam) and the arXiv versions of Georgiev-Lindblad-Sogge and Yordanov-Zhang; ten newly cited sources could not be read legally and are listed as not verifiable; 8 library declarations at the pins; the supplier citations of DispersiveHarmonicAnalysis 1.2, 6.1, 8.2, PseudodifferentialOperators 5.3, SpecialFunctionsHigherSpheres 1.2 and PDE 2.1 on main; the layer-by-layer comparison with the README at the merge base (8 layers kept, 3 added, nothing removed); the dependency check (0 problems, no UPWARD or CYCLE); elaboration of Suggested.lean (27 sorry warnings only, no set_option), #check of every declaration and the one-tactic probe on the nine new theorems (none closes); the pull request's title and description (no contradiction); overlap with six closest roadmaps (nothing shared). All automatic checks passed; none set aside. Two small corrections (the Lean statement of 11.3 omits the weighted bound and uniqueness; the module docstring does not say what the unstated headlines lack), two format notes, one question for the author, four source issues.",
+  "text": "f996ef347d03a1f6"
+ }
+}
