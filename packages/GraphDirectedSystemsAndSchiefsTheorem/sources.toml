@@ -1,0 +1,28 @@
+schema = "tauceti-roadmap-sources/v1"
+roadmap = "GraphDirectedSystemsAndSchiefsTheorem"
+
+[[source]]
+id = "BishopPeres"
+locator_scheme = "theorem"
+locator = "Theorem 9.6.1"
+url = "https://www.math.stonybrook.edu/~bishop/classes/math324.F15/book1Dec15.pdf"
+fetched_from = "https://www.math.stonybrook.edu/~bishop/classes/math324.F15/book1Dec15.pdf"
+fetched_at = "2026-12-06T01:29:13Z"
+sha256 = "28afe87201b37aec6c1f286819e097097cea0f2b2397809540b1f10cf1a375d8"
+licence_class = "author-page"
+status = "certified"
+accessed = "2026-12-06"
+cited_for = ["2.1"]
+
+[[source]]
+id = "MauldinWilliams1988"
+locator_scheme = "theorem"
+locator = "Theorem 3"
+url = "https://sites.math.unt.edu/~mauldin/papers/no67.pdf"
+fetched_from = "https://sites.math.unt.edu/~mauldin/papers/no67.pdf"
+fetched_at = "2026-12-06T01:34:00Z"
+sha256 = "f37b28a0fb319d9d51440de94cd50be1af134bec41833ff6256bec52ecd9ff56"
+licence_class = "author-page"
+status = "certified"
+accessed = "2026-12-06"
+cited_for = ["5.2"]

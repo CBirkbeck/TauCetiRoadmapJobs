@@ -1,0 +1,16 @@
+{
+ "review": {
+  "status": "needs_changes",
+  "reviewer": "independent-review-PRREVIEW-GraphDirectedSystemsAndSchiefsTheorem~1",
+  "head": "ba1e6e4a593cf902e16f7bd2e86b4c0ee7d51a92",
+  "pr": 3908,
+  "folder": "GraphDirectedSystemsAndSchiefsTheorem",
+  "date": "2026-12-06",
+  "findings": 3,
+  "blocking": 3,
+  "corrections": 1,
+  "format_notes": 3,
+  "notes": "Full review. All eleven sampled targets (1.1 to 5.2) recomputed: routes, Checks and degenerate cases. 14 source locators read in Bishop-Peres (draft of 1 December 2015) and Mauldin-Williams 1988 (OCR of the scan); Schief 1994 could not be fetched and is cited only through Bishop-Peres. 24 Mathlib and 5 Tau Ceti declarations opened at the pins; FractalGeometry 1.1, 1.3, 2.2, 4.1, 4.2, 4.4 resolved on main. Suggested.lean elaborates with 7 sorry warnings only; one-tactic probe closes no theorem; a separate probe proves that a similarity of a finite-dimensional real normed space is surjective from Tau Ceti's invariance of domain (R02). Automatic checks all passed; dependency check 0 problems; no change outside the folder. Findings: 4.2 narrower than Mauldin-Williams Theorem 2 (R01), redundant surjectivity hypothesis in 2.1 and 2.2 (R02), a false sentence on cut-set sums in 1.1 (R03). Fetching the two sources through the sources service created packages/GraphDirectedSystemsAndSchiefsTheorem/sources.toml on the board with their two entries; one request for Schief 1994 was recorded by the service.",
+  "text": "4a794134d2ab6ed2"
+ }
+}
