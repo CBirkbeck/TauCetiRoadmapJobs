@@ -1,0 +1,16 @@
+{
+ "review": {
+  "status": "needs_changes",
+  "reviewer": "independent-review-PRREVIEW-TannakianCategories~5",
+  "head": "cf1cfca1b60db37657886c1fd41723f7eb4584a1",
+  "pr": 3922,
+  "folder": "TannakianCategories",
+  "date": "2026-12-06",
+  "findings": 3,
+  "blocking": 3,
+  "corrections": 4,
+  "format_notes": 2,
+  "notes": "Seeded sample 0.1, 0.3, 1.3, 1.4, 2.2, 2.3, 2.4, 3.1, 3.3, 3.4, 4.2, 4.3, 4.4, 5.2, 5.3 checked against Deligne-Milne 2018, Deligne 1990 (OCR scan), Deligne 2002, Coulembier-Etingof-Ostrik arXiv v2, Serre 1968 and Scholze-Weinstein (56 locators); 1.4, 4.2, 5.2, 5.3 carry no locator. Worker's automatic checks all passed; dependency check 0 problems; Suggested.lean elaborates with two sorry warnings; one-tactic probe closes nothing; #check @ of all three declarations matches the README. Two statability probes (Deligne's dimension criterion, fpqc-local isomorphism of fiber functors) elaborate under import Mathlib alone (R01). Findings: R01 statable headlines absent and docstring wrong; R02 End(1)=k claimed for Rep of every fibred category; R03 pi(C) defined from an ind-object of C (x) C.",
+  "text": "c3fe8d4aebefdb54"
+ }
+}
