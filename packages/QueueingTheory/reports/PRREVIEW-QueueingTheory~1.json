@@ -1,0 +1,16 @@
+{
+ "review": {
+  "status": "needs_changes",
+  "reviewer": "independent-review-PRREVIEW-QueueingTheory~1",
+  "head": "c00a042632f9257e6a20c5c7540b606ad9df757d",
+  "pr": 3913,
+  "folder": "QueueingTheory",
+  "date": "2026-12-06",
+  "findings": 3,
+  "blocking": 3,
+  "corrections": 2,
+  "format_notes": 3,
+  "notes": "Full review. The seeded sample found no targets and the README has no locators; the two cited papers could not be read legally, so no source check was possible. Every statement, Check and worked example was recomputed by hand (adversarial table in the report). Suggested.lean elaborates with eleven sorry warnings only; one-tactic probe run on a scratch copy; little_law derived from little_law_finite in five lines; the residual hypothesis shown redundant by proof. Pinned Tau Ceti Probability/Renewal opened for the arrival times and counts. Closest open roadmaps (LindleyRecursionAndQueueRuinDuality, QueueingModels, QueueingNetworksAndReversibility) and MarkovChainsAndRenewal, RuinTheory, ContinuousTimeMarkovChains on main read for ownership. Dependency check: 0 problems. Automatic checks: TeX delimiters, import form and missing numbered targets confirmed as format notes; none set aside.",
+  "text": "8a270b8da27cd331"
+ }
+}
