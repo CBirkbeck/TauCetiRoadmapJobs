@@ -1,0 +1,16 @@
+{
+ "review": {
+  "status": "needs_changes",
+  "reviewer": "independent-review-PRREVIEW-DimensionOfBrownianPaths~1",
+  "head": "b61233ce410b456bc0da822293718cead74177bc",
+  "pr": 3905,
+  "folder": "DimensionOfBrownianPaths",
+  "date": "2026-12-06",
+  "findings": 1,
+  "blocking": 1,
+  "corrections": 2,
+  "format_notes": 1,
+  "notes": "Full review. Sample 1.1-4.4 checked against the cached Bishop-Peres draft (18 locators, all support the statements; two imprecise locators as C02). Adversarial table computed for every statement; all 44 cited Mathlib names found at the pin; supplier signatures of StochasticCalculus, FractalGeometry and ProjectionsSlicesAndKakeya match main. R01: 1.2 follows from pinned Tau Ceti (stdGaussian_map_norm, integrable_rpow_chiMeasure_iff), confirmed by an elaborated probe. Automatic checks all passed; depcheck 0 problems; Suggested.lean elaborates with 9 sorry warnings only; one-tactic probe closes nothing.",
+  "text": "bd0b8b9e42e521fb"
+ }
+}
