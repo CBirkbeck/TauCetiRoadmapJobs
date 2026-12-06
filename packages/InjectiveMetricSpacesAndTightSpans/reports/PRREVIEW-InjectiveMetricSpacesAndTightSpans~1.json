@@ -1,0 +1,16 @@
+{
+ "review": {
+  "status": "needs_changes",
+  "reviewer": "independent-review-PRREVIEW-InjectiveMetricSpacesAndTightSpans~1",
+  "head": "3274a8d135098eb2c65d808f631e79521c04f372",
+  "pr": 3911,
+  "folder": "InjectiveMetricSpacesAndTightSpans",
+  "date": "2026-12-06",
+  "findings": 1,
+  "blocking": 1,
+  "corrections": 1,
+  "format_notes": 1,
+  "notes": "Full review. Sample 1.1-4.4 (all ten targets) checked against Petrunin arXiv:2007.09846v9 and Lang arXiv:1107.5971v2 at 21 locators, all agreeing; one misprint in Petrunin recorded. Every statement recomputed at degenerate cases; numerical Checks reproduced exactly (71-point tight span with constant 4, rhombus 2, tree 0, 175 three-point pseudometrics). Automatic checks all passed; dependency check 0 problems; Suggested.lean elaborates with sorry as the only warning; one-tactic probe closes nothing; 21 elaborated types match the README. Finding: four theorems used by the routes of 3.1, 4.2, 4.3, 4.4 are cited from an outside Lean repository and owned by no layer, supplier or pinned library; scratch statements of them elaborate at the pins.",
+  "text": "d9b012d47095ddbf"
+ }
+}
