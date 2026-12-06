@@ -909,3 +909,66 @@ licence_class = "author-page"
 status = "certified"
 accessed = "2026-11-19"
 cited_for = ["4.7.7", "4.11.2"]
+
+[[source]]
+id = "hatcher-pants1999"
+authors = "Allen Hatcher"
+title = "Pants Decompositions of Surfaces"
+year = 1999
+arxiv = "math/9906084v1"
+locator_scheme = "theorem"
+locator = "Theorem"
+url = "https://arxiv.org/abs/math/9906084v1"
+fetched_from = "https://arxiv.org/pdf/math/9906084v1"
+fetched_at = "2026-12-06T23:09:21Z"
+sha256 = "c898c2e2cfbcabfcc4d31458a26e3b45ca528c2d8c7bcee0f7d15d8454c0c376"
+licence_class = "open-repository"
+status = "certified"
+accessed = "2026-12-06"
+version_note = "arXiv v1"
+cited_for = ["9.3"]
+
+[[source]]
+id = "casson-gordon1987"
+authors = "A.J. Casson, C.McA. Gordon"
+title = "Reducing heegaard splittings"
+year = 1987
+venue = "Topology and its Applications 27"
+doi = "10.1016/0166-8641(87)90092-7"
+locator_scheme = "theorem"
+locator = "Lemma 1.1"
+url = "https://doi.org/10.1016/0166-8641(87)90092-7"
+licence_class = "none"
+status = "uncertified"
+version_note = "paywalled; cited by its locator without the text"
+cited_for = ["9.1.1"]
+
+[[source]]
+id = "scharlemann-thompson1993"
+authors = "Martin Scharlemann, Abigail Thompson"
+title = "Heegaard splittings of (surface) x I are standard"
+year = 1993
+venue = "Mathematische Annalen 295"
+doi = "10.1007/bf01444902"
+locator_scheme = "theorem"
+locator = "the theorem of its title"
+url = "https://doi.org/10.1007/bf01444902"
+licence_class = "none"
+status = "uncertified"
+version_note = "paywalled; cited by its locator without the text"
+cited_for = ["9.1.3"]
+
+[[source]]
+id = "hatcher-thurston1980"
+authors = "A. Hatcher, W. Thurston"
+title = "A presentation for the mapping class group of a closed orientable surface"
+year = 1980
+venue = "Topology 19"
+doi = "10.1016/0040-9383(80)90009-9"
+locator_scheme = "section"
+locator = "connectivity of the pants graph (as recorded in Hatcher, Pants decompositions of surfaces, introduction)"
+url = "https://doi.org/10.1016/0040-9383(80)90009-9"
+licence_class = "none"
+status = "uncertified"
+version_note = "paywalled; cited by its locator without the text"
+cited_for = ["9.3"]
