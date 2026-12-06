@@ -1,0 +1,16 @@
+{
+ "review": {
+  "status": "needs_changes",
+  "reviewer": "independent-review-PRREVIEW-EnhancedDerivedSheaves~31",
+  "head": "753f75b9bb22702dd12d1612e388ecd766b6239d",
+  "pr": 3923,
+  "folder": "EnhancedDerivedSheaves",
+  "date": "2026-12-06",
+  "findings": 3,
+  "blocking": 3,
+  "corrections": 4,
+  "format_notes": 0,
+  "notes": "review of the change against main: 34 changed lines since 46866d3. Checked the new section E5:abstract.6 (counit bar resolution, stable layers, cobar resolution, dg case, four Checks), the table row, layer intro, Dependencies, Downstream consumers and Scope lines it touches, and the Suggested.lean docstring change. All 9 HA locators of the new section verified at theorem number and printed page (Def 4.7.2.2, Rem 4.7.2.3-4.7.2.4, Ex 4.7.2.7, Prop 4.7.3.14, Rem 4.7.3.15, Rem 1.2.4.3, Constr 4.4.2.7, Cor 4.7.5.3). Findings: R01 (P2) Check 4 false over a general commutative ring (k=Z with End=Z/2; non-conservative at the dg level for k[x]); R02 (P2) the skeletal filtration / latching cofibres used by counitBarResolution_layers has no owner, E3.3 does not state it; R03 (P2) the dg case relies on dgNerve_shift_cone_comparison, which covers only dg categories of cochain complexes, and pretriangulated dg categories are defined nowhere. Corrections: Needs omits E5:abstract.2; Example 4.7.2.7 locator placement; Suggested.lean docstring misnames the missing carriers; no stated order with draft #1330. Automatic checks all passed; depcheck 51 roadmaps, 254 edges, 0 problems; elaboration 10 sorry warnings only; merge-base layers all kept; seeded sample 0.1-0.4 outside the change, not re-verified.",
+  "text": "93b02f4b2c99dfdd"
+ }
+}
