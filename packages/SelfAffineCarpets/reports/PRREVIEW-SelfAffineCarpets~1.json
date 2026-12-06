@@ -1,0 +1,16 @@
+{
+ "review": {
+  "status": "needs_changes",
+  "reviewer": "independent-review-PRREVIEW-SelfAffineCarpets~1",
+  "head": "7ebf34505f01842312d9d93d7fd2aad8086ed986",
+  "pr": 3909,
+  "folder": "SelfAffineCarpets",
+  "date": "2026-12-06",
+  "findings": 1,
+  "blocking": 1,
+  "corrections": 2,
+  "format_notes": 1,
+  "notes": "Full review. All 11 sampled targets and the 3 headlines recomputed (dimensions, entropy values, perturbation constants, approximate-square counts); every route rederived, including the Hoeffding replacement in 4.1. 18 locators into Bishop and Peres (2015 draft) checked against the text; McMullen 1984 and Peres 1994 not read. 34 Mathlib names and the Tau Ceti strong law checked at the pins; 9 FractalGeometry citations resolved on main. Automatic checks all passed; dependency check 0 problems; one-tactic probe closes none of the 10 theorems. One finding: the box-counting dimension of the carpet is asserted with no provider inside the pins or the roadmaps.",
+  "text": "25a7cd8684017444"
+ }
+}
