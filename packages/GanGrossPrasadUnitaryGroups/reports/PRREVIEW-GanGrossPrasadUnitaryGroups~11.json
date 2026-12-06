@@ -1,0 +1,16 @@
+{
+ "review": {
+  "status": "accepted",
+  "reviewer": "independent-review-PRREVIEW-GanGrossPrasadUnitaryGroups~11",
+  "head": "09a63da94fbc6566c8def0ba2e522cdde00755de",
+  "pr": 4352,
+  "folder": "GanGrossPrasadUnitaryGroups",
+  "date": "2026-12-06",
+  "findings": 0,
+  "blocking": 0,
+  "corrections": 1,
+  "format_notes": 0,
+  "notes": "review of the change against main: 2 changed lines since 9a637b9. The one changed sentence (downstream-consumers entry, 'moment-map geometry' to 'momentum map geometry') was read against the consumer roadmap and SymplecticGeometry/HamiltonianReduction at this head: true and consistent; no statement, locator, layer or Lean declaration changes, so the seeded sample falls in no changed passage. Rows computed for the cited sections 2.6, 2.7, 4.2, 7.4 (bpcz Theorem 1.1.6.1 reread). Automatic checks rerun: all counters 0 except changes outside the folder; the one file not in the pull request's own roadmap folders (Completed/AnalyticToricGeometry/README.md, a one-word rename named in the description) was set aside and passed to the human reviewers. Elaboration of Suggested.lean exit 0 with no diagnostic; dependency check 0 problems; trial merge with main clean. One small correction on untouched text (the consumer label G8 and section 7.4 are not used by the consumer). Acceptance conditional on the 34 declared supplier gaps, which are untouched.",
+  "text": "3765789137b58fcb"
+ }
+}
