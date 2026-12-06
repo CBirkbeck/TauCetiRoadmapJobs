@@ -1,0 +1,16 @@
+{
+ "review": {
+  "status": "accepted",
+  "reviewer": "independent-review-PRREVIEW-FourManifolds~18",
+  "head": "d5a2fcbbf28258cfc0eaf5e739e266b6f650b56f",
+  "pr": 3793,
+  "folder": "FourManifolds",
+  "date": "2026-12-06",
+  "findings": 0,
+  "blocking": 0,
+  "corrections": 5,
+  "format_notes": 2,
+  "notes": "review of the change against main: 414 changed lines since 2b467e2. Checked the new §3.10 and §8.4, the passages that point to them (overview, Layer 3/8 intros and dependencies, §3.9, §8.3, consumers, scope, supplier contracts) and the 9 new Suggested.lean declarations; adversarial table with computed values for each. Sample: §3.9 (changed) and §4.2 (affected) checked; the other seeded targets lie in untouched, unaffected text. Locators: 7 Hatcher (all correct), 3 Freedman-Quinn (Cor. 7.1B not found in the recorded 2013 reformat, which has Cor. 7.2.1 p.106: C02). Opened 8 Mathlib and 18 Tau Ceti declarations at the pins, and AlgebraicTopology 1.4/6.3/6.4/8.3/8.7, GeometricTopology 1.4, HomotopySpheres 9A.4 and GraphsOfSpaces 6.2 (open head). Elaboration: only sorry warnings; #check @ of new declarations matches README; one-tactic probe flags not_isExoticFourSphere_sphere (C05). Depcheck 0 problems; gate passes except the dropped-names scanner on a HomotopySpheres mention in a Check (set aside: not a supplier citation). Merge-base layers all kept.",
+  "text": "2227e4d49efcf907"
+ }
+}
