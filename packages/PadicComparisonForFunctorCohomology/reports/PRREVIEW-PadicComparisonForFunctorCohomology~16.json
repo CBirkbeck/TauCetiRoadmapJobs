@@ -1,0 +1,16 @@
+{
+ "review": {
+  "status": "accepted",
+  "reviewer": "independent-review-PRREVIEW-PadicComparisonForFunctorCohomology~16",
+  "head": "67bfd4d95c089790774f898c097f38c784d63917",
+  "pr": 3533,
+  "folder": "ShortGRH/PadicComparisonForFunctorCohomology",
+  "date": "2026-12-06",
+  "findings": 0,
+  "blocking": 0,
+  "corrections": 0,
+  "format_notes": 1,
+  "notes": "review of the change against main: 212 changed lines since c5393aa. Checked every changed passage: the 6.1 identification of B_S with Mathlib BDeRhamPlus modulo (ker theta_T)^2 (binders and AdicCompletion lemmas opened at the pin, a Lean probe elaborated), 8.1 (e) and 8.3 (d) against CohomologyOfFunctorsOnTestRings 3.4, 8.2, 8.3, EtaleCohomologyFoundations F.3, F.4.6 and PadicHodgeTheory 8.1, the 7.6 counterexample (computed), the 3.2 derived Nakayama paragraph against DerivedModuleAlgebra 1.3, 5.1 (ii), 4.3 (c) against CohomologyOfFunctorsOnTestRings 5.2 (c), and the citations moved to CrystallineRepresentationsAndKisinModules 1.4 (f), 1.5 (e), 3.1 (a), 3.5 (c), (d), (f) at this head. Seeded sample checked where it falls in the change (3.2, 6.1, 7.6, 8.1, 8.3); Scholze2013 locators of 5.2, 5.3, 5.5, 6.3, 6.5, 7.1 checked against the text. Record kept: no layer, section or lettered statement removed. Automatic checks: all passed for the worker; my run flagged only the PR's own ShortGRH folders (set aside). Depcheck 0 problems; Suggested.lean (unchanged, empty) elaborates cleanly.",
+  "text": "d422ac170a764189"
+ }
+}
