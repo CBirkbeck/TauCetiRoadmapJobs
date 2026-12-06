@@ -1,0 +1,27 @@
+{
+ "review": {
+  "status": "accepted",
+  "reviewer": "independent-review-PRREVIEW-AuxiliaryAlgebraAndAnalysisForThetaLifts~16",
+  "head": "67bfd4d95c089790774f898c097f38c784d63917",
+  "pr": 3533,
+  "folder": "ShortGRH/AuxiliaryAlgebraAndAnalysisForThetaLifts",
+  "date": "2026-12-06",
+  "findings": 0,
+  "blocking": 0,
+  "corrections": 2,
+  "format_notes": 2,
+  "notes": "review of the change against main: 405 changed lines since c5393aa. Folder unchanged since the head of the previous review; changed passages rechecked: routes of 1.1 (b), 1.2 and 4.1 (c) against IntegralHeckeAndGaloisDeterminants 0.2, 0.5 and ModularInduction 0.4, 1.3, 4.6, 4.7 on main, 20 library declarations at the pins, Chenevier (1.5) in the text; seeded sample: 4 sections in changed text, 5 with one computed row each; adversarial table of 17 rows; layers, sections and lettered statements equal to the merge base; automatic checks all passed, depcheck 0 problems, Suggested.lean elaborates with 12 sorry warnings only. Two small corrections (Hecke product attributed to Mathlib; description omits the dropped supplier ModularCharactersAndBlocks), two format notes. Serre 1977 and Amitsur 1980 not readable.",
+  "text": "d422ac170a764189",
+  "carried": {
+   "from": "67bfd4d95c089790774f898c097f38c784d63917",
+   "head": "4345c76da7e843ab86682f5d602962b47ae2f845",
+   "findings": 2,
+   "lines": 4,
+   "folders": [
+    "ShortGRH/AuxiliaryAlgebraAndAnalysisForThetaLifts"
+   ],
+   "corrections": true,
+   "onto": "619b15aa77493146306c29612be439783245ee4a"
+  }
+ }
+}
