@@ -1,0 +1,16 @@
+{
+ "review": {
+  "status": "accepted",
+  "reviewer": "independent-review-PRREVIEW-SelfAffineCarpets~2",
+  "head": "2483da210f5a8d6c44ad861f5243e9b0393fac0e",
+  "pr": 3909,
+  "folder": "SelfAffineCarpets",
+  "date": "2026-12-06",
+  "findings": 0,
+  "blocking": 0,
+  "corrections": 0,
+  "format_notes": 1,
+  "notes": "Full re-review. The four remarks of the previous review (R01, C01, C02, N01) are repaired. All 12 sampled targets checked against Bishop and Peres (draft of 1 December 2015) at their locators; every route rederived, including the new covering-number route of 1.4; all numerical Checks recomputed; 3.4 tested on every row-count vector for 2 <= m < n <= 6. Suggested.lean elaborates with sorry as the only warning; one-tactic probe closes 0 of 11 theorems; 17 library declarations checked at the pin; 9 FractalGeometry citations resolved on main; dependency check 0 problems; automatic checks all passed. McMullen 1984, Peres 1994 and the outside Lean libraries were not read.",
+  "text": "06db1de076686a5c"
+ }
+}
