@@ -1,0 +1,16 @@
+{
+ "review": {
+  "status": "accepted",
+  "reviewer": "independent-review-PRREVIEW-PDE~23",
+  "head": "da6657b94bc93069060ee5df178ba2c71664127e",
+  "pr": 3525,
+  "folder": "PDE",
+  "date": "2026-12-06",
+  "findings": 0,
+  "blocking": 0,
+  "corrections": 1,
+  "format_notes": 0,
+  "notes": "incremental re-review of 11 changed lines since f6bd5f9. Previous R01, C01, C02 all repaired. Recomputed the two changed Checks (dilation Check of 7.2: both norms equal the sup norm, P_1 symbol 0 at |xi| = 1; added clause P_j = homogeneous block j-1 in 7.1) and the description against the head and the pinned ContDiffBump.littlewoodPaley. Seeded sample: only 7.2 falls in the change; its book source could not be read. Automatic checks all passed; depcheck 0 problems; Suggested.lean elaborates with 26 sorry warnings and no error. One small correction (witness separates only for s != 0).",
+  "text": "27c76d1f8212e71d"
+ }
+}
