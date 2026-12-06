@@ -1,0 +1,38 @@
+schema = "tauceti-roadmap-sources/v1"
+roadmap = "BienaymeGaltonWatsonTrees"
+
+[[source]]
+id = "AD"
+authors = "Romain Abraham, Jean-François Delmas"
+title = "An introduction to Galton-Watson trees and their local limits"
+year = 2015
+arxiv = "1506.05571v3"
+locator_scheme = "theorem"
+locator = "Lemma 2.11"
+url = "https://arxiv.org/abs/1506.05571v3"
+fetched_from = "https://arxiv.org/pdf/1506.05571v3"
+fetched_at = "2026-12-06T00:52:27Z"
+sha256 = "baed7c2d30e68691f7c42de8a1e74df34fed6e058d4fbf63c1206cc1e73d9fee"
+licence_class = "open-repository"
+status = "certified"
+accessed = "2026-12-06"
+version_note = "arXiv v3"
+cited_for = ["5.1"]
+
+[[source]]
+id = "J"
+authors = "Svante Janson"
+title = "Simply generated trees, conditioned Galton--Watson trees, random allocations and condensation"
+year = 2011
+arxiv = "1112.0510v1"
+locator_scheme = "equation"
+locator = "(5.11)"
+url = "https://arxiv.org/abs/1112.0510v1"
+fetched_from = "https://arxiv.org/pdf/1112.0510v1"
+fetched_at = "2026-12-06T00:52:48Z"
+sha256 = "85dce27e3ee8fe896d34008273ca5904a71445ac746114311e21636f149e0587"
+licence_class = "open-repository"
+status = "certified"
+accessed = "2026-12-06"
+version_note = "arXiv v1"
+cited_for = ["5.1"]

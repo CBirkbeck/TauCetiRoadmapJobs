@@ -1,0 +1,16 @@
+{
+ "review": {
+  "status": "accepted",
+  "reviewer": "independent-review-PRREVIEW-BienaymeGaltonWatsonTrees~4",
+  "head": "6385140e610355df4022d4eb2e8c5e5cf6f03f07",
+  "pr": 3833,
+  "folder": "BienaymeGaltonWatsonTrees",
+  "date": "2026-12-06",
+  "findings": 0,
+  "blocking": 0,
+  "corrections": 1,
+  "format_notes": 1,
+  "notes": "review of the change against main: 44 changed lines since e253f6a. Checked: every changed passage (three reworded sentences on WellQuasiOrdersAndKruskal, the equivalence of 1.2 named in prose, one removed sentence, four joined code spans) against the head and against WellQuasiOrdersAndKruskal on main; five source locators read (AD (10), Lemma 2.11, Lemma 3.2; J (5.11), (10.9)), the seeded target 5.1 among them; six adversarial rows with computed values; layers and declarations unchanged against the merge base; elaboration exit 0 with 48 sorry warnings; dependency check 0 problems; description agrees with the diff. Two automatic checks, both form: the imports of two roadmap modules (format note, untouched text) and ten names of an external library (false positive). LP not read.",
+  "text": "d16d0633ef3b923a"
+ }
+}
