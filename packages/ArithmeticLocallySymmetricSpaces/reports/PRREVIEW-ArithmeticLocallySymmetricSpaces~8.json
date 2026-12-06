@@ -1,0 +1,16 @@
+{
+ "review": {
+  "status": "accepted",
+  "reviewer": "independent-review-PRREVIEW-ArithmeticLocallySymmetricSpaces~8",
+  "head": "a98a092ea05fb74fa665bdde25859c2adabb5f81",
+  "pr": 4371,
+  "folder": "ArithmeticLocallySymmetricSpaces",
+  "date": "2026-12-06",
+  "findings": 0,
+  "blocking": 0,
+  "corrections": 1,
+  "format_notes": 1,
+  "notes": "review of the change against main: 1 changed lines since 14cbec9. Recomputed the T_p Check of ALS.3.3 under the added K_1(N) convention (c=0, d=1 gives T_p; a=1, c=0 gives <p>^-1 T_p; they differ at N=13, p=2) and checked it against AdelicAlgebraicGroups 5.2 and three sibling roadmaps at this head. The seeded sample lies in untouched, unaffected passages and adds no locator to check. Automatic checks all passed; dependency check 0 problems; Suggested.lean unchanged and elaborates with sorry the only warning; 9 layers kept. One small correction (description does not mention this folder), one format note.",
+  "text": "b05783ffd5610311"
+ }
+}
