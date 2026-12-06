@@ -1,0 +1,20 @@
+schema = "tauceti-roadmap-sources/v1"
+roadmap = "TransferMatrixMethod"
+
+[[source]]
+id = "NoonanZeilberger"
+authors = "John Noonan, Doron Zeilberger"
+title = "The Goulden-Jackson Cluster Method: Extensions, Applications and Implementations"
+year = 1998
+arxiv = "math/9806036v1"
+locator_scheme = "page"
+locator = "pp. 4-9"
+url = "https://arxiv.org/abs/math/9806036v1"
+fetched_from = "https://arxiv.org/pdf/math/9806036v1"
+fetched_at = "2026-12-06T00:59:38Z"
+sha256 = "83c56a6a2e1b121080555a5d19fd2b39b405d7d5d1701f0e9645b0832daa0ce0"
+licence_class = "open-repository"
+status = "certified"
+accessed = "2026-12-06"
+version_note = "arXiv v1"
+cited_for = ["3.1"]

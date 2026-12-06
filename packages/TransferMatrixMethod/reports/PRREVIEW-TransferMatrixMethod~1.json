@@ -1,0 +1,16 @@
+{
+ "review": {
+  "status": "accepted",
+  "reviewer": "independent-review-PRREVIEW-TransferMatrixMethod~1",
+  "head": "f01ad0d9bdc155fa0078be2997b28bf978499044",
+  "pr": 3904,
+  "folder": "TransferMatrixMethod",
+  "date": "2026-12-06",
+  "findings": 0,
+  "blocking": 0,
+  "corrections": 2,
+  "format_notes": 0,
+  "notes": "Full review. All 9 theorems and every README Check recomputed by exact brute force on the literal Lean definitions (Layer 2: named examples plus 120 random weighted instances; Layer 3: 150 random sets, 100 reduced; Layer 4: 300 random sets), no failure. Noonan-Zeilberger read at pp. 4-9, 5 locators agree. Stanley EC1 (17 of 21 page locators) could not be read through the sources service: its locators, wording and contents are not verified and are flagged to the human reviewers. 17 library declarations opened at the pins; 8 cross-roadmap citations resolved on main; Suggested.lean elaborates with sorry the only warning; one-tactic probe closes none; depcheck 0 problems; automatic checks all passed, none set aside. Two small corrections: freeHull/productsOf coincide with Mathlib Language kstar/pow; SchurWeyl 7.8 on main states Newton's recurrence over every commutative ring.",
+  "text": "1e88a42d0c18ba35"
+ }
+}
