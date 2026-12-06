@@ -1,0 +1,16 @@
+{
+ "review": {
+  "status": "accepted",
+  "reviewer": "independent-review-PRREVIEW-MobiusFunctionsOfLattices~2",
+  "head": "ffbd8700aaba894ba63267b846732142e4757c40",
+  "pr": 3906,
+  "folder": "MobiusFunctionsOfLattices",
+  "date": "2026-12-06",
+  "findings": 0,
+  "blocking": 0,
+  "corrections": 1,
+  "format_notes": 0,
+  "notes": "incremental re-review of 62 changed lines since 5b600ec. The change adds credits to two outside formalisations in the README's Scope; all 16 declarations it names were opened at the cited commits (google-deepmind/formal-papers 73c76b4ba, formal-papers-2024 6af5c4815) and match the README's description, with nine comparison rows computed on small instances. The previous report had no finding; its small correction C01 (unused hypothesis of mu_sign) is carried over. EC1, unreadable in the previous round, was read from the cached author's version: 21 locators including the twelve sampled targets and all page ranges agree; one misprint in the source recorded. Automatic checks all passed; depcheck 0 problems; Suggested.lean unchanged and elaborates with sorry as the only warning. Title and description agree with the head. Negative claims over the whole outside repositories could not be verified in full.",
+  "text": "4fc8209b450cd833"
+ }
+}
