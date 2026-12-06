@@ -1,0 +1,16 @@
+{
+ "review": {
+  "status": "rejected",
+  "reviewer": "independent-review-PRREVIEW-SphericalNonAbelianYangMillsGap~3",
+  "head": "79d43a5fa7e3c9f88b23d68a7e8ffbf1a6bf839c",
+  "pr": 3912,
+  "folder": "SphericalNonAbelianYangMillsGap",
+  "date": "2026-12-06",
+  "findings": 3,
+  "blocking": 3,
+  "corrections": 4,
+  "format_notes": 2,
+  "notes": "Full re-review. All seven theorems and ten definitions computed by hand and probed in Lean against the pinned Mathlib: C_M 4 = C_M_four refuted (proved negation), the stated limit recomputed, the other targets closed in one to four tactics, two proved without their hypotheses, phi = Real.goldenRatio by rfl. Suggested.lean elaborates (sorry the only warning); dependency check 0 problems; no change outside the folder. Seeded sample found no target by heading and the README has no locator, so no source text was opened. The four cited Physlib pull requests were confirmed merged. Automatic checks: the pull-request numbers in the README and the list-form targets are real, raised as format notes.",
+  "text": "6d8340822feb5dad"
+ }
+}
