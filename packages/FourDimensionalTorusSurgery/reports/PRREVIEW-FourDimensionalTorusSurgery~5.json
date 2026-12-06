@@ -1,0 +1,16 @@
+{
+ "review": {
+  "status": "needs_changes",
+  "reviewer": "independent-review-PRREVIEW-FourDimensionalTorusSurgery~5",
+  "head": "b27a7144aafc4a98fba16e6b84d3e6b4fe4f5746",
+  "pr": 3780,
+  "folder": "FourDimensionalTorusSurgery",
+  "date": "2026-12-06",
+  "findings": 5,
+  "blocking": 5,
+  "corrections": 7,
+  "format_notes": 2,
+  "notes": "Full review at b27a714. Sample: sections 1.1, 1.3-1.6, 2.3, 3.3-3.5, 4.1-4.4, 5.2, 5.3; locators read on arXiv: Baldridge-Kirk Section 2 Lemma 4, Fintushel-Stern Section 1, Auroux-Donaldson-Katzarkov 2.1; Atiyah-Singer III and Gompf-Stipsicz 8.3 not legally readable. Suggested.lean elaborates with sorry warnings only; one-tactic probes found no padding among sorried targets; dependency check 47 roadmaps, 232 edges, 0 problems. Automatic checks: import form (format note), Nonempty conclusions (small correction), letI flags set aside. Findings: exists_homeomorph_of_id false without CompactSpace F (P1); false Check on inl, non-separating rows/columns Check, false 'form vanishes identically' for S1 x N, missing orientation hypothesis in generalized-surgery signature formula (P2).",
+  "text": "eadcf63844e29681"
+ }
+}
