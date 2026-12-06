@@ -1,0 +1,16 @@
+{
+ "review": {
+  "status": "needs_changes",
+  "reviewer": "independent-review-PRREVIEW-PeriodicOrbitsAndThePoincareMap~1",
+  "head": "9989a9401187be4d6497970ddf6b4907b0bf3b96",
+  "pr": 3907,
+  "folder": "PeriodicOrbitsAndThePoincareMap",
+  "date": "2026-12-06",
+  "findings": 2,
+  "blocking": 2,
+  "corrections": 1,
+  "format_notes": 2,
+  "notes": "Full review. Sample: all 12 seeded targets (1.1-4.1) checked against Teschl's author's version (19 locators, 2 wrong: C01); adversarial table with recomputed values (iterates, RK4 monodromy at 2pi, 4pi and reversed field, exp(-4pi)); 50 cited library names checked at the pins; FlowMatching 1.2 and IterativeMethodsForLinearSystems 1.2 resolved on main; dependency check 0 problems; Suggested.lean elaborates with sorry only; one-tactic probe closes none of 9 theorems; automatic checks all passed. R01: the bridge between solutions in U and integral curves of fieldOn U f is used by 2.4 and 4.1 and needed by consumers of 3.5 but is not a target. R02: Conventions sentence on periodic points false for T = 0. Public Lean repositories credited in the README were not opened.",
+  "text": "e750d2027741568c"
+ }
+}
