@@ -1,0 +1,16 @@
+{
+ "review": {
+  "status": "needs_changes",
+  "reviewer": "independent-review-PRREVIEW-KnottedSurfaceMovies~5",
+  "head": "4faa502ff3f86b033836587c91948d5932f578f9",
+  "pr": 3921,
+  "folder": "KnottedSurfaceMovies",
+  "date": "2026-12-06",
+  "findings": 2,
+  "blocking": 2,
+  "corrections": 6,
+  "format_notes": 3,
+  "notes": "Full review. Seeded sample 1.1-4.5: 21 locators checked in 7 sources (Jacobsson incl. rendered Fig. 6, Bar-Natan, Queffelec-Wedrich, Ehrig-Tubbenhauer-Wedrich, Hughes-Kim-Miller, Graham, Baez-Langford); Roseman and Smale on unclassified hosts, Carter-Saito 1993 and Carter-Rieger-Saito paywalled. Supplier sections resolved on main and at the CerfTheory and SurfacesInFourManifolds heads. Dependency check against the candidate order: 0 problems. Automatic checks: two pull-request numbers (real, format note); full-gate rerun adds not-in-order against the default order (no defect). Suggested.lean elaborates with sorry warnings only; all six theorems close with one tactic. Findings: cancellation relation of 2.4 lacks band-avoids-birth-disc hypothesis (one-band 6_1 witness); downstream claim of a functor from all non-orientable cobordisms into Foams' unoriented Bar-Natan theory, whose domain excludes the Moebius band.",
+  "text": "95cfefc822badebc"
+ }
+}
