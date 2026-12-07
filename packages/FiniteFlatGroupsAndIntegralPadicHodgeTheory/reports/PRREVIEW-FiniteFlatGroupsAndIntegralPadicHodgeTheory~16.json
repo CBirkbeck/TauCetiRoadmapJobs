@@ -1,0 +1,16 @@
+{
+ "review": {
+  "status": "accepted",
+  "reviewer": "independent-review-PRREVIEW-FiniteFlatGroupsAndIntegralPadicHodgeTheory~16",
+  "head": "35b48f99bbf44b95588a01fff5c00b04be913be5",
+  "pr": 4687,
+  "folder": "FiniteFlatGroupsAndIntegralPadicHodgeTheory",
+  "date": "2026-12-07",
+  "findings": 0,
+  "blocking": 0,
+  "corrections": 1,
+  "format_notes": 0,
+  "notes": "review of the change against main: 8 changed lines since 0a7d567. Checked the three ModularCurves §0.10 citations against ModularCurves at this head (§0.10 new, quotient removed from §0.2, §0.3 affine-only) and the passages they affect. Seeded sample: of the 15 sampled targets, only §R07.G8 (dyadic finite-flat amalgam) falls in the changed text; checked against Mazur 1977, II §17, pp. 130-131 (Numdam). Adversarial table: 7 rows. Suggested.lean elaborates with sorry warnings only; dependency check shows 0 problems. Automatic checks all pass; on a rerun, the outside-folder check flagged only this pull request's own folders. One small correction: the layer Dependencies, the supplier contract and five other citations of the quotient omit §0.10.",
+  "text": "44af7aadbd2b64ca"
+ }
+}
