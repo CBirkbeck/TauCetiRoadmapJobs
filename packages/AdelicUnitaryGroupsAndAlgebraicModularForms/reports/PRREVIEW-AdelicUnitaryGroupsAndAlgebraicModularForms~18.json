@@ -1,0 +1,16 @@
+{
+ "review": {
+  "status": "accepted",
+  "reviewer": "independent-review-PRREVIEW-AdelicUnitaryGroupsAndAlgebraicModularForms~18",
+  "head": "258028239ccccc89fcb1979ca95814ce3b0d785d",
+  "pr": 3533,
+  "folder": "ShortGRH/AdelicUnitaryGroupsAndAlgebraicModularForms",
+  "date": "2026-12-07",
+  "findings": 0,
+  "blocking": 0,
+  "corrections": 0,
+  "format_notes": 2,
+  "notes": "incremental re-review of 19 changed lines since a182f34: the previous small correction (FramedSpace.landherr assumed the 5040 condition) is repaired in the signature, the docstring and 3.3 (a); the statement was recomputed for every CM field (g = x^-1 a x', an instance over Q(i), n = 0) against HermitianFormsAndLattices 3.1 on main; one-tactic probes fail (not padding); lake env lean gives only the sorry warning; all automatic checks pass; depcheck 0 problems, no UPWARD or CYCLE; the title and description were read against the head and agree (the quoted description is cut, the rest not read); no seeded-sample target has a changed line; two format notes carried over.",
+  "text": "9f4b09cb796c515b"
+ }
+}
