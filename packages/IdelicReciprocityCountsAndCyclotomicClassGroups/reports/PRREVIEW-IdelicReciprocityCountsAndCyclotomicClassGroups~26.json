@@ -1,0 +1,16 @@
+{
+ "review": {
+  "status": "accepted",
+  "reviewer": "independent-review-PRREVIEW-IdelicReciprocityCountsAndCyclotomicClassGroups~26",
+  "head": "a7a9df2557fb0928ac5ad52b63116c73e407ce9c",
+  "pr": 4656,
+  "folder": "ShortGRH/IdelicReciprocityCountsAndCyclotomicClassGroups",
+  "date": "2026-12-07",
+  "findings": 0,
+  "blocking": 0,
+  "corrections": 2,
+  "format_notes": 1,
+  "notes": "review of the change against main: 2 changed lines since ffd6ddd. Checked the one changed citation (crystalline predicate, PadicPeriodRings §4.3 -> §§7.1-7.4) against PadicPeriodRings at the head and at the merge base and against CrystallineRepresentationsAndKisinModules §3.1 and §7.2(g) at the head; the predicate is in §7.3 (small correction: narrow the range). Adversarial table with computed values on the cited predicate (V = 0, Q_p, Q_p(1), a ramified finite-order character, trivial Q_p-bar). README layers at the merge base and the head agree (11 layers, no heading removed or retitled). None of the fifteen sampled targets lies in or depends on the changed passage; no source locator is touched. Automatic checks all passed; dependency check 0 problems, no UPWARD or CYCLE; Suggested.lean elaborates with no error or warning and declares nothing (unchanged). Description omits the other open revision of this README (#3533): small correction. One format note on untouched text (supplier list lacks PadicPeriodRings and CrystallineRepresentationsAndKisinModules). Scope question on the principal source left to the human reviewers.",
+  "text": "65094732847e088f"
+ }
+}
