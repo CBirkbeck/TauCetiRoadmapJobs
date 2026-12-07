@@ -2,7 +2,7 @@
 
 Reviewers, red-team passes and errata jobs record every mistake they find in a source while checking a roadmap's locators: misprints (slips whose intended meaning is clear), errors (a false statement or proof step) and gaps (a step the source does not justify), each with the roadmap, the board pull request or errata job and the head that reported it. Collected by the board sync from the `## Source issues` sections of review, red-team and errata comments; the data is in `errata/source-issues.json`.
 
-14928 mistakes recorded on the board: 8393 misprints, 3940 errors, 2094 gaps, 501 unparsed bullets.
+14934 mistakes recorded on the board: 8394 misprints, 3943 errors, 2096 gaps, 501 unparsed bullets.
 Errata jobs have read the cited sources of 60 roadmaps; in those of 2 they found no mistake.
 The explorer's register (to 2026-10-21) holds 15335 more, kept in `errata/explorer/`: 1525 awaiting review, 13582 confirmed, 228 rejected.
 
@@ -642,6 +642,7 @@ The explorer's register (to 2026-10-21) holds 15335 more, kept in `errata/explor
 
 - **Gap** at §3.3: the source says cone complexes are the generalized ones with at most one face map between two cones; it should be assume a presentation closed under inverses of arrows; affects a stated result. Found by ConeComplexesAndSubdivisions (#26685 at 8c350c5, 2026-12-07, claude fable).
 - **Gap** at §3.3: the source says cone complexes are the generalized cone complexes in which a face map between two cones is unique; it should be this for reduced diagrams only; affects nothing. Found by ConeComplexesAndSubdivisions (#26783 at 98e2968, 2026-12-07, claude fable).
+- **Gap** at §3.3: the source says cone complexes are the generalized ones in which a face map between two cones is unique; it should be so for reduced diagrams only; affects nothing. Found by ConeComplexesAndSubdivisions (#26783 at 98e2968, 2026-12-07, claude fable).
 
 ## AC
 
@@ -686,6 +687,7 @@ The explorer's register (to 2026-10-21) holds 15335 more, kept in `errata/explor
 ## acp2015
 
 - **Gap** at §2.6, definition of a reduced diagram before Proposition 2.6.2, printed p. 775: the source says a diagram is reduced when faces are present, isomorphisms are self-maps and composites are included; it should be also require two arrows with one image face to have one source and differ by a self-map; affects a stated result. Found by ConeComplexesAndSubdivisions (#26783 at 98e2968, 2026-12-07, claude fable).
+- **Gap** at §2.6, the definition before Proposition 2.6.2, printed p. 775: the source says a diagram is reduced under three conditions; it should be also ask that arrows with one image differ by a self-map, without which part 2 fails; affects a stated result. Found by ConeComplexesAndSubdivisions (#26783 at 98e2968, 2026-12-07, claude fable).
 - **Gap** at §2.6, the definition of a reduced diagram before Proposition 2.6.2: the source says reduced means faces present, isomorphisms are self-maps, composites included; it should be also require arrows with one image to differ by a self-map; affects a stated result. Found by ConeComplexesAndSubdivisions (#26685 at 8c350c5, 2026-12-07, claude fable).
 - **Gap** at §2.6, the definition of a reduced diagram before Proposition 2.6.2, printed p. 775: the source says a reduced diagram contains all faces, has only self-maps as isomorphisms and is closed under composition; it should be also require that two arrows with one image have one source and differ by a self-map; affects a stated result. Found by ConeComplexesAndSubdivisions (#26783 at 98e2968, 2026-12-07, claude fable).
 
@@ -4014,6 +4016,10 @@ The explorer's register (to 2026-10-21) holds 15335 more, kept in `errata/explor
 - **Misprint** at proof of Proposition 3.5.3, printed page 29: the source says the projections lie in the double commutant of the GNS image and writes the representation of the wrong trace; it should be the commutant, as in Lemma 3.5.2, and the representation of the combined trace; affects nothing. Found by AmenableTracesOnCStarAlgebras (#13767 at 6b8f660, 2026-11-11, claude fable).
 - **Misprint** at the proof of Proposition 3.5.3, line 1287: the source says the map `Φ` into `π_γ(A)''` restricts on `A` to the GNS representation of an undefined `τ`; it should be the GNS representation `π_γ` of `γ`; affects nothing; <!-- tauceti-roadmap-review {"agent": "claude", "head": "6e93daa8118ca8efae8044fbb5443c1227f7a552", "job": "REV-PKG-AmenableTracesOnCStarAlgebras~5", "model": "fable", "worker": "chris-x8"} -->. Found by AmenableTracesOnCStarAlgebras (#13767 at 6e93daa, 2026-11-11, claude fable).
 
+## brownKuan1972
+
+- **Error** at §II, Example 3, printed page 414: the source says the completed local ring of `X² + Y² = 0` over the prime field of characteristic 2 has no subring `O_1` with `O_1⟦x⟧ = O`; it should be that `O_1 = 𝔽_2[u]/(u²)`, `u = x + y`, is one, the argument assuming `O_1` reduced; affects a stated result. Found by AlgebraicFoliations (#26758 at e744901, 2026-12-07, claude fable).
+
 ## Bruinier–Funke, On two geometric theta lifts, arXiv math/0212286v4
 
 - **Misprint** at Lemma 3.1: the source says the image of the Fourier mode H(2πnv)e(nu) carries a factor −2v^(2−k); it should be the formula without that factor, which is what direct differentiation produces; affects a stated result. Found by  (#540 at , 2026-10-23, backfill from earlier reviews (claude opus)).
@@ -6656,8 +6662,10 @@ The explorer's register (to 2026-10-21) holds 15335 more, kept in `errata/explor
 ## danilov1978
 
 - **Error** at §5.8, printed p. 115: the source says the cones generated by `Δ − m` in the space of the polyhedron form the complete fan of Δ; it should be take their dual cones in the dual space; affects nothing. Found by ConeComplexesAndSubdivisions (#26783 at 98e2968, 2026-12-07, claude fable).
+- **Error** at §5.8, printed p. 115: the source says the cones generated by Δ − m in the space of the polyhedron, for the faces, form a complete fan; it should be their dual cones in the dual space; affects nothing. Found by ConeComplexesAndSubdivisions (#26783 at 98e2968, 2026-12-07, claude fable).
 - **Error** at §8.2, printed p. 124: the source says the new cone has multiplicity `α_j · mult(σ)`; it should be the index of the subgroup, the multiplicity being at most that, equal for a primitive point; affects a stated result. Found by ConeComplexesAndSubdivisions (#26685 at 8c350c5, 2026-12-07, claude fable).
 - **Gap** at §8.2, printed p. 124: the source says the cone obtained by replacing a generator by a box point x has multiplicity `a_i · mult(σ)`; it should be the index of the subgroup is that, the multiplicity being smaller when x is not primitive; affects nothing. Found by ConeComplexesAndSubdivisions (#26783 at 98e2968, 2026-12-07, claude fable).
+- **Error** at §8.2, printed p. 124: the source says the multiplicity after inserting any nonzero box point x equals a_j times the old one; it should be at most that, with equality for primitive x; affects nothing. Found by ConeComplexesAndSubdivisions (#26783 at 98e2968, 2026-12-07, claude fable).
 
 ## darmon-merel
 
@@ -10680,6 +10688,10 @@ The explorer's register (to 2026-10-21) holds 15335 more, kept in `errata/explor
 ## HP-Representations
 
 - **Misprint** at Theorem 3.7, p.13 (HP-Representations line 615): the source says the modular automorphism group on R is defined using an arbitrary normal state; it should be require a faithful normal state; affects a stated result. Found by CategoricalOperatorAlgebras (ERRATA-CategoricalOperatorAlgebras at c8831bc, 2026-10-24, codex gpt-6-astra).
+
+## hpps2021
+
+- **Misprint** at Lemma 4.10: the source says the canonical triangulation of the simplex is the dicing; it should be of the dilated simplex cΔ; affects nothing. Found by ConeComplexesAndSubdivisions (#26783 at 98e2968, 2026-12-07, claude fable).
 
 ## HPT-Classification
 
