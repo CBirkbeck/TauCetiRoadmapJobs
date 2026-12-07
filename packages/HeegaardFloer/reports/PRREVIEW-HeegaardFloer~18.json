@@ -1,0 +1,16 @@
+{
+ "review": {
+  "status": "needs_changes",
+  "reviewer": "independent-review-PRREVIEW-HeegaardFloer~18",
+  "head": "cdf5b6bb4fbb486c0a606cf253b5402c9068b021",
+  "pr": 4352,
+  "folder": "HeegaardFloer",
+  "date": "2026-12-07",
+  "findings": 1,
+  "blocking": 1,
+  "corrections": 0,
+  "format_notes": 0,
+  "notes": "review of the change against main: 10 changed lines since 5bf1356. Checked: the five renamed sentences of the README (momentum map formula, pole values, weights, indices and Z/2-fixed component of the blowup example in 1.7 recomputed; ConvexityToric Layer 2, MorseTheory, ComplexKahlerGeometry 7.1-7.2 and GeometricCurrents G2-G3 citations resolved); README layers identical to the merge base; Suggested.lean unchanged and elaborates with sorry warnings only; dependency check 0 problems. No seeded-sample target falls in the changed passages. One finding (P2): the pull request edits Completed/AnalyticToricGeometry/README.md, outside the folders it revises. Dropped-name scan (HamiltonianSystems, three mentions as a consumer in untouched text) set aside as a false positive.",
+  "text": "3765789137b58fcb"
+ }
+}
