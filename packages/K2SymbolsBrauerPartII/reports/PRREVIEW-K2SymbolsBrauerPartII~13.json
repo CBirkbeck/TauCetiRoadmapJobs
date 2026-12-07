@@ -1,0 +1,16 @@
+{
+ "review": {
+  "status": "accepted",
+  "reviewer": "independent-review-PRREVIEW-K2SymbolsBrauerPartII~13",
+  "head": "1218a13878fadb4ff25ab4073eb996640a4be6af",
+  "pr": 4172,
+  "folder": "K2SymbolsBrauerPartII",
+  "date": "2026-12-07",
+  "findings": 0,
+  "blocking": 0,
+  "corrections": 2,
+  "format_notes": 0,
+  "notes": "review of the change against main: 2 changed lines since f141f54. Checked the added citation of GeneralAlgebraicKTheory 7.9 in the Needs line of 5.4 against that roadmap's 1.8 at the merge base and 1.8 and 7.9 at head (the K-theory pairing comparison moved from 1.8 to 7.9; coverage preserved); seeded target 5.4 against Soule 2.2.3.1 pp.45-46; the 5.4 exact sequence recomputed at R/m=2, F5/m=6, F3/m=2 and m=1; the other open heads carry the identical line; dependency check 0 problems; gate clean apart from the pull request's own other folders (false positive); Suggested.lean unchanged and elaborates with exit 0 and only the five sorry warnings. Small corrections: the GeneralAlgebraicKTheory supplier contract omits 7.9; untouched text names KTheoryFiniteLocalFields declarations that do not exist.",
+  "text": "9770ceebed777310"
+ }
+}
