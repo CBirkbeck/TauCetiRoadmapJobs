@@ -1,0 +1,16 @@
+{
+ "review": {
+  "status": "accepted",
+  "reviewer": "independent-review-PRREVIEW-RatioAndRegressionEstimators~1",
+  "head": "efb7fde68cabfca6506c0115ef34480933e87959",
+  "pr": 4350,
+  "folder": "RatioAndRegressionEstimators",
+  "date": "2026-12-07",
+  "findings": 0,
+  "blocking": 0,
+  "corrections": 3,
+  "format_notes": 2,
+  "notes": "Exact rational enumeration of 1.1, 1.2, 2.1, 2.2, 3.1, 3.2, 3.3 over 1176 populations (N <= 6, 0 <= n <= N+1, Lean division conventions) and of every Check and Example value: all agree. 17 library declarations opened at the pins; Suggested.lean elaborated (7 sorry warnings, no error), #check on all 14 declarations, one-tactic probe closes none. Suppliers MathematicalStatisticsFoundations 9.5 and ImportanceSamplingAndVarianceReduction 3.1/3.2 read on main; the two closest open roadmaps read. Dependency check: 0 problems. Automatic checks all passed. The seeded sample (1.1-3.3) cites only Shalabh's lecture notes, which the sources service could not fetch: no locator verified against the text (recorded under Not verifiable and for the human reviewers).",
+  "text": "19c97fa86680981a"
+ }
+}
