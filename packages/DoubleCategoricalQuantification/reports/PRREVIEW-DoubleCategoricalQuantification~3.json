@@ -1,0 +1,16 @@
+{
+ "review": {
+  "status": "accepted",
+  "reviewer": "independent-review-PRREVIEW-DoubleCategoricalQuantification~3",
+  "head": "b212ee3f04ca6aae4eb4b7f921dd48fc607160dd",
+  "pr": 3577,
+  "folder": "DoubleCategoricalQuantification",
+  "date": "2026-12-07",
+  "findings": 0,
+  "blocking": 0,
+  "corrections": 1,
+  "format_notes": 1,
+  "notes": "incremental re-review of 89 changed lines since c072cce: all four small corrections and both format notes of the previous review are repaired; the changed passages of README 1.1, 2.2, 3.2, 4.1, 5.3, 5.4, the Conventions, the scope section and the Mathlib contract were recomputed (adversarial table of 7 rows with values); the supplier citations DoubleCategoriesOfRelations 1.1, 1.2, 1.4, 2.1 and BicategoriesOfRelations 2.5 were resolved at their open heads and Equipments on main; Set.kernImage, Set.preimage_kernImage, Relation.map_le_iff_le_bicompl and gc_map_bicompl were opened at the pinned Mathlib; Suggested.lean elaborates with no warning and no sorry, 9 declarations compared with the README; dependency check 0 problems, no UPWARD or CYCLE; no change outside the folder. The one automatic check that failed (TeX-only syntax, a display inside an indented code block in 3.2) is a false positive. One small correction (the description still lists Equipments as an open supplier and gives 1287 lines for a README of 1295) and one format note (a leftover sentence in the module docstring).",
+  "text": "267d5cd7b28ec1c0"
+ }
+}
