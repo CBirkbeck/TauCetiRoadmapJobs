@@ -712,7 +712,8 @@ whose "without maximum" needs the unique prolongation, and Corollary 2.12); conv
 such a sequence (K10a Lemma 6.1, Proposition 6.3), and Kaplansky's theorem for algebraic type gives
 the extension.
 
-*Needs:* §§2.4, 3.3; AxKochenErshov §§2.1–2.3.
+*Needs:* §§1.5, 2.4, 3.3; AxKochenErshov §§2.1–2.3; LocalFieldsRamificationPartII §§5.1, 5.3
+(coarsening and finite height, for the descent to a rank-one constituent).
 
 **Checks.**
 - `ℚ` with the `7`-adic valuation and `f = X² − 2`: `v(f(a))` takes arbitrarily large values on
@@ -755,9 +756,9 @@ over `ℚ` at `7`: a polynomial without extremal value (§3.4).
 
 ### Dependencies
 
-Layers 0–2; AxKochenErshov Layer 1 and §§2.1–2.3; LocalFieldsRamificationPartII §§1.3, 2.5, 4.1;
-Mathlib `LowerSet`; Tau Ceti `TauCeti.ConvexSubgroup`. A Check of §3.3 uses §5.6 and AxKochenErshov
-§3.5.
+Layers 0–2; AxKochenErshov Layer 1 and §§2.1–2.3; LocalFieldsRamificationPartII §§1.3, 2.5, 4.1,
+5.1, 5.3; Mathlib `LowerSet`; Tau Ceti `TauCeti.ConvexSubgroup`. A Check of §3.3 uses §5.6 and
+AxKochenErshov §3.5.
 
 ## Layer 4: completions of valued fields of arbitrary height
 
@@ -771,9 +772,9 @@ Prove, for a valued field `(K, V)` of any height:
   only prolongation of the valuation of `K̂` to `L·K̂` whose restriction to `L` is `W` (KN Lemma 2.3,
   whose uniqueness without the condition on `L` can fail in height two: Checks). When `K̂` is henselian
   (in height one, or for henselian `K` by the fourth bullet) it is the only prolongation. Route: any
-  such prolongation makes `L·K̂` complete, as a finite extension of the complete `K̂`, with `L`
-  dense by cofinality, hence a completion of `(L, W)`; the isomorphism between two completions is
-  the identity on `L` and, by continuity, on `K̂`.
+  such prolongation makes `L·K̂` complete, as a finite extension of the complete `K̂` (last bullet),
+  with `L` dense by cofinality, hence a completion of `(L, W)`; the isomorphism between two
+  completions is the identity on `L` and, by continuity, on `K̂`.
 - **Krasner's lemma over a henselian field.** If `K` is henselian, `α ∈ Kᵃ` is separable over `K`
   and `β ∈ Kᵃ` satisfies `v(β − α) > v(α − α′)` for every conjugate `α′ ≠ α` of `α` over `K`, then
   `α ∈ K(β)`. Route: every `σ ∈ Gal(Kᵃ/K(β))` preserves the unique prolongation, so
@@ -787,9 +788,26 @@ Prove, for a valued field `(K, V)` of any height:
 - If `K̂` is henselian, `f ∈ K̂[X]` is separable and `g ∈ K[X]` has coefficients close enough to
   those of `f`, then `f` and `g` have the same splitting field over `K̂` (Warner89 Theorem 32.20, as
   used in K10a proof of Theorem 5.2). Route: continuity of roots and Krasner's lemma over `K̂`.
+- **Finite-dimensional spaces over a complete field.** Let `(K, V)` be complete with `V ≠ K` (any
+  height), and `E` a finite-dimensional `K`-vector space with a Hausdorff topology for which
+  addition and scalar multiplication `K × E → E` are continuous. Then every `K`-linear isomorphism
+  `Kⁿ → E` is a homeomorphism, and `E` is complete for its additive uniformity. Consequently a
+  finite extension `L` of a complete `(K, V)` is complete for every prolongation `W` of `V`: `Γ_K`
+  is cofinal in `Γ_L`, as `[Γ_L : Γ_K]` is finite (§1.1), so `K` carries the topology induced from
+  `L`; for trivial `V` the prolongation is trivial and `L` discrete (used without proof in KN, proof
+  of Lemma 2.3, and K11 Example 3.15). Route: for `n = 1` and `e ≠ 0`, take a neighbourhood `N` of
+  `0` missing `e`; continuity of scalar multiplication at `(0, 0)` gives `γ ∈ Γ_K` and a
+  neighbourhood `N′` of `0` with `cN′ ⊆ N` whenever `v(c) > γ`; the union `B` of these `cN′` over
+  `c ≠ 0` is a neighbourhood of `0` inside `N` with `VB ⊆ B`, so `λe ∈ dB` (`d ≠ 0`) forces
+  `v(λ) > v(d)`, and `λ ↦ λe` is a homeomorphism onto `Ke` (this step uses `V ≠ K`, not
+  completeness); for `n > 1` a hyperplane is complete by induction, hence closed, the quotient by it
+  is Hausdorff of dimension one, and the coordinates are continuous. In height one this is Mathlib's
+  `FiniteDimensional.complete` for the norm of a rank-one valuation
+  (`Valued.toNontriviallyNormedField`).
 
 *Needs:* §1.1; LocalFieldsRamificationPartII §§1.3, 4.1; Mathlib `UniformSpace.Completion`,
-`Valued.extensionValuation`, `Valued.completable`, `HenselianLocalRing`.
+`Valued.extensionValuation`, `Valued.completable`, `HenselianLocalRing`;
+`FiniteDimensional.complete` with `Valued.toNontriviallyNormedField` (height one, comparison only).
 
 **Checks.**
 - In height two completeness does not give Hensel's lemma. `ℚ((t))` with the composite of the
@@ -805,6 +823,11 @@ Prove, for a valued field `(K, V)` of any height:
   restricting to itself on `L`, but "the prolongation from `K̂` to `L·K̂` is unique" fails.
 - Krasner's lemma needs the henselian hypothesis: LocalFieldsRamificationPartII §4.1, Checks
   (`ℚ` at `7`, `x = √2`, `y = 3`).
+- The last bullet holds in height two without Hensel's lemma: in the second Check, `L = ℚ(√a)((t))`
+  with either prolongation carries the `t`-adic topology and is `K²` for the basis `1, √a`, hence
+  complete. Its vector-space form needs `V ≠ K`: `ℚ` with the `7`-adic topology is a Hausdorff
+  topological vector space of dimension one over the trivially valued (discrete, complete) `ℚ`, and
+  it is not complete.
 
 ### Examples
 
@@ -813,7 +836,8 @@ Prove, for a valued field `(K, V)` of any height:
 
 ### Dependencies
 
-Layer 1; LocalFieldsRamificationPartII §§1.3, 4.1; Mathlib completions of valued fields.
+Layer 1; LocalFieldsRamificationPartII §§1.3, 4.1; Mathlib completions of valued fields and, for
+comparison, `FiniteDimensional.complete`.
 
 ## Layer 5: defect extensions of prime degree
 
@@ -1323,20 +1347,21 @@ For an extension of valued fields `(E, W)/(K, V)`, write `H₁(W/V)` for Mathlib
 `Algebra.H1Cotangent V W`, the first homology of the cotangent complex. Prove that if `E/K` is
 separable algebraic then `H₁(W/V) = 0` (Gabber–Ramero (GR03) Theorem 6.3.28(ii)); consequently, for
 `V ⊆ W ⊆ U` with `U/W` separable algebraic, the base change map `U ⊗_W Ω_{W/V} → Ω_{U/V}` is injective
-(Mathlib's Jacobi–Zariski sequence, `Algebra.H1Cotangent.exact_δ_mapBaseChange`). Route, following
-GR03: for any algebraic extension, `H₁(W/V)` is torsion-free and higher homology vanishes (GR03
-Theorem 6.3.28(i)), by reduction to finite extensions of fields of finite transcendence degree over
-the prime field, which have finite height (LocalFieldsRamificationPartII §5.3), induction on the
-height through composite valuations (§5.1 there), and the height-one case. The induction passes
-through inseparable extensions even when `E/K` is separable (the residue extension of the coarse
-valuation of a separable extension can be `𝔽_p(s^{1/p})/𝔽_p(s)`), so the height-one case is needed
-for both kinds of step: a finite separable extension, where the integral closure is almost finitely
-generated projective and the higher homology vanishes (GR03 Proposition 6.3.6, Theorem 6.3.20), and
-a purely inseparable extension of degree `p`, treated over `Kᵗ` (GR03 Proposition 6.3.11). A
-discrete height-one constituent uses the classical setup `m = V` (GR03 6.1.15; PerfectoidSpaces
-§P0.1), where the integral closure in a finite separable extension is finite and free (Mathlib
-`IsIntegralClosure.finite` over the principal ideal domain `V`); a nondiscrete one uses the setup
-`(V, 𝔪_V)` of PerfectoidSpaces §P0.3. Then `H₁(W/V) ⊗ K = H₁(E/K) = 0` for separable `E/K`.
+(Mathlib's Jacobi–Zariski sequence, `Algebra.H1Cotangent.exact_δ_mapBaseChange`). Route (GR03, proof
+of Theorem 6.3.28): for any algebraic extension, `H₁(W/V)` is torsion-free and higher homology
+vanishes (GR03 Theorem 6.3.28(i)), by reduction to finite extensions of fields of finite
+transcendence degree over the prime field, which have finite height (LocalFieldsRamificationPartII
+§5.3), induction on the height through composite valuations (§5.1 there), and the height-one case.
+The induction passes through inseparable extensions even when `E/K` is separable (the residue
+extension of the coarse valuation of a separable extension can be `𝔽_p(s^{1/p})/𝔽_p(s)`), so the
+height-one case is needed for both kinds of step: a finite separable extension, where the integral
+closure is almost finitely generated projective and the higher homology vanishes (GR03 Proposition
+6.3.6, Theorem 6.3.20), and a purely inseparable extension of degree `p`, treated over `Kᵗ` (GR03
+Proposition 6.3.11). A discrete height-one constituent uses the classical setup `m = V` (GR03
+6.1.15; PerfectoidSpaces §P0.1), where the integral closure in a finite separable extension is
+finite and free (Mathlib `IsIntegralClosure.finite` over the principal ideal domain `V`); a
+nondiscrete one uses the setup `(V, 𝔪_V)` of PerfectoidSpaces §P0.3. Then
+`H₁(W/V) ⊗ K = H₁(E/K) = 0` for separable `E/K`.
 
 *Needs:* LocalFieldsRamificationPartII §§1.1, 5.1–5.3; PerfectoidSpaces §§P0.1, P0.3, P0.10–P0.12,
 P0.19–P0.20 (almost mathematics over a valuation ring and the cotangent complex); DerivedModuleAlgebra
@@ -1535,8 +1560,8 @@ defectless — by §1.4 for residue characteristic zero, and for finitely ramifi
 henselian and `F/K` is a separable subextension of `K̂/K`, then `F ⊆ K(T)ʰ` for every separating transcendence basis `T` (K19 Theorem 2.3), by §4.1
 applied to the henselian `K(T)ʰ ⊆ K̂`.
 
-*Needs:* §§1.4, 2.2–2.3, 4.1; AxKochenErshov §5.6; LocalFieldsRamificationPartII §§1.3, 2.8; Mathlib
-`Algebra.IsSeparablyGenerated`.
+*Needs:* §§1.4, 2.2–2.3, 4.1; AxKochenErshov Conventions (finitely ramified fields);
+LocalFieldsRamificationPartII §§1.3, 2.8; Mathlib `Algebra.IsSeparablyGenerated`.
 
 **Checks.**
 - `F = K(x)` itself is henselian rational with `T = {x}`; for residue characteristic `0` any
@@ -1599,31 +1624,33 @@ Prove (K19 Theorems 1.2, 1.3, Proposition 1.5; KK09 Theorem 3.8 for the first as
   1.6).
 
 Route (K19 §5): height one by §9.2; finite height by decomposing the place into a composite of three
-places, the middle one of height one, with §8.1; arbitrary height by descent to a separably tame
-field of definition `K₀` of finite height (§6.4, last bullet, with `F₀/K₀` separable and `Γ_{K₀}`
-cofinal in `Γ_{F₀}`): if `F₀/K₀` is immediate the finite-height case gives `F₀ ⊆ K₀(x)ʰ`, and
-otherwise `κ_{F₀} = κ_{K₀}` and `Γ_{F₀}/Γ_{K₀}` is torsion-free, so `Γ_{F₀} = Γ_{K₀} ⊕ ℤv(x)` for a
-separating `x ∈ F₀` (§8.1; K19 Lemma 5.4), and `F₀ʰ/K₀(x)ʰ` is a finite immediate separable
-extension of a henselian separably defectless field (§§8.2, 2.2), hence trivial; then
-`Fʰ = K(x)ʰ` (K19 Proposition 5.7); transcendence degree greater than one by induction inside `N`;
-existence of `N` from §6.6 and maximal immediate extensions (AxKochenErshov §2.3). For the third
-bullet (K19 §6), pass to `Kᵃ`, a tame field over which `F·Kᵃ` is an immediate function field: inside an algebraic closure `Fᵃ` of `F`, the value
-group of `F·Kᵃ` lies between `Γ̃_K` and `Γ̃_F`, which agree since `Γ_F/Γ_K` is torsion, and its residue
-field lies between the residue fields of `Kᵃ` and `Fᵃ`, both algebraic closures of `κ_K` since
-`κ_F/κ_K` is algebraic (AxKochenErshov Layer 1). The second bullet gives `x` with
-`F·Kᵃ ⊆ Kᵃ(x)ʰ`. Since `Kᵃ(x)ʰ = Kᵃ·K(x)ʰ` is the directed union of the `L(x)ʰ = L·K(x)ʰ` over finite
-`L/K` (LocalFieldsRamificationPartII §2.8 over `K(x)`), some finite `L` has `x ∈ F·L` and the finitely
+places, the middle one of height one, with §8.1, the henselianity of composites (§1.5) and the
+passage of separable defectlessness along a tame extension (§2.3, tame lifting); arbitrary height
+by descent to a separably tame field of definition `K₀` of finite height (§6.4, last bullet, with
+`F₀/K₀` separable and `Γ_{K₀}` cofinal in `Γ_{F₀}`): if `F₀/K₀` is immediate the finite-height case
+gives `F₀ ⊆ K₀(x)ʰ`, and otherwise `κ_{F₀} = κ_{K₀}` and `Γ_{F₀}/Γ_{K₀}` is torsion-free, so
+`Γ_{F₀} = Γ_{K₀} ⊕ ℤv(x)` for a separating `x ∈ F₀` (§8.1; K19 Lemma 5.4), and `F₀ʰ/K₀(x)ʰ` is a
+finite immediate separable extension of a henselian separably defectless field (§§8.2, 2.2), hence
+trivial; then `Fʰ = K(x)ʰ` (K19 Proposition 5.7); transcendence degree greater than one by induction
+inside `N`; existence of `N` from §6.6 and maximal immediate extensions (AxKochenErshov §2.3). For
+the third bullet (K19 §6), pass to `Kᵃ`, a tame field over which `F·Kᵃ` is an immediate function
+field: inside an algebraic closure `Fᵃ` of `F`, the value group of `F·Kᵃ` lies between `Γ̃_K` and
+`Γ̃_F`, which agree since `Γ_F/Γ_K` is torsion, and its residue field lies between the residue
+fields of `Kᵃ` and `Fᵃ`, both algebraic closures of `κ_K` since `κ_F/κ_K` is algebraic
+(AxKochenErshov Layer 1). The second bullet gives `x` with `F·Kᵃ ⊆ Kᵃ(x)ʰ`. Since
+`Kᵃ(x)ʰ = Kᵃ·K(x)ʰ` is the directed union of the `L(x)ʰ = L·K(x)ʰ` over finite `L/K`
+(LocalFieldsRamificationPartII §2.8 over `K(x)`), some finite `L` has `x ∈ F·L` and the finitely
 many generators of `F` in `L(x)ʰ`, so `F·L ⊆ L(x)ʰ` (K19 Proposition 5.8).
 
-*Needs:* §§2.2, 6.1–6.6, 8.1–8.2, 9.1–9.2; AxKochenErshov Layer 1 and §2.3; LocalFieldsRamificationPartII
-§§2.8, 5.1, 5.3; Mathlib `Algebra.IsTranscendentalSeparable`; Tau Ceti
+*Needs:* §§1.5, 2.2–2.3, 6.1–6.6, 8.1–8.2, 9.1–9.2; AxKochenErshov Layer 1 and §2.3;
+LocalFieldsRamificationPartII §§2.8, 5.1, 5.3; Mathlib `Algebra.IsTranscendentalSeparable`; Tau Ceti
 `TauCeti.Henselization.directLimitEquiv` (for the descent).
 
 **Checks.**
 - In residue characteristic `0` every henselian field is tame and every `x ∈ F ∖ K` works (§9.1),
   consistent with the first bullet.
-- The tame hypothesis cannot simply be replaced by "henselian and perfect": whether it can is
-  Kuhlmann's open problem (HR) (K11 §5.2, after Theorem 5.10), which is not a target here.
+- Whether "tame" can be replaced by "henselian and perfect" is Kuhlmann's open problem (HR) (K11
+  §5.2, after Theorem 5.10); it is not a target here.
 
 ### Examples
 
@@ -1635,9 +1662,9 @@ simple. Immediate function fields over `ℂ_p`: henselian rational of transcende
 
 ### Dependencies
 
-Layers 1–8; AxKochenErshov Layer 1 and §§2.1–2.3, 5.6; LocalFieldsRamificationPartII §§1.3, 2.4, 2.8,
-4.1, 5.1, 5.3; Mathlib `Algebra.IsTranscendentalSeparable`, `Algebra.IsSeparablyGenerated`; Tau Ceti
-`TauCeti.Henselization.directLimitEquiv`.
+Layers 1–8; AxKochenErshov Conventions, Layer 1 and §§2.1–2.3; LocalFieldsRamificationPartII §§1.3,
+2.4, 2.8, 4.1, 5.1, 5.3; Mathlib `Algebra.IsTranscendentalSeparable`,
+`Algebra.IsSeparablyGenerated`; Tau Ceti `TauCeti.Henselization.directLimitEquiv`.
 
 ## Layer 10: the defect and integral closures of valuation rings
 
@@ -1734,7 +1761,7 @@ Bézout rings, `Algebra.IsIntegral.finite`; Tau Ceti `TauCeti.Ring.IsJapanese`,
   first assertion of §9.3.
 - Roadmaps on deeply ramified, semitame and roughly deeply ramified fields consume Layer 5, §7.1,
   §7.2 and the definition and theorem of §7.3; the valuative characterization of deeply ramified
-  fields belongs to them.
+  fields lies outside this roadmap and is stated by no roadmap (Scope and ownership, below).
 - Roadmaps on the model theory of valued fields of positive residue characteristic (tame fields,
   algebraically maximal Kaplansky fields) consume Layers 2–3, 5 and 6.
 - Roadmaps on models over valuation rings consume Layer 10.
@@ -1750,8 +1777,9 @@ under tame lifting, coarsening and immediate base change, and the value group an
 tame closure (Layer 1); defectless, separably and inseparably defectless fields,
 separable-algebraically maximal fields and their henselianity (Layer 2); cuts, distances and the
 relation `∼_K`, with immediate extensions, extremality criteria and approximation in the
-henselization (Layer 3); completions of valued fields of arbitrary height, Krasner's lemma over a
-henselian field of arbitrary height (Layer 4); Artin–Schreier and Galois defect extensions of prime
+henselization (Layer 3); completions of valued fields of arbitrary height, completeness of
+finite-dimensional spaces over them, Krasner's lemma over a henselian field of arbitrary height
+(Layer 4); Artin–Schreier and Galois defect extensions of prime
 degree, their classification, Kuhlmann's characterization of henselian defectless fields, the
 completion defect and the differential criterion (Layer 5); the dictionary between the defect
 literature's tame fields and LocalFieldsRamificationPartII's, the value groups and residue fields of
@@ -1836,7 +1864,11 @@ form in its own direction, and every user of the general forms is this roadmap o
   `Module.free_of_flat_of_isLocalRing`, `Module.FaithfullyFlat`, `Algebra.EssFiniteType`.
 - `KaehlerDifferential`, `Algebra.H1Cotangent`, `Algebra.H1Cotangent.exact_δ_mapBaseChange`
   (`Mathlib/RingTheory/Kaehler/JacobiZariski.lean`).
-- `UniformSpace.Completion`, `Valued.extensionValuation`, `Valued.completable`.
+- `UniformSpace.Completion`, `Valued.extensionValuation`, `Valued.completable`;
+  `FiniteDimensional.complete` (`Mathlib/Topology/Algebra/Module/FiniteDimension.lean`: a Hausdorff
+  finite-dimensional space over a complete nontrivially normed field is complete), with
+  `Valued.toNontriviallyNormedField` (`Mathlib/Topology/Algebra/Valued/NormedValued.lean`, the norm
+  of a rank-one valuation): the height-one case of the last bullet of §4.1.
 - Field theory: `AlgebraicClosure`, `separableClosure`, `PerfectClosure`, `IsPurelyInseparable`,
   `IsGalois`, `isCyclic_tfae` (Kummer theory), `Algebra.trdeg`, `AlgebraicIndependent`,
   `IsTranscendenceBasis`, `PerfectField`, `Module.rank` (over `ℤ`, the rational rank),
@@ -1881,11 +1913,12 @@ inequality and `algebraicIndependent_of_valuation_independent`, finite height).
 
 ### From TauCetiRoadmap.AxKochenErshov
 
-Layer 1 (`[κ_L : κ_K]·[Γ_L : Γ_K] ≤ [L : K]` for a finite extension; the value group of `Kᵃ`); §2.1
-(pseudo-Cauchy sequences); §2.2 (Kaplansky's theorems); §2.3 (maximal and algebraically maximal
-fields, existence of maximal immediate extensions, algebraically maximal fields are henselian, Hahn
-fields); §3.5, Checks (an immediate Artin–Schreier extension of the perfect hull of `k(t)`); §5.6 (the
-coarsening by the convex subgroup generated by `v(p)`).
+Conventions (finitely ramified fields: mixed characteristic `(0, p)` and finitely many values in
+`(0, v(p)]`); Layer 1 (`[κ_L : κ_K]·[Γ_L : Γ_K] ≤ [L : K]` for a finite extension; the value group
+of `Kᵃ`); §2.1 (pseudo-Cauchy sequences); §2.2 (Kaplansky's theorems); §2.3 (maximal and
+algebraically maximal fields, existence of maximal immediate extensions, algebraically maximal
+fields are henselian, Hahn fields); §3.5, Checks (an immediate Artin–Schreier extension of the
+perfect hull of `k(t)`); §5.6 (the coarsening by the convex subgroup generated by `v(p)`).
 
 ### From TauCetiRoadmap.RigidAnalyticGeometry
 
