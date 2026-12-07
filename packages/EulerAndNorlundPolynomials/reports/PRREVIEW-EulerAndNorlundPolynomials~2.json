@@ -1,0 +1,16 @@
+{
+ "review": {
+  "status": "accepted",
+  "reviewer": "independent-review-PRREVIEW-EulerAndNorlundPolynomials~2",
+  "head": "3378dfc139247d064b21d34608b0e8a8712eab0b",
+  "pr": 4359,
+  "folder": "EulerAndNorlundPolynomials",
+  "date": "2026-12-07",
+  "findings": 0,
+  "blocking": 0,
+  "corrections": 1,
+  "format_notes": 1,
+  "notes": "Full re-review. Previous findings R01, R02 and corrections C01, C02 repaired. Every identity, Check and route identity of Layers 1-7 recomputed in exact rational arithmetic (78 checks, symbolic order and argument; Fourier series and beta values numerically to 9 digits): all hold. Seeded sample 1.1-1.4, 2.1, 3.1, 3.2, 4.1-4.3, 5.1, 6.1, 7.1-7.3: 46 DLMF locators read in the online DLMF and agree; Roman (23 locators) and Comtet (5) not readable legally. 20 cross-roadmap citations resolved on main and at the open heads of FormalLagrangeInversion and StirlingLahAndBellNumbers. Suggested.lean elaborates at the pins with 49 sorry warnings only; 72 elaborated signatures compared with the README; one-tactic probe closes none of the 49 targets. Dependency check: 0 problems. Automatic checks all passed; none set aside. Two DLMF source issues recorded (24.4.7, 24.4.8 at n = 0).",
+  "text": "44aa260bd53e54b7"
+ }
+}
