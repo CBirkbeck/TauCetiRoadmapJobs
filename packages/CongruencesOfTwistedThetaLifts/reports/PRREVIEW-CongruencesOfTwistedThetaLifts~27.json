@@ -1,0 +1,16 @@
+{
+ "review": {
+  "status": "accepted",
+  "reviewer": "independent-review-PRREVIEW-CongruencesOfTwistedThetaLifts~27",
+  "head": "258028239ccccc89fcb1979ca95814ce3b0d785d",
+  "pr": 3533,
+  "folder": "ShortGRH/CongruencesOfTwistedThetaLifts",
+  "date": "2026-12-07",
+  "findings": 0,
+  "blocking": 0,
+  "corrections": 0,
+  "format_notes": 1,
+  "notes": "incremental re-review of 5 changed lines since 619b15a: the 3.1 paragraph In standard terms (e = 0 included) checked against 3.7, 4.1, 4.4 (b) and 6.5; previous C01 and C02 repaired, N01 carried; title and description checked against the folder's change against main and the head, no sentence contradicted (text after the cut not read); seeded sample does not fall in the change; automatic checks all passed, depcheck 0 problems, Suggested.lean elaborates with no output",
+  "text": "9f4b09cb796c515b"
+ }
+}
