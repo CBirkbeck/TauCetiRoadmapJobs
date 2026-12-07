@@ -53,22 +53,6 @@ version_note = "Numbering of arXiv 1003.5689v1."
 cited_for = ["§5.5", "§5.6", "§6.1"]
 
 [[source]]
-id = "K10"
-authors = "Franz-Viktor Kuhlmann"
-title = "Elimination of ramification I: the generalized stability theorem"
-year = 2010
-venue = "Transactions of the American Mathematical Society 362, 5697–5727"
-arxiv = "1003.5678"
-locator_scheme = "theorem"
-locator = "Lemma 2.5, Corollary 2.6, Lemma 2.8"
-fetched_at = "2026-12-07T15:34:35Z"
-sha256 = "fd49b1873fc245363d1bae9edcef02c96e3d37c7d6ab8a4c7e1c852e954ab808"
-licence_class = "operator-local"
-status = "certified"
-accessed = "2026-12-07"
-cited_for = ["recorded at triage; its Lemmas 2.5, 2.8 and Corollary 2.6 are cited through DefectOfValuedFields §8.1"]
-
-[[source]]
 id = "T13"
 authors = "Michael Temkin"
 title = "Inseparable local uniformization"
@@ -257,22 +241,6 @@ version_note = "arXiv 1401.5204v4 (2016), a revision later than the printed chap
 cited_for = ["§2.5", "Scope (outside)"]
 
 [[source]]
-id = "Te03"
-authors = "Bernard Teissier"
-title = "Valuations, deformations, and toric geometry"
-year = 2003
-venue = "Valuation Theory and its Applications II, Fields Institute Communications 33"
-arxiv = "math/0303200"
-locator_scheme = "section"
-locator = "the statements marked there as conditional"
-fetched_at = "2026-12-07T15:35:25Z"
-sha256 = "753b20b499bd979ba8c2bc1dd3623f0d0f49847d9d311fe4d90e85072d26d29e"
-licence_class = "operator-local"
-status = "certified"
-accessed = "2026-12-07"
-cited_for = ["recorded at triage; not cited by the design"]
-
-[[source]]
 id = "dMN20"
 authors = "Michael de Moraes; Josnei Novacoski"
 title = "Perron transforms and Hironaka's game"
@@ -337,21 +305,6 @@ version_note = "Paywalled; cited by its locator without the text. It is the inpu
 cited_for = ["§4.4"]
 
 [[source]]
-id = "K04"
-authors = "Franz-Viktor Kuhlmann"
-title = "Places of algebraic function fields in arbitrary characteristic"
-year = 2004
-venue = "Advances in Mathematics 188, 399–424"
-doi = "10.1016/j.aim.2003.07.021"
-locator_scheme = "theorem"
-locator = "density of the places without transcendence defect for the Zariski patch topology"
-url = "https://doi.org/10.1016/j.aim.2003.07.021"
-licence_class = "none"
-status = "uncertified"
-version_note = "Paywalled; cited by its locator without the text. The density statements are also stated in Kuhlmann 2000 (K00), Theorem 20.3, which was read."
-cited_for = ["recorded at triage; the density statement is cited from K00 Theorem 20.3"]
-
-[[source]]
 id = "Z40"
 authors = "Oscar Zariski"
 title = "Local uniformization on algebraic varieties"
@@ -364,20 +317,6 @@ licence_class = "none"
 status = "uncertified"
 version_note = "Attribution only; no legal copy found (JSTOR landing page). Its theorems are cited from Kuhlmann 2000, Theorem 15.1, Knaf–Kuhlmann 2005, Lemma 4.2, and Cutkosky 2022, Proposition 4.3."
 cited_for = ["§4.1", "§4.2"]
-
-[[source]]
-id = "Z44c"
-authors = "Oscar Zariski"
-title = "The compactness of the Riemann manifold of an abstract field of algebraic functions"
-year = 1944
-venue = "Bulletin of the American Mathematical Society 50, 683–691"
-doi = "10.1090/S0002-9904-1944-08206-2"
-locator_scheme = "section"
-locator = "the compactness theorem and resolving systems"
-licence_class = "none"
-status = "uncertified"
-version_note = "Attribution only; the publisher's page answered HTTP 403 to the sources service. Quasi-compactness is taken from AdicCoefficientsAndComparisonsPartII PA.1.4 and the argument from Cossart–Piltant 2019, proof of Proposition 4.6."
-cited_for = ["recorded at triage; not cited by the design"]
 
 [[source]]
 id = "Z44r"
@@ -408,33 +347,6 @@ version_note = "Attribution only; no legal copy found (JSTOR landing page). Both
 cited_for = ["§0.3", "§2.4"]
 
 [[source]]
-id = "A56s"
-authors = "Shreeram S. Abhyankar"
-title = "Local uniformization on algebraic surfaces over ground fields of characteristic p ≠ 0"
-year = 1956
-venue = "Annals of Mathematics 63, 491–526"
-doi = "10.2307/1970014"
-locator_scheme = "section"
-locator = "main theorem"
-licence_class = "none"
-status = "uncertified"
-version_note = "Attribution only (historical case of (3.2)); no legal copy found (JSTOR landing page)."
-cited_for = ["recorded at triage; not cited by the design"]
-
-[[source]]
-id = "A66"
-authors = "Shreeram S. Abhyankar"
-title = "Resolution of singularities of embedded algebraic surfaces"
-year = 1966
-venue = "Academic Press; second edition Springer, 1998"
-locator_scheme = "chapter"
-locator = "local uniformization of threefolds in characteristic at least seven"
-licence_class = "none"
-status = "uncertified"
-version_note = "Attribution only (historical case of (3.2)); a book, not opened."
-cited_for = ["recorded at triage; not cited by the design"]
-
-[[source]]
 id = "E79"
 authors = "George A. Elliott"
 title = "On totally ordered groups, and K_0"
@@ -446,3 +358,23 @@ licence_class = "none"
 status = "uncertified"
 version_note = "Attribution only; not opened. Knaf–Kuhlmann 2005, Lemma 4.2, states the result and notes it follows by induction on the rank."
 cited_for = ["§4.2"]
+
+[[source]]
+id = "T08"
+authors = "Michael Temkin"
+title = "Desingularization of quasi-excellent schemes in characteristic zero"
+year = 2008
+venue = "Advances in Mathematics 219 (2008), pp. 488-522"
+doi = "10.1016/j.aim.2008.05.006"
+arxiv = "math/0703678v2"
+locator_scheme = "theorem"
+locator = "Theorem 1.1 (iii); Definitions 2.2.6, 2.2.10 (iii)"
+url = "https://arxiv.org/abs/math/0703678v2"
+fetched_from = "https://arxiv.org/pdf/math/0703678v2"
+fetched_at = "2026-12-07T21:14:52Z"
+sha256 = "c62cdd3884756d303dfe905aba19bde837e735a0445654bb6b4ea6f33220f426"
+licence_class = "open-repository"
+status = "certified"
+accessed = "2026-12-07"
+version_note = "arXiv v2 (September 2008), the refereed text; numbering read there"
+cited_for = ["§6.2", "Exact supplier contracts (gap:principalization-by-blowups)"]
