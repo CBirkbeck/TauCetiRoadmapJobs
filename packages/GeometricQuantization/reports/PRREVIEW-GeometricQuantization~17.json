@@ -1,0 +1,16 @@
+{
+ "review": {
+  "status": "needs_changes",
+  "reviewer": "independent-review-PRREVIEW-GeometricQuantization~17",
+  "head": "cdf5b6bb4fbb486c0a606cf253b5402c9068b021",
+  "pr": 4352,
+  "folder": "GeometricQuantization",
+  "date": "2026-12-07",
+  "findings": 1,
+  "blocking": 1,
+  "corrections": 3,
+  "format_notes": 0,
+  "notes": "review of the change against main: 104 changed lines since 5bf1356. Every changed line read: a pure rename of 'moment (map)' to 'momentum (map)' in prose and docstrings; no statement, locator, layer or Lean declaration changes. Checked: Sjamaar section 2.2 eq. (2.3) p. 24 and Theorem 2.15 pp. 27-28, Vergne Theorem 3.2 p. 5 at their locators (Graham-Vogan not readable); the Checks of the changed passages recomputed (nine table rows); citations of HamiltonianReduction R1 and ConvexityToric T3/T4 resolved at the head; record comparison 6 layers kept; dependency check 0 problems; Suggested.lean elaborates with sorry the only warning. The one finding (P2) is the edit of Completed/AnalyticToricGeometry/README.md, outside the reviewed folders; the automatic check that flagged it is real, none set aside. Three small corrections: conflicts with eight open pull requests with no stated order, the renamed 6.1 heading anchor, and an untouched Check missing hbar=1.",
+  "text": "3765789137b58fcb"
+ }
+}
