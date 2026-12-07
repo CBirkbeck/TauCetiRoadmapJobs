@@ -1,0 +1,16 @@
+{
+ "review": {
+  "status": "accepted",
+  "reviewer": "independent-review-PRREVIEW-EulerSystemsAndKolyvaginSystems~19",
+  "head": "b1a72491f98931b3fc8c83ed789e6def6c2abee8",
+  "pr": 4458,
+  "folder": "EulerSystemsAndKolyvaginSystems",
+  "date": "2026-12-07",
+  "findings": 0,
+  "blocking": 0,
+  "corrections": 0,
+  "format_notes": 2,
+  "notes": "incremental re-review of 107 changed lines since c874316. Checked: the four small corrections of the previous review (all repaired) and its two format notes (one partly repaired, one untouched, both carried); the new p=3 paragraph of 8.40 against README 1.12, 1.13, 8.17 and klz17 12.1; the 4.20(b) pointer and the torsion-free-quotient sentence of 8.41 against README 4.20 and the proof of klz17 Theorem 12.3.4; the nine supplier sections now named, resolved on main; the page range of the klz17 entry. Seeded sample: no target lies in a changed passage. Automatic checks all pass; dependency check 0 problems; Suggested.lean (unchanged) elaborates with two sorry warnings only. Pull-request title and description agree with the head. Mazur-Rubin 2004 and Rubin's book not read (not legally available / not cited by changed text).",
+  "text": "636d520273f7effe"
+ }
+}
