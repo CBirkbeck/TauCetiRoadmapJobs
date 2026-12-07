@@ -1,0 +1,16 @@
+{
+ "review": {
+  "status": "needs_changes",
+  "reviewer": "independent-review-PRREVIEW-SpidersAndWebs~6",
+  "head": "9da30485ce4d9fca64f1cafaaf5b2ca93dcd1102",
+  "pr": 4036,
+  "folder": "SpidersAndWebs",
+  "date": "2026-12-07",
+  "findings": 1,
+  "blocking": 1,
+  "corrections": 3,
+  "format_notes": 1,
+  "notes": "Full review. Previous review's finding (type C at n = 1) and four corrections all repaired and recomputed. Seeded sample (1.3, 1.4, 1.5, 2.2, 2.4, 3.1, 4.1, 4.2, 5.1-5.4, 7.2, 7.3, 9.4) read at its locators in the arXiv texts of Cautis-Kamnitzer-Morrison, Elias, Tubbenhauer-Vaz-Wedrich, Sikora-Westbury, Kuperberg, Bodish-Elias-Rose-Tatham, Sartori-Tubbenhauer and Snyder-Tingley. One finding (P2): the Summary's fifth bullet claims fullness for U'_q(so_n) without the n-even caveat of Theorem B and section 9.3. Three small corrections (dimension under a twist for characters not of order 2; s = q at n = 1 in Layer 8; base ring of Web_C), one format note. Automatic checks all passed; dependency check 0 problems; Suggested.lean elaborates with sorry the only warning; one-tactic probe closes none of the four sorried theorems; supplier citations resolved on main and at the open head of QuantumGroupsAtRootsOfUnity.",
+  "text": "7caa7240da8e6688"
+ }
+}
