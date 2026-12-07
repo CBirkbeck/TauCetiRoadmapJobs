@@ -1,0 +1,27 @@
+{
+ "review": {
+  "status": "accepted",
+  "reviewer": "independent-review-PRREVIEW-IdelicReciprocityCountsAndCyclotomicClassGroups~24",
+  "head": "619b15aa77493146306c29612be439783245ee4a",
+  "pr": 3533,
+  "folder": "ShortGRH/IdelicReciprocityCountsAndCyclotomicClassGroups",
+  "date": "2026-12-07",
+  "findings": 0,
+  "blocking": 0,
+  "corrections": 2,
+  "format_notes": 1,
+  "notes": "review of the change against main: 250 changed lines since c5393aa. The folder is unchanged since the previous review's head; its small corrections C01 (11.3 phrase) and C02 (2.4 pointer in 5.2) and its format note stand, C03 is settled (Layer 7 of CrystallineRepresentationsAndKisinModules is kept at this head). Recomputed the proof route of 5.2 (ranks, inequalities, Kummer counts), the definitions of 2.2, 4.1, 7.3, 8.2 and the comparison of 9.1 with AG2.0; 21 table rows with values. Sample: of the seeded targets, 4.1, 7.3, 8.2, 9.1, 10.7, 11.2 fall in changed text and were checked; Milne ADT I 2.3, 2.8 read; Harris-Kudla-Sweet 1996 and Tate 1950 not readable. 10 library declarations opened at the pins, 24 cross-roadmap citations resolved. Automatic checks: only the TeX scan fires (code spans over line breaks, set aside); dependency check 0 problems; Suggested.lean elaborates with no output (it declares nothing, unchanged). One question for the author (9.1 and AG2.0); scope of [ShortProof] left to the human reviewers.",
+  "text": "9f4b09cb796c515b",
+  "carried": {
+   "from": "619b15aa77493146306c29612be439783245ee4a",
+   "head": "258028239ccccc89fcb1979ca95814ce3b0d785d",
+   "findings": 2,
+   "lines": 37,
+   "folders": [
+    "ShortGRH/IdelicReciprocityCountsAndCyclotomicClassGroups"
+   ],
+   "corrections": true,
+   "onto": "7341d86745a630ae890228e0fb99072c08cd1a9e"
+  }
+ }
+}
