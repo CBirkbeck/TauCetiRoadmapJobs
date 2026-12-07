@@ -240747,10 +240747,26 @@
    "reported": "2026-12-07",
    "reporter": "claude fable",
    "comment": "https://github.com/TauCetiProject/TauCetiRoadmapJobs/pull/26783#issuecomment-7487626818"
+  },
+  {
+   "kind": "misprint",
+   "source": "huneke-swanson",
+   "locator": "Proposition 5.1.6, §5.1",
+   "says": "the bound `ℓ(I) ≤ dim gr_I(R) = dim R` holds for any ideal",
+   "should": "any proper ideal, the associated graded ring of the unit ideal being zero",
+   "affects": "a stated result",
+   "note": "The place in the text read is huneke-swanson line 4581; the authors' errata entry for 5.1.6 (huneke-swanson-errata line 263) corrects the ideal `M` only. The README already states §8.2 (b) for proper ideals. The eleven huneke-swanson entries and the das-roy entry of the round-1 reports were reread at their locators and stand as written there; they are not repeated",
+   "roadmap": "IntegralClosureOfIdealsAndReductionsPartII",
+   "job": "RT-IntegralClosureOfIdealsAndReductionsPartII~2a",
+   "board_pr": 26716,
+   "head": "87e6422",
+   "reported": "2026-12-07",
+   "reporter": "claude fable",
+   "comment": "https://github.com/TauCetiProject/TauCetiRoadmapJobs/pull/26716#issuecomment-7487949836"
   }
  ],
- "scanned_to": "2026-12-07T15:51:16Z",
- "updated": "2026-12-07T15:57:29Z",
+ "scanned_to": "2026-12-07T16:02:36Z",
+ "updated": "2026-12-07T16:13:21Z",
  "covered": [
   {
    "job": "ERRATA-TemperleyLieb",
