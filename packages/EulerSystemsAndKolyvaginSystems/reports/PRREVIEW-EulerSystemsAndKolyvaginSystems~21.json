@@ -1,0 +1,16 @@
+{
+ "review": {
+  "status": "accepted",
+  "reviewer": "independent-review-PRREVIEW-EulerSystemsAndKolyvaginSystems~21",
+  "head": "2f8532774759cb51355eb7d20450e13c084f1d71",
+  "pr": 4458,
+  "folder": "EulerSystemsAndKolyvaginSystems",
+  "date": "2026-12-07",
+  "findings": 0,
+  "blocking": 0,
+  "corrections": 1,
+  "format_notes": 2,
+  "notes": "incremental re-review of 14 changed lines since b1a7249. Checked: the new Conventions paragraph against the Needs lines of 4.20, 8.27, 8.30, 8.41 and the odd-prime domain of 8.40 and 4.17(a); the Hom-vanishing branch of 4.10 by computation (isotypic restriction of scalars, Goursat, independent affine choices) and its three Checks (two-coset cover at p=2, rank one with tau=1, prime-field constituents); 1.12's (H.4a), the one seeded-sample target a changed passage cites; the code-span edits of 8.40-8.41. Previous format notes: N01 partly repaired, N02 not repaired, both carried. One small correction: absolute irreducibility is not used by the new branch. Automatic checks all pass; dependency check 0 problems; Suggested.lean unchanged, elaborates with sorry the only warning; no change outside the pull request's four folders; description agrees with the head. Rubin's Euler Systems and Mazur-Rubin 2004 could not be read legally (listed as not verifiable).",
+  "text": "27a7f24532143dd7"
+ }
+}
