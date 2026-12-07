@@ -1,0 +1,28 @@
+{
+ "review": {
+  "status": "accepted",
+  "reviewer": "independent-review-PRREVIEW-CrystallineRepresentationsAndKisinModules~41",
+  "head": "803f4cc6e124c8af00f8f2d700d3b9bd89753341",
+  "pr": 3533,
+  "folder": "ShortGRH/CrystallineRepresentationsAndKisinModules",
+  "date": "2026-12-07",
+  "findings": 0,
+  "blocking": 0,
+  "corrections": 1,
+  "format_notes": 1,
+  "notes": "incremental re-review of 0 changed lines since 619b15a. Checked the pull request's title and description against the head: the table of newly cited suppliers against the dependency lines at the merge base and the head, the counts of lettered statements (29 in Layer 7, 22 under new letters), the ten retitled headings, the independence of Layers 1-6 from Layer 7, the Lean docstring change; one small correction (AInfCohomology, newly cited, is not named in the description). Previous C01 repaired, previous N01 carried. Citations of this roadmap from PadicPeriodRings and the family resolved; 4.2 (c) and 4.2 (a) recomputed. Dependency check: 0 problems; automatic checks passed; Suggested.lean elaborates with no message (no declaration). The seeded sample falls in no changed passage and was not read again.",
+  "text": "e05e6ef2c5fb74da",
+  "carried": {
+   "from": "803f4cc6e124c8af00f8f2d700d3b9bd89753341",
+   "head": "803f4cc6e124c8af00f8f2d700d3b9bd89753341",
+   "findings": 1,
+   "lines": 0,
+   "folders": [],
+   "corrections": true
+  },
+  "rewrote": {
+   "from": "6d586f00fc5164b0",
+   "to": "e05e6ef2c5fb74da"
+  }
+ }
+}
