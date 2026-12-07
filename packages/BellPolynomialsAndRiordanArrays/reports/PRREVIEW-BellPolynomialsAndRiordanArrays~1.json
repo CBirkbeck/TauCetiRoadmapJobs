@@ -1,0 +1,16 @@
+{
+ "review": {
+  "status": "accepted",
+  "reviewer": "independent-review-PRREVIEW-BellPolynomialsAndRiordanArrays~1",
+  "head": "9cabed3750e23c980b751af1990389132946a29a",
+  "pr": 4358,
+  "folder": "BellPolynomialsAndRiordanArrays",
+  "date": "2026-12-07",
+  "findings": 0,
+  "blocking": 0,
+  "corrections": 2,
+  "format_notes": 4,
+  "notes": "Full review. All 15 sampled targets and every headline recomputed on degenerate and small cases with exact rationals (table in the report); every Check of the README that gives an explicit value recomputed and found to agree. Suggested.lean elaborated at the pins: 40 sorry warnings, no error; 84 signatures read against the README, no lost binder. One-tactic probe: 3 of 12 admitted statements close in one simp (C02). 17 cross-roadmap citations resolved (main and open heads); dependency check 0 problems, no UPWARD or CYCLE. Automatic checks: the import-form failures are real and are format note N01; the header without a declaration is N02; the two primed Mathlib names flagged as undeclared own names are false positives. Sources: none of the four cited books could be read legally (three paywalled or without an open copy; the fetch of Pitman from his author page was stopped twice without text), so 0 of 67 locators and no wording were checked against a text; reported under Not verifiable and to the human reviewers.",
+  "text": "822ad9da1e294cdc"
+ }
+}
