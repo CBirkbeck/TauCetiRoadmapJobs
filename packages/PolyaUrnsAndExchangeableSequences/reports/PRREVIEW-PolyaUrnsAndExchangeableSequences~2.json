@@ -1,0 +1,16 @@
+{
+ "review": {
+  "status": "accepted",
+  "reviewer": "independent-review-PRREVIEW-PolyaUrnsAndExchangeableSequences~2",
+  "head": "f79b76a32b20ec6fa1be000d2c096b680203557e",
+  "pr": 3195,
+  "folder": "PolyaUrnsAndExchangeableSequences",
+  "date": "2026-12-07",
+  "findings": 0,
+  "blocking": 0,
+  "corrections": 3,
+  "format_notes": 2,
+  "notes": "Full review of the repaired head. Sample: all sixteen targets 1.1-4.2 and the six definitions, recomputed with exact rationals (three colours incl. zero and negative weights, one colour, n = 0, merging, predictive and martingale identities, the bound of 3.2, the posterior identity of 3.5). Sources: Pemantle2007, WagenmakersZabellGronau2024, Polya1930 read at their locators (Pemantle page numbers are one too low: C01); Durrett not readable from a legal copy. All cited Mathlib and Tau Ceti names found at the pins; supplier ConjugatePriorsAndPosteriorUpdates 1.2 checked at its open head. Automatic checks all passed; dependency check 0 problems; Suggested.lean elaborates with sorry as the only warning; one-tactic probe closes none of the sixteen theorems. Previous review: C01 partly repaired, N01 not taken up; neither blocks.",
+  "text": "32a59bd1ca8e055d"
+ }
+}
