@@ -1,0 +1,16 @@
+{
+ "review": {
+  "status": "accepted",
+  "reviewer": "independent-review-PRREVIEW-LieGroups~23",
+  "head": "5efe96efda8f45dcc9b75437b8751cf18b34cf94",
+  "pr": 4172,
+  "folder": "RepresentationTheory/LieGroups",
+  "date": "2026-12-07",
+  "findings": 0,
+  "blocking": 0,
+  "corrections": 3,
+  "format_notes": 1,
+  "notes": "review of the change against main: 27 changed lines since f141f54; checked the move of the connected-source integration criterion from 5.1 to the new 5.5 (statement, Check, Needs, scope list), the 9.2 Needs line against CotangentLagrangian 2.0-2.1 on main and at head, every in-roadmap and downstream citation of 5.1; seeded sample where it falls in changed text: 5.5 (no locator, C01), 9.2 (Knapp Thm 6.31 p. 362, semisimple only, C03), and 5.1's Kirillov Thm 2.5 (p. 10); other seeded targets untouched; automatic checks pass (outside-folder check lists only the pull request's own folders), dependency check 0 problems, elaboration of Suggested.lean 26 sorry warnings only",
+  "text": "b596bb0d3ee98959"
+ }
+}
