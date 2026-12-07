@@ -1,0 +1,16 @@
+{
+ "review": {
+  "status": "accepted",
+  "reviewer": "independent-review-PRREVIEW-DGFloer~42",
+  "head": "1019a0f5110f14cb04b28159edb8ccfdcb2229eb",
+  "pr": 4332,
+  "folder": "DGFloer",
+  "date": "2026-12-07",
+  "findings": 0,
+  "blocking": 0,
+  "corrections": 1,
+  "format_notes": 2,
+  "notes": "review of the change against main: 23 changed lines since 5dd5f38. The changed item 1.1 and its two Checks were recomputed from the pinned Tau Ceti (cubical boundary c(0) - c(1), simplicial boundary, the comparison on the model interval, the pinned degree-one comparison of the two Hurewicz maps): the sign is right. Of the seeded sample only 1.1 lies in the change; its Hatcher 2A.1 and BDHO Proposition 5.11 locators were read. The four newly cited declarations are absent at the pin and present on Tau Ceti main (small correction). Affected untouched passages read, none contradicts. Automatic checks pass; elaboration gives seven sorry warnings only; dependency check 0 problems; nothing changed outside the folder.",
+  "text": "fe6afc6979ca5a24"
+ }
+}
