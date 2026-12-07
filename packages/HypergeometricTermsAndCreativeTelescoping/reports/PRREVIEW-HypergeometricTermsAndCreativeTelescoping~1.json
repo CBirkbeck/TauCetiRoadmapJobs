@@ -1,0 +1,16 @@
+{
+ "review": {
+  "status": "accepted",
+  "reviewer": "independent-review-PRREVIEW-HypergeometricTermsAndCreativeTelescoping~1",
+  "head": "008fa3a3e1cfe313030a35bdc40923d6ab058ebb",
+  "pr": 4337,
+  "folder": "HypergeometricTermsAndCreativeTelescoping",
+  "date": "2026-12-07",
+  "findings": 0,
+  "blocking": 0,
+  "corrections": 4,
+  "format_notes": 2,
+  "notes": "Full review. Every statement and every Check recomputed by hand (adversarial table in the report); Suggested.lean elaborated at the pins with sorry the only warning; one-tactic probe on six declarations (four close); a downstream scratch statement elaborated; dependency check 0 problems; cross-roadmap citations (SpecialFunctionsHypergeometric 4.2, SpecialFunctionsGeneralizedHypergeometric 4.3-4.5, 5.1, 6.4, ClassicalArithmeticCompletion 2.59) resolved on main. Source locators NOT verified: neither cited book could be read legally (the seeded sample of 15 targets was checked mathematically, not against the texts). Automatic checks: the import-form failures are real (format note); the empty-section-header hit set aside.",
+  "text": "c854cb9976a00cd1"
+ }
+}
