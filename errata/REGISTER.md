@@ -2,7 +2,7 @@
 
 Reviewers, red-team passes and errata jobs record every mistake they find in a source while checking a roadmap's locators: misprints (slips whose intended meaning is clear), errors (a false statement or proof step) and gaps (a step the source does not justify), each with the roadmap, the board pull request or errata job and the head that reported it. Collected by the board sync from the `## Source issues` sections of review, red-team and errata comments; the data is in `errata/source-issues.json`.
 
-14864 mistakes recorded on the board: 8379 misprints, 3902 errors, 2083 gaps, 500 unparsed bullets.
+14865 mistakes recorded on the board: 8379 misprints, 3902 errors, 2084 gaps, 500 unparsed bullets.
 Errata jobs have read the cited sources of 60 roadmaps; in those of 2 they found no mistake.
 The explorer's register (to 2026-10-21) holds 15335 more, kept in `errata/explorer/`: 1525 awaiting review, 13582 confirmed, 228 rejected.
 
@@ -623,6 +623,7 @@ The explorer's register (to 2026-10-21) holds 15335 more, kept in `errata/explor
 ## abramovich-rojas1998
 
 - **Gap** at Remark 0.7: the source says a family of integral polyhedra closed under intersections and faces is a polyhedral complex; it should be ask that intersections be faces of both; affects nothing. Found by ConeComplexesAndSubdivisions (#26685 at 8c350c5, 2026-12-07, claude fable).
+- **Gap** at Remark 0.7: the source says a finite family of integral polyhedra closed under intersections and faces is a polyhedral complex; it should be ask that two members meet in a face of each; affects nothing. Found by ConeComplexesAndSubdivisions (#26685 at 162c4d3, 2026-12-07, claude fable).
 
 ## abramovich-temkin2019
 
