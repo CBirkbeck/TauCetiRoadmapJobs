@@ -343,7 +343,7 @@
       {
        "name": "cusp_conductor",
        "kind": "computation",
-       "statement": "k[t², t³] with t·d/dt: the conductor (t², t³) is stable"
+       "statement": "k[t², t³], char k = 0, with t·d/dt: the conductor (t², t³) is stable"
       },
       {
        "name": "seidenberg_charp",
@@ -417,7 +417,7 @@
       {
        "name": "kxy",
        "kind": "computation",
-       "statement": "k⟦x, y⟧ with the exponential of ∂_y: O_1 = k⟦x⟧"
+       "statement": "k⟦x, y⟧, char k = 0, with the exponential of ∂_y: O_1 = k⟦x⟧"
       },
       {
        "name": "bk_example2",
@@ -454,7 +454,7 @@
       {
        "name": "ker_D",
        "kind": "computation",
-       "statement": "k⟦x, y⟧, D = (1 + x)∂_y: ker D = k⟦x⟧"
+       "statement": "k⟦x, y⟧, char k = 0, D = (1 + x)∂_y: ker D = k⟦x⟧ (y^p is also in the kernel in characteristic p)"
       }
      ]
     }
@@ -809,7 +809,7 @@
       {
        "name": "cusp_tangent",
        "kind": "computation",
-       "statement": "T of Spec k[t², t³] is t·k[t]·d/dt; d/dt is not a vector field"
+       "statement": "char k = 0: T of Spec k[t², t³] is t·k[t]·d/dt; d/dt is not a vector field"
       }
      ]
     },
@@ -910,9 +910,10 @@
      "id": "7.5",
      "kind": "definition",
      "name": "AlgebraicGeometry.Scheme.Foliation.canonicalDivisor",
-     "statement": "For a DVR R ⊂ K essentially of finite type over k, F_R = V ∩ Der_k(R) is free of rank r and maximal; K_F = −div(θ) for nonzero θ ∈ ∧^r V; O_X(−K_F) ≅ det F; K_{T_X} = K_X in characteristic zero; Gorenstein and ℚ-Gorenstein foliations.",
+     "statement": "For a DVR R ⊂ K essentially of finite type over k, F_R = V ∩ Der_k(R) is free of rank r and maximal; for X of finite type over k, K_F = −div(θ) for nonzero θ ∈ ∧^r V, a finite sum; O_X(−K_F) ≅ det F; K_{T_X} = K_X in characteristic zero; Gorenstein and ℚ-Gorenstein foliations.",
      "hypotheses": [
       "X normal, integral, locally of finite type over k",
+      "X of finite type over k (quasi-compact) for K_F, Gorenstein and ℚ-Gorenstein",
       "F foliation of rank r",
       "char k = 0 for K_{T_X} = K_X"
      ],
@@ -921,6 +922,7 @@
       "where": "§I.1, Definition I.1.1; druel2021 §2.5 and Definition 3.1; araujoDruel2013 Definition 2.2"
      },
      "prerequisites": [
+      "target:6.1",
       "target:7.3",
       "target:7.4",
       "tauceti:TauCeti.AlgebraicGeometry.SchemeWeilDivisor",
@@ -952,6 +954,11 @@
        "name": "radial_KF",
        "kind": "computation",
        "statement": "K_F = 0 for O·(x∂_x + y∂_y) on 𝔸²"
+      },
+      {
+       "name": "toric_not_quasicompact",
+       "kind": "non-example",
+       "statement": "the smooth toric surface with rays (1, n), n ∈ ℤ, is not quasi-compact, and ∂_x ∧ ∂_y has order −n along the divisor of the ray (1, n): div(θ) is not a finite sum"
       }
      ]
     }

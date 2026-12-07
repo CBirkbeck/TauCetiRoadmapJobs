@@ -72,10 +72,11 @@ foliated pairs.
   `codim F = dim_K Der_k(K) − rank F`. Where `K/k` is separable (always in characteristic zero) `dim_K Der_k(K) = dim X`.
   Witness: for `k = 𝔽_p(s)` and `X = Spec k[x]/(x^p − s)`, `dim X = 0` while `Der_k(K)` is a line
   spanned by `d/dx`, so `T_X` is a foliation of codimension `0` and rank `1`.
-- **Canonical divisor.** For a foliation `F` of rank `r` on a normal `X`, `K_F = −div(θ)` for a
-  nonzero `θ` in the line `∧^r F_η` (§7.5), so that `O_X(−K_F) ≅ det F = (∧^r F)^{∨∨}`. Witness: on
-  `ℙ¹_k` with `F = T`, `θ = ∂_x` equals `−u²∂_u` in the coordinate `u = 1/x`, so `div(θ) = 2[∞]` and
-  `K_F = −2[∞]`, of degree `−2 = deg K_{ℙ¹}`; the opposite sign gives `+2`.
+- **Canonical divisor.** For a foliation `F` of rank `r` on a normal integral `X` of finite type over
+  `k`, `K_F = −div(θ)` for a nonzero `θ` in the line `∧^r F_η` (§7.5), so that
+  `O_X(−K_F) ≅ det F = (∧^r F)^{∨∨}`. Witness: on `ℙ¹_k` with `F = T`, `θ = ∂_x` equals `−u²∂_u` in
+  the coordinate `u = 1/x`, so `div(θ) = 2[∞]` and `K_F = −2[∞]`, of degree `−2 = deg K_{ℙ¹}`; the
+  opposite sign gives `+2`.
 - Names in italics are proposed declaration names for targets of this roadmap; names in code are
   declarations of the pinned libraries or of other roadmaps.
 
@@ -161,8 +162,9 @@ Mathlib `KaehlerDifferential`, `IsTranscendenceBasis`.
 ### Examples
 
 The derivation `x∂_x + (x + y)∂_y` of `k[x, y]` stabilises `(x², xy)`, `(x)` and `(x, y)²` but not
-`(x², y)`; the formal derivative extends `d/dx` to `k⟦x⟧`; on `k(t)` the derivation `d/dt` is
-`3t²·∂/∂y` for the transcendence basis `{y = t³}`, since `d/dt(y) = 3t²`.
+`(x², y)`; the formal derivative extends `d/dx` to `k⟦x⟧`; in characteristic zero, on `k(t)` the
+derivation `d/dt` is `3t²·∂/∂y` for the transcendence basis `{y = t³}`, since `d/dt(y) = 3t²` (in
+characteristic `3`, `d(t³) = 0` and there is no `∂/∂y`, as in the second Check of 0.3).
 
 ### Dependencies
 
@@ -287,8 +289,7 @@ decomposition.
 
 ### Dependencies
 
-Layer 0; JetSchemesAndArcSpaces §0.2; NashBlowups §4.3; Mathlib primary decomposition and associated
-primes.
+JetSchemesAndArcSpaces §0.2; NashBlowups §4.3; Mathlib primary decomposition and associated primes.
 
 ## Layer 2: Derivations and integral closure
 
@@ -352,8 +353,10 @@ for every `p`, and its lowest coefficient is `d'²(δ_i α)^p`, coefficient of `
 
 ### Examples
 
-For the cusp `k[t², t³]`, every derivation extends to `k[t]` and preserves the maximal ideal, which is
-the conductor; so the cusp is not differentiably simple, as the last corollary of 2.2 requires.
+In characteristic zero, for the cusp `k[t², t³]`, every derivation extends to `k[t]` and preserves the
+maximal ideal, which is the conductor; so the cusp is not differentiably simple, as the last corollary
+of 2.2 requires. In characteristic `2` the derivation of `k(t)` with `D(t) = t⁻²` preserves `k[t², t³]`
+(`D(t²) = 0`, `D(t³) = 1`) but neither `k[t]` nor the maximal ideal.
 
 ### Dependencies
 
@@ -408,7 +411,8 @@ Since `D(x)` is a unit, `ker D = ker D'`.
 
 **Checks.**
 
-- With `O = k⟦x, y⟧`, `D = (1 + x)∂_y` and parameter `y`: `ker D = k⟦x⟧`.
+- With `O = k⟦x, y⟧`, char `k = 0`, `D = (1 + x)∂_y` and parameter `y`: `ker D = k⟦x⟧` (in
+  characteristic `p`, `y^p` also lies in the kernel).
 
 ### Examples
 
@@ -529,7 +533,8 @@ characteristic zero (in characteristic `3`, `xy∂_x` and `y²∂_y` are resonan
 
 ### Dependencies
 
-Layers 0 and 3 for the formal setting; Mathlib Jordan–Chevalley and power series; FormalLagrangeInversion
+Mathlib Jordan–Chevalley and power series; Tau Ceti `Derivation.continuous_adic`,
+`MvPowerSeries.pderiv_subst` and `TauCeti.mem_stableDerivations_pow`; FormalLagrangeInversion
 §§3.1–3.2; FormalLaurentPuiseux §1.6.
 
 ## Layer 5: Formal normal forms
@@ -630,8 +635,10 @@ the `K`-subspaces of `E_η`, with inverse `W ↦ E_W`, `E_W(U) = {s ∈ E(U) : s
 saturated submodule of `E|_U` on a dense open `U` extends uniquely to a saturated submodule of `E`
 (Cascini–Spicer 2021, §2.3, for foliations); `rank G = dim_K G_η` (Stacks, Divisors, Definition
 31.12.1). If `X` is normal and locally Noetherian and `E` is reflexive (SchemeAndStackFoundations §0.6,
-`Scheme.Modules.IsReflexive`), every saturated `G` is reflexive: `G → G^{∨∨} → E/G` is zero
-generically, hence zero as `E/G` is torsion free (Araujo–Druel 2013, Remark 2.3).
+`Scheme.Modules.IsReflexive`), every saturated `G` is reflexive: the composite
+`G^{∨∨} → E^{∨∨} = E → E/G` of the double dual of `G ⊆ E` with the quotient map is zero generically,
+hence zero as `E/G` is torsion free, so the torsion-free `G^{∨∨}`, which maps injectively to `E`, lies
+in `G`, and `G = G^{∨∨}` (Araujo–Druel 2013, Remark 2.3).
 
 *Needs:* 6.1; SchemeAndStackFoundations §0.6 (`Scheme.Modules.IsReflexive`, `reflexiveHull`,
 `reflexiveHull.unit`, `IsReflexive.dual`); Stacks, Divisors, Sections 31.11–31.12.
@@ -740,20 +747,24 @@ generic fibre `V`. Prove (McQuillan 2008, §I.1): for every discrete valuation r
 `k ⊆ R ⊆ K`, fraction field `K` and essentially of finite type over `k`, `F_R = V ∩ Der_k(R)` is the
 largest submodule of `Der_k(R)` with `K·F_R ⊆ V`, it is free of rank `r`, and `K·F_R = V`.
 
+Let `X` moreover be of finite type over `k` (equivalently quasi-compact), so that `X` is Noetherian.
 Define the **canonical divisor** *AlgebraicGeometry.Scheme.Foliation.canonicalDivisor*: for a nonzero
 `θ ∈ ∧^r_K V`, `div(θ) = Σ_D ord_D(θ)·D` over the prime divisors `D` of `X`, where `ord_D(θ)` is the
 valuation of `θ` against a generator of the free rank-one `∧^r F_D` over the local ring `O_{X,D}`, and
-`K_F = −div(θ)` (Tau Ceti `TauCeti.AlgebraicGeometry.SchemeWeilDivisor`). Prove: the sum is finite;
-replacing `θ` by `fθ` changes `K_F` by `−div(f)`; `O_X(−K_F) ≅ det F = (∧^r F)^{∨∨}` (McQuillan 2008,
-§I.1; Druel 2021, §2.5 and Definition 3.1); in characteristic zero, for `F = T_X` (so `r = dim X`) and
-`θ` dual to a rational top form `ω`, `K_{T_X}` is the divisor `K_X` of `ω`
+`K_F = −div(θ)` (Tau Ceti `TauCeti.AlgebraicGeometry.SchemeWeilDivisor`, finitely supported). Prove:
+the sum is finite, because on a nonempty open `U` the coherent sheaf `∧^r F` (6.1) modulo torsion is
+free on `θ`, so `ord_D(θ) = 0` for every `D` meeting `U`, and the closed complement of `U` in the
+Noetherian `X` contains only finitely many prime divisors, its irreducible components of codimension
+one; replacing `θ` by `fθ` changes `K_F` by `−div(f)`; `O_X(−K_F) ≅ det F = (∧^r F)^{∨∨}` (McQuillan
+2008, §I.1; Druel 2021, §2.5 and Definition 3.1); in characteristic zero, for `F = T_X` (so
+`r = dim X`) and `θ` dual to a rational top form `ω`, `K_{T_X}` is the divisor `K_X` of `ω`
 (MultiplierIdealsOfPairsAndPointSeparation §9.10a).
 `F` is **Gorenstein** at `x` when `det F` is invertible near `x`, equivalently `K_F` is Cartier near `x`,
 and **`ℚ`-Gorenstein** when `K_F` is `ℚ`-Cartier (AlgebraicModuliForArithmeticGeometryPartII §0.7;
 McQuillan 2008, Definition I.1.1; Araujo–Druel 2013, Definition 2.2). A foliation by curves is
 invertible exactly on the open where it is Gorenstein, and there it is generated by one vector field.
 
-*Needs:* 7.3, 7.4; Tau Ceti `TauCeti.AlgebraicGeometry.SchemeWeilDivisor`,
+*Needs:* 6.1, 7.3, 7.4; Tau Ceti `TauCeti.AlgebraicGeometry.SchemeWeilDivisor`,
 `TauCeti.AlgebraicGeometry.Scheme.CartierDivisor.toWeilDivisorHom`; AlgebraicModuliForArithmeticGeometryPartII
 §0.7; SchemeAndStackFoundations §0.6, §3.4; MultiplierIdealsOfPairsAndPointSeparation §9.10a for `K_X`.
 
@@ -763,6 +774,13 @@ invertible exactly on the open where it is Gorenstein, and there it is generated
 - `𝔸²`, `F = O·(x∂_x + y∂_y)`: `θ = x∂_x + y∂_y` generates `F` everywhere, so `K_F = 0`; `F` is
   Gorenstein.
 - `F = T_{𝔸²}`, `θ = ∂_x ∧ ∂_y`, `ω = dx ∧ dy`: `K_F = 0 = K_{𝔸²}`.
+- Finite type is used: the toric surface `X` of the fan in `ℝ²` with rays `(1, n)`, `n ∈ ℤ`, and cones
+  spanned by consecutive rays is smooth, separated and locally of finite type, but not quasi-compact.
+  On the chart `Spec k[u, v]` of the cone spanned by `(1, n)` and `(1, n + 1)`, `u = x^{n+1}y⁻¹` and
+  `v = x⁻ⁿy`, so `x = uv`, `y = uⁿv^{n+1}` and `dx ∧ dy = uⁿv^{n+1} du ∧ dv`; for `F = T_X`,
+  `θ = ∂_x ∧ ∂_y = u⁻ⁿv^{−(n+1)} ∂_u ∧ ∂_v` has order `−n` along the divisor `V(u)` of the ray `(1, n)`,
+  for every `n`, so `div(θ)` has infinitely many nonzero coefficients and is no Weil divisor in the
+  finitely supported sense.
 
 ### Examples
 
@@ -870,7 +888,7 @@ its conormal space is `K·d(y/x) = K·(x dy − y dx)`, and the foliation is `O�
 
 ### Dependencies
 
-Layers 0 and 7; DiophantineApproximationAndTranscendence §§5.4, 5.6; DynamicalDegreesOfRationalMaps
+Layers 0, 6 and 7; DiophantineApproximationAndTranscendence §§5.4, 5.6; DynamicalDegreesOfRationalMaps
 §1.1; SchemeAndStackFoundations §0.6.
 
 ## Layer 9: Invariant subschemes and singular loci
@@ -1037,8 +1055,8 @@ and that Seidenberg-reduced implies Mattei–Moussu-reduced.
 
 At a non-invariant point the foliation is formally a product: for `∂ = (1 + x)∂_y` on `𝔸²` at the origin,
 `Ô = k⟦x⟧⟦y⟧` and `∂ = (1 + x)·∂/∂y`. At the origin, `x∂_x − y∂_y` has Jordan decomposition with
-`∂_N = 0`; the height-one primes `(x)` and `(y)` of `Ô` are invariant, and `(x − y)` is not
-(`∂(x − y) = x + y`).
+`∂_N = 0`; the height-one primes `(x)` and `(y)` of `Ô` are invariant, and, when char `k ≠ 2`, `(x − y)`
+is not (`∂(x − y) = x + y`; in characteristic `2`, `x + y = x − y`).
 
 ### Dependencies
 
@@ -1155,9 +1173,10 @@ locally, `f∂(h) ∈ (h)` iff `h_i | f` for every non-invariant `D_i`.
 
 ### Examples
 
-Along the cusp, `T(−log D)` is free on the Euler field and the Hamiltonian field of `y² − x³`; along a
-divisor SNC relative to `k`, `Ω•(log D)` is the log de Rham complex of AlgebraicModuliForArithmeticGeometry
-§9.10 (LogCalabiYauPairs §1.2).
+In characteristic zero, along the cusp, `T(−log D)` is free on the Euler field and the Hamiltonian field
+of `h = y² − x³` (their determinant `−6h` vanishes in characteristics `2` and `3`; in characteristic `2`,
+`T(−log D)` is free on `h∂_x` and `∂_y`); along a divisor SNC relative to `k`, `Ω•(log D)` is the log
+de Rham complex of AlgebraicModuliForArithmeticGeometry §9.10 (LogCalabiYauPairs §1.2).
 
 ### Dependencies
 
