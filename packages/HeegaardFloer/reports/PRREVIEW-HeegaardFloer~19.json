@@ -1,0 +1,16 @@
+{
+ "review": {
+  "status": "needs_changes",
+  "reviewer": "independent-review-PRREVIEW-HeegaardFloer~19",
+  "head": "89f0334b87326ac5fa943584c9eafbdab0b152c5",
+  "pr": 4352,
+  "folder": "HeegaardFloer",
+  "date": "2026-12-07",
+  "findings": 1,
+  "blocking": 1,
+  "corrections": 0,
+  "format_notes": 0,
+  "notes": "incremental re-review of 49 changed lines since cdf5b6b: the change is the generated PROGRESS.md and STATUS.md merged from main (identical to main's); README.md and Suggested.lean unchanged since cdf5b6b. Checked: previous R01 (not repaired: Completed/AnalyticToricGeometry/README.md still changed outside the folders, carried as R01 P2); folder diff against main still the five renamed README lines; ConvexityToric Layer 2 citation resolved at this head; adversarial rows computed for 4.6h (polar factor), the H2 action of the equal-area group and the 1.7 momentum map; elaboration gives six sorry warnings only; dependency check 0 problems; pull request text agrees with the head; the dropped-names scan (HamiltonianSystems as consumer) set aside as a false positive. No seeded-sample target falls in the changed passages.",
+  "text": "3765789137b58fcb"
+ }
+}
