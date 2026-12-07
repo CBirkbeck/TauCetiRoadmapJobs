@@ -1,0 +1,16 @@
+{
+ "review": {
+  "status": "accepted",
+  "reviewer": "independent-review-PRREVIEW-FriedmanAndBlockedRankTests~1",
+  "head": "15d95d8066b99e6f7d455a1caab87f0d29a7a737",
+  "pr": 4361,
+  "folder": "FriedmanAndBlockedRankTests",
+  "date": "2026-12-07",
+  "findings": 0,
+  "blocking": 0,
+  "corrections": 1,
+  "format_notes": 3,
+  "notes": "All 12 sampled targets recomputed: exact rational enumeration on the literal definitions (all tie patterns k<=5; all rank matrices k<=4, n<=3 for Q, W, L, Q_t; sign patterns n<=5; conditional tie moments; Cochran identity) and the routes of both limits by hand, with junk values n=0, k=0, k=1. Source locators: 0 of 6 verified, neither source readable from a legal place (listed under Not verifiable). 18 pinned library declarations and all cross-roadmap citations resolved. Suggested.lean elaborates with 12 sorry warnings only; one-tactic probe closes nothing. Dependency check: 0 problems. Automatic checks all passed.",
+  "text": "115893bd44f5f991"
+ }
+}
