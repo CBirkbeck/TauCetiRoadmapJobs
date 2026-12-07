@@ -1,0 +1,16 @@
+{
+ "review": {
+  "status": "needs_changes",
+  "reviewer": "independent-review-PRREVIEW-AnnularKhovanovHomology~9",
+  "head": "9498b17548dbc5ebeb1bdad15734546437adf0f2",
+  "pr": 3778,
+  "folder": "AnnularKhovanovHomology",
+  "date": "2026-12-07",
+  "findings": 4,
+  "blocking": 4,
+  "corrections": 4,
+  "format_notes": 1,
+  "notes": "Full review. The seven findings of the previous review are repaired. Seeded sample of 15 targets checked; 56 source locators read in 11 arXiv sources; about 95 cross-roadmap section citations resolved on main and at the open heads of the six open suppliers; dependency check 0 problems; automatic checks all passed; Suggested.lean elaborates with sorry warnings only, signatures compared, one-tactic probes close nothing. Findings (all P2): adjoint on the wrong side for the traciator in 5.2; degree bound in 5.2 needs the bimodule family in degree zero; IsSl2Triple claim in 4.2 fails in small characteristic; the cup-cap example of conjugation in 1.4 compares different links.",
+  "text": "73cb64cc7bf54803"
+ }
+}

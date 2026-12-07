@@ -1,0 +1,74 @@
+schema = "tauceti-roadmap-sources/v1"
+roadmap = "AnnularKhovanovHomology"
+
+[[source]]
+id = "GorskyHogancampWedrich2022"
+authors = "Eugene Gorsky, Matthew Hogancamp, Paul Wedrich"
+title = "Derived traces of Soergel categories"
+year = 2020
+arxiv = "2002.06110v2"
+locator_scheme = "theorem"
+locator = "Lemma 6.21"
+url = "https://arxiv.org/abs/2002.06110v2"
+fetched_from = "https://arxiv.org/pdf/2002.06110v2"
+fetched_at = "2026-12-07T06:01:29Z"
+sha256 = "ec4c46ad6961328916e2b10fa85eb31f31601fdcf1d85723afc873fdff7e3fa2"
+licence_class = "open-repository"
+status = "certified"
+accessed = "2026-12-07"
+version_note = "arXiv v2"
+cited_for = ["5.2"]
+
+[[source]]
+id = "QueffelecRose2018"
+authors = "Hoel Queffelec, David E. V. Rose"
+title = "Sutured annular Khovanov-Rozansky homology"
+year = 2015
+arxiv = "1506.08188v1"
+locator_scheme = "theorem"
+locator = "Proposition 5.1"
+url = "https://arxiv.org/abs/1506.08188v1"
+fetched_from = "https://arxiv.org/pdf/1506.08188v1"
+fetched_at = "2026-12-07T06:03:53Z"
+sha256 = "00cd15e4025bd2479d50c88bdd0c3831bf257257caf8dd97a20171158a11ace6"
+licence_class = "open-repository"
+status = "certified"
+accessed = "2026-12-07"
+version_note = "arXiv v1"
+cited_for = ["5.7"]
+
+[[source]]
+id = "QueffelecRoseSartori2018"
+authors = "Hoel Queffelec, David E. V. Rose, Antonio Sartori"
+title = "Annular Evaluation and Link Homology"
+year = 2018
+arxiv = "1802.04131v1"
+locator_scheme = "theorem"
+locator = "Theorem 3.2"
+url = "https://arxiv.org/abs/1802.04131v1"
+fetched_from = "https://arxiv.org/pdf/1802.04131v1"
+fetched_at = "2026-12-07T06:03:59Z"
+sha256 = "cd7bc87f01c84614133a0f267147268ae64d7648913f39c22d2d05ce7976ba6e"
+licence_class = "open-repository"
+status = "certified"
+accessed = "2026-12-07"
+version_note = "arXiv v1"
+cited_for = ["5.7"]
+
+[[source]]
+id = "BeliakovaPutyraWehrli2019"
+authors = "Anna Beliakova, Krzysztof Karol Putyra, Stephan Martin Wehrli"
+title = "Quantum Link Homology via Trace Functor I"
+year = 2016
+arxiv = "1605.03523v2"
+locator_scheme = "theorem"
+locator = "Definition 3.3"
+url = "https://arxiv.org/abs/1605.03523v2"
+fetched_from = "https://arxiv.org/pdf/1605.03523v2"
+fetched_at = "2026-12-07T06:04:07Z"
+sha256 = "3781e14d2bde557cf95aae6aae89238d816a81f5264407b19b7e81c1e5483ece"
+licence_class = "open-repository"
+status = "certified"
+accessed = "2026-12-07"
+version_note = "arXiv v2"
+cited_for = ["5.1"]
