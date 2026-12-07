@@ -1,0 +1,16 @@
+{
+ "review": {
+  "status": "accepted",
+  "reviewer": "independent-review-PRREVIEW-PPSSamplingHansenHurwitzMidzuno~1",
+  "head": "f65d07fe6177efc038128f3820bdcd76d7b22605",
+  "pr": 4388,
+  "folder": "PPSSamplingHansenHurwitzMidzuno",
+  "date": "2026-12-07",
+  "findings": 0,
+  "blocking": 0,
+  "corrections": 2,
+  "format_notes": 3,
+  "notes": "Full review. All 13 sampled targets and every Check and worked number recomputed by exact rational enumeration (random designs N<=5, Hansen-Hurwitz, successive laws n<=N<=4 with marginals, Des Raj, Murthy, Midzuno-Sen for all 1<=n<=N<=5, 5.4 examples); all agree with the Lean signatures. Suggested.lean elaborates with sorry as the only warning; one-tactic probe closes nothing; 20 library declarations opened at the pins (one wrong file name, C01); 4 cross-roadmap citations resolved; dependency check 0 problems; automatic checks all passed. The single source SH7 could not be read from a legal place (host in no licence class), so no page locator, wording or arrangement was compared: recorded under Not verifiable and flagged to the human reviewers together with scope and the definitions shared with an outside library.",
+  "text": "861808fa8ccf64ff"
+ }
+}
