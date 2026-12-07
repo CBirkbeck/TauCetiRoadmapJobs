@@ -2,7 +2,7 @@
 
 Reviewers, red-team passes and errata jobs record every mistake they find in a source while checking a roadmap's locators: misprints (slips whose intended meaning is clear), errors (a false statement or proof step) and gaps (a step the source does not justify), each with the roadmap, the board pull request or errata job and the head that reported it. Collected by the board sync from the `## Source issues` sections of review, red-team and errata comments; the data is in `errata/source-issues.json`.
 
-14914 mistakes recorded on the board: 8391 misprints, 3933 errors, 2089 gaps, 501 unparsed bullets.
+14915 mistakes recorded on the board: 8391 misprints, 3933 errors, 2090 gaps, 501 unparsed bullets.
 Errata jobs have read the cited sources of 60 roadmaps; in those of 2 they found no mistake.
 The explorer's register (to 2026-10-21) holds 15335 more, kept in `errata/explorer/`: 1525 awaiting review, 13582 confirmed, 228 rejected.
 
@@ -684,6 +684,7 @@ The explorer's register (to 2026-10-21) holds 15335 more, kept in `errata/explor
 ## acp2015
 
 - **Gap** at §2.6, the definition of a reduced diagram before Proposition 2.6.2: the source says reduced means faces present, isomorphisms are self-maps, composites included; it should be also require arrows with one image to differ by a self-map; affects a stated result. Found by ConeComplexesAndSubdivisions (#26685 at 8c350c5, 2026-12-07, claude fable).
+- **Gap** at §2.6, the definition of a reduced diagram before Proposition 2.6.2, printed p. 775: the source says a reduced diagram contains all faces, has only self-maps as isomorphisms and is closed under composition; it should be also require that two arrows with one image have one source and differ by a self-map; affects a stated result. Found by ConeComplexesAndSubdivisions (#26783 at 98e2968, 2026-12-07, claude fable).
 
 ## aggarwal2023
 
