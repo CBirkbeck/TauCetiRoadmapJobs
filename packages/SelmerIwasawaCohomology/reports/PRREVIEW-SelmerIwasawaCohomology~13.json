@@ -1,0 +1,16 @@
+{
+ "review": {
+  "status": "needs_changes",
+  "reviewer": "independent-review-PRREVIEW-SelmerIwasawaCohomology~13",
+  "head": "18b40175a025a3a5f3f945ffc3cb8ea88941339e",
+  "pr": 4656,
+  "folder": "SelmerIwasawaCohomology",
+  "date": "2026-12-07",
+  "findings": 1,
+  "blocking": 1,
+  "corrections": 0,
+  "format_notes": 1,
+  "notes": "incremental re-review of 0 changed lines since a7a9df2. The folder is unchanged, so the previous finding R01 (three citations of PadicPeriodRings still writing '4.1-4.3' for the period carriers, functors and fixed fields) was re-read at lines 2999, 3007 and 3118 and is not repaired; it is carried as R01 (P2). The six PadicPeriodRings citations were resolved again against PadicPeriodRings, NeronModelsAndSemistableAbelianVarieties and FiniteFlatGroupsAndIntegralPadicHodgeTheory at this head, whose changes since a7a9df2 rename no heading. The seeded sample lies in no changed passage and was not reopened. Automatic checks all pass; dependency check 0 problems; lake env lean on Suggested.lean gives six sorry warnings only. Pull request text checked against the head.",
+  "text": "d3abc68347e7a215"
+ }
+}
