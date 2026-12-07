@@ -1,0 +1,16 @@
+{
+ "review": {
+  "status": "accepted",
+  "reviewer": "independent-review-PRREVIEW-ConvexityToric~29",
+  "head": "cdf5b6bb4fbb486c0a606cf253b5402c9068b021",
+  "pr": 4352,
+  "folder": "SymplecticGeometry/ConvexityToric",
+  "date": "2026-12-07",
+  "findings": 0,
+  "blocking": 0,
+  "corrections": 1,
+  "format_notes": 1,
+  "notes": "review of the change against main: 134 changed lines since 5bf1356. The change is a word-for-word rename of 'moment' to 'momentum' (69 words on 67 lines) in prose, three headings and Lean comments; every changed line was read, and no statement, locator, declaration, layer id or supplier changes. Adversarial table: 11 rows with computed values over the changed passages of 1.1, 3.1, 3.2, 3.3, 4.1, 5.1 and the references. Seeded sample where it falls in changed text: Cannas da Silva Theorem 27.1 (printed p. 169), section 27.1 and Homework 21 read in the text; Lerman's title read on the paper (the rename altered it: small correction C01). Nine pinned Tau Ceti declarations opened under their unchanged names. Suggested.lean elaborates with sorry as the only warning; dependency check: 0 problems. One automatic check set aside as a false positive (the one-word edit to the completed AnalyticToricGeometry README, declared in the description), flagged to the human reviewers. One format note on renamed heading anchors (no link to them found on main or at open heads).",
+  "text": "3765789137b58fcb"
+ }
+}
