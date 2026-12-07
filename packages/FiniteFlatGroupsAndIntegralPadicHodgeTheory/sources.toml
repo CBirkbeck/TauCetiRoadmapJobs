@@ -1,0 +1,17 @@
+schema = "tauceti-roadmap-sources/v1"
+roadmap = "FiniteFlatGroupsAndIntegralPadicHodgeTheory"
+
+[[source]]
+id = "Kisin2006"
+authors = "Kisin"
+title = "Crystalline representations and F-crystals"
+year = 2006
+venue = "Progress in Mathematics"
+doi = "10.1007/978-0-8176-4532-8_7"
+locator_scheme = "theorem"
+locator = "Lemma (2.2.4)"
+url = "https://doi.org/10.1007/978-0-8176-4532-8_7"
+licence_class = "none"
+status = "uncertified"
+version_note = "paywalled; cited by its locator without the text"
+cited_for = ["R07.4.18"]
