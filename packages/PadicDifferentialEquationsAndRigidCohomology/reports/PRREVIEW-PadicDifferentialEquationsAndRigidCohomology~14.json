@@ -1,0 +1,16 @@
+{
+ "review": {
+  "status": "needs_changes",
+  "reviewer": "independent-review-PRREVIEW-PadicDifferentialEquationsAndRigidCohomology~14",
+  "head": "a7a9df2557fb0928ac5ad52b63116c73e407ce9c",
+  "pr": 4656,
+  "folder": "PadicDifferentialEquationsAndRigidCohomology",
+  "date": "2026-12-07",
+  "findings": 1,
+  "blocking": 1,
+  "corrections": 1,
+  "format_notes": 0,
+  "notes": "review of the change against main: 4 changed lines since ffd6ddd. Checked: the two changed lines of RD.7.21 (the new PadicPeriodRings section list, all 16 sections resolved at this head and read against the objects RD.7.21 uses); every other citation of PadicPeriodRings in the README (two keep the former numbering: R01, P2); the description against the head (C01); the record (8 layers, nothing removed or retitled); adversarial rows with computed values for RD.7.21; the previous review had no finding. Seeded sample falls in no changed or affected passage. Automatic checks all pass; dependency check 0 problems; Suggested.lean elaborates with 14 sorry warnings and no error.",
+  "text": "7020f9d2ab32d4e3"
+ }
+}
