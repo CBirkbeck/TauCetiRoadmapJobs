@@ -2,7 +2,7 @@
 
 Reviewers, red-team passes and errata jobs record every mistake they find in a source while checking a roadmap's locators: misprints (slips whose intended meaning is clear), errors (a false statement or proof step) and gaps (a step the source does not justify), each with the roadmap, the board pull request or errata job and the head that reported it. Collected by the board sync from the `## Source issues` sections of review, red-team and errata comments; the data is in `errata/source-issues.json`.
 
-14900 mistakes recorded on the board: 8385 misprints, 3925 errors, 2089 gaps, 501 unparsed bullets.
+14908 mistakes recorded on the board: 8387 misprints, 3931 errors, 2089 gaps, 501 unparsed bullets.
 Errata jobs have read the cited sources of 60 roadmaps; in those of 2 they found no mistake.
 The explorer's register (to 2026-10-21) holds 15335 more, kept in `errata/explorer/`: 1525 awaiting review, 13582 confirmed, 228 rejected.
 
@@ -11462,11 +11462,15 @@ The explorer's register (to 2026-10-21) holds 15335 more, kept in `errata/explor
 
 ## K10a
 
+- **Error** at Lemma 2.17 (1): the source says `z ∼_K y` gives equal sets `Λ(z, K) = Λ(y, K)` and equal distances; it should be assumed that `v(z − K) ⊆ vK`, since `z = √p`, `y = 0` over `ℚ` gives only an inclusion; affects a stated result. Found by DefectOfValuedFields (#26745 at d2d3be1, 2026-12-07, claude fable).
 - **Error** at Lemma 2.17(1): the source says `z ∼ y` gives equal left cut sets and equal distances of `z` and `y`; it should be assume all values `v(z − c)` lie in the value group of `K`; affects a stated result. Found by DefectOfValuedFields (#26562 at 8289fd8, 2026-12-07, claude fable).
 - **Misprint** at Lemma 2.25: the source says the source's scaling rule has the distance of `cz` on both sides; it should be have the distance of `z` on the right; affects nothing. Found by DefectOfValuedFields (#26562 at 8289fd8, 2026-12-07, claude fable).
+- **Misprint** at Lemma 2.25, second line: the source says `dist(cz, K) = vc + dist(cz, K)`; it should be `dist(cz, K) = vc + dist(z, K)`, for `c ≠ 0`; affects nothing. Found by DefectOfValuedFields (#26745 at d2d3be1, 2026-12-07, claude fable).
 - **Error** at Lemma 2.27 (arXiv v1): the source says a root has the value of `a` whenever that value is nonnegative; it should be this only for the root of positive value, the others having value zero; affects a stated result. Found by DefectOfValuedFields (#26562 at 8289fd8, 2026-12-07, claude fable).
 - **Error** at Lemma 2.27 (arXiv v1): the source says every root the value of `a` when that value is nonnegative; it should be one root has that value and the others value zero when it is positive; affects the proof. Found by DefectOfValuedFields (#26562 at adebe7c, 2026-12-07, claude fable).
+- **Error** at Lemma 2.27 (arXiv v1): the source says `va ≥ 0` gives `vϑ = va`; it should be that `vϑ > 0` gives `vϑ = va`, since for `va > 0` the other `p − 1` roots have value `0`; affects a stated result. Found by DefectOfValuedFields (#26745 at d2d3be1, 2026-12-07, claude fable).
 - **Error** at Lemma 2.27 (arXiv v1), as used in the proof of Proposition 4.4: the source says every root the value of `a` when that value is positive; it should be one root has that value and the others value zero; affects the proof. Found by DefectOfValuedFields (#26562 at ac3adc6, 2026-12-07, claude fable).
+- **Error** at Lemma 4.13: the source says being relatively algebraically closed in the maximal immediate extension passes to finite defectless extensions; it should be relatively separable-algebraically closed only; affects a stated result; corrected in print at K19c Lemma 3.1. Found by DefectOfValuedFields (#26745 at d2d3be1, 2026-12-07, claude fable).
 
 ## K11b
 
@@ -11948,6 +11952,7 @@ The explorer's register (to 2026-10-21) holds 15335 more, kept in `errata/explor
 ## KK09
 
 - **Error** at Proposition 2.16: the source says the source concludes equality of residue fields for a subfield separable-algebraically closed in a separably tame field; it should be assume the place nontrivial on the subfield, as its Proposition 2.14 does; affects a stated result. Found by DefectOfValuedFields (#26562 at b263675, 2026-12-07, claude fable).
+- **Error** at Proposition 2.16: the source says the residue fields of `K` and `L` are equal; it should be assume the place nontrivial on `K`, since trivially valued `𝔽_p(t) ⊂ 𝔽_p(t^{1/p})` satisfies the hypotheses with residue extension of degree `p`; affects a stated result. Found by DefectOfValuedFields (#26745 at d2d3be1, 2026-12-07, claude fable).
 
 ## KL16
 
@@ -11987,9 +11992,11 @@ The explorer's register (to 2026-10-21) holds 15335 more, kept in `errata/explor
 ## KN
 
 - **Misprint** at Lemma 2.10, last line of the proof: the source says the defect for `v` as first factor of the product; it should be the defect for the coarsening `w`; affects nothing. Found by DefectOfValuedFields (#26562 at 8289fd8, 2026-12-07, claude fable).
+- **Misprint** at Lemma 2.10, last line of the proof: the source says the product is `d(L|K, v) · d(Lw|Kw, w̄)`; it should be `d(L|K, w) · d(Lw|Kw, w̄)`; affects nothing. Found by DefectOfValuedFields (#26745 at d2d3be1, 2026-12-07, claude fable).
 - **Error** at Lemma 2.3: the source says the valuation of the completion of `K` extends uniquely to its compositum with a finite extension `L`; it should be unique only among extensions inducing the given valuation on `L`; affects a stated result. Found by DefectOfValuedFields (#26562 at 8289fd8, 2026-12-07, claude fable).
 - **Error** at Lemma 2.3: the source says the valuation of the completion extends uniquely to its compositum with a finite extension; it should be unique among extensions inducing the given valuation on that extension; affects a stated result. Found by DefectOfValuedFields (#26562 at ac3adc6, 2026-12-07, claude fable).
 - **Gap** at Lemma 2.3: the source says the extension of the valuation from the completion to the compositum is unique; it should be unique among those restricting to the given valuation on `L` (it fails otherwise in height two); affects nothing. Found by DefectOfValuedFields (#26562 at 6cae705, 2026-12-07, claude fable).
+- **Error** at Lemma 2.3: the source says the valuation of the completion of `K` prolongs uniquely to its compositum with a finite `L`; it should be unique among prolongations restricting to the given valuation of `L`, since `ℚ((t))` with a height-two valuation and `L = K(√a)` has two; affects a stated result. Found by DefectOfValuedFields (#26745 at d2d3be1, 2026-12-07, claude fable).
 - **Gap** at Theorem 1.5, item 2: the source says the quotient formula holds for every algebraic extension `L` containing `K′`; it should be for those `L` that are h-finite over `K`, as in its Lemma 2.22; affects a stated result. Found by DefectOfValuedFields (#26562 at 8289fd8, 2026-12-07, claude fable).
 
 ## knudsen2
@@ -12252,6 +12259,7 @@ The explorer's register (to 2026-10-21) holds 15335 more, kept in `errata/explor
 
 ## KR23
 
+- **Error** at Lemma 2.2 (1): the source says `z ∼_K y` implies `v(z − K) = v(y − K)`, equal distances and `y ∼_K z`; it should be assume `v(z − K) ⊆ vK` (same example); affects a stated result. Found by DefectOfValuedFields (#26745 at d2d3be1, 2026-12-07, claude fable).
 - **Error** at Lemma 2.2(1): the source says `z ∼ y` gives `v(z − K) = v(y − K)`, equal distances and `y ∼ z`; it should be assume `v(z − K)` lies in the value group of `K`; affects a stated result. Found by DefectOfValuedFields (#26562 at 8289fd8, 2026-12-07, claude fable).
 
 ## kraus-1997
