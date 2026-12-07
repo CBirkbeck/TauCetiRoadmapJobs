@@ -33,8 +33,9 @@ Headline theorems stated below:
   defectless exactly when it is separable-algebraically maximal and inseparably defectless
   (Layer 5);
 * an Artin–Schreier defect extension is independent exactly when its distance is the lower
-  edge of a proper convex subgroup, stated through the equivalent description of the set
-  `v(ϑ − K)` (Layer 5);
+  edge of a proper convex subgroup `H` of `Γ_K`, stated through the equivalent description of
+  the set `v(ϑ − K)` as the elements of `Γ_K` below `H`, with `Γ_K/H` having no least positive
+  element (Layer 5);
 * a henselian field is a tame field exactly when it is algebraically maximal with `p`-divisible
   value group and perfect residue field (Layer 6);
 * every Galois defect extension of prime degree of a deeply ramified field has independent
@@ -215,10 +216,12 @@ def IsDependentArtinSchreier {K : Type*} [Field K] (p : ℕ)
 /-- **Independent Artin–Schreier defect.** Let `K` have characteristic `p > 0`, `U` a
 valuation subring of `Kᵃ` over `V`, and `ϑ ∈ Kᵃ ∖ K` with `ϑᵖ − ϑ ∈ K` such that `K(ϑ)/K` is
 unibranched and immediate, an Artin–Schreier defect extension. It is independent exactly when
-there is a proper convex subgroup `H` of `Γ_K` such that `v(ϑ − K)` is the set of elements of
-`Γ_K` below `H`; multiplicatively, above `H`. This is the statement that the distance of the
-extension is `H⁻` (Kuhlmann 2010, Illinois J. Math., Proposition 4.2 and Lemma 2.14;
-Kuhlmann–Rzepka 2023, Proposition 3.7). -/
+there is a proper convex subgroup `H` of `Γ_K` such that `Γ_K/H` has no least positive element
+and `v(ϑ − K)` is the set of elements of `Γ_K` below `H`; multiplicatively, `v(ϑ − K)` is the set
+of elements above `H`, and every `α < H` has some `β < H` with `α < β·h` for all `h ∈ H`. This
+is the statement that the distance of the extension is `H⁻`; without the condition on `Γ_K/H`
+the set description admits dependent extensions (Kuhlmann 2010, Illinois J. Math., Proposition
+4.2 and Lemma 2.14; Kuhlmann–Rzepka 2023, Lemma 2.1 and Proposition 3.7). -/
 theorem not_isDependentArtinSchreier_iff {K : Type*} [Field K] (p : ℕ) [Fact p.Prime]
     [CharP K p] (V : ValuationSubring K) (U : ValuationSubring (AlgebraicClosure K))
     (hU : U.comap (algebraMap K _) = V) (ϑ : AlgebraicClosure K)
@@ -228,6 +231,8 @@ theorem not_isDependentArtinSchreier_iff {K : Type*} [Field K] (p : ℕ) [Fact p
     (himm : IsImmediate K (U.comap (algebraMap K⟮ϑ⟯ (AlgebraicClosure K)))) :
     ¬ IsDependentArtinSchreier p U ϑ ↔
       ∃ H : TauCeti.ConvexSubgroup (baseValueGroup K U), (∃ γ, γ ∉ H) ∧
+        (∀ α : baseValueGroup K U, (∀ h ∈ H, α < h) →
+          ∃ β : baseValueGroup K U, (∀ h ∈ H, β < h) ∧ ∀ h ∈ H, α < β * h) ∧
         Set.range (fun c : K => U.valuation (ϑ - algebraMap K _ c)) =
           {x | ∃ α : baseValueGroup K U, ((α : U.ValueGroupˣ) : U.ValueGroup) = x ∧
             ∀ h ∈ H, h < α} := by

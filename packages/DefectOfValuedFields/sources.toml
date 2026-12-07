@@ -130,7 +130,7 @@ year = 2023
 venue = "Trans. Amer. Math. Soc. 376 (2023), 2693-2738"
 arxiv = "1811.04396v5"
 locator_scheme = "theorem"
-locator = "Section 1; Remark 1.11; Proposition 1.14; Theorems 1.10, 1.12; Lemmas 2.2-2.5, 2.8, 2.9, 2.14; Theorem 2.7; Propositions 2.6, 2.13; Corollaries 2.15, 3.6; Theorems 3.4, 3.5; Propositions 3.7-3.9"
+locator = "Section 1; Remark 1.11; Proposition 1.14; Theorems 1.10, 1.12; Lemmas 2.1-2.5, 2.8, 2.9, 2.14; Theorem 2.7; Propositions 2.6, 2.13; Corollaries 2.15, 3.6; Theorems 3.4, 3.5; Propositions 3.7-3.9"
 url = "https://arxiv.org/abs/1811.04396v5"
 fetched_at = "2026-12-07T05:43:13Z"
 sha256 = "387c70933cbc4e61df064b9f7c59f1244f647cfbc838ce589337c9a449815508"
@@ -294,6 +294,7 @@ sha256 = "c4ab39ad5cd3f95f12a4c2f1f100f0c9f91578c6cbe2085a1962d111df8d7dc8"
 licence_class = "operator-local"
 status = "certified"
 accessed = "2026-12-07"
+version_note = "Locators follow the arXiv version math/0201175v3 (the sixth release). Its numbering differs from the printed Lecture Notes volume in places: the valuative characterization of deeply ramified fields is Theorem 6.6.11(iv) of the arXiv version and Theorem 6.6.12(vi) of the book (as Kuhlmann-Rzepka 2023 cites it). The numbering of Section 6.3 in the printed volume was not compared."
 cited_for = ["Layer 7 (7.2, 7.3)"]
 
 [[source]]
@@ -341,7 +342,7 @@ sha256 = "881de575939a2b8b5ed34e0fdc649c8d5c05f115bc9bec1f274fa1ac209d3423"
 licence_class = "operator-local"
 status = "certified"
 accessed = "2026-12-07"
-version_note = "Unpublished draft of the author's book. Theorem 11.12 (the henselization criterion) is the complete written proof the published sources refer to; the design gives its proof route from the degree formula. Other results are cited as written proofs of standard facts."
+version_note = "Unpublished draft of the author's book. Theorem 11.12 (the henselization criterion) is the complete written proof the published sources refer to; the roadmap gives its proof route from the degree formula. Other results are cited as written proofs of standard facts."
 cited_for = ["Layers 1, 2, 9"]
 
 [[source]]

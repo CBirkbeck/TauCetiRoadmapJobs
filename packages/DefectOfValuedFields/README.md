@@ -170,8 +170,11 @@ finite extension of valued fields put `ε(W/V) = ε(Γ_L|Γ_K)`, written `initia
 Datta (D23) §1; Endler, *Valuation theory* (Endler72), §18). In Lean the condition reads
 `γ ≤ 1` and `α < γ` for every value `α < 1` of `K`. Prove:
 
-- `1 ≤ ε(W/V) ≤ e(W/V)`, and `ε = e` exactly when every class of `Γ_L/Γ_K` has a representative
-  `γ` with `0 ≤ γ` below every positive element of `Γ_K` (CN Proposition 3.3).
+- `1 ≤ ε(W/V) ≤ e(W/V)` (CN Proposition 3.3(i)): the `γ` counted by `ε` lie in distinct classes of
+  `Γ_L/Γ_K`, so `ε = e` exactly when every class has a representative `γ` with `0 ≤ γ` below every
+  positive element of `Γ_K`.
+- `ε = e` exactly when the nonnegative part of `Γ_K` has finite index in that of `Γ_L`: there are
+  `γ₁, …, γ_n ≥ 0` in `Γ_L` with `(Γ_L)_{≥0} = ⋃ᵢ (γᵢ + (Γ_K)_{≥0})` (CN Proposition 3.3(ii)).
 - If `Γ_K` has no least positive element, `ε = 1`: for `0 < γ ∈ Γ_L` some `nγ` lies in `Γ_K`
   with `n ≤ e`, and an `α ∈ Γ_K` with `0 < nα ≤ nγ` exists by halving, so `α ≤ γ`.
 - If `Γ_K` is discrete of rank one, `ε = e`.
@@ -452,7 +455,8 @@ and `L` is a defectless field at every prolongation, `K` is a defectless field; 
 for separably defectless with `L/K` separable and for inseparably defectless with `L/K` purely
 inseparable (K10a Corollary 2.2; Kbook Lemma 11.9).
 
-*Needs:* §§1.1–1.2, §2.1; LocalFieldsRamificationPartII §§1.3, 1.4, 2.8.
+*Needs:* §§1.1–1.2, §2.1; LocalFieldsRamificationPartII §§1.3, 1.4, 2.8; §2.3 (used by the Checks
+only).
 
 **Checks.**
 - `ℚ` with the `p`-adic valuation is defectless because `Kʰ` (the algebraic `p`-adic numbers) is,
@@ -657,7 +661,8 @@ Prove:
   with Lemma 2.23, which is K11b Theorem 1.2 of §3.5).
 
 *Needs:* §§0.3, 1.1–1.4, 2.4, 3.2, 3.5 (for the last bullet); AxKochenErshov §§2.1–2.3
-(pseudo-Cauchy sequences, Kaplansky's theorems, algebraically maximal fields).
+(pseudo-Cauchy sequences, Kaplansky's theorems, algebraically maximal fields); §5.6 and
+AxKochenErshov §3.5 (used by the Checks only).
 
 **Checks.**
 - `ℚ` with the `7`-adic valuation and `z` a `7`-adic square root of `2` in `ℚʰ`: `ℚʰ/ℚ` is immediate
@@ -736,7 +741,8 @@ over `ℚ` at `7`: a polynomial without extremal value (§3.4).
 ### Dependencies
 
 Layers 0–2; AxKochenErshov Layer 1 and §§2.1–2.3; LocalFieldsRamificationPartII §§1.3, 2.5, 4.1;
-Mathlib `LowerSet`; Tau Ceti `TauCeti.ConvexSubgroup`.
+Mathlib `LowerSet`; Tau Ceti `TauCeti.ConvexSubgroup`. A Check of §3.3 uses §5.6 and AxKochenErshov
+§3.5.
 
 ## Layer 4: completions of valued fields of arbitrary height
 
@@ -850,14 +856,21 @@ otherwise (K10a §4.1). Both extensions being immediate, `η ∼_K ϑ` says that
 for every `c ∈ K` (§3.2). Prove that it is independent exactly when `δ = pδ` (K10a Proposition
 4.2), exactly when `v(ϑ − K) + v(ϑ − K) = v(ϑ − K)` (K11 Theorem 6.1), exactly when `δ = H⁻` for
 a proper convex subgroup `H` of `Γ_K` (KR23 Proposition 3.7(3)), exactly when `v(ϑ − K)` is the set
-of elements of `Γ_K` below a proper convex subgroup `H` (`not_isDependentArtinSchreier_iff`); in
-height one, exactly when `v(ϑ − K)` is the set of negative elements of `Γ_K` (K11 §6). The last
-two forms agree because `v(ϑ − K) = Λ(ϑ, K)` is an initial segment of `Γ_K` and `Γ̃_K/Γ_K` is
-torsion: an element of `Γ̃_K` below the convex hull of `H` has a multiple in `Γ_K` below `H`. Route: for
+of elements of `Γ_K` below a proper convex subgroup `H` such that `Γ_K/H` has no least positive
+element (`not_isDependentArtinSchreier_iff`); in height one, exactly when `v(ϑ − K)` is the set of
+negative elements of `Γ_K` (K11 §6), where `H = 0` and the clause holds automatically: `v(ϑ − K)`
+has no largest element (§3.3), while a `Γ_K` with a least positive element `γ` has the largest
+negative element `−γ`. The forms `δ = H⁻` and the set form agree because `v(ϑ − K) = Λ(ϑ, K)` is
+an initial segment of `Γ_K` and `Γ̃_K/Γ_K` is torsion (KR23 Lemma 2.1): if `x ∈ Γ̃_K` lies below
+the convex hull of `H`, some `nx` lies in `Γ_K` below `H`, and since `Γ_K/H` has no least positive
+element there is `α ∈ Γ_K` below `H` with `nα > nx` (halving in `Γ_K/H`, as in §0.2), so
+`x < α ∈ v(ϑ − K)`; conversely, if `γ + H` were the least positive element of `Γ_K/H`, then
+`−γ/2 ∈ Γ̃_K` would lie below the convex hull of `H` and above every element of `v(ϑ − K)`, so
+`δ ≠ H⁻`. Route: for
 `ηᵖ = a + c`, `v(ϑᵖ − ηᵖ) = v(ϑ − (ηᵖ − a)) ∈ Λ(ϑ, K)`, which compares `pv(ϑ − η)` with `δ`; then §3.1
 in `Γ̃_K`.
 
-*Needs:* §§3.1–3.3, 5.1.
+*Needs:* §§3.1–3.3, 5.1; §5.6 (used by the Checks only).
 
 **Checks.**
 - If `K` has no proper immediate purely inseparable extension, every Artin–Schreier defect
@@ -869,6 +882,20 @@ in `Γ̃_K`.
   `ϑᵖ − ϑ = 1/t` (§5.6, Checks), `v(ϑ − K)` is the set of negative elements of `ℤ[1/p]`, the
   elements below `H = 0`; the set of elements above `H`, the positive ones, contains no value
   `v(ϑ − c)`, since `v(ϑ − c) < 0` for every `c ∈ K` (§5.1).
+- The clause on `Γ_K/H` cannot be dropped from the set form. Let `k = 𝔽_p(t, sᵖ)` with the
+  `t`-adic valuation `v̄` (Conventions), `K = k((π))` with the composite `v` of the `π`-adic
+  valuation `w` and `v̄`, so `Γ_K = ℤ ×ₗ ℤ`, and `ϑᵖ − ϑ = sᵖ/πᵖ`. Then `ϑ′ = πϑ` is a root of
+  `Xᵖ − π^{p−1}X − sᵖ`, whose `w`-residue is `s`; so the `w`-residue extension is `k(s)/k`, purely
+  inseparable of degree `p` and immediate for `v̄`, and as `K` is `w`-henselian, `K(ϑ)/K` is
+  unibranched and immediate, an Artin–Schreier defect extension. For `c ∈ K`,
+  `w(ϑ − c) ≤ −1`, and `v(ϑ − c) = (−1, v̄(s − d))` when `πc` has `w`-residue `d ∈ k`; as `s` lies in
+  the completion of `k` and not in `k`, `v(ϑ − K) = {(m, n) : m ≤ −1}`, the elements below the
+  proper convex subgroup `H = {0} × ℤ`. Yet the extension is dependent: `η = s/π` generates an
+  immediate purely inseparable extension of degree `p`, and `(ϑ′ − s)ᵖ = π^{p−1}ϑ′` gives
+  `w(ϑ − η) = −1/p > −1`. Here `Γ_K/H ≅ ℤ` has the least positive element `(1, 0) + H`,
+  `(−1/2, 0) ∈ Γ̃_K` lies below `H` and above `v(ϑ − K)`, so `δ ≠ H⁻`, and `v(ϑ − K) + v(ϑ − K)`
+  is `{m ≤ −2}`, not `v(ϑ − K)`: a set form without the clause would call this extension
+  independent.
 
 ### 5.3 From purely inseparable to Artin–Schreier defect
 
@@ -883,7 +910,7 @@ KR23 Proposition 1.14(2)); for the converse, an `η ∈ K̂ ∖ K` has `dist(η,
 defect extension and `ζ ∈ L ∖ K`, then no purely inseparable `η` satisfies `ζ ∼_K η`, and
 `dist(ζ, K) = dist(ζ, K^{1/p^∞})` (K10a Proposition 4.5).
 
-*Needs:* §§3.2–3.3, 4.1, 5.1–5.2.
+*Needs:* §§3.2–3.3, 4.1, 5.1–5.2; §5.4 (used by the Checks only).
 
 **Checks.**
 - For `η ∈ K̂ ∖ K` no `b` works: `pε` lies above `Γ̃_K`.
@@ -920,7 +947,8 @@ Let `char K = p`. Prove:
   defect; §1.3 descends.
 
 *Needs:* §§1.2–1.6, 2.1–2.5, 3.2–3.4, 4.1, 5.1–5.3; AxKochenErshov §2.3 (maximal immediate
-extensions); LocalFieldsRamificationPartII §5.1.
+extensions); LocalFieldsRamificationPartII §5.1; §§3.5, 8.2 and LocalFieldsRamificationPartII §2.8
+(used by the Checks only).
 
 **Checks.**
 - The theorem needs both hypotheses: an algebraically maximal field that is not inseparably
@@ -1014,7 +1042,8 @@ K10a Examples 4.17–4.20: both types and distances `H⁻` with `H ≠ 0` (§5.2
 
 Layers 1–4; AxKochenErshov §§2.3, 3.5; LocalFieldsRamificationPartII §§1.3–1.4, 5.1; Tau Ceti
 `TauCeti.ArtinSchreier`; Mathlib Kummer theory, `KaehlerDifferential` and
-`Algebra.IsTranscendentalSeparable`.
+`Algebra.IsTranscendentalSeparable`. A Check of §5.4 uses §8.2 and LocalFieldsRamificationPartII
+§2.8.
 
 ## Layer 6: tame fields and the defect
 
@@ -1359,7 +1388,7 @@ purely wild when `K` is henselian (K10b Corollary 1.2). Route (K10b §§3–5): 
 valuations to height one and transcendence degree one over an algebraically closed base (K10b Lemmas
 5.1–5.5); there show that every Galois extension of degree `p` of the henselized function field is
 defectless, by normal forms of Artin–Schreier and Kummer generators in the value-transcendental and
-the residue-transcendental case (K10b §4, Propositions 4.5, 4.6, 4.12, 4.13, with §5.1).
+the residue-transcendental case (K10b §4, Propositions 4.5, 4.6, 4.12, 4.13), with §5.1.
 
 Instances: a rational function field `K(x₁, …, x_n)` with a valuation for which the `xᵢ` form a
 standard valuation transcendence basis, in particular the Gauss valuation of
@@ -1881,7 +1910,9 @@ AbhyankarLemma §0.1 (§2.3). These roadmaps supply nothing a target here needs.
 - [D23] R. Datta, Essential finite generation of extensions of valuation rings, Math. Nachr. 296 (2023),
   1041–1055; arXiv:2101.08337.
 - [GR03] O. Gabber, L. Ramero, Almost ring theory, Lecture Notes in Math. 1800, Springer 2003;
-  arXiv:math/0201175.
+  arXiv:math/0201175. Cited in the numbering of the arXiv version (math/0201175v3, the sixth
+  release), which differs from the printed volume in places: the valuative characterization of
+  deeply ramified fields is Theorem 6.6.11(iv) there and Theorem 6.6.12(vi) in the book.
 - [G68] L. Gruson, Fibrés vectoriels sur un polydisque ultramétrique, Ann. Sci. École Norm. Sup. (4) 1
   (1968), 45–89.
 - [T13] M. Temkin, Inseparable local uniformization, J. Algebra 373 (2013), 65–119; arXiv:0804.1554.
