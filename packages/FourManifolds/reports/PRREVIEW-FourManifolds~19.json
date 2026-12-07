@@ -1,0 +1,26 @@
+{
+ "review": {
+  "status": "accepted",
+  "reviewer": "independent-review-PRREVIEW-FourManifolds~19",
+  "head": "d5a2fcbbf28258cfc0eaf5e739e266b6f650b56f",
+  "pr": 3793,
+  "folder": "FourManifolds",
+  "date": "2026-12-07",
+  "findings": 0,
+  "blocking": 0,
+  "corrections": 5,
+  "format_notes": 2,
+  "notes": "review of the change against main: 414 changed lines since 2b467e2. Checked the new sections 3.10 and 8.4, the changed sentences in the overview, 3.1, 3.9, 8.3, the scope section and the supplier contracts, and the nine new Suggested.lean declarations; the seeded sample where it falls in changed or affected text (3.1, 3.8, 3.9, 3.10, 8.3, 8.4). Adversarial table of 18 rows with computed values; 7 Hatcher and 3 Freedman-Quinn locators read in the text; 7 Mathlib and 18 Tau Ceti declarations opened at the pins; AlgebraicTopology, GeometricTopology, HomotopySpheres and GraphsOfSpaces citations resolved. Elaboration: 15 sorry warnings only; one-tactic probes run. Dependency check: 0 problems. Merge-base README: all 8 layers and items kept. Same head as the previous review, which had no findings; its five small corrections and two format notes stand. One automatic check (dropped-names scanner, HomotopySpheres mention in a Check) set aside as a false positive. Not verifiable: Freedman-Quinn first-edition numbering of Corollary 7.1B.",
+  "text": "d1f42c666268af1a",
+  "carried": {
+   "from": "d5a2fcbbf28258cfc0eaf5e739e266b6f650b56f",
+   "head": "3404ff0ab712249cd5cae2b4f9137a7e5541d8b7",
+   "findings": 5,
+   "lines": 69,
+   "folders": [
+    "FourManifolds"
+   ],
+   "corrections": true
+  }
+ }
+}
