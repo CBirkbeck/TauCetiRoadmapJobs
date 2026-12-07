@@ -1,0 +1,26 @@
+{
+ "review": {
+  "status": "accepted",
+  "reviewer": "independent-review-PRREVIEW-RealizationAndSimpleMindedCollections~6",
+  "head": "6cb217629b8765e9a5ba93a0311682463e0964ed",
+  "pr": 3787,
+  "folder": "RealizationAndSimpleMindedCollections",
+  "date": "2026-12-07",
+  "findings": 0,
+  "blocking": 0,
+  "corrections": 2,
+  "format_notes": 2,
+  "notes": "Full review. Previous findings R01-R04, C01-C10, N01-N05 all repaired. Seeded sample (0.3, 0.5, 1.1, 1.2, 2.1, 3.1, 3.2, 4.1, 4.3, 4.4, 5.1, 5.2, 5.3, 6.2, 6.3) checked: 41 locators read in Dyer, Schnuerer 2011, Psaroudakis-Vitoria, Koenig-Yang, Keller, Keller-Nicolas, Klemenc, BCKW, Sosnilo, Barwick, HA; Schnuerer's unpublished note, BBD, Beilinson's Appendix, Le-Chen and Al-Nofayee could not be read (statements checked mathematically or through restatements). Adversarial table with computed values, 26 rows. Automatic checks all passed; dependency check 0 problems; Suggested.lean elaborates with sorry as the only warning; one-tactic probe closes none of the 8 theorems; a trial statement of the local theorem elaborates (C01). Corrections: local theorem absent from Suggested.lean and its docstring; Needs lines of 5.4 and 5.5 cite each other. Format notes: locator for the count of 2.1; wording on the proof without (fcat7).",
+  "text": "5eb8f54e9bc9cb98",
+  "carried": {
+   "from": "6cb217629b8765e9a5ba93a0311682463e0964ed",
+   "head": "17daebc3fd220148c44aaa03bbb66394c41f72c2",
+   "findings": 2,
+   "lines": 50,
+   "folders": [
+    "RealizationAndSimpleMindedCollections"
+   ],
+   "corrections": true
+  }
+ }
+}
