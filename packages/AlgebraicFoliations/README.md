@@ -305,9 +305,9 @@ containing `ℚ` with fraction field `K`, `A'` the ring of elements of `K` almos
 `D(A) ⊆ A`. Then `D(A') ⊆ A'`.
 
 Route (Seidenberg's). Let `E = τ` of the exponential higher derivation of `D` (1.1), a ring map
-`K → K⟦t⟧` with `E(A) ⊆ A⟦t⟧`. For `α ∈ A'` with `dα^p ∈ A` for all `p` (`d ≠ 0`),
-`d·E(d)·(E(α) − α)^p ∈ A⟦t⟧` for every `p`, by the binomial expansion; its coefficient of `t^p` is `d²(Dα)^p`. Hence
-`d²(Dα)^p ∈ A` for all `p` and `Dα ∈ A'`.
+`K → K⟦t⟧` with `E(A) ⊆ A⟦t⟧`. For `α ∈ A'` with `dαⁿ ∈ A` for all `n ≥ 0` (`d ≠ 0`),
+`d·E(d)·(E(α) − α)ⁿ ∈ A⟦t⟧` for every `n`, by the binomial expansion; its coefficient of `tⁿ` is `d²(Dα)ⁿ`. Hence
+`d²(Dα)ⁿ ∈ A` for all `n` and `Dα ∈ A'`.
 
 *Needs:* 1.1; Mathlib `completeIntegralClosure`, `IsAlmostIntegral`, `IsFractionRing`.
 
@@ -344,9 +344,12 @@ corollaries):
 Prove `higherDerivation_mem_completeIntegralClosure` (Seidenberg 1966, §5): for every domain `A` with
 fraction field `K`, of any characteristic, and every higher derivation `δ` of `K` with `δ_i(A) ⊆ A`
 for all `i`, `δ_i(A') ⊆ A'` for all `i`. Route: `τ_δ` replaces `E` in 2.1, and the components are treated by
-induction on `i`: once `δ_1(α), …, δ_{i−1}(α) ∈ A'`, a common denominator `d'` of their powers and of the
-powers of `α` makes `d'·τ_δ(d')·(τ_δ(α) − α − δ_1(α)t − ⋯ − δ_{i−1}(α)t^{i−1})^p` a power series over `A`
-for every `p`, and its lowest coefficient is `d'²(δ_i α)^p`, coefficient of `t^{ip}`.
+induction on `i`: once `δ_1(α), …, δ_{i−1}(α) ∈ A'`, choose nonzero `d_0, d_1, …, d_{i−1} ∈ A` with
+`d_0αⁿ ∈ A` and `d_j(δ_j α)ⁿ ∈ A` (`1 ≤ j < i`) for all `n ≥ 0`, and put `d' = d_0 d_1 ⋯ d_{i−1}`, so that
+`d'·m ∈ A` for every monomial `m` in `α, δ_1(α), …, δ_{i−1}(α)`. Expanding the `n`-th power, each term of
+`d'·τ_δ(d')·(τ_δ(α) − α − δ_1(α)t − ⋯ − δ_{i−1}(α)t^{i−1})ⁿ` is an integer times `τ_δ(d'αᵃ)` times
+`d'·m` for such a monomial `m`, times a power of `t`, so the product is a power series over `A` for every
+`n`; its lowest coefficient is `d'²(δ_i α)ⁿ`, coefficient of `t^{in}`.
 
 *Needs:* 2.1, 1.1; JetSchemesAndArcSpaces §0.2.
 
@@ -371,10 +374,12 @@ Layers 0 and 1; Mathlib almost integral and integral closures; Tau Ceti conducto
 ### 3.1 The splitting theorem
 
 Prove `exists_powerSeries_equiv_of_higherDerivation` (Brown–Kuan, §II, Theorem 6, pp. 412–413): let
-`(O, m)` be a complete local ring, `x ∈ m` and `δ` a higher derivation of `O` with `δ_1(x)` a unit and
-`δ_i(x) = 0` for `i ≥ 2`. Then there is a subring `O_1 ⊆ O` such that
+`(O, m)` be a local ring, separated and complete for the `m`-adic topology (the route does not use that
+`O` is Noetherian), `x ∈ m` and `δ` a higher derivation of `O` with `δ_1(x)` a unit and `δ_i(x) = 0`
+for `i ≥ 2`. Then there is a subring `O_1 ⊆ O` such that
 
-- `O_1 ∩ xO = 0` and `O_1 → O/xO` is an isomorphism, so `O_1` is a complete local ring;
+- `O_1 ∩ xO = 0` and `O_1 → O/xO` is an isomorphism, so `O_1` is local, separated and complete for its
+  maximal ideal `m ∩ O_1`, and a complete local ring when `O` is Noetherian;
 - `x` is a non-zero-divisor and analytically independent over `O_1`;
 - every `y ∈ O` has a unique expansion `y = Σ a_i xⁱ` with `a_i ∈ O_1` (convergent `m`-adically), that is
   `O_1⟦X⟧ → O`, `X ↦ x`, is an isomorphism.
@@ -390,11 +395,12 @@ argument). Analytic independence: `τ_δ(x) = x + t` gives `δ_l(xⁱ) = binom(i
 `δ_{n+1}` to a relation `Σ_{i>n} a_i xⁱ = 0` with `a_i ∈ O_1` gives `a_{n+1} ∈ xO ∩ O_1 = 0`.
 Expansion: write `y − τ_x(y) = x·y_1` with `y_1 ∈ O` and repeat with `y_1`, so that
 `y = τ_x(y) + τ_x(y_1)x + ⋯ + τ_x(y_{n−1})x^{n−1} + xⁿy_n` for every `n`; the coefficients are not the
-`τ_x(δ_i y)` unless `δ` is iterative (on `k⟦x, y⟧` with `τ_δ(x) = x + t`, `τ_δ(y) = y + t²`, one finds
-`O_1 = k⟦y + x²⟧` and `y = (y + x²) − x²`, while `τ_x(δ_2 y) = 1`). `x` is a non-zero-divisor: `xz = 0` gives
-`z = −xδ_1(z)`, so `z ∈ ⋂ xⁿO = 0`.
+`τ_x(δ_i y)` unless `δ` is iterative (on `k⟦x, y⟧`, char `k ≠ 2`, with `τ_δ(x) = x + t`,
+`τ_δ(y) = y + t²`, one finds `O_1 = k⟦y + x²⟧` and `y = (y + x²) − x²`, while `τ_x(δ_2 y) = 1`). `x` is a
+non-zero-divisor: if `xⁿz = 0`, applying `δ_n` gives `z ∈ xO` (every term but `δ_n(xⁿ)z = z` has a factor
+`x`), say `z = xz'` with `x^{n+1}z' = 0`; by induction `z ∈ ⋂_j xʲO ⊆ ⋂_j mʲ = 0`, by separatedness.
 
-*Needs:* 1.1; JetSchemesAndArcSpaces §0.2; Mathlib `IsAdicComplete`, `Ideal.iInf_pow_eq_bot_of_isLocalRing`.
+*Needs:* 1.1; JetSchemesAndArcSpaces §0.2; Mathlib `IsAdicComplete`, `IsHausdorff`.
 
 **Checks.**
 
@@ -411,12 +417,14 @@ Expansion: write `y − τ_x(y) = x·y_1` with `y_1 ∈ O` and repeat with `y_1`
 ### 3.2 Zariski's lemma
 
 Prove `exists_powerSeries_equiv_ker_derivation` (Zariski 1965, Lemma 4; Brown–Kuan, §II,
-Corollary 1 of Theorem 6): let `(O, m)` be a complete local ring containing `ℚ`, `D` a derivation of
-`O` and `x ∈ m` with `D(x)` a unit. Then `O_1 = ker D` is a subring with `O_1 → O/xO` an isomorphism,
+Corollary 1 of Theorem 6): let `(O, m)` be a local ring containing `ℚ`, separated and complete for the
+`m`-adic topology (Noetherian or not, as in 3.1), `D` a derivation of `O` and `x ∈ m` with `D(x)` a
+unit. Then `O_1 = ker D` is a subring with `O_1 → O/xO` an isomorphism,
 `x` analytically independent over `O_1`, and `O = O_1⟦x⟧`, that is the ring map `O_1⟦X⟧ → O`
 restricting to the inclusion on `O_1` and sending `X` to `x` is an isomorphism. Route: `D' = D(x)⁻¹D` has `D'(x) = 1`, the
 exponential `(D'ⁱ/i!)` satisfies 3.1, and the `O_1 = τ_x(O)` of 3.1 is `ker D'`: `D'(τ_x(a)) = 0` by
-differentiating the series term by term (the terms cancel in pairs), and `D'(a) = 0` gives `τ_x(a) = a`.
+differentiating the series term by term (`D'(mʲ⁺¹) ⊆ mʲ` by Leibniz, so `D'` is continuous; the terms
+cancel in pairs), and `D'(a) = 0` gives `τ_x(a) = a`.
 Since `D(x)` is a unit, `ker D = ker D'`.
 
 *Needs:* 3.1, 1.1.
@@ -428,10 +436,11 @@ Since `D(x)` is a unit, `ker D = ker D'`.
 
 ### Examples
 
-On the quadric cone `xz = y²` over a field of characteristic zero, every derivation preserves the
-maximal ideal of the vertex (the non-smooth locus is invariant, 9.3), so 3.2 never applies there, as it
-must: a splitting `O = O_1⟦x⟧` would make the singular locus of the completion at least one-dimensional,
-while the vertex is an isolated singularity. At a point of the cone off the vertex, `∂_y + (2y/x)∂_z`
+On the quadric cone `xz = y²` over a field of characteristic zero, no derivation `D` of the completion
+`Ô` at the vertex has `D(x)` a unit for an `x` in its maximal ideal, so 3.2 never applies there: a
+splitting `Ô = O_1⟦x⟧` would make the singular locus of `Ô` at least one-dimensional, while the vertex
+is an isolated singularity. For the `k`-derivations of the coordinate ring this is also the invariance
+of the non-smooth locus (9.3). At a point of the cone off the vertex, `∂_y + (2y/x)∂_z`
 (defined where `x ≠ 0`, preserving `xz − y²`) moves the parameter `y − y_0`, and the completion splits.
 
 ### Dependencies
@@ -465,7 +474,7 @@ invertible (FormalLagrangeInversion §3.2, `existsUnique_subst_inverse_iff`; §3
 ### 4.2 The linear part
 
 For a local ring `(O, m)` and `D ∈ Der(O)` with `D(m) ⊆ m`, prove `D(mʲ) ⊆ mʲ` for all `j` (Leibniz), so
-`D` induces endomorphisms `D_j` of `O/mʲ` and its linear part `D̄` on `m/m²`. For `R = k⟦x⟧` and
+`D` induces endomorphisms `D_j` of `O/mʲ` and its linear part `D̄` on `m/m²`. For a field `k`, `R = k⟦x⟧` and
 `D = Σ a_i ∂/∂x_i` with `a_i ∈ m`, `D̄` sends `x̄_j` to `Σ_i (∂a_j/∂x_i)(0) x̄_i`. Define the
 **coefficient Jacobian** `coefficientJacobian D`, the matrix whose `(i, j)` entry is the coefficient of
 `x_j` in `D(x_i)`, that is `(∂a_i/∂x_j)(0)`; its transpose is the matrix of `D̄` in the basis
@@ -1009,11 +1018,12 @@ derivations (quoted in Druel 2021, §3.4); the route above is the Fitting-ideal 
 
 ### 9.4 Lifting vector fields to blow-ups
 
-Prove that vector fields lift to blow-ups: let `X` be integral, `I` a nonzero ideal sheaf and `∂ ∈ T_X(U)` with
-`∂(I) ⊆ I`. Then `∂` lifts uniquely to a vector field on the preimage of `U` in the blow-up `Bl_I X`
-(Tau Ceti `AlgebraicGeometry.Scheme.IdealSheafData.blowup`). Route: the blow-up is covered by the spectra of the affine blowup algebras `A[I/a]` (Stacks, Divisors,
-Lemma 31.33.2), and on such a chart `∂(f/a) = ∂f/a − (f/a)(∂a/a)` with `∂f, ∂a ∈ I`; uniqueness because the blow-up is integral with the same
-function field.
+Prove that vector fields lift to blow-ups: let `X` be integral and locally of finite type over `k`, `I` a
+nonzero ideal sheaf and `∂ ∈ T_X(U)` with `∂(I) ⊆ I`. Then `∂` lifts uniquely to a vector field on the
+preimage of `U` in the blow-up `Bl_I X` (Tau Ceti `AlgebraicGeometry.Scheme.IdealSheafData.blowup`).
+Route: the blow-up is covered by the spectra of the affine blowup algebras `A[I/a]` (Stacks, Divisors,
+Lemma 31.33.2), and on such a chart `∂(f/a) = ∂f/a − (f/a)(∂a/a)` with `∂f, ∂a ∈ I`; uniqueness because
+the blow-up is integral with the same function field.
 
 *Needs:* 0.1, 7.1; Tau Ceti `AlgebraicGeometry.Scheme.IdealSheafData.blowup`.
 
@@ -1130,7 +1140,7 @@ manifolds): `T_X(−log D)` is the stabiliser of `I_D`, and `Ω^q_X(log D)` is t
   closed under `∧` and `Ω⁰_X(log D) = O_X` (Saito 1980, (1.3)): at the generic point of `D_i`, `dh_i` is
   then part of a basis of `Ω¹_{X,D_i}`, the logarithmic forms there are the `(dh_i/h_i) ∧ α + β` with `α`,
   `β` regular, and a form in `h⁻ᵐΩ^q_X` that is regular in codimension one is regular;
-- if every component `D_i` is generically smooth over `k` (always in characteristic zero), the
+- if every component `D_i` is generically smooth over `k` (always when `k` is perfect), the
   coefficient determinant of `n` logarithmic vector fields, in a basis of `T_X` near the point, lies in
   `(h)` (Saito 1980, (1.5) iii): at the generic point of each `D_i`, `h_i` is part of a system of
   coordinates, so a logarithmic field, which has `∂(h_i) ∈ (h_i)`, has its `∂/∂h_i`-coefficient in
@@ -1165,24 +1175,27 @@ effective. Prove (Saito 1980, (1.6)–(1.8), for complex manifolds):
 
 - contraction and Lie derivative by logarithmic vector fields preserve logarithmic forms, and under
   contraction `Ω¹_X(log D)` and `T_X(−log D)` are each the `O_X`-dual of the other; hence both are
-  reflexive, and locally free when `n = 2` (Tau Ceti `TauCeti.IsRegularLocalRing.free_of_isReflexive`);
-- *Saito's criterion* (`free_logDerivations_iff`; Saito 1980, (1.8) ii, p. 270): let `O` be a local
-  `k`-algebra essentially of finite type and formally smooth over `k`, for instance `O_{X,x}`, let
-  `∂_1, …, ∂_n` be a basis of `Der_k(O)` and let `h ≠ 0` generate a radical ideal, for instance a local
-  equation of `D` at `x`. Then `logDerivations h` is a free `O`-module iff there are `n` logarithmic
-  derivations whose coefficient matrix in the basis `∂_1, …, ∂_n` has determinant a unit times `h`, and
-  then they form a basis. Route: `O` is regular, hence factorial (PurityForFlatCohomology §7.4); by the
-  last item of 10.1 the determinant of `n` logarithmic derivations lies in `(h)`. Given `∂'_1, …, ∂'_n`
-  with determinant `uh`, Cramer's rule writes a logarithmic `∂` as `Σ (Δ_i/uh)∂'_i`, where `Δ_i` is the
-  determinant with `∂` in place of `∂'_i`, which lies in `(h)`; so the `∂'_i` generate. Conversely the
-  determinant of a basis divides that of `h∂_1, …, h∂_n`, which is `hⁿ`, and has order one along each
-  `D_i`, where the logarithmic derivations are free on `h_i∂/∂h_i, ∂/∂z_2, …`; so it is a unit times `h`.
+  reflexive, and locally free when `n = 2` (Tau Ceti `TauCeti.IsRegularLocalRing.free_of_isReflexive`).
+  The dual of `Ω¹_X(log D)` is the definition of `T_Y(−log D)` that LogCalabiYauPairs §7.8 uses for cycle
+  pairs; by this item and the identification of the forms in 10.3 it agrees with the stabiliser of 10.1;
+- *Saito's criterion* (`free_logDerivations_iff`; Saito 1980, (1.8) ii, p. 270), for which `k` need only
+  be perfect: let `O` be a local `k`-algebra essentially of finite type and formally smooth over `k`, for
+  instance `O_{X,x}`, let `∂_1, …, ∂_n` be a basis of `Der_k(O)` and let `h ≠ 0` generate a radical ideal,
+  for instance a local equation of `D` at `x`. Then `logDerivations h` is a free `O`-module iff there are
+  `n` logarithmic derivations whose coefficient matrix in the basis `∂_1, …, ∂_n` has determinant a unit
+  times `h`, and then they form a basis. Route: `O` is regular, hence factorial (PurityForFlatCohomology
+  §7.4); the components of `V(h)` are generically smooth over the perfect `k`, so by the last item of 10.1
+  the determinant of `n` logarithmic derivations lies in `(h)`. Given `∂'_1, …, ∂'_n` with determinant
+  `uh`, Cramer's rule writes a logarithmic `∂` as `Σ (Δ_i/uh)∂'_i`, where `Δ_i` is the determinant with
+  `∂` in place of `∂'_i`, which lies in `(h)`; so the `∂'_i` generate. Conversely the determinant of a
+  basis divides that of `h∂_1, …, h∂_n`, which is `hⁿ`, and has order one along each `D_i`, where the
+  logarithmic derivations are free on `h_i∂/∂h_i, ∂/∂z_2, …`; so it is a unit times `h`.
 - `Ω¹_X(log D)_x` is free iff there are logarithmic `ω_1, …, ω_n` with `ω_1 ∧ ⋯ ∧ ω_n` a unit times
   `dx_1 ∧ ⋯ ∧ dx_n/h`, and then `Ω^q_X(log D)_x = ∧^q Ω¹_X(log D)_x` for all `q` (Saito 1980, (1.8) i).
   `D` is **free** at `x` when these hold.
 
 *Needs:* 10.1; SchemeAndStackFoundations §0.6; Tau Ceti `TauCeti.IsRegularLocalRing.free_of_isReflexive`;
-Mathlib `Algebra.EssFiniteType`, `Algebra.FormallySmooth`, `Module.Free`, `Matrix.det`;
+Mathlib `Algebra.EssFiniteType`, `Algebra.FormallySmooth`, `Module.Free`, `Matrix.det`, `PerfectField`;
 PurityForFlatCohomology §7.4.
 
 **Checks.**
@@ -1191,6 +1204,11 @@ PurityForFlatCohomology §7.4.
   determinant `6x³ − 6y² = −6h`, so they are a basis of `T(−log D)`, as `n = 2` forces.
 - `D = V(xy)`: `x∂_x, y∂_y` have determinant `xy = h`; `∂_x, ∂_y` have determinant `1`, not a unit times
   `h`, and are not logarithmic.
+- Perfect `k` of characteristic `2`, `h = y² − x³`: `∂_y(h) = 0` and `∂_x(h) = x²`, so `a∂_x + b∂_y` is
+  logarithmic iff `h | a`, and `h∂_x, ∂_y` form a basis with determinant `h`, as the criterion says. Over
+  the imperfect `k = 𝔽_p(s)` with `h = x^p − s` in `k[x]_{(h)}`, the logarithmic derivations are free on
+  `d/dx` (third Check of 10.1) with determinant `1`, not a unit times `h`: the criterion needs `k`
+  perfect.
 
 ### 10.3 Strict normal crossings divisors
 
@@ -1297,9 +1315,11 @@ Define (Cascini–Spicer 2021, Definition 2.2, building on McQuillan 2008, Defin
 `> −ε(E)`, `≥ −ε(E)` for every exceptional prime divisor `E` over `X` (with `ε(E)` of 9.1, which does not
 depend on the model); and terminal, canonical or log canonical **at a point** `P` when the inequality
 holds for the exceptional `E` with centre the closure of `P`. McQuillan weights a boundary by `ε`, a
-different convention not used here. Prove: for `F = T_X`, `ε(E) = 1` for every `E` (9.1), and the
-conditions are those of §9.10a on exceptional divisors; at a point of codimension at most one, and on
-`X` of dimension at most one, the conditions are empty.
+different convention not used here. Prove: for `F = T_X`, `ε(E) = 1` for every `E` (9.1), so the log
+terminal and log canonical conditions are the klt and lc inequalities `a > −1`, `a ≥ −1` of §9.10a, which
+that section imposes on every prime divisor of every normal birational model and this one on the
+exceptional divisors only; the terminal and canonical conditions have no counterpart in §9.10a. At a
+point of codimension at most one, and on `X` of dimension at most one, the conditions are empty.
 
 *Needs:* 9.1, 11.1; MultiplierIdealsOfPairsAndPointSeparation §9.10a.
 
@@ -1309,6 +1329,9 @@ conditions are those of §9.10a on exceptional divisors; at a point of codimensi
   canonical there, not log terminal, not canonical.
 - The saddle `O·(x∂_x − y∂_y)` has `a(E) = 0`, `ε(E) = 0` there: canonical along this `E`, not terminal.
 - `F = T_{𝔸²}`: `a(E) = 1 > 0`, terminal along `E`.
+- `F = T_{𝔸²}`, `Δ = V(x)`: the blow-up of a point of `V(x)` gives `a(E) = 1 − 1 = 0`, and no exceptional
+  divisor has `a(E) < 0`, so `(T_X, Δ)` is canonical, hence log terminal, while `a(V(x); 𝔸², Δ) = −1`
+  makes `(𝔸², Δ)` lc and not klt in §9.10a: the two differ by the condition on non-exceptional divisors.
 
 ### 11.3 Birational behaviour
 
@@ -1344,12 +1367,12 @@ Layers 7–9; MultiplierIdealsOfPairsAndPointSeparation §9.10a; AlgebraicModuli
 
 ## Downstream consumers
 
-- A second part of this roadmap (below, Scope and ownership) builds on Layers 4, 9 and 11: the criteria
-  for foliations by curves and Seidenberg's reduction theorem on surfaces.
+- A second part, *AlgebraicFoliations, Part II* (below, Scope and ownership), would build on Layers 4, 9
+  and 11: the criteria for foliations by curves and Seidenberg's reduction theorem on surfaces.
 - Roadmaps on the reduction of singularities of foliations in codimension one and in dimension three, and
-  on the minimal model programme of foliated varieties, start from Layers 7–11.
-- Resolution roadmaps use 2.2 and 9.2–9.4 (vector fields on normalisations and blow-ups); roadmaps on free
-  divisors and hyperplane arrangements use Layer 10; roadmaps on singular differential equations use
+  on the minimal model programme of foliated varieties, would start from Layers 7–11.
+- Resolution roadmaps can use 2.2 and 9.2–9.4 (vector fields on normalisations and blow-ups); roadmaps on
+  free divisors and hyperplane arrangements, Layer 10; roadmaps on singular differential equations,
   Layers 4 and 5.
 
 ## Scope and ownership
@@ -1392,8 +1415,9 @@ It leaves to named roadmaps:
 - Out of scope: `p`-closed foliations and purely inseparable quotients; the analytic theory (convergence of
   normalising coordinates, holonomy, indices); the formal Frobenius theorem (Matsumura 1986, Theorem 30.1).
 
-**A second part.** The singularity theory that rests on Layers 4, 9 and 11 belongs to
-*AlgebraicFoliations, Part II*, which starts where this roadmap stops: Seidenberg's reduction theorem for foliations by curves on
+**A second part.** The singularity theory that rests on Layers 4, 9 and 11 is outside this roadmap;
+a second part, *AlgebraicFoliations, Part II*, starting where this roadmap stops, would contain:
+Seidenberg's reduction theorem for foliations by curves on
 smooth surfaces in characteristic zero, after finitely many blow-ups at non-reduced singular points
 (Seidenberg 1968; Mattei–Moussu 1980, Appendice I, Théorèmes 2 and 3, whose route needs the formal
 intersection multiplicity of plane curve germs and Noether's blow-up formula); the criteria for foliations

@@ -20,8 +20,8 @@ Stated here:
 * Seidenberg's theorem that a derivation preserving a domain containing `ℚ` preserves its complete
   integral closure (README §2.1), and its form for higher derivations in every characteristic
   (README §2.3);
-* the splitting of a complete local ring along a parameter moved by a higher derivation
-  (README §3.1) and Zariski's lemma (README §3.2);
+* the splitting of a local ring, separated and complete for its maximal ideal, along a parameter
+  moved by a higher derivation (README §3.1) and Zariski's lemma (README §3.2);
 * the formal Jordan decomposition of a derivation of a complete local algebra (README §4.4) and the
   Poincaré–Dulac normal form on a formal power series ring (README §5.2);
 * the stability of the Fitting ideals of the module of differentials under every derivation, in
@@ -100,24 +100,25 @@ theorem higherDerivation_mem_completeIntegralClosure {A K : Type*} [CommRing A] 
 /-! ## Layer 3: Splitting a complete local ring along a parameter -/
 
 /-- **Splitting along a parameter** (README §3.1; Brown–Kuan 1972, §II, Theorem 6). Let `O` be a
-complete Noetherian local ring, `x` in its maximal ideal and `τ : O → O⟦t⟧` the ring homomorphism
-of a higher derivation `δ` of `O` with `δ_1(x)` a unit and `δ_i(x) = 0` for `i ≥ 2`. Then there is
-a subring `O₁` of `O` such that `O₁⟦X⟧ → O`, restricting to the inclusion on `O₁` and sending `X`
-to `x`, is an isomorphism: `x` is analytically independent over `O₁` and `O = O₁⟦x⟧`. -/
+local ring, separated and complete for its maximal ideal `m` (not necessarily Noetherian), `x ∈ m`
+and `τ : O → O⟦t⟧` the ring homomorphism of a higher derivation `δ` of `O` with `δ_1(x)` a unit and
+`δ_i(x) = 0` for `i ≥ 2`. Then there is a subring `O₁` of `O` such that `O₁⟦X⟧ → O`, restricting
+to the inclusion on `O₁` and sending `X` to `x`, is an isomorphism: `x` is analytically independent
+over `O₁` and `O = O₁⟦x⟧`. -/
 theorem exists_powerSeries_equiv_of_higherDerivation {O : Type*} [CommRing O] [IsLocalRing O]
-    [IsNoetherianRing O] [IsAdicComplete (maximalIdeal O) O] (τ : O →+* O⟦X⟧)
+    [IsAdicComplete (maximalIdeal O) O] (τ : O →+* O⟦X⟧)
     (hτ : ∀ a, constantCoeff (τ a) = a) {x : O} (hx : x ∈ maximalIdeal O)
     (h₁ : IsUnit (coeff 1 (τ x))) (h₂ : ∀ i, 2 ≤ i → coeff i (τ x) = 0) :
     ∃ (O₁ : Subring O) (φ : O₁⟦X⟧ ≃+* O), (∀ a : O₁, φ (C a) = a) ∧ φ X = x := by
   sorry
 
 /-- **Zariski's lemma** (README §3.2; Zariski 1965, Lemma 4; Brown–Kuan 1972, §II, Corollary 1 of
-Theorem 6). Let `O` be a complete Noetherian local ring containing `ℚ`, `D` a derivation of `O` and
-`x` in the maximal ideal with `D(x)` a unit. Then the kernel `O₁` of `D` is a subring of `O` such
-that `O₁⟦X⟧ → O`, restricting to the inclusion on `O₁` and sending `X` to `x`, is an
-isomorphism. -/
+Theorem 6). Let `O` be a local ring containing `ℚ`, separated and complete for its maximal ideal
+(not necessarily Noetherian), `D` a derivation of `O` and `x` in the maximal ideal with `D(x)` a
+unit. Then the kernel `O₁` of `D` is a subring of `O` such that `O₁⟦X⟧ → O`, restricting to the
+inclusion on `O₁` and sending `X` to `x`, is an isomorphism. -/
 theorem exists_powerSeries_equiv_ker_derivation {O : Type*} [CommRing O] [IsLocalRing O]
-    [IsNoetherianRing O] [IsAdicComplete (maximalIdeal O) O] [Algebra ℚ O]
+    [IsAdicComplete (maximalIdeal O) O] [Algebra ℚ O]
     (D : Derivation ℤ O O) {x : O} (hx : x ∈ maximalIdeal O) (hDx : IsUnit (D x)) :
     ∃ (O₁ : Subring O) (φ : O₁⟦X⟧ ≃+* O), (O₁ : Set O) = {a | D a = 0} ∧
       (∀ a : O₁, φ (C a) = a) ∧ φ X = x := by
@@ -205,12 +206,15 @@ def logDerivations {k O : Type*} [CommRing k] [CommRing O] [Algebra k O] (h : O)
   smul_mem' a v hv := by simpa using Ideal.mul_mem_left _ a hv
 
 /-- **Saito's criterion** (README §10.2; Saito 1980, (1.8) ii, for complex manifolds). Let `k` be a
-field of characteristic zero, `O` a local `k`-algebra essentially of finite type and formally smooth
+perfect field, `O` a local `k`-algebra essentially of finite type and formally smooth
 over `k` (for instance the local ring of a smooth `k`-scheme at a point), `∂_1, …, ∂_n` a basis of
 `Der_k(O)`, and `h ≠ 0` with `(h)` a radical ideal. Then the logarithmic derivations along `h` form
 a free `O`-module iff there are `n` logarithmic derivations whose coefficient matrix in the basis
-`∂_1, …, ∂_n` has determinant a unit times `h`. -/
-theorem free_logDerivations_iff {k O : Type*} [Field k] [CharZero k] [CommRing O] [Algebra k O]
+`∂_1, …, ∂_n` has determinant a unit times `h`. Characteristic zero is not needed: the route uses
+only that the components of `V(h)` are generically smooth over `k`, which holds over a perfect
+field; over the imperfect `𝔽_p(s)`, `h = x^p − s` has `d/dx` as a logarithmic basis with
+determinant `1`. -/
+theorem free_logDerivations_iff {k O : Type*} [Field k] [PerfectField k] [CommRing O] [Algebra k O]
     [IsLocalRing O] [Algebra.EssFiniteType k O] [Algebra.FormallySmooth k O] {n : ℕ}
     (b : Module.Basis (Fin n) O (Derivation k O O)) (h : O) (hh : h ≠ 0)
     (hrad : (Ideal.span {h}).IsRadical) :
