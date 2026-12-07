@@ -1,0 +1,26 @@
+{
+ "review": {
+  "status": "accepted",
+  "reviewer": "independent-review-PRREVIEW-ElementarySubgroupsOfChevalleyGroups~5",
+  "head": "9601024791cd535dbcaaffbdc81eb6487e51a8a3",
+  "pr": 3795,
+  "folder": "ElementarySubgroupsOfChevalleyGroups",
+  "date": "2026-12-07",
+  "findings": 0,
+  "blocking": 0,
+  "corrections": 3,
+  "format_notes": 3,
+  "notes": "Full review. The four findings of the previous review (5.3 surjectivity, the summary's isotropic sandwich hypotheses, the summary's Iwahori generators, N >= 2 in the PGL2 bullet) are repaired at this head. Seeded sample of 15 targets: 24 locators read in 6 sources (Stavrova 2014, Stavrova-Stepanov, Stepanov 2016, Weibel III, Cohn 1966, Bass 1964); Vaserstein 1986 and Abe-Suzuki 1976 could not be read this round and are listed as not verifiable (read by the previous review; passages unchanged). Adversarial table of 21 rows with computed values; 41 cross-roadmap citations resolved; dependency check 0 problems; automatic checks all passed; Suggested.lean elaborates with 32 sorry warnings only; one-tactic padding probe on 7 declarations, none closes; two signature leads set aside as false positives. Three small corrections (two on 2.5, one on the description) and three format notes. For the human reviewers: names shared with mathlib4 pull request 44314, and the largest-share source not re-read.",
+  "text": "04e4ab9d3e44c259",
+  "carried": {
+   "from": "9601024791cd535dbcaaffbdc81eb6487e51a8a3",
+   "head": "eef0f5ef981756638fac41b11af5b48a98e0ca0e",
+   "findings": 3,
+   "lines": 19,
+   "folders": [
+    "ElementarySubgroupsOfChevalleyGroups"
+   ],
+   "corrections": true
+  }
+ }
+}
