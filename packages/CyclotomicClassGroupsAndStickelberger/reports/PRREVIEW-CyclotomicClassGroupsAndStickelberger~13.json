@@ -1,0 +1,16 @@
+{
+ "review": {
+  "status": "accepted",
+  "reviewer": "independent-review-PRREVIEW-CyclotomicClassGroupsAndStickelberger~13",
+  "head": "35b48f99bbf44b95588a01fff5c00b04be913be5",
+  "pr": 4687,
+  "folder": "CyclotomicClassGroupsAndStickelberger",
+  "date": "2026-12-07",
+  "findings": 0,
+  "blocking": 0,
+  "corrections": 1,
+  "format_notes": 0,
+  "notes": "review of the change against main: 2 changed lines since 0a7d567; the changed §4.4 Needs line checked against ModularCurves §0.10 and its former-label table at this head, with the affected §4.4 prose and the ModularCurves supplier contract (one small correction: both still point only to Layer 0C/0B–0C for the quotient); seeded sample checked where it falls in the change (§4.4): Raynaud §2.1, Prop 3.3.2, Thm 3.3.3, Cor 3.3.6 and Ribet Prop 4.3 verified, Tate §1.4 uncertified; record kept (9 layers, none removed or retitled); Mathlib and Tau Ceti declarations opened at the pins; automatic checks all pass; dependency check 0 problems; Suggested.lean elaborates with sorry warnings only.",
+  "text": "44af7aadbd2b64ca"
+ }
+}
