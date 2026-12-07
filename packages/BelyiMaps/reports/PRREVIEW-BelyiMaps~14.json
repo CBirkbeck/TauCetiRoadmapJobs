@@ -1,0 +1,16 @@
+{
+ "review": {
+  "status": "accepted",
+  "reviewer": "independent-review-PRREVIEW-BelyiMaps~14",
+  "head": "4e1efbc960db4455e3f537b2b53507efc9fcfa45",
+  "pr": 4172,
+  "folder": "BelyiMaps",
+  "date": "2026-12-07",
+  "findings": 0,
+  "blocking": 0,
+  "corrections": 1,
+  "format_notes": 2,
+  "notes": "review of the change against main: 11 changed lines since f141f54. Checked: the 9.1C negation against the Needs lines of AlgebraicCurves 8.1 item 2 and 12B.0a/b/d on main (true); the 10.5 consumer note against 11.1 and the pinned TauCeti.AlgebraicBelyiPair.conj (C01: 11.1 does not list 10.5); the seeded targets that meet the change (9.1C full faithfulness, 10.5 group-theoretic input and moduli field) against Koeck (1.4)-(1.6), (2.1) at arXiv math/0108222v2; record of the merge-base README (15 layers kept, none retitled); description; other open pull requests on the folder. Automatic checks all passed; dependency check 0 problems; Suggested.lean elaborates with two sorry warnings.",
+  "text": "b596bb0d3ee98959"
+ }
+}
