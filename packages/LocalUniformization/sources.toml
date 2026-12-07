@@ -311,14 +311,14 @@ title = "The Stacks project"
 year = 2026
 locator_scheme = "tag"
 locator = "Tags 080B, 080M"
-url = "https://stacks.math.columbia.edu/tag/0C5R"
-fetched_from = "https://stacks.math.columbia.edu/download/resolve.pdf#nameddest=0C5R"
-fetched_at = "2026-12-07T15:36:30Z"
-sha256 = "6c6efffce73e982fa6c090792042a1842e7f53816a18c24ea172749571fa3db7"
+url = "https://stacks.math.columbia.edu/tag/080B"
+fetched_from = "https://stacks.math.columbia.edu/download/divisors.pdf#nameddest=080B"
+fetched_at = "2026-12-07T18:51:00Z"
+sha256 = "0527740ac9877baff00aaad784e66aae83ff541dad40d4939028059f9f28a493"
 licence_class = "open-repository"
 status = "certified"
 accessed = "2026-12-07"
-version_note = "The fetch record is that of Tag 0C5R (chapter Resolution of Surfaces). Tags 080B and 080M (chapter Divisors, composite of blow-ups and extension of a blow-up from an open) were read through the same service on 2026-12-07 from https://stacks.math.columbia.edu/download/divisors.pdf."
+version_note = "Both tags are in the chapter Divisors: Tag 080B is Lemma 33.14 (a composite of two blow-ups along closed subschemes of finite presentation of a quasi-compact quasi-separated scheme is a blow-up), Tag 080M is Lemma 35.3 (an admissible blow-up of a quasi-compact open extends to the scheme). Lemma numbers are those of the fetched chapter; the tags are stable."
 cited_for = ["§3.2", "§3.3", "§6.2", "§7.3"]
 
 [[source]]
@@ -401,10 +401,10 @@ year = 1956
 venue = "American Journal of Mathematics 78, 321–348"
 doi = "10.2307/2372519"
 locator_scheme = "theorem"
-locator = "Theorems 1 and 3"
+locator = "Theorems 1 and 3; Lemma 12"
 licence_class = "none"
 status = "uncertified"
-version_note = "Attribution only; no legal copy found (JSTOR landing page). Both theorems are proved in Huneke–Swanson 2006, Theorems 6.6.7 and 14.5.2."
+version_note = "Attribution only; no legal copy found (JSTOR landing page). Both theorems are proved in Huneke–Swanson 2006, Theorems 6.6.7 and 14.5.2. Lemma 12 (the union of the quadratic sequence along a valuation dominating a two-dimensional regular local ring is the valuation ring) is cited for §2.4 under the number the literature uses; Huneke–Swanson's proof of Theorem 14.5.2 shows the union statement only for chains inside a two-dimensional regular local ring."
 cited_for = ["§0.3", "§2.4"]
 
 [[source]]
