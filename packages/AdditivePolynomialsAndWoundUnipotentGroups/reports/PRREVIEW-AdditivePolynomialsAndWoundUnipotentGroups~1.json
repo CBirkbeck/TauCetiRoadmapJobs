@@ -1,0 +1,16 @@
+{
+ "review": {
+  "status": "needs_changes",
+  "reviewer": "independent-review-PRREVIEW-AdditivePolynomialsAndWoundUnipotentGroups~1",
+  "head": "3a4d0c9bfaaaa0358c41a8b92126966198049139",
+  "pr": 4683,
+  "folder": "AdditivePolynomialsAndWoundUnipotentGroups",
+  "date": "2026-12-07",
+  "findings": 1,
+  "blocking": 1,
+  "corrections": 1,
+  "format_notes": 1,
+  "notes": "Full review. Sample: all 15 seeded targets (2.2, 2.3, 3.2, 3.3, 3.4, 3.6, 5.2, 5.5, 6.3, 6.4, 6.5, 7.3, 8.4, 9.1, 9.2) verified against Con15, Oes84, Mil15, Rus70, ABCLNP26 and Ros23 at their locators (about 110 locators); no locator flagged unverified. Automatic checks all passed; depcheck 0 problems, all suppliers on main. Suggested.lean elaborates with sorry the only warning; 16 signatures compared with the README; one-tactic probe closes none of the 9 theorems. R01 (P2): Conrad's structure theorem (8.3, Con15 Thm 5.4) is an end theorem, statable at the pins (scratch probe with (S')/(W') elaborates), absent from Suggested.lean, whose docstring calls it intermediate. C01: two sentences of the PR description overclaim. N01: tau(0) notation for the constant coefficient. Six source issues recorded (ABCLNP26 Prop 3.2, Rem 3.4, numbering; Mil15 15.50 proof gap, 15.52 typo; Con15 Lemma 1.12 proof).",
+  "text": "7c1ba6cb87e4f555"
+ }
+}
