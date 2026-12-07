@@ -1,0 +1,16 @@
+{
+ "review": {
+  "status": "accepted",
+  "reviewer": "independent-review-PRREVIEW-CaptureRecaptureEstimation~2",
+  "head": "b8e8668db66116b2dc1d8c9367d1d0622f9b3265",
+  "pr": 4386,
+  "folder": "CaptureRecaptureEstimation",
+  "date": "2026-12-07",
+  "findings": 0,
+  "blocking": 0,
+  "corrections": 0,
+  "format_notes": 0,
+  "notes": "incremental re-review of 36 changed lines since 3fe9a18. Checked: R01, C01, C02 and N01 of the previous report, all repaired; the changed scope sentences recomputed by exact enumeration (mass of m = 0 positive iff n1 + n2 <= N for n1, n2 <= 6, N <= 15; the two-sample Petersen likelihood is a constant multiple of Darroch's in N on the same range); the reworded negative control of 3.1 (event mass 0, right side 1/2); the cited Tau Ceti lemma opened at the pin (carrier Finset, file path correct); the docstring headline list against the README Summary; the pull request text against the head. Automatic checks all passed; dependency check 0 problems, no UPWARD or CYCLE; Suggested.lean elaborates with 11 sorry warnings only; no Lean statement changed. The seeded sample falls in no changed passage with a source locator; Darroch 1958 and Seber 1980 remain unread (14 locators unverifiable), reported to the human reviewers.",
+  "text": "83ea7cbef390bfd3"
+ }
+}
