@@ -1,0 +1,16 @@
+{
+ "review": {
+  "status": "accepted",
+  "reviewer": "independent-review-PRREVIEW-GenusOneCurvesAndJacobians~8",
+  "head": "a1ceb671fb3a2baef8664bdc0b7ac7c6667066a0",
+  "pr": 3790,
+  "folder": "GenusOneCurvesAndJacobians",
+  "date": "2026-12-07",
+  "findings": 0,
+  "blocking": 0,
+  "corrections": 0,
+  "format_notes": 0,
+  "notes": "incremental re-review of 77 changed lines since b9fbc8f. Checked: previous findings R01 (sign rule of 4.3, recomputed det = -1 instances in degrees 2-5 and the degree-4 negative control) and R02 (critical models of 7.2 against CFS Prop 5.6 and Fi5m Thm 7.7) repaired; previous corrections C01-C06 and notes N01-N03 applied; 12 locators read in CFS, Fi5m, Fi5I, CF; new supplier pointers resolved on main (GeometryOfNumbersAndQuadraticArithmetic 5.1, IntegralLattices 2G) and Mathlib NumberField.classNumber_eq_one_iff at the pin; dependency check 0 problems; automatic checks all passed; Suggested.lean elaborates with 15 sorry warnings only; title and description agree with the head. One question for the author carried over (denominators of the degree-5 Hesse polynomials).",
+  "text": "50f45d92b29ae0c9"
+ }
+}
