@@ -1,0 +1,27 @@
+{
+ "review": {
+  "status": "accepted",
+  "reviewer": "independent-review-PRREVIEW-OneSidedPrimeSumBoundsAndAdmissibleData~21",
+  "head": "619b15aa77493146306c29612be439783245ee4a",
+  "pr": 3533,
+  "folder": "ShortGRH/OneSidedPrimeSumBoundsAndAdmissibleData",
+  "date": "2026-12-07",
+  "findings": 0,
+  "blocking": 0,
+  "corrections": 1,
+  "format_notes": 6,
+  "notes": "review of the change against main: 232 changed lines since c5393aa. Folder unchanged since the previously reviewed head. Recomputed every changed passage: the derivation in 6.2 from ZerosOfLFunctions 8.7 (classes, main terms, Dirichlet series against G_q, c_q = G_q(1), tail integral), 7.2 (e) against ArakelovGeometryAndAbelianHeights 1.3, 7.3 (e) against the Tau Ceti Fitting-ideal declarations, the remarks of 0.2, 1.1, 1.2, 1.4, 5.1 against DeterminantsOfThetaLiftChains 6.2-6.3 at head; 9 Mathlib and 5 Tau Ceti declarations opened at the pins. Seeded sample falls in the change at 1.1, 6.2, 7.3; no source locator added there. Record against the merge base kept (8 layers, no heading removed, 7.2 (e) and 7.3 (e) added). Automatic checks all passed; dependency check 0 problems; Suggested.lean unchanged, sorry the only warning. One small correction (stale pointer in 0.2, carried) and six format notes; one scope question for the human reviewers.",
+  "text": "65cbcd916947e26f",
+  "carried": {
+   "from": "619b15aa77493146306c29612be439783245ee4a",
+   "head": "05a7c2aac50a60372672a2c103add6dba9e963f7",
+   "findings": 1,
+   "lines": 4,
+   "folders": [
+    "ShortGRH/OneSidedPrimeSumBoundsAndAdmissibleData"
+   ],
+   "corrections": true,
+   "onto": "7a825194c3dc04d4a5db157fce400d41bfa01a40"
+  }
+ }
+}
