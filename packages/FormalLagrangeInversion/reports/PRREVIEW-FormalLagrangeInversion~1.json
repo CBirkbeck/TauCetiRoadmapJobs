@@ -1,0 +1,16 @@
+{
+ "review": {
+  "status": "accepted",
+  "reviewer": "independent-review-PRREVIEW-FormalLagrangeInversion~1",
+  "head": "316d8b6e39bf499abfe83b85c0d884833f681441",
+  "pr": 4333,
+  "folder": "FormalLagrangeInversion",
+  "date": "2026-12-07",
+  "findings": 0,
+  "blocking": 0,
+  "corrections": 5,
+  "format_notes": 2,
+  "notes": "Full review. Adversarial pass over every statement with computed values (exact rational arithmetic for 4.2-4.5, Good's formula in two variables for all |n| <= 4, cycle lemma on 3000 random lists, rooted forests by brute force for n <= 5, Fuss-Catalan and tree series). Suggested.lean elaborated at the pins: exit 0, 62 sorry warnings only; one-tactic probe run on a scratch copy (7 statements close). Dependency check: 0 problems. Seeded sample: 15 targets; locators verified in Gessel 2016 (arXiv v1), Sambale (arXiv v7, numbering differs in part from the cited journal version: a question to the author) and Stanley EC1 (author's version); Stanley EC2, Goulden-Jackson, Graham-Knuth-Patashnik, Good, Kauers-Paule and Lando not readable (listed under Not verifiable). Automatic checks: the import-form hits are a format note; two hits set aside as false positives. Overlap: 8 closest roadmaps read, nothing shared.",
+  "text": "126dc21be05b18ec"
+ }
+}

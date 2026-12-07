@@ -1,0 +1,37 @@
+schema = "tauceti-roadmap-sources/v1"
+roadmap = "FormalLagrangeInversion"
+
+[[source]]
+id = "Gessel2016"
+authors = "Ira M. Gessel"
+title = "Lagrange inversion"
+year = 2016
+venue = "Journal of Combinatorial Theory, Series A 144"
+doi = "10.1016/j.jcta.2016.06.018"
+arxiv = "1609.05988v1"
+locator_scheme = "theorem"
+locator = "Theorem 2.1.1"
+url = "https://arxiv.org/abs/1609.05988v1"
+fetched_from = "https://arxiv.org/pdf/1609.05988v1"
+fetched_at = "2026-12-07T09:56:20Z"
+sha256 = "d233acf41264be0f67db15d883be22c94c26f835bfdde342a01684fc403c8b7e"
+licence_class = "open-repository"
+status = "certified"
+accessed = "2026-12-07"
+version_note = "arXiv v1"
+cited_for = ["4.1"]
+
+[[source]]
+id = "Sambale2023"
+authors = "Benjamin Sambale"
+title = "An Invitation to Formal Power Series"
+year = 2022
+venue = "Jahresbericht der Deutschen Mathematiker-Vereinigung 125"
+doi = "10.1365/s13291-022-00256-6"
+locator_scheme = "theorem"
+locator = "Theorem 9.7"
+url = "https://doi.org/10.1365/s13291-022-00256-6"
+licence_class = "none"
+status = "uncertified"
+version_note = "paywalled; cited by its locator without the text"
+cited_for = ["3.2"]
