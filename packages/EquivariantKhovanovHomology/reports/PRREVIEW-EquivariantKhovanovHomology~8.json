@@ -1,0 +1,16 @@
+{
+ "review": {
+  "status": "needs_changes",
+  "reviewer": "independent-review-PRREVIEW-EquivariantKhovanovHomology~8",
+  "head": "4dd166e595b5bdaa9a1ac2e3a3c3d0c95992e928",
+  "pr": 3774,
+  "folder": "EquivariantKhovanovHomology",
+  "date": "2026-12-07",
+  "findings": 3,
+  "blocking": 3,
+  "corrections": 3,
+  "format_notes": 2,
+  "notes": "Full review. The three findings of the previous review (sorry'd data, Foams' rank-two algebra planned again, the false sentence of 4.2) are repaired. New findings: 3.4 claims mark-independence of the X action (false, X_p + X_q ~ h; witness the positive kink and KhovanovHomology 5.9); 7.1's s_max = s_min + 2 is unsupported in characteristic two by the cited Rasmussen argument (Lipshitz-Sarkar Prop. 2.6 supplies it); 1.6 restates the split idempotents of EquivariantGlNLinkHomology 1.3-1.4 without citing. Seeded sample of 15 targets recomputed and checked against the arXiv texts of Rasmussen, Lee, Khovanov (two papers), Bar-Natan-Morrison, Mackaay-Turner-Vaz, Turner, Bar-Natan, Lewark-Lobb, Lewark. Cross-roadmap citations resolved on main and at the open heads of EquivariantGlNLinkHomology and GlNLinkHomologyFunctoriality; no upward or cyclic supply. Automatic checks: only the merge-order listing failed (the roadmap is not in the order yet; the board's to settle). Suggested.lean elaborates with sorry as the only warning; five signatures compared with the README; one-tactic probe closes none of the three theorems. Published versions of the main sources not read (arXiv only).",
+  "text": "f285146abf3215ca"
+ }
+}

@@ -191,3 +191,23 @@ licence_class = "none"
 status = "uncertified"
 version_note = "paywalled; cited by its locator without the text"
 cited_for = ["7.5"]
+
+[[source]]
+id = "lipshitzsarkar2014"
+authors = "Robert Lipshitz, Sucharit Sarkar"
+title = "A refinement of Rasmussen's s-invariant"
+year = 2014
+venue = "Duke Math. J. 163 (2014), no. 5, 923-952"
+doi = "10.1215/00127094-2644466"
+arxiv = "1206.3532v2"
+locator_scheme = "theorem"
+locator = "Proposition 2.6"
+url = "https://arxiv.org/abs/1206.3532v2"
+fetched_from = "https://arxiv.org/pdf/1206.3532v2"
+fetched_at = "2026-12-07T14:04:22Z"
+sha256 = "45adc123192c55f1818c9f47e9d6e3a3105db31c034881a8e05ff3d9d47e7cc0"
+licence_class = "open-repository"
+status = "certified"
+accessed = "2026-12-07"
+version_note = "cited in the numbering of arXiv v2; the published Duke text is paywalled and its numbering was not checked"
+cited_for = ["7.1"]
