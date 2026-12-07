@@ -1,0 +1,16 @@
+{
+ "review": {
+  "status": "accepted",
+  "reviewer": "independent-review-PRREVIEW-HadamardProductsAndDFiniteSeries~1",
+  "head": "a252ab1242a3417b53907ada35e2617551eb4a0d",
+  "pr": 4334,
+  "folder": "HadamardProductsAndDFiniteSeries",
+  "date": "2026-12-07",
+  "findings": 0,
+  "blocking": 0,
+  "corrections": 2,
+  "format_notes": 1,
+  "notes": "Full review. All 13 sampled targets and every headline recomputed (adversarial table with values); the Weierstrass route of 4.2 followed step by step. Suggested.lean elaborates at the pins: 45 sorry warnings, no error, no set_option, no sorried data; one-tactic probe run on Layer 1. Dependency check: 0 problems; no change outside the folder. Cross-roadmap citations resolved on main. Sources: only Flajolet-Sedgewick readable legally (6 of 55 locators verified); Stanley EC1/EC2, Lando, Melczer and Kauers-Paule are listed as not verifiable. Automatic checks: the three import-form checks are real and reported as one format note; the list of Lean names found nowhere is the roadmap's own declarations and was set aside.",
+  "text": "bd67a954e28966b2"
+ }
+}
