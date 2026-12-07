@@ -1,0 +1,28 @@
+{
+ "review": {
+  "status": "accepted",
+  "reviewer": "independent-review-PRREVIEW-GaloisRepresentationsOfUnitaryEigenforms~23",
+  "head": "803f4cc6e124c8af00f8f2d700d3b9bd89753341",
+  "pr": 3533,
+  "folder": "ShortGRH/GaloisRepresentationsOfUnitaryEigenforms",
+  "date": "2026-12-07",
+  "findings": 0,
+  "blocking": 0,
+  "corrections": 1,
+  "format_notes": 1,
+  "notes": "incremental re-review of 6 changed lines since 619b15a: the reworded sentence of 1.2 recomputed (I2, a unipotent block, psi + psi^c at places fixed by conjugation) and read against 4.1, 6.4 (c), 10.2 (c); previous C01 repaired, N01 carried; title and description read against the head and the 313-line change from main (cited roadmaps and Needs lines compared per section, headings, lettered statements, Suggested.lean); one small correction: no stated order with #4629, whose head conflicts in this README (trial merge). No seeded target lies in the changed passage. Automatic checks all passed; depcheck 0 problems; Suggested.lean elaborates with no message.",
+  "text": "6d586f00fc5164b0",
+  "carried": {
+   "from": "803f4cc6e124c8af00f8f2d700d3b9bd89753341",
+   "head": "803f4cc6e124c8af00f8f2d700d3b9bd89753341",
+   "findings": 1,
+   "lines": 0,
+   "folders": [],
+   "corrections": true
+  },
+  "rewrote": {
+   "from": "e05e6ef2c5fb74da",
+   "to": "c3b2604e2e5167b4"
+  }
+ }
+}
