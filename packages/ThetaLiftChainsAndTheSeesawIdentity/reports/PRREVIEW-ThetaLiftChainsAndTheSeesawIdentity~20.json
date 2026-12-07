@@ -1,0 +1,24 @@
+{
+ "review": {
+  "status": "accepted",
+  "reviewer": "independent-review-PRREVIEW-ThetaLiftChainsAndTheSeesawIdentity~20",
+  "head": "619b15aa77493146306c29612be439783245ee4a",
+  "pr": 3533,
+  "folder": "ShortGRH/ThetaLiftChainsAndTheSeesawIdentity",
+  "date": "2026-12-07",
+  "findings": 0,
+  "blocking": 0,
+  "corrections": 1,
+  "format_notes": 3,
+  "notes": "review of the change against main: 102 changed lines since c5393aa. The folder is unchanged since the previously reviewed head 8ccf5b3. Recomputed the changed passages: 2.19 (Bessel subgroup, the function b and the character psi_U = psi(c_Y j b(u)) for general rho and rho = 0, the period of GanGrossPrasadUnitaryGroups 4.1), the origin and supplier of 3.18 against WeilRepresentationsOnBanachSpacesOfData 7.3 (c) and the ShortProof file SeesawIdentity.lean, the remark under 3.20 against SeesawForThetaChains 6.2a-6.2d and CompositeThetaLiftsAndShortForms 4.9 (d), 5.4, and 4.1 (b), (c) (convergence, splitting characters, conjugates, last pair, constant term). 21 supplier sections resolved on main or at this head; six ShortProof pointer declarations located. Seeded sample: the targets lie in untouched text and were not reread against their source files (listed under Not verifiable). Automatic checks all passed; dependency check 0 problems, no UPWARD or CYCLE; Suggested.lean elaborates with no message and declares nothing. One small correction (the description does not mention this folder's change) and three format notes, none blocking; previous remarks not repaired and carried over.",
+  "text": "268bbed560f50225",
+  "carried": {
+   "from": "619b15aa77493146306c29612be439783245ee4a",
+   "head": "619b15aa77493146306c29612be439783245ee4a",
+   "findings": 1,
+   "lines": 0,
+   "folders": [],
+   "corrections": true
+  }
+ }
+}
