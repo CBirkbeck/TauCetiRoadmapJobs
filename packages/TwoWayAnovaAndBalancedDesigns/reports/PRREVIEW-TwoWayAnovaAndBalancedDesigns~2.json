@@ -1,0 +1,16 @@
+{
+ "review": {
+  "status": "accepted",
+  "reviewer": "independent-review-PRREVIEW-TwoWayAnovaAndBalancedDesigns~2",
+  "head": "12135b0127b139b8e0670f7ea4d9f43296820daf",
+  "pr": 4347,
+  "folder": "TwoWayAnovaAndBalancedDesigns",
+  "date": "2026-12-07",
+  "findings": 0,
+  "blocking": 0,
+  "corrections": 0,
+  "format_notes": 1,
+  "notes": "incremental re-review of 84 changed lines since 53224d8: R01 (ownership of Latin squares) repaired and the three small corrections applied; the new citations of GaussianLinearModels 4.1 (first target) and MathematicalStatisticsFoundations 9.5 resolved on main; the reworded Check of 4.2 recomputed (R = tukeySS = 1, denominator 0/0); the Latin-square definitions tested on ZMod 3 squares; dependency check 0 problems; Suggested.lean (unchanged) elaborates with 12 sorry warnings only; automatic checks all passed; pull-request text agrees with the head. Sample targets 1.2, 4.2, 5.1 fall in the changed passages; no source locator could be verified (Oehlert 2000 and Tukey 1949 not readable legally), reported to the human reviewers.",
+  "text": "34935fc89deb0f73"
+ }
+}
