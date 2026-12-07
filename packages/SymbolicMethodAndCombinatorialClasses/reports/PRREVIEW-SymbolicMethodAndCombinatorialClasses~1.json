@@ -1,0 +1,16 @@
+{
+ "review": {
+  "status": "needs_changes",
+  "reviewer": "independent-review-PRREVIEW-SymbolicMethodAndCombinatorialClasses~1",
+  "head": "4a7d67d688e746d2abbc8394f94dc2d13810c5e4",
+  "pr": 4335,
+  "folder": "SymbolicMethodAndCombinatorialClasses",
+  "date": "2026-12-07",
+  "findings": 2,
+  "blocking": 2,
+  "corrections": 2,
+  "format_notes": 3,
+  "notes": "Full review. Findings: R01 (P2) the divisor poset of 1.5 duplicates TauCeti.RamificationIndex at the pinned Tau Ceti; R02 (P2) the Summary headline SET(A) = exp A is statable at the pins and absent from Suggested.lean. Adversarial pass over every statement with all numerical Checks recomputed (brute force for trees, necklaces, triangulations, pattern avoidance, Narayana peaks): no false statement found. Sample: 15 targets; the 8 Flajolet-Sedgewick locators were read at the author's page and match; Stanley EC1, EC2, Catalan Numbers, Bergeron-Labelle-Leroux and Kauers-Paule could not be read legally (listed as not verifiable). Suggested.lean elaborates against the pins with 30 sorry warnings only; dependency check 0 problems; no change outside the folder; 20 cross-roadmap citations resolved; padding and statability probes run on a separate copy. Automatic checks: the import-form and section-header hits are format notes; the undeclared-name hit (a Mathlib name ending in an apostrophe) is set aside as a false positive. Two source misprints recorded in Flajolet-Sedgewick Note VII.26.",
+  "text": "acda910b2eaf57e7"
+ }
+}
