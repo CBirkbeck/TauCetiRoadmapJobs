@@ -1,0 +1,27 @@
+{
+ "review": {
+  "status": "accepted",
+  "reviewer": "independent-review-PRREVIEW-ThetaFunctionsAndUnitsOfCMLattices~11",
+  "head": "619b15aa77493146306c29612be439783245ee4a",
+  "pr": 3533,
+  "folder": "ShortGRH/ThetaFunctionsAndUnitsOfCMLattices",
+  "date": "2026-12-07",
+  "findings": 0,
+  "blocking": 0,
+  "corrections": 2,
+  "format_notes": 0,
+  "notes": "review of the change against main: 114 changed lines since c5393aa. The folder is unchanged since the previous review's head. Every added or rewritten passage recomputed (1.1 degree, 1.6 quartic forms against Mathlib Φ_two and Ψ₂Sq, 3.1 annihilators, 3.5 closure, 4.1 Lubin–Tate reading, 6.4 (f), 6.5 (d), remarks of 4.2, 5.3, 5.4); sampled sections checked where the change falls in them (1.6, 3.1, 4.2, 6.4, 6.5) against MilneCM Thm 9.17, Blake Thm 1.1, Bluher Props. 3.2 and 6.1; four supplier sections resolved on main; record kept (no id removed or retitled); depcheck 0 problems; automatic checks all passed; Suggested.lean elaborates with sorry the only warning. Two small corrections carried over from the previous review, not yet applied (description omits the new supplier EllipticCohomology; 6.5 Needs omits the Tau Ceti density lemma). Kubert–Lang, Shimura 1971, Selberg–Chowla, Siegel, Lubin–Tate not readable.",
+  "text": "268bbed560f50225",
+  "carried": {
+   "from": "619b15aa77493146306c29612be439783245ee4a",
+   "head": "aebdd547ea04357b8928d9110a63e2c05365ef0e",
+   "findings": 2,
+   "lines": 3,
+   "folders": [
+    "ShortGRH/ThetaFunctionsAndUnitsOfCMLattices"
+   ],
+   "corrections": true,
+   "onto": "7dd3a3d3b3fd250b4072e5e71c6fa9a451581af1"
+  }
+ }
+}
