@@ -52,7 +52,7 @@ sha256 = "fd49b1873fc245363d1bae9edcef02c96e3d37c7d6ab8a4c7e1c852e954ab808"
 licence_class = "operator-local"
 status = "certified"
 accessed = "2026-12-07"
-cited_for = ["Layers 2, 8"]
+cited_for = ["Conventions", "Layers 2, 8"]
 
 [[source]]
 id = "K11"
@@ -62,14 +62,14 @@ year = 2011
 venue = "Commutative Algebra: Noetherian and Non-Noetherian Perspectives, Springer 2011, 277-318"
 arxiv = "1004.2135"
 locator_scheme = "theorem"
-locator = "(1.2), (2.1); Examples 3.1, 3.4, 3.14, 3.17; Theorems 3.3, 3.16, 3.26; Section 3 after Remark 3.2; Lemma 4.17; Theorem 6.1; Sections 6, 7"
+locator = "(1.2), (2.1); Examples 3.1, 3.4, 3.14, 3.15, 3.17; Theorems 3.3, 3.16, 3.26; Section 3 after Remark 3.2; Lemma 4.17; Section 5.2 after Theorem 5.10; Theorem 6.1; Section 6"
 url = "https://arxiv.org/abs/1004.2135"
 fetched_at = "2026-12-07T05:41:54Z"
 sha256 = "f6820585b64ea7117f98439a0a5dc2e17db3e765927c1453211d8831ad054c56"
 licence_class = "operator-local"
 status = "certified"
 accessed = "2026-12-07"
-cited_for = ["Layers 1, 2, 5, 7, 8, 9"]
+cited_for = ["Layers 1, 2, 4, 5, 7, 8, 9"]
 
 [[source]]
 id = "K11b"
@@ -96,7 +96,7 @@ year = 2016
 venue = "J. reine angew. Math. 719 (2016), 1-43"
 arxiv = "1304.0194v2"
 locator_scheme = "theorem"
-locator = "Section 2.3; Lemmas 2.17, 2.19; Theorems 2.18, 2.22; Lemma 3.1; Theorem 3.2; Corollary 3.4; Lemma 3.7; Theorem 3.10"
+locator = "Section 1 (conditions (TE1)-(TE3)); Section 2.3; Lemmas 2.17, 2.19; Theorems 2.18, 2.22; Lemma 3.1; Theorem 3.2; Corollary 3.4; Lemma 3.7; Corollaries 3.8, 3.16; Theorem 3.10"
 url = "https://arxiv.org/abs/1304.0194v2"
 fetched_at = "2026-12-07T05:42:14Z"
 sha256 = "0fed8e65c4604a5b98fdc7a29f54f5cae7a3dd6bb7b82346c114f53d7e9b812b"
@@ -113,7 +113,7 @@ year = 2019
 venue = "Israel J. Math. 234 (2019), 927-958"
 arxiv = "1701.05508"
 locator_scheme = "theorem"
-locator = "Section 1.1; Theorems 1.2, 1.3, 1.4, 1.6; Proposition 1.5; Lemma 2.1; Theorems 2.2, 2.3; Lemmas 4.1, 4.6, 4.7; Propositions 4.8, 4.9, 5.2, 5.3, 5.8; Sections 5, 6"
+locator = "Section 1.1; Theorems 1.2, 1.3, 1.4, 1.6; Proposition 1.5; Lemma 2.1; Theorems 2.2, 2.3; Lemmas 4.1, 4.6, 4.7, 5.4; Propositions 4.8, 4.9, 5.2, 5.3, 5.7, 5.8; Sections 5, 6"
 url = "https://arxiv.org/abs/1701.05508"
 fetched_at = "2026-12-07T05:42:55Z"
 sha256 = "e2571cbda3d2920daa1763897ba95ddda46d64ffc7925768160bdc7735ddf7c7"
@@ -130,7 +130,7 @@ year = 2023
 venue = "Trans. Amer. Math. Soc. 376 (2023), 2693-2738"
 arxiv = "1811.04396v5"
 locator_scheme = "theorem"
-locator = "Section 1; Remark 1.11; Proposition 1.14; Theorems 1.10, 1.12; Lemmas 2.2-2.5, 2.8, 2.9, 2.14; Theorem 2.7; Propositions 2.6, 2.13; Corollaries 2.15, 3.6; Theorems 3.4, 3.5; Propositions 3.7-3.9"
+locator = "Section 1; Remark 1.11; Proposition 1.14; Theorems 1.10, 1.12; Lemmas 2.1-2.5, 2.8, 2.9, 2.14; Theorem 2.7; Propositions 2.6, 2.13; Corollaries 2.15, 3.6; Theorems 3.4, 3.5; Propositions 3.7-3.9"
 url = "https://arxiv.org/abs/1811.04396v5"
 fetched_at = "2026-12-07T05:43:13Z"
 sha256 = "387c70933cbc4e61df064b9f7c59f1244f647cfbc838ce589337c9a449815508"
@@ -164,7 +164,7 @@ year = 2005
 venue = "Ann. Scient. Ec. Norm. Sup. 38 (2005), 833-846"
 arxiv = "math/0304159v1"
 locator_scheme = "theorem"
-locator = "Theorem 3.1, Lemma 3.2, Corollary 3.3, Theorem 3.4"
+locator = "Section 3 (absolute inertia field); Theorem 3.1, Lemma 3.2, Corollary 3.3, Theorem 3.4"
 url = "https://arxiv.org/abs/math/0304159v1"
 fetched_at = "2026-12-07T05:43:42Z"
 sha256 = "0fe1b8680513ab583be572bea69e0fe855e5b4c03a417ed1d627db0846ebc49c"
@@ -172,7 +172,7 @@ licence_class = "operator-local"
 status = "certified"
 accessed = "2026-12-07"
 version_note = "Same theorem numbers in the journal text and in arXiv v1."
-cited_for = ["Layers 2, 8"]
+cited_for = ["Conventions", "Layers 2, 8"]
 
 [[source]]
 id = "KK09"
@@ -212,7 +212,7 @@ cited_for = ["Layers 1, 2, 4, 5, 8"]
 
 [[source]]
 id = "BCK"
-authors = "Pablo Cubides Kovacsics; Franz-Viktor Kuhlmann; Anna Blaszczok"
+authors = "Anna Blaszczok; Pablo Cubides Kovacsics; Franz-Viktor Kuhlmann"
 title = "On valuation independence and defectless extensions of valued fields"
 year = 2020
 venue = "J. Algebra 555 (2020), 69-95"
@@ -253,7 +253,7 @@ year = 2021
 venue = "Math. Nachr. 294 (2021), 15-37"
 arxiv = "1907.01859"
 locator_scheme = "theorem"
-locator = "Section 1, Section 2, Theorem 2.1, Proposition 3.3, Theorem 4.1"
+locator = "Section 1, Theorem 2.1, Proposition 3.3, Theorem 4.1"
 url = "https://arxiv.org/abs/1907.01859"
 fetched_at = "2026-12-07T05:44:49Z"
 sha256 = "95729c7923898ef84f94a59e29f9004241a61950f0b70d48d69e64a2194f743c"
@@ -287,13 +287,14 @@ year = 2003
 venue = "Lecture Notes in Math. 1800, Springer 2003"
 arxiv = "math/0201175"
 locator_scheme = "theorem"
-locator = "Proposition 6.3.6, Theorem 6.3.20, Theorem 6.3.28, Definition 6.6.1, Proposition 6.6.2"
+locator = "6.1.15; Proposition 6.3.6, Proposition 6.3.11, Theorem 6.3.20, Theorem 6.3.28, Definition 6.6.1, Proposition 6.6.2, Theorem 6.6.11(iv)"
 url = "https://arxiv.org/abs/math/0201175"
 fetched_at = "2026-12-07T05:46:13Z"
 sha256 = "c4ab39ad5cd3f95f12a4c2f1f100f0c9f91578c6cbe2085a1962d111df8d7dc8"
 licence_class = "operator-local"
 status = "certified"
 accessed = "2026-12-07"
+version_note = "Locators follow the arXiv version math/0201175v3 (the sixth release). Its numbering differs from the printed Lecture Notes volume in places: the valuative characterization of deeply ramified fields is Theorem 6.6.11(iv) of the arXiv version and Theorem 6.6.12(vi) of the book (as Kuhlmann-Rzepka 2023 cites it). The numbering of Section 6.3 in the printed volume was not compared."
 cited_for = ["Layer 7 (7.2, 7.3)"]
 
 [[source]]
@@ -341,8 +342,8 @@ sha256 = "881de575939a2b8b5ed34e0fdc649c8d5c05f115bc9bec1f274fa1ac209d3423"
 licence_class = "operator-local"
 status = "certified"
 accessed = "2026-12-07"
-version_note = "Unpublished draft of the author's book. Theorem 11.12 (the henselization criterion) is the complete written proof the published sources refer to; the design gives its proof route from the degree formula. Other results are cited as written proofs of standard facts."
-cited_for = ["Layers 1, 2, 9"]
+version_note = "Unpublished draft of the author's book. Theorem 11.12 (the henselization criterion) is the complete written proof the published sources refer to; the roadmap gives its proof route from the degree formula. Other results are cited as written proofs of standard facts."
+cited_for = ["Layers 1, 2"]
 
 [[source]]
 id = "Endler72"
