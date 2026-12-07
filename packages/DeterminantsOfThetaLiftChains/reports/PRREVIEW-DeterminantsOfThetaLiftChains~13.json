@@ -1,0 +1,30 @@
+{
+ "review": {
+  "status": "accepted",
+  "reviewer": "independent-review-PRREVIEW-DeterminantsOfThetaLiftChains~13",
+  "head": "258028239ccccc89fcb1979ca95814ce3b0d785d",
+  "pr": 3533,
+  "folder": "ShortGRH/DeterminantsOfThetaLiftChains",
+  "date": "2026-12-07",
+  "findings": 0,
+  "blocking": 0,
+  "corrections": 1,
+  "format_notes": 1,
+  "notes": "incremental re-review of 27 changed lines since a182f34: the added supplier contracts (25 sections of three family roadmaps, each opened and matched to a Needs line here; five Mathlib declarations opened at the pin, normDet_sq and the Gram determinant computed on two maps, Fubini's hypothesis tested on a non-integrable function); the pull request's title and description read against this head, nothing contradicted; previous C01 repaired, C02 partly repaired (carried as C01), N01 carried. Automatic checks all passed; depcheck 0 problems; Suggested.lean elaborates with no output (no declarations). The seeded sample's sections are untouched.",
+  "text": "6d586f00fc5164b0",
+  "carried": {
+   "from": "258028239ccccc89fcb1979ca95814ce3b0d785d",
+   "head": "803f4cc6e124c8af00f8f2d700d3b9bd89753341",
+   "findings": 1,
+   "lines": 9,
+   "folders": [
+    "ShortGRH/DeterminantsOfThetaLiftChains"
+   ],
+   "corrections": true
+  },
+  "rewrote": {
+   "from": "9f4b09cb796c515b",
+   "to": "6d586f00fc5164b0"
+  }
+ }
+}
