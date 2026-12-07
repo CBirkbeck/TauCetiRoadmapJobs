@@ -2,7 +2,7 @@
 
 Reviewers, red-team passes and errata jobs record every mistake they find in a source while checking a roadmap's locators: misprints (slips whose intended meaning is clear), errors (a false statement or proof step) and gaps (a step the source does not justify), each with the roadmap, the board pull request or errata job and the head that reported it. Collected by the board sync from the `## Source issues` sections of review, red-team and errata comments; the data is in `errata/source-issues.json`.
 
-14842 mistakes recorded on the board: 8374 misprints, 3890 errors, 2078 gaps, 500 unparsed bullets.
+14844 mistakes recorded on the board: 8376 misprints, 3890 errors, 2078 gaps, 500 unparsed bullets.
 Errata jobs have read the cited sources of 60 roadmaps; in those of 2 they found no mistake.
 The explorer's register (to 2026-10-21) holds 15335 more, kept in `errata/explorer/`: 1525 awaiting review, 13582 confirmed, 228 rejected.
 
@@ -600,6 +600,10 @@ The explorer's register (to 2026-10-21) holds 15335 more, kept in `errata/explor
 - **Misprint** at §5.4, Corollary, printed page 17: the source says R = T ∗ G with R the base ring; it should be T = R ∗ G; affects nothing. Found by LocallyAnalyticDistributionsPartII (#13471 at 323266a, 2026-11-13, claude fable).
 - **Misprint** at §5.4, proof of the Lemma, printed p. 17: the source says the inverse extracts the inverse-label coefficient alone; it should be extract the identity coefficient after multiplication, including the cocycle; affects the proof. Found by LocallyAnalyticDistributionsPartII (#13471 at 5ea3fc5, 2026-11-13, codex gpt-6-astra).
 - **Misprint** at §5.4, proof of the Lemma, printed page 17: the source says the inverse map takes the coefficient at the inverse group element; it should be multiply by the twisting cocycle; affects the proof. Found by LocallyAnalyticDistributionsPartII (#13471 at 323266a, 2026-11-13, claude fable).
+
+## ABCLNP26
+
+- **Misprint** at Proposition 3.2 (arXiv v1): the source says the bijection is onto the finite-dimensional subspaces linear over the field `F`; it should be the `𝔽_q`-linear subspaces, as its own proof sketch uses; affects nothing. Found by AdditivePolynomialsAndWoundUnipotentGroups (#26615 at f73e461, 2026-12-07, claude fable).
 
 ## Abe, arXiv preprint v1
 
@@ -13590,6 +13594,10 @@ The explorer's register (to 2026-10-21) holds 15335 more, kept in `errata/explor
 - **Misprint** at §3, printed p.5: the source says the penultimate lower-central term of the size-m group is trivial; it should be the corner subgroup, with the next term trivial; affects a stated result. Found by ProfiniteCohomologyPartII (#2203 at f88d25f, 2026-10-29, codex gpt-6-astra).
 - **Error** at §3, printed page 5: the source says `γ_{n−1}(UT_n(𝔽_p))` is trivial; it should be `γ_{n−1}` is the corner subgroup of order `p` and `γ_n` is trivial; affects nothing. Found by ProfiniteCohomologyPartII (#2203 at adfb460, 2026-10-26, claude fable).
 - **Error** at §3, printed page 5 (lines 164–165): the source says `γ_{n−1}(UT_n(𝔽_p))` is trivial; it should be `γ_n`, since `γ_{n−1}` is the corner subgroup; affects nothing. Found by ProfiniteCohomologyPartII (#2203 at adfb460, 2026-10-26, claude fable).
+
+## Mil15
+
+- **Misprint** at Proposition 15.52 and the proof of Theorem 15.46 (notes v2.00, pp. 264–265): the source says "commutative commutative" and writes modules over `k[M]`; it should be one "commutative" and `k[F]`; affects nothing. Found by AdditivePolynomialsAndWoundUnipotentGroups (#26615 at f73e461, 2026-12-07, claude fable).
 
 ## Miller–Sturmfels
 
