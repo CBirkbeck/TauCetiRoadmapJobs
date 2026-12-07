@@ -530,13 +530,14 @@ when `I ⊆ P` the field `κ(P)` gives `IV = 0` and forces `r ∈ P`. *Needs:* �
 
 Let `R` be a domain, `v` a valuation of its fraction field nonnegative on `R`, and `I` an ideal on which
 `v` attains its minimum `v(I)` (always when `I` is finitely generated or `v` is discrete). Then
-`v(Iⁿ) = n·v(I)` and `v` attains its minimum on `Ī`, with `v(Ī) = v(I)` (HS Definition 6.8.9,
-Proposition 6.8.10). Route: from `rⁿ = −Σ aᵢrⁿ⁻ⁱ`, `n·v(r) ≥ min(i·v(I) + (n − i)v(r))`, so
+`v(Iⁿ) = n·v(I)` for every `n ≥ 1`, and `v` attains its minimum on `Ī`, with `v(Ī) = v(I)` (HS Definition
+6.8.9, Proposition 6.8.10). Route: from `rⁿ = −Σ aᵢrⁿ⁻ⁱ`, `n·v(r) ≥ min(i·v(I) + (n − i)v(r))`, so
 `v(r) ≥ v(I)` for some `i > 0`. *Needs:* base §1.1; Mathlib `Valuation`.
 
 **Checks.**
 
-- `I = 0`: `v(0) = ∞` and `0̄ = 0` in a domain.
+- `I = 0`: `v(0) = ∞` and `0̄ = 0` in a domain; at `n = 0`, `v(I⁰) = v(R) = 0` while `0·∞` has no value,
+  so the power formula is stated for `n ≥ 1`.
 - `I = (x², y²)`, `v` the `(x, y)`-adic order: `v(I) = 2 = v(Ī)`, attained at `xy ∈ Ī ∖ I`.
 
 ### 7.5 Consequences of the valuative criterion
@@ -559,14 +560,16 @@ Route. (a): for `r ∉ Ī` the base's §1.5 gives a minimal prime `P` with the i
 closure of `I(R/P)`. If `R/P` is not a field, (d) of §7.3 for the local domain `R/P` gives a discrete
 valuation ring `V` centred on `m` with `r ∉ IV`, and then `r ∉ (I + mⁿ)V` once `n·v(m) > v(r)`; if `R/P`
 is a field, `m = P` is minimal, `R` is Artinian and `mⁿ = 0` for large `n`. (b): a valuation ring `V` has
-`IV = aᵢV` for some `i`; then (a) of §7.3. (c): for `P = (Iⁿ)‾ : x` with `P` of positive height after localizing, either `Ix ⊄ (Iⁿ⁺¹)‾` and `P` is
-associated to `(Iⁿ⁺¹)‾`, or `x ∈ (Iⁿ)‾` by (b) modulo each minimal prime and the base's §1.5. (d): if
-`r ∈ Ī`, `I` is a reduction of `I + (r)` (HS Proposition 1.1.7); conversely compare values on discrete
-valuation rings. (e): choose `c = d + e` with `d ∈ Iⁿ` outside the minimal primes not containing `I`
-and `e` killing a power of the intersection of the others; conversely `v(c) ≥ m(v(I) − v(r))` for
-infinitely many `m`. (f): `a/b` in every valuation ring means `a ∈ (b)‾` by §7.3 (d), and dividing an
-equation by `bⁿ`. *Needs:* §§5.2, 7.1–7.4; base §1.5; Mathlib `associatedPrimes`,
-`iInf_valuationSubring_superset`.
+`IV = aᵢV` for some `i`; then (a) of §7.3. (c): for `n = 0` the left side is empty. For `n ≥ 1` and
+`P = (Iⁿ)‾ : x`, localize at `P`. If `P` is a minimal prime, it contains `I`, so it is minimal over
+`(Iⁿ⁺¹)‾` and associated to it. If `P` has positive height, either `Ix ⊄ (Iⁿ⁺¹)‾` and `P` is associated to
+`(Iⁿ⁺¹)‾`, or else `x ∈ (Iⁿ)‾` by (b) modulo each minimal prime and the base's §1.5, which `P ≠ R`
+excludes. (d): if `r ∈ Ī`, `I` is a reduction of `I + (r)` (HS Proposition 1.1.7); conversely compare
+values on discrete valuation rings. (e): choose `c = d + e` with `d ∈ Iⁿ` outside the minimal primes not
+containing `I` and `e` killing a power of the intersection of the others; conversely
+`v(c) ≥ m(v(I) − v(r))` for infinitely many `m`. (f): `a/b` in every valuation ring means `a ∈ (b)‾` by
+§7.3 (d), and dividing an equation by `bⁿ`. *Needs:* §§5.2, 7.1–7.4; base §1.5; Mathlib
+`associatedPrimes`, `iInf_valuationSubring_superset`.
 
 **Checks.**
 
@@ -578,15 +581,15 @@ equation by `bⁿ`. *Needs:* §§5.2, 7.1–7.4; base §1.5; Mathlib `associated
 
 ### 7.6 The asymptotic Samuel function
 
-For a ring `R`, an ideal `I` and `x ∈ R`, the sequence `ord_I(xⁿ)/n` converges in `[0, ∞]` to its
-supremum `v̄_I(x)` (Lejeune-Jalabert–Teissier, Lemme 0.2.1, Remarque 0.2.2, Définition 0.2.3; for
-Noetherian `R`, HS Lemma 6.9.2 and Definition 6.9.3). Prove the laws `v̄_I(xᵏ) = k·v̄_I(x)`,
+For a ring `R`, an ideal `I` and `x ∈ R`, the sequence `ord_I(xⁿ)/n`, `n ≥ 1`, converges in `[0, ∞]` to
+its supremum `v̄_I(x)` (Lejeune-Jalabert–Teissier, Lemme 0.2.1, Remarque 0.2.2, Définition 0.2.3; for
+Noetherian `R`, HS Lemma 6.9.2 and Definition 6.9.3). Prove the laws `v̄_I(xᵏ) = k·v̄_I(x)` for `k ≥ 1`,
 `v̄_I(xy) ≥ v̄_I(x) + v̄_I(y)`, `v̄_I ≥ ord_I`, and `v̄_I = ∞` when `I = R`. For a Noetherian ring `R`,
 `r ∈ R` and `c ∈ ℕ`: `r ∈ (I^c)‾` exactly when `v̄_I(r) ≥ c` (HS Corollary 6.9.1 with Lemma 6.9.2; for
 `r = 0` both sides hold). Route: `ord_I` is superadditive, `ord_I(x^{i+j}) ≥ ord_I(xⁱ) + ord_I(xʲ)`, so
-the limit exists and is the supremum (Fekete). For the criterion: if `r ∈ (I^c)‾`, `rᵐ ∈ (I^c)ᵐ⁻ⁿ⁺¹`
-for large `m` (base §1.3); conversely compare with discrete valuations and apply §7.3 (c). *Needs:*
-§7.3; base §1.3; Mathlib `ENNReal`, `Filter.Tendsto`.
+the limit exists and is the supremum (Fekete). For the criterion: if `r ∈ (I^c)‾`, `rᵐ ∈ (I^c)ᵐ⁻ⁿ⁺¹` for
+large `m` (base §1.3); conversely compare with discrete valuations and apply §7.3 (c). *Needs:* §7.3; base
+§1.3; Mathlib `ENNReal`, `Filter.Tendsto`.
 
 **Checks.**
 
@@ -595,7 +598,8 @@ for large `m` (base §1.3); conversely compare with discrete valuations and appl
 - Without the Noetherian hypothesis `v̄_I` can be irrational: in the monoid algebra `ℤ[X^{ℝ≥0}]` with
   `I = (X)`, `ord_I(X^λ) = ⌊λ⌋` and `v̄_I(X^λ) = λ` (Lejeune-Jalabert–Teissier, Exemple 0.2.4).
   For Noetherian rings the values are rational (§12.3).
-- A nilpotent `x` has `v̄_I(x) = ∞` and lies in every `(I^c)‾`.
+- A nilpotent `x` has `v̄_I(x) = ∞` and lies in every `(I^c)‾`; for proper `I`, `v̄_I(x⁰) = v̄_I(1) = 0`,
+  since `ord_I(1) = 0`, so the power law is stated for `k ≥ 1`.
 
 ### Examples
 
@@ -680,13 +684,16 @@ of `F_I` come from those of `R[It]`. *Needs:* §8.1; GroebnerGeometry §4.2; bas
 ### 8.3 Graded Noether normalization
 
 Let `k` be a field and `A` a finitely generated `ℕ`-graded `k`-algebra with `A₀ = k`. There are
-algebraically independent homogeneous elements `x₁, …, x_m` of one common degree such that `A` is
-integral over `k[x₁, …, x_m]`, and `m = dim A`; if `k` is infinite and `A` is generated in degree one, the
-`xᵢ` may be taken in degree one (HS Theorem 4.2.3). Route (HS): choose homogeneous `xᵢ` successively
-avoiding the minimal primes over `(x₁, …, x_{i−1})` (homogeneous prime avoidance, HS Theorem A.1.3, the
-associated primes of a graded module being graded, HS Corollary A.3.2), raise them to a common degree;
-the irrelevant ideal is then integral over `(x₁, …, x_m)`, so `A` is integral over `k[x]`, and the
-dimension count over a field (Tau Ceti `TauCeti.ringKrullDim_eq_of_isIntegral_of_faithfulSMul`, Mathlib
+algebraically independent homogeneous elements `x₁, …, x_m` of one common degree such that `A` is integral
+over `k[x₁, …, x_m]`, and `m = dim A`; if `k` is infinite and `A` is generated in degree one, the `xᵢ` may
+be taken in degree one (HS Theorem 4.2.3). Route: choose homogeneous `xᵢ` of positive degree successively
+avoiding the minimal primes over `(x₁, …, x_{i−1})`, as long as possible (homogeneous prime avoidance, HS
+Theorem A.1.3, the associated primes of a graded module being graded, HS Corollary A.3.2), and raise them
+to a common degree; the irrelevant ideal is then the radical of `(x₁, …, x_m)` (a minimal prime over it
+other than the irrelevant ideal would let the sequence continue), so `A/(x₁, …, x_m)` is
+finite-dimensional over `k`, and lifts of a homogeneous `k`-basis of it generate `A` as a `k[x]`-module,
+by induction on the degree (the graded Nakayama lemma). So `A` is integral over `k[x]`, and the dimension
+count over a field (Tau Ceti `TauCeti.ringKrullDim_eq_of_isIntegral_of_faithfulSMul`, Mathlib
 `MvPolynomial.ringKrullDim_of_isNoetherianRing_of_finite`) forces independence. For infinite `k`, the
 linear Noether normalization of SchemeAndStackFoundations §0.7a. *Needs:* Mathlib `GradedAlgebra`,
 `HomogeneousIdeal`, `associatedPrimes`; Tau Ceti `TauCeti.ringKrullDim_eq_of_isIntegral_of_faithfulSMul`;
@@ -698,6 +705,10 @@ SchemeAndStackFoundations §0.7a.
   three linear forms divides `XY(X + Y)`, so `A/(x₁)` is infinite), but `x₁ = X² + XY + Y²` works: it is
   irreducible over `𝔽₂` and coprime to `XY(X + Y)`.
 - `A = k`: `m = 0` and the empty family.
+- `A = k[X, Y]` with `deg X = 1`, `deg Y = 2`: the elements `X`, `Y` raised to the common degree two give
+  `X²`, `Y`, and `A = k[X², Y] ⊕ X·k[X², Y]` is finite over `k[X², Y]` with `A/(X², Y) = k ⊕ kX`; but the
+  irrelevant ideal `(X, Y)` is not integral over `(X², Y)`, since the image of `X` in `k[X] = A/(Y)` is not
+  in `(X²)`, which is integrally closed by §5.4 (a). Only the radicals agree.
 
 ### Examples
 
@@ -736,7 +747,7 @@ Lemma 8.1.4, Proposition 8.1.5, Proposition 8.1.7, Lemma 8.1.8, Lemma 8.1.10):
 Route. HS's: (b) the chain `J : I ⊆ JI : I² ⊆ ⋯` stabilizes in a Noetherian ring and its stable value is
 `R` locally; (d) by the base's §§1.3, 1.5 for the finitely generated `I`; (e) from
 `(a₁ᵐ, …, a_kᵐ)J^{(k−1)(m−1)} = J^{(m−1)k+1}` and (a); (g) Nakayama's lemma. *Needs:* base §§1.1, 1.3,
-1.5; Mathlib `Submodule.eq_bot_of_le_smul_of_le_jacobson_bot` (Nakayama), `Module.FaithfullyFlat`.
+1.5; Mathlib `Submodule.eq_bot_of_le_smul_of_le_jacobson` (Nakayama), `Module.FaithfullyFlat`.
 
 **Checks.**
 
@@ -907,9 +918,9 @@ Let `R` be a Noetherian domain with fraction field `K` and integral closure `R̄
 - (a) for a Noetherian local domain `(R, m)` with completion `R̂` and `T` the integral closure of
   `R̂_red` in its total ring of fractions `L`: `K ⊆ L` and `T ∩ K = R̄` (HS Proposition 4.7.3, local
   domain case);
-- (b) over each prime `P` of `R` lie only finitely many primes of `R̄`, indeed of any subring of the
-  integral closure of `R` in a finite extension of `K`; for `R̄` itself their number is at most the number
-  of minimal primes of the completion of `R_P` (HS Proposition 4.8.2);
+- (b) over each prime `P` of `R` lie only finitely many primes of `R̄`, indeed of any ring between `R` and
+  the integral closure of `R` in a finite extension of `K`; for `R̄` itself their number is at most the
+  number of minimal primes of the completion of `R_P` (HS Proposition 4.8.2);
 - (c) for every prime `Q` of `R̄` there are a finitely generated `R`-subalgebra `C ⊆ R̄` and a prime `P` of
   `C` such that `Q` is the only prime of `R̄` over `P`; then `ht P = ht Q` and `R̄_Q` is the integral
   closure of `C_P` (HS Lemma 4.8.4);
@@ -957,9 +968,10 @@ finitely many height-one primes (HS Definition 4.10.1). Prove:
   primes (HS Proposition 4.10.3);
 - (c) an integrally closed Noetherian domain is a Krull domain (HS Proposition 4.10.4; the intersection
   property is LogicAndDefinabilityInNumberTheoryPartII §6.3);
-- (d) for a Krull domain `R` whose height-one localizations form a family `S` as in the definition, and a
-  multiplicative set `W`, `W⁻¹R` is the intersection of the members of `S` in which `W` consists of units
-  (HS Exercise 4.30, added in the errata);
+- (d) for a Krull domain `R` with fraction field `K` whose height-one localizations form a family `S` as in
+  the definition, and a multiplicative set `W` not containing `0`, `W⁻¹R ⊆ K` is the intersection of the
+  members of `S` in which `W` consists of units, the empty intersection being `K` (HS Exercise 4.30, added
+  in the errata; for `0 ∈ W`, `W⁻¹R` is the zero ring);
 - (e) (Mori–Nagata) the integral closure of a reduced Noetherian ring in its total ring of fractions is a
   finite product of Krull domains, one for each minimal prime (HS Theorem 4.10.5, with the errata's
   corrected proof).
@@ -1004,8 +1016,9 @@ B.4.4, Lemmas B.4.5, B.4.6, B.4.7, Theorem B.4.8):
   equidimensional Noetherian domain satisfies the dimension formula.
 
 DeformationAndDerivedPatchingAlgebra §3.13's *formally unmixed* rings (every associated prime of the
-completion, embedded ones included, has full dimension) are formally equidimensional: prove this
-comparison, and that the converse fails. No second unmixedness predicate is defined here.
+completion, embedded ones included, has full dimension) are formally equidimensional: that section's API
+includes the implication to equidimensionality after completion. Prove here that the converse fails. No
+second unmixedness predicate is defined here.
 
 Route. (a): `R̂/PR̂` is the completion of `R/P`; primes of `R̂` minimal over `PR̂` have height `ht P` (flat
 going down, Mathlib's `Ideal.height_eq_height_add_of_liesOver_of_hasGoingDown`), and `R̂` is catenary
@@ -1353,19 +1366,23 @@ Definition 9.3.1). Prove:
   finitely generated `R`-algebra `S` between `R` and `V`: if `V` is divisorial with respect to `R`, it is
   divisorial with respect to `S`, and conversely when the dimension formula holds between `R` and `S`
   (HS Lemma 9.3.3);
-- (c) for a Noetherian ring `R`, an ideal `I` and a Rees valuation ring `V` of `I` with centre `P`, there are
-  a minimal prime `q` of the completion of `R_P` and a Rees valuation ring `W` of `I` there, on the domain
-  `(R_P)^/q`, contracting to `V`; for every such `q`, `trdeg_{κ(P)} κ(V) = dim (R_P)^/q − 1`; so if `R_P` is
-  formally equidimensional, `trdeg_{κ(P)} κ(V) = ht P − 1`, and for a domain `R`, `V` is divisorial (HS
-  Proposition 10.4.3);
+- (c) for a Noetherian ring `R`, an ideal `I` in no minimal prime and a Rees valuation ring `V` of `I` with
+  centre `P`, there are a minimal prime `q` of the completion of `R_P` and a Rees valuation ring `W` of `I`
+  there, on the domain `(R_P)^/q`, contracting to `V`; for every such `q`,
+  `trdeg_{κ(P)} κ(V) = dim (R_P)^/q − 1`; so if `R_P` is formally equidimensional,
+  `trdeg_{κ(P)} κ(V) = ht P − 1`, and for a domain `R`, `V` is divisorial (HS Proposition 10.4.3, stated
+  there for every ideal and corrected here: the uniqueness of §12.1 (c) that the argument uses needs `I`
+  outside the minimal primes);
 - (d) every divisorial valuation ring with respect to a Noetherian local domain is a Rees valuation ring
   of some ideal primary to its centre (HS Proposition 10.4.4).
 
 Route. (a): choose `x, x₂, …, x_d` in `P` with the `xᵢ/x` units of `V` independent in `κ(V)`; `V` is the
-localization of the Krull domain `S̄`, `S = R[I/x]`, at a height-one prime by Cohen's dimension
-inequality (§8.1 (b), §10.2); with §11.3, `S̄` is finitely generated. (b): §8.1. (c): base §1.6, uniqueness
-§12.1 (c), §11.3 and §12.5 (c) on `(R_P)^/q`. (d): the construction of (a) with `I` between `(x, x₂, …, x_d)`
-and `(x, x₂, …, x_d) + Pⁿ`, and §12.2 (b). *Needs:* §§8.1, 10.2, 11.3, 12.1, 12.2, 12.5; base §1.6.
+localization of the Krull domain `S̄`, `S = R[I/x]`, at a height-one prime by Cohen's dimension inequality
+(§8.1 (b), §10.2); with §11.3, `S̄` is finitely generated. (b): §8.1. (c): the minimal primes of the
+completion contract to minimal primes of `R_P` (flat going down), so `I` extends into none of them; then
+base §1.6, uniqueness §12.1 (c), §11.3 and §12.5 (c) on `(R_P)^/q`. (d): the construction of (a) with `I`
+between `(x, x₂, …, x_d)` and `(x, x₂, …, x_d) + Pⁿ`, and §12.2 (b). *Needs:* §§8.1, 10.2, 11.3, 12.1,
+12.2, 12.5; base §1.6.
 
 **Checks.**
 
@@ -1373,8 +1390,10 @@ and `(x, x₂, …, x_d) + Pⁿ`, and §12.2 (b). *Needs:* §§8.1, 10.2, 11.3, 
   is divisorial, the Rees valuation of `(x, y)`.
 - The valuation of `k(x, y)` induced by `k[x, y] → k[[t]]`, `x ↦ t`, `y ↦` a power series transcendental
   over `k(t)`, is discrete with centre `(x, y)` and residue field `k`, of transcendence degree `0 ≠ 1`: not
-  divisorial (HS Example 6.7.3), hence by (c) not a Rees valuation of any ideal of the regular local ring
-  `k[x, y]_{(x, y)}`.
+  divisorial (HS Example 6.7.3), hence by (c) not a Rees valuation of any nonzero ideal of the regular
+  local ring `k[x, y]_{(x, y)}`, whose completion `k[[x, y]]` is a domain. It is a Rees valuation ring of
+  the zero ideal (§12.1's second Check), where (c) would give `trdeg_k κ(V) = 2 − 1 = 1`: this is why (c)
+  assumes `I` in no minimal prime.
 
 ### 12.8 Products and polynomial extensions
 
@@ -1411,9 +1430,12 @@ Let `k` be a field and `I` a nonzero monomial ideal of `k[X₁, …, X_d]`. For 
 namely the `v_w` for the facets of the Newton polyhedron of `I` not contained in a coordinate hyperplane:
 such a facet has a supporting equation `w·b = c` with `w` the primitive nonnegative integral normal and
 `c > 0`, and then `v_w(I) = c` (HS Theorem 10.3.5, as corrected by the remark after it: the facets in
-coordinate hyperplanes give no Rees valuation). Route: the charts `R[I/aⱼ]`, `aⱼ` monomial generators,
-are `ℤ^d`-graded monomial algebras whose normalizations are monomial (§6.4), so §12.2 (b) gives monomial
-valuations, and §12.1 (c) identifies them with the facets. *Needs:* §§6.4, 12.1, 12.2.
+coordinate hyperplanes give no Rees valuation). Route: the charts `R[I/aⱼ]`, `aⱼ` monomial generators, are
+`ℤ^d`-graded monomial subalgebras of the Laurent polynomial ring `k[X₁^{±1}, …, X_d^{±1}]`, an integrally
+closed domain with the same fraction field, so their normalizations are their integral closures there,
+monomial by the graded integral closure of §6.1 (for the `ℤ^d`-grading); so §12.2 (b) gives monomial
+valuations, and §12.1 (c) identifies them with the facets of the Newton polyhedron of §6.4. *Needs:*
+§§6.1, 6.4, 12.1, 12.2.
 
 **Checks.**
 
@@ -1662,7 +1684,7 @@ TorsionCohomologyInfrastructure §0.7 uses the closure of `IS` in a finite algeb
   `Ideal.height_eq_height_add_of_liesOver_of_hasGoingDown` (`Mathlib/RingTheory/Ideal/KrullsHeightTheorem.lean`);
   `ringKrullDim`; `Algebra.trdeg`; `associatedPrimes`; `minimalPrimes`; `Submodule.spanFinrank`;
   `AdicCompletion`; `Module.FaithfullyFlat`; `Matrix.adjugate_mul`, `Matrix.det_vandermonde`;
-  `Submodule.eq_bot_of_le_smul_of_le_jacobson_bot` (Nakayama).
+  `Submodule.eq_bot_of_le_smul_of_le_jacobson` (Nakayama).
 
 ### From Tau Ceti (pinned at `2fd255d`)
 
