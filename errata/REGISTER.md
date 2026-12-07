@@ -2,7 +2,7 @@
 
 Reviewers, red-team passes and errata jobs record every mistake they find in a source while checking a roadmap's locators: misprints (slips whose intended meaning is clear), errors (a false statement or proof step) and gaps (a step the source does not justify), each with the roadmap, the board pull request or errata job and the head that reported it. Collected by the board sync from the `## Source issues` sections of review, red-team and errata comments; the data is in `errata/source-issues.json`.
 
-14814 mistakes recorded on the board: 8371 misprints, 3872 errors, 2073 gaps, 498 unparsed bullets.
+14822 mistakes recorded on the board: 8371 misprints, 3878 errors, 2075 gaps, 498 unparsed bullets.
 Errata jobs have read the cited sources of 60 roadmaps; in those of 2 they found no mistake.
 The explorer's register (to 2026-10-21) holds 15335 more, kept in `errata/explorer/`: 1525 awaiting review, 13582 confirmed, 228 rejected.
 
@@ -10717,6 +10717,17 @@ The explorer's register (to 2026-10-21) holds 15335 more, kept in `errata/explor
 
 - **Misprint** at proof of Corollary 4.2.9, part (2), p. 246: the source says the displayed base change between the finite-rank model and the original scheme points the wrong way; it should be show X as the base change X₀ ×_{A₀} A of the model along A₀ → A, a Cartesian square over A; affects the proof. Found by  (? at , 2026-10-23, backfill from earlier reviews (claude opus)).
 - **Misprint** at §3.5, proof of Proposition 3.5.6, p. 204: the source says the parenthetical example takes the auxiliary valuation ring to be the completion of k(x)⁺, whose fraction field need not be algebraically closed; it should be the completion of C⁺ for a chosen geometric point over x; affects the proof. Found by  (? at , 2026-10-23, backfill from earlier reviews (claude opus)).
+
+## huneke-swanson
+
+- **Error** at Corollary 10.2.4: the source says the union of the associated primes of the closures of powers equals the set of Rees centres for any ideal; it should be assume the ideal in no minimal prime; affects a stated result. Found by IntegralClosureOfIdealsAndReductionsPartII (#26548 at b65af02, 2026-12-07, claude fable).
+- **Gap** at Corollary 11.3.2: the source says the multiplicities of the localizations of the larger ideal are compared at the minimal primes; it should be assume the larger ideal inside the radical of the smaller; affects a stated result. Found by IntegralClosureOfIdealsAndReductionsPartII (#26548 at b65af02, 2026-12-07, claude fable).
+- **Error** at Proposition 5.1.6 and Corollaries 8.3.9, 8.4.3: the source says the spread is at most the dimension for any ideal; it should be for proper ideals (the unit ideal of a field has spread one); affects a stated result. Found by IntegralClosureOfIdealsAndReductionsPartII (#26548 at b65af02, 2026-12-07, claude fable).
+- **Error** at Proposition 5.2.4, p. 102: the source says the formula for the closure of the Rees algebra in its total ring of fractions holds for any ring; it should be for domains (it fails for `k[ε]/(ε²)`, `I = 0`); affects a stated result. Found by IntegralClosureOfIdealsAndReductionsPartII (#26548 at b65af02, 2026-12-07, claude fable).
+- **Error** at Theorem 10.2.2 (1): the source says every ideal of a Noetherian ring has Rees valuations, using any discrete valuation ring for the zero ideal; it should be restricted to ideals in no minimal prime that is maximal; affects a stated result. Found by IntegralClosureOfIdealsAndReductionsPartII (#26548 at b65af02, 2026-12-07, claude fable).
+- **Gap** at Theorem 11.3.1, proof, p. 232: the source says the extended Rees algebra is integrally closed after reducing to a complete domain and normal ideals; it should be first pass to the normalization of the domain; affects the proof. Found by IntegralClosureOfIdealsAndReductionsPartII (#26548 at b65af02, 2026-12-07, claude fable).
+- **Error** at Theorem 5.4.6, Proposition 5.4.7 and Theorem 10.4.2: the source says spread equal to dimension makes the maximal ideal associated, for any ideal; it should be exclude the unit ideal (a discrete valuation ring refutes it); affects a stated result. Found by IntegralClosureOfIdealsAndReductionsPartII (#26548 at b65af02, 2026-12-07, claude fable).
+- **Error** at Theorem 6.8.3 (3) and Proposition 6.8.4: the source says discrete valuation rings of rank one suffice in the Noetherian case; it should be also admit the residue field when `R/P` is a field, or exclude fields; affects a stated result. Found by IntegralClosureOfIdealsAndReductionsPartII (#26548 at b65af02, 2026-12-07, claude fable).
 
 ## HUNEKELYUBEZNIK
 
