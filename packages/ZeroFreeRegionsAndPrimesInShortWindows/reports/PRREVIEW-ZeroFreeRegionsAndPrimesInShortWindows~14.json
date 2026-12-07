@@ -1,0 +1,16 @@
+{
+ "review": {
+  "status": "accepted",
+  "reviewer": "independent-review-PRREVIEW-ZeroFreeRegionsAndPrimesInShortWindows~14",
+  "head": "35b48f99bbf44b95588a01fff5c00b04be913be5",
+  "pr": 4687,
+  "folder": "ShortGRH/ZeroFreeRegionsAndPrimesInShortWindows",
+  "date": "2026-12-07",
+  "findings": 0,
+  "blocking": 0,
+  "corrections": 1,
+  "format_notes": 0,
+  "notes": "review of the change against main: 2 changed lines since 0a7d567. Checked: the re-pointed citation of LFunctions §§5.5, 6.13 (Mellin representation on Re s > 1) against LFunctions at this head, at the merge base and at the seven stacked open heads; HalfIntegralWeightModularForms §4.1 on main; 3.2 (a)-(e) and 4.4 (c) recomputed for chi mod 4, the even quadratic and the odd quartic character mod 5; the description against the head; overlaps with open revisions (none dropped, #3533 merges cleanly). Sample: 3.2 and 4.4 fall in the change; Montgomery-Vaughan and Davenport not legally readable. Automatic checks all passed; depcheck 0 problems; Suggested.lean unchanged, elaborates with six sorry warnings only. One small correction on untouched text (4.4 (c) and LFunctions §6.8 heckeMellinTotal_inv).",
+  "text": "44af7aadbd2b64ca"
+ }
+}
