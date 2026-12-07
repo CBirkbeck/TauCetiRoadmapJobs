@@ -1,0 +1,16 @@
+{
+ "review": {
+  "status": "accepted",
+  "reviewer": "independent-review-PRREVIEW-GraphDirectedSystemsAndSchiefsTheorem~4",
+  "head": "c4c811bee00bbe7aed40e23f727fec623358a800",
+  "pr": 3908,
+  "folder": "GraphDirectedSystemsAndSchiefsTheorem",
+  "date": "2026-12-07",
+  "findings": 0,
+  "blocking": 0,
+  "corrections": 1,
+  "format_notes": 1,
+  "notes": "incremental re-review of 106 changed lines since 68557c2. Previous R01 (3.2 unowned) repaired: 3.2 is a target with statement, route, Needs and a Lean theorem; previous C01 and N01 repaired. Checked: the 3.2 statement against Mauldin-Williams Theorem 1 (p. 812) and its proof; the six Checks of 3.2 recomputed, including the exhaustive enumeration (5 maps, 8578 systems: 6356 with exactly one attractor, 2222 with none); five Mathlib declarations and two instances by #check at the pin; Suggested.lean elaborates with 8 sorry warnings only, signature equal to the README, one-tactic probe closes nothing; duplication search for graph-directed systems (only FractalGeometry's Scope, as outside it); dependency check 0 problems; automatic checks all pass; title and description agree with the head. One small correction (docstring locator wording of the new theorem), one format note (file of Finite.of_surjective).",
+  "text": "17b377847a0d28e3"
+ }
+}
