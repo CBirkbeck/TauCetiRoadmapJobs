@@ -1,0 +1,16 @@
+{
+ "review": {
+  "status": "needs_changes",
+  "reviewer": "independent-review-PRREVIEW-WilksLambdaAndMANOVA~1",
+  "head": "9a93c386f90c909141474245927b4fa1e06af607",
+  "pr": 4351,
+  "folder": "WilksLambdaAndMANOVA",
+  "date": "2026-12-07",
+  "findings": 2,
+  "blocking": 2,
+  "corrections": 1,
+  "format_notes": 2,
+  "notes": "Full review. All eleven sampled targets (1.1-1.3, 2.1-2.4, 3.1-3.4), every Check and Example recomputed by hand, including the zero-measure conventions for nu < p; both findings are false sentences in the opening Summary (R01 the p = 1, p = 2 cases 'with p and q exchanged'; R02 the linear-model law 'whatever the scale' without positive definiteness); layer statements and Lean statements are sound. Sources: Witkovsky (17) verified in the arXiv text; Marden's book (10 of 11 locators) could not be read legally and is listed as not verifiable, with a request for the text. 45 cited library declarations found at the pins; cross-roadmap citations resolved on main and at the open head of QuadraticFormsAndMultivariateTests; dependency check 0 problems; Suggested.lean elaborates with only the ten sorry warnings; one-tactic probe closes none of the ten theorems; automatic checks all passed, none set aside.",
+  "text": "892cd01bbbb8b584"
+ }
+}
