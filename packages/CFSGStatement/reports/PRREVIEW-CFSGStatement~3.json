@@ -1,0 +1,16 @@
+{
+ "review": {
+  "status": "accepted",
+  "reviewer": "independent-review-PRREVIEW-CFSGStatement~3",
+  "head": "1218a13878fadb4ff25ab4073eb996640a4be6af",
+  "pr": 4172,
+  "folder": "CFSGStatement",
+  "date": "2026-12-07",
+  "findings": 0,
+  "blocking": 0,
+  "corrections": 4,
+  "format_notes": 1,
+  "notes": "review of the change against main: 2 changed lines since f141f54. Checked the changed Needs line of section 3.1 (new citation of ReductiveGroups 9B.9) against ReductiveGroups and ChevalleyGroups at this head, and the native G2, F4 and Sp4 special-isogeny exponents and signs at the Tau Ceti pin (consistent). Seeded sample: section 3.1, the only sampled target in the changed text; its seven cross-roadmap citations were resolved. Merge base against head: 0 layers removed, retitled or added. Dependency check: 51 roadmaps, 246 edges, 0 problems. The worker's automatic checks all passed. Elaborating Suggested.lean exits 0 with no output (0 declarations). The other open pull requests that change this README carry the same line. Earlier review: the manifest point is not a folder defect; the module locator is unrepaired, in untouched text (C02). Small corrections: the pull-request description reports roadmaps the head does not change (C01), plus three untouched supplier pointers (C02-C04). Format note: an untouched extraction-line locator (N01).",
+  "text": "03593ca3680587e6"
+ }
+}
