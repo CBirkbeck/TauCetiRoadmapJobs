@@ -1,0 +1,26 @@
+{
+ "review": {
+  "status": "accepted",
+  "reviewer": "independent-review-PRREVIEW-TannakianCategories~7",
+  "head": "1256f13756d9c6e9d0801699e4ef3abac71ed075",
+  "pr": 3922,
+  "folder": "TannakianCategories",
+  "date": "2026-12-07",
+  "findings": 0,
+  "blocking": 0,
+  "corrections": 2,
+  "format_notes": 0,
+  "notes": "Full review of a repaired head. Previous review's R01, C01-C04, N01-N02 all repaired. Seeded sample (0.1-0.3, 1.2, 1.4, 2.2, 2.3, 3.1, 3.2, 3.4, 4.1-4.4, 5.1) checked against the texts: 55 locators in Deligne 1990 (OCR), Deligne-Milne 2018, Deligne 2002, Coulembier-Etingof-Ostrik, Serre 1968 and Scholze-Weinstein; Saavedra Rivano, Bruguieres and Broshi not read. 19 library declarations opened at the pins; 30 cross-roadmap citations resolved on main and at the open heads of NonsymmetricTannakaReconstruction and QuantumGroupsAtRootsOfUnity. Automatic checks all passed; Suggested.lean elaborates with four sorry warnings only; one-tactic probe closes nothing; dependency check: 51 roadmaps, 233 edges, 0 problems. Two small corrections (the gerbe equivalence of 3.3 is narrower than Deligne 1990 3.4-3.6 with 1.12(iii) give; two Checks assume a nonzero base), no format notes.",
+  "text": "c971f7e94b1f173b",
+  "carried": {
+   "from": "1256f13756d9c6e9d0801699e4ef3abac71ed075",
+   "head": "a6cd9c29d63ed01ac63e023abae08d26b49fef9d",
+   "findings": 2,
+   "lines": 45,
+   "folders": [
+    "TannakianCategories"
+   ],
+   "corrections": true
+  }
+ }
+}
