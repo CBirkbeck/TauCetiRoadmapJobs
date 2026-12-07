@@ -1,0 +1,16 @@
+{
+ "review": {
+  "status": "needs_changes",
+  "reviewer": "independent-review-PRREVIEW-CohomologyOfGroupSchemesAndCurrentAlgebras~7",
+  "head": "e3e2e24ade32a04d4459ebc6095d400b307f01ea",
+  "pr": 3783,
+  "folder": "CohomologyOfGroupSchemesAndCurrentAlgebras",
+  "date": "2026-12-07",
+  "findings": 2,
+  "blocking": 2,
+  "corrections": 5,
+  "format_notes": 2,
+  "notes": "Full review. Previous review's five findings checked: all repaired (the jet-group ownership one by delimiting the two roadmaps' cases). All 15 sampled targets and the five Lean theorems recomputed (adversarial table in the report). Sources: Takeuchi 1972 Thm 3.1/4.3, Kac Thm 11.7 and Fishel-Grojnowski-Teleman Thm A checked against open texts; Jantzen, Hochschild, Garland, Garland-Lepowsky, Kumar, Kostant not readable. Cross-roadmap citations resolved on main and at open heads. Dependency check: 0 problems. Suggested.lean elaborates with five sorry warnings only; one-tactic probe closes none of the sorried theorems. Automatic checks: the TeX hit is a false positive (multi-line code span); the local HasDerivedCategory instance is a format note. Findings: Summary and Scope state Garland-Lepowsky for every J while 4.4 restricts to finite-type Levi (P2); a false sentence on finite-dimensionality of L_J(mu) (P2).",
+  "text": "1ff4c5d4c5123434"
+ }
+}
