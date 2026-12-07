@@ -1,0 +1,16 @@
+{
+ "review": {
+  "status": "needs_changes",
+  "reviewer": "independent-review-PRREVIEW-GeometricTopologyPartII~10",
+  "head": "ac350330e7ddc94b71c8174b40e82feab8804f68",
+  "pr": 3784,
+  "folder": "GeometricTopologyPartII",
+  "date": "2026-12-07",
+  "findings": 5,
+  "blocking": 5,
+  "corrections": 7,
+  "format_notes": 3,
+  "notes": "Full review. Previous findings R01 and R02 repaired. Seeded sample of 15 targets checked: 44 locators read in Thurston's notes, Boyer-Zhang, Macasieb-Petersen-van Luijk, Hodgson-Masai, Piccirillo, Calegari, Garoufalidis-Zagier and Yazdi; Goldman, Culler-Shalen, CGLS, CCGLS, Gordon-Luecke and Milnor not readable. Elaboration gives ten sorry warnings only; no theorem closes by one tactic. Dependency check: 0 problems. Every cross-roadmap section id resolves; four cited sections do not state what is cited (R01). Automatic checks: only the HomotopySpheres mentions flagged, set aside as false positives.",
+  "text": "59089dc56d775949"
+ }
+}
