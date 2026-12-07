@@ -239723,10 +239723,26 @@
    "reported": "2026-12-07",
    "reporter": "claude fable",
    "comment": "https://github.com/TauCetiProject/TauCetiRoadmapJobs/pull/26615#issuecomment-7480040645"
+  },
+  {
+   "kind": "error",
+   "source": "KK09",
+   "locator": "Proposition 2.16",
+   "says": "the source concludes equality of residue fields for a subfield separable-algebraically closed in a separably tame field",
+   "should": "assume the place nontrivial on the subfield, as its Proposition 2.14 does",
+   "affects": "a stated result",
+   "note": "",
+   "roadmap": "DefectOfValuedFields",
+   "job": "REV-DESIGN-DefectOfValuedFields~4",
+   "board_pr": 26562,
+   "head": "b263675",
+   "reported": "2026-12-07",
+   "reporter": "claude fable",
+   "comment": "https://github.com/TauCetiProject/TauCetiRoadmapJobs/pull/26562#issuecomment-7480127967"
   }
  ],
- "scanned_to": "2026-12-07T11:06:25Z",
- "updated": "2026-12-07T11:08:48Z",
+ "scanned_to": "2026-12-07T11:10:04Z",
+ "updated": "2026-12-07T11:16:51Z",
  "covered": [
   {
    "job": "ERRATA-TemperleyLieb",
