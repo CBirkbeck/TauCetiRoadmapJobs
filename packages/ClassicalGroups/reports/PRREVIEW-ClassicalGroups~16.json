@@ -1,0 +1,16 @@
+{
+ "review": {
+  "status": "accepted",
+  "reviewer": "independent-review-PRREVIEW-ClassicalGroups~16",
+  "head": "1218a13878fadb4ff25ab4073eb996640a4be6af",
+  "pr": 4172,
+  "folder": "RepresentationTheory/ClassicalGroups",
+  "date": "2026-12-07",
+  "findings": 0,
+  "blocking": 0,
+  "corrections": 3,
+  "format_notes": 0,
+  "notes": "review of the change against main: 13 changed lines since f141f54. Checked the restated Needs of §2.1 and §2.3, the Layer 2 Dependencies and the construction-routes sentence against SchurWeyl §8.1 (main and this head) and the pinned Tau Ceti commutation and centralizer equalities (opened and instantiated over C in a scratch probe); section order acyclic (CG §2.2 -> SW §8.1 -> CG §2.3); Schur-Weyl dimension counts computed for (n,d) = (2,2), (1,2), (2,3), (0,0); README record at the merge base kept (10 layers, no heading removed); sample targets 2.1-2.3 fall in the changed text and carry no locator, the other 12 lie in untouched text; automatic checks all passed; depcheck 50 roadmaps, 251 edges, 0 problems; Suggested.lean unchanged, elaborates with 11 sorry warnings only. Small corrections: supplier contracts not updated for the new edges; description omits how the §2.1 edge was cut; untouched-text stale Tau Ceti names in §4.2 carried from the previous review.",
+  "text": "9770ceebed777310"
+ }
+}
