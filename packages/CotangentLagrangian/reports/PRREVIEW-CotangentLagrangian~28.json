@@ -1,0 +1,16 @@
+{
+ "review": {
+  "status": "accepted",
+  "reviewer": "independent-review-PRREVIEW-CotangentLagrangian~28",
+  "head": "5efe96efda8f45dcc9b75437b8751cf18b34cf94",
+  "pr": 4172,
+  "folder": "SymplecticGeometry/CotangentLagrangian",
+  "date": "2026-12-07",
+  "findings": 0,
+  "blocking": 0,
+  "corrections": 2,
+  "format_notes": 3,
+  "notes": "review of the change against main: 66 changed lines since f141f54. Checked: the move of §2.1 items 5-6 into the new §2.4. The statements moved over whole and are true, by computed instances (the central kernel {±I} inside U(n), positivity of the Cartan metric, the polar comparison, transpose stability and K_H at n = 1). The citations of LieGroups §§9.1-9.2 resolve at the head. The order of stated needs is acyclic (dependency check: 51 roadmaps, 248 edges, 0 problems). Every layer and item on main keeps its id and statement, and no other roadmap cites the moved items. The description is accurate for this folder. Elaboration of Suggested.lean (unchanged) gives only the 8 sorry warnings; the targeted build passes. One form-scanner hit (an unlinked old anchor) is a format note on untouched text. C01: the family index line 35 still places the moved material in C2.1. C02 (untouched text): §2.4 item 2 and LieGroups §9.2 both own the C_R and Sp_R matrix models, as on main. The previous review's two format notes are carried over as untouched text. Overlap check against ContactGeometry, IntegrableSystems, HamiltonianReduction, HamiltonianSystems and the family index: nothing shared.",
+  "text": "b2b003679bc4184c"
+ }
+}
