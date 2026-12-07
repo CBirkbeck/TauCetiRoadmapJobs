@@ -1,0 +1,16 @@
+{
+ "review": {
+  "status": "accepted",
+  "reviewer": "independent-review-PRREVIEW-SubspaceTheorem~9",
+  "head": "1218a13878fadb4ff25ab4073eb996640a4be6af",
+  "pr": 4172,
+  "folder": "SubspaceTheorem",
+  "date": "2026-12-07",
+  "findings": 0,
+  "blocking": 0,
+  "corrections": 0,
+  "format_notes": 1,
+  "notes": "review of the change against main: 28 changed lines since f141f54. All changed lines repoint DiophantineApproximationAndTranscendence citations from §2.1 to the new §2.9; each of the 15 changed citations was resolved against DiophantineApproximationAndTranscendence at this head (§2.9 holds the Subspace theorems over Q, the one-linear-form theorem, bounded-degree approximation and Vojta's subspace; general position stays in §2.1). Locators in changed text checked against E19 ch. 7 (Theorems 7.7, 7.8, 7.14, pp. 143, 144, 151); none of the seeded sample falls in changed or affected text. The 7.1 route's use of the one-linear-form theorem was recomputed against the pinned Tau Ceti definitions of mahlerExponent and linearFormApproximations. Dependency check: 0 problems; worker gate passed (a rerun flagged only this pull request's own other folders); lake env lean on Suggested.lean: 38 sorry warnings, nothing else. Previous review had no findings; one format note on untouched text (§0.2 lines 242-243).",
+  "text": "b596bb0d3ee98959"
+ }
+}
