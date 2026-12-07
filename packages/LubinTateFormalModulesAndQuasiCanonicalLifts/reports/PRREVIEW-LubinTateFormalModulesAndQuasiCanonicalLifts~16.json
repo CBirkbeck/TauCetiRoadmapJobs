@@ -1,0 +1,16 @@
+{
+ "review": {
+  "status": "accepted",
+  "reviewer": "independent-review-PRREVIEW-LubinTateFormalModulesAndQuasiCanonicalLifts~16",
+  "head": "35b48f99bbf44b95588a01fff5c00b04be913be5",
+  "pr": 4687,
+  "folder": "LubinTateFormalModulesAndQuasiCanonicalLifts",
+  "date": "2026-12-07",
+  "findings": 0,
+  "blocking": 0,
+  "corrections": 1,
+  "format_notes": 0,
+  "notes": "review of the change against main: 4 changed lines since 0a7d567. Checked: the two repointed citations (the Needs line of 2.1 and the ModularCurves supplier contract) against ModularCurves 0.10, 0.2, 0.3 and its former-label table at this head and at the merge base; the five Tau Ceti fppf-quotient declarations that 0.10 names, at the pin; the exactness in 2.1, computed for the multiplicative group over Z_3 and in equal characteristic; the untouched passages that cite ModularCurves 0B-0C (5.1, 5.2, 5.5, the Layer 2 and Layer 5 Dependencies, Scope and ownership); the sampled target 5.5 against BKO21 5, pp.957-959, and the locators of 2.1 (VZ07 Def. 2.2, Y95 3); the record (no layer, heading or declaration removed); overlaps with AnticyclotomicLocalUnits, FiniteFlatGroupsAndIntegralPadicHodgeTheory and BordismFormalGroups; the dependency check (0 problems); the automatic checks (all pass; the outside-folder flags on the pull request's own folders set aside); elaboration of Suggested.lean (sorry warnings only). One small correction: Layer 2 Dependencies and the scope bullet should add ModularCurves 0.10.",
+  "text": "44af7aadbd2b64ca"
+ }
+}
