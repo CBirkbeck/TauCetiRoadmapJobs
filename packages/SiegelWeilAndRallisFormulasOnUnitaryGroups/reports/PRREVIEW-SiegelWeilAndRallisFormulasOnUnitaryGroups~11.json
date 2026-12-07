@@ -1,0 +1,27 @@
+{
+ "review": {
+  "status": "accepted",
+  "reviewer": "independent-review-PRREVIEW-SiegelWeilAndRallisFormulasOnUnitaryGroups~11",
+  "head": "619b15aa77493146306c29612be439783245ee4a",
+  "pr": 3533,
+  "folder": "ShortGRH/SiegelWeilAndRallisFormulasOnUnitaryGroups",
+  "date": "2026-12-07",
+  "findings": 0,
+  "blocking": 0,
+  "corrections": 2,
+  "format_notes": 3,
+  "notes": "review of the change against main: 605 changed lines since c5393aa. The folder is unchanged since the previously reviewed head; the citations of the sibling roadmaps that changed since (AdelicUnitaryGroupsAndAlgebraicModularForms, IdelicReciprocityCountsAndCyclotomicClassGroups, NormsOfThetaLiftsAndExchangeIdentities) and of the suppliers on main were resolved again (26), and the derivations of 2.7 (a), 3.3 (a), 3.5 (c), (d) and 6.9 recomputed against HermitianFormsAndLattices 2.5 (d), 6.1b, 6.4 (b), 6.5 (a) and AnalyticNumberTheoryPartI 2.3a. Seeded sample of 15 sections checked with computed values (adversarial table, 22 rows); 2 source locators read in the cached texts (Rallis 1984 Theorem I.1.1, Wu 2013 Proposition 3.1), the other cited texts not legally readable. Record against main: no layer, section or lettered statement lost. Automatic checks all passed; depcheck 0 problems; Suggested.lean elaborates with no messages and declares nothing. Two small corrections (pointer to the wrong roadmap's 4.4; Q at split places in the remark on 1.4 (a)) and three format notes carried from the previous round, none blocking.",
+  "text": "268bbed560f50225",
+  "carried": {
+   "from": "619b15aa77493146306c29612be439783245ee4a",
+   "head": "7dd3a3d3b3fd250b4072e5e71c6fa9a451581af1",
+   "findings": 2,
+   "lines": 10,
+   "folders": [
+    "ShortGRH/SiegelWeilAndRallisFormulasOnUnitaryGroups"
+   ],
+   "corrections": true,
+   "onto": "20e280e484fc5a37161a240d72e6af9983ef848d"
+  }
+ }
+}
