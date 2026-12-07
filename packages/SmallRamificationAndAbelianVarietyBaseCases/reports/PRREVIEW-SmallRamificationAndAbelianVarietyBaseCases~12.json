@@ -1,0 +1,16 @@
+{
+ "review": {
+  "status": "accepted",
+  "reviewer": "independent-review-PRREVIEW-SmallRamificationAndAbelianVarietyBaseCases~12",
+  "head": "1218a13878fadb4ff25ab4073eb996640a4be6af",
+  "pr": 4172,
+  "folder": "SmallRamificationAndAbelianVarietyBaseCases",
+  "date": "2026-12-07",
+  "findings": 0,
+  "blocking": 0,
+  "corrections": 0,
+  "format_notes": 3,
+  "notes": "review of the change against main: 2 changed lines since f141f54. Checked: the edited ModularCurves supplier row against ModularCurves §§0.2, 0.3, 0.10 and its former-label table at this head (the fppf quotient and its exactness moved from §0.2 to the new §0.10, so the added citation is needed and correct); untouched citations the PR could affect (ModularCurves Layer 10 after §10.5, LFunctions Layers 3 and 5, ClassFieldTheory, FiniteFlat ids): all still hold; previous review's format notes (one not applicable at this head, two carried as untouched-text notes); seeded sample: no target in changed or affected text; automatic checks all passed; depcheck 51 roadmaps, 256 edges, 0 problems; elaboration 13 sorry warnings only; record: no layer, heading, item or declaration removed or renumbered. Description sentences on roadmaps this head does not change were not checked (the PR head on GitHub has moved; this folder is identical there).",
+  "text": "999c767e243cb54a"
+ }
+}
