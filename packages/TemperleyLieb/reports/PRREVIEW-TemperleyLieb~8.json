@@ -1,0 +1,16 @@
+{
+ "review": {
+  "status": "needs_changes",
+  "reviewer": "independent-review-PRREVIEW-TemperleyLieb~8",
+  "head": "fcc9b2a48f8010816957db8cb770183611709285",
+  "pr": 3796,
+  "folder": "TemperleyLieb",
+  "date": "2026-12-07",
+  "findings": 1,
+  "blocking": 1,
+  "corrections": 2,
+  "format_notes": 3,
+  "notes": "review of the change against main: 408 changed lines since 2b467e2. Every statement of the new Layer 8 (8.1-8.6) recomputed (determinant pairing and snakes, sign 3-cocycle and both braidings against EGNO (8.11), Kauffman braiding at A = 1, -1, i, the J_n conjugation of the B-form, the determinant grading); seeded targets 8.1 and 6.4 checked where the change touches them, the other seeded targets are untouched; 9 source locators read (EGNO, Morrison, Ridout-Saint-Aubin, Cautis-Kamnitzer-Morrison, Chen); every new Tau Ceti and Mathlib name opened at the pins; consumers' citations resolved at their heads; previous review's finding and corrections repaired. Automatic checks all passed; dependency check 0 problems; Suggested.lean elaborates with five sorry warnings only. One P2: section 8.2 states the R-linear instances on comodule categories only for commutative Hopf algebras and then uses them for every bialgebra, splitting one instance with NonsymmetricTannakaReconstruction 0.1. Two small corrections (additivity of F in 8.3; the description), three format notes.",
+  "text": "df3788cb1c019a17"
+ }
+}
