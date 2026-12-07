@@ -1,0 +1,16 @@
+{
+ "review": {
+  "status": "accepted",
+  "reviewer": "independent-review-PRREVIEW-QuantumGroupsAtRootsOfUnity~14",
+  "head": "482f5e6179e8b8718340d96a45a47a2ed924557d",
+  "pr": 3300,
+  "folder": "QuantumGroupsAtRootsOfUnity",
+  "date": "2026-12-07",
+  "findings": 0,
+  "blocking": 0,
+  "corrections": 0,
+  "format_notes": 1,
+  "notes": "incremental re-review of 0 changed lines since 482f5e6; this round read the pull request's title and description against the head (generality of each headline, sections named, Lean inventory, suppliers against the supplier contracts, 24 locators and source remarks): no sentence contradicted; the earlier correction (SchurWeyl §9.3 missing from the suppliers) is repaired in the description. Adversarial rows computed for kacWalton_rankOne (l = 5) and four claims of the description. Cross-roadmap citations resolved again (TemperleyLieb §§8.1-8.6 and ReductiveGroups §10A.2 at their open heads). Automatic checks all pass; depcheck 0 problems; Suggested.lean elaborates with 19 sorry warnings only. One format note carried (B2 Check of 0.3), one question carried (ampleness, 7.1), three points for the human reviewers.",
+  "text": "9e0abbb5698ff23f"
+ }
+}
