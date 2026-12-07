@@ -1,0 +1,16 @@
+{
+ "review": {
+  "status": "accepted",
+  "reviewer": "independent-review-PRREVIEW-FiniteFlatGroupsAndIntegralPadicHodgeTheory~8",
+  "head": "1218a13878fadb4ff25ab4073eb996640a4be6af",
+  "pr": 4172,
+  "folder": "FiniteFlatGroupsAndIntegralPadicHodgeTheory",
+  "date": "2026-12-07",
+  "findings": 0,
+  "blocking": 0,
+  "corrections": 2,
+  "format_notes": 1,
+  "notes": "review of the change against main: 8 changed lines since f141f54; checked the three changed citations of ModularCurves §0.10 against ModularCurves at this head (§0.10's statement and needs, the label table, §0.2's moved sentence), the §R07.G8 source sentence against Mazur 1977 II §17 pp. 130-131 (Numdam), ranks in §§R07.G8 and R07.1.10 recomputed; the four seeded R07.G targets checked against Mazur I §§1-2 and 4 (untouched, sound); the other eleven seeded targets lie outside the changed text; merge-base and head layers identical; no open finding from the previous review; automatic checks: worker's run all passed, rerun of the gate clean apart from the outside-folder listing of the pull request's own 41 folders; depcheck 0 problems; Suggested.lean unchanged, elaborates with seven sorry warnings only; other open pull requests changing this README carry the same lines and merge cleanly",
+  "text": "9770ceebed777310"
+ }
+}
