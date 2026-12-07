@@ -1,0 +1,16 @@
+{
+ "review": {
+  "status": "accepted",
+  "reviewer": "independent-review-PRREVIEW-HorizonThermodynamicsAndUnruh~4",
+  "head": "35408557102477f91c54af242de9824efeccd082",
+  "pr": 4384,
+  "folder": "HorizonThermodynamicsAndUnruh",
+  "date": "2026-12-07",
+  "findings": 0,
+  "blocking": 0,
+  "corrections": 4,
+  "format_notes": 1,
+  "notes": "incremental re-review of 84 changed lines since 3f703de. Checked: the two previous findings (R01 repaired, R02 partly repaired with the remainder a small correction), the two corrections and two notes; the new Conventions (boost matrix preserves the wedge, worldline orbit, strip condition related to VonNeumannAlgebras V10.KMS by an explicit substitution, sign +2π against the modular-group form); target 1.4 clause by clause against RelativisticQuantumFieldTheory §3.3, §4.2 and V10.KMS on main; the new statement kmsStrip_reverse (proved on a scratch copy, not one tactic); the pull request's description (out of date: small correction). Seeded sample: no cited article readable legally (Bisognano–Wichmann 1975 asked for through the sources service), listed as not verifiable. Automatic checks all passed; dependency check 0 problems; Suggested.lean elaborates with 16 sorry warnings only.",
+  "text": "793c1bbc53beedcd"
+ }
+}
