@@ -1,0 +1,16 @@
+{
+ "review": {
+  "status": "accepted",
+  "reviewer": "independent-review-PRREVIEW-InfinitelyDivisibleLawsAndTriangularArrays~6",
+  "head": "92cf6467e8ee90ac8ba4fb3e34557d051c23587a",
+  "pr": 4395,
+  "folder": "InfinitelyDivisibleLawsAndTriangularArrays",
+  "date": "2026-12-07",
+  "findings": 0,
+  "blocking": 0,
+  "corrections": 0,
+  "format_notes": 1,
+  "notes": "review of the change against main: 14 changed lines since 242b2d9. Checked: the §7.2 conversion to stableMeasure (scale, sign of β for α ≠ 1 and at α = 1, S₁ location, α = 2, c = 0) and the new α = 1/2 Check with its negative control, recomputed against 13 Tau Ceti declarations opened at pin 2fd255d; StandardDistributions Layer 15 on main; no sampled section changed or affected; automatic checks all passed; depcheck 0 problems; Suggested.lean elaborates (exit 0, 51 sorry warnings, unchanged file); description agrees with the head. Petrov's book not readable.",
+  "text": "e80d815b276c611c"
+ }
+}
