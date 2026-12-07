@@ -1,0 +1,16 @@
+{
+ "review": {
+  "status": "accepted",
+  "reviewer": "independent-review-PRREVIEW-RemainingAndMainTermsOfSecondMoments~11",
+  "head": "803f4cc6e124c8af00f8f2d700d3b9bd89753341",
+  "pr": 3533,
+  "folder": "ShortGRH/RemainingAndMainTermsOfSecondMoments",
+  "date": "2026-12-07",
+  "findings": 0,
+  "blocking": 0,
+  "corrections": 0,
+  "format_notes": 1,
+  "notes": "incremental re-review of 0 changed lines since 619b15a: the pull request's title and description read against the head and the folder's change against main (the previous C01 is repaired: Layer 9, the proof route of 7.4 and its new supplier are now stated); the supplier READMEs changed since 619b15a checked not to touch the 11 cited sections; 9.1 (a) recomputed at N𝔭 = 5, r = 3, μ = 2; dependency check 0 problems; Suggested.lean elaborates with no message (no declarations); the worker's automatic checks all passed; N01 (the Needs line of 7.4) carried; published sources not opened (none recorded, nothing changed).",
+  "text": "044e38096c2dc2d1"
+ }
+}
