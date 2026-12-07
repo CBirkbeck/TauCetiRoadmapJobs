@@ -2,7 +2,7 @@
 
 Reviewers, red-team passes and errata jobs record every mistake they find in a source while checking a roadmap's locators: misprints (slips whose intended meaning is clear), errors (a false statement or proof step) and gaps (a step the source does not justify), each with the roadmap, the board pull request or errata job and the head that reported it. Collected by the board sync from the `## Source issues` sections of review, red-team and errata comments; the data is in `errata/source-issues.json`.
 
-14969 mistakes recorded on the board: 8405 misprints, 3961 errors, 2101 gaps, 502 unparsed bullets.
+14970 mistakes recorded on the board: 8405 misprints, 3961 errors, 2102 gaps, 502 unparsed bullets.
 Errata jobs have read the cited sources of 60 roadmaps; in those of 2 they found no mistake.
 The explorer's register (to 2026-10-21) holds 15335 more, kept in `errata/explorer/`: 1525 awaiting review, 13582 confirmed, 228 rejected.
 
@@ -17683,6 +17683,10 @@ The explorer's register (to 2026-10-21) holds 15335 more, kept in `errata/explor
 - **Error** at §7.2 before Lemma 7.2, preprint p. 18 (T12 line 731): the source says the order discriminant equals the compact index squared times the field discriminants; it should be use the order index, which differs from compact index already for Gaussian conductor three; affects a stated result. Found by ComplexMultiplicationAndExplicitReciprocityPartII (#1113 at 6e5cf00, 2026-10-25, codex gpt-6-astra).
 - **Error** at §7.2, preprint p. 18 (T12 line 731): the source says the center-order discriminant uses the square of the compact subgroup index; it should be the square of the order index, with a separate inequality comparing the indices; affects a stated result. Found by ComplexMultiplicationAndExplicitReciprocityPartII (#1113 at 6e5cf00, 2026-10-25, codex gpt-6-astra).
 - **Error** at §7.2, preprint p.18 (T12 line 731): the source says the order discriminant is compact-index squared times field discriminants; it should be order-index squared, with a separate compact-index inequality; affects a stated result. Found by ComplexMultiplicationAndExplicitReciprocityPartII (#1113 at d5a1b2f, 2026-10-26, codex gpt-6-astra).
+
+## T24
+
+- **Gap** at Definition 2.1.9 with the conventions of §1.3: the source says the source allows any closed subscheme as the centre of a blowing up and asks for families cofinal among blowings up; it should be exclude the centre equal to the whole scheme, whose blowing up is empty; affects nothing. Found by LocalUniformization (#26898 at b90cec6, 2026-12-07, claude fable).
 
 ## Tai17
 
