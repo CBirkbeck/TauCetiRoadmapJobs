@@ -1,0 +1,265 @@
+schema = "tauceti-roadmap-sources/v1"
+roadmap = "ConeComplexesAndSubdivisions"
+
+[[source]]
+id = "danilov1978"
+authors = "V. I. Danilov"
+title = "The geometry of toric varieties"
+year = 1978
+venue = "Russian Math. Surveys 33:2 (1978), 97-154; Russian original Uspekhi Mat. Nauk 33:2 (1978), 85-134"
+locator_scheme = "section"
+locator = "§§5.8, 6.3-6.4, 6.7, 6.9, 8.1-8.3; Lemma 6.9.2; Remark 8.3"
+fetched_at = "2026-12-07T09:47:09Z"
+sha256 = "05fdb8bf8fba28b841aa5970d5bc242965b7755ba4804d641259ec53cd51d493"
+licence_class = "operator-local"
+status = "certified"
+accessed = "2026-12-07"
+version_note = "English translation (Russian Math. Surveys); section numbers agree with the Russian original on Math-Net.Ru; pages are the printed pages of the translation (§5 p. 113, §6 p. 115, §8 p. 123)"
+cited_for = ["Final targets: regular subdivision, normal fan, projectivity"]
+
+[[source]]
+id = "hpps2021"
+authors = "Christian Haase, Andreas Paffenholz, Lindsay C. Piechnik, Francisco Santos"
+title = "Existence of unimodular triangulations - positive results"
+year = 2021
+venue = "Mem. Amer. Math. Soc. Volume 270, Number 1321, American Math. Society, 2021. ISBNs: 978-1-4704-4716-8 (print); 978-1-4704-6530-8 (online)"
+doi = "10.1090/memo/1321"
+arxiv = "1405.1687v3"
+locator_scheme = "theorem"
+locator = "Theorems 4.5, 4.11, 4.19; Lemmas 2.1, 4.16; Corollaries 4.12, 4.18; §§1.1, 2.1.1, 4.3"
+url = "https://doi.org/10.1090/memo/1321"
+fetched_at = "2026-12-07T09:47:26Z"
+sha256 = "1208e34f4c3f5533f09f7313a3255f9b45059a70893abf48681570728b20519e"
+licence_class = "operator-local"
+status = "certified"
+accessed = "2026-12-07"
+version_note = "read as arXiv:1405.1687v3; numbering of that version, the published Memoir numbering not checked"
+cited_for = ["Final targets: lattice polytopal complexes, dilations, index reduction"]
+
+[[source]]
+id = "abramovich-karu2000"
+authors = "Dan Abramovich, Kalle Karu"
+title = "Weak semistable reduction in characteristic 0"
+year = 2000
+venue = "Invent. Math. 139 (2000), 241-273"
+arxiv = "alg-geom/9707012v1"
+locator_scheme = "theorem"
+locator = "§1.3; Lemma 4.3; proof of Proposition 4.4; Definitions 8.2, 8.3"
+url = "https://arxiv.org/abs/alg-geom/9707012v1"
+fetched_at = "2026-12-07T09:47:29Z"
+sha256 = "d8ea2413d02d52091b06aab4581f42628a3678f082c20784c204961ffbbed8d3"
+licence_class = "operator-local"
+status = "certified"
+accessed = "2026-12-07"
+version_note = "read as arXiv:alg-geom/9707012v1, a preliminary version; numbering of that version, the published numbering not checked (the sibling target ToroidalSemistableReduction records that Definitions 8.1 and 8.2 keep their numbers in print)"
+cited_for = ["Final targets: induced subdivisions, lattice alterations, relative Chow lemma"]
+
+[[source]]
+id = "karu2000"
+authors = "Kalle Karu"
+title = "Semistable reduction in characteristic zero for families of surfaces and threefolds"
+year = 2000
+venue = "Discrete Comput. Geom. 23 (2000), 111-120"
+doi = "10.1007/s004549910006"
+arxiv = "alg-geom/9711020"
+locator_scheme = "theorem"
+locator = "§1.1, Definition 1.4, Conjecture 1.5 and the paragraph after it (printed pp. 112-113); §1.2"
+url = "https://personal.math.ubc.ca/~karu/papers/semist23.pdf"
+fetched_from = "https://personal.math.ubc.ca/~karu/papers/semist23.pdf"
+fetched_at = "2026-12-07T09:51:45Z"
+sha256 = "216dc6f6ca899f1d3c72acd105a4a715c075c0cd6c991d81ed5a55c2200cc854"
+licence_class = "author-page"
+status = "certified"
+accessed = "2026-12-07"
+version_note = "published text from the author page; the arXiv version alg-geom/9711020 numbers the same items Definition 1.3 and Conjecture 1.4 (polyhedral complexes are §1.1 and multiplicity §1.2 in both)"
+cited_for = ["Final targets: semistable form for cone complexes"]
+
+[[source]]
+id = "acp2015"
+authors = "Dan Abramovich, Lucia Caporaso, Sam Payne"
+title = "The tropicalization of the moduli space of curves"
+year = 2015
+venue = "Ann. Sci. Éc. Norm. Supér. 48 (2015), no. 4, 765-809"
+doi = "10.24033/asens.2258"
+arxiv = "1212.0373"
+locator_scheme = "theorem"
+locator = "§§2.1-2.2, Remark 2.2.1, Proposition 2.2.2, §2.5, §2.6, Proposition 2.6.2"
+url = "https://www.numdam.org/item/10.24033/asens.2258.pdf"
+fetched_from = "https://www.numdam.org/item/10.24033/asens.2258.pdf"
+fetched_at = "2026-12-07T09:51:37Z"
+sha256 = "c5c03d153ebd4d37cba5a5e5ea5355c5a7120a81d7a7ce816fe78f6eb3d0e13d"
+licence_class = "open-repository"
+status = "certified"
+accessed = "2026-12-07"
+version_note = "published text (Numdam); the arXiv version 1212.0373 has the same numbering for §§2.1-2.6, Remark 2.2.1 and Propositions 2.2.2, 2.6.2"
+cited_for = ["Final targets: cone complexes, generalized cone complexes, barycentric subdivision"]
+
+[[source]]
+id = "ccuw2020"
+authors = "Renzo Cavalieri, Melody Chan, Martin Ulirsch, Jonathan Wise"
+title = "A moduli stack of tropical curves"
+year = 2020
+venue = "Forum of Mathematics, Sigma 8 (2020) e23"
+doi = "10.1017/fms.2020.16"
+arxiv = "1704.03806v3"
+locator_scheme = "theorem"
+locator = "§2.1, Definition 2.1, Remark 2.2"
+url = "https://doi.org/10.1017/fms.2020.16"
+fetched_at = "2026-12-07T09:47:42Z"
+sha256 = "0b2271ee972355e8b485a6fd961858a918d79324d378524b7b01c02c7b3ae350"
+licence_class = "operator-local"
+status = "certified"
+accessed = "2026-12-07"
+version_note = "read as arXiv:1704.03806v3; numbering of that version, the published numbering not checked"
+cited_for = ["Final targets: cone complexes and their morphisms"]
+
+[[source]]
+id = "abramovich-temkin2019"
+authors = "Dan Abramovich, Michael Temkin"
+title = "Functorial factorization of birational maps for qe schemes in characteristic 0"
+year = 2019
+venue = "Alg. Number Th. 13 (2019) 379-424"
+doi = "10.2140/ant.2019.13.379"
+arxiv = "1606.08414v1"
+locator_scheme = "theorem"
+locator = "§3.2 (1), (2), (6); §3.3; Lemma 3.4.1 and its proof; Lemma 3.5.1 (named)"
+url = "https://arxiv.org/abs/1606.08414v1"
+fetched_from = "https://arxiv.org/pdf/1606.08414v1"
+fetched_at = "2026-12-07T09:50:34Z"
+sha256 = "f99f90341af717d3aa4b3ed95cd1f817bcc7e0eca302f712426b09aa668454f1"
+licence_class = "open-repository"
+status = "certified"
+accessed = "2026-12-07"
+version_note = "read as arXiv:1606.08414v1; §§3.2-3.5 with Lemmas 3.4.1, 3.4.2 and 3.5.1 carry the same numbers in the published text (checked against the published text the operator holds)"
+cited_for = ["Final targets: barycentric subdivision, generalized cone complexes"]
+
+[[source]]
+id = "amr1999"
+arxiv = "math/9803126v2"
+version_note = "published text (J-STAGE, publisher open); Definition 2.1 and Lemma 8.7 carry the same numbers in arXiv:math/9803126v2; the erratum of K. Matsuki (arXiv:math/0006038) concerns the strong factorization algorithm of §7 and other points, not these two items"
+authors = "Dan Abramovich, Kenji Matsuki, Suliman Rashid"
+title = "A note on the factorization theorem of toric birational maps after Morelli and its toroidal extension"
+year = 1999
+venue = "Tohoku Math J. 51 (1999), 489-537"
+locator_scheme = "theorem"
+locator = "Definition 2.1; Lemma 8.7"
+url = "https://www.jstage.jst.go.jp/article/tmj1949/51/4/51_4_489/_pdf/-char/en"
+fetched_from = "https://www.jstage.jst.go.jp/article/tmj1949/51/4/51_4_489/_pdf/-char/en"
+fetched_at = "2026-12-07T09:53:45Z"
+sha256 = "099cb03088834e37a36125de7482be28490f1b243968a6d3a52634bbb21f5228"
+licence_class = "institutional"
+status = "certified"
+accessed = "2026-12-07"
+cited_for = ["Final targets: star subdivisions, barycentric subdivision"]
+
+[[source]]
+id = "abramovich-rojas1998"
+authors = "Dan Abramovich, J. Maurice Rojas"
+title = "Extending triangulations and semistable reduction"
+year = 1998
+arxiv = "math/9804058v1"
+locator_scheme = "theorem"
+locator = "§0.2; Remarks 0.7-0.9; Theorem 0.10; Corollary 0.11; §1; Lemma 2.1; Corollary 2.2"
+url = "https://arxiv.org/abs/math/9804058v1"
+fetched_at = "2026-12-07T09:50:40Z"
+sha256 = "b06f68b29e458411e495a05ef488481b5cdb3c5d7c08c24511b045a12bf46002"
+licence_class = "operator-local"
+status = "certified"
+accessed = "2026-12-07"
+version_note = "preprint; no journal record found; numbering of arXiv:math/9804058v1"
+cited_for = ["Scope: extension of triangulations (named), slicing functions"]
+
+[[source]]
+id = "alt2019"
+authors = "Karim Adiprasito, Gaku Liu, Michael Temkin"
+title = "Semistable reduction in characteristic 0"
+year = 2019
+arxiv = "1810.03131v2"
+locator_scheme = "theorem"
+locator = "§2.1.1; Definition 2.3; Example 2.6; §3; Remark 3.4; Theorem 3.5; proof of Theorem 3.3, Step 1"
+url = "https://arxiv.org/abs/1810.03131v2"
+fetched_at = "2026-12-07T09:50:43Z"
+sha256 = "09ac6958cc75d7fb2223a17b3109831da2ff5c8cc8a4df51e4fa577cea578700"
+licence_class = "operator-local"
+status = "certified"
+accessed = "2026-12-07"
+version_note = "preprint, read as arXiv:1810.03131v2; numbering of that version"
+cited_for = ["Final targets: lattice polytopal complexes, KMW for complexes as applied"]
+
+[[source]]
+id = "liu2021"
+authors = "Gaku Liu"
+title = "Unimodular triangulations of sufficiently large dilations"
+year = 2021
+arxiv = "2112.04654v1"
+locator_scheme = "theorem"
+locator = "Theorem 1.2 (named)"
+url = "https://arxiv.org/abs/2112.04654v1"
+fetched_at = "2026-12-07T09:50:47Z"
+sha256 = "48c7a3dbdd77eb4073f7df47ddc107bf8547511b32d82156986159750702ec60"
+licence_class = "operator-local"
+status = "certified"
+accessed = "2026-12-07"
+version_note = "preprint, read as arXiv:2112.04654v1; named only"
+cited_for = ["Scope: unimodular triangulations of large dilations (named only)"]
+
+[[source]]
+id = "abramovich-quek2024"
+authors = "Dan Abramovich, Ming Hao Quek"
+title = "Logarithmic resolution via multi-weighted blow-ups"
+year = 2024
+venue = "Épijournal de Géométrie Algébrique 8 (2024), Article No. 15"
+locator_scheme = "section"
+locator = "§2.1.1"
+fetched_at = "2026-12-07T09:50:50Z"
+sha256 = "c1d8503aa9999e68cd24ba344b14a37b469152313406c676af1d1bf364f226d0"
+licence_class = "operator-local"
+status = "certified"
+accessed = "2026-12-07"
+version_note = "published text (journal typesetting)"
+cited_for = ["Final targets: normal fan of the Newton polyhedron of a monomial ideal"]
+
+[[source]]
+id = "kkms1973"
+authors = "George Kempf, Finn Faye Knudsen, David Mumford, Bernard Saint-Donat"
+title = "Toroidal Embeddings I"
+year = 1973
+venue = "Lecture Notes in Mathematics 339, Springer, 1973"
+doi = "10.1007/BFb0070318"
+locator_scheme = "chapter"
+locator = "Chapter I §2 (Theorem 11); Chapter II §1 (Definitions 5, 6; pp. 69-70, 86, 91); Chapter III (Example 2.1, Theorem 4.1, p. 161)"
+url = "https://doi.org/10.1007/BFb0070318"
+licence_class = "none"
+status = "uncertified"
+version_note = "paywalled; cited by its locator without the text; the list of papers on the page of D. Mumford gives no copy of this book; Chapter III is F. Knudsen, Construction of nice polyhedral subdivisions; pages as cited by Abramovich-Rojas and by Karu"
+cited_for = ["Final targets: KMW for polytopal and cone complexes; regular subdivisions"]
+
+[[source]]
+id = "fulton1993"
+authors = "William Fulton"
+title = "Introduction to Toric Varieties"
+year = 1993
+venue = "Annals of Mathematics Studies 131, Princeton University Press, 1993"
+doi = "10.1515/9781400882526"
+locator_scheme = "section"
+locator = "§2.6; §3.4"
+url = "https://doi.org/10.1515/9781400882526"
+licence_class = "none"
+status = "uncertified"
+version_note = "paywalled; cited by its locator without the text; attribution only, the statements citing it are to be proved in the roadmap"
+cited_for = ["Final targets: polytope of a strictly convex function (to be established)"]
+
+[[source]]
+id = "cls2011"
+authors = "David A. Cox, John B. Little, Henry K. Schenck"
+title = "Toric Varieties"
+year = 2011
+venue = "Graduate Studies in Mathematics 124, American Mathematical Society, 2011"
+doi = "10.1090/gsm/124"
+locator_scheme = "section"
+locator = "§11.1"
+url = "https://doi.org/10.1090/gsm/124"
+licence_class = "none"
+status = "uncertified"
+version_note = "paywalled; cited by its locator without the text (a section locator given by the filing from memory); attribution only, the statement citing it is to be proved in the roadmap"
+cited_for = ["Final targets: simplicial subdivision with the same rays (to be established)"]
