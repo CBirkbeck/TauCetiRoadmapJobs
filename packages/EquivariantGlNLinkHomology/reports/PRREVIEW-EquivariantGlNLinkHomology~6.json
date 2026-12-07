@@ -1,0 +1,16 @@
+{
+ "review": {
+  "status": "needs_changes",
+  "reviewer": "independent-review-PRREVIEW-EquivariantGlNLinkHomology~6",
+  "head": "4276dddc2b64178e23a2c9b7d80955cad6edb788",
+  "pr": 3924,
+  "folder": "EquivariantGlNLinkHomology",
+  "date": "2026-12-07",
+  "findings": 4,
+  "blocking": 4,
+  "corrections": 9,
+  "format_notes": 4,
+  "notes": "Full review. Seeded sample of 15 targets (1.1, 1.2, 1.5, 2.1, 2.3, 2.4, 3.1, 3.2, 4.1, 4.2, 5.1, 5.4, 6.2, 6.3, 7.2) checked against the arXiv texts of Ehrig-Tubbenhauer-Wedrich, Rose-Wedrich, Robert-Wagner, Krasner, Wu (2009, 2011), Lewark-Lobb (2016, 2019), Lobb, Gornik, Lewark, Queffelec-Rose, Mackaay-Stosic-Vaz, Bar-Natan and Rasmussen; no locator flagged unverified. Automatic checks all passed; dependency check 0 problems; Suggested.lean elaborates with sorry warnings only; one-tactic probes close none of its theorems. Findings: R01 (P1) split deformation theorem false over non-fields (Kunneth; counterexample over Z with trefoil torsion); R02 reduced theory missing the {N-1} shift, so normalization claims off by one; R03 false Check on Rose-Wedrich's second example; R04 admissibility of multiset colorings excludes needed colorings.",
+  "text": "8a8edf62676c8357"
+ }
+}
