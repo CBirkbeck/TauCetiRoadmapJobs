@@ -1,0 +1,16 @@
+{
+ "review": {
+  "status": "accepted",
+  "reviewer": "independent-review-PRREVIEW-GaugeQuiltFieldTheory~12",
+  "head": "cdf5b6bb4fbb486c0a606cf253b5402c9068b021",
+  "pr": 4352,
+  "folder": "GaugeQuiltFieldTheory",
+  "date": "2026-12-07",
+  "findings": 0,
+  "blocking": 0,
+  "corrections": 1,
+  "format_notes": 0,
+  "notes": "review of the change against main: 8 changed lines since 5bf1356. Checked: the four renamed sentences (README 1.1 twice, Layer 1 Dependencies, the R5 supplier contract) against HamiltonianReduction R5 at this head, with the momentum-map sign identity recomputed; the record comparison with the merge base (6 layers, none removed or retitled); elaboration of Suggested.lean (sorry warnings only); the dependency check (0 problems); the pull request text. No seeded-sample target falls in changed or affected text, so no source locator was due. One small correction (no stated merge order with #4355, #4396, #4628, #4629, which edit the same lines). The outside-folder check on Completed/AnalyticToricGeometry/README.md was set aside as a false positive and reported to the human reviewers.",
+  "text": "3765789137b58fcb"
+ }
+}
