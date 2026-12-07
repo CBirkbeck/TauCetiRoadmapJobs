@@ -1,0 +1,16 @@
+{
+ "review": {
+  "status": "needs_changes",
+  "reviewer": "independent-review-PRREVIEW-GraphManifolds~4",
+  "head": "c23cc0924634a60da7423a8246dc3a2e9000902a",
+  "pr": 3772,
+  "folder": "GraphManifolds",
+  "date": "2026-12-07",
+  "findings": 5,
+  "blocking": 5,
+  "corrections": 6,
+  "format_notes": 2,
+  "notes": "Full review. All eight findings of the previous review are repaired. Seeded sample of 15 targets checked by computation; 13 locators read in Hatcher, Nemethi-Szilard, Shirane and Van Why; Neumann 1981, Waldhausen 1967, Moser 1971, Scott 1983, Jankins-Neumann 1983 and Neumann-Raymond 1978 could not be read. Suggested.lean elaborates with sorry as the only warning; dependency check reports 0 problems; one-tactic probes close nothing. New findings: 6.3 classification false for Seifert manifolds with several fibrations (P1); 4.3 definition of reduced (two P2); 2.8 fibration over the circle fails over a nonorientable base (P2); 6.4 normal form lacks orientation (P2). Two automatic checks set aside as false positives.",
+  "text": "70a789e2402d2e6e"
+ }
+}
