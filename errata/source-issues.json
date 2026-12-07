@@ -239691,10 +239691,42 @@
    "reported": "2026-12-07",
    "reporter": "claude fable",
    "comment": "https://github.com/TauCetiProject/TauCetiRoadmapJobs/pull/26548#issuecomment-7479663390"
+  },
+  {
+   "kind": "misprint",
+   "source": "ABCLNP26",
+   "locator": "Proposition 3.2 (arXiv v1)",
+   "says": "the bijection is onto the finite-dimensional subspaces linear over the field written `F`",
+   "should": "the `𝔽_q`-linear subspaces",
+   "affects": "nothing",
+   "note": "",
+   "roadmap": "AdditivePolynomialsAndWoundUnipotentGroups",
+   "job": "REV-DESIGN-AdditivePolynomialsAndWoundUnipotentGroups~2",
+   "board_pr": 26615,
+   "head": "8a47059",
+   "reported": "2026-12-07",
+   "reporter": "claude fable",
+   "comment": "https://github.com/TauCetiProject/TauCetiRoadmapJobs/pull/26615#issuecomment-7480040645"
+  },
+  {
+   "kind": "misprint",
+   "source": "Mil15",
+   "locator": "Proposition 15.52 (notes v2.00, p. 265)",
+   "says": "\"commutative commutative\"",
+   "should": "one \"commutative\"",
+   "affects": "nothing",
+   "note": "",
+   "roadmap": "AdditivePolynomialsAndWoundUnipotentGroups",
+   "job": "REV-DESIGN-AdditivePolynomialsAndWoundUnipotentGroups~2",
+   "board_pr": 26615,
+   "head": "8a47059",
+   "reported": "2026-12-07",
+   "reporter": "claude fable",
+   "comment": "https://github.com/TauCetiProject/TauCetiRoadmapJobs/pull/26615#issuecomment-7480040645"
   }
  ],
- "scanned_to": "2026-12-07T10:50:32Z",
- "updated": "2026-12-07T10:53:20Z",
+ "scanned_to": "2026-12-07T11:06:25Z",
+ "updated": "2026-12-07T11:08:48Z",
  "covered": [
   {
    "job": "ERRATA-TemperleyLieb",
