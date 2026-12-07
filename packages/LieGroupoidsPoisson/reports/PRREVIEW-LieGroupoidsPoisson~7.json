@@ -1,0 +1,16 @@
+{
+ "review": {
+  "status": "accepted",
+  "reviewer": "independent-review-PRREVIEW-LieGroupoidsPoisson~7",
+  "head": "2279c5ebd74b8da72560b8d5d6ad089764da981b",
+  "pr": 4352,
+  "folder": "LieGroupoidsPoisson",
+  "date": "2026-12-07",
+  "findings": 0,
+  "blocking": 0,
+  "corrections": 1,
+  "format_notes": 0,
+  "notes": "incremental re-review of 0 changed lines since 89f0334. Previous R01 (edit of Completed/AnalyticToricGeometry/README.md outside the carried folders) is repaired: the diff against the merge base outside the pull request's folders is empty and the description now says completed roadmaps are left alone. Folder change against main is 11 one-word substitutions, no heading, layer or Lean declaration changed. Seeded sample (G1.3a, G4.2a, G4.6A, G4.6B) lies outside the changed passages and was not re-read; GSM 217 not readable. Adversarial rows computed for the §G7.3 momentum equation against the pinned IsMomentMap, the cotangent-lift Check (Coad_g ν) and rightInvariant_bracket. Dependency check: 0 problems. Suggested.lean elaborates with two sorry warnings only. The dropped-name scan (20 lines naming HamiltonianSystems) set aside as untouched text, carried as small correction C01. Pull-request text agrees with this head.",
+  "text": "1ed344e6a4f79bbe"
+ }
+}
