@@ -1,0 +1,16 @@
+{
+ "review": {
+  "status": "needs_changes",
+  "reviewer": "independent-review-PRREVIEW-AdelicAlgebraicGroups~35",
+  "head": "5efe96efda8f45dcc9b75437b8751cf18b34cf94",
+  "pr": 4172,
+  "folder": "AdelicAlgebraicGroups",
+  "date": "2026-12-07",
+  "findings": 1,
+  "blocking": 1,
+  "corrections": 3,
+  "format_notes": 2,
+  "notes": "review of the change against main: 102 changed lines since f141f54. Checked the new sections 1.6 and 5.4, the edited passages of 1.2, 3.4 and 5.2, the build guide, Layer 5 Dependencies, the consumer table and supplier contracts, and the passages citing them; locators Borel 1.4 and 1.7, Milne section 4 and Lemma 5.13, Witte Morris A4.6 read at the text; the seeded sections outside the change not re-read. Automatic checks all passed; depcheck 0 problems; lake env lean on Suggested.lean exits 0 with 19 sorry warnings (file unchanged). Finding: section 5.2 still asks for section 5.4's local formulas while 5.4 is built on 5.2 (cycle hidden from the depcheck). Previous review's C01 repaired.",
+  "text": "b596bb0d3ee98959"
+ }
+}
