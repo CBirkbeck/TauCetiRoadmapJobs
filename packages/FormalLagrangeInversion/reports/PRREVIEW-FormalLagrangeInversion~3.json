@@ -1,0 +1,16 @@
+{
+ "review": {
+  "status": "accepted",
+  "reviewer": "independent-review-PRREVIEW-FormalLagrangeInversion~3",
+  "head": "051a80fe482d150ef2809762cd6bee731bcd0f9a",
+  "pr": 4333,
+  "folder": "FormalLagrangeInversion",
+  "date": "2026-12-07",
+  "findings": 0,
+  "blocking": 0,
+  "corrections": 2,
+  "format_notes": 2,
+  "notes": "Full re-review. The previous review's five small corrections and two format notes are all repaired at this head. Adversarial pass recomputed with exact rational arithmetic: Lagrange inversion first, second, Laurent and residue forms on six kernels and n in [-4,9]; Good's formula in two variables on two kernels for |n| <= 4; the cycle lemma exhaustively for length <= 5; the tree and forest expansions and the weighted cycle lemma with symbolic weights for n <= 6, 0 <= k <= n+2; Fuss-Catalan series and powers for s <= 3; the tree function; rooted forests by brute force for n <= 5. Seeded sample: the Gessel locators (9) were read in arXiv v1 and support the statements; Stanley EC2, Goulden-Jackson, Graham-Knuth-Patashnik, Sambale (journal), Stanley EC1, Lando, Kauers-Paule and Good could not be read and are listed as not verifiable. Suggested.lean elaborates at the pins with 50 sorry warnings and nothing else; one-tactic probe closes 2 of 50 (small correction). Dependency check: 0 problems. 25 cross-roadmap section citations resolved on main; no second owner among open heads. The automatic check on backticked names flagged one Mathlib lemma with a primed name: false positive. Left to humans: Stanley EC2 (largest share of locators) not read; lean-COMB licence not examined.",
+  "text": "ddc7a98100c228d4"
+ }
+}
