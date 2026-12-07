@@ -1,0 +1,16 @@
+{
+ "review": {
+  "status": "needs_changes",
+  "reviewer": "independent-review-PRREVIEW-RandomEffectsAndVarianceComponents~1",
+  "head": "a9219f19129642d040f6a6ce21c0ab12140340cd",
+  "pr": 4370,
+  "folder": "RandomEffectsAndVarianceComponents",
+  "date": "2026-12-07",
+  "findings": 1,
+  "blocking": 1,
+  "corrections": 1,
+  "format_notes": 2,
+  "notes": "Full review. Sample: all ten targets (1.1, 2.1-2.4, 3.1, 4.1-4.3, 5.1). Bilodeau (arXiv v1) read in full and its six locators verified; Oehlert not readable through the source service (request recorded), its locators listed as not verifiable. Every closed-form Check and Example recomputed (exact rationals for covariances, strata weights, dimensions and expectations on five two-way layouts and four block layouts; F and chi-squared quantiles numerically). 31 library declarations resolved at the pins; supplier citations resolved on main and at the open head of TwoWayAnovaAndBalancedDesigns; dependency check 0 problems; automatic checks all passed; one-tactic probe closes none of the ten theorems. One P2 finding: a false sentence in the scope paragraph about unbalanced models with two groups.",
+  "text": "bbe295a31cf809a1"
+ }
+}

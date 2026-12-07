@@ -1,0 +1,20 @@
+schema = "tauceti-roadmap-sources/v1"
+roadmap = "RandomEffectsAndVarianceComponents"
+
+[[source]]
+id = "Bilodeau2021"
+authors = "Martin Bilodeau"
+title = "Anova of Balanced Variance Component Models"
+year = 2021
+arxiv = "2103.13202v1"
+locator_scheme = "section"
+locator = "§4, Comment 4"
+url = "https://arxiv.org/abs/2103.13202v1"
+fetched_from = "https://arxiv.org/pdf/2103.13202v1"
+fetched_at = "2026-12-07T12:29:48Z"
+sha256 = "5860c71163fa9ac562d2607269b4e0474bce424eb731644c26ce16ef6fe999da"
+licence_class = "open-repository"
+status = "certified"
+accessed = "2026-12-07"
+version_note = "arXiv v1"
+cited_for = ["1.1"]
