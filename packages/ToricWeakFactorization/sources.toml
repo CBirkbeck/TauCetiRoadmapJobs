@@ -1,0 +1,14 @@
+schema = "tauceti-roadmap-sources/v1"
+roadmap = "ToricWeakFactorization"
+
+[[source]]
+id = "deconcini-procesi1985"
+authors = "C. De Concini, C. Procesi"
+title = "Complete symmetric varieties II. Intersection theory"
+year = 1985
+doi = "10.2969/aspm/00610481"
+locator_scheme = "section"
+locator = "the lemma on eliminating the indeterminacy of an equivariant birational map of smooth complete toric varieties by blow-ups of orbit closures of codimension two (exact number to be read from the text)"
+licence_class = "none"
+status = "waived"
+resolution = "https://github.com/TauCetiProject/TauCetiRoadmapJobs/issues/26495#issuecomment-7495573024"
