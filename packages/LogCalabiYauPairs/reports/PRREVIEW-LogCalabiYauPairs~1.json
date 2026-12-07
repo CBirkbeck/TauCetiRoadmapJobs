@@ -1,0 +1,16 @@
+{
+ "review": {
+  "status": "needs_changes",
+  "reviewer": "independent-review-PRREVIEW-LogCalabiYauPairs~1",
+  "head": "e237d726b5fa0e921ff1c2177bfca2b9dfbd19c4",
+  "pr": 4246,
+  "folder": "LogCalabiYauPairs",
+  "date": "2026-12-07",
+  "findings": 1,
+  "blocking": 1,
+  "corrections": 4,
+  "format_notes": 1,
+  "notes": "Full review. Read the whole README (no Suggested.lean in the folder: R01). Recomputed the worked examples of the 15 sampled sections and the four headline theorems; recomputed all ten lattice rows of 8.4 by script (squares, kernel bases, Gram determinants, edge lists); no false mathematics found. 36 source locators checked in 9 texts (Deligne, GHK Moduli, GHK I, Friedman, dFKX, Kollar-Xu, Liedtke, Mizuno, Stacks); Hacking-Keel, Looijenga 1981/1982, Kollar-Mori, Demazure and Sakai could not be read. About 75 supplier sections in 28 roadmaps resolved on main; 16 pinned declarations opened. Dependency check: 0 problems. Automatic checks: one failure (the folder lacks Suggested.lean), real, raised as R01; one probe statement of 8.3 elaborated against TauCeti.IntegralLattice.",
+  "text": "1741f09696b261c6"
+ }
+}
