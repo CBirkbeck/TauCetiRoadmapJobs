@@ -1,0 +1,24 @@
+{
+ "review": {
+  "status": "accepted",
+  "reviewer": "independent-review-PRREVIEW-AlgebraicFoliations~2",
+  "head": "a37228bbab35dca6010478177a42ef05650ddd67",
+  "pr": 4690,
+  "folder": "AlgebraicFoliations",
+  "date": "2026-12-07",
+  "findings": 0,
+  "blocking": 0,
+  "corrections": 1,
+  "format_notes": 1,
+  "notes": "Full review of an unchanged head. All 15 sampled targets and 74 source locators checked against the texts; adversarial table with computed values for every headline and sampled target; 9 Suggested.lean theorems elaborate with sorry as the only warning, #check of all 12 declarations, one-tactic probe closes 0 of 9; 31 cross-roadmap citations resolved on main and at open heads; dependency check 0 problems; automatic checks all passed. Previous review's C01 (description omits JetSchemesAndArcSpaces in the merge-order paragraph) and N01 (two reference entries) are not repaired and are raised again; neither blocks.",
+  "text": "c95d6349418d16f2",
+  "carried": {
+   "from": "a37228bbab35dca6010478177a42ef05650ddd67",
+   "head": "a37228bbab35dca6010478177a42ef05650ddd67",
+   "findings": 1,
+   "lines": 0,
+   "folders": [],
+   "corrections": true
+  }
+ }
+}
