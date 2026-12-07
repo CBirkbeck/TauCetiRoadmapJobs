@@ -1,0 +1,16 @@
+{
+ "review": {
+  "status": "accepted",
+  "reviewer": "independent-review-PRREVIEW-FormalConnectionsOpers~19",
+  "head": "2279c5ebd74b8da72560b8d5d6ad089764da981b",
+  "pr": 4352,
+  "folder": "FormalConnectionsOpers",
+  "date": "2026-12-07",
+  "findings": 0,
+  "blocking": 0,
+  "corrections": 0,
+  "format_notes": 0,
+  "notes": "incremental re-review of 2 changed lines since cdf5b6b: the added line keeps the old link anchor of the renamed heading of §7.2 (previous format note N01, repaired); the anchor string was computed from the heading at the merge base and matches. No statement, locator or Lean declaration changes; the seeded sample has no target in a changed passage. Layers compared with the merge base (9, none removed or retitled). Elaboration of Suggested.lean: exit 0, three sorry warnings only. Dependency check: 0 problems, no UPWARD or CYCLE. No change outside the pull request's own folders. Pull request text agrees with the head. One automatic check (process-text scan on the anchor line) set aside as a false positive. One terminology question left for the human reviewers.",
+  "text": "1ed344e6a4f79bbe"
+ }
+}
