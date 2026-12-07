@@ -1,0 +1,16 @@
+{
+ "review": {
+  "status": "accepted",
+  "reviewer": "independent-review-PRREVIEW-HodgeClassesForJacquetLanglands~5",
+  "head": "a7a9df2557fb0928ac5ad52b63116c73e407ce9c",
+  "pr": 4656,
+  "folder": "HodgeClassesForJacquetLanglands",
+  "date": "2026-12-07",
+  "findings": 0,
+  "blocking": 0,
+  "corrections": 0,
+  "format_notes": 1,
+  "notes": "review of the change against main: 10 changed lines since ffd6ddd. The five citations PadicPeriodRings §1.4 -> §§1.7-1.9 were read against the supplier at this head and at the merge base (old §1.4 = new §§1.7, 1.8, 1.9; the consumed statement, H^1(G_K, C_p) spanned by log chi for finite K/Q_p, is in §1.9) and against §9.3, recomputed on log chi, an unramified character and the dimension count. Seeded sample: only §9.3 falls in changed text; IP23 Remark 11.10, p. 90 checked; the other fourteen targets are in untouched text and were not reread. Previous finding (PGU_E, PGU_B undefined) is repaired at lines 697-699. Automatic checks all passed; depcheck 0 problems; Suggested.lean (unchanged from main) elaborates with three sorry warnings only, one-tactic probe not rerun. One format note, one question about the order against #4628 and #4629, whose heads were not available.",
+  "text": "7020f9d2ab32d4e3"
+ }
+}
