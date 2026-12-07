@@ -1,0 +1,1683 @@
+{
+ "roadmap": "AlgebraicFoliations",
+ "title": "Algebraic foliations",
+ "parent": null,
+ "summary": "Foliations on integral schemes locally of finite type over a field, with the commutative algebra of derivations they rest on: ideals stable under higher derivations (Brown–Kuan), Seidenberg's theorem on integral closure, the splitting of complete local rings along a parameter (Zariski's lemma), the formal Jordan decomposition and Poincaré–Dulac normal form over a perfect field, saturation of subsheaves, the birational form and conormal description of foliations, invariant subschemes and singular loci, Saito's logarithmic vector fields and forms in algebraic form, and discrepancies of foliated pairs.",
+ "baseline": {
+  "mathlib": "1b1ccf4b088b32fa3f23f2de1127433254a81e1e",
+  "tauceti": "2fd255d997f47c0b5d834ee416c7015d55444ce5"
+ },
+ "layers": [
+  {
+   "key": "0",
+   "title": "Derivations of commutative rings",
+   "targets": [
+    {
+     "id": "0.1",
+     "kind": "definition",
+     "name": "Derivation.stabilizer",
+     "statement": "For a ring R, an R-algebra A and an ideal I, the R-derivations D of A with D(I) ⊆ I form a Lie–Rinehart subalgebra of Der_R(A) over A; under TauCeti.derivationEquivDerivationLieAlgebra it is TauCeti.stableDerivations R of I.",
+     "hypotheses": [
+      "R commutative ring",
+      "A commutative R-algebra",
+      "I ideal of A"
+     ],
+     "locator": {
+      "source": "brownKuan1972",
+      "where": "Preliminaries (ideals differential under a derivation)"
+     },
+     "prerequisites": [
+      "mathlib:LieRinehartSubalgebra",
+      "mathlib:Derivation.commutator_apply",
+      "tauceti:TauCeti.stableDerivations",
+      "tauceti:TauCeti.mem_stableDerivations",
+      "tauceti:TauCeti.derivationEquivDerivationLieAlgebra",
+      "tauceti:TauCeti.mem_stableDerivations_mul",
+      "tauceti:TauCeti.mem_stableDerivations_pow",
+      "tauceti:Derivation.liftQuotient"
+     ],
+     "api": [
+      {
+       "name": "mem_stabilizer",
+       "role": "evaluation",
+       "statement": "D is in the stabiliser iff D(a) ∈ I for every a ∈ I"
+      },
+      {
+       "name": "stabilizer_ops",
+       "role": "closure",
+       "statement": "if I, J are D-stable then so are I + J, I ∩ J, IJ, I^n and (J : I)"
+      },
+      {
+       "name": "stabilizer_saturation",
+       "role": "closure",
+       "statement": "the saturation of a D-stable ideal by a multiplicative set is D-stable"
+      },
+      {
+       "name": "stabilizer_quotient",
+       "role": "functoriality",
+       "statement": "a D-stable I gives a derivation of A/I"
+      }
+     ],
+     "tests": [
+      {
+       "name": "stab_x2_xy",
+       "kind": "computation",
+       "statement": "x∂_x + (x+y)∂_y stabilises (x², xy) and not (x², y) in k[x, y]"
+      }
+     ]
+    },
+    {
+     "id": "0.2",
+     "kind": "theorem",
+     "name": "Derivation.extend",
+     "statement": "Derivations extend uniquely along localisations and formally étale maps; a derivation of a Noetherian ring extends uniquely to its I-adic completion.",
+     "hypotheses": [
+      "R ring",
+      "A → B formally étale, or a localisation",
+      "for completion: A Noetherian, I an ideal"
+     ],
+     "locator": {
+      "source": "brownKuan1972",
+      "where": "§I, Proposition 1; §II, proof of Corollary 2 of Theorem 6"
+     },
+     "prerequisites": [
+      "tauceti:Derivation.extendOfIsLocalization",
+      "mathlib:KaehlerDifferential.tensorKaehlerEquivOfFormallyEtale",
+      "mathlib:Algebra.FormallyEtale",
+      "mathlib:AdicCompletion",
+      "tauceti:Derivation.continuous_adic",
+      "tauceti:Derivation.apply_mem_pow_smul_top_of_mem_pow_succ"
+     ],
+     "api": [
+      {
+       "name": "extend_bracket",
+       "role": "compatibility",
+       "statement": "the extension of a bracket is the bracket of the extensions"
+      }
+     ],
+     "tests": [
+      {
+       "name": "extend_nonetale",
+       "kind": "non-example",
+       "statement": "d/dx on k[x] does not extend to k[y] with x = y² (char ≠ 2): D(y) = 1/(2y)"
+      },
+      {
+       "name": "extend_formal",
+       "kind": "computation",
+       "statement": "the completion extension of d/dx on k[x] at (x) is the formal derivative"
+      }
+     ]
+    },
+    {
+     "id": "0.3",
+     "kind": "theorem",
+     "name": "Derivation.functionField_basis",
+     "statement": "For K/k finitely generated in characteristic zero with transcendence basis x_1..x_n, Der_k(K) has the dual basis ∂/∂x_i; dim_K Der_k(K) = trdeg; derivations vanishing on the x_i vanish; the ∂/∂x_i commute; elements with independent differentials are algebraically independent.",
+     "hypotheses": [
+      "k field of characteristic zero",
+      "K/k finitely generated"
+     ],
+     "locator": {
+      "source": "canoRocheSpivakovsky2014",
+      "where": "§0 (Der_k K is n-dimensional)"
+     },
+     "prerequisites": [
+      "roadmap:DiophantineApproximationAndTranscendence §5.4",
+      "tauceti:Derivation.apply_eq_zero_of_isAlgebraic",
+      "mathlib:KaehlerDifferential",
+      "mathlib:IsTranscendenceBasis"
+     ],
+     "api": [],
+     "tests": [
+      {
+       "name": "cusp_param",
+       "kind": "computation",
+       "statement": "K = k(t), x = t², y = t³: ∂/∂x(y) = 3t/2"
+      },
+      {
+       "name": "charp_basis",
+       "kind": "non-example",
+       "statement": "in characteristic p, d(t^p) = 0, so {t^p} has no dual derivation"
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "key": "1",
+   "title": "Ideals stable under higher derivations",
+   "targets": [
+    {
+     "id": "1.1",
+     "kind": "construction",
+     "name": "HigherDerivation.twist",
+     "statement": "For a higher derivation δ of A, the coefficientwise extension τ̃_δ of τ_δ to A⟦t⟧ is a ring automorphism fixing t; composition and inverses of higher derivations; I is δ-stable iff τ_δ(I) ⊆ I⟦t⟧, and then τ̃_δ(I⟦t⟧) = I⟦t⟧; over a ℚ-algebra D-stability equals stability under (D^i/i!).",
+     "hypotheses": [
+      "A commutative ring",
+      "δ higher derivation of A (δ_0 = id)"
+     ],
+     "locator": {
+      "source": "brownKuan1972",
+      "where": "Preliminaries; §I, Lemma 1"
+     },
+     "prerequisites": [
+      "roadmap:JetSchemesAndArcSpaces §0.2",
+      "mathlib:PowerSeries",
+      "mathlib:PowerSeries.constantCoeff"
+     ],
+     "api": [
+      {
+       "name": "twist_comp",
+       "role": "structure",
+       "statement": "τ̃_δ ∘ τ̃_δ' is τ̃ of the higher derivation with components Σ δ_i δ'_j"
+      },
+      {
+       "name": "twist_inv",
+       "role": "structure",
+       "statement": "the inverse has components δ⁻¹_n = −Σ_{i≥1} δ_i δ⁻¹_{n−i}"
+      }
+     ],
+     "tests": [
+      {
+       "name": "exp_ddx",
+       "kind": "computation",
+       "statement": "the exponential of d/dx on ℚ[x] sends x² to 1 in degree 2, not to 2"
+      },
+      {
+       "name": "taylor_charp",
+       "kind": "non-example",
+       "statement": "over 𝔽_p[x], (x^p) is d/dx-stable but not stable under P ↦ P(x + t)"
+      }
+     ]
+    },
+    {
+     "id": "1.2",
+     "kind": "theorem",
+     "name": "HigherDerivation.isStable_radical",
+     "statement": "Sums, intersections, products, powers, colons and saturations of δ-stable ideals are δ-stable; the radical of a δ-stable ideal and every minimal prime over it are δ-stable, for every ring and characteristic.",
+     "hypotheses": [
+      "A commutative ring",
+      "δ higher derivation"
+     ],
+     "locator": {
+      "source": "brownKuan1972",
+      "where": "§I, Proposition 1"
+     },
+     "prerequisites": [
+      "target:1.1",
+      "roadmap:NashBlowups §4.3",
+      "mathlib:Ideal.radical",
+      "mathlib:Ideal.minimalPrimes"
+     ],
+     "api": [],
+     "tests": [
+      {
+       "name": "radical_char_p",
+       "kind": "non-example",
+       "statement": "over 𝔽_p[x], (x^p) is d/dx-stable and (x) is not; (x^p) is not Taylor-stable"
+      }
+     ]
+    },
+    {
+     "id": "1.3",
+     "kind": "theorem",
+     "name": "Ideal.isPrimary_powerSeries",
+     "statement": "P⟦t⟧ is prime for P prime; for A Noetherian and q P-primary, q⟦t⟧ is P⟦t⟧-primary; a minimal primary decomposition of J gives one of J⟦t⟧, so the associated primes of J⟦t⟧ are the P⟦t⟧.",
+     "hypotheses": [
+      "A commutative ring; Noetherian for the primary statements"
+     ],
+     "locator": {
+      "source": "brownKuan1972",
+      "where": "§I, proof of Theorem 1"
+     },
+     "prerequisites": [
+      "mathlib:Ideal.IsPrimary",
+      "mathlib:Submodule.IsMinimalPrimaryDecomposition",
+      "mathlib:Submodule.IsMinimalPrimaryDecomposition.image_radical_eq_associated_primes",
+      "mathlib:associatedPrimes"
+     ],
+     "api": [],
+     "tests": [
+      {
+       "name": "z4",
+       "kind": "computation",
+       "statement": "2 + t is a non-zero-divisor of (ℤ/4)⟦t⟧; (4)⟦t⟧ has radical (2)⟦t⟧"
+      }
+     ]
+    },
+    {
+     "id": "1.4",
+     "kind": "theorem",
+     "name": "HigherDerivation.exists_isMinimalPrimaryDecomposition_stable",
+     "statement": "If A is Noetherian and I is δ-stable, every associated prime of A/I is δ-stable and I has a minimal primary decomposition with δ-stable components.",
+     "hypotheses": [
+      "A Noetherian ring",
+      "δ higher derivation of A",
+      "I δ-stable ideal"
+     ],
+     "locator": {
+      "source": "brownKuan1972",
+      "where": "§I, Theorem 1"
+     },
+     "prerequisites": [
+      "target:1.1",
+      "target:1.2",
+      "target:1.3",
+      "roadmap:JetSchemesAndArcSpaces §0.2",
+      "mathlib:IsLasker",
+      "mathlib:associatedPrimes"
+     ],
+     "api": [
+      {
+       "name": "isStable_of_mem_associatedPrimes",
+       "role": "corollary",
+       "statement": "every associated prime of a stable ideal is stable"
+      }
+     ],
+     "tests": [
+      {
+       "name": "x2_xy",
+       "kind": "non-example",
+       "statement": "(x², xy) = (x) ∩ (x², y) has the non-stable component (x², y); (x) ∩ (x, y)² is stable"
+      },
+      {
+       "name": "charp_single",
+       "kind": "non-example",
+       "statement": "with d/dx alone over 𝔽_p[x] the associated prime (x) of (x^p) is not stable"
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "key": "2",
+   "title": "Derivations and integral closure",
+   "targets": [
+    {
+     "id": "2.1",
+     "kind": "theorem",
+     "name": "Derivation.map_completeIntegralClosure",
+     "statement": "If A is a domain containing ℚ with fraction field K and D a derivation of K with D(A) ⊆ A, then D maps completeIntegralClosure A K into itself.",
+     "hypotheses": [
+      "A domain",
+      "ℚ ⊆ A",
+      "D ∈ Der_ℤ(K)",
+      "D(A) ⊆ A"
+     ],
+     "locator": {
+      "source": "seidenberg1966",
+      "where": "§3, Theorem"
+     },
+     "prerequisites": [
+      "target:1.1",
+      "mathlib:completeIntegralClosure",
+      "mathlib:IsAlmostIntegral",
+      "mathlib:IsFractionRing"
+     ],
+     "api": [],
+     "tests": []
+    },
+    {
+     "id": "2.2",
+     "kind": "theorem",
+     "name": "Derivation.extend_integralClosure",
+     "statement": "For A a Noetherian domain containing ℚ: every derivation of A extends uniquely to its integral closure; the conductor is stable under every derivation; a differentiably simple A with nonzero conductor is integrally closed.",
+     "hypotheses": [
+      "A Noetherian domain",
+      "ℚ ⊆ A"
+     ],
+     "locator": {
+      "source": "seidenberg1966",
+      "where": "§3, the corollaries of the Theorem"
+     },
+     "prerequisites": [
+      "target:0.2",
+      "target:2.1",
+      "mathlib:completeIntegralClosure_eq_integralClosure",
+      "mathlib:integralClosure",
+      "tauceti:TauCeti.Algebra.conductor",
+      "tauceti:TauCeti.Algebra.mem_conductor_iff"
+     ],
+     "api": [],
+     "tests": [
+      {
+       "name": "cusp_conductor",
+       "kind": "computation",
+       "statement": "k[t², t³], char k = 0, with t·d/dt: the conductor (t², t³) is stable"
+      },
+      {
+       "name": "seidenberg_charp",
+       "kind": "non-example",
+       "statement": "y^p = x^p + x^{p+1}, D(y) = 1, D(x) = 0: D(y/x) = 1/x is not integral"
+      },
+      {
+       "name": "rank_two_valuation",
+       "kind": "non-example",
+       "statement": "A = V⟦t⟧ with V of rank two: d/dt does not preserve the integral closure"
+      }
+     ]
+    },
+    {
+     "id": "2.3",
+     "kind": "theorem",
+     "name": "HigherDerivation.map_completeIntegralClosure",
+     "statement": "For every domain A and every higher derivation δ of its fraction field with δ_i(A) ⊆ A, δ_i preserves completeIntegralClosure A K.",
+     "hypotheses": [
+      "A domain",
+      "δ higher derivation of K with δ_i(A) ⊆ A for all i"
+     ],
+     "locator": {
+      "source": "seidenberg1966",
+      "where": "§5"
+     },
+     "prerequisites": [
+      "target:2.1",
+      "target:1.1",
+      "roadmap:JetSchemesAndArcSpaces §0.2"
+     ],
+     "api": [],
+     "tests": [
+      {
+       "name": "charp_not_first_component",
+       "kind": "non-example",
+       "statement": "the derivation of 2.2's characteristic-p check is the first component of no such higher derivation"
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "key": "3",
+   "title": "Splitting a complete local ring along a parameter",
+   "targets": [
+    {
+     "id": "3.1",
+     "kind": "theorem",
+     "name": "exists_subring_powerSeries_split",
+     "statement": "If (O, m) is a complete local ring, x ∈ m and δ a higher derivation with δ_1(x) a unit and δ_i(x) = 0 for i ≥ 2, there is a subring O_1 with O_1 ∩ xO = 0, O_1 ≅ O/xO, x a non-zero-divisor analytically independent over O_1, and O_1⟦X⟧ → O, X ↦ x, an isomorphism.",
+     "hypotheses": [
+      "(O, m) Noetherian complete local ring",
+      "x ∈ m",
+      "δ higher derivation",
+      "δ_1(x) unit",
+      "δ_i(x) = 0 for i ≥ 2"
+     ],
+     "locator": {
+      "source": "brownKuan1972",
+      "where": "§II, Theorem 6"
+     },
+     "prerequisites": [
+      "target:1.1",
+      "roadmap:JetSchemesAndArcSpaces §0.2",
+      "mathlib:IsAdicComplete",
+      "mathlib:Ideal.iInf_pow_eq_bot_of_isLocalRing"
+     ],
+     "api": [],
+     "tests": [
+      {
+       "name": "kxy",
+       "kind": "computation",
+       "statement": "k⟦x, y⟧, char k = 0, with the exponential of ∂_y: O_1 = k⟦x⟧"
+      },
+      {
+       "name": "bk_example2",
+       "kind": "non-example",
+       "statement": "characteristic q, y^q = x^q + x^{q+1}, δ(y) = 1: no splitting killed by δ"
+      },
+      {
+       "name": "bk_example3",
+       "kind": "non-example",
+       "statement": "characteristic 2, δ_1(x) = 0, δ_2(x) = 1: no splitting along x"
+      }
+     ]
+    },
+    {
+     "id": "3.2",
+     "kind": "theorem",
+     "name": "exists_subring_powerSeries_split_of_derivation",
+     "statement": "If (O, m) is a complete local ring containing ℚ, D a derivation and x ∈ m with D(x) a unit, then ker D ≅ O/xO, x is analytically independent over ker D and O = (ker D)⟦x⟧.",
+     "hypotheses": [
+      "(O, m) Noetherian complete local ring",
+      "ℚ ⊆ O",
+      "D(x) unit for some x ∈ m"
+     ],
+     "locator": {
+      "source": "brownKuan1972",
+      "where": "§II, Corollary 1 of Theorem 6 (Zariski's lemma; zariski1965, Lemma 4)"
+     },
+     "prerequisites": [
+      "target:3.1",
+      "target:1.1"
+     ],
+     "api": [],
+     "tests": [
+      {
+       "name": "ker_D",
+       "kind": "computation",
+       "statement": "k⟦x, y⟧, char k = 0, D = (1 + x)∂_y: ker D = k⟦x⟧ (y^p is also in the kernel in characteristic p)"
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "key": "4",
+   "title": "Derivations of complete local algebras and the formal Jordan decomposition",
+   "targets": [
+    {
+     "id": "4.1",
+     "kind": "theorem",
+     "name": "MvPowerSeries.derivation_eq_sum_pderiv",
+     "statement": "Every k-derivation of k⟦x_1..x_n⟧ is Σ D(x_i)∂/∂x_i, so Der_k is free on the partials; formal coordinates (substitutions with invertible Jacobian at 0) have dual derivations forming a basis.",
+     "hypotheses": [
+      "k commutative ring",
+      "n finite"
+     ],
+     "locator": {
+      "source": "martinet1981",
+      "where": "§1 (formal vector fields)"
+     },
+     "prerequisites": [
+      "mathlib:MvPowerSeries.pderiv",
+      "mathlib:MvPowerSeries.subst",
+      "tauceti:Derivation.continuous_adic",
+      "tauceti:MvPowerSeries.pderiv_subst",
+      "roadmap:FormalLagrangeInversion §3.1",
+      "roadmap:FormalLagrangeInversion §3.2",
+      "roadmap:FormalLaurentPuiseux §1.6"
+     ],
+     "api": [],
+     "tests": [
+      {
+       "name": "singular_jacobian",
+       "kind": "non-example",
+       "statement": "x_1 + x_2, x_1 + x_2 + x_1² are not formal coordinates"
+      }
+     ]
+    },
+    {
+     "id": "4.2",
+     "kind": "definition",
+     "name": "Derivation.linearPart",
+     "statement": "For a local ring (O, m) and a derivation D with D(m) ⊆ m, D preserves every m^j and induces endomorphisms D_j of O/m^j and the linear part on m/m².",
+     "hypotheses": [
+      "(O, m) local ring",
+      "D(m) ⊆ m"
+     ],
+     "locator": {
+      "source": "cascSpicer2025",
+      "where": "§2.8"
+     },
+     "prerequisites": [
+      "tauceti:TauCeti.mem_stableDerivations_pow",
+      "target:4.1"
+     ],
+     "api": [
+      {
+       "name": "linearPart_conj",
+       "role": "functoriality",
+       "statement": "an isomorphism of local rings conjugates linear parts"
+      }
+     ],
+     "tests": [
+      {
+       "name": "ydx",
+       "kind": "computation",
+       "statement": "y∂_x has linear part x̄ ↦ ȳ, ȳ ↦ 0"
+      }
+     ]
+    },
+    {
+     "id": "4.3",
+     "kind": "theorem",
+     "name": "Derivation.exists_isNilpotent_isSemisimple",
+     "statement": "Over a perfect field, the Jordan–Chevalley parts of a derivation of a finite-dimensional commutative algebra are derivations.",
+     "hypotheses": [
+      "k perfect field",
+      "B finite-dimensional commutative k-algebra",
+      "D ∈ Der_k(B)"
+     ],
+     "locator": {
+      "source": "martinet1981",
+      "where": "§1.1 (for the algebras of jets of ℂ⟦x_1, …, x_n⟧)"
+     },
+     "prerequisites": [
+      "mathlib:Module.End.exists_isNilpotent_isSemisimple",
+      "mathlib:Module.End.isNilpotent_isSemisimple_unique",
+      "mathlib:Module.End.maxGenEigenspace",
+      "mathlib:PerfectField",
+      "tauceti:LieDerivation.exists_isNilpotent_isSemisimple"
+     ],
+     "api": [],
+     "tests": [
+      {
+       "name": "D2_not_derivation",
+       "kind": "non-example",
+       "statement": "on k[x]/(x³), D = x d/dx is a derivation but D² is not (4x² ≠ 2x²)"
+      },
+      {
+       "name": "semisimple_nonlinear",
+       "kind": "computation",
+       "statement": "(x + x²)d/dx on k[x]/(x³), char k ≠ 2, has distinct eigenvalues 0, 1, 2 and is semisimple"
+      }
+     ]
+    },
+    {
+     "id": "4.4",
+     "kind": "theorem",
+     "name": "Derivation.formalJordan",
+     "statement": "Over a perfect field k, a k-derivation D of a complete local k-algebra with residue field k and D(m) ⊆ m is uniquely D_S + D_N with commuting derivations, semisimple and nilpotent on every O/m^j; natural under isomorphisms; D-stable ideals are D_S- and D_N-stable; it passes to quotients by stable ideals independently of the lift; D_S = 0 iff the linear part is nilpotent.",
+     "hypotheses": [
+      "k perfect field",
+      "(O, m) complete local k-algebra",
+      "k → O/m isomorphism",
+      "D ∈ Der_k(O)",
+      "D(m) ⊆ m"
+     ],
+     "locator": {
+      "source": "martinet1981",
+      "where": "§1.1 with Remarques 1 and 2; mcquillan2008 Reminder I.2.3; cascSpicer2025 §2.7"
+     },
+     "prerequisites": [
+      "target:4.2",
+      "target:4.3",
+      "mathlib:IsAdicComplete",
+      "mathlib:Module.End.IsSemisimple",
+      "mathlib:IsNilpotent",
+      "mathlib:Ideal.iInf_pow_eq_bot_of_isLocalRing"
+     ],
+     "api": [
+      {
+       "name": "formalJordan_stable",
+       "role": "compatibility",
+       "statement": "every D-stable ideal is D_S- and D_N-stable"
+      },
+      {
+       "name": "formalJordan_quotient",
+       "role": "compatibility",
+       "statement": "the decomposition of the induced derivation of O/I is the image of D_S, D_N"
+      },
+      {
+       "name": "formalJordan_nilpotent_iff",
+       "role": "characterisation",
+       "statement": "D_S = 0 iff the linear part is nilpotent"
+      }
+     ],
+     "tests": [
+      {
+       "name": "linear_jordan",
+       "kind": "computation",
+       "statement": "(x + y)∂_x + y∂_y has D_S = x∂_x + y∂_y, D_N = y∂_x"
+      },
+      {
+       "name": "resonant_not_semisimple",
+       "kind": "non-example",
+       "statement": "x∂_x + (2y + x²)∂_y has semisimple linear part but D_N = x²∂_y ≠ 0"
+      },
+      {
+       "name": "x2dx",
+       "kind": "degenerate",
+       "statement": "x²∂_x on k⟦x⟧ is nilpotent"
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "key": "5",
+   "title": "Formal normal forms",
+   "targets": [
+    {
+     "id": "5.1",
+     "kind": "theorem",
+     "name": "Derivation.exists_formalCoordinates_diagonal",
+     "statement": "A semisimple derivation of k⟦x⟧ preserving m whose linear part has eigenvalues λ_i in k is Σ λ_i y_i ∂/∂y_i in suitable formal coordinates.",
+     "hypotheses": [
+      "k perfect field",
+      "D semisimple",
+      "D(m) ⊆ m",
+      "eigenvalues of the linear part in k"
+     ],
+     "locator": {
+      "source": "martinet1981",
+      "where": "§1.2, Proposition 1"
+     },
+     "prerequisites": [
+      "target:4.1",
+      "target:4.4",
+      "mathlib:Module.End.IsSemisimple",
+      "mathlib:Module.End.eigenspace"
+     ],
+     "api": [],
+     "tests": [
+      {
+       "name": "linearise",
+       "kind": "computation",
+       "statement": "x∂_x + (3y + x²)∂_y = y_1∂_{y_1} + 3y_2∂_{y_2} with y_2 = y + x²"
+      },
+      {
+       "name": "rotation",
+       "kind": "non-example",
+       "statement": "over ℝ, −y∂_x + x∂_y is semisimple but not diagonalisable"
+      }
+     ]
+    },
+    {
+     "id": "5.2",
+     "kind": "theorem",
+     "name": "Derivation.exists_formalCoordinates_poincareDulac",
+     "statement": "[S, x^P ∂_i] = (⟨P, λ⟩ − λ_i)x^P ∂_i; the commutant of S = Σ λ_i x_i ∂_i among derivations preserving m is the closed span of resonant monomial fields; if the eigenvalues lie in k there are coordinates with D_S diagonal and D_N a convergent sum of resonant fields, unique up to automorphisms commuting with D_S.",
+     "hypotheses": [
+      "k perfect field",
+      "D(m) ⊆ m",
+      "eigenvalues of the linear part in k"
+     ],
+     "locator": {
+      "source": "martinet1981",
+      "where": "§2.1; §1.2, the definition of normal form and the remark after it"
+     },
+     "prerequisites": [
+      "target:4.1",
+      "target:4.4",
+      "target:5.1"
+     ],
+     "api": [],
+     "tests": [
+      {
+       "name": "res_12",
+       "kind": "computation",
+       "statement": "λ = (1, 2): resonant fields x∂_x, y∂_y, x²∂_y"
+      },
+      {
+       "name": "res_1m1",
+       "kind": "computation",
+       "statement": "λ = (1, −1), char k = 0: resonant fields (xy)^m x∂_x, (xy)^m y∂_y; in characteristic p also x^{p+1}∂_x"
+      },
+      {
+       "name": "res_11_charp",
+       "kind": "non-example",
+       "statement": "λ = (1, 1) in characteristic p: x^{p+1}∂_x is resonant"
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "key": "6",
+   "title": "Saturated subsheaves on integral schemes",
+   "targets": [
+    {
+     "id": "6.1",
+     "kind": "definition",
+     "name": "Scheme.Modules.saturation",
+     "statement": "For E quasi-coherent torsion free on an integral scheme and F ⊆ E quasi-coherent, F^sat(U) = {s ∈ E(U) : s_η ∈ F_η} is quasi-coherent, contains F, has torsion-free quotient, is the smallest such, and is coherent when E is and X is locally Noetherian.",
+     "hypotheses": [
+      "X integral scheme",
+      "E quasi-coherent torsion free",
+      "F quasi-coherent submodule"
+     ],
+     "locator": {
+      "source": "stacksDivisors",
+      "where": "Section 31.11, Definition 31.11.2, Lemmas 31.11.1, 31.11.3"
+     },
+     "prerequisites": [
+      "mathlib:IsLocalization",
+      "mathlib:Scheme.Modules"
+     ],
+     "api": [
+      {
+       "name": "saturated_iff",
+       "role": "characterisation",
+       "statement": "F is saturated iff F = F^sat"
+      },
+      {
+       "name": "saturation_restrict",
+       "role": "functoriality",
+       "statement": "saturation commutes with restriction to opens"
+      }
+     ],
+     "tests": [
+      {
+       "name": "sat_x0",
+       "kind": "computation",
+       "statement": "O·(x, 0) ⊆ O² on 𝔸¹ has saturation O·(1, 0)"
+      },
+      {
+       "name": "sat_xy",
+       "kind": "non-example",
+       "statement": "O·(x, y) ⊆ O² on 𝔸² is saturated with non-locally-free quotient"
+      }
+     ]
+    },
+    {
+     "id": "6.2",
+     "kind": "theorem",
+     "name": "Scheme.Modules.saturatedEquivSubspace",
+     "statement": "G ↦ G_η is an inclusion-preserving bijection from saturated quasi-coherent submodules of E to K-subspaces of E_η; saturated submodules on dense opens extend uniquely; on normal X with E reflexive, saturated submodules are reflexive.",
+     "hypotheses": [
+      "X integral",
+      "E quasi-coherent torsion free; reflexive and X normal locally Noetherian for the last clause"
+     ],
+     "locator": {
+      "source": "stacksDivisors",
+      "where": "Sections 31.11–31.12; araujoDruel2013 Remark 2.3; cascSpicer2021 §2.3"
+     },
+     "prerequisites": [
+      "target:6.1",
+      "roadmap:SchemeAndStackFoundations §0.6"
+     ],
+     "api": [],
+     "tests": [
+      {
+       "name": "line_xy",
+       "kind": "computation",
+       "statement": "K·(x, y) ⊆ K² gives O·(x, y)"
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "key": "7",
+   "title": "Foliations and their birational form",
+   "targets": [
+    {
+     "id": "7.1",
+     "kind": "theorem",
+     "name": "Scheme.tangentSheaf_generic",
+     "statement": "For X locally of finite type over k, T_X(U) is the module of k-derivations of O_U, Der_k(A) on affine Spec A, with stalks Der_k(O_{X,x}); T_X is coherent, torsion free on integral X with generic fibre Der_k(K), and each T_X(U) is closed under the commutator of Der_k(K).",
+     "hypotheses": [
+      "k field",
+      "X locally of finite type over k; integral for the last clauses"
+     ],
+     "locator": {
+      "source": "druel2021",
+      "where": "§2.6 (T_X as the dual of Ω¹_X)"
+     },
+     "prerequisites": [
+      "tauceti:AlgebraicGeometry.Scheme.relativeDifferentials",
+      "tauceti:AlgebraicGeometry.Scheme.relativeDifferentialsHomEquiv",
+      "tauceti:TauCeti.AlgebraicGeometry.relativeDifferentialsSectionsEquiv",
+      "tauceti:AlgebraicGeometry.Scheme.relativeDifferentialsStalkEquiv",
+      "tauceti:TauCeti.AlgebraicGeometry.relativeDifferentialsGenericStalkEquiv",
+      "tauceti:SheafOfModules.dual",
+      "target:0.2",
+      "roadmap:K3Surfaces §0.2"
+     ],
+     "api": [],
+     "tests": [
+      {
+       "name": "cusp_tangent",
+       "kind": "computation",
+       "statement": "char k = 0: T of Spec k[t², t³] is t·k[t]·d/dt; d/dt is not a vector field"
+      }
+     ]
+    },
+    {
+     "id": "7.2",
+     "kind": "definition",
+     "name": "AlgebraicGeometry.Scheme.Foliation",
+     "statement": "A foliation on an integral X locally of finite type over k is a saturated quasi-coherent F ⊆ T_X with each F(U), U affine, closed under the bracket; rank dim_K F_η; codimension dim_K Der_k(K) − rank; rank-one saturated subsheaves are foliations.",
+     "hypotheses": [
+      "k field",
+      "X integral, locally of finite type over k"
+     ],
+     "locator": {
+      "source": "druel2021",
+      "where": "Definition 3.1; mcquillan2008 §I.1; cascSpicer2021 §2.1"
+     },
+     "prerequisites": [
+      "target:6.1",
+      "target:7.1",
+      "mathlib:LieRinehartSubalgebra"
+     ],
+     "api": [],
+     "tests": [
+      {
+       "name": "contact",
+       "kind": "non-example",
+       "statement": "O∂_x ⊕ O(∂_y + x∂_z) on 𝔸³ is saturated but not involutive"
+      },
+      {
+       "name": "not_saturated",
+       "kind": "non-example",
+       "statement": "m_0·T on 𝔸² is involutive but not saturated"
+      },
+      {
+       "name": "trivial_foliations",
+       "kind": "degenerate",
+       "statement": "0 and T_X are foliations"
+      }
+     ]
+    },
+    {
+     "id": "7.3",
+     "kind": "theorem",
+     "name": "AlgebraicGeometry.Scheme.Foliation.equivLieRinehartSubalgebra",
+     "statement": "F ↦ F_η is an inclusion-preserving bijection from foliations on X to LieRinehartSubalgebra K (Derivation k K K), with inverse V ↦ T_X ∩ V and F_x = V ∩ Der_k(O_{X,x}).",
+     "hypotheses": [
+      "k field",
+      "X integral, locally of finite type over k",
+      "K function field"
+     ],
+     "locator": {
+      "source": "canoRocheSpivakovsky2014",
+      "where": "§0; mcquillan2008 §I.1"
+     },
+     "prerequisites": [
+      "target:6.2",
+      "target:7.1",
+      "target:7.2"
+     ],
+     "api": [],
+     "tests": [
+      {
+       "name": "radial",
+       "kind": "computation",
+       "statement": "K·(x∂_x + y∂_y) gives O·(x∂_x + y∂_y) on 𝔸²"
+      }
+     ]
+    },
+    {
+     "id": "7.4",
+     "kind": "theorem",
+     "name": "AlgebraicGeometry.Scheme.Foliation.extend",
+     "statement": "Foliations restrict to opens and extend uniquely from dense opens; on normal X they are reflexive; in characteristic zero codim F = dim X − rank F.",
+     "hypotheses": [
+      "X integral, locally of finite type over k; normal for reflexivity; char k = 0 for the codimension"
+     ],
+     "locator": {
+      "source": "cascSpicer2021",
+      "where": "§2.3; araujoDruel2013 Remark 2.3"
+     },
+     "prerequisites": [
+      "target:6.2",
+      "target:7.3",
+      "roadmap:SchemeAndStackFoundations §0.6",
+      "roadmap:SchemeAndStackFoundations §0.30",
+      "target:0.3"
+     ],
+     "api": [],
+     "tests": [
+      {
+       "name": "extend_dx",
+       "kind": "computation",
+       "statement": "O∂_x on 𝔸² ∖ {0} extends to O∂_x"
+      }
+     ]
+    },
+    {
+     "id": "7.5",
+     "kind": "definition",
+     "name": "AlgebraicGeometry.Scheme.Foliation.canonicalDivisor",
+     "statement": "For a DVR R ⊂ K essentially of finite type over k, F_R = V ∩ Der_k(R) is free of rank r and maximal; for X of finite type over k, K_F = −div(θ) for nonzero θ ∈ ∧^r V, a finite sum; O_X(−K_F) ≅ det F; K_{T_X} = K_X in characteristic zero; Gorenstein and ℚ-Gorenstein foliations.",
+     "hypotheses": [
+      "X normal, integral, locally of finite type over k",
+      "X of finite type over k (quasi-compact) for K_F, Gorenstein and ℚ-Gorenstein",
+      "F foliation of rank r",
+      "char k = 0 for K_{T_X} = K_X"
+     ],
+     "locator": {
+      "source": "mcquillan2008",
+      "where": "§I.1, Definition I.1.1; druel2021 §2.5 and Definition 3.1; araujoDruel2013 Definition 2.2"
+     },
+     "prerequisites": [
+      "target:6.1",
+      "target:7.3",
+      "target:7.4",
+      "tauceti:TauCeti.AlgebraicGeometry.SchemeWeilDivisor",
+      "tauceti:TauCeti.AlgebraicGeometry.Scheme.CartierDivisor.toWeilDivisorHom",
+      "roadmap:AlgebraicModuliForArithmeticGeometryPartII §0.7",
+      "roadmap:SchemeAndStackFoundations §0.6",
+      "roadmap:SchemeAndStackFoundations §3.4",
+      "roadmap:MultiplierIdealsOfPairsAndPointSeparation §9.10a"
+     ],
+     "api": [
+      {
+       "name": "canonicalDivisor_change",
+       "role": "compatibility",
+       "statement": "replacing θ by fθ changes K_F by −div(f)"
+      },
+      {
+       "name": "gorenstein_iff",
+       "role": "characterisation",
+       "statement": "a foliation by curves is invertible exactly where it is Gorenstein"
+      }
+     ],
+     "tests": [
+      {
+       "name": "P1",
+       "kind": "computation",
+       "statement": "on ℙ¹, K_T = −2[∞]"
+      },
+      {
+       "name": "radial_KF",
+       "kind": "computation",
+       "statement": "K_F = 0 for O·(x∂_x + y∂_y) on 𝔸²"
+      },
+      {
+       "name": "toric_not_quasicompact",
+       "kind": "non-example",
+       "statement": "the smooth toric surface with rays (1, n), n ∈ ℤ, is not quasi-compact, and ∂_x ∧ ∂_y has order −n along the divisor of the ray (1, n): div(θ) is not a finite sum"
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "key": "8",
+   "title": "Foliations through differential forms",
+   "targets": [
+    {
+     "id": "8.1",
+     "kind": "theorem",
+     "name": "integrable_iff",
+     "statement": "For K/k finitely generated in characteristic zero and W ⊆ Ω_{K/k} of dimension q, W^⊥ is closed under the bracket iff dω_i ∧ ω_1 ∧ … ∧ ω_q = 0 for a basis, iff dW ⊆ W ∧ Ω; in codimension one iff ω ∧ dω = 0.",
+     "hypotheses": [
+      "char k = 0",
+      "K/k finitely generated"
+     ],
+     "locator": {
+      "source": "druel2021",
+      "where": "§3.1"
+     },
+     "prerequisites": [
+      "target:0.3",
+      "roadmap:DiophantineApproximationAndTranscendence §5.4",
+      "roadmap:DiophantineApproximationAndTranscendence §5.6"
+     ],
+     "api": [],
+     "tests": [
+      {
+       "name": "cartan_sign",
+       "kind": "computation",
+       "statement": "ω = x dy: dω(∂_x, ∂_y) = 1"
+      },
+      {
+       "name": "contact_form",
+       "kind": "non-example",
+       "statement": "dz − y dx is not integrable"
+      },
+      {
+       "name": "xdy",
+       "kind": "computation",
+       "statement": "x dy is integrable"
+      }
+     ]
+    },
+    {
+     "id": "8.2",
+     "kind": "theorem",
+     "name": "Foliation.equivIntegrableSubspace",
+     "statement": "Codimension-q foliations on normal X correspond to integrable q-dimensional subspaces of Ω_{K/k}; N*_F is the saturated subsheaf of Ω^[1] with that generic fibre, equal to (T_X/F)^∨, and N_F = (N*_F)^∨.",
+     "hypotheses": [
+      "char k = 0",
+      "X normal, integral, locally of finite type over k"
+     ],
+     "locator": {
+      "source": "druel2021",
+      "where": "§3.1; cascSpicer2021 §2.1"
+     },
+     "prerequisites": [
+      "target:6.2",
+      "target:7.3",
+      "target:8.1",
+      "roadmap:SchemeAndStackFoundations §0.6"
+     ],
+     "api": [],
+     "tests": [
+      {
+       "name": "dx_conormal",
+       "kind": "computation",
+       "statement": "O∂_x on 𝔸² has N* = O·dy"
+      }
+     ]
+    },
+    {
+     "id": "8.3",
+     "kind": "theorem",
+     "name": "Foliation.equivTwistedForm",
+     "statement": "Codimension-q foliations correspond to isomorphism classes of pairs (L, ω) (isomorphisms L ≅ L′ carrying ω to ω′), L reflexive of rank one, ω ∈ H⁰(Ω^q ⊠ L) with zeros of codimension ≥ 2, generically decomposable and integrable.",
+     "hypotheses": [
+      "char k = 0",
+      "X normal, integral, of finite type over k",
+      "q ≥ 1"
+     ],
+     "locator": {
+      "source": "druel2021",
+      "where": "§3.1"
+     },
+     "prerequisites": [
+      "target:6.2",
+      "target:8.1",
+      "target:8.2",
+      "roadmap:SchemeAndStackFoundations §0.6"
+     ],
+     "api": [],
+     "tests": [
+      {
+       "name": "radial_form",
+       "kind": "computation",
+       "statement": "y dx − x dy defines O·(x∂_x + y∂_y)"
+      },
+      {
+       "name": "codim_one_zeros",
+       "kind": "non-example",
+       "statement": "x(y dx − x dy) vanishes along a line and is excluded"
+      }
+     ]
+    },
+    {
+     "id": "8.4",
+     "kind": "construction",
+     "name": "Foliation.pullback",
+     "statement": "Pullback of foliations along dominant rational maps via K(X) → K(Y): generic fibre {D : D ∘ φ^* ∈ K(Y) ⊗ F_η}; same codimension; functorial; transform for birational maps; agrees with pulled-back twisted forms.",
+     "hypotheses": [
+      "char k = 0",
+      "φ : Y ⇢ X dominant rational map of integral schemes of finite type over k"
+     ],
+     "locator": {
+      "source": "druel2021",
+      "where": "§3.2; cascSpicer2021 §2.3"
+     },
+     "prerequisites": [
+      "target:8.1",
+      "target:8.2",
+      "target:8.3",
+      "roadmap:DynamicalDegreesOfRationalMaps §1.1",
+      "roadmap:DiophantineApproximationAndTranscendence §5.6",
+      "mathlib:Scheme.RationalMap"
+     ],
+     "api": [],
+     "tests": [
+      {
+       "name": "projection",
+       "kind": "computation",
+       "statement": "pullback of 0 along 𝔸² → 𝔸¹ is O∂_y"
+      },
+      {
+       "name": "frobenius",
+       "kind": "non-example",
+       "statement": "t ↦ t^p in characteristic p kills d(t^p)"
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "key": "9",
+   "title": "Invariant subschemes and singular loci",
+   "targets": [
+    {
+     "id": "9.1",
+     "kind": "definition",
+     "name": "AlgebraicGeometry.Scheme.Foliation.IsInvariant",
+     "statement": "Invariance of closed subschemes under local vector fields and foliations; generic test for integral subschemes; DVR criterion and ε(D), ε(R); in characteristic zero no T_X-invariant prime divisor D at which X is normal.",
+     "hypotheses": [
+      "X integral, locally of finite type over k; normal for ε; char 0 and O_{X,D} a discrete valuation ring for the last clause"
+     ],
+     "locator": {
+      "source": "druel2021",
+      "where": "§3.4; cascSpicer2021 §2.2; mcquillan2008 §I.1"
+     },
+     "prerequisites": [
+      "target:7.1",
+      "target:7.3",
+      "target:7.5",
+      "target:0.3"
+     ],
+     "api": [],
+     "tests": [
+      {
+       "name": "eps_dx",
+       "kind": "computation",
+       "statement": "for O∂_x on 𝔸², ε(V(y)) = 0 and ε(V(x)) = 1"
+      },
+      {
+       "name": "imperfect_invariant",
+       "kind": "non-example",
+       "statement": "V(x^p − s) over 𝔽_p(s) is T-invariant"
+      },
+      {
+       "name": "cusp_invariant",
+       "kind": "non-example",
+       "statement": "on the cusp Spec k[t², t³], char 0, the non-normal origin is a T_X-invariant prime divisor"
+      }
+     ]
+    },
+    {
+     "id": "9.2",
+     "kind": "theorem",
+     "name": "Foliation.isInvariant_associated",
+     "statement": "In characteristic zero: reductions and associated components of invariant subschemes are invariant; vector fields lift uniquely to the normalisation; the conductor is invariant.",
+     "hypotheses": [
+      "char k = 0",
+      "X integral, of finite type over k"
+     ],
+     "locator": {
+      "source": "seidenberg1966",
+      "where": "§3, corollaries; brownKuan1972 §I, Theorem 1"
+     },
+     "prerequisites": [
+      "target:1.2",
+      "target:1.4",
+      "target:2.2",
+      "target:9.1",
+      "tauceti:AlgebraicGeometry.Scheme.Hom.conductor",
+      "tauceti:AlgebraicGeometry.Scheme.Hom.conductor_ideal"
+     ],
+     "api": [],
+     "tests": [
+      {
+       "name": "embedded_point",
+       "kind": "computation",
+       "statement": "V(x², xy) invariant; V(x) and the origin invariant; V(x², y) not"
+      }
+     ]
+    },
+    {
+     "id": "9.3",
+     "kind": "theorem",
+     "name": "fittingIdeal_differentials_isStable",
+     "statement": "Fitting ideals of Ω_{X/k} are stable under every local vector field; in characteristic zero, for X reduced pure of dimension d, the non-smooth locus is V(Fitt_d) and is invariant.",
+     "hypotheses": [
+      "X locally of finite type over k; char 0, reduced, pure dimension d for the second part"
+     ],
+     "locator": {
+      "source": "brownKuan1972",
+      "where": "Corollary of Theorem 5, for the components of the singular locus of an irreducible affine variety (seidenberg1967, Theorem 5)"
+     },
+     "prerequisites": [
+      "roadmap:NashBlowups §4.2",
+      "roadmap:NashBlowups §4.4",
+      "tauceti:TauCeti.fittingIdeal",
+      "tauceti:TauCeti.fittingIdeal_eq_minorsIdeal_ker",
+      "target:1.2"
+     ],
+     "api": [],
+     "tests": [
+      {
+       "name": "cusp_fitting",
+       "kind": "computation",
+       "statement": "y² = x³: Fitt_1 = (x², y), stable under 2x∂_x + 3y∂_y"
+      }
+     ]
+    },
+    {
+     "id": "9.4",
+     "kind": "theorem",
+     "name": "blowup_lift_derivation",
+     "statement": "A vector field stabilising a nonzero ideal sheaf on an integral scheme lifts uniquely to the blow-up.",
+     "hypotheses": [
+      "X integral",
+      "I nonzero ideal sheaf",
+      "∂(I) ⊆ I"
+     ],
+     "locator": {
+      "source": "stacksDivisors",
+      "where": "Lemma 31.33.2 (affine blowup algebras)"
+     },
+     "prerequisites": [
+      "target:0.1",
+      "target:7.1",
+      "tauceti:AlgebraicGeometry.Scheme.IdealSheafData.blowup"
+     ],
+     "api": [],
+     "tests": [
+      {
+       "name": "euler_lift",
+       "kind": "computation",
+       "statement": "x∂_x + y∂_y lifts to x∂_x in the chart y = xt"
+      },
+      {
+       "name": "dx_nolift",
+       "kind": "non-example",
+       "statement": "∂_x(y/x) = −t/x: ∂_x does not lift to the blow-up of the origin"
+      }
+     ]
+    },
+    {
+     "id": "9.5",
+     "kind": "definition",
+     "name": "AlgebraicGeometry.Scheme.Foliation.singularLocus",
+     "statement": "Three singular loci kept apart: Sing F (twisted Pfaff field), the regular locus of Araujo–Druel for Gorenstein F, Sing⁺ F for Gorenstein foliations by curves; Araujo–Druel Lemma 2.7; Sing F ⊆ Sing⁺ F; closed points of Sing⁺ F are the invariant ones; Sing⁺ F is closed and invariant.",
+     "hypotheses": [
+      "X normal, integral, of finite type over k",
+      "F of rank r ≥ 1; Gorenstein where stated"
+     ],
+     "locator": {
+      "source": "druel2021",
+      "where": "Definition 5.4, Example 5.5; araujoDruel2013 Definitions 2.4, 2.5, Lemma 2.7; mcquillan2008 Definition I.1.4; cascSpicer2025 Lemma 2.1"
+     },
+     "prerequisites": [
+      "target:7.5",
+      "target:9.1",
+      "roadmap:SchemeAndStackFoundations §0.6"
+     ],
+     "api": [],
+     "tests": [
+      {
+       "name": "radial_sing",
+       "kind": "computation",
+       "statement": "O·(x∂_x + y∂_y): Sing F = Sing⁺ F = origin"
+      },
+      {
+       "name": "nonreduced_sing",
+       "kind": "computation",
+       "statement": "O·(x²∂_x + y∂_y): Sing F = V(x², y)"
+      },
+      {
+       "name": "TX_regular",
+       "kind": "degenerate",
+       "statement": "Sing T_X = ∅"
+      }
+     ]
+    },
+    {
+     "id": "9.6",
+     "kind": "theorem",
+     "name": "Foliation.formalSplitting_of_not_mem_singPlus",
+     "statement": "At a closed point with residue field k of a Gorenstein foliation by curves in characteristic zero: outside Sing⁺ the completion is O_1⟦t⟧ with ∂ = u∂/∂t; inside, the linear part and formal Jordan decomposition; elementary, nilpotent, degenerate points; reduced points in the senses of Seidenberg and of Mattei–Moussu.",
+     "hypotheses": [
+      "char k = 0",
+      "X normal, integral, of finite type over k",
+      "F Gorenstein of rank one",
+      "x closed, κ(x) = k"
+     ],
+     "locator": {
+      "source": "cascSpicer2025",
+      "where": "§2.8; cano2004 Introduction, p. 910; matteiMoussu1980 Chapter IV, §3, p. 498; canoRocheSpivakovsky2014 §0; rebeloReis §1"
+     },
+     "prerequisites": [
+      "target:0.2",
+      "target:3.2",
+      "target:4.4",
+      "target:9.5"
+     ],
+     "api": [],
+     "tests": [
+      {
+       "name": "reduced_saddle",
+       "kind": "computation",
+       "statement": "x∂_x − y∂_y reduced; x∂_x + y∂_y not"
+      },
+      {
+       "name": "mm_vs_seidenberg",
+       "kind": "non-example",
+       "statement": "2x∂_x + 3y∂_y is Mattei–Moussu-reduced but not Seidenberg-reduced"
+      },
+      {
+       "name": "degenerate",
+       "kind": "degenerate",
+       "statement": "x²∂_x + y²∂_y has zero linear part"
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "key": "10",
+   "title": "Vector fields and differential forms along a divisor",
+   "targets": [
+    {
+     "id": "10.1",
+     "kind": "definition",
+     "name": "Scheme.logVectorFields",
+     "statement": "The stabiliser subsheaf of T_X of an ideal sheaf; on smooth X, T_X(−log D) and Ω^q_X(log D) of a reduced divisor; Saito (1.1) i ⟺ ii, (1.4), (1.5); coherence, closure under d and Ωⁿ(log D) = h⁻¹Ωⁿ in every characteristic; closure under ∧ and Ω⁰(log D) = O_X when every component of D is generically smooth over k (Saito (1.3)).",
+     "hypotheses": [
+      "X integral, locally of finite type over k; smooth and D reduced effective for the logarithmic sheaves; every component of D generically smooth over k (e.g. k perfect) for closure under ∧ and Ω⁰(log D) = O_X; char 0 for (1.5) iii"
+     ],
+     "locator": {
+      "source": "saito1980",
+      "where": "(1.1)–(1.5); druel2021 §2.6"
+     },
+     "prerequisites": [
+      "target:0.1",
+      "target:7.1",
+      "target:9.1",
+      "roadmap:PurityForFlatCohomology §7.4",
+      "roadmap:DiophantineApproximationAndTranscendence §5.6",
+      "target:0.3"
+     ],
+     "api": [],
+     "tests": [
+      {
+       "name": "xy_log",
+       "kind": "computation",
+       "statement": "along V(xy): x∂_x is logarithmic, ∂_x is not; dx/x is logarithmic, dx/y is not"
+      },
+      {
+       "name": "imperfect_log",
+       "kind": "non-example",
+       "statement": "k = 𝔽_p(s), D = V(x^p − s) ⊆ 𝔸¹_k: 1/h ∈ Ω⁰(log D) is not regular and (1/h)² is not logarithmic"
+      }
+     ]
+    },
+    {
+     "id": "10.2",
+     "kind": "theorem",
+     "name": "logVectorFields_free_iff",
+     "statement": "Contraction and Lie derivative preserve log forms; Ω¹(log D) and T(−log D) are dual, reflexive, locally free in dimension 2; Saito's freeness criteria.",
+     "hypotheses": [
+      "char k = 0",
+      "X smooth of finite type over k",
+      "D reduced effective"
+     ],
+     "locator": {
+      "source": "saito1980",
+      "where": "(1.6)–(1.8)"
+     },
+     "prerequisites": [
+      "target:10.1",
+      "roadmap:SchemeAndStackFoundations §0.6",
+      "tauceti:TauCeti.IsRegularLocalRing.free_of_isReflexive",
+      "roadmap:PurityForFlatCohomology §7.4"
+     ],
+     "api": [],
+     "tests": [
+      {
+       "name": "cusp_free",
+       "kind": "computation",
+       "statement": "y² = x³: Euler and Hamiltonian fields, determinant −6h"
+      },
+      {
+       "name": "xy_det",
+       "kind": "computation",
+       "statement": "V(xy): x∂_x, y∂_y have determinant xy"
+      }
+     ]
+    },
+    {
+     "id": "10.3",
+     "kind": "theorem",
+     "name": "logForms_snc",
+     "statement": "Along a divisor SNC relative to k, T(−log D) is free on the standard basis, dual to dx_i/x_i, dx_j, and D is free; the forms Ω^q(log D) are those of LogCalabiYauPairs §1.2, which identifies them with the terms of logDeRhamComplex X D.",
+     "hypotheses": [
+      "char k = 0",
+      "X smooth of finite type over k",
+      "D SNC relative to k"
+     ],
+     "locator": {
+      "source": "cano2004",
+      "where": "§1.1, p. 918"
+     },
+     "prerequisites": [
+      "target:10.1",
+      "target:10.2",
+      "roadmap:LogCalabiYauPairs §1.2",
+      "roadmap:AlgebraicModuliForArithmeticGeometry §9.10",
+      "roadmap:CrystallineCohomology §CR.5.1",
+      "roadmap:SchemeAndStackFoundations §4.17"
+     ],
+     "api": [],
+     "tests": [
+      {
+       "name": "xy_A3",
+       "kind": "computation",
+       "statement": "V(xy) ⊆ 𝔸³: basis x∂_x, y∂_y, ∂_z"
+      }
+     ]
+    },
+    {
+     "id": "10.4",
+     "kind": "theorem",
+     "name": "Foliation.logEquiv",
+     "statement": "F(log D) = F ∩ T(−log D) is saturated in T(−log D) and involutive; F ↦ F(log D) is a bijection; in rank one F(log D) = F(−Σ ε(D_i)D_i).",
+     "hypotheses": [
+      "X smooth of finite type over k",
+      "D reduced effective"
+     ],
+     "locator": {
+      "source": "cano2004",
+      "where": "§1.1"
+     },
+     "prerequisites": [
+      "target:6.2",
+      "target:7.3",
+      "target:9.1",
+      "target:10.1"
+     ],
+     "api": [],
+     "tests": [
+      {
+       "name": "dx_xy",
+       "kind": "computation",
+       "statement": "O∂_x along V(xy): F(log D) = O·x∂_x"
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "key": "11",
+   "title": "Discrepancies of foliated pairs",
+   "targets": [
+    {
+     "id": "11.1",
+     "kind": "definition",
+     "name": "Foliation.discrepancy",
+     "statement": "a(E, F, Δ) = coefficient of E in K_F̃ − p^*(K_F + Δ) (for exceptional E, the coefficient in K_F̃ + p_*⁻¹Δ − p^*(K_F + Δ)); independent of θ and of the model; equal to −coeff Δ on divisors of X; equal to a(E; X, Δ) for F = T_X.",
+     "hypotheses": [
+      "char k = 0",
+      "X normal, integral, separated, of finite type over k",
+      "K_F + Δ ℚ-Cartier"
+     ],
+     "locator": {
+      "source": "cascSpicer2021",
+      "where": "Definition 2.1 and §2.4; druel2021 Definition 4.1; mcquillan2008 §I.1"
+     },
+     "prerequisites": [
+      "target:7.5",
+      "target:8.4",
+      "target:9.1",
+      "roadmap:MultiplierIdealsOfPairsAndPointSeparation §9.10a",
+      "roadmap:AlgebraicModuliForArithmeticGeometryPartII §0.7"
+     ],
+     "api": [],
+     "tests": [
+      {
+       "name": "TX_blowup",
+       "kind": "computation",
+       "statement": "T_{𝔸²}, blow-up of origin: a(E) = 1"
+      },
+      {
+       "name": "radial_disc",
+       "kind": "computation",
+       "statement": "O·(x∂_x + y∂_y): a(E) = −1, ε(E) = 1"
+      },
+      {
+       "name": "saddle_disc",
+       "kind": "computation",
+       "statement": "O·(x∂_x − y∂_y): a(E) = 0, ε(E) = 0"
+      },
+      {
+       "name": "boundary_nonexceptional",
+       "kind": "computation",
+       "statement": "X = 𝔸², F = T_X, Δ = ½V(x), p = id: a(V(x), T_X, Δ) = −½ (the variant with p_*⁻¹Δ gives 0)"
+      }
+     ]
+    },
+    {
+     "id": "11.2",
+     "kind": "definition",
+     "name": "Foliation.IsLogCanonical",
+     "statement": "Terminal, canonical, log terminal and log canonical foliated pairs, globally and at a point; agreement with §9.10a for F = T_X; empty conditions in dimension ≤ 1 and at points of codimension ≤ 1.",
+     "hypotheses": [
+      "char k = 0",
+      "X normal, integral, separated, of finite type over k"
+     ],
+     "locator": {
+      "source": "cascSpicer2021",
+      "where": "Definition 2.2; mcquillan2008 Definitions I.1.2, I.1.5"
+     },
+     "prerequisites": [
+      "target:9.1",
+      "target:11.1",
+      "roadmap:MultiplierIdealsOfPairsAndPointSeparation §9.10a"
+     ],
+     "api": [],
+     "tests": [
+      {
+       "name": "radial_lc",
+       "kind": "computation",
+       "statement": "the radial foliation is log canonical along E, not canonical"
+      },
+      {
+       "name": "saddle_can",
+       "kind": "computation",
+       "statement": "the saddle is canonical along E, not terminal"
+      }
+     ]
+    },
+    {
+     "id": "11.3",
+     "kind": "theorem",
+     "name": "Foliation.discrepancy_crepant",
+     "statement": "Crepant pullback preserves discrepancies; Druel's Lemma 4.2 on canonicity under projective birational maps.",
+     "hypotheses": [
+      "char k = 0",
+      "X normal, integral, separated, of finite type over k",
+      "F ℚ-Gorenstein for the second part"
+     ],
+     "locator": {
+      "source": "cascSpicer2021",
+      "where": "Lemma 2.6; druel2021 Lemma 4.2"
+     },
+     "prerequisites": [
+      "target:11.1",
+      "target:11.2",
+      "roadmap:MultiplierIdealsOfPairsAndPointSeparation §9.10a"
+     ],
+     "api": [],
+     "tests": [
+      {
+       "name": "saddle_crepant",
+       "kind": "computation",
+       "statement": "the saddle blow-up has K_{p⁻¹F} = p^*K_F near E"
+      },
+      {
+       "name": "radial_crepant",
+       "kind": "computation",
+       "statement": "blow-up of 𝔸², radial foliation: Γ = E and a(E, G, Γ) = −1 = a(E, F, 0)"
+      }
+     ]
+    }
+   ]
+  }
+ ],
+ "suppliers": [
+  {
+   "roadmap": "JetSchemesAndArcSpaces",
+   "sections": [
+    "§0.2"
+   ],
+   "what": "infinite-order Hasse–Schmidt derivations and the exponential of a derivation"
+  },
+  {
+   "roadmap": "NashBlowups",
+   "sections": [
+    "§4.2",
+    "§4.3",
+    "§4.4"
+   ],
+   "what": "Lie derivative on Kähler differentials; minimal primes of a stable ideal; the differential smoothness criterion in characteristic zero"
+  },
+  {
+   "roadmap": "DiophantineApproximationAndTranscendence",
+   "sections": [
+    "§5.4",
+    "§5.6"
+   ],
+   "what": "differentials of a transcendence basis; de Rham differential, contraction and Cartan formula"
+  },
+  {
+   "roadmap": "FormalLagrangeInversion",
+   "sections": [
+    "§3.1",
+    "§3.2"
+   ],
+   "what": "Jacobian at 0 and the formal inverse function theorem"
+  },
+  {
+   "roadmap": "FormalLaurentPuiseux",
+   "sections": [
+    "§1.4",
+    "§1.6"
+   ],
+   "what": "formal coordinates and derivations of K⟦t⟧"
+  },
+  {
+   "roadmap": "SchemeAndStackFoundations",
+   "sections": [
+    "§0.6",
+    "§0.30",
+    "§3.4",
+    "§4.17"
+   ],
+   "what": "reflexive sheaves and hulls; normal schemes; Weil divisors of rational sections; SNC divisors"
+  },
+  {
+   "roadmap": "PurityForFlatCohomology",
+   "sections": [
+    "§7.4"
+   ],
+   "what": "regular local rings are factorial"
+  },
+  {
+   "roadmap": "DynamicalDegreesOfRationalMaps",
+   "sections": [
+    "§1.1"
+   ],
+   "what": "pullback of function fields along dominant rational maps"
+  },
+  {
+   "roadmap": "AlgebraicModuliForArithmeticGeometry",
+   "sections": [
+    "§9.10"
+   ],
+   "what": "SNC relative to k and logDeRhamComplex"
+  },
+  {
+   "roadmap": "LogCalabiYauPairs",
+   "sections": [
+    "§1.2"
+   ],
+   "what": "logarithmic forms along a normal crossing divisor defined by poles; comparison with logDeRhamComplex in the strict case"
+  },
+  {
+   "roadmap": "CrystallineCohomology",
+   "sections": [
+    "§CR.5.1"
+   ],
+   "what": "log differentials of the divisorial log structure"
+  },
+  {
+   "roadmap": "AlgebraicModuliForArithmeticGeometryPartII",
+   "sections": [
+    "§0.7"
+   ],
+   "what": "ℚ-Cartier Weil divisors on normal schemes"
+  },
+  {
+   "roadmap": "MultiplierIdealsOfPairsAndPointSeparation",
+   "sections": [
+    "§9.10a"
+   ],
+   "what": "pullback of ℚ-Cartier divisors and discrepancies of pairs"
+  },
+  {
+   "roadmap": "K3Surfaces",
+   "sections": [
+    "§0.2"
+   ],
+   "what": "the openwise commutator of vector fields in characteristic p, for comparison"
+  }
+ ],
+ "consumers": [
+  {
+   "roadmap": "AlgebraicFoliationsPartII",
+   "what": "proposed: Seidenberg's reduction theorem on surfaces, criteria for foliations by curves, foliated Riemann–Hurwitz and canonicity results, from Layers 4, 9 and 11"
+  }
+ ],
+ "gaps": []
+}
