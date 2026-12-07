@@ -1,0 +1,27 @@
+{
+ "review": {
+  "status": "accepted",
+  "reviewer": "independent-review-PRREVIEW-CongruencesOfTwistedThetaLifts~26",
+  "head": "619b15aa77493146306c29612be439783245ee4a",
+  "pr": 3533,
+  "folder": "ShortGRH/CongruencesOfTwistedThetaLifts",
+  "date": "2026-12-07",
+  "findings": 0,
+  "blocking": 0,
+  "corrections": 2,
+  "format_notes": 1,
+  "notes": "review of the change against main: 274 changed lines since c5393aa. The folder is unchanged since the previous review's head; the changed passages (1.2 (1), 1.2 (3), 1.3 (3), the new paragraphs of 3.1, 4.3, 6.5, the new Needs of 4.4, 6.2, 6.5, and 8.1, 8.3, 8.4) were rechecked against the cited sections at this head (CrystallineRepresentationsAndKisinModules 3.1 (b), 3.5 (e), (f), 4.2 (c), rewritten since; GaloisRepresentationsOfUnitaryEigenforms 1.5, 2.1, 8.4) and on main, and against the pinned Mathlib and Tau Ceti declarations. Sample: 4.3, 6.5, 8.1 changed and 2.5, 6.7, 8.8 affected, checked; the other nine targets untouched and unaffected. Record: same headings and items as the merge base, 8.1 retitled under its number. Automatic checks passed; dependency check 0 problems; Suggested.lean (no declarations) elaborates with no output. Previous remarks: C01 and N01 not repaired and raised again, C02 partly settled. Not verified: wording against [ShortProof] (not in the cache).",
+  "text": "47bb119f6e6f6262",
+  "carried": {
+   "from": "619b15aa77493146306c29612be439783245ee4a",
+   "head": "f089a4f4c0479304da9f6723a90248759f659b12",
+   "findings": 2,
+   "lines": 5,
+   "folders": [
+    "ShortGRH/CongruencesOfTwistedThetaLifts"
+   ],
+   "corrections": true,
+   "onto": "620e6927dc3412dcd8e01f0c0b2c84cb567737bf"
+  }
+ }
+}
