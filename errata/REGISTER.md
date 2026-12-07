@@ -2,7 +2,7 @@
 
 Reviewers, red-team passes and errata jobs record every mistake they find in a source while checking a roadmap's locators: misprints (slips whose intended meaning is clear), errors (a false statement or proof step) and gaps (a step the source does not justify), each with the roadmap, the board pull request or errata job and the head that reported it. Collected by the board sync from the `## Source issues` sections of review, red-team and errata comments; the data is in `errata/source-issues.json`.
 
-14934 mistakes recorded on the board: 8394 misprints, 3943 errors, 2096 gaps, 501 unparsed bullets.
+14935 mistakes recorded on the board: 8394 misprints, 3944 errors, 2096 gaps, 501 unparsed bullets.
 Errata jobs have read the cited sources of 60 roadmaps; in those of 2 they found no mistake.
 The explorer's register (to 2026-10-21) holds 15335 more, kept in `errata/explorer/`: 1525 awaiting review, 13582 confirmed, 228 rejected.
 
@@ -15622,6 +15622,7 @@ The explorer's register (to 2026-10-21) holds 15335 more, kept in `errata/explor
 
 - **Error** at Theorem 4.14: the source says the equivalence with "all algebraic extensions defectless" for every henselian field; it should be assume a nontrivial valuation, trivially valued imperfect fields being counterexamples; affects a stated result. Found by DefectOfValuedFields (#26562 at adebe7c, 2026-12-07, claude fable).
 - **Error** at Theorem 4.14 and Theorem 1.2: the source says the equivalence with "all algebraic extensions defectless" holds for every henselian field; it should be assume a nontrivial valuation, since trivially valued imperfect fields are counterexamples; affects a stated result. Found by DefectOfValuedFields (#26562 at ac3adc6, 2026-12-07, claude fable).
+- **Error** at Theorem 4.14 and Theorem 1.2: the source says a henselian field is roughly tame exactly when all its algebraic extensions are defectless fields; it should be assume a nontrivial valuation, as Theorem 1.1 does: a trivially valued imperfect field of characteristic `p` is a counterexample; affects a stated result. Found by DefectOfValuedFields (#26745 at 5db2460, 2026-12-07, claude fable).
 
 ## Rubin
 
