@@ -1,0 +1,16 @@
+{
+ "review": {
+  "status": "accepted",
+  "reviewer": "independent-review-PRREVIEW-BordismFormalGroups~73",
+  "head": "1218a13878fadb4ff25ab4073eb996640a4be6af",
+  "pr": 4172,
+  "folder": "BordismFormalGroups",
+  "date": "2026-12-07",
+  "findings": 0,
+  "blocking": 0,
+  "corrections": 1,
+  "format_notes": 1,
+  "notes": "review of the change against main: 6 changed lines since f141f54. The pointer to F3.1 leaves F1.5's Needs paragraph; checked that F3.1 states the (V,VT) = (BP_*,BP_*BP) isomorphism at its locator (Ravenel Theorem 4.1.19, printed p. 113) and recomputed the rational ranks and right unit; no seeded target falls in the changed or affected passages; no layer, item, heading or declaration removed; the automatic checks pass (one false positive set aside: the owned folders of this pull request), the dependency-direction check reports 0 problems, Suggested.lean is unchanged and elaborates with three sorry warnings only; one small correction and one format note, both on untouched text in F1.5 (the ModularCurves consumer note).",
+  "text": "03593ca3680587e6"
+ }
+}
