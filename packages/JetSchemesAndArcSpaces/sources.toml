@@ -241,3 +241,98 @@ licence_class = "open-repository"
 status = "certified"
 accessed = "2026-12-05"
 cited_for = ["2.1"]
+
+[[source]]
+id = "EinIshii2015"
+authors = "Lawrence Ein, Shihoko Ishii"
+title = "Singularities with respect to Mather-Jacobian discrepancies"
+year = 2013
+arxiv = "1310.6882v1"
+locator_scheme = "theorem"
+locator = "Proposition 2.13"
+url = "https://arxiv.org/abs/1310.6882v1"
+fetched_from = "https://arxiv.org/pdf/1310.6882v1"
+fetched_at = "2026-12-07T03:29:55Z"
+sha256 = "2e37411119fd6eb28724818bd081f70cf983c2eb5aef7fa9b8bcd62b7eed1cd8"
+licence_class = "open-repository"
+status = "certified"
+accessed = "2026-12-07"
+version_note = "arXiv v1"
+cited_for = ["7.6"]
+
+[[source]]
+id = "deFernexDocampo2014"
+authors = "Tommaso de Fernex, Roi Docampo"
+title = "Jacobian discrepancies and rational singularities"
+year = 2011
+venue = "J. Eur. Math. Soc. (JEMS) 16 (2014), no. 1, 165-199"
+doi = "10.4171/JEMS/430"
+arxiv = "1106.2172v5"
+locator_scheme = "theorem"
+locator = "Theorem 4.10"
+url = "https://arxiv.org/abs/1106.2172v5"
+fetched_from = "https://arxiv.org/pdf/1106.2172v5"
+fetched_at = "2026-12-07T03:30:00Z"
+sha256 = "03b4f3eb701f05cb60c692633c84dc17e819b31171b96ccb42ce3f798bd4c619"
+licence_class = "open-repository"
+status = "certified"
+accessed = "2026-12-07"
+version_note = "arXiv v5"
+cited_for = ["7.6"]
+
+[[source]]
+id = "Ishii2013"
+authors = "Shihoko Ishii"
+title = "Mather discrepancy and the arc spaces"
+year = 2011
+arxiv = "1106.0345v2"
+locator_scheme = "theorem"
+locator = "Proposition 3.10"
+url = "https://arxiv.org/abs/1106.0345v2"
+fetched_from = "https://arxiv.org/pdf/1106.0345v2"
+fetched_at = "2026-12-07T03:30:06Z"
+sha256 = "609b24ac37f6b7f3c7ba4216f2e5e6be0733d06097ea7aff2409ead83643e43b"
+licence_class = "open-repository"
+status = "certified"
+accessed = "2026-12-07"
+version_note = "arXiv v2"
+cited_for = ["7.6"]
+
+[[source]]
+id = "EinMustataYasuda2003"
+authors = "Lawrence Ein, Mircea Mustata, Takehiko Yasuda"
+title = "Jet schemes, log discrepancies and Inversion of Adjunction"
+year = 2002
+venue = "Invent. Math. 153 (2003), 119-135."
+doi = "10.1007/s00222-003-0298-3"
+arxiv = "math/0209392v3"
+locator_scheme = "theorem"
+locator = "Theorem 2.6"
+url = "https://arxiv.org/abs/math/0209392v3"
+fetched_from = "https://arxiv.org/pdf/math/0209392v3"
+fetched_at = "2026-12-07T03:30:12Z"
+sha256 = "589227d66394c636bc88a789e138f02275b1c72a068d24476974c3e24ac6d7d3"
+licence_class = "open-repository"
+status = "certified"
+accessed = "2026-12-07"
+version_note = "arXiv v3"
+cited_for = ["7.5"]
+
+[[source]]
+id = "Mustata2002"
+authors = "Mircea Mustata"
+title = "Singularities of Pairs via Jet Schemes"
+year = 2001
+venue = "J. Amer. Math. Soc. 15 (2002), 599-615."
+arxiv = "math/0102201v1"
+locator_scheme = "theorem"
+locator = "Theorem 0.1"
+url = "https://arxiv.org/abs/math/0102201v1"
+fetched_from = "https://arxiv.org/pdf/math/0102201v1"
+fetched_at = "2026-12-07T03:30:18Z"
+sha256 = "e83eebc06ab265685ca480a322d3b90be741a560a230507da1f03b49bf584848"
+licence_class = "open-repository"
+status = "certified"
+accessed = "2026-12-07"
+version_note = "arXiv v1"
+cited_for = ["7.5"]

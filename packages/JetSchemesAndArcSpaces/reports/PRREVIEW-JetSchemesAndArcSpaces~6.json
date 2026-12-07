@@ -1,0 +1,16 @@
+{
+ "review": {
+  "status": "needs_changes",
+  "reviewer": "independent-review-PRREVIEW-JetSchemesAndArcSpaces~6",
+  "head": "169ef11126c98c04337fb6b0a063240bb63da52a",
+  "pr": 3792,
+  "folder": "JetSchemesAndArcSpaces",
+  "date": "2026-12-07",
+  "findings": 3,
+  "blocking": 3,
+  "corrections": 8,
+  "format_notes": 1,
+  "notes": "Full review. All ten findings of the previous review are repaired (locators partly: 2.4, 5.1, 5.2, 6.1 have none). Seeded sample 1.2, 1.3, 1.4, 2.1, 2.2, 2.4, 3.2, 3.3, 4.2, 4.4, 5.1, 5.2, 7.1, 7.6, 7.7 checked against the texts (about 60 locators in 11 sources; five arXiv sources fetched through the sources service) and by computation. New findings: 6.3 needs X reduced (witness Q[x]/(x^2)); the general jet formula of 7.6 is false when W is not inside V(a) (error in Ein-Ishii Prop 2.13 carried over); the infimum of 7.5 is not attained when mld is minus infinity. Suggested.lean elaborates with ten sorry warnings only; one-tactic probe closes none of the ten statements; 21 Tau Ceti and 22 Mathlib names found at the pins; 24 cross-roadmap citations resolved; dependency check 0 problems; one TeX-syntax hit set aside as a false positive (code span wrapped over two lines).",
+  "text": "907d7a5a87d1eba5"
+ }
+}
