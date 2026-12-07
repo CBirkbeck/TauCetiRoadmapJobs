@@ -1,0 +1,106 @@
+schema = "tauceti-roadmap-sources/v1"
+roadmap = "GraphManifolds"
+
+[[source]]
+id = "Hat"
+authors = "Allen Hatcher"
+title = "Notes on Basic 3-Manifold Topology"
+year = 2007
+locator_scheme = "theorem"
+locator = "Theorem 2.3"
+url = "https://pi.math.cornell.edu/~hatcher/3M/3Mfds.pdf"
+fetched_from = "https://pi.math.cornell.edu/~hatcher/3M/3Mfds.pdf"
+fetched_at = "2026-12-07T05:48:16Z"
+sha256 = "c8add1a8633f36cb50de313f8f340a3f2b63b5548077d6e30f9c51a073398ff6"
+licence_class = "author-page"
+status = "certified"
+accessed = "2026-12-07"
+cited_for = ["2.1", "2.4", "2.6", "2.8", "3.4", "4.3", "6.3"]
+
+[[source]]
+id = "Wal67"
+authors = "Friedhelm Waldhausen"
+title = "Eine Klasse von 3-dimensionalen Mannigfaltigkeiten I, II"
+year = 1967
+doi = "10.1007/BF01425244"
+locator_scheme = "theorem"
+locator = "II, (9.4) Satz"
+url = "https://gdz.sub.uni-goettingen.de/download/pdf/PPN356556735_0004/LOG_0012.pdf"
+fetched_from = "https://gdz.sub.uni-goettingen.de/download/pdf/PPN356556735_0004/LOG_0012.pdf"
+fetched_at = "2026-12-07T05:52:33Z"
+sha256 = "df1d21455067da4fe5c3017e1c6a662897619e71d6e3adb80789dcb017d9f45c"
+licence_class = "open-repository"
+status = "certified"
+accessed = "2026-12-07"
+version_note = "Part II (Invent. Math. 4, 87–117), GDZ scan; Part I not fetched"
+cited_for = ["4.3", "6.2", "6.3"]
+
+[[source]]
+id = "NS12"
+authors = "Andras Nemethi, Agnes Szilard"
+title = "Milnor fibre boundary of a non-isolated surface singularity"
+year = 2009
+arxiv = "0909.0354v2"
+locator_scheme = "section"
+locator = "4.2.1"
+url = "https://arxiv.org/abs/0909.0354v2"
+fetched_from = "https://arxiv.org/pdf/0909.0354v2"
+fetched_at = "2026-12-07T05:53:08Z"
+sha256 = "49cd96572b6bfe39d1655a676bb52f537c339182186a8ff64eb3f02ee5651d47"
+licence_class = "open-repository"
+status = "certified"
+accessed = "2026-12-07"
+version_note = "arXiv v2"
+cited_for = ["5.2", "5.3", "5.4", "5.6", "6.4"]
+
+[[source]]
+id = "VW25"
+authors = "Randall R. Van Why"
+title = "Non-Affine Stein Manifolds and Normal Crossing Divisors"
+year = 2025
+arxiv = "2507.22290v1"
+locator_scheme = "theorem"
+locator = "Theorem 2.17"
+url = "https://arxiv.org/abs/2507.22290v1"
+fetched_from = "https://arxiv.org/pdf/2507.22290v1"
+fetched_at = "2026-12-07T05:53:26Z"
+sha256 = "b8ec6beadae0aa16c9aaa9d0ad371541de1f2dec34fe528048202ddba4dff7f2"
+licence_class = "open-repository"
+status = "certified"
+accessed = "2026-12-07"
+version_note = "arXiv v1"
+cited_for = ["6.4"]
+
+[[source]]
+id = "Shi24"
+authors = "Taketo Shirane"
+title = "A note on combinatorial type and splitting invariants of plane curves"
+year = 2024
+doi = "10.4153/S0008414X26102259"
+arxiv = "2409.07915v2"
+locator_scheme = "section"
+locator = "2.2"
+url = "https://arxiv.org/abs/2409.07915v2"
+fetched_from = "https://arxiv.org/pdf/2409.07915v2"
+fetched_at = "2026-12-07T05:53:42Z"
+sha256 = "025c058a07cca29858725815218ba49c0405344bbd5a0ad7b36d84e33d0d9566"
+licence_class = "open-repository"
+status = "certified"
+accessed = "2026-12-07"
+version_note = "arXiv v2"
+cited_for = ["5.6"]
+
+[[source]]
+id = "NR78"
+authors = "Walter D. Neumann, Frank Raymond"
+title = "Seifert manifolds, plumbing, µ-invariant and orientation reversing maps"
+year = 1978
+venue = "Lecture Notes in Mathematics"
+doi = "10.1007/BFb0061699"
+locator_scheme = "page"
+locator = "163–196"
+url = "https://doi.org/10.1007/BFb0061699"
+licence_class = "none"
+status = "uncertified"
+version_note = "paywalled; cited by its locator without the text"
+cited_for = ["2.6", "2.7"]
