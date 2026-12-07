@@ -1,0 +1,66 @@
+schema = "tauceti-roadmap-sources/v1"
+roadmap = "GraphsOfSpaces"
+
+[[source]]
+id = "LearyStancu"
+authors = "Ian J Leary, Radu Stancu"
+title = "Realising fusion systems"
+year = 2007
+arxiv = "math/0701892v1"
+locator_scheme = "theorem"
+locator = "Theorem 22"
+url = "https://arxiv.org/abs/math/0701892v1"
+fetched_from = "https://arxiv.org/pdf/math/0701892v1"
+fetched_at = "2026-12-07T13:43:39Z"
+sha256 = "9da7d917c4b958bf5518543be82e4bdb3d0e7deeaf5ba4da93e2fa6df9c33a9e"
+licence_class = "open-repository"
+status = "certified"
+accessed = "2026-12-07"
+version_note = "arXiv v1"
+cited_for = ["5.4"]
+
+[[source]]
+id = "Kwon"
+authors = "Sanghoon Kwon"
+title = "On the set of critical exponents of discrete groups acting on regular trees"
+year = 2018
+arxiv = "1807.01572v1"
+locator_scheme = "theorem"
+locator = "Theorem 2.4"
+url = "https://arxiv.org/abs/1807.01572v1"
+fetched_from = "https://arxiv.org/pdf/1807.01572v1"
+fetched_at = "2026-12-07T13:43:45Z"
+sha256 = "979da60aac42d2320b378bad9943a15f973dccb2d79e2a5fddc187c397243ad5"
+licence_class = "open-repository"
+status = "certified"
+accessed = "2026-12-07"
+version_note = "arXiv v1"
+cited_for = ["5.3"]
+
+[[source]]
+id = "Hatcher"
+locator_scheme = "theorem"
+locator = "Theorem 1B.11"
+url = "https://pi.math.cornell.edu/~hatcher/AT/AT.pdf"
+fetched_from = "https://pi.math.cornell.edu/~hatcher/AT/AT.pdf"
+fetched_at = "2026-12-07T13:44:19Z"
+sha256 = "bebb3032bf9021b956da3bd070eb6c67dc662cf849be9cdf6679f677560e5618"
+licence_class = "author-page"
+status = "certified"
+accessed = "2026-12-07"
+cited_for = ["5.4"]
+
+[[source]]
+id = "Geoghegan"
+authors = "Ross Geoghegan"
+title = "Topological Methods in Group Theory"
+year = 2008
+venue = "Graduate Texts in Mathematics"
+doi = "10.1007/978-0-387-74614-2"
+locator_scheme = "theorem"
+locator = "Proposition 6.2.2"
+url = "https://doi.org/10.1007/978-0-387-74614-2"
+licence_class = "none"
+status = "uncertified"
+version_note = "paywalled; cited by its locator without the text"
+cited_for = ["3.3"]
