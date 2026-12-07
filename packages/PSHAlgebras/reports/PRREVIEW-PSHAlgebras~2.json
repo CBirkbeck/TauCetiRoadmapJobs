@@ -1,0 +1,16 @@
+{
+ "review": {
+  "status": "needs_changes",
+  "reviewer": "independent-review-PRREVIEW-PSHAlgebras~2",
+  "head": "c0a04c05e5cb9928b346249508b02daf98aea9a2",
+  "pr": 4565,
+  "folder": "PSHAlgebras",
+  "date": "2026-12-07",
+  "findings": 2,
+  "blocking": 2,
+  "corrections": 6,
+  "format_notes": 1,
+  "notes": "Full review. Seeded sample of all nine sections (1.1-3.3) checked against Grinberg-Reiner arXiv:1409.8356v7 (16 locators read); Macdonald and Zelevinsky not readable. Adversarial table with computed values for every statement. Suggested.lean elaborates with sorry as the only warning (11); it also elaborates with the set_option line removed. Dependency check: 0 problems, no UPWARD or CYCLE. Automatic checks: the one failure (a set_option in Suggested.lean) is real and is R02. Pinned Tau Ceti and Mathlib declarations cited were opened; cross-roadmap citations resolved on main.",
+  "text": "ae76fbdf0cfe9aa2"
+ }
+}
