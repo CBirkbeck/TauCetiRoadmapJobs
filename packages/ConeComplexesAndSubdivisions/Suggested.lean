@@ -27,8 +27,9 @@ The headline theorems, all statable at the pins and all stated below:
   Knudsen–Mumford–Waterman theorem for lattice polytopal complexes.
 * `exists_projective_semistable_subdivision` (README 11.2): the semistable form over the
   half-line.
-* `exists_normalFan` (README 7.1–7.2): the normal fan of a nonempty full-dimensional rational
-  polyhedron, its support, and strict convexity of the negative of its support function.
+* `exists_normalFan` (README 7.1–7.2): the normal fan of a nonempty full-dimensional
+  rational-normal polyhedron, its support, and strict convexity of the negative of its support
+  function.
 -/
 
 namespace TauCetiRoadmap.ConeComplexesAndSubdivisions
@@ -184,9 +185,11 @@ end ConeComplex.Subdivision
 
 /-! ## Layer 7: Normal fans and support functions -/
 
-/-- The rational polyhedron `{u : b j ≤ ⟨u, i (n j)⟩ for all j}` in the dual space, cut out by
-finitely many inequalities with integral normals `n j` and real offsets `b j` (README 7.1). -/
-def rationalPolyhedron {N V : Type*} [AddCommGroup N] [AddCommGroup V] [Module ℝ V]
+/-- The rational-normal polyhedron `{u : b j ≤ ⟨u, i (n j)⟩ for all j}` in the dual space, cut out
+by finitely many inequalities with integral normals `n j` and real offsets `b j` (README 7.1): a
+rational-normal polyhedron in the sense of ScatteringDiagrams §1.1, whose offsets need not be
+rational. -/
+def rationalNormalPolyhedron {N V : Type*} [AddCommGroup N] [AddCommGroup V] [Module ℝ V]
     (i : N →+ V) {κ : Type*} (n : κ → N) (b : κ → ℝ) : Set (Module.Dual ℝ V) :=
   {u | ∀ j, b j ≤ u (i (n j))}
 
@@ -205,22 +208,24 @@ def minPairing {V : Type*} [AddCommGroup V] [Module ℝ V] (P : Set (Module.Dual
 
 /-- **Normal fans** (README 7.1–7.2; Danilov §5.8 and §6.9). Let `P` be a nonempty
 full-dimensional polyhedron in the dual of `V`, cut out by finitely many inequalities with
-integral normals. The cones `minimizingCone P u`, for `u ∈ P`, are the cones of a fan, the normal
-fan of `P`; its support is the dual of the recession cone of `P`; and the negative of
+integral normals and real offsets. The cones `minimizingCone P u`, for `u ∈ P`, are the cones
+of a fan, the normal fan of `P`; its support is the dual of the recession cone of `P`; and the negative of
 `h_P = minPairing P` is strictly convex for it: for `x, y` in the support,
 `h_P(x + y) = h_P(x) + h_P(y)` exactly when `x` and `y` lie in a common cone. -/
 theorem exists_normalFan {N V : Type*} [AddCommGroup N] [AddCommGroup V] [Module ℝ V]
     {i : N →+ V} (hi : IsIntegralLattice i) {κ : Type*} [Finite κ] (n : κ → N) (b : κ → ℝ)
-    (hne : (rationalPolyhedron i n b).Nonempty)
-    (hfull : affineSpan ℝ (rationalPolyhedron i n b) = ⊤) :
+    (hne : (rationalNormalPolyhedron i n b).Nonempty)
+    (hfull : affineSpan ℝ (rationalNormalPolyhedron i n b) = ⊤) :
     ∃ Φ : Fan i,
-      Φ.cones = Set.range
-        (fun u : rationalPolyhedron i n b ↦ minimizingCone (rationalPolyhedron i n b) u) ∧
+      Φ.cones = Set.range (fun u : rationalNormalPolyhedron i n b ↦
+        minimizingCone (rationalNormalPolyhedron i n b) u) ∧
       Φ.support = (PointedCone.dual (LinearMap.id : Module.Dual ℝ V →ₗ[ℝ] Module.Dual ℝ V)
-        {w | ∀ u ∈ rationalPolyhedron i n b, u + w ∈ rationalPolyhedron i n b} : Set V) ∧
+        {w | ∀ u ∈ rationalNormalPolyhedron i n b, u + w ∈ rationalNormalPolyhedron i n b} :
+          Set V) ∧
       ∀ x ∈ Φ.support, ∀ y ∈ Φ.support,
-        (minPairing (rationalPolyhedron i n b) (x + y) =
-            minPairing (rationalPolyhedron i n b) x + minPairing (rationalPolyhedron i n b) y ↔
+        (minPairing (rationalNormalPolyhedron i n b) (x + y) =
+            minPairing (rationalNormalPolyhedron i n b) x +
+              minPairing (rationalNormalPolyhedron i n b) y ↔
           ∃ σ ∈ Φ.cones, x ∈ σ ∧ y ∈ σ) := by
   sorry
 
