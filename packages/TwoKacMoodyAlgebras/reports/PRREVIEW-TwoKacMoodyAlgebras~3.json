@@ -1,0 +1,16 @@
+{
+ "review": {
+  "status": "needs_changes",
+  "reviewer": "independent-review-PRREVIEW-TwoKacMoodyAlgebras~3",
+  "head": "46610e02219c4431a4934b07876750225490619b",
+  "pr": 4043,
+  "folder": "TwoKacMoodyAlgebras",
+  "date": "2026-12-07",
+  "findings": 5,
+  "blocking": 5,
+  "corrections": 6,
+  "format_notes": 2,
+  "notes": "Full review. Seeded sample (0.1, 0.2, 0.3, 0.5, 1.2, 1.6, 2.2, 3.2, 3.3, 3.4, 4.2, 5.1, 5.2, 5.3, 6.2) checked against the arXiv texts of Brundan, Rouquier (2KM, QH), Khovanov-Lauda III, Cautis-Lauda, Chuang-Rouquier, Kang-Kashiwara, KLMS, Webster, Queffelec-Rose, QRS, MSV and BHLW (about 105 locators); the README flags no locator as unverified. Suggested.lean elaborates with only the sorry warning; #check @ of all 24 declarations compared with the README. Automatic checks: the import rule fails (format note); depcheck with the candidate order shows 0 problems; the not-in-order report from the default order is set aside. Findings: 5.3 shifts mismatch the Rickard convention (P1); 4.2 structure theorem uses E for F and claims a finite filtration (P1); 3.4 Rickard complex is called bounded in U-dot (P2); 1.4 rescaling to t_ij = t_ji fails on graphs with cycles (P2); 0.1 says Mathlib has the 2-cell opposite bicategory (P2).",
+  "text": "452191371c68c833"
+ }
+}
