@@ -1167,7 +1167,9 @@ For a Noetherian local ring `(R, m)` (HS Propositions 9.1.3, 9.1.4, Corollary 4.
   unramified; if `R` is reduced and every `R/P` is analytically unramified, so is `R`;
 - (b) if `R` is analytically unramified, so is every localization `R_Q` at a prime;
 - (c) if `R` is analytically unramified, the integral closure of `R` in its total ring of fractions is a
-  finite `R`-module; in particular an analytically unramified local domain is N-1 (Tau Ceti's
+  finite `R`-module (Stacks, Lemma 10.162.10 (4); HS Corollary 4.6.2 (1) states it for a domain, and the
+  reduced case follows from the domain case by the product decomposition of §6.5 with `I = 0` and by
+  (a)); in particular an analytically unramified local domain is N-1 (Tau Ceti's
   `TauCeti.Ring.IsN1`);
 - (d) a Noetherian local domain that is Nagata (`TauCeti.Ring.IsNagata`) is analytically unramified; so
   is a reduced Noetherian local Nagata ring.
@@ -1175,9 +1177,9 @@ For a Noetherian local ring `(R, m)` (HS Propositions 9.1.3, 9.1.4, Corollary 4.
 Route. (a): with `P = 0 : c`, the base's §3.2 (2) and Artin–Rees give the criterion for `R/P` (HS); the
 converse is exactness of completion (Stacks). (b): every ideal of `R_Q` is extended from `R`, and the
 base's §3.2 (2) passes to `R_Q`. (c): the normalization of `R̂` is a finite product of normalizations of
-complete local domains, finite by SchemeAndStackFoundations §0.20, and finiteness descends along the
-faithfully flat `R → R̂` (HS). (d): Stacks 0331 by induction on dimension, and (a) with the quotients of a
-Nagata ring being Nagata (`TauCeti.Ring.IsNagata.quotient`). *Needs:* base §3.2;
+complete local domains (§6.5 with `I = 0`), finite by SchemeAndStackFoundations §0.20, and finiteness
+descends along the faithfully flat `R → R̂` (HS). (d): Stacks 0331 by induction on dimension, and (a) with the quotients of a
+Nagata ring being Nagata (`TauCeti.Ring.IsNagata.quotient`). *Needs:* §6.5; base §3.2;
 SchemeAndStackFoundations §0.20; Tau Ceti `TauCeti.Ring.IsN1`, `TauCeti.Ring.IsNagata`,
 `TauCeti.Ring.IsNagata.quotient`, `AdicCompletion.faithfullyFlat_of_isLocalRing`; Mathlib
 `Ideal.exists_pow_inf_eq_pow_smul`.
@@ -1412,8 +1414,7 @@ Noetherian ring, exactly `n` when the ideal is proper, by Krull's height theorem
   5.4.1, Corollary 5.4.2): `mem_idealIntegralClosure_of_mul_mem_of_le_height` for the colon, with
   `n ≥ 1`, and `height_eq_of_mem_associatedPrimes_idealIntegralClosure` for the heights;
 - (b) (Ratliff) a Noetherian ring in which `(Iᵐ)‾` has no embedded primes for every parameter ideal `I`
-  and every `m ≥ 1` is locally formally equidimensional (HS Theorem 5.4.5, with (i) and, for a
-  Noetherian ring, `⋂ₙ (Iⁿ)‾ = ⋂ {P minimal : I + P ≠ R}`, HS Exercise 5.15);
+  and every `m ≥ 1` is locally formally equidimensional (HS Theorem 5.4.5, with (i) and (j));
 - (c) (Ratliff's dimension formula theorem) for a Noetherian domain the following are equivalent: it is
   universally catenary; it satisfies the dimension formula; it is locally formally equidimensional
   (HS Theorem B.5.1; `tfae_isUniversallyCatenary_satisfiesDimensionFormula`, with Tau Ceti's
@@ -1431,7 +1432,10 @@ Noetherian ring, exactly `n` when the ideal is proper, by Krull's height theorem
 - (i) (Katz) for a Noetherian ring `R` and an ideal `I`: if `P` is associated to `Ī`, there is a minimal
   prime `p ⊆ P` such that `P/p` is associated to the closure of `I(R/p)`; and if `p` is a minimal prime
   and `P` a prime minimal over `I + p`, then for all large `n`, `P` is associated to every ideal `J` with
-  `Iⁿ ⊆ J ⊆ (Iⁿ)‾` (HS Lemma 5.4.4).
+  `Iⁿ ⊆ J ⊆ (Iⁿ)‾` (HS Lemma 5.4.4);
+- (j) for a Noetherian ring `R` and an ideal `I`, `⋂ₙ (Iⁿ)‾` is the intersection of the minimal primes `P`
+  with `I + P ≠ R` (the empty intersection being `R`); in particular, for a proper ideal `I` of a
+  Noetherian local ring, `⋂ₙ (Iⁿ)‾` is the nilradical (HS Exercise 5.15).
 
 Route. (a) (HS): localize at a prime minimal over `Jᵐ : r`, complete (base §1.6), pass to the quotients
 by minimal primes (§10.3 (a), base §1.5) and to the normalization of a complete local domain (finite,
@@ -1470,10 +1474,20 @@ the case `Q = (Q ∩ R)R[X]` through the converse of §10.3 (e), which fails.) (
 catenarity of every finite-type algebra, then §8.1 (a). (i): localize at `P` (§5.2), so that `P` is the
 maximal ideal. For the first claim write `P = Ī : r`; as `r ∉ Ī`, the base's §1.5 gives a minimal prime
 `p` with the image of `r` outside the closure of `I(R/p)`, and `P/p` is the colon of that closure by the
-image of `r`. For the second, choose `k` with `P^k ⊆ I + p` and `p^k` inside the `p`-primary component of
-`0`, and `x ∉ p` with `xp^k = 0`; enlarging `k`, `x ∉ (I^k)‾` by the intersection formula quoted in (b).
-For `n ≥ k`, `P^{2nk} ⊆ (I + p)^{2n} ⊆ Iⁿ + pⁿ`, so `xP^{2nk} ⊆ J`, while `x ∉ J ⊆ (I^k)‾`: the proper ideal
-`J : x` contains a power of `P`. *Needs:* §§5.2, 5.5, 6.3, 6.5, 8.1, 8.2, 9.5, 10.1–10.3; base §§1.5,
+image of `r`. For the second, as `p` is minimal, the primary components of `0` other than the
+`p`-primary one are not contained in `p`, so their intersection has an element `x ∉ p`; as a power of `p`
+lies in the `p`-primary component, `x` kills it. This `x` is not nilpotent and `I` lies in the maximal
+ideal `P`, so by (j) there is `k` with both `x ∉ (I^k)‾` and `xp^k = 0` (both persist as `k` grows). As
+`P` is the radical of `I + p`, some `P^c` lies in `I + p`, so `P^{2cn} ⊆ Iⁿ + pⁿ`; for `n ≥ k` the product
+`xP^{2cn}` then lies in `Iⁿ ⊆ J`, while `x ∉ J` because `J ⊆ (Iⁿ)‾ ⊆ (I^k)‾`. So `J : x` is a proper ideal
+containing a power of the maximal ideal `P`, and `P` is associated to `J`. (j): `⊇` by the base's §1.5,
+modulo each minimal prime `P`: an element of the right side maps to `0` when `I + P ≠ R`, and the image
+of `Iⁿ` is the unit ideal when `I + P = R`. `⊆`: let `x` lie in every `(Iⁿ)‾` but outside a minimal prime
+`P` with `I + P ≠ R`, and put `D = R/P`; the image `x̄ ≠ 0` lies in every `((ID)ⁿ)‾` (base §1.5). If
+`I ⊆ P`, these closures are `0` for `n ≥ 1`, the zero ideal of the domain `D` being prime (§5.1). Otherwise `ID` is a nonzero proper ideal, inside a nonzero maximal ideal `M` of `D`; a discrete
+valuation ring `V` between `D` and its fraction field with centre `M` (§7.1 (c)) has
+`((ID)ⁿ)‾ ⊆ (ID)ⁿV` (§7.2), whose elements have value at least `n`, and `x̄` cannot have value at least
+`n` for every `n`. *Needs:* §§5.1, 5.2, 5.5, 6.3, 6.5, 7.1, 7.2, 8.1, 8.2, 9.5, 10.1–10.3; base §§1.5,
 1.6; SchemeAndStackFoundations §§0.16, 0.17, 0.20, 0.21, 4.13; AdicSpacesPartIII §R2.10; Tau Ceti `AdicCompletion.faithfullyFlat_of_isLocalRing`, `TauCeti.Excellence.IsUniversallyCatenary`,
 `TauCeti.forall_isDomain_and_isIntegrallyClosed_iff_satisfiesSerreR_one_and_satisfiesSerreS_two`.
 
@@ -1486,6 +1500,10 @@ For `n ≥ k`, `P^{2nk} ⊆ (I + p)^{2n} ⊆ Iⁿ + pⁿ`, so `xP^{2nk} ⊆ J`, 
   `gr_I(R) ≅ k[[y]][X]/(yX)`, whose minimal primes `(X)` and `(y)` both have one-dimensional quotients.
 - (a) for `n = 1` reads `(0ᵐ)‾ : x₁ = (0ᵐ)‾`, that is, a parameter `x₁` is a nonzerodivisor modulo the
   nilradical.
+- (j) in `k × k` with `I = k × 0`: `I` is idempotent and prime, so `(Iⁿ)‾ = I` for `n ≥ 1` and the
+  intersection is `k × 0`; the minimal prime `0 × k` has `I + P = R` and is left out. Intersecting over
+  all minimal primes would give the nilradical `0`; the two agree when every minimal prime `P` has
+  `I + P ≠ R`, as for a proper ideal of a local ring.
 
 ### 12.6 Localization, centres and the analytic spread
 
