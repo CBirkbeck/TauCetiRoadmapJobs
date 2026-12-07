@@ -1,0 +1,16 @@
+{
+ "review": {
+  "status": "accepted",
+  "reviewer": "independent-review-PRREVIEW-ReductiveGroups~132",
+  "head": "1218a13878fadb4ff25ab4073eb996640a4be6af",
+  "pr": 4172,
+  "folder": "ReductiveGroups",
+  "date": "2026-12-07",
+  "findings": 0,
+  "blocking": 0,
+  "corrections": 5,
+  "format_notes": 1,
+  "notes": "review of the change against main: 174 changed lines since f141f54. Checked: a word diff shows the Borel and root-datum items moved verbatim into §7.1/§7.2 and the §9B split-reductivity target moved into §9B.1; all 25 base layers are kept. Seeded sample: Milne 2017 locators of §§7.1-7.2 (Def 17.6 p353, Thms 17.9-17.10 p354, Cor 1.39 p18, Thm 16.33(d) pp335-336, Thms 21.11/21.32/21.37, Cor 21.12, 21.17-21.18) and Conrad-Feng §§12.1-12.3 all match; untouched 1.1 (Jantzen 1985 §2.10 p41, §2.8 from p36), 8.1 (Conrad RGS Def 5.1.1 p136) and 8.2 (Def 6.1.1/Rem 6.1.2 pp186-187) match. Automatic checks all pass; rerun by hand, only the check for changes outside the folder fired, on the PR's own 40 folders (false positive). depcheck: 51 roadmaps, 265 edges, 0 problems. lake env lean exits 0 with 13 sorry warnings; #check @ of all 24 declarations shows no lost binder. 15 pinned declarations opened. Overlaps: open PR #3027 adds its own ReductiveGroups §7.1 (centralizers), cited by four roadmaps at its head, and conflicts in Layers 7 and 9E with no stated order (C04). Corrections: §7.1 Needs over-cites §3A.5; the 7C and 9 Dependencies paragraphs omit edges; §7.2 states no hypothesis on G; #3027 id clash; the description. Format note: printed order of §§7.1-7.2.",
+  "text": "9770ceebed777310"
+ }
+}
