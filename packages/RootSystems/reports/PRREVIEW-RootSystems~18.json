@@ -1,0 +1,16 @@
+{
+ "review": {
+  "status": "accepted",
+  "reviewer": "independent-review-PRREVIEW-RootSystems~18",
+  "head": "1218a13878fadb4ff25ab4073eb996640a4be6af",
+  "pr": 4172,
+  "folder": "RepresentationTheory/RootSystems",
+  "date": "2026-12-07",
+  "findings": 0,
+  "blocking": 0,
+  "corrections": 1,
+  "format_notes": 1,
+  "notes": "review of the change against main: 18 changed lines since f141f54. Checked: the sign dichotomy and simple-reflection permutation moved from §1.1 to the new §1.5, computed on A2, I2(5), infinite dihedral, rank one and empty index; the changed Layer 1 Examples sentence; §1.1 no longer needing §1.2; the record against the merge base (6 layers, none removed or retitled, the moved statement intact); citations of RootSystems Layer 1 in EnriquesSurfaces and LogCalabiYauPairs (none breaks); the seeded sample where it falls in the change (§§1.1-1.3; Humphreys uncertified, Davis D.3 read); the pull request's text for RootSystems; overlap with RootSystemsPartII, ReflectionInvariantTheory, OrthogonalTamagawaAndLatticeMass, ReductiveGroups, KacMoody (nothing shared). Automatic checks: gate clean apart from the outside-folder check, which lists only this pull request's own folders; depcheck 0 problems; elaboration exit 0 with 15 sorry warnings. One small correction (§1.5 has no locator) and one format note (a suggested Check), neither blocking.",
+  "text": "9770ceebed777310"
+ }
+}
