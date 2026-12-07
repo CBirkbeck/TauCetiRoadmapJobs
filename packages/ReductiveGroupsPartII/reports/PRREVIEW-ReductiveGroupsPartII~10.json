@@ -1,0 +1,16 @@
+{
+ "review": {
+  "status": "accepted",
+  "reviewer": "independent-review-PRREVIEW-ReductiveGroupsPartII~10",
+  "head": "1218a13878fadb4ff25ab4073eb996640a4be6af",
+  "pr": 4172,
+  "folder": "ReductiveGroupsPartII",
+  "date": "2026-12-07",
+  "findings": 0,
+  "blocking": 0,
+  "corrections": 6,
+  "format_notes": 2,
+  "notes": "review of the change against main: 504 changed lines since f141f54. Checked: the three new sections RG2.3.8, RG2.3.9 and RG2.4.5 and every moved item against the merge base, word for word (nothing removed; no layer, heading, item, slug or Check lost); every section-prefixed citation; the internal section and item dependency graphs (only the RG2.2.1/RG2.2.3 cycle of C05 remains); citations of the moved items on main and at the 45 open heads; the other open revision #3027. Seeded sample where it falls in changed text (tame descent of buildings, cardinalities of Iwahori double cosets, the changed Needs line of full fixers versus connected parahorics): 21 locators read in Prasad, Bruhat-Tits II, Kisin-Pappas, Kisin-Pappas-Zhou, Fintzen, He 2018, Richarz, van Hoften, Kisin and Haines-Rapoport; Tits 2.6.1 not readable. Dependency check: 0 problems. Elaboration: 11 sorry warnings only; #check of all 18 declarations unchanged. Automatic checks: four form-level signature hits in untouched Suggested.lean lines, already changed by #3027 (N02). Six small corrections (Needs line of kottwitz-rational-surjectivity, Needs of the Weil-restriction stabilizer models, field of RG2.3.9, locator placement in double-coset-cardinalities, the description's no-cycle claim, order against #3027) and two format notes, none blocking.",
+  "text": "9770ceebed777310"
+ }
+}
