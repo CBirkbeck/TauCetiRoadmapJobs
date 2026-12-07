@@ -1,0 +1,16 @@
+{
+ "review": {
+  "status": "accepted",
+  "reviewer": "independent-review-PRREVIEW-AbelianSchemesWithThetaStructuresAndTheirCohomology~28",
+  "head": "258028239ccccc89fcb1979ca95814ce3b0d785d",
+  "pr": 3533,
+  "folder": "ShortGRH/AbelianSchemesWithThetaStructuresAndTheirCohomology",
+  "date": "2026-12-07",
+  "findings": 0,
+  "blocking": 0,
+  "corrections": 0,
+  "format_notes": 0,
+  "notes": "incremental re-review of 0 changed lines since 619b15a. Checked the pull request's title and description against the head: the previous C01 is repaired (the description now states the 9.1 hypothesis and the retitling of 10.4), and each sentence about this folder was verified (the 9.1 counterexample recomputed, titles, comparison-layer placement, no section or declaration removed, no supplier added or dropped). Resolved again the 14 section ids cited in the six sibling folders that changed; elaboration of Suggested.lean gives the sorry warning only; depcheck 0 problems; the worker's automatic checks all passed. The seeded sample lies in unchanged text and was not reopened.",
+  "text": "9f4b09cb796c515b"
+ }
+}
