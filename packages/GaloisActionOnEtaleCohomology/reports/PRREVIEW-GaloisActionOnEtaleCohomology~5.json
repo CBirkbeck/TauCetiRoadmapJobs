@@ -1,0 +1,16 @@
+{
+ "review": {
+  "status": "accepted",
+  "reviewer": "independent-review-PRREVIEW-GaloisActionOnEtaleCohomology~5",
+  "head": "a7a9df2557fb0928ac5ad52b63116c73e407ce9c",
+  "pr": 4656,
+  "folder": "GaloisActionOnEtaleCohomology",
+  "date": "2026-12-07",
+  "findings": 0,
+  "blocking": 0,
+  "corrections": 2,
+  "format_notes": 1,
+  "notes": "review of the change against main: 4 changed lines since ffd6ddd. Checked the two repointed PadicPeriodRings citations (former §2, now §§2.1–2.8) and the untouched §0.2 Check citing §1.1 against PadicPeriodRings at this head; the other supplier citations of the contract resolved; no seeded-sample target lies in changed or affected text. Automatic checks all passed; Suggested.lean elaborates with sorry as the only warning; depcheck 0 problems; no layer, heading or declaration removed. Two small corrections (cite §2.1 exactly; untouched text: no Check uses the general-base case) and one format note.",
+  "text": "1cc0229f3a82f12f"
+ }
+}
