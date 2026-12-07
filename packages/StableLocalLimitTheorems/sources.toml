@@ -1,0 +1,62 @@
+schema = "tauceti-roadmap-sources/v1"
+roadmap = "StableLocalLimitTheorems"
+
+[[source]]
+id = "CaravennaDoney"
+authors = "Francesco Caravenna, Ron Doney"
+title = "Local large deviations and the strong renewal theorem"
+year = 2016
+venue = "Electron. J. Probab. 24 (2019), paper no. 72, 1-48"
+doi = "10.1214/19-EJP319"
+arxiv = "1612.07635v3"
+locator_scheme = "equation"
+locator = "(2.6)"
+url = "https://arxiv.org/abs/1612.07635v3"
+fetched_from = "https://arxiv.org/pdf/1612.07635v3"
+fetched_at = "2026-12-07T16:50:51Z"
+sha256 = "c45688f751ed299f51487729a5ad560cf3a473d66e76e3ad41939005645fa328"
+licence_class = "open-repository"
+status = "certified"
+accessed = "2026-12-07"
+version_note = "arXiv v3"
+cited_for = ["2.1"]
+
+[[source]]
+id = "Kortchemski2013"
+authors = "Igor Kortchemski"
+title = "A simple proof of Duquesne's theorem on contour processes of conditioned Galton-Watson trees"
+year = 2011
+venue = "Séminaire de Probabilités XLV, 537-558, Lecture Notes in Math., 2078, Springer, Cham, 2013"
+doi = "10.1007/978-3-319-00321-4_20"
+arxiv = "1109.4138v3"
+locator_scheme = "theorem"
+locator = "Theorem 1"
+url = "https://arxiv.org/abs/1109.4138v3"
+fetched_from = "https://arxiv.org/pdf/1109.4138v3"
+fetched_at = "2026-12-07T16:50:56Z"
+sha256 = "86dfe68f05a856902914d8fa173f7994f9f6d2b28c94508ea2ab0864bfc889e6"
+licence_class = "open-repository"
+status = "certified"
+accessed = "2026-12-07"
+version_note = "arXiv v3"
+cited_for = ["2.1"]
+
+[[source]]
+id = "Kortchemski2012"
+authors = "Igor Kortchemski"
+title = "Invariance principles for Galton-Watson trees conditioned on the number of leaves"
+year = 2011
+venue = "Stochastic Process. Appl. 122 (2012), no. 9, 3126-3172"
+doi = "10.1016/j.spa.2012.05.013"
+arxiv = "1110.2163v4"
+locator_scheme = "theorem"
+locator = "Theorem 1.10"
+url = "https://arxiv.org/abs/1110.2163v4"
+fetched_from = "https://arxiv.org/pdf/1110.2163v4"
+fetched_at = "2026-12-07T16:51:04Z"
+sha256 = "b440b41c539db76de594cb6725ed2a67d9440da73c267126f3bdf97defd8c403"
+licence_class = "open-repository"
+status = "certified"
+accessed = "2026-12-07"
+version_note = "arXiv v4"
+cited_for = ["1.3"]
