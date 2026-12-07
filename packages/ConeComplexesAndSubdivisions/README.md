@@ -879,7 +879,7 @@ Layers 0, 1, 2, 4 and 5.
 
 ## Layer 7: Normal fans and support functions
 
-### 7.1 The normal fan of a rational polyhedron
+### 7.1 The normal fan of a rational-normal polyhedron
 
 Let `i : N →+ V` be an integral lattice. First prove that the dual lattice `N →+ ℤ`, with the real
 extension of characters `TauCeti.Toric.IsIntegralLattice.realCharacter`, is an integral lattice of
@@ -1129,9 +1129,10 @@ Prove:
 For `c ≥ 1`, define the dilation cX as the polytopal complex of `(C(X), N^(c), ℓ/c)` (2.4). Prove
 that on each cell it is the dilation `cP` with the affine lattice A, about any point of A, up to a
 lattice translation (Adiprasito–Liu–Temkin §3), that `c(c'X) = (cc')X`, and that for an
-arbitrary slicing function ℓ on a cone complex Σ and `c_0` a common multiple of the values of ℓ on
-the primitive ray generators, `(Σ, N^(c_0), ℓ/c_0)`, with its zero cells identified, is `C(X)` for
-the lattice polytopal complex X of slices of Σ at height `c_0`. *Needs:* 2.4, 9.1.
+arbitrary slicing function ℓ on a cone complex Σ and `c_0` a positive common multiple of the
+values of ℓ on the primitive ray generators, `(Σ, N^(c_0), ℓ/c_0)`, with its zero cells
+identified, is `C(X)` for the lattice polytopal complex X of slices of Σ at height `c_0`.
+*Needs:* 2.4, 9.1.
 
 **Checks.**
 
@@ -1360,7 +1361,7 @@ disjoint union of its connected components, each with one zero cell, and the sta
 follows from those for the components with c the least common multiple of their constants. In the
 standard presentation the cone form is `exists_projective_unimodular_dilation`.
 
-Route: let `c_0` be a common multiple of the numbers of vertices of
+Route: let `c_0` be a positive common multiple of the numbers of vertices of
 the cells. The barycentre of the cone of a cell with n vertices has height n, so, read with the
 same cones for the lattices `N^(c_0)` (2.4), every ray of the barycentric subdivision of `C(X)`
 (5.1) has its primitive generator at height `c_0`, and that subdivision is a lattice triangulation
@@ -1471,8 +1472,9 @@ Owned elsewhere and cited:
 - ConvexAnalysisAndDuality owns support functions (§2.1) and normal cones (Conventions); 7.1–7.2
   compare with them.
 - WeilConjectures §6.3 owns the regular absolutely projective subdivision of every complete fan
-  (through a toric Chow lemma), and §6.4 the complete regular non-projective fan; 8.3 only shows
-  that a regular subdivision projective over an absolutely projective fan is absolutely projective.
+  (through a projective subdivision and a regular refinement), and §6.4 the complete regular
+  non-projective fan; 8.3 only shows that a regular subdivision projective over an absolutely
+  projective fan is absolutely projective.
 - HeightsRationalPointsAndObstructions §3.15 owns the Galois-equivariant smooth projective fan and
   its equivariant regular subdivision with decreasing multiplicities; ShimuraCompactifications
   §§0.13–0.15 own arithmetic cone systems with their common refinements and smooth projective
