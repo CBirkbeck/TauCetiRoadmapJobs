@@ -1,0 +1,24 @@
+{
+ "review": {
+  "status": "accepted",
+  "reviewer": "independent-review-PRREVIEW-CompositeThetaLiftsAndShortForms~23",
+  "head": "a182f345fef3263b1d504ceae41eb5ab80b3f87e",
+  "pr": 3533,
+  "folder": "ShortGRH/CompositeThetaLiftsAndShortForms",
+  "date": "2026-12-06",
+  "findings": 0,
+  "blocking": 0,
+  "corrections": 1,
+  "format_notes": 2,
+  "notes": "review of the change against main: 228 changed lines since c5393aa. The folder's two files are identical to the head the previous review read; every changed passage was checked again at this head (Conventions, 1.1 (b), 1.2, 1.3, 1.5 (a), 1.7 (f), 2.4, 4.9, 5.1, 5.6, Layer 6 and the Suggested.lean docstring) against OneSidedPrimeSumBoundsAndAdmissibleData 1.1 and 7.3, AdelicUnitaryGroupsAndAlgebraicModularForms 6.6 and 8.6, HermitianFormsAndLattices 5.1, AutomorphicFormsOnReductiveGroups 7.4 and 7.5, and 11 Mathlib and Tau Ceti declarations at the pins. Seeded sample: 1.2 against Bombieri1973 and 5.1 against Borel1963; the [ShortProof] pointers were not opened, and the sampled targets in untouched text were not checked. Automatic checks all pass; dependency check 0 problems; Suggested.lean elaborates with no output (no declarations). One small correction (the description omits the Fitting-ideal extension of Layer 6 and misreports the 5.1 citation) and two format notes, none blocking.",
+  "text": "f374d6fdfa4129dd",
+  "carried": {
+   "from": "a182f345fef3263b1d504ceae41eb5ab80b3f87e",
+   "head": "a182f345fef3263b1d504ceae41eb5ab80b3f87e",
+   "findings": 1,
+   "lines": 0,
+   "folders": [],
+   "corrections": true
+  }
+ }
+}
