@@ -1,0 +1,16 @@
+{
+ "review": {
+  "status": "accepted",
+  "reviewer": "independent-review-PRREVIEW-IntegralClosureOfIdealsAndReductionsPartII~1",
+  "head": "740a0cbdb853025856409e317309fa279c302921",
+  "pr": 4686,
+  "folder": "IntegralClosureOfIdealsAndReductionsPartII",
+  "date": "2026-12-07",
+  "findings": 0,
+  "blocking": 0,
+  "corrections": 2,
+  "format_notes": 0,
+  "notes": "Full review. Seeded sample (5.1, 5.2, 5.4, 6.1, 6.5, 7.6, 9.1, 9.3, 9.5, 11.4, 12.1, 12.3, 12.6, 12.8, 13.3) verified against huneke-swanson (authors' online version) with its errata, lejeune-teissier, lipman-1969, temkin-2023-relative-log and stacks-algebra; no locator flagged unverified; the README's corrections of HS 5.2.4, 6.8.3-6.8.4, 8.6.6, 10.2.2, 10.2.4, 10.4.2-10.4.3 and B.4.6 confirmed on their counterexamples. Automatic checks: all passed; dependency check 49 roadmaps, 218 edges, 0 problems; lake env lean on Suggested.lean: 18 sorry warnings only; one-tactic probe: 0 of 18 theorems close; 32 elaborated signatures compared with the README. Cross-roadmap citations resolved on main and at the base roadmap's open head; ownership searched by object in Mathlib, Tau Ceti, main and the open heads. Corrections: C01 Caratheodory step of 6.4 (c) cites the affine Mathlib lemma; C02 description's Dependencies sentence lists nothing.",
+  "text": "76aa5524424de796"
+ }
+}
