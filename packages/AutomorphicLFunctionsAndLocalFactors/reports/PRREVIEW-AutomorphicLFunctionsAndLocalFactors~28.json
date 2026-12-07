@@ -1,0 +1,16 @@
+{
+ "review": {
+  "status": "accepted",
+  "reviewer": "independent-review-PRREVIEW-AutomorphicLFunctionsAndLocalFactors~28",
+  "head": "5efe96efda8f45dcc9b75437b8751cf18b34cf94",
+  "pr": 4172,
+  "folder": "AutomorphicLFunctionsAndLocalFactors",
+  "date": "2026-12-07",
+  "findings": 0,
+  "blocking": 0,
+  "corrections": 2,
+  "format_notes": 0,
+  "notes": "review of the change against main: 4 changed lines since f141f54. Checked: the two edited lines of AL.2.2.1 against AdelicAlgebraicGroups at this head (§§1.2, 1.5, 4.5, 5.2 and the new §5.4), with computed instances over Q and Q(i); the merge-base record (6 layers, none removed or retitled, no heading or statement removed); the dependency check (51 roadmaps, 260 edges, 0 problems); elaboration of Suggested.lean (exit 0, 14 sorry warnings only); the seeded sample, the Check for the theta-Mellin formula of AL.3.5.1, against Cogdell's Columbia lectures §1.1.3, pp. 4-5 (60 against 30); the open revisions of this README; the pull request's text. The automatic checks all passed. Previous review: no findings to repair. Two small corrections: the product level U1 is credited to §1.5 instead of §§5.2 and 5.4, and (untouched text) AL.2.2.1 restates §5.2's compact openness.",
+  "text": "b596bb0d3ee98959"
+ }
+}
