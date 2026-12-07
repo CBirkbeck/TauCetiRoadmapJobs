@@ -1,0 +1,16 @@
+{
+ "review": {
+  "status": "accepted",
+  "reviewer": "independent-review-PRREVIEW-GroupSchemesOverABase~27",
+  "head": "1218a13878fadb4ff25ab4073eb996640a4be6af",
+  "pr": 4172,
+  "folder": "GroupSchemesOverABase",
+  "date": "2026-12-07",
+  "findings": 0,
+  "blocking": 0,
+  "corrections": 0,
+  "format_notes": 1,
+  "notes": "review of the change against main: 2 changed lines since f141f54. The changed 7.1 Needs line adds ReductiveGroups 9B.1, which exists with the same heading on main and at this head and proves split reductivity of the 9B model; no cycle (ReductiveGroups never cites this roadmap). Checked: ModularCurves 0C still maps to its 0.3 finite-group quotient; 7.2 and 7.4 (which cite 7.1) against Steinberg 1965 Lemma 6.2, Cor. 6.4, Thm 6.1(b), Lemma 6.3, Thms 1.4, 7.1, 7.9, 8.1; adversarial rows for 7.1 (SL2, GL3, SL2 x Gm, PGL3 negative control, base change over F2) and for 9B.1's SL2 Check; 13 cross-roadmap ids resolved at head. Automatic checks: dependency check 0 problems; gate rerun clean except outside-folder (41 files, all folders this pull request owns; set aside); lake env lean on Suggested.lean: 25 sorry warnings only, file unchanged. One format note on the wording '9B and 9B.1'. Previous review left no finding open.",
+  "text": "9770ceebed777310"
+ }
+}
