@@ -1,0 +1,16 @@
+{
+ "review": {
+  "status": "accepted",
+  "reviewer": "independent-review-PRREVIEW-FiniteOperatorCalculus~1",
+  "head": "3b00eb62918855a3e444a6332d9ecabe3a99aa11",
+  "pr": 4385,
+  "folder": "FiniteOperatorCalculus",
+  "date": "2026-12-07",
+  "findings": 0,
+  "blocking": 0,
+  "corrections": 3,
+  "format_notes": 5,
+  "notes": "Full review. Adversarial pass over every statement and Check by hand (zero ring, Q x Q, n = 0, 1, 2, phi'(0) = 0, z = 0), 22 table rows with computed values. Seeded sample 1.1-1.3, 2.3, 3.1, 3.3, 3.4, 5.1, 5.2, 5.4, 6.1-6.5: mathematics checked, source locators not verifiable (none of the five cited texts readable from a legal place; 0 of 69 locators read). Suggested.lean elaborated at the pins: 40 sorry warnings only, no set_option, no sorry'd data; one-tactic probe on six targets; injectivity of toSheffer stated on a scratch copy. 20 cross-roadmap citations resolved on main and at open heads; nine local copies compared with their owners. Dependency check: 0 problems. Automatic checks: import form (format note), one empty-section flag set aside as a false positive. Left to humans: untested source wording/arrangement, name overlap with the author's lean-COMB, three suppliers still in open pull requests.",
+  "text": "993bac700aa51be1"
+ }
+}
