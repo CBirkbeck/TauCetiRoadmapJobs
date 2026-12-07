@@ -1,0 +1,28 @@
+{
+ "review": {
+  "status": "accepted",
+  "reviewer": "independent-review-PRREVIEW-HolomorphicDiscreteSeriesOfUnitaryGroups~12",
+  "head": "803f4cc6e124c8af00f8f2d700d3b9bd89753341",
+  "pr": 3533,
+  "folder": "ShortGRH/HolomorphicDiscreteSeriesOfUnitaryGroups",
+  "date": "2026-12-07",
+  "findings": 0,
+  "blocking": 0,
+  "corrections": 1,
+  "format_notes": 3,
+  "notes": "incremental re-review of 22 changed lines since a182f34. Checked: the two repairs (the identification paragraph moved into 4.1's In standard terms; 9.5 (b) under the standing hypothesis of 9.5), recomputed on U(1,1) and n = 2, 3 instances, and every passage that cites them; DiscreteSeriesCoefficientsAndAutomorphicMetrics 8.3 resolved on main; the title and description against the head (one omission, C01). Previous C01 and C02 repaired; N01-N03 carried. Seeded sample: only 9.5 falls in changed text, its two text locators paywalled. Automatic checks all passed; dependency check 0 problems; Suggested.lean elaborates with sorry as the only warning.",
+  "text": "044e38096c2dc2d1",
+  "carried": {
+   "from": "803f4cc6e124c8af00f8f2d700d3b9bd89753341",
+   "head": "803f4cc6e124c8af00f8f2d700d3b9bd89753341",
+   "findings": 1,
+   "lines": 0,
+   "folders": [],
+   "corrections": true
+  },
+  "rewrote": {
+   "from": "c3b2604e2e5167b4",
+   "to": "044e38096c2dc2d1"
+  }
+ }
+}
