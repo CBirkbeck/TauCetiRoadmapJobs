@@ -71,7 +71,7 @@
      ],
      "locator": {
       "source": "CN",
-      "where": "§1; D23 §1; Endler72 §18"
+      "where": "§1, Proposition 3.3; D23 §1; Endler72 §18"
      },
      "prerequisites": [
       "target:0.1",
@@ -162,49 +162,31 @@
    "targets": [
     {
      "id": "1.1",
-     "kind": "theorem",
-     "name": "sum_ramificationIndex_mul_residueDegree_le",
-     "statement": "For finite L/K with prolongations W₁..W_g: [L:K] = Σ[L_{Wᵢ}ʰ:Kʰ] and Σ e(Wᵢ/V)f(Wᵢ/V) ≤ [L:K].",
+     "kind": "definition",
+     "name": "defect",
+     "statement": "For finite L/K with prolongations W₁..W_g: [L:K] = Σ[L_{Wᵢ}ʰ:Kʰ] and Σ e(Wᵢ/V)f(Wᵢ/V) ≤ [L:K]. For an h-finite algebraic (L,W)/(K,V) inside Kᵃ, d(W/V) = [Lʰ:Kʰ]/(e·f) with Lʰ = L·Kʰ; equals [L:K]/(e·f) if W is the only prolongation. K is defectless in finite L iff equality in the fundamental inequality iff all d(Wᵢ/V) = 1.",
      "hypotheses": [
-      "L/K finite"
+      "L/K finite (fundamental inequality)",
+      "[Lʰ:Kʰ] finite (defect)"
      ],
      "locator": {
       "source": "K10a",
-      "where": "(1.2); KN (9), (10); Endler72 (17.5)"
+      "where": "(1.2); KN (9), (10), §2.3; Endler72 (17.5); T13 Remark 2.1.1; D23 Definition 4.8; K11 (2.1)"
      },
      "prerequisites": [
       "roadmap:LocalFieldsRamificationPartII §1.4",
       "roadmap:LocalFieldsRamificationPartII §1.3",
       "roadmap:AxKochenErshov Layer 1",
-      "target:0.1"
-     ],
-     "api": [],
-     "tests": [
-      {
-       "name": "Q_sqrt2_7",
-       "kind": "computation",
-       "statement": "ℚ(√2)/ℚ at 7: two prolongations, Σ eᵢfᵢ = 2 = [L:K]; counting up to conjugacy gives a spurious defect"
-      }
-     ]
-    },
-    {
-     "id": "1.1b",
-     "kind": "definition",
-     "name": "defect",
-     "statement": "For an h-finite algebraic (L,W)/(K,V) inside Kᵃ, d(W/V) = [Lʰ:Kʰ]/(e·f) with Lʰ = L·Kʰ; equals [L:K]/(e·f) if W is the only prolongation. K is defectless in finite L iff equality in the fundamental inequality iff all d(Wᵢ/V) = 1.",
-     "hypotheses": [
-      "[Lʰ:Kʰ] finite"
-     ],
-     "locator": {
-      "source": "KN",
-      "where": "§2.3; T13 Remark 2.1.1; D23 Definition 4.8; K11 (2.1)"
-     },
-     "prerequisites": [
-      "target:1.1",
+      "target:0.1",
       "roadmap:LocalFieldsRamificationPartII §2.8",
       "roadmap:RigidAnalyticGeometry §8.2"
      ],
      "api": [
+      {
+       "name": "sum_ramificationIndex_mul_residueDegree_le",
+       "role": "bound",
+       "statement": "fundamental inequality: Σ e(Wᵢ/V)f(Wᵢ/V) ≤ [L:K], with [L:K] = Σ[L_{Wᵢ}ʰ:Kʰ]"
+      },
       {
        "name": "one_le",
        "role": "bound",
@@ -214,14 +196,14 @@
        "name": "normal_conj",
        "role": "structure",
        "statement": "for normal L/K all prolongations have the same defect"
-      },
-      {
-       "name": "prime_degree",
-       "role": "characterisation",
-       "statement": "a unibranched extension of prime degree is a defect extension iff immediate"
       }
      ],
      "tests": [
+      {
+       "name": "Q_sqrt2_7",
+       "kind": "computation",
+       "statement": "ℚ(√2)/ℚ at 7: two prolongations, Σ eᵢfᵢ = 2 = [L:K]; counting up to conjugacy gives a spurious defect"
+      },
       {
        "name": "schmidt",
        "kind": "computation",
@@ -247,7 +229,7 @@
       "where": "(2.1), Lemmas 2.1, 2.3; KN Lemma 2.7, (20), (21)"
      },
      "prerequisites": [
-      "target:1.1b"
+      "target:1.1"
      ],
      "api": [],
      "tests": [
@@ -296,7 +278,7 @@
      "id": "1.4",
      "kind": "theorem",
      "name": "defect_eq_pow_ringExpChar",
-     "statement": "Every h-finite defect is a power of p (1 if p = 1), and [L:K] = Σ dᵢeᵢfᵢ for finite L/K; every finite extension of Kᵗ is a tower of normal degree-p extensions, already over a finite N ⊆ Kᵗ.",
+     "statement": "Every h-finite defect is a power of p (1 if p = 1); a unibranched extension of prime degree is a defect extension iff immediate; and [L:K] = Σ dᵢeᵢfᵢ for finite L/K; every finite extension of Kᵗ is a tower of normal degree-p extensions, already over a finite N ⊆ Kᵗ.",
      "hypotheses": [
       "L/K h-finite"
      ],
@@ -305,7 +287,7 @@
       "where": "(2.1) and proof after Lemma 4.17; Kbook Lemma 11.17, Corollary 11.18; KN (10); K10a Lemma 2.9; KR23 Lemma 2.14; Ostrowski35; ZariskiSamuelII Ch. VI Cor. to Thm 25"
      },
      "prerequisites": [
-      "target:1.1b",
+      "target:1.1",
       "target:1.2",
       "target:1.3",
       "roadmap:LocalFieldsRamificationPartII §2.2",
@@ -314,7 +296,13 @@
       "mathlib:isCyclic_tfae",
       "tauceti:TauCeti.ArtinSchreier.isGalois"
      ],
-     "api": [],
+     "api": [
+      {
+       "name": "prime_degree",
+       "role": "characterisation",
+       "statement": "a unibranched extension of prime degree is a defect extension iff immediate"
+      }
+     ],
      "tests": [
       {
        "name": "p_one",
@@ -398,7 +386,7 @@
       "where": "§1; K10b §1.1; Kbook §11.2, Corollary 11.8"
      },
      "prerequisites": [
-      "target:1.1b",
+      "target:1.1",
       "target:1.4",
       "roadmap:AdicCoefficientsAndComparisonsPartII §5.2a"
      ],
@@ -443,7 +431,7 @@
       "where": "Theorem 1.1, Corollary 2.2; K10b Theorem 2.14, Corollary 2.15; KK05 Lemma 3.2; KN Lemma 2.5; Kbook Theorem 11.12, Lemma 11.9; Endler72 Theorem 18.2"
      },
      "prerequisites": [
-      "target:1.1b",
+      "target:1.1",
       "target:1.2",
       "target:2.1",
       "roadmap:LocalFieldsRamificationPartII §1.3",
@@ -714,7 +702,7 @@
      "hypotheses": [],
      "locator": {
       "source": "K10a",
-      "where": "Theorems 1.4, 1.6, 1.8; §6 (Lemma 6.1, Proposition 6.3); Lemma 2.11, Corollary 2.12"
+      "where": "Theorems 1.4, 1.6, 1.8; §6 (Lemma 6.1, Propositions 6.3, 6.4); Lemma 2.11, Corollary 2.12"
      },
      "prerequisites": [
       "target:2.4",
@@ -775,7 +763,7 @@
      "id": "4.1",
      "kind": "theorem",
      "name": "completion_henselian / krasner",
-     "statement": "K̂/K immediate and K dense; for finite L/K, L·K̂ is the completion of L with unique prolongation; Krasner's lemma over a henselian field of any height; K henselian ⇒ K̂ henselian and K separable-algebraically closed in K̂; over henselian K̂, close polynomials over K have the same splitting field.",
+     "statement": "K̂/K immediate and K dense; for finite L/K and a prolongation W, L·K̂ (in the completion of (L,W)) is that completion, and its valuation is the only prolongation of V̂ to L·K̂ restricting to W on L (the only one outright when K̂ is henselian); Krasner's lemma over a henselian field of any height; K henselian ⇒ K̂ henselian and K separable-algebraically closed in K̂; over henselian K̂, close polynomials over K have the same splitting field.",
      "hypotheses": [],
      "locator": {
       "source": "KN",
@@ -796,6 +784,11 @@
        "name": "height_two",
        "kind": "non-example",
        "statement": "ℚ((t)) with the composite t-adic/p-adic valuation is complete but not henselian (X² − a, a ≡ 1 mod p non-square)"
+      },
+      {
+       "name": "uniqueness_relative_to_W",
+       "kind": "non-example",
+       "statement": "K = ℚ((t)) composite t-adic/p-adic, L = K(√a) = ℚ(√a)((t)): K̂ = K, L·K̂ = L, and p splits in ℚ(√a), so V̂ has two prolongations to L·K̂; uniqueness holds only relative to W"
       },
       {
        "name": "krasner_needs_henselian",
@@ -1077,7 +1070,7 @@
      "id": "6.2",
      "kind": "theorem",
      "name": "maximalPurelyWild_valueGroup_residueField",
-     "statement": "K henselian, p > 1, W (W_s) maximal (separable) purely wild: Γ_W = Γ_{W_s} = p-divisible hull of Γ_K, κ_W = perfect hull of κ_K, κ_{W_s} = κ_W if V nontrivial.",
+     "statement": "K henselian, p > 1, P (P_s) maximal (separable) purely wild: Γ_P = Γ_{P_s} = p-divisible hull of Γ_K, κ_P = perfect hull of κ_K, κ_{P_s} = κ_P if V nontrivial.",
      "hypotheses": [
       "K henselian",
       "p > 1"
@@ -1099,12 +1092,12 @@
       {
        "name": "trivial",
        "kind": "non-example",
-       "statement": "trivially valued 𝔽_p(t): W_s = K, κ_W = perfect hull: nontriviality needed"
+       "statement": "trivially valued 𝔽_p(t): P_s = K, κ_P = perfect hull: nontriviality needed"
       },
       {
        "name": "Qp",
        "kind": "computation",
-       "statement": "ℚ_p: Γ_W = ℤ[1/p], κ_W = 𝔽_p"
+       "statement": "ℚ_p: Γ_P = ℤ[1/p], κ_P = 𝔽_p"
       }
      ]
     },
@@ -1161,14 +1154,27 @@
      },
      "prerequisites": [
       "target:6.1",
-      "target:6.3"
+      "target:6.3",
+      "tauceti:TauCeti.IntermediateField.finrank_adjoin_simple_eq_finrank_adjoin_simple_of_isIntegrallyClosedIn",
+      "tauceti:TauCeti.linearDisjoint_fieldRange_of_isIntegrallyClosedIn"
      ],
-     "api": [],
+     "api": [
+      {
+       "name": "linearlyDisjoint_of_relSepAlgClosed",
+       "role": "structure",
+       "statement": "K relatively separable-algebraically closed in F and b separable algebraic over K ⇒ F and K(b) linearly disjoint over K; hence F linearly disjoint from every separable-algebraic L/K (K19c Lemma 2.1(1), (2)); the relatively algebraically closed case is Tau Ceti's"
+      }
+     ],
      "tests": [
       {
        "name": "Qp_in_Cp",
        "kind": "non-example",
        "statement": "ℚ_p ⊆ ℂ_p is not relatively algebraically closed and ℚ_p is not tame"
+      },
+      {
+       "name": "inseparable_b",
+       "kind": "non-example",
+       "statement": "K = 𝔽_p(t) in F = 𝔽_p(t^{1/p}), b = t^{1/p}: [F(b):F] = 1 < p = [K(b):K]; separability of b needed"
       }
      ]
     },
@@ -1428,11 +1434,11 @@
      "id": "8.3",
      "kind": "theorem",
      "name": "defect_subhenselian_function_field",
-     "statement": "Subhenselian F/K without transcendence defect: d(F/K) = sup_T d(F/K(T)) is finite and equals d(F/K(T)) for standard T; there is finite K′ with L·F/L(T) defectless and d(F/K) = d(L/K)/d(L·F/F) = max_N d(N/K)/d(N·F/F) for algebraic L ⊇ K′.",
+     "statement": "Subhenselian F/K without transcendence defect: d(F/K) = sup_T d(F/K(T)) is finite and equals d(F/K(T)) for standard T; there is finite K′ with L·F/L(T) defectless for every algebraic L ⊇ K′, and d(F/K) = d(L/K)/d(L·F/F) = max_N d(N/K)/d(N·F/F) for every such L with L/K h-finite (in particular finite).",
      "hypotheses": [],
      "locator": {
       "source": "KN",
-      "where": "Theorem 1.5, §2.5, Lemmas 2.15, 2.16"
+      "where": "Theorem 1.5, §2.5, Lemmas 2.15, 2.16, 2.21, 2.22"
      },
      "prerequisites": [
       "target:1.2",
@@ -1447,7 +1453,12 @@
       {
        "name": "rational",
        "kind": "computation",
-       "statement": "F = K(T): d = 1; the product form would exceed 1"
+       "statement": "F = K(T): d = 1, d(L·F/F) = d(L/K) for finite L, so the quotient is 1; the product form would give d(L/K)² > 1"
+      },
+      {
+       "name": "h_finite_needed",
+       "kind": "non-example",
+       "statement": "K = ℚ_p, L = Kᵃ: [Lʰ:Kʰ] infinite, d(L/K) undefined; only defectlessness of L·F/L(T) is asserted"
       }
      ]
     },
@@ -1825,7 +1836,7 @@
  ],
  "consumers": [
   {
-   "roadmap": "LocalUniformization",
+   "roadmap": "a planned roadmap on local uniformization",
    "what": "Conventions and §6.1, §§2.1–2.3, §6.6, §8.1, §8.2, §8.4, first assertion of §9.3"
   },
   {
