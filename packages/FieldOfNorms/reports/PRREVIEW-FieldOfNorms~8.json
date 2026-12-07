@@ -1,0 +1,16 @@
+{
+ "review": {
+  "status": "accepted",
+  "reviewer": "independent-review-PRREVIEW-FieldOfNorms~8",
+  "head": "a7a9df2557fb0928ac5ad52b63116c73e407ce9c",
+  "pr": 4656,
+  "folder": "FieldOfNorms",
+  "date": "2026-12-07",
+  "findings": 0,
+  "blocking": 0,
+  "corrections": 4,
+  "format_notes": 2,
+  "notes": "review of the change against main: 12 changed lines since ffd6ddd. The six changed lines repoint citations of PadicPeriodRings to its reorganised sections; each was resolved at this head (1.2, 2.1, 2.8) and the step of 4.2 that uses the character criterion was recomputed against 2.8 and against Wintenberger 2004, Prop. 2 (the one seeded-sample target in changed text). Layers and headings compared with the merge base: none removed or retitled; Suggested.lean unchanged and elaborates with three sorry warnings only. Dependency check: 0 problems. Automatic checks all pass. Four small corrections and one format note are in untouched text (carried from the earlier review, for a separate pull request); one format note on the changed citations. The one-tactic probe and the downstream-use check were not rerun (no Lean or statement change).",
+  "text": "7020f9d2ab32d4e3"
+ }
+}
