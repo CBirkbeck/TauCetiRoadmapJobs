@@ -1,0 +1,16 @@
+{
+ "review": {
+  "status": "needs_changes",
+  "reviewer": "independent-review-PRREVIEW-ModelCategories~4",
+  "head": "9c28f29e8d6d32cbc3c295f89f4ed3d7beb457de",
+  "pr": 4660,
+  "folder": "ModelCategoryTheory/ModelCategories",
+  "date": "2026-12-07",
+  "findings": 7,
+  "blocking": 7,
+  "corrections": 6,
+  "format_notes": 3,
+  "notes": "Full review. All 15 sampled sections checked; 61 source locators read at the text (Cisinski, HTT, HKRS, GKR, Rosicky, Beke, Simpson, Joyal-Tierney Prop. 7.15); Hovey and Hirschhorn not readable. Library names checked at the pinned Mathlib and Tau Ceti: three Tau Ceti lemmas, one Tau Ceti file and Mathlib's model structure on Under X are absent (R01); saturation of weak equivalences unowned (R02). Suggested.lean elaborates with sorry warnings only; one-tactic probes close nothing; a scratch statement of the projective model structure elaborates (R07). Automatic checks pass except the dependency check, whose single cycle line is a false positive (family name read as a roadmap); no UPWARD edge. Previous findings concerned the earlier text of this folder in #2269 and are moot or carried as C05 and R02.",
+  "text": "de9b715c6b5b5f6d"
+ }
+}
