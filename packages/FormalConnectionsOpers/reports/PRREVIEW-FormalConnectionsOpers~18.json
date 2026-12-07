@@ -1,0 +1,16 @@
+{
+ "review": {
+  "status": "accepted",
+  "reviewer": "independent-review-PRREVIEW-FormalConnectionsOpers~18",
+  "head": "cdf5b6bb4fbb486c0a606cf253b5402c9068b021",
+  "pr": 4352,
+  "folder": "FormalConnectionsOpers",
+  "date": "2026-12-07",
+  "findings": 0,
+  "blocking": 0,
+  "corrections": 0,
+  "format_notes": 1,
+  "notes": "review of the change against main: 8 changed lines since 5bf1356. Checked the four 'moment' -> 'momentum' replacements in README sections 7.2 and 8.2: the notion is the Hamiltonian one in each; adversarial rows computed for the N((t)) momentum map (sl2 level set, equivariance, freeness, first-class constraints). Locators of the touched sentences read at Frenkel 2007 (Lemma 4.2.2 p. 112, section 8.3.2 pp. 246-247, Lemma 8.3.2) and Frenkel-Gaitsgory (Prop. 4.1.1, Lemmas 4.3.1-4.3.2); the seeded sample does not fall in the changed passages. No layer or item removed against the merge base; section 7.2 cited by id from GeometricRepresentationCategories still resolves. Elaboration exit 0 with three sorry warnings; dependency check 0 problems. Automatic check on files outside the folder (Completed/AnalyticToricGeometry/README.md, one word) set aside and passed to the human reviewers. One format note: the old heading anchor of 7.2 is not kept.",
+  "text": "3765789137b58fcb"
+ }
+}
