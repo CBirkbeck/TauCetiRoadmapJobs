@@ -1,0 +1,16 @@
+{
+ "review": {
+  "status": "accepted",
+  "reviewer": "independent-review-PRREVIEW-FourDimensionalTorusSurgery~7",
+  "head": "6203c91f084dea715ceab96e0ec2c6f74bd5f184",
+  "pr": 3780,
+  "folder": "FourDimensionalTorusSurgery",
+  "date": "2026-12-07",
+  "findings": 0,
+  "blocking": 0,
+  "corrections": 0,
+  "format_notes": 0,
+  "notes": "incremental re-review of 82 changed lines since 23bc6ca. Previous R01, R02, C01, N01, N02 all repaired: the §4.4 relative signature form and the Novikov route were recomputed (disc bundle, T²×S², CP², diag forms), the §3.1 retraction checked at |z|=1 and for continuity. The five Lean signatures that replace letI by an instance binder and equation were elaborated (21 sorry warnings only), compared by #check with README §§1.3, 1.5, 2.1, 2.2, and probed with one tactic (all stay open). Automatic checks all passed; depcheck 0 problems; no change outside the folder; title and description still match. Seeded sample checked where it falls in the changed passages (1.2, 1.3, 1.5, 2.2). Atiyah–Singer III and Gompf–Stipsicz unreadable (left to the human reviewers).",
+  "text": "98af5963fbed20d9"
+ }
+}
