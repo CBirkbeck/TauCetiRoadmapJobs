@@ -1,0 +1,16 @@
+{
+ "review": {
+  "status": "needs_changes",
+  "reviewer": "independent-review-PRREVIEW-LieGroupoidsPoisson~6",
+  "head": "89f0334b87326ac5fa943584c9eafbdab0b152c5",
+  "pr": 4352,
+  "folder": "LieGroupoidsPoisson",
+  "date": "2026-12-07",
+  "findings": 1,
+  "blocking": 1,
+  "corrections": 1,
+  "format_notes": 0,
+  "notes": "incremental re-review of 0 changed lines since cdf5b6b; checked: previous R01 (edit of Completed/AnalyticToricGeometry/README.md outside the carried folders) still present at this head, so not repaired; folder byte-identical to cdf5b6b; dependency check 0 problems; Suggested.lean elaborates with only two sorry warnings; rightInvariant_bracket sign recomputed on the affine group and on matrix groups; pull-request text agrees with the head; seeded sample outside changed passages, not re-read; GSM 217 not readable.",
+  "text": "3765789137b58fcb"
+ }
+}
