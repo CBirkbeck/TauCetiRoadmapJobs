@@ -1,0 +1,16 @@
+{
+ "review": {
+  "status": "accepted",
+  "reviewer": "independent-review-PRREVIEW-WilksLambdaAndMANOVA~2",
+  "head": "a67cc1f8079f335441993bec79fd36e2bfdb571c",
+  "pr": 4351,
+  "folder": "WilksLambdaAndMANOVA",
+  "date": "2026-12-07",
+  "findings": 0,
+  "blocking": 0,
+  "corrections": 1,
+  "format_notes": 0,
+  "notes": "incremental re-review of 19 changed lines since 9a93c38. Checked: R01 and R02 of the previous review repaired (the Summary's p = 1 and p = 2 F laws recomputed on (1,4,2) and (2,3,1) and derived from the q = 1, q = 2 cases by the symmetry; the linear-model and one-way clauses now assume a positive definite scale), previous C01, N01, N02 repaired; the changed Summary sentences compared with 2.3, 2.4, 3.3, 3.4 and their Lean statements; one small correction (the one-way clause of the Summary omits p + k <= N, instance p = 1, N = k = 3). Seeded sample: the diff changes no locator; Marden's ten locators remain unread (no legal copy), Witkovsky (17) stands as checked. Automatic checks all passed; Suggested.lean elaborates with ten sorry warnings only; dependency check 0 problems, no UPWARD or CYCLE; no change outside the folder; pull request text agrees with the head.",
+  "text": "f0ce8bfc8165dd49"
+ }
+}
