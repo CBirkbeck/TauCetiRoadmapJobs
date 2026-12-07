@@ -1,0 +1,1876 @@
+{
+ "roadmap": "AdditivePolynomialsAndWoundUnipotentGroups",
+ "title": "Additive polynomials and wound unipotent groups",
+ "parent": null,
+ "summary": "Additive polynomials over rings of characteristic p, the twisted polynomial rings R{F} and R{tau} with division and the kernel correspondence, and the Rosenlicht-Tits structure theory of unipotent groups over arbitrary fields of characteristic p: elementary unipotent groups and k{F}-modules, split and wound groups, the cckp-kernel, the split part and wound quotient, forms of G_a, torus actions, Conrad's structure theorem for solvable groups, and Oesterle's compactness criterion over local fields.",
+ "baseline": {
+  "mathlib": "1b1ccf4b088b32fa3f23f2de1127433254a81e1e",
+  "tauceti": "2fd255d997f47c0b5d834ee416c7015d55444ce5"
+ },
+ "layers": [
+  {
+   "key": "1",
+   "title": "Additive polynomials and twisted polynomial rings",
+   "targets": [
+    {
+     "id": "1.1",
+     "kind": "theorem",
+     "name": "MvPolynomial.isAdditive_iff_isPPolynomial",
+     "statement": "If p = 0 in the commutative ring R, a polynomial f in R[x_1..x_n] satisfies f(x+y) = f(x)+f(y) exactly when it is an R-linear combination of monomials x_i^(p^j). A p-polynomial is uniquely a sum of one-variable p-polynomials and vanishes at 0. Over a nonzero Q-algebra the additive one-variable polynomials are the c*x. If x^n (n >= 2) is additive over a nonzero ring R then n is a power of a prime l with l = 0 in R.",
+     "hypotheses": [
+      "R commutative ring",
+      "p prime with (p : R) = 0 for the main equivalence",
+      "R nonzero for the two complements"
+     ],
+     "locator": {
+      "source": "Con15",
+      "where": "Prop. 1.6 (over a field); Def. 1.5; Exercise U.2(i)-(iii)"
+     },
+     "prerequisites": [
+      "mathlib:MvPolynomial",
+      "mathlib:Nat.choose",
+      "tauceti:PowerSeries.subst_X_add_X_eq_add_iff",
+      "tauceti:PowerSeries.subst_X_add_X_eq_add_iff_of_natCast_eq_zero",
+      "tauceti:TauCeti.lazardGcd"
+     ],
+     "api": [
+      {
+       "name": "IsAdditivePolynomial",
+       "role": "definition",
+       "statement": "f(x + y) = f(x) + f(y) in R[x, y]"
+      },
+      {
+       "name": "IsPPolynomial",
+       "role": "definition",
+       "statement": "every monomial in the support of f is x_i^(p^j)"
+      },
+      {
+       "name": "IsPPolynomial.sum_components",
+       "role": "structure",
+       "statement": "f = sum_i f_i(x_i) uniquely, with f_i one-variable p-polynomials"
+      }
+     ],
+     "tests": [
+      {
+       "name": "const_additive",
+       "kind": "degenerate",
+       "statement": "a constant c is additive iff c = 0"
+      },
+      {
+       "name": "x1x2_not_additive",
+       "kind": "non-example",
+       "statement": "x_1 x_2 is never additive over a nonzero ring"
+      },
+      {
+       "name": "zmod4_sq",
+       "kind": "non-example",
+       "statement": "over Z/4, x^2 is not additive (cross term 2xy); p = 0 is needed"
+      },
+      {
+       "name": "dual_numbers",
+       "kind": "computation",
+       "statement": "over F_2[e]/(e^2), e x^3 is not additive"
+      },
+      {
+       "name": "zmod6",
+       "kind": "non-example",
+       "statement": "over Z/6 no x^n with n >= 2 is additive"
+      }
+     ]
+    },
+    {
+     "id": "1.2",
+     "kind": "construction",
+     "name": "SkewPolynomial.frobeniusEval",
+     "statement": "For R with CharP R p, ev : R{F} -> R[x], sum a_i F^i -> sum a_i x^(p^i), is an additive injection onto the one-variable p-polynomials with ev(1) = x and ev(f g) = ev f o ev g; R{F} is the endomorphism ring of the R-group G_a under composition. For q = p^r and an F_q-algebra R, the F_q-linear polynomials are the sum a_i x^(q^i); R{tau} is isomorphic to them under composition; the ring map R{tau} -> R{F}, tau -> F^r, is injective with image the F_q-linear elements, equal to the centralizer of F_q.",
+     "hypotheses": [
+      "R commutative with CharP R p",
+      "for R{tau}: q = p^r, r >= 1, R an F_q-algebra"
+     ],
+     "locator": {
+      "source": "Mil15",
+      "where": "Example 15.40, formula (108); Con15 Exercise U.2(iii); Poo22 §3.1; ABCLNP26 Def. 3.1; Rus70 §2 p. 530"
+     },
+     "prerequisites": [
+      "target:1.1",
+      "mathlib:SkewPolynomial",
+      "mathlib:frobenius",
+      "mathlib:iterateFrobenius",
+      "mathlib:Polynomial.comp",
+      "mathlib:GaloisField",
+      "tauceti:RingHom.powersMulSemiringAction",
+      "tauceti:TauCeti.OreExtension.skewPolynomialEquiv"
+     ],
+     "api": [
+      {
+       "name": "frobeniusEval_mul",
+       "role": "multiplicativity",
+       "statement": "ev (f * g) = (ev f).comp (ev g)"
+      },
+      {
+       "name": "frobeniusEval_injective",
+       "role": "injectivity",
+       "statement": "ev is injective"
+      },
+      {
+       "name": "range_frobeniusEval",
+       "role": "image",
+       "statement": "the range of ev is the set of one-variable p-polynomials"
+      },
+      {
+       "name": "tauToF",
+       "role": "comparison",
+       "statement": "the ring hom R{tau} -> R{F}, a -> a, tau -> F^r, injective, image the F_q-linear elements = centralizer of F_q"
+      }
+     ],
+     "tests": [
+      {
+       "name": "F4_noncomm",
+       "kind": "computation",
+       "statement": "in F_4{F}, F w = w^2 F != w F; in F_4{tau} with q = 4, tau w = w tau"
+      },
+      {
+       "name": "xp_not_Fq_linear",
+       "kind": "non-example",
+       "statement": "x^p is not F_q-linear when r >= 2"
+      },
+      {
+       "name": "order_witness",
+       "kind": "computation",
+       "statement": "ev(F a) = a^p x^p = ev F o ev a, while ev a o ev F = a x^p = ev(a F)"
+      }
+     ]
+    },
+    {
+     "id": "1.3",
+     "kind": "theorem",
+     "name": "AdditiveGroup.homEquivMatrix",
+     "statement": "For R with CharP R p, Hom_{R-gp}(G_a^n, G_a^m) is the set of m x n matrices over R{F}, acting on points by (phi x)_i = sum_j ev(phi_ij)(x_j) with Hopf map y_i -> sum_j ev(phi_ij)(x_j); composition is the matrix product and Aut(G_a^n) = GL_n(R{F}).",
+     "hypotheses": [
+      "R commutative with CharP R p",
+      "n, m natural numbers"
+     ],
+     "locator": {
+      "source": "Con15",
+      "where": "Prop. 1.6 (case m = 1 over a field); derived from 1.1-1.2"
+     },
+     "prerequisites": [
+      "target:1.1",
+      "target:1.2",
+      "tauceti:TauCeti.AdditiveGroup.groupScheme",
+      "tauceti:TauCeti.AdditiveGroup.coordinateHopfAlgebra",
+      "roadmap:ReductiveGroups Layer 0"
+     ],
+     "api": [
+      {
+       "name": "homEquivMatrix_comp",
+       "role": "composition",
+       "statement": "composition of homomorphisms is the matrix product"
+      },
+      {
+       "name": "autEquivGL",
+       "role": "units",
+       "statement": "Aut(G_a^n) = GL_n(R{F})"
+      }
+     ],
+     "tests": [
+      {
+       "name": "inverse_shear",
+       "kind": "computation",
+       "statement": "[[1,F],[0,1]] [[1,-F],[0,1]] = 1; the transpose [[1,0],[F,1]] is the different automorphism (x,y) -> (x, y + x^p)"
+      },
+      {
+       "name": "one_by_one",
+       "kind": "computation",
+       "statement": "[F][a] = [a^p F] != [a F] for a not in F_p"
+      }
+     ]
+    },
+    {
+     "id": "1.4",
+     "kind": "theorem",
+     "name": "Bialgebra.homGaEquivPrimitive",
+     "statement": "For a commutative Hopf R-algebra H (CharP R p), phi -> phi^*(t) is a bijection from Hom(Spec H, G_a) onto the primitive elements P(H); P(H) is a left R{F}-module by (sum a_i F^i) h = sum a_i h^(p^i), functorial in H; over a field k, A (x)_k P(H) -> P(A (x)_k H) is bijective for every k-algebra A.",
+     "hypotheses": [
+      "R commutative with CharP R p",
+      "H commutative Hopf R-algebra",
+      "base change bullet: R = k a field, A any k-algebra"
+     ],
+     "locator": {
+      "source": "Mil15",
+      "where": "formulas (106)-(107) and the paragraph after Example 15.40; Con15 proof of Prop. 4.1"
+     },
+     "prerequisites": [
+      "target:1.2",
+      "target:1.3",
+      "mathlib:Bialgebra.IsPrimitiveElem",
+      "mathlib:Module.Flat",
+      "roadmap:ReductiveGroups Layer 0"
+     ],
+     "api": [
+      {
+       "name": "primitiveModule",
+       "role": "construction",
+       "statement": "the left R{F}-module of primitive elements"
+      },
+      {
+       "name": "primitiveModule_baseChange",
+       "role": "base change",
+       "statement": "A (x)_k P(H) = P(A (x)_k H) over a field"
+      }
+     ],
+     "tests": [
+      {
+       "name": "P_Ga",
+       "kind": "computation",
+       "statement": "P(k[t]) = ev(k{F})"
+      },
+      {
+       "name": "P_alphap",
+       "kind": "computation",
+       "statement": "P(alpha_p) = k{F}/k{F}F and P(Z/p) = k{F}/k{F}(F - 1)"
+      },
+      {
+       "name": "P_mup",
+       "kind": "non-example",
+       "statement": "P(mu_p) = 0; a group-like element is not primitive"
+      }
+     ]
+    },
+    {
+     "id": "1.5",
+     "kind": "theorem",
+     "name": "SkewPolynomial.frobenius_degree_separable",
+     "statement": "For a field k of characteristic p and f = sum_{i<=m} a_i F^i with a_m != 0: k[t] is free of rank p^m over k[ev(f)(t)], so f : G_a -> G_a is finite faithfully flat of degree p^m with kernel of order p^m; ev(f)' = a_0, so ker f is etale iff a_0 != 0; k{F} is a domain with additive degree and units k^x.",
+     "hypotheses": [
+      "k field of characteristic p",
+      "a_m != 0"
+     ],
+     "locator": {
+      "source": "Mil15",
+      "where": "Example 15.40; Rus70 §2 p. 530; Poo22 §3.1"
+     },
+     "prerequisites": [
+      "target:1.2",
+      "tauceti:TauCeti.OreExtension.isDomain",
+      "tauceti:TauCeti.OreExtension.natDegree_mul",
+      "tauceti:TauCeti.OreExtension.skewPolynomialEquiv",
+      "mathlib:Polynomial.derivative",
+      "mathlib:Polynomial.Separable"
+     ],
+     "api": [],
+     "tests": [
+      {
+       "name": "F_kernel",
+       "kind": "computation",
+       "statement": "F has degree p, kernel alpha_p, derivative 0; F - 1 has etale kernel Z/p and derivative -1"
+      },
+      {
+       "name": "nonreduced_unit",
+       "kind": "non-example",
+       "statement": "over F_p[e]/(e^2), (1 + eF)(1 - eF) = 1, a unit of degree 1"
+      },
+      {
+       "name": "F_not_surjective_on_points",
+       "kind": "non-example",
+       "statement": "over F_p(t), F is not surjective on k-points but is faithfully flat"
+      }
+     ]
+    },
+    {
+     "id": "1.6",
+     "kind": "construction",
+     "name": "SkewPowerSeries.equivAdditiveFormalEnd",
+     "statement": "For R with CharP R p, R{F}F^n is a two-sided ideal and R[[F]] := lim R{F}/R{F}F^n; sum a_i F^i -> sum a_i X^(p^i) is a bijection onto the endomorphisms of the additive formal group law carrying product to composition; an element is a unit iff a_0 is a unit; truncation identifies R[[F]]/R[[F]]F^n with R{F}/R{F}F^n, and for a field k the units of k{F}/k{F}F^n are the classes with a_0 != 0 (Russell's U_n).",
+     "hypotheses": [
+      "R commutative with CharP R p"
+     ],
+     "locator": {
+      "source": "Rus70",
+      "where": "§2, p. 530"
+     },
+     "prerequisites": [
+      "target:1.2",
+      "mathlib:FormalGroup.𝔾ₐ",
+      "tauceti:TauCeti.FormalGroupHom",
+      "tauceti:TauCeti.FormalGroupHom.comp",
+      "tauceti:TauCeti.FormalGroupHom.toIso",
+      "tauceti:TauCeti.FormalGroupIso.isUnit_coeff_one",
+      "tauceti:PowerSeries.subst_X_add_X_eq_add_iff_of_natCast_eq_zero"
+     ],
+     "api": [
+      {
+       "name": "isUnit_iff",
+       "role": "units",
+       "statement": "an element of R[[F]] is a unit iff a_0 is a unit"
+      }
+     ],
+     "tests": [
+      {
+       "name": "one_sub_F",
+       "kind": "computation",
+       "statement": "1 - F is a unit of F_p[[F]] with inverse sum F^i (series sum X^(p^i)), not a unit of F_p{F}"
+      },
+      {
+       "name": "F_not_unit",
+       "kind": "non-example",
+       "statement": "F is not a unit of R[[F]]"
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "key": "2",
+   "title": "Division, modules and roots",
+   "targets": [
+    {
+     "id": "2.1",
+     "kind": "theorem",
+     "name": "SkewPolynomial.exists_unique_divMod",
+     "statement": "In R[X; sigma] (any ring R, ring endomorphism sigma, X a = sigma(a) X), for g with unit leading coefficient and every f there are unique q, r with f = q g + r and r = 0 or deg r < deg g; if sigma is bijective the same holds with f = g q + r.",
+     "hypotheses": [
+      "R a ring",
+      "sigma a ring endomorphism of R",
+      "leading coefficient of g a unit",
+      "left division: sigma bijective"
+     ],
+     "locator": {
+      "source": "Mil15",
+      "where": "paragraphs before and after Prop. 15.48 (k{F}); ABCLNP26 §3.1 (L{tau}); Ore33 attribution"
+     },
+     "prerequisites": [
+      "mathlib:SkewPolynomial",
+      "tauceti:TauCeti.OreExtension.skewPolynomialEquiv",
+      "tauceti:TauCeti.OreExtension.coeff_mul_degree_add_degree",
+      "tauceti:TauCeti.OreExtension.leadingCoeff"
+     ],
+     "api": [
+      {
+       "name": "divByMonicRight",
+       "role": "construction",
+       "statement": "the right quotient and remainder"
+      },
+      {
+       "name": "divByMonicLeft",
+       "role": "construction",
+       "statement": "the left quotient and remainder for bijective sigma"
+      }
+     ],
+     "tests": [
+      {
+       "name": "tF_example",
+       "kind": "computation",
+       "statement": "in F_p(t){F}: tF = t(F + t) - t^2"
+      },
+      {
+       "name": "left_fails",
+       "kind": "non-example",
+       "statement": "left division of tF by F + t needs c^p = t, impossible over F_p(t)"
+      },
+      {
+       "name": "unit_constant",
+       "kind": "degenerate",
+       "statement": "division by a unit constant u has remainder 0"
+      }
+     ]
+    },
+    {
+     "id": "2.2",
+     "kind": "theorem",
+     "name": "FrobeniusSkewPolynomial.isPrincipal_leftIdeal",
+     "statement": "For a field k of characteristic p, every left ideal of k{F} is principal and every submodule of a finitely generated free left k{F}-module is free; for k perfect every finitely generated left k{F}-module is a direct sum of cyclic modules and a torsion-free one is free; for a field L containing F_q every nonzero left ideal of L{tau} has a unique monic generator.",
+     "hypotheses": [
+      "k field of characteristic p",
+      "perfect k for the second clause",
+      "L field containing F_q"
+     ],
+     "locator": {
+      "source": "Mil15",
+      "where": "Prop. 15.48, Prop. 15.49; ABCLNP26 §3.1"
+     },
+     "prerequisites": [
+      "target:2.1",
+      "target:1.5",
+      "mathlib:Module.Free",
+      "mathlib:Module.Finite",
+      "mathlib:Ideal"
+     ],
+     "api": [],
+     "tests": [
+      {
+       "name": "Fp_ideal",
+       "kind": "computation",
+       "statement": "in F_p{F}, k{F}F meet k{F}(F-1) = k{F}(F^2 - F)"
+      },
+      {
+       "name": "unit_ideal",
+       "kind": "computation",
+       "statement": "in F_p(t){F} the left ideal generated by F and F + t is everything"
+      }
+     ]
+    },
+    {
+     "id": "2.3",
+     "kind": "theorem",
+     "name": "OreTau.kernelEquiv",
+     "statement": "For a field L containing F_q with separable closure L_s, f -> ker f is a bijection from the elements of L{tau} with constant term 1 onto the finite-dimensional Gal(L_s/L)-stable F_q-subspaces of L_s, with inverse V -> x prod_{v != 0}(1 - x/v) = c_V^{-1} additivePolynomial V; f right-divides g iff ker f is contained in ker g.",
+     "hypotheses": [
+      "L field containing F_q",
+      "f with constant term 1",
+      "g arbitrary"
+     ],
+     "locator": {
+      "source": "ABCLNP26",
+      "where": "Prop. 3.2, Prop. 3.3; Gos96 §1.2 attribution"
+     },
+     "prerequisites": [
+      "target:1.2",
+      "target:2.1",
+      "tauceti:AddSubgroup.additivePolynomial",
+      "tauceti:AddSubgroup.aeval_additivePolynomial_add",
+      "tauceti:AddSubgroup.separable_additivePolynomial",
+      "mathlib:Polynomial.card_roots'"
+     ],
+     "api": [],
+     "tests": [
+      {
+       "name": "zero_and_Fq",
+       "kind": "computation",
+       "statement": "V = 0 gives f = 1; V = F_q gives f = 1 - tau"
+      },
+      {
+       "name": "divisibility",
+       "kind": "computation",
+       "statement": "1 - tau right-divides tau^2 - 1 = -(1 + tau)(1 - tau), kernel F_(q^2)"
+      },
+      {
+       "name": "galois_needed",
+       "kind": "non-example",
+       "statement": "the line F_p u, u^p - u = t over F_p(t), is not Galois-stable; its polynomial has coefficient u^(1-p) outside L"
+      },
+      {
+       "name": "constant_term_needed",
+       "kind": "non-example",
+       "statement": "f and f tau have the same kernel"
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "key": "3",
+   "title": "Vector groups and their subgroup schemes",
+   "targets": [
+    {
+     "id": "3.1",
+     "kind": "definition",
+     "name": "VectorGroup.LinearStructure",
+     "statement": "A vector group is a smooth commutative k-group isomorphic to G_a^n (n >= 0); a linear structure is the G_m-action transported from such an isomorphism. The vector group of W represents A -> A (x) W and commutes with field extension; the homomorphisms respecting canonical linear structures are the k-linear maps; linear subgroups are the vector groups of subspaces.",
+     "hypotheses": [
+      "k field of characteristic p",
+      "W finite-dimensional"
+     ],
+     "locator": {
+      "source": "Con15",
+      "where": "Def. 1.1, Example 1.2"
+     },
+     "prerequisites": [
+      "target:1.3",
+      "tauceti:TauCeti.AdditiveGroup",
+      "roadmap:ReductiveGroups Layer 0",
+      "roadmap:ReductiveGroups Layer 2"
+     ],
+     "api": [
+      {
+       "name": "linearHom_iff",
+       "role": "characterisation",
+       "statement": "a homomorphism of vector groups of W, W' respects the canonical linear structures iff it is k-linear"
+      }
+     ],
+     "tests": [
+      {
+       "name": "second_linear_structure",
+       "kind": "computation",
+       "statement": "conjugating scaling by (x,y) -> (x + y^p, y) gives a.(x,y) = (ax - (a - a^p)y^p, ay)"
+      },
+      {
+       "name": "frobenius_scaling",
+       "kind": "non-example",
+       "statement": "scaling composed with a -> a^p is not a linear structure: it acts on Lie by a^p"
+      }
+     ]
+    },
+    {
+     "id": "3.2",
+     "kind": "theorem",
+     "name": "MvPolynomial.zeroScheme_smoothSubgroup_iff",
+     "statement": "For nonzero f in k[x_1..x_n] with f(0) = 0, the zero scheme of f is a smooth closed subgroup of G_a^n iff f is a separable p-polynomial; every smooth codimension-one closed subgroup of G_a^n (n >= 1) is such a zero scheme, and its linear part cuts out the Lie algebra.",
+     "hypotheses": [
+      "k field of characteristic p",
+      "f nonzero, f(0) = 0",
+      "n >= 1 for the codimension-one clause"
+     ],
+     "locator": {
+      "source": "Con15",
+      "where": "Prop. 1.7, Cor. 1.8; Oes84 V 6.1-6.2 p. 61"
+     },
+     "prerequisites": [
+      "target:1.1",
+      "target:1.3",
+      "target:1.5",
+      "roadmap:ReductiveGroups Layer 2",
+      "roadmap:ReductiveGroups Layer 3",
+      "mathlib:Algebra.Smooth",
+      "mathlib:MvPolynomial.pderiv"
+     ],
+     "api": [],
+     "tests": [
+      {
+       "name": "one_var",
+       "kind": "computation",
+       "statement": "x^p - x gives Z/p, separable; x^p gives alpha_p, not separable"
+      },
+      {
+       "name": "reduced_not_smooth",
+       "kind": "non-example",
+       "statement": "x^p - t y^p (t not in k^p) has a reduced, non-smooth zero scheme"
+      },
+      {
+       "name": "not_subgroup",
+       "kind": "non-example",
+       "statement": "x^2 + x (p odd) has etale zero scheme {0,-1}, not a subgroup"
+      }
+     ]
+    },
+    {
+     "id": "3.3",
+     "kind": "theorem",
+     "name": "ElementaryUnipotent.primitiveEquivalence",
+     "statement": "For a f.g. left k{F}-module M let U(M) = Spec(Sym_k(M)/(m^p - F m)) with m primitive; U(M) is elementary unipotent and M -> P(U(M)) is bijective; G -> P(G) is a contravariant equivalence from elementary unipotent k-groups to f.g. left k{F}-modules with quasi-inverse U, exact on short exact sequences; for commutative G the subalgebra generated by P(G) defines the largest elementary quotient v_G with P(G^el) = P(G); over a perfect field elementary groups are products of G_a, alpha_(p^r) and an etale p-group.",
+     "hypotheses": [
+      "k field of characteristic p",
+      "M finitely generated",
+      "perfect k for the last clause"
+     ],
+     "locator": {
+      "source": "Mil15",
+      "where": "Def. 15.45, Prop. 15.41, Remark 15.42, Lemma 15.43, Lemma 15.44, Theorem 15.46, Prop. 15.50; DG70 IV §3 attribution"
+     },
+     "prerequisites": [
+      "target:1.4",
+      "target:2.2",
+      "roadmap:ReductiveGroups Layer 3",
+      "mathlib:SymmetricAlgebra"
+     ],
+     "api": [
+      {
+       "name": "U",
+       "role": "construction",
+       "statement": "the elementary group of a module"
+      },
+      {
+       "name": "largestElementaryQuotient",
+       "role": "construction",
+       "statement": "v_G : G -> G^el"
+      }
+     ],
+     "tests": [
+      {
+       "name": "U_values",
+       "kind": "computation",
+       "statement": "U(k{F}) = G_a, U(k{F}/k{F}F) = alpha_p, U(k{F}/k{F}(F-1)) = Z/p"
+      },
+      {
+       "name": "mup_not_elementary",
+       "kind": "non-example",
+       "statement": "P(mu_p) = 0 although mu_p != 1"
+      },
+      {
+       "name": "rosenlicht_module",
+       "kind": "computation",
+       "statement": "P of {y^p = x - a x^p} is generated by x, y with F y = (1 - aF) x"
+      }
+     ]
+    },
+    {
+     "id": "3.4",
+     "kind": "theorem",
+     "name": "CommUnipotent.smooth_pTorsion_isElementary",
+     "statement": "A commutative extension of G_a by G_a splits iff it is killed by p; an exact sequence 0 -> G_a^n -> U -> W -> 0 of elementary groups splits; G_a^n/H = G_a^t for every closed subgroup scheme H, and every nontrivial quotient of G_a is G_a; for a closed subgroup Q of G_a every commutative extension of Q by G_a with zero Verschiebung splits; a commutative G is elementary iff V_G = 0; every smooth commutative k-group killed by p is elementary, and over a perfect field a smooth connected one is G_a^n; over a perfect field the only one-dimensional smooth connected unipotent group is G_a.",
+     "hypotheses": [
+      "k field of characteristic p",
+      "commutativity where stated",
+      "perfect k for the last clauses"
+     ],
+     "locator": {
+      "source": "Con15",
+      "where": "Lemma 1.14 and its proof, Cor. 2.8, proof of Lemma 1.9; Ros23 Prop. 2.4, proof of Prop. 2.5; Mil15 Cor. 13.55, Prop. 16.10, Cor. 16.11, Remark 15.47, §13 j, Prop. 15.52, Cor. 15.51; Oes84 V 4.1 c)"
+     },
+     "prerequisites": [
+      "target:3.3",
+      "target:2.2",
+      "target:1.3",
+      "target:1.4",
+      "target:1.5",
+      "roadmap:FiniteFlatGroupsAndIntegralPadicHodgeTheory §R07.1.1",
+      "roadmap:SchemeAndStackFoundations §1.15",
+      "roadmap:SchemeAndStackFoundations §2.6",
+      "roadmap:SchemeAndStackFoundations §2.10",
+      "roadmap:ReductiveGroups Layer 3",
+      "roadmap:ReductiveGroups Layer 4",
+      "roadmap:ReductiveGroups Layer 5",
+      "roadmap:GroupSchemesOverABase §4.5",
+      "roadmap:GroupSchemesOverABase §4.6",
+      "tauceti:TauCeti.existsUnique_eq_smul_lazardCocycle",
+      "tauceti:TauCeti.lazardCocycle",
+      "tauceti:MvPolynomial.IsAddCocycle₂",
+      "tauceti:AlgebraicGeometry.Scheme.relativeFrobeniusGrpHom"
+     ],
+     "api": [
+      {
+       "name": "extension_split_iff",
+       "role": "characterisation",
+       "statement": "a commutative extension of G_a by G_a splits iff it is killed by p"
+      },
+      {
+       "name": "quotient_vectorGroup",
+       "role": "structure",
+       "statement": "G_a^n / H = G_a^t"
+      }
+     ],
+     "tests": [
+      {
+       "name": "W2",
+       "kind": "non-example",
+       "statement": "W_2 with law (x,y)(x',y') = (x+x', y+y' - C_p(x,x')) has p(x,0) = (0, x^p) != 0 and does not split"
+      },
+      {
+       "name": "W2_over_alpha_p",
+       "kind": "non-example",
+       "statement": "the preimage of alpha_p in W_2 is killed by p but does not split (a section would need h(x+x') - h(x) - h(x') = -C_p(x,x') with deg h < p) and has V = (x,y) -> (0,x) != 0"
+      },
+      {
+       "name": "quotients_of_Ga",
+       "kind": "computation",
+       "statement": "G_a/alpha_p = G_a by F; G_a/(Z/p) = G_a by x^p - x; G_a/G_a = 1"
+      },
+      {
+       "name": "mup_V",
+       "kind": "non-example",
+       "statement": "mu_p is commutative, killed by p, not smooth, with V an isomorphism: not elementary"
+      }
+     ]
+    },
+    {
+     "id": "3.5",
+     "kind": "theorem",
+     "name": "CommUnipotent.exists_codimOne_embedding",
+     "statement": "A smooth commutative k-group G killed by p has an etale isogeny onto a vector group; if k is infinite, or k finite and G connected, G is isomorphic to a codimension-one subgroup of G_a^(dim G + 1), the zero scheme of a separable p-polynomial; for k infinite such a zero scheme is connected iff f is irreducible iff f is absolutely irreducible.",
+     "hypotheses": [
+      "k field of characteristic p",
+      "G smooth commutative killed by p"
+     ],
+     "locator": {
+      "source": "Con15",
+      "where": "Lemma 1.14, Prop. 1.17 and the sentence after it, Example 2.5; Oes84 V 4.1 c) p. 59"
+     },
+     "prerequisites": [
+      "target:3.1",
+      "target:3.2",
+      "target:3.4",
+      "roadmap:ReductiveGroups Layer 2",
+      "roadmap:ReductiveGroups Layer 3",
+      "roadmap:GroupSchemesOverABase §4.6"
+     ],
+     "api": [],
+     "tests": [
+      {
+       "name": "Zp_hypersurface",
+       "kind": "computation",
+       "statement": "Z/p is the zero scheme of x^p - x, disconnected, x^p - x reducible"
+      },
+      {
+       "name": "line",
+       "kind": "computation",
+       "statement": "G_a in G_a^2 is the zero scheme of y"
+      }
+     ]
+    },
+    {
+     "id": "3.6",
+     "kind": "theorem",
+     "name": "VectorGroup.titsLemma",
+     "statement": "For a vector group V of dimension n >= 1 and f : V -> G_a the following are equivalent: a nonconstant A^1 -> ker f exists; for every coordinate system the principal part of f has a nontrivial zero in k^n; for some coordinate system ker f contains the first coordinate line. A form sum c_i x_i^(p^(m_i)) with a nontrivial zero over a separable extension (algebraic or not) has one over k; the conditions descend along Galois extensions.",
+     "hypotheses": [
+      "k field of characteristic p",
+      "n >= 1",
+      "K/k separable for the descent"
+     ],
+     "locator": {
+      "source": "Con15",
+      "where": "Def. 1.10, Lemma 1.11 (n >= 1 as printed), Lemma 1.12, Lemma 1.13; Oes84 V 7 Lemme p. 62"
+     },
+     "prerequisites": [
+      "target:1.1",
+      "target:1.3",
+      "target:3.1",
+      "mathlib:Algebra.IsTranscendentalSeparable",
+      "mathlib:IsTranscendenceBasis",
+      "mathlib:IsGalois"
+     ],
+     "api": [
+      {
+       "name": "principalPart",
+       "role": "definition",
+       "statement": "the sum over occurring variables of the top term in that variable"
+      }
+     ],
+     "tests": [
+      {
+       "name": "n_eq_one",
+       "kind": "degenerate",
+       "statement": "for n = 1 all three conditions say f = 0"
+      },
+      {
+       "name": "one_h_insufficient",
+       "kind": "non-example",
+       "statement": "f = y^p - x + a x^p has principal part y^p + a x^p without nontrivial zero; after (x,y) -> (x, y + x^p) it is y^p + x^(p^2) with zero (1,-1)"
+      },
+      {
+       "name": "inseparable_descent_fails",
+       "kind": "non-example",
+       "statement": "y^p + a x^p has the zero (1, -a^(1/p)) over k(a^(1/p))"
+      }
+     ]
+    },
+    {
+     "id": "3.7",
+     "kind": "theorem",
+     "name": "VectorGroup.isDirectFactor",
+     "statement": "A smooth subgroup U of V = prod V_i (V_i = G_a) with U_(k_s) generated by pointed images of A^1 is carried by an automorphism of V onto a product of some V_i, so it is a vector group and a direct factor; in a smooth commutative group killed by p every smooth vector subgroup is a direct factor.",
+     "hypotheses": [
+      "k field of characteristic p"
+     ],
+     "locator": {
+      "source": "Con15",
+      "where": "Prop. 1.15, Cor. 1.16; Oes84 V 2.3 p. 58"
+     },
+     "prerequisites": [
+      "target:3.2",
+      "target:3.4",
+      "target:3.6",
+      "gap:generated-subgroup"
+     ],
+     "api": [],
+     "tests": [
+      {
+       "name": "rosenlicht_not_factor",
+       "kind": "non-example",
+       "statement": "{y^p = x - a x^p} is smooth but not a direct factor: it is not a vector group (it has (W))"
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "key": "4",
+   "title": "Split unipotent groups",
+   "targets": [
+    {
+     "id": "4.1",
+     "kind": "theorem",
+     "name": "IsSplitUnipotent.of_surjective",
+     "statement": "A k-group with (S) is smooth, connected and unipotent; G_a^n and U_n have (S); a quotient of a group with (S) by a surjection of smooth connected unipotent groups has (S); every nontrivial unipotent group has a nonzero homomorphism to G_a; smooth connected subgroups of (S)-groups need not have (S).",
+     "hypotheses": [
+      "k field of characteristic p"
+     ],
+     "locator": {
+      "source": "Con15",
+      "where": "Lemma 1.9; Mil15 Def. 15.55, 15.59, Prop. 15.24; Bor91 15.4 attribution"
+     },
+     "prerequisites": [
+      "target:3.4",
+      "roadmap:ReductiveGroups Layer 3",
+      "roadmap:ReductiveGroups Layer 5",
+      "tauceti:UpperUnitriangular"
+     ],
+     "api": [
+      {
+       "name": "IsSplitUnipotent",
+       "role": "definition",
+       "statement": "a chain of closed subgroups, each normal in the preceding, with quotients isomorphic to G_a"
+      }
+     ],
+     "tests": [
+      {
+       "name": "Gm_not_split",
+       "kind": "non-example",
+       "statement": "G_m is not unipotent, so has no such series"
+      },
+      {
+       "name": "alphap_not_split",
+       "kind": "non-example",
+       "statement": "alpha_p is unipotent but not smooth"
+      }
+     ]
+    },
+    {
+     "id": "4.2",
+     "kind": "theorem",
+     "name": "IsSplitUnipotent.isoAffineSpace",
+     "statement": "For a smooth normal closed subgroup N of G, G -> G/N is smooth; for N = G_a normal in smooth G it has a scheme section; a group with (S) of dimension n is isomorphic to A^n as a scheme and its etale torsors over affine schemes are trivial; Weil restriction along finite k'/k preserves (S).",
+     "hypotheses": [
+      "k field of characteristic p",
+      "k'/k finite for the Weil restriction"
+     ],
+     "locator": {
+      "source": "Oes84",
+      "where": "V 2.4, V 2.5 p. 58; Con15 Cor. 3.9 and its proof; Mil15 15.60; KMT74 p. 147 attribution"
+     },
+     "prerequisites": [
+      "target:4.1",
+      "roadmap:ReductiveGroups Layer 3",
+      "roadmap:SchemeAndStackFoundations §0.11",
+      "roadmap:SchemeAndStackFoundations §1.15",
+      "roadmap:SchemeAndStackFoundations §2.6",
+      "roadmap:SchemeAndStackFoundations §2.9",
+      "roadmap:SchemeAndStackFoundations §2.10",
+      "roadmap:ReductiveGroupsPartII RG2.0a.1",
+      "roadmap:ReductiveGroupsPartII RG2.0a.2"
+     ],
+     "api": [],
+     "tests": [
+      {
+       "name": "U3_affine",
+       "kind": "computation",
+       "statement": "U_2 = A^1 and U_3 = A^3 as schemes; Rosenlicht's group is not A^1"
+      }
+     ]
+    },
+    {
+     "id": "4.3",
+     "kind": "theorem",
+     "name": "IsSplitUnipotent.of_perfectField",
+     "statement": "Over a perfect field every smooth connected unipotent group has (S); every smooth connected unipotent group acquires (S) over a finite purely inseparable extension; if it acquires (S) over k' with k'^(p^n) in k, its n-fold Frobenius twist has (S) over k; the relative Frobenius of a smooth group is a finite flat surjective homomorphism.",
+     "hypotheses": [
+      "k field of characteristic p",
+      "perfect k for the first clause"
+     ],
+     "locator": {
+      "source": "Oes84",
+      "where": "V 2.2 p. 58; Mil15 15.57; Con15 Exercise U.8; Bor91 15.5 attribution"
+     },
+     "prerequisites": [
+      "target:3.4",
+      "target:4.1",
+      "roadmap:ReductiveGroups Layer 5",
+      "roadmap:GroupSchemesOverABase §4.5",
+      "roadmap:GroupSchemesOverABase §4.6",
+      "roadmap:SchemeAndStackFoundations §0.9",
+      "roadmap:SchemeAndStackFoundations §0.29",
+      "tauceti:AlgebraicGeometry.Scheme.relativeFrobeniusGrpHom",
+      "mathlib:PerfectField"
+     ],
+     "api": [],
+     "tests": [
+      {
+       "name": "rosenlicht_twist",
+       "kind": "computation",
+       "statement": "Rosenlicht's group splits over k(a^(1/p)) with coordinate y + a^(1/p) x; its Frobenius twist y^p = x - a^p x^p is G_a over k with coordinate y + a x"
+      }
+     ]
+    },
+    {
+     "id": "4.4",
+     "kind": "theorem",
+     "name": "IsSplitUnipotent.iff_vectorGroup",
+     "statement": "A smooth commutative k-group killed by p has (S) iff it is isomorphic to some G_a^n.",
+     "hypotheses": [
+      "k field of characteristic p",
+      "commutative, smooth, killed by p"
+     ],
+     "locator": {
+      "source": "Oes84",
+      "where": "V 2.3 p. 58; Mil15 15.58"
+     },
+     "prerequisites": [
+      "target:3.7",
+      "target:4.1"
+     ],
+     "api": [],
+     "tests": [
+      {
+       "name": "W2_split",
+       "kind": "non-example",
+       "statement": "W_2 has (S) and is not G_a^2: it is not killed by p"
+      }
+     ]
+    },
+    {
+     "id": "4.5",
+     "kind": "theorem",
+     "name": "Unipotent.exists_embedding_split",
+     "statement": "Every smooth unipotent k-group is a closed subgroup of a group with (S) (some U_n); a commutative one of a commutative group with (S); a commutative one killed by p of G_a^n, with n = dim + 1 for infinite k.",
+     "hypotheses": [
+      "k field of characteristic p"
+     ],
+     "locator": {
+      "source": "Oes84",
+      "where": "V 4.1 p. 59; Mil15 15.66"
+     },
+     "prerequisites": [
+      "target:3.4",
+      "target:3.5",
+      "target:4.1",
+      "roadmap:ReductiveGroups Layer 5",
+      "roadmap:SchemeAndStackFoundations §1.24",
+      "gap:separable-points-dense"
+     ],
+     "api": [],
+     "tests": []
+    }
+   ]
+  },
+  {
+   "key": "5",
+   "title": "Wound commutative groups and forms of G_a",
+   "targets": [
+    {
+     "id": "5.1",
+     "kind": "theorem",
+     "name": "IsWound.of_extension",
+     "statement": "(W) is equivalent to triviality of pointed maps (A^1,0) -> (U,1); extensions of (W) by (W) have (W) and closed subgroups of (W) groups have (W); over a perfect field a smooth unipotent group has (W) iff it is finite; in characteristic zero only the trivial smooth connected unipotent group has (W); (S) and (W) together force triviality.",
+     "hypotheses": [
+      "k a field"
+     ],
+     "locator": {
+      "source": "Oes84",
+      "where": "V 3.1 p. 58, V 3.5 p. 59; Mil15 15.62, 15.65; Con15 Def. 2.1, Remark 2.3, Lemma 5.2; Con12 after Def. 7.1.1"
+     },
+     "prerequisites": [
+      "target:4.1",
+      "target:4.3",
+      "roadmap:ReductiveGroups Layer 3",
+      "roadmap:AnabelianGeometryAndNonabelianChabauty Layer 2"
+     ],
+     "api": [
+      {
+       "name": "IsWound",
+       "role": "definition",
+       "statement": "U(k) -> U(k[x]) is bijective"
+      }
+     ],
+     "tests": [
+      {
+       "name": "rosenlicht",
+       "kind": "computation",
+       "statement": "{y^p = x - a x^p}, a not in k^p, has (W) (principal part y^p + a x^p anisotropic), is G_a over k(a^(1/p)), and y is an etale isogeny onto G_a"
+      },
+      {
+       "name": "conic",
+       "kind": "computation",
+       "statement": "for p = 2, t -> (1/(t^2-a), t/(t^2-a)) is a nonconstant map from A^1 minus {t^2 = a}"
+      },
+      {
+       "name": "oesterle_examples",
+       "kind": "computation",
+       "statement": "x^p - t y^p = x and x^(p^2) + t^p y^(p^2) + t z^p = x have (W); the second has a quotient G_a by z = 0"
+      },
+      {
+       "name": "Gm_alphap",
+       "kind": "non-example",
+       "statement": "G_m and alpha_p have (W) without being smooth unipotent"
+      }
+     ]
+    },
+    {
+     "id": "5.2",
+     "kind": "theorem",
+     "name": "IsWound.iff_hypersurface",
+     "statement": "A smooth commutative k-group G killed by p that is the zero scheme in G_a^(n+1) of a separable p-polynomial whose principal part has no nontrivial zero in k^(n+1) has (W); conversely for k infinite every such G with (W) is of this form.",
+     "hypotheses": [
+      "k field of characteristic p",
+      "G smooth commutative killed by p of dimension n",
+      "k infinite for the converse"
+     ],
+     "locator": {
+      "source": "Oes84",
+      "where": "V 6.3 p. 61; Con15 Example 2.5"
+     },
+     "prerequisites": [
+      "target:3.5",
+      "target:3.6"
+     ],
+     "api": [],
+     "tests": [
+      {
+       "name": "perfect",
+       "kind": "degenerate",
+       "statement": "over a perfect field only one-variable zero schemes occur, which are finite"
+      },
+      {
+       "name": "trivial",
+       "kind": "degenerate",
+       "statement": "x in one variable gives the trivial group"
+      }
+     ]
+    },
+    {
+     "id": "5.3",
+     "kind": "theorem",
+     "name": "CommUnipotent.decomposition",
+     "statement": "A smooth connected commutative k-group U killed by p is V x W with V a vector group (unique; V_(k_s) generated by pointed images of A^1) and W_(k_s) wound (W unique up to isomorphism); U has (W) iff U_(k_s) has (W) iff there is no nonzero G_a -> U; U is a vector group iff U_(k_s) is; over a perfect field U is a vector group; (W) is invariant under every separable extension.",
+     "hypotheses": [
+      "k field of characteristic p",
+      "U smooth connected commutative killed by p"
+     ],
+     "locator": {
+      "source": "Con15",
+      "where": "Theorem 2.6, Cor. 2.7, Cor. 2.8"
+     },
+     "prerequisites": [
+      "target:3.4",
+      "target:3.6",
+      "target:3.7",
+      "target:5.2",
+      "roadmap:SchemeAndStackFoundations §0.11",
+      "roadmap:SchemeAndStackFoundations §1.24",
+      "gap:generated-subgroup",
+      "gap:separable-points-dense"
+     ],
+     "api": [],
+     "tests": [
+      {
+       "name": "complement_not_unique",
+       "kind": "computation",
+       "statement": "U = G_a^2 x R (R Rosenlicht) has V = G_a^2 and Hom(R, G_a^2) != 0"
+      }
+     ]
+    },
+    {
+     "id": "5.4",
+     "kind": "theorem",
+     "name": "CommUnipotent.isForm_vectorGroup",
+     "statement": "Every smooth connected commutative k-group killed by p is a form of some G_a^n, split by a finite purely inseparable extension.",
+     "hypotheses": [
+      "k field of characteristic p"
+     ],
+     "locator": {
+      "source": "Mil15",
+      "where": "15.52-15.53, 15.57"
+     },
+     "prerequisites": [
+      "target:3.4",
+      "target:4.3",
+      "roadmap:SchemeAndStackFoundations §0.9"
+     ],
+     "api": [],
+     "tests": []
+    },
+    {
+     "id": "5.5",
+     "kind": "theorem",
+     "name": "FormOfGa.classification",
+     "statement": "Every form of G_a is some (F^n, tau) and conversely; a form of A^1 has a unique minimal splitting field, finite purely inseparable; for n_1 <= n, (F^n, tau) = (F^(n_1), tau_1) iff tau_1^((m)) = (rho^(n) tau + F^n sigma) c^{-1}, with m = n - n_1, tau_1^((m)) the coefficient twist and rho(0) != 0, where for n >= 1 one may take deg rho < n (degree in F); (F^n, tau) = G_a iff tau c has coefficients in k^(p^n) for some c in k^x, and for tau = 1 + sum a_i F^i the minimal splitting field is k(a_i^(p^-n)); Theta^m (F^n, tau) = (F^(n-m), tau); a form has (W) iff it is not G_a.",
+     "hypotheses": [
+      "k field of characteristic p",
+      "tau(0) != 0",
+      "n_1 <= n",
+      "0 <= m <= n"
+     ],
+     "locator": {
+      "source": "Rus70",
+      "where": "Theorem 2.1 p. 530, Lemma 1.1 p. 528, Prop. 2.3 p. 532, Cor. 2.3.1-2.3.2 p. 533; Mil15 Example 15.54, 15.63"
+     },
+     "prerequisites": [
+      "target:1.2",
+      "target:1.4",
+      "target:1.5",
+      "target:3.4",
+      "target:4.3",
+      "target:5.3",
+      "roadmap:SchemeAndStackFoundations §0.29"
+     ],
+     "api": [
+      {
+       "name": "FnTau",
+       "role": "construction",
+       "statement": "the subgroup y^(p^n) = ev(tau)(x) of G_a^2"
+      }
+     ],
+     "tests": [
+      {
+       "name": "rosenlicht_form",
+       "kind": "computation",
+       "statement": "(F, 1 - aF): (1 - aF)c = c - a c^p F has coefficients in k^p only if a in k^p; splitting field k(a^(1/p))"
+      },
+      {
+       "name": "reduction",
+       "kind": "computation",
+       "statement": "(F^2, 1 + b^p F) = (F, 1 + bF) with rho = 1, sigma = 0, c = 1"
+      },
+      {
+       "name": "trivial_cases",
+       "kind": "degenerate",
+       "statement": "(F^0, tau) and (F^n, 1) are G_a"
+      }
+     ]
+    },
+    {
+     "id": "5.6",
+     "kind": "theorem",
+     "name": "FormOfGa.orbitBijection",
+     "statement": "With U_n = (k{F}/k{F}F^n)^x and V_n = U_n x k^x acting by (rho,c).tau = rho^(n) tau c^{-1} mod F^n k{F}, tau -> (F^n, tau) induces a bijection from the orbits onto E(k,n), compatible with field extension; for n = 1, E(k,1) = (sum_(i>=1) W_i)/k^x with W_i copies of a k^p-complement W_0 of k^p in k and c in k^x acting on W_i by multiplication by c^(p(1-p^i)), an element of k^p; base change E(k) -> E(K) is surjective for purely inseparable K and injective for separable K with k algebraically closed in K; for G not G_a, End_k G is a finite subfield of k, End_K G_K = K meet F_q, and the k_s/k-forms are k^x/(k^x)^(q-1).",
+     "hypotheses": [
+      "k field of characteristic p"
+     ],
+     "locator": {
+      "source": "Rus70",
+      "where": "§2.4, Theorem 2.5 pp. 533-534, Prop. 2.6 p. 534, Theorem 3.1 p. 536, Cor. 3.1.1 p. 537"
+     },
+     "prerequisites": [
+      "target:1.6",
+      "target:2.1",
+      "target:5.5",
+      "roadmap:SchemeAndStackFoundations §1.24",
+      "roadmap:SchemeAndStackFoundations §2.11",
+      "gap:separable-points-dense"
+     ],
+     "api": [],
+     "tests": [
+      {
+       "name": "rosenlicht_end",
+       "kind": "computation",
+       "statement": "for (F, 1 - aF), End_k = F_p = End_(k_s), forms classified by k^x/(k^x)^(p-1)"
+      },
+      {
+       "name": "action_exponent",
+       "kind": "non-example",
+       "statement": "p = 2, k = F_2(t), W_0 = t k^2, c = t, i = 1: c^(p(1-p^i)) = t^-2 sends t to t^-1 = t (t^-1)^2 in W_0, while c^(1-p^i) = t^-1 would send t to 1, outside W_0"
+      }
+     ]
+    },
+    {
+     "id": "5.7",
+     "kind": "theorem",
+     "name": "FormOfGa.torsorClasses",
+     "statement": "A k-group whose scheme is a form of A^1 is a form of G_a with group law unique up to origin; a form X of A^1 with X_(k_s) a group is a torsor under a unique form G, X = {y^(p^n) = b + f(x)}, G = {y^(p^n) = f(x)}; for G = (F^n, tau), H^1(k, G) = k/(f(k) + k^(p^n)) with f = ev(tau).",
+     "hypotheses": [
+      "k field of characteristic p"
+     ],
+     "locator": {
+      "source": "Rus70",
+      "where": "Lemma 1.2 p. 529, Prop. 4.1 p. 537, computation p. 538"
+     },
+     "prerequisites": [
+      "target:5.5",
+      "target:5.6",
+      "roadmap:SchemeAndStackFoundations §1.15",
+      "roadmap:SchemeAndStackFoundations §2.6",
+      "roadmap:SchemeAndStackFoundations §2.9",
+      "roadmap:SchemeAndStackFoundations §2.10"
+     ],
+     "api": [],
+     "tests": [
+      {
+       "name": "Ga_H1",
+       "kind": "degenerate",
+       "statement": "for G = G_a = (F^0,1), k/(k + k) = 0; for (F,1), again 0"
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "key": "6",
+   "title": "Structure of smooth unipotent groups",
+   "targets": [
+    {
+     "id": "6.1",
+     "kind": "construction",
+     "name": "SmoothUnipotent.cckp",
+     "statement": "A smooth unipotent k-group G has a largest smooth connected central closed subgroup killed by p, nontrivial unless G is finite; its formation commutes with separable algebraic extensions (Galois descent) and with every separable extension (via the largest smooth subgroup of the p-torsion of the centre).",
+     "hypotheses": [
+      "k field of characteristic p",
+      "G smooth unipotent"
+     ],
+     "locator": {
+      "source": "Oes84",
+      "where": "V 3.2 p. 58; Con15 Def. 3.1 and the paragraph after it; Tit67 attribution"
+     },
+     "prerequisites": [
+      "roadmap:ReductiveGroups Layer 3",
+      "roadmap:ReductiveGroups Layer 5",
+      "tauceti:TauCeti.CommHopfAlgCat.image",
+      "roadmap:SchemeAndStackFoundations §0.11",
+      "roadmap:SchemeAndStackFoundations §1.24",
+      "gap:separable-points-dense",
+      "gap:maximal-smooth-subgroup"
+     ],
+     "api": [
+      {
+       "name": "cckp_baseChange",
+       "role": "base change",
+       "statement": "cckp(G)_K = cckp(G_K) for separable K/k"
+      }
+     ],
+     "tests": [
+      {
+       "name": "comm_and_U3",
+       "kind": "computation",
+       "statement": "cckp(U) = U for U smooth connected commutative killed by p; cckp(U_3) = Z"
+      },
+      {
+       "name": "finite",
+       "kind": "degenerate",
+       "statement": "cckp(Z/p) = 1"
+      }
+     ]
+    },
+    {
+     "id": "6.2",
+     "kind": "theorem",
+     "name": "SmoothUnipotent.isWound_tfae",
+     "statement": "For a smooth unipotent G: G has (W) iff cckp(G) has (W) iff G has no closed subgroup isomorphic to G_a (for connected G also: no central G_a, no nonzero G_a -> G); if G has (W) so does G/cckp(G); (W) is invariant under separable algebraic extensions.",
+     "hypotheses": [
+      "k field of characteristic p",
+      "G smooth unipotent"
+     ],
+     "locator": {
+      "source": "Oes84",
+      "where": "V 3.2 p. 59, V 7 p. 61; Con15 Prop. 3.2 and the paragraph after it; Mil15 15.63"
+     },
+     "prerequisites": [
+      "target:5.1",
+      "target:5.3",
+      "target:6.1",
+      "roadmap:ReductiveGroups Layer 5",
+      "tauceti:TauCeti.CommHopfAlgCat.derivedDefiningIdeal",
+      "gap:generated-subgroup",
+      "gap:separable-points-dense"
+     ],
+     "api": [],
+     "tests": [
+      {
+       "name": "Gm",
+       "kind": "non-example",
+       "statement": "G_m has (W) and no G_a but is not unipotent, and G_m(k[x,1/x]) != G_m(k)"
+      },
+      {
+       "name": "inseparable",
+       "kind": "non-example",
+       "statement": "Rosenlicht's group loses (W) over k(a^(1/p))"
+      }
+     ]
+    },
+    {
+     "id": "6.3",
+     "kind": "theorem",
+     "name": "SmoothUnipotent.ascendingCckpSeries",
+     "statement": "For smooth connected unipotent U with (W) the iterated cckp-kernels are smooth connected normal, exhaust U, have quotients with (W), are stable under automorphisms and actions of smooth groups, and commute with separable extension; (W) is invariant under every separable extension; (W) passes to extensions; a smooth normal subgroup with (W) of a smooth unipotent group with (S) is central.",
+     "hypotheses": [
+      "k field of characteristic p"
+     ],
+     "locator": {
+      "source": "Con15",
+      "where": "Cor. 3.3, Prop. 3.2; Oes84 V 3.3, V 3.5 p. 59, V 4.2 b) p. 60, V 7 a) p. 61; Mil15 15.64"
+     },
+     "prerequisites": [
+      "target:4.2",
+      "target:4.5",
+      "target:5.1",
+      "target:5.3",
+      "target:6.1",
+      "target:6.2",
+      "roadmap:ReductiveGroups Layer 3",
+      "gap:separable-points-dense",
+      "gap:maximal-smooth-subgroup"
+     ],
+     "api": [],
+     "tests": [
+      {
+       "name": "alphap2_in_U3",
+       "kind": "non-example",
+       "statement": "N = {a = 0, b^p = 0, c^p = 0} in U_3 (law (a,b,c)(a',b',c') = (a+a', b+b', c+c'+ab')) is normal with (W) since N(k[x]) = 0, but (1,0,0) and (0,eps,0) over k[eps]/(eps^p) have products (1,eps,eps) and (1,eps,0): smoothness of the subgroup is needed"
+      }
+     ]
+    },
+    {
+     "id": "6.4",
+     "kind": "theorem",
+     "name": "SmoothUnipotent.splitPart",
+     "statement": "A smooth unipotent G has a largest closed subgroup G_split with (S); it is normal, G/G_split has (W) and is the largest quotient with (W), and G_split is the only (S)-subgroup with (W) quotient; G_split is generated by pointed images of A^1; G = G_split x G/G_split as schemes; G_split is a direct factor if G is commutative killed by p; it receives every homomorphism from an (S)-group and dies in every homomorphism to a (W)-group; (G_split)_K = (G_K)_split for every separable K/k.",
+     "hypotheses": [
+      "k field of characteristic p",
+      "G smooth unipotent"
+     ],
+     "locator": {
+      "source": "Oes84",
+      "where": "V 5 p. 60, V 7 b) p. 62; Con15 Theorem 3.7; Mil15 15.67; Tit67 attribution"
+     },
+     "prerequisites": [
+      "target:3.7",
+      "target:4.1",
+      "target:4.2",
+      "target:5.1",
+      "target:6.2",
+      "target:6.3",
+      "gap:generated-subgroup"
+     ],
+     "api": [
+      {
+       "name": "splitPart",
+       "role": "construction",
+       "statement": "G_split"
+      }
+     ],
+     "tests": [
+      {
+       "name": "no_section",
+       "kind": "non-example",
+       "statement": "the preimage U of Rosenlicht's group in U_3 has U_split = Z and 1 -> Z -> U -> U/Z -> 1 does not split"
+      },
+      {
+       "name": "finite",
+       "kind": "degenerate",
+       "statement": "(Z/p)_split = 1"
+      }
+     ]
+    },
+    {
+     "id": "6.5",
+     "kind": "theorem",
+     "name": "SmoothUnipotent.isWound_iff_laurentPoints",
+     "statement": "G smooth unipotent has (W) iff G(k[[T]]) = G(k((T))); U smooth connected unipotent has (W) iff U(k[x,1/x]) = U(k) iff U(k[x][1/h]) = U(k) for nonzero separable h; U has (S) iff U = A^n as a scheme iff a complement of finitely many hyperplanes (or of any closed Z != A^d smooth on a dense open subset of Z) maps dominantly to U, and maps from such complements to (W)-groups are constant; for such Z there is a dense open set of pairs of distinct points of A^d whose joining line meets Z in a finite etale scheme.",
+     "hypotheses": [
+      "k field of characteristic p",
+      "h separable"
+     ],
+     "locator": {
+      "source": "Oes84",
+      "where": "V 8 p. 62; Con15 Cor. 3.4, Remark 3.6, Cor. 3.9 and its proof"
+     },
+     "prerequisites": [
+      "target:4.2",
+      "target:5.2",
+      "target:6.2",
+      "target:6.3",
+      "target:6.4",
+      "mathlib:PowerSeries",
+      "mathlib:LaurentSeries",
+      "mathlib:Algebra.FormallySmooth.exists_mkₐ_comp_eq_of_isAdicComplete",
+      "gap:separable-points-dense"
+     ],
+     "api": [],
+     "tests": [
+      {
+       "name": "Gm",
+       "kind": "non-example",
+       "statement": "G_m(k[[T]]) != G_m(k((T)))"
+      },
+      {
+       "name": "finite",
+       "kind": "degenerate",
+       "statement": "Z/p(k[[T]]) = Z/p(k((T))) = F_p"
+      },
+      {
+       "name": "rosenlicht_laurent",
+       "kind": "computation",
+       "statement": "a Laurent solution of y^p = x - a x^p with a pole needs a in k^p"
+      }
+     ]
+    },
+    {
+     "id": "6.6",
+     "kind": "theorem",
+     "name": "SmoothConnected.splitUnipotentRadical",
+     "statement": "R_us,k(G) = R_u,k(G)_split, R_u,k(G)/R_us,k(G) has (W), and R_us,k commutes with every separable extension; for commutative smooth connected G without nontrivial smooth connected unipotent subgroups and maximal torus T, G/T has (W).",
+     "hypotheses": [
+      "k field of characteristic p",
+      "G smooth connected"
+     ],
+     "locator": {
+      "source": "Con15",
+      "where": "Cor. 3.12, Example 2.9; Oes84 VI 5.1 p. 70"
+     },
+     "prerequisites": [
+      "target:6.4",
+      "roadmap:ReductiveGroups Layer 4",
+      "roadmap:ReductiveGroups Layer 5",
+      "roadmap:ReductiveGroups Layer 9D",
+      "tauceti:TauCeti.FiniteTypeCommHopfAlgCat.unipotentRadical",
+      "roadmap:SchemeAndStackFoundations §1.15",
+      "gap:separable-points-dense",
+      "gap:radicals-separable",
+      "gap:generated-subgroup",
+      "gap:maximal-tori-arbitrary-field"
+     ],
+     "api": [],
+     "tests": [
+      {
+       "name": "weil_restriction",
+       "kind": "computation",
+       "statement": "Res_(k'/k)(T_(k')) / T has (W); for k' = k(a^(1/p)), T = G_m, dimension p - 1"
+      },
+      {
+       "name": "examples",
+       "kind": "computation",
+       "statement": "R_us,k(U_n) = U_n; R_us,k(Res_(k'/k) G_m) = 1"
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "key": "7",
+   "title": "Torus actions",
+   "targets": [
+    {
+     "id": "7.1",
+     "kind": "theorem",
+     "name": "TorusAction.linearisation",
+     "statement": "An action of an affine k-group T of finite type on a smooth commutative U killed by p embeds U equivariantly as a closed subgroup of the vector group of a finite-dimensional representation.",
+     "hypotheses": [
+      "k field of characteristic p"
+     ],
+     "locator": {
+      "source": "Con15",
+      "where": "Prop. 4.1"
+     },
+     "prerequisites": [
+      "target:1.4",
+      "target:3.4",
+      "roadmap:ReductiveGroups Layer 1"
+     ],
+     "api": [],
+     "tests": []
+    },
+    {
+     "id": "7.2",
+     "kind": "theorem",
+     "name": "TorusAction.titsDecomposition",
+     "statement": "For a torus T acting on smooth commutative U killed by p: U = (U meet V^T) x (U meet V'), and U = Z_U(T) x U' with U' a T-stable vector group with a linear structure for which T acts linearly, unique and functorial; if V^T = 0 then U is a vector group with equivariant linear structure.",
+     "hypotheses": [
+      "k field of characteristic p",
+      "T a k-torus"
+     ],
+     "locator": {
+      "source": "Con15",
+      "where": "Prop. 4.2, Theorem 4.3"
+     },
+     "prerequisites": [
+      "target:7.1",
+      "target:3.1",
+      "roadmap:ReductiveGroups Layer 4",
+      "tauceti:TauCeti.torusCommHopfAlgProperty.linearlyReductive"
+     ],
+     "api": [],
+     "tests": [
+      {
+       "name": "nonlinear_action",
+       "kind": "computation",
+       "statement": "t.(x,y) = (tx, (t^p - t)x^p + t y) is an action of G_m on G_a^2, not linear, made linear by alpha(x,y) = (x, y - x^p)"
+      }
+     ]
+    },
+    {
+     "id": "7.3",
+     "kind": "theorem",
+     "name": "IsWound.torusAction_trivial",
+     "statement": "Every action of a k-torus on a smooth connected unipotent k-group with (W) is trivial.",
+     "hypotheses": [
+      "k field of characteristic p"
+     ],
+     "locator": {
+      "source": "Con15",
+      "where": "Cor. 4.4; Tit67 attribution"
+     },
+     "prerequisites": [
+      "target:6.2",
+      "target:6.3",
+      "target:7.2",
+      "roadmap:GroupSchemesOverABase §3.5",
+      "roadmap:ReductiveGroups Layer 2",
+      "roadmap:ReductiveGroups Layer 4"
+     ],
+     "api": [],
+     "tests": [
+      {
+       "name": "Ga_scaling",
+       "kind": "non-example",
+       "statement": "G_m acts nontrivially on G_a, which lacks (W)"
+      },
+      {
+       "name": "rosenlicht_aut",
+       "kind": "computation",
+       "statement": "Rosenlicht's group has automorphism group F_p^x, so torus actions are trivial"
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "key": "8",
+   "title": "Solvable groups over arbitrary fields",
+   "targets": [
+    {
+     "id": "8.1",
+     "kind": "definition",
+     "name": "SmoothSolvable.IsSplit'",
+     "statement": "(S'): composition series with quotients G_a or G_m; (W'): G(k[x,1/x]) = G(k); a torus has (W') iff it is anisotropic; for unipotent groups (W') = (W); (W') is stable under extensions and passes to smooth connected subgroups; no nontrivial homomorphism from an (S')-group to a (W')-group.",
+     "hypotheses": [
+      "k a field",
+      "G smooth connected solvable"
+     ],
+     "locator": {
+      "source": "Con15",
+      "where": "Def. 1.3, Def. 5.1, Remark 2.2, Lemma 5.2; Bor91 15.1 attribution"
+     },
+     "prerequisites": [
+      "target:6.5",
+      "roadmap:ReductiveGroups Layer 4",
+      "roadmap:ReductiveGroups Layer 5"
+     ],
+     "api": [
+      {
+       "name": "IsAnisotropic",
+       "role": "definition",
+       "statement": "no nontrivial homomorphism G_m -> T"
+      }
+     ],
+     "tests": [
+      {
+       "name": "Gm",
+       "kind": "non-example",
+       "statement": "G_m has (W) and not (W'); the real norm-one torus has (W')"
+      }
+     ]
+    },
+    {
+     "id": "8.2",
+     "kind": "theorem",
+     "name": "SmoothSolvable.split_iso_affine",
+     "statement": "A group with (S') is A^n x (A^1 - 0)^m as a scheme; smooth connected solvable G has (S') iff dominated by some A^n x (A^1 - 0)^m; the derived group of an (S')-group is unipotent with (S); an extension of a split unipotent group by a group of multiplicative type is uniquely split.",
+     "hypotheses": [
+      "k a field of characteristic p"
+     ],
+     "locator": {
+      "source": "Con15",
+      "where": "Remark 3.10, Cor. 5.9, Cor. 3.11, Lemma 5.7; Ros63 attribution"
+     },
+     "prerequisites": [
+      "target:4.2",
+      "target:6.5",
+      "target:8.1",
+      "roadmap:ReductiveGroups Layer 4",
+      "roadmap:ReductiveGroups Layer 5",
+      "roadmap:SchemeAndStackFoundations §1.15",
+      "roadmap:SchemeAndStackFoundations §2.11",
+      "tauceti:TauCeti.CommHopfAlgCat.derivedDefiningIdeal",
+      "gap:generated-subgroup"
+     ],
+     "api": [],
+     "tests": []
+    },
+    {
+     "id": "8.3",
+     "kind": "theorem",
+     "name": "SmoothSolvable.structureTheorem",
+     "statement": "For smooth connected solvable G: G_split (largest normal (S')-subgroup; for unipotent G that of 6.4) is a maximal split torus semidirect a normal (S)-unipotent subgroup; G/G_split is a central extension of a (W)-unipotent group by an anisotropic torus and has (W'); G has (W') iff G_split = 1; universal properties of G -> G/G_split and G_split -> G; (G_split)_(k') = (G_(k'))_split for regular k'/k.",
+     "hypotheses": [
+      "k field of characteristic p",
+      "k'/k regular for the last clause"
+     ],
+     "locator": {
+      "source": "Con15",
+      "where": "Theorem 5.4, Cor. 5.8, Example 5.5, Introduction"
+     },
+     "prerequisites": [
+      "target:6.2",
+      "target:6.3",
+      "target:6.4",
+      "target:7.3",
+      "target:8.1",
+      "target:8.2",
+      "roadmap:ReductiveGroups Layer 4",
+      "roadmap:ReductiveGroups Layer 5",
+      "roadmap:ReductiveGroups Layer 7",
+      "gap:maximal-tori-arbitrary-field",
+      "gap:separable-points-dense"
+     ],
+     "api": [],
+     "tests": [
+      {
+       "name": "perfect",
+       "kind": "computation",
+       "statement": "over a perfect field G = T x| U, G_split = T_split x| U, G/G_split = T/T_split"
+      },
+      {
+       "name": "weil",
+       "kind": "computation",
+       "statement": "Res_(k'/k) G_m (k'/k purely inseparable of degree p) has G_split = G_m and G/G_split unipotent with (W)"
+      }
+     ]
+    },
+    {
+     "id": "8.4",
+     "kind": "theorem",
+     "name": "SmoothConnected.splitSolvableRadical",
+     "statement": "For smooth connected G, the largest normal smooth connected solvable (S')-subgroup is R_k(G)_split.",
+     "hypotheses": [
+      "k field of characteristic p"
+     ],
+     "locator": {
+      "source": "Con15",
+      "where": "Prop. 5.11"
+     },
+     "prerequisites": [
+      "target:8.3",
+      "tauceti:TauCeti.FiniteTypeCommHopfAlgCat.solvableRadical",
+      "gap:radicals-separable"
+     ],
+     "api": [],
+     "tests": []
+    }
+   ]
+  },
+  {
+   "key": "9",
+   "title": "Rational points over local and global function fields",
+   "targets": [
+    {
+     "id": "9.1",
+     "kind": "theorem",
+     "name": "SmoothUnipotent.compactSpace_points_iff_isWound",
+     "statement": "For a nonarchimedean local field K of characteristic p and a smooth unipotent K-group G, G(K) is compact iff G has (W); over a nonarchimedean local field of characteristic zero a nontrivial smooth connected unipotent group has non-compact points.",
+     "hypotheses": [
+      "K nonarchimedean local field (Mathlib IsNonarchimedeanLocalField)",
+      "CharP K p for the main statement"
+     ],
+     "locator": {
+      "source": "Oes84",
+      "where": "VI 1 Théorème pp. 63-64; Con15 Remark 3.5"
+     },
+     "prerequisites": [
+      "target:5.1",
+      "target:5.2",
+      "target:6.2",
+      "target:6.3",
+      "roadmap:ReductiveGroupsPartII RG2.0.1",
+      "roadmap:ReductiveGroupsPartII RG2.0.2",
+      "roadmap:AnabelianGeometryAndNonabelianChabauty Layer 2",
+      "mathlib:IsNonarchimedeanLocalField",
+      "mathlib:CompactSpace"
+     ],
+     "api": [],
+     "tests": [
+      {
+       "name": "Ga",
+       "kind": "non-example",
+       "statement": "G_a(K) = K is not compact"
+      },
+      {
+       "name": "rosenlicht",
+       "kind": "computation",
+       "statement": "over F_q((t)), {y^p = x - t x^p} has compact points"
+      },
+      {
+       "name": "Gm",
+       "kind": "non-example",
+       "statement": "G_m(K) = K^x is not compact although G_m has (W)"
+      }
+     ]
+    },
+    {
+     "id": "9.2",
+     "kind": "theorem",
+     "name": "SmoothUnipotent.isWound_iff_compact_somePlace",
+     "statement": "For a smooth unipotent group G over a global function field K: (W) iff G(K_v) compact for some place iff for every place.",
+     "hypotheses": [
+      "K global function field of characteristic p"
+     ],
+     "locator": {
+      "source": "Oes84",
+      "where": "VI 2.1 p. 64"
+     },
+     "prerequisites": [
+      "target:6.3",
+      "target:9.1",
+      "roadmap:GlobalFields §2.1",
+      "gap:completion-separable"
+     ],
+     "api": [],
+     "tests": []
+    }
+   ]
+  }
+ ],
+ "suppliers": [
+  {
+   "roadmap": "ReductiveGroups",
+   "sections": [
+    "Conventions",
+    "Layer 0",
+    "Layer 1",
+    "Layer 2",
+    "Layer 3",
+    "Layer 4",
+    "Layer 5",
+    "Layer 7",
+    "Layer 9D",
+    "Native unipotent radical"
+   ],
+   "what": "three models of affine groups, comodules, Lie algebras, quotients and Hopf subalgebras, tori, unipotent groups and central series, the k-unipotent radical"
+  },
+  {
+   "roadmap": "ReductiveGroupsPartII",
+   "sections": [
+    "RG2.0.1",
+    "RG2.0.2",
+    "RG2.0a.1",
+    "RG2.0a.2"
+   ],
+   "what": "point topology over local fields; Weil restriction of group schemes"
+  },
+  {
+   "roadmap": "SchemeAndStackFoundations",
+   "sections": [
+    "§0.9",
+    "§0.11",
+    "§0.29",
+    "§1.15",
+    "§1.24",
+    "§2.6",
+    "§2.9",
+    "§2.10",
+    "§2.11"
+   ],
+   "what": "limits, descent along field extensions, Frobenius, torsors, Galois descent, quasi-coherent cohomology, G_a, comparison of topologies, Hilbert 90 and Kummer"
+  },
+  {
+   "roadmap": "GroupSchemesOverABase",
+   "sections": [
+    "§3.5",
+    "§4.5",
+    "§4.6"
+   ],
+   "what": "smooth centralizers of multiplicative-type subgroups; reduced subgroups over perfect fields; identity component"
+  },
+  {
+   "roadmap": "FiniteFlatGroupsAndIntegralPadicHodgeTheory",
+   "sections": [
+    "§R07.1.1"
+   ],
+   "what": "Frobenius and Verschiebung of affine commutative k-groups"
+  },
+  {
+   "roadmap": "AnabelianGeometryAndNonabelianChabauty",
+   "sections": [
+    "Layer 2"
+   ],
+   "what": "every unipotent group in characteristic zero is split"
+  },
+  {
+   "roadmap": "GlobalFields",
+   "sections": [
+    "§2.1"
+   ],
+   "what": "completions of global fields are nonarchimedean local fields"
+  }
+ ],
+ "consumers": [
+  {
+   "roadmap": "HeightsRationalPointsAndObstructions",
+   "what": "§3.3b remarks on wound unipotent groups in positive characteristic (5.1, 6.4)"
+  },
+  {
+   "roadmap": "DrinfeldModulesAndTModulesPartII",
+   "what": "F_q-linear polynomials and L{tau}, the values of its Anderson t-modules (Layers 1-2)"
+  }
+ ],
+ "gaps": [
+  {
+   "slug": "generated-subgroup",
+   "title": "Closed subgroup generated by morphisms from geometrically reduced schemes",
+   "neededBy": [
+    "3.7",
+    "5.3",
+    "6.2",
+    "6.4",
+    "6.6",
+    "8.2"
+   ],
+   "detail": "For a finite family of morphisms from geometrically reduced k-schemes of finite type to a k-group G, the smallest closed subgroup through which they factor exists, is smooth, is connected when the schemes are geometrically connected with points mapping to 1, equals the image of a finite product of the maps and their inverses, and commutes with field extension (Mil15 Prop. 2.24-2.29).",
+   "needs": "The smooth connected subgroup generated by pointed morphisms from geometrically reduced varieties is not planned.",
+   "supplier": "ReductiveGroups",
+   "section": "Layer 3"
+  },
+  {
+   "slug": "separable-points-dense",
+   "title": "Density of separable points on smooth schemes",
+   "neededBy": [
+    "4.5",
+    "5.3",
+    "5.6",
+    "6.1",
+    "6.2",
+    "6.3",
+    "6.5",
+    "6.6",
+    "8.3"
+   ],
+   "detail": "For a smooth k-scheme X of finite type, X(k_s) is dense; a nonempty smooth k-scheme has a k_s-point (Mil15 1.9(b), A.44).",
+   "needs": "Density of k_s-points of smooth k-schemes is not stated by any supplier.",
+   "supplier": "SchemeAndStackFoundations",
+   "section": "§0.11"
+  },
+  {
+   "slug": "maximal-tori-arbitrary-field",
+   "title": "Maximal tori over an arbitrary field",
+   "neededBy": [
+    "6.6",
+    "8.3"
+   ],
+   "detail": "Every smooth connected affine k-group has a k-torus T with T_(k-bar) maximal in G_(k-bar), and surjective homomorphisms carry such tori to such tori (Grothendieck).",
+   "needs": "Existence of maximal k-tori over an arbitrary field is not planned; ReductiveGroups Layer 7 works over an algebraically closed field.",
+   "supplier": "ReductiveGroups",
+   "section": "Layer 7"
+  },
+  {
+   "slug": "radicals-separable",
+   "title": "Radicals under separable non-algebraic extensions",
+   "neededBy": [
+    "6.6",
+    "8.4"
+   ],
+   "detail": "For smooth connected G and every separable K/k, R_u,k(G)_K = R_u,K(G_K) and R_k(G)_K = R_K(G_K) (CGP15 Prop. 1.1.9(1) attribution).",
+   "needs": "For smooth connected G and every separable extension K/k, not only algebraic ones, R_u,k(G)_K = R_u,K(G_K) and R_k(G)_K = R_K(G_K); ReductiveGroups proves the first only for separable algebraic extensions and does not state the second.",
+   "supplier": "ReductiveGroups",
+   "section": "Layer 9D"
+  },
+  {
+   "slug": "maximal-smooth-subgroup",
+   "title": "Largest smooth subgroup and separable extensions",
+   "neededBy": [
+    "6.1",
+    "6.3"
+   ],
+   "detail": "A k-group scheme of finite type has a largest smooth closed subgroup whose formation commutes with every separable extension (CGP15 Appendix C attribution).",
+   "needs": "A k-group scheme of finite type has a largest smooth closed subgroup, and its formation commutes with every separable extension of k; neither is planned.",
+   "supplier": "GroupSchemesOverABase",
+   "section": "§4.5"
+  },
+  {
+   "slug": "completion-separable",
+   "title": "Completions of global function fields are separable",
+   "neededBy": [
+    "9.2"
+   ],
+   "detail": "For a global function field K and a place v, K_v is separable over K in the sense of Algebra.IsTranscendentalSeparable (Oes84 proof of VI 2.1, via MacLane's criterion).",
+   "needs": "Separability of K_v/K (and MacLane's criterion) is not in Mathlib or any roadmap.",
+   "supplier": "GlobalFields",
+   "section": "§2.1"
+  }
+ ]
+}
