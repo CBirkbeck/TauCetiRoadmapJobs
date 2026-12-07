@@ -1,0 +1,16 @@
+{
+ "review": {
+  "status": "accepted",
+  "reviewer": "independent-review-PRREVIEW-EulerSystemsAndKolyvaginSystems~18",
+  "head": "c8743163d6eaca430cdcde072cb896c4ade2ebec",
+  "pr": 4458,
+  "folder": "EulerSystemsAndKolyvaginSystems",
+  "date": "2026-12-07",
+  "findings": 0,
+  "blocking": 0,
+  "corrections": 4,
+  "format_notes": 2,
+  "notes": "review of the change against main: 131 changed lines since 1da5466. Checked: the two new targets 8.40 and 8.41 against Kings-Loeffler-Zerbes arXiv:1503.02888v6 section 12 (11 locators read; one page range wrong, a small correction), their Checks recomputed (Euler-characteristic identity, rank-four example, pseudo-null example, T+=T and T+=0), the cited sections of this README and of the suppliers on main resolved, the seeded sample where it falls in affected text (1.12, 2.2), the record against the merge base (nothing removed or renumbered), the dependency check (0 problems), the automatic checks (all pass), the elaboration of the unchanged Suggested.lean (sorry warnings only), and the pull request's description against the head. Mazur-Rubin 2004 could not be read legally. Four small corrections and two format notes, none blocking.",
+  "text": "3b607f539eb4f7df"
+ }
+}
