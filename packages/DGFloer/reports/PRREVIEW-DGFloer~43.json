@@ -1,0 +1,16 @@
+{
+ "review": {
+  "status": "accepted",
+  "reviewer": "independent-review-PRREVIEW-DGFloer~43",
+  "head": "85e1ab85e6195971948b7fa64ff8b7ab3b13b99e",
+  "pr": 4342,
+  "folder": "DGFloer",
+  "date": "2026-12-07",
+  "findings": 0,
+  "blocking": 0,
+  "corrections": 2,
+  "format_notes": 2,
+  "notes": "review of the change against main: 22 changed lines since 5dd5f38. The changed third bullet of 4.1 (Brown's model on an arbitrary cell set) was read against the four Tau Ceti declarations it cites: absent at the pinned Tau Ceti 2fd255d, present on Tau Ceti main at b00e16c with the statements the bullet gives (C01); stated for B and R in Type (C02). Record kept: 12 layers, no item or statement removed, only the colimit route dropped. None of the fifteen seeded targets lies in the change; the bullet carries no source locator. Automatic checks all pass; dependency check 0 problems; Suggested.lean elaborates with seven sorry warnings only (file unchanged). Two format notes on untouched text, one question on subcomplex compatibility.",
+  "text": "0d3ea0498e1546d5"
+ }
+}
