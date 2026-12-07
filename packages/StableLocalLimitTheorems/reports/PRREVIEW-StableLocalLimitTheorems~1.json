@@ -1,0 +1,16 @@
+{
+ "review": {
+  "status": "accepted",
+  "reviewer": "independent-review-PRREVIEW-StableLocalLimitTheorems~1",
+  "head": "72f2423ccbd7698edfc54e4b02ec7e12250eef0d",
+  "pr": 4398,
+  "folder": "StableLocalLimitTheorems",
+  "date": "2026-12-07",
+  "findings": 0,
+  "blocking": 0,
+  "corrections": 0,
+  "format_notes": 2,
+  "notes": "Full review. Sample: all ten sampled targets (1.1-1.5, 2.1, 3.1, 4.1-4.3); every statement, route and numerical Check recomputed (adversarial table, 13 rows). Sources read: Caravenna-Doney, Kortchemski 2012 and 2013 (arXiv), 17 locators confirmed; Durrett, Bingham-Goldie-Teugels, Ibragimov-Linnik, Gnedenko-Kolmogorov, Stone 1965 and 1967 not readable legally and listed as not verifiable. 21 Tau Ceti and 16 Mathlib declarations opened at the pins; all supplier sections resolved on main. Dependency check: 0 problems. Elaboration: exit 0, eight sorry warnings only; one-tactic probe closes none; elaborated signatures equal the README statements. Automatic checks: only the import rule failed (two other roadmaps' Suggested modules), raised as a format note. One misprint recorded in a source (Kortchemski 2012, Theorem 1.10).",
+  "text": "318b7373a99c8b8f"
+ }
+}
