@@ -1,0 +1,16 @@
+{
+ "review": {
+  "status": "accepted",
+  "reviewer": "independent-review-PRREVIEW-NoncentralQuadraticFormsAndGeneralizedCochran~1",
+  "head": "b806911cf72488dfcd1d0db61ec2ef7c0eeafb61",
+  "pr": 4367,
+  "folder": "NoncentralQuadraticFormsAndGeneralizedCochran",
+  "date": "2026-12-07",
+  "findings": 0,
+  "blocking": 0,
+  "corrections": 1,
+  "format_notes": 2,
+  "notes": "Full review. All 11 sampled targets (1.1-1.3, 2.1-2.4, 3.1-3.4) recomputed by hand: matrix facts M1-M3, the mgf, both directions of the criterion, the independence route, the three Cochran forms and every numerical Check; the random Check of 2.2 rerun exactly (30000 cases, 0 mismatches). 24 library declarations opened at the pins; supplier citations resolved in GaussianLinearModels (main), QuadraticFormsAndMultivariateTests (open head) and MathematicalStatisticsAsymptotic (main). Automatic checks all passed; dependency check 0 problems; Suggested.lean elaborates with sorry warnings only; one-tactic probe closes none of the 10 theorems. Source locators NOT verified: neither Styan 1969 nor Zhang 2018 could be read through the sources service (listed under Not verifiable and for the human reviewers).",
+  "text": "c696ee79bc2aae62"
+ }
+}
