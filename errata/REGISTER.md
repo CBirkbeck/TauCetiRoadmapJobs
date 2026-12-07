@@ -2,7 +2,7 @@
 
 Reviewers, red-team passes and errata jobs record every mistake they find in a source while checking a roadmap's locators: misprints (slips whose intended meaning is clear), errors (a false statement or proof step) and gaps (a step the source does not justify), each with the roadmap, the board pull request or errata job and the head that reported it. Collected by the board sync from the `## Source issues` sections of review, red-team and errata comments; the data is in `errata/source-issues.json`.
 
-14838 mistakes recorded on the board: 8373 misprints, 3887 errors, 2078 gaps, 500 unparsed bullets.
+14842 mistakes recorded on the board: 8374 misprints, 3890 errors, 2078 gaps, 500 unparsed bullets.
 Errata jobs have read the cited sources of 60 roadmaps; in those of 2 they found no mistake.
 The explorer's register (to 2026-10-21) holds 15335 more, kept in `errata/explorer/`: 1525 awaiting review, 13582 confirmed, 228 rejected.
 
@@ -11400,6 +11400,11 @@ The explorer's register (to 2026-10-21) holds 15335 more, kept in `errata/explor
 - **Error** at Lemma 2.17(1): the source says `z ∼ y` gives equal left cut sets and equal distances of `z` and `y`; it should be assume all values `v(z − c)` lie in the value group of `K`; affects a stated result. Found by DefectOfValuedFields (#26562 at 8289fd8, 2026-12-07, claude fable).
 - **Misprint** at Lemma 2.25: the source says the source's scaling rule has the distance of `cz` on both sides; it should be have the distance of `z` on the right; affects nothing. Found by DefectOfValuedFields (#26562 at 8289fd8, 2026-12-07, claude fable).
 - **Error** at Lemma 2.27 (arXiv v1): the source says a root has the value of `a` whenever that value is nonnegative; it should be this only for the root of positive value, the others having value zero; affects a stated result. Found by DefectOfValuedFields (#26562 at 8289fd8, 2026-12-07, claude fable).
+- **Error** at Lemma 2.27 (arXiv v1), as used in the proof of Proposition 4.4: the source says every root the value of `a` when that value is positive; it should be one root has that value and the others value zero; affects the proof. Found by DefectOfValuedFields (#26562 at ac3adc6, 2026-12-07, claude fable).
+
+## K11b
+
+- **Misprint** at §1, definition of weakly distinguished: the source says the set of values of differences with `L` in place of `K`; it should be the differences with elements of `K`; affects nothing. Found by DefectOfValuedFields (#26562 at ac3adc6, 2026-12-07, claude fable).
 
 ## K2
 
@@ -11905,6 +11910,7 @@ The explorer's register (to 2026-10-21) holds 15335 more, kept in `errata/explor
 
 - **Misprint** at Lemma 2.10, last line of the proof: the source says the defect for `v` as first factor of the product; it should be the defect for the coarsening `w`; affects nothing. Found by DefectOfValuedFields (#26562 at 8289fd8, 2026-12-07, claude fable).
 - **Error** at Lemma 2.3: the source says the valuation of the completion of `K` extends uniquely to its compositum with a finite extension `L`; it should be unique only among extensions inducing the given valuation on `L`; affects a stated result. Found by DefectOfValuedFields (#26562 at 8289fd8, 2026-12-07, claude fable).
+- **Error** at Lemma 2.3: the source says the valuation of the completion extends uniquely to its compositum with a finite extension; it should be unique among extensions inducing the given valuation on that extension; affects a stated result. Found by DefectOfValuedFields (#26562 at ac3adc6, 2026-12-07, claude fable).
 - **Gap** at Theorem 1.5, item 2: the source says the quotient formula holds for every algebraic extension `L` containing `K′`; it should be for those `L` that are h-finite over `K`, as in its Lemma 2.22; affects a stated result. Found by DefectOfValuedFields (#26562 at 8289fd8, 2026-12-07, claude fable).
 
 ## knudsen2
@@ -15481,6 +15487,10 @@ The explorer's register (to 2026-10-21) holds 15335 more, kept in `errata/explor
 - **Error** at the definition preceding Lemma 2.18, printed p. 20 (Rourke–Sanderson line 719): the source says a bijection preserving face inclusions is an abstract isomorphism; it should be a bijection preserving and reflecting face inclusions; three isolated vertices otherwise qualify as isomorphic to one closed edge, contradicting Lemma 2.18; affects a stated result. Found by PlanarTopology (ERRATA-PlanarTopology at 238d5da, 2026-10-23, codex gpt-6-astra).
 - **Misprint** at the orientation definition, printed p. 44 (Rourke–Sanderson line 1437): the source says h is orientation-reversing when g fails the orientation-preserving condition; it should be g; affects nothing. Found by PlanarTopology (ERRATA-PlanarTopology at 238d5da, 2026-10-23, codex gpt-6-astra).
 - **Misprint** at the proof of the Simplicial Neighbourhood Theorem following Corollary 3.14, printed p. 35 (Rourke–Sanderson lines 1141–1142): the source says both complement expressions use Q as their ambient manifold; it should be M in both expressions, since Q is undefined in this argument; affects the proof. Found by PlanarTopology (ERRATA-PlanarTopology at 238d5da, 2026-10-23, codex gpt-6-astra).
+
+## RS
+
+- **Error** at Theorem 4.14 and Theorem 1.2: the source says the equivalence with "all algebraic extensions defectless" holds for every henselian field; it should be assume a nontrivial valuation, since trivially valued imperfect fields are counterexamples; affects a stated result. Found by DefectOfValuedFields (#26562 at ac3adc6, 2026-12-07, claude fable).
 
 ## Rubin
 
