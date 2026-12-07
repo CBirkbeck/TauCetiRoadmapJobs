@@ -1,0 +1,16 @@
+{
+ "review": {
+  "status": "accepted",
+  "reviewer": "independent-review-PRREVIEW-BicategoriesOfRelations~5",
+  "head": "1899e417e9ac6020dc16bbcdb4995aef074023a5",
+  "pr": 3574,
+  "folder": "BicategoriesOfRelations",
+  "date": "2026-12-07",
+  "findings": 0,
+  "blocking": 0,
+  "corrections": 1,
+  "format_notes": 0,
+  "notes": "incremental re-review of 2 changed lines since 58545a2: the previous format note N01 (arXiv version of Fong-Spivak) is repaired; the five Fong-Spivak item numbers of the changed reference entry were read again in the v1 text; one adversarial row computed for the statement the entry cites (graph left adjoint to co-graph, in Set); automatic checks all passed; dependency check 0 problems, no UPWARD or CYCLE; Suggested.lean elaborates with 20 sorry warnings only; no change outside the folder; pull request text checked against the head (one small correction: README is 1162 lines, not 1142). Carboni-Walters remains unreadable (uncertified) and is left to the human reviewers.",
+  "text": "c72c8fe9850b312d"
+ }
+}
