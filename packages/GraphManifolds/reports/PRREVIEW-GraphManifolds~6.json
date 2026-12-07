@@ -1,0 +1,16 @@
+{
+ "review": {
+  "status": "needs_changes",
+  "reviewer": "independent-review-PRREVIEW-GraphManifolds~6",
+  "head": "6089adbbefa06191a473926c2968204cf7af455c",
+  "pr": 3772,
+  "folder": "GraphManifolds",
+  "date": "2026-12-07",
+  "findings": 1,
+  "blocking": 1,
+  "corrections": 1,
+  "format_notes": 0,
+  "notes": "incremental re-review of 74 changed lines since c73ebb1. Checked: both previous findings (repaired) and four previous small corrections (three repaired, the locators one carried); the changed passages of the Summary, 2.4, 4.3, 5.6, 6.2, 6.4 and the references, with the seeded targets 6.2 and 6.4 where they fall in them; 7 source locators against Wal67 II (10.1), NS12 4.1.1, 4.2.1, 4.2.8 and VW25 2.4, Def. 2.14, Lemma 2.16, Thm 2.17; the pull request text. One new finding (P2): the normal form of 6.4 and the Summary is not reached within graphs of genus >= 0 by the moves of 5.6 (witness: genus-1 vertex with a (-1; -2, -2) fork). Automatic checks all passed; depcheck 0 problems; Suggested.lean (unchanged) elaborates with five sorry warnings only; no change outside the folder.",
+  "text": "017478ab64e213c8"
+ }
+}
