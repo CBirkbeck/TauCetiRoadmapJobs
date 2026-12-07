@@ -1,0 +1,16 @@
+{
+ "review": {
+  "status": "accepted",
+  "reviewer": "independent-review-PRREVIEW-CohomologyOfFunctorsOnTestRings~16",
+  "head": "258028239ccccc89fcb1979ca95814ce3b0d785d",
+  "pr": 3533,
+  "folder": "ShortGRH/CohomologyOfFunctorsOnTestRings",
+  "date": "2026-12-07",
+  "findings": 0,
+  "blocking": 0,
+  "corrections": 0,
+  "format_notes": 2,
+  "notes": "incremental re-review of 0 changed lines since a182f34. Checked: the folder is unchanged; the pull request's title and description against the head and against the change from main (the sentence on this roadmap, clause by clause: 3.4 and 8.3 retitled, 8.8 (c) and (e), the move of the comparison of P^d to 8.4, 8.2 without 5.6, 1.4 (a); no supplier added or dropped; 25 folders); previous C01 repaired, N01 and N02 carried as format notes; the bullet for the human reviewers on Layer 7 of CrystallineRepresentationsAndKisinModules dropped, since that README has Layer 7 at this head. Seeded sample: falls in no changed passage. Automatic checks all passed; depcheck 51 roadmaps, 253 edges, 0 problems; lake env lean on Suggested.lean silent (no declaration).",
+  "text": "9f4b09cb796c515b"
+ }
+}
