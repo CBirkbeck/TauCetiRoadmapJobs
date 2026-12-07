@@ -1,0 +1,24 @@
+{
+ "review": {
+  "status": "accepted",
+  "reviewer": "independent-review-PRREVIEW-DivisibilityOfThetaDerivatives~17",
+  "head": "a182f345fef3263b1d504ceae41eb5ab80b3f87e",
+  "pr": 3533,
+  "folder": "ShortGRH/DivisibilityOfThetaDerivatives",
+  "date": "2026-12-06",
+  "findings": 0,
+  "blocking": 0,
+  "corrections": 1,
+  "format_notes": 1,
+  "notes": "review of the change against main: 121 changed lines since c5393aa. The folder is identical to the head the previous review read; the siblings it cites were re-resolved at this head (IdelicReciprocity 7.2 (b), OneSided 2.2/3.2/3.3/4.1, ThetaFunctions 3.2/4.3/5.3/6.2/6.4/6.5, WeilRepresentations 3.4/4.1) and ThetaKernels 3.45/4.4a and TaylorBounds 4.1 on main. Every changed passage recomputed (numbers at a prime, Fr_p as arithmetic Frobenius, frame-operator readings of 2.5 and 4.1, the invariant derivation of 6.1) and the cited declarations opened at the pinned Tau Ceti and Mathlib. Record kept: headings identical, 100 lettered statements at the base all present, 1.2 (f) added. Seeded sample: 2.1, 4.1, 4.7, 5.5, 6.1 fall in changed text and were checked; the other ten are untouched. Automatic checks all pass; depcheck 0 problems; Suggested.lean elaborates with no message and has no declaration. One small correction (the description still places 1.2 (f) in a comparison layer; not repaired since the previous review) and one format note. Katz 1981, Neukirch 1999, Shimura 1971 and Chowla-Selberg 1967 not readable legally.",
+  "text": "bd35f771617ca016",
+  "carried": {
+   "from": "a182f345fef3263b1d504ceae41eb5ab80b3f87e",
+   "head": "a182f345fef3263b1d504ceae41eb5ab80b3f87e",
+   "findings": 1,
+   "lines": 0,
+   "folders": [],
+   "corrections": true
+  }
+ }
+}
