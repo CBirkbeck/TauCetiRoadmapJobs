@@ -1,0 +1,16 @@
+{
+ "review": {
+  "status": "accepted",
+  "reviewer": "independent-review-PRREVIEW-GlNLinkHomologyFunctoriality~7",
+  "head": "004b06593340a7b79726cc0e63b37ff2dee0c3ed",
+  "pr": 3771,
+  "folder": "GlNLinkHomologyFunctoriality",
+  "date": "2026-12-07",
+  "findings": 0,
+  "blocking": 0,
+  "corrections": 0,
+  "format_notes": 0,
+  "notes": "incremental re-review of 101 changed lines since 53837f0. Checked: the previous R01 (factor -2 for the derivative of gimel_N, against Lewark-Lobb Definition 1.1, Theorems 1.4, 1.5, 1.7, Propositions 1.8, 1.9), C01 (reversal invariance of j_r, Wu Corollary 1.5, supplier sections 4.1 and 6.1; reversal invariance from IsSliceTorusBound proved at the pin in a scratch probe), C02 (consumer bullets against four open heads), C03 (description), N01 (route in 4.4); all repaired, no new problem. Seeded sample checked where it falls in the changed passages (9.2, 9.3). Automatic checks all passed; depcheck 0 problems; Suggested.lean elaborates with sorry the only warning.",
+  "text": "df98f0b07a8b4874"
+ }
+}
