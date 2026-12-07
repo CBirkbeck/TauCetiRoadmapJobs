@@ -1,0 +1,26 @@
+{
+ "review": {
+  "status": "accepted",
+  "reviewer": "independent-review-PRREVIEW-KhovanovArcAlgebras~8",
+  "head": "edc333d3eeb38475b5efa6e85c5f853fd346c9c4",
+  "pr": 3776,
+  "folder": "KhovanovArcAlgebras",
+  "date": "2026-12-07",
+  "findings": 0,
+  "blocking": 0,
+  "corrections": 6,
+  "format_notes": 2,
+  "notes": "Full review. All seven findings of the previous review are repaired. Seeded sample (2.1, 2.2, 2.3, 2.6, 3.1, 3.2, 3.4, 5.3, 6.2, 6.3, 6.4, 6.5, 7.1, 7.2, 7.4) checked against the sources: 41 locators read in Brundan-Stroppel I and II, three Khovanov papers, Mackaay, Mackaay-Pan-Tubbenhauer and Keller; Loday, Igusa and Agoston-Dlab-Lukacs not readable. Circle-count statements computed for n <= 5; dual-number, H^2 and K_{Lambda(1,1)} Hochschild complexes recomputed by hand; web-algebra degrees and shifts recomputed. Cross-roadmap citations resolved on main and at the open heads. Automatic checks all passed; dependency check 0 problems; Suggested.lean elaborates with twelve sorry warnings only; one-tactic probe closes only circleCount_comm.",
+  "text": "fe0765647b20fd73",
+  "carried": {
+   "from": "edc333d3eeb38475b5efa6e85c5f853fd346c9c4",
+   "head": "59e09e5f4c252ec1a7f73164065097cd6b8b473a",
+   "findings": 6,
+   "lines": 66,
+   "folders": [
+    "KhovanovArcAlgebras"
+   ],
+   "corrections": true
+  }
+ }
+}
