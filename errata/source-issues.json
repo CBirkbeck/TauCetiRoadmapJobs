@@ -240731,10 +240731,26 @@
    "reported": "2026-12-07",
    "reporter": "claude fable",
    "comment": "https://github.com/TauCetiProject/TauCetiRoadmapJobs/pull/26758#issuecomment-7487283831"
+  },
+  {
+   "kind": "gap",
+   "source": "acp2015",
+   "locator": "§2.6, the definition of a reduced diagram before Proposition 2.6.2, printed p. 775",
+   "says": "a reduced diagram contains all faces, has only self-maps as isomorphisms and is closed under composition",
+   "should": "also require that two arrows with one image have one source and differ by a self-map",
+   "affects": "a stated result",
+   "note": "",
+   "roadmap": "ConeComplexesAndSubdivisions",
+   "job": "REV-PKG-ConeComplexesAndSubdivisions",
+   "board_pr": 26783,
+   "head": "98e2968",
+   "reported": "2026-12-07",
+   "reporter": "claude fable",
+   "comment": "https://github.com/TauCetiProject/TauCetiRoadmapJobs/pull/26783#issuecomment-7487626818"
   }
  ],
- "scanned_to": "2026-12-07T15:39:15Z",
- "updated": "2026-12-07T15:45:20Z",
+ "scanned_to": "2026-12-07T15:51:16Z",
+ "updated": "2026-12-07T15:57:29Z",
  "covered": [
   {
    "job": "ERRATA-TemperleyLieb",
