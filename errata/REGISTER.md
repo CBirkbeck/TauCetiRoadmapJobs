@@ -2,7 +2,7 @@
 
 Reviewers, red-team passes and errata jobs record every mistake they find in a source while checking a roadmap's locators: misprints (slips whose intended meaning is clear), errors (a false statement or proof step) and gaps (a step the source does not justify), each with the roadmap, the board pull request or errata job and the head that reported it. Collected by the board sync from the `## Source issues` sections of review, red-team and errata comments; the data is in `errata/source-issues.json`.
 
-14913 mistakes recorded on the board: 8390 misprints, 3933 errors, 2089 gaps, 501 unparsed bullets.
+14914 mistakes recorded on the board: 8391 misprints, 3933 errors, 2089 gaps, 501 unparsed bullets.
 Errata jobs have read the cited sources of 60 roadmaps; in those of 2 they found no mistake.
 The explorer's register (to 2026-10-21) holds 15335 more, kept in `errata/explorer/`: 1525 awaiting review, 13582 confirmed, 228 rejected.
 
@@ -4569,6 +4569,10 @@ The explorer's register (to 2026-10-21) holds 15335 more, kept in `errata/explor
 ## canning-larson-genus-seven
 
 - **Error** at Remark 2.3, p. 6: the source says the Hurwitz stack is the quotient of a parametrized Hurwitz scheme; it should be a Deligne–Mumford stack, covers with automorphisms over the line having stabilizers; affects nothing. Found by MotivicStructuresInModuliOfCurves (#13039 at 45c2dfc, 2026-11-16, claude fable).
+
+## cano2004
+
+- **Misprint** at Introduction, normal form b-2), printed page 911: the source says the bracket of b-2) with `q dx/x` as its second term; it should be `q dy/y`, the pull-back of `du/u` under `u = x^p y^q`; affects nothing. Found by AlgebraicFoliations (#26758 at 260211e, 2026-12-07, claude fable).
 
 ## CaptainSude26
 
