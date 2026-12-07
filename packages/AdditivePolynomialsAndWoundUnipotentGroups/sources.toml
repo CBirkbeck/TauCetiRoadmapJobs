@@ -9,7 +9,7 @@ year = 2015
 venue = "Autour des schémas en groupes II, Panoramas et Synthèses 46, Soc. Math. France (2015), 159-192"
 version_note = "Read in the author's copy dated 7 April 2014. The publisher's open sample (pp. 159-163) has the same numbering through Prop. 1.7; later statement numbers are those of the author's copy."
 locator_scheme = "theorem"
-locator = "Def. 1.1, Example 1.2, Def. 1.3, Example 1.4, Def. 1.5, Prop. 1.6-1.7, Cor. 1.8, Lemma 1.9, Def. 1.10, Lemmas 1.11-1.14, Prop. 1.15, Cor. 1.16, Prop. 1.17; Def. 2.1, Remarks 2.2-2.3, Examples 2.4-2.5, Thm. 2.6, Cor. 2.7-2.8, Examples 2.9-2.10; Def. 3.1, Prop. 3.2, Cor. 3.3-3.4, Remarks 3.5-3.6, Thm. 3.7, Example 3.8, Cor. 3.9, Remark 3.10, Cor. 3.11-3.12; §4 introduction, Prop. 4.1-4.2, Thm. 4.3, Cor. 4.4; Def. 5.1, Lemma 5.2, Thm. 5.4, Example 5.5, Lemma 5.7, Cor. 5.8-5.9, Prop. 5.11; Exercises U.2, U.8"
+locator = "Def. 1.1, Example 1.2, Def. 1.3, Example 1.4, Def. 1.5, Prop. 1.6-1.7, Cor. 1.8, Lemma 1.9, Def. 1.10, Lemmas 1.11-1.14, Prop. 1.15, Cor. 1.16, Prop. 1.17; Def. 2.1, Remarks 2.2-2.3, Examples 2.4-2.5, Thm. 2.6, Cor. 2.7-2.8, Examples 2.9-2.10; Def. 3.1, Prop. 3.2, Cor. 3.3-3.4, Remarks 3.5-3.6, Thm. 3.7, Example 3.8, Cor. 3.9, Remark 3.10, Cor. 3.11-3.12; §4 introduction, Prop. 4.1-4.2, Thm. 4.3, Cor. 4.4; Def. 5.1, Lemma 5.2, Thm. 5.4, Example 5.5, Lemma 5.7, Cor. 5.8-5.9, Prop. 5.11; Exercises U.2, U.8, U.10"
 fetched_at = "2026-12-07T08:03:05Z"
 sha256 = "46f37d3a4dd0bbbfa977c68c154caa8b6b53b839f5081f3eebf59c9f49c06e4a"
 licence_class = "operator-local"
@@ -31,7 +31,7 @@ sha256 = "669fbb0efdb50f834b1f04c6079f8886cbedd388fb04a3aebe7fdd68a197bead"
 licence_class = "operator-local"
 status = "certified"
 accessed = "2026-12-07"
-cited_for = ["3.2", "3.4", "3.5", "3.6", "3.7", "4.2", "4.3", "4.4", "4.5", "5.1", "5.2", "6.1", "6.2", "6.3", "6.4", "6.5", "6.6", "9.1", "9.2"]
+cited_for = ["3.2", "3.4", "3.5", "3.6", "3.7", "4.2", "4.3", "4.4", "4.5", "5.1", "5.2", "5.3", "6.1", "6.2", "6.3", "6.4", "6.5", "6.6", "9.1", "9.2"]
 
 [[source]]
 id = "Rus70"
@@ -58,13 +58,13 @@ year = 2015
 venue = "Course notes, version 2.00, 20 December 2015"
 version_note = "Numbering of the course notes v2.00. The book (Cambridge Studies in Advanced Mathematics 170, 2017) numbers differently and is not cited."
 locator_scheme = "theorem"
-locator = "1.9(b), A.44; Prop. 2.24-2.29; Prop. 13.54, Cor. 13.55, §13 j (the Witt schemes and their Verschiebung, after Prop. 13.58); Prop. 15.24, Example 15.40 with formulas (106)-(108), Prop. 15.41, Remark 15.42, Lemmas 15.43-15.44, Def. 15.45, Theorem 15.46, Remark 15.47, Prop. 15.48-15.50, Cor. 15.51, Prop. 15.52, Cor. 15.53, Example 15.54, 15.55-15.67; Prop. 16.10, Cor. 16.11"
+locator = "1.9(b), A.44; Prop. 2.24-2.29; 3.52; Theorem 5.27; Prop. 13.54, Cor. 13.55, §13 j (the Witt schemes and their Verschiebung, after Prop. 13.58); Prop. 15.24, Example 15.40 with formulas (106)-(108), Prop. 15.41, Remark 15.42, Lemmas 15.43-15.44, Def. 15.45, Theorem 15.46, Remark 15.47, Prop. 15.48-15.50, Cor. 15.51, Prop. 15.52, Cor. 15.53, Example 15.54, 15.55-15.67; Prop. 16.10, Cor. 16.11"
 fetched_at = "2026-12-07T08:15:34Z"
 sha256 = "385dd0d5a65db056b5b1e5b15ec799245991b934ed308035dbe95375de8a0069"
 licence_class = "operator-local"
 status = "certified"
 accessed = "2026-12-07"
-cited_for = ["1.2", "1.4", "1.5", "2.1", "2.2", "3.3", "3.4", "4.1", "4.2", "4.3", "4.4", "4.5", "5.1", "5.4", "5.5", "6.2", "6.3", "6.4", "gaps generated-subgroup, separable-points-dense"]
+cited_for = ["Conventions", "1.2", "1.4", "1.5", "2.1", "2.2", "3.3", "3.4", "4.1", "4.2", "4.3", "4.4", "4.5", "5.1", "5.4", "5.5", "6.2", "6.3", "6.4", "gaps generated-subgroup, separable-points-dense"]
 
 [[source]]
 id = "Ros23"
@@ -169,8 +169,8 @@ locator_scheme = "section"
 locator = "§2, 2.6; §5; p. 147"
 licence_class = "none"
 status = "uncertified"
-version_note = "paywalled; not opened; cited by locator only, as cited in Oes84 (V 2.4, V 4.2) and Mil15 (Example 15.54). The classification of forms of G_a^n (2.6) is named, not a target."
-cited_for = ["4.2", "5.4"]
+version_note = "paywalled; not opened; cited by locator only, as cited in Oes84 (V 2.4, V 4.2) and Mil15 (Example 15.54). The classification of forms of G_a^n (2.6) is listed under Scope and ownership as outside the roadmap."
+cited_for = ["4.2", "Scope and ownership"]
 
 [[source]]
 id = "Bor91"
@@ -221,7 +221,7 @@ locator_scheme = "section"
 locator = "division algorithm in skew polynomial rings"
 licence_class = "none"
 status = "uncertified"
-version_note = "paywalled; not opened; attribution only, as cited in ABCLNP26 §3.1 ([Ore33b]). The general division statement (Generality G3) is derived, not taken from this text."
+version_note = "paywalled; not opened; attribution only, as cited in ABCLNP26 §3.1 ([Ore33b]). The general division statement of 2.1 is derived, not taken from this text."
 cited_for = ["2.1"]
 
 [[source]]
