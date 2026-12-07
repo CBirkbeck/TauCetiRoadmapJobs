@@ -1,0 +1,16 @@
+{
+ "review": {
+  "status": "needs_changes",
+  "reviewer": "independent-review-PRREVIEW-GeometricTopologyPartII~11",
+  "head": "fe9444bd3c4cf3e3367fc7111dba13e22484ae25",
+  "pr": 3784,
+  "folder": "GeometricTopologyPartII",
+  "date": "2026-12-07",
+  "findings": 4,
+  "blocking": 4,
+  "corrections": 3,
+  "format_notes": 1,
+  "notes": "Full review. All five findings of the previous review are repaired (each cited supplier section opened on main). New findings: R01 (P1) the cyclic surgery route of 9.1 needs hyperbolicity of the atoroidal piece, unowned; R02 (P1) Chapman's theorem consumed with no owner for the topological lens space classification in dimensions >= 5; R03 (P2) fibred face theorem false for torus bundles; R04 (P2) gloss of EulerClassBounded omits connected. Seeded sample: 1.3, 1.5, 2.2, 3.2, 3.4, 5.4, 7.1, 8.1, 8.2 checked against Thurston's notes, Hatcher, Boileau-Porti, MPvL, Boyer-Zhang, Hodgson-Kerckhoff (27 locators); 2.4, 5.2, 7.5, 8.3, 9.2, 11.1 not verifiable (JSTOR, paywall, publisher refusal). Elaboration: ten sorry warnings only; one-tactic probe closes none of the ten theorems. Dependency check: 0 problems. Automatic checks all passed; nothing outside the folder; description agrees with the head.",
+  "text": "39ddfb0bbccf1726"
+ }
+}
