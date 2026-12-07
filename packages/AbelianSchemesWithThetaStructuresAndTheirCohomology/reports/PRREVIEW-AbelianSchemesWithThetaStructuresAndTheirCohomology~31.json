@@ -1,0 +1,16 @@
+{
+ "review": {
+  "status": "accepted",
+  "reviewer": "independent-review-PRREVIEW-AbelianSchemesWithThetaStructuresAndTheirCohomology~31",
+  "head": "a7a9df2557fb0928ac5ad52b63116c73e407ce9c",
+  "pr": 4656,
+  "folder": "ShortGRH/AbelianSchemesWithThetaStructuresAndTheirCohomology",
+  "date": "2026-12-07",
+  "findings": 0,
+  "blocking": 0,
+  "corrections": 1,
+  "format_notes": 1,
+  "notes": "review of the change against main: 10 changed lines since ffd6ddd. The five repointed citations of PadicPeriodRings (former §§4.2–4.3, now §§6.1–6.3, 7.1–7.4) were resolved at this head and the statements resting on them recomputed (predicate on the zero and trivial infinite-dimensional representations, the dimension criterion on the Tate twist and a ramified finite-order character, the scalar field in 10.11 (a)). Record comparison: no layer or heading removed. Seeded sample lies entirely in untouched, unaffected text and was not reopened. Automatic checks all passed; Suggested.lean elaborates with the sorry warning only; dependency check 0 problems. One small correction (the description omits conflicting pull request #3533) and one format note (citation ranges wider than what is used).",
+  "text": "7020f9d2ab32d4e3"
+ }
+}
