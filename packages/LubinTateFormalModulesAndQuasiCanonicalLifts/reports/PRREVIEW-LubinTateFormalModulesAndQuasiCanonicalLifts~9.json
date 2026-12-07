@@ -1,0 +1,16 @@
+{
+ "review": {
+  "status": "accepted",
+  "reviewer": "independent-review-PRREVIEW-LubinTateFormalModulesAndQuasiCanonicalLifts~9",
+  "head": "1218a13878fadb4ff25ab4073eb996640a4be6af",
+  "pr": 4172,
+  "folder": "LubinTateFormalModulesAndQuasiCanonicalLifts",
+  "date": "2026-12-07",
+  "findings": 0,
+  "blocking": 0,
+  "corrections": 1,
+  "format_notes": 0,
+  "notes": "review of the change against main: 4 changed lines since f141f54; checked ModularCurves §0.10 at this head and its use for the exact sequence of §2.1 (computed on mu_3 in mu_9, m or n = 0, equal characteristic, infinite-height control), the untouched passages citing ModularCurves §§0B-0C (§§5.1, 5.5, Layer 2 and 5 Dependencies, scope; one small correction), the locators of §2.1 and the seeded §§5.1, 5.5 (VZ07, Y95, G86, BKO21), one computed row per headline theorem, the dependency check (0 problems), the elaboration of Suggested.lean (8 sorry warnings, file unchanged) and the automatic checks (all passed)",
+  "text": "9770ceebed777310"
+ }
+}
