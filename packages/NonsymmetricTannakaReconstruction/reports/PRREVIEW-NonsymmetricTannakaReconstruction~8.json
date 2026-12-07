@@ -1,0 +1,26 @@
+{
+ "review": {
+  "status": "accepted",
+  "reviewer": "independent-review-PRREVIEW-NonsymmetricTannakaReconstruction~8",
+  "head": "1894c3d9b5c2d3d2609bdfcba04234208612a9e2",
+  "pr": 3786,
+  "folder": "NonsymmetricTannakaReconstruction",
+  "date": "2026-12-07",
+  "findings": 0,
+  "blocking": 0,
+  "corrections": 2,
+  "format_notes": 2,
+  "notes": "incremental re-review of 114 changed lines since 5fa8bf2. Checked: previous R01, R02 (both repaired), C01, C02, N02, N03 (repaired), N01 (partly); the changed passages of sections 0.1, 1.0, 2.0, 2.4, 2.6, 5.4, 7.1, 7.3, Scope and the Tau Ceti contract, with the seeded sample where it falls in them; Takeuchi Theorem 11 against the text; the pinned Tau Ceti declarations the new text names; TemperleyLieb 8.2 at its open head; the pull request's description against the head; the automatic checks (all passed), the dependency check (0 problems) and the elaboration of Suggested.lean (sorry the only warning). Radford Theorem 3 and Bruguieres 1994 not verifiable.",
+  "text": "5dfaa4142f10da98",
+  "carried": {
+   "from": "1894c3d9b5c2d3d2609bdfcba04234208612a9e2",
+   "head": "48c8b79d75a896dedfe0effdd06036526bdb21e0",
+   "findings": 2,
+   "lines": 26,
+   "folders": [
+    "NonsymmetricTannakaReconstruction"
+   ],
+   "corrections": true
+  }
+ }
+}
