@@ -1,0 +1,16 @@
+{
+ "review": {
+  "status": "accepted",
+  "reviewer": "independent-review-PRREVIEW-PadicLocalLanglandsForGL2Qp~8",
+  "head": "a7a9df2557fb0928ac5ad52b63116c73e407ce9c",
+  "pr": 4656,
+  "folder": "PadicLocalLanglandsForGL2Qp",
+  "date": "2026-12-07",
+  "findings": 0,
+  "blocking": 0,
+  "corrections": 0,
+  "format_notes": 0,
+  "notes": "review of the change against main: 8 changed lines since ffd6ddd. The four repointed citations of PadicPeriodRings (README 0.2, its Needs line, the scope paragraph, the supplier contract) were resolved against that roadmap at this head: sections 1.1-1.9, 3.1-3.3, 5.1-5.6, 6.1-6.3, 7.1-7.4 exist and supply the carriers, topologies, invariant functors and predicates named. Conventions recomputed on both sides (Tate twist period, N phi = p phi N on u, N = e N_p). Seeded sample: only 0.2 lies in changed text; its six BC09 locators were read in the text and hold. Layer record unchanged (147 headings at base and head); Suggested.lean unchanged and elaborates with two sorry warnings only. Automatic checks all passed; depcheck 0 problems, no UPWARD or CYCLE. Pull request text agrees with the head for this folder. No previous finding open.",
+  "text": "7020f9d2ab32d4e3"
+ }
+}
