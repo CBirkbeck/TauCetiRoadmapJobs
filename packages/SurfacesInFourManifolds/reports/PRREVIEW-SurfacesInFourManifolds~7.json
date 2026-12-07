@@ -1,0 +1,26 @@
+{
+ "review": {
+  "status": "accepted",
+  "reviewer": "independent-review-PRREVIEW-SurfacesInFourManifolds~7",
+  "head": "26ee27791aded89cbbbeccbc4eda558efd27afe2",
+  "pr": 3781,
+  "folder": "SurfacesInFourManifolds",
+  "date": "2026-12-07",
+  "findings": 0,
+  "blocking": 0,
+  "corrections": 1,
+  "format_notes": 0,
+  "notes": "incremental re-review of 58 changed lines since 7c45ff4. Checked: the previous findings R01 and R02 (both repaired), its small corrections C01-C03 and format note N01 (repaired; one slip in the new docstring item on parallel copies, raised as C01); the changed passages (summary, Checks of 1.2 and 7.1, 3.1 converse, 3.3 Rolfsen locator, 7.1 hypotheses on Y, the module docstring, the Morse-position statement with its charted structure pinned by an equation), each computed in the adversarial table; pinned declarations opened (ImmersionAtProp, ChartedSpace.sum, TauCeti.IsCollar, scalarRegularBandChartedSpace, HomologicalOrientation.comap, mapFundamentalClass_neg, mapFundamentalClass_eq_of_homotopic); citations of GeometricTopology 1.1, 1.3 and KhovanovHomology 7.1 resolved on main; automatic checks pass, depcheck 0 problems, Suggested.lean elaborates with five sorry warnings only; one-tactic probe leaves the changed theorem open; pull request text agrees with the head. Seeded sample: of the sampled sections only 1.2 and 3.3 fall in changed passages; the Rolfsen locator of 3.3 could not be checked against the text (no legal copy), Hirsch remains uncertified.",
+  "text": "106d82a66e6ead70",
+  "carried": {
+   "from": "26ee27791aded89cbbbeccbc4eda558efd27afe2",
+   "head": "0ea40a2f52e0aca7d14d834ad9ca2316150a6a55",
+   "findings": 1,
+   "lines": 8,
+   "folders": [
+    "SurfacesInFourManifolds"
+   ],
+   "corrections": true
+  }
+ }
+}
