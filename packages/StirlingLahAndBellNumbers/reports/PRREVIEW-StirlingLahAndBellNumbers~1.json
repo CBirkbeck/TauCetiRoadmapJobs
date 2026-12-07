@@ -1,0 +1,16 @@
+{
+ "review": {
+  "status": "needs_changes",
+  "reviewer": "independent-review-PRREVIEW-StirlingLahAndBellNumbers~1",
+  "head": "a96f487c1e709a8f3fa7b27e5e80943a09952ade",
+  "pr": 4336,
+  "folder": "StirlingLahAndBellNumbers",
+  "date": "2026-12-07",
+  "findings": 1,
+  "blocking": 1,
+  "corrections": 3,
+  "format_notes": 4,
+  "notes": "Full review. One finding (P2): the number of cycles of 3.1, its API and the sign formula duplicate TauCeti.orbitCount at the pinned Tau Ceti (BelyiMaps 0.5 on main) without citation. Every statement, Check and negative control recomputed by hand and by brute force (adversarial table, 26 rows); none false. Suggested.lean elaborates with 49 sorry warnings and no error; one-tactic probe closes 11 of 49 admitted statements. Dependency check: 0 problems; the three supplier roadmaps resolved on main. Seeded sample of 15 targets: mathematics recomputed, but no source locator checked against its text, since none of the six cited books could be read from a legal place (listed under Not verifiable). Automatic checks: the import form and the declaration-free section are format notes; none set aside from the gate.",
+  "text": "aa7947e8f6ab2e11"
+ }
+}
