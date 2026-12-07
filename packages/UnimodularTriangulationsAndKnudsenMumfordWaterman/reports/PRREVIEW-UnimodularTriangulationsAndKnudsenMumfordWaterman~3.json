@@ -1,0 +1,16 @@
+{
+ "review": {
+  "status": "accepted",
+  "reviewer": "independent-review-PRREVIEW-UnimodularTriangulationsAndKnudsenMumfordWaterman~3",
+  "head": "70579c349c2ecca6cb3d06bfd8e85ba48f66362b",
+  "pr": 4526,
+  "folder": "UnimodularTriangulationsAndKnudsenMumfordWaterman",
+  "date": "2026-12-07",
+  "findings": 0,
+  "blocking": 0,
+  "corrections": 2,
+  "format_notes": 1,
+  "notes": "Full re-review of a repaired head. Previous R01 and C01-C04 repaired, N01 partly, N02 addressed by a new Check (verified). All 12 seeded targets checked against Haase-Paffenholz-Piechnik-Santos (22 locators read in the text) and by computation; adversarial table with values in the report. Automatic checks all passed; Suggested.lean elaborates with 12 sorry warnings only; one-tactic probe closes none of the 12 theorems; dependency check 0 problems; no change outside the folder. Overlap read against ConeComplexesAndSubdivisions (open, consumes this roadmap), ConnectedLayerFamilies, IntegerHullsAndChvatalGomoryCuts, TopologicalCombinatorics. Not read: Kempf-Knudsen-Mumford-Saint-Donat Ch. III, Reeve 1957, the outside Lean projects. The source fetch created a manifest entry for the package, which was removed again (this review edits no manifest); the text stays in the sources cache.",
+  "text": "979ec8ac2c8eb879"
+ }
+}
