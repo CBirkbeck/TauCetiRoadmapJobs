@@ -1,0 +1,227 @@
+schema = "tauceti-roadmap-sources/v1"
+roadmap = "PlanarMaps"
+
+[[source]]
+id = "LGM"
+authors = "Jean-François Le Gall, Grégory Miermont"
+title = "Scaling limits of random trees and planar maps"
+year = 2011
+arxiv = "1101.4856v2"
+locator_scheme = "theorem"
+locator = "Theorem 5.5"
+url = "https://arxiv.org/abs/1101.4856v2"
+fetched_from = "https://arxiv.org/pdf/1101.4856v2"
+fetched_at = "2026-12-07T12:44:53Z"
+sha256 = "fb1c656321188b153f10779dbb1dd664f8023df6f242a67f0c1332d4b06c29db"
+licence_class = "open-repository"
+status = "certified"
+accessed = "2026-12-07"
+version_note = "arXiv v2"
+cited_for = ["2.3"]
+
+[[source]]
+id = "K"
+authors = "Maxim Krikun"
+title = "Explicit enumeration of triangulations with multiple boundaries"
+year = 2007
+venue = "The Electronic Journal of Combinatorics 14, 1 (2007) R61"
+arxiv = "0706.0681v2"
+locator_scheme = "theorem"
+locator = "Theorem 1"
+url = "https://arxiv.org/abs/0706.0681v2"
+fetched_from = "https://arxiv.org/pdf/0706.0681v2"
+fetched_at = "2026-12-07T12:44:57Z"
+sha256 = "b7cbd3cf9ffcff40267b1d4824fedcb730c924f00dee5925336cbd713dda7386"
+licence_class = "open-repository"
+status = "certified"
+accessed = "2026-12-07"
+version_note = "arXiv v2"
+cited_for = ["3.4"]
+
+[[source]]
+id = "MM"
+authors = "Jean-François Marckert, Grégory Miermont"
+title = "Invariance principles for random bipartite planar maps"
+year = 2005
+venue = "Annals of Probability 2007, Vol. 35, No. 5, 1642-1705"
+doi = "10.1214/009117906000000908"
+arxiv = "math/0504110v3"
+locator_scheme = "equation"
+locator = "(1), p. 4"
+url = "https://arxiv.org/abs/math/0504110v3"
+fetched_from = "https://arxiv.org/pdf/math/0504110v3"
+fetched_at = "2026-12-07T12:45:12Z"
+sha256 = "5c784722721fd31a88e2b606edcd5d2bd85a7f01dcf07e3d4b835e093e5b48a1"
+licence_class = "open-repository"
+status = "certified"
+accessed = "2026-12-07"
+version_note = "arXiv v3"
+cited_for = ["4.1"]
+
+[[source]]
+id = "JS"
+authors = "Svante Janson, Sigurdur Örn Stefánsson"
+title = "Scaling limits of random planar maps with a unique large face"
+year = 2012
+venue = "Annals of Probability 2015, Vol. 43, No. 3, 1045-1081"
+doi = "10.1214/13-AOP871"
+arxiv = "1212.5072v2"
+locator_scheme = "equation"
+locator = "(A.8)"
+url = "https://arxiv.org/abs/1212.5072v2"
+fetched_from = "https://arxiv.org/pdf/1212.5072v2"
+fetched_at = "2026-12-07T12:45:17Z"
+sha256 = "44d631ec5b6b5625e67948e76d68980e60a2cb4aa42a87e4b1ab2b84b77286f7"
+licence_class = "open-repository"
+status = "certified"
+accessed = "2026-12-07"
+version_note = "arXiv v2"
+cited_for = ["4.2"]
+
+[[source]]
+id = "CS"
+authors = "Philippe Chassaing, Gilles Schaeffer"
+title = "Random Planar Lattices and Integrated SuperBrownian Excursion"
+year = 2002
+arxiv = "math/0205226v1"
+locator_scheme = "section"
+locator = "3.1"
+url = "https://arxiv.org/abs/math/0205226v1"
+fetched_from = "https://arxiv.org/pdf/math/0205226v1"
+fetched_at = "2026-12-07T12:45:24Z"
+sha256 = "31278a53835b8b38b8197e904cadef41d4927b7f5eb5d903284679c3b649b577"
+licence_class = "open-repository"
+status = "certified"
+accessed = "2026-12-07"
+version_note = "arXiv v1"
+cited_for = ["2.1"]
+
+[[source]]
+id = "BG"
+authors = "J. Bouttier, E. Guitter"
+title = "Planar maps and continued fractions"
+year = 2010
+venue = "Commun. Math. Phys. 309:3 (2012) 623-662"
+doi = "10.1007/s00220-011-1401-z"
+arxiv = "1007.0419v3"
+locator_scheme = "section"
+locator = "Appendix A"
+url = "https://arxiv.org/abs/1007.0419v3"
+fetched_from = "https://arxiv.org/pdf/1007.0419v3"
+fetched_at = "2026-12-07T12:45:29Z"
+sha256 = "1a95721b09b53aa20f38e0df6ee8db8509b2bb9ddcce0a64950f78fe3dda52c5"
+licence_class = "open-repository"
+status = "certified"
+accessed = "2026-12-07"
+version_note = "arXiv v3"
+cited_for = ["4.7"]
+
+[[source]]
+id = "BDG"
+authors = "J. Bouttier, P. Di Francesco, E. Guitter"
+title = "Planar maps as labeled mobiles"
+year = 2004
+venue = "Elec. Jour. of Combinatorics Vol 11 (2004) R69"
+arxiv = "math/0405099v3"
+locator_scheme = "section"
+locator = "2"
+url = "https://arxiv.org/abs/math/0405099v3"
+fetched_from = "https://arxiv.org/pdf/math/0405099v3"
+fetched_at = "2026-12-07T12:45:34Z"
+sha256 = "6befcde207b82bb9f38df4a87af8f1c123cca424ee67630afa6cc3c9166432ff"
+licence_class = "open-repository"
+status = "certified"
+accessed = "2026-12-07"
+version_note = "arXiv v3"
+cited_for = ["2.5"]
+
+[[source]]
+id = "Mz17"
+authors = "Cyril Marzouk"
+title = "Scaling limits of random bipartite planar maps with a prescribed degree sequence"
+year = 2016
+venue = "Random Structures and Algorithms, 2018, 53 (3), pp. 448--503"
+doi = "10.1002/rsa.20773"
+arxiv = "1612.08618v2"
+locator_scheme = "section"
+locator = "2.3"
+url = "https://arxiv.org/abs/1612.08618v2"
+fetched_from = "https://arxiv.org/pdf/1612.08618v2"
+fetched_at = "2026-12-07T12:45:42Z"
+sha256 = "56c9fd3256d3af131ac01388301c34485e66fe7100403aef8cecd66b91f2d6d8"
+licence_class = "open-repository"
+status = "certified"
+accessed = "2026-12-07"
+version_note = "arXiv v2"
+cited_for = ["2.5"]
+
+[[source]]
+id = "AP"
+authors = "Marie Albenque, Dominique Poulalhon"
+title = "Generic method for bijections between blossoming trees and planar maps"
+year = 2013
+venue = "Electron. J. Comb. vol.22 (2015), paper #P2.38"
+arxiv = "1305.1312v3"
+locator_scheme = "theorem"
+locator = "Theorem 2.3"
+url = "https://arxiv.org/abs/1305.1312v3"
+fetched_from = "https://arxiv.org/pdf/1305.1312v3"
+fetched_at = "2026-12-07T12:53:25Z"
+sha256 = "af6541b8c7b40abac855bb5c050e3ff8c5ce925d610203d1cf70affa58e76815"
+licence_class = "open-repository"
+status = "certified"
+accessed = "2026-12-07"
+version_note = "arXiv v3"
+cited_for = ["3.6"]
+
+[[source]]
+id = "Guitter"
+locator_scheme = "section"
+locator = "2.1"
+url = "https://www.numdam.org/item/AIHPD_2017__4_2_213_0.pdf"
+fetched_from = "https://www.numdam.org/item/AIHPD_2017__4_2_213_0.pdf"
+fetched_at = "2026-12-07T12:53:19Z"
+sha256 = "aa119bd24540e8c00a9bd2b43bff48618aeecf4329431276cf2864dadd3caba8"
+licence_class = "open-repository"
+status = "certified"
+accessed = "2026-12-07"
+cited_for = ["4.7"]
+
+[[source]]
+id = "Chapuy"
+locator_scheme = "theorem"
+locator = "Theorem 6"
+url = "https://www.irif.fr/~chapuy/AEC/coursHagenberg.pdf"
+fetched_from = "https://www.irif.fr/~chapuy/AEC/coursHagenberg.pdf"
+fetched_at = "2026-12-07T12:53:38Z"
+sha256 = "a2e5a0c35086c959b1a8b695f65556d0411f1d4999e10b2cac8cd316c6ca9072"
+licence_class = "author-page"
+status = "certified"
+accessed = "2026-12-07"
+cited_for = ["3.5"]
+
+[[source]]
+id = "C"
+locator_scheme = "equation"
+locator = "(2.9)"
+url = "https://www.imo.universite-paris-saclay.fr/~nicolas.curien/cours/peccot.pdf"
+fetched_from = "https://www.imo.universite-paris-saclay.fr/~nicolas.curien/cours/peccot.pdf"
+fetched_at = "2026-12-07T12:53:42Z"
+sha256 = "262a8c122e35b225f3a8093474068339ea63bf52fd84b8afa5ffb4058d0db60b"
+licence_class = "author-page"
+status = "certified"
+accessed = "2026-12-07"
+cited_for = ["4.6"]
+
+[[source]]
+id = "FusyIII"
+locator_scheme = "page"
+locator = "11"
+url = "https://monge.univ-eiffel.fr/~fusy/Talks/PlanarMaps3.pdf"
+fetched_from = "https://monge.univ-eiffel.fr/~fusy/Talks/PlanarMaps3.pdf"
+fetched_at = "2026-12-07T12:53:43Z"
+sha256 = "37c61278a8c6e2f5cc6d40f6a4e8136ff06fc63c6b612af3d432d34bd6b105ba"
+licence_class = "author-page"
+status = "certified"
+accessed = "2026-12-07"
+cited_for = ["3.2"]
