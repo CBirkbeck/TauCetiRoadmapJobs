@@ -1,0 +1,16 @@
+{
+ "review": {
+  "status": "needs_changes",
+  "reviewer": "independent-review-PRREVIEW-TwoWayAnovaAndBalancedDesigns~1",
+  "head": "53224d8ca9d527cf30ecd0a8787549fd5dcae9e2",
+  "pr": 4347,
+  "folder": "TwoWayAnovaAndBalancedDesigns",
+  "date": "2026-12-07",
+  "findings": 1,
+  "blocking": 1,
+  "corrections": 3,
+  "format_notes": 1,
+  "notes": "Full review. Seeded sample (1.1-1.3, 2.1, 2.2, 3.1-3.4, 4.1, 4.2, 5.1): every Check and Example recomputed with exact rationals, routes of 1.1, 3.1, 4.1, 4.2 redone, all agree. Source locators: 0 of 16 verified, the only source (Oehlert 2000) could not be read through the sources service; listed as not verifiable and flagged to the human reviewers. Automatic checks all passed; dependency check 0 problems; Suggested.lean elaborates with 12 sorry warnings only; one-tactic probe closes none of the 12 theorems; 22 library declarations and the GaussianLinearModels and MathematicalStatisticsFoundations citations resolved at the pins and on main. Finding R01 (P2): Latin squares and their orthogonality are declared owned here while MathematicalStatisticsFoundations 9.5 on main owns them.",
+  "text": "a45caeaf4f89a925"
+ }
+}
