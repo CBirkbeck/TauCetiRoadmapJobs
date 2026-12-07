@@ -1,0 +1,16 @@
+{
+ "review": {
+  "status": "accepted",
+  "reviewer": "independent-review-PRREVIEW-AutomorphicGaloisRepresentationsPartII~7",
+  "head": "a7a9df2557fb0928ac5ad52b63116c73e407ce9c",
+  "pr": 4656,
+  "folder": "AutomorphicGaloisRepresentationsPartII",
+  "date": "2026-12-07",
+  "findings": 0,
+  "blocking": 0,
+  "corrections": 1,
+  "format_notes": 2,
+  "notes": "review of the change against main: 8 changed lines since ffd6ddd. The four rewritten PadicPeriodRings citations (README lines 112, 119, 172, 3990) were resolved against that roadmap's README at this head and compared with its sections 4.1-4.3 at the merge base; the Hodge-Tate sign convention was recomputed on the Tate line against PadicPeriodRings 7.3 and PadicHodgeTheory 3.2. The seeded sample (bounded boundary comparison; P-ordinary arithmetic block comparison) lies outside the change; its AHTW locators and hypotheses were read in arXiv:2607.11763v1: statements supported, page numbers one above the printed ones (small correction on untouched text). Automatic checks all pass; dependency check 0 problems, no UPWARD or CYCLE; Suggested.lean unchanged, elaborates with sorry warnings only (lines 42, 89). Two format notes on untouched text carried over. Hevesi and ACC+ not opened this round.",
+  "text": "a9e722a0c6226807"
+ }
+}
