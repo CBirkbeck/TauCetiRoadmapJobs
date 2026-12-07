@@ -1,0 +1,20 @@
+schema = "tauceti-roadmap-sources/v1"
+roadmap = "WilksLambdaAndMANOVA"
+
+[[source]]
+id = "Witkovsky2018"
+authors = "Viktor Witkovský"
+title = "Exact distribution of selected multivariate test criteria by numerical inversion of their characteristic functions"
+year = 2018
+arxiv = "1801.02248v1"
+locator_scheme = "equation"
+locator = "(17)-(18)"
+url = "https://arxiv.org/abs/1801.02248v1"
+fetched_from = "https://arxiv.org/pdf/1801.02248v1"
+fetched_at = "2026-12-07T11:24:57Z"
+sha256 = "41a22d42127086d817d8722ab60d194515294e3ceb62baad4fe23c4722c9332d"
+licence_class = "open-repository"
+status = "certified"
+accessed = "2026-12-07"
+version_note = "arXiv v1"
+cited_for = ["3.2"]
