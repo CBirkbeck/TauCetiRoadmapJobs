@@ -1,0 +1,423 @@
+schema = "tauceti-roadmap-sources/v1"
+roadmap = "DefectOfValuedFields"
+
+[[source]]
+id = "K10a"
+version_note = "arXiv v1 numbering. The author's page carries a version of 7.1.2011 and a corrected version of 24.2.2020, which follow the journal numbering: from Proposition 4.4 on, the numbers of Section 4 are lower by one (no Corollary 4.3); Sections 1-3 and 5 agree."
+authors = "Franz-Viktor Kuhlmann"
+title = "A classification of Artin-Schreier defect extensions and a characterization of defectless fields"
+year = 2010
+venue = "Illinois J. Math. 54 (2010), 397-448"
+arxiv = "1003.5639v1"
+locator_scheme = "theorem"
+locator = "Theorems 1.1, 1.2, 1.4, 1.11; Lemmas 2.3-2.9, 2.16-2.31; Proposition 4.2; Theorem 4.6; Theorems 5.1, 5.2"
+url = "https://arxiv.org/abs/1003.5639v1"
+fetched_at = "2026-12-07T05:40:51Z"
+sha256 = "3b8ff16508f64e234b9099dd6214dba7aac50b2f1ca9549a1d8086cc446a602c"
+licence_class = "operator-local"
+status = "certified"
+accessed = "2026-12-07"
+cited_for = ["Layers 0-5"]
+
+[[source]]
+id = "K19c"
+authors = "Franz-Viktor Kuhlmann"
+title = "Correction and notes to the paper \"A classification of Artin-Schreier defect extensions and characterizations of defectless fields\""
+year = 2019
+venue = "Illinois J. Math. 63, no. 3 (2019), 463-468"
+doi = "10.1215/00192082-7902469"
+arxiv = "1812.01836v1"
+locator_scheme = "theorem"
+locator = "Lemma 3.1"
+url = "https://doi.org/10.1215/00192082-7902469"
+fetched_at = "2026-12-07T05:41:34Z"
+sha256 = "fed1cf9d9754b42749416c50432f7fe3e4be3c88a0b66a01d8938c4b589e5253"
+licence_class = "operator-local"
+status = "certified"
+accessed = "2026-12-07"
+cited_for = ["Layer 4 (4.5)"]
+
+[[source]]
+id = "K10b"
+authors = "Franz-Viktor Kuhlmann"
+title = "Elimination of Ramification I: The Generalized Stability Theorem"
+year = 2010
+venue = "Trans. Amer. Math. Soc. 362 (2010), 5697-5727"
+arxiv = "1003.5678v1"
+locator_scheme = "theorem"
+locator = "Theorem 1.1, Corollary 1.2, Theorem 1.3, Corollary 1.4; Lemmas 2.5, 2.8; Corollaries 2.6, 2.12; Theorem 2.14; Lemma 2.17"
+url = "https://arxiv.org/abs/1003.5678v1"
+fetched_at = "2026-12-07T05:41:48Z"
+sha256 = "fd49b1873fc245363d1bae9edcef02c96e3d37c7d6ab8a4c7e1c852e954ab808"
+licence_class = "operator-local"
+status = "certified"
+accessed = "2026-12-07"
+cited_for = ["Layers 1, 6"]
+
+[[source]]
+id = "K11"
+authors = "Franz-Viktor Kuhlmann"
+title = "The defect"
+year = 2011
+venue = "Commutative Algebra: Noetherian and Non-Noetherian Perspectives, Springer 2011, 277-318"
+arxiv = "1004.2135"
+locator_scheme = "theorem"
+locator = "(1.2), (2.1); Example 3.1; Theorems 3.3, 3.16, 3.26; Lemma 4.17; Theorem 6.1"
+url = "https://arxiv.org/abs/1004.2135"
+fetched_at = "2026-12-07T05:41:54Z"
+sha256 = "f6820585b64ea7117f98439a0a5dc2e17db3e765927c1453211d8831ad054c56"
+licence_class = "operator-local"
+status = "certified"
+accessed = "2026-12-07"
+cited_for = ["Layers 0, 1, 4"]
+
+[[source]]
+id = "K11b"
+authors = "Franz-Viktor Kuhlmann"
+title = "Approximation of elements in henselizations"
+year = 2011
+venue = "Manuscripta Math. 136 (2011), 461-474"
+arxiv = "1003.5674"
+locator_scheme = "theorem"
+locator = "Theorems 1.1, 1.2"
+url = "https://arxiv.org/abs/1003.5674"
+fetched_at = "2026-12-07T05:41:56Z"
+sha256 = "7a9840fbcc2afa0796f1d6a97d04753a3fe3e5677d61eabcb5b9aa788bb95ceb"
+licence_class = "operator-local"
+status = "certified"
+accessed = "2026-12-07"
+cited_for = ["Layer 3 (3.4)"]
+
+[[source]]
+id = "K16"
+venue = "J. reine angew. Math. 719 (2016), 1-43"
+authors = "Franz-Viktor Kuhlmann"
+title = "The algebra and model theory of tame valued fields"
+year = 2016
+arxiv = "1304.0194v2"
+locator_scheme = "theorem"
+locator = "Lemma 2.17, Theorems 2.18, 2.22, Lemma 3.1, Theorem 3.2, Corollary 3.4, Lemma 3.7, Theorem 3.10"
+url = "https://arxiv.org/abs/1304.0194v2"
+fetched_at = "2026-12-07T05:42:14Z"
+sha256 = "0fed8e65c4604a5b98fdc7a29f54f5cae7a3dd6bb7b82346c114f53d7e9b812b"
+licence_class = "operator-local"
+status = "certified"
+accessed = "2026-12-07"
+cited_for = ["Layers 1, 2"]
+
+[[source]]
+id = "K19"
+authors = "Franz-Viktor Kuhlmann"
+title = "Elimination of ramification II: henselian rationality"
+year = 2019
+venue = "Israel J. Math. 234 (2019), 927-958"
+arxiv = "1701.05508"
+locator_scheme = "theorem"
+locator = "Theorems 1.2, 1.3, 1.4, 1.6; Proposition 1.5; Theorems 2.2, 2.3"
+url = "https://arxiv.org/abs/1701.05508"
+fetched_at = "2026-12-07T05:42:55Z"
+sha256 = "e2571cbda3d2920daa1763897ba95ddda46d64ffc7925768160bdc7735ddf7c7"
+licence_class = "operator-local"
+status = "certified"
+accessed = "2026-12-07"
+cited_for = ["Layer 7"]
+
+[[source]]
+id = "KR23"
+venue = "Trans. Amer. Math. Soc. 376 (2023), 2693-2738"
+authors = "Franz-Viktor Kuhlmann, Anna Rzepka"
+title = "The valuation theory of deeply ramified fields and its connection with defect extensions"
+year = 2023
+arxiv = "1811.04396v5"
+locator_scheme = "theorem"
+locator = "Proposition 1.14; Lemmas 2.2-2.5, 2.9, 2.14; Theorem 2.7; Proposition 2.13; Corollary 2.15; Theorems 3.4, 3.5; Propositions 3.7-3.9"
+url = "https://arxiv.org/abs/1811.04396v5"
+fetched_at = "2026-12-07T05:43:13Z"
+sha256 = "387c70933cbc4e61df064b9f7c59f1244f647cfbc838ce589337c9a449815508"
+licence_class = "operator-local"
+status = "certified"
+accessed = "2026-12-07"
+cited_for = ["Layers 0, 3, 4, 5"]
+
+[[source]]
+id = "CKR"
+authors = "Steven Dale Cutkosky; Franz-Viktor Kuhlmann; Anna Rzepka"
+title = "On the computation of Kaehler differentials and characterizations of Galois extensions with independent defect"
+year = 2025
+venue = "Math. Nachr. 298 (2025), 1549-1577"
+arxiv = "2305.10022"
+locator_scheme = "theorem"
+locator = "Theorems 1.2, 1.3, 1.4; (5)"
+url = "https://arxiv.org/abs/2305.10022"
+fetched_at = "2026-12-07T05:43:26Z"
+sha256 = "d4edbf307c4b88d1b5bff4bd39dc04606084816a874b8e1d9ffff9b6c08b71d7"
+licence_class = "operator-local"
+status = "certified"
+accessed = "2026-12-07"
+cited_for = ["Layers 4, 5"]
+
+[[source]]
+id = "KK05"
+version_note = "Same theorem numbers in the journal text and in arXiv v1."
+authors = "Hagen Knaf, Franz-Viktor Kuhlmann"
+title = "Abhyankar places admit local uniformization in any characteristic"
+year = 2005
+venue = "Ann. Scient. Ec. Norm. Sup. 38 (2005), 833-846"
+arxiv = "math/0304159v1"
+locator_scheme = "theorem"
+locator = "Theorem 3.1, Lemma 3.2, Corollary 3.3, Theorem 3.4"
+url = "https://arxiv.org/abs/math/0304159v1"
+fetched_at = "2026-12-07T05:43:42Z"
+sha256 = "0fe1b8680513ab583be572bea69e0fe855e5b4c03a417ed1d627db0846ebc49c"
+licence_class = "operator-local"
+status = "certified"
+accessed = "2026-12-07"
+cited_for = ["Layers 1, 6"]
+
+[[source]]
+id = "KK09"
+authors = "Hagen Knaf; Franz-Viktor Kuhlmann"
+title = "Every place admits local uniformization in a finite extension of the function field"
+year = 2009
+venue = "Adv. Math. 221 (2009), 428-453"
+version_note = "Numbering of the arXiv text."
+arxiv = "math/0702856"
+locator_scheme = "theorem"
+locator = "Section 2.3, Proposition 2.14; Theorem 3.8"
+url = "https://arxiv.org/abs/math/0702856"
+fetched_at = "2026-12-07T05:43:45Z"
+sha256 = "ac50151de81d1e30ea746ada1500636c2457b1ad5e3887c5ab814f9ca9a64a03"
+licence_class = "operator-local"
+status = "certified"
+accessed = "2026-12-07"
+cited_for = ["Layers 2, 7"]
+
+[[source]]
+id = "KN"
+authors = "Franz-Viktor Kuhlmann; Asim Naseem"
+title = "Defects of algebraic function fields, completion defects and defect quotients"
+year = 2014
+venue = "Proceedings of the Second International Conference on Valuation Theory (Spain 2011), EMS Series of Congress Reports, 2014, 320-349"
+version_note = "Numbering of the arXiv text."
+arxiv = "1304.0198"
+locator_scheme = "theorem"
+locator = "Propositions 1.1, 1.2; Theorems 1.3, 1.4, 1.5; Lemmas 2.5, 2.7, 2.9, 2.10, 2.11"
+url = "https://arxiv.org/abs/1304.0198"
+fetched_at = "2026-12-07T05:43:55Z"
+sha256 = "2dfedd731fe87220fc54a19d71aa65bcdcfa27474185757ab063eb19362bcfed"
+licence_class = "operator-local"
+status = "certified"
+accessed = "2026-12-07"
+cited_for = ["Layers 0, 4, 6"]
+
+[[source]]
+id = "BCK"
+authors = "Pablo Cubides Kovacsics; Franz-Viktor Kuhlmann; Anna Blaszczok"
+title = "On valuation independence and defectless extensions of valued fields"
+year = 2020
+venue = "J. Algebra 555 (2020), 69-95"
+arxiv = "1803.09821"
+locator_scheme = "theorem"
+locator = "Definition 1.1, Proposition 3.1"
+url = "https://arxiv.org/abs/1803.09821"
+fetched_at = "2026-12-07T05:43:58Z"
+sha256 = "e92d492119498a0e481f61ee36480546453ac6810163a58ebd387eb4a653b4ac"
+licence_class = "operator-local"
+status = "certified"
+accessed = "2026-12-07"
+cited_for = ["Layer 0 (0.6)"]
+
+[[source]]
+id = "RS"
+authors = "Anna Rzepka; Piotr Szewczyk"
+title = "Defect extensions and a characterization of tame fields"
+year = 2023
+venue = "J. Algebra 630 (2023), 68-91"
+version_note = "Numbering of the arXiv text."
+arxiv = "2209.03308"
+locator_scheme = "theorem"
+locator = "Theorems 1.1, 1.2; Lemma 2.10; Proposition 2.5; Propositions 4.2, 4.5; Theorem 4.14; Example 4.1"
+url = "https://arxiv.org/abs/2209.03308"
+fetched_at = "2026-12-07T05:44:16Z"
+sha256 = "3f35a2b33028f1827b174dae4253dfb12d7c92da68554428bac45adedf2b7c1f"
+licence_class = "operator-local"
+status = "certified"
+accessed = "2026-12-07"
+cited_for = ["Layers 1, 2"]
+
+[[source]]
+id = "CN"
+authors = "Steven Dale Cutkosky; Josnei Novacoski"
+title = "Essentially finite generation of valuation rings in terms of classical invariants"
+year = 2021
+venue = "Math. Nachr. 294 (2021), 15-37"
+arxiv = "1907.01859"
+locator_scheme = "theorem"
+locator = "Theorem 2.1, Theorem 4.1"
+url = "https://arxiv.org/abs/1907.01859"
+fetched_at = "2026-12-07T05:44:49Z"
+sha256 = "95729c7923898ef84f94a59e29f9004241a61950f0b70d48d69e64a2194f743c"
+licence_class = "operator-local"
+status = "certified"
+accessed = "2026-12-07"
+cited_for = ["Layer 8"]
+
+[[source]]
+id = "D23"
+authors = "Rankeya Datta"
+title = "Essential finite generation of extensions of valuation rings"
+year = 2023
+venue = "Math. Nachr. 296 (2023), 1041-1055"
+arxiv = "2101.08337"
+locator_scheme = "theorem"
+locator = "Theorem 1.2, Definition 4.8"
+url = "https://arxiv.org/abs/2101.08337"
+fetched_at = "2026-12-07T05:45:37Z"
+sha256 = "fce132d16e4c7319da0ade9ac4e690e6f68e56f8523b1371bad81be48a4593e7"
+licence_class = "operator-local"
+status = "certified"
+accessed = "2026-12-07"
+cited_for = ["Layers 0, 8"]
+
+[[source]]
+id = "GR03"
+authors = "Ofer Gabber; Lorenzo Ramero"
+title = "Almost ring theory"
+year = 2003
+venue = "Lecture Notes in Math. 1800, Springer 2003"
+arxiv = "math/0201175"
+locator_scheme = "theorem"
+locator = "Definition 6.6.1"
+url = "https://arxiv.org/abs/math/0201175"
+fetched_at = "2026-12-07T05:46:13Z"
+sha256 = "c4ab39ad5cd3f95f12a4c2f1f100f0c9f91578c6cbe2085a1962d111df8d7dc8"
+licence_class = "operator-local"
+status = "certified"
+accessed = "2026-12-07"
+cited_for = ["Layer 5 (5.2)"]
+
+[[source]]
+id = "G68"
+authors = "Laurent Gruson"
+title = "Fibres vectoriels sur un polydisque ultrametrique"
+year = 1968
+venue = "Ann. Sci. Ecole Norm. Sup. (4) 1 (1968), 45-89"
+locator_scheme = "section"
+locator = "II.2 (stable valued field); III.3, Theoreme 3"
+fetched_at = "2026-12-07T05:46:15Z"
+sha256 = "f414ce71702d454fe9908f7647c65d93b502dff780190f592bf5014401d27523"
+licence_class = "operator-local"
+status = "certified"
+accessed = "2026-12-07"
+cited_for = ["Layer 1 (1.1), Scope"]
+
+[[source]]
+id = "T13"
+authors = "Michael Temkin"
+title = "Inseparable local uniformization"
+year = 2013
+venue = "J. Algebra 373 (2013), 65-119"
+arxiv = "0804.1554"
+locator_scheme = "section"
+locator = "2.1, Remark 2.1.1"
+url = "https://arxiv.org/abs/0804.1554"
+fetched_at = "2026-12-07T05:46:35Z"
+sha256 = "507d1b37351d176a8a016ab8a9fd05ac315ed85533a80ff1fb5dc7caf32c4f8b"
+licence_class = "operator-local"
+status = "certified"
+accessed = "2026-12-07"
+cited_for = ["Layer 0 (0.2), Layer 1 (1.1)"]
+
+[[source]]
+id = "Kbook"
+authors = "Franz-Viktor Kuhlmann"
+title = "Valuation theory, book in preparation, Chapter 11"
+year = 2011
+venue = "unpublished draft, author's page (version of 14 July 2011)"
+version_note = "Unpublished; cited only as the complete written proof of the henselization criterion for defectless fields."
+locator_scheme = "theorem"
+locator = "Theorem 11.12"
+fetched_at = "2026-12-07T05:46:37Z"
+sha256 = "881de575939a2b8b5ed34e0fdc649c8d5c05f115bc9bec1f274fa1ac209d3423"
+licence_class = "operator-local"
+status = "certified"
+accessed = "2026-12-07"
+cited_for = ["Layer 1 (1.3)"]
+
+[[source]]
+id = "Endler72"
+authors = "Otto Endler"
+title = "Valuation theory"
+year = 1972
+venue = "Universitext, Springer, Berlin 1972"
+locator_scheme = "theorem"
+locator = "(17.5), Theorems 18.2, 18.6"
+licence_class = "none"
+status = "uncertified"
+version_note = "Paywalled book, not opened; cited by its locator without the text."
+cited_for = ["Layers 0, 1, 8"]
+
+[[source]]
+id = "Ostrowski35"
+authors = "Alexander Ostrowski"
+title = "Untersuchungen zur arithmetischen Theorie der Koerper"
+year = 1935
+venue = "Math. Z. 39 (1935), 269-404"
+locator_scheme = "section"
+locator = "the lemma of Ostrowski (defect is a power of the residue characteristic exponent)"
+licence_class = "none"
+status = "uncertified"
+version_note = "Not opened; cited by its locator without the text. The roadmap's proof route follows Kuhlmann, The defect, Lemma 4.17 and the proof after it."
+cited_for = ["Layer 0 (0.3)"]
+
+[[source]]
+id = "ZariskiSamuelII"
+authors = "Oscar Zariski; Pierre Samuel"
+title = "Commutative algebra, Volume II"
+year = 1960
+venue = "Van Nostrand, Princeton 1960"
+locator_scheme = "theorem"
+locator = "Chapter VI, Corollary to Theorem 25"
+licence_class = "none"
+status = "uncertified"
+version_note = "Paywalled book, not opened; cited by its locator without the text."
+cited_for = ["Layer 0 (0.3)"]
+
+[[source]]
+id = "BourbakiAC6"
+authors = "Nicolas Bourbaki"
+title = "Algebre commutative, Chapitres 5 a 7"
+year = 1964
+venue = "Hermann, Paris"
+locator_scheme = "theorem"
+locator = "Chapter VI, Section 8, no. 5, Theoreme 2"
+licence_class = "none"
+status = "uncertified"
+version_note = "Paywalled book, not opened; cited by its locator without the text."
+cited_for = ["Layer 8 (8.1)"]
+
+[[source]]
+id = "Warner89"
+authors = "Seth Warner"
+title = "Topological fields"
+year = 1989
+venue = "North-Holland Mathematics Studies 157, North-Holland, Amsterdam 1989"
+locator_scheme = "theorem"
+locator = "Theorem 31.21"
+licence_class = "none"
+status = "uncertified"
+version_note = "Paywalled book, not opened; cited by its locator without the text, as it is used in Kuhlmann 2010 (Illinois J. Math.), proof of Theorem 3.5."
+cited_for = ["Layer 1 (1.7)"]
+
+[[source]]
+id = "Delon81"
+authors = "Francoise Delon"
+title = "Quelques proprietes des corps values en theorie des modeles"
+year = 1981
+venue = "These, Universite Paris VII, 1981"
+locator_scheme = "section"
+locator = "finite p-degree; an algebraically maximal field that is not defectless"
+licence_class = "none"
+status = "uncertified"
+version_note = "Not opened; attributed through Kuhlmann 2010 (Illinois J. Math.), Theorem 3.5, and Kuhlmann, The defect, Theorem 3.26."
+cited_for = ["Layer 1 (1.9), (1.11)"]
