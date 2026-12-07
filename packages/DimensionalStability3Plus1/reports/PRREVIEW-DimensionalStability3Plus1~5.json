@@ -1,0 +1,16 @@
+{
+ "review": {
+  "status": "accepted",
+  "reviewer": "independent-review-PRREVIEW-DimensionalStability3Plus1~5",
+  "head": "6dc7ed7e1253686197b80d97810f30016ec91504",
+  "pr": 3910,
+  "folder": "DimensionalStability3Plus1",
+  "date": "2026-12-07",
+  "findings": 0,
+  "blocking": 0,
+  "corrections": 5,
+  "format_notes": 4,
+  "notes": "incremental re-review of 88 changed lines since 65b77a1. Checked: the two previous findings (both repaired: 1.4 now cites SymplecticGeometry IntegrableSystems 4.2 and BertrandsTheoremAndTheKeplerProblem 1.2, both read at main / open head; the 3.4 and 4.1 form statements are in Suggested.lean) and the seven previous corrections and notes; the four new theorems and the new definition computed (hydrogen ground state, Hardy constant 1 at d = 4 with sharpness, dilation scaling for d >= 5) and compared with the README; elaboration (sorry the only warning), one-tactic probe on the new theorems (none closes), dependency check (0 problems), automatic checks (all passed), title and description against the head. No cited source text was readable; the seeded sample in the changed passages was checked by computation and against the supplier roadmaps.",
+  "text": "4e0ccce9f9926762"
+ }
+}
