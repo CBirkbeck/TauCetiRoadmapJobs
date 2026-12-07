@@ -1,0 +1,27 @@
+{
+ "review": {
+  "status": "accepted",
+  "reviewer": "independent-review-PRREVIEW-HolomorphicDiscreteSeriesOfUnitaryGroups~11",
+  "head": "a182f345fef3263b1d504ceae41eb5ab80b3f87e",
+  "pr": 3533,
+  "folder": "ShortGRH/HolomorphicDiscreteSeriesOfUnitaryGroups",
+  "date": "2026-12-07",
+  "findings": 0,
+  "blocking": 0,
+  "corrections": 2,
+  "format_notes": 3,
+  "notes": "review of the change against main: 173 changed lines since c5393aa. The folder is identical to the head the previous review read; its two small corrections and three format notes are unrepaired and carried over. Recomputed: the route of 9.5 (b) through DiscreteSeriesCoefficientsAndAutomorphicMetrics §8.3 (normalisation of the compact-dual measure against c_{p,q} for every signature), the root cone and smoothness criteria of 4.1 (c), (e), the Lie modules of 4.2 (a) by elaboration at the pin, and the revised paragraphs of 1.1, 2.5, 4.2, 7.4, 9.3. Seeded sample: 4.2 and 9.5 fall in changed text; their only text locators (Harish-Chandra 1966, Knapp 1986) are paywalled and listed as not verifiable. Automatic checks all passed; depcheck 0 problems; Suggested.lean elaborates with sorry as the only warning; one-tactic probe leaves the headline unsolved.",
+  "text": "71954b012366dbeb",
+  "carried": {
+   "from": "a182f345fef3263b1d504ceae41eb5ab80b3f87e",
+   "head": "7a825194c3dc04d4a5db157fce400d41bfa01a40",
+   "findings": 2,
+   "lines": 22,
+   "folders": [
+    "ShortGRH/HolomorphicDiscreteSeriesOfUnitaryGroups"
+   ],
+   "corrections": true,
+   "onto": "88ffd7527725a81d5e72ecce11e66b4c8f70dbbe"
+  }
+ }
+}
