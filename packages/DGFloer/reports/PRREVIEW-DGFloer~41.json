@@ -1,0 +1,16 @@
+{
+ "review": {
+  "status": "accepted",
+  "reviewer": "independent-review-PRREVIEW-DGFloer~41",
+  "head": "4318a8363775f9da26571ce9be3e9115b415fb2f",
+  "pr": 4298,
+  "folder": "DGFloer",
+  "date": "2026-12-07",
+  "findings": 0,
+  "blocking": 0,
+  "corrections": 1,
+  "format_notes": 2,
+  "notes": "review of the change against main: 25 changed lines since 0aeccf5. Checked: the three added passages (1.4, 8.7, 9.3) and four new references against bdho-cotangent (Theorems 3.49 and 5.15, Lemma 4.5), Goresky-Hingston Proposition 2.2 and Chataur section 2.3; the affected untouched passages; the description against the head; no seeded-sample target lies in the change. Dwyer Lemma 6.2 and Anosov could not be read (not verifiable). Elaboration: seven sorry warnings only. Dependency check: 0 problems. Automatic checks all pass; none set aside.",
+  "text": "28840b38884602c6"
+ }
+}
