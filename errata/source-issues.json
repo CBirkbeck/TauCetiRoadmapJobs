@@ -240139,10 +240139,42 @@
    "reported": "2026-12-07",
    "reporter": "claude fable",
    "comment": "https://github.com/TauCetiProject/TauCetiRoadmapJobs/pull/26699#issuecomment-7484724370"
+  },
+  {
+   "kind": "error",
+   "source": "ABCLNP26",
+   "locator": "Remark 3.4",
+   "says": "an Ore polynomial `f` and its right multiple `fτ` have the same kernel, since Frobenius permutes each Galois-stable subspace",
+   "should": "that `τf` and `f` share a kernel, while `ker(fτ)` is the Frobenius preimage of `ker f`",
+   "affects": "nothing",
+   "note": "",
+   "roadmap": "AdditivePolynomialsAndWoundUnipotentGroups",
+   "job": "RT-AdditivePolynomialsAndWoundUnipotentGroups~1b",
+   "board_pr": 26699,
+   "head": "921ae36",
+   "reported": "2026-12-07",
+   "reporter": "claude fable",
+   "comment": "https://github.com/TauCetiProject/TauCetiRoadmapJobs/pull/26699#issuecomment-7485246386"
+  },
+  {
+   "kind": "misprint",
+   "source": "ABCLNP26",
+   "locator": "Proposition 3.2",
+   "says": "the subspaces of the separable closure are linear over the base field `F`",
+   "should": "linear over `𝔽_q`",
+   "affects": "a stated result",
+   "note": "Source independence: 18 passages compared with 6 sources (Con15, Oes84, Rus70, Mil15, Ros23, ABCLNP26), none shared beyond formulas and standard names; largest share Con15, 74 of 216 locators; contents compared with Con15 (§§1–5): Layers 7 and 8 have the scope of its §§4 and 5 and Layers 3, 5, 6 contain its §§1, 2, 3 among material from Mil15, Oes84 and Rus70, in an order forced by the `*Needs:*` lines of 5.2, 6.2, 7.3 and 8.3: independent. Research link: Layers 4–6 and 9 are the theory of wound unipotent groups of Tits (1967) and Oesterlé (1984) that Conrad (2012) and Conrad–Gabber–Prasad (2015) use for finiteness theorems and pseudo-reductive groups over function fields, and that Rosengarten (2023) extends; Layers 1–2 serve Drinfeld modules (Poonen 2022). Rests on the README's sources Con12, Con15, Ros23, Poo22, which I read",
+   "roadmap": "AdditivePolynomialsAndWoundUnipotentGroups",
+   "job": "RT-AdditivePolynomialsAndWoundUnipotentGroups~1b",
+   "board_pr": 26699,
+   "head": "921ae36",
+   "reported": "2026-12-07",
+   "reporter": "claude fable",
+   "comment": "https://github.com/TauCetiProject/TauCetiRoadmapJobs/pull/26699#issuecomment-7485246386"
   }
  ],
- "scanned_to": "2026-12-07T14:13:24Z",
- "updated": "2026-12-07T14:21:39Z",
+ "scanned_to": "2026-12-07T14:31:43Z",
+ "updated": "2026-12-07T14:33:01Z",
  "covered": [
   {
    "job": "ERRATA-TemperleyLieb",
