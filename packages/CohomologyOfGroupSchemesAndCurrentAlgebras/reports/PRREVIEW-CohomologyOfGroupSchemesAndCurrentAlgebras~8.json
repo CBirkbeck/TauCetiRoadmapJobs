@@ -1,0 +1,26 @@
+{
+ "review": {
+  "status": "accepted",
+  "reviewer": "independent-review-PRREVIEW-CohomologyOfGroupSchemesAndCurrentAlgebras~8",
+  "head": "05de91a22f554b1db59993ef31e7eb1c7fe2c477",
+  "pr": 3783,
+  "folder": "CohomologyOfGroupSchemesAndCurrentAlgebras",
+  "date": "2026-12-07",
+  "findings": 0,
+  "blocking": 0,
+  "corrections": 3,
+  "format_notes": 1,
+  "notes": "Full review. Previous review's two findings checked: both repaired (finite-type Levi in Summary and Scope; finite-dimensionality sentence); its corrections repaired except the unnumbered citations (carried as C03). All 15 sampled targets, the headline theorems and the four sorried Lean theorems recomputed (adversarial table in the report), including the corrected boundary sign of 4.4. Sources read this round: Garland-Lepowsky 1976 Thm 8.5/8.6 and Takeuchi 1972 Thm 3.1/4.3 (open GDZ scans), Jantzen's 1985 preprint of Part I (seven locators agree, 4.17 differs: question for the author), Fishel-Grojnowski-Teleman Thm A; Hochschild, Hochschild-Serre, Garland 1975, Kumar, Kostant, the 1987 Jantzen book not readable. Cross-roadmap citations resolved on main and at open heads; all suppliers on main. Dependency check: 0 problems. Automatic checks all passed. Suggested.lean elaborates with four sorry warnings only; one-tactic probe closes none of the sorried theorems. Small corrections: trivialComodule equals the pinned TauCeti.ComoduleCat.trivial by rfl; the Summary's jet-group sentence lacks G != 1; unnumbered citations. One format note.",
+  "text": "ee5d9d4faf698c96",
+  "carried": {
+   "from": "05de91a22f554b1db59993ef31e7eb1c7fe2c477",
+   "head": "b81792ba0b2ae05f87cd63e1042b08f09ab1f160",
+   "findings": 3,
+   "lines": 57,
+   "folders": [
+    "CohomologyOfGroupSchemesAndCurrentAlgebras"
+   ],
+   "corrections": true
+  }
+ }
+}
