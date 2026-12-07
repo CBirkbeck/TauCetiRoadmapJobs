@@ -1,0 +1,16 @@
+{
+ "review": {
+  "status": "needs_changes",
+  "reviewer": "independent-review-PRREVIEW-DiffeomorphismGroupsOfThreeManifolds~3",
+  "head": "f7ae7fb6f68843b3be55db3d19e5a5ab9898ba26",
+  "pr": 4019,
+  "folder": "DiffeomorphismGroupsOfThreeManifolds",
+  "date": "2026-12-06",
+  "findings": 9,
+  "blocking": 9,
+  "corrections": 5,
+  "format_notes": 2,
+  "notes": "Full review at f7ae7fb. Seeded sample of 15 targets checked against the texts of Hatcher 1983 (author-page scan, OCR), Hatcher 1999 and 2003, Bamler-Kleiner 2017/2019/2022/2023, McCullough-Soma, Hong-Kalliongis-McCullough-Rubinstein and de Rham 1950 (about 95 locators); Dugundji, Hanner, Hirsch and Milnor not readable. Suggested.lean elaborates with sorry warnings only; #check of all ten declarations matches the README; scratch probes show four absent headlines statable at the pins and three one-term corollaries. Dependency check: 0 problems. Automatic checks: PR numbers in the README kept as a format note; the letI-in-signature flag set aside as a false positive. Findings: two unowned prerequisites (singular Ricci flows; least-area annuli), four misstated or under-hypothesised statements (4.3 Seifert case, 4.1(b), Layer 2 in dimension one, orientability in 6.1/7.3), a false route in 3.1, absent statable headlines, and Hatcher 1983's table of contents reproduced in Layer 3.",
+  "text": "48aaf4dc42048bc3"
+ }
+}
