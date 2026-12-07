@@ -1,0 +1,16 @@
+{
+ "review": {
+  "status": "needs_changes",
+  "reviewer": "independent-review-PRREVIEW-BeilinsonFlach~1",
+  "head": "c8743163d6eaca430cdcde072cb896c4ade2ebec",
+  "pr": 4458,
+  "folder": "BeilinsonFlach",
+  "date": "2026-12-07",
+  "findings": 2,
+  "blocking": 2,
+  "corrections": 8,
+  "format_notes": 2,
+  "notes": "Full review. All 15 sampled targets and the headline theorems checked against KLZ15 (arXiv v2), KLZ17 (arXiv v6), LZ16 (arXiv v2) and LLZ14 (arXiv v2): about 46 locators, 4 wrong, 1 source misprint (KLZ17 Remark 8.1.4, verified numerically). About 38 supplier section ids resolved; two unsectioned supplier citations fail (Rankin-Selberg L-function cited to ModularForms; Kuga-Sato compactification cited to ModularCurves, owned by WeightsInEtaleCohomology 5.2). Dependency check: 0 problems. Targeted build succeeded; Suggested.lean has no declarations, none statable at the pins. The automatic check on pull-request numbers flagged a Mathlib PR link: kept as a format note. One licence point for the human reviewers (MR04 link on a non-author page).",
+  "text": "3b607f539eb4f7df"
+ }
+}
