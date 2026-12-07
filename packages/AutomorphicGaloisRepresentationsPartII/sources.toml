@@ -1,0 +1,20 @@
+schema = "tauceti-roadmap-sources/v1"
+roadmap = "AutomorphicGaloisRepresentationsPartII"
+
+[[source]]
+id = "AHTW"
+authors = "Lambert A'Campo, Bence Hevesi, Jack A. Thorne, Dmitri Whitmore"
+title = "Local-global compatibility of automorphic Galois representations over CM fields at $p$"
+year = 2026
+arxiv = "2607.11763v1"
+locator_scheme = "theorem"
+locator = "Lemma 5.4.12"
+url = "https://arxiv.org/abs/2607.11763v1"
+fetched_from = "https://arxiv.org/pdf/2607.11763v1"
+fetched_at = "2026-12-07T20:48:12Z"
+sha256 = "a5a56b7917c387b24f717e31714675d2de183505250bbd3a3fae21bd1fa424bb"
+licence_class = "open-repository"
+status = "certified"
+accessed = "2026-12-07"
+version_note = "arXiv v1"
+cited_for = ["P-ordinary arithmetic block comparison"]
