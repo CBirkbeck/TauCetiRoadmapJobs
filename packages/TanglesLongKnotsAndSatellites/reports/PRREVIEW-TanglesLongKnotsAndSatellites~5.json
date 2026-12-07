@@ -1,0 +1,16 @@
+{
+ "review": {
+  "status": "needs_changes",
+  "reviewer": "independent-review-PRREVIEW-TanglesLongKnotsAndSatellites~5",
+  "head": "105d18d2b36e0d41d07dfd36ff0a814e0159318b",
+  "pr": 3779,
+  "folder": "TanglesLongKnotsAndSatellites",
+  "date": "2026-12-07",
+  "findings": 2,
+  "blocking": 2,
+  "corrections": 3,
+  "format_notes": 0,
+  "notes": "Full review. All seven findings, seven corrections and the format note of the previous review are repaired at this head. New: R01 (3.1 product of meridians false for mixed endpoint signs; (2,0) cap gives mu^2 = 1 in Z) and R02 (6.2 odd-l presentation: b is the inverse of a positive meridian; relator abelianizes to a + b). Seeded sample of 15 targets checked; 16 source locators read in MPvL (arXiv 0902.2195), Budney, Hatcher, McConkey-Seaton; Schubert, Schultens, Burde-Zieschang, Rolfsen, Lickorish, Seifert, Riley, Hoste-Shanahan, Habegger-Lin not readable. Riley identities recomputed for 91 pairs (k, n). Automatic checks all passed; dependency check 0 problems; Suggested.lean elaborates with five sorry warnings only; one-tactic probe closes none; signatures match the README.",
+  "text": "e4ed5c61a990f4c2"
+ }
+}
