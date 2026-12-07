@@ -1,0 +1,16 @@
+{
+ "review": {
+  "status": "needs_changes",
+  "reviewer": "independent-review-PRREVIEW-GlNLinkHomologyFunctoriality~6",
+  "head": "53837f00a43c14071868a549d30a48c77c1b516f",
+  "pr": 3771,
+  "folder": "GlNLinkHomologyFunctoriality",
+  "date": "2026-12-07",
+  "findings": 1,
+  "blocking": 1,
+  "corrections": 3,
+  "format_notes": 1,
+  "notes": "Full review. Previous findings (supply cycle with EquivariantGlNLinkHomology, four small corrections, one format note) all repaired at this head. Fifteen sampled sections and the new Layer 9 checked against the texts of Ehrig-Tubbenhauer-Wedrich, Morrison-Walker-Wedrich, Lobb (two papers), Lewark, Lewark-Lobb (two papers), Wu, Bar-Natan, Clark-Morrison-Walker, Caprau, Vogel, Jacobsson and Blanchet (about 92 locators); every README Check recomputed; about 60 cross-roadmap citations resolved on main and at the open heads of EquivariantGlNLinkHomology and KnottedSurfaceMovies. One finding (P2): the right derivative of the Lewark-Lobb gimel invariant at 0 is slice-torus only in Lewark-Lobb's normalization, not in the one Layer 9 fixes (trefoil at N = 2: -1 against 2). Automatic checks all passed, none set aside; dependency check: 0 problems; Suggested.lean elaborates with sorry as the only warning; one-tactic probes fail on both theorems; a scratch proof shows IsSliceTorusBound forces invariance under reversal (small correction).",
+  "text": "e17a418cd6884b20"
+ }
+}

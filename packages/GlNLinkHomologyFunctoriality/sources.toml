@@ -1,0 +1,331 @@
+schema = "tauceti-roadmap-sources/v1"
+roadmap = "GlNLinkHomologyFunctoriality"
+
+[[source]]
+id = "etw"
+authors = "Michael Ehrig, Daniel Tubbenhauer, Paul Wedrich"
+title = "Functoriality of colored link homologies"
+year = 2017
+venue = "Proceedings of the London Mathematical Society 117-5 (2018), 996-1040"
+doi = "10.1112/plms.12154"
+arxiv = "1703.06691v2"
+locator_scheme = "theorem"
+locator = "Theorem 4.5"
+url = "https://arxiv.org/abs/1703.06691v2"
+fetched_from = "https://arxiv.org/pdf/1703.06691v2"
+fetched_at = "2026-12-07T19:12:48Z"
+sha256 = "bf04543df875ea13566383c4aff65fe8c326506ea6d60454278d51a486493e02"
+licence_class = "open-repository"
+status = "certified"
+accessed = "2026-12-07"
+version_note = "arXiv v2"
+cited_for = ["5.4"]
+
+[[source]]
+id = "mww"
+authors = "Scott Morrison, Kevin Walker, Paul Wedrich"
+title = "Invariants of 4-manifolds from Khovanov-Rozansky link homology"
+year = 2019
+arxiv = "1907.12194v3"
+locator_scheme = "theorem"
+locator = "Theorem 1.1"
+url = "https://arxiv.org/abs/1907.12194v3"
+fetched_from = "https://arxiv.org/pdf/1907.12194v3"
+fetched_at = "2026-12-07T19:12:53Z"
+sha256 = "889b089469d6e12c42fea3770b2c3bb3de354bbc190cbc91bf5c39dbbd76e78c"
+licence_class = "open-repository"
+status = "certified"
+accessed = "2026-12-07"
+version_note = "arXiv v3"
+cited_for = ["8.2"]
+
+[[source]]
+id = "lobb-note"
+authors = "Andrew Lobb"
+title = "A note on Gornik's perturbation of Khovanov-Rozansky homology"
+year = 2010
+venue = "Algebr. Geom. Topol. 12 (2012) 293-305"
+doi = "10.2140/agt.2012.12.293"
+arxiv = "1012.2802v2"
+locator_scheme = "theorem"
+locator = "Theorem 1.3"
+url = "https://arxiv.org/abs/1012.2802v2"
+fetched_from = "https://arxiv.org/pdf/1012.2802v2"
+fetched_at = "2026-12-07T19:12:59Z"
+sha256 = "6904c9fd5ce6cccf80f045499ba042c9057e27961e13c24c50e9f61f10f4d03e"
+licence_class = "open-repository"
+status = "certified"
+accessed = "2026-12-07"
+version_note = "arXiv v2"
+cited_for = ["9.3"]
+
+[[source]]
+id = "lobb-sg"
+authors = "Andrew Lobb"
+title = "A slice genus lower bound from sl(n) Khovanov-Rozansky homology"
+year = 2007
+venue = "Adv. Math. 222 (2009) 1220-1276"
+doi = "10.1016/j.aim.2009.06.001"
+arxiv = "math/0702393v2"
+locator_scheme = "theorem"
+locator = "Theorem 1.1"
+url = "https://arxiv.org/abs/math/0702393v2"
+fetched_from = "https://arxiv.org/pdf/math/0702393v2"
+fetched_at = "2026-12-07T19:13:10Z"
+sha256 = "d20d33d87e461ac2de239f1c2a9473be17881cdbb23f7a3bb44ce9a0861bb974"
+licence_class = "open-repository"
+status = "certified"
+accessed = "2026-12-07"
+version_note = "arXiv v2"
+cited_for = ["9.2"]
+
+[[source]]
+id = "lew"
+authors = "Lukas Lewark"
+title = "Rasmussen's spectral sequences and the sl(N)-concordance invariants"
+year = 2013
+venue = "Advances in Mathematics 260C (2014), pp. 59-83"
+doi = "10.1016/j.aim.2014.04.003"
+arxiv = "1310.3100v3"
+locator_scheme = "theorem"
+locator = "Proposition 2.6"
+url = "https://arxiv.org/abs/1310.3100v3"
+fetched_from = "https://arxiv.org/pdf/1310.3100v3"
+fetched_at = "2026-12-07T19:13:14Z"
+sha256 = "48d97df09d9096c782b8496b58593e6f8fa09f84a3a02ea8d8c727b304970ae5"
+licence_class = "open-repository"
+status = "certified"
+accessed = "2026-12-07"
+version_note = "arXiv v3"
+cited_for = ["9.3"]
+
+[[source]]
+id = "ll-nqo"
+authors = "Lukas Lewark, Andrew Lobb"
+title = "New Quantum Obstructions to Sliceness"
+year = 2015
+venue = "Proceedings of the London Mathematical Society 112 (2016), no. 1, pp. 81-114"
+doi = "10.1112/plms/pdv068"
+arxiv = "1501.07138v2"
+locator_scheme = "theorem"
+locator = "Theorem 1.1"
+url = "https://arxiv.org/abs/1501.07138v2"
+fetched_from = "https://arxiv.org/pdf/1501.07138v2"
+fetched_at = "2026-12-07T19:13:24Z"
+sha256 = "2084685666df4a10c0761e28f3875534cdc28423c68c9a88ace82e1d52cd5465"
+licence_class = "open-repository"
+status = "certified"
+accessed = "2026-12-07"
+version_note = "arXiv v2"
+cited_for = ["9.2"]
+
+[[source]]
+id = "ll-ups"
+authors = "Lukas Lewark, Andrew Lobb"
+title = "Upsilon-like concordance invariants from sl(n) knot cohomology"
+year = 2017
+venue = "Geom. Topol. 23 (2019) 745-780"
+doi = "10.2140/gt.2019.23.745"
+arxiv = "1707.00891v2"
+locator_scheme = "theorem"
+locator = "Theorem 1.5"
+url = "https://arxiv.org/abs/1707.00891v2"
+fetched_from = "https://arxiv.org/pdf/1707.00891v2"
+fetched_at = "2026-12-07T19:13:32Z"
+sha256 = "d85d61e5f298e7a01209d6a056b43d2e360581499f62622b7100e63a2fd27d9d"
+licence_class = "open-repository"
+status = "certified"
+accessed = "2026-12-07"
+version_note = "arXiv v2"
+cited_for = ["9.5"]
+
+[[source]]
+id = "wu"
+authors = "Hao Wu"
+title = "Generic deformations of the colored sl(N)-homology for links"
+year = 2010
+venue = "Algebr. Geom. Topol. 11 (2011) 2037-2106"
+doi = "10.2140/agt.2011.11.2037"
+arxiv = "1011.2254v2"
+locator_scheme = "theorem"
+locator = "Theorem 1.17"
+url = "https://arxiv.org/abs/1011.2254v2"
+fetched_from = "https://arxiv.org/pdf/1011.2254v2"
+fetched_at = "2026-12-07T19:13:41Z"
+sha256 = "d1a73cb18e6d1cf02b05bbfbf98e00e6dff015ed6726797c5ca869351f5e4a7a"
+licence_class = "open-repository"
+status = "certified"
+accessed = "2026-12-07"
+version_note = "arXiv v2"
+cited_for = ["9.5"]
+
+[[source]]
+id = "cmw"
+authors = "David Clark, Scott Morrison, Kevin Walker"
+title = "Fixing the functoriality of Khovanov homology"
+year = 2007
+venue = "Geom. Topol. 13 (2009) 1499-1582"
+doi = "10.2140/gt.2009.13.1499"
+arxiv = "math/0701339v2"
+locator_scheme = "theorem"
+locator = "Theorem 1.1"
+url = "https://arxiv.org/abs/math/0701339v2"
+fetched_from = "https://arxiv.org/pdf/math/0701339v2"
+fetched_at = "2026-12-07T19:13:49Z"
+sha256 = "c5d8d5370d5c135f6beb202b6dc94fad1754227f5c3d8119a29809116feb63e5"
+licence_class = "open-repository"
+status = "certified"
+accessed = "2026-12-07"
+version_note = "arXiv v2"
+cited_for = ["7.3"]
+
+[[source]]
+id = "cap"
+authors = "Carmen Caprau"
+title = "An sl(2) tangle homology and seamed cobordisms"
+year = 2007
+arxiv = "0707.3051v2"
+locator_scheme = "theorem"
+locator = "Theorem 3"
+url = "https://arxiv.org/abs/0707.3051v2"
+fetched_from = "https://arxiv.org/pdf/0707.3051v2"
+fetched_at = "2026-12-07T19:13:57Z"
+sha256 = "859e727c255520b788993b87861581bd1d7f91505522b674d62c67cf6490553b"
+licence_class = "open-repository"
+status = "certified"
+accessed = "2026-12-07"
+version_note = "arXiv v2"
+cited_for = ["7.3"]
+
+[[source]]
+id = "vog"
+authors = "Pierre Vogel"
+title = "Functoriality of Khovanov homology"
+year = 2015
+arxiv = "1505.04545v3"
+locator_scheme = "theorem"
+locator = "Theorem A"
+url = "https://arxiv.org/abs/1505.04545v3"
+fetched_from = "https://arxiv.org/pdf/1505.04545v3"
+fetched_at = "2026-12-07T19:14:02Z"
+sha256 = "39c79e4088c78304495d1e2e21bb2c55e1d9979c22e755b7d4f3d9b78a0d8715"
+licence_class = "open-repository"
+status = "certified"
+accessed = "2026-12-07"
+version_note = "arXiv v3"
+cited_for = ["7.3"]
+
+[[source]]
+id = "bhpw"
+authors = "Anna Beliakova, Matthew Hogancamp, Krzysztof Karol Putyra, Stephan Martin Wehrli"
+title = "On the functoriality of sl(2) tangle homology"
+year = 2019
+venue = "Algebr. Geom. Topol. 23 (2023) 1303-1361"
+doi = "10.2140/agt.2023.23.1303"
+arxiv = "1903.12194v2"
+locator_scheme = "theorem"
+locator = "Theorem B"
+url = "https://arxiv.org/abs/1903.12194v2"
+fetched_from = "https://arxiv.org/pdf/1903.12194v2"
+fetched_at = "2026-12-07T19:14:08Z"
+sha256 = "114da7b52f5015ff7655f2ff7854518a5a915d59f66f6e362f9f0a5b7bcfb73c"
+licence_class = "open-repository"
+status = "certified"
+accessed = "2026-12-07"
+version_note = "arXiv v2"
+cited_for = ["7.1"]
+
+[[source]]
+id = "ras"
+authors = "Jacob A. Rasmussen"
+title = "Khovanov homology and the slice genus"
+year = 2004
+arxiv = "math/0402131v1"
+locator_scheme = "theorem"
+locator = "Section 3"
+url = "https://arxiv.org/abs/math/0402131v1"
+fetched_from = "https://arxiv.org/pdf/math/0402131v1"
+fetched_at = "2026-12-07T19:14:13Z"
+sha256 = "da5f17e5d649f48e39f8e58f1f7131e37fc57f45443a08456980ed4e23e040df"
+licence_class = "open-repository"
+status = "certified"
+accessed = "2026-12-07"
+version_note = "arXiv v1"
+cited_for = ["9.4"]
+
+[[source]]
+id = "rw"
+authors = "Louis-Hadrien Robert, Emmanuel Wagner"
+title = "A closed formula for the evaluation of $\\mathfrak{sl}_N$-foams"
+year = 2017
+arxiv = "1702.04140v3"
+locator_scheme = "theorem"
+locator = "Definition 2.12"
+url = "https://arxiv.org/abs/1702.04140v3"
+fetched_from = "https://arxiv.org/pdf/1702.04140v3"
+fetched_at = "2026-12-07T19:14:22Z"
+sha256 = "68b7a56958257fdf75f6769d6ca97a7dec3cb5295a7622e7d9a4981c823d0bd0"
+licence_class = "open-repository"
+status = "certified"
+accessed = "2026-12-07"
+version_note = "arXiv v3"
+cited_for = ["7.6"]
+
+[[source]]
+id = "bn"
+authors = "Dror Bar-Natan"
+title = "Khovanov's homology for tangles and cobordisms"
+year = 2004
+venue = "Geom. Topol. 9 (2005) 1443-1499"
+doi = "10.2140/gt.2005.9.1443"
+arxiv = "math/0410495v2"
+locator_scheme = "theorem"
+locator = "Lemma 8.6"
+url = "https://arxiv.org/abs/math/0410495v2"
+fetched_from = "https://arxiv.org/pdf/math/0410495v2"
+fetched_at = "2026-12-07T19:14:28Z"
+sha256 = "7e8d5aad36eb62256206da2690cf3b59655793dab75d78e6229aeb62774cc6b1"
+licence_class = "open-repository"
+status = "certified"
+accessed = "2026-12-07"
+version_note = "arXiv v2"
+cited_for = ["5.3"]
+
+[[source]]
+id = "jac"
+authors = "Magnus Jacobsson"
+title = "An invariant of link cobordisms from Khovanov homology"
+year = 2002
+venue = "Algebr. Geom. Topol. 4 (2004) 1211-1251"
+doi = "10.2140/agt.2004.4.1211"
+arxiv = "math/0206303v2"
+locator_scheme = "theorem"
+locator = "Lemma 5.2"
+url = "https://arxiv.org/abs/math/0206303v2"
+fetched_from = "https://arxiv.org/pdf/math/0206303v2"
+fetched_at = "2026-12-07T19:14:33Z"
+sha256 = "1bc35818c71cd9f34b9d1dd14acfd913f7885f4f8d9e9eaf8e3da7d2439a3a18"
+licence_class = "open-repository"
+status = "certified"
+accessed = "2026-12-07"
+version_note = "arXiv v2"
+cited_for = ["5.4"]
+
+[[source]]
+id = "bla"
+authors = "Christian Blanchet"
+title = "An oriented model for Khovanov homology"
+year = 2014
+venue = "Journal of Knot Theory and Its Ramifications Vol. 19, N. 2 (2010) 291-312"
+arxiv = "1405.7246v1"
+locator_scheme = "theorem"
+locator = "Theorem 5.1"
+url = "https://arxiv.org/abs/1405.7246v1"
+fetched_from = "https://arxiv.org/pdf/1405.7246v1"
+fetched_at = "2026-12-07T19:14:39Z"
+sha256 = "e15c18a500c8e3b1e6de6075714e7e62aac3814ab61b4f6316e6724a5c6161f9"
+licence_class = "open-repository"
+status = "certified"
+accessed = "2026-12-07"
+version_note = "arXiv v1"
+cited_for = ["5.4"]
