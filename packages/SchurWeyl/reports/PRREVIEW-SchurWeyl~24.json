@@ -1,0 +1,26 @@
+{
+ "review": {
+  "status": "accepted",
+  "reviewer": "independent-review-PRREVIEW-SchurWeyl~24",
+  "head": "87574cf1d1e5da0284038fcd4141cc057e841f1a",
+  "pr": 3794,
+  "folder": "RepresentationTheory/SchurWeyl",
+  "date": "2026-12-07",
+  "findings": 0,
+  "blocking": 0,
+  "corrections": 2,
+  "format_notes": 3,
+  "notes": "incremental re-review of 63 changed lines since 4bfc10a: the restated §10.11 item 2 (exists_trace_conj_sl) computed at n = 0, 1, 2 and compared with its elaborated signature; Matrix.trace_mulLeft_comp_mulRight, Matrix.traceLinearMap and LieAlgebra.SpecialLinear.sl opened at the pins; the docstring's three added not-statable results; the consumer SurfaceGroupCharacterVarieties §0.6 at its open head; the title and description read against the head (no correction). Previous review had no finding; its C01 and C02 are repaired, C03, C04 and N01-N03 carried as two small corrections and three format notes. Seeded sample: only 10.11 falls in the changed passages (no source locator). Automatic checks all passed; depcheck 0 problems; Suggested.lean elaborates with 51 sorry warnings and no error; one-tactic probe does not close the changed theorem.",
+  "text": "8eaca3544a58bcbd",
+  "carried": {
+   "from": "87574cf1d1e5da0284038fcd4141cc057e841f1a",
+   "head": "df5d00a9582fdc8b77177cd7fb32416bcc862e86",
+   "findings": 2,
+   "lines": 24,
+   "folders": [
+    "RepresentationTheory/SchurWeyl"
+   ],
+   "corrections": true
+  }
+ }
+}

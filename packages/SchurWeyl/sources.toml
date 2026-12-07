@@ -86,3 +86,77 @@ status = "certified"
 accessed = "2026-12-07"
 version_note = "arXiv v1"
 cited_for = ["10.7, 10.8, 10.12"]
+
+[[source]]
+id = "Lopatin2009"
+authors = "A. A. Lopatin"
+title = "Invariants of quivers under the action of classical groups"
+year = 2009
+venue = "J. Algebra 321 (2009), 1079-1106."
+arxiv = "math/0608750v2"
+locator_scheme = "section"
+locator = "Section 2.2, Theorem 1, Section 4.2, Corollary 2"
+url = "https://arxiv.org/abs/math/0608750v2"
+fetched_from = "https://arxiv.org/pdf/math/0608750v2"
+fetched_at = "2026-12-07T05:36:43Z"
+sha256 = "5723945eca8d7e6d610d8a1a47c1e50d8ec0c7f5589e56555bff1418a009d272"
+licence_class = "open-repository"
+status = "certified"
+accessed = "2026-12-07"
+version_note = "numbering of arXiv v2"
+cited_for = ["10.4, 10.12, 10.13"]
+
+[[source]]
+id = "Quast2026"
+authors = "Julian Quast"
+title = "Deformations of G-valued pseudocharacters"
+year = 2026
+venue = "Peking Mathematical Journal (2026)"
+doi = "10.1007/s42543-025-00113-2"
+arxiv = "2310.14886v2"
+locator_scheme = "theorem"
+locator = "Theorem 4.6(2)"
+url = "https://arxiv.org/abs/2310.14886v2"
+fetched_from = "https://arxiv.org/pdf/2310.14886v2"
+fetched_at = "2026-12-07T05:36:49Z"
+sha256 = "6b6545e604f49805dfa52233ab8173603debacbe591f696d5a059a56f49b0f09"
+licence_class = "open-repository"
+status = "certified"
+accessed = "2026-12-07"
+version_note = "Theorem 4.6 has the same number in arXiv v1 and v2"
+cited_for = ["10.6"]
+
+[[source]]
+id = "KaygorodovLopatinPopov2018"
+authors = "Ivan Kaygorodov, Artem Lopatin, Yury Popov"
+title = "Separating invariants for 2 × 2 matrices"
+year = 2018
+venue = "Linear Algebra and its Applications, 559 (2018), 114-124"
+doi = "10.1016/j.laa.2018.08.010"
+arxiv = "1711.06889v1"
+locator_scheme = "section"
+locator = "Section 1.2"
+url = "https://arxiv.org/abs/1711.06889v1"
+fetched_from = "https://arxiv.org/pdf/1711.06889v1"
+fetched_at = "2026-12-07T05:37:32Z"
+sha256 = "931ce683dea0e8e81805780d9b5c2faa439a885ee3ff8bb2af11a28def74fc61"
+licence_class = "open-repository"
+status = "certified"
+accessed = "2026-12-07"
+version_note = "numbering of arXiv v1"
+cited_for = ["10.10"]
+
+[[source]]
+id = "Procesi1984"
+authors = "C. Procesi"
+title = "Computing with 2 × 2 matrices"
+year = 1984
+venue = "Journal of Algebra 87"
+doi = "10.1016/0021-8693(84)90141-8"
+locator_scheme = "page"
+locator = "342-359"
+url = "https://doi.org/10.1016/0021-8693(84)90141-8"
+licence_class = "none"
+status = "uncertified"
+version_note = "paywalled; cited by its locator without the text"
+cited_for = ["10.10"]
