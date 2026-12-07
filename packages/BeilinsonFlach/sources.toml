@@ -1,0 +1,82 @@
+schema = "tauceti-roadmap-sources/v1"
+roadmap = "BeilinsonFlach"
+
+[[source]]
+id = "KLZ15"
+authors = "Guido Kings, David Loeffler, Sarah Livia Zerbes"
+title = "Rankin--Eisenstein classes for modular forms"
+year = 2015
+venue = "American J. Math. 142 (2020), no. 1, 79--138"
+doi = "10.1353/ajm.2020.0002"
+arxiv = "1501.03289v2"
+locator_scheme = "theorem"
+locator = "Theorem 6.5.9"
+url = "https://arxiv.org/abs/1501.03289v2"
+fetched_from = "https://arxiv.org/pdf/1501.03289v2"
+fetched_at = "2026-12-07T17:43:20Z"
+sha256 = "0ce3748b6f372543a30493e70fe6068ef5e3964b69dbe4855cd6894eb0da18db"
+licence_class = "open-repository"
+status = "certified"
+accessed = "2026-12-07"
+version_note = "arXiv v2"
+cited_for = ["2.2"]
+
+[[source]]
+id = "KLZ17"
+authors = "Guido Kings, David Loeffler, Sarah Livia Zerbes"
+title = "Rankin--Eisenstein classes and explicit reciprocity laws"
+year = 2015
+venue = "Cambridge J Math 5 (2017), no. 1, 1-122"
+doi = "10.4310/CJM.2017.v5.n1.a1"
+arxiv = "1503.02888v6"
+locator_scheme = "theorem"
+locator = "Theorem 10.2.2"
+url = "https://arxiv.org/abs/1503.02888v6"
+fetched_from = "https://arxiv.org/pdf/1503.02888v6"
+fetched_at = "2026-12-07T17:43:28Z"
+sha256 = "2530d973f05ff5a4e2338618dde66d3183c1feeb98abc94a05c8cd23183c504d"
+licence_class = "open-repository"
+status = "certified"
+accessed = "2026-12-07"
+version_note = "arXiv v6"
+cited_for = ["5.1"]
+
+[[source]]
+id = "LZ16"
+authors = "David Loeffler, Sarah Livia Zerbes"
+title = "Rankin--Eisenstein classes in Coleman families"
+year = 2015
+venue = "Res. Math. Sci 3 (2016), no. 29"
+doi = "10.1186/s40687-016-0077-6"
+arxiv = "1506.06703v2"
+locator_scheme = "theorem"
+locator = "Theorem 9.3.2"
+url = "https://arxiv.org/abs/1506.06703v2"
+fetched_from = "https://arxiv.org/pdf/1506.06703v2"
+fetched_at = "2026-12-07T17:43:34Z"
+sha256 = "8c6aa8952fb3d5f481c33d39da7c4b8e462afe19c39a5b01050b515e63290bd4"
+licence_class = "open-repository"
+status = "certified"
+accessed = "2026-12-07"
+version_note = "arXiv v2"
+cited_for = ["7.2"]
+
+[[source]]
+id = "LLZ14"
+authors = "Antonio Lei, David Loeffler, Sarah Livia Zerbes"
+title = "Euler systems for Rankin--Selberg convolutions of modular forms"
+year = 2012
+venue = "Ann. of Math. 180 (2014), no. 2, 653-771"
+doi = "10.4007/annals.2014.180.2.6"
+arxiv = "1212.4056v2"
+locator_scheme = "theorem"
+locator = "Lemma 6.8.9"
+url = "https://arxiv.org/abs/1212.4056v2"
+fetched_from = "https://arxiv.org/pdf/1212.4056v2"
+fetched_at = "2026-12-07T17:43:41Z"
+sha256 = "26f67e2a6b6f36fed709bb526342a50077ecd823d4f477bf7063df799f63b90c"
+licence_class = "open-repository"
+status = "certified"
+accessed = "2026-12-07"
+version_note = "arXiv v2"
+cited_for = ["3.3"]
