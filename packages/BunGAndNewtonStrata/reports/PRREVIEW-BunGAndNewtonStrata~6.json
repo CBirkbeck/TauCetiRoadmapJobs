@@ -1,0 +1,16 @@
+{
+ "review": {
+  "status": "accepted",
+  "reviewer": "independent-review-PRREVIEW-BunGAndNewtonStrata~6",
+  "head": "1218a13878fadb4ff25ab4073eb996640a4be6af",
+  "pr": 4172,
+  "folder": "BunGAndNewtonStrata",
+  "date": "2026-12-07",
+  "findings": 0,
+  "blocking": 0,
+  "corrections": 1,
+  "format_notes": 0,
+  "notes": "review of the change against main: 6 changed lines since f141f54. Checked: the two citations moved from ReductiveGroupsPartII RG2.4.2 to RG2.4.5 (the rational Kottwitz surjectivity paragraph, identical at base and head); every ReductiveGroupsPartII citation in the README against the seven paragraphs this pull request moves within that roadmap (none cited by an old section); dependency check with 0 problems; Suggested.lean unchanged, elaborates with two sorry warnings; automatic checks all passed; other open pull requests on this roadmap merge cleanly and already carry the change; the description against the folder's change. Seeded sample: no sampled section is changed or affected. One small correction on untouched text (the Kot97 link points to a third party's copy).",
+  "text": "03593ca3680587e6"
+ }
+}
