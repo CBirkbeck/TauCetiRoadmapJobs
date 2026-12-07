@@ -163,7 +163,7 @@
      ],
      "locator": {
       "source": "huneke-swanson",
-      "where": "Proposition 1.5.2; Lipman §5 Remark e); Temkin 2023 Lemma A.1.1"
+      "where": "Proposition 1.5.2; Lipman §5 Remark (e); Temkin 2023 Lemma A.1.1"
      },
      "prerequisites": [
       "target:5.2",
@@ -740,7 +740,7 @@
      "id": "8.1",
      "kind": "theorem",
      "name": "IntegralClosureOfIdealsAndReductionsPartII.height_add_trdeg_le",
-     "statement": "(a) for domains R ⊆ S, R Noetherian, S finitely generated: ht Q + trdeg κ(Q) ≤ ht P + trdeg_R S, equality for R universally catenary; (b) Cohen: S any extension domain; (c) the dimension formula: definition, localizations of finitely generated domains, complete local domains.",
+     "statement": "(a) for domains R ⊆ S, R Noetherian, S finitely generated: ht Q + trdeg κ(Q) ≤ ht P + trdeg_R S, equality for R universally catenary; (b) Cohen: S any extension domain; (c) the dimension formula: definition, localizations of finitely generated extension domains (the general case in 12.5 (c)), complete local domains.",
      "hypotheses": [
       "R Noetherian domain ⊆ S domain"
      ],
@@ -1127,7 +1127,7 @@
      "id": "10.1",
      "kind": "theorem",
      "name": "IntegralClosureOfIdealsAndReductionsPartII.finite_primes_over_integralClosure",
-     "statement": "For a Noetherian domain R with normalization R̄: (a) T ∩ K = R̄ for T the normalization of R̂_red (R local); (b) finitely many primes of R̄ over each prime of R; (c) a finitely generated C ⊆ R̄ separating Q; (d) R̄_Q a DVR for height-one Q; (e) depth R_{Q∩R} = 1 for height-one Q; (f) ht Q = ht(Q ∩ R) under the dimension formula.",
+     "statement": "For a Noetherian domain R with normalization R̄: (a) T ∩ K = R̄ for T the normalization of R̂_red (R local); (b) finitely many primes of R̄ over each prime P of R, at most as many as the minimal primes of the completion of R_P; (c) a finitely generated C ⊆ R̄ separating Q; (d) R̄_Q a DVR for height-one Q; (e) depth R_{Q∩R} = 1 for height-one Q; (f) ht Q = ht(Q ∩ R) under the dimension formula.",
      "hypotheses": [
       "R a Noetherian domain"
      ],
@@ -1157,6 +1157,11 @@
        "name": "node",
        "kind": "computation",
        "statement": "y² = x²(x+1): two primes, two minimal primes of the completion"
+      },
+      {
+       "name": "split_prime",
+       "kind": "non-example",
+       "statement": "ℤ_(5) ⊆ ℤ_(5)[i]: two primes over (5) while ℤ₅ is a domain: the bound is for R̄ only"
       }
      ]
     },
@@ -1407,7 +1412,7 @@
      "id": "12.1",
      "kind": "definition",
      "name": "IntegralClosureOfIdealsAndReductionsPartII.IsReesValuationSet",
-     "statement": "A set of Rees valuation rings: finitely many DVRs between R/Pᵢ and κ(Pᵢ), Pᵢ minimal, with (Iⁿ)‾ = ⋂ φᵢ⁻¹(IⁿVᵢ) for all n and no proper subset doing so. (a) membership by values; (b) characterization of w = min vᵢ/vᵢ(I); (c) uniqueness for I in no minimal prime, any ring; (d) principal ideals of Noetherian normal domains.",
+     "statement": "A set of Rees valuation rings: finitely many pairs (Pᵢ, Vᵢ), Pᵢ minimal, Vᵢ a DVR between R/Pᵢ and κ(Pᵢ), with (Iⁿ)‾ = ⋂ φᵢ⁻¹(IⁿVᵢ) for all n and no proper subset doing so; vᵢ(I) is a positive integer when I ⊄ Pᵢ and ∞ when I ⊆ Pᵢ. (a) membership by values for n ≥ 1; (b) characterization of w = min vᵢ/vᵢ(I); (c) uniqueness for I in no minimal prime, any ring; (d) principal ideals of Noetherian normal domains.",
      "hypotheses": [
       "R a ring, I an ideal; (b), (c) I in no minimal prime"
      ],
@@ -1438,7 +1443,7 @@
       {
        "name": "zero",
        "kind": "non-example",
-       "statement": "I = 0 in a domain: not unique"
+       "statement": "I = 0 in a domain that is not a field: not unique, v(I) = ∞"
       },
       {
        "name": "same",
@@ -1451,16 +1456,17 @@
      "id": "12.2",
      "kind": "theorem",
      "name": "IntegralClosureOfIdealsAndReductionsPartII.exists_isReesValuationSet",
-     "statement": "(a) existence in Noetherian rings, RV(I) ⊆ ⋃ RV(I(R/P)); (b) construction via normalizations of the charts R[I/aᵢ] and (Iⁿ)‾ = ⋂ aᵢⁿS̄ᵢ ∩ R; (c) one chart under the unit hypothesis; (d) one-dimensional semilocal domains.",
+     "statement": "(a) existence in Noetherian rings for I in no prime both minimal and maximal (corrected: the zero ideal of a field has none), RV(I) chosen inside ⋃ RV(I(R/P)); (b) for nonzero I, construction via normalizations of the charts R[I/aᵢ] and (Iⁿ)‾ = ⋂ aᵢⁿS̄ᵢ ∩ R; (c) one chart under the unit hypothesis; (d) one-dimensional semilocal domains.",
      "hypotheses": [
-      "R Noetherian; (b)–(d) R a domain"
+      "R Noetherian; (a) I in no minimal prime P with R/P a field; (b)–(d) R a domain; (b) I ≠ 0"
      ],
      "locator": {
       "source": "huneke-swanson",
-      "where": "Theorem 10.2.2, Lemma 10.2.1, Proposition 10.2.3 (errata), Proposition 10.2.5 (errata), Example 10.3.2"
+      "where": "Theorem 10.2.2 (corrected in (1)), Lemma 10.2.1, Proposition 10.2.3 (errata), Proposition 10.2.5 (errata), Example 10.3.2"
      },
      "prerequisites": [
       "target:5.5",
+      "target:7.1",
       "target:7.5",
       "target:10.2",
       "target:12.1",
@@ -1478,6 +1484,11 @@
        "name": "xm",
        "kind": "computation",
        "statement": "(x²,xy): ord_x and ord_(x,y)"
+      },
+      {
+       "name": "field_zero",
+       "kind": "non-example",
+       "statement": "R = k, I = 0, and I = (ε) in k[ε]/(ε²): no set of Rees valuation rings"
       }
      ]
     },
@@ -1548,13 +1559,13 @@
      "id": "12.5",
      "kind": "theorem",
      "name": "IntegralClosureOfIdealsAndReductionsPartII.isLocallyFormallyEquidimensional_iff_isUniversallyCatenary",
-     "statement": "(a) Ratliff: colon equality for parameter ideals in locally formally equidimensional rings, associated primes of height n; (b) converse; (c) universally catenary ⇔ dimension formula ⇔ locally formally equidimensional for Noetherian domains; (d) formally equidimensional local rings are locally so and universally catenary; (e) R(X) formally equidimensional; (f) minimal primes of gr_I(R) have full dimension.",
+     "statement": "(a) Ratliff: colon equality for parameter ideals in locally formally equidimensional rings, associated primes of height n; (b) converse; (c) universally catenary ⇔ dimension formula ⇔ locally formally equidimensional for Noetherian domains, inherited by localizations of finitely generated algebras that are domains; (d) formally equidimensional local rings are locally so and universally catenary; (e) R(X) formally equidimensional; (f) minimal primes of gr_I(R) have full dimension.",
      "hypotheses": [
       "R Noetherian; (c) a domain; (d)–(f) local formally equidimensional"
      ],
      "locator": {
       "source": "huneke-swanson",
-      "where": "Theorems 5.4.1, 5.4.5, Corollary 5.4.2, Lemma 5.4.4, Exercises 4.17, 5.15, Theorems B.5.1, B.5.2, Proposition 5.4.8"
+      "where": "Theorems 5.4.1, 5.4.5, Corollary 5.4.2, Lemma 5.4.4, Exercises 4.17, 5.15, Lemma B.3.4, Theorems B.5.1, B.5.2, Proposition 5.4.8"
      },
      "prerequisites": [
       "target:5.5",
@@ -1777,7 +1788,7 @@
   },
   {
    "key": "13",
-   "title": "Multiplicity and integral closure",
+   "title": "The multiplicity theorems of Rees and Böger",
    "targets": [
     {
      "id": "13.1",

@@ -182,7 +182,7 @@ over `R`, hence in `R`, and integral over `I`; conversely multiply an equation o
 (b) Let `R` be a *normal ring*: every localization `R_P` at a prime is an integrally closed domain
 (HS Definition 2.1.14). If `I` is an invertible ideal of `R` (locally principal, generated locally by
 a nonzerodivisor), then `I` is integrally closed, and every ideal `J` with `J̄ = I` equals `I`
-(Lipman, §5, Remark e); Temkin 2023, Lemma A.1.1). Route: by §5.2 both claims are local, so let
+(Lipman, §5, Remark (e); Temkin 2023, Lemma A.1.1). Route: by §5.2 both claims are local, so let
 `R` be an integrally closed local domain and `I = tR`. By (a) `tR` is integrally closed. If `J̄ = tR`
 then `J ⊆ tR`, so `J = tJ′` with `J′ = J : t`; by (a), `tR = (tJ′)‾ = t·(J′)‾`, and cancelling the
 nonzerodivisor `t` gives `(J′)‾ = R`; then `1 ∈ √J′` (base §1.2), so `J′ = R` and `J = I`. *Needs:*
@@ -236,8 +236,10 @@ one containing the homogeneous components of its elements. Prove that the integr
 `A` (HS Theorem 2.3.2). Route (HS): for `d + e = 1`, the maps `s ↦ Σ rʲsⱼ`, for units `r` of `A₀`, are
 graded automorphisms of `S` preserving `A`; if `A₀` has `n` units with unit differences, a Vandermonde
 system recovers each component `sⱼ` as an `A`-combination of integral elements. In general adjoin
-indeterminate units `tⱼ` and `(tⱼ − tᵢ)⁻¹` in degree zero, apply that case, clear denominators and
-read off a coefficient of the resulting equation that is a unit of `R`. Induct on `d + e`. *Needs:*
+indeterminate units `tⱼ` and `(tⱼ − tᵢ)⁻¹` in degree zero, apply that case and clear denominators: the
+result is an equation over `A[tⱼ]` whose leading coefficient, a product of the `tⱼ` and the `tⱼ − tᵢ`,
+has a monomial with coefficient `±1`, a unit of `A`; taking the coefficient of that monomial throughout
+gives an equation of the component over `A` with leading coefficient `±1`. Induct on `d + e`. *Needs:*
 Mathlib `GradedRing`, `integralClosure`, `Matrix.det_vandermonde`.
 
 **Checks.**
@@ -553,9 +555,11 @@ Prove (HS Corollaries 6.8.5, 6.8.7, Proposition 6.8.8, Corollaries 6.8.11, 6.8.1
   valuation rings containing `R` (Mathlib's `iInf_valuationSubring_superset`); if `R` is Noetherian,
   of the Noetherian ones.
 
-Route. (a): by (c) of §7.3, a discrete valuation ring centred on `m` with `r ∉ IV` has
-`r ∉ (I + mⁿ)V` for large `n`. (b): a valuation ring `V` has `IV = aᵢV` for some `i`; then (a) of §7.3.
-(c): for `P = (Iⁿ)‾ : x` with `P` of positive height after localizing, either `Ix ⊄ (Iⁿ⁺¹)‾` and `P` is
+Route. (a): for `r ∉ Ī` the base's §1.5 gives a minimal prime `P` with the image of `r` outside the
+closure of `I(R/P)`. If `R/P` is not a field, (d) of §7.3 for the local domain `R/P` gives a discrete
+valuation ring `V` centred on `m` with `r ∉ IV`, and then `r ∉ (I + mⁿ)V` once `n·v(m) > v(r)`; if `R/P`
+is a field, `m = P` is minimal, `R` is Artinian and `mⁿ = 0` for large `n`. (b): a valuation ring `V` has
+`IV = aᵢV` for some `i`; then (a) of §7.3. (c): for `P = (Iⁿ)‾ : x` with `P` of positive height after localizing, either `Ix ⊄ (Iⁿ⁺¹)‾` and `P` is
 associated to `(Iⁿ⁺¹)‾`, or `x ∈ (Iⁿ)‾` by (b) modulo each minimal prime and the base's §1.5. (d): if
 `r ∈ Ī`, `I` is a reduction of `I + (r)` (HS Proposition 1.1.7); conversely compare values on discrete
 valuation rings. (e): choose `c = d + e` with `d ∈ Iⁿ` outside the minimal primes not containing `I`
@@ -616,16 +620,21 @@ Layers 5–6; base §§1.1–1.5; Mathlib `ValuationSubring`, `LocalSubring.exis
 - (c) A Noetherian domain `R` *satisfies the dimension formula* when equality holds in (a) for every
   finitely generated extension domain `S` and every prime `Q` of `S` (HS Definition B.3.3). Prove: a
   universally catenary Noetherian domain satisfies it (this is (a)); every localization of a finitely
-  generated `R`-algebra that is a domain satisfies it when `R` does (HS Lemma B.3.4); a complete local
-  domain satisfies it (HS Corollary B.3.7), complete Noetherian local rings being universally catenary
-  (SchemeAndStackFoundations §0.21, *excellent_examples*).
+  generated extension domain of `R` satisfies it when `R` does (HS Lemma B.3.4, for the algebras
+  containing `R`; the quotients of `R` and all finitely generated `R`-algebras that are domains follow
+  from Ratliff's theorem, §12.5 (c)); a complete local domain satisfies it (HS Corollary B.3.7),
+  complete Noetherian local rings being universally catenary (SchemeAndStackFoundations §0.21,
+  *excellent_examples*).
 
 Route. (a) (Stacks): induct on the number of generators, transcendence degree being additive in
 towers; for `S = R[x]` a polynomial ring the flat dimension formula (Mathlib's
 `Ideal.height_eq_height_add_of_liesOver_of_hasGoingDown`) gives equality; for `S = R[x]/𝔫` with
 `𝔫 ≠ 0`, `𝔫` has height one and the inequality drops by at least one, with equality when `R[x]` is
 catenary. (b): a chain of length `h` below `Q` and `t` elements of `S` independent modulo `Q` lie in a
-finitely generated subalgebra, to which (a) applies. *Needs:* Mathlib `Ideal.height`, `Algebra.trdeg`,
+finitely generated subalgebra, to which (a) applies. (c): a finitely generated extension domain of `S_W`
+is `T_W` for a finitely generated extension domain `T ⊇ S`; for a prime `Q` of `T_W`, subtract the
+formula for `R` at `Q ∩ S` from the formula for `R` at `Q ∩ T`, transcendence degree being additive in
+towers. *Needs:* Mathlib `Ideal.height`, `Algebra.trdeg`,
 `Ideal.height_eq_height_add_of_liesOver_of_hasGoingDown`; Tau Ceti
 `TauCeti.Excellence.IsUniversallyCatenary`, `TauCeti.Excellence.isCatenary_of_finiteType`;
 SchemeAndStackFoundations §§0.16, 0.21.
@@ -899,8 +908,8 @@ Let `R` be a Noetherian domain with fraction field `K` and integral closure `R̄
   `R̂_red` in its total ring of fractions `L`: `K ⊆ L` and `T ∩ K = R̄` (HS Proposition 4.7.3, local
   domain case);
 - (b) over each prime `P` of `R` lie only finitely many primes of `R̄`, indeed of any subring of the
-  integral closure of `R` in a finite extension of `K`; their number is at most the number of minimal
-  primes of the completion of `R_P` (HS Proposition 4.8.2);
+  integral closure of `R` in a finite extension of `K`; for `R̄` itself their number is at most the number
+  of minimal primes of the completion of `R_P` (HS Proposition 4.8.2);
 - (c) for every prime `Q` of `R̄` there are a finitely generated `R`-subalgebra `C ⊆ R̄` and a prime `P` of
   `C` such that `Q` is the only prime of `R̄` over `P`; then `ht P = ht Q` and `R̄_Q` is the integral
   closure of `C_P` (HS Lemma 4.8.4);
@@ -931,6 +940,9 @@ base §1.6; SchemeAndStackFoundations §0.20; Tau Ceti `AdicCompletion.faithfull
 - For the node `R = k[x, y]/(y² − x²(x + 1))` localized at the origin (`char k ≠ 2`), two primes of `R̄`
   lie over the maximal ideal, and the completion `k[[x, y]]/((y − x√(1 + x))(y + x√(1 + x)))` has two
   minimal primes: the bound in (b) is attained.
+- The bound in (b) is for `R̄` alone: `R = ℤ_(5)` is its own integral closure and its completion `ℤ₅` is a
+  domain, while in the integral closure `ℤ_(5)[i]` of `R` in `ℚ(i)` the two primes `(2 + i)` and `(2 − i)`
+  lie over `(5)`.
 
 ### 10.2 Krull domains and the Mori–Nagata theorem
 
@@ -1135,14 +1147,16 @@ Layers 6, 9; base §§1.6, 3.2, 3.3; SchemeAndStackFoundations §§0.20, 0.21; T
 
 ### 12.1 Rees valuations: definition and uniqueness
 
-Let `R` be a ring and `I` an ideal. A *set of Rees valuation rings* of `I` is a finite set of discrete
-valuation rings `V₁, …, V_r`, each between `R/Pᵢ` and `κ(Pᵢ)` for a minimal prime `Pᵢ`, with maps
-`φᵢ : R → Vᵢ`, such that `(Iⁿ)‾ = ⋂ᵢ φᵢ⁻¹(IⁿVᵢ)` for every `n ≥ 0` and no proper subset has this property
-(HS Definition 10.1.1). The *Rees valuations* are `vᵢ = ord_{Vᵢ} ∘ φᵢ`, with value `∞` on `Pᵢ`; each
-`vᵢ(I)` is a positive integer. Prove (HS Remark 10.1.4, Lemma 10.1.5, Theorem 10.1.6 with the errata,
-Example 10.1.2):
+Let `R` be a ring and `I` an ideal. A *set of Rees valuation rings* of `I` is a finite set of pairs
+`(P₁, V₁), …, (P_r, V_r)`, each `Pᵢ` a minimal prime and `Vᵢ` a discrete valuation ring between `R/Pᵢ` and
+`κ(Pᵢ)` (two pairs are equal when both entries are), with the maps `φᵢ : R → R/Pᵢ → Vᵢ`, such that
+`(Iⁿ)‾ = ⋂ᵢ φᵢ⁻¹(IⁿVᵢ)` for every `n ≥ 0` and no proper subset has this property (HS Definition 10.1.1).
+The *Rees valuations* are `vᵢ = ord_{Vᵢ} ∘ φᵢ`, with value `∞` on `Pᵢ`; each `vᵢ(I)` is a positive integer
+when `I ⊄ Pᵢ` (a member with `IVᵢ = Vᵢ` could be omitted), and `∞` when `I ⊆ Pᵢ`. Prove (HS Remark 10.1.4,
+Lemma 10.1.5, Theorem 10.1.6 with the errata, Example 10.1.2):
 
-- (a) the defining condition says that `x ∈ (Iⁿ)‾` exactly when `vᵢ(x) ≥ n·vᵢ(I)` for all `i`;
+- (a) the defining condition says that, for every `n ≥ 1`, `x ∈ (Iⁿ)‾` exactly when `vᵢ(x) ≥ n·vᵢ(I)` for
+  all `i` (for `n = 0` the defining condition reads `R = R`);
 - (b) if `I` lies in no minimal prime and `w : R → ℚ≥0 ∪ {∞}` satisfies `(Iⁿ)‾ = {w ≥ n}` and
   `w(xⁿ) = n·w(x)` for all `n ≥ 1`, then `w = minᵢ vᵢ/vᵢ(I)`;
 - (c) (uniqueness, no Noetherian hypothesis) if `I` lies in no minimal prime and `v₁, …, v_r` are
@@ -1162,19 +1176,23 @@ intersection of the `xⁿR_P ∩ R`, irredundant. *Needs:* §§5.4, 7.4, 10.2; M
 
 - `I = R`: the empty set is the set of Rees valuation rings, since `(Rⁿ)‾ = R` is the empty
   intersection.
-- `I = 0` in a domain: every single discrete valuation ring between `R` and `K` is a set of Rees
-  valuation rings (`ϕ⁻¹(0) = 0`), so uniqueness needs `I` outside the minimal primes.
+- `I = 0` in a domain that is not a field: every single discrete valuation ring between `R` and `K` is
+  a set of Rees valuation rings (`ϕ⁻¹(0) = 0`), with `v(I) = ∞`, so uniqueness needs `I` outside the
+  minimal primes. In a field `0` has no set of Rees valuation rings at all (§12.2's Check).
 - `(x², y²)` and `(x, y)` in `k[x, y]` have the same Rees valuation, `ord_{(x, y)}`, with values `2` and `1`
   on the ideal.
 
 ### 12.2 Existence and construction
 
-- (a) Every ideal of a Noetherian ring has a set of Rees valuation rings; those of `I` are among those of
-  the `I(R/P)`, `P` minimal (HS Theorem 10.2.2 (1), (2)).
-- (b) Let `R` be a Noetherian domain and `I = (a₁, …, a_d)` with every `aᵢ ≠ 0`. With `Sᵢ = R[I/aᵢ]` and
-  `S̄ᵢ` its integral closure, a Krull domain by §10.2 (e), the Rees valuation rings of `I` are exactly the
-  localizations of the `S̄ᵢ` at the primes minimal over `aᵢS̄ᵢ`, and `(Iⁿ)‾ = ⋂ᵢ (aᵢⁿS̄ᵢ ∩ R)` for every
-  `n` (HS Theorem 10.2.2 (3), Lemma 10.2.1, Proposition 10.2.3, with the errata).
+- (a) Every ideal `I` of a Noetherian ring that lies in no minimal prime `P` with `R/P` a field (no prime
+  both minimal and maximal) has a set of Rees valuation rings, and one can be chosen inside a union of
+  sets of Rees valuation rings of the `I(R/P)`, `P` minimal (HS Theorem 10.2.2 (1), (2), corrected here:
+  the printed version claims every ideal, which fails for the zero ideal of a field).
+- (b) Let `R` be a Noetherian domain and `I = (a₁, …, a_d)` a nonzero ideal with every `aᵢ ≠ 0`. With
+  `Sᵢ = R[I/aᵢ]` and `S̄ᵢ` its integral closure, a Krull domain by §10.2 (e), the Rees valuation rings of
+  `I` are exactly the localizations of the `S̄ᵢ` at the primes minimal over `aᵢS̄ᵢ`, and
+  `(Iⁿ)‾ = ⋂ᵢ (aᵢⁿS̄ᵢ ∩ R)` for every `n` (HS Theorem 10.2.2 (3), Lemma 10.2.1, Proposition 10.2.3, with
+  the errata).
 - (c) If moreover for every `r` and every `r` primes of `R` there are `r − 1` units of `R` pairwise distinct
   modulo each of them (for instance if `R` contains an infinite field), and `I` is nonzero and proper,
   then for some `a ∈ I` the Rees valuation rings of `I` are the localizations of the integral closure of
@@ -1183,12 +1201,16 @@ intersection of the `xⁿR_P ∩ R`, irredundant. *Needs:* §§5.4, 7.4, 10.2; M
   valuation rings of `I` are the localizations of `R̄` (Noetherian by Krull–Akizuki) at its maximal
   ideals containing `I` (HS Example 10.3.2).
 
-Route. (a): the base's §1.5 reduces to domains; for `I = 0` any one discrete valuation ring between `R`
-and `K` serves. (b): `IⁿS̄ᵢ = aᵢⁿS̄ᵢ`; `(Iⁿ)‾ = ⋂ᵢ aᵢⁿS̄ᵢ ∩ R` by §7.5 (b) and §5.5; the primary
-decomposition of `aᵢⁿS̄ᵢ` in the Krull domain `S̄ᵢ` (§10.2 (b)) gives the valuations; irredundancy over
-`R̄` uses Lemma 10.2.1 and descends to `R` by Proposition 10.2.3. (c): choose `a` with `aVᵢ = IVᵢ` for all
-Rees valuation rings (HS Lemma 6.3.3). (d): (b) with `R̄` a Dedekind semilocal ring. *Needs:* §§5.5,
-7.5, 10.2, 12.1; base §1.5; Tau Ceti `TauCeti.IsIntegralClosure.isNoetherianRing`.
+Route. (a): by the base's §1.5, `(Iⁿ)‾` is the intersection of the preimages of the `(Iⁿ(R/P))‾`, `P`
+minimal, so the union of sets for the `I(R/P)` satisfies the defining equality and a minimal subfamily is
+a set for `I`. In the domain `R/P`: the unit ideal takes the empty set; when `R/P` is not a field, the zero
+ideal takes any one discrete valuation ring between `R/P` and `κ(P)` (§7.1 (c)) and a nonzero proper
+ideal takes (b); the hypothesis excludes the zero ideal of a field. (b): `IⁿS̄ᵢ = aᵢⁿS̄ᵢ`;
+`(Iⁿ)‾ = ⋂ᵢ aᵢⁿS̄ᵢ ∩ R` by §7.5 (b) and §5.5; the primary decomposition of `aᵢⁿS̄ᵢ` in the Krull domain
+`S̄ᵢ` (§10.2 (b)) gives the valuations; irredundancy over `R̄` uses Lemma 10.2.1 and descends to `R` by
+Proposition 10.2.3. (c): choose `a` with `aVᵢ = IVᵢ` for all Rees valuation rings (HS Lemma 6.3.3). (d): (b)
+with `R̄` a Dedekind semilocal ring. *Needs:* §§5.5, 7.1, 7.5, 10.2, 12.1; base §1.5; Tau Ceti
+`TauCeti.IsIntegralClosure.isNoetherianRing`.
 
 **Checks.**
 
@@ -1198,6 +1220,11 @@ Rees valuation rings (HS Lemma 6.3.3). (d): (b) with `R̄` a Dedekind semilocal 
   is `(x)`, giving `ord_{(x, y)}`; in the normal chart `R[I/(xy)] = k[x/y, y]`, `xy = (x/y)·y²` has the
   minimal primes `(x/y)` and `(y)`, giving `ord_x` and `ord_{(x, y)}`. So the Rees valuations are `ord_x`
   and `ord_{(x, y)}`.
+- The hypothesis of (a) is needed. For `R = k` a field and `I = 0` no discrete valuation ring lies between
+  `k` and `k` (§7.1), and the empty family gives `R ≠ 0 = (I¹)‾`; likewise `I = (ε)` in `k[ε]/(ε²)`, where
+  `(Iⁿ)‾ = (ε)` for `n ≥ 1`. In general, if `I ⊆ P` with `P` minimal and maximal, an `x` in all other
+  minimal primes but not in `P` lies in `φᵢ⁻¹(IVᵢ)` for every candidate `Vᵢ` (each lies over another
+  minimal prime) but not in `Ī ⊆ P`.
 
 ### 12.3 The asymptotic Samuel function through Rees valuations
 
@@ -1226,13 +1253,14 @@ Mathlib `associatedPrimes`.
 - For an `m`-primary ideal of a local ring every centre is `m`, and the union is `{m}`.
 - For `I = (x², xy)` in `k[x, y]`: `(Iⁿ)‾ = xⁿ(x, y)ⁿ`, with associated primes `(x)` and `(x, y)`, the
   centres of `ord_x` and `ord_{(x, y)}`.
-- `I` in a minimal prime is excluded: for `I = 0` in a domain, `Ass(R/0̄) = {0}`, while a discrete
-  valuation ring serving as Rees valuation ring has a nonzero centre.
+- `I` in a minimal prime is excluded: for `I = 0` in a domain that is not a field, `Ass(R/0̄) = {0}`,
+  while a discrete valuation ring serving as Rees valuation ring has a nonzero centre.
 
 ### 12.5 Ratliff's theorems and the dimension formula
 
-An ideal generated by `n` elements is a *parameter ideal* when its height is at least `n` (then exactly
-`n`). Prove:
+An ideal generated by `n` elements is a *parameter ideal* when its height is at least `n` (then, in a
+Noetherian ring, exactly `n` when the ideal is proper, by Krull's height theorem, Mathlib's
+`Ideal.height_le_spanFinrank`; the unit ideal has height `∞`). Prove:
 
 - (a) (Ratliff) if `R` is a locally formally equidimensional Noetherian ring and `(x₁, …, xₙ)` is a
   parameter ideal, then `((x₁, …, x_{n−1})ᵐ)‾ : xₙ = ((x₁, …, x_{n−1})ᵐ)‾` for every `m ≥ 1`, and every
@@ -1242,7 +1270,8 @@ An ideal generated by `n` elements is a *parameter ideal* when its height is at 
   Noetherian ring, `⋂ₙ (Iⁿ)‾ = ⋂ {P minimal : I + P ≠ R}`, HS Exercise 5.15);
 - (c) (Ratliff's dimension formula theorem) for a Noetherian domain the following are equivalent: it is
   universally catenary; it satisfies the dimension formula; it is locally formally equidimensional
-  (HS Theorem B.5.1);
+  (HS Theorem B.5.1); when they hold, every localization of a finitely generated algebra over it that is
+  a domain satisfies them (HS Lemma B.3.4 in full);
 - (d) a formally equidimensional Noetherian local ring is locally formally equidimensional, hence
   universally catenary, and every localization of a finitely generated algebra over it that is a domain
   satisfies the dimension formula (HS Theorem B.5.2);
@@ -1261,8 +1290,9 @@ minimal prime `q` of `R̂` with `dim R̂/q < dim R` and elements `x₁, …, x_j
 modulo `q`; Lemma 5.4.4 makes `m` associated to `(Iⁿ)‾`. (c): (1) ⇒ (2) is §8.1 (a); (3) ⇒ (1) is §10.3
 (g); (2) ⇒ (3) by (b): a prime `q` associated to `(Iⁿ)‾`, `I` a parameter ideal, is the contraction of a
 height-one prime `Q` of the Krull domain `S′` of §6.5 (§10.2 (e), (b)), with `ht(Q ∩ S) = ht Q` by §10.1
-(f), and the dimension formula bounds `ht q ≤ ht I`. (d): (c) applied to the localizations of the complete
-domains `R̂/q`, and descent of equidimensionality along the flat `R_P → (R̂_Q)^` (§10.3 (d)). (e): (d) and
+(f), and the dimension formula bounds `ht q ≤ ht I`; for the last clause, a localization of a finitely
+generated algebra over a universally catenary ring is universally catenary. (d): (c) applied to the
+localizations of the complete domains `R̂/q`, and descent of equidimensionality along the flat `R_P → (R̂_Q)^` (§10.3 (d)). (e): (d) and
 §10.3 (f), `R(X)` being a localization of `R[X]`. (f): reduce to a domain; by (d) `R[It, t⁻¹]` is catenary
 of dimension `dim R + 1` (§8.2), and minimal primes over `t⁻¹` have height one. *Needs:* §§5.5, 6.3, 6.5,
 8.1, 8.2, 9.5, 10.1–10.3; base §§1.5, 1.6; SchemeAndStackFoundations §§0.17, 0.20, 4.13; Tau Ceti
@@ -1434,7 +1464,7 @@ Layers 5–11; base §§1.5, 1.6; ClassicalAdicEtaleCohomology §5.3; SchemeAndS
 0.17, 0.20, 4.13; Tau Ceti completion, Krull–Akizuki; Mathlib `IsDiscreteValuationRing`,
 `associatedPrimes`.
 
-## Layer 13: multiplicity and integral closure
+## Layer 13: the multiplicity theorems of Rees and Böger
 
 Throughout, `(R, m)` is a Noetherian local ring of dimension `d` and multiplicities are those of the
 Conventions.
