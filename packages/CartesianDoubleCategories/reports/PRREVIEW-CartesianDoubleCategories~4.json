@@ -1,0 +1,16 @@
+{
+ "review": {
+  "status": "accepted",
+  "reviewer": "independent-review-PRREVIEW-CartesianDoubleCategories~4",
+  "head": "fb6619804c729ae61600ffe43b961991d1e9d611",
+  "pr": 3573,
+  "folder": "CartesianDoubleCategories",
+  "date": "2026-12-07",
+  "findings": 0,
+  "blocking": 0,
+  "corrections": 1,
+  "format_notes": 2,
+  "notes": "incremental re-review of 21 changed lines since f18aaa2. Checked: the three changed README passages (names list in the Conventions against the 26 declarations of Suggested.lean; the comparison with Lambert's monicity condition in 2.4, computed in spans and read at La22 Definition 4.8, Lemma 4.6, Proposition 4.7; the 3.3 sentence against the proof of La26 Lemma 7.1); the previous report had no finding and its C01, N01, N02 are repaired; of the seeded sample only 2.4 falls in a changed passage; pull request text against the head (Equipments is now on main: one small correction); automatic checks all passed; dependency check 0 problems; elaboration of Suggested.lean gives six sorry warnings only; nothing changed outside the folder.",
+  "text": "8441daec33f67cc9"
+ }
+}
