@@ -1,0 +1,16 @@
+{
+ "review": {
+  "status": "accepted",
+  "reviewer": "independent-review-PRREVIEW-VectorBundlesAndIsocrystalsPartII~4",
+  "head": "a7a9df2557fb0928ac5ad52b63116c73e407ce9c",
+  "pr": 4656,
+  "folder": "VectorBundlesAndIsocrystalsPartII",
+  "date": "2026-12-07",
+  "findings": 0,
+  "blocking": 0,
+  "corrections": 2,
+  "format_notes": 2,
+  "notes": "review of the change against main: 46 changed lines since ffd6ddd. The change renumbers citations of PadicPeriodRings; every renumbered citation was read against PadicPeriodRings at this head and supplies the cited fact. No statement, layer or Lean declaration changes; layers and items compared with the merge base, none removed. Sampled targets 0.2, 0.9, 2.7 fall in changed passages through their Needs lines only; 4 source locators re-read. Automatic checks all passed; depcheck 0 problems; Suggested.lean elaborates with sorry as the only warning. Small corrections: idle citations of PadicPeriodRings 6.1-6.3, and the description's narrowing sentence. Acceptance conditional on the declared gap G-HOM, unchanged.",
+  "text": "65094732847e088f"
+ }
+}
