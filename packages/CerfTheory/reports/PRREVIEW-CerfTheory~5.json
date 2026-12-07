@@ -1,0 +1,16 @@
+{
+ "review": {
+  "status": "needs_changes",
+  "reviewer": "independent-review-PRREVIEW-CerfTheory~5",
+  "head": "923853ad1ba2bcd85418a32a88fdada4cd9af91f",
+  "pr": 3782,
+  "folder": "CerfTheory",
+  "date": "2026-12-07",
+  "findings": 1,
+  "blocking": 1,
+  "corrections": 1,
+  "format_notes": 1,
+  "notes": "incremental re-review of 126 changed lines since 51b3a74. Checked: each of the previous findings R01-R04 and corrections C01-C03 against the head (all repaired, values recomputed: annulus path for 2.7, dimension counts and the finger move for 3.3, the affine rescaling r_s for 5.1, the convexity Check of 1.2); the changed passages of Conventions 10, 2.7, 3.2a, 3.3, 3.4, 3.5, 5.1, 5.2; Cerf 1970 Ch. I 3.1 property 3 (p. 24) and Laudenbach 2014 1.5 read at their locators; the pinned flow declarations (boundaryless only) and DifferentialGeometry Layer 3 on main, which give the one finding (2.7's flow on a manifold with boundary has no provider); pull request text (one small correction). Automatic checks all passed; depcheck 0 problems; Suggested.lean unchanged and elaborates with 5 sorry warnings only. Milnor, Gompf-Stipsicz and Cerf 1968 are paywalled and were not read.",
+  "text": "17e17d1b29019f49"
+ }
+}
