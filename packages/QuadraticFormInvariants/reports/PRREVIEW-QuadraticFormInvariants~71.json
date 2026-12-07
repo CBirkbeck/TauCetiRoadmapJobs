@@ -1,0 +1,16 @@
+{
+ "review": {
+  "status": "accepted",
+  "reviewer": "independent-review-PRREVIEW-QuadraticFormInvariants~71",
+  "head": "1218a13878fadb4ff25ab4073eb996640a4be6af",
+  "pr": 4172,
+  "folder": "QuadraticFormInvariants",
+  "date": "2026-12-07",
+  "findings": 0,
+  "blocking": 0,
+  "corrections": 1,
+  "format_notes": 0,
+  "notes": "review of the change against main: 16 changed lines since f141f54. Checked the three changed passages (the build guide, the new paragraph after 6C's Needs line, the Layer 6 Dependencies) and the passages they cite (6C item 13 and the symbol, 6E Milestones 1 and 2 and the cup compatibility, 7C's local identification, the Layer 7 Dependencies). The 6C-7C cycle is broken, and the pinned Tau Ceti proves hilbertSymbol_eq_cohomological through the cup-norm theorem (LocalSymbol.lean, CupNorm.lean). Seeded sample in the affected text: The symbol, The classical construction, Milestone 1 and Compatibility with the cup product (EKM Fact 98.13(3),(4) p. 391 and Example 99.5 p. 395 verified), and Milestone 2. The other eight sample targets lie in untouched, unaffected layers. Adversarial table: 11 rows with computed values, plus 5 sample rows. Worker gate passes; depcheck 0 problems; Suggested.lean elaborates with no output; no change outside the pull request's folders. One small correction: no stated order against the IntegralLattices pull request, which conflicts in this README. The previous review had no finding.",
+  "text": "9770ceebed777310"
+ }
+}
