@@ -1,0 +1,16 @@
+{
+ "review": {
+  "status": "accepted",
+  "reviewer": "independent-review-PRREVIEW-AnalysisOfCovariance~1",
+  "head": "0c38d174964f4c59fb75069007c2aaac38605b4e",
+  "pr": 4354,
+  "folder": "AnalysisOfCovariance",
+  "date": "2026-12-07",
+  "findings": 0,
+  "blocking": 0,
+  "corrections": 2,
+  "format_notes": 3,
+  "notes": "Full review. Seeded sample 1.1-1.5, 2.1, 3.1-3.4: all ten verified; 27 locators read in Oehlert (author's free edition) and Gregory's slides (author's page, OCR); every Check and Example recomputed in exact arithmetic, Layer 1 identities on 3000 random layouts; laws reduced by hand to GaussianLinearModels 3.5/3.6. Automatic checks all passed; depcheck 0 problems; Suggested.lean elaborates with sorry as the only warning; simp probe closes no theorem; 29 signatures compared with the README. 20 Mathlib and 9 Tau Ceti declarations opened at the pin; 10 outside-formalisation credits found at their commits. One source misprint recorded. Two small corrections (uncited GaussianLinearModels 4.1/1.4 facts; sigma = 0 in 3.4), three format notes.",
+  "text": "e63b2812fc092e22"
+ }
+}
