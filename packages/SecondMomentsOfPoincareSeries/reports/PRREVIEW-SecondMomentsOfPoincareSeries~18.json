@@ -1,0 +1,28 @@
+{
+ "review": {
+  "status": "accepted",
+  "reviewer": "independent-review-PRREVIEW-SecondMomentsOfPoincareSeries~18",
+  "head": "803f4cc6e124c8af00f8f2d700d3b9bd89753341",
+  "pr": 3533,
+  "folder": "ShortGRH/SecondMomentsOfPoincareSeries",
+  "date": "2026-12-07",
+  "findings": 0,
+  "blocking": 0,
+  "corrections": 1,
+  "format_notes": 1,
+  "notes": "incremental re-review of 14 changed lines since 619b15a. Checked: the three repairs (2.2 locators against OneSidedPrimeSumBoundsAndAdmissibleData 3.3 (b) and the proof route of 5.4; the conjugates in the route of 4.3 (b) against HolomorphicDiscreteSeriesOfUnitaryGroups 2.3; the standard reading of 4.3 against AdelicAlgebraicGroups 4.2 on main), all repaired with no new problem; Tau Ceti denseRange_algebraMap at the pin; record against the merge base (no heading changed); depcheck 0 problems; worker's automatic checks all passed; Suggested.lean elaborates with no message and is unchanged; title and description read against the folder's change (one small correction: the description names no change to this roadmap). No seeded-sample target lies in a changed passage; [ShortProof] not readable. One format note carried on untouched text.",
+  "text": "044e38096c2dc2d1",
+  "carried": {
+   "from": "803f4cc6e124c8af00f8f2d700d3b9bd89753341",
+   "head": "803f4cc6e124c8af00f8f2d700d3b9bd89753341",
+   "findings": 1,
+   "lines": 0,
+   "folders": [],
+   "corrections": true
+  },
+  "rewrote": {
+   "from": "5184e12cc5706a2d",
+   "to": "2ebaf44064debb67"
+  }
+ }
+}
