@@ -1,0 +1,16 @@
+{
+ "review": {
+  "status": "accepted",
+  "reviewer": "independent-review-PRREVIEW-ClassFieldTheory~67",
+  "head": "1218a13878fadb4ff25ab4073eb996640a4be6af",
+  "pr": 4172,
+  "folder": "ClassFieldTheory",
+  "date": "2026-12-07",
+  "findings": 0,
+  "blocking": 0,
+  "corrections": 0,
+  "format_notes": 2,
+  "notes": "review of the change against main: 4 changed lines since f141f54. Checked: the split of the 8.1 Prerequisites paragraph, which removes the FunctionFieldArithmetic §4.2 consumer pointer from the needs and so breaks the 8.1 -> FFA §4.2 -> Layer 8 cycle, with no statement changed; the five Milne locators of 8.1 (ADT I §2 fn 6 p. 26; CFT III Thm 5.1 p. 115, I Cor 1.2(b) p. 20, I Cor 1.5 p. 22, III Thm 3.5 p. 108) against the text; adversarial rows for the 8.1 openness claims and the two Layer 8 headline theorems; FunctionFieldArithmetic §4.2 on main and at the open heads; dependency check (51 roadmaps, 247 edges, 0 problems); lake env lean on Suggested.lean (ten sorry warnings only); the merge-base comparison (no layer, heading or declaration removed); no change outside the pull request's folders; the pull request's text. The previous review's two untouched-text format notes are not repaired and are carried over; neither blocks.",
+  "text": "03593ca3680587e6"
+ }
+}
