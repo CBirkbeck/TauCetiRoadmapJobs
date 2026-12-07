@@ -1,0 +1,16 @@
+{
+ "review": {
+  "status": "accepted",
+  "reviewer": "independent-review-PRREVIEW-ChevalleyGroups~8",
+  "head": "1218a13878fadb4ff25ab4073eb996640a4be6af",
+  "pr": 4172,
+  "folder": "ChevalleyGroups",
+  "date": "2026-12-07",
+  "findings": 0,
+  "blocking": 0,
+  "corrections": 2,
+  "format_notes": 1,
+  "notes": "review of the change against main: 6 changed lines since f141f54. Checked the re-pointed citations of 2.9 (ReductiveGroups 9B.1, the split-reductive certification) and 7.1 (9B.9, special isogenies, same exponent convention) against ReductiveGroups at this head; the affected passages 4.1-4.4 citing 9B.1; the other bare 9B citations (C02); the simple-connectivity clause of 2.9, which no named section states (C01, older than the change). Seeded targets 2.9 and 7.1 carry no source locator. Automatic checks all passed; supplier-order check 51 roadmaps, 248 edges, 0 problems; Suggested.lean (unchanged) elaborates with 10 sorry warnings and no error; no layer or item removed; five other open pull requests carry the same three lines and merge cleanly.",
+  "text": "03593ca3680587e6"
+ }
+}
