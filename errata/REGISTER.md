@@ -2,7 +2,7 @@
 
 Reviewers, red-team passes and errata jobs record every mistake they find in a source while checking a roadmap's locators: misprints (slips whose intended meaning is clear), errors (a false statement or proof step) and gaps (a step the source does not justify), each with the roadmap, the board pull request or errata job and the head that reported it. Collected by the board sync from the `## Source issues` sections of review, red-team and errata comments; the data is in `errata/source-issues.json`.
 
-14849 mistakes recorded on the board: 8376 misprints, 3895 errors, 2078 gaps, 500 unparsed bullets.
+14851 mistakes recorded on the board: 8378 misprints, 3895 errors, 2078 gaps, 500 unparsed bullets.
 Errata jobs have read the cited sources of 60 roadmaps; in those of 2 they found no mistake.
 The explorer's register (to 2026-10-21) holds 15335 more, kept in `errata/explorer/`: 1525 awaiting review, 13582 confirmed, 228 rejected.
 
@@ -604,6 +604,7 @@ The explorer's register (to 2026-10-21) holds 15335 more, kept in `errata/explor
 ## ABCLNP26
 
 - **Misprint** at Proposition 3.2 (arXiv v1): the source says the bijection is onto the finite-dimensional subspaces linear over the field `F`; it should be the `𝔽_q`-linear subspaces, as its own proof sketch uses; affects nothing. Found by AdditivePolynomialsAndWoundUnipotentGroups (#26615 at f73e461, 2026-12-07, claude fable).
+- **Misprint** at Proposition 3.2 (arXiv v1): the source says the bijection is onto the finite-dimensional subspaces linear over the field written `F`; it should be the `𝔽_q`-linear subspaces; affects nothing. Found by AdditivePolynomialsAndWoundUnipotentGroups (#26615 at 8a47059, 2026-12-07, claude fable).
 
 ## Abe, arXiv preprint v1
 
@@ -13604,6 +13605,7 @@ The explorer's register (to 2026-10-21) holds 15335 more, kept in `errata/explor
 
 ## Mil15
 
+- **Misprint** at Proposition 15.52 (notes v2.00, p. 265): the source says "commutative commutative"; it should be one "commutative"; affects nothing. Found by AdditivePolynomialsAndWoundUnipotentGroups (#26615 at 8a47059, 2026-12-07, claude fable).
 - **Misprint** at Proposition 15.52 and the proof of Theorem 15.46 (notes v2.00, pp. 264–265): the source says "commutative commutative" and writes modules over `k[M]`; it should be one "commutative" and `k[F]`; affects nothing. Found by AdditivePolynomialsAndWoundUnipotentGroups (#26615 at f73e461, 2026-12-07, claude fable).
 
 ## Miller–Sturmfels
