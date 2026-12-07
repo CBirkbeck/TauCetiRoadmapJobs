@@ -1,0 +1,30 @@
+{
+ "review": {
+  "status": "accepted",
+  "reviewer": "independent-review-PRREVIEW-AutomorphicGaloisRepresentationsPartII~6",
+  "head": "dcf512e3826f2df6185da8e9178733f631f82cd9",
+  "pr": 3925,
+  "folder": "AutomorphicGaloisRepresentationsPartII",
+  "date": "2026-12-07",
+  "findings": 0,
+  "blocking": 0,
+  "corrections": 1,
+  "format_notes": 2,
+  "notes": "incremental re-review of 4 changed lines since 4fe18be: the two repaired Needs lines (AG2.6.2 now needs AG2.2.1, Hodge multiset recomputed for m=3, section graph of 144 headings has no cycle; AG2.1b.1 cites SmoothRepresentationsOfLocalGroups SR.0d.1, resolved on main, Ext opened in pinned Mathlib); the title and description checked sentence by sentence against the head, main and the head of #4172 (per-layer counts, 20 places, 46 citing roadmaps, the five moves); previous corrections C01-C04 repaired, C05/N01/N02 carried on untouched text. The seeded sample lies outside the changed passages. Automatic checks all pass; depcheck 0 problems; Suggested.lean elaborates with sorry warnings only.",
+  "text": "b2dfcf732f3538d8",
+  "carried": {
+   "from": "dcf512e3826f2df6185da8e9178733f631f82cd9",
+   "head": "b96dc83343c549e1eb2ba53c7c9230e75127ebad",
+   "findings": 1,
+   "lines": 2,
+   "folders": [
+    "AutomorphicGaloisRepresentationsPartII"
+   ],
+   "corrections": true
+  },
+  "rewrote": {
+   "from": "11ebf8251da25fa7",
+   "to": "b2dfcf732f3538d8"
+  }
+ }
+}
