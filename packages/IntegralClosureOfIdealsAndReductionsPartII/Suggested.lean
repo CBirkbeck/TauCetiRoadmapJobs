@@ -261,11 +261,10 @@ theorem IsReesValuationSet.div_le_asymptoticSamuelFunction_iff [IsNoetherianRing
     (p : ℝ≥0∞) / q ≤ asymptoticSamuelFunction I x ↔ ∀ v ∈ S, ∃ a ∈ I ^ p, v x ^ q ≤ v a := by
   sorry
 
-/-- **Rees.** For an ideal of a Noetherian ring in no minimal prime, the asymptotic Samuel function
-takes only nonnegative rational values and `∞` (README §12.3; Huneke–Swanson, after
-Definition 6.9.3, and Lemma 10.1.5). -/
-theorem asymptoticSamuelFunction_eq_top_or_exists_div [IsNoetherianRing R] (I : Ideal R)
-    (hI : ∀ P ∈ minimalPrimes R, ¬ I ≤ P) (x : R) :
+/-- **Rees.** For every ideal of a Noetherian ring, the asymptotic Samuel function takes only
+nonnegative rational values and `∞`: modulo each minimal prime it is computed by Rees valuations
+or is `0` or `∞` (README §12.3; Huneke–Swanson, after Definition 6.9.3, and Lemma 10.1.5). -/
+theorem asymptoticSamuelFunction_eq_top_or_exists_div [IsNoetherianRing R] (I : Ideal R) (x : R) :
     asymptoticSamuelFunction I x = ⊤ ∨
       ∃ p q : ℕ, 0 < q ∧ asymptoticSamuelFunction I x = (p : ℝ≥0∞) / q := by
   sorry

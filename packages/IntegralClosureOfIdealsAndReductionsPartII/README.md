@@ -284,7 +284,11 @@ coefficient of `tⁿ` lies in `(Jⁿ)‾` for every `n`. Consequently: each `(J�
 `S`; `(J⁰)‾` is the integral closure `C` of `R` in `S`; `(Jᵐ)‾·(Jⁿ)‾ ⊆ (Jᵐ⁺ⁿ)‾`, so each `(Jⁿ)‾` is a
 `C`-submodule; `J ⊆ J̄` and `(J̄)‾ = J̄`. Special cases: for `S = R` and `J = I` this is the base's §1.4;
 when `J` is an ideal of `S`, `Jⁱ` is the ideal power for `i ≥ 1` and `J̄` is the closure of the ideal
-`J` in `S`, the closure that TorsionCohomologyInfrastructure §0.7 uses for `J = IS`; for a domain `R`
+`J` in `S`; for `J` the image of an ideal `I` of `R` (so that `Jⁱ` is the image of `Iⁱ`), `J̄` is the
+closure that TorsionCohomologyInfrastructure §0.7 uses, with coefficients in the `Iⁱ`, and when `S` is
+integral over `R` it is the closure `(IS)‾` of the ideal `IS`: then `S[ISt]`, generated over `R[Jt]` by
+`S`, is integral over `R[Jt]`, so the two have the same closure in `S[t]`, and the criterion above,
+over `R` and over `S`, gives `(Jⁿ)‾ = ((IS)ⁿ)‾` for every `n`; for a domain `R`
 and an `R`-submodule `J` of `K = Frac R`, with no bound on denominators, `J̄` is the affine case of
 Lipman's completion (Lipman, §5, Definition (5.1)). Route: the base's §1.4 argument with `S[t]` for
 `R[t]`: the `R`-algebra map `t ↦ tY` and Mathlib's `Polynomial.isIntegral_iff_isIntegral_coeff` make
@@ -299,6 +303,9 @@ equation of `fₙ` over `Jⁿ`. *Needs:* base §1.4; Tau Ceti `TauCeti.coeffSuba
   `2s` over `ℤ`, so `J̄ = ℤ·(1/2) = J`, although `J ⊄ R`.
 - For `J` an ideal of `S`, `J̄` contains elements outside `J`: `S = k[x, y]`, `R = k`, `J = (x², y²)`,
   `xy ∈ J̄`.
+- The closure of the image of `I` and that of `IS` differ when `S` is not integral over `R`: for
+  `R = k`, `S = k[x]` and `I = R`, the image `J = k` has `J̄ = k`, the integral closure of `k` in
+  `k[x]`, while `(IS)‾ = k[x]`.
 
 ### 6.3 Extended and multi-Rees algebras
 
@@ -521,8 +528,8 @@ finitely generated `J ⊆ IV`. *Needs:* §§5.1, 5.4; Mathlib `ValuationRing`, `
   `IV ∩ R` over all valuation rings `V` between `R` and `K` (HS Proposition 6.8.2).
 - (b) For every ring `R`, ideal `I` and `r ∈ R`, the following are equivalent: `r ∈ Ī`; `φ(r) ∈ φ(I)V`
   for every ring map `φ` from `R` to a valuation ring `V`; for every minimal prime `P` and every
-  valuation ring `V` between `R/P` and `κ(P)`, the image of `r` lies in `IV` (HS Theorem 6.8.3 (1) ⇔ (2),
-  and the form with all ring maps, proved here). The equivalence of the first two conditions, with `V`
+  valuation ring `V` between `R/P` and `κ(P)`, the image of `r` lies in `IV` (the first and third
+  conditions are HS Theorem 6.8.3 (1) and (2); the second, with all ring maps, is proved here). The equivalence of the first two conditions, with `V`
   ranging over the valuation rings in the universe of `R` (which contains every `κ(P)`), is
   `mem_idealIntegralClosure_iff_forall_valuationRing`.
 - (c) If `R` is Noetherian, it suffices in (b) to take, for each minimal prime `P`, the Noetherian
@@ -598,7 +605,7 @@ conversely compare values on discrete valuation rings. (e): choose `c = d + e` w
 minimal primes not containing `I` and `e` killing a power of the intersection of the others; conversely
 `v(c) ≥ m(v(I) − v(r))` for infinitely many `m`. (f): `a/b` in every Noetherian valuation ring
 containing `R` means `a ∈ (b)‾` by §7.3 (c), and an equation of `a` over `(b)` divided by `bⁿ` is an
-equation of `a/b` over `R`. *Needs:* §§5.2, 7.1–7.4; base §1.5; Mathlib
+equation of `a/b` over `R`. *Needs:* §§5.2, 7.1–7.4; base §§1.1, 1.5; Mathlib
 `associatedPrimes`, `iInf_valuationSubring_superset`.
 
 **Checks.**
@@ -628,7 +635,7 @@ large `m` (base §1.3); conversely compare with discrete valuations and apply §
   exceed `ord_I`, and `x ∈ (I^c)‾` only for `c = 0`.
 - Without the Noetherian hypothesis `v̄_I` can be irrational: in the monoid algebra `ℤ[X^{ℝ≥0}]` with
   `I = (X)`, `ord_I(X^λ) = ⌊λ⌋` and `v̄_I(X^λ) = λ` (Lejeune-Jalabert–Teissier, Exemple 0.2.4).
-  For Noetherian rings the values are rational (§12.3).
+  For Noetherian rings the values are rational or `∞` (§12.3).
 - A nilpotent `x` has `v̄_I(x) = ∞` and lies in every `(I^c)‾`; for proper `I`, `v̄_I(x⁰) = v̄_I(1) = 0`,
   since `ord_I(1) = 0`, so the power law is stated for `k ≥ 1`.
 
@@ -995,7 +1002,7 @@ which is finite over `R̂_red`
 because complete local domains are Japanese (SchemeAndStackFoundations §0.20,
 `Ring.IsJapanese.of_complete_local`). (c): choose `x ∈ Q` outside the other primes over `Q ∩ R` (finitely
 many by (b)) and `C = R[x]`. (d): (c) and Krull–Akizuki. (e): HS's argument with the conductor of the
-module-finite `C` of (c). (f): HS's argument with incomparability and (b). *Needs:* §§5.4, 5.5, 8.1;
+module-finite `C` of (c). (f): HS's argument with incomparability and (b). *Needs:* §§5.2, 5.4, 5.5, 8.1;
 base §1.6; SchemeAndStackFoundations §0.20; Tau Ceti `AdicCompletion.faithfullyFlat_of_isLocalRing`,
 `TauCeti.IsIntegralClosure.isNoetherianRing`; Mathlib `Ideal.IsPrime.comap`,
 `Ideal.exists_ideal_over_prime_of_isIntegral`, `IsLocalRing.depth`.
@@ -1311,8 +1318,13 @@ a set for `I`. In the domain `R/P`: the unit ideal takes the empty set; when `R/
 ideal takes any one discrete valuation ring between `R/P` and `κ(P)` (§7.1 (c)) and a nonzero proper
 ideal takes (b); the hypothesis excludes the zero ideal of a field. (b): `IⁿS̄ᵢ = aᵢⁿS̄ᵢ`;
 `(Iⁿ)‾ = ⋂ᵢ aᵢⁿS̄ᵢ ∩ R` by §7.5 (b) and §5.5; the primary decomposition of `aᵢⁿS̄ᵢ` in the Krull domain
-`S̄ᵢ` (§10.2 (b)) gives the valuations; irredundancy over `R̄` uses Lemma 10.2.1 and descends to `R` by
-Proposition 10.2.3. (c): choose `a` with `aVᵢ = IVᵢ` for all Rees valuation rings (HS Lemma 6.3.3). (d): (b)
+`S̄ᵢ` (§10.2 (b)) gives the valuations; irredundancy over `R̄` uses that a discrete valuation ring `V`
+that is a localization of `S̄ⱼ` at a prime containing `aⱼ` and has `aᵢV = IV` is a localization of `S̄ᵢ`
+at a height-one prime containing `aᵢ` (HS Lemma 10.2.1, as `R[I/aⱼ][aⱼ/aᵢ] = R[I/aᵢ][aᵢ/aⱼ]` with
+`aᵢ/aⱼ` a unit of `V`), and it descends to `R` because a family of valuation rings that is irredundant
+for the powers of `IR̄` is irredundant for those of `I` (HS Proposition 10.2.3: if `r ∈ R̄` lies in
+`IⁿV` for every member but `V₀` and not in `IⁿV₀`, then `crᵐ ∈ R` does the same at the power `mn`, for a
+nonzero `c ∈ R` with `cR[r] ⊆ R`, which exists as `R[r]` is module-finite, and `m` large). (c): choose `a` with `aVᵢ = IVᵢ` for all Rees valuation rings (HS Lemma 6.3.3). (d): (b)
 with `R̄` a Dedekind semilocal ring. *Needs:* §§5.5, 7.1, 7.5, 10.2, 12.1; base §1.5; Tau Ceti
 `TauCeti.IsIntegralClosure.isNoetherianRing`.
 
@@ -1337,19 +1349,28 @@ and `q ≥ 1` and `x ∈ R`, `v̄_I(x) ≥ p/q` exactly when, for every `i`, `v�
 `a ∈ I^p` (`IsReesValuationSet.div_le_asymptoticSamuelFunction_iff`). When `I` lies in no minimal
 prime, each `vᵢ(I)` is a positive integer and `vᵢ(I^p) = p·vᵢ(I)` is attained on `I^p` (§7.4), so this
 says that `v̄_I(x) = minᵢ vᵢ(x)/vᵢ(I)` for every `x ∈ R` (HS Lemma 10.1.5 and the display after it,
-with §7.6); consequently `v̄_I` takes values in `ℚ≥0 ∪ {∞}`
-(`asymptoticSamuelFunction_eq_top_or_exists_div`, with the Rees valuations of §12.2 (a)),
-`v̄_I(x + y) ≥ min(v̄_I(x), v̄_I(y))` and `v̄_I(xy) ≥ v̄_I(x) + v̄_I(y)`. For `I = R` the family is
-empty and `v̄_R = ∞`. Route: `v̄_I(x) ≥ p/q` exactly when `v̄_I(x^q) ≥ p` (the power law of §7.6),
-exactly when `x^q ∈ (I^p)‾` (the criterion of §7.6), which is the defining condition of the set at
-`n = p`; a minimum of finitely many elements of `ℚ≥0 ∪ {∞}` is one of them. *Needs:* §§7.4, 7.6,
-12.1, 12.2.
+with §7.6); consequently `v̄_I(x + y) ≥ min(v̄_I(x), v̄_I(y))` and `v̄_I(xy) ≥ v̄_I(x) + v̄_I(y)`.
+For `I = R` the family is empty and `v̄_R = ∞`. The formula needs `I` in no minimal prime, the
+rationality does not: for every ideal `I` of a Noetherian ring, `v̄_I` takes values in `ℚ≥0 ∪ {∞}`
+(`asymptoticSamuelFunction_eq_top_or_exists_div`; HS, after Definition 6.9.3). Route: `v̄_I(x) ≥ p/q`
+exactly when `v̄_I(x^q) ≥ p` (the power law of §7.6), exactly when `x^q ∈ (I^p)‾` (the criterion of
+§7.6), which is the defining condition of the set at `n = p`; a minimum of finitely many elements of
+`ℚ≥0 ∪ {∞}` is one of them. For the rationality, the same two steps and the base's §1.5 show that
+`v̄_I(x) ≥ p/q` exactly when `v̄_{I(R/P)}(x̄) ≥ p/q` for every minimal prime `P`, so `v̄_I(x)`, the
+supremum of the rationals below it, is the minimum of the finitely many `v̄_{I(R/P)}(x̄)` (`∞` if there
+are none). When `I ⊄ P`, the image of `I` is a nonzero ideal of the domain `R/P`, so it has Rees
+valuations (§12.2 (a)) and its value is rational or `∞` by the formula; when `I ⊆ P`, the image is `0`,
+and `v̄_0(x̄)` is `∞` for `x ∈ P` and `0` otherwise. *Needs:* §§7.4, 7.6, 12.1, 12.2; base §1.5.
 
 **Checks.**
 
 - `I = (x², xy)` in `k[x, y]`, Rees valuations `ord_x` (value `1` on `I`) and `ord_{(x, y)}` (value `2`):
   `v̄_I(x) = min(1, 1/2) = 1/2`, matching `ord_I(xⁿ) = ⌊n/2⌋`; `v̄_I(y) = min(0, 1/2) = 0`.
 - The irrational value of §7.6 occurs in a non-Noetherian ring, where this section does not apply.
+- Rationality without the hypothesis on minimal primes: in `R = k[x, y]/(xy)` with `I = (x)`, which
+  lies in the minimal prime `(x)`, the values modulo `(x)` and modulo `(y)` give `v̄_I(x) = min(∞, 1) = 1`,
+  `v̄_I(y) = min(0, ∞) = 0` and `v̄_I(x + y) = min(0, 1) = 0`; directly, `xⁿ ∈ Iⁿ ∖ Iⁿ⁺¹` gives
+  `v̄_I(x) = 1`.
 - The threshold form needs no hypothesis on minimal primes. For `I = 0` in a domain that is not a
   field and the one-element set `{v}` of §12.1's second Check, `v̄_0(x) = 0` for `x ≠ 0` (no power of
   `x` lies in `0¹`), and for `p ≥ 1` the condition `v(x^q) ≥ v(0) = ∞` fails for `x ≠ 0`; for `x = 0`
@@ -1363,7 +1384,9 @@ exactly when `x^q ∈ (I^p)‾` (the criterion of §7.6), which is the defining 
 
 For a Noetherian ring `R` and an ideal `I` in no minimal prime, the sets `Ass(R/(Iⁿ)‾)` increase with
 `n` (§7.5 (c)), and their union is the set of centres `φᵢ⁻¹(m_{Vᵢ}) = {x : vᵢ(x) > 0}` of the Rees
-valuation rings of `I`, a finite set (Ratliff; HS Discussion 10.1.3, Corollary 10.2.4):
+valuation rings of `I`, a finite set (Ratliff; HS Discussion 10.1.3, Corollary 10.2.4, stated there for
+every ideal and corrected here: for `I` in a minimal prime the union need not consist of centres, as the
+third Check shows):
 `IsReesValuationSet.setOf_mem_associatedPrimes_eq`. Route: by §12.1 (a), each
 `φᵢ⁻¹(IⁿVᵢ)` is primary to the centre of `Vᵢ`, so `(Iⁿ)‾ = ⋂ᵢ φᵢ⁻¹(IⁿVᵢ)` is a primary decomposition, and
 irredundancy for some `n` makes each centre associated (HS's argument). *Needs:* §§7.5, 12.1, 12.2;
@@ -1389,7 +1412,7 @@ Noetherian ring, exactly `n` when the ideal is proper, by Krull's height theorem
   5.4.1, Corollary 5.4.2): `mem_idealIntegralClosure_of_mul_mem_of_le_height` for the colon, with
   `n ≥ 1`, and `height_eq_of_mem_associatedPrimes_idealIntegralClosure` for the heights;
 - (b) (Ratliff) a Noetherian ring in which `(Iᵐ)‾` has no embedded primes for every parameter ideal `I`
-  and every `m ≥ 1` is locally formally equidimensional (HS Theorem 5.4.5, with Lemma 5.4.4 and, for a
+  and every `m ≥ 1` is locally formally equidimensional (HS Theorem 5.4.5, with (i) and, for a
   Noetherian ring, `⋂ₙ (Iⁿ)‾ = ⋂ {P minimal : I + P ≠ R}`, HS Exercise 5.15);
 - (c) (Ratliff's dimension formula theorem) for a Noetherian domain the following are equivalent: it is
   universally catenary; it satisfies the dimension formula; it is locally formally equidimensional
@@ -1404,7 +1427,11 @@ Noetherian ring, exactly `n` when the ideal is proper, by Krull's height theorem
   has `dim gr_I(R)/P = dim R` (HS Proposition 5.4.8);
 - (g) if `R` is a locally formally equidimensional Noetherian ring, so is `R[X]` (HS Lemma B.4.7);
 - (h) a locally formally equidimensional Noetherian ring is universally catenary, and a locally formally
-  equidimensional Noetherian domain satisfies the dimension formula (HS Theorem B.4.8).
+  equidimensional Noetherian domain satisfies the dimension formula (HS Theorem B.4.8);
+- (i) (Katz) for a Noetherian ring `R` and an ideal `I`: if `P` is associated to `Ī`, there is a minimal
+  prime `p ⊆ P` such that `P/p` is associated to the closure of `I(R/p)`; and if `p` is a minimal prime
+  and `P` a prime minimal over `I + p`, then for all large `n`, `P` is associated to every ideal `J` with
+  `Iⁿ ⊆ J ⊆ (Iⁿ)‾` (HS Lemma 5.4.4).
 
 Route. (a) (HS): localize at a prime minimal over `Jᵐ : r`, complete (base §1.6), pass to the quotients
 by minimal primes (§10.3 (a), base §1.5) and to the normalization of a complete local domain (finite,
@@ -1415,7 +1442,11 @@ condition `(S₂)` (normal Noetherian domains, SchemeAndStackFoundations §§0.1
 forces `α ∈ S̄` (HS Exercise 4.17; §10.2 (a)), and §6.5 reads `r ∈ (Jᵐ)‾`. The height statement follows by
 localizing at an associated prime. (b): if `R` is local and not formally equidimensional, choose a
 minimal prime `q` of `R̂` with `dim R̂/q < dim R` and elements `x₁, …, x_j` forming parameters both in `R` and
-modulo `q`; Lemma 5.4.4 makes `m` associated to `(Iⁿ)‾`. (c): (1) ⇒ (2) is §8.1 (a); (2) ⇒ (3) by (b): a
+modulo `q`, where `j = dim R̂/q`, and put `I = (x₁, …, x_j)`; the second claim of (i) in `R̂`, for `q` and
+the prime `mR̂` minimal over `IR̂ + q`, makes `mR̂` associated to `(Iⁿ)‾R̂` for large `n` (an ideal
+between `IⁿR̂` and `(IⁿR̂)‾`), so `m` is associated to `(Iⁿ)‾` (faithful flatness), hence minimal over
+`I` by the hypothesis, and `dim R = ht m ≤ j` by Krull's height theorem, a contradiction. (c): (1) ⇒ (2)
+is §8.1 (a); (2) ⇒ (3) by (b): a
 prime `q` associated to `(Iⁿ)‾`, `I` a parameter ideal, is the contraction of a height-one prime `Q` of the
 Krull domain `S′` of §6.5 (§10.2 (e), (b)), with `ht(Q ∩ S) = ht Q` by §10.1 (f), and the dimension formula
 bounds `ht q ≤ ht I`; (3) ⇒ (1) is (h), whose proof uses only the first two implications; for the last
@@ -1436,9 +1467,14 @@ pass to the quotients by the minimal primes of the equidimensional `R̂` (§10.3
 complete local domain. Then `R` is universally catenary (SchemeAndStackFoundations §0.21), hence so is the
 Noetherian domain `R[X]`, and (1) ⇒ (2) ⇒ (3) of (c) makes it locally formally equidimensional. (HS argue
 the case `Q = (Q ∩ R)R[X]` through the converse of §10.3 (e), which fails.) (h): (g) and §10.3 (a) give
-catenarity of every finite-type algebra, then §8.1 (a). *Needs:* §§5.5, 6.3, 6.5, 8.1, 8.2, 9.5,
-10.1–10.3; base §§1.5, 1.6; SchemeAndStackFoundations §§0.16, 0.17, 0.20, 0.21, 4.13; AdicSpacesPartIII
-§R2.10; Tau Ceti `AdicCompletion.faithfullyFlat_of_isLocalRing`, `TauCeti.Excellence.IsUniversallyCatenary`,
+catenarity of every finite-type algebra, then §8.1 (a). (i): localize at `P` (§5.2), so that `P` is the
+maximal ideal. For the first claim write `P = Ī : r`; as `r ∉ Ī`, the base's §1.5 gives a minimal prime
+`p` with the image of `r` outside the closure of `I(R/p)`, and `P/p` is the colon of that closure by the
+image of `r`. For the second, choose `k` with `P^k ⊆ I + p` and `p^k` inside the `p`-primary component of
+`0`, and `x ∉ p` with `xp^k = 0`; enlarging `k`, `x ∉ (I^k)‾` by the intersection formula quoted in (b).
+For `n ≥ k`, `P^{2nk} ⊆ (I + p)^{2n} ⊆ Iⁿ + pⁿ`, so `xP^{2nk} ⊆ J`, while `x ∉ J ⊆ (I^k)‾`: the proper ideal
+`J : x` contains a power of `P`. *Needs:* §§5.2, 5.5, 6.3, 6.5, 8.1, 8.2, 9.5, 10.1–10.3; base §§1.5,
+1.6; SchemeAndStackFoundations §§0.16, 0.17, 0.20, 0.21, 4.13; AdicSpacesPartIII §R2.10; Tau Ceti `AdicCompletion.faithfullyFlat_of_isLocalRing`, `TauCeti.Excellence.IsUniversallyCatenary`,
 `TauCeti.forall_isDomain_and_isIntegrallyClosed_iff_satisfiesSerreR_one_and_satisfiesSerreS_two`.
 
 **Checks.**
@@ -1459,17 +1495,20 @@ Let `R` be a Noetherian ring.
   `W⁻¹I` are those of `I` whose centre does not meet `W` (HS Proposition 10.4.1).
 - (b) For such an `I` and a prime `P ⊇ I`: if `ℓ(I_P) = dim R_P`, then `P` is the centre of a Rees
   valuation ring of `I`; conversely, if `R` is locally formally equidimensional and `P` is such a centre,
-  `ℓ(I_P) = dim R_P` (HS Theorem 10.4.2, stated here for `P ⊇ I`).
+  `ℓ(I_P) = dim R_P` (HS Theorem 10.4.2, corrected here to `P ⊇ I`: for `P ⊉ I` the localization `I_P`
+  is the unit ideal, of analytic spread `1`, see the first Check).
 - (c) (McAdam) For a formally equidimensional Noetherian local ring `(R, m)` and a proper ideal `I`, `m` is
-  associated to `(Iⁿ)‾` for some `n` exactly when `ℓ(I) = dim R` (HS Theorem 5.4.6):
+  associated to `(Iⁿ)‾` for some `n` exactly when `ℓ(I) = dim R` (HS Theorem 5.4.6, stated there for every
+  ideal; properness is needed, see the first Check):
   `exists_maximalIdeal_mem_associatedPrimes_iff_analyticSpread_eq`.
 - (d) (Burch) For every Noetherian local ring `(R, m)` and proper ideal `I` with `ℓ(I) = dim R`, `m` is
-  associated to `(Iⁿ)‾` for all large `n` (HS Proposition 5.4.7):
+  associated to `(Iⁿ)‾` for all large `n` (HS Proposition 5.4.7, likewise stated for every ideal):
   `exists_forall_maximalIdeal_mem_associatedPrimes_of_analyticSpread_eq`.
 
 Route. (a): localize the defining intersection (§5.2) and check irredundancy. (b): by (a) reduce to `P`
 maximal; then (d) and §12.4 give the first claim, (c) and §12.4 the converse. (c): if `m` is associated to
-some `(Iⁿ)‾`, Lemma 5.4.4 passes to `R/p`, which is formally equidimensional (§10.3 (a)); §6.3 (f) gives
+some `(Iⁿ)‾`, the first claim of §12.5 (i), for `Iⁿ`, gives a minimal prime `p` with `m/p` associated to the
+closure of `Iⁿ(R/p)`, and `R/p` is formally equidimensional (§10.3 (a)); §6.3 (f) gives
 a prime `Q` of the extended Rees algebra over `m` associated to `(t⁻ⁿS)‾`, of height one by §12.5 (a), (d),
 and the dimension formula (§12.5 (c)) forces `trdeg κ(Q) = dim R ≤ ℓ(I)`. (d): a prime `Q` of
 `R[It, t⁻¹]` over `m` whose image in `F_I` is minimal of dimension `ℓ(I)` has height one (§8.2 (a)), is
@@ -1479,7 +1518,9 @@ minimal over `t⁻¹`, hence associated to every `(t⁻ⁿS)‾`, and §6.3 (f) 
 **Checks.**
 
 - Properness is needed in (c), (d): `ℓ(R) = 1`, so for `dim R = 1` and `I = R`, `ℓ(I) = dim R` while
-  `R/(Rⁿ)‾ = 0` has no associated primes; and `P ⊇ I` is needed in (b) for the same reason.
+  `R/(Rⁿ)‾ = 0` has no associated primes; and `P ⊇ I` is needed in (b) for the same reason: in `k[x, y]`
+  with `I = (x)` and `P = (y)`, `I_P = R_P` has `ℓ(I_P) = 1 = dim R_P`, while the only Rees valuation of
+  `(x)` is `ord_x` (§12.1 (d)), with centre `(x) ≠ (y)`.
 - In `k[[x, y]]`: `I = (x)` has `ℓ = 1 < 2` and `(xⁿ)` has the single associated prime `(x)`; `I = (x², xy)`
   has `ℓ = 2` and `m` is associated to `(Iⁿ)‾ = xⁿmⁿ`.
 - Formal equidimensionality is needed in (c): in `R = k[[x, y, z]]/(xy, xz)` with `I = (x + y)`, the image
@@ -1549,9 +1590,12 @@ uses §12.2 (d), height two the dimension inequality §8.1 (b) on one of the cha
 
 **Checks.**
 
-- (c) fails in dimension three: in `k[X, Y, Z]` with `I = (X, Y)`, `J = (X, Z)`, `RV(IJ)` also contains
-  `ord_{(X, Y, Z)}`, since `v₁(X) = v₂(X) = 1 = v₁(IJ) = v₂(IJ)` would otherwise put `X` in `(IJ)‾` (HS
-  Example 10.4.6).
+- (c) fails in dimension three: in `k[X, Y, Z]` with `I = (X, Y)`, `J = (X, Z)`, `RV(I) ∪ RV(J)` consists
+  of `v₁ = ord_{(X, Y)}` and `v₂ = ord_{(X, Z)}`, and `RV(IJ)` is larger, since
+  `v₁(X) = v₂(X) = 1 = v₁(IJ) = v₂(IJ)` would otherwise put `X` in `(IJ)‾`, although `IJ ⊆ (X, Y, Z)²`.
+  The extra member is `ord_{(X, Y, Z)}`, with value `2`: `IJ = (X², XY, XZ, YZ)` is monomial, and by
+  §12.9 its Rees valuations come from the facets `a + b = 1`, `a + c = 1` and `a + b + c = 2` of its
+  Newton polyhedron, the last spanned by all four exponents (HS Example 10.4.6).
 - (b): `I = (x)`, `J = (x, y)` in `k[x, y]`: `RV(IJ) = {ord_x, ord_{(x, y)}}`, as in §12.2's Check.
 
 ### 12.9 Rees valuations of monomial ideals
@@ -1675,7 +1719,7 @@ The initial form `x*` of `x` in `gr_J(R)` has degree one; its annihilator has di
 no embedded primes, since `R[Jt, t⁻¹]` is a Noetherian normal domain (§6.5) in which the principal ideal
 `t⁻¹` has none (§10.2 (b), (c)); so `x*` is a nonzerodivisor. By induction (`R/xR` is formally
 equidimensional, §10.3 (c)) `J′ ⊆ (I′)‾`, so `J′ⁿ = I′J′ⁿ⁻¹`, and `Rx ∩ Jⁿ = xJⁿ⁻¹` lifts this to `Jⁿ = IJⁿ⁻¹`.
-*Needs:* §§5.5, 6.5, 9.3, 9.5, 10.2, 10.3, 12.5, 13.1; base §§1.5, 1.6, 3.3, 4.1;
+*Needs:* §§5.5, 6.5, 9.3, 9.5, 10.2, 10.3, 12.5, 12.10, 13.1; base §§1.5, 1.6, 3.3, 4.1;
 DeformationAndDerivedPatchingAlgebra §§3.11–3.13; PadicLocalLanglandsForGL2Qp §0.5;
 SchemeAndStackFoundations §0.20.
 
@@ -1768,8 +1812,8 @@ normalization: SchemeAndStackFoundations §§0.7a, 0.16, 0.17, 0.20, 0.21, 4.13.
 intersection theorem: LogicAndDefinabilityInNumberTheoryPartII §6.3. Gauss valuations:
 ClassicalAdicEtaleCohomology §5.3. The bound `ℓ(I) ≤ μ(I)` of HS Corollary 8.4.3 is the base's §2.3
 for the reduction `J = I`, which §9.6 cites. TorsionCohomologyInfrastructure §0.7 uses
-the closure of `IS` in a finite algebra, the case `J = IS` of §6.2, for its trace theorems, which are
-its own.
+the closure of the image of `I` in a finite algebra `S`, the case of §6.2 that for `S` integral over `R`
+is the closure of the ideal `IS`, for its trace theorems, which are its own.
 
 **Already in the library.** The integral closure of a domain (indeed of any subring of a field) is the
 intersection of the valuation rings containing it: Mathlib's `iInf_valuationSubring_superset`, so §7.5
@@ -1793,15 +1837,17 @@ all used above as stated there.
   `𝒪_X`-algebras, Lipman's completion of quasi-coherent submodules of the function field, the valuative
   criterion on schemes, Nagata finiteness on schemes, and normalized blow-ups with their universal
   property, Rees algebra description, contracted ideals, towers and base change (Lipman §§5–6;
-  Illusie–Temkin, Exposé VIII, §2.2; Ma–Schwede, Appendix A; EGA III (2.3.5)–(2.3.6); Temkin 2023,
+  Illusie–Temkin, Exposé VIII, §2.2; Ma–Schwede, Appendix A; EGA III (2.3.5)–(2.3.7); Temkin 2023,
   Corollary A.1.2). They carry the ring theory here to schemes and base change, and need normal
   homomorphisms, which nothing above uses.
 - The `j`-multiplicity and the Flenner–Manaresi criterion (HS Theorem 11.3.5): no proof is available in the
   sources (HS states it without proof), and the theory of `j`-multiplicities belongs with multiplicities of
   non-`m`-primary ideals.
-- The finiteness of integral closures of multi-Rees algebras over analytically unramified rings
-  (Kodiyalam–Verma, Theorem 1, a preprint) and the generic-rank description of the multiplicity of a
-  system of parameters.
+- The characterization of analytically unramified local rings by the finiteness of the integral
+  closure of the Rees algebra of a submodule `M` of a finitely generated free module `F` in the symmetric
+  algebra of `F`, of which multi-Rees algebras are the case `M = I₁ ⊕ ⋯ ⊕ I_r ⊆ R^r` (Kodiyalam–Verma,
+  Theorem 1, a preprint), and the generic-rank description of the multiplicity of a system of
+  parameters.
 - The Briançon–Skoda theorem, tight closure, the Lipman–Sathaye theorem and adjoint ideals; Zariski's
   theory of complete ideals in two-dimensional regular local rings; joint reductions and mixed
   multiplicities; integral closure of modules and the Buchsbaum–Rim multiplicity; algorithms; Rees
