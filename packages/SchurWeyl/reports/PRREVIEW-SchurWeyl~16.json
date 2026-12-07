@@ -1,0 +1,16 @@
+{
+ "review": {
+  "status": "needs_changes",
+  "reviewer": "independent-review-PRREVIEW-SchurWeyl~16",
+  "head": "062e583cfae7ff040f9bd4954a9387e91c81ea8e",
+  "pr": 3794,
+  "folder": "RepresentationTheory/SchurWeyl",
+  "date": "2026-12-07",
+  "findings": 4,
+  "blocking": 4,
+  "corrections": 9,
+  "format_notes": 2,
+  "notes": "review of the change against main: 1393 changed lines since 2b467e2. Checked: Layer 10 (sections 10.1-10.13), the 63 new Lean declarations, the four Layer 4 renames, the edited overview, guide, consumers, scope, contracts and references, and the pull request's description. Previous review: all five findings repaired. Seeded sample: 10.1, 10.2, 10.3, 10.10, 10.12 fall in the change; 26 locators read in ten open sources (Drensky, Lopatin 2009 and 2012, Derksen-Makam 2015 and 2016, Schofield-Van den Bergh, Chenevier, Chen, DKSW, Goldman), the paywalled primaries listed as not verifiable; the other seeded targets are in untouched text. Adversarial table: 25 rows with computed values. Findings: a false clause in 10.9 item 3 (counterexample over F_4, n = 4), a supplier not on main (CommutingMatricesAndSchursBound in 10.11), a sign error in 10.9 item 2, base change statable but not stated. Automatic checks: all passed; dependency check 0 problems; elaboration 49 sorry warnings and nothing else; one-tactic probe closes none of the 23 new theorems; no change outside the folder. One question for the human reviewers (Procesi 1976 not read).",
+  "text": "e96f548910c896ba"
+ }
+}
