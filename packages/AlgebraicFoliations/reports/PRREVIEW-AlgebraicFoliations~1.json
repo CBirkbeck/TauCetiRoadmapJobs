@@ -1,0 +1,16 @@
+{
+ "review": {
+  "status": "accepted",
+  "reviewer": "independent-review-PRREVIEW-AlgebraicFoliations~1",
+  "head": "a37228bbab35dca6010478177a42ef05650ddd67",
+  "pr": 4690,
+  "folder": "AlgebraicFoliations",
+  "date": "2026-12-07",
+  "findings": 0,
+  "blocking": 0,
+  "corrections": 1,
+  "format_notes": 1,
+  "notes": "Full review. Seeded sample of 15 targets checked against the cached texts (86 locators: Seidenberg 1966, Brown-Kuan 1972, Cascini-Spicer 2021 and 2025, Druel 2021, Araujo-Druel 2013, McQuillan 2008, Martinet 1981, Saito 1980, Cano 2004, Cano-Roche-Spivakovsky, Rebelo-Reis, Mattei-Moussu, Stacks Divisors); no README locator is flagged unverified. Adversarial pass with computed instances for every sampled target and all 9 Suggested.lean theorems. Elaboration: sorry warnings only; #check of all 12 declarations matches the README; one-tactic probe closes none. All 29 cross-roadmap citations resolved on main or at open heads; 51 library declarations opened at the pins. Dependency check: 0 problems; worker's automatic checks all passed; no change outside the folder. Small correction C01: the description omits JetSchemesAndArcSpaces (another author's open pull request) as a supplier that must merge first. Format note N01: reference entries for Cascini-Spicer 2025 (numbering) and Rebelo-Reis (year). Source issues: Brown-Kuan Example 3 error; two misprints in Cascini-Spicer 2021 section 2.3.",
+  "text": "c95d6349418d16f2"
+ }
+}
