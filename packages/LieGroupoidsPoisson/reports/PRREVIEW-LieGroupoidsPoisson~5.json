@@ -1,0 +1,16 @@
+{
+ "review": {
+  "status": "needs_changes",
+  "reviewer": "independent-review-PRREVIEW-LieGroupoidsPoisson~5",
+  "head": "cdf5b6bb4fbb486c0a606cf253b5402c9068b021",
+  "pr": 4352,
+  "folder": "LieGroupoidsPoisson",
+  "date": "2026-12-07",
+  "findings": 1,
+  "blocking": 1,
+  "corrections": 1,
+  "format_notes": 0,
+  "notes": "review of the change against main: 22 changed lines since 5bf1356. Checked: the eleven one-word substitutions (moment -> momentum) in README.md, each changed statement recomputed (cotangent-lift momentum map Coad_g nu, sign against pinned TauCeti.SmoothTwoForm.IsMomentMap / IsHamiltonianVectorField, abelian and SO(3) isotropy, Lagrangian dimension count); record comparison (8 layers, 0 headings or Lean declarations changed); HamiltonianReduction and FoliationCStarAlgebras citations resolved at this head; depcheck 50 roadmaps, 221 edges, 0 problems; lake env lean on Suggested.lean: two sorry warnings only; one-tactic probe closes neither theorem; pull-request text agrees with the head for this folder. One finding (P2): the pull request edits Completed/AnalyticToricGeometry/README.md, outside the folders it carries. One small correction on untouched text (HamiltonianSystems cited as supplier, not on main). Not verifiable: GSM 217 (Crainic-Fernandes-Marcut) pp. 388-392, publisher page refused; seeded sample targets lie outside the changed passages. Scanner hits on the dropped-name list set aside as not this change's doing.",
+  "text": "3765789137b58fcb"
+ }
+}
