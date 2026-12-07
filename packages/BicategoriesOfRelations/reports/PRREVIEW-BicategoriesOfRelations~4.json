@@ -1,0 +1,16 @@
+{
+ "review": {
+  "status": "accepted",
+  "reviewer": "independent-review-PRREVIEW-BicategoriesOfRelations~4",
+  "head": "58545a27437f9167fb6cdf3dcbde48348da78473",
+  "pr": 3574,
+  "folder": "BicategoriesOfRelations",
+  "date": "2026-12-07",
+  "findings": 0,
+  "blocking": 0,
+  "corrections": 0,
+  "format_notes": 1,
+  "notes": "incremental re-review of 113 changed lines since a9bcf2c. Checked: the previous report's small correction, three format notes and question (all answered); the five new Fong-Spivak locators read at the text (Lemma 5.3, Proposition 5.5, Corollary 5.6, Lemma 7.1, Proposition 8.3), three Carboni-Walters numbers confirmed through Fong-Spivak's citations, the rest of Carboni-Walters and Freyd-Scedrov not readable; the reworded uniqueness statement of 1.4 and Check of 5.2 recomputed; the renames IsDiscreteObject and InternalRel searched at the pins and in the other roadmaps; the pull request text against the head. Automatic checks all passed; dependency check 0 problems; Suggested.lean elaborates with 20 sorry warnings only.",
+  "text": "cf4813991ad03f4e"
+ }
+}
