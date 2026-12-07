@@ -1,0 +1,16 @@
+{
+ "review": {
+  "status": "accepted",
+  "reviewer": "independent-review-PRREVIEW-PlanarMaps~3",
+  "head": "04fcc80b6621af142ec9768112eb56c5f8b42910",
+  "pr": 4345,
+  "folder": "PlanarMaps",
+  "date": "2026-12-07",
+  "findings": 0,
+  "blocking": 0,
+  "corrections": 2,
+  "format_notes": 4,
+  "notes": "Full review of a repaired head. The previous finding (two owners of the oriented dart carrier) and its three small corrections are repaired. Seeded sample 1.1, 1.2, 1.4, 1.5, 1.6, 2.1, 2.2, 2.4, 3.1, 3.2, 3.4, 4.1, 4.3, 4.5, 4.7 checked against LGM, K, MM, JS, CS, Mz17, Bouttier-Guitter, Guitter, Chapuy, Curien and Fusy (about 80 locators); Tutte 1963 and 1979 are not open, and Mz18 and KM timed out in the sources service. Adversarial pass with computed values for every sampled target and headline: brute-force enumeration of maps with up to 3 edges, Krikun's recursion for n <= 25, the perimeter polynomials, positive-label counts, and a simulation of the Lean closure rotation on 400 labelled trees and 400 mobiles (quadrangulation, distances, root face, Janson-Stefansson label sequence). Suggested.lean elaborates with 68 sorry warnings and nothing else; one-tactic probe closes none; dependency check 0 problems; supplier citations resolved on main and at the pins. Automatic checks: the import of a roadmap module and four un-namespaced Tau Ceti names are format notes; the two roadmap names not on main are a small correction. Two small corrections and four format notes, none blocking.",
+  "text": "344a16c8cc2cd2c7"
+ }
+}
