@@ -1,0 +1,16 @@
+{
+ "review": {
+  "status": "needs_changes",
+  "reviewer": "independent-review-PRREVIEW-GraphManifolds~5",
+  "head": "c73ebb120024886465996587d73d59e8ae5db714",
+  "pr": 3772,
+  "folder": "GraphManifolds",
+  "date": "2026-12-07",
+  "findings": 2,
+  "blocking": 2,
+  "corrections": 4,
+  "format_notes": 0,
+  "notes": "Full review. Previous findings R01-R05 all repaired. Sample: 1.1, 2.4, 2.7, 2.8, 3.1, 3.2, 4.1, 4.3, 4.4, 5.1, 5.2, 5.3, 6.1, 6.3, 6.4 recomputed; 21 locators read in Hatcher, Waldhausen II, Nemethi-Szilard, Van Why, Shirane; Neumann 1981, Moser, Scott, Jankins-Neumann, Neumann-Raymond and Waldhausen I not readable. New findings: 2.4 homology identity fails over a nonorientable base (twisted I-bundle over the Klein bottle); 6.4 states Neumann's theorem for graphs with negative genera with the reduced move list the source gives for genera >= 0. Automatic checks all passed; dependency check 0 problems; Suggested.lean elaborates with five sorry warnings only; one-tactic probes close nothing.",
+  "text": "e4967749f044116a"
+ }
+}
