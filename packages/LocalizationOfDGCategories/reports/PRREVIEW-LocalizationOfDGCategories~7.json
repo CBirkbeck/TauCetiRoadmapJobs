@@ -1,0 +1,26 @@
+{
+ "review": {
+  "status": "accepted",
+  "reviewer": "independent-review-PRREVIEW-LocalizationOfDGCategories~7",
+  "head": "83847360ae5aae406de271c5f312127712604c38",
+  "pr": 3788,
+  "folder": "LocalizationOfDGCategories",
+  "date": "2026-12-07",
+  "findings": 0,
+  "blocking": 0,
+  "corrections": 3,
+  "format_notes": 2,
+  "notes": "Full review. Previous findings R01-R03, C01-C02, N01 all repaired at this head. Seeded sample of 15 targets (0.2, 0.3, 1.2, 2.4, 2.5, 3.3, 4.1, 4.2, 4.3, 5.1, 5.2, 6.2, 6.5, 6.6, 6.8): 40 locators read in Braun-Chuang-Lazarev, Toen, Drinfeld and Balmer, plus Neeman 2.1 and Benson-Iyengar-Krause Section 4; Hovey and the published Schwede-Shipley numbering not verifiable. Layer 6 (derived ends over the derived enveloping category, truncation formality, rigidity) recomputed. Automatic checks all passed; dependency check 0 problems; Suggested.lean elaborates with nine sorry warnings only; one-tactic probe closes nothing; elaborated signatures compared with the README. Three small corrections (unclear wrong-variant in the Check of 4.1, undefined equivariant terms in 6.8, an elided step in the rigidity route), two format notes, two questions for the author; sourcing of Layer 5 in nonzero degree and of 6.7-6.8 left to the human reviewers.",
+  "text": "92b90dc8a8f818f0",
+  "carried": {
+   "from": "83847360ae5aae406de271c5f312127712604c38",
+   "head": "db5c3e32205ce4a6ca03d4cef8fae41917391c28",
+   "findings": 3,
+   "lines": 31,
+   "folders": [
+    "LocalizationOfDGCategories"
+   ],
+   "corrections": true
+  }
+ }
+}
