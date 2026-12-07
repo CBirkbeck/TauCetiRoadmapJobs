@@ -1,0 +1,16 @@
+{
+ "review": {
+  "status": "accepted",
+  "reviewer": "independent-review-PRREVIEW-PadicComparisonForFunctorCohomology~18",
+  "head": "a7a9df2557fb0928ac5ad52b63116c73e407ce9c",
+  "pr": 4656,
+  "folder": "ShortGRH/PadicComparisonForFunctorCohomology",
+  "date": "2026-12-07",
+  "findings": 0,
+  "blocking": 0,
+  "corrections": 2,
+  "format_notes": 1,
+  "notes": "review of the change against main: 28 changed lines since ffd6ddd. Every changed passage is a citation of PadicPeriodRings moved to its new section numbers; each of the 14 was resolved against PadicPeriodRings at this head (sections 1.2, 1.9, 5.1, 5.2, 6.1, 7.1-7.3) and against CrystallineRepresentationsAndKisinModules 7.1, 7.2 at this head, with instances computed (adversarial table, 7 rows). Seeded sample: 8.2 falls in the change and was checked; the change adds no literature locator. No layer, section or Lean declaration removed. Automatic checks all passed; dependency check 0 problems; Suggested.lean elaborates with no output. Two small corrections (stale section titles in the Needs line of 8.3; the description does not name the other open pull request that changes this README) and one format note.",
+  "text": "65094732847e088f"
+ }
+}
