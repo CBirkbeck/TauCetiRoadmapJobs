@@ -1,0 +1,16 @@
+{
+ "review": {
+  "status": "needs_changes",
+  "reviewer": "independent-review-PRREVIEW-HorizonThermodynamicsAndUnruh~3",
+  "head": "3f703de4ba98548ac83fdba31b13533ba9410107",
+  "pr": 4384,
+  "folder": "HorizonThermodynamicsAndUnruh",
+  "date": "2026-12-07",
+  "findings": 2,
+  "blocking": 2,
+  "corrections": 2,
+  "format_notes": 2,
+  "notes": "incremental re-review of 94 changed lines since 08d909e. Previous findings: R01 partly repaired (a theorem, 1.4, is now planned, but it is not statable on TauCeti.CStarAction.IsKMSState, which needs a point-norm continuous action, and its wedge algebra, boost action, hypotheses and source are missing: R01, R02, both P2); C01 and C02 repaired; N01 partly (format note). Changed statements recomputed with degenerate cases and proved on a scratch copy (rindlerSpace_sq_sub_rindlerTime_sq and rindlerAcceleration_norm at a = 0, clausius_density at G = 0, control at kB = 0). CStarAction and IsKMSState opened at the pin; VonNeumannAlgebras V10.KMS and RelativisticQuantumFieldTheory 3.3/4.2 read on main. Suggested.lean elaborates with 15 sorry warnings only. Dependency check: 0 problems. Automatic checks all passed. Source locators: none readable legally (Unruh 1976 asked for again); listed under Not verifiable. Pull request text agrees with the head. Scope left to the human reviewers.",
+  "text": "793c1bbc53beedcd"
+ }
+}
