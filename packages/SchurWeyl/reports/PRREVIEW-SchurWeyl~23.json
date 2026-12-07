@@ -1,0 +1,26 @@
+{
+ "review": {
+  "status": "accepted",
+  "reviewer": "independent-review-PRREVIEW-SchurWeyl~23",
+  "head": "4bfc10adf72b375ce03a1d9df36c566398a92980",
+  "pr": 3794,
+  "folder": "RepresentationTheory/SchurWeyl",
+  "date": "2026-12-07",
+  "findings": 0,
+  "blocking": 0,
+  "corrections": 4,
+  "format_notes": 3,
+  "notes": "review of the change against main: 1445 changed lines since 2b467e2. Checked: the four findings of the previous review (all repaired); Layer 10 (10.1-10.13) with an adversarial table of 19 rows of computed values; the 65 new Lean declarations and four Layer 4 renames; 21 source locators read in Drensky 2007, Lopatin 2012, Lopatin 2009, Derksen-Makam 2016 and 2015 (seeded targets 10.2, 10.3, 10.7, 10.9, 10.13 checked; 10.1 and 10.6 not verifiable; the seeded targets in Layers 4, 7, 8, 9 are untouched text); cross-roadmap citations resolved on main and at open heads; merge-base comparison (nothing removed); dependency check 0 problems; elaboration of Suggested.lean with sorry the only warning; one-tactic probe (trace_conjLinear closes by a pinned Tau Ceti lemma, a small correction); the automatic checks all passed; the pull request's description agrees with the head. Procesi 1976, the most-cited source, could not be read (left to the human reviewers).",
+  "text": "9385a14c56e42fe5",
+  "carried": {
+   "from": "4bfc10adf72b375ce03a1d9df36c566398a92980",
+   "head": "87574cf1d1e5da0284038fcd4141cc057e841f1a",
+   "findings": 3,
+   "lines": 63,
+   "folders": [
+    "RepresentationTheory/SchurWeyl"
+   ],
+   "corrections": true
+  }
+ }
+}
