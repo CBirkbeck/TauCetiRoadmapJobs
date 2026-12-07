@@ -1,0 +1,16 @@
+{
+ "review": {
+  "status": "accepted",
+  "reviewer": "independent-review-PRREVIEW-AuxiliaryAlgebraAndAnalysisForThetaLifts~19",
+  "head": "0773b4c86c5a100d70cb42873b2c55054b4365bc",
+  "pr": 3533,
+  "folder": "ShortGRH/AuxiliaryAlgebraAndAnalysisForThetaLifts",
+  "date": "2026-12-07",
+  "findings": 0,
+  "blocking": 0,
+  "corrections": 0,
+  "format_notes": 2,
+  "notes": "incremental re-review of 5 changed lines since 2580282: the overview's bullet on 1.2 checked against 1.2 and against IdelicReciprocityCountsAndCyclotomicClassGroups 4.1 (5) and 4.4 at this head (class of modules, the count of trivialised cocycles and its equivalence with the vanishing of the dual Selmer group computed; 1.2 computed on Z/6 and Z/3 at l = 3); the previous review had no finding, its two format notes stand; pull request title and description read against the head (the quoted description is cut, the rest not read); automatic checks all passed; dependency check 0 problems; Suggested.lean elaborates with 12 sorry warnings only; seeded sample: only 1.2 is touched; no source locator in the changed passage.",
+  "text": "ccf954db49542ec1"
+ }
+}
