@@ -1,0 +1,16 @@
+{
+ "review": {
+  "status": "accepted",
+  "reviewer": "independent-review-PRREVIEW-ElementarySubgroupsOfChevalleyGroups~6",
+  "head": "eef0f5ef981756638fac41b11af5b48a98e0ca0e",
+  "pr": 3795,
+  "folder": "ElementarySubgroupsOfChevalleyGroups",
+  "date": "2026-12-07",
+  "findings": 0,
+  "blocking": 0,
+  "corrections": 0,
+  "format_notes": 3,
+  "notes": "incremental re-review of 19 changed lines since 9601024: the rewritten remark 2.5 (the only changed passage, and the one seeded-sample target in the change) checked against AlgebraicKTheory 5.1-5.2, ChevalleyGroups 3.6 and K2SymbolsBrauer 2.3 and Layer 13 on main, with computed instances (zero ring, F_2 with n = 3, n = 2, rank one); previous C01-C03 repaired, N01-N03 carried as format notes; title and description read against the head, nothing contradicted; automatic checks all passed, dependency check 0 problems, Suggested.lean elaborates with 32 sorry warnings only; no change outside the folder.",
+  "text": "366e358f89531f56"
+ }
+}
