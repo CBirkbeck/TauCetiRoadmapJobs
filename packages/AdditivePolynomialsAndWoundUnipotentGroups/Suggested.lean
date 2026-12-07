@@ -37,12 +37,23 @@ The headline theorems stated here are:
 * README §9.1: Oesterlé's criterion, compactness of the points over a local field of
   characteristic `p` exactly for wound groups.
 
-Every headline theorem of the README is statable at the pins and stated here. Where a quotient or
-a torus enters, the coordinate Hopf algebra is taken in the universe of the base field (Tau Ceti's
-`TauCeti.torusCommHopfAlgProperty` and `CommHopfAlgCat.grpObj` require it, and the bundled Hopf
-structure of the quotient `TauCeti.CommHopfAlgCat.coinvariants` is compared with `𝔾_a` by an
-isomorphism in that category); a finitely generated algebra over a field is a quotient of a
-polynomial ring over it, so nothing is lost.
+Every headline theorem of the README is statable at the pins and stated here. The two results that
+the README's summary names as reached along the way are intermediate results, not headline
+theorems, and are not stated here: Russell's description and classification of the forms of `𝔾_a`
+(README §§5.5–5.6), which would need the notion of a form of `𝔾_a` and the closed subgroup
+`y^(pⁿ) = ev(τ)(x)` of `𝔾_a²` as a Hopf ideal, and Conrad's structure theorem for smooth connected
+solvable groups (README §8.3), which would need properties (S′) and (W′), split and anisotropic
+tori, and the semidirect decomposition of the split part.
+
+Where a quotient or a torus enters, the coordinate Hopf algebra is taken in the universe of the
+base field (Tau Ceti's `TauCeti.torusCommHopfAlgProperty` and `CommHopfAlgCat.grpObj` require it,
+and the bundled Hopf structure of the quotient `TauCeti.CommHopfAlgCat.coinvariants` is compared
+with `𝔾_a` by an isomorphism in that category); a finitely generated algebra over a field is a
+quotient of a polynomial ring over it, so nothing is lost. For the same reason the separable
+extension `K` of `isSplitPart_baseChange` lies in the universe of `k`, so that the base change of
+`G` is again a Hopf algebra in the universe of its base field. Nothing is lost here either: a
+closed subgroup of `G_K` with (S), with a chain witnessing (S), is defined over a finitely
+generated subextension of `K`, which is separable over `k` and has a copy in that universe.
 -/
 
 @[expose] public section

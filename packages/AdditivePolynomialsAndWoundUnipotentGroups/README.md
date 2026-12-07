@@ -63,7 +63,11 @@ rational points over local and global function fields.
   smoothness; the coordinate ring of `G/N` is the ring of functions invariant under right
   translation by `N`, `TauCeti.CommHopfAlgCat.coinvariants`. Where a quotient or a torus enters, the
   Lean statements take the coordinate ring in the universe of `k`; this loses nothing, since a
-  finitely generated `k`-algebra is a quotient of a polynomial ring over `k`.
+  finitely generated `k`-algebra is a quotient of a polynomial ring over `k`. The separable
+  extension `K` of the base-change statement of 6.4 is taken in that universe too. This also loses
+  nothing: a closed subgroup of `G_K` with (S), together with a chain witnessing (S), is defined
+  over a finitely generated subextension of `K`, which is separable over `k` and has a copy in the
+  universe of `k`.
 - *Smooth* means `TauCeti.smoothCommHopfAlgProperty`, i.e. `Algebra.Smooth k O(G)`. *Connected*
   means geometrically connected, `TauCeti.geometricallyConnectedCommHopfAlgProperty`. *Unipotent*
   is the comodule notion of ReductiveGroups Layer 5. For smooth groups it is the property
@@ -370,9 +374,9 @@ Let `L ⊇ 𝔽_q` be a field and `L_s` a separable closure. For `f ∈ L{τ}` w
 polynomial `ev(f)` is separable, so its zero set `ker f ⊆ L_s` is an `𝔽_q`-subspace of dimension
 `deg f`, stable under `Gal(L_s/L)`. Prove that `f ↦ ker f` is a bijection from the elements of
 `L{τ}` with constant term `1` onto the finite-dimensional `Gal(L_s/L)`-stable `𝔽_q`-subspaces of
-`L_s`. The inverse is `V ↦ e_V = x·∏_(v ∈ V, v ≠ 0)(1 − x/v)` (ABCLNP26, Prop. 3.2, where the
-subspaces are `𝔽_q`-linear; Gos96, §1.2, attribution). Write `a_V = ∏_(v ∈ V)(x − v)`, Tau Ceti's
-`AddSubgroup.additivePolynomial` of `V`. Then `e_V = c_V⁻¹·a_V` with `c_V = ∏_(v ≠ 0)(−v)`. Galois
+`L_s`. The inverse is `V ↦ e_V = x·∏_(v ∈ V, v ≠ 0)(1 − x/v)` (ABCLNP26, Prop. 3.2, which
+misprints the subspaces as linear over the base field; Gos96, §1.2, attribution). Write
+`a_V = ∏_(v ∈ V)(x − v)`, Tau Ceti's `AddSubgroup.additivePolynomial` of `V`. Then `e_V = c_V⁻¹·a_V` with `c_V = ∏_(v ≠ 0)(−v)`. Galois
 stability puts the coefficients in `L`. `𝔽_q`-linearity follows from `a_V(cx) = c^|V|·a_V(x) = c·a_V(x)`
 for `c ∈ 𝔽_q^×`.
 
@@ -391,8 +395,12 @@ exactly when `ker f ⊆ ker g` (ABCLNP26, Prop. 3.3). Route: write `g = q·f + r
 - Galois stability is needed. Over `L = 𝔽_p(t)`, let `u` be a root of `xᵖ − x − t`. The line
   `𝔽_p·u` is not Galois-stable, since `u + 1 ∉ 𝔽_p·u`. Its polynomial `x − u^(1−p)xᵖ` has the
   coefficient `u^(1−p) = (1 + t/u)⁻¹ ∉ L`.
-- The constant term `1` is needed for injectivity: `f` and `f·τ` have the same kernel (ABCLNP26,
-  Remark 3.4).
+- The constant term `1` is needed for injectivity: `f` and `τ·f` have the same kernel, since
+  `ev(τ·f) = ev(f)^q`, and so have `f` and `c·f` for `c ∈ L^×` (compare ABCLNP26, Remark 3.4). The
+  right multiple does not: `ev(f·τ) = ev(f)(x^q)`, so `ker(f·τ) = {x ∈ L_s : x^q ∈ ker f}`. For
+  `f = 1 + t⁻¹τ` over `L = 𝔽_q(t)`, `ker f = 𝔽_q·u` with `u^(q−1) = −t`, while `ker(f·τ) = 0`: a
+  nonzero `x` with `x^q = c·u`, `c ∈ 𝔽_q^×`, would lie in `L(u) = 𝔽_q(u)`, being separable and
+  purely inseparable over it, and make `u = (x/c)^q` a `q`-th power there, which it is not.
 
 ### Examples
 
@@ -1389,11 +1397,16 @@ extension.
 
 For a smooth connected `k`-group `G`, let `R_k(G)` be its largest normal smooth connected solvable
 subgroup (`TauCeti.FiniteTypeCommHopfAlgCat.solvableRadical`). Prove that the largest normal smooth
-connected solvable subgroup with (S′) is `R_k(G)_split` (Con15, Prop. 5.11). Route: conjugation by
-the generic point, and 8.3 for the regular extension `k(G)/k`.
+connected solvable subgroup with (S′) is `R_k(G)_split` (Con15, Prop. 5.11). Route: such a
+subgroup lies in `R_k(G)` and is normal there, hence lies in `R_k(G)_split`; it remains to show
+that `R_k(G)_split` is normal in `G`. By density it suffices that, for `K = k(G)`, conjugation by
+the generic point `η ∈ G(K)` preserves `(R_k(G)_split)_K`. As `G` is smooth and connected, `K/k`
+is regular, so `(R_k(G)_split)_K = (R_k(G)_K)_split` by 8.3. Conjugation by `η` restricts to a
+`K`-automorphism of the normal subgroup `R_k(G)_K` of `G_K`, and every automorphism preserves the
+split part, the largest normal smooth connected subgroup with (S′).
 
-*Needs:* 8.3; Tau Ceti `TauCeti.FiniteTypeCommHopfAlgCat.solvableRadical`; `gap:radicals-separable`
-(the compatibility `R_k(G)_(k(G)) = R_(k(G))(G_(k(G)))`).
+*Needs:* 8.3; Tau Ceti `TauCeti.FiniteTypeCommHopfAlgCat.solvableRadical`,
+`TauCeti.CommHopfAlgCat.isNormal_baseChangeHopfIdeal`.
 
 ### Examples
 
@@ -1403,8 +1416,8 @@ the generic point, and 8.3 for the regular extension `k(G)/k`.
 ### Dependencies
 
 Layers 4–7; ReductiveGroups Layers 4, 5 and 7; SchemeAndStackFoundations §§1.15, 2.11; Tau Ceti
-solvable radical and derived subgroup; `gap:generated-subgroup`, `gap:maximal-tori-arbitrary-field`,
-`gap:separable-points-dense`, `gap:radicals-separable`.
+solvable radical, derived subgroup and base change of normal Hopf ideals; `gap:generated-subgroup`,
+`gap:maximal-tori-arbitrary-field`, `gap:separable-points-dense`.
 
 ## Layer 9: Rational points over local and global function fields
 
@@ -1577,7 +1590,9 @@ Prop. 5.10, Cor. 5.12–5.13, Prop. 5.14).
   with the fppf quotient (Takeuchi) is ReductiveGroups Layer 3.
 - `TauCeti.CommHopfAlgCat.baseChangeHopfIdeal` and `TauCeti.FiniteTypeCommHopfAlgCat.baseChange`
   (`TauCeti/Algebra/AlgebraicGroup/HopfIdeal/BaseChange.lean`, `…/FiniteType/BaseChange.lean`): the
-  base change of a closed subgroup and of a group along a field extension.
+  base change of a closed subgroup and of a group along a field extension;
+  `TauCeti.CommHopfAlgCat.isNormal_baseChangeHopfIdeal` (`…/HopfIdeal/Normal/BaseChange.lean`): the
+  base change of a normal closed subgroup is normal.
 - `TauCeti.CommHopfAlgCat.commonKernelHopfIdeal` (`…/HopfIdeal/CommonKernel/`): the closed subgroup
   generated by a family of homomorphisms, smooth when the sources are geometrically reduced.
 - `TauCeti.HopfIdeal.exists_isMaximalTorus` (`…/Torus/Existence.lean`): a torus maximal among
@@ -1612,9 +1627,8 @@ a surjective homomorphism carries such a torus onto such a torus of the target; 
 `TauCeti.HopfIdeal.exists_isMaximalTorus` gives tori maximal only among `k`-tori. Section: Layer 7.
 
 What ReductiveGroups must provide (gap:radicals-separable): for a smooth connected `k`-group `G`
-and every separable extension `K/k`, algebraic or not, `R_u,k(G)_K = R_u,K(G_K)` and
-`R_k(G)_K = R_K(G_K)` (CGP15, Prop. 1.1.9(1), attribution; Con15, before Prop. 5.10, for `k_s`).
-Section: Layer 9D.
+and every separable extension `K/k`, algebraic or not, `R_u,k(G)_K = R_u,K(G_K)` (CGP15,
+Prop. 1.1.9(1), attribution). Section: Layer 9D.
 
 ### From TauCetiRoadmap.ReductiveGroupsPartII
 

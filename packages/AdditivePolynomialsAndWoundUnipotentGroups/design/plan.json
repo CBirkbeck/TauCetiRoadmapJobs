@@ -1840,13 +1840,12 @@
   },
   {
    "slug": "radicals-separable",
-   "title": "Radicals under separable non-algebraic extensions",
+   "title": "Unipotent radical under separable non-algebraic extensions",
    "neededBy": [
-    "6.6",
-    "8.4"
+    "6.6"
    ],
-   "detail": "For smooth connected G and every separable K/k, R_u,k(G)_K = R_u,K(G_K) and R_k(G)_K = R_K(G_K) (CGP15 Prop. 1.1.9(1) attribution).",
-   "needs": "For a smooth connected k-group G and every separable extension K/k, algebraic or not, R_u,k(G)_K = R_u,K(G_K) and R_k(G)_K = R_K(G_K) (CGP15, Prop. 1.1.9(1), attribution; Con15, before Prop. 5.10, for k_s).",
+   "detail": "For smooth connected G and every separable K/k, R_u,k(G)_K = R_u,K(G_K) (CGP15 Prop. 1.1.9(1) attribution).",
+   "needs": "For a smooth connected k-group G and every separable extension K/k, algebraic or not, R_u,k(G)_K = R_u,K(G_K) (CGP15, Prop. 1.1.9(1), attribution).",
    "supplier": "ReductiveGroups",
    "section": "Layer 9D"
   },
