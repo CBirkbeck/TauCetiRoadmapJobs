@@ -1,0 +1,24 @@
+{
+ "review": {
+  "status": "accepted",
+  "reviewer": "independent-review-PRREVIEW-RemainingAndMainTermsOfSecondMoments~10",
+  "head": "619b15aa77493146306c29612be439783245ee4a",
+  "pr": 3533,
+  "folder": "ShortGRH/RemainingAndMainTermsOfSecondMoments",
+  "date": "2026-12-07",
+  "findings": 0,
+  "blocking": 0,
+  "corrections": 1,
+  "format_notes": 1,
+  "notes": "review of the change against main: 168 changed lines since c5393aa. The folder is unchanged since the previous review's head; the proof routes of 7.4, 8.2 (a) and 9.1 and the new paragraphs of 1.1, 1.2, 6.2, 6.3 were derived again with computed instances, 18 cross-roadmap citations resolved at this head and on main, all 34 [ShortProof] pointers (122 declarations) resolved in the formal proof and the statement of 7.4 read there; sampled sections 5.3, 6.3, 7.4 fall in changed or affected text, the other twelve are untouched. Dependency check 0 problems; Suggested.lean elaborates with no message (no declarations); the worker's automatic checks all passed. One small correction (description omits the new supplier of 7.4 and the new Layer 9) and one format note (Needs line of 7.4), both carried from the previous review.",
+  "text": "65cbcd916947e26f",
+  "carried": {
+   "from": "619b15aa77493146306c29612be439783245ee4a",
+   "head": "619b15aa77493146306c29612be439783245ee4a",
+   "findings": 1,
+   "lines": 0,
+   "folders": [],
+   "corrections": true
+  }
+ }
+}
