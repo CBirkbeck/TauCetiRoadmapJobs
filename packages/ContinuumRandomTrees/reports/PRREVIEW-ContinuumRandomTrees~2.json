@@ -1,0 +1,16 @@
+{
+ "review": {
+  "status": "accepted",
+  "reviewer": "independent-review-PRREVIEW-ContinuumRandomTrees~2",
+  "head": "6a7ac286ef00403c206e4c5cfc6654e398ef1b52",
+  "pr": 4331,
+  "folder": "ContinuumRandomTrees",
+  "date": "2026-12-07",
+  "findings": 0,
+  "blocking": 0,
+  "corrections": 0,
+  "format_notes": 1,
+  "notes": "incremental re-review of 108 changed lines since 9a0083c. Checked: previous R01 (ownership against SpectrallyPositiveLevyProcesses, read at its open head: its 6.3 states the comparison at alpha = 2) repaired; C01 (exists_isBrownianBridge added in 4.2 and Suggested.lean), C02 (DLG equation numbering), C03 (description) repaired; N01 (roadmap imports) carried as a format note. Covariance of the bridge route recomputed; five Mathlib route lemmas and the Borel structure of C(X, Y) opened at the pin; StochasticCalculus 1.2 exists_wienerMeasure read on main. Elaboration: 39 sorry warnings only; one-tactic probe and the candidates P = 0, P = dirac 0 do not close the new theorem. Dependency check: 0 problems, no UPWARD or CYCLE. Automatic checks: import rule (format note) and one false positive (a name of the author's external library). The seeded sample falls in the changed passages only at 4.2, whose added text cites no source. Five paywalled sources unread, as before.",
+  "text": "67e63acde885af9d"
+ }
+}
