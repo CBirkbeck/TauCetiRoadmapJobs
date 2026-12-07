@@ -240715,10 +240715,26 @@
    "reported": "2026-12-07",
    "reporter": "claude fable",
    "comment": "https://github.com/TauCetiProject/TauCetiRoadmapJobs/pull/26699#issuecomment-7487142897"
+  },
+  {
+   "kind": "misprint",
+   "source": "cano2004",
+   "locator": "Introduction, normal form b-2), printed page 911",
+   "says": "the bracket of b-2) with `q dx/x` as its second term",
+   "should": "`q dy/y`, the pull-back of `du/u` under `u = x^p y^q`",
+   "affects": "nothing",
+   "note": "",
+   "roadmap": "AlgebraicFoliations",
+   "job": "RT-AlgebraicFoliations~1a",
+   "board_pr": 26758,
+   "head": "260211e",
+   "reported": "2026-12-07",
+   "reporter": "claude fable",
+   "comment": "https://github.com/TauCetiProject/TauCetiRoadmapJobs/pull/26758#issuecomment-7487283831"
   }
  ],
- "scanned_to": "2026-12-07T15:34:50Z",
- "updated": "2026-12-07T15:36:13Z",
+ "scanned_to": "2026-12-07T15:39:15Z",
+ "updated": "2026-12-07T15:45:20Z",
  "covered": [
   {
    "job": "ERRATA-TemperleyLieb",
