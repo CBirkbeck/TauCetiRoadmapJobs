@@ -1,0 +1,16 @@
+{
+ "review": {
+  "status": "needs_changes",
+  "reviewer": "independent-review-PRREVIEW-PrismaticCohomologyPartIII~5",
+  "head": "a7a9df2557fb0928ac5ad52b63116c73e407ce9c",
+  "pr": 4656,
+  "folder": "PrismaticCohomologyPartIII",
+  "date": "2026-12-07",
+  "findings": 1,
+  "blocking": 1,
+  "corrections": 1,
+  "format_notes": 0,
+  "notes": "review of the change against main: 16 changed lines since ffd6ddd. Checked: the 8 rewritten citations of PadicPeriodRings, each resolved at this head (all correct); the 12 unchanged citations of the same supplier in Needs lines and the supplier table (all on the former numbering, R01 P2); the previous finding (letI in signatures: repaired); 6 locators of BS23-FCRYS for the affected passages including sampled target 7.15; the examples of 7.14 and 7.18 recomputed; automatic checks all passed; elaboration gives three sorry warnings only; dependency check 0 problems; description against the head (C01).",
+  "text": "7020f9d2ab32d4e3"
+ }
+}
