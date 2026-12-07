@@ -1,0 +1,16 @@
+{
+ "review": {
+  "status": "accepted",
+  "reviewer": "independent-review-PRREVIEW-JonckheereTerpstraAndTrendTests~2",
+  "head": "3e15469292739e4c1c01e72a2cc72b9ec3e74303",
+  "pr": 4387,
+  "folder": "JonckheereTerpstraAndTrendTests",
+  "date": "2026-12-07",
+  "findings": 0,
+  "blocking": 0,
+  "corrections": 0,
+  "format_notes": 0,
+  "notes": "incremental re-review of 37 changed lines since 443e3e0. Checked: R01 repaired (comparison of N^3/4 with Terpstra (5.4) in 4.3: expansion recomputed exactly on 20000 size vectors, thresholds derived by algebra, all quoted values recomputed, (5.4) read at p. 331 and its coefficients derived from the covariance bounds there); C01 repaired (description says 14 definitions); N01 repaired (three-term tied variance of 3.1 equals the two-term formula on 20000 random layouts with N <= 30 and by enumeration on five layouts). Seeded sample checked where it falls in the changed passages (3.1, 4.3). Automatic checks all passed; depcheck 0 problems; Suggested.lean unchanged and elaborates with 9 sorry warnings only; nothing changed outside the folder; description consistent with the head.",
+  "text": "27887b46dda2448b"
+ }
+}
