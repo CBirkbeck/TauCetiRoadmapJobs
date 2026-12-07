@@ -1,0 +1,27 @@
+{
+ "review": {
+  "status": "accepted",
+  "reviewer": "independent-review-PRREVIEW-SecondMomentsOfPoincareSeries~17",
+  "head": "619b15aa77493146306c29612be439783245ee4a",
+  "pr": 3533,
+  "folder": "ShortGRH/SecondMomentsOfPoincareSeries",
+  "date": "2026-12-07",
+  "findings": 0,
+  "blocking": 0,
+  "corrections": 3,
+  "format_notes": 1,
+  "notes": "review of the change against main: 166 changed lines since c5393aa. Checked: the proof routes of 4.3 (b) and 5.4 (a) recomputed against HolomorphicDiscreteSeriesOfUnitaryGroups 2.1/2.3, HermitianFormsAndLattices 5.5/6.4 (b), DivisibilityOfThetaDerivatives 1.1 and OneSidedPrimeSumBoundsAndAdmissibleData 3.3; the new sentences of the Conventions, 2.1, 2.2, 3.1, 3.3, 4.2 against the sections they cite (16 cross-roadmap citations resolved); 4 library declarations at the pins; headings identical to the merge base, no statement removed; depcheck 0 problems; Suggested.lean unchanged and elaborates with no message (it declares nothing); the worker's automatic checks all passed; pull request text not contradicted. Sample: 2.1, 3.3, 4.2 changed and 4.4 affected were checked, the other sampled sections are untouched. [ShortProof] (a GitHub repository) and Petersson (1930) were not read. Three small corrections (two carried over unrepaired from the previous review, one new on the wording of the 4.3 route) and one format note on untouched text; none blocking.",
+  "text": "65cbcd916947e26f",
+  "carried": {
+   "from": "619b15aa77493146306c29612be439783245ee4a",
+   "head": "20e280e484fc5a37161a240d72e6af9983ef848d",
+   "findings": 3,
+   "lines": 14,
+   "folders": [
+    "ShortGRH/SecondMomentsOfPoincareSeries"
+   ],
+   "corrections": true,
+   "onto": "fc9502fb9304bca9e74d7ec107660143ba0032d3"
+  }
+ }
+}
