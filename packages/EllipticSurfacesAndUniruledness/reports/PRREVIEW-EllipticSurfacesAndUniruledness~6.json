@@ -1,0 +1,16 @@
+{
+ "review": {
+  "status": "needs_changes",
+  "reviewer": "independent-review-PRREVIEW-EllipticSurfacesAndUniruledness~6",
+  "head": "7dfb3cc3eda8eabf33d41c011dc55cad263bfe85",
+  "pr": 3789,
+  "folder": "EllipticSurfacesAndUniruledness",
+  "date": "2026-12-07",
+  "findings": 2,
+  "blocking": 2,
+  "corrections": 6,
+  "format_notes": 4,
+  "notes": "Full review. Previous findings R01-R03, C01-C07, N01-N03 all repaired. Sample of 15 targets (0.1-0.4, 1.1-1.5, 2.3, 3.3-3.5, 3.7, 4.2) plus all headlines recomputed by hand; 15 source locators read (Stacks 0BED, 0559, 0C5R, 0C5S; Liedtke; Kleiman; Cossec-Dolgachev-Liedtke; Bombieri-Mumford); Hartshorne, Kollar, Silverman, Miranda, Zariski, Ogg, Saito, Shioda, Beauville not readable. Automatic checks all passed; dependency check 0 problems; Suggested.lean elaborates with 20 sorry warnings only; one-tactic probe closes none, two declarations follow from neighbours in one step. R01: Zariski rationality headline statable but absent from Suggested.lean. R02: d = 1 case of 4.2 duplicates NeronModelsAndSemistableAbelianVarietiesPartII 6.1 on main.",
+  "text": "98a48fbce72b2199"
+ }
+}
