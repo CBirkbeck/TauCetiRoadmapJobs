@@ -1,0 +1,16 @@
+{
+ "review": {
+  "status": "accepted",
+  "reviewer": "independent-review-PRREVIEW-IntegralClosureOfIdealsAndReductionsPartII~3",
+  "head": "d7565a97ba614cde7848f80d358d00f02af64b59",
+  "pr": 4686,
+  "folder": "IntegralClosureOfIdealsAndReductionsPartII",
+  "date": "2026-12-07",
+  "findings": 0,
+  "blocking": 0,
+  "corrections": 0,
+  "format_notes": 1,
+  "notes": "incremental re-review of 14 changed lines since 740a0cb: the repaired route of 6.4 (c) (conic Caratheodory with non-decreasing coefficient sum) recomputed on three instances and read against the errata's new Theorem A.2.1 and its proof of Theorem 1.4.10; the Mathlib contract for convexHull opened at the pin; both small corrections of the previous review repaired; the title and description read against the head (declaration counts, supplier list, base as open pull request) and found to agree; dependency check 0 problems, no UPWARD or CYCLE; Suggested.lean elaborates with 18 sorry warnings only; automatic checks all passed; one source issue added (the errata's Theorem A.2.1 needs nonzero vectors); one format note on the description's wording.",
+  "text": "7a0ab8570e627d69"
+ }
+}
