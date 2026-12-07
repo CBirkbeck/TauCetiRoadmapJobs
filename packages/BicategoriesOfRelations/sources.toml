@@ -1,0 +1,35 @@
+schema = "tauceti-roadmap-sources/v1"
+roadmap = "BicategoriesOfRelations"
+
+[[source]]
+id = "FSp19"
+authors = "Brendan Fong, David I Spivak"
+title = "Regular and relational categories: Revisiting 'Cartesian bicategories I'"
+year = 2019
+arxiv = "1909.00069v1"
+locator_scheme = "theorem"
+locator = "Lemma 5.3"
+url = "https://arxiv.org/abs/1909.00069v1"
+fetched_from = "https://arxiv.org/pdf/1909.00069v1"
+fetched_at = "2026-12-07T19:18:13Z"
+sha256 = "667a0df6e1d9ebbcbb14daf17ecaf55b0ad644b9115dbbda658acab8b8b10f07"
+licence_class = "open-repository"
+status = "certified"
+accessed = "2026-12-07"
+version_note = "arXiv v1"
+cited_for = ["4.2"]
+
+[[source]]
+id = "CW87"
+authors = "A. Carboni, R.F.C. Walters"
+title = "Cartesian bicategories I"
+year = 1987
+venue = "Journal of Pure and Applied Algebra 49"
+doi = "10.1016/0022-4049(87)90121-6"
+locator_scheme = "theorem"
+locator = "Theorem 3.5"
+url = "https://doi.org/10.1016/0022-4049(87)90121-6"
+licence_class = "none"
+status = "uncertified"
+version_note = "paywalled; cited by its locator without the text"
+cited_for = ["5.2"]
