@@ -1,0 +1,16 @@
+{
+ "review": {
+  "status": "accepted",
+  "reviewer": "independent-review-PRREVIEW-OptimalTransport~15",
+  "head": "58e825d5750290220463d50e1abb378e16912b02",
+  "pr": 4521,
+  "folder": "OptimalTransport",
+  "date": "2026-12-07",
+  "findings": 0,
+  "blocking": 0,
+  "corrections": 1,
+  "format_notes": 0,
+  "notes": "review of the change against main: 48 changed lines since addc7ea. Checked the rewritten Loeper equivalence of 6.14 (mutual c-convexity, preconnectedness, compact generation), the discontinuity statement with its A3w corollary and the rewritten Check, against the De Philippis-Figalli survey at Theorems 3.6, 4.5, 4.6 and p. 40, against the pinned TauCeti.IsCConvexSet, and by computed instances (adversarial table, 14 rows). No seeded-sample target lies in the changed passages. Automatic checks all passed; dependency check 0 problems; Suggested.lean unchanged and elaborates with 20 sorry warnings only; no layer or declaration removed; pull-request text matches the head. One small correction (define compact generation in item (ii)); two questions for the author; Villani 2009 Theorem 12.7 not readable (uncertified).",
+  "text": "99805f1f1997276d"
+ }
+}
