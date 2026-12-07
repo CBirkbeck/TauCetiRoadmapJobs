@@ -1,0 +1,16 @@
+{
+ "review": {
+  "status": "accepted",
+  "reviewer": "independent-review-PRREVIEW-ComplexKahlerGeometry~106",
+  "head": "1218a13878fadb4ff25ab4073eb996640a4be6af",
+  "pr": 4172,
+  "folder": "ComplexKahlerGeometry",
+  "date": "2026-12-07",
+  "findings": 0,
+  "blocking": 0,
+  "corrections": 3,
+  "format_notes": 3,
+  "notes": "review of the change against main: 35 changed lines since f141f54. Checked the new 5.11, the edited Needs lines of 5.1, 5.4, 5.7, 5.8, the 5.1 opening and the Layer 5 dependencies against what each section uses and against PseudodifferentialOperators P1.0 on main: the 5.1/P1.0 cycle is gone and no id, layer or Lean declaration is removed. Seeded sample where it falls in changed text (5.7, 5.8), with the Demailly Ch. VI locators of 5.4 and 5.7 verified. Dependency check 0 problems; Suggested.lean unchanged, elaborates with 27 sorry warnings only; automatic checks all passed (two module-path name hits set aside as false positives). Three small corrections (5.11 states no API; Hyperfunctions still cites 5.1 for the action; untouched 5.1 Needs omits B3) and three format notes, none blocking.",
+  "text": "03593ca3680587e6"
+ }
+}
