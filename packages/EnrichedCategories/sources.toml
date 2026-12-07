@@ -1,0 +1,65 @@
+schema = "tauceti-roadmap-sources/v1"
+roadmap = "EnrichedCategories"
+
+[[source]]
+id = "Muro"
+authors = "Fernando Muro"
+title = "Dwyer-Kan homotopy theory of enriched categories"
+year = 2012
+venue = "J Topology (2015) 8 (2): 377-413"
+doi = "10.1112/jtopol/jtu029"
+arxiv = "1201.1575v4"
+locator_scheme = "section"
+locator = "§2"
+url = "https://arxiv.org/abs/1201.1575v4"
+fetched_from = "https://arxiv.org/pdf/1201.1575v4"
+fetched_at = "2026-12-07T22:57:52Z"
+sha256 = "10e9b018cbc39d764be964c181e384e2f7951d4480d2022fd69122f2649c1038"
+licence_class = "open-repository"
+status = "certified"
+accessed = "2026-12-07"
+version_note = "arXiv v4"
+cited_for = ["7.1.2"]
+
+[[source]]
+id = "HTT"
+locator_scheme = "section"
+locator = "§A.3.2"
+url = "https://www.math.ias.edu/~lurie/papers/HTT.pdf"
+fetched_from = "https://www.math.ias.edu/~lurie/papers/HTT.pdf"
+fetched_at = "2026-12-07T22:58:04Z"
+sha256 = "58855f3a0ad6d9c470ded74a38938b9468927592e9ae1209bab6a068e67ede6e"
+licence_class = "author-page"
+status = "certified"
+accessed = "2026-12-07"
+cited_for = ["7.2.3"]
+
+[[source]]
+id = "Wolff"
+authors = "Harvey Wolff"
+title = "V-cat and V-graph"
+year = 1974
+venue = "Journal of Pure and Applied Algebra 4"
+doi = "10.1016/0022-4049(74)90018-8"
+locator_scheme = "page"
+locator = "123–135"
+url = "https://doi.org/10.1016/0022-4049(74)90018-8"
+licence_class = "none"
+status = "uncertified"
+version_note = "paywalled; cited by its locator without the text"
+cited_for = ["7.1.1"]
+
+[[source]]
+id = "DwyerKan"
+authors = "W. G. Dwyer, D. M. Kan"
+title = "Simplicial localizations of categories"
+year = 1980
+venue = "Journal of Pure and Applied Algebra 17"
+doi = "10.1016/0022-4049(80)90049-3"
+locator_scheme = "section"
+locator = "§7"
+url = "https://doi.org/10.1016/0022-4049(80)90049-3"
+licence_class = "none"
+status = "uncertified"
+version_note = "paywalled; cited by its locator without the text"
+cited_for = ["7.1.2"]
