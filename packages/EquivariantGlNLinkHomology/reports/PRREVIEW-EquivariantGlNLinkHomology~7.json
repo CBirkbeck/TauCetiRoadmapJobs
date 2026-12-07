@@ -1,0 +1,26 @@
+{
+ "review": {
+  "status": "accepted",
+  "reviewer": "independent-review-PRREVIEW-EquivariantGlNLinkHomology~7",
+  "head": "c7ad7608929c21f09a0c6dcd116bc7c971add2a8",
+  "pr": 3924,
+  "folder": "EquivariantGlNLinkHomology",
+  "date": "2026-12-07",
+  "findings": 0,
+  "blocking": 0,
+  "corrections": 5,
+  "format_notes": 2,
+  "notes": "Full review. The four findings and thirteen minor remarks of the previous review were checked passage by passage: all repaired. All fifteen seeded sections were checked against the arXiv texts of fifteen sources at their locators (Krasner, Wu 2009 and 2011, Bar-Natan, Ehrig-Tubbenhauer-Wedrich, Rose-Wedrich, Lewark-Lobb 2016 and 2019, Gornik, Lewark, Rasmussen, Lobb, Robert-Wagner, Queffelec-Rose, Mackaay-Stosic-Vaz). Adversarial table of 31 rows with computed values. Supplier citations resolved on main (Foams, KhovanovHomology, SpectralSequencesAndConvergence, DiagrammaticCoherence, KLRAlgebras); cited Mathlib and Tau Ceti declarations opened at the pins. Automatic checks all passed; dependency check 0 problems; Suggested.lean elaborates with three sorry warnings only; one-tactic probes run (one auxiliary lemma closes, raised as a small correction). Five small corrections, two format notes, one question for the author; TwoKacMoodyAlgebras and TensorProductAlgebrasAndKnotHomology were not readable, so ownership against them was not checked.",
+  "text": "b699ce682ec2cd60",
+  "carried": {
+   "from": "c7ad7608929c21f09a0c6dcd116bc7c971add2a8",
+   "head": "881da012414eb282f0edc1eb56c0640b5c2e5ca7",
+   "findings": 5,
+   "lines": 57,
+   "folders": [
+    "EquivariantGlNLinkHomology"
+   ],
+   "corrections": true
+  }
+ }
+}
