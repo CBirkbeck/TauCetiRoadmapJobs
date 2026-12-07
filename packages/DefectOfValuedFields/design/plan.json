@@ -568,7 +568,7 @@
      "id": "2.6",
      "kind": "theorem",
      "name": "comparisons",
-     "statement": "Stability of analytic fields (AdicCoefficientsAndComparisonsPartII §5.2a) is defectlessness; the defectless hypotheses of EtaleCohomologyFoundations §F.0.A1 and K2SymbolsBrauer §10.27 are 'defectless in E'.",
+     "statement": "Stability of analytic fields (AdicCoefficientsAndComparisonsPartII §5.2a) is defectlessness; the defectless hypothesis of EtaleCohomologyFoundations §F.0.A1 and the finite-integral-closure hypothesis of K2SymbolsBrauer §10.27 (equivalently Σ e_w f_w = [E : F]) are 'defectless in E'.",
      "hypotheses": [],
      "locator": {
       "source": "G68",
@@ -1167,11 +1167,13 @@
      "id": "6.4",
      "kind": "theorem",
      "name": "tame_relAlgClosed",
-     "statement": "(L,W) tame, K ⊆ L relatively algebraically closed, κ_L/κ_K algebraic ⇒ K tame, Γ_L/Γ_K torsion-free, κ_K = κ_L; separable variant with Γ_K pure in Γ_L.",
-     "hypotheses": [],
+     "statement": "(L,W) tame, K ⊆ L relatively algebraically closed, κ_L/κ_K algebraic ⇒ K tame, Γ_L/Γ_K torsion-free, κ_K = κ_L; (L,W) separably tame, K ⊆ L relatively separable-algebraically closed, κ_L/κ_K algebraic ⇒ K separably tame, Γ_K pure in Γ_L, κ_L/κ_K purely inseparable, and κ_K = κ_L when the restricted valuation V is nontrivial.",
+     "hypotheses": [
+      "for the equality κ_K = κ_L in the separable form: V = W restricted to K nontrivial"
+     ],
      "locator": {
       "source": "K16",
-      "where": "Lemma 3.7; KK09 Proposition 2.16; K19c Lemma 2.1"
+      "where": "Lemma 3.7; KK09 Proposition 2.16 (with the nontriviality hypothesis of KK09 Proposition 2.14, which its proof uses); K19c Lemma 2.1"
      },
      "prerequisites": [
       "target:6.1",
@@ -1196,6 +1198,11 @@
        "name": "inseparable_b",
        "kind": "non-example",
        "statement": "K = 𝔽_p(t) in F = 𝔽_p(t^{1/p}), b = t^{1/p}: [F(b):F] = 1 < p = [K(b):K]; separability of b needed"
+      },
+      {
+       "name": "trivial_Fpt_in_Fpt1p",
+       "kind": "non-example",
+       "statement": "trivially valued K = 𝔽_p(t) ⊆ L = 𝔽_p(t^{1/p}): L separably tame, K relatively separable-algebraically closed, κ_L/κ_K algebraic, K separably tame, Γ_K = 0 pure, but κ_K ≠ κ_L (purely inseparable of degree p); likewise 𝔽_p(t) inside the Hahn field 𝔽_p(t)^{perf}((x^ℚ)): nontriviality on L alone does not suffice"
       }
      ]
     },
@@ -1560,9 +1567,9 @@
      "id": "9.2",
      "kind": "theorem",
      "name": "henselianRational_rank_one",
-     "statement": "Height one: K[x] dense in K(x)ʰ for immediate K(x)/K; separable-algebraically maximal K: pseudo-Cauchy sequences converging to x are of transcendental type; generator replacement K(z)ʰ = K(f(z))ʰ; Galois degree-p extensions of K(x)ʰ are K(ϑ)ʰ over separably tame (char p) or algebraically closed (char 0) K; henselian rationality over separable-algebraically closed and over separably tame K of height one; descent through tame extensions.",
+     "statement": "Height one: K[x] dense in K(x)ʰ for immediate K(x)/K; every height: separable-algebraically maximal K: pseudo-Cauchy sequences converging to x are of transcendental type; generator replacement K(z)ʰ = K(f(z))ʰ; height one: Galois degree-p extensions of K(x)ʰ are K(ϑ)ʰ over separably tame (char p) or algebraically closed (char 0) K; henselian rationality over separable-algebraically closed and over separably tame K of height one; descent through tame extensions.",
      "hypotheses": [
-      "K of height one"
+      "K of height one, except for K19 Lemmas 4.6 and 4.7, which hold in every height"
      ],
      "locator": {
       "source": "K19",

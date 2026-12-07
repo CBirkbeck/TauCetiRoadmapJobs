@@ -189,7 +189,7 @@ sha256 = "ac50151de81d1e30ea746ada1500636c2457b1ad5e3887c5ab814f9ca9a64a03"
 licence_class = "operator-local"
 status = "certified"
 accessed = "2026-12-07"
-version_note = "Numbering of the arXiv text."
+version_note = "Numbering of the arXiv text. Proposition 2.16 concludes equality of the residue fields without assuming the place nontrivial on the subfield, although its proof takes perfectness of the subfield's residue field from Proposition 2.14, which assumes it; the design states the equality under that hypothesis (for a trivially valued subfield the residue extension is only purely inseparable)."
 cited_for = ["Layers 6, 9"]
 
 [[source]]

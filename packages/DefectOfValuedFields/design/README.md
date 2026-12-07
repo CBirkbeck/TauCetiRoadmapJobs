@@ -523,8 +523,9 @@ maximal field, hence defectless (§2.3), with the value group and residue field 
 - On analytic fields, a field is stable in the sense of AdicCoefficientsAndComparisonsPartII §5.2a
   exactly when it is a defectless field here (§2.1, unique prolongation).
 - For a discrete valuation, the hypothesis "defectless" of EtaleCohomologyFoundations §F.0.A1 and
-  of K2SymbolsBrauer §10.27 (`Σ e_w f_w = [E : F]`) is "defectless in `E`" here, and §2.3 proves it
-  for all separable `E`.
+  the hypothesis of K2SymbolsBrauer §10.27 (the integral closure of the valuation ring in `E` is
+  finite, equivalently `Σ e_w f_w = [E : F]`) are "defectless in `E`" here, and §2.3 proves them for
+  all separable `E`.
 
 *Needs:* §§2.1, 2.3; AdicCoefficientsAndComparisonsPartII §5.2a; EtaleCohomologyFoundations
 §F.0.A1; K2SymbolsBrauer §10.27 (comparisons only).
@@ -1064,8 +1065,14 @@ henselian defectless fields are algebraically maximal (§2.4).
 
 Prove: if `(L, W)` is a tame field, `K ⊆ L` is relatively algebraically closed and `κ_L/κ_K` is
 algebraic, then `K` with the restricted valuation is a tame field, `Γ_L/Γ_K` is torsion-free and
-`κ_K = κ_L` (K16 Lemma 3.7); the same with "separably tame" and "relatively separable-algebraically
-closed", `Γ_K` then being pure in `Γ_L` (KK09 Proposition 2.16).
+`κ_K = κ_L` (K16 Lemma 3.7). If `(L, W)` is a separably tame field, `K ⊆ L` is relatively
+separable-algebraically closed and `κ_L/κ_K` is algebraic, then `K` with the restricted valuation `V`
+is a separably tame field, `Γ_K` is pure in `Γ_L` and `κ_L/κ_K` is purely inseparable; if moreover
+`V` is nontrivial, then `κ_K = κ_L` (KK09 Proposition 2.16, which states the equality without this
+hypothesis, although its proof takes the perfectness of `κ_K` from KK09 Proposition 2.14, where it is
+assumed). Route for the residue fields: `κ_K` is separable-algebraically closed in `κ_L` by Hensel's
+lemma in the henselian `L`, so the algebraic extension `κ_L/κ_K` is purely inseparable; for
+nontrivial `V`, `κ_K` is perfect by §6.3, so `κ_L = κ_K`.
 
 - **Linear disjointness.** Let `F/K` be a field extension in which `K` is relatively
   separable-algebraically closed, and `b` separable algebraic over `K` in a common extension field.
@@ -1084,6 +1091,16 @@ closed", `Γ_K` then being pure in `Γ_L` (KK09 Proposition 2.16).
 **Checks.**
 - `L = ℂ_p`, `K = ℚ_p`: `ℚ_p` is not relatively algebraically closed in `ℂ_p`, and is not tame; the
   hypothesis matters.
+- The nontriviality hypothesis of the equality `κ_K = κ_L` in the separable form is needed. For the
+  trivially valued `K = 𝔽_p(t) ⊆ L = 𝔽_p(t^{1/p})`, `L` is a separably tame field (§6.1, Checks),
+  `L/K` is purely inseparable, so `K` is relatively separable-algebraically closed in `L`, and
+  `κ_L/κ_K = L/K` is algebraic; `K` is separably tame and `Γ_K = 0` is pure, but
+  `κ_K = 𝔽_p(t) ≠ 𝔽_p(t^{1/p}) = κ_L`, a purely inseparable extension of degree `p`. A nontrivial
+  valuation on `L` alone does not suffice: `𝔽_p(t)`, trivially valued, inside the Hahn field
+  `𝔽_p(t)^{perf}((x^ℚ))` (maximal and perfect, hence a tame field by §6.3) is relatively
+  separable-algebraically closed, since every finite extension of `𝔽_p(t)` inside it is trivially
+  valued and embeds over `𝔽_p(t)` into the residue field `𝔽_p(t)^{perf}`, while `κ_L/κ_K` is purely
+  inseparable of infinite degree.
 
 ### 6.5 Roughly tame fields
 
@@ -1397,20 +1414,21 @@ applied to the henselian `K(T)ʰ ⊆ K̂`.
 
 ### 9.2 The height-one case
 
-Let `K` have height one. Prove: if `K(x)/K` is immediate then `K[x]` is dense in `K(x)ʰ` (K19 Lemma
-4.1, which is Lemma 10.1 of Kuhlmann–Vlahu (KV14)); if `K` is separable-algebraically maximal and
-`K(x)/K` is immediate and transcendental, every pseudo-Cauchy sequence in `K` with limit `x` and no
-limit in `K` is of transcendental type (K19 Lemma 4.6; AxKochenErshov §2.1); if `K(z)/K` is immediate,
+Prove: if `K` has height one and `K(x)/K` is immediate then `K[x]` is dense in `K(x)ʰ` (K19 Lemma
+4.1, which is Lemma 10.1 of Kuhlmann–Vlahu (KV14)). In every height (as K19 states its Lemmas 4.6
+and 4.7, without a height hypothesis): if `K` is separable-algebraically maximal and `K(x)/K` is
+immediate and transcendental, every pseudo-Cauchy sequence in `K` with limit `x` and no limit in `K`
+is of transcendental type (K19 Lemma 4.6; AxKochenErshov §2.1); if `K(z)/K` is immediate,
 `v(z) = 0`, the pseudo-Cauchy sequences converging to `z` are of transcendental type, and
 `f = Σ aᵢXⁱ ∈ K[X]` has an index `i₀ ≥ 1`, `p ∤ i₀`, with `a_{i₀}` the unique coefficient of least value
 among `a₁, …, a_n`, then `K(z)ʰ = K(f(z))ʰ` (K19 Lemma 4.7, a consequence of KV14 Theorem 9.1 and
-Corollary 7.7). Then prove: for `K` separably tame of characteristic `p` (respectively algebraically
-closed of characteristic `0` with `p > 1`), `K(x)/K` immediate transcendental and `E/K(x)ʰ` Galois of
-degree `p`, `E = K(ϑ)ʰ` for some `ϑ ∈ E` (K19 Propositions 4.8, 4.9); every immediate separable
-function field of transcendence degree one over a separable-algebraically closed `K` of height one is
-henselian rational, the generator being moved from `Fʰ` into `F` when it is not in `K̂` (K19
-Proposition 5.2, using KV14 Theorem 11.1); and the same over a separably tame `K` of height one (K19
-Proposition 5.3), through the descent below.
+Corollary 7.7). Then prove: for `K` of height one, separably tame of characteristic `p` (respectively
+algebraically closed of characteristic `0` with `p > 1`), `K(x)/K` immediate transcendental and
+`E/K(x)ʰ` Galois of degree `p`, `E = K(ϑ)ʰ` for some `ϑ ∈ E` (K19 Propositions 4.8, 4.9); every
+immediate separable function field of transcendence degree one over a separable-algebraically closed
+`K` of height one is henselian rational, the generator being moved from `Fʰ` into `F` when it is not
+in `K̂` (K19 Proposition 5.2, using KV14 Theorem 11.1); and the same over a separably tame `K` of
+height one (K19 Proposition 5.3), through the descent below.
 
 **Descent.** If `K` is separable-algebraically maximal of height one, `F/K` is a separable immediate
 function field of transcendence degree one admitting no valuation-preserving embedding over `K` into
