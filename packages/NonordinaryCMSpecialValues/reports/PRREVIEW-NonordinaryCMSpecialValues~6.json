@@ -1,0 +1,16 @@
+{
+ "review": {
+  "status": "needs_changes",
+  "reviewer": "independent-review-PRREVIEW-NonordinaryCMSpecialValues~6",
+  "head": "1218a13878fadb4ff25ab4073eb996640a4be6af",
+  "pr": 4172,
+  "folder": "NonordinaryCMSpecialValues",
+  "date": "2026-12-07",
+  "findings": 1,
+  "blocking": 1,
+  "corrections": 0,
+  "format_notes": 0,
+  "notes": "review of the change against main: 4 changed lines since f141f54. Checked the edited section 6.1 proof route and Needs line and the Layer 6 Dependencies against DiophantineApproximationAndTranscendence sections 2.1, 2.3 and 2.9 at this head and at f141f54, ROHRLICH84 section 3 (pp.401-402) and JIA24 section 4 (pp.18-20). Checked the untouched passages citing that supplier: the supplier-contract bullet still cites section 2.1 for the Subspace theorem, which this pull request moves to section 2.9 (R01, P2). Seeded sample: no target falls in the changed or affected text. Previous review: no open finding. Automatic checks: worker gate passed; rerun flags only files in the pull request's own folders; depcheck 51 roadmaps, 259 edges, 0 problems; lake env lean on Suggested.lean (unchanged since f141f54): exactly 3 sorry warnings. Pull-request text read against the head.",
+  "text": "9770ceebed777310"
+ }
+}
