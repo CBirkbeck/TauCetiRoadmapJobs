@@ -226,7 +226,7 @@
      ],
      "locator": {
       "source": "K10a",
-      "where": "(2.1), Lemmas 2.1, 2.3; KN Lemma 2.7, (20), (21)"
+      "where": "(2.1), Lemmas 2.1, 2.3; KN §2.3, Lemma 2.7"
      },
      "prerequisites": [
       "target:1.1"
@@ -1119,13 +1119,15 @@
      "id": "6.3",
      "kind": "theorem",
      "name": "isTameField_iff_algebraicallyMaximal",
-     "statement": "Tame fields are henselian, defectless, perfect; algebraic extensions are tame and defectless. Henselian K: tame iff Kᵗ algebraically closed iff no nontrivial purely wild extension iff algebraically maximal and closed under purely wild p-th roots iff algebraically maximal, Γ_K p-divisible, κ_K perfect; equal characteristic: tame iff algebraically maximal and perfect; nontrivial V: separably tame iff separable-algebraically maximal, Γ_K p-divisible, κ_K perfect.",
+     "statement": "Tame fields are henselian, defectless, perfect; algebraic extensions are tame and defectless. Henselian K: tame iff Kᵗ algebraically closed iff no nontrivial purely wild extension iff algebraically maximal and closed under purely wild p-th roots iff algebraically maximal, Γ_K p-divisible, κ_K perfect; equal characteristic: tame iff algebraically maximal and perfect; henselian nontrivially valued K of characteristic p: separably tame iff Kᵗ = Kˢ iff no nontrivial separable purely wild extension iff separable-algebraically maximal and closed under purely wild Artin–Schreier extensions iff separable-algebraically maximal, Γ_K p-divisible, κ_K perfect; nontrivial V, henselian or not: separably tame iff separable-algebraically maximal, Γ_K p-divisible, κ_K perfect.",
      "hypotheses": [
-      "K henselian (resp. nontrivially valued)"
+      "K henselian (K16 Theorem 3.2 list)",
+      "K henselian, nontrivially valued, of characteristic p (K16 Theorem 3.10 list)",
+      "V nontrivial (KK09 Proposition 2.14)"
      ],
      "locator": {
       "source": "K16",
-      "where": "Lemma 3.1, Theorem 3.2, Corollary 3.4, Theorem 3.10; RS Proposition 2.5; KK09 Proposition 2.14"
+      "where": "Lemma 3.1, Theorem 3.2, Corollary 3.4, Theorem 3.10, Lemma 2.17(a); RS Proposition 2.5; KK09 Proposition 2.14"
      },
      "prerequisites": [
       "target:1.4",
@@ -1153,6 +1155,11 @@
        "name": "trivial",
        "kind": "degenerate",
        "statement": "trivially valued 𝔽_p(t): separably tame, residue field imperfect: nontriviality needed"
+      },
+      {
+       "name": "decomposition_field",
+       "kind": "non-example",
+       "statement": "K = henselization of 𝔽_p(t) at t − 1 inside 𝔽_p(t)ˢ, valued by a prolongation of the t-adic valuation: Kʰ = Kˢ = Kᵗ (F. K. Schmidt), K not henselian, so not separably tame: the henselian hypothesis of the Kᵗ = Kˢ criterion is needed"
       }
      ]
     },

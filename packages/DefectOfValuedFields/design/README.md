@@ -255,7 +255,7 @@ RigidAnalyticGeometry §8.2 (conjugacy of prolongations).
 
 Prove that for finite extensions `M/L/K` and a prolongation fixed on `M`,
 `d(M/K) = d(M/L)·d(L/K)`, so that `M/K` is defectless exactly when `M/L` and `L/K` are (K10a
-(2.1), Lemma 2.1; KN Lemma 2.7, (20), (21) for the general case); and that if `L/K` and `L′/L`
+(2.1), Lemma 2.1; KN §2.3 with Lemma 2.7 for the general case); and that if `L/K` and `L′/L`
 are algebraic, `V` has a unique prolongation to `L′`, and both steps are defectless (every finite
 subextension defectless), then `L′/K` is defectless (K10a Lemma 2.3). Route: the tower law for
 `[Mʰ : Kʰ]`, `e` and `f`; for infinite towers, descend a finite subextension to a finite
@@ -518,7 +518,7 @@ maximal field, hence defectless (§2.3), with the value group and residue field 
 - `𝔽_p(t, s)` with `s` as in the Conventions: `[K : Kᵖ] = p² > p = [Γ : pΓ]·[κ : κᵖ]`, so it is not
   inseparably defectless, matching `𝔽_p(t, s)/𝔽_p(t, s)ᵖ`'s defect.
 
-### 2.6 Comparisons with defectless hypotheses on main
+### 2.6 Comparisons with defectless hypotheses in other roadmaps
 
 - On analytic fields, a field is stable in the sense of AdicCoefficientsAndComparisonsPartII §5.2a
   exactly when it is a defectless field here (§2.1, unique prolongation).
@@ -1027,12 +1027,14 @@ extension of `K` is trivial; `K` is algebraically maximal and closed under purel
 `p`-th roots; `K` is algebraically maximal, `Γ_K` is `p`-divisible and `κ_K` is perfect (K16 Theorem
 3.2). In equal characteristic, `K` is a tame field exactly when it is algebraically maximal and
 perfect, and for perfect fields of equal characteristic "algebraically maximal" and "henselian and
-defectless" are equivalent (K16 Corollary 3.4). For nontrivially valued `K` of characteristic `p`,
-`K` is a separably tame field exactly when `Kᵗ = Kˢ`, exactly when every separable purely wild
-extension is trivial, exactly when `K` is separable-algebraically maximal and closed under purely
-wild Artin–Schreier extensions, exactly when `K` is separable-algebraically maximal, `Γ_K` is
-`p`-divisible and `κ_K` is perfect (K16 Theorem 3.10); the last equivalence holds for every
-nontrivially valued `K` (Knaf–Kuhlmann 2009 (KK09) Proposition 2.14). Route for the last condition:
+defectless" are equivalent (K16 Corollary 3.4). For nontrivially valued henselian `K` of
+characteristic `p`, `K` is a separably tame field exactly when `Kᵗ = Kˢ`, exactly when every
+separable purely wild extension is trivial, exactly when `K` is separable-algebraically maximal and
+closed under purely wild Artin–Schreier extensions, exactly when `K` is separable-algebraically
+maximal, `Γ_K` is `p`-divisible and `κ_K` is perfect (K16 Theorem 3.10, whose first equivalence is
+K16 Lemma 2.17(a), stated for henselian fields). The last equivalence holds for every nontrivially
+valued `K`, henselian or not and of any characteristic (Knaf–Kuhlmann 2009 (KK09) Proposition
+2.14), since a separable-algebraically maximal field is henselian (§2.4). Route for the last condition:
 by §6.2 a maximal purely wild `P` then has `Γ_P = Γ_K` and `κ_P = κ_K`, so `P/K` is immediate and
 trivial, and `Kᵃ = P·Kᵗ = Kᵗ`; conversely a tame field is defectless (§2.3, tame lifting) and
 henselian defectless fields are algebraically maximal (§2.4).
@@ -1048,6 +1050,15 @@ henselian defectless fields are algebraically maximal (§2.4).
 - The nontriviality hypothesis of the separable characterization is needed: the trivially valued
   `𝔽_p(t)` is separably tame (LocalFieldsRamificationPartII §2.7, Checks) and
   separable-algebraically maximal, but its residue field `𝔽_p(t)` is not perfect.
+- The henselian hypothesis of the characterization by `Kᵗ = Kˢ` is needed. Fix prolongations `v` of
+  the `t`-adic and `w` of the `(t − 1)`-adic valuation of `𝔽_p(t)` to `𝔽_p(t)ˢ`, with decomposition
+  groups `D_v` and `D_w`, and let `K` be the fixed field of `D_w` (the henselization for `w`), valued
+  by `v`. The fixed field of `D_v ∩ D_w` is henselian for the restrictions of `v` and `w`, which are
+  independent, hence separably closed (F. K. Schmidt's theorem); it is the henselization of `(K, v)`,
+  so that `Kʰ = Kˢ` and `Kᵗ = Kˢ`, and `IsSeparablyTameField` holds for `v` (§6.1). But `K` is not
+  henselian for `v` (it would then be separably closed, while its residue field for `w` is `𝔽_p`),
+  so it is not a separably tame field; `Kˢ/K` is immediate, so `K` is not separable-algebraically
+  maximal either, as KK09 Proposition 2.14 requires.
 
 ### 6.4 Relative algebraic closure in tame fields
 
@@ -1566,9 +1577,9 @@ Bézout rings, `Algebra.IsIntegral.finite`; Tau Ceti `TauCeti.Ring.IsJapanese`,
 - Roadmaps on the model theory of valued fields of positive residue characteristic (tame fields,
   algebraically maximal Kaplansky fields) consume Layers 2–3, 5 and 6.
 - Roadmaps on models over valuation rings consume Layer 10.
-- Roadmaps on main that use defectless hypotheses (AdicCoefficientsAndComparisonsPartII §5.2a,
-  EtaleCohomologyFoundations §F.0.A1, K2SymbolsBrauer §10.27) cannot import this roadmap; §§2.6 and
-  10.3 compare their hypotheses with the notions here.
+- Other roadmaps that use defectless hypotheses (AdicCoefficientsAndComparisonsPartII §5.2a,
+  EtaleCohomologyFoundations §F.0.A1, K2SymbolsBrauer §10.27) precede this one and do not import it;
+  §§2.6 and 10.3 compare their hypotheses with the notions here.
 
 ## Scope and ownership
 
@@ -1593,7 +1604,7 @@ criteria (Layer 10).
 
 No other roadmap defines the invariants of Layer 0, the defect, defectless fields, distances,
 transcendence defect or standard valuation transcendence bases.
-Several of them extend notions that roadmaps on main state in a special setting, and are compared
+Several of them extend notions that other roadmaps state in a special setting, and are compared
 with them above rather than requested from them: the initial index of `p`-valued fields
 (PadicallyClosedFields §0.3, compared in §0.2), the valuation bases of normed spaces
 (PadicDifferentialEquationsAndRigidCohomology §RD.0.47, compared in §0.3), the stability of analytic
