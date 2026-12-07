@@ -1,0 +1,16 @@
+{
+ "review": {
+  "status": "accepted",
+  "reviewer": "independent-review-PRREVIEW-IntegrableDispersiveEquations~2",
+  "head": "35e8c11bc555af663c4f161dd8ea3ccfcd553444",
+  "pr": 4346,
+  "folder": "IntegrableDispersiveEquations",
+  "date": "2026-12-07",
+  "findings": 0,
+  "blocking": 0,
+  "corrections": 1,
+  "format_notes": 0,
+  "notes": "incremental re-review of 147 changed lines since 2980059. Checked: the previous R01, C01 and C02 (all repaired); the four new theorems and eight new definitions of Suggested.lean recomputed against README 6.2, 7.1-7.3, 8.1-8.2 and 9.1 (sigma recursion by hand and on solitons in exact arithmetic for n = 0..3, the one-soliton Marchenko kernel, the box potential for a and b with both signs, the linear limit for the b law); elaboration (21 sorry warnings only); one-tactic probe on the new theorems (none closes); elaborated signatures against the README; dependency check (0 problems); automatic checks all passed; pull-request text agrees with the head. Sampled sections 6.2 and 7.2 fall in the change only by a sentence naming declarations; no locator changed and no source was opened this round. One small correction: the module docstring calls the NLS reconstruction (9.2), a summary headline, an intermediate step.",
+  "text": "d9111e15a0b9fb64"
+ }
+}
