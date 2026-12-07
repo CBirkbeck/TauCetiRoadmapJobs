@@ -1,0 +1,16 @@
+{
+ "review": {
+  "status": "needs_changes",
+  "reviewer": "independent-review-PRREVIEW-UnimodularTriangulationsAndKnudsenMumfordWaterman~1",
+  "head": "7f7ecdd69720d422d941e3166e75b4114f34be73",
+  "pr": 4526,
+  "folder": "UnimodularTriangulationsAndKnudsenMumfordWaterman",
+  "date": "2026-12-07",
+  "findings": 1,
+  "blocking": 1,
+  "corrections": 4,
+  "format_notes": 2,
+  "notes": "Full review. All 12 sampled targets (1.1-4.4) checked against Haase-Paffenholz-Piechnik-Santos (arXiv:1405.1687v3) at 21 locators and by computation; one false sentence in the route of 4.1 (index V/ord(m); a triangle of index 3 gives index 2), no stated result false. Automatic checks all passed; dependency check 0 problems; Suggested.lean elaborates with 12 sorry warnings only; one-tactic probe closes none of the 12 theorems. Six pinned declarations and three roadmaps on main resolved. Not verifiable: Kempf-Knudsen-Mumford-Saint-Donat Chapter III (paywalled), Reeve 1957 (no legal copy), the outside Resolution Lean project (no address); ConeComplexesAndSubdivisions has no readable text.",
+  "text": "3295830842f6cc0a"
+ }
+}
