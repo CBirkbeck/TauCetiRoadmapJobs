@@ -1,0 +1,16 @@
+{
+ "review": {
+  "status": "needs_changes",
+  "reviewer": "independent-review-PRREVIEW-ReedyCategories~1",
+  "head": "634967e9e34e79eb7d0f6af47d009267be752655",
+  "pr": 4661,
+  "folder": "ModelCategoryTheory/ReedyCategories",
+  "date": "2026-12-07",
+  "findings": 6,
+  "blocking": 6,
+  "corrections": 7,
+  "format_notes": 1,
+  "notes": "Full review. All 13 sampled sections checked against Riehl (author's page), Berger-Moerdijk (arXiv v1), Shulman and HTT section A.2.9; Hovey Thm 5.2.5 not read. Findings: missing cocontinuity in 4.2.1/6.2.2 (counterexample computed), false iff in 4.2.2, wrong variance in 5.1.4, V-model categories unowned in 6.2.3, Mathlib weighted limits restated in 2.1.1, no headline in Suggested.lean although 4.1.3 is statable (scratch probe elaborates). Cross-roadmap citations resolve. Targeted build succeeds, Suggested.lean elaborates with no message. The two cycles reported by the dependency check are set aside as artefacts of the family name and of a same-named folder in #2269; no UPWARD line. Ownership against #2269 (strict Reedy model structure) left to the human reviewers.",
+  "text": "1fadbedd097c6a88"
+ }
+}
