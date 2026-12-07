@@ -1,0 +1,16 @@
+{
+ "review": {
+  "status": "accepted",
+  "reviewer": "independent-review-PRREVIEW-BellPolynomialsAndRiordanArrays~2",
+  "head": "1735d2d21bd0b4b72a1b00cdb678ca303dd8a154",
+  "pr": 4358,
+  "folder": "BellPolynomialsAndRiordanArrays",
+  "date": "2026-12-07",
+  "findings": 0,
+  "blocking": 0,
+  "corrections": 1,
+  "format_notes": 1,
+  "notes": "Full re-review. The previous review had no finding; its two small corrections and four format notes are all taken up at this head. All 22 sections recomputed on degenerate and small cases with exact rationals (adversarial table in the report); all 15 sampled targets checked by computation. Suggested.lean elaborates at the pins with 30 sorry warnings and no error; one-tactic probe on all 30 admitted statements, none closed; 87 signatures read against the README. Dependency check: 0 problems, no UPWARD or CYCLE. 18 cross-roadmap citations resolved (main and open heads). Sources: 0 of 68 locators verified against a text (Shapiro et al. and Comtet paywalled, Charalambides and Pitman not obtainable); wording and arrangement not compared; flagged to the human reviewers. One automatic check set aside as a false positive (two Mathlib names ending in a prime).",
+  "text": "46b2610a6537dde5"
+ }
+}
