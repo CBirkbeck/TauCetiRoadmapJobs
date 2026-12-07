@@ -1,0 +1,16 @@
+{
+ "review": {
+  "status": "accepted",
+  "reviewer": "independent-review-PRREVIEW-PadicHodgeRegulators~14",
+  "head": "a7a9df2557fb0928ac5ad52b63116c73e407ce9c",
+  "pr": 4656,
+  "folder": "PadicHodgeRegulators",
+  "date": "2026-12-07",
+  "findings": 0,
+  "blocking": 0,
+  "corrections": 1,
+  "format_notes": 1,
+  "notes": "review of the change against main: 24 changed lines since ffd6ddd. All 12 rewritten PadicPeriodRings citations resolved against that roadmap's README at this head (sections 2.1-2.8, 3.1-3.3, 4.1-4.3, 5.1-5.6, 6.1-6.3, 7.1-7.4 exist and state what is cited; conventions for t, phi, filtration and the fundamental sequence recomputed on both sides). No statement, heading, layer or Lean declaration changed. Seeded sample checked where affected: 1.3 (HK2011 Remark 1.3.3) and 1.7 (Rubin2000 App. B Cor. 5.2, 5.3). Automatic checks all pass; Suggested.lean elaborates with sorry the only warning; depcheck 0 problems, no UPWARD or CYCLE. One small correction (order against open pull requests changing the same README not stated), one format note (ranges wider than used). Kato1993 and BK1990 not readable.",
+  "text": "7020f9d2ab32d4e3"
+ }
+}
