@@ -1,0 +1,28 @@
+{
+ "review": {
+  "status": "accepted",
+  "reviewer": "independent-review-PRREVIEW-PairsOfFramesAtOnePlace~10",
+  "head": "803f4cc6e124c8af00f8f2d700d3b9bd89753341",
+  "pr": 3533,
+  "folder": "ShortGRH/PairsOfFramesAtOnePlace",
+  "date": "2026-12-07",
+  "findings": 0,
+  "blocking": 0,
+  "corrections": 1,
+  "format_notes": 0,
+  "notes": "incremental re-review of 0 changed lines since 619b15a. Checked: the folder is identical to the head the previous review accepted (no earlier finding to account for); the pull request's title and description read in full against the folder's change from main (no sentence contradicted; one small correction: the reworded definition of a finite place in 2.1 (a) and the Layer 8 identification citing AutomorphicFormsOnReductiveGroups 2.4 are not stated); citations into HolomorphicDiscreteSeriesOfUnitaryGroups 4.1 and SecondMomentsOfPoincareSeries resolved again after those roadmaps changed; mu_l = Lambda recomputed on U(2,1); dependency check 0 problems; Suggested.lean elaborates with no message and declares nothing; automatic checks all passed. The seeded sample falls in no changed passage; [ShortProof] could not be opened (left to the human reviewers).",
+  "text": "5184e12cc5706a2d",
+  "carried": {
+   "from": "803f4cc6e124c8af00f8f2d700d3b9bd89753341",
+   "head": "803f4cc6e124c8af00f8f2d700d3b9bd89753341",
+   "findings": 1,
+   "lines": 0,
+   "folders": [],
+   "corrections": true
+  },
+  "rewrote": {
+   "from": "044e38096c2dc2d1",
+   "to": "5184e12cc5706a2d"
+  }
+ }
+}
