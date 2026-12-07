@@ -1,0 +1,16 @@
+{
+ "review": {
+  "status": "needs_changes",
+  "reviewer": "independent-review-PRREVIEW-AccessibleLimits~1",
+  "head": "c68855ef80b7ce0ad6b4f75e862df7c718cd5d33",
+  "pr": 4658,
+  "folder": "ModelCategoryTheory/AccessibleLimits",
+  "date": "2026-12-07",
+  "findings": 4,
+  "blocking": 4,
+  "corrections": 6,
+  "format_notes": 3,
+  "notes": "Full review. Seeded sample (all eleven sections 1.1 to 7.1) checked: 18 locators in Positselski (arXiv v3), 2 in GKR, 2 in HTT, 1 in Joyal-Street read at the text and agree; Adamek-Rosicky and Makkai-Pare not readable legally (not verifiable). Automatic checks all passed; Suggested.lean elaborates with sorry as the only warning; dependency check 0 problems. One-tactic probe closes none of the five theorems. Findings: a cited Mathlib file (Inserter/Accessible.lean) and Tau Ceti pasting/symmetry absent at the pins; unowned well-copoweredness in the route of 7.1.2; a Check on free abelian groups not provable in ZFC; statable headline theorems absent from Suggested.lean (elaborated in a probe copy). Overlap with pull request 2269 (ModelCategories 5.4, family index file) left to the human reviewers.",
+  "text": "37f9a6a5e12588e2"
+ }
+}
