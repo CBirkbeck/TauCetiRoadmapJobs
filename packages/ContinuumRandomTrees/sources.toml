@@ -1,0 +1,96 @@
+schema = "tauceti-roadmap-sources/v1"
+roadmap = "ContinuumRandomTrees"
+
+[[source]]
+id = "LG"
+authors = "Jean-Francois Le Gall"
+title = "Random trees and applications"
+year = 2005
+venue = "Probability Surveys 2005, Vol. 2, 245-311"
+doi = "10.1214/154957805100000140"
+arxiv = "math/0511515v1"
+locator_scheme = "theorem"
+locator = "Theorem 2.2"
+url = "https://arxiv.org/abs/math/0511515v1"
+fetched_from = "https://arxiv.org/pdf/math/0511515v1"
+fetched_at = "2026-12-07T09:29:50Z"
+sha256 = "d7c4fba80c5f5cbc836fc438b19f88604cf1a98e98c850409ba2a5a537166e63"
+licence_class = "open-repository"
+status = "certified"
+accessed = "2026-12-07"
+version_note = "arXiv v1"
+cited_for = ["2.2"]
+
+[[source]]
+id = "LGM"
+authors = "Jean-François Le Gall, Grégory Miermont"
+title = "Scaling limits of random trees and planar maps"
+year = 2011
+arxiv = "1101.4856v2"
+locator_scheme = "theorem"
+locator = "Theorem 3.1"
+url = "https://arxiv.org/abs/1101.4856v2"
+fetched_from = "https://arxiv.org/pdf/1101.4856v2"
+fetched_at = "2026-12-07T09:30:03Z"
+sha256 = "fb1c656321188b153f10779dbb1dd664f8023df6f242a67f0c1332d4b06c29db"
+licence_class = "open-repository"
+status = "certified"
+accessed = "2026-12-07"
+version_note = "arXiv v2"
+cited_for = ["2.2"]
+
+[[source]]
+id = "ADH"
+authors = "Romain Abraham, Jean-Francois Delmas, Patrick Hoscheit"
+title = "A note on Gromov-Hausdorff-Prokhorov distance between (locally) compact measure spaces"
+year = 2012
+venue = "Electronic Journal of Probability 18 (2013) 14"
+doi = "10.1214/EJP.v18-2116"
+arxiv = "1202.5464v1"
+locator_scheme = "theorem"
+locator = "Proposition 3.3"
+url = "https://arxiv.org/abs/1202.5464v1"
+fetched_from = "https://arxiv.org/pdf/1202.5464v1"
+fetched_at = "2026-12-07T09:30:08Z"
+sha256 = "05c7a1c20ce7686cad78d1823afd0dc059ffbb542eb18705ad7cf8d591ee2cbc"
+licence_class = "open-repository"
+status = "certified"
+accessed = "2026-12-07"
+version_note = "arXiv v1"
+cited_for = ["2.3"]
+
+[[source]]
+id = "K"
+authors = "Igor Kortchemski"
+title = "A simple proof of Duquesne's theorem on contour processes of conditioned Galton-Watson trees"
+year = 2011
+venue = "Séminaire de Probabilités XLV, 537-558, Lecture Notes in Math., 2078, Springer, Cham, 2013"
+doi = "10.1007/978-3-319-00321-4_20"
+arxiv = "1109.4138v3"
+locator_scheme = "theorem"
+locator = "Theorem 3"
+url = "https://arxiv.org/abs/1109.4138v3"
+fetched_from = "https://arxiv.org/pdf/1109.4138v3"
+fetched_at = "2026-12-07T09:30:13Z"
+sha256 = "86dfe68f05a856902914d8fa173f7994f9f6d2b28c94508ea2ab0864bfc889e6"
+licence_class = "open-repository"
+status = "certified"
+accessed = "2026-12-07"
+version_note = "arXiv v3"
+cited_for = ["5.3"]
+
+[[source]]
+id = "DLG"
+authors = "Thomas Duquesne, Jean-Francois Le Gall"
+title = "Random Trees, Levy Processes and Spatial Branching Processes"
+year = 2005
+locator_scheme = "theorem"
+locator = "Theorem 2.3.1"
+url = "https://www.imo.universite-paris-saclay.fr/~jean-francois.le-gall/Mono-revised.pdf"
+fetched_from = "https://www.imo.universite-paris-saclay.fr/~jean-francois.le-gall/Mono-revised.pdf"
+fetched_at = "2026-12-07T09:38:44Z"
+sha256 = "594a11183e2460c2f08de7ccd024e7d05a80034ea68e1ff63916f5f8da580285"
+licence_class = "author-page"
+status = "certified"
+accessed = "2026-12-07"
+cited_for = ["5.3"]

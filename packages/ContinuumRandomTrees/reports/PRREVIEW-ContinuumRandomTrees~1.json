@@ -1,0 +1,16 @@
+{
+ "review": {
+  "status": "needs_changes",
+  "reviewer": "independent-review-PRREVIEW-ContinuumRandomTrees~1",
+  "head": "9a0083c4b407f891e700a495d298481b49d847d2",
+  "pr": 4331,
+  "folder": "ContinuumRandomTrees",
+  "date": "2026-12-07",
+  "findings": 1,
+  "blocking": 1,
+  "corrections": 3,
+  "format_notes": 1,
+  "notes": "Full review. Sample: all 15 seeded targets; locators read in LG, LGM, ADH, K and DLG (arXiv version and the authors' revised version); V, A3, MM, Ka and Li could not be read and are listed as not verifiable. Every Check and worked value recomputed; adversarial table has 21 rows. Suggested.lean elaborates with 38 sorry warnings only; #check of every declaration compared with the README; one-tactic probe closes none of the 38 targets. Dependency check: 0 problems; all cross-roadmap citations resolve on main. Automatic checks: the import rule is a format note (two other roadmaps' Suggested modules are imported, as its suppliers on main do); the undeclared-name hit is a false positive (a name of the author's external library). Finding R01 (P2): the Brownian bridge minimum, normalized excursion and Vervaat's theorem are also owned, as the case alpha = 2, by the open roadmap SpectrallyPositiveLevyProcesses (pull request 4397), with no statement of ownership in either.",
+  "text": "fb275b46e7c75766"
+ }
+}
