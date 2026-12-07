@@ -3,21 +3,21 @@ roadmap = "DefectOfValuedFields"
 
 [[source]]
 id = "K10a"
-version_note = "arXiv v1 numbering. The author's page carries a version of 7.1.2011 and a corrected version of 24.2.2020, which follow the journal numbering: from Proposition 4.4 on, the numbers of Section 4 are lower by one (no Corollary 4.3); Sections 1-3 and 5 agree."
 authors = "Franz-Viktor Kuhlmann"
 title = "A classification of Artin-Schreier defect extensions and a characterization of defectless fields"
 year = 2010
 venue = "Illinois J. Math. 54 (2010), 397-448"
 arxiv = "1003.5639v1"
 locator_scheme = "theorem"
-locator = "Theorems 1.1, 1.2, 1.4, 1.11; Lemmas 2.3-2.9, 2.16-2.31; Proposition 4.2; Theorem 4.6; Theorems 5.1, 5.2"
+locator = "(1.2), (2.1), (2.2); Theorems 1.1, 1.2, 1.4, 1.6, 1.8, 1.11; Lemmas 2.1, 2.3-2.5, 2.7, 2.9, 2.11, 2.13, 2.14, 2.16-2.18, 2.21-2.28, 2.31; Corollaries 2.2, 2.6, 2.10, 2.12, 2.20, 2.30; Proposition 2.8; Theorem 2.19; Example 2.15; Lemmas 3.1, 3.7; Theorem 3.5; Lemmas 4.1, 4.8, 4.10, 4.15, 4.16; Propositions 4.2, 4.4, 4.5, 4.14; Corollaries 4.3, 4.7; Theorem 4.6; Examples 4.17-4.20; Theorems 5.1, 5.2; Lemma 6.1; Proposition 6.3"
 url = "https://arxiv.org/abs/1003.5639v1"
 fetched_at = "2026-12-07T05:40:51Z"
 sha256 = "3b8ff16508f64e234b9099dd6214dba7aac50b2f1ca9549a1d8086cc446a602c"
 licence_class = "operator-local"
 status = "certified"
 accessed = "2026-12-07"
-cited_for = ["Layers 0-5"]
+version_note = "arXiv v1 numbering throughout. The author's corrected version of 24.2.2020 (operator-local, same work) was read for Lemma 2.27 (stated for v(theta) > 0) and Lemma 2.31 (whose uniqueness of the prolongation it proves through K11b Theorem 1); it and the author's version of 7.1.2011 follow the journal numbering, in which from Proposition 4.4 on the numbers of Section 4 are lower by one (no Corollary 4.3); Sections 1-3 and 5 agree."
+cited_for = ["Layers 0-6"]
 
 [[source]]
 id = "K19c"
@@ -28,14 +28,14 @@ venue = "Illinois J. Math. 63, no. 3 (2019), 463-468"
 doi = "10.1215/00192082-7902469"
 arxiv = "1812.01836v1"
 locator_scheme = "theorem"
-locator = "Lemma 3.1"
+locator = "Lemma 2.1, Example 2.2, Lemma 3.1"
 url = "https://doi.org/10.1215/00192082-7902469"
 fetched_at = "2026-12-07T05:41:34Z"
 sha256 = "fed1cf9d9754b42749416c50432f7fe3e4be3c88a0b66a01d8938c4b589e5253"
 licence_class = "operator-local"
 status = "certified"
 accessed = "2026-12-07"
-cited_for = ["Layer 4 (4.5)"]
+cited_for = ["Layer 5 (5.4)", "Layer 6 (6.4)"]
 
 [[source]]
 id = "K10b"
@@ -45,14 +45,14 @@ year = 2010
 venue = "Trans. Amer. Math. Soc. 362 (2010), 5697-5727"
 arxiv = "1003.5678v1"
 locator_scheme = "theorem"
-locator = "Theorem 1.1, Corollary 1.2, Theorem 1.3, Corollary 1.4; Lemmas 2.5, 2.8; Corollaries 2.6, 2.12; Theorem 2.14; Lemma 2.17"
+locator = "Sections 1.1-1.2; Theorems 1.1, 1.3; Corollaries 1.2, 1.4; Lemmas 2.5, 2.8, 2.17; Corollaries 2.6, 2.12, 2.15; Theorem 2.14; Proposition 3.1; Propositions 4.5, 4.6, 4.12, 4.13; Lemmas 5.1-5.5"
 url = "https://arxiv.org/abs/1003.5678v1"
 fetched_at = "2026-12-07T05:41:48Z"
 sha256 = "fd49b1873fc245363d1bae9edcef02c96e3d37c7d6ab8a4c7e1c852e954ab808"
 licence_class = "operator-local"
 status = "certified"
 accessed = "2026-12-07"
-cited_for = ["Layers 1, 6"]
+cited_for = ["Layers 2, 8"]
 
 [[source]]
 id = "K11"
@@ -62,14 +62,14 @@ year = 2011
 venue = "Commutative Algebra: Noetherian and Non-Noetherian Perspectives, Springer 2011, 277-318"
 arxiv = "1004.2135"
 locator_scheme = "theorem"
-locator = "(1.2), (2.1); Example 3.1; Theorems 3.3, 3.16, 3.26; Lemma 4.17; Theorem 6.1"
+locator = "(1.2), (2.1); Examples 3.1, 3.4, 3.14, 3.17; Theorems 3.3, 3.16, 3.26; Section 3 after Remark 3.2; Lemma 4.17; Theorem 6.1; Sections 6, 7"
 url = "https://arxiv.org/abs/1004.2135"
 fetched_at = "2026-12-07T05:41:54Z"
 sha256 = "f6820585b64ea7117f98439a0a5dc2e17db3e765927c1453211d8831ad054c56"
 licence_class = "operator-local"
 status = "certified"
 accessed = "2026-12-07"
-cited_for = ["Layers 0, 1, 4"]
+cited_for = ["Layers 1, 2, 5, 7, 8, 9"]
 
 [[source]]
 id = "K11b"
@@ -86,24 +86,24 @@ sha256 = "7a9840fbcc2afa0796f1d6a97d04753a3fe3e5677d61eabcb5b9aa788bb95ceb"
 licence_class = "operator-local"
 status = "certified"
 accessed = "2026-12-07"
-cited_for = ["Layer 3 (3.4)"]
+cited_for = ["Layer 3 (3.5)", "Layer 5 (5.1)"]
 
 [[source]]
 id = "K16"
-venue = "J. reine angew. Math. 719 (2016), 1-43"
 authors = "Franz-Viktor Kuhlmann"
 title = "The algebra and model theory of tame valued fields"
 year = 2016
+venue = "J. reine angew. Math. 719 (2016), 1-43"
 arxiv = "1304.0194v2"
 locator_scheme = "theorem"
-locator = "Lemma 2.17, Theorems 2.18, 2.22, Lemma 3.1, Theorem 3.2, Corollary 3.4, Lemma 3.7, Theorem 3.10"
+locator = "Section 2.3; Lemma 2.17; Theorems 2.18, 2.22; Lemma 3.1; Theorem 3.2; Corollary 3.4; Lemma 3.7; Theorem 3.10"
 url = "https://arxiv.org/abs/1304.0194v2"
 fetched_at = "2026-12-07T05:42:14Z"
 sha256 = "0fed8e65c4604a5b98fdc7a29f54f5cae7a3dd6bb7b82346c114f53d7e9b812b"
 licence_class = "operator-local"
 status = "certified"
 accessed = "2026-12-07"
-cited_for = ["Layers 1, 2"]
+cited_for = ["Layers 2, 6"]
 
 [[source]]
 id = "K19"
@@ -113,31 +113,31 @@ year = 2019
 venue = "Israel J. Math. 234 (2019), 927-958"
 arxiv = "1701.05508"
 locator_scheme = "theorem"
-locator = "Theorems 1.2, 1.3, 1.4, 1.6; Proposition 1.5; Theorems 2.2, 2.3"
+locator = "Section 1.1; Theorems 1.2, 1.3, 1.4, 1.6; Proposition 1.5; Lemma 2.1; Theorems 2.2, 2.3; Lemmas 4.1, 4.6, 4.7; Propositions 4.8, 4.9, 5.2, 5.3; Section 5"
 url = "https://arxiv.org/abs/1701.05508"
 fetched_at = "2026-12-07T05:42:55Z"
 sha256 = "e2571cbda3d2920daa1763897ba95ddda46d64ffc7925768160bdc7735ddf7c7"
 licence_class = "operator-local"
 status = "certified"
 accessed = "2026-12-07"
-cited_for = ["Layer 7"]
+cited_for = ["Layers 6, 9"]
 
 [[source]]
 id = "KR23"
-venue = "Trans. Amer. Math. Soc. 376 (2023), 2693-2738"
 authors = "Franz-Viktor Kuhlmann, Anna Rzepka"
 title = "The valuation theory of deeply ramified fields and its connection with defect extensions"
 year = 2023
+venue = "Trans. Amer. Math. Soc. 376 (2023), 2693-2738"
 arxiv = "1811.04396v5"
 locator_scheme = "theorem"
-locator = "Proposition 1.14; Lemmas 2.2-2.5, 2.9, 2.14; Theorem 2.7; Proposition 2.13; Corollary 2.15; Theorems 3.4, 3.5; Propositions 3.7-3.9"
+locator = "Section 1; Remark 1.11; Proposition 1.14; Theorems 1.10, 1.12; Lemmas 2.2-2.5, 2.8, 2.9, 2.14; Theorem 2.7; Propositions 2.6, 2.13; Corollaries 2.15, 3.6; Theorems 3.4, 3.5; Propositions 3.7-3.9"
 url = "https://arxiv.org/abs/1811.04396v5"
 fetched_at = "2026-12-07T05:43:13Z"
 sha256 = "387c70933cbc4e61df064b9f7c59f1244f647cfbc838ce589337c9a449815508"
 licence_class = "operator-local"
 status = "certified"
 accessed = "2026-12-07"
-cited_for = ["Layers 0, 3, 4, 5"]
+cited_for = ["Layers 1, 3, 5, 6, 7"]
 
 [[source]]
 id = "CKR"
@@ -147,18 +147,17 @@ year = 2025
 venue = "Math. Nachr. 298 (2025), 1549-1577"
 arxiv = "2305.10022"
 locator_scheme = "theorem"
-locator = "Theorems 1.2, 1.3, 1.4; (5)"
+locator = "Theorems 1.1, 1.2, 1.3, 1.4; Section 4"
 url = "https://arxiv.org/abs/2305.10022"
 fetched_at = "2026-12-07T05:43:26Z"
 sha256 = "d4edbf307c4b88d1b5bff4bd39dc04606084816a874b8e1d9ffff9b6c08b71d7"
 licence_class = "operator-local"
 status = "certified"
 accessed = "2026-12-07"
-cited_for = ["Layers 4, 5"]
+cited_for = ["Layer 5 (5.7)", "Layer 7 (7.3)"]
 
 [[source]]
 id = "KK05"
-version_note = "Same theorem numbers in the journal text and in arXiv v1."
 authors = "Hagen Knaf, Franz-Viktor Kuhlmann"
 title = "Abhyankar places admit local uniformization in any characteristic"
 year = 2005
@@ -172,7 +171,8 @@ sha256 = "0fe1b8680513ab583be572bea69e0fe855e5b4c03a417ed1d627db0846ebc49c"
 licence_class = "operator-local"
 status = "certified"
 accessed = "2026-12-07"
-cited_for = ["Layers 1, 6"]
+version_note = "Same theorem numbers in the journal text and in arXiv v1."
+cited_for = ["Layers 2, 8"]
 
 [[source]]
 id = "KK09"
@@ -180,17 +180,17 @@ authors = "Hagen Knaf; Franz-Viktor Kuhlmann"
 title = "Every place admits local uniformization in a finite extension of the function field"
 year = 2009
 venue = "Adv. Math. 221 (2009), 428-453"
-version_note = "Numbering of the arXiv text."
 arxiv = "math/0702856"
 locator_scheme = "theorem"
-locator = "Section 2.3, Proposition 2.14; Theorem 3.8"
+locator = "Sections 1, 2.3; Lemma 2.8; Propositions 2.14, 2.16; Corollary 2.15; Theorem 3.8"
 url = "https://arxiv.org/abs/math/0702856"
 fetched_at = "2026-12-07T05:43:45Z"
 sha256 = "ac50151de81d1e30ea746ada1500636c2457b1ad5e3887c5ab814f9ca9a64a03"
 licence_class = "operator-local"
 status = "certified"
 accessed = "2026-12-07"
-cited_for = ["Layers 2, 7"]
+version_note = "Numbering of the arXiv text."
+cited_for = ["Layers 6, 9"]
 
 [[source]]
 id = "KN"
@@ -198,17 +198,17 @@ authors = "Franz-Viktor Kuhlmann; Asim Naseem"
 title = "Defects of algebraic function fields, completion defects and defect quotients"
 year = 2014
 venue = "Proceedings of the Second International Conference on Valuation Theory (Spain 2011), EMS Series of Congress Reports, 2014, 320-349"
-version_note = "Numbering of the arXiv text."
 arxiv = "1304.0198"
 locator_scheme = "theorem"
-locator = "Propositions 1.1, 1.2; Theorems 1.3, 1.4, 1.5; Lemmas 2.5, 2.7, 2.9, 2.10, 2.11"
+locator = "(9), (10), (20), (21); Sections 1, 2.2, 2.3, 2.5; Propositions 1.1, 1.2; Theorems 1.3, 1.4, 1.5; Lemmas 2.2, 2.3, 2.4, 2.5, 2.7, 2.9, 2.10, 2.11, 2.15, 2.16; Corollary 2.12; Examples 2.13, 2.14"
 url = "https://arxiv.org/abs/1304.0198"
 fetched_at = "2026-12-07T05:43:55Z"
 sha256 = "2dfedd731fe87220fc54a19d71aa65bcdcfa27474185757ab063eb19362bcfed"
 licence_class = "operator-local"
 status = "certified"
 accessed = "2026-12-07"
-cited_for = ["Layers 0, 4, 6"]
+version_note = "Numbering of the arXiv text. Fraction bars are lost in the text extraction: Theorem 1.5 reads d(F|K) = d(L|K)/d(L.F|F) (checked on the rendered page)."
+cited_for = ["Layers 1, 2, 4, 5, 8"]
 
 [[source]]
 id = "BCK"
@@ -225,7 +225,7 @@ sha256 = "e92d492119498a0e481f61ee36480546453ac6810163a58ebd387eb4a653b4ac"
 licence_class = "operator-local"
 status = "certified"
 accessed = "2026-12-07"
-cited_for = ["Layer 0 (0.6)"]
+cited_for = ["Layer 0 (0.3)"]
 
 [[source]]
 id = "RS"
@@ -233,17 +233,17 @@ authors = "Anna Rzepka; Piotr Szewczyk"
 title = "Defect extensions and a characterization of tame fields"
 year = 2023
 venue = "J. Algebra 630 (2023), 68-91"
-version_note = "Numbering of the arXiv text."
 arxiv = "2209.03308"
 locator_scheme = "theorem"
-locator = "Theorems 1.1, 1.2; Lemma 2.10; Proposition 2.5; Propositions 4.2, 4.5; Theorem 4.14; Example 4.1"
+locator = "Theorems 1.1, 1.2, 4.14; Lemmas 2.10, 4.3; Propositions 2.5, 4.2, 4.5; Corollary 4.6; Example 4.1; Section 3"
 url = "https://arxiv.org/abs/2209.03308"
 fetched_at = "2026-12-07T05:44:16Z"
 sha256 = "3f35a2b33028f1827b174dae4253dfb12d7c92da68554428bac45adedf2b7c1f"
 licence_class = "operator-local"
 status = "certified"
 accessed = "2026-12-07"
-cited_for = ["Layers 1, 2"]
+version_note = "Numbering of the arXiv text."
+cited_for = ["Layers 2, 6"]
 
 [[source]]
 id = "CN"
@@ -253,14 +253,14 @@ year = 2021
 venue = "Math. Nachr. 294 (2021), 15-37"
 arxiv = "1907.01859"
 locator_scheme = "theorem"
-locator = "Theorem 2.1, Theorem 4.1"
+locator = "Section 1, Section 2, Theorem 2.1, Theorem 4.1"
 url = "https://arxiv.org/abs/1907.01859"
 fetched_at = "2026-12-07T05:44:49Z"
 sha256 = "95729c7923898ef84f94a59e29f9004241a61950f0b70d48d69e64a2194f743c"
 licence_class = "operator-local"
 status = "certified"
 accessed = "2026-12-07"
-cited_for = ["Layer 8"]
+cited_for = ["Layers 0, 10"]
 
 [[source]]
 id = "D23"
@@ -270,14 +270,14 @@ year = 2023
 venue = "Math. Nachr. 296 (2023), 1041-1055"
 arxiv = "2101.08337"
 locator_scheme = "theorem"
-locator = "Theorem 1.2, Definition 4.8"
+locator = "Section 1, Section 3, Theorem 1.2, Definition 4.8"
 url = "https://arxiv.org/abs/2101.08337"
 fetched_at = "2026-12-07T05:45:37Z"
 sha256 = "fce132d16e4c7319da0ade9ac4e690e6f68e56f8523b1371bad81be48a4593e7"
 licence_class = "operator-local"
 status = "certified"
 accessed = "2026-12-07"
-cited_for = ["Layers 0, 8"]
+cited_for = ["Layers 0, 1, 10"]
 
 [[source]]
 id = "GR03"
@@ -287,14 +287,14 @@ year = 2003
 venue = "Lecture Notes in Math. 1800, Springer 2003"
 arxiv = "math/0201175"
 locator_scheme = "theorem"
-locator = "Definition 6.6.1"
+locator = "Proposition 6.3.6, Theorem 6.3.20, Theorem 6.3.28, Definition 6.6.1, Proposition 6.6.2"
 url = "https://arxiv.org/abs/math/0201175"
 fetched_at = "2026-12-07T05:46:13Z"
 sha256 = "c4ab39ad5cd3f95f12a4c2f1f100f0c9f91578c6cbe2085a1962d111df8d7dc8"
 licence_class = "operator-local"
 status = "certified"
 accessed = "2026-12-07"
-cited_for = ["Layer 5 (5.2)"]
+cited_for = ["Layer 7 (7.2, 7.3)"]
 
 [[source]]
 id = "G68"
@@ -303,13 +303,13 @@ title = "Fibres vectoriels sur un polydisque ultrametrique"
 year = 1968
 venue = "Ann. Sci. Ecole Norm. Sup. (4) 1 (1968), 45-89"
 locator_scheme = "section"
-locator = "II.2 (stable valued field); III.3, Theoreme 3"
+locator = "II.2 (stable valued field)"
 fetched_at = "2026-12-07T05:46:15Z"
 sha256 = "f414ce71702d454fe9908f7647c65d93b502dff780190f592bf5014401d27523"
 licence_class = "operator-local"
 status = "certified"
 accessed = "2026-12-07"
-cited_for = ["Layer 1 (1.1), Scope"]
+cited_for = ["Layer 2 (2.1, 2.6)"]
 
 [[source]]
 id = "T13"
@@ -326,7 +326,7 @@ sha256 = "507d1b37351d176a8a016ab8a9fd05ac315ed85533a80ff1fb5dc7caf32c4f8b"
 licence_class = "operator-local"
 status = "certified"
 accessed = "2026-12-07"
-cited_for = ["Layer 0 (0.2), Layer 1 (1.1)"]
+cited_for = ["Layer 1 (1.1)", "Layer 2 (2.1, 2.6)"]
 
 [[source]]
 id = "Kbook"
@@ -334,15 +334,15 @@ authors = "Franz-Viktor Kuhlmann"
 title = "Valuation theory, book in preparation, Chapter 11"
 year = 2011
 venue = "unpublished draft, author's page (version of 14 July 2011)"
-version_note = "Unpublished; cited only as the complete written proof of the henselization criterion for defectless fields."
 locator_scheme = "theorem"
-locator = "Theorem 11.12"
+locator = "Section 11.2, Corollaries 11.8, 11.18, 11.29, 11.31, Lemmas 11.9, 11.17, 11.26, 11.30, Theorems 11.12, 11.23, 11.27, 11.33, 11.34"
 fetched_at = "2026-12-07T05:46:37Z"
 sha256 = "881de575939a2b8b5ed34e0fdc649c8d5c05f115bc9bec1f274fa1ac209d3423"
 licence_class = "operator-local"
 status = "certified"
 accessed = "2026-12-07"
-cited_for = ["Layer 1 (1.3)"]
+version_note = "Unpublished draft of the author's book. Theorem 11.12 (the henselization criterion) is the complete written proof the published sources refer to; the design gives its proof route from the degree formula. Other results are cited as written proofs of standard facts."
+cited_for = ["Layers 1, 2, 9"]
 
 [[source]]
 id = "Endler72"
@@ -351,11 +351,11 @@ title = "Valuation theory"
 year = 1972
 venue = "Universitext, Springer, Berlin 1972"
 locator_scheme = "theorem"
-locator = "(17.5), Theorems 18.2, 18.6"
+locator = "(17.5), Section 18, Theorems 18.2, 18.6"
 licence_class = "none"
 status = "uncertified"
 version_note = "Paywalled book, not opened; cited by its locator without the text."
-cited_for = ["Layers 0, 1, 8"]
+cited_for = ["Layers 0, 1, 2, 10"]
 
 [[source]]
 id = "Ostrowski35"
@@ -368,7 +368,7 @@ locator = "the lemma of Ostrowski (defect is a power of the residue characterist
 licence_class = "none"
 status = "uncertified"
 version_note = "Not opened; cited by its locator without the text. The roadmap's proof route follows Kuhlmann, The defect, Lemma 4.17 and the proof after it."
-cited_for = ["Layer 0 (0.3)"]
+cited_for = ["Layer 1 (1.4)"]
 
 [[source]]
 id = "ZariskiSamuelII"
@@ -381,7 +381,7 @@ locator = "Chapter VI, Corollary to Theorem 25"
 licence_class = "none"
 status = "uncertified"
 version_note = "Paywalled book, not opened; cited by its locator without the text."
-cited_for = ["Layer 0 (0.3)"]
+cited_for = ["Layer 1 (1.4)"]
 
 [[source]]
 id = "BourbakiAC6"
@@ -394,7 +394,7 @@ locator = "Chapter VI, Section 8, no. 5, Theoreme 2"
 licence_class = "none"
 status = "uncertified"
 version_note = "Paywalled book, not opened; cited by its locator without the text."
-cited_for = ["Layer 8 (8.1)"]
+cited_for = ["Layer 10 (10.1)"]
 
 [[source]]
 id = "Warner89"
@@ -403,11 +403,11 @@ title = "Topological fields"
 year = 1989
 venue = "North-Holland Mathematics Studies 157, North-Holland, Amsterdam 1989"
 locator_scheme = "theorem"
-locator = "Theorem 31.21"
+locator = "Theorems 31.21, 32.19, 32.20"
 licence_class = "none"
 status = "uncertified"
-version_note = "Paywalled book, not opened; cited by its locator without the text, as it is used in Kuhlmann 2010 (Illinois J. Math.), proof of Theorem 3.5."
-cited_for = ["Layer 1 (1.7)"]
+version_note = "Paywalled book, not opened; cited by its locator without the text, as used in Kuhlmann 2010 (Illinois J. Math.), proofs of Theorems 3.5 and 5.2, and in Kuhlmann-Naseem, Lemma 2.4."
+cited_for = ["Layer 2 (2.3)", "Layer 4 (4.1)"]
 
 [[source]]
 id = "Delon81"
@@ -420,4 +420,19 @@ locator = "finite p-degree; an algebraically maximal field that is not defectles
 licence_class = "none"
 status = "uncertified"
 version_note = "Not opened; attributed through Kuhlmann 2010 (Illinois J. Math.), Theorem 3.5, and Kuhlmann, The defect, Theorem 3.26."
-cited_for = ["Layer 1 (1.9), (1.11)"]
+cited_for = ["Layer 2 (2.4, 2.5)"]
+
+[[source]]
+id = "KV14"
+authors = "Franz-Viktor Kuhlmann; Izabela Vlahu"
+title = "The relative approximation degree in valued function fields"
+year = 2014
+venue = "Mathematische Zeitschrift 276"
+doi = "10.1007/s00209-013-1194-1"
+locator_scheme = "theorem"
+locator = "Lemma 10.1, Theorem 9.1, Corollary 7.7, Theorems 11.1, 14.5"
+url = "https://doi.org/10.1007/s00209-013-1194-1"
+licence_class = "none"
+status = "uncertified"
+version_note = "Paywalled; cited by its locators without the text, through the statements Kuhlmann 2019 (Israel J. Math.) quotes and applies: its Lemma 4.1 (= Lemma 10.1), Lemma 4.7 (from Theorem 9.1 and Corollary 7.7), the proof of Proposition 5.2 (Theorem 11.1) and Theorem 1.4 (Theorem 14.5)."
+cited_for = ["Layer 9 (9.2)"]

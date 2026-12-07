@@ -1,0 +1,1845 @@
+{
+ "roadmap": "DefectOfValuedFields",
+ "title": "The defect of valued fields",
+ "parent": null,
+ "summary": "The defect of finite and algebraic extensions of fields with arbitrary Krull valuations (Ostrowski's formula [L:K] = Σ dᵢeᵢfᵢ), defectless fields and their permanence, distances and immediate extensions, completions of arbitrary height, the classification of defect extensions of prime degree into dependent and independent defect with Kuhlmann's characterization of henselian defectless fields, tame and roughly tame fields, independent defect and deeply ramified fields, the generalized stability theorem and inertial generation for valued function fields without transcendence defect, henselian rationality, and finiteness of integral closures and essential finite generation of valuation rings.",
+ "baseline": {
+  "mathlib": "1b1ccf4b088b32fa3f23f2de1127433254a81e1e",
+  "tauceti": "2fd255d997f47c0b5d834ee416c7015d55444ce5"
+ },
+ "layers": [
+  {
+   "key": "0",
+   "title": "Invariants of an extension of valued fields",
+   "targets": [
+    {
+     "id": "0.1",
+     "kind": "definition",
+     "name": "ramificationIndex / residueDegree",
+     "statement": "For an extension (L,W)/(K,V), e(W/V) is the index of the image of Γ_K in Γ_L (0 if infinite) and f(W/V) = [κ_L:κ_K] (0 if infinite).",
+     "hypotheses": [
+      "W.comap (algebraMap K L) = V"
+     ],
+     "locator": {
+      "source": "K10a",
+      "where": "(1.2); CN §1"
+     },
+     "prerequisites": [
+      "mathlib:ValuationSubring.ValueGroup",
+      "mathlib:Valuation.HasExtension.mapValueGroup₀",
+      "mathlib:Subgroup.index",
+      "mathlib:Module.finrank",
+      "roadmap:AxKochenErshov Layer 1"
+     ],
+     "api": [
+      {
+       "name": "multiplicative",
+       "role": "tower",
+       "statement": "e and f are multiplicative in towers when finite"
+      },
+      {
+       "name": "le_finrank",
+       "role": "bound",
+       "statement": "for finite L/K, e·f ≤ [L:K] (AxKochenErshov Layer 1)"
+      },
+      {
+       "name": "eq_TauCeti",
+       "role": "compatibility",
+       "statement": "for local fields e = TauCeti.ramificationIndex; for DVRs e = Ideal.ramificationIdx; for places e = TauCeti.Place.ramificationIdx"
+      }
+     ],
+     "tests": [
+      {
+       "name": "qp_sqrt_p",
+       "kind": "computation",
+       "statement": "ℚ_p(√p)/ℚ_p: e = 2, f = 1; unramified quadratic: e = 1, f = 2"
+      },
+      {
+       "name": "trivial_valuation",
+       "kind": "degenerate",
+       "statement": "trivial valuation: e = 1, f = [L:K] including inseparable L"
+      }
+     ]
+    },
+    {
+     "id": "0.2",
+     "kind": "definition",
+     "name": "initialIndex",
+     "statement": "For Γ ⊆ Γ' with Γ'/Γ finite, ε(Γ'|Γ) = #{γ ∈ Γ' : 0 ≤ γ < α for all α ∈ Γ, α > 0}; ε(W/V) = ε(Γ_L|Γ_K). 1 ≤ ε ≤ e; ε = 1 if Γ_K has no least positive element; ε = e if Γ_K ≅ ℤ; Mathlib's Ideal.ramificationIdx of a maximal ideal of the integral closure equals ε; for p-valuations ε = [Δ_L:Δ_K].",
+     "hypotheses": [
+      "L/K finite"
+     ],
+     "locator": {
+      "source": "CN",
+      "where": "§1; D23 §1; Endler72 §18"
+     },
+     "prerequisites": [
+      "target:0.1",
+      "roadmap:LocalFieldsRamificationPartII §1.1",
+      "roadmap:PadicallyClosedFields §0.3",
+      "mathlib:Ideal.ramificationIdx",
+      "mathlib:Ideal.inertiaDeg",
+      "mathlib:Module.length"
+     ],
+     "api": [
+      {
+       "name": "le_ramificationIndex",
+       "role": "bound",
+       "statement": "ε ≤ e, with equality iff every class of Γ_L/Γ_K has a representative in [0, Γ_K^{>0})"
+      },
+      {
+       "name": "ramificationIdx_eq",
+       "role": "compatibility",
+       "statement": "Ideal.ramificationIdx 𝔪 V = ε(W/V) for D_𝔪 = W"
+      }
+     ],
+     "tests": [
+      {
+       "name": "half_Z",
+       "kind": "computation",
+       "statement": "Γ_K = ℤ, Γ_L = ½ℤ: ε = 2 = e"
+      },
+      {
+       "name": "lex",
+       "kind": "non-example",
+       "statement": "Γ_K = ℤ×ℤ lex, Γ_L = ½ℤ×ℤ: ε = 1 < e = 2 (ℚ_p((t)), L = K(√t)); Mathlib's ramificationIdx is 1, not e"
+      },
+      {
+       "name": "dense",
+       "kind": "computation",
+       "statement": "Γ_K = ℤ[1/2], Γ_L = ℤ[1/2] + ⅓ℤ: ε = 1 < e = 3"
+      }
+     ]
+    },
+    {
+     "id": "0.3",
+     "kind": "theorem",
+     "name": "finrank_eq_mul_iff_exists_valuationBasis",
+     "statement": "A K-basis b of L is a valuation basis when v(Σcᵢbᵢ) = min v(cᵢbᵢ). For finite (L,W)/(K,V): [L:K] = e·f iff a standard valuation basis exists iff a valuation basis exists.",
+     "hypotheses": [
+      "L/K finite",
+      "W a prolongation of V"
+     ],
+     "locator": {
+      "source": "BCK",
+      "where": "Definition 1.1, Proposition 3.1"
+     },
+     "prerequisites": [
+      "target:0.1",
+      "mathlib:Module.Basis",
+      "roadmap:PadicDifferentialEquationsAndRigidCohomology §RD.0.47"
+     ],
+     "api": [
+      {
+       "name": "reindex_smul",
+       "role": "invariance",
+       "statement": "invariant under reindexing and scaling by Kˣ"
+      },
+      {
+       "name": "rank_one",
+       "role": "compatibility",
+       "statement": "in height one agrees with the valuation-basis predicate of §RD.0.47"
+      }
+     ],
+     "tests": [
+      {
+       "name": "sqrt_p",
+       "kind": "non-example",
+       "statement": "1, √p is a valuation basis of ℚ_p(√p); 1, 1+√p is not (c = (1,−1))"
+      },
+      {
+       "name": "defect",
+       "kind": "non-example",
+       "statement": "𝔽_p(t,s)/𝔽_p(t,sᵖ) has no valuation basis since e·f = 1 < p"
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "key": "1",
+   "title": "The fundamental inequality and the defect",
+   "targets": [
+    {
+     "id": "1.1",
+     "kind": "theorem",
+     "name": "sum_ramificationIndex_mul_residueDegree_le",
+     "statement": "For finite L/K with prolongations W₁..W_g: [L:K] = Σ[L_{Wᵢ}ʰ:Kʰ] and Σ e(Wᵢ/V)f(Wᵢ/V) ≤ [L:K].",
+     "hypotheses": [
+      "L/K finite"
+     ],
+     "locator": {
+      "source": "K10a",
+      "where": "(1.2); KN (9), (10); Endler72 (17.5)"
+     },
+     "prerequisites": [
+      "roadmap:LocalFieldsRamificationPartII §1.4",
+      "roadmap:LocalFieldsRamificationPartII §1.3",
+      "roadmap:AxKochenErshov Layer 1",
+      "target:0.1"
+     ],
+     "api": [],
+     "tests": [
+      {
+       "name": "Q_sqrt2_7",
+       "kind": "computation",
+       "statement": "ℚ(√2)/ℚ at 7: two prolongations, Σ eᵢfᵢ = 2 = [L:K]; counting up to conjugacy gives a spurious defect"
+      }
+     ]
+    },
+    {
+     "id": "1.1b",
+     "kind": "definition",
+     "name": "defect",
+     "statement": "For an h-finite algebraic (L,W)/(K,V) inside Kᵃ, d(W/V) = [Lʰ:Kʰ]/(e·f) with Lʰ = L·Kʰ; equals [L:K]/(e·f) if W is the only prolongation. K is defectless in finite L iff equality in the fundamental inequality iff all d(Wᵢ/V) = 1.",
+     "hypotheses": [
+      "[Lʰ:Kʰ] finite"
+     ],
+     "locator": {
+      "source": "KN",
+      "where": "§2.3; T13 Remark 2.1.1; D23 Definition 4.8; K11 (2.1)"
+     },
+     "prerequisites": [
+      "target:1.1",
+      "roadmap:LocalFieldsRamificationPartII §2.8",
+      "roadmap:RigidAnalyticGeometry §8.2"
+     ],
+     "api": [
+      {
+       "name": "one_le",
+       "role": "bound",
+       "statement": "d ≥ 1 and d(W/V) = d(Wʰ/Vʰ)"
+      },
+      {
+       "name": "normal_conj",
+       "role": "structure",
+       "statement": "for normal L/K all prolongations have the same defect"
+      },
+      {
+       "name": "prime_degree",
+       "role": "characterisation",
+       "statement": "a unibranched extension of prime degree is a defect extension iff immediate"
+      }
+     ],
+     "tests": [
+      {
+       "name": "schmidt",
+       "kind": "computation",
+       "statement": "𝔽_p(t,s)/𝔽_p(t,sᵖ): e = f = 1, d = p (K11 Example 3.1)"
+      },
+      {
+       "name": "trivial",
+       "kind": "degenerate",
+       "statement": "trivial valuation: d = 1 for every finite extension"
+      }
+     ]
+    },
+    {
+     "id": "1.2",
+     "kind": "theorem",
+     "name": "defect_mul",
+     "statement": "For finite M/L/K and a prolongation fixed on M, d(M/K) = d(M/L)·d(L/K); unibranched towers of defectless algebraic extensions are defectless.",
+     "hypotheses": [
+      "prolongation fixed on M"
+     ],
+     "locator": {
+      "source": "K10a",
+      "where": "(2.1), Lemmas 2.1, 2.3; KN Lemma 2.7, (20), (21)"
+     },
+     "prerequisites": [
+      "target:1.1b"
+     ],
+     "api": [],
+     "tests": [
+      {
+       "name": "lifting",
+       "kind": "non-example",
+       "statement": "𝔽_p(t,sᵖ) and 𝔽_p(t+s,sᵖ) over 𝔽_p(tᵖ,sᵖ) are defectless but the compositum 𝔽_p(t,s) over 𝔽_p(t+s,sᵖ) has defect (KN Example 2.14)"
+      }
+     ]
+    },
+    {
+     "id": "1.3",
+     "kind": "theorem",
+     "name": "defect_tame_lift",
+     "statement": "Γ_{Kᵗ} is the p-prime divisible hull of Γ_K and κ_{Kᵗ} the separable closure of κ_K; ζ_p ∈ Kᵗ; Kᵃ = Kᵗ if p = 1. For K henselian, N ⊆ Kᵗ and finite L/K, d(L/K) = d(L·N/N); K is (separably, inseparably) defectless iff N is.",
+     "hypotheses": [
+      "K henselian (for the invariance)"
+     ],
+     "locator": {
+      "source": "K10a",
+      "where": "(2.2), Proposition 2.8; K11 Lemma 4.17; KR23 Lemma 2.14, Corollary 2.15, Proposition 2.6"
+     },
+     "prerequisites": [
+      "target:1.2",
+      "roadmap:LocalFieldsRamificationPartII §2.2",
+      "roadmap:LocalFieldsRamificationPartII §2.4",
+      "roadmap:LocalFieldsRamificationPartII §2.6",
+      "roadmap:LocalFieldsRamificationPartII §2.8",
+      "roadmap:ClassicalAdicEtaleCohomology §5.3"
+     ],
+     "api": [],
+     "tests": [
+      {
+       "name": "zeta_p",
+       "kind": "computation",
+       "statement": "ℚ_p(ζ_p) ⊆ Kᵗ for K = ℚ_p, ℚ_p(ζ_{p²}) ⊄ Kᵗ"
+      },
+      {
+       "name": "trivial",
+       "kind": "degenerate",
+       "statement": "trivially valued 𝔽_p(t): Kᵗ = Kˢ, t^{1/p} ∉ Kᵗ"
+      }
+     ]
+    },
+    {
+     "id": "1.4",
+     "kind": "theorem",
+     "name": "defect_eq_pow_ringExpChar",
+     "statement": "Every h-finite defect is a power of p (1 if p = 1), and [L:K] = Σ dᵢeᵢfᵢ for finite L/K; every finite extension of Kᵗ is a tower of normal degree-p extensions, already over a finite N ⊆ Kᵗ.",
+     "hypotheses": [
+      "L/K h-finite"
+     ],
+     "locator": {
+      "source": "K11",
+      "where": "(2.1) and proof after Lemma 4.17; Kbook Lemma 11.17, Corollary 11.18; KN (10); K10a Lemma 2.9; KR23 Lemma 2.14; Ostrowski35; ZariskiSamuelII Ch. VI Cor. to Thm 25"
+     },
+     "prerequisites": [
+      "target:1.1b",
+      "target:1.2",
+      "target:1.3",
+      "roadmap:LocalFieldsRamificationPartII §2.2",
+      "mathlib:IsPGroup",
+      "mathlib:Sylow",
+      "mathlib:isCyclic_tfae",
+      "tauceti:TauCeti.ArtinSchreier.isGalois"
+     ],
+     "api": [],
+     "tests": [
+      {
+       "name": "p_one",
+       "kind": "degenerate",
+       "statement": "p = 1: every defect is 1"
+      },
+      {
+       "name": "degree3",
+       "kind": "computation",
+       "statement": "unibranched degree 3 with p = 2 is defectless"
+      }
+     ]
+    },
+    {
+     "id": "1.5",
+     "kind": "theorem",
+     "name": "defect_coarsening",
+     "statement": "A composite valuation is henselian iff the coarse one and the residual one are; for K henselian, L/K finite and a coarsening V' ⊇ V, d(W/V) = d(W'/V')·d(W̄/V̄).",
+     "hypotheses": [
+      "K henselian",
+      "L/K finite"
+     ],
+     "locator": {
+      "source": "K10a",
+      "where": "Lemma 2.4; KN Lemmas 2.2, 2.10"
+     },
+     "prerequisites": [
+      "target:1.4",
+      "roadmap:LocalFieldsRamificationPartII §5.1",
+      "roadmap:LocalFieldsRamificationPartII §5.2"
+     ],
+     "api": [],
+     "tests": [
+      {
+       "name": "lex",
+       "kind": "computation",
+       "statement": "ℚ_p((t)), L = K(√t): d = 1 = 1·1"
+      }
+     ]
+    },
+    {
+     "id": "1.6",
+     "kind": "theorem",
+     "name": "immediate_base_change",
+     "statement": "If F/K is immediate and L/K finite with [L:K] = e·f, then L/K is unibranched, F and L are linearly disjoint, F·L/F is unibranched and defectless of degree [L:K], and F·L/L is immediate.",
+     "hypotheses": [
+      "F/K immediate",
+      "[L:K] = e(W/V)·f(W/V)"
+     ],
+     "locator": {
+      "source": "KN",
+      "where": "Lemma 2.11; K10a Lemma 2.5; KR23 Lemma 2.4"
+     },
+     "prerequisites": [
+      "target:0.3",
+      "target:1.1"
+     ],
+     "api": [],
+     "tests": [
+      {
+       "name": "several",
+       "kind": "non-example",
+       "statement": "ℚ(√2)/ℚ at 7 with F = ℚ_7: F·L = F has degree 1 < 2"
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "key": "2",
+   "title": "Defectless fields",
+   "targets": [
+    {
+     "id": "2.1",
+     "kind": "definition",
+     "name": "IsDefectlessField / IsSeparablyDefectlessField / IsInseparablyDefectlessField",
+     "statement": "K is a (separably, inseparably) defectless field when K is defectless in every finite (finite separable, finite purely inseparable) extension; no henselian hypothesis.",
+     "hypotheses": [],
+     "locator": {
+      "source": "K10a",
+      "where": "§1; K10b §1.1; Kbook §11.2, Corollary 11.8"
+     },
+     "prerequisites": [
+      "target:1.1b",
+      "target:1.4",
+      "roadmap:AdicCoefficientsAndComparisonsPartII §5.2a"
+     ],
+     "api": [
+      {
+       "name": "iso",
+       "role": "invariance",
+       "statement": "invariant under isomorphism of valued fields"
+      },
+      {
+       "name": "normal",
+       "role": "characterisation",
+       "statement": "defectless iff defectless in every finite normal extension"
+      },
+      {
+       "name": "stable",
+       "role": "compatibility",
+       "statement": "on analytic fields equals stability of AdicCoefficientsAndComparisonsPartII §5.2a"
+      }
+     ],
+     "tests": [
+      {
+       "name": "insep",
+       "kind": "non-example",
+       "statement": "𝔽_p(t,sᵖ) is not inseparably defectless"
+      },
+      {
+       "name": "Q7",
+       "kind": "computation",
+       "statement": "ℚ at 7 is defectless in ℚ(√2) with two prolongations"
+      }
+     ]
+    },
+    {
+     "id": "2.2",
+     "kind": "theorem",
+     "name": "isDefectlessField_iff_henselization",
+     "statement": "K is (separably, inseparably) defectless iff Kʰ is; if K is defectless and L/K finite then L is defectless at every prolongation, with the converse when K is defectless in L (separable, purely inseparable variants).",
+     "hypotheses": [],
+     "locator": {
+      "source": "K10a",
+      "where": "Theorem 1.1, Corollary 2.2; K10b Theorem 2.14, Corollary 2.15; KK05 Lemma 3.2; KN Lemma 2.5; Kbook Theorem 11.12, Lemma 11.9; Endler72 Theorem 18.2"
+     },
+     "prerequisites": [
+      "target:1.1b",
+      "target:1.2",
+      "target:2.1",
+      "roadmap:LocalFieldsRamificationPartII §1.3",
+      "roadmap:LocalFieldsRamificationPartII §1.4",
+      "roadmap:LocalFieldsRamificationPartII §2.8"
+     ],
+     "api": [],
+     "tests": [
+      {
+       "name": "Qp",
+       "kind": "computation",
+       "statement": "ℚ at p is defectless as Kʰ is"
+      }
+     ]
+    },
+    {
+     "id": "2.3",
+     "kind": "theorem",
+     "name": "isDefectlessField_classes",
+     "statement": "Defectless: residue characteristic 0; trivially valued; discrete V separably (and defectless in char 0); maximal fields (henselian defectless, finite extensions maximal); composition of defectless fields; for henselian K: defectless iff some/every N ⊆ Kᵗ iff Kᵗ iff all finite purely wild extensions defectless.",
+     "hypotheses": [],
+     "locator": {
+      "source": "K10b",
+      "where": "§1.1, Corollary 2.12, Lemma 2.17; K11 Theorem 3.3; Kbook Theorems 11.23, 11.27, 11.33, Corollary 11.29; Warner89 Theorem 31.21; RS Lemma 2.10; K16 Theorem 2.22"
+     },
+     "prerequisites": [
+      "target:0.2",
+      "target:0.3",
+      "target:1.4",
+      "target:1.5",
+      "target:2.2",
+      "roadmap:AxKochenErshov §2.3",
+      "roadmap:LocalFieldsRamificationPartII §3.5",
+      "roadmap:LocalFieldsRamificationPartII §5.1",
+      "mathlib:IsIntegralClosure.finite",
+      "mathlib:IsIntegralClosure.isDedekindDomain",
+      "mathlib:Module.Flat.flat_iff_torsion_eq_bot_of_isBezout",
+      "mathlib:Ideal.sum_ramification_inertia_eq_finrank"
+     ],
+     "api": [],
+     "tests": [
+      {
+       "name": "maximal",
+       "kind": "computation",
+       "statement": "ℚ_p, 𝔽_p((t)), Hahn fields are defectless"
+      },
+      {
+       "name": "discrete_charp",
+       "kind": "non-example",
+       "statement": "𝔽_p(t,sᵖ) is discrete, separably but not inseparably defectless"
+      },
+      {
+       "name": "trivial_imperfect",
+       "kind": "degenerate",
+       "statement": "trivially valued 𝔽_p(t) is defectless though imperfect"
+      }
+     ]
+    },
+    {
+     "id": "2.4",
+     "kind": "theorem",
+     "name": "algebraicallyMaximal_of_henselian_defectless",
+     "statement": "Separable-algebraically maximal fields are henselian; henselian defectless fields are algebraically maximal; K henselian defectless iff all finite defectless extensions algebraically maximal; immediate extensions of inseparably defectless fields are separable, of henselian defectless fields regular.",
+     "hypotheses": [],
+     "locator": {
+      "source": "KK05",
+      "where": "Corollary 3.3; K10a §1, Corollaries 2.6, 2.10; KN Corollary 2.12; Kbook Lemma 11.30, Corollary 11.31"
+     },
+     "prerequisites": [
+      "target:1.4",
+      "target:1.3",
+      "target:1.6",
+      "target:2.2",
+      "roadmap:AxKochenErshov §2.3",
+      "roadmap:LocalFieldsRamificationPartII §1.3"
+     ],
+     "api": [
+      {
+       "name": "sepAlgMax_henselian",
+       "role": "structure",
+       "statement": "separable-algebraically maximal ⇒ henselian"
+      }
+     ],
+     "tests": [
+      {
+       "name": "delon",
+       "kind": "non-example",
+       "statement": "algebraically maximal but not inseparably defectless fields exist (K11 Theorem 3.26)"
+      },
+      {
+       "name": "perfect_hull",
+       "kind": "non-example",
+       "statement": "the perfect hull of 𝔽_p(t)ʰ is henselian, not algebraically maximal"
+      }
+     ]
+    },
+    {
+     "id": "2.5",
+     "kind": "theorem",
+     "name": "isInseparablyDefectless_iff",
+     "statement": "char p: K inseparably defectless iff K^{1/p}/K defectless iff K/Kᵖ defectless; with [K:Kᵖ] finite, iff [K:Kᵖ] = [Γ_K:pΓ_K][κ_K:κ_Kᵖ] iff immediate extensions separable iff a separable maximal immediate extension exists; finite extensions preserve 'inseparably defectless of finite p-degree'.",
+     "hypotheses": [
+      "char K = p > 1"
+     ],
+     "locator": {
+      "source": "K10a",
+      "where": "Lemma 3.1, Theorem 3.5, Lemma 3.7; Delon81"
+     },
+     "prerequisites": [
+      "target:1.2",
+      "target:2.3",
+      "target:2.4",
+      "roadmap:AxKochenErshov §2.3",
+      "mathlib:PerfectClosure"
+     ],
+     "api": [],
+     "tests": [
+      {
+       "name": "Fpt",
+       "kind": "computation",
+       "statement": "𝔽_p(t): p = p·1, inseparably defectless"
+      },
+      {
+       "name": "Fpts",
+       "kind": "non-example",
+       "statement": "𝔽_p(t,s): p² > p, not inseparably defectless"
+      }
+     ]
+    },
+    {
+     "id": "2.6",
+     "kind": "theorem",
+     "name": "comparisons",
+     "statement": "Stability of analytic fields (AdicCoefficientsAndComparisonsPartII §5.2a) is defectlessness; the defectless hypotheses of EtaleCohomologyFoundations §F.0.A1 and K2SymbolsBrauer §10.27 are 'defectless in E'.",
+     "hypotheses": [],
+     "locator": {
+      "source": "G68",
+      "where": "§II.2; T13 §2.1; K10b §1.1"
+     },
+     "prerequisites": [
+      "target:2.1",
+      "target:2.3",
+      "roadmap:AdicCoefficientsAndComparisonsPartII §5.2a",
+      "roadmap:EtaleCohomologyFoundations §F.0.A1",
+      "roadmap:K2SymbolsBrauer §10.27"
+     ],
+     "api": [],
+     "tests": [
+      {
+       "name": "F2t",
+       "kind": "computation",
+       "statement": "𝔽₂((t)) stable: (e,f,n) = (2,1,2) for 𝔽₂((t^{1/2}))"
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "key": "3",
+   "title": "Distances and immediate extensions",
+   "targets": [
+    {
+     "id": "3.1",
+     "kind": "definition",
+     "name": "Cut / idempotent cuts",
+     "statement": "Cuts of an ordered abelian group (initial segments), M⁺, M⁻, left sum, embedding into extensions; Λ idempotent iff nΛ = Λ (n > 1); in a divisible group iff Λ = H⁺ or H⁻ for a convex subgroup H.",
+     "hypotheses": [],
+     "locator": {
+      "source": "K10a",
+      "where": "§2.3, Lemmas 2.13, 2.14, Example 2.15"
+     },
+     "prerequisites": [
+      "mathlib:LowerSet",
+      "tauceti:TauCeti.ConvexSubgroup"
+     ],
+     "api": [],
+     "tests": [
+      {
+       "name": "left_right",
+       "kind": "computation",
+       "statement": "in ℚ, 0⁻ + 0⁺ = 0⁻ (left sum) and 0⁺ (right sum)"
+      },
+      {
+       "name": "nondivisible",
+       "kind": "non-example",
+       "statement": "in ℤ×ℚ lex, H⁻ for H = 0×ℚ is not idempotent"
+      }
+     ]
+    },
+    {
+     "id": "3.2",
+     "kind": "definition",
+     "name": "dist / approxEquiv",
+     "statement": "v(z−K), Λ(z,K) = v(z−K) ∩ Γ_K (initial segment), dist(z,K) = Λ(z,K)⁺ in Γ̃_K, z ∼_K y iff v(z−y) > dist(z,K). Rules: z ∼_K y ⇒ v(y−c) = v(z−c) when v(z−c) ∈ Γ_K; if v(z−K) ⊆ Γ_K then v(y−K) = v(z−K), equal distances, y ∼_K z; translation and scaling (c ≠ 0); monotonicity in K.",
+     "hypotheses": [],
+     "locator": {
+      "source": "K10a",
+      "where": "§2.3, Lemmas 2.16, 2.17, 2.18, 2.25; KR23 Lemmas 2.2, 2.3"
+     },
+     "prerequisites": [
+      "target:3.1",
+      "roadmap:AxKochenErshov Layer 1"
+     ],
+     "api": [
+      {
+       "name": "dist_add",
+       "role": "rule",
+       "statement": "dist(z+c,K) = dist(z,K)"
+      },
+      {
+       "name": "dist_mul",
+       "role": "rule",
+       "statement": "dist(cz,K) = v(c)+dist(z,K) for c ≠ 0"
+      },
+      {
+       "name": "symm",
+       "role": "rule",
+       "statement": "symmetry when v(z−K) ⊆ Γ_K"
+      }
+     ],
+     "tests": [
+      {
+       "name": "sqrt_p",
+       "kind": "non-example",
+       "statement": "z = √p, y = 0 over ℚ (p-adic): z ∼ y, dist(z) = 0, Λ(y) = ℤ, y ≁ z: the unrestricted equalities fail"
+      },
+      {
+       "name": "c_zero",
+       "kind": "degenerate",
+       "statement": "c = 0 excluded in the scaling rule"
+      }
+     ]
+    },
+    {
+     "id": "3.3",
+     "kind": "theorem",
+     "name": "immediate_iff_dist",
+     "statement": "L/K immediate, z ∈ L∖K ⇒ v(z−K) ⊆ Γ_K without maximum and v(z) < dist(z,K); unibranched prime-degree K(z)/K with v(z−K) without maximum is immediate, and y ∼_K z with K(y)/K immediate gives K(z)/K immediate; henselian K, L/K finite defectless ⇒ v(a−K) has a maximum; algebraically maximal K, z algebraic ⇒ maximum; polynomials of degree < p preserve ∼_K under immediacy (K henselian or y purely inseparable).",
+     "hypotheses": [],
+     "locator": {
+      "source": "K10a",
+      "where": "Theorem 2.19, Corollary 2.20, Lemmas 2.21, 2.22, 2.24; KR23 Theorem 2.7, Lemmas 2.8, 2.9"
+     },
+     "prerequisites": [
+      "target:0.3",
+      "target:1.4",
+      "target:2.4",
+      "target:3.2",
+      "target:3.5",
+      "roadmap:AxKochenErshov §2.1",
+      "roadmap:AxKochenErshov §2.2",
+      "roadmap:AxKochenErshov §2.3"
+     ],
+     "api": [],
+     "tests": [
+      {
+       "name": "Q7",
+       "kind": "non-example",
+       "statement": "√2 ∈ ℚʰ at 7: v(z−ℚ) = ℤ without maximum, but ℚ(√2)/ℚ is not unibranched and not a defect extension"
+      }
+     ]
+    },
+    {
+     "id": "3.4",
+     "kind": "theorem",
+     "name": "algebraicallyMaximal_iff_extremal",
+     "statement": "K is algebraically maximal iff extremal (equivalently integrally extremal) for every f ∈ K[X]; separable-algebraically maximal iff this holds for every separable f.",
+     "hypotheses": [],
+     "locator": {
+      "source": "K10a",
+      "where": "Theorems 1.4, 1.6, 1.8; §6 (Lemma 6.1, Proposition 6.3); Lemma 2.11, Corollary 2.12"
+     },
+     "prerequisites": [
+      "target:2.4",
+      "target:3.3",
+      "roadmap:AxKochenErshov §2.1",
+      "roadmap:AxKochenErshov §2.2",
+      "roadmap:AxKochenErshov §2.3"
+     ],
+     "api": [],
+     "tests": [
+      {
+       "name": "X2m2",
+       "kind": "non-example",
+       "statement": "ℚ at 7, X²−2: no maximum, ℚ not algebraically maximal"
+      },
+      {
+       "name": "trivial",
+       "kind": "degenerate",
+       "statement": "trivially valued fields are extremal and algebraically maximal"
+      }
+     ]
+    },
+    {
+     "id": "3.5",
+     "kind": "theorem",
+     "name": "weaklyDistinguished_of_mem_henselization",
+     "statement": "Every a ∈ Kʰ∖K is weakly distinguished (a coset α+Δ, Δ ≠ 0 convex, cofinal in v(a−K)); v(z−a) > v(a−K) for a ∈ Kʰ ⇒ [Kʰ(z):Kʰ] < [K(z):K]; unibranched K(a)/K: degree, defect and distance are those over Kʰ; immediate unibranched K(a)/K: N(a)/N immediate with same degree, defect, distance for N ⊆ Kᵗ.",
+     "hypotheses": [],
+     "locator": {
+      "source": "K11b",
+      "where": "Theorems 1.1, 1.2; K10a Lemma 2.23; KR23 Lemma 2.5, Proposition 2.13"
+     },
+     "prerequisites": [
+      "target:1.3",
+      "target:1.6",
+      "target:3.2",
+      "roadmap:LocalFieldsRamificationPartII §1.3",
+      "roadmap:LocalFieldsRamificationPartII §2.5",
+      "roadmap:LocalFieldsRamificationPartII §4.1",
+      "tauceti:TauCeti.ConvexSubgroup"
+     ],
+     "api": [],
+     "tests": [
+      {
+       "name": "rank_one",
+       "kind": "compatibility",
+       "statement": "height one: Δ = Γ_K, so a ∈ K̂ (density, LocalFieldsRamificationPartII §4.1)"
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "key": "4",
+   "title": "Completions of valued fields of arbitrary height",
+   "targets": [
+    {
+     "id": "4.1",
+     "kind": "theorem",
+     "name": "completion_henselian / krasner",
+     "statement": "K̂/K immediate and K dense; for finite L/K, L·K̂ is the completion of L with unique prolongation; Krasner's lemma over a henselian field of any height; K henselian ⇒ K̂ henselian and K separable-algebraically closed in K̂; over henselian K̂, close polynomials over K have the same splitting field.",
+     "hypotheses": [],
+     "locator": {
+      "source": "KN",
+      "where": "Lemmas 2.3, 2.4; Warner89 Theorems 32.19, 32.20; K10a proof of Theorem 5.2"
+     },
+     "prerequisites": [
+      "target:1.1",
+      "roadmap:LocalFieldsRamificationPartII §1.3",
+      "roadmap:LocalFieldsRamificationPartII §4.1",
+      "mathlib:UniformSpace.Completion",
+      "mathlib:Valued.extensionValuation",
+      "mathlib:Valued.completable",
+      "mathlib:HenselianLocalRing"
+     ],
+     "api": [],
+     "tests": [
+      {
+       "name": "height_two",
+       "kind": "non-example",
+       "statement": "ℚ((t)) with the composite t-adic/p-adic valuation is complete but not henselian (X² − a, a ≡ 1 mod p non-square)"
+      },
+      {
+       "name": "krasner_needs_henselian",
+       "kind": "non-example",
+       "statement": "ℚ at 7, x = √2, y = 3 (LocalFieldsRamificationPartII §4.1, Checks)"
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "key": "5",
+   "title": "Defect extensions of prime degree",
+   "targets": [
+    {
+     "id": "5.1",
+     "kind": "theorem",
+     "name": "artinSchreier_roots",
+     "statement": "Roots of Xᵖ−X−a with [K(ϑ):K] = p: v(a) ≤ 0 ⇒ v(ϑ) = v(a)/p; v(ϑ) > 0 ⇒ v(ϑ) = v(a); trichotomy with p prolongations when v(a) > 0 or the residue polynomial has a root (count via the tensor decomposition, any characteristic); char p: generators iϑ+c, defect ⇒ dist ≤ 0⁻, dist ≤ 0⁻ with v(ϑ−K) without maximum ⇒ unibranched immediate defect extension; distance independent of the generator.",
+     "hypotheses": [
+      "char κ_K = p > 1"
+     ],
+     "locator": {
+      "source": "K10a",
+      "where": "Lemmas 2.26, 2.27 (corrected version), 2.28, Corollary 2.30, Lemma 2.31 (corrected version), Lemma 4.1; KR23 Corollary 3.6"
+     },
+     "prerequisites": [
+      "target:1.1",
+      "target:1.4",
+      "target:3.2",
+      "target:3.3",
+      "target:3.5",
+      "roadmap:LocalFieldsRamificationPartII §1.3",
+      "roadmap:LocalFieldsRamificationPartII §1.4",
+      "tauceti:TauCeti.ArtinSchreier.isGalois",
+      "tauceti:TauCeti.ArtinSchreier.finrank_eq",
+      "tauceti:TauCeti.ArtinSchreier.aut_apply_eq_add_translationHom"
+     ],
+     "api": [],
+     "tests": [
+      {
+       "name": "a_eq_t",
+       "kind": "non-example",
+       "statement": "𝔽_p((t)), a = t: one root of value 1, others value 0; uncorrected rule wrong"
+      },
+      {
+       "name": "a_eq_tinv",
+       "kind": "computation",
+       "statement": "a = t⁻¹: v(ϑ) = −1/p, e = p, defectless, purely wild"
+      },
+      {
+       "name": "char0_count",
+       "kind": "computation",
+       "statement": "ℚ at 3, a = 3: X³−X−3 irreducible, discriminant −239, not Galois, 3 prolongations (p = 2, a = 2 is reducible)"
+      }
+     ]
+    },
+    {
+     "id": "5.2",
+     "kind": "theorem",
+     "name": "independent_iff_dist_idempotent",
+     "statement": "char p: an AS defect extension of distance δ is independent (no immediate purely inseparable K(η)/K of degree p with η ∼_K ϑ) iff δ = pδ iff v(ϑ−K)+v(ϑ−K) = v(ϑ−K) iff δ = H⁻ for a proper convex H; in height one iff v(ϑ−K) = negative elements.",
+     "hypotheses": [
+      "char K = p"
+     ],
+     "locator": {
+      "source": "K10a",
+      "where": "§4.1, Proposition 4.2, Corollary 4.3; K11 Theorem 6.1, §6; KR23 Proposition 3.7(3)"
+     },
+     "prerequisites": [
+      "target:3.1",
+      "target:3.2",
+      "target:3.3",
+      "target:5.1"
+     ],
+     "api": [],
+     "tests": [
+      {
+       "name": "sep_closed",
+       "kind": "non-example",
+       "statement": "separably closed nontrivially valued imperfect K: no AS extension but immediate purely inseparable extensions"
+      }
+     ]
+    },
+    {
+     "id": "5.3",
+     "kind": "theorem",
+     "name": "dependent_of_inseparable_not_in_completion",
+     "statement": "char p: η immediate purely inseparable of degree p, η ∉ K̂, ε = dist(η,K): (p−1)v(b)+v(η) > pε iff a root ϑ of Xᵖ−X−(η/b)ᵖ has ϑ ∼_K η/b, then dependent AS defect with dist = ε − v(b); K has no dependent AS defect extension iff all immediate purely inseparable extensions lie in K̂; independent ⇒ no ζ ∼_K η and dist(ζ,K) = dist(ζ,K^{1/p^∞}).",
+     "hypotheses": [
+      "char K = p"
+     ],
+     "locator": {
+      "source": "K10a",
+      "where": "Propositions 4.4, 4.5, Theorem 4.6, Corollary 4.7, §4.2; KR23 Proposition 1.14(2)"
+     },
+     "prerequisites": [
+      "target:3.2",
+      "target:3.3",
+      "target:4.1",
+      "target:5.1",
+      "target:5.2"
+     ],
+     "api": [],
+     "tests": [
+      {
+       "name": "in_completion",
+       "kind": "degenerate",
+       "statement": "η ∈ K̂∖K: no b works"
+      }
+     ]
+    },
+    {
+     "id": "5.4",
+     "kind": "theorem",
+     "name": "henselian_defectless_iff_sepAlgMax_inseparablyDefectless",
+     "statement": "char p: completion inherits absence of (dependent, independent) AS defect; AS-closed nontrivially valued K dense in its perfect hull, K̂ perfect; persistence of distance-0⁻ independent extensions; corrected K10a Lemma 4.13 (K19c Lemma 3.1) and Proposition 4.14; finite extensions of inseparably defectless fields are inseparably defectless; K henselian defectless iff separable-algebraically maximal and inseparably defectless.",
+     "hypotheses": [
+      "char K = p"
+     ],
+     "locator": {
+      "source": "K10a",
+      "where": "Theorem 1.2, Theorem 1.11, Lemmas 4.8, 4.10, 4.15, 4.16, Proposition 4.14; K19c Lemma 3.1, Example 2.2; KR23 Theorem 1.12"
+     },
+     "prerequisites": [
+      "target:1.2",
+      "target:1.3",
+      "target:1.4",
+      "target:1.5",
+      "target:1.6",
+      "target:2.4",
+      "target:2.5",
+      "target:3.4",
+      "target:4.1",
+      "target:5.2",
+      "target:5.3",
+      "roadmap:AxKochenErshov §2.3",
+      "roadmap:LocalFieldsRamificationPartII §5.1"
+     ],
+     "api": [],
+     "tests": [
+      {
+       "name": "both_needed",
+       "kind": "non-example",
+       "statement": "algebraically maximal not inseparably defectless (K11 Theorem 3.26) is not defectless; 𝔽_p(t) inseparably defectless not henselian"
+      }
+     ]
+    },
+    {
+     "id": "5.5",
+     "kind": "theorem",
+     "name": "completion_defect",
+     "statement": "char p: separably defectless with K̂/K separable ⇒ defectless; henselian K separably defectless iff K̂ defectless; d_c(L/K) = d(L̂/K̂), d_c = d for separable L/K, d/d_c = [L:K]_insep/[L̂:K̂]_insep for finite L/K; separably defectless iff d_c = 1 always; d = d_c always iff K̂/K separable.",
+     "hypotheses": [],
+     "locator": {
+      "source": "KN",
+      "where": "Lemma 2.9, Propositions 1.1, 1.2, Theorems 1.3, 1.4; K10a Theorems 5.1, 5.2"
+     },
+     "prerequisites": [
+      "target:1.4",
+      "target:2.3",
+      "target:4.1",
+      "target:5.3"
+     ],
+     "api": [],
+     "tests": [
+      {
+       "name": "schmidt",
+       "kind": "computation",
+       "statement": "𝔽_p(t,s)/𝔽_p(t,sᵖ): d = p, d_c = 1, d/d_c = p = [L:K]_insep"
+      }
+     ]
+    },
+    {
+     "id": "5.6",
+     "kind": "theorem",
+     "name": "galoisDefect_sigma",
+     "statement": "E = L/K Galois defect of degree p: Σ_σ = {v((σg−g)/g) : σg ≠ g} = −v(a−K)+v(σa−a) for every generator a, final segment of Γ_K^{>0}, independent of σ (Σ_E); AS and Kummer formulas; dist E = (−Σ_E)⁺ ≤ 0⁻; independent defect iff dist E = H⁻ (H proper convex); agreement with §5.2; lifting to N ⊆ Kᵗ preserves dist and type for any generator.",
+     "hypotheses": [
+      "E Galois, unibranched, immediate, of degree p"
+     ],
+     "locator": {
+      "source": "KR23",
+      "where": "Theorems 3.4, 3.5, Propositions 3.7, 3.8, 3.9, §1"
+     },
+     "prerequisites": [
+      "target:3.1",
+      "target:3.2",
+      "target:3.3",
+      "target:3.5",
+      "target:5.1",
+      "target:5.2",
+      "mathlib:isCyclic_tfae"
+     ],
+     "api": [],
+     "tests": [
+      {
+       "name": "infinity",
+       "kind": "non-example",
+       "statement": "without σg ≠ g the set contains ∞"
+      },
+      {
+       "name": "perfect_hull",
+       "kind": "computation",
+       "statement": "perfect hull of k(t), ϑᵖ−ϑ = 1/t: dist = 0⁻, independent"
+      }
+     ]
+    },
+    {
+     "id": "5.7",
+     "kind": "theorem",
+     "name": "kaehler_iff_independent",
+     "statement": "Under ζ_p ∈ K in characteristic 0: Ω_{W/V} ≅ I_E/I_Eᵖ; independent defect iff I_E = 𝔪_{W_H} (H strongly convex) iff I_Eᵖ = I_E iff Ω_{W/V} = 0.",
+     "hypotheses": [
+      "E Galois defect of degree p",
+      "ζ_p ∈ K if char K = 0"
+     ],
+     "locator": {
+      "source": "CKR",
+      "where": "Theorems 1.1, 1.2, 1.4, §4"
+     },
+     "prerequisites": [
+      "target:5.1",
+      "target:5.6",
+      "mathlib:KaehlerDifferential"
+     ],
+     "api": [],
+     "tests": [
+      {
+       "name": "killed_by_m",
+       "kind": "non-example",
+       "statement": "Ω killed by 𝔪_W ⇒ Ω = 0"
+      },
+      {
+       "name": "height_one",
+       "kind": "computation",
+       "statement": "height one: I_E = 𝔪_W and 𝔪_Wᵖ = 𝔪_W"
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "key": "6",
+   "title": "Tame fields and the defect",
+   "targets": [
+    {
+     "id": "6.1",
+     "kind": "theorem",
+     "name": "isTameField_iff_literature",
+     "statement": "Over henselian K the literature's tame and purely wild extensions are those of LocalFieldsRamificationPartII §§2.4, 2.6 and its absolute ramification field is Kᵗ; for henselian V, tame (separably tame) field iff IsTameField V (IsSeparablyTameField V) iff Kᵃ = Kᵗ (Kˢ = Kᵗ); for arbitrary V, IsTameField V iff Kʰ is a tame field (likewise separably).",
+     "hypotheses": [],
+     "locator": {
+      "source": "K16",
+      "where": "§2.3, Lemma 2.17; K10a §2.1; KR23 §1; K19 §1.1"
+     },
+     "prerequisites": [
+      "target:1.1",
+      "roadmap:LocalFieldsRamificationPartII §2.4",
+      "roadmap:LocalFieldsRamificationPartII §2.6",
+      "roadmap:LocalFieldsRamificationPartII §2.7",
+      "roadmap:LocalFieldsRamificationPartII §2.8"
+     ],
+     "api": [],
+     "tests": [
+      {
+       "name": "trivial",
+       "kind": "non-example",
+       "statement": "trivially valued 𝔽_p(t) separably tame, not tame"
+      },
+      {
+       "name": "Qp",
+       "kind": "computation",
+       "statement": "ℚ at p: not IsTameField since ℚʰ(p^{1/p}) is wild"
+      }
+     ]
+    },
+    {
+     "id": "6.2",
+     "kind": "theorem",
+     "name": "maximalPurelyWild_valueGroup_residueField",
+     "statement": "K henselian, p > 1, W (W_s) maximal (separable) purely wild: Γ_W = Γ_{W_s} = p-divisible hull of Γ_K, κ_W = perfect hull of κ_K, κ_{W_s} = κ_W if V nontrivial.",
+     "hypotheses": [
+      "K henselian",
+      "p > 1"
+     ],
+     "locator": {
+      "source": "K16",
+      "where": "Theorem 2.18"
+     },
+     "prerequisites": [
+      "target:1.3",
+      "target:6.1",
+      "roadmap:LocalFieldsRamificationPartII §2.4",
+      "roadmap:LocalFieldsRamificationPartII §2.6",
+      "roadmap:LocalFieldsRamificationPartII §3.2",
+      "roadmap:LocalFieldsRamificationPartII §3.5"
+     ],
+     "api": [],
+     "tests": [
+      {
+       "name": "trivial",
+       "kind": "non-example",
+       "statement": "trivially valued 𝔽_p(t): W_s = K, κ_W = perfect hull: nontriviality needed"
+      },
+      {
+       "name": "Qp",
+       "kind": "computation",
+       "statement": "ℚ_p: Γ_W = ℤ[1/p], κ_W = 𝔽_p"
+      }
+     ]
+    },
+    {
+     "id": "6.3",
+     "kind": "theorem",
+     "name": "isTameField_iff_algebraicallyMaximal",
+     "statement": "Tame fields are henselian, defectless, perfect; algebraic extensions are tame and defectless. Henselian K: tame iff Kᵗ algebraically closed iff no nontrivial purely wild extension iff algebraically maximal and closed under purely wild p-th roots iff algebraically maximal, Γ_K p-divisible, κ_K perfect; equal characteristic: tame iff algebraically maximal and perfect; nontrivial V: separably tame iff separable-algebraically maximal, Γ_K p-divisible, κ_K perfect.",
+     "hypotheses": [
+      "K henselian (resp. nontrivially valued)"
+     ],
+     "locator": {
+      "source": "K16",
+      "where": "Lemma 3.1, Theorem 3.2, Corollary 3.4, Theorem 3.10; RS Proposition 2.5; KK09 Proposition 2.14"
+     },
+     "prerequisites": [
+      "target:1.4",
+      "target:2.3",
+      "target:2.4",
+      "target:5.1",
+      "target:6.1",
+      "target:6.2",
+      "roadmap:LocalFieldsRamificationPartII §2.7",
+      "roadmap:LocalFieldsRamificationPartII §3.5"
+     ],
+     "api": [],
+     "tests": [
+      {
+       "name": "Cp_Qp",
+       "kind": "computation",
+       "statement": "ℂ_p tame; ℚ_p algebraically maximal but Γ = ℤ not p-divisible"
+      },
+      {
+       "name": "perfect_hull",
+       "kind": "non-example",
+       "statement": "henselized perfect hull of 𝔽_p(t): not algebraically maximal, not tame"
+      },
+      {
+       "name": "trivial",
+       "kind": "degenerate",
+       "statement": "trivially valued 𝔽_p(t): separably tame, residue field imperfect: nontriviality needed"
+      }
+     ]
+    },
+    {
+     "id": "6.4",
+     "kind": "theorem",
+     "name": "tame_relAlgClosed",
+     "statement": "(L,W) tame, K ⊆ L relatively algebraically closed, κ_L/κ_K algebraic ⇒ K tame, Γ_L/Γ_K torsion-free, κ_K = κ_L; separable variant with Γ_K pure in Γ_L.",
+     "hypotheses": [],
+     "locator": {
+      "source": "K16",
+      "where": "Lemma 3.7; KK09 Proposition 2.16; K19c Lemma 2.1"
+     },
+     "prerequisites": [
+      "target:6.1",
+      "target:6.3"
+     ],
+     "api": [],
+     "tests": [
+      {
+       "name": "Qp_in_Cp",
+       "kind": "non-example",
+       "statement": "ℚ_p ⊆ ℂ_p is not relatively algebraically closed and ℚ_p is not tame"
+      }
+     ]
+    },
+    {
+     "id": "6.5",
+     "kind": "theorem",
+     "name": "roughlyTame_iff_algebraicExtensions_defectless",
+     "statement": "Core field; roughly tame = henselian with tame core field. Henselian K defectless iff core field is (same for all algebraic extensions); roughly tame iff (Γ_K)_{vp} p-divisible, κ_K perfect, K defectless; tame ⇒ roughly tame, equal in equal characteristic and when (Γ_K)_{vp} = Γ_K. Nontrivially valued henselian K: roughly tame iff every algebraic extension defectless; nontrivially valued K: all algebraic extensions defectless iff Kʰ roughly tame; equal characteristic or mixed of height one: tame iff all algebraic extensions defectless.",
+     "hypotheses": [
+      "V nontrivial for the theorems"
+     ],
+     "locator": {
+      "source": "RS",
+      "where": "Theorems 1.1, 1.2, 4.14, Propositions 4.2, 4.5, Lemma 4.3, Corollary 4.6, Example 4.1"
+     },
+     "prerequisites": [
+      "target:1.3",
+      "target:1.5",
+      "target:2.3",
+      "target:5.1",
+      "target:6.1",
+      "target:6.3",
+      "roadmap:AxKochenErshov §5.6",
+      "roadmap:PadicallyClosedFields §0.2",
+      "roadmap:LocalFieldsRamificationPartII §5.1"
+     ],
+     "api": [],
+     "tests": [
+      {
+       "name": "trivial_imperfect",
+       "kind": "non-example",
+       "statement": "trivially valued imperfect field of char p: all algebraic extensions defectless, not roughly tame"
+      },
+      {
+       "name": "RS41",
+       "kind": "computation",
+       "statement": "RS Example 4.1: roughly tame, not tame"
+      }
+     ]
+    },
+    {
+     "id": "6.6",
+     "kind": "theorem",
+     "name": "exists_separablyTameHull",
+     "statement": "Every valued field has a separably tame hull (separably tame K′, K′/K separable algebraic, Γ_{K′}/Γ_K a p-group, κ_{K′}/κ_K purely inseparable): henselization for p = 1, K for trivial V, a maximal immediate separable-algebraic extension of a maximal separable purely wild extension of Kʰ otherwise; for nontrivial V, Γ_{K′} = p-divisible hull, κ_{K′} = perfect hull.",
+     "hypotheses": [],
+     "locator": {
+      "source": "KK09",
+      "where": "§1, §2.3, Lemma 2.8, Proposition 2.14, Corollary 2.15"
+     },
+     "prerequisites": [
+      "target:2.4",
+      "target:6.1",
+      "target:6.2",
+      "target:6.3",
+      "roadmap:LocalFieldsRamificationPartII §1.3",
+      "roadmap:LocalFieldsRamificationPartII §2.7",
+      "roadmap:LocalFieldsRamificationPartII §3.5"
+     ],
+     "api": [],
+     "tests": [
+      {
+       "name": "trivial",
+       "kind": "degenerate",
+       "statement": "trivially valued 𝔽_p(t): hull is K with imperfect residue field"
+      },
+      {
+       "name": "Q",
+       "kind": "computation",
+       "statement": "ℚ at p: Γ = ℤ[1/p], κ = 𝔽_p"
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "key": "7",
+   "title": "Independent defect fields and deeply ramified fields",
+   "targets": [
+    {
+     "id": "7.1",
+     "kind": "definition",
+     "name": "IsIndependentDefectField",
+     "statement": "K is an independent defect field when every Galois defect extension of degree p of K′ (K′ = K(ζ_p) in characteristic 0, K otherwise) has independent defect. In char p iff every immediate purely inseparable extension lies in K̂; if some N ⊆ Kᵗ is one, so is K.",
+     "hypotheses": [
+      "p > 1"
+     ],
+     "locator": {
+      "source": "KR23",
+      "where": "§1, Propositions 1.14, 3.8"
+     },
+     "prerequisites": [
+      "target:3.5",
+      "target:5.3",
+      "target:5.6",
+      "roadmap:RigidAnalyticGeometry §8.2"
+     ],
+     "api": [],
+     "tests": [
+      {
+       "name": "perfect",
+       "kind": "computation",
+       "statement": "perfect fields of char p are independent defect fields"
+      },
+      {
+       "name": "schmidt",
+       "kind": "non-example",
+       "statement": "𝔽_p(t,s)/𝔽_p(t,sᵖ) lies in the completion: no witness; K11 Example 3.14 gives one"
+      }
+     ]
+    },
+    {
+     "id": "7.2",
+     "kind": "theorem",
+     "name": "h1Cotangent_eq_zero_of_separable",
+     "statement": "For a separable algebraic extension of valued fields (E,W)/(K,V), Algebra.H1Cotangent V W = 0; hence U ⊗_W Ω_{W/V} → Ω_{U/V} is injective for separable algebraic U/W.",
+     "hypotheses": [
+      "E/K separable algebraic"
+     ],
+     "locator": {
+      "source": "GR03",
+      "where": "Theorem 6.3.28(ii); Proposition 6.3.6, Theorem 6.3.20 (height one)"
+     },
+     "prerequisites": [
+      "roadmap:LocalFieldsRamificationPartII §1.1",
+      "roadmap:LocalFieldsRamificationPartII §5.1",
+      "roadmap:LocalFieldsRamificationPartII §5.2",
+      "roadmap:LocalFieldsRamificationPartII §5.3",
+      "roadmap:PerfectoidSpaces §P0.3",
+      "roadmap:PerfectoidSpaces §P0.10",
+      "roadmap:PerfectoidSpaces §P0.11",
+      "roadmap:PerfectoidSpaces §P0.12",
+      "roadmap:PerfectoidSpaces §P0.19",
+      "roadmap:PerfectoidSpaces §P0.20",
+      "roadmap:DerivedModuleAlgebra §0.4",
+      "mathlib:Algebra.H1Cotangent",
+      "mathlib:Algebra.H1Cotangent.exact_δ_mapBaseChange",
+      "mathlib:KaehlerDifferential"
+     ],
+     "api": [],
+     "tests": [
+      {
+       "name": "trivial",
+       "kind": "degenerate",
+       "statement": "trivial valuations: H₁ = 0 for separable algebraic E/K"
+      },
+      {
+       "name": "inseparable",
+       "kind": "non-example",
+       "statement": "𝔽_p(t^{1/p})/𝔽_p(t) trivially valued: H₁ ≠ 0"
+      }
+     ]
+    },
+    {
+     "id": "7.3",
+     "kind": "theorem",
+     "name": "independentDefect_of_deeplyRamified",
+     "statement": "K deeply ramified when Ω_{Vˢ/V} = 0 (independent of the prolongation); separable algebraic extensions of deeply ramified fields are deeply ramified; Ω_{W/V} = 0 for every finite separable (L,W); every Galois defect extension of prime degree of a deeply ramified field has independent defect.",
+     "hypotheses": [],
+     "locator": {
+      "source": "CKR",
+      "where": "Theorem 1.3; GR03 Definition 6.6.1, Proposition 6.6.2; KR23 Theorem 1.10(1)"
+     },
+     "prerequisites": [
+      "target:1.3",
+      "target:5.6",
+      "target:5.7",
+      "target:7.2",
+      "mathlib:KaehlerDifferential",
+      "mathlib:Module.FaithfullyFlat"
+     ],
+     "api": [],
+     "tests": [
+      {
+       "name": "trivial",
+       "kind": "degenerate",
+       "statement": "trivially valued fields are deeply ramified, imperfect ones included"
+      },
+      {
+       "name": "Qp",
+       "kind": "non-example",
+       "statement": "ℤ_p satisfies k° = pk° + (k°)ᵖ but ℚ_p is not deeply ramified"
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "key": "8",
+   "title": "Valued function fields without transcendence defect",
+   "targets": [
+    {
+     "id": "8.1",
+     "kind": "definition",
+     "name": "WithoutTranscendenceDefect / IsStandardValuationTranscendenceBasis",
+     "statement": "trdeg(F/K) = rr(Γ_F/Γ_K) + trdeg(κ_F/κ_K); standard valuation transcendence bases; value of a polynomial is the minimum over monomials, Γ_{K(T)} = Γ_K ⊕ ⊕ℤv(xᵢ), κ_{K(T)} = κ_K(ȳ); any family of the right size is a standard basis and Γ_F/Γ_K, κ_F/κ_K are finitely generated; stable under composition.",
+     "hypotheses": [
+      "trdeg(F/K) finite"
+     ],
+     "locator": {
+      "source": "K10b",
+      "where": "§1.2, §2.1, Lemma 2.5, Corollary 2.6, Lemma 2.8; KN §1"
+     },
+     "prerequisites": [
+      "target:1.1",
+      "roadmap:LocalFieldsRamificationPartII §5.1",
+      "roadmap:LocalFieldsRamificationPartII §5.3",
+      "mathlib:Algebra.trdeg",
+      "mathlib:AlgebraicIndependent"
+     ],
+     "api": [],
+     "tests": [
+      {
+       "name": "schmidt",
+       "kind": "non-example",
+       "statement": "𝔽_p(t,s)/𝔽_p: 2 > 1 + 0"
+      },
+      {
+       "name": "gauss",
+       "kind": "computation",
+       "statement": "Gauss valuation on K(x): T = {x}, τ = 1"
+      }
+     ]
+    },
+    {
+     "id": "8.2",
+     "kind": "theorem",
+     "name": "generalized_stability",
+     "statement": "F/K valued function field without transcendence defect: K defectless ⇒ F defectless; inseparably defectless likewise; separably defectless if Γ_K cofinal in Γ_F. For finite E/F there is finite L₀/K with L·F defectless in L·E for algebraic L ⊇ L₀ (purely wild if K henselian). Instances: rational function fields with standard bases (Gauss), trdeg one over trivially valued fields.",
+     "hypotheses": [],
+     "locator": {
+      "source": "K10b",
+      "where": "Theorem 1.1, Corollary 1.2, §§3–5 (Proposition 3.1, Propositions 4.5, 4.6, 4.12, 4.13, Lemmas 5.1–5.5); KK05 Theorem 3.1; K11 §3"
+     },
+     "prerequisites": [
+      "target:1.6",
+      "target:2.2",
+      "target:2.5",
+      "target:3.3",
+      "target:5.1",
+      "target:8.1",
+      "roadmap:LocalFieldsRamificationPartII §1.3",
+      "roadmap:LocalFieldsRamificationPartII §2.3",
+      "roadmap:LocalFieldsRamificationPartII §5.1",
+      "roadmap:ClassicalAdicEtaleCohomology §5.3"
+     ],
+     "api": [],
+     "tests": [
+      {
+       "name": "transcendence_defect",
+       "kind": "non-example",
+       "statement": "𝔽_p(t,sᵖ) over 𝔽_p: transcendence defect, not defectless"
+      }
+     ]
+    },
+    {
+     "id": "8.3",
+     "kind": "theorem",
+     "name": "defect_subhenselian_function_field",
+     "statement": "Subhenselian F/K without transcendence defect: d(F/K) = sup_T d(F/K(T)) is finite and equals d(F/K(T)) for standard T; there is finite K′ with L·F/L(T) defectless and d(F/K) = d(L/K)/d(L·F/F) = max_N d(N/K)/d(N·F/F) for algebraic L ⊇ K′.",
+     "hypotheses": [],
+     "locator": {
+      "source": "KN",
+      "where": "Theorem 1.5, §2.5, Lemmas 2.15, 2.16"
+     },
+     "prerequisites": [
+      "target:1.2",
+      "target:8.1",
+      "target:8.2",
+      "roadmap:LocalFieldsRamificationPartII §1.3",
+      "roadmap:LocalFieldsRamificationPartII §2.5",
+      "tauceti:TauCeti.Henselization.directLimitEquiv"
+     ],
+     "api": [],
+     "tests": [
+      {
+       "name": "rational",
+       "kind": "computation",
+       "statement": "F = K(T): d = 1; the product form would exceed 1"
+      }
+     ]
+    },
+    {
+     "id": "8.4",
+     "kind": "theorem",
+     "name": "inertially_generated",
+     "statement": "K defectless, F/K without transcendence defect, κ_F/κ_K separable, Γ_F/Γ_K torsion-free: a standard basis T with Γ_F = Γ_K ⊕ ⊕ℤv(xᵢ) and ȳ separating exists, and Fʰ/K(T)ʰ is unramified for every such T; in general, after a finite L₀/K, (L·F)ʰ/L(T)ʰ is unramified for algebraic L ⊇ L₀.",
+     "hypotheses": [
+      "K defectless",
+      "κ_F/κ_K separable",
+      "Γ_F/Γ_K torsion-free"
+     ],
+     "locator": {
+      "source": "K10b",
+      "where": "Theorem 1.3, Corollary 1.4; KK05 Theorem 3.4"
+     },
+     "prerequisites": [
+      "target:2.2",
+      "target:8.1",
+      "target:8.2",
+      "target:8.3",
+      "roadmap:LocalFieldsRamificationPartII §2.1",
+      "roadmap:LocalFieldsRamificationPartII §2.3"
+     ],
+     "api": [],
+     "tests": [
+      {
+       "name": "torsion",
+       "kind": "non-example",
+       "statement": "ℚ(t), F = K(t^{1/2}): e = 2, not unramified"
+      },
+      {
+       "name": "inseparable",
+       "kind": "non-example",
+       "statement": "trivially valued 𝔽_p(t), F = K(t^{1/p}, y): never F ⊆ K(y′)ᵘ"
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "key": "9",
+   "title": "Henselian rationality of immediate function fields",
+   "targets": [
+    {
+     "id": "9.1",
+     "kind": "theorem",
+     "name": "henselianRational_resChar_zero / of_completion",
+     "statement": "Residue characteristic 0 or finitely ramified: every immediate function field is henselian rational, F ⊆ K(T)ʰ for every T. K henselian, F/K separable inside K̂: F ⊆ K(T)ʰ for every separating T.",
+     "hypotheses": [],
+     "locator": {
+      "source": "K19",
+      "where": "Theorems 2.2, 2.3, Lemma 2.1; Kbook Theorem 11.34"
+     },
+     "prerequisites": [
+      "target:1.4",
+      "target:2.2",
+      "target:2.3",
+      "target:4.1",
+      "roadmap:AxKochenErshov §5.6",
+      "roadmap:LocalFieldsRamificationPartII §1.3",
+      "roadmap:LocalFieldsRamificationPartII §2.8"
+     ],
+     "api": [],
+     "tests": [
+      {
+       "name": "separating",
+       "kind": "non-example",
+       "statement": "K = 𝔽_p(t)ʰ, F = K(s₁): {s₁ᵖ} not separating, F ⊄ K(s₁ᵖ)ʰ"
+      }
+     ]
+    },
+    {
+     "id": "9.2",
+     "kind": "theorem",
+     "name": "henselianRational_rank_one",
+     "statement": "Height one: K[x] dense in K(x)ʰ for immediate K(x)/K; separable-algebraically maximal K: pseudo-Cauchy sequences converging to x are of transcendental type; generator replacement K(z)ʰ = K(f(z))ʰ; Galois degree-p extensions of K(x)ʰ are K(ϑ)ʰ over separably tame (char p) or algebraically closed (char 0) K; henselian rationality over separable-algebraically closed and over separably tame K of height one; descent through tame extensions.",
+     "hypotheses": [
+      "K of height one"
+     ],
+     "locator": {
+      "source": "K19",
+      "where": "Lemmas 4.1, 4.6, 4.7, Propositions 4.8, 4.9, 5.2, 5.3, Theorem 1.4; KV14 Lemma 10.1, Theorem 9.1, Corollary 7.7, Theorems 11.1, 14.5"
+     },
+     "prerequisites": [
+      "target:3.2",
+      "target:3.3",
+      "target:3.4",
+      "target:4.1",
+      "target:5.1",
+      "target:5.6",
+      "target:6.1",
+      "target:6.3",
+      "roadmap:AxKochenErshov §2.1",
+      "roadmap:AxKochenErshov §2.2",
+      "roadmap:AxKochenErshov §2.3",
+      "roadmap:LocalFieldsRamificationPartII §1.3",
+      "roadmap:LocalFieldsRamificationPartII §2.4",
+      "roadmap:LocalFieldsRamificationPartII §4.1",
+      "mathlib:isCyclic_tfae",
+      "tauceti:TauCeti.ArtinSchreier.isGalois"
+     ],
+     "api": [],
+     "tests": [
+      {
+       "name": "completion",
+       "kind": "degenerate",
+       "statement": "F ⊆ K̂ separable: already henselian rational over K"
+      }
+     ]
+    },
+    {
+     "id": "9.3",
+     "kind": "theorem",
+     "name": "henselianRational_tame",
+     "statement": "Separably tame K, F/K immediate separable: trdeg 1 ⇒ F ⊆ K(x)ʰ; in general some finite immediate separable F₁ ⊆ N is henselian rational, for every separably tame immediate separable N ⊇ F, which exist; tame K analogue; trdeg one with Γ_F/Γ_K torsion and κ_F/κ_K algebraic: F·L/L henselian rational for some finite L/K.",
+     "hypotheses": [],
+     "locator": {
+      "source": "K19",
+      "where": "Theorems 1.2, 1.3, 1.6, Proposition 1.5, §5; KK09 Theorem 3.8"
+     },
+     "prerequisites": [
+      "target:6.1",
+      "target:6.6",
+      "target:8.1",
+      "target:8.2",
+      "target:9.1",
+      "target:9.2",
+      "roadmap:AxKochenErshov §2.3",
+      "roadmap:LocalFieldsRamificationPartII §5.1",
+      "roadmap:LocalFieldsRamificationPartII §5.3"
+     ],
+     "api": [],
+     "tests": [
+      {
+       "name": "res_char_zero",
+       "kind": "degenerate",
+       "statement": "residue characteristic 0: every x ∈ F transcendental over K works"
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "key": "10",
+   "title": "The defect and integral closures of valuation rings",
+   "targets": [
+    {
+     "id": "10.1",
+     "kind": "theorem",
+     "name": "integralClosure_finite_iff",
+     "statement": "D = integral closure of V in finite L: D finite (then free) over V iff K defectless in L and ε(Wᵢ/V) = e(Wᵢ/V) for all i.",
+     "hypotheses": [
+      "L/K finite"
+     ],
+     "locator": {
+      "source": "CN",
+      "where": "Theorem 2.1, §2; Endler72 Theorem 18.6; BourbakiAC6 Ch. VI §8 no. 5 Théorème 2"
+     },
+     "prerequisites": [
+      "target:0.2",
+      "target:0.3",
+      "target:1.1",
+      "roadmap:LocalFieldsRamificationPartII §1.1",
+      "roadmap:LocalFieldsRamificationPartII §1.4",
+      "mathlib:Ideal.sum_ramification_inertia_eq_finrank",
+      "mathlib:Module.Flat.flat_iff_torsion_eq_bot_of_isBezout",
+      "mathlib:Module.free_of_flat_of_isLocalRing",
+      "mathlib:Algebra.IsIntegral.finite",
+      "mathlib:integralClosure"
+     ],
+     "api": [],
+     "tests": [
+      {
+       "name": "lex",
+       "kind": "non-example",
+       "statement": "ℚ_p((t)), L = K(√t): defectless, ε = 1 < 2, D not finite"
+      },
+      {
+       "name": "nagata",
+       "kind": "non-example",
+       "statement": "valuation ring of 𝔽_p(t,sᵖ): DVR with non-finite integral closure in 𝔽_p(t,s)"
+      }
+     ]
+    },
+    {
+     "id": "10.2",
+     "kind": "theorem",
+     "name": "essFiniteType_iff",
+     "statement": "For finite (L,W)/(K,V): W essentially of finite type over V iff essentially of finite presentation iff d = 1 and ε = e iff Wʰ essentially of finite type over Vʰ iff Wʰ module-finite over Vʰ.",
+     "hypotheses": [
+      "L/K finite"
+     ],
+     "locator": {
+      "source": "D23",
+      "where": "Theorem 1.2, §3; CN Theorem 4.1"
+     },
+     "prerequisites": [
+      "target:1.1",
+      "target:10.1",
+      "roadmap:LocalFieldsRamificationPartII §1.3",
+      "roadmap:LocalFieldsRamificationPartII §1.4",
+      "roadmap:LocalFieldsRamificationPartII §1.5",
+      "tauceti:TauCeti.Henselization.algebra",
+      "mathlib:Algebra.EssFiniteType"
+     ],
+     "api": [],
+     "tests": [
+      {
+       "name": "Q7",
+       "kind": "computation",
+       "statement": "ℚ(√2)/ℚ at 7: d = 1, ε = e = 1, essentially of finite type"
+      },
+      {
+       "name": "lex",
+       "kind": "non-example",
+       "statement": "ℚ_p((t)), K(√t): d = 1, ε < e, not essentially of finite type"
+      }
+     ]
+    },
+    {
+     "id": "10.3",
+     "kind": "theorem",
+     "name": "isJapanese_iff_defectless",
+     "statement": "DVR V: ε = e, D finite iff defectless in L, V Japanese iff K defectless field (char 0: always); divisible Γ_K: e = ε = 1, D finite iff defectless in L (Gauss valuation over algebraically closed K); e = d = 1 with separable residue extension ⇒ W essentially étale.",
+     "hypotheses": [],
+     "locator": {
+      "source": "CN",
+      "where": "§1, Theorem 2.1"
+     },
+     "prerequisites": [
+      "target:0.2",
+      "target:2.3",
+      "target:8.2",
+      "target:10.1",
+      "roadmap:LocalFieldsRamificationPartII §2.1",
+      "roadmap:LocalFieldsRamificationPartII §2.3",
+      "roadmap:ClassicalAdicEtaleCohomology §5.3",
+      "tauceti:TauCeti.Ring.IsJapanese"
+     ],
+     "api": [],
+     "tests": [
+      {
+       "name": "K2",
+       "kind": "compatibility",
+       "statement": "K2SymbolsBrauer §10.27's hypothesis is the DVR case with ε = e"
+      },
+      {
+       "name": "sqrt_p",
+       "kind": "non-example",
+       "statement": "ℚ_p(√p): d = 1 but e = 2, not essentially étale"
+      }
+     ]
+    }
+   ]
+  }
+ ],
+ "suppliers": [
+  {
+   "roadmap": "LocalFieldsRamificationPartII",
+   "sections": [
+    "Conventions",
+    "§1.1",
+    "§1.2",
+    "§1.3",
+    "§1.4",
+    "§1.5",
+    "§2.1",
+    "§2.2",
+    "§2.3",
+    "§2.4",
+    "§2.5",
+    "§2.6",
+    "§2.7",
+    "§2.8",
+    "§3.2",
+    "§3.5",
+    "§4.1",
+    "§5.1",
+    "§5.2",
+    "§5.3"
+   ],
+   "what": "prolongations, henselization, tensor decomposition, finite presentation, étale criterion, ramification tower, extension classes, IsTameField, maximal purely wild extensions and the KPR splitting, height-one Krasner and continuity of roots, composite valuations, the Abhyankar inequality"
+  },
+  {
+   "roadmap": "AxKochenErshov",
+   "sections": [
+    "Layer 1",
+    "§2.1",
+    "§2.2",
+    "§2.3",
+    "§3.5",
+    "§5.6"
+   ],
+   "what": "e·f ≤ [L:K], pseudo-Cauchy sequences, Kaplansky's theorems, maximal and algebraically maximal fields, the coarsening by the convex subgroup generated by v(p)"
+  },
+  {
+   "roadmap": "RigidAnalyticGeometry",
+   "sections": [
+    "§8.2"
+   ],
+   "what": "conjugacy of prolongations to an algebraic closure (step (iii))"
+  },
+  {
+   "roadmap": "ClassicalAdicEtaleCohomology",
+   "sections": [
+    "§5.3"
+   ],
+   "what": "tame quotient of a henselian field with separably closed residue field; the Gauss valuation"
+  },
+  {
+   "roadmap": "PadicallyClosedFields",
+   "sections": [
+    "§0.1",
+    "§0.2",
+    "§0.3"
+   ],
+   "what": "p-valuations, the name core field, the initial index of p-valued fields (comparison)"
+  },
+  {
+   "roadmap": "PerfectoidSpaces",
+   "sections": [
+    "§P0.3",
+    "§P0.10",
+    "§P0.11",
+    "§P0.12",
+    "§P0.19",
+    "§P0.20"
+   ],
+   "what": "almost mathematics over a valuation ring and the cotangent complex, for §7.2"
+  },
+  {
+   "roadmap": "DerivedModuleAlgebra",
+   "sections": [
+    "§0.4"
+   ],
+   "what": "the cotangent complex, through PerfectoidSpaces §P0.19"
+  },
+  {
+   "roadmap": "PadicDifferentialEquationsAndRigidCohomology",
+   "sections": [
+    "§RD.0.47"
+   ],
+   "what": "valuation bases of normed spaces (comparison only)"
+  },
+  {
+   "roadmap": "AdicCoefficientsAndComparisonsPartII",
+   "sections": [
+    "§5.2a"
+   ],
+   "what": "stability of analytic fields (comparison only)"
+  },
+  {
+   "roadmap": "EtaleCohomologyFoundations",
+   "sections": [
+    "§F.0.A1"
+   ],
+   "what": "defectless hypothesis on discrete valuations (comparison only)"
+  },
+  {
+   "roadmap": "K2SymbolsBrauer",
+   "sections": [
+    "§10.27"
+   ],
+   "what": "finite integral closure hypothesis (comparison only)"
+  },
+  {
+   "roadmap": "AbhyankarLemma",
+   "sections": [
+    "§0.1"
+   ],
+   "what": "degree formula for discrete valuation rings (comparison only)"
+  }
+ ],
+ "consumers": [
+  {
+   "roadmap": "LocalUniformization",
+   "what": "Conventions and §6.1, §§2.1–2.3, §6.6, §8.1, §8.2, §8.4, first assertion of §9.3"
+  },
+  {
+   "roadmap": "a planned roadmap on deeply ramified, semitame and roughly deeply ramified fields",
+   "what": "Layer 5, §§7.1–7.3"
+  },
+  {
+   "roadmap": "roadmaps on the model theory of valued fields of positive residue characteristic",
+   "what": "Layers 2–3, 5, 6"
+  },
+  {
+   "roadmap": "roadmaps on models over valuation rings",
+   "what": "Layer 10"
+  }
+ ],
+ "gaps": []
+}
