@@ -1,0 +1,16 @@
+{
+ "review": {
+  "status": "accepted",
+  "reviewer": "independent-review-PRREVIEW-IntegralRepresentationsOfGeneralLinearGroups~12",
+  "head": "803f4cc6e124c8af00f8f2d700d3b9bd89753341",
+  "pr": 3533,
+  "folder": "ShortGRH/IntegralRepresentationsOfGeneralLinearGroups",
+  "date": "2026-12-07",
+  "findings": 0,
+  "blocking": 0,
+  "corrections": 0,
+  "format_notes": 4,
+  "notes": "incremental re-review of 18 changed lines since a182f34: the four changed passages (remark of 5.2, Needs lines of 7.1 and 7.3, closing section on results taken from other roadmaps) read against the proof routes and the cited sections on main (ClassicalGroups 3.3, 4.2, 6.1; ReductiveGroups Layer 7c); previous C01 and C02 repaired, N01-N03 carried; title and description checked against this head (the quoted description is cut, the rest not checked); automatic checks all passed, depcheck 0 problems, Suggested.lean elaborates with no output; seeded sample checked where it falls in the changed text; Green 1955 not readable",
+  "text": "044e38096c2dc2d1"
+ }
+}
