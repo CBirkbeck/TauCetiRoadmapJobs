@@ -1,0 +1,16 @@
+{
+ "review": {
+  "status": "needs_changes",
+  "reviewer": "independent-review-PRREVIEW-DiffeomorphismGroupsOfThreeManifolds~5",
+  "head": "fd56673b23c51e5523d3cd35e281a72719fb43e4",
+  "pr": 4019,
+  "folder": "DiffeomorphismGroupsOfThreeManifolds",
+  "date": "2026-12-07",
+  "findings": 4,
+  "blocking": 4,
+  "corrections": 5,
+  "format_notes": 1,
+  "notes": "Full review. Previous findings R01-R05, C01-C04, N01 all repaired at this head. Seeded sample (2.1, 3.1, 4.2, 4.3, 5.1, 5.2, 5.3, 6.1, 6.2, 7.1, 7.2, 7.3, 7.4, 8.1, 8.2) checked against Hatcher 1983/1999/2003, McCullough-Soma, HKMR, Bamler-Kleiner 2017/2019/2022/2023 and Kleiner-Lott (about 100 locators). New findings: extinction and long-time behaviour of Ricci flow with surgery beyond simply connected data unowned (Poincare3D proves the simply connected case only); Ricci flow spacetime duplicates Poincare3D 3.2's carrier; a Check in 4.3 calls a non-free circle action free; the Seifert fibred case of Hatcher-Ivanov is statable (scratch statement elaborates) and absent. Automatic checks all passed; Suggested.lean elaborates with 13 sorry warnings only; one-tactic probe closes none; depcheck 0 problems; Freedman-Hass-Scott, Soma, Dugundji, Hanner, Hirsch and the primary long-time Ricci flow papers not read.",
+  "text": "45713a1c3b837230"
+ }
+}
