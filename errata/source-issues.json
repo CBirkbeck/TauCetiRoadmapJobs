@@ -241051,10 +241051,26 @@
    "reported": "2026-12-07",
    "reporter": "claude fable",
    "comment": "https://github.com/TauCetiProject/TauCetiRoadmapJobs/pull/26783#issuecomment-7489065134"
+  },
+  {
+   "kind": "error",
+   "source": "RS",
+   "locator": "Theorem 4.14 and Theorem 1.2",
+   "says": "a henselian field is roughly tame exactly when all its algebraic extensions are defectless fields",
+   "should": "assume a nontrivial valuation, as Theorem 1.1 does: a trivially valued imperfect field of characteristic `p` is a counterexample",
+   "affects": "a stated result",
+   "note": "",
+   "roadmap": "DefectOfValuedFields",
+   "job": "REV-PKG-DefectOfValuedFields~2",
+   "board_pr": 26745,
+   "head": "5db2460",
+   "reported": "2026-12-07",
+   "reporter": "claude fable",
+   "comment": "https://github.com/TauCetiProject/TauCetiRoadmapJobs/pull/26745#issuecomment-7490907687"
   }
  ],
- "scanned_to": "2026-12-07T16:52:45Z",
- "updated": "2026-12-07T16:57:54Z",
+ "scanned_to": "2026-12-07T17:47:09Z",
+ "updated": "2026-12-07T17:57:24Z",
  "covered": [
   {
    "job": "ERRATA-TemperleyLieb",
