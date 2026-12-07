@@ -1,0 +1,15 @@
+schema = "tauceti-roadmap-sources/v1"
+roadmap = "IntegralClosureOfIdealsAndReductions"
+
+[[source]]
+id = "Stacks032X"
+locator_scheme = "tag"
+locator = "032X"
+url = "https://stacks.math.columbia.edu/tag/032X"
+fetched_from = "https://stacks.math.columbia.edu/download/algebra.pdf#nameddest=032X"
+fetched_at = "2026-12-07T18:38:52Z"
+sha256 = "b035a1f02104906a1820636cd332a0d7962fef3318d207a056634cb14dc86947"
+licence_class = "open-repository"
+status = "certified"
+accessed = "2026-12-07"
+cited_for = ["Conventions"]

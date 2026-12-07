@@ -1,0 +1,16 @@
+{
+ "review": {
+  "status": "accepted",
+  "reviewer": "independent-review-PRREVIEW-IntegralClosureOfIdealsAndReductions~1",
+  "head": "f454442f41e676f939f0d5f1fcad57103eeff4ca",
+  "pr": 4514,
+  "folder": "IntegralClosureOfIdealsAndReductions",
+  "date": "2026-12-07",
+  "findings": 0,
+  "blocking": 0,
+  "corrections": 2,
+  "format_notes": 1,
+  "notes": "Full review. All 13 sampled targets and every Check recomputed by hand on degenerate and small instances (adversarial table in the report); no instance failed. Suggested.lean elaborates with 13 sorry warnings only; one-tactic probe closed 0 of 13 theorems; elaborated signatures agree with the README. 14 library declarations opened at the pins and 3 supplier citations resolved on main; dependency check 0 problems; no duplication found in Mathlib, Tau Ceti, main or the open heads. Automatic checks all passed. Stacks 032X verified against the text. Huneke-Swanson (26 of 27 locators) could not be read from a legal place: its locators, wording and arrangement are not verified and are flagged to the human reviewers. One question for the author on the generality of a route step in 1.1.",
+  "text": "1f82d27d7aed0f52"
+ }
+}
