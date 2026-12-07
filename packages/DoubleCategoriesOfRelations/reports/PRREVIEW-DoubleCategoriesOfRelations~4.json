@@ -1,0 +1,16 @@
+{
+ "review": {
+  "status": "accepted",
+  "reviewer": "independent-review-PRREVIEW-DoubleCategoriesOfRelations~4",
+  "head": "61b302b18f75e190f1d006feda7d3a096c7c056c",
+  "pr": 3575,
+  "folder": "DoubleCategoriesOfRelations",
+  "date": "2026-12-07",
+  "findings": 0,
+  "blocking": 0,
+  "corrections": 2,
+  "format_notes": 0,
+  "notes": "incremental re-review of 0 changed lines since 61b302b; checked the pull request's title and description against the head (layer bullets, stated departures from the sources, sorry count, README length, headlines not stated, supplier status); Suggested.lean elaborated with 18 sorry warnings only; dependency check 0 problems; Equipments citations resolved on main; the normality Check of 3.4 recomputed; two small corrections to the description (Equipments is on main, not open; the departures recorded in 5.3 are not listed)",
+  "text": "b59be8eabe44f4aa"
+ }
+}
