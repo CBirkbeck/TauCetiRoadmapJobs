@@ -1,0 +1,21 @@
+schema = "tauceti-roadmap-sources/v1"
+roadmap = "SpidersAndWebs"
+
+[[source]]
+id = "SnyderTingley"
+authors = "Noah Snyder, Peter Tingley"
+title = "The half-twist for U_q(g) representations"
+year = 2008
+venue = "Algebra & number theory. Vol. 3 (2009), No. 7, 809-834"
+arxiv = "0810.0084v3"
+locator_scheme = "theorem"
+locator = "Theorem 5.2, Lemma 5.7"
+url = "https://arxiv.org/abs/0810.0084v3"
+fetched_from = "https://arxiv.org/pdf/0810.0084v3"
+fetched_at = "2026-12-07T17:55:05Z"
+sha256 = "a533697bb5dc6d079e17c584fd45f4b97bf3a7fe477428114727f5cc4a13fb57"
+licence_class = "open-repository"
+status = "certified"
+accessed = "2026-12-07"
+version_note = "arXiv v3"
+cited_for = ["7.3", "Layer 8"]
