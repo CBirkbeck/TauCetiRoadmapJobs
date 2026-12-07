@@ -1,0 +1,16 @@
+{
+ "review": {
+  "status": "needs_changes",
+  "reviewer": "independent-review-PRREVIEW-NormalFormOfSmoothMaps~1",
+  "head": "5298378381dd402d38c9701d7cf8866dc63dac12",
+  "pr": 4640,
+  "folder": "NormalFormOfSmoothMaps",
+  "date": "2026-12-07",
+  "findings": 2,
+  "blocking": 2,
+  "corrections": 4,
+  "format_notes": 3,
+  "notes": "Full review. Every statement, Check and route recomputed (adversarial table, 17 rows); all true. 29 locators into Diez-Rudolph checked against arXiv v2, all supported; the other references not read. 46 library declarations opened at the pins, all cited names resolve. 8 cross-roadmap citations resolved on main. Dependency check: 0 problems. Suggested.lean elaborates with sorry only; one-tactic probe closed two statements. Automatic checks: the sorry-bodied definitions are real (R01), the undeclared backticked names are real (N01); none set aside. R02: double ownership with LieGroupoidsPoisson G5.2 and G0.1.",
+  "text": "f0b9ef9a6961f08f"
+ }
+}
