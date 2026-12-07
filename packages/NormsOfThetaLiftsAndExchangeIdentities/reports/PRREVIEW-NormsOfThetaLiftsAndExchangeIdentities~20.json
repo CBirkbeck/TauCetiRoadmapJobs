@@ -1,0 +1,27 @@
+{
+ "review": {
+  "status": "accepted",
+  "reviewer": "independent-review-PRREVIEW-NormsOfThetaLiftsAndExchangeIdentities~20",
+  "head": "619b15aa77493146306c29612be439783245ee4a",
+  "pr": 3533,
+  "folder": "ShortGRH/NormsOfThetaLiftsAndExchangeIdentities",
+  "date": "2026-12-07",
+  "findings": 0,
+  "blocking": 0,
+  "corrections": 2,
+  "format_notes": 2,
+  "notes": "review of the change against main: 413 changed lines since c5393aa. Every changed passage recomputed against the supplier sections at this head (31 sections in 14 roadmaps): 8.2 (c) exponents, criticality, period and non-vanishing against AutomorphicPadicLFunctionsPartII 0.1, 5.1, 5.2, 5.7, 5.8, 8.5 and IdelicReciprocity 7.5 (a), 8.5 (c); 8.1 against PadicFamilies 1.7 with a computed example; 6.1 (a) on a group of order 2 and against Mathlib MonoidAlgebra.lift at the pin; 1.2, 2.7, 4.5, 4.6, 5.2, 7.1 against their suppliers. Seeded sample checked where it falls in changed text (1.4, 4.6, 7.1, 7.3). README compared with the merge base: nothing removed or renumbered. Automatic checks all passed; dependency check 0 problems; Suggested.lean elaborates with no message. The folder is unchanged since the previous review, whose two small corrections and two format notes are carried over; no findings.",
+  "text": "7159003c7e4b111f",
+  "carried": {
+   "from": "619b15aa77493146306c29612be439783245ee4a",
+   "head": "69898e2cadf67b2e41e44c789785a1ef3c4cff64",
+   "findings": 2,
+   "lines": 23,
+   "folders": [
+    "ShortGRH/NormsOfThetaLiftsAndExchangeIdentities"
+   ],
+   "corrections": true,
+   "onto": "004c77393bf2b30d2fe32e114ef2557ac7e41c0f"
+  }
+ }
+}
