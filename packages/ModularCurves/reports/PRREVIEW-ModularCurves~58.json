@@ -1,0 +1,16 @@
+{
+ "review": {
+  "status": "accepted",
+  "reviewer": "independent-review-PRREVIEW-ModularCurves~58",
+  "head": "35b48f99bbf44b95588a01fff5c00b04be913be5",
+  "pr": 4687,
+  "folder": "ModularCurves",
+  "date": "2026-12-07",
+  "findings": 0,
+  "blocking": 0,
+  "corrections": 2,
+  "format_notes": 1,
+  "notes": "review of the change against main: 174 changed lines since 0a7d567. Checked: the new sections 0.10 and 10.5, the rewritten passages of 0.2 and 10.1, the changed Needs lines of 10.3-10.4 and the Layer 10 dependency contract, against the merge base (no layer or id lost; the cycles 0.2-0.3 and 10.1-10.2 are gone), with an adversarial table of computed instances. Opened 10 pinned Tau Ceti and Mathlib declarations (fppf quotient sheaf, projection, kernel, torsor; normalizationMap; normalizationPullback, normalization.hom_ext). Checked citations of the moved material by other roadmaps on main and at the 8 open heads that change ModularCurves (each identical to this head). Seeded sample: only 10.3 falls in affected text; Mazur II Table 1, Def. 2.2, pp. 64-67 and Stacks 00R4 verified; Katz-Mazur not readable. Dependency check 0 problems; Suggested.lean (unchanged) elaborates with sorry warnings only; automatic checks pass except the files-outside-folder check, set aside because those folders are the pull request's own. Two small corrections (supplier contracts omit the Tau Ceti fppf-quotient declarations 0.10 points to; 0.10's representability hypothesis unstated) and one format note.",
+  "text": "44af7aadbd2b64ca"
+ }
+}
