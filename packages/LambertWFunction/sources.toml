@@ -1,0 +1,36 @@
+schema = "tauceti-roadmap-sources/v1"
+roadmap = "LambertWFunction"
+
+[[source]]
+id = "Chatzigeorgiou2013"
+authors = "Ioannis Chatzigeorgiou"
+title = "Bounds on the Lambert function and their application to the outage analysis of user cooperation"
+year = 2016
+doi = "10.1109/LCOMM.2013.070113.130972"
+arxiv = "1601.04895v1"
+locator_scheme = "theorem"
+locator = "Theorem 1"
+url = "https://arxiv.org/abs/1601.04895v1"
+fetched_from = "https://arxiv.org/pdf/1601.04895v1"
+fetched_at = "2026-12-07T22:20:20Z"
+sha256 = "d60840b9128cf3e12502c538472e29d3f11b4cec6c117e13ee7acea2568bf71f"
+licence_class = "open-repository"
+status = "certified"
+accessed = "2026-12-07"
+version_note = "arXiv v1"
+cited_for = ["4.4"]
+
+[[source]]
+id = "CorlessEtAl1996"
+authors = "R. M. Corless, G. H. Gonnet, D. E. G. Hare, D. J. Jeffrey, D. E. Knuth"
+title = "On the LambertW function"
+year = 1996
+venue = "Advances in Computational Mathematics 5"
+doi = "10.1007/BF02124750"
+locator_scheme = "equation"
+locator = "(3.1)"
+url = "https://doi.org/10.1007/BF02124750"
+licence_class = "none"
+status = "uncertified"
+version_note = "paywalled; cited by its locator without the text"
+cited_for = ["3.1"]
