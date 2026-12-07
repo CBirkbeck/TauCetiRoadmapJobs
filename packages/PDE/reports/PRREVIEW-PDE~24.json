@@ -1,0 +1,16 @@
+{
+ "review": {
+  "status": "needs_changes",
+  "reviewer": "independent-review-PRREVIEW-PDE~24",
+  "head": "3b07d0e4cac9f9719ff940db22217806bbaffda3",
+  "pr": 4678,
+  "folder": "PDE",
+  "date": "2026-12-07",
+  "findings": 2,
+  "blocking": 2,
+  "corrections": 3,
+  "format_notes": 0,
+  "notes": "review of the change against main: 26 changed lines since 88bb96e; checked the four rewritten passages (§4.1 symmetry bullet, §4.3 Check, §5.7 global theorem and Check) by computation; seeded sample 4.1 and 5.7 (Krylov 2007 Theorem 2.6 read; Chiarenza-Frasca-Longo 1993 not readable); pinned energyFormH1_comm_of_isSymm_ae opened; dependency check 0 problems; automatic checks all passed; elaboration 26 sorry warnings, no error; previous review's C01 unrepaired in untouched text. Findings: §4.1 gloss false on H1(Omega); §5.7 credits Krylov's whole-space estimate with the boundary step.",
+  "text": "3766fac4833a5402"
+ }
+}
