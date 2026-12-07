@@ -32,7 +32,7 @@ sha256 = "ac50151de81d1e30ea746ada1500636c2457b1ad5e3887c5ab814f9ca9a64a03"
 licence_class = "operator-local"
 status = "certified"
 accessed = "2026-12-07"
-version_note = "Numbering of arXiv math/0702856v1, which was read; the journal text was not opened. The operator also holds an author-page version (from F.-V. Kuhlmann's page); it was not compared at triage."
+version_note = "Numbering of arXiv math/0702856v1, which was read; the journal text was not opened. The operator also holds an author-page version (from F.-V. Kuhlmann's page); it was not compared at triage. Correction the design makes: the residue clause of Theorem 1.6 (the residue field extension separable) fails for K = F_p(t), F = K(x) and the valuation at x^p − t, which is smoothly K-uniformizable on the affine line with residue field K(t^{1/p}); §5.6 states the theorem without that clause."
 cited_for = ["Conventions", "§3.4", "§3.5", "§5.6", "Scope (outside)"]
 
 [[source]]
@@ -83,7 +83,7 @@ sha256 = "c60c7fb28afcbcda4490cf72b33104f84c80d9e13a320d185ef50bf1eeca67f7"
 licence_class = "operator-local"
 status = "certified"
 accessed = "2026-12-07"
-version_note = "Numbering of arXiv 2301.09160v2."
+version_note = "Numbering of arXiv 2301.09160v2. Corrections the design makes: Definition 2.1.9, with the blowing-up convention of §1.3, also admits the centre equal to the whole scheme, whose blowing up is empty, so that cofinality as printed fails for every valuation; §3.3 takes blow-ups along nonzero ideal sheaves of finite type. Theorem 2.3.1 is stated for qe schemes in the sense of Temkin 2011, §2.3 (not read); §7.3 states it for Noetherian ones, the setting of Lemmas 2.1.3 and 2.2.6 that its proof uses."
 cited_for = ["Conventions", "§0.3", "§3.2", "§3.3", "§6.2", "§7.2", "§7.3", "Scope (outside)"]
 
 [[source]]
@@ -278,7 +278,7 @@ authors = "The Stacks project authors"
 title = "The Stacks project"
 year = 2026
 locator_scheme = "tag"
-locator = "Tags 080B, 080M"
+locator = "Tags 02ND, 080B, 080M"
 url = "https://stacks.math.columbia.edu/tag/080B"
 fetched_from = "https://stacks.math.columbia.edu/download/divisors.pdf#nameddest=080B"
 fetched_at = "2026-12-07T18:51:00Z"
@@ -286,7 +286,7 @@ sha256 = "0527740ac9877baff00aaad784e66aae83ff541dad40d4939028059f9f28a493"
 licence_class = "open-repository"
 status = "certified"
 accessed = "2026-12-07"
-version_note = "Both tags are in the chapter Divisors: Tag 080B is Lemma 33.14 (a composite of two blow-ups along closed subschemes of finite presentation of a quasi-compact quasi-separated scheme is a blow-up), Tag 080M is Lemma 35.3 (an admissible blow-up of a quasi-compact open extends to the scheme). Lemma numbers are those of the fetched chapter; the tags are stable."
+version_note = "All three tags are in the chapter Divisors: Tag 02ND is Lemma 33.9 (the blow-up of an integral scheme along a nonzero quasi-coherent ideal sheaf is integral), Tag 080B is Lemma 33.14 (a composite of two blow-ups along closed subschemes of finite presentation of a quasi-compact quasi-separated scheme is a blow-up), Tag 080M is Lemma 35.3 (an admissible blow-up of a quasi-compact open extends to the scheme). Lemma numbers are those of the fetched chapter; the tags are stable."
 cited_for = ["§3.2", "§3.3", "§6.2", "§7.3"]
 
 [[source]]
@@ -316,7 +316,7 @@ locator = "main theorem; Theorem 2 (Perron's algorithm)"
 licence_class = "none"
 status = "uncertified"
 version_note = "Attribution only; no legal copy found (JSTOR landing page). Its theorems are cited from Kuhlmann 2000, Theorem 15.1, Knaf–Kuhlmann 2005, Lemma 4.2, and Cutkosky 2022, Proposition 4.3."
-cited_for = ["§4.1", "§4.2"]
+cited_for = ["§4.1", "§4.2", "§6.1"]
 
 [[source]]
 id = "Z44r"

@@ -16,15 +16,15 @@ transcendence degree of its residue field over that of `R` is at most `dim R`; a
 group is `ℤʳ` and the residue field is finitely generated. If `R` is regular with regular system of
 parameters `y₁, …, y_d` and `α ∈ ℝ_{≥0}^d`, in every residue characteristic there is exactly one
 valuation taking the value `min ⟨α, β⟩` on every expansion `Σ c_β y^β` of an element of `R` with
-coefficients units or zero. For an integral Noetherian scheme the four forms of local uniformization
-(by local blow-ups of the local ring, by a regular local ring dominated by `V`, by a blow-up, by a
+coefficients units or zero. For an integral Noetherian scheme the four forms of local uniformization (by
+local blow-ups of the local ring, by a regular local ring dominated by `V`, by a blow-up, by a
 modification) are equivalent. If `F/k` is a function field and `V ⊇ k` a valuation ring of `F` with
 `trdeg(F/k) = rr(Γ_V) + trdeg(κ_V/k)` and `κ_V/k` separable, then for every finite `Z ⊂ V` there is a
 `k`-model of `F` smooth over `k` at the centre of `V`, whose local ring there contains `Z` and makes
-every nonzero element of `Z` a unit times a monomial in a regular system of parameters. Finally, for
-a class of Noetherian local domains closed under quotients by primes and under local blow-ups, local
-uniformization of all valuations centred on its members follows from that of the valuations of
-height one.
+every nonzero element of `Z` a unit times a monomial in a regular system of parameters. Finally, for a
+class of Noetherian local domains closed under quotients by primes and under localizations at primes of
+finitely generated extensions within the fraction field, local uniformization of all valuations centred
+on its members follows from that of the valuations of height one.
 
 The roadmap builds on LocalFieldsRamificationPartII (composites of valuations, the Abhyankar
 inequality for field extensions, the étale criterion for unramified extensions) and
@@ -95,12 +95,12 @@ proof route named there use; a different route may need less.
   unit of `O` times a product of nonnegative powers of elements of `H` (Knaf–Kuhlmann 2005 (KK05)
   §1). `0` is never a monomial.
 - **Vocabulary.** The literature names the same properties differently. What KK05 calls
-  "`R`-uniformizable" for a place is "strongly `R`-uniformizable" in Knaf–Kuhlmann 2009 (KK09) and
-  here (every finite `Z` at once). Novacoski–Spivakovsky's (NS14) "weak embedded local
-  uniformization" is *monomialization* here and their "embedded local uniformization" is
-  *monomialization with divisibility*. Temkin's (T24) "desingularization of `X` along `λ`" is a
-  blow-up regular at the centre, and his "uniformizable" is the cofinal form of §3.3. Places and
-  valuation rings are identified, and "rank" in the sources is height here.
+  "`R`-uniformizable" for a place is "strongly `R`-uniformizable" in Knaf–Kuhlmann 2009 (KK09) and here
+  (every finite `Z` at once). Novacoski–Spivakovsky's (NS14) "weak embedded local uniformization" is
+  *monomialization* here and their "embedded local uniformization" is *monomialization with
+  divisibility*. Temkin's (T24) "desingularization of `X` along `λ`" is a blow-up regular at the centre,
+  and his "uniformizable" is the cofinal form of §3.3, where the centre equal to the whole scheme is
+  excluded. Places and valuation rings are identified, and "rank" in the sources is height here.
 
 ## Layer 0: valuations dominating Noetherian local domains
 
@@ -129,10 +129,10 @@ LocalFieldsRamificationPartII §5.1.
 
 ### 0.2 Height and rational rank
 
-Prove that the height of a valuation is at most the rational rank of its value group and that a
-convex subgroup `H ⊆ Γ_V` satisfies `rr(Γ_V) = rr(H) + rr(Γ_V/H)` (Huneke–Swanson (HS) Propositions
-6.6.4, 6.6.6). Route: along a chain of convex subgroups each nonzero quotient has rational rank at
-least one, and rational rank is additive in short exact sequences.
+Prove that the height of a valuation is at most the rational rank of its value group and that a convex
+subgroup `H ⊆ Γ_V` satisfies `rr(Γ_V) = rr(H) + rr(Γ_V/H)` (Huneke–Swanson 2006 (HS06) Propositions
+6.6.4, 6.6.6). Route: along a chain of convex subgroups each nonzero quotient has rational rank at least
+one, and rational rank is additive in short exact sequences.
 
 *Needs:* LocalFieldsRamificationPartII §§5.1–5.2; Mathlib `Module.rank`.
 
@@ -142,18 +142,17 @@ least one, and rational rank is additive in short exact sequences.
 
 ### 0.3 The Abhyankar inequality for local rings
 
-Prove the Abhyankar inequality for local rings: for a Noetherian local domain `(R, m)` and a
-valuation `V` of its fraction field dominating it, `rr(Γ_V) + trdeg(κ_V/κ_R) ≤ dim R`. If equality
-holds, `Γ_V ≅ ℤ^{rr(Γ_V)}` as a group and `κ_V` is finitely generated over `κ_R`. If the height `h` of
-`V` satisfies `h + trdeg(κ_V/κ_R) = dim R`, then `Γ_V ≅ ℤ^h` ordered lexicographically. In particular
-`V` has height at most `dim R` (HS Theorem 6.6.7, printed pp. 132–133; T24 Lemma 2.1.3 for the height
-bound).
+Prove the Abhyankar inequality for local rings: for a Noetherian local domain `(R, m)` and a valuation
+`V` of its fraction field dominating it, `rr(Γ_V) + trdeg(κ_V/κ_R) ≤ dim R`. If equality holds,
+`Γ_V ≅ ℤ^{rr(Γ_V)}` as a group and `κ_V` is finitely generated over `κ_R`. If the height `h` of `V`
+satisfies `h + trdeg(κ_V/κ_R) = dim R`, then `Γ_V ≅ ℤ^h` ordered lexicographically. In particular `V` has
+height at most `dim R` (HS06 Theorem 6.6.7, printed pp. 132–133; T24 Lemma 2.1.3 for the height bound).
 
 Route. Induction on `dim R`. If `κ_V/κ_R` is transcendental, choose `x ∈ V` with transcendental residue
 and pass to `S = R[x]_V`: the dimension inequality gives `dim S ≤ dim R − 1`, and the transcendence
 degree drops by one. If `V = W ∘ V̄` with both factors nontrivial, apply the induction to `W` on `R_p`
 and to `V̄ ∩ κ(p)` on `R/p` (§0.1), using `ht p + dim R/p ≤ dim R`, §0.2, and
-LocalFieldsRamificationPartII §5.3 for the part of `κ_W` transcendental over `κ(p)` (HS Lemma 6.6.8).
+LocalFieldsRamificationPartII §5.3 for the part of `κ_W` transcendental over `κ(p)` (HS06 Lemma 6.6.8).
 When `W` also dominates `R` (`p = m`) the dimension does not drop. Then `κ_W/κ_R` is transcendental,
 since the nontrivial `V̄` contains `κ_R` and a valuation trivial on a field is trivial on its algebraic
 extensions; so `W` on `R` falls under the first reduction, LocalFieldsRamificationPartII §5.3 for `V̄`
@@ -225,17 +224,17 @@ IntegralClosureOfIdealsAndReductionsPartII §8.1; Mathlib `LocalSubring`, `Valua
 
 ### 1.1 The associated graded ring and expansions with unit coefficients
 
-Let `(R, m)` be a regular local ring of dimension `d` with regular system of parameters
-`y₁, …, y_d`. Prove that the associated graded ring `⊕ mⁿ/mⁿ⁺¹` is the polynomial ring
-`κ_R[Y₁, …, Y_d]` on the classes of the `yᵢ`, and that for a prime `p = (y₁, …, y_s)` the quotient
-`R/p` is regular of dimension `d − s` and `⊕ pⁿ/pⁿ⁺¹ ≅ (R/p)[Y₁, …, Y_s]` (HS Corollary 5.5.9; a
-regular system of parameters is a regular sequence). Prove the expansion lemma (Mustaţă–Nicaise
-(MN15) Lemma 2.4.3): if `A` is a Noetherian local ring, `y₁, …, y_m` generate `m_A`, and `B ⊆ A` is a
-subring containing the `yᵢ` in which they generate `B ∩ m_A`, then for every `N` each `f ∈ B` is
-`Σ_{|β| < N} c_β y^β` plus an element of `(y)^N B`, with every `c_β ∈ (A^× ∩ B) ∪ {0}`, and these
-truncations converge in the completion `Â` to an expansion `Σ c_β y^β`. Call such expansions
-*admissible*. Prove that in a regular local ring the lowest-degree part `Σ_{|β| = e} c̄_β Y^β` of an
-admissible expansion of a nonzero `f` is nonzero, where `e = max{n : f ∈ mⁿ}`.
+Let `(R, m)` be a regular local ring of dimension `d` with regular system of parameters `y₁, …, y_d`.
+Prove that the associated graded ring `⊕ mⁿ/mⁿ⁺¹` is the polynomial ring `κ_R[Y₁, …, Y_d]` on the classes
+of the `yᵢ`, and that for a prime `p = (y₁, …, y_s)` the quotient `R/p` is regular of dimension `d − s`
+and `⊕ pⁿ/pⁿ⁺¹ ≅ (R/p)[Y₁, …, Y_s]` (HS06 Corollary 5.5.9; a regular system of parameters is a regular
+sequence). Prove the expansion lemma (Mustaţă–Nicaise (MN15) Lemma 2.4.3): if `A` is a Noetherian local
+ring, `y₁, …, y_m` generate `m_A`, and `B ⊆ A` is a subring containing the `yᵢ` in which they generate
+`B ∩ m_A`, then for every `N` each `f ∈ B` is `Σ_{|β| < N} c_β y^β` plus an element of `(y)^N B`, with
+every `c_β ∈ (A^× ∩ B) ∪ {0}`, and these truncations converge in the completion `Â` to an expansion
+`Σ c_β y^β`. Call such expansions *admissible*. Prove that in a regular local ring the lowest-degree part
+`Σ_{|β| = e} c̄_β Y^β` of an admissible expansion of a nonzero `f` is nonzero, where
+`e = max{n : f ∈ mⁿ}`.
 
 *Needs:* Mathlib `IsRegularLocalRing`, `AdicCompletion`; Tau Ceti
 `TauCeti.IsRegularLocalRing.isDomain`, `TauCeti.IsRegularLocalRing.isRegular_of_ofList_eq_maximalIdeal`,
@@ -303,14 +302,14 @@ Minimality from the truncations of §1.1.
 
 ### 1.3 The order valuation and Sally's theorem
 
-Prove that for a regular local ring `(R, m)` of dimension `d ≥ 1` the order valuation
-`val_{y,(1,…,1)}` is discrete of height one, its valuation ring is `R[m/x]_{(x)}` for every
-`x ∈ m ∖ m²`, and its residue field is purely transcendental of degree `d − 1` over `κ_R` (HS
-Theorem 6.7.9). Prove Sally's theorem: if `R ⊊ S` are regular local rings of the same dimension `d`
-with the same fraction field and `S` dominates `R`, the analytic spread of `mS` is less than `d` (HS
-Theorem 8.8.1, with Lemma 8.8.2). Route (HS): if `ℓ(mS) = d`, the fibre ring of `mS` is a polynomial
-ring, which forces `S` inside the order valuation ring of `R`, equal residue fields and `mS = m_S`;
-successive approximation then embeds `S` in `R̂`, and `R̂ ∩ K = R`.
+Prove that for a regular local ring `(R, m)` of dimension `d ≥ 1` the order valuation `val_{y,(1,…,1)}`
+is discrete of height one, its valuation ring is `R[m/x]_{(x)}` for every `x ∈ m ∖ m²`, and its residue
+field is purely transcendental of degree `d − 1` over `κ_R` (HS06 Theorem 6.7.9). Prove Sally's theorem:
+if `R ⊊ S` are regular local rings of the same dimension `d` with the same fraction field and `S`
+dominates `R`, the analytic spread of `mS` is less than `d` (HS06 Theorem 8.8.1, with Lemma 8.8.2). Route
+(HS06): if `ℓ(mS) = d`, the fibre ring of `mS` is a polynomial ring, which forces `S` inside the order
+valuation ring of `R`, equal residue fields and `mS = m_S`; successive approximation then embeds `S` in
+`R̂`, and `R̂ ∩ K = R`.
 
 *Needs:* §§1.1–1.2; IntegralClosureOfIdealsAndReductionsPartII, Conventions (fibre cone and analytic
 spread), §§8.1 (b), 9.6; Mathlib `AdicCompletion` (an element of the completion that lies in `K` lies in
@@ -336,12 +335,11 @@ IntegralClosureOfIdealsAndReductionsPartII §§8.1, 9.6.
 
 ### 2.1 Local blow-ups
 
-Let `(R, m)` be a Noetherian local domain with fraction field `K` and `V` a valuation of `K`
-dominating `R`. Define a *local blow-up* of `R` along `V` as a local ring
-`R[a₁/b₁, …, a_r/b_r]_V` with `aᵢ, bᵢ ∈ R`, `bᵢ ≠ 0` and `v(bᵢ) ≤ v(aᵢ)`; it is *simple* when `r = 1`
-(NS14, Definition 2.8). For an ideal `I` with generators `u₀, …, u_q`, `v(u₀)` least, the local
-blow-up along `I` is `R[u₁/u₀, …, u_q/u₀]_V` (NS14, Definition 2.11). Prove (NS14, Lemmas 2.5, 2.9,
-2.10):
+Let `(R, m)` be a Noetherian local domain with fraction field `K` and `V` a valuation of `K` dominating
+`R`. Define a *local blow-up* of `R` along `V` as a local ring `R[a₁/b₁, …, a_r/b_r]_V` with
+`aᵢ, bᵢ ∈ R`, `bᵢ ≠ 0` and `v(bᵢ) ≤ v(aᵢ)`; it is *simple* when `r = 1` (NS14, Definition 2.8). For a
+nonzero ideal `I` with generators `u₀, …, u_q`, `v(u₀)` least (so `u₀ ≠ 0`), the local blow-up along `I`
+is `R[u₁/u₀, …, u_q/u₀]_V` (NS14, Definition 2.11). Prove (NS14, Lemmas 2.5, 2.9, 2.10):
 
 - a local blow-up is a Noetherian local domain with fraction field `K`, essentially of finite type
   over `R` and dominated by `V`; conversely every local domain essentially of finite type over `R`,
@@ -369,16 +367,16 @@ blow-up along `I` is `R[u₁/u₀, …, u_q/u₀]_V` (NS14, Definition 2.11). Pr
 
 ### 2.2 Monoidal and quadratic transforms
 
-For a regular local ring `R`, a valuation `V` dominating it and a prime `p` generated by part
-`y₁, …, y_s` of a regular system of parameters `y₁, …, y_d`, the *monoidal transform* of `R` along
-`V` with centre `p` is the local blow-up along `p`; it is *quadratic* when `p = m` (KK05 §4). Prove
+For a regular local ring `R`, a valuation `V` dominating it and a nonzero prime `p` generated by part
+`y₁, …, y_s` (`s ≥ 1`) of a regular system of parameters `y₁, …, y_d`, the *monoidal transform* of `R`
+along `V` with centre `p` is the local blow-up along `p`; it is *quadratic* when `p = m` (KK05 §4). Prove
 that a monoidal transform is a regular local ring of dimension at most `dim R`, dominated by `V`, and
 that if `y₁` has least value on `p` and every `yᵢ/y₁` (`2 ≤ i ≤ s`) lies in `m_V`, then
-`y₁, y₂/y₁, …, y_s/y₁, y_{s+1}, …, y_d` is a regular system of parameters of it, of dimension `d`
-(KK05 §4). Route: the chart `R[p/y₁]` is `R[Y₂, …, Y_s]/(y₁Yᵢ − yᵢ)` and modulo `y₁` it is
-`(R/p)[Y₂, …, Y_s]` (HS Corollary 5.5.9); a localization of a polynomial ring over a regular ring is
-regular, and `y₁` is a nonzerodivisor, so the local ring at the centre is regular; its dimension is
-bounded by the dimension inequality.
+`y₁, y₂/y₁, …, y_s/y₁, y_{s+1}, …, y_d` is a regular system of parameters of it, of dimension `d` (KK05
+§4). Route: the chart `R[p/y₁]` is `R[Y₂, …, Y_s]/(y₁Yᵢ − yᵢ)` and modulo `y₁` it is `(R/p)[Y₂, …, Y_s]`
+(HS06 Corollary 5.5.9); a localization of a polynomial ring over a regular ring is regular, and `y₁` is a
+nonzerodivisor, so the local ring at the centre is regular; its dimension is bounded by the dimension
+inequality.
 
 *Needs:* §§1.1, 2.1; Mathlib `MvPolynomial.isRegularRing_of_isRegularRing`; Tau Ceti
 `TauCeti.IsRegularLocalRing.of_quotient_nonZeroDivisor`; IntegralClosureOfIdealsAndReductionsPartII
@@ -419,13 +417,13 @@ Let `V = W ∘ V̄` dominate `R`, with `p` the centre of `W` on `R`. Prove (NS14
 
 Prove that if `R ⊆ T` are two-dimensional regular local rings with the same fraction field and `T`
 dominates `R`, there is a unique chain `R = R₀ ⊆ R₁ ⊆ … ⊆ R_n = T` in which `R_{i+1}` is a quadratic
-transform of `Rᵢ` along every valuation dominating `T` (HS Definition 14.5.1, Theorem 14.5.2, after
+transform of `Rᵢ` along every valuation dominating `T` (HS06 Definition 14.5.1, Theorem 14.5.2, after
 Abhyankar); and that for every valuation `V` dominating `R` the quadratic transforms of `R` along `V`
 either stop at a ring of dimension at most one, which is then `V` itself, or form an infinite chain whose
-union is `V` (Abhyankar 1956 (A56v), Lemma 12, cited by locator). Route (HS): by Sally's theorem (§1.3)
+union is `V` (Abhyankar 1956 (A56v), Lemma 12, cited by locator). Route (HS06): by Sally's theorem (§1.3)
 the analytic spread of `m_R T` is at most one, so `m_R T` is principal (principal ideals of the normal
 domain `T` are integrally closed); this gives the first quadratic transform inside `T`, unique by
-comparing two charts; an infinite chain inside `T` would have a valuation ring as union (HS's argument,
+comparing two charts; an infinite chain inside `T` would have a valuation ring as union (HS06's argument,
 which uses that `T` is Noetherian) and would make `T` a valuation ring. Along `V`, a member of dimension
 one is a discrete valuation ring dominated by `V`, hence `V` (valuation rings are maximal for
 domination); the union of an infinite sequence is `V` by A56v.
@@ -517,10 +515,11 @@ along a nonzero ideal sheaf of finite type and every modification are proper and
 dense open of the integral `X`. (a) ⇔ (b) is §2.1. (b) ⇒ (c): write the regular ring as `R[a₁, …, a_r]_V`
 with `aᵢ ∈ V`; choose an affine open `Spec A ∋ x` and `aᵢ = bᵢ/c` with `bᵢ, c ∈ A`; as `c` has least
 value among `c, b₁, …, b_r`, the centre of `V` on the blow-up of `Spec A` along `(c, b₁, …, b_r)` lies in
-the `c`-chart, whose local ring there is the given one (NS14, Lemma 2.10); the blow-up of an open extends
-to a blow-up of `X` along an ideal of finite type (Stacks, Tag 080M). (c) ⇒ (d): a blow-up of the
-integral `X` along a nonzero ideal of finite type is a modification. (d) ⇒ (b): the local ring at the
-centre on a modification is essentially of finite type over `R`, has fraction field `K`
+the `c`-chart, whose local ring there is the given one (NS14, Lemma 2.10); this blow-up of `Spec A` is
+centred off the nonempty `D(c)` and extends to a blow-up of `X` along an ideal of finite type whose
+centre is also disjoint from `D(c)`, hence nonzero (the Stacks project (stacks), Tag 080M). (c) ⇒ (d): a
+blow-up of the integral `X` along a nonzero ideal of finite type is a modification. (d) ⇒ (b): the local
+ring at the centre on a modification is essentially of finite type over `R`, has fraction field `K`
 (`TauCeti.AlgebraicGeometry.IsModification.birational`) and is dominated by `V`.
 
 *Needs:* §§2.1, 3.1; Tau Ceti `AlgebraicGeometry.Scheme.IdealSheafData.blowup`,
@@ -537,25 +536,31 @@ SchemeAndStackFoundations §4.11.
 
 ### 3.3 The cofinal and logarithmic forms
 
-Let `X` be an integral scheme and `V` a valuation of its function field with a centre on `X`. A
-*desingularization of `X` along `V`* is a blow-up `Bl_Z(X) → X` regular at the centre of the lift of `V`;
-for a closed `D ⊊ X`, a *log desingularization of `(X, D)` along `V`* is a blow-up `f : Bl_Z(X) → X`
-regular at the centre `x′` of the lift and such that the reduced `f⁻¹(D ∪ Z)` is a strict normal
-crossings divisor at `x′` (T24 §2.1.4, Definition 2.1.6). `V` is *uniformizable* when the
-desingularizations along `V` are cofinal among the blow-ups of `X`, and *log uniformizable* when for
-every closed `D ⊊ X` the log desingularizations of `(X, D)` are cofinal (T24 Definition 2.1.9). Prove,
-for Noetherian `X`:
+Let `X` be an integral scheme and `V` a valuation of its function field with a centre on `X`. In this
+section a *blow-up* of `X` is the blow-up `Bl_Z(X) → X` along a nonzero ideal sheaf of finite type, that
+is, along a closed subscheme `Z ≠ X` of finite presentation; it is integral (stacks, Tag 02ND), proper,
+and an isomorphism over the dense open `X ∖ Z`, so `V` lifts to it uniquely. A *desingularization of `X`
+along `V`* is a blow-up `Bl_Z(X) → X` regular at the centre of the lift of `V`; for a closed `D ⊊ X`, a
+*log desingularization of `(X, D)` along `V`* is a blow-up `f : Bl_Z(X) → X` regular at the centre `x′`
+of the lift and such that the reduced `f⁻¹(D ∪ Z)` is a strict normal crossings divisor at `x′` (T24
+§2.1.4, Definition 2.1.6). `V` is *uniformizable* when the desingularizations along `V` are cofinal among
+the blow-ups of `X` (every blow-up `X′ → X` has a desingularization `X″ → X` factoring through it), and
+*log uniformizable* when for every closed `D ⊊ X` the log desingularizations of `(X, D)` are cofinal (T24
+Definition 2.1.9, which with the conventions of its §1.3 also admits the centre `Z = X`; the restriction
+to `Z ≠ X` is this roadmap's, see the Checks). Prove, for Noetherian `X`:
 
 - uniformizable implies the four forms of §3.2, and log uniformizable implies uniformizable;
-- if `𝒮` is a class of integral Noetherian schemes closed under blow-ups and every member has a (log)
-  desingularization along every valuation with a centre on it, every such valuation is (log)
-  uniformizable (T24 Remark 2.1.11 (ii)). Route: a desingularization of a blow-up `X₁ → X` along the lift
-  of `V` composes with `X₁ → X` to a blow-up of `X` (Stacks, Tag 080B, whose centres of finite
-  presentation are all closed subschemes of a Noetherian scheme). The composite of
+- if `𝒮` is a class of integral Noetherian schemes closed under blow-ups (along nonzero ideal sheaves, as
+  above) and every member has a (log) desingularization along every valuation with a centre on it, every
+  such valuation is (log) uniformizable (T24 Remark 2.1.11 (ii)). Route: a desingularization of a blow-up
+  `X₁ → X` along the lift of `V` composes with `X₁ → X` to a blow-up of `X` (stacks, Tag 080B, whose
+  centres of finite presentation are all closed subschemes of a Noetherian scheme). The composite of
   `f₁ : X₁ = Bl_{Z₁}(X) → X` and `f₂ : Bl_{Z₂}(X₁) → X₁` is the blow-up along a centre equal to
-  `Z₁ ∪ f₁(Z₂)` as a set (Tag 080B (1)). In the logarithmic case apply the hypothesis to
-  `(X₁, f₁⁻¹(D ∪ Z₁))`: as `f₁` is an isomorphism off `f₁⁻¹(Z₁)`, `f₁⁻¹(f₁(Z₂)) ⊆ Z₂ ∪ f₁⁻¹(Z₁)`, so
-  `(f₁f₂)⁻¹(D ∪ Z₁ ∪ f₁(Z₂)) = f₂⁻¹(f₁⁻¹(D ∪ Z₁) ∪ Z₂)`.
+  `Z₁ ∪ f₁(Z₂)` as a set (Tag 080B (1)), again not all of `X`: `f₁(Z₂)` is closed and misses the generic
+  point, over which `f₁` is an isomorphism. In the logarithmic case apply the hypothesis to
+  `(X₁, f₁⁻¹(D ∪ Z₁))`, where `f₁⁻¹(D ∪ Z₁) ≠ X₁` since `D ∪ Z₁ ≠ X` for the irreducible `X` and `f₁` is
+  an isomorphism over the nonempty `X ∖ (D ∪ Z₁)`: as `f₁` is an isomorphism off `f₁⁻¹(Z₁)`,
+  `f₁⁻¹(f₁(Z₂)) ⊆ Z₂ ∪ f₁⁻¹(Z₁)`, so `(f₁f₂)⁻¹(D ∪ Z₁ ∪ f₁(Z₂)) = f₂⁻¹(f₁⁻¹(D ∪ Z₁) ∪ Z₂)`.
 
 *Needs:* §3.2; SchemeAndStackFoundations §4.17; AdicCoefficientsAndComparisonsPartII §PA.0.8; Tau Ceti
 `AlgebraicGeometry.Scheme.IdealSheafData.blowup`,
@@ -568,6 +573,12 @@ for Noetherian `X`:
   (§2.2, Checks), and must itself be dominated by a desingularization.
 - `D = V(xy) ⊆ A²` with the order valuation at the origin: the blow-up of the origin is a log
   desingularization, `V(xy) ∪ E` being a strict normal crossings divisor at the generic point of `E`.
+- The centre `Z = X` is excluded: on `X = A¹_ℚ` with `V = ℚ[t]_{(t)}`, the blow-up along the zero ideal
+  is empty, while a desingularization carries the lift of `V`, so it is nonempty and has no `X`-morphism
+  to the empty scheme; admitting that blow-up would make no valuation uniformizable, and no class of
+  integral schemes containing `A¹_ℚ` would be closed under blow-ups. Every blow-up of `A¹_ℚ` along a
+  nonzero ideal is an isomorphism (a nonzero ideal of `ℚ[t]` is invertible) and regular, hence a
+  desingularization, and `V` is uniformizable.
 
 ### 3.4 Uniformization of function fields over a base
 
@@ -675,11 +686,11 @@ out `Aβ ≤ Aα`.
 
 ### 4.2 Positive bases of finitely generated ordered abelian groups
 
-Prove that for a finitely generated ordered abelian group `Γ` and nonnegative `α₁, …, α_l ∈ Γ` there is
-a basis `γ₁, …, γ_ρ` of `Γ` of positive elements in which every `αᵢ` has nonnegative coordinates (KK05
-Lemma 4.2, after Zariski and Elliott (E79)). Route: induction on the height of `Γ` through its largest
-proper convex subgroup, the quotient being of height one; in height one `Γ ⊆ ℝ` takes distinct values
-on a basis, and the exponent form of §4.1 (dMN20 Theorem 2.1 with `j_k` of least value) makes the
+Prove that for a finitely generated ordered abelian group `Γ` and nonnegative `α₁, …, α_l ∈ Γ` there is a
+basis `γ₁, …, γ_ρ` of `Γ` of positive elements in which every `αᵢ` has nonnegative coordinates (KK05
+Lemma 4.2, after Zariski 1940 (Z40) and Elliott (E79)). Route: induction on the height of `Γ` through its
+largest proper convex subgroup, the quotient being of height one; in height one `Γ ⊆ ℝ` takes distinct
+values on a basis, and the exponent form of §4.1 (dMN20 Theorem 2.1 with `j_k` of least value) makes the
 negative and the positive parts of each `αᵢ` comparable while keeping the basis positive.
 
 *Needs:* §4.1; LocalFieldsRamificationPartII §5.2.
@@ -692,20 +703,22 @@ negative and the positive parts of each `αᵢ` comparable while keeping the bas
 ### 4.3 Valued rational function fields
 
 Let `F = K(x₁, …, x_ρ, y₁, …, y_τ)` with `Γ_F = Γ_K ⊕ ⊕ ℤv(xᵢ)` and `κ_F = κ_K(ȳ₁, …, ȳ_τ)`, the `ȳⱼ`
-algebraically independent (condition (T); DefectOfValuedFields §8.1), `R ⊆ K` a regular local ring
-dominated by `V ∩ K`, and `Z ⊂ V` finite. Suppose (NC): some iterated monoidal transform `R′` of `R`
-along `V ∩ K` has a regular system of parameters `t₁, …, t_d` in which the coefficients of fractions
-representing the elements of `Z` are monomials; and (V): the values of the `tᵢ` occurring in these
-monomials, numbered `t₁, …, t_δ` (so `δ ≤ dim R′`), are rationally independent. Prove that there are such
-an `R′` and `x′₁, …, x′_{ρ+δ} ∈ V` with `A = R′[x′, y]`, localized at the centre, regular of dimension
-`dim R′ + ρ`, the `x′ᵢ` part of a regular system of parameters, `Z ⊆ A_V`, and every nonzero element of
-`Z` an `A_V`-monomial in the `x′ᵢ`; for `R = K` the model is `A^{ρ+τ}_K` and the dimension is `ρ` (KK05
-Theorem 4.1). Route: divide by a monomial of least value, apply §4.2 to the group of values of
-`t₁, …, t_δ, x₁, …, x_ρ`, compute the dimension of `B = R′[x′]` at its centre by the dimension formula
-(IntegralClosureOfIdealsAndReductionsPartII §8.1 (a)), and localize the polynomial ring `B[y]`. Prove
-that (NC) and (V) hold for every `Z` when `dim R ≤ 1`, and when `dim R = 2` and `V ∩ K` is a discrete
-valuation ring (KK05 §4, cases (1)–(2); in dimension two `V ∩ K` is then reached by, or is the union of,
-the quadratic transforms of `R` along it, §2.4).
+algebraically independent (condition (T); DefectOfValuedFields §8.1), `R ⊆ K` a regular local ring with
+fraction field `K` dominated by `V ∩ K`, and `Z ⊂ V` finite. Suppose (NC): some iterated monoidal
+transform `R′` of `R` along `V ∩ K` has a regular system of parameters `t₁, …, t_d` in which the
+coefficients of fractions representing the elements of `Z` are monomials; and (V): the values of the `tᵢ`
+occurring in these monomials, numbered `t₁, …, t_δ` (so `δ ≤ dim R′`), are rationally independent. Prove
+that there are such an `R′` and `x′₁, …, x′_{ρ+δ} ∈ V` with `A = R′[x′, y]`, localized at the centre,
+regular of dimension `dim R′ + ρ`, the `x′ᵢ` part of a regular system of parameters, `Z ⊆ A_V`, and every
+nonzero element of `Z` an `A_V`-monomial in the `x′ᵢ`; for `R = K` the model is `A^{ρ+τ}_K` and the
+dimension is `ρ` (KK05 Theorem 4.1). Route: divide by a monomial of least value, apply §4.2 to the group
+of values of `t₁, …, t_δ, x₁, …, x_ρ`, compute the dimension of `B = R′[x′]` at its centre by the
+dimension formula (IntegralClosureOfIdealsAndReductionsPartII §8.1 (a)), and localize the polynomial ring
+`B[y]`. Prove that (NC) and (V) hold for every `Z` when `dim R ≤ 1`, and when `dim R = 2` and `V ∩ K` is
+a discrete valuation ring (KK05 §4, cases (1)–(2)). The source states case (2) in every dimension,
+through a cited theorem that a discrete `V ∩ K` is the union of the quadratic transforms of `R` along it;
+the restriction to dimension two is this roadmap's, where §2.4 shows that `V ∩ K` is reached by, or is
+the union of, these transforms.
 
 *Needs:* §§2.2, 2.4, 4.2; DefectOfValuedFields §8.1; IntegralClosureOfIdealsAndReductionsPartII §8.1;
 Mathlib `MvPolynomial.isRegularRing_of_isRegularRing`.
@@ -900,13 +913,13 @@ IntegralClosureOfIdealsAndReductionsPartII §§12.2, 12.5, 12.7; Mathlib
 
 ### 6.1 Function fields of characteristic zero
 
-Prove (K00 Theorem 15.1, after Zariski): let `F/k` be a function field of characteristic zero, `V ⊇ k`
-a valuation of `F` and `Z ⊂ V` finite. Then some `k`-model of `F` is smooth over `k` at the centre of
-`V` and contains `Z` in its local ring there. Route: take the affine model `Spec k[Z ∪ G]` for
-generators `G ⊂ V` of `F/k`, resolve it by ResolutionOfSingularitiesCharacteristicZero §7.5, lift `V`
-to the resolution by properness, and use that over the perfect `k` a regular point of a scheme of
-finite type is smooth (SchemeAndStackFoundations §4.13). The presentation of valuation algebras over
-`k` as filtered colimits of smooth algebras is ArcTopologyAndDescent §0.7 and is not restated here.
+Prove (K00 Theorem 15.1, after Zariski 1940 (Z40)): let `F/k` be a function field of characteristic zero,
+`V ⊇ k` a valuation of `F` and `Z ⊂ V` finite. Then some `k`-model of `F` is smooth over `k` at the
+centre of `V` and contains `Z` in its local ring there. Route: take the affine model `Spec k[Z ∪ G]` for
+generators `G ⊂ V` of `F/k`, resolve it by ResolutionOfSingularitiesCharacteristicZero §7.5, lift `V` to
+the resolution by properness, and use that over the perfect `k` a regular point of a scheme of finite
+type is smooth (SchemeAndStackFoundations §4.13). The presentation of valuation algebras over `k` as
+filtered colimits of smooth algebras is ArcTopologyAndDescent §0.7 and is not restated here.
 
 *Needs:* §3.4; ResolutionOfSingularitiesCharacteristicZero §7.5; SchemeAndStackFoundations §4.13; Mathlib
 `AlgebraicGeometry.IsProper.eq_valuativeCriterion`.
@@ -918,18 +931,18 @@ finite type is smooth (SchemeAndStackFoundations §4.13). The presentation of va
 ### 6.2 The cofinal and logarithmic forms over quasi-excellent ℚ-schemes
 
 Prove that every valuation with a centre on an integral Noetherian quasi-excellent `ℚ`-scheme is
-uniformizable and log uniformizable (§3.3; T24 Remark 2.1.11 (iii)–(iv), after Zariski's Theorem U1).
-Route: a blow-up `X₁ → X` is again integral, Noetherian and quasi-excellent (SchemeAndStackFoundations
-§0.21); the resolution of `X₁` by ResolutionOfSingularitiesCharacteristicZero §7.5 is a finite
-sequence of blow-ups, whose composite with `X₁ → X` is a blow-up of `X` (Stacks, Tag 080B), regular
-everywhere. For the logarithmic form, let `Y₂` be the centre of the resolution `X₂ → X` and `J` the
-ideal of the preimage in `X₂` of `D ∪ Y₂`, nonzero since `D ∪ Y₂` is nowhere dense, and apply §7.7
-there to the regular `X₂` and `J`. Realised by blow-ups `X₃ → X₂` whose centres lie over `V(J)`, the
-principalizing modification makes `J·O_{X₃}` invertible with strict normal crossings support
-containing its exceptional locus. The composite `f : X₃ → X` is the blow-up along a `Y` equal as a
-set to `Y₂` together with the images of all these centres (Stacks, Tag 080B (1)); these images lie in
-`D ∪ Y₂`, so `D ∪ Y = D ∪ Y₂`, the reduced `f⁻¹(D ∪ Y)` is the support of `J·O_{X₃}`, and the
-composite is a log desingularization.
+uniformizable and log uniformizable (§3.3; T24 Remark 2.1.11 (iii)–(iv), after Zariski 1944 (Z44r),
+Theorem U1). Route: a blow-up `X₁ → X` along a nonzero ideal sheaf (§3.3) is again integral (stacks, Tag
+02ND), Noetherian and quasi-excellent (SchemeAndStackFoundations §0.21); the resolution of `X₁` by
+ResolutionOfSingularitiesCharacteristicZero §7.5 is a finite sequence of blow-ups, whose composite with
+`X₁ → X` is a blow-up of `X` (stacks, Tag 080B), regular everywhere. For the logarithmic form, let `Y₂`
+be the centre of the resolution `X₂ → X` and `J` the ideal of the preimage in `X₂` of `D ∪ Y₂`, nonzero
+since `D ∪ Y₂` is nowhere dense, and apply §7.7 there to the regular `X₂` and `J`. Realised by blow-ups
+`X₃ → X₂` whose centres lie over `V(J)`, the principalizing modification makes `J·O_{X₃}` invertible with
+strict normal crossings support containing its exceptional locus. The composite `f : X₃ → X` is the
+blow-up along a `Y` equal as a set to `Y₂` together with the images of all these centres (stacks, Tag
+080B (1)); these images lie in `D ∪ Y₂`, so `D ∪ Y = D ∪ Y₂`, the reduced `f⁻¹(D ∪ Y)` is the support of
+`J·O_{X₃}`, and the composite is a log desingularization.
 
 *Needs:* §3.3; ResolutionOfSingularitiesCharacteristicZero §§7.5, 7.7 (gap:principalization-by-blowups:
 on a regular scheme, principalizing blow-ups centred over `V(J)`); SchemeAndStackFoundations §§0.21,
@@ -1001,22 +1014,28 @@ IntegralClosureOfIdealsAndReductionsPartII §8.1; Mathlib
 
 ### 7.1 Reduction for local rings
 
-Let `𝒩` be a class of Noetherian local domains closed under quotients by prime ideals and under local
-blow-ups (localizations at a prime of finitely generated birational extensions). Prove the reduction to
-height one: if every valuation of height one centred on a member of `𝒩` has local uniformization
-(respectively monomialization, monomialization with divisibility), so does every valuation centred
-on a member of `𝒩` (NS14 Theorems 1.1–1.3; NS16 Theorem 3.1). Route (NS14 §3):
-induction on the height, which is finite by §0.3; write `V = W ∘ V̄` with both factors of smaller height,
-uniformize `W` on `R_p` and `V̄ ∩ κ(p)` on `R/p`, and lift both sequences (§2.3); then remove the
-generators of `p` beyond a regular system of parameters of `R_p` by the blow-ups of §2.3, after which
-`R` is regular, since a regular system of parameters of `R_p` and lifts of one of `R/p` generate `m`
-and `ht p + dim R/p ≤ dim R`; the monomial forms follow the same steps with §3.1.
+Let `𝒩` be a class of Noetherian local domains closed under quotients by prime ideals and under
+localizations at a prime of finitely generated birational extensions (the rings `R[a₁/b₁, …, a_r/b_r]_q`
+with `aᵢ, bᵢ ∈ R`, `bᵢ ≠ 0` and `q` any prime; they include the local blow-ups of §2.1 along every
+valuation and, for `r = 0`, the localizations `R_p`). Prove the reduction to height one: if every
+valuation of height one centred on a member of `𝒩` has local uniformization (respectively
+monomialization, monomialization with divisibility), so does every valuation centred on a member of `𝒩`
+(NS14 Theorems 1.1–1.3; NS16 Theorem 3.1). Route (NS14 §3): induction on the height, which is finite by
+§0.3; write `V = W ∘ V̄` with both factors of smaller height, uniformize `W` on `R_p` and `V̄ ∩ κ(p)` on
+`R/p`, and lift both sequences (§2.3); then remove the generators of `p` beyond a regular system of
+parameters of `R_p` by the blow-ups of §2.3, after which `R` is regular, since a regular system of
+parameters of `R_p` and lifts of one of `R/p` generate `m` and `ht p + dim R/p ≤ dim R`; the monomial
+forms follow the same steps with §3.1.
 
 *Needs:* §§0.3, 2.1, 2.3, 3.1.
 
 **Checks.**
 - The class of all algebraic local rings of function fields over a field satisfies the hypotheses.
 - The trivial valuation is centred only on fields, so height zero gives no base case.
+- Closure under the local blow-ups of §2.1 alone would not serve the route: for `R = k[x, y]_{(x, y)}`
+  and the lexicographic valuation of §0.1, `R_p = k[x, y]_{(x)}` has maximal ideal meeting `R` in
+  `(x) ≠ m`, so it does not dominate `R`, as every local blow-up of `R` does, while the route uniformizes
+  `W` on it.
 
 ### 7.2 Temkin's key lemma
 
@@ -1040,20 +1059,23 @@ for large `l`, computing strict transforms in the `a`-chart (Lemma 2.2.4).
 
 ### 7.3 Reduction for the cofinal and logarithmic forms
 
-Prove (T24 Theorem 2.3.1): let `𝒮` be a class of quasi-excellent schemes closed under modifications and
-closed immersions. If every valuation of height one on an integral member of `𝒮` is uniformizable
-(respectively log uniformizable), so is every valuation on an integral member of `𝒮`. Route (T24 §2.3):
-by §3.3 one (log) desingularization suffices, and the height is finite (§0.3); decompose the valuation
-through a coarsening with centre `η` and the induced valuation on the closure `Y` of `η`; make `(X, D)`
-regular at `η`; turn local parameters at `η` into Cartier divisors by blowing up their closures;
-desingularize `(Y, E)` along the induced valuation by a blow-up whose centre is also blown up in `X`;
-conclude by §7.2. Composites of blow-ups are blow-ups (Stacks, Tag 080B).
+Prove (T24 Theorem 2.3.1): let `𝒮` be a class of Noetherian quasi-excellent schemes closed under
+modifications and closed immersions. If every valuation of height one on an integral member of `𝒮` is
+uniformizable (respectively log uniformizable), so is every valuation on an integral member of `𝒮`. Route
+(T24 §2.3): by §3.3 one (log) desingularization suffices (a blow-up of an integral member is an integral
+modification, so again in `𝒮`), and the height is finite (§0.3); decompose the valuation through a
+coarsening with centre `η` and the induced valuation on the closure `Y` of `η`; make `(X, D)` regular at
+`η`; turn local parameters at `η` into Cartier divisors by blowing up their closures; desingularize
+`(Y, E)` along the induced valuation by a blow-up whose centre is also blown up in `X`; conclude by §7.2.
+Composites of blow-ups are blow-ups (stacks, Tag 080B). The source states the theorem for its qe schemes;
+the restriction to Noetherian ones is this roadmap's, the setting of T24 Lemmas 2.1.3 and 2.2.6, of §§3.3
+and 7.2 and of Tag 080B, all used by the route.
 
 *Needs:* §§0.3, 3.3, 7.2.
 
 **Checks.**
-- For the class of quasi-excellent `ℚ`-schemes, closed under modifications and closed immersions,
-  hypothesis and conclusion both hold (§6.2).
+- For the class of Noetherian quasi-excellent `ℚ`-schemes, closed under modifications and closed
+  immersions (both of finite type), hypothesis and conclusion both hold (§6.2).
 - The lexicographic valuation of §0.1 on `A²_k` is of height two; its constituents, the `x`-adic
   valuation and the `y`-adic valuation of `k(y)`, are of height one, and `A²_k` is already regular at
   every centre, so the induction starts with nothing to blow up.
@@ -1115,10 +1137,10 @@ trivially valued fields, inertial generation and the absolute inertia field: Def
 Conventions and §§2.1, 2.3, 8.1, 8.4. Cohen's dimension inequality, the dimension formula and Ratliff's
 theorem, the bounds for the analytic spread, Rees valuations and divisorial valuations:
 IntegralClosureOfIdealsAndReductionsPartII §§8.1, 9.6, 12.2, 12.5, 12.7. Strong resolution and
-principalization of quasi-excellent `ℚ`-schemes: ResolutionOfSingularitiesCharacteristicZero §§7.5, 7.7.
-Universal resolvability in dimension at most three, strict normal crossings supports and valuative
-points: AdicCoefficientsAndComparisonsPartII §§PA.0.8, PA.0.10–PA.0.12, PA.1.3. Modifications, strict
-transforms, regular schemes, strict normal crossings divisors and quasi-excellence:
+principalization of Noetherian quasi-excellent `ℚ`-schemes: ResolutionOfSingularitiesCharacteristicZero
+§§7.5, 7.7. Universal resolvability in dimension at most three, strict normal crossings supports and
+valuative points: AdicCoefficientsAndComparisonsPartII §§PA.0.8, PA.0.10–PA.0.12, PA.1.3. Modifications,
+strict transforms, regular schemes, strict normal crossings divisors and quasi-excellence:
 SchemeAndStackFoundations §§0.21, 4.11, 4.13, 4.17. The filtered-colimit presentation of
 characteristic-zero valuation algebras by smooth algebras: ArcTopologyAndDescent §0.7, proved there from
 global resolution; no statement here uses it, and it is not restated.
@@ -1225,19 +1247,19 @@ degree of a Rees valuation).
 ### From TauCetiRoadmap.ResolutionOfSingularitiesCharacteristicZero
 
 §7.5 (a generically reduced Noetherian quasi-excellent `ℚ`-scheme is resolved by a finite sequence of
-blow-ups in regular centres, projective and an isomorphism over the regular locus); §7.7 (principalization
-of a coherent ideal on a reduced quasi-excellent `ℚ`-scheme by a projective modification with regular
-source and strict normal crossings support). The log form of §6.2 needs, from §7.7, that on a regular
-`X` the principalizing modification is a finite composite of blow-ups whose centres lie, as sets, over
-`V(J)`, as Temkin 2008 (T08) constructs it (Theorem 1.1 (iii) with Definitions 2.2.6 and 2.2.10 (iii):
-a blow-up centred off the strictly monomial locus, which contains `X ∖ V(J)` when `X` is regular)
-(gap:principalization-by-blowups).
+blow-ups in regular centres, projective and an isomorphism over the regular locus); §7.7
+(principalization of a coherent ideal on a reduced Noetherian quasi-excellent `ℚ`-scheme by a projective
+modification with regular source and strict normal crossings support). The log form of §6.2 needs, from
+§7.7, that on a regular `X` the principalizing modification is a finite composite of blow-ups whose
+centres lie, as sets, over `V(J)`, as Temkin 2008 (T08) constructs it (Theorem 1.1 (iii) with Definitions
+2.2.6 and 2.2.10 (iii): a blow-up centred off the strictly monomial locus, which contains `X ∖ V(J)` when
+`X` is regular) (gap:principalization-by-blowups).
 
 ### From TauCetiRoadmap.AdicCoefficientsAndComparisonsPartII
 
-§PA.0.8 (strict normal crossings supports); §§PA.0.10–PA.0.12 (quasi-excellent schemes of dimension at
-most two are universally resolvable, separated ones of dimension at most three in the proper sense);
-§PA.1.3 (valuative points and their centres).
+§PA.0.8 (strict normal crossings supports); §§PA.0.10–PA.0.12 (Noetherian quasi-excellent schemes of
+dimension at most two are universally resolvable, separated ones of dimension at most three in the proper
+sense); §PA.1.3 (valuative points and their centres).
 
 ### From TauCetiRoadmap.SchemeAndStackFoundations
 
@@ -1292,13 +1314,15 @@ locus); §4.17 (strict normal crossings divisors).
 - **HS06**: Craig Huneke and Irena Swanson, *Integral closure of ideals, rings, and modules*, LMS Lecture
   Note Series 336, Cambridge University Press, 2006. Corollary 5.5.9, Propositions 6.6.4, 6.6.6, Theorem
   6.6.7, Lemma 6.6.8, Theorem 6.7.9, Theorem 8.8.1, Lemma 8.8.2, Definition 14.5.1, Theorem 14.5.2.
-- **stacks**: The Stacks project, Tags 080B (a composite of blow-ups along finitely presented centres of a
-  quasi-compact quasi-separated scheme is a blow-up) and 080M (a blow-up of a quasi-compact open extends
-  to a blow-up of the scheme).
+- **stacks**: The Stacks project, Tags 02ND (the blow-up of an integral scheme along a nonzero ideal
+  sheaf is integral), 080B (a composite of blow-ups along finitely presented centres of a quasi-compact
+  quasi-separated scheme is a blow-up) and 080M (a blow-up of a quasi-compact open extends to a blow-up
+  of the scheme).
 - Cited by locator only: **A65** (Shreeram S. Abhyankar, *Uniformization of Jungian local domains*, Math.
   Ann. 159 (1965), 1–43, §4, Theorem 2); **A56v** (Shreeram S. Abhyankar, *On the valuations centered in
-  a local domain*, Amer. J. Math. 78 (1956), Theorems 1 and 3, the origin of HS Theorems 6.6.7 and
+  a local domain*, Amer. J. Math. 78 (1956), Theorems 1 and 3, the origin of HS06 Theorems 6.6.7 and
   14.5.2, and Lemma 12, the union of the quadratic sequence along a valuation); **Z40** (Oscar Zariski,
-  *Local uniformization on algebraic varieties*, Ann. of Math. 41 (1940), Theorem 2); **Z44r** (Oscar
-  Zariski, *Reduction of the singularities of algebraic three dimensional varieties*, Ann. of Math. 45
-  (1944), Theorem U1); **E79** (George A. Elliott, *On totally ordered groups, and K₀*, LNM 734 (1979)).
+  *Local uniformization on algebraic varieties*, Ann. of Math. 41 (1940), Theorem 2 and the main theorem,
+  local uniformization in characteristic zero); **Z44r** (Oscar Zariski, *Reduction of the singularities
+  of algebraic three dimensional varieties*, Ann. of Math. 45 (1944), Theorem U1); **E79** (George A.
+  Elliott, *On totally ordered groups, and K₀*, LNM 734 (1979)).
