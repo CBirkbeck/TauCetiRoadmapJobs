@@ -1,0 +1,16 @@
+{
+ "review": {
+  "status": "accepted",
+  "reviewer": "independent-review-PRREVIEW-CrystallineRepresentationsAndKisinModules~42",
+  "head": "0773b4c86c5a100d70cb42873b2c55054b4365bc",
+  "pr": 3533,
+  "folder": "ShortGRH/CrystallineRepresentationsAndKisinModules",
+  "date": "2026-12-07",
+  "findings": 0,
+  "blocking": 0,
+  "corrections": 0,
+  "format_notes": 1,
+  "notes": "review of the change against main: 1887 changed lines since c5393aa. Read and recomputed every statement the diff adds or alters: the finite condition H1_f on classes (3.1, 3.5 (f), 4.1, 4.2, 7.5; 595 lines new since the previous review) and the identifications moved into Layers 1-5 (1.4, 1.5, 2.1, 2.5, 3.1, 3.4, 3.5, 3.7, 5.6-5.8, Layer 7); 24 table rows with computed values (Z_p, Z_p(1), Z_p(p-1), Z_2(-1) over Q_2, p = 2). Seeded sample: 1.6, 2.1, 2.4, 3.1, 3.5, 4.1, 7.1 in changed passages checked; 3.2, 3.3, 3.6, 4.5 pointer changes resolved; 1.2, 5.2, 5.3, 6.1 unchanged. Supplier sections opened on main (SelmerIwasawaCohomology 2.5, 2.6, 4.9; ArithmeticGaloisDuality R02.1.2, R02.1.3, R02.2.3; ProfiniteCohomology 2.1, 6.2, 6.3; PadicPeriodRings 1.5, 4.1-4.3; FiniteFlatGroupsAndIntegralPadicHodgeTheory R07.4.x; others), Mathlib and Tau Ceti declarations opened at the pins; Caruso2019 Theorem 4.3.6 checked. Automatic checks all passed; depcheck 48 roadmaps, 216 edges, 0 problems; Suggested.lean elaborates with no message and declares nothing. Record against the merge base: no layer or item removed; Layer 4 restated on classes with the former statements kept in the Method paragraphs (left to the human reviewers). Previous N01 repaired; previous C01 not checkable (the description's quotation is cut) and asked as a question. One format note (the Needs line of 3.1). Not read: [ShortProof], the cut part of the description.",
+  "text": "ccf954db49542ec1"
+ }
+}
