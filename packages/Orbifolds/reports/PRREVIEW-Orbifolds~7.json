@@ -1,0 +1,16 @@
+{
+ "review": {
+  "status": "accepted",
+  "reviewer": "independent-review-PRREVIEW-Orbifolds~7",
+  "head": "cdf5b6bb4fbb486c0a606cf253b5402c9068b021",
+  "pr": 4352,
+  "folder": "Orbifolds",
+  "date": "2026-12-07",
+  "findings": 0,
+  "blocking": 0,
+  "corrections": 0,
+  "format_notes": 1,
+  "notes": "review of the change against main: 4 changed lines since 5bf1356. Checked: the two renamed sentences of the ownership paragraph against the sections they cite (Orbifolds 1.4, 4.2, 7.3; HamiltonianReduction R3.0 and R3.0e and ConvexityToric Layer 4 at this head), with computed instances; the README at the merge base against the head (same 7 layers, no item or declaration changed); the dependency check (0 problems); elaboration of Suggested.lean (sorry the only warning); the pull request text against the head. The seeded sample has no target in the changed or affected passages; Yang1963 Theorem p. 407 and Verona1980 Corollary 3.8 p. 443 were read for the headline. The automatic check on changes outside the folder flagged the one-word rename in Completed/AnalyticToricGeometry/README.md: set aside for this folder and passed to the human reviewers.",
+  "text": "3765789137b58fcb"
+ }
+}
