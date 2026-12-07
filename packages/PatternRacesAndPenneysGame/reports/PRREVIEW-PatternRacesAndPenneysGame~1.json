@@ -1,0 +1,16 @@
+{
+ "review": {
+  "status": "accepted",
+  "reviewer": "independent-review-PRREVIEW-PatternRacesAndPenneysGame~1",
+  "head": "5bb9ce7e35776b3c9f10e64b9a02a54dddbd71bf",
+  "pr": 4378,
+  "folder": "PatternRacesAndPenneysGame",
+  "date": "2026-12-07",
+  "findings": 0,
+  "blocking": 0,
+  "corrections": 1,
+  "format_notes": 1,
+  "notes": "Full review. Seeded sample 1.1, 2.1, 2.2, 3.1, 4.1, 4.2, 5.1, 5.2, 5.3: all nine recomputed in exact rationals (Li's system 8458 cases, brackets 26988 pairs, 1.1 on 32572 triples, fair-game identity on 50484 instances, margin and reply probability for binary words of length 3-16, the 56-pair length-three table); 7 locators into Miller arXiv:1904.09888v3 read and correct; 3 locators into Kang's course notes and Li 1980 not readable from a legal place (listed under Not verifiable, flagged to the human reviewers). 12 Mathlib declarations checked at the pin; Suggested.lean elaborates with sorry the only warning; one-tactic probe closes nothing; dependency check 0 problems; automatic checks all passed. Three misprints in Miller recorded under Source issues.",
+  "text": "1e25a915f8bf1a5a"
+ }
+}
