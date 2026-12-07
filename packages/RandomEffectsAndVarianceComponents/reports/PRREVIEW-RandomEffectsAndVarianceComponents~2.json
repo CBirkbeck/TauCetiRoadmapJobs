@@ -1,0 +1,16 @@
+{
+ "review": {
+  "status": "accepted",
+  "reviewer": "independent-review-PRREVIEW-RandomEffectsAndVarianceComponents~2",
+  "head": "8fa724593bc8e5bf549e69cac8a07cd604161637",
+  "pr": 4370,
+  "folder": "RandomEffectsAndVarianceComponents",
+  "date": "2026-12-07",
+  "findings": 0,
+  "blocking": 0,
+  "corrections": 0,
+  "format_notes": 0,
+  "notes": "incremental re-review of 42 changed lines since a9219f1. R01, C01, N01, N02 of the previous review all repaired. The new scope paragraph on unbalanced one-way random models recomputed in exact rational arithmetic on 9 size tuples (two-group weight 7/3 for sizes 1,2; weights 2 and 5/2 for sizes 1,1,2; equal weights exactly for equal sizes or at most two groups; within stratum scalar and uncorrelated with the effect space). The 2.2 Needs line resolved (TwoWayAnovaAndBalancedDesigns 1.2, 1.3 at its open head; two Mathlib names at the pin). Title and description read against the head: consistent. Automatic checks all pass, dependency check 0 problems, Suggested.lean (unchanged) elaborates with ten sorry warnings only. Oehlert's text remains unreadable through the source service (for the human reviewers).",
+  "text": "5bf0103525fe4eb7"
+ }
+}
