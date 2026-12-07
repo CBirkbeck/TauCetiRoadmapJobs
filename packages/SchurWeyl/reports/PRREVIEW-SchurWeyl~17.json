@@ -1,0 +1,16 @@
+{
+ "review": {
+  "status": "accepted",
+  "reviewer": "independent-review-PRREVIEW-SchurWeyl~17",
+  "head": "1218a13878fadb4ff25ab4073eb996640a4be6af",
+  "pr": 4172,
+  "folder": "RepresentationTheory/SchurWeyl",
+  "date": "2026-12-07",
+  "findings": 0,
+  "blocking": 0,
+  "corrections": 4,
+  "format_notes": 1,
+  "notes": "review of the change against main: 8 changed lines since f141f54. Checked the four citations narrowed from ClassicalGroups Layer 2 to ClassicalGroups §2.2 (Layer 8 intro, §8.1, §8.3, Layer 8 Dependencies) against ClassicalGroups on main and at this head, and the section order ClassicalGroups §2.2 -> SchurWeyl §§8.1, 8.3 -> ClassicalGroups §2.3, which is acyclic. Merge-base comparison: no layer or heading changed, Suggested.lean unchanged. Seeded sample: §§8.1-8.3 in or next to the changed text, with Checks recomputed; the other twelve targets are untouched and unaffected, one Check each recomputed. The book locators of §§8.1-8.3 (Fulton-Harris, Goodman-Wallach, James, Macdonald) have no legal copy and are in unaltered text. Dependency check: 50 roadmaps, 243 edges, 0 problems. Elaboration: 26 sorry warnings only; #check of all 41 declarations, no error. Automatic checks: the four Nonempty-naming hits are real and in untouched text (format note); the files flagged as changed outside the folder all lie in folders this pull request owns (set aside). Small corrections: a merge conflict with the open revision adding §8.4 on the Layer 8 Dependencies line, a description covering roadmaps the head does not change, two sentences still stating the edge at layer level, and an unresolved Layer 0 declaration name in untouched text.",
+  "text": "999c767e243cb54a"
+ }
+}
