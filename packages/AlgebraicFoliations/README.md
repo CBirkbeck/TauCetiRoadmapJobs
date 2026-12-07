@@ -335,9 +335,9 @@ corollaries):
 - Characteristic `p` (Seidenberg 1966, §5): on `A = F[x, y]`, `y^p = x^p + x^{p+1}`, the derivation with
   `D(x) = 0`, `D(y) = 1` preserves `A`; `y/x` is integral (`(y/x)^p = 1 + x`) but `D(y/x) = 1/x` is not,
   since it would be integral over the normal `F[x]`. The hypothesis `ℚ ⊆ A` is used.
-- Non-Noetherian `A` (Seidenberg 1966, §4): for a valuation ring `V` of rank two containing `ℚ`,
-  `A = V⟦t⟧` and `D = d/dt` preserve `A`, and an element integral over `A` has a derivative that is not;
-  2.1 still holds for `A'`, which differs from `Ā` there.
+- Non-Noetherian `A` (Seidenberg 1966, §4): for a valuation ring `V` of rank two containing `ℚ` and
+  `A = V⟦t⟧`, `D = d/dt` maps `A` into itself, and an element integral over `A` has a derivative that
+  is not; 2.1 still holds for `A'`, which differs from `Ā` there.
 
 ### 2.3 Higher derivations
 
@@ -411,8 +411,12 @@ non-zero-divisor: if `xⁿz = 0`, applying `δ_n` gives `z ∈ xO` (every term b
   subring over which `y` is analytically independent, killed by `δ`, with `O_1⟦y⟧ = O`: writing
   `x = Σ a_i yⁱ` and applying `δ` forces `a_i = 0` unless `q | i`, and then `y^q = x^q + x^{q+1}` makes
   `a_0` a unit lying in the maximal ideal. The single-derivation form of 3.2 fails in characteristic `q`.
-- Brown–Kuan, §II, Example 3 (characteristic `2`): a higher derivation with `δ_1(x) = 0` and
-  `δ_2(x) = 1` need not give a splitting along `x`; the hypothesis is on the first component.
+- The hypothesis is on the first component: for `O = k⟦y⟧` with char `k = p > 0`, `x = y^p` and the
+  Taylor higher derivation `τ(f) = f(y + t)`, `τ(x) = y^p + t^p` gives `δ_p(x) = 1` and `δ_i(x) = 0` for
+  `1 ≤ i ≠ p`, yet no subring `O_1` has `O_1⟦X⟧ ≅ O` with `X ↦ x`: such an `O_1` would be isomorphic to
+  `O/xO = k[y]/(y^p)`, which is not reduced, while every subring of `k⟦y⟧` is a domain. Brown–Kuan, §II,
+  before Example 3, ask this question; the ring of their Example 3, `𝔽_2⟦X, Y⟧/((X + Y)²)`, is no
+  witness, since it is `O_1⟦x⟧` for the subring `O_1 = 𝔽_2[u]/(u²)`, `u = x + y`.
 
 ### 3.2 Zariski's lemma
 
@@ -454,7 +458,7 @@ Layer 1; JetSchemesAndArcSpaces §0.2.
 Let `k` be a ring and `R = k⟦x_1, …, x_n⟧` (Mathlib `MvPowerSeries (Fin n) k`). Prove that every
 `D ∈ Der_k(R)` equals `Σ D(x_i)·∂/∂x_i` with `∂/∂x_i` Mathlib's `MvPowerSeries.pderiv`: the difference
 kills `k[x]`, is continuous (Tau Ceti `Derivation.continuous_adic`) and `k[x]` is dense. Hence
-`Der_k(R)` is free on the `∂/∂x_i`. For `n = 1` this is FormalLaurentPuiseux §1.6.
+`Der_k(R)` is free on the `∂/∂x_i`. For `n = 1` and `k` a field this is FormalLaurentPuiseux §1.6.
 
 Formal coordinates: `y_1, …, y_n ∈ R` with zero constant coefficients are **formal coordinates** when
 the substitution `x_i ↦ y_i` is an automorphism, which holds iff the Jacobian matrix at `0` is
@@ -606,7 +610,8 @@ is uniquely a convergent sum `Σ c_{P,i} x^P ∂/∂x_i` over `|P| ≥ 1` (4.1).
   `D = Σ μ_i y_i ∂/∂y_i + N`. In `Suggested.lean` the coordinates are a `k`-algebra automorphism `φ` of `R` with `φ(x_i) = y_i`, and
   `D` written in them is `φ⁻¹ ∘ D ∘ φ`. Then `Σ μ_i y_i ∂/∂y_i = D_S` and `N = D_N` (4.4): the first is
   semisimple on every `R/mʲ`, `N` is nilpotent there because its linear part is (4.4, last item), and the
-  two commute by the first item; so the `μ_i` are the eigenvalues of the linear part of `D`. Route: 5.1
+  two commute by the first item, `N` being a convergent sum of fields resonant for `μ`; so the `μ_i` are
+  the eigenvalues of the linear part of `D`. Route: 5.1
   applied to `D_S`, whose linear part is the semisimple part of `D̄`, and the second item applied to
   `D_N`. `D_S` and `D_N` are intrinsic (4.4), and two coordinate systems diagonalising `D_S` with the
   same eigenvalue order differ by an automorphism of `R` commuting with `D_S`, which carries one
@@ -652,8 +657,9 @@ quasi-coherent submodule `F ⊆ E` define the **saturation** `F^sat ⊆ E` by
   opens;
 - if `X` is locally Noetherian and `E` coherent, `F^sat` is coherent.
 
-*Needs:* Stacks, Divisors, Section 31.11; Mathlib `Scheme.Modules`, `IsLocalization`; Tau Ceti
-`SheafOfModules` API.
+*Needs:* Stacks, Divisors, Section 31.11; Mathlib `Scheme.Modules`, `SheafOfModules.Submodule` (the
+carrier of a submodule `F ⊆ E`), `SheafOfModules.IsQuasicoherent`, `IsLocalization`; Tau Ceti
+`TauCeti.SheafOfModules.Submodule.homOfLE` (the inclusion `F ⊆ F^sat`).
 
 **Checks.**
 
@@ -696,7 +702,8 @@ line through `(a, b)` with coprime `a, b ∈ k[x, y]` gives `O·(a, b)`.
 
 ### Dependencies
 
-SchemeAndStackFoundations §0.6; Stacks, Divisors, Sections 31.11–31.12.
+SchemeAndStackFoundations §0.6; Stacks, Divisors, Sections 31.11–31.12; Mathlib submodules of sheaves of
+modules.
 
 ## Layer 7: Foliations and their birational form
 
@@ -899,9 +906,9 @@ codimension one (zeros of codimension at least two), hence equals the saturation
 
 ### 8.4 Pullback along dominant rational maps
 
-Let `φ : Y ⇢ X` be a dominant rational map of integral schemes of finite type over `k`, with pullback
-`φ^* : K(X) → K(Y)` (DynamicalDegreesOfRationalMaps §1.1). For a foliation `F` on `X` with conormal
-space `W = (F_η)^⊥ ⊆ Ω_{K(X)/k}`, define the **pullback** `φ⁻¹F` as the foliation
+Let `φ : Y ⇢ X` be a dominant rational map of integral schemes separated and of finite type over `k`
+(varieties), with pullback `φ^* : K(X) → K(Y)` (DynamicalDegreesOfRationalMaps §1.1). For a foliation
+`F` on `X` with conormal space `W = (F_η)^⊥ ⊆ Ω_{K(X)/k}`, define the **pullback** `φ⁻¹F` as the foliation
 on `Y` whose conormal space is `K(Y)·dφ^*(W)`. Prove:
 
 - its generic fibre is the set of `D ∈ Der_k(K(Y))` with `D ∘ φ^* ∈ K(Y) ⊗_{K(X)} F_η`;
@@ -1175,19 +1182,19 @@ effective. Prove (Saito 1980, (1.6)–(1.8), for complex manifolds):
 
 - contraction and Lie derivative by logarithmic vector fields preserve logarithmic forms, and under
   contraction `Ω¹_X(log D)` and `T_X(−log D)` are each the `O_X`-dual of the other; hence both are
-  reflexive, and locally free when `n = 2` (Tau Ceti `TauCeti.IsRegularLocalRing.free_of_isReflexive`).
-  The dual of `Ω¹_X(log D)` is the definition of `T_Y(−log D)` that LogCalabiYauPairs §7.8 uses for cycle
-  pairs; by this item and the identification of the forms in 10.3 it agrees with the stabiliser of 10.1;
+  reflexive, and locally free when `n = 2` (Tau Ceti `TauCeti.IsRegularLocalRing.free_of_isReflexive`);
 - *Saito's criterion* (`free_logDerivations_iff`; Saito 1980, (1.8) ii, p. 270), for which `k` need only
   be perfect: let `O` be a local `k`-algebra essentially of finite type and formally smooth over `k`, for
   instance `O_{X,x}`, let `∂_1, …, ∂_n` be a basis of `Der_k(O)` and let `h ≠ 0` generate a radical ideal,
   for instance a local equation of `D` at `x`. Then `logDerivations h` is a free `O`-module iff there are
   `n` logarithmic derivations whose coefficient matrix in the basis `∂_1, …, ∂_n` has determinant a unit
-  times `h`, and then they form a basis. Route: `O` is regular, hence factorial (PurityForFlatCohomology
-  §7.4); the components of `V(h)` are generically smooth over the perfect `k`, so by the last item of 10.1
-  the determinant of `n` logarithmic derivations lies in `(h)`. Given `∂'_1, …, ∂'_n` with determinant
-  `uh`, Cramer's rule writes a logarithmic `∂` as `Σ (Δ_i/uh)∂'_i`, where `Δ_i` is the determinant with
-  `∂` in place of `∂'_i`, which lies in `(h)`; so the `∂'_i` generate. Conversely the determinant of a
+  times `h`; and any `n` logarithmic derivations with such a determinant span `logDerivations h`, so they
+  form a basis of it (they are linearly independent, their determinant being nonzero in the domain `O`).
+  Route: `O` is regular, hence factorial (PurityForFlatCohomology §7.4); the components of `V(h)` are
+  generically smooth over the perfect `k`, so by the last item of 10.1 the determinant of `n` logarithmic
+  derivations lies in `(h)`. Given `∂'_1, …, ∂'_n` with determinant `uh`, Cramer's rule writes a
+  logarithmic `∂` as `Σ (Δ_i/uh)∂'_i`, where `Δ_i` is the determinant with `∂` in place of `∂'_i`, which
+  lies in `(h)`; so the `∂'_i` generate. Conversely the determinant of a
   basis divides that of `h∂_1, …, h∂_n`, which is `hⁿ`, and has order one along each `D_i`, where the
   logarithmic derivations are free on `h_i∂/∂h_i, ∂/∂z_2, …`; so it is a unit times `h`.
 - `Ω¹_X(log D)_x` is free iff there are logarithmic `ω_1, …, ω_n` with `ω_1 ∧ ⋯ ∧ ω_n` a unit times
@@ -1206,8 +1213,10 @@ PurityForFlatCohomology §7.4.
   `h`, and are not logarithmic.
 - Perfect `k` of characteristic `2`, `h = y² − x³`: `∂_y(h) = 0` and `∂_x(h) = x²`, so `a∂_x + b∂_y` is
   logarithmic iff `h | a`, and `h∂_x, ∂_y` form a basis with determinant `h`, as the criterion says. Over
-  the imperfect `k = 𝔽_p(s)` with `h = x^p − s` in `k[x]_{(h)}`, the logarithmic derivations are free on
-  `d/dx` (third Check of 10.1) with determinant `1`, not a unit times `h`: the criterion needs `k`
+  the imperfect `k = 𝔽_p(s)` with `h = x^p − s` in `k[x]_{(h)}`, every derivation is logarithmic
+  (`d/dx(h) = 0`, third Check of 10.1), so the logarithmic derivations are free on `d/dx`, of
+  determinant `1`; `h·d/dx` is logarithmic of determinant `h`, so the equivalence holds there, but it
+  spans only `h·logDerivations h` and is not a basis: the second statement of the criterion needs `k`
   perfect.
 
 ### 10.3 Strict normal crossings divisors
@@ -1224,7 +1233,10 @@ of `X` is a smooth variety over the algebraic closure `L` of `k` in `k(U)`, whic
 `k`, so that `Ω_{U/L} = Ω_{U/k}`), and for `D` SNC relative to `k` that section identifies `Ω^•_X(log D)`, as a
 subcomplex of the rational forms, with `logDeRhamComplex X D` (AlgebraicModuliForArithmeticGeometry
 §9.10, the log de Rham complex of the divisorial log structure of CrystallineCohomology §CR.5.1), whose
-degree-`q` term is free on the exterior products of the `dx_i/x_i` and `dx_j`.
+degree-`q` term is free on the exterior products of the `dx_i/x_i` and `dx_j`. With the first item of
+10.2, this identification shows that along a normal crossing divisor the dual of `Ω¹_X(log D)`, which
+LogCalabiYauPairs §7.8 takes as the definition of `T_Y(−log D)` for cycle pairs, is the stabiliser
+`T_X(−log D)` of 10.1; this comparison is a remark, and no target of this roadmap uses it.
 
 *Needs:* 10.1, 10.2; LogCalabiYauPairs §1.2; AlgebraicModuliForArithmeticGeometry §9.10; CrystallineCohomology
 §CR.5.1; SchemeAndStackFoundations §4.17.
@@ -1452,6 +1464,9 @@ Corollary III.i.4); and the formal normal forms of reduced points (Cano 2004, In
   `Ideal.radical`, `Ideal.minimalPrimes`; `Submodule.associatedPrimes`, the primes of the form
   `√(I : x)`, which for Noetherian `A` are the associated primes of `A/I`.
 - `Scheme.RationalMap`, `IsTranscendenceBasis`.
+- `Scheme.Modules`, `SheafOfModules.Submodule` (a submodule of the underlying presheaf of modules whose
+  membership is local, with its complete lattice structure and `SheafOfModules.Submodule.toSheafOfModules`),
+  `SheafOfModules.IsQuasicoherent`: the carriers of the submodules of Layer 6.
 - For the statements of `Suggested.lean`: `PowerSeries.coeff`, `PowerSeries.constantCoeff`,
   `PowerSeries.C`, `PowerSeries.X`; `MvPowerSeries.coeff`, `MvPowerSeries.constantCoeff`,
   `MvPowerSeries.C`, `MvPowerSeries.X`; `IsLocalRing.maximalIdeal`, `IsLocalRing.ResidueField`,
@@ -1475,7 +1490,9 @@ Corollary III.i.4); and the formal normal forms of reduced points (Cano 2004, In
 - `AlgebraicGeometry.Scheme.relativeDifferentials`, `AlgebraicGeometry.Scheme.relativeDifferentialsHomEquiv`,
   `TauCeti.AlgebraicGeometry.relativeDifferentialsSectionsEquiv`,
   `AlgebraicGeometry.Scheme.relativeDifferentialsStalkEquiv`,
-  `TauCeti.AlgebraicGeometry.relativeDifferentialsGenericStalkEquiv`, `SheafOfModules.dual`.
+  `TauCeti.AlgebraicGeometry.relativeDifferentialsGenericStalkEquiv`, `SheafOfModules.dual`;
+  `TauCeti.SheafOfModules.Submodule.homOfLE`, the inclusion of one submodule of a sheaf of modules in a
+  larger one.
 - `TauCeti.AlgebraicGeometry.IsNormalScheme`, `TauCeti.AlgebraicGeometry.SchemeWeilDivisor`,
   `TauCeti.AlgebraicGeometry.Scheme.CartierDivisor.toWeilDivisorHom`,
   `AlgebraicGeometry.Scheme.IdealSheafData.blowup`.
@@ -1523,7 +1540,8 @@ normal crossings divisors.
 
 ### From TauCetiRoadmap.DynamicalDegreesOfRationalMaps
 
-§1.1: the pullback `f^* : K(Y) → K(X)` of a dominant rational map and its functoriality.
+§1.1: the pullback `f^* : K(Y) → K(X)` of a dominant rational map of varieties (integral, separated and
+of finite type) and its functoriality.
 
 ### From TauCetiRoadmap.AlgebraicModuliForArithmeticGeometry
 
@@ -1534,7 +1552,9 @@ on a relative chart.
 
 §1.2: for a normal crossing divisor `D` relative to `k` on a smooth variety, the sheaf `Ω^p_X(log D)` of rational
 forms `η` with `fη` and `f·dη` regular for a local equation `f` of `D`, and, for `D` strict, its identification
-as a subcomplex of the rational forms with `logDeRhamComplex X D`, in every characteristic.
+as a subcomplex of the rational forms with `logDeRhamComplex X D`, in every characteristic. §7.8 is cited
+only in a remark at the end of 10.3 (its definition of `T_Y(−log D)` as the dual of `Ω¹_Y(log D)`), which
+no target uses; nothing is consumed from it.
 
 ### From TauCetiRoadmap.CrystallineCohomology
 

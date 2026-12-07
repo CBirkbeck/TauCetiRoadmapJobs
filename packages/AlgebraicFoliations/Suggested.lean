@@ -33,9 +33,12 @@ Not statable at the pins:
   `X` locally of finite type over a field `k` correspond to the Lie–Rinehart subalgebras of
   `Der_k(K)`, `K = k(X)`. It lacks the carrier of a foliation: a saturated quasi-coherent
   submodule of the tangent sheaf `SheafOfModules.dual (Scheme.relativeDifferentials k X)` closed
-  under the bracket of local vector fields. The pinned Tau Ceti has the tangent sheaf and the
-  identification of its sections with derivations, but neither library has quasi-coherent
-  submodules of a sheaf of modules on a scheme with their saturation (README Layer 6);
+  under the bracket of local vector fields. Mathlib has the submodules of a sheaf of modules
+  (`SheafOfModules.Submodule`) and quasi-coherence (`SheafOfModules.IsQuasicoherent`), and the
+  pinned Tau Ceti has the tangent sheaf and the correspondence between morphisms out of the sheaf
+  of differentials and derivations (`Scheme.relativeDifferentialsHomEquiv`); neither library has
+  the saturation of a submodule (README §6.1), the bracket of local vector fields on the sections
+  of the tangent sheaf, or the identification of its generic stalk with `Der_k(K)` (README §7.1);
 * the integrability criterion (README §8.1): a subspace of `Ω_{K/k}` with basis `ω_1, …, ω_q` has
   annihilator closed under the bracket iff `dω_i ∧ ω_1 ∧ ⋯ ∧ ω_q = 0`. It lacks the de Rham
   differential `Ωᵖ_{K/k} → Ωᵖ⁺¹_{K/k}` on the exterior powers of the Kähler differentials, which
@@ -210,17 +213,23 @@ perfect field, `O` a local `k`-algebra essentially of finite type and formally s
 over `k` (for instance the local ring of a smooth `k`-scheme at a point), `∂_1, …, ∂_n` a basis of
 `Der_k(O)`, and `h ≠ 0` with `(h)` a radical ideal. Then the logarithmic derivations along `h` form
 a free `O`-module iff there are `n` logarithmic derivations whose coefficient matrix in the basis
-`∂_1, …, ∂_n` has determinant a unit times `h`. Characteristic zero is not needed: the route uses
-only that the components of `V(h)` are generically smooth over `k`, which holds over a perfect
-field; over the imperfect `𝔽_p(s)`, `h = x^p − s` has `d/dx` as a logarithmic basis with
-determinant `1`. -/
+`∂_1, …, ∂_n` has determinant a unit times `h`; and any `n` logarithmic derivations with such a
+determinant span the logarithmic derivations, hence form a basis of them (they are linearly
+independent, their determinant being nonzero in the domain `O`). Characteristic zero is not needed:
+the route uses only that the components of `V(h)` are generically smooth over `k`, which holds over
+a perfect field. Over the imperfect `𝔽_p(s)`, with `h = x^p − s` in `k[x]_{(h)}`, every derivation
+is logarithmic, so `d/dx` is a logarithmic basis and `h·d/dx`, of determinant `h`, is logarithmic
+but spans only `h` times the logarithmic derivations: the second statement needs `k` perfect. -/
 theorem free_logDerivations_iff {k O : Type*} [Field k] [PerfectField k] [CommRing O] [Algebra k O]
     [IsLocalRing O] [Algebra.EssFiniteType k O] [Algebra.FormallySmooth k O] {n : ℕ}
     (b : Module.Basis (Fin n) O (Derivation k O O)) (h : O) (hh : h ≠ 0)
     (hrad : (Ideal.span {h}).IsRadical) :
-    Module.Free O (logDerivations (k := k) h) ↔
+    (Module.Free O (logDerivations (k := k) h) ↔
       ∃ v : Fin n → Derivation k O O, (∀ i, v i ∈ logDerivations h) ∧
-        Associated (Matrix.of fun i j => b.repr (v i) j).det h := by
+        Associated (Matrix.of fun i j => b.repr (v i) j).det h) ∧
+    ∀ v : Fin n → Derivation k O O, (∀ i, v i ∈ logDerivations h) →
+      Associated (Matrix.of fun i j => b.repr (v i) j).det h →
+        Submodule.span O (Set.range v) = logDerivations (k := k) h := by
   sorry
 
 end TauCetiRoadmap.AlgebraicFoliations
