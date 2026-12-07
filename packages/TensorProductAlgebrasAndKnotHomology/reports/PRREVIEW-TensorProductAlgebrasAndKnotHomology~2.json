@@ -1,0 +1,16 @@
+{
+ "review": {
+  "status": "needs_changes",
+  "reviewer": "independent-review-PRREVIEW-TensorProductAlgebrasAndKnotHomology~2",
+  "head": "6b9226b273f57e269d493467953c35058e7d0ab1",
+  "pr": 4041,
+  "folder": "TensorProductAlgebrasAndKnotHomology",
+  "date": "2026-12-06",
+  "findings": 8,
+  "blocking": 8,
+  "corrections": 6,
+  "format_notes": 2,
+  "notes": "Full review. Seeded sample of 15 targets (0.2, 1.1-1.4, 2.1, 2.2, 4.1-4.4, 5.2, 8.2, 9.2, 9.4) checked against the arXiv texts of Webster (1309.3796v3), Losev-Webster (1303.1336v3), Webster TPAG (1312.7357v2), Brundan-Losev-Webster (1310.0349v3), with spot checks in Canonical bases (1209.0051v5) and Mackaay-Webster (1502.06011v1); about 95 locators. Adversarial computations: sl2 (w,w) form values and Gram sums, sl3 (w1,w2) dimension 19, red-triple sign via the polynomial representation, crystal operator on T^(w,w)(0), divided-power counterexample for label 2w, Mat2 counterexample for sl4 w2, C-up witness. Suppliers resolved on main and at open heads (TwoKacMoodyAlgebras, StratifiedAlgebras, QuantumGroupsAtRootsOfUnity, KhovanovArcAlgebras, EquivariantGlNLinkHomology, GlNLinkHomologyFunctoriality). Dependency check: 51 roadmaps, 250 edges, 0 problems. Suggested.lean elaborates with 8 sorry warnings only; #check of 22 declarations matches the README. Automatic checks: TeX hit set aside (inside a multi-line code span); pull-request numbers and cross-roadmap import real, reported as format notes.",
+  "text": "15f163619fa1a64b"
+ }
+}
