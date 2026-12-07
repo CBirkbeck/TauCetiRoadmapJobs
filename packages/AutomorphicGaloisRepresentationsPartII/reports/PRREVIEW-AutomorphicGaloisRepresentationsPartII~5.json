@@ -1,0 +1,26 @@
+{
+ "review": {
+  "status": "accepted",
+  "reviewer": "independent-review-PRREVIEW-AutomorphicGaloisRepresentationsPartII~5",
+  "head": "4fe18bef13074ea7b246dbdb73bc3205ce6ebe20",
+  "pr": 3925,
+  "folder": "AutomorphicGaloisRepresentationsPartII",
+  "date": "2026-12-07",
+  "findings": 0,
+  "blocking": 0,
+  "corrections": 5,
+  "format_notes": 2,
+  "notes": "review of the change against main: 684 changed lines since 46866d3. Checked: all 144 ids (unique, consecutive per layer, titles unchanged), the 375 rewritten references against headings and base text, the section-level graph (no cycle), the nine external layer citations on main, the seeded sample (AG2.6.23, AG2.6.24) against AHTW, Hevesi and ACC+ (16 locators), and this README at the head of #4172, which moves five sections between layers (new small correction: merge order not stated). Automatic checks all pass; depcheck 0 problems; Suggested.lean unchanged and elaborates with sorry warnings only. Five small corrections (two on the description, one untouched text), two format notes on untouched text, no finding.",
+  "text": "d7c4871c864551d7",
+  "carried": {
+   "from": "4fe18bef13074ea7b246dbdb73bc3205ce6ebe20",
+   "head": "dcf512e3826f2df6185da8e9178733f631f82cd9",
+   "findings": 4,
+   "lines": 4,
+   "folders": [
+    "AutomorphicGaloisRepresentationsPartII"
+   ],
+   "corrections": true
+  }
+ }
+}
