@@ -1,0 +1,26 @@
+{
+ "review": {
+  "status": "accepted",
+  "reviewer": "independent-review-PRREVIEW-IntegralClosureOfIdealsAndReductionsPartII~2",
+  "head": "740a0cbdb853025856409e317309fa279c302921",
+  "pr": 4686,
+  "folder": "IntegralClosureOfIdealsAndReductionsPartII",
+  "date": "2026-12-07",
+  "findings": 0,
+  "blocking": 0,
+  "corrections": 2,
+  "format_notes": 0,
+  "notes": "Full review at the head the earlier review read (no change in the folder); the earlier review had no findings and its two small corrections are unrepaired and repeated. Sample: all 15 seeded targets read against huneke-swanson, its errata, stacks-algebra and lejeune-teissier (about 75 HS statements, 7 errata entries, 7 Stacks tags), plus lipman-1969 (5.1) and temkin A.1.1; the README flags no locator as unverified. Adversarial table: 37 rows with computed values (15 sampled targets, 18 headline theorems and the kept definitions, the route of 6.4 (c)). Automatic checks all passed; dependency check 0 problems, no UPWARD or CYCLE; no change outside the folder. Suggested.lean elaborates with 18 sorry warnings only; one-tactic probe closes 0 of 18; 32 elaborated types match the README. Cross-roadmap citations resolved at the base's open head and on main. Not opened: das-roy, kodiyalam-verma, illusie-temkin-viii, ma-schwede, EGA III and IV (outside the sample); flenner-manaresi uncertified. The ownership search across all open heads completed for four of the owned terms only; the rest were searched on main and in the closest roadmaps.",
+  "text": "76aa5524424de796",
+  "carried": {
+   "from": "740a0cbdb853025856409e317309fa279c302921",
+   "head": "d7565a97ba614cde7848f80d358d00f02af64b59",
+   "findings": 2,
+   "lines": 14,
+   "folders": [
+    "IntegralClosureOfIdealsAndReductionsPartII"
+   ],
+   "corrections": true
+  }
+ }
+}
