@@ -110,3 +110,79 @@ licence_class = "none"
 status = "uncertified"
 version_note = "paywalled; cited by its locator without the text"
 cited_for = ["5.4"]
+
+[[source]]
+id = "Hai"
+authors = "Phung Ho Hai"
+title = "Tannaka-Krein duality for Hopf algebroids"
+year = 2002
+venue = "Isr. J. Math. (2008) 167: 193"
+doi = "10.1007/s11856-008-1047-5"
+arxiv = "math/0206113v2"
+locator_scheme = "theorem"
+locator = "Theorem 2.1.2; Lemmas 2.1.1, 2.2.1–2.2.2; Proposition 2.2.3; Theorem 2.2.4; Corollary 2.2.5; Theorem 2.2.6; §§1.2, 1.6, 1.8; (1.28); (2.1)"
+url = "https://arxiv.org/abs/math/0206113v2"
+fetched_from = "https://arxiv.org/pdf/math/0206113v2"
+fetched_at = "2026-12-07T04:36:42Z"
+sha256 = "a333baae3b1447252315e29b4eeb8e70ac0b6718e414760d4d4f39ae522d7cca"
+licence_class = "open-repository"
+status = "certified"
+accessed = "2026-12-07"
+version_note = "arXiv v2"
+cited_for = ["Conventions", "1.0", "2.0", "2.2", "2.3"]
+
+[[source]]
+id = "Bic"
+authors = "Julien Bichon"
+title = "The representation category of the quantum group of a non-degenerate bilinear form"
+year = 2001
+arxiv = "math/0111114v1"
+locator_scheme = "theorem"
+locator = "Theorem 1.1; Propositions 2.1–2.3; Definition 3.1; Propositions 3.3–3.4; Remark at the end of §3"
+url = "https://arxiv.org/abs/math/0111114v1"
+fetched_from = "https://arxiv.org/pdf/math/0111114v1"
+fetched_at = "2026-12-07T04:36:54Z"
+sha256 = "7b4abb58f8ff3f97389e5817803d3baf3311ff8370fced97f8bc72e282e7d67b"
+licence_class = "open-repository"
+status = "certified"
+accessed = "2026-12-07"
+version_note = "arXiv v1"
+cited_for = ["2.6", "7.1", "7.2", "7.3"]
+
+[[source]]
+id = "BDV"
+authors = "Julien Bichon, Michel Dubois-Violette"
+title = "The quantum group of a preregular multilinear form"
+year = 2012
+doi = "10.1007/s11005-012-0603-4"
+arxiv = "1210.5337v3"
+locator_scheme = "theorem"
+locator = "Theorems 1 and 5; remark after Theorem 5"
+url = "https://arxiv.org/abs/1210.5337v3"
+fetched_from = "https://arxiv.org/pdf/1210.5337v3"
+fetched_at = "2026-12-07T04:37:06Z"
+sha256 = "b669272e975218786c669385474140947bddb5a0bec6a1b6a28228ee8d6df3ea"
+licence_class = "open-repository"
+status = "certified"
+accessed = "2026-12-07"
+version_note = "arXiv v3"
+cited_for = ["2.6"]
+
+[[source]]
+id = "AS"
+authors = "N. Andruskiewitsch, H. -J. Schneider"
+title = "Pointed Hopf algebras"
+year = 2001
+venue = "In \"New directions in Hopf algebras\", MSRI series Cambridge Univ. Press; 1--68 (2002)."
+arxiv = "math/0110136v1"
+locator_scheme = "section"
+locator = "§1.2; §1.5"
+url = "https://arxiv.org/abs/math/0110136v1"
+fetched_from = "https://arxiv.org/pdf/math/0110136v1"
+fetched_at = "2026-12-07T04:37:14Z"
+sha256 = "36b1407002035dd24c10322780fe09974113ee7d9e9daac54f042b3a5b7b1d53"
+licence_class = "open-repository"
+status = "certified"
+accessed = "2026-12-07"
+version_note = "arXiv v1"
+cited_for = ["5.4"]
