@@ -1,0 +1,16 @@
+{
+ "review": {
+  "status": "accepted",
+  "reviewer": "independent-review-PRREVIEW-FaltingsFinitenessAndIsogenyTheorems~8",
+  "head": "a7a9df2557fb0928ac5ad52b63116c73e407ce9c",
+  "pr": 4656,
+  "folder": "FaltingsFinitenessAndIsogenyTheorems",
+  "date": "2026-12-07",
+  "findings": 0,
+  "blocking": 0,
+  "corrections": 1,
+  "format_notes": 0,
+  "notes": "review of the change against main: 10 changed lines since ffd6ddd. Checked: the five changed citations (PadicPeriodRings §2 -> §§2.1–2.8) resolve at this head, where Layer 2 has exactly sections 2.1–2.8 and tateSen_character is stated in §2.8; its hypotheses against R28.2.5, R28.2.7, R28.2.9 (characters into Z_l^x, l = 2 included); no layer, heading or Lean declaration changed against the merge base; dependency check 0 problems; Suggested.lean elaborates with sorry the only warning; automatic checks all passed. The seeded sample lies in untouched text and was not re-checked (Milne not available this round). One small correction: the supplier-contract bullet still cites §2.",
+  "text": "7020f9d2ab32d4e3"
+ }
+}
