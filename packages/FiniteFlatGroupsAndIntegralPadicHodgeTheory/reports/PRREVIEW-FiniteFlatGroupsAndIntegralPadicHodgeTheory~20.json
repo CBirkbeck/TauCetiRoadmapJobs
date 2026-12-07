@@ -1,0 +1,16 @@
+{
+ "review": {
+  "status": "accepted",
+  "reviewer": "independent-review-PRREVIEW-FiniteFlatGroupsAndIntegralPadicHodgeTheory~20",
+  "head": "18b40175a025a3a5f3f945ffc3cb8ea88941339e",
+  "pr": 4656,
+  "folder": "FiniteFlatGroupsAndIntegralPadicHodgeTheory",
+  "date": "2026-12-07",
+  "findings": 0,
+  "blocking": 0,
+  "corrections": 2,
+  "format_notes": 2,
+  "notes": "incremental re-review of 34 changed lines since a7a9df2. Checked: each of the 17 rewritten citations of PadicPeriodRings against that roadmap's sections at this head (R01 and the earlier C01 repaired); every other line naming PadicPeriodRings re-read, one supplier-contract bullet still in the former numbering (C01, small correction); the description against the head (C02); adversarial table with computed values for the cited statements (period sequences, D_cris of the Tate twist, trace ideal of Q_2(sqrt 2)); dependency check 0 problems; automatic checks all passed; Suggested.lean elaborates with sorry warnings only and is unchanged. None of the 15 sampled targets lies in a changed passage; Kisin 2006 uncertified.",
+  "text": "c75eb46b1b7a0628"
+ }
+}
