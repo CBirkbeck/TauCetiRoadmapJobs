@@ -1,0 +1,16 @@
+{
+ "review": {
+  "status": "accepted",
+  "reviewer": "independent-review-PRREVIEW-DoubleCategoriesOfRelations~5",
+  "head": "701491cfb2f1963a9c0fe68815e02e664d3466ad",
+  "pr": 3575,
+  "folder": "DoubleCategoriesOfRelations",
+  "date": "2026-12-07",
+  "findings": 0,
+  "blocking": 0,
+  "corrections": 1,
+  "format_notes": 0,
+  "notes": "incremental re-review of 13 changed lines since 61b302b: the rename of the discreteness predicate to IsDiscreteObject checked in README and Suggested.lean (no stale name, no clash at the pins or with another roadmap's fully qualified name; Frobenius equation recomputed in relations on a set and in spans of sets); the two changed Carboni-Walters locators (Definition 3.1, 2.9(ii)) checked against the citations of them in La22, La26 and HN, CW itself being uncertified; both small corrections of the previous review repaired in the description; description read against the head (line count now 1196, one small correction); elaboration: 18 sorry warnings only; dependency check: 0 problems; automatic checks: three choice-in-definition hits set aside as before.",
+  "text": "337eb9a600cc5a2b"
+ }
+}
