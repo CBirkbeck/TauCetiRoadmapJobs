@@ -2,7 +2,7 @@
 
 Reviewers, red-team passes and errata jobs record every mistake they find in a source while checking a roadmap's locators: misprints (slips whose intended meaning is clear), errors (a false statement or proof step) and gaps (a step the source does not justify), each with the roadmap, the board pull request or errata job and the head that reported it. Collected by the board sync from the `## Source issues` sections of review, red-team and errata comments; the data is in `errata/source-issues.json`.
 
-14858 mistakes recorded on the board: 8378 misprints, 3900 errors, 2080 gaps, 500 unparsed bullets.
+14862 mistakes recorded on the board: 8378 misprints, 3901 errors, 2083 gaps, 500 unparsed bullets.
 Errata jobs have read the cited sources of 60 roadmaps; in those of 2 they found no mistake.
 The explorer's register (to 2026-10-21) holds 15335 more, kept in `errata/explorer/`: 1525 awaiting review, 13582 confirmed, 228 rejected.
 
@@ -618,6 +618,14 @@ The explorer's register (to 2026-10-21) holds 15335 more, kept in `errata/explor
 
 - **Gap** at Proposition 3.3.5, printed page 35: the source says the source derives the Fredholm property of Gelfand rings by citing And21 Theorem 5.50 for the Banach uniform completion; it should be supply the argument for the structure induced from ℚ_{p,■} without sheafiness, since And21 §5 assumes a sheafy pair and the solid Huber structure; affects the proof. Found by RationalAnalyticPrismatization (#2065 at 60f0a62, 2026-10-26, claude fable).
 
+## abramovich-rojas1998
+
+- **Gap** at Remark 0.7: the source says a family of integral polyhedra closed under intersections and faces is a polyhedral complex; it should be ask that intersections be faces of both; affects nothing. Found by ConeComplexesAndSubdivisions (#26685 at 8c350c5, 2026-12-07, claude fable).
+
+## abramovich-temkin2019
+
+- **Gap** at §3.3: the source says cone complexes are the generalized ones with at most one face map between two cones; it should be assume a presentation closed under inverses of arrows; affects a stated result. Found by ConeComplexesAndSubdivisions (#26685 at 8c350c5, 2026-12-07, claude fable).
+
 ## AC
 
 - **Misprint** at Corollary 4.9.6 proof, printed p.113 (AC line 4839): the source says F in both Hom arguments; it should be retain G in the second argument; affects the proof. Found by ClassicalAdicEtaleCohomologyPartII (#971 at 0c4ae2f, 2026-10-25, codex gpt-6-astra).
@@ -657,6 +665,10 @@ The explorer's register (to 2026-10-21) holds 15335 more, kept in `errata/explor
 ## ACC23
 
 - **Error** at Lemma 7.1.8(2), p.1092 (ACC23 line 7903): the source says full residual SL₂ image excludes every unramified-at-l quotient, including l=2; it should be restricted at least to l≥5; y²+y=x³−x has mod-2 S₃ image and quadratic quotient Q(√37), unramified at 2; affects a stated result. Found by PotentialAutomorphyDworkMotivesPartII (#13001 at 3e807ed, 2026-11-13, codex gpt-6-astra).
+
+## acp2015
+
+- **Gap** at §2.6, the definition of a reduced diagram before Proposition 2.6.2: the source says reduced means faces present, isomorphisms are self-maps, composites included; it should be also require arrows with one image to differ by a self-map; affects a stated result. Found by ConeComplexesAndSubdivisions (#26685 at 8c350c5, 2026-12-07, claude fable).
 
 ## aggarwal2023
 
@@ -6617,6 +6629,10 @@ The explorer's register (to 2026-10-21) holds 15335 more, kept in `errata/explor
 - **Misprint** at proof of Theorem 3.4.4, printed page 18 (line 883): the source says the final constant is a power of `n − i + 1`; it should be `r − i + 1`, as in the statement; affects nothing. Found by DynamicalDegreesOfRationalMaps (#17628 at f4b22ef, 2026-11-16, claude fable).
 - **Misprint** at the proof of Theorem 3.4.4, printed page 18 (line 883): the source says the final constant is a power of n−i+1; it should be a power of r−i+1, as in the statement and in each step; affects nothing. Found by DynamicalDegreesOfRationalMaps (#17628 at 6f5187e, 2026-11-16, claude fable).
 - **Misprint** at the proof of Theorem 3.4.4, printed page 18 (line 883): the source says the final constant is a power of `n − i + 1`; it should be a power of `r − i + 1`, as in the statement and in each step; affects nothing. Found by DynamicalDegreesOfRationalMaps (#17628 at f4b22ef, 2026-11-16, claude fable).
+
+## danilov1978
+
+- **Error** at §8.2, printed p. 124: the source says the new cone has multiplicity `α_j · mult(σ)`; it should be the index of the subgroup, the multiplicity being at most that, equal for a primitive point; affects a stated result. Found by ConeComplexesAndSubdivisions (#26685 at 8c350c5, 2026-12-07, claude fable).
 
 ## darmon-merel
 
