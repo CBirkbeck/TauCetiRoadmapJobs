@@ -1,0 +1,16 @@
+{
+ "review": {
+  "status": "accepted",
+  "reviewer": "independent-review-PRREVIEW-WeightsInEtaleCohomology~6",
+  "head": "a7a9df2557fb0928ac5ad52b63116c73e407ce9c",
+  "pr": 4656,
+  "folder": "WeightsInEtaleCohomology",
+  "date": "2026-12-07",
+  "findings": 0,
+  "blocking": 0,
+  "corrections": 0,
+  "format_notes": 1,
+  "notes": "review of the change against main: 6 changed lines since ffd6ddd. Checked: the three re-pointed PadicPeriodRings citations (README lines 465, 481, 853) against the PadicPeriodRings README at this head, section by section; the other supplier ids on the changed lines against their READMEs at this head (headings unchanged from the merge base); the Saito locators on the changed line against arXiv:math/0612077v2; the monodromy normalisation N_pi = e_K N_p recomputed against the section's Checks; the previous review's one finding (repaired). No seeded-sample target lies in the changed passages. Automatic checks all passed; dependency check 0 problems; Suggested.lean elaborates with sorry as the only warning; the description states the order against the four conflicting open pull requests.",
+  "text": "5be48c8810323131"
+ }
+}
