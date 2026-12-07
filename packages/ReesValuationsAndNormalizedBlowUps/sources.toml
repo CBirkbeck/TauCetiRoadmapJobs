@@ -1,0 +1,290 @@
+schema = "tauceti-roadmap-sources/v1"
+roadmap = "ReesValuationsAndNormalizedBlowUps"
+
+[[source]]
+id = "huneke-swanson"
+authors = "Irena Swanson, Craig Huneke"
+title = "Integral Closure of Ideals, Rings, and Modules"
+year = 2006
+venue = "London Mathematical Society Lecture Note Series 336, Cambridge University Press"
+locator_scheme = "theorem"
+locator = "Table of basic properties (11); 1.1.1, 1.1.3-1.1.5, 1.1.7, 1.1.8, 1.2.1-1.2.5, 1.3.1, 1.3.2, 1.4.2, 1.4.6, 1.4.10, 1.5.2, 1.6.1, 1.6.2, 2.3.2, 4.10.1-4.10.5, 5.1.4-5.1.7, 5.2.1-5.2.5, 5.3.4, 5.4.1, 5.4.5-5.4.7, 6.1.4, 6.3.4, 6.4.3, 6.8.1-6.8.14, 6.9.1-6.9.3, 8.1.1-8.1.10, 8.2.1-8.2.5, 8.3.1-8.3.9, 8.4.2, 8.4.3, 8.6.6, 8.6.7, 9.0.1, 9.1.1-9.1.4, 9.2.1, 9.2.2, 9.3.1-9.3.3, 10.1.1-10.1.6, 10.2.2-10.2.5, 10.3.4, 10.3.5, 10.4.1-10.4.9, 10.5.1-10.5.6, 11.2.1, 11.2.2, 11.3.1, 11.3.2, 11.3.5, 19.0.1, 19.2.5, 19.2.6, 19.4.2, 19.5.1, 19.5.2, B.4.1, B.4.2, B.5.1, B.5.2"
+fetched_at = "2026-12-07T05:12:08Z"
+sha256 = "a12705f066aee67648768bc37b58a37c661907dc3918a71974c1441bc551a18b"
+licence_class = "operator-local"
+status = "certified"
+accessed = "2026-12-07"
+version_note = "The online version from the authors' book page (463 pages), whose numbering the target uses; it differs from the print in places (the target names Sections 6.3-6.4; the text itself marks Theorem 8.3.5 and Corollary 8.3.6 with their print numbers, which are exchanged). Printed page numbers are those of this version. The service did not accept the author-page URL (it does not spell an author's name), so the text was read from the copy the operator holds."
+cited_for = ["Scope", "Final targets", "Risks"]
+
+[[source]]
+id = "huneke-swanson-errata"
+authors = "Irena Swanson, Craig Huneke"
+title = "Errata and Minor Additions for Integral Closure of Ideals, Rings, and Modules"
+year = 2026
+locator_scheme = "page"
+locator = "entries for 5.1.6, 5.2.3, 5.3.4, 8.2.5, 8.3.6-8.3.7, 10.1.6, 10.2.2, 10.2.3, 10.2.5"
+fetched_at = "2026-12-07T05:13:08Z"
+sha256 = "5dc1130494775fb4399ee37267022a574095db4f63a437684e42b35a5a43a935"
+licence_class = "operator-local"
+status = "certified"
+accessed = "2026-12-07"
+version_note = "The errata list from the authors' book page; read to check whether the corrections the target makes (5.2.4, 6.8.3, 6.8.4, 10.3.5) are already recorded there. They are not; 10.1.6 is recorded as not needing the Noetherian hypothesis and 10.2.5 as needing units of R."
+cited_for = ["Sources", "Risks"]
+
+[[source]]
+id = "lipman-1969"
+authors = "Joseph Lipman"
+title = "Rational singularities, with applications to algebraic surfaces and unique factorization"
+year = 1969
+venue = "Publications Mathématiques de l'IHÉS 36 (1969), 195-279"
+locator_scheme = "section"
+locator = "§0 conventions; §5 (i)-(iii), Definition (5.1), Remarks a)-f), Lemma (5.2), Lemma (5.3); §6 Definition (6.1), Proposition (6.2) with the remark after it, Lemma (6.3) with its proof"
+fetched_at = "2026-12-07T05:12:20Z"
+sha256 = "bc5452a2d46cb81bb8c97602447fc3d821a6c33b103304ad36ac99304bd83733"
+licence_class = "operator-local"
+status = "certified"
+accessed = "2026-12-07"
+version_note = "Published version (also on Numdam); §5 works without Noetherian or separatedness hypotheses (its footnote), §6 with Noetherian schemes."
+cited_for = ["Final targets"]
+
+[[source]]
+id = "illusie-temkin-viii"
+authors = "Luc Illusie, Michael Temkin"
+title = "Exposé VIII. Gabber's modification theorem (absolute case)"
+year = 2014
+venue = "in: Travaux de Gabber sur l'uniformisation locale et la cohomologie étale des schémas quasi-excellents, Astérisque 363-364 (2014), beginning on p. 103"
+arxiv = "1207.3648v1"
+locator_scheme = "theorem"
+locator = "2.2.1-2.2.11"
+url = "https://www.numdam.org/item/AST_2014__363-364__103_0.pdf"
+fetched_at = "2026-12-07T05:12:24Z"
+sha256 = "5843cf661ecde6cbdb6d41288f89b7b2b4ee518df1515f6cda030b369b095bc0"
+licence_class = "operator-local"
+status = "certified"
+accessed = "2026-12-07"
+version_note = "Both versions read. Astérisque (published): 2.2.1-2.2.4 are stated for reduced schemes with finitely many irreducible components and centres of finite presentation, 2.2.9 is the pullback along regular morphisms of reduced Noetherian schemes, 2.2.10 is fpqc descent and 2.2.11 associated points; there is no remark on normal morphisms. arXiv 1207.3648v1 (Exposé VIII of the whole volume, sha256 18a6193d6b71ff5ac91eae4443e1c8a54ab8f27f2173fda200d4bec547e3644a): 2.2.1 assumes X Noetherian, Remark 2.2.10 extends 2.2.9 to normal morphisms through EGA IV 6.14.1, 2.2.11 is fpqc descent and 2.2.12 associated points. The target's numbering is that of arXiv; the design cites the Astérisque numbering, and Remark 2.2.10 as arXiv only."
+cited_for = ["Final targets", "Risks"]
+
+[[source]]
+id = "lejeune-teissier"
+authors = "Monique Lejeune-Jalabert, Bernard Teissier"
+title = "Clôture intégrale des idéaux et équisingularité"
+year = 2008
+venue = "Annales de la Faculté des Sciences de Toulouse (journal data not re-checked)"
+arxiv = "0803.2369v1"
+locator_scheme = "theorem"
+locator = "Lemme 0.2.1, Remarque 0.2.2, Définition 0.2.3, Exemple 0.2.4"
+fetched_at = "2026-12-07T05:12:29Z"
+sha256 = "5e504f536bc7f79dd98a702840491cef963af0c0bfe1b9609aa3cd2228bf2bdc"
+licence_class = "operator-local"
+status = "certified"
+accessed = "2026-12-07"
+version_note = "arXiv v1 numbering; not compared with the journal version."
+cited_for = ["Final targets"]
+
+[[source]]
+id = "ma-schwede"
+authors = "Linquan Ma, Karl Schwede"
+title = "Perfectoid multiplier/test ideals in regular rings and bounds on symbolic powers"
+year = 2018
+venue = "Inventiones Mathematicae (2018), 913-955 (volume not re-checked)"
+arxiv = "1705.02300v2"
+locator_scheme = "theorem"
+locator = "Appendix A: Setting A.1, Lemmas A.2-A.4, Remark A.5"
+fetched_at = "2026-12-07T05:12:43Z"
+sha256 = "af92af70c59c3f1d550ef79be20e2689afeb65ce476d8b7c1a5c2216e9e9c8b2"
+licence_class = "operator-local"
+status = "certified"
+accessed = "2026-12-07"
+version_note = "arXiv v2 numbering; not compared with the journal version."
+cited_for = ["Final targets"]
+
+[[source]]
+id = "temkin-2023-relative-log"
+authors = "Michael Temkin"
+title = "Relative and logarithmic resolution of singularities"
+year = 2023
+arxiv = "2303.00407v1"
+locator_scheme = "theorem"
+locator = "Lemma A.1.1, Corollary A.1.2"
+fetched_at = "2026-12-07T05:12:47Z"
+sha256 = "d51697203537ceb92722eba468851f27e1ef219e66fe06b8f6bfd2010acca8da"
+licence_class = "operator-local"
+status = "certified"
+accessed = "2026-12-07"
+version_note = "Preprint, arXiv v1. Both statements were checked independently in triage from published results (see target.md, T3 and T13)."
+cited_for = ["Final targets", "Risks"]
+
+[[source]]
+id = "das-roy"
+authors = "Suprajo Das, Sudeshna Roy"
+title = "Finitely generated saturated multi-Rees algebras"
+year = 2024
+arxiv = "2112.14587v2"
+locator_scheme = "theorem"
+locator = "Lemma 3.1"
+fetched_at = "2026-12-07T05:12:49Z"
+sha256 = "957bc5535af5df233f837760cd0110d2d641f07423bbcc60324866c166a9cc3f"
+licence_class = "operator-local"
+status = "certified"
+accessed = "2026-12-07"
+version_note = "Preprint, arXiv v2. Lemma 3.1 was checked independently in triage from Huneke-Swanson 2.3.2 and the argument of 5.2.1 (see target.md, T1)."
+cited_for = ["Final targets"]
+
+[[source]]
+id = "kodiyalam-verma"
+authors = "Vijay Kodiyalam, J. K. Verma"
+title = "On characterising analytically unramified local rings"
+year = 2025
+arxiv = "2507.12781v1"
+locator_scheme = "theorem"
+locator = "Theorem 1"
+fetched_at = "2026-12-07T05:12:50Z"
+sha256 = "fdee7a4ff297b3203afc9e337446a664f39b8f0ac70eb2e4cb9522477d6c1f92"
+licence_class = "operator-local"
+status = "certified"
+accessed = "2026-12-07"
+version_note = "Preprint, arXiv v1; its statement stays a Named statement, not a target."
+cited_for = ["Risks"]
+
+[[source]]
+id = "ega-iii-1"
+authors = "Alexander Grothendieck, Jean Dieudonné"
+title = "Éléments de géométrie algébrique III. Étude cohomologique des faisceaux cohérents (première partie)"
+year = 1961
+venue = "Publications Mathématiques de l'IHÉS 11 (1961)"
+locator_scheme = "equation"
+locator = "(2.3.5), (2.3.6), (2.3.7)"
+fetched_at = "2026-12-07T05:13:00Z"
+sha256 = "3ed59fe81da07f1ab685ddc54a93128a364419d4ddafbc7affcd8abc8b401605"
+licence_class = "operator-local"
+status = "certified"
+accessed = "2026-12-07"
+cited_for = ["Final targets"]
+
+[[source]]
+id = "ega-iv-2"
+authors = "Alexander Grothendieck, Jean Dieudonné"
+title = "Éléments de géométrie algébrique IV. Étude locale des schémas et des morphismes de schémas (seconde partie)"
+year = 1965
+venue = "Publications Mathématiques de l'IHÉS 24 (1965)"
+locator_scheme = "equation"
+locator = "(6.8.1), (6.14.1), (6.14.4), (6.14.5)"
+fetched_at = "2026-12-07T05:13:07Z"
+sha256 = "c3e960aa1c5c37046e8892d8a3cac098e2738164136b5cdaa5d5d893f89931da"
+licence_class = "operator-local"
+status = "certified"
+accessed = "2026-12-07"
+cited_for = ["Final targets"]
+
+[[source]]
+id = "stacks-algebra"
+authors = "The Stacks project authors"
+title = "The Stacks project, Commutative Algebra"
+year = 2026
+locator_scheme = "tag"
+locator = "00PH (Lemma 10.119.13), 03GG (Lemma 10.147.4), 03GH (Lemma 10.162.2), 032Y (Lemma 10.162.10), 0331 (Lemma 10.162.13), 0334 (Proposition 10.162.15)"
+url = "https://stacks.math.columbia.edu/tag/03GH"
+fetched_from = "https://stacks.math.columbia.edu/download/algebra.pdf#nameddest=03GH"
+fetched_at = "2026-12-07T05:17:49Z"
+sha256 = "b035a1f02104906a1820636cd332a0d7962fef3318d207a056634cb14dc86947"
+licence_class = "open-repository"
+status = "certified"
+accessed = "2026-12-07"
+cited_for = ["Final targets"]
+
+[[source]]
+id = "stacks-morphisms"
+authors = "The Stacks project authors"
+title = "The Stacks project, Morphisms of Schemes"
+year = 2026
+locator_scheme = "tag"
+locator = "035N (Definition 29.55.1), 035S (Lemma 29.55.11)"
+url = "https://stacks.math.columbia.edu/tag/035S"
+fetched_from = "https://stacks.math.columbia.edu/download/morphisms.pdf#nameddest=035S"
+fetched_at = "2026-12-07T05:17:57Z"
+sha256 = "0bebe1d93baa7e4e99cb4f36fe50c7bcb6094772b8a2f760885a492892eca75f"
+licence_class = "open-repository"
+status = "certified"
+accessed = "2026-12-07"
+cited_for = ["Final targets"]
+
+[[source]]
+id = "stacks-divisors"
+authors = "The Stacks project authors"
+title = "The Stacks project, Divisors"
+year = 2026
+locator_scheme = "tag"
+locator = "080A (Lemma 31.33.12)"
+url = "https://stacks.math.columbia.edu/tag/080A"
+fetched_from = "https://stacks.math.columbia.edu/download/divisors.pdf#nameddest=080A"
+fetched_at = "2026-12-07T05:18:08Z"
+sha256 = "0527740ac9877baff00aaad784e66aae83ff541dad40d4939028059f9f28a493"
+licence_class = "open-repository"
+status = "certified"
+accessed = "2026-12-07"
+cited_for = ["Final targets"]
+
+[[source]]
+id = "stacks-more-morphisms"
+authors = "The Stacks project authors"
+title = "The Stacks project, More on Morphisms"
+year = 2026
+locator_scheme = "tag"
+locator = "07TD (Lemma 37.19.3)"
+url = "https://stacks.math.columbia.edu/tag/07TD"
+fetched_from = "https://stacks.math.columbia.edu/download/more-morphisms.pdf#nameddest=07TD"
+fetched_at = "2026-12-07T05:18:21Z"
+sha256 = "59df05f5d52f453b17677398c72a51fe156367f460f6dcfdf764d9631b7c787c"
+licence_class = "open-repository"
+status = "certified"
+accessed = "2026-12-07"
+cited_for = ["Final targets"]
+
+[[source]]
+id = "stacks-resolve"
+authors = "The Stacks project authors"
+title = "The Stacks project, Resolution of Surfaces"
+year = 2026
+locator_scheme = "tag"
+locator = "0BBS (Definition 54.5.1)"
+url = "https://stacks.math.columbia.edu/tag/0BBS"
+fetched_from = "https://stacks.math.columbia.edu/download/resolve.pdf#nameddest=0BBS"
+fetched_at = "2026-12-07T05:18:24Z"
+sha256 = "6c6efffce73e982fa6c090792042a1842e7f53816a18c24ea172749571fa3db7"
+licence_class = "open-repository"
+status = "certified"
+accessed = "2026-12-07"
+cited_for = ["Final targets"]
+
+[[source]]
+id = "flenner-manaresi"
+authors = "H. Flenner, M. Manaresi"
+title = "A numerical characterization of reduction ideals"
+year = 2001
+venue = "Mathematische Zeitschrift 238"
+doi = "10.1007/pl00004900"
+locator_scheme = "theorem"
+locator = "main theorem (numerical characterization of reductions by j-multiplicities)"
+url = "https://doi.org/10.1007/pl00004900"
+licence_class = "none"
+status = "uncertified"
+version_note = "paywalled; cited by its locator without the text. Huneke-Swanson 11.3.5 states the theorem and says its proof is beyond the scope of the book."
+cited_for = ["Final targets", "Risks"]
+
+[[source]]
+id = "pham-teissier"
+authors = "Frédéric Pham, Bernard Teissier"
+title = "Lipschitz fractions of a complex analytic algebra and Zariski saturation"
+year = 2020
+arxiv = "2006.10982v1"
+locator_scheme = "section"
+locator = "§0.3 Proposition 0.3; §0.4 Propositions 0.4, 0.5"
+fetched_at = "2026-12-07T05:24:16Z"
+sha256 = "d55f3b45846d815171822b9f5f918a3e51ccc5071e04dcca9145730adcd2e580"
+licence_class = "operator-local"
+status = "certified"
+accessed = "2026-12-07"
+version_note = "English translation (arXiv v1) of a 1969 manuscript; cited only as the complex analytic counterpart of the normalized blow-up statements, not for a target."
+cited_for = ["Sources"]
