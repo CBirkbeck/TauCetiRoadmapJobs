@@ -238731,10 +238731,330 @@
    "reported": "2026-12-05",
    "reporter": "claude fable",
    "comment": "https://github.com/TauCetiProject/TauCetiRoadmapJobs/pull/25490#issuecomment-7447104865"
+  },
+  {
+   "kind": "misprint",
+   "source": "F. Cano, Reduction of the singularities of codimension one singular foliations in dimension three, Ann. of Math. 160 (2004)",
+   "locator": "the Introduction, p. 911, normal form b-2) in the displayed list of formal normal forms",
+   "says": "normal form b-2) reads xy{p dx/x + q dx/x + ψ(x^p·y^q) dy/y}, and calls it the pull-back of du/u + ψ(u) dv/v by u = x^p·y^q, v = y",
+   "should": "xy{p dx/x + q dy/y + ψ(x^p·y^q) dy/y}, the second term being q dy/y",
+   "affects": "nothing",
+   "note": "for p = 2, q = 3, ψ(u) = u the printed form defines a different foliation from the pull-back",
+   "roadmap": "AlgebraicFoliations",
+   "job": "target",
+   "board_pr": "",
+   "head": "#26492",
+   "reported": "2026-12-07",
+   "reporter": "target planning, each entry re-checked against the published text by an independent reader",
+   "comment": "",
+   "found_in": [
+    "target #26492 (AlgebraicFoliations)"
+   ],
+   "batch": "final-resolution.md"
+  },
+  {
+   "kind": "misprint",
+   "source": "D. Abramovich, L. Caporaso, S. Payne, The tropicalization of the moduli space of curves, Ann. Sci. Éc. Norm. Supér. (4) 48 (2015)",
+   "locator": "§2.2, first paragraph, p. 770, and Remark 2.2.1, pp. 770–771",
+   "says": "after the definition a cone complex is restated as a colimit of a poset of cones whose arrows are isomorphisms onto proper faces, which Remark 2.2.1 calls equivalent",
+   "should": "the colimit description with the added condition that every cone of the poset maps injectively to the colimit",
+   "affects": "nothing",
+   "note": "rays r, s map onto the two axes of a quadrant Q and both onto one axis of a quadrant Q′; Q does not embed",
+   "roadmap": "ConeComplexesAndSubdivisions",
+   "job": "target",
+   "board_pr": "",
+   "head": "#26493",
+   "reported": "2026-12-07",
+   "reporter": "target planning, each entry re-checked against the published text by an independent reader",
+   "comment": "",
+   "found_in": [
+    "target #26493 (ConeComplexesAndSubdivisions)"
+   ],
+   "batch": "final-resolution.md"
+  },
+  {
+   "kind": "misprint",
+   "source": "C. Huneke, I. Swanson, Integral Closure of Ideals, Rings, and Modules, London Math. Soc. Lecture Note Ser. 336 (2006)",
+   "locator": "Theorem 10.3.5, §10.3, p. 200, lead-in on p. 199 (pp. 207–208 of the authors' online edition)",
+   "says": "the Rees valuations of a monomial ideal I in a polynomial ring over a field are the monomial valuations given by the bounding hyperplanes of its Newton polyhedron",
+   "should": "the monomial valuations of the non-coordinate bounding hyperplanes a₁X₁ + … + a_dX_d = a, a > 0, as the closing remark of §10.3 says",
+   "affects": "nothing",
+   "note": "for I = (X, Y) the coordinate facet where the exponent of X vanishes yields the X-adic valuation, which is not a Rees valuation",
+   "roadmap": "ReesValuationsAndNormalizedBlowUps",
+   "job": "target",
+   "board_pr": "",
+   "head": "#26489",
+   "reported": "2026-12-07",
+   "reporter": "target planning, each entry re-checked against the published text by an independent reader",
+   "comment": "",
+   "found_in": [
+    "target #26489 (ReesValuationsAndNormalizedBlowUps)"
+   ],
+   "batch": "final-resolution.md"
+  },
+  {
+   "kind": "misprint",
+   "source": "M. Mustaţă, J. Nicaise, Weight functions on non-Archimedean analytic spaces and the Kontsevich–Soibelman skeleton, Algebr. Geom. 2 (2015)",
+   "locator": "§3.1.5, p. 377",
+   "says": "ρ(x) is the point with barycentric coordinates w_{E_i} = v_x(E_i), equivalently the monomial point with tuple w",
+   "should": "that the barycentric coordinates of ρ(x) are w_{E_i} = N_i·v_x(E_i), while the monomial tuple is α_i = v_x(E_i)",
+   "affects": "nothing",
+   "note": "one component of multiplicity N_1 = 2 gives v_x(E_1) = 1/2, which is not a point of the simplex",
+   "roadmap": "NormalizedLinksAndModelFunctions",
+   "job": "target",
+   "board_pr": "",
+   "head": "#26497",
+   "reported": "2026-12-07",
+   "reporter": "target planning, each entry re-checked against the published text by an independent reader",
+   "comment": "",
+   "found_in": [
+    "target #26497 (NormalizedLinksAndModelFunctions)"
+   ],
+   "batch": "final-resolution.md"
+  },
+  {
+   "kind": "misprint",
+   "source": "S. Boucksom, C. Favre, M. Jonsson, Valuations and plurisubharmonic singularities, Publ. Res. Inst. Math. Sci. 44 (2008)",
+   "locator": "§1.5, the paragraph after Definition 1.9, p. 464",
+   "says": "in the coordinates t_i = b_i·w_i the integral affine functions on a simplex are the sums Σ a_i·t_i with integer a_i",
+   "should": "that in these coordinates the lattice is {Σ (a_i/b_i)·t_i : a_i ∈ ℤ}, the standard one only when all b_i = 1",
+   "affects": "nothing",
+   "note": "three blow-ups of the plane give b_1 = 1, b_3 = 2; on the edge {E_1, E_3}, t_3/2 is integral affine but not Σ a_i·t_i",
+   "roadmap": "NormalizedLinksAndModelFunctions",
+   "job": "target",
+   "board_pr": "",
+   "head": "#26497",
+   "reported": "2026-12-07",
+   "reporter": "target planning, each entry re-checked against the published text by an independent reader",
+   "comment": "",
+   "found_in": [
+    "target #26497 (NormalizedLinksAndModelFunctions)"
+   ],
+   "batch": "final-resolution.md"
+  },
+  {
+   "kind": "error",
+   "source": "D. Abramovich, K. Matsuki, S. Rashid, A note on the factorization theorem of toric birational maps after Morelli and its toroidal extension, Tohoku Math. J. (2) 51 (1999)",
+   "locator": "Proposition-Definition 4.6, §4, p. 503",
+   "says": "if cobordisms Σ1, Σ2 satisfy (4.6.1)–(4.6.3) (union a fan, Σ1 ∩ Σ2 = ∂₊Σ1 ∩ ∂₋Σ2, two implications about boundary cones), their union is a cobordism",
+   "should": "that the union is a cobordism when ∂₊Σ1 = ∂₋Σ2; in general a hypothesis excluding a gap between Σ1 and Σ2 over the common part of their projections is missing",
+   "affects": "a stated result",
+   "note": "the paper's own uses of the proposition (Theorem 4.3, Step 3; Lemma 4.8) are stacked configurations; two cobordisms over the complete fan of Q, one above the other with a gap between them, satisfy (4.6.1)–(4.6.3), yet their union is not a cobordism",
+   "roadmap": "ToricWeakFactorization",
+   "job": "target",
+   "board_pr": "",
+   "head": "#26495",
+   "reported": "2026-12-07",
+   "reporter": "target planning, each entry re-checked against the published text by an independent reader",
+   "comment": "",
+   "found_in": [
+    "target #26495 (ToricWeakFactorization)"
+   ],
+   "batch": "final-resolution.md"
+  },
+  {
+   "kind": "error",
+   "source": "C. Huneke, I. Swanson, Integral Closure of Ideals, Rings, and Modules, London Math. Soc. Lecture Note Ser. 336 (2006)",
+   "locator": "Proposition 5.2.4, §5.2, p. 96, proof continued on p. 97 (p. 102 of the authors' online edition)",
+   "says": "for any ring R the integral closure of R[It] in its total ring of fractions is ⊕ₙ (integral closure of IⁿR̄)·tⁿ, where R̄ is the integral closure of R",
+   "should": "the same statement with R an integral domain (the printed proof then applies; reduction to minimal primes also gives reduced Noetherian R); for non-reduced R the formula fails",
+   "affects": "nothing",
+   "note": "the seven citations of it that were checked apply it to domains; R = k[x, ε]/(ε²), I = (x): ε/t is integral over R[It] but not in the printed sum",
+   "roadmap": "ReesValuationsAndNormalizedBlowUps",
+   "job": "target",
+   "board_pr": "",
+   "head": "#26489",
+   "reported": "2026-12-07",
+   "reporter": "target planning, each entry re-checked against the published text by an independent reader",
+   "comment": "",
+   "found_in": [
+    "target #26489 (ReesValuationsAndNormalizedBlowUps)"
+   ],
+   "batch": "final-resolution.md"
+  },
+  {
+   "kind": "error",
+   "source": "A. Thuillier, Géométrie toroïdale et géométrie analytique non archimédienne. Application au type d'homotopie de certains schémas formels, Manuscripta Math. 123 (2007)",
+   "locator": "Définition et Proposition 4.4 (2), §4.1, pp. 443–444, proof on p. 444",
+   "says": "for strict normal crossings D the simplicial set Δ(D), built from a total order on the generic points of Supp(D), is independent of the order up to canonical isomorphism",
+   "should": "that Δ(D) depends on the chosen order; only its geometric realisation is independent of it, up to canonical homeomorphism",
+   "affects": "a stated result",
+   "note": "in the plane the lines x = 0, y = 0, x = 1, ordered as listed or with the first two swapped, give non-isomorphic simplicial sets; the proof's gluing of the order-preserving permutations, said to be compatible with specialisation, fails there; 4.4 (4) involves the same order dependence; for strict D no later result is affected",
+   "roadmap": "NormalizedLinksAndModelFunctions",
+   "job": "target",
+   "board_pr": "",
+   "head": "#26497",
+   "reported": "2026-12-07",
+   "reporter": "target planning, each entry re-checked against the published text by an independent reader",
+   "comment": "",
+   "found_in": [
+    "target #26497 (NormalizedLinksAndModelFunctions)"
+   ],
+   "batch": "final-resolution.md"
+  },
+  {
+   "kind": "error",
+   "source": "A. Thuillier, Géométrie toroïdale et géométrie analytique non archimédienne. Application au type d'homotopie de certains schémas formels, Manuscripta Math. 123 (2007)",
+   "locator": "Lemme 3.33 (1), §3.3, p. 442, and Définition et Proposition 4.6 (2), §4.1, pp. 445–446",
+   "says": "for étale V → U with simple toroidal pull-back, both projections of V ×_U V induce the same map of cones at stratum points where they agree; 4.6 (2) likewise for dual complexes",
+   "should": "that they agree only up to an automorphism of the cone permuting faces (resp. a vertex permutation of the dual complex), coinciding when the embedding downstairs is simple",
+   "affects": "a stated result",
+   "note": "corrected for Lemme 3.33 in Abramovich–Caporaso–Payne, Ann. Sci. Éc. Norm. Supér. 48 (2015), Remark 6.1.6 and Example 6.1.7; 4.6 (2): same example, not named there; Corollaire 3.32 (1) also fails on it; as printed, 4.6 (3)–(4), 4.7, 4.8 and 4.10 are established only for strict divisors (4.6 (4) and 4.7 are incompatible in the example; 4.8 and 4.10 are not shown false)",
+   "roadmap": "NormalizedLinksAndModelFunctions",
+   "job": "target",
+   "board_pr": "",
+   "head": "#26497",
+   "reported": "2026-12-07",
+   "reporter": "target planning, each entry re-checked against the published text by an independent reader",
+   "comment": "",
+   "found_in": [
+    "target #26497 (NormalizedLinksAndModelFunctions)"
+   ],
+   "batch": "final-resolution.md"
+  },
+  {
+   "kind": "gap",
+   "source": "D. Abramovich, K. Matsuki, S. Rashid, A note on the factorization theorem of toric birational maps after Morelli and its toroidal extension, Tohoku Math. J. (2) 51 (1999)",
+   "locator": "§5, Step 4, p. 519, of the proof of the π-desingularization theorem (Theorem 5.1)",
+   "says": "Step 4 takes a maximal cone η of largest profile with the unique circuit in η, and splits into cases by the circuit's dimension",
+   "should": "that a π-independent maximal cone of largest profile is treated separately",
+   "affects": "the proof",
+   "note": "the theorem is not affected; η = ⟨(1,0,0),(1,2,0)⟩, π-independent of π-multiplicity 2, has no circuit; the theorem holds there, but Step 4 does not apply",
+   "roadmap": "ToricWeakFactorization",
+   "job": "target",
+   "board_pr": "",
+   "head": "#26495",
+   "reported": "2026-12-07",
+   "reporter": "target planning, each entry re-checked against the published text by an independent reader",
+   "comment": "",
+   "found_in": [
+    "target #26495 (ToricWeakFactorization)"
+   ],
+   "batch": "final-resolution.md"
+  },
+  {
+   "kind": "gap",
+   "source": "L. Bonavero, Factorisation faible des applications birationnelles (d'après Abramovich, Karu, Matsuki, Włodarczyk et Morelli), Séminaire Bourbaki exp. 880, Astérisque 282 (2002)",
+   "locator": "§6.2, Étape 1, p. 32, of the proof of the π-desingularization theorem (Théorème 3.2)",
+   "says": "Étape 1 picks a maximal cone η of maximal profile, lets σ be the unique circuit in η, and splits into cases by dim σ",
+   "should": "that a π-independent maximal cone of maximal profile is treated separately",
+   "affects": "the proof",
+   "note": "the theorem is not affected; the fan of η = ⟨(1,0,0),(1,2,0)⟩: its only maximal cone is π-independent of π-multiplicity 2 and contains no circuit",
+   "roadmap": "ToricWeakFactorization",
+   "job": "target",
+   "board_pr": "",
+   "head": "#26495",
+   "reported": "2026-12-07",
+   "reporter": "target planning, each entry re-checked against the published text by an independent reader",
+   "comment": "",
+   "found_in": [
+    "target #26495 (ToricWeakFactorization)"
+   ],
+   "batch": "final-resolution.md"
+  },
+  {
+   "kind": "misprint",
+   "source": "D. Abramovich, M. Temkin, J. Włodarczyk, Functorial embedded resolution via weighted blowings up, Algebra Number Theory 18 (2024)",
+   "locator": "Definition 5.1.1 (2), §5.1, p. 1574",
+   "says": "the invariant (a_1,…,a_k) has a_i = b_i/∏_{j<i} b_j!, where b_i is the order at p of the i-th iterated coefficient ideal I[i]",
+   "should": "a_i = b_i/∏_{j<i} (b_j − 1)!, as in the recursion printed directly after the definition",
+   "affects": "nothing",
+   "note": "the proofs use the recursion, so no theorem is affected; Theorem 1.2.5 (3), p. 1560, printed with the same b_i!, is true as printed; for the cusp x² + y³, b = (2, 3): the printed formula gives a_2 = 3/2, the recursion gives 3",
+   "roadmap": "WeightedResolutionCharacteristicZero",
+   "job": "target",
+   "board_pr": "",
+   "head": "#26506",
+   "reported": "2026-12-07",
+   "reporter": "target planning, each entry re-checked against the published text by an independent reader",
+   "comment": "",
+   "found_in": [
+    "target #26506 (WeightedResolutionCharacteristicZero)"
+   ],
+   "batch": "final-resolution.md"
+  },
+  {
+   "kind": "misprint",
+   "source": "M. H. Quek, Logarithmic resolution via weighted toroidal blow-ups, Algebr. Geom. 9 (2022)",
+   "locator": "Theorem 1.1, hypothesis, p. 312",
+   "says": "X is a reduced closed substack of pure codimension, not toroidal, in a generically toroidal Deligne–Mumford stack Y over a field of characteristic zero",
+   "should": "X a reduced closed substack of pure codimension in a toroidal Deligne–Mumford stack Y, with X generically toroidal but not toroidal",
+   "affects": "nothing",
+   "note": "corrected in arXiv:2005.05939v7, Theorem (1.1), per the author's comment on the arXiv listing; no journal erratum found",
+   "roadmap": "WeightedResolutionCharacteristicZero",
+   "job": "target",
+   "board_pr": "",
+   "head": "#26506",
+   "reported": "2026-12-07",
+   "reporter": "target planning, each entry re-checked against the published text by an independent reader",
+   "comment": "",
+   "found_in": [
+    "target #26506 (WeightedResolutionCharacteristicZero)"
+   ],
+   "batch": "final-resolution.md"
+  },
+  {
+   "kind": "misprint",
+   "source": "M. H. Quek, Logarithmic resolution via weighted toroidal blow-ups, Algebr. Geom. 9 (2022)",
+   "locator": "Theorem 6.9 (i), p. 343",
+   "says": "that, max inv(I) being defined as the maximum over y, clause (i) reads inv_y(I) = max inv_y(I), while clause (ii) and the proof use max inv(I)",
+   "should": "inv_y(I) = max inv(I) in clause (i)",
+   "affects": "nothing",
+   "note": "typographical only; the meaning is not in doubt",
+   "roadmap": "WeightedResolutionCharacteristicZero",
+   "job": "target",
+   "board_pr": "",
+   "head": "#26506",
+   "reported": "2026-12-07",
+   "reporter": "target planning, each entry re-checked against the published text by an independent reader",
+   "comment": "",
+   "found_in": [
+    "target #26506 (WeightedResolutionCharacteristicZero)"
+   ],
+   "batch": "final-resolution.md"
+  },
+  {
+   "kind": "misprint",
+   "source": "D. Abramovich, M. Temkin, J. Włodarczyk, Functorial embedded resolution via weighted blowings up, Algebra Number Theory 18 (2024)",
+   "locator": "Theorem 1.2.2 (3), p. 1559",
+   "says": "for smooth f: Y′ → Y with X′ = X ×_Y Y′, clause (3) ends with (X′_1, Y′_1) = (X_1, Y_1) ×_Y Y_1",
+   "should": "(X′_1, Y′_1) = (X_1, Y_1) ×_Y Y′",
+   "affects": "nothing",
+   "note": "typographical only; for f the identity the printed side is Y_1 ×_Y Y_1, which is not Y_1 when the blowing up is not an isomorphism",
+   "roadmap": "WeightedResolutionCharacteristicZero",
+   "job": "target",
+   "board_pr": "",
+   "head": "#26506",
+   "reported": "2026-12-07",
+   "reporter": "target planning, each entry re-checked against the published text by an independent reader",
+   "comment": "",
+   "found_in": [
+    "target #26506 (WeightedResolutionCharacteristicZero)"
+   ],
+   "batch": "final-resolution.md"
+  },
+  {
+   "kind": "misprint",
+   "source": "D. Abramovich, M. Temkin, J. Włodarczyk, Functorial embedded resolution via weighted blowings up, Algebra Number Theory 18 (2024)",
+   "locator": "Theorem 6.3.1 (2b), p. 1581",
+   "says": "for smooth f: Y′ → Y, the sequence P(Y′, f⁻¹I′) is obtained from P(Y, I) ×_Y Y′ by removing empty blowings up, where I′ = f⁻¹I is on Y′",
+   "should": "the sequence P(Y′, f⁻¹I)",
+   "affects": "nothing",
+   "note": "typographical only; f⁻¹ of an ideal on Y′ is not defined",
+   "roadmap": "WeightedResolutionCharacteristicZero",
+   "job": "target",
+   "board_pr": "",
+   "head": "#26506",
+   "reported": "2026-12-07",
+   "reporter": "target planning, each entry re-checked against the published text by an independent reader",
+   "comment": "",
+   "found_in": [
+    "target #26506 (WeightedResolutionCharacteristicZero)"
+   ],
+   "batch": "final-resolution.md"
   }
  ],
  "scanned_to": "2026-12-05T22:50:55Z",
- "updated": "2026-12-05T23:05:35Z",
+ "updated": "2026-12-07T05:31:35Z",
  "covered": [
   {
    "job": "ERRATA-TemperleyLieb",
