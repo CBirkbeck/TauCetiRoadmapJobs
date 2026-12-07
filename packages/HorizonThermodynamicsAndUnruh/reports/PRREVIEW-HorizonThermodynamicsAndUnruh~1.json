@@ -1,0 +1,16 @@
+{
+ "review": {
+  "status": "needs_changes",
+  "reviewer": "independent-review-PRREVIEW-HorizonThermodynamicsAndUnruh~1",
+  "head": "efc8be5187f16da223763bf4c1ebf779e7a0ae72",
+  "pr": 4384,
+  "folder": "HorizonThermodynamicsAndUnruh",
+  "date": "2026-12-07",
+  "findings": 4,
+  "blocking": 4,
+  "corrections": 3,
+  "format_notes": 2,
+  "notes": "Full review. The seeded sample found no targets and the README has no source locators, so all 13 statements were computed by hand and 9 closed by a short tactic probe on a scratch copy (plus two negative controls). Suggested.lean elaborates with 13 sorry warnings only; dependency check 0 problems; KMS declarations opened at the pinned Tau Ceti; QuantumFoundations, VonNeumannAlgebras, RelativisticQuantumFieldTheory and the open TightBindingAlphaModel read for ownership. No source text was read. Scope is flagged to the human reviewers.",
+  "text": "452d435738b87019"
+ }
+}
