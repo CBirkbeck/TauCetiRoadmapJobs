@@ -1,0 +1,16 @@
+{
+ "review": {
+  "status": "accepted",
+  "reviewer": "independent-review-PRREVIEW-BordismFormalGroups~81",
+  "head": "cdf5b6bb4fbb486c0a606cf253b5402c9068b021",
+  "pr": 4352,
+  "folder": "BordismFormalGroups",
+  "date": "2026-12-07",
+  "findings": 0,
+  "blocking": 0,
+  "corrections": 1,
+  "format_notes": 0,
+  "notes": "review of the change against main: 12 changed lines since 5bf1356. Checked: the six one-word replacements (moment to momentum) in the README overview, section 6.7 and the downstream consumers; the sampled target 6.7 where the change falls (its three Checks recomputed; it carries no source locator); the cross-reference to ConvexityToric Layer 2's title at this head; the record against the merge base (6 layers, none removed, retitled or added; no Lean declaration changed); the dependency check (0 problems, no UPWARD or CYCLE); elaboration of Suggested.lean (sorry the only warning); the pull request text against the head. The outside-change check on Completed/AnalyticToricGeometry/README.md was set aside as a false positive for this folder (same announced rename) and reported to the human reviewers. One small correction on untouched text: the geometric instantiation of F6.7 that 6.7 places in ConvexityToric T2 is not stated there.",
+  "text": "3765789137b58fcb"
+ }
+}
