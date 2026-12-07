@@ -1,0 +1,16 @@
+{
+ "review": {
+  "status": "accepted",
+  "reviewer": "independent-review-PRREVIEW-AutomorphicCongruences~16",
+  "head": "2f8532774759cb51355eb7d20450e13c084f1d71",
+  "pr": 4458,
+  "folder": "AutomorphicCongruences",
+  "date": "2026-12-07",
+  "findings": 0,
+  "blocking": 0,
+  "corrections": 2,
+  "format_notes": 0,
+  "notes": "incremental re-review of 20 changed lines since b1a7249. Checked: the previous R01 (repaired: sections 2.15-2.16 and the BeilinsonFlach contract consume the supplier at p = 3), C01 and N01 (repaired); the changed passages of sections 2.15, 2.16, 3.5, the neighbour table and two supplier contracts against BeilinsonFlach 3.2, 4.1, 4.2, 5.1, PadicFamilies 0.17, 4.0.1, 4.1 and CompletedCohomologyAndLocalGlobalCompatibility 1.0, 4.4, 4.5, 4.7 at this head; none of the fifteen seeded sample sections lies in a changed passage and no source locator changed; automatic checks (one form hit set aside as a false positive: the kept anchor of the retitled 2.15 heading); dependency check 0 problems, no UPWARD or CYCLE; Suggested.lean elaborates with no error or warning and declares nothing; no change outside the pull request's four folders; title and description not contradicted. Two small corrections (a stale gloss in the needs line of 2.15; section lists for BeilinsonFlach that disagree), none blocking. Accepted conditional on the declared supplier gaps.",
+  "text": "6f24eb33657bcd8a"
+ }
+}
