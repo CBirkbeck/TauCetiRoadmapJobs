@@ -1,0 +1,16 @@
+{
+ "review": {
+  "status": "accepted",
+  "reviewer": "independent-review-PRREVIEW-SchemeAndStackFoundations~119",
+  "head": "67017aa2b27b078886aea6bc6de78cbb7abcc09e",
+  "pr": 3798,
+  "folder": "SchemeAndStackFoundations",
+  "date": "2026-12-07",
+  "findings": 0,
+  "blocking": 0,
+  "corrections": 0,
+  "format_notes": 1,
+  "notes": "incremental re-review of 21 changed lines since 1422e98: the EGA IV3 Corollaire 9.9.5 locator read at the source (p. 94), the Z_(p) example recomputed for geometric integrality, dense_iUnion_image_fiber without QuasiCompact checked on a non-quasi-compact instance and its route step (quasiCompact_of_compactSpace, then Scheme.Hom.isConstructible_image) elaborated at the pin; title and description read against the head and the five README hunks against the base, nothing contradicted; previous C01-C04 and N02 repaired, N01 carried as a format note. Seeded sample: no target falls in the changed passages. Automatic checks all passed; depcheck 0 problems; Suggested.lean elaborates with 66 sorry warnings only; one-tactic probe on the changed theorem does not close.",
+  "text": "0c7e4f5d385563da"
+ }
+}
