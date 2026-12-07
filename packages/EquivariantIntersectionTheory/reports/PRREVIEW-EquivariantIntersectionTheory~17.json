@@ -1,0 +1,16 @@
+{
+ "review": {
+  "status": "accepted",
+  "reviewer": "independent-review-PRREVIEW-EquivariantIntersectionTheory~17",
+  "head": "1218a13878fadb4ff25ab4073eb996640a4be6af",
+  "pr": 4172,
+  "folder": "EquivariantIntersectionTheory",
+  "date": "2026-12-07",
+  "findings": 0,
+  "blocking": 0,
+  "corrections": 2,
+  "format_notes": 0,
+  "notes": "review of the change against main: 4 changed lines since f141f54. Checked the repointing of chow_affine_bundle in 2.2 to SchemeAndStackFoundations §5.13 at this head (correct, no cycle), the passages it affects (2.1's route also uses the isomorphism and its Needs line, the Layer 2 dependencies, the ownership table and the supplier contracts omit §5.13: small correction), the seeded targets 2.1 and 2.2 against Edidin–Graham 1998 and Totaro 1999 (10 locators), the previous review's remarks (the downstream sentence stands as an untouched-text correction; the §1.5 remarks do not apply), the automatic checks (all pass), the dependency check (0 problems), elaboration (nine sorry warnings, no error) and a one-tactic probe (closes none).",
+  "text": "03593ca3680587e6"
+ }
+}
