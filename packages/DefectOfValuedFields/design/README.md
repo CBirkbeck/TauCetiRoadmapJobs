@@ -93,6 +93,18 @@ what its statement and the proof route named there use; a different route may ne
 - **Function fields.** A valued function field over `(K, V)` is a finitely generated extension of
   valued fields; in Layer 8 finite extensions are included, in Layer 9 the transcendence degree is
   at least one.
+- **Separable and regular extensions.** A field extension `F/K`, algebraic or not, is *separable*
+  when every finitely generated subextension has a separating transcendence basis, Mathlib's
+  `Algebra.IsTranscendentalSeparable`; by Mac Lane's criterion this is the literature's definition,
+  linear disjointness of `F` from `K^{1/q}` over `K` for `q = char K > 0`, and in characteristic `0`
+  every extension is separable. For algebraic `F/K` it is `Algebra.IsSeparable`
+  (`Algebra.isSeparable_iff_isTranscendentalSeparable_and_isAlgebraic`); for finitely generated `F/K`
+  it is the existence of a separating transcendence basis, `Algebra.IsSeparablyGenerated`. Beyond
+  finitely generated extensions the two differ: for the perfect hull `K` of `𝔽_p(t)` (`t`-adic),
+  `K̂/K` is separable because `K` is perfect, but `K̂` is perfect, so for every transcendence basis
+  `T` (nonempty, as `K̂ ⊇ 𝔽_p((t))`) and `x ∈ T` the element `x^{1/p} ∈ K̂` is inseparable over
+  `K(T)`, and `K̂/K` has no separating transcendence basis. `F/K` is *regular* when it is separable
+  and `K` is relatively algebraically closed in `F` (Mathlib `IsIntegrallyClosedIn K F`).
 
 ## Layer 0: invariants of an extension of valued fields
 
@@ -476,7 +488,8 @@ separable-algebraic extension (K10a §1); *algebraically maximal* is AxKochenErs
   extension of a henselian defectless field is regular (K10a Corollary 2.6; KN Corollary 2.12).
   Route: §1.6 with `L` purely inseparable, respectively finite.
 
-*Needs:* §§1.1–1.6, 2.1–2.3; AxKochenErshov §2.3; LocalFieldsRamificationPartII §1.3.
+*Needs:* §§1.1–1.6, 2.1–2.3; AxKochenErshov §2.3; LocalFieldsRamificationPartII §1.3; Mathlib
+`Algebra.IsTranscendentalSeparable`, `IsIntegrallyClosedIn` (separable and regular, Conventions).
 
 **Checks.**
 - There are algebraically maximal fields that are not inseparably defectless, hence not
@@ -497,7 +510,8 @@ a finite extension `L/K`, `K` is inseparably defectless of finite `p`-degree exa
 (AxKochenErshov §2.3), and to pass from a separable one back to the equality of `p`-degrees, it is a
 maximal field, hence defectless (§2.3), with the value group and residue field of `K`.
 
-*Needs:* §§1.2, 2.1–2.4; AxKochenErshov §2.3; Mathlib `PerfectClosure`, `IsPurelyInseparable`.
+*Needs:* §§1.2, 2.1–2.4; AxKochenErshov §2.3; Mathlib `PerfectClosure`, `IsPurelyInseparable`,
+`Algebra.IsTranscendentalSeparable`.
 
 **Checks.**
 - `𝔽_p(t)` (`t`-adic): `[K : Kᵖ] = p = [ℤ : pℤ]·[𝔽_p : 𝔽_p]`, so it is inseparably defectless.
@@ -529,7 +543,8 @@ maximal field that is not defectless (§2.4).
 
 Layers 0–1; AxKochenErshov §2.3; LocalFieldsRamificationPartII §§1.3, 1.4, 2.8, 3.5, 5.1; Mathlib
 integral closure and ramification theory of Dedekind domains, flatness over Bézout rings,
-`PerfectClosure`; AdicCoefficientsAndComparisonsPartII §5.2a, EtaleCohomologyFoundations §F.0.A1
+`PerfectClosure`, `Algebra.IsTranscendentalSeparable`, `IsIntegrallyClosedIn`;
+AdicCoefficientsAndComparisonsPartII §5.2a, EtaleCohomologyFoundations §F.0.A1
 and K2SymbolsBrauer §10.27 for comparisons only.
 
 ## Layer 3: distances and immediate extensions
@@ -588,11 +603,14 @@ Prove:
 
 - If `L/K` is immediate and `z ∈ L ∖ K`, then `v(z − K) ⊆ Γ_K`, it has no largest element, and
   `v(z) < dist(z, K)` (K10a Theorem 2.19, after Kaplansky; KR23 Theorem 2.7, Lemma 2.2(2)).
-- If `K(z)/K` is unibranched of prime degree and `v(z − K)` has no largest element, then `K(z)/K`
-  is immediate, hence a defect extension; if `K(y)/K` is immediate and `y ∼_K z` in a common valued
-  extension of `K(y)` and `K(z)`, then `K(z)/K` is immediate (K10a Lemma 2.21; KR23 Lemma 2.8).
+- Let `K(z)/K` be unibranched of prime degree. If `v(z − K)` has no largest element, then `K(z)/K`
+  is immediate, hence a defect extension; and if `K(y)/K` is immediate and `y ∼_K z` in a common
+  valued extension of `K(y)` and `K(z)`, then `K(z)/K` is immediate (K10a Lemma 2.21, both parts
+  under its standing hypothesis of degree `p` and a unique prolongation; KR23 Lemma 2.8).
   Route: a non-immediate unibranched extension of prime degree has a valuation basis containing
-  `1` (§0.3, §1.4), and then `v(z − K)` has a maximum.
+  `1` (§0.3, §1.4), and then `v(z − K)` has a maximum; for the second assertion `y ∉ K` (otherwise
+  `y ∼_K z` forces `z = y`), so §3.2, with `y` and `z` exchanged, gives `v(z − K) = v(y − K)`, which
+  has no largest element by the first bullet, and the first assertion applies.
 - If `K` is henselian and `L/K` is finite and defectless, then `v(a − K)` has a largest element for
   every `a ∈ L` (KR23 Lemma 2.9); if `K` is algebraically maximal and `z` is algebraic over `K`, then
   `v(z − K)` has a largest element (K10a Corollary 2.20).
@@ -609,6 +627,15 @@ Prove:
   bullet does not apply and `ℚ(√2)/ℚ` is not a defect extension.
 - The converse of the first bullet fails without unibranchedness and prime degree: `v(z − K)`
   without maximum does not make `K(z)/K` immediate in general (K10a, after Corollary 2.20).
+- The hypothesis on `K(z)/K` is needed in the second assertion of the second bullet as well. Let
+  `K` be the perfect hull of `k(t)` (`k` algebraically closed of characteristic `p`, `t`-adic), so
+  `Γ_K = ℤ[1/p]`, let `y = ϑ` with `ϑᵖ − ϑ = 1/t` (`K(y)/K` is immediate by AxKochenErshov §3.5,
+  Checks, and `dist(y, K) = 0⁻` is computed in §5.6, Checks), and for a prime `ℓ ≠ p` let
+  `z = ϑ + t^{1/ℓ}`. Then `v(y − z) = 1/ℓ > 0⁻`, so `y ∼_K z`; but the `pℓ` conjugates
+  `ϑ + i + ζʲt^{1/ℓ}` (`ζ` a primitive `ℓ`-th root of unity) are distinct, so `K(z) = K(ϑ, t^{1/ℓ})`
+  has degree `pℓ` and contains an element of value `1/ℓ ∉ Γ_K`: `K(z)/K` is not immediate. With
+  `z = ϑ + c` for `c ∈ V` instead, again `y ∼_K z`, and the hypothesis holds: `K(z) = K(ϑ)` is
+  unibranched of degree `p` and immediate.
 
 ### 3.4 Algebraic maximality by extremal polynomials
 
@@ -851,8 +878,15 @@ extensions); LocalFieldsRamificationPartII §5.1.
 - The theorem needs both hypotheses: an algebraically maximal field that is not inseparably
   defectless (K11 Theorem 3.26) is not defectless, and `𝔽_p(t)` with the `t`-adic valuation is
   inseparably defectless but not henselian.
-- K10a Examples 4.17 and 4.20 show that the finiteness hypotheses of Lemma 4.16 and Proposition
-  4.14 cannot be dropped.
+- The finiteness hypotheses of the third and fourth bullets cannot be dropped. Let `k` be
+  algebraically closed of characteristic `p`, with the `t`-adic valuation on `k(t)`, which is
+  defectless (§8.2), so `k(t)ʰ` is defectless (§2.2) and separable-algebraically maximal (§2.4). The
+  perfect hull of `k(t)ʰ` is an infinite extension of `k(t)ʰ` whose finite subextensions
+  `k(t)ʰ(t^{1/pⁿ})` are defectless (`e = pⁿ`), and a root of `Xᵖ − X − 1/t` generates an independent
+  Artin–Schreier defect extension of it: K10a Example 4.17 gives this over the perfect hull of `k(t)`
+  (which it uses for Lemma 4.15), and §3.5 carries it to the henselization, which is the perfect hull
+  of `k(t)ʰ` (LocalFieldsRamificationPartII §2.8). K10a Example 4.20 gives an infinite algebraic
+  extension of `k(t)` that is not inseparably defectless.
 
 ### 5.5 Completions and the completion defect
 
@@ -866,7 +900,7 @@ finite `L/K` only, since for an infinite h-finite extension `L̂/K̂` need not e
 separably defectless exactly when `d_c = 1` for all finite extensions and prolongations, and `d = d_c`
 for all of them exactly when `K̂/K` is separable (KN Theorems 1.3, 1.4).
 
-*Needs:* §§1.1–1.4, 2.1–2.3, 4.1, 5.3.
+*Needs:* §§1.1–1.4, 2.1–2.3, 4.1, 5.3; Mathlib `Algebra.IsTranscendentalSeparable` (for `K̂/K`).
 
 **Checks.**
 - Every complete field and every field of characteristic `0` has `d = d_c` (KN Theorem 1.4).
@@ -908,8 +942,11 @@ let `I_E` be the ideal of `W` generated by the elements with value in `Σ_E`. Pr
 `Ω_{W/V} ≅ I_E/I_Eᵖ` as `W`-modules, and that the following are equivalent: `E` has independent
 defect; `I_E = 𝔪_{W_H}` for a convex subgroup `H` with `Γ_K/H` without least positive element;
 `I_Eᵖ = I_E`; `Ω_{W/V} = 0` (Cutkosky–Kuhlmann–Rzepka (CKR) Theorems 1.2, 1.4). Route: `W` is the
-increasing union of monogenic `V`-subalgebras `V[b_γ]` with `b_γ = (a − c_γ)/d_γ`, which gives a
-presentation of `Ω_{W/V}` as `U/U·V′` (CKR Theorem 1.1 and §4).
+increasing union of monogenic `V`-subalgebras `V[b_γ]` with `b_γ = (a − c_γ)/d_γ`, related for `γ ≤ δ`
+by `b_γ = (a_γ/a_δ)·b_δ + c_{γ,δ}` with `a_γ, a_γ/a_δ, c_{γ,δ} ∈ V`; this gives a presentation
+`Ω_{W/V} ≅ U/U·D`, where `U` is the ideal of `W` generated by the `a_γ` and `D` the ideal generated by
+the derivatives `h_γ′(b_γ)` of the minimal polynomials `h_γ` of the `b_γ` over `K` (CKR Theorem 1.1 and
+§4); then `U = I_E` and `D = U^{p−1}` (CKR §§4.3–4.4).
 
 *Needs:* §§5.1, 5.6; Mathlib `KaehlerDifferential`.
 
@@ -927,7 +964,8 @@ K10a Examples 4.17–4.20: both types and distances `H⁻` with `H ≠ 0` (§5.2
 ### Dependencies
 
 Layers 1–4; AxKochenErshov §§2.3, 3.5; LocalFieldsRamificationPartII §§1.3–1.4, 5.1; Tau Ceti
-`TauCeti.ArtinSchreier`; Mathlib Kummer theory and `KaehlerDifferential`.
+`TauCeti.ArtinSchreier`; Mathlib Kummer theory, `KaehlerDifferential` and
+`Algebra.IsTranscendentalSeparable`.
 
 ## Layer 6: tame fields and the defect
 
@@ -936,9 +974,11 @@ Layers 1–4; AxKochenErshov §§2.3, 3.5; LocalFieldsRamificationPartII §§1.3
 In the defect literature a finite extension of a henselian field is *tame* when `p ∤ e`, the
 residue extension is separable and the extension is defectless; an algebraic extension is tame
 when its finite subextensions are; it is *purely wild* when `Γ_L/Γ_K` is a `p`-group and `κ_L/κ_K`
-is purely inseparable; a *tame field* (*separably tame field*) is a henselian field whose algebraic
-(separable-algebraic) closure is a tame extension (K10a §2.1; K16 §2.3, Lemma 2.17; KR23 §1;
-Kuhlmann 2019 (K19) §1.1). Prove, for the fixed prolongation:
+is purely inseparable (the definition of K10a §2.1; K16 §2.3 defines a purely wild extension as one
+linearly disjoint from every tame extension and proves the two notions equal for `p > 1` in K16
+Lemma 2.19, and for `p = 1` both admit only `L = K`); a *tame field* (*separably tame field*) is a
+henselian field whose algebraic (separable-algebraic) closure is a tame extension (K10a §2.1; K16
+§2.3, Lemma 2.17; KR23 §1; Kuhlmann 2019 (K19) §1.1). Prove, for the fixed prolongation:
 
 - over a henselian `K` these tame and purely wild extensions are those of
   LocalFieldsRamificationPartII §§2.4 and 2.6, and the literature's absolute ramification field is
@@ -1289,7 +1329,8 @@ algebraic `L ⊇ L₀` (K10b Corollary 1.4). Route: choose `T` by §8.1; `Fʰ/K(
 with trivial value-group index and separable residue extension of degree `[Fʰ : K(T)ʰ]`, hence
 unramified (LocalFieldsRamificationPartII §2.3).
 
-*Needs:* §§2.2, 8.1–8.3; LocalFieldsRamificationPartII §§2.1, 2.3.
+*Needs:* §§2.2, 8.1–8.3; LocalFieldsRamificationPartII §§2.1, 2.3; Mathlib
+`Algebra.IsTranscendentalSeparable`, `Algebra.IsSeparablyGenerated`.
 
 **Checks.**
 - The torsion-free hypothesis is needed: for `K = ℚ(t)` with the `t`-adic valuation (defectless,
@@ -1309,7 +1350,8 @@ function field with transcendence defect that is not defectless (§8.2).
 ### Dependencies
 
 Layers 1–3 and 5; LocalFieldsRamificationPartII §§1.3, 2.1, 2.3, 2.5, 5.1, 5.3;
-ClassicalAdicEtaleCohomology §5.3; Tau Ceti `TauCeti.Henselization.directLimitEquiv`.
+ClassicalAdicEtaleCohomology §5.3; Mathlib `Algebra.IsTranscendentalSeparable`,
+`Algebra.IsSeparablyGenerated`; Tau Ceti `TauCeti.Henselization.directLimitEquiv`.
 
 ## Layer 9: henselian rationality of immediate function fields
 
@@ -1330,7 +1372,8 @@ discrete valuation of characteristic `0`). If `K` is henselian and `F/K` is a se
 of `K̂/K`, then `F ⊆ K(T)ʰ` for every separating transcendence basis `T` (K19 Theorem 2.3), by §4.1
 applied to the henselian `K(T)ʰ ⊆ K̂`.
 
-*Needs:* §§1.4, 2.2–2.3, 4.1; AxKochenErshov §5.6; LocalFieldsRamificationPartII §§1.3, 2.8.
+*Needs:* §§1.4, 2.2–2.3, 4.1; AxKochenErshov §5.6; LocalFieldsRamificationPartII §§1.3, 2.8; Mathlib
+`Algebra.IsSeparablyGenerated`.
 
 **Checks.**
 - `F = K(x)` itself is henselian rational with `T = {x}`; for residue characteristic `0` any
@@ -1365,7 +1408,8 @@ function field of transcendence degree one admitting no valuation-preserving emb
 maximality, as K19 §5.2 explains).
 
 *Needs:* §§3.2–3.4, 4.1, 5.1, 5.6, 6.1, 6.3; AxKochenErshov §§2.1–2.3; LocalFieldsRamificationPartII
-§§1.3, 2.4, 4.1; Mathlib Kummer theory; Tau Ceti `TauCeti.ArtinSchreier`.
+§§1.3, 2.4, 4.1; Mathlib Kummer theory, `Algebra.IsTranscendentalSeparable`; Tau Ceti
+`TauCeti.ArtinSchreier`.
 
 **Checks.**
 - The hypothesis "no embedding into `K̂`" separates the descent from §9.1: for `F ⊆ K̂` separable,
@@ -1394,9 +1438,18 @@ Route (K19 §5): height one by §9.2; finite height by decomposing the place int
 places, the middle one of height one, with §8.1; arbitrary height by descent to a subfield of finite
 transcendence degree over the prime field (finite height, LocalFieldsRamificationPartII §5.3);
 transcendence degree greater than one by induction inside `N`; existence of `N` from §6.6 and maximal
-immediate extensions (AxKochenErshov §2.3); Theorem 1.6 by passing to a separably tame hull (§6.6).
+immediate extensions (AxKochenErshov §2.3). For the third bullet (K19 §6), pass to `Kᵃ`, a tame field
+over which `F·Kᵃ` is an immediate function field: inside an algebraic closure `Fᵃ` of `F`, the value
+group of `F·Kᵃ` lies between `Γ̃_K` and `Γ̃_F`, which agree since `Γ_F/Γ_K` is torsion, and its residue
+field lies between the residue fields of `Kᵃ` and `Fᵃ`, both algebraic closures of `κ_K` since
+`κ_F/κ_K` is algebraic (AxKochenErshov Layer 1). The second bullet gives `x` with
+`F·Kᵃ ⊆ Kᵃ(x)ʰ`. Since `Kᵃ(x)ʰ = Kᵃ·K(x)ʰ` is the directed union of the `L(x)ʰ = L·K(x)ʰ` over finite
+`L/K` (LocalFieldsRamificationPartII §2.8 over `K(x)`), some finite `L` has `x ∈ F·L` and the finitely
+many generators of `F` in `L(x)ʰ`, so `F·L ⊆ L(x)ʰ` (K19 Proposition 5.8).
 
-*Needs:* §§6.1–6.6, 8.1–8.2, 9.1–9.2; AxKochenErshov §2.3; LocalFieldsRamificationPartII §§5.1, 5.3.
+*Needs:* §§6.1–6.6, 8.1–8.2, 9.1–9.2; AxKochenErshov Layer 1 and §2.3; LocalFieldsRamificationPartII
+§§2.8, 5.1, 5.3; Mathlib `Algebra.IsTranscendentalSeparable`; Tau Ceti
+`TauCeti.Henselization.directLimitEquiv` (for the descent).
 
 **Checks.**
 - In residue characteristic `0` every henselian field is tame and every `x ∈ F ∖ K` works (§9.1),
@@ -1414,8 +1467,9 @@ simple. Immediate function fields over `ℂ_p`: henselian rational of transcende
 
 ### Dependencies
 
-Layers 1–8; AxKochenErshov §§2.1–2.3, 5.6; LocalFieldsRamificationPartII §§1.3, 2.4, 2.8, 4.1, 5.1,
-5.3.
+Layers 1–8; AxKochenErshov Layer 1 and §§2.1–2.3, 5.6; LocalFieldsRamificationPartII §§1.3, 2.4, 2.8,
+4.1, 5.1, 5.3; Mathlib `Algebra.IsTranscendentalSeparable`, `Algebra.IsSeparablyGenerated`; Tau Ceti
+`TauCeti.Henselization.directLimitEquiv`.
 
 ## Layer 10: the defect and integral closures of valuation rings
 
@@ -1537,8 +1591,8 @@ the generalized stability theorem, the defect of subhenselian function fields an
 (Layer 8); henselian rationality (Layer 9); and the integral-closure and essential-finite-generation
 criteria (Layer 10).
 
-No roadmap on main or in an open pull request defines the invariants of Layer 0, the defect,
-defectless fields, distances, transcendence defect or standard valuation transcendence bases.
+No other roadmap defines the invariants of Layer 0, the defect, defectless fields, distances,
+transcendence defect or standard valuation transcendence bases.
 Several of them extend notions that roadmaps on main state in a special setting, and are compared
 with them above rather than requested from them: the initial index of `p`-valued fields
 (PadicallyClosedFields §0.3, compared in §0.2), the valuation bases of normed spaces
@@ -1600,6 +1654,9 @@ form in its own direction, and every user of the general forms is this roadmap o
 - Field theory: `AlgebraicClosure`, `separableClosure`, `PerfectClosure`, `IsPurelyInseparable`,
   `IsGalois`, `isCyclic_tfae` (Kummer theory), `Algebra.trdeg`, `AlgebraicIndependent`,
   `Module.Basis`, `Module.length`, `LowerSet`, `IsPGroup`, `Sylow`.
+- Separable and regular extensions (Conventions): `Algebra.IsTranscendentalSeparable`,
+  `Algebra.IsSeparablyGenerated`, `Algebra.isSeparable_iff_isTranscendentalSeparable_and_isAlgebraic`
+  (`Mathlib/FieldTheory/TranscendentalSeparable.lean`), `Algebra.IsSeparable`, `IsIntegrallyClosedIn`.
 
 ### From Tau Ceti
 

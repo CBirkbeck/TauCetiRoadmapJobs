@@ -506,7 +506,9 @@
       "target:1.6",
       "target:2.2",
       "roadmap:AxKochenErshov §2.3",
-      "roadmap:LocalFieldsRamificationPartII §1.3"
+      "roadmap:LocalFieldsRamificationPartII §1.3",
+      "mathlib:Algebra.IsTranscendentalSeparable",
+      "mathlib:IsIntegrallyClosedIn"
      ],
      "api": [
       {
@@ -545,7 +547,8 @@
       "target:2.3",
       "target:2.4",
       "roadmap:AxKochenErshov §2.3",
-      "mathlib:PerfectClosure"
+      "mathlib:PerfectClosure",
+      "mathlib:Algebra.IsTranscendentalSeparable"
      ],
      "api": [],
      "tests": [
@@ -669,7 +672,7 @@
      "id": "3.3",
      "kind": "theorem",
      "name": "immediate_iff_dist",
-     "statement": "L/K immediate, z ∈ L∖K ⇒ v(z−K) ⊆ Γ_K without maximum and v(z) < dist(z,K); unibranched prime-degree K(z)/K with v(z−K) without maximum is immediate, and y ∼_K z with K(y)/K immediate gives K(z)/K immediate; henselian K, L/K finite defectless ⇒ v(a−K) has a maximum; algebraically maximal K, z algebraic ⇒ maximum; polynomials of degree < p preserve ∼_K under immediacy (K henselian or y purely inseparable).",
+     "statement": "L/K immediate, z ∈ L∖K ⇒ v(z−K) ⊆ Γ_K without maximum and v(z) < dist(z,K); for unibranched prime-degree K(z)/K: v(z−K) without maximum gives K(z)/K immediate, and so does y ∼_K z with K(y)/K immediate; henselian K, L/K finite defectless ⇒ v(a−K) has a maximum; algebraically maximal K, z algebraic ⇒ maximum; polynomials of degree < p preserve ∼_K under immediacy (K henselian or y purely inseparable).",
      "hypotheses": [],
      "locator": {
       "source": "K10a",
@@ -691,6 +694,11 @@
        "name": "Q7",
        "kind": "non-example",
        "statement": "√2 ∈ ℚʰ at 7: v(z−ℚ) = ℤ without maximum, but ℚ(√2)/ℚ is not unibranched and not a defect extension"
+      },
+      {
+       "name": "prime_degree_needed",
+       "kind": "non-example",
+       "statement": "perfect hull K of k(t), y = ϑ with ϑᵖ−ϑ = 1/t, z = ϑ + t^{1/ℓ} (ℓ ≠ p prime): y ∼_K z and K(y)/K immediate, but [K(z):K] = pℓ and 1/ℓ ∈ Γ_{K(z)} ∖ ℤ[1/p], so K(z)/K is not immediate"
       }
      ]
     },
@@ -911,7 +919,7 @@
      ],
      "locator": {
       "source": "K10a",
-      "where": "Theorem 1.2, Theorem 1.11, Lemmas 4.8, 4.10, 4.15, 4.16, Proposition 4.14; K19c Lemma 3.1, Example 2.2; KR23 Theorem 1.12"
+      "where": "Theorem 1.2, Theorem 1.11, Lemmas 4.8, 4.10, 4.15, 4.16, Proposition 4.14, Examples 4.17, 4.20; K19c Lemma 3.1, Example 2.2; KR23 Theorem 1.12"
      },
      "prerequisites": [
       "target:1.2",
@@ -934,6 +942,11 @@
        "name": "both_needed",
        "kind": "non-example",
        "statement": "algebraically maximal not inseparably defectless (K11 Theorem 3.26) is not defectless; 𝔽_p(t) inseparably defectless not henselian"
+      },
+      {
+       "name": "finiteness_needed",
+       "kind": "non-example",
+       "statement": "the perfect hull of k(t)ʰ is an infinite extension of the separable-algebraically maximal k(t)ʰ with defectless finite subextensions and an independent AS defect extension by Xᵖ−X−1/t (K10a Example 4.17 via §3.5); K10a Example 4.20: an infinite algebraic extension of k(t) that is not inseparably defectless"
       }
      ]
     },
@@ -951,7 +964,8 @@
       "target:1.4",
       "target:2.3",
       "target:4.1",
-      "target:5.3"
+      "target:5.3",
+      "mathlib:Algebra.IsTranscendentalSeparable"
      ],
      "api": [],
      "tests": [
@@ -1008,7 +1022,7 @@
      ],
      "locator": {
       "source": "CKR",
-      "where": "Theorems 1.1, 1.2, 1.4, §4"
+      "where": "Theorems 1.1, 1.2, 1.4, §§4.1–4.4"
      },
      "prerequisites": [
       "target:5.1",
@@ -1043,7 +1057,7 @@
      "hypotheses": [],
      "locator": {
       "source": "K16",
-      "where": "§2.3, Lemma 2.17; K10a §2.1; KR23 §1; K19 §1.1"
+      "where": "§2.3, Lemmas 2.17, 2.19; K10a §2.1; KR23 §1; K19 §1.1"
      },
      "prerequisites": [
       "target:1.1",
@@ -1482,7 +1496,9 @@
       "target:8.2",
       "target:8.3",
       "roadmap:LocalFieldsRamificationPartII §2.1",
-      "roadmap:LocalFieldsRamificationPartII §2.3"
+      "roadmap:LocalFieldsRamificationPartII §2.3",
+      "mathlib:Algebra.IsTranscendentalSeparable",
+      "mathlib:Algebra.IsSeparablyGenerated"
      ],
      "api": [],
      "tests": [
@@ -1521,7 +1537,8 @@
       "target:4.1",
       "roadmap:AxKochenErshov §5.6",
       "roadmap:LocalFieldsRamificationPartII §1.3",
-      "roadmap:LocalFieldsRamificationPartII §2.8"
+      "roadmap:LocalFieldsRamificationPartII §2.8",
+      "mathlib:Algebra.IsSeparablyGenerated"
      ],
      "api": [],
      "tests": [
@@ -1560,7 +1577,8 @@
       "roadmap:LocalFieldsRamificationPartII §2.4",
       "roadmap:LocalFieldsRamificationPartII §4.1",
       "mathlib:isCyclic_tfae",
-      "tauceti:TauCeti.ArtinSchreier.isGalois"
+      "tauceti:TauCeti.ArtinSchreier.isGalois",
+      "mathlib:Algebra.IsTranscendentalSeparable"
      ],
      "api": [],
      "tests": [
@@ -1579,7 +1597,7 @@
      "hypotheses": [],
      "locator": {
       "source": "K19",
-      "where": "Theorems 1.2, 1.3, 1.6, Proposition 1.5, §5; KK09 Theorem 3.8"
+      "where": "Theorems 1.2, 1.3, 1.6, Proposition 1.5, §5, Proposition 5.8, §6; KK09 Theorem 3.8"
      },
      "prerequisites": [
       "target:6.1",
@@ -1590,7 +1608,11 @@
       "target:9.2",
       "roadmap:AxKochenErshov §2.3",
       "roadmap:LocalFieldsRamificationPartII §5.1",
-      "roadmap:LocalFieldsRamificationPartII §5.3"
+      "roadmap:LocalFieldsRamificationPartII §5.3",
+      "roadmap:AxKochenErshov Layer 1",
+      "roadmap:LocalFieldsRamificationPartII §2.8",
+      "mathlib:Algebra.IsTranscendentalSeparable",
+      "tauceti:TauCeti.Henselization.directLimitEquiv"
      ],
      "api": [],
      "tests": [
