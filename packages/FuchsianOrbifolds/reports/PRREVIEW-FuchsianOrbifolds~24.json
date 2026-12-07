@@ -1,0 +1,16 @@
+{
+ "review": {
+  "status": "accepted",
+  "reviewer": "independent-review-PRREVIEW-FuchsianOrbifolds~24",
+  "head": "4e1efbc960db4455e3f537b2b53507efc9fcfa45",
+  "pr": 4172,
+  "folder": "FuchsianOrbifolds",
+  "date": "2026-12-07",
+  "findings": 0,
+  "blocking": 0,
+  "corrections": 0,
+  "format_notes": 1,
+  "notes": "review of the change against main: 9 changed lines since f141f54. Checked the one changed paragraph (Layer 2 Dependencies) against sections 3.1, 3.2, 3.4 and Convention 6 and against 23 pinned Tau Ceti declarations and the imports of their files (no polygon file behind the cited cusp notions; no section cycle); the affected passages (How to read the build, 2.2, 2.5, 2.6, Layer 3) read in full; seeded targets 2.6 and 3.4 fall in the affected text, their locators (Beardon, Katok, Stillwell, Diamond-Shurman) not readable, checked against the pin instead; the other sampled targets lie in untouched text. Automatic checks all passed; dependency check 0 problems; Suggested.lean unchanged and elaborates with eight sorry warnings only; merge base and head agree layer by layer; five other open pull requests carry the identical paragraph; the previous review had no finding. One format note (cusp orbits of 3.1 not named).",
+  "text": "b596bb0d3ee98959"
+ }
+}
