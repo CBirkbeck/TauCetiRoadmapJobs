@@ -1,0 +1,16 @@
+{
+ "review": {
+  "status": "needs_changes",
+  "reviewer": "independent-review-PRREVIEW-DiffeomorphismGroupsOfThreeManifolds~4",
+  "head": "4931d345b512f6f73042ebd16f049729f71ce89c",
+  "pr": 4019,
+  "folder": "DiffeomorphismGroupsOfThreeManifolds",
+  "date": "2026-12-07",
+  "findings": 5,
+  "blocking": 5,
+  "corrections": 4,
+  "format_notes": 1,
+  "notes": "Full review. Earlier findings: R01 (unowned singular Ricci flow theory) not repaired; R02 repaired in part; the rest repaired. Sample: all fifteen seeded targets read against Hatcher 1983, 1999, 2003, McCullough-Soma, HKMR, Bamler-Kleiner 2017, 2019, 2022, 2023, Kleiner-Lott, de Rham 1950, Milnor 1966 (about 105 locators); Freedman-Hass-Scott, Soma 2006, Dugundji, Hanner, Hirsch, Weil, Raghunathan, Grove-Karcher not readable legally. 31 Tau Ceti and Mathlib declarations resolved at the pins; 36 cross-roadmap citations resolved. Suggested.lean elaborates with twelve sorry warnings only; one-tactic probe closes none. Dependency check: 0 problems. Automatic checks: the letI rule set aside as a false positive; targeted build passes.",
+  "text": "d18b8a653be40c83"
+ }
+}
