@@ -1,0 +1,16 @@
+{
+ "review": {
+  "status": "accepted",
+  "reviewer": "independent-review-PRREVIEW-HypergeometricTermsAndCreativeTelescoping~3",
+  "head": "dbb285a492f44d67e415c71771bb7d514874e545",
+  "pr": 4337,
+  "folder": "HypergeometricTermsAndCreativeTelescoping",
+  "date": "2026-12-07",
+  "findings": 0,
+  "blocking": 0,
+  "corrections": 0,
+  "format_notes": 0,
+  "notes": "incremental re-review of 108 changed lines since 008fa3a. Checked: the four small corrections and two format notes of the previous review (all repaired); the two new Checks of 4.3 recomputed (C(n+k,k) relations on 260 points, the (n+k)! negative control at k = -n-1) and the new sentence of 5.5 (the extended (n+k)! has no reduced shift quotients); the four newly proved API lemmas and the import change by elaboration at the pins (no error, sorry the only warning, 45 admitted and 5 proved theorems); the changed Needs lines of 6.1 and 6.2; the citation of HadamardProductsAndDFiniteSeries 5.1 at its open head; the pull request text against the head; automatic checks all passed; depcheck 0 problems; no change outside the folder. No source text could be read legally (both books), so no locator was checked against its text; the change adds none.",
+  "text": "b6c33d946c868ef7"
+ }
+}
