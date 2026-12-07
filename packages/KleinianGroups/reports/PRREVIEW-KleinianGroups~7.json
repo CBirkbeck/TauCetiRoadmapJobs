@@ -1,0 +1,16 @@
+{
+ "review": {
+  "status": "accepted",
+  "reviewer": "independent-review-PRREVIEW-KleinianGroups~7",
+  "head": "5efe96efda8f45dcc9b75437b8751cf18b34cf94",
+  "pr": 4172,
+  "folder": "KleinianGroups",
+  "date": "2026-12-07",
+  "findings": 0,
+  "blocking": 0,
+  "corrections": 2,
+  "format_notes": 2,
+  "notes": "review of the change against main: 2 changed lines since f141f54. Checked the changed Layer 3 Dependencies line against AdelicAlgebraicGroups §3.4 at this head (discreteness of levelArithmetic, KleinianGroups outside its Needs), the affected passages citing that section (§3.2, Downstream consumers, overview, scope, contracts), the sampled target §3.2 with an adversarial row and a one-tactic probe, the headline values of §§3.3, 4.4, 4.6, 5.3 recomputed; dependency check 0 problems; Suggested.lean elaborates with 45 sorry warnings only; automatic checks all passed; previous review's C01 and N01 not repaired, raised as untouched-text remarks; one correction on the consumer note the change makes out of date.",
+  "text": "b596bb0d3ee98959"
+ }
+}
