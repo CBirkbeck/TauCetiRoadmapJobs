@@ -1,0 +1,16 @@
+{
+ "review": {
+  "status": "accepted",
+  "reviewer": "independent-review-PRREVIEW-SelmerLengthBoundsAndLocalLifting~16",
+  "head": "a7a9df2557fb0928ac5ad52b63116c73e407ce9c",
+  "pr": 4656,
+  "folder": "RiemannHypothesisForDirichletLFunctions/SelmerLengthBoundsAndLocalLifting",
+  "date": "2026-12-07",
+  "findings": 0,
+  "blocking": 0,
+  "corrections": 3,
+  "format_notes": 0,
+  "notes": "review of the change against main: 18 changed lines since ffd6ddd. Checked: all nine renumbered PadicPeriodRings citations resolved against that roadmap at this head and compared with the sections they replace at the merge base; the Tate-theoretic inputs of 4.9c/4.9d recomputed (adversarial table, 8 rows with values); the seeded sample falls in no changed or affected passage; previous review had no finding and its remarks concern text this head lacks; automatic checks all passed; dependency check 0 problems; Suggested.lean (unchanged, no declarations) elaborates with no output. Three small corrections: phi-1 surjectivity attributed to PadicPeriodRings sections that do not state it (owner NoncommutativeAndEquivariantIwasawa F.6); contract and Needs ranges disagree; no stated order against pull request #3027, which edits the same lines.",
+  "text": "7020f9d2ab32d4e3"
+ }
+}
