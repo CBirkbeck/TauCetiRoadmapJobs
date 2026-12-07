@@ -452,6 +452,6 @@ ElementarySubgroupsOfChevalleyGroups
 CerfTheory
 GraphsOfSpaces
 TanglesLongKnotsAndSatellites
-SkeinLasagnaModules
 GlNLinkHomologyFunctoriality
+SkeinLasagnaModules
 ConeComplexesAndSubdivisions
