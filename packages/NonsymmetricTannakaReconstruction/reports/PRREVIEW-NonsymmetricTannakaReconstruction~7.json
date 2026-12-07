@@ -1,0 +1,16 @@
+{
+ "review": {
+  "status": "needs_changes",
+  "reviewer": "independent-review-PRREVIEW-NonsymmetricTannakaReconstruction~7",
+  "head": "5fa8bf2363b58e746af4a78b8b6c7935c4a93bf1",
+  "pr": 3786,
+  "folder": "NonsymmetricTannakaReconstruction",
+  "date": "2026-12-07",
+  "findings": 2,
+  "blocking": 2,
+  "corrections": 2,
+  "format_notes": 3,
+  "notes": "Full review. Previous findings R01-R07 all repaired. Sample of 15 targets (0.1, 0.2, 1.0, 1.2, 1.4, 2.0, 2.3, 2.4, 2.5, 2.6, 4.4, 5.2, 6.2, 7.1, 7.2) checked: 34 locators read in EGNO, Hai (arXiv), Bichon (arXiv), Bichon-Dubois-Violette, Andruskiewitsch-Schneider, Joyal-Street, Deligne-Milne, Takeuchi; Bruguieres 1994 and Deligne 1990 not readable, Ulbrich, Schauenburg 1996 and Radford cited by locator only. Automatic checks all passed; dependency check 0 problems; Suggested.lean elaborates with sorry as the only warning. Instance probe at the pin: Linear k and MonoidalPreadditive on FGComoduleCat k H are absent (R01). R02: groupoid sentence without duals fails for Vec_M. One question for the author on Bruguieres's flatness statement.",
+  "text": "5dfaa4142f10da98"
+ }
+}
