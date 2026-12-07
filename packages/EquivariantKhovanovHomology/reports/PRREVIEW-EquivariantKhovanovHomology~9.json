@@ -1,0 +1,26 @@
+{
+ "review": {
+  "status": "accepted",
+  "reviewer": "independent-review-PRREVIEW-EquivariantKhovanovHomology~9",
+  "head": "f1c32b5ebfb993bedc2cb6ab0955019eeae5de4a",
+  "pr": 3774,
+  "folder": "EquivariantKhovanovHomology",
+  "date": "2026-12-07",
+  "findings": 0,
+  "blocking": 0,
+  "corrections": 2,
+  "format_notes": 3,
+  "notes": "Full review of a repaired head. The three findings of the previous review (mark slide of 3.4, s_max = s_min + 2 in characteristic two, split idempotents of 1.6) are repaired; its C01 on Lee's Definition 4.1 was mistaken (the definition exists). Seeded sample 1.4, 1.5, 1.6, 1.7, 2.2, 2.3, 2.5, 2.6, 3.2, 3.3, 4.1, 4.2, 6.2, 7.5, 7.6 recomputed, with the headline theorems and the changed sections 3.4, 5.2, 7.1. 56 source locators read in the cached texts of 10 sources (Lipshitz-Sarkar Proposition 2.6 among them); Lewark-Lobb and Lewark not opened. Cross-roadmap citations resolved on main and at the open heads of EquivariantGlNLinkHomology and GlNLinkHomologyFunctoriality. Automatic checks all passed; dependency check 0 problems; Suggested.lean elaborates with three sorry warnings only; one-tactic probe closes none of the three theorems; no binder lost.",
+  "text": "f285146abf3215ca",
+  "carried": {
+   "from": "f1c32b5ebfb993bedc2cb6ab0955019eeae5de4a",
+   "head": "e2af799d8d960054504f81659d8196086a8c3961",
+   "findings": 2,
+   "lines": 19,
+   "folders": [
+    "EquivariantKhovanovHomology"
+   ],
+   "corrections": true
+  }
+ }
+}
