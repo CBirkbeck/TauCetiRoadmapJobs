@@ -1,0 +1,16 @@
+{
+ "review": {
+  "status": "accepted",
+  "reviewer": "independent-review-PRREVIEW-ClusterAndSystematicSampling~1",
+  "head": "e0e26bca88c2387541651eaa77b6aa73e84b3c26",
+  "pr": 4373,
+  "folder": "ClusterAndSystematicSampling",
+  "date": "2026-12-07",
+  "findings": 0,
+  "blocking": 0,
+  "corrections": 1,
+  "format_notes": 3,
+  "notes": "Full review. All ten targets of the seeded sample (1.1-4.5), every Check and every example recomputed by exact rational enumeration with Lean's division conventions: all agree. Suggested.lean elaborates (sorry the only warning); one-tactic probe closes nothing; 14 library declarations opened at the pins; 5 cross-roadmap citations resolved; dependency check 0 problems; automatic checks all passed. Not verifiable: the 25 source locators (four chapters of Shalabh's lecture notes), which the sources service refused and no local copy holds, so wording and arrangement were not compared; flagged to the human reviewers with the scope question.",
+  "text": "a26bfb02637038d7"
+ }
+}
