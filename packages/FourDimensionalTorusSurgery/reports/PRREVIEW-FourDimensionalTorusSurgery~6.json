@@ -1,0 +1,16 @@
+{
+ "review": {
+  "status": "needs_changes",
+  "reviewer": "independent-review-PRREVIEW-FourDimensionalTorusSurgery~6",
+  "head": "23bc6cafb39a36bbf47cdbc71ba733e4d03fe77f",
+  "pr": 3780,
+  "folder": "FourDimensionalTorusSurgery",
+  "date": "2026-12-07",
+  "findings": 2,
+  "blocking": 2,
+  "corrections": 1,
+  "format_notes": 2,
+  "notes": "Full review. All five findings and seven corrections of the previous review are repaired at this head (one of its two format notes remains). Two new P2 findings, both in README 4.4: the displayed formula defining the signature of a manifold with boundary cups two absolute classes and so is not the intended form, and the route for Novikov additivity misstates the linear algebra. Seeded sample of 15 sections read; locators checked against the arXiv texts of Auroux-Donaldson-Katzarkov, Baldridge-Kirk and Fintushel-Stern; Atiyah-Singer III and Gompf-Stipsicz could not be read legally. Suggested.lean elaborates with 21 sorry warnings and nothing else; one-tactic probe leaves all 21 open; dependency check reports 0 problems; no change outside the folder; all cross-roadmap citations and cited library declarations resolve.",
+  "text": "98af5963fbed20d9"
+ }
+}
