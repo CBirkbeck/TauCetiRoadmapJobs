@@ -1,0 +1,16 @@
+{
+ "review": {
+  "status": "needs_changes",
+  "reviewer": "independent-review-PRREVIEW-AInfCohomology~7",
+  "head": "34a16fd3b91acec7239f2081858bbbbafffeb253",
+  "pr": 4656,
+  "folder": "AInfCohomology",
+  "date": "2026-12-07",
+  "findings": 1,
+  "blocking": 1,
+  "corrections": 1,
+  "format_notes": 2,
+  "notes": "incremental re-review of 0 changed lines since a7a9df2: previous R01 (stale PadicPeriodRings section numbers in the supplier contract and at lines 506 and 508) is not repaired and is raised again; previous C01, N01, N02 carried. Checked this README's citations of PadicPeriodRings 4.1-4.3 against that roadmap's changed sections at this head (ideal-based A_cris equals the principal envelope, computed), the changed citation of AI.3.1 in GaloisActionOnEtaleCohomology, the BMS1 4.4 locator, the pull request's description; dependency check 0 problems; Suggested.lean elaborates with six sorry warnings only; automatic checks all passed.",
+  "text": "65094732847e088f"
+ }
+}
