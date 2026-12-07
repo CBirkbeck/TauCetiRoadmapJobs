@@ -1,0 +1,16 @@
+{
+ "review": {
+  "status": "accepted",
+  "reviewer": "independent-review-PRREVIEW-BeilinsonFlach~6",
+  "head": "912134653375b12b6cdbec1e23f6c9362d27806b",
+  "pr": 4458,
+  "folder": "BeilinsonFlach",
+  "date": "2026-12-07",
+  "findings": 0,
+  "blocking": 0,
+  "corrections": 1,
+  "format_notes": 1,
+  "notes": "incremental re-review of 18 changed lines since 2f85327. Checked: the previous report's two small corrections and two format notes (all repaired); the changed passages of sections 0.1, 2.1, 2.2, 3.1, 3.2 against KLZ15 Definition 4.5.2, Theorem 4.5.7, Corollary 6.5.7, Lemma 6.5.8, Theorem 6.5.9, KLZ17 Theorem 2.7.4 and LZ25 Proposition 3.5, with computed weights, U_p eigenvalues, depletion scalar and absolute values; the two new ModularCurves citations on main; the dependency check (0 problems); elaboration of Suggested.lean (clean, no declarations); the pull request's title and description against this head. One automatic form check (an HTML anchor before a reference entry) set aside as a false positive. One small correction (Suggested.lean docstring wording) and one format note, neither blocking.",
+  "text": "e5697549ef7f38e9"
+ }
+}
