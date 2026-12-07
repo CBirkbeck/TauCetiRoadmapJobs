@@ -1,0 +1,16 @@
+{
+ "review": {
+  "status": "accepted",
+  "reviewer": "independent-review-PRREVIEW-StableHomotopyKTheory~16",
+  "head": "1218a13878fadb4ff25ab4073eb996640a4be6af",
+  "pr": 4172,
+  "folder": "StableHomotopyKTheory",
+  "date": "2026-12-07",
+  "findings": 0,
+  "blocking": 0,
+  "corrections": 2,
+  "format_notes": 1,
+  "notes": "review of the change against main: 6 changed lines since f141f54. Checked: the comparison of the K-theory spectrum with the sequence of iterated realisations moves from 6.1 to 6.2. Nothing left in 6.1 uses 6.2: the component/K0 comparison rests on the presentation by 1- and 2-simplices (W IV Prop. 8.4) and the level-zero map on Remark 8.3.2. The moved statement keeps its content and agrees with W IV 8.5.4-8.5.5 (p. IV.69), whose Omega-spectrum conclusion rests on the delooping in 6.2. FinSet* computed at levels 0, 1 and 2, and the zero category. Record against the merge base: 7 layers, 0 headings removed or added, the statement kept within Layer 6. Every citation of 6.1 by another roadmap (GeneralAlgebraicKTheory at this head and at three open heads) still resolves. The description was read against the folder change: it lists this roadmap under new sections (small correction). The seeded sample lies in untouched, unaffected text and was not opened. Automatic checks passed; depcheck 51 roadmaps, 249 edges, 0 problems, with no UPWARD or CYCLE line. Suggested.lean is unchanged and elaborates with 11 sorry warnings only.",
+  "text": "b596bb0d3ee98959"
+ }
+}
