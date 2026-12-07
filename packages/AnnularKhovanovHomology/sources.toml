@@ -72,3 +72,229 @@ status = "certified"
 accessed = "2026-12-07"
 version_note = "arXiv v2"
 cited_for = ["5.1"]
+
+[[source]]
+id = "GrigsbyLicataWehrli2018"
+authors = "J. Elisenda Grigsby, Anthony M. Licata, Stephan M. Wehrli"
+title = "Annular Khovanov homology and knotted Schur-Weyl representations"
+year = 2015
+venue = "Compositio Math. 154 (2018) 459-502"
+doi = "10.1112/S0010437X17007540"
+arxiv = "1505.04386v1"
+locator_scheme = "theorem"
+locator = "Proposition 1"
+url = "https://arxiv.org/abs/1505.04386v1"
+fetched_from = "https://arxiv.org/pdf/1505.04386v1"
+fetched_at = "2026-12-07T07:27:09Z"
+sha256 = "5595265e1ee321c40b64b7cb9357fb9d02944cf49ecc8202068588e815745d66"
+licence_class = "open-repository"
+status = "certified"
+accessed = "2026-12-07"
+version_note = "arXiv v1"
+cited_for = ["4.2"]
+
+[[source]]
+id = "Roberts2013"
+authors = "Lawrence P. Roberts"
+title = "On knot Floer homology in double branched covers"
+year = 2007
+venue = "Geom. Topol. 17 (2013) 413-467"
+doi = "10.2140/gt.2013.17.413"
+arxiv = "0706.0741v2"
+locator_scheme = "theorem"
+locator = "Lemma 1"
+url = "https://arxiv.org/abs/0706.0741v2"
+fetched_from = "https://arxiv.org/pdf/0706.0741v2"
+fetched_at = "2026-12-07T07:27:16Z"
+sha256 = "68018ae5128e802460644ccc892d056d4651c836febcbfcab0d18a8cf7327f06"
+licence_class = "open-repository"
+status = "certified"
+accessed = "2026-12-07"
+version_note = "arXiv v2"
+cited_for = ["3.7"]
+
+[[source]]
+id = "AsaedaPrzytyckiSikora2004"
+authors = "Marta M. Asaeda, Jozef H. Przytycki, Adam S. Sikora"
+title = "Categorification of the Kauffman bracket skein module of I-bundles over surfaces"
+year = 2004
+venue = "Algebr. Geom. Topol. 4 (2004) 1177-1210"
+doi = "10.2140/agt.2004.4.1177"
+arxiv = "math/0409414v2"
+locator_scheme = "theorem"
+locator = "Theorem 6.2"
+url = "https://arxiv.org/abs/math/0409414v2"
+fetched_from = "https://arxiv.org/pdf/math/0409414v2"
+fetched_at = "2026-12-07T07:27:22Z"
+sha256 = "00aed643a7bd68b4ae3163c81e14ea8d76d99b6eb97bca127da6d514ed9e2503"
+licence_class = "open-repository"
+status = "certified"
+accessed = "2026-12-07"
+version_note = "arXiv v2"
+cited_for = ["6.3"]
+
+[[source]]
+id = "Przytycki1999"
+authors = "Jozef H. Przytycki"
+title = "Fundamentals of Kauffman bracket skein modules"
+year = 1998
+arxiv = "math/9809113v1"
+locator_scheme = "theorem"
+locator = "Theorem 2.3"
+url = "https://arxiv.org/abs/math/9809113v1"
+fetched_from = "https://arxiv.org/pdf/math/9809113v1"
+fetched_at = "2026-12-07T07:27:27Z"
+sha256 = "c597634aae513885401fafa1b46aefc65f6b44f2ab07e1063672a6f07c173eb9"
+licence_class = "open-repository"
+status = "certified"
+accessed = "2026-12-07"
+version_note = "arXiv v1"
+cited_for = ["3.7"]
+
+[[source]]
+id = "GrigsbyNi2014"
+authors = "J. Elisenda Grigsby, Yi Ni"
+title = "Sutured Khovanov homology distinguishes braids from other tangles"
+year = 2013
+arxiv = "1305.2183v2"
+locator_scheme = "theorem"
+locator = "Proposition 2.4"
+url = "https://arxiv.org/abs/1305.2183v2"
+fetched_from = "https://arxiv.org/pdf/1305.2183v2"
+fetched_at = "2026-12-07T07:27:33Z"
+sha256 = "48c9efda75afd70d7e7509c3d7ac7b7bef1221a344ac6842725b4114fb08c0bb"
+licence_class = "open-repository"
+status = "certified"
+accessed = "2026-12-07"
+version_note = "arXiv v2"
+cited_for = ["3.8"]
+
+[[source]]
+id = "KhovanovSeidel2002"
+authors = "Mikhail Khovanov, Paul Seidel"
+title = "Quivers, Floer cohomology, and braid group actions"
+year = 2000
+venue = "J. Amer. Math. Soc. 15 (2002), no. 1, 203--271 (electronic)"
+arxiv = "math/0006056v2"
+locator_scheme = "theorem"
+locator = "Section 1b"
+url = "https://arxiv.org/abs/math/0006056v2"
+fetched_from = "https://arxiv.org/pdf/math/0006056v2"
+fetched_at = "2026-12-07T07:27:41Z"
+sha256 = "34e747083f6229d6e53049ab2107d01e1b554459ed9a528bf021163ffcd6957d"
+licence_class = "open-repository"
+status = "certified"
+accessed = "2026-12-07"
+version_note = "arXiv v2"
+cited_for = ["5.6"]
+
+[[source]]
+id = "AurouxGrigsbyWehrli2015"
+authors = "Denis Auroux, J. Elisenda Grigsby, Stephan M. Wehrli"
+title = "Sutured Khovanov homology, Hochschild homology, and the Ozsvath-Szabo spectral sequence"
+year = 2013
+venue = "Trans. Amer. Math. Soc. 367 (2015), 7103-7131"
+arxiv = "1303.1986v1"
+locator_scheme = "theorem"
+locator = "Theorem 5.1"
+url = "https://arxiv.org/abs/1303.1986v1"
+fetched_from = "https://arxiv.org/pdf/1303.1986v1"
+fetched_at = "2026-12-07T07:27:45Z"
+sha256 = "475223b97866b34cea7f4437b0506f0f01c0519716cf1217a2e08d875afae9bd"
+licence_class = "open-repository"
+status = "certified"
+accessed = "2026-12-07"
+version_note = "arXiv v1"
+cited_for = ["5.6"]
+
+[[source]]
+id = "Willis2021"
+authors = "Michael Willis"
+title = "Khovanov homology for links in $\\#^r(S^2\\times S^1)$"
+year = 2018
+arxiv = "1812.06584v2"
+locator_scheme = "theorem"
+locator = "Theorem 1.1"
+url = "https://arxiv.org/abs/1812.06584v2"
+fetched_from = "https://arxiv.org/pdf/1812.06584v2"
+fetched_at = "2026-12-07T07:27:53Z"
+sha256 = "fa722e1f1f3082fa08333b324d8ace3f2022647523f0f8e228047d8d987c24bb"
+licence_class = "open-repository"
+status = "certified"
+accessed = "2026-12-07"
+version_note = "arXiv v2"
+cited_for = ["7.4"]
+
+[[source]]
+id = "QueffelecWedrich2021"
+authors = "Hoel Queffelec, Paul Wedrich"
+title = "Khovanov homology and categorification of skein modules"
+year = 2018
+arxiv = "1806.03416v1"
+locator_scheme = "theorem"
+locator = "Lemma 4.2"
+url = "https://arxiv.org/abs/1806.03416v1"
+fetched_from = "https://arxiv.org/pdf/1806.03416v1"
+fetched_at = "2026-12-07T07:27:59Z"
+sha256 = "0dc394940d355d2e24509ecca480bed62fe5e782a21b2c30848e574c8f530f27"
+licence_class = "open-repository"
+status = "certified"
+accessed = "2026-12-07"
+version_note = "arXiv v1"
+cited_for = ["6.4"]
+
+[[source]]
+id = "Rozansky2010"
+authors = "Lev Rozansky"
+title = "A categorification of the stable SU(2) Witten-Reshetikhin-Turaev invariant of links in S2 x S1"
+year = 2010
+arxiv = "1011.1958v1"
+locator_scheme = "theorem"
+locator = "Theorem 6.3"
+url = "https://arxiv.org/abs/1011.1958v1"
+fetched_from = "https://arxiv.org/pdf/1011.1958v1"
+fetched_at = "2026-12-07T07:28:06Z"
+sha256 = "d55714efd89d7107d54ff0afaf6dab1457df859d4698a979819bea95f82eca5f"
+licence_class = "open-repository"
+status = "certified"
+accessed = "2026-12-07"
+version_note = "arXiv v1"
+cited_for = ["7.3"]
+
+[[source]]
+id = "Rozansky2014"
+authors = "Lev Rozansky"
+title = "An infinite torus braid yields a categorified Jones-Wenzl projector"
+year = 2010
+arxiv = "1005.3266v1"
+locator_scheme = "section"
+locator = "Section 2.2.3"
+url = "https://arxiv.org/abs/1005.3266v1"
+fetched_from = "https://arxiv.org/pdf/1005.3266v1"
+fetched_at = "2026-12-07T07:56:58Z"
+sha256 = "9bf4ca4d8f6dc96d9fba1b201c62dab2e030dd90e8fb0c59418f86bbc653c9c3"
+licence_class = "open-repository"
+status = "certified"
+accessed = "2026-12-07"
+version_note = "arXiv v1"
+cited_for = ["7.2"]
+
+[[source]]
+id = "BeliakovaHogancampPutyraWehrli2023"
+authors = "Anna Beliakova, Matthew Hogancamp, Krzysztof Karol Putyra, Stephan Martin Wehrli"
+title = "On the functoriality of sl(2) tangle homology"
+year = 2019
+venue = "Algebr. Geom. Topol. 23 (2023) 1303-1361"
+doi = "10.2140/agt.2023.23.1303"
+arxiv = "1903.12194v2"
+locator_scheme = "theorem"
+locator = "Theorem A"
+url = "https://arxiv.org/abs/1903.12194v2"
+fetched_from = "https://arxiv.org/pdf/1903.12194v2"
+fetched_at = "2026-12-07T07:57:04Z"
+sha256 = "114da7b52f5015ff7655f2ff7854518a5a915d59f66f6e362f9f0a5b7bcfb73c"
+licence_class = "open-repository"
+status = "certified"
+accessed = "2026-12-07"
+version_note = "arXiv v2"
+cited_for = ["5.8"]

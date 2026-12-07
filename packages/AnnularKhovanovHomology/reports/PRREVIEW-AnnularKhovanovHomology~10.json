@@ -1,0 +1,16 @@
+{
+ "review": {
+  "status": "needs_changes",
+  "reviewer": "independent-review-PRREVIEW-AnnularKhovanovHomology~10",
+  "head": "fc341e23e5eef2f255bb2b12b29c04b1004ae383",
+  "pr": 3778,
+  "folder": "AnnularKhovanovHomology",
+  "date": "2026-12-07",
+  "findings": 1,
+  "blocking": 1,
+  "corrections": 2,
+  "format_notes": 1,
+  "notes": "Full review. All remarks of the previous review are repaired. Seeded sample of 15 targets checked: 34 source locators read in 11 sources (arXiv versions); one finding, in 7.4 (handle slides attributed to Willis Theorems 1.1 and 3.9, which do not treat them). Adversarial table of 23 rows with computed values. Supplier sections resolved on main and at open heads; library declarations opened at the pins. Automatic checks all passed; dependency check 0 problems; Suggested.lean elaborates with two sorry warnings only; one-tactic probes close neither theorem. Morton (1986) not readable; locators of 5.3-5.4, 5.7-5.8, 7.1, 7.3 not reopened this round.",
+  "text": "8b9b19ba4dfbb216"
+ }
+}
