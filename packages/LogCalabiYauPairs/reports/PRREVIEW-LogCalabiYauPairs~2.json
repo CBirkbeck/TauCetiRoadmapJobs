@@ -1,0 +1,16 @@
+{
+ "review": {
+  "status": "accepted",
+  "reviewer": "independent-review-PRREVIEW-LogCalabiYauPairs~2",
+  "head": "b749460788c23e2273569b9cede58d38a1f9e777",
+  "pr": 4246,
+  "folder": "LogCalabiYauPairs",
+  "date": "2026-12-07",
+  "findings": 0,
+  "blocking": 0,
+  "corrections": 4,
+  "format_notes": 3,
+  "notes": "Full review of the repaired head. Earlier findings: R01 partly repaired (a Lean statement of the lattice theorem of 8.3 and the record of non-statable headlines are now in the README; no Suggested.lean was added, weighed as small correction C01 because the contributing guide permits embedded prototypes, and flagged to the human reviewers); C01-C04 and N01 repaired. Sample: the fifteen seeded sections and the four headline theorems recomputed; the ten lattice rows of 8.4 recomputed by script; 56 source locators read in 7 texts, including Hacking-Keel (unreadable last round); one wrong locator found (Merindol 4.6 for Theoreme 4.5 (1), C02). Not readable: Looijenga 1981 and 1982, Kollar-Mori, Demazure, Sakai. Automatic checks: one failed (the folder lacks Suggested.lean), real, not a false positive; dependency check 0 problems; no change outside the folder. Elaboration: the embedded Lean block elaborates as written and with a single import Mathlib, sorry the only warning; one-tactic probes do not close it; its evenness hypothesis is unused (C03).",
+  "text": "1741f09696b261c6"
+ }
+}
