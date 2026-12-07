@@ -1,0 +1,16 @@
+{
+ "review": {
+  "status": "accepted",
+  "reviewer": "independent-review-PRREVIEW-MotivesAndAlgebraicCycles~11",
+  "head": "c0e58fccb2ddcc94fa2f43c68cb553a5ee2004c6",
+  "pr": 4615,
+  "folder": "MotivesAndAlgebraicCycles",
+  "date": "2026-12-07",
+  "findings": 0,
+  "blocking": 0,
+  "corrections": 6,
+  "format_notes": 2,
+  "notes": "review of the change against main: 77 changed lines since f737d3c. Checked: the five added or rewritten passages (0.5a semi-purity, restriction isomorphism, supported fundamental class and duality with supports; 2.6 Betti cycle class and its Poincare-dual comparison with its Check; the rewritten degree-2p argument of 7.1a; the new supplier paragraph; one new reference), each computed on instances (nodal cubic in P^2, a point, a codimension-zero component, B = T as negative control); the seven newly cited supplier sections resolved on main; of the seeded sample only 7.1a lies in changed text, its Arapura-Kang locators read at the text; dependency check 0 problems, no UPWARD or CYCLE; automatic checks all passed; Suggested.lean unchanged and elaborates with four sorry warnings only; no file changed outside the folder. The cited Lean repository could not be read through the sources service (left to the human reviewers). Previous review had no findings.",
+  "text": "1759c9c2cfb3eecb"
+ }
+}
