@@ -1,0 +1,16 @@
+{
+ "review": {
+  "status": "accepted",
+  "reviewer": "independent-review-PRREVIEW-SchemeAndStackFoundations~113",
+  "head": "1218a13878fadb4ff25ab4073eb996640a4be6af",
+  "pr": 4172,
+  "folder": "SchemeAndStackFoundations",
+  "date": "2026-12-07",
+  "findings": 0,
+  "blocking": 0,
+  "corrections": 2,
+  "format_notes": 0,
+  "notes": "review of the change against main: 53 changed lines since f141f54; checked every edited passage (0.14 Needs, the moved sentences of 1.7 and 2.18, the split of 5.2 into surjectivity and new 5.13, 5.5 alias and Needs, build guide) against Stacks 02TX, 02TY, 09XI, 09XK, 09ZL, 0H74, 07M7, 03BU-03BZ, 03H4, 03H5, 0D67, 0D6C; sampled targets 1.7 and 5.13 verified, the other sampled targets lie in untouched text; README Needs graph has 4 section cycles at the base and none at the head; dependency check 0 problems; elaboration of the unchanged Suggested.lean clean (sorry warnings only); all automatic checks passed; Fulton 1998 not readable; two small corrections: a VirtualFundamentalClassPartII citation still at 5.2, and the supplier-contract range 5.2-5.5 omits 5.13",
+  "text": "999c767e243cb54a"
+ }
+}
