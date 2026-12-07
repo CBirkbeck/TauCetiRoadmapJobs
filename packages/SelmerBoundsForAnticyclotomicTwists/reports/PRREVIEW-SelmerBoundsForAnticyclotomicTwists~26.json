@@ -1,0 +1,16 @@
+{
+ "review": {
+  "status": "accepted",
+  "reviewer": "independent-review-PRREVIEW-SelmerBoundsForAnticyclotomicTwists~26",
+  "head": "803f4cc6e124c8af00f8f2d700d3b9bd89753341",
+  "pr": 3533,
+  "folder": "ShortGRH/SelmerBoundsForAnticyclotomicTwists",
+  "date": "2026-12-07",
+  "findings": 0,
+  "blocking": 0,
+  "corrections": 0,
+  "format_notes": 4,
+  "notes": "incremental re-review of 0 changed lines since 67bfd4d; checked: the title and description (as far as quoted) against this head and the folder's change against main (no section, declaration or supplier roadmap removed or added; the counts 25 roadmaps and 29 statements of the restored Layer 7 of CrystallineRepresentationsAndKisinModules recomputed); every supplier section this roadmap cites in the roadmaps changed since 67bfd4d re-resolved at this head; three Mathlib declarations at the pin; dependency check 0 problems; Suggested.lean elaborates with no output; worker's automatic checks all passed; previous report had no finding, its three format notes are carried and one is new; the seeded sample falls in no changed passage; one question to the author on the unquoted remainder of the description.",
+  "text": "2ebaf44064debb67"
+ }
+}
