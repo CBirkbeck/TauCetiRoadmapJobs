@@ -1,0 +1,131 @@
+schema = "tauceti-roadmap-sources/v1"
+roadmap = "GenusOneCurvesAndJacobians"
+
+[[source]]
+id = "Fi5I"
+authors = "Tom Fisher"
+title = "Invariant theory for the elliptic normal quintic, I. Twists of X(5)"
+year = 2011
+arxiv = "1110.3520v1"
+locator_scheme = "theorem"
+locator = "Theorem 6.1"
+url = "https://arxiv.org/abs/1110.3520v1"
+fetched_from = "https://arxiv.org/pdf/1110.3520v1"
+fetched_at = "2026-12-07T03:09:13Z"
+sha256 = "eaae1db13656f6ab321d3115d7aa817e0d8620246030b0debea1db49a71f09c8"
+licence_class = "open-repository"
+status = "certified"
+accessed = "2026-12-07"
+version_note = "arXiv v1"
+cited_for = ["4.3"]
+
+[[source]]
+id = "CFS"
+authors = "John Cremona, Tom Fisher, Michael Stoll"
+title = "Minimisation and reduction of 2-, 3- and 4-coverings of elliptic curves"
+year = 2009
+doi = "10.2140/ant.2010.4.763"
+arxiv = "0908.1741v1"
+locator_scheme = "theorem"
+locator = "Proposition 5.6"
+url = "https://arxiv.org/abs/0908.1741v1"
+fetched_from = "https://arxiv.org/pdf/0908.1741v1"
+fetched_at = "2026-12-07T03:09:20Z"
+sha256 = "29248b806da3b4aacefecf8a4744905ed041afd27f13efc222435dee00a18126"
+licence_class = "open-repository"
+status = "certified"
+accessed = "2026-12-07"
+version_note = "arXiv v1"
+cited_for = ["7.2"]
+
+[[source]]
+id = "Fi5m"
+authors = "Tom Fisher"
+title = "Minimisation and reduction of 5-coverings of elliptic curves"
+year = 2011
+arxiv = "1112.5131v1"
+locator_scheme = "theorem"
+locator = "Theorem 7.7"
+url = "https://arxiv.org/abs/1112.5131v1"
+fetched_from = "https://arxiv.org/pdf/1112.5131v1"
+fetched_at = "2026-12-07T03:09:25Z"
+sha256 = "27a02e67b473af6d1bf1ea1ca34e6b44fb47495dd5f375b5459d20ed7b9082c3"
+licence_class = "open-repository"
+status = "certified"
+accessed = "2026-12-07"
+version_note = "arXiv v1"
+cited_for = ["7.2"]
+
+[[source]]
+id = "Fi"
+authors = "Tom Fisher"
+title = "The invariants of a genus one curve"
+year = 2006
+doi = "10.1112/plms/pdn021"
+arxiv = "math/0610318v1"
+locator_scheme = "theorem"
+locator = "Theorem 4.4"
+url = "https://arxiv.org/abs/math/0610318v1"
+fetched_from = "https://arxiv.org/pdf/math/0610318v1"
+fetched_at = "2026-12-07T03:09:41Z"
+sha256 = "079edca5b4cd470a15e837c234e3c56024913b802891c3a2b83e8bd5719cb774"
+licence_class = "open-repository"
+status = "certified"
+accessed = "2026-12-07"
+version_note = "arXiv v1"
+cited_for = ["1.1", "1.3"]
+
+[[source]]
+id = "FiH"
+authors = "Tom Fisher"
+title = "The Hessian of a genus one curve"
+year = 2006
+doi = "10.1112/plms/pdr039"
+arxiv = "math/0610403v2"
+locator_scheme = "theorem"
+locator = "Theorem 8.5"
+url = "https://arxiv.org/abs/math/0610403v2"
+fetched_from = "https://arxiv.org/pdf/math/0610403v2"
+fetched_at = "2026-12-07T03:09:47Z"
+sha256 = "815e55c4a67c36c27287672d979059194294b078fce6e220fd2b959c01caff64"
+licence_class = "open-repository"
+status = "certified"
+accessed = "2026-12-07"
+version_note = "arXiv v2"
+cited_for = ["3.2"]
+
+[[source]]
+id = "FiJ"
+authors = "Tom Fisher"
+title = "A formula for the Jacobian of a genus one curve of arbitrary degree"
+year = 2015
+venue = "Alg. Number Th. 12 (2018) 2123-2150"
+doi = "10.2140/ant.2018.12.2123"
+arxiv = "1510.04327v1"
+locator_scheme = "theorem"
+locator = "Theorem 1.2"
+url = "https://arxiv.org/abs/1510.04327v1"
+fetched_from = "https://arxiv.org/pdf/1510.04327v1"
+fetched_at = "2026-12-07T03:09:53Z"
+sha256 = "14d3a4552f37207282dbfbb491cc83b9ecb806feb9e864b197d3ef3ecb3ca251"
+licence_class = "open-repository"
+status = "certified"
+accessed = "2026-12-07"
+version_note = "arXiv v1"
+cited_for = ["2.7"]
+
+[[source]]
+id = "CF"
+authors = "John Cremona, Tom Fisher"
+title = "On the equivalence of binary quartics"
+year = 2009
+locator_scheme = "theorem"
+locator = "Lemma 5"
+url = "https://johncremona.github.io/papers/quartequiv.pdf"
+fetched_from = "https://johncremona.github.io/papers/quartequiv.pdf"
+fetched_at = "2026-12-07T03:10:01Z"
+sha256 = "22df2eb97dbf5ec3bde0177ce154e5a2f7f1b9ec9743fac425f9c417604cfcce"
+licence_class = "author-page"
+status = "certified"
+accessed = "2026-12-07"
+cited_for = ["3.4", "4.3"]
