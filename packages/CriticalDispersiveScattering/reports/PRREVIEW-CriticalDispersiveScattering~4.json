@@ -1,0 +1,16 @@
+{
+ "review": {
+  "status": "accepted",
+  "reviewer": "independent-review-PRREVIEW-CriticalDispersiveScattering~4",
+  "head": "d6f5de42101e6daf0472c2eaec0d678201780300",
+  "pr": 4273,
+  "folder": "CriticalDispersiveScattering",
+  "date": "2026-12-07",
+  "findings": 0,
+  "blocking": 0,
+  "corrections": 2,
+  "format_notes": 1,
+  "notes": "review of the change against main: 481 changed lines since 4e52c0e. Checked: every statement of the new Layer 11 (sections 11.1-11.4) recomputed, with the adversarial table (14 rows with values); all 24 locators into Dodson read in arXiv:0910.2260v2 (the sampled target in the change is 11.2); supplier sections resolved on main (DispersiveHarmonicAnalysis 9.1-9.2, PDE 1.4, 2.3, 7.1, 7.2, 8.2, NonlinearSchrodingerEquations 1.2, 6.1, 6.3); the 10 layers of the merge base all kept; Suggested.lean elaborates with 14 sorry warnings only, the new theorem agrees with 11.4 and is not closed by one tactic; dependency check 0 problems; no change outside the folder. The one automatic check that failed (TeX syntax) is a false positive in untouched text (a display in a code block). Two small corrections (a sentence about the source in 11.3; a missing case in the sextic route of 11.1) and one format note. For the humans: the sources manifest has no entry for Dodson's paper.",
+  "text": "6d697afa6851ed49"
+ }
+}
