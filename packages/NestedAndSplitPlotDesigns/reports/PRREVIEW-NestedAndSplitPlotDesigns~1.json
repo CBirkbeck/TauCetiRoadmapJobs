@@ -1,0 +1,16 @@
+{
+ "review": {
+  "status": "accepted",
+  "reviewer": "independent-review-PRREVIEW-NestedAndSplitPlotDesigns~1",
+  "head": "c84d8cd1fc53671b8999e78a7528b3e14819ee92",
+  "pr": 4389,
+  "folder": "NestedAndSplitPlotDesigns",
+  "date": "2026-12-07",
+  "findings": 0,
+  "blocking": 0,
+  "corrections": 2,
+  "format_notes": 3,
+  "notes": "Full review. All nine statements recomputed in exact rational arithmetic on the literal definitions (9 split-plot layouts, 6 nested layouts, 25 unbalanced nestings, Huynh-Feldt and AR(1) covariances); Suggested.lean elaborates with sorry as the only warning and no theorem closes under a one-tactic probe; 23 Mathlib and 8 Tau Ceti declarations opened at the pins; supplier citations resolved on main and at the open heads of TwoWayAnovaAndBalancedDesigns and RandomEffectsAndVarianceComponents; dependency check clean; automatic checks all passed. Seeded source sample: only the Bilodeau locator (3.3) could be verified; Oehlert's text could not be read legally (requested from the operator), so the Oehlert locators of all nine sampled targets, the wording and the arrangement are reported as not verifiable and flagged to the human reviewers.",
+  "text": "1553e6024e01db1f"
+ }
+}
