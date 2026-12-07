@@ -1,0 +1,16 @@
+{
+ "review": {
+  "status": "needs_changes",
+  "reviewer": "independent-review-PRREVIEW-LocalizationOfDGCategories~6",
+  "head": "bc1fd441c48e527801d0a27031cd0c1021b9e5d5",
+  "pr": 3788,
+  "folder": "LocalizationOfDGCategories",
+  "date": "2026-12-07",
+  "findings": 3,
+  "blocking": 3,
+  "corrections": 2,
+  "format_notes": 1,
+  "notes": "Full review. Earlier findings R01-R04, corrections C01-C09 and notes N01-N03 all repaired. Seeded sample of 15 sections checked: 41 locators read in BCL, Toen, Drinfeld, Balmer (author's page), Pauksztello, Nicolas-Saorin, plus Keller for 6.6; Hovey not readable legally. Adversarial pass with computed values on every sampled target and headline; new findings in Layer 6: delta-degree ill-defined under Convention 7 (P1), 6.6 false without flatness over a general ring (P2), formality headline statable but absent from Suggested.lean (P2, scratch statement elaborates). Automatic checks all passed; dependency check 0 problems; Suggested.lean elaborates with sorry warnings only; one-tactic probes close nothing. E5:abstract.6 of EnhancedDerivedSheaves exists only in open pull request 3923 (small correction).",
+  "text": "46955d17328cada6"
+ }
+}
