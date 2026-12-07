@@ -2,7 +2,7 @@
 
 Reviewers, red-team passes and errata jobs record every mistake they find in a source while checking a roadmap's locators: misprints (slips whose intended meaning is clear), errors (a false statement or proof step) and gaps (a step the source does not justify), each with the roadmap, the board pull request or errata job and the head that reported it. Collected by the board sync from the `## Source issues` sections of review, red-team and errata comments; the data is in `errata/source-issues.json`.
 
-14851 mistakes recorded on the board: 8378 misprints, 3895 errors, 2078 gaps, 500 unparsed bullets.
+14852 mistakes recorded on the board: 8378 misprints, 3896 errors, 2078 gaps, 500 unparsed bullets.
 Errata jobs have read the cited sources of 60 roadmaps; in those of 2 they found no mistake.
 The explorer's register (to 2026-10-21) holds 15335 more, kept in `errata/explorer/`: 1525 awaiting review, 13582 confirmed, 228 rejected.
 
@@ -11882,6 +11882,10 @@ The explorer's register (to 2026-10-21) holds 15335 more, kept in `errata/explor
 ## Kisin–Pappas, Integral models of Shimura varieties with parahoric level structure (arXiv:1512.01149)
 
 - **Error** at Lemma 4.4.8: the source says a polarization with positive multiplier descends to the twist of an abelian scheme by a torsor, with no condition at the real place; it should be that descent requires the torsor to have a real point, as Kisin–Shin–Zhu §5.12.4 does; twisting E² by Spec ℚ(i) gives an indefinite form; affects a stated result. Found by  (? at , 2026-10-23, backfill from earlier reviews (claude opus)).
+
+## KK09
+
+- **Error** at Proposition 2.16: the source says the source concludes equality of residue fields for a subfield separable-algebraically closed in a separably tame field; it should be assume the place nontrivial on the subfield, as its Proposition 2.14 does; affects a stated result. Found by DefectOfValuedFields (#26562 at b263675, 2026-12-07, claude fable).
 
 ## KL16
 
