@@ -1,0 +1,16 @@
+{
+ "review": {
+  "status": "accepted",
+  "reviewer": "independent-review-PRREVIEW-OneSidedPrimeSumBoundsAndAdmissibleData~22",
+  "head": "803f4cc6e124c8af00f8f2d700d3b9bd89753341",
+  "pr": 3533,
+  "folder": "ShortGRH/OneSidedPrimeSumBoundsAndAdmissibleData",
+  "date": "2026-12-07",
+  "findings": 0,
+  "blocking": 0,
+  "corrections": 0,
+  "format_notes": 6,
+  "notes": "incremental re-review of 4 changed lines since 619b15a: the one changed sentence of 0.2 (the repair of the previous C01) checked against 6.2 and the transform identity recomputed; the title and description checked against the folder's change from the merge base (row 6.2: ZerosOfLFunctions, 7.2 and 7.3 in the comparison layer, no heading or Lean declaration removed); the seeded sample falls in the change at 0.2 only, with no locator altered; automatic checks all passed, depcheck 0 problems, Suggested.lean elaborates with sorry the only warning; six format notes carried, none blocking.",
+  "text": "044e38096c2dc2d1"
+ }
+}
