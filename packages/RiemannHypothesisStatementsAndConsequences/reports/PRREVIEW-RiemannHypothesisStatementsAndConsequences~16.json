@@ -1,0 +1,16 @@
+{
+ "review": {
+  "status": "accepted",
+  "reviewer": "independent-review-PRREVIEW-RiemannHypothesisStatementsAndConsequences~16",
+  "head": "1218a13878fadb4ff25ab4073eb996640a4be6af",
+  "pr": 4172,
+  "folder": "RiemannHypothesisForDirichletLFunctions/RiemannHypothesisStatementsAndConsequences",
+  "date": "2026-12-07",
+  "findings": 0,
+  "blocking": 0,
+  "corrections": 1,
+  "format_notes": 1,
+  "notes": "review of the change against main: 8 changed lines since f141f54. Checked: the four citations of 11.1's Needs now attributed to LFunctions Layers 3, 4, 5 and 8, each resolved on main and at this head (including this pull request's own LFunctions revision); the Tau Ceti declarations on the changed lines opened at the pin and compared with 11.1's use of them; the cycle 8.4a -> 11.1 -> own Layer 8 that the merge-base reading made; no layer, item or Lean declaration removed; adversarial rows for the 11.1 comparisons (conductor one, chi_4, chi_5, the quartic character mod 5, the character mod 12 induced from mod 3); dependency check 0 problems; automatic checks all passed; Suggested.lean elaborates with 13 sorry warnings only. Of the seeded sample only 11.1 falls in the change (no source locators there). One untouched-text correction (dedekindZeta_logDeriv_eq declared nowhere) and one format note (namespace of a Tau Ceti name), neither blocking.",
+  "text": "999c767e243cb54a"
+ }
+}
