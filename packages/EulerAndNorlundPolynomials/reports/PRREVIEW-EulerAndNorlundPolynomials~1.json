@@ -1,0 +1,16 @@
+{
+ "review": {
+  "status": "needs_changes",
+  "reviewer": "independent-review-PRREVIEW-EulerAndNorlundPolynomials~1",
+  "head": "a5f2344b9a8177ad6b860213891968fa2bc0fa87",
+  "pr": 4359,
+  "folder": "EulerAndNorlundPolynomials",
+  "date": "2026-12-07",
+  "findings": 2,
+  "blocking": 2,
+  "corrections": 2,
+  "format_notes": 4,
+  "notes": "Full review. Every identity, definition and Check of Layers 1-7 recomputed in exact rational arithmetic (n up to 8-12, symbolic order and argument) and Layer 4 numerically; all hold. Seeded sample of 15 targets: 40 DLMF equations, 2 tables and 6 headings read at their locators and agree; Roman (22 locators) and Comtet (5) not readable legally, listed as not verifiable. 13 cross-roadmap citations resolved on main and at open heads; pinned Mathlib and Tau Ceti searched by object, no duplicate. Dependency check: 0 problems. Suggested.lean elaborates with 54 sorry warnings only; one-tactic probe closes none of the 54; scratch statements of the Dirichlet beta value and the harmonic-number value elaborate (R01). R02: proof route of the closed form of 5.2 fails as written (counter-model at n = 2). Automatic checks: four form checks failed, all real (import header, a section comment), raised as format notes; none set aside.",
+  "text": "69415d1df8db6b4b"
+ }
+}
