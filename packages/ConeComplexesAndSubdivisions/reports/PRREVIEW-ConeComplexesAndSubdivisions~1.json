@@ -1,0 +1,16 @@
+{
+ "review": {
+  "status": "accepted",
+  "reviewer": "independent-review-PRREVIEW-ConeComplexesAndSubdivisions~1",
+  "head": "23fc4cca08872fd1289d64cd79b3a4816a809b18",
+  "pr": 4702,
+  "folder": "ConeComplexesAndSubdivisions",
+  "date": "2026-12-07",
+  "findings": 0,
+  "blocking": 0,
+  "corrections": 3,
+  "format_notes": 1,
+  "notes": "Seeded sample of 15 targets (0.1, 1.3, 3.3, 4.1, 5.2, 6.2, 6.3, 7.1, 8.3, 9.2, 9.3, 9.4, 10.2, 11.1, 11.2) verified at their locators in ccuw2020, abramovich-temkin2019, danilov1978, hpps2021, alt2019, karu2000, abramovich-rojas1998, abramovich-karu2000, acp2015, amr1999, abramovich-quek2024, liu2021 (69 locators); kkms1973, fulton1993, cls2011 uncertified (paywalled). Adversarial table of 24 rows with computed values; four headline theorems all stated, none padding (one-tactic probe closes none). Automatic checks all passed; Suggested.lean elaborates with sorry only; #check pass over 20 declarations matches the README; depcheck 0 problems; no change outside the folder. Overlap checked against UnimodularTriangulationsAndKnudsenMumfordWaterman (open supplier), ScatteringDiagrams, ConvexAnalysisAndDuality, TopologicalCombinatorics, AnalyticToricGeometry(PartII), ConnectedLayerFamilies, IntegerHullsAndChvatalGomoryCuts: no shared object. Small corrections: misleading 3.2 Check example, Karu chapter attribution in 11.2, description Dependencies paragraph lacks its list. Human note: outside Resolution Lean project proves KMW for cone complexes (per UTKMW Scope).",
+  "text": "ed843083093454b0"
+ }
+}
