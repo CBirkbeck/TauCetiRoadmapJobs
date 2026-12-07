@@ -1,0 +1,16 @@
+{
+ "review": {
+  "status": "accepted",
+  "reviewer": "independent-review-PRREVIEW-ConvexityToric~30",
+  "head": "2279c5ebd74b8da72560b8d5d6ad089764da981b",
+  "pr": 4352,
+  "folder": "SymplecticGeometry/ConvexityToric",
+  "date": "2026-12-07",
+  "findings": 0,
+  "blocking": 0,
+  "corrections": 0,
+  "format_notes": 0,
+  "notes": "incremental re-review of 8 changed lines since cdf5b6b: the previous C01 (Lerman title) and N01 (kept anchors for three reworded headings) are both repaired; the three anchor lines were recomputed from the merge-base headings and agree; no statement, locator, Lean declaration, layer id or supplier changes; 3.3 fixed-point rows and trace recomputed; no change outside the pull request's own folders against main; elaboration of Suggested.lean exit 0 with sorry the only warning; dependency check 0 problems; the automatic scan's three anchor hits set aside as the prescribed kept-anchor form; description checked against the head, nothing to correct.",
+  "text": "1ed344e6a4f79bbe"
+ }
+}
