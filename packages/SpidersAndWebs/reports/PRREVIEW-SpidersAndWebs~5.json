@@ -1,0 +1,16 @@
+{
+ "review": {
+  "status": "needs_changes",
+  "reviewer": "independent-review-PRREVIEW-SpidersAndWebs~5",
+  "head": "a2362edf49b44d1ad6f29a52ab3c0bcc99b6f252",
+  "pr": 4036,
+  "folder": "SpidersAndWebs",
+  "date": "2026-12-07",
+  "findings": 1,
+  "blocking": 1,
+  "corrections": 4,
+  "format_notes": 1,
+  "notes": "Full review. Previous findings R01-R03 and corrections C01-C04, N01 all repaired at this head. Seeded sample (0.1, 0.3, 1.1, 1.2, 1.4, 2.2, 3.2, 3.3, 3.4, 4.1, 4.2, 6.2, 7.2, 7.3, 9.2) read at the locators in the arXiv versions of Elias, Cautis-Kamnitzer-Morrison, Tubbenhauer-Vaz-Wedrich, Sikora-Westbury, Kuperberg, Sartori-Tubbenhauer, Bodish-Elias-Rose-Tatham and Snyder-Tingley; supplier sections resolved on main and at the open head of QuantumGroupsAtRootsOfUnity. One finding (P2): Layer 8 at n = 1 compares Web(sp_2), circle -[2]_(q^2), with Rep_q(Sp_2) = Rep_q(SL_2) in the supplier's normalization, loop -[2]_q. Automatic checks all passed; dependency check 0 problems; Suggested.lean elaborates with sorry the only warning (four theorems), no binder lost. Not opened: Doty, Berenstein-Zwicknagl, Andersen-Stroppel-Tubbenhauer, Robert-Wagner.",
+  "text": "7caa7240da8e6688"
+ }
+}
