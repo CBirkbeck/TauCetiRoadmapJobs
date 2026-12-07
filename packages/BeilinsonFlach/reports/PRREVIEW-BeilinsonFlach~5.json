@@ -1,0 +1,16 @@
+{
+ "review": {
+  "status": "accepted",
+  "reviewer": "independent-review-PRREVIEW-BeilinsonFlach~5",
+  "head": "2f8532774759cb51355eb7d20450e13c084f1d71",
+  "pr": 4458,
+  "folder": "BeilinsonFlach",
+  "date": "2026-12-07",
+  "findings": 0,
+  "blocking": 0,
+  "corrections": 2,
+  "format_notes": 2,
+  "notes": "incremental re-review of 86 changed lines since b1a7249. Previous R01 repaired (TensorPower.symmetricTensors at the pin and AbelianSchemesAndArithmeticModuliPartII P0.1, P0.3, P0.5-P0.6 on main are cited); previous C01, C03, N01, N02 repaired, C02 partly (locus stated, caveat kept). Changed passages checked: section 0.1 repair, the improved-Eisenstein input of 2.1 and direct identity of 2.2 against KLZ15 Definition 4.5.2, Corollary 6.5.7, Lemma 6.5.8 and the newly cited LZ25 (arXiv:2501.11472v2) Propositions 3.3, 3.5, 3.13, Definition 3.8, Lemma 3.12, Appendix A; dyadic passages of 3.1-3.2 against KLZ17 Theorems 6.2.4, 6.3.4; 24 newly cited section ids in 9 roadmaps resolved. Two small corrections (the replacing series is p-ordinary only on j=k; KLZ15 Corollary 6.5.7 already states the pre-depletion identity) and two format notes. Automatic checks: one form hit (anchor before the LZ25 entry) set aside as a working link target; dependency check 0 problems; Suggested.lean elaborates with no warning and declares nothing. Title and description agree with the head. Side effect to report: fetching LZ25 through the sources service recorded an LZ25 entry in the board's sources.toml.",
+  "text": "27a7f24532143dd7"
+ }
+}

@@ -80,3 +80,23 @@ status = "certified"
 accessed = "2026-12-07"
 version_note = "arXiv v2"
 cited_for = ["3.3"]
+
+[[source]]
+id = "LZ25"
+authors = "David Loeffler, Sarah Livia Zerbes"
+title = "Poles of p-adic Asai L-functions and distinguished representations"
+year = 2025
+venue = "Int. Math. Res. Not., volume 2025, Issue 24, paper rnaf363"
+doi = "10.1093/imrn/rnaf363"
+arxiv = "2501.11472v2"
+locator_scheme = "theorem"
+locator = "Proposition 3.13"
+url = "https://arxiv.org/abs/2501.11472v2"
+fetched_from = "https://arxiv.org/pdf/2501.11472v2"
+fetched_at = "2026-12-07T21:05:49Z"
+sha256 = "12931f203f8e2d67ab4707563c3d3b835718f043068e9cb7e175da4b4fe34185"
+licence_class = "open-repository"
+status = "certified"
+accessed = "2026-12-07"
+version_note = "arXiv v2"
+cited_for = ["2.1"]
