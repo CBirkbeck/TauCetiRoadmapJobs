@@ -1,0 +1,16 @@
+{
+ "review": {
+  "status": "needs_changes",
+  "reviewer": "independent-review-PRREVIEW-TightBindingAlphaModel~2",
+  "head": "3639fa85046970e0bd4b30a8a23249b3ac39340f",
+  "pr": 4632,
+  "folder": "TightBindingAlphaModel",
+  "date": "2026-12-07",
+  "findings": 2,
+  "blocking": 2,
+  "corrections": 8,
+  "format_notes": 1,
+  "notes": "Full review. All six sampled targets recomputed by hand (values in the adversarial table); no target has a source locator and the two cited Phys. Rev. D articles could not be read legally, so no locator was checked against a text. Suggested.lean elaborates with 11 sorry warnings only; one-tactic probe on a copy of the file closed 5 of 11 statements; CM 0 = 1, the horizon-area identity without hypotheses, and Matrix.PosSemidef of the transfer matrix were proved on that copy. Suppliers read at their open heads (TightBindingAlphaModelDimensionlessConstants, HorizonThermodynamicsAndUnruh); dependency check 0 problems; automatic checks all passed. Scope (self-declared new framework, no published source, Research link: none found) flagged to the human reviewers.",
+  "text": "080e2a4cfb41e4fa"
+ }
+}
