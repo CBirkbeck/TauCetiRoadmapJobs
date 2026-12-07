@@ -19,3 +19,61 @@ status = "certified"
 accessed = "2026-12-07"
 version_note = "arXiv v3"
 cited_for = ["7.3", "Layer 8"]
+
+[[source]]
+id = "SartoriTubbenhauer"
+authors = "Antonio Sartori, Daniel Tubbenhauer"
+title = "Webs and $q$-Howe dualities in types $\\mathbf{B}\\mathbf{C}\\mathbf{D}$"
+year = 2017
+venue = "Trans. Amer. Math. Soc. 371 (2019), no. 10, 7387-7431"
+doi = "10.1090/tran/7583"
+arxiv = "1701.02932v2"
+locator_scheme = "theorem"
+locator = "Theorem B"
+url = "https://arxiv.org/abs/1701.02932v2"
+fetched_from = "https://arxiv.org/pdf/1701.02932v2"
+fetched_at = "2026-12-07T22:17:26Z"
+sha256 = "b047bb19fb0421b02f148609709fc2918fa65f8219cff2e73e1881bb79e75615"
+licence_class = "open-repository"
+status = "certified"
+accessed = "2026-12-07"
+version_note = "arXiv v2"
+cited_for = ["9.3"]
+
+[[source]]
+id = "CautisKamnitzerMorrison"
+authors = "Sabin Cautis, Joel Kamnitzer, Scott Morrison"
+title = "Webs and quantum skew Howe duality"
+year = 2012
+venue = "Mathematische Annalen, October 2014, Volume 360, Issue 1-2, pp. 351-390"
+doi = "10.1007/s00208-013-0984-4"
+arxiv = "1210.6437v4"
+locator_scheme = "theorem"
+locator = "Theorem 3.2.1"
+url = "https://arxiv.org/abs/1210.6437v4"
+fetched_from = "https://arxiv.org/pdf/1210.6437v4"
+fetched_at = "2026-12-07T22:17:31Z"
+sha256 = "2340650e6f610ee6a8c5ba9eb6f6410629665f01619131652cc079483f5124d2"
+licence_class = "open-repository"
+status = "certified"
+accessed = "2026-12-07"
+version_note = "arXiv v4"
+cited_for = ["3.1"]
+
+[[source]]
+id = "BodishEliasRoseTatham"
+authors = "Elijah Bodish, Ben Elias, David E. V. Rose, Logan Tatham"
+title = "Type $C$ Webs"
+year = 2021
+arxiv = "2103.14997v1"
+locator_scheme = "theorem"
+locator = "Theorem 1.4"
+url = "https://arxiv.org/abs/2103.14997v1"
+fetched_from = "https://arxiv.org/pdf/2103.14997v1"
+fetched_at = "2026-12-07T22:17:39Z"
+sha256 = "e4c20a4cf90f92f98e4c62fbed97343f409b647bce0af2cfd318b1ef0a81f67a"
+licence_class = "open-repository"
+status = "certified"
+accessed = "2026-12-07"
+version_note = "arXiv v1"
+cited_for = ["8"]
