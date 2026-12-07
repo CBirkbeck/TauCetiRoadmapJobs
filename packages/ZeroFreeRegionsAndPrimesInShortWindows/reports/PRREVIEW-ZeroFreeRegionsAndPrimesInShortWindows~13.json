@@ -1,0 +1,16 @@
+{
+ "review": {
+  "status": "accepted",
+  "reviewer": "independent-review-PRREVIEW-ZeroFreeRegionsAndPrimesInShortWindows~13",
+  "head": "803f4cc6e124c8af00f8f2d700d3b9bd89753341",
+  "pr": 3533,
+  "folder": "ShortGRH/ZeroFreeRegionsAndPrimesInShortWindows",
+  "date": "2026-12-07",
+  "findings": 0,
+  "blocking": 0,
+  "corrections": 0,
+  "format_notes": 4,
+  "notes": "incremental re-review of 15 changed lines since 619b15a: the repairs of C01-C03 checked against RieszSumsOverPrimesAndExceptionalZeros 0.30b and 1.7b (iii) and AnalyticNumberTheoryPartI 0.12 on main (sign and Taylor sum of the route of 2.2 (b) recomputed); the pull request's title and description read against the head and the merge base (C04 repaired, no sentence contradicted); automatic checks all passed; dependency check 0 problems; Suggested.lean elaborates with six sorry warnings only; published sources (Montgomery-Vaughan, Davenport, Jutila, Heath-Brown) not readable legally, listed as not verifiable; four format notes carried.",
+  "text": "55e1acfd8f7616bf"
+ }
+}
