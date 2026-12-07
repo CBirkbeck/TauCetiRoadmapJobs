@@ -239051,10 +239051,90 @@
     "target #26506 (WeightedResolutionCharacteristicZero)"
    ],
    "batch": "final-resolution.md"
+  },
+  {
+   "kind": "misprint",
+   "source": "K. Karu, Semistable reduction in characteristic zero for families of surfaces and threefolds, Discrete Comput. Geom. 23 (2000)",
+   "locator": "Conjecture 1.3, p. 112, and Theorem 1.6 (relative dimension ≤ 3), p. 114",
+   "says": "given X → B (projective, surjective, geometrically integral generic fibre), there exist generically finite B′ → B and proper birational X′ → X ×_B B′ with X′ → B′ semistable",
+   "should": "a proper birational morphism from X′ onto the main component of X ×_B B′ (the closure of the fibres over the generic points of B′)",
+   "affects": "nothing",
+   "note": "the wording is standard shorthand, found in several other texts; read literally it fails for the blow-up of ℙ² at a point over ℙ²; it matters for a formal statement, since f need not be flat",
+   "roadmap": "ToroidalSemistableReduction",
+   "job": "target",
+   "board_pr": "",
+   "head": "#26535",
+   "reported": "2026-12-07",
+   "reporter": "target planning, each entry re-checked against the published text by an independent reader",
+   "comment": "",
+   "found_in": [
+    "target #26535 (ToroidalSemistableReduction)"
+   ],
+   "batch": "final-resolution-3.md"
+  },
+  {
+   "kind": "error",
+   "source": "D. Abramovich, M. Temkin, Functorial factorization of birational maps for qe schemes in characteristic 0, Algebra Number Theory 13 (2019)",
+   "locator": "Lemma 4.2.1 (1), §4.2, p. 399",
+   "says": "for a closed reduced 𝔾_m-stable subscheme B of ℙ(E), the semistable locus B^sst_a is nonempty exactly when a_min(B) ≤ a ≤ a_max(B)",
+   "should": "that B^sst_a ≠ ∅ implies a_min(B) ≤ a ≤ a_max(B) for every B, the converse holding when B is connected or satisfies Assumption 4.2.3",
+   "affects": "nothing",
+   "note": "the lemma is not cited by number elsewhere and no result of the paper is affected; stated before the assumption it needs: the paper's own Assumption 4.2.3, printed one page later and in force from §4.3, repairs it; for the two fixed points of ℙ¹ with weights 0 and 2, B^sst_1 = ∅",
+   "roadmap": "WeakFactorizationOfBirationalMaps",
+   "job": "target",
+   "board_pr": "",
+   "head": "#26543",
+   "reported": "2026-12-07",
+   "reporter": "target planning, each entry re-checked against the published text by an independent reader",
+   "comment": "",
+   "found_in": [
+    "target #26543 (WeakFactorizationOfBirationalMaps)"
+   ],
+   "batch": "final-resolution-3.md"
+  },
+  {
+   "kind": "error",
+   "source": "D. Abramovich, M. Temkin, Functorial factorization of birational maps for qe schemes in characteristic 0, Algebra Number Theory 13 (2019)",
+   "locator": "Lemma 4.2.1 (3), §4.2, p. 399",
+   "says": "for a₁ < a₂, B^sst_{a₁} ⊂ B^sst_{a₂} exactly when B misses ℙ(E_{a₁} ⊕ … ⊕ E_{a₂−1}), likewise for ⊃ and for equality, with no range condition on a₁, a₂",
+   "should": "that emptiness of that intersection implies the inclusion for every B; the converse and the equality statement hold under Assumption 4.2.3 with a_min(B) ≤ a₁ < a₂ ≤ a_max(B)",
+   "affects": "nothing",
+   "note": "stated before the assumption it needs (Assumption 4.2.3, printed one page later); the paper later uses only the direction that holds; for the three fixed points of ℙ² with weights 0, 2, 5, B^sst_1 = B^sst_4 = ∅ although B meets ℙ(E_2)",
+   "roadmap": "WeakFactorizationOfBirationalMaps",
+   "job": "target",
+   "board_pr": "",
+   "head": "#26543",
+   "reported": "2026-12-07",
+   "reporter": "target planning, each entry re-checked against the published text by an independent reader",
+   "comment": "",
+   "found_in": [
+    "target #26543 (WeakFactorizationOfBirationalMaps)"
+   ],
+   "batch": "final-resolution-3.md"
+  },
+  {
+   "kind": "gap",
+   "source": "K. Karu, Semistable reduction in characteristic zero for families of surfaces and threefolds, Discrete Comput. Geom. 23 (2000)",
+   "locator": "§1.1, axioms 1–2, p. 112, with the passages applying them to toroidal embeddings, p. 113, and Theorem 1.6, p. 114",
+   "says": "a polyhedral complex is a finite family of cones with lattices, any two meeting in a face of both; complexes of toroidal embeddings are said to be of this kind",
+   "should": "that two cones meet in a union of common faces, or the complexes are first replaced by barycentric subdivisions, whose cones meet in a single face",
+   "affects": "nothing",
+   "note": "the passage on toroidal embeddings is introduced as a brief indication; for a line and a conic in ℙ² the cones at the two intersection points share both rays; Theorem 1.6 and its consequence for varieties are not affected; it matters for a formal definition of the complexes",
+   "roadmap": "ToroidalSemistableReduction",
+   "job": "target",
+   "board_pr": "",
+   "head": "#26535",
+   "reported": "2026-12-07",
+   "reporter": "target planning, each entry re-checked against the published text by an independent reader",
+   "comment": "",
+   "found_in": [
+    "target #26535 (ToroidalSemistableReduction)"
+   ],
+   "batch": "final-resolution-3.md"
   }
  ],
  "scanned_to": "2026-12-05T22:50:55Z",
- "updated": "2026-12-07T05:31:35Z",
+ "updated": "2026-12-07T07:09:05Z",
  "covered": [
   {
    "job": "ERRATA-TemperleyLieb",
