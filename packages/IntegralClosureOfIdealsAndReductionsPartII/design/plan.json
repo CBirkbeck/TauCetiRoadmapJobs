@@ -1,0 +1,1997 @@
+{
+ "roadmap": "IntegralClosureOfIdealsAndReductionsPartII",
+ "title": "Integral closure of ideals and reductions, part II: valuations, Rees valuations and multiplicity",
+ "parent": "IntegralClosureOfIdealsAndReductions",
+ "summary": "Second part of IntegralClosureOfIdealsAndReductions: the remaining laws of integral closure, graded and relative closure, monomial ideals and closures of Rees algebras; the valuative criterion and the asymptotic Samuel function; the dimension formula and dimensions of Rees algebras; reductions, superficial elements and the bounds ht I ≤ ℓ(I) ≤ dim R; Krull domains with Mori–Nagata and formally equidimensional rings; analytically unramified rings and finiteness; Rees valuations, asymptotic primes, Ratliff's theorems and rational powers; the multiplicity theorems of Rees and Böger.",
+ "baseline": {
+  "mathlib": "1b1ccf4b088b32fa3f23f2de1127433254a81e1e",
+  "tauceti": "2fd255d997f47c0b5d834ee416c7015d55444ce5"
+ },
+ "layers": [
+  {
+   "key": "5",
+   "title": "Laws of integral closure",
+   "targets": [
+    {
+     "id": "5.1",
+     "kind": "definition",
+     "name": "IntegralClosureOfIdealsAndReductionsPartII.IsNormalIdeal",
+     "statement": "J is integral over I when I ⊆ J ⊆ Ī; I is normal when every Iⁿ, n ≥ 1, is integrally closed. Laws: monotonicity; √0 ⊆ Ī; radical ideals and intersections of integrally closed ideals are integrally closed; persistence φ(Ī) ⊆ (IS)‾ and contraction of integrally closed ideals; Ī : J integrally closed, so (I : J)‾ ⊆ Ī : J; Ī + J̄ ⊆ (I + J)‾; transitivity of integral dependence.",
+     "hypotheses": [
+      "R a commutative ring; I, J, K ideals; φ : R → S a ring map"
+     ],
+     "locator": {
+      "source": "huneke-swanson",
+      "where": "Definition 1.1.1, Remark 1.1.3 (2), (4)–(9), Remark 1.3.2 (2)–(4)"
+     },
+     "prerequisites": [
+      "roadmap:IntegralClosureOfIdealsAndReductions §1.1",
+      "roadmap:IntegralClosureOfIdealsAndReductions §1.2",
+      "mathlib:Ideal.map",
+      "mathlib:Ideal.comap",
+      "mathlib:Ideal.radical"
+     ],
+     "api": [
+      {
+       "name": "idealIntegralClosure_mono",
+       "role": "monotonicity",
+       "statement": "I ≤ J → Ī ≤ J̄"
+      },
+      {
+       "name": "nilradical_le",
+       "role": "structure",
+       "statement": "nilradical R ≤ Ī"
+      },
+      {
+       "name": "isIntegrallyClosed_of_isRadical",
+       "role": "structure",
+       "statement": "a radical ideal equals its closure"
+      },
+      {
+       "name": "map_le",
+       "role": "persistence",
+       "statement": "(Ī).map φ ≤ closure of I.map φ"
+      },
+      {
+       "name": "comap_isIntegrallyClosed",
+       "role": "contraction",
+       "statement": "the preimage of an integrally closed ideal is integrally closed"
+      },
+      {
+       "name": "colon",
+       "role": "structure",
+       "statement": "Ī : J is integrally closed"
+      },
+      {
+       "name": "sup_le",
+       "role": "structure",
+       "statement": "Ī ⊔ J̄ ≤ (I ⊔ J)‾"
+      }
+     ],
+     "tests": [
+      {
+       "name": "colon_strict",
+       "kind": "non-example",
+       "statement": "k[x,y], I = (x²,y²), J = (x,y): (I : J)‾ = (x,y)² ⊊ (x,y) = Ī : J"
+      },
+      {
+       "name": "zero_ideal_dual_numbers",
+       "kind": "degenerate",
+       "statement": "in k[ε]/(ε²), 0̄ = (ε)"
+      }
+     ]
+    },
+    {
+     "id": "5.2",
+     "kind": "theorem",
+     "name": "IntegralClosureOfIdealsAndReductionsPartII.idealIntegralClosure_map_localization",
+     "statement": "For every localization R → W⁻¹R, W⁻¹(Ī) = (W⁻¹I)‾; I is integrally closed iff all I_P are iff all I_M are; Ī is the preimage of (I R_red)‾ and maps onto it.",
+     "hypotheses": [
+      "R a commutative ring",
+      "W a multiplicative set, S an IsLocalization of R at W"
+     ],
+     "locator": {
+      "source": "huneke-swanson",
+      "where": "Proposition 1.1.4, Remark 1.3.2 (1), Proposition 1.1.5 (1)"
+     },
+     "prerequisites": [
+      "target:5.1",
+      "roadmap:IntegralClosureOfIdealsAndReductions §1.1",
+      "mathlib:IsLocalization",
+      "mathlib:IsLocalization.AtPrime",
+      "mathlib:nilradical"
+     ],
+     "api": [
+      {
+       "name": "isIntegrallyClosed_iff_forall_maximal",
+       "role": "local criterion",
+       "statement": "I integrally closed iff I_M integrally closed for every maximal M"
+      }
+     ],
+     "tests": [
+      {
+       "name": "dual_numbers",
+       "kind": "degenerate",
+       "statement": "k[ε]/(ε²), I = 0: preimage of 0 ⊆ k is (ε) = 0̄"
+      },
+      {
+       "name": "nilpotent_added",
+       "kind": "computation",
+       "statement": "k[x,ε]/(ε²,εx), I = (x²): Ī = (x², ε)"
+      }
+     ]
+    },
+    {
+     "id": "5.3",
+     "kind": "theorem",
+     "name": "IntegralClosureOfIdealsAndReductionsPartII.mem_idealIntegralClosure_iff_exists_module",
+     "statement": "r ∈ Ī iff there is a finitely generated module M with rM ⊆ IM and r ∈ √(0 : a) whenever aM = 0; if I is finitely generated with a nonzerodivisor, iff there is a finitely generated faithful M with IM = (I + (r))M.",
+     "hypotheses": [
+      "R a commutative ring, I an ideal, r ∈ R"
+     ],
+     "locator": {
+      "source": "huneke-swanson",
+      "where": "Corollary 1.1.8, Proposition 1.1.7"
+     },
+     "prerequisites": [
+      "roadmap:IntegralClosureOfIdealsAndReductions §1.1",
+      "mathlib:Matrix.adjugate_mul",
+      "mathlib:Matrix.det"
+     ],
+     "api": [],
+     "tests": [
+      {
+       "name": "xy_faithful",
+       "kind": "computation",
+       "statement": "k[x,y], r = xy, I = (x²,y²): M = (x,y)², IM = (x,y)⁴ = (I + (xy))M"
+      },
+      {
+       "name": "zero_module",
+       "kind": "degenerate",
+       "statement": "M = 0 forces r nilpotent"
+      }
+     ]
+    },
+    {
+     "id": "5.4",
+     "kind": "theorem",
+     "name": "IntegralClosureOfIdealsAndReductionsPartII.idealIntegralClosure_mul_nonZeroDivisor",
+     "statement": "(a) If R is integrally closed in its total ring of fractions and f is a nonzerodivisor, (fI)‾ = f·Ī; fR is integrally closed. (b) On a normal ring (all localizations at primes integrally closed domains), an invertible ideal I is integrally closed and every J with J̄ = I equals I.",
+     "hypotheses": [
+      "(a) R integrally closed in its total ring of fractions, f a nonzerodivisor",
+      "(b) R normal, I invertible"
+     ],
+     "locator": {
+      "source": "huneke-swanson",
+      "where": "Proposition 1.5.2; Lipman §5 Remark e); Temkin 2023 Lemma A.1.1"
+     },
+     "prerequisites": [
+      "target:5.2",
+      "roadmap:IntegralClosureOfIdealsAndReductions §1.2",
+      "mathlib:IsIntegrallyClosed",
+      "mathlib:IsLocalization.AtPrime"
+     ],
+     "api": [
+      {
+       "name": "eq_of_idealIntegralClosure_eq_invertible",
+       "role": "uniqueness",
+       "statement": "J̄ = I with I invertible on a normal ring forces J = I"
+      }
+     ],
+     "tests": [
+      {
+       "name": "x_times_m2",
+       "kind": "computation",
+       "statement": "k[x,y]: (x(x²,y²))‾ = (x³,x²y,xy²)"
+      },
+      {
+       "name": "cusp",
+       "kind": "non-example",
+       "statement": "k[t²,t³]: t³ ∈ (t²)‾ ∖ t²R"
+      },
+      {
+       "name": "sum_not_closed",
+       "kind": "non-example",
+       "statement": "(x²) and (y²) closed, (x²,y²) not"
+      }
+     ]
+    },
+    {
+     "id": "5.5",
+     "kind": "theorem",
+     "name": "IntegralClosureOfIdealsAndReductionsPartII.comap_idealIntegralClosure_map_of_isIntegral",
+     "statement": "For an injective integral ring map R → S and an ideal I of R, (IS)‾ ∩ R = Ī.",
+     "hypotheses": [
+      "R → S injective and integral"
+     ],
+     "locator": {
+      "source": "huneke-swanson",
+      "where": "Proposition 1.6.1"
+     },
+     "prerequisites": [
+      "target:5.3",
+      "mathlib:Algebra.IsIntegral",
+      "mathlib:Algebra.finite_adjoin_of_finite_of_isIntegral"
+     ],
+     "api": [],
+     "tests": [
+      {
+       "name": "needs_injective",
+       "kind": "non-example",
+       "statement": "k[x] → k: preimage of 0 is (x) ≠ 0̄"
+      },
+      {
+       "name": "gaussian",
+       "kind": "computation",
+       "statement": "ℤ ⊆ ℤ[i], I = (2): 2ℤ[i] ∩ ℤ = 2ℤ"
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "key": "6",
+   "title": "Graded and relative closure, Rees algebras and monomial ideals",
+   "targets": [
+    {
+     "id": "6.1",
+     "kind": "theorem",
+     "name": "IntegralClosureOfIdealsAndReductionsPartII.integralClosure_isHomogeneous",
+     "statement": "For G = ℕ^d × ℤ^e, a G-graded ring S and a graded subring A, the integral closure of A in S is graded.",
+     "hypotheses": [
+      "G = ℕ^d × ℤ^e",
+      "S graded by 𝒜 : G → submodules (GradedRing)",
+      "A ⊆ S containing the homogeneous components of its elements"
+     ],
+     "locator": {
+      "source": "huneke-swanson",
+      "where": "Theorem 2.3.2"
+     },
+     "prerequisites": [
+      "mathlib:GradedRing",
+      "mathlib:integralClosure",
+      "mathlib:Matrix.det_vandermonde"
+     ],
+     "api": [],
+     "tests": [
+      {
+       "name": "z2_fails",
+       "kind": "non-example",
+       "statement": "char 2: k[X] ⊆ k[X,Y,Z]/(X³+Y²+Z²) with ℤ/2-grading: Y+Z integral, Y and Z not"
+      },
+      {
+       "name": "n_graded",
+       "kind": "computation",
+       "statement": "k[X²] ⊆ k[X]: closure k[X]"
+      }
+     ]
+    },
+    {
+     "id": "6.2",
+     "kind": "definition",
+     "name": "IntegralClosureOfIdealsAndReductionsPartII.submoduleIntegralClosure",
+     "statement": "For an R-algebra S and an R-submodule J ⊆ S, J̄ = {s : sⁿ + a₁sⁿ⁻¹ + ⋯ + aₙ = 0, n ≥ 1, aᵢ ∈ Jⁱ}. f ∈ S[t] is integral over R[Jt] iff its coefficient of tⁿ lies in (Jⁿ)‾ for all n; each (Jⁿ)‾ is a module over the integral closure of R in S, (J⁰)‾ is that closure, (Jᵐ)‾(Jⁿ)‾ ⊆ (Jᵐ⁺ⁿ)‾, J ⊆ J̄ = (J̄)‾.",
+     "hypotheses": [
+      "R → S a ring map",
+      "J an R-submodule of S"
+     ],
+     "locator": {
+      "source": "huneke-swanson",
+      "where": "Proposition 5.2.1 (its argument, with S[t] for R[t]); Lipman §5 Definition (5.1)"
+     },
+     "prerequisites": [
+      "roadmap:IntegralClosureOfIdealsAndReductions §1.4",
+      "tauceti:TauCeti.coeffSubalgebra",
+      "mathlib:Polynomial.isIntegral_iff_isIntegral_coeff"
+     ],
+     "api": [
+      {
+       "name": "mem_integralClosure_coeffSubalgebra_iff",
+       "role": "characterisation",
+       "statement": "integral over R[Jt] iff coefficients in the closures of the powers"
+      },
+      {
+       "name": "submoduleIntegralClosure_eq_idealIntegralClosure",
+       "role": "compatibility",
+       "statement": "for an ideal J of S, J̄ is the ideal closure; for S = R it is idealIntegralClosure"
+      }
+     ],
+     "tests": [
+      {
+       "name": "zero_submodule",
+       "kind": "degenerate",
+       "statement": "J = 0: J̄ is the nilradical of S"
+      },
+      {
+       "name": "denominators",
+       "kind": "computation",
+       "statement": "ℤ ⊆ ℚ, J = ℤ·½: J̄ = J"
+      }
+     ]
+    },
+    {
+     "id": "6.3",
+     "kind": "theorem",
+     "name": "IntegralClosureOfIdealsAndReductionsPartII.mem_integralClosure_extendedRees_iff",
+     "statement": "(a) closure of R[It,t⁻¹] in R[t,t⁻¹] is ⊕_{n∈ℤ}(Iⁿ)‾tⁿ; (b) closure of the multi-Rees algebra is ⊕(I₁^{n₁}⋯I_r^{n_r})‾tⁿ; (c) closures of homogeneous ideals (ℕ^d × ℤ^e) are homogeneous; (d) J ⊆ Ī iff J is generated over I by integral elements; (e) t⁻ⁿS ∩ R = Iⁿ, (t⁻ⁿS)‾ ∩ R = (Iⁿ)‾, degree-m part ((Iᵐ⁺ⁿ)‾ ∩ Iᵐ)tᵐ; (f) associated primes of (t⁻ⁿS)‾ and of (Iᵐ)‾ correspond.",
+     "hypotheses": [
+      "R a commutative ring (Noetherian for (f))"
+     ],
+     "locator": {
+      "source": "huneke-swanson",
+      "where": "Propositions 5.2.1, 5.3.1, 5.3.2, 5.3.3 (1)–(2), Corollaries 5.2.2, 5.2.3 (errata); Das–Roy Lemma 3.1"
+     },
+     "prerequisites": [
+      "target:6.1",
+      "roadmap:IntegralClosureOfIdealsAndReductions §1.1",
+      "roadmap:IntegralClosureOfIdealsAndReductions §1.4",
+      "roadmap:GroebnerGeometry §4.2",
+      "mathlib:LaurentPolynomial",
+      "mathlib:MvPolynomial.isIntegral_iff_isIntegral_coeff",
+      "mathlib:associatedPrimes"
+     ],
+     "api": [
+      {
+       "name": "isHomogeneous_idealIntegralClosure",
+       "role": "homogeneity",
+       "statement": "closure of a homogeneous ideal is homogeneous"
+      },
+      {
+       "name": "closure_principal_inter",
+       "role": "contraction",
+       "statement": "(t⁻ⁿS)‾ ∩ R = (Iⁿ)‾"
+      }
+     ],
+     "tests": [
+      {
+       "name": "dual_numbers",
+       "kind": "non-example",
+       "statement": "k[ε]/(ε²), I = 0: εtⁿ in the closure"
+      },
+      {
+       "name": "multi",
+       "kind": "computation",
+       "statement": "I₁ = I₂ = (x²,y²): xy·t₁ and x³y·t₁t₂ in the closure"
+      }
+     ]
+    },
+    {
+     "id": "6.4",
+     "kind": "theorem",
+     "name": "IntegralClosureOfIdealsAndReductionsPartII.monomial_idealIntegralClosure",
+     "statement": "Over a field, a monomial r is integral over a monomial ideal I iff rⁱ ∈ Iⁱ for some i ≥ 1; Ī is monomial with exponent set the lattice points of the Newton polyhedron; if I, …, I^{d−1} are integrally closed, I is normal.",
+     "hypotheses": [
+      "k a field, R = MvPolynomial (Fin d) k, I spanned by monomials"
+     ],
+     "locator": {
+      "source": "huneke-swanson",
+      "where": "discussion before Proposition 1.4.2; Propositions 1.4.2, 1.4.6; Theorem 1.4.10 (errata proof)"
+     },
+     "prerequisites": [
+      "target:6.3",
+      "mathlib:MvPolynomial.mem_ideal_span_monomial_image",
+      "mathlib:convexHull",
+      "mathlib:convexHull_eq_union"
+     ],
+     "api": [],
+     "tests": [
+      {
+       "name": "x4xy2y3",
+       "kind": "computation",
+       "statement": "(X⁴,XY²,Y³)‾ = (X⁴,X³Y,XY²,Y³)"
+      },
+      {
+       "name": "d_one",
+       "kind": "degenerate",
+       "statement": "every monomial ideal of k[X] is normal"
+      },
+      {
+       "name": "zero",
+       "kind": "degenerate",
+       "statement": "0̄ = 0"
+      }
+     ]
+    },
+    {
+     "id": "6.5",
+     "kind": "theorem",
+     "name": "IntegralClosureOfIdealsAndReductionsPartII.integralClosure_reesAlgebra_fractionRing",
+     "statement": "For a domain R with normalization R̄, the closure of R[It] in its fraction field is ⊕(IⁿR̄)‾tⁿ (and similarly for R[It,t⁻¹]); (Iⁿ)‾ = t⁻ⁿS′ ∩ R for the normalization S′ of R[It,t⁻¹]; for a normal domain, R[It] is normal iff I is normal; for reduced R with finitely many minimal primes, the closure is the product over minimal primes.",
+     "hypotheses": [
+      "R a domain (or reduced with finitely many minimal primes for the product form)"
+     ],
+     "locator": {
+      "source": "huneke-swanson",
+      "where": "Proposition 5.2.4 (corrected to domains), Corollary 2.1.13, proof of Theorem B.5.1 with Proposition 5.3.2"
+     },
+     "prerequisites": [
+      "target:5.5",
+      "target:6.2",
+      "target:6.3",
+      "mathlib:IsFractionRing",
+      "mathlib:integralClosure"
+     ],
+     "api": [],
+     "tests": [
+      {
+       "name": "dual_numbers",
+       "kind": "non-example",
+       "statement": "R = k[ε]/(ε²), I = 0: the printed formula fails"
+      },
+      {
+       "name": "cusp",
+       "kind": "computation",
+       "statement": "R = k[s²,s³], I = s²R: s in degree 0 of the closure; R[It] not normal"
+      },
+      {
+       "name": "zero_ideal",
+       "kind": "degenerate",
+       "statement": "I = 0 in a domain gives R̄"
+      }
+     ]
+    },
+    {
+     "id": "6.6",
+     "kind": "theorem",
+     "name": "IntegralClosureOfIdealsAndReductionsPartII.finite_integralClosure_reesAlgebra_iff_stable",
+     "statement": "For R Noetherian, the closure of R[It] in R[t] is finite over R[It] iff the I-filtration n ↦ (Iⁿ)‾ is stable iff ∃ k ∀ n ≥ k, (Iⁿ)‾ = Iⁿ⁻ᵏ(Iᵏ)‾.",
+     "hypotheses": [
+      "R Noetherian",
+      "I an ideal"
+     ],
+     "locator": {
+      "source": "huneke-swanson",
+      "where": "Proposition 5.2.5"
+     },
+     "prerequisites": [
+      "roadmap:IntegralClosureOfIdealsAndReductions §1.2",
+      "roadmap:IntegralClosureOfIdealsAndReductions §1.4",
+      "mathlib:Ideal.Filtration.Stable",
+      "mathlib:Ideal.Filtration.submodule_fg_iff_stable"
+     ],
+     "api": [
+      {
+       "name": "integralClosureFiltration",
+       "role": "construction",
+       "statement": "n ↦ (Iⁿ)‾ as an Ideal.Filtration I R"
+      }
+     ],
+     "tests": [
+      {
+       "name": "dual_numbers",
+       "kind": "non-example",
+       "statement": "k[ε]/(ε²), I = 0: not stable"
+      },
+      {
+       "name": "x2y2",
+       "kind": "computation",
+       "statement": "k[[x,y]], I = (x²,y²): stable from n = 1"
+      }
+     ]
+    },
+    {
+     "id": "6.7",
+     "kind": "theorem",
+     "name": "IntegralClosureOfIdealsAndReductionsPartII.idealIntegralClosure_map_of_smooth",
+     "statement": "For a smooth R-algebra S, ((IS)ⁿ)‾ = (Iⁿ)‾S; in particular (I·R[X])‾ = Ī·R[X] and (I·R(X))‾ = Ī·R(X).",
+     "hypotheses": [
+      "S smooth over R"
+     ],
+     "locator": {
+      "source": "huneke-swanson",
+      "where": "Lemma 8.4.2 (9); argument of Corollary 19.5.2"
+     },
+     "prerequisites": [
+      "target:5.2",
+      "roadmap:IntegralClosureOfIdealsAndReductions §1.4",
+      "mathlib:Algebra.Smooth",
+      "mathlib:Algebra.Smooth.flat",
+      "mathlib:TensorProduct.toIntegralClosure_bijective_of_smooth",
+      "roadmap:DeformationAndDerivedPatchingAlgebra §3.13"
+     ],
+     "api": [],
+     "tests": [
+      {
+       "name": "flat_not_enough",
+       "kind": "non-example",
+       "statement": "k[X²,Y²] ⊆ k[X,Y]: (X²,Y²) closed below, not above"
+      },
+      {
+       "name": "polynomial",
+       "kind": "computation",
+       "statement": "(x²,y²)k[x,y][X]: closure (x,y)²"
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "key": "7",
+   "title": "Valuations and the valuative criterion",
+   "targets": [
+    {
+     "id": "7.1",
+     "kind": "theorem",
+     "name": "IntegralClosureOfIdealsAndReductionsPartII.exists_isDiscreteValuationRing_dominating",
+     "statement": "(a) a valuation ring between a domain R and K with centre any prime P; (b) Noetherian valuation rings are fields or DVRs; (c) for a Noetherian local domain R not a field and a finitely generated extension L of K, a DVR with fraction field L dominates R; hence a DVR between a Noetherian domain and K with centre any nonzero prime.",
+     "hypotheses": [
+      "(c) R Noetherian local domain, not a field; L/K finitely generated"
+     ],
+     "locator": {
+      "source": "stacks-algebra",
+      "where": "Lemma 10.119.13 (00PH), Lemma 10.119.1 (00P8); Huneke–Swanson Theorems 6.4.2, 6.4.3, Proposition 6.3.4"
+     },
+     "prerequisites": [
+      "mathlib:LocalSubring.exists_le_valuationSubring",
+      "mathlib:IsDiscreteValuationRing.TFAE",
+      "mathlib:tfae_of_isNoetherianRing_of_isLocalRing_of_isDomain",
+      "mathlib:Ideal.exists_ideal_over_prime_of_isIntegral",
+      "tauceti:TauCeti.IsIntegralClosure.isNoetherianRing"
+     ],
+     "api": [],
+     "tests": [
+      {
+       "name": "field",
+       "kind": "degenerate",
+       "statement": "no DVR between a field and itself"
+      },
+      {
+       "name": "two_dvrs",
+       "kind": "computation",
+       "statement": "ord_(x,y) and the (1,2)-monomial valuation both centred on (x,y)"
+      }
+     ]
+    },
+    {
+     "id": "7.2",
+     "kind": "theorem",
+     "name": "IntegralClosureOfIdealsAndReductionsPartII.map_idealIntegralClosure_valuationSubring",
+     "statement": "For R ⊆ V ⊆ K with V a valuation ring: IV = ĪV = (IV)‾; every ideal of a valuation ring is integrally closed; preimages φ⁻¹(𝔞) of ideals of valuation rings, in particular of Valuation.leIdeal, are integrally closed.",
+     "hypotheses": [
+      "R a domain with fraction field K, V a valuation subring containing R"
+     ],
+     "locator": {
+      "source": "huneke-swanson",
+      "where": "Proposition 6.8.1, Remark 1.1.3 (8)"
+     },
+     "prerequisites": [
+      "target:5.1",
+      "target:5.4",
+      "mathlib:ValuationSubring",
+      "mathlib:Valuation.leIdeal"
+     ],
+     "api": [],
+     "tests": [
+      {
+       "name": "zp",
+       "kind": "computation",
+       "statement": "{r ∈ ℤ : v_p(r) ≥ 2} = (p²)"
+      },
+      {
+       "name": "order",
+       "kind": "computation",
+       "statement": "{ord ≥ 2} = (x,y)² in k[x,y]; (x²,y²) not of this form"
+      }
+     ]
+    },
+    {
+     "id": "7.3",
+     "kind": "theorem",
+     "name": "IntegralClosureOfIdealsAndReductionsPartII.mem_idealIntegralClosure_iff_forall_valuationRing",
+     "statement": "(a) for a domain, Ī = ⋂ IV ∩ R over valuation rings between R and K; (b) r ∈ Ī iff φ(r) ∈ φ(I)V for all ring maps to valuation rings iff the same for V between R/P and κ(P), P minimal; (c) for R Noetherian, Noetherian valuation rings (κ(P) and DVRs) suffice; J ⊆ Ī iff JV ⊆ IV for all maps to fields and DVRs; (d) for a Noetherian domain not a field, DVRs centred on maximal ideals suffice.",
+     "hypotheses": [
+      "(c), (d) R Noetherian; (d) R a domain, not a field"
+     ],
+     "locator": {
+      "source": "huneke-swanson",
+      "where": "Proposition 6.8.2, Theorem 6.8.3 (corrected), Proposition 6.8.4 (corrected), Table of basic properties (11)"
+     },
+     "prerequisites": [
+      "target:5.1",
+      "target:5.2",
+      "target:7.1",
+      "target:7.2",
+      "roadmap:IntegralClosureOfIdealsAndReductions §1.5",
+      "mathlib:ValuationSubring",
+      "mathlib:minimalPrimes"
+     ],
+     "api": [],
+     "tests": [
+      {
+       "name": "field_correction",
+       "kind": "non-example",
+       "statement": "R = k, I = 0, r = 1: DVR-only version gives 1 ∈ 0̄"
+      },
+      {
+       "name": "xy",
+       "kind": "computation",
+       "statement": "v(xy) ≥ min(v(x²),v(y²))"
+      },
+      {
+       "name": "x_not",
+       "kind": "computation",
+       "statement": "ord(x) = 1 < 2"
+      }
+     ]
+    },
+    {
+     "id": "7.4",
+     "kind": "theorem",
+     "name": "IntegralClosureOfIdealsAndReductionsPartII.valuation_idealIntegralClosure",
+     "statement": "If v is nonnegative on the domain R and attains its minimum v(I) on I, then v(Iⁿ) = n·v(I) and v attains v(Ī) = v(I).",
+     "hypotheses": [
+      "R a domain, v a valuation of Frac R nonnegative on R, minimum attained on I"
+     ],
+     "locator": {
+      "source": "huneke-swanson",
+      "where": "Definition 6.8.9, Proposition 6.8.10"
+     },
+     "prerequisites": [
+      "roadmap:IntegralClosureOfIdealsAndReductions §1.1",
+      "mathlib:Valuation"
+     ],
+     "api": [],
+     "tests": [
+      {
+       "name": "zero",
+       "kind": "degenerate",
+       "statement": "I = 0"
+      },
+      {
+       "name": "xy",
+       "kind": "computation",
+       "statement": "v = ord_(x,y), I = (x²,y²): v(Ī) = 2 at xy"
+      }
+     ]
+    },
+    {
+     "id": "7.5",
+     "kind": "theorem",
+     "name": "IntegralClosureOfIdealsAndReductionsPartII.associatedPrimes_idealIntegralClosure_pow_mono",
+     "statement": "(a) Ī = ⋂(I + mⁿ)‾ in a Noetherian local ring; (b) (JIⁿ)‾ : Iⁿ = ⋂ᵢ((JIⁿ)‾ : aᵢⁿ) = J̄ for a nonzero f.g. I = (a₁,…,a_d) of a domain; (c) Ass(R/(Iⁿ)‾) ⊆ Ass(R/(Iⁿ⁺¹)‾); (d) r ∈ Ī iff ∃ n ∀ m > n, rᵐ ∈ Iᵐ⁻ⁿ; (e) r ∈ Ī iff c rᵐ ∈ Iᵐ infinitely often for some c in no minimal prime; (f) the normalization of a domain is the intersection of the (Noetherian) valuation rings containing it.",
+     "hypotheses": [
+      "(a), (c)–(e) R Noetherian; (b) R a domain, I ≠ 0 finitely generated; (f) R a domain"
+     ],
+     "locator": {
+      "source": "huneke-swanson",
+      "where": "Corollaries 6.8.5, 6.8.7 (errata), Proposition 6.8.8, Corollaries 6.8.11, 6.8.12, Proposition 6.8.14"
+     },
+     "prerequisites": [
+      "target:7.3",
+      "target:7.4",
+      "roadmap:IntegralClosureOfIdealsAndReductions §1.5",
+      "mathlib:associatedPrimes",
+      "mathlib:iInf_valuationSubring_superset"
+     ],
+     "api": [],
+     "tests": [
+      {
+       "name": "cancel_zero",
+       "kind": "non-example",
+       "statement": "I = 0 in (b): (J·0)‾ : 0 = R"
+      },
+      {
+       "name": "c_zero",
+       "kind": "non-example",
+       "statement": "c = 0 in (e)"
+      },
+      {
+       "name": "xy_powers",
+       "kind": "computation",
+       "statement": "(xy)ᵐ ∈ (x²,y²)ᵐ⁻¹"
+      }
+     ]
+    },
+    {
+     "id": "7.6",
+     "kind": "definition",
+     "name": "IntegralClosureOfIdealsAndReductionsPartII.asymptoticSamuel",
+     "statement": "v̄_I(x) = lim ord_I(xⁿ)/n exists in [0,∞] for every ring and equals the supremum; v̄_I(xᵏ) = k v̄_I(x), v̄_I(xy) ≥ v̄_I(x) + v̄_I(y), v̄_I ≥ ord_I, v̄_R = ∞; for R Noetherian, r ∈ (I^c)‾ iff v̄_I(r) ≥ c.",
+     "hypotheses": [
+      "R any ring for the limit; Noetherian for the criterion"
+     ],
+     "locator": {
+      "source": "lejeune-teissier",
+      "where": "Lemme 0.2.1, Remarque 0.2.2, Définition 0.2.3, Exemple 0.2.4; Huneke–Swanson Corollary 6.9.1, Lemma 6.9.2, Definition 6.9.3"
+     },
+     "prerequisites": [
+      "target:7.3",
+      "roadmap:IntegralClosureOfIdealsAndReductions §1.3",
+      "mathlib:Filter.Tendsto",
+      "mathlib:ENNReal"
+     ],
+     "api": [
+      {
+       "name": "tendsto_asymptoticSamuel",
+       "role": "existence",
+       "statement": "ord_I(xⁿ)/n → v̄_I(x)"
+      },
+      {
+       "name": "mem_closure_pow_iff",
+       "role": "characterisation",
+       "statement": "r ∈ (I^c)‾ ↔ c ≤ v̄_I(r) for Noetherian R"
+      }
+     ],
+     "tests": [
+      {
+       "name": "half",
+       "kind": "computation",
+       "statement": "k[x], I = (x²): v̄_I(x) = 1/2, ord_I(x) = 0"
+      },
+      {
+       "name": "irrational",
+       "kind": "non-example",
+       "statement": "ℤ[X^{ℝ≥0}], I = (X): v̄_I(X^λ) = λ"
+      },
+      {
+       "name": "nilpotent",
+       "kind": "degenerate",
+       "statement": "v̄ = ∞ for nilpotents"
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "key": "8",
+   "title": "Heights, the dimension formula and dimensions of Rees algebras",
+   "targets": [
+    {
+     "id": "8.1",
+     "kind": "theorem",
+     "name": "IntegralClosureOfIdealsAndReductionsPartII.height_add_trdeg_le",
+     "statement": "(a) for domains R ⊆ S, R Noetherian, S finitely generated: ht Q + trdeg κ(Q) ≤ ht P + trdeg_R S, equality for R universally catenary; (b) Cohen: S any extension domain; (c) the dimension formula: definition, localizations of finitely generated domains, complete local domains.",
+     "hypotheses": [
+      "R Noetherian domain ⊆ S domain"
+     ],
+     "locator": {
+      "source": "stacks-algebra",
+      "where": "Lemma 10.113.1 (02IJ); Huneke–Swanson Theorems B.2.5, B.3.2, Definition B.3.3, Lemma B.3.4, Corollary B.3.7"
+     },
+     "prerequisites": [
+      "mathlib:Ideal.height",
+      "mathlib:Algebra.trdeg",
+      "mathlib:Ideal.height_eq_height_add_of_liesOver_of_hasGoingDown",
+      "tauceti:TauCeti.Excellence.IsUniversallyCatenary",
+      "tauceti:TauCeti.Excellence.isCatenary_of_finiteType",
+      "roadmap:SchemeAndStackFoundations §0.16",
+      "roadmap:SchemeAndStackFoundations §0.21"
+     ],
+     "api": [
+      {
+       "name": "SatisfiesDimensionFormula",
+       "role": "definition",
+       "statement": "equality for all finitely generated extension domains"
+      }
+     ],
+     "tests": [
+      {
+       "name": "plane",
+       "kind": "computation",
+       "statement": "k ⊆ k[x,y], Q = (x): 1 + 1 = 0 + 2"
+      },
+      {
+       "name": "laurent",
+       "kind": "computation",
+       "statement": "k[x] ⊆ k[x,x⁻¹], Q = (x−1): 1 + 0 = 1 + 0"
+      },
+      {
+       "name": "local",
+       "kind": "computation",
+       "statement": "k[x] ⊆ k[x]_(x): 1 + 0 ≤ 1 + 0"
+      }
+     ]
+    },
+    {
+     "id": "8.2",
+     "kind": "theorem",
+     "name": "IntegralClosureOfIdealsAndReductionsPartII.ringKrullDim_reesAlgebra",
+     "statement": "(a) dim R[It,t⁻¹] = dim R + 1; dim R[It] = dim R + 1 if I ⊄ P for some P with dim R/P = dim R, else dim R; (m, It, t⁻¹) has height dim R + 1; (b) ℓ(I) ≤ dim gr_I(R) = dim R for proper I; (c) ℓ(I) = max ℓ(I(R/P)) over minimal primes.",
+     "hypotheses": [
+      "R Noetherian of finite dimension; (b), (c) R local"
+     ],
+     "locator": {
+      "source": "huneke-swanson",
+      "where": "Theorem 5.1.4, Proposition 5.1.6 (errata), Proposition 5.1.7"
+     },
+     "prerequisites": [
+      "target:8.1",
+      "roadmap:GroebnerGeometry §4.2",
+      "roadmap:IntegralClosureOfIdealsAndReductions Conventions",
+      "mathlib:ringKrullDim"
+     ],
+     "api": [],
+     "tests": [
+      {
+       "name": "unit",
+       "kind": "degenerate",
+       "statement": "I = R: gr = 0, ℓ(R) = 1"
+      },
+      {
+       "name": "node",
+       "kind": "computation",
+       "statement": "k[x,y]/(xy) local, I = (x): dim R[It] = 2; I = 0: 1"
+      },
+      {
+       "name": "spread_node",
+       "kind": "computation",
+       "statement": "ℓ(m) = 1 for k[[x,y]]/(xy)"
+      }
+     ]
+    },
+    {
+     "id": "8.3",
+     "kind": "theorem",
+     "name": "IntegralClosureOfIdealsAndReductionsPartII.exists_graded_noether_normalization",
+     "statement": "A finitely generated ℕ-graded algebra A over a field k = A₀ is integral over k[x₁,…,x_m] for algebraically independent homogeneous xᵢ of one common degree, m = dim A; degree one if k is infinite and A is generated in degree one.",
+     "hypotheses": [
+      "k a field, A finitely generated graded with A₀ = k"
+     ],
+     "locator": {
+      "source": "huneke-swanson",
+      "where": "Theorem 4.2.3"
+     },
+     "prerequisites": [
+      "mathlib:GradedAlgebra",
+      "mathlib:HomogeneousIdeal",
+      "mathlib:associatedPrimes",
+      "tauceti:TauCeti.ringKrullDim_eq_of_isIntegral_of_faithfulSMul",
+      "roadmap:SchemeAndStackFoundations §0.7a"
+     ],
+     "api": [],
+     "tests": [
+      {
+       "name": "f2",
+       "kind": "computation",
+       "statement": "𝔽₂[X,Y]/(XY(X+Y)): no degree-one parameter; X²+XY+Y² works"
+      },
+      {
+       "name": "field",
+       "kind": "degenerate",
+       "statement": "A = k: m = 0"
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "key": "9",
+   "title": "Reductions, superficial elements and the analytic spread",
+   "targets": [
+    {
+     "id": "9.1",
+     "kind": "theorem",
+     "name": "IntegralClosureOfIdealsAndReductionsPartII.isReductionOf_of_le",
+     "statement": "(a) J ⊆ K ⊆ I with J a reduction gives K a reduction; (b) localization, and the local criterion for Noetherian R; (c) extension along ring maps, descent along faithfully flat maps; (d) minimal primes for Noetherian R; (e) powers Jᵐ and (a₁ᵐ,…,a_kᵐ); (f) sums and products; (g) Nakayama modification; (h) equal radicals, minimal primes and heights.",
+     "hypotheses": [
+      "J ⊆ I ideals; Noetherian where stated"
+     ],
+     "locator": {
+      "source": "huneke-swanson",
+      "where": "Proposition 1.2.4 (2), Proposition 8.1.1, Lemmas 8.1.3, 8.1.4, Proposition 8.1.5, Proposition 8.1.7, Lemmas 8.1.8, 8.1.10"
+     },
+     "prerequisites": [
+      "roadmap:IntegralClosureOfIdealsAndReductions §1.1",
+      "roadmap:IntegralClosureOfIdealsAndReductions §1.3",
+      "roadmap:IntegralClosureOfIdealsAndReductions §1.5",
+      "mathlib:Submodule.eq_bot_of_le_smul_of_le_jacobson_bot",
+      "mathlib:Module.FaithfullyFlat"
+     ],
+     "api": [],
+     "tests": [
+      {
+       "name": "non_noetherian",
+       "kind": "non-example",
+       "statement": "k[X₁,X₂,…]/(X₁,X₂²,…): 0 not a reduction of (X) though one mod the minimal prime"
+      },
+      {
+       "name": "powers",
+       "kind": "computation",
+       "statement": "(x⁴,y⁴) reduction of (x,y)⁴"
+      },
+      {
+       "name": "ass_differs",
+       "kind": "non-example",
+       "statement": "HS Example 8.1.11: associated primes of J and I differ"
+      }
+     ]
+    },
+    {
+     "id": "9.2",
+     "kind": "definition",
+     "name": "IntegralClosureOfIdealsAndReductionsPartII.reductionNumber",
+     "statement": "For R Noetherian, J ⊆ I is a reduction iff R[It] is finite over R[Jt]; r_J(I) = least n with JIⁿ = Iⁿ⁺¹ = least d such that R[It] is generated over R[Jt] in degrees ≤ d; basic ideals; r(I) = least r_J(I) over minimal reductions.",
+     "hypotheses": [
+      "R Noetherian"
+     ],
+     "locator": {
+      "source": "huneke-swanson",
+      "where": "Theorem 8.2.1, Corollary 8.2.2 (errata), Definitions 8.2.3, 8.3.1"
+     },
+     "prerequisites": [
+      "target:9.1",
+      "roadmap:IntegralClosureOfIdealsAndReductions Conventions",
+      "mathlib:reesAlgebra",
+      "mathlib:reesAlgebra.fg"
+     ],
+     "api": [
+      {
+       "name": "reductionNumber_eq_generatorDegree",
+       "role": "characterisation",
+       "statement": "r_J(I) is the least generator degree"
+      }
+     ],
+     "tests": [
+      {
+       "name": "self",
+       "kind": "degenerate",
+       "statement": "r_I(I) = 0"
+      },
+      {
+       "name": "x2y2",
+       "kind": "computation",
+       "statement": "r_{(x²,y²)}((x,y)²) = 1"
+      },
+      {
+       "name": "basic",
+       "kind": "computation",
+       "statement": "m of 𝔽₂[[x,y]]/(xy(x+y)) is basic"
+      }
+     ]
+    },
+    {
+     "id": "9.3",
+     "kind": "definition",
+     "name": "IntegralClosureOfIdealsAndReductionsPartII.IsSuperficial",
+     "statement": "x ∈ I is superficial for I w.r.t. M when (Iⁿ⁺¹M :_M x) ∩ I^cM = IⁿM for large n. For R Noetherian, M finite: (a) a nonzerodivisor x is superficial iff IⁿM :_M x = Iⁿ⁻¹M eventually; (b) superficial elements are nonzerodivisors when ⋂IⁿM = 0 and I has a nonzerodivisor; (c) some power Iᵐ has an element x with (IⁿM :_M x) ∩ I^cM = Iⁿ⁻ᵐM for n ≥ m + c; m = 1 over infinite residue fields.",
+     "hypotheses": [
+      "R Noetherian, M finitely generated"
+     ],
+     "locator": {
+      "source": "huneke-swanson",
+      "where": "Definition 8.5.1, Lemmas 8.5.3, 8.5.4, Proposition 8.5.7 (1), (2) (errata)"
+     },
+     "prerequisites": [
+      "roadmap:GroebnerGeometry §4.2",
+      "mathlib:Ideal.exists_pow_inf_eq_pow_smul",
+      "mathlib:associatedPrimes"
+     ],
+     "api": [],
+     "tests": [
+      {
+       "name": "x",
+       "kind": "computation",
+       "statement": "x superficial for (x) in k[x]"
+      },
+      {
+       "name": "f2",
+       "kind": "non-example",
+       "statement": "m of 𝔽₂[[X,Y]]/(XY(X+Y)) has none"
+      }
+     ]
+    },
+    {
+     "id": "9.4",
+     "kind": "theorem",
+     "name": "IntegralClosureOfIdealsAndReductionsPartII.exists_isMinimalReductionOf_le",
+     "statement": "(R,m) Noetherian local: (a) every reduction contains a minimal reduction; (b) minimal J has J ∩ mI = mJ and generators extend; (c) μ(J) = ℓ(I) gives minimality, polynomial fibre subalgebra ≅ F_J, Jⁿ ∩ mIⁿ = mJⁿ; (d) some power Iⁿ has a minimal reduction generated by ℓ(I) elements, ℓ(Iⁿ) = ℓ(I).",
+     "hypotheses": [
+      "(R,m) Noetherian local"
+     ],
+     "locator": {
+      "source": "huneke-swanson",
+      "where": "Theorem 8.3.5 (print 8.3.6), Proposition 8.3.3, Corollary 8.3.6 (print 8.3.5), Proposition 8.3.8"
+     },
+     "prerequisites": [
+      "target:8.3",
+      "target:9.1",
+      "roadmap:IntegralClosureOfIdealsAndReductions §2.1",
+      "roadmap:IntegralClosureOfIdealsAndReductions §2.2",
+      "roadmap:IntegralClosureOfIdealsAndReductions §2.3",
+      "tauceti:TauCeti.ringKrullDim_eq_of_isIntegral_of_faithfulSMul"
+     ],
+     "api": [],
+     "tests": [
+      {
+       "name": "needs_minimal",
+       "kind": "non-example",
+       "statement": "k[X²,X³]/(X⁵,X⁶), J = (X³,X⁴): J ∩ mI = (X⁴) ≠ 0 = mJ"
+      },
+      {
+       "name": "f2_square",
+       "kind": "computation",
+       "statement": "(x²+xy+y²) minimal reduction of m² over 𝔽₂"
+      },
+      {
+       "name": "x2y2",
+       "kind": "computation",
+       "statement": "(x²,y²) minimal reduction of (x,y)²"
+      }
+     ]
+    },
+    {
+     "id": "9.5",
+     "kind": "theorem",
+     "name": "IntegralClosureOfIdealsAndReductionsPartII.analyticSpread_map_genericResidue",
+     "statement": "For R(X) = R[X]_{mR[X]}: J ⊆ Ī iff JR(X) ⊆ (IR(X))‾; heights, dimension and m-primary preserved; reductions preserved and reflected; μ and ℓ preserved; lengths preserved.",
+     "hypotheses": [
+      "(R,m) Noetherian local"
+     ],
+     "locator": {
+      "source": "huneke-swanson",
+      "where": "Lemma 8.4.2 (1)–(4), (6)"
+     },
+     "prerequisites": [
+      "target:6.7",
+      "target:9.1",
+      "roadmap:IntegralClosureOfIdealsAndReductions §1.6",
+      "roadmap:DeformationAndDerivedPatchingAlgebra §3.12",
+      "roadmap:DeformationAndDerivedPatchingAlgebra §3.13",
+      "tauceti:TauCeti.ringKrullDim_tensorProduct_field_of_finiteType",
+      "mathlib:Ideal.height_eq_height_add_of_liesOver_of_hasGoingDown"
+     ],
+     "api": [],
+     "tests": [
+      {
+       "name": "f2",
+       "kind": "computation",
+       "statement": "𝔽₂[[x,y]]/(xy(x+y)): (x + Xy) reduces mR(X)"
+      },
+      {
+       "name": "plane",
+       "kind": "computation",
+       "statement": "ℓ((x,y)) = 2 on both sides"
+      }
+     ]
+    },
+    {
+     "id": "9.6",
+     "kind": "theorem",
+     "name": "IntegralClosureOfIdealsAndReductionsPartII.height_le_analyticSpread_le_dim",
+     "statement": "For a proper ideal I of a Noetherian local ring: ht I ≤ ℓ(I) ≤ dim R and ℓ(I) ≤ μ(I).",
+     "hypotheses": [
+      "(R,m) Noetherian local",
+      "I ≠ R"
+     ],
+     "locator": {
+      "source": "huneke-swanson",
+      "where": "Corollaries 8.3.9, 8.4.3 (for proper ideals)"
+     },
+     "prerequisites": [
+      "target:8.2",
+      "target:9.1",
+      "target:9.5",
+      "roadmap:IntegralClosureOfIdealsAndReductions §2.2",
+      "roadmap:IntegralClosureOfIdealsAndReductions §2.3",
+      "mathlib:Ideal.height_le_spanFinrank"
+     ],
+     "api": [],
+     "tests": [
+      {
+       "name": "xm",
+       "kind": "computation",
+       "statement": "k[[x,y]], I = x(x,y): ht 1 < ℓ 2 = dim"
+      },
+      {
+       "name": "unit",
+       "kind": "non-example",
+       "statement": "R = k, I = R: ℓ = 1 > 0 = dim"
+      },
+      {
+       "name": "zero",
+       "kind": "degenerate",
+       "statement": "ht 0 = ℓ(0) = 0"
+      }
+     ]
+    },
+    {
+     "id": "9.7",
+     "kind": "theorem",
+     "name": "IntegralClosureOfIdealsAndReductionsPartII.exists_reductionNumber_bound",
+     "statement": "With infinite residue field and ℓ(I) ≤ l, there is a nonzero polynomial function F on (I/mI)^l with x₁,…,x_l generating a reduction (with reduction number ≤ n if some reduction has) whenever F(x̄) ≠ 0; for every I, the reduction numbers of reductions of I are bounded.",
+     "hypotheses": [
+      "(R,m) Noetherian local; infinite residue field for the first part"
+     ],
+     "locator": {
+      "source": "huneke-swanson",
+      "where": "Theorem 8.6.6, Corollary 8.6.7"
+     },
+     "prerequisites": [
+      "target:9.4",
+      "target:9.5",
+      "roadmap:IntegralClosureOfIdealsAndReductions §2.1",
+      "mathlib:MvPolynomial",
+      "mathlib:Matrix.det"
+     ],
+     "api": [],
+     "tests": [
+      {
+       "name": "proper_open",
+       "kind": "computation",
+       "statement": "(x,y) in, (x,x) out for I = (x,y)"
+      },
+      {
+       "name": "principal",
+       "kind": "degenerate",
+       "statement": "principal nonzerodivisor ideal: only reduction I, number 0"
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "key": "10",
+   "title": "Krull domains and formally equidimensional local rings",
+   "targets": [
+    {
+     "id": "10.1",
+     "kind": "theorem",
+     "name": "IntegralClosureOfIdealsAndReductionsPartII.finite_primes_over_integralClosure",
+     "statement": "For a Noetherian domain R with normalization R̄: (a) T ∩ K = R̄ for T the normalization of R̂_red (R local); (b) finitely many primes of R̄ over each prime of R; (c) a finitely generated C ⊆ R̄ separating Q; (d) R̄_Q a DVR for height-one Q; (e) depth R_{Q∩R} = 1 for height-one Q; (f) ht Q = ht(Q ∩ R) under the dimension formula.",
+     "hypotheses": [
+      "R a Noetherian domain"
+     ],
+     "locator": {
+      "source": "huneke-swanson",
+      "where": "Proposition 4.7.3, Proposition 4.8.2, Lemma 4.8.4, Lemmas 4.9.4, 4.9.5 (errata), Proposition 4.8.6"
+     },
+     "prerequisites": [
+      "target:5.2",
+      "target:5.4",
+      "target:5.5",
+      "target:8.1",
+      "roadmap:IntegralClosureOfIdealsAndReductions §1.6",
+      "roadmap:SchemeAndStackFoundations §0.20",
+      "tauceti:AdicCompletion.faithfullyFlat_of_isLocalRing",
+      "tauceti:TauCeti.IsIntegralClosure.isNoetherianRing",
+      "mathlib:IsLocalRing.depth"
+     ],
+     "api": [],
+     "tests": [
+      {
+       "name": "cusp",
+       "kind": "computation",
+       "statement": "k[t²,t³]: one prime over the origin, completion a domain"
+      },
+      {
+       "name": "node",
+       "kind": "computation",
+       "statement": "y² = x²(x+1): two primes, two minimal primes of the completion"
+      }
+     ]
+    },
+    {
+     "id": "10.2",
+     "kind": "definition",
+     "name": "IntegralClosureOfIdealsAndReductionsPartII.IsKrullDomain",
+     "statement": "Krull domains: height-one localizations Noetherian normal, R their intersection, finite character. (a) integrally closed, αJ ⊆ R with ht J ≥ 2 gives α ∈ R; (b) principal ideals = intersections of height-one primary components; (c) Noetherian normal domains are Krull; (d) localizations; (e) Mori–Nagata: the normalization of a reduced Noetherian ring is a finite product of Krull domains.",
+     "hypotheses": [
+      "R a domain; (e) R reduced Noetherian"
+     ],
+     "locator": {
+      "source": "huneke-swanson",
+      "where": "Definition 4.10.1, Propositions 4.10.2–4.10.4, Exercise 4.30 (errata), Theorem 4.10.5 (errata proof)"
+     },
+     "prerequisites": [
+      "target:10.1",
+      "target:6.5",
+      "target:8.1",
+      "target:5.4",
+      "target:5.5",
+      "roadmap:LogicAndDefinabilityInNumberTheoryPartII §6.3",
+      "roadmap:SchemeAndStackFoundations §0.20",
+      "mathlib:IsDiscreteValuationRing"
+     ],
+     "api": [
+      {
+       "name": "isKrullDomain_integralClosure",
+       "role": "Mori–Nagata",
+       "statement": "normalization of a Noetherian domain is Krull"
+      }
+     ],
+     "tests": [
+      {
+       "name": "ufd",
+       "kind": "computation",
+       "statement": "k[x₁,x₂,…] is Krull, not Noetherian"
+      },
+      {
+       "name": "rank_two",
+       "kind": "non-example",
+       "statement": "a rank-two valuation ring is integrally closed, not Krull"
+      },
+      {
+       "name": "cusp",
+       "kind": "computation",
+       "statement": "k[t²,t³] ↦ k[t]"
+      }
+     ]
+    },
+    {
+     "id": "10.3",
+     "kind": "definition",
+     "name": "IntegralClosureOfIdealsAndReductionsPartII.IsFormallyEquidimensional",
+     "statement": "A Noetherian local ring is formally equidimensional when R̂ is equidimensional. (a) quotients, ht P + dim R/P = dim R, catenary; (b) criterion via minimal primes; (c) R/xR for a parameter x; (d) flat descent of equidimensionality; (e) gr_m(R) equidimensional iff R, for universally catenary R; (f) R[X] locally formally equidimensional; (g) locally formally equidimensional implies universally catenary and the dimension formula. Formally unmixed (DeformationAndDerivedPatchingAlgebra §3.13) implies formally equidimensional, not conversely.",
+     "hypotheses": [
+      "(R,m) Noetherian local"
+     ],
+     "locator": {
+      "source": "huneke-swanson",
+      "where": "Definition B.4.1, Lemma B.4.2, Corollary B.4.3, Proposition B.4.4, Lemmas B.4.5–B.4.7, Theorem B.4.8"
+     },
+     "prerequisites": [
+      "target:8.1",
+      "target:8.2",
+      "roadmap:SchemeAndStackFoundations §0.16",
+      "roadmap:SchemeAndStackFoundations §0.21",
+      "roadmap:DeformationAndDerivedPatchingAlgebra §3.13",
+      "tauceti:AdicCompletion.faithfullyFlat_of_isLocalRing",
+      "tauceti:Ideal.isNoetherianRing_adicCompletion",
+      "tauceti:TauCeti.Excellence.IsUniversallyCatenary",
+      "mathlib:AdicCompletion"
+     ],
+     "api": [
+      {
+       "name": "IsLocallyFormallyEquidimensional",
+       "role": "definition",
+       "statement": "every localization at a prime"
+      },
+      {
+       "name": "of_formallyUnmixed",
+       "role": "compatibility",
+       "statement": "formally unmixed implies formally equidimensional"
+      }
+     ],
+     "tests": [
+      {
+       "name": "plane_line",
+       "kind": "non-example",
+       "statement": "k[[x,y,z]]/(xy,xz) not formally equidimensional"
+      },
+      {
+       "name": "embedded",
+       "kind": "non-example",
+       "statement": "k[[x,y]]/(x²,xy) equidimensional, not unmixed"
+      },
+      {
+       "name": "dual_numbers",
+       "kind": "degenerate",
+       "statement": "k[ε]/(ε²) both"
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "key": "11",
+   "title": "Analytically unramified rings and finiteness",
+   "targets": [
+    {
+     "id": "11.1",
+     "kind": "theorem",
+     "name": "IntegralClosureOfIdealsAndReductionsPartII.idealIntegralClosure_map_completion_of_mPrimary",
+     "statement": "(a) (IR̂)‾ = ĪR̂ for m-primary I; (b) R̂ reduced iff some m-primary J and f → ∞ have (Jⁿ)‾ ⊆ J^{f(n)} for all n.",
+     "hypotheses": [
+      "(R,m) Noetherian local"
+     ],
+     "locator": {
+      "source": "huneke-swanson",
+      "where": "Lemma 9.1.1, Theorem 9.1.2 (4)"
+     },
+     "prerequisites": [
+      "roadmap:IntegralClosureOfIdealsAndReductions §1.6",
+      "roadmap:IntegralClosureOfIdealsAndReductions §3.2",
+      "tauceti:Ideal.isNoetherianRing_adicCompletion",
+      "mathlib:AdicCompletion",
+      "mathlib:Ideal.iInf_pow_eq_bot_of_isLocalRing"
+     ],
+     "api": [],
+     "tests": [
+      {
+       "name": "nagata",
+       "kind": "non-example",
+       "statement": "reduced R with non-reduced completion, I = 0"
+      },
+      {
+       "name": "x2y2",
+       "kind": "computation",
+       "statement": "k[x,y]_(x,y), I = (x²,y²)"
+      }
+     ]
+    },
+    {
+     "id": "11.2",
+     "kind": "theorem",
+     "name": "IntegralClosureOfIdealsAndReductionsPartII.isN1_of_isReduced_completion",
+     "statement": "(a) AU ⇒ reduced and R/P AU; reduced with all R/P AU ⇒ AU; (b) localizations; (c) AU ⇒ finite normalization, AU domains are N-1; (d) Nagata local domains, and reduced Nagata local rings, are AU.",
+     "hypotheses": [
+      "(R,m) Noetherian local"
+     ],
+     "locator": {
+      "source": "stacks-algebra",
+      "where": "Lemma 10.162.10 (032Y), Lemma 10.162.13 (0331); Huneke–Swanson Propositions 9.1.3, 9.1.4, Corollary 4.6.2 (1)"
+     },
+     "prerequisites": [
+      "roadmap:IntegralClosureOfIdealsAndReductions §3.2",
+      "roadmap:SchemeAndStackFoundations §0.20",
+      "tauceti:TauCeti.Ring.IsN1",
+      "tauceti:TauCeti.Ring.IsNagata",
+      "tauceti:TauCeti.Ring.IsNagata.quotient",
+      "tauceti:AdicCompletion.faithfullyFlat_of_isLocalRing",
+      "mathlib:Ideal.exists_pow_inf_eq_pow_smul"
+     ],
+     "api": [],
+     "tests": [
+      {
+       "name": "dual_numbers",
+       "kind": "non-example",
+       "statement": "k[ε]/(ε²) not AU"
+      },
+      {
+       "name": "node",
+       "kind": "computation",
+       "statement": "k[x,y]_(x,y)/(xy) AU with finite normalization"
+      }
+     ]
+    },
+    {
+     "id": "11.3",
+     "kind": "theorem",
+     "name": "IntegralClosureOfIdealsAndReductionsPartII.isReduced_completion_iff_finite_integralClosure",
+     "statement": "A Noetherian local domain is AU iff every finitely generated birational extension S has finite integral closure in K.",
+     "hypotheses": [
+      "R Noetherian local domain"
+     ],
+     "locator": {
+      "source": "huneke-swanson",
+      "where": "Theorem 9.2.2"
+     },
+     "prerequisites": [
+      "target:9.3",
+      "target:11.2",
+      "roadmap:IntegralClosureOfIdealsAndReductions §3.2"
+     ],
+     "api": [],
+     "tests": [
+      {
+       "name": "dvr",
+       "kind": "computation",
+       "statement": "k[[x]][1/x] closed"
+      },
+      {
+       "name": "nagata",
+       "kind": "non-example",
+       "statement": "Nagata local domain with non-finite normalization (HS Exercise 4.8)"
+      }
+     ]
+    },
+    {
+     "id": "11.4",
+     "kind": "theorem",
+     "name": "IntegralClosureOfIdealsAndReductionsPartII.finite_integralClosure_of_isNagata",
+     "statement": "For a reduced Nagata ring R and a finitely generated R-subalgebra A ⊆ R[t₁,…,t_k], the closure of A in R[t₁,…,t_k] is finite over A; hence (Iⁿ)‾ = Iⁿ⁻ᵏ(Iᵏ)‾ for n ≥ k and (Iⁿ⁺ᵏ)‾ ⊆ Iⁿ; multi-Rees algebras and finitely generated graded subalgebras likewise.",
+     "hypotheses": [
+      "R reduced and Nagata"
+     ],
+     "locator": {
+      "source": "stacks-algebra",
+      "where": "Lemma 10.162.2 (03GH), Proposition 10.162.15 (0334)"
+     },
+     "prerequisites": [
+      "target:6.3",
+      "target:6.6",
+      "roadmap:SchemeAndStackFoundations §0.20",
+      "tauceti:TauCeti.Ring.IsNagata"
+     ],
+     "api": [],
+     "tests": [
+      {
+       "name": "reduced_needed",
+       "kind": "non-example",
+       "statement": "k[ε]/(ε²), I = 0"
+      },
+      {
+       "name": "principal",
+       "kind": "computation",
+       "statement": "ℤ[x], I = (2x): k = 0"
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "key": "12",
+   "title": "Rees valuations, asymptotic primes and Ratliff's theorems",
+   "targets": [
+    {
+     "id": "12.1",
+     "kind": "definition",
+     "name": "IntegralClosureOfIdealsAndReductionsPartII.IsReesValuationSet",
+     "statement": "A set of Rees valuation rings: finitely many DVRs between R/Pᵢ and κ(Pᵢ), Pᵢ minimal, with (Iⁿ)‾ = ⋂ φᵢ⁻¹(IⁿVᵢ) for all n and no proper subset doing so. (a) membership by values; (b) characterization of w = min vᵢ/vᵢ(I); (c) uniqueness for I in no minimal prime, any ring; (d) principal ideals of Noetherian normal domains.",
+     "hypotheses": [
+      "R a ring, I an ideal; (b), (c) I in no minimal prime"
+     ],
+     "locator": {
+      "source": "huneke-swanson",
+      "where": "Definition 10.1.1, Remark 10.1.4, Lemma 10.1.5, Theorem 10.1.6 (errata), Example 10.1.2"
+     },
+     "prerequisites": [
+      "target:5.4",
+      "target:7.4",
+      "target:10.2",
+      "mathlib:IsDiscreteValuationRing",
+      "mathlib:ValuationSubring"
+     ],
+     "api": [
+      {
+       "name": "reesValuationSet_unique",
+       "role": "uniqueness",
+       "statement": "two sets of Rees valuation rings of I coincide when I lies in no minimal prime"
+      }
+     ],
+     "tests": [
+      {
+       "name": "unit",
+       "kind": "degenerate",
+       "statement": "I = R: empty set"
+      },
+      {
+       "name": "zero",
+       "kind": "non-example",
+       "statement": "I = 0 in a domain: not unique"
+      },
+      {
+       "name": "same",
+       "kind": "computation",
+       "statement": "(x²,y²) and (x,y): ord_(x,y)"
+      }
+     ]
+    },
+    {
+     "id": "12.2",
+     "kind": "theorem",
+     "name": "IntegralClosureOfIdealsAndReductionsPartII.exists_isReesValuationSet",
+     "statement": "(a) existence in Noetherian rings, RV(I) ⊆ ⋃ RV(I(R/P)); (b) construction via normalizations of the charts R[I/aᵢ] and (Iⁿ)‾ = ⋂ aᵢⁿS̄ᵢ ∩ R; (c) one chart under the unit hypothesis; (d) one-dimensional semilocal domains.",
+     "hypotheses": [
+      "R Noetherian; (b)–(d) R a domain"
+     ],
+     "locator": {
+      "source": "huneke-swanson",
+      "where": "Theorem 10.2.2, Lemma 10.2.1, Proposition 10.2.3 (errata), Proposition 10.2.5 (errata), Example 10.3.2"
+     },
+     "prerequisites": [
+      "target:5.5",
+      "target:7.5",
+      "target:10.2",
+      "target:12.1",
+      "roadmap:IntegralClosureOfIdealsAndReductions §1.5",
+      "tauceti:TauCeti.IsIntegralClosure.isNoetherianRing"
+     ],
+     "api": [],
+     "tests": [
+      {
+       "name": "maximal",
+       "kind": "computation",
+       "statement": "(x,y): one Rees valuation"
+      },
+      {
+       "name": "xm",
+       "kind": "computation",
+       "statement": "(x²,xy): ord_x and ord_(x,y)"
+      }
+     ]
+    },
+    {
+     "id": "12.3",
+     "kind": "theorem",
+     "name": "IntegralClosureOfIdealsAndReductionsPartII.asymptoticSamuel_eq_min",
+     "statement": "v̄_I = minᵢ vᵢ/vᵢ(I) for I in no minimal prime of a Noetherian ring; rational or ∞ values; ultrametric and superadditive; v̄_R = ∞.",
+     "hypotheses": [
+      "R Noetherian, I in no minimal prime"
+     ],
+     "locator": {
+      "source": "huneke-swanson",
+      "where": "Lemma 10.1.5 and the display after it"
+     },
+     "prerequisites": [
+      "target:7.6",
+      "target:12.1",
+      "target:12.2"
+     ],
+     "api": [],
+     "tests": [
+      {
+       "name": "xm",
+       "kind": "computation",
+       "statement": "I = (x²,xy): v̄_I(x) = 1/2, v̄_I(y) = 0"
+      }
+     ]
+    },
+    {
+     "id": "12.4",
+     "kind": "theorem",
+     "name": "IntegralClosureOfIdealsAndReductionsPartII.iUnion_associatedPrimes_eq_centres",
+     "statement": "For I in no minimal prime of a Noetherian ring, ⋃ₙ Ass(R/(Iⁿ)‾) is the finite set of centres of the Rees valuations.",
+     "hypotheses": [
+      "R Noetherian, I in no minimal prime"
+     ],
+     "locator": {
+      "source": "huneke-swanson",
+      "where": "Discussion 10.1.3, Corollary 10.2.4"
+     },
+     "prerequisites": [
+      "target:7.5",
+      "target:12.1",
+      "target:12.2",
+      "mathlib:associatedPrimes"
+     ],
+     "api": [],
+     "tests": [
+      {
+       "name": "m_primary",
+       "kind": "computation",
+       "statement": "{m}"
+      },
+      {
+       "name": "xm",
+       "kind": "computation",
+       "statement": "{(x), (x,y)}"
+      },
+      {
+       "name": "zero",
+       "kind": "non-example",
+       "statement": "I = 0 excluded"
+      }
+     ]
+    },
+    {
+     "id": "12.5",
+     "kind": "theorem",
+     "name": "IntegralClosureOfIdealsAndReductionsPartII.isLocallyFormallyEquidimensional_iff_isUniversallyCatenary",
+     "statement": "(a) Ratliff: colon equality for parameter ideals in locally formally equidimensional rings, associated primes of height n; (b) converse; (c) universally catenary ⇔ dimension formula ⇔ locally formally equidimensional for Noetherian domains; (d) formally equidimensional local rings are locally so and universally catenary; (e) R(X) formally equidimensional; (f) minimal primes of gr_I(R) have full dimension.",
+     "hypotheses": [
+      "R Noetherian; (c) a domain; (d)–(f) local formally equidimensional"
+     ],
+     "locator": {
+      "source": "huneke-swanson",
+      "where": "Theorems 5.4.1, 5.4.5, Corollary 5.4.2, Lemma 5.4.4, Exercises 4.17, 5.15, Theorems B.5.1, B.5.2, Proposition 5.4.8"
+     },
+     "prerequisites": [
+      "target:5.5",
+      "target:6.3",
+      "target:6.5",
+      "target:8.1",
+      "target:8.2",
+      "target:9.5",
+      "target:10.1",
+      "target:10.2",
+      "target:10.3",
+      "roadmap:IntegralClosureOfIdealsAndReductions §1.5",
+      "roadmap:IntegralClosureOfIdealsAndReductions §1.6",
+      "roadmap:SchemeAndStackFoundations §0.17",
+      "roadmap:SchemeAndStackFoundations §0.20",
+      "roadmap:SchemeAndStackFoundations §4.13",
+      "tauceti:AdicCompletion.faithfullyFlat_of_isLocalRing"
+     ],
+     "api": [],
+     "tests": [
+      {
+       "name": "nagata",
+       "kind": "non-example",
+       "statement": "the non-catenary local domain of SchemeAndStackFoundations §0.16 fails all three"
+      },
+      {
+       "name": "node_gr",
+       "kind": "computation",
+       "statement": "k[[x,y]]/(xy), I = (x): gr = k[[y]][X]/(yX)"
+      },
+      {
+       "name": "n_one",
+       "kind": "degenerate",
+       "statement": "n = 1: parameters avoid minimal primes"
+      }
+     ]
+    },
+    {
+     "id": "12.6",
+     "kind": "theorem",
+     "name": "IntegralClosureOfIdealsAndReductionsPartII.mem_associatedPrimes_iff_analyticSpread_eq",
+     "statement": "(a) RV(W⁻¹I) = Rees valuations whose centre misses W; (b) for P ⊇ I, ℓ(I_P) = dim R_P ⇒ P a centre, conversely for locally formally equidimensional R; (c) McAdam; (d) Burch.",
+     "hypotheses": [
+      "R Noetherian; (a), (b) I in no minimal prime; (c) R formally equidimensional local; (c), (d) I proper"
+     ],
+     "locator": {
+      "source": "huneke-swanson",
+      "where": "Proposition 10.4.1, Theorem 10.4.2, Theorem 5.4.6, Proposition 5.4.7"
+     },
+     "prerequisites": [
+      "target:5.2",
+      "target:6.3",
+      "target:7.5",
+      "target:8.2",
+      "target:10.3",
+      "target:12.4",
+      "target:12.5"
+     ],
+     "api": [],
+     "tests": [
+      {
+       "name": "unit",
+       "kind": "non-example",
+       "statement": "I = R with dim R = 1"
+      },
+      {
+       "name": "x_vs_xm",
+       "kind": "computation",
+       "statement": "(x): ℓ 1, m not associated; (x²,xy): ℓ 2, m associated"
+      },
+      {
+       "name": "plane_line",
+       "kind": "non-example",
+       "statement": "k[[x,y,z]]/(xy,xz), I = (x+y)"
+      }
+     ]
+    },
+    {
+     "id": "12.7",
+     "kind": "definition",
+     "name": "IntegralClosureOfIdealsAndReductionsPartII.IsDivisorial",
+     "statement": "V divisorial w.r.t. R when trdeg κ(V) over κ(P) = ht P − 1. (a) divisorial ⇒ DVR, essentially of finite type for locally AU R; (b) change of base ring; (c) Rees valuations are divisorial where R_P is formally equidimensional; (d) divisorial valuations of local domains are Rees valuations of primary ideals.",
+     "hypotheses": [
+      "R a Noetherian domain"
+     ],
+     "locator": {
+      "source": "huneke-swanson",
+      "where": "Definition 9.3.1, Theorem 9.3.2, Lemma 9.3.3, Propositions 10.4.3, 10.4.4"
+     },
+     "prerequisites": [
+      "target:8.1",
+      "target:10.2",
+      "target:11.3",
+      "target:12.1",
+      "target:12.2",
+      "target:12.5",
+      "roadmap:IntegralClosureOfIdealsAndReductions §1.6"
+     ],
+     "api": [],
+     "tests": [
+      {
+       "name": "order",
+       "kind": "computation",
+       "statement": "ord_(x,y) divisorial"
+      },
+      {
+       "name": "transcendental",
+       "kind": "non-example",
+       "statement": "arc valuation with residue field k not divisorial"
+      }
+     ]
+    },
+    {
+     "id": "12.8",
+     "kind": "theorem",
+     "name": "IntegralClosureOfIdealsAndReductionsPartII.reesValuations_mul",
+     "statement": "For nonzero ideals of a Noetherian domain: RV(I) ∪ RV(J) ⊆ RV(IJ), with equality for I locally principal or R locally formally equidimensional of dimension ≤ 2; RV(I·R[X]) = Gauss extensions of RV(I).",
+     "hypotheses": [
+      "R a Noetherian domain, I, J nonzero"
+     ],
+     "locator": {
+      "source": "huneke-swanson",
+      "where": "Propositions 10.4.5, 10.4.7, 10.4.8, 10.4.9, Remark 6.1.3"
+     },
+     "prerequisites": [
+      "target:6.7",
+      "target:8.1",
+      "target:12.2",
+      "target:12.7",
+      "roadmap:ClassicalAdicEtaleCohomology §5.3"
+     ],
+     "api": [],
+     "tests": [
+      {
+       "name": "dim3",
+       "kind": "non-example",
+       "statement": "k[X,Y,Z], (X,Y)(X,Z) gains ord_(X,Y,Z)"
+      },
+      {
+       "name": "principal",
+       "kind": "computation",
+       "statement": "(x)(x,y)"
+      }
+     ]
+    },
+    {
+     "id": "12.9",
+     "kind": "theorem",
+     "name": "IntegralClosureOfIdealsAndReductionsPartII.reesValuations_monomial",
+     "statement": "The Rees valuations of a nonzero monomial ideal over a field are the monomial valuations of the facets of its Newton polyhedron not in coordinate hyperplanes, with v_w(I) = c.",
+     "hypotheses": [
+      "k a field, I a nonzero monomial ideal of k[X₁,…,X_d]"
+     ],
+     "locator": {
+      "source": "huneke-swanson",
+      "where": "Definition 6.1.4, Proposition 10.3.4, Theorem 10.3.5 (corrected by the remark after it)"
+     },
+     "prerequisites": [
+      "target:6.4",
+      "target:12.1",
+      "target:12.2"
+     ],
+     "api": [],
+     "tests": [
+      {
+       "name": "xy",
+       "kind": "computation",
+       "statement": "(X,Y): only a + b = 1"
+      },
+      {
+       "name": "x3xyy2",
+       "kind": "computation",
+       "statement": "v₁ = a+b (2), v₂ = a+2b (3); X³Y² test"
+      },
+      {
+       "name": "x2",
+       "kind": "computation",
+       "statement": "(X²): ord_X with value 2"
+      }
+     ]
+    },
+    {
+     "id": "12.10",
+     "kind": "definition",
+     "name": "IntegralClosureOfIdealsAndReductionsPartII.rationalPower",
+     "statement": "I_α = {x : x^q ∈ (I^p)‾} for α = p/q ≥ 0: integrally closed ideals, I_n = (Iⁿ)‾, decreasing, I_αI_β ⊆ I_{α+β}, I_{>0} = √I; for positive height, membership by Rees valuations, I_α = I_{⌈eα⌉/e}, and the closure of R[It,t⁻¹] in R[u,u⁻¹] (t = uᵉ) is ⊕ I_{i/e}uⁱ with reduced associated graded.",
+     "hypotheses": [
+      "R Noetherian; (b), (c) I of positive height"
+     ],
+     "locator": {
+      "source": "huneke-swanson",
+      "where": "Definition 10.5.1, Proposition 10.5.2, Definition 10.5.3, Example 10.5.4, Proposition 10.5.5, Theorem 10.5.6"
+     },
+     "prerequisites": [
+      "target:6.1",
+      "target:6.3",
+      "target:12.1",
+      "target:12.2"
+     ],
+     "api": [],
+     "tests": [
+      {
+       "name": "x2y2",
+       "kind": "computation",
+       "statement": "I_{1/2} = (x,y), I_{3/2} = (x,y)³, T = R[(x,y)u,u⁻¹]"
+      },
+      {
+       "name": "unit",
+       "kind": "degenerate",
+       "statement": "I = R: e = 1, I_α = R"
+      },
+      {
+       "name": "zero_exponent",
+       "kind": "degenerate",
+       "statement": "I_0 = R"
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "key": "13",
+   "title": "Multiplicity and integral closure",
+   "targets": [
+    {
+     "id": "13.1",
+     "kind": "theorem",
+     "name": "IntegralClosureOfIdealsAndReductionsPartII.multiplicity_eq_length_of_isMinimalReductionOf",
+     "statement": "(a) reductions of m-primary ideals have the same multiplicity on every finite module; (b) CM with infinite residue field: e(I) = λ(R/J) for a minimal reduction J; (c) for x ∈ I with dim R/xR = d − 1, e(I′; M′) ≥ e(I; M), equality iff λ((IⁿM :_M x)/Iⁿ⁻¹M) is eventually of degree ≤ d − 2.",
+     "hypotheses": [
+      "(R,m) Noetherian local of dimension d; (b) Cohen–Macaulay, infinite residue field"
+     ],
+     "locator": {
+      "source": "huneke-swanson",
+      "where": "Proposition 11.2.1, Proposition 11.2.2, Lemma 11.1.7"
+     },
+     "prerequisites": [
+      "target:8.2",
+      "target:9.6",
+      "roadmap:IntegralClosureOfIdealsAndReductions §1.3",
+      "roadmap:IntegralClosureOfIdealsAndReductions §2.2",
+      "roadmap:IntegralClosureOfIdealsAndReductions §4.1",
+      "roadmap:DeformationAndDerivedPatchingAlgebra §3.11",
+      "roadmap:DeformationAndDerivedPatchingAlgebra §3.13",
+      "roadmap:PadicLocalLanglandsForGL2Qp §0.5"
+     ],
+     "api": [],
+     "tests": [
+      {
+       "name": "square",
+       "kind": "computation",
+       "statement": "k[[x,y]], I = (x,y)², J = (x²,y²): 4 = λ(R/J)"
+      },
+      {
+       "name": "not_cm",
+       "kind": "non-example",
+       "statement": "k[[x,y]]/(x²,xy), J = (y): e = 1 ≠ 2"
+      },
+      {
+       "name": "regular_param",
+       "kind": "computation",
+       "statement": "x in k[[x,y]], I = m: equality"
+      }
+     ]
+    },
+    {
+     "id": "13.2",
+     "kind": "theorem",
+     "name": "IntegralClosureOfIdealsAndReductionsPartII.le_idealIntegralClosure_iff_multiplicity_eq",
+     "statement": "Rees: for a formally equidimensional Noetherian local ring and m-primary I ⊆ J, J ⊆ Ī iff e(I) = e(J).",
+     "hypotheses": [
+      "(R,m) formally equidimensional Noetherian local",
+      "I ⊆ J m-primary"
+     ],
+     "locator": {
+      "source": "huneke-swanson",
+      "where": "Theorem 11.3.1"
+     },
+     "prerequisites": [
+      "target:5.5",
+      "target:6.5",
+      "target:9.3",
+      "target:9.5",
+      "target:10.2",
+      "target:10.3",
+      "target:12.5",
+      "target:12.10",
+      "target:13.1",
+      "roadmap:IntegralClosureOfIdealsAndReductions §1.5",
+      "roadmap:IntegralClosureOfIdealsAndReductions §1.6",
+      "roadmap:IntegralClosureOfIdealsAndReductions §3.3",
+      "roadmap:IntegralClosureOfIdealsAndReductions §4.1",
+      "roadmap:DeformationAndDerivedPatchingAlgebra §3.12",
+      "roadmap:DeformationAndDerivedPatchingAlgebra §3.13",
+      "roadmap:PadicLocalLanglandsForGL2Qp §0.5",
+      "roadmap:SchemeAndStackFoundations §0.20"
+     ],
+     "api": [],
+     "tests": [
+      {
+       "name": "plane_line",
+       "kind": "non-example",
+       "statement": "k[[x,y,z]]/(xy,xz), I = (y,z,x²) ⊆ m: e = 1 = 1, x ∉ Ī"
+      },
+      {
+       "name": "x2y2",
+       "kind": "computation",
+       "statement": "(x²,y²) ⊆ (x,y)²: e = 4; (x,y²): e = 2"
+      }
+     ]
+    },
+    {
+     "id": "13.3",
+     "kind": "theorem",
+     "name": "IntegralClosureOfIdealsAndReductionsPartII.le_idealIntegralClosure_iff_multiplicity_localization_eq",
+     "statement": "Böger: for a formally equidimensional Noetherian local ring and ideals I ⊆ J ⊆ √I with ℓ(I) = ht I, J ⊆ Ī iff e(I_P) = e(J_P) for every prime P minimal over I.",
+     "hypotheses": [
+      "(R,m) formally equidimensional Noetherian local",
+      "I ⊆ J ⊆ √I",
+      "ℓ(I) = ht I"
+     ],
+     "locator": {
+      "source": "huneke-swanson",
+      "where": "Corollary 11.3.2"
+     },
+     "prerequisites": [
+      "target:5.2",
+      "target:9.5",
+      "target:12.5",
+      "target:13.2",
+      "roadmap:IntegralClosureOfIdealsAndReductions §2.2"
+     ],
+     "api": [],
+     "tests": [
+      {
+       "name": "x2y2",
+       "kind": "computation",
+       "statement": "k[[x,y,z]], I = (x²,y²): J = (x,y)² passes, J = (x,y²) fails"
+      },
+      {
+       "name": "spread_needed",
+       "kind": "non-example",
+       "statement": "k[[x,y]], I = (x²,xy), J = (x): equal multiplicities, x ∉ Ī"
+      }
+     ]
+    }
+   ]
+  }
+ ],
+ "suppliers": [
+  {
+   "roadmap": "IntegralClosureOfIdealsAndReductions",
+   "sections": [
+    "Conventions",
+    "§1.1",
+    "§1.2",
+    "§1.3",
+    "§1.4",
+    "§1.5",
+    "§1.6",
+    "§2.1",
+    "§2.2",
+    "§2.3",
+    "§3.1",
+    "§3.2",
+    "§3.3",
+    "§4.1"
+   ],
+   "what": "integral closure of ideals and its first laws, reductions, fibre cone, analytic spread, Northcott–Rees, Rees characterization, finiteness, invariance of multiplicity; definitions copied byte for byte"
+  },
+  {
+   "roadmap": "DeformationAndDerivedPatchingAlgebra",
+   "sections": [
+    "§3.11",
+    "§3.12",
+    "§3.13"
+   ],
+   "what": "Hilbert–Samuel polynomial and multiplicity, completion/flat/finite local maps, e(I^r) = r^d e(I), superficial elements of m-primary ideals over infinite residue fields, generic residue extension, CM length equality, formally unmixed rings"
+  },
+  {
+   "roadmap": "PadicLocalLanglandsForGL2Qp",
+   "sections": [
+    "§0.5"
+   ],
+   "what": "Hilbert–Samuel polynomial, normalised coefficient, associativity formula"
+  },
+  {
+   "roadmap": "SchemeAndStackFoundations",
+   "sections": [
+    "§0.7a",
+    "§0.16",
+    "§0.17",
+    "§0.20",
+    "§0.21",
+    "§4.13"
+   ],
+   "what": "linear Noether normalization, catenary rings, Serre conditions, Japanese/Nagata rings and finiteness, excellence of complete local rings, Serre criterion"
+  },
+  {
+   "roadmap": "GroebnerGeometry",
+   "sections": [
+    "§4.2"
+   ],
+   "what": "extended Rees algebra and associated graded ring"
+  },
+  {
+   "roadmap": "LogicAndDefinabilityInNumberTheoryPartII",
+   "sections": [
+    "§6.3"
+   ],
+   "what": "height-one intersection theorem for Noetherian normal domains"
+  },
+  {
+   "roadmap": "ClassicalAdicEtaleCohomology",
+   "sections": [
+    "§5.3"
+   ],
+   "what": "Gauss valuation ring V(T)"
+  }
+ ],
+ "consumers": [
+  {
+   "roadmap": "WeightedBlowUps",
+   "what": "§§7.4, 11.4, 12.9, 12.10 (open target on the board)"
+  },
+  {
+   "roadmap": "NormalizedLinksAndModelFunctions",
+   "what": "§§5.1, 7.3, 7.4, 7.6, 12.1–12.4 (open target on the board)"
+  },
+  {
+   "roadmap": "ConeComplexesAndSubdivisions",
+   "what": "Newton polyhedra §§6.4, 12.9 (open target on the board)"
+  },
+  {
+   "roadmap": "IntegralClosureOfIdealsAndReductionsPartIII",
+   "what": "proposed: normal homomorphisms, sheaf forms and normalized blow-ups; uses §§5.4, 6.2, 6.5, 7.3, 11.4, 12.2"
+  }
+ ],
+ "gaps": []
+}
