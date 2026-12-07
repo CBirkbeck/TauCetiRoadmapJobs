@@ -25,8 +25,11 @@ ring has value at most `1`, so the README's additive inequalities appear reverse
 
 Headline theorems stated below:
 
+* the degree formula: the degree of a finite extension is the sum, over the prolongations, of the
+  local degrees over the henselizations (Layer 1);
 * Ostrowski's lemma: the defect of a finite extension at a prolongation is a power of the residue
-  characteristic exponent (Layer 1);
+  characteristic exponent (Layer 1); with the degree formula it gives Ostrowski's defect formula
+  `[L : K] = Σ dᵢeᵢfᵢ`;
 * a valued field is defectless exactly when its henselization is (Layer 2);
 * a henselian defectless field is algebraically maximal (Layer 2);
 * Kuhlmann's characterization: in positive characteristic, a valued field is henselian and
@@ -38,8 +41,8 @@ Headline theorems stated below:
   element (Layer 5);
 * a henselian field is a tame field exactly when it is algebraically maximal with `p`-divisible
   value group and perfect residue field (Layer 6);
-* every Galois defect extension of prime degree of a deeply ramified field has independent
-  defect (Layer 7);
+* over a deeply ramified field, a Galois defect extension of prime degree always has
+  independent defect (Layer 7);
 * the generalized stability theorem, with its inseparable and separable forms, and inertial
   generation (Layer 8);
 * henselian rationality of immediate function fields of transcendence degree one over a tame
@@ -47,10 +50,9 @@ Headline theorems stated below:
 * the finiteness criterion for the integral closure of a valuation ring and the criterion for
   essential finite generation of an extension of valuation rings (Layer 10).
 
-Every headline theorem of the README is statable at the pins and is stated here. Ostrowski's
-formula `[L : K] = Σ dᵢeᵢfᵢ` over all prolongations is not restated: given Ostrowski's lemma
-below at every prolongation, it is the degree formula `[L : K] = Σ [L_wʰ : Kʰ]` of the tensor
-decomposition, which LocalFieldsRamificationPartII §1.4 owns.
+Every headline theorem of the README is statable at the pins and is stated here; Ostrowski's
+defect formula is carried by `finrank_eq_finsum_relfinrank_henselization` together with
+`exists_relfinrank_henselization_sup_eq`.
 -/
 
 namespace TauCetiRoadmap.DefectOfValuedFields
@@ -126,6 +128,22 @@ noncomputable def inertiaField (K : Type*) {Ω : Type*} [Field K] [Field Ω] [Al
     (U : ValuationSubring Ω) : IntermediateField K Ω :=
   separableClosure K Ω ⊓
     IntermediateField.fixedField ((U.inertiaSubgroup K).map (U.decompositionSubgroup K).subtype)
+
+/-- **The degree formula.** Let `L ⊆ Kᵃ` be finite over `K` and choose, for each prolongation `W`
+of `V` to `L`, a valuation subring `U W` of `Kᵃ` restricting to `W`. Then `[L : K]` is the sum over
+the prolongations of the local degrees `[L·Kʰ : Kʰ]`, with `Kʰ` the henselization of `K` at `U W`;
+each term does not depend on the choice of `U W`. With Ostrowski's lemma at each `U W` this is
+Ostrowski's defect formula `[L : K] = Σ dᵢeᵢfᵢ` (Kuhlmann 2010, Illinois J. Math., (1.2);
+Kuhlmann–Naseem (9), (10); Endler, *Valuation theory*, (17.5)). -/
+theorem finrank_eq_finsum_relfinrank_henselization {K : Type*} [Field K] (V : ValuationSubring K)
+    (L : IntermediateField K (AlgebraicClosure K)) [FiniteDimensional K L]
+    (U : {W : ValuationSubring L // W.comap (algebraMap K L) = V} →
+      ValuationSubring (AlgebraicClosure K))
+    (hU : ∀ W, (U W).comap (algebraMap L (AlgebraicClosure K)) = W.1) :
+    Module.finrank K L =
+      ∑ᶠ W : {W : ValuationSubring L // W.comap (algebraMap K L) = V},
+        (henselization K (U W)).relfinrank (henselization K (U W) ⊔ L) := by
+  sorry
 
 /-- **Ostrowski's lemma.** Let `U` be a valuation subring of `Kᵃ` and `L ⊆ Kᵃ` an extension of
 `K` with `[L·Kʰ : Kʰ]` finite (an h-finite extension, for instance a finite one), with the
@@ -299,8 +317,8 @@ def IsDeeplyRamified {K : Type*} [Field K] (V : ValuationSubring K) : Prop :=
     U.comap (algebraMap K _) = V ∧
       Subsingleton (Ω[U.valuation.valuationSubring⁄(restrictValuation K U).valuationSubring])
 
-/-- **Deeply ramified fields have only independent defect.** Every Galois defect extension of
-prime degree of a deeply ramified field has independent defect: if `L/K` is Galois of prime
+/-- **Deeply ramified fields have only independent defect.** Over a deeply ramified field, a
+Galois defect extension of prime degree always has independent defect: if `L/K` is Galois of prime
 degree, unibranched and immediate for `V`, and `σ` is a nontrivial automorphism, then `Σ_σ` is
 as in `HasIndependentDefect` (Cutkosky–Kuhlmann–Rzepka, Theorem 1.3; Kuhlmann–Rzepka 2023,
 Theorem 1.10). -/

@@ -18,8 +18,8 @@ henselian and defectless exactly when it has no proper immediate separable-algeb
 and all its finite purely inseparable extensions are defectless. A henselian field is tame
 exactly when it is algebraically maximal with `p`-divisible value group and perfect residue
 field. In characteristic `p`, an Artin–Schreier defect extension has independent defect exactly
-when its distance is the lower edge of a proper convex subgroup, and every Galois defect
-extension of prime degree of a deeply ramified field has independent defect. If `K` is
+when its distance is the lower edge of a proper convex subgroup, and over a deeply ramified
+field a Galois defect extension of prime degree always has independent defect. If `K` is
 defectless, every valued function field over `K` without transcendence defect is defectless
 (the generalized stability theorem), and under separability and torsion-freeness hypotheses it
 is inertially generated; an immediate function field of transcendence degree one over a tame
@@ -203,7 +203,7 @@ Datta (D23) §1; Endler, *Valuation theory* (Endler72), §18). In Lean the condi
 
 For a finite extension `(L, W)/(K, V)`, a `K`-basis `b₁, …, b_n` of `L` is a *valuation basis*
 when `v(Σ cᵢbᵢ) = minᵢ v(cᵢbᵢ)` for all `cᵢ ∈ K`; in Lean, `W.valuation (Σ cᵢbᵢ)` is the maximum
-of the `W.valuation (cᵢbᵢ)` (K10a §1; Cubides Kovacsics–Kuhlmann–Blaszczok (BCK) Definition 1.1).
+of the `W.valuation (cᵢbᵢ)` (K10a §1; Blaszczok–Cubides Kovacsics–Kuhlmann (BCK) Definition 1.1).
 A *standard* valuation basis consists of the products `xᵢyⱼ`, where the values of the `xᵢ` are
 representatives of `Γ_L/Γ_K` and the `yⱼ` are units of `W` whose residues form a basis of
 `κ_L/κ_K`. Prove that the following are equivalent: `[L : K] = e(W/V)·f(W/V)`; `L` has a standard
@@ -249,8 +249,13 @@ comparisons only.
 Let `L/K` be finite and `W₁, …, W_g` the distinct prolongations of `V` to `L`. Prove the
 *fundamental inequality* `Σᵢ e(Wᵢ/V)·f(Wᵢ/V) ≤ [L : K]`, and more precisely
 `[L : K] = Σᵢ [L_{Wᵢ}ʰ : Kʰ]` with `e(Wᵢ/V)·f(Wᵢ/V) ≤ [L_{Wᵢ}ʰ : Kʰ]` (K10a (1.2); Kuhlmann–Naseem
-(KN) (9), (10); Endler72 (17.5)). Route: the tensor decomposition of LocalFieldsRamificationPartII
-§1.4 gives the degree formula; each `L_{Wᵢ}ʰ/Kʰ` is an extension of henselian fields with the
+(KN) (9), (10); Endler72 (17.5)). For `L ⊆ Kᵃ` the degree formula is
+`finrank_eq_finsum_relfinrank_henselization`: if, for each prolongation `W` of `V` to `L`, `U_W` is a
+valuation subring of `Kᵃ` restricting to `W`, then `[L : K] = Σ_W [L·Kʰ : Kʰ]` with
+`Kʰ = henselization K U_W`; the term of `W` is `[L_Wʰ : Kʰ]` and does not depend on the choice of
+`U_W`, two choices being conjugate over `L` (RigidAnalyticGeometry §8.2, step (iii)). Route: the
+tensor decomposition of LocalFieldsRamificationPartII §1.4 gives the degree formula, with
+`L_Wʰ = L·Kʰ` (§2.8 there); each `L_{Wᵢ}ʰ/Kʰ` is an extension of henselian fields with the
 value groups and residue fields of `Wᵢ` and `V` (§1.3 there: henselization is immediate), so
 AxKochenErshov Layer 1 bounds `e·f` by its degree.
 
@@ -330,7 +335,8 @@ of `Kᵃ` and `L ⊆ Kᵃ` with `[L·Kʰ : Kʰ]` finite, `[L·Kʰ : Kʰ] = pⁿ�
 where `W = U ∩ L`, `V = U ∩ K` and `Kʰ = henselization K U`. In particular `d = 1` if `p = 1`, and
 a unibranched extension of prime degree `q` is a defect extension exactly when it is immediate,
 since `q = d·e·f` with `d`, `e`, `f` positive integers. Hence for finite `L/K`,
-`[L : K] = Σᵢ d(Wᵢ/V)·e(Wᵢ/V)·f(Wᵢ/V)`, by the degree formula of §1.1
+`[L : K] = Σᵢ d(Wᵢ/V)·e(Wᵢ/V)·f(Wᵢ/V)`, by the degree formula of §1.1,
+`finrank_eq_finsum_relfinrank_henselization`, with the lemma applied at each `U_W`
 (Ostrowski35, the lemma of Ostrowski; K11 (2.1) and the proof after Lemma 4.17; KN §2.2, (10);
 Kuhlmann's book draft (Kbook) Lemma 11.17, Corollary 11.18; ZariskiSamuelII Chapter VI, Corollary
 to Theorem 25). Further, every finite extension of `Kᵗ` is a tower of normal extensions of degree
@@ -340,8 +346,9 @@ Artin–Schreier extension if `char K = p` and a Kummer extension of degree `p` 
 Route: by §1.1 assume `K` henselian; by §1.3 replace `K` by `Kᵗ`; `Gal(Kˢ/Kᵗ)` is pro-`p`
 (LocalFieldsRamificationPartII §2.2), so an open subgroup is the end of a chain of open subgroups
 each normal of index `p` in the next (Mathlib's finite `p`-group theory at a finite level), and
-purely inseparable steps have degree `p`; a degree-`p` step has `d·e·f = p`, so `d ∈ {1, p}`;
-multiply with §1.2.
+purely inseparable steps have degree `p`; for a degree-`p` step `M/N` with `Kᵗ ⊆ N`, `e` and `f`
+are powers of `p`, since `Γ_N` is `p′`-divisible and `κ_N` separably closed (§1.3), so `e·f ≤ p`
+forces `e·f ∈ {1, p}` and `d = p/(e·f) ∈ {1, p}`; multiply with §1.2.
 
 *Needs:* §§1.1–1.3; LocalFieldsRamificationPartII §2.2; Mathlib `IsPGroup`,
 `Sylow`, `IsGalois`, Kummer theory (`isCyclic_tfae`), `IntermediateField.relfinrank`; Tau Ceti
@@ -490,14 +497,22 @@ Prove:
   fields, so is `(K, V)` (K10b Lemma 2.17); if `(K, V₁)` and `(κ₁, V̄)` are henselian, `(K, V)` is
   defectless exactly when both are (Rzepka–Szewczyk (RS) Lemma 2.10). Route: count prolongations
   of `V₁` and then of `V̄`, with `e(W/V) = e(W₁/V₁)·e(W̄/V̄)` (§1.5).
+- **Finitely ramified fields.** Every finitely ramified field (AxKochenErshov Conventions) is a
+  defectless field (Kbook Theorem 11.34). Route: the coarsening `V[1/p]` has residue characteristic
+  `0`, and the valuation it induces on its residue field has value group the convex subgroup
+  generated by `v(p)`, which has a least positive element and no nontrivial proper convex subgroup
+  because only finitely many values lie in `(0, v(p)]`, so it is a discrete valuation ring of
+  characteristic `0`; the first two bullets and composition apply. For a henselian `p`-valued field
+  this is the degree formula `[L : K] = e·f` of PadicallyClosedFields §0.3.
 - **Tame lifting.** For henselian `K` the following are equivalent: `K` is defectless; some (every)
   subextension `N` of `Kᵗ/K` is; `Kᵗ` is; every finite purely wild extension of `K` is defectless;
   and the same with separably defectless and separable purely wild extensions (Kuhlmann 2016 (K16)
   Theorem 2.22). Route: §1.3, and LocalFieldsRamificationPartII §3.5 (`Kᵃ = Kᵗ·P` for a maximal
   purely wild `P`).
 
-*Needs:* §§0.2–0.3, 1.1–1.5, 2.1–2.2; AxKochenErshov §2.3; LocalFieldsRamificationPartII §§3.5,
-5.1; Mathlib `IsIntegralClosure.finite`, `IsIntegralClosure.isDedekindDomain`,
+*Needs:* §§0.2–0.3, 1.1–1.5, 2.1–2.2; AxKochenErshov Conventions (finitely ramified fields) and
+§2.3; LocalFieldsRamificationPartII §§3.5, 5.1; PadicallyClosedFields §0.3 (comparison only); Mathlib
+`IsIntegralClosure.finite`, `IsIntegralClosure.isDedekindDomain`,
 `Module.Flat.flat_iff_torsion_eq_bot_of_isBezout`, `Ideal.sum_ramification_inertia_eq_finrank`.
 
 **Checks.**
@@ -583,11 +598,11 @@ maximal field that is not defectless (§2.4).
 
 ### Dependencies
 
-Layers 0–1; AxKochenErshov §2.3; LocalFieldsRamificationPartII §§1.3, 1.4, 2.8, 3.5, 5.1; Mathlib
-integral closure and ramification theory of Dedekind domains, flatness over Bézout rings,
+Layers 0–1; AxKochenErshov Conventions and §2.3; LocalFieldsRamificationPartII §§1.3, 1.4, 2.8, 3.5,
+5.1; Mathlib integral closure and ramification theory of Dedekind domains, flatness over Bézout rings,
 `PerfectClosure`, `Algebra.IsTranscendentalSeparable`, `IsIntegrallyClosedIn`;
-AdicCoefficientsAndComparisonsPartII §5.2a, EtaleCohomologyFoundations §F.0.A1
-and K2SymbolsBrauer §10.27 for comparisons only.
+AdicCoefficientsAndComparisonsPartII §5.2a, EtaleCohomologyFoundations §F.0.A1,
+K2SymbolsBrauer §10.27 and PadicallyClosedFields §0.3 for comparisons only.
 
 ## Layer 3: distances and immediate extensions
 
@@ -932,8 +947,9 @@ Let `char K = p`. Prove:
   extension in which it is relatively separable-algebraically closed, and `K/K₀` is finite and
   defectless, then `K` admits a maximal immediate extension in which it is relatively
   separable-algebraically closed, for every coarsening (Kuhlmann 2019 (K19c) Lemma 3.1, the
-  corrected K10a Lemma 4.13, whose "relatively algebraically closed" form fails for inseparable
-  `K/K₀`, K19c Example 2.2). Hence if `K₀` is separable-algebraically maximal and `K/K₀` is finite and
+  corrected K10a Lemma 4.13; the proof of the original "relatively algebraically closed" form used
+  a claim on relative algebraic closure in composita that fails for inseparable algebraic
+  extensions, K19c Example 2.2). Hence if `K₀` is separable-algebraically maximal and `K/K₀` is finite and
   defectless, `K` has no independent Artin–Schreier defect extension (K10a Proposition 4.14,
   Proposition 4.13 of the journal numbering).
 - Every finite extension of an inseparably defectless field is inseparably defectless (K10a
@@ -1162,11 +1178,28 @@ nontrivial `V`, `κ_K` is perfect by §6.3, so `κ_L = κ_K`.
   separable algebraic over `K` and so in `K`. The separability of `b` is needed: `K = 𝔽_p(t)` is
   relatively separable-algebraically closed in `F = 𝔽_p(t^{1/p})`, and `b = t^{1/p}` has
   `[F(b) : F] = 1 < p = [K(b) : K]`.
+- **Fields of definition of finite height.** Let `(K, V)` be a tame (respectively separably tame)
+  field and `F/K` a valued function field with transcendence basis `T`. There are a subfield
+  `K₀ ⊆ K` of finite height that is a tame (respectively separably tame) field, with `κ_{K₀} = κ_K`
+  and `Γ_K/Γ_{K₀}` torsion-free, and a function field `F₀ ⊆ F` over `K₀` with transcendence basis
+  `T`, `F = K·F₀` and `[F₀ : K₀(T)] = [F : K(T)]` (K16 Corollary 3.8). In the separably tame case,
+  if `F/K` is separable then `F₀/K₀` can be taken separable, and if `Γ_K` is cofinal in `Γ_F` then
+  `Γ_{K₀}` can be taken cofinal in `Γ_{F₀}` (K16 Corollary 3.16). Route: choose `K₁ ⊆ K` finitely
+  generated over the prime field such that generators `a₁, …, a_n` of `F/K(T)` satisfy
+  `[K₁(T)(a₁, …, a_n) : K₁(T)] = [F : K(T)]`, containing an element of nonzero value when `V` is
+  nontrivial; adjoin elements `y_j ∈ V` whose residues form a transcendence basis of `κ_K` over
+  `κ_{K₁}`, let `K₀` be the relative algebraic closure of `K₁(y_j : j)` in `K` and
+  `F₀ = K₀(T)(a₁, …, a_n)`. The Abhyankar inequality for finitely many `y_j`
+  (LocalFieldsRamificationPartII §5.3) makes `Γ_{K₀}/Γ_{K₁}` torsion, so `K₀` has the finite height
+  of `K₁` (§5.3 there); `κ_K/κ_{K₀}` is algebraic, and the first paragraph of this section (its
+  separable form for separably tame `K`; `K₀ = K` when `V` is trivial) gives the rest. The
+  additional choices of the separable case enlarge `K₁` (K16, proof of Corollary 3.16).
 
 *Needs:* §§6.1, 6.3; the linear disjointness bullet above; for `K` relatively algebraically closed in
 `F` and every algebraic `b`, Tau Ceti
 `TauCeti.IntermediateField.finrank_adjoin_simple_eq_finrank_adjoin_simple_of_isIntegrallyClosedIn`
-(`[F(b) : F] = [K(b) : K]`) and `TauCeti.linearDisjoint_fieldRange_of_isIntegrallyClosedIn`.
+(`[F(b) : F] = [K(b) : K]`) and `TauCeti.linearDisjoint_fieldRange_of_isIntegrallyClosedIn`; for the
+last bullet, LocalFieldsRamificationPartII §5.3 (the Abhyankar inequality and finite height).
 
 **Checks.**
 - `L = ℂ_p`, `K = ℚ_p`: `ℚ_p` is not relatively algebraically closed in `ℂ_p`, and is not tame; the
@@ -1181,6 +1214,13 @@ nontrivial `V`, `κ_K` is perfect by §6.3, so `κ_L = κ_K`.
   separable-algebraically closed, since every finite extension of `𝔽_p(t)` inside it is trivially
   valued and embeds over `𝔽_p(t)` into the residue field `𝔽_p(t)^{perf}`, while `κ_L/κ_K` is purely
   inseparable of infinite degree.
+- The lifts `y_j` are needed in the last bullet. Let `k` be algebraically closed of infinite
+  transcendence degree over `𝔽_p` and `K = k((x^ℚ))` the Hahn field (maximal, value group `ℚ`,
+  residue field `k`, hence a tame field by §6.3). With `(y_j)` a transcendence basis of `k` over
+  `𝔽_p`, the relative algebraic closure of `𝔽_p(x, y_j : j)` in `K` contains `k` and every
+  `x^{1/n}`, so it has value group `ℚ`, residue field `k` and height one. A subfield of finite
+  transcendence degree over `𝔽_p` has a residue field of finite transcendence degree over `𝔽_p`,
+  over which `k` is transcendental, so the first paragraph does not apply to it.
 
 ### 6.5 Roughly tame fields
 
@@ -1246,7 +1286,7 @@ of `ℚ` at `p` and of trivially valued fields (§6.6).
 
 ### Dependencies
 
-Layers 1–2 and 5 (§5.1); LocalFieldsRamificationPartII §§1.3, 2.4, 2.6–2.8, 3.2, 3.5, 5.1;
+Layers 1–2 and 5 (§5.1); LocalFieldsRamificationPartII §§1.3, 2.4, 2.6–2.8, 3.2, 3.5, 5.1, 5.3;
 AxKochenErshov §5.6; PadicallyClosedFields §0.2; Tau Ceti
 `TauCeti.IntermediateField.finrank_adjoin_simple_eq_finrank_adjoin_simple_of_isIntegrallyClosedIn`,
 `TauCeti.linearDisjoint_fieldRange_of_isIntegrallyClosedIn`.
@@ -1292,13 +1332,16 @@ through inseparable extensions even when `E/K` is separable (the residue extensi
 valuation of a separable extension can be `𝔽_p(s^{1/p})/𝔽_p(s)`), so the height-one case is needed
 for both kinds of step: a finite separable extension, where the integral closure is almost finitely
 generated projective and the higher homology vanishes (GR03 Proposition 6.3.6, Theorem 6.3.20), and
-a purely inseparable extension of degree `p`, treated over `Kᵗ` (GR03 Proposition 6.3.11). Then
-`H₁(W/V) ⊗ K = H₁(E/K) = 0` for separable `E/K`.
+a purely inseparable extension of degree `p`, treated over `Kᵗ` (GR03 Proposition 6.3.11). A
+discrete height-one constituent uses the classical setup `m = V` (GR03 6.1.15; PerfectoidSpaces
+§P0.1), where the integral closure in a finite separable extension is finite and free (Mathlib
+`IsIntegralClosure.finite` over the principal ideal domain `V`); a nondiscrete one uses the setup
+`(V, 𝔪_V)` of PerfectoidSpaces §P0.3. Then `H₁(W/V) ⊗ K = H₁(E/K) = 0` for separable `E/K`.
 
-*Needs:* LocalFieldsRamificationPartII §§1.1, 5.1–5.3; PerfectoidSpaces §§P0.3, P0.10–P0.12,
+*Needs:* LocalFieldsRamificationPartII §§1.1, 5.1–5.3; PerfectoidSpaces §§P0.1, P0.3, P0.10–P0.12,
 P0.19–P0.20 (almost mathematics over a valuation ring and the cotangent complex); DerivedModuleAlgebra
 §0.4 (the cotangent complex, through PerfectoidSpaces §P0.19); Mathlib `Algebra.H1Cotangent`,
-`Algebra.H1Cotangent.exact_δ_mapBaseChange`, `KaehlerDifferential`.
+`Algebra.H1Cotangent.exact_δ_mapBaseChange`, `KaehlerDifferential`, `IsIntegralClosure.finite`.
 
 **Checks.**
 - Trivial valuations: `V = K`, `W = E` separable algebraic, `H₁(E/K) = 0` (étale colimit).
@@ -1312,8 +1355,8 @@ valuation ring `Vˢ` of `Kˢ` of a prolongation of `V`; this does not depend on 
 (GR03 Definition 6.6.1). Prove: a
 separable algebraic extension of a deeply ramified field is deeply ramified (`Ω_{Vˢ/W}` is a
 quotient of `Ω_{Vˢ/V}`); if `K` is deeply ramified then `Ω_{W/V} = 0` for every finite separable
-extension `(L, W)` (§7.2 and faithful flatness of `Vˢ` over `W`); and **every Galois defect extension of
-prime degree of a deeply ramified field has independent defect** (`hasIndependentDefect_of_isDeeplyRamified`:
+extension `(L, W)` (§7.2 and faithful flatness of `Vˢ` over `W`); and **over a deeply ramified
+field, a Galois defect extension of prime degree always has independent defect** (`hasIndependentDefect_of_isDeeplyRamified`:
 for `L ⊆ Kᵃ` Galois of prime degree over `K`, unibranched and immediate, and every `σ ≠ 1`; CKR
 Theorem 1.3, derived there from KR23 Theorem 1.10(1)). Route: for `E = L/K` Galois of degree `p` with defect, `K′ = K(ζ_p) ⊆ Kᵗ`
 (§1.3) is deeply ramified, `E′ = L·K′/K′` is a Galois defect extension of degree `p` with
@@ -1339,7 +1382,7 @@ deeply ramified (§7.3).
 
 ### Dependencies
 
-Layers 1, 3 and 5; LocalFieldsRamificationPartII §§1.1, 5.1–5.3; PerfectoidSpaces §§P0.3,
+Layers 1, 3 and 5; LocalFieldsRamificationPartII §§1.1, 5.1–5.3; PerfectoidSpaces §§P0.1, P0.3,
 P0.10–P0.12, P0.19–P0.20; DerivedModuleAlgebra §0.4; RigidAnalyticGeometry §8.2; Mathlib
 `Algebra.H1Cotangent`, `KaehlerDifferential`.
 
@@ -1488,10 +1531,8 @@ Prove: if `K` has residue characteristic zero, or is finitely ramified (AxKochen
 every immediate function field `F/K` is henselian rational, and `F ⊆ K(T)ʰ` for every transcendence
 basis `T` (K19 Theorem 2.2). Route: `Fʰ/K(T)ʰ` is finite and immediate (K19 Lemma 2.1), and `K(T)ʰ` is
 defectless — by §1.4 for residue characteristic zero, and for finitely ramified fields because
-`K(T)` is again finitely ramified and finitely ramified fields are defectless (Kbook Theorem 11.34,
-through §2.3: the coarsening `V[1/p]` has residue characteristic `0` and the induced valuation is a
-discrete valuation of characteristic `0`). If `K` is henselian and `F/K` is a separable subextension
-of `K̂/K`, then `F ⊆ K(T)ʰ` for every separating transcendence basis `T` (K19 Theorem 2.3), by §4.1
+`K(T)` is again finitely ramified and finitely ramified fields are defectless (§2.3). If `K` is
+henselian and `F/K` is a separable subextension of `K̂/K`, then `F ⊆ K(T)ʰ` for every separating transcendence basis `T` (K19 Theorem 2.3), by §4.1
 applied to the henselian `K(T)ʰ ⊆ K̂`.
 
 *Needs:* §§1.4, 2.2–2.3, 4.1; AxKochenErshov §5.6; LocalFieldsRamificationPartII §§1.3, 2.8; Mathlib
@@ -1558,11 +1599,15 @@ Prove (K19 Theorems 1.2, 1.3, Proposition 1.5; KK09 Theorem 3.8 for the first as
   1.6).
 
 Route (K19 §5): height one by §9.2; finite height by decomposing the place into a composite of three
-places, the middle one of height one, with §8.1; arbitrary height by descent to a subfield of finite
-transcendence degree over the prime field (finite height, LocalFieldsRamificationPartII §5.3);
-transcendence degree greater than one by induction inside `N`; existence of `N` from §6.6 and maximal
-immediate extensions (AxKochenErshov §2.3). For the third bullet (K19 §6), pass to `Kᵃ`, a tame field
-over which `F·Kᵃ` is an immediate function field: inside an algebraic closure `Fᵃ` of `F`, the value
+places, the middle one of height one, with §8.1; arbitrary height by descent to a separably tame
+field of definition `K₀` of finite height (§6.4, last bullet, with `F₀/K₀` separable and `Γ_{K₀}`
+cofinal in `Γ_{F₀}`): if `F₀/K₀` is immediate the finite-height case gives `F₀ ⊆ K₀(x)ʰ`, and
+otherwise `κ_{F₀} = κ_{K₀}` and `Γ_{F₀}/Γ_{K₀}` is torsion-free, so `Γ_{F₀} = Γ_{K₀} ⊕ ℤv(x)` for a
+separating `x ∈ F₀` (§8.1; K19 Lemma 5.4), and `F₀ʰ/K₀(x)ʰ` is a finite immediate separable
+extension of a henselian separably defectless field (§§8.2, 2.2), hence trivial; then
+`Fʰ = K(x)ʰ` (K19 Proposition 5.7); transcendence degree greater than one by induction inside `N`;
+existence of `N` from §6.6 and maximal immediate extensions (AxKochenErshov §2.3). For the third
+bullet (K19 §6), pass to `Kᵃ`, a tame field over which `F·Kᵃ` is an immediate function field: inside an algebraic closure `Fᵃ` of `F`, the value
 group of `F·Kᵃ` lies between `Γ̃_K` and `Γ̃_F`, which agree since `Γ_F/Γ_K` is torsion, and its residue
 field lies between the residue fields of `Kᵃ` and `Fᵃ`, both algebraic closures of `κ_K` since
 `κ_F/κ_K` is algebraic (AxKochenErshov Layer 1). The second bullet gives `x` with
@@ -1570,7 +1615,7 @@ field lies between the residue fields of `Kᵃ` and `Fᵃ`, both algebraic closu
 `L/K` (LocalFieldsRamificationPartII §2.8 over `K(x)`), some finite `L` has `x ∈ F·L` and the finitely
 many generators of `F` in `L(x)ʰ`, so `F·L ⊆ L(x)ʰ` (K19 Proposition 5.8).
 
-*Needs:* §§6.1–6.6, 8.1–8.2, 9.1–9.2; AxKochenErshov Layer 1 and §2.3; LocalFieldsRamificationPartII
+*Needs:* §§2.2, 6.1–6.6, 8.1–8.2, 9.1–9.2; AxKochenErshov Layer 1 and §2.3; LocalFieldsRamificationPartII
 §§2.8, 5.1, 5.3; Mathlib `Algebra.IsTranscendentalSeparable`; Tau Ceti
 `TauCeti.Henselization.directLimitEquiv` (for the descent).
 
@@ -1578,7 +1623,7 @@ many generators of `F` in `L(x)ʰ`, so `F·L ⊆ L(x)ʰ` (K19 Proposition 5.8).
 - In residue characteristic `0` every henselian field is tame and every `x ∈ F ∖ K` works (§9.1),
   consistent with the first bullet.
 - The tame hypothesis cannot simply be replaced by "henselian and perfect": whether it can is
-  Kuhlmann's open problem (HR) (K11 §7), which is not a target here.
+  Kuhlmann's open problem (HR) (K11 §5.2, after Theorem 5.10), which is not a target here.
 
 ### Examples
 
@@ -1608,7 +1653,7 @@ and free (`Module.free_of_flat_of_isLocalRing`); Mathlib's `Ideal.sum_ramificati
 gives `Σ εᵢfᵢ = [L : K]`, and `εᵢ ≤ eᵢ` (§0.2) with the fundamental inequality (§1.1) forces
 `εᵢ = eᵢ` and `Σ eᵢfᵢ = [L : K]`. For "⇐": a standard valuation basis of each `L_{Wᵢ}ʰ/Kʰ` (§0.3) with
 values in `[0, Γ_K^{>0})`, which exists because `εᵢ = eᵢ`, is moved into `D` by approximation in the
-semilocal Prüfer domain `D` and gives a `V`-basis (CN §2; Endler72 Theorem 18.6). That a finitely
+semilocal Prüfer domain `D` and gives a `V`-basis (Endler72 Theorem 18.6). That a finitely
 generated `V`-algebra `D` is a finite module is Mathlib's `Algebra.IsIntegral.finite`.
 
 *Needs:* §§0.2–0.3, 1.1; LocalFieldsRamificationPartII §§1.1, 1.4; Mathlib
@@ -1721,9 +1766,10 @@ criteria (Layer 10).
 No other roadmap defines the invariants of Layer 0, the defect, defectless fields, distances,
 transcendence defect or standard valuation transcendence bases.
 Several of them extend notions that other roadmaps state in a special setting, and are compared
-with them above rather than requested from them: the initial index of `p`-valued fields
-(PadicallyClosedFields §0.3, compared in §0.2), the valuation bases of normed spaces
-(PadicDifferentialEquationsAndRigidCohomology §RD.0.47, compared in §0.3), the stability of analytic
+with them above rather than requested from them: the initial index of `p`-valued fields and the
+degree formula of henselian ones (PadicallyClosedFields §0.3, compared in §§0.2 and 2.3), the
+valuation bases of normed spaces (PadicDifferentialEquationsAndRigidCohomology §RD.0.47, compared in
+§0.3), the stability of analytic
 fields (AdicCoefficientsAndComparisonsPartII §5.2a, compared in §2.6), the Abhyankar inequality
 (LocalFieldsRamificationPartII §5.3, whose equality case is §8.1), Krasner's lemma in height one
 (LocalFieldsRamificationPartII §4.1, generalized in §4.1). None of those roadmaps needs the general
@@ -1732,15 +1778,15 @@ form in its own direction, and every user of the general forms is this roadmap o
 **Left to other roadmaps and the libraries.**
 - Prolongations and normalization, the henselization of a valued field, the tensor decomposition, the
   ramification tower, the unramified, tame, henselian and purely wild extensions, `IsTameField` and
-  `IsSeparablyTameField`, the Kuhlmann–Pank–Roquette splitting, Krasner's lemma and continuity of roots
-  in height one, composite valuations and the Abhyankar inequality: LocalFieldsRamificationPartII
+  `IsSeparablyTameField`, the Kuhlmann–Pank–Roquette splitting, Krasner's lemma in height one and
+  continuity of roots, composite valuations and the Abhyankar inequality: LocalFieldsRamificationPartII
   §§1.1–1.5, 2.1–2.8, 3.5, 4.1, 5.1–5.3. The statements here name the henselization and the absolute
   inertia field through their Galois-theoretic descriptions `henselization K U` and
   `inertiaField K U` (Conventions), not through a second construction.
 - Pseudo-Cauchy sequences, Kaplansky's theorems, maximal and algebraically maximal fields, Hahn fields
   and the coarsening by the convex subgroup generated by `v(p)`: AxKochenErshov §§2.1–2.3, 5.6.
 - Conjugacy of prolongations to an algebraic closure: RigidAnalyticGeometry §8.2, step (iii). Weak
-  stability and Gruson's stability of the fraction field of a Tate algebra: RigidAnalyticGeometry §0.2,
+  stability, of a field and of the Gauss fraction field of a Tate algebra: RigidAnalyticGeometry §0.2,
   a different notion.
 - Artin–Schreier field theory: Tau Ceti `TauCeti.ArtinSchreier`; Artin–Schreier–Witt theory:
   FunctionFieldArithmetic §3.1; Kummer theory and Kähler differentials: Mathlib. Linear disjointness
@@ -1748,7 +1794,7 @@ form in its own direction, and every user of the general forms is this roadmap o
   separable form of §6.4 does not cover: Tau Ceti
   `TauCeti.IntermediateField.finrank_adjoin_simple_eq_finrank_adjoin_simple_of_isIntegrallyClosedIn`
   and `TauCeti.linearDisjoint_fieldRange_of_isIntegrallyClosedIn`.
-- Almost mathematics over a valuation ring and the cotangent complex: PerfectoidSpaces §§P0.3,
+- Almost mathematics over a valuation ring and the cotangent complex: PerfectoidSpaces §§P0.1, P0.3,
   P0.10–P0.12, P0.19–P0.20 and DerivedModuleAlgebra §0.4.
 - The uniformization of one-dimensional analytic fields and its "deeply ramified" condition on `k°`,
   a different condition: AdicCoefficientsAndComparisonsPartII §§5.2a–5.2b. Epp's elimination of wild
@@ -1853,12 +1899,14 @@ coarsening by the convex subgroup generated by `v(p)`).
 ### From TauCetiRoadmap.PadicallyClosedFields
 
 §0.1 (`p`-valuations), §0.2 (the name core field), §0.3 (the initial index of `p`-valued fields,
-compared in §0.2).
+compared in §0.2, and the degree formula `[L : K] = e·f` over a henselian one, compared in §2.3).
 
 ### From TauCetiRoadmap.PerfectoidSpaces
 
-§§P0.3, P0.10–P0.12 (the basic setup of a valuation ring, almost finite generation and projectivity,
-traces) and §§P0.19–P0.20 (the cotangent complex and its almost version), used in §7.2.
+§P0.1 (basic setups, among them the classical setup `m = V`, used for discrete valuation rings),
+§§P0.3, P0.10–P0.12 (the basic setup of a valuation ring whose maximal ideal is not finitely
+generated, almost finite generation and projectivity, traces) and §§P0.19–P0.20 (the cotangent
+complex and its almost version), used in §7.2.
 
 ### From TauCetiRoadmap.DerivedModuleAlgebra
 
@@ -1901,7 +1949,7 @@ AbhyankarLemma §0.1 (§2.3). These roadmaps supply nothing a target here needs.
   function field, Adv. Math. 221 (2009), 428–453; arXiv:math/0702856.
 - [KN] F.-V. Kuhlmann, A. Naseem, Defects of algebraic function fields, completion defects and defect
   quotients, EMS Series of Congress Reports (2014), 320–349; arXiv:1304.0198.
-- [BCK] P. Cubides Kovacsics, F.-V. Kuhlmann, A. Blaszczok, On valuation independence and defectless
+- [BCK] A. Blaszczok, P. Cubides Kovacsics, F.-V. Kuhlmann, On valuation independence and defectless
   extensions of valued fields, J. Algebra 555 (2020), 69–95; arXiv:1803.09821.
 - [RS] A. Rzepka, P. Szewczyk, Defect extensions and a characterization of tame fields, J. Algebra 630
   (2023), 68–91; arXiv:2209.03308.
