@@ -1,0 +1,16 @@
+{
+ "review": {
+  "status": "accepted",
+  "reviewer": "independent-review-PRREVIEW-SurfaceBundlesAndMappingClassGroupsOfSpheres~7",
+  "head": "94fee601b8cdc7540843a625959b1fc5c98b4776",
+  "pr": 3775,
+  "folder": "SurfaceBundlesAndMappingClassGroupsOfSpheres",
+  "date": "2026-12-07",
+  "findings": 0,
+  "blocking": 0,
+  "corrections": 0,
+  "format_notes": 1,
+  "notes": "incremental re-review of 136 changed lines since 2ab06d0. Checked: the previous R01 (action of edge loops in 6.1, recomputed on the triangle with labels L_A, id, id and against the conjugation convention of 5.4), C01-C03 and N01-N02, all repaired; the two new Lean theorems of 4.1 against the pinned definitions of TauCeti.Diffeotopy and TauCeti.AmbientIsotopy (true, not closed by one tactic); the changed sentences of 2.2, 4.3, 4.4, 5.1, 5.3, 6.2 and the supplier contracts against GeometricTopology 1.7 and 4.3.2 on main and GraphsOfSpaces 2.1, 2.2, 6.3 at its head; Hatcher3M Theorem 2.6; the pull request's description against the head. Automatic checks all passed; elaboration gives ten sorry warnings only; depcheck 0 problems. Farb-Margalit and Steenrod could not be read legally.",
+  "text": "741382111f1c0a4a"
+ }
+}
