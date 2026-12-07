@@ -1,0 +1,16 @@
+{
+ "review": {
+  "status": "needs_changes",
+  "reviewer": "independent-review-PRREVIEW-HorizonThermodynamicsAndUnruh~2",
+  "head": "08d909ece7e65a5cffb80b9d2536f05f75ffe7d9",
+  "pr": 4384,
+  "folder": "HorizonThermodynamicsAndUnruh",
+  "date": "2026-12-07",
+  "findings": 1,
+  "blocking": 1,
+  "corrections": 2,
+  "format_notes": 1,
+  "notes": "Full re-review. Previous findings: R01 not repaired (re-raised as R01, P1), R02 and R03 repaired, R04 partly, C01/C03/N01/N02 repaired, C02 partly. All 15 statements of the seeded sample computed with degenerate cases; 10 of 15 close on a copy of the file after unfolding, 5 computed by hand, 5 controls proved. Suggested.lean elaborates with 15 sorry warnings only. Dependency check: 0 problems. Automatic checks all passed. Source locators: 0 of 6 verified (Unruh 1976, Bekenstein 1973, Gibbons-Hawking 1977 paywalled; Hawking 1975 not retrievable), listed under Not verifiable. Cross-roadmap citations resolved; wedge thermal-state ownership not found in the named roadmaps (C01). Scope flagged to the human reviewers.",
+  "text": "46fe9fe306411a4c"
+ }
+}
