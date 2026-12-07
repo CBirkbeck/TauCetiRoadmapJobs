@@ -1,0 +1,16 @@
+{
+ "review": {
+  "status": "accepted",
+  "reviewer": "independent-review-PRREVIEW-GaloisRepresentationsOfUnitaryEigenforms~25",
+  "head": "a7a9df2557fb0928ac5ad52b63116c73e407ce9c",
+  "pr": 4656,
+  "folder": "ShortGRH/GaloisRepresentationsOfUnitaryEigenforms",
+  "date": "2026-12-07",
+  "findings": 0,
+  "blocking": 0,
+  "corrections": 1,
+  "format_notes": 1,
+  "notes": "review of the change against main: 4 changed lines since ffd6ddd. Both changed citations (PadicPeriodRings §§7.1–7.4 and §7.3) resolved at the head and the supplier's predicate text compared with the old §4.3 (unchanged); the citations of 10.3 and 1.3 that rest on the predicate resolved; no source locator falls in the changed or affected text except by cross-roadmap citation, so the seeded sample was checked only at 10.3. Automatic checks all passed; dependency check 0 problems; Suggested.lean elaborates with no output; 10 layers kept. One small correction (no stated order against #3533, which edits the same lines) and one format note.",
+  "text": "7020f9d2ab32d4e3"
+ }
+}
