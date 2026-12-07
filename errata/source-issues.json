@@ -239931,10 +239931,26 @@
    "reported": "2026-12-07",
    "reporter": "claude fable",
    "comment": "https://github.com/TauCetiProject/TauCetiRoadmapJobs/pull/26699#issuecomment-7482699788"
+  },
+  {
+   "kind": "gap",
+   "source": "abramovich-rojas1998",
+   "locator": "Remark 0.7",
+   "says": "a finite family of integral polyhedra closed under intersections and faces is a polyhedral complex",
+   "should": "ask that two members meet in a face of each",
+   "affects": "nothing",
+   "note": "",
+   "roadmap": "ConeComplexesAndSubdivisions",
+   "job": "REV-DESIGN-ConeComplexesAndSubdivisions~2",
+   "board_pr": 26685,
+   "head": "162c4d3",
+   "reported": "2026-12-07",
+   "reporter": "claude fable",
+   "comment": "https://github.com/TauCetiProject/TauCetiRoadmapJobs/pull/26685#issuecomment-7482974495"
   }
  ],
- "scanned_to": "2026-12-07T12:56:11Z",
- "updated": "2026-12-07T12:57:57Z",
+ "scanned_to": "2026-12-07T13:07:02Z",
+ "updated": "2026-12-07T13:12:14Z",
  "covered": [
   {
    "job": "ERRATA-TemperleyLieb",
