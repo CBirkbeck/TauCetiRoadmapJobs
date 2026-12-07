@@ -1,0 +1,14 @@
+schema = "tauceti-roadmap-sources/v1"
+roadmap = "AlgebraicFoliations"
+
+[[source]]
+id = "mcquillanPanazzolo2013"
+authors = "Michael McQuillan, Daniel Panazzolo"
+title = "Almost étale resolution of foliations"
+year = 2013
+doi = "10.4310/jdg/1376053448"
+locator_scheme = "theorem"
+locator = "Fact I.ii.4; Fact III.i.3; Corollary III.i.4"
+licence_class = "none"
+status = "waived"
+resolution = "https://github.com/TauCetiProject/TauCetiRoadmapJobs/issues/26492#issuecomment-7476853028"
