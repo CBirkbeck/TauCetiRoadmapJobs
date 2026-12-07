@@ -37,3 +37,163 @@ status = "certified"
 accessed = "2026-12-07"
 version_note = "arXiv v1"
 cited_for = ["5.1", "9.1"]
+
+[[source]]
+id = "MPvL"
+authors = "Melissa L. Macasieb, Kathleen L. Petersen, Ronald M. van Luijk"
+title = "On Character varieties of two-bridge knot groups"
+year = 2009
+doi = "10.1112/plms/pdr003"
+arxiv = "0902.2195v1"
+locator_scheme = "theorem"
+locator = "Theorems 1.1, 1.2"
+url = "https://arxiv.org/abs/0902.2195v1"
+fetched_from = "https://arxiv.org/pdf/0902.2195v1"
+fetched_at = "2026-12-07T21:41:54Z"
+sha256 = "780f301974e02abb6f8a773d16b26ec8f595434084fede86aae90a9998967147"
+licence_class = "open-repository"
+status = "certified"
+accessed = "2026-12-07"
+version_note = "arXiv v1"
+cited_for = ["7.4"]
+
+[[source]]
+id = "HodgsonMasai"
+authors = "Craig Hodgson, Hidetoshi Masai"
+title = "On the number of hyperbolic 3-manifolds of a given volume"
+year = 2012
+arxiv = "1203.6551v1"
+locator_scheme = "section"
+locator = "Remark 2.1, (5.1)"
+url = "https://arxiv.org/abs/1203.6551v1"
+fetched_from = "https://arxiv.org/pdf/1203.6551v1"
+fetched_at = "2026-12-07T21:42:00Z"
+sha256 = "a8e84f8ed63dbccaa746be61f166bedf3f49ac9e57743dbea492c5cfdd606b9f"
+licence_class = "open-repository"
+status = "certified"
+accessed = "2026-12-07"
+version_note = "arXiv v1"
+cited_for = ["4.3"]
+
+[[source]]
+id = "GaroufalidisZagier"
+authors = "Stavros Garoufalidis, Don Zagier"
+title = "Hyperbolic 3-manifolds, the Bloch group, and the work of Walter Neumann"
+year = 2023
+arxiv = "2304.12545v1"
+locator_scheme = "section"
+locator = "§2"
+url = "https://arxiv.org/abs/2304.12545v1"
+fetched_from = "https://arxiv.org/pdf/2304.12545v1"
+fetched_at = "2026-12-07T21:42:05Z"
+sha256 = "bfc3c2be395b1b2da852c3ddefaf66b3daac043347f1fc9dcc7d19529dfe01ba"
+licence_class = "open-repository"
+status = "certified"
+accessed = "2026-12-07"
+version_note = "arXiv v1"
+cited_for = ["4.3"]
+
+[[source]]
+id = "BoileauPorti"
+authors = "M. Boileau, J. Porti"
+title = "Geometrization of 3-orbifolds of cyclic type"
+year = 1998
+arxiv = "math/9805073v1"
+locator_scheme = "theorem"
+locator = "Chapter II, Theorem 1.1"
+url = "https://arxiv.org/abs/math/9805073v1"
+fetched_from = "https://arxiv.org/pdf/math/9805073v1"
+fetched_at = "2026-12-07T21:42:15Z"
+sha256 = "44f5ca7df2a51fca2fef9c3d4a71f236356b13cd2915dc913cc5c5b1f9303ba0"
+licence_class = "open-repository"
+status = "certified"
+accessed = "2026-12-07"
+version_note = "arXiv v1"
+cited_for = ["3.2"]
+
+[[source]]
+id = "YazdiEulerClass"
+authors = "M. Yazdi"
+title = "On Thurston's Euler class one conjecture"
+year = 2020
+arxiv = "1603.03822v4"
+locator_scheme = "section"
+locator = "§3.3"
+url = "https://arxiv.org/abs/1603.03822v4"
+fetched_from = "https://arxiv.org/pdf/1603.03822v4"
+fetched_at = "2026-12-07T21:42:24Z"
+sha256 = "8e338304826ee33d983c7a90c6a559ce51daf313df83c648e37985cb36dc7dbc"
+licence_class = "open-repository"
+status = "certified"
+accessed = "2026-12-07"
+version_note = "arXiv v4"
+cited_for = ["11.3"]
+
+[[source]]
+id = "HatcherNotes"
+locator_scheme = "theorem"
+locator = "Theorem 1.9"
+url = "https://pi.math.cornell.edu/~hatcher/3M/3Mfds.pdf"
+fetched_from = "https://pi.math.cornell.edu/~hatcher/3M/3Mfds.pdf"
+fetched_at = "2026-12-07T21:42:45Z"
+sha256 = "c8add1a8633f36cb50de313f8f340a3f2b63b5548077d6e30f9c51a073398ff6"
+licence_class = "author-page"
+status = "certified"
+accessed = "2026-12-07"
+cited_for = ["8.1, 8.2"]
+
+[[source]]
+id = "Culler1986"
+authors = "M. Culler"
+title = "Lifting representations to covering groups"
+year = 1986
+venue = "Advances in Mathematics 59"
+doi = "10.1016/0001-8708(86)90037-x"
+locator_scheme = "theorem"
+locator = "main theorem"
+url = "https://doi.org/10.1016/0001-8708(86)90037-x"
+licence_class = "none"
+status = "uncertified"
+version_note = "paywalled; cited by its locator without the text"
+cited_for = ["1.2"]
+
+[[source]]
+id = "Thurston1979"
+locator_scheme = "theorem"
+locator = "Theorem 5.6, Theorem 5.8.2"
+url = "https://library.slmath.org/nonmsri/gt3m/PDF/Thurston-gt3m.pdf"
+fetched_from = "https://library.slmath.org/nonmsri/gt3m/PDF/Thurston-gt3m.pdf"
+fetched_at = "2026-12-07T21:50:32Z"
+sha256 = "33a111aea30336d980b0d10126a3632521ab3cb51a33648d5cac5f1933568e39"
+licence_class = "institutional"
+status = "certified"
+accessed = "2026-12-07"
+cited_for = ["3.1, 4.4"]
+
+[[source]]
+id = "SerreTrees"
+authors = "Jean-Pierre Serre"
+title = "Trees"
+year = 1980
+doi = "10.1007/978-3-642-61856-7"
+locator_scheme = "section"
+locator = "Chapter II, §1.1"
+url = "https://doi.org/10.1007/978-3-642-61856-7"
+licence_class = "none"
+status = "uncertified"
+version_note = "paywalled; cited by its locator without the text"
+cited_for = ["5.1"]
+
+[[source]]
+id = "Browder1972"
+authors = "William Browder"
+title = "Surgery on Simply-Connected Manifolds"
+year = 1972
+doi = "10.1007/978-3-642-50020-6"
+locator_scheme = "chapter"
+locator = "Chapter V"
+url = "https://doi.org/10.1007/978-3-642-50020-6"
+licence_class = "none"
+status = "uncertified"
+version_note = "paywalled; cited by its locator without the text"
+cited_for = ["12.1"]
