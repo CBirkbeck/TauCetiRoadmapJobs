@@ -1,0 +1,16 @@
+{
+ "review": {
+  "status": "needs_changes",
+  "reviewer": "independent-review-PRREVIEW-PartitionFunctionAsymptotics~1",
+  "head": "b3ed5334bca0c94fd45808d067dade4e7e5a3849",
+  "pr": 4338,
+  "folder": "PartitionFunctionAsymptotics",
+  "date": "2026-12-07",
+  "findings": 1,
+  "blocking": 1,
+  "corrections": 4,
+  "format_notes": 5,
+  "notes": "Full review. Sample: all 15 seeded targets plus 1.2, 1.3, 3.5, each recomputed (constants, small cases, numerical Checks in plain Python, major-arc integral by Simpson). Sources read: Flajolet-Sedgewick (14 locators), online DLMF 26.9, 26.10, 27.14 (12), Stanley EC1 author's version (9, by number); Charalambides and Aigner unreadable, print page numbers of Stanley and DLMF not verifiable. Suggested.lean elaborates with 38 sorry warnings and no error; one-tactic probe closes 0 of 38; no section variables. Dependency check: 0 problems. Automatic checks: the import form, the trailing #check block and one TeX-like formula are real and are format notes; none set aside. Finding: Frobenius coordinates duplicate SymmetricFunctions 2.3 on main.",
+  "text": "c0adfdd3d07d130d"
+ }
+}
