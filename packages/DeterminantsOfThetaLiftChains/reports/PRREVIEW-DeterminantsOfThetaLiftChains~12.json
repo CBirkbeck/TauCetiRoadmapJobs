@@ -1,0 +1,27 @@
+{
+ "review": {
+  "status": "accepted",
+  "reviewer": "independent-review-PRREVIEW-DeterminantsOfThetaLiftChains~12",
+  "head": "a182f345fef3263b1d504ceae41eb5ab80b3f87e",
+  "pr": 3533,
+  "folder": "ShortGRH/DeterminantsOfThetaLiftChains",
+  "date": "2026-12-07",
+  "findings": 0,
+  "blocking": 0,
+  "corrections": 2,
+  "format_notes": 1,
+  "notes": "review of the change against main: 174 changed lines since c5393aa. Checked: the folder is identical at the head the previous review read and the cited supplier sections are unchanged since; the proof route of 3.12 recomputed step by step against WeilRepresentationsOnBanachSpacesOfData, AdelicUnitaryGroupsAndAlgebraicModularForms and IdelicReciprocityCountsAndCyclotomicClassGroups; the four character conditions of 3.12 in a grid square of 5.3; the Gram-determinant convention against Mathlib at the pin (5 declarations); the remarks of 3.6, 3.9, 3.10, 5.5 against their cited sections (29 cross-roadmap citations resolved); seeded sample where it falls in changed text (3.6, 3.9, 3.12); Gan-Qiu-Takeda Theorem 7.3 read. Automatic checks all passed; dependency check 0 problems; Suggested.lean elaborates with no output (no declarations). Previous remarks: C01 partly repaired, C02 and N01 not repaired, none blocking. Not verifiable: two ShortProof declaration names; Kudla 1984, Kudla-Rallis 1994, Ichino 2004 texts.",
+  "text": "aaee7762afa65d83",
+  "carried": {
+   "from": "a182f345fef3263b1d504ceae41eb5ab80b3f87e",
+   "head": "88ffd7527725a81d5e72ecce11e66b4c8f70dbbe",
+   "findings": 2,
+   "lines": 27,
+   "folders": [
+    "ShortGRH/DeterminantsOfThetaLiftChains"
+   ],
+   "corrections": true,
+   "onto": "e0666c1bbdd548b81790e12131712dcf75d19a96"
+  }
+ }
+}
