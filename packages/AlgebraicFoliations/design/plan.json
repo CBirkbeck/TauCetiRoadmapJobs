@@ -539,7 +539,7 @@
      ],
      "locator": {
       "source": "martinet1981",
-      "where": "§1.1"
+      "where": "§1.1 (for the algebras of jets of ℂ⟦x_1, …, x_n⟧)"
      },
      "prerequisites": [
       "mathlib:Module.End.exists_isNilpotent_isSemisimple",
@@ -558,7 +558,7 @@
       {
        "name": "semisimple_nonlinear",
        "kind": "computation",
-       "statement": "(x + x²)d/dx on k[x]/(x³) has eigenvalues 0, 1, 2 and is semisimple"
+       "statement": "(x + x²)d/dx on k[x]/(x³), char k ≠ 2, has distinct eigenvalues 0, 1, 2 and is semisimple"
       }
      ]
     },
@@ -691,7 +691,7 @@
       {
        "name": "res_1m1",
        "kind": "computation",
-       "statement": "λ = (1, −1): resonant fields (xy)^m x∂_x, (xy)^m y∂_y"
+       "statement": "λ = (1, −1), char k = 0: resonant fields (xy)^m x∂_x, (xy)^m y∂_y; in characteristic p also x^{p+1}∂_x"
       },
       {
        "name": "res_11_charp",
@@ -910,10 +910,11 @@
      "id": "7.5",
      "kind": "definition",
      "name": "AlgebraicGeometry.Scheme.Foliation.canonicalDivisor",
-     "statement": "For a DVR R ⊂ K essentially of finite type over k, F_R = V ∩ Der_k(R) is free of rank r and maximal; K_F = −div(θ) for nonzero θ ∈ ∧^r V; O_X(−K_F) ≅ det F; K_{T_X} = K_X; Gorenstein and ℚ-Gorenstein foliations.",
+     "statement": "For a DVR R ⊂ K essentially of finite type over k, F_R = V ∩ Der_k(R) is free of rank r and maximal; K_F = −div(θ) for nonzero θ ∈ ∧^r V; O_X(−K_F) ≅ det F; K_{T_X} = K_X in characteristic zero; Gorenstein and ℚ-Gorenstein foliations.",
      "hypotheses": [
       "X normal, integral, locally of finite type over k",
-      "F foliation of rank r"
+      "F foliation of rank r",
+      "char k = 0 for K_{T_X} = K_X"
      ],
      "locator": {
       "source": "mcquillan2008",
@@ -1029,7 +1030,7 @@
      "id": "8.3",
      "kind": "theorem",
      "name": "Foliation.equivTwistedForm",
-     "statement": "Codimension-q foliations correspond to isomorphism classes of pairs (L, ω), L reflexive of rank one, ω ∈ H⁰(Ω^q ⊠ L) with zeros of codimension ≥ 2, generically decomposable and integrable.",
+     "statement": "Codimension-q foliations correspond to isomorphism classes of pairs (L, ω) (isomorphisms L ≅ L′ carrying ω to ω′), L reflexive of rank one, ω ∈ H⁰(Ω^q ⊠ L) with zeros of codimension ≥ 2, generically decomposable and integrable.",
      "hypotheses": [
       "char k = 0",
       "X normal, integral, of finite type over k",
@@ -1104,15 +1105,16 @@
      "id": "9.1",
      "kind": "definition",
      "name": "AlgebraicGeometry.Scheme.Foliation.IsInvariant",
-     "statement": "Invariance of closed subschemes under local vector fields and foliations; generic test for integral subschemes; DVR criterion and ε(D), ε(R); no T_X-invariant prime divisors in characteristic zero.",
+     "statement": "Invariance of closed subschemes under local vector fields and foliations; generic test for integral subschemes; DVR criterion and ε(D), ε(R); in characteristic zero no T_X-invariant prime divisor D at which X is normal.",
      "hypotheses": [
-      "X integral, locally of finite type over k; normal for ε; char 0 for the last clause"
+      "X integral, locally of finite type over k; normal for ε; char 0 and O_{X,D} a discrete valuation ring for the last clause"
      ],
      "locator": {
       "source": "druel2021",
       "where": "§3.4; cascSpicer2021 §2.2; mcquillan2008 §I.1"
      },
      "prerequisites": [
+      "target:7.1",
       "target:7.3",
       "target:7.5",
       "target:0.3"
@@ -1128,6 +1130,11 @@
        "name": "imperfect_invariant",
        "kind": "non-example",
        "statement": "V(x^p − s) over 𝔽_p(s) is T-invariant"
+      },
+      {
+       "name": "cusp_invariant",
+       "kind": "non-example",
+       "statement": "on the cusp Spec k[t², t³], char 0, the non-normal origin is a T_X-invariant prime divisor"
       }
      ]
     },
@@ -1171,7 +1178,7 @@
      ],
      "locator": {
       "source": "brownKuan1972",
-      "where": "Corollary of Theorem 5 (seidenberg1967, Theorem 5)"
+      "where": "Corollary of Theorem 5, for the components of the singular locus of an irreducible affine variety (seidenberg1967, Theorem 5)"
      },
      "prerequisites": [
       "roadmap:NashBlowups §4.2",
@@ -1237,7 +1244,6 @@
      },
      "prerequisites": [
       "target:7.5",
-      "target:8.2",
       "target:9.1",
       "roadmap:SchemeAndStackFoundations §0.6"
      ],
@@ -1310,9 +1316,9 @@
      "id": "10.1",
      "kind": "definition",
      "name": "Scheme.logVectorFields",
-     "statement": "The stabiliser subsheaf of T_X of an ideal sheaf; on smooth X, T_X(−log D) and Ω^q_X(log D) of a reduced divisor; Saito (1.1) i ⟺ ii, (1.3), (1.4), (1.5).",
+     "statement": "The stabiliser subsheaf of T_X of an ideal sheaf; on smooth X, T_X(−log D) and Ω^q_X(log D) of a reduced divisor; Saito (1.1) i ⟺ ii, (1.4), (1.5); coherence, closure under d and Ωⁿ(log D) = h⁻¹Ωⁿ in every characteristic; closure under ∧ and Ω⁰(log D) = O_X when every component of D is generically smooth over k (Saito (1.3)).",
      "hypotheses": [
-      "X integral, locally of finite type over k; smooth and D reduced effective for the logarithmic sheaves; char 0 for (1.5) iii"
+      "X integral, locally of finite type over k; smooth and D reduced effective for the logarithmic sheaves; every component of D generically smooth over k (e.g. k perfect) for closure under ∧ and Ω⁰(log D) = O_X; char 0 for (1.5) iii"
      ],
      "locator": {
       "source": "saito1980",
@@ -1332,6 +1338,11 @@
        "name": "xy_log",
        "kind": "computation",
        "statement": "along V(xy): x∂_x is logarithmic, ∂_x is not; dx/x is logarithmic, dx/y is not"
+      },
+      {
+       "name": "imperfect_log",
+       "kind": "non-example",
+       "statement": "k = 𝔽_p(s), D = V(x^p − s) ⊆ 𝔸¹_k: 1/h ∈ Ω⁰(log D) is not regular and (1/h)² is not logarithmic"
       }
      ]
     },
@@ -1373,7 +1384,7 @@
      "id": "10.3",
      "kind": "theorem",
      "name": "logForms_snc",
-     "statement": "Along a divisor SNC relative to k, T(−log D) and Ω^q(log D) are free on the standard bases and Ω^q(log D) is the image of the terms of logDeRhamComplex X D.",
+     "statement": "Along a divisor SNC relative to k, T(−log D) is free on the standard basis, dual to dx_i/x_i, dx_j, and D is free; the forms Ω^q(log D) are those of LogCalabiYauPairs §1.2, which identifies them with the terms of logDeRhamComplex X D.",
      "hypotheses": [
       "char k = 0",
       "X smooth of finite type over k",
@@ -1386,6 +1397,7 @@
      "prerequisites": [
       "target:10.1",
       "target:10.2",
+      "roadmap:LogCalabiYauPairs §1.2",
       "roadmap:AlgebraicModuliForArithmeticGeometry §9.10",
       "roadmap:CrystallineCohomology §CR.5.1",
       "roadmap:SchemeAndStackFoundations §4.17"
@@ -1437,7 +1449,7 @@
      "id": "11.1",
      "kind": "definition",
      "name": "Foliation.discrepancy",
-     "statement": "a(E, F, Δ) = coefficient of E in K_F̃ + p_*⁻¹Δ − p^*(K_F + Δ); independent of θ and of the model; equal to −coeff Δ on divisors of X; equal to a(E; X, Δ) for F = T_X.",
+     "statement": "a(E, F, Δ) = coefficient of E in K_F̃ − p^*(K_F + Δ) (for exceptional E, the coefficient in K_F̃ + p_*⁻¹Δ − p^*(K_F + Δ)); independent of θ and of the model; equal to −coeff Δ on divisors of X; equal to a(E; X, Δ) for F = T_X.",
      "hypotheses": [
       "char k = 0",
       "X normal, integral, separated, of finite type over k",
@@ -1470,6 +1482,11 @@
        "name": "saddle_disc",
        "kind": "computation",
        "statement": "O·(x∂_x − y∂_y): a(E) = 0, ε(E) = 0"
+      },
+      {
+       "name": "boundary_nonexceptional",
+       "kind": "computation",
+       "statement": "X = 𝔸², F = T_X, Δ = ½V(x), p = id: a(V(x), T_X, Δ) = −½ (the variant with p_*⁻¹Δ gives 0)"
       }
      ]
     },
@@ -1530,6 +1547,11 @@
        "name": "saddle_crepant",
        "kind": "computation",
        "statement": "the saddle blow-up has K_{p⁻¹F} = p^*K_F near E"
+      },
+      {
+       "name": "radial_crepant",
+       "kind": "computation",
+       "statement": "blow-up of 𝔸², radial foliation: Γ = E and a(E, G, Γ) = −1 = a(E, F, 0)"
       }
      ]
     }
@@ -1607,6 +1629,13 @@
     "§9.10"
    ],
    "what": "SNC relative to k and logDeRhamComplex"
+  },
+  {
+   "roadmap": "LogCalabiYauPairs",
+   "sections": [
+    "§1.2"
+   ],
+   "what": "logarithmic forms along a normal crossing divisor defined by poles; comparison with logDeRhamComplex in the strict case"
   },
   {
    "roadmap": "CrystallineCohomology",

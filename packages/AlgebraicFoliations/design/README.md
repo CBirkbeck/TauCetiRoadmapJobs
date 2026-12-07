@@ -465,7 +465,8 @@ rings conjugates linear parts.
 Prove *Derivation.exists_isNilpotent_isSemisimple*: let `k` be a perfect field, `B` a
 finite-dimensional commutative `k`-algebra and `D ∈ Der_k(B)`. The semisimple and nilpotent parts `S`,
 `N` of `D` as an endomorphism (Mathlib `Module.End.exists_isNilpotent_isSemisimple`, unique by
-`Module.End.isNilpotent_isSemisimple_unique`, both polynomials in `D`) are `k`-derivations of `B`. Route:
+`Module.End.isNilpotent_isSemisimple_unique`, both polynomials in `D`) are `k`-derivations of `B` (Martinet
+1981, §1.1, for the algebras of jets of `ℂ⟦x_1, …, x_n⟧`). Route:
 over `k̄`, the generalized eigenspaces satisfy `B_λ·B_μ ⊆ B_{λ+μ}` by the twisted Leibniz rule
 `(D − λ − μ)ⁿ(ab) = Σ binom(n, i)(D − λ)ⁱa·(D − μ)^{n−i}b`, and `S` acts by `λ` on `B_λ`, so `S` is a
 derivation over `k̄`; the parts commute with base change to `k̄` by uniqueness, and a `k`-linear map
@@ -482,8 +483,8 @@ for comparison.
 - `B = k[x]/(x³)`, char `k = 0`, `D = x·d/dx`: `D` is semisimple (eigenvalues `0, 1, 2` on `1, x, x²`),
   yet `D²` is not a derivation: `D²(x·x) = 4x²` while `2·D²(x)·x = 2x²`. A polynomial in `D` need not be
   a derivation; the Jordan–Chevalley parts are.
-- `B = k[x]/(x³)`, `D = (x + x²)·d/dx`: `D(x) = x + x²`, `D(x²) = 2x²`, eigenvalues `0, 1, 2` distinct, so
-  `D` is semisimple although it is not of the form `c·x·d/dx`.
+- `B = k[x]/(x³)`, char `k ≠ 2`, `D = (x + x²)·d/dx`: `D(x) = x + x²`, `D(x²) = 2x²`, eigenvalues `0, 1, 2`
+  distinct, so `D` is semisimple although it is not of the form `c·x·d/dx`.
 
 ### 4.4 The formal Jordan decomposition
 
@@ -522,8 +523,9 @@ coefficient field; Cascini–Spicer 2025, §2.7, over `ℂ`): there are unique `
 
 ### Examples
 
-For `D = x∂_x + (3y + x²)∂_y` the linear part `diag(1, 3)` has no resonance in degree two, `D` is
-semisimple, and `v = y + x²` satisfies `D(v) = 3v`.
+For `D = x∂_x + (3y + x²)∂_y` the linear part `diag(1, 3)` has no resonance in degree two in
+characteristic zero (in characteristic `3`, `xy∂_x` and `y²∂_y` are resonant, in characteristic `5`,
+`y²∂_x`); in every characteristic `D` is semisimple, and `v = y + x²` satisfies `D(v) = 3v`.
 
 ### Dependencies
 
@@ -575,15 +577,17 @@ is uniquely a convergent sum `Σ c_{P,i} x^P ∂/∂x_i` over `|P| ≥ 1` (4.1).
 
 - `λ = (1, 2)`, char `k = 0`: the resonant pairs are `x∂_x`, `y∂_y` and `x²∂_y`, so the commutant of
   `x∂_x + 2y∂_y` is spanned by these three, matching 4.4's example.
-- `λ = (1, −1)`: the resonant fields are `(xy)^m x∂_x` and `(xy)^m y∂_y`, `m ≥ 0`; the commutant is the
-  `k⟦xy⟧`-span of `x∂_x, y∂_y` (Siegel resonances from the first integral `xy`).
+- `λ = (1, −1)`, char `k = 0`: the resonant fields are `(xy)^m x∂_x` and `(xy)^m y∂_y`, `m ≥ 0`; the
+  commutant is the `k⟦xy⟧`-span of `x∂_x, y∂_y` (Siegel resonances from the first integral `xy`). In
+  characteristic `p`, `x^{p+1}∂_x` is also resonant (`p + 1 = 1` in `k`).
 - `λ = (1, 1)`: in characteristic zero only the linear fields are resonant; in characteristic `p`, also
   `x^{p+1}∂_x`, because `p + 1 = 1` in `k`.
 
 ### Examples
 
-The saddle `x∂_x − y∂_y` has the infinite resonant family `(xy)^m x∂_x`; the node `x∂_x + 2y∂_y` has the
-single non-linear resonance `x²∂_y`, the Poincaré–Dulac normal forms being `x∂_x + (2y + c x²)∂_y`.
+In characteristic zero, the saddle `x∂_x − y∂_y` has the infinite resonant family `(xy)^m x∂_x`; the node
+`x∂_x + 2y∂_y` has the single non-linear resonance `x²∂_y`, the Poincaré–Dulac normal forms being
+`x∂_x + (2y + c x²)∂_y`.
 
 ### Dependencies
 
@@ -741,8 +745,9 @@ Define the **canonical divisor** *AlgebraicGeometry.Scheme.Foliation.canonicalDi
 valuation of `θ` against a generator of the free rank-one `∧^r F_D` over the local ring `O_{X,D}`, and
 `K_F = −div(θ)` (Tau Ceti `TauCeti.AlgebraicGeometry.SchemeWeilDivisor`). Prove: the sum is finite;
 replacing `θ` by `fθ` changes `K_F` by `−div(f)`; `O_X(−K_F) ≅ det F = (∧^r F)^{∨∨}` (McQuillan 2008,
-§I.1; Druel 2021, §2.5 and Definition 3.1); for `F = T_X` and `θ` dual to a rational top form `ω`,
-`K_{T_X}` is the divisor `K_X` of `ω` (MultiplierIdealsOfPairsAndPointSeparation §9.10a).
+§I.1; Druel 2021, §2.5 and Definition 3.1); in characteristic zero, for `F = T_X` (so `r = dim X`) and
+`θ` dual to a rational top form `ω`, `K_{T_X}` is the divisor `K_X` of `ω`
+(MultiplierIdealsOfPairsAndPointSeparation §9.10a).
 `F` is **Gorenstein** at `x` when `det F` is invertible near `x`, equivalently `K_F` is Cartier near `x`,
 and **`ℚ`-Gorenstein** when `K_F` is `ℚ`-Cartier (AlgebraicModuliForArithmeticGeometryPartII §0.7;
 McQuillan 2008, Definition I.1.1; Araujo–Druel 2013, Definition 2.2). A foliation by curves is
@@ -815,8 +820,9 @@ subsheaf of `Ω_X^{[1]} = (Ω_X)^{∨∨}` with generic fibre `(F_η)^⊥` (6.2)
 Let `X` be normal, integral and of finite type over `k`, and `q ≥ 1`. For a reflexive sheaf `L` of rank
 one write `Ω^q_X ⊠ L = (Ω^q_X ⊗ L)^{∨∨}`. Prove *Foliation.equivTwistedForm* (Druel 2021, §3.1): the
 assignment of `(det N_F, ω_F)`, where `ω_F` is the `q`-th exterior power of `N*_F → Ω_X^{[1]}`, is a
-bijection from the foliations of codimension `q` to the isomorphism classes of pairs `(L, ω)` with `L`
-reflexive of rank one and `ω ∈ H⁰(X, Ω^q_X ⊠ L)` whose zero locus has codimension at least two and
+bijection from the foliations of codimension `q` to the isomorphism classes of pairs `(L, ω)` (an
+isomorphism being an isomorphism `L ≅ L′` carrying `ω` to `ω′`, so that `(L, ω) ≅ (L, uω)` for a global
+unit `u`) with `L` reflexive of rank one and `ω ∈ H⁰(X, Ω^q_X ⊠ L)` whose zero locus has codimension at least two and
 whose generic value is decomposable, `ω_1 ∧ ⋯ ∧ ω_q`, and integrable (`dω_i ∧ ω = 0`); the inverse sends
 `(L, ω)` to the kernel of contraction with `ω`. Route: the generic value of `ω` determines the subspace
 `W = ⟨ω_1, …, ω_q⟩` (8.1, 8.2); `ω` is an injection `L^∨ → Ω_X^{[q]}` whose image is saturated in
@@ -881,16 +887,24 @@ affine `U' ⊆ U`, and **`F`-invariant** when it is invariant under every local 
 - for a prime divisor `D` of a normal `X`, `D` is `F`-invariant iff `F_D(m_D) ⊆ m_D` in the discrete
   valuation ring `O_{X,D}` (7.5; McQuillan 2008, §I.1); put `ε(D) = 0` if so and `ε(D) = 1` otherwise,
   and more generally `ε(R) = 0` iff `F_R(m_R) ⊆ m_R` for every discrete valuation ring `R` of 7.5;
-- in characteristic zero no prime divisor is `T_X`-invariant: `∂/∂π(π) = 1` for a uniformiser `π` in
-  a separating transcendence basis (0.3).
+- in characteristic zero, no prime divisor `D` at which `X` is normal (`O_{X,D}` a discrete valuation
+  ring) is `T_X`-invariant. Route: for a uniformiser `π` of `O_{X,D}` and `y_2, …, y_n ∈ O_{X,D}` lifting a
+  transcendence basis of `κ(D)` over `k`, `π, y_2, …, y_n` is a transcendence basis of `K`; the
+  differentials `dπ, dy_2, …, dy_n` span the fibre of `Ω_{O_{X,D}/k}` at the closed point (`κ(D)` is
+  separable algebraic over `k(ȳ_2, …, ȳ_n)`), hence generate it by Nakayama, and are independent in
+  `Ω_{K/k}` (0.3), so they are a basis, and the dual derivation `∂/∂π` of `O_{X,D}`, a local vector field
+  (7.1), has `∂/∂π(π) = 1 ∉ m_D`.
 
-*Needs:* 7.3, 7.5; 0.3.
+*Needs:* 7.1, 7.3, 7.5; 0.3.
 
 **Checks.**
 
 - `𝔸²`, `F = O∂_x`: `{y = 0}` is invariant (`∂_x(y) = 0`), `ε = 0`; `{x = 0}` is not (`∂_x(x) = 1`).
 - `k = 𝔽_p(s)`, `X = 𝔸¹_k`, `D = V(x^p − s)`: `d/dx(x^p − s) = 0`, so `D` is a `T_X`-invariant prime
   divisor; the third item needs characteristic zero.
+- The cusp `X = Spec k[t², t³]`, char `k = 0`: the origin is a prime divisor at which `X` is not normal,
+  and it is `T_X`-invariant, since every vector field `t·g(t)·d/dt` (7.1) maps its ideal `t²k[t]` into
+  itself (`t·g·(t²f)′ = t²(2gf + tgf′)`); the third item needs normality at `D`.
 
 ### 9.2 Associated components, normalisation and the conductor
 
@@ -923,8 +937,10 @@ columns. If moreover `k` has characteristic zero and `X` is reduced and pure of 
 non-smooth locus of `X` is `V(Fitt_d(Ω_{X/k}))`: over the local ring `O_{X,x}`, `Fitt_d` is the unit ideal
 iff `Ω_{X,x}` is generated by `d` elements, and such a module, of rank `d` at every minimal prime of the
 reduced `O_{X,x}`, is free of rank `d`, which is smoothness at `x` (NashBlowups §4.4). So the
-non-smooth locus with its reduced structure is invariant under every local vector field (1.2)
-(Seidenberg 1967, Theorem 5; Brown–Kuan, Corollary of Theorem 5; quoted in Druel 2021, §3.4).
+non-smooth locus with its reduced structure is invariant under every local vector field (1.2). For the
+components of the singular locus of an irreducible affine variety in characteristic zero this is
+Seidenberg 1967, Theorem 5, for derivations, and Brown–Kuan, Corollary of Theorem 5, for higher
+derivations (quoted in Druel 2021, §3.4); the route above is the Fitting-ideal one.
 
 *Needs:* NashBlowups §§4.2, 4.4; Tau Ceti `TauCeti.fittingIdeal`, `TauCeti.fittingIdeal_eq_minorsIdeal_ker`;
 1.2.
@@ -955,7 +971,8 @@ Let `X` be normal, integral and of finite type over `k`, and `F` a foliation of 
 apart:
 
 - (i) the **singular scheme** `Sing F`, whose ideal is the image of the twisted Pfaff field
-  `(Ω_X^{[r]} ⊗ O_X(−K_F))^{∨∨} → O_X` induced by `∧^r` of `F ⊆ T_X`; `F` is **weakly regular** off it
+  `(Ω_X^{[r]} ⊗ O_X(−K_F))^{∨∨} → O_X`, with `Ω_X^{[r]} = (Ω^r_X)^{∨∨}`, induced by `∧^r` of `F ⊆ T_X`;
+  `F` is **weakly regular** off it
   (Druel 2021, Definition 5.4; Cascini–Spicer 2021, §2.1, its support). `T_X` is weakly regular (Druel
   2021, Example 5.5).
 - (ii) for Gorenstein `F` with `0 < r < dim X`, the scheme with ideal the image of
@@ -975,7 +992,7 @@ surjective at `Z`; (c) for Gorenstein `F` of rank one, a closed point `x` with `
 (d) `Sing⁺ F` is closed and, with its reduced structure, `F`-invariant: `∂f` vanishes at every closed
 point of a component.
 
-*Needs:* 7.5, 8.2, 9.1; SchemeAndStackFoundations §0.6.
+*Needs:* 7.5, 9.1; SchemeAndStackFoundations §0.6.
 
 **Checks.**
 
@@ -999,8 +1016,9 @@ Define: `x ∈ Sing⁺ F` is **elementary** when the linear part is not nilpoten
 2014, §0; Cano 2004, Introduction, **presimple** on surfaces), **nilpotent** when it is nilpotent and
 nonzero, **degenerate** when it is zero (Rebelo–Reis, §1). On a smooth surface, with eigenvalues
 `μ_1, μ_2 ∈ k̄` of the linear part: `x` is **reduced** in Seidenberg's sense when some `μ_i ≠ 0` and
-`μ_j/μ_i ∉ ℚ_{>0}` for the other index `j` (Cano 2004, Introduction, p. 910, calling such points simple:
-the dual form is `y dx − λx dy` plus higher terms, `λ ∉ ℚ_{>0}`), and **reduced in the sense of
+`μ_j/μ_i ∉ ℚ_{>0}` for the other index `j` (Cano 2004, Introduction, p. 910, calling such points simple
+or elementary, so that Cano's "elementary" means this narrower class, not the one defined above: the
+dual form is `y dx − λx dy` plus higher terms, `λ ∉ ℚ_{>0}`), and **reduced in the sense of
 Mattei–Moussu** when `μ_1μ_2 ≠ 0` and neither `μ_1/μ_2` nor `μ_2/μ_1` is a positive integer, or exactly one
 `μ_i` is zero (Mattei–Moussu 1980, Chapter IV, §3, p. 498). Prove that both notions depend only on `F`,
 and that Seidenberg-reduced implies Mattei–Moussu-reduced.
@@ -1024,7 +1042,8 @@ At a non-invariant point the foliation is formally a product: for `∂ = (1 + x)
 
 ### Dependencies
 
-Layers 1–4 and 7–8; NashBlowups §§4.2, 4.4; Tau Ceti Fitting ideals, conductor and blow-ups.
+Layers 0–4 and 7; NashBlowups §§4.2, 4.4; SchemeAndStackFoundations §0.6; Tau Ceti Fitting ideals,
+conductor and blow-ups.
 
 ## Layer 10: Vector fields and differential forms along a divisor
 
@@ -1044,9 +1063,13 @@ manifolds): `T_X(−log D)` is the stabiliser of `I_D`, and `Ω^q_X(log D)` is t
 - `hω` and `h·dω` are regular iff `hω` and `dh ∧ ω` are (Saito 1980, (1.1), i ⟺ ii);
 - `∂(h) ∈ (h)` iff `∂(h_i) ∈ (h_i)` for every `i`, so `T_X(−log D)` is the sheaf of vector fields under which
   every component of `D` is invariant (Saito 1980, (1.4)), in every characteristic;
-- the `Ω^q_X(log D)` are coherent, `Ω^•_X(log D)` is closed under `∧` and `d`, `Ω⁰_X(log D) = O_X` and
-  `Ωⁿ_X(log D) = h⁻¹Ωⁿ_X` (Saito 1980, (1.3)); `T_X(−log D)` is coherent and closed under the bracket
-  (Saito 1980, (1.5));
+- in every characteristic, the `Ω^q_X(log D)` are coherent, `Ω^•_X(log D)` is closed under `d`, and
+  `Ωⁿ_X(log D) = h⁻¹Ωⁿ_X` for `n = dim X` (Saito 1980, (1.3)); `T_X(−log D)` is coherent and closed under
+  the bracket (Saito 1980, (1.5));
+- if every component `D_i` is generically smooth over `k` (always when `k` is perfect), `Ω^•_X(log D)` is
+  closed under `∧` and `Ω⁰_X(log D) = O_X` (Saito 1980, (1.3)): at the generic point of `D_i`, `dh_i` is
+  then part of a basis of `Ω¹_{X,D_i}`, the logarithmic forms there are the `(dh_i/h_i) ∧ α + β` with `α`,
+  `β` regular, and a form in `h⁻ᵐΩ^q_X` that is regular in codimension one is regular;
 - if `k` has characteristic zero, the coefficient determinant of `n` logarithmic vector fields lies in
   `(h)` (Saito 1980, (1.5) iii): at the generic point of each `D_i` a logarithmic field has `∂(h_i) ∈ (h_i)`
   in a basis `∂/∂h_i, ∂/∂z_2, …` of `Der_k(O_{X,D_i})`.
@@ -1061,6 +1084,10 @@ Druel 2021, §2.6, states the algebraic form of the definition of `Ω^q_X(log D)
 - `D = V(xy) ⊆ 𝔸²`: `x∂_x` and `y∂_y` are logarithmic, `∂_x` is not (`∂_x(xy) = y ∉ (xy)`); `dx/x` is a
   logarithmic form, `dx/y` is not: `xy·(dx/y) = x dx` is regular, but `xy·d(dx/y) = (x/y) dx ∧ dy` is
   not.
+- `k = 𝔽_p(s)`, `X = 𝔸¹_k`, `D = V(h)` with `h = x^p − s`, a reduced divisor that is not generically smooth
+  over `k`: `dh = 0` in `Ω_{X/k}`, so `ω = 1/h` has `hω = 1` and `h·dω = −dh/h = 0`, and `1/h`, which is
+  not regular, lies in `Ω⁰_X(log D)`; `ω·ω = 1/h²` has `h·ω² = 1/h`, so the product of two logarithmic
+  forms is not logarithmic. The generic smoothness hypothesis of the fourth item is used.
 
 ### 10.2 Duality, reflexivity and Saito's criterion
 
@@ -1091,14 +1118,19 @@ PurityForFlatCohomology §7.4.
 Let `k` have characteristic zero, `X` smooth of finite type over `k` and `D` a reduced divisor that is SNC
 relative to `k` (AlgebraicModuliForArithmeticGeometry §9.10; over the perfect `k` this is
 SchemeAndStackFoundations §4.17). Prove: on a chart with étale coordinates `x_1, …, x_n` in which `D` is
-`x_1 ⋯ x_e = 0`, `T_X(−log D)` is free on `x_i∂/∂x_i` (`i ≤ e`) and `∂/∂x_j` (`j > e`), and `Ω^q_X(log D)` is
-free on the exterior products of the `dx_i/x_i` and `dx_j` (Cano 2004, §1.1, p. 918, analytic); the natural map
-from the degree-`q` term of `logDeRhamComplex X D` (AlgebraicModuliForArithmeticGeometry §9.10, the log de
-Rham complex of the divisorial log structure of CrystallineCohomology §CR.5.1) to rational forms is
-injective with image `Ω^q_X(log D)`, compatibly with `d`; `D` is free (10.2).
+`x_1 ⋯ x_e = 0`, `T_X(−log D)` is free on `x_i∂/∂x_i` (`i ≤ e`) and `∂/∂x_j` (`j > e`), the basis dual under
+contraction to the basis `dx_i/x_i`, `dx_j` of `Ω¹_X(log D)` (Cano 2004, §1.1, p. 918, analytic, for the
+forms), and `D` is free (10.2). The forms are imported: along a normal crossing divisor the
+sheaf `Ω^q_X(log D)` of 10.1 is the sheaf of logarithmic forms of LogCalabiYauPairs §1.2, defined there
+by the same pole condition (on smooth varieties; the condition is local, and a connected affine open `U`
+of `X` is a smooth variety over the algebraic closure `L` of `k` in `k(U)`, which is finite separable over
+`k`, so that `Ω_{U/L} = Ω_{U/k}`), and for `D` SNC relative to `k` that section identifies `Ω^•_X(log D)`, as a
+subcomplex of the rational forms, with `logDeRhamComplex X D` (AlgebraicModuliForArithmeticGeometry
+§9.10, the log de Rham complex of the divisorial log structure of CrystallineCohomology §CR.5.1), whose
+degree-`q` term is free on the exterior products of the `dx_i/x_i` and `dx_j`.
 
-*Needs:* 10.1, 10.2; AlgebraicModuliForArithmeticGeometry §9.10; CrystallineCohomology §CR.5.1;
-SchemeAndStackFoundations §4.17.
+*Needs:* 10.1, 10.2; LogCalabiYauPairs §1.2; AlgebraicModuliForArithmeticGeometry §9.10; CrystallineCohomology
+§CR.5.1; SchemeAndStackFoundations §4.17.
 
 **Checks.**
 
@@ -1124,11 +1156,12 @@ locally, `f∂(h) ∈ (h)` iff `h_i | f` for every non-invariant `D_i`.
 ### Examples
 
 Along the cusp, `T(−log D)` is free on the Euler field and the Hamiltonian field of `y² − x³`; along a
-normal crossings divisor, `Ω•(log D)` is Tau Ceti's log de Rham complex.
+divisor SNC relative to `k`, `Ω•(log D)` is the log de Rham complex of AlgebraicModuliForArithmeticGeometry
+§9.10 (LogCalabiYauPairs §1.2).
 
 ### Dependencies
 
-Layers 0, 6, 7 and 9; PurityForFlatCohomology §7.4; AlgebraicModuliForArithmeticGeometry §9.10;
+Layers 0, 6, 7 and 9; PurityForFlatCohomology §7.4; LogCalabiYauPairs §1.2; AlgebraicModuliForArithmeticGeometry §9.10;
 CrystallineCohomology §CR.5.1; SchemeAndStackFoundations §§0.6, 4.17; DiophantineApproximationAndTranscendence
 §5.6.
 
@@ -1144,14 +1177,20 @@ A **foliated pair** `(F, Δ)` is a foliation `F` on `X` and a `ℚ`-Weil divisor
 morphism `p : X̃ → X` from a normal integral scheme, let `F̃` be the transform (8.4; the same generic
 fibre), and compute `K_F̃` with the same `θ` as `K_F` (7.5), so that `p_*K_F̃ = K_F`. Define the
 **discrepancy** *Foliation.discrepancy* `a(E, F, Δ)` of a prime divisor `E` of `X̃` as the coefficient of
-`E` in `K_F̃ + p_*⁻¹Δ − p^*(K_F + Δ)`, with `p^*` the pullback of `ℚ`-Cartier Weil divisors
-(MultiplierIdealsOfPairsAndPointSeparation §9.10a). Prove (Cascini–Spicer 2021, §2.4; McQuillan 2008,
-§I.1; Druel 2021, Definition 4.1):
+`E` in `K_F̃ − p^*(K_F + Δ)`, with `p^*` the pullback of `ℚ`-Cartier Weil divisors
+(MultiplierIdealsOfPairsAndPointSeparation §9.10a), the shape of `a(E; X, Δ)` there. For exceptional `E`
+it is the coefficient of `E` in `K_F̃ + p_*⁻¹Δ − p^*(K_F + Δ)`, since the strict transform `p_*⁻¹Δ` has no
+exceptional component: this is the identity by which Cascini–Spicer 2021, §2.4, define the discrepancy
+on exceptional divisors. Prove (Cascini–Spicer 2021, §2.4; McQuillan 2008, §I.1; Druel 2021,
+Definition 4.1):
 
 - `a(E, F, Δ)` does not depend on `θ` (both terms shift by `div(f)`), and depends only on the discrete
   valuation ring `O_{X̃,E} ⊆ K`, not on `p`: its `K_F̃`-coefficient is `−ord_E(θ)` computed in `F_E` (7.5),
   and the pullback coefficient depends only on the valuation (§9.10a (a));
-- on a prime divisor `D` of `X`, `a(D, F, Δ) = −coeff_D(Δ)`;
+- on (the strict transform of) a prime divisor `D` of `X`, `a(D, F, Δ) = −coeff_D(Δ)`: `p` is an
+  isomorphism over the generic point of `D`, so `K_F̃` and `p^*K_F` have the same coefficient there; for
+  `Δ = 0` this is McQuillan's extension of the discrepancy by zero to the divisors of `X` (McQuillan 2008,
+  §I.1);
 - for `F = T_X`, `K_F = K_X` (7.5) and `a(E, T_X, Δ) = a(E; X, Δ)` of §9.10a;
 - if `dim X ≤ 1` there are no exceptional divisors.
 
@@ -1165,6 +1204,11 @@ fibre), and compute `K_F̃` with the same `θ` as `K_F` (7.5), so that `p_*K_F̃
 - `F = O·(x∂_x + y∂_y)`: the lift is `x∂_x`, `F̃ = O∂_x` near `E`, `ord_E(θ) = 1`, `a(E, F) = −1`, and
   `ε(E) = 1` (`∂_x(x) = 1`).
 - `F = O·(x∂_x − y∂_y)`: the lift is `x∂_x − 2t∂_t`, which generates `F̃`, so `a(E, F) = 0`, and `ε(E) = 0`.
+- A boundary on a non-exceptional divisor: `X = 𝔸²`, `F = T_X`, `Δ = ½·V(x)`, `p = id`. Then
+  `K_F̃ − p^*(K_F + Δ) = −Δ`, so `a(V(x), T_X, Δ) = −½ = −coeff_{V(x)}Δ`, which is `a(V(x); 𝔸², Δ)` of
+  §9.10a. The coefficient in `K_F̃ + p_*⁻¹Δ − p^*(K_F + Δ)` is `0` on every non-exceptional divisor and
+  would contradict the second and third items; the Checks above, all with `Δ = 0`, cannot tell the
+  two apart.
 
 ### 11.2 Singularity classes
 
@@ -1203,6 +1247,10 @@ Prove:
 
 - For the blow-up `p` of the origin of `𝔸²` and the saddle foliation, `K_{p⁻¹F} = p^*K_F` near `E`
   (`a(E) = 0`), so the second clause applies.
+- For the same blow-up and the radial foliation `F = O·(x∂_x + y∂_y)`, `Δ = 0`: `K_G = p^*K_F − E`
+  (11.1), so `Γ = E`, and for `E` itself, a prime divisor of `Y`, `a(E, G, Γ) = −coeff_E Γ = −1 = a(E, F, 0)`,
+  as crepant pullback asserts; adding the strict transform of the boundary to the definition of 11.1
+  would give `a(E, G, Γ) = 0` here.
 
 ### Examples
 
@@ -1247,7 +1295,9 @@ It leaves to named roadmaps:
   DiophantineApproximationAndTranscendence §§5.4, 5.6. Reflexive sheaves: SchemeAndStackFoundations
   §0.6. Factoriality of regular local rings: PurityForFlatCohomology §7.4. Pullback of function fields
   along rational maps: DynamicalDegreesOfRationalMaps §1.1. The log de Rham complex:
-  AlgebraicModuliForArithmeticGeometry §9.10 with CrystallineCohomology §CR.5.1. Discrepancies of pairs and
+  AlgebraicModuliForArithmeticGeometry §9.10 with CrystallineCohomology §CR.5.1. Logarithmic forms along a
+  normal crossing divisor, there the sheaf of 10.1, and their comparison with `logDeRhamComplex` in the
+  strict case: LogCalabiYauPairs §1.2. Discrepancies of pairs and
   pullback of `ℚ`-Cartier divisors: MultiplierIdealsOfPairsAndPointSeparation §9.10a and
   AlgebraicModuliForArithmeticGeometryPartII §0.7.
 - The openwise bracket of vector fields on an arbitrary scheme and the restricted `p`-th power:
@@ -1361,6 +1411,12 @@ normal crossings divisors.
 
 §9.10: SNC relative to `k` and `logDeRhamComplex X D`, with its degree-one module free on `dx_i/x_i` and `dx_j`
 on a relative chart.
+
+### From TauCetiRoadmap.LogCalabiYauPairs
+
+§1.2: for a normal crossing divisor `D` relative to `k` on a smooth variety, the sheaf `Ω^p_X(log D)` of rational
+forms `η` with `fη` and `f·dη` regular for a local equation `f` of `D`, and, for `D` strict, its identification
+as a subcomplex of the rational forms with `logDeRhamComplex X D`, in every characteristic.
 
 ### From TauCetiRoadmap.CrystallineCohomology
 
