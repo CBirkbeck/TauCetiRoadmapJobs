@@ -1,0 +1,26 @@
+{
+ "review": {
+  "status": "accepted",
+  "reviewer": "independent-review-PRREVIEW-EnhancedDerivedSheaves~32",
+  "head": "5cdf5ea67c792dfa6ae39ac8b9c655a4d68cfc5a",
+  "pr": 3923,
+  "folder": "EnhancedDerivedSheaves",
+  "date": "2026-12-07",
+  "findings": 0,
+  "blocking": 0,
+  "corrections": 1,
+  "format_notes": 2,
+  "notes": "review of the change against main: 35 changed lines since 46866d3. Checked the new section E5:abstract.6 (five targets, four Checks, recomputed on the identity, free-forgetful and projection adjunctions and in degrees 0-2), the lines referring to it, the Suggested.lean docstring and the pull request's text; all 13 Higher Algebra locators of the section read at the text; the previous review's three findings and four small corrections are all repaired. Automatic checks all passed; dependency check 0 problems; Suggested.lean elaborates with 10 sorry warnings only. The seeded sample (Sections 0.1-0.4) lies outside the change and was not re-verified.",
+  "text": "a78316f5fd052f71",
+  "carried": {
+   "from": "5cdf5ea67c792dfa6ae39ac8b9c655a4d68cfc5a",
+   "head": "02a8f0e28a4912f1f05f67b4cde2014fbb5f18a2",
+   "findings": 1,
+   "lines": 2,
+   "folders": [
+    "EnhancedDerivedSheaves"
+   ],
+   "corrections": true
+  }
+ }
+}
