@@ -563,10 +563,11 @@ is a field, `m = P` is minimal, `R` is Artinian and `mⁿ = 0` for large `n`. (b
 `IV = aᵢV` for some `i`; then (a) of §7.3. (c): for `n = 0` the left side is empty. For `n ≥ 1` and
 `P = (Iⁿ)‾ : x`, localize at `P`. If `P` is a minimal prime, it contains `I`, so it is minimal over
 `(Iⁿ⁺¹)‾` and associated to it. If `P` has positive height, either `Ix ⊄ (Iⁿ⁺¹)‾` and `P` is associated to
-`(Iⁿ⁺¹)‾`, or else `x ∈ (Iⁿ)‾` by (b) modulo each minimal prime and the base's §1.5, which `P ≠ R`
-excludes. (d): if `r ∈ Ī`, `I` is a reduction of `I + (r)` (HS Proposition 1.1.7); conversely compare
-values on discrete valuation rings. (e): choose `c = d + e` with `d ∈ Iⁿ` outside the minimal primes not
-containing `I` and `e` killing a power of the intersection of the others; conversely
+`(Iⁿ⁺¹)‾`, or else `x ∈ (Iⁿ)‾` by the base's §1.5: modulo each minimal prime `p` not containing `I` by
+(b), and modulo each minimal prime `p ⊇ I` because `Px ⊆ (Iⁿ)‾ ⊆ p` with `P ⊄ p` gives `x ∈ p`; and
+`P ≠ R` excludes `x ∈ (Iⁿ)‾`. (d): if `r ∈ Ī`, `I` is a reduction of `I + (r)` (HS Proposition 1.1.7);
+conversely compare values on discrete valuation rings. (e): choose `c = d + e` with `d ∈ Iⁿ` outside the
+minimal primes not containing `I` and `e` killing a power of the intersection of the others; conversely
 `v(c) ≥ m(v(I) − v(r))` for infinitely many `m`. (f): `a/b` in every valuation ring means `a ∈ (b)‾` by
 §7.3 (d), and dividing an equation by `bⁿ`. *Needs:* §§5.2, 7.1–7.4; base §1.5; Mathlib
 `associatedPrimes`, `iInf_valuationSubring_superset`.
@@ -617,8 +618,10 @@ Layers 5–6; base §§1.1–1.5; Mathlib `ValuationSubring`, `LocalSubring.exis
 ### 8.1 The dimension inequality and the dimension formula
 
 - (a) Let `R ⊆ S` be domains with `R` Noetherian and `S` a finitely generated `R`-algebra, `Q` a prime of
-  `S` and `P = Q ∩ R`. Then `ht Q + trdeg_{κ(P)} κ(Q) ≤ ht P + trdeg_R S`, with equality when `R` is
-  universally catenary (Stacks, Lemma 10.113.1, tag 02IJ; HS Theorems B.2.5, B.3.2).
+  `S` and `P = Q ∩ R`. The inequality `ht Q + trdeg_{κ(P)} κ(Q) ≤ ht P + trdeg_R S` is
+  DeformationAndDerivedPatchingAlgebraPartII §K3.6's finite-type height inequality (Stacks, Lemma
+  10.113.1, tag 02IJ; HS Theorem B.2.5). Prove that equality holds when `R` is universally catenary
+  (HS Theorem B.3.2).
 - (b) (Cohen) The inequality holds for every domain `S` containing the Noetherian domain `R`, finitely
   generated or not, with heights and transcendence degrees in `ℕ ∪ {∞}` (HS Theorem B.2.5).
 - (c) A Noetherian domain `R` *satisfies the dimension formula* when equality holds in (a) for every
@@ -630,15 +633,18 @@ Layers 5–6; base §§1.1–1.5; Mathlib `ValuationSubring`, `LocalSubring.exis
   complete Noetherian local rings being universally catenary (SchemeAndStackFoundations §0.21,
   *excellent_examples*).
 
-Route. (a) (Stacks): induct on the number of generators, transcendence degree being additive in
-towers; for `S = R[x]` a polynomial ring the flat dimension formula (Mathlib's
-`Ideal.height_eq_height_add_of_liesOver_of_hasGoingDown`) gives equality; for `S = R[x]/𝔫` with
-`𝔫 ≠ 0`, `𝔫` has height one and the inequality drops by at least one, with equality when `R[x]` is
-catenary. (b): a chain of length `h` below `Q` and `t` elements of `S` independent modulo `Q` lie in a
-finitely generated subalgebra, to which (a) applies. (c): a finitely generated extension domain of `S_W`
-is `T_W` for a finitely generated extension domain `T ⊇ S`; for a prime `Q` of `T_W`, subtract the
-formula for `R` at `Q ∩ S` from the formula for `R` at `Q ∩ T`, transcendence degree being additive in
-towers. *Needs:* Mathlib `Ideal.height`, `Algebra.trdeg`,
+Route. (a): for the equality, run the induction on the number of generators that proves the
+inequality (HS, proof of Theorem B.2.5, with Theorem B.3.2), every finitely generated `R`-algebra being
+catenary and transcendence degree being additive in towers. For `S = R[x]` a polynomial ring the flat
+dimension formula (Mathlib's `Ideal.height_eq_height_add_of_liesOver_of_hasGoingDown`) gives equality;
+for `S = R[x]/𝔫` with `𝔫 ≠ 0`, `𝔫` has height one, and as `R[x]` is catenary every prime `Q′ ⊇ 𝔫` of
+`R[x]` has `ht Q′ = ht(Q′/𝔫) + 1`, so equality passes from `R[x]` to `S`. (b): a chain of length `h`
+below `Q` and `t` elements of `S` independent modulo `Q` lie in a finitely generated subalgebra, to which
+the inequality of (a) applies. (c): a finitely generated extension domain of `S_W` is `T_W` for a
+finitely generated extension domain `T ⊇ S`; for a prime `Q` of `T_W`, subtract the formula for `R` at
+`Q ∩ S` from the formula for `R` at `Q ∩ T`, transcendence degree being additive in towers. *Needs:*
+DeformationAndDerivedPatchingAlgebraPartII §K3.6 (the finite-type height inequality); Mathlib
+`Ideal.height`, `Algebra.trdeg`,
 `Ideal.height_eq_height_add_of_liesOver_of_hasGoingDown`; Tau Ceti
 `TauCeti.Excellence.IsUniversallyCatenary`, `TauCeti.Excellence.isCatenary_of_finiteType`;
 SchemeAndStackFoundations §§0.16, 0.21.
@@ -666,11 +672,13 @@ SchemeAndStackFoundations §§0.16, 0.21.
 
 Route. The minimal primes of both Rees algebras are the contractions of the `P·R[t, t⁻¹]`, `P` minimal
 in `R`, and the quotients are the Rees algebras of `I(R/P)` (HS, opening of §5.1); so one may assume
-`R` a domain. The dimension inequality §8.1 (a) bounds heights in the finitely generated `R`-algebras
-`R[It] ⊆ R[It, t⁻¹]` by `ht(Q ∩ R) + 1`; `ItR[It]` (for `I ≠ 0`) and the localization at `t⁻¹` give the
-lower bounds; a saturated chain up to `m` lifts and is extended by `t⁻¹`. (b): `gr_I(R)` is
-`R[It, t⁻¹]/t⁻¹` with `t⁻¹` a nonzerodivisor, and `F_I` is a quotient of `gr_I(R)`. (c): the minimal primes
-of `F_I` come from those of `R[It]`. *Needs:* §8.1; GroebnerGeometry §4.2; base, Conventions
+`R` a domain. The upper bound `dim R[It] ≤ dim R + 1` is DeformationAndDerivedPatchingAlgebraPartII
+§K3.6's bound for the dimension of a Rees algebra, and the finite-type height inequality of the same
+section (§8.1 (a)) bounds heights in the finitely generated `R`-algebra `R[It, t⁻¹]` by `ht(Q ∩ R) + 1`;
+`ItR[It]` (for `I ≠ 0`) and the localization at `t⁻¹` give the lower bounds; a saturated chain up to `m`
+lifts and is extended by `t⁻¹`. (b): `gr_I(R)` is `R[It, t⁻¹]/t⁻¹` with `t⁻¹` a nonzerodivisor, and `F_I`
+is a quotient of `gr_I(R)`. (c): the minimal primes of `F_I` come from those of `R[It]`. *Needs:* §8.1;
+DeformationAndDerivedPatchingAlgebraPartII §K3.6; GroebnerGeometry §4.2; base, Conventions
 (`fibreCone`, `analyticSpread`); Mathlib `ringKrullDim`, `Ideal.height`.
 
 **Checks.**
@@ -717,8 +725,9 @@ SchemeAndStackFoundations §0.7a.
 
 ### Dependencies
 
-Layers 5–6; base, Conventions; GroebnerGeometry §4.2; SchemeAndStackFoundations §§0.7a, 0.16, 0.21;
-Mathlib `Ideal.height`, `Algebra.trdeg`, `ringKrullDim`; Tau Ceti `TauCeti.Excellence.IsUniversallyCatenary`,
+Layers 5–6; base, Conventions; DeformationAndDerivedPatchingAlgebraPartII §K3.6; GroebnerGeometry §4.2;
+SchemeAndStackFoundations §§0.7a, 0.16, 0.21; Mathlib `Ideal.height`, `Algebra.trdeg`, `ringKrullDim`;
+Tau Ceti `TauCeti.Excellence.IsUniversallyCatenary`,
 `TauCeti.ringKrullDim_eq_of_isIntegral_of_faithfulSMul`.
 
 ## Layer 9: reductions, superficial elements and the analytic spread
@@ -935,7 +944,9 @@ Route. (a): `R̂` is faithfully flat over `R` (Tau Ceti `AdicCompletion.faithful
 nonzerodivisors stay nonzerodivisors and `K ⊆ L`; an element `x/y ∈ T ∩ K` has `x ∈ (yR̂)‾ ∩ R` (§5.2 for
 `R̂ → R̂_red`), which is `(yR)‾` by the base's §1.6, and dividing an equation of `x` over `yR` by `yⁿ` shows
 that `x/y` is integral over `R`. (b):
-by (a), primes of `R̄` over `m` are contractions of maximal ideals of `T`, which is finite over `R̂_red`
+by (a) and HS Lemma 4.8.3 (whose proof passes through a module-finite subalgebra `B ⊆ R̄` separating the
+primes over `m`, and its completion), primes of `R̄` over `m` are contractions of maximal ideals of `T`,
+which is finite over `R̂_red`
 because complete local domains are Japanese (SchemeAndStackFoundations §0.20,
 `Ring.IsJapanese.of_complete_local`). (c): choose `x ∈ Q` outside the other primes over `Q ∩ R` (finitely
 many by (b)) and `C = R[x]`. (d): (c) and Krull–Akizuki. (e): HS's argument with the conductor of the
@@ -982,7 +993,7 @@ height-one primes of `R̄` minimal over `xyR̄` are associated primes of `xyR`; 
 reduce to `R` local, embed `R̄` in the normalization `T` of `R̂_red` by §10.1 (a), whose factors are
 Noetherian normal domains (SchemeAndStackFoundations §0.20), hence Krull by (c); then show every
 primary component of a nonzero principal ideal of `R̄` has height one, with §10.1 (c), §5.4 (a), §5.5, the
-dimension inequality §8.1 (b) and (d). *Needs:* §§5.4, 5.5, 6.5, 8.1, 10.1; SchemeAndStackFoundations
+dimension inequality §8.1 (b), and (d) above. *Needs:* §§5.4, 5.5, 6.5, 8.1, 10.1; SchemeAndStackFoundations
 §0.20; LogicAndDefinabilityInNumberTheoryPartII §6.3; Mathlib `IsDiscreteValuationRing`,
 `IsIntegrallyClosed`.
 
@@ -1320,8 +1331,15 @@ prime `q` associated to `(Iⁿ)‾`, `I` a parameter ideal, is the contraction o
 Krull domain `S′` of §6.5 (§10.2 (e), (b)), with `ht(Q ∩ S) = ht Q` by §10.1 (f), and the dimension formula
 bounds `ht q ≤ ht I`; (3) ⇒ (1) is (h), whose proof uses only the first two implications; for the last
 clause, a localization of a finitely generated algebra over a universally catenary ring is universally
-catenary. (d): (c) applied to the localizations of the complete domains `R̂/q`, and descent of
-equidimensionality along the flat `R_P → (R̂_Q)^` (§10.3 (d)); then (h) and §8.1 (a). (e): (d) and (g),
+catenary. (d): for a prime `P` of `R` and a prime `Q` of `R̂` over it, (c) applied to the localizations
+of the complete domains `R̂/q`, with `R̂` equidimensional and catenary, makes `(R̂_Q)^` equidimensional;
+then descent of equidimensionality (§10.3 (d)) along `(R_P)^ → (R̂_Q)^`. This local map is faithfully
+flat: modulo the `n`-th power of the maximal ideal of `(R_P)^` it is `R_P/PⁿR_P → (R̂_Q)^/Pⁿ(R̂_Q)^`,
+flat because `(R̂_Q)^` is flat over `R_P`, and the Noetherian local criterion of flatness
+(AdicSpacesPartIII §R2.10, *adic-local-flatness-criterion*) applies. (HS's proof of this flatness writes
+every finite module over `(R_P)^` as the completion of a finite `R_P`-module, which fails for
+`k[[x, y]]/(y − f(x))` over `k[x, y]_{(x, y)}`, `f ∈ xk[[x]]` transcendental over `k(x)`.) Then (h) and
+§8.1 (a). (e): (d) and (g),
 `R(X)` being a localization of `R[X]`. (f): reduce to a domain; by (d) `R[It, t⁻¹]` is catenary of
 dimension `dim R + 1` (§8.2), and minimal primes over `t⁻¹` have height one. (g): for a prime `Q` of
 `R[X]`, localize at `Q ∩ R`, complete (the completion of `R[X]_Q` is that of a localization of `R̂[X]`) and
@@ -1330,8 +1348,8 @@ complete local domain. Then `R` is universally catenary (SchemeAndStackFoundatio
 Noetherian domain `R[X]`, and (1) ⇒ (2) ⇒ (3) of (c) makes it locally formally equidimensional. (HS argue
 the case `Q = (Q ∩ R)R[X]` through the converse of §10.3 (e), which fails.) (h): (g) and §10.3 (a) give
 catenarity of every finite-type algebra, then §8.1 (a). *Needs:* §§5.5, 6.3, 6.5, 8.1, 8.2, 9.5,
-10.1–10.3; base §§1.5, 1.6; SchemeAndStackFoundations §§0.16, 0.17, 0.20, 0.21, 4.13; Tau Ceti
-`AdicCompletion.faithfullyFlat_of_isLocalRing`, `TauCeti.Excellence.IsUniversallyCatenary`.
+10.1–10.3; base §§1.5, 1.6; SchemeAndStackFoundations §§0.16, 0.17, 0.20, 0.21, 4.13; AdicSpacesPartIII
+§R2.10; Tau Ceti `AdicCompletion.faithfullyFlat_of_isLocalRing`, `TauCeti.Excellence.IsUniversallyCatenary`.
 
 **Checks.**
 
@@ -1504,9 +1522,9 @@ stabilization in (a). *Needs:* §§6.1, 6.3, 12.1, 12.2.
 
 ### Dependencies
 
-Layers 5–11; base §§1.5, 1.6; ClassicalAdicEtaleCohomology §5.3; SchemeAndStackFoundations §§0.16,
-0.17, 0.20, 0.21, 4.13; Tau Ceti completion, Krull–Akizuki, universally catenary rings; Mathlib
-`IsDiscreteValuationRing`, `associatedPrimes`.
+Layers 5–11; base §§1.5, 1.6; ClassicalAdicEtaleCohomology §5.3; SchemeAndStackFoundations §§0.16, 0.17,
+0.20, 0.21, 4.13; AdicSpacesPartIII §R2.10; Tau Ceti completion, Krull–Akizuki, universally catenary
+rings; Mathlib `IsDiscreteValuationRing`, `associatedPrimes`.
 
 ## Layer 13: the multiplicity theorems of Rees and Böger
 
@@ -1625,17 +1643,18 @@ principal and invertible ideals of normal rings and integral extensions (Layer 5
 closure, the integral closure of a submodule of an algebra, extended and multi-Rees algebras,
 homogeneous and monomial ideals, the closure of Rees algebras in their rings of fractions, stability
 and smooth base change (Layer 6); the valuative criterion in its domain, ring-map and Noetherian forms,
-values of valuations on ideals and the asymptotic Samuel function (Layer 7); the dimension inequality
-and formula, the dimensions of Rees algebras and associated graded rings, and graded Noether
-normalization (Layer 8); reductions, reduction numbers, superficial elements over any residue field,
-minimal reductions, the generic residue extension and the bounds `ht I ≤ ℓ(I) ≤ dim R` (Layer 9);
-integral closures of Noetherian domains, Krull domains with the Mori–Nagata theorem and formally
-equidimensional local rings (Layer 10); analytically unramified rings and the finiteness theorems of
-Rees and over Nagata rings (Layer 11); Rees valuations, asymptotic primes, Ratliff's theorems with the
-dimension formula theorem, divisorial valuations, and rational powers (Layer 12); the multiplicity
-theorems of Rees and Böger (Layer 13). Krull domains, the dimension inequality and formula, graded
-Noether normalization and formal equidimensionality are general commutative algebra that no other
-roadmap owns; they are planned here at the generality of their sources.
+values of valuations on ideals and the asymptotic Samuel function (Layer 7); Cohen's dimension
+inequality, its equality over universally catenary rings and the dimension formula, the exact dimensions
+of Rees algebras and associated graded rings, and graded Noether normalization (Layer 8); reductions,
+reduction numbers, superficial elements over any residue field, minimal reductions, the generic residue
+extension and the bounds `ht I ≤ ℓ(I) ≤ dim R` (Layer 9); integral closures of Noetherian domains, Krull
+domains with the Mori–Nagata theorem and formally equidimensional local rings (Layer 10); analytically
+unramified rings and the finiteness theorems of Rees and over Nagata rings (Layer 11); Rees valuations,
+asymptotic primes, Ratliff's theorems with the dimension formula theorem, divisorial valuations, and
+rational powers (Layer 12); the multiplicity theorems of Rees and Böger (Layer 13). Krull domains,
+Cohen's dimension inequality for extension domains that need not be finitely generated, the dimension
+formula, graded Noether normalization and formal equidimensionality are general commutative algebra that
+no other roadmap owns; they are planned here at the generality of their sources.
 
 **Stated by other roadmaps and imported.** The integral closure of an ideal, its first laws, reductions,
 the fibre cone and analytic spread, the Northcott–Rees theorem, Rees's characterization of
@@ -1645,13 +1664,16 @@ invariance of multiplicity: IntegralClosureOfIdealsAndReductions, Conventions an
 under completion, flat and finite local maps, `e(Iʳ) = rᵈe(I)`, the Cohen–Macaulay length equality,
 superficial elements of `m`-primary ideals over an infinite residue field, the generic residue extension
 `R(X)` and formally unmixed rings: PadicLocalLanglandsForGL2Qp §0.5 and
-DeformationAndDerivedPatchingAlgebra §§3.11–3.13. The extended Rees algebra and the associated graded
-ring: GroebnerGeometry §4.2. Catenary and universally catenary rings, Serre's conditions, Japanese and
-Nagata rings, excellence of complete local rings and linear Noether normalization:
-SchemeAndStackFoundations §§0.7a, 0.16, 0.17, 0.20, 0.21, 4.13. The height-one intersection theorem:
-LogicAndDefinabilityInNumberTheoryPartII §6.3. Gauss valuations: ClassicalAdicEtaleCohomology §5.3.
-TorsionCohomologyInfrastructure §0.7 uses the closure of `IS` in a finite algebra, the case `J = IS` of
-§6.2, for its trace theorems, which are its own.
+DeformationAndDerivedPatchingAlgebra §§3.11–3.13. The dimension inequality for finitely generated
+extension domains of a Noetherian domain and the bound `dim A[Jt] ≤ dim A + 1` for the Rees algebra of a
+Noetherian ring: DeformationAndDerivedPatchingAlgebraPartII §K3.6. The Noetherian local criterion of
+flatness: AdicSpacesPartIII §R2.10, *adic-local-flatness-criterion*. The extended Rees algebra and the
+associated graded ring: GroebnerGeometry §4.2. Catenary and universally catenary rings, Serre's
+conditions, Japanese and Nagata rings, excellence of complete local rings and linear Noether
+normalization: SchemeAndStackFoundations §§0.7a, 0.16, 0.17, 0.20, 0.21, 4.13. The height-one
+intersection theorem: LogicAndDefinabilityInNumberTheoryPartII §6.3. Gauss valuations:
+ClassicalAdicEtaleCohomology §5.3. TorsionCohomologyInfrastructure §0.7 uses the closure of `IS` in a
+finite algebra, the case `J = IS` of §6.2, for its trace theorems, which are its own.
 
 **Not planned in this roadmap.**
 
@@ -1746,6 +1768,21 @@ TorsionCohomologyInfrastructure §0.7 uses the closure of `IS` in a finite algeb
 - §3.13: the generic residue extension `A(t) = A[t]_{mA[t]}` with residue field `k(t)` and preserved
   multiplicities; superficial elements of `m`-primary ideals over an infinite residue field; the equality
   `e_(x)(M) = λ(M/(x)M)` for Cohen–Macaulay `M` and a system of parameters `x`; formally unmixed rings.
+
+### From TauCetiRoadmap.DeformationAndDerivedPatchingAlgebraPartII
+
+- §K3.6, the finite-type height inequality: for an injective finite-type extension of Noetherian domains
+  `A ⊂ B` and a prime `q` of `B` over `p`, `ht q + trdeg_{κ(p)} κ(q) ≤ ht p + trdeg_A B`, with no
+  catenarity hypothesis.
+- §K3.6, the dimension of a Rees algebra: `dim A[Jt] ≤ dim A + 1` for a Noetherian ring `A` and every
+  ideal `J`.
+
+### From TauCetiRoadmap.AdicSpacesPartIII
+
+- §R2.10 *adic-local-flatness-criterion*, in its Noetherian form: for a Noetherian ring `A`, an ideal
+  `I ⊆ Jac(A)` and a finite module `M` over a Noetherian `A`-algebra `B` with `IB ⊆ Jac(B)`, if `M/IⁿM` is
+  flat over `A/Iⁿ` for every `n ≥ 1`, then `M` is flat over `A` (that target's two topological conditions
+  are then Artin–Rees and Krull's intersection theorem).
 
 ### From TauCetiRoadmap.PadicLocalLanglandsForGL2Qp
 

@@ -740,7 +740,7 @@
      "id": "8.1",
      "kind": "theorem",
      "name": "IntegralClosureOfIdealsAndReductionsPartII.height_add_trdeg_le",
-     "statement": "(a) for domains R ⊆ S, R Noetherian, S finitely generated: ht Q + trdeg κ(Q) ≤ ht P + trdeg_R S, equality for R universally catenary; (b) Cohen: S any extension domain; (c) the dimension formula: definition, localizations of finitely generated extension domains (the general case in 12.5 (c)), complete local domains.",
+     "statement": "(a) for domains R ⊆ S, R Noetherian, S finitely generated: the inequality ht Q + trdeg κ(Q) ≤ ht P + trdeg_R S is DeformationAndDerivedPatchingAlgebraPartII §K3.6's; equality for R universally catenary; (b) Cohen: S any extension domain; (c) the dimension formula: definition, localizations of finitely generated extension domains (the general case in 12.5 (c)), complete local domains.",
      "hypotheses": [
       "R Noetherian domain ⊆ S domain"
      ],
@@ -749,6 +749,7 @@
       "where": "Lemma 10.113.1 (02IJ); Huneke–Swanson Theorems B.2.5, B.3.2, Definition B.3.3, Lemma B.3.4, Corollary B.3.7"
      },
      "prerequisites": [
+      "roadmap:DeformationAndDerivedPatchingAlgebraPartII §K3.6",
       "mathlib:Ideal.height",
       "mathlib:Algebra.trdeg",
       "mathlib:Ideal.height_eq_height_add_of_liesOver_of_hasGoingDown",
@@ -796,6 +797,7 @@
      },
      "prerequisites": [
       "target:8.1",
+      "roadmap:DeformationAndDerivedPatchingAlgebraPartII §K3.6",
       "roadmap:GroebnerGeometry §4.2",
       "roadmap:IntegralClosureOfIdealsAndReductions Conventions",
       "mathlib:ringKrullDim"
@@ -1138,7 +1140,7 @@
      ],
      "locator": {
       "source": "huneke-swanson",
-      "where": "Proposition 4.7.3, Proposition 4.8.2, Lemma 4.8.4, Lemmas 4.9.4, 4.9.5 (errata), Proposition 4.8.6"
+      "where": "Proposition 4.7.3, Proposition 4.8.2, Lemmas 4.8.3, 4.8.4, Lemmas 4.9.4, 4.9.5 (errata), Proposition 4.8.6"
      },
      "prerequisites": [
       "target:5.2",
@@ -1594,6 +1596,7 @@
       "roadmap:SchemeAndStackFoundations §0.20",
       "roadmap:SchemeAndStackFoundations §0.21",
       "roadmap:SchemeAndStackFoundations §4.13",
+      "roadmap:AdicSpacesPartIII §R2.10",
       "tauceti:AdicCompletion.faithfullyFlat_of_isLocalRing",
       "tauceti:TauCeti.Excellence.IsUniversallyCatenary"
      ],
@@ -1958,6 +1961,20 @@
     "§3.13"
    ],
    "what": "Hilbert–Samuel polynomial and multiplicity, completion/flat/finite local maps, e(I^r) = r^d e(I), superficial elements of m-primary ideals over infinite residue fields, generic residue extension, CM length equality, formally unmixed rings"
+  },
+  {
+   "roadmap": "DeformationAndDerivedPatchingAlgebraPartII",
+   "sections": [
+    "§K3.6"
+   ],
+   "what": "finite-type height inequality ht q + trdeg κ(q) ≤ ht p + trdeg_A B for finite-type extensions of Noetherian domains; dim A[Jt] ≤ dim A + 1"
+  },
+  {
+   "roadmap": "AdicSpacesPartIII",
+   "sections": [
+    "§R2.10"
+   ],
+   "what": "adic-local-flatness-criterion: flatness from flatness modulo powers of an ideal, in its Noetherian local form"
   },
   {
    "roadmap": "PadicLocalLanglandsForGL2Qp",
