@@ -1,0 +1,16 @@
+{
+ "review": {
+  "status": "needs_changes",
+  "reviewer": "independent-review-PRREVIEW-CerfTheory~4",
+  "head": "51b3a74d132032db33a85002c3b86c1b18985d30",
+  "pr": 3782,
+  "folder": "CerfTheory",
+  "date": "2026-12-07",
+  "findings": 4,
+  "blocking": 4,
+  "corrections": 3,
+  "format_notes": 0,
+  "notes": "Full review. The previous review's four findings, nine corrections and three format notes are repaired. New findings: R01 (P1) the isotopy lemma of 2.7 is false with the diffeotopy fixed near V0, V1 and U; R02 (P1) the generic paths of Morse data of 3.3 are not dense (tangencies between spheres of adjacent indices); R03 (P2) the 'Equivalently' sentence of 5.1; R04 (P2) the 'affine subspace' Check of 1.2. Seeded sample of 15 targets checked; 44 source locators read in Cerf 1970, Laudenbach 2014, Laudenbach 2023, Gay-Kirby and Laudenbach-Poenaru; Milnor, Gompf-Stipsicz and Cerf 1968 are paywalled and listed as not verifiable. Automatic checks all passed; dependency check 0 problems; Suggested.lean elaborates with 5 sorry warnings only; one-tactic probe closes none of the five theorems.",
+  "text": "17e17d1b29019f49"
+ }
+}
