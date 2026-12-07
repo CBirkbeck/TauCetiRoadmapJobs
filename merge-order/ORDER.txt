@@ -453,5 +453,6 @@ CerfTheory
 GraphsOfSpaces
 TanglesLongKnotsAndSatellites
 GlNLinkHomologyFunctoriality
+EquivariantKhovanovHomology
 SkeinLasagnaModules
 ConeComplexesAndSubdivisions
