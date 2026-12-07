@@ -1,0 +1,16 @@
+{
+ "review": {
+  "status": "accepted",
+  "reviewer": "independent-review-PRREVIEW-FiniteFlatGroupsAndIntegralPadicHodgeTheoryPartII~14",
+  "head": "a7a9df2557fb0928ac5ad52b63116c73e407ce9c",
+  "pr": 4656,
+  "folder": "FiniteFlatGroupsAndIntegralPadicHodgeTheoryPartII",
+  "date": "2026-12-07",
+  "findings": 0,
+  "blocking": 0,
+  "corrections": 2,
+  "format_notes": 1,
+  "notes": "review of the change against main: 12 changed lines since ffd6ddd. All six changed passages (citations of PadicPeriodRings re-pointed to its new numbering) resolved against PadicPeriodRings at this head; the R=W(k) specialisation of the relative constants identity and phi(t)=pt recomputed; Kisin17 Lemma 1.1.17 locator read; no seeded-sample target falls in the changed passages; layers compared with the merge base (7 and 7, none removed or retitled); dependency check 0 problems; automatic checks all passed; Suggested.lean elaborates with no output; previous review had no finding to repair. Two small corrections (citation ranges wider than the cited fact; no stated order against the other open pull request editing this README), one format note on untouched text.",
+  "text": "7020f9d2ab32d4e3"
+ }
+}
