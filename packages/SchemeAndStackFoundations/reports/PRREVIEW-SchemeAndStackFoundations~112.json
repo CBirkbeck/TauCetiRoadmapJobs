@@ -1,0 +1,26 @@
+{
+ "review": {
+  "status": "accepted",
+  "reviewer": "independent-review-PRREVIEW-SchemeAndStackFoundations~112",
+  "head": "1422e9866e3dad4b5eac7ef17c60ef2ef4090e62",
+  "pr": 3798,
+  "folder": "SchemeAndStackFoundations",
+  "date": "2026-12-07",
+  "findings": 0,
+  "blocking": 0,
+  "corrections": 4,
+  "format_notes": 2,
+  "notes": "review of the change against main: 677 changed lines since d1266a8. Checked the new sections 0.9a and 0.9b with their 26 Lean declarations, the Layer 0 table row, the supplier-contract additions and the corrected Needs name in 0.8. The four findings of the previous review are repaired. Seeded sample: 0.9a is the only seeded target in changed text; its 32 Stacks locators and 4 EGA IV3 locators were read at the source (one imprecise, a small correction); the other 14 seeded targets lie in untouched, unaffected text. Adversarial table: 28 rows with computed values. Automatic checks all passed; dependency check 0 problems; elaboration gives 66 sorry warnings and nothing else; one-tactic probe closes none of the 18 new sorried theorems. Hartshorne III Ex. 5.5(b) is uncertified and was not read.",
+  "text": "d9e57c9946d71222",
+  "carried": {
+   "from": "1422e9866e3dad4b5eac7ef17c60ef2ef4090e62",
+   "head": "67017aa2b27b078886aea6bc6de78cbb7abcc09e",
+   "findings": 4,
+   "lines": 21,
+   "folders": [
+    "SchemeAndStackFoundations"
+   ],
+   "corrections": true
+  }
+ }
+}
