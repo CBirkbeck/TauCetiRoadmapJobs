@@ -1,0 +1,24 @@
+{
+ "review": {
+  "status": "accepted",
+  "reviewer": "independent-review-PRREVIEW-AbelianSchemesWithThetaStructuresAndTheirCohomology~27",
+  "head": "619b15aa77493146306c29612be439783245ee4a",
+  "pr": 3533,
+  "folder": "ShortGRH/AbelianSchemesWithThetaStructuresAndTheirCohomology",
+  "date": "2026-12-07",
+  "findings": 0,
+  "blocking": 0,
+  "corrections": 1,
+  "format_notes": 0,
+  "notes": "review of the change against main: 248 changed lines since c5393aa. The folder is unchanged since the previous review's head; the supplier CrystallineRepresentationsAndKisinModules changed, so its citations (9.7, 10.11, Conventions) were re-resolved at this head, with those of CohomologyOfFunctorsOnTestRings, AbelianSchemesAndArithmeticModuli, ComplexComparisonPartII and EtaleCohomologyFoundations (27 in all). 10.4 (c) and 10.10 (c) recomputed (signs, positivity, semicharacter, base-change hypotheses, inertia). Seeded sample: 9.7, 10.4, 10.12 fall in changed or affected text and were checked; the other twelve lie in untouched text. Record comparison with the merge base: 168 lettered statements kept, two added, no heading removed. Elaboration: sorry warning only. Dependency check: 0 problems. Automatic checks pass; the outside-folder listing of sibling ShortGRH folders set aside. One small correction (description omits the 9.1 hypothesis and the 10.4 retitle). No external source text was opened this round.",
+  "text": "47bb119f6e6f6262",
+  "carried": {
+   "from": "619b15aa77493146306c29612be439783245ee4a",
+   "head": "619b15aa77493146306c29612be439783245ee4a",
+   "findings": 1,
+   "lines": 0,
+   "folders": [],
+   "corrections": true
+  }
+ }
+}
