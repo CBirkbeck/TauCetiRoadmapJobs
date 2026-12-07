@@ -1,0 +1,27 @@
+{
+ "review": {
+  "status": "accepted",
+  "reviewer": "independent-review-PRREVIEW-ZeroFreeRegionsAndPrimesInShortWindows~12",
+  "head": "619b15aa77493146306c29612be439783245ee4a",
+  "pr": 3533,
+  "folder": "ShortGRH/ZeroFreeRegionsAndPrimesInShortWindows",
+  "date": "2026-12-07",
+  "findings": 0,
+  "blocking": 0,
+  "corrections": 4,
+  "format_notes": 4,
+  "notes": "review of the change against main: 359 changed lines since c5393aa. The folder's files are unchanged since the previous review's head; the 17 cited supplier sections were resolved again on main, the routes of 2.2 (b), 4.1 (d), 4.2 (a), (b), (d) recomputed, 15 Mathlib declarations reopened at the pin, the seeded sample checked where computable (Montgomery-Vaughan, Davenport, Jutila and Heath-Brown not readable legally). Automatic checks all passed; depcheck 0 problems; Suggested.lean elaborates with six sorry warnings only. No finding; four small corrections (carried, not yet repaired) and four format notes, two in untouched text.",
+  "text": "7159003c7e4b111f",
+  "carried": {
+   "from": "619b15aa77493146306c29612be439783245ee4a",
+   "head": "620e6927dc3412dcd8e01f0c0b2c84cb567737bf",
+   "findings": 4,
+   "lines": 15,
+   "folders": [
+    "ShortGRH/ZeroFreeRegionsAndPrimesInShortWindows"
+   ],
+   "corrections": true,
+   "onto": "69898e2cadf67b2e41e44c789785a1ef3c4cff64"
+  }
+ }
+}
