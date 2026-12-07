@@ -1,0 +1,16 @@
+{
+ "review": {
+  "status": "needs_changes",
+  "reviewer": "independent-review-PRREVIEW-AInfCohomology~6",
+  "head": "a7a9df2557fb0928ac5ad52b63116c73e407ce9c",
+  "pr": 4656,
+  "folder": "AInfCohomology",
+  "date": "2026-12-07",
+  "findings": 1,
+  "blocking": 1,
+  "corrections": 1,
+  "format_notes": 2,
+  "notes": "review of the change against main: 56 changed lines since ffd6ddd. Every renumbered PadicPeriodRings citation resolved against PadicPeriodRings at this head; the new A_crys sentence checked against DerivedDeRhamCohomology PD.7 and PadicPeriodRings 4.1-4.3; the one seeded target in a changed passage (Continuous Galois descent of BKF pairs) checked against BMS1 section 4.4; the other fourteen lie in untouched text. One finding (P2): four sentences (supplier contract bullet and one proof route) keep the old PadicPeriodRings numbering, which now names other sections. Automatic checks all passed; dependency check 0 problems; Suggested.lean elaborates with sorry warnings only. Both findings of the previous review are repaired on main.",
+  "text": "a9e722a0c6226807"
+ }
+}
