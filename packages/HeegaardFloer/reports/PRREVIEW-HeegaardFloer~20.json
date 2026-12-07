@@ -1,0 +1,16 @@
+{
+ "review": {
+  "status": "accepted",
+  "reviewer": "independent-review-PRREVIEW-HeegaardFloer~20",
+  "head": "2279c5ebd74b8da72560b8d5d6ad089764da981b",
+  "pr": 4352,
+  "folder": "HeegaardFloer",
+  "date": "2026-12-07",
+  "findings": 0,
+  "blocking": 0,
+  "corrections": 0,
+  "format_notes": 0,
+  "notes": "incremental re-review of 0 changed lines since 89f0334. Checked: the previous R01 is repaired (Completed/AnalyticToricGeometry/README.md is identical to main's; no change outside the pull request's roadmap folders); the folder's README.md and Suggested.lean are unchanged; the seeded sample touches no changed passage; the momentum map of 1.7 recomputed on two lines of the CP2 factor and at the lower pole; the ConvexityToric citation resolved at this head; Suggested.lean elaborates with six sorry warnings only; dependency check 0 problems, no UPWARD or CYCLE; the three dropped-name hits for HamiltonianSystems set aside as false positives (consumer mentions); title and description agree with the head.",
+  "text": "1ed344e6a4f79bbe"
+ }
+}
