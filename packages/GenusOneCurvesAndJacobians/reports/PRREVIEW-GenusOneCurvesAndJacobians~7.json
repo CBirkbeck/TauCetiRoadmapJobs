@@ -1,0 +1,16 @@
+{
+ "review": {
+  "status": "needs_changes",
+  "reviewer": "independent-review-PRREVIEW-GenusOneCurvesAndJacobians~7",
+  "head": "b9fbc8f60db85779fb003215539a70aa36c71405",
+  "pr": 3790,
+  "folder": "GenusOneCurvesAndJacobians",
+  "date": "2026-12-07",
+  "findings": 2,
+  "blocking": 2,
+  "corrections": 6,
+  "format_notes": 3,
+  "notes": "Full review. Previous findings R01-R05 and corrections C01-C08 all repaired. Sample of 15 targets checked: 58 locators read in Fi, CFS, FiJ, Fi5m, FiH, CFONSS1, Fi5I, Fi5c, CF; Si, Mi, Ca, AKMMMP, ARVT, We not readable legally. Exact computations: degree-2 a-invariants, Res(g,g6)=Delta^3, Fisher's c4(Omega), c6(Omega) on Weierstrass and Fermat cubics, pi_5 Pfaffians, all worked j-map and fibre examples. Automatic checks all passed; depcheck 0 problems; Suggested.lean elaborates with sorry warnings only; one-tactic probe closes none of the 15 theorems. Two P2 findings: the sign rule of 4.3 is false for n=4, and the critical-model sentence of 7.2 drops the strict henselization and the degree-4 alternative.",
+  "text": "0f73cbcbbe256860"
+ }
+}
