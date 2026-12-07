@@ -1,0 +1,16 @@
+{
+ "review": {
+  "status": "needs_changes",
+  "reviewer": "independent-review-PRREVIEW-DerivedDeRhamCohomology~5",
+  "head": "a7a9df2557fb0928ac5ad52b63116c73e407ce9c",
+  "pr": 4656,
+  "folder": "DerivedDeRhamCohomology",
+  "date": "2026-12-07",
+  "findings": 1,
+  "blocking": 1,
+  "corrections": 2,
+  "format_notes": 1,
+  "notes": "review of the change against main: 71 changed lines since ffd6ddd. Every changed line is a renumbered citation of PadicPeriodRings; all 39 README lines naming that roadmap, with their continuation lines, were resolved against its README at this head: 11 keep the old numbering and point at sections on another subject (R01, P2), 8 places name a wide range where one section holds the object (C01). Six imported statements recomputed (logarithm series, envelope quotients, presentation, Tate-twist invariants, period map, Frobenius). No seeded sample target lies in a changed or affected passage; no source locator changed. Previous review had no findings. Automatic checks all passed; elaboration gives eight sorry warnings only; dependency check 0 problems; no layer, heading or Lean declaration removed.",
+  "text": "7020f9d2ab32d4e3"
+ }
+}
