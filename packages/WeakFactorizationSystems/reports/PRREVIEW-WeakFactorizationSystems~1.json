@@ -1,0 +1,16 @@
+{
+ "review": {
+  "status": "needs_changes",
+  "reviewer": "independent-review-PRREVIEW-WeakFactorizationSystems~1",
+  "head": "638a8c1f4055e069b9a7f7c279c0aea82eef556b",
+  "pr": 4659,
+  "folder": "ModelCategoryTheory/WeakFactorizationSystems",
+  "date": "2026-12-07",
+  "findings": 5,
+  "blocking": 5,
+  "corrections": 5,
+  "format_notes": 1,
+  "notes": "Full review. Sources read: GKR (all cited locators), HKRS, Rosicky, Beke, Riehl, HTT A.1.2.3 and A.1.2.5; Hovey, Garner 2009 and Bourke-Garner not read. Pinned Mathlib opened for every cited declaration; Suggested.lean elaborates with four sorry warnings only; one-tactic probe closes none of the four theorems; dependency check 0 problems; automatic checks all passed. Findings: 1.1.1 duplicates Mathlib; direction of the distributive law in 5.1.1; false Checks in Layer 2 and 3.3; false sentence in the proof route of 2.1.3.",
+  "text": "dc5ca515d6739068"
+ }
+}
