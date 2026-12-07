@@ -1,0 +1,16 @@
+{
+ "review": {
+  "status": "needs_changes",
+  "reviewer": "independent-review-PRREVIEW-DimensionalStability3Plus1~4",
+  "head": "65b77a1a6cb673edf16298493443ee508901cb06",
+  "pr": 3910,
+  "folder": "DimensionalStability3Plus1",
+  "date": "2026-12-07",
+  "findings": 2,
+  "blocking": 2,
+  "corrections": 5,
+  "format_notes": 2,
+  "notes": "Full review. Previous findings checked one by one (nine repaired, two partly). Seeded sample (1.1-4.2) checked by computation and against the supplier roadmaps; none of the four cited texts could be read. Suppliers resolved on main and at open heads (LyapunovStabilityOfODEs, IntegrableSystems 4.2, QuantumFoundations 8.1, both Hardy roadmaps, Bertrand 1.2). Suggested.lean elaborated (sorry only), signatures compared, one-tactic and statability probes run on a scratch copy. Automatic checks all passed; depcheck 0 problems.",
+  "text": "1764060777466e4a"
+ }
+}
