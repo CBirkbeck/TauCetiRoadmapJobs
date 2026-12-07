@@ -1,0 +1,16 @@
+{
+ "review": {
+  "status": "needs_changes",
+  "reviewer": "independent-review-PRREVIEW-TannakianCategories~6",
+  "head": "e68409f234e8e749eebbc5f247f2379767a14fc4",
+  "pr": 3922,
+  "folder": "TannakianCategories",
+  "date": "2026-12-07",
+  "findings": 1,
+  "blocking": 1,
+  "corrections": 4,
+  "format_notes": 2,
+  "notes": "Full review. All findings and corrections of the previous review are repaired at this head. One new finding (P2): with fiber functors required faithful over every R, the fibre of FIB(C) over Spec 0 is empty, so FIB(C) is not a stack for Mathlib's IsStack on the fpqc site (section 0.3, inherited by 3.2). Seeded sample of 15 targets checked: 47 source locators read in Deligne 1990, Deligne-Milne, Deligne 2002, Coulembier-Etingof-Ostrik and Serre 1968; sections 1.4, 4.2, 5.1-5.3 have no source and were computed. 15 library declarations opened at the pins, 30 cross-roadmap citations resolved. Automatic checks all passed; Suggested.lean elaborates with four sorry warnings only; the one-tactic probe closes nothing; dependency check 0 problems. Not read: Saavedra Rivano 1972, Bruguieres 1994, Broshi 2013.",
+  "text": "c971f7e94b1f173b"
+ }
+}
