@@ -1,0 +1,16 @@
+{
+ "review": {
+  "status": "accepted",
+  "reviewer": "independent-review-PRREVIEW-LambertWFunction~1",
+  "head": "318e611fc965b3b4c8b6f751ea65764e2f7495e0",
+  "pr": 4657,
+  "folder": "LambertWFunction",
+  "date": "2026-12-07",
+  "findings": 0,
+  "blocking": 0,
+  "corrections": 2,
+  "format_notes": 1,
+  "notes": "Full review. All 14 sampled targets (1.1-5.3) and the 3 definitions recomputed numerically and by hand, with junk values; every Check and example evaluated. Source text read for Chatzigeorgiou2013 only (Lemmas 1-2, Theorem 1 agree with 4.4); CorlessEtAl1996 (paywalled, recorded uncertified) and HoorfarHassani2007 (no legal copy reachable, text requested) are under Not verifiable, 10 locators unchecked. All 28 cited Mathlib declarations opened at the pin; FormalLagrangeInversion 7.2 resolved at its open head and AnalyticCombinatoricsSingularityAnalysis 5.2 on main. Dependency check: 0 problems. Suggested.lean elaborates with sorry as the only warning; one-tactic probe closes none of the 14 theorems. The worker's automatic checks all passed; none set aside. Two small corrections (left-continuity lemma hypothesis in 1.1/1.2; negative control of 4.1) and one format note (dependency lines).",
+  "text": "032417b306024a04"
+ }
+}
