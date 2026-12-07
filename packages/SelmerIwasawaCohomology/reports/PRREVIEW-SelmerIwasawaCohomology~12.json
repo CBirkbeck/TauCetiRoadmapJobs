@@ -1,0 +1,16 @@
+{
+ "review": {
+  "status": "needs_changes",
+  "reviewer": "independent-review-PRREVIEW-SelmerIwasawaCohomology~12",
+  "head": "a7a9df2557fb0928ac5ad52b63116c73e407ce9c",
+  "pr": 4656,
+  "folder": "SelmerIwasawaCohomology",
+  "date": "2026-12-07",
+  "findings": 1,
+  "blocking": 1,
+  "corrections": 0,
+  "format_notes": 1,
+  "notes": "review of the change against main: 12 changed lines since ffd6ddd. All six changed sentences (citations of PadicPeriodRings under its new numbering) resolved against PadicPeriodRings, FiniteFlatGroupsAndIntegralPadicHodgeTheory and NeronModelsAndSemistableAbelianVarieties at this head and against the merge base. R01 (P2): three sentences (Layer 4 Dependencies, Downstream consumers, the NeronModels contract) keep the old 4.1-4.3 for period carriers, functors and fixed fields, now sections 5.1-5.6, 6.1-6.3, 7.1-7.4. The seeded sample lies in untouched, unaffected text. Automatic checks all pass; depcheck 0 problems; Suggested.lean elaborates with six sorry warnings only.",
+  "text": "7020f9d2ab32d4e3"
+ }
+}
