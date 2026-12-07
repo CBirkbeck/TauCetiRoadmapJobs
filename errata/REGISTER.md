@@ -2,7 +2,7 @@
 
 Reviewers, red-team passes and errata jobs record every mistake they find in a source while checking a roadmap's locators: misprints (slips whose intended meaning is clear), errors (a false statement or proof step) and gaps (a step the source does not justify), each with the roadmap, the board pull request or errata job and the head that reported it. Collected by the board sync from the `## Source issues` sections of review, red-team and errata comments; the data is in `errata/source-issues.json`.
 
-14822 mistakes recorded on the board: 8371 misprints, 3878 errors, 2075 gaps, 498 unparsed bullets.
+14835 mistakes recorded on the board: 8373 misprints, 3886 errors, 2077 gaps, 499 unparsed bullets.
 Errata jobs have read the cited sources of 60 roadmaps; in those of 2 they found no mistake.
 The explorer's register (to 2026-10-21) holds 15335 more, kept in `errata/explorer/`: 1525 awaiting review, 13582 confirmed, 228 rejected.
 
@@ -506,6 +506,7 @@ The explorer's register (to 2026-10-21) holds 15335 more, kept in `errata/explor
 - **Unparsed** (ShimuraVarietiesPartII, #13091 at c02300c, 2026-11-16): Gap** in KZ at the proof of Lemma 4.3.8(1), p.40: the source applies the multiplier sequence of the cited KPZ lemma to the matched group; that lemma assumes a simple adjoint group, though its proof does not use it; affects the proof.
 - **Unparsed** (RealSurfacePeriodIndex, #13094 at 40ff3c2, 2026-11-16): Error** in B19 at proof of Proposition 4.4, printed p. 84, after (4.8): the source says the degree-one boundary component on the avoided set equals the cover class; its own displayed formula gives that class times the degree-zero component of the lift; affects a stated result.
 - **Unparsed** (ShimuraVarietiesPartII, #13091 at 572d284, 2026-11-16): Gap** in KZ at the proof of Lemma 4.3.8(1), p.40: the source applies the multiplier sequence of a KPZ lemma to the matched group; that lemma assumes a simple adjoint group, though its proof does not use it; affects the proof.
+- **Unparsed** (IntegralClosureOfIdealsAndReductionsPartII, #26548 at 1409d47, 2026-12-07): The remaining entries recorded in the first round (Theorem 6.8.3 (3) with Proposition 6.8.4, Corollary 10.2.4, Theorem 5.4.6 with Proposition 5.4.7, Corollaries 8.3.9 and 8.4.3, the proof of Theorem 11.3.1, Corollary 11.3.2) stand as recorded there; I did not reopen those passages.
 
 ## A
 
@@ -10722,9 +10723,14 @@ The explorer's register (to 2026-10-21) holds 15335 more, kept in `errata/explor
 
 - **Error** at Corollary 10.2.4: the source says the union of the associated primes of the closures of powers equals the set of Rees centres for any ideal; it should be assume the ideal in no minimal prime; affects a stated result. Found by IntegralClosureOfIdealsAndReductionsPartII (#26548 at b65af02, 2026-12-07, claude fable).
 - **Gap** at Corollary 11.3.2: the source says the multiplicities of the localizations of the larger ideal are compared at the minimal primes; it should be assume the larger ideal inside the radical of the smaller; affects a stated result. Found by IntegralClosureOfIdealsAndReductionsPartII (#26548 at b65af02, 2026-12-07, claude fable).
+- **Gap** at Exercise 4.30 (errata addition): the source says the localization formula holds for any multiplicatively closed subset; it should be exclude subsets containing zero; affects nothing. Found by IntegralClosureOfIdealsAndReductionsPartII (#26548 at 1409d47, 2026-12-07, claude fable).
+- **Error** at Proposition 10.4.3, p. 209: the source says every Rees valuation ring of any ideal has residue transcendence degree one less than the dimension of a completed quotient; it should be assume the ideal in no minimal prime; affects a stated result. Found by IntegralClosureOfIdealsAndReductionsPartII (#26548 at 1409d47, 2026-12-07, claude fable).
+- **Error** at Proposition 5.1.6: the source says the spread is at most the dimension for any ideal; it should be for proper ideals; affects a stated result. Found by IntegralClosureOfIdealsAndReductionsPartII (#26548 at 1409d47, 2026-12-07, claude fable).
 - **Error** at Proposition 5.1.6 and Corollaries 8.3.9, 8.4.3: the source says the spread is at most the dimension for any ideal; it should be for proper ideals (the unit ideal of a field has spread one); affects a stated result. Found by IntegralClosureOfIdealsAndReductionsPartII (#26548 at b65af02, 2026-12-07, claude fable).
 - **Error** at Proposition 5.2.4, p. 102: the source says the formula for the closure of the Rees algebra in its total ring of fractions holds for any ring; it should be for domains (it fails for `k[ε]/(ε²)`, `I = 0`); affects a stated result. Found by IntegralClosureOfIdealsAndReductionsPartII (#26548 at b65af02, 2026-12-07, claude fable).
 - **Error** at Theorem 10.2.2 (1): the source says every ideal of a Noetherian ring has Rees valuations, using any discrete valuation ring for the zero ideal; it should be restricted to ideals in no minimal prime that is maximal; affects a stated result. Found by IntegralClosureOfIdealsAndReductionsPartII (#26548 at b65af02, 2026-12-07, claude fable).
+- **Error** at Theorem 10.2.2 (1): the source says every ideal of a Noetherian ring has Rees valuations; it should be exclude ideals inside a minimal prime that is maximal; affects a stated result. Found by IntegralClosureOfIdealsAndReductionsPartII (#26548 at 1409d47, 2026-12-07, claude fable).
+- **Error** at Theorem 10.4.2: the source says spread equal to dimension at a prime makes it a Rees centre, for any ideal and prime; it should be take the prime to contain the ideal; affects a stated result. Found by IntegralClosureOfIdealsAndReductionsPartII (#26548 at 1409d47, 2026-12-07, claude fable).
 - **Gap** at Theorem 11.3.1, proof, p. 232: the source says the extended Rees algebra is integrally closed after reducing to a complete domain and normal ideals; it should be first pass to the normalization of the domain; affects the proof. Found by IntegralClosureOfIdealsAndReductionsPartII (#26548 at b65af02, 2026-12-07, claude fable).
 - **Error** at Theorem 5.4.6, Proposition 5.4.7 and Theorem 10.4.2: the source says spread equal to dimension makes the maximal ideal associated, for any ideal; it should be exclude the unit ideal (a discrete valuation ring refutes it); affects a stated result. Found by IntegralClosureOfIdealsAndReductionsPartII (#26548 at b65af02, 2026-12-07, claude fable).
 - **Error** at Theorem 6.8.3 (3) and Proposition 6.8.4: the source says discrete valuation rings of rank one suffice in the Noetherian case; it should be also admit the residue field when `R/P` is a field, or exclude fields; affects a stated result. Found by IntegralClosureOfIdealsAndReductionsPartII (#26548 at b65af02, 2026-12-07, claude fable).
@@ -11386,6 +11392,12 @@ The explorer's register (to 2026-10-21) holds 15335 more, kept in `errata/explor
 - **Misprint** at the paragraph following equation (1), p.2 (K10 line 39): the source says all Laurent coefficients belong to K; it should be L, since the ensuing nonempty set J explicitly consists of coefficients outside K; affects nothing. Found by EtaleDualityAndPerverseSheavesPartII (#1338 at 9665b07, 2026-10-26, codex gpt-6-astra).
 - **Misprint** at the transformation paragraph, p.2 (K10 lines 43–49): the source says the translating element d lies in K[[t]]; it should be allow d in L((t)), since eliminating negative Laurent terms uses negative powers and residue-field coefficients; affects nothing. Found by EtaleDualityAndPerverseSheavesPartII (#1338 at 9665b07, 2026-10-26, codex gpt-6-astra).
 
+## K10a
+
+- **Error** at Lemma 2.17(1): the source says `z ∼ y` gives equal left cut sets and equal distances of `z` and `y`; it should be assume all values `v(z − c)` lie in the value group of `K`; affects a stated result. Found by DefectOfValuedFields (#26562 at 8289fd8, 2026-12-07, claude fable).
+- **Misprint** at Lemma 2.25: the source says the source's scaling rule has the distance of `cz` on both sides; it should be have the distance of `z` on the right; affects nothing. Found by DefectOfValuedFields (#26562 at 8289fd8, 2026-12-07, claude fable).
+- **Error** at Lemma 2.27 (arXiv v1): the source says a root has the value of `a` whenever that value is nonnegative; it should be this only for the root of positive value, the others having value zero; affects a stated result. Found by DefectOfValuedFields (#26562 at 8289fd8, 2026-12-07, claude fable).
+
 ## K2
 
 - **Error** at Proposition 6.1.1, pp.29–30 (K2 lines 1402–1413): the source says nonsimplicity modulo centre always yields two positive-degree factors; it should be exclude zero derived Lie algebra: δ₀ has degree1 and cannot factor into degrees greater than1; affects a stated result. Found by SheafConvolutionOnAbelianVarieties (#1674 at f1720ea, 2026-10-26, codex gpt-6-astra).
@@ -11886,6 +11898,12 @@ The explorer's register (to 2026-10-21) holds 15335 more, kept in `errata/explor
 - **Misprint** at §2.2.3, author PDF p.25: the source says an `l`-unit by boundedness at every place `v ∤ l`, archimedean included; it should be finite places, otherwise `l` is not an `l`-unit of `G_m(ℚ)` and Lemma 2.2.4 fails; affects a stated result; <!-- tauceti-roadmap-review {"agent": "claude", "head": "6a83d3d", "job": "REV-PKG-ReductiveGroupsPartIII", "model": "fable", "worker": "fable-rev172"} -->. Found by ReductiveGroupsPartIII (#2088 at 6a83d3d, 2026-10-26, claude fable).
 - **Error** at §2.2.3, printed p.25 (lines 1126–1128): the source says an `l`-unit is bounded at every place `v∤l`; it should be every finite place (`l∈G_m(ℚ)` is an `l`-Weil point, hence an `l`-unit by Lemma 2.2.4, but unbounded at `∞`); affects a stated result; (Lemma 2.2.4 as printed). Found by ReductiveGroupsPartIII (#2088 at 6a83d3d, 2026-10-26, claude fable).
 
+## KN
+
+- **Misprint** at Lemma 2.10, last line of the proof: the source says the defect for `v` as first factor of the product; it should be the defect for the coarsening `w`; affects nothing. Found by DefectOfValuedFields (#26562 at 8289fd8, 2026-12-07, claude fable).
+- **Error** at Lemma 2.3: the source says the valuation of the completion of `K` extends uniquely to its compositum with a finite extension `L`; it should be unique only among extensions inducing the given valuation on `L`; affects a stated result. Found by DefectOfValuedFields (#26562 at 8289fd8, 2026-12-07, claude fable).
+- **Gap** at Theorem 1.5, item 2: the source says the quotient formula holds for every algebraic extension `L` containing `K′`; it should be for those `L` that are h-finite over `K`, as in its Lemma 2.22; affects a stated result. Found by DefectOfValuedFields (#26562 at 8289fd8, 2026-12-07, claude fable).
+
 ## knudsen2
 
 - **Error** at Corollary 3.9(b), printed p.190 (knudsen2 line 939): the source says unequal genera or a marking make separating clutching a closed immersion; it should be finite unramified, generally with multiple node choices, as a three-elliptic-component chain demonstrates; affects a stated result. Found by StableReductionPartII (#1599 at ef5dd78, 2026-10-27, codex gpt-6-astra).
@@ -12143,6 +12161,10 @@ The explorer's register (to 2026-10-21) holds 15335 more, kept in `errata/explor
 - **Misprint** at §3.3.1, printed p.20, line 904: the source says the H and G fixer models have bases O_F and O_K respectively; it should be O_K for H and O_F for G; affects a stated result. Found by FiniteFlatGroupsAndIntegralPadicHodgeTheoryPartII (#1244 at cf48b63, 2026-10-29, codex gpt-6-astra).
 - **Misprint** at §5.1.2, printed p.48, KPZ26 line 2115: the source says the general tilde module is free over Ŵ(R); it should be free over the frame ring S; affects nothing. Found by FiniteFlatGroupsAndIntegralPadicHodgeTheoryPartII (#1244 at e5dbe2c, 2026-10-27, codex gpt-6-astra).
 - **Misprint** at §5.1.2, printed p.48, line 2115: the source says the general-frame tilde module is free over Ŵ(R); it should be free over the frame ring S; affects a stated result. Found by FiniteFlatGroupsAndIntegralPadicHodgeTheoryPartII (#1244 at cf48b63, 2026-10-29, codex gpt-6-astra).
+
+## KR23
+
+- **Error** at Lemma 2.2(1): the source says `z ∼ y` gives `v(z − K) = v(y − K)`, equal distances and `y ∼ z`; it should be assume `v(z − K)` lies in the value group of `K`; affects a stated result. Found by DefectOfValuedFields (#26562 at 8289fd8, 2026-12-07, claude fable).
 
 ## kraus-1997
 
