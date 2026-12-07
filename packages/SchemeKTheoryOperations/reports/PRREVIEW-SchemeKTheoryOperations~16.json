@@ -1,0 +1,16 @@
+{
+ "review": {
+  "status": "accepted",
+  "reviewer": "independent-review-PRREVIEW-SchemeKTheoryOperations~16",
+  "head": "1218a13878fadb4ff25ab4073eb996640a4be6af",
+  "pr": 4172,
+  "folder": "SchemeKTheoryOperations",
+  "date": "2026-12-07",
+  "findings": 0,
+  "blocking": 0,
+  "corrections": 3,
+  "format_notes": 0,
+  "notes": "review of the change against main: 2 changed lines since f141f54; checked the changed §6.3.1 citation (ReductiveGroups §§9B and 9B.1) against ReductiveGroups at this head and at f141f54, and every citation of the four other suppliers this pull request edits (none points at a moved item); seeded sample not reached (no target falls in changed or affected text); gate rerun clean apart from the files changed outside the folder, all in the pull request's own folders; dependency check 0 problems; Suggested.lean elaborates with 3 sorry warnings only; small corrections: a sibling §9B citation at README line 2226, a description written for a larger head, and (untouched text) four SchemeAndStackFoundations §5.4 citations that should be §5.1",
+  "text": "999c767e243cb54a"
+ }
+}
