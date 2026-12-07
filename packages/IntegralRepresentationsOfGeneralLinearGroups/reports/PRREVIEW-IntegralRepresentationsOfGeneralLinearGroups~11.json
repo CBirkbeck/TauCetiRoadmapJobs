@@ -1,0 +1,27 @@
+{
+ "review": {
+  "status": "accepted",
+  "reviewer": "independent-review-PRREVIEW-IntegralRepresentationsOfGeneralLinearGroups~11",
+  "head": "a182f345fef3263b1d504ceae41eb5ab80b3f87e",
+  "pr": 3533,
+  "folder": "ShortGRH/IntegralRepresentationsOfGeneralLinearGroups",
+  "date": "2026-12-07",
+  "findings": 0,
+  "blocking": 0,
+  "corrections": 2,
+  "format_notes": 3,
+  "notes": "review of the change against main: 251 changed lines since c5393aa. The folder is unchanged since the previous review's head. Recomputed the new proof routes of 2.4 (a)-(c), 4.4 (b), (c), 5.3 (a), (b), the standard-terms paragraph of 6.2 and the shortened routes of 7.1 and 7.3 against CompactGroups, FiniteReductiveGroups, ReductiveGroups, ClassicalGroups and ReductiveGroupsPartII on main and ten Tau Ceti declarations at the pin; adversarial table of 14 rows with values. Seeded sample checked where it falls in changed text (4.4, 5.2, 5.3, 6.2, 7.1, 7.3). Automatic checks all passed; dependency check 0 problems; Suggested.lean elaborates with no output and declares nothing. Previous C01, C02, N01-N03 not repaired and carried, none blocking. Green (1955), Goodman-Wallach and Howe not readable.",
+  "text": "65cbcd916947e26f",
+  "carried": {
+   "from": "a182f345fef3263b1d504ceae41eb5ab80b3f87e",
+   "head": "fc9502fb9304bca9e74d7ec107660143ba0032d3",
+   "findings": 2,
+   "lines": 18,
+   "folders": [
+    "ShortGRH/IntegralRepresentationsOfGeneralLinearGroups"
+   ],
+   "corrections": true,
+   "onto": "05a7c2aac50a60372672a2c103add6dba9e963f7"
+  }
+ }
+}
