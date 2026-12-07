@@ -1,0 +1,16 @@
+{
+ "review": {
+  "status": "accepted",
+  "reviewer": "independent-review-PRREVIEW-PSHAlgebras~3",
+  "head": "577d0749e67af8356b04867cd9629bac205e065f",
+  "pr": 4565,
+  "folder": "PSHAlgebras",
+  "date": "2026-12-07",
+  "findings": 0,
+  "blocking": 0,
+  "corrections": 1,
+  "format_notes": 1,
+  "notes": "incremental re-review of 120 changed lines since c0a04c0. Checked: each of the nine previous remarks (R01, R02 repaired; C01-C05, N01 repaired; C06 partly, carried as a small correction); the changed passages of Conventions, 1.1, 1.2, 1.3, 2.1, 2.2, 2.3, 3.2, 3.3 and the module docstring, with computed instances; 10 locators in Grinberg-Reiner arXiv:1409.8356v7 read at the text; SchurWeyl 7.2, 7.5, 7.7 and SymmetricFunctions 2.1 resolved on main; Mathlib and Tau Ceti declarations for the block embedding opened at the pins; automatic checks all passed; dependency check 0 problems; Suggested.lean elaborates with sorry as the only warning (11); probe statements show the Jacobi-Trudi classification and the antipode are statable; pull request text agrees with the head.",
+  "text": "b1c1ac6b6c3181e8"
+ }
+}
