@@ -1,0 +1,448 @@
+schema = "tauceti-roadmap-sources/v1"
+roadmap = "LocalUniformization"
+
+[[source]]
+id = "KK05"
+authors = "Hagen Knaf; Franz-Viktor Kuhlmann"
+title = "Abhyankar places admit local uniformization in any characteristic"
+year = 2005
+venue = "Annales scientifiques de l'École Normale Supérieure (4) 38, no. 6, 833–846"
+arxiv = "math/0304159"
+locator_scheme = "theorem"
+locator = "Theorems 1.1, 1.2, 2.1, 3.4, 4.1, 5.3; Corollaries 1.3, 2.2, 5.2; Lemmas 4.2, 5.1; §4"
+fetched_at = "2026-12-07T15:33:57Z"
+sha256 = "42f5976f4c8a808b6a421af9e3903fe584b122c3601877092704f5049df1cd3d"
+licence_class = "operator-local"
+status = "certified"
+accessed = "2026-12-07"
+version_note = "The published (Numdam) text was read; theorem numbers are those of the journal. The arXiv version math/0304159v1 also has Theorem 1.4 and Corollary 1.5 (simultaneous uniformization), absent from the published text."
+cited_for = ["(0.1)", "(0.3)", "(1.2)", "(1.3)", "(2.1)", "(2.4)", "(2.5)", "(3.3)", "(3.4)", "(3.8)"]
+
+[[source]]
+id = "KK09"
+authors = "Hagen Knaf; Franz-Viktor Kuhlmann"
+title = "Every place admits local uniformization in a finite extension of the function field"
+year = 2009
+venue = "Advances in Mathematics 221, 428–453"
+arxiv = "math/0702856"
+locator_scheme = "theorem"
+locator = "Theorems 1.1, 1.2, 1.4, 1.5, 1.6, 3.8; Corollaries 1.3, 3.6; Propositions 2.3, 3.4, 3.5; Lemma 3.7"
+fetched_at = "2026-12-07T15:34:26Z"
+sha256 = "ac50151de81d1e30ea746ada1500636c2457b1ad5e3887c5ab814f9ca9a64a03"
+licence_class = "operator-local"
+status = "certified"
+accessed = "2026-12-07"
+version_note = "Numbering of arXiv math/0702856v1, which was read; the journal text was not opened. The operator also holds an author-page version (from F.-V. Kuhlmann's page); it was not compared at triage."
+cited_for = ["(0.1)", "(1.2)", "(2.5)", "(3.7)", "(4.1)"]
+
+[[source]]
+id = "K00"
+authors = "Franz-Viktor Kuhlmann"
+title = "Valuation theoretic and model theoretic aspects of local uniformization"
+year = 2000
+venue = "Resolution of Singularities, Progress in Mathematics 181, Birkhäuser, 381–456"
+arxiv = "1003.5689"
+locator_scheme = "theorem"
+locator = "Theorems 6.2, 15.1, 20.3; §15"
+fetched_at = "2026-12-07T15:34:31Z"
+sha256 = "f7c6532d199b835c73997e450b21988f5115066853fa402dedd50d9a43d13e6a"
+licence_class = "operator-local"
+status = "certified"
+accessed = "2026-12-07"
+version_note = "Numbering of arXiv 1003.5689v1."
+cited_for = ["(1.2)", "(3.1)", "(3.7)", "(3.8)"]
+
+[[source]]
+id = "K10"
+authors = "Franz-Viktor Kuhlmann"
+title = "Elimination of ramification I: the generalized stability theorem"
+year = 2010
+venue = "Transactions of the American Mathematical Society 362, 5697–5727"
+arxiv = "1003.5678"
+locator_scheme = "theorem"
+locator = "Lemma 2.5, Corollary 2.6, Lemma 2.8"
+fetched_at = "2026-12-07T15:34:35Z"
+sha256 = "fd49b1873fc245363d1bae9edcef02c96e3d37c7d6ab8a4c7e1c852e954ab808"
+licence_class = "operator-local"
+status = "certified"
+accessed = "2026-12-07"
+cited_for = ["(0.5)"]
+
+[[source]]
+id = "T13"
+authors = "Michael Temkin"
+title = "Inseparable local uniformization"
+year = 2013
+venue = "Journal of Algebra 373, 65–119"
+arxiv = "0804.1554"
+locator_scheme = "theorem"
+locator = "Theorem 1.3.2, Corollary 1.3.3, Remark 1.3.4, §1.2"
+fetched_at = "2026-12-07T15:34:39Z"
+sha256 = "507d1b37351d176a8a016ab8a9fd05ac315ed85533a80ff1fb5dc7caf32c4f8b"
+licence_class = "operator-local"
+status = "certified"
+accessed = "2026-12-07"
+version_note = "Numbering of arXiv 0804.1554v3."
+cited_for = ["(1.1)", "(4.2)", "(6.4)"]
+
+[[source]]
+id = "T24"
+authors = "Michael Temkin"
+title = "Height reduction for local uniformization of varieties and non-archimedean spaces"
+year = 2024
+venue = "Journal of Algebra 646, 205–235"
+arxiv = "2301.09160"
+locator_scheme = "theorem"
+locator = "§2.1.1, Lemma 2.1.3, §2.1.4, Definitions 2.1.6, 2.1.9, Conjecture 2.1.10, Remark 2.1.11, Theorem 2.3.1"
+fetched_at = "2026-12-07T15:34:42Z"
+sha256 = "c60c7fb28afcbcda4490cf72b33104f84c80d9e13a320d185ef50bf1eeca67f7"
+licence_class = "operator-local"
+status = "certified"
+accessed = "2026-12-07"
+version_note = "Numbering of arXiv 2301.09160v2."
+cited_for = ["(0.5)", "(1.1)", "(1.4)", "(3.1)", "(3.2)", "(5.2)", "(6.4)"]
+
+[[source]]
+id = "NS14"
+authors = "Josnei Novacoski; Mark Spivakovsky"
+title = "Reduction of local uniformization to the rank one case"
+year = 2014
+venue = "Valuation Theory in Interaction, EMS Series of Congress Reports, 404–431"
+arxiv = "1204.4751"
+locator_scheme = "theorem"
+locator = "Theorems 1.1–1.3; Lemmas 2.3, 2.9, 2.10, 2.12; Corollaries 2.14, 2.17; Definitions 2.8, 2.11, 2.20–2.22"
+fetched_at = "2026-12-07T15:34:44Z"
+sha256 = "dce3083e6ed6406a90e24f56f69c8ba9ef59f3ab8ce7b3e570c87195067f1461"
+licence_class = "operator-local"
+status = "certified"
+accessed = "2026-12-07"
+version_note = "Numbering of arXiv 1204.4751v1; the printed chapter was not opened."
+cited_for = ["(0.2)", "(0.4)", "(1.1)", "(1.3)", "(5.1)"]
+
+[[source]]
+id = "NS16"
+authors = "Josnei Novacoski; Mark Spivakovsky"
+title = "On the local uniformization problem"
+year = 2016
+venue = "Banach Center Publications 108, 231–238"
+arxiv = "1509.06350"
+locator_scheme = "section"
+locator = "§1, §2, Theorem 3.1"
+fetched_at = "2026-12-07T15:34:46Z"
+sha256 = "ba4cede03e0cc76e5bf6a5ce4f6d7cd66a9e39c1d95bfaf5fa5bab3d06e9d0e5"
+licence_class = "operator-local"
+status = "certified"
+accessed = "2026-12-07"
+version_note = "Numbering of arXiv 1509.06350v1."
+cited_for = ["(0.2)", "(1.1)", "(5.1)", "(6.1)"]
+
+[[source]]
+id = "NS16z"
+authors = "Josnei Novacoski; Mark Spivakovsky"
+title = "Reduction of local uniformization to the case of rank one valuations for rings with zero divisors"
+year = 2016
+arxiv = "1509.03122"
+locator_scheme = "theorem"
+locator = "Theorem 1.1"
+fetched_at = "2026-12-07T15:39:25Z"
+sha256 = "cd688e0ae4a4d8a23e809f28db04b6ff741f38c15622260f6af59146e19bf804"
+licence_class = "operator-local"
+status = "certified"
+accessed = "2026-12-07"
+version_note = "arXiv 1509.03122v1 (2015); named only, to exclude it from the scope."
+cited_for = ["Scope (excluded)"]
+
+[[source]]
+id = "C22"
+authors = "Steven Dale Cutkosky"
+title = "Local uniformization of Abhyankar valuations"
+year = 2022
+venue = "Michigan Mathematical Journal 71, 859–891"
+arxiv = "2003.06374"
+locator_scheme = "theorem"
+locator = "Theorems 1.1–1.3; Definitions 4.1, 4.2; Proposition 4.3"
+fetched_at = "2026-12-07T15:34:49Z"
+sha256 = "21fae593e0bfa67b7997246aac2a1212835048af3023176edad630c253a1cfd7"
+licence_class = "operator-local"
+status = "certified"
+accessed = "2026-12-07"
+version_note = "Numbering of arXiv 2003.06374v3. The operator also holds the accepted manuscript from the NSF Public Access Repository; it was not compared at triage."
+cited_for = ["(0.1)", "(2.3)", "(3.5)"]
+
+[[source]]
+id = "CP19"
+authors = "Vincent Cossart; Olivier Piltant"
+title = "Resolution of singularities of arithmetical threefolds"
+year = 2019
+venue = "Journal of Algebra 529, 268–535"
+arxiv = "1412.0868"
+locator_scheme = "theorem"
+locator = "Theorem 1.1; §4.1, condition (LU); Propositions 4.1–4.4, 4.6; Lemma 4.5"
+fetched_at = "2026-12-07T15:35:02Z"
+sha256 = "4ef87334b650bb451b0e9801496dd7c95b361233ca3615b1c45e2bef50a3f9ec"
+licence_class = "operator-local"
+status = "certified"
+accessed = "2026-12-07"
+version_note = "Numbering of arXiv 1412.0868v2."
+cited_for = ["(1.1)", "(1.6)", "(6.1)", "(6.2)", "(6.3)"]
+
+[[source]]
+id = "JM12"
+authors = "Mattias Jonsson; Mircea Mustaţă"
+title = "Valuations and asymptotic invariants for sequences of ideals"
+year = 2012
+venue = "Annales de l'Institut Fourier 62, no. 6, 2145–2209"
+doi = "10.5802/aif.2746"
+arxiv = "1011.3699"
+locator_scheme = "theorem"
+locator = "§3.1, Proposition 3.1; §3.2, Proposition 3.7"
+fetched_at = "2026-12-07T15:35:06Z"
+sha256 = "f5a469411437359fe0a26c9eef1b02966a9dbc3091caca566ef433f5965d78db"
+licence_class = "operator-local"
+status = "certified"
+accessed = "2026-12-07"
+version_note = "The published text (publisher open access) was read."
+cited_for = ["(2.2)"]
+
+[[source]]
+id = "MN15"
+authors = "Mircea Mustaţă; Johannes Nicaise"
+title = "Weight functions on non-Archimedean analytic spaces and the Kontsevich–Soibelman skeleton"
+year = 2015
+venue = "Algebraic Geometry 2, no. 3, 365–404"
+doi = "10.14231/AG-2015-016"
+arxiv = "1212.6328"
+locator_scheme = "theorem"
+locator = "§2.4.2, Lemma 2.4.3, Proposition 2.4.4"
+fetched_at = "2026-12-07T15:36:03Z"
+sha256 = "b48ffcd6ff3784094eca3077c5549e43835bd9a8628f340a117ca4b76568def7"
+licence_class = "operator-local"
+status = "certified"
+accessed = "2026-12-07"
+version_note = "The published text (publisher open access) was read; numbering of the journal."
+cited_for = ["(2.2)"]
+
+[[source]]
+id = "ELS03"
+authors = "Lawrence Ein; Robert Lazarsfeld; Karen E. Smith"
+title = "Uniform approximation of Abhyankar valuation ideals in smooth function fields"
+year = 2003
+venue = "American Journal of Mathematics 125"
+arxiv = "math/0202303"
+locator_scheme = "theorem"
+locator = "Proposition 2.8 and its proof"
+fetched_at = "2026-12-07T15:35:09Z"
+sha256 = "0226e98e218be242f2753d47f45cf5b60739963fcb2dbe6f738fd0a6c92b0f56"
+licence_class = "operator-local"
+status = "certified"
+accessed = "2026-12-07"
+version_note = "Numbering of arXiv math/0202303v1."
+cited_for = ["(1.4)", "(2.2)"]
+
+[[source]]
+id = "Te14"
+authors = "Bernard Teissier"
+title = "Overweight deformations of affine toric varieties and local uniformization"
+year = 2014
+venue = "Valuation Theory in Interaction, EMS Series of Congress Reports, 474–565"
+arxiv = "1401.5204"
+locator_scheme = "theorem"
+locator = "Introduction; §7.3; Definition 7.23; Corollary 7.25"
+fetched_at = "2026-12-07T15:35:17Z"
+sha256 = "8f210419ee78532a94b9c52f7f37ffcf594a19cf146f96ac1b310a6bdee265b7"
+licence_class = "operator-local"
+status = "certified"
+accessed = "2026-12-07"
+version_note = "arXiv 1401.5204v4 (2016), a revision later than the printed chapter; the printed text was not opened."
+cited_for = ["(1.1)", "(1.5)", "(1.6)", "(2.2)", "(3.6)"]
+
+[[source]]
+id = "Te03"
+authors = "Bernard Teissier"
+title = "Valuations, deformations, and toric geometry"
+year = 2003
+venue = "Valuation Theory and its Applications II, Fields Institute Communications 33"
+arxiv = "math/0303200"
+locator_scheme = "section"
+locator = "the statements marked there as conditional"
+fetched_at = "2026-12-07T15:35:25Z"
+sha256 = "753b20b499bd979ba8c2bc1dd3623f0d0f49847d9d311fe4d90e85072d26d29e"
+licence_class = "operator-local"
+status = "certified"
+accessed = "2026-12-07"
+cited_for = ["(3.6)"]
+
+[[source]]
+id = "dMN20"
+authors = "Michael de Moraes; Josnei Novacoski"
+title = "Perron transforms and Hironaka's game"
+year = 2020
+venue = "Journal of Algebra"
+arxiv = "1907.02094"
+locator_scheme = "theorem"
+locator = "Theorem 2.1; §§3–4"
+fetched_at = "2026-12-07T15:35:28Z"
+sha256 = "c1a91475171ef33d8e97fca5d6d02f57c611e24e35a5d004b3d14fcffaf042d3"
+licence_class = "operator-local"
+status = "certified"
+accessed = "2026-12-07"
+version_note = "Numbering of arXiv 1907.02094v1."
+cited_for = ["(2.3)"]
+
+[[source]]
+id = "HS06"
+authors = "Craig Huneke; Irena Swanson"
+title = "Integral closure of ideals, rings, and modules"
+year = 2006
+venue = "London Mathematical Society Lecture Note Series 336, Cambridge University Press"
+locator_scheme = "theorem"
+locator = "Theorem 6.6.7 (printed pp. 132–133); Theorem 14.5.2; Theorem B.3.2"
+fetched_at = "2026-12-07T15:36:00Z"
+sha256 = "a12705f066aee67648768bc37b58a37c661907dc3918a71974c1441bc551a18b"
+licence_class = "operator-local"
+status = "certified"
+accessed = "2026-12-07"
+cited_for = ["(0.5)", "(2.4)", "(6.2)"]
+
+[[source]]
+id = "stacks"
+authors = "The Stacks project authors"
+title = "The Stacks project"
+year = 2026
+locator_scheme = "tag"
+locator = "Tags 0C5R, 080B, 080M"
+url = "https://stacks.math.columbia.edu/tag/0C5R"
+fetched_from = "https://stacks.math.columbia.edu/download/resolve.pdf#nameddest=0C5R"
+fetched_at = "2026-12-07T15:36:30Z"
+sha256 = "6c6efffce73e982fa6c090792042a1842e7f53816a18c24ea172749571fa3db7"
+licence_class = "open-repository"
+status = "certified"
+accessed = "2026-12-07"
+version_note = "The fetch record is that of Tag 0C5R (chapter Resolution of Surfaces). Tags 080B and 080M (chapter Divisors, composite of blow-ups and extension of a blow-up from an open) were read through the same service on 2026-12-07 from https://stacks.math.columbia.edu/download/divisors.pdf."
+cited_for = ["(1.1)", "(3.1)", "(6.2)"]
+
+[[source]]
+id = "A65"
+authors = "Shreeram S. Abhyankar"
+title = "Uniformization of Jungian local domains"
+year = 1965
+venue = "Mathematische Annalen 159, 1–43"
+doi = "10.1007/bf01359903"
+locator_scheme = "theorem"
+locator = "§4, Theorem 2"
+url = "https://doi.org/10.1007/bf01359903"
+licence_class = "none"
+status = "uncertified"
+version_note = "Paywalled; cited by its locator without the text. It is the input of Knaf–Kuhlmann 2005 §4, case (3) (dim R = 2, R Nagata)."
+cited_for = ["(2.4)", "(3.4)"]
+
+[[source]]
+id = "K04"
+authors = "Franz-Viktor Kuhlmann"
+title = "Places of algebraic function fields in arbitrary characteristic"
+year = 2004
+venue = "Advances in Mathematics 188, 399–424"
+doi = "10.1016/j.aim.2003.07.021"
+locator_scheme = "theorem"
+locator = "density of the places without transcendence defect for the Zariski patch topology"
+url = "https://doi.org/10.1016/j.aim.2003.07.021"
+licence_class = "none"
+status = "uncertified"
+version_note = "Paywalled; cited by its locator without the text. The density statements are also stated in Kuhlmann 2000 (K00), Theorem 20.3, which was read."
+cited_for = ["(3.8)"]
+
+[[source]]
+id = "Z40"
+authors = "Oscar Zariski"
+title = "Local uniformization on algebraic varieties"
+year = 1940
+venue = "Annals of Mathematics 41, 852–896"
+doi = "10.2307/1968864"
+locator_scheme = "theorem"
+locator = "main theorem; Theorem 2 (Perron's algorithm)"
+licence_class = "none"
+status = "uncertified"
+version_note = "Attribution only; no legal copy found (JSTOR landing page). Its theorems are cited from Kuhlmann 2000, Theorem 15.1, Knaf–Kuhlmann 2005, Lemma 4.2, and Cutkosky 2022, Proposition 4.3."
+cited_for = ["(2.1)", "(2.3)", "(3.1)"]
+
+[[source]]
+id = "Z44c"
+authors = "Oscar Zariski"
+title = "The compactness of the Riemann manifold of an abstract field of algebraic functions"
+year = 1944
+venue = "Bulletin of the American Mathematical Society 50, 683–691"
+doi = "10.1090/S0002-9904-1944-08206-2"
+locator_scheme = "section"
+locator = "the compactness theorem and resolving systems"
+licence_class = "none"
+status = "uncertified"
+version_note = "Attribution only; the publisher's page answered HTTP 403 to the sources service. Quasi-compactness is taken from AdicCoefficientsAndComparisonsPartII PA.1.4 and the argument from Cossart–Piltant 2019, proof of Proposition 4.6."
+cited_for = ["(6.1)"]
+
+[[source]]
+id = "Z44r"
+authors = "Oscar Zariski"
+title = "Reduction of the singularities of algebraic three dimensional varieties"
+year = 1944
+venue = "Annals of Mathematics 45, 472–542"
+doi = "10.2307/1969189"
+locator_scheme = "theorem"
+locator = "Theorem U1; Fundamental Theorem, p. 539"
+licence_class = "none"
+status = "uncertified"
+version_note = "Attribution only; no legal copy found (JSTOR landing page). Theorem U1 is cited as recorded in Temkin 2024, Remark 2.1.11(iii); the Fundamental Theorem as Cossart–Piltant 2019, Proposition 4.1."
+cited_for = ["(3.1)", "(6.3)"]
+
+[[source]]
+id = "A56v"
+authors = "Shreeram S. Abhyankar"
+title = "On the valuations centered in a local domain"
+year = 1956
+venue = "American Journal of Mathematics 78, 321–348"
+doi = "10.2307/2372519"
+locator_scheme = "theorem"
+locator = "Theorems 1 and 3"
+licence_class = "none"
+status = "uncertified"
+version_note = "Attribution only; no legal copy found (JSTOR landing page). Both theorems are proved in Huneke–Swanson 2006, Theorems 6.6.7 and 14.5.2."
+cited_for = ["(0.5)", "(6.2)"]
+
+[[source]]
+id = "A56s"
+authors = "Shreeram S. Abhyankar"
+title = "Local uniformization on algebraic surfaces over ground fields of characteristic p ≠ 0"
+year = 1956
+venue = "Annals of Mathematics 63, 491–526"
+doi = "10.2307/1970014"
+locator_scheme = "section"
+locator = "main theorem"
+licence_class = "none"
+status = "uncertified"
+version_note = "Attribution only (historical case of (3.2)); no legal copy found (JSTOR landing page)."
+cited_for = ["(3.2)"]
+
+[[source]]
+id = "A66"
+authors = "Shreeram S. Abhyankar"
+title = "Resolution of singularities of embedded algebraic surfaces"
+year = 1966
+venue = "Academic Press; second edition Springer, 1998"
+locator_scheme = "chapter"
+locator = "local uniformization of threefolds in characteristic at least seven"
+licence_class = "none"
+status = "uncertified"
+version_note = "Attribution only (historical case of (3.2)); a book, not opened."
+cited_for = ["(3.2)"]
+
+[[source]]
+id = "E79"
+authors = "George A. Elliott"
+title = "On totally ordered groups, and K_0"
+year = 1979
+venue = "Ring Theory Waterloo 1978, Lecture Notes in Mathematics 734, Springer, 1–49"
+locator_scheme = "theorem"
+locator = "Theorem 2.2"
+licence_class = "none"
+status = "uncertified"
+version_note = "Attribution only; not opened. Knaf–Kuhlmann 2005, Lemma 4.2, states the result and notes it follows by induction on the rank."
+cited_for = ["(2.1)"]
