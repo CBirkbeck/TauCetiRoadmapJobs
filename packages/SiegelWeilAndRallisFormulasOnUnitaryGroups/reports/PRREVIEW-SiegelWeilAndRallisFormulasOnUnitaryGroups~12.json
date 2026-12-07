@@ -1,0 +1,28 @@
+{
+ "review": {
+  "status": "accepted",
+  "reviewer": "independent-review-PRREVIEW-SiegelWeilAndRallisFormulasOnUnitaryGroups~12",
+  "head": "803f4cc6e124c8af00f8f2d700d3b9bd89753341",
+  "pr": 3533,
+  "folder": "ShortGRH/SiegelWeilAndRallisFormulasOnUnitaryGroups",
+  "date": "2026-12-07",
+  "findings": 0,
+  "blocking": 0,
+  "corrections": 2,
+  "format_notes": 3,
+  "notes": "incremental re-review of 10 changed lines since 619b15a. Checked: both previous small corrections repaired (the pointer for the masses resolved to HermitianFormsAndLattices 5.5 through the sibling's 4.4; the estimate of the remark on 1.4 (a) recomputed at inert and split places with Q = q_v, giving q_v^-3 and q_v^-3/2); the five cross-roadmap citations of the changed passages resolved; the hunks of six changed siblings read against the sections cited; the title and description read against the merge base and the head (two small corrections: the row for this roadmap says 'did not cite before' of roadmaps the sections already named on main; the remark of 1.4 and the changed Needs lines are not mentioned in the part of the description available); three format notes carried. Automatic checks all passed; dependency check 0 problems; Suggested.lean elaborates with no messages and declares nothing. The seeded sample does not fall in the changed passages.",
+  "text": "55e1acfd8f7616bf",
+  "carried": {
+   "from": "803f4cc6e124c8af00f8f2d700d3b9bd89753341",
+   "head": "803f4cc6e124c8af00f8f2d700d3b9bd89753341",
+   "findings": 2,
+   "lines": 0,
+   "folders": [],
+   "corrections": true
+  },
+  "rewrote": {
+   "from": "2ebaf44064debb67",
+   "to": "55e1acfd8f7616bf"
+  }
+ }
+}
