@@ -1,0 +1,16 @@
+{
+ "review": {
+  "status": "needs_changes",
+  "reviewer": "independent-review-PRREVIEW-AutomorphicCongruences~12",
+  "head": "c8743163d6eaca430cdcde072cb896c4ade2ebec",
+  "pr": 4458,
+  "folder": "AutomorphicCongruences",
+  "date": "2026-12-07",
+  "findings": 2,
+  "blocking": 2,
+  "corrections": 3,
+  "format_notes": 1,
+  "notes": "review of the change against main: 74 changed lines since 1da5466. Checked every changed passage (sections 2.15, 2.16, 2.20, the scope table, the PadicFamilies gap contract, the new BeilinsonFlach supplier contract) against BeilinsonFlach sections 1.1-1.2, 2.2, 3.1-3.3, 4.1, 4.2, 5.1, 7.1-7.2 at this head and against KLZ17 (Theorem 8.1.3, Remark 8.1.4, Theorem 11.4.1, section 7.2, section 13). Seeded sample: none of the fifteen sections lies in a changed passage; section 6.5 is affected through the reworded gap and was read. Findings: the reworded gap:hida-rankin-selberg-cm leaves the CM Rankin-Selberg function without a constructor at p = 3 (P1) and makes PadicFamilies consume BeilinsonFlach, which consumes PadicFamilies (P2). Layers at the merge base all kept. Automatic checks all passed; Suggested.lean elaborates with no error or warning; dependency check 0 problems. LZ16 and KLZ15 not read.",
+  "text": "3b607f539eb4f7df"
+ }
+}
