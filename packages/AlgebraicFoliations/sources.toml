@@ -2,13 +2,322 @@ schema = "tauceti-roadmap-sources/v1"
 roadmap = "AlgebraicFoliations"
 
 [[source]]
+id = "seidenberg1966"
+authors = "A. Seidenberg"
+title = "Derivations and integral closure"
+year = 1966
+venue = "Pacific Journal of Mathematics 16 (1966), 167–173"
+doi = "10.2140/pjm.1966.16.167"
+locator_scheme = "section"
+locator = "§3 (the Theorem and its corollaries), §4, §5"
+fetched_at = "2026-12-07T08:32:58Z"
+sha256 = "d14a5c67370603d2a17c7de03f337c2122019f95cf96bb6765fb68d03d57f81e"
+licence_class = "operator-local"
+status = "certified"
+accessed = "2026-12-07"
+local_name = "pjm-v16-n1-p16-s.pdf"
+version_note = "publisher PDF (MSP, open archive)"
+cited_for = ["T2", "T8"]
+
+[[source]]
+id = "brownKuan1972"
+authors = "William C. Brown, Wei-Eihn Kuan"
+title = "Ideals and higher derivations in commutative rings"
+year = 1972
+venue = "Canadian Journal of Mathematics 24 (1972), 400–415"
+doi = "10.4153/CJM-1972-033-1"
+locator_scheme = "theorem"
+locator = "Introduction; Preliminaries; Theorems 1, 5, 6; Corollary 1 of Theorem 6; Example 2 (§II)"
+fetched_at = "2026-12-07T08:33:00Z"
+sha256 = "85f2e9a8d6f46d662d313c5a68ccbb444b77d51949e3cc3815a3445939fec269"
+licence_class = "operator-local"
+status = "certified"
+accessed = "2026-12-07"
+local_name = "cjm-24-400.pdf"
+version_note = "publisher PDF (Cambridge Core, open archive); the DOI is the one printed on the PDF"
+cited_for = ["T1", "T3", "T8"]
+
+[[source]]
+id = "martinet1981"
+authors = "Jean Martinet"
+title = "Normalisation des champs de vecteurs holomorphes (d'après A.-D. Brjuno)"
+year = 1981
+venue = "Séminaire Bourbaki 1980/81, exposé 564, Lecture Notes in Math. 901, 55–70"
+locator_scheme = "section"
+locator = "§1.1 with Remarques 1 and 2; Proposition 1; the definition of normal form and the remark after it; §2.1"
+fetched_at = "2026-12-07T08:33:02Z"
+sha256 = "27b4d5eb8b474aeb8862384a26efedc2e838b64d9492895a9610ff46bfb17cc2"
+licence_class = "operator-local"
+status = "certified"
+accessed = "2026-12-07"
+local_name = "SB_1980-1981__23__55_0.pdf"
+version_note = "Numdam copy, item SB_1980-1981__23__55_0"
+cited_for = ["T4", "T5"]
+
+[[source]]
+id = "mcquillan2008"
+authors = "Michael McQuillan"
+title = "Canonical models of foliations"
+year = 2008
+venue = "Pure and Applied Mathematics Quarterly 4 (2008), no. 3, 877–1012"
+doi = "10.4310/PAMQ.2008.v4.n3.a9"
+locator_scheme = "theorem"
+locator = "§I.1: Definitions I.1.1, I.1.2, I.1.4, I.1.5, Facts I.1.6, I.1.8, I.1.9, Triviality I.1.11, Fact I.1.12; §I.2: Fact I.2.1, Corollary I.2.2, Reminder I.2.3, Fact I.2.4, Observation I.2.6, Facts I.2.8, I.2.9, Counterexamples I.2.10, I.2.11"
+fetched_at = "2026-12-07T08:33:06Z"
+sha256 = "2e6aa06a2c6af31e8e7076c1dc789a072e23d1c7d727635f408b16cbda9c3c50"
+licence_class = "operator-local"
+status = "certified"
+accessed = "2026-12-07"
+local_name = "pamq-4-3-a9.pdf"
+version_note = "published version (International Press); the facts of §I.1 and §I.2 give their proofs by reference to the author's earlier preprint"
+cited_for = ["T4", "T5", "T6", "T8", "T10", "T11", "T12"]
+
+[[source]]
+id = "araujoDruel2013"
+authors = "Carolina Araujo, Stéphane Druel"
+title = "On Fano foliations"
+year = 2013
+venue = "Advances in Mathematics 238 (2013), 70–118"
+arxiv = "1112.4512v2"
+locator_scheme = "theorem"
+locator = "Definitions 2.1, 2.2, 2.4, 2.5; Remark 2.3; Lemmas 2.7, 3.10; paragraph 4.4"
+fetched_at = "2026-12-07T08:33:09Z"
+sha256 = "68e52d48732f37b3709f1f4863de21a2349df87c6b6a3aa30e076950ca2a0949"
+licence_class = "operator-local"
+status = "certified"
+accessed = "2026-12-07"
+local_name = "arxiv-1112.4512.pdf"
+version_note = "arXiv v2; numbering of the arXiv version; foliations there have rank strictly between 0 and dim X, over C"
+cited_for = ["T6", "T7", "T8", "T10"]
+
+[[source]]
+id = "druel2021"
+authors = "Stéphane Druel"
+title = "Codimension one foliations with numerically trivial canonical class on singular spaces"
+year = 2021
+venue = "Duke Mathematical Journal 170 (2021), 95–203"
+arxiv = "1809.06905v1"
+locator_scheme = "theorem"
+locator = "§2.5, §2.6, Definition 3.1, §3.1–§3.4, Lemmas 3.4, 3.5, 4.2, 5.9, Definitions 4.1, 5.4, Examples 5.5, 5.11"
+fetched_at = "2026-12-07T08:33:14Z"
+sha256 = "ba59a4515ba85d621236bf04f956f98bc674333334162947c0789dab344649f4"
+licence_class = "operator-local"
+status = "certified"
+accessed = "2026-12-07"
+local_name = "arxiv-1809.06905.pdf"
+version_note = "arXiv v1; numbering of the arXiv version, to be checked against the published version for each locator kept"
+cited_for = ["T6", "T7", "T8", "T9", "T10"]
+
+[[source]]
+id = "cascSpicer2021"
+authors = "Paolo Cascini, Calum Spicer"
+title = "MMP for co-rank one foliations on threefolds"
+year = 2021
+venue = "Inventiones Mathematicae 225 (2021), 603–690"
+arxiv = "1808.02711v2"
+locator_scheme = "theorem"
+locator = "§2.1–§2.4; Definitions 2.1, 2.2, 2.17; Lemma 2.6"
+fetched_at = "2026-12-07T08:33:18Z"
+sha256 = "8ab3b4a14b3f417f1d4cdbb866f10e829db44b0a9b105e95695953cb494aa9d1"
+licence_class = "operator-local"
+status = "certified"
+accessed = "2026-12-07"
+local_name = "arxiv-1808.02711.pdf"
+version_note = "arXiv v2; numbering of the arXiv version, over C"
+cited_for = ["T7", "T8", "T10"]
+
+[[source]]
+id = "cascSpicer2025"
+authors = "Paolo Cascini, Calum Spicer"
+title = "On the MMP for rank one foliations on threefolds"
+year = 2025
+venue = "Forum of Mathematics, Pi 13 (2025), e20"
+doi = "10.1017/fmp.2025.10013"
+arxiv = "2012.11433v2"
+locator_scheme = "theorem"
+locator = "§2.1, §2.2, §2.7, §2.8; Lemmas 2.1, 2.8, 2.9; Propositions 2.2, 2.16, 2.17, 2.32"
+fetched_at = "2026-12-07T08:33:21Z"
+sha256 = "4b93e6a3d89b59a41aa0ced5eddcca957a691bf496e11b3a1ae265a883d3f2fe"
+licence_class = "operator-local"
+status = "certified"
+accessed = "2026-12-07"
+local_name = "arxiv-2012.11433.pdf"
+version_note = "arXiv v2 read; the published open-access version has the same numbering for Lemmas 2.1, 2.8, 2.9, Propositions 2.2, 2.16 and §2.7, §2.8; over C; Propositions 2.16 and 2.17 are proved by reference to McQuillan–Panazzolo 2013"
+cited_for = ["T4", "T6", "T8", "T10", "T11"]
+
+[[source]]
+id = "saito1980"
+authors = "Kyoji Saito"
+title = "Theory of logarithmic differential forms and logarithmic vector fields"
+year = 1980
+venue = "Journal of the Faculty of Science, University of Tokyo, Section IA, Mathematics 27 (1980), 265–291"
+locator_scheme = "equation"
+locator = "(1.1)–(1.8)"
+fetched_at = "2026-12-07T08:37:13Z"
+sha256 = "0de56d7925be772031d8b88ef38867e835ac12a2f5f30caf3a92053bab58cb1a"
+licence_class = "operator-local"
+status = "certified"
+accessed = "2026-12-07"
+local_name = "jfs270202.pdf"
+version_note = "scan from the University of Tokyo repository, text recognised by OCR; analytic setting (complex manifolds)"
+cited_for = ["T9"]
+
+[[source]]
+id = "cano2004"
+authors = "Felipe Cano"
+title = "Reduction of the singularities of codimension one singular foliations in dimension three"
+year = 2004
+venue = "Annals of Mathematics 160 (2004), 907–1011"
+doi = "10.4007/annals.2004.160.907"
+locator_scheme = "section"
+locator = "Introduction (pp. 908–913); §1.1; Appendix, Definition 15"
+fetched_at = "2026-12-07T08:37:17Z"
+sha256 = "7db59f930afeea1472a3255fe93dd4d6a38a26c91f403228327c4691b929cd1f"
+licence_class = "operator-local"
+status = "certified"
+accessed = "2026-12-07"
+local_name = "annals-v160-n3-p03.pdf"
+version_note = "publisher PDF (Annals of Mathematics); in normal form b-2) on p. 911 the second term is printed q dx/x, the general form b-k) on p. 913 has q dy/y"
+cited_for = ["T9", "T12"]
+
+[[source]]
+id = "canoRocheSpivakovsky2014"
+authors = "Felipe Cano, Claude Roche, Mark Spivakovsky"
+title = "Reduction of singularities of three-dimensional line foliations"
+year = 2014
+venue = "RACSAM 108 (2014), 221–258"
+arxiv = "1009.1348v1"
+locator_scheme = "section"
+locator = "Introduction; §0"
+fetched_at = "2026-12-07T08:37:20Z"
+sha256 = "1e789c61881aa1eadc32e56bdffbb7a5f9db3b052a5154547f80778da46e62ac"
+licence_class = "operator-local"
+status = "certified"
+accessed = "2026-12-07"
+local_name = "arxiv-1009.1348.pdf"
+version_note = "arXiv v1; numbering of the arXiv version"
+cited_for = ["T6", "T11"]
+
+[[source]]
+id = "rebeloReis"
+authors = "Julio C. Rebelo, Helena Reis"
+title = "On resolution of 1-dimensional foliations on 3-manifolds"
+year = 2020
+arxiv = "1712.10286v3"
+locator_scheme = "section"
+locator = "§1"
+fetched_at = "2026-12-07T08:37:24Z"
+sha256 = "65f3b26a2dc8fa2d9d7355153876ded0a2b84346f40fc8d3329a8b9cbfc14eff"
+licence_class = "operator-local"
+status = "certified"
+accessed = "2026-12-07"
+local_name = "arxiv-1712.10286.pdf"
+version_note = "arXiv v3 (2020); publication data not checked; cited for terminology only"
+cited_for = ["T11"]
+
+[[source]]
+id = "matteiMoussu1980"
+authors = "Jean-François Mattei, Robert Moussu"
+title = "Holonomie et intégrales premières"
+year = 1980
+venue = "Annales scientifiques de l'École Normale Supérieure (4) 13 (1980), 469–523"
+locator_scheme = "section"
+locator = "IV.3; Appendice I, Théorèmes 2 and 3"
+fetched_at = "2026-12-07T08:37:26Z"
+sha256 = "739d4f573609000b6e5ba0934f13388fb805fd6eeae5900d79641971631be456"
+licence_class = "operator-local"
+status = "certified"
+accessed = "2026-12-07"
+local_name = "ASENS_1980_4_13_4_469_0.pdf"
+version_note = "Numdam copy, item ASENS_1980_4_13_4_469_0; analytic setting"
+cited_for = ["T12"]
+
+[[source]]
+id = "seidenberg1967"
+authors = "A. Seidenberg"
+title = "Differential ideals in rings of finitely generated type"
+year = 1967
+venue = "American Journal of Mathematics 89 (1967), 22–42"
+doi = "10.2307/2373093"
+locator_scheme = "theorem"
+locator = "Theorem 1; Theorem 5"
+url = "https://doi.org/10.2307/2373093"
+licence_class = "none"
+status = "uncertified"
+version_note = "paywalled (JSTOR); cited by its locator without the text. Theorem 1 is superseded by Brown–Kuan 1972, Theorem 1 (opened); Theorem 5 is an attribution, also quoted in Brown–Kuan 1972, Corollary of Theorem 5"
+cited_for = ["T1", "T8"]
+
+[[source]]
+id = "seidenberg1968"
+authors = "A. Seidenberg"
+title = "Reduction of singularities of the differential equation A dy = B dx"
+year = 1968
+venue = "American Journal of Mathematics 90 (1968), 248–269"
+doi = "10.2307/2373435"
+locator_scheme = "section"
+locator = "the reduction theorem"
+url = "https://doi.org/10.2307/2373435"
+licence_class = "none"
+status = "uncertified"
+version_note = "paywalled (JSTOR); cited by its locator without the text, as an attribution; the proof route is Mattei–Moussu 1980, Appendice I (opened)"
+cited_for = ["T12"]
+
+[[source]]
+id = "zariski1965"
+authors = "Oscar Zariski"
+title = "Studies in equisingularity I. Equivalent singularities of plane algebroid curves"
+year = 1965
+venue = "American Journal of Mathematics 87 (1965), 507–536"
+doi = "10.2307/2373019"
+locator_scheme = "theorem"
+locator = "Lemma 4"
+url = "https://doi.org/10.2307/2373019"
+licence_class = "none"
+status = "uncertified"
+version_note = "paywalled (JSTOR); attribution only; the lemma is proved in Brown–Kuan 1972, §II, Theorem 6 and Corollary 1 (opened)"
+cited_for = ["T3"]
+
+[[source]]
+id = "matsumura1986"
+authors = "Hideyuki Matsumura"
+title = "Commutative ring theory"
+year = 1986
+venue = "Cambridge Studies in Advanced Mathematics 8, Cambridge University Press"
+doi = "10.1017/CBO9781139171762"
+locator_scheme = "theorem"
+locator = "Theorem 30.1"
+url = "https://doi.org/10.1017/CBO9781139171762"
+licence_class = "none"
+status = "uncertified"
+version_note = "paywalled; named only (the formal Frobenius theorem), not a target"
+cited_for = ["T3"]
+
+[[source]]
+id = "bogomolovMcQuillan2016"
+authors = "Fedor Bogomolov, Michael McQuillan"
+title = "Rational curves on foliated varieties"
+year = 2016
+venue = "Foliation theory in algebraic geometry, Simons Symposia, Springer, Cham (2016), 21–51"
+doi = "10.1007/978-3-319-24460-0_2"
+locator_scheme = "theorem"
+locator = "Lemmas I.1.3 and I.2.1 (as cited in Cascini–Spicer 2025, proof of Lemma 2.9)"
+url = "https://doi.org/10.1007/978-3-319-24460-0_2"
+licence_class = "none"
+status = "uncertified"
+version_note = "paywalled (Springer); cited by its locator without the text, as the reference of the proof of Cascini–Spicer 2025, Lemma 2.9; the algebraic proof of T11's terminal criterion is to be established from T3"
+cited_for = ["T11"]
+
+[[source]]
 id = "mcquillanPanazzolo2013"
 authors = "Michael McQuillan, Daniel Panazzolo"
 title = "Almost étale resolution of foliations"
 year = 2013
+venue = "Journal of Differential Geometry 95 (2013), no. 2, 279–319"
 doi = "10.4310/jdg/1376053448"
 locator_scheme = "theorem"
 locator = "Fact I.ii.4; Fact III.i.3; Corollary III.i.4"
 licence_class = "none"
 status = "waived"
 resolution = "https://github.com/TauCetiProject/TauCetiRoadmapJobs/issues/26492#issuecomment-7476853028"
+version_note = "subscription content, no open copy; waived: cited by its locator alone, as the reference Cascini–Spicer 2025 give for the proofs of Propositions 2.16, 2.17 and Lemma 2.6"
+cited_for = ["T11"]
