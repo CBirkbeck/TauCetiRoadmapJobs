@@ -2,7 +2,7 @@
 
 Reviewers, red-team passes and errata jobs record every mistake they find in a source while checking a roadmap's locators: misprints (slips whose intended meaning is clear), errors (a false statement or proof step) and gaps (a step the source does not justify), each with the roadmap, the board pull request or errata job and the head that reported it. Collected by the board sync from the `## Source issues` sections of review, red-team and errata comments; the data is in `errata/source-issues.json`.
 
-14935 mistakes recorded on the board: 8394 misprints, 3944 errors, 2096 gaps, 501 unparsed bullets.
+14946 mistakes recorded on the board: 8396 misprints, 3949 errors, 2099 gaps, 502 unparsed bullets.
 Errata jobs have read the cited sources of 60 roadmaps; in those of 2 they found no mistake.
 The explorer's register (to 2026-10-21) holds 15335 more, kept in `errata/explorer/`: 1525 awaiting review, 13582 confirmed, 228 rejected.
 
@@ -509,6 +509,7 @@ The explorer's register (to 2026-10-21) holds 15335 more, kept in `errata/explor
 - **Unparsed** (IntegralClosureOfIdealsAndReductionsPartII, #26548 at 1409d47, 2026-12-07): The remaining entries recorded in the first round (Theorem 6.8.3 (3) with Proposition 6.8.4, Corollary 10.2.4, Theorem 5.4.6 with Proposition 5.4.7, Corollaries 8.3.9 and 8.4.3, the proof of Theorem 11.3.1, Corollary 11.3.2) stand as recorded there; I did not reopen those passages.
 - **Unparsed** (IntegralClosureOfIdealsAndReductionsPartII, #26548 at 839e903, 2026-12-07): The remaining entries recorded in the earlier rounds (Propositions 5.2.4, 5.1.6, Theorem 10.4.2, Exercise 4.30, Theorem 6.8.3 (3) with Proposition 6.8.4, Corollary 10.2.4, Theorem 5.4.6 with Proposition 5.4.7, Corollaries 8.3.9 and 8.4.3, the proof of Theorem 11.3.1, Corollary 11.3.2) stand as recorded there; I did not reopen those passages.
 - **Unparsed** (IntegralClosureOfIdealsAndReductionsPartII, #26716 at fe5345d, 2026-12-07): Error** in huneke-swanson at Lemma B.4.6, p. 417: the source says a universally catenary local ring is equidimensional exactly when its associated graded ring is; only "ring equidimensional implies graded ring equidimensional" holds (plane with a tangent parabola: the graded ring has one minimal prime); affects a stated result.
+- **Unparsed** (DefectOfValuedFields, #26745 at 5db2460, 2026-12-07): Gap** in K16 at Theorem 3.10: the source says the five conditions are equivalent for every nontrivially valued field of characteristic `p`; the equivalence of 1) and 2) needs `K` henselian (the `w`-henselization of `𝔽_p(t)` valued by an independent `v` satisfies 2) and not 1)); affects a stated result.
 
 ## A
 
@@ -11499,11 +11500,14 @@ The explorer's register (to 2026-10-21) holds 15335 more, kept in `errata/explor
 
 - **Error** at Lemma 2.17 (1): the source says `z ∼_K y` gives equal sets `Λ(z, K) = Λ(y, K)` and equal distances; it should be assumed that `v(z − K) ⊆ vK`, since `z = √p`, `y = 0` over `ℚ` gives only an inclusion; affects a stated result. Found by DefectOfValuedFields (#26745 at d2d3be1, 2026-12-07, claude fable).
 - **Error** at Lemma 2.17(1): the source says `z ∼ y` gives equal left cut sets and equal distances of `z` and `y`; it should be assume all values `v(z − c)` lie in the value group of `K`; affects a stated result. Found by DefectOfValuedFields (#26562 at 8289fd8, 2026-12-07, claude fable).
+- **Error** at Lemma 2.17(1), printed page 18 of arXiv v1: the source says `z ∼_K y` gives equal lower cut sets and equal distances of `z` and `y`; it should be assume `v(z − K) ⊆ vK` (over the `p`-adic `ℚ`, `z = √p`, `y = 0` is a counterexample); affects a stated result. Found by DefectOfValuedFields (#26745 at 5db2460, 2026-12-07, claude fable).
 - **Misprint** at Lemma 2.25: the source says the source's scaling rule has the distance of `cz` on both sides; it should be have the distance of `z` on the right; affects nothing. Found by DefectOfValuedFields (#26562 at 8289fd8, 2026-12-07, claude fable).
+- **Misprint** at Lemma 2.25, second displayed line: the source says the distance of `cz` equals `vc` plus the distance of `cz`; it should be have the distance of `z` on the right; affects nothing. Found by DefectOfValuedFields (#26745 at 5db2460, 2026-12-07, claude fable).
 - **Misprint** at Lemma 2.25, second line: the source says `dist(cz, K) = vc + dist(cz, K)`; it should be `dist(cz, K) = vc + dist(z, K)`, for `c ≠ 0`; affects nothing. Found by DefectOfValuedFields (#26745 at d2d3be1, 2026-12-07, claude fable).
 - **Error** at Lemma 2.27 (arXiv v1): the source says a root has the value of `a` whenever that value is nonnegative; it should be this only for the root of positive value, the others having value zero; affects a stated result. Found by DefectOfValuedFields (#26562 at 8289fd8, 2026-12-07, claude fable).
 - **Error** at Lemma 2.27 (arXiv v1): the source says every root the value of `a` when that value is nonnegative; it should be one root has that value and the others value zero when it is positive; affects the proof. Found by DefectOfValuedFields (#26562 at adebe7c, 2026-12-07, claude fable).
 - **Error** at Lemma 2.27 (arXiv v1): the source says `va ≥ 0` gives `vϑ = va`; it should be that `vϑ > 0` gives `vϑ = va`, since for `va > 0` the other `p − 1` roots have value `0`; affects a stated result. Found by DefectOfValuedFields (#26745 at d2d3be1, 2026-12-07, claude fable).
+- **Error** at Lemma 2.27 (arXiv v1): the source says `va ≥ 0` gives `vϑ = va` for a root `ϑ`; it should be this for the one root of positive value, the other `p − 1` roots having value `0` when `va > 0`; affects a stated result; corrected in print at the author's corrected version of 24 February 2020. Found by DefectOfValuedFields (#26745 at 5db2460, 2026-12-07, claude fable).
 - **Error** at Lemma 2.27 (arXiv v1), as used in the proof of Proposition 4.4: the source says every root the value of `a` when that value is positive; it should be one root has that value and the others value zero; affects the proof. Found by DefectOfValuedFields (#26562 at ac3adc6, 2026-12-07, claude fable).
 - **Error** at Lemma 4.13: the source says being relatively algebraically closed in the maximal immediate extension passes to finite defectless extensions; it should be relatively separable-algebraically closed only; affects a stated result; corrected in print at K19c Lemma 3.1. Found by DefectOfValuedFields (#26745 at d2d3be1, 2026-12-07, claude fable).
 
@@ -11988,6 +11992,8 @@ The explorer's register (to 2026-10-21) holds 15335 more, kept in `errata/explor
 
 - **Error** at Proposition 2.16: the source says the source concludes equality of residue fields for a subfield separable-algebraically closed in a separably tame field; it should be assume the place nontrivial on the subfield, as its Proposition 2.14 does; affects a stated result. Found by DefectOfValuedFields (#26562 at b263675, 2026-12-07, claude fable).
 - **Error** at Proposition 2.16: the source says the residue fields of `K` and `L` are equal; it should be assume the place nontrivial on `K`, since trivially valued `𝔽_p(t) ⊂ 𝔽_p(t^{1/p})` satisfies the hypotheses with residue extension of degree `p`; affects a stated result. Found by DefectOfValuedFields (#26745 at d2d3be1, 2026-12-07, claude fable).
+- **Gap** at Proposition 2.16: the source says the residue fields of `K` and `L` coincide; it should be assume the place nontrivial on `K` (trivially valued `𝔽_p(t) ⊂ 𝔽_p(t^{1/p})` has distinct residue fields); affects a stated result. Found by DefectOfValuedFields (#26745 at 5db2460, 2026-12-07, claude fable).
+- **Error** at Theorem 1.6 (arXiv version, §1): the source says smooth uniformizability over the valuation ring of the base makes the residue field extension separable; it should be claim separability only for the function field extension; affects a stated result. Found by LocalUniformization (#26898 at d483be4, 2026-12-07, claude fable).
 
 ## KL16
 
@@ -12028,10 +12034,12 @@ The explorer's register (to 2026-10-21) holds 15335 more, kept in `errata/explor
 
 - **Misprint** at Lemma 2.10, last line of the proof: the source says the defect for `v` as first factor of the product; it should be the defect for the coarsening `w`; affects nothing. Found by DefectOfValuedFields (#26562 at 8289fd8, 2026-12-07, claude fable).
 - **Misprint** at Lemma 2.10, last line of the proof: the source says the product is `d(L|K, v) · d(Lw|Kw, w̄)`; it should be `d(L|K, w) · d(Lw|Kw, w̄)`; affects nothing. Found by DefectOfValuedFields (#26745 at d2d3be1, 2026-12-07, claude fable).
+- **Misprint** at Lemma 2.10, last line of the proof: the source says the product is `d(L|K, v)` times the residue defect; it should be `d(L|K, w)` times the residue defect; affects nothing. Found by DefectOfValuedFields (#26745 at 5db2460, 2026-12-07, claude fable).
 - **Error** at Lemma 2.3: the source says the valuation of the completion of `K` extends uniquely to its compositum with a finite extension `L`; it should be unique only among extensions inducing the given valuation on `L`; affects a stated result. Found by DefectOfValuedFields (#26562 at 8289fd8, 2026-12-07, claude fable).
 - **Error** at Lemma 2.3: the source says the valuation of the completion extends uniquely to its compositum with a finite extension; it should be unique among extensions inducing the given valuation on that extension; affects a stated result. Found by DefectOfValuedFields (#26562 at ac3adc6, 2026-12-07, claude fable).
 - **Gap** at Lemma 2.3: the source says the extension of the valuation from the completion to the compositum is unique; it should be unique among those restricting to the given valuation on `L` (it fails otherwise in height two); affects nothing. Found by DefectOfValuedFields (#26562 at 6cae705, 2026-12-07, claude fable).
 - **Error** at Lemma 2.3: the source says the valuation of the completion of `K` prolongs uniquely to its compositum with a finite `L`; it should be unique among prolongations restricting to the given valuation of `L`, since `ℚ((t))` with a height-two valuation and `L = K(√a)` has two; affects a stated result. Found by DefectOfValuedFields (#26745 at d2d3be1, 2026-12-07, claude fable).
+- **Error** at Lemma 2.3: the source says the valuation of the completion extends uniquely to `L.K^c` for every finite `L|K`; it should be uniquely among extensions restricting to the given valuation of `L` (two extensions exist for `ℚ((t))`, composite valuation, `L = K(√a)`); affects a stated result. Found by DefectOfValuedFields (#26745 at 5db2460, 2026-12-07, claude fable).
 - **Gap** at Theorem 1.5, item 2: the source says the quotient formula holds for every algebraic extension `L` containing `K′`; it should be for those `L` that are h-finite over `K`, as in its Lemma 2.22; affects a stated result. Found by DefectOfValuedFields (#26562 at 8289fd8, 2026-12-07, claude fable).
 
 ## knudsen2
@@ -12296,6 +12304,8 @@ The explorer's register (to 2026-10-21) holds 15335 more, kept in `errata/explor
 
 - **Error** at Lemma 2.2 (1): the source says `z ∼_K y` implies `v(z − K) = v(y − K)`, equal distances and `y ∼_K z`; it should be assume `v(z − K) ⊆ vK` (same example); affects a stated result. Found by DefectOfValuedFields (#26745 at d2d3be1, 2026-12-07, claude fable).
 - **Error** at Lemma 2.2(1): the source says `z ∼ y` gives `v(z − K) = v(y − K)`, equal distances and `y ∼ z`; it should be assume `v(z − K)` lies in the value group of `K`; affects a stated result. Found by DefectOfValuedFields (#26562 at 8289fd8, 2026-12-07, claude fable).
+- **Error** at Lemma 2.2(1), printed page 11: the source says `z ∼_K y` implies `v(z − K) = v(y − K)`, equal distances and `y ∼_K z`; it should be assume `v(z − K) ⊆ vK`, by the same counterexample; affects a stated result. Found by DefectOfValuedFields (#26745 at 5db2460, 2026-12-07, claude fable).
+- **Gap** at definition (2) of `Σ_σ`, printed page 3: the source says the set is formed over all `f ∈ L^×`; it should be exclude `σf = f`, which contributes the value `∞`; affects nothing. Found by DefectOfValuedFields (#26745 at 5db2460, 2026-12-07, claude fable).
 
 ## kraus-1997
 
@@ -15623,6 +15633,7 @@ The explorer's register (to 2026-10-21) holds 15335 more, kept in `errata/explor
 - **Error** at Theorem 4.14: the source says the equivalence with "all algebraic extensions defectless" for every henselian field; it should be assume a nontrivial valuation, trivially valued imperfect fields being counterexamples; affects a stated result. Found by DefectOfValuedFields (#26562 at adebe7c, 2026-12-07, claude fable).
 - **Error** at Theorem 4.14 and Theorem 1.2: the source says the equivalence with "all algebraic extensions defectless" holds for every henselian field; it should be assume a nontrivial valuation, since trivially valued imperfect fields are counterexamples; affects a stated result. Found by DefectOfValuedFields (#26562 at ac3adc6, 2026-12-07, claude fable).
 - **Error** at Theorem 4.14 and Theorem 1.2: the source says a henselian field is roughly tame exactly when all its algebraic extensions are defectless fields; it should be assume a nontrivial valuation, as Theorem 1.1 does: a trivially valued imperfect field of characteristic `p` is a counterexample; affects a stated result. Found by DefectOfValuedFields (#26745 at 5db2460, 2026-12-07, claude fable).
+- **Gap** at Theorems 1.2 and 4.14: the source says every henselian field is roughly tame exactly when all its algebraic extensions are defectless; it should be assume a nontrivial valuation (a trivially valued imperfect field of characteristic `p` is a counterexample); affects a stated result. Found by DefectOfValuedFields (#26745 at 5db2460, 2026-12-07, claude fable).
 
 ## Rubin
 
