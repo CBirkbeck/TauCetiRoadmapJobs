@@ -1,0 +1,16 @@
+{
+ "review": {
+  "status": "accepted",
+  "reviewer": "independent-review-PRREVIEW-SmoothBundlesConnections~18",
+  "head": "cdf5b6bb4fbb486c0a606cf253b5402c9068b021",
+  "pr": 4352,
+  "folder": "SmoothBundlesConnections",
+  "date": "2026-12-07",
+  "findings": 0,
+  "blocking": 0,
+  "corrections": 0,
+  "format_notes": 0,
+  "notes": "review of the change against main: 2 changed lines since 5bf1356. The only change is one word in the Downstream consumers paragraph of README.md (moment -> momentum). Checked: each clause of the changed sentence against HamiltonianReduction at this head (B1.1, B1.4, B3.1, B4.1, B4.2, B5.2 all cited there; its own term is 'curvature momentum map'); the sign computation of the curvature momentum map identity against B4.1 and B4.2; the layer record against the merge base (7 layers, none removed or retitled); Suggested.lean unchanged, worker's targeted build passed and was not rerun; dependency check 0 problems. The seeded sample lies in untouched, unaffected text and was not checked. The outside-folder check flagged Completed/AnalyticToricGeometry/README.md (same one-word rename, stated in the description): set aside and reported to the human reviewers, as is the naming decision itself.",
+  "text": "3765789137b58fcb"
+ }
+}
