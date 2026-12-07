@@ -1,0 +1,27 @@
+{
+ "review": {
+  "status": "accepted",
+  "reviewer": "independent-review-PRREVIEW-CongruencesOfTwistedThetaLifts~28",
+  "head": "0773b4c86c5a100d70cb42873b2c55054b4365bc",
+  "pr": 3533,
+  "folder": "ShortGRH/CongruencesOfTwistedThetaLifts",
+  "date": "2026-12-07",
+  "findings": 0,
+  "blocking": 0,
+  "corrections": 1,
+  "format_notes": 1,
+  "notes": "review of the change against main: 1587 changed lines since c5393aa. Checked: the README at the merge base against the head layer by layer and section by section (8 layers and all numbered sections kept; 9 headings and Layer 4 retitled with the same subject); the rewritten passages on Selmer groups of classes (1.1, 1.2 (1), 1.3 (3), 1.5, 3.1, 3.5-3.7, 4.1, 4.2, 4.4, 6.1, 6.2, 6.4, 6.5, 8.1-8.7) recomputed, with an adversarial table of 29 rows covering the 15 sampled targets and the 5 headlines; 38 supplier sections of 14 roadmaps resolved at this head or on main, 18 of them read; 4 library declarations opened at the pin; 3 cached sources opened (BellaicheChenevier2009, Urban2001, Minguez2008); the automatic checks all passed; dependency check 48 roadmaps, 213 edges, 0 problems; lake env lean on Suggested.lean ends with no output (docstring and empty namespace, no declaration to probe); no file changed outside the ShortGRH family; the description's paragraph on this roadmap agrees with the head. One small correction (the downstream-consumer list omits the uses of 3.1 (2) and 8.5 by SelmerBoundsForAnticyclotomicTwists 4.1 and 4.3) and one format note carried over. Not verifiable: [ShortProof], Darmon-Diamond-Taylor Theorem 2.19, Gras-Munnier and Chenevier-Harris are not in the sources cache; the description beyond the quoted text was not read.",
+  "text": "ccf954db49542ec1",
+  "carried": {
+   "from": "0773b4c86c5a100d70cb42873b2c55054b4365bc",
+   "head": "f1aa28d2621dad1ca506efbbeb688e002405aa00",
+   "findings": 1,
+   "lines": 3,
+   "folders": [
+    "ShortGRH/CongruencesOfTwistedThetaLifts"
+   ],
+   "corrections": true,
+   "onto": "24641b7042ee248413dc85960cd65d0fa6075363"
+  }
+ }
+}
