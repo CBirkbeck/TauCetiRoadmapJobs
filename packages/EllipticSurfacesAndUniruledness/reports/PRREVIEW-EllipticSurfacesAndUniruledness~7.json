@@ -1,0 +1,16 @@
+{
+ "review": {
+  "status": "accepted",
+  "reviewer": "independent-review-PRREVIEW-EllipticSurfacesAndUniruledness~7",
+  "head": "d0a23499c55e31b6e54ebf5381e0441029cdf20a",
+  "pr": 3789,
+  "folder": "EllipticSurfacesAndUniruledness",
+  "date": "2026-12-07",
+  "findings": 0,
+  "blocking": 0,
+  "corrections": 0,
+  "format_notes": 1,
+  "notes": "incremental re-review of 140 changed lines since 7dfb3cc: R01, R02, C01-C06 and N01-N04 of the previous review all repaired; changed passages (Summary, Convention 5, sections 0.4, 1.2, 1.5, 2.3, 2.4, 4.1, 4.2, Scope, supplier contracts, the new Lean theorem birationalOver_of_separablyUnirational and the two removed declarations) checked; citations of NeronModelsAndSemistableAbelianVarietiesPartII 6.1 and K3Surfaces Layer 0 Examples resolved on main; Mathlib Scheme.BirationalOver and Scheme.IsRationalOver opened at the pin; automatic checks all passed; dependency check 0 problems; Suggested.lean elaborates with 19 sorry warnings only; one-tactic probe closes nothing; pull request text agrees with the head. Hartshorne, Kollar and Zariski 1958 not readable legally.",
+  "text": "1be85f9ca8a2660d"
+ }
+}
