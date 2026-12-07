@@ -1,0 +1,16 @@
+{
+ "review": {
+  "status": "accepted",
+  "reviewer": "independent-review-PRREVIEW-GaloisActionOnEtaleCohomology~6",
+  "head": "4fb8d691186f1d399a58d4fd92accd5fe9a4a63e",
+  "pr": 4656,
+  "folder": "GaloisActionOnEtaleCohomology",
+  "date": "2026-12-07",
+  "findings": 0,
+  "blocking": 0,
+  "corrections": 0,
+  "format_notes": 1,
+  "notes": "incremental re-review of 10 changed lines since a7a9df2. Checked: the five changed README sentences against PadicPeriodRings §1.1 and §2.1 and AInfCohomology §AI.3.1 at this head (all resolve; the previous review's C01, C02 and N01 are repaired); scholze2013 Theorem 5.1 read at its locator (the only locator in a changed passage; no seeded-sample target lies in changed text); automatic checks all passed, none set aside; Suggested.lean elaborates with sorry as the only warning; dependency check 0 problems; pull request description states the change. One format note (line numbers in locators), not blocking.",
+  "text": "7020f9d2ab32d4e3"
+ }
+}
