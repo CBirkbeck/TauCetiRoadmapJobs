@@ -1,0 +1,28 @@
+{
+ "review": {
+  "status": "accepted",
+  "reviewer": "independent-review-PRREVIEW-SurfaceGroupCharacterVarieties~14",
+  "head": "3fc34e251a6f3d1aee6276922c349aa6775115df",
+  "pr": 3797,
+  "folder": "SurfaceGroupCharacterVarieties",
+  "date": "2026-12-07",
+  "findings": 0,
+  "blocking": 0,
+  "corrections": 1,
+  "format_notes": 1,
+  "notes": "incremental re-review of 0 changed lines since 3fc34e2. This round read the pull request's title and description against the head, sentence by sentence: one clause is contradicted (Cayley-Hamilton and its multilinear form are proved directly in sections 0.1 and 0.3, not cited from SchurWeyl), a small correction; the double-twist formulas use undefined symbols, a format note. The previous report had no finding. Adversarial rows computed for the statements the description quotes: the double-twist trace and commutation identities on two integer pairs for k = -3..5, the centralizer commutator trace at four (alpha, beta), the Chebyshev power formulas at n = -3..5. Supplier and consumer claims resolved at the open heads of SchurWeyl, GeometricTopologyPartII and TanglesLongKnotsAndSatellites and on main for NonabelianLevelStructures 5.1; the two Tau Ceti declarations opened at the pin. Automatic checks all passed; dependency check rerun with 0 problems, no UPWARD or CYCLE line; Suggested.lean elaborates with 32 sorry warnings and no error. No seeded-sample target changed, so no source locator was reopened.",
+  "text": "12fcd9a29861132c",
+  "carried": {
+   "from": "3fc34e251a6f3d1aee6276922c349aa6775115df",
+   "head": "3fc34e251a6f3d1aee6276922c349aa6775115df",
+   "findings": 1,
+   "lines": 0,
+   "folders": [],
+   "corrections": true
+  },
+  "rewrote": {
+   "from": "26a94808fa23b128",
+   "to": "12fcd9a29861132c"
+  }
+ }
+}
