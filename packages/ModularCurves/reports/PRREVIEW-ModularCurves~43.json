@@ -1,0 +1,16 @@
+{
+ "review": {
+  "status": "accepted",
+  "reviewer": "independent-review-PRREVIEW-ModularCurves~43",
+  "head": "1218a13878fadb4ff25ab4073eb996640a4be6af",
+  "pr": 4172,
+  "folder": "ModularCurves",
+  "date": "2026-12-07",
+  "findings": 0,
+  "blocking": 0,
+  "corrections": 3,
+  "format_notes": 2,
+  "notes": "review of the change against main: 151 changed lines since f141f54. Checked: every added, moved or rewritten passage (Layer 0 introduction, sections 0.2, 0.10, 10.1-10.5, consumer and scope lines) against the merge base, with an adversarial table of computed instances; the stated-needs graph at the merge base (cycles 0.2-0.3 and 10.1-10.2), at the head and merged into current main (no cycle); that every statement removed from 0.2 and 10.1 reappears in 0.10 and 10.5 (no id lost); the roadmaps citing the moved material; 18 library declarations at the pins. Seeded sample: only 10.2 falls in affected text, its Katz-Mazur locators not readable (Not verifiable). Dependency check 0 problems; Suggested.lean (unchanged) elaborates with sorry warnings only; the worker's automatic checks all passed. Three small corrections (a 0.2 sentence still reading as using the moved quotient; Tau Ceti fppf-quotient exactness to name in 0.10; the description's claim that no statement is added) and two format notes.",
+  "text": "9770ceebed777310"
+ }
+}
