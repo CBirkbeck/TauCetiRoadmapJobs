@@ -29,7 +29,7 @@ sha256 = "5dc1130494775fb4399ee37267022a574095db4f63a437684e42b35a5a43a935"
 licence_class = "operator-local"
 status = "certified"
 accessed = "2026-12-07"
-version_note = "The authors' errata list. The design follows its corrected proofs of Theorem 1.4.10 and of the Mori–Nagata theorem (with the added Exercise 4.30), its corrections of 5.1.6, 5.2.3, 6.8.7, 8.2.2, 8.5.7, 10.2.3, 10.2.5, and its removal of the Noetherian hypothesis from 6.8.7 and 10.1.6. The corrections the design makes to 5.2.4, 6.8.2-6.8.4, 10.2.2 (1), 10.3.5 and 10.4.3 are not recorded there."
+version_note = "The authors' errata list. The design follows its corrected proofs of Theorem 1.4.10 and of the Mori–Nagata theorem (with the added Exercise 4.30), its corrections of 5.1.6, 5.2.3, 6.8.7, 8.2.2, 8.5.7, 10.2.3, 10.2.5, and its removal of the Noetherian hypothesis from 6.8.7 and 10.1.6. The corrections the design makes to 5.2.4, 6.8.2-6.8.4, 10.2.2 (1), 10.3.5, 10.4.3, B.4.6 (only one direction holds) and the proof of B.4.7 are not recorded there."
 cited_for = ["Layer 6", "Layer 7", "Layer 8", "Layer 9", "Layer 10", "Layer 12"]
 
 [[source]]

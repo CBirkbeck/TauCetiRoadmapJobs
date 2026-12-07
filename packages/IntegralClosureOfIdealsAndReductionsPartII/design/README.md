@@ -203,8 +203,8 @@ If `R ⊆ S` is an integral extension (an injective integral ring map) and `I` i
 `(IS)‾ ∩ R = Ī` (HS Proposition 1.6.1). Route: persistence gives `⊇`. For `⊆`, an equation of `r` over
 `IS` involves finitely many elements, so one may replace `I` by a finitely generated `J ⊆ I` and `S`
 by a finitely generated, hence module-finite, `R`-subalgebra `T`; then `M = (J + (r))ⁿT` is a finitely
-generated `R`-module with `rM ⊆ JM`, and `aM = 0` forces `(ar)ⁿ = 0`, so §5.3 gives `r ∈ J̄`. *Needs:*
-§5.3; Mathlib `Algebra.IsIntegral`, `Algebra.finite_adjoin_of_finite_of_isIntegral`.
+generated `R`-module with `rM ⊆ JM`, and `aM = 0` forces `a·rⁿ = 0` (as `rⁿ ∈ M`), so §5.3 gives
+`r ∈ J̄`. *Needs:* §5.3; Mathlib `Algebra.IsIntegral`, `Algebra.finite_adjoin_of_finite_of_isIntegral`.
 
 **Checks.**
 
@@ -999,7 +999,7 @@ dimension inequality §8.1 (b) and (d). *Needs:* §§5.4, 5.5, 6.5, 8.1, 10.1; S
 
 A Noetherian local ring is *formally equidimensional* when its completion is equidimensional (HS
 Definition B.4.1; also called quasi-unmixed). Prove (HS Lemma B.4.2, Corollary B.4.3, Proposition
-B.4.4, Lemmas B.4.5, B.4.6, B.4.7, Theorem B.4.8):
+B.4.4, Lemmas B.4.5, B.4.6):
 
 - (a) if `R` is formally equidimensional, so is every `R/P`, `ht P + dim R/P = dim R` for every prime `P`,
   and `R` is catenary;
@@ -1007,13 +1007,13 @@ B.4.4, Lemmas B.4.5, B.4.6, B.4.7, Theorem B.4.8):
   `dim R/P = dim R` for every minimal prime `P`;
 - (c) if `R` is formally equidimensional and `x ∈ m` is part of a system of parameters, `R/xR` is
   formally equidimensional;
-- (d) a faithfully flat local map `R → S` of Noetherian local rings with `S` equidimensional and catenary
-  has `R` equidimensional;
-- (e) a universally catenary Noetherian local ring `(R, m)` is equidimensional exactly when `gr_m(R)` is;
-- (f) if `R` is locally formally equidimensional (every localization at a prime is formally
-  equidimensional), so is `R[X]`;
-- (g) a locally formally equidimensional Noetherian ring is universally catenary, and a locally formally
-  equidimensional Noetherian domain satisfies the dimension formula.
+- (d) a faithfully flat local map `R → S` of Noetherian local rings with `S` equidimensional has `R`
+  equidimensional (HS Lemma B.4.5 also assumes `S` catenary; the argument below does not use it);
+- (e) if a universally catenary Noetherian local ring `(R, m)` is equidimensional, so is `gr_m(R)` (HS
+  Lemma B.4.6 states an equivalence; the converse fails, see the Checks).
+
+Polynomial rings over locally formally equidimensional rings and the universal catenarity of such rings
+(HS Lemma B.4.7, Theorem B.4.8) need Ratliff's theorems and are stated in §12.5 (g), (h).
 
 DeformationAndDerivedPatchingAlgebra §3.13's *formally unmixed* rings (every associated prime of the
 completion, embedded ones included, has full dimension) are formally equidimensional: that section's API
@@ -1023,13 +1023,18 @@ second unmixedness predicate is defined here.
 Route. (a): `R̂/PR̂` is the completion of `R/P`; primes of `R̂` minimal over `PR̂` have height `ht P` (flat
 going down, Mathlib's `Ideal.height_eq_height_add_of_liesOver_of_hasGoingDown`), and `R̂` is catenary
 (complete local rings are universally catenary, SchemeAndStackFoundations §0.21); chains in `R` lift to
-`R̂`. (b), (c), (d): HS's arguments with the flat height formula. (e): the minimal primes of `gr_m(R)`
-correspond to primes of `R[mt, t⁻¹]` minimal over `t⁻¹`, and §8.2 (a), (b). (f): reduce to a complete local
-domain; for `Q = PR[X]` use (e) for `gr_{PR[X]}`, and for `Q = (P, y)` with `y` monic the completion
-`R[[y]][Z]/(f(Z) − y)` is a domain. (g): (f) and (a) give catenarity of every finite-type algebra, then
-§8.1 (a). *Needs:* §§8.1, 8.2; SchemeAndStackFoundations §§0.16, 0.21; DeformationAndDerivedPatchingAlgebra
-§3.13; Tau Ceti `AdicCompletion.faithfullyFlat_of_isLocalRing`, `Ideal.isNoetherianRing_adicCompletion`,
-`TauCeti.Excellence.IsUniversallyCatenary`; Mathlib `AdicCompletion`, `minimalPrimes`, `ringKrullDim`.
+`R̂`. (b), (c): HS's arguments with the flat height formula. (d): a minimal prime `p` of `R` lies under a
+prime `q` minimal over `pS`, which is a minimal prime of `S` (flat going down), so
+`dim S/pS = dim S/q = dim S`; the flat height formula for `R/p → S/pS` and for `R → S` gives
+`dim R/p = dim S − dim S/mS = dim R`. (e): a minimal prime of `gr_m(R) = R[mt, t⁻¹]/(t⁻¹)` comes from a
+prime `Q` of `R[mt, t⁻¹]` minimal over `t⁻¹`; for a minimal prime `q ⊆ Q`, `p = q ∩ R` is a minimal prime
+of `R`, and since the finitely generated `R`-algebra `R[mt, t⁻¹]` is catenary, §8.2 (a), (b) give
+`dim R[mt, t⁻¹]/Q = dim R/p`. This proves only the implication stated, since a minimal prime of `R` need
+not lie under any such `Q`. *Needs:* §8.2; SchemeAndStackFoundations §§0.16, 0.21;
+DeformationAndDerivedPatchingAlgebra §3.13; Tau Ceti `AdicCompletion.faithfullyFlat_of_isLocalRing`,
+`Ideal.isNoetherianRing_adicCompletion`, `TauCeti.Excellence.IsUniversallyCatenary`; Mathlib
+`AdicCompletion`, `minimalPrimes`, `ringKrullDim`,
+`Ideal.height_eq_height_add_of_liesOver_of_hasGoingDown`.
 
 **Checks.**
 
@@ -1041,6 +1046,13 @@ domain; for `Q = PR[X]` use (e) for `gr_{PR[X]}`, and for `Q = (P, y)` with `y` 
   (the embedded prime `m` has `dim R/m = 0 < 1`): the comparison is strict.
 - Every complete local domain, every regular local ring and every Cohen–Macaulay local ring is
   formally equidimensional.
+- The converse of (e) fails. Let `R = k[x, y, z]_{(x, y, z)}/(yz, z² − x²z)`, the plane `z = 0` with the
+  parabola `y = 0, z = x²` tangent to it. `R` is universally catenary, and its minimal primes `(z)` and
+  `(y, z − x²)` have quotients of dimensions `2` and `1`. The initial forms of `z·g` with `g ∈ (y, z − x²)`
+  generate `z·(y, z) = (yz, z²)`, so `gr_m(R) = k[x, y, z]/(yz, z²)`. Its only minimal prime is `(z)`,
+  so `gr_m(R)` is equidimensional of dimension `2` while `R` is not: the curve has become an embedded
+  component of the tangent cone. A count confirms this: `m²/m³` has basis `x², xy, y², xz` (as
+  `yz = 0` and `z² = x²z ∈ m³`), four elements, as in degree two of `k[x, y, z]/(yz, z²)`.
 
 ### Examples
 
@@ -1290,7 +1302,10 @@ Noetherian ring, exactly `n` when the ideal is proper, by Krull's height theorem
   satisfies the dimension formula (HS Theorem B.5.2);
 - (e) if `(R, m)` is formally equidimensional, so is the generic residue extension `R(X)` of §9.5;
 - (f) if `(R, m)` is formally equidimensional and `I` is any ideal, every minimal prime `P` of `gr_I(R)`
-  has `dim gr_I(R)/P = dim R` (HS Proposition 5.4.8).
+  has `dim gr_I(R)/P = dim R` (HS Proposition 5.4.8);
+- (g) if `R` is a locally formally equidimensional Noetherian ring, so is `R[X]` (HS Lemma B.4.7);
+- (h) a locally formally equidimensional Noetherian ring is universally catenary, and a locally formally
+  equidimensional Noetherian domain satisfies the dimension formula (HS Theorem B.4.8).
 
 Route. (a) (HS): localize at a prime minimal over `Jᵐ : r`, complete (base §1.6), pass to the quotients
 by minimal primes (§10.3 (a), base §1.5) and to the normalization of a complete local domain (finite,
@@ -1300,16 +1315,23 @@ condition `(S₂)` (normal Noetherian domains, SchemeAndStackFoundations §§0.1
 forces `α ∈ S̄` (HS Exercise 4.17; §10.2 (a)), and §6.5 reads `r ∈ (Jᵐ)‾`. The height statement follows by
 localizing at an associated prime. (b): if `R` is local and not formally equidimensional, choose a
 minimal prime `q` of `R̂` with `dim R̂/q < dim R` and elements `x₁, …, x_j` forming parameters both in `R` and
-modulo `q`; Lemma 5.4.4 makes `m` associated to `(Iⁿ)‾`. (c): (1) ⇒ (2) is §8.1 (a); (3) ⇒ (1) is §10.3
-(g); (2) ⇒ (3) by (b): a prime `q` associated to `(Iⁿ)‾`, `I` a parameter ideal, is the contraction of a
-height-one prime `Q` of the Krull domain `S′` of §6.5 (§10.2 (e), (b)), with `ht(Q ∩ S) = ht Q` by §10.1
-(f), and the dimension formula bounds `ht q ≤ ht I`; for the last clause, a localization of a finitely
-generated algebra over a universally catenary ring is universally catenary. (d): (c) applied to the
-localizations of the complete domains `R̂/q`, and descent of equidimensionality along the flat `R_P → (R̂_Q)^` (§10.3 (d)). (e): (d) and
-§10.3 (f), `R(X)` being a localization of `R[X]`. (f): reduce to a domain; by (d) `R[It, t⁻¹]` is catenary
-of dimension `dim R + 1` (§8.2), and minimal primes over `t⁻¹` have height one. *Needs:* §§5.5, 6.3, 6.5,
-8.1, 8.2, 9.5, 10.1–10.3; base §§1.5, 1.6; SchemeAndStackFoundations §§0.17, 0.20, 4.13; Tau Ceti
-`AdicCompletion.faithfullyFlat_of_isLocalRing`.
+modulo `q`; Lemma 5.4.4 makes `m` associated to `(Iⁿ)‾`. (c): (1) ⇒ (2) is §8.1 (a); (2) ⇒ (3) by (b): a
+prime `q` associated to `(Iⁿ)‾`, `I` a parameter ideal, is the contraction of a height-one prime `Q` of the
+Krull domain `S′` of §6.5 (§10.2 (e), (b)), with `ht(Q ∩ S) = ht Q` by §10.1 (f), and the dimension formula
+bounds `ht q ≤ ht I`; (3) ⇒ (1) is (h), whose proof uses only the first two implications; for the last
+clause, a localization of a finitely generated algebra over a universally catenary ring is universally
+catenary. (d): (c) applied to the localizations of the complete domains `R̂/q`, and descent of
+equidimensionality along the flat `R_P → (R̂_Q)^` (§10.3 (d)); then (h) and §8.1 (a). (e): (d) and (g),
+`R(X)` being a localization of `R[X]`. (f): reduce to a domain; by (d) `R[It, t⁻¹]` is catenary of
+dimension `dim R + 1` (§8.2), and minimal primes over `t⁻¹` have height one. (g): for a prime `Q` of
+`R[X]`, localize at `Q ∩ R`, complete (the completion of `R[X]_Q` is that of a localization of `R̂[X]`) and
+pass to the quotients by the minimal primes of the equidimensional `R̂` (§10.3 (b)), so that `R` is a
+complete local domain. Then `R` is universally catenary (SchemeAndStackFoundations §0.21), hence so is the
+Noetherian domain `R[X]`, and (1) ⇒ (2) ⇒ (3) of (c) makes it locally formally equidimensional. (HS argue
+the case `Q = (Q ∩ R)R[X]` through the converse of §10.3 (e), which fails.) (h): (g) and §10.3 (a) give
+catenarity of every finite-type algebra, then §8.1 (a). *Needs:* §§5.5, 6.3, 6.5, 8.1, 8.2, 9.5,
+10.1–10.3; base §§1.5, 1.6; SchemeAndStackFoundations §§0.16, 0.17, 0.20, 0.21, 4.13; Tau Ceti
+`AdicCompletion.faithfullyFlat_of_isLocalRing`, `TauCeti.Excellence.IsUniversallyCatenary`.
 
 **Checks.**
 
@@ -1483,8 +1505,8 @@ stabilization in (a). *Needs:* §§6.1, 6.3, 12.1, 12.2.
 ### Dependencies
 
 Layers 5–11; base §§1.5, 1.6; ClassicalAdicEtaleCohomology §5.3; SchemeAndStackFoundations §§0.16,
-0.17, 0.20, 4.13; Tau Ceti completion, Krull–Akizuki; Mathlib `IsDiscreteValuationRing`,
-`associatedPrimes`.
+0.17, 0.20, 0.21, 4.13; Tau Ceti completion, Krull–Akizuki, universally catenary rings; Mathlib
+`IsDiscreteValuationRing`, `associatedPrimes`.
 
 ## Layer 13: the multiplicity theorems of Rees and Böger
 

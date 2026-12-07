@@ -1221,16 +1221,15 @@
      "id": "10.3",
      "kind": "definition",
      "name": "IntegralClosureOfIdealsAndReductionsPartII.IsFormallyEquidimensional",
-     "statement": "A Noetherian local ring is formally equidimensional when R̂ is equidimensional. (a) quotients, ht P + dim R/P = dim R, catenary; (b) criterion via minimal primes; (c) R/xR for a parameter x; (d) flat descent of equidimensionality; (e) gr_m(R) equidimensional iff R, for universally catenary R; (f) R[X] locally formally equidimensional; (g) locally formally equidimensional implies universally catenary and the dimension formula. Formally unmixed implies formally equidimensional (DeformationAndDerivedPatchingAlgebra §3.13's API); the converse fails.",
+     "statement": "A Noetherian local ring is formally equidimensional when R̂ is equidimensional. (a) quotients, ht P + dim R/P = dim R, catenary; (b) criterion via minimal primes; (c) R/xR for a parameter x; (d) flat descent of equidimensionality, S equidimensional (catenarity not needed); (e) R equidimensional ⇒ gr_m(R) equidimensional, for universally catenary R (the converse fails). Polynomial extensions and universal catenarity of locally formally equidimensional rings are 12.5 (g), (h). Formally unmixed implies formally equidimensional (DeformationAndDerivedPatchingAlgebra §3.13's API); the converse fails.",
      "hypotheses": [
       "(R,m) Noetherian local"
      ],
      "locator": {
       "source": "huneke-swanson",
-      "where": "Definition B.4.1, Lemma B.4.2, Corollary B.4.3, Proposition B.4.4, Lemmas B.4.5–B.4.7, Theorem B.4.8"
+      "where": "Definition B.4.1, Lemma B.4.2, Corollary B.4.3, Proposition B.4.4, Lemmas B.4.5, B.4.6 (one direction)"
      },
      "prerequisites": [
-      "target:8.1",
       "target:8.2",
       "roadmap:SchemeAndStackFoundations §0.16",
       "roadmap:SchemeAndStackFoundations §0.21",
@@ -1238,7 +1237,8 @@
       "tauceti:AdicCompletion.faithfullyFlat_of_isLocalRing",
       "tauceti:Ideal.isNoetherianRing_adicCompletion",
       "tauceti:TauCeti.Excellence.IsUniversallyCatenary",
-      "mathlib:AdicCompletion"
+      "mathlib:AdicCompletion",
+      "mathlib:Ideal.height_eq_height_add_of_liesOver_of_hasGoingDown"
      ],
      "api": [
       {
@@ -1267,6 +1267,11 @@
        "name": "dual_numbers",
        "kind": "degenerate",
        "statement": "k[ε]/(ε²) both"
+      },
+      {
+       "name": "tangent_parabola",
+       "kind": "non-example",
+       "statement": "k[x,y,z]_(x,y,z)/(yz, z²−x²z): gr_m = k[x,y,z]/(yz, z²) equidimensional, R not (converse of (e) fails)"
       }
      ]
     }
@@ -1564,13 +1569,13 @@
      "id": "12.5",
      "kind": "theorem",
      "name": "IntegralClosureOfIdealsAndReductionsPartII.isLocallyFormallyEquidimensional_iff_isUniversallyCatenary",
-     "statement": "(a) Ratliff: colon equality for parameter ideals in locally formally equidimensional rings, associated primes of height n; (b) converse; (c) universally catenary ⇔ dimension formula ⇔ locally formally equidimensional for Noetherian domains, inherited by localizations of finitely generated algebras that are domains; (d) formally equidimensional local rings are locally so and universally catenary; (e) R(X) formally equidimensional; (f) minimal primes of gr_I(R) have full dimension.",
+     "statement": "(a) Ratliff: colon equality for parameter ideals in locally formally equidimensional rings, associated primes of height n; (b) converse; (c) universally catenary ⇔ dimension formula ⇔ locally formally equidimensional for Noetherian domains, inherited by localizations of finitely generated algebras that are domains; (d) formally equidimensional local rings are locally so and universally catenary; (e) R(X) formally equidimensional; (f) minimal primes of gr_I(R) have full dimension; (g) R[X] locally formally equidimensional when R is; (h) locally formally equidimensional implies universally catenary, and the dimension formula for domains.",
      "hypotheses": [
-      "R Noetherian; (c) a domain; (d)–(f) local formally equidimensional"
+      "R Noetherian; (c) a domain; (d)–(f) local formally equidimensional; (g), (h) locally formally equidimensional"
      ],
      "locator": {
       "source": "huneke-swanson",
-      "where": "Theorems 5.4.1, 5.4.5, Corollary 5.4.2, Lemma 5.4.4, Exercises 4.17, 5.15, Lemma B.3.4, Theorems B.5.1, B.5.2, Proposition 5.4.8"
+      "where": "Theorems 5.4.1, 5.4.5, Corollary 5.4.2, Lemma 5.4.4, Exercises 4.17, 5.15, Lemma B.3.4, Theorems B.5.1, B.5.2, Proposition 5.4.8, Lemma B.4.7 (another proof of its case Q = PR[X]), Theorem B.4.8"
      },
      "prerequisites": [
       "target:5.5",
@@ -1584,10 +1589,13 @@
       "target:10.3",
       "roadmap:IntegralClosureOfIdealsAndReductions §1.5",
       "roadmap:IntegralClosureOfIdealsAndReductions §1.6",
+      "roadmap:SchemeAndStackFoundations §0.16",
       "roadmap:SchemeAndStackFoundations §0.17",
       "roadmap:SchemeAndStackFoundations §0.20",
+      "roadmap:SchemeAndStackFoundations §0.21",
       "roadmap:SchemeAndStackFoundations §4.13",
-      "tauceti:AdicCompletion.faithfullyFlat_of_isLocalRing"
+      "tauceti:AdicCompletion.faithfullyFlat_of_isLocalRing",
+      "tauceti:TauCeti.Excellence.IsUniversallyCatenary"
      ],
      "api": [],
      "tests": [
