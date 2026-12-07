@@ -1,0 +1,16 @@
+{
+ "review": {
+  "status": "accepted",
+  "reviewer": "independent-review-PRREVIEW-BlockDesignAnalysisAndOptimality~1",
+  "head": "bb100d8dcc3b47e633dfce9a1fbcb567e38d4c5a",
+  "pr": 4382,
+  "folder": "BlockDesignAnalysisAndOptimality",
+  "date": "2026-12-07",
+  "findings": 0,
+  "blocking": 0,
+  "corrections": 2,
+  "format_notes": 4,
+  "notes": "Full review. All 12 sampled targets (1.1-1.5, 2.1-2.3, 3.1-3.4) recomputed: every Check and example value verified with exact rational arithmetic, degenerate cases (empty types, v=1, k=0,1, no blocks, signed entries) by hand. Bailey-Cameron (arXiv:1111.3768v1) read at all 9 cited locators; the Shalabh notes and Oehlert's book could not be fetched legally (5 locators not verifiable, recorded in the missing-texts request). 15 Mathlib and 1 Tau Ceti declarations opened at the pins; supplier citations resolved on main and at the open head of TwoWayAnovaAndBalancedDesigns. Automatic checks all passed; dependency check 0 problems; Suggested.lean elaborates with sorry as the only warning; one-tactic probe closes none of the 12 theorems.",
+  "text": "0dd528685bc0b0f1"
+ }
+}

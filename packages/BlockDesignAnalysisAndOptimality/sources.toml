@@ -1,0 +1,20 @@
+schema = "tauceti-roadmap-sources/v1"
+roadmap = "BlockDesignAnalysisAndOptimality"
+
+[[source]]
+id = "BaileyCameron2013"
+authors = "R. A. Bailey, Peter J. Cameron"
+title = "Using graphs to find the best block designs"
+year = 2011
+arxiv = "1111.3768v1"
+locator_scheme = "theorem"
+locator = "Theorem 1"
+url = "https://arxiv.org/abs/1111.3768v1"
+fetched_from = "https://arxiv.org/pdf/1111.3768v1"
+fetched_at = "2026-12-07T12:55:54Z"
+sha256 = "5c033b2003e63ad1eddc1d026cc1185a2fbafa7c65cc110e441094def64cea11"
+licence_class = "open-repository"
+status = "certified"
+accessed = "2026-12-07"
+version_note = "arXiv v1"
+cited_for = ["1.2"]
