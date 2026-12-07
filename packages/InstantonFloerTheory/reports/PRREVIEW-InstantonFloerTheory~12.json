@@ -1,0 +1,16 @@
+{
+ "review": {
+  "status": "accepted",
+  "reviewer": "independent-review-PRREVIEW-InstantonFloerTheory~12",
+  "head": "cdf5b6bb4fbb486c0a606cf253b5402c9068b021",
+  "pr": 4352,
+  "folder": "InstantonFloerTheory",
+  "date": "2026-12-07",
+  "findings": 0,
+  "blocking": 0,
+  "corrections": 1,
+  "format_notes": 0,
+  "notes": "review of the change against main: 2 changed lines since 5bf1356. Checked: the one changed sentence of section 9.4 (moment map to momentum map), computed against the supplier's momentum-map convention and the section 9.3 form normalisation; the three source locators of section 9.4 (dfl07032 Theorem 1, Proposition 2.27, Definition 2.37) with printed pages, the only seeded-sample section the change touches; the README at the merge base against the head (11 layers, no id or item removed); the dependency check (0 problems); elaboration of Suggested.lean (clean, no declarations); the pull request text against the head. The automatic check on changes outside the folder flagged Completed/AnalyticToricGeometry/README.md: a one-word rename, recorded as a small correction and put to the human reviewers.",
+  "text": "3765789137b58fcb"
+ }
+}
