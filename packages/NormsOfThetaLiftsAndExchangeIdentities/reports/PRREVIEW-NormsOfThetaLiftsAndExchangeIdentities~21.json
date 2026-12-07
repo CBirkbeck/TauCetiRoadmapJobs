@@ -1,0 +1,16 @@
+{
+ "review": {
+  "status": "accepted",
+  "reviewer": "independent-review-PRREVIEW-NormsOfThetaLiftsAndExchangeIdentities~21",
+  "head": "803f4cc6e124c8af00f8f2d700d3b9bd89753341",
+  "pr": 3533,
+  "folder": "ShortGRH/NormsOfThetaLiftsAndExchangeIdentities",
+  "date": "2026-12-07",
+  "findings": 0,
+  "blocking": 0,
+  "corrections": 0,
+  "format_notes": 2,
+  "notes": "incremental re-review of 23 changed lines since 619b15a: the citation of IdelicReciprocityCountsAndCyclotomicClassGroups §7.1 (b), (d) in 6.1 (a), its Needs line, the scope list and the supplier contract was checked against that section at this head (same group, finiteness, characters; no cycle); the earlier small corrections C01 and C02 are repaired, the format notes N01 and N02 are carried; the title and description were read against the head and the merge base, nothing contradicted (the description is cut in its last section); no seeded-sample target falls in the change; automatic checks all passed; depcheck 0 problems; Suggested.lean elaborates with no message.",
+  "text": "044e38096c2dc2d1"
+ }
+}
