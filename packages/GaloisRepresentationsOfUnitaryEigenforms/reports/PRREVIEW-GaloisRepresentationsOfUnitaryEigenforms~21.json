@@ -1,0 +1,27 @@
+{
+ "review": {
+  "status": "accepted",
+  "reviewer": "independent-review-PRREVIEW-GaloisRepresentationsOfUnitaryEigenforms~21",
+  "head": "619b15aa77493146306c29612be439783245ee4a",
+  "pr": 3533,
+  "folder": "ShortGRH/GaloisRepresentationsOfUnitaryEigenforms",
+  "date": "2026-12-07",
+  "findings": 0,
+  "blocking": 0,
+  "corrections": 1,
+  "format_notes": 1,
+  "notes": "review of the change against main: 313 changed lines since c5393aa. The folder is unchanged since the previous review's head; every changed passage reread and recomputed (Conventions semisimplicity, 2.1 (f), (g), 10.1, 8.4 tame exponent, the In standard terms paragraphs, the route of 10.4); citations of CrystallineRepresentationsAndKisinModules resolved at this head, where its Layer 7 is restored; 8 library declarations opened at the pins; record against the merge base kept; automatic checks all passed; depcheck 0 problems; Suggested.lean elaborates with no message. Seeded targets outside the change not verifiable (no source text held).",
+  "text": "47bb119f6e6f6262",
+  "carried": {
+   "from": "619b15aa77493146306c29612be439783245ee4a",
+   "head": "7341d86745a630ae890228e0fb99072c08cd1a9e",
+   "findings": 1,
+   "lines": 6,
+   "folders": [
+    "ShortGRH/GaloisRepresentationsOfUnitaryEigenforms"
+   ],
+   "corrections": true,
+   "onto": "f089a4f4c0479304da9f6723a90248759f659b12"
+  }
+ }
+}
