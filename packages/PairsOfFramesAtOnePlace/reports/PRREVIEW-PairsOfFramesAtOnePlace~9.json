@@ -1,0 +1,16 @@
+{
+ "review": {
+  "status": "accepted",
+  "reviewer": "independent-review-PRREVIEW-PairsOfFramesAtOnePlace~9",
+  "head": "619b15aa77493146306c29612be439783245ee4a",
+  "pr": 3533,
+  "folder": "ShortGRH/PairsOfFramesAtOnePlace",
+  "date": "2026-12-07",
+  "findings": 0,
+  "blocking": 0,
+  "corrections": 0,
+  "format_notes": 0,
+  "notes": "review of the change against main: 166 changed lines since c5393aa. Checked that the head repairs the previous review's R01 (overview qualifiers), C01 (big cell as a product) and N01 (section list in the overview): all repaired. Recomputed every added 'In standard terms' paragraph, the reworded 2.1 (a) and the Layer 8 sentence on the lowest K-type against the cited sections of GanGrossPrasadUnitaryGroups, HolomorphicDiscreteSeriesOfUnitaryGroups, HermitianFormsAndLattices, BesselPoincareSeriesAndGramBounds, AutomorphicFormsOnReductiveGroups, AnalyticNumberTheoryPartII and Mathlib's distribHaarChar at the pin; adversarial table of 20 rows with computed values. Sample targets falling in changed text (1.2, 2.3, 3.2, 3.3, 3.4, 5.1, 6.2, 8.1, 8.6) checked; the [ShortProof] pointers could not be opened (no licence class for the host) and are listed as not verifiable and for the human reviewers. Automatic checks all passed; dependency check 0 problems; Suggested.lean elaborates with no message and is unchanged; no layer, heading or lettered statement removed against the merge base.",
+  "text": "65cbcd916947e26f"
+ }
+}
