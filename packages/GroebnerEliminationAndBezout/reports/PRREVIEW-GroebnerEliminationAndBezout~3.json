@@ -1,0 +1,16 @@
+{
+ "review": {
+  "status": "accepted",
+  "reviewer": "independent-review-PRREVIEW-GroebnerEliminationAndBezout~3",
+  "head": "f527066f06bdfd4dcf53a1e391496c0159605554",
+  "pr": 4774,
+  "folder": "GroebnerEliminationAndBezout",
+  "date": "2026-12-08",
+  "findings": 0,
+  "blocking": 0,
+  "corrections": 0,
+  "format_notes": 0,
+  "notes": "incremental re-review of 46 changed lines since 2150d22: the previous C01, C02 and N01 are repaired; each changed Check (2.1, 2.2, 4.4, 5.3, 6.3, 6.4) recomputed, including characteristics 2 and 3 and the field of two elements; the new Fulton sentence checked against the text (Chapter 2 opening, printed p. 17); Suggested.lean unchanged and elaborates with 21 sorry warnings only; dependency check 0 problems; automatic checks all passed; no change outside the folder; pull request text still describes the head. Cox-Little-O'Shea IVA and three other texts remain unreadable (paywalled).",
+  "text": "724d5ca7900334e8"
+ }
+}
