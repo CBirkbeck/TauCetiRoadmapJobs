@@ -1,0 +1,16 @@
+{
+ "review": {
+  "status": "needs_changes",
+  "reviewer": "independent-review-PRREVIEW-EnrichedHomotopyTheory~1",
+  "head": "0d9117c6f51d7b813c605d1dd5d9b98fe4e33df0",
+  "pr": 4666,
+  "folder": "ModelCategoryTheory/EnrichedHomotopyTheory",
+  "date": "2026-12-08",
+  "findings": 6,
+  "blocking": 6,
+  "corrections": 6,
+  "format_notes": 2,
+  "notes": "Full review. All 14 sampled subsections checked against the texts: Muro (arXiv v4), Berger-Moerdijk (arXiv v3), HTT (author's PDF of 9 April 2017), Guillou-May (arXiv v4), Bergner (arXiv v2); Dwyer-Kan 1980 and Schwede-Shipley 2000 not readable (cited by locator only). Findings: 4.1.2 isomorphism lifting unsupported at its generality; 4.4.1 isomorphism is only a weak equivalence (computed on C=[1]); 2.1.1 product preservation fails for infinite products of simplicial categories (computed); four cited Tau Ceti declarations absent at the pinned Tau Ceti 2fd255d; GeneralizedCohomology 2.11 on main owns the simplicial case uncited; DGAInfinity does not own the dg and spectral model structures. Dependency check: no UPWARD line; three cycle reports set aside as false positives (family treated as one roadmap; folder names shared with #2269). Suggested.lean elaborates with no warning and declares nothing, so no one-tactic probe or signature comparison applied. All 37 cross-roadmap section citations resolve at the open heads.",
+  "text": "52261c95ec81c506"
+ }
+}

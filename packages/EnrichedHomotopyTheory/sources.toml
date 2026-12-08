@@ -1,0 +1,91 @@
+schema = "tauceti-roadmap-sources/v1"
+roadmap = "EnrichedHomotopyTheory"
+
+[[source]]
+id = "Muro"
+authors = "Fernando Muro"
+title = "Dwyer-Kan homotopy theory of enriched categories"
+year = 2012
+venue = "J Topology (2015) 8 (2): 377-413"
+doi = "10.1112/jtopol/jtu029"
+arxiv = "1201.1575v4"
+locator_scheme = "theorem"
+locator = "Theorem 1.1"
+url = "https://arxiv.org/abs/1201.1575v4"
+fetched_from = "https://arxiv.org/pdf/1201.1575v4"
+fetched_at = "2026-12-08T01:43:02Z"
+sha256 = "10e9b018cbc39d764be964c181e384e2f7951d4480d2022fd69122f2649c1038"
+licence_class = "open-repository"
+status = "certified"
+accessed = "2026-12-08"
+version_note = "arXiv v4"
+cited_for = ["3.2"]
+
+[[source]]
+id = "BergerMoerdijk"
+authors = "Clemens Berger, Ieke Moerdijk"
+title = "On the homotopy theory of enriched categories"
+year = 2012
+venue = "Quart. J. Math. 64 (2013), 805-846"
+doi = "10.1093/qmath/hat023"
+arxiv = "1201.2134v3"
+locator_scheme = "theorem"
+locator = "Theorem 1.10"
+url = "https://arxiv.org/abs/1201.2134v3"
+fetched_from = "https://arxiv.org/pdf/1201.2134v3"
+fetched_at = "2026-12-08T01:43:09Z"
+sha256 = "33edad6ad49a66ffd07b824ac922d5776270f6575133f378b92f6bf908110e80"
+licence_class = "open-repository"
+status = "certified"
+accessed = "2026-12-08"
+version_note = "arXiv v3"
+cited_for = ["4.2"]
+
+[[source]]
+id = "GuillouMay"
+authors = "Bertrand Guillou, J. P. May"
+title = "Enriched model categories and presheaf categories"
+year = 2011
+arxiv = "1110.3567v4"
+locator_scheme = "theorem"
+locator = "Theorem 4.32"
+url = "https://arxiv.org/abs/1110.3567v4"
+fetched_from = "https://arxiv.org/pdf/1110.3567v4"
+fetched_at = "2026-12-08T01:43:15Z"
+sha256 = "fd8c5f50261323dc52799745c5ac68556fb502b861a8a555e9f4c631586a696a"
+licence_class = "open-repository"
+status = "certified"
+accessed = "2026-12-08"
+version_note = "arXiv v4"
+cited_for = ["5.1"]
+
+[[source]]
+id = "Bergner"
+authors = "Julia E. Bergner"
+title = "A model category structure on the category of simplicial categories"
+year = 2004
+arxiv = "math/0406507v2"
+locator_scheme = "theorem"
+locator = "Theorem 1.1"
+url = "https://arxiv.org/abs/math/0406507v2"
+fetched_from = "https://arxiv.org/pdf/math/0406507v2"
+fetched_at = "2026-12-08T01:43:20Z"
+sha256 = "58a705b17c4168e8cd10119655501c31108a40202300c198ff04bcdb3a996ea3"
+licence_class = "open-repository"
+status = "certified"
+accessed = "2026-12-08"
+version_note = "arXiv v2"
+cited_for = ["4.4"]
+
+[[source]]
+id = "HTT"
+locator_scheme = "theorem"
+locator = "Proposition A.3.2.4"
+url = "https://www.math.ias.edu/~lurie/papers/HTT.pdf"
+fetched_from = "https://www.math.ias.edu/~lurie/papers/HTT.pdf"
+fetched_at = "2026-12-08T01:43:54Z"
+sha256 = "58855f3a0ad6d9c470ded74a38938b9468927592e9ae1209bab6a068e67ede6e"
+licence_class = "author-page"
+status = "certified"
+accessed = "2026-12-08"
+cited_for = ["3.2"]
