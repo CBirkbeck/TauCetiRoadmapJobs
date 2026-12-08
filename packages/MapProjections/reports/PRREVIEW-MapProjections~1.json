@@ -1,0 +1,16 @@
+{
+ "review": {
+  "status": "accepted",
+  "reviewer": "independent-review-PRREVIEW-MapProjections~1",
+  "head": "2469f047ea6e79b1b92c44215fbd50896e15722c",
+  "pr": 4673,
+  "folder": "MapProjections",
+  "date": "2026-12-08",
+  "findings": 0,
+  "blocking": 0,
+  "corrections": 1,
+  "format_notes": 2,
+  "notes": "Full review. All ten sampled targets (1.1-4.3) recomputed by hand with degenerate cases, Checks and Examples; adversarial table in the report. Sources read at their locators: Miyachi-Ohshika-Papadopoulos arXiv:2503.22694v2 section 2, Kloeckner arXiv:1403.4197v1 Lemma 3.1 and Theorem 3.2, Petrunin arXiv:2608.20265v2 section 1; Snyder (USGS PP 1395, 8 of 16 locators) could not be fetched through the sources service and is listed as not verifiable and flagged to the human reviewers. 12 Tau Ceti and 30 Mathlib declarations opened at the pins. Suggested.lean elaborates with sorry as the only warning; one-tactic probe closes none of the ten theorems; elaborated signatures agree with the README; the Tau Ceti area formula was instantiated at the Lambert azimuthal map in a test statement. Dependency check: 0 problems, no UPWARD or CYCLE. Automatic checks all passed; none set aside. No overlap with roadmaps on main or open heads (TotalCurvatureAndFaryMilnor, GeometricMeasureTheory, RiemannianGeometry/Surfaces read). One small correction (attribution of 1.2 to Euler unsupported at the cited locator), two format notes.",
+  "text": "44aff956485c995d"
+ }
+}
