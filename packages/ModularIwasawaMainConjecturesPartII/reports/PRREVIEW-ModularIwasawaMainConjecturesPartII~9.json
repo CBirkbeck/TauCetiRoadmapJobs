@@ -1,0 +1,16 @@
+{
+ "review": {
+  "status": "accepted",
+  "reviewer": "independent-review-PRREVIEW-ModularIwasawaMainConjecturesPartII~9",
+  "head": "651443e5d5902f9fa04f14ce7a16ba96efe6b753",
+  "pr": 4800,
+  "folder": "ModularIwasawaMainConjecturesPartII",
+  "date": "2026-12-08",
+  "findings": 0,
+  "blocking": 0,
+  "corrections": 3,
+  "format_notes": 1,
+  "notes": "review of the change against main: 2 changed lines since 77d86a9. Checked: the added paragraph of §0.1 against IntegralIwasawaTheory §§0.2a, 0.2b, 2.7a at this head (rank two recomputed on Q, Q(i) at p = 2 and 5; layer degrees against JLK §4.1); the three source locators of §0.1 (sampled target in the changed section) against BT, Kato, JLK; merge-base README against head (9 layers, none removed or retitled); dependency check 0 problems; automatic checks all passed; Suggested.lean elaborates, no declarations. Three small corrections (new supplier missing from the Needs line and contracts; anticyclotomic specialization named as a target but absent; description sentence out of date) and one format note.",
+  "text": "3ca7a5b07e4aabc4"
+ }
+}
