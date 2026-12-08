@@ -1,0 +1,16 @@
+{
+ "review": {
+  "status": "needs_changes",
+  "reviewer": "independent-review-PRREVIEW-BousfieldLocalization~2",
+  "head": "739db02710582fa94087e21d150c4b0f0bdb8ab2",
+  "pr": 4667,
+  "folder": "ModelCategoryTheory/BousfieldLocalization",
+  "date": "2026-12-08",
+  "findings": 8,
+  "blocking": 8,
+  "corrections": 5,
+  "format_notes": 2,
+  "notes": "incremental re-review of 0 changed lines since d0bfb5b. The folder is unchanged, so each of R01-R08 was checked against the text at this head and none is repaired; C01-C05 and N01-N02 are carried. Reread: Dugger II Prop. 4.7 and section 6.1, HTT Prop. A.3.7.9, Part KanQuillen 5.1.2, Part AccessibleLimits 6.2.1 (the only sibling changed; the cited section is kept), EnrichedLocalization Layer 3 at the head of #2269. Pin probe: SSet.IsWeakHomotopyEquivalence is an unknown constant; the repair with the pinned Kan-Quillen instance elaborates. Suggested.lean elaborates with sorry the only warning. Dependency check: three cycle lines through the family index, set aside as false positives; no UPWARD line. The import of another roadmap's module is a format note.",
+  "text": "e3fbecb591239905"
+ }
+}
