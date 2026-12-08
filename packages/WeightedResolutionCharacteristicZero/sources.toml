@@ -1,0 +1,242 @@
+schema = "tauceti-roadmap-sources/v1"
+roadmap = "WeightedResolutionCharacteristicZero"
+
+[[source]]
+id = "abramovich-temkin-wlodarczyk2024"
+authors = "Dan Abramovich, Michael Temkin, Jarosław Włodarczyk"
+title = "Functorial embedded resolution via weighted blowings up"
+year = 2024
+venue = "Algebra & Number Theory 18 (2024), no. 8, 1557–1587"
+doi = "10.2140/ant.2024.18.1557"
+locator_scheme = "theorem"
+locator = "Definition 1.2.1, Theorem 1.2.2, Corollary 1.2.3, Theorem 1.2.5, Definition 4.1.1, Theorem 4.3.1, Definition 5.1.1, Theorem 5.1.3, Theorem 5.3.1, Corollary 5.3.3, Theorem 6.1.1, Theorem 6.2.1, Theorem 6.3.1, Theorem 8.1.1, Theorem 8.1.3"
+fetched_at = "2026-12-08T05:35:43Z"
+sha256 = "c78a2d0bed38dc17ea34e57e98f139140c451615c6db7b9a6d7bc32ede0074d2"
+licence_class = "operator-local"
+status = "certified"
+accessed = "2026-12-08"
+version_note = "published journal text (MSP, open access), cited in the journal numbering; the arXiv version 1906.07106v3 numbers its statements differently and is not used. Definition 5.1.1 (2) prints the denominator of a_i as a product of factorials b_j!; the recursion printed after the definition, the example of §7.1 (a_2 = 180/4!), Quek's Definition 6.2 and Temkin 2023 §6.4.18 use (b_j − 1)!, which is the form used here. In Theorem 1.2.2 (3) the last base change is printed over Y_1 and is read over Y′."
+cited_for = ["Layer 0: lexicographic order of invariants, shorter sequences larger (§1.2; §5.1 after Remark 5.1.2), the well-ordered sets of values (§5.1)", "Layer 1: saturated coefficient algebra and ideal, smooth pullback (Definition 4.1.1 and §4.1), maximal contact (§4.2), homogeneity (Theorem 4.3.1), formal decomposition (Proposition 4.4.1, Corollary 4.4.2)", "Layer 2: admissibility, weak transform (Definition 2.4.1 (2), §5.2, Definition 5.2.2, Lemmas 5.2.6–5.2.9)", "Layer 3: invariant and centre at a point (Definition 5.1.1, Theorem 5.1.3, Remark 5.1.4, Theorem 5.3.1, Corollary 5.3.3, Theorem 1.2.5), maximal admissible centre (Theorem 6.1.1, Definition 6.1.2), smooth points (§6.3, last paragraph)", "Layer 4: the invariant drops (Theorem 6.2.1), principalization (§6.3, Theorem 6.3.1), exceptional loci (§8.3)", "Layer 5: DM pairs, one step, weighted resolution (Definition 1.2.1, Theorem 1.2.2, Corollary 1.2.3, Remark 1.2.4), re-embedding and non-embedded resolution (§8.1, Theorem 8.1.1), stabilisers (§8.2)", "Layer 6 and named items: coarse resolution (Theorem 8.1.3, named), destackification (§1.6), concurrent work (§1.7, Acknowledgements)"]
+
+[[source]]
+id = "quek2022"
+authors = "Ming Hao Quek"
+title = "Logarithmic resolution via weighted toroidal blow-ups"
+year = 2022
+venue = "Algebraic Geometry 9 (2022), no. 3, 311–363"
+doi = "10.14231/AG-2022-010"
+arxiv = "2005.05939v7"
+locator_scheme = "theorem"
+locator = "Definition 3.1, Lemma 3.2, Definition 3.6, Lemma 3.7, Proposition 4.4, Theorem 5.1, Lemma 5.4, Corollary 5.5, Definition 6.2, Corollary 6.8, Theorem B.10, Definition B.11"
+fetched_at = "2026-12-08T05:36:13Z"
+sha256 = "9656d9318cf3fd2beaf0828a018e2c864ace98e641e009bb2b72e04ec2f088bd"
+licence_class = "operator-local"
+status = "certified"
+accessed = "2026-12-08"
+version_note = "published text (open access), cited in the published numbering (Definition 6.2, Lemma 5.4, …); arXiv v7 prints the same statements as Definition (6.2), Lemma (5.4), …. Statements are used for the trivial logarithmic structure; §2 takes a k-variety to be integral, separated and of finite type."
+cited_for = ["Layers 1–3, for the trivial logarithmic structure: centres and their invariants (Definition 3.1, Lemma 3.2), admissibility (Definition 3.6, Lemma 3.7), the admissibility criterion through the blow-up (Proposition 4.4), invariance of maximal contact for MC-invariant ideals (Theorem 5.1), coefficient algebras (Lemma 5.4, Corollary 5.5), the invariant (Definition 6.2), Corollary 6.8, parameters and smooth charts (§4.4, Theorem B.10), differential operators (Definition B.11)", "Layer 5: re-embedding principle (Lemma 1.3)", "named: logarithmic resolution (§§3–7, Theorems 1.1, 1.2, 1.4, 1.5, 7.1, 7.2)"]
+
+[[source]]
+id = "abramovich-quek2024"
+authors = "Dan Abramovich, Ming Hao Quek"
+title = "Logarithmic resolution via multi-weighted blow-ups"
+year = 2024
+venue = "Épijournal de Géométrie Algébrique 8 (2024), Article No. 15"
+arxiv = "2112.06361"
+locator_scheme = "theorem"
+locator = "Theorems A, B, C, D, 5.8–5.11, Lemma 5.13, Remark 5.14"
+fetched_at = "2026-12-08T05:36:15Z"
+sha256 = "c1d8503aa9999e68cd24ba344b14a37b469152313406c676af1d1bf364f226d0"
+licence_class = "operator-local"
+status = "certified"
+accessed = "2026-12-08"
+version_note = "published text (journal typesetting); named by locator only"
+cited_for = ["named only: logarithmic resolution by multi-weighted blow-ups on toroidal Artin stacks (Theorems A–D, §5.2, Theorems 5.8–5.11, §5.4)"]
+
+[[source]]
+id = "mcquillan2020"
+authors = "Michael McQuillan"
+title = "Very functorial, very fast, and very easy resolution of singularities"
+year = 2020
+venue = "Geometric and Functional Analysis 30 (2020), no. 3, 858–909"
+doi = "10.1007/s00039-020-00523-x"
+arxiv = "1906.06745v1"
+locator_scheme = "theorem"
+locator = "I.a, I.f, III.a, V.r, VI.l, VI.m, VII.a, VII.g, VII.h (arXiv v1)"
+fetched_at = "2026-12-08T05:36:17Z"
+sha256 = "a5d9064e417b6f265866b290130518bdaf06b586cf26a763552b09c467869d3b"
+licence_class = "operator-local"
+status = "certified"
+accessed = "2026-12-08"
+version_note = "text read: arXiv v1 (2019, with the collaboration of G. Marzo, titled Very fast, very functorial, and very easy resolution of singularities); the journal version (Springer) is paywalled and was not opened, and its numbering is not compared. Named by locator only."
+cited_for = ["named only: weighted resolution of reduced excellent Deligne–Mumford champs of characteristic zero and principalization on regular ones (I.a, I.f, VI.l, VI.m, VII.g, VII.h), its invariants (III.a, V.r, VII.a)"]
+
+[[source]]
+id = "temkin2023"
+authors = "Michael Temkin"
+title = "Relative and logarithmic resolution of singularities"
+year = 2023
+venue = "New techniques in resolution of singularities, Oberwolfach Seminars 50, Birkhäuser, 2023, 139–218"
+arxiv = "2303.00407v1"
+locator_scheme = "section"
+locator = "§§6.4.1–6.4.2, Example 6.4.17, §6.4.18, §6.5, §7.2.2, §7.3"
+fetched_at = "2026-12-08T05:36:19Z"
+sha256 = "d51697203537ceb92722eba468851f27e1ef219e66fe06b8f6bfd2010acca8da"
+licence_class = "operator-local"
+status = "certified"
+accessed = "2026-12-08"
+version_note = "arXiv v1 read; the book chapter was not opened. An exposition without proofs: cited for terminology, the corrected normalisation and examples, not as the source of a target."
+cited_for = ["Layer 0: weighted order, Q-regular centres, closing sequences with ∞ (§§6.4.1–6.4.2)", "Layer 3: the normalisation with (d_j − 1)! (§6.4.18)", "Layer 4: support of the principalized divisor (§6.5)", "scope: positive characteristic counterexample (Example 6.4.17), quasi-excellent schemes (§7.2.2, §7.3)"]
+
+[[source]]
+id = "kollar2007"
+authors = "János Kollár"
+title = "Resolution of singularities – Seattle lecture"
+year = 2007
+arxiv = "math/0508332v3"
+locator_scheme = "theorem"
+locator = "Theorem 92, Proposition 99"
+fetched_at = "2026-12-08T05:36:21Z"
+sha256 = "b4d7f612cab880d7b7ad5e805ec386f99a3d604944648d6bd11c2a850e97b537"
+licence_class = "operator-local"
+status = "certified"
+accessed = "2026-12-08"
+version_note = "arXiv v3 (2007) of the lecture notes, read in place of the book Lectures on resolution of singularities (Ann. of Math. Stud. 166, Princeton University Press, 2007), which was not opened. ATW 2024 cites the book as Theorem 3.92 and Proposition 3.99; the lecture notes number the statements with that content Theorem 92 (uniqueness of maximal contact) and Proposition 99 (properties of the ideals W_s(I)); the correspondence of the two numberings is otherwise not checked."
+cited_for = ["Layer 1: homogeneity, as quoted by ATW 2024 Theorem 4.3.1 (Theorem 92); the coefficient algebra identities (Proposition 99)"]
+
+[[source]]
+id = "wlodarczyk2005"
+authors = "Jarosław Włodarczyk"
+title = "Simple Hironaka resolution in characteristic zero"
+year = 2005
+venue = "Journal of the American Mathematical Society 18 (2005), no. 4, 779–822"
+doi = "10.1090/S0894-0347-05-00493-5"
+arxiv = "math/0401401v1"
+locator_scheme = "theorem"
+locator = "§2.9, Lemmas 2.9.4–2.9.5 (arXiv v1)"
+url = "https://arxiv.org/abs/math/0401401v1"
+fetched_from = "https://arxiv.org/pdf/math/0401401v1"
+fetched_at = "2026-12-08T05:37:31Z"
+sha256 = "40ae1c6d294838c7dc820ea6e377b117f29700cab98b8998b3dec053c8f7d8fc"
+licence_class = "open-repository"
+status = "certified"
+accessed = "2026-12-08"
+version_note = "text read: arXiv v1 (2004); the journal page refused the service (HTTP 403) and was not opened. ATW 2024 cites the journal's Lemma 3.5.5; in arXiv v1 homogenized ideals, tangent directions and the glueing lemma are §2.9, Lemmas 2.9.1–2.9.5, and the correspondence with the journal numbering is not checked."
+cited_for = ["Layer 1: homogeneity of the coefficient ideals, as cited by ATW 2024 Theorem 4.3.1 (journal Lemma 3.5.5; arXiv v1 Lemmas 2.9.4–2.9.5)"]
+
+[[source]]
+id = "abramovich-temkin-wlodarczyk2020"
+authors = "Dan Abramovich, Michael Temkin, Jarosław Włodarczyk"
+title = "Principalization of ideals on toroidal orbifolds"
+year = 2020
+venue = "Journal of the European Mathematical Society 22 (2020), no. 12, 3805–3866"
+arxiv = "1709.03185v1"
+locator_scheme = "section"
+locator = "§2.9.4, §5.3"
+fetched_at = "2026-12-08T05:36:27Z"
+sha256 = "31e295d8d57d2a86a2e17bbfbb97647a3acb0c8a1bad2b4e5944f627a6e2d677"
+licence_class = "operator-local"
+status = "certified"
+accessed = "2026-12-08"
+version_note = "text read: arXiv v1 (2017); the journal numbering is not compared"
+cited_for = ["Layer 3: the source to which ATW 2024 Theorem 5.1.3 is attributed: the invariant of marked ideals (§2.9.4) and homogenization (§5.3)"]
+
+[[source]]
+id = "bergh2017"
+authors = "Daniel Bergh"
+title = "Functorial destackification of tame stacks with abelian stabilisers"
+year = 2017
+venue = "Compositio Mathematica 153 (2017), no. 6, 1257–1315"
+arxiv = "1409.5713v1"
+locator_scheme = "theorem"
+locator = "Theorem 1.2"
+fetched_at = "2026-12-08T05:45:37Z"
+sha256 = "762c2140634c1798c3f6c2cca7d9773c18efbd8b24bb57feb83d21c5907b2587"
+licence_class = "operator-local"
+status = "certified"
+accessed = "2026-12-08"
+version_note = "text read: arXiv v1 (2014); the journal numbering is not compared. Theorem 1.2 is stated for a standard pair with diagonalisable stabilisers over a quasi-compact base."
+cited_for = ["Layer 6: the published destackification that ATW 2024 §1.6 names for passing from the stacks of weighted resolution to schemes"]
+
+[[source]]
+id = "bergh-rydh2019"
+authors = "Daniel Bergh, David Rydh"
+title = "Functorial destackification and weak factorization of orbifolds"
+year = 2019
+arxiv = "1905.00872v1"
+locator_scheme = "theorem"
+locator = "Theorem B, Theorem (7.1)"
+fetched_at = "2026-12-08T05:36:23Z"
+sha256 = "dd358b6e10e8b28bbc5b34d1e3d28dd6e112712d0220fd342023d498e943983c"
+licence_class = "operator-local"
+status = "certified"
+accessed = "2026-12-08"
+version_note = "preprint, arXiv v1; no journal reference"
+cited_for = ["named only: relative destackification used in the proof of ATW 2024 Theorem 8.1.3 (Theorem (7.1)), Theorem B"]
+
+[[source]]
+id = "wlodarczyk2025-torus-actions"
+authors = "Jarosław Włodarczyk"
+title = "Functorial resolution by torus actions"
+year = 2025
+arxiv = "2203.03090v4"
+locator_scheme = "theorem"
+locator = "Theorems 1.1.2, 1.1.4, 1.1.6, §4"
+fetched_at = "2026-12-08T05:36:25Z"
+sha256 = "112fd1d1d9a652c0f4921e162f5736a61ad273e399dcce9112a95eecb121981f"
+licence_class = "operator-local"
+status = "certified"
+accessed = "2026-12-08"
+version_note = "preprint, arXiv v4 (2025); no journal reference"
+cited_for = ["named only: resolution by cobordant blow-ups with torus actions"]
+
+[[source]]
+id = "wlodarczyk2023"
+authors = "Jarosław Włodarczyk"
+title = "Weighted Resolution of Singularities. A Rees Algebra Approach"
+year = 2023
+venue = "New techniques in resolution of singularities, Oberwolfach Seminars 50, Birkhäuser, 2023, 219–317"
+doi = "10.1007/978-3-031-32115-3_6"
+locator_scheme = "section"
+locator = "whole chapter"
+url = "https://doi.org/10.1007/978-3-031-32115-3_6"
+licence_class = "none"
+status = "uncertified"
+version_note = "paywalled; cited by its locator without the text"
+cited_for = ["named only: a logarithmic variant using smooth Deligne–Mumford stacks, as described in ATW 2024 §1.7"]
+
+[[source]]
+id = "abqtw2025"
+authors = "Dan Abramovich, André Belotto da Silva, Ming Hao Quek, Michael Temkin, Jarosław Włodarczyk"
+title = "Logarithmic resolution of singularities in characteristic 0 using weighted blow-ups"
+year = 2025
+arxiv = "2503.13341v1"
+locator_scheme = "section"
+locator = "whole paper"
+url = "https://arxiv.org/abs/2503.13341v1"
+fetched_from = "https://arxiv.org/pdf/2503.13341v1"
+fetched_at = "2026-12-08T05:36:49Z"
+sha256 = "8ce67b968f53ac8463d9defb9bc910601b6d2253af36337b43e7ee1f4a25863d"
+licence_class = "open-repository"
+status = "certified"
+accessed = "2026-12-08"
+version_note = "preprint, arXiv v1"
+cited_for = ["named only: logarithmic resolution by weighted blow-ups (preprint)"]
+
+[[source]]
+id = "abtw2025-foliated"
+authors = "Dan Abramovich, André Belotto da Silva, Michael Temkin, Jarosław Włodarczyk"
+title = "Principalization on logarithmically foliated orbifolds"
+year = 2025
+arxiv = "2503.00926v2"
+locator_scheme = "section"
+locator = "whole paper"
+url = "https://arxiv.org/abs/2503.00926v2"
+fetched_from = "https://arxiv.org/pdf/2503.00926v2"
+fetched_at = "2026-12-08T05:36:57Z"
+sha256 = "7e13ba104a74cc1c2cee42bf0143bd0a1eb61a16189b6f437d23643cb17e4a9b"
+licence_class = "open-repository"
+status = "certified"
+accessed = "2026-12-08"
+version_note = "preprint, arXiv v2"
+cited_for = ["named only: principalization on logarithmically foliated orbifolds (preprint)"]
