@@ -1,0 +1,24 @@
+{
+ "review": {
+  "status": "accepted",
+  "reviewer": "independent-review-PRREVIEW-LFunctions~17",
+  "head": "608f067cb2b2c698e8a4caf36a29c1e4f5bfbb2c",
+  "pr": 4687,
+  "folder": "LFunctions",
+  "date": "2026-12-08",
+  "findings": 0,
+  "blocking": 0,
+  "corrections": 1,
+  "format_notes": 0,
+  "notes": "review of the change against main: 1270 changed lines since 0a7d567. Checked the repair of the previous review's two findings (per-class kernel law now a target of 6.8; Layer 3 identities stated on the completed series before the continuation of 3.4) and its four corrections, all repaired; every added or changed statement and route of 2.1, 3.2-3.5, 3.7-3.8, 5.3-5.5, 6.5-6.13 with computed instances (Q, chi_4, Q(i), modulus (2)); the record against the merge base (no name, layer or section id removed; 7 Lean declarations added, none removed); Hecke II (26)-(28) p. 29, (42)-(44) p. 34, (45) p. 35 and the Lebacque locators against the text; Tau Ceti declarations at the pin. Sampled sections that are untouched cite only Neukirch, which is uncertified and was not read. Automatic checks all passed; elaboration exit 0 with only sorry warnings; dependency check 0 problems. One small correction: three other open pull requests carry the pre-repair copy of the folder and the description does not order them.",
+  "text": "6ce9862e3d30a8d1",
+  "carried": {
+   "from": "608f067cb2b2c698e8a4caf36a29c1e4f5bfbb2c",
+   "head": "608f067cb2b2c698e8a4caf36a29c1e4f5bfbb2c",
+   "findings": 1,
+   "lines": 0,
+   "folders": [],
+   "corrections": true
+  }
+ }
+}
