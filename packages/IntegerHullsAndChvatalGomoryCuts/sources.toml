@@ -1,0 +1,33 @@
+schema = "tauceti-roadmap-sources/v1"
+roadmap = "IntegerHullsAndChvatalGomoryCuts"
+
+[[source]]
+id = "Thomas2008"
+locator_scheme = "theorem"
+locator = "Theorem 8.2"
+url = "https://sites.math.washington.edu/~thomas/teaching/m583_s2008_web/berlinnotes.pdf"
+fetched_from = "https://sites.math.washington.edu/~thomas/teaching/m583_s2008_web/berlinnotes.pdf"
+fetched_at = "2026-12-08T02:13:37Z"
+sha256 = "ab186c732959fe4ffca31ef7a07c3152c32517b47c11f8f8daf5c1ddeddcb8fd"
+licence_class = "author-page"
+status = "certified"
+accessed = "2026-12-08"
+cited_for = ["2.1"]
+
+[[source]]
+id = "Kaibel2010"
+authors = "Volker Kaibel"
+title = "Basic Polyhedral Theory"
+year = 2010
+arxiv = "1001.2161v1"
+locator_scheme = "theorem"
+locator = "Theorem 22"
+url = "https://arxiv.org/abs/1001.2161v1"
+fetched_from = "https://arxiv.org/pdf/1001.2161v1"
+fetched_at = "2026-12-08T02:13:40Z"
+sha256 = "e2187d5232c014cc73c323f8114b39cbe5c0a464ad1c1ae8d78599c925d8160b"
+licence_class = "open-repository"
+status = "certified"
+accessed = "2026-12-08"
+version_note = "arXiv v1"
+cited_for = ["2.1"]
