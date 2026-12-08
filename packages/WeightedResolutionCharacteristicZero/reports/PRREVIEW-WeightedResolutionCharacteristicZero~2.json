@@ -1,0 +1,26 @@
+{
+ "review": {
+  "status": "accepted",
+  "reviewer": "independent-review-PRREVIEW-WeightedResolutionCharacteristicZero~2",
+  "head": "4918aad9e5060a5201fa4a29601a3757c34d1bc4",
+  "pr": 4797,
+  "folder": "WeightedResolutionCharacteristicZero",
+  "date": "2026-12-08",
+  "findings": 0,
+  "blocking": 0,
+  "corrections": 3,
+  "format_notes": 0,
+  "notes": "Full review at the same head as the previous review (folder unchanged; its two small corrections stand and are repeated, one more added on the exchange item of 2.2). All 15 sampled targets checked against the cached texts: 61 locators (ATW 2024, Quek 2022, Kollar 2007, Temkin 2023, ATW 2020), all hold. Every layer and Check recomputed; adversarial table with values. Suggested.lean elaborates with six sorry warnings only; #check of the six theorems matches the README; one-tactic probes (simp, rfl, infer_instance, aesop) close none; value probes for valueSet, the invariant order and CentrePresentation.ideal elaborated. Supplier sections resolved on main and at the WeightedBlowUps open head; 11 Tau Ceti and 5 Mathlib declarations read at the pins. Automatic checks all passed; depcheck 48 roadmaps, 186 edges, 0 problems; no change outside the folder. Three declared gaps precise and not yet provided. One resolver lead set aside as a false positive.",
+  "text": "fd3b85518fac28e8",
+  "carried": {
+   "from": "4918aad9e5060a5201fa4a29601a3757c34d1bc4",
+   "head": "0d1dae2efd0ab95a4478d3f85ee40990048dd6ef",
+   "findings": 3,
+   "lines": 10,
+   "folders": [
+    "WeightedResolutionCharacteristicZero"
+   ],
+   "corrections": true
+  }
+ }
+}
