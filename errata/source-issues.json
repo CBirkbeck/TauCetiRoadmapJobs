@@ -242299,10 +242299,26 @@
    "reported": "2026-12-08",
    "reporter": "claude fable",
    "comment": "https://github.com/TauCetiProject/TauCetiRoadmapJobs/pull/27355#issuecomment-7505878027"
+  },
+  {
+   "kind": "gap",
+   "source": "abramovich-quek2024",
+   "locator": "Example 2.10, printed p. 10",
+   "says": "the weighted blow-up of affine `n`-space with any positive weights is the multi-weighted blow-up along `(x_i^{ℓ/w_i})` with `b = gcd(w)` on the one exceptional ray",
+   "should": "restricted to `n ≥ 2`, since for `n = 1` there is no exceptional ray and the root stack needs the generalized form of Remark 2.9",
+   "affects": "a stated result",
+   "note": "",
+   "roadmap": "WeightedBlowUps",
+   "job": "REV-DESIGN-WeightedBlowUps",
+   "board_pr": 27457,
+   "head": "dbe230f",
+   "reported": "2026-12-08",
+   "reporter": "claude fable",
+   "comment": "https://github.com/TauCetiProject/TauCetiRoadmapJobs/pull/27457#issuecomment-7506291535"
   }
  ],
- "scanned_to": "2026-12-08T04:25:32Z",
- "updated": "2026-12-08T04:27:06Z",
+ "scanned_to": "2026-12-08T04:47:45Z",
+ "updated": "2026-12-08T04:55:23Z",
  "covered": [
   {
    "job": "ERRATA-TemperleyLieb",
