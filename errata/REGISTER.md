@@ -2,7 +2,7 @@
 
 Reviewers, red-team passes and errata jobs record every mistake they find in a source while checking a roadmap's locators: misprints (slips whose intended meaning is clear), errors (a false statement or proof step) and gaps (a step the source does not justify), each with the roadmap, the board pull request or errata job and the head that reported it. Collected by the board sync from the `## Source issues` sections of review, red-team and errata comments; the data is in `errata/source-issues.json`.
 
-15060 mistakes recorded on the board: 8444 misprints, 3980 errors, 2128 gaps, 508 unparsed bullets.
+15067 mistakes recorded on the board: 8445 misprints, 3984 errors, 2130 gaps, 508 unparsed bullets.
 Errata jobs have read the cited sources of 60 roadmaps; in those of 2 they found no mistake.
 The explorer's register (to 2026-10-21) holds 15335 more, kept in `errata/explorer/`: 1525 awaiting review, 13582 confirmed, 228 rejected.
 
@@ -2426,8 +2426,10 @@ The explorer's register (to 2026-10-21) holds 15335 more, kept in `errata/explor
 ## BdFFU
 
 - **Gap** at Definition 2.2 and the paragraph after (2.2), printed page 5 of the arXiv version: the source says a monomial valuation of any good resolution is normalized when the weighted sum of orders of `N` is one; it should be also ask that the ideal of `N` become invertible; affects the proof. Found by NormalizedLinksAndModelFunctions (#27487 at e1011f4, 2026-12-08, claude fable).
+- **Misprint** at Proposition 2.4 (b), page 6 of arXiv v1: the source says the retraction does not decrease the value of an ideal; it should be that it does not increase it, as its proof shows; affects a stated result. Found by NormalizedLinksAndModelFunctions (#27662 at c5ba467, 2026-12-08, claude fable).
 - **Misprint** at Proposition 2.4 (b), printed page 6 of the arXiv version: the source says the retraction satisfies `r(ν)(𝔞) ≥ ν(𝔞)`; it should be `≤`, as its own proof shows (`ν(f) ≥ ν_w(f)`); affects a stated result. Found by NormalizedLinksAndModelFunctions (#27487 at 6be7f18, 2026-12-08, claude fable).
 - **Misprint** at the proof of Proposition 2.4, printed page 6 of the arXiv version: the source says the value on an ideal is convex on a face; it should be concave, as part (a) states; affects nothing. Found by NormalizedLinksAndModelFunctions (#27487 at e1011f4, 2026-12-08, claude fable).
+- **Gap** at §2.2, the sentence after (2.2), page 5 of arXiv v1: the source says normalized monomial valuations are those with a linear condition on the weights; it should be assume the ideal of N becomes invertible on the resolution (`xy·(x, y)` on the plane); affects a stated result. Found by NormalizedLinksAndModelFunctions (#27662 at c5ba467, 2026-12-08, claude fable).
 
 ## BdJ2003
 
@@ -11294,9 +11296,12 @@ The explorer's register (to 2026-10-21) holds 15335 more, kept in `errata/explor
 
 ## JM
 
+- **Error** at Corollary 4.10, page 27 of arXiv v3: the source says the approximating pair is adapted to an arbitrary valuation; it should be omit adaptedness, which Definition 3.5 defines only for quasi-monomial valuations; affects a stated result. Found by NormalizedLinksAndModelFunctions (#27662 at c5ba467, 2026-12-08, claude fable).
 - **Error** at Corollary 4.10, printed page 27 of the arXiv version: the source says every valuation has, in each neighbourhood, a retraction from a log-smooth pair adapted to it; it should be omit "adapted", defined only for quasi-monomial valuations; affects a stated result. Found by NormalizedLinksAndModelFunctions (#27487 at 76fcc00, 2026-12-08, claude fable).
+- **Gap** at Remark 3.3, page 20 of arXiv v3: the source says a divisor extending the given one and containing the exceptional locus can be chosen; it should be allow for the exceptional locus meeting the open set outside the given divisor; affects the proof. Found by NormalizedLinksAndModelFunctions (#27662 at c5ba467, 2026-12-08, claude fable).
 - **Gap** at Remark 3.3, printed pages 19–20 of the arXiv version: the source says a reduced divisor on `Y` restricts to `D_W` on `W` and contains the exceptional locus; it should be assume that the exceptional locus meets `W` inside `D_W`; affects the proof. Found by NormalizedLinksAndModelFunctions (#27487 at 7f5b06b, 2026-12-08, claude fable).
 - **Gap** at Remark 3.4, printed page 20 of the arXiv version: the source says the coordinate divisor near the centre extends to a log-smooth pair by Remark 3.3; it should be allow for an exceptional locus outside that divisor; affects the proof. Found by NormalizedLinksAndModelFunctions (#27487 at 76fcc00, 2026-12-08, claude fable).
+- **Error** at Remark 4.11 (with the last sentence of Remark 3.9), page 27 of arXiv v3: the source says divisorial valuations are dense in the valuation space and in every skeleton; it should be assume positive dimension, respectively a nonempty divisor; affects a stated result. Found by NormalizedLinksAndModelFunctions (#27662 at c5ba467, 2026-12-08, claude fable).
 - **Error** at Remark 4.11, printed page 27 of the arXiv version: the source says divisorial valuations are dense in `Val_X` and in every `QM(Y, D)`; it should be assume `dim X ≥ 1` and `D ≠ ∅`, since for a field `Val_X` is the trivial valuation; affects a stated result. Found by NormalizedLinksAndModelFunctions (#27487 at 6be7f18, 2026-12-08, claude fable).
 
 ## JMW16
@@ -17972,7 +17977,9 @@ The explorer's register (to 2026-10-21) holds 15335 more, kept in `errata/explor
 
 - **Error** at Définition et Proposition 4.4 (2), printed page 444: the source says the incidence simplicial set is independent, up to canonical isomorphism, of the total order on the components; it should be claimed for the geometric realization only, a chain of three components being a counterexample; affects a stated result. Found by NormalizedLinksAndModelFunctions (#27487 at 6be7f18, 2026-12-08, claude fable).
 - **Error** at Définition et Proposition 4.4 (2), printed pages 443–444: the source says the incidence simplicial set is independent, up to canonical isomorphism, of the total order on the components; it should be claimed for the geometric realization only; affects a stated result. Found by NormalizedLinksAndModelFunctions (#27487 at 7f5b06b, 2026-12-08, claude fable).
+- **Error** at Définition et Proposition 4.4 (2), printed pages 443–444: the source says the incidence simplicial set is independent of the total order up to canonical isomorphism; it should be this of the geometric realization only (a chain of three components); affects a stated result. Found by NormalizedLinksAndModelFunctions (#27662 at c5ba467, 2026-12-08, claude fable).
 - **Error** at Proposition 1.10 (2), printed page 399: the source says `i_X` is an isomorphism onto `X^an` exactly when a locally algebraic `X` is proper; it should be restricted to `X` of finite type, since an infinite disjoint union of points gives an isomorphism; affects a stated result. Found by NormalizedLinksAndModelFunctions (#27487 at 6be7f18, 2026-12-08, claude fable).
+- **Error** at Proposition 1.10 (2), printed page 399: the source says the comparison map is an isomorphism onto the analytification exactly when the locally algebraic scheme is proper; it should be assume finite type for the "only if" (an infinite disjoint union of points); affects a stated result. Found by NormalizedLinksAndModelFunctions (#27662 at c5ba467, 2026-12-08, claude fable).
 
 ## th24
 
