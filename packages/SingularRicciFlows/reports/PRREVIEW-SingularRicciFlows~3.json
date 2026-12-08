@@ -1,0 +1,16 @@
+{
+ "review": {
+  "status": "needs_changes",
+  "reviewer": "independent-review-PRREVIEW-SingularRicciFlows~3",
+  "head": "5353de1540ebe659c8cacb5fef9692427347af63",
+  "pr": 4719,
+  "folder": "SingularRicciFlows",
+  "date": "2026-12-08",
+  "findings": 3,
+  "blocking": 3,
+  "corrections": 1,
+  "format_notes": 1,
+  "notes": "Full review. Previous findings checked one by one: previous R01 partly repaired (now R02), previous C01, C02, N01-N03 repaired. All 15 sampled sections checked against the sources at their locators (about 90 locators read in 16 sources, all arXiv versions fetched through the sources service). R01 (P1): the kappa_0 clause of the classification in 2.3 is false for round quotients (computed, and contradicted by 2.1, the Check of 2.3 and Poincare3D 4.2). R02 (P2): parameter-uniform extinction for reducible M still has no route; an induction on prime summands is proposed. R03 (P2): the invariance sentence of Conventions 3 fails for two statements. Suggested.lean elaborates with sorry the only warnings; one-tactic probes close neither theorem; restated definitions identical to RicciFlow's. Dependency check: 0 problems, no UPWARD or CYCLE line. Automatic checks: one form hit (TeX-only syntax) set aside as a false positive. Not opened this round: Ye 1993, Ehrlich 1974, Bryant's notes, Bamler's papers A-D.",
+  "text": "5f3a7e159e8611b0"
+ }
+}

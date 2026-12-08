@@ -1,0 +1,332 @@
+schema = "tauceti-roadmap-sources/v1"
+roadmap = "SingularRicciFlows"
+
+[[source]]
+id = "A1408.2271"
+authors = "Bruce Kleiner, John Lott"
+title = "Singular Ricci flows I"
+year = 2014
+arxiv = "1408.2271v3"
+locator_scheme = "theorem"
+locator = "x"
+url = "https://arxiv.org/abs/1408.2271v3"
+fetched_from = "https://arxiv.org/pdf/1408.2271v3"
+fetched_at = "2026-12-08T05:24:28Z"
+sha256 = "85e09603935d1f17d607ff386c2f626768a47d13a775be18b9732473a8823a86"
+licence_class = "open-repository"
+status = "certified"
+accessed = "2026-12-08"
+version_note = "arXiv v3"
+cited_for = ["x"]
+
+[[source]]
+id = "A1712.06197"
+authors = "Richard H. Bamler, Bruce Kleiner"
+title = "Ricci flow and diffeomorphism groups of 3-manifolds"
+year = 2017
+arxiv = "1712.06197v1"
+locator_scheme = "theorem"
+locator = "x"
+url = "https://arxiv.org/abs/1712.06197v1"
+fetched_from = "https://arxiv.org/pdf/1712.06197v1"
+fetched_at = "2026-12-08T05:24:34Z"
+sha256 = "33c2670143adad0c46c6e17867346df4b1c7704a2fd444e5e0034fe5e8f0e51e"
+licence_class = "open-repository"
+status = "certified"
+accessed = "2026-12-08"
+version_note = "arXiv v1"
+cited_for = ["x"]
+
+[[source]]
+id = "A1909.08710"
+authors = "Richard H. Bamler, Bruce Kleiner"
+title = "Ricci flow and contractibility of spaces of metrics"
+year = 2019
+arxiv = "1909.08710v1"
+locator_scheme = "theorem"
+locator = "x"
+url = "https://arxiv.org/abs/1909.08710v1"
+fetched_from = "https://arxiv.org/pdf/1909.08710v1"
+fetched_at = "2026-12-08T05:24:41Z"
+sha256 = "788d075662c72e98ee526bb4f33c89949f4d5ec571684a6336df019c2bd5f5a9"
+licence_class = "open-repository"
+status = "certified"
+accessed = "2026-12-08"
+version_note = "arXiv v1"
+cited_for = ["x"]
+
+[[source]]
+id = "A1804.03265"
+authors = "Bruce Kleiner, John Lott"
+title = "Singular Ricci flows II"
+year = 2018
+arxiv = "1804.03265v2"
+locator_scheme = "theorem"
+locator = "x"
+url = "https://arxiv.org/abs/1804.03265v2"
+fetched_from = "https://arxiv.org/pdf/1804.03265v2"
+fetched_at = "2026-12-08T05:24:53Z"
+sha256 = "1e6f1a5b36fa5b60e9db76f92283e35716829e0a760714e79a2c7709c0593880"
+licence_class = "open-repository"
+status = "certified"
+accessed = "2026-12-08"
+version_note = "arXiv v2"
+cited_for = ["x"]
+
+[[source]]
+id = "A1709.04122"
+authors = "Richard H. Bamler, Bruce Kleiner"
+title = "Uniqueness and stability of Ricci flow through singularities"
+year = 2017
+arxiv = "1709.04122v2"
+locator_scheme = "theorem"
+locator = "x"
+url = "https://arxiv.org/abs/1709.04122v2"
+fetched_from = "https://arxiv.org/pdf/1709.04122v2"
+fetched_at = "2026-12-08T05:25:01Z"
+sha256 = "8c957d215e4910df7fe86c142d663d43ae663938b8b595150a10fcb3c12d1780"
+licence_class = "open-repository"
+status = "certified"
+accessed = "2026-12-08"
+version_note = "arXiv v2"
+cited_for = ["x"]
+
+[[source]]
+id = "A2108.03302"
+authors = "Richard H. Bamler, Bruce Kleiner"
+title = "Diffeomorphism groups of prime 3-manifolds"
+year = 2021
+arxiv = "2108.03302v2"
+locator_scheme = "theorem"
+locator = "x"
+url = "https://arxiv.org/abs/2108.03302v2"
+fetched_from = "https://arxiv.org/pdf/2108.03302v2"
+fetched_at = "2026-12-08T05:25:05Z"
+sha256 = "81143bf1a2e683178b05f749cca76b4472d5c4cd18fc0adf28b4ec38c4b6ad73"
+licence_class = "open-repository"
+status = "certified"
+accessed = "2026-12-08"
+version_note = "arXiv v2"
+cited_for = ["x"]
+
+[[source]]
+id = "A1904.05388"
+authors = "Richard H. Bamler, Bruce Kleiner"
+title = "On the rotational symmetry of 3-dimensional $κ$-solutions"
+year = 2019
+arxiv = "1904.05388v1"
+locator_scheme = "theorem"
+locator = "x"
+url = "https://arxiv.org/abs/1904.05388v1"
+fetched_from = "https://arxiv.org/pdf/1904.05388v1"
+fetched_at = "2026-12-08T05:25:11Z"
+sha256 = "e36192453ea7edff62b64c4fcea6dacf87a9e859d98e7b6a31b6f9d9326780b8"
+licence_class = "open-repository"
+status = "certified"
+accessed = "2026-12-08"
+version_note = "arXiv v1"
+cited_for = ["x"]
+
+[[source]]
+id = "A1202.1264"
+authors = "S. Brendle"
+title = "Rotational symmetry of self-similar solutions to the Ricci flow"
+year = 2012
+doi = "10.1007/s00222-013-0457-0"
+arxiv = "1202.1264v3"
+locator_scheme = "theorem"
+locator = "x"
+url = "https://arxiv.org/abs/1202.1264v3"
+fetched_from = "https://arxiv.org/pdf/1202.1264v3"
+fetched_at = "2026-12-08T05:25:18Z"
+sha256 = "630019ea4e73819e2670c8db0fb33251e7633ea685aa5ae4255c1a740ffc6f4c"
+licence_class = "open-repository"
+status = "certified"
+accessed = "2026-12-08"
+version_note = "arXiv v3"
+cited_for = ["x"]
+
+[[source]]
+id = "A1811.02559"
+authors = "S. Brendle"
+title = "Ancient solutions to the Ricci flow in dimension 3"
+year = 2018
+arxiv = "1811.02559v3"
+locator_scheme = "theorem"
+locator = "x"
+url = "https://arxiv.org/abs/1811.02559v3"
+fetched_from = "https://arxiv.org/pdf/1811.02559v3"
+fetched_at = "2026-12-08T05:25:24Z"
+sha256 = "2cc6a5a3e75f559e0f5fe3df4857b7271bfd4d6652c793d42fcc0943d10f8565"
+licence_class = "open-repository"
+status = "certified"
+accessed = "2026-12-08"
+version_note = "arXiv v3"
+cited_for = ["x"]
+
+[[source]]
+id = "A1904.07835"
+authors = "S. Brendle"
+title = "Rotational symmetry of ancient solutions to the Ricci flow in dimension $3$ -- The compact case"
+year = 2019
+arxiv = "1904.07835v1"
+locator_scheme = "theorem"
+locator = "x"
+url = "https://arxiv.org/abs/1904.07835v1"
+fetched_from = "https://arxiv.org/pdf/1904.07835v1"
+fetched_at = "2026-12-08T05:25:29Z"
+sha256 = "a4859f05815ede094c205e1d5a7045348a3b9931d8c35060bdbf66010a28a9e1"
+licence_class = "open-repository"
+status = "certified"
+accessed = "2026-12-08"
+version_note = "arXiv v1"
+cited_for = ["x"]
+
+[[source]]
+id = "A1004.2058"
+authors = "Richard H Bamler"
+title = "Stability of hyperbolic manifolds with cusps under Ricci flow"
+year = 2010
+arxiv = "1004.2058v2"
+locator_scheme = "theorem"
+locator = "x"
+url = "https://arxiv.org/abs/1004.2058v2"
+fetched_from = "https://arxiv.org/pdf/1004.2058v2"
+fetched_at = "2026-12-08T05:25:36Z"
+sha256 = "2cbc74f6cb149b39321c076ea4bb39840157d72418dcf4abefed11d4956f67b5"
+licence_class = "open-repository"
+status = "certified"
+accessed = "2026-12-08"
+version_note = "arXiv v2"
+cited_for = ["x"]
+
+[[source]]
+id = "A1411.6658"
+authors = "Richard H. Bamler"
+title = "Long-time behavior of 3 dimensional Ricci flow -- Introduction"
+year = 2014
+venue = "Geom. Topol. 22 (2018) 757-774"
+doi = "10.2140/gt.2018.22.757"
+arxiv = "1411.6658v2"
+locator_scheme = "theorem"
+locator = "x"
+url = "https://arxiv.org/abs/1411.6658v2"
+fetched_from = "https://arxiv.org/pdf/1411.6658v2"
+fetched_at = "2026-12-08T05:25:41Z"
+sha256 = "13975f4c60f3e55b8584774ec4e23fe3ee00e9b992b5603135e6fc35684d2eca"
+licence_class = "open-repository"
+status = "certified"
+accessed = "2026-12-08"
+version_note = "arXiv v2"
+cited_for = ["x"]
+
+[[source]]
+id = "Amath-0303109"
+authors = "Grisha Perelman"
+title = "Ricci flow with surgery on three-manifolds"
+year = 2003
+arxiv = "math/0303109v1"
+locator_scheme = "theorem"
+locator = "x"
+url = "https://arxiv.org/abs/math/0303109v1"
+fetched_from = "https://arxiv.org/pdf/math/0303109v1"
+fetched_at = "2026-12-08T05:25:47Z"
+sha256 = "6290421ec45e459a16a5ecad86d1162eecfed9f2c2646c7b2728f0503de8f706"
+licence_class = "open-repository"
+status = "certified"
+accessed = "2026-12-08"
+version_note = "arXiv v1"
+cited_for = ["x"]
+
+[[source]]
+id = "Amath-0307245"
+authors = "Grisha Perelman"
+title = "Finite extinction time for the solutions to the Ricci flow on certain three-manifolds"
+year = 2003
+arxiv = "math/0307245v1"
+locator_scheme = "theorem"
+locator = "x"
+url = "https://arxiv.org/abs/math/0307245v1"
+fetched_from = "https://arxiv.org/pdf/math/0307245v1"
+fetched_at = "2026-12-08T05:25:53Z"
+sha256 = "460606386f35a6b719970471a94452ecea7769e8c2caeff8820b8a483aebe0c6"
+licence_class = "open-repository"
+status = "certified"
+accessed = "2026-12-08"
+version_note = "arXiv v1"
+cited_for = ["x"]
+
+[[source]]
+id = "Amath-0308090"
+authors = "Tobias H. Colding, William P. Minicozzi"
+title = "Estimates for the extinction time for the Ricci flow on certain 3-manifolds and a question of Perelman"
+year = 2003
+venue = "J. Amer. Math. Soc. 18 (2005), no. 3, 561-569"
+arxiv = "math/0308090v3"
+locator_scheme = "theorem"
+locator = "x"
+url = "https://arxiv.org/abs/math/0308090v3"
+fetched_from = "https://arxiv.org/pdf/math/0308090v3"
+fetched_at = "2026-12-08T05:25:59Z"
+sha256 = "e61eb24b5d8458751ec7686e767e7327e207caa8f4622b64bf726b1312701089"
+licence_class = "open-repository"
+status = "certified"
+accessed = "2026-12-08"
+version_note = "arXiv v3"
+cited_for = ["x"]
+
+[[source]]
+id = "Amath-0605667"
+authors = "Bruce Kleiner, John Lott"
+title = "Notes on Perelman's papers"
+year = 2006
+venue = "Geom. Topol. 12 (2008) 2587-2855"
+doi = "10.2140/gt.2008.12.2587"
+arxiv = "math/0605667v5"
+locator_scheme = "theorem"
+locator = "x"
+url = "https://arxiv.org/abs/math/0605667v5"
+fetched_from = "https://arxiv.org/pdf/math/0605667v5"
+fetched_at = "2026-12-08T05:26:09Z"
+sha256 = "4ccd1a86defe89561ecc2067654bc3b5375e4973c8a06c521376cbd13a9121b5"
+licence_class = "open-repository"
+status = "certified"
+accessed = "2026-12-08"
+version_note = "arXiv v5"
+cited_for = ["x"]
+
+[[source]]
+id = "A1005.5106"
+authors = "Bruce Kleiner, John Lott"
+title = "Locally Collapsed 3-Manifolds"
+year = 2010
+arxiv = "1005.5106v3"
+locator_scheme = "theorem"
+locator = "x"
+url = "https://arxiv.org/abs/1005.5106v3"
+fetched_from = "https://arxiv.org/pdf/1005.5106v3"
+fetched_at = "2026-12-08T05:26:14Z"
+sha256 = "cbb47616d1170ac04204cede3ff7242f065925ee6591a724e9158e962f5ecc00"
+licence_class = "open-repository"
+status = "certified"
+accessed = "2026-12-08"
+version_note = "arXiv v3"
+cited_for = ["x"]
+
+[[source]]
+id = "Amath-0607607"
+authors = "John W. Morgan, Gang Tian"
+title = "Ricci Flow and the Poincare Conjecture"
+year = 2006
+arxiv = "math/0607607v2"
+locator_scheme = "theorem"
+locator = "x"
+url = "https://arxiv.org/abs/math/0607607v2"
+fetched_from = "https://arxiv.org/pdf/math/0607607v2"
+fetched_at = "2026-12-08T05:26:28Z"
+sha256 = "267c8382302f4c73f544a12bd61152a1f45039394ebb1b6fc57083b5375ba1b8"
+licence_class = "open-repository"
+status = "certified"
+accessed = "2026-12-08"
+version_note = "arXiv v2"
+cited_for = ["x"]
