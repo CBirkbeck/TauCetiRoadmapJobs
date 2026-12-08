@@ -1,0 +1,16 @@
+{
+ "review": {
+  "status": "accepted",
+  "reviewer": "independent-review-PRREVIEW-PolynomialRemainderSequencesAndResultants~3",
+  "head": "d88fb8192cdc81624b33adaf39fe5e716f34456a",
+  "pr": 4757,
+  "folder": "PolynomialRemainderSequencesAndResultants",
+  "date": "2026-12-08",
+  "findings": 0,
+  "blocking": 0,
+  "corrections": 1,
+  "format_notes": 2,
+  "notes": "Full review of a repaired head. All six remarks of the previous review are repaired. Seeded sample 1.1-7.2 (15 targets) and every headline recomputed at degenerate and small cases by hand and with exact rational arithmetic (rank, signature against the Cauchy index from the definition of cauchyJump, resultants and discriminants against Mathlib's Sylvester matrix); none failed. Source locators: 0 checked, none of the ten cited texts was readable through a legal route (Swan's open file is on a host the sources service does not classify). Library declarations opened at the pins; cross-roadmap citations resolved on main and at FactorizationOfPolynomials' open head. Automatic checks all passed; dependency check 0 problems; one-tactic probe closes none of the 38 admitted statements; no change outside the folder.",
+  "text": "d7f8547e46a25544"
+ }
+}
