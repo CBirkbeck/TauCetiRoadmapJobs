@@ -1,0 +1,16 @@
+{
+ "review": {
+  "status": "accepted",
+  "reviewer": "independent-review-PRREVIEW-NeronModelsAndSemistableAbelianVarieties~22",
+  "head": "30a5c546d793ba81655a3f44b58ba127811e471b",
+  "pr": 4656,
+  "folder": "NeronModelsAndSemistableAbelianVarieties",
+  "date": "2026-12-08",
+  "findings": 0,
+  "blocking": 0,
+  "corrections": 0,
+  "format_notes": 4,
+  "notes": "incremental re-review of 2 changed lines since a7a9df2. Checked: the one changed citation (5.3 adapter, PadicPeriodRings §7.3) against PadicPeriodRings at this head, where §7.3 defines the semistable predicate; the 7 other PadicPeriodRings citations re-resolved after that supplier's changes; conventions (Q_p(1), N_K = e_K N_p) recomputed against §§5.5, 7.3; previous format note N01 repaired, four others carried. No seeded-sample section lies in the changed passage. Automatic checks all passed; dependency check 0 problems; Suggested.lean elaborates with only the four sorry warnings; no change outside roadmap folders.",
+  "text": "f14bf25c9fa3d361"
+ }
+}
