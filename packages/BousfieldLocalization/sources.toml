@@ -1,0 +1,51 @@
+schema = "tauceti-roadmap-sources/v1"
+roadmap = "BousfieldLocalization"
+
+[[source]]
+id = "DuggerUniversal"
+authors = "Daniel Dugger"
+title = "Universal homotopy theories"
+year = 2000
+arxiv = "math/0007070v1"
+locator_scheme = "theorem"
+locator = "Prop. 2.3"
+url = "https://arxiv.org/abs/math/0007070v1"
+fetched_from = "https://arxiv.org/pdf/math/0007070v1"
+fetched_at = "2026-12-08T01:13:34Z"
+sha256 = "1afa3bda7b4d8352958700a65b17f9b34f7afe0f892c45228d788e6ff11359ab"
+licence_class = "open-repository"
+status = "certified"
+accessed = "2026-12-08"
+version_note = "arXiv v1"
+cited_for = ["3.2.2"]
+
+[[source]]
+id = "DuggerPresentations"
+authors = "Daniel Dugger"
+title = "Combinatorial model categories have presentations"
+year = 2000
+arxiv = "math/0007068v1"
+locator_scheme = "theorem"
+locator = "Thm 1.1"
+url = "https://arxiv.org/abs/math/0007068v1"
+fetched_from = "https://arxiv.org/pdf/math/0007068v1"
+fetched_at = "2026-12-08T01:13:39Z"
+sha256 = "0d402b9b71ed14a07e713f1a614c309b48c57b6159d1ad3236ee583bf1900159"
+licence_class = "open-repository"
+status = "certified"
+accessed = "2026-12-08"
+version_note = "arXiv v1"
+cited_for = ["3.3.3"]
+
+[[source]]
+id = "HTT"
+locator_scheme = "theorem"
+locator = "Prop. A.3.7.3"
+url = "https://www.math.ias.edu/~lurie/papers/HTT.pdf"
+fetched_from = "https://www.math.ias.edu/~lurie/papers/HTT.pdf"
+fetched_at = "2026-12-08T01:14:04Z"
+sha256 = "58855f3a0ad6d9c470ded74a38938b9468927592e9ae1209bab6a068e67ede6e"
+licence_class = "author-page"
+status = "certified"
+accessed = "2026-12-08"
+cited_for = ["2.1.1"]
