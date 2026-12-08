@@ -1,0 +1,16 @@
+{
+ "review": {
+  "status": "accepted",
+  "reviewer": "independent-review-PRREVIEW-AutomorphicBundles~13",
+  "head": "4e8b9f1c71a6da7df1d69f3839a111ec678bb86e",
+  "pr": 4656,
+  "folder": "AutomorphicBundles",
+  "date": "2026-12-08",
+  "findings": 0,
+  "blocking": 0,
+  "corrections": 0,
+  "format_notes": 1,
+  "notes": "incremental re-review of 0 changed lines since dbc05b1. Checked: the pull request's title and description against the folder's change and this head (8 layers, 42 sections, layer titles, old structure at the merge base 0898baf, the correspondence rows for old sections 1.1-1.5 and 2, the sections 3.1, 5.6, 7.2, 7.3 it names, 5 changed Lean files, 51 changed files all in the pull request's own folders); no sentence contradicted for this folder and no change of it left unstated. Re-resolved the folder's two PadicPeriodRings citations (29 ids across PadicPeriodRings and PadicHodgeTheory) against both suppliers, which changed since dbc05b1; the folder cites neither the lift nor the density theorem moved to PadicPeriodRings 3.1. Seeded sample: no target falls in a changed passage, none read. Automatic checks all passed; dependency check 0 problems, no UPWARD or CYCLE; Suggested.lean elaborates with sorry as the only warning. Previous format note N01 carried, not blocking. Two decisions of the human reviewers applied.",
+  "text": "244c53c99140acb7"
+ }
+}
