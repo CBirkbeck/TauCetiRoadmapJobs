@@ -1,0 +1,17 @@
+schema = "tauceti-roadmap-sources/v1"
+roadmap = "MacdonaldPolynomials"
+
+[[source]]
+id = "Stanley1989"
+authors = "Richard P Stanley"
+title = "Some combinatorial properties of Jack symmetric functions"
+year = 1989
+venue = "Advances in Mathematics 77"
+doi = "10.1016/0001-8708(89)90015-7"
+locator_scheme = "theorem"
+locator = "Theorem 1.1"
+url = "https://doi.org/10.1016/0001-8708(89)90015-7"
+licence_class = "none"
+status = "uncertified"
+version_note = "paywalled; cited by its locator without the text"
+cited_for = ["3.1"]
