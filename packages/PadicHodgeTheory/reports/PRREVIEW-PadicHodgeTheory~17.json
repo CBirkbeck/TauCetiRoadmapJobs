@@ -1,0 +1,16 @@
+{
+ "review": {
+  "status": "needs_changes",
+  "reviewer": "independent-review-PRREVIEW-PadicHodgeTheory~17",
+  "head": "2a76a4a60a5180bf1ede5f873083c2e622202cef",
+  "pr": 4656,
+  "folder": "PadicHodgeTheory",
+  "date": "2026-12-08",
+  "findings": 1,
+  "blocking": 1,
+  "corrections": 2,
+  "format_notes": 1,
+  "notes": "incremental re-review of 6 changed lines since 5ae1938: the two rewritten passages of §0.5 and the supplier-contract paragraph were checked against PadicPeriodRings §§5.2, 5.4, 5.5, 7.1, 7.3 at this head and against Brinon-Conrad Lemma 9.2.6 and Theorem 9.2.10 (3 locators, all support the text); previous R02 (cycle on the tensor injectivity) is repaired, previous R01 (§2.5 localization) is not and is raised again; C01 and N01 carried, C02 new; seeded sample falls in no changed passage; automatic checks all passed, dependency check 0 problems, Suggested.lean elaborates with sorry the only warning; Fontaine-Ouyang not readable legally.",
+  "text": "d07a57e37b9fd715"
+ }
+}
