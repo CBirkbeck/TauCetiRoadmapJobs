@@ -1,0 +1,16 @@
+{
+ "review": {
+  "status": "accepted",
+  "reviewer": "independent-review-PRREVIEW-ReducibleNonnegativeMatrices~1",
+  "head": "9848f5506b96e7e3389b6fbd7a63cb464a8bff52",
+  "pr": 4671,
+  "folder": "ReducibleNonnegativeMatrices",
+  "date": "2026-12-08",
+  "findings": 0,
+  "blocking": 0,
+  "corrections": 2,
+  "format_notes": 2,
+  "notes": "Full review. All 13 sampled targets and all 16 Lean statements recomputed on degenerate cases; 3.2 re-proved independently; 3.1 and 3.3 tested exactly on 3,000 random matrices. 39 library declarations opened at the pins; Suggested.lean elaborates with sorry as the only warning; one-tactic probe closes nothing; dependency check 0 problems; automatic checks all passed. No source text (S, HS, G) could be read legally: 0 of 32 locators checked, wording and arrangement not compared; flagged to the human reviewers.",
+  "text": "20e88291f13eba42"
+ }
+}
