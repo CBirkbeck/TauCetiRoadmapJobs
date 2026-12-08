@@ -1,0 +1,16 @@
+{
+ "review": {
+  "status": "accepted",
+  "reviewer": "independent-review-PRREVIEW-IrreducibilityCriteriaAndPrimeDivisors~4",
+  "head": "9d743233310a89aa6f740ba828ccc54f58e6ab7c",
+  "pr": 4760,
+  "folder": "IrreducibilityCriteriaAndPrimeDivisors",
+  "date": "2026-12-08",
+  "findings": 0,
+  "blocking": 0,
+  "corrections": 0,
+  "format_notes": 0,
+  "notes": "incremental re-review of 64 changed lines since 269767b: the previous C01, N01, N02 and the question on Prasolov's Theorem 5.1.6 are repaired; the four Mathlib declarations newly named (Schwartz-Zippel, primitive element, finiteness of intermediate fields, esymmAlgEquiv) and the two Tau Ceti files of 3.3 were opened at the pins; the changed routes of 6.2, 7.2, 7.3, 7.4 were recomputed on instances (adversarial table, 5 rows); Suggested.lean elaborates with 38 sorry warnings only; all automatic checks passed; depcheck 0 problems; pull request text agrees with the head. Not verifiable: the English Prasolov p. 190 and Schinzel (no legal copy).",
+  "text": "6166b0521089cd41"
+ }
+}
