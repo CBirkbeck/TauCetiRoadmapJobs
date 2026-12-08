@@ -1,0 +1,16 @@
+{
+ "review": {
+  "status": "accepted",
+  "reviewer": "independent-review-PRREVIEW-FactorizationOfPolynomials~1",
+  "head": "f289eb0fbfbdae487d8118f0026c1f597008a6b8",
+  "pr": 4773,
+  "folder": "FactorizationOfPolynomials",
+  "date": "2026-12-08",
+  "findings": 0,
+  "blocking": 0,
+  "corrections": 3,
+  "format_notes": 2,
+  "notes": "Full review. Adversarial pass over every statement and Check with computed values (26 table rows; independent exact LLL run and enumeration of Hensel lifts for composite moduli). Elaboration at the pins: 49 sorry warnings, nothing else; one-tactic probe closes none of the 49; elaborated signatures compared with the README. Dependency check: 0 problems. 20 cross-roadmap citations resolved (12 on main, 8 at open heads); 9 Tau Ceti declarations and 14 pinned Mathlib declarations opened. Seeded source sample: none of the five cited textbooks could be read legally, so 0 of 54 locators were checked against the text (listed under Not verifiable and for the human reviewers). Automatic checks: the Fintype-beside-Field hits are real and are a format note; none set aside.",
+  "text": "96bdd0660a8daf61"
+ }
+}
