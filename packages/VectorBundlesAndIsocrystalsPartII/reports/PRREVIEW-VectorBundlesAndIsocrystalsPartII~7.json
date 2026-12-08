@@ -1,0 +1,16 @@
+{
+ "review": {
+  "status": "needs_changes",
+  "reviewer": "independent-review-PRREVIEW-VectorBundlesAndIsocrystalsPartII~7",
+  "head": "4d010d0881187bca51ba43694fa76c9a1b3e9c5e",
+  "pr": 4656,
+  "folder": "VectorBundlesAndIsocrystalsPartII",
+  "date": "2026-12-08",
+  "findings": 1,
+  "blocking": 1,
+  "corrections": 1,
+  "format_notes": 2,
+  "notes": "incremental re-review of 23 changed lines since 30a5c54. Checked: the rewritten §0.8 and every line that cites it against PadicPeriodRings §3.1 at this head and against the README at the merge base; sampled target 0.8 against CN25 Proposition 2.13(ii) and Colmez12 Théorème 3.1; CstConjectureForDaggerVarieties citations on main and at head; the pull request text. One finding (P1): §0.8, an item of main, is handed to PadicPeriodRings §3.1 with one Check lost, which the recorded decision does not name. Dependency check 0 problems; automatic checks all passed; Suggested.lean elaborates with two sorry warnings only.",
+  "text": "a86d3bdeb83a2973"
+ }
+}
