@@ -1,0 +1,16 @@
+{
+ "review": {
+  "status": "accepted",
+  "reviewer": "independent-review-PRREVIEW-DimensionalStability3Plus1~12",
+  "head": "d332e5a0aefc495171c2aaa3c4bbf450673add85",
+  "pr": 3910,
+  "folder": "DimensionalStability3Plus1",
+  "date": "2026-12-08",
+  "findings": 0,
+  "blocking": 0,
+  "corrections": 4,
+  "format_notes": 2,
+  "notes": "incremental re-review of 38 changed lines since 3308720. Checked: the previous format note (repaired); the changed citation lines of 1.1-1.3, 2.1, 2.2, 3.1-3.4, 4.1, 4.2 and the reference list. Ehrenfest read in full at the Academy's digital library (1918, vol. 20 I, pp. 200-209, communicated 26 May 1917: correct; orbit stability is in section 1 and Appendix I, not section 2: C01). Tangherlini's abstract read on the publisher's page (the README's account is accurate; C03 on the potential named). Sharp constant -k^2/4 recomputed and rederived from HardyAndRellichInequalitiesInSeveralVariables 1.1 at p=1 (C02); description out of date (C04). Mathlib names Real.sin_lt and Real.continuous_sinc confirmed at the pin (N01). Martini-Shcherba and Landau-Lifshitz not readable. Automatic checks: one real form hit (open-work sentence in 2.2); dependency check 0 problems, no UPWARD or CYCLE; Suggested.lean elaborates with sorry as the only warning; no change outside the folder.",
+  "text": "d7f626061f363b02"
+ }
+}
