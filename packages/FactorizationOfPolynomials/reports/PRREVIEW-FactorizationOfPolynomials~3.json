@@ -1,0 +1,16 @@
+{
+ "review": {
+  "status": "accepted",
+  "reviewer": "independent-review-PRREVIEW-FactorizationOfPolynomials~3",
+  "head": "9044e7032f628ef6bb7bc67bb39d3657d5a579a4",
+  "pr": 4773,
+  "folder": "FactorizationOfPolynomials",
+  "date": "2026-12-08",
+  "findings": 0,
+  "blocking": 0,
+  "corrections": 0,
+  "format_notes": 1,
+  "notes": "incremental re-review of 13 changed lines since 382c2d7. Checked: the three changed passages (README 1.2 and the docstrings of distinctDegreeRemainder and distinctDegreeFactor) on the value over an infinite field, recomputed by hand (Nat.card K = 0 gives 1 - X; at i = 0 the factor is gcd(0, f)) and confirmed by three scratch examples under [Infinite K]; elaborated signatures of the two definitions and the four theorems of 1.2; elaboration of Suggested.lean (49 sorry warnings, nothing else); dependency check (0 problems, no UPWARD or CYCLE); no change outside the folder; pull request text agrees with the head; overlaps none. The previous review had no finding; its format note on the 1.2 definitions is repaired, its note on the size of Suggested.lean stands. No sampled source target falls in the changed passage; no source text was readable (carried to the human reviewers). One automatic check ([Fintype K] in Layer 2) set aside as a false positive.",
+  "text": "05b32d94097d763c"
+ }
+}
