@@ -1,0 +1,16 @@
+{
+ "review": {
+  "status": "accepted",
+  "reviewer": "independent-review-PRREVIEW-QuasiHopfAlgebrasAndTwists~5",
+  "head": "e20a1e125f9f9213a6d34b5d9dc029d338a40fb4",
+  "pr": 4748,
+  "folder": "QuasiHopfAlgebrasAndTwists",
+  "date": "2026-12-08",
+  "findings": 0,
+  "blocking": 0,
+  "corrections": 1,
+  "format_notes": 0,
+  "notes": "incremental re-review of 8 changed lines since 21e7e66. Previous C01 (Θ not nilpotent) and N01 (PDF page locator) both repaired; the new 3.1 sentence checked against QuantumGroupsAtRootsOfUnity §2.1, Conventions and §5.1 at its open head; the new corrections-list locator checked against the list (dated November 8, 2026, entry p. 114, Example 5.13.6). Automatic checks all passed; depcheck 0 problems; Suggested.lean (unchanged) elaborates with sorry the only warning; nothing changed outside the folder. One small correction: the description still calls 21e7e66 the current head. Kassel Chapter XV and DPR remain unread (for the human reviewers).",
+  "text": "f0db6535e3ac639e"
+ }
+}
