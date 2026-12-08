@@ -1,0 +1,16 @@
+{
+ "review": {
+  "status": "accepted",
+  "reviewer": "independent-review-PRREVIEW-EulerSystemsAndKolyvaginSystems~24",
+  "head": "651443e5d5902f9fa04f14ce7a16ba96efe6b753",
+  "pr": 4800,
+  "folder": "EulerSystemsAndKolyvaginSystems",
+  "date": "2026-12-08",
+  "findings": 0,
+  "blocking": 0,
+  "corrections": 4,
+  "format_notes": 1,
+  "notes": "review of the change against main: 2 changed lines since 77d86a9. Checked: the one changed passage of §8.1 (the Z_p^d-tower carrier handed to IntegralIwasawaTheory §§0.2a-0.2b) recomputed on instances (index type of size 0, 1, 2; layer degrees p^(nd); cofinality by the exponent bound; quotient ideals against SelmerIwasawaCohomology §3.0) and read against the supplier sections at this head and on main; record comparison with the merge base (nothing removed or renumbered); title and description against the head; seeded sample: all fifteen targets lie outside the changed passage, no source locator opened (Rubin not legally readable); automatic checks all pass; dependency check 0 problems; Suggested.lean, unchanged, elaborates with only the two sorry warnings. Four small corrections (unnamed supplier of the completed group algebra, Needs line and contracts not updated, empty index type admitted, description out of date) and one format note; none blocking.",
+  "text": "3ca7a5b07e4aabc4"
+ }
+}
