@@ -158,7 +158,8 @@ def puncturedTube (Z : Set X) : Set (CentredSeminorm X) :=
   {x | x.centre ∈ Z ∧ x.support ∉ Z}
 
 /-- Two points lie in the same orbit of the scaling action of `ℝ_{>0}` of README 1.5 (README 2.3):
-they have the same centre and `|f|(y) = |f|(x) ^ t` for one `t > 0` and every germ of a section `f`. -/
+they have the same centre and `|f|(y) = |f|(x) ^ t` for one `t > 0` and every germ of a
+section `f`. -/
 def SameOrbit (x y : CentredSeminorm X) : Prop :=
   x.centre = y.centre ∧ ∃ t : ℝ, 0 < t ∧
     ∀ (U : X.Opens) (hx : x.centre ∈ U) (hy : y.centre ∈ U) (a : Γ(X, U)),
@@ -176,7 +177,8 @@ def slice (𝔞 : X.IdealSheafData) : Set (CentredSeminorm X) :=
 
 /-- **Compactness of normalized links** (README 2.3): for `X` Noetherian and `Z` closed, `NL(X, Z)`
 is compact, being homeomorphic to the slice of an ideal sheaf with zero locus `Z`, a closed subset
-of the compact `X^ℶ` (for a closed point of a variety: de Felipe, Lemmas 2.5, 2.6, Proposition 2.9). -/
+of the compact `X^ℶ` (for a closed point of a variety: de Felipe, Lemmas 2.5, 2.6,
+Proposition 2.9). -/
 theorem NormalizedLink.compactSpace [IsNoetherian X] (Z : Set X) (hZ : IsClosed Z) :
     CompactSpace (NormalizedLink X Z) := by
   sorry

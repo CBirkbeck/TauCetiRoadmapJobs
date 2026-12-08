@@ -290,8 +290,8 @@ TropicalAndBerkovichArithmetic §0.22 over `k` with the trivial absolute value. 
   Proposition 1.10 (2) asserts the converse for every locally algebraic `X`, which an infinite disjoint
   union of points refutes, see the Checks); for `X` separated its image is the set of `x ∈ X^an` for
   which `Spec H(x) → X` extends to `Spec H(x)°`;
-- for `X` proper, `i_X` is a homeomorphism `X^ℶ ≅ X^an`; this is the space `X^an` of BJ §1.1 and of
-  BFJ16 §2.1 over a trivially valued field.
+- for `X` proper, `i_X` is a homeomorphism `X^ℶ ≅ X^an`; this is the space `X^an` of BJ §1.1, the
+  analytification for the trivial absolute value of `k`.
 
 Route. A point of `X^an` with support `ξ` is a valuation ring `H(x)° ∩ κ(ξ)` of `κ(ξ)` containing `k`;
 centres on `X` are lifts of `Spec` of that ring, unique by the valuative criterion of separatedness and
@@ -748,8 +748,9 @@ Mathlib `ContinuousMap.sublattice_closure_eq_top`, `Set.SeparatesPointsStrongly`
 
 Let `X` be a Noetherian scheme. A *flag ideal* (`FlagIdeal X`) is a family `(𝔞_λ)_{λ ∈ ℤ}` of coherent
 ideals, decreasing in `λ`, with `𝔞_λ = 𝒪_X` for `λ ≪ 0` and `𝔞_λ = 0` for `λ ≫ 0`; for `X` over a field
-it is the weight decomposition `Σ_λ 𝔞_λ ϖ^{−λ}` of a `𝔾_m`-invariant coherent fractional ideal of
-`X × 𝔸¹` trivial on `X × 𝔾_m` (BJ (2.2)). Define `φ_𝔞 = max_λ (log|𝔞_λ| + λ)` on `X^ℶ`, the terms with
+`k` it is the weight decomposition `Σ_λ 𝔞_λ ϖ^{−λ}` of a `𝔾_m`-invariant coherent fractional ideal of
+`X × 𝔸¹` trivial on `X × 𝔾_m` (BJ (2.2)), where in this section `ϖ` is the coordinate of
+`𝔸¹ = Spec k[ϖ]`, as in BJ, and not the uniformizer of the Conventions. Define `φ_𝔞 = max_λ (log|𝔞_λ| + λ)` on `X^ℶ`, the terms with
 `|𝔞_λ| = 0` omitted (`FlagIdeal.eval`, the logarithm of `max_λ |𝔞_λ|(x)·e^λ > 0`), products
 `(𝔞𝔞′)_λ = Σ_{μ+ν=λ} 𝔞_μ𝔞′_ν` and sums `(𝔞 + 𝔞′)_λ = 𝔞_λ + 𝔞′_λ`, and `PL(X)` as the `ℚ`-span of the
 `φ_𝔞`. Prove (BJ §2.1, (2.3)–(2.6), Definition 2.1, Theorem 2.2, Lemma 2.3, Example 2.5; (1.3)):
@@ -866,7 +867,8 @@ IntegralClosureOfIdealsAndReductionsPartII §§8.1, 11.2, 12.7; SchemeAndStackFo
 
 ### Examples
 
-`PL_{{0}}(𝔸²)` on the valuative slice; the flag ideals `𝔟 + (ϖ^m)`; model functions on the disc
+`PL_{{0}}(𝔸²)` on the valuative slice; the flag ideals `𝔟 + (ϖ^m)` of 4.2, with `ϖ` the coordinate of
+`𝔸¹`; model functions on the disc
 `Spec R[x]` and its blow-up at `(x, ϖ)`; divisorial points of `ℙ¹` over a trivially valued field and of the
 annulus over `R`.
 
@@ -973,7 +975,8 @@ parameters `z₁, z₂/z₁, …` (LocalUniformization §2.2): the weights becom
 `α₁`, and Euclid's algorithm ends at one weight, a multiple of `ord_E` for a prime divisor `E` of an
 iterated blow-up of the component of `Y` through `η` that is regular at the generic point of `E`
 (MN Proposition 2.4.11); so the point is divisorial in the sense of 3.1, with no finiteness of
-normalization. An irrational ratio gives a value group of rank at least two, never that of a discrete
+normalization. An irrational ratio gives a value group of rational rank at least two (its height is
+one), never that of a discrete
 valuation. *Needs:* 1.5, 1.6, 3.1, 5.1; LocalUniformization §§1.1, 1.2, 2.2, 2.5;
 ConeComplexesAndSubdivisions §§1.2, 1.3.
 
@@ -1129,9 +1132,12 @@ LocalUniformization §§1.2, 6.3; ResolutionOfSingularitiesCharacteristicZero §
 Let `X` be a Noetherian scheme, `Z ⊆ X` closed with `X ∖ Z` regular and dense, and `𝔞` coherent with
 `V(𝔞) = Z`. A *log resolution of `(X, 𝔞)`* is a proper `π : Y → X` with `Y` regular, an isomorphism over
 `X ∖ Z`, such that `𝔞·𝒪_Y = 𝒪_Y(−Σ a_i D_i)` for a strict normal crossings divisor `D_π = (D_i)` with
-`Supp D_π = π⁻¹(Z)`; `π′ ≥ π` when `π′` factors through `π` (then uniquely). It is *simple* when every
-nonempty `D_J` is irreducible. Prove (JM Definition 3.2, Remark 3.3; BFJ08 §§1.1, 1.5; BFJ16 §1.1;
-BdFFU Definition 2.2; MN Proposition 3.1.9):
+`Supp D_π = π⁻¹(Z)`; `π′ ≥ π` when `π′` factors through `π` (then uniquely). The family of the
+irreducible components of `π⁻¹(Z)` (reduced) is always such a `D_π`, each regular `D_i` being the
+disjoint union of its irreducible components, and it has the same stratum points; `π` is *simple* when,
+for this family, every nonempty `D_J` is irreducible, equivalently no two stratum points lie on the same
+set of components; then `Δ(D_π)` is a simplicial complex (5.1). Prove (JM Definition 3.2, Remark 3.3;
+BFJ08 §§1.1, 1.5; BFJ16 §1.1; BdFFU Definition 2.2; MN Proposition 3.1.9):
 
 - if `X` is a quasi-excellent `ℚ`-scheme, log resolutions of `(X, 𝔞)` exist, any two are dominated by a
   third, and the projective ones are cofinal;
@@ -1153,12 +1159,21 @@ proper over `X` and an isomorphism over `X ∖ Z`; resolve it by
 ResolutionOfSingularitiesCharacteristicZero §7.5 (an isomorphism over the regular locus, which contains
 the preimage of `X ∖ Z`), then apply §7.7 to `𝔞·𝒪` (nonzero at every generic point, as `Z` is nowhere
 dense), which preserves the regular locus off `V(𝔞)` and makes `𝔞·𝒪` invertible and monomial with strict
-normal crossings support; both are projective over their sources, and a proper log resolution is
-dominated by a projective one through Chow's lemma (SchemeAndStackFoundations §4.12) followed by these
-two steps. Blow-ups of stratum closures: LocalUniformization §2.2 (a monoidal transform along a prime
-generated by part of a regular system of parameters is regular, with the explicit parameters
-`z₁, z₂/z₁, …`) and MN, proof of Proposition 3.1.9, for the strata and the skeleton; the order of the
-barycentric subdivision is ConeComplexesAndSubdivisions §5.1's. *Needs:* 2.2, 5.1–5.3;
+normal crossings support; both are projective over their sources. Cofinality of the projective ones:
+for a proper log resolution `π : Y → X`, the regular `Y` is the disjoint union of finitely many integral
+`Y_α`; as `π⁻¹(Z)` is the support of a Cartier divisor, each `Y_α` meets `π⁻¹(X ∖ Z) ≅ X ∖ Z` in exactly
+one connected component `C_α` of the regular `X ∖ Z`, and `α ↦ C_α` is a bijection. The closure `X_α` of
+`C_α` (reduced) is an irreducible component of `X` with `X_α ∖ Z = C_α`, as `C_α` is closed in `X ∖ Z`; so
+`Y_α → X_α` is a modification, an isomorphism over `X_α ∖ Z`, dominated by an `(X_α ∖ Z)`-admissible
+blow-up `X′_α` of the Noetherian integral `X_α` (SchemeAndStackFoundations §4.12,
+*modification_domination*), projective over `X`. The disjoint union of the `X′_α` is reduced, projective
+over `X`, an isomorphism over `X ∖ Z` (the centres lie in `Z`) and maps to `Y` over `X`; the two steps
+applied to it give a projective log resolution factoring through `π`. Chow's lemma alone does not
+suffice: its modification need not be an isomorphism over `X ∖ Z` (Checks). Blow-ups of stratum
+closures: LocalUniformization §2.2 (a monoidal transform along a prime generated by part of a regular
+system of parameters is regular, with the explicit parameters `z₁, z₂/z₁, …`) and MN, proof of
+Proposition 3.1.9, for the strata and the skeleton; the order of the barycentric subdivision is
+ConeComplexesAndSubdivisions §5.1's. *Needs:* 2.2, 5.1–5.3;
 ResolutionOfSingularitiesCharacteristicZero §§7.5, 7.7; SchemeAndStackFoundations §§0.21, 4.11, 4.12,
 4.17; LocalUniformization §2.2; ConeComplexesAndSubdivisions §§3.3, 5.1; Tau Ceti
 `AlgebraicGeometry.Scheme.IdealSheafData.blowup`,
@@ -1174,6 +1189,14 @@ ResolutionOfSingularitiesCharacteristicZero §§7.5, 7.7; SchemeAndStackFoundati
   the barycentric subdivision of the circle, four vertices and four edges, now a simplicial complex.
 - The density of `X ∖ Z` is needed: for `Z = X` and `𝔞 = 0`, the ideal `𝔞·𝒪_Y = 0` is invertible on no
   nonempty `Y`, so `(X, 0)` has no log resolution unless `X = ∅`.
+- Simplicity is read on the irreducible components: for `𝔞 = (u(u − 1))` on `𝔸²_ℚ` the identity is a
+  log resolution with the one-member family `D₁ = V(u(u − 1))`, a regular divisor, and with the family
+  `(V(u), V(u − 1))`. For the first, `D_{{1}}` is reducible, and blowing up the closures of its stratum
+  points, Cartier divisors, changes nothing; for the second, the identity is simple.
+- The open over which `π` is an isomorphism is prescribed: on `X = 𝔸³_ℚ` with `𝔞 = (u)`, the blow-up of
+  a closed point off `Z = V(u)` is regular, projective and a modification of `X`, and `(u)·𝒪` is the ideal
+  of a regular divisor with support the preimage of `Z`; it is no log resolution, not being an
+  isomorphism over `X ∖ Z`. The admissible blow-ups of the route are centred in `Z`.
 
 ### 5.6 The limit theorem for a pair
 
@@ -1275,7 +1298,7 @@ valuative slice of `𝔸²` at the origin.
 
 ### Dependencies
 
-Layers 1–4; SchemeAndStackFoundations §§0.21, 4.11, 4.17; ConeComplexesAndSubdivisions §§1.1–1.3, 3.3,
+Layers 1–4; SchemeAndStackFoundations §§0.21, 4.11, 4.12, 4.17; ConeComplexesAndSubdivisions §§1.1–1.3, 3.3,
 5.1; LocalUniformization §§1.1, 1.2, 2.2, 2.5, 6.3; ResolutionOfSingularitiesCharacteristicZero §§7.5,
 7.7; Mathlib `SSet`, `SimplexCategory`; Tau Ceti `AlgebraicGeometry.Scheme.IdealSheafData.blowup`.
 
@@ -1474,7 +1497,8 @@ valuations on excellent regular `ℚ`-schemes).
 
 §0.20 (*IsNagata.of_finiteType*, *nagata_normalization_finite*: the normalization of an integral
 Nagata scheme is finite), §0.21 (excellent schemes, stable under finite type, and Nagata), §4.11
-(modifications), §4.12 (*modification_domination* by admissible blow-ups and *chow_lemma*), §4.17
+(modifications), §4.12 (*modification_domination*: a modification of a Noetherian integral scheme that
+is an isomorphism over a dense open `U` is dominated by a `U`-admissible blow-up; *chow_lemma*), §4.17
 (`SNCData`, `IsStrictNormalCrossings`: components, strata regular of the right codimension, local equations
 part of a regular system of parameters). For a Check only: §0.22 (a non-Japanese discrete valuation
 ring).
