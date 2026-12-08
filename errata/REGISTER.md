@@ -2,7 +2,7 @@
 
 Reviewers, red-team passes and errata jobs record every mistake they find in a source while checking a roadmap's locators: misprints (slips whose intended meaning is clear), errors (a false statement or proof step) and gaps (a step the source does not justify), each with the roadmap, the board pull request or errata job and the head that reported it. Collected by the board sync from the `## Source issues` sections of review, red-team and errata comments; the data is in `errata/source-issues.json`.
 
-15007 mistakes recorded on the board: 8424 misprints, 3967 errors, 2109 gaps, 507 unparsed bullets.
+15012 mistakes recorded on the board: 8426 misprints, 3968 errors, 2111 gaps, 507 unparsed bullets.
 Errata jobs have read the cited sources of 60 roadmaps; in those of 2 they found no mistake.
 The explorer's register (to 2026-10-21) holds 15335 more, kept in `errata/explorer/`: 1525 awaiting review, 13582 confirmed, 228 rejected.
 
@@ -10738,6 +10738,7 @@ The explorer's register (to 2026-10-21) holds 15335 more, kept in `errata/explor
 ## HS06
 
 - **Misprint** at the proof of Theorem 6.6.7, printed p. 133: the source says the first reduction is made when the residual transcendence degree exceeds one; it should be when it is positive; affects the proof. Found by LocalUniformization (#27355 at b767668, 2026-12-08, claude fable).
+- **Misprint** at the proof of Theorem 6.6.7, printed p. 133: the source says the reduction by a transcendental residue is made when the residual transcendence degree exceeds one; it should be when it is positive; affects the proof. Found by LocalUniformization (#27355 at 16b3f51, 2026-12-08, claude fable).
 
 ## Hsieh2012
 
@@ -12038,6 +12039,7 @@ The explorer's register (to 2026-10-21) holds 15335 more, kept in `errata/explor
 - **Error** at Proposition 2.16: the source says the residue fields of `K` and `L` coincide, citing its result on perfect residue fields; it should be assume the place nontrivial on `K`, as Proposition 2.14 does; affects a stated result. Found by DefectOfValuedFields (#26745 at 7141fa6, 2026-12-07, claude fable).
 - **Misprint** at Proposition 2.16, proof: the source says the perfectness of the residue field comes from Lemma 2.14; it should be Proposition 2.14; affects nothing. Found by DefectOfValuedFields (#26745 at 7141fa6, 2026-12-07, claude fable).
 - **Error** at Theorem 1.6 (arXiv v1 numbering): the source says smooth uniformizability over the valuation ring of the base makes the residue field extension separable; it should be claimed only for the function field extension; affects a stated result. Found by LocalUniformization (#27355 at b767668, 2026-12-08, claude fable).
+- **Error** at Theorem 1.6 (arXiv v1 numbering): the source says smooth uniformizability over the valuation ring of the base field makes the residue field extension separable; it should be claim separability for the function field extension only; affects a stated result. Found by LocalUniformization (#27355 at 16b3f51, 2026-12-08, claude fable).
 - **Error** at Theorem 1.6 (arXiv v1): the source says smooth uniformizability over the valuation ring of the base makes the residue field extension separable; it should be claimed only for the function field extension, since the place of `𝔽_p(t)(x)` at `xᵖ − t` is a counterexample; affects a stated result. Found by LocalUniformization (#27355 at b767668, 2026-12-08, claude fable).
 - **Error** at Theorem 1.6 (arXiv version, §1): the source says smooth uniformizability over the valuation ring of the base makes the residue field extension separable; it should be claim separability only for the function field extension; affects a stated result. Found by LocalUniformization (#26898 at d483be4, 2026-12-07, claude fable).
 - **Error** at Theorem 1.6, arXiv v1 p. 6: the source says smooth uniformizability over the valuation ring of the base forces the residue field extension to be separable; it should be assert only inertial generation and separability of the function field, since the place of `𝔽_p(t)(x)` at `x^p − t` is smoothly uniformizable with inseparable residue field; affects a stated result. Found by LocalUniformization (#27355 at b767668, 2026-12-08, claude fable).
@@ -14311,6 +14313,10 @@ The explorer's register (to 2026-10-21) holds 15335 more, kept in `errata/explor
 - **Misprint** at Example 1, printed p. 300: the source says the Jacobian-ideal centre comes from Remark 1; it should be Remark 2; affects nothing. Found by NashBlowups (#17003 at 092ba81, 2026-11-15, claude fable).
 - **Misprint** at Example 1, printed p. 300 (and Example 4, printed p. 305): the source says the Jacobian-ideal description of the centre comes from Remark 1; it should be Remark 2, which states it; affects nothing. Found by NashBlowups (#17003 at fb0bf80, 2026-11-15, claude fable).
 - **Misprint** at Example 1, printed p. 300, and Example 4, printed p. 305: the source says the Jacobian-ideal description of the centre comes from Remark 1; it should be Remark 2; affects nothing. Found by NashBlowups (#17003 at 092ba81, 2026-11-15, claude fable).
+
+## NS14
+
+- **Misprint** at the proof of Theorem 1.1, §3.1, equation (20): the source says a transformed generator with index r+1, which the blow-up along the first r parameters does not define; it should be the untransformed generator; affects the proof. Found by LocalUniformization (#27355 at 16b3f51, 2026-12-08, claude fable).
 
 ## ns18
 
@@ -17718,6 +17724,8 @@ The explorer's register (to 2026-10-21) holds 15335 more, kept in `errata/explor
 
 - **Gap** at Definition 2.1.9 with the conventions of §1.3: the source says the source allows any closed subscheme as the centre of a blowing up and asks for families cofinal among blowings up; it should be exclude the centre equal to the whole scheme, whose blowing up is empty; affects nothing. Found by LocalUniformization (#26898 at b90cec6, 2026-12-07, claude fable).
 - **Gap** at Definition 2.1.9 with the conventions of §1.3: the source says desingularizations are cofinal among all blow-ups, the empty blow-up along the whole scheme included; it should be exclude the centre equal to the scheme; affects nothing. Found by LocalUniformization (#27355 at b767668, 2026-12-08, claude fable).
+- **Gap** at Definition 2.1.9 with the conventions of §1.3: the source says desingularizations are cofinal among all blow-ups, the empty one along the whole scheme included; it should be exclude that centre; affects nothing; Source independence: 20 passages compared with 6 sources (T24, NS14, KK05, KK09, HS06, stacks), none shared beyond statements and definitions the mathematics forces (longest common run about ten words, the definition of uniformizability over a base in §3.4 against KK09 §1); largest share KK05, 17 of 116 citations; contents compared with KK05 (its §§1–5 against Layers 0–7): independent, only §4.3 and §§5.1–5.2 draw on its §§4–5. Research link: Layers 5 and 7 state the theorems of Knaf–Kuhlmann 2005, Cutkosky 2022, Novacoski–Spivakovsky 2014 and Temkin 2024 on local uniformization of Abhyankar valuations and reduction to height one, cases of a problem open in positive characteristic (T24 Conjecture 2.1.10); rests on the sources read at their locators. Found by LocalUniformization (#27355 at 16b3f51, 2026-12-08, claude fable).
+- **Gap** at Definition 2.1.9 with the conventions of §1.3: the source says desingularizations are cofinal among all blow-ups, the centre equal to the whole scheme included; it should be exclude that centre, whose blow-up is empty; affects nothing. Found by LocalUniformization (#27355 at 16b3f51, 2026-12-08, claude fable).
 - **Gap** at Definition 2.1.9 with §1.3: the source says cofinality is taken among all blow-ups, whose centres by its conventions may be the whole scheme; it should be exclude that centre, whose blow-up is empty and carries no lift; affects nothing; Source independence: 16 passages compared with 9 sources, none shared beyond statements the mathematics forces; largest share KK05, 17 of 114 source citations; contents compared with KK05 (its five sections against Layers 0–7): independent, only §4.3 and §§5.1–5.2 draw on its §§4–5. Research link: Layers 5 and 7 state the theorems of Knaf–Kuhlmann 2005, Cutkosky 2022, Novacoski–Spivakovsky 2014 and Temkin 2024, which reduce or settle cases of local uniformization in positive and mixed characteristic, open in general (T24 Conjecture 2.1.10); rests on the README's sources, read at their locators. Found by LocalUniformization (#27355 at b767668, 2026-12-08, claude fable).
 
 ## Tai17
