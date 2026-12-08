@@ -1,0 +1,16 @@
+{
+ "review": {
+  "status": "accepted",
+  "reviewer": "independent-review-PRREVIEW-VectorBundlesAndIsocrystalsPartII~9",
+  "head": "4e8b9f1c71a6da7df1d69f3839a111ec678bb86e",
+  "pr": 4656,
+  "folder": "VectorBundlesAndIsocrystalsPartII",
+  "date": "2026-12-08",
+  "findings": 0,
+  "blocking": 0,
+  "corrections": 0,
+  "format_notes": 0,
+  "notes": "incremental re-review of 2 changed lines since 4c02328. Checked: the changed Needs line of section 3.5 against its statement, route and Checks (binomial valuations computed; CN25 Lemma 4.13, p. 24 read); the previous C01 and N01, both repaired (PadicPeriodRings 3.1 sources line now carries CN25 Proposition 2.13(ii) and the Colmez pages, verified against the texts); the two files changed outside the folder; the pull request text; dependency check 0 problems; automatic checks all passed; Suggested.lean elaborates with sorry warnings only. Accepted conditional on the declared gap gap:G-HOM. One source misprint recorded (CN25 proof of Lemma 4.13).",
+  "text": "244c53c99140acb7"
+ }
+}
