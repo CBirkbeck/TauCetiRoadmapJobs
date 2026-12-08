@@ -1,0 +1,24 @@
+{
+ "review": {
+  "status": "accepted",
+  "reviewer": "independent-review-PRREVIEW-CyclotomicClassGroupsAndStickelberger~20",
+  "head": "87439e0f51aaf6c1c6c24dda40d4516b67f3fd2c",
+  "pr": 4740,
+  "folder": "CyclotomicClassGroupsAndStickelberger",
+  "date": "2026-12-08",
+  "findings": 0,
+  "blocking": 0,
+  "corrections": 1,
+  "format_notes": 0,
+  "notes": "incremental re-review of 0 changed lines since 87439e0. Checked: the pull request's title and description sentence by sentence against the head and the 12-line change against main; the stated merge order reproduced by three-way merges with the README at #4355, #4396, #4628, #4629 (one conflict each, the Barsotti-Tate Needs line of 4.4); AbelianSchemesAndArithmeticModuli A3.2-A3.3, ModularCurves Layer 0 and NeronModels 5.2 resolved on main; previous C01 repaired, previous C02 carried as C01 (untouched text). Seeded sample: no target in a changed passage. Automatic checks all passed; depcheck 0 problems; Suggested.lean elaborates with 21 sorry warnings only.",
+  "text": "10e34033bcf6c8ae",
+  "carried": {
+   "from": "87439e0f51aaf6c1c6c24dda40d4516b67f3fd2c",
+   "head": "87439e0f51aaf6c1c6c24dda40d4516b67f3fd2c",
+   "findings": 1,
+   "lines": 0,
+   "folders": [],
+   "corrections": true
+  }
+ }
+}
