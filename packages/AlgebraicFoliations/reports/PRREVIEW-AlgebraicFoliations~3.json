@@ -1,0 +1,28 @@
+{
+ "review": {
+  "status": "accepted",
+  "reviewer": "independent-review-PRREVIEW-AlgebraicFoliations~3",
+  "head": "a37228bbab35dca6010478177a42ef05650ddd67",
+  "pr": 4690,
+  "folder": "AlgebraicFoliations",
+  "date": "2026-12-08",
+  "findings": 0,
+  "blocking": 0,
+  "corrections": 1,
+  "format_notes": 1,
+  "notes": "incremental re-review of 0 changed lines since a37228b; checked the pull request's title and description against the head and main (one small correction: JetSchemesAndArcSpaces is on main now, the description still lists it as open), the previous review's C01 and N01, the automatic checks (all passed), the dependency check (0 problems), the elaboration of Suggested.lean (nine sorry warnings only), no change outside the folder; one adversarial row computed for Saito's criterion; the seeded sample falls in untouched text and stands as in the previous review",
+  "text": "55be6ca274ac1df2",
+  "carried": {
+   "from": "a37228bbab35dca6010478177a42ef05650ddd67",
+   "head": "a37228bbab35dca6010478177a42ef05650ddd67",
+   "findings": 1,
+   "lines": 0,
+   "folders": [],
+   "corrections": true
+  },
+  "rewrote": {
+   "from": "992b194b92bfd9eb",
+   "to": "55be6ca274ac1df2"
+  }
+ }
+}
