@@ -1,0 +1,30 @@
+{
+ "review": {
+  "status": "accepted",
+  "reviewer": "independent-review-PRREVIEW-ZeroFreeRegionsAndPrimesInShortWindows~16",
+  "head": "f084ad57fa7516dd5a7005ba4c6d25bbe93dd0f9",
+  "pr": 4687,
+  "folder": "ShortGRH/ZeroFreeRegionsAndPrimesInShortWindows",
+  "date": "2026-12-08",
+  "findings": 0,
+  "blocking": 0,
+  "corrections": 1,
+  "format_notes": 0,
+  "notes": "incremental re-review of 0 changed lines since b7dd0db; the pull request's title and description were read against this head and agree with it (this folder's one changed line, the LFunctions declarations added, ModularCurves §0.10 and its citations); LFunctions §§5.5, 6.8, 6.11, 6.13 resolved at this head; 3.2 (a), (b), (e) and 4.4 (c) recomputed for the character mod 4; automatic checks all passed; depcheck 0 problems; Suggested.lean elaborates with six sorry warnings only; one small correction carried over, on untouched text; Montgomery-Vaughan not readable",
+  "text": "e1aa80c44d2cd61e",
+  "carried": {
+   "from": "f084ad57fa7516dd5a7005ba4c6d25bbe93dd0f9",
+   "head": "fb96da42919c6f5bb8b16b5a1502d07ebc81b851",
+   "findings": 1,
+   "lines": 5,
+   "folders": [
+    "ShortGRH/ZeroFreeRegionsAndPrimesInShortWindows"
+   ],
+   "corrections": true
+  },
+  "rewrote": {
+   "from": "50f59df803658629",
+   "to": "e1aa80c44d2cd61e"
+  }
+ }
+}
