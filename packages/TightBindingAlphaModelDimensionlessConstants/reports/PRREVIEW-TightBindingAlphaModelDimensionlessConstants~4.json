@@ -1,0 +1,16 @@
+{
+ "review": {
+  "status": "needs_changes",
+  "reviewer": "independent-review-PRREVIEW-TightBindingAlphaModelDimensionlessConstants~4",
+  "head": "5d484a7487e9cb5168dae3808ea354256ab4bd75",
+  "pr": 3912,
+  "folder": "TightBindingAlphaModelDimensionlessConstants",
+  "date": "2026-12-08",
+  "findings": 1,
+  "blocking": 1,
+  "corrections": 4,
+  "format_notes": 4,
+  "notes": "Full review. All 12 sampled targets and every statement recomputed (exact values at d = 2, 3, 4; numerics for d up to 3000 and d = 1e5; degenerate N, t, a, k, n); all true as written. One finding (P2): GraphSpectra is credited with declarations and Tau Ceti modules that exist nowhere. Brouwer-Haemers 1.4.4 p. 9 read in the cached text; Ashcroft-Mermin and Mandelstam-Tamm not readable. Seven physlib files opened: the cited places exist, and Layer 3 restates results formalised there (reported to the human reviewers). Dependency check 0 problems; Suggested.lean elaborates with sorry as the only warning; one-tactic probe run on a scratch copy; automatic checks all passed. Scope and reuse questions left for the human reviewers.",
+  "text": "a9b4f3532f6878ca"
+ }
+}
