@@ -1,0 +1,16 @@
+{
+ "review": {
+  "status": "accepted",
+  "reviewer": "independent-review-PRREVIEW-BeilinsonFlach~7",
+  "head": "14ff4c52d00a9ae012065002c2a04d14f5827b70",
+  "pr": 4458,
+  "folder": "BeilinsonFlach",
+  "date": "2026-12-08",
+  "findings": 0,
+  "blocking": 0,
+  "corrections": 0,
+  "format_notes": 0,
+  "notes": "incremental re-review of 4 changed lines since 9121346. Checked: the previous report's C01 (Suggested.lean docstring now names the p-stabilized Eisenstein input) and N01 (locator now 'proof of Theorem 4.5.7') are both repaired; the formula and sign of F^(p)_(0,1,b) read in the proof of KLZ15 Theorem 4.5.7; the docstring against the U_p eigenvalue p^(k-j) of section 2.1; pull-request title and description against this head; no change outside the pull request's four folders against the base; dependency check 0 problems; Suggested.lean elaborates with no error or warning (import and docstring only, no declaration to probe); one form check (anchor before the LZ25 reference) set aside as a false positive; overlaps: none.",
+  "text": "f05e3692f3842f61"
+ }
+}
