@@ -1,0 +1,16 @@
+{
+ "review": {
+  "status": "accepted",
+  "reviewer": "independent-review-PRREVIEW-AxiomaticCharacterizationsOfEntropy~3",
+  "head": "3c8351d064bcb49b26ec4dd48bec0e2b7e60486e",
+  "pr": 4782,
+  "folder": "AxiomaticCharacterizationsOfEntropy",
+  "date": "2026-12-08",
+  "findings": 0,
+  "blocking": 0,
+  "corrections": 1,
+  "format_notes": 1,
+  "notes": "Full re-review. Previous R01, C01, C02, N01, N02 all repaired. All 13 sampled targets checked against Leinster2021 at their locators (30 numbered items, 5 equations) and Theorem 2 of BFL2011; every statement, Check and worked example recomputed by hand (adversarial table in the report). Suggested.lean elaborates with 13 sorry warnings only; one-tactic probe closes none of the 13 theorems; 21 library declarations opened at the pin. Automatic checks all passed; depcheck 0 problems, no UPWARD or CYCLE; no change outside the folder. Cross-roadmap citations resolved on main; no second owner in the six closest roadmaps or the open heads. Outside Lean repositories and Faddeev (1956) not opened. Three points for the human reviewers (single source, arXiv notice, outside formalisations).",
+  "text": "9e234b2b7a0f8eaa"
+ }
+}
