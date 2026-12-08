@@ -1,0 +1,16 @@
+{
+ "review": {
+  "status": "accepted",
+  "reviewer": "independent-review-PRREVIEW-EquivariantGlNLinkHomology~12",
+  "head": "36b20c800d23defef63753b71a14c94ec578d34b",
+  "pr": 3924,
+  "folder": "EquivariantGlNLinkHomology",
+  "date": "2026-12-08",
+  "findings": 0,
+  "blocking": 0,
+  "corrections": 0,
+  "format_notes": 0,
+  "notes": "incremental re-review of 6 changed lines since 7580dea: the previous report's C01 (hypothesis on the abutment in §6.2 and the Summary) and N01 (cup, cap and saddle exponents in §5.2) are both repaired; recomputed the exponents on cup, cap, saddle and birth-then-merge, and the square-root hypothesis on P = x²(x − 2) over ℚ and ℂ; seeded sample falls in the change at §5.2 and §6.2 only; automatic checks all passed, depcheck 0 problems, Suggested.lean (unchanged) elaborates with two sorry warnings only; pull request text agrees with the head; no change outside the folder.",
+  "text": "934a9f8e3eca74b7"
+ }
+}
