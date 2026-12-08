@@ -1,0 +1,26 @@
+{
+ "review": {
+  "status": "accepted",
+  "reviewer": "independent-review-PRREVIEW-ToroidalSemistableReduction~2",
+  "head": "4040771e5850cfdfd3993f3807b156a95d127fff",
+  "pr": 4807,
+  "folder": "ToroidalSemistableReduction",
+  "date": "2026-12-08",
+  "findings": 0,
+  "blocking": 0,
+  "corrections": 2,
+  "format_notes": 0,
+  "notes": "Full second review at the head the previous review read (no changed line in the folder). Previous review had no findings; its two small corrections (consumers line on Kollár–Nicaise–Xu; ConeComplexesAndSubdivisions scope attribution) are unchanged and carried. Seeded sample of 15 targets (0.3, 3.1–3.3, 4.1–4.4, 5.1, 6.4, 7.1–7.3, 8.2, 8.4) verified at the text: 58 locators in Abramovich–Karu, Illusie–Temkin, T. Saito, Karu, Casalaina-Martin, Kawamata, Kollár–Nicaise–Xu; KKMS, Tsuji and Yoshioka are uncertified and checked only through citing texts. Adversarial table with computed values for every sampled target and both Lean theorems (degenerate covers for 6.4, the Reeve-tetrahedron Check, Cartier-cover lattices). Automatic checks all passed; depcheck 50 roadmaps, 205 edges, 0 problems; lake env lean on Suggested.lean: two sorry warnings only; elaborated types match README 4.4, 6.4, 8.5. Supplier sections resolved on main and at the open heads of ToroidalEmbeddings, ConeComplexesAndSubdivisions and LocalUniformization; cited library declarations found at the pins. Both declared gaps are in plan.json and the README with a named supplier. One question for the author (blow-up form of 6.2); one source issue (saito2004).",
+  "text": "baac7f6155fc9be9",
+  "carried": {
+   "from": "4040771e5850cfdfd3993f3807b156a95d127fff",
+   "head": "991a024180defa9709bcc205fa2cba9dc41bb58a",
+   "findings": 2,
+   "lines": 6,
+   "folders": [
+    "ToroidalSemistableReduction"
+   ],
+   "corrections": true
+  }
+ }
+}
