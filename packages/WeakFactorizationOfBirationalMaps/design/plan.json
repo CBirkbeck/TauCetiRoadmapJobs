@@ -1,0 +1,1618 @@
+{
+  "roadmap": "WeakFactorizationOfBirationalMaps",
+  "title": "Weak factorization of birational maps",
+  "parent": null,
+  "summary": "Weak factorization of proper birational maps of regular quasi-excellent ℚ-schemes and functorial weak factorization of blowings up (Abramovich–Temkin), through relatively affine actions of diagonalizable groups and their quotients, Luna's fundamental lemma, toroidal actions and torification, variation of 𝔾_m-quotients of projective fibrations, birational cobordisms, and toroidal weak factorization in any characteristic.",
+  "baseline": {
+    "mathlib": "1b1ccf4b088b32fa3f23f2de1127433254a81e1e",
+    "tauceti": "2fd255d997f47c0b5d834ee416c7015d55444ce5"
+  },
+  "layers": [
+    {
+      "key": "0",
+      "title": "Birational maps, blow-ups and weak factorizations",
+      "targets": [
+        {
+          "id": "0.1",
+          "kind": "definition",
+          "name": "ProperBirationalMap",
+          "statement": "A proper birational map X1 ⇢ X2 of reduced separated schemes is a partial isomorphism of dense opens whose graph closure in X1 × X2 is proper over both factors; it is an isomorphism on an open U when U lies in its domain and it restricts to an open immersion of U.",
+          "hypotheses": [
+            "X1, X2 reduced separated schemes"
+          ],
+          "locator": {
+            "source": "akmw2002",
+            "where": "Definition 1.5.3; Abramovich–Temkin 2019 §1.6"
+          },
+          "prerequisites": [
+            "mathlib:AlgebraicGeometry.Scheme.PartialIso",
+            "mathlib:AlgebraicGeometry.Scheme.PartialIso.trans",
+            "mathlib:AlgebraicGeometry.IsProper",
+            "mathlib:AlgebraicGeometry.IsSeparated",
+            "tauceti:TauCeti.AlgebraicGeometry.IsModification",
+            "mathlib:AlgebraicGeometry.IsFinite.of_isProper_of_locallyQuasiFinite",
+            "tauceti:TauCeti.AlgebraicGeometry.IsModification.isIso_of_isFinite"
+          ],
+          "api": [
+            {
+              "name": "inverse",
+              "role": "construction",
+              "statement": "The inverse of a proper birational map is one."
+            },
+            {
+              "name": "comp",
+              "role": "construction",
+              "statement": "Proper birational maps compose as partial isomorphisms, associatively; for reduced separated Noetherian schemes the composite is again proper birational when the first map or the inverse of the second is a morphism (graph closure in X1 ×_{X2} Γ2), or when all three schemes are proper over a separated base and the maps are over it."
+            },
+            {
+              "name": "ofModification",
+              "role": "constructor",
+              "statement": "A modification of reduced separated schemes is a proper birational map with graph its graph."
+            },
+            {
+              "name": "components",
+              "role": "structure",
+              "statement": "For regular Noetherian schemes a proper birational map induces a bijection of connected components."
+            }
+          ],
+          "tests": [
+            {
+              "name": "dim_le_one",
+              "kind": "degenerate",
+              "statement": "Regular Noetherian separated schemes of dimension at most one: every proper birational map is an isomorphism, so l = 0."
+            },
+            {
+              "name": "cremona",
+              "kind": "computation",
+              "statement": "The quadratic Cremona map of P²_ℚ is a proper birational map, an isomorphism on the complement of the coordinate lines."
+            },
+            {
+              "name": "affine_line_in_P1",
+              "kind": "non-example",
+              "statement": "The open immersion 𝔸¹ → ℙ¹ gives a partial isomorphism whose graph closure is not proper over ℙ¹."
+            }
+          ]
+        },
+        {
+          "id": "0.2",
+          "kind": "theorem",
+          "name": "IdealSheafData.blowup_steps",
+          "statement": "Blow-ups as steps: composites of blow-ups along nonzero coherent ideals of an integral Noetherian scheme are blow-ups, U-admissible when the centres miss U; a blow-up factoring through a proper birational morphism Z → X is the blow-up of Z along the extended ideal; blowing up a disjoint union of centres is blowing them up in turn; a projective birational morphism to a regular Noetherian scheme is the blow-up of a canonical coherent ideal without invertible factors, unit on U and functorial for flat surjective morphisms of regular schemes; composites of projective birational morphisms over a regular scheme are blow-ups of an ideal unit on U.",
+          "hypotheses": [
+            "X Noetherian, integral componentwise",
+            "for the projective statements X regular"
+          ],
+          "locator": {
+            "source": "abramovich-temkin2019",
+            "where": "Lemma 2.1.9, §§2.1.8, 2.1.10"
+          },
+          "prerequisites": [
+            "tauceti:AlgebraicGeometry.Scheme.IdealSheafData.blowup",
+            "tauceti:AlgebraicGeometry.Scheme.IdealSheafData.blowupToBase",
+            "tauceti:AlgebraicGeometry.Scheme.IdealSheafData.blowupLift",
+            "tauceti:AlgebraicGeometry.Scheme.IdealSheafData.existsUnique_comp_blowupToBase_eq_of_isEffectiveCartier",
+            "tauceti:AlgebraicGeometry.Scheme.IdealSheafData.isProper_blowupToBase",
+            "tauceti:AlgebraicGeometry.Scheme.IdealSheafData.isIso_blowupToBase_restrict_of_disjoint_support",
+            "tauceti:AlgebraicGeometry.Scheme.IdealSheafData.blowupMap",
+            "tauceti:AlgebraicGeometry.Scheme.IdealSheafData.isPullback_blowupMap_of_flat",
+            "roadmap:LocalUniformization §3.2",
+            "roadmap:SchemeAndStackFoundations §4.12",
+            "roadmap:StableReduction §2.5",
+            "roadmap:StableReduction §4.1",
+            "roadmap:PurityForFlatCohomology §7.4",
+            "target:0.1"
+          ],
+          "api": [
+            {
+              "name": "blowup_comp",
+              "role": "composition",
+              "statement": "Composite of blow-ups of an integral Noetherian scheme along nonzero coherent ideals is a blow-up; U-admissible if the centres miss U."
+            },
+            {
+              "name": "blowup_of_factor",
+              "role": "universal property",
+              "statement": "If Bl_I X → X factors through proper birational Z → X then Bl_I X = Bl_{I·O_Z} Z."
+            },
+            {
+              "name": "blowup_disjoint",
+              "role": "decomposition",
+              "statement": "The blow-up along Z′ ⊔ Z″ is the blow-up along Z′ followed by the blow-up along the preimage of Z″."
+            },
+            {
+              "name": "idealOfProjective",
+              "role": "construction",
+              "statement": "The ideal I_f without invertible factors of a projective birational f : Y → X over regular X, with Y ≅ Bl_{I_f} X, I_f unit where f is projectively the identity, I_{g*f} = I_f·O_{X′} for flat surjective g."
+            }
+          ],
+          "tests": [
+            {
+              "name": "three_points",
+              "kind": "computation",
+              "statement": "Blowing up three coordinate points of ℙ² at once or one at a time gives the same scheme over ℙ²."
+            },
+            {
+              "name": "hironaka",
+              "kind": "non-example",
+              "statement": "A proper non-projective birational morphism onto ℙ³ is not a blow-up of a coherent ideal."
+            },
+            {
+              "name": "no_invertible_factor",
+              "kind": "characterisation",
+              "statement": "On 𝔸², the ideal attached to Bl₀𝔸² is (x, y), not (x², xy) = (x)(x, y)."
+            }
+          ]
+        },
+        {
+          "id": "0.3",
+          "kind": "definition",
+          "name": "HasNormalCrossingsWith",
+          "statement": "A regular closed subscheme Z of a regular scheme X has normal crossings with a normal crossings divisor D when every point z of Z has an étale neighbourhood (X′, z′) with a regular system of parameters of O_{X′,z′} cutting out Z ×_X X′ by a subset and each irreducible component of D ×_X X′ through z′ by one parameter (étale-local; simple normal crossings with a strict normal crossings D: parameters of O_{X,z} itself, an equivalent condition for such D); permissible blow-up sequences have regular centres with simple normal crossings with the accumulated boundary; their blow-ups are regular with strict normal crossings boundaries.",
+          "hypotheses": [
+            "X regular",
+            "D normal crossings"
+          ],
+          "locator": {
+            "source": "abramovich-temkin2019",
+            "where": "§2.3.1"
+          },
+          "prerequisites": [
+            "roadmap:SchemeAndStackFoundations §4.17",
+            "roadmap:SchemeAndStackFoundations §4.13",
+            "roadmap:ResolutionOfSingularitiesCharacteristicZero §1.3",
+            "roadmap:ResolutionOfSingularitiesCharacteristicZero §1.5",
+            "tauceti:TauCeti.AlgebraicGeometry.IsRegular"
+          ],
+          "api": [
+            {
+              "name": "blowup_regular",
+              "role": "preservation",
+              "statement": "Blowing up a regular centre with normal crossings keeps X regular and the boundary normal crossings (strict if D strict and crossings simple)."
+            },
+            {
+              "name": "compare_coordinates",
+              "role": "compatibility",
+              "statement": "Over a smooth scheme over a field of characteristic 0, simple normal crossings agrees with the simultaneous coordinate condition of ResolutionOfSingularitiesCharacteristicZero §§1.3, 1.5."
+            }
+          ],
+          "tests": [
+            {
+              "name": "parabola",
+              "kind": "non-example",
+              "statement": "V(y − x²) does not have normal crossings with V(xy) at the origin."
+            },
+            {
+              "name": "centre_in_component",
+              "kind": "computation",
+              "statement": "In 𝔸³ with D = V(x), the line V(x, y) has normal crossings with D."
+            },
+            {
+              "name": "node_etale_local",
+              "kind": "computation",
+              "statement": "For the nodal cubic D = V(y² − x²(x + 1)) ⊆ 𝔸²_ℚ the node z has normal crossings with D (u = y − xs, v = y + xs on s² = 1 + x); a Zariski-local reading excludes z and leaves (𝔸²_ℚ, m_z, D) in Bl_rs without a weak factorization."
+            }
+          ]
+        },
+        {
+          "id": "0.4",
+          "kind": "definition",
+          "name": "WeakFactorization",
+          "statement": "A weak factorization of a proper birational map φ : X1 ⇢ X2 of separated regular Noetherian schemes respecting U is a chain of proper birational maps through separated regular Noetherian schemes composing to φ, each an isomorphism on U, each step or its inverse the blow-up of a regular centre disjoint from U, with projectivity index i0; a blowing up with boundary (X2, I, D2) needs no separatedness, and its weak factorization is a chain of regular Noetherian blow-ups V_i of ideals J_i on X2, unit on U, with the birational maps over X2 that are the identity over U, each step or its inverse the blow-up of a regular centre disjoint from U, the preimages of D2 normal crossings and the centres with normal crossings with them; for separated X2 it is a weak factorization in the first sense with i0 = 0; the categories Bl_rs and Fact_rs have regular surjective morphisms pulling back I, D2 and the J_i as arrows.",
+          "hypotheses": [
+            "for proper birational maps, X1, X2 separated regular Noetherian",
+            "for Bl_rs, X2 regular Noetherian quasi-excellent, not necessarily separated"
+          ],
+          "locator": {
+            "source": "abramovich-temkin2019",
+            "where": "§1.2 conditions (1)–(5), Definitions 1.3.1, 1.3.2; Abramovich–Karu–Matsuki–Włodarczyk Theorems 0.1.1, 0.3.1"
+          },
+          "prerequisites": [
+            "target:0.1",
+            "target:0.2",
+            "target:0.3",
+            "roadmap:ResolutionOfSingularitiesCharacteristicZero §7.0",
+            "roadmap:SchemeAndStackFoundations §0.21",
+            "tauceti:AlgebraicGeometry.Scheme.IdealSheafData.blowupMap",
+            "tauceti:AlgebraicGeometry.Scheme.IdealSheafData.isPullback_blowupMap_of_flat"
+          ],
+          "api": [
+            {
+              "name": "pullback",
+              "role": "functoriality",
+              "statement": "An arrow g of Bl_rs pulls back a weak factorization to one of the source; arrows of Fact_rs are determined by g."
+            },
+            {
+              "name": "baseChange_blowup",
+              "role": "compatibility",
+              "statement": "An arrow g induces X1′ ≅ X1 ×_{X2} X2′."
+            }
+          ],
+          "tests": [
+            {
+              "name": "identity",
+              "kind": "degenerate",
+              "statement": "I = O and D2 = ∅: l = 0 is a weak factorization."
+            },
+            {
+              "name": "open_cases",
+              "kind": "computation",
+              "statement": "D2 = ∅ gives U = X2 ∖ V(I); V(I) ⊆ D2 gives U = X2 ∖ D2."
+            },
+            {
+              "name": "doubled_line",
+              "kind": "degenerate",
+              "statement": "X2 the affine line over ℚ with doubled origin, I = O, D2 = ∅: an object of Bl_rs with an arrow to Spec ℚ and the weak factorization l = 0; the identity of X2 is no proper birational map in the sense of 0.1."
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "key": "1",
+      "title": "Relatively affine actions of diagonalizable groups",
+      "targets": [
+        {
+          "id": "1.1",
+          "kind": "theorem",
+          "name": "RelativelyAffineAction.quotient",
+          "statement": "For a relatively affine action of D_L on X, the quotient X ⫽ G = Spec_Z (f_*O_X)^G does not depend on Z; X → X ⫽ G is affine, submersive and a universal categorical quotient commuting with base change; each fibre has a unique closed orbit, in the closure of every orbit of the fibre; relatively affine actions glue along strongly equivariant opens.",
+          "hypotheses": [
+            "G = D_L, L finitely generated",
+            "an affine equivariant X → Z with trivial action on Z"
+          ],
+          "locator": {
+            "source": "abramovich-temkin2018",
+            "where": "§5.1.1, Theorem 5.1.2, Lemma 5.1.5, Example 5.1.6"
+          },
+          "prerequisites": [
+            "roadmap:WeightedBlowUps §0.2",
+            "roadmap:WeightedBlowUps §0.3",
+            "roadmap:SchemeAndStackFoundations §1.13",
+            "roadmap:GroupSchemesOverABase §1.1"
+          ],
+          "api": [
+            {
+              "name": "isStronglyEquivariantOpen",
+              "role": "definition",
+              "statement": "An open is strongly equivariant when it is the preimage of an open of X ⫽ G."
+            }
+          ],
+          "tests": [
+            {
+              "name": "weights_one_minus_one",
+              "kind": "computation",
+              "statement": "𝔾_m on 𝔸² with weights 1, −1: quotient 𝔸¹, three orbits over 0, the origin closed."
+            },
+            {
+              "name": "Gm_in_A1",
+              "kind": "non-example",
+              "statement": "𝔾_m ⊆ 𝔸¹ (weight 1) is equivariant but not strongly equivariant."
+            },
+            {
+              "name": "P1_not_rel_affine",
+              "kind": "non-example",
+              "statement": "𝔾_m acting on ℙ¹ by scaling one coordinate is not relatively affine."
+            }
+          ]
+        },
+        {
+          "id": "1.2",
+          "kind": "definition",
+          "name": "RelativelyAffineAction.specialOrbit",
+          "statement": "Stabilizer group schemes, orbits, special orbits, equivariant localization along a special orbit, local actions, and fixed-point schemes; a local action is exactly an L-local affine one; fixed-point schemes of actions on regular schemes are regular.",
+          "hypotheses": [
+            "relatively affine action of D_L"
+          ],
+          "locator": {
+            "source": "abramovich-temkin2018",
+            "where": "§§3.1.3, 3.1.4, 5.1.8–5.1.13, Lemma 5.1.10, Proposition 5.1.16"
+          },
+          "prerequisites": [
+            "target:1.1"
+          ],
+          "api": [
+            {
+              "name": "local_iff",
+              "role": "characterisation",
+              "statement": "Local ⇔ X affine with L-local ring ⇔ X ⫽ G local."
+            },
+            {
+              "name": "unit_criterion",
+              "role": "characterisation",
+              "statement": "On X_O, a homogeneous element of degree l is a unit iff l ∈ Ker(L → L_O) and it does not vanish on O."
+            },
+            {
+              "name": "fixed_regular",
+              "role": "preservation",
+              "statement": "X regular ⇒ X^H regular."
+            }
+          ],
+          "tests": [
+            {
+              "name": "mu2_stabilizer",
+              "kind": "computation",
+              "statement": "Weights 1, 2 on 𝔸²: the stabilizer of (0, 1) is μ₂."
+            },
+            {
+              "name": "mu2_fixed_scheme",
+              "kind": "non-example",
+              "statement": "μ₂ on Spec ℤ[x], x odd: fixed scheme V(x), not the pointwise-fixed locus V(2x)."
+            }
+          ]
+        },
+        {
+          "id": "1.3",
+          "kind": "theorem",
+          "name": "RelativelyAffineAction.isGeometricQuotient",
+          "statement": "If every fibre of X → X ⫽ G is a single orbit, the quotient satisfies IsGeometricQuotient of SchemeAndStackFoundations §1.17; periodic gradings give geometric quotients.",
+          "hypotheses": [
+            "relatively affine action of D_L",
+            "every fibre a single orbit"
+          ],
+          "locator": {
+            "source": "abramovich-temkin2018",
+            "where": "§5.1.7"
+          },
+          "prerequisites": [
+            "target:1.1",
+            "target:1.2",
+            "roadmap:SchemeAndStackFoundations §1.17",
+            "roadmap:WeightedBlowUps §0.5"
+          ],
+          "api": [],
+          "tests": [
+            {
+              "name": "punctured_plane",
+              "kind": "computation",
+              "statement": "𝔾_m on 𝔸² ∖ 0 with weights 1, 1: geometric quotient ℙ¹; on 𝔸² not geometric."
+            },
+            {
+              "name": "trivial_action",
+              "kind": "degenerate",
+              "statement": "Trivial action of 𝔾_m on Spec k: geometric although not periodic (for μ_n the ring k is periodic)."
+            }
+          ]
+        },
+        {
+          "id": "1.4",
+          "kind": "definition",
+          "name": "GmAction.plusMinusLoci",
+          "statement": "For a relatively affine 𝔾_m-action, X₋ (resp. X₊) is the open of points without a limit at 0 (resp. ∞); locally X₋ = X ∖ V(A_{<0}), X₊ = X ∖ V(A_{>0}); F⁺, F⁻ for fixed sets; relatively affine actions on X±; strongly equivariant morphisms pull back X±; the toric formula on 𝔸ⁿ.",
+          "hypotheses": [
+            "relatively affine 𝔾_m-action",
+            "sign rule of EquivariantIntersectionTheory, Conventions item 2"
+          ],
+          "locator": {
+            "source": "akmw2002",
+            "where": "Definitions 2.1.1 (2), 2.1.2, Example 2.2.1; Abramovich–Temkin 2018 §5.1.17, Lemmas 5.1.18, 5.3.8"
+          },
+          "prerequisites": [
+            "target:1.1",
+            "target:1.2",
+            "roadmap:EquivariantIntersectionTheory Conventions"
+          ],
+          "api": [
+            {
+              "name": "cover",
+              "role": "structure",
+              "statement": "Spec A_f, f homogeneous of positive (negative) degree, cover X₊ (X₋) by strongly equivariant opens."
+            }
+          ],
+          "tests": [
+            {
+              "name": "sign_witness",
+              "kind": "computation",
+              "statement": "𝔾_m on 𝔸¹ with weight 1: X₋ = ∅, X₊ = 𝔸¹ ∖ 0; the reversed reading gives X₊ = ∅."
+            },
+            {
+              "name": "weights_11m1",
+              "kind": "computation",
+              "statement": "Weights (1, 1, −1) on 𝔸³: X₋/𝔾_m = 𝔸², X₊/𝔾_m = Bl₀𝔸²."
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "key": "2",
+      "title": "Strongly equivariant morphisms and Luna's fundamental lemma",
+      "targets": [
+        {
+          "id": "2.1",
+          "kind": "definition",
+          "name": "IsStronglyEquivariant",
+          "statement": "f : X′ → X is strongly equivariant when it is the base change of its quotient; strongly P when moreover f ⫽ G has P; stability under composition, base change, cancellation and diagonals; quotients in stages with split free residual actions.",
+          "hypotheses": [
+            "relatively affine actions of D_L"
+          ],
+          "locator": {
+            "source": "abramovich-temkin2018",
+            "where": "§§5.3.1, 5.3.3, Lemma 5.3.2, Corollary 5.4.5"
+          },
+          "prerequisites": [
+            "target:1.1",
+            "target:1.2",
+            "roadmap:WeightedBlowUps §0.3"
+          ],
+          "api": [
+            {
+              "name": "comp",
+              "role": "composition",
+              "statement": "Composites and base changes of strongly equivariant morphisms are strongly equivariant."
+            }
+          ],
+          "tests": [
+            {
+              "name": "Gm_in_A1",
+              "kind": "non-example",
+              "statement": "𝔾_m ⊆ 𝔸¹ is étale and equivariant but not strongly equivariant."
+            },
+            {
+              "name": "translation",
+              "kind": "computation",
+              "statement": "𝔾_m acting on itself is split free."
+            }
+          ]
+        },
+        {
+          "id": "2.2",
+          "kind": "definition",
+          "name": "IsInert",
+          "statement": "Pointwise inert (fixed-point reflecting), fiberwise inert (stabilizers act trivially on fibres) and inert (stabilizer schemes pull back) morphisms, with their implications; for locally Noetherian X and X′, the equivalences of fiberwise inertness with X′^H = X^H ×_X X′ and with the differential criterion, and the reduced-fibre equivalence.",
+          "hypotheses": [
+            "equivariant morphism carrying special orbits to special orbits",
+            "X, X′ locally Noetherian, for the equivalences and the reduced-fibre implication"
+          ],
+          "locator": {
+            "source": "abramovich-temkin2018",
+            "where": "§§5.5.1, 5.5.3, Lemma 5.5.2"
+          },
+          "prerequisites": [
+            "target:1.2",
+            "target:2.1"
+          ],
+          "api": [],
+          "tests": [
+            {
+              "name": "square_map",
+              "kind": "non-example",
+              "statement": "x ↦ x² from weight 1 to weight 2 on 𝔸¹ is not pointwise inert."
+            },
+            {
+              "name": "non_noetherian_fixed_points",
+              "kind": "non-example",
+              "statement": "A = k[t]_(t), B = A ⊕ K/A with K/A in degree 1 and square zero: fiberwise inert, but X′^{𝔾_m} = Spec A ≠ X′ = X^{𝔾_m} ×_X X′; B is not Noetherian."
+            }
+          ]
+        },
+        {
+          "id": "2.3",
+          "kind": "theorem",
+          "name": "luna_fundamental_lemma",
+          "statement": "Luna's fundamental lemma for diagonalizable groups: f is strongly equivariant iff fiberwise inert with trivial stabilizer action on H₁(L_{X′/X} ⊗^L k(x′)) at a point x′ of each special orbit; for P regular, smooth, étale or open immersion, pointwise inert + P ⇔ inert + P ⇔ strongly equivariant + P ⇔ strongly P.",
+          "hypotheses": [
+            "X, X′ locally Noetherian",
+            "relatively affine actions of D_L"
+          ],
+          "locator": {
+            "source": "abramovich-temkin2018",
+            "where": "Theorem 5.6.4 (i), (ii)"
+          },
+          "prerequisites": [
+            "target:2.1",
+            "target:2.2",
+            "mathlib:Algebra.H1Cotangent",
+            "roadmap:ResolutionOfSingularitiesCharacteristicZero §7.0",
+            "roadmap:WeightedBlowUps §0.3"
+          ],
+          "api": [],
+          "tests": [
+            {
+              "name": "akmw_strongly_etale",
+              "kind": "compatibility",
+              "statement": "AKMW's strongly étale morphisms (Definition 1.7.1) are those strongly satisfying étale."
+            },
+            {
+              "name": "Gm_in_A1",
+              "kind": "non-example",
+              "statement": "𝔾_m ⊆ 𝔸¹ does not carry special orbits to special orbits."
+            },
+            {
+              "name": "derived_H1_not_naive",
+              "kind": "non-example",
+              "statement": "For k → k[x]/(x²), characteristic not 2: H₁(L) ⊗ k is spanned by x·e (weight 3) and H₁(L ⊗^L k) by e (weight 2), the natural map is zero; μ₃ acts trivially on the first only."
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "key": "3",
+      "title": "Toroidal actions and toroidal quotients",
+      "targets": [
+        {
+          "id": "3.1",
+          "kind": "definition",
+          "name": "IsToroidalAction",
+          "statement": "Actions of D_L on toroidal schemes, equivariant charts, G-simple actions (stabilizers trivial on characteristic monoids) and toroidal actions (simple, stabilizers trivial on log strata); permanence under strict and fixed-point reflecting morphisms; the graded monoid M_O of a special orbit of a simple action.",
+          "hypotheses": [
+            "toroidal scheme (X, U)",
+            "action of D_L preserving U"
+          ],
+          "locator": {
+            "source": "abramovich-temkin2017",
+            "where": "§§3.1.1–3.1.7, 3.2.7, Lemmas 3.1.6, 3.1.9, 3.2.3, 3.2.6, 3.2.8"
+          },
+          "prerequisites": [
+            "roadmap:ToroidalEmbeddings §2.2",
+            "roadmap:ToroidalEmbeddings §2.3",
+            "roadmap:ToroidalEmbeddings §3.1",
+            "roadmap:CrystallineCohomology CR.5:log-algebra.1",
+            "roadmap:CrystallineCohomology CR.5:log-algebra.2",
+            "target:1.1",
+            "target:1.2"
+          ],
+          "api": [],
+          "tests": [
+            {
+              "name": "weights_one_minus_one",
+              "kind": "computation",
+              "statement": "Weights 1, −1 on (𝔸², V(xy)) have a global strongly equivariant chart, so toroidal."
+            },
+            {
+              "name": "empty_boundary",
+              "kind": "non-example",
+              "statement": "Weights 1, 1 on (𝔸², ∅) are simple but not toroidal at the origin."
+            },
+            {
+              "name": "swap",
+              "kind": "non-example",
+              "statement": "μ₂ swapping coordinates of (𝔸², V(xy)) is not simple, and (1, 0) ∈ M̄ has no homogeneous lift, so there is no grading χ_O at the origin."
+            }
+          ]
+        },
+        {
+          "id": "3.2",
+          "kind": "theorem",
+          "name": "exists_stronglyEquivariant_chart",
+          "statement": "Strictly locally toroidal actions: sharp central equivariant charts are strongly equivariant and the quotient is a toroidal scheme with chart A_{M₀}; local actions toroidal along the closed orbit are toroidal with central strongly equivariant charts to A_{M_O ⊕ K}, K = Ker(L → L_O) (after D_{K^tor} when torsion invertible); toroidal and simple loci are open.",
+          "hypotheses": [
+            "relatively affine action on a toroidal scheme"
+          ],
+          "locator": {
+            "source": "abramovich-temkin2017",
+            "where": "Proposition 3.2.10, Theorem 3.2.14 (iii), (iv), Corollaries 3.2.16, 3.2.18"
+          },
+          "prerequisites": [
+            "target:3.1",
+            "target:2.1",
+            "target:2.3",
+            "roadmap:ToroidalEmbeddings §2.3",
+            "roadmap:CrystallineCohomology CR.5:log-algebra.4",
+            "gap:kato-completed-local-structure"
+          ],
+          "api": [],
+          "tests": []
+        },
+        {
+          "id": "3.3",
+          "kind": "theorem",
+          "name": "toroidalQuotient",
+          "statement": "For a relatively affine toroidal action, the toroidal quotient (X, U) ⫽ G exists and is categorical, M̄ of the quotient is the degree-zero part, taut/loose are preserved, the quotient morphism is toroidal when the torsion order of L is invertible, strongly equivariant strict morphisms induce strict morphisms, and invariant parts of toroidal ideals are toroidal.",
+          "hypotheses": [
+            "relatively affine toroidal action of D_L on a toroidal scheme"
+          ],
+          "locator": {
+            "source": "abramovich-temkin2017",
+            "where": "§§3.3.1, 3.3.2, Theorem 3.3.12"
+          },
+          "prerequisites": [
+            "target:3.1",
+            "target:3.2",
+            "target:2.1",
+            "roadmap:ToroidalEmbeddings §2.2",
+            "roadmap:ToroidalEmbeddings §5.1",
+            "roadmap:ToroidalEmbeddings §7.1"
+          ],
+          "api": [],
+          "tests": [
+            {
+              "name": "xy_quotient",
+              "kind": "computation",
+              "statement": "Weights 1, −1 on (𝔸², V(xy)): quotient (𝔸¹, V(t)), t = xy, taut."
+            },
+            {
+              "name": "quadric_cone",
+              "kind": "non-example",
+              "statement": "Weights (1, 1, −1, −1) on (𝔸⁴, ∅): quotient the singular cone uv = st, no toroidal scheme."
+            },
+            {
+              "name": "char_two",
+              "kind": "degenerate",
+              "statement": "μ₂ on (𝔸¹, V(x)) in characteristic 2 with x of odd degree: quotient exists, quotient map not log smooth."
+            }
+          ]
+        },
+        {
+          "id": "3.4",
+          "kind": "theorem",
+          "name": "enlargeBoundary_and_combinatorialChart",
+          "statement": "A simple local action becomes toroidal after enlarging the boundary, with monoid M ⊕ ℕ^d and characters the signature; signatures are constant on orbits and specialize by reduced images; simple strictly local actions have strongly equivariant strict charts to A_{M ⊕ ℕ^σ}, and simple local actions with closed orbit O (order of K_O^tor invertible) have strongly equivariant strict charts (X, U) × D_{K_O^tor} → A_P, P = M_O ⊕ K_O ⊕ ℕ^{σ_O}, K_O = Ker(L → L_O).",
+          "hypotheses": [
+            "simple local action on a toroidal scheme"
+          ],
+          "locator": {
+            "source": "abramovich-temkin2017",
+            "where": "Proposition 3.4.1, §§3.6.2, 3.6.8, Theorem 3.6.11, Corollary 3.6.12"
+          },
+          "prerequisites": [
+            "target:3.1",
+            "target:3.2",
+            "target:3.3",
+            "roadmap:ToroidalEmbeddings §2.2",
+            "roadmap:ToroidalEmbeddings §2.3"
+          ],
+          "api": [],
+          "tests": [
+            {
+              "name": "weights_11",
+              "kind": "computation",
+              "statement": "Weights 1, 1 on (𝔸², ∅): d = 2, signature {1, 1}, U′ = 𝔸² ∖ V(xy)."
+            },
+            {
+              "name": "translation_K_O",
+              "kind": "computation",
+              "statement": "𝔾_m acting on (𝔾_{m,k}, ∅) by translation: K_O = ℤ, P = ℤ, the chart 𝔾_{m,k} → 𝔾_{m,ℤ} is strongly equivariant; without K_O the target Spec ℤ would not be."
+            }
+          ]
+        },
+        {
+          "id": "3.5",
+          "kind": "theorem",
+          "name": "plusMinus_quotient_toroidal",
+          "statement": "For a relatively affine toroidal 𝔾_m-action, X± ⫽ 𝔾_m → X ⫽ 𝔾_m are toroidal morphisms; quotients of base changes of trivial-action morphisms are base changes.",
+          "hypotheses": [
+            "relatively affine toroidal 𝔾_m-action on a toroidal scheme"
+          ],
+          "locator": {
+            "source": "abramovich-temkin2017",
+            "where": "Proposition 5.5.2, Lemma 5.5.3"
+          },
+          "prerequisites": [
+            "target:1.4",
+            "target:3.2",
+            "target:3.3",
+            "roadmap:ToroidalEmbeddings §7.1",
+            "roadmap:ToroidalEmbeddings §9.2",
+            "roadmap:ToroidalEmbeddings §9.3"
+          ],
+          "api": [],
+          "tests": [
+            {
+              "name": "weights_11m1",
+              "kind": "computation",
+              "statement": "Weights (1, 1, −1) on (𝔸³, V(xyz)): X₊ ⫽ 𝔾_m → X ⫽ 𝔾_m is the blow-up of the origin of (𝔸², V(uv))."
+            },
+            {
+              "name": "akmw_toroidal_action",
+              "kind": "compatibility",
+              "statement": "AKMW Definition 1.7.2 toroidal 𝔾_m-actions are the toroidal actions here."
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "key": "4",
+      "title": "Torification",
+      "targets": [
+        {
+          "id": "4.1",
+          "kind": "definition",
+          "name": "torificIdeal",
+          "statement": "l-torific ideals A_l·A, S-torific ideals for multisets, coherent locally constant multisets and their torific ideals, the signature σ_X and its balanced version σ⁰_X; pull-back along strongly equivariant morphisms, localization, coherence of signatures.",
+          "hypotheses": [
+            "relatively affine action of D_L"
+          ],
+          "locator": {
+            "source": "abramovich-temkin2017",
+            "where": "§§4.2.1–4.2.13, Lemmas 4.2.4, 4.2.6, 4.2.11, 4.2.13"
+          },
+          "prerequisites": [
+            "target:1.1",
+            "target:1.2",
+            "target:2.1",
+            "target:3.4"
+          ],
+          "api": [],
+          "tests": [
+            {
+              "name": "weights_one_minus_one",
+              "kind": "computation",
+              "statement": "Weights 1, −1: I_{{1,−1}} = (xy); with empty boundary the signature at the origin is {1, −1}, balanced; with boundary V(xy) it is empty."
+            },
+            {
+              "name": "weights_11m1",
+              "kind": "computation",
+              "statement": "Weights (1, 1, −1): σ⁰ = {1, 1, −1, −1}, I_{σ⁰} = (x, y)²(z)²; agrees with AKMW Definitions 3.1.1 and 3.1.4 on a chart."
+            },
+            {
+              "name": "non_strongly_equivariant_open",
+              "kind": "non-example",
+              "statement": "On 𝔸¹, I_{−1} = 0 but on the open 𝔾_m it is the unit ideal."
+            }
+          ]
+        },
+        {
+          "id": "4.2",
+          "kind": "construction",
+          "name": "torificBlowup",
+          "statement": "The S-torific blowing up is the G-normalized blow-up along I_S; the action on it is relatively affine with quotient the normalized blow-up of the invariant ideal (S balanced); for toroidal actions it is a toroidal blow-up with toroidal action and strict base change; for simple actions it is the normalized blow-up, compatible with strongly equivariant strict morphisms.",
+          "hypotheses": [
+            "X reduced",
+            "relatively affine action",
+            "S locally constant coherent"
+          ],
+          "locator": {
+            "source": "abramovich-temkin2017",
+            "where": "§§4.3.1, 4.3.3, Remark 4.3.2, Lemmas 4.3.7, 4.4.3, 4.4.5, Corollary 4.4.7"
+          },
+          "prerequisites": [
+            "target:4.1",
+            "target:3.3",
+            "target:3.4",
+            "mathlib:AlgebraicGeometry.Scheme.Hom.normalization",
+            "roadmap:ToroidalEmbeddings §5.1",
+            "roadmap:ToroidalEmbeddings §5.2",
+            "roadmap:AdicCoefficientsAndComparisonsPartII §4.2",
+            "tauceti:AlgebraicGeometry.Scheme.IdealSheafData.blowup",
+            "tauceti:AlgebraicGeometry.Scheme.IdealSheafData.blowupToBase"
+          ],
+          "api": [],
+          "tests": []
+        },
+        {
+          "id": "4.3",
+          "kind": "theorem",
+          "name": "torification",
+          "statement": "Torifying property: for simple relatively affine actions and S containing the signature, the torific blowing up makes the action toroidal; balanced torification along I_{σ⁰} with quotient the normalized blow-up of the invariant ideal, functorial for strongly equivariant strict morphisms, birational for full actions; general torification after the barycentric modification.",
+          "hypotheses": [
+            "relatively affine action on a toroidal scheme",
+            "simple for the first two statements"
+          ],
+          "locator": {
+            "source": "abramovich-temkin2017",
+            "where": "§4.6.1, Theorems 4.5.1, 4.6.3, 4.6.5"
+          },
+          "prerequisites": [
+            "target:4.1",
+            "target:4.2",
+            "roadmap:ToroidalEmbeddings §6.3"
+          ],
+          "api": [],
+          "tests": [
+            {
+              "name": "free",
+              "kind": "degenerate",
+              "statement": "Free actions on regular X with empty boundary: every I_S is the unit ideal (Lemma 4.7.2)."
+            },
+            {
+              "name": "normal_cone",
+              "kind": "computation",
+              "statement": "Deformation to the normal cone on the complement B_Z of the strict transform of Z × 𝔸¹: a line bundle over Bl_Z X, σ = {1}, torific ideal of the zero section, torific blowing up the identity; the whole blow-up B is not relatively affine (Lemma 4.7.4, on the open its proof covers)."
+            },
+            {
+              "name": "weights_11",
+              "kind": "non-example",
+              "statement": "Weights 1, 1 on (𝔸², ∅): I_{σ⁰} = 0 (not full); I_σ = (x, y)² gives Bl₀𝔸² with toroidal action."
+            }
+          ]
+        },
+        {
+          "id": "4.4",
+          "kind": "theorem",
+          "name": "torification_by_blowup",
+          "statement": "Torification by blowings up: finiteness and compatibility of normalization thresholds; for strict strongly equivariant h, surjective or not, (I^n)^nor, (Ĩ^n)^nor and the blow-ups along them pull back for every fixed n > 0; for simple relatively affine actions free on a dense strongly equivariant open, the blow-up along (I_{σ⁰}^n)^nor is birational, makes the action toroidal, has quotient the blow-up of the quotient along (Ĩ^ñ)^nor, is functorial for surjective strongly equivariant strict morphisms and trivial where the action is toroidal; compatibility with X± for 𝔾_m.",
+          "hypotheses": [
+            "relatively affine simple action of D_L on a toroidal scheme",
+            "free on a dense strongly equivariant open"
+          ],
+          "locator": {
+            "source": "abramovich-temkin2017",
+            "where": "§§5.3.1, 5.3.3, Lemma 5.3.2, Theorem 5.3.8 (i)–(iv), Theorem 5.4.2 in the form of Theorem 1.1.2, Lemma 5.5.5, Proposition 5.5.6"
+          },
+          "prerequisites": [
+            "target:4.3",
+            "target:1.4",
+            "roadmap:ToroidalEmbeddings §5.3",
+            "roadmap:IntegralClosureOfIdealsAndReductionsPartII §6.5",
+            "tauceti:AlgebraicGeometry.Scheme.IdealSheafData.blowup",
+            "tauceti:AlgebraicGeometry.Scheme.IdealSheafData.blowupToBase"
+          ],
+          "api": [],
+          "tests": [
+            {
+              "name": "toroidal_trivial",
+              "kind": "degenerate",
+              "statement": "Weights 1, −1 on (𝔸², V(xy)): σ⁰ = ∅ and the torifying blowing up is the identity."
+            },
+            {
+              "name": "normal_cone",
+              "kind": "non-example",
+              "statement": "Deformation to the normal cone B_Z: not full, σ⁰ = {1, −1}, I_{σ⁰} = 0, the torifying blowing up is empty; the dense free strongly equivariant open is needed for birationality."
+            },
+            {
+              "name": "quotient_base",
+              "kind": "computation",
+              "statement": "Weights (1, 1, −1) on (𝔸³, V(xyz)): Ỹ₊ = X₊⫽𝔾_m = Bl₀𝔸² = Bl_{Ĩ₊}(X̃₊), while Bl_{Ĩ₊}(Ỹ) = 𝔸²."
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "key": "5",
+      "title": "Variation of 𝔾_m-quotients of projective fibrations",
+      "targets": [
+        {
+          "id": "5.1",
+          "kind": "theorem",
+          "name": "projectiveFibration_quotient",
+          "statement": "For a graded coherent E with extreme pieces nonzero everywhere, the semistable loci of the twisted linearizations are nonempty exactly for a_min ≤ a ≤ a_max, carry relatively affine actions with quotient Proj of the twisted invariants, their inclusions are governed by vanishing of intermediate pieces with projective morphisms of quotients, and all commutes with base change.",
+          "hypotheses": [
+            "S Noetherian",
+            "E nonzero coherent, graded, E_{a_min}, E_{a_max} nonzero at every point"
+          ],
+          "locator": {
+            "source": "abramovich-temkin2019",
+            "where": "Assumption 4.1.1, Lemma 4.1.2"
+          },
+          "prerequisites": [
+            "roadmap:WeightedBlowUps §0.2",
+            "roadmap:StableReduction §2.5",
+            "roadmap:SchemeAndStackFoundations §0.3",
+            "target:1.1"
+          ],
+          "api": [],
+          "tests": [
+            {
+              "name": "P1_weights_01",
+              "kind": "computation",
+              "statement": "E = O·T0 ⊕ O·T1 with weights 0, 1: P^ss_0 = {T0 ≠ 0}, P^ss_1 = {T1 ≠ 0}, P^ss_2 = ∅."
+            },
+            {
+              "name": "assumption_needed",
+              "kind": "non-example",
+              "statement": "S two points, E of weight 0 over one and 2 over the other (Assumption 4.1.1 fails): the semistable locus at a = 1 is empty although 0 ≤ 1 ≤ 2."
+            }
+          ]
+        },
+        {
+          "id": "5.2",
+          "kind": "theorem",
+          "name": "invariantSubscheme_walls",
+          "statement": "For a closed reduced 𝔾_m-stable B ⊆ P(E): limits lie in the extreme weight pieces, B^ss_a = {b_min ≤ a ≤ b_max}, relatively affine quotients, inclusion and projective morphisms of quotients when B misses the intermediate pieces; after the Veronese re-embedding chambers B^ss_{a_i±} with (B^ss_{a_i})_± = B^ss_{a_i±} and geometric quotients off walls; under Assumption 4.2.3 nonemptiness, birationality and isomorphisms at the extremes.",
+          "hypotheses": [
+            "B ⊆ P(E) closed reduced 𝔾_m-stable"
+          ],
+          "locator": {
+            "source": "abramovich-temkin2019",
+            "where": "Lemma 4.2.1, Assumptions 4.2.2, 4.2.3, Remark 4.2.4"
+          },
+          "prerequisites": [
+            "target:5.1",
+            "target:1.3",
+            "target:1.4"
+          ],
+          "api": [],
+          "tests": [
+            {
+              "name": "sign_witness",
+              "kind": "computation",
+              "statement": "ℙ¹ in P(Sym²E): walls 0, 2; (B^ss_0)₊ = B^ss_1 = {T0T1 ≠ 0}, (B^ss_0)₋ = ∅."
+            },
+            {
+              "name": "converse_fails",
+              "kind": "non-example",
+              "statement": "An orbit from P(E_0) to P(E_4) plus a fixed point in P(E_2): B^ss_1 = B^ss_3 although B meets P(E_1 ⊕ E_2)."
+            },
+            {
+              "name": "assumption_423",
+              "kind": "non-example",
+              "statement": "Two fixed points in P(E_0), P(E_2): B^ss_1 = ∅."
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "key": "6",
+      "title": "Birational cobordisms",
+      "targets": [
+        {
+          "id": "6.1",
+          "kind": "definition",
+          "name": "BirationalCobordism",
+          "statement": "Birational cobordisms of Włodarczyk: normal B with effective 𝔾_m-action, B₋, B₊ dense opens with geometric quotients X1, X2 inducing φ; the order on fixed components, quasi-elementary, elementary, collapsible; collapsible iff a strictly increasing function exists; the toric model: for a cobordism of fans Θ, X_Θ with 𝔾_m through v₀ has (X_Θ)₋ the open of the upper boundary and quotients X_{Δ+}, X_{Δ−}.",
+          "hypotheses": [
+            "φ proper birational of normal separated Noetherian schemes"
+          ],
+          "locator": {
+            "source": "akmw2002",
+            "where": "Definitions 2.1.1–2.1.6, Lemma 2.4.1, Example 2.2.1; Włodarczyk 2000, Definitions 2, 4"
+          },
+          "prerequisites": [
+            "target:0.1",
+            "target:1.3",
+            "target:1.4",
+            "roadmap:ToricWeakFactorization §2.2",
+            "roadmap:WeilConjectures §6.2"
+          ],
+          "api": [],
+          "tests": [
+            {
+              "name": "orientation_witness",
+              "kind": "computation",
+              "statement": "Θ = ⟨(e1,0), (e2,0), ((1,1),1)⟩: (X_Θ)₋/𝔾_m = Bl₀𝔸² (upper), (X_Θ)₊/𝔾_m = 𝔸² (lower)."
+            },
+            {
+              "name": "akmw_example_pairing",
+              "kind": "non-example",
+              "statement": "AKMW Example 2.2.1 print B₋/K* as the toric variety of π(∂₊σ); for a = (1, 1, −1) it is the toric variety of π(∂₋σ)."
+            },
+            {
+              "name": "loop",
+              "kind": "non-example",
+              "statement": "A point flowing from F to F gives F ≺ F, not collapsible."
+            }
+          ]
+        },
+        {
+          "id": "6.2",
+          "kind": "definition",
+          "name": "BlowupCobordism",
+          "statement": "A birational cobordism of a blowing up with boundary: a blow-up of ℙ¹_{X2} along an invariant ideal embedded in P(E) satisfying Assumptions 4.2.2, 4.2.3, with extreme chambers giving blow-up sequences X1′ → X1, X2′ → X2 making the boundaries strict normal crossings, commuting with φ; respecting U; regular; for separated X2, B° is a Włodarczyk cobordism with B°₋ = B^ss_{a0+}, collapsible by the weight function, with AKMW's B_{a_i} = B^ss_{a_i}.",
+          "hypotheses": [
+            "(X2, I, D2) object of Bl_rs"
+          ],
+          "locator": {
+            "source": "abramovich-temkin2019",
+            "where": "§4.3; Abramovich–Karu–Matsuki–Włodarczyk Theorem 2.3.1, Definition 2.4.2, Propositions 2.4.4, 2.5.2, Lemma 2.5.1"
+          },
+          "prerequisites": [
+            "target:0.3",
+            "target:0.4",
+            "target:5.2",
+            "target:6.1"
+          ],
+          "api": [],
+          "tests": [
+            {
+              "name": "identity",
+              "kind": "degenerate",
+              "statement": "I = O, D2 = ∅: B = ℙ¹_{X2}, B° = 𝔾_{m,X2}, quasi-elementary with no fixed point."
+            }
+          ]
+        },
+        {
+          "id": "6.3",
+          "kind": "construction",
+          "name": "deformationToNormalCone",
+          "statement": "B_I = blow-up of ℙ¹_{X2} along I·O + I_{0}, embedded in P(E_I), E_I of weights 0, 1, 2; X1 and X2 are the extreme fixed divisors, (B_I)^ss_2 = 𝔸¹_{X2} with quotient X2, (B_I)^ss_0 the total space of I·O_{X1} with quotient X1, the unstable locus at weight 1 is X1 ⊔ X2; the ideal is the unit ideal over ℙ¹_U.",
+          "hypotheses": [
+            "X2 Noetherian",
+            "I coherent ideal"
+          ],
+          "locator": {
+            "source": "abramovich-temkin2019",
+            "where": "Appendix A, Steps 1, 2a–2e; Abramovich–Karu–Matsuki–Włodarczyk Theorem 2.3.1, proof"
+          },
+          "prerequisites": [
+            "target:0.2",
+            "target:5.1",
+            "target:5.2",
+            "roadmap:StableReduction §2.5",
+            "roadmap:StableReduction §4.1",
+            "tauceti:AlgebraicGeometry.Scheme.IdealSheafData.blowup",
+            "tauceti:AlgebraicGeometry.Scheme.IdealSheafData.blowupToBase"
+          ],
+          "api": [],
+          "tests": [
+            {
+              "name": "unit_ideal",
+              "kind": "degenerate",
+              "statement": "I = O: B_I = ℙ¹_{X2}."
+            },
+            {
+              "name": "plane_point",
+              "kind": "computation",
+              "statement": "X2 = 𝔸², I = (x, y): (B_I)^ss_0 is the total space of O(−E) over Bl₀𝔸²; the weight-2 unstable locus is X1 ∪ C ≅ X1 ∪ 𝔸²."
+            }
+          ]
+        },
+        {
+          "id": "6.4",
+          "kind": "theorem",
+          "name": "exists_functorial_regular_cobordism",
+          "statement": "Every object of Bl_rs over ℚ has a regular birational cobordism of blowings up respecting U, embedded in P(Ẽ) with extreme walls 0 and 2d for an integer d ≥ 1, functorial for the arrows of Bl_rs; route: Ẽ = E_I ⊗ π_*J̃(n) through the Segre embedding, n least with J̃(n) relatively globally generated, d = n + 1.",
+          "hypotheses": [
+            "(X2, I, D2) object of Bl_rs",
+            "X2 a ℚ-scheme"
+          ],
+          "locator": {
+            "source": "abramovich-temkin2019",
+            "where": "Proposition 4.4.1, Appendix A, Steps 3a–3c"
+          },
+          "prerequisites": [
+            "target:0.2",
+            "target:0.4",
+            "target:5.2",
+            "target:6.2",
+            "target:6.3",
+            "gap:functorial-resolution-of-pairs",
+            "roadmap:ResolutionOfSingularitiesCharacteristicZero §7.0",
+            "roadmap:ResolutionOfSingularitiesCharacteristicZero §7.5"
+          ],
+          "api": [],
+          "tests": [
+            {
+              "name": "empty_boundary",
+              "kind": "degenerate",
+              "statement": "D2 = ∅, X2 regular: X1′ = X1, X2′ = X2."
+            },
+            {
+              "name": "trivial_blowup",
+              "kind": "degenerate",
+              "statement": "I = O, D2 = ∅: n = 0, Ẽ = E_I, coordinates T0², T0T1, T0T1, T1², walls 0 and 2, d = 1; the least d with J̃(d) generated would be 0, with P(π_*O) = X2 not containing B."
+            }
+          ]
+        },
+        {
+          "id": "6.5",
+          "kind": "construction",
+          "name": "initialFactorization",
+          "statement": "The chambers W_{i±} = B^ss_{a_i±}/𝔾_m and W_i = B^ss_{a_i} ⫽ 𝔾_m give W_{i+} = W_{(i+1)−}, W_{0+} = X1′, W_{m−} = X2′, projective φ_{i±} : W_{i±} → W_i, all projective over X2 functorially and isomorphisms over U.",
+          "hypotheses": [
+            "B the cobordism of 6.4"
+          ],
+          "locator": {
+            "source": "abramovich-temkin2019",
+            "where": "§5.1"
+          },
+          "prerequisites": [
+            "target:5.2",
+            "target:6.4"
+          ],
+          "api": [],
+          "tests": [
+            {
+              "name": "identity",
+              "kind": "degenerate",
+              "statement": "I = O, D2 = ∅: one interior chamber and the identity chain."
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "key": "7",
+      "title": "Toroidal weak factorization",
+      "targets": [
+        {
+          "id": "7.1",
+          "kind": "theorem",
+          "name": "regular_morphism_toroidal_strict",
+          "statement": "A regular morphism g : X′ → X of Noetherian schemes with (X, U) toroidal makes (X′, g⁻¹U) toroidal, g strict, Σ_g a face map (surjective when g is), and pulls back order functions of toroidal ideals.",
+          "hypotheses": [
+            "(X, U) toroidal",
+            "g regular",
+            "U′ = g⁻¹(U)"
+          ],
+          "locator": {
+            "source": "abramovich-temkin2019",
+            "where": "§3.2 (2), (3)"
+          },
+          "prerequisites": [
+            "roadmap:ToroidalEmbeddings §2.1",
+            "roadmap:ToroidalEmbeddings §2.2",
+            "roadmap:ToroidalEmbeddings §3.5",
+            "roadmap:ToroidalEmbeddings §5.1",
+            "roadmap:ResolutionOfSingularitiesCharacteristicZero §7.0",
+            "roadmap:ToricWeakFactorization §7.1"
+          ],
+          "api": [],
+          "tests": [
+            {
+              "name": "smooth_projection",
+              "kind": "computation",
+              "statement": "(𝔸³, V(xy)) → (𝔸², V(xy)) projection: Σ_g the identity of the quadrant."
+            },
+            {
+              "name": "boundary_mismatch",
+              "kind": "non-example",
+              "statement": "The identity of 𝔸¹ from boundary V(x) to ∅ is a non-strict morphism; U′ = g⁻¹(U) fails."
+            }
+          ]
+        },
+        {
+          "id": "7.2",
+          "kind": "theorem",
+          "name": "toroidal_weak_factorization",
+          "statement": "A proper toroidal birational map of regular toroidal schemes is a chain of toroidal birational maps through regular toroidal schemes, each step or its inverse the blow-up of a disjoint union of closures of strata of codimension ≥ 2, with index i0 such that the terms are toroidal blow-ups of X1 (i ≤ i0) and of X2 (i ≥ i0); no characteristic hypothesis.",
+          "hypotheses": [
+            "(X1, U1), (X2, U2) regular toroidal schemes",
+            "ψ proper toroidal birational"
+          ],
+          "locator": {
+            "source": "akmw2002",
+            "where": "Theorems 1.6.1, 2.7.1; Matsuki 2000 item 2"
+          },
+          "prerequisites": [
+            "roadmap:ToroidalEmbeddings §4.1",
+            "roadmap:ToroidalEmbeddings §4.4",
+            "roadmap:ToroidalEmbeddings §4.5",
+            "roadmap:ToroidalEmbeddings §5.4",
+            "roadmap:ToroidalEmbeddings §6.1",
+            "roadmap:ToroidalEmbeddings §6.2",
+            "roadmap:ToricWeakFactorization §7.3",
+            "target:0.4"
+          ],
+          "api": [],
+          "tests": [
+            {
+              "name": "cremona_toric",
+              "kind": "computation",
+              "statement": "Cremona with toric boundary: X1 ← Z → X2, l = 2, i0 = 1, each step the blow-up of three points."
+            },
+            {
+              "name": "akmw_271",
+              "kind": "compatibility",
+              "statement": "Over an algebraically closed field of characteristic 0, splitting centres gives AKMW Theorem 2.7.1."
+            }
+          ]
+        },
+        {
+          "id": "7.3",
+          "kind": "theorem",
+          "name": "functorial_toroidal_factorization",
+          "statement": "The forgetful functor TorFact_rs → TorBl_rs from toroidal weak factorizations to toroidal blowings up of regular toroidal schemes, with regular surjective arrows pulling back the boundary and the toroidal ideal, has a section.",
+          "hypotheses": [
+            "X1 → X2 toroidal blow-up of regular toroidal schemes"
+          ],
+          "locator": {
+            "source": "abramovich-temkin2019",
+            "where": "§3.1, Proposition 3.1.1, Lemma 3.5.1, §3.6"
+          },
+          "prerequisites": [
+            "target:0.4",
+            "target:7.1",
+            "target:7.2",
+            "roadmap:ToroidalEmbeddings §3.5",
+            "roadmap:ToroidalEmbeddings §5.2",
+            "roadmap:ToroidalEmbeddings §5.4",
+            "roadmap:ToroidalEmbeddings §6.2",
+            "roadmap:ToricWeakFactorization §7.1",
+            "roadmap:ToricWeakFactorization §7.4"
+          ],
+          "api": [],
+          "tests": [
+            {
+              "name": "origin_swap",
+              "kind": "computation",
+              "statement": "Blow-up of the origin of (𝔸², V(xy)): any assigned factorization is swap-stable; the single star subdivision is one."
+            },
+            {
+              "name": "finite_group",
+              "kind": "compatibility",
+              "statement": "A finite group preserving U and J stabilizes every term and centre."
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "key": "8",
+      "title": "Weak factorization of blowings up and of proper birational maps",
+      "targets": [
+        {
+          "id": "8.1",
+          "kind": "theorem",
+          "name": "torification_of_chambers",
+          "statement": "For the functorial regular cobordism, the quotient torifying ideals J_i of the quotients W_i at the interior walls and J_{i±} are functorial and unit on U, and their blow-ups W^tor are toroidal with toroidal morphisms φ^tor_{i±}, isomorphisms on U.",
+          "hypotheses": [
+            "(X2, I, D2) object of Bl_rs over ℚ"
+          ],
+          "locator": {
+            "source": "abramovich-temkin2019",
+            "where": "Theorem 5.2.2"
+          },
+          "prerequisites": [
+            "target:1.1",
+            "target:3.1",
+            "target:3.3",
+            "target:3.5",
+            "target:4.2",
+            "target:4.4",
+            "target:5.2",
+            "target:6.4",
+            "target:6.5",
+            "roadmap:ToroidalEmbeddings §2.3"
+          ],
+          "api": [],
+          "tests": []
+        },
+        {
+          "id": "8.2",
+          "kind": "theorem",
+          "name": "chamber_resolution_charts",
+          "statement": "The resolutions W^res_{i±} of the chambers are regular with snc boundary, functorially projective and the identity over U; at x ∈ W_i the wall has a strongly equivariant strict chart B^{ss}_{a_i} ×_{W_i} Spec O_{W_i,x} → A_{P,ℚ}, P = M_O ⊕ K_O ⊕ ℕ^{σ_O}, whose quotient W_x → Y = A_{P₀,ℚ} gives (W_{i±})_x = W_x ×_Y Y_± with Y_± = (A_{P,ℚ})_±⫽𝔾_m; J_i·O_{W_x} is the pull-back of J_Y = ((J̃_Y)^ñ)^nor for the wall threshold ñ, J_{i±} that of J_Y·O_{Y_±}, and torification and resolution of the chambers are pulled back from Y^tor_± and Y^res_±; J^res_{i±} is locally monoidal.",
+          "hypotheses": [
+            "(X2, I, D2) object of Bl_rs over ℚ"
+          ],
+          "locator": {
+            "source": "abramovich-temkin2019",
+            "where": "§§5.3.1–5.3.6, Lemma 5.3.7, with the charts taken at the walls (the source takes them in the chambers) as in Abramovich–Karu–Matsuki–Włodarczyk Lemma 4.2.2"
+          },
+          "prerequisites": [
+            "target:3.2",
+            "target:3.4",
+            "target:4.2",
+            "target:4.4",
+            "target:8.1",
+            "gap:functorial-resolution-of-pairs",
+            "roadmap:ToroidalEmbeddings §1.3",
+            "roadmap:ToroidalEmbeddings §5.2",
+            "target:1.1",
+            "target:1.4",
+            "target:3.1",
+            "target:3.3",
+            "target:4.1",
+            "target:5.2"
+          ],
+          "api": [],
+          "tests": [
+            {
+              "name": "wall_versus_chamber_chart",
+              "kind": "non-example",
+              "statement": "(𝔸²_ℚ, (x, y), ∅) at the interior wall: J_1 and J_{1+} are a power of (x, y), matching the wall chart P = ℕ³ with weights (−1, −1, 1), Y = Y₊ = 𝔸²; a chamber chart at the origin of W_{1+} has P = ℤ, Y a point and unit torific ideal."
+            }
+          ]
+        },
+        {
+          "id": "8.3",
+          "kind": "theorem",
+          "name": "principalization_top_diamond",
+          "statement": "The functorial principalizations W^can_{i±} of J^res_{i±} map to W^tor_{i±} by toroidal blow-ups of functorial toroidal ideals; a functorial toroidal resolution W^torres_i of the normalized blow-up of their product maps to both W^can_{i±} by toroidal blow-ups of regular toroidal schemes.",
+          "hypotheses": [
+            "(X2, I, D2) object of Bl_rs over ℚ"
+          ],
+          "locator": {
+            "source": "abramovich-temkin2019",
+            "where": "§5.4.1, Lemmas 5.4.2, 5.4.3; Abramovich–Karu–Matsuki–Włodarczyk Proposition 4.2.1, Lemma 4.2.2 (on the wall charts Y_± of 8.2)"
+          },
+          "prerequisites": [
+            "target:0.2",
+            "target:0.3",
+            "target:7.3",
+            "target:8.1",
+            "target:8.2",
+            "gap:functorial-principalization-of-monoidal-triples",
+            "roadmap:ToroidalEmbeddings §5.2",
+            "roadmap:ToroidalEmbeddings §6.4",
+            "roadmap:AdicCoefficientsAndComparisonsPartII §4.3"
+          ],
+          "api": [],
+          "tests": []
+        },
+        {
+          "id": "8.4",
+          "kind": "theorem",
+          "name": "exists_functorial_weakFactorization_blowup",
+          "statement": "The forgetful functor Fact_rs → Bl_rs restricted to ℚ-schemes has a section: every blowing up with boundary of a regular Noetherian quasi-excellent ℚ-scheme has a weak factorization with terms blow-ups of ideals unit on U, centres with normal crossings, compatible with all regular surjective arrows.",
+          "hypotheses": [
+            "X2 regular Noetherian quasi-excellent ℚ-scheme",
+            "I coherent with Bl_I X2 regular and birational",
+            "D2 normal crossings with normal crossings preimage"
+          ],
+          "locator": {
+            "source": "abramovich-temkin2019",
+            "where": "Theorems 1.2.1, 1.3.3 (1), proof in §5.4"
+          },
+          "prerequisites": [
+            "target:0.2",
+            "target:0.3",
+            "target:0.4",
+            "target:6.4",
+            "target:6.5",
+            "target:7.3",
+            "target:8.1",
+            "target:8.2",
+            "target:8.3",
+            "gap:functorial-resolution-of-pairs",
+            "gap:functorial-principalization-of-monoidal-triples"
+          ],
+          "api": [],
+          "tests": [
+            {
+              "name": "empty_boundary",
+              "kind": "degenerate",
+              "statement": "D2 = ∅ gives Theorem 1.2.1."
+            },
+            {
+              "name": "centre_in_boundary",
+              "kind": "computation",
+              "statement": "V(I) ⊆ D2: every exceptional divisor lies in some D_{V_i}."
+            },
+            {
+              "name": "cremona_S3",
+              "kind": "characterisation",
+              "statement": "S₃ on ℙ²_ℚ with I the ideal of the coordinate points: every centre is S₃-stable, so the irreducible-centre factorization is not the functorial one."
+            },
+            {
+              "name": "field_extension",
+              "kind": "compatibility",
+              "statement": "Base change along ℚ ⊆ L carries the factorization to the factorization."
+            }
+          ]
+        },
+        {
+          "id": "8.5",
+          "kind": "theorem",
+          "name": "exists_weakFactorization_properBirationalMap",
+          "statement": "A proper birational map of separated regular Noetherian quasi-excellent ℚ-schemes that is an isomorphism on U has a weak factorization respecting U through such schemes, with a projectivity index.",
+          "hypotheses": [
+            "X1, X2 separated regular Noetherian quasi-excellent ℚ-schemes",
+            "φ proper birational, an isomorphism on U"
+          ],
+          "locator": {
+            "source": "abramovich-temkin2019",
+            "where": "§1.6; Abramovich–Karu–Matsuki–Włodarczyk Theorems 0.1.1, 0.3.1"
+          },
+          "prerequisites": [
+            "target:0.1",
+            "target:0.2",
+            "target:0.4",
+            "target:8.4",
+            "roadmap:SchemeAndStackFoundations §0.21",
+            "roadmap:SchemeAndStackFoundations §4.12",
+            "roadmap:ResolutionOfSingularitiesCharacteristicZero §7.5",
+            "roadmap:LocalUniformization §3.2"
+          ],
+          "api": [],
+          "tests": [
+            {
+              "name": "akmw_011",
+              "kind": "compatibility",
+              "statement": "Complete nonsingular varieties over an algebraically closed field of characteristic 0: splitting centres gives AKMW Theorem 0.1.1, projective V_i for projective ends."
+            },
+            {
+              "name": "bonavero",
+              "kind": "compatibility",
+              "statement": "Non-complete varieties over non-closed fields (Bonavero, after Théorème 1.1)."
+            },
+            {
+              "name": "w09",
+              "kind": "compatibility",
+              "statement": "Włodarczyk 2009 Theorem 0.0.1 (1), (3)."
+            },
+            {
+              "name": "cremona",
+              "kind": "computation",
+              "statement": "Cremona: l = 2, i0 = 1 with three-point centres; l = 6, i0 = 3 with irreducible centres."
+            },
+            {
+              "name": "dim_one",
+              "kind": "degenerate",
+              "statement": "Dimension at most one: l = 0."
+            }
+          ]
+        }
+      ]
+    }
+  ],
+  "suppliers": [
+    {
+      "roadmap": "ToroidalEmbeddings",
+      "sections": [
+        "§1.3",
+        "§2.1",
+        "§2.2",
+        "§2.3",
+        "§3.1",
+        "§3.4",
+        "§3.5",
+        "§4.1",
+        "§4.4",
+        "§4.5",
+        "§5.1",
+        "§5.2",
+        "§5.3",
+        "§5.4",
+        "§6.1",
+        "§6.2",
+        "§6.3",
+        "§6.4",
+        "§7.1",
+        "§9.1",
+        "§9.2",
+        "§9.3"
+      ],
+      "what": "toroidal schemes, cone complexes, dictionary, toroidal ideals and blow-ups, regularity, blow-ups of strata, barycentric modification, toroidal resolution, toroidal morphisms, classical comparisons"
+    },
+    {
+      "roadmap": "ToricWeakFactorization",
+      "sections": [
+        "§2.2",
+        "§7.1",
+        "§7.3",
+        "§7.4"
+      ],
+      "what": "cobordisms of fans; simultaneous star subdivisions, factorization of regular cone complexes with an index, functoriality for face maps and equivariance"
+    },
+    {
+      "roadmap": "ConeComplexesAndSubdivisions",
+      "sections": [
+        "§1.1",
+        "§2.1",
+        "§4.2",
+        "§6.1"
+      ],
+      "what": "cone complexes, subdivisions, projective subdivisions, generalized cone complexes (through the two above)"
+    },
+    {
+      "roadmap": "WeightedBlowUps",
+      "sections": [
+        "§0.2",
+        "§0.3",
+        "§0.5"
+      ],
+      "what": "gradings and actions of diagonalizable groups, affine quotients, periodic rings and geometric quotients"
+    },
+    {
+      "roadmap": "ResolutionOfSingularitiesCharacteristicZero",
+      "sections": [
+        "§1.3",
+        "§1.5",
+        "§7.0",
+        "§7.5"
+      ],
+      "what": "SNC boundaries and permissible centres, regular morphisms, strong resolution of quasi-excellent ℚ-schemes"
+    },
+    {
+      "roadmap": "SchemeAndStackFoundations",
+      "sections": [
+        "§0.3",
+        "§0.21",
+        "§1.13",
+        "§1.17",
+        "§4.12",
+        "§4.13",
+        "§4.17"
+      ],
+      "what": "relative Proj, quasi-excellent schemes, group actions, geometric quotients, domination of modifications by blow-ups, regular schemes, normal crossings divisors"
+    },
+    {
+      "roadmap": "StableReduction",
+      "sections": [
+        "§2.5",
+        "§4.1"
+      ],
+      "what": "projective morphisms, relative Proj, blow-ups as projective morphisms"
+    },
+    {
+      "roadmap": "LocalUniformization",
+      "sections": [
+        "§3.2"
+      ],
+      "what": "integrality and composites of blow-ups"
+    },
+    {
+      "roadmap": "PurityForFlatCohomology",
+      "sections": [
+        "§7.4"
+      ],
+      "what": "regular local rings are factorial"
+    },
+    {
+      "roadmap": "GroupSchemesOverABase",
+      "sections": [
+        "§1.1"
+      ],
+      "what": "diagonalizable groups"
+    },
+    {
+      "roadmap": "EquivariantIntersectionTheory",
+      "sections": [
+        "Conventions"
+      ],
+      "what": "the sign rule for gradings (item 2)"
+    },
+    {
+      "roadmap": "AdicCoefficientsAndComparisonsPartII",
+      "sections": [
+        "§4.2",
+        "§4.3"
+      ],
+      "what": "normalized blow-ups of monoidal ideals; functorial saturated monoidal desingularization"
+    },
+    {
+      "roadmap": "CrystallineCohomology",
+      "sections": [
+        "CR.5:log-algebra.1",
+        "CR.5:log-algebra.2",
+        "CR.5:log-algebra.3",
+        "CR.5:log-algebra.4"
+      ],
+      "what": "log structures, charts, log regularity"
+    },
+    {
+      "roadmap": "IntegralClosureOfIdealsAndReductionsPartII",
+      "sections": [
+        "§6.5"
+      ],
+      "what": "integral closure of Rees algebras"
+    },
+    {
+      "roadmap": "WeilConjectures",
+      "sections": [
+        "§6.2"
+      ],
+      "what": "toric schemes of fans over a ring"
+    }
+  ],
+  "consumers": [
+    {
+      "roadmap": "MotivesAndAlgebraicCycles",
+      "what": "Bittner's presentation of the Grothendieck ring by blow-ups (gap equivariant-grothendieck of TopologicalMirrorSymmetryForHitchinSystems) rests on 8.5; the equivariant form on the proposed Part II"
+    },
+    {
+      "roadmap": "MixedHodgeModulesAndIrregularHodgeTheory",
+      "what": "independence of the good model (candidate)"
+    },
+    {
+      "roadmap": "LogCalabiYauPairs",
+      "what": "dual complexes of crepant birational pairs (candidate)"
+    },
+    {
+      "roadmap": "WeightedBlowUps",
+      "what": "its proposed destackification Part II, weak factorization of orbifolds, through 8.4"
+    }
+  ],
+  "gaps": [
+    {
+      "slug": "functorial-resolution-of-pairs",
+      "title": "Functorial resolution of pairs with Assumption 2.2.7 and toroidal-chart compatibility",
+      "neededBy": [
+        "6.4",
+        "8.2",
+        "8.4"
+      ],
+      "detail": "Abramovich–Temkin 2019 Theorem 2.2.10 (from Temkin 2018 Theorem 1.1.11) with Assumption 2.2.7 and Hypothetical Statement 2.2.13 (3) over ℚ: a projective birational X′ → X with X′ regular and Z′ snc, projectively the identity off Z ∪ Sing X, compatible with regular surjective morphisms of pairs and, as a morphism, with every regular morphism of pairs (localizations and open immersions; Temkin 2018 Theorem 1.1.11 pulls the sequence back with empty blow-ups omitted), a composite of blow-ups with regular normal-crossings centres for normal crossings pairs, and pulled back along toroidal charts.",
+      "needs": "A functorial resolution of pairs (X, Z) on reduced Noetherian quasi-excellent ℚ-schemes, compatible with regular surjective morphisms, as a morphism with all regular morphisms (localizations), and with toroidal charts, resolving normal crossings pairs by blow-ups along regular centres with normal crossings with the union of the preimage of Z and the exceptional divisor.",
+      "supplier": "ResolutionOfSingularitiesCharacteristicZero",
+      "section": "§7.6"
+    },
+    {
+      "slug": "functorial-principalization-of-monoidal-triples",
+      "title": "Functorial principalization of locally monoidal triples",
+      "neededBy": [
+        "8.3",
+        "8.4"
+      ],
+      "detail": "Abramovich–Temkin 2019 §2.3.5 and Proposition 2.3.9 with Hypothetical Statement 2.3.6 (2), (3) over ℚ: permissible principalization of locally monoidal triples (X, D, I) on regular Noetherian quasi-excellent ℚ-schemes, compatible with regular morphisms (non-surjective ones such as localizations with empty blow-ups omitted, Hypothetical Statement 2.3.6 (1)), toroidal charts and actions of 𝔾_a^k and tori.",
+      "needs": "A functorial principalization of locally monoidal triples on regular quasi-excellent ℚ-schemes by permissible blow-ups, compatible with regular morphisms (localizations included), toroidal charts and 𝔾_a^k-actions.",
+      "supplier": "ResolutionOfSingularitiesCharacteristicZero",
+      "section": "§7.7"
+    },
+    {
+      "slug": "kato-completed-local-structure",
+      "title": "Kato's structure theorem for completed local rings of log regular schemes",
+      "neededBy": [
+        "3.2"
+      ],
+      "detail": "For a log regular fs log scheme, a point with P = M̄_x and a chart lifting the identity, the completion is k⟦P⟧⟦t⟧ in equal characteristic and C(k)⟦P⟧⟦t⟧/(θ) in mixed characteristic (Abramovich–Temkin 2017 Lemma 2.3.9); ToroidalEmbeddings requests the same statement.",
+      "needs": "Kato's description of the completed local rings of log regular schemes.",
+      "supplier": "CrystallineCohomology",
+      "section": "CR.5:log-algebra.4"
+    }
+  ]
+}
