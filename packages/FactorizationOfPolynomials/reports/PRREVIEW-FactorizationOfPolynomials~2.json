@@ -1,0 +1,16 @@
+{
+ "review": {
+  "status": "accepted",
+  "reviewer": "independent-review-PRREVIEW-FactorizationOfPolynomials~2",
+  "head": "382c2d7ef958f69c0e7782b5971efb724624f7d3",
+  "pr": 4773,
+  "folder": "FactorizationOfPolynomials",
+  "date": "2026-12-08",
+  "findings": 0,
+  "blocking": 0,
+  "corrections": 0,
+  "format_notes": 2,
+  "notes": "Full re-review. The previous review had no finding; its three small corrections and its note on [Fintype K] are repaired, its note on the size of Suggested.lean stands (N02). Adversarial pass recomputed for every statement: exhaustive enumeration over small finite fields for 1.0 (5821 polynomials), 1.2, 2.3 and 3.2, enumeration of Hensel lifts for composite moduli 4, 6, 9, 10, hand computation for the rest; no false statement, Check or example. Seeded sample (1.0, 1.1, 2.1, 2.3, 2.4, 3.2, 4.1, 4.2, 5.1, 5.3, 6.1, 6.3, 8.2, 8.3, 8.4): mathematics verified, source locators not verifiable, since none of the five cited books has a legal copy the sources service can read. New supplier citation PolynomialRemainderSequencesAndResultants 4.2 resolved at its open head; all other cross-roadmap citations resolved on main or at open heads. Elaboration at the pins: 49 sorry warnings, nothing else. One-tactic probe: 0 of 49 close. Dependency check: 47 roadmaps, 174 edges, 0 problems. Automatic checks: one hit ([Fintype K] in Layer 2) set aside as a false positive, the instance being forced by Tau Ceti's frobeniusFixedSubalgebra. Two format notes: the definitions of 1.2 no longer carry [Finite K]; Suggested.lean carries more than the headline statements.",
+  "text": "78857b802de3184f"
+ }
+}
