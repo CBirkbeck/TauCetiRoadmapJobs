@@ -1,0 +1,16 @@
+{
+ "review": {
+  "status": "needs_changes",
+  "reviewer": "independent-review-PRREVIEW-KanQuillen~5",
+  "head": "26bb69281e92a77a4f1e361428c2a8522fdbae04",
+  "pr": 4663,
+  "folder": "ModelCategoryTheory/KanQuillen",
+  "date": "2026-12-08",
+  "findings": 6,
+  "blocking": 6,
+  "corrections": 5,
+  "format_notes": 4,
+  "notes": "incremental re-review of 0 changed lines since 38dac90. The folder is unchanged, so each of the six previous findings was checked again at this head and none is repaired: the eight Tau Ceti files of R01 are still absent at the pin 2fd255d; GeneralizedCohomology 2.1 on main still owns the structure (R02); the two missing headline statements still elaborate in a probe copy (R03); the counterexamples of R04-R06 were recomputed. Suggested.lean elaborates with sorry the only warning. Dependency check: three cycles through open pull requests, set aside as artefacts of the stacked series and of the older pull request 2269; no UPWARD line. No source was reopened (no passage changed); the seeded sample falls in no changed passage. Pull request text checked: C05 stands.",
+  "text": "40541a996ed3b8a3"
+ }
+}
