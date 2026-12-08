@@ -1,0 +1,16 @@
+{
+ "review": {
+  "status": "accepted",
+  "reviewer": "independent-review-PRREVIEW-PolynomialRemainderSequencesAndResultants~4",
+  "head": "aeca0fc4d03dd9cde13fed6bb5cc7afca52fcb6d",
+  "pr": 4757,
+  "folder": "PolynomialRemainderSequencesAndResultants",
+  "date": "2026-12-08",
+  "findings": 0,
+  "blocking": 0,
+  "corrections": 0,
+  "format_notes": 0,
+  "notes": "incremental re-review of 51 changed lines since d88fb81. Checked: the previous report's three remarks (C01, N01, N02; it had no findings), all repaired; the new ownership wording of 4.2 and of Scope against FactorizationOfPolynomials 1.0 at its open head, which cites 4.2 in the same direction; the seven declarations added to the Needs lines of 5.1, 6.2, 7.1 opened at the pins; Polynomial.resultant_zero_right read at the pin and the route of 7.1 recomputed for m = 0 and m >= 1; the sign relation between Swan's resultant and Mathlib's recomputed at (r,s) = (1,1) and (2,3); the pull request's text against the head; the automatic checks (all passed), the dependency check (0 problems), the elaboration (38 sorry warnings, nothing else). Seeded sample in the changed passages (4.2, 5.1, 6.2, 7.1, 7.2): no cited text is readable legally, so no locator was checked against a text; Swan's paper was asked for again and not obtained.",
+  "text": "f9c7cf26743d3316"
+ }
+}
