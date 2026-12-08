@@ -1,0 +1,16 @@
+{
+ "review": {
+  "status": "accepted",
+  "reviewer": "independent-review-PRREVIEW-ToroidalSemistableReduction~1",
+  "head": "4040771e5850cfdfd3993f3807b156a95d127fff",
+  "pr": 4807,
+  "folder": "ToroidalSemistableReduction",
+  "date": "2026-12-08",
+  "findings": 0,
+  "blocking": 0,
+  "corrections": 2,
+  "format_notes": 0,
+  "notes": "Full review. Seeded sample of 15 targets (1.2, 1.3, 2.2, 4.1, 4.2, 4.4, 5.1, 6.1, 6.4, 7.1, 7.2, 8.2, 8.3, 8.4, 8.5) checked against the cached texts of Karu, Abramovich-Karu, Kawamata, T. Saito, Illusie-Temkin, Casalaina-Martin, Kollar-Nicaise-Xu, Adiprasito-Liu-Temkin, Abramovich ICM 2018, Abramovich-Rojas, Abramovich-Denef-Karu and Stacks 00R4; KKMS, Tsuji and Yoshioka uncertified and checked only through secondary citations. All automatic checks passed; dependency check rerun with 0 problems; lake env lean on Suggested.lean gives two sorry warnings only; #check @ types match README 4.4, 6.4, 8.5. Adversarial table with computed values for every sampled target and both Lean theorems. One source issue recorded (saito2004 characterization after Definition 1.6 omits reduced special fibre). Corrections: KNX attribution in Downstream consumers; ALT ownership mismatch with ConeComplexesAndSubdivisions scope.",
+  "text": "baac7f6155fc9be9"
+ }
+}
