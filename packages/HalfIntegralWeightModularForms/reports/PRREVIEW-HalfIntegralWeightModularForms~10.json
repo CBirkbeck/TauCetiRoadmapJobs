@@ -1,0 +1,16 @@
+{
+ "review": {
+  "status": "accepted",
+  "reviewer": "independent-review-PRREVIEW-HalfIntegralWeightModularForms~10",
+  "head": "b0ef9fd57006b8c2b89ba418cb6a63677016b91c",
+  "pr": 3403,
+  "folder": "HalfIntegralWeightModularForms",
+  "date": "2026-12-08",
+  "findings": 0,
+  "blocking": 0,
+  "corrections": 4,
+  "format_notes": 2,
+  "notes": "review of the change against main: 180 changed lines since ee5214c. Checked: the four added sections (4.8, 4.9, 5.6a, 5.6b) recomputed statement by statement with their Checks (automorphy factors of the twist, U(t), V(t); theta-subspace formulas; the conjugation criterion; the 37a value 2.4514 recomputed); supplier citations resolved on main (GL2AutomorphicRepresentationsAndTransfer R16.5.3, R16.6.1; MetaplecticAutomorphicForms Layer 3, 7.49; ModularForms 8.1); dependency check 0 problems; automatic checks all passed including the targeted build (Suggested.lean unchanged since the merge base, elaboration not repeated); record against the merge base: nothing removed or renumbered; seeded sample: 4.8 and 5.6a fall in the change, their locators into Shimura 1973 and Waldspurger 1981 not verifiable (no legal copy). Four small corrections (description omits the revision; no locator for the local packets; new supplier absent from the contracts; twist convention in 5.6a) and two format notes.",
+  "text": "e36b94be06d93612"
+ }
+}
