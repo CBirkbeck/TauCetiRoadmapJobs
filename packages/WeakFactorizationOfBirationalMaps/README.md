@@ -24,7 +24,7 @@ The headline theorems are these.
   the inverse image of D₂, and compatibly with every regular surjective morphism `X₂′ → X₂` of Noetherian
   quasi-excellent schemes along which the ideal and the divisor pull back; in particular it is
   equivariant under automorphisms.
-- *Toroidal weak factorization.* A proper toroidal birational map of regular toroidal schemes is a
+- *Toroidal weak factorization.* A toroidal birational map of regular toroidal schemes is a
   chain of toroidal blowings up and down along disjoint unions of closures of strata, with a
   projectivity index and no hypothesis on the characteristic; the factorization of a toroidal
   blowing up can be chosen functorially for regular surjective morphisms.
@@ -175,11 +175,12 @@ structure. *Needs:* Mathlib `AlgebraicGeometry.Scheme.PartialIso`,
 
 ### 0.2 Blow-ups as birational steps
 
-Let X be a Noetherian scheme and U ⊆ X open. U-admissible blow-ups are those of
-SchemeAndStackFoundations §4.12 (blow-ups along coherent ideals whose zero locus is disjoint from U);
-such a blow-up is an isomorphism over U (Tau Ceti
+Let X be a Noetherian scheme and U ⊆ X open. A *U-admissible blow-up* is the blow-up along a coherent
+ideal whose zero locus is disjoint from U, the notion of AdicCoefficientsAndComparisonsPartII §0.6 (stated
+there for a quasi-compact U and an ideal of finite type, which on a Noetherian X are every open and every
+coherent ideal); such a blow-up is an isomorphism over U (Tau Ceti
 `AlgebraicGeometry.Scheme.IdealSheafData.isIso_blowupToBase_restrict_of_disjoint_support`).
-*Needs:* SchemeAndStackFoundations §4.12; Tau Ceti `AlgebraicGeometry.Scheme.IdealSheafData.blowup`,
+*Needs:* AdicCoefficientsAndComparisonsPartII §0.6; Tau Ceti `AlgebraicGeometry.Scheme.IdealSheafData.blowup`,
 `AlgebraicGeometry.Scheme.IdealSheafData.blowupLift`,
 `AlgebraicGeometry.Scheme.IdealSheafData.existsUnique_comp_blowupToBase_eq_of_isEffectiveCartier`,
 `AlgebraicGeometry.Scheme.IdealSheafData.isProper_blowupToBase`,
@@ -268,8 +269,10 @@ Prove:
 **Checks.**
 
 - In `𝔸²` with `D = V(xy)`, the origin and the axis `V(x)` have normal crossings with D; the curve
-  `V(y − x²)` does not, at the origin, although it is regular (ResolutionOfSingularitiesCharacteristicZero
-  §1.5, Checks).
+  `V(y − x²)` does not, at the origin, although it is regular: the parameters cutting out the two branches of D
+  are unit multiples of x and y, and neither cuts out `V(y − x²)`. With the boundary `V(y)` alone it fails as
+  well, `y − x²` and y having the same class in `m/m²`; that is the Check of
+  ResolutionOfSingularitiesCharacteristicZero §1.5.
 - A centre inside a component is allowed: in `𝔸³` with `D = V(x)`, the line `V(x, y)` has normal
   crossings with D, and its blow-up has the strict transform of `V(x)` and the exceptional divisor as an
   snc boundary.
@@ -375,7 +378,8 @@ spaces with coordinate boundaries; the identity with empty centres.
 
 Mathlib partial isomorphisms, scheme-theoretic images and normalization; Tau Ceti blow-ups, modifications and regular schemes;
 LocalUniformization §3.2; StableReduction §§2.5, 4.1; PurityForFlatCohomology §7.4;
-SchemeAndStackFoundations §§0.21, 4.12, 4.13, 4.17; ResolutionOfSingularitiesCharacteristicZero §§1.3, 1.5, 7.0.
+AdicCoefficientsAndComparisonsPartII §0.6; SchemeAndStackFoundations §§0.21, 4.13, 4.17;
+ResolutionOfSingularitiesCharacteristicZero §§1.3, 1.5, 7.0.
 
 ## Layer 1: Relatively affine actions of diagonalizable groups
 
@@ -1034,8 +1038,10 @@ Prove:
   `B₋ = {z₃ ≠ 0}` (the open of `∂₋σ = ⟨v₁, v₂⟩`) with `π(∂₊σ)`, the star subdivision, while `B₋/K* ≅ 𝔸²` is the toric variety
   of `π(∂₋σ)`, the quadrant. The pairing of the paragraph after it (B is a cobordism between `π(∂₋Σ)` and
   `π(∂₊Σ)`) is the one stated above.
-- Collapsibility is not automatic: a cobordism with a fixed component F and a point flowing from F to F at
-  both ends has the loop `F ≺ F`; the cobordisms of 6.2 have none (6.2, χ the weight).
+- On the cobordisms of 6.2 the weight orients ≺: a non-fixed x has nonzero coordinates in at least two
+  weights, its limit at 0 lies in `P(E_{b_min(x)})` and its limit at ∞ in `P(E_{b_max(x)})` (5.2), so `F ≺ F′`
+  gives `χ(F) = b_min(x) < b_max(x) = χ(F′)` and ≺ has no cycle there (6.2, Collapsibility). With the limits
+  read for the inverse action, χ would be strictly decreasing instead.
 
 ### 6.2 Birational cobordisms of blowings up
 
@@ -1046,9 +1052,10 @@ Assumptions 4.2.2 and 4.2.3 (5.2), such that, with walls `a₀ < ⋯ < a_m`: `X�
 `X₂′ = B^{ss}_{a_m−}/𝔾_m = B^{ss}_{a_m}⫽𝔾_m` are obtained from `X₁` and `X₂` by composites of blow-ups along regular
 centres with normal crossings with the transforms of `D₁`, `D₂` (0.3), isomorphisms off `D₁`, `D₂`, after which
 the preimages `D₁′`, `D₂′` are strict normal crossings; and the rational maps `B^{ss}_{a₀} ⇢ B^{ss}_{a_m}` (through
-`B^{ss}_{a₀} ⊆ B ⊇ B^{ss}_{a_m}`), `X₁′ → X₁`, `X₂′ → X₂` and φ commute. It *respects* U when U lies in the image of
-`(B^{ss}_{a₀+} ∩ B^{ss}_{a_m−})/𝔾_m`, which holds when the ideal on `ℙ¹_{X₂}` is the unit ideal on `ℙ¹_U`; it is *regular*
-when B is regular and the preimage `D_B` of `D₂` is strict normal crossings (Abramovich–Temkin 2019, §4.3).
+`B^{ss}_{a₀} ⊆ B ⊇ B^{ss}_{a_m}`), `X₁′ → X₁`, `X₂′ → X₂` and φ commute. Such a B is *regular* when it is a regular
+scheme on which `D_B`, the preimage of `D₂`, is a strict normal crossings divisor, and it *respects* U when
+`(B^{ss}_{a₀+} ∩ B^{ss}_{a_m−})/𝔾_m` has U in its image; this is so as soon as the ideal blown up on `ℙ¹_{X₂}`
+restricts to `O` on `ℙ¹_U` (Abramovich–Temkin 2019, §4.3).
 *Needs:* 0.3, 0.4, 5.2, 6.1.
 
 Prove:
@@ -1075,10 +1082,11 @@ Let X₂ be a Noetherian scheme, I a coherent ideal and `X₁ = Bl_I X₂`. On `
 `{0} × X₂`. Put `F_I = I·U₀ ⊕ O·U₁` and `E_I = F_I ⊗ (O·T₀ ⊕ O·T₁) = I·U₀T₀ ⊕ (O·U₁T₀ ⊕ I·U₀T₁) ⊕ O·U₁T₁`, of weights 0, 1, 2
 (Abramovich–Temkin 2019, Appendix A, Steps 1, 2a, 2b; Abramovich–Karu–Matsuki–Włodarczyk, Theorem 2.3.1,
 proof). The complement in `B_I` of the strict transform of `{0} × X₂`, which is `X₁` (second item below), is the
-deformation to the normal cone of `V(I) ⊆ X₂` of SchemeAndStackFoundations §5.5, with the points 0 and ∞ of `ℙ¹`
-exchanged; what is stated here is the compactified `B_I` with its action, its projective embedding and its
-semistable loci. *Needs:* 0.2, 5.1, 5.2; SchemeAndStackFoundations §5.5; Tau Ceti
-`AlgebraicGeometry.Scheme.IdealSheafData.blowup`; StableReduction §§2.5, 4.1.
+deformation to the normal cone of `V(I) ⊆ X₂`, with the points 0 and ∞ of `ℙ¹` exchanged; for X₂ locally of finite
+type over a field it is the construction of SchemeAndStackFoundations §5.5, whose layer works over a fixed field,
+a comparison that no route here uses. What is stated here, over any Noetherian X₂ and built directly from the
+blow-up, is the compactified `B_I` with its action, its projective embedding and its semistable loci.
+*Needs:* 0.2, 5.1, 5.2; Tau Ceti `AlgebraicGeometry.Scheme.IdealSheafData.blowup`; StableReduction §§2.5, 4.1.
 
 Prove (Abramovich–Temkin 2019, Appendix A, Steps 2b–2e):
 
@@ -1107,7 +1115,8 @@ respecting U, embedded in `P(Ẽ)` for a graded coherent `Ẽ` on X₂ with extr
 `g : X₂′ → X₂` gives `B(X₂′, I′, D₂′) = B(X₂, I, D₂) ×_{X₂} X₂′` with `Ẽ′ = g*Ẽ`. Route: B is the functorial resolution of the pair `(B_I, D_{B_I})` (gap
 `functorial-resolution-of-pairs`), 𝔾_m-equivariant because functoriality applies to the action and the
 projection `𝔾_m × B_I → B_I`, both smooth and surjective with the same pull-back of `D_{B_I}`; it is projectively
-the identity outside `D_{B_I}` and the singular locus of `B_I`, which lies over `P((E_I)₁)`; composites of
+the identity outside `D_{B_I}` and the singular locus of `B_I`, which lies in `B_I ∩ P((E_I)₁)`, the complement of the
+regular `(B_I)^{ss}_0 ∪ (B_I)^{ss}_2` (6.3); composites of
 projective morphisms (0.2) make `B → B_I → B_O` the blow-up of a functorial ideal J, the unit ideal on `ℙ¹_U`.
 Put `J̃ = J·O_{B_I}`, so that `B = Bl_{J̃} B_I`, write `π : B_I → X₂` and `O_{B_I}(1)` for the restriction of `O(1)`
 of `P(E_I)`, and let `n ≥ 0` be least with `J̃(n)` globally generated relative to X₂ (n is unchanged by an
@@ -1150,7 +1159,7 @@ The cobordism of the blow-up of a point of a regular surface; toric cobordisms o
 
 ### Dependencies
 
-Layers 0, 1, 5; ToricWeakFactorization §2.2; WeilConjectures §6.2; StableReduction §§2.5, 4.1; SchemeAndStackFoundations §5.5;
+Layers 0, 1, 5; ToricWeakFactorization §2.2; WeilConjectures §6.2; StableReduction §§2.5, 4.1;
 ResolutionOfSingularitiesCharacteristicZero §§7.0, 7.5; gap `functorial-resolution-of-pairs`.
 
 ## Layer 7: Toroidal weak factorization
@@ -1181,7 +1190,8 @@ ToricWeakFactorization §7.1.
 
 Prove (Abramovich–Karu–Matsuki–Włodarczyk, Theorems 1.6.1 and 2.7.1; Matsuki, correction, item 2; the
 toroidal form of Abramovich–Temkin 2019, §3): let `(X₁, U₁)`, `(X₂, U₂)` be regular toroidal schemes and
-`ψ : X₁ ⇢ X₂` a proper toroidal birational map (ToroidalEmbeddings §4.5). Then there are regular toroidal
+`ψ : X₁ ⇢ X₂` a toroidal birational map (ToroidalEmbeddings §4.5; the properness that
+Abramovich–Karu–Matsuki–Włodarczyk ask of it follows for varieties, as noted there). Then there are regular toroidal
 schemes `(V_i, U)`, `X₁ = V₀ ⇢ V₁ ⇢ ⋯ ⇢ V_l = X₂`, toroidal birational maps composing to ψ, each an isomorphism on
 `U ≅ U₁ ≅ U₂`, each step or its inverse the blow-up of a disjoint union of closures of strata of codimension
 at least two (ToroidalEmbeddings §6.2), with an index `i₀` such that `V_i → X₁` (`i ≤ i₀`) and `V_i → X₂` (`i ≥ i₀`) are
@@ -1210,10 +1220,12 @@ readings agree since the complex refines `Σ_Z` (§4.1, `X_Σ″ = (X_Σ′)_Σ�
 The *regular surjective category of toroidal blowings up* `TorBl_rs` has as objects the toroidal blow-ups
 `X₁ → X₂` (ToroidalEmbeddings §5.2, the normalized blow-up of a toroidal ideal J) of regular toroidal schemes
 with X₁ regular, and as arrows `(X₁′ → X₂′) → (X₁ → X₂)` the regular surjective morphisms `g : X₂′ → X₂` with
-`g⁻¹(U_{X₂}) = U_{X₂′}` and `J′ = J·O_{X₂′}`; `TorFact_rs` has as objects the toroidal weak factorizations, weak
-factorizations (0.4) of the toroidal blowing up through regular toroidal schemes whose terms are toroidal
-blow-ups of X₂ along toroidal ideals `J_i` and whose centres are disjoint unions of closures of strata, with
-arrows as in 0.4 (Abramovich–Temkin 2019, §3.1). *Needs:* 0.4, 7.1, 7.2; ToroidalEmbeddings §§3.5, 5.2, 5.4,
+`g⁻¹(U_{X₂}) = U_{X₂′}` and `J′ = J·O_{X₂′}`; `TorFact_rs` has as objects the toroidal weak factorizations:
+chains as in the second notion of 0.4, read without the quasi-excellence of X₂, with `D₂ = X₂ ∖ U_{X₂}` the
+toroidal boundary and with the toroidal blow-ups (normalized blow-ups) of X₂ along toroidal ideals `J_i`,
+`J₀ = J`, `J_l = O_{X₂}`, in place of the blow-ups of the `J_i`, through regular toroidal schemes whose centres
+are disjoint unions of closures of strata, with arrows as in 0.4 (Abramovich–Temkin 2019, §3.1); 8.3 and 8.4
+obtain ordinary ideals on X₂ for these terms from 0.2. *Needs:* 0.4, 7.1, 7.2; ToroidalEmbeddings §§3.5, 5.2, 5.4,
 6.2; ToricWeakFactorization §§7.1, 7.4.
 
 Prove (Abramovich–Temkin 2019, Proposition 3.1.1 and its proof in §3.6, with Lemma 3.5.1): the forgetful
@@ -1400,7 +1412,8 @@ regular Noetherian quasi-excellent schemes, with a projectivity index (0.4) (Abr
 reduction to blowings up prints no statement; Abramovich–Karu–Matsuki–Włodarczyk, Theorem 0.1.1 and Theorem
 0.3.1, for varieties). Route, componentwise (0.1): the graph closure Γ is a modification of both `X_i`, an
 isomorphism over U and φ(U); dominate `Γ → X₂` by a φ(U)-admissible blow-up `Z₂ → Γ` of X₂ and `Z₂ → X₁` by a
-U-admissible blow-up `Z₁ → Z₂` of X₁ (SchemeAndStackFoundations §4.12, `modification_domination`); `Z₁ → Z₂` is a
+U-admissible blow-up `Z₁ → Z₂` of X₁ (SchemeAndStackFoundations §4.12, `modification_domination`, with the open
+prescribed: `Γ → X₂` is an isomorphism over φ(U), and `Z₂ → X₁` over U); `Z₁ → Z₂` is a
 blow-up of `Z₂` (0.2, blow-ups through a modification), so `Z₁ → X₂` is a φ(U)-admissible blow-up (0.2,
 composites); the resolution `R → Z₁` of ResolutionOfSingularitiesCharacteristicZero §7.5 is a composite of blow-ups
 along regular centres disjoint from the preimage of the regular locus, which contains the preimage of U,
@@ -1460,8 +1473,8 @@ SchemeAndStackFoundations §§0.21, 4.12; ResolutionOfSingularitiesCharacteristi
   compactification or of a resolution: MixedHodgeModulesAndIrregularHodgeTheory (independence of the good
   model) and LogCalabiYauPairs (dual complexes of crepant birational pairs) are the candidates; each states its
   own route and may cite 8.5.
-- The destackification Part II proposed by WeightedBlowUps (weak factorization of orbifolds) is a consumer of
-  8.4 and of the stack form named below.
+- Weak factorization of orbifolds, which joins 8.4 and the stack form named below to the destackification that
+  WeightedBlowUps proposes as its Part II, is a consumer that no roadmap states.
 
 ## Scope and ownership
 
@@ -1495,13 +1508,14 @@ Owned elsewhere and cited:
 - ResolutionOfSingularitiesCharacteristicZero owns resolution of quasi-excellent ℚ-schemes and its functoriality
   (§§7.5, 7.6) and regular morphisms (§7.0); the functorial resolution of pairs and the functorial principalization
   of locally monoidal triples are requested of it (in the supplier contracts below). AdicCoefficientsAndComparisonsPartII
-  §4.3 owns the functorial saturated monoidal desingularization of log regular schemes and §4.2 normalized blow-ups
-  of monoidal ideals; LocalUniformization §3.2 owns composites of blow-ups; SchemeAndStackFoundations §4.12 owns
-  U-admissible blow-ups and domination of modifications by them, §4.17 normal crossings divisors, §5.5 the
-  deformation to the normal cone of a closed immersion (6.3 states only its compactification `B_I` with the 𝔾_m-action,
-  the projective embedding and the semistable loci), and §0.21 quasi-excellence; StableReduction §§2.5, 4.1 own
-  projective morphisms and blow-ups as projective morphisms; PurityForFlatCohomology §7.4 owns factoriality of
-  regular local rings.
+  §4.3 owns the functorial saturated monoidal desingularization of log regular schemes, §4.2 normalized blow-ups
+  of monoidal ideals and §0.6 U-admissible blow-ups; LocalUniformization §3.2 owns composites of blow-ups;
+  SchemeAndStackFoundations §4.12 owns the domination of modifications by U-admissible blow-ups, §4.17 normal
+  crossings divisors, §5.5 the deformation to the normal cone of a closed immersion of schemes locally of finite
+  type over a field (compared in 6.3, which builds the compactification `B_I` over any Noetherian base with the
+  𝔾_m-action, the projective embedding and the semistable loci), and §0.21 quasi-excellence; StableReduction
+  §§2.5, 4.1 own projective morphisms and blow-ups as projective morphisms; PurityForFlatCohomology §7.4 owns
+  factoriality of regular local rings.
 - Normalized blow-ups are the relative normalization of the blow-up (Conventions); the only ones used are those of
   torific and toroidal ideals, whose base change is 4.2 and ToroidalEmbeddings §5.2. Normalized blow-ups of
   arbitrary ideals and their regular base change are not used and belong to an extension of
@@ -1514,7 +1528,8 @@ Owned elsewhere and cited:
   (Abramovich–Karu–Matsuki–Włodarczyk, Theorem 0.3.1, case (2)); stratified toroidal varieties (Włodarczyk 2003,
   §§3–9); the classical fundamental lemma for reductive groups, Białynicki-Birula decompositions, Sumihiro's theorem
   and general geometric invariant theory; the syntomic part of Abramovich–Temkin 2018, Theorem 5.6.4 (iii), which
-  no target uses; toroidalization of morphisms and semistable reduction (ToroidalSemistableReduction);
+  no target uses; toroidalization of morphisms (AdicCoefficientsAndComparisonsPartII §6.1) and its classical forms
+  with semistable reduction (ToroidalSemistableReduction);
   stack-theoretic weighted blow-ups (WeightedBlowUps); the Sarkisov program, flips and factorization along a
   valuation; the presentation of the Grothendieck ring by blow-ups (its consumer).
 - Proposed Part II, WeakFactorizationOfBirationalMapsPartII: weak factorization of birational maps of complete
@@ -1623,10 +1638,12 @@ Owned elsewhere and cited:
 ### From TauCetiRoadmap.SchemeAndStackFoundations
 
 - §0.3 (relative Proj), §0.21 (`IsQuasiExcellentScheme`, its permanence under finite type algebras, and regular
-  ring maps), §1.13 (actions of group schemes), §1.17 (`IsGeometricQuotient`), §4.12 (U-admissible blow-ups, used
-  in 0.2 and 8.5; `modification_domination`: every modification of a Noetherian integral scheme is dominated by a
-  U-admissible blow-up), §4.13 (regular schemes), §4.17 (`IsStrictNormalCrossings`, `IsNormalCrossings`), §5.5 (the
-  deformation to the normal cone of a closed immersion, the open part of `B_I` in 6.3).
+  ring maps), §1.13 (actions of group schemes), §1.17 (`IsGeometricQuotient`), §4.12 (`modification_domination`,
+  used in 8.5 with the open prescribed, as in the Stacks lemmas cited there: for every open U of a Noetherian
+  integral scheme over which a modification is an isomorphism, the modification is dominated by a U-admissible
+  blow-up), §4.13 (regular schemes), §4.17 (`IsStrictNormalCrossings`, `IsNormalCrossings`), §5.5 (the
+  deformation to the normal cone of a closed immersion over a field, the open part of `B_I` in 6.3, a comparison
+  only).
 
 ### From TauCetiRoadmap.StableReduction
 
@@ -1653,6 +1670,8 @@ Owned elsewhere and cited:
 
 ### From TauCetiRoadmap.AdicCoefficientsAndComparisonsPartII
 
+- §0.6 (U-admissible blow-ups: centre disjoint from U, cut out by an ideal of finite type), the notion of 0.2 and
+  8.5.
 - §4.2 (saturated log blow-ups are normalized blow-ups of monoidal ideals, compatibly with strict morphisms), §4.3
   (functorial saturated monoidal desingularization, functorial for monoidally smooth, in particular strict,
   morphisms), used in 4.2 and 8.3.
