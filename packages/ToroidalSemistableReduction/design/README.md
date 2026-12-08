@@ -72,7 +72,8 @@ characteristic 0; Layer 8 treats bases of any dimension.
   regular and a ray σ of Σ_X mapped onto a ray ρ, the multiplicity of σ over ρ is the integer m ≥ 1
   with `f(v_σ) = m·v_ρ`.
 - **The half-line.** The complex of `Spec R`, R a discrete valuation ring with the log structure of its
-  closed point, is the half-line `(ℤ, ℝ≥0)` (Kato fan `Spec ℕ`, ToroidalEmbeddings §3.2, Checks). A
+  closed point, is the half-line `(ℤ, ℝ≥0)` (Kato fan `Spec ℕ`: the pair is toroidal by ToroidalEmbeddings
+  §2.3, examples (a) and (c), and its Kato fan is computed by §3.2). A
   morphism `ℓ : Σ → (ℤ, ℝ≥0)` is vertical exactly when it is a slicing function
   (ConeComplexesAndSubdivisions §1.3); its rays on which ℓ vanishes are horizontal.
 - **Running witness.** For `X = Spec R[x, y]/(xy − π)` with boundary its special fibre, Σ_X is the
@@ -164,8 +165,8 @@ the `t_i`, i ∈ J, or on none; by (ii) the quotient of the units by the subgrou
 torsion free (a torsion class x with `nx = Σ c_j t_j` has `c_j = n·v(x)` for a ray v positive on `t_j` alone),
 so the fibre is a Laurent polynomial ring over `K̄[P″]/(t_i : i ∈ J)` for a sharp saturated P″ with the same
 rays. That monomial ideal is radical exactly when `v(t_i) = 1` for the rays positive on `t_i`: if
-`v(t_i) ≥ 2`, an element p with `v(p) = 1` and `u(p) ≥ 1` on the other rays positive on `t_i` has a power in
-`t_i + P″` but is not in it.
+`v(t_i) ≥ 2`, take `J = {i}` (enough, since (i) concerns every fibre); an element p with `v(p) = 1` and
+`u(p) ≥ 1` on the other rays positive on `t_i` has a power in `t_i + P″` but is not in it.
 
 **Checks.**
 
@@ -276,7 +277,9 @@ primitive horizontal generators; projectivity passes by §4.3.
   `ℓ = 4`) gives two cones of determinant 4, regular in `N^(4)`: the multiples need the subdivision of the
   dilation, which §11.2 alone does not provide.
 - A horizontal ray: `A²` with boundary `xy = 0` over `A¹` by `t = x`, `ℓ(a, b) = a`, is already semistable
-  with `e₂` horizontal (value 0); with `t = x²`, c = 2 and the lattice `2ℤ × ℤ`.
+  with `e₂` horizontal (value 0); with `t = x²`, `ℓ(a, b) = 2a`, c = 2 and the lattice is ℤ² (already `N^(2)`,
+  since ℓ takes even values): `e₁ ↦ 2`, the primitive generator of `2ℤ`, and `e₂ ↦ 0`. Geometrically (2
+  invertible) the normalization of `x² = s²` is two planes with coordinates `(s, y)`.
 
 ### 1.3 Dilations of semistable complexes
 
@@ -368,7 +371,10 @@ an `(m_ρ)`-sublattice and Σ_X by the induced lattice alteration, or (c) Σ_X b
 over it all of whose cells map onto cells, after which f is semistable; and hence, collecting the
 subdivisions before the lattice alterations (ConeComplexesAndSubdivisions §2.4, subdivisions across a
 lattice alteration; §4.3), projective subdivisions of Σ_X and Σ_B followed by a lattice alteration making
-f semistable (Karu, Theorem 1.6 and Conjecture 1.5, printed pp. 113–114, proof §§2–5).
+f semistable (Karu, Theorem 1.6 and Conjecture 1.5, printed pp. 113–114, proof §§2–5). The lattice alteration
+is the composite of those met: a subdivision of an altered complex has the same cones as a subdivision of the
+original one, so the final complexes and map are unchanged, and only the regularity of the moved subdivisions
+in the original lattices, which the collected form does not claim, may be lost.
 *Needs:* 1.1, 1.2, 2.1, 2.2; ConeComplexesAndSubdivisions §§2.1, 2.3, 2.4, 3.1, 3.3, 4.3, 5.1.
 
 Route (Karu §§2–5). By 2.1 and star subdivisions at the rays (ConeComplexesAndSubdivisions §8.1), f is a
@@ -385,9 +391,14 @@ argument applies to the complexes of ConeComplexesAndSubdivisions and needs no i
 
 **Checks.**
 
-- Relative dimension 2: the cone of Abramovich–Karu §8.2 (1.1, Checks) has `W(σ) ∖ 0 = {½(e₁ + e₂ + e₃ + e₄)}`
-  mapping to `(1, 1)`, the barycentre; the star subdivision of the base at `(1, 1)`, the induced subdivision and
-  the star subdivision at that point give a semistable map.
+- Relative dimension 2: the cone of Abramovich–Karu §8.2 (1.1, Checks) has `W(σ) ∖ 0 = {w}`,
+  `w = ½(e₁ + e₂ + e₃ + e₄)`, mapping to `(1, 1)`, the barycentre. After the star subdivision of the base at
+  `(1, 1)` and the induced subdivision, the star subdivision at w is not yet simplicial: the facet `c = 0` of
+  `{a + b ≥ c + d}` has the four rays `e₁`, `e₂`, `e₁ + e₄`, `e₂ + e₄`, and its cone over w has five rays in
+  dimension 4. Following it by a triangulation without new rays, cutting each such facet along a diagonal,
+  gives a semistable map (Abramovich–Karu §8.2): for instance `⟨w, e₁, e₂, e₂ + e₄⟩` and
+  `⟨w, e₁, e₁ + e₄, e₂ + e₄⟩` have determinant ½, the covolume of the lattice, and their primitive generators
+  map to `(1, 0)` and `(1, 1)`; all twelve cones obtained in this way are of this kind.
 - Relative dimension 4 (Karu, Example 5.1): `σ = ⟨v₁₁, …, v₁₄, v₂₁, v₂₂⟩` with lattice
   `ℤ⁶ + ℤ·½(v₁₁ + ⋯ + v₂₂)` over `⟨u₁, u₂⟩`, `v_{ij} ↦ u_i`: the only nonzero point of `W(σ)` maps to `2u₁ + u₂`, not a
   barycentre, so the route stops; the general statement is Abramovich–Karu, Conjecture 8.4, which is not a
@@ -451,18 +462,38 @@ complexes compared by ToroidalEmbeddings §3.4.
 In 3.1 assume that the characteristic maps of g are Kummer (CR.5:log-algebra.2, *Kummer morphisms*), so
 that Σ_g maps every cell of `Σ_{B′}` isomorphically, as a cone, onto a cell b of Σ_B with a sublattice of finite
 index, and that these sublattices are the lattices `N′_b` of one lattice alteration N′ of Σ_B
-(ConeComplexesAndSubdivisions §2.4). Prove that `Σ_{X′} → Σ_X` maps every
-cell isomorphically, as a cone, onto a cell σ of Σ_X, identifying its lattice with the induced lattice
-`N_σ ∩ (Σ_f)⁻¹(N′)`, and that the cells of `Σ_{X′}` over σ and a cell of `Σ_{B′}` are at least one and at most the
-order of the torsion subgroup T of `(M̄_x^gp ⊕ M̄_{b′}^gp)/M̄_b^gp`, exactly `|T|` when the residue fields
-contain the `|T|`-th roots of unity and `|T|` is invertible in them (Abramovich–Karu, Lemma 5.3 and
-Proposition 5.9 (ii); Karu, Definition 1.4, operation 2; T. Saito §2.2, the identification of `Δ¹_{F_e}`
-with `Δ¹_F`). *Needs:* 3.1; ConeComplexesAndSubdivisions §2.4.
+(ConeComplexesAndSubdivisions §2.4). Prove:
+
+- `Σ_{X′} → Σ_X` maps every cell isomorphically, as a cone, onto a cell σ of Σ_X, identifying its lattice with
+  the induced lattice `N_σ ∩ (Σ_f)⁻¹(N′)` (Abramovich–Karu, Lemma 5.3 and Proposition 5.9 (ii); Karu,
+  Definition 1.4, operation 2; T. Saito §2.2, the identification of `Δ¹_{F_e}` with `Δ¹_F`).
+- *Stalkwise form.* The lattice statement holds at the level of characteristic monoids for every fine
+  saturated log scheme B′ with a morphism to B whose characteristic maps are Kummer, log regular or not: for
+  x ∈ X and b′ ∈ B′ over the same point b of B, θ the characteristic map of f at x, the characteristic monoid
+  of `X ×^fs_B B′` at a point over x and b′ (a geometric point, for an étale log structure) is `R/R^×` with
+  `R = (M̄_x ⊕_{M̄_b} M̄_{b′})^sat`; its dual cone projects isomorphically onto the cone of x, with the lattice of
+  the `u ∈ Hom(M̄_x^gp, ℤ)` for which `u ∘ θ^gp` lies in `Hom(M̄_{b′}^gp, ℤ)`.
+- *Local count.* For x, b′ and b as above let T be the torsion subgroup of `(M̄_x^gp ⊕ M̄_{b′}^gp)/M̄_b^gp`, and
+  let z be a point of `X ×_B B′` over x and b′ in the closure of `U_X ×_{U_B} U_{B′}`. The points of X′ over z
+  are those of the spectrum of a κ(z)-algebra of dimension `|T|`, a twisted group algebra of T (for T cyclic
+  of order n, `κ(z)[τ]/(τ^n − c)` with c a unit); so z has at least one and at most `|T|` preimages in X′,
+  exactly `|T|` when κ(z) is separably closed and `|T|` is invertible in it (Abramovich–Karu, Lemma 5.3, for
+  toric varieties over an algebraically closed field; own route). The fibre of X′ over z need not be
+  reduced, and the count is of points over z, not of cells of `Σ_{X′}` (Checks).
+
+*Needs:* 3.1; ConeComplexesAndSubdivisions §2.4; CrystallineCohomology CR.5:log-algebra.2 (*Kummer
+morphisms*, *Log fiber products*).
 
 Route. For `θ : Q → P` and a Kummer `Q → Q′` the dual cone of `R = (P ⊕_Q Q′)^sat` is
 `{(u, w) : u ∘ θ = w|_Q}`, which projects bijectively onto σ_P because `Hom(Q′, ℝ≥0) → Hom(Q, ℝ≥0)` is
-bijective; its lattice is `{u ∈ Hom(P^gp, ℤ) : u ∘ θ^gp ∈ Hom(Q′^gp, ℤ)}`. The torsion of `R^gp` becomes units,
-whose spectrum counts the points of the fan over the given pair.
+bijective; its lattice is `{u ∈ Hom(P^gp, ℤ) : u ∘ θ^gp ∈ Hom(Q′^gp, ℤ)}`. This is a computation with monoids
+and uses no log regularity of B′; at a point over x and b′ exactly the torsion of R is invertible, so the
+characteristic monoid there is `R/R^×`. For the count: P, Q and Q′ are sharp and the characteristic maps
+local, so the integral pushout is sharp, `R^×` is the torsion T of `R^gp`, and every element of `R ∖ T` has a
+multiple in the ideal generated by `P⁺` and `Q′⁺`, which vanishes at z. Up to nilpotents only the monomials
+of T survive over z, and the chart sends each relation `nτ = 0` of T to a unit of κ(z) (the units by which the
+charts of 3.1 differ), which gives the twisted group algebra. Points of `X ×_B B′` outside the closure of
+`U_X ×_{U_B} U_{B′}` have no preimage (3.1).
 
 **Checks.**
 
@@ -471,25 +502,38 @@ whose spectrum counts the points of the fan over the given pair.
 - Kempf–Knudsen–Mumford–Saint-Donat, Chapter II, Lemmas 1–2, pp. 102–103, as printed by
   Casalaina-Martin, Examples 3.2–3.4 and Remark 3.5: for `X = V(t − x₁^{a₁} ⋯ x_r^{a_r})` over `k[t]`, k
   algebraically closed of characteristic 0, and d a multiple of `ℓ = lcm(a_i)`, the normalized base change
-  `X_d` along `t ↦ t^d` has `gcd(a_i)` connected components (T has order `gcd(a, d) = gcd(a)`), reduced fibre over
-  0 (2.2), is toroidal, and `X_d = B_d ×_{B_ℓ} X_ℓ` (`X_ℓ → B_ℓ` is weakly semistable, so 0.3 makes the fine
-  saturated product the ordinary one); `X_d` need not be regular (a = (1, 1), d = 2).
-- The count needs roots of unity: over ℚ, `t = x³` along `t = s³` gives the normalization of `s³ = x³`,
-  `Spec ℚ[x] × Spec ℚ(ζ₃)[x]`, two components, while T has order 3.
+  `X_d` along `t ↦ t^d` has `gcd(a_i)` connected components, each through one of the `|T|` points over the
+  origin (T has order `gcd(a, d) = gcd(a)`), reduced fibre over 0 (2.2), is toroidal, and
+  `X_d = B_d ×_{B_ℓ} X_ℓ` (`X_ℓ → B_ℓ` is weakly semistable, so 0.3 makes the fine saturated product the
+  ordinary one); `X_d` need not be regular (a = (1, 1), d = 2).
+- The count needs a separably closed residue field: over ℚ, `t = x³` along `t = s³` gives the normalization of
+  `s³ = x³`, `Spec ℚ[x] ⊔ Spec ℚ(ζ₃)[x]`, with two points over the origin (the algebra `ℚ[τ]/(τ³ − 1)`), while T
+  has order 3. Roots of unity are not enough: over `k = ℚ(ζ₃)`, `t = 2x³` (a toroidal morphism, its chart
+  differing from `1 ↦ 3` by the unit 2) along `t = s³` gives the normalization `Spec k(∛2)[x]` of `s³ = 2x³`,
+  with one point over the origin (the field `k[τ]/(τ³ − 2)`), while T has order 3.
+- The fibre is not a κ(z)-algebra of dimension `|T|`: for `t = x²y` along `t = s²`, T = 0 (the vector
+  `(2, 1, −2)` is primitive), and X′ is the plane with coordinates x and `w = s/x`, `y = w²` (7.2, Checks), whose
+  fibre over the origin is the single non-reduced point `κ[w]/(w²)`.
+- The count is local: for a connected finite étale double cover `X = B′ → B` of a regular B, all log structures
+  trivial, T = 0 and each point of `X ×_B B′ = X ⊔ X` has one preimage, while `Σ_{X′}` has two zero cells over
+  the pair of zero cells.
 
 ### 3.3 Local Kummer covers of a regular toroidal scheme
 
 Let (B, U_B) be a regular toroidal scheme (so `B ∖ U_B` is a strict normal crossings divisor,
 ToroidalEmbeddings §6.1), V ⊆ B an affine open on which the boundary components meeting V are
 `V(t_1), …, V(t_r)`, and `m_1, …, m_r ≥ 1`. Let `V′ = V[s_1, …, s_r]/(s_i^{m_i} − t_i)` with the log structure of the chart
-`ℕ^r → O(V′)`, `e_i ↦ s_i`. Prove: V′ → V is finite, flat and Kummer, the characteristic monoids of V′ are free,
-and the cone maps identify the cells of V′ with those of V carrying the `(m_i)`-sublattice; if every `m_i` is
-invertible on V, then V′ is regular, `V(s_1 ⋯ s_r)` is a strict normal crossings divisor and
-`(V′, V′ ∖ V(s_1 ⋯ s_r))` is a toroidal scheme (Illusie–Temkin, proof of Theorem 3.7, the Kummer morphisms
-`h_i`; Abramovich–Karu, Lemma 5.6, local equations `z^{m_i} = x_i`). *Needs:* 3.2; ToroidalEmbeddings
-§§2.3, 6.1; SchemeAndStackFoundations §4.17.
+`ℕ^r → O(V′)`, `e_i ↦ s_i`. Prove: V′ → V is finite, flat and Kummer, and at a point b′ of V′ over b ∈ V the
+characteristic map is `ℕ^I → ℕ^I`, `e_i ↦ m_i e_i`, for I the set of i with `t_i(b) = 0`; so the characteristic
+monoids of V′ are free, in every characteristic, although V′ need not be log regular (Checks). If every `m_i` is
+invertible on V, then V′ is regular, `V(s_1 ⋯ s_r)` is a strict normal crossings divisor,
+`(V′, V′ ∖ V(s_1 ⋯ s_r))` is a toroidal scheme, and each cell of V′ maps isomorphically, as a cone, onto a cell of
+V carrying the `(m_i)`-sublattice; distinct cells of V′ may lie over the same cell of V (Checks)
+(Illusie–Temkin, proof of Theorem 3.7, the Kummer morphisms `h_i`; Abramovich–Karu, Lemma 5.6, local equations
+`z^{m_i} = x_i`). *Needs:* 3.2; ToroidalEmbeddings §§2.3, 6.1; SchemeAndStackFoundations §4.17.
 
-Route. At a boundary point the `t_i` vanishing there are part of a regular system of parameters, and
+Route. The characteristic map is read off the chart, `t_i = s_i^{m_i}`, the `s_i` invertible at b′ being those
+with `t_i(b) ≠ 0`. At a boundary point the `t_i` vanishing there are part of a regular system of parameters, and
 adjoining their roots keeps one; off the boundary `V′ → V` is étale when the `m_i` are invertible. The lattice
 statement is 3.2 for the toric Kummer map `A^r → A^r`, `s ↦ s^m`.
 
@@ -498,7 +542,11 @@ statement is 3.2 for the toric Kummer map `A^r → A^r`, `s ↦ s^m`.
 - Invertibility is needed for regularity: over a perfect field of characteristic p ≥ 3, on
   `V = Spec k[x, y][1/(1 + x)]` with boundary `V(x)` and local equation `t = x(1 + x)`, `V[s]/(s^p − t)` is singular
   at the interior point `x = −1/2`, `s = a` with `a^p = −1/4`, where the equation is `(s − a)^p − (x + 1/2)²`; with
-  the local equation `t = x` instead, `V[s]/(s^p − x)` is regular.
+  the local equation `t = x` instead, `V[s]/(s^p − x)` is regular. With the chart log structure the singular
+  cover is not log regular, yet its characteristic monoids are free (0 or ℕ).
+- The cell map need not be injective: on `V = Spec k[x, y][1/y]`, 2 invertible in k, with the disjoint boundary
+  components `V(x)` and `V(y² + x)` and `m = (1, 2)`, the divisor `s_1 = 0` of V′ is `x = 0`, `s_2 = ±y`: two
+  cells of V′ over the ray of `V(x)`.
 
 ### Examples
 
@@ -529,14 +577,22 @@ Prove:
 - An integral log smooth morphism is flat (CR.5:log-algebra.3, the corollary of *Kato chart criterion*);
   over a regular irreducible base with X irreducible, a weakly semistable morphism is therefore
   equidimensional.
-- *Base change.* If f is integral with reduced fibres and the characteristic monoids of B are free, then
-  for every morphism of fine saturated log schemes `B′ → B` the fine saturated base change has underlying
-  scheme `X ×_B B′` and is again integral with reduced fibres; in particular a weakly semistable f stays weakly
-  semistable after every base change to a regular log regular pair. Route: charts of f at a point are
-  `ℕ^r → M̄_x ⊕ ℤ^r`-type charts as in 3.1 (or, étale locally, those of
-  AdicCoefficientsAndComparisonsPartII §4.5 with G = 1, with `P^×` torsion free), to which 0.3 applies; so the
-  pushout is already saturated, integrality passes to integral base change (CR.5:log-algebra.3), and the
-  fibres are base changes of fibres along field extensions.
+- *Base change.* Let more generally `f : X → B` be a log smooth morphism of fine saturated log schemes, B with
+  free characteristic monoids and not necessarily log regular, whose characteristic maps `M̄_{f(x)} → M̄_x` all
+  satisfy 0.1 (ii) and 0.2 (ii). Then f is integral with geometrically reduced fibres, and for every morphism
+  of fine saturated log schemes `B′ → B` the fine saturated base change has underlying scheme `X ×_B B′` and is
+  again integral with geometrically reduced fibres. For a log smooth morphism of log regular pairs over a
+  regular B the condition on the characteristic maps holds exactly when f is integral with reduced fibres
+  (0.1, 0.2, through the local form of the route); in particular a weakly semistable f stays weakly semistable
+  after every base change to a regular log regular pair. Route: 0.1 makes the characteristic maps, hence f,
+  integral, and 0.3 makes their pushouts saturated, so the fine and the fine saturated base changes agree, and
+  an integral base change keeps the underlying scheme fibre product (CR.5:log-algebra.2, *Integral
+  morphisms*, *Log fiber products*; .3, *Base change of logarithmic morphisms*); étale locally f is smooth over
+  the base change of the toric morphism of a chart `ℕ^r → P` with `P^×` torsion free
+  (AdicCoefficientsAndComparisonsPartII §4.5 with G = 1, stated for log smooth morphisms of fine log schemes),
+  whose fibres are reduced exactly when 0.2 (ii) holds, a smooth morphism preserving reducedness of fibres and
+  reflecting it onto its open image; and the fibres of the base change are base changes of fibres along field
+  extensions.
 - Restriction to an open subscheme of X, and composition with a strict étale morphism to X, preserve each
   property.
 
@@ -567,7 +623,8 @@ characteristic maps (§3.5), so the second and third statements are 0.1 and 0.2 
 (AdicCoefficientsAndComparisonsPartII §4.5 with G = 1; ToroidalEmbeddings §7.1), and a smooth morphism
 onto its image reflects and preserves reducedness of fibres. The first statement is the computation of the
 proof of Abramovich–Karu, Proposition 4.4, last paragraph: a point of X lies over U_B and outside U_X exactly
-when its cone has a nonzero vector mapped to 0. Semistability adds regularity of X, which is regularity of
+when its cone is nonzero and is mapped to 0 (a point over the boundary has a nonzero image cone, the
+characteristic maps being local). Semistability adds regularity of X, which is regularity of
 Σ_X (ToroidalEmbeddings §6.1).
 
 **Checks.**
@@ -584,7 +641,8 @@ Prove:
 - A log smooth morphism of log regular pairs over a regular B is weakly semistable exactly when it is
   saturated in the sense of Illusie–Temkin, Exposé X, §3.6.1 (Remark 3.6.6; Proposition 3.6.4 (ii), after
   Tsuji). Route: 0.3 gives "weakly semistable ⇒ saturated"; the converse uses that saturated morphisms are
-  integral (Illusie–Temkin, Remark 3.6.2 (i), after Tsuji) and Proposition 3.6.4 (ii). *Needs:* 0.3, 4.1; gap
+  integral, integrality being part of Tsuji's definition, with which that of §3.6.1 agrees for fine saturated
+  log schemes (Illusie–Temkin, Remark 3.6.2 (i)), and Proposition 3.6.4 (ii). *Needs:* 0.3, 4.1; gap
   `saturated-log-morphisms`.
 - For a surjective toroidal morphism f of irreducible toroidal schemes of finite type over a field of
   characteristic 0 with B regular: f is integral ⇔ flat ⇔ equidimensional (Illusie–Temkin,
@@ -652,7 +710,8 @@ Zariski (resp. étale) semistable model (T. Saito, Definition 1.6, "strictly sem
 
 Prove:
 
-- *Consequences* (T. Saito, after Definition 1.6). X is regular and flat over R, `U ⊆ X_K`, `X_K` is smooth over K,
+- *Consequences* (T. Saito, after Definition 1.6, for `U ⊆ X_K`, the regularity of X and the boundary; the rest
+  is read off the chart). X is regular and flat over R, `U ⊆ X_K`, `X_K` is smooth over K,
   the special fibre `X_s = V(π)` is reduced, and `X ∖ U` is a strict normal crossings divisor
   (SchemeAndStackFoundations §4.17) in the Zariski case and a normal crossings divisor in the étale case, whose
   horizontal part meets `X_K` in a relative (strict) normal crossings divisor over K.
@@ -664,7 +723,8 @@ Prove:
   Route: the target is regular at the image point (`π − T_0 ⋯ T_r` is not in the square of the maximal ideal),
   the map is unramified on cotangent spaces and the two local rings have equal dimension, so it is flat by
   Stacks, Tag 00R4, hence étale.
-- *Characterization* (T. Saito, after Definition 1.6). If κ is perfect, (X, U) is an étale (resp. Zariski)
+- *Characterization* (T. Saito, after Definition 1.6, whose list of conditions omits the reducedness of `X_s`;
+  that condition is added here, Checks). If κ is perfect, (X, U) is an étale (resp. Zariski)
   semistable pair exactly when X is regular and flat over R, `X_K` is smooth, `X_s` is reduced, and `X ∖ U` is
   a normal crossings (resp. strict normal crossings) divisor whose horizontal part is a relative normal
   crossings divisor of `X_K` over K. Route: the chart lemma, regular schemes of finite type over a perfect
@@ -690,8 +750,9 @@ of `X_s` forming the transverse `Formal.SNCData` in the forward direction; hence
 component of X, which is then integral, is `Formal.DeJong.IsStrictlySemistable` over R. For U ⊊ X_K and X
 integral, (X, U) is a Zariski semistable pair exactly when `Formal.DeJong.IsStrictSemistablePair K f H` holds
 with H the strict normal crossings data of the closures of the components of `X_K ∖ U`. No completeness of R is
-assumed. *Needs:* 5.1; SchemeAndStackFoundations §§4.17, 4.20 (`Formal.DeJong.IsSVariety`,
-`Formal.DeJong.SemistableConditions`, `Formal.DeJong.IsStrictlySemistable`,
+assumed. The chart condition is T. Saito's Definition 1.6 ("strictly semi-stable"); the comparison with
+SchemeAndStackFoundations' predicates is the roadmap's own route. *Needs:* 5.1; SchemeAndStackFoundations
+§§4.17, 4.20 (`Formal.DeJong.IsSVariety`, `Formal.DeJong.SemistableConditions`, `Formal.DeJong.IsStrictlySemistable`,
 `Formal.DeJong.IsStrictSemistablePair`, `Formal.SNCData`); Tau Ceti `TauCeti.specialFiberι`,
 `TauCeti.genericFiber`.
 
@@ -743,7 +804,10 @@ local form of every log smooth regular pair over a trait and is compared, not us
 
 Let κ have characteristic 0, X be regular, flat and locally of finite type over R, and D ⊆ X a strict normal
 crossings support (AdicCoefficientsAndComparisonsPartII §0.8) containing `X_s`. Prove that `(X, X ∖ D)` is a
-toroidal scheme and that `(X, X ∖ D) → (Spec R, Spec K)` is log smooth. *Needs:* 5.1; ToroidalEmbeddings
+toroidal scheme and that `(X, X ∖ D) → (Spec R, Spec K)` is log smooth (own route through Kato's chart
+criterion; the converse, the étale local form of a log smooth regular pair over a regular one-dimensional
+base, is AdicCoefficientsAndComparisonsPartII §4.8 (ii), after Illusie–Temkin, Exposé X, Theorem 2.4 (ii) and
+§2.6, Step 3). *Needs:* 5.1; ToroidalEmbeddings
 §2.3; AdicCoefficientsAndComparisonsPartII §§0.8, 4.1; CrystallineCohomology CR.5:log-algebra.3 (*Kato
 chart criterion*); SchemeAndStackFoundations §4.13.
 
@@ -837,7 +901,9 @@ separated, flat and of finite type with X integral and π smooth over `B ∖ T`.
 `f : B′ → B` with B′ regular of dimension one and `f⁻¹(o)` a single point for every o ∈ T, and a projective
 `p : X′ → X ×_B B′`, an isomorphism over `f⁻¹(B ∖ T)`, with X′ regular and `X′ ×_{B′} Spec O_{B′,o′}` a Zariski
 semistable model for every `o′ ∈ f⁻¹(T)`, so that every fibre over `f⁻¹(T)` is reduced with strict normal
-crossings support. *Needs:* 5.4, 6.1; ResolutionOfSingularitiesCharacteristicZero §7.7;
+crossings support (Casalaina-Martin, Theorem 3.1, printed p. 78, and the sketch of its proof, pp. 78–80, for a
+curve over an algebraically closed field of characteristic 0; the global form over a regular one-dimensional
+ℚ-scheme is the roadmap's own route). *Needs:* 5.4, 6.1; ResolutionOfSingularitiesCharacteristicZero §7.7;
 SchemeAndStackFoundations §0.21; AbhyankarLemma §0.2; ConeComplexesAndSubdivisions §4.3; Mathlib
 `IsDedekindDomain.exists_forall_sub_mem_ideal`, `IsIntegralClosure.isDedekindDomain`, `IsIntegralClosure.finite`.
 
@@ -1021,10 +1087,12 @@ Let (S, W) be a log regular pair with S universally resolvable by projective alt
 morphism of finite type of log regular pairs. Prove that there is a projective alteration `h : S′ → S` with S′ regular
 and `W′ = h⁻¹(W)` a strict normal crossings support, such that the fine saturated base change
 `f′ : (X′, Z′) → (S′, W′)` is weakly semistable; no characteristic hypothesis is made (Illusie–Temkin, Theorem 3.7, with
-"saturated", 4.3). *Needs:* 2.1, 2.2, 3.1, 3.2, 3.3, 4.1, 4.2; AdicCoefficientsAndComparisonsPartII §§0.3, 0.9;
-ToroidalEmbeddings §§5.2, 5.4, 6.1, 8.1, 8.3; StableReduction §2.5.
+"saturated", 4.3). *Needs:* 1.1, 2.1, 2.2, 3.1, 3.2, 3.3, 4.1, 4.2; AdicCoefficientsAndComparisonsPartII §§0.3, 0.9;
+ToroidalEmbeddings §§5.2, 5.4, 6.1, 8.1, 8.3; StableReduction §2.5; CrystallineCohomology CR.5:log-algebra.3
+(*Base change of logarithmic morphisms*), .4 (*Log smoothness over log regular schemes*).
 
-Route. The local steps of Illusie–Temkin's proof, which cite Illusie–Kato–Nakayama (their combinatorial content is described in Remark 3.7.1 and Remark 3.10.1 (ii)), are replaced by Layers 2–3.
+Route. The local steps of Illusie–Temkin's proof, whose combinatorial content is described in their Remark 3.7.1
+and Remark 3.10.1 (ii), are replaced by Layers 2–3.
 (1) Replace (S, W) by the projective saturated log blow-up of ToroidalEmbeddings §8.3, a regular toroidal scheme
 with strict normal crossings boundary, and f by its base change. (2) Cover X by finitely many strict étale toroidal
 pieces `V_j → X` (ToroidalEmbeddings §8.1); weak semistability is local for this topology. (3) By 2.1 a regular
@@ -1032,14 +1100,20 @@ projective subdivision of Σ_S makes every cell of every `Σ_{V_j}` map onto a c
 corresponding toroidal blow-up `S_1 → S` is projective and regular (ToroidalEmbeddings §§5.4, 6.1), and
 `V_j ×^fs_S S_1` is the modification of the induced subdivision (§5.2), so it is integral (4.2). (4) With `m_ρ` as in 2.2
 over all j, cover S_1 by affine opens on which the boundary components are principal and take the local Kummer
-covers of 3.3; over each, the base change of every `V_j` has characteristic maps satisfying 0.1 (ii) and 0.2 (ii)
-(3.2, 2.2), so it is integral with reduced fibres (0.1, 0.2, 4.2), even where the cover is not regular. (5) Close each
+covers V′ of 3.3, fine saturated log schemes with free characteristic monoids. Over each, the fine saturated
+base change of every `V_j` is log smooth over V′ (CR.5:log-algebra.3, *Base change of logarithmic
+morphisms*), and by the stalkwise form of 3.2 its characteristic maps are dual to the cell maps of the induced
+lattice alteration over the `(m_ρ)`-sublattice, so they satisfy 0.1 (ii) and 0.2 (ii) (2.2 with 1.1); by the
+base change statement of 4.1 it is integral with geometrically reduced fibres, even where V′ is not regular
+(3.3, Checks). (5) Close each
 cover in a projective space over S_1, together with the identity over the components it misses, dominate all of
 them by one projective alteration, and resolve it with the preimage of the boundary by universal resolvability
 (AdicCoefficientsAndComparisonsPartII §0.9), obtaining S′. (6) Over each affine of (4), `S′ → S_1` factors through the
 local Kummer cover by a morphism of fine saturated log schemes (the roots `s_i` are sections of the boundary log
-structure of the normal S′), so the base change to S′ is a further base change of an integral morphism with reduced
-fibres over a base with free characteristic monoids, and 4.1 (base change) concludes.
+structure of the normal S′), so the base change to S′ is a further fine saturated base change of the base change
+over V′ of (4), which satisfies the hypotheses of the base change statement of 4.1; that statement makes it
+integral with geometrically reduced fibres over the regular S′, hence weakly semistable, the source being log
+regular as it is log smooth over S′ (CR.5:log-algebra.4).
 
 **Checks.**
 
@@ -1124,9 +1198,9 @@ relative dimension 4 example as the limit of the method.
 
 ### Dependencies
 
-Layers 2–7; AdicCoefficientsAndComparisonsPartII §§0.2, 0.3, 0.5, 0.8, 0.9, 6.1, 6.2;
+Layers 1–7; AdicCoefficientsAndComparisonsPartII §§0.2, 0.3, 0.5, 0.8, 0.9, 6.1, 6.2;
 ResolutionOfSingularitiesCharacteristicZero §7.7; SchemeAndStackFoundations §§0.21, 4.12; ToroidalEmbeddings
-§§4.1, 5.2, 5.4, 6.1, 7.1, 8.1, 8.3, 9.1–9.3; StableReduction §2.5.
+§§4.1, 5.2, 5.4, 6.1, 7.1, 8.1, 8.3, 9.1–9.3; StableReduction §2.5; CrystallineCohomology CR.5:log-algebra.3–4.
 
 ## Downstream consumers
 
@@ -1235,7 +1309,8 @@ Owned elsewhere and cited:
 - What CrystallineCohomology must provide (gap `saturated-log-morphisms`): CR.5:log-algebra.2, saturated
   homomorphisms of fine saturated monoids and saturated morphisms of fine saturated log schemes (Illusie–Temkin,
   §3.6.1), their stability under composition and fine saturated base change (Remark 3.6.2 (ii)), the chart description
-  (Remark 3.6.2 (iii)), saturated morphisms being integral, and for integral log smooth morphisms the equivalence of
+  (Remark 3.6.2 (iii)), saturated morphisms being integral (part of Tsuji's definition, with which §3.6.1 agrees
+  by Remark 3.6.2 (i)), and for integral log smooth morphisms the equivalence of
   saturatedness with reduced fibres (Proposition 3.6.4 (ii), after Tsuji). Only the comparison 4.3 uses it.
 
 ### From TauCetiRoadmap.AdicCoefficientsAndComparisonsPartII
