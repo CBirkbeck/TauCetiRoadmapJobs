@@ -1,0 +1,16 @@
+{
+ "review": {
+  "status": "needs_changes",
+  "reviewer": "independent-review-PRREVIEW-MonoidalModelCategories~2",
+  "head": "ad4124a689db944be4f00634777a9836902134fe",
+  "pr": 4665,
+  "folder": "ModelCategoryTheory/MonoidalModelCategories",
+  "date": "2026-12-08",
+  "findings": 6,
+  "blocking": 6,
+  "corrections": 8,
+  "format_notes": 2,
+  "notes": "incremental re-review of 0 changed lines since 3329780. The folder is unchanged, so each of the six findings, eight small corrections and two format notes of the previous review was checked against the passage at this head and stands. R01 re-verified by a Lean probe at the pins (the constant bifunctor satisfies IsLeftQuillenBifunctor). The one supplier that changed below in the stack (Part AccessibleLimits) was read: its section 5.2.2, cited here, keeps its id and subject. Suggested.lean elaborates with sorry as the only warning. Dependency check: three cycles through open pull requests, set aside as false positives (family name treated as one roadmap; the superseded older pull request); no UPWARD line. Pull request text checked against the head: one omission (Part AccessibleLimits among cited suppliers).",
+  "text": "a18ed650a7de0b4a"
+ }
+}
