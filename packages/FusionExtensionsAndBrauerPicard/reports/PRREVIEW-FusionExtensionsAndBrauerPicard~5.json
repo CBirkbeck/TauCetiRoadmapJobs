@@ -1,0 +1,16 @@
+{
+ "review": {
+  "status": "accepted",
+  "reviewer": "independent-review-PRREVIEW-FusionExtensionsAndBrauerPicard~5",
+  "head": "0c1ec71b3d954ad9fbc2861c9faf18829e591d9d",
+  "pr": 4753,
+  "folder": "FusionExtensionsAndBrauerPicard",
+  "date": "2026-12-08",
+  "findings": 0,
+  "blocking": 0,
+  "corrections": 1,
+  "format_notes": 1,
+  "notes": "incremental re-review of 10 changed lines since 283ca45: both previous format notes repaired; the changed passages (1.1, the TensorMoritaAndCentres contract, the last supplier contract) read against ENO Theorem 1.1 and section 4.1, with 1.1 computed on Vec and Vec_{C2}; no statement changed; automatic checks all pass, dependency check 0 problems, Suggested.lean elaborates with no message; the description read against the head (one small correction, one format note).",
+  "text": "83527c91633d920b"
+ }
+}
