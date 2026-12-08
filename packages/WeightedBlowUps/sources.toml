@@ -85,7 +85,7 @@ sha256 = "c0dfd6c0c325fbfd7e6a3ad24cb4191326c2aaef0e8e85ce1ef67caf0d42062e"
 licence_class = "operator-local"
 status = "certified"
 accessed = "2026-12-07"
-version_note = "arXiv v3 (2007, posted after publication); the DOI resolves through the sources service to the same arXiv text; journal numbering not compared"
+version_note = "arXiv v3 (2007, posted after publication); the DOI resolves through the sources service to the same arXiv text; journal numbering not compared. Correction the roadmap makes: the proof of the last assertion of Lemma 2.4 assumes the finitely generated submonoid saturated without argument, which replaces its Veronese subring by a larger one; the README proves that step by Gordan's lemma for the fibre product of the two degree maps, and states the assertion for gradings by any abelian group"
 cited_for = ["0.1: Noetherian multigraded rings (Lemma 2.4)", "0.2: gradings and diagonalizable actions (§2, opening paragraph)", "0.5: periodic rings and homogeneous spectra (Lemma 2.1, Definition 2.2 and the text around it, Lemma 2.7, Example 2.8, Proposition 2.5, §3 before Proposition 3.1, Propositions 3.1, 3.2)"]
 
 [[source]]
