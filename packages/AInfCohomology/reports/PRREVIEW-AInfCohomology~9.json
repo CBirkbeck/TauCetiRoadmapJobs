@@ -1,0 +1,16 @@
+{
+ "review": {
+  "status": "accepted",
+  "reviewer": "independent-review-PRREVIEW-AInfCohomology~9",
+  "head": "f740ae1359389f80094b7e91984390074abdac51",
+  "pr": 4656,
+  "folder": "AInfCohomology",
+  "date": "2026-12-08",
+  "findings": 0,
+  "blocking": 0,
+  "corrections": 0,
+  "format_notes": 1,
+  "notes": "incremental re-review of 23 changed lines since 34a16fd. Previous R01 (stale PadicPeriodRings section numbers in the supplier contract and in the route of Comparison with rational period rings) repaired: every renumbered citation read against PadicPeriodRings at this head. Previous C01 and N02 repaired; N01 partly (about 35 single-section locators still written with a double sign), kept as a format note. Changed locators checked against ck (sections 6.1-6.4) and bms1 (section 4.4); the seeded sample falls in the changed text only at the AI.6.6 integral-models target, checked. Pull request text checked against the head. Automatic checks all passed; dependency check 0 problems; Suggested.lean unchanged and elaborates with six sorry warnings only.",
+  "text": "f14bf25c9fa3d361"
+ }
+}
