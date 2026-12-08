@@ -2,7 +2,7 @@
 
 Reviewers, red-team passes and errata jobs record every mistake they find in a source while checking a roadmap's locators: misprints (slips whose intended meaning is clear), errors (a false statement or proof step) and gaps (a step the source does not justify), each with the roadmap, the board pull request or errata job and the head that reported it. Collected by the board sync from the `## Source issues` sections of review, red-team and errata comments; the data is in `errata/source-issues.json`.
 
-14980 mistakes recorded on the board: 8411 misprints, 3963 errors, 2103 gaps, 503 unparsed bullets.
+14982 mistakes recorded on the board: 8411 misprints, 3964 errors, 2104 gaps, 503 unparsed bullets.
 Errata jobs have read the cited sources of 60 roadmaps; in those of 2 they found no mistake.
 The explorer's register (to 2026-10-21) holds 15335 more, kept in `errata/explorer/`: 1525 awaiting review, 13582 confirmed, 228 rejected.
 
@@ -12017,6 +12017,7 @@ The explorer's register (to 2026-10-21) holds 15335 more, kept in `errata/explor
 - **Error** at Proposition 2.16: the source says the residue fields of `K` and `L` agree; it should be assume a nontrivial valuation on `K`, the perfectness of the residue field coming from Proposition 2.14 (fails for trivially valued `𝔽_p(t) ⊆ 𝔽_p(t^{1/p})`); affects a stated result. Found by DefectOfValuedFields (#26745 at 5db2460, 2026-12-07, claude fable).
 - **Error** at Proposition 2.16: the source says the residue fields of `K` and `L` coincide, citing its result on perfect residue fields; it should be assume the place nontrivial on `K`, as Proposition 2.14 does; affects a stated result. Found by DefectOfValuedFields (#26745 at 7141fa6, 2026-12-07, claude fable).
 - **Misprint** at Proposition 2.16, proof: the source says the perfectness of the residue field comes from Lemma 2.14; it should be Proposition 2.14; affects nothing. Found by DefectOfValuedFields (#26745 at 7141fa6, 2026-12-07, claude fable).
+- **Error** at Theorem 1.6 (arXiv v1): the source says smooth uniformizability over the valuation ring of the base makes the residue field extension separable; it should be claimed only for the function field extension, since the place of `𝔽_p(t)(x)` at `xᵖ − t` is a counterexample; affects a stated result. Found by LocalUniformization (#27355 at b767668, 2026-12-08, claude fable).
 - **Error** at Theorem 1.6 (arXiv version, §1): the source says smooth uniformizability over the valuation ring of the base makes the residue field extension separable; it should be claim separability only for the function field extension; affects a stated result. Found by LocalUniformization (#26898 at d483be4, 2026-12-07, claude fable).
 - **Error** at Theorem 1.6, arXiv v1 p. 6: the source says smooth uniformizability over the valuation ring of the base forces the residue field extension to be separable; it should be assert only inertial generation and separability of the function field, since the place of `𝔽_p(t)(x)` at `x^p − t` is smoothly uniformizable with inseparable residue field; affects a stated result. Found by LocalUniformization (#27355 at b767668, 2026-12-08, claude fable).
 
@@ -17695,6 +17696,7 @@ The explorer's register (to 2026-10-21) holds 15335 more, kept in `errata/explor
 ## T24
 
 - **Gap** at Definition 2.1.9 with the conventions of §1.3: the source says the source allows any closed subscheme as the centre of a blowing up and asks for families cofinal among blowings up; it should be exclude the centre equal to the whole scheme, whose blowing up is empty; affects nothing. Found by LocalUniformization (#26898 at b90cec6, 2026-12-07, claude fable).
+- **Gap** at Definition 2.1.9 with §1.3: the source says cofinality is taken among all blow-ups, whose centres by its conventions may be the whole scheme; it should be exclude that centre, whose blow-up is empty and carries no lift; affects nothing; Source independence: 16 passages compared with 9 sources, none shared beyond statements the mathematics forces; largest share KK05, 17 of 114 source citations; contents compared with KK05 (its five sections against Layers 0–7): independent, only §4.3 and §§5.1–5.2 draw on its §§4–5. Research link: Layers 5 and 7 state the theorems of Knaf–Kuhlmann 2005, Cutkosky 2022, Novacoski–Spivakovsky 2014 and Temkin 2024, which reduce or settle cases of local uniformization in positive and mixed characteristic, open in general (T24 Conjecture 2.1.10); rests on the README's sources, read at their locators. Found by LocalUniformization (#27355 at b767668, 2026-12-08, claude fable).
 
 ## Tai17
 
