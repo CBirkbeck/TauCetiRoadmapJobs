@@ -1,0 +1,16 @@
+{
+ "review": {
+  "status": "accepted",
+  "reviewer": "independent-review-PRREVIEW-ReedyCategories~5",
+  "head": "ff9389af831ef85afe8c24f35f0f077cf2f903ed",
+  "pr": 4661,
+  "folder": "ModelCategoryTheory/ReedyCategories",
+  "date": "2026-12-08",
+  "findings": 0,
+  "blocking": 0,
+  "corrections": 0,
+  "format_notes": 1,
+  "notes": "incremental re-review of 75 changed lines since ef8e789. Checked: the previous R01 (repaired by removing the false clause of 5.1.4), C01-C04 and N02 (repaired), N01 (import of a sibling roadmap's module, carried as a format note); the new proof routes of 4.2.3 and 6.1.2 recomputed step by step against Riehl Ex. 6.13, Lemma 6.10, Prop. 8.5 and Berger-Moerdijk Lemma 5.3; the two restated theorems of 1.1.4 against Mathlib's ReedyStructure at the pin, with a group as negative control; elaboration (sorry the only warning), #check of all 14 declarations, one-tactic probe on the two new theorems; dependency check 0 problems; automatic checks: one form hit (imports); title and description agree with the head.",
+  "text": "5c1781b8c123f5f9"
+ }
+}
