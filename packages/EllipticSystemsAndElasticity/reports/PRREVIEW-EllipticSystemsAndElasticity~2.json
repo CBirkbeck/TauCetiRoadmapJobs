@@ -1,0 +1,16 @@
+{
+ "review": {
+  "status": "accepted",
+  "reviewer": "independent-review-PRREVIEW-EllipticSystemsAndElasticity~2",
+  "head": "408f7e6164268f3591c08aa36a9b0f3ad51e3c64",
+  "pr": 4802,
+  "folder": "EllipticSystemsAndElasticity",
+  "date": "2026-12-08",
+  "findings": 0,
+  "blocking": 0,
+  "corrections": 0,
+  "format_notes": 2,
+  "notes": "incremental re-review of 91 changed lines since f30630d. Checked: R01 repaired (section 4.4 and the scope section name HalfSpaceElasticityAndHertzContact 1.2, read at its open head, same hypotheses); C01-C03 and N01 repaired, N02 not repaired and N03 partly (both format notes). Recomputed the Kelvin identity under mu != 0, lam + 2 mu != 0 (rational-function argument) and the Stokeslet under nu != 0; #check of the three touched declarations on a copy; the seven formal-papers files of the new credit opened at 91adefe6. Suggested.lean elaborates with sorry as the only warning; dependency check 0 problems (roadmap not yet in the merge order); no change outside the folder; title and description agree with the head. Automatic checks: only the import of the PDE roadmap module failed (form). Most cited books remain unreadable (Not verifiable).",
+  "text": "181f597fe086e8fc"
+ }
+}
