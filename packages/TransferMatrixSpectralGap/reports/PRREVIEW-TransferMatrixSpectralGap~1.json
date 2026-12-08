@@ -1,0 +1,16 @@
+{
+ "review": {
+  "status": "needs_changes",
+  "reviewer": "independent-review-PRREVIEW-TransferMatrixSpectralGap~1",
+  "head": "81355f787f687436085272935e17579f6e3ac6db",
+  "pr": 4681,
+  "folder": "TransferMatrixSpectralGap",
+  "date": "2026-12-08",
+  "findings": 4,
+  "blocking": 4,
+  "corrections": 3,
+  "format_notes": 2,
+  "notes": "Full review. Sampled targets 1.1 and 1.2 have no source locator (R04); both statements verified by hand on the spectral expansion and on small instances. Cited Tau Ceti supplier module and its two declarations absent at the pin (R01, P1). Same theorems owned by Layer 4 of the open roadmap TightBindingAlphaModelDimensionlessConstants (R02). Carrier and sign hypothesis narrower than the mathematics (R03). Automatic checks all passed; dependency check 0 problems; Suggested.lean elaborates with sorry warnings only; padding decided by reading.",
+  "text": "4755d822ae2f08f0"
+ }
+}
