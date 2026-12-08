@@ -1,0 +1,16 @@
+{
+ "review": {
+  "status": "accepted",
+  "reviewer": "independent-review-PRREVIEW-TensorFibreFunctorsAndReconstruction~5",
+  "head": "3c2bbad26f9eba4fe9cb148556bab848c422545f",
+  "pr": 4749,
+  "folder": "TensorFibreFunctorsAndReconstruction",
+  "date": "2026-12-08",
+  "findings": 0,
+  "blocking": 0,
+  "corrections": 1,
+  "format_notes": 0,
+  "notes": "incremental re-review of 7 changed lines since 3a94625. Checked: previous C01 and N01 both repaired; the new contract sentences against QuasiHopfAlgebrasAndTwists §§3.1 and 4.2 at its open head (match), TensorMoritaAndCentres §3.1 still present; the journal reference for Majid (journal confirmed on the arXiv record, volume and pages not opened); dependency check 0 problems; automatic checks all passed; Suggested.lean elaborates with no message (docstring and empty namespace); pull request text agrees with the head; nothing changed outside the folder. One small correction (a displaced pronoun in the contract), none blocking.",
+  "text": "31011e631fde17b2"
+ }
+}
