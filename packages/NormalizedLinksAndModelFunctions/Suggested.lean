@@ -34,10 +34,10 @@ Not statable at the pins:
   but the value of a point of `X^ℶ` on it is read from local equations at the centre, and that it
   does not depend on them is a theorem (3.2), not a simple definition;
 * the dual complex and the skeleton of a strict normal crossings pair with its retraction (5.1–5.3),
-  the skeleta of models (5.4), and the limit theorems for a pair (5.6) and for the valuation space of
-  a regular excellent `ℚ`-scheme (5.7): neither pinned library has strict normal crossings divisors,
-  log resolutions or the monomial valuations of a regular local ring (whose existence is itself a
-  theorem of LocalUniformization §1.2).
+  the skeleta of models (5.4), and the limit theorems for a pair (5.6) and for the valuation space
+  of a regular excellent `ℚ`-scheme (5.7): neither pinned library has strict normal crossings
+  divisors, log resolutions or the monomial valuations of a regular local ring (whose existence is
+  itself a theorem of LocalUniformization §1.2).
 
 The definitions `IsIntegralOverIdeal` and `idealIntegralClosure` repeat, with the same bodies,
 those of IntegralClosureOfIdealsAndReductionsPartII, so that the integral-closure criterion can be
@@ -160,7 +160,8 @@ same centre and `|f|(y) = |f|(x) ^ t` for one `t > 0` and every germ of a sectio
 def SameOrbit (x y : CentredSeminorm X) : Prop :=
   x.centre = y.centre ∧ ∃ t : ℝ, 0 < t ∧
     ∀ (U : X.Opens) (hx : x.centre ∈ U) (hy : y.centre ∈ U) (a : Γ(X, U)),
-      y.seminorm (X.presheaf.germ U y.centre hy a) = x.seminorm (X.presheaf.germ U x.centre hx a) ^ t
+      y.seminorm (X.presheaf.germ U y.centre hy a) =
+        x.seminorm (X.presheaf.germ U x.centre hx a) ^ t
 
 /-- The normalized link `NL(X, Z) = T(X, Z) / ℝ_{>0}` with the quotient topology (README 2.3;
 Fantini, (3.4); de Felipe, Definition 2.4). -/
@@ -274,8 +275,8 @@ structure FlagIdeal (X : Scheme.{u}) where
   eventually_top : ∃ m : ℤ, ∀ l ≤ m, ideal l = ⊤
   eventually_bot : ∃ m : ℤ, ∀ l, m ≤ l → ideal l = ⊥
 
-/-- The function `φ_𝔞 = max_λ (log|𝔞_λ| + λ)` of a flag ideal on `X^ℶ` (README 4.2; Boucksom–Jonsson,
-(2.3)), written as the logarithm of `max_λ |𝔞_λ| e^λ`, a positive real number. -/
+/-- The function `φ_𝔞 = max_λ (log|𝔞_λ| + λ)` of a flag ideal on `X^ℶ` (README 4.2;
+Boucksom–Jonsson, (2.3)), written as the logarithm of `max_λ |𝔞_λ| e^λ`, a positive real number. -/
 def FlagIdeal.eval (𝔞 : FlagIdeal X) (x : CentredSeminorm X) : ℝ :=
   Real.log (⨆ l : ℤ, absIdeal (𝔞.ideal l) x * Real.exp l)
 

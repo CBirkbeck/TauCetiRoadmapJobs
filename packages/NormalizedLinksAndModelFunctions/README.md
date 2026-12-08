@@ -494,7 +494,7 @@ BFJ08 §1.3, Definition 1.3, Remark 1.4):
 
 Route. At infinity: `x ∈ X^ℶ` has `s(x) ∈ U` exactly when `i_X(x) ∈ U^an`, and `c(x) ∈ U` exactly when
 `x ∈ U^ℶ`, compatibly with `i_U` (1.4, 1.7). Closed points: the slice by `𝔪` (2.3) and the completion
-statement of 2.1; a semivaluation with `ν(𝔪) = 1` is nonnegative with centre `𝔪` and finite on `𝔪`.
+statement of 2.1; a semivaluation with `ν(𝔪) = 1` is nonnegative with centre `𝔪` and with `ν(𝔪)` finite.
 dF's standing hypotheses (an algebraically closed base field, `X` integral of positive dimension) and
 BFJ08's (a smooth closed point in characteristic zero) are not used. *Needs:* 1.7, 2.1–2.3.
 
@@ -575,9 +575,12 @@ normal, which is the definition of the sources; for `X` proper over a field, `X^
 trivial points of the components and the divisorial points of `X` with `c ∈ ℚ_{>0}`; and if `X` is
 integral and of finite type over a field and `x` is divisorial with centre `ζ`, the valuation ring of
 `v_x` is divisorial with respect to `𝒪_{X,ζ}` in the sense of IntegralClosureOfIdealsAndReductionsPartII
-§12.7. Route. `ξ_E` has codimension one in the normal `𝒳`; a seminorm on a discrete valuation ring with
-centre its maximal ideal is `e^{−λ·ord}`, and `|ϖ| = e⁻¹` fixes `λ = 1/N_E`. Normal `Y`: `Y` is of finite
-type over the Nagata `X_α`, hence Nagata, so its normalization is finite (SchemeAndStackFoundations
+§12.7. Route. `ξ_E` has codimension one in the normal `𝒳`; a seminorm `p ≤ 1` on a discrete valuation
+ring with centre its maximal ideal has support `0` or the maximal ideal; in the first case it is
+`e^{−λ·ord}` for one `λ ∈ (0, ∞)`, in the second the trivial point (`1` on units, `0` on the maximal
+ideal). As `ϖ` lies in the maximal ideal of `𝒪_{𝒳,ξ_E}`, `|ϖ| = e⁻¹` excludes the trivial point and
+fixes `λ = 1/N_E`. Normal `Y`: `Y` is of finite type over the Nagata `X_α`, hence Nagata, so its
+normalization is finite (SchemeAndStackFoundations
 §§0.20, 0.21), hence proper and birational over `(X_α)_red`, with local ring `𝒪_{Y,ξ_E}` at the one point
 over `ξ_E`, since normalization commutes with localization. For `X^div`: Chow's lemma
 (SchemeAndStackFoundations §4.12) and normalization replace a proper `Y` by a normal projective one, on
@@ -1347,15 +1350,16 @@ property, Rees algebra description, contracted ideals) has no owner and is not n
   Corollaire 3.27, the incidence complexes of normal crossings divisors that are not strict (Th Définition
   et Proposition 4.6; ACP Remark 6.1.6, Example 6.1.7, Proposition 6.2.6), Th Proposition 4.7 and Théorèmes
   4.8, 4.10 and Fa Remark (3.18) (homotopy types of punctured tubes and normalized links), and de Felipe
-  Proposition 5.1 with the surface theory (Fa §§7–10; dF Theorem B): the Part II,
-  NormalizedLinksAndModelFunctionsPartII, which consumes this roadmap together with an owner of toroidal
-  embeddings.
+  Proposition 5.1 with the surface theory (Fa §§7–10; dF Theorem B): a Part II roadmap built on this one,
+  under the proposed name NormalizedLinksAndModelFunctionsPartII, which no roadmap states and on which
+  nothing here depends; besides this roadmap it needs toroidal embeddings, under the proposed roadmap
+  name ToroidalEmbeddings.
 - For pairs beyond those treated above: the comparison of slices of punctured tubes with the Berkovich
   spectra of complete Tate rings (DiamondsAndVStacks §D5.13, TropicalAndBerkovichArithmetic §0.28) and with
   the rank-one quotients of adic spaces (AdicSpacesPartIII §R2.3, TropicalAndBerkovichArithmetic §0.31); the
   asymptotic Samuel function on the punctured tube; the description of the functions of 4.1 by divisors on
   log resolutions for general pairs; the limit theorems outside quasi-excellent `ℚ`-schemes: the same
-  Part II.
+  proposed Part II.
 - The structure sheaf of the normalized space (Fa §§4–6) and tubular descent of coherent sheaves (BBT
   Theorem 2.4.8); log discrepancies, weight functions and multiplier ideals (JM §§5–7; BdFFU §§3–5; MN
   §§4–6); test configurations and the interpretation of piecewise linear functions through them (BJ
