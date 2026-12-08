@@ -1,0 +1,16 @@
+{
+ "review": {
+  "status": "accepted",
+  "reviewer": "independent-review-PRREVIEW-TensorGroupActionsAndEquivariantization~6",
+  "head": "f4346a35fb5145653c804e7afe407552d9313268",
+  "pr": 4751,
+  "folder": "TensorGroupActionsAndEquivariantization",
+  "date": "2026-12-08",
+  "findings": 0,
+  "blocking": 0,
+  "corrections": 1,
+  "format_notes": 0,
+  "notes": "incremental re-review of 0 changed lines since f4346a3: the folder is unchanged; this round read the title and description against the head. Previous C01 (stale 'current head' sentence) repaired. Supplier list of the description resolved against the README contracts, main (SheafTheoreticSmithTheory 7.3, CohomologyOfGroups Layer 6, InductionRestriction Layer 7, PivotalSpherical) and the four open supplier roadmaps; stated SHA-256 of Suggested.lean matches. One small correction (the description says the change is to two files and does not say the pull request adds the folder, which also has metadata.toml). Adversarial rows computed for 1.1 FP dimension, the translation and orientation examples (HalfBraiding opened at the pin) and the Rep(G) de-equivariantization. Automatic checks all passed, Suggested.lean elaborates with no message, depcheck 0 problems (no UPWARD or CYCLE); no change outside the folder.",
+  "text": "0298899e0264cebe"
+ }
+}
