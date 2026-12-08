@@ -1,0 +1,26 @@
+{
+ "review": {
+  "status": "accepted",
+  "reviewer": "independent-review-PRREVIEW-GlNLinkHomologyFunctoriality~8",
+  "head": "e1c6554c57d75bcccf95462834fb3fc01fc8ea93",
+  "pr": 3771,
+  "folder": "GlNLinkHomologyFunctoriality",
+  "date": "2026-12-08",
+  "findings": 0,
+  "blocking": 0,
+  "corrections": 1,
+  "format_notes": 2,
+  "notes": "incremental re-review of 30 changed lines since 004b065: the additions to 4.2 and 4.3 (uses of EquivariantGlNLinkHomology 5.2, the fork-compatible normalization of its 3.3, the new Hopf-link Check, the supplier-table row) checked against that roadmap's open head and against Ehrig-Tubbenhauer-Wedrich Lemmas 3.13, 4.9, 4.10, Remarks 3.8, 4.11; the previous report had no remarks to carry; of the seeded sample only 5.4 is cited by the change and was checked; automatic checks all passed, dependency check 0 problems, Suggested.lean elaborates with sorry the only warning; title and description agree with the head.",
+  "text": "df98f0b07a8b4874",
+  "carried": {
+   "from": "e1c6554c57d75bcccf95462834fb3fc01fc8ea93",
+   "head": "733152d15d3d00c0536f7333d18fd9357589a570",
+   "findings": 1,
+   "lines": 4,
+   "folders": [
+    "GlNLinkHomologyFunctoriality"
+   ],
+   "corrections": true
+  }
+ }
+}
