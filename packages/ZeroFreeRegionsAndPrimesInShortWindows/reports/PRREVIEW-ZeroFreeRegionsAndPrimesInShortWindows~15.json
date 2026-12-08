@@ -1,0 +1,16 @@
+{
+ "review": {
+  "status": "accepted",
+  "reviewer": "independent-review-PRREVIEW-ZeroFreeRegionsAndPrimesInShortWindows~15",
+  "head": "b7dd0db5ce6b804eceadd6a2c899ec16f2150028",
+  "pr": 4687,
+  "folder": "ShortGRH/ZeroFreeRegionsAndPrimesInShortWindows",
+  "date": "2026-12-08",
+  "findings": 0,
+  "blocking": 0,
+  "corrections": 1,
+  "format_notes": 0,
+  "notes": "review of the change against main: 2 changed lines since 0a7d567. Checked: the changed citation of LFunctions §§5.5, 6.13 resolved at this head (LFunctions text changed since the last review), at the merge base and at the open heads; 3.2 (a), (b), (d), (e) and 4.4 (c) recomputed for chi_4; description agrees with head; dependency check 0 problems; automatic checks all passed; Suggested.lean elaborates with six sorry warnings only. Seeded sample: only 3.2 falls in the affected text; its sources (Davenport, Montgomery-Vaughan ch. 10) are paywalled and not verifiable. One small correction on untouched text (4.4 (c) vs LFunctions §6.8).",
+  "text": "6ce9862e3d30a8d1"
+ }
+}
