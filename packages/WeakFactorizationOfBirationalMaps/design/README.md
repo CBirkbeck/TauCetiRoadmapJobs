@@ -18,11 +18,11 @@ The headline theorems are these.
   nonsingular varieties over an algebraically closed field of characteristic zero this gives the
   theorem of Abramovich, Karu, Matsuki and Włodarczyk with irreducible centres.
 - *Functorial weak factorization of blowings up.* If X₂ is a regular Noetherian quasi-excellent
-  ℚ-scheme with a normal crossings divisor D₂ and `X₁ → X₂` is the blow-up of a coherent ideal with X₁
-  regular, the factorization can be chosen with every term a blow-up of X₂ along a named ideal, every
-  centre having normal crossings with the inverse image of D₂, and compatibly with every regular
-  surjective morphism `X₂′ → X₂` along which the ideal and the divisor pull back; in particular it is
-  equivariant under automorphisms.
+  ℚ-scheme with a normal crossings divisor D₂ and `X₁ → X₂` is the birational blow-up of a coherent ideal
+  with X₁ regular and the inverse image of D₂ in X₁ a normal crossings divisor, the factorization can be
+  chosen with every term a blow-up of X₂ along a named ideal, every centre having normal crossings with
+  the inverse image of D₂, and compatibly with every regular surjective morphism `X₂′ → X₂` along which
+  the ideal and the divisor pull back; in particular it is equivariant under automorphisms.
 - *Toroidal weak factorization.* A proper toroidal birational map of regular toroidal schemes is a
   chain of toroidal blowings up and down along disjoint unions of closures of strata, with a
   projectivity index and no hypothesis on the characteristic; the factorization of a toroidal
@@ -139,10 +139,11 @@ to an open immersion of U into X₂; then φ(U) denotes its image. *Needs:* Math
 
 ### 0.2 Blow-ups as birational steps
 
-Let X be a Noetherian scheme and U ⊆ X open. A *U-admissible blow-up* is the blow-up along a
-coherent ideal whose zero locus is disjoint from U; it is an isomorphism over U (Tau Ceti
+Let X be a Noetherian scheme and U ⊆ X open. U-admissible blow-ups are those of
+SchemeAndStackFoundations §4.12 (blow-ups along coherent ideals whose zero locus is disjoint from U);
+such a blow-up is an isomorphism over U (Tau Ceti
 `AlgebraicGeometry.Scheme.IdealSheafData.isIso_blowupToBase_restrict_of_disjoint_support`).
-*Needs:* Tau Ceti `AlgebraicGeometry.Scheme.IdealSheafData.blowup`,
+*Needs:* SchemeAndStackFoundations §4.12; Tau Ceti `AlgebraicGeometry.Scheme.IdealSheafData.blowup`,
 `AlgebraicGeometry.Scheme.IdealSheafData.blowupLift`,
 `AlgebraicGeometry.Scheme.IdealSheafData.existsUnique_comp_blowupToBase_eq_of_isEffectiveCartier`,
 `AlgebraicGeometry.Scheme.IdealSheafData.isProper_blowupToBase`,
@@ -168,14 +169,16 @@ Prove:
   ideal that is the unit ideal wherever the centre is empty.
 - *Projective birational morphisms to a regular scheme are blow-ups* (Abramovich–Temkin 2019,
   §2.1.8). Let X be regular Noetherian and `f : Y → X` a projective birational morphism with Y integral on
-each component of X, with the relatively
-  ample `O_Y(1)` of its projective embedding (StableReduction §2.5). Then f is the blow-up of a coherent
-  ideal `I_f` without invertible factors, determined by f and the embedding; if f is an isomorphism over
-  U and the embedding is the identity there, `I_f` is the unit ideal on U; and for a flat surjective
-  morphism `g : X′ → X` of regular schemes, `I_{g*f} = I_f·O_{X′}`. Route: write the twisted direct images
-  `f_*O_Y(k)` as fractional ideals `F_k = F_1^k` (generation in degree one); factoriality of the local
-  rings of X (PurityForFlatCohomology §7.4) writes `F_1 = M·I_f` with M invertible and `I_f` without
-  invertible factors, `I_f = F_1^{*}F_1` locally; `Y = Proj ⊕ F_1^k = Proj ⊕ I_f^k` locally, and these glue.
+  each component of X, with the relatively ample `O_Y(1)` of its projective embedding (StableReduction
+  §2.5). Then f is the blow-up of a coherent ideal `I_f` without invertible factors, determined by f and
+  the embedding; if f is an isomorphism over U and the embedding is the identity there, `I_f` is the unit
+  ideal on U; and for a flat surjective morphism `g : X′ → X` of regular schemes, `I_{g*f} = I_f·O_{X′}`.
+  Route: replace `O_Y(1)` by its least power `O_Y(n)` for which the algebra `⊕_k f_*O_Y(kn)` is generated
+  in degree one (generation in degree one holds after a flat surjective g exactly when it holds before,
+  so the choice of n is compatible with g); write the twisted direct images `f_*O_Y(kn)` as fractional
+  ideals `F_k = F_1^k`; factoriality of the local rings of X (PurityForFlatCohomology §7.4) writes
+  `F_1 = M·I_f` with M invertible and `I_f` without invertible factors, `I_f = F_1^{*}F_1` locally;
+  `Y = Proj ⊕ F_1^k = Proj ⊕ I_f^k` locally, and these glue.
 - *Composites of projective morphisms* (Abramovich–Temkin 2019, §2.1.10). A composite
   `Y_m → ⋯ → Y_1 → X` of projective birational morphisms over a regular Noetherian X, each the identity
   projectively over the preimage of U, is the blow-up of a coherent ideal of X that is the unit ideal on
@@ -214,9 +217,11 @@ Prove:
   has simple normal crossings with D. So every scheme of a permissible sequence is regular and every
   `D_i` is strict normal crossings.
 - Over a smooth scheme of finite type over a field of characteristic zero, "Z has simple normal
-  crossings with D" agrees with the simultaneous coordinate condition of ResolutionOfSingularitiesCharacteristicZero
-  §§1.3, 1.5 (étale coordinates making Z a coordinate subspace and every component of D a coordinate
-  hyperplane).
+  crossings with D" agrees with the coordinate condition on permissible centres of
+  ResolutionOfSingularitiesCharacteristicZero §1.5, for D an SNC boundary of §1.3 (étale coordinates
+  making Z a coordinate subspace and every component of D a coordinate hyperplane, Z possibly inside a
+  component); the simultaneous SNC of a submanifold in §1.3 further excludes Z lying in a component used
+  in its presentation.
 
 **Checks.**
 
@@ -282,7 +287,7 @@ spaces with coordinate boundaries; the identity with empty centres.
 
 Mathlib partial isomorphisms and normalization; Tau Ceti blow-ups, modifications and regular schemes;
 LocalUniformization §3.2; StableReduction §§2.5, 4.1; PurityForFlatCohomology §7.4;
-SchemeAndStackFoundations §§4.13, 4.17; ResolutionOfSingularitiesCharacteristicZero §§1.3, 1.5, 7.0.
+SchemeAndStackFoundations §§4.12, 4.13, 4.17; ResolutionOfSingularitiesCharacteristicZero §§1.3, 1.5, 7.0.
 
 ## Layer 1: Relatively affine actions of diagonalizable groups
 
@@ -362,13 +367,14 @@ changes are again quotient maps of relatively affine actions (1.1), which are su
 (Abramovich–Temkin 2018, Theorem 5.1.2 (i)); `O_{X/G}` is the sheaf of invariants by construction; and the fibre ring `A ⊗ k(y)` modulo its homogeneous nilpotents is an L-graded field with
 degree-zero part `k(y)` (every homogeneous non-unit vanishes on the one orbit, Abramovich–Temkin 2018,
 §4.4), so its spectrum is a torsor under `D_{K}` for the subgroup K of degrees of its homogeneous units,
-and `G × X_y → X_y ×_{k(y)} X_y` is surjective. Conversely, for a periodic graded ring the quotient is
+and `G × X_y → X_y ×_{k(y)} X_y` is surjective. Also, for a periodic graded ring the quotient is
 geometric (WeightedBlowUps §0.5).
 
 **Checks.**
 
 - 𝔾_m on `𝔸² ∖ {0}` with weights `1, 1`: the quotient `ℙ¹` is geometric, the fibres being the punctured
-  lines; on `𝔸²` itself the fibre over the point is all of `𝔸²`, with three orbit types, and is not.
+  lines; on `𝔸²` itself the quotient is a point whose fibre `𝔸²` contains the fixed origin and the
+  punctured lines through it, two orbit types, so it is not geometric.
 - The trivial action on `Spec k`: the quotient is geometric (one orbit, the fixed point), although the
   graded ring is not periodic; periodicity is sufficient, not necessary.
 - `μ₂` on `Spec k[x]_{x}` with x of odd degree, `char k ≠ 2`: a single free orbit over each point of
@@ -463,8 +469,11 @@ Prove (Abramovich–Temkin 2018, Theorem 5.6.4 (i), (ii)): let X, X′ be locall
 relatively affine actions of `G = D_L` and `f : X′ → X` equivariant.
 
 - (i) f is strongly equivariant exactly when it is fiberwise inert and every special orbit of `X′`
-  contains a point x′ at which `G_{x′}` acts trivially on `H¹` of the cotangent complex, Mathlib
-  `Algebra.H1Cotangent` of `O_{X,f(x′)} → O_{X′,x′}` tensored with `k(x′)`.
+  contains a point x′ at which `G_{x′}` acts trivially on `H₁(L_{X′/X} ⊗^L k(x′))`, the first homology of
+  the derived tensor product of the cotangent complex of `O_{X,f(x′)} → O_{X′,x′}` with the residue field.
+  This module receives `H₁(L_{X′/X}) ⊗ k(x′)` (Mathlib `Algebra.H1Cotangent` tensored with `k(x′)`), with
+  cokernel `Tor₁(Ω_{X′/X}, k(x′))`; the map need not be injective, and the condition is on the derived
+  module.
 - (ii) For P one of regular, smooth, étale, open immersion, the following are equivalent: f is pointwise
   inert and P; f is inert and P; f is strongly equivariant and P; f strongly satisfies P.
 
@@ -481,6 +490,11 @@ fondamental) is the motivation and is not restated. *Needs:* 1.1, 1.2, 2.1, 2.2;
   strongly étale.
 - The étale inclusion `𝔾_m ⊆ 𝔸¹` of 2.1 is not pointwise inert: it does not carry special orbits to special
   orbits (the orbit `𝔾_m` is special in `𝔾_m` but not in `𝔸¹`), as (ii) requires.
+- The module of (i) is not `H₁(L) ⊗ k(x′)`: for `k → A = k[x]/(x²)`, characteristic not 2, `L_{A/k}` is
+  `A·e → A·dx` with e the class of `x²` and `e ↦ 2x dx`, so `H₁(L) = xA·e` and `H₁(L) ⊗ k` is the line
+  spanned by `x·e`, while `L ⊗^L k` is `k·e → k·dx` with zero differential and its `H₁` is the line spanned
+  by e; the natural map between them is zero. With x of weight 1 the two lines have weights 3 and 2, so
+  `μ₃` acts trivially on the first and not on the second.
 
 ### Examples
 
@@ -570,9 +584,10 @@ on (X, U), and let x lie in the special orbit over `x₀ ∈ X⫽G`.
   `Spec k[xz, xw, yz, yw]` is the cone `uv = st`, singular, so with empty boundary it is no toroidal scheme and
   the toroidal quotient does not exist: the theorem needs toroidality. With boundary `V(xyzw)` the action
   is toroidal (3.1, global chart) and the quotient is that cone with its toric boundary.
-- `μ₂` acting on `(𝔸¹, V(x))` by `x ↦ −x` in characteristic 2 has torsion order 2 not invertible: the
-  quotient `(𝔸¹, V(x²))` exists but the quotient map `x ↦ x²` is not log smooth (ToroidalEmbeddings §7.1,
-  Checks), as (ii) allows.
+- `μ₂` acting on `(𝔸¹, V(x))` in characteristic 2 with x of odd degree (not the identity map `x ↦ −x`, 1.2,
+  Checks) has torsion order 2 not invertible: the quotient `(𝔸¹, V(x²))` exists but the quotient map
+  `x ↦ x²` is not log smooth (ToroidalEmbeddings §7.1, Checks), which the second item allows, since it
+  asks for the torsion order to be invertible.
 
 ### 3.4 Enlarging the boundary and combinatorial charts
 
@@ -652,9 +667,9 @@ Prove (Abramovich–Temkin 2017, Lemmas 4.2.4, 4.2.6, 4.2.11, 4.2.13):
 - 𝔾_m on `Spec k[x, y]` with weights `1, −1`: `I_1 = (x)`, `I_{−1} = (y)`, `I_{{1,−1}} = (xy)`, generated by the
   invariant `xy`; at the origin the signature is `{1, −1}`, balanced.
 - Weights `(1, 1, −1)` on `𝔸³` with empty boundary: the signature at the origin is `{1, 1, −1}`, its balanced
-  version adds `−1`, and `I_{σ⁰} = (x, y)²(z)²`. Abramovich–Karu–Matsuki–Włodarczyk, Definition 3.1.1, take the
-  torific ideal of a normal 𝔾_m-variety with constant sets of characters; on an affine chart this is the
-  ideal of the same constant multiset here.
+  version adds `−1`, and `I_{σ⁰} = (x, y)²(z)²`. Abramovich–Karu–Matsuki–Włodarczyk, Definitions 3.1.1 and
+  3.1.4, take as torific ideal of a nonsingular locally toric cobordism the product of the c-torific ideals
+  over a finite set C of characters; on an affine chart this is the ideal `I_C` here.
 - Restriction to opens that are not strongly equivariant fails: on `𝔸¹` with x of weight 1, `I_{−1} = 0`, while on
   the equivariant open `𝔾_m = Spec k[x, x⁻¹]` the ideal `I_{−1}` contains `x⁻¹` and is the unit ideal
   (Abramovich–Temkin 2017, Remark 4.2.2).
@@ -670,7 +685,8 @@ G-normalization of an L-graded ring adjoins the fractions `a/b` of homogeneous e
 Prove (Abramovich–Temkin 2017, Remark 4.3.2, Lemma 4.3.7, Lemma 4.4.3, Lemma 4.4.5, Corollary 4.4.7):
 
 - The G-normalization lies between the degree-zero normalization `A ⊗_{A₀} Nor(A₀)` and the normalization,
-  and all four constructions commute with localization at degree-zero elements.
+  and the G-normalization and the degree-zero normalization commute with localization at degree-zero
+  elements.
 - The action on `X_S` is relatively affine, and the quotient `X_S⫽G → X⫽G` is the normalized blow-up along the
   invariant ideal `π_*(I_S) ∩ O_{X⫽G}` when S is balanced.
 - If the action on (X, D) is relatively affine and toroidal, `I_S` is a toroidal ideal and `X_S → X` is the
@@ -705,13 +721,22 @@ Prove:
 
 - Free actions need nothing (Abramovich–Temkin 2017, Lemma 4.7.2): if G acts freely on a regular X with empty
   boundary, every `I_S` is the unit ideal.
-- *Deformation to the normal cone* (Lemma 4.7.4). For a regular X and a regular closed Z, with 𝔾_m acting on
-  `B = Bl_{Z×0}(X × 𝔸¹)` through `𝔸¹`, the action is relatively affine, `B⫽𝔾_m = Bl_Z X`, `σ_B = {1}`, the torific
-  ideal is the ideal of the exceptional divisor, and the torification is an isomorphism.
+- *Deformation to the normal cone* (Lemma 4.7.4, whose proof covers exactly this open). For a regular X and a
+  regular closed Z, let 𝔾_m act on `B = Bl_{Z×0}(X × 𝔸¹)` through `𝔸¹`, and let `B_Z ⊆ B` be the complement
+  of the strict transform of `Z × 𝔸¹`, the union of the charts in which a generator of the ideal of Z
+  generates the blown-up ideal. Then `B_Z` is the total space of a line bundle over `Bl_Z X` on whose fibres
+  𝔾_m acts with weight one; the action on `B_Z` is relatively affine, `B_Z⫽𝔾_m = Bl_Z X`, `σ_{B_Z} = {1}`, the
+  torific ideal `I_σ` is the ideal of the zero section (the strict transform of `X × {0}`), a Cartier
+  divisor, so the torific blowing up along `I_σ` is the identity and, by the torifying property, the action
+  on `B_Z` with the zero section as boundary is toroidal. The whole of B is not relatively affine: for
+  `X = 𝔸¹` and Z the origin, B is the blow-up of the origin of `𝔸²`, its exceptional curve `ℙ¹` carries the
+  action `t·[x : s] = [x : ts]` and so lies in no fibre of an affine invariant morphism (as for `ℙ¹_k` in 1.1,
+  Checks), and in the chart with coordinates s and `x/s`, of weights 1 and −1, the signature at the origin
+  is `{1, −1}`.
 - 𝔾_m on `(𝔸², ∅)` with weights `1, 1`: the torific ideal of `σ⁰ = {1, 1, −2}` is `(x, y)²·I_{−2} = 0`, so the
-  balanced torification is empty: the action is not full (`A_{−2} = 0`), as (iv) of Theorem 4.6.3 requires;
-  the unbalanced `I_σ = (x, y)²` gives the blow-up of the origin, on which the action with boundary the
-  exceptional divisor is toroidal.
+  balanced torification is empty: the action is not full (`A_{−2} = 0`), and birationality of the balanced
+  torification is claimed only for full actions; the unbalanced `I_σ = (x, y)²` gives the blow-up of the
+  origin, on which the action with boundary the exceptional divisor is toroidal.
 
 ### 4.4 Torification by blowings up
 
@@ -742,19 +767,28 @@ Prove:
 - (Abramovich–Temkin 2017, Lemma 5.5.5, Proposition 5.5.6.) For 𝔾_m and a balanced locally constant
   coherent S, with `Y` the normalized blow-up along `I_S` and the notation of 1.4, `Y_± = Y ×_X X_±`, and the
   quotients of `Y_±` are the blow-ups of the quotients of `X_±` along the pulled-back normalized ideals; in
-  particular `Ỹ_± = Bl_{Ĩ_±}(Ỹ)`.
+  particular, for `S = σ⁰`, where `Y → X` is the torifying blowing up and its quotient is the quotient
+  torifying blowing up of `X̃ = X⫽𝔾_m` along `Ĩ_X`, `Ỹ_± = Bl_{Ĩ_±}(X̃_±)` with `X̃_± = X_±⫽𝔾_m`,
+  `Ỹ_± = Y_±⫽𝔾_m` and `Ĩ_± = Ĩ_X·O_{X̃_±}`.
 
 **Checks.**
 
 - 𝔾_m on `(𝔸², V(xy))` with weights `1, −1` is toroidal, so `σ⁰ = ∅`, `I_X = O`, and the torifying blowing up
   is the identity, as (v) requires.
-- For the deformation to the normal cone of 4.3, the torifying blowing up is the blow-up of the Cartier
-  exceptional divisor, the identity.
+- The dense free strongly equivariant open is needed for (iv): on the deformation to the normal cone `B_Z`
+  of 4.3 every nonempty strongly equivariant open meets the zero section, where the stabilizer is 𝔾_m, the
+  action is not full (`A_{−1} = 0`), `σ⁰ = {1, −1}` and `I_{σ⁰} = I_1·I_{−1} = 0`, so the torifying blowing up
+  is the blow-up along the zero ideal, which is empty; the unbalanced torific blowing up of 4.3 is the
+  identity.
+- The base of the blow-up in the last item is `X̃_±`, not `Ỹ`: for weights `(1, 1, −1)` on `(𝔸³, V(xyz))` the
+  action is toroidal, so `σ⁰ = ∅`, `Ĩ_X = O`, `Y = X` and `Ỹ = X̃ = 𝔸²`, while `Ỹ₊ = X₊⫽𝔾_m` is the blow-up of the
+  origin of `𝔸²` (1.4, Checks), which is `Bl_{Ĩ₊}(X̃₊)`; the reading `Bl_{Ĩ₊}(Ỹ)` would give `𝔸²`.
 
 ### Examples
 
-Torification of linear actions on affine spaces; the toroidal structure on `Bl_Z X` from the deformation
-to the normal cone; balanced and unbalanced torification of weights `(1, 1, −1)`.
+Torification of linear actions on affine spaces; the deformation to the normal cone, a line bundle over
+`Bl_Z X` that the unbalanced torification leaves unchanged, with the zero section as boundary; balanced
+and unbalanced torification of weights `(1, 1, −1)`.
 
 ### Dependencies
 
@@ -792,8 +826,9 @@ Prove (Abramovich–Temkin 2019, Lemma 4.1.2):
 - `E = O·T₀ ⊕ O·T₁` with weights 0 and 1, so `P(E) = ℙ¹_S`: `P(E)^{un}_0 = V(T₀)`, `P(E)^{ss}_0 = {T₀ ≠ 0} ≅ 𝔸¹_S`
   with coordinate `T₁/T₀` of weight 1, and quotient S; `P(E)^{ss}_1 = {T₁ ≠ 0}`, quotient S; `P(E)^{ss}_2 = ∅`, as
   the first item requires.
-- Assumption 4.1.1 is needed for the first item: if `E_{a_max}` vanishes over a closed point s, then over s
-  the semistable locus at `a_max` is empty.
+- Assumption 4.1.1 is needed for the first item: for S two points, E of weight 0 over one and of weight 2
+  over the other, `P(E)` is the two points and `P(E)^{un}_1 = P(E_0) ∪ P(E_2)` is all of it, so the semistable
+  locus at `a = 1` is empty although `0 ≤ 1 ≤ 2`.
 
 ### 5.2 Invariant subschemes, walls and chambers
 
@@ -1087,13 +1122,15 @@ Layer 0; ToroidalEmbeddings §§2.1, 2.2, 3.5, 4.1, 4.4, 4.5, 5.1, 5.2, 5.4, 6.1
 ## Layer 8: Weak factorization of blowings up and of proper birational maps
 
 Throughout this layer `(X₂, I, D₂)` is an object of `Bl_rs` with X₂ a ℚ-scheme, B its functorial regular
-cobordism (6.4) with walls `a₀ < ⋯ < a_m`, `W_i`, `W_{i±}` its chambers (6.5), and `D_i`, `D_{i±}`, `D_{a_i}` the preimages
+cobordism (6.4) with walls `a₀ < ⋯ < a_m`, `W_i`, `W_{i±}` the quotients of its semistable loci at the walls
+and in the chambers (6.5), and `D_i`, `D_{i±}`, `D_{a_i}` the preimages
 of `D₂` in `W_i`, `W_{i±}`, `B^{ss}_{a_i}`. "Functorial" means compatible with the arrows of `Bl_rs`.
 
 ### 8.1 Torification of the chambers
 
 Prove (Abramovich–Temkin 2019, Theorem 5.2.2): `(B^{ss}_{a_i}, D_{a_i})` is a toroidal scheme with a relatively affine
-simple 𝔾_m-action, free on the dense strongly equivariant preimage of U in the interior chambers. Let `J_i` be
+simple 𝔾_m-action, free on the dense strongly equivariant preimage of U for the interior walls
+(`1 ≤ i ≤ m − 1`). Let `J_i` be
 the ideal of the quotient torifying blowing up of `W_i` (4.4) and `J_{i±} = J_i·O_{W_{i±}}`.
 For `1 ≤ i ≤ m − 1` the ideals `J_i`, `J_{i±}` are functorial and the unit ideal on U; and with `W^tor_i = Bl_{J_i} W_i`,
 `W^tor_{i±} = Bl_{J_{i±}} W_{i±}` and `D^tor` the union of the preimage of `D₂` and the exceptional divisor, the pairs
@@ -1101,7 +1138,8 @@ For `1 ≤ i ≤ m − 1` the ideals `J_i`, `J_{i±}` are functorial and the uni
 `W^tor_{i±} → W^tor_i`, isomorphisms on U. Route: a regular strict normal crossings pair is toroidal
 (ToroidalEmbeddings §2.3, example (a)) and 𝔾_m is connected (3.1); an arrow g of `Bl_rs` gives
 `B′ = B ×_{X₂} X₂′` (6.4), so `B′^{ss}_{a_i} → B^{ss}_{a_i}` is a surjective strongly equivariant strict morphism (1.1) and
-4.4 (iii) gives functoriality; over U, `B = ℙ¹_U` and the action on the interior chambers is free, so toroidal,
+4.4 (iii) gives functoriality; over U, `B = ℙ¹_U` and the action on the semistable loci at the interior walls
+is free, so toroidal,
 and 4.4 (v) gives the unit ideal; 4.4 (i), (ii) and 3.3 make `W^tor_i` the toroidal quotient of the torified
 `B^tor_{a_i}`; Abramovich–Temkin 2017, Proposition 5.5.6 (4.4), with `(B^{ss}_{a_i})_± = B^{ss}_{a_i±}` (5.2), identifies `W^tor_{i±}`
 with the quotients of `(B^tor_{a_i})_±`, and 3.5 makes `φ^tor_{i±}` toroidal; relative affineness of the action on
@@ -1248,7 +1286,7 @@ SchemeAndStackFoundations §§0.21, 4.12; ResolutionOfSingularitiesCharacteristi
 
 ## Scope and ownership
 
-This roadmap owns: proper birational maps, blow-ups as birational steps, U-admissible blow-ups, projective
+This roadmap owns: proper birational maps, blow-ups as birational steps, projective
 birational morphisms to regular schemes as blow-ups, normal crossings of centres, permissible sequences,
 weak factorizations and the categories `Bl_rs`, `Fact_rs` (Layer 0); relatively affine actions of diagonalizable
 groups over a non-affine base with their quotients, stabilizers, special orbits, equivariant localization,
@@ -1279,8 +1317,9 @@ Owned elsewhere and cited:
   (§§7.5, 7.6) and regular morphisms (§7.0); the functorial resolution of pairs and the functorial principalization
   of locally monoidal triples are requested of it (gaps below). AdicCoefficientsAndComparisonsPartII §4.3 owns the
   functorial saturated monoidal desingularization of log regular schemes and §4.2 normalized blow-ups of monoidal
-  ideals; LocalUniformization §3.2 owns composites of blow-ups; SchemeAndStackFoundations §4.12 owns domination of
-  modifications by blow-ups and §4.17 normal crossings divisors; StableReduction §§2.5, 4.1 own projective morphisms
+  ideals; LocalUniformization §3.2 owns composites of blow-ups; SchemeAndStackFoundations §4.12 owns U-admissible
+  blow-ups and domination of modifications by them, and §4.17 normal crossings divisors; StableReduction
+  §§2.5, 4.1 own projective morphisms
   and blow-ups as projective morphisms; PurityForFlatCohomology §7.4 owns factoriality of regular local rings.
 - Normalized blow-ups are the relative normalization of the blow-up (Conventions); the only ones used are those of
   torific and toroidal ideals, whose base change is 4.2 and ToroidalEmbeddings §5.2. Normalized blow-ups of
@@ -1316,7 +1355,8 @@ Owned elsewhere and cited:
 - `AlgebraicGeometry.IsProper`, `AlgebraicGeometry.IsSeparated`, `AlgebraicGeometry.IsFinite.of_isProper_of_locallyQuasiFinite`
   (a proper locally quasi-finite morphism is finite): 0.1 and its Checks.
 - `AlgebraicGeometry.Scheme.Hom.normalization`: relative normalization, the normalized blow-up (Conventions, 4.2).
-- `Algebra.H1Cotangent`: the first homology of the cotangent complex, in Luna's lemma (2.3).
+- `Algebra.H1Cotangent`: the first homology of the cotangent complex; tensored with the residue field it maps
+  to the module `H₁(L ⊗^L k(x′))` of Luna's lemma (2.3), with cokernel `Tor₁(Ω, k(x′))`.
 
 ### From Tau Ceti
 
@@ -1388,8 +1428,9 @@ Owned elsewhere and cited:
 ### From TauCetiRoadmap.SchemeAndStackFoundations
 
 - §0.3 (relative Proj), §0.21 (`IsQuasiExcellentScheme` and regular ring maps), §1.13 (actions of group schemes),
-  §1.17 (`IsGeometricQuotient`), §4.12 (`modification_domination`: every modification of a Noetherian integral scheme is
-  dominated by a U-admissible blow-up), §4.13 (regular schemes), §4.17 (`IsStrictNormalCrossings`, `IsNormalCrossings`).
+  §1.17 (`IsGeometricQuotient`), §4.12 (U-admissible blow-ups, used in 0.2 and 8.5; `modification_domination`: every
+  modification of a Noetherian integral scheme is dominated by a U-admissible blow-up), §4.13 (regular schemes),
+  §4.17 (`IsStrictNormalCrossings`, `IsNormalCrossings`).
 
 ### From TauCetiRoadmap.StableReduction
 
@@ -1422,8 +1463,8 @@ Owned elsewhere and cited:
 
 ### From TauCetiRoadmap.CrystallineCohomology
 
-- CR.5:log-algebra.1–4 (log structures, charts, characteristic monoids, strict morphisms, log regularity), through
-  ToroidalEmbeddings and in 3.1–3.2.
+- CR.5:log-algebra.1–4 (log structures, charts, characteristic monoids, strict morphisms, log smoothness, log
+  regularity), through ToroidalEmbeddings and in 3.1–3.2.
 - What CrystallineCohomology must provide (gap:kato-completed-local-structure), in CR.5:log-algebra.4: for a log regular
   fine saturated log scheme with X locally Noetherian, a point x with `P = M̄_x`, residue field k and a chart lifting the
   identity of `M̄_x`, the completed local ring is `k⟦P⟧⟦t₁, …, t_n⟧` when it contains a field and `C(k)⟦P⟧⟦t₁, …, t_n⟧/(θ)`

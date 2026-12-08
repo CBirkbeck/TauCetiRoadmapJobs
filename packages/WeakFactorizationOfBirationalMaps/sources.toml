@@ -10,7 +10,7 @@ venue = "J. Amer. Math. Soc. 15 (2002), 531-572"
 doi = "10.1090/S0894-0347-02-00396-X"
 arxiv = "math/9904135v4"
 locator_scheme = "theorem"
-locator = "Definition 1.5.3; Theorems 0.1.1, 0.3.1; Conjecture 0.2.1, §6.1; §1.2.4, Lemma 1.3.1; Theorems 1.6.1, 2.7.1; Definitions 1.7.1, 1.7.2; Definitions 2.1.1-2.1.6; Example 2.2.1; Theorem 2.3.1; Lemma 2.4.1, Definition 2.4.2, Proposition 2.4.4, Lemma 2.4.5; Lemma 2.5.1, Proposition 2.5.2; Definition 3.1.1; Proposition 4.2.1, Lemma 4.2.2"
+locator = "Definition 1.5.3; Theorems 0.1.1, 0.3.1; Conjecture 0.2.1, §6.1; §1.2.4, Lemma 1.3.1; Theorems 1.6.1, 2.7.1; Definitions 1.7.1, 1.7.2; Definitions 2.1.1-2.1.6; Example 2.2.1; Theorem 2.3.1; Lemma 2.4.1, Definition 2.4.2, Proposition 2.4.4, Lemma 2.4.5; Lemma 2.5.1, Proposition 2.5.2; Definitions 3.1.1, 3.1.4; Proposition 4.2.1, Lemma 4.2.2"
 url = "https://personal.math.ubc.ca/~karu/papers/semist.pdf"
 fetched_from = "https://personal.math.ubc.ca/~karu/papers/semist.pdf"
 fetched_at = "2026-12-08T12:10:36Z"
@@ -19,7 +19,7 @@ licence_class = "author-page"
 status = "certified"
 accessed = "2026-12-08"
 version_note = "read as the published article in the journal's typesetting (vol. 15 no. 3, pp. 531-572), on the page of the second author; cited by the published numbering. arXiv:math/9904135v4 numbers §§1.5, 3.1, 3.2 differently (its Definitions 1.5.4 (1) and 1.5.5 concern locally toric maps; its Proposition 3.2.3 and Corollary 3.2.6 are the published Proposition 3.2.5 and Corollary 3.2.7)"
-cited_for = ["0.1: proper birational maps (Definition 1.5.3)", "0.4: weak factorizations with a projectivity index (Theorems 0.1.1, 0.3.1)", "1.4: X+, X-, F+, F- and the toric formula (Definitions 2.1.1 (2), 2.1.2, Example 2.2.1)", "2.3, 3.5: strongly étale morphisms and toroidal actions, compared (Definitions 1.7.1, 1.7.2)", "4.1: torific ideals, compared (Definition 3.1.1)", "6.1: birational cobordisms, order, collapsibility, toric model (Definitions 2.1.1-2.1.6, Lemma 2.4.1, Example 2.2.1, whose quotient sentence pairs the boundaries the other way)", "6.2, 6.3: compactified relatively projective cobordisms (Theorem 2.3.1, Definition 2.4.2, Propositions 2.4.4, 2.5.2, Lemmas 2.4.5, 2.5.1)", "7.2: toroidal weak factorization (Theorems 1.6.1, 2.7.1)", "8.3: the action of G_a^k on toric charts (Proposition 4.2.1, Lemma 4.2.2)", "8.5 Checks: Theorem 0.1.1", "Scope: Conjecture 0.2.1, §6.1, Theorem 0.3.1 case (2); proposed Part II: Theorem 0.3.1 case (1), Remarks (1), (2), §1.2.4, Lemma 1.3.1"]
+cited_for = ["0.1: proper birational maps (Definition 1.5.3)", "0.4: weak factorizations with a projectivity index (Theorems 0.1.1, 0.3.1)", "1.4: X+, X-, F+, F- and the toric formula (Definitions 2.1.1 (2), 2.1.2, Example 2.2.1)", "2.3, 3.5: strongly étale morphisms and toroidal actions, compared (Definitions 1.7.1, 1.7.2)", "4.1: torific ideals, compared (Definitions 3.1.1, 3.1.4)", "6.1: birational cobordisms, order, collapsibility, toric model (Definitions 2.1.1-2.1.6, Lemma 2.4.1, Example 2.2.1, whose quotient sentence pairs the boundaries the other way)", "6.2, 6.3: compactified relatively projective cobordisms (Theorem 2.3.1, Definition 2.4.2, Propositions 2.4.4, 2.5.2, Lemmas 2.4.5, 2.5.1)", "7.2: toroidal weak factorization (Theorems 1.6.1, 2.7.1)", "8.3: the action of G_a^k on toric charts (Proposition 4.2.1, Lemma 4.2.2)", "8.5 Checks: Theorem 0.1.1", "Scope: Conjecture 0.2.1, §6.1, Theorem 0.3.1 case (2); proposed Part II: Theorem 0.3.1 case (1), Remarks (1), (2), §1.2.4, Lemma 1.3.1"]
 
 [[source]]
 id = "abramovich-temkin2019"
@@ -129,7 +129,7 @@ licence_class = "operator-local"
 status = "certified"
 accessed = "2026-12-08"
 version_note = "read as arXiv:1407.2629v4 only; the published text was not compared. Abramovich-Temkin 2019 cite the published Theorems 1.1.2, 1.1.3 and Proposition 5.5.2; Theorem 5.4.2 without the freeness hypothesis of Theorem 1.1.2 is not used"
-cited_for = ["3.1-3.5: actions on toroidal schemes, strongly equivariant and combinatorial charts, toroidal quotients, enlarging the boundary, G_m-quotients of X+-", "4.1-4.4: torific ideals, torific blowings up, torification and torification by blowings up (Theorem 5.4.2 in the form of Theorem 1.1.2)", "1.2: the unit criterion on equivariant localizations (Lemma 3.2.4)", "Gap kato-completed-local-structure: Lemma 2.3.9"]
+cited_for = ["3.1-3.5: actions on toroidal schemes, strongly equivariant and combinatorial charts, toroidal quotients, enlarging the boundary, G_m-quotients of X+-", "4.1-4.4: torific ideals, torific blowings up, torification and torification by blowings up (Theorem 5.4.2 in the form of Theorem 1.1.2)", "1.2: the unit criterion on equivariant localizations (Lemma 3.2.4)", "4.3, 4.4 Checks: Lemma 4.7.4, read on the complement of the strict transform of Z x A^1, the charts its proof covers; Lemma 5.5.5, read with the quotient of X+- as base of the blow-up, as in Proposition 5.5.6 (iii)", "Gap kato-completed-local-structure: Lemma 2.3.9"]
 
 [[source]]
 id = "abramovich-temkin2018"

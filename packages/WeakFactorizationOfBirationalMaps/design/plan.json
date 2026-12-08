@@ -96,6 +96,7 @@
             "tauceti:AlgebraicGeometry.Scheme.IdealSheafData.blowupMap",
             "tauceti:AlgebraicGeometry.Scheme.IdealSheafData.isPullback_blowupMap_of_flat",
             "roadmap:LocalUniformization §3.2",
+            "roadmap:SchemeAndStackFoundations §4.12",
             "roadmap:StableReduction §2.5",
             "roadmap:StableReduction §4.1",
             "roadmap:PurityForFlatCohomology §7.4",
@@ -471,7 +472,7 @@
           "id": "2.3",
           "kind": "theorem",
           "name": "luna_fundamental_lemma",
-          "statement": "Luna's fundamental lemma for diagonalizable groups: f is strongly equivariant iff fiberwise inert with trivial stabilizer action on H1 of the cotangent complex at a point of each special orbit; for P regular, smooth, étale or open immersion, pointwise inert + P ⇔ inert + P ⇔ strongly equivariant + P ⇔ strongly P.",
+          "statement": "Luna's fundamental lemma for diagonalizable groups: f is strongly equivariant iff fiberwise inert with trivial stabilizer action on H₁(L_{X′/X} ⊗^L k(x′)) at a point x′ of each special orbit; for P regular, smooth, étale or open immersion, pointwise inert + P ⇔ inert + P ⇔ strongly equivariant + P ⇔ strongly P.",
           "hypotheses": [
             "X, X′ locally Noetherian",
             "relatively affine actions of D_L"
@@ -498,6 +499,11 @@
               "name": "Gm_in_A1",
               "kind": "non-example",
               "statement": "𝔾_m ⊆ 𝔸¹ does not carry special orbits to special orbits."
+            },
+            {
+              "name": "derived_H1_not_naive",
+              "kind": "non-example",
+              "statement": "For k → k[x]/(x²), characteristic not 2: H₁(L) ⊗ k is spanned by x·e (weight 3) and H₁(L ⊗^L k) by e (weight 2), the natural map is zero; μ₃ acts trivially on the first only."
             }
           ]
         }
@@ -525,6 +531,7 @@
             "roadmap:ToroidalEmbeddings §2.3",
             "roadmap:ToroidalEmbeddings §3.1",
             "roadmap:CrystallineCohomology CR.5:log-algebra.1",
+            "roadmap:CrystallineCohomology CR.5:log-algebra.2",
             "target:1.1",
             "target:1.2"
           ],
@@ -605,7 +612,7 @@
             {
               "name": "char_two",
               "kind": "degenerate",
-              "statement": "μ₂ on (𝔸¹, V(x)) in characteristic 2: quotient exists, quotient map not log smooth."
+              "statement": "μ₂ on (𝔸¹, V(x)) in characteristic 2 with x of odd degree: quotient exists, quotient map not log smooth."
             }
           ]
         },
@@ -705,7 +712,7 @@
             {
               "name": "weights_11m1",
               "kind": "computation",
-              "statement": "Weights (1, 1, −1): σ⁰ = {1, 1, −1, −1}, I_{σ⁰} = (x, y)²(z)²; agrees with AKMW Definition 3.1.1 on a chart."
+              "statement": "Weights (1, 1, −1): σ⁰ = {1, 1, −1, −1}, I_{σ⁰} = (x, y)²(z)²; agrees with AKMW Definitions 3.1.1 and 3.1.4 on a chart."
             },
             {
               "name": "non_strongly_equivariant_open",
@@ -770,7 +777,7 @@
             {
               "name": "normal_cone",
               "kind": "computation",
-              "statement": "Deformation to the normal cone: σ = {1}, torific ideal of the exceptional divisor, torification an isomorphism (Lemma 4.7.4)."
+              "statement": "Deformation to the normal cone on the complement B_Z of the strict transform of Z × 𝔸¹: a line bundle over Bl_Z X, σ = {1}, torific ideal of the zero section, torific blowing up the identity; the whole blow-up B is not relatively affine (Lemma 4.7.4, on the open its proof covers)."
             },
             {
               "name": "weights_11",
@@ -809,8 +816,13 @@
             },
             {
               "name": "normal_cone",
+              "kind": "non-example",
+              "statement": "Deformation to the normal cone B_Z: not full, σ⁰ = {1, −1}, I_{σ⁰} = 0, the torifying blowing up is empty; the dense free strongly equivariant open is needed for birationality."
+            },
+            {
+              "name": "quotient_base",
               "kind": "computation",
-              "statement": "Deformation to the normal cone: the torifying blowing up is the identity."
+              "statement": "Weights (1, 1, −1) on (𝔸³, V(xyz)): Ỹ₊ = X₊⫽𝔾_m = Bl₀𝔸² = Bl_{Ĩ₊}(X̃₊), while Bl_{Ĩ₊}(Ỹ) = 𝔸²."
             }
           ]
         }
@@ -849,7 +861,7 @@
             {
               "name": "assumption_needed",
               "kind": "non-example",
-              "statement": "If E_{a_max} vanishes over a point the semistable locus at a_max is empty there."
+              "statement": "S two points, E of weight 0 over one and 2 over the other (Assumption 4.1.1 fails): the semistable locus at a = 1 is empty although 0 ≤ 1 ≤ 2."
             }
           ]
         },
@@ -1179,7 +1191,7 @@
           "id": "8.1",
           "kind": "theorem",
           "name": "torification_of_chambers",
-          "statement": "For the functorial regular cobordism, the quotient torifying ideals J_i of the chambers W_i and J_{i±} are functorial and unit on U, and their blow-ups W^tor are toroidal with toroidal morphisms φ^tor_{i±}, isomorphisms on U.",
+          "statement": "For the functorial regular cobordism, the quotient torifying ideals J_i of the quotients W_i at the interior walls and J_{i±} are functorial and unit on U, and their blow-ups W^tor are toroidal with toroidal morphisms φ^tor_{i±}, isomorphisms on U.",
           "hypotheses": [
             "(X2, I, D2) object of Bl_rs over ℚ"
           ],
@@ -1488,6 +1500,8 @@
       "roadmap": "CrystallineCohomology",
       "sections": [
         "CR.5:log-algebra.1",
+        "CR.5:log-algebra.2",
+        "CR.5:log-algebra.3",
         "CR.5:log-algebra.4"
       ],
       "what": "log structures, charts, log regularity"
@@ -1535,7 +1549,7 @@
         "8.4"
       ],
       "detail": "Abramovich–Temkin 2019 Theorem 2.2.10 (from Temkin 2018 Theorem 1.1.11) with Assumption 2.2.7 and Hypothetical Statement 2.2.13 (3) over ℚ: a projective birational X′ → X with X′ regular and Z′ snc, projectively the identity off Z ∪ Sing X, compatible with regular surjective morphisms of pairs, a composite of blow-ups with regular normal-crossings centres for normal crossings pairs, and pulled back along toroidal charts.",
-      "needs": "A functorial resolution of pairs (X, Z) on reduced Noetherian quasi-excellent ℚ-schemes, compatible with regular surjective morphisms and toroidal charts, resolving normal crossings pairs by permissible blow-ups.",
+      "needs": "A functorial resolution of pairs (X, Z) on reduced Noetherian quasi-excellent ℚ-schemes, compatible with regular surjective morphisms and toroidal charts, resolving normal crossings pairs by blow-ups along regular centres with normal crossings with the union of the preimage of Z and the exceptional divisor.",
       "supplier": "ResolutionOfSingularitiesCharacteristicZero",
       "section": "§7.6"
     },
