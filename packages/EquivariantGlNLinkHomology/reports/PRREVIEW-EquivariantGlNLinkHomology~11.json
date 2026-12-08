@@ -1,0 +1,26 @@
+{
+ "review": {
+  "status": "accepted",
+  "reviewer": "independent-review-PRREVIEW-EquivariantGlNLinkHomology~11",
+  "head": "7580dea7e720b347545e83f208cac37bda8ae0e7",
+  "pr": 3924,
+  "folder": "EquivariantGlNLinkHomology",
+  "date": "2026-12-08",
+  "findings": 0,
+  "blocking": 0,
+  "corrections": 1,
+  "format_notes": 1,
+  "notes": "incremental re-review of 85 changed lines since a1a1f37. Checked: the four previous remarks (R01, R02, C01, N01), all repaired; the changed passages of §5.2 (square-root hypothesis, its sufficient condition and necessity, the additivity of the exponent, its values on generating foams, the rank argument for spanning and descent), §5.3, the Summary, the scope paragraph, the Foams contract and References, recomputed; Foams §§2.8, 2.10, 6.5 on main; Rose-Wedrich Lemma 67 and Proposition 68 and Robert-Wagner Lemma 4.4 at their locators; consumers' citations of §§5.2-5.3 at their open heads; the pull request's description against the head. Automatic checks all passed; dependency check 0 problems; Suggested.lean unchanged and elaborates with two sorry warnings only. One small correction (§6.2 sentence made too wide by the new hypothesis), one format note.",
+  "text": "934a9f8e3eca74b7",
+  "carried": {
+   "from": "7580dea7e720b347545e83f208cac37bda8ae0e7",
+   "head": "2b04e1f05c3205cbc66f68428318e6b2eb990c73",
+   "findings": 1,
+   "lines": 4,
+   "folders": [
+    "EquivariantGlNLinkHomology"
+   ],
+   "corrections": true
+  }
+ }
+}
