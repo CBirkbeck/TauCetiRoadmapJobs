@@ -1,0 +1,16 @@
+{
+ "review": {
+  "status": "needs_changes",
+  "reviewer": "independent-review-PRREVIEW-TightBindingAlphaModelDimensionlessConstants~12",
+  "head": "7e6137545ddbbb958ff8a5bae4cc85157dd75457",
+  "pr": 3912,
+  "folder": "TightBindingAlphaModelDimensionlessConstants",
+  "date": "2026-12-08",
+  "findings": 1,
+  "blocking": 1,
+  "corrections": 4,
+  "format_notes": 1,
+  "notes": "Full review. All 15 sampled targets and every other statement recomputed numerically (table in the report); Brouwer-Haemers 1.4.4 and 10 physlib declarations read at their locators; Kogut-Susskind 1975 not readable. Elaboration: 36 sorry warnings only; one-tactic probe run on a copy; dependency check 0 problems; no change outside the folder. One automatic check (a physlib name read as an own declaration) set aside as a false positive. Finding: the 'gap is exactly 2|m|' wording of 6.3 is false (N = 3, t = m = 1: spectrum -sqrt3, 1, sqrt3).",
+  "text": "f20cde5743f03c69"
+ }
+}
