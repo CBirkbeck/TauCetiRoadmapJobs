@@ -1,0 +1,243 @@
+schema = "tauceti-roadmap-sources/v1"
+roadmap = "WeakFactorizationOfBirationalMaps"
+
+[[source]]
+id = "akmw2002"
+authors = "Dan Abramovich, Kalle Karu, Kenji Matsuki, Jarosław Włodarczyk"
+title = "Torification and factorization of birational maps"
+year = 2002
+venue = "J. Amer. Math. Soc. 15 (2002), 531-572"
+doi = "10.1090/S0894-0347-02-00396-X"
+arxiv = "math/9904135v4"
+locator_scheme = "theorem"
+locator = "Theorems 0.1.1, 0.3.1 with Remarks (1)-(3); Conjecture 0.2.1; §§1.2.1-1.2.4, Lemma 1.3.1, §1.4; Definitions 1.5.1-1.5.5; Theorem 1.6.1; Definitions 1.7.1, 1.7.2, Lemma 1.7.3; Definitions 2.1.1-2.1.6; Example 2.2.1; Theorem 2.3.1; Lemma 2.4.1, Definition 2.4.2, Propositions 2.4.3, 2.4.4; Lemma 2.5.1, Proposition 2.5.2; Lemma 2.6.1, Theorems 2.6.2, 2.7.1; Definition 3.1.1, Lemmas 3.1.2, 3.1.3, Definition 3.1.4, Proposition 3.2.5, Corollary 3.2.7; §4.1, Lemma 4.1.1, Proposition 4.2.1, proof of Lemma 4.2.2; §§5.5, 5.6, 6.1"
+url = "https://personal.math.ubc.ca/~karu/papers/semist.pdf"
+fetched_from = "https://personal.math.ubc.ca/~karu/papers/semist.pdf"
+fetched_at = "2026-12-08T12:10:36Z"
+sha256 = "0bba63e7f4ffa0428c190e18235b7b184ab27d0483bc8f46e5c76a63d89f1f80"
+licence_class = "author-page"
+status = "certified"
+accessed = "2026-12-08"
+version_note = "read as the published article in the journal's typesetting (vol. 15 no. 3, pp. 531-572), on the page of the second author; cited by the published numbering. arXiv:math/9904135v4 numbers §§1.5, 3.1, 3.2 differently (its Definitions 1.5.4 (1) and 1.5.5 concern locally toric maps; its Proposition 3.2.3 and Corollary 3.2.6 are the published Proposition 3.2.5 and Corollary 3.2.7)"
+cited_for = ["Conventions: proper birational maps (Definition 1.5.3)", "T1 Checks (a): Theorem 0.1.1", "T3: Theorem 0.3.1, case (1), clauses (1)-(6), Remarks (1), (2)", "T4: Theorems 1.6.1, 2.7.1", "T5: Theorem 0.3.1, case (1)", "Not treated: Conjecture 0.2.1, §6.1, Remark (3), case (2)", "Areas B, D, E, F, H: the definitions, lemmas and propositions of §§1.2-4.2", "D8 (a), (c): §§1.2.1-1.2.4, Lemma 1.3.1"]
+
+[[source]]
+id = "abramovich-temkin2019"
+authors = "Dan Abramovich, Michael Temkin"
+title = "Functorial factorization of birational maps for qe schemes in characteristic 0"
+year = 2019
+venue = "Algebra Number Theory 13 (2019), 379-424"
+doi = "10.2140/ant.2019.13.379"
+arxiv = "1606.08414v1"
+locator_scheme = "theorem"
+locator = "§1.2, Theorem 1.2.1; Definitions 1.3.1, 1.3.2, Theorem 1.3.3; §1.6; §§2.1.2, 2.1.8, 2.1.10; Assumption 2.2.7, Theorem 2.2.10, Hypothetical Statement 2.2.13; §2.3.8, Proposition 2.3.9, Hypothetical Statement 2.3.6; §3.1, Proposition 3.1.1, Lemma 3.5.1; Assumptions 4.1.1, 4.2.2, 4.2.3, Lemmas 4.1.2, 4.2.1, §4.3, Proposition 4.4.1; §5; Appendix A; Theorems 6.1.3, 6.4.5"
+url = "https://arxiv.org/abs/1606.08414v1"
+fetched_from = "https://arxiv.org/pdf/1606.08414v1"
+fetched_at = "2026-12-08T12:11:13Z"
+sha256 = "f99f90341af717d3aa4b3ed95cd1f817bcc7e0eca302f712426b09aa668454f1"
+licence_class = "open-repository"
+status = "certified"
+accessed = "2026-12-08"
+version_note = "read as arXiv:1606.08414v1; every locator listed agrees with the numbering the filing took from the journal file; the published text was not compared line by line"
+cited_for = ["T1: Theorem 1.2.1 and the reduction of §1.6", "T2: Theorems 1.2.1, 1.3.3 (1), Definitions 1.3.1, 1.3.2", "T4: Proposition 3.1.1, Lemma 3.5.1", "D8 (a), (b): Theorem 2.2.10, Assumption 2.2.7, Proposition 2.3.9", "D9 (iv): §2.1.8", "Areas A, C, D, H: §§2.1, 4.1-4.4, 5, Appendix A", "Not treated: Theorems 1.3.3 (2), 6.1.3, 6.4.5"]
+
+[[source]]
+id = "bonavero2002"
+authors = "Laurent Bonavero"
+title = "Factorisation faible des applications birationnelles (d'après Abramovich, Karu, Matsuki, Włodarczyk et Morelli)"
+year = 2002
+venue = "Séminaire Bourbaki 2000/2001, exposé 880, Astérisque 282 (2002), 1-37"
+locator_scheme = "theorem"
+locator = "Théorème 1.1 with the refinements listed after it; §§2.1, 2.2, 2.4; Théorème 2.1; Lemmes 2.2, 2.3; Propositions 2.4, 2.5; Proposition 4.1, Lemme 4.2; Proposition 4.4, Corollaire 4.6; §5.1; Proposition 5.1; Théorèmes 5.3, 5.5"
+url = "http://www.numdam.org/item/SB_2000-2001__43__1_0/"
+fetched_from = "https://www.numdam.org/item/SB_2000-2001__43__1_0.pdf"
+fetched_at = "2026-12-08T12:11:14Z"
+sha256 = "96ce120d2ff07c7897fc6ff0d59dea443b1ce66dbdda6f98bcea649b8c00892e"
+licence_class = "open-repository"
+status = "certified"
+accessed = "2026-12-08"
+version_note = "read as the published exposé (Numdam digitisation)"
+cited_for = ["T1 Checks (b): the refinements after Théorème 1.1 (varieties not complete, field not algebraically closed)", "Areas B, D, E, F, H: §§2.1-2.5, 4, 5"]
+
+[[source]]
+id = "wlodarczyk2000"
+authors = "Jarosław Włodarczyk"
+title = "Birational cobordisms and factorization of birational maps"
+year = 2000
+venue = "J. Algebraic Geom. 9 (2000), 425-449"
+arxiv = "math/9904074v1"
+locator_scheme = "theorem"
+locator = "Definitions 2, 4; Proposition 2 (named)"
+url = "https://arxiv.org/abs/math/9904074v1"
+fetched_at = "2026-12-08T12:11:41Z"
+sha256 = "ac86c460c3a039284565630ef63a77028af53a71697d4d0deb356574d2b3aa9c"
+licence_class = "operator-local"
+status = "certified"
+accessed = "2026-12-08"
+version_note = "read as arXiv:math/9904074v1 only; the published numbering was not checked"
+cited_for = ["Area D: definition of birational cobordisms and their order (Definitions 2, 4)"]
+
+[[source]]
+id = "wlodarczyk2003"
+authors = "Jarosław Włodarczyk"
+title = "Toroidal varieties and the weak factorization theorem"
+year = 2003
+venue = "Invent. Math. 154 (2003), 223-331"
+arxiv = "math/9904076v5"
+locator_scheme = "theorem"
+locator = "statement 0.0.1 (proved in §12.4); Proposition 11.4.1 (named); §§3-9 (named)"
+url = "https://arxiv.org/abs/math/9904076v5"
+fetched_at = "2026-12-08T12:11:46Z"
+sha256 = "2f7a0bce5871db86bf84f54c4562fc053c53a4313180a6eecb66587d21e4fcfe"
+licence_class = "operator-local"
+status = "certified"
+accessed = "2026-12-08"
+version_note = "read as arXiv:math/9904076v5 only; the published numbering was not checked"
+cited_for = ["T3 (d): statement 0.0.1", "Not treated: stratified toroidal varieties (§§3-9)"]
+
+[[source]]
+id = "wlodarczyk2009"
+authors = "Jarosław Włodarczyk"
+title = "Simple constructive weak factorization"
+year = 2009
+venue = "Algebraic geometry, Seattle 2005, Part 2, Proc. Sympos. Pure Math. 80, Amer. Math. Soc. (2009), 957-1004"
+arxiv = "math/0601649v1"
+locator_scheme = "theorem"
+locator = "Theorem 0.0.1; Definitions 1.1.2, 1.1.3; Proposition 1.3.2; Lemmas 1.6.1, 1.7.2, 1.10.1; Proposition 1.11.1"
+url = "https://arxiv.org/abs/math/0601649v1"
+fetched_at = "2026-12-08T12:11:48Z"
+sha256 = "811c0cbf4c8376cc073302b74a8dd7b1b26cfeac44bd2d39527f99e72f3cded8"
+licence_class = "operator-local"
+status = "certified"
+accessed = "2026-12-08"
+version_note = "read as arXiv:math/0601649v1 only; the published numbering was not checked"
+cited_for = ["T1 Checks (c), T3: Theorem 0.0.1 (1)-(4)", "Areas B, D, E: limits, decomposition, relatively projective cobordisms, local description"]
+
+[[source]]
+id = "abramovich-temkin2017"
+authors = "Dan Abramovich, Michael Temkin"
+title = "Torification of diagonalizable group actions on toroidal schemes"
+year = 2017
+venue = "J. Algebra 472 (2017), 279-338"
+arxiv = "1407.2629v4"
+locator_scheme = "theorem"
+locator = "§2.3.16; §§3.1.1, 3.1.4, Remark 3.1.5 (i), §3.1.7, Remark 3.1.8; §3.3.1, Theorem 3.3.12; §4.2.1; §4.6.1, Theorem 4.6.5 (named); Theorem 5.4.2; Proposition 5.5.2; Introduction, Theorems 1.1.1-1.1.3"
+url = "https://arxiv.org/abs/1407.2629v4"
+fetched_at = "2026-12-08T12:11:52Z"
+sha256 = "d471338ce4c0f785e24fd8b7c63509eaeda45d2a95ba27e9ba134f4063fb3bc0"
+licence_class = "operator-local"
+status = "certified"
+accessed = "2026-12-08"
+version_note = "read as arXiv:1407.2629v4 only; the published text was not compared. Abramovich-Temkin 2019 cite the published Theorems 1.1.2, 1.1.3 and Proposition 5.5.2; Theorem 5.4.2 without the freeness hypothesis of Theorem 1.1.2 is not used"
+cited_for = ["Area F: G-simple and toroidal actions, torific ideals, toroidal quotients, torification by blowings up", "D11: the form of Theorem 5.4.2 that is used"]
+
+[[source]]
+id = "abramovich-temkin2018"
+authors = "Dan Abramovich, Michael Temkin"
+title = "Luna's fundamental lemma for diagonalizable groups"
+year = 2018
+venue = "Algebr. Geom. 5 (2018), 77-113"
+doi = "10.14231/AG-2018-003"
+arxiv = "1505.00754"
+locator_scheme = "theorem"
+locator = "§§3.1.3, 3.1.4; §§3.2.1-3.2.3; §5.1.1, Theorem 5.1.2, §§5.1.7, 5.1.8, 5.1.17; §§5.3.1, 5.3.3; §§5.5.1, 5.5.3, 5.5.5; Theorem 5.6.4"
+url = "https://arxiv.org/abs/1505.00754v1"
+fetched_from = "https://arxiv.org/pdf/1505.00754v1"
+fetched_at = "2026-12-08T12:12:06Z"
+sha256 = "aa9b7ac260cd24915038109daf6c2cd8a8e9527857735681bb0f01f242742cff"
+licence_class = "open-repository"
+status = "certified"
+accessed = "2026-12-08"
+version_note = "read as the arXiv text fetched from arXiv:1505.00754 (its first page is dated October 18, 2021); the locators listed agree with those the filing took from the journal file, except that this text calls the morphisms of §5.5.3 'fiberwise inert' where the filing says 'pointwise inert'"
+cited_for = ["Area B: relatively affine quotients, special orbits, geometric quotients, X+ and X-, strongly equivariant and inert morphisms, Luna's fundamental lemma for diagonalizable groups (Theorem 5.6.4)", "D6: the part of §5.1 owned here"]
+
+[[source]]
+id = "luna1973"
+authors = "Domingo Luna"
+title = "Slices étales"
+year = 1973
+venue = "Sur les groupes algébriques, Bull. Soc. Math. France Mém. 33 (1973), 81-105"
+locator_scheme = "section"
+locator = "II §2, Lemme fondamental"
+url = "http://www.numdam.org/item/MSMF_1973__33__81_0/"
+fetched_from = "https://www.numdam.org/item/MSMF_1973__33__81_0.pdf"
+fetched_at = "2026-12-08T12:12:07Z"
+sha256 = "844a8e622176782235dbebed66fee38f5bcf8be219aeef19f7dad532608511bf"
+licence_class = "open-repository"
+status = "certified"
+accessed = "2026-12-08"
+version_note = "read as the published memoir (Numdam digitisation)"
+cited_for = ["Area B: the classical fundamental lemma, cited and not restated"]
+
+[[source]]
+id = "matsuki2000"
+authors = "Kenji Matsuki"
+title = "Correction: A note on the factorization theorem of toric birational maps after Morelli and its toroidal extension"
+year = 2000
+venue = "Tohoku Math. J. (2) 52 (2000), 629-631"
+arxiv = "math/0006038v1"
+locator_scheme = "section"
+locator = "items 1, 2"
+url = "https://arxiv.org/abs/math/0006038v1"
+fetched_at = "2026-12-08T12:12:09Z"
+sha256 = "79769438d7ff366abe065e48378bc208c629e59789984c7a4a9a82b1f7865222"
+licence_class = "operator-local"
+status = "certified"
+accessed = "2026-12-08"
+version_note = "read as arXiv:math/0006038v1 (titled 'Erratum' there); items as numbered in that text"
+cited_for = ["T4: item 2 (toroidal weak factorization with the projectivity index)", "Not treated: item 1 (withdrawal of strong factorization)"]
+
+[[source]]
+id = "bittner2004"
+authors = "Franziska Bittner"
+title = "The universal Euler characteristic for varieties of characteristic zero"
+year = 2004
+venue = "Compos. Math. 140 (2004), 1011-1032"
+arxiv = "math/0111062v1"
+locator_scheme = "theorem"
+locator = "Theorem 3.1"
+url = "https://arxiv.org/abs/math/0111062v1"
+fetched_from = "https://arxiv.org/pdf/math/0111062v1"
+fetched_at = "2026-12-08T12:12:15Z"
+sha256 = "484d2c3586977503dc6f1b43fca158af059cd0f9c5322731d0ebae6d643e160c"
+licence_class = "open-repository"
+status = "certified"
+accessed = "2026-12-08"
+version_note = "read as arXiv:math/0111062v1, the version TopologicalMirrorSymmetryForHitchinSystems and MotivesAndAlgebraicCycles cite"
+cited_for = ["Consumers: the presentation of the Grothendieck ring of varieties by blow-ups (Theorem 3.1)"]
+
+[[source]]
+id = "temkin2018"
+authors = "Michael Temkin"
+title = "Functorial desingularization over Q: boundaries and the embedded case"
+year = 2018
+venue = "Israel J. Math. 224 (2018), 455-504"
+arxiv = "0912.2570v3"
+locator_scheme = "theorem"
+locator = "Theorems 1.1.6, 1.1.9, 1.1.11"
+url = "https://arxiv.org/abs/0912.2570v3"
+fetched_from = "https://arxiv.org/pdf/0912.2570v3"
+fetched_at = "2026-12-08T12:12:21Z"
+sha256 = "3107b0f63323231ff45eba612c8d8bdd02770837193ce30adc16a9afdd8921ce"
+licence_class = "open-repository"
+status = "certified"
+accessed = "2026-12-08"
+version_note = "read as arXiv:0912.2570v3 (dated 21 February 2017). Abramovich-Temkin 2019, proof of Theorem 2.2.10, cite '[Tem09, Theorem 1.1.7]' from an earlier version; the statement they use (a blow-up sequence F_princ(X, Z) with regular source and strictly monomial Z, functorial for strict regular morphisms) is Theorem 1.1.11 of v3, derived there from Theorem 1.1.6. The published numbering was not compared"
+cited_for = ["D8 (b): functorial resolution of pairs on quasi-excellent Q-schemes, as used by Abramovich-Temkin 2019 Theorem 2.2.10"]
+
+[[source]]
+id = "stacks"
+authors = "The Stacks project authors"
+title = "The Stacks project"
+year = 2026
+locator_scheme = "tag"
+locator = "0C5Q, 0C5R, 0C5S, 080L, 080A"
+url = "https://stacks.math.columbia.edu/tag/0C5Q"
+fetched_from = "https://stacks.math.columbia.edu/download/resolve.pdf#nameddest=0C5Q"
+fetched_at = "2026-12-08T12:12:32Z"
+sha256 = "6c6efffce73e982fa6c090792042a1842e7f53816a18c24ea172749571fa3db7"
+licence_class = "open-repository"
+status = "certified"
+accessed = "2026-12-08"
+version_note = "tags 0C5Q-0C5S read in the chapter Resolution of Surfaces (fetched above); tags 080A and 080L read in the chapter Divisors (https://stacks.math.columbia.edu/tag/080A), fetched on the same day"
+cited_for = ["Not treated: factorization of proper birational morphisms of regular surfaces (Lemmas 0C5R, 0C5S)", "T1 route: composites of U-admissible blowups are U-admissible blowups (Lemma 080L); the blow-up of a product of ideals (Lemma 080A)"]
