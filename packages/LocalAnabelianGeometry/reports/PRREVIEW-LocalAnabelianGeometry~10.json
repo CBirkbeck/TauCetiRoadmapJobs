@@ -1,0 +1,16 @@
+{
+ "review": {
+  "status": "accepted",
+  "reviewer": "independent-review-PRREVIEW-LocalAnabelianGeometry~10",
+  "head": "97abea898547528d673255603679c722c57ed178",
+  "pr": 4656,
+  "folder": "LocalAnabelianGeometry",
+  "date": "2026-12-08",
+  "findings": 0,
+  "blocking": 0,
+  "corrections": 0,
+  "format_notes": 0,
+  "notes": "review of the change against main: 18 changed lines since 0898baf. The nine changed lines renumber citations of PadicPeriodRings; each was read against PadicPeriodRings at this head by subject (sections 0.6, 1.1, 1.2, 1.9, 2.1) and resolves, as do the untouched citations of 1.1 and 1.2 and the supplier sections of FiniteFlatGroupsAndIntegralPadicHodgeTheory (R07.P7.1, R07.P7.3) and AnabelianGeometryAndNonabelianChabauty (3.5) that the pull request edits elsewhere. Checks of 4.1, 4.2 and 4.6 recomputed against Tate's H0/H1; seeded sample checked where it falls in affected text (4.3-4.6: 5 locators in hyeon2025 and mochizuki1997). Automatic checks all passed; dependency check 0 problems; Suggested.lean elaborates with ten sorry warnings only and is unchanged. The human reviewers' decision on the new PadicPeriodRings numbering was applied. Previous review had no open remarks.",
+  "text": "1fb4d63abd775aba"
+ }
+}
