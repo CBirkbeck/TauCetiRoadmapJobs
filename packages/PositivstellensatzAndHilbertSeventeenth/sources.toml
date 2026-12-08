@@ -1,0 +1,20 @@
+schema = "tauceti-roadmap-sources/v1"
+roadmap = "PositivstellensatzAndHilbertSeventeenth"
+
+[[source]]
+id = "PS10"
+authors = "Albrecht Pfister, Claus Scheiderer"
+title = "An elementary proof of Hilbert's theorem on ternary quartics"
+year = 2010
+arxiv = "1009.3144v1"
+locator_scheme = "section"
+locator = "§2.1"
+url = "https://arxiv.org/abs/1009.3144v1"
+fetched_from = "https://arxiv.org/pdf/1009.3144v1"
+fetched_at = "2026-12-08T19:30:51Z"
+sha256 = "9c3c750b29e29929d234327b3ac52b66a52e19fcbdaed61a5d7780963b270f31"
+licence_class = "open-repository"
+status = "certified"
+accessed = "2026-12-08"
+version_note = "arXiv v1"
+cited_for = ["7.2"]
