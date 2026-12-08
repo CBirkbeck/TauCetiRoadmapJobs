@@ -1587,7 +1587,7 @@
         "8.4"
       ],
       "detail": "Abramovich–Temkin 2019 Theorem 2.2.10 (from Temkin 2018 Theorem 1.1.11) with Assumption 2.2.7 and Hypothetical Statement 2.2.13 (3) over ℚ: a projective birational X′ → X with X′ regular and Z′ snc, projectively the identity off Z ∪ Sing X, compatible with regular surjective morphisms of pairs and, as a morphism, with every regular morphism of pairs (localizations and open immersions; Temkin 2018 Theorem 1.1.11 pulls the sequence back with empty blow-ups omitted), a composite of blow-ups with regular normal-crossings centres for normal crossings pairs, and pulled back along toroidal charts.",
-      "needs": "A functorial resolution of pairs (X, Z) on reduced Noetherian quasi-excellent ℚ-schemes, compatible with regular surjective morphisms, as a morphism with all regular morphisms (localizations), and with toroidal charts, resolving normal crossings pairs by blow-ups along regular centres with normal crossings with the union of the preimage of Z and the exceptional divisor.",
+      "needs": "A functorial resolution of pairs (X, Z), X a reduced Noetherian quasi-excellent ℚ-scheme and Z nowhere dense closed, by a projective birational X′ → X with X′ regular and the preimage of Z strict normal crossings, projectively the identity outside Z ∪ Sing(X), compatible with regular surjective morphisms, as a morphism with all regular morphisms (localizations and open immersions), and with toroidal charts, resolving normal crossings pairs by blow-ups along regular centres with normal crossings with the union of the preimage of Z and the exceptional divisor.",
       "supplier": "ResolutionOfSingularitiesCharacteristicZero",
       "section": "§7.6"
     },
@@ -1598,8 +1598,8 @@
         "8.3",
         "8.4"
       ],
-      "detail": "Abramovich–Temkin 2019 §2.3.5 and Proposition 2.3.9 with Hypothetical Statement 2.3.6 (2), (3) over ℚ: permissible principalization of locally monoidal triples (X, D, I) on regular Noetherian quasi-excellent ℚ-schemes, compatible with regular morphisms (non-surjective ones such as localizations with empty blow-ups omitted, Hypothetical Statement 2.3.6 (1)), toroidal charts and actions of 𝔾_a^k and tori.",
-      "needs": "A functorial principalization of locally monoidal triples on regular quasi-excellent ℚ-schemes by permissible blow-ups, compatible with regular morphisms (localizations included), toroidal charts and 𝔾_a^k-actions.",
+      "detail": "Abramovich–Temkin 2019 §2.3.5 and Proposition 2.3.9 with Hypothetical Statement 2.3.6 (2), (3) over ℚ: permissible principalization of locally monoidal triples (X, D, I) on regular Noetherian quasi-excellent ℚ-schemes with D strict normal crossings, compatible with regular morphisms (non-surjective ones such as localizations with empty blow-ups omitted, Hypothetical Statement 2.3.6 (1)), toroidal charts and actions of 𝔾_a^k and tori.",
+      "needs": "A functorial principalization of locally monoidal triples (X, D, I) on regular Noetherian quasi-excellent ℚ-schemes with D strict normal crossings, by blow-up sequences permissible for D with centres over D ∪ V(I), ending with I invertible and supported on the accumulated boundary, compatible with regular morphisms (localizations included), toroidal charts and actions of 𝔾_a^k and of tori preserving I and D.",
       "supplier": "ResolutionOfSingularitiesCharacteristicZero",
       "section": "§7.7"
     },
@@ -1610,7 +1610,7 @@
         "3.2"
       ],
       "detail": "For a log regular fs log scheme, a point with P = M̄_x and a chart lifting the identity, the completion is k⟦P⟧⟦t⟧ in equal characteristic and C(k)⟦P⟧⟦t⟧/(θ) in mixed characteristic (Abramovich–Temkin 2017 Lemma 2.3.9); ToroidalEmbeddings requests the same statement.",
-      "needs": "Kato's description of the completed local rings of log regular schemes.",
+      "needs": "Kato's description of the completed local rings of a log regular fine saturated log scheme with X locally Noetherian, at a point x with P = M̄_x, residue field k and a chart lifting the identity of M̄_x: k⟦P⟧⟦t₁, …, t_n⟧ when it contains a field, and C(k)⟦P⟧⟦t₁, …, t_n⟧/(θ) with θ ≡ p modulo the ideal of P ∖ {0} and the t_i in mixed characteristic (0, p).",
       "supplier": "CrystallineCohomology",
       "section": "CR.5:log-algebra.4"
     }
