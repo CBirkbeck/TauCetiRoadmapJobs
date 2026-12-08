@@ -1,0 +1,24 @@
+{
+ "review": {
+  "status": "accepted",
+  "reviewer": "independent-review-PRREVIEW-CyclotomicClassGroupsAndStickelberger~19",
+  "head": "87439e0f51aaf6c1c6c24dda40d4516b67f3fd2c",
+  "pr": 4740,
+  "folder": "CyclotomicClassGroupsAndStickelberger",
+  "date": "2026-12-08",
+  "findings": 0,
+  "blocking": 0,
+  "corrections": 2,
+  "format_notes": 0,
+  "notes": "review of the change against main: 12 changed lines since b7348be. Checked: the rewritten lattice-realization route of §4.4, its two Needs lines, the Layer 4 dependencies, the Downstream consumers sentence and the new supplier contract against AbelianSchemesAndArithmeticModuli A3.2-A3.3 on main; Ribet p.161 and Raynaud §2.1 at their locators (seeded target 4.4; no other sampled target lies in changed text); the previous round's three remarks on changed text are repaired; dependency check 0 problems; automatic checks all passed; Suggested.lean elaborates with 21 sorry warnings only and is unchanged. Two small corrections: a one-line conflict with open revisions #4355, #4396, #4628, #4629 with no stated order; untouched text of §4.4 repeats NeronModelsAndSemistableAbelianVarieties §5.2.",
+  "text": "78b558f4e858b843",
+  "carried": {
+   "from": "87439e0f51aaf6c1c6c24dda40d4516b67f3fd2c",
+   "head": "87439e0f51aaf6c1c6c24dda40d4516b67f3fd2c",
+   "findings": 1,
+   "lines": 0,
+   "folders": [],
+   "corrections": true
+  }
+ }
+}
