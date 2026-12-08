@@ -1,0 +1,16 @@
+{
+ "review": {
+  "status": "accepted",
+  "reviewer": "independent-review-PRREVIEW-IrreducibilityCriteriaAndPrimeDivisors~1",
+  "head": "c323372cda377ad706bebf9c0728b7a91c19db4c",
+  "pr": 4760,
+  "folder": "IrreducibilityCriteriaAndPrimeDivisors",
+  "date": "2026-12-08",
+  "findings": 0,
+  "blocking": 0,
+  "corrections": 3,
+  "format_notes": 3,
+  "notes": "Full review. Adversarial pass over every statement with computed values (20 table rows); README Checks recomputed in exact integer arithmetic for Ostrowski (6400 pairs), Ljunggren (840 and 1740 trinomials), Coleman polygons (236 cases) and the family counts. Seeded sample: 2.1, 2.2, 2.3, 3.2, 3.3, 4.1, 4.2, 5.2 and the one-parameter statement of 7.4 checked against Prasolov's Russian third edition (author's page), whose numbering maps to the cited English edition; Schinzel, Polya-Szego, Mignotte-Stefanescu, Coleman and the English Prasolov pages could not be read (listed under Not verifiable). All supplier citations resolved on main; depcheck 0 problems; Suggested.lean elaborates with sorry warnings only; one-tactic probe closes none of the 38 admitted statements; automatic checks all passed. Four source issues recorded for Prasolov. Three questions left for the human reviewers (scope of problem-book sources, lean-POLY, texts not read).",
+  "text": "fbb4bdeb860bb4e7"
+ }
+}
