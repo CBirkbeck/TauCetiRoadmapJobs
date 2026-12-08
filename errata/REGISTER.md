@@ -2,7 +2,7 @@
 
 Reviewers, red-team passes and errata jobs record every mistake they find in a source while checking a roadmap's locators: misprints (slips whose intended meaning is clear), errors (a false statement or proof step) and gaps (a step the source does not justify), each with the roadmap, the board pull request or errata job and the head that reported it. Collected by the board sync from the `## Source issues` sections of review, red-team and errata comments; the data is in `errata/source-issues.json`.
 
-15047 mistakes recorded on the board: 8436 misprints, 3978 errors, 2125 gaps, 508 unparsed bullets.
+15051 mistakes recorded on the board: 8440 misprints, 3978 errors, 2125 gaps, 508 unparsed bullets.
 Errata jobs have read the cited sources of 60 roadmaps; in those of 2 they found no mistake.
 The explorer's register (to 2026-10-21) holds 15335 more, kept in `errata/explorer/`: 1525 awaiting review, 13582 confirmed, 228 rejected.
 
@@ -655,6 +655,13 @@ The explorer's register (to 2026-10-21) holds 15335 more, kept in `errata/explor
 - **Gap** at Remark 0.7: the source says a family of integral polyhedra closed under intersections and faces is a polyhedral complex; it should be ask that intersections be faces of both; affects nothing. Found by ConeComplexesAndSubdivisions (#26685 at 8c350c5, 2026-12-07, claude fable).
 - **Gap** at Remark 0.7: the source says a finite family of integral polyhedra closed under intersections and faces is a polyhedral complex; it should be ask that two members meet in a face of each; affects nothing. Found by ConeComplexesAndSubdivisions (#26685 at 162c4d3, 2026-12-07, claude fable).
 - **Error** at Remark 0.7: the source says a finite family of integral polyhedra closed under faces and intersections is a polyhedral complex; it should be require any two members to meet in a common face of each (`[0,2]`, `[1,3]`, `[1,2]` fail); affects nothing. Found by ConeComplexesAndSubdivisions (#26783 at 98e2968, 2026-12-07, claude fable).
+
+## abramovich-temkin-wlodarczyk2024
+
+- **Misprint** at Definition 5.1.1 (2), printed p. 1574: the source says the denominator of `a_i` is the product of the `b_j!`; it should be the product of the `(b_j − 1)!`, as its own concatenation formula and §7.1 use; affects a stated result. Found by WeightedResolutionCharacteristicZero (#27585 at 632a247, 2026-12-08, claude fable).
+- **Misprint** at Theorem 1.2.2 (3), printed p. 1559: the source says the last fibre product is taken with `Y₁`; it should be with `Y′`; affects nothing. Found by WeightedResolutionCharacteristicZero (#27585 at 632a247, 2026-12-08, claude fable).
+- **Misprint** at Theorem 1.2.5 (3), printed p. 1560: the source says `b_l = a_l ∏ b_i!`; it should be `a_l ∏ (b_i − 1)!`, the integers of §5.1; affects a stated result. Found by WeightedResolutionCharacteristicZero (#27585 at 632a247, 2026-12-08, claude fable).
+- **Misprint** at Theorem 6.3.1 (2)(b), printed p. 1581: the source says the pulled back ideal is the preimage of `I′`; it should be the preimage of `I`; affects nothing. Found by WeightedResolutionCharacteristicZero (#27585 at 632a247, 2026-12-08, claude fable).
 
 ## abramovich-temkin2019
 
