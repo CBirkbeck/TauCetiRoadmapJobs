@@ -1,0 +1,16 @@
+{
+ "review": {
+  "status": "needs_changes",
+  "reviewer": "independent-review-PRREVIEW-HopfBraidingAndDoubles~3",
+  "head": "f0f710bd6d4068a33db43bb2c9ef4130463e2e60",
+  "pr": 4747,
+  "folder": "HopfBraidingAndDoubles",
+  "date": "2026-12-08",
+  "findings": 2,
+  "blocking": 2,
+  "corrections": 3,
+  "format_notes": 4,
+  "notes": "Full re-review. Previous findings R01-R03 repaired, R04 partly (the braiding statement is only a Nonempty equivalence; a pinned form elaborates). New: 3.1 consumes TensorMoritaAndCentres 3.1 beyond its algebraically closed hypothesis. Seeded sample 0.1-3.2 checked against EGNO (18 locators) and its corrections list (4 entries); Kassel not readable. Suggested.lean elaborates, sorry the only warning; one-tactic and #check probes run; dependency check 0 problems; both automatic check hits real (TeX subscripts, Nonempty equivalence).",
+  "text": "972a11cde2cce65c"
+ }
+}
