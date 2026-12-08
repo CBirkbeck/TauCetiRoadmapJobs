@@ -94,9 +94,12 @@ and Layer 8 assembles the factorization of blowings up and of proper birational 
 - **Normal crossings.** Strict and non-strict normal crossings divisors are SchemeAndStackFoundations
   §4.17's (`IsStrictNormalCrossings`, `IsNormalCrossings`). The inverse image of a normal crossings
   divisor is taken reduced. A regular closed subscheme Z of a regular scheme X *has normal crossings*
-  with a normal crossings divisor D when at every point z of Z there is a regular system of parameters
-  of `O_{X,z}` such that Z is cut out by a subset of the parameters and every local branch of D through z
-  by one parameter (0.3); Z may lie inside a component of D.
+  with a normal crossings divisor D when every point z of Z has an étale neighbourhood `(X′, z′) → (X, z)`
+  with a regular system of parameters of `O_{X′,z′}` such that `Z ×_X X′` is cut out by a subset of the
+  parameters and every irreducible component of `D ×_X X′` through z′ by one parameter (equivalently, the
+  same in the strict henselization of `O_{X,z}`) (0.3). The condition is étale-local, as the notion of a
+  normal crossings divisor is, so a node of D can be a centre (0.3, Checks); Z may lie inside a component
+  of D.
 - **Names.** Library declarations and declarations of supplier roadmaps are written in code font; the
   constructions and theorems of this roadmap are named in prose.
 
@@ -206,14 +209,19 @@ Prove:
 
 ### 0.3 Normal crossings of centres and permissible blow-ups
 
-Let X be a regular scheme and D a normal crossings divisor (SchemeAndStackFoundations §4.17). A regular
-closed subscheme Z *has normal crossings* with D as in the Conventions; it has *simple normal crossings*
-with a strict normal crossings divisor when moreover the parameters cutting out the branches of D
-cut out its components. A blow-up sequence `X_n → ⋯ → X_0 = X` is *permissible* for D when each centre
-`Z_i ⊆ X_i` is regular and has simple normal crossings with the union `D_i` of the preimage of D and the
-accumulated exceptional divisor (Abramovich–Temkin 2019, §2.3.1). *Needs:* SchemeAndStackFoundations
-§§4.13, 4.17 (`IsStrictNormalCrossings`, `IsNormalCrossings`, `nc_to_snc`); ResolutionOfSingularitiesCharacteristicZero
-§§1.3, 1.5; Tau Ceti `TauCeti.AlgebraicGeometry.IsRegular`.
+Let X be a regular scheme and D a normal crossings divisor (SchemeAndStackFoundations §4.17). A regular closed
+subscheme Z *has normal crossings* with D as in the Conventions; it has *simple normal crossings* with a
+strict normal crossings divisor D when the parameters can be taken in `O_{X,z}` itself, Z being cut out by a
+subset of them and every component of D through z by one of them. For strict normal crossings D the two
+conditions agree: each component is regular, hence a single branch at every point, and the existence of the
+parameters is a condition on the ideals of Z and of the components (which components contain Z) and on the
+classes of their generators in `m_z/m_z²` (linear independence), which the faithfully flat
+`O_{X,z} → O_{X′,z′}` with `m_{z′}/m_{z′}² = m_z/m_z² ⊗ k(z′)` does not change. A blow-up sequence
+`X_n → ⋯ → X_0 = X` is *permissible* for D when each centre `Z_i ⊆ X_i` is regular and has simple normal
+crossings with the union `D_i` of the preimage of D and the accumulated exceptional divisor (Abramovich–Temkin
+2019, §2.3.1). *Needs:* SchemeAndStackFoundations §§4.13, 4.17 (`IsStrictNormalCrossings`,
+`IsNormalCrossings`, `nc_to_snc`); ResolutionOfSingularitiesCharacteristicZero §§1.3, 1.5; Tau Ceti
+`TauCeti.AlgebraicGeometry.IsRegular`.
 
 Prove:
 
@@ -237,6 +245,16 @@ Prove:
 - A centre inside a component is allowed: in `𝔸³` with `D = V(x)`, the line `V(x, y)` has normal
   crossings with D, and its blow-up has the strict transform of `V(x)` and the exceptional divisor as an
   snc boundary.
+- The condition is étale-local. For the nodal cubic `D = V(y² − x²(x + 1)) ⊆ 𝔸²_ℚ`, a normal crossings divisor
+  that is not strict (SchemeAndStackFoundations §4.17, Checks), the node z has normal crossings with D: on the
+  étale neighbourhood `s² = 1 + x`, `s ≠ 0`, of z, `u = y − xs` and `v = y + xs` are parameters, `D = V(uv)`
+  and `z = V(u, v)`. A reading with parameters of `O_{X,z}` itself excludes z, since D is irreducible in
+  `Spec O_{X,z}` with equation in `m_z²`; it would leave the object `(𝔸²_ℚ, m_z, D)` of `Bl_rs` (0.4:
+  `Bl_z 𝔸²` is regular and the preimage of D, the strict transform with the exceptional curve, is strict
+  normal crossings) without a weak factorization. Indeed, at the last index j with `V_j → X₂` not an
+  isomorphism over `Spec O_{X₂,z}`, `V_{j+1}` is not a blow-up of `V_j` there (that would give a section of
+  the proper birational `V_j → X₂` there, an isomorphism), so `V_j` is the blow-up of a regular centre of
+  `V_{j+1} ≅ X₂` through z that is not a divisor, the point z itself.
 
 ### 0.4 Weak factorizations and their categories
 
@@ -552,9 +570,10 @@ Prove (Abramovich–Temkin 2017, Lemmas 3.1.6, 3.1.9, 3.2.3, 3.2.6, 3.2.8; Remar
   strongly equivariant chart is toroidal.
 - For a simple action, the action is toroidal exactly when the stabilizers are locally constant along
   each log stratum; strict fixed-point reflecting equivariant morphisms pull back toroidal actions.
-- For a local action with closed orbit O, the stalks `M̄_{X,x}`, `x ∈ O`, are canonically one toric monoid
-  `M_O`, and the degrees of homogeneous lifts give a grading `χ_O : M_O → L_O`; the action is simple at x
-  exactly when every toroidal Weil divisor of the `G_x`-localization is invariant.
+- For a simple local action with closed orbit O, the stalks `M̄_{X,x}`, `x ∈ O`, are canonically one toric
+  monoid `M_O`, and the degrees of homogeneous lifts give a grading `χ_O : M_O → L_O` (§3.2.7, which assumes
+  the action simple; the proof of Lemma 3.2.8 uses it, its statement omits it); a local action is simple at
+  x exactly when every toroidal Weil divisor of the `G_x`-localization is invariant.
 
 **Checks.**
 
@@ -564,7 +583,9 @@ Prove (Abramovich–Temkin 2017, Lemmas 3.1.6, 3.1.9, 3.2.3, 3.2.6, 3.2.8; Remar
   stratum is all of `𝔸²`, on which the stabilizer 𝔾_m of the origin acts nontrivially; adding the boundary
   `V(xy)` makes it toroidal (3.4).
 - `μ₂` swapping the coordinates of `(𝔸², V(xy))` (characteristic not 2) is not simple at the origin: it
-  permutes the two generators of `M̄ = ℕ²`.
+  permutes the two generators of `M̄ = ℕ²`. It has no grading `χ_O` at the origin either, which is why the
+  third item asks for simplicity: a homogeneous lift `xu` (u a unit) of `(1, 0)` would satisfy `yσ(u) = ±xu`
+  for the swap σ, so x would divide the unit `σ(u)`.
 
 ### 3.2 Strongly equivariant charts
 
@@ -579,9 +600,9 @@ Prove (Abramovich–Temkin 2017, Proposition 3.2.10, Theorem 3.2.14 (iii), (iv),
   ring (gap `kato-completed-local-structure`) chosen homogeneously, with the parameters `t_i` and θ of
   degree zero; the invariant subring of the completion is then `C_x⟦M₀⟧⟦t_1, …, t_r⟧/(θ)`.
 - If the action is local and toroidal along the closed orbit O, it is toroidal everywhere, every central
-  equivariant chart fixed-point reflecting along O is strongly equivariant, and a central strongly
-  equivariant chart exists after multiplying by `D_{K^tor}` when the torsion of `K = Ker(L → L_O)` is invertible
-  on X, and on X itself when K is torsion free (strictly local actions, or L torsion free).
+  equivariant chart fixed-point reflecting along O is strongly equivariant, and, with `K = Ker(L → L_O)`, a
+  central strongly equivariant chart to `A_{M_O ⊕ K}` exists after multiplying by `D_{K^tor}` when the torsion
+  of K is invertible on X, and on X itself when K is torsion free (strictly local actions, or L torsion free).
 - The loci where an action on a toroidal scheme is toroidal, respectively simple, are open.
 
 ### 3.3 Toroidal quotients
@@ -631,13 +652,20 @@ Prove (Abramovich–Temkin 2017, Proposition 3.4.1, §§3.6.2, 3.6.8, Theorem 3.
   nonzero characters of `G_x` on that image, is constant along orbits, and for x in the closure of the
   orbit of y, `σ_y` is the reduced image of `σ_x`. If the action is strictly local at x and simple, there is a
   strongly equivariant strict morphism `(X, U) → (A_P, E)` with `P = M_x ⊕ ℕ^{σ_x}` and E the toric boundary
-  of the first summand; for local actions the same holds after multiplying by `D_{K^tor}` when the torsion
-  order is invertible.
+  of the first summand. For a simple local action with closed orbit O, `K_O = Ker(L → L_O)` and the order N
+  of the torsion `K_O^tor` invertible on X, there is a strongly equivariant strict morphism
+  `(X, U) × D_{K_O^tor} → (A_P, E)` over `ℤ[1/N]` with `P = M_O ⊕ K_O ⊕ ℕ^{σ_O}` and E the toric boundary of the
+  first summand; in the strictly local case `K_O = 0` and this is the previous chart.
 
 **Checks.**
 
 - 𝔾_m on `(𝔸², ∅)` with weights `1, 1`: `d = 2`, the signature at the origin is `{1, 1}`, and `U′` can be taken to be
   `𝔸² ∖ V(xy)`, which makes the action toroidal; the chart is the identity `𝔸² → A_{ℕ²}`.
+- The summand `K_O` is needed for local actions that are not strictly local: 𝔾_m acting on `(𝔾_{m,k}, ∅)` by
+  translation is simple and local with `M_O = 0`, `σ_O = ∅`, `L_O = 0` and `K_O = ℤ`, and the chart is
+  `𝔾_{m,k} → A_ℤ = 𝔾_{m,ℤ}`, strongly equivariant since `𝔾_{m,k} = 𝔾_{m,ℤ} ×_{Spec ℤ} Spec k`. Without `K_O`,
+  the target `A_0 = Spec ℤ` with the trivial action would make strong equivariance say
+  `𝔾_{m,k} = Spec ℤ ×_{Spec ℤ} Spec k`.
 
 ### 3.5 Actions of the multiplicative group on toroidal schemes
 
@@ -692,7 +720,8 @@ Prove (Abramovich–Temkin 2017, Lemmas 4.2.4, 4.2.6, 4.2.11, 4.2.13):
 **Checks.**
 
 - 𝔾_m on `Spec k[x, y]` with weights `1, −1`: `I_1 = (x)`, `I_{−1} = (y)`, `I_{{1,−1}} = (xy)`, generated by the
-  invariant `xy`; at the origin the signature is `{1, −1}`, balanced.
+  invariant `xy`; with empty boundary the signature at the origin is `{1, −1}`, balanced (with the boundary
+  `V(xy)` of 3.1, 3.3 and 4.4 the stratum of the origin is the origin and the signature is empty).
 - Weights `(1, 1, −1)` on `𝔸³` with empty boundary: the signature at the origin is `{1, 1, −1}`, its balanced
   version adds `−1`, and `I_{σ⁰} = (x, y)²(z)²`. Abramovich–Karu–Matsuki–Włodarczyk, Definitions 3.1.1 and
   3.1.4, take as torific ideal of a nonsingular locally toric cobordism the product of the c-torific ideals
@@ -780,9 +809,13 @@ IntegralClosureOfIdealsAndReductionsPartII §6.5.
 
 Prove:
 
-- The normalization thresholds of torific ideals of toroidal schemes with relatively affine simple
-  actions are finite, and compatible with surjective strongly equivariant strict morphisms
-  (Abramovich–Temkin 2017, Theorem 5.3.8).
+- The normalization thresholds of torific ideals of toroidal schemes with relatively affine simple actions are
+  finite, and compatible with surjective strongly equivariant strict morphisms (Abramovich–Temkin 2017,
+  Theorem 5.3.8 (i), (ii)). For a strict strongly equivariant `h : Y → X` of such schemes, surjective or not,
+  a locally finite coherent S on X with torific ideal I and invariant part `Ĩ`, and J, `J̃` those of `h*S` on
+  Y: `h*((I^n)^nor) = (J^n)^nor`, `(h⫽G)*((Ĩ^n)^nor) = (J̃^n)^nor`, and the blow-ups along these ideals pull
+  back, `Bl_{(J^n)^nor} Y = Bl_{(I^n)^nor} X ×_X Y` and likewise on the quotients, for every `n > 0` (Theorem
+  5.3.8 (iii), (iv)); a non-surjective h may lower the thresholds, so a fixed n is pulled back.
 - (Abramovich–Temkin 2017, Theorem 5.4.2, in the form of Theorem 1.1.2.) Let `G = D_L` act relatively affinely
   and simply on a toroidal scheme (X, D), and suppose X contains a dense strongly equivariant open on which G
   acts freely (so the action is full, 4.3). With torifying blowing up `f : X′ → X` along `I_X` and quotient
@@ -1186,21 +1219,55 @@ the torified scheme is 4.2 (Abramovich–Temkin 2017, Lemma 4.3.7). *Needs:* 1.1
 
 Let `W^res_{i±} → W_{i±}` be the functorial resolution of the pair `(W_{i±}, D_{i±})` (gap
 `functorial-resolution-of-pairs`), with `D^res_{i±}` the preimage of `D₂`; since the pairs agree,
-`W^res_{(i−1)+} = W^res_{i−}`. Prove (Abramovich–Temkin 2019, §§5.3.1–5.3.6 and Lemma 5.3.7):
+`W^res_{(i−1)+} = W^res_{i−}`. Prove (Abramovich–Temkin 2019, §§5.3.1–5.3.6 and Lemma 5.3.7, as corrected here: the
+source takes the charts of §§5.3.4–5.3.6 in the chambers; they are taken at the walls, as the charts of
+Abramovich–Karu–Matsuki–Włodarczyk, Lemma 4.2.2, are):
 
 - `W^res_{i±}` is regular, `D^res_{i±}` strict normal crossings, and `W^res_{i±} → W_{i±}` is functorially projective and
   projectively the identity on U.
-- *Local charts.* For `x ∈ W_{i±}` let `B_x = B^{ss}_{a_i±} ×_{W_{i±}} Spec O_{W_{i±},x}`. The action on `B_x` is simple and local; its
-  closed orbit is a point (stabilizer 𝔾_m) or a torus (stabilizer `μ_n`), and there is a strongly equivariant
-  strict morphism `h : (B_x, D_{B_x}) → (A_P, E_P)` for a graded toric monoid P (3.4). With `M = P₀`, `Y = A_M = A_P⫽𝔾_m` and
-  `E = E_P⫽𝔾_m`, the quotient `h⫽𝔾_m : W_x → Y` is a toroidal chart for an enlarged boundary (3.2), the torifications
-  agree, `J_{i±}·O_{W_x} = J_Y·O_{W_x}` and `W^tor_x = W_x ×_Y Y^tor` (4.4 (iii)), and the resolutions agree,
-  `W^res_x = W_x ×_Y Y^res` (the chart compatibility of the gap).
-- `J^res_{i±} = J_{i±}·O_{W^res_{i±}}` is locally monoidal (Abramovich–Temkin 2019, §2.3.5): locally it is toroidal for the
-  preimage of the toroidal boundary of Y, because `Y^res → Y` is equivariant for the torus of Y, hence a toric
-  blow-up, and `J_Y` is toroidal (4.2, Lemma 4.4.5 (i)).
+- *Local charts at the walls.* The charts are taken at the walls and restricted to the chambers, because
+  `J_{i±}` is pulled back from the wall and differs from the torific ideal of the chamber's own action
+  (Checks). For `x ∈ W_i` put `W_x = Spec O_{W_i,x}`, `B_x = B^{ss}_{a_i} ×_{W_i} W_x`, and
+  `V_x = V ×_{W_i} W_x` for a `W_i`-scheme V. The action on `B_x` is simple (3.1) and local, with closed orbit
+  O a point (stabilizer 𝔾_m, `K_O = 0`) or a torus (stabilizer `μ_n`, `n ≥ 1`, `K_O = nℤ`), and 3.4 gives a
+  strongly equivariant strict morphism `h : (B_x, D_{B_x}) → (A_P, E_P)` with `P = M_O ⊕ K_O ⊕ ℕ^{σ_O}` graded
+  and `E_P` the toric boundary of `M_O`; h factors through `A_{P,ℚ} = Spec ℚ[P]`, B being a ℚ-scheme, and all
+  toric models below are taken over ℚ. Put `Y = A_{P,ℚ}⫽𝔾_m = A_{P₀,ℚ}` with `E = E_P⫽𝔾_m`, and
+  `Y_± = (A_{P,ℚ})_±⫽𝔾_m`, the toric schemes covered by the `A_{(P_f)₀,ℚ}` for monomials f of positive (resp.
+  negative) degree (1.4), with the toric closed subsets `E_±` the images of `E_P`. Then `h⫽𝔾_m : W_x → Y` is a
+  toroidal chart for an enlarged boundary (3.2, 3.3), and `(W_{i±})_x = W_x ×_Y Y_±` with `D_{i±}` the
+  preimage of `E_±`: by 5.2 and 1.4 (third item) `(B_x)_± = (B^{ss}_{a_i±})_x` and
+  `(B_x)_± = (A_{P,ℚ})_± ×_Y W_x`, and quotients commute with base change (1.1). Let `J̃_Y` be the invariant
+  part of the torific ideal of `σ⁰` on `A_{P,ℚ}` and ñ the threshold used for `J_i` (4.4), and put
+  `J_Y = ((J̃_Y)^ñ)^nor`, a monomial ideal of Y (3.3, fourth item; ToroidalEmbeddings §1.3),
+  `Y^tor = Bl_{J_Y} Y`, `J_{Y_±} = J_Y·O_{Y_±}`, `Y^tor_±` the toroidal blow-up of `J_{Y_±}`
+  (ToroidalEmbeddings §5.2) and `Y^res_± → Y_±` the resolution of `(Y_±, E_±)`. The torifications agree:
+  `J_i·O_{W_x} = J_Y·O_{W_x}` and `(W^tor_i)_x = W_x ×_Y Y^tor` (4.4, first item, the fixed power ñ, along
+  `B_x → B^{ss}_{a_i}` and along h), hence `J_{i±}·O_{(W_{i±})_x}` is the pull-back of `J_{Y_±}`, and
+  `(W^tor_{i±})_x = W_x ×_Y Y^tor_±` (base change of toroidal blow-ups along the strict chart,
+  ToroidalEmbeddings §5.2, `W^tor_{i±}` being normal by 8.1). The resolutions agree,
+  `(W^res_{i±})_x = W_x ×_Y Y^res_±`: the gap's chart compatibility on the affine toric opens `A_{(P_f)₀,ℚ}`
+  of `Y_±` and its compatibility with localizations and open immersions.
+- `J^res_{i±} = J_{i±}·O_{W^res_{i±}}` is locally monoidal (Abramovich–Temkin 2019, §2.3.5): locally it is
+  toroidal for the preimage of the toroidal boundary of `Y^res_±`, because `Y^res_± → Y_±` is equivariant for
+  the torus of `Y_±` (functoriality for the action and the projection), so `Y^res_±` is a toric scheme and the
+  morphism toric, and `J_{Y_±}` is monomial (4.2, Lemma 4.4.5 (i)).
 
-*Needs:* 3.2, 3.4, 4.2, 4.4, 8.1; gap `functorial-resolution-of-pairs`; ToroidalEmbeddings §§1.3, 5.2.
+*Needs:* 1.1, 1.4, 3.1–3.4, 4.1, 4.2, 4.4, 5.2, 8.1; gap `functorial-resolution-of-pairs`; ToroidalEmbeddings
+§§1.3, 5.2.
+
+**Checks.**
+
+- `(𝔸²_ℚ, (x, y), ∅)`: `B = B_I`, which is regular (the blow-up of a point of a regular threefold), so that its
+  resolution with empty boundary is the identity (6.4), with walls 0, 1, 2 before the Veronese re-embedding.
+  Near the fixed point over the origin at the interior wall, `B^{ss}_1` has the chart `Spec ℚ[a, b, t]`,
+  `x = at`, `y = bt`, weights `(−1, −1, 1)`, and `W_1 = 𝔸²` there; `σ⁰ = {−1, −1, 1, 1}`, `I_{σ⁰} = (a, b)²(t)²` with invariant part
+  `(x, y)²`, so `J_1` and `J_{1+}` (on `W_{1+} = {t ≠ 0}⫽𝔾_m = 𝔸²`) are the same power of `(x, y)`. The wall
+  chart has `P = ℕ³` with these weights, `Y = 𝔸²` with `u = at`, `v = bt`, `Y₊ = 𝔸²`, `Y₋ = Bl₀𝔸²`,
+  `J̃_Y = (u, v)²` and `J_{Y₊}` that power of `(u, v)`: it agrees. A chart taken in the chamber at the origin
+  of `W_{1+}` sees `W_x × 𝔾_m` with the free action, `P = K_O = ℤ`, Y a point and the unit torific ideal, and
+  would assert that a power of `(x, y)` is the unit ideal and that the blow-up of the origin `W^tor_{1+}` is
+  `W_{1+}`.
 
 ### 8.3 Principalization of the torific ideals and the top diamonds
 
@@ -1212,14 +1279,17 @@ Prove (Abramovich–Temkin 2019, §5.4.1, Lemmas 5.4.2, 5.4.3):
 - `W^can_{i±} → W_{i±}` factors through `W^tor_{i±}` (universal property of the blow-up), `W^can_{i±} → W_i` is the blow-up of a
   functorial ideal `J̃^can_{i±}` that is the unit ideal on U (0.2, composites of projective morphisms), and
   `W^can_{i±} → W^tor_{i±}` is the blow-up of `J^can_{i±} = J̃^can_{i±}·O_{W^tor_{i±}}` (0.2, blow-ups through a modification).
-- `J^can_{i±}` is a toroidal ideal, so `(W^can_{i±}, D^can_{i±}) → (W^tor_{i±}, D^tor_{i±})` is a functorial toroidal blow-up, and the
-  composite to `W^tor_i` is the toroidal blow-up of a functorial toroidal ideal `J̄^can_{i±}`. Route: by the chart
-  compatibilities of 8.2 and of the gap, reduce to the toric chart Y, where the principalization is the
-  pull-back of that of `J^res_Y` on `Y^res`; the toric scheme `Y^tor` is a product of `𝔾_a^k` with a toric scheme, the
-  ideals of `Y^res → Y` and of the torific ideal are monomial and `𝔾_a^k`-equivariant, hence so is the ideal of the
-  principalization (the equivariance clause of the gap; Abramovich–Karu–Matsuki–Włodarczyk, Proposition
-  4.2.1 and Lemma 4.2.2, for the action of `𝔾_a^k`), and a `𝔾_a^k`-equivariant monomial ideal is generated by monomials
-  in the toric coordinates.
+- `J^can_{i±}` is a toroidal ideal, so `(W^can_{i±}, D^can_{i±}) → (W^tor_{i±}, D^tor_{i±})` is a functorial
+  toroidal blow-up, and the composite to `W^tor_i` is the toroidal blow-up of a functorial toroidal ideal
+  `J̄^can_{i±}`. Route: by the wall charts of 8.2 and the chart and localization compatibilities of the gap,
+  reduce to the toric charts `Y_±`, where the principalization is the pull-back of that of
+  `J_{Y_±}·O_{Y^res_±}` on `Y^res_±`. For an affine toric open of `Y^tor_±`, the action of `𝔾_a^k` on the wall
+  chart `A_{P,ℚ}` of Abramovich–Karu–Matsuki–Włodarczyk, Lemma 4.2.2, commutes with 𝔾_m and preserves the
+  torific ideals, so it descends to `Y_±` and lifts to `Y^tor_±`, and that open is the product of `𝔸^k`, with
+  `𝔾_a^k` acting by translations, and a toric scheme carrying the toroidal structure (Proposition 4.2.1
+  there); the ideals of `Y^res_± → Y_±` and of `J_{Y_±}` are monomial and `𝔾_a^k`-equivariant, hence so is the
+  ideal of the principalization (the equivariance clause of the gap), and a `𝔾_a^k`-equivariant monomial ideal
+  is generated by monomials in the toric coordinates.
 - Let `W′_i → W^tor_i` be the normalized blow-up of `J̄^can_{i−}·J̄^can_{i+}` (a toroidal blow-up, ToroidalEmbeddings
   §5.2) and `W^torres_i → W′_i` its functorial saturated monoidal desingularization
   (AdicCoefficientsAndComparisonsPartII §4.3; ToroidalEmbeddings §6.4). Then `W^torres_i → W^tor_i` is a regular
@@ -1302,7 +1372,7 @@ of characteristic zero; equivariant factorization of a blow-up along an invarian
 
 ### Dependencies
 
-Layers 0, 6, 7; gaps `functorial-resolution-of-pairs`, `functorial-principalization-of-monoidal-triples`;
+Layers 0–7; gaps `functorial-resolution-of-pairs`, `functorial-principalization-of-monoidal-triples`;
 SchemeAndStackFoundations §§0.21, 4.12; ResolutionOfSingularitiesCharacteristicZero §7.5; LocalUniformization
 §3.2; AdicCoefficientsAndComparisonsPartII §4.3; ToroidalEmbeddings §§5.2, 6.4.
 
@@ -1444,23 +1514,27 @@ Owned elsewhere and cited:
 - §§1.3, 1.5 (SNC boundaries and simultaneous coordinate centres, compared in 0.3), §7.0 (regular morphisms of
   schemes), §7.5 (strong resolution of generically reduced Noetherian quasi-excellent ℚ-schemes by blow-ups along
   regular centres disjoint from the preimage of the regular locus, used in 8.5 and 6.4).
-- What ResolutionOfSingularitiesCharacteristicZero must provide (gap:functorial-resolution-of-pairs), in §7.6 or a
-  section after it: a functorial resolution of pairs (X, Z), X a reduced Noetherian quasi-excellent ℚ-scheme and Z a
-  nowhere dense closed subset, that is, a projective birational `X′ → X` with X′ regular and the preimage of Z a strict
-  normal crossings divisor, projectively the identity outside `Z ∪ Sing(X)`, compatible with every regular surjective
-  morphism of pairs; for normal crossings pairs (X regular, Z normal crossings) it is a composite of blow-ups along
-  regular centres with normal crossings with the union of the preimage of Z and the exceptional divisor
-  (Abramovich–Temkin 2019, Theorem 2.2.10 with Assumption 2.2.7, from Temkin 2018, Theorem 1.1.11); and it is
-  compatible with toroidal charts: for a toroidal chart `j : X → A_{M,ℚ}` and a toric closed subset T with `Z = j⁻¹(T)`, the
-  resolution of (X, Z) is the pull-back of that of `(A_{M,ℚ}, T)` (Abramovich–Temkin 2019, Hypothetical Statement 2.2.13 (3),
-  which §5.3.6 there derives in characteristic zero from functoriality). Used in 6.4, 8.2, 8.4.
+- What ResolutionOfSingularitiesCharacteristicZero must provide (gap:functorial-resolution-of-pairs), in §7.6
+  or a section after it: a functorial resolution of pairs (X, Z), X a reduced Noetherian quasi-excellent
+  ℚ-scheme and Z a nowhere dense closed subset, that is, a projective birational `X′ → X` with X′ regular and
+  the preimage of Z a strict normal crossings divisor, projectively the identity outside `Z ∪ Sing(X)`,
+  compatible with every regular surjective morphism of pairs and, as a morphism, with every regular morphism
+  of pairs, localizations and open immersions included (the blow-up sequence of Temkin 2018, Theorem 1.1.11,
+  pulls back with its empty blow-ups omitted); for normal crossings pairs (X regular, Z normal crossings) it
+  is a composite of blow-ups along regular centres with normal crossings with the union of the preimage of Z
+  and the exceptional divisor (Abramovich–Temkin 2019, Theorem 2.2.10 with Assumption 2.2.7, from Temkin 2018,
+  Theorem 1.1.11); and it is compatible with toroidal charts: for a toroidal chart `j : X → A_{M,ℚ}` and a
+  toric closed subset T with `Z = j⁻¹(T)`, the resolution of (X, Z) is the pull-back of that of `(A_{M,ℚ}, T)`
+  (Abramovich–Temkin 2019, Hypothetical Statement 2.2.13 (3), which §5.3.6 there derives in characteristic
+  zero from functoriality). Used in 6.4, 8.2, 8.4.
 - What ResolutionOfSingularitiesCharacteristicZero must provide (gap:functorial-principalization-of-monoidal-triples),
-  in §7.7 or a section after it: a functorial principalization of locally monoidal triples (X, D, I) on regular
-  Noetherian quasi-excellent ℚ-schemes (Abramovich–Temkin 2019, §2.3.5), by permissible sequences (0.3) with centres
-  over `D ∪ V(I)`, ending with I invertible and supported on the accumulated boundary, compatible with regular surjective
-  morphisms of triples, with toroidal charts (Hypothetical Statement 2.3.6 (3)) and with actions of `𝔾_a^k` and of
-  tori preserving I and D (Hypothetical Statement 2.3.6 (2)); Abramovich–Temkin 2019, Proposition 2.3.9 constructs it for
-  ℚ-absolute triples from the case of varieties. Used in 8.3, 8.4.
+  in §7.7 or a section after it: a functorial principalization of locally monoidal triples (X, D, I) on regular Noetherian quasi-excellent ℚ-schemes
+  (Abramovich–Temkin 2019, §2.3.5), by permissible sequences (0.3) with centres over `D ∪ V(I)`, ending with I
+  invertible and supported on the accumulated boundary, compatible with regular morphisms of triples (along a
+  non-surjective one, such as a localization, the sequence pulls back with its empty blow-ups omitted;
+  Hypothetical Statement 2.3.6 (1)), with toroidal charts (Hypothetical Statement 2.3.6 (3)) and with actions
+  of `𝔾_a^k` and of tori preserving I and D (Hypothetical Statement 2.3.6 (2)); Abramovich–Temkin 2019,
+  Proposition 2.3.9 constructs it for ℚ-absolute triples from the case of varieties. Used in 8.3, 8.4.
 
 ### From TauCetiRoadmap.SchemeAndStackFoundations
 

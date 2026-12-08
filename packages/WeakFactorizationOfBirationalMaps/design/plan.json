@@ -146,7 +146,7 @@
           "id": "0.3",
           "kind": "definition",
           "name": "HasNormalCrossingsWith",
-          "statement": "A regular closed subscheme Z of a regular scheme X has normal crossings with a normal crossings divisor D when at each point of Z a regular system of parameters cuts out Z by a subset and each local branch of D by one parameter; permissible blow-up sequences have regular centres with simple normal crossings with the accumulated boundary; their blow-ups are regular with strict normal crossings boundaries.",
+          "statement": "A regular closed subscheme Z of a regular scheme X has normal crossings with a normal crossings divisor D when every point z of Z has an étale neighbourhood (X′, z′) with a regular system of parameters of O_{X′,z′} cutting out Z ×_X X′ by a subset and each irreducible component of D ×_X X′ through z′ by one parameter (étale-local; simple normal crossings with a strict normal crossings D: parameters of O_{X,z} itself, an equivalent condition for such D); permissible blow-up sequences have regular centres with simple normal crossings with the accumulated boundary; their blow-ups are regular with strict normal crossings boundaries.",
           "hypotheses": [
             "X regular",
             "D normal crossings"
@@ -184,6 +184,11 @@
               "name": "centre_in_component",
               "kind": "computation",
               "statement": "In 𝔸³ with D = V(x), the line V(x, y) has normal crossings with D."
+            },
+            {
+              "name": "node_etale_local",
+              "kind": "computation",
+              "statement": "For the nodal cubic D = V(y² − x²(x + 1)) ⊆ 𝔸²_ℚ the node z has normal crossings with D (u = y − xs, v = y + xs on s² = 1 + x); a Zariski-local reading excludes z and leaves (𝔸²_ℚ, m_z, D) in Bl_rs without a weak factorization."
             }
           ]
         },
@@ -528,14 +533,14 @@
           "id": "3.1",
           "kind": "definition",
           "name": "IsToroidalAction",
-          "statement": "Actions of D_L on toroidal schemes, equivariant charts, G-simple actions (stabilizers trivial on characteristic monoids) and toroidal actions (simple, stabilizers trivial on log strata); permanence under strict and fixed-point reflecting morphisms; the graded monoid M_O of a special orbit.",
+          "statement": "Actions of D_L on toroidal schemes, equivariant charts, G-simple actions (stabilizers trivial on characteristic monoids) and toroidal actions (simple, stabilizers trivial on log strata); permanence under strict and fixed-point reflecting morphisms; the graded monoid M_O of a special orbit of a simple action.",
           "hypotheses": [
             "toroidal scheme (X, U)",
             "action of D_L preserving U"
           ],
           "locator": {
             "source": "abramovich-temkin2017",
-            "where": "§§3.1.1–3.1.7, Lemmas 3.1.6, 3.1.9, 3.2.3, 3.2.6, 3.2.8"
+            "where": "§§3.1.1–3.1.7, 3.2.7, Lemmas 3.1.6, 3.1.9, 3.2.3, 3.2.6, 3.2.8"
           },
           "prerequisites": [
             "roadmap:ToroidalEmbeddings §2.2",
@@ -561,7 +566,7 @@
             {
               "name": "swap",
               "kind": "non-example",
-              "statement": "μ₂ swapping coordinates of (𝔸², V(xy)) is not simple."
+              "statement": "μ₂ swapping coordinates of (𝔸², V(xy)) is not simple, and (1, 0) ∈ M̄ has no homogeneous lift, so there is no grading χ_O at the origin."
             }
           ]
         },
@@ -569,7 +574,7 @@
           "id": "3.2",
           "kind": "theorem",
           "name": "exists_stronglyEquivariant_chart",
-          "statement": "Strictly locally toroidal actions: sharp central equivariant charts are strongly equivariant and the quotient is a toroidal scheme with chart A_{M₀}; local actions toroidal along the closed orbit are toroidal with central strongly equivariant charts (after D_{K^tor} when torsion invertible); toroidal and simple loci are open.",
+          "statement": "Strictly locally toroidal actions: sharp central equivariant charts are strongly equivariant and the quotient is a toroidal scheme with chart A_{M₀}; local actions toroidal along the closed orbit are toroidal with central strongly equivariant charts to A_{M_O ⊕ K}, K = Ker(L → L_O) (after D_{K^tor} when torsion invertible); toroidal and simple loci are open.",
           "hypotheses": [
             "relatively affine action on a toroidal scheme"
           ],
@@ -631,7 +636,7 @@
           "id": "3.4",
           "kind": "theorem",
           "name": "enlargeBoundary_and_combinatorialChart",
-          "statement": "A simple local action becomes toroidal after enlarging the boundary, with monoid M ⊕ ℕ^d and characters the signature; signatures are constant on orbits and specialize by reduced images; simple strictly local actions have strongly equivariant strict charts to A_{M ⊕ ℕ^σ}.",
+          "statement": "A simple local action becomes toroidal after enlarging the boundary, with monoid M ⊕ ℕ^d and characters the signature; signatures are constant on orbits and specialize by reduced images; simple strictly local actions have strongly equivariant strict charts to A_{M ⊕ ℕ^σ}, and simple local actions with closed orbit O (order of K_O^tor invertible) have strongly equivariant strict charts (X, U) × D_{K_O^tor} → A_P, P = M_O ⊕ K_O ⊕ ℕ^{σ_O}, K_O = Ker(L → L_O).",
           "hypotheses": [
             "simple local action on a toroidal scheme"
           ],
@@ -652,6 +657,11 @@
               "name": "weights_11",
               "kind": "computation",
               "statement": "Weights 1, 1 on (𝔸², ∅): d = 2, signature {1, 1}, U′ = 𝔸² ∖ V(xy)."
+            },
+            {
+              "name": "translation_K_O",
+              "kind": "computation",
+              "statement": "𝔾_m acting on (𝔾_{m,k}, ∅) by translation: K_O = ℤ, P = ℤ, the chart 𝔾_{m,k} → 𝔾_{m,ℤ} is strongly equivariant; without K_O the target Spec ℤ would not be."
             }
           ]
         },
@@ -718,7 +728,7 @@
             {
               "name": "weights_one_minus_one",
               "kind": "computation",
-              "statement": "Weights 1, −1: I_{{1,−1}} = (xy)."
+              "statement": "Weights 1, −1: I_{{1,−1}} = (xy); with empty boundary the signature at the origin is {1, −1}, balanced; with boundary V(xy) it is empty."
             },
             {
               "name": "weights_11m1",
@@ -801,14 +811,14 @@
           "id": "4.4",
           "kind": "theorem",
           "name": "torification_by_blowup",
-          "statement": "Torification by blowings up: finiteness and compatibility of normalization thresholds; for simple relatively affine actions free on a dense strongly equivariant open, the blow-up along (I_{σ⁰}^n)^nor is birational, makes the action toroidal, has quotient the blow-up of the quotient along (Ĩ^ñ)^nor, is functorial for surjective strongly equivariant strict morphisms and trivial where the action is toroidal; compatibility with X± for 𝔾_m.",
+          "statement": "Torification by blowings up: finiteness and compatibility of normalization thresholds; for strict strongly equivariant h, surjective or not, (I^n)^nor, (Ĩ^n)^nor and the blow-ups along them pull back for every fixed n > 0; for simple relatively affine actions free on a dense strongly equivariant open, the blow-up along (I_{σ⁰}^n)^nor is birational, makes the action toroidal, has quotient the blow-up of the quotient along (Ĩ^ñ)^nor, is functorial for surjective strongly equivariant strict morphisms and trivial where the action is toroidal; compatibility with X± for 𝔾_m.",
           "hypotheses": [
             "relatively affine simple action of D_L on a toroidal scheme",
             "free on a dense strongly equivariant open"
           ],
           "locator": {
             "source": "abramovich-temkin2017",
-            "where": "§§5.3.1, 5.3.3, Lemma 5.3.2, Theorem 5.3.8, Theorem 5.4.2 in the form of Theorem 1.1.2, Lemma 5.5.5, Proposition 5.5.6"
+            "where": "§§5.3.1, 5.3.3, Lemma 5.3.2, Theorem 5.3.8 (i)–(iv), Theorem 5.4.2 in the form of Theorem 1.1.2, Lemma 5.5.5, Proposition 5.5.6"
           },
           "prerequisites": [
             "target:4.3",
@@ -1234,13 +1244,13 @@
           "id": "8.2",
           "kind": "theorem",
           "name": "chamber_resolution_charts",
-          "statement": "The resolutions W^res_{i±} of the chambers are regular with snc boundary, functorially projective and the identity over U; locally the chambers have toroidal charts W_x → A_{P₀} compatible with torification and resolution, and J^res_{i±} is locally monoidal.",
+          "statement": "The resolutions W^res_{i±} of the chambers are regular with snc boundary, functorially projective and the identity over U; at x ∈ W_i the wall has a strongly equivariant strict chart B^{ss}_{a_i} ×_{W_i} Spec O_{W_i,x} → A_{P,ℚ}, P = M_O ⊕ K_O ⊕ ℕ^{σ_O}, whose quotient W_x → Y = A_{P₀,ℚ} gives (W_{i±})_x = W_x ×_Y Y_± with Y_± = (A_{P,ℚ})_±⫽𝔾_m; J_i·O_{W_x} is the pull-back of J_Y = ((J̃_Y)^ñ)^nor for the wall threshold ñ, J_{i±} that of J_Y·O_{Y_±}, and torification and resolution of the chambers are pulled back from Y^tor_± and Y^res_±; J^res_{i±} is locally monoidal.",
           "hypotheses": [
             "(X2, I, D2) object of Bl_rs over ℚ"
           ],
           "locator": {
             "source": "abramovich-temkin2019",
-            "where": "§§5.3.1–5.3.6, Lemma 5.3.7"
+            "where": "§§5.3.1–5.3.6, Lemma 5.3.7, with the charts taken at the walls (the source takes them in the chambers) as in Abramovich–Karu–Matsuki–Włodarczyk Lemma 4.2.2"
           },
           "prerequisites": [
             "target:3.2",
@@ -1250,10 +1260,22 @@
             "target:8.1",
             "gap:functorial-resolution-of-pairs",
             "roadmap:ToroidalEmbeddings §1.3",
-            "roadmap:ToroidalEmbeddings §5.2"
+            "roadmap:ToroidalEmbeddings §5.2",
+            "target:1.1",
+            "target:1.4",
+            "target:3.1",
+            "target:3.3",
+            "target:4.1",
+            "target:5.2"
           ],
           "api": [],
-          "tests": []
+          "tests": [
+            {
+              "name": "wall_versus_chamber_chart",
+              "kind": "non-example",
+              "statement": "(𝔸²_ℚ, (x, y), ∅) at the interior wall: J_1 and J_{1+} are a power of (x, y), matching the wall chart P = ℕ³ with weights (−1, −1, 1), Y = Y₊ = 𝔸²; a chamber chart at the origin of W_{1+} has P = ℤ, Y a point and unit torific ideal."
+            }
+          ]
         },
         {
           "id": "8.3",
@@ -1265,7 +1287,7 @@
           ],
           "locator": {
             "source": "abramovich-temkin2019",
-            "where": "§5.4.1, Lemmas 5.4.2, 5.4.3; Abramovich–Karu–Matsuki–Włodarczyk Proposition 4.2.1, Lemma 4.2.2"
+            "where": "§5.4.1, Lemmas 5.4.2, 5.4.3; Abramovich–Karu–Matsuki–Włodarczyk Proposition 4.2.1, Lemma 4.2.2 (on the wall charts Y_± of 8.2)"
           },
           "prerequisites": [
             "target:0.2",
@@ -1564,8 +1586,8 @@
         "8.2",
         "8.4"
       ],
-      "detail": "Abramovich–Temkin 2019 Theorem 2.2.10 (from Temkin 2018 Theorem 1.1.11) with Assumption 2.2.7 and Hypothetical Statement 2.2.13 (3) over ℚ: a projective birational X′ → X with X′ regular and Z′ snc, projectively the identity off Z ∪ Sing X, compatible with regular surjective morphisms of pairs, a composite of blow-ups with regular normal-crossings centres for normal crossings pairs, and pulled back along toroidal charts.",
-      "needs": "A functorial resolution of pairs (X, Z) on reduced Noetherian quasi-excellent ℚ-schemes, compatible with regular surjective morphisms and toroidal charts, resolving normal crossings pairs by blow-ups along regular centres with normal crossings with the union of the preimage of Z and the exceptional divisor.",
+      "detail": "Abramovich–Temkin 2019 Theorem 2.2.10 (from Temkin 2018 Theorem 1.1.11) with Assumption 2.2.7 and Hypothetical Statement 2.2.13 (3) over ℚ: a projective birational X′ → X with X′ regular and Z′ snc, projectively the identity off Z ∪ Sing X, compatible with regular surjective morphisms of pairs and, as a morphism, with every regular morphism of pairs (localizations and open immersions; Temkin 2018 Theorem 1.1.11 pulls the sequence back with empty blow-ups omitted), a composite of blow-ups with regular normal-crossings centres for normal crossings pairs, and pulled back along toroidal charts.",
+      "needs": "A functorial resolution of pairs (X, Z) on reduced Noetherian quasi-excellent ℚ-schemes, compatible with regular surjective morphisms, as a morphism with all regular morphisms (localizations), and with toroidal charts, resolving normal crossings pairs by blow-ups along regular centres with normal crossings with the union of the preimage of Z and the exceptional divisor.",
       "supplier": "ResolutionOfSingularitiesCharacteristicZero",
       "section": "§7.6"
     },
@@ -1576,8 +1598,8 @@
         "8.3",
         "8.4"
       ],
-      "detail": "Abramovich–Temkin 2019 §2.3.5 and Proposition 2.3.9 with Hypothetical Statement 2.3.6 (2), (3) over ℚ: permissible principalization of locally monoidal triples (X, D, I) on regular Noetherian quasi-excellent ℚ-schemes, compatible with regular surjective morphisms, toroidal charts and actions of 𝔾_a^k and tori.",
-      "needs": "A functorial principalization of locally monoidal triples on regular quasi-excellent ℚ-schemes by permissible blow-ups, compatible with regular surjective morphisms, toroidal charts and 𝔾_a^k-actions.",
+      "detail": "Abramovich–Temkin 2019 §2.3.5 and Proposition 2.3.9 with Hypothetical Statement 2.3.6 (2), (3) over ℚ: permissible principalization of locally monoidal triples (X, D, I) on regular Noetherian quasi-excellent ℚ-schemes, compatible with regular morphisms (non-surjective ones such as localizations with empty blow-ups omitted, Hypothetical Statement 2.3.6 (1)), toroidal charts and actions of 𝔾_a^k and tori.",
+      "needs": "A functorial principalization of locally monoidal triples on regular quasi-excellent ℚ-schemes by permissible blow-ups, compatible with regular morphisms (localizations included), toroidal charts and 𝔾_a^k-actions.",
       "supplier": "ResolutionOfSingularitiesCharacteristicZero",
       "section": "§7.7"
     },
