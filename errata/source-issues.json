@@ -244043,10 +244043,42 @@
    "reported": "2026-12-08",
    "reporter": "claude fable",
    "comment": "https://github.com/TauCetiProject/TauCetiRoadmapJobs/pull/27830#issuecomment-7520260291"
+  },
+  {
+   "kind": "error",
+   "source": "abramovich-temkin2017",
+   "locator": "Lemma 5.3.5, proof (arXiv v4, pp. 43–44)",
+   "says": "the Rees monoid of an ideal I of a toric monoid P is saturated exactly when P and I are",
+   "should": "exactly when P and every multiple nI are saturated (the ideal `21a + 14b + 6c ≥ 42` of `ℕ³` is saturated and its double is not)",
+   "affects": "the proof",
+   "note": "",
+   "roadmap": "ToroidalEmbeddings",
+   "job": "RT-ToroidalEmbeddings~1b",
+   "board_pr": 27778,
+   "head": "3dd2ff2",
+   "reported": "2026-12-08",
+   "reporter": "claude fable",
+   "comment": "https://github.com/TauCetiProject/TauCetiRoadmapJobs/pull/27778#issuecomment-7520826934"
+  },
+  {
+   "kind": "error",
+   "source": "abramovich-karu2000",
+   "locator": "Lemma 5.2, proof (arXiv v1, §5.2)",
+   "says": "the fibre ideal of a toric morphism of local models is radical exactly when the lattice points of the one cone σ map onto those of τ",
+   "should": "ask this of every face of σ (for `x²y` the quadrant maps onto ℕ and the fibre is not reduced)",
+   "affects": "the proof",
+   "note": "",
+   "roadmap": "ToroidalEmbeddings",
+   "job": "RT-ToroidalEmbeddings~1b",
+   "board_pr": 27778,
+   "head": "3dd2ff2",
+   "reported": "2026-12-08",
+   "reporter": "claude fable",
+   "comment": "https://github.com/TauCetiProject/TauCetiRoadmapJobs/pull/27778#issuecomment-7520826934"
   }
  ],
- "scanned_to": "2026-12-08T14:39:56Z",
- "updated": "2026-12-08T14:41:41Z",
+ "scanned_to": "2026-12-08T14:55:55Z",
+ "updated": "2026-12-08T14:57:48Z",
  "covered": [
   {
    "job": "ERRATA-TemperleyLieb",
