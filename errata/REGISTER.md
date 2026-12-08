@@ -2,7 +2,7 @@
 
 Reviewers, red-team passes and errata jobs record every mistake they find in a source while checking a roadmap's locators: misprints (slips whose intended meaning is clear), errors (a false statement or proof step) and gaps (a step the source does not justify), each with the roadmap, the board pull request or errata job and the head that reported it. Collected by the board sync from the `## Source issues` sections of review, red-team and errata comments; the data is in `errata/source-issues.json`.
 
-14982 mistakes recorded on the board: 8411 misprints, 3964 errors, 2104 gaps, 503 unparsed bullets.
+14986 mistakes recorded on the board: 8413 misprints, 3965 errors, 2105 gaps, 503 unparsed bullets.
 Errata jobs have read the cited sources of 60 roadmaps; in those of 2 they found no mistake.
 The explorer's register (to 2026-10-21) holds 15335 more, kept in `errata/explorer/`: 1525 awaiting review, 13582 confirmed, 228 rejected.
 
@@ -10723,6 +10723,10 @@ The explorer's register (to 2026-10-21) holds 15335 more, kept in `errata/explor
 - **Misprint** at Proposition 5.15 proof, p.42 (HPT-Unitary line 2078): the source says the last sphericality diagram changes n to an undefined k; it should be keep n and P[2n] on both sides; affects the proof. Found by CategoricalOperatorAlgebras (ERRATA-CategoricalOperatorAlgebras at c8831bc, 2026-10-24, codex gpt-6-astra).
 - **Misprint** at §5.3, p.44 (HPT-Unitary line 2215; HPT-Unitary line 2254): the source says the reconstructed category is Λ(∆(C)), and the final adjunction norm uses Φ(x^⊗j); it should be use ∆(Λ(C)) and Tr_V(x^⊗j), respectively; affects the proof. Found by CategoricalOperatorAlgebras (ERRATA-CategoricalOperatorAlgebras at c8831bc, 2026-10-24, codex gpt-6-astra).
 
+## HS06
+
+- **Misprint** at the proof of Theorem 6.6.7, printed p. 133: the source says the first reduction is made when the residual transcendence degree exceeds one; it should be when it is positive; affects the proof. Found by LocalUniformization (#27355 at b767668, 2026-12-08, claude fable).
+
 ## Hsieh2012
 
 - **Gap** at Theorem B and Corollary 6.5, pp.3 and 22, Hsieh2012 lines 104–108 and 1339–1342: the source says nonvanishing holds outside finitely many auxiliary twists over Q; it should be distinguish this stronger assertion from the corrected argument, which currently gives infinitely many twists as explained in CLW-addendum lines 15–26; affects the proof. Found by AutomorphicCongruences (#129 at bfa3205, 2026-10-27, codex gpt-6-astra).
@@ -12009,6 +12013,10 @@ The explorer's register (to 2026-10-21) holds 15335 more, kept in `errata/explor
 
 - **Error** at Lemma 4.4.8: the source says a polarization with positive multiplier descends to the twist of an abelian scheme by a torsor, with no condition at the real place; it should be that descent requires the torsor to have a real point, as Kisin–Shin–Zhu §5.12.4 does; twisting E² by Spec ℚ(i) gives an indefinite form; affects a stated result. Found by  (? at , 2026-10-23, backfill from earlier reviews (claude opus)).
 
+## KK05
+
+- **Misprint** at Theorem 1.1, printed p. 835: the source says every element of the finite set is a monomial; it should be every nonzero element, zero not being a unit times a product; affects nothing. Found by LocalUniformization (#27355 at b767668, 2026-12-08, claude fable).
+
 ## KK09
 
 - **Error** at Proposition 2.16: the source says the source concludes equality of residue fields for a subfield separable-algebraically closed in a separably tame field; it should be assume the place nontrivial on the subfield, as its Proposition 2.14 does; affects a stated result. Found by DefectOfValuedFields (#26562 at b263675, 2026-12-07, claude fable).
@@ -12017,6 +12025,7 @@ The explorer's register (to 2026-10-21) holds 15335 more, kept in `errata/explor
 - **Error** at Proposition 2.16: the source says the residue fields of `K` and `L` agree; it should be assume a nontrivial valuation on `K`, the perfectness of the residue field coming from Proposition 2.14 (fails for trivially valued `𝔽_p(t) ⊆ 𝔽_p(t^{1/p})`); affects a stated result. Found by DefectOfValuedFields (#26745 at 5db2460, 2026-12-07, claude fable).
 - **Error** at Proposition 2.16: the source says the residue fields of `K` and `L` coincide, citing its result on perfect residue fields; it should be assume the place nontrivial on `K`, as Proposition 2.14 does; affects a stated result. Found by DefectOfValuedFields (#26745 at 7141fa6, 2026-12-07, claude fable).
 - **Misprint** at Proposition 2.16, proof: the source says the perfectness of the residue field comes from Lemma 2.14; it should be Proposition 2.14; affects nothing. Found by DefectOfValuedFields (#26745 at 7141fa6, 2026-12-07, claude fable).
+- **Error** at Theorem 1.6 (arXiv v1 numbering): the source says smooth uniformizability over the valuation ring of the base makes the residue field extension separable; it should be claimed only for the function field extension; affects a stated result. Found by LocalUniformization (#27355 at b767668, 2026-12-08, claude fable).
 - **Error** at Theorem 1.6 (arXiv v1): the source says smooth uniformizability over the valuation ring of the base makes the residue field extension separable; it should be claimed only for the function field extension, since the place of `𝔽_p(t)(x)` at `xᵖ − t` is a counterexample; affects a stated result. Found by LocalUniformization (#27355 at b767668, 2026-12-08, claude fable).
 - **Error** at Theorem 1.6 (arXiv version, §1): the source says smooth uniformizability over the valuation ring of the base makes the residue field extension separable; it should be claim separability only for the function field extension; affects a stated result. Found by LocalUniformization (#26898 at d483be4, 2026-12-07, claude fable).
 - **Error** at Theorem 1.6, arXiv v1 p. 6: the source says smooth uniformizability over the valuation ring of the base forces the residue field extension to be separable; it should be assert only inertial generation and separability of the function field, since the place of `𝔽_p(t)(x)` at `x^p − t` is smoothly uniformizable with inseparable residue field; affects a stated result. Found by LocalUniformization (#27355 at b767668, 2026-12-08, claude fable).
@@ -17696,6 +17705,7 @@ The explorer's register (to 2026-10-21) holds 15335 more, kept in `errata/explor
 ## T24
 
 - **Gap** at Definition 2.1.9 with the conventions of §1.3: the source says the source allows any closed subscheme as the centre of a blowing up and asks for families cofinal among blowings up; it should be exclude the centre equal to the whole scheme, whose blowing up is empty; affects nothing. Found by LocalUniformization (#26898 at b90cec6, 2026-12-07, claude fable).
+- **Gap** at Definition 2.1.9 with the conventions of §1.3: the source says desingularizations are cofinal among all blow-ups, the empty blow-up along the whole scheme included; it should be exclude the centre equal to the scheme; affects nothing. Found by LocalUniformization (#27355 at b767668, 2026-12-08, claude fable).
 - **Gap** at Definition 2.1.9 with §1.3: the source says cofinality is taken among all blow-ups, whose centres by its conventions may be the whole scheme; it should be exclude that centre, whose blow-up is empty and carries no lift; affects nothing; Source independence: 16 passages compared with 9 sources, none shared beyond statements the mathematics forces; largest share KK05, 17 of 114 source citations; contents compared with KK05 (its five sections against Layers 0–7): independent, only §4.3 and §§5.1–5.2 draw on its §§4–5. Research link: Layers 5 and 7 state the theorems of Knaf–Kuhlmann 2005, Cutkosky 2022, Novacoski–Spivakovsky 2014 and Temkin 2024, which reduce or settle cases of local uniformization in positive and mixed characteristic, open in general (T24 Conjecture 2.1.10); rests on the README's sources, read at their locators. Found by LocalUniformization (#27355 at b767668, 2026-12-08, claude fable).
 
 ## Tai17
