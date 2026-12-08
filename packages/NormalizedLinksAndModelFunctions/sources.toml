@@ -18,7 +18,7 @@ licence_class = "operator-local"
 status = "certified"
 accessed = "2026-12-08"
 version_note = "The arXiv version 1412.4676v2 was read; its paragraph numbering (n.m) is the one cited. The printed journal text was not opened."
-cited_for = ["Layer 1 (b), (e)", "Layer 2 (a), (b), (d), (g)", "Part II scope: Remark 3.18"]
+cited_for = ["1.2", "1.5", "1.6", "2.1", "2.2", "2.3", "2.4", "Scope and ownership (Remark (3.18), §§4-10)"]
 
 [[source]]
 id = "BBT"
@@ -37,7 +37,7 @@ licence_class = "operator-local"
 status = "certified"
 accessed = "2026-12-08"
 version_note = "The arXiv version 1201.4227v3 was read and is the numbering cited."
-cited_for = ["Layer 2 (a)-(c)"]
+cited_for = ["2.1", "2.2", "2.5", "Scope and ownership (Theorem 2.4.8)"]
 
 [[source]]
 id = "dF"
@@ -56,7 +56,7 @@ licence_class = "operator-local"
 status = "certified"
 accessed = "2026-12-08"
 version_note = "The arXiv version 1711.03909v1 was read and is the numbering cited; the printed text was not opened."
-cited_for = ["Layer 1 (a)", "Layer 2 (d), (h)"]
+cited_for = ["1.2", "1.3", "1.7", "2.3", "2.5", "2.6", "Scope and ownership (Proposition 5.1, Theorem B)"]
 
 [[source]]
 id = "BFJ08"
@@ -73,8 +73,8 @@ sha256 = "ed10edf37ef2a9e8feab63e03fba83f283325ea7e0b6568b3eb5af12777dcf3a"
 licence_class = "operator-local"
 status = "certified"
 accessed = "2026-12-08"
-version_note = "The arXiv version math/0702487v2 was read and is the numbering cited; the operator also holds the published text, whose numbering the design compares."
-cited_for = ["Layer 3 (a)", "Layer 4 (a)(iii), (b)", "Layer 5 (a), (d)(ii)"]
+version_note = "The arXiv version was read and its numbering is cited; the published text was not compared."
+cited_for = ["2.5", "3.1", "4.1", "5.1", "5.2", "5.3", "5.5", "5.6"]
 
 [[source]]
 id = "JM"
@@ -93,7 +93,7 @@ licence_class = "operator-local"
 status = "certified"
 accessed = "2026-12-08"
 version_note = "The arXiv version 1011.3699v3 was read; the filing reports the same numbering in the journal's open copy for §4.3 and Remarks 3.9, 4.11."
-cited_for = ["Layer 1 (f)", "Layer 3 (a)", "Layer 5 (a)-(d)"]
+cited_for = ["1.6", "3.1", "5.1", "5.2", "5.3", "5.4", "5.5", "5.7", "Downstream consumers"]
 
 [[source]]
 id = "BdFFU"
@@ -111,7 +111,7 @@ licence_class = "operator-local"
 status = "certified"
 accessed = "2026-12-08"
 version_note = "The arXiv version 1307.0227v1 was read and is the numbering cited; the printed volume was not opened. Proposition 2.4 (b) prints the inequality in the direction opposite to its proof; the roadmap states the direction the proof gives."
-cited_for = ["Layer 3 (a)", "Layer 5 (d)(iii)"]
+cited_for = ["3.1", "5.2", "5.3", "5.5", "5.6", "Downstream consumers"]
 
 [[source]]
 id = "BJ"
@@ -129,8 +129,8 @@ sha256 = "8d5975337f4ac88a475929ea6a436ec4a15d08715d5582bc0ba0eb3e07152c52"
 licence_class = "operator-local"
 status = "certified"
 accessed = "2026-12-08"
-version_note = "The arXiv version 1801.08229v4 was read and is the numbering cited; the operator also holds the published text, whose numbering the design compares."
-cited_for = ["Layer 1 (e), (f)", "Layer 3 (a), (b)", "Layer 4 (a)(ii), (b), (c)"]
+version_note = "The arXiv version was read and its numbering is cited; the published text was not compared."
+cited_for = ["1.3", "1.5", "1.6", "1.7", "3.1", "3.2", "4.2", "4.4", "Scope and ownership (§§1.2-1.4, 2.2)"]
 
 [[source]]
 id = "BFJ16"
@@ -148,7 +148,7 @@ licence_class = "operator-local"
 status = "certified"
 accessed = "2026-12-08"
 version_note = "The arXiv version 1201.0187v2 was read and is the numbering cited."
-cited_for = ["Layer 2 (f)", "Layer 3 (a), (b)", "Layer 4 (a)(i), (b)-(d)", "Layer 5 (a)-(d)"]
+cited_for = ["1.7", "2.4", "3.1", "3.2", "4.3", "4.4", "5.1", "5.3", "5.4", "5.5", "5.6", "Scope and ownership (Theorem 3.15)"]
 
 [[source]]
 id = "MN"
@@ -166,8 +166,8 @@ sha256 = "05d51fa465db70c58f4cde401dca493c2c2ab976acf10f991cae45a3552e19fd"
 licence_class = "operator-local"
 status = "certified"
 accessed = "2026-12-08"
-version_note = "The arXiv version 1212.6328v3 was read and is the numbering cited; the operator also holds the published text, whose numbering the design compares."
-cited_for = ["Layer 2 (f)", "Layer 3 (a)", "Layer 4 (c)", "Layer 5 (a)-(c)"]
+version_note = "The arXiv version was read and its numbering is cited; the published text was not compared."
+cited_for = ["Conventions", "2.4", "3.1", "4.4", "5.1", "5.2", "5.3", "5.4", "5.5", "Downstream consumers"]
 
 [[source]]
 id = "ACP"
@@ -187,7 +187,7 @@ licence_class = "open-repository"
 status = "certified"
 accessed = "2026-12-08"
 version_note = "The published text on Numdam was read."
-cited_for = ["Scope: complexes of normal crossings divisors that are not strict (later extension)"]
+cited_for = ["Scope and ownership (complexes of normal crossings divisors that are not strict)"]
 
 [[source]]
 id = "Th"
@@ -197,14 +197,14 @@ year = 2007
 venue = "manuscripta mathematica 123 (2007), no. 4, 381-451"
 doi = "10.1007/s00229-007-0094-2"
 locator_scheme = "theorem"
-locator = "Proposition et Définition 1.3, Remarque 1.4, Propositions 1.5, 1.6, Définition et Proposition 1.7, Remarque 1.8, Propositions 1.9-1.12, Définition 4.1, Définition et Proposition 4.4; for the later extension: §§2-3, Théorème 3.26, Corollaire 3.27, Définition et Proposition 4.6, Proposition 4.7, Théorèmes 4.8, 4.10"
+locator = "Proposition et Définition 1.3, Remarque 1.4, Propositions 1.5, 1.6, Définition et Proposition 1.7, Remarque 1.8, Propositions 1.9-1.12, proof of Théorème 4.10, Définition 4.1, Définition et Proposition 4.4; scope: §§2-3, Théorème 3.26, Corollaire 3.27, Définition et Proposition 4.6, Proposition 4.7, Théorèmes 4.8, 4.10"
 fetched_at = "2026-12-08T03:02:54Z"
 sha256 = "6672b60c8194d0af19c27c49848918516ebae6a971917c3e745fac67046343dd"
 licence_class = "operator-local"
 status = "certified"
 accessed = "2026-12-08"
 version_note = "The published article was read (operator-local copy). Définition et Proposition 4.4 (2) prints that the incidence complex is independent of the total order up to canonical isomorphism; the simplicial set does depend on the order (three components in a chain), and only its geometric realization does not."
-cited_for = ["Layer 1 (a)-(d), (g)", "Layer 2 (a)-(c)", "Layer 5 (a)", "Scope: later extension (toroidal skeleta and homotopy type)"]
+cited_for = ["1.1", "1.2", "1.3", "1.4", "1.7", "2.1", "2.2", "2.5", "5.1", "Scope and ownership (§§2-3, Définition et Proposition 4.6, Proposition 4.7, Théorèmes 3.26, 4.8, 4.10)"]
 
 [[source]]
 id = "EGA1"
@@ -221,7 +221,7 @@ sha256 = "9aba23020217535977e279bdd06a0413f48da703086865ba4c00766c85df4ae6"
 licence_class = "open-repository"
 status = "certified"
 accessed = "2026-12-08"
-cited_for = ["Scope: models of a function field (not here)"]
+cited_for = ["Scope and ownership (models of a function field)"]
 
 [[source]]
 id = "ZS2"
@@ -234,4 +234,20 @@ locator = "Chapter VI, §17"
 licence_class = "none"
 status = "uncertified"
 version_note = "No legal copy; cited by its locator without the text, for scope only. The service's guessed DOI was not kept: it was not checked to name this volume."
-cited_for = ["Scope: models of a function field (not here)"]
+cited_for = ["Scope and ownership (models of a function field)"]
+
+[[source]]
+id = "HS"
+authors = "Irena Swanson, Craig Huneke"
+title = "Integral Closure of Ideals, Rings, and Modules"
+year = 2006
+venue = "London Mathematical Society Lecture Note Series 336, Cambridge University Press"
+locator_scheme = "theorem"
+locator = "Theorem 6.8.3, Proposition 6.8.10, Definition 10.1.1"
+fetched_at = "2026-12-08T05:04:57Z"
+sha256 = "a12705f066aee67648768bc37b58a37c661907dc3918a71974c1441bc551a18b"
+licence_class = "operator-local"
+status = "certified"
+accessed = "2026-12-08"
+version_note = "The online version from the authors' book page, held by the operator, was read and its numbering is cited; it differs from the print in places."
+cited_for = ["3.3"]
