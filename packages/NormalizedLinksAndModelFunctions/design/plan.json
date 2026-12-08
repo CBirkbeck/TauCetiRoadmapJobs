@@ -1,0 +1,1463 @@
+{
+ "roadmap": "NormalizedLinksAndModelFunctions",
+ "title": "Normalized links and model functions",
+ "parent": null,
+ "summary": "The space X^ℶ of centred seminorms of a locally Noetherian scheme (Thuillier's Berkovich space over a trivially valued field), punctured tubes and normalized links with their compactness, slices and invariance under modifications, generic fibres of models over a complete discrete valuation ring as slices, the integral-closure criterion on the punctured tube, density of functions of ideals, flag-ideal PL functions and algebraic model functions, dual complexes and skeleta of strict normal crossings pairs with their retractions, and the limit theorems of Jonsson–Mustaţă, Boucksom–Favre–Jonsson and Boucksom–de Fernex–Favre–Urbinati.",
+ "baseline": {
+  "mathlib": "1b1ccf4b088b32fa3f23f2de1127433254a81e1e",
+  "tauceti": "2fd255d997f47c0b5d834ee416c7015d55444ce5"
+ },
+ "layers": [
+  {
+   "key": "1",
+   "title": "The space of centred seminorms",
+   "targets": [
+    {
+     "id": "1.1",
+     "kind": "definition",
+     "name": "TauCeti.SeminormLeOne",
+     "statement": "M₁(A): seminorms p on a commutative ring A with p ≤ 1, pointwise topology; compact Hausdorff and contravariant (TropicalAndBerkovichArithmetic §§0.7–0.9 for the trivial norm), empty iff A = 0; every point non-archimedean and trivial on k^× for k-algebras; support {p = 0} ⊆ centre {p < 1} primes, the centre being Valuation.centerIdeal; induced absolute value on Frac(A/supp) with completion H(p); restriction from M₁(A_𝔭) is a homeomorphism onto the closed set of points with centre contained in 𝔭.",
+     "hypotheses": [
+      "A a commutative ring"
+     ],
+     "locator": {
+      "source": "Th",
+      "where": "Remarque 1.4 (1), Proposition 1.9 (1)-(2) and proofs"
+     },
+     "prerequisites": [
+      "mathlib:MulRingSeminorm",
+      "mathlib:MulRingSeminorm.ext",
+      "tauceti:Valuation.centerIdeal",
+      "tauceti:Valuation.isPrime_centerIdeal",
+      "tauceti:Valuation.mem_centerIdeal",
+      "roadmap:TropicalAndBerkovichArithmetic §0.1",
+      "roadmap:TropicalAndBerkovichArithmetic §0.3",
+      "roadmap:TropicalAndBerkovichArithmetic §0.15",
+      "roadmap:TropicalAndBerkovichArithmetic §0.7",
+      "roadmap:TropicalAndBerkovichArithmetic §0.8",
+      "roadmap:TropicalAndBerkovichArithmetic §0.9"
+     ],
+     "api": [
+      {
+       "name": "isNonarchimedean",
+       "role": "structure",
+       "statement": "p(a + b) ≤ max(p(a), p(b)) for p ≤ 1"
+      },
+      {
+       "name": "centre_eq_centerIdeal",
+       "role": "compatibility",
+       "statement": "{p < 1} is Valuation.centerIdeal of p viewed as an ℝ≥0-valued valuation with R = K = A"
+      },
+      {
+       "name": "eq_spectrum_trivialNorm",
+       "role": "compatibility",
+       "statement": "for the trivial norm M₁(A) is TropicalAndBerkovichArithmetic §0.1's spectrum with §0.3's topology"
+      }
+     ],
+     "tests": [
+      {
+       "name": "x_r",
+       "kind": "computation",
+       "statement": "on k[u], r^{ord₀} has support 0 and centre (u); σ(0) has |u| = 0"
+      },
+      {
+       "name": "archimedean_excluded",
+       "kind": "non-example",
+       "statement": "|·|_∞ on ℤ is not in M₁(ℤ): |2|_∞ = 2 > 1"
+      }
+     ]
+    },
+    {
+     "id": "1.2",
+     "kind": "definition",
+     "name": "AlgebraicGeometry.Scheme.centredSeminorms",
+     "statement": "X^ℶ = pairs (ζ, p), p a seminorm on 𝒪_{X,ζ} with p ≤ 1 and {p < 1} = 𝔪_ζ, with the final topology of the bijections U^ℶ ≅ M₁(𝒪(U)) over affine opens; V^ℶ → U^ℶ is a closed embedding for affine V ⊆ U; X^ℶ is compact for X quasi-compact and Hausdorff for every locally Noetherian X; for X of finite type over a trivially valued k it is Thuillier's space.",
+     "hypotheses": [
+      "X a locally Noetherian scheme"
+     ],
+     "locator": {
+      "source": "Th",
+      "where": "Proposition et Définition 1.3, Remarque 1.4, Proposition 1.6"
+     },
+     "prerequisites": [
+      "target:1.1",
+      "mathlib:AlgebraicGeometry.IsLocallyNoetherian",
+      "mathlib:AlgebraicGeometry.IsAffineOpen"
+     ],
+     "api": [
+      {
+       "name": "affinePiece_isClosedEmbedding",
+       "role": "structure",
+       "statement": "U^ℶ ↪ X^ℶ closed embedding"
+      },
+      {
+       "name": "compactSpace",
+       "role": "theorem",
+       "statement": "X quasi-compact ⇒ X^ℶ compact"
+      },
+      {
+       "name": "t2Space",
+       "role": "theorem",
+       "statement": "X locally Noetherian ⇒ X^ℶ Hausdorff (via 1.6)"
+      }
+     ],
+     "tests": [
+      {
+       "name": "doubled_origin_hausdorff",
+       "kind": "computation",
+       "statement": "the line with doubled origin has Hausdorff X^ℶ, two discs glued along |u| = 1"
+      },
+      {
+       "name": "infinitely_many_origins",
+       "kind": "non-example",
+       "statement": "the line with infinitely many origins: the pieces are no quasinet at σ(generic point)"
+      }
+     ]
+    },
+    {
+     "id": "1.3",
+     "kind": "theorem",
+     "name": "AlgebraicGeometry.Scheme.centredSeminorms.centre_anticontinuous",
+     "statement": "c is anticontinuous and s continuous, c(x) ∈ {s(x)}‾; every pair ζ ∈ {ξ}‾ is realised; σ(ξ) is the unique point with c = s = ξ, and the σ(ξ) are the points with values in {0, 1}.",
+     "hypotheses": [
+      "X locally Noetherian"
+     ],
+     "locator": {
+      "source": "Th",
+      "where": "Propositions 1.6, 1.9 (1), (3)"
+     },
+     "prerequisites": [
+      "target:1.2",
+      "roadmap:IntegralClosureOfIdealsAndReductionsPartII §7.1"
+     ],
+     "api": [
+      {
+       "name": "exists_centre_support",
+       "role": "existence",
+       "statement": "ζ ∈ {ξ}‾ ⇒ ∃ x, s x = ξ ∧ c x = ζ"
+      }
+     ],
+     "tests": [
+      {
+       "name": "A1_tube",
+       "kind": "computation",
+       "statement": "c⁻¹(0) = {x_r} ∪ {σ(0)} open, c⁻¹(𝔾_m) = {|u| = 1} closed"
+      }
+     ]
+    },
+    {
+     "id": "1.4",
+     "kind": "construction",
+     "name": "AlgebraicGeometry.Scheme.Hom.centredSeminormsMap",
+     "statement": "f : Y → X induces continuous functorial f^ℶ (ζ, p) ↦ (f ζ, p ∘ f^♯_ζ) with c, s equivariant; open immersions: homeomorphism onto c⁻¹(U); closed immersions: homeomorphism onto s⁻¹(Y).",
+     "hypotheses": [
+      "Y, X locally Noetherian"
+     ],
+     "locator": {
+      "source": "Th",
+      "where": "Proposition et Définition 1.3, Propositions 1.5 (2), 1.10 (3)"
+     },
+     "prerequisites": [
+      "target:1.2",
+      "target:1.3",
+      "mathlib:AlgebraicGeometry.Scheme.Hom.stalkMap",
+      "mathlib:AlgebraicGeometry.IsClosedImmersion",
+      "mathlib:AlgebraicGeometry.IsOpenImmersion"
+     ],
+     "api": [
+      {
+       "name": "comp",
+       "role": "functoriality",
+       "statement": "(g ∘ f)^ℶ = g^ℶ ∘ f^ℶ"
+      }
+     ],
+     "tests": [
+      {
+       "name": "square_map",
+       "kind": "computation",
+       "statement": "u ↦ u² maps x_r to x_{r²}"
+      }
+     ]
+    },
+    {
+     "id": "1.5",
+     "kind": "construction",
+     "name": "AlgebraicGeometry.Scheme.centredSeminorms.scaling",
+     "statement": "ℝ_{>0} acts continuously by (ζ, p) ↦ (ζ, p^t), preserving c and s, commuting with f^ℶ, fixing exactly the σ(ξ), free elsewhere.",
+     "hypotheses": [
+      "X locally Noetherian",
+      "t > 0"
+     ],
+     "locator": {
+      "source": "Fa",
+      "where": "(3.1)-(3.5)"
+     },
+     "prerequisites": [
+      "target:1.1",
+      "target:1.2",
+      "target:1.3",
+      "target:1.4",
+      "mathlib:Real.rpow"
+     ],
+     "api": [
+      {
+       "name": "rpow_mem",
+       "role": "construction",
+       "statement": "p^t is a seminorm bounded by 1 with the same centre"
+      }
+     ],
+     "tests": [
+      {
+       "name": "x_r_scaling",
+       "kind": "computation",
+       "statement": "x_r^t = x_{r^t}"
+      },
+      {
+       "name": "archimedean_power",
+       "kind": "non-example",
+       "statement": "|·|_∞^2 on ℤ fails the triangle inequality: 4 > 2"
+      },
+      {
+       "name": "power_homeomorphism",
+       "kind": "compatibility",
+       "statement": "ArakelovGeometryAndAbelianHeightsPartII §7.6 (1) is the action only over a trivially valued field; over ℚ₂ with a = 2 it maps |·| to |·|², |2| = 1/2 to 1/4"
+      }
+     ]
+    },
+    {
+     "id": "1.6",
+     "kind": "theorem",
+     "name": "AlgebraicGeometry.Scheme.centredSeminorms.valIdeal",
+     "statement": "v_x(𝔟) = min over germs at c(x), attained on generators; > 0 iff c(x) ∈ V(𝔟), = ∞ iff s(x) ∈ V(𝔟); additive in products, min in sums; continuous and homogeneous; the v(𝔟) separate points, and for X Noetherian generate the topology.",
+     "hypotheses": [
+      "X locally Noetherian",
+      "𝔟 a coherent ideal"
+     ],
+     "locator": {
+      "source": "BJ",
+      "where": "§1.1.3, (1.1), (1.2)"
+     },
+     "prerequisites": [
+      "target:1.2",
+      "target:1.3",
+      "target:1.4",
+      "target:1.5",
+      "mathlib:AlgebraicGeometry.Scheme.IdealSheafData",
+      "mathlib:Topology.IsInducing"
+     ],
+     "api": [
+      {
+       "name": "val_mul",
+       "role": "law",
+       "statement": "v(𝔟𝔟′) = v(𝔟) + v(𝔟′)"
+      },
+      {
+       "name": "val_sup",
+       "role": "law",
+       "statement": "v(𝔟 + 𝔟′) = min"
+      },
+      {
+       "name": "isInducing_val",
+       "role": "characterisation",
+       "statement": "X Noetherian ⇒ topology induced by the v(𝔟)"
+      }
+     ],
+     "tests": [
+      {
+       "name": "monomial_ideal",
+       "kind": "computation",
+       "statement": "v(u², uw) at (1, 2) is 2"
+      },
+      {
+       "name": "JM_Val",
+       "kind": "compatibility",
+       "statement": "JM's Val_X is s⁻¹(generic point) with the subspace topology (JM Lemma 4.1)"
+      }
+     ]
+    },
+    {
+     "id": "1.7",
+     "kind": "theorem",
+     "name": "AlgebraicGeometry.Scheme.centredSeminorms.toAnalytification",
+     "statement": "i_X : X^ℶ → X^an forgets the centre; maps U^ℶ onto the affinoid domain U^an ∩ {|f_j| ≤ 1}; injective iff X separated; bijective if X proper, and for X of finite type only then (Th Proposition 1.10 (2) as corrected: an infinite disjoint union of points gives a bijection); a homeomorphism for X proper; for X separated the image is the set of points whose Spec H(x) → X extends to Spec H(x)°.",
+     "hypotheses": [
+      "k a field with the trivial absolute value",
+      "X a k-scheme locally of finite type"
+     ],
+     "locator": {
+      "source": "Th",
+      "where": "Proposition 1.10 (1)-(3); (2) as corrected (converse only for X of finite type)"
+     },
+     "prerequisites": [
+      "target:1.6",
+      "roadmap:TropicalAndBerkovichArithmetic §0.22",
+      "roadmap:TropicalAndBerkovichArithmetic §0.19",
+      "mathlib:AlgebraicGeometry.IsSeparated.eq_valuativeCriterion",
+      "mathlib:AlgebraicGeometry.UniversallyClosed.eq_valuativeCriterion",
+      "mathlib:AlgebraicGeometry.IsProper.eq_valuativeCriterion",
+      "target:1.3",
+      "roadmap:TropicalAndBerkovichArithmetic §0.15",
+      "roadmap:EtaleCohomologyFoundations §G.2"
+     ],
+     "api": [
+      {
+       "name": "bijective_iff_isProper",
+       "role": "characterisation",
+       "statement": "valuative description"
+      }
+     ],
+     "tests": [
+      {
+       "name": "A1_disc",
+       "kind": "computation",
+       "statement": "for 𝔸¹ the image is the closed disc |u| ≤ 1"
+      },
+      {
+       "name": "P1_onto",
+       "kind": "computation",
+       "statement": "for ℙ¹ every point has a centre; e^{deg} is centred at ∞"
+      },
+      {
+       "name": "disjoint_points",
+       "kind": "non-example",
+       "statement": "X = ⊔_ℕ Spec k: i_X is a bijection (a homeomorphism of discrete spaces), X is not quasi-compact, not proper"
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "key": "2",
+   "title": "Tubes, punctured tubes and normalized links",
+   "targets": [
+    {
+     "id": "2.1",
+     "kind": "definition",
+     "name": "AlgebraicGeometry.Scheme.puncturedTube",
+     "statement": "Tube c⁻¹(Z) and punctured tube T(X, Z) = c⁻¹(Z) ∖ s⁻¹(Z): open, scaling-stable, local on a neighbourhood of Z, locally {all |f_i| < 1, some |f_i| > 0}; empty for Z = ∅ or Z = X; restriction along A → Â (I-adic) is a homeomorphism of tubes and punctured tubes.",
+     "hypotheses": [
+      "X locally Noetherian",
+      "Z ⊆ X closed"
+     ],
+     "locator": {
+      "source": "Th",
+      "where": "Proposition 1.5, Définition et Proposition 1.7, Remarque 1.8, proof of Proposition et Définition 1.3"
+     },
+     "prerequisites": [
+      "target:1.3",
+      "target:1.6",
+      "mathlib:AdicCompletion"
+     ],
+     "api": [
+      {
+       "name": "tube_completion_homeomorph",
+       "role": "comparison",
+       "statement": "tube of V(I) in (Spec A)^ℶ ≅ tube of V(IÂ) in (Spec Â)^ℶ"
+      }
+     ],
+     "tests": [
+      {
+       "name": "A1_interval",
+       "kind": "computation",
+       "statement": "T(𝔸¹, 0) = {x_r}"
+      },
+      {
+       "name": "completion_extension",
+       "kind": "computation",
+       "statement": "x_r extends to k[[u]] by r^{ord}; σ(generic) is outside the tube"
+      }
+     ]
+    },
+    {
+     "id": "2.2",
+     "kind": "theorem",
+     "name": "AlgebraicGeometry.Scheme.puncturedTube.homeomorph_of_isProper",
+     "statement": "If f : X′ → X is proper and an isomorphism over X ∖ Z, f^ℶ restricts to a scaling-equivariant homeomorphism T(X′, f⁻¹Z) ≅ T(X, Z) preserving values of pulled-back ideals; points of X^ℶ are valuative points (ξ, V, Spec V → X extending the canonical Spec κ(ξ) → X), for X Noetherian those of AdicCoefficientsAndComparisonsPartII §PA.1.3 (pointed schemes are qcqs).",
+     "hypotheses": [
+      "X, X′ locally Noetherian",
+      "f proper, iso over X ∖ Z"
+     ],
+     "locator": {
+      "source": "Th",
+      "where": "Proposition 1.11"
+     },
+     "prerequisites": [
+      "target:2.1",
+      "target:1.6",
+      "mathlib:AlgebraicGeometry.IsSeparated.eq_valuativeCriterion",
+      "mathlib:AlgebraicGeometry.UniversallyClosed.eq_valuativeCriterion",
+      "roadmap:AdicCoefficientsAndComparisonsPartII §PA.1.3"
+     ],
+     "api": [
+      {
+       "name": "valuativeDescription",
+       "role": "characterisation",
+       "statement": "points of X^ℶ ↔ (ξ, real valuation ring V of κ(ξ), Spec V → X)"
+      }
+     ],
+     "tests": [
+      {
+       "name": "blowup_origin",
+       "kind": "computation",
+       "statement": "monomial point (1, √2) ↔ chart point with values (1, √2 − 1)"
+      },
+      {
+       "name": "properness_needed",
+       "kind": "non-example",
+       "statement": "𝔸² ∖ {(1,0)} → 𝔸² misses points of T(𝔸², {w = 0}) centred at (1, 0)"
+      },
+      {
+       "name": "extension_needed",
+       "kind": "non-example",
+       "statement": "Spec k[u]_(u) → 𝔸¹ by u ↦ u² sends the generic point to ξ without extending Spec κ(ξ) → 𝔸¹; it gives x_{r²} a second time"
+      }
+     ]
+    },
+    {
+     "id": "2.3",
+     "kind": "theorem",
+     "name": "AlgebraicGeometry.Scheme.normalizedLink.homeomorph_slice",
+     "statement": "NL(X, Z) = T(X, Z)/ℝ_{>0}: open quotient; for V(𝔞) = Z the closed slice {v(𝔞) = 1} maps homeomorphically onto NL; NL Hausdorff, compact for X Noetherian; ratios descend; partial slices by a function t vanishing on Z; the specialization has image Z ∩ (X∖Z)‾; functorial and invariant under 2.2.",
+     "hypotheses": [
+      "X locally Noetherian (compactness: Noetherian)",
+      "Z ⊆ X closed",
+      "𝔞 coherent with V(𝔞) = Z"
+     ],
+     "locator": {
+      "source": "Fa",
+      "where": "(3.4), (3.6), Lemma (3.11), Example (3.14), (3.15)"
+     },
+     "prerequisites": [
+      "target:1.5",
+      "target:1.6",
+      "target:2.1",
+      "target:2.2"
+     ],
+     "api": [
+      {
+       "name": "compactSpace",
+       "role": "theorem",
+       "statement": "X Noetherian ⇒ NL(X, Z) compact"
+      },
+      {
+       "name": "specialization_range",
+       "role": "characterisation",
+       "statement": "image of the centre map = Z ∩ (X ∖ Z)‾"
+      }
+     ],
+     "tests": [
+      {
+       "name": "A1_point",
+       "kind": "computation",
+       "statement": "NL(𝔸¹, 0) is a point; slices by (u), (u²) are x_{1/e}, x_{e^{-1/2}}"
+      },
+      {
+       "name": "two_slices_A2",
+       "kind": "computation",
+       "statement": "(2,1) in the 𝔪-slice ↦ (1, 1/2) in the (u, w²)-slice"
+      },
+      {
+       "name": "not_nowhere_dense",
+       "kind": "non-example",
+       "statement": "Spec k[u,w]/(uw), Z = V(u): specialization image is the origin only"
+      }
+     ]
+    },
+    {
+     "id": "2.4",
+     "kind": "theorem",
+     "name": "AlgebraicGeometry.Scheme.genericFibre",
+     "statement": "For a flat locally Noetherian R-scheme 𝒳, 𝒳̂_η = slice of T(𝒳, 𝒳_k) by ϖ, ≅ NL(𝒳, 𝒳_k), red = c anticontinuous onto 𝒳_k; for an R-model of X, 𝒳̂_η → X^an injective with image the points extending to 𝒳, homeomorphism onto X^an for 𝒳 proper, empty for 𝒳_k = ∅; functorial for morphisms of models.",
+     "hypotheses": [
+      "R a complete discrete valuation ring, |ϖ| = e⁻¹",
+      "X normal integral separated of finite type over K",
+      "𝒳 an R-model"
+     ],
+     "locator": {
+      "source": "MN",
+      "where": "(1.9.1), (2.2.1), (2.2.2)"
+     },
+     "prerequisites": [
+      "target:2.3",
+      "target:2.2",
+      "roadmap:TropicalAndBerkovichArithmetic §0.22",
+      "roadmap:TropicalAndBerkovichArithmetic §0.15",
+      "mathlib:IsDiscreteValuationRing",
+      "mathlib:AlgebraicGeometry.IsProper.eq_valuativeCriterion"
+     ],
+     "api": [
+      {
+       "name": "toAnalytification_injective",
+       "role": "comparison",
+       "statement": "separated model ⇒ injective"
+      },
+      {
+       "name": "homeomorph_of_isProper",
+       "role": "comparison",
+       "statement": "proper model ⇒ 𝒳̂_η ≅ X^an"
+      }
+     ],
+     "tests": [
+      {
+       "name": "disc",
+       "kind": "computation",
+       "statement": "Spec R[x]: closed unit disc; Gauss point = x_E"
+      },
+      {
+       "name": "annulus",
+       "kind": "computation",
+       "statement": "Spec R[x,y]/(xy − ϖ): annulus e⁻¹ ≤ |x| ≤ 1"
+      },
+      {
+       "name": "empty_special_fibre",
+       "kind": "degenerate",
+       "statement": "the model X itself gives ∅"
+      },
+      {
+       "name": "equal_characteristic",
+       "kind": "compatibility",
+       "statement": "R = k[[t]]: partial slice |t| = r is the generic fibre for |t| = r (Fa (4.8), (4.11))"
+      }
+     ]
+    },
+    {
+     "id": "2.5",
+     "kind": "theorem",
+     "name": "AlgebraicGeometry.Scheme.normalizedLink.atClosedPoint",
+     "statement": "Link at infinity: for X proper over trivially valued k and U = X ∖ Z, i_X maps T(X, Z) homeomorphically onto U^an ∖ i_U(U^ℶ). Closed points: NL(X, {ζ}) ≅ semivaluations ν of 𝒪_{X,ζ} with ν(𝔪) = 1, and ≅ the same for the completion.",
+     "hypotheses": [
+      "link at infinity: X proper over a trivially valued field",
+      "closed points: X locally Noetherian, ζ closed"
+     ],
+     "locator": {
+      "source": "dF",
+      "where": "Lemma 2.6, Propositions 2.9, 3.1"
+     },
+     "prerequisites": [
+      "target:1.7",
+      "target:2.1",
+      "target:2.3"
+     ],
+     "api": [
+      {
+       "name": "linkAtInfinity",
+       "role": "comparison",
+       "statement": "T(X, Z) ≅ U^an ∖ U^ℶ depends only on U"
+      }
+     ],
+     "tests": [
+      {
+       "name": "P1_infinity",
+       "kind": "computation",
+       "statement": "T(ℙ¹, ∞) = {e^{t·deg}}; the sign e^{−t·deg} is excluded"
+      },
+      {
+       "name": "BFJ08_tube",
+       "kind": "compatibility",
+       "statement": "BFJ08's V̂ = T(X, 0) ∪ {σ(0)}, V the 𝔪-slice"
+      }
+     ]
+    },
+    {
+     "id": "2.6",
+     "kind": "construction",
+     "name": "AlgebraicGeometry.Scheme.zariskiRiemannToNormalizedLink",
+     "statement": "de Felipe's map π : RZ(X, x) → NL(X, x) through the height-one coarsening chain is continuous and surjective and sends height-one rings to their classes.",
+     "hypotheses": [
+      "k algebraically closed",
+      "X integral separated of finite type over k, dim X > 0",
+      "x a closed point"
+     ],
+     "locator": {
+      "source": "dF",
+      "where": "§2.3, Proposition 2.12, Lemma 2.13"
+     },
+     "prerequisites": [
+      "target:2.3",
+      "target:2.5",
+      "roadmap:AdicCoefficientsAndComparisonsPartII §PA.1.7",
+      "roadmap:LocalFieldsRamificationPartII §5.1",
+      "roadmap:LocalFieldsRamificationPartII §5.2",
+      "mathlib:LocalSubring.exists_le_valuationSubring",
+      "mathlib:AlgebraicGeometry.Scheme.Hom.normalization",
+      "tauceti:AlgebraicGeometry.Scheme.IdealSheafData.blowup"
+     ],
+     "api": [],
+     "tests": [
+      {
+       "name": "lexicographic",
+       "kind": "computation",
+       "statement": "ν(u) = (1,0), ν(w) = (0,1): j = 2 and π(ν) = ord_w on 𝒪/(u), infinite on u"
+      },
+      {
+       "name": "height_one",
+       "kind": "computation",
+       "statement": "monomial (1, √2): j = 1, π(ν) its class"
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "key": "3",
+   "title": "Divisorial points, functions of ideals and integral closure",
+   "targets": [
+    {
+     "id": "3.1",
+     "kind": "definition",
+     "name": "AlgebraicGeometry.Scheme.centredSeminorms.IsDivisorial",
+     "statement": "Divisorial points (support generic, v = c·ord_E for a prime divisor E on an integral Y proper birational over the component, Y normal at the generic point of E; Y may be taken normal when the component is Nagata); BJ's X^div (trivial points and rational multiples); x_E = ord_E/N_E for components of a model's special fibre; x_E divisorial; X^div = trivial points ∪ rational divisorial points for X proper; divisorial ⇒ divisorial valuation ring with respect to 𝒪_{X,ζ} (ICP2 §12.7) for X integral of finite type over a field.",
+     "hypotheses": [
+      "X locally Noetherian; X^div: X proper over a field; x_E: 𝒳 an R-model"
+     ],
+     "locator": {
+      "source": "JM",
+      "where": "§1.3, Remark 3.9"
+     },
+     "prerequisites": [
+      "target:1.6",
+      "target:2.4",
+      "roadmap:IntegralClosureOfIdealsAndReductionsPartII §8.1",
+      "roadmap:IntegralClosureOfIdealsAndReductionsPartII §12.7",
+      "roadmap:SchemeAndStackFoundations §4.12",
+      "mathlib:IsDiscreteValuationRing",
+      "tauceti:TauCeti.AlgebraicGeometry.IsNormalScheme",
+      "roadmap:SchemeAndStackFoundations §0.20",
+      "roadmap:SchemeAndStackFoundations §0.21",
+      "tauceti:TauCeti.AlgebraicGeometry.isFinite_fromNormalization_of_isJapanese"
+     ],
+     "api": [
+      {
+       "name": "x_E_unique",
+       "role": "characterisation",
+       "statement": "x_E is the unique point of 𝒳̂_η with red = ξ_E, v = ord_E/N_E"
+      }
+     ],
+     "tests": [
+      {
+       "name": "order_at_origin",
+       "kind": "computation",
+       "statement": "ord at the origin of 𝔸² = ord_E, residue trdeg 1"
+      },
+      {
+       "name": "irrational_monomial",
+       "kind": "non-example",
+       "statement": "(1, √2) and transcendental arcs are not divisorial"
+      },
+      {
+       "name": "multiplicity_two",
+       "kind": "computation",
+       "statement": "blown-up node: N_E = 2, x_E = midpoint; ord_E would give v(ϖ) = 2"
+      },
+      {
+       "name": "normal_only_at_E",
+       "kind": "non-example",
+       "statement": "A one-dimensional Noetherian local domain with non-finite normalization Ā, Y = Spec A[t], η = V(πt − 1): 𝒪_{Y,η} = F[t]_{(t − 1/π)} is a DVR and exp(−ord_η) = Mon(η, 1) is divisorial with Y itself; no normal Y′ is proper birational over Y (its sections would be Ā[t], not finite)"
+      }
+     ]
+    },
+    {
+     "id": "3.2",
+     "kind": "theorem",
+     "name": "AlgebraicGeometry.Scheme.centredSeminorms.logAbsIdeal",
+     "statement": "log|𝔟| continuous, homogeneous, additive/max laws; finite on T(X, Z) when V(𝔟) ⊆ Z; vertical (fractional) ideals of models give continuous real functions on 𝒳̂_η; the vertical blow-up (normalization of the blow-up) is a model on which 𝔞·𝒪 = 𝒪(D) and log|𝔞| = φ_D.",
+     "hypotheses": [
+      "X locally Noetherian; vertical: 𝒳 an R-model"
+     ],
+     "locator": {
+      "source": "BFJ16",
+      "where": "§1.1, (2.1)"
+     },
+     "prerequisites": [
+      "target:1.6",
+      "target:2.2",
+      "target:2.4",
+      "mathlib:AlgebraicGeometry.Scheme.Hom.normalization",
+      "tauceti:AlgebraicGeometry.Scheme.IdealSheafData.blowup",
+      "tauceti:AlgebraicGeometry.Scheme.IdealSheafData.isEffectiveCartier_comap_blowupToBase",
+      "tauceti:AlgebraicGeometry.Scheme.IdealSheafData.isProper_blowupToBase",
+      "roadmap:SchemeAndStackFoundations §0.21"
+     ],
+     "api": [
+      {
+       "name": "verticalBlowup_isModel",
+       "role": "construction",
+       "statement": "normalized blow-up of a vertical ideal is a model with 𝔞·𝒪 invertible"
+      }
+     ],
+     "tests": [
+      {
+       "name": "disc_ideal",
+       "kind": "computation",
+       "statement": "log|(x, ϖ)| = max(log|x|, −1) on the disc; −1 at x_E"
+      },
+      {
+       "name": "special_fibre",
+       "kind": "computation",
+       "statement": "log|ϖ⁻¹𝒪| = 1 = φ_{𝒳_k}"
+      }
+     ]
+    },
+    {
+     "id": "3.3",
+     "kind": "theorem",
+     "name": "AlgebraicGeometry.Scheme.mem_integralClosure_iff_puncturedTube",
+     "statement": "For Z nowhere dense and V(I) ⊆ Z: J(U) ⊆ (I(U))‾ on every affine U iff v(J) ≥ v(I) on T(X, Z); equal closures iff log|I| = log|J| when also V(J) ⊆ Z; for Z quasi-compact finitely many Rees points suffice.",
+     "hypotheses": [
+      "X locally Noetherian",
+      "Z closed nowhere dense",
+      "I, J coherent, V(I) ⊆ Z"
+     ],
+     "locator": {
+      "source": "HS",
+      "where": "Theorem 6.8.3, Definition 10.1.1 (ring form, transported to the punctured tube)"
+     },
+     "prerequisites": [
+      "target:1.6",
+      "target:2.1",
+      "roadmap:IntegralClosureOfIdealsAndReductionsPartII §5.1",
+      "roadmap:IntegralClosureOfIdealsAndReductionsPartII §5.2",
+      "roadmap:IntegralClosureOfIdealsAndReductionsPartII §7.3",
+      "roadmap:IntegralClosureOfIdealsAndReductionsPartII §7.4",
+      "roadmap:IntegralClosureOfIdealsAndReductionsPartII §12.1",
+      "roadmap:IntegralClosureOfIdealsAndReductionsPartII §12.2"
+     ],
+     "api": [
+      {
+       "name": "reesPoints_suffice",
+       "role": "characterisation",
+       "statement": "testing the Rees valuations of the I(U) suffices"
+      }
+     ],
+     "tests": [
+      {
+       "name": "uw_in_closure",
+       "kind": "computation",
+       "statement": "uw ∈ (u², w²)‾ and u ∉: v(u) = 1 < 2 at (1,1)"
+      },
+      {
+       "name": "nowhere_dense_needed",
+       "kind": "non-example",
+       "statement": "Spec k[u,w]/(uw), Z = V(u), I = (u), J = (w): condition holds on T, w ∉ Ī"
+      },
+      {
+       "name": "empty_Z",
+       "kind": "degenerate",
+       "statement": "Z = ∅ forces I = 𝒪"
+      },
+      {
+       "name": "quasi_compact_needed",
+       "kind": "non-example",
+       "statement": "X = ⊔_ℕ 𝔸², Z the origins: J = 𝒪 on a plane missed by a finite F and I elsewhere agrees with I on F, 1 ∉ 𝔪"
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "key": "4",
+   "title": "Piecewise linear functions and model functions",
+   "targets": [
+    {
+     "id": "4.1",
+     "kind": "theorem",
+     "name": "AlgebraicGeometry.Scheme.normalizedLink.dense_span_logAbsIdeal",
+     "statement": "On the compact slice S_𝔞 of T(X, Z), the ℚ-span of log|𝔟| with V(𝔟) ⊆ Z is a ℚ-vector sublattice containing ℚ and separating points, hence dense in C(S_𝔞, ℝ).",
+     "hypotheses": [
+      "X Noetherian",
+      "Z closed",
+      "V(𝔞) = Z"
+     ],
+     "locator": {
+      "source": "BFJ08",
+      "where": "Proposition 1.15 and proof"
+     },
+     "prerequisites": [
+      "target:1.6",
+      "target:2.3",
+      "mathlib:ContinuousMap.sublattice_closure_eq_top",
+      "mathlib:Set.SeparatesPointsStrongly"
+     ],
+     "api": [
+      {
+       "name": "max_mem",
+       "role": "structure",
+       "statement": "max(log|𝔟| − log|𝔠|, log|𝔟′| − log|𝔠′|) = log|𝔟𝔠′ + 𝔟′𝔠| − log|𝔠𝔠′|"
+      }
+     ],
+     "tests": [
+      {
+       "name": "A1",
+       "kind": "degenerate",
+       "statement": "S_(u) on 𝔸¹ is a point, span = ℚ"
+      },
+      {
+       "name": "A2",
+       "kind": "computation",
+       "statement": "log|(u)| = −a on the 𝔪-slice"
+      },
+      {
+       "name": "cosupport_needed",
+       "kind": "non-example",
+       "statement": "log|(w)| = −∞ at the point with support w = 0"
+      }
+     ]
+    },
+    {
+     "id": "4.2",
+     "kind": "theorem",
+     "name": "AlgebraicGeometry.Scheme.centredSeminorms.dense_PL",
+     "statement": "Flag ideals (decreasing ℤ-families of coherent ideals, 𝒪 for λ ≪ 0, 0 for λ ≫ 0), φ_𝔞 = max(log|𝔞_λ| + λ), product and sum laws; PL(X) = ℚ-span is a sublattice with ℚ-constants, ℚ_{>0}-scaling stable, separating, dense in C(X^ℶ, ℝ).",
+     "hypotheses": [
+      "X a Noetherian scheme"
+     ],
+     "locator": {
+      "source": "BJ",
+      "where": "§2.1, (2.3)-(2.6), Definition 2.1, Theorem 2.2, Lemma 2.3"
+     },
+     "prerequisites": [
+      "target:1.5",
+      "target:1.6",
+      "target:4.1",
+      "mathlib:ContinuousMap.sublattice_closure_eq_top"
+     ],
+     "api": [
+      {
+       "name": "phi_mul",
+       "role": "law",
+       "statement": "φ_{𝔞𝔞′} = φ_𝔞 + φ_{𝔞′}"
+      },
+      {
+       "name": "phi_add",
+       "role": "law",
+       "statement": "φ_{𝔞+𝔞′} = max"
+      }
+     ],
+     "tests": [
+      {
+       "name": "example_2_5",
+       "kind": "computation",
+       "statement": "𝔟 + (ϖ) gives max(log|𝔟|, −1)"
+      },
+      {
+       "name": "constant_one",
+       "kind": "computation",
+       "statement": "𝔞_λ = 𝒪 (λ ≤ 1), 0 (λ > 1) gives 1"
+      },
+      {
+       "name": "scaling",
+       "kind": "computation",
+       "statement": "t·max(log|𝔟|, −1) = max(log|𝔟|, −t)"
+      }
+     ]
+    },
+    {
+     "id": "4.3",
+     "kind": "theorem",
+     "name": "AlgebraicGeometry.Scheme.dense_modelFunctions",
+     "statement": "For X normal integral proper over K: proper models exist and are directed; φ_D determined by values at x_E, effective iff ≥ 0; 𝒟(X) a max-stable ℚ-space with ℚ, separating, dense in C(X^an, ℝ), any residue characteristic; for X projective and a projective model the group of log|𝔞| is 𝒟(X)_ℤ; ev is a homeomorphism onto its image; 𝒟(X) lies in TropicalAndBerkovichArithmetic §6.1's model functions.",
+     "hypotheses": [
+      "R a complete DVR, any residue characteristic",
+      "X normal integral proper over K"
+     ],
+     "locator": {
+      "source": "BFJ16",
+      "where": "Proposition 2.2, Corollaries 2.3, 2.5, Lemma 1.4"
+     },
+     "prerequisites": [
+      "target:2.4",
+      "target:3.1",
+      "target:3.2",
+      "target:4.1",
+      "roadmap:SchemeAndStackFoundations §4.12",
+      "roadmap:SchemeAndStackFoundations §0.21",
+      "roadmap:TropicalAndBerkovichArithmetic §6.1",
+      "mathlib:ContinuousMap.sublattice_closure_eq_top",
+      "mathlib:AlgebraicGeometry.Scheme.Hom.normalization",
+      "roadmap:EtaleCohomologyFoundations §G.2"
+     ],
+     "api": [
+      {
+       "name": "phi_eq_ord_div_mult",
+       "role": "evaluation",
+       "statement": "φ_D(x_E) = ord_E(D)/N_E"
+      },
+      {
+       "name": "ev_isEmbedding",
+       "role": "theorem",
+       "statement": "X^an → lim Div₀(𝒳)^*_ℝ is a homeomorphism onto its image"
+      }
+     ],
+     "tests": [
+      {
+       "name": "special_fibre_one",
+       "kind": "computation",
+       "statement": "φ_{𝒳_k} = 1; at the blown-up node 0 + 0 + 2·1/2 = 1"
+      },
+      {
+       "name": "max_needs_blowup",
+       "kind": "computation",
+       "statement": "on ℙ¹_R, log|(x, ϖ)| is φ_{−E} only after blowing up"
+      }
+     ]
+    },
+    {
+     "id": "4.4",
+     "kind": "theorem",
+     "name": "AlgebraicGeometry.Scheme.dense_divisorialPoints",
+     "statement": "Over R (any residue characteristic): divisorial points x_E dense in X^an for X normal integral separated of finite type over K. Over a trivially valued field: X^div dense in X^an for X proper, equal in dimension zero.",
+     "hypotheses": [
+      "R a complete DVR; X normal integral separated finite type over K",
+      "or X proper over a field"
+     ],
+     "locator": {
+      "source": "MN",
+      "where": "Proposition 2.4.12"
+     },
+     "prerequisites": [
+      "target:1.5",
+      "target:1.7",
+      "target:2.4",
+      "target:3.1",
+      "target:4.3",
+      "roadmap:ArakelovGeometryAndAbelianHeightsPartII §2.4",
+      "roadmap:EtaleCohomologyFoundations §G.2",
+      "roadmap:IntegralClosureOfIdealsAndReductionsPartII §8.1",
+      "roadmap:IntegralClosureOfIdealsAndReductionsPartII §11.2",
+      "roadmap:IntegralClosureOfIdealsAndReductionsPartII §12.7",
+      "roadmap:SchemeAndStackFoundations §0.21"
+     ],
+     "api": [
+      {
+       "name": "BJ_Theorem_2_14",
+       "role": "compatibility",
+       "statement": "BJ Theorem 2.14 for projective varieties over an algebraically closed field"
+      }
+     ],
+     "tests": [
+      {
+       "name": "point",
+       "kind": "degenerate",
+       "statement": "X = Spec K: X^an is the divisorial point of Spec R"
+      },
+      {
+       "name": "P1",
+       "kind": "computation",
+       "statement": "t·ord_p (t ∈ ℚ_{>0}) and the trivial point are dense in ℙ^{1,an}; σ(p) = lim t·ord_p"
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "key": "5",
+   "title": "Dual complexes, skeleta, retractions and limit theorems",
+   "targets": [
+    {
+     "id": "5.1",
+     "kind": "definition",
+     "name": "AlgebraicGeometry.SNCData.coneComplex",
+     "statement": "Incidence complex Δ(D) (order-dependent simplicial set, as corrected), order-independent realization |Δ(D)| with points (η, w); cone complex Σ(Y, D) in the sense of ConeComplexesAndSubdivisions §1.1 with cells the stratum points and components; slicing function Σ w_i; empty iff Supp D is; simplicial complex on the i with D_i ≠ ∅ when all nonempty D_J are irreducible.",
+     "hypotheses": [
+      "Y Noetherian, regular along Supp D",
+      "D a strict normal crossings divisor (SchemeAndStackFoundations §4.17)"
+     ],
+     "locator": {
+      "source": "Th",
+      "where": "Définition et Proposition 4.4 (1), (3); (2) as corrected"
+     },
+     "prerequisites": [
+      "roadmap:SchemeAndStackFoundations §4.17",
+      "roadmap:ConeComplexesAndSubdivisions §1.1",
+      "roadmap:ConeComplexesAndSubdivisions §1.2",
+      "roadmap:ConeComplexesAndSubdivisions §1.3",
+      "mathlib:SSet",
+      "mathlib:SimplexCategory"
+     ],
+     "api": [
+      {
+       "name": "realization_eq",
+       "role": "characterisation",
+       "statement": "|Δ(D)| independent of the order"
+      },
+      {
+       "name": "isConeComplex",
+       "role": "structure",
+       "statement": "every face comes from exactly one cell"
+      }
+     ],
+     "tests": [
+      {
+       "name": "order_dependence",
+       "kind": "non-example",
+       "statement": "chain of three components: orders 1<2<3 and 2<1<3 give non-isomorphic simplicial sets"
+      },
+      {
+       "name": "two_points",
+       "kind": "computation",
+       "statement": "two curves meeting twice: a circle, two quadrants sharing both rays"
+      },
+      {
+       "name": "dual_graph",
+       "kind": "compatibility",
+       "statement": "StableReduction §1.4's dual graph for SNC curves"
+      },
+      {
+       "name": "logCY_dual_complex",
+       "kind": "compatibility",
+       "statement": "for D strict relative to k on a smooth variety, |Δ(D)| and |Σ(Y, D)| are LogCalabiYauPairs §3.1's 𝒟(D) and Σ(D); the triangle in ℙ² gives the boundary of a triangle"
+      }
+     ]
+    },
+    {
+     "id": "5.2",
+     "kind": "construction",
+     "name": "AlgebraicGeometry.SNCData.monomialPoint",
+     "statement": "Mon : |Σ(Y, D)| → Y^ℶ via LocalUniformization §1.2's val_{z,α}; well defined, continuous, injective, equivariant, homeomorphism onto Sk(Y, D) (inverse read off the centre and the v(D_i), no hypothesis on the components of Y); centres and values; slices ≅ |Δ(D)|; divisorial (3.1, normality only at E) iff rational up to scaling, with no finiteness of normalization.",
+     "hypotheses": [
+      "Y Noetherian, regular along Supp D",
+      "D strict normal crossings"
+     ],
+     "locator": {
+      "source": "JM",
+      "where": "Proposition 3.1, Lemma 4.5, Remarks 3.8, 3.9"
+     },
+     "prerequisites": [
+      "target:1.5",
+      "target:1.6",
+      "target:3.1",
+      "target:5.1",
+      "roadmap:LocalUniformization §1.1",
+      "roadmap:LocalUniformization §1.2",
+      "roadmap:LocalUniformization §2.2",
+      "roadmap:LocalUniformization §2.5",
+      "roadmap:ConeComplexesAndSubdivisions §1.2",
+      "roadmap:ConeComplexesAndSubdivisions §1.3"
+     ],
+     "api": [
+      {
+       "name": "val_monomial",
+       "role": "evaluation",
+       "statement": "v(𝒪(−Σ b_i D_i)) = Σ b_i α_i"
+      },
+      {
+       "name": "isDivisorial_iff",
+       "role": "characterisation",
+       "statement": "divisorial iff α ∈ ℝ_{>0}·ℚ^r"
+      }
+     ],
+     "tests": [
+      {
+       "name": "weights_one_sqrt2",
+       "kind": "computation",
+       "statement": "Mon(1, √2): v(u + w) = 1"
+      },
+      {
+       "name": "zero_weight",
+       "kind": "non-example",
+       "statement": "at α = (1, 0), v(u + w) = 0, not 1"
+      },
+      {
+       "name": "Mon_1_2",
+       "kind": "computation",
+       "statement": "Mon(1, 2) = ord_{E′} after two blow-ups"
+      },
+      {
+       "name": "logCY_monomial",
+       "kind": "compatibility",
+       "statement": "Mon(η, α) at integral positive weights is LogCalabiYauPairs §3.2's v_{c,α}: weights (2, 1) on V(uw) give v(u + w) = 1"
+      }
+     ]
+    },
+    {
+     "id": "5.3",
+     "kind": "construction",
+     "name": "AlgebraicGeometry.SNCData.retraction",
+     "statement": "ρ_{Y,D} : W(Y, D) → Sk(Y, D) continuous equivariant retraction with v_{ρ(x)}(D_i) = v_x(D_i), v_{ρ(x)}(𝔟) ≤ v_x(𝔟) with equality on divisors supported on D, compatibility with morphisms of pairs, inclusion of skeleta under proper log modifications.",
+     "hypotheses": [
+      "Y Noetherian, regular along Supp D",
+      "D strict normal crossings",
+      "distinct irreducible components of Y disjoint (e.g. Y normal or regular)"
+     ],
+     "locator": {
+      "source": "MN",
+      "where": "(3.1.5), Propositions 3.1.6, 3.1.7"
+     },
+     "prerequisites": [
+      "target:1.3",
+      "target:1.6",
+      "target:2.2",
+      "target:5.2",
+      "roadmap:LocalUniformization §1.1",
+      "roadmap:LocalUniformization §1.2"
+     ],
+     "api": [
+      {
+       "name": "val_retraction_le",
+       "role": "inequality",
+       "statement": "v_{ρ(x)} ≤ v_x on 𝒪_{Y,c(x)}"
+      },
+      {
+       "name": "retraction_comp",
+       "role": "functoriality",
+       "statement": "ρ_{Y,D} ∘ h^ℶ ∘ ρ_{Y′,D′} = ρ_{Y,D} ∘ h^ℶ"
+      }
+     ],
+     "tests": [
+      {
+       "name": "w_minus_u",
+       "kind": "computation",
+       "statement": "x = monomial (1,2) in (u, w − u): ρ(x) = ord₀, 1 < 2 on w − u"
+      },
+      {
+       "name": "BdFFU_sign",
+       "kind": "non-example",
+       "statement": "the printed ≥ of BdFFU Proposition 2.4 (b) gives 1 ≥ 2, false"
+      },
+      {
+       "name": "components_meet",
+       "kind": "non-example",
+       "statement": "Y = Spec k[u, w]/(uw), D = V(u − 1): x_t, y_t → σ(O) with ρ(x_t) = σ(η₁), ρ(y_t) = σ(η₂); no continuous retraction"
+      }
+     ]
+    },
+    {
+     "id": "5.4",
+     "kind": "theorem",
+     "name": "AlgebraicGeometry.SNCData.retraction_eq_sources",
+     "statement": "JM's QM(Y, D), r_{Y,D}; MN's Sk(𝒳), ρ_𝒳 for sncd-models (any residue characteristic); BFJ16's ev_𝒳, Δ_𝒳, emb_𝒳 (unique), p_𝒳 for SNC models are 5.2–5.3; quasi-monomial valuations lie in some QM(Y, D) (principalize the coordinate divisor times the non-isomorphism locus, then 5.3 and the minimality of LocalUniformization §1.2; JM Remark 3.3's extension of coordinates fails).",
+     "hypotheses": [
+      "JM: X separated regular connected Noetherian excellent ℚ-scheme",
+      "MN: X connected regular separated of finite type over K, sncd-model",
+      "BFJ16: X normal projective over K (regular, having a regular model; BFJ16 takes X smooth), SNC model"
+     ],
+     "locator": {
+      "source": "BFJ16",
+      "where": "Theorem 3.1, Definition 3.4, Lemma 3.5, Propositions 3.6, 3.12"
+     },
+     "prerequisites": [
+      "target:1.6",
+      "target:2.2",
+      "target:2.4",
+      "target:3.1",
+      "target:4.3",
+      "target:5.2",
+      "target:5.3",
+      "roadmap:LocalUniformization §1.2",
+      "roadmap:LocalUniformization §6.3",
+      "roadmap:ResolutionOfSingularitiesCharacteristicZero §7.7"
+     ],
+     "api": [
+      {
+       "name": "emb_unique",
+       "role": "characterisation",
+       "statement": "emb_𝒳 is the unique continuous section with the centre condition"
+      }
+     ],
+     "tests": [
+      {
+       "name": "QM_empty",
+       "kind": "degenerate",
+       "statement": "QM(X, ∅) = {trivial}"
+      },
+      {
+       "name": "annulus_retraction",
+       "kind": "computation",
+       "statement": "p_𝒳 sends |x| = e^{−a} at the node to (a, 1 − a)"
+      },
+      {
+       "name": "not_SNC",
+       "kind": "non-example",
+       "statement": "two components meeting twice: ev identifies two edges, Sk does not"
+      },
+      {
+       "name": "coordinates_do_not_extend",
+       "kind": "non-example",
+       "statement": "Bl_0 𝔸²_ℚ, chart (u, w′), y = (u + w′, w′), v = val_{y,(1,√2)}: E = {y₁ = y₂} ⊄ V(y₁y₂), so no log-smooth pair extends the coordinates; blowing up p gives v = Mon(1, √2 − 1), and v = val_{(u,w′),(1,√2)} ∈ QM(Y₀, E + L)"
+      }
+     ]
+    },
+    {
+     "id": "5.5",
+     "kind": "theorem",
+     "name": "AlgebraicGeometry.Scheme.exists_logResolution",
+     "statement": "Log resolutions of (X, 𝔞) exist, are directed, projective ones cofinal (quasi-excellent ℚ-schemes); blowing up a stratum closure is a star subdivision at the barycentre with a_E = Σ a_i and unchanged skeleton; blowing up all strata (deepest first) gives the barycentric subdivision and a simple log resolution; simple ones cofinal.",
+     "hypotheses": [
+      "X Noetherian quasi-excellent ℚ-scheme (existence)",
+      "Z closed, X ∖ Z regular and dense",
+      "V(𝔞) = Z"
+     ],
+     "locator": {
+      "source": "MN",
+      "where": "Proposition 3.1.9"
+     },
+     "prerequisites": [
+      "target:2.2",
+      "target:5.1",
+      "target:5.2",
+      "target:5.3",
+      "roadmap:ResolutionOfSingularitiesCharacteristicZero §7.5",
+      "roadmap:ResolutionOfSingularitiesCharacteristicZero §7.7",
+      "roadmap:SchemeAndStackFoundations §0.21",
+      "roadmap:SchemeAndStackFoundations §4.11",
+      "roadmap:SchemeAndStackFoundations §4.12",
+      "roadmap:SchemeAndStackFoundations §4.17",
+      "roadmap:LocalUniformization §2.2",
+      "roadmap:ConeComplexesAndSubdivisions §3.3",
+      "roadmap:ConeComplexesAndSubdivisions §5.1",
+      "tauceti:AlgebraicGeometry.Scheme.IdealSheafData.blowup",
+      "tauceti:AlgebraicGeometry.Scheme.IdealSheafData.isProper_blowupToBase"
+     ],
+     "api": [
+      {
+       "name": "stratumBlowup_isStarSubdivision",
+       "role": "structure",
+       "statement": "cone complex of the blow-up = star subdivision at the barycentre"
+      }
+     ],
+     "tests": [
+      {
+       "name": "non_stratum_blowup",
+       "kind": "computation",
+       "statement": "blowing up E ∩ (strict transform of w = 0) adds E′ and grows the skeleton"
+      },
+      {
+       "name": "circle_barycentric",
+       "kind": "computation",
+       "statement": "two curves meeting twice: barycentric subdivision, 4 vertices and 4 edges"
+      },
+      {
+       "name": "density_needed",
+       "kind": "non-example",
+       "statement": "Z = X, 𝔞 = 0: no log resolution"
+      }
+     ]
+    },
+    {
+     "id": "5.6",
+     "kind": "theorem",
+     "name": "AlgebraicGeometry.Scheme.puncturedTube.homeomorph_limit",
+     "statement": "For X Noetherian quasi-excellent ℚ-scheme, X ∖ Z regular dense, V(𝔞) = Z: ρ_π retractions of T(X, Z) onto Sk_π, compatible; T(X, Z) ≅ lim Sk_π and S_𝔞 ≅ lim |Δ(D_π)|; ρ_π → id; skeleta and divisorial points dense; v(𝔟) concave piecewise linear on cells; instances BFJ08 Theorem 1.13 and Proposition 1.14, BdFFU Theorem 2.3, BFJ16 Corollaries 3.2, 3.9.",
+     "hypotheses": [
+      "X Noetherian quasi-excellent ℚ-scheme",
+      "Z closed, X ∖ Z regular and dense",
+      "V(𝔞) = Z"
+     ],
+     "locator": {
+      "source": "BdFFU",
+      "where": "Theorem 2.3, Proposition 2.4 (b) as corrected"
+     },
+     "prerequisites": [
+      "target:1.6",
+      "target:2.1",
+      "target:2.2",
+      "target:2.3",
+      "target:2.4",
+      "target:4.3",
+      "target:5.1",
+      "target:5.2",
+      "target:5.3",
+      "target:5.4",
+      "target:5.5",
+      "roadmap:ResolutionOfSingularitiesCharacteristicZero §7.5",
+      "roadmap:ResolutionOfSingularitiesCharacteristicZero §7.7"
+     ],
+     "api": [
+      {
+       "name": "retraction_tendsto_id",
+       "role": "theorem",
+       "statement": "ρ_π → id pointwise"
+      },
+      {
+       "name": "BFJ08_PA",
+       "role": "compatibility",
+       "statement": "BFJ08 Proposition 1.14: the group generated by log|𝔟|, 𝔟 𝔪-primary, is the group of the g ∘ ρ_π, g affine on each face of |Δ(D_π)| with value ord_E(D)/ord_E(𝔪) at each vertex E for an exceptional ℤ-divisor D: the colimit of exceptional ℤ-divisors"
+      }
+     ],
+     "tests": [
+      {
+       "name": "A2_segments",
+       "kind": "computation",
+       "statement": "𝔸² at 0: vertex ord_E, then segment ord_E – ord_{E′}; (1, √2) approximated along its continued fraction"
+      },
+      {
+       "name": "retraction_decreases",
+       "kind": "computation",
+       "statement": "ρ_π(1, √2) = ord_E with ord_E(w) = 1 ≤ √2"
+      },
+      {
+       "name": "curve",
+       "kind": "degenerate",
+       "statement": "regular curve, closed point: identity resolutions, one-point slice"
+      }
+     ]
+    },
+    {
+     "id": "5.7",
+     "kind": "theorem",
+     "name": "AlgebraicGeometry.Scheme.valuationSpace.homeomorph_limit",
+     "statement": "Log-smooth pairs over X are directed; Val_X ≅ lim QM(Y, D); quasi-monomial valuations dense, and every v is approximated by r_{Y,D}(v) for log-smooth pairs with π(Supp D) ⊆ {c(v)}‾ (as corrected: JM's 'adapted to v' is defined only for quasi-monomial v); divisorial valuations dense in QM(Y, D) for D ≠ ∅ and in Val_X for dim X ≥ 1 (as corrected: not for dim X = 0).",
+     "hypotheses": [
+      "X separated regular connected Noetherian excellent ℚ-scheme"
+     ],
+     "locator": {
+      "source": "JM",
+      "where": "Theorem 4.9; Corollary 4.10 (with its proof) and Remark 4.11 as corrected"
+     },
+     "prerequisites": [
+      "target:1.5",
+      "target:1.6",
+      "target:5.2",
+      "target:5.3",
+      "target:5.4",
+      "target:5.5",
+      "roadmap:ResolutionOfSingularitiesCharacteristicZero §7.5",
+      "roadmap:ResolutionOfSingularitiesCharacteristicZero §7.7"
+     ],
+     "api": [
+      {
+       "name": "dense_divisorial",
+       "role": "theorem",
+       "statement": "dim X ≥ 1 ⇒ divisorial valuations dense in Val_X"
+      }
+     ],
+     "tests": [
+      {
+       "name": "Spec_Q",
+       "kind": "non-example",
+       "statement": "X = Spec ℚ: Val_X = {trivial}, no divisorial valuation"
+      },
+      {
+       "name": "affine_line",
+       "kind": "computation",
+       "statement": "X = 𝔸¹_ℚ: QM(𝔸¹, D) is a star of rays at the points of D"
+      },
+      {
+       "name": "arc_valuation_no_adapted_pair",
+       "kind": "non-example",
+       "statement": "𝔸²_ℚ, arc valuation f ↦ ord_s f(s, γ(s)), γ transcendental: value group ℤ, residue field ℚ, 1 + 0 < 2, not quasi-monomial, in no QM(Y, D); the pairs from log resolutions of ∏(𝔞_j + 𝔪ⁿ) lie over the origin and their retractions converge to it"
+      }
+     ]
+    }
+   ]
+  }
+ ],
+ "suppliers": [
+  {
+   "roadmap": "TropicalAndBerkovichArithmetic",
+   "sections": [
+    "§0.1",
+    "§0.3",
+    "§0.7",
+    "§0.8",
+    "§0.9",
+    "§0.15",
+    "§0.19",
+    "§0.22"
+   ],
+   "what": "Berkovich spectrum, topology, compactness, pull-back, completed residue fields, affinoid domains, analytification over trivially and nontrivially valued fields (comparison only: §0.23, §§6.1, 6.4)"
+  },
+  {
+   "roadmap": "IntegralClosureOfIdealsAndReductionsPartII",
+   "sections": [
+    "§5.1",
+    "§5.2",
+    "§7.1",
+    "§7.3",
+    "§7.4",
+    "§8.1",
+    "§11.2",
+    "§12.1",
+    "§12.2",
+    "§12.7"
+   ],
+   "what": "persistence, localization, discrete valuation rings with given centre, valuative criterion, values on closures, dimension formula, analytic unramifiedness of Nagata local domains, Rees and divisorial valuations"
+  },
+  {
+   "roadmap": "LocalUniformization",
+   "sections": [
+    "§1.1",
+    "§1.2",
+    "§2.2",
+    "§2.5",
+    "§6.3"
+   ],
+   "what": "expansions with unit coefficients, monomial valuations of regular local rings in every residue characteristic, monoidal transforms, quasi-monomial valuations"
+  },
+  {
+   "roadmap": "ConeComplexesAndSubdivisions",
+   "sections": [
+    "§1.1",
+    "§1.2",
+    "§1.3",
+    "§3.3",
+    "§5.1"
+   ],
+   "what": "cone complexes, supports, slicing functions, star and barycentric subdivisions"
+  },
+  {
+   "roadmap": "SchemeAndStackFoundations",
+   "sections": [
+    "§0.20",
+    "§0.21",
+    "§4.11",
+    "§4.12",
+    "§4.17"
+   ],
+   "what": "Nagata and excellent schemes and finite normalization, modifications, domination by admissible blow-ups and Chow's lemma, strict normal crossings divisors (a Check: §0.22)"
+  },
+  {
+   "roadmap": "ResolutionOfSingularitiesCharacteristicZero",
+   "sections": [
+    "§7.5",
+    "§7.7"
+   ],
+   "what": "strong resolution and principalization of Noetherian quasi-excellent ℚ-schemes"
+  },
+  {
+   "roadmap": "ArakelovGeometryAndAbelianHeightsPartII",
+   "sections": [
+    "§2.4"
+   ],
+   "what": "density of divisorial points over a trivially valued field (comparison only: §7.6 (1))"
+  },
+  {
+   "roadmap": "AdicCoefficientsAndComparisonsPartII",
+   "sections": [
+    "§PA.1.3",
+    "§PA.1.7"
+   ],
+   "what": "valuative points; valuation rings with a centre"
+  },
+  {
+   "roadmap": "LocalFieldsRamificationPartII",
+   "sections": [
+    "§5.1",
+    "§5.2"
+   ],
+   "what": "composite valuations and coarsening chains"
+  },
+  {
+   "roadmap": "EtaleCohomologyFoundations",
+   "sections": [
+    "§G.2"
+   ],
+   "what": "Nagata compactification"
+  }
+ ],
+ "consumers": [
+  {
+   "roadmap": "ToroidalSemistableReduction",
+   "what": "dual complexes of strict normal crossings divisors on excellent schemes and skeleta of models with retractions (Layer 5, 2.4)"
+  },
+  {
+   "roadmap": "NormalizedLinksAndModelFunctionsPartII",
+   "what": "toroidal skeleta, homotopy types, non-strict complexes, surfaces and general-pair comparisons"
+  },
+  {
+   "roadmap": "ToroidalEmbeddings",
+   "what": "the Berkovich side of toroidal embeddings through the Part II"
+  }
+ ],
+ "gaps": []
+}

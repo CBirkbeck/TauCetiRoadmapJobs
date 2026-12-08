@@ -10,7 +10,7 @@ venue = "Transactions of the American Mathematical Society 370 (2018), no. 11, 7
 doi = "10.1090/tran/7209"
 arxiv = "1412.4676v2"
 locator_scheme = "theorem"
-locator = "2.1, 2.2, 2.5, 2.17, 2.21-2.23, 2.26-2.28, 3.1-3.6, 3.10, 3.11, 3.14, 3.15, 3.18, 4.6-4.8, 4.11, Proposition 4.21, Proposition 5.7, proof of Theorem 6.4"
+locator = "2.1, 2.2, 2.5, 2.17, 2.21-2.23, 2.26-2.28, 3.1-3.6, 3.10, 3.11, 3.13, 3.14, 3.15, 3.18, 4.6-4.8, 4.11, Proposition 4.21, Proposition 5.7, proof of Theorem 6.4; §§4-10 (scope only)"
 url = "https://doi.org/10.1090/tran/7209"
 fetched_at = "2026-12-08T03:01:54Z"
 sha256 = "621d6f607e3a6240e867b57d310e620dcc9d97afa3d8c6a396df8a20ddd094b1"
@@ -18,7 +18,7 @@ licence_class = "operator-local"
 status = "certified"
 accessed = "2026-12-08"
 version_note = "The arXiv version 1412.4676v2 was read; its paragraph numbering (n.m) is the one cited. The printed journal text was not opened."
-cited_for = ["Layer 1 (b), (e)", "Layer 2 (a), (b), (d), (g)", "Part II scope: Remark 3.18"]
+cited_for = ["1.2", "1.5", "1.6", "2.1", "2.2", "2.3", "2.4", "Scope and ownership (Remark (3.18), §§4-10)"]
 
 [[source]]
 id = "BBT"
@@ -37,18 +37,18 @@ licence_class = "operator-local"
 status = "certified"
 accessed = "2026-12-08"
 version_note = "The arXiv version 1201.4227v3 was read and is the numbering cited."
-cited_for = ["Layer 2 (a)-(c)"]
+cited_for = ["2.1", "2.2", "2.5", "Scope and ownership (Theorem 2.4.8)"]
 
 [[source]]
 id = "dF"
 authors = "Ana Belén de Felipe"
 title = "Topology of spaces of valuations and geometry of singularities"
 year = 2019
-venue = "Transactions of the American Mathematical Society (volume not confirmed from an opened copy)"
+venue = "Transactions of the American Mathematical Society 371 (2019), no. 5, 3593-3626"
 doi = "10.1090/tran/7441"
 arxiv = "1711.03909v1"
 locator_scheme = "theorem"
-locator = "§§2.1-2.3, Definition 2.4, Lemmas 2.5-2.8, Propositions 2.9, 2.12, 3.1, 5.1; Theorem B (scope only)"
+locator = "§§2.1-2.3, Definition 2.4, Lemmas 2.5-2.8, 2.13, Propositions 2.9, 2.12, 3.1, 5.1; Theorem B (scope only)"
 url = "https://doi.org/10.1090/tran/7441"
 fetched_at = "2026-12-08T03:01:59Z"
 sha256 = "7c6dfa861ee57fcf2159975df1fa9fa28abe2d9cf71cf4e4796229009626c664"
@@ -56,7 +56,7 @@ licence_class = "operator-local"
 status = "certified"
 accessed = "2026-12-08"
 version_note = "The arXiv version 1711.03909v1 was read and is the numbering cited; the printed text was not opened."
-cited_for = ["Layer 1 (a)", "Layer 2 (d), (h)"]
+cited_for = ["1.2", "1.3", "1.7", "2.3", "2.5", "2.6", "Scope and ownership (Proposition 5.1, Theorem B)"]
 
 [[source]]
 id = "BFJ08"
@@ -66,15 +66,15 @@ year = 2008
 venue = "Publications of the Research Institute for Mathematical Sciences 44 (2008), no. 2, 449-494"
 arxiv = "math/0702487v2"
 locator_scheme = "theorem"
-locator = "Setting, §§1.1-1.7, Definitions 1.3, 1.7, 1.12, Remark 1.4, Lemma 1.6, Propositions 1.11, 1.14, 1.15, Theorem 1.13"
+locator = "Setting, §§1.1-1.7, Definitions 1.3, 1.7, 1.12, Remark 1.4, Lemmas 1.6, 1.10, Propositions 1.11, 1.14, 1.15, Theorem 1.13"
 url = "https://arxiv.org/abs/math/0702487v2"
 fetched_at = "2026-12-08T03:02:06Z"
 sha256 = "ed10edf37ef2a9e8feab63e03fba83f283325ea7e0b6568b3eb5af12777dcf3a"
 licence_class = "operator-local"
 status = "certified"
 accessed = "2026-12-08"
-version_note = "The arXiv version math/0702487v2 was read and is the numbering cited; the operator also holds the published text, whose numbering the design compares."
-cited_for = ["Layer 3 (a)", "Layer 4 (a)(iii), (b)", "Layer 5 (a), (d)(ii)"]
+version_note = "The arXiv version was read and its numbering is cited; the published text was not compared."
+cited_for = ["2.5", "3.1", "4.1", "5.1", "5.2", "5.3", "5.5", "5.6"]
 
 [[source]]
 id = "JM"
@@ -85,15 +85,15 @@ venue = "Annales de l'Institut Fourier 62 (2012), no. 6, 2145-2209"
 doi = "10.5802/aif.2746"
 arxiv = "1011.3699v3"
 locator_scheme = "theorem"
-locator = "§1.2 with (1.1), §1.3, Definition 3.2, §3.1, Remarks 3.8, 3.9, §4.2, §4.3, Lemmas 4.1, 4.5-4.7, Corollary 4.8, Theorem 4.9, Corollary 4.10, Remark 4.11"
+locator = "§1.2 with (1.1), §1.3, §3.1, Proposition 3.1, Definition 3.2, Remarks 3.3, 3.4, Definition 3.5, Remarks 3.8, 3.9, §4.2, §4.3, Lemmas 4.1, 4.5-4.7, Corollary 4.8, Theorem 4.9, Corollary 4.10 with its proof, Remark 4.11; §§5-7 (scope only)"
 url = "https://arxiv.org/abs/1011.3699v3"
 fetched_at = "2026-12-08T03:02:13Z"
 sha256 = "178c42377426fd9160366b6b48093a48b41a9fa33d9ee813818f8d2553c7bf38"
 licence_class = "operator-local"
 status = "certified"
 accessed = "2026-12-08"
-version_note = "The arXiv version 1011.3699v3 was read; the filing reports the same numbering in the journal's open copy for §4.3 and Remarks 3.9, 4.11."
-cited_for = ["Layer 1 (f)", "Layer 3 (a)", "Layer 5 (a)-(d)"]
+version_note = "The arXiv version 1011.3699v3 was read; the filing reports the same numbering in the journal's open copy for §4.3 and Remarks 3.9, 4.11. Remark 3.3 chooses a divisor restricting to the given one on W and containing the exceptional locus, which is impossible when that locus meets W outside the given divisor; the roadmap proves the statement of Remark 3.4 by principalization instead. Corollary 4.10 asks for a pair adapted to v, which Definition 3.5 defines only for quasi-monomial v; its proof gives the pair over the closure of the centre without adaptedness, the form the roadmap states. Remark 4.11 needs dim X >= 1."
+cited_for = ["1.6", "3.1", "5.1", "5.2", "5.3", "5.4", "5.5", "5.7", "Downstream consumers"]
 
 [[source]]
 id = "BdFFU"
@@ -103,7 +103,7 @@ year = 2015
 venue = "Recent advances in algebraic geometry, London Mathematical Society Lecture Note Series 417 (2015), 29-51"
 arxiv = "1307.0227v1"
 locator_scheme = "theorem"
-locator = "§§2.1-2.3, Definitions 2.1, 2.2, Theorem 2.3, Proposition 2.4"
+locator = "§§2.1-2.3, Definitions 2.1, 2.2, Theorem 2.3, Proposition 2.4; §§3-5 (scope only)"
 url = "https://arxiv.org/abs/1307.0227v1"
 fetched_at = "2026-12-08T03:02:15Z"
 sha256 = "066ba2c3792a01ac1e0edbc202e4b9efe4c6ed3e0aa0181868ffb194173bb7eb"
@@ -111,7 +111,7 @@ licence_class = "operator-local"
 status = "certified"
 accessed = "2026-12-08"
 version_note = "The arXiv version 1307.0227v1 was read and is the numbering cited; the printed volume was not opened. Proposition 2.4 (b) prints the inequality in the direction opposite to its proof; the roadmap states the direction the proof gives."
-cited_for = ["Layer 3 (a)", "Layer 5 (d)(iii)"]
+cited_for = ["3.1", "5.2", "5.3", "5.5", "5.6", "Downstream consumers"]
 
 [[source]]
 id = "BJ"
@@ -122,15 +122,15 @@ venue = "Annales de la Faculté des Sciences de Toulouse, Mathématiques (6) 31 
 doi = "10.5802/afst.1705"
 arxiv = "1801.08229v4"
 locator_scheme = "theorem"
-locator = "Notation and conventions, §§1.1.1-1.1.5 with (1.1)-(1.3), §2.1 with (2.1)-(2.6), Definition 2.1, Theorem 2.2, Lemma 2.3, Theorem 2.14, proof of Lemma 2.15"
+locator = "Notation and conventions, §§1.1.1-1.1.5 with (1.1)-(1.3), §2.1 with (2.1)-(2.6), Definition 2.1, Theorem 2.2, Lemma 2.3, Example 2.5, Theorem 2.14, proof of Lemma 2.15; §§1.2-1.4, 2.2, 3-4 (scope only)"
 url = "https://arxiv.org/abs/1801.08229v4"
 fetched_at = "2026-12-08T03:02:19Z"
 sha256 = "8d5975337f4ac88a475929ea6a436ec4a15d08715d5582bc0ba0eb3e07152c52"
 licence_class = "operator-local"
 status = "certified"
 accessed = "2026-12-08"
-version_note = "The arXiv version 1801.08229v4 was read and is the numbering cited; the operator also holds the published text, whose numbering the design compares."
-cited_for = ["Layer 1 (e), (f)", "Layer 3 (a), (b)", "Layer 4 (a)(ii), (b), (c)"]
+version_note = "The arXiv version was read and its numbering is cited; the published text was not compared."
+cited_for = ["1.3", "1.5", "1.6", "1.7", "3.1", "3.2", "4.2", "4.4", "Scope and ownership (§§1.2-1.4, 2.2)"]
 
 [[source]]
 id = "BFJ16"
@@ -140,7 +140,7 @@ year = 2016
 venue = "Journal of Algebraic Geometry 25 (2016), 77-139"
 arxiv = "1201.0187v2"
 locator_scheme = "theorem"
-locator = "§1.1, Definition 1.1, §§2.3-2.5 with (2.1), Definition 2.1, Proposition 2.2, Corollaries 2.3-2.5, §3.1, Theorem 3.1, Corollary 3.2, Definition 3.4, Lemma 3.5, Proposition 3.6, Corollary 3.9, Proposition 3.12; Theorem 3.15 (scope only)"
+locator = "§1.1, Definition 1.1, Lemma 1.4, §§2.1, 2.3-2.5 with (2.1), Definition 2.1, Proposition 2.2, Corollaries 2.3-2.5, §§3.1, 3.2, Theorem 3.1, Corollary 3.2, Remark 3.3, Definition 3.4, Lemma 3.5, Proposition 3.6, Corollary 3.9, Proposition 3.12; Theorem 3.15, §§4-8 (scope only)"
 url = "https://arxiv.org/abs/1201.0187v2"
 fetched_at = "2026-12-08T03:02:21Z"
 sha256 = "8b684713055b9147de0d3379ad925c58f031bafe10a77e769a2791cdaa128270"
@@ -148,7 +148,7 @@ licence_class = "operator-local"
 status = "certified"
 accessed = "2026-12-08"
 version_note = "The arXiv version 1201.0187v2 was read and is the numbering cited."
-cited_for = ["Layer 2 (f)", "Layer 3 (a), (b)", "Layer 4 (a)(i), (b)-(d)", "Layer 5 (a)-(d)"]
+cited_for = ["1.7", "2.4", "3.1", "3.2", "4.3", "4.4", "5.1", "5.3", "5.4", "5.5", "5.6", "Scope and ownership (Theorem 3.15)"]
 
 [[source]]
 id = "MN"
@@ -159,15 +159,15 @@ venue = "Algebraic Geometry 2 (2015), no. 3, 365-404"
 doi = "10.14231/AG-2015-016"
 arxiv = "1212.6328v3"
 locator_scheme = "theorem"
-locator = "(1.9.1), (2.2.1), (2.2.2), (2.2.5), (2.4.1), (2.4.2), Lemma 2.4.4, Proposition 2.4.6, (2.4.8)-(2.4.10), Proposition 2.4.12, (3.1.2)-(3.1.5), Propositions 3.1.4, 3.1.6, 3.1.7"
+locator = "(1.9.1), (2.2.1), (2.2.2), (2.2.5), (2.4.1), (2.4.2), Lemma 2.4.4, Proposition 2.4.6, (2.4.8)-(2.4.10), Propositions 2.4.11, 2.4.12, (3.1.2)-(3.1.5), Propositions 3.1.4, 3.1.6, 3.1.7, 3.1.9; §§4-6 (scope only)"
 url = "https://arxiv.org/abs/1212.6328v3"
 fetched_at = "2026-12-08T03:02:24Z"
 sha256 = "05d51fa465db70c58f4cde401dca493c2c2ab976acf10f991cae45a3552e19fd"
 licence_class = "operator-local"
 status = "certified"
 accessed = "2026-12-08"
-version_note = "The arXiv version 1212.6328v3 was read and is the numbering cited; the operator also holds the published text, whose numbering the design compares."
-cited_for = ["Layer 2 (f)", "Layer 3 (a)", "Layer 4 (c)", "Layer 5 (a)-(c)"]
+version_note = "The arXiv version was read and its numbering is cited; the published text was not compared."
+cited_for = ["Conventions", "2.4", "3.1", "4.4", "5.1", "5.2", "5.3", "5.4", "5.5", "Downstream consumers"]
 
 [[source]]
 id = "ACP"
@@ -187,7 +187,7 @@ licence_class = "open-repository"
 status = "certified"
 accessed = "2026-12-08"
 version_note = "The published text on Numdam was read."
-cited_for = ["Scope: complexes of normal crossings divisors that are not strict (later extension)"]
+cited_for = ["Scope and ownership (complexes of normal crossings divisors that are not strict)"]
 
 [[source]]
 id = "Th"
@@ -197,14 +197,14 @@ year = 2007
 venue = "manuscripta mathematica 123 (2007), no. 4, 381-451"
 doi = "10.1007/s00229-007-0094-2"
 locator_scheme = "theorem"
-locator = "Proposition et Définition 1.3, Remarque 1.4, Propositions 1.5, 1.6, Définition et Proposition 1.7, Remarque 1.8, Propositions 1.9-1.12, Définition 4.1, Définition et Proposition 4.4; for the later extension: §§2-3, Théorème 3.26, Corollaire 3.27, Définition et Proposition 4.6, Proposition 4.7, Théorèmes 4.8, 4.10"
+locator = "Proposition et Définition 1.3, Remarque 1.4, Propositions 1.5, 1.6, Définition et Proposition 1.7, Remarque 1.8, Propositions 1.9-1.12, proof of Théorème 4.10, Définition 4.1, Définition et Proposition 4.4; scope: §§2-3, Théorème 3.26, Corollaire 3.27, Définition et Proposition 4.6, Proposition 4.7, Théorèmes 4.8, 4.10"
 fetched_at = "2026-12-08T03:02:54Z"
 sha256 = "6672b60c8194d0af19c27c49848918516ebae6a971917c3e745fac67046343dd"
 licence_class = "operator-local"
 status = "certified"
 accessed = "2026-12-08"
-version_note = "The published article was read (operator-local copy). Définition et Proposition 4.4 (2) prints that the incidence complex is independent of the total order up to canonical isomorphism; the simplicial set does depend on the order (three components in a chain), and only its geometric realization does not."
-cited_for = ["Layer 1 (a)-(d), (g)", "Layer 2 (a)-(c)", "Layer 5 (a)", "Scope: later extension (toroidal skeleta and homotopy type)"]
+version_note = "The published article was read (operator-local copy). Définition et Proposition 4.4 (2) prints that the incidence complex is independent of the total order up to canonical isomorphism; the simplicial set does depend on the order (three components in a chain), and only its geometric realization does not. Proposition 1.10 (2) asserts that i_X is an isomorphism onto X^an exactly when a locally algebraic X is proper; the converse fails for an infinite disjoint union of points, and the roadmap states it for X of finite type, the case to which the cited valuative criterion of properness applies."
+cited_for = ["1.1", "1.2", "1.3", "1.4", "1.7", "2.1", "2.2", "2.5", "5.1", "Scope and ownership (§§2-3, Définition et Proposition 4.6, Proposition 4.7, Théorèmes 3.26, 4.8, 4.10)"]
 
 [[source]]
 id = "EGA1"
@@ -221,7 +221,7 @@ sha256 = "9aba23020217535977e279bdd06a0413f48da703086865ba4c00766c85df4ae6"
 licence_class = "open-repository"
 status = "certified"
 accessed = "2026-12-08"
-cited_for = ["Scope: models of a function field (not here)"]
+cited_for = ["Scope and ownership (models of a function field)"]
 
 [[source]]
 id = "ZS2"
@@ -234,4 +234,20 @@ locator = "Chapter VI, §17"
 licence_class = "none"
 status = "uncertified"
 version_note = "No legal copy; cited by its locator without the text, for scope only. The service's guessed DOI was not kept: it was not checked to name this volume."
-cited_for = ["Scope: models of a function field (not here)"]
+cited_for = ["Scope and ownership (models of a function field)"]
+
+[[source]]
+id = "HS"
+authors = "Irena Swanson, Craig Huneke"
+title = "Integral Closure of Ideals, Rings, and Modules"
+year = 2006
+venue = "London Mathematical Society Lecture Note Series 336, Cambridge University Press"
+locator_scheme = "theorem"
+locator = "Theorem 6.8.3, Proposition 6.8.10, Definition 10.1.1"
+fetched_at = "2026-12-08T05:04:57Z"
+sha256 = "a12705f066aee67648768bc37b58a37c661907dc3918a71974c1441bc551a18b"
+licence_class = "operator-local"
+status = "certified"
+accessed = "2026-12-08"
+version_note = "The online version from the authors' book page, held by the operator, was read and its numbering is cited; it differs from the print in places."
+cited_for = ["3.3"]
