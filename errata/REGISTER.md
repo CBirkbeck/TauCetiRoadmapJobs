@@ -2,7 +2,7 @@
 
 Reviewers, red-team passes and errata jobs record every mistake they find in a source while checking a roadmap's locators: misprints (slips whose intended meaning is clear), errors (a false statement or proof step) and gaps (a step the source does not justify), each with the roadmap, the board pull request or errata job and the head that reported it. Collected by the board sync from the `## Source issues` sections of review, red-team and errata comments; the data is in `errata/source-issues.json`.
 
-15012 mistakes recorded on the board: 8426 misprints, 3968 errors, 2111 gaps, 507 unparsed bullets.
+15013 mistakes recorded on the board: 8426 misprints, 3968 errors, 2112 gaps, 507 unparsed bullets.
 Errata jobs have read the cited sources of 60 roadmaps; in those of 2 they found no mistake.
 The explorer's register (to 2026-10-21) holds 15335 more, kept in `errata/explorer/`: 1525 awaiting review, 13582 confirmed, 228 rejected.
 
@@ -637,6 +637,10 @@ The explorer's register (to 2026-10-21) holds 15335 more, kept in `errata/explor
 ## ABLB
 
 - **Gap** at Proposition 3.3.5, printed page 35: the source says the source derives the Fredholm property of Gelfand rings by citing And21 Theorem 5.50 for the Banach uniform completion; it should be supply the argument for the structure induced from ℚ_{p,■} without sheafiness, since And21 §5 assumes a sheafy pair and the solid Huber structure; affects the proof. Found by RationalAnalyticPrismatization (#2065 at 60f0a62, 2026-10-26, claude fable).
+
+## abramovich-quek2024
+
+- **Gap** at Example 2.10, printed p. 10: the source says the weighted blow-up of affine `n`-space with any positive weights is the multi-weighted blow-up along `(x_i^{ℓ/w_i})` with `b = gcd(w)` on the one exceptional ray; it should be restricted to `n ≥ 2`, since for `n = 1` there is no exceptional ray and the root stack needs the generalized form of Remark 2.9; affects a stated result. Found by WeightedBlowUps (#27457 at dbe230f, 2026-12-08, claude fable).
 
 ## abramovich-rojas1998
 
