@@ -1,0 +1,26 @@
+{
+ "review": {
+  "status": "accepted",
+  "reviewer": "independent-review-PRREVIEW-FiniteFlatGroupsAndIntegralPadicHodgeTheory~19",
+  "head": "608f067cb2b2c698e8a4caf36a29c1e4f5bfbb2c",
+  "pr": 4687,
+  "folder": "FiniteFlatGroupsAndIntegralPadicHodgeTheory",
+  "date": "2026-12-08",
+  "findings": 0,
+  "blocking": 0,
+  "corrections": 2,
+  "format_notes": 0,
+  "notes": "review of the change against main: 32 changed lines since 0a7d567. The earlier correction (ModularCurves 0.10 missing from three summaries and five citations) is repaired. Checked: every changed citation against ModularCurves 0.10, 0.2, 0.3 and its label table at this head; the one sampled target in changed text (admissible-global-models) against Mazur 1977 I section 1, pp. 43-47, and the dyadic amalgam against II section 17, pp. 130-131; adversarial table with computed values; merge base vs head (no layer, heading or Lean declaration changed); elaboration of Suggested.lean (exit 0, 7 sorry warnings); depcheck 0 problems; automatic checks all passed. Two small corrections: Layer R07.6 Dependencies and R07.1.6 Needs omit 0.10; untouched R07.6.7 Needs line names no ModularCurves section.",
+  "text": "6ce9862e3d30a8d1",
+  "carried": {
+   "from": "608f067cb2b2c698e8a4caf36a29c1e4f5bfbb2c",
+   "head": "3b31ce5026063e18951bfcee1f3f3e01d91d15d2",
+   "findings": 1,
+   "lines": 4,
+   "folders": [
+    "FiniteFlatGroupsAndIntegralPadicHodgeTheory"
+   ],
+   "corrections": true
+  }
+ }
+}
