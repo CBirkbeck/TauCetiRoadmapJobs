@@ -1,0 +1,16 @@
+{
+ "review": {
+  "status": "accepted",
+  "reviewer": "independent-review-PRREVIEW-NormalFormOfSmoothMaps~5",
+  "head": "5b065599754c441584bcf6906e087b610992f1c1",
+  "pr": 4640,
+  "folder": "NormalFormOfSmoothMaps",
+  "date": "2026-12-08",
+  "findings": 0,
+  "blocking": 0,
+  "corrections": 2,
+  "format_notes": 1,
+  "notes": "Full review. Previous finding R01 and corrections C01-C03 repaired. Every statement, Check and route recomputed (adversarial table, 17 rows); 22 Diez-Rudolph and 3 Gloeckner locators read at the text; about 90 library names resolved at the pins; 8 cross-roadmap citations resolved on main; dependency check 0 problems; Suggested.lean elaborates with sorry warnings only (79); elaborated types of all 103 declarations compared with the README; one-tactic probe closes 2 of 79 sorried theorems (C01); downstream probe of the submersion and immersion bridge elaborates. One automatic check (choice in coreEquiv) set aside as a false positive. AMR, MO, La, Ch, Ku, MS, Sm not read.",
+  "text": "0e15d7a404da1d1f"
+ }
+}
