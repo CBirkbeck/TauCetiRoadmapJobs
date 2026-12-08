@@ -195,10 +195,16 @@ Prove:
   coherent ideal (LocalUniformization §3.2); if the successive centres miss U and
   its inverse images, the composite is U-admissible. Applied componentwise, the same holds for regular
   Noetherian X with ideals nonzero on every component.
-- *Blow-ups through a modification* (Abramovich–Temkin 2019, Lemma 2.1.9). If X is integral and the
-  blow-up `Bl_I X → X` factors through a proper birational morphism `Z → X`, then `Bl_I X → Z` is the blow-up
-  of Z along `I·O_Z`. Route: `I·O_{Bl_I X}` is invertible, so the universal property of the blow-up of Z
-  gives `Bl_I X → Bl_{I·O_Z} Z`; the universal property of `Bl_I X` gives the inverse.
+- *Blow-ups through a modification* (Abramovich–Temkin 2019, Lemma 2.1.9, which leaves the integrality of Z
+  unstated). If X is integral and the blow-up `Bl_I X → X` factors through a proper birational morphism
+  `Z → X` (a modification, 0.1) with Z integral, then `Bl_I X → Z` is the blow-up of Z along `I·O_Z`. Route:
+  `I·O_{Bl_I X}` is invertible, so the universal property of the blow-up of Z gives `Bl_I X → Bl_{I·O_Z} Z`;
+  the universal property of `Bl_I X` gives a morphism back over X, whose composite with `Bl_I X → Z` is the
+  structure map of `Bl_{I·O_Z} Z`, the two being X-morphisms to the separated Z that agree over the open of X
+  over which `Z → X` is an isomorphism, whose preimage is nonempty, hence dense, in `Bl_{I·O_Z} Z`, integral for
+  `I ≠ 0` (for `I = 0` both blow-ups are empty); so the two morphisms are inverse. Applied componentwise, the same holds for a regular Noetherian X and a reduced Z,
+  whose part over each component of X is then integral (it contains a dense open isomorphic to an open of that
+  component).
 - *Disjoint centres.* If the centre is a disjoint union `Z = Z′ ⊔ Z″` of closed subschemes, the blow-up
   along Z is the blow-up along Z′ followed by the blow-up along the preimage of Z″, which is isomorphic
   to Z″; in particular blowing up the connected components of a regular centre one at a time, in any
@@ -227,6 +233,10 @@ Prove:
 
 - Blowing up the three coordinate points of `ℙ²` at once and one at a time gives the same scheme over
   `ℙ²`, and after one point the intermediate scheme is the blow-up of `ℙ²` along the ideal of that point.
+- Integrality of Z is needed in the second item. For X = Spec A integral of dimension at least one, p a
+  closed point and `Z = Spec(A ⊕ κ(p)ε)`, `ε² = 0` (X with an embedded point at p), `Z → X` is finite and an
+  isomorphism over `X ∖ {p}`, whose preimage is dense. With `I = O_X`, `Bl_I X = X → X` factors through Z by the
+  closed immersion `X = Z_red → Z`, but `Bl_{I·O_Z} Z = Z`, and `X → Z` is not an isomorphism.
 - Projectivity is needed in the fourth item: a proper birational morphism onto `ℙ³` that is not
   projective (Hironaka's example) is not a blow-up of any coherent ideal, since such blow-ups are
   projective (StableReduction §4.1).
@@ -425,7 +435,7 @@ maps, and the stabilizer of a point x is its fibre `G_x`, a subgroup `D_{L_x}` o
 2018, §§3.1.3, 3.2.1). The orbit of x is the image of `G × Spec k(x)` (§3.1.4). An orbit closed in its fibre
 of π is *special* (§5.1.8); the *equivariant localization* along a special orbit O over `y ∈ X ⫽ G` is
 `X_O = X ×_{X⫽G} Spec O_{X⫽G,y}` (§5.1.11); the action is *local* when X is quasi-compact with a single closed
-orbit (§5.1.9). The scheme of fixed points `X^H` of a subgroup H is the largest invariant closed subscheme
+orbit (§5.1.9), and *strictly local* when moreover that orbit is a point (Abramovich–Temkin 2017, §3.2.1). The scheme of fixed points `X^H` of a subgroup H is the largest invariant closed subscheme
 on which H acts trivially (§5.1.13). *Needs:* 1.1; Tau Ceti `TauCeti.SchemeAction.orbit` and `TauCeti.stabilizer`,
 compared in the API.
 
@@ -482,7 +492,7 @@ geometric (WeightedBlowUps §0.5).
 
 Let 𝔾_m act relatively affinely on X. Define `X₋` (resp. `X₊`) as the open obtained by removing the
 points having a limit at 0 (resp. at ∞) (Abramovich–Karu–Matsuki–Włodarczyk, Definition 2.1.1 (2);
-Włodarczyk 2009, Definition 1.1.2; Abramovich–Temkin 2018, §5.1.17). For a set F of fixed points let
+Włodarczyk 2009, Definitions 1.1.2, 1.1.3; Abramovich–Temkin 2018, §5.1.17). For a set F of fixed points let
 `F⁺` (resp. `F⁻`) be the set of points whose limit at 0 (resp. at ∞) exists and lies in F
 (Abramovich–Karu–Matsuki–Włodarczyk, Definition 2.1.2). *Needs:* 1.1, 1.2.
 
@@ -655,7 +665,9 @@ Prove (Abramovich–Temkin 2017, Lemmas 3.1.6, 3.1.9, 3.2.3, 3.2.6, 3.2.8; Remar
 Prove (Abramovich–Temkin 2017, Proposition 3.2.10, Theorem 3.2.14 (iii), (iv), Corollaries 3.2.16, 3.2.18):
 
 - If G acts strictly locally on a toroidal scheme, toroidally at the invariant closed point x, every sharp
-  central equivariant chart `(X, U) → A_M` is strongly equivariant, the quotient `(X⫽G, U⫽G)` is a toroidal
+  central equivariant chart `(X, U) → A_M` (M sharp, and the closed stratum `V(M⁺)` of the chart nonempty, so
+  that it contains x, as for the central charts of ToroidalEmbeddings §2.3; Abramovich–Temkin 2017,
+  §§2.2.5, 2.2.7) is strongly equivariant, the quotient `(X⫽G, U⫽G)` is a toroidal
   scheme, and `X⫽G → A_{M₀}`, `M₀ = χ⁻¹(0)`, is a chart of it. Route: Kato's description of the completed local
   ring (gap `kato-completed-local-structure`) chosen homogeneously, with the parameters `t_i` and θ of
   degree zero; the invariant subring of the completion is then `C_x⟦M₀⟧⟦t_1, …, t_r⟧/(θ)`.
@@ -669,8 +681,13 @@ Prove (Abramovich–Temkin 2017, Proposition 3.2.10, Theorem 3.2.14 (iii), (iv),
 
 For a relatively affine action on a toroidal scheme (X, U), if the image V of U in `Y = X⫽G` is open and
 (Y, V) is a toroidal scheme, (Y, V) is the *toroidal quotient* `(X, U)⫽G`; it is *taut* when U is strongly
-equivariant and *loose* when `V = U⫽G` (Abramovich–Temkin 2017, §§3.3.1, 3.3.2). *Needs:* 3.1, 3.2; 2.1;
-ToroidalEmbeddings §§2.2, 5.1, 7.1.
+equivariant and *loose* when `V = U⫽G` (Abramovich–Temkin 2017, §§3.3.1, 3.3.2). For a toroidal action and a
+point x with stabilizer `G_x = D_{L_x}`, let `φ_x : M̄_{X,x} → L_x` be the grading of 3.1 (third item) for the
+action of `G_x` on the `G_x`-localization at x, whose closed orbit is x. The action is *taut* at x when `Ker φ_x`
+contains an inner element of `M̄_{X,x}`, one lying in no proper face, and *loose* at x when
+`(Ker φ_x)^gp = Ker(φ_x^gp)`; it is taut, respectively loose, when it is so at every point (§3.3.8). A taut
+action is loose: for z in `Ker(φ_x^gp)` and v inner in `Ker φ_x`, `z + nv` lies in the saturated `M̄_{X,x}` for
+n large, hence in `Ker φ_x`. *Needs:* 3.1, 3.2; 2.1; ToroidalEmbeddings §§2.2, 5.1, 7.1.
 
 Prove (Abramovich–Temkin 2017, §3.3.1 and Theorem 3.3.12): let G act relatively affinely and toroidally
 on (X, U), and let x lie in the special orbit over `x₀ ∈ X⫽G`.
@@ -688,6 +705,13 @@ on (X, U), and let x lie in the special orbit over `x₀ ∈ X⫽G`.
 
 - 𝔾_m on `(𝔸², V(xy))` with weights `1, −1`: the quotient is `(𝔸¹, V(t))`, `t = xy`, with `M̄₀ = ℕ(1,1)`; the
   quotient map is `(x, y) ↦ xy`, a toroidal morphism (ToroidalEmbeddings §7.1, Checks); taut.
+- Taut and loose actions on `(𝔸², V(xy))` with weights `(α, β)`, toroidal by the global chart (3.1), where
+  `φ_0(a, b) = αa + βb` on `M̄ = ℕ²` at the origin. Weights `(1, −1)`: `Ker φ_0 = ℕ(1, 1)` contains the inner
+  `(1, 1)`, so the action is taut, as the quotient of the first Check is. Weights `(1, 0)`: `Ker φ_0 = ℕ(0, 1)`
+  is a facet, so the action is loose and not taut; the quotient is `(𝔸¹, {y ≠ 0})` with `V = {y ≠ 0} = U⫽G`,
+  and U is not the preimage `{y ≠ 0}` of V. Weights `(1, 1)`: `Ker φ_0 = 0` while `Ker(φ_0^gp) = ℤ(1, −1)`, so
+  the action is neither; the quotient is the point `Spec k = V`, while `U⫽G = Spec k[x/y, y/x] = 𝔾_m`. Reading
+  taut as loose, or dropping the inner element, would not separate the first two cases.
 - 𝔾_m on `(𝔸⁴, ∅)` with weights `(1, 1, −1, −1)` is simple but not toroidal at the origin; the quotient
   `Spec k[xz, xw, yz, yw]` is the cone `uv = st`, singular, so with empty boundary it is no toroidal scheme and
   the toroidal quotient does not exist: the theorem needs toroidality. With boundary `V(xyzw)` the action
@@ -703,14 +727,20 @@ on (X, U), and let x lie in the special orbit over `x₀ ∈ X⫽G`.
 
 Prove (Abramovich–Temkin 2017, Proposition 3.4.1, §§3.6.2, 3.6.8, Theorem 3.6.11, Corollary 3.6.12):
 
-- *Enlarging the boundary.* If G acts simply and locally on (X, U) with closed orbit O, centre C and
-  graded monoid `(M, χ)`, there is an invariant open `U′ ⊆ U` such that `(X, U′)` is a toroidal scheme on
+- *Enlarging the boundary.* If G acts simply and locally on (X, U) with closed orbit O, centre C (the union
+  of the connected components of the log strata of (X, U) that are closed in X, a regular closed subscheme;
+  Abramovich–Temkin 2017, §§2.2.12, 2.3.6, Lemma 2.3.7) and graded monoid `(M, χ)`, there is an invariant open `U′ ⊆ U` such that `(X, U′)` is a toroidal scheme on
   which the action is toroidal; its monoid is `M ⊕ ℕ^d` where d is the rank of the image of the conormal
   module of O in C in `Ω_C`, the characters of the new generators are the characters of `G_O` on that
-  image, and `(M ⊕ ℕ^d, χ′)` depends only on (X, U) and G.
+  image, and `(M ⊕ ℕ^d, χ′)` depends only on (X, U) and G. A simple action is *potentially taut*,
+  respectively *potentially loose*, at x when the action of `G_x` on the `G_x`-localization at x, made toroidal
+  by such an enlargement of the boundary, is taut, respectively loose (3.3), at x; this does not depend on the
+  enlargement, since two of them give graded monoids at x that differ by trivially graded summands `ℕ^l`,
+  which change neither notion (§3.4.3).
 - *Signature and combinatorial charts.* For a simple action, the signature `σ_x`, the multiset of
   nonzero characters of `G_x` on that image, is constant along orbits, and for x in the closure of the
-  orbit of y, `σ_y` is the reduced image of `σ_x`. If the action is strictly local at x and simple, there is a
+  orbit of y, `σ_y` is the reduced image of `σ_x`, its image under `L_x → L_y` with the zeros removed
+  (§3.6.2). If the action is strictly local at x and simple, there is a
   strongly equivariant strict morphism `(X, U) → (A_P, E)` with `P = M_x ⊕ ℕ^{σ_x}` and E the toric boundary
   of the first summand. For a simple local action with closed orbit O, `K_O = Ker(L → L_O)` and the order N
   of the torsion `K_O^tor` invertible on X, there is a strongly equivariant strict morphism
@@ -720,7 +750,11 @@ Prove (Abramovich–Temkin 2017, Proposition 3.4.1, §§3.6.2, 3.6.8, Theorem 3.
 **Checks.**
 
 - 𝔾_m on `(𝔸², ∅)` with weights `1, 1`: `d = 2`, the signature at the origin is `{1, 1}`, and `U′` can be taken to be
-  `𝔸² ∖ V(xy)`, which makes the action toroidal; the chart is the identity `𝔸² → A_{ℕ²}`.
+  `𝔸² ∖ V(xy)`, which makes the action toroidal; the chart is the identity `𝔸² → A_{ℕ²}`. The enlarged action is
+  neither taut nor loose at the origin (3.3, Checks), so the action on `(𝔸², ∅)` is neither potentially taut
+  nor potentially loose there. With weights `1, −1` the action on `(𝔸², ∅)` is not toroidal at the origin
+  (the stabilizer 𝔾_m acts nontrivially on its log stratum `𝔸²`) but is potentially taut there: the same
+  enlargement gives the taut action of 3.3.
 - The summand `K_O` is needed for local actions that are not strictly local: 𝔾_m acting on `(𝔾_{m,k}, ∅)` by
   translation is simple and local with `M_O = 0`, `σ_O = ∅`, `L_O = 0` and `K_O = ℤ`, and the chart is
   `𝔾_{m,k} → A_ℤ = 𝔾_{m,ℤ}`, strongly equivariant since `𝔾_{m,k} = 𝔾_{m,ℤ} ×_{Spec ℤ} Spec k`. Without `K_O`,
@@ -872,7 +906,7 @@ Prove:
 - The normalization thresholds of torific ideals of toroidal schemes with relatively affine simple actions are
   finite, and compatible with surjective strongly equivariant strict morphisms (Abramovich–Temkin 2017,
   Theorem 5.3.8 (i), (ii)). For a strict strongly equivariant `h : Y → X` of such schemes, surjective or not,
-  a locally finite coherent S on X with torific ideal I and invariant part `Ĩ`, and J, `J̃` those of `h*S` on
+  a locally constant coherent S on X (4.1, the multisets that have torific ideals) with torific ideal I and invariant part `Ĩ`, and J, `J̃` those of `h*S` on
   Y: `h*((I^n)^nor) = (J^n)^nor`, `(h⫽G)*((Ĩ^n)^nor) = (J̃^n)^nor`, and the blow-ups along these ideals pull
   back, `Bl_{(J^n)^nor} Y = Bl_{(I^n)^nor} X ×_X Y` and likewise on the quotients, for every `n > 0` (Theorem
   5.3.8 (iii), (iv)); a non-surjective h may lower the thresholds, so a fixed n is pulled back.
@@ -1066,7 +1100,8 @@ Prove:
   `b_min(x) = a₀`.
 - *Collapsibility.* The weight `χ(F)` of the summand `P(E_b)` containing a fixed component F is strictly
   increasing, so `B°` is collapsible (Abramovich–Karu–Matsuki–Włodarczyk, Proposition 2.4.4 and Lemma 2.4.5);
-  their open pieces `B_{a_i} = B ∖ (⋃_{χ(F)<a_i} F⁻ ∪ ⋃_{χ(F)>a_i} F⁺)` (Definition 2.4.2) are the `B^{ss}_{a_i}` of 5.2, and
+  their open pieces `B_{a_i} = B° ∖ (⋃_{χ(F)<a_i} F⁻ ∪ ⋃_{χ(F)>a_i} F⁺)` (Definition 2.4.2), at the values `a_i` of χ,
+  which are the interior walls `a_1, …, a_{m−1}`, are the `B^{ss}_{a_i}` of 5.2, and
   `(B_{a_i})_± = B^{ss}_{a_i±}` (Lemma 2.5.1, read with the twist `ρ_a` of 5.1), with quotients projective over X₂
   (Proposition 2.5.2).
 
@@ -1351,7 +1386,8 @@ Prove (Abramovich–Temkin 2019, §5.4.1, Lemmas 5.4.2, 5.4.3):
   `W^can_{i±} → W^res_{i±} → W_{i±} → X₂` of projective birational morphisms over the regular X₂ is the blow-up of
   a functorial coherent ideal `J^X_{i±}` of X₂ that is the unit ideal on U (0.2, composites of projective
   morphisms; the item is stated over a regular base, and `W_i` is in general singular). As it factors through
-  the proper birational `W_i → X₂` and `W^tor_{i±} → X₂`, `W^can_{i±} → W_i` is the blow-up of the functorial ideal
+  the proper birational `W_i → X₂` and `W^tor_{i±} → X₂`, whose sources are reduced (`W_i` a quotient of the
+  regular `B^{ss}_{a_i}`, `W^tor_{i±}` normal by 8.1), `W^can_{i±} → W_i` is the blow-up of the functorial ideal
   `J̃^can_{i±} = J^X_{i±}·O_{W_i}`, the unit ideal on U, and `W^can_{i±} → W^tor_{i±}` the blow-up of
   `J^can_{i±} = J^X_{i±}·O_{W^tor_{i±}}` (0.2, blow-ups through a modification).
 - `J^can_{i±}` is a toroidal ideal, so `(W^can_{i±}, D^can_{i±}) → (W^tor_{i±}, D^tor_{i±})` is a functorial
@@ -1401,8 +1437,11 @@ gaps `functorial-resolution-of-pairs`, `functorial-principalization-of-monoidal-
   coordinates, each automorphism is an arrow of `Bl_rs` with `g*I = I`, so `S₃` acts on every `V_i` and every centre is
   `S₃`-stable; in particular no centre in `V_l = ℙ²` is a single coordinate point, while the factorization through
   irreducible centres (8.5, Checks) blows the points up one at a time: it is not the functorial one.
-- Base change by a field extension `ℚ ⊆ L` is regular and surjective: the factorization of `(X₂ ⊗ L, I ⊗ L, D₂ ⊗ L)` is the
-  base change of that of `(X₂, I, D₂)`.
+- Base change by a field extension `ℚ ⊆ L`, when `X₂ ⊗ L` is again Noetherian and quasi-excellent (for instance
+  X₂ of finite type over ℚ, or L finitely generated over ℚ), is regular and surjective: the factorization of
+  `(X₂ ⊗ L, I ⊗ L, D₂ ⊗ L)` is the base change of that of `(X₂, I, D₂)`. The clause is needed: for `X₂ = Spec ℚ̄` and
+  `L = ℚ̄` the ring `ℚ̄ ⊗_ℚ ℚ̄` has the profinite spectrum `Gal(ℚ̄/ℚ)` and is not Noetherian, so `X₂ ⊗ L` is no object
+  of `Bl_rs`.
 
 ### 8.5 Weak factorization of proper birational maps
 
@@ -1410,11 +1449,14 @@ Prove: let X₁, X₂ be separated regular Noetherian quasi-excellent ℚ-scheme
 and `U ⊆ X₁` an open on which φ is an isomorphism. Then φ has a weak factorization respecting U, through separated
 regular Noetherian quasi-excellent schemes, with a projectivity index (0.4) (Abramovich–Temkin 2019, §1.6, whose
 reduction to blowings up prints no statement; Abramovich–Karu–Matsuki–Włodarczyk, Theorem 0.1.1 and Theorem
-0.3.1, for varieties). Route, componentwise (0.1): the graph closure Γ is a modification of both `X_i`, an
+0.3.1, for varieties). Route, componentwise (0.1): replace U by the source of a representative containing
+it (0.1, representatives and opens), so that U and φ(U) are dense (a weak factorization respecting the
+larger open respects U, 0.4); the graph closure Γ is a modification of both `X_i`, an
 isomorphism over U and φ(U); dominate `Γ → X₂` by a φ(U)-admissible blow-up `Z₂ → Γ` of X₂ and `Z₂ → X₁` by a
 U-admissible blow-up `Z₁ → Z₂` of X₁ (SchemeAndStackFoundations §4.12, `modification_domination`, with the open
-prescribed: `Γ → X₂` is an isomorphism over φ(U), and `Z₂ → X₁` over U); `Z₁ → Z₂` is a
-blow-up of `Z₂` (0.2, blow-ups through a modification), so `Z₁ → X₂` is a φ(U)-admissible blow-up (0.2,
+prescribed: `Γ → X₂` is an isomorphism over φ(U), and `Z₂ → X₁` over U); `Z₂` is integral, the blow-up of the
+integral X₂ along an ideal that is the unit ideal on the nonempty φ(U), so `Z₁ → Z₂` is a
+blow-up of `Z₂` (0.2, blow-ups through a modification), and `Z₁ → X₂` is a φ(U)-admissible blow-up (0.2,
 composites); the resolution `R → Z₁` of ResolutionOfSingularitiesCharacteristicZero §7.5 is a composite of blow-ups
 along regular centres disjoint from the preimage of the regular locus, which contains the preimage of U,
 so R is a U-admissible blow-up of X₁ and a φ(U)-admissible blow-up of X₂ (0.2, composites), regular and
@@ -1451,8 +1493,8 @@ LocalUniformization §3.2; Tau Ceti `TauCeti.Excellence.IsGRing`, `TauCeti.Excel
 ### Examples
 
 The Cremona map; the two small resolutions of the cone over a quadric surface, joined through the blow-up of
-the vertex (a blow-up of both ends); proper birational maps of regular schemes over a discrete valuation ring
-of characteristic zero; equivariant factorization of a blow-up along an invariant ideal.
+the vertex (a blow-up of both ends); proper birational maps of regular schemes of finite type over a discrete
+valuation ring of residue characteristic zero, such as `ℚ⟦t⟧`; equivariant factorization of a blow-up along an invariant ideal.
 
 ### Dependencies
 
@@ -1639,9 +1681,9 @@ Owned elsewhere and cited:
 
 - §0.3 (relative Proj), §0.21 (`IsQuasiExcellentScheme`, its permanence under finite type algebras, and regular
   ring maps), §1.13 (actions of group schemes), §1.17 (`IsGeometricQuotient`), §4.12 (`modification_domination`,
-  used in 8.5 with the open prescribed, as in the Stacks lemmas cited there: for every open U of a Noetherian
-  integral scheme over which a modification is an isomorphism, the modification is dominated by a U-admissible
-  blow-up), §4.13 (regular schemes), §4.17 (`IsStrictNormalCrossings`, `IsNormalCrossings`), §5.5 (the
+  used in 8.5 with the open prescribed, as in the Stacks lemmas cited there: for every dense open U of a
+  Noetherian integral scheme over which a modification is an isomorphism, the modification is dominated by a
+  U-admissible blow-up), §4.13 (regular schemes), §4.17 (`IsStrictNormalCrossings`, `IsNormalCrossings`), §5.5 (the
   deformation to the normal cone of a closed immersion over a field, the open part of `B_I` in 6.3, a comparison
   only).
 
