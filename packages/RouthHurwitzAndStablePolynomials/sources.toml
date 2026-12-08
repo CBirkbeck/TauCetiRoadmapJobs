@@ -1,0 +1,57 @@
+schema = "tauceti-roadmap-sources/v1"
+roadmap = "RouthHurwitzAndStablePolynomials"
+
+[[source]]
+id = "Holtz2003"
+authors = "Olga Holtz"
+title = "Hermite-Biehler, Routh-Hurwitz, and total positivity"
+year = 2005
+venue = "Linear Algebra and its Applications, 372 (2003), 105-110"
+doi = "10.1016/S0024-3795(03)00501-9"
+arxiv = "math/0512591v1"
+locator_scheme = "theorem"
+locator = "Theorem 1"
+url = "https://arxiv.org/abs/math/0512591v1"
+fetched_from = "https://arxiv.org/pdf/math/0512591v1"
+fetched_at = "2026-12-08T02:16:05Z"
+sha256 = "38b234adbff843c05b8b2a5d1a28c0a7f6a276ba60dc8e3999aef3869bcd2c79"
+licence_class = "open-repository"
+status = "certified"
+accessed = "2026-12-08"
+version_note = "arXiv v1"
+cited_for = ["3.2"]
+
+[[source]]
+id = "AmeurHelmerTellander2020"
+authors = "Yacin Ameur, Martin Helmer, Felix Tellander"
+title = "On the Uniqueness Problem for Quadrature Domains"
+year = 2020
+venue = "Computational Methods and Function Theory (2021)"
+doi = "10.1007/s40315-021-00373-w"
+arxiv = "2001.09431v3"
+locator_scheme = "theorem"
+locator = "Lemma 3.2"
+url = "https://arxiv.org/abs/2001.09431v3"
+fetched_from = "https://arxiv.org/pdf/2001.09431v3"
+fetched_at = "2026-12-08T02:16:12Z"
+sha256 = "4ee2db83500ab0cd8fd7f0ff6fa7efb8388a5098de1645a2eca23bd87e02f986"
+licence_class = "open-repository"
+status = "certified"
+accessed = "2026-12-08"
+version_note = "arXiv v3"
+cited_for = ["4.2"]
+
+[[source]]
+id = "Meinsma1995"
+authors = "Gjerrit Meinsma"
+title = "Elementary proof of the Routh-Hurwitz test"
+year = 1995
+venue = "Systems &amp; Control Letters 25"
+doi = "10.1016/0167-6911(94)00089-E"
+locator_scheme = "theorem"
+locator = "Theorem 2.1"
+url = "https://doi.org/10.1016/0167-6911(94)00089-E"
+licence_class = "none"
+status = "uncertified"
+version_note = "paywalled; cited by its locator without the text"
+cited_for = ["1.2"]
