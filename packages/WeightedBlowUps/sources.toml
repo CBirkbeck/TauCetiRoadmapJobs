@@ -16,7 +16,7 @@ licence_class = "operator-local"
 status = "certified"
 accessed = "2026-12-07"
 version_note = "published journal text (MSP, open access); the arXiv version 1906.07106v3 numbers its sections and statements differently and is not used"
-cited_for = ["1.1, 1.3: stack-theoretic Proj and its agreement with Proj in degree one (§3.1)", "1.2: charts of the stack-theoretic Proj (§3.5)", "1.5, 4.7: base a Deligne–Mumford stack (opening of §2, opening of §3)", "4.1, 4.3, 4.4: blow-up of a Rees algebra and of an ideal, flat base change (Definition 3.3.1, §3.2, note after Definition 3.3.1)", "5.1, 5.2: Zariski–Riemann spaces, valuative Q-ideals, preimages (§2.1, Definition 2.2.1, §2.2)", "5.3, 5.4: idealistic exponents and their blow-ups (§2.3, Definition 3.3.1 (2))", "6.1–6.4: weighted regular parameters, charts, root stacks, coarse space, toric model (§§3.4–3.6, Lemma 3.4.1, Remark 2.4.2)", "6.5: centres, reduced centres, admissibility, preimages, centres on Deligne–Mumford stacks (Definition 2.4.1, Lemma 2.4.4, Definition 2.4.3)"]
+cited_for = ["1.1, 1.3: stack-theoretic Proj and its agreement with Proj in degree one (§3.1)", "1.2: charts of the stack-theoretic Proj (§3.5)", "1.5, 4.7: base a Deligne–Mumford stack (opening of §2, opening of §3)", "4.1, 4.3, 4.4: blow-up of a Rees algebra and of an ideal, flat base change (Definition 3.3.1, §3.2, note after Definition 3.3.1)", "5.1, 5.2: Zariski–Riemann spaces, valuative Q-ideals, preimages (§2.1, Definition 2.2.1, §2.2)", "4.5: coarse space of a weighted blow-up (§3.4)", "5.3, 5.4: idealistic exponents and their blow-ups (§2.3, Definition 3.3.1 (2))", "6.1–6.4: weighted regular parameters, charts, root stacks, coarse space, toric model (§§3.4–3.6, Lemma 3.4.1, Remark 2.4.2)", "6.5: centres, reduced centres, admissibility, preimages, centres on Deligne–Mumford stacks (Definition 2.4.1, Lemma 2.4.4, Definition 2.4.3)"]
 
 [[source]]
 id = "quek2022"
@@ -68,7 +68,7 @@ licence_class = "operator-local"
 status = "certified"
 accessed = "2026-12-07"
 version_note = "book version, read in the copy on the second author's web page; its numbering of §1.5, §1.7, §§2.1–2.3 agrees with arXiv v1. The claims after Definition 2.1.1 and in §1.5 are stated without proof; the remark after Lemma 2.3.4 and Lemma 2.3.6 quote Abramovich–Olsson–Vistoli"
-cited_for = ["2.1, 2.2: weighted projective stacks and schemes (Definition 2.1.1 and the text after it), weighted projective bundle stacks (Definition 2.1.2), their functor of points (Lemma 2.1.3)", "1.3: the coarse space of a weighted projective stack (text after Definition 2.1.1)", "2.3: cyclotomic stacks (Definition 2.3.1, Lemma 2.3.6, §1.5)"]
+cited_for = ["2.1, 2.2: weighted projective stacks and schemes, their coarse spaces, the Veronese invariance P(dw) ≅ P(w) and the μ_d-gerbe (Definition 2.1.1 and the text after it), weighted projective bundle stacks (Definition 2.1.2), their functor of points (Lemma 2.1.3)", "1.3: the coarse space of a weighted projective stack (text after Definition 2.1.1)", "2.3: cyclotomic stacks (Definition 2.3.1, Lemma 2.3.6, §1.5)"]
 
 [[source]]
 id = "brenner-schroer2003"
@@ -85,7 +85,7 @@ sha256 = "c0dfd6c0c325fbfd7e6a3ad24cb4191326c2aaef0e8e85ce1ef67caf0d42062e"
 licence_class = "operator-local"
 status = "certified"
 accessed = "2026-12-07"
-version_note = "arXiv v3 (2007, posted after publication); the DOI resolves through the sources service to the same arXiv text; journal numbering not compared"
+version_note = "arXiv v3 (2007, posted after publication); the DOI resolves through the sources service to the same arXiv text; journal numbering not compared. Correction the roadmap makes: the proof of the last assertion of Lemma 2.4 assumes the finitely generated submonoid saturated without argument, which replaces its Veronese subring by a larger one; the README proves that step by Gordan's lemma for the fibre product of the two degree maps, and states the assertion for gradings by any abelian group"
 cited_for = ["0.1: Noetherian multigraded rings (Lemma 2.4)", "0.2: gradings and diagonalizable actions (§2, opening paragraph)", "0.5: periodic rings and homogeneous spectra (Lemma 2.1, Definition 2.2 and the text around it, Lemma 2.7, Example 2.8, Proposition 2.5, §3 before Proposition 3.1, Propositions 3.1, 3.2)"]
 
 [[source]]

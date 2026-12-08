@@ -490,7 +490,7 @@
      "needs": "The coarse moduli space of [Spec B/G] is Spec B^G, uniformly, for a finite locally free group scheme G over an affine base acting on an affine scheme Spec B.",
      "supplier": "SchemeAndStackFoundations", "section": "§1.23"},
     {"slug": "ssf-graded-algebras-on-stacks", "title": "Graded quasi-coherent algebras on algebraic stacks",
-     "neededBy": ["1.5", "3.5", "4.7"],
+     "neededBy": ["1.5", "3.5", "4.7", "6.5"],
      "detail": "SchemeAndStackFoundations §1.22 describes Stacks.QCoh as cartesian families over scheme points but gives no algebra objects. The stack-theoretic Proj and weighted blow-ups over an algebraic-stack base need ℕ-graded quasi-coherent algebras on a stack, their pullbacks along morphisms of stacks, and graded homomorphisms to O_𝒳[t].",
      "needs": "ℕ-graded quasi-coherent algebras on an algebraic stack as cartesian families of Tau Ceti GradedQuasicoherentAlgebras over scheme points, with pullback and graded homomorphisms.",
      "supplier": "SchemeAndStackFoundations", "section": "§1.22"},
