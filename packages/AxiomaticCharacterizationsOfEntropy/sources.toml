@@ -1,0 +1,41 @@
+schema = "tauceti-roadmap-sources/v1"
+roadmap = "AxiomaticCharacterizationsOfEntropy"
+
+[[source]]
+id = "Leinster2021"
+authors = "Tom Leinster"
+title = "Entropy and Diversity: The Axiomatic Approach"
+year = 2020
+venue = "Cambridge University Press 2021, ISBN 9781108965576 (paperback), 9781108832700 (hardback)"
+arxiv = "2012.02113v4"
+locator_scheme = "theorem"
+locator = "Theorem 2.5.1"
+url = "https://arxiv.org/abs/2012.02113v4"
+fetched_from = "https://arxiv.org/pdf/2012.02113v4"
+fetched_at = "2026-12-08T11:57:47Z"
+sha256 = "f988b7946a08c2f7366514303e59f886f73862174776466f39012945d5937ff1"
+licence_class = "open-repository"
+status = "certified"
+accessed = "2026-12-08"
+version_note = "arXiv v4"
+cited_for = ["2.1"]
+
+[[source]]
+id = "BFL2011"
+authors = "John C. Baez, Tobias Fritz, Tom Leinster"
+title = "A Characterization of Entropy in Terms of Information Loss"
+year = 2011
+venue = "Entropy, Vol. 13 No. 11 (2011), 1945-1957"
+doi = "10.3390/e13111945"
+arxiv = "1106.1791v3"
+locator_scheme = "theorem"
+locator = "Theorem 2"
+url = "https://arxiv.org/abs/1106.1791v3"
+fetched_from = "https://arxiv.org/pdf/1106.1791v3"
+fetched_at = "2026-12-08T11:57:51Z"
+sha256 = "6eea48110c766059c8bef8bb83afddb66b49c8aa49a1804798b46553a92f13f6"
+licence_class = "open-repository"
+status = "certified"
+accessed = "2026-12-08"
+version_note = "arXiv v3"
+cited_for = ["2.2"]

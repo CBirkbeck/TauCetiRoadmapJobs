@@ -1,0 +1,16 @@
+{
+ "review": {
+  "status": "needs_changes",
+  "reviewer": "independent-review-PRREVIEW-AxiomaticCharacterizationsOfEntropy~1",
+  "head": "269542a7484124b6830b6f7799563bb700f3799e",
+  "pr": 4782,
+  "folder": "AxiomaticCharacterizationsOfEntropy",
+  "date": "2026-12-08",
+  "findings": 1,
+  "blocking": 1,
+  "corrections": 2,
+  "format_notes": 2,
+  "notes": "Full review. Sample: all ten seeded targets (1.1-1.3, 2.1, 2.2, 3.1, 4.1-4.4) verified against Leinster, Entropy and Diversity (arXiv:2012.02113v4) at their locators, and Theorem 2 of Baez-Fritz-Leinster (arXiv:1106.1791v3); every statement, Check and example recomputed, none false. Automatic checks all passed; dependency check 0 problems; Suggested.lean elaborates with ten sorry warnings only; #check of 24 declarations agrees with the README; one-tactic probe closes none. One P2 finding: the chain rule of entropy for composites and the density step are used by 4.3 and 4.4 but are steps of the route of 2.1, owned by no target. Outside formalisations and Faddeev 1956 not verifiable.",
+  "text": "6f84c8146c4ca1ba"
+ }
+}
