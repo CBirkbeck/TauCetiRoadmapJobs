@@ -1,0 +1,16 @@
+{
+ "review": {
+  "status": "accepted",
+  "reviewer": "independent-review-PRREVIEW-WeakFactorizationSystems~6",
+  "head": "2659977af563a5896b216725b747e596ea49af21",
+  "pr": 4659,
+  "folder": "ModelCategoryTheory/WeakFactorizationSystems",
+  "date": "2026-12-08",
+  "findings": 0,
+  "blocking": 0,
+  "corrections": 0,
+  "format_notes": 0,
+  "notes": "incremental re-review of 96 changed lines since f67628f. Checked: the two previous findings (R01 hypotheses of 3.3.3 and 4.1.1, R02 sorry in copoint/point), three corrections and one format note, all repaired; the new proof routes of 3.3.3, 4.1.1 and 4.1.3 recomputed; seven GKR locators of the changed passages read at the text (seeded sample where it falls in them: 3.3, 4.1, 5.3); Mathlib llp_rlp_llp, rlp_llp_rlp at the pin; five AccessibleLimits sections on main; Suggested.lean elaborates with five sorry warnings only; automatic checks pass; dependency check 0 problems; title and description not contradicted by the head.",
+  "text": "0ecacdc3d7eb2980"
+ }
+}

@@ -1,0 +1,22 @@
+schema = "tauceti-roadmap-sources/v1"
+roadmap = "WeakFactorizationSystems"
+
+[[source]]
+id = "GKR"
+authors = "Richard Garner, Magdalena Kedziorek, Emily Riehl"
+title = "Lifting accessible model structures"
+year = 2018
+venue = "J. Topology 13(1) March 2020 Pages 59-76"
+doi = "10.1112/topo.12123"
+arxiv = "1802.09889v1"
+locator_scheme = "theorem"
+locator = "Lemma 2.12"
+url = "https://arxiv.org/abs/1802.09889v1"
+fetched_from = "https://arxiv.org/pdf/1802.09889v1"
+fetched_at = "2026-12-08T20:07:50Z"
+sha256 = "36c95ae09a97d7fe84dc3dcaceb4425ba5f24137bc5117482d59570f13ee39e6"
+licence_class = "open-repository"
+status = "certified"
+accessed = "2026-12-08"
+version_note = "arXiv v1"
+cited_for = ["3.3.3"]
