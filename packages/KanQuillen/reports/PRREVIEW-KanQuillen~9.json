@@ -1,0 +1,16 @@
+{
+ "review": {
+  "status": "accepted",
+  "reviewer": "independent-review-PRREVIEW-KanQuillen~9",
+  "head": "695da53b13c7668e607c792c275362e45a1aa141",
+  "pr": 4663,
+  "folder": "ModelCategoryTheory/KanQuillen",
+  "date": "2026-12-08",
+  "findings": 0,
+  "blocking": 0,
+  "corrections": 0,
+  "format_notes": 0,
+  "notes": "incremental re-review of 6 changed lines since dbed3a0. Checked: the previous small correction (consumers of §6.1.1) and format note (Needs line of §3.5.3) are both repaired, the first against Part MonoidalModelCategories at its open head, the second against §1.3.1 and the proof route of §3.5.3 (instances computed); the sections of Part ModelCategories this README cites still resolve after that Part's changes; the pull request text against this head; of the seeded sample only §3.5 falls in a changed passage, no locator changed. Automatic checks: dependency check shows no UPWARD line and three cycles through the older pull request #2269 that this series supersedes (set aside, as before); one identifier hit is a Tau Ceti main name (set aside). Suggested.lean elaborates with nine sorry warnings only; unchanged since dbed3a0.",
+  "text": "76b96b7c4c3c42e6"
+ }
+}
