@@ -54,3 +54,16 @@ licence_class = "open-repository"
 status = "certified"
 accessed = "2026-12-02"
 cited_for = ["4.1"]
+
+[[source]]
+id = "Fontaine94"
+locator_scheme = "section"
+locator = "§§1.5.1–1.5.7"
+url = "http://www.numdam.org/item/AST_1994__223__59_0/"
+fetched_from = "https://www.numdam.org/item/AST_1994__223__59_0.pdf"
+fetched_at = "2026-12-08T18:41:38Z"
+sha256 = "74b6bfbaa3a5b5a1eb1f1cd33b0e49aaffa5bde1b8761a91f7cb51a550e9a46e"
+licence_class = "open-repository"
+status = "certified"
+accessed = "2026-12-08"
+cited_for = ["3.1"]
