@@ -1,0 +1,16 @@
+{
+ "review": {
+  "status": "accepted",
+  "reviewer": "independent-review-PRREVIEW-MonoidalModelCategories~6",
+  "head": "d1381053b7af93e83508402d83608e97d74956e8",
+  "pr": 4665,
+  "folder": "ModelCategoryTheory/MonoidalModelCategories",
+  "date": "2026-12-08",
+  "findings": 0,
+  "blocking": 0,
+  "corrections": 0,
+  "format_notes": 0,
+  "notes": "incremental re-review of 28 changed lines since 7422758. Checked: the previous R01 (the hypothesis of 4.2.4 against HKRS Thm 2.2.1, Terminology 2.2.2 and Thm 2.2.3, and its proof route against the three hypotheses of Part ModelCategories 5.2.1 at this head) and N01 (Hovey 1998, the text after Def. 1.2), both repaired; the new Check of 4.2.4 computed with Q the identity; the seeded sample where it falls in the changed passages (2.1, 4.2); Suggested.lean unchanged and elaborating with sorry as the only warning; all automatic checks pass; dependency check 0 problems, no UPWARD or CYCLE; the pull request's title and description agree with the head. Hovey's 1999 book remains unreadable legally (for the human reviewers).",
+  "text": "ea530e6322173e8b"
+ }
+}
