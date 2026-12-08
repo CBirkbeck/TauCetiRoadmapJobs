@@ -15,8 +15,8 @@ sha256 = "c78a2d0bed38dc17ea34e57e98f139140c451615c6db7b9a6d7bc32ede0074d2"
 licence_class = "operator-local"
 status = "certified"
 accessed = "2026-12-08"
-version_note = "published journal text (MSP, open access), cited in the journal numbering; the arXiv version 1906.07106v3 numbers its statements differently and is not used. Definition 5.1.1 (2) prints the denominator of a_i as a product of factorials b_j!; the recursion printed after the definition, the example of §7.1 (a_2 = 180/4!), Quek's Definition 6.2 and Temkin 2023 §6.4.18 use (b_j − 1)!, which is the form used here. In Theorem 1.2.2 (3) the last base change is printed over Y_1 and is read over Y′."
-cited_for = ["Conventions: the order on invariants (§1.2 after Corollary 1.2.3, §5.1), the normalisation of Definition 5.1.1 (2) (misprint recorded), admissibility (Definition 2.4.1 (2))", "Layer 0: the value sets Γ_n (§5.1 after Remark 5.1.2; Theorem 1.2.2; Theorem 1.2.5 (3))", "Layer 1: derivative ideals (§4.1), maximal contact (§4.2), coefficient algebras (Definition 4.1.1), homogeneity (Theorem 4.3.1), formal decomposition (Proposition 4.4.1, Corollary 4.4.2)", "Layer 2: the monomial test (Remark 5.2.3), the admissibility calculus (Lemmas 5.2.6-5.2.10), admissibility through the blow-up and weak transforms (§5.2.1, Definition 5.2.2), the strict transform of V(x_1) (Lemma 3.4.1), derivatives under the blow-up (proof of Theorem 6.2.1)", "Layer 3: the invariant and centre at a point (Definition 5.1.1), independence and smooth functoriality (Theorem 5.1.3 (1), (3)), semicontinuity (Theorem 5.1.3 (2)), unique admissibility (Theorem 5.3.1, Theorem 1.2.5), powers and coefficient ideals (Corollary 5.3.3, Remark 5.3.2), smooth points (§6.3, last paragraph)", "Layer 4: the maximal admissible centre (Theorem 6.1.1, Definition 6.1.2), stacks (Remark 5.1.4, Definition 2.4.3, Lemma 2.4.4; Remark 2.4.5 not asserted)", "Layer 5: the invariant drops (Theorem 6.2.1), principalization (§6.3, Theorem 6.3.1), examples (§1.8, §7, §8.3)", "Layer 6: DM pairs and one step (Definition 1.2.1, Theorem 1.2.2), weighted resolution (Corollary 1.2.3, Remark 1.2.4), re-embedding (§8.1), non-embedded resolution (Theorem 8.1.1, Remark 8.1.2, Remark 1.3.1), stabilisers (§8.2)", "scope: coarse resolution (Theorem 8.1.3, named), destackification (§1.6, named), concurrent work (§1.7)"]
+version_note = "published journal text (MSP, open access), cited in the journal numbering; the arXiv version 1906.07106v3 numbers its statements differently and is not used. Definition 5.1.1 (2) prints the denominator of a_i as a product of factorials b_j!, and Theorem 1.2.5 (3) prints the same factorials in b_l = a_l ∏_{i<l} b_i!; the recursion printed after the definition, the example of §7.1 (a_2 = 180/4!), Quek's Definition 6.2 and Temkin 2023 §6.4.18 use (b_j − 1)!, which is the form used here. In Theorem 1.2.2 (3) the last base change is printed over Y_1 and is read over Y′."
+cited_for = ["Conventions: the order on invariants (§1.2 after Remark 1.2.4, before Theorem 1.2.5; §5.1), the normalisation of Definition 5.1.1 (2) and Theorem 1.2.5 (3) (misprints recorded), admissibility (Definition 2.4.1 (2))", "Layer 0: the value sets Γ_n (§5.1 after Remark 5.1.2; Theorem 1.2.2; Theorem 1.2.5 (3))", "Layer 1: derivative ideals (§4.1), maximal contact (§4.2), coefficient algebras (Definition 4.1.1), homogeneity (Theorem 4.3.1), formal decomposition (Proposition 4.4.1, Corollary 4.4.2)", "Layer 2: the monomial test (Remark 5.2.3), the admissibility calculus (Lemmas 5.2.6-5.2.10), admissibility through the blow-up and weak transforms (§5.2.1, Definition 5.2.2), the strict transform of V(x_1) (Lemma 3.4.1), derivatives under the blow-up (proof of Theorem 6.2.1)", "Layer 3: the invariant and centre at a point (Definition 5.1.1), independence and smooth functoriality (Theorem 5.1.3 (1), (3)), semicontinuity (Theorem 5.1.3 (2)), unique admissibility (Theorem 5.3.1, Theorem 1.2.5), powers and coefficient ideals (Corollary 5.3.3, Remark 5.3.2), smooth points (§6.3, last paragraph)", "Layer 4: the maximal admissible centre (Theorem 6.1.1, Definition 6.1.2), stacks (Remark 5.1.4, Definition 2.4.3, Lemma 2.4.4; Remark 2.4.5 not asserted)", "Layer 5: the invariant drops (Theorem 6.2.1), principalization (§6.3, Theorem 6.3.1), examples (§1.8, §7, §8.3)", "Layer 6: DM pairs and one step (Definition 1.2.1, Theorem 1.2.2), weighted resolution (Corollary 1.2.3, Remark 1.2.4), re-embedding (§8.1), non-embedded resolution (Theorem 8.1.1, Remark 8.1.2, Remark 1.3.1), stabilisers (§8.2)", "scope: coarse resolution (Theorem 8.1.3, named), destackification (§1.6, named), concurrent work (§1.7)"]
 
 [[source]]
 id = "quek2022"
@@ -101,7 +101,7 @@ sha256 = "b4d7f612cab880d7b7ad5e805ec386f99a3d604944648d6bd11c2a850e97b537"
 licence_class = "operator-local"
 status = "certified"
 accessed = "2026-12-08"
-version_note = "arXiv v3 (2007) of the lecture notes, read in place of the book Lectures on resolution of singularities (Ann. of Math. Stud. 166, Princeton University Press, 2007), which was not opened. ATW 2024 cites the book as Theorem 3.92 and Proposition 3.99; the lecture notes number the statements with that content Theorem 92 (uniqueness of maximal contact) and Proposition 99 (properties of the ideals W_s(I)); the correspondence of the two numberings is otherwise not checked."
+version_note = "arXiv v3 (2007) of the lecture notes, read in place of the book Lectures on resolution of singularities (Ann. of Math. Stud. 166, Princeton University Press, 2007), which was not opened. ATW 2024 cites the book as Theorem 3.92 and Proposition 3.99; the lecture notes number the statements with that content Theorem 92 (uniqueness of maximal contact) and Proposition 99 (properties of the ideals W_s(I)); the correspondence of the two numberings is otherwise not checked. Notation 93 and Proposition 94 take a residue field finite over k, and the proof (95) of Theorem 92 works at closed points with a full coordinate system; 1.3 and 1.5 use them at arbitrary points, with the derivations of Proposition 94 read as the ∂/∂x_i and the étale realisation of (95) completed by the equations of a separating transcendence basis."
 cited_for = ["Layer 1: derivative ideals (Lemma 74), maximal contact and MC-invariance ((51.2), (53)), invariance under automorphisms (Proposition 94), homogeneity (Theorem 92 and (95)), coefficient algebras (Definition 98, Proposition 99, Claim 99.9, Aside 99.10)", "Layer 2: derivatives under ordinary blow-ups, the model for the weighted case (Theorem 76)", "Layer 6: non-embedded resolution: gluing blow-up sequences (Proposition 37), embeddings into affine spaces (Lemma 39), smooth morphisms and embeddings (Lemma 41)"]
 
 [[source]]
@@ -240,3 +240,19 @@ status = "certified"
 accessed = "2026-12-08"
 version_note = "preprint, arXiv v2"
 cited_for = ["scope, named only: principalization on logarithmically foliated orbifolds (preprint)"]
+
+[[source]]
+id = "stacks-project"
+authors = "The Stacks project authors"
+title = "The Stacks project, chapter Commutative Algebra"
+year = 2026
+locator_scheme = "tag"
+locator = "06A6"
+url = "https://stacks.math.columbia.edu/tag/06A6"
+fetched_from = "https://stacks.math.columbia.edu/download/algebra.pdf#nameddest=06A6"
+fetched_at = "2026-12-08T08:35:56Z"
+sha256 = "b035a1f02104906a1820636cd332a0d7962fef3318d207a056634cb14dc86947"
+licence_class = "open-repository"
+status = "certified"
+accessed = "2026-12-08"
+cited_for = ["1.1: the conormal sequence 𝔪_p/𝔪_p² → Ω_{Y/k} ⊗ κ(p) → Ω_{κ(p)/k} → 0 is split exact because κ(p) is formally smooth over k (Tag 06A6, for k → O_{Y,p} → κ(p))"]
