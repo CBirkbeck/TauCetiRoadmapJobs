@@ -1,0 +1,16 @@
+{
+ "review": {
+  "status": "accepted",
+  "reviewer": "independent-review-PRREVIEW-AbelianSchemesWithThetaStructuresAndTheirCohomology~33",
+  "head": "30a5c546d793ba81655a3f44b58ba127811e471b",
+  "pr": 4656,
+  "folder": "ShortGRH/AbelianSchemesWithThetaStructuresAndTheirCohomology",
+  "date": "2026-12-08",
+  "findings": 0,
+  "blocking": 0,
+  "corrections": 0,
+  "format_notes": 0,
+  "notes": "incremental re-review of 8 changed lines since a7a9df2. Checked: the four narrowed citations of PadicPeriodRings (9.7 Needs, 10.11 proof route and Needs, supplier list) resolved against PadicPeriodRings §§6.1, 7.2, 7.3 at this head, with the adjacent citations of CrystallineRepresentationsAndKisinModules §3.1, §7.2 (f), (g), §§7.3–7.4; 9.7 (b) and 10.11 (a) recomputed on degenerate and two-term instances (adversarial table, 5 rows). Previous review had no findings; its C01 (description now names #3533 and the order) and N01 (ranges narrowed) are repaired. Seeded sample: only 9.7 falls in the changed text; the rest untouched and not reopened. Automatic checks all passed; dependency check 0 problems, no UPWARD or CYCLE; Suggested.lean elaborates with the sorry warning only; no change outside the pull request's own folders; title and description agree with the head.",
+  "text": "f14bf25c9fa3d361"
+ }
+}
