@@ -2,7 +2,7 @@
 
 Reviewers, red-team passes and errata jobs record every mistake they find in a source while checking a roadmap's locators: misprints (slips whose intended meaning is clear), errors (a false statement or proof step) and gaps (a step the source does not justify), each with the roadmap, the board pull request or errata job and the head that reported it. Collected by the board sync from the `## Source issues` sections of review, red-team and errata comments; the data is in `errata/source-issues.json`.
 
-15100 mistakes recorded on the board: 8455 misprints, 3997 errors, 2140 gaps, 508 unparsed bullets.
+15108 mistakes recorded on the board: 8461 misprints, 3997 errors, 2142 gaps, 508 unparsed bullets.
 Errata jobs have read the cited sources of 60 roadmaps; in those of 2 they found no mistake.
 The explorer's register (to 2026-10-21) holds 15335 more, kept in `errata/explorer/`: 1525 awaiting review, 13582 confirmed, 228 rejected.
 
@@ -642,6 +642,7 @@ The explorer's register (to 2026-10-21) holds 15335 more, kept in `errata/explor
 ## abramovich-karu2000
 
 - **Gap** at Lemma 5.3: the source says the normalized base change has `|T|` components, proved for toric varieties over an algebraically closed field; it should be carry that hypothesis when quoted for toroidal morphisms over other fields; affects nothing. Found by ToroidalSemistableReduction (#27713 at c8c2bea, 2026-12-08, claude fable).
+- **Gap** at Theorem 2.1: the source says X is projective and surjective over B with geometrically integral generic fibre; it should be also say X is integral, as its proof assumes; affects nothing. Found by ToroidalSemistableReduction (#27713 at 345e05f, 2026-12-08, claude fable).
 - **Gap** at the proof of Lemma 5.2: the source says the source says, for one local model, that the fibre is reduced exactly when the lattice points of the cone map onto those of its image; it should be : for the cone and all its faces (`(x,y) ↦ x²y` maps `ℕ²` onto ℕ with non-reduced fibre); affects the proof. Found by ToroidalEmbeddings (#27652 at 280d94f, 2026-12-08, claude fable).
 - **Error** at the proof of Lemma 5.2: the source says the fibre ideal is radical exactly when the lattice points of the one cone map onto those of its image; it should be : for the cone and each of its faces (`(x,y) ↦ x²y` is onto on the quadrant and its fibre is not reduced); affects the proof. Found by ToroidalEmbeddings (#27778 at da09bba, 2026-12-08, claude fable).
 
@@ -669,14 +670,19 @@ The explorer's register (to 2026-10-21) holds 15335 more, kept in `errata/explor
 
 - **Misprint** at Definition 5.1.1 (2), p. 1574: the source says the source divides `b_i` by the product of the factorials `b_j!`; it should be the product of `(b_j − 1)!`, as in the concatenation formula and the description of the value set that follow; affects a stated result. Found by WeightedResolutionCharacteristicZero (#27748 at 85b0f68, 2026-12-08, claude fable).
 - **Misprint** at Definition 5.1.1 (2), printed p. 1574: the source says the denominator of `a_i` is the product of the `b_j!`; it should be the product of the `(b_j − 1)!`, as its own concatenation formula and §7.1 use; affects a stated result. Found by WeightedResolutionCharacteristicZero (#27585 at 632a247, 2026-12-08, claude fable).
+- **Misprint** at Definition 5.1.1 (2), printed page 1574: the source says the source divides `b_i` by the product of the factorials of the earlier `b_j`; it should be the product of the factorials of `b_j − 1`, as in the recursion printed after it and in §7.1; affects a stated result. Found by WeightedResolutionCharacteristicZero (#27748 at e1fab60, 2026-12-08, claude fable).
 - **Misprint** at Theorem 1.2.2 (3), p. 1559: the source says the base change of the step as a fibre product over `Y` with `Y₁`; it should be the fibre product with `Y′`; affects a stated result. Found by WeightedResolutionCharacteristicZero (#27748 at 85b0f68, 2026-12-08, claude fable).
 - **Misprint** at Theorem 1.2.2 (3), printed p. 1559: the source says the last fibre product is taken with `Y₁`; it should be with `Y′`; affects nothing. Found by WeightedResolutionCharacteristicZero (#27585 at 632a247, 2026-12-08, claude fable).
+- **Misprint** at Theorem 1.2.2 (3), printed page 1559: the source says the last fibre product over `Y` with `Y₁`; it should be with `Y′`, the base change along the smooth morphism; affects nothing. Found by WeightedResolutionCharacteristicZero (#27748 at e1fab60, 2026-12-08, claude fable).
 - **Misprint** at Theorem 1.2.5 (3), p. 1560: the source says the source sets `b_l` equal to `a_l` times the product of `b_i!`; it should be the product of `(b_i − 1)!`; affects a stated result. Found by WeightedResolutionCharacteristicZero (#27748 at 85b0f68, 2026-12-08, claude fable).
 - **Misprint** at Theorem 1.2.5 (3), printed p. 1560: the source says `b_l = a_l ∏ b_i!`; it should be `a_l ∏ (b_i − 1)!`, the integers of §5.1; affects a stated result. Found by WeightedResolutionCharacteristicZero (#27585 at 632a247, 2026-12-08, claude fable).
+- **Misprint** at Theorem 1.2.5 (3), printed page 1560: the source says the source multiplies `a_l` by the factorials of the earlier `b_i`; it should be the factorials of `b_i − 1`, the integrality statement of §5.1; affects a stated result. Found by WeightedResolutionCharacteristicZero (#27748 at e1fab60, 2026-12-08, claude fable).
 - **Misprint** at Theorem 6.3.1 (2)(b), printed p. 1581: the source says the pulled back ideal is the preimage of `I′`; it should be the preimage of `I`; affects nothing. Found by WeightedResolutionCharacteristicZero (#27585 at 632a247, 2026-12-08, claude fable).
+- **Misprint** at Theorem 6.3.1 (2)(b), printed page 1581: the source says the pulled-back ideal with a prime on `I`; it should be the preimage of `I` itself; affects nothing. Found by WeightedResolutionCharacteristicZero (#27748 at e1fab60, 2026-12-08, claude fable).
 - **Misprint** at the proof of Proposition 4.4.1, p. 1574: the source says the source multiplies the `m`-eigenspace by the `j`-th power of `x` and applies the `j`-th derivative; it should be the `m`-th power and the `m`-th derivative divided by `m!`; affects nothing. Found by WeightedResolutionCharacteristicZero (#27748 at 85b0f68, 2026-12-08, claude fable).
 - **Misprint** at the proof of Proposition 4.4.1, printed p. 1574: the source says the `m`-th eigenspace is recovered by the `j`-th derivative of `x^j` times it; it should be the `m`-th derivative of `x^m` times it, divided by `m!`; affects nothing. Found by WeightedResolutionCharacteristicZero (#27585 at 602b8a1, 2026-12-08, claude fable).
 - **Misprint** at the proof of Theorem 6.2.1, p. 1580: the source says in the decomposition of the completed coefficient ideal the source writes the term with `x₁` to the first power with the first restricted ideal; it should be carry the ideal of index `a₁! − 1`; affects nothing. Found by WeightedResolutionCharacteristicZero (#27748 at 85b0f68, 2026-12-08, claude fable).
+- **Misprint** at the proof of Theorem 6.2.1, printed page 1580: the source says the displayed decomposition has the term `x₁` times the first restricted ideal next to last; it should be `x₁` times the one of index `a₁! − 1`, as in Proposition 4.4.1; affects nothing. Found by WeightedResolutionCharacteristicZero (#27748 at e1fab60, 2026-12-08, claude fable).
 
 ## abramovich-temkin2017
 
@@ -11718,6 +11724,7 @@ The explorer's register (to 2026-10-21) holds 15335 more, kept in `errata/explor
 ## karu2000
 
 - **Gap** at Conjecture 1.3 and Theorem 1.6, pp. 112–114: the source says the modification is of the fibre product `X ×_B B′`; it should be of its component dominating X, the fibre product need not be irreducible; affects nothing. Found by ToroidalSemistableReduction (#27713 at c8c2bea, 2026-12-08, claude fable).
+- **Gap** at Conjecture 1.3 and Theorem 1.6, pp. 112–114: the source says the modification is of the fibre product; it should be of the component dominating X, since the fibre product need not be irreducible; affects nothing. Found by ToroidalSemistableReduction (#27713 at 345e05f, 2026-12-08, claude fable).
 
 ## Kato
 
@@ -12252,6 +12259,10 @@ The explorer's register (to 2026-10-21) holds 15335 more, kept in `errata/explor
 - **Misprint** at §2, definition of ω_J preceding (4), pp. 5–6 (Kogan–Miller line 284): the source says to sum weights in columns n+1−j_i, giving q_{3}=t⁻³z₁₃ when n=3; it should be sum ω_{i,j_{k+1−i}} for increasingly ordered J of size k, yielding polynomial q_J with constant antidiagonal coefficient; affects a stated result. Found by GroebnerGeometry (ERRATA-GroebnerGeometry at 163d43c, 2026-10-24, codex gpt-6-astra).
 - **Misprint** at §5, dimension comparison preceding Proposition 11, p. 12 (Kogan–Miller line 607): the source says to take the complex dimension of the line bundle Lλ_τ itself; it should be take the dimension of Γ(Lλ_τ), the space of sections; affects the proof. Found by GroebnerGeometry (ERRATA-GroebnerGeometry at 163d43c, 2026-10-24, codex gpt-6-astra).
 - **Error** at §5, dominant weights and branching formula (8), pp. 10–11 (Kogan–Miller line 548 and line 557): the source says dominant weights and branching weights are strictly decreasing positive sequences; it should be allow weakly decreasing integer weights; even λ=(3,2,1) branches to μ=(2,2), omitted by the printed restriction; affects a stated result. Found by GroebnerGeometry (ERRATA-GroebnerGeometry at 163d43c, 2026-10-24, codex gpt-6-astra).
+
+## kollar2007
+
+- **Misprint** at the proof of Claim 99.9, printed page 57: the source says the first factor with the exponents `b_i`; it should be use the chosen `d_i ≤ b_i`, which sum to `r`; affects nothing. Found by WeightedResolutionCharacteristicZero (#27748 at e1fab60, 2026-12-08, claude fable).
 
 ## kontorovichtao-pntplus
 
