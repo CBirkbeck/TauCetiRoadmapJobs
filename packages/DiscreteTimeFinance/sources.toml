@@ -1,0 +1,33 @@
+schema = "tauceti-roadmap-sources/v1"
+roadmap = "DiscreteTimeFinance"
+
+[[source]]
+id = "Kevei"
+locator_scheme = "theorem"
+locator = "Theorem 1"
+url = "https://www.math.u-szeged.hu/~kevei/tanitas/jegyzet/finance-risk_notes.pdf"
+fetched_from = "https://www.math.u-szeged.hu/~kevei/tanitas/jegyzet/finance-risk_notes.pdf"
+fetched_at = "2026-12-08T22:01:49Z"
+sha256 = "931b1bc844573e320650b4cfe2fa816c7c27cd83e4369cd7d0e24dad9089631c"
+licence_class = "author-page"
+status = "certified"
+accessed = "2026-12-08"
+cited_for = ["4.3"]
+
+[[source]]
+id = "EchenimGuiolPeltier"
+authors = "Mnacho Echenim, Hervé Guiol, Nicolas Peltier"
+title = "Formalizing the Cox-Ross-Rubinstein pricing of European derivatives in Isabelle/HOL"
+year = 2018
+arxiv = "1807.09873v2"
+locator_scheme = "section"
+locator = "Introduction"
+url = "https://arxiv.org/abs/1807.09873v2"
+fetched_from = "https://arxiv.org/pdf/1807.09873v2"
+fetched_at = "2026-12-08T22:02:56Z"
+sha256 = "4d4afb35a7e5c303a0af628dc5b398225320401a2f79c25c6f8bff09dd006d09"
+licence_class = "open-repository"
+status = "certified"
+accessed = "2026-12-08"
+version_note = "arXiv v2"
+cited_for = ["References"]
