@@ -1,0 +1,16 @@
+{
+ "review": {
+  "status": "accepted",
+  "reviewer": "independent-review-PRREVIEW-TensorGroupActionsAndEquivariantization~5",
+  "head": "f4346a35fb5145653c804e7afe407552d9313268",
+  "pr": 4751,
+  "folder": "TensorGroupActionsAndEquivariantization",
+  "date": "2026-12-08",
+  "findings": 0,
+  "blocking": 0,
+  "corrections": 1,
+  "format_notes": 0,
+  "notes": "incremental re-review of 4 changed lines since d9ef877: both previous small corrections (C01 Mathlib namespace in the Needs line of 3.1, C02 graded-category carrier in the Mathlib contract) repaired; CategoryTheory.Limits.HasFiniteBiproducts, BraidedCategory, Center and HalfBraiding checked by #check at the pin; seeded target 3.1 checked where the diff falls; automatic checks all passed, Suggested.lean elaborates with no message, depcheck 0 problems; description read against the head (one stale sentence, C01); no change outside the folder.",
+  "text": "ab8d8cdf6bab72b1"
+ }
+}
