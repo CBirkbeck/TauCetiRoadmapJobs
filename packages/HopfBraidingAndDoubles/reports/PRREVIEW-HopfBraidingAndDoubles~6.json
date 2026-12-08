@@ -1,0 +1,16 @@
+{
+ "review": {
+  "status": "accepted",
+  "reviewer": "independent-review-PRREVIEW-HopfBraidingAndDoubles~6",
+  "head": "620998dddb72ecbc6d3f4bd487b2eb232c60a9f6",
+  "pr": 4747,
+  "folder": "HopfBraidingAndDoubles",
+  "date": "2026-12-08",
+  "findings": 0,
+  "blocking": 0,
+  "corrections": 0,
+  "format_notes": 0,
+  "notes": "incremental re-review of 14 changed lines since 293d5a7: the previous review had no findings; its C01, N01 and N02 are applied correctly (2.1 naming of RMat.antipode_sq, 1.2 universe sentence, 3.1 half-braiding route). Changed passages recomputed on k[C2], Sweedler H4 and k[G]; EGNO (7.46), (7.47), Def 7.14.5, Prop 7.14.6, Ex 7.14.7 reread. Suggested.lean unchanged and elaborates with sorry as the only warnings; dependency check 0 problems; automatic checks all passed; description read against the head. Kassel locators not verifiable (untouched).",
+  "text": "8ac03d5f277fb08f"
+ }
+}
