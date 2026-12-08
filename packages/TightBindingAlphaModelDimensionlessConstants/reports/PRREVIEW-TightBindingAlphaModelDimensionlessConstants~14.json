@@ -1,0 +1,16 @@
+{
+ "review": {
+  "status": "needs_changes",
+  "reviewer": "independent-review-PRREVIEW-TightBindingAlphaModelDimensionlessConstants~14",
+  "head": "7c1eabbc7a7534095c38c30eda4edbeb56516ca8",
+  "pr": 3912,
+  "folder": "TightBindingAlphaModelDimensionlessConstants",
+  "date": "2026-12-08",
+  "findings": 1,
+  "blocking": 1,
+  "corrections": 1,
+  "format_notes": 1,
+  "notes": "incremental re-review of 42 changed lines since 7e61375. Checked: each remark of the previous report (R01, C01-C04, N01: all repaired; the repair of R01 left a docstring sentence false at m = 0, raised as R01 P2); the changed 6.3 passages recomputed on seven instances (characteristic polynomial at m and -m, eigenvector residual, the interval (-sqrt 3, 1)); the Needs line of Layer 6 against the definition of pathSinVec and three Mathlib names at the pin; citations of GraphSpectra 2.6 and TightBindingAlphaModel 1.1 resolved; the pull request text against the head; dependency check 0 problems; lake env lean on Suggested.lean gives 36 sorry warnings only; one automatic check set aside as a false positive (a physlib name read as the roadmap's own). Kogut-Susskind 1975 could not be read.",
+  "text": "aeb0b6c7cc310843"
+ }
+}
