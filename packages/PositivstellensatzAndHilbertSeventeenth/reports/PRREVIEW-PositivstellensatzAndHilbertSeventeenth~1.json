@@ -1,0 +1,16 @@
+{
+ "review": {
+  "status": "accepted",
+  "reviewer": "independent-review-PRREVIEW-PositivstellensatzAndHilbertSeventeenth~1",
+  "head": "c1d51b4a3282068aa25966d19e3921542be9de1d",
+  "pr": 4776,
+  "folder": "PositivstellensatzAndHilbertSeventeenth",
+  "date": "2026-12-08",
+  "findings": 0,
+  "blocking": 0,
+  "corrections": 4,
+  "format_notes": 2,
+  "notes": "Full review. Adversarial pass over every statement with computed values (28 table rows; identities, ranks and Polya exponents recomputed in exact arithmetic). Suggested.lean elaborated: 26 sorry warnings, no error; one-tactic probe closes none of the 26 admitted statements; 46 elaborated types compared with the README. 19 pinned declarations opened; 32 cross-roadmap citations resolved; dependency check 0 problems; automatic checks all passed. Seeded sample: only 7.3 (and 7.2) could be checked against a text (Pfister-Scheiderer, arXiv version); the locators into Bochnak-Coste-Roy, Marshall, Prestel-Delzell and Prasolov are not verifiable (no legal copy) and are listed for the human reviewers.",
+  "text": "fabc19b247c72452"
+ }
+}
