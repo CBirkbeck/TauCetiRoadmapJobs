@@ -1,0 +1,16 @@
+{
+ "review": {
+  "status": "accepted",
+  "reviewer": "independent-review-PRREVIEW-VariationalInequalities~4",
+  "head": "bcf02ea52c293d2f32c7494eb6486208435e973a",
+  "pr": 4670,
+  "folder": "VariationalInequalities",
+  "date": "2026-12-08",
+  "findings": 0,
+  "blocking": 0,
+  "corrections": 0,
+  "format_notes": 0,
+  "notes": "incremental re-review of 27 changed lines since c5bc8da. Checked: the four previous remarks (R01, C01, N01, N02) all repaired, with the new Conventions sentences recomputed (modulus 0 is monotonicity; F x = -2x fails modulus -1; the bound of 1.3 is trivial for α ≤ 0), the overview's Lions–Stampacchia bullet against 2.2 and the Lean signature, and the Layer 3 Example; no statement or Lean line changed; the seeded sample falls outside the changed passages and stands from the previous review; the pull request's text agrees with the head; automatic checks rerun, all passed; depcheck 0 problems; Suggested.lean elaborates with 14 sorry warnings only; nothing changed outside the folder.",
+  "text": "a69f5f73be3ef67a"
+ }
+}
