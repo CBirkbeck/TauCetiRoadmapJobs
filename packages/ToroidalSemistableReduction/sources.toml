@@ -9,15 +9,15 @@ year = 2000
 venue = "Invent. Math. 139 (2000), 241-273"
 arxiv = "alg-geom/9707012v1"
 locator_scheme = "theorem"
-locator = "§0.3, Definition 0.1, Theorem 0.3, Definition 0.4, §0.10, Theorem 2.1, Lemma 4.1, Proposition 4.4 with its proof, Proposition 5.1, Lemmas 5.2, 5.3, 5.6, 5.8, Proposition 5.9, Proposition 6.5, Proposition 7.1, Definitions 8.1-8.3, Conjecture 8.4, Proposition 8.5 with its proof"
+locator = "§0.3, §0.4, Definition 0.1, Theorem 0.3, Definition 0.4, §0.10, Theorem 2.1 with §2.3, Lemma 4.1, Remark 4.2, Proposition 4.4 with its proof, Proposition 5.1 with its proof, Lemmas 5.2, 5.3, 5.6, 5.7, 5.8, Proposition 5.9 with its covering package, Proposition 6.5, Proposition 7.1, Lemmas 7.2 and 7.3, Definition 8.1, Conjecture 8.4, §8.2 (the example of a weakly semistable, non-semistable cone)"
 url = "https://arxiv.org/abs/alg-geom/9707012v1"
 fetched_at = "2026-12-08T08:11:49Z"
 sha256 = "d8ea2413d02d52091b06aab4581f42628a3678f082c20784c204961ffbbed8d3"
 licence_class = "operator-local"
 status = "certified"
 accessed = "2026-12-08"
-version_note = "read as arXiv:alg-geom/9707012v1, a preliminary version; numbering of that version, the published numbering not checked (the published text is paywalled); Casalaina-Martin and Illusie-Temkin cite the published Theorem 0.3, Definition 1.3 and an item 4.6 that v1 does not have"
-cited_for = ["S2", "S3", "S5", "S6", "Scope (Conjectures 0.2 and 8.4, named only)"]
+version_note = "read as arXiv:alg-geom/9707012v1, a preliminary version; numbering of that version, the published numbering not checked (the published text is paywalled); Casalaina-Martin and Illusie-Temkin cite the published Theorem 0.3, Definition 1.3 and an item 4.6 that v1 does not have; Theorem 2.1 omits that X is integral, which its proof assumes (§2.3 replaces X by its normalization), and 8.1 adds it"
+cited_for = ["0.1", "0.2", "1.1", "2.1", "2.2", "2.3", "3.2", "3.3", "4.1", "4.2", "4.3", "4.4", "7.1", "7.2", "7.3", "8.1", "8.4", "Scope (Conjectures 0.2 and 8.4, named only)"]
 
 [[source]]
 id = "karu2000"
@@ -28,7 +28,7 @@ venue = "Discrete Comput. Geom. 23 (2000), 111-120"
 doi = "10.1007/s004549910006"
 arxiv = "alg-geom/9711020"
 locator_scheme = "theorem"
-locator = "Theorem 1.1, Conjecture 1.3, §1.1, Definition 1.4, Conjecture 1.5 and the paragraphs after it, Theorem 1.6 (printed pp. 111-114)"
+locator = "Theorem 1.1, Conjecture 1.3, §1.1, Definition 1.4, Conjecture 1.5 and the paragraph after it, Theorem 1.6 (printed pp. 111-114); §2.1, §2.2 with Lemmas 2.1 and 2.2, Definitions 3.1-3.2, Proposition 3.4, Corollary 3.5, Proposition 4.1, §5 and Example 5.1 (printed pp. 114-120)"
 url = "https://personal.math.ubc.ca/~karu/papers/semist23.pdf"
 fetched_from = "https://personal.math.ubc.ca/~karu/papers/semist23.pdf"
 fetched_at = "2026-12-08T08:11:56Z"
@@ -37,7 +37,7 @@ licence_class = "author-page"
 status = "certified"
 accessed = "2026-12-08"
 version_note = "published text from the author page; the arXiv version alg-geom/9711020 numbers the definition and the combinatorial conjecture 1.3 and 1.4"
-cited_for = ["S2", "S4", "S6"]
+cited_for = ["1.1", "1.2", "2.2", "2.3", "3.2", "4.4", "6.4", "8.5"]
 
 [[source]]
 id = "kkms1973"
@@ -47,12 +47,12 @@ year = 1973
 venue = "Lecture Notes in Mathematics 339, Springer"
 doi = "10.1007/BFb0070318"
 locator_scheme = "page"
-locator = "the theorem on p. 53; Chapter II, pp. 98-108 (Lemma 1, p. 102; Lemma 2, p. 103; p. 107); Chapter III, Theorem 4.1, p. 161; Chapter IV §3"
+locator = "the theorem on p. 53; Chapter II, Lemma 1, p. 102, and Lemma 2, p. 103; Chapter III, Example 2.3 and Theorem 4.1, p. 161; Chapter IV §3"
 url = "https://doi.org/10.1007/BFb0070318"
 licence_class = "none"
 status = "uncertified"
-version_note = "paywalled; cited by its locator without the text, the locators being those printed by Casalaina-Martin (Theorem 3.1, Examples 3.2-3.4), Karu (Theorem 1.1), Abramovich-Rojas and Kollar-Nicaise-Xu (paragraph 16)"
-cited_for = ["S3", "S4"]
+version_note = "paywalled; cited by its locator without the text, the locators being those printed by Casalaina-Martin (Theorem 3.1, Examples 3.2-3.4), Karu (Theorem 1.1, §1.1), T. Saito (proof of Lemma 2.3 (3), Lemma 2.5) and Kollar-Nicaise-Xu (paragraph 16)"
+cited_for = ["1.2", "1.3", "3.2", "6.2", "6.4"]
 
 [[source]]
 id = "casalaina-martin2013"
@@ -62,7 +62,7 @@ year = 2013
 venue = "A Celebration of Algebraic Geometry, Clay Math. Proc. 18, Amer. Math. Soc., 2013, 65-117"
 arxiv = "1207.1048v3"
 locator_scheme = "theorem"
-locator = "Theorem 3.1 (printed p. 78), Examples 3.2-3.4, Remark 3.5 and the sketch of proof of Theorem 3.1 (pp. 78-80), Theorem 9.1 (printed p. 106) and the paragraphs after it"
+locator = "Theorem 3.1 (printed p. 78), Examples 3.2-3.4, Remark 3.5 and the sketch of proof of Theorem 3.1 (pp. 78-80), Theorem 9.1 and the family (9.1) (printed p. 106)"
 url = "https://www.claymath.org/library/proceedings/cmip018c.pdf"
 fetched_at = "2026-12-08T08:12:33Z"
 sha256 = "c019fddc17137e46149d03feef3d29a73b1f33aa51a902e5fe5db359b609f44e"
@@ -70,7 +70,7 @@ licence_class = "operator-local"
 status = "certified"
 accessed = "2026-12-08"
 version_note = "published text: the Clay Mathematics Institute's open copy of the whole volume, operator-local copy; printed page numbers are those of the volume"
-cited_for = ["S3", "S4", "S5"]
+cited_for = ["3.2", "4.4", "6.3", "6.4", "8.4"]
 
 [[source]]
 id = "kawamata1981"
@@ -87,7 +87,7 @@ licence_class = "operator-local"
 status = "certified"
 accessed = "2026-12-08"
 version_note = "published text (Numdam), operator-local copy"
-cited_for = ["S3"]
+cited_for = ["7.1"]
 
 [[source]]
 id = "saito2004"
@@ -96,7 +96,7 @@ title = "Log smooth extension of a family of curves and semi-stable reduction"
 year = 2004
 venue = "J. Algebraic Geom. 13 (2004), 287-321"
 locator_scheme = "theorem"
-locator = "§1.2, Definition 1.6, Lemma 1.7, Theorem 1.8; §2.1, Lemma 2.1; §2.2, Definition 2.2, Lemmas 2.3-2.5; §2.3, Lemmas 2.6-2.8, Theorem 2.9"
+locator = "Definition 1.6 and the statements after it, Lemma 1.7, Theorem 1.8; §2.2 with Definition 2.2, Lemmas 2.3 and 2.5 and the proof of Lemma 2.3; Lemmas 2.7 and 2.8, Theorem 2.9"
 url = "https://www.ms.u-tokyo.ac.jp/preprint/pdf/2001-27.pdf"
 fetched_at = "2026-12-08T08:12:35Z"
 sha256 = "3509222cb54cbd32e85eeea3cffe54d3940e0ee116a15322def8b2810174e0fa"
@@ -104,7 +104,7 @@ licence_class = "operator-local"
 status = "certified"
 accessed = "2026-12-08"
 version_note = "read as the preprint UTMS 2001-27 (University of Tokyo, 2001), operator-local copy; numbering of the preprint, the published numbering not checked (the published text was not opened)"
-cited_for = ["S1", "S3", "S4"]
+cited_for = ["1.2", "1.3", "3.1", "3.2", "5.1", "5.2", "5.3", "6.1"]
 
 [[source]]
 id = "illusie-temkin2014-x"
@@ -114,7 +114,7 @@ year = 2014
 venue = "Astérisque 363-364 (2014), 167-212, Exposé X"
 arxiv = "1207.3648"
 locator_scheme = "theorem"
-locator = "§3.3.3, Remark 3.3.4, Theorem 3.4, §3.6.1, Remark 3.6.2, Propositions 3.6.4 and 3.6.5, Remark 3.6.6, Theorem 3.7 with its proof, Theorem 3.9, Theorem 3.10, Remark 3.10.1, Erratum"
+locator = "Theorem 2.4 (ii) with Step 3 of its proof in §2.6, §3.3.3, Remark 3.3.4, §3.6.1, Remark 3.6.2, Propositions 3.6.4 and 3.6.5, Remark 3.6.6, Theorem 3.7 with its proof, Remark 3.7.1, Theorem 3.9, Theorem 3.10, Remark 3.10.1"
 url = "https://www.numdam.org/item/AST_2014__363-364__167_0.pdf"
 fetched_at = "2026-12-08T08:12:38Z"
 sha256 = "d83e8f2c0b3149ec3e92596ef6d0c2760ef9321943b41116f01cc5662edfb41a"
@@ -122,7 +122,7 @@ licence_class = "operator-local"
 status = "certified"
 accessed = "2026-12-08"
 version_note = "published text (Numdam), operator-local copy; Proposition 3.6.5 differs from the arXiv version of the volume (the published text adds a hypothesis)"
-cited_for = ["S2", "S5"]
+cited_for = ["0.3", "3.1", "3.3", "4.1", "4.3", "5.4", "8.2", "8.3", "8.4"]
 
 [[source]]
 id = "knx2018"
@@ -140,7 +140,7 @@ licence_class = "operator-local"
 status = "certified"
 accessed = "2026-12-08"
 version_note = "read as arXiv:1510.02446v1, operator-local copy; numbering of that version, the published numbering not checked"
-cited_for = ["S4"]
+cited_for = ["6.2"]
 
 [[source]]
 id = "adk2013"
@@ -158,7 +158,7 @@ licence_class = "operator-local"
 status = "certified"
 accessed = "2026-12-08"
 version_note = "published text (journal typesetting) from the page of K. Karu, one of the authors; operator-local copy"
-cited_for = ["S5"]
+cited_for = ["8.1"]
 
 [[source]]
 id = "abramovich2018icm"
@@ -168,15 +168,15 @@ year = 2018
 venue = "Proc. Int. Cong. Math. 2018 (Rio de Janeiro), Vol. 2, 523-546"
 arxiv = "1711.09976"
 locator_scheme = "theorem"
-locator = "Theorems 5.2.2 and 5.3.2 and the paragraph after the latter"
+locator = "§5.3 (the coordinate form of a semistable morphism), Theorems 5.2.2 and 5.3.2 and the paragraph after the latter"
 url = "https://arxiv.org/abs/1711.09976"
 fetched_at = "2026-12-08T08:12:41Z"
 sha256 = "7496e76d16ef2ecb54586539c0f3e33c7d860a74afaa44a36ddbc60671fc2b7e"
 licence_class = "operator-local"
 status = "certified"
 accessed = "2026-12-08"
-version_note = "read as the arXiv version, operator-local copy; used only to cross-check the published numbering of Abramovich-Karu (Theorems 0.3 and 2.1) and the status of the general conjecture"
-cited_for = ["Sources (numbering cross-check)"]
+version_note = "read as the arXiv version, operator-local copy; numbering of arXiv:1711.09976v1; also used to cross-check the published numbering of Abramovich-Karu (Theorems 0.3 and 2.1)"
+cited_for = ["4.4", "Scope (the semistable reduction conjecture, named only)"]
 
 [[source]]
 id = "abramovich-rojas1998"
@@ -202,15 +202,15 @@ title = "Semistable reduction in characteristic 0"
 year = 2019
 arxiv = "1810.03131v2"
 locator_scheme = "theorem"
-locator = "Theorems 2.7, 4.5, 4.7"
+locator = "Definition 2.2 and §4.2.1 (cited as locators of a definition and of the coordinate characterization); Theorems 2.7, 4.5, 4.7 (named only)"
 url = "https://arxiv.org/abs/1810.03131v2"
 fetched_at = "2026-12-08T08:12:05Z"
 sha256 = "09ac6958cc75d7fb2223a17b3109831da2ff5c8cc8a4df51e4fa577cea578700"
 licence_class = "operator-local"
 status = "certified"
 accessed = "2026-12-08"
-version_note = "preprint, arXiv v2; no journal record found; named only, not a target"
-cited_for = ["Scope (named only, not a target)"]
+version_note = "preprint, arXiv v2; no journal record found; its theorems are named only, not targets; Definition 2.2 and §4.2.1 are cited only beside the published sources for the same definition and characterization"
+cited_for = ["1.1", "4.4", "Scope (Theorems 2.7, 4.5 and 4.7, named only)"]
 
 [[source]]
 id = "tsuji2019"
@@ -225,7 +225,7 @@ url = "https://doi.org/10.2140/tunis.2019.1.185"
 licence_class = "none"
 status = "uncertified"
 version_note = "not opened: the landing page is on a host in no licence class; cited only for attribution, the statements used being printed in Illusie-Temkin, Exposé X, §3.6"
-cited_for = ["S2 (attribution)"]
+cited_for = ["0.3 (attribution)", "4.3 (attribution)"]
 
 [[source]]
 id = "yoshioka1995"
@@ -238,4 +238,21 @@ locator = "the case U = X_K of T. Saito, Theorem 1.8, as attributed there"
 licence_class = "none"
 status = "uncertified"
 version_note = "not opened; cited only for attribution, as T. Saito cites it after Theorem 1.8"
-cited_for = ["S4 (attribution)"]
+cited_for = ["6.1 (attribution)"]
+
+[[source]]
+id = "stacks"
+authors = "The Stacks project authors"
+title = "The Stacks project"
+year = 2026
+locator_scheme = "tag"
+locator = "Tag 00R4"
+url = "https://stacks.math.columbia.edu/tag/00R4"
+fetched_from = "https://stacks.math.columbia.edu/download/algebra.pdf#nameddest=00R4"
+fetched_at = "2026-12-08T10:39:51Z"
+sha256 = "b035a1f02104906a1820636cd332a0d7962fef3318d207a056634cb14dc86947"
+licence_class = "open-repository"
+status = "certified"
+accessed = "2026-12-08"
+version_note = "Tag 00R4 (Algebra, Lemma 10.128.1): a local homomorphism from a regular local ring to a Cohen-Macaulay local ring with the dimension formula is flat; read in the chapter Commutative Algebra"
+cited_for = ["5.1", "5.2", "5.3", "5.4"]
