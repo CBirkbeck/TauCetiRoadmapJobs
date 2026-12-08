@@ -242603,10 +242603,42 @@
    "reported": "2026-12-08",
    "reporter": "claude fable",
    "comment": "https://github.com/TauCetiProject/TauCetiRoadmapJobs/pull/27487#issuecomment-7507211063"
+  },
+  {
+   "kind": "misprint",
+   "source": "abramovich-quek2024",
+   "locator": "Example 2.11, printed page 11",
+   "says": "the vertex `(0, 0, 3)` gives the `z′u₁`-chart",
+   "should": "the `z′u₂`-chart, as its own irrelevant ideal `(x′, y′z′, z′u₂)` and the facet values `6, 6, 6` and `2, 2, 6` show",
+   "affects": "nothing",
+   "note": "",
+   "roadmap": "WeightedBlowUps",
+   "job": "REV-DESIGN-WeightedBlowUps~3",
+   "board_pr": 27457,
+   "head": "b847961",
+   "reported": "2026-12-08",
+   "reporter": "claude fable",
+   "comment": "https://github.com/TauCetiProject/TauCetiRoadmapJobs/pull/27457#issuecomment-7508245172"
+  },
+  {
+   "kind": "error",
+   "source": "abramovich-quek2024",
+   "locator": "Example 2.10, printed page 10",
+   "says": "the weighted blow-up is the multi-weighted one with `b = gcd(w)` for all `n`",
+   "should": "require `n ≥ 2`, since for `n = 1` there is no exceptional ray and the result is `𝔸¹`",
+   "affects": "a stated result",
+   "note": "",
+   "roadmap": "WeightedBlowUps",
+   "job": "REV-DESIGN-WeightedBlowUps~3",
+   "board_pr": 27457,
+   "head": "b847961",
+   "reported": "2026-12-08",
+   "reporter": "claude fable",
+   "comment": "https://github.com/TauCetiProject/TauCetiRoadmapJobs/pull/27457#issuecomment-7508245172"
   }
  ],
- "scanned_to": "2026-12-08T05:36:21Z",
- "updated": "2026-12-08T05:36:45Z",
+ "scanned_to": "2026-12-08T06:28:08Z",
+ "updated": "2026-12-08T06:29:01Z",
  "covered": [
   {
    "job": "ERRATA-TemperleyLieb",
