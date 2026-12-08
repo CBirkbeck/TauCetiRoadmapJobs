@@ -1,0 +1,16 @@
+{
+ "review": {
+  "status": "needs_changes",
+  "reviewer": "independent-review-PRREVIEW-AccessibleLimits~2",
+  "head": "3dc8034b2d7ded68177c6e77aa0aa625365d894c",
+  "pr": 4658,
+  "folder": "ModelCategoryTheory/AccessibleLimits",
+  "date": "2026-12-08",
+  "findings": 1,
+  "blocking": 1,
+  "corrections": 4,
+  "format_notes": 1,
+  "notes": "Full re-review. Previous review's R01-R04, C01-C06, N02, N03 repaired. One finding: the two Lean preimage theorems (README 6.2.1) lose the section variables kappa and IsClosedUnderCardinalFilteredColimits on elaboration (checked with #check at the pins; repaired form elaborates). Sample: all eleven sampled sections; 20 locators in Positselski, 2 GKR, 2 HTT, 1 Joyal-Street read and agree; Adamek-Rosicky (5) and Makkai-Pare (1) not readable. 33 library declarations opened at the pins. Automatic checks all passed; Suggested.lean elaborates with 19 sorry warnings only; dependency check 0 problems; one-tactic probes run (isIsofibration_ι closes by unfolding, the rest do not). Overlap with pull request 2269 left to the human reviewers.",
+  "text": "37f9a6a5e12588e2"
+ }
+}
