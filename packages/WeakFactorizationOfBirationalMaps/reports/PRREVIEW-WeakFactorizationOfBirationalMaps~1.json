@@ -1,0 +1,16 @@
+{
+ "review": {
+  "status": "accepted",
+  "reviewer": "independent-review-PRREVIEW-WeakFactorizationOfBirationalMaps~1",
+  "head": "0863f6bd1c8e5ae31da3b43648956e9a2e0acddd",
+  "pr": 4809,
+  "folder": "WeakFactorizationOfBirationalMaps",
+  "date": "2026-12-08",
+  "findings": 0,
+  "blocking": 0,
+  "corrections": 3,
+  "format_notes": 2,
+  "notes": "Full review at 0863f6b. Sample: all 15 seeded targets (0.1, 1.3, 1.4, 2.2, 3.4, 4.1, 4.3, 5.1, 6.1, 6.2, 6.4, 7.2, 7.3, 8.4, 8.5) verified against akmw2002, abramovich-temkin2017/2018/2019, wlodarczyk2000/2009, matsuki2000, bonavero2002, temkin2018 (about 125 locators). Automatic checks all passed; depcheck 47 roadmaps, 176 edges, 0 problems; Suggested.lean elaborates with sorry as the only warning; #check of the 5 declarations matches the README. Adversarial table of 23 rows with computed values; downstream use checked for 8.5, 8.4 and Bittner's presentation; overlap with ToroidalEmbeddings, ToroidalSemistableReduction, ToricWeakFactorization, WeightedBlowUps, NormalizedLinksAndModelFunctions, AdicCoefficientsAndComparisonsPartII, ResolutionOfSingularitiesCharacteristicZero, NashBlowups: nothing shared. Three declared gaps precise and slug-matched. Corrections: Wlodarczyk 2000 Def 2 labelling (6.1), wall labels in the 8.2 Check, one description sentence. Nine source issues recorded.",
+  "text": "9a6d2f9133657e32"
+ }
+}
