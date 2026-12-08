@@ -1,0 +1,16 @@
+{
+ "review": {
+  "status": "accepted",
+  "reviewer": "independent-review-PRREVIEW-NeronModelsAndSemistableAbelianVarieties~23",
+  "head": "dbc05b14977a693dbc353e00478b92318abf63ee",
+  "pr": 4656,
+  "folder": "NeronModelsAndSemistableAbelianVarieties",
+  "date": "2026-12-08",
+  "findings": 0,
+  "blocking": 0,
+  "corrections": 0,
+  "format_notes": 4,
+  "notes": "incremental re-review of 0 changed lines since 30a5c54; checked: the folder's 8 citations of PadicPeriodRings against that README at this head and its diff since 30a5c54 (monodromy normalisation, logarithm branch and semistable predicate recomputed); the pull request's title and description against the head and the folder's change (no sentence contradicted); the seeded sample falls in no changed passage; automatic checks all passed; dependency check 0 problems; Suggested.lean elaborates with sorry warnings only; four format notes carried on untouched text.",
+  "text": "d260e31dc0a1d59e"
+ }
+}
