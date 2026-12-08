@@ -1,0 +1,16 @@
+{
+ "review": {
+  "status": "accepted",
+  "reviewer": "independent-review-PRREVIEW-AffineHeckePolynomialRepresentations~3",
+  "head": "6fec9e8d444a7dfa0b46c1dd8dfdc27ff787faf5",
+  "pr": 4804,
+  "folder": "AffineHeckePolynomialRepresentations",
+  "date": "2026-12-08",
+  "findings": 0,
+  "blocking": 0,
+  "corrections": 3,
+  "format_notes": 4,
+  "notes": "Full re-review. Previous R01 and C01-C05 repaired, N02 partly. Sampled 1.1, 1.2, 1.3, 2.1, 2.2: all identities recomputed (operator values, quadratic, cross, choice of theta_(-e_i) against SR.1.5, intertwiner square, regular locus, Ore condition for the localization). Macdonald 2003 not readable legally: 0 of 6 source locators verified, listed under Not verifiable and for the human reviewers. Suppliers SR.1.5 and TypeAHeckeAlgebras 1.1 read on main; pinned TypeAHeckeAlgebra declarations and MvPolynomial.esymmAlgEquiv opened. Dependency check: 0 problems. Suggested.lean elaborates with sorry as the only warning; one-tactic probe closes none of the five theorems. Automatic checks all passed.",
+  "text": "44a4444776c63c55"
+ }
+}
