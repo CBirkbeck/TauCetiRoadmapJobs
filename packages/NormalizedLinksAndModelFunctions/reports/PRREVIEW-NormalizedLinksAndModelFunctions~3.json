@@ -1,0 +1,26 @@
+{
+ "review": {
+  "status": "accepted",
+  "reviewer": "independent-review-PRREVIEW-NormalizedLinksAndModelFunctions~3",
+  "head": "d8b2a38038509455c4b5eba42a787e53144d53d1",
+  "pr": 4796,
+  "folder": "NormalizedLinksAndModelFunctions",
+  "date": "2026-12-08",
+  "findings": 0,
+  "blocking": 0,
+  "corrections": 1,
+  "format_notes": 2,
+  "notes": "incremental re-review of 73 changed lines since 8241663: the new ToroidalEmbeddings citations (sections 2.3, 3.4, 6.1-6.3) read at the board package and compared with 5.5, the Scope and the supplier contract; sampled target 5.5 checked where it falls in the change (MN Proposition 3.1.9); previous C01 and C02 repaired, N01 and N02 carried; title and description read against the head, no contradiction; dependency check 0 problems; elaboration gives nine sorry warnings only; automatic checks all passed; nothing changed outside the folder.",
+  "text": "92df7effc9a8a8d0",
+  "carried": {
+   "from": "d8b2a38038509455c4b5eba42a787e53144d53d1",
+   "head": "f2761f79983ee8df15bda521c0c4b4129e226d33",
+   "findings": 1,
+   "lines": 6,
+   "folders": [
+    "NormalizedLinksAndModelFunctions"
+   ],
+   "corrections": true
+  }
+ }
+}
