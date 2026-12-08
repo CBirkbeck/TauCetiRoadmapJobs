@@ -1,0 +1,25 @@
+{
+ "review": {
+  "status": "needs_changes",
+  "reviewer": "independent-review-PRREVIEW-AnalyticNumberTheoryPartI~31",
+  "head": "dbb307908fdee0e395cb3ca43d68b82beb535dea",
+  "pr": 4811,
+  "folder": "AnalyticNumberTheoryPartI",
+  "date": "2026-12-08",
+  "findings": 1,
+  "blocking": 1,
+  "corrections": 3,
+  "format_notes": 2,
+  "notes": "review of the change against main: 17 changed lines since 7d85c93. Checked: new §1.10 (Linnik's theorem) and its consumer bullet. Every step of the route was recomputed against §§0.6, 1.4, 1.4c, 1.4d, 1.7, and all Checks were verified. Ownership was checked against RieszSumsOverPrimesAndExceptionalZeros on main and open PR #3027: Linnik's theorem already has an owner (P2). Seeded sample: none of the 15 targets lies in the changed text. Bombieri 1987 §6 Théorème 13 p. 39 was checked. Automatic checks all passed. Depcheck: 0 problems. lake env lean exits 0 with 62 sorry warnings. A Linnik statement probe elaborates. Previous notes N01/N02 are not repaired (untouched text).",
+  "text": "624034684ab05899",
+  "deferred": [
+   {
+    "id": "D01",
+    "severity": "P2",
+    "title": "Linnik's theorem already has an owner, so §1.10 gives it a second one, and a third once #3027 merges",
+    "where": "GaloisSectionsPadicPeriodMaps README, its four citations of §1.10, this pull request",
+    "raised": "PRREVIEW-AnalyticNumberTheoryPartI~31"
+   }
+  ]
+ }
+}
