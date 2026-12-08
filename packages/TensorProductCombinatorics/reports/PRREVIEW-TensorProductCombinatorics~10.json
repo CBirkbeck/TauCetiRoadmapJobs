@@ -1,0 +1,16 @@
+{
+ "review": {
+  "status": "accepted",
+  "reviewer": "independent-review-PRREVIEW-TensorProductCombinatorics~10",
+  "head": "2279c5ebd74b8da72560b8d5d6ad089764da981b",
+  "pr": 4352,
+  "folder": "TensorProductCombinatorics",
+  "date": "2026-12-08",
+  "findings": 0,
+  "blocking": 0,
+  "corrections": 1,
+  "format_notes": 0,
+  "notes": "review of the change against main: 36 changed lines since 109d9bc. A pure rename of 'moment map' to 'momentum map' in 7.2, 7.3, the layer guide, scope, supplier paragraph and one docstring line. Recomputed every statement in the renamed passages (CP^1 momentum image, central-character value, Segre sum, vanishing at a norm minimum, GL1 and GL2 checks); read KTW II section 8 (arXiv math/0107011v2) for the 7.3 locator; old heading anchors match the former slugs and nothing links to them; 9 layers kept; depcheck 0 problems; Suggested.lean elaborates with 22 sorry warnings only; the anchor-line scanner hits set aside as false positives. One small correction on untouched text (the 2*pi factor in the first Check of 7.2).",
+  "text": "1ed344e6a4f79bbe"
+ }
+}

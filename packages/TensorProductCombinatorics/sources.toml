@@ -1,0 +1,21 @@
+schema = "tauceti-roadmap-sources/v1"
+roadmap = "TensorProductCombinatorics"
+
+[[source]]
+id = "KTW2"
+authors = "Allen Knutson, Terence Tao, Christopher Woodward"
+title = "The honeycomb model of GL(n) tensor products II: Puzzles determine facets of the Littlewood-Richardson cone"
+year = 2001
+venue = "Journal of the AMS, 17 (2004) 19-48"
+arxiv = "math/0107011v2"
+locator_scheme = "section"
+locator = "§8"
+url = "https://arxiv.org/abs/math/0107011v2"
+fetched_from = "https://arxiv.org/pdf/math/0107011v2"
+fetched_at = "2026-12-08T02:26:33Z"
+sha256 = "e1a9db86510855e2ee573ce25b57a0996f59510c7059cbc7fe8c7888bd26bec6"
+licence_class = "open-repository"
+status = "certified"
+accessed = "2026-12-08"
+version_note = "arXiv v2"
+cited_for = ["7.3"]
