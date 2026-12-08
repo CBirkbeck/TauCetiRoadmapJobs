@@ -10,7 +10,7 @@ venue = "Transactions of the American Mathematical Society 370 (2018), no. 11, 7
 doi = "10.1090/tran/7209"
 arxiv = "1412.4676v2"
 locator_scheme = "theorem"
-locator = "2.1, 2.2, 2.5, 2.17, 2.21-2.23, 2.26-2.28, 3.1-3.6, 3.10, 3.11, 3.13, 3.14, 3.15, 3.18, 4.6-4.8, 4.11, Proposition 4.21, Proposition 5.7, proof of Theorem 6.4; §§4-10 (scope only)"
+locator = "2.17, 2.21-2.27, 3.1-3.6, 3.10, 3.11, 3.13, 3.14, 3.15, 3.18, 4.6-4.8, 4.11; §§4-10 (scope only)"
 url = "https://doi.org/10.1090/tran/7209"
 fetched_at = "2026-12-08T03:01:54Z"
 sha256 = "621d6f607e3a6240e867b57d310e620dcc9d97afa3d8c6a396df8a20ddd094b1"
@@ -18,7 +18,7 @@ licence_class = "operator-local"
 status = "certified"
 accessed = "2026-12-08"
 version_note = "The arXiv version 1412.4676v2 was read; its paragraph numbering (n.m) is the one cited. The printed journal text was not opened."
-cited_for = ["1.2", "1.5", "1.6", "2.1", "2.2", "2.3", "2.4", "Scope and ownership (Remark (3.18), §§4-10)"]
+cited_for = ["1.2", "1.3", "1.4", "1.5", "1.6", "2.1", "2.2", "2.3", "2.4", "3.2", "Scope and ownership (Remark (3.18), §§4-10)"]
 
 [[source]]
 id = "BBT"
@@ -29,7 +29,7 @@ venue = "Advances in Mathematics 234 (2013), 217-238"
 doi = "10.1016/j.aim.2012.10.016"
 arxiv = "1201.4227v3"
 locator_scheme = "theorem"
-locator = "§2.4.1, §2.4.2, §3.3.2, Proposition 4.5.1; Theorem 2.4.8 (scope only)"
+locator = "§2.4.2, §3.3.2, Proposition 4.5.1; Theorem 2.4.8 (scope only)"
 url = "https://doi.org/10.1016/j.aim.2012.10.016"
 fetched_at = "2026-12-08T03:01:57Z"
 sha256 = "05471491c3a6ced24de83fa540ddc3d0ee6b375c357d50625afbe4615737f25b"
@@ -48,7 +48,7 @@ venue = "Transactions of the American Mathematical Society 371 (2019), no. 5, 35
 doi = "10.1090/tran/7441"
 arxiv = "1711.03909v1"
 locator_scheme = "theorem"
-locator = "§§2.1-2.3, Definition 2.4, Lemmas 2.5-2.8, 2.13, Propositions 2.9, 2.12, 3.1, 5.1; Theorem B (scope only)"
+locator = "§§2.2, 2.3, Definition 2.4, Lemmas 2.5, 2.6, 2.8, 2.13, Propositions 2.9, 2.12, 3.1; Proposition 5.1, Theorem B (scope only)"
 url = "https://doi.org/10.1090/tran/7441"
 fetched_at = "2026-12-08T03:01:59Z"
 sha256 = "7c6dfa861ee57fcf2159975df1fa9fa28abe2d9cf71cf4e4796229009626c664"
@@ -56,7 +56,7 @@ licence_class = "operator-local"
 status = "certified"
 accessed = "2026-12-08"
 version_note = "The arXiv version 1711.03909v1 was read and is the numbering cited; the printed text was not opened."
-cited_for = ["1.2", "1.3", "1.7", "2.3", "2.5", "2.6", "Scope and ownership (Proposition 5.1, Theorem B)"]
+cited_for = ["1.1", "1.2", "1.3", "1.7", "2.3", "2.5", "2.6", "Scope and ownership (Proposition 5.1, Theorem B)"]
 
 [[source]]
 id = "BFJ08"
@@ -66,7 +66,7 @@ year = 2008
 venue = "Publications of the Research Institute for Mathematical Sciences 44 (2008), no. 2, 449-494"
 arxiv = "math/0702487v2"
 locator_scheme = "theorem"
-locator = "Setting, §§1.1-1.7, Definitions 1.3, 1.7, 1.12, Remark 1.4, Lemmas 1.6, 1.10, Propositions 1.11, 1.14, 1.15, Theorem 1.13"
+locator = "Setting, §§1.1, 1.3-1.6, Definitions 1.3, 1.12, Remark 1.4, Lemmas 1.6, 1.10, Propositions 1.11, 1.14, 1.15, Theorem 1.13"
 url = "https://arxiv.org/abs/math/0702487v2"
 fetched_at = "2026-12-08T03:02:06Z"
 sha256 = "ed10edf37ef2a9e8feab63e03fba83f283325ea7e0b6568b3eb5af12777dcf3a"
@@ -74,7 +74,7 @@ licence_class = "operator-local"
 status = "certified"
 accessed = "2026-12-08"
 version_note = "The arXiv version was read and its numbering is cited; the published text was not compared."
-cited_for = ["2.5", "3.1", "4.1", "5.1", "5.2", "5.3", "5.5", "5.6"]
+cited_for = ["Conventions", "2.5", "3.1", "4.1", "5.1", "5.2", "5.3", "5.5", "5.6"]
 
 [[source]]
 id = "JM"
@@ -93,7 +93,7 @@ licence_class = "operator-local"
 status = "certified"
 accessed = "2026-12-08"
 version_note = "The arXiv version 1011.3699v3 was read; the filing reports the same numbering in the journal's open copy for §4.3 and Remarks 3.9, 4.11. Remark 3.3 chooses a divisor restricting to the given one on W and containing the exceptional locus, which is impossible when that locus meets W outside the given divisor; the roadmap proves the statement of Remark 3.4 by principalization instead. Corollary 4.10 asks for a pair adapted to v, which Definition 3.5 defines only for quasi-monomial v; its proof gives the pair over the closure of the centre without adaptedness, the form the roadmap states. Remark 4.11 needs dim X >= 1."
-cited_for = ["1.6", "3.1", "5.1", "5.2", "5.3", "5.4", "5.5", "5.7", "Downstream consumers"]
+cited_for = ["1.6", "3.1", "5.1", "5.2", "5.3", "5.4", "5.5", "5.7", "Downstream consumers", "Scope and ownership (§§5-7)"]
 
 [[source]]
 id = "BdFFU"
@@ -103,7 +103,7 @@ year = 2015
 venue = "Recent advances in algebraic geometry, London Mathematical Society Lecture Note Series 417 (2015), 29-51"
 arxiv = "1307.0227v1"
 locator_scheme = "theorem"
-locator = "§§2.1-2.3, Definitions 2.1, 2.2, Theorem 2.3, Proposition 2.4; §§3-5 (scope only)"
+locator = "§§2.1, 2.2 with (2.2), Definition 2.2, Theorem 2.3, Proposition 2.4; §§3-5 (scope only)"
 url = "https://arxiv.org/abs/1307.0227v1"
 fetched_at = "2026-12-08T03:02:15Z"
 sha256 = "066ba2c3792a01ac1e0edbc202e4b9efe4c6ed3e0aa0181868ffb194173bb7eb"
@@ -111,7 +111,7 @@ licence_class = "operator-local"
 status = "certified"
 accessed = "2026-12-08"
 version_note = "The arXiv version 1307.0227v1 was read and is the numbering cited; the printed volume was not opened. Proposition 2.4 (b) prints the inequality in the direction opposite to its proof; the roadmap states the direction the proof gives."
-cited_for = ["3.1", "5.2", "5.3", "5.5", "5.6", "Downstream consumers"]
+cited_for = ["Conventions", "3.1", "5.2", "5.3", "5.5", "5.6", "Downstream consumers", "Scope and ownership (§§3-5)"]
 
 [[source]]
 id = "BJ"
@@ -130,7 +130,7 @@ licence_class = "operator-local"
 status = "certified"
 accessed = "2026-12-08"
 version_note = "The arXiv version was read and its numbering is cited; the published text was not compared."
-cited_for = ["1.3", "1.5", "1.6", "1.7", "3.1", "3.2", "4.2", "4.4", "Scope and ownership (§§1.2-1.4, 2.2)"]
+cited_for = ["1.3", "1.5", "1.6", "1.7", "3.1", "3.2", "4.2", "4.4", "Downstream consumers", "Scope and ownership (§§1.2-1.4, 2.2)"]
 
 [[source]]
 id = "BFJ16"
@@ -148,7 +148,7 @@ licence_class = "operator-local"
 status = "certified"
 accessed = "2026-12-08"
 version_note = "The arXiv version 1201.0187v2 was read and is the numbering cited."
-cited_for = ["1.7", "2.4", "3.1", "3.2", "4.3", "4.4", "5.1", "5.3", "5.4", "5.5", "5.6", "Scope and ownership (Theorem 3.15)"]
+cited_for = ["Conventions", "2.4", "3.1", "3.2", "4.3", "4.4", "5.1", "5.3", "5.4", "5.5", "5.6", "Downstream consumers", "Scope and ownership (Theorem 3.15)"]
 
 [[source]]
 id = "MN"
@@ -167,7 +167,7 @@ licence_class = "operator-local"
 status = "certified"
 accessed = "2026-12-08"
 version_note = "The arXiv version was read and its numbering is cited; the published text was not compared."
-cited_for = ["Conventions", "2.4", "3.1", "4.4", "5.1", "5.2", "5.3", "5.4", "5.5", "Downstream consumers"]
+cited_for = ["Conventions", "2.4", "3.1", "4.4", "5.1", "5.2", "5.3", "5.4", "5.5", "Downstream consumers", "Scope and ownership (§§4-6)"]
 
 [[source]]
 id = "ACP"
@@ -197,14 +197,14 @@ year = 2007
 venue = "manuscripta mathematica 123 (2007), no. 4, 381-451"
 doi = "10.1007/s00229-007-0094-2"
 locator_scheme = "theorem"
-locator = "Proposition et Définition 1.3, Remarque 1.4, Propositions 1.5, 1.6, Définition et Proposition 1.7, Remarque 1.8, Propositions 1.9-1.12, proof of Théorème 4.10, Définition 4.1, Définition et Proposition 4.4; scope: §§2-3, Théorème 3.26, Corollaire 3.27, Définition et Proposition 4.6, Proposition 4.7, Théorèmes 4.8, 4.10"
+locator = "Proposition et Définition 1.3, Remarque 1.4, Propositions 1.5, 1.6, Définition et Proposition 1.7, Remarque 1.8, Propositions 1.9-1.12, proof of Théorème 4.10, Définition et Proposition 4.4; scope: Théorème 3.26, Corollaire 3.27, Définition et Proposition 4.6, Proposition 4.7, Théorèmes 4.8, 4.10"
 fetched_at = "2026-12-08T03:02:54Z"
 sha256 = "6672b60c8194d0af19c27c49848918516ebae6a971917c3e745fac67046343dd"
 licence_class = "operator-local"
 status = "certified"
 accessed = "2026-12-08"
 version_note = "The published article was read (operator-local copy). Définition et Proposition 4.4 (2) prints that the incidence complex is independent of the total order up to canonical isomorphism; the simplicial set does depend on the order (three components in a chain), and only its geometric realization does not. Proposition 1.10 (2) asserts that i_X is an isomorphism onto X^an exactly when a locally algebraic X is proper; the converse fails for an infinite disjoint union of points, and the roadmap states it for X of finite type, the case to which the cited valuative criterion of properness applies."
-cited_for = ["1.1", "1.2", "1.3", "1.4", "1.7", "2.1", "2.2", "2.5", "5.1", "Scope and ownership (§§2-3, Définition et Proposition 4.6, Proposition 4.7, Théorèmes 3.26, 4.8, 4.10)"]
+cited_for = ["1.1", "1.2", "1.3", "1.4", "1.7", "2.1", "2.2", "2.5", "5.1", "Scope and ownership (Théorème 3.26, Corollaire 3.27, Définition et Proposition 4.6, Proposition 4.7, Théorèmes 4.8, 4.10)"]
 
 [[source]]
 id = "EGA1"
@@ -243,7 +243,7 @@ title = "Integral Closure of Ideals, Rings, and Modules"
 year = 2006
 venue = "London Mathematical Society Lecture Note Series 336, Cambridge University Press"
 locator_scheme = "theorem"
-locator = "Theorem 6.8.3, Proposition 6.8.10, Definition 10.1.1"
+locator = "Definition 1.1.1, Theorem 6.8.3, Definition 10.1.1"
 fetched_at = "2026-12-08T05:04:57Z"
 sha256 = "a12705f066aee67648768bc37b58a37c661907dc3918a71974c1441bc551a18b"
 licence_class = "operator-local"
