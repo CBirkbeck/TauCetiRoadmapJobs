@@ -1,0 +1,16 @@
+{
+ "review": {
+  "status": "accepted",
+  "reviewer": "independent-review-PRREVIEW-HamiltonianReduction~13",
+  "head": "2279c5ebd74b8da72560b8d5d6ad089764da981b",
+  "pr": 4352,
+  "folder": "SymplecticGeometry/HamiltonianReduction",
+  "date": "2026-12-08",
+  "findings": 0,
+  "blocking": 0,
+  "corrections": 0,
+  "format_notes": 1,
+  "notes": "review of the change against main: 176 changed lines since 109d9bc. Word-level diff shows a pure rename moment map -> momentum map in README.md plus four kept-anchor lines; no statement, locator, layer id, Lean identifier or supplier citation changes; Suggested.lean unchanged and elaborates with two sorry warnings only. Seeded sample (the four scope paragraphs) read at head, library declarations they name opened at the pin; 2 source locators checked (Cannas da Silva Def 22.1, Meinrenken sec. 7); 7 layer ids kept; depcheck 0 problems; adversarial table with computed values for the changed passages. Anchor-tag scan set aside as a false positive (kept anchors of renamed headings). Terminology choice flagged to the human reviewers.",
+  "text": "1ed344e6a4f79bbe"
+ }
+}
