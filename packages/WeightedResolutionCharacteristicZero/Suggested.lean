@@ -15,9 +15,10 @@ Stated here:
   strictly decreasing sequence of invariants in bounded dimension finite;
 * unique admissibility at an arbitrary point of a smooth `k`-scheme, `k` of characteristic zero
   (README §3.4): among the centres at the point admissible for a nonzero proper ideal of the local
-  ring there is one of largest invariant, its invariant lies in `Γ_k`, and every admissible centre
-  with that invariant is the same centre; and, for an ideal sheaf, near the point the invariant is
-  at most its value there, with equality exactly on the support of that centre;
+  ring there is one of largest invariant, its invariant lies in `Γ_m`, `m` its number of
+  parameters, and every admissible centre with that invariant is the same centre; and, for an
+  ideal sheaf, near the point the invariant is at most its value there, with equality exactly on
+  the support of that centre;
 * upper semicontinuity of the invariant, and finiteness of its values on a quasi-compact smooth
   `k`-scheme (README §3.3);
 * invariance of the invariant under smooth morphisms (README §3.2).
@@ -142,7 +143,7 @@ Theorem 1.2.5 (1)–(2); Quek, Theorem 6.5, for the trivial logarithmic structur
 of characteristic zero, `Y` a smooth `k`-scheme, `p ∈ Y` any point, closed or not, and `I` a nonzero
 proper ideal of `𝒪_{Y,p}`. There is a centre at `p` admissible for `I`, the centre `J_p(I)`, whose
 invariant `inv_I(p)` is at least that of every admissible centre at `p`; `inv_I(p)` lies in
-`Γ_k`, `k` the number of parameters, that is, the numbers `b_i` of README §3.1 are integers; and an
+`Γ_m`, `m` the number of parameters, that is, the numbers `b_i` of README §3.1 are integers; and an
 admissible centre at `p` with invariant `inv_I(p)` is `J_p(I)`: it has the same monomial ideals. -/
 theorem exists_maximal_admissible_centre {k : Type u} [Field k] [CharZero k] {Y : Scheme.{u}}
     (f : Y ⟶ Spec (.of k)) [Smooth f] (p : Y) (I : Ideal (Y.presheaf.stalk p))
@@ -159,12 +160,12 @@ theorem exists_maximal_admissible_centre {k : Type u} [Field k] [CharZero k] {Y 
 Abramovich–Temkin–Włodarczyk, Theorem 5.3.1 (4) and Theorem 1.2.5 (1)). Let `k` be a field of
 characteristic zero, `Y` a smooth `k`-scheme, `I` an ideal sheaf on `Y` and `p ∈ Y` a point at which
 the stalk `I_p` is neither zero nor the unit ideal. There are an open neighbourhood `U` of `p` and a
-centre at `p` admissible for `I_p`, presented by the germs at `p` of sections `x₁, …, x_k` of `𝒪_Y`
-over `U` with exponents `a₁ ≤ ⋯ ≤ a_k`, such that at every point `q ∈ U` every centre admissible for
-`I_q` has invariant at most `(a₁, …, a_k)`, and some centre admissible for `I_q` has invariant
-`(a₁, …, a_k)` exactly when every `x_i` vanishes at `q`. At `q = p` this makes `(a₁, …, a_k)` the
+centre at `p` admissible for `I_p`, presented by the germs at `p` of sections `x₁, …, x_m` of `𝒪_Y`
+over `U` with exponents `a₁ ≤ ⋯ ≤ a_m`, such that at every point `q ∈ U` every centre admissible for
+`I_q` has invariant at most `(a₁, …, a_m)`, and some centre admissible for `I_q` has invariant
+`(a₁, …, a_m)` exactly when every `x_i` vanishes at `q`. At `q = p` this makes `(a₁, …, a_m)` the
 invariant `inv_I(p)`, so the centre is `J_p(I)`: on `U`, `inv_I ≤ inv_I(p)`, and the locus where
-`inv_I = inv_I(p)` is the support `V(x₁, …, x_k)` of `J_p(I)`. -/
+`inv_I = inv_I(p)` is the support `V(x₁, …, x_m)` of `J_p(I)`. -/
 theorem exists_maximal_admissible_centre_nhds {k : Type u} [Field k] [CharZero k]
     {Y : Scheme.{u}} (f : Y ⟶ Spec (.of k)) [Smooth f] (I : Y.IdealSheafData) (p : Y)
     (hI : stalkIdeal I p ≠ ⊥) (hI' : stalkIdeal I p ≠ ⊤) :

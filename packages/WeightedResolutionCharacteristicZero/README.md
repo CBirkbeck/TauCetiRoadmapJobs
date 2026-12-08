@@ -75,7 +75,9 @@ this README only.
   `TauCeti.AlgebraicGeometry.isRegularLocalRing_stalk_of_smooth`). The local statements (Layers 1–3)
   hold on every smooth `k`-scheme; those that maximise over `Y` (the finiteness of the values of the
   invariant in 3.3, the maximal admissible centre from 4.1 on) assume `Y` quasi-compact, or that the
-  invariant takes finitely many values, and say so. `n` is `dim Y`, finite when `Y` is quasi-compact.
+  invariant takes finitely many values, and say so. `n` is `dim Y`, finite when `Y` is quasi-compact; in
+  Layers 5 and 6, where `n` counts the steps of a sequence of blow-ups (`𝒴_n`, `X_n`), the value sets are
+  written `Γ_{dim 𝒴}` and `Γ̄_{dim 𝒴}`.
   The printed case of a smooth variety (Quek, §2: integral, separated, of finite type) is a special
   case. A Deligne–Mumford stack *smooth and of finite type over `k`* is one of
   SchemeAndStackFoundations §1.19 (`IsDeligneMumford`) whose structure morphism is smooth and of finite
@@ -97,7 +99,7 @@ this README only.
   `D²((x³)) = (x)`, while over `𝔽₃` the derivative ideal of `(x³)` is `(x³)` itself.
 - **Order on invariants.** Finite sequences of rationals are compared lexicographically, and a proper
   initial segment is *larger* than the sequence it begins (0.1). Witness:
-  `(1, 1, 1) < (1, 1, 2) < (1, 2, 1) < (1, 2) < (2, 2, 1)`. The empty sequence `()` is the invariant of
+  `(2, 2) < (2, 3) < (2) < (3, 3)`. The empty sequence `()` is the invariant of
   the zero ideal and the largest element; `(0)` is that of the unit ideal.
 - **Normalisation of the invariant.** `a_i = b_i / ∏_{j<i} (b_j − 1)!`, where `b_j` are the orders of
   the iterated coefficient ideals (3.1). Abramovich–Temkin–Włodarczyk, Definition 5.1.1 (2), prints
@@ -222,8 +224,9 @@ regular system of parameters of the regular local ring `𝒪_{Y,p}` (Mathlib `Is
   killed by `∂₁, …, ∂_r`; under it `∂_i`, `i ≤ r`, is Mathlib's `MvPowerSeries.pderiv`, and `∂_j`, `j > r`,
   acts on coefficients and so does not enlarge the set of monomials of a power series. Route: the
   nonzero polynomials in the `y_j` are units of `𝒪_{Y,p}`, so `K₀ = k(y_{r+1}, …, y_{n_p})` is a subfield over
-  which `κ(p)` is finite separable; Tau Ceti `TauCeti.residueFieldSection` gives the unique
-  `K₀`-coefficient field `s`, which the `∂_i`, `i ≤ r`, kill because they kill `K₀`; Tau Ceti
+  which `κ(p)` is finite separable; Tau Ceti `TauCeti.residueFieldSection` gives a `K₀`-coefficient
+  field `s`, the only one by `TauCeti.eq_residueFieldSection` (`κ(p)` is formally étale over `K₀`),
+  which the `∂_i`, `i ≤ r`, kill because they kill `K₀`; Tau Ceti
   `MvPowerSeries.exists_surjective_ringHom_of_isAdicComplete`, applied to `s` and the `x_i`, gives a
   surjection `κ(p)[[X]] → 𝒪̂_{Y,p}` that is `s` on constants and sends `X_i` to `x_i`, injective because both
   rings are regular local of dimension `r`.
@@ -232,11 +235,13 @@ An element of `𝔪_p` is part of a regular system of parameters exactly when it
 that is, when its class in the cotangent space `𝔪_p/𝔪_p²` is nonzero; a nonzero `x ∈ 𝔪_p` has a regular
 quotient `𝒪_{Y,p}/(x)` exactly then (Tau Ceti `TauCeti.IsRegularLocalRing.quotient_span_singleton_iff`).
 At closed points the three items above are ResolutionOfSingularitiesCharacteristicZero §1.1; Tau Ceti
-`TauCeti.exists_coordinates` covers the local rings with separable residue field over `k`, which are
-the closed points. *Needs:* Mathlib `IsRegularLocalRing`, `KaehlerDifferential`, `Derivation`,
+`TauCeti.exists_coordinates` covers the local rings whose residue field is formally étale over `k`, as
+the declaration asks, which on a smooth `k`-scheme are those whose residue field is finite over `k`,
+the local rings at the closed points. *Needs:* Mathlib `IsRegularLocalRing`, `KaehlerDifferential`, `Derivation`,
 `Algebra.FormallySmooth`, `MvPowerSeries.pderiv`; Tau Ceti
 `TauCeti.AlgebraicGeometry.isRegularLocalRing_stalk_of_smooth`, `TauCeti.formallySmooth_of_perfectField`,
-`TauCeti.residueFieldSection`, `MvPowerSeries.exists_surjective_ringHom_of_isAdicComplete`,
+`TauCeti.residueFieldSection`, `TauCeti.eq_residueFieldSection`,
+`MvPowerSeries.exists_surjective_ringHom_of_isAdicComplete`,
 `TauCeti.IsRegularLocalRing.quotient_span_singleton`, `AlgebraicGeometry.Smooth.exists_etale_affineSpace`;
 ResolutionOfSingularitiesCharacteristicZero §1.1.
 
@@ -397,7 +402,7 @@ and let `Ỹ ⊆ U × U` be the locus where `x₁ ⊗ 1 = 1 ⊗ x′₁`, `x_i �
 both factors form `Spec(κ(p) ⊗_{K₀} κ(p))`, finite étale over `κ(p)`; take for `p̃` its diagonal point.
 Then `κ(p̃) = κ(p)`, `φ` and `φ′` induce isomorphisms of completions, and the automorphism of `𝒪̂_{Y,p}`
 they define sends `x′₁ ↦ x₁`, fixes the `x_i` and the `y_j`, hence preserves the unique `K₀`-coefficient
-field of 1.1, on which it is the identity because it induces the identity of `κ(p)`: it is the
+field of 1.1 (`TauCeti.eq_residueFieldSection`), on which it is the identity because it induces the identity of `κ(p)`: it is the
 automorphism above. The conclusions hold at `p̃` by faithful flatness of completion, hence near `p̃` (for
 all `j` at once because `G(I, a)` is generated in degrees at most `a` (1.4), so that finitely many `G_j`
 suffice; for `h`, it suffices to take finitely many generators of the `k`-algebra `𝒪(U)`, `U` affine). At a closed point
@@ -405,7 +410,7 @@ suffice; for `h`, it suffices to take finitely many generators of the `k`-algebr
 system and a residue field finite over `k`, and of Abramovich–Temkin–Włodarczyk, Theorem 4.3.1. The étale
 gluing of ResolutionOfSingularitiesCharacteristicZero §4.1 for its homogenized ideal is the same
 construction for a different ideal. *Needs:* 1.1–1.4; Mathlib `AlgebraicGeometry.Etale`; Tau Ceti
-`AdicCompletion.faithfullyFlat_of_isLocalRing`.
+`AdicCompletion.faithfullyFlat_of_isLocalRing`, `TauCeti.eq_residueFieldSection`.
 
 **Checks.**
 - The cusp at the origin with `x₁ = y`, `x′₁ = y + x²` and `x₂ = x`: the automorphism `y ↦ y + x²` preserves
@@ -745,13 +750,22 @@ most `a₁` (2.2, order bound); if it is `a₁`, then `J′^{1/a₁}` is `D^{a�
 `J′ = (x₁^{a₁})` has length one, the monomial test (2.1) gives `I_p ⊆ (x₁^{a₁})`, so `I_p = (x₁^{a₁})` as
 `ord_p(I) = a₁`, and `J′ = J` with `inv_I(p) = (a₁)` (3.1); otherwise the restriction to `V(x₁)` of `J′^{(a₁−1)!}`
 is admissible for `I[2]` (2.2, for length at least two), so the induction hypothesis applies; equality of the
-restricted centres lifts by the exchange lemma. The fourth item follows from the second at the
-points `q`, with 3.3. *Needs:* 3.1–3.3; 2.1, 2.2; 1.4, 1.6.
+restricted centres lifts by the exchange lemma. For the fourth item, on an affine neighbourhood of `p` the set
+`{inv_I > inv_I(p)}` is `{inv_I ≥ α⁺}` for the successor `α⁺` of `inv_I(p)` in the well-ordered `Γ̄_n` (0.2),
+closed by 3.3, which gives `U` with `inv_I ≤ inv_I(p)` on `U`; shrinking `U`, `J` is `I`-admissible on `U` with
+invariant `inv_I(p)` at every point of `V(J) ∩ U` (first item; 2.1), so the second item at these points gives
+`V(J) ∩ U ⊆ {inv_I = inv_I(p)}`, and the third gives the last clause. The reverse inclusion is proved by
+induction on `k`, shrinking `U`: a point `q ∈ U` with `inv_I(q) = inv_I(p)` has `ord_q(I) = a₁`, so it lies on
+`V(D^{a₁−1}(I)) ⊆ V(x₁)` (1.3, second item), where `x₁` is again a maximal contact element of `(I, a₁)`;
+computing `inv_I(q)` with it (3.2) through the concatenation of 3.1 gives `inv_{I[2]}(q) = inv_{I[2]}(p)` for the
+same ideal `I[2]` on `V(x₁)`, and the induction hypothesis for `I[2]` puts `q` on `V(x₂, …, x_k)`. For `k = 1`,
+`I = (x₁^{a₁})` near `p` (3.1), and `ord_q(I) = a₁ ≥ 1` forces `x₁(q) = 0`. *Needs:* 3.1–3.3; 2.1, 2.2; 1.3, 1.4,
+1.6; 0.2.
 
 *In the local ring.* Read in `𝒪_{Y,p}` through presentations (2.1, local reading), the first three items
 say: for a nonzero proper ideal `I` of `𝒪_{Y,p}` there is a `CentrePresentation` `c` with
 `I ≤ CentrePresentation.ideal c 1` whose invariant `CentrePresentation.invariant c` is at least that of every
-presentation admissible for `I`; its invariant lies in `Γ_k`, `k` its length, by 3.1; and every admissible
+presentation admissible for `I`; its invariant lies in `Γ_m`, `m` its length, by 3.1; and every admissible
 presentation with the same invariant has the same monomial ideals for all rational `q`
 (`exists_maximal_admissible_centre`). Every ideal of `𝒪_{Y,p}` is the stalk of a coherent ideal on a
 neighbourhood of `p`, so this is the statement for coherent ideals, at every point, closed or not. The fourth
@@ -981,7 +995,7 @@ Define `(𝒴₀, I₀) = (𝒴, I)` and `(𝒴_{i+1}, I_{i+1}) = P₁(𝒴_i, I
   product of the pullbacks of the ideals `E_i^{a₁^{(i)}w₁^{(i)}}` of the successive steps;
 - for every smooth `f : 𝒴′ → 𝒴`, `P(𝒴′, I·𝒪_{𝒴′})` is obtained from `P(𝒴, I) ×_𝒴 𝒴′` by removing the empty blow-ups.
 
-Route: `max inv(I_i)` strictly decreases in the well-ordered set `Γ̄_n` (0.2), `𝒴_i` keeping dimension `n`, and
+Route: `max inv(I_i)` strictly decreases in the well-ordered set `Γ̄_{dim 𝒴}` (0.2), `𝒴_i` keeping the dimension of `𝒴`, and
 reaches `(0)` exactly when `I_i` is the unit ideal; nowhere-zeroness passes to weak transforms (2.3); each centre
 lies in `V(I_i)`, being `I_i`-admissible; functoriality is that of `P₁` (5.2).
 *Needs:* 5.1, 5.2; 0.2; 2.3; WeightedBlowUps §4.7.
@@ -1021,7 +1035,7 @@ transform of `X` (WeightedBlowUps §4.4 over a scheme; over a stack, gap wbu-sta
 (Abramovich–Temkin–Włodarczyk, Theorem 1.2.2, Theorem 1.2.5 and their proof in §6.3):
 
 - the support of `J̄(X, 𝒴)` is the locus of `|X|` where `inv_{(X,𝒴)}` attains its maximum `max inv(X, 𝒴)`; the
-  values lie in `Γ_n`, `n = dim 𝒴`, with integral `b`-sequences (0.2, 3.1);
+  values lie in `Γ_{dim 𝒴}`, with integral `b`-sequences (0.2, 3.1);
 - `(X₁, 𝒴₁)` is a DM pair with `X₁` nowhere dense or empty, and if `X₁ ≠ ∅` then
   `max inv(X₁, 𝒴₁) < max inv(X, 𝒴)`. Route: the weak transform `I₁` of `I_X` (5.2) is contained in `I_{X₁}`, because
   `I_X·𝒪_{𝒴₁} = E^ℓ·I₁ ⊆ I_{X₁}` and `E` is a nonzerodivisor on the strict transform; then 3.5 (monotonicity) and
@@ -1075,7 +1089,7 @@ in §6.3):
   and `(X_n, 𝒴_n) ×_𝒴 𝒴′ = (∅, 𝒴′)`;
 - under the same hypotheses, `X_n → X` is an isomorphism over the smooth locus of `X`.
 
-Route: finiteness from 6.1 and the well-ordering of `Γ̄_n` (0.2). Smoothness: each `X_i` is again generically
+Route: finiteness from 6.1 and the well-ordering of `Γ̄_{dim 𝒴}` (0.2). Smoothness: each `X_i` is again generically
 reduced and of constant codimension `c` in `𝒴_i`, its irreducible components on an atlas being the closures
 of those of `X_{i−1}` off the centre, which is nowhere dense in `X_{i−1}`, and `𝒴_i → 𝒴_{i−1}` being an
 isomorphism off the centre. The sequence stops at a centre containing a component `Z` of `|X_n|`; at its
@@ -1325,8 +1339,10 @@ Not in this roadmap, named by locator only:
   a field for instance, are regular local rings.
 - `AlgebraicGeometry.Smooth.exists_etale_affineSpace`: étale coordinates near every point of a smooth morphism.
 - `TauCeti.formallySmooth_of_perfectField`: field extensions of a perfect field are formally smooth.
-- `TauCeti.residueFieldSection` and `MvPowerSeries.exists_surjective_ringHom_of_isAdicComplete`: the coefficient
-  field of a complete local ring whose residue field is formally smooth over the base, and, for a prescribed ring map
+- `TauCeti.residueFieldSection`, `TauCeti.eq_residueFieldSection` and
+  `MvPowerSeries.exists_surjective_ringHom_of_isAdicComplete`: the coefficient field of a complete local ring whose
+  residue field is formally smooth over the base, the only one when the residue field is moreover formally
+  unramified over the base, and, for a prescribed ring map
   `s` onto the residue classes of an `I`-adically complete ring and a finite family generating `I`, a surjection from
   the power series ring that is `s` on constants and sends the variables to that family.
 - `AdicCompletion.faithfullyFlat_of_isLocalRing`: the completion of a Noetherian local ring is faithfully flat.
@@ -1356,7 +1372,7 @@ stacks (SchemeAndStackFoundations §1.22).
   and a closed substack `𝒵 ⊆ 𝒳`, the strict transform `Bl_{I_•𝒪_𝒵}𝒵` as a closed substack of `Bl_{I_•}𝒳`, whose pullback
   along every smooth `U → 𝒳` from a scheme is the strict transform of §4.4, and its compatibility with flat base
   change. Needed by 6.1 and, through it, 6.2–6.4. It is the stack form of §4.4's third item, obtained from §4.7 and the
-  base change of §1.5.
+  base change of §1.5. Section: §4.7 (weighted blow-ups over an algebraic stack).
 
 ### From TauCetiRoadmap.ResolutionOfSingularitiesCharacteristicZero
 
