@@ -1,0 +1,16 @@
+{
+ "review": {
+  "status": "needs_changes",
+  "reviewer": "independent-review-PRREVIEW-WeakFactorizationSystems~5",
+  "head": "f67628f40e48f1bdf03ceb60cb8ae8bf6902a81a",
+  "pr": 4659,
+  "folder": "ModelCategoryTheory/WeakFactorizationSystems",
+  "date": "2026-12-08",
+  "findings": 2,
+  "blocking": 2,
+  "corrections": 3,
+  "format_notes": 1,
+  "notes": "Full review. All five findings and five corrections of the previous review are repaired. Sample: every section 1.1-5.3 read against GKR, HKRS, Rosicky, Beke, HTT, Riehl at the locators (38 locators; Hovey, Garner 2009, Bourke-Garner, Rosicky-Tholen not readable). Targeted build passes; signature pass and one-tactic probe run in a scratch file; 36 Mathlib names of the contract checked at the pin; dependency check 0 problems. Automatic checks: the sorry inside two definitions is R02; the import of a sibling roadmap's module is C03. Findings: missing weak-factorization-system hypothesis in 3.3.3 and 4.1.1 (R01); sorry in copoint/point (R02).",
+  "text": "0ecacdc3d7eb2980"
+ }
+}
