@@ -1,0 +1,16 @@
+{
+ "review": {
+  "status": "accepted",
+  "reviewer": "independent-review-PRREVIEW-ExplicitMultiplicativeFunctions~19",
+  "head": "dbb307908fdee0e395cb3ca43d68b82beb535dea",
+  "pr": 4811,
+  "folder": "ExplicitMultiplicativeFunctions",
+  "date": "2026-12-08",
+  "findings": 0,
+  "blocking": 0,
+  "corrections": 1,
+  "format_notes": 2,
+  "notes": "review of the change against main: 109 changed lines since 7d85c93; the five gap contracts on ExplicitPrimeCounting replaced by its new sections 1.8, 3.9, 3.10, 4.8, 4.9 (checked against this head, each matching word for word); bounds recomputed to 1e8 (RamarePsiRange sup 0.751, sqrt bound sup 0.955, Axler threshold 46 909 074 sharp, section 4.8 sup 0.025) and against ramare2013aa (4.1)-(4.2) and vanlalngaia2017 Theorem 9; seeded sample checked where it falls in the change (1.4, 8.1; their changed sentences cite only uncertified sources); automatic checks all passed, depcheck 0 problems, Suggested.lean unchanged and elaborates with 16 sorry warnings only; no layer or item removed; no leftover gap slug; no id collision with the other open ExplicitPrimeCounting revisions",
+  "text": "b84675e18f4df600"
+ }
+}
