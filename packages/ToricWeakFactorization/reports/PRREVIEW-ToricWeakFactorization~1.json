@@ -1,0 +1,16 @@
+{
+ "review": {
+  "status": "accepted",
+  "reviewer": "independent-review-PRREVIEW-ToricWeakFactorization~1",
+  "head": "4016394f18804dcefd616a105ef6c29bb59217c0",
+  "pr": 4746,
+  "folder": "ToricWeakFactorization",
+  "date": "2026-12-08",
+  "findings": 0,
+  "blocking": 0,
+  "corrections": 1,
+  "format_notes": 1,
+  "notes": "Full review. Seeded sample (0.1, 1.2, 1.3, 2.2, 2.3, 2.4, 3.1, 3.4, 3.5, 3.6, 3.7, 4.3, 4.5, 5.2, 6.1) verified against the texts at their locators: about 89 locators in 11 sources (amr1999, wlodarczyk2009, wlodarczyk2003, akmw2002, abramovich-temkin2019, bonavero2002, matsuki2000, rohrer2011, hu2002, dasilva-karu2011, adiprasito-pak2024); morelli1996, wlodarczyk1997, sumihiro1974 uncertified and deconcini-procesi1985 waived, not read. Every Check and worked example recomputed (adversarial table, 27 rows). Automatic checks all passed; dependency check 46 roadmaps, 199 edges, 0 problems. lake env lean on Suggested.lean: only sorry warnings; #check @ on all 23 declarations, no section binders lost; one-tactic probe closes no theorem. Supplier citations resolved in ConeComplexesAndSubdivisions (open head), ScatteringDiagrams 1.1, WeilConjectures 6.2-6.4, ShimuraCompactifications 0.16 (main). Ownership searched across open heads and main: no second owner. Seven-word n-gram scan against 8 sources: no shared prose. One question to the author (form of WeilConjectures 6.3).",
+  "text": "05f98ca62fc5da01"
+ }
+}
