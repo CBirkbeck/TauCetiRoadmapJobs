@@ -1,0 +1,16 @@
+{
+ "review": {
+  "status": "accepted",
+  "reviewer": "independent-review-PRREVIEW-AbelianSchemesWithThetaStructuresAndTheirCohomology~36",
+  "head": "97abea898547528d673255603679c722c57ed178",
+  "pr": 4656,
+  "folder": "ShortGRH/AbelianSchemesWithThetaStructuresAndTheirCohomology",
+  "date": "2026-12-08",
+  "findings": 0,
+  "blocking": 0,
+  "corrections": 0,
+  "format_notes": 0,
+  "notes": "review of the change against main: 10 changed lines since 0898baf. Checked: the five renumbered citations of PadicPeriodRings (to §§6.1, 7.2-7.3 and §7.3) resolved at this head and compared with §§4.2-4.3 on main; 9.7 (b) and 10.11 (a) recomputed on instances (adversarial table, 7 rows); record comparison with the merge base (10 layers kept, no heading or declaration changed); elaboration of Suggested.lean (sorry warning only); dependency check 0 problems; automatic checks all passed; no change outside the pull request's own folders. The seeded sample lies in untouched, unaffected text and was not reopened; the previous review had no findings. The human reviewers' decision on PadicPeriodRings numbering was applied.",
+  "text": "1fb4d63abd775aba"
+ }
+}
