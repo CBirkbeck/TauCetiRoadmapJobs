@@ -2,7 +2,7 @@
 
 Reviewers, red-team passes and errata jobs record every mistake they find in a source while checking a roadmap's locators: misprints (slips whose intended meaning is clear), errors (a false statement or proof step) and gaps (a step the source does not justify), each with the roadmap, the board pull request or errata job and the head that reported it. Collected by the board sync from the `## Source issues` sections of review, red-team and errata comments; the data is in `errata/source-issues.json`.
 
-14991 mistakes recorded on the board: 8415 misprints, 3967 errors, 2106 gaps, 503 unparsed bullets.
+15003 mistakes recorded on the board: 8421 misprints, 3967 errors, 2108 gaps, 507 unparsed bullets.
 Errata jobs have read the cited sources of 60 roadmaps; in those of 2 they found no mistake.
 The explorer's register (to 2026-10-21) holds 15335 more, kept in `errata/explorer/`: 1525 awaiting review, 13582 confirmed, 228 rejected.
 
@@ -511,6 +511,10 @@ The explorer's register (to 2026-10-21) holds 15335 more, kept in `errata/explor
 - **Unparsed** (IntegralClosureOfIdealsAndReductionsPartII, #26716 at fe5345d, 2026-12-07): Error** in huneke-swanson at Lemma B.4.6, p. 417: the source says a universally catenary local ring is equidimensional exactly when its associated graded ring is; only "ring equidimensional implies graded ring equidimensional" holds (plane with a tangent parabola: the graded ring has one minimal prime); affects a stated result.
 - **Unparsed** (DefectOfValuedFields, #26745 at 5db2460, 2026-12-07): Gap** in K16 at Theorem 3.10: the source says the five conditions are equivalent for every nontrivially valued field of characteristic `p`; the equivalence of 1) and 2) needs `K` henselian (the `w`-henselization of `𝔽_p(t)` valued by an independent `v` satisfies 2) and not 1)); affects a stated result.
 - **Unparsed** (ToricWeakFactorization, #27317 at 90e500b, 2026-12-08): Misprint** in wlodarczyk2009 at the proof of Theorem 4.7.1: the source says a smooth variety dominating both sides projectively exists by Proposition 3.6.3; no such proposition exists and Corollary 3.6.3 concerns one dependent cone; affects nothing.
+- **Unparsed** (ToricWeakFactorization, #27376 at 68377bb, 2026-12-08): Misprint** in wlodarczyk2009 at Lemma 3.4.2: the source says upper boundary twice in the statement; the second should be the lower boundary; affects nothing.
+- **Unparsed** (ToricWeakFactorization, #27376 at 68377bb, 2026-12-08): Misprint** in wlodarczyk2009 at Theorem 4.7.1, proof: the source says Lemma 3.6.1 and Proposition 3.6.3; they are Lemma 3.6.2 and Corollary 3.6.3; affects nothing.
+- **Unparsed** (ToricWeakFactorization, #27376 at 68377bb, 2026-12-08): Misprint** in wlodarczyk2003 at Definition 10.4.2: the source says both boundary sets are defined with +ε·v; one of them should use −ε·v; affects nothing.
+- **Unparsed** (ToricWeakFactorization, #27376 at 68377bb, 2026-12-08): Misprint** in hu2002 at §4 (arXiv v1): the source says Lemma 4.1 for two different statements; the second should carry its own number; affects nothing.
 
 ## A
 
@@ -642,6 +646,7 @@ The explorer's register (to 2026-10-21) holds 15335 more, kept in `errata/explor
 
 ## abramovich-temkin2019
 
+- **Misprint** at Lemma 3.3.1, proof (arXiv v1): the source says any cone of Σ′₂ is isomorphic to a cone of Σ₁; it should be Σ₂; affects nothing. Found by ToricWeakFactorization (#27376 at 68377bb, 2026-12-08, claude fable).
 - **Gap** at §3.3: the source says cone complexes are the generalized ones with at most one face map between two cones; it should be assume a presentation closed under inverses of arrows; affects a stated result. Found by ConeComplexesAndSubdivisions (#26685 at 8c350c5, 2026-12-07, claude fable).
 - **Gap** at §3.3: the source says cone complexes are the generalized cone complexes in which a face map between two cones is unique; it should be this for reduced diagrams only; affects nothing. Found by ConeComplexesAndSubdivisions (#26783 at 98e2968, 2026-12-07, claude fable).
 - **Gap** at §3.3: the source says cone complexes are the generalized ones in which a face map between two cones is unique; it should be so for reduced diagrams only; affects nothing. Found by ConeComplexesAndSubdivisions (#26783 at 98e2968, 2026-12-07, claude fable).
@@ -1195,10 +1200,13 @@ The explorer's register (to 2026-10-21) holds 15335 more, kept in `errata/explor
 
 - **Error** at Example 4.1: the source says the eight-cone cobordism is π-nonsingular; it should be π-singular, with another example needed; affects nothing; corrected in print at matsuki2000, item 3. Found by ToricWeakFactorization (#27317 at 90e500b, 2026-12-08, claude fable).
 - **Error** at Example 4.1: the source says the eight-cone cobordism between the two square fans is π-nonsingular; it should be π-singular, with another example for non-collapsibility; affects nothing; corrected in print at matsuki2000, item 3. Found by ToricWeakFactorization (#27376 at 68377bb, 2026-12-08, claude fable).
+- **Gap** at Proposition 4.7, proof, printed p. 18: the source says the assembling is closed by the two cones over τ alone; it should be add the cones over the link of τ when τ lies in a larger cone; affects the proof. Found by ToricWeakFactorization (#27376 at 68377bb, 2026-12-08, claude fable).
 - **Error** at Proposition 7.8 and §7: the source says its procedure keeps the pointing-up condition and yields strong factorization; it should be not claim this, the condition can be lost; affects a stated result; corrected in print at matsuki2000, item 1. Found by ToricWeakFactorization (#27376 at 68377bb, 2026-12-08, claude fable).
+- **Gap** at Theorem 2.3, proof, printed p. 11: the source says the cones of any completion lying in the region between the two levels form a cobordism; it should be first cover the lateral walls, or assume complete support; affects the proof. Found by ToricWeakFactorization (#27376 at 68377bb, 2026-12-08, claude fable).
 - **Misprint** at the end of the proof of Proposition 4.7 (arXiv p. 19): the source says Step 3 completes the proof of Theorem 4.5; it should be Theorem 4.3, whose three steps these are; affects nothing. Found by ToricWeakFactorization (#27317 at 90e500b, 2026-12-08, claude fable).
 - **Gap** at the proof of Proposition 4.7 (arXiv p. 18, last display): the source says an assembling is closed by two cones on the lifted rays; it should be their joins with the lifted cones of the link of the assembled cone; affects the proof. Found by ToricWeakFactorization (#27317 at 90e500b, 2026-12-08, claude fable).
 - **Gap** at the proof of Proposition 4.7 (the star assembling case): the source says the source closes the construction with two cones over τ only; it should be add the cones joining them with the link of τ when τ lies in a larger cone; affects the proof. Found by ToricWeakFactorization (#27376 at 68377bb, 2026-12-08, claude fable).
+- **Misprint** at §1, outline, printed p. 9: the source says §7 discusses the generalization to the toroidal case; it should be §8; affects nothing. Found by ToricWeakFactorization (#27376 at 68377bb, 2026-12-08, claude fable).
 
 ## an
 
@@ -18523,10 +18531,17 @@ The explorer's register (to 2026-10-21) holds 15335 more, kept in `errata/explor
 
 - **Misprint** at Proposition 4.7.4 proof, printed p.64, line 2709: the source says the subgroup generated by S equals the fundamental set F; it should be equal the acting group Λ; affects the proof. Found by BallQuotientsAndComplexHyperbolicLattices (#14748 at f8d35e3, 2026-11-13, codex gpt-6-astra).
 
+## wlodarczyk2003
+
+- **Misprint** at Lemma 10.4.5: the source says the sum runs to n; it should be run to k+1; affects nothing. Found by ToricWeakFactorization (#27376 at 68377bb, 2026-12-08, claude fable).
+
 ## wlodarczyk2009
 
+- **Misprint** at Corollary 4.4.2, proof: the source says cones of type (3) have one positive and one negative ray; it should be type (4); affects nothing. Found by ToricWeakFactorization (#27376 at 68377bb, 2026-12-08, claude fable).
 - **Misprint** at Definition 4.2.1, type (2): the source says the symmetric case has k at least two and k equal to one; it should be k at least two and l equal to one; affects nothing. Found by ToricWeakFactorization (#27317 at 90e500b, 2026-12-08, claude fable).
+- **Misprint** at Definition 4.2.1, type (2): the source says "k ≥ 2 and k = 1" in the symmetric case; it should be k ≥ 2 and l = 1; affects nothing. Found by ToricWeakFactorization (#27376 at 68377bb, 2026-12-08, claude fable).
 - **Misprint** at Definition 4.2.1, type (5): the source says the symmetric case has k at least one and positive sign; it should be k at least two and negative sign, by the definition of the sign just above; affects nothing. Found by ToricWeakFactorization (#27317 at 90e500b, 2026-12-08, claude fable).
+- **Misprint** at Definition 4.2.1, type (5): the source says the symmetric case has sign + and k ≥ 1; it should be sign − and k ≥ 2; affects nothing. Found by ToricWeakFactorization (#27376 at 68377bb, 2026-12-08, claude fable).
 - **Misprint** at Definition 4.2.1, types (2) and (5): the source says "k ≥ 2 and k = 1" and gives sign + in the symmetric case of (5); it should be l = 1 and sign −; affects nothing. Found by ToricWeakFactorization (#27376 at 68377bb, 2026-12-08, claude fable).
 - **Misprint** at Lemma 3.4.2: the source says both alternatives of the statement concern the upper boundary; it should be the upper boundary for a negative coefficient and the lower boundary for a positive one; affects nothing. Found by ToricWeakFactorization (#27317 at 90e500b, 2026-12-08, claude fable).
 - **Misprint** at Lemma 3.4.2: the source says upper boundary in both alternatives; it should be lower boundary in the second, for an omitted ray of positive coefficient; affects nothing. Found by ToricWeakFactorization (#27376 at 68377bb, 2026-12-08, claude fable).
