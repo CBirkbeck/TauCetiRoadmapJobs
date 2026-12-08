@@ -1,0 +1,16 @@
+{
+ "review": {
+  "status": "accepted",
+  "reviewer": "independent-review-PRREVIEW-BreuilKisinModules~3",
+  "head": "30a5c546d793ba81655a3f44b58ba127811e471b",
+  "pr": 4656,
+  "folder": "BreuilKisinModules",
+  "date": "2026-12-08",
+  "findings": 0,
+  "blocking": 0,
+  "corrections": 1,
+  "format_notes": 1,
+  "notes": "review of the change against main: 39 changed lines since e13c39f. Checked: all 14 changed PadicPeriodRings citations in the README and the one changed docstring line of Suggested.lean, each read against PadicPeriodRings at this head (sections 1.1, 1.2, 2.1, 3.1-3.3, 4.1-4.3, 5.1, 5.2, 5.4, 5.5, 6.1, 6.2, 7.1-7.3); the conventions passing through them recomputed (branch log pi = 0 on K = Q_p, pi = p(1+p); monodromy sign and scale against N_p(u) = -1; A_max; the comparison-isomorphism predicates against dimension equality); unchanged supplier citations of PadicHodgeTheory, FiniteFlatGroupsAndIntegralPadicHodgeTheory, AInfCohomology and PadicLocalLanglandsForGL2Qp re-read where the pull request edits those roadmaps; both declared gaps still real. README at the merge base and at the head have the same 7 layers and headings; no declaration removed. Seeded sample: the changed passages contain no source locator; locators of the sampled targets whose Needs lines changed re-opened in BMS2018 and Liu2018. Automatic checks all passed; dependency check 0 problems, no UPWARD or CYCLE; lake env lean on Suggested.lean exits 0 with no output (the file declares nothing). Previous review had no findings and its small corrections are repaired on main. One small correction (Needs lines of 3.1 and 6.3 omit the section of the B_st to B_dR embedding), one format note, one question; none blocking.",
+  "text": "9dd634a20c517143"
+ }
+}
