@@ -1,0 +1,26 @@
+{
+ "review": {
+  "status": "accepted",
+  "reviewer": "independent-review-PRREVIEW-DefectOfValuedFields~2",
+  "head": "9f07653a4c255d68d0d8940a32101282270f9775",
+  "pr": 4714,
+  "folder": "DefectOfValuedFields",
+  "date": "2026-12-08",
+  "findings": 0,
+  "blocking": 0,
+  "corrections": 2,
+  "format_notes": 1,
+  "notes": "Full review of an unchanged head (the previous review read the same commit and had no findings). Read the whole README and Suggested.lean; recomputed every Check and worked example used in the adversarial table (33 rows). Seeded sample: all 15 targets, about 140 locators opened in 17 cached sources; seven sources are settled as uncertified and were not read. Opened 22 Mathlib and 12 Tau Ceti declarations at the pins and 30 cited sections in 14 roadmaps on main. Automatic checks all passed; dependency check 44 roadmaps, 191 edges, 0 problems; nothing changed outside the folder. Elaboration: 15 sorry warnings, no error; one-tactic probe closes none of the 15 theorems; a scratch statement of the separably tame form of henselian rationality elaborates with the README's hypotheses. Two small corrections (description names 2 of 7 supplier roadmaps; the corrected K10a version is cited without a place to find it) and one format note (a stronger Check for 1.5). 15 source issues recorded, one new (K16 Theorem 3.10 omits the henselian hypothesis). For the human reviewers: two unpublished texts among the sources.",
+  "text": "32d4da372348e042",
+  "carried": {
+   "from": "9f07653a4c255d68d0d8940a32101282270f9775",
+   "head": "c161e7d7ff4763e7736c95c33eb057141516785c",
+   "findings": 2,
+   "lines": 21,
+   "folders": [
+    "DefectOfValuedFields"
+   ],
+   "corrections": true
+  }
+ }
+}
