@@ -50,7 +50,7 @@ sha256 = "c1d8503aa9999e68cd24ba344b14a37b469152313406c676af1d1bf364f226d0"
 licence_class = "operator-local"
 status = "certified"
 accessed = "2026-12-07"
-version_note = "published text (journal typesetting), standing hypothesis a base field of characteristic zero"
+version_note = "published text (journal typesetting), standing hypothesis a base field of characteristic zero. Corrections the design makes: Example 2.10 is stated for every n but holds for n ≥ 2 only (for n = 1 the Newton polyhedron of (x) has no exceptional facet, and the root stack is the generalized multi-weighted blow-up of Remark 2.9 with b̃ = d on the standard ray); the equality of weak and proper transforms of a principal ideal in Remark 2.19 is used over a domain, not over an arbitrary base ring"
 cited_for = ["0.4: change of group for graded rings (Lemma A.1, with its proof in the appendix)", "3.2, 3.3, 4.2, 4.5, 4.6: monomial Rees algebras, extended presentation, charts, coarse space (Definition 3.1, Remark 3.5, Definition 3.4, §3.1.1, Remark 3.11)", "6.4, 7.4: weighted blow-ups as multi-weighted blow-ups (Example 2.10)", "7.1–7.3: multi-weighted blow-ups of affine space (Definitions 2.1, 2.5, 2.13, 2.17, 2.18, Remarks 2.2–2.4, 2.6, 2.9, 2.12, 2.19, 2.21, §2.1.3, Examples 2.11, 2.20, §2.3.1, Proposition 2.14, §2.4.1)", "7.5: multi-weighted blow-ups along monomial Rees algebras (Definition 3.1, Lemma 3.2, Remarks 3.3, 3.9–3.11)"]
 
 [[source]]

@@ -28,11 +28,11 @@ The headline theorems are these.
   `x_i = u^{w_i} x′_i`; it is smooth over `S`, Deligne–Mumford exactly over the locus where every
   `w_i` is invertible, and its pullback along any flat `Y → 𝔸^k_S` is the weighted blow-up of `Y`.
 - *Rees algebras and valuations* (Quek). If `A` is a domain and `R ⊆ A[t]` a finitely generated graded
-  subalgebra with `R₀ = A`, then `Σ f_n tⁿ ∈ A[t]` is integral over `R` exactly when
-  `v(f_n) ≥ n·γ_{R,v}` for every `n` and every valuation ring `V ⊇ A` of the fraction field, where
-  `γ_{R,v}` is the least `v(g)/m` over the nonzero `g tᵐ ∈ R` with `m ≥ 1`. On an integral Noetherian
-  Nagata scheme this makes idealistic exponents and nonzero integrally closed Rees algebras the same
-  thing.
+  subalgebra with `R₀ = A`, then `Σ f_n tⁿ ∈ A[t]` is integral over `R` exactly when `v(f_n) ≥ n·γ_{R,v}`
+  for every `n ≥ 1` and every valuation ring `V ⊇ A` of the fraction field, where `γ_{R,v}` is the least
+  `v(g)/m` over the nonzero `g tᵐ ∈ R` with `m ≥ 1`, and `+∞` when there is none. On an integral
+  Noetherian Nagata scheme this makes idealistic exponents and nonzero integrally closed Rees algebras
+  the same thing.
 
 The roadmap sits on SchemeAndStackFoundations, which supplies algebraic stacks, quotient stacks, root
 stacks, coarse moduli spaces, tame stacks and cohomologically affine morphisms; on
@@ -57,13 +57,14 @@ ring- and scheme-level headlines.
 
 ## Conventions
 
-- **Rings and gradings.** Rings are commutative with identity. `M` is a finitely generated abelian
-  group, written additively. An `M`-graded ring is a Mathlib `GradedRing 𝒜` with `𝒜 : M → σ` for a
-  set-like `σ` of additive subgroups (or `GradedAlgebra` over a base ring); `A_m` is `𝒜 m` and
-  `A₀ = 𝒜 0`, an algebra over which `A` is one through `SetLike.GradeZero.instAlgebra`. Homogeneous
-  ideals are Mathlib's `Ideal.IsHomogeneous` and `HomogeneousIdeal`. A weighted polynomial ring is
-  `MvPolynomial` with `MvPolynomial.weightedHomogeneousSubmodule`, graded by
-  `MvPolynomial.weightedGradedAlgebra` (a definition, made an instance locally).
+- **Rings and gradings.** Rings are commutative with identity. `M` is a finitely generated abelian group,
+  written additively. An `M`-graded ring is a Mathlib `GradedRing 𝒜` with `𝒜 : M → σ` for a set-like `σ`
+  of additive subgroups (or `GradedAlgebra` over a base ring); `A_m` is `𝒜 m` and `A₀ = 𝒜 0`, an algebra
+  over which `A` is one through Mathlib's instance `Algebra (𝒜 0) A`
+  (`SetLike.GradeZero.instAlgebraSubtypeMemOfNat`). Homogeneous ideals are Mathlib's
+  `Ideal.IsHomogeneous` and `HomogeneousIdeal`. A weighted polynomial ring is `MvPolynomial` with
+  `MvPolynomial.weightedHomogeneousSubmodule`, graded by `MvPolynomial.weightedGradedAlgebra` (a
+  definition, made an instance locally).
 - **Diagonalizable groups.** `D_S(M)` is GroupSchemesOverABase §1.1's diagonalizable group over a
   scheme `S`, `𝔾_m = D(ℤ)` and `μ_d = D(ℤ/d)`. A surjection `M → M′` gives the closed subgroup
   `D(M′) ⊆ D(M)`. Actions are those of SchemeAndStackFoundations §1.13 and quotient stacks
@@ -101,17 +102,17 @@ ring- and scheme-level headlines.
 
 Let `A` be an `M`-graded ring. Prove that the following are equivalent: the homogeneous ideals of `A`
 satisfy the ascending chain condition; `A` is Noetherian; `A₀` is Noetherian and `A` is a finitely
-generated `A₀`-algebra. Prove moreover that, `A` being Noetherian, for every finitely generated
-submonoid `N ⊆ M` the subring `A_N = ⊕_{m∈N} A_m` is Noetherian (Brenner–Schröer, Lemma 2.4). Route
+generated `A₀`-algebra. Prove moreover that, `A` being Noetherian, for every finitely generated submonoid
+`N ⊆ M` the subring `A_N = ⊕_{m∈N} A_m` is Noetherian (Brenner–Schröer, Lemma 2.4). Route
 (Brenner–Schröer's): for a subgroup `M′ ⊆ M`, `A_{M′}` is a direct summand of `A` as an `A_{M′}`-module,
-so the chain condition passes to it, `A₀` is Noetherian and every `A_m` is a Noetherian `A₀`-module;
-`A` is finite over `A_{M′}` for a free subgroup `M′` of finite index, which reduces to `M` free; an
-induction over quadrants `⊕ ℕ d_i` (parts of bases of `M`) shows that each `⊕_{d∈Q} A_{d+e}` is a
-finitely generated `A_Q`-module and then that `A_Q` is generated over `A₀` by finitely many elements
-of positive degree; `M` is a finite union of full-rank quadrants. For the submonoid, Gordan's lemma
-makes the preimage of the saturation of `N` in `ℕ^I` (for a homogeneous generating family indexed by
-`I`) finitely generated. *Needs:* Mathlib `GradedRing`, `HomogeneousIdeal`, `IsNoetherianRing`,
-`Algebra.FiniteType`, `SetLike.GradeZero.instAlgebra`.
+so the chain condition passes to it, `A₀` is Noetherian and every `A_m` is a Noetherian `A₀`-module; `A`
+is finite over `A_{M′}` for a free subgroup `M′` of finite index, which reduces to `M` free; an induction
+over quadrants `⊕ ℕ d_i` (parts of bases of `M`) shows that each `⊕_{d∈Q} A_{d+e}` is a finitely
+generated `A_Q`-module and then that `A_Q` is generated over `A₀` by finitely many elements of positive
+degree; `M` is a finite union of full-rank quadrants. For the submonoid, Gordan's lemma makes the
+preimage of the saturation of `N` in `ℕ^I` (for a homogeneous generating family indexed by `I`) finitely
+generated. *Needs:* Mathlib `GradedRing`, `HomogeneousIdeal`, `IsNoetherianRing`, `Algebra.FiniteType`,
+`SetLike.GradeZero.instAlgebraSubtypeMemOfNat` (the instance `Algebra (𝒜 0) A`).
 
 **Checks.**
 - `k[x, y]` with `x` of degree `1` and `y` of degree `−1` (`M = ℤ`): `A₀ = k[xy]` is Noetherian, `A`
@@ -178,11 +179,12 @@ induced by the invariant morphism `Spec A → Spec A₀` (0.2). Prove:
   closed substacks have disjoint images, since `I + J = A` forces `I₀ + J₀ = A₀`;
 - the first item is the definition of a good moduli space (Alper, Definition 4.1), and the third
   proves directly, for diagonalizable groups, the properties (i)–(iii) of Alper's Theorem 4.16;
-- if `M` is finite, `π` is a coarse moduli space (SchemeAndStackFoundations §1.23,
-  `IsCoarseModuliSpace`) whose formation commutes with every base change `Spec B → Spec A₀`, and
-  `[Spec A/D(M)]` is tame (§1.23, `IsTame`): its geometric stabilisers are subgroups of `D(M)`, hence
-  diagonalizable and linearly reductive (Tau Ceti
-  `TauCeti.DiagonalizableGroup.linearlyReductiveAffineGroupSchemeProperty_groupScheme`).
+- if `M` is finite, `π` is a coarse moduli space (SchemeAndStackFoundations §1.23, `IsCoarseModuliSpace`)
+  whose formation commutes with every base change `Spec B → Spec A₀`, and the geometric stabilisers of
+  `[Spec A/D(M)]` are subgroups of `D(M)`, hence diagonalizable and linearly reductive (Tau Ceti
+  `TauCeti.DiagonalizableGroup.linearlyReductiveAffineGroupSchemeProperty_groupScheme`); when `A` is
+  moreover of finite presentation over `A₀`, `[Spec A/D(M)]` is tame over `Spec A₀` (§1.23, `IsTame`,
+  which is defined for stacks locally of finite presentation with finite inertia).
 
 *Needs:* 0.2; SchemeAndStackFoundations §§1.20, 1.21, 1.22, 1.22a, 1.23; gap
 ssf-finite-flat-quotient-coarse (the coarse moduli space of the quotient of an affine scheme by a
@@ -328,7 +330,9 @@ Prove, for `X = Spec B` affine and `f ∈ R_d` homogeneous with `d ≥ 1` (Abram
   `R₊` lies in the radical of the ideal generated by the `f_i`;
 - the stabiliser of a geometric point `w` of `W` over an algebraically closed field is `μ_e`, where `e`
   is the greatest common divisor of the degrees `n ≥ 1` for which some element of `R_n` does not vanish
-  at `w`; `𝒫roj_X(R)` is tame;
+  at `w`; these stabilisers are linearly reductive, and when `R` is a finitely presented `B`-algebra
+  `𝒫roj_X(R)` is tame over `X` (SchemeAndStackFoundations §1.23's `IsTame`, defined for stacks locally of
+  finite presentation with finite inertia; the inertia is finite by the last item);
 - if `R₊` is generated, locally on `X`, by homogeneous elements whose degrees are invertible on `X`,
   then `𝒫roj_X(R)` is Deligne–Mumford (SchemeAndStackFoundations §1.21: the stabilisers are étale),
   since `e` divides the degree of a generator not vanishing at `w`;
@@ -802,11 +806,11 @@ Definition 2.2.1 and the two paragraphs after it):
 - a *valuative ideal* is a section of `Γ₊` and a *valuative `ℚ`-ideal* a section of `Γ_{ℚ+}` over `ZR(Y)`;
   they form a commutative monoid under addition, ordered pointwise, with multiplication by
   `ℚ_{>0}`;
-- for an ideal sheaf `I` of finite type on a scheme `Y′` proper and birational over `Y`, the valuative
-  ideal `v(I)`, the minimum of `v` on the stalk of `I` at the centre of `v` on `Y′`
-  (IntegralClosureOfIdealsAndReductionsPartII §7.4 for its existence); and for local sections
-  `f₁, …, f_k` of `𝒪_Y` and `a_i ∈ ℚ_{>0}`, `(f₁^{a₁}, …, f_k^{a_k}) = min_i a_i v(f_i)`, defined on the
-  preimage of the open where the `f_i` live;
+- for an ideal sheaf `I` of finite type, nonzero at the generic point, on a scheme `Y′` proper and
+  birational over `Y`, the valuative ideal `v(I)`, the minimum of `v` on the stalk of `I` at the centre
+  of `v` on `Y′` (IntegralClosureOfIdealsAndReductionsPartII §7.4 for its existence); and for `k ≥ 1`
+  local sections `f₁, …, f_k` of `𝒪_Y`, not all zero, and `a_i ∈ ℚ_{>0}`,
+  `(f₁^{a₁}, …, f_k^{a_k}) = min_i a_i v(f_i)`, defined on the preimage of the open where the `f_i` live;
 - for a valuative `ℚ`-ideal `γ`, the ideal sheaf `I_γ` of the local sections `f` with `v(f) ≥ γ_v` for
   every `v` centred in their domain, which is integrally closed (IntegralClosureOfIdealsAndReductionsPartII
   §7.2), and the graded subalgebra `R_γ = ⊕_{m≥0} I_{mγ} t^m ⊆ 𝒪_Y[t]`;
@@ -815,10 +819,10 @@ Definition 2.2.1 and the two paragraphs after it):
 
 Prove that `v(I)` depends only on the integral closure of `I` (IntegralClosureOfIdealsAndReductionsPartII
 §§7.3, 7.4), that `(f₁^{a₁}, …)` is a section of `Γ_{ℚ+}` (with `N` a common denominator of the `a_i`, it
-equals `a_i v(f_i)` on the open set where every `f_j^{N a_j}/f_i^{N a_i}` lies in the valuation ring,
-and these open sets cover), and that
-`I_{γ+δ} ⊇ I_γ I_δ`. *Needs:* AdicCoefficientsAndComparisonsPartII §§PA.1.2–PA.1.4;
-IntegralClosureOfIdealsAndReductionsPartII §§7.2–7.4; Mathlib `ValuationSubring`.
+equals `a_i v(f_i)`, for each `i` with `f_i ≠ 0`, on the open set where every `f_j^{N a_j}/f_i^{N a_i}`
+lies in the valuation ring, and these open sets cover), and that `I_{γ+δ} ⊇ I_γ I_δ`. *Needs:*
+AdicCoefficientsAndComparisonsPartII §§PA.1.2–PA.1.4; IntegralClosureOfIdealsAndReductionsPartII
+§§7.2–7.4; Mathlib `ValuationSubring`.
 
 **Checks.**
 - On `𝔸²_k`, `v((x², y²)) = v((x², xy, y²))`: the two ideals have the same integral closure
@@ -860,14 +864,15 @@ statement for a domain is the ring form of Proposition 2.9):
 - for every valuative `ℚ`-ideal `γ`, `R_γ` is integrally closed in `𝒪_Y[t]` (Quek, Lemma 2.8);
 - *integral closure* (Quek, Proposition 2.9): for a domain `A` with fraction field `K` and a finitely
   generated graded subalgebra `R ⊆ A[t]` with `R₀ = A`, an element `Σ f_n tⁿ` of `A[t]` is integral over
-  `R` exactly when `v(f_n) ≥ n·γ_{R,v}` for every `n` and every valuation ring `V ⊇ A` of `K`, where
-  `γ_{R,v}` is the least `v(g)/m` over the nonzero `g tᵐ ∈ R` with `m ≥ 1` (and `+∞` when there is none,
-  so that the condition forces `f_n = 0` for `n ≥ 1`). Route: by 3.2 there is `e` with `I_{me} = (I_e)^m`
-  for all `m`, so each `g tᵐ ∈ R` has `(g tᵐ)^e ∈ A[I_e t^e]`, `R` is integral over `A[I_e t^e]`, and
-  `γ_{R,v} = v(I_e)/e`; and `f tⁿ` is integral over `A[I_e t^e]` exactly when `f^e ∈ ((I_e)ⁿ)‾`
-  (IntegralClosureOfIdealsAndReductionsPartII §6.2), exactly when `v(f^e) ≥ n·v(I_e)` for all `V`
-  (§§7.3 (a), 7.4). On `Y`, therefore, `R_{γ_R}` is the integral closure of `R` in `𝒪_Y[t]` (3.4), and
-  it is a Rees algebra when `Y` is moreover Nagata (3.4);
+  `R` exactly when `v(f_n) ≥ n·γ_{R,v}` for every `n ≥ 1` (the condition at `n = 0` holds for every
+  `f₀ ∈ A`) and every valuation ring `V ⊇ A` of `K`, where `γ_{R,v}` is the least `v(g)/m` over the
+  nonzero `g tᵐ ∈ R` with `m ≥ 1` (and `+∞` when there is none, so that the condition forces `f_n = 0`
+  for `n ≥ 1`). Route: by 3.2 there is `e` with `I_{me} = (I_e)^m` for all `m`, so each `g tᵐ ∈ R` has
+  `(g tᵐ)^e ∈ A[I_e t^e]`, `R` is integral over `A[I_e t^e]`, and `γ_{R,v} = v(I_e)/e`; and `f tⁿ` is
+  integral over `A[I_e t^e]` exactly when `f^e ∈ ((I_e)ⁿ)‾` (IntegralClosureOfIdealsAndReductionsPartII
+  §6.2), exactly when `v(f^e) ≥ n·v(I_e)` for all `V` (§§7.3 (a), 7.4). On `Y`, therefore, `R_{γ_R}` is
+  the integral closure of `R` in `𝒪_Y[t]` (3.4), and it is a Rees algebra when `Y` is moreover Nagata
+  (3.4);
 - on an integral Noetherian Nagata `Y`, `R ↦ γ_R` and `γ ↦ R_γ` are inverse bijections between nonzero
   integrally closed Rees algebras and idealistic exponents (Quek, Corollary 2.11);
 - on the same `Y`, the idealistic exponents are exactly the valuative `ℚ`-ideals that are locally of the
@@ -979,22 +984,22 @@ its weighted blow-up is `Bl_{x,w}Y`. Prove:
   `Bl_{x,w}Y = Y ×_{𝔸^k} B_w`, and `𝒪_Y/I_{x,w,m}` has a filtration with all subquotients `𝒪_{V(x)}`;
 - *regular case.* Call `x` *weighted regular parameters* when `Y` is regular and at every point `y` the
   `x_i` vanishing at `y` are part of a regular system of parameters of `𝒪_{Y,y}`. Then: `Bl_{x,w}Y` has a
-  regular smooth atlas, its `𝔾_m`-torsor `W = Spec_Y I^ext_{x,w} ∖ V(x′)`, which modulo the nonzerodivisor
-  `u` is `𝒪_{V(x)}[x′] ∖ V(x′)` and where `u` is invertible is `(Y ∖ V(x)) × 𝔾_m`; it is Deligne–Mumford
-  where the `w_i` are invertible; and it is smooth over a perfect field `κ` when `Y` is smooth over `κ`,
-  since regular parameters at closed points are then étale coordinates and the first item applies
-  (Abramovich–Temkin–Włodarczyk, §3.4, over a field of characteristic zero). The slices of 1.2 need not
-  be regular when some `w_i` is divisible by a residue characteristic, which is why regularity is stated
-  on `W`. At the generic point `ξ` of
-  each irreducible component of `V(x)`, `I_{x,w,m}𝒪_{Y,ξ}` is the set of `f` with `val_{x,w}(f) ≥ m`, for
-  the monomial valuation `val_{x,w}` of LocalUniformization §1.2 with weights `w`
-  (Abramovich–Temkin–Włodarczyk, Remark 2.4.2), by the truncation clause of that section, since
-  `I_{x,w,m}` contains the `m`-th power of the maximal ideal; every associated point of `𝒪_Y/I_{x,w,m}`
-  is such a `ξ` (the subquotients are `𝒪_{V(x)}`, which is regular), so `I_{x,w,m}` is an intersection of
-  contracted valuation ideals and is integrally closed (IntegralClosureOfIdealsAndReductionsPartII
-  §7.2); `I_{x,w}` is the integral closure in `𝒪_Y[t]` of the algebra generated by the `x_i t^{w_i}`, since
-  `(x_i t^j)^{w_i} = (x_i t^{w_i})^j x_i^{w_i − j}`; and for `Y` integral, `I_{x,w} = R_γ` with
-  `γ = (x₁^{1/w₁}, …, x_k^{1/w_k})` (5.3) (Abramovich–Temkin–Włodarczyk, §3.4; Quek, Notation 2.12 and §4.4).
+  regular smooth atlas, its `𝔾_m`-torsor `W = Spec_Y I^ext_{x,w} ∖ V(x′)`, which modulo the
+  nonzerodivisor `u` is `𝒪_{V(x)}[x′] ∖ V(x′)` and where `u` is invertible is `(Y ∖ V(x)) × 𝔾_m`; it is
+  Deligne–Mumford where the `w_i` are invertible; and it is smooth over a perfect field `κ` when `Y` is
+  smooth over `κ`, since regular parameters at closed points are then étale coordinates and the first
+  item applies (Abramovich–Temkin–Włodarczyk, §3.4, over a field of characteristic zero). The slices of
+  1.2 need not be regular when some `w_i` is divisible by a residue characteristic, which is why
+  regularity is stated on `W`. At the generic point `ξ` of each irreducible component of `V(x)`,
+  `I_{x,w,m}𝒪_{Y,ξ}` is the set of `f` with `val_{x,w}(f) ≥ m`, for the monomial valuation `val_{x,w}` of
+  LocalUniformization §1.2 with weights `w` (Abramovich–Temkin–Włodarczyk, Remark 2.4.2), by the
+  truncation clause of that section, since `I_{x,w,m}` contains the `m`-th power of the maximal ideal;
+  every associated point of `𝒪_Y/I_{x,w,m}` is such a `ξ` (the subquotients are `𝒪_{V(x)}`, which is
+  regular), so `I_{x,w,m}` is an intersection of contracted valuation ideals and is integrally closed
+  (IntegralClosureOfIdealsAndReductionsPartII §7.2); `I_{x,w}` is the integral closure in `𝒪_Y[t]` of the
+  algebra generated by the `x_i t^{w_i}`, since `(x_i t^j)^{w_i} = (x_i t^{w_i})^j x_i^{w_i − j}`; and
+  for `Y` integral and `k ≥ 1`, `I_{x,w} = R_γ` with `γ = (x₁^{1/w₁}, …, x_k^{1/w_k})` (5.3)
+  (Abramovich–Temkin–Włodarczyk, §3.4; Quek, Notation 2.12 and §4.4).
 
 *Needs:* 6.1; 3.1, 3.4; 4.4; 5.3; LocalUniformization §§1.1, 1.2; IntegralClosureOfIdealsAndReductionsPartII
 §7.2; Mathlib `IsRegularLocalRing`, `RingTheory.Sequence.IsRegular`.
@@ -1011,6 +1016,11 @@ its weighted blow-up is `Bl_{x,w}Y`. Prove:
   `x = a^p − s` is a regular parameter at the closed point `a^p = s`; for `w = (p)` the atlas
   `W = Spec κ[a, u, x′^{±1}]/(a^p − s − u^p x′)` is regular (modulo `u` it is `κ(s^{1/p})[x′^{±1}]`) but
   not smooth over `κ` along `u = 0`, where every partial derivative of `a^p − s − u^p x′` vanishes.
+- The slices of 1.2 can be singular even away from `E`: over `𝔽_p`, `p` odd, `Y = 𝔸¹ = Spec 𝔽_p[a]` and
+  `x = a + a^p + a^{p+1}`, which is squarefree (`dx = (1 + a)^p da` and `x(−1) = −1`) and so a weighted
+  regular parameter, with `w = (p)`: the slice `𝔽_p[a, u]/(x − u^p)` of the chart `D₊(x′)` has both
+  partial derivatives zero at the point `(a, u) = (−1, −1)`, where `x = −1` is a unit and `u ≠ 0`, while
+  `W` is regular there, being `(Y ∖ V(x)) × 𝔾_m` where `u` is invertible.
 
 ### 6.3 Coarse spaces, strict transforms and the exceptional divisor
 
@@ -1025,10 +1035,10 @@ For weighted regular parameters `x` on `Y` (6.2), prove:
 - the exceptional divisor `E` is the weighted projective bundle stack `𝒫_{V(x)}(w)` of the trivial graded
   bundle (2.1): `I^ext/(u)` is the associated graded algebra `𝒪_{V(x)}[x̄₁, …, x̄_k]`, `deg x̄_i = w_i` (3.3,
   6.2);
-- for `Y` integral, on the part `W_i = Spec_Y I^ext_{x,w}[x′_i⁻¹]` of the atlas `W` (an integral scheme
-  dominating `Y`), the preimage (5.2) of `γ = (x₁^{1/w₁}, …, x_k^{1/w_k})` is `v(u)`: the centre becomes
-  the invertible ideal of `E` (Abramovich–Temkin–Włodarczyk, §3.4), since `x_j = u^{w_j}x′_j`, `x′_i` is a
-  unit and the other `x′_j` are regular, so `min_j v(x_j)/w_j = v(u)`.
+- for `Y` integral and `k ≥ 1`, on the part `W_i = Spec_Y I^ext_{x,w}[x′_i⁻¹]` of the atlas `W` (an
+  integral scheme dominating `Y`), the preimage (5.2) of `γ = (x₁^{1/w₁}, …, x_k^{1/w_k})` is `v(u)`: the
+  centre becomes the invertible ideal of `E` (Abramovich–Temkin–Włodarczyk, §3.4), since
+  `x_j = u^{w_j}x′_j`, `x′_i` is a unit and the other `x′_j` are regular, so `min_j v(x_j)/w_j = v(u)`.
 
 *Needs:* 6.1, 6.2; 4.4, 4.5; 2.1; 5.2; 3.2, 3.3.
 
@@ -1065,14 +1075,18 @@ Let `Y` be a regular Noetherian scheme (so its connected components are integral
 each). Prove and define (Abramovich–Temkin–Włodarczyk, §2.4):
 
 - a *centre* is a valuative `ℚ`-ideal `J` for which there is an affine open cover `Y = ⋃ U_i` and
-  weighted regular parameters `x^{(i)}` on `U_i` with `J|_{U_i} = ((x₁^{(i)})^{a₁}, …, (x_k^{(i)})^{a_k})`,
-  the `a_j ∈ ℚ_{>0}` independent of `i` (Definition 2.4.1 (1)); `J` is *reduced* when the `w_j = 1/a_j`
-  are integers with `gcd(w) = 1`, and every centre is `J̄^ℓ` for a unique reduced centre `J̄` and a unique
-  `ℓ ∈ ℚ_{>0}` (Definition 2.4.1 (3)): the multiset of the `a_j` is determined by `J`, since at the
-  generic point `ξ` of each component of the locus where `J > 0` the `ℚ`-graded algebra
-  `⊕_{q∈ℚ≥0} I_{qJ}𝒪_{Y,ξ}/I_{>qJ}𝒪_{Y,ξ}` is the polynomial algebra on the images of the `x_j`, of degrees
-  `1/a_j` (6.2, monomial valuation), and these are the degrees of its minimal homogeneous generators;
-  `ℓ` is the least positive rational with every `ℓ/a_j` integral;
+  weighted regular parameters `x^{(i)} = (x₁^{(i)}, …, x_k^{(i)})` on `U_i`, with `k ≥ 1`, such that
+  `J|_{U_i} = ((x₁^{(i)})^{a₁}, …, (x_k^{(i)})^{a_k})`, the `a_j ∈ ℚ_{>0}` independent of `i` (Definition
+  2.4.1 (1)); `J` is *reduced* when it has such a presentation with the `w_j = 1/a_j` integers and
+  `gcd(w) = 1`, and every nonzero centre is `J̄^ℓ` for a unique reduced centre `J̄` and a unique
+  `ℓ ∈ ℚ_{>0}` (Definition 2.4.1 (3)): for `J ≠ 0` the multiset of the `a_j` is determined by `J`, since
+  at the generic point `ξ` of each component of the locus where `J > 0` the `ℚ`-graded algebra
+  `⊕_{q∈ℚ≥0} I_{qJ}𝒪_{Y,ξ}/I_{>qJ}𝒪_{Y,ξ}` is the polynomial algebra on the images of the `x_j`, of
+  degrees `1/a_j` (6.2, monomial valuation), and these are the degrees of its minimal homogeneous
+  generators; `ℓ` is the least positive rational with every `ℓ/a_j` integral. The zero valuative ideal
+  `0 = v(𝒪_Y)` is the *unit centre*: the one-element family `(1)` is a family of weighted regular
+  parameters, since it vanishes nowhere, and `(1^a) = 0` for every `a ∈ ℚ_{>0}`, so for `J = 0` neither
+  the `a_j` nor `ℓ` is determined, and `0 = 0^ℓ` for every `ℓ`;
 - a centre `J` is *admissible* for a valuative `ℚ`-ideal `β` when `J ≤ β` pointwise, and for an ideal `I`
   when it is admissible for `v(I)` (Definition 2.4.1 (2));
 - for a regular morphism `f : Y′ → Y` of regular schemes, `f⁻¹J` (5.2, `f` being flat) is a centre
@@ -1081,11 +1095,11 @@ each). Prove and define (Abramovich–Temkin–Włodarczyk, §2.4):
 - for a Deligne–Mumford stack `𝒴`, a centre on `𝒴` is a family of centres `J_U` on the étale covers
   `U → 𝒴` by schemes with `g⁻¹J_U = J_{U′}` for every morphism `g : U′ → U` over `𝒴` (Definition 2.4.3),
   étale morphisms being regular;
-- the blow-up of a reduced centre `J̄ = (x^{1/w})` is `Bl_Y(J̄) = Bl_{R_{J̄}}Y`, which is `Bl_{x,w}U_i` over
-  each `U_i` (6.2, regular case); for a centre `J̄^{1/c}`, `c ≥ 1` an integer, it is the `c`-th root
+- the blow-up of a reduced centre `J̄ = (x^{1/w})` is `Bl_Y(J̄) = Bl_{R_{J̄}}Y`, which is `Bl_{x,w}U_i`
+  over each `U_i` (6.2, regular case); for a centre `J̄^{1/c}`, `c ≥ 1` an integer, it is the `c`-th root
   stack of `Bl_Y(J̄)` along `E` (6.1); on a Deligne–Mumford stack it is the blow-up of 4.7 of the Rees
-  algebra the `R_{J_U}` define (5.4, `R_{g⁻¹J} = R_J𝒪_{U′}` for étale `g`); the unit centre `0` (`k = 0`)
-  has blow-up the identity (5.4).
+  algebra the `R_{J_U}` define (5.4, `R_{g⁻¹J} = R_J𝒪_{U′}` for étale `g`); the unit centre `0` has
+  `R₀ = 𝒪_Y[t]` and blow-up `Y` (5.4).
 
 *Needs:* 5.1–5.4; 6.1–6.3; 4.7; SchemeAndStackFoundations §1.19.
 
@@ -1095,6 +1109,10 @@ each). Prove and define (Abramovich–Temkin–Włodarczyk, §2.4):
   `Bl₀𝔸²` along the exceptional divisor.
 - A valuative `ℚ`-ideal of the form `(f^{1})` with `f` singular at a point, such as `y² − x³`, is not a
   centre there: `y² − x³` is not part of a regular system of parameters at the origin.
+- The unit centre is not the case `k = 0`: for the empty family the minimum of 5.1 is over an empty set
+  and is no valuative `ℚ`-ideal, and the weighted monomial filtration of 6.1 with `k = 0` is the zero
+  Rees algebra, whose blow-up is empty (4.1); the unit centre, presented by the family `(1)`, has
+  `R₀ = 𝒪_Y[t]` and blow-up `Y`.
 
 ### Examples
 
@@ -1114,18 +1132,19 @@ IntegralClosureOfIdealsAndReductionsPartII §7.2. Within the layer 6.1 → 6.2 �
 Let `A` be a nonzero ring and `𝔞 ⊆ A[x₁, …, x_n]` a nonzero ideal spanned by monomials, with Newton
 polyhedron `P_𝔞` (the convex hull of the exponents of its monomials plus the positive orthant) and its
 normal fan `Σ_𝔞`, a subdivision of the fan of faces of the orthant (ConeComplexesAndSubdivisions §§7.1,
-7.2, "Ideals of the dual monoid"). Write `u_ρ` for the primitive generator of a ray `ρ`, `N_ρ(𝔞)` for
-the minimum of `⟨·, u_ρ⟩` on `P_𝔞`, `[1, n]` for the standard rays and `E(𝔞)` for the others. For
+7.2, "Ideals of the dual monoid"). Write `u_ρ` for the primitive generator of a ray `ρ`, `N_ρ(𝔞)` for the
+minimum of `⟨·, u_ρ⟩` on `P_𝔞`, `[1, n]` for the standard rays and `E(𝔞)` for the others. For
 `b ∈ ℤ_{>0}^{E(𝔞)}` (with `b_i = 1` on the standard rays), let `β : ℤ^{Σ_𝔞(1)} → ℤⁿ` send `e_ρ` to
 `b_ρ u_ρ`; it is surjective with kernel `ℤ^{E(𝔞)}`. Define the *multi-weighted blow-up*
 `Bl^{mw}_{𝔞,b}𝔸ⁿ_A = [(𝔸^{Σ_𝔞(1)}_A ∖ V(J_Σ))/D(ℤ^{E(𝔞)})]`, where `x′_i` has degree `(b_ρ u_{ρ,i})_ρ`,
 `x′_ρ` (`ρ ∈ E(𝔞)`) has degree `−e_ρ`, `J_Σ` is generated by the `x′_σ = ∏_{ρ ∉ σ(1)} x′_ρ` over the
-maximal cones `σ`, and the morphism to `𝔸ⁿ_A` is `x_i ↦ x′_i ∏_ρ x′_ρ^{b_ρ u_{ρ,i}}`, of degree zero
-(Abramovich–Quek, Definitions 2.1, 2.5, §2.1.3). Prove that the `ℤ^{E(𝔞)}`-graded algebra
+maximal cones `σ`, and the morphism to `𝔸ⁿ_A` is `x_i ↦ x′_i ∏_{ρ∈E(𝔞)} x′_ρ^{b_ρ u_{ρ,i}}`, of degree
+zero (Abramovich–Quek, Definitions 2.1, 2.5, §2.1.3). Prove that the `ℤ^{E(𝔞)}`-graded algebra
 `A[x′_i, x′_ρ]` is isomorphic to the multi-graded Rees algebra of Abramovich–Quek, §2.4.1, inside
 `A[x][t_ρ^{±1}]` (`x′_i ↦ x_i ∏ t_ρ^{b_ρ u_{ρ,i}}`, `x′_ρ ↦ t_ρ⁻¹`), and that more generally for
-`b̃ ∈ ℤ_{>0}^{Σ_𝔞(1)}` the same construction with `D(coker β̃^∨)` gives the generalized multi-weighted
-blow-up (Abramovich–Quek, Remark 2.9). *Needs:* 0.2; ConeComplexesAndSubdivisions §§7.1, 7.2;
+`b̃ ∈ ℤ_{>0}^{Σ_𝔞(1)}` the same construction with `D(coker β̃^∨)` and
+`x_i ↦ x′_i^{b̃_i} ∏_{ρ∈E(𝔞)} x′_ρ^{b̃_ρ u_{ρ,i}}` gives the generalized multi-weighted blow-up
+(Abramovich–Quek, Remark 2.9). *Needs:* 0.2; ConeComplexesAndSubdivisions §§7.1, 7.2;
 IntegralClosureOfIdealsAndReductionsPartII §6.4; GroupSchemesOverABase §§1.1, 1.4;
 SchemeAndStackFoundations §1.21.
 
@@ -1158,10 +1177,10 @@ Prove (Abramovich–Quek, Remarks 2.2–2.4, 2.6, §2.1.3 (iii)):
 `AlgebraicGeometry.Scheme.Hom.normalization`; Tau Ceti `AlgebraicGeometry.Scheme.IdealSheafData.blowup`.
 
 **Checks.**
-- Stabilisers need not be finite (Abramovich–Quek, Example 2.11): for `𝔞 = (x², y²z, z³)` the cone of
-  the vertex `(2, 0, 0)` has the four rays `e_y`, `e_z`, `u₁`, `u₂`, the chart inverts `x′` only, and
-  the point `y′ = z′ = u₁ = u₂ = 0` has stabiliser `{(s, t) : s³t = 1} ≅ 𝔾_m`; the morphism to `X_{Σ_𝔞}`
-  is then a good quotient and not a coarse space.
+- Stabilisers need not be finite (computed from the weights of Abramovich–Quek, Example 2.11): for
+  `𝔞 = (x², y²z, z³)` the cone of the vertex `(2, 0, 0)` has the four rays `e_y`, `e_z`, `u₁`, `u₂`, the
+  chart inverts `x′` only, and the point `y′ = z′ = u₁ = u₂ = 0` has stabiliser
+  `{(s, t) : s³t = 1} ≅ 𝔾_m`; the morphism to `X_{Σ_𝔞}` is then a good quotient and not a coarse space.
 - For the weighted case of 7.1, Checks, the toric scheme is the one of 6.4.
 
 ### 7.3 Exceptional divisors and transforms
@@ -1175,13 +1194,16 @@ Prove:
   successive `c_ρ`-th root stacks along the `E_ρ` (Abramovich–Quek, Remark 2.12; SchemeAndStackFoundations
   §1.21, FunctionFieldArithmeticPartII §2.1);
 - *total transforms* (Abramovich–Quek, Definition 2.13, Proposition 2.14): for an ideal `I ⊆ A[x]` and
-  `(n_ρ) ∈ ℕ^{Σ_𝔞(1)}`, `π⁻¹I·𝒪 ⊆ ∏_ρ x′_ρ^{b_ρ n_ρ}` exactly when every monomial occurring in an element
-  of `I` has exponent `a` with `u_ρ·a ≥ n_ρ` for all `ρ` (distinct monomials have distinct images, so
-  nothing cancels), and `π⁻¹𝔞·𝒪 = ∏_{ρ : N_ρ(𝔞) > 0} x′_ρ^{b_ρ N_ρ(𝔞)}`;
-- define the *proper transform* `(π⁻¹I·𝒪 : ∏_{ρ: N_ρ(𝔞)>0} x′_ρ^∞)` and the *weak transform*
-  `π⁻¹I·𝒪·∏ x′_ρ^{−b_ρ N_ρ(I)}`, `N_ρ(I)` the largest `n` with `u_ρ·a ≥ n` on the monomials of `I`
-  (Abramovich–Quek, Definitions 2.17, 2.18); prove that the weak transform is contained in the proper
-  transform, with equality for principal `I` (Abramovich–Quek, Remark 2.19).
+  `(n_ρ) ∈ ℕ^{Σ_𝔞(1)}`, `π⁻¹I·𝒪 ⊆ ∏_{ρ∈Σ_𝔞(1)} x′_ρ^{b_ρ n_ρ}` exactly when every monomial occurring in
+  an element of `I` has exponent `a` with `u_ρ·a ≥ n_ρ` for all `ρ` (distinct monomials have distinct
+  images, so nothing cancels), and `π⁻¹𝔞·𝒪 = ∏_{ρ : N_ρ(𝔞) > 0} x′_ρ^{b_ρ N_ρ(𝔞)}`;
+- define the *proper transform* `(π⁻¹I·𝒪 : ∏_{ρ: N_ρ(𝔞)>0} x′_ρ^∞)` and, for `I ≠ 0`, the *weak
+  transform* `π⁻¹I·𝒪·∏_{ρ: N_ρ(𝔞)>0} x′_ρ^{−b_ρ N_ρ(I)}`, the product over the same rays, `N_ρ(I)` the
+  largest `n` with `u_ρ·a ≥ n` on the monomials of `I` (Abramovich–Quek, Definitions 2.17, 2.18); prove
+  that the weak transform is contained in the proper transform, and that they are equal when `A` is a
+  domain and `I` is a nonzero principal ideal (Abramovich–Quek, Remark 2.19, over a field): then each
+  `x′_ρ` with `N_ρ(𝔞) > 0` is a prime element of `A[x′]` that does not divide the generator of the weak
+  transform, since distinct monomials of `I` have distinct images.
 
 *Needs:* 7.1, 7.2; 0.2; EquivariantIntersectionTheory §1.4; SchemeAndStackFoundations §1.21;
 FunctionFieldArithmeticPartII §2.1.
@@ -1190,18 +1212,35 @@ FunctionFieldArithmeticPartII §2.1.
 - The proper transform is not generated by the transforms of generators (Abramovich–Quek, Example
   2.20): for `I = (x² + y², z − y²)` and the blow-up of 7.1, Checks, `x² + z ∈ I` gives an element
   `x′²u₁⁴ + z′` of the proper transform outside the ideal of the transforms of the two generators.
+- The product in the weak transform runs over the rays with `N_ρ(𝔞) > 0`: for `𝔞 = (y, z)` on `𝔸³_A`,
+  with one exceptional ray `u = (0, 1, 1)` and `N_{e_x}(𝔞) = 0`, and `I = (x)`, with `N_{e_x}(I) = 1`,
+  both transforms are `(x′)`, whereas dividing also by `x′` on the standard ray `e_x` would give the unit
+  ideal, which the proper transform does not contain.
+- Equality for principal ideals needs a domain: over `A = k[a, c]/(ac)`, which is reduced, with
+  `𝔞 = (x, y)`, `b = 1` (`x = x′u`, `y = y′u`) and `I = (a + cx)`, the weak transform is `(a + cx′u)`,
+  while `c²x′` lies in the proper transform, as `c(a + cx′u) = c²x′u`, and not in the weak transform,
+  even where `x′` is invertible: setting `u = 0` in `(a + cx′u)h = c²x′` gives `a·h(0) = c²x′`,
+  impossible modulo `a`.
 
 ### 7.4 Weighted blow-ups as multi-weighted blow-ups
 
-Prove that for `w ∈ ℤ_{>0}^n`, `ℓ = lcm(w)`, `𝔞 = (x₁^{ℓ/w₁}, …, x_n^{ℓ/w_n})` and `b = gcd(w)`,
-`Bl^{mw}_{𝔞,b}𝔸ⁿ_A ≅ B_w` over `𝔸ⁿ_A` (6.1) (Abramovich–Quek, Example 2.10): `P_𝔞` has one exceptional facet,
-with primitive normal `u = w/gcd(w)`, so `b u = w`; the maximal cones are the `σ_i` of 6.4, `x′_{σ_i} = x′_i`,
-and the presentation of 7.1 is that of 6.1. *Needs:* 7.1; 6.1, 6.4.
+Prove that for `n ≥ 2`, `w ∈ ℤ_{>0}^n`, `ℓ = lcm(w)`, `𝔞 = (x₁^{ℓ/w₁}, …, x_n^{ℓ/w_n})` and `b = gcd(w)`,
+`Bl^{mw}_{𝔞,b}𝔸ⁿ_A ≅ B_w` over `𝔸ⁿ_A` (6.1) (Abramovich–Quek, Example 2.10): `P_𝔞` has one exceptional
+facet, which is not a coordinate facet since `n ≥ 2` and every `w_i > 0`, with primitive normal
+`u = w/gcd(w)`, so `b u = w`; the maximal cones are the `σ_i` of 6.4, `x′_{σ_i} = x′_i`, and the
+presentation of 7.1 is that of 6.1. For `n = 1` and `w = (d)` the statement fails when `d ≥ 2`: `𝔞 = (x)`
+has `P_𝔞 = [1, ∞)`, whose normal fan is the standard ray alone, so `E(𝔞)` is empty and
+`Bl^{mw}_{𝔞,b}𝔸¹_A = 𝔸¹_A`; the root stack `B_{(d)} = [𝔸¹_u/μ_d]` (6.1) is instead the generalized
+multi-weighted blow-up of 7.1 with `b̃ = d` on the standard ray, as 7.5 gives for the weighted filtration
+(`b̃ = d/gcd(d, 1)`). *Needs:* 7.1; 6.1, 6.4.
 
 **Checks.**
 - `w = (2, 4)`: `ℓ = 4`, `𝔞 = (x², y)`, the facet `a + 2b = 2` has primitive normal `(1, 2)`, `b = 2`, and
   `b·(1, 2) = (2, 4) = w`; with `b = 1` instead one obtains `B_{(1,2)}`, of which `B_{(2,4)}` is the square
   root stack along `E` (6.1).
+- `n = 1`, `w = (2)`: `𝔞 = (x)` has no exceptional ray and `Bl^{mw}_{𝔞}𝔸¹ = 𝔸¹`, not
+  `B_{(2)} = [𝔸¹_u/μ₂]`; the generalized form with `b̃ = 2` gives `[𝔸¹_{x′}/μ₂]` with `x = x′²`, which is
+  `B_{(2)}`.
 
 ### 7.5 Multi-weighted blow-ups along monomial Rees algebras
 
@@ -1213,9 +1252,10 @@ degree one (3.2). Define `Bl^{mw}_{𝔞_•}𝔸ⁿ_A` as the generalized multi-
   `N_ρ` multiplied by `r`;
 - it depends only on the monomial closure of `𝔞_•` (4.6), which has the same Newton polyhedra
   (Abramovich–Quek, Remark 3.3);
-- for `𝔞_•` equal to its monomial closure, there is a morphism `Bl^{mw}_{𝔞_•}𝔸ⁿ_A → Bl_{𝔞_•}𝔸ⁿ_A` (4.6) given
-  by `x_i ↦ x′_i^{b̃_i} ∏ x′_ρ^{b̃_ρ u_{ρ,i}}` and `t⁻¹ ↦ ∏ x′_ρ^{N_ρ/gcd(ℓ, N_ρ)}`, birational, universally
-  closed and surjective (Abramovich–Quek, Remarks 3.9, 3.10);
+- for `𝔞_•` equal to its monomial closure, there is a morphism `Bl^{mw}_{𝔞_•}𝔸ⁿ_A → Bl_{𝔞_•}𝔸ⁿ_A` (4.6)
+  given by `x_i ↦ x′_i^{b̃_i} ∏_{ρ∈E(𝔞_ℓ)} x′_ρ^{b̃_ρ u_{ρ,i}}` and
+  `t⁻¹ ↦ ∏_{ρ∈Σ_{𝔞_ℓ}(1)} x′_ρ^{N_ρ/gcd(ℓ, N_ρ)}`, birational, universally closed and surjective
+  (Abramovich–Quek, Remarks 3.9, 3.10);
 - for such `𝔞_•`, over a field, the coarse space of `Bl_{𝔞_•}𝔸ⁿ` (the blow-up of `𝔞_ℓ`, 4.5) is normal and
   equal to the good quotient `X_{Σ_{𝔞_ℓ}}` of `Bl^{mw}_{𝔞_•}𝔸ⁿ` (Abramovich–Quek, Remark 3.11), chart by
   chart: the degree-zero part of the localization at `x^v t^ℓ` is `κ[σ_v^∨ ∩ ℤⁿ]`, the monomial closure
@@ -1240,15 +1280,15 @@ EquivariantIntersectionTheory §1.4; SchemeAndStackFoundations §1.21; FunctionF
 
 ## Downstream consumers
 
-- WeightedResolutionCharacteristicZero, the resolution of singularities by weighted blow-ups in
-  characteristic zero (Abramovich–Temkin–Włodarczyk): Rees algebras (3.1), weighted blow-ups over a
-  Deligne–Mumford base (4.4, 4.7), weighted regular parameters and centres (6.2, 6.3, 6.5), valuative
-  `ℚ`-ideals with their preimages under smooth and flat morphisms (5.1–5.4).
-- WeakFactorizationOfBirationalMaps: the coarse spaces and the toric model of weighted blow-ups (6.3,
-  6.4) and the weighted blow-ups of Layer 4.
-- WeightedBlowUpsPartII, on smooth stacky blow-up sequences and destackification (Bergh), and through it
-  ToroidalEmbeddings: the blow-ups of algebraic stacks along ideal sheaves (4.7) and the root stacks
-  of 6.1.
+- WeightedResolutionCharacteristicZero, a proposed roadmap on the resolution of singularities by weighted
+  blow-ups in characteristic zero (Abramovich–Temkin–Włodarczyk): Rees algebras (3.1), weighted blow-ups
+  over a Deligne–Mumford base (4.4, 4.7), weighted regular parameters and centres (6.2, 6.3, 6.5),
+  valuative `ℚ`-ideals with their preimages under smooth and flat morphisms (5.1–5.4).
+- WeakFactorizationOfBirationalMaps, a proposed roadmap on the weak factorization of birational maps: the
+  coarse spaces and the toric model of weighted blow-ups (6.3, 6.4) and the weighted blow-ups of Layer 4.
+- WeightedBlowUpsPartII, a proposed Part II on smooth stacky blow-up sequences and destackification
+  (Bergh), and through it ToroidalEmbeddings, a proposed roadmap on toroidal embeddings: the blow-ups of
+  algebraic stacks along ideal sheaves (4.7) and the root stacks of 6.1.
 - A logarithmic part on weighted toroidal blow-ups (Quek, §§3–5; Abramovich–Quek, §§3–5), after
   toroidal embeddings.
 - Revisions of HyperellipticCurves §0.2, NeronModelsAndSemistableAbelianVarieties §4.8 and
@@ -1313,16 +1353,18 @@ Not in this roadmap:
   weighted embeddings (Quek–Rydh, §§4–5; Włodarczyk): treated only in an unpublished manuscript and a
   preprint, they are motivation for a future roadmap.
 - The invariant, admissibility in the resolution algorithm, maximal contact, coefficient ideals and the
-  resolution theorem; birational cobordisms and weak factorization; toroidal embeddings; lifting of
-  vector fields to weighted blow-ups (the reduction of singularities of foliations).
+  resolution theorem (the resolution of singularities in characteristic zero by ordinary blow-ups along
+  marked ideals is ResolutionOfSingularitiesCharacteristicZero); birational cobordisms and weak
+  factorization (the weak factorization of regular fans is ToricWeakFactorization); toroidal embeddings;
+  lifting of vector fields to weighted blow-ups (the reduction of singularities of foliations).
 
 ## Exact supplier contracts
 
 ### From Mathlib
 
-- Graded rings: `GradedRing`, `GradedAlgebra`, `SetLike.GradeZero.instAlgebra`, `HomogeneousIdeal`,
-  `Ideal.IsHomogeneous`, `HomogeneousLocalization.Away`, `DirectSum.Decomposition`,
-  `AddSubgroup.FiniteIndex`.
+- Graded rings: `GradedRing`, `GradedAlgebra`, `SetLike.GradeZero.instAlgebraSubtypeMemOfNat` (the
+  instance `Algebra (𝒜 0) A`), `HomogeneousIdeal`, `Ideal.IsHomogeneous`, `HomogeneousLocalization.Away`,
+  `DirectSum.Decomposition`, `AddSubgroup.FiniteIndex`.
 - Polynomials: `MvPolynomial`, `MvPolynomial.weightedHomogeneousSubmodule`,
   `MvPolynomial.weightedGradedAlgebra` (a definition, used as a local instance), `LaurentPolynomial`,
   `Polynomial.isIntegral_iff_isIntegral_coeff`, `reesAlgebra`.

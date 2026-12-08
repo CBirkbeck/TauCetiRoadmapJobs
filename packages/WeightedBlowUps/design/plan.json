@@ -11,7 +11,7 @@
         "statement": "For a ring A graded by a finitely generated abelian group M, the following are equivalent: the homogeneous ideals of A satisfy the ascending chain condition; A is Noetherian; A_0 is Noetherian and A is a finitely generated A_0-algebra. If A is Noetherian, then for every finitely generated submonoid N of M the subring A_N = ⊕_{m∈N} A_m is Noetherian.",
         "hypotheses": ["M a finitely generated additive commutative group", "A a commutative ring with a GradedRing structure 𝒜 : M → AddSubgroup A", "for the second part, N ⊆ M a finitely generated submonoid"],
         "locator": {"source": "brenner-schroer2003", "where": "Lemma 2.4"},
-        "prerequisites": ["mathlib:GradedRing", "mathlib:HomogeneousIdeal", "mathlib:IsNoetherianRing", "mathlib:Algebra.FiniteType", "mathlib:SetLike.GradeZero.instAlgebra"],
+        "prerequisites": ["mathlib:GradedRing", "mathlib:HomogeneousIdeal", "mathlib:IsNoetherianRing", "mathlib:Algebra.FiniteType", "mathlib:SetLike.GradeZero.instAlgebraSubtypeMemOfNat"],
         "api": [],
         "tests": [
           {"name": "laurent_type_example", "kind": "computation", "statement": "k[x, y] with degrees 1 and −1 has A_0 = k[xy] Noetherian, is generated over it by x and y, and A_ℕ = k[xy, x] is Noetherian."},
@@ -33,8 +33,8 @@
           {"name": "coarsen_to_mu_d", "kind": "computation", "statement": "Coarsening ℤ → ℤ/d on R[x] (x of degree 1) gives μ_d acting by ζ·x = ζx with invariant ring R[x^d]."}
         ]},
        {"id": "0.3", "kind": "theorem", "name": "WeightedBlowUps.diagonalizableQuotient_isGoodQuotient",
-        "statement": "For an M-graded ring A, the morphism π : [Spec A/D(M)] → Spec A_0 identifies quasi-coherent modules with M-graded A-modules and π_* with the degree-zero part; π is cohomologically affine with O → π_*O an isomorphism, universally closed and surjective, separates disjoint closed substacks, and its formation commutes with every base change A_0 → B. If M is finite, π is a coarse moduli space, uniformly in base change, and [Spec A/D(M)] is tame.",
-        "hypotheses": ["A an M-graded commutative ring", "M a finitely generated abelian group", "M finite for the coarse-space and tameness clauses"],
+        "statement": "For an M-graded ring A, the morphism π : [Spec A/D(M)] → Spec A_0 identifies quasi-coherent modules with M-graded A-modules and π_* with the degree-zero part; π is cohomologically affine with O → π_*O an isomorphism, universally closed and surjective, separates disjoint closed substacks, and its formation commutes with every base change A_0 → B. If M is finite, π is a coarse moduli space, uniformly in base change, and the geometric stabilisers are linearly reductive; if moreover A is of finite presentation over A_0, [Spec A/D(M)] is tame over Spec A_0 (IsTame being defined for stacks locally of finite presentation with finite inertia).",
+        "hypotheses": ["A an M-graded commutative ring", "M a finitely generated abelian group", "M finite for the coarse-space and tameness clauses", "A of finite presentation over A_0 for the tameness clause"],
         "locator": {"source": "alper2013", "where": "Definition 4.1; Theorem 4.16 (i)–(iii) for the properties proved directly here"},
         "prerequisites": ["target:0.2", "roadmap:SchemeAndStackFoundations §1.20", "roadmap:SchemeAndStackFoundations §1.21", "roadmap:SchemeAndStackFoundations §1.22", "roadmap:SchemeAndStackFoundations §1.22a", "roadmap:SchemeAndStackFoundations §1.23", "gap:ssf-finite-flat-quotient-coarse", "tauceti:TauCeti.DiagonalizableGroup.linearlyReductiveAffineGroupSchemeProperty_groupScheme"],
         "api": [
@@ -87,8 +87,8 @@
           {"name": "degree_two_generator", "kind": "non-example", "statement": "R = O_X[T], T of degree 2, gives Bμ_{2,X}, while relativeProj of the same algebra is X."}
         ]},
        {"id": "1.2", "kind": "theorem", "name": "WeightedBlowUps.stackyProj_charts",
-        "statement": "For f ∈ R_d homogeneous, d ≥ 1, over an affine base: D_+(f) = [Spec R_f/𝔾_m] ≅ [Spec(R_f/(f−1))/μ_d]; D_+(f) ∩ D_+(g) = D_+(fg); the D_+(f_i) cover when R_+ ⊆ rad(f_i). The geometric stabiliser at w is μ_e with e = gcd of the degrees n ≥ 1 with some element of R_n nonvanishing at w; 𝒫roj is tame; Deligne–Mumford when R_+ is locally generated in degrees invertible on X; its diagonal over X is finite, so it is separated over X.",
-        "hypotheses": ["X = Spec B affine for the chart statements", "f homogeneous of degree d ≥ 1"],
+        "statement": "For f ∈ R_d homogeneous, d ≥ 1, over an affine base: D_+(f) = [Spec R_f/𝔾_m] ≅ [Spec(R_f/(f−1))/μ_d]; D_+(f) ∩ D_+(g) = D_+(fg); the D_+(f_i) cover when R_+ ⊆ rad(f_i). The geometric stabiliser at w is μ_e with e = gcd of the degrees n ≥ 1 with some element of R_n nonvanishing at w; these stabilisers are linearly reductive, and 𝒫roj is tame over X when R is a finitely presented B-algebra (IsTame needs local finite presentation and finite inertia); Deligne–Mumford when R_+ is locally generated in degrees invertible on X; its diagonal over X is finite, so it is separated over X.",
+        "hypotheses": ["X = Spec B affine for the chart statements", "f homogeneous of degree d ≥ 1", "R a finitely presented B-algebra for tameness"],
         "locator": {"source": "abramovich-temkin-wlodarczyk2024", "where": "§3.5"},
         "prerequisites": ["target:1.1", "target:0.3", "target:0.4", "roadmap:SchemeAndStackFoundations §1.19", "roadmap:SchemeAndStackFoundations §1.21", "roadmap:SchemeAndStackFoundations §1.23"],
         "api": [],
@@ -291,7 +291,7 @@
     {"key": "5", "title": "Valuative Q-ideals and idealistic exponents",
      "targets": [
        {"id": "5.1", "kind": "definition", "name": "WeightedBlowUps.ValuativeQIdeal",
-        "statement": "For an integral Noetherian scheme Y: ZR(Y) = RZ_K(Y) for the generic point, the sheaf of value groups Γ, valuative ideals (sections of Γ_+) and valuative Q-ideals (sections of Γ_{Q+}); v(I) for ideals of finite type on proper birational models; (f₁^{a₁},…,f_k^{a_k}) = min a_i v(f_i); I_γ and R_γ = ⊕ I_{mγ}t^m; componentwise for reduced Noetherian Y; v(I) depends only on the integral closure of I; I_{γ+δ} ⊇ I_γ I_δ.",
+        "statement": "For an integral Noetherian scheme Y: ZR(Y) = RZ_K(Y) for the generic point, the sheaf of value groups Γ, valuative ideals (sections of Γ_+) and valuative Q-ideals (sections of Γ_{Q+}); v(I) for ideals of finite type, nonzero at the generic point, on proper birational models; (f₁^{a₁},…,f_k^{a_k}) = min a_i v(f_i) for k ≥ 1 local sections, not all zero; I_γ and R_γ = ⊕ I_{mγ}t^m; componentwise for reduced Noetherian Y; v(I) depends only on the integral closure of I; I_{γ+δ} ⊇ I_γ I_δ.",
         "hypotheses": ["Y integral Noetherian (componentwise for reduced Noetherian)"],
         "locator": {"source": "abramovich-temkin-wlodarczyk2024", "where": "§2.1, Definition 2.2.1 and the two paragraphs after it"},
         "prerequisites": ["roadmap:AdicCoefficientsAndComparisonsPartII §PA.1.2", "roadmap:AdicCoefficientsAndComparisonsPartII §PA.1.4", "roadmap:IntegralClosureOfIdealsAndReductionsPartII §7.2", "roadmap:IntegralClosureOfIdealsAndReductionsPartII §7.3", "roadmap:IntegralClosureOfIdealsAndReductionsPartII §7.4", "mathlib:ValuationSubring"],
@@ -315,7 +315,7 @@
           {"name": "square_map", "kind": "computation", "statement": "For x ↦ x² on 𝔸¹, f⁻¹(x^{1/2}) = (x)."}
         ]},
        {"id": "5.3", "kind": "theorem", "name": "WeightedBlowUps.isIntegral_iff_valuation_ge",
-        "statement": "γ_R for a nonzero Rees algebra (least v(g)/m over g t^m ∈ R, m ≥ 1), γ_R = v(I) for the Rees algebra of I; idealistic exponents; R_γ integrally closed in O_Y[t]; for a domain A, a finitely generated graded subalgebra R ⊆ A[t] with R_0 = A and Σ f_n tⁿ ∈ A[t]: integral over R iff v(f_n) ≥ n·γ_{R,v} for all n and all valuation rings V ⊇ A of Frac A; hence R_{γ_R} = R̄; on an integral Noetherian Nagata Y, inverse bijections between nonzero integrally closed Rees algebras and idealistic exponents; idealistic exponents are the valuative Q-ideals locally of the form (f_i^{a_i}); I_{m·c·v(I)} is the rational power I_{mc}.",
+        "statement": "γ_R for a nonzero Rees algebra (least v(g)/m over g t^m ∈ R, m ≥ 1), γ_R = v(I) for the Rees algebra of I; idealistic exponents; R_γ integrally closed in O_Y[t]; for a domain A, a finitely generated graded subalgebra R ⊆ A[t] with R_0 = A and Σ f_n tⁿ ∈ A[t]: integral over R iff v(f_n) ≥ n·γ_{R,v} for all n ≥ 1 (γ_{R,v} = +∞ when R = A) and all valuation rings V ⊇ A of Frac A; hence R_{γ_R} = R̄; on an integral Noetherian Nagata Y, inverse bijections between nonzero integrally closed Rees algebras and idealistic exponents; idealistic exponents are the valuative Q-ideals locally of the form (f_i^{a_i}); I_{m·c·v(I)} is the rational power I_{mc}.",
         "hypotheses": ["A a domain, R ⊆ A[t] finitely generated graded with R_0 = A (ring form)", "Y integral Noetherian; Nagata for the bijection"],
         "locator": {"source": "quek2022", "where": "Definition 2.7, Lemma 2.8, Proposition 2.9, Corollary 2.11"},
         "prerequisites": ["target:5.1", "target:3.1", "target:3.2", "target:3.4", "roadmap:IntegralClosureOfIdealsAndReductionsPartII §6.2", "roadmap:IntegralClosureOfIdealsAndReductionsPartII §7.3", "roadmap:IntegralClosureOfIdealsAndReductionsPartII §7.4", "roadmap:IntegralClosureOfIdealsAndReductionsPartII §11.4", "roadmap:IntegralClosureOfIdealsAndReductionsPartII §12.10", "tauceti:TauCeti.GradedAlgebra.exists_grade_mul_eq_pow", "mathlib:ValuationSubring", "mathlib:integralClosure"],
@@ -357,7 +357,7 @@
           {"name": "char_two", "kind": "non-example", "statement": "w = (1,2) over 𝔽₂: stabiliser μ₂ at u = x′₁ = 0, not Deligne–Mumford; over ℤ[1/2] it is."}
         ]},
        {"id": "6.2", "kind": "theorem", "name": "WeightedBlowUps.weightedRegularParameters",
-        "statement": "For local sections x of O_Y and weights w, I_{x,w} = I_wO_Y and Bl_{x,w}Y: if x : Y → 𝔸^k_S is flat, Bl_{x,w}Y = Y ×_{𝔸^k_S} B_w; if at every point the vanishing x_i form a regular sequence, Tor_j^{ℤ[X]}(ℤ[X]/J, O_Y) = 0 (j ≥ 1) for monomial ideals J, I_{x,w} = I_w ⊗ O_Y and Bl_{x,w}Y = Y ×_{𝔸^k} B_w; for weighted regular parameters on regular Y: Bl_{x,w}Y has the regular smooth atlas W, is Deligne–Mumford where the w_i are invertible, smooth over a perfect field κ when Y is; at generic points ξ of V(x), I_{x,w,m}O_ξ = {val_{x,w} ≥ m}; I_{x,w} is integrally closed and the integral closure of the algebra generated by the x_i t^{w_i}; for integral Y, I_{x,w} = R_γ with γ = (x_i^{1/w_i}).",
+        "statement": "For local sections x of O_Y and weights w, I_{x,w} = I_wO_Y and Bl_{x,w}Y: if x : Y → 𝔸^k_S is flat, Bl_{x,w}Y = Y ×_{𝔸^k_S} B_w; if at every point the vanishing x_i form a regular sequence, Tor_j^{ℤ[X]}(ℤ[X]/J, O_Y) = 0 (j ≥ 1) for monomial ideals J, I_{x,w} = I_w ⊗ O_Y and Bl_{x,w}Y = Y ×_{𝔸^k} B_w; for weighted regular parameters on regular Y: Bl_{x,w}Y has the regular smooth atlas W, is Deligne–Mumford where the w_i are invertible, smooth over a perfect field κ when Y is; at generic points ξ of V(x), I_{x,w,m}O_ξ = {val_{x,w} ≥ m}; I_{x,w} is integrally closed and the integral closure of the algebra generated by the x_i t^{w_i}; for integral Y and k ≥ 1, I_{x,w} = R_γ with γ = (x_i^{1/w_i}).",
         "hypotheses": ["Y locally Noetherian; regular with weighted regular parameters for the regular case", "κ perfect for smoothness"],
         "locator": {"source": "abramovich-temkin-wlodarczyk2024", "where": "§3.4, Remark 2.4.2"},
         "prerequisites": ["target:6.1", "target:3.1", "target:3.4", "target:4.4", "target:5.3", "roadmap:LocalUniformization §1.1", "roadmap:LocalUniformization §1.2", "roadmap:IntegralClosureOfIdealsAndReductionsPartII §7.2", "mathlib:IsRegularLocalRing", "mathlib:RingTheory.Sequence.IsRegular"],
@@ -369,11 +369,12 @@
           {"name": "A1_surface", "kind": "non-example", "statement": "On Spec k[x,y,z]/(z² − xy) with (x, y), w = (1,1): (x, y) is not integrally closed (z² = xy); x, y are not regular parameters at the vertex."},
           {"name": "nilpotent_coefficients", "kind": "non-example", "statement": "Over k[ε]/(ε²) the closure contains εt^m for all m: the filtration is not the closure."},
           {"name": "cusp_value", "kind": "computation", "statement": "w = (2,3): val(y² − x³) = 6 and y² − x³ ∈ I_{x,w,6} = (x³, x²y, y²)."},
-          {"name": "imperfect_field", "kind": "non-example", "statement": "Over 𝔽_p(s), x = a^p − s, w = (p): W is regular but not smooth over the field along u = 0."}
+          {"name": "imperfect_field", "kind": "non-example", "statement": "Over 𝔽_p(s), x = a^p − s, w = (p): W is regular but not smooth over the field along u = 0."},
+          {"name": "singular_slice", "kind": "non-example", "statement": "Over 𝔽_p, p odd, x = a + a^p + a^{p+1} on 𝔸¹ (squarefree, dx = (1 + a)^p da), w = (p): the slice 𝔽_p[a, u]/(x − u^p) of D₊(x′) is singular at (a, u) = (−1, −1), where x = −1 and u ≠ 0, while W is regular there."}
         ]},
        {"id": "6.3", "kind": "theorem", "name": "WeightedBlowUps.weightedBlowUp_regular_structure",
-        "statement": "For weighted regular parameters: the coarse space of Bl_{x,w}Y is Proj_Y(I_{x,w}) = Bl_{I_{x,w,d}}Y for d a multiple of e; the strict transform of V(x₁) is Bl_{x_H,w_H}V(x₁); E ≅ 𝒫_{V(x)}(w); on W_i = Spec I^ext[x′_i⁻¹], the preimage of (x_i^{1/w_i}) is v(u).",
-        "hypotheses": ["x weighted regular parameters on regular Y", "Y integral for the preimage clause"],
+        "statement": "For weighted regular parameters: the coarse space of Bl_{x,w}Y is Proj_Y(I_{x,w}) = Bl_{I_{x,w,d}}Y for d a multiple of e; the strict transform of V(x₁) is Bl_{x_H,w_H}V(x₁); E ≅ 𝒫_{V(x)}(w); for Y integral and k ≥ 1, on W_i = Spec I^ext[x′_i⁻¹], the preimage of (x_i^{1/w_i}) is v(u).",
+        "hypotheses": ["x weighted regular parameters on regular Y", "Y integral and k ≥ 1 for the preimage clause"],
         "locator": {"source": "abramovich-temkin-wlodarczyk2024", "where": "§3.4, Lemma 3.4.1 (second part)"},
         "prerequisites": ["target:6.1", "target:6.2", "target:4.4", "target:4.5", "target:2.1", "target:5.2", "target:3.2", "target:3.3", "gap:ssf-finite-flat-quotient-coarse"],
         "api": [],
@@ -391,24 +392,25 @@
           {"name": "weights_1_2_fan", "kind": "computation", "statement": "w = (1,2): cones ⟨(1,2),(0,1)⟩ and ⟨(1,2),(1,0)⟩ of indices 1 and 2."}
         ]},
        {"id": "6.5", "kind": "definition", "name": "WeightedBlowUps.Centre",
-        "statement": "On a regular Noetherian scheme: a centre is a valuative Q-ideal locally (x^{(i)a}) for weighted regular parameters with exponents independent of i; reduced centres (w_j = 1/a_j integers, gcd 1); every centre is J̄^ℓ for unique reduced J̄ and ℓ; admissibility J ≤ β; preimages under regular morphisms of regular schemes are centres; centres on a Deligne–Mumford stack as compatible families on étale scheme covers; Bl_Y(J̄) = Bl_{x,w}U_i locally; Bl_Y(J̄^{1/c}) is the c-th root stack; on a DM stack by 4.7; the unit centre has blow-up the identity.",
+        "statement": "On a regular Noetherian scheme: a centre is a valuative Q-ideal locally (x^{(i)a}) for weighted regular parameters x^{(i)} = (x₁,…,x_k), k ≥ 1, with exponents independent of i; reduced centres (w_j = 1/a_j integers, gcd 1); every nonzero centre is J̄^ℓ for unique reduced J̄ and ℓ; the unit centre 0 = v(O_Y), presented by the family (1) with any exponent, determines neither; admissibility J ≤ β; preimages under regular morphisms of regular schemes are centres; centres on a Deligne–Mumford stack as compatible families on étale scheme covers; Bl_Y(J̄) = Bl_{x,w}U_i locally; Bl_Y(J̄^{1/c}) is the c-th root stack; on a DM stack by 4.7; the unit centre has R_0 = O_Y[t] and blow-up Y.",
         "hypotheses": ["Y regular Noetherian, or a Deligne–Mumford stack for the stack form"],
         "locator": {"source": "abramovich-temkin-wlodarczyk2024", "where": "Definition 2.4.1, Lemma 2.4.4, Definition 2.4.3"},
-        "prerequisites": ["target:5.1", "target:5.2", "target:5.3", "target:5.4", "target:6.1", "target:6.2", "target:6.3", "target:4.7", "gap:ssf-graded-algebras-on-stacks", "roadmap:SchemeAndStackFoundations §1.19"],
+        "prerequisites": ["target:5.1", "target:5.2", "target:5.3", "target:5.4", "target:6.1", "target:6.2", "target:6.3", "target:4.7", "roadmap:SchemeAndStackFoundations §1.19"],
         "api": [
-          {"name": "reduced", "role": "structure", "statement": "Unique decomposition J = J̄^ℓ, the multiset of 1/a_j read off the Q-graded associated algebra at ξ."},
+          {"name": "reduced", "role": "structure", "statement": "Unique decomposition J = J̄^ℓ of a nonzero centre, the multiset of 1/a_j read off the Q-graded associated algebra at ξ."},
           {"name": "preimage", "role": "functoriality", "statement": "f⁻¹J is a centre for regular f."}
         ],
         "tests": [
           {"name": "x2_y3_centre", "kind": "computation", "statement": "J = (x², y³): ℓ = 6, w = (3,2), J̄ = (x^{1/3}, y^{1/2})."},
           {"name": "half_centre", "kind": "computation", "statement": "J = (x^{1/2}, y^{1/2}): J̄ = (x, y), ℓ = 1/2, blow-up the square root stack of Bl₀𝔸² along E."},
-          {"name": "cusp_not_centre", "kind": "non-example", "statement": "(y² − x³) is not a centre at the origin: y² − x³ is not part of a regular system of parameters."}
+          {"name": "cusp_not_centre", "kind": "non-example", "statement": "(y² − x³) is not a centre at the origin: y² − x³ is not part of a regular system of parameters."},
+          {"name": "unit_centre_not_k0", "kind": "degenerate", "statement": "The empty family (k = 0) gives no valuative Q-ideal, and the weighted monomial filtration with k = 0 is the zero Rees algebra with empty blow-up; the unit centre, presented by (1), has R_0 = O_Y[t] and blow-up Y."}
         ]}
      ]},
     {"key": "7", "title": "Multi-weighted blow-ups of affine space",
      "targets": [
        {"id": "7.1", "kind": "construction", "name": "WeightedBlowUps.multiWeightedBlowUp",
-        "statement": "For a nonzero monomial ideal 𝔞 ⊆ A[x₁,…,x_n] (A a nonzero ring) with Newton polyhedron P_𝔞, normal fan Σ_𝔞, exceptional rays E(𝔞) and b ∈ ℤ_{>0}^{E(𝔞)}: Bl^{mw}_{𝔞,b}𝔸ⁿ_A = [(𝔸^{Σ_𝔞(1)}_A ∖ V(J_Σ))/D(ℤ^{E(𝔞)})] with the stated degrees and morphism x_i ↦ x′_i ∏ x′_ρ^{b_ρ u_{ρ,i}}; the graded algebra is the multi-graded Rees algebra of Abramovich–Quek §2.4.1; generalized form for b̃ on all rays with D(coker β̃^∨).",
+        "statement": "For a nonzero monomial ideal 𝔞 ⊆ A[x₁,…,x_n] (A a nonzero ring) with Newton polyhedron P_𝔞, normal fan Σ_𝔞, exceptional rays E(𝔞) and b ∈ ℤ_{>0}^{E(𝔞)}: Bl^{mw}_{𝔞,b}𝔸ⁿ_A = [(𝔸^{Σ_𝔞(1)}_A ∖ V(J_Σ))/D(ℤ^{E(𝔞)})] with the stated degrees and morphism x_i ↦ x′_i ∏_{ρ∈E(𝔞)} x′_ρ^{b_ρ u_{ρ,i}}; the graded algebra is the multi-graded Rees algebra of Abramovich–Quek §2.4.1; generalized form for b̃ on all rays with D(coker β̃^∨) and x_i ↦ x′_i^{b̃_i} ∏_{ρ∈E(𝔞)} x′_ρ^{b̃_ρ u_{ρ,i}}.",
         "hypotheses": ["A a nonzero ring", "𝔞 a nonzero monomial ideal", "b_ρ positive integers"],
         "locator": {"source": "abramovich-quek2024", "where": "Definitions 2.1, 2.5, §2.1.3, §2.4.1, Remark 2.9"},
         "prerequisites": ["target:0.2", "roadmap:ConeComplexesAndSubdivisions §7.1", "roadmap:ConeComplexesAndSubdivisions §7.2", "roadmap:IntegralClosureOfIdealsAndReductionsPartII §6.4", "roadmap:GroupSchemesOverABase §1.1", "roadmap:GroupSchemesOverABase §1.4", "roadmap:SchemeAndStackFoundations §1.21"],
@@ -428,25 +430,28 @@
           {"name": "weighted_case", "kind": "compatibility", "statement": "For the weighted 𝔞 of 7.1 the toric scheme is that of 6.4."}
         ]},
        {"id": "7.3", "kind": "theorem", "name": "WeightedBlowUps.multiWeightedBlowUp_transforms",
-        "statement": "O(d) from shifted gradings; x′_ρ embeds O(e_ρ) as the ideal of E_ρ; b₂ = c·b₁ gives iterated c_ρ-th root stacks along E_ρ; π⁻¹I·O ⊆ ∏ x′_ρ^{b_ρ n_ρ} iff u_ρ·a ≥ n_ρ on all monomials of I, and π⁻¹𝔞·O = ∏_{N_ρ>0} x′_ρ^{b_ρ N_ρ(𝔞)}; proper and weak transforms with weak ⊆ proper, equality for principal ideals.",
-        "hypotheses": ["as in 7.1", "I ⊆ A[x] an ideal"],
-        "locator": {"source": "abramovich-quek2024", "where": "§2.3.1, Remark 2.12, Definition 2.13, Proposition 2.14, Definitions 2.17, 2.18, Remark 2.19"},
+        "statement": "O(d) from shifted gradings; x′_ρ embeds O(e_ρ) as the ideal of E_ρ; b₂ = c·b₁ gives iterated c_ρ-th root stacks along E_ρ; π⁻¹I·O ⊆ ∏_{ρ∈Σ_𝔞(1)} x′_ρ^{b_ρ n_ρ} iff u_ρ·a ≥ n_ρ on all monomials of I, and π⁻¹𝔞·O = ∏_{N_ρ>0} x′_ρ^{b_ρ N_ρ(𝔞)}; proper transform (π⁻¹I·O : ∏_{N_ρ(𝔞)>0} x′_ρ^∞) and, for I ≠ 0, weak transform π⁻¹I·O·∏_{N_ρ(𝔞)>0} x′_ρ^{−b_ρ N_ρ(I)} (same rays), with weak ⊆ proper, and equality for nonzero principal I when A is a domain.",
+        "hypotheses": ["as in 7.1", "I ⊆ A[x] an ideal, nonzero for the weak transform", "A a domain and I principal for the equality"],
+        "locator": {"source": "abramovich-quek2024", "where": "§2.3.1, Remark 2.12, Definition 2.13, Proposition 2.14, Definitions 2.17, 2.18, Remark 2.19 (over a field)"},
         "prerequisites": ["target:7.1", "target:7.2", "target:0.2", "roadmap:EquivariantIntersectionTheory §1.4", "roadmap:SchemeAndStackFoundations §1.21", "roadmap:FunctionFieldArithmeticPartII §2.1"],
         "api": [],
         "tests": [
-          {"name": "proper_transform_generators", "kind": "non-example", "statement": "For I = (x² + y², z − y²) and 𝔞 = (x², y²z, z³), x′²u₁⁴ + z′ lies in the proper transform but not in the ideal of the transforms of the generators."}
+          {"name": "proper_transform_generators", "kind": "non-example", "statement": "For I = (x² + y², z − y²) and 𝔞 = (x², y²z, z³), x′²u₁⁴ + z′ lies in the proper transform but not in the ideal of the transforms of the generators."},
+          {"name": "weak_transform_rays", "kind": "non-example", "statement": "For 𝔞 = (y, z) on 𝔸³ (one exceptional ray (0,1,1), N_{e_x}(𝔞) = 0) and I = (x): both transforms are (x′); dividing also by x′ on the standard ray e_x would give the unit ideal, not contained in the proper transform."},
+          {"name": "principal_needs_domain", "kind": "non-example", "statement": "Over A = k[a, c]/(ac), 𝔞 = (x, y), b = 1, I = (a + cx): c²x′ lies in the proper transform (c(a + cx′u) = c²x′u) but not in the weak transform (a + cx′u), even where x′ is invertible."}
         ]},
        {"id": "7.4", "kind": "theorem", "name": "WeightedBlowUps.multiWeightedBlowUp_weighted",
-        "statement": "For w ∈ ℤ_{>0}^n, ℓ = lcm(w), 𝔞 = (x_i^{ℓ/w_i}), b = gcd(w): Bl^{mw}_{𝔞,b}𝔸ⁿ_A ≅ B_w over 𝔸ⁿ_A.",
-        "hypotheses": ["w_i positive integers"],
-        "locator": {"source": "abramovich-quek2024", "where": "Example 2.10"},
+        "statement": "For n ≥ 2, w ∈ ℤ_{>0}^n, ℓ = lcm(w), 𝔞 = (x_i^{ℓ/w_i}), b = gcd(w): Bl^{mw}_{𝔞,b}𝔸ⁿ_A ≅ B_w over 𝔸ⁿ_A. For n = 1, w = (d), d ≥ 2, E(𝔞) is empty and Bl^{mw}_{(x)}𝔸¹ = 𝔸¹, while B_{(d)} = [𝔸¹/μ_d] is the generalized multi-weighted blow-up with b̃ = d on the standard ray.",
+        "hypotheses": ["n ≥ 2", "w_i positive integers"],
+        "locator": {"source": "abramovich-quek2024", "where": "Example 2.10 (stated there for every n; holds for n ≥ 2)"},
         "prerequisites": ["target:7.1", "target:6.1", "target:6.4"],
         "api": [],
         "tests": [
-          {"name": "weights_2_4", "kind": "computation", "statement": "w = (2,4): 𝔞 = (x², y), primitive normal (1,2), b = 2, b·(1,2) = w; b = 1 gives B_{(1,2)}, of which B_{(2,4)} is the square root stack along E."}
+          {"name": "weights_2_4", "kind": "computation", "statement": "w = (2,4): 𝔞 = (x², y), primitive normal (1,2), b = 2, b·(1,2) = w; b = 1 gives B_{(1,2)}, of which B_{(2,4)} is the square root stack along E."},
+          {"name": "one_variable", "kind": "degenerate", "statement": "n = 1, w = (2): 𝔞 = (x) has no exceptional ray and Bl^{mw}_{(x)}𝔸¹ = 𝔸¹, not B_{(2)} = [𝔸¹/μ₂]; b̃ = 2 on the standard ray gives [𝔸¹_{x′}/μ₂], x = x′², which is B_{(2)}."}
         ]},
        {"id": "7.5", "kind": "construction", "name": "WeightedBlowUps.multiWeightedBlowUpOfRees",
-        "statement": "For a monomial Rees algebra 𝔞_• with (𝔞_{ℓr})_r generated in degree one, Bl^{mw}_{𝔞_•} = generalized multi-weighted blow-up of 𝔞_ℓ with b̃_ρ = ℓ/gcd(ℓ, N_ρ(𝔞_ℓ)); independent of ℓ; depends only on the monomial closure; for 𝔞_• monomially closed a birational, universally closed, surjective morphism Bl^{mw}_{𝔞_•} → Bl_{𝔞_•} (x_i ↦ x′_i^{b̃_i}∏x′_ρ^{b̃_ρu_{ρ,i}}, t⁻¹ ↦ ∏x′_ρ^{N_ρ/gcd(ℓ,N_ρ)}); over a field the coarse space Bl_{𝔞_ℓ}𝔸ⁿ is normal and equals X_{Σ_{𝔞_ℓ}}.",
+        "statement": "For a monomial Rees algebra 𝔞_• with (𝔞_{ℓr})_r generated in degree one, Bl^{mw}_{𝔞_•} = generalized multi-weighted blow-up of 𝔞_ℓ with b̃_ρ = ℓ/gcd(ℓ, N_ρ(𝔞_ℓ)); independent of ℓ; depends only on the monomial closure; for 𝔞_• monomially closed a birational, universally closed, surjective morphism Bl^{mw}_{𝔞_•} → Bl_{𝔞_•} (x_i ↦ x′_i^{b̃_i}∏_{ρ∈E(𝔞_ℓ)}x′_ρ^{b̃_ρu_{ρ,i}}, t⁻¹ ↦ ∏_{ρ∈Σ_{𝔞_ℓ}(1)}x′_ρ^{N_ρ/gcd(ℓ,N_ρ)}); over a field the coarse space Bl_{𝔞_ℓ}𝔸ⁿ is normal and equals X_{Σ_{𝔞_ℓ}}.",
         "hypotheses": ["𝔞_• a monomial Rees algebra on 𝔸ⁿ_A", "a field for the normality clause"],
         "locator": {"source": "abramovich-quek2024", "where": "Definition 3.1, Lemma 3.2, Remarks 3.3, 3.9, 3.10, 3.11"},
         "prerequisites": ["target:7.1", "target:7.2", "target:7.3", "target:4.5", "target:4.6", "target:3.2"],
@@ -472,10 +477,10 @@
     {"roadmap": "ConeComplexesAndSubdivisions", "sections": ["§1.4", "§3.2", "§3.3", "§7.1", "§7.2"], "what": "complex of a fan, index formula, star subdivisions, normal fans and the fan of a monomial ideal"}
   ],
   "consumers": [
-    {"roadmap": "WeightedResolutionCharacteristicZero", "what": "Rees algebras, weighted blow-ups over Deligne–Mumford bases, weighted regular parameters, centres, valuative Q-ideals and preimages (3.1, 4.4, 4.7, 5.1–5.4, 6.2, 6.3, 6.5)"},
-    {"roadmap": "WeakFactorizationOfBirationalMaps", "what": "coarse spaces and toric model of weighted blow-ups (6.3, 6.4), Layer 4"},
-    {"roadmap": "WeightedBlowUpsPartII", "what": "blow-ups of algebraic stacks along ideal sheaves (4.7) and root stacks (6.1), for destackification"},
-    {"roadmap": "ToroidalEmbeddings", "what": "through the destackification part"}
+    {"roadmap": "WeightedResolutionCharacteristicZero", "what": "proposed roadmap; Rees algebras, weighted blow-ups over Deligne–Mumford bases, weighted regular parameters, centres, valuative Q-ideals and preimages (3.1, 4.4, 4.7, 5.1–5.4, 6.2, 6.3, 6.5)"},
+    {"roadmap": "WeakFactorizationOfBirationalMaps", "what": "proposed roadmap; coarse spaces and toric model of weighted blow-ups (6.3, 6.4), Layer 4"},
+    {"roadmap": "WeightedBlowUpsPartII", "what": "proposed Part II; blow-ups of algebraic stacks along ideal sheaves (4.7) and root stacks (6.1), for destackification"},
+    {"roadmap": "ToroidalEmbeddings", "what": "proposed roadmap; through the destackification part"}
   ],
   "gaps": [
     {"slug": "ssf-finite-flat-quotient-coarse", "title": "Coarse moduli spaces of quotients by finite locally free group schemes",
@@ -484,7 +489,7 @@
      "needs": "The coarse moduli space of [Spec B/G] is Spec B^G, uniformly, for a finite locally free group scheme G over an affine base acting on an affine scheme Spec B.",
      "supplier": "SchemeAndStackFoundations", "section": "§1.23"},
     {"slug": "ssf-graded-algebras-on-stacks", "title": "Graded quasi-coherent algebras on algebraic stacks",
-     "neededBy": ["1.5", "3.5", "4.7", "6.5"],
+     "neededBy": ["1.5", "3.5", "4.7"],
      "detail": "SchemeAndStackFoundations §1.22 describes Stacks.QCoh as cartesian families over scheme points but gives no algebra objects. The stack-theoretic Proj and weighted blow-ups over an algebraic-stack base need ℕ-graded quasi-coherent algebras on a stack, their pullbacks along morphisms of stacks, and graded homomorphisms to O_𝒳[t].",
      "needs": "ℕ-graded quasi-coherent algebras on an algebraic stack as cartesian families of Tau Ceti GradedQuasicoherentAlgebras over scheme points, with pullback and graded homomorphisms.",
      "supplier": "SchemeAndStackFoundations", "section": "§1.22"},
