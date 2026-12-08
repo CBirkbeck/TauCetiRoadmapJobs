@@ -2,7 +2,7 @@
 
 Reviewers, red-team passes and errata jobs record every mistake they find in a source while checking a roadmap's locators: misprints (slips whose intended meaning is clear), errors (a false statement or proof step) and gaps (a step the source does not justify), each with the roadmap, the board pull request or errata job and the head that reported it. Collected by the board sync from the `## Source issues` sections of review, red-team and errata comments; the data is in `errata/source-issues.json`.
 
-15138 mistakes recorded on the board: 8476 misprints, 4008 errors, 2146 gaps, 508 unparsed bullets.
+15142 mistakes recorded on the board: 8477 misprints, 4009 errors, 2148 gaps, 508 unparsed bullets.
 Errata jobs have read the cited sources of 60 roadmaps; in those of 2 they found no mistake.
 The explorer's register (to 2026-10-21) holds 15335 more, kept in `errata/explorer/`: 1525 awaiting review, 13582 confirmed, 228 rejected.
 
@@ -699,6 +699,7 @@ The explorer's register (to 2026-10-21) holds 15335 more, kept in `errata/explor
 
 ## abramovich-temkin2017
 
+- **Misprint** at Lemma 3.2.8: the source says the graded monoid of a special orbit exists for a relatively affine action; it should be assume the action simple, as §3.2.7 and the proof do; affects a stated result. Found by WeakFactorizationOfBirationalMaps (#27830 at 272abce, 2026-12-08, claude fable).
 - **Error** at Lemma 4.7.4 and its proof, §4.7.3: the source says the action on the whole blow-up of `X × 𝔸¹` along `Z × 0` is relatively affine, with product charts and torific ideal `(x)`; it should be the complement of the strict transform of `Z × 𝔸¹`, a line bundle over `Bl_Z X`, with torific ideal that of the zero section; affects a stated result. Found by WeakFactorizationOfBirationalMaps (#27830 at 3dc54a7, 2026-12-08, claude fable).
 - **Error** at Lemma 4.7.4 and its proof, §4.7.3: the source says the action on the whole blow-up of `X × 𝔸¹` along `Z × 0` is relatively affine with torific ideal `(x)`; it should be the complement of the strict transform of `Z × 𝔸¹`, with torific ideal that of the zero section; affects a stated result. Found by WeakFactorizationOfBirationalMaps (#27830 at dd6325b, 2026-12-08, claude fable).
 - **Error** at Lemma 5.3.5, proof (arXiv v4, pp. 43–44): the source says the Rees monoid of an ideal I of a toric monoid P is saturated exactly when P and I are; it should be exactly when P and every multiple nI are saturated (the ideal `21a + 14b + 6c ≥ 42` of `ℕ³` is saturated and its double is not); affects the proof. Found by ToroidalEmbeddings (#27778 at 3dd2ff2, 2026-12-08, claude fable).
@@ -719,10 +720,13 @@ The explorer's register (to 2026-10-21) holds 15335 more, kept in `errata/explor
 - **Error** at Lemma 4.2.1 (1) and (3): the source says nonemptiness and the inclusions of semistable loci of `B` hold precisely under the stated conditions; it should be "if" in (3), and (1) only under Assumption 4.2.3; affects nothing. Found by WeakFactorizationOfBirationalMaps (#27830 at 3dc54a7, 2026-12-08, claude fable).
 - **Error** at Lemma 4.2.1 (1) and (3): the source says nonemptiness and the inclusions of semistable loci of B hold precisely under the stated conditions; it should be "if" in (3), and (1) only under Assumption 4.2.3; affects nothing. Found by WeakFactorizationOfBirationalMaps (#27830 at dd6325b, 2026-12-08, claude fable).
 - **Misprint** at Proposition 3.1.1: the source says the forgetful functor from toroidal factorizations goes to `Bl_rs`; it should be to `TorBl_rs`; affects nothing. Found by WeakFactorizationOfBirationalMaps (#27830 at 3dc54a7, 2026-12-08, claude fable).
+- **Gap** at §1.2 condition (4) and Assumption 2.2.7: the source says centres have normal crossings with a divisor that need not be strict, without a definition; it should be the condition is étale-local; affects nothing. Found by WeakFactorizationOfBirationalMaps (#27830 at 272abce, 2026-12-08, claude fable).
 - **Gap** at §3.3: the source says cone complexes are the generalized ones with at most one face map between two cones; it should be assume a presentation closed under inverses of arrows; affects a stated result. Found by ConeComplexesAndSubdivisions (#26685 at 8c350c5, 2026-12-07, claude fable).
 - **Gap** at §3.3: the source says cone complexes are the generalized cone complexes in which a face map between two cones is unique; it should be this for reduced diagrams only; affects nothing. Found by ConeComplexesAndSubdivisions (#26783 at 98e2968, 2026-12-07, claude fable).
 - **Gap** at §3.3: the source says cone complexes are the generalized ones in which a face map between two cones is unique; it should be so for reduced diagrams only; affects nothing. Found by ConeComplexesAndSubdivisions (#26783 at 98e2968, 2026-12-07, claude fable).
 - **Misprint** at §3.3, before Lemma 3.3.1 (arXiv v1): the source says functorial with respect to surjective cone maps; it should be surjective face maps; affects nothing. Found by ToricWeakFactorization (#27376 at 5d5fb62, 2026-12-08, claude fable).
+- **Gap** at §5.3.6: the source says compatibility of torifying ideals with the quotient chart follows from the functoriality theorem for surjective morphisms; it should be use the statement for a fixed power, the chart not being surjective; affects the proof. Found by WeakFactorizationOfBirationalMaps (#27830 at 272abce, 2026-12-08, claude fable).
+- **Error** at §§5.3.4–5.3.6, printed pages 24–25: the source says the pulled-back wall ideal on a chamber quotient equals the torific ideal of a chart of the chamber; it should be take charts of the wall's semistable locus and restrict them to the chamber quotients; affects the proof. Found by WeakFactorizationOfBirationalMaps (#27830 at 272abce, 2026-12-08, claude fable).
 
 ## AC
 
