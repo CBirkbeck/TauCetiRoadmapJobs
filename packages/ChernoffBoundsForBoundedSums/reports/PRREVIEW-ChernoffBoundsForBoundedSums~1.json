@@ -1,0 +1,16 @@
+{
+ "review": {
+  "status": "accepted",
+  "reviewer": "independent-review-PRREVIEW-ChernoffBoundsForBoundedSums~1",
+  "head": "6e01a89d9082c8128de4a0ed6cb8023bf40f35d4",
+  "pr": 4668,
+  "folder": "ChernoffBoundsForBoundedSums",
+  "date": "2026-12-08",
+  "findings": 0,
+  "blocking": 0,
+  "corrections": 4,
+  "format_notes": 3,
+  "notes": "Full review. All 11 sampled targets recomputed on degenerate and boundary instances (adversarial table in the report); 7 source locators read in Vershynin, Goemans, Gross-Nesme and Impagliazzo-Kabanets (one wrong page, C01); Upfal's slides, Mitzenmacher-Upfal, Hoeffding 1963 and Panconesi-Srinivasan 1997 could not be read and are listed as not verifiable. 24 Mathlib and 8 Tau Ceti declarations opened at the pins; 6 cross-roadmap citations resolved; dependency check 0 problems; automatic checks all passed; Suggested.lean elaborates with sorry as the only warning; one-tactic probe closed none of the 12 theorems; two downstream statements written and elaborated. Left to humans: Lean statements parallel to PaperLib (Apache-2.0), the unread largest-share source, scope of textbook-level sources.",
+  "text": "ad353c9ebb5d38f0"
+ }
+}
