@@ -1,0 +1,16 @@
+{
+ "review": {
+  "status": "needs_changes",
+  "reviewer": "independent-review-PRREVIEW-PadicPeriodRings~30",
+  "head": "2a76a4a60a5180bf1ede5f873083c2e622202cef",
+  "pr": 4656,
+  "folder": "PadicPeriodRings",
+  "date": "2026-12-08",
+  "findings": 2,
+  "blocking": 2,
+  "corrections": 9,
+  "format_notes": 2,
+  "notes": "incremental re-review of 47 changed lines since 5ae1938. Checked: the new semistable tensor-embedding target of §5.5 (series, transcendence route over K0, passage to K, monodromy normalisation, branch change, Checks), the edited sentence of §7.1 and the scope clause; the three source locators of the new target against Fontaine (Le corps des périodes §§4.2.4, 4.3.1-4.3.3), Brinon-Conrad Theorem 9.2.10 and Fontaine-Ouyang at the linked edition (the last has other numbers: small correction); the PadicHodgeTheory passages that now import §5.5; BreuilKisinModules citations of §§5.4-5.5. Previous R01 repaired; previous R02 (presentation embedding into A[1/p] dropped) and R03 (ids of main reused) not repaired and raised again as R01, R02. Dependency check: 47 roadmaps, 202 edges, 0 problems. Suggested.lean unchanged; elaboration exit 0 with 14 sorry warnings only. One automatic text-scanner hit set aside as a false positive (the verb 'catalogue' in a supplier-table row). Pull request text read against the head: one small correction remains.",
+  "text": "d07a57e37b9fd715"
+ }
+}
