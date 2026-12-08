@@ -1,0 +1,16 @@
+{
+ "review": {
+  "status": "accepted",
+  "reviewer": "independent-review-PRREVIEW-BordismFormalGroups~82",
+  "head": "2279c5ebd74b8da72560b8d5d6ad089764da981b",
+  "pr": 4352,
+  "folder": "BordismFormalGroups",
+  "date": "2026-12-08",
+  "findings": 0,
+  "blocking": 0,
+  "corrections": 2,
+  "format_notes": 0,
+  "notes": "incremental re-review of 0 changed lines since cdf5b6b; checked the pull request's title and description against this head (21 files changed, none outside the named roadmap folders, nothing under Completed), the folder's 12-line rename against the merge base, the ConvexityToric Layer 2 cross-reference, 6.7's Checks recomputed (general, zero weight, empty family, empty A, rank zero); automatic checks all passed, dependency check 0 problems, Suggested.lean elaborates with sorry the only warning; C01 carried over on untouched text, C02 on the description's list of derived terms",
+  "text": "1ed344e6a4f79bbe"
+ }
+}
