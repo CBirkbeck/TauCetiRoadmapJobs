@@ -1,0 +1,16 @@
+{
+ "review": {
+  "status": "accepted",
+  "reviewer": "independent-review-PRREVIEW-GlNLinkHomologyFunctoriality~9",
+  "head": "61da72d2dc55ba83f801c1f98701ba16c6cfbfb2",
+  "pr": 3771,
+  "folder": "GlNLinkHomologyFunctoriality",
+  "date": "2026-12-08",
+  "findings": 0,
+  "blocking": 0,
+  "corrections": 0,
+  "format_notes": 2,
+  "notes": "incremental re-review of 8 changed lines since e1c6554. Checked: the earlier small correction (§4.2 now names the split specialization) is repaired; the two earlier format notes stand and are carried; the new clauses on the corrected sign of the quantum shift of Ehrig-Tubbenhauer-Wedrich (3-2) were checked against the source (Definitions 2.12, 2.13, 3.3, Remark 3.8), against EquivariantGlNLinkHomology §2.2 at its open head, and by recomputing the 1-labelled first Reidemeister curl (zero shift only with +x). Seeded sample checked where it meets the change (2.2, 4.2, 4.3). Automatic checks all passed, none set aside; dependency check 0 problems; Suggested.lean elaborates with sorry the only warning; pull request text agrees with the head; no change outside the folder.",
+  "text": "df98f0b07a8b4874"
+ }
+}
