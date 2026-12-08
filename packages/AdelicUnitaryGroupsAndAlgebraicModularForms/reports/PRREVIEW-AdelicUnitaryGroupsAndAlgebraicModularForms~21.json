@@ -1,0 +1,27 @@
+{
+ "review": {
+  "status": "accepted",
+  "reviewer": "independent-review-PRREVIEW-AdelicUnitaryGroupsAndAlgebraicModularForms~21",
+  "head": "24641b7042ee248413dc85960cd65d0fa6075363",
+  "pr": 3533,
+  "folder": "ShortGRH/AdelicUnitaryGroupsAndAlgebraicModularForms",
+  "date": "2026-12-08",
+  "findings": 0,
+  "blocking": 0,
+  "corrections": 1,
+  "format_notes": 0,
+  "notes": "incremental re-review of 56 changed lines since 0773b4c. Checked: the previous R01 (8.4 (a)-(c) and the level algebras of 7.1 restored, recomputed on S3 with K of order 2 and on Sym(N) with a point stabiliser), C01, C02, N01, N02, all repaired; the changed passages of 1.4, 7.1, 8.4, the supplier contracts and the docstring of FramedSpace.landherr; the two supplier sections they cite, resolved on main; the pull request's description against this head; the record against the merge base. Seeded sample: only 1.4 and 7.1 fall in changed lines, with no source locator there. Automatic checks all pass; dependency check 0 problems; Suggested.lean elaborates with sorry as the only warning. One small correction (the reading guide still calls 8.4 an index with no statement of its own). The human reviewers' decision on Hecke algebras was applied.",
+  "text": "ab3359184169ce93",
+  "carried": {
+   "from": "24641b7042ee248413dc85960cd65d0fa6075363",
+   "head": "64e514831aa6ddba8dd52298133667d888bd3a3f",
+   "findings": 1,
+   "lines": 8,
+   "folders": [
+    "ShortGRH/AdelicUnitaryGroupsAndAlgebraicModularForms"
+   ],
+   "corrections": true,
+   "onto": "3892eac331d7704656f5db00b2d9ab7099aecc13"
+  }
+ }
+}
