@@ -1,0 +1,16 @@
+{
+ "review": {
+  "status": "accepted",
+  "reviewer": "independent-review-PRREVIEW-IntegerHullsAndChvatalGomoryCuts~2",
+  "head": "cdabe177223063a31fd650f15af595b985573394",
+  "pr": 4685,
+  "folder": "IntegerHullsAndChvatalGomoryCuts",
+  "date": "2026-12-08",
+  "findings": 0,
+  "blocking": 0,
+  "corrections": 0,
+  "format_notes": 1,
+  "notes": "Full re-review. The three findings of the previous review (conclusions of 4.1/4.2, unbounded case of 3.3, ownership against ScatteringDiagrams 1.1 and TensorProductCombinatorics 1.3) are repaired. All 14 sampled targets recomputed with an adversarial table; the new routes of 3.3 and 4.1 read as proofs. 20 Thomas and 5 Kaibel locators read at the text; Lee (host not accepted as author page) and Gerards (repository timed out) not read, listed as not verifiable. Pinned Mathlib and Tau Ceti declarations opened; cross-roadmap citations resolved on main. Dependency check: 0 problems. Suggested.lean elaborates with sorry the only warning; one-tactic probe closes none of the 14 theorems. All automatic checks passed; none set aside.",
+  "text": "a5852c2c309fbc37"
+ }
+}
