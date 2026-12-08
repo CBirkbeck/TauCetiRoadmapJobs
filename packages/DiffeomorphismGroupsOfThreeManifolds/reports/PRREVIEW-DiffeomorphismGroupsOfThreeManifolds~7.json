@@ -1,0 +1,26 @@
+{
+ "review": {
+  "status": "accepted",
+  "reviewer": "independent-review-PRREVIEW-DiffeomorphismGroupsOfThreeManifolds~7",
+  "head": "1557e7a0a54bab4fcd3fde99c361f1c9de403700",
+  "pr": 4019,
+  "folder": "DiffeomorphismGroupsOfThreeManifolds",
+  "date": "2026-12-08",
+  "findings": 0,
+  "blocking": 0,
+  "corrections": 5,
+  "format_notes": 5,
+  "notes": "Full review of the head after Layer 6 became an interface to SingularRicciFlows. Seeded sample (1.1, 1.3, 2.1, 2.4, 3.1, 3.2, 3.4, 4.1, 5.1, 5.2, 5.3, 6.1, 6.2, 7.3, 8.2) checked: about 55 locators read in Bamler-Kleiner 2017, 2019, 2023, Hatcher 1999, McCullough-Soma and Hong-Kalliongis-McCullough-Rubinstein; every SingularRicciFlows and GeometricTopologyPartII citation resolved at the open heads; Hatcher 1983 and 2003 and the paywalled sources are listed as not verifiable. Adversarial table of 22 rows with computed values. Suggested.lean elaborates with fifteen sorry warnings only; one-tactic probe closes none; dependency check 0 problems; automatic checks all passed; no change outside the folder. Previous review had no findings; two of its small corrections and three of its format notes are carried over unrepaired.",
+  "text": "308bf1c79b7f2406",
+  "carried": {
+   "from": "1557e7a0a54bab4fcd3fde99c361f1c9de403700",
+   "head": "3b410d4d16582fc712620cbd0580fa50acac2a08",
+   "findings": 5,
+   "lines": 96,
+   "folders": [
+    "DiffeomorphismGroupsOfThreeManifolds"
+   ],
+   "corrections": true
+  }
+ }
+}
