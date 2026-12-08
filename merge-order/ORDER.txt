@@ -457,5 +457,6 @@ GlNLinkHomologyFunctoriality
 EquivariantKhovanovHomology
 SkeinLasagnaModules
 ConeComplexesAndSubdivisions
+NormalizedLinksAndModelFunctions
 WeightedBlowUps
 ToricWeakFactorization
