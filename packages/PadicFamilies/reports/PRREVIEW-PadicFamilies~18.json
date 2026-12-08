@@ -1,0 +1,16 @@
+{
+ "review": {
+  "status": "needs_changes",
+  "reviewer": "independent-review-PRREVIEW-PadicFamilies~18",
+  "head": "14ff4c52d00a9ae012065002c2a04d14f5827b70",
+  "pr": 4458,
+  "folder": "PadicFamilies",
+  "date": "2026-12-08",
+  "findings": 1,
+  "blocking": 1,
+  "corrections": 3,
+  "format_notes": 1,
+  "notes": "review of the change against main: 43 changed lines since e13c39f. Checked: new section 0.18, the dyadic paragraphs of 4.1, 4.2, 4.6, the scope paragraph and the Suggested.lean docstring edit, each statement and Check computed (adversarial table, 14 rows); sampled target 4.2 and the changed 4.1 and 4.6 read against Ochiai, EPW and KLZ at their locators; the other sampled targets lie outside the changed and affected text and were not re-read. Supplier sections resolved on main; dependency check 0 problems; all automatic checks passed; Suggested.lean elaborates with sorry as the only warning; no layer or item removed against the merge base. One P2 finding (parity relation of 0.18 false for the 2-part of the nebentypus with odd tame character; witness the weight-3 level-7 CM form, a_2 = -3). The sources service recorded epw, klz and ochiai in the package manifest while fetching them.",
+  "text": "f05e3692f3842f61"
+ }
+}

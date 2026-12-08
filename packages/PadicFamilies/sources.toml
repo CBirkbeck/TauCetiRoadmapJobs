@@ -1,0 +1,54 @@
+schema = "tauceti-roadmap-sources/v1"
+roadmap = "PadicFamilies"
+
+[[source]]
+id = "epw"
+authors = "Matthew Emerton, Robert Pollack, Tom Weston"
+title = "Variation of Iwasawa invariants in Hida families"
+year = 2004
+doi = "10.1007/s00222-005-0467-7"
+arxiv = "math/0404484v1"
+locator_scheme = "theorem"
+locator = "Theorem 2.3.4"
+url = "https://arxiv.org/abs/math/0404484v1"
+fetched_from = "https://arxiv.org/pdf/math/0404484v1"
+fetched_at = "2026-12-08T02:37:04Z"
+sha256 = "d2d3fa555f638068a5edbaa94821956ccce5deb0500b3839ee37c0084ed10721"
+licence_class = "open-repository"
+status = "certified"
+accessed = "2026-12-08"
+version_note = "arXiv v1"
+cited_for = ["4.2"]
+
+[[source]]
+id = "klz"
+authors = "Guido Kings, David Loeffler, Sarah Livia Zerbes"
+title = "Rankin--Eisenstein classes and explicit reciprocity laws"
+year = 2015
+venue = "Cambridge J Math 5 (2017), no. 1, 1-122"
+doi = "10.4310/CJM.2017.v5.n1.a1"
+arxiv = "1503.02888v6"
+locator_scheme = "theorem"
+locator = "Theorem 8.2.3"
+url = "https://arxiv.org/abs/1503.02888v6"
+fetched_from = "https://arxiv.org/pdf/1503.02888v6"
+fetched_at = "2026-12-08T02:37:14Z"
+sha256 = "2530d973f05ff5a4e2338618dde66d3183c1feeb98abc94a05c8cd23183c504d"
+licence_class = "open-repository"
+status = "certified"
+accessed = "2026-12-08"
+version_note = "arXiv v6"
+cited_for = ["4.6"]
+
+[[source]]
+id = "ochiai"
+locator_scheme = "page"
+locator = "p. 116"
+url = "http://www.numdam.org/item/AIF_2005__55_1_113_0.pdf"
+fetched_from = "https://www.numdam.org/item/AIF_2005__55_1_113_0.pdf"
+fetched_at = "2026-12-08T02:37:23Z"
+sha256 = "52884c2b246560aa68ceabf2d5171c9776c335c152aafa46a5db6aed0f8f5621"
+licence_class = "open-repository"
+status = "certified"
+accessed = "2026-12-08"
+cited_for = ["4.2"]
