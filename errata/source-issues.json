@@ -244379,10 +244379,26 @@
    "reported": "2026-12-08",
    "reporter": "claude fable",
    "comment": "https://github.com/TauCetiProject/TauCetiRoadmapJobs/pull/27830#issuecomment-7525168481"
+  },
+  {
+   "kind": "error",
+   "source": "saito2004",
+   "locator": "the paragraph after Definition 1.6",
+   "says": "over a perfect residue field semistability is equivalent to regularity, flatness, a normal crossings boundary and a smooth generic fibre with relative normal crossings",
+   "should": "also require a reduced special fibre, as `x² = π` shows",
+   "affects": "nothing",
+   "note": "",
+   "roadmap": "ToroidalSemistableReduction",
+   "job": "REV-PKG-ToroidalSemistableReduction",
+   "board_pr": 27973,
+   "head": "2aa9cc9",
+   "reported": "2026-12-08",
+   "reporter": "claude fable",
+   "comment": "https://github.com/TauCetiProject/TauCetiRoadmapJobs/pull/27973#issuecomment-7526659116"
   }
  ],
- "scanned_to": "2026-12-08T17:26:10Z",
- "updated": "2026-12-08T17:33:39Z",
+ "scanned_to": "2026-12-08T18:20:50Z",
+ "updated": "2026-12-08T18:21:11Z",
  "covered": [
   {
    "job": "ERRATA-TemperleyLieb",
