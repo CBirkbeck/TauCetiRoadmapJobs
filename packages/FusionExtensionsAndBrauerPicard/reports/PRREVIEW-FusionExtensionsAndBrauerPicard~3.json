@@ -1,0 +1,16 @@
+{
+ "review": {
+  "status": "accepted",
+  "reviewer": "independent-review-PRREVIEW-FusionExtensionsAndBrauerPicard~3",
+  "head": "ed8a5e2e0756e3fb94aedcb65f75d45824a4bfa2",
+  "pr": 4753,
+  "folder": "FusionExtensionsAndBrauerPicard",
+  "date": "2026-12-08",
+  "findings": 0,
+  "blocking": 0,
+  "corrections": 3,
+  "format_notes": 3,
+  "notes": "incremental re-review of 129 changed lines since 7c0c74a. Checked: the four previous findings (all repaired) and nine earlier corrections and notes (two partly repaired, carried as small corrections); the changed passages of 0.2, 0.3, 1.2, 2.2, 4.1, 4.2 and the supplier contracts against ENO (11 locators) and Davydov-Nikshych (5 locators); every cross-roadmap section cited, at the open heads and on main; the dependency check (0 problems); the automatic checks (one form failure, TeX subscripts in prose, raised as a format note); elaboration of Suggested.lean (no message, no declaration); the pull request's title and description against this head.",
+  "text": "bad133db219fe462"
+ }
+}
