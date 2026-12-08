@@ -1,0 +1,24 @@
+{
+ "review": {
+  "status": "accepted",
+  "reviewer": "independent-review-PRREVIEW-ThetaFunctionsAndUnitsOfCMLattices~13",
+  "head": "0773b4c86c5a100d70cb42873b2c55054b4365bc",
+  "pr": 3533,
+  "folder": "ShortGRH/ThetaFunctionsAndUnitsOfCMLattices",
+  "date": "2026-12-08",
+  "findings": 0,
+  "blocking": 0,
+  "corrections": 1,
+  "format_notes": 2,
+  "notes": "review of the change against main: 594 changed lines since c5393aa. Checked: every statement the diff adds or changes (1.4 (g), 1.6, 3.2 (c), 3.4 (f), 3.6 (b), 4.2 (e), 4.3 (g), (h), 6.4, 6.5 (d) and the added paragraphs In standard terms), recomputed by power series for five values of a1 and by hand; 30 library declarations opened at the pins; 8 cross-roadmap citations resolved on main; the README at the merge base against the head (no layer or item lost; 1.4 and 6.4 retitled under their numbers); the seeded sample where it falls in changed passages; the full description against the head (one small correction: BordismFormalGroups as a new supplier is not named). Automatic checks all passed; dependency check 0 problems; Suggested.lean elaborates with the sorry warning only. Silverman IV.1-IV.2 and Kubert-Lang could not be read. The human reviewers' decision on the elliptic formal group in its theta parameter was applied.",
+  "text": "ab3359184169ce93",
+  "carried": {
+   "from": "0773b4c86c5a100d70cb42873b2c55054b4365bc",
+   "head": "0773b4c86c5a100d70cb42873b2c55054b4365bc",
+   "findings": 1,
+   "lines": 0,
+   "folders": [],
+   "corrections": true
+  }
+ }
+}
