@@ -1,0 +1,16 @@
+{
+ "review": {
+  "status": "accepted",
+  "reviewer": "independent-review-PRREVIEW-PadicComparisonForFunctorCohomology~21",
+  "head": "97abea898547528d673255603679c722c57ed178",
+  "pr": 4656,
+  "folder": "ShortGRH/PadicComparisonForFunctorCohomology",
+  "date": "2026-12-08",
+  "findings": 0,
+  "blocking": 0,
+  "corrections": 0,
+  "format_notes": 1,
+  "notes": "review of the change against main: 30 changed lines since 0898baf. All 15 changed citations of PadicPeriodRings (14 in the README, one in the Suggested.lean docstring) resolved by subject against PadicPeriodRings at this head under the new numbering (human reviewers' decision applied); adversarial table of 7 rows with computed values; seeded sample: only 8.2 falls in the change; no layer, heading, statement or declaration removed; automatic checks all passed; depcheck 0 problems; Suggested.lean elaborates with no output; previous format note N01 not repaired and carried as N01.",
+  "text": "1fb4d63abd775aba"
+ }
+}
