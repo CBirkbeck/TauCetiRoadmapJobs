@@ -1,0 +1,45 @@
+schema = "tauceti-roadmap-sources/v1"
+roadmap = "IdentifiabilityOfFiniteMixtures"
+
+[[source]]
+id = "YeBickel2021"
+arxiv = "2107.13756v1"
+locator_scheme = "section"
+locator = "Appendix A"
+url = "https://arxiv.org/abs/2107.13756v1"
+fetched_from = "https://arxiv.org/pdf/2107.13756v1"
+fetched_at = "2026-12-08T10:44:33Z"
+sha256 = "9f9b4f188cb968a4cc7f577329fc1c0ed9059c20d2847b479e2d18065488ddc1"
+licence_class = "open-repository"
+status = "certified"
+accessed = "2026-12-08"
+version_note = "arXiv v1"
+cited_for = ["4.1"]
+
+[[source]]
+id = "Green2017"
+arxiv = "1705.01505v1"
+locator_scheme = "section"
+locator = "3.1"
+url = "https://arxiv.org/abs/1705.01505v1"
+fetched_from = "https://arxiv.org/pdf/1705.01505v1"
+fetched_at = "2026-12-08T10:44:38Z"
+sha256 = "8803051ace3cc8de056df0ed5a66b152f598961fa059452fa3346ade1d49f763"
+licence_class = "open-repository"
+status = "certified"
+accessed = "2026-12-08"
+version_note = "arXiv v1"
+cited_for = ["context"]
+
+[[source]]
+id = "HolzmannMunkGneiting2006"
+locator_scheme = "section"
+locator = "2.2"
+url = "https://www.mathematik.uni-marburg.de/~stochastik/publikationen/holzmann/20.pdf"
+fetched_from = "https://www.mathematik.uni-marburg.de/~stochastik/publikationen/holzmann/20.pdf"
+fetched_at = "2026-12-08T10:45:43Z"
+sha256 = "6cb16eb2b1b1b99a528b6df96fa1599915846b3b1cef439c850eb1513825087a"
+licence_class = "author-page"
+status = "certified"
+accessed = "2026-12-08"
+cited_for = ["context"]
