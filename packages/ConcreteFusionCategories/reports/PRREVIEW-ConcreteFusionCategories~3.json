@@ -1,0 +1,16 @@
+{
+ "review": {
+  "status": "accepted",
+  "reviewer": "independent-review-PRREVIEW-ConcreteFusionCategories~3",
+  "head": "c6e91e24e407fccc68481f12ee1c57eb606b486e",
+  "pr": 4752,
+  "folder": "ConcreteFusionCategories",
+  "date": "2026-12-08",
+  "findings": 0,
+  "blocking": 0,
+  "corrections": 4,
+  "format_notes": 2,
+  "notes": "incremental re-review of 117 changed lines since a8f4ac8. Checked: each of the 13 previous remarks (R01-R03 repaired, C05 partly repaired and carried as a small correction, the rest repaired); every changed passage of the README against its source (12 locators in EGNO and Natale, and the p. 287 entries of the EGNO authors' corrections); every newly cited supplier section resolved on main or at the open heads; the dependency check (0 problems, no UPWARD or CYCLE); Suggested.lean elaborated with no message (no declarations); the pull request's description against the head. Automatic checks: one form failure (TeX-style subscripts), raised as a format note. Tambara-Yamagami 1998 not readable (paywalled).",
+  "text": "890b336c1d36c8c6"
+ }
+}
