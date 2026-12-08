@@ -1,0 +1,16 @@
+{
+ "review": {
+  "status": "accepted",
+  "reviewer": "independent-review-PRREVIEW-BousfieldLocalization~5",
+  "head": "4aec5e7fef2d766e567b7691d499f4ac34813497",
+  "pr": 4667,
+  "folder": "ModelCategoryTheory/BousfieldLocalization",
+  "date": "2026-12-08",
+  "findings": 0,
+  "blocking": 0,
+  "corrections": 3,
+  "format_notes": 3,
+  "notes": "incremental re-review of 0 changed lines since c8478b9. Checked: the folder is identical to c8478b9; the pull request's title and description against the head (supplier list 8 of 8, the three changes to the family index, the Tau Ceti pin 2fd255d and the absence of SSet.IsWeakHomotopyEquivalence there, the two Suggested imports), all accurate; previous C04 repaired, C01-C03 and N01-N03 carried over; no seeded-sample target falls in a changed passage; automatic checks rerun (the import form is N01, the outside-folder report set aside as the family index); dependency check 0 problems; targeted build succeeds with sorry the only warning (5 theorems); one adversarial row computed for the statement the description cites (T empty in exists_leftBousfieldLocalization). The overlap with EnrichedLocalization Layer 3 in #2269 is left to the human reviewers.",
+  "text": "d3116cbc826092ff"
+ }
+}
