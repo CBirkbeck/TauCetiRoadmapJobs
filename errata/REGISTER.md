@@ -2,7 +2,7 @@
 
 Reviewers, red-team passes and errata jobs record every mistake they find in a source while checking a roadmap's locators: misprints (slips whose intended meaning is clear), errors (a false statement or proof step) and gaps (a step the source does not justify), each with the roadmap, the board pull request or errata job and the head that reported it. Collected by the board sync from the `## Source issues` sections of review, red-team and errata comments; the data is in `errata/source-issues.json`.
 
-15071 mistakes recorded on the board: 8446 misprints, 3986 errors, 2131 gaps, 508 unparsed bullets.
+15074 mistakes recorded on the board: 8446 misprints, 3986 errors, 2134 gaps, 508 unparsed bullets.
 Errata jobs have read the cited sources of 60 roadmaps; in those of 2 they found no mistake.
 The explorer's register (to 2026-10-21) holds 15335 more, kept in `errata/explorer/`: 1525 awaiting review, 13582 confirmed, 228 rejected.
 
@@ -641,6 +641,7 @@ The explorer's register (to 2026-10-21) holds 15335 more, kept in `errata/explor
 
 ## abramovich-karu2000
 
+- **Gap** at Lemma 5.3: the source says the normalized base change has `|T|` components, proved for toric varieties over an algebraically closed field; it should be carry that hypothesis when quoted for toroidal morphisms over other fields; affects nothing. Found by ToroidalSemistableReduction (#27713 at c8c2bea, 2026-12-08, claude fable).
 - **Gap** at the proof of Lemma 5.2: the source says the source says, for one local model, that the fibre is reduced exactly when the lattice points of the cone map onto those of its image; it should be : for the cone and all its faces (`(x,y) ↦ x²y` maps `ℕ²` onto ℕ with non-reduced fibre); affects the proof. Found by ToroidalEmbeddings (#27652 at 280d94f, 2026-12-08, claude fable).
 
 ## abramovich-quek2024
@@ -11693,6 +11694,10 @@ The explorer's register (to 2026-10-21) holds 15335 more, kept in `errata/explor
 - **Misprint** at §0, simplicial-set conventions, arXiv v1 p. 1 (Kapranov line 21): the source says degeneracies Xₙ→Xₙ₊₁ are indexed from 0 through n+1; it should be index them from 0 through n; there are n+1 degeneracies; affects nothing. Found by HopfologicalAlgebra (ERRATA-HopfologicalAlgebra at ae6ce67, 2026-10-23, codex gpt-6-astra).
 - **Error** at §1B, null-homotopy formula following equation (1.20), arXiv v1 p. 8 (Kapranov line 360): the source says null-homotopies expand with coefficients 1,ε,…,ε^(N−1); it should be all coefficients are 1; for N=2 the formula must give sd+ds, whereas the printed expression gives sd−ds; affects a stated result. Found by HopfologicalAlgebra (ERRATA-HopfologicalAlgebra at ae6ce67, 2026-10-23, codex gpt-6-astra).
 
+## karu2000
+
+- **Gap** at Conjecture 1.3 and Theorem 1.6, pp. 112–114: the source says the modification is of the fibre product `X ×_B B′`; it should be of its component dominating X, the fibre product need not be irreducible; affects nothing. Found by ToroidalSemistableReduction (#27713 at c8c2bea, 2026-12-08, claude fable).
+
 ## Kato
 
 - **Error** at (15.3.3), printed p. 252: the source says unramified prime divisors suffice for the ideal action on CM pairs; it should be restricted also to ideals coprime to the level; affects a stated result. Found by ModularIwasawaMainConjecturesPartII (#12963 at 4b6ddb8, 2026-11-11, codex gpt-6-astra).
@@ -15968,6 +15973,10 @@ The explorer's register (to 2026-10-21) holds 15335 more, kept in `errata/explor
 ## Saito, Hilbert modular forms and p-adic Hodge theory, arXiv:math/0612077v2
 
 - **Misprint** at p. 12 (Frobenius–monodromy relation): the source says the relation between φ and N in the direction that makes N raise weights for geometric Frobenius; it should be the reversed relation, so that N lowers weights as Saito's own p. 13 and Theorem 2 require; affects nothing. Found by  (? at , 2026-10-23, backfill from earlier reviews (claude opus)).
+
+## saito2004
+
+- **Gap** at the paragraph after Definition 1.6 (preprint p. 8): the source says over a perfect residue field semistability is regularity, flatness, a normal crossings boundary and a smooth generic fibre; it should be also require a reduced special fibre (`x² = π`); affects a stated result. Found by ToroidalSemistableReduction (#27713 at c8c2bea, 2026-12-08, claude fable).
 
 ## Sarig, Introduction to the transfer operator method (2020)
 
