@@ -1,0 +1,16 @@
+{
+ "review": {
+  "status": "needs_changes",
+  "reviewer": "independent-review-PRREVIEW-PlanarLinkagesAndPolygonSpaces~1",
+  "head": "ccc4e6c57e32e27af343386a0c8265d6c9449c8d",
+  "pr": 4790,
+  "folder": "PlanarLinkagesAndPolygonSpaces",
+  "date": "2026-12-08",
+  "findings": 1,
+  "blocking": 1,
+  "corrections": 1,
+  "format_notes": 2,
+  "notes": "Full review. All nine theorems and ten definitions recomputed on degenerate and boundary instances (adversarial table in the report); one false sentence of commentary in 3.2 (R01, P2). Source sample: Farber-Schutz section 1, Theorem 1 and Example 2, He-Guest Propositions 1 and 8, Kapovich-Millson Theorems A and E read at their locators and found as cited; Kempe 1877 not readable through a classified host (not verifiable). Tau Ceti and Mathlib declarations of the supplier contracts opened at the pins; the supplier citation SwitchingGamesForestCountsAndBracedGrids 4.0 resolved at its open head. Suggested.lean elaborates with sorry as the only warning; one-tactic probe closes none of the nine; the manifold consequence of 1.2 written against the pinned regular-level theorem elaborates. Dependency check: 0 problems. Automatic checks all passed; none set aside.",
+  "text": "804bc96cbcdb0593"
+ }
+}
