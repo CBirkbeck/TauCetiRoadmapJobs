@@ -2,7 +2,7 @@
 
 Reviewers, red-team passes and errata jobs record every mistake they find in a source while checking a roadmap's locators: misprints (slips whose intended meaning is clear), errors (a false statement or proof step) and gaps (a step the source does not justify), each with the roadmap, the board pull request or errata job and the head that reported it. Collected by the board sync from the `## Source issues` sections of review, red-team and errata comments; the data is in `errata/source-issues.json`.
 
-15115 mistakes recorded on the board: 8467 misprints, 3998 errors, 2142 gaps, 508 unparsed bullets.
+15121 mistakes recorded on the board: 8470 misprints, 4001 errors, 2142 gaps, 508 unparsed bullets.
 Errata jobs have read the cited sources of 60 roadmaps; in those of 2 they found no mistake.
 The explorer's register (to 2026-10-21) holds 15335 more, kept in `errata/explorer/`: 1525 awaiting review, 13582 confirmed, 228 rejected.
 
@@ -691,15 +691,20 @@ The explorer's register (to 2026-10-21) holds 15335 more, kept in `errata/explor
 
 ## abramovich-temkin2017
 
+- **Error** at Lemma 4.7.4 and its proof, §4.7.3: the source says the action on the whole blow-up of `X × 𝔸¹` along `Z × 0` is relatively affine, with product charts and torific ideal `(x)`; it should be the complement of the strict transform of `Z × 𝔸¹`, a line bundle over `Bl_Z X`, with torific ideal that of the zero section; affects a stated result. Found by WeakFactorizationOfBirationalMaps (#27830 at 3dc54a7, 2026-12-08, claude fable).
+- **Error** at Lemma 5.3.5, proof, printed pp. 43–44: the source says the Rees monoid of an ideal I of P is saturated exactly when P and I are saturated; it should be exactly when P is saturated and every multiple nI is saturated (the README's ideal in ℕ³ is saturated with 2I not saturated); affects the proof. Found by ToroidalEmbeddings (#27778 at 3dd2ff2, 2026-12-08, claude fable).
 - **Error** at the proof of Lemma 5.3.5 (and again in the proof of Corollary 5.3.6): the source says the Rees monoid of an ideal I of a toric monoid P is saturated as soon as P and I are; it should be : exactly when every multiple nI is saturated (for `I = {a/2 + b/3 + c/7 ≥ 1} ⊆ ℕ³`, `(1,2,6) ∈ (2I)^sat ∖ 2I`); affects the proof. Found by ToroidalEmbeddings (#27652 at 280d94f, 2026-12-08, claude fable).
 - **Error** at the proof of Lemma 5.3.5 (and the same step in the proof of Corollary 5.3.6): the source says the Rees monoid of an ideal is saturated as soon as the monoid and the ideal are; it should be : exactly when every multiple of the ideal is saturated (in `ℕ³`, the ideal `21a + 14b + 6c ≥ 42` is saturated and its double is not); affects the proof. Found by ToroidalEmbeddings (#27778 at da09bba, 2026-12-08, claude fable).
 - **Error** at the proof of Lemma 5.3.5, printed p. 44 (and used again in the proof of Corollary 5.3.6): the source says the Rees monoid of an ideal I of a toric monoid P is saturated as soon as P and I are; it should be : exactly when every multiple nI is saturated (for `I = {a/2 + b/3 + c/7 ≥ 1} ⊆ ℕ³`, `(1,2,6)` lies in the saturation of 2I and not in 2I); affects the proof. Found by ToroidalEmbeddings (#27652 at dfad8ca, 2026-12-08, claude fable).
+- **Misprint** at §5.5.4, Lemma 5.5.5 and Proposition 5.5.6 (i): the source says the quotient of `Y_±` is a blow-up of, and a fibre product with, the quotient of `Y`; it should be the quotient of `X_±`, as in Proposition 5.5.6 (iii); affects nothing. Found by WeakFactorizationOfBirationalMaps (#27830 at 3dc54a7, 2026-12-08, claude fable).
 
 ## abramovich-temkin2019
 
 - **Misprint** at Lemma 3.3.1, proof (arXiv v1): the source says any cone of Σ′₂ is isomorphic to a cone of Σ₁; it should be Σ₂; affects nothing. Found by ToricWeakFactorization (#27376 at 68377bb, 2026-12-08, claude fable).
 - **Misprint** at Lemma 3.3.1, proof (arXiv v1): the source says any cone of the second complex is isomorphic to a cone of Σ₁; it should be Σ₂; affects nothing. Found by ToricWeakFactorization (#27376 at 5d5fb62, 2026-12-08, claude fable).
 - **Misprint** at Lemma 3.3.1, proof (arXiv v1): the source says every cone of the second complex is isomorphic to a cone of Σ₁; it should be Σ₂; affects nothing. Found by ToricWeakFactorization (#27376 at 5d5fb62, 2026-12-08, claude fable).
+- **Error** at Lemma 4.2.1 (1) and (3): the source says nonemptiness and the inclusions of semistable loci of `B` hold precisely under the stated conditions; it should be "if" in (3), and (1) only under Assumption 4.2.3; affects nothing. Found by WeakFactorizationOfBirationalMaps (#27830 at 3dc54a7, 2026-12-08, claude fable).
+- **Misprint** at Proposition 3.1.1: the source says the forgetful functor from toroidal factorizations goes to `Bl_rs`; it should be to `TorBl_rs`; affects nothing. Found by WeakFactorizationOfBirationalMaps (#27830 at 3dc54a7, 2026-12-08, claude fable).
 - **Gap** at §3.3: the source says cone complexes are the generalized ones with at most one face map between two cones; it should be assume a presentation closed under inverses of arrows; affects a stated result. Found by ConeComplexesAndSubdivisions (#26685 at 8c350c5, 2026-12-07, claude fable).
 - **Gap** at §3.3: the source says cone complexes are the generalized cone complexes in which a face map between two cones is unique; it should be this for reduced diagrams only; affects nothing. Found by ConeComplexesAndSubdivisions (#26783 at 98e2968, 2026-12-07, claude fable).
 - **Gap** at §3.3: the source says cone complexes are the generalized ones in which a face map between two cones is unique; it should be so for reduced diagrams only; affects nothing. Found by ConeComplexesAndSubdivisions (#26783 at 98e2968, 2026-12-07, claude fable).
@@ -1070,6 +1075,10 @@ The explorer's register (to 2026-10-21) holds 15335 more, kept in `errata/explor
 - **Gap** at Theorem 1.2, preprint p. 5: the source says every reachable field with decaying two-point function is Gaussian; it should be restrict to, or treat, parameter sequences beyond β ≤ β_c and L ≤ ξ(β), the range of its Proposition 1.4; affects a stated result. Found by ConstructiveFieldTheoryPhi4 (#13733 at ac16c7a, 2026-11-15, claude fable).
 - **Misprint** at the list after (5.2), p. 23: the source says a coordinate is sent to L minus itself with L a half-integer; it should be L an integer (the hyperplane is at L/2); affects nothing. Found by ConstructiveFieldTheoryPhi4 (#17768 at 961d8dd, 2026-11-16, claude fable).
 - **Misprint** at the list of reflections after (5.2), p. 23: the source says a coordinate is sent to L minus itself with L a half-integer; it should be 2L minus itself (the hyperplane at L), so that lattice points map to lattice points; affects nothing. Found by ConstructiveFieldTheoryPhi4 (#17768 at 961d8dd, 2026-11-16, claude fable).
+
+## akmw2002
+
+- **Misprint** at Example 2.2.1, printed page 547: the source says the quotients of `B₋` and `B₊` are the toric varieties of the projected upper and lower boundaries, in that order; it should be lower and upper, as its next paragraph has it; affects nothing. Found by WeakFactorizationOfBirationalMaps (#27830 at 3dc54a7, 2026-12-08, claude fable).
 
 ## akn-delta
 
