@@ -1,0 +1,16 @@
+{
+ "review": {
+  "status": "accepted",
+  "reviewer": "independent-review-PRREVIEW-HausdorffSummability~1",
+  "head": "152ec9e02881f8ed95a30374ca10855f40ea4fa8",
+  "pr": 4669,
+  "folder": "HausdorffSummability",
+  "date": "2026-12-08",
+  "findings": 0,
+  "blocking": 0,
+  "corrections": 1,
+  "format_notes": 1,
+  "notes": "Full review. All 14 sampled targets recomputed (exact rational checks of the difference transform, product law, Cesaro entries for eight real orders, Knopp-Schnee quotient, Mercer sequence, row norms; routes read as proofs). 13 Mathlib declarations and 5 cross-roadmap citations resolved at the pins and on main. Automatic checks all passed; dependency check 0 problems; a probe copy elaborated and no theorem closed by rfl or simp. Hardy's Divergent Series, the only source of all 14 locators, could not be read from a legal place: locators, wording and arrangement are not verified against it and are flagged to the human reviewers.",
+  "text": "e3c39928f729dd0d"
+ }
+}
