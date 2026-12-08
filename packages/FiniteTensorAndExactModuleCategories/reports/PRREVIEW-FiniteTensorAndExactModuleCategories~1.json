@@ -1,0 +1,16 @@
+{
+ "review": {
+  "status": "needs_changes",
+  "reviewer": "independent-review-PRREVIEW-FiniteTensorAndExactModuleCategories~1",
+  "head": "966a3161affe39e5ef1625943dc26bc9287bddf0",
+  "pr": 4742,
+  "folder": "FiniteTensorAndExactModuleCategories",
+  "date": "2026-12-08",
+  "findings": 3,
+  "blocking": 3,
+  "corrections": 5,
+  "format_notes": 2,
+  "notes": "Full review. All ten sampled targets (0.1-3.3) and the four Checks read against EGNO (author-page copy) and DSPS (arXiv v3): 21 locators found, three imprecise. Suppliers ArtinAlgebras 1.3/2.3, NoncommutativeFlatness 0.10, PivotalSpherical 6.5 read on main; dependency check 0 problems. Six Tau Ceti names and two files checked at the pin (two names and the transport API absent). The one failed automatic check (no Suggested.lean) is real and is R01; a scratch statement of two headlines elaborates against import Mathlib. No build or padding probe possible without Suggested.lean.",
+  "text": "65ccc886cc9501c7"
+ }
+}
