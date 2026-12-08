@@ -457,6 +457,7 @@ GlNLinkHomologyFunctoriality
 EquivariantKhovanovHomology
 SkeinLasagnaModules
 ConeComplexesAndSubdivisions
+ToroidalEmbeddings
 NormalizedLinksAndModelFunctions
 WeightedBlowUps
 WeightedResolutionCharacteristicZero
