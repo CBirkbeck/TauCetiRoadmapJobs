@@ -1,0 +1,16 @@
+{
+ "review": {
+  "status": "accepted",
+  "reviewer": "independent-review-PRREVIEW-GanGrossPrasadUnitaryGroups~12",
+  "head": "2279c5ebd74b8da72560b8d5d6ad089764da981b",
+  "pr": 4352,
+  "folder": "GanGrossPrasadUnitaryGroups",
+  "date": "2026-12-08",
+  "findings": 0,
+  "blocking": 0,
+  "corrections": 1,
+  "format_notes": 1,
+  "notes": "incremental re-review of 0 changed lines since 09a63da; this round checked the pull request's title and description against the head (0 sentences wrong for this folder; completed roadmaps unchanged; only comments change in the Lean files). Automatic checks rerun: all counters 0 except the pull request's own 20 files in its other roadmap folders; depcheck 0 problems; Suggested.lean elaborates with no diagnostic. Adversarial rows computed for the changed sentence, the 3.3 Checks and the description's claims. Seeded sample falls in no changed passage. C01 (stale G8/7.4 consumer pointer) carried; N01 (extraction line numbers in README locators); both untouched text. Accepted conditional on the 34 declared gaps.",
+  "text": "1ed344e6a4f79bbe"
+ }
+}
