@@ -1,0 +1,28 @@
+{
+ "review": {
+  "status": "accepted",
+  "reviewer": "independent-review-PRREVIEW-DivisibilityOfThetaDerivatives~21",
+  "head": "73cfb5f846f8319caa3d4bbfc5aab4877a108dfd",
+  "pr": 3533,
+  "folder": "ShortGRH/DivisibilityOfThetaDerivatives",
+  "date": "2026-12-08",
+  "findings": 0,
+  "blocking": 0,
+  "corrections": 1,
+  "format_notes": 3,
+  "notes": "incremental re-review of 0 changed lines since 0773b4c; this round read the pull request's title and whole description against the folder's change from main (274 lines, README only) and against the head: five sentences about this roadmap true, one omission (the dropped supplier IntegralWeylModulesOfGeneralLinearGroups, C01). Supplier sections changed since 0773b4c re-resolved (IntegralRepresentationsOfGeneralLinearGroups 1.1, 1.2 gain anchor lines only). Adversarial rows computed for 1.2 (f) at d = 7, p = 11, 13, the frame-operator readings of 2.5 and 4.1, and the 3.4 basis citation. Automatic checks all pass; depcheck 0 problems; Suggested.lean elaborates with no message (no declaration). Seeded sample falls in untouched text; no source text readable.",
+  "text": "26ea2b6b3e89d200",
+  "carried": {
+   "from": "73cfb5f846f8319caa3d4bbfc5aab4877a108dfd",
+   "head": "73cfb5f846f8319caa3d4bbfc5aab4877a108dfd",
+   "findings": 1,
+   "lines": 0,
+   "folders": [],
+   "corrections": true
+  },
+  "rewrote": {
+   "from": "ab3359184169ce93",
+   "to": "26ea2b6b3e89d200"
+  }
+ }
+}
