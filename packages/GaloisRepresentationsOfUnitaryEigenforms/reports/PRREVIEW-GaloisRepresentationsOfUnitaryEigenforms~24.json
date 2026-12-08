@@ -1,0 +1,16 @@
+{
+ "review": {
+  "status": "accepted",
+  "reviewer": "independent-review-PRREVIEW-GaloisRepresentationsOfUnitaryEigenforms~24",
+  "head": "0773b4c86c5a100d70cb42873b2c55054b4365bc",
+  "pr": 3533,
+  "folder": "ShortGRH/GaloisRepresentationsOfUnitaryEigenforms",
+  "date": "2026-12-08",
+  "findings": 0,
+  "blocking": 0,
+  "corrections": 0,
+  "format_notes": 1,
+  "notes": "review of the change against main: 903 changed lines since c5393aa. Recomputed every statement the change adds or alters (5.1 definition and (a), (b); 2.1 (f), (g); 2.3 in standard terms; 9.2 Selmer structures, odd Selmer group, component; 9.3 exact sequence and propagated conditions; 10.1; 10.7 (a)-(g)), with the adversarial table of computed values. Seeded sample: 2.3, 5.1, 10.1, 10.2, 10.3, 10.7 lie in changed text and were checked; the rest is untouched. Opened 19 library declarations at the pins, resolved 38 cross-roadmap citations on main or at this head, and read 11 names of the short proof at its cited commit. Automatic checks all passed; dependency check 0 problems, no UPWARD or CYCLE; Suggested.lean unchanged, elaborates with no message and declares nothing. Decisions of the human reviewers applied (classes in place of cocycles in 9.2, 9.3, 10.7; strict Selmer complex at 2; 5.1 by finite quotients, 10.8 absent). One format note carried over (8.4, the algebraic closure of the Kummer character); one question for the author (order against #4629 and #4656; the description was readable only in part).",
+  "text": "742c0f1df07aaf89"
+ }
+}
