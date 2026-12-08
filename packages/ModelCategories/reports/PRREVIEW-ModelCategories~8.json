@@ -1,0 +1,16 @@
+{
+ "review": {
+  "status": "needs_changes",
+  "reviewer": "independent-review-PRREVIEW-ModelCategories~8",
+  "head": "156f42cc3a844ea9687c796a8187a5985a98199f",
+  "pr": 4660,
+  "folder": "ModelCategoryTheory/ModelCategories",
+  "date": "2026-12-08",
+  "findings": 1,
+  "blocking": 1,
+  "corrections": 2,
+  "format_notes": 2,
+  "notes": "Full review. Previous review's finding (R01, section 6.2.2) and its five small corrections and two format notes are repaired. One new finding (P2): section 3.1.5 lacks the hypothesis that G preserves colimits of shape J; counterexample X -> X x X on sets with the trivial structure. Sample: 51 locators read in Cisinski, HTT, HKRS, GKR, Rosicky, Beke, Simpson, Joyal-Tierney, Muro, all supporting their statements; Hovey, Hirschhorn, Crans, Rezk, Joyal not readable. 22 Mathlib declarations opened at the pin; 18 supplier sections of Parts WeakFactorizationSystems and AccessibleLimits resolved. Suggested.lean elaborates with 20 sorry warnings only; one-tactic probe closes none; a consumer statement written against the file elaborates. Dependency check: 0 problems. All automatic checks passed; the lost-binder leads set aside as false positives. Left for humans: conflict with #2269, the Tau Ceti pin, unpublished sources.",
+  "text": "1c2f28e8b8541a5c"
+ }
+}
