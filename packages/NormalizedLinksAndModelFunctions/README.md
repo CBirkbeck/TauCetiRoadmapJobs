@@ -146,27 +146,30 @@ inclusions `U^ℶ → X^ℶ` (the topology of `CentredSeminorm X`). Prove:
 - for affine opens `V ⊆ U`, `V^ℶ → U^ℶ` is a homeomorphism onto the closed set `{max_i p(f_i) = 1}`,
   for any `f_i ∈ 𝒪(U)` with `V = ⋃ D(f_i)`; so each `U^ℶ` is a closed subspace of `X^ℶ` with its own
   topology, and for `X` quasi-compact the final topology is that of any finite affine cover;
-- `X^ℶ` is compact when `X` is quasi-compact (`CentredSeminorm.compactSpace`), and Hausdorff for every
-  locally Noetherian `X`, separated or not (`CentredSeminorm.t2Space`, proved in 1.6);
+- `X^ℶ` is compact when `X` is quasi-compact, with no Noetherian hypothesis
+  (`CentredSeminorm.compactSpace`; the definition and the pieces make sense for every scheme), and
+  Hausdorff for every locally Noetherian `X`, separated or not (`CentredSeminorm.t2Space`, proved in
+  1.6);
 - for a `k`-scheme `X` locally of finite type over a trivially valued field, `X^ℶ` is the underlying
   set of Thuillier's `k`-analytic space and, for `X` of finite type, the pieces `U^ℶ` form a quasinet
   of affinoid domains, so the topologies agree (Th Proposition et Définition 1.3, Remarque 1.4,
   Proposition 1.6; Fa (2.17), (2.21), (2.26));
 - for `X` separated of finite type over `k`, `X^ℶ` is Fantini's set of points of `X^an` with a centre
-  (Fa (2.26); dF §2.2), through 1.7.
+  (Fa (2.26); dF §2.2), proved in 1.7 below.
 
 Route. On a basic open `D(f)` the extension `p(a/fⁿ) = p(a)` holds where `p(f) = 1`, so the coordinate
 functions of `V^ℶ` are continuous on each closed set `{p(f_i) = 1}`, which cover the image. Compactness:
-finitely many compact pieces, each the compact `M₁(𝒪(U))`. Hausdorffness is proved in 1.6 from the
-continuous functions `|𝔟|`, which need only the pieces and the topology of this section. The analytic
-structure is stated in prose only; it plays no role in the statements of this roadmap.
+finitely many compact pieces, each the compact `M₁(𝒪(U))` (1.1, which holds for every ring).
+Hausdorffness is proved in 1.6 from the continuous functions `|𝔟|`, which need only the pieces and
+the topology of this section. The analytic structure is stated in prose only; it plays no role in
+the statements of this roadmap.
 *Needs:* 1.1; Mathlib `AlgebraicGeometry.Scheme`, `AlgebraicGeometry.IsLocallyNoetherian`,
 `AlgebraicGeometry.IsAffineOpen`.
 
 **Checks.**
 - `X = Spec k[u]`: `X^ℶ = M₁(k[u])` contains the `x_r`, the trivial points of the closed points and of
   the generic point, and no point with `|u| > 1`, since `p ≤ 1`; a definition by absolute values on
-  residue fields alone would add those points and is the analytification of 1.7, not `X^ℶ`.
+  residue fields alone would add those points and is the analytification of 1.7 below, not `X^ℶ`.
 - The line with doubled origin `X = U₁ ∪ U₂`: `X^ℶ` is two copies of `M₁(k[u])` glued along the closed
   set `{|u| = 1}`; it is Hausdorff (the ideal of the second origin separates a point centred at the
   first origin from its twin), although the two twins have the same absolute value on `k(u)`.
@@ -198,7 +201,7 @@ point. *Needs:* 1.2; IntegralClosureOfIdealsAndReductionsPartII §7.1; Mathlib
 **Checks.**
 - On `𝔸¹_k`: `c(x_r) = 0` and `s(x_r) =` the generic point; `c⁻¹(0)` is `{x_r} ∪ {σ(0)}`, open, as
   anticontinuity predicts, and `c⁻¹(𝔾_m) = {|u| = 1}` is closed.
-- `σ(ξ)` is fixed by scaling (1.5), and on `k[u]` the point `x_r` is not: `x_r² = x_{r²} ≠ x_r`.
+- `σ(ξ)` is fixed by scaling (1.5, below), and on `k[u]` the point `x_r` is not: `x_r² = x_{r²} ≠ x_r`.
 
 ### 1.4 Functoriality
 
@@ -225,9 +228,13 @@ Prove: for `x = (ζ, p) ∈ X^ℶ` and `t > 0`, `p^t` is again a seminorm with `
 `(t, x) ↦ x^t` is a continuous action of `ℝ_{>0}` on `X^ℶ`; it preserves `c` and `s`, commutes with
 every `f^ℶ`, fixes exactly the points `σ(ξ)`, and is free on the complement of the fixed points
 (Fa (3.1)–(3.5); BJ §§1.1.4–1.1.5). Route: `p^t` satisfies the triangle inequality because `p` is
-non-archimedean (1.1); continuity is coordinatewise on each `U^ℶ`, glued by 1.2; if `p^t = p` with
-`t ≠ 1` then `p` takes only the values `0` and `1`, and 1.3 applies. *Needs:* 1.1–1.4; Mathlib
-`Real.rpow`.
+non-archimedean (1.1); continuity is coordinatewise on each `U^ℶ` (`(s, t) ↦ s^t` is continuous
+where `t > 0`), glued by 1.2: the map `⊔_U U^ℶ → X^ℶ` is a quotient map, its product with the locally
+compact Hausdorff `ℝ_{>0}` is again one, so a map on `ℝ_{>0} × X^ℶ` continuous on every
+`ℝ_{>0} × U^ℶ` is continuous (the pieces need not be locally finite, as on the line with infinitely
+many origins of 1.2); if `p^t = p` with `t ≠ 1` then `p` takes only the values `0` and `1`, and 1.3
+applies. *Needs:* 1.1–1.4; Mathlib `Real.rpow`, `Real.continuousAt_rpow_of_pos`,
+`Topology.IsQuotientMap.continuous_lift_prod_right`.
 
 **Checks.**
 - `x_r^t = x_{r^t}` on `𝔸¹_k` (Conventions), and `(x_r^s)^t = x_r^{st}`.
@@ -235,9 +242,9 @@ non-archimedean (1.1); continuity is coordinatewise on each `U^ℶ`, glued by 1.
   (`|1 + 1|^2 = 4 > 2`); the non-archimedean property of 1.1 is what makes `p^t` a seminorm for all `t`.
 - ArakelovGeometryAndAbelianHeightsPartII §7.6 (1) (the power homeomorphism for curves of genus at least
   one and their squares) is, over a trivially valued field, the action restricted to those
-  analytifications (`X^ℶ = X^an` for proper `X`, 1.7). Over a nontrivially valued field it maps the
-  analytification over `|·|` to the one over `|·|^a`, and is no self-map: for `K = ℚ₂` and `a = 2`, `|2|`
-  passes from `1/2` to `1/4`.
+  analytifications (`X^ℶ = X^an` for proper `X`, 1.7 below). Over a nontrivially valued field it maps
+  the analytification over `|·|` to the one over `|·|^a`, and is no self-map: for `K = ℚ₂` and `a = 2`,
+  `|2|` passes from `1/2` to `1/4`.
 
 ### 1.6 Values of ideals
 
@@ -427,8 +434,8 @@ Remark (3.10), Lemma (3.11), Example (3.14), (3.15); dF Definition 2.4, Lemma 2.
 
 Route. Scaling acts by homeomorphisms (1.5), so saturations of open sets are open. `v(𝔞)` is continuous
 with values in `(0, ∞)` on `T(X, Z)` (1.6); the retraction and the inverse of `S_𝔞 → NL(X, Z)` come
-from it. Compactness: `S_𝔞` is closed in the compact `X^ℶ` (1.2). The image of the specialization is
-computed by 1.3. *Needs:* 1.2–1.6, 2.1, 2.2.
+from it and from the joint continuity of the action (1.5). Compactness: `S_𝔞` is closed in the
+compact `X^ℶ` (1.2). The image of the specialization is computed by 1.3. *Needs:* 1.2–1.6, 2.1, 2.2.
 
 **Checks.**
 - `NL(𝔸¹_k, 0)` is one point, the orbit of the `x_r`; the slice by `(u)` is `{x_{1/e}}` and the slice by
@@ -468,8 +475,8 @@ Mathlib `IsDiscreteValuationRing`, `AlgebraicGeometry.IsProper.eq_valuativeCrite
 
 **Checks.**
 - `𝒳 = Spec R[x]`: `𝒳̂_η` is the closed unit disc `{|x| ≤ 1}` of `𝔸^{1,an}_K`; its point with
-  `|Σ aᵢxⁱ| = max |aᵢ|` is the point `x_E` of the special fibre `E` (3.1), and `red_𝒳` sends it to the
-  generic point of `𝔸¹_k`.
+  `|Σ aᵢxⁱ| = max |aᵢ|` is the point `x_E` of the special fibre `E` (3.1, below), and `red_𝒳` sends it
+  to the generic point of `𝔸¹_k`.
 - `𝒳 = Spec R[x, y]/(xy − ϖ)`: `𝒳̂_η` is the closed annulus `e⁻¹ ≤ |x| ≤ 1`; its points with
   `e⁻¹ < |x| < 1` reduce to the node, matching the edge length
   `v_K(ϖ) = 1` of the node `uv = ϖ` in TropicalAndBerkovichArithmetic, Conventions.
@@ -514,15 +521,19 @@ dimension `d > 0`, with function field `K`, and `x` a closed point with local ri
 topology; it is the subset of rings centred at `x` of AdicCoefficientsAndComparisonsPartII §PA.1.7's
 `Val_K(X)′`. For `ν ∈ RZ(X, x)` of height `r`, let `ν₁` be the height-one coarsening and `j` the least
 index for which the `j`-th coarsening is centred at `x` (LocalFieldsRamificationPartII §§5.1–5.2);
-define `π(ν) ∈ NL(X, x)` as the class of `ν₁` when `j = 1`, and otherwise as the class of the
-semivaluation of `𝒪` induced by the height-one valuation `ν̄_{j−1}` of the residue field of the
-`(j − 1)`-th coarsening, infinite exactly on the elements of `𝒪` in the maximal ideal of that
-coarsening (dF §2.3). Prove that `π` is continuous and
-surjective, and that it sends a height-one valuation ring to the class of its valuation (dF
-Proposition 2.12, Lemma 2.13). Route: surjectivity by extending a semivaluation with support `𝔮` to a
-composite of a valuation dominating `𝒪_𝔮` with the induced valuation of `𝒪/𝔮` (Mathlib
-`LocalSubring.exists_le_valuationSubring`); continuity on sub-basic sets `{a < v(f)/v(𝔪) < b}` through
-the centres on normalized blow-ups of `𝔪^N + (f)` (dF's argument). *Needs:* 2.3, 2.5;
+define `π(ν) ∈ NL(X, x)` as the class of `ν₁` when `j = 1`. Otherwise the image of the `j`-th
+coarsening in the residue field of the `(j − 1)`-th is the valuation ring of a height-one valuation
+`ν̄_{j−1}`, and the `j`-th coarsening is the composite of the `(j − 1)`-th with `ν̄_{j−1}`
+(LocalFieldsRamificationPartII §5.1); `ν̄_{j−1}` is the height-one coarsening of the valuation of
+height `r − j + 1` that `ν` induces on that residue field, and equals it only when `j = r`. Define
+`π(ν)` as the class of the semivaluation of `𝒪` given by `ν̄_{j−1}` on residue classes, infinite exactly
+on the elements of `𝒪` in the maximal ideal of the `(j − 1)`-th coarsening (dF §2.3). Prove that `π`
+is continuous and surjective, and that it sends a height-one valuation ring to the class of its
+valuation (dF Proposition 2.12, Lemma 2.13). Route: surjectivity by extending a semivaluation with
+support `𝔮` to a composite of a valuation dominating `𝒪_𝔮` with the induced valuation of `𝒪/𝔮`
+(Mathlib `LocalSubring.exists_le_valuationSubring`); continuity on sub-basic sets
+`{a < v(f)/v(𝔪) < b}` through the centres on normalized blow-ups of `𝔪^N + (f)` (dF's argument).
+*Needs:* 2.3, 2.5;
 AdicCoefficientsAndComparisonsPartII §PA.1.7; LocalFieldsRamificationPartII §§5.1–5.2; Mathlib
 `ValuationSubring`, `LocalSubring.exists_le_valuationSubring`, `AlgebraicGeometry.Scheme.Hom.normalization`;
 Tau Ceti `AlgebraicGeometry.Scheme.IdealSheafData.blowup`.
@@ -534,6 +545,13 @@ Tau Ceti `AlgebraicGeometry.Scheme.IdealSheafData.blowup`.
   with value `1` on `𝔪`.
 - A height-one `ν` dominating `𝒪`, for instance the monomial valuation with values `(1, √2)`, has
   `j = 1` and `π(ν)` its own class.
+- `X = 𝔸³_k` with coordinates `u, w, z`, and `ν` of height three, the composite of `ord_u`, then on
+  `k(w, z)` the order `ord_E` at the origin of the `(w, z)`-plane, then on `k(w/z)` the order at
+  `w/z = 0`: the first coarsening is centred at the generic point of `u = 0` and the second at `x`, so
+  `j = 2 < 3 = r`. The valuation induced on `k(w, z)` has height two and is not real-valued; `ν̄₁` is
+  its coarsening `ord_E`, and `π(ν)` is `f ↦ ord_E(f(0, w, z))`, infinite on `u`, with value `1` on `w`,
+  `z` and `𝔪`. The last step `ord_{w/z = 0}`, on the residue field of the second coarsening, would give
+  instead the semivaluation infinite on all of `𝔪`, the trivial point `σ(x)`, outside `T(X, {x})`.
 
 ### Examples
 
@@ -607,9 +625,10 @@ SchemeAndStackFoundations §§0.20, 0.21, 4.12; Mathlib `IsDiscreteValuationRing
   SchemeAndStackFoundations §0.22 and `f` as there), `F` its fraction field, `π ≠ 0` in its maximal ideal,
   `Y = Spec A[t]` and `η` the closed point `V(πt − 1)`. Then `A[t]/(πt − 1) = A[1/π] = F` and
   `𝒪_{Y,η} = F[t]_{(t − 1/π)}` is a discrete valuation ring, so `exp(−ord_η)` is divisorial (take `Y`
-  itself and `E = {η}`); it is the point `Mon(η, 1)` of 5.2 for `D = {η}`. A definition asking for a
-  normal `Y` excludes it: a normal integral `Y′` proper and birational over `Y` would have as global
-  sections a finite `A[t]`-algebra integrally closed in `F(t)`, that is `Ā[t]`, which is not finite.
+  itself and `E = {η}`); it is the point `Mon(η, 1)` of 5.2 below for `D = {η}`. A definition asking
+  for a normal `Y` excludes it: a normal integral `Y′` proper and birational over `Y` would have as
+  global sections a finite `A[t]`-algebra integrally closed in `F(t)`, that is `Ā[t]`, which is not
+  finite.
 
 ### 3.2 Functions of ideals and of vertical fractional ideals
 
@@ -772,7 +791,7 @@ divisors) on proper models (BFJ16 §2.5, Definition 2.1). Prove (BFJ16 Propositi
 - for `X` projective and a projective model `𝒳`, the group generated by the `log|𝔞|`, `𝔞` vertical
   fractional ideals of `𝒳`, is `𝒟(X)_ℤ`;
 - the evaluation `ev : X^an → lim_𝒳 Div₀(𝒳)^*_ℝ`, `⟨ev(x), D⟩ = φ_D(x)`, over the proper models, is a
-  homeomorphism onto its image (described in 5.6);
+  homeomorphism onto its image (described in 5.6 below);
 - the `ϖ`-adic completion of a projective model is an admissible formal model of `X^an`, and `φ_D` is the
   model function of TropicalAndBerkovichArithmetic §6.1 of the completed divisor; so `𝒟(X)` lies in
   that class, whose density over every complete nontrivially valued rank-one field is that roadmap's
@@ -1397,6 +1416,10 @@ property, Rees algebra description, contracted ideals) has no owner and is not n
   valuative criteria, with uniqueness and existence of lifts of `Spec V → X` for valuation rings `V`.
 - `AdicCompletion`, `IsDiscreteValuationRing`, `ValuationSubring`, `LocalSubring.exists_le_valuationSubring`,
   `Real.rpow`, `Topology.IsInducing`, `SSet`, `SimplexCategory`.
+- `Topology.IsQuotientMap.continuous_lift_prod_right` (`Topology/CompactOpen.lean`: for a quotient map
+  `f : X₀ → X` and a locally compact `Y`, a map on `Y × X` is continuous when its composite with
+  `id × f` is) and `Real.continuousAt_rpow_of_pos` (`Analysis/SpecialFunctions/Pow/Continuity.lean`:
+  `(s, t) ↦ s^t` is continuous at every point with `t > 0`), for the joint continuity of 1.5 above.
 
 ### From Tau Ceti
 

@@ -128,15 +128,17 @@ def absIdeal (I : X.IdealSheafData) (x : CentredSeminorm X) : ℝ :=
   sSup {r | ∃ (U : X.affineOpens) (h : x.centre ∈ (U : X.Opens)), ∃ a ∈ I.ideal U,
     x.seminorm (X.presheaf.germ (U : X.Opens) x.centre h a) = r}
 
-/-- **Compactness of `X^ℶ`** (README 1.2): `X^ℶ` is compact when `X` is locally Noetherian and
-quasi-compact (Thuillier, Proposition 1.6; Fantini, (2.21)). -/
-theorem compactSpace [IsLocallyNoetherian X] [CompactSpace X] :
+/-- **Compactness of `X^ℶ`** (README 1.2): `X^ℶ` is compact for every quasi-compact scheme `X`, with
+no Noetherian hypothesis: it is the union of finitely many pieces `U^ℶ`, each the compact space
+`M₁(Γ(X, U))` (for `X` of finite type over a trivially valued field: Fantini, (2.17), (2.26);
+Thuillier, proof of Proposition et Définition 1.3, where the affine pieces are affinoid spectra). -/
+theorem compactSpace [CompactSpace X] :
     CompactSpace (CentredSeminorm X) := by
   sorry
 
 /-- **Hausdorffness of `X^ℶ`** (README 1.2, 1.6): for every locally Noetherian scheme `X`, separated
-or not, the space `X^ℶ` is Hausdorff (Thuillier, Proposition 1.6 for `X` of finite type over a
-field). -/
+or not, the space `X^ℶ` is Hausdorff, because the values `|𝔟|` of ideal sheaves are continuous and
+separate points (README 1.6). -/
 theorem t2Space [IsLocallyNoetherian X] : T2Space (CentredSeminorm X) := by
   sorry
 
@@ -155,8 +157,8 @@ support outside `Z`. -/
 def puncturedTube (Z : Set X) : Set (CentredSeminorm X) :=
   {x | x.centre ∈ Z ∧ x.support ∉ Z}
 
-/-- Two points lie in the same orbit of the scaling action of `ℝ_{>0}` (README 1.5): they have the
-same centre and `|f|(y) = |f|(x) ^ t` for one `t > 0` and every germ of a section `f`. -/
+/-- Two points lie in the same orbit of the scaling action of `ℝ_{>0}` of README 1.5 (README 2.3):
+they have the same centre and `|f|(y) = |f|(x) ^ t` for one `t > 0` and every germ of a section `f`. -/
 def SameOrbit (x y : CentredSeminorm X) : Prop :=
   x.centre = y.centre ∧ ∃ t : ℝ, 0 < t ∧
     ∀ (U : X.Opens) (hx : x.centre ∈ U) (hy : y.centre ∈ U) (a : Γ(X, U)),
@@ -164,7 +166,7 @@ def SameOrbit (x y : CentredSeminorm X) : Prop :=
         x.seminorm (X.presheaf.germ U x.centre hx a) ^ t
 
 /-- The normalized link `NL(X, Z) = T(X, Z) / ℝ_{>0}` with the quotient topology (README 2.3;
-Fantini, (3.4); de Felipe, Definition 2.4). -/
+Fantini, (3.6); de Felipe, Definition 2.4). -/
 abbrev NormalizedLink (X : Scheme.{u}) (Z : Set X) : Type u :=
   Quot (fun x y : puncturedTube Z => SameOrbit x.1 y.1)
 
@@ -173,7 +175,8 @@ def slice (𝔞 : X.IdealSheafData) : Set (CentredSeminorm X) :=
   {x | absIdeal 𝔞 x = Real.exp (-1)}
 
 /-- **Compactness of normalized links** (README 2.3): for `X` Noetherian and `Z` closed, `NL(X, Z)`
-is compact (Fantini, (3.6)). -/
+is compact, being homeomorphic to the slice of an ideal sheaf with zero locus `Z`, a closed subset
+of the compact `X^ℶ` (for a closed point of a variety: de Felipe, Lemmas 2.5, 2.6, Proposition 2.9). -/
 theorem NormalizedLink.compactSpace [IsNoetherian X] (Z : Set X) (hZ : IsClosed Z) :
     CompactSpace (NormalizedLink X Z) := by
   sorry
