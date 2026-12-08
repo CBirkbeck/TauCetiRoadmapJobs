@@ -1,0 +1,16 @@
+{
+ "review": {
+  "status": "accepted",
+  "reviewer": "independent-review-PRREVIEW-DominationInGraphs~1",
+  "head": "69fe91d16f6edf5b0bef5d5df5447a9951c91f04",
+  "pr": 4771,
+  "folder": "DominationInGraphs",
+  "date": "2026-12-08",
+  "findings": 0,
+  "blocking": 0,
+  "corrections": 2,
+  "format_notes": 4,
+  "notes": "Full review. All 11 sampled targets recomputed on degenerate and small instances and every route read as a proof (adversarial table in the report). Sources: Sun-Hou, Davila-Krop and Zhao read at their locators; Bickle and Haynes-Henning not readable through the sources service (listed under Not verifiable). 38 Mathlib names resolved at the pin, ApproximationGuarantees 1.1-1.2 resolved on main, no duplicate owner in the libraries or other roadmaps. Automatic checks all passed; dependency check 0 problems; Suggested.lean elaborates with sorry the only warning; one-tactic probe closes no theorem.",
+  "text": "d4f29484556de596"
+ }
+}
