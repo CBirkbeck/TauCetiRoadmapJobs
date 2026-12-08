@@ -1,0 +1,1238 @@
+{
+ "roadmap": "ToricWeakFactorization",
+ "title": "Weak factorization of regular fans and regular cone complexes",
+ "parent": null,
+ "summary": "Chains of regular star subdivisions and their inverses between regular fans with the same support, with relative projectivity (the relative factorization, weak factorization with a projectivity index, chains ⟺ simplicial collapsible π-nonsingular cobordisms), built on cobordisms of fans in N ⊕ ℤ, circuits, collapsibility, π-desingularization, and cobordisms projective over a base fan with their level fans; completion and De Concini–Procesi domination with the toric Moishezon theorem; and the functorial, equivariant factorization of regular projective subdivisions of regular generalized cone complexes. Convex means a maximum of linear functions; projectivity is relative to the subdivided fan or complex.",
+ "baseline": {
+  "mathlib": "2fd255d997f47c0b5d834ee416c7015d55444ce5",
+  "tauceti": "1b1ccf4b088b32fa3f23f2de1127433254a81e1e"
+ },
+ "layers": [
+  {
+   "key": "0",
+   "title": "Chains of regular fans and projective subdivisions",
+   "targets": [
+    {
+     "id": "0.1",
+     "kind": "definition",
+     "name": "TauCeti.Toric.Fan.IsElementaryStep",
+     "statement": "Regular fans Φ, Φ′ for one lattice are related by an elementary step when Φ′ = Φ*σ (starSubdivisionAlong) for a cone σ of Φ of dimension at least two, or Φ = Φ′*σ for such a cone of Φ′; joined by a chain is the reflexive transitive closure.",
+     "hypotheses": [
+      "Φ, Φ′ regular fans for i : N →+ V with IsIntegralLattice i"
+     ],
+     "locator": {
+      "source": "amr1999",
+      "where": "Definition 2.1 (smooth star subdivisions and assemblings)"
+     },
+     "prerequisites": [
+      "tauceti:TauCeti.Toric.Fan.starSubdivisionAlong",
+      "tauceti:TauCeti.Toric.Fan.IsRegular",
+      "mathlib:Relation.ReflTransGen",
+      "tauceti:TauCeti.Toric.Fan.support_starSubdivisionAlong",
+      "tauceti:TauCeti.Toric.Fan.isRegular_starSubdivisionAlong",
+      "tauceti:TauCeti.Toric.Fan.starSubdivisionAlong_isSubdivision",
+      "roadmap:ConeComplexesAndSubdivisions §3.3"
+     ],
+     "api": [
+      {
+       "name": "Fan.IsElementaryStep.symm",
+       "role": "symmetry",
+       "statement": "The step relation is symmetric; joined by a chain is an equivalence relation."
+      },
+      {
+       "name": "Fan.JoinedByChain.support_eq",
+       "role": "invariance",
+       "statement": "All fans of a chain are regular and have the same support."
+      },
+      {
+       "name": "Fan.starSubdivisionAlong_ray",
+       "role": "degenerate case",
+       "statement": "Along a ray, starSubdivisionAlong is the fan itself (CC §3.3); the empty fan is joined only to itself."
+      }
+     ],
+     "tests": [
+      {
+       "name": "quadrant_step",
+       "kind": "computation",
+       "statement": "The star subdivision of the quadrant fan along the quadrant adds the ray (1,1) and is a step."
+      },
+      {
+       "name": "nonregular_not_joined",
+       "kind": "non-example",
+       "statement": "The subdivision of the quadrant by (1,2) is not regular (multiplicity 2), so it is joined to nothing."
+      },
+      {
+       "name": "ray_identity",
+       "kind": "degenerate",
+       "statement": "Along the ray ℝ≥0 e₁ the star subdivision is the quadrant fan itself."
+      }
+     ]
+    },
+    {
+     "id": "0.2",
+     "kind": "definition",
+     "name": "TauCeti.Toric.Fan.IsProjectiveSubdivision",
+     "statement": "Φ′ is a projective subdivision of Φ when IsSubdivision Φ′ Φ and Φ′ is projective over the complex of Φ (a rational function linear on the cones of Φ′, convex on every cone of Φ, additive on two points of a cone of Φ only if they lie in a common cone of Φ′). Bookkeeping: reflexive, composition, star subdivisions at lattice points are projective, transfer of absolute projectivity.",
+     "hypotheses": [
+      "Φ, Φ′ fans for one integral lattice"
+     ],
+     "locator": {
+      "source": "abramovich-temkin2019",
+      "where": "§3.2 (1)"
+     },
+     "prerequisites": [
+      "roadmap:ConeComplexesAndSubdivisions §1.4",
+      "roadmap:ConeComplexesAndSubdivisions §2.1",
+      "roadmap:ConeComplexesAndSubdivisions §3.3",
+      "roadmap:ConeComplexesAndSubdivisions §4.2",
+      "roadmap:ConeComplexesAndSubdivisions §4.3",
+      "tauceti:TauCeti.Toric.Fan.IsSubdivision.refl",
+      "tauceti:TauCeti.Toric.Fan.IsSubdivision.trans"
+     ],
+     "api": [
+      {
+       "name": "Fan.IsProjectiveSubdivision.refl",
+       "role": "constructor",
+       "statement": "A fan is a projective subdivision of itself."
+      },
+      {
+       "name": "Fan.IsProjectiveSubdivision.trans",
+       "role": "composition",
+       "statement": "A projective subdivision of a projective subdivision of Φ is one of Φ."
+      },
+      {
+       "name": "Fan.isProjectiveSubdivision_starSubdivisionAlong",
+       "role": "instance",
+       "statement": "Regular star subdivisions (and star subdivisions at lattice points) are projective subdivisions."
+      },
+      {
+       "name": "Fan.IsProjectiveSubdivision.absolutelyProjective",
+       "role": "transfer",
+       "statement": "A projective subdivision of an absolutely projective complete fan is absolutely projective."
+      }
+     ],
+     "tests": [
+      {
+       "name": "zero_function_fails",
+       "kind": "non-example",
+       "statement": "ψ = 0 does not witness the star subdivision of the quadrant at (1,1); ψ = −min(a,b) does."
+      }
+     ]
+    },
+    {
+     "id": "0.3",
+     "kind": "theorem",
+     "name": "TauCeti.Toric.Fan.IsProjectiveSubdivision.cancel",
+     "statement": "If Σ″ subdivides Σ′, Σ′ subdivides Σ (cone complexes) and Σ″ is projective over Σ, then Σ″ is projective over Σ′; for fans Z ⊑ Ψ ⊑ Φ with Z a projective subdivision of Φ, Z is a projective subdivision of Ψ.",
+     "hypotheses": [
+      "Σ″ a subdivision of Σ′",
+      "Σ′ a subdivision of Σ",
+      "Σ″ projective over Σ"
+     ],
+     "locator": {
+      "source": "abramovich-temkin2019",
+      "where": "proof of Lemma 3.4.2 (projectivity of the composite diagram over ∆)"
+     },
+     "prerequisites": [
+      "roadmap:ConeComplexesAndSubdivisions §2.1",
+      "roadmap:ConeComplexesAndSubdivisions §4.1",
+      "roadmap:ConeComplexesAndSubdivisions §4.2"
+     ],
+     "api": [],
+     "tests": []
+    },
+    {
+     "id": "0.4",
+     "kind": "theorem",
+     "name": "TauCeti.Toric.Fan.exists_regular_projectiveSubdivision_of_support_eq",
+     "statement": "Two fans Δ, Δ′ with the same support have a common subdivision Z that is regular and a projective subdivision of both.",
+     "hypotheses": [
+      "Δ.support = Δ′.support"
+     ],
+     "locator": {
+      "source": "akmw2002",
+      "where": "proof of Theorem 2.7.1 (reduction to a projective morphism, as in Theorem 1.6.1)"
+     },
+     "prerequisites": [
+      "target:0.2",
+      "target:0.3",
+      "roadmap:ScatteringDiagrams §1.1",
+      "roadmap:ConeComplexesAndSubdivisions §4.4",
+      "roadmap:ConeComplexesAndSubdivisions §8.3"
+     ],
+     "api": [],
+     "tests": [
+      {
+       "name": "two_quadrant_subdivisions",
+       "kind": "computation",
+       "statement": "The common refinement of the quadrant subdivided at (1,1) and at (1,2) has rays e₁,(1,1),(1,2),e₂, determinants 1,1,1, and is already a regular projective subdivision of both."
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "key": "1",
+   "title": "Completion and domination",
+   "targets": [
+    {
+     "id": "1.1",
+     "kind": "theorem",
+     "name": "TauCeti.Toric.Fan.exists_complete_subfan",
+     "statement": "Every fan is a subfan of a complete fan for the same lattice, simplicial when the given fan is.",
+     "hypotheses": [
+      "Φ a fan for an integral lattice"
+     ],
+     "locator": {
+      "source": "rohrer2011",
+      "where": "Theorem (5.3), Corollary (5.4)"
+     },
+     "prerequisites": [
+      "tauceti:TauCeti.Toric.Fan",
+      "tauceti:TauCeti.Toric.Fan.subfan",
+      "tauceti:TauCeti.Toric.Fan.IsComplete"
+     ],
+     "api": [],
+     "tests": [
+      {
+       "name": "quadrant_in_P1xP1",
+       "kind": "computation",
+       "statement": "The fan of the quadrant is a subfan of the fan of ℙ¹×ℙ¹; the fan with the quadrant and ⟨−e₁,−e₂⟩ is completed by ⟨e₂,−e₁⟩ and ⟨−e₂,e₁⟩."
+      }
+     ]
+    },
+    {
+     "id": "1.2",
+     "kind": "theorem",
+     "name": "TauCeti.Toric.Fan.exists_chain_not_straddle",
+     "statement": "For a regular fan Φ (complete or not) and a primitive linear form ℓ, a finite chain of regular star subdivisions along two-dimensional cones from Φ ends in a fan no cone of which straddles ker ℓ.",
+     "hypotheses": [
+      "Φ regular",
+      "ℓ primitive in the dual lattice"
+     ],
+     "locator": {
+      "source": "bonavero2002",
+      "where": "Théorème 3.4 (the statement this lemma serves; no printed proof in the texts read)"
+     },
+     "prerequisites": [
+      "target:0.1",
+      "tauceti:TauCeti.Toric.Fan.starSubdivisionAlong",
+      "tauceti:TauCeti.Toric.IsRegularCone",
+      "mathlib:PointedCone.IsSimplicial"
+     ],
+     "api": [],
+     "tests": [
+      {
+       "name": "P2_one_step",
+       "kind": "computation",
+       "statement": "Fan of ℙ², ℓ = e₂*: the only cut cone is ⟨e₂,(−1,−1)⟩; one step adds (−1,0) with ℓ = 0."
+      },
+      {
+       "name": "measure_drops",
+       "kind": "computation",
+       "statement": "ℓ = e₂* and the cut cone ⟨(1,2),(0,−1)⟩: steps add (1,1) (ℓ=1) then (1,0) (ℓ=0); m goes 2, 1, and the process stops."
+      }
+     ]
+    },
+    {
+     "id": "1.3",
+     "kind": "theorem",
+     "name": "TauCeti.Toric.Fan.exists_chain_dominated",
+     "statement": "If Φ is regular and Ψ a fan whose support contains that of Φ, a finite chain of regular star subdivisions along two-dimensional cones from Φ ends in a fan each of whose cones lies in a cone of Ψ; for complete regular Φ, Φ′ this is the De Concini–Procesi lemma.",
+     "hypotheses": [
+      "Φ regular",
+      "Φ.support ⊆ Ψ.support"
+     ],
+     "locator": {
+      "source": "bonavero2002",
+      "where": "Théorème 3.4 (De Concini–Procesi; also deconcini-procesi1985 by its locator alone)"
+     },
+     "prerequisites": [
+      "target:0.1",
+      "target:1.1",
+      "target:1.2"
+     ],
+     "api": [],
+     "tests": [
+      {
+       "name": "P2_to_P1xP1",
+       "kind": "computation",
+       "statement": "Fan of ℙ² dominated by the fan of ℙ¹×ℙ¹ after two steps (new rays (−1,0), (0,−1)); one step never suffices."
+      },
+      {
+       "name": "rank_one",
+       "kind": "degenerate",
+       "statement": "In rank one (and zero) the complete regular fans are unique and the chain has length zero."
+      }
+     ]
+    },
+    {
+     "id": "1.4",
+     "kind": "theorem",
+     "name": "TauCeti.Toric.Fan.exists_chain_absolutelyProjective",
+     "statement": "Every complete regular fan becomes absolutely projective after a finite chain of regular star subdivisions along two-dimensional cones; every fan of N⁺ becomes, after finitely many star subdivisions at lattice points, a subfan of an absolutely projective complete fan.",
+     "hypotheses": [
+      "Φ complete regular (first part)",
+      "Σ any fan of N⁺ (second part)"
+     ],
+     "locator": {
+      "source": "bonavero2002",
+      "where": "Théorème 3.5; amr1999 Theorem 4.5"
+     },
+     "prerequisites": [
+      "target:0.2",
+      "target:0.3",
+      "target:1.1",
+      "target:1.3",
+      "roadmap:WeilConjectures §6.3",
+      "roadmap:ConeComplexesAndSubdivisions §3.3",
+      "roadmap:ConeComplexesAndSubdivisions §8.2",
+      "roadmap:ConeComplexesAndSubdivisions §8.3"
+     ],
+     "api": [],
+     "tests": [
+      {
+       "name": "projective_needs_nothing",
+       "kind": "degenerate",
+       "statement": "The fan of ℙ² needs the chain of length zero."
+      },
+      {
+       "name": "relative_not_absolute",
+       "kind": "non-example",
+       "statement": "The complete regular non-projective fan of WeilConjectures §6.4 is a projective subdivision of itself but not absolutely projective."
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "key": "2",
+   "title": "Cobordisms of fans",
+   "targets": [
+    {
+     "id": "2.1",
+     "kind": "definition",
+     "name": "TauCeti.Toric.IsPiStrictlyConvex",
+     "statement": "In N⁺ = N × ℤ with v₀ = (0,1) and π the projection: π-strictly convex (x, y in τ with π(x) = −π(y) force x = y = 0), π-independent (v₀ not in the span), π-dependent, circuit (dependent with independent proper faces), π-nonsingular (π of independent faces regular), π-multiplicity (multiplicity of π(γ) in its lattice).",
+     "hypotheses": [
+      "cones of N⁺ toric for i.prodMap (Int.castAddHom ℝ)"
+     ],
+     "locator": {
+      "source": "amr1999",
+      "where": "Definition 2.2 (2.2.1), Definitions 3.1 and 5.2"
+     },
+     "prerequisites": [
+      "tauceti:TauCeti.Toric.IsIntegralLattice.prod",
+      "tauceti:TauCeti.Toric.IsToricCone",
+      "tauceti:TauCeti.Toric.IsRegularCone",
+      "roadmap:ConeComplexesAndSubdivisions §3.1",
+      "mathlib:PointedCone"
+     ],
+     "api": [
+      {
+       "name": "IsPiStrictlyConvex.not_mem_vertical",
+       "role": "structure",
+       "statement": "A π-strictly convex cone contains neither v₀ nor −v₀ and π(τ) is a toric cone."
+      },
+      {
+       "name": "IsPiIndependent.map_iso",
+       "role": "structure",
+       "statement": "π maps an independent cone isomorphically onto its image, faces to faces."
+      },
+      {
+       "name": "existsUnique_circuit",
+       "role": "structure",
+       "statement": "A simplicial dependent cone contains exactly one circuit (W09 Lemma 3.1.3)."
+      }
+     ],
+     "tests": [
+      {
+       "name": "vertical_ray",
+       "kind": "non-example",
+       "statement": "ℝ≥0 v₀ is not π-strictly convex (W09 Definition 3.1.1 admits it)."
+      },
+      {
+       "name": "circuit_rank_one",
+       "kind": "computation",
+       "statement": "⟨(1,0),(1,1)⟩ in ℤ² is a π-strictly convex circuit; ⟨(1,0),(−1,1)⟩ is dependent and not π-strictly convex."
+      }
+     ]
+    },
+    {
+     "id": "2.2",
+     "kind": "definition",
+     "name": "TauCeti.Toric.Fan.IsCobordism",
+     "statement": "Lower boundary: cones all of whose points p have p − εv₀ outside |Σ| for small ε > 0; upper likewise. Σ is a cobordism between fans Δ₋, Δ₊ of N with the same support when its cones are π-strictly convex, π maps the cones of ∂₋Σ (∂₊Σ) bijectively onto those of Δ₋ (Δ₊), each by a linear isomorphism, and |Σ| is the region between the two boundaries over |Δ₋|.",
+     "hypotheses": [
+      "Σ a fan of N⁺",
+      "Δ₋, Δ₊ fans of N with the same support"
+     ],
+     "locator": {
+      "source": "amr1999",
+      "where": "Definition 2.2, (2.2.1)-(2.2.3)"
+     },
+     "prerequisites": [
+      "target:2.1",
+      "tauceti:TauCeti.Toric.Fan",
+      "tauceti:TauCeti.Toric.Fan.subfan"
+     ],
+     "api": [
+      {
+       "name": "lowerBoundary_isSubfan",
+       "role": "structure",
+       "statement": "∂₋Σ, ∂₊Σ are subfans of independent cones; for a cobordism π is injective on their supports."
+      },
+      {
+       "name": "lowest_iff_cone",
+       "role": "structure",
+       "statement": "Whether a relative-interior point is lowest depends only on its cone."
+      },
+      {
+       "name": "IsCobordism.empty_reflect",
+       "role": "constructors",
+       "statement": "The empty fan; reflection t ↦ −t exchanges the boundaries; no dependent cone gives ∂₋ = ∂₊ = Σ."
+      },
+      {
+       "name": "mem_both_boundaries",
+       "role": "structure",
+       "statement": "An independent cone that is a face of no dependent cone lies in both boundaries."
+      }
+     ],
+     "tests": [
+      {
+       "name": "one_circuit_cobordism",
+       "kind": "computation",
+       "statement": "⟨(e₁,0),(e₂,0),((1,1),1)⟩ is a cobordism between the quadrant fan and its star subdivision at (1,1)."
+      },
+      {
+       "name": "stacked_rays",
+       "kind": "non-example",
+       "statement": "Two stacked rays ⟨(1,0)⟩, ⟨(1,2)⟩ of ℤ²: two lower cones over ℝ≥0, not a cobordism."
+      }
+     ]
+    },
+    {
+     "id": "2.3",
+     "kind": "theorem",
+     "name": "TauCeti.Toric.circuit_structure",
+     "statement": "For a simplicial dependent cone η with relation Σ r_j u_j = v₀: both signs occur; the circuit is spanned by the rays with r_j ≠ 0; ∂₋η consists of the faces omitting a positive ray, ∂₊η of those omitting a negative ray; π(∂±η) subdivide π(η) and η is a cobordism between them.",
+     "hypotheses": [
+      "η simplicial, π-strictly convex, dependent"
+     ],
+     "locator": {
+      "source": "wlodarczyk2009",
+      "where": "Lemmas 3.1.3, 3.4.2, 3.4.5, Definition 3.4.1; amr1999 Theorem 3.2 (3.2.2)"
+     },
+     "prerequisites": [
+      "target:2.1",
+      "target:2.2"
+     ],
+     "api": [],
+     "tests": [
+      {
+       "name": "quadrant_circuit",
+       "kind": "computation",
+       "statement": "((1,2),1) − (e₁,0) − 2(e₂,0) = v₀: lower boundary the quadrant, upper ⟨e₂,(1,2)⟩ and ⟨e₁,(1,2)⟩ (multiplicity 2)."
+      }
+     ]
+    },
+    {
+     "id": "2.4",
+     "kind": "theorem",
+     "name": "TauCeti.Toric.circuit_operation",
+     "statement": "For a circuit δ, the ray of w_δ is π(δ₊) ∩ π(δ₋) and the star subdivisions of π(∂₋δ), π(∂₊δ) at w_δ coincide (coarsest common subdivision). If δ is π-nonsingular, all |r_j| are equal, π(δ±) are regular with barycentre w_δ/|r_j|, and in every simplicial π-nonsingular cobordism containing δ, π(∂₋St δ) * π(δ₋) = π(∂₊St δ) * π(δ₊).",
+     "hypotheses": [
+      "δ a circuit of a simplicial cobordism",
+      "π-nonsingular for the second part"
+     ],
+     "locator": {
+      "source": "amr1999",
+      "where": "Theorem 3.2; wlodarczyk2009 Lemma 3.6.2, Corollary 3.6.3; wlodarczyk2003 Lemmas 10.4.5, 10.4.6"
+     },
+     "prerequisites": [
+      "target:2.1",
+      "target:2.2",
+      "target:2.3",
+      "roadmap:ConeComplexesAndSubdivisions §1.1",
+      "roadmap:ConeComplexesAndSubdivisions §3.3",
+      "tauceti:TauCeti.Toric.Fan.starSubdivisionAlong",
+      "tauceti:TauCeti.Toric.Fan.starSubdivisionAlongRay"
+     ],
+     "api": [],
+     "tests": [
+      {
+       "name": "general_not_regular",
+       "kind": "non-example",
+       "statement": "The quadrant circuit has r = (−1,−2,1): unequal |r_j|, the regular operation does not apply."
+      },
+      {
+       "name": "Z3_flop",
+       "kind": "computation",
+       "statement": "v₄ = (1,1,−1): (v₃,1)+(v₄,1)−(v₁,0)−(v₂,0) = 2v₀; facet determinants 1,−1,−1,1; step along ⟨v₁,v₂⟩ then assembling along ⟨v₃,v₄⟩ at (1,1,0); rays span index 2 in ℤ⁴."
+      },
+      {
+       "name": "one_of_each",
+       "kind": "degenerate",
+       "statement": "⟨(1,0),(1,1)⟩: one ray of each sign, identity operation."
+      }
+     ]
+    },
+    {
+     "id": "2.5",
+     "kind": "theorem",
+     "name": "TauCeti.Toric.Fan.IsCobordism.union",
+     "statement": "If Σ₁ is a cobordism between Δ₀ and Δ₁, Σ₂ one between Δ₁ and Δ₂, Σ₁ ∪ Σ₂ is a fan and Σ₁ ∩ Σ₂ = ∂₊Σ₁ = ∂₋Σ₂, then Σ₁ ∪ Σ₂ is a cobordism between Δ₀ and Δ₂, simplicial when both are, with the circuits of both.",
+     "hypotheses": [
+      "Σ₁ ∪ Σ₂ a fan",
+      "Σ₁ ∩ Σ₂ = ∂₊Σ₁ = ∂₋Σ₂"
+     ],
+     "locator": {
+      "source": "amr1999",
+      "where": "Proposition-Definition 4.6 (printed p. 503) and the remark after its proof"
+     },
+     "prerequisites": [
+      "target:2.2"
+     ],
+     "api": [],
+     "tests": []
+    }
+   ]
+  },
+  {
+   "key": "3",
+   "title": "Collapsibility",
+   "targets": [
+    {
+     "id": "3.1",
+     "kind": "definition",
+     "name": "TauCeti.Toric.Fan.IsCollapsible",
+     "statement": "The circuit graph of a simplicial cobordism has the circuits as vertices and an edge δ → δ′ when some p in ∂₊St(δ) ∩ ∂₋St(δ′) has p − εv₀ in |St δ| and p + εv₀ in |St δ′|; collapsible means no directed cycle.",
+     "hypotheses": [
+      "Σ a simplicial cobordism"
+     ],
+     "locator": {
+      "source": "amr1999",
+      "where": "Definition 4.2"
+     },
+     "prerequisites": [
+      "target:2.2",
+      "target:2.3"
+     ],
+     "api": [
+      {
+       "name": "cones_cover",
+       "role": "structure",
+       "statement": "Every cone lies in ∂₋Σ or in the closed star of a circuit; no circuits ⟹ collapsible with equal boundary fans."
+      }
+     ],
+     "tests": [
+      {
+       "name": "matsuki_triangle",
+       "kind": "non-example",
+       "statement": "Over the fan of ℙ², the six cones of Matsuki's correction item 3 form a π-nonsingular cobordism whose three circuits form a directed triangle."
+      }
+     ]
+    },
+    {
+     "id": "3.2",
+     "kind": "theorem",
+     "name": "TauCeti.Toric.Fan.IsCobordism.collapse",
+     "statement": "For a source circuit δ of a simplicial cobordism Σ, the union Σ° of the other closed stars and ∂₊Σ is a simplicial cobordism whose lower fan is Δ₋ with π(∂₋St δ) replaced by π(∂₊St δ); if π-nonsingular, Δ₋ * π(δ₋) = Δ₋° * π(δ₊).",
+     "hypotheses": [
+      "δ a circuit with no incoming edge"
+     ],
+     "locator": {
+      "source": "amr1999",
+      "where": "proof of Proposition 6.1"
+     },
+     "prerequisites": [
+      "target:2.2",
+      "target:2.3",
+      "target:2.4",
+      "target:3.1"
+     ],
+     "api": [],
+     "tests": [
+      {
+       "name": "one_circuit_collapse",
+       "kind": "computation",
+       "statement": "For the one-circuit cobordism over the quadrant, Σ° = ∂₊Σ and Δ₋° is the star subdivision at (1,1)."
+      }
+     ]
+    },
+    {
+     "id": "3.3",
+     "kind": "theorem",
+     "name": "TauCeti.Toric.Fan.IsCollapsible.starSubdivision",
+     "statement": "A simplicial cobordism obtained from a collapsible one by a star subdivision at a lattice point is collapsible; composites of collapsible cobordisms are collapsible.",
+     "hypotheses": [
+      "Σ simplicial collapsible"
+     ],
+     "locator": {
+      "source": "amr1999",
+      "where": "Lemma 4.8; Proposition-Definition 4.6"
+     },
+     "prerequisites": [
+      "target:2.5",
+      "target:3.1",
+      "target:3.2",
+      "roadmap:ConeComplexesAndSubdivisions §3.3"
+     ],
+     "api": [],
+     "tests": []
+    },
+    {
+     "id": "3.4",
+     "kind": "construction",
+     "name": "TauCeti.Toric.Fan.cobordismOfMoves",
+     "statement": "If Δ̃ is obtained from a simplicial fan Δ by finitely many star subdivisions and assemblings through simplicial fans and s maps isomorphically onto Δ, there are simplicial collapsible cobordisms between Δ and Δ̃ with lower boundary s and between Δ̃ and Δ with upper boundary s, π-nonsingular when the moves are elementary steps between regular fans.",
+     "hypotheses": [
+      "Δ, Δ̃ simplicial",
+      "s a section of Δ"
+     ],
+     "locator": {
+      "source": "amr1999",
+      "where": "Proposition 4.7 and the proof of Proposition 6.1"
+     },
+     "prerequisites": [
+      "target:2.2",
+      "target:2.4",
+      "target:2.5",
+      "target:3.1",
+      "target:3.3"
+     ],
+     "api": [],
+     "tests": [
+      {
+       "name": "single_step",
+       "kind": "computation",
+       "statement": "The step from the quadrant fan to its star subdivision at (1,1): the cone ⟨(e₁,0),(e₂,0),((1,1),y)⟩, π-nonsingular with one circuit."
+      }
+     ]
+    },
+    {
+     "id": "3.5",
+     "kind": "theorem",
+     "name": "TauCeti.Toric.Fan.IsCollapsible.of_absolutelyProjective",
+     "statement": "A simplicial cobordism contained in an absolutely projective complete fan of N⁺ is collapsible; c(δ) < c(δ′) along every edge for the critical values of a strictly convex function.",
+     "hypotheses": [
+      "Σ ⊆ a complete fan with a strictly convex function on V⁺"
+     ],
+     "locator": {
+      "source": "amr1999",
+      "where": "Proposition 4.4 and its proof"
+     },
+     "prerequisites": [
+      "target:2.2",
+      "target:3.1"
+     ],
+     "api": [],
+     "tests": []
+    },
+    {
+     "id": "3.6",
+     "kind": "theorem",
+     "name": "TauCeti.Toric.Fan.exists_collapsible_cobordism",
+     "statement": "Two simplicial fans with the same support are the boundaries of a simplicial collapsible cobordism (empty for empty fans).",
+     "hypotheses": [
+      "Δ, Δ′ simplicial with the same support"
+     ],
+     "locator": {
+      "source": "amr1999",
+      "where": "Theorems 2.3 and 4.3"
+     },
+     "prerequisites": [
+      "target:1.1",
+      "target:1.4",
+      "target:2.2",
+      "target:2.5",
+      "target:3.3",
+      "target:3.4",
+      "target:3.5"
+     ],
+     "api": [],
+     "tests": []
+    },
+    {
+     "id": "3.7",
+     "kind": "theorem",
+     "name": "TauCeti.Toric.Fan.joinedByChain_iff_exists_cobordism",
+     "statement": "Two regular fans with the same support are joined by a chain if and only if there is a simplicial, collapsible, π-nonsingular cobordism between them.",
+     "hypotheses": [
+      "Δ, Δ′ regular with the same support"
+     ],
+     "locator": {
+      "source": "amr1999",
+      "where": "Proposition 6.1 with Proposition 4.7 and Theorem 3.2 (fan form)"
+     },
+     "prerequisites": [
+      "target:0.1",
+      "target:2.4",
+      "target:3.1",
+      "target:3.2",
+      "target:3.4"
+     ],
+     "api": [],
+     "tests": [
+      {
+       "name": "flop_chain",
+       "kind": "computation",
+       "statement": "The ℤ³ circuit alone gives the chain of length two between its boundary fans."
+      },
+      {
+       "name": "noncollapsible_still_joined",
+       "kind": "non-example",
+       "statement": "The non-collapsible cobordism of 3.1 joins a fan to itself, joined by the chain of length zero."
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "key": "4",
+   "title": "π-desingularization",
+   "targets": [
+    {
+     "id": "4.1",
+     "kind": "definition",
+     "name": "TauCeti.Toric.normalRelation",
+     "statement": "Normal relation of a dependent cone (|r_j| the absolute minors of the other projected generators); n-cones; the five types of dependent n-cones, their sign and the invariant (n, −type) ordered lexicographically.",
+     "hypotheses": [
+      "δ a simplicial dependent cone"
+     ],
+     "locator": {
+      "source": "wlodarczyk2009",
+      "where": "Lemma 4.1.1, Definition 4.1.2, §4.2, Definition 4.2.1; amr1999 Definition 5.2"
+     },
+     "prerequisites": [
+      "target:2.1",
+      "target:2.3",
+      "roadmap:ConeComplexesAndSubdivisions §3.1"
+     ],
+     "api": [
+      {
+       "name": "normalRelation_minors",
+       "role": "characterisation",
+       "statement": "Coefficients are the signed maximal minors (W09 Lemma 4.1.1); π-nonsingular iff all cones are 1-cones."
+      }
+     ],
+     "tests": [
+      {
+       "name": "quadrant_circuit_minors",
+       "kind": "computation",
+       "statement": "w = (e₁,e₂,(1,2)): minors −1, 2, 1 match r = (−1,−2,1); a 2-cone."
+      }
+     ]
+    },
+    {
+     "id": "4.2",
+     "kind": "theorem",
+     "name": "TauCeti.Toric.starSubdivision_mid_ctr",
+     "statement": "For a maximal dependent cone δ, Mid(Ctr₊(δ), δ) lies in the relative interior of its circuit, its star subdivision changes only the closed star of the circuit, the new normal relations are explicit, and at Mid(Ctr_sgn(δ), δ) the number of cones of the largest invariant or the invariant drops (types (1), (3)) or stays (types (2), (5)).",
+     "hypotheses": [
+      "δ a maximal dependent n-cone"
+     ],
+     "locator": {
+      "source": "wlodarczyk2009",
+      "where": "Lemmas 4.3.1, 4.3.2, Corollaries 4.3.3, 4.3.4"
+     },
+     "prerequisites": [
+      "target:4.1",
+      "roadmap:ConeComplexesAndSubdivisions §3.3"
+     ],
+     "api": [],
+     "tests": []
+    },
+    {
+     "id": "4.3",
+     "kind": "theorem",
+     "name": "TauCeti.Toric.exists_codefinite",
+     "statement": "Every independent cone can be made a codefinite face of all dependent cones containing it by star subdivisions at mid-points of centres, without increasing the number of cones of the largest invariant.",
+     "hypotheses": [
+      "τ an independent cone of a simplicial cobordism"
+     ],
+     "locator": {
+      "source": "wlodarczyk2009",
+      "where": "Definition 4.4.1, Corollary 4.4.2"
+     },
+     "prerequisites": [
+      "target:4.1",
+      "target:4.2"
+     ],
+     "api": [],
+     "tests": []
+    },
+    {
+     "id": "4.4",
+     "kind": "theorem",
+     "name": "TauCeti.Toric.starSubdivision_boxPoint",
+     "statement": "Star subdivisions at lifts of box points of codefinite independent faces: explicit normal relations, the types created, the elimination of dependent n-cones of types (2), (4), (5) through δ_{−sgn δ}, and the drop of π-multiplicity of independent cones containing the carrier face.",
+     "hypotheses": [
+      "τ codefinite for every dependent cone containing it",
+      "w a box point of π(τ)"
+     ],
+     "locator": {
+      "source": "wlodarczyk2009",
+      "where": "Lemmas 4.5.1-4.5.3; §4.6, Step 6b"
+     },
+     "prerequisites": [
+      "target:4.1",
+      "target:4.3",
+      "roadmap:ConeComplexesAndSubdivisions §3.1",
+      "roadmap:ConeComplexesAndSubdivisions §3.2",
+      "roadmap:ConeComplexesAndSubdivisions §3.3"
+     ],
+     "api": [],
+     "tests": []
+    },
+    {
+     "id": "4.5",
+     "kind": "theorem",
+     "name": "TauCeti.Toric.Fan.exists_piDesingularization",
+     "statement": "Every simplicial cobordism becomes π-nonsingular after finitely many star subdivisions at lattice points keeping every π-independent π-nonsingular cone, and collapsibility; with regular boundary fans the boundaries are kept.",
+     "hypotheses": [
+      "Σ a simplicial cobordism"
+     ],
+     "locator": {
+      "source": "amr1999",
+      "where": "Theorem 5.1; wlodarczyk2009 Lemma 3.7.1 and §4.6; wlodarczyk2003 Lemma 10.4.3; bonavero2002 Théorème 3.2"
+     },
+     "prerequisites": [
+      "target:2.2",
+      "target:3.3",
+      "target:4.1",
+      "target:4.2",
+      "target:4.3",
+      "target:4.4"
+     ],
+     "api": [],
+     "tests": [
+      {
+       "name": "quadrant_circuit_one_step",
+       "kind": "computation",
+       "statement": "The quadrant circuit becomes π-nonsingular after the star subdivision at (2,2,1); the regular lower boundary is kept, the π-singular upper cone ⟨e₁,(1,2)⟩ subdivided."
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "key": "5",
+   "title": "Cobordisms projective over a base and their level fans",
+   "targets": [
+    {
+     "id": "5.1",
+     "kind": "definition",
+     "name": "TauCeti.Toric.Fan.IsProjectiveOver",
+     "statement": "A fan Σ̄ of N⁺ with |Σ̄| = π⁻¹|Δ₀| and cones mapping into cones of Δ₀ is projective over Δ₀ when some h, rational and linear on its cones, convex on each π⁻¹(σ), is additive on p, q in one π⁻¹(σ) only if they lie in a common cone. Compactification of a cobordism over Δ₀ (adding τ ± ℝ≥0 v₀ at the boundaries); relatively projective = compactification projective over Δ₀.",
+     "hypotheses": [
+      "Δ₀ a fan of N",
+      "Σ a cobordism with π|Σ| = |Δ₀| and cones over cones of Δ₀"
+     ],
+     "locator": {
+      "source": "akmw2002",
+      "where": "Theorem 2.3.1 and the proof of Theorem 2.7.1; wlodarczyk2009 Proposition 1.3.2"
+     },
+     "prerequisites": [
+      "target:2.2",
+      "roadmap:ConeComplexesAndSubdivisions §4.1",
+      "roadmap:ConeComplexesAndSubdivisions §4.2",
+      "mathlib:ConvexOn"
+     ],
+     "api": [
+      {
+       "name": "compactification_isFan",
+       "role": "constructor",
+       "statement": "The compactification is a fan with support π⁻¹|Δ₀|, simplicial when Σ is."
+      },
+      {
+       "name": "IsProjectiveOver.add_small",
+       "role": "openness",
+       "statement": "h + εk witnesses projectivity for small rational ε when k is linear on the cones."
+      },
+      {
+       "name": "IsProjectiveOver.trans",
+       "role": "composition",
+       "statement": "A subdivision projective over Σ̄ through k is projective over Δ₀ through h + εk for small ε."
+      }
+     ],
+     "tests": [
+      {
+       "name": "abs_s",
+       "kind": "non-example",
+       "statement": "For Δ₀ × {0}, h = |s| witnesses relative projectivity over every Δ₀; absolute convexity would fail over the non-projective fan of WeilConjectures §6.4."
+      }
+     ]
+    },
+    {
+     "id": "5.2",
+     "kind": "construction",
+     "name": "TauCeti.Toric.Fan.cobordismOfProjectiveSubdivision",
+     "statement": "For simplicial Δ₀ and a simplicial projective subdivision Δ₁, a simplicial cobordism over Δ₀ between Δ₀ (lower) and Δ₁, relatively projective over Δ₀, without circuits when Δ₁ = Δ₀: cones R_σ = {(x,s): x ∈ σ, 0 ≤ s ≤ −ψ(x)}, h = max(0,−s) + max(0, s + ψ(x)), then star subdivisions at ray generators.",
+     "hypotheses": [
+      "Δ₀ simplicial",
+      "Δ₁ simplicial projective subdivision of Δ₀"
+     ],
+     "locator": {
+      "source": "akmw2002",
+      "where": "Theorem 2.3.1 (fan form); wlodarczyk2009 Proposition 1.3.2"
+     },
+     "prerequisites": [
+      "target:2.2",
+      "target:5.1",
+      "roadmap:ConeComplexesAndSubdivisions §4.2",
+      "roadmap:ConeComplexesAndSubdivisions §4.3",
+      "roadmap:ConeComplexesAndSubdivisions §8.1"
+     ],
+     "api": [],
+     "tests": [
+      {
+       "name": "quadrant_graph_cobordism",
+       "kind": "computation",
+       "statement": "ψ = −min(a,b): R = ⟨(1,0,0),(0,1,0),(1,1,1)⟩ with (1,1,1) − (1,0,0) − (0,1,0) = v₀; h is −s, 0, s − a, s − b; h(±v₀) = 1."
+      }
+     ]
+    },
+    {
+     "id": "5.3",
+     "kind": "theorem",
+     "name": "TauCeti.Toric.Fan.levelFan",
+     "statement": "For a simplicial cobordism over Δ₀ relatively projective through h: −h(−v₀) < c(δ) < h(v₀) and c increases along edges (collapsible); for rational non-critical λ in that range the least points of h − λt on vertical lines form the lower boundary of Σ_{>λ}, whose projection F_λ is a projective subdivision of Δ₀ through g_λ, regular when π-nonsingular; F_λ = Δ₋ below all and Δ₊ above all critical values; a generic small perturbation makes critical values distinct, and then F_λ changes by one collapse between consecutive values.",
+     "hypotheses": [
+      "Σ simplicial cobordism over Δ₀",
+      "relatively projective over Δ₀ through h"
+     ],
+     "locator": {
+      "source": "akmw2002",
+      "where": "Definition 2.4.2, Propositions 2.4.3, 2.4.4, 2.5.2, Lemma 2.5.1 (fan form); wlodarczyk2009 Lemmas 1.6.1, 1.7.2, 1.9.2, 1.10.1, 1.10.2, Proposition 1.10.3; hu2002 Lemma 4.1, Proposition 4.3"
+     },
+     "prerequisites": [
+      "target:2.2",
+      "target:2.3",
+      "target:2.4",
+      "target:3.1",
+      "target:3.2",
+      "target:5.1",
+      "roadmap:ConeComplexesAndSubdivisions §4.2"
+     ],
+     "api": [],
+     "tests": [
+      {
+       "name": "quadrant_levels",
+       "kind": "computation",
+       "statement": "c(δ) = 0 ∈ (−1,1); λ = −½ gives the quadrant fan, λ = ½ gives g = ψ/2 and Δ₁."
+      },
+      {
+       "name": "two_quadrants_perturbed",
+       "kind": "computation",
+       "statement": "Two circuits with c = 0; adding εk (k = 1 at ((1,1),1)) gives c(δ₁) = ε, c(δ₂) = 0, convex for 0 < ε < 1, and an intermediate level fan."
+      }
+     ]
+    },
+    {
+     "id": "5.4",
+     "kind": "theorem",
+     "name": "TauCeti.Toric.Fan.piDesingularization_isRelativelyProjective",
+     "statement": "If Σ is a simplicial cobordism over Δ₀ between regular fans, relatively projective over Δ₀, its π-desingularization is a simplicial π-nonsingular collapsible cobordism over Δ₀ between the same fans, relatively projective over Δ₀.",
+     "hypotheses": [
+      "boundary fans regular",
+      "Σ relatively projective over Δ₀"
+     ],
+     "locator": {
+      "source": "akmw2002",
+      "where": "proof of Theorem 2.7.1; wlodarczyk2009 proof of Theorem 4.7.1"
+     },
+     "prerequisites": [
+      "target:4.5",
+      "target:5.1",
+      "target:5.3",
+      "roadmap:ConeComplexesAndSubdivisions §4.3"
+     ],
+     "api": [],
+     "tests": []
+    }
+   ]
+  },
+  {
+   "key": "6",
+   "title": "Factorization of regular fans",
+   "targets": [
+    {
+     "id": "6.1",
+     "kind": "theorem",
+     "name": "TauCeti.Toric.Fan.exists_chain_of_isProjectiveSubdivision",
+     "statement": "If Δ₀ is regular and Δ₁ a regular projective subdivision of Δ₀, there is a chain of regular fans Δ₁ = F_0, …, F_l = Δ₀, each a projective subdivision of Δ₀, consecutive ones related by an elementary step (l = 0 when Δ₀ is empty).",
+     "hypotheses": [
+      "Δ₀ regular",
+      "Δ₁ regular",
+      "Δ₁ a projective subdivision of Δ₀"
+     ],
+     "locator": {
+      "source": "abramovich-temkin2019",
+      "where": "Lemma 3.4.2; akmw2002 Theorem 2.7.1; matsuki2000 item 2"
+     },
+     "prerequisites": [
+      "target:0.1",
+      "target:0.2",
+      "target:3.2",
+      "target:5.2",
+      "target:5.3",
+      "target:5.4"
+     ],
+     "api": [],
+     "tests": [
+      {
+       "name": "quadrant_two_steps",
+       "kind": "computation",
+       "statement": "Δ₁ = quadrant subdivided at (1,1) then ⟨(1,1),e₂⟩ at (1,2): determinants 1; a chain has length at least two (two more rays), and two assemblings give two."
+      },
+      {
+       "name": "trivial",
+       "kind": "degenerate",
+       "statement": "Δ₁ = Δ₀: no circuits, chain of length zero."
+      }
+     ]
+    },
+    {
+     "id": "6.2",
+     "kind": "theorem",
+     "name": "TauCeti.Toric.Fan.weakFactorization",
+     "statement": "Regular fans Δ, Δ′ with the same support are joined by a chain; it can be chosen with an index i₀ such that F_i is a projective subdivision of Δ for i ≤ i₀ and of Δ′ for i ≥ i₀; if both are complete and absolutely projective every F_i is.",
+     "hypotheses": [
+      "Δ, Δ′ regular",
+      "Δ.support = Δ′.support"
+     ],
+     "locator": {
+      "source": "amr1999",
+      "where": "Theorem 6.2 (fan form); akmw2002 Theorem 2.7.1; matsuki2000 item 2; bonavero2002 Théorème 3.1; wlodarczyk2009 Theorem 4.7.1"
+     },
+     "prerequisites": [
+      "target:0.1",
+      "target:0.2",
+      "target:0.4",
+      "target:6.1"
+     ],
+     "api": [],
+     "tests": [
+      {
+       "name": "one_step_index",
+       "kind": "computation",
+       "statement": "Quadrant at (1,1) versus additionally at (1,2): Z the second fan, i₀ = l = 1."
+      },
+      {
+       "name": "P2_P1xP1",
+       "kind": "computation",
+       "statement": "Fans of ℙ² and ℙ¹×ℙ¹: Z with rays e₁,e₂,−e₁,(−1,−1),−e₂, i₀ = 2; no chain shorter than three (odd length, no single step)."
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "key": "7",
+   "title": "Regular cone complexes and generalized cone complexes",
+   "targets": [
+    {
+     "id": "7.1",
+     "kind": "construction",
+     "name": "TauCeti.Toric.GenConeComplex.simultaneousStarSubdivision",
+     "statement": "For a regular generalized cone complex D and a family S of cones of dimension ≥ 2 no two images of which are faces of one cone, the simultaneous star subdivision at the barycentres of their images; pullback of subdivisions along face maps.",
+     "hypotheses": [
+      "D regular generalized cone complex"
+     ],
+     "locator": {
+      "source": "abramovich-temkin2019",
+      "where": "§3.2 (6), §3.3"
+     },
+     "prerequisites": [
+      "roadmap:ConeComplexesAndSubdivisions §0.2",
+      "roadmap:ConeComplexesAndSubdivisions §2.1",
+      "roadmap:ConeComplexesAndSubdivisions §3.3",
+      "roadmap:ConeComplexesAndSubdivisions §4.3",
+      "roadmap:ConeComplexesAndSubdivisions §6.1",
+      "roadmap:ConeComplexesAndSubdivisions §6.2",
+      "roadmap:ConeComplexesAndSubdivisions §6.3"
+     ],
+     "api": [
+      {
+       "name": "simultaneous_wellDefined",
+       "role": "structure",
+       "statement": "Well defined, regular, projective; on a regular fan it is starSubdivisionAlong / a composite of steps in any order."
+      },
+      {
+       "name": "barycentric_as_simultaneous",
+       "role": "structure",
+       "statement": "B(D) is reached by simultaneous steps along all cones of each dimension in decreasing order."
+      },
+      {
+       "name": "pullback_subdivision",
+       "role": "functoriality",
+       "statement": "Pullback of D_f is D′_{f∘φ}; pullback preserves projectivity, regularity and B."
+      },
+      {
+       "name": "pullback_star",
+       "role": "functoriality",
+       "statement": "Along a surjective face map, the pullback of a star subdivision of a cone-complex subdivision at a regular cell is a simultaneous star subdivision."
+      }
+     ],
+     "tests": [
+      {
+       "name": "orthant_order",
+       "kind": "non-example",
+       "statement": "In ℝ³≥0, star subdividing at e₁+e₂ then e₂+e₃ differs from the other order; two faces of one cone cannot be subdivided simultaneously."
+      }
+     ]
+    },
+    {
+     "id": "7.2",
+     "kind": "theorem",
+     "name": "TauCeti.Toric.GenConeComplex.exists_factorization",
+     "statement": "For a regular generalized cone complex D and f piecewise linear, integral and convex on each cone with D_f regular, D_f and D are joined by a chain of regular subdivisions of D, each projective over D, consecutive ones related by a simultaneous regular star subdivision or its inverse.",
+     "hypotheses": [
+      "D regular",
+      "f integral, convex on each cone",
+      "D_f regular"
+     ],
+     "locator": {
+      "source": "abramovich-temkin2019",
+      "where": "Lemma 3.4.2"
+     },
+     "prerequisites": [
+      "target:0.2",
+      "target:0.3",
+      "target:6.1",
+      "target:7.1",
+      "roadmap:ConeComplexesAndSubdivisions §4.3",
+      "roadmap:ConeComplexesAndSubdivisions §5.1",
+      "roadmap:ConeComplexesAndSubdivisions §5.2",
+      "roadmap:ConeComplexesAndSubdivisions §6.2",
+      "roadmap:ConeComplexesAndSubdivisions §6.3",
+      "roadmap:ConeComplexesAndSubdivisions §8.2"
+     ],
+     "api": [],
+     "tests": [
+      {
+       "name": "swap_quadrant",
+       "kind": "computation",
+       "statement": "Quadrant with the swap, f = −min(a,b): one simultaneous step; f = |2a−b|+|a−2b| gives a non-regular D_f (determinant 3), excluded."
+      }
+     ]
+    },
+    {
+     "id": "7.3",
+     "kind": "theorem",
+     "name": "TauCeti.Toric.ConeComplex.weakFactorization",
+     "statement": "Two regular cone complexes with a common subdivision are joined by a chain of regular cone complexes related by simultaneous regular star subdivisions or their inverses, with an index i₀ as in 6.2.",
+     "hypotheses": [
+      "Δ, Δ′ regular cone complexes with a common subdivision"
+     ],
+     "locator": {
+      "source": "akmw2002",
+      "where": "Theorems 1.6.1 and 2.7.1 (combinatorial form)"
+     },
+     "prerequisites": [
+      "target:0.2",
+      "target:0.3",
+      "target:7.2",
+      "roadmap:ConeComplexesAndSubdivisions §2.1",
+      "roadmap:ConeComplexesAndSubdivisions §4.2",
+      "roadmap:ConeComplexesAndSubdivisions §4.3",
+      "roadmap:ConeComplexesAndSubdivisions §4.4",
+      "roadmap:ConeComplexesAndSubdivisions §8.2"
+     ],
+     "api": [],
+     "tests": []
+    },
+    {
+     "id": "7.4",
+     "kind": "theorem",
+     "name": "TauCeti.Toric.GenConeComplex.functorial_factorization",
+     "statement": "(a) Each connected component of the category of pairs (D, f) with surjective face maps has a final object; (b) the factorization can be chosen compatibly with pullback along every surjective face map; (c) it is then H-equivariant for any finite group H acting by automorphisms preserving f.",
+     "hypotheses": [
+      "(D, f) as in 7.2",
+      "H a finite group of automorphisms preserving f for (c)"
+     ],
+     "locator": {
+      "source": "abramovich-temkin2019",
+      "where": "Lemmas 3.3.1 and 3.5.1; akmw2002 §5.6"
+     },
+     "prerequisites": [
+      "target:7.1",
+      "target:7.2",
+      "roadmap:ConeComplexesAndSubdivisions §6.1",
+      "roadmap:ConeComplexesAndSubdivisions §6.2"
+     ],
+     "api": [],
+     "tests": [
+      {
+       "name": "swap_final",
+       "kind": "computation",
+       "statement": "The quadrant with the swap is its own final object; the pulled-back factorization of the plain quadrant is the swap-stable star subdivision at (1,1)."
+      },
+      {
+       "name": "not_face_map",
+       "kind": "non-example",
+       "statement": "Along (a,b) ↦ (2a,b), not a face morphism, the star subdivision at (1,1) pulls back to the non-regular subdivision by (1,2)."
+      }
+     ]
+    }
+   ]
+  }
+ ],
+ "suppliers": [
+  {
+   "roadmap": "ConeComplexesAndSubdivisions",
+   "sections": [
+    "§0.2",
+    "§1.1",
+    "§1.4",
+    "§2.1",
+    "§3.1",
+    "§3.3",
+    "§4.1",
+    "§4.2",
+    "§4.3",
+    "§4.4",
+    "§5.1",
+    "§5.2",
+    "§6.1",
+    "§6.2",
+    "§6.3",
+    "§8.1",
+    "§8.2",
+    "§8.3"
+   ],
+   "what": "Cone complexes and generalized cone complexes, the complex of a fan, subdivisions, multiplicities and box points, star subdivisions at lattice points (with the comparison to starSubdivisionAlong), convex functions and projective subdivisions with permanence, the relative Chow lemma, barycentric subdivisions and their realisation as fans, simplicial and regular projective subdivisions."
+  },
+  {
+   "roadmap": "ScatteringDiagrams",
+   "sections": [
+    "§1.1"
+   ],
+   "what": "commonRefinement of two complexes and the toFan/ofFan conversions with Tau Ceti fans."
+  },
+  {
+   "roadmap": "WeilConjectures",
+   "sections": [
+    "§6.3",
+    "§6.4"
+   ],
+   "what": "A regular absolutely projective subdivision of every complete fan; a complete regular non-projective fan (Check)."
+  }
+ ],
+ "consumers": [
+  {
+   "roadmap": "WeakFactorizationOfBirationalMaps",
+   "what": "Planned roadmap (proposed name): 6.1, 6.2, cobordisms of Layer 2, 7.2-7.4 for weak factorization of birational maps and its functorial and equivariant forms."
+  },
+  {
+   "roadmap": "ToroidalEmbeddings",
+   "what": "Planned roadmap (proposed name): 7.2 and 7.4 (b) for toroidal modifications."
+  },
+  {
+   "roadmap": "MotivesAndAlgebraicCycles",
+   "what": "Indirectly, through weak factorization of varieties: the equivariant Bittner presentation of its gap equivariant-grothendieck (asked by TopologicalMirrorSymmetryForHitchinSystems) rests on 7.4 (c)."
+  }
+ ],
+ "gaps": []
+}
