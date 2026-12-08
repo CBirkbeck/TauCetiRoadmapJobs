@@ -1,0 +1,16 @@
+{
+ "review": {
+  "status": "accepted",
+  "reviewer": "independent-review-PRREVIEW-GeometricalOpticsAndPerfectImaging~1",
+  "head": "57ba7bc5f3a541cae9efb3892584ae07ecd9a089",
+  "pr": 4684,
+  "folder": "GeometricalOpticsAndPerfectImaging",
+  "date": "2026-12-08",
+  "findings": 0,
+  "blocking": 0,
+  "corrections": 3,
+  "format_notes": 2,
+  "notes": "Full review. All 11 statements recomputed by hand with degenerate cases; fish-eye (4.3, 4.4) and aplanatic (3.2) statements also checked numerically. Seeded sample 1.1-4.5: locators of Marle 2014 and Tyc et al. 2011 read at the text (8 of 15); Southall 1910 and Maxwell's Scientific Papers I not readable through a classified host (7 locators not verifiable, recorded in the missing-references request). Supplier ClassicalCalculusOfVariations (open new roadmap) resolved at its head: copied definitions identical, 1.3 as cited; a scratch statement of the route of 1.1 elaborates against its interface. 17 Mathlib names and 1 Tau Ceti declaration opened at the pins. Automatic checks all passed; dependency check 0 problems; elaboration gives sorry as the only warning; one-tactic probe closes none of the 11 theorems. Overlap: nothing shared with ClassicalCalculusOfVariations, GravitationalLensing, MapProjections. One misprint found in Marle 2014 (reflection formula sign), affecting nothing.",
+  "text": "4ed78d65cac80469"
+ }
+}
