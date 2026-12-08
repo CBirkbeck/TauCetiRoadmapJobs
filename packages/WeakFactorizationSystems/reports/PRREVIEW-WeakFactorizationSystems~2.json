@@ -1,0 +1,16 @@
+{
+ "review": {
+  "status": "needs_changes",
+  "reviewer": "independent-review-PRREVIEW-WeakFactorizationSystems~2",
+  "head": "b53929fac31a83248324192ecbde5ac16b59b6be",
+  "pr": 4659,
+  "folder": "ModelCategoryTheory/WeakFactorizationSystems",
+  "date": "2026-12-08",
+  "findings": 5,
+  "blocking": 5,
+  "corrections": 5,
+  "format_notes": 1,
+  "notes": "incremental re-review of 0 changed lines since 638a8c1: the folder is unchanged (the head moved by a rebase onto the revised Part AccessibleLimits), so R01-R05, C01-C05 and N01 of the previous review are not repaired and are written again. Checked: each of the five findings recomputed (Mathlib names for 1.1.1 elaborated at the pin; the types of the distributive law; the coalgebra-morphism counterexample; the factorization for (all maps, bijections); Hom(N,-) not finitary); HTT A.1.2.3, Riehl 3.10/3.11 and HKRS 3.1.4/3.1.5 read again; all 11 cited sections of Part AccessibleLimits resolved at this head after its revision; dependency check 0 problems; Suggested.lean elaborates with four sorry warnings only; automatic checks all passed; title and description read against the head.",
+  "text": "dc5ca515d6739068"
+ }
+}
