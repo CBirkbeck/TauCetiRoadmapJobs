@@ -29,7 +29,7 @@ url = "https://doi.org/10.2307/2374941"
 licence_class = "none"
 status = "uncertified"
 version_note = "paywalled (JSTOR); cited by its locator without the text, with the locators given by Nizioł 2006, Abramovich-Temkin 2017, ACMUW, Illusie (Exposé VI) and Ulirsch, which print or reprove the statements used"
-cited_for = ["0.1", "1.1", "1.2", "2.2", "3.1", "3.2", "3.4", "4.1", "4.2", "5.2", "gap kato-local-structure"]
+cited_for = ["0.1", "1.1", "1.2", "2.2", "3.1", "3.2", "3.4", "4.1", "4.2", "5.2", "gap kato-completed-local-structure", "gap log-regular-generization", "gap log-regular-tor-independence"]
 
 [[source]]
 id = "abramovich-karu2000"
@@ -46,7 +46,7 @@ sha256 = "d8ea2413d02d52091b06aab4581f42628a3678f082c20784c204961ffbbed8d3"
 licence_class = "operator-local"
 status = "certified"
 accessed = "2026-12-08"
-version_note = "read as arXiv:alg-geom/9707012v1 (operator-local copy); numbering of that version, the published numbering not checked"
+version_note = "read as arXiv:alg-geom/9707012v1 (operator-local copy); numbering of that version, the published numbering not checked; the proof of Lemma 5.2 states the reducedness criterion for one cone, which needs the cone and each of its faces ((x, y) -> x^2 y maps the lattice points of the quadrant onto those of the ray, with non-reduced fibre); the route of 7.3 corrects it"
 cited_for = ["1.2", "3.3", "3.5", "4.1", "4.2", "5.4", "7.1", "7.2", "7.3", "9.1", "9.3"]
 
 [[source]]
@@ -183,15 +183,15 @@ title = "Some remarks on toroidal morphisms"
 year = 2013
 arxiv = "1303.4999v1"
 locator_scheme = "theorem"
-locator = "Proposition 2.1, Remark 2.4, Lemma 2.5, Definition 3.1, Proposition 3.3"
+locator = "Proposition 2.1, Lemma 2.3, Remark 2.4, Definition 3.1, Remark 3.2, Proposition 3.3, Lemmas 3.5, 3.6, 3.8"
 url = "https://arxiv.org/abs/1303.4999v1"
 fetched_at = "2026-12-08T07:51:03Z"
 sha256 = "d03e9c33511e48d478e478df7b4fff36039fa6fc9629c70e3f8deda7255dfa1e"
 licence_class = "operator-local"
 status = "certified"
 accessed = "2026-12-08"
-version_note = "preprint, arXiv v1; no journal record found; its results are not targets until published or independently checked"
-cited_for = ["DESIGN report (not a target source)"]
+version_note = "preprint, arXiv v1; no journal record found; §3 (Proposition 3.3 with Lemmas 3.5, 3.6, 3.8) and Proposition 2.1 with Lemma 2.3 read in full and checked, as the routes of 9.3 and 9.2"
+cited_for = ["9.2", "9.3"]
 
 [[source]]
 id = "acmuw2016"
@@ -226,8 +226,8 @@ sha256 = "d471338ce4c0f785e24fd8b7c63509eaeda45d2a95ba27e9ba134f4063fb3bc0"
 licence_class = "operator-local"
 status = "certified"
 accessed = "2026-12-08"
-version_note = "read as arXiv:1407.2629v4 (operator-local copy); numbering of that version, the published numbering not checked"
-cited_for = ["0.2", "1.3", "2.1", "2.2", "2.3", "3.1", "3.3", "4.1", "4.3", "5.1", "5.2", "5.3", "6.1", "6.2", "6.3", "7.1", "9.1", "9.3", "gap kato-local-structure"]
+version_note = "read as arXiv:1407.2629v4 (operator-local copy); numbering of that version, the published numbering not checked; the proofs of Lemma 5.3.5 and Corollary 5.3.6 take the Rees monoid of a saturated ideal of a toric monoid to be saturated, which needs every multiple nJ saturated (J = {a/2 + b/3 + c/7 >= 1} in N^3: (1,2,6) lies in (2J)^sat but not in 2J); the routes of 1.3 and 5.3 correct it"
+cited_for = ["0.2", "1.3", "2.1", "2.2", "2.3", "3.1", "3.3", "4.1", "4.3", "5.1", "5.2", "5.3", "6.1", "6.2", "6.3", "7.1", "9.1", "9.3", "gap kato-completed-local-structure", "gap log-regular-generization"]
 
 [[source]]
 id = "abramovich-temkin2019"
@@ -264,7 +264,7 @@ licence_class = "operator-local"
 status = "certified"
 accessed = "2026-12-08"
 version_note = "published text (Numdam), operator-local copy; §1.6 states Kato's structure theorem by reference to Kato (3.2), without proof"
-cited_for = ["1.1", "3.1", "6.1", "gap kato-local-structure"]
+cited_for = ["1.1", "3.1", "6.1", "gap kato-completed-local-structure"]
 
 [[source]]
 id = "illusie-temkin2014-viii"

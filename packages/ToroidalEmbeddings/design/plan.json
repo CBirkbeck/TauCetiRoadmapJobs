@@ -432,7 +432,7 @@
       {
        "name": "empty_boundary",
        "kind": "degenerate",
-       "statement": "(X, ∅) is toroidal iff X is regular."
+       "statement": "(X, X), with U = X and empty boundary, is toroidal iff X is regular."
       },
       {
        "name": "A1_pair",
@@ -1215,7 +1215,7 @@
       "roadmap:AdicCoefficientsAndComparisonsPartII §4.1",
       "roadmap:AdicCoefficientsAndComparisonsPartII §4.2",
       "roadmap:CrystallineCohomology CR.5:log-algebra.4",
-      "gap:kato-local-structure",
+      "gap:log-regular-tor-independence",
       "tauceti:AlgebraicGeometry.Scheme.IdealSheafData.blowup"
      ],
      "api": [
@@ -1372,7 +1372,7 @@
      "id": "6.2",
      "kind": "theorem",
      "name": "ToroidalScheme.blowup_stratum_eq_star",
-     "statement": "On a regular toroidal scheme, the blow-up along the closure of a stratum of codimension ≥ 2 is the modification of the star subdivision at the barycentre of its cone; codimension 1 gives the identity; pairwise disjoint closures give simultaneous star subdivisions.",
+     "statement": "On a regular toroidal scheme, the blow-up along the closure of a stratum of codimension ≥ 2 is the modification of the star subdivision at the barycentre of its cone; codimension 1 gives the identity; pairwise disjoint closures of strata of positive codimension give the simultaneous star subdivision at their barycentres.",
      "hypotheses": [
       "(X, U) regular toroidal scheme",
       "Z closure of a stratum"
@@ -1401,7 +1401,7 @@
       {
        "name": "blowup_disjoint",
        "role": "simultaneous",
-       "statement": "Disjoint stratum closures give simultaneous star subdivisions."
+       "statement": "Pairwise disjoint closures of strata of positive codimension give the simultaneous star subdivision; codimension-one components contribute the identity."
       }
      ],
      "tests": [
@@ -1419,6 +1419,11 @@
        "name": "non_commuting",
        "kind": "non-example",
        "statement": "Axes x=y=0 and y=z=0 meet: the two orders give different subdivisions."
+      },
+      {
+       "name": "whole_space",
+       "kind": "non-example",
+       "statement": "W = X (the closure of the stratum of codimension 0): Bl_X X = ∅ and the zero cell has no star subdivision; positive codimension is needed."
       }
      ]
     },
@@ -1569,7 +1574,7 @@
      "id": "7.1",
      "kind": "definition",
      "name": "ToroidalScheme.IsToroidalMorphism",
-     "statement": "A toroidal morphism is a log smooth morphism of toroidal schemes; composites, modifications and restrictions are toroidal; étale locally a smooth morphism to the base change of a toric morphism of a Kato chart Q → P, Σ_f on σ_x′ the dual of Q^gp → P^gp restricted; in characteristic 0 strata map smoothly onto opens of strata.",
+     "statement": "A toroidal morphism is a log smooth morphism of toroidal schemes; composites, modifications and restrictions are toroidal; étale locally a smooth morphism to the base change of a toric morphism of a Kato chart Q → P (group kernel and cokernel torsion finite of invertible orders), Σ_f on σ_x′ the dual of Q^gp → P^gp restricted; in characteristic 0 strata map smoothly onto opens of strata.",
      "hypotheses": [
       "f morphism of toroidal schemes"
      ],
@@ -1678,7 +1683,7 @@
      ],
      "locator": {
       "source": "abramovich-karu2000",
-      "where": "Lemma 5.2 (over ℂ)"
+      "where": "Lemma 5.2 (over ℂ); its proof corrected facewise"
      },
      "prerequisites": [
       "target:7.1",
@@ -1688,7 +1693,7 @@
       {
        "name": "fibre_ideal_saturated",
        "role": "step",
-       "statement": "Toric fibre ideal radical iff image monoid saturated iff lattice map onto."
+       "statement": "The toric fibre ideal is radical iff its monoid ideal is, iff for σ and each face σ′ the lattice points of σ′ map onto those of its image cell (AK's proof states σ alone, refuted by x²y)."
       }
      ],
      "tests": [
@@ -1852,7 +1857,8 @@
       "target:2.2",
       "target:3.1",
       "target:3.3",
-      "gap:kato-local-structure",
+      "gap:kato-completed-local-structure",
+      "gap:log-regular-generization",
       "roadmap:AlgebraicModuliForArithmeticGeometry §6.1",
       "roadmap:AdicCoefficientsAndComparisonsPartII §4.1"
      ],
@@ -1860,7 +1866,7 @@
       {
        "name": "formal_of_logRegular",
        "role": "direction",
-       "statement": "Kato's structure theorem gives the toric completions."
+       "statement": "Kato's structure theorem gives the toric completions: the local model A_{P,k} × G_m^n at (vertex, 1)."
       },
       {
        "name": "logRegular_of_formal",
@@ -1885,20 +1891,20 @@
      "id": "9.2",
      "kind": "theorem",
      "name": "ToroidalEmbedding.etale_iff_logSmooth",
-     "statement": "Over a field k, a toroidal embedding with étale toric charts (Thuillier) is exactly a log regular pair log smooth over k, simple iff toroidal scheme; over a perfect field every log regular pair locally of finite type is log smooth over k.",
+     "statement": "Over a field k, a toroidal embedding with étale toric charts (Thuillier) is exactly a log regular pair log smooth over k, simple iff toroidal scheme; over a perfect field every log regular pair locally of finite type is log smooth over k; over an algebraically closed field these are the formal toroidal embeddings of 9.1.",
      "hypotheses": [
       "k field (perfect for the second statement)",
       "X of finite type over k"
      ],
      "locator": {
       "source": "ulirsch2017",
-      "where": "Corollary 4.10; Thuillier §3; Brown–Mazzon (1.10.5) (asserted)"
+      "where": "Corollary 4.10; Thuillier §3; Brown–Mazzon (1.10.5) (the correspondence with toroidal embeddings, asserted); Denef Proposition 2.1, Lemma 2.3, Remark 2.4"
      },
      "prerequisites": [
       "target:1.1",
       "target:2.2",
       "target:2.3",
-      "gap:kato-local-structure",
+      "gap:kato-completed-local-structure",
       "roadmap:CrystallineCohomology CR.5:log-algebra.3",
       "roadmap:CrystallineCohomology CR.5:log-algebra.4",
       "roadmap:AdicCoefficientsAndComparisonsPartII §4.1"
@@ -1927,13 +1933,15 @@
      "id": "9.3",
      "kind": "theorem",
      "name": "ToroidalEmbedding.classicalMorphism_iff",
-     "statement": "Over a field of characteristic 0, classical proper birational toroidal morphisms (AKMW 1.5.2, AK 1.2) between embeddings without self-intersection are toroidal modifications, and AK toroidal morphisms are toroidal morphisms (log smooth).",
+     "statement": "Log Jacobian criterion: over a field of characteristic 0, a dominant morphism of irreducible toroidal schemes of finite type is log smooth at a closed point x iff Ω¹_log(X/B) is free of rank dim X − dim B at x. Hence, over an algebraically closed field of characteristic 0, classical proper birational toroidal morphisms (AKMW 1.5.2, AK 1.2) between embeddings without self-intersection are toroidal modifications, and AK toroidal morphisms are toroidal morphisms (log smooth); over any field of characteristic 0 likewise for the ADK definitions.",
      "hypotheses": [
-      "k field of characteristic 0"
+      "k field of characteristic 0",
+      "f : (X, U_X) → (B, U_B) dominant morphism of irreducible toroidal schemes of finite type over k",
+      "x closed point of X"
      ],
      "locator": {
-      "source": "abramovich-karu2000",
-      "where": "Remark 1.1 (asserted), Definition 1.2; AKMW Definition 1.5.2; ADK §2.2, Remark 2.2.1"
+      "source": "denef2013",
+      "where": "Definition 3.1, Proposition 3.3, Lemmas 3.5, 3.6, 3.8, Remark 3.2; AK Remark 1.1 (asserted), Definition 1.2; AKMW Definition 1.5.2; ADK §2.2, Remark 2.2.1"
      },
      "prerequisites": [
       "target:4.3",
@@ -1941,20 +1949,31 @@
       "target:7.1",
       "target:9.1",
       "target:9.2",
-      "gap:kato-local-structure"
+      "roadmap:CrystallineCohomology CR.5.1",
+      "roadmap:CrystallineCohomology CR.5:log-algebra.3"
      ],
      "api": [
       {
+       "name": "logSmooth_iff_logJacobian",
+       "role": "criterion",
+       "statement": "Char 0: log smooth at a closed point iff Ω¹_log(X/B) free of rank dim X − dim B there; route Denef Prop 3.3 (étale charts, Hensel step via the étale isogeny ε ↦ ε^E, Lemma 3.8) and Kato's chart criterion."
+      },
+      {
        "name": "classical_logSmooth",
        "role": "direction",
-       "statement": "Toric morphisms of local models are log smooth in char 0."
+       "statement": "Compatible local models give the log Jacobian condition (the injective lattice map of the toric morphism, char 0)."
       }
      ],
      "tests": [
       {
        "name": "frobenius_like",
        "kind": "non-example",
-       "statement": "s ↦ s^p in char p: AK-toroidal, not log smooth."
+       "statement": "s ↦ s^p in char p: AK-toroidal, not log smooth; log Jacobian dlog s ↦ p·dlog s = 0."
+      },
+      {
+       "name": "blowup_central_chart",
+       "kind": "non-example",
+       "statement": "Bl₀A² at p ∈ E off the strict transforms: the characteristic map ℕ² → ℕ, (a,b) ↦ a+b, has kernel ℤ(1,−1), no chart for Kato's criterion; log Jacobian invertible; chart ℕ² → ℕ ⊕ ℤ, (a,b) ↦ (a+b, b), bijective on lattices: log étale."
       }
      ]
     }
@@ -1968,9 +1987,10 @@
     "CR.5:log-algebra.1",
     "CR.5:log-algebra.2",
     "CR.5:log-algebra.3",
-    "CR.5:log-algebra.4"
+    "CR.5:log-algebra.4",
+    "CR.5.1"
    ],
-   "what": "Étale log structures, characteristic monoids, fine and saturated monoids, charts, strict morphisms, log fibre products, log smooth and log étale morphisms, Kato's chart criterion, base change, log regular schemes and log smoothness over them."
+   "what": "Étale log structures, characteristic monoids, fine and saturated monoids, charts, strict morphisms, log fibre products, log smooth and log étale morphisms, Kato's chart criterion, base change, log regular schemes and log smoothness over them; log differentials Ω¹_log (9.3)."
   },
   {
    "roadmap": "AdicCoefficientsAndComparisonsPartII",
@@ -2092,27 +2112,47 @@
  ],
  "gaps": [
   {
-   "slug": "kato-local-structure",
-   "title": "Kato's local structure of log regular schemes: completed form, generization, Tor-independence",
+   "slug": "kato-completed-local-structure",
+   "title": "Kato's completed local form of log regular schemes",
    "neededBy": [
-    "5.3",
     "9.1",
-    "9.2",
-    "9.3"
+    "9.2"
    ],
-   "detail": "For a log regular fs log scheme (X, M) and a geometric point x̄ with P = M̄_x̄, residue field k, the completion of the strict localization is k[[P]][[t₁…t_n]] in equal characteristic and C(k)[[P]][[t₁…t_n]]/(θ), θ ≡ p mod (P∖0, t), in mixed characteristic (Kato (3.2); Illusie VI §1.6; AT17 Lemma 2.3.9); log regularity at the closed point of a local scheme with a chart implies log regularity at all points (Kato (7.1); AT17 Theorem 2.3.11); and for a chart P → M on Spec A and every ideal I of P, Tor_i^{ℤ[P]}(A, ℤ[P]/I) = 0 for i ≥ 1 (Kato (6.1); Nizioł proof of Prop. 4.3; ILO VIII Lemma 3.4.6).",
-   "needs": "CR.5:log-algebra.4 states log regularity but not Kato's completed local form, its generization property, or the Tor-independence over the chart algebra.",
+   "detail": "For a log regular fs log scheme (X, M), X locally Noetherian, a geometric point x̄ with P = M̄_x̄ and residue field k, and a chart P → M_x̄ lifting the identity of M̄_x̄, the completion of the strict localization is k[[P]][[t₁…t_n]] when it contains a field and C(k)[[P]][[t₁…t_n]]/(θ), θ ≡ p mod (P∖0, t), in mixed characteristic (0, p) (Kato (3.2); Illusie VI §1.6; AT17 Lemma 2.3.9).",
+   "needs": "CR.5:log-algebra.4 defines log regularity but does not state Kato's form of the completed strict local ring of a log regular scheme.",
+   "supplier": "CrystallineCohomology",
+   "section": "CR.5:log-algebra.4"
+  },
+  {
+   "slug": "log-regular-generization",
+   "title": "Generization of log regularity",
+   "neededBy": [
+    "9.1"
+   ],
+   "detail": "For an fs log scheme on a local Noetherian scheme with a chart at the closed point, log regularity at the closed point implies log regularity at every point (Kato (7.1); AT17 Theorem 2.3.11).",
+   "needs": "CR.5:log-algebra.4 does not state that log regularity at the closed point of a local scheme with a chart holds at every point.",
+   "supplier": "CrystallineCohomology",
+   "section": "CR.5:log-algebra.4"
+  },
+  {
+   "slug": "log-regular-tor-independence",
+   "title": "Tor-independence of log regular charts",
+   "neededBy": [
+    "5.3"
+   ],
+   "detail": "For a log regular fs log scheme with a chart P → M on an affine open Spec A and every ideal I of P, Tor_i^{ℤ[P]}(A, ℤ[P]/I) = 0 for i ≥ 1 (Kato (6.1); Nizioł proof of Prop. 4.3; ILO VIII Lemma 3.4.6).",
+   "needs": "CR.5:log-algebra.4 does not state the Tor-vanishing of a log regular scheme over the monoid algebra of a chart.",
    "supplier": "CrystallineCohomology",
    "section": "CR.5:log-algebra.4"
   },
   {
    "slug": "log-etale-cancellation",
-   "title": "Cancellation for log étale morphisms; strict log étale is étale",
+   "title": "Cancellation for log étale morphisms",
    "neededBy": [
     "4.4"
    ],
-   "detail": "For g : X → Y, h : Y → S of fine log schemes locally of finite presentation with h and h∘g log étale, g is log étale; a strict log étale morphism is étale. Formal from the unique-lifting definition of CR.5:log-algebra.3.",
-   "needs": "CR.5:log-algebra.3 states composition and the strict smooth case but not cancellation or the strict étale case.",
+   "detail": "For g : X → Y, h : Y → S of fine log schemes locally of finite presentation with h and h∘g log étale, g is log étale. Formal from the unique-lifting definition of CR.5:log-algebra.3.",
+   "needs": "CR.5:log-algebra.3 states composition of log smooth morphisms and the strict smooth case but not cancellation for log étale morphisms.",
    "supplier": "CrystallineCohomology",
    "section": "CR.5:log-algebra.3"
   }
