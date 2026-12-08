@@ -1,0 +1,16 @@
+{
+ "review": {
+  "status": "accepted",
+  "reviewer": "independent-review-PRREVIEW-DimensionalStability3Plus1~10",
+  "head": "3308720f0b9d632c8580ff7f0dfcd7a5d4390773",
+  "pr": 3910,
+  "folder": "DimensionalStability3Plus1",
+  "date": "2026-12-08",
+  "findings": 0,
+  "blocking": 0,
+  "corrections": 0,
+  "format_notes": 1,
+  "notes": "incremental re-review of 4 changed lines since fac992d: the Golab citation of 2.1 and its reference entry now name Martini-Shcherba (2013) with the survey as a second pointer. Checked: the new citation's bibliographic data against the DOI record (agree); the bounds 6 and 8 with equality cases re-read in the Martini-Swanepoel-Weiss survey at 7.4; the three computations of 2.1 recomputed. Martini-Shcherba's text (section 1, p. 70) could not be read: publisher's site returned a server error. Previous N01 (title of Golab's paper) not repaired, carried as a format note. Automatic checks all passed; dependency check 0 problems, no UPWARD or CYCLE; Suggested.lean elaborates with sorry the only warning; nothing changed outside the folder; title and description still describe the head.",
+  "text": "d7f626061f363b02"
+ }
+}
