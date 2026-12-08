@@ -264,13 +264,13 @@ title = "Integral closure of ideals, rings, and modules"
 year = 2006
 venue = "London Mathematical Society Lecture Note Series 336, Cambridge University Press"
 locator_scheme = "theorem"
-locator = "Corollary 5.5.9; Propositions 6.6.4, 6.6.6; Theorem 6.6.7 (printed pp. 132–133); Lemma 6.6.8; Theorem 6.7.9; Theorem 8.8.1; Lemma 8.8.2; Definition 14.5.1; Theorem 14.5.2"
+locator = "Corollary 5.5.9; Propositions 6.6.4, 6.6.6; Theorem 6.6.7 (printed pp. 132–133); Lemma 6.6.8; Theorem 6.7.9; Theorem 8.8.1; Lemma 8.8.2; Definition 14.5.1; Theorem 14.5.2; Theorem B.3.2"
 fetched_at = "2026-12-07T15:36:00Z"
 sha256 = "a12705f066aee67648768bc37b58a37c661907dc3918a71974c1441bc551a18b"
 licence_class = "operator-local"
 status = "certified"
 accessed = "2026-12-07"
-cited_for = ["§0.2", "§0.3", "§1.1", "§1.3", "§2.2", "§2.4"]
+cited_for = ["§0.2", "§0.3", "§0.4", "§1.1", "§1.3", "§2.2", "§2.4"]
 
 [[source]]
 id = "stacks"
