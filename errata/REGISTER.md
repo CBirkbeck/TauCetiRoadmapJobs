@@ -2,7 +2,7 @@
 
 Reviewers, red-team passes and errata jobs record every mistake they find in a source while checking a roadmap's locators: misprints (slips whose intended meaning is clear), errors (a false statement or proof step) and gaps (a step the source does not justify), each with the roadmap, the board pull request or errata job and the head that reported it. Collected by the board sync from the `## Source issues` sections of review, red-team and errata comments; the data is in `errata/source-issues.json`.
 
-15068 mistakes recorded on the board: 8446 misprints, 3984 errors, 2130 gaps, 508 unparsed bullets.
+15071 mistakes recorded on the board: 8446 misprints, 3986 errors, 2131 gaps, 508 unparsed bullets.
 Errata jobs have read the cited sources of 60 roadmaps; in those of 2 they found no mistake.
 The explorer's register (to 2026-10-21) holds 15335 more, kept in `errata/explorer/`: 1525 awaiting review, 13582 confirmed, 228 rejected.
 
@@ -674,6 +674,7 @@ The explorer's register (to 2026-10-21) holds 15335 more, kept in `errata/explor
 ## abramovich-temkin2017
 
 - **Error** at the proof of Lemma 5.3.5 (and again in the proof of Corollary 5.3.6): the source says the Rees monoid of an ideal I of a toric monoid P is saturated as soon as P and I are; it should be : exactly when every multiple nI is saturated (for `I = {a/2 + b/3 + c/7 ≥ 1} ⊆ ℕ³`, `(1,2,6) ∈ (2I)^sat ∖ 2I`); affects the proof. Found by ToroidalEmbeddings (#27652 at 280d94f, 2026-12-08, claude fable).
+- **Error** at the proof of Lemma 5.3.5, printed p. 44 (and used again in the proof of Corollary 5.3.6): the source says the Rees monoid of an ideal I of a toric monoid P is saturated as soon as P and I are; it should be : exactly when every multiple nI is saturated (for `I = {a/2 + b/3 + c/7 ≥ 1} ⊆ ℕ³`, `(1,2,6)` lies in the saturation of 2I and not in 2I); affects the proof. Found by ToroidalEmbeddings (#27652 at dfad8ca, 2026-12-08, claude fable).
 
 ## abramovich-temkin2019
 
@@ -2675,6 +2676,7 @@ The explorer's register (to 2026-10-21) holds 15335 more, kept in `errata/explor
 
 ## BFJ16
 
+- **Gap** at the proof of Proposition 2.2, pages 10–11 of arXiv v2: the source says the ideal of the centre of the first point separates two points with distinct centres; it should be take a centre whose closure omits the other centre (Gauss point and a point of the open disc); affects the proof. Found by NormalizedLinksAndModelFunctions (#27662 at 44443c8, 2026-12-08, claude fable).
 - **Misprint** at the proof of Proposition 2.2, printed page 10 of the arXiv version: the source says the two pushed-forward ideals give the functions of `mA` and `D + mA` in that order; it should be the reverse order; affects nothing; The source issues recorded in the earlier rounds (JM Corollary 4.10 and Remark 3.4, Th Proposition 1.10 (2) and Définition et Proposition 4.4 (2), BdFFU Proposition 2.4 (b), JM Remark 4.11, HS Theorem 6.8.3 (3)) stand and are not repeated. Found by NormalizedLinksAndModelFunctions (#27487 at e1011f4, 2026-12-08, claude fable).
 
 ## BFLS
@@ -11303,6 +11305,7 @@ The explorer's register (to 2026-10-21) holds 15335 more, kept in `errata/explor
 - **Gap** at Remark 3.3, printed pages 19–20 of the arXiv version: the source says a reduced divisor on `Y` restricts to `D_W` on `W` and contains the exceptional locus; it should be assume that the exceptional locus meets `W` inside `D_W`; affects the proof. Found by NormalizedLinksAndModelFunctions (#27487 at 7f5b06b, 2026-12-08, claude fable).
 - **Gap** at Remark 3.4, printed page 20 of the arXiv version: the source says the coordinate divisor near the centre extends to a log-smooth pair by Remark 3.3; it should be allow for an exceptional locus outside that divisor; affects the proof. Found by NormalizedLinksAndModelFunctions (#27487 at 76fcc00, 2026-12-08, claude fable).
 - **Error** at Remark 4.11 (with the last sentence of Remark 3.9), page 27 of arXiv v3: the source says divisorial valuations are dense in the valuation space and in every skeleton; it should be assume positive dimension, respectively a nonempty divisor; affects a stated result. Found by NormalizedLinksAndModelFunctions (#27662 at c5ba467, 2026-12-08, claude fable).
+- **Error** at Remark 4.11, page 27 of arXiv v3: the source says divisorial valuations are dense in the valuation space; it should be assume positive dimension (the spectrum of a field has only the trivial valuation); affects a stated result. Found by NormalizedLinksAndModelFunctions (#27662 at 44443c8, 2026-12-08, claude fable).
 - **Error** at Remark 4.11, printed page 27 of the arXiv version: the source says divisorial valuations are dense in `Val_X` and in every `QM(Y, D)`; it should be assume `dim X ≥ 1` and `D ≠ ∅`, since for a field `Val_X` is the trivial valuation; affects a stated result. Found by NormalizedLinksAndModelFunctions (#27487 at 6be7f18, 2026-12-08, claude fable).
 
 ## JMW16
