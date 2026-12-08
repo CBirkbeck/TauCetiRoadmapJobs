@@ -1,0 +1,16 @@
+{
+ "review": {
+  "status": "accepted",
+  "reviewer": "independent-review-PRREVIEW-HopfBraidingAndDoubles~5",
+  "head": "293d5a7b7c028a3320eacb114fe5b535beffab83",
+  "pr": 4747,
+  "folder": "HopfBraidingAndDoubles",
+  "date": "2026-12-08",
+  "findings": 0,
+  "blocking": 0,
+  "corrections": 1,
+  "format_notes": 2,
+  "notes": "incremental re-review of 115 changed lines since f0f710b. Previous R01 (finite centre over an arbitrary field) and R02 (Nonempty equivalence) verified repaired; previous C01-C03 and N01-N04 applied. Checked: the rewritten 3.1 route on k=Q and F_2 with H=k[C_2]; the new Lean statement on H=k, k[C_2] and C[C_3]; supplier sections of NonsymmetricTannakaReconstruction (1.3, 2.1-2.4, Layer 3, 5.4) and TensorMoritaAndCentres 3.1 at their open heads; pinned names unitEvalNatIso, unitEvalNatIso_isMonoidal, rigidCategory. Suggested.lean elaborates with sorry as the only warning; one-tactic probe closes nothing; dependency check 0 problems; automatic checks all passed; pull-request text agrees with the head. Kassel locators (new at this head) not verifiable: no legal copy.",
+  "text": "89e2b1cec79a5332"
+ }
+}
