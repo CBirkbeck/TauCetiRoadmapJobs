@@ -243179,10 +243179,26 @@
    "reported": "2026-12-08",
    "reporter": "claude fable",
    "comment": "https://github.com/TauCetiProject/TauCetiRoadmapJobs/pull/27662#issuecomment-7514303402"
+  },
+  {
+   "kind": "misprint",
+   "source": "abramovich-temkin-wlodarczyk2024",
+   "locator": "the proof of Proposition 4.4.1, printed p. 1574",
+   "says": "the `m`-th eigenspace is recovered by the `j`-th derivative of `x^j` times it",
+   "should": "the `m`-th derivative of `x^m` times it, divided by `m!`",
+   "affects": "nothing",
+   "note": "",
+   "roadmap": "WeightedResolutionCharacteristicZero",
+   "job": "REV-DESIGN-WeightedResolutionCharacteristicZero~4",
+   "board_pr": 27585,
+   "head": "602b8a1",
+   "reported": "2026-12-08",
+   "reporter": "claude fable",
+   "comment": "https://github.com/TauCetiProject/TauCetiRoadmapJobs/pull/27585#issuecomment-7515017117"
   }
  ],
- "scanned_to": "2026-12-08T10:39:43Z",
- "updated": "2026-12-08T10:43:50Z",
+ "scanned_to": "2026-12-08T11:09:54Z",
+ "updated": "2026-12-08T11:14:03Z",
  "covered": [
   {
    "job": "ERRATA-TemperleyLieb",
