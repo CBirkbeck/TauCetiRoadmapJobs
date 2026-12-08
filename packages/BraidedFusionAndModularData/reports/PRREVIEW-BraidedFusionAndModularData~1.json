@@ -1,0 +1,16 @@
+{
+ "review": {
+  "status": "needs_changes",
+  "reviewer": "independent-review-PRREVIEW-BraidedFusionAndModularData~1",
+  "head": "615c2b77908a996559ea97629e881afc63870967",
+  "pr": 4744,
+  "folder": "BraidedFusionAndModularData",
+  "date": "2026-12-08",
+  "findings": 5,
+  "blocking": 5,
+  "corrections": 4,
+  "format_notes": 2,
+  "notes": "Full review. All nine sampled targets (0.1, 0.2, 1.1, 1.2, 2.1, 2.2, 2.3, 3.1, 3.2) read against EGNO at their locators (author's copy); every identity recomputed on Vec, Rep(C2), the semion category, Z(Vec(C2)) and the pointed Z/3 category. Library claims checked at the pinned Mathlib and Tau Ceti; cross-roadmap citations resolved on main and at the open heads of PivotalSpherical, TensorMoritaAndCentres, VertexOperatorAlgebrasAndTensorCategories and QuantumGroupsAtRootsOfUnity. Dependency check: 0 problems. The one failed automatic check (no Suggested.lean in the folder) is real and is finding R05; a scratch statement of the square identity elaborates at the pins. No check set aside as a false positive.",
+  "text": "be43a522c9b028bf"
+ }
+}
