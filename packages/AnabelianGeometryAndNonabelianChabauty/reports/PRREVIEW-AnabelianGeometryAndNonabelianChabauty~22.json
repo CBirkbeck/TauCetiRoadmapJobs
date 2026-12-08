@@ -1,0 +1,16 @@
+{
+ "review": {
+  "status": "accepted",
+  "reviewer": "independent-review-PRREVIEW-AnabelianGeometryAndNonabelianChabauty~22",
+  "head": "30a5c546d793ba81655a3f44b58ba127811e471b",
+  "pr": 4656,
+  "folder": "AnabelianGeometryAndNonabelianChabauty",
+  "date": "2026-12-08",
+  "findings": 0,
+  "blocking": 0,
+  "corrections": 0,
+  "format_notes": 1,
+  "notes": "incremental re-review of 2 changed lines since 34a16fd: the previous R01 (Layer 3 Dependencies citing PadicPeriodRings §§4.2–4.3 for period invariants) is repaired, the line now cites §§6.1–6.3, 7.1–7.4, read against the supplier at this head; all 17 PadicPeriodRings citation lines re-resolved; previous C01 settled in the description; no sampled target changed, so no source locator re-read; automatic checks all passed, depcheck 0 problems, Suggested.lean elaborates with only the sorry warning; files outside the folder all in the pull request's own roadmap folders.",
+  "text": "9dd634a20c517143"
+ }
+}
