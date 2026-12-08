@@ -1,0 +1,16 @@
+{
+ "review": {
+  "status": "accepted",
+  "reviewer": "independent-review-PRREVIEW-TensorGroupActionsAndEquivariantization~3",
+  "head": "0c4286918aad2f426ba90c5da094d75d57c0301a",
+  "pr": 4751,
+  "folder": "TensorGroupActionsAndEquivariantization",
+  "date": "2026-12-08",
+  "findings": 0,
+  "blocking": 0,
+  "corrections": 4,
+  "format_notes": 3,
+  "notes": "incremental re-review of 110 changed lines since 648f933. Checked: all 11 previous remarks (R01-R03 repaired; C02 and N02 partly, carried as a small correction and a format note); 11 added source locators in EGNO and DGNO and the corrections-list entry for Definition 8.24.1 read at their locators; the four new worked examples recomputed; all cited supplier sections resolved at the open heads of FiniteTensorAndExactModuleCategories, TensorMoritaAndCentres, BraidedFusionAndModularData, ConcreteFusionCategories and on main for SheafTheoreticSmithTheory 7.3; HalfBraiding orientation and the two monoidal classes opened at the pin; dependency check 0 problems; Suggested.lean elaborates with no message (no declarations); one automatic form check failed (TeX-style subscripts), reported as a format note; pull request text read against the head.",
+  "text": "56ccd8d781ef19f4"
+ }
+}
