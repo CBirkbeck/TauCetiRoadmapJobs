@@ -1,0 +1,104 @@
+schema = "tauceti-roadmap-sources/v1"
+roadmap = "ConcreteFusionCategories"
+
+[[source]]
+id = "Natale"
+authors = "Sonia Natale"
+title = "On the Equivalence of Module Categories over a Group-Theoretical Fusion Category"
+year = 2016
+venue = "SIGMA 13 (2017), 042, 9 pages"
+doi = "10.3842/SIGMA.2017.042"
+arxiv = "1608.04435v3"
+locator_scheme = "theorem"
+locator = "Theorem 1.2"
+url = "https://arxiv.org/abs/1608.04435v3"
+fetched_from = "https://arxiv.org/pdf/1608.04435v3"
+fetched_at = "2026-12-08T07:30:28Z"
+sha256 = "3b33a40ca9631ea0a8bbdcc2e80cfb0b1b1ea25cc80de85b435a107210ddcbed"
+licence_class = "open-repository"
+status = "certified"
+accessed = "2026-12-08"
+version_note = "arXiv v3"
+cited_for = ["1.2"]
+
+[[source]]
+id = "MM"
+authors = "Ehud Meir, Evgeny Musicantov"
+title = "Module categories over graded fusion categories"
+year = 2010
+arxiv = "1010.4333v2"
+locator_scheme = "theorem"
+locator = "Theorems 1-3"
+url = "https://arxiv.org/abs/1010.4333v2"
+fetched_from = "https://arxiv.org/pdf/1010.4333v2"
+fetched_at = "2026-12-08T07:30:34Z"
+sha256 = "bd90bda49505fd5d2d43176ea298d0fd392a429e79b9eb067021294a97331f18"
+licence_class = "open-repository"
+status = "certified"
+accessed = "2026-12-08"
+version_note = "arXiv v2"
+cited_for = ["3.3"]
+
+[[source]]
+id = "ENO"
+authors = "Pavel Etingof, Dmitri Nikshych, Victor Ostrik, with an appendix by Ehud Meir"
+title = "Fusion categories and homotopy theory"
+year = 2009
+arxiv = "0909.3140v2"
+locator_scheme = "section"
+locator = "9.2"
+url = "https://arxiv.org/abs/0909.3140v2"
+fetched_from = "https://arxiv.org/pdf/0909.3140v2"
+fetched_at = "2026-12-08T07:30:41Z"
+sha256 = "42214a000c7be54843c51108f07cce44fd27d8b36be8f392d425decb22d86444"
+licence_class = "open-repository"
+status = "certified"
+accessed = "2026-12-08"
+version_note = "arXiv v2"
+cited_for = ["3.2"]
+
+[[source]]
+id = "Siehler"
+authors = "Jacob A. Siehler"
+title = "Braided Near-group Categories"
+year = 2000
+arxiv = "math/0011037v1"
+locator_scheme = "section"
+locator = "2.2"
+url = "https://arxiv.org/abs/math/0011037v1"
+fetched_from = "https://arxiv.org/pdf/math/0011037v1"
+fetched_at = "2026-12-08T07:30:46Z"
+sha256 = "8eaeac1c0d27a3ae06d3f88b405f98ca0f029ec410f15e56928bbe2b6f0176db"
+licence_class = "open-repository"
+status = "certified"
+accessed = "2026-12-08"
+version_note = "arXiv v1"
+cited_for = ["3.1"]
+
+[[source]]
+id = "TY"
+authors = "D. Tambara, S. Yamagami"
+title = "Tensor Categories with Fusion Rules of Self-Duality for Finite Abelian Groups"
+year = 1998
+venue = "Journal of Algebra 209"
+doi = "10.1006/jabr.1998.7558"
+locator_scheme = "page"
+locator = "181-191"
+url = "https://doi.org/10.1006/jabr.1998.7558"
+licence_class = "none"
+status = "uncertified"
+version_note = "paywalled; cited by its locator without the text"
+cited_for = ["3.1"]
+
+[[source]]
+id = "EGNO"
+locator_scheme = "section"
+locator = "8.4"
+url = "https://math.mit.edu/~etingof/egnobookfinal.pdf"
+fetched_from = "https://math.mit.edu/~etingof/egnobookfinal.pdf"
+fetched_at = "2026-12-08T07:31:22Z"
+sha256 = "a40d076197b666d8b3b231ac59748a95f9b311d49ce57f4024c0da8308796db3"
+licence_class = "author-page"
+status = "certified"
+accessed = "2026-12-08"
+cited_for = ["2.1"]
