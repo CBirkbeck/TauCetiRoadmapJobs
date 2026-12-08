@@ -1,0 +1,16 @@
+{
+ "review": {
+  "status": "accepted",
+  "reviewer": "independent-review-PRREVIEW-PolynomialDecompositionAndRittTheory~2",
+  "head": "7a369410553d01cd517c9ccfa02b9427162f6ff2",
+  "pr": 4775,
+  "folder": "PolynomialDecompositionAndRittTheory",
+  "date": "2026-12-08",
+  "findings": 0,
+  "blocking": 0,
+  "corrections": 0,
+  "format_notes": 0,
+  "notes": "incremental re-review of 48 changed lines since 5df75f5: the three previous remarks (C01, C02, N01) are repaired; the descent lemma of 5.1 was rechecked without deg B = m (degree of B forced by either normal form, P = 0 excluded by G' != 0), its Check recomputed, the changed statement elaborated and probed with one tactic (does not close), ritt_second still assembles; the new sentence of 6.2 was checked against Prasolov's Russian edition (Theorem 14.4) and the lean-POLY claim against the repository at 41d413c; the pull-request description agrees with the head; automatic checks all pass, dependency check 0 problems, elaboration exit 0 with 41 sorry warnings only. Schinzel, Rivlin, Lidl-Niederreiter and von zur Gathen-Gerhard remain unreadable.",
+  "text": "bfdf60bca1aa50cc"
+ }
+}
