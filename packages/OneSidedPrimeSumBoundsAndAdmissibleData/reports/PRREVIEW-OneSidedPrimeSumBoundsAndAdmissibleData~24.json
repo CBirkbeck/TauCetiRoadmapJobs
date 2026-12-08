@@ -1,0 +1,16 @@
+{
+ "review": {
+  "status": "accepted",
+  "reviewer": "independent-review-PRREVIEW-OneSidedPrimeSumBoundsAndAdmissibleData~24",
+  "head": "73cfb5f846f8319caa3d4bbfc5aab4877a108dfd",
+  "pr": 3533,
+  "folder": "ShortGRH/OneSidedPrimeSumBoundsAndAdmissibleData",
+  "date": "2026-12-08",
+  "findings": 0,
+  "blocking": 0,
+  "corrections": 0,
+  "format_notes": 5,
+  "notes": "incremental re-review of 3 changed lines since 0773b4c: the Needs line of 7.3 now names PadicMeasuresIwasawaAlgebras §6.5a (resolved on main; it states len = v(Fitt0) for finitely generated modules over a discrete valuation ring), which repairs C01 of the previous review; adversarial rows computed for the cited equality and the comparison with lengths; title and visible part of the description read against the head and not contradicted (the part after the cut of the quote could not be read: one question for the author); the seeded sample has no target in the changed line; automatic checks all passed; depcheck 47 roadmaps, 201 edges, 0 problems; Suggested.lean elaborates with sorry the only warning; four format notes carried from the previous review and one new on the family index.",
+  "text": "4f4d76cf33ac5f88"
+ }
+}
