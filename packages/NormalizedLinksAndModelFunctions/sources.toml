@@ -44,7 +44,7 @@ id = "dF"
 authors = "Ana Belén de Felipe"
 title = "Topology of spaces of valuations and geometry of singularities"
 year = 2019
-venue = "Transactions of the American Mathematical Society (volume not confirmed from an opened copy)"
+venue = "Transactions of the American Mathematical Society 371 (2019), no. 5, 3593-3626"
 doi = "10.1090/tran/7441"
 arxiv = "1711.03909v1"
 locator_scheme = "theorem"
@@ -203,7 +203,7 @@ sha256 = "6672b60c8194d0af19c27c49848918516ebae6a971917c3e745fac67046343dd"
 licence_class = "operator-local"
 status = "certified"
 accessed = "2026-12-08"
-version_note = "The published article was read (operator-local copy). Définition et Proposition 4.4 (2) prints that the incidence complex is independent of the total order up to canonical isomorphism; the simplicial set does depend on the order (three components in a chain), and only its geometric realization does not."
+version_note = "The published article was read (operator-local copy). Définition et Proposition 4.4 (2) prints that the incidence complex is independent of the total order up to canonical isomorphism; the simplicial set does depend on the order (three components in a chain), and only its geometric realization does not. Proposition 1.10 (2) asserts that i_X is an isomorphism onto X^an exactly when a locally algebraic X is proper; the converse fails for an infinite disjoint union of points, and the roadmap states it for X of finite type, the case to which the cited valuative criterion of properness applies."
 cited_for = ["1.1", "1.2", "1.3", "1.4", "1.7", "2.1", "2.2", "2.5", "5.1", "Scope and ownership (§§2-3, Définition et Proposition 4.6, Proposition 4.7, Théorèmes 3.26, 4.8, 4.10)"]
 
 [[source]]

@@ -105,16 +105,18 @@ and Proposition 1.9 (1)–(2) with their proofs; dF Lemma 2.8):
   subset of the `p` whose centre lies in `𝔭`; such a `p` extends by `p(a/s) = p(a)`, because
   `p(s) = 1` for `s ∉ 𝔭`.
 
-Route. `M₁(A)` is closed in `[0, 1]^A` (the seminorm axioms and `p(1) = 1` are closed conditions);
-on the zero ring `p(1) = p(0)` is impossible, and a nonzero ring has a maximal ideal whose trivial
-absolute value pulls back to a point. Non-archimedean: expand `(a + b)ⁿ`, bound each binomial
-coefficient by `1`, take `n`-th roots. A non-archimedean `p ≤ 1` is a valuation into `ℝ_{≥0}`, so
-`Valuation.isPrime_centerIdeal` applies with `R = K = A`. For a trivially normed ring (`‖a‖ = 1` for
-`a ≠ 0`), `M₁(A)` is the spectrum of TropicalAndBerkovichArithmetic §0.1 with the topology of its
-§0.3, and §§0.7–0.9 are the first two bullets there. *Needs:* Mathlib `MulRingSeminorm`,
-`MulRingSeminorm.ext`; Tau Ceti `Valuation.centerIdeal`, `Valuation.mem_centerIdeal`,
-`Valuation.isPrime_centerIdeal`; TropicalAndBerkovichArithmetic §§0.1, 0.3, 0.7–0.9 (for the
-comparison), §0.15.
+Route. Every commutative ring `A` is a normed ring for the trivial norm (`‖a‖ = 1` for `a ≠ 0`), for
+which `M₁(A)` is the spectrum of TropicalAndBerkovichArithmetic §0.1 with the topology of its §0.3 and
+every ring map is bounded; compactness and Hausdorffness of the first bullet and the pull-back of the
+second are §§0.7–0.9 there, applied to this norm (directly: `M₁(A)` is closed in `[0, 1]^A`, the seminorm
+axioms and `p(1) = 1` being closed conditions). `M₁(A)` is a carrier of its own only because a bare ring
+carries no norm; the rest of the section is new. On the zero ring `p(1) = p(0)` is impossible, and a
+nonzero ring has a maximal ideal whose trivial absolute value pulls back to a point. Non-archimedean:
+expand `(a + b)ⁿ`, bound each binomial coefficient by `1`, take `n`-th roots. A non-archimedean `p ≤ 1`
+is a valuation into `ℝ_{≥0}`, so `Valuation.isPrime_centerIdeal` applies with `R = K = A`. *Needs:*
+Mathlib `MulRingSeminorm`, `MulRingSeminorm.ext`; Tau Ceti `Valuation.centerIdeal`,
+`Valuation.mem_centerIdeal`, `Valuation.isPrime_centerIdeal`; TropicalAndBerkovichArithmetic §§0.1, 0.3,
+0.7–0.9, 0.15.
 
 **Checks.**
 - `A = k[u]`: the points with centre `(u)` and support `0` are the `x_r` of the Conventions; the
@@ -214,8 +216,11 @@ non-archimedean (1.1); continuity is coordinatewise on each `U^ℶ`, glued by 1.
 - `x_r^t = x_{r^t}` on `𝔸¹_k` (Conventions), and `(x_r^s)^t = x_r^{st}`.
 - For `t > 1` the archimedean `|·|_∞^t` on `ℤ` violates the triangle inequality (`|1 + 1|^2 = 4 >
   2`); the non-archimedean property of 1.1 is what makes `p^t` a seminorm for all `t`.
-- ArakelovGeometryAndAbelianHeightsPartII §7.6 (1) (the power homeomorphism for curves of genus at
-  least one and their squares) is the action restricted to those analytifications.
+- ArakelovGeometryAndAbelianHeightsPartII §7.6 (1) (the power homeomorphism for curves of genus at least
+  one and their squares) is, over a trivially valued field, the action restricted to those
+  analytifications (`X^ℶ = X^an` for proper `X`, 1.7). Over a nontrivially valued field it maps the
+  analytification over `|·|` to the one over `|·|^a`, and is no self-map: for `K = ℚ₂` and `a = 2`, `|2|`
+  passes from `1/2` to `1/4`.
 
 ### 1.6 Values of ideals
 
@@ -233,10 +238,10 @@ at `c(x)`. Prove, with `Z = V(𝔟)` (BJ §1.1.3, (1.1), (1.2); JM §1.2, (1.1),
 Route. On `U^ℶ`, `|𝔟| = max_i |g_i|` for generators `g_i` of `𝔟(U)`, by the ultrametric inequality.
 Separation of `x ≠ y`: if `c(x) ≠ c(y)`, exchange them so that `c(x) ∉ {c(y)}‾`; then the ideal of
 `{c(y)}‾` has positive value at `y` and value `0` at `x`; if `c(x) = c(y) = ζ` and `|f|(x) < |f|(y)` for
-a germ `f`, the coherent extension of the germ `(f) + 𝔪_ζ^N` (the ideal of a scheme-theoretic closure from an affine neighbourhood) separates
-them for `N` large, since `v(𝔪_ζ) > 0` at both points. For `X` Noetherian `X^ℶ` is compact (1.2), so a
-continuous separating family generates its topology. *Needs:* 1.2–1.5; Mathlib
-`AlgebraicGeometry.Scheme.IdealSheafData`, `Topology.IsInducing`.
+a germ `f`, the coherent extension of the germ `(f) + 𝔪_ζ^N` (the ideal of a scheme-theoretic closure
+from an affine neighbourhood) separates them for `N` large, since `v(𝔪_ζ) > 0` at both points. For `X`
+Noetherian `X^ℶ` is compact (1.2), so a continuous separating family generates its topology. *Needs:*
+1.2–1.5; Mathlib `AlgebraicGeometry.Scheme.IdealSheafData`, `Topology.IsInducing`.
 
 **Checks.**
 - `𝔟 = (u)` on `𝔸¹_k`: `v_{x_r}(𝔟) = −log r ∈ (0, ∞)`, `v_{σ(0)}(𝔟) = ∞`, `v_{σ(η)}(𝔟) = 0`.
@@ -254,18 +259,26 @@ TropicalAndBerkovichArithmetic §0.22 over `k` with the trivial absolute value. 
 
 - `i_X` is continuous and compatible with morphisms, and maps each `U^ℶ` homeomorphically onto the
   affinoid domain `U^an ∩ {|f_j| ≤ 1}`, for generators `f_j` of the `k`-algebra `𝒪(U)`;
-- *valuative description:* `i_X` is injective exactly when `X` is separated over `k`, and bijective
-  exactly when `X` is proper over `k`; for `X` separated its image is the set of `x ∈ X^an` for which
-  `Spec H(x) → X` extends to `Spec H(x)°`;
+- *valuative description:* `i_X` is injective exactly when `X` is separated over `k`; it is bijective
+  when `X` is proper over `k`, and, for `X` of finite type over `k`, only then (*as corrected here:* Th
+  Proposition 1.10 (2) asserts the converse for every locally algebraic `X`, which an infinite disjoint
+  union of points refutes, see the Checks); for `X` separated its image is the set of `x ∈ X^an` for
+  which `Spec H(x) → X` extends to `Spec H(x)°`;
 - for `X` proper, `i_X` is a homeomorphism `X^ℶ ≅ X^an`; this is the space `X^an` of BJ §1.1 and of
   BFJ16 §2.1 over a trivially valued field.
 
 Route. A point of `X^an` with support `ξ` is a valuation ring `H(x)° ∩ κ(ξ)` of `κ(ξ)` containing `k`;
-centres on `X` are lifts of `Spec` of that ring, unique by the valuative criterion of separatedness
-and existing by that of universal closedness. For `X` proper, a continuous bijection from the compact
-`X^ℶ` (1.2) onto the Hausdorff `X^an` is a homeomorphism. *Needs:* 1.1–1.6;
-TropicalAndBerkovichArithmetic §§0.15, 0.19, 0.22; Mathlib
-`AlgebraicGeometry.IsSeparated.eq_valuativeCriterion`,
+centres on `X` are lifts of `Spec` of that ring, unique by the valuative criterion of separatedness and
+existing by that of universal closedness. Conversely, let `X` be of finite type and not proper. If it is
+not separated, `i_X` is not injective. If it is separated, a dense Nagata compactification `j : X → X̄`
+over `k` (EtaleCohomologyFoundations §G.2) has a point `ζ ∈ X̄ ∖ X`, which lies in the closure of one of
+the finitely many generic points `ξ` of `X`; the point `y` of `X̄^ℶ` with `s(y) = ξ` and `c(y) = ζ` (1.3)
+has `i_{X̄}(y)` in the open subset `X^an` of `X̄^an`, and were it the image of `i_X(x)`, compatibility
+with `j` and injectivity of `i_{X̄}` would give `j^ℶ(x) = y`, a point centred in `X`; so `i_X` is not
+onto. Finiteness of type is used for the finitely many generic points and for the compactification. For
+`X` proper, a continuous bijection from the compact `X^ℶ` (1.2) onto the Hausdorff `X^an` is a
+homeomorphism. *Needs:* 1.1–1.6; TropicalAndBerkovichArithmetic §§0.15, 0.19, 0.22;
+EtaleCohomologyFoundations §G.2; Mathlib `AlgebraicGeometry.IsSeparated.eq_valuativeCriterion`,
 `AlgebraicGeometry.UniversallyClosed.eq_valuativeCriterion`,
 `AlgebraicGeometry.IsProper.eq_valuativeCriterion`.
 
@@ -275,6 +288,11 @@ TropicalAndBerkovichArithmetic §§0.15, 0.19, 0.22; Mathlib
 - `X = ℙ¹_k`: every point of `ℙ^{1,an}` has a centre; the point `|f| = e^{deg f}` on `k[u]` is centred at
   `∞`.
 - The line with doubled origin: `i_X` identifies the two twins of 1.2, so it is not injective.
+- `X = ⊔_{n ∈ ℕ} Spec k`, locally of finite type and separated over `k` but not quasi-compact: every
+  local ring and residue field is `k`, which carries only the trivial absolute value, so `X^ℶ` and `X^an`
+  both have one point per copy and `i_X` is a bijection, indeed a homeomorphism of discrete spaces,
+  although `X` is not proper. A criterion "bijective exactly when proper" for every `X` locally of finite
+  type is false.
 
 ### Examples
 
@@ -287,7 +305,7 @@ where every point has a centre; the line with doubled origin, Hausdorff but not 
 
 Mathlib `MulRingSeminorm`, `AlgebraicGeometry.Scheme.IdealSheafData`, the valuative criteria; Tau Ceti
 `Valuation.centerIdeal`; TropicalAndBerkovichArithmetic §§0.1, 0.3, 0.7–0.9, 0.15, 0.19, 0.22;
-IntegralClosureOfIdealsAndReductionsPartII §7.1.
+IntegralClosureOfIdealsAndReductionsPartII §7.1; EtaleCohomologyFoundations §G.2.
 
 ## Layer 2: Tubes, punctured tubes and normalized links
 
@@ -331,14 +349,14 @@ the tube of `V(I)` in `(Spec A)^ℶ` is the space `(Spf A)^ℶ` of continuous se
 
 ### 2.2 Invariance under modifications outside the centre
 
-Let `f : X′ → X` be proper and an isomorphism over `X ∖ Z`. Prove that `f^ℶ` restricts to a
-homeomorphism `T(X′, f⁻¹(Z)) → T(X, Z)` commuting with scaling, with `v_{x′}(𝔟·𝒪_{X′}) = v_{f^ℶ(x′)}(𝔟)`
-for every coherent ideal `𝔟` of `X`; in particular `T(X, Z)` is unchanged by blowing up a closed
-subscheme supported in `Z` (Th Proposition 1.11; BBT Proposition 4.5.1; Fa (2.27), (3.5)). Prove also
-the *valuative description* of the points used here: a point of `X^ℶ` is the same as a point `ξ` of `X`,
-a real valuation of `κ(ξ)` with valuation ring `V`, and a morphism `Spec V → X` sending the generic
-point to `ξ` (a valuative point in the sense of AdicCoefficientsAndComparisonsPartII §PA.1.3), the
-centre being the image of the closed point.
+Let `f : X′ → X` be proper and an isomorphism over `X ∖ Z`. Prove that `f^ℶ` restricts to a homeomorphism
+`T(X′, f⁻¹(Z)) → T(X, Z)` commuting with scaling, with `v_{x′}(𝔟·𝒪_{X′}) = v_{f^ℶ(x′)}(𝔟)` for every
+coherent ideal `𝔟` of `X`; in particular `T(X, Z)` is unchanged by blowing up a closed subscheme
+supported in `Z` (Th Proposition 1.11; BBT Proposition 4.5.1; Fa (2.27), (3.5)). Prove also the
+*valuative description* of the points used here: a point of `X^ℶ` is the same as a point `ξ` of `X`, a
+real valuation of `κ(ξ)` with valuation ring `V`, and a morphism `Spec V → X` extending the canonical
+morphism `Spec κ(ξ) → X` (a valuative point in the sense of AdicCoefficientsAndComparisonsPartII
+§PA.1.3), the centre being the image of the closed point.
 
 Route. Bijectivity: for `x ∈ T(X, Z)`, `s(x)` lies in `X ∖ Z` and lifts uniquely to `X′`; the valuative
 criteria of separatedness and universal closedness (Mathlib) lift `Spec V → X` uniquely to `X′`, and the
@@ -354,6 +372,10 @@ lift has centre in `f⁻¹(Z)`. Homeomorphism: `(f^ℶ)⁻¹(U^ℶ) = (f⁻¹U)^
   `1` and `√2 − 1`.
 - Properness is needed: the open immersion `𝔸² ∖ {(1, 0)} → 𝔸²`, an isomorphism over
   `𝔸² ∖ {w = 0}`, misses the points of `T(𝔸², {w = 0})` centred at `(1, 0)`.
+- The morphism must extend `Spec κ(ξ) → X`, not only send the generic point to `ξ`: on `𝔸¹_k` with `ξ`
+  the generic point, `V = k[u]_{(u)}` and `|u| = r`, the morphism `Spec V → 𝔸¹` given by `u ↦ u²` yields
+  the seminorm with `|u| = r²`, which the canonical morphism with the valuation `|u| = r²` also yields,
+  so the weaker condition counts the point `x_{r²}` twice.
 
 ### 2.3 Normalized links and their slices
 
@@ -583,21 +605,23 @@ Ceti `AlgebraicGeometry.Scheme.IdealSheafData.blowup`,
 Let `X` be locally Noetherian, `Z ⊆ X` closed and nowhere dense, and `I`, `J` coherent ideals with
 `V(I) ⊆ Z`. Prove: `J(U)` lies in the integral closure of `I(U)` for every affine open `U` exactly when
 `v_x(J) ≥ v_x(I)` for every `x ∈ T(X, Z)`; consequently, if also `V(J) ⊆ Z`, then `I` and `J` have the
-same integral closure on every affine open exactly when `log|I| = log|J|` on `T(X, Z)`. Moreover it
-suffices to test the finitely many points of `T(X, Z)` given, up to scaling, by the Rees valuations of
-the `I(U)` for `U` in a finite affine cover of a neighbourhood of `Z`. This is the form on the punctured
-tube of the valuative criterion (HS Theorem 6.8.3, Definition 10.1.1), which
-IntegralClosureOfIdealsAndReductionsPartII §§7.3, 12.1 state for rings; no normality, integrality or
-separatedness of `X` is needed.
+same integral closure on every affine open exactly when `log|I| = log|J|` on `T(X, Z)`. Moreover, if `Z`
+is quasi-compact (for instance `X` Noetherian), it suffices to test the finitely many points of `T(X, Z)`
+given, up to scaling, by the Rees valuations of the `I(U)` for `U` in a finite affine cover of a
+neighbourhood of `Z`. This is the form on the punctured tube of the valuative criterion (HS Theorem
+6.8.3, Definition 10.1.1), which IntegralClosureOfIdealsAndReductionsPartII §§7.3, 12.1 state for rings;
+no normality, integrality or separatedness of `X` is needed.
 
 Route. (⇒) A point `x` with support `𝔮` and centre in `U` gives a valuation of `Frac(𝒪(U)/𝔮)`,
 nonnegative on `𝒪(U)/𝔮`; persistence (IntegralClosureOfIdealsAndReductionsPartII §5.1) and §7.4 give
-`v_x(J) ≥ v_x(Ī) = v_x(I)`. (⇐) Use §7.3 (c): for a minimal prime `P` of `𝒪(U)` and a Noetherian valuation
-ring `V` between `𝒪(U)/P` and `κ(P)`, if the centre of `V` lies in `V(I)` its valuation, rescaled, is a
-point of `T(X, Z)`, because `P ∉ Z` (as `Z` is nowhere dense), so `JV ⊆ IV`; otherwise `IV = V`; and
-`κ(P)` itself has `IV = V` because `P ∉ V(I)`. Rees valuations: §12.1 (a) at `n = 1`, with §12.2 (a) for
-existence, as `I(U)` lies in no minimal prime. *Needs:* 1.6, 2.1;
-IntegralClosureOfIdealsAndReductionsPartII §§5.1, 5.2, 7.3, 7.4, 12.1, 12.2.
+`v_x(J) ≥ v_x(Ī) = v_x(I)`. (⇐) Use §7.3 (c): for a minimal prime `P` of `𝒪(U)` and a Noetherian
+valuation ring `V` between `𝒪(U)/P` and `κ(P)`, if the centre of `V` lies in `V(I)` its valuation,
+rescaled, is a point of `T(X, Z)`, because `P ∉ Z` (as `Z` is nowhere dense), so `JV ⊆ IV`; otherwise
+`IV = V`; and `κ(P)` itself has `IV = V` because `P ∉ V(I)`. Rees valuations: §12.1 (a) at `n = 1`, with
+§12.2 (a) for existence, as `I(U)` lies in no minimal prime; finitely many affine opens cover the
+quasi-compact `Z`, every point of `T(X, Z)` is centred in one of them, and `I = 𝒪` off their union, so
+the inclusion on the members of the cover gives it on every affine open by localization (§5.2). *Needs:*
+1.6, 2.1; IntegralClosureOfIdealsAndReductionsPartII §§5.1, 5.2, 7.3, 7.4, 12.1, 12.2.
 
 **Checks.**
 - `X = 𝔸²_k`, `Z = {0}`, `I = (u², w²)`: `J = (uw)` satisfies `v(uw) = v(u) + v(w) ≥ 2 min(v(u), v(w)) =
@@ -607,6 +631,10 @@ IntegralClosureOfIdealsAndReductionsPartII §§5.1, 5.2, 7.3, 7.4, 12.1, 12.2.
   modulo the minimal prime `(u)` the image of `w` is not in the closure of `0`, so `w ∉ Ī`.
 - `Z = ∅` forces `I = 𝒪_X`, and both sides hold for every `J`; `I = 0` with `V(I) ⊆ Z` nowhere dense
   forces `X = ∅`.
+- Quasi-compactness of `Z` is needed for a finite test: on `X = ⊔_{n ∈ ℕ} 𝔸²_k` with `Z` the set of the
+  origins and `I` its ideal, a finite set `F ⊆ T(X, Z)` has no point centred on some plane `m`; the ideal
+  `J` equal to `𝒪` on that plane and to `I` on the others has `v(J) = v(I)` on `F`, while on the plane
+  `m` the unit `1` is not in `Ī = 𝔪`.
 
 ### Examples
 
@@ -660,16 +688,18 @@ decomposition `Σ_λ 𝔞_λ ϖ^{−λ}` of a `𝔾_m`-invariant coherent fracti
   this is BJ Theorem 2.2 on `X^an` (1.7), whose hypotheses `k` algebraically closed and `X` projective
   are not used.
 
-Route. The product formula: `log|Σ_{μ+ν=λ} 𝔞_μ𝔞′_ν| = max_{μ+ν=λ}(log|𝔞_μ| + log|𝔞′_ν|)` by 1.6. Separation:
-for a coherent ideal `𝔟` and `m ≥ 1`, the flag ideal `𝔞_λ = 𝒪` (`λ ≤ −m`), `𝔟` (`−m < λ ≤ 0`), `0` (`λ > 0`) has
-`φ = max(log|𝔟|, −m)`, and 1.6 separates; density as in 4.1. *Needs:* 1.5, 1.6, 4.1; Mathlib
-`ContinuousMap.sublattice_closure_eq_top`.
+Route. The product formula: `log|Σ_{μ+ν=λ} 𝔞_μ𝔞′_ν| = max_{μ+ν=λ}(log|𝔞_μ| + log|𝔞′_ν|)` by 1.6.
+Separation: for a coherent ideal `𝔟` and `m ≥ 1`, the flag ideal `𝔞_λ = 𝒪` (`λ ≤ −m`), `𝔟`
+(`−m < λ ≤ 0`), `0` (`λ > 0`) has `φ = max(log|𝔟|, −m)`, and 1.6 separates; density as in 4.1. *Needs:*
+1.5, 1.6, 4.1; Mathlib `ContinuousMap.sublattice_closure_eq_top`.
 
 **Checks.**
-- `𝔞 = 𝔟 + (ϖ)` (BJ Example 2.5): `φ_𝔞 = max(log|𝔟|, −1)`; on `𝔸¹` with `𝔟 = (u)`, `φ_𝔞(x_r) = max(log r, −1)`.
+- `𝔞 = 𝔟 + (ϖ)` (BJ Example 2.5): `φ_𝔞 = max(log|𝔟|, −1)`; on `𝔸¹` with `𝔟 = (u)`,
+  `φ_𝔞(x_r) = max(log r, −1)`.
 - The constant `1` is `φ_𝔞` for `𝔞_λ = 𝒪` (`λ ≤ 1`), `0` (`λ > 1`); a family that is never `0` would give
   `φ = +∞`, which is why `𝔞_λ = 0` for `λ ≫ 0` is required.
-- Scaling: for `φ = max(log|𝔟|, −1)`, `t·φ = max(log|𝔟|, −t)` (BJ (2.6)), with `t = 2` giving `max(log|𝔟|, −2)`.
+- Scaling: for `φ = max(log|𝔟|, −1)`, `t·φ = max(log|𝔟|, −t)` (BJ (2.6)), with `t = 2` giving
+  `max(log|𝔟|, −2)`.
 
 ### 4.3 Model functions over a complete discrete valuation ring
 
@@ -679,7 +709,7 @@ Let `X` be a normal integral proper `K`-scheme, so that `X^an = 𝒳̂_η` for e
 divisors) on proper models (BFJ16 §2.5, Definition 2.1). Prove (BFJ16 Proposition 2.2, Corollaries 2.3,
 2.5, Lemma 1.4 (i)):
 
-- proper models are directed, and `φ_D` is unchanged by pull-back along morphisms of models; for a
+- proper models exist and are directed, and `φ_D` is unchanged by pull-back along morphisms of models; for a
   normal model, `D` is determined by the values `φ_D(x_E)` at the components `E` of `𝒳_k`
   (`φ_D(x_E) = ord_E(D)/N_E`), and `D` is effective exactly when `φ_D ≥ 0`;
 - `𝒟(X)` is a `ℚ`-vector space stable under maxima, containing `ℚ`, separating points, and dense in
@@ -693,17 +723,21 @@ divisors) on proper models (BFJ16 §2.5, Definition 2.1). Prove (BFJ16 Propositi
   that class, whose density over every complete nontrivially valued rank-one field is that roadmap's
   §6.4.
 
-Route. Directedness: the normalization of the closure of `X` in `𝒳 ×_R 𝒳′` (finite, `R` being
-excellent). Maxima: `max(φ_D, φ_{D′}) = log|𝒪(D) + 𝒪(D′)| = φ_{D″}` on the vertical blow-up of
-`𝒪(D) + 𝒪(D′)` (3.2). Separation: `log|𝔪_ξ|` if the centres differ, otherwise `log|𝔟 + (ϖ^m)| =
-max(log|f|, −m)` for an extension `𝔟` of a separating germ. Generation for projective models: a model
-dominating `𝒳` is dominated by a vertical blow-up `π` of `𝒳` (SchemeAndStackFoundations §4.12,
-*modification_domination*, with `𝒳_K` as the open of the admissible blow-up), which carries a
-`π`-ample vertical divisor `A`; then `D = (D + mA) − mA` with both terms `π`-globally generated by
-vertical ideals `π_*𝒪(D + mA)`, `π_*𝒪(mA)`. Density: 4.1's lattice argument. Evaluation: a continuous
-injection of the compact `X^an` into a Hausdorff space. *Needs:* 2.4, 3.1, 3.2, 4.1;
-SchemeAndStackFoundations §§0.21, 4.12; TropicalAndBerkovichArithmetic §§6.1, 6.4 (comparison only);
-Mathlib `ContinuousMap.sublattice_closure_eq_top`, `AlgebraicGeometry.Scheme.Hom.normalization`.
+Route. Existence: a Nagata compactification `X ⊆ 𝒳̄` of `X → Spec R` (EtaleCohomologyFoundations §G.2),
+the scheme-theoretic closure of `X` in it (flat over `R`, with generic fibre `X` because `X` is proper
+over `K`) and its normalization (finite, `R` being excellent) give a proper model; for `X` projective the
+normalized closure of `X` in `ℙⁿ_R` gives a projective one. Directedness: the normalization of the
+closure of `X` in `𝒳 ×_R 𝒳′` (finite, `R` being excellent). Maxima:
+`max(φ_D, φ_{D′}) = log|𝒪(D) + 𝒪(D′)| = φ_{D″}` on the vertical blow-up of `𝒪(D) + 𝒪(D′)` (3.2).
+Separation: `log|𝔪_ξ|` if the centres differ, otherwise `log|𝔟 + (ϖ^m)| = max(log|f|, −m)` for an
+extension `𝔟` of a separating germ. Generation for projective models: a model dominating `𝒳` is dominated
+by a vertical blow-up `π` of `𝒳` (SchemeAndStackFoundations §4.12, *modification_domination*, with `𝒳_K`
+as the open of the admissible blow-up), which carries a `π`-ample vertical divisor `A`; then
+`D = (D + mA) − mA` with both terms `π`-globally generated by vertical ideals `π_*𝒪(D + mA)`, `π_*𝒪(mA)`.
+Density: 4.1's lattice argument. Evaluation: a continuous injection of the compact `X^an` into a
+Hausdorff space. *Needs:* 2.4, 3.1, 3.2, 4.1; SchemeAndStackFoundations §§0.21, 4.12;
+EtaleCohomologyFoundations §G.2; TropicalAndBerkovichArithmetic §§6.1, 6.4 (comparison only); Mathlib
+`ContinuousMap.sublattice_closure_eq_top`, `AlgebraicGeometry.Scheme.Hom.normalization`.
 
 **Checks.**
 - `φ_{𝒳_k} = 1`, since `𝒪(𝒳_k) = ϖ⁻¹𝒪` and `log|ϖ⁻¹| = 1`. On the blown-up node of 3.1, with special
@@ -730,14 +764,23 @@ some `φ_D` (4.3), so `ε𝒳_k ± D` is effective and `|φ_D| ≤ ε`; Urysohn 
 Hausdorff `X^an`. For `X` separated, a Nagata compactification (EtaleCohomologyFoundations §G.2),
 normalized, gives `X ⊆ X̄` normal proper with `X^an` open in `X̄^an`; a divisorial point `x_E` of a model
 `𝒳̄` of `X̄` is the divisorial point of the model `𝒳̄ ∖ (X̄ ∖ X)‾` of `X`, whose closure misses `ξ_E` for
-dimension reasons (MN, proof of Proposition 2.4.12). Over a field: ArakelovGeometryAndAbelianHeightsPartII
-§2.4 gives density of the points `exp(−t·ord_E)`, `t > 0` real, for positive-dimensional integral
-quasi-projective `S`, and the density of the birational points in `S^an`; for `X` proper, apply it to
-the members of a finite affine cover of each irreducible component, whose analytifications cover that
-component's, use continuity of scaling (1.5) to pass to rational `t`, and take the union over the
-closed subsets `X_α^an` (BJ, proof of Lemma 2.15); a zero-dimensional component contributes its trivial
-point. *Needs:* 1.5, 1.7, 2.4, 3.1, 4.3; ArakelovGeometryAndAbelianHeightsPartII §2.4;
-EtaleCohomologyFoundations §G.2.
+dimension reasons (MN, proof of Proposition 2.4.12). Over a field:
+ArakelovGeometryAndAbelianHeightsPartII §2.4 gives density of the points `exp(−t·ord_E)`, `t > 0` real,
+for positive-dimensional integral quasi-projective `S`, and the density of the birational points in
+`S^an`; for `X` proper, apply it to the members of a finite affine cover of each irreducible component,
+whose analytifications cover that component's, use continuity of scaling (1.5) to pass to rational `t`,
+and take the union over the closed subsets `X_α^an` (BJ, proof of Lemma 2.15); a zero-dimensional
+component contributes its trivial point. These points lie in `X^div`. A nontrivial discrete divisorial
+valuation of `k(X_α)` over the base field has residue field of transcendence degree `dim X_α − 1` and a
+centre on the proper `X_α`; it is divisorial with respect to the coordinate ring `A` of an affine open
+containing that centre (IntegralClosureOfIdealsAndReductionsPartII §12.7, by the dimension formula §8.1);
+`A` is excellent, hence Nagata (SchemeAndStackFoundations §0.21), hence locally analytically unramified
+(IntegralClosureOfIdealsAndReductionsPartII §11.2 (d)), so the valuation ring is the localization of a
+finitely generated `A`-algebra at a height-one prime (§12.7 (a)). The normalized projective closure of
+that affine variety then carries a prime divisor `E` with this valuation `ord_E`, normalization changing
+nothing at a discrete valuation ring. *Needs:* 1.5, 1.7, 2.4, 3.1, 4.3;
+ArakelovGeometryAndAbelianHeightsPartII §2.4; EtaleCohomologyFoundations §G.2;
+IntegralClosureOfIdealsAndReductionsPartII §§8.1, 11.2, 12.7; SchemeAndStackFoundations §0.21.
 
 **Checks.**
 - `X = Spec K` (dimension zero over `K`): `X^an` is one point, the divisorial point of the model `Spec R`.
@@ -757,7 +800,8 @@ annulus over `R`.
 Layers 1–3; Mathlib `ContinuousMap.sublattice_closure_eq_top`, `Set.SeparatesPointsStrongly`,
 `AlgebraicGeometry.Scheme.Hom.normalization`; SchemeAndStackFoundations §§0.21, 4.12;
 ArakelovGeometryAndAbelianHeightsPartII §2.4; EtaleCohomologyFoundations §G.2;
-TropicalAndBerkovichArithmetic §§6.1, 6.4 (comparison).
+IntegralClosureOfIdealsAndReductionsPartII §§8.1, 11.2, 12.7; TropicalAndBerkovichArithmetic §§6.1, 6.4
+(comparison).
 
 ## Layer 5: Dual complexes, skeleta, retractions and limit theorems
 
@@ -785,8 +829,9 @@ BFJ16 Definition 1.1, §3.1; BFJ08 §1.5):
 - `Σ(Y, D)` is a cone complex: every face of a cell comes from exactly one cell; two cells may share
   several faces (components meeting in several strata); `ℓ(w) = Σ_i w_i` is a slicing function
   (ConeComplexesAndSubdivisions §1.3) whose slice `{ℓ = 1}` is homeomorphic to `|Δ(D)|`;
-- `Δ(D)` is empty exactly when `D` is; when every nonempty `D_J` is irreducible, `|Δ(D)|` is the
-  realization of the simplicial complex with vertex set `I` and a face for each `J` with `D_J ≠ ∅` (the
+- `Δ(D)` is empty exactly when `Supp D` is (a component `D_i = ∅`, which SchemeAndStackFoundations §4.17
+  allows, contributes nothing); when every nonempty `D_J` is irreducible, `|Δ(D)|` is the realization of
+  the simplicial complex with vertex set `{i ∈ I : D_i ≠ ∅}` and a face for each `J` with `D_J ≠ ∅` (the
   complexes of BFJ16 Definition 1.1 and BFJ08 §1.5).
 
 Route. Realization commutes with colimits, the geometric simplex on a finite set needs no order, and the
@@ -812,6 +857,12 @@ Mathlib `SSet`, `SimplexCategory`.
 - For a proper connected strict normal crossings curve `D` on a regular surface over an algebraically
   closed field, `Δ(D)` is the dual graph of StableReduction §1.4 without its genus labels (no loops, as the
   components are regular).
+- For a divisor `D` on a smooth variety `Y` over a field `k` that is strict normal crossings relative to
+  `k` (components smooth over `k`), the cells of the dual complex `𝒟(D)` of LogCalabiYauPairs §3.1 are
+  the orbits of components of its schemes of ordered branches, one free orbit for each stratum point, so
+  `|Δ(D)|` is `𝒟(D)` and `|Σ(Y, D)|` is its cone complex `Σ(D)`; for the triangle `V(xyz) ⊆ ℙ²_k` both
+  dual complexes are the boundary of a triangle and both cone complexes are `ℝ²` divided into three
+  cones.
 
 ### 5.2 Monomial points and the skeleton of a pair
 
@@ -824,7 +875,8 @@ Remarks 3.8, 3.9; MN Lemma 2.4.4, Proposition 2.4.6, (2.4.8), (2.4.9), Propositi
 Proposition 3.1.4; BFJ08 §1.4, Lemma 1.6; BdFFU §2.2, (2.2)):
 
 - `Mon` is well defined (independent of the local equations and compatible with faces), continuous,
-  injective, equivariant for scaling, and a homeomorphism onto `Sk(Y, D)` (with 5.3);
+  injective, equivariant for scaling, and a homeomorphism onto `Sk(Y, D)`, whose inverse reads the cell
+  off the centre and the coordinates off the values `v(D_i)`;
 - `Mon(η, α)` with `α > 0` has centre `η`, support the generic point of the component, and
   `v(D_i) = α_i` for `i ∈ J(η)`, `0` otherwise; for a coherent ideal `𝔟` with `𝔟 = 𝒪(−Σ b_i D_i)` near
   `η`, `v(𝔟) = Σ b_i α_i`, and in general `α ↦ v_{Mon(η, α)}(𝔟)` is concave and piecewise linear on the
@@ -835,13 +887,16 @@ Proposition 3.1.4; BFJ08 §1.4, Lemma 1.6; BdFFU §2.2, (2.2)):
   rational vector; the points of `Sk(Y, D)` are quasi-monomial in the sense of LocalUniformization §2.5.
 
 Route. LocalUniformization §1.2 gives existence, uniqueness, the centre, the independence of the
-parameters up to units, the value group `Σ ℤα_i`, and the formula on admissible expansions; continuity
-in `α` follows from that formula (JM Proposition 3.1). Concavity: `v(𝔟)` is the minimum over generators
-of minima of linear forms. Divisoriality: if `α ∈ t·ℚ_{>0}^r`, blow up the closure of `η` (5.5): the
-weights become `(α₁, α₂ − α₁, …)` for a least `α₁`, and Euclid's algorithm ends at one weight, a multiple
-of `ord_E` (MN Proposition 2.4.11); an irrational ratio gives a value group of rank at least two, never
-that of a discrete valuation. *Needs:* 1.5, 1.6, 3.1, 5.1; LocalUniformization §§1.1, 1.2, 2.5;
-ConeComplexesAndSubdivisions §§1.2, 1.3.
+parameters up to units, the value group `Σ ℤα_i`, and the formula on admissible expansions; continuity in
+`α` follows from that formula (JM Proposition 3.1). Inverse: a point of `Sk(Y, D)` is centred at a
+stratum point or at the generic point of a component, which lies on one component of `Y` only, so its
+cell is determined; near a point centred at `η₀`, the open set `c⁻¹({η₀}‾)` (1.3) meets `Sk(Y, D)` only
+in the finitely many cells above `η₀`, on which the values `v(D_i)` are continuous coordinates (1.6).
+Concavity: `v(𝔟)` is the minimum over generators of minima of linear forms. Divisoriality: if
+`α ∈ t·ℚ_{>0}^r`, blow up the closure of `η` (5.5): the weights become `(α₁, α₂ − α₁, …)` for a least
+`α₁`, and Euclid's algorithm ends at one weight, a multiple of `ord_E` (MN Proposition 2.4.11); an
+irrational ratio gives a value group of rank at least two, never that of a discrete valuation. *Needs:*
+1.5, 1.6, 3.1, 5.1; LocalUniformization §§1.1, 1.2, 2.5; ConeComplexesAndSubdivisions §§1.2, 1.3.
 
 **Checks.**
 - `Y = 𝔸²_k`, `D = V(uw)`: `Mon(1, √2)` is the monomial valuation of LocalUniformization §1.2 with
@@ -853,35 +908,45 @@ ConeComplexesAndSubdivisions §§1.2, 1.3.
   `α = (1, 0)` instead of `0` (`u + w` is a unit at the generic point of `u = 0`).
 - On `𝒳 = Spec R[x, y]/(xy − ϖ)` with `D = 𝒳_k` and `a = (1, 1)`, the slice is `α₁ + α₂ = 1`, the segment
   of the annulus, with `x_{E₁} = Mon(1, 0)`, `x_{E₂} = Mon(0, 1)` and the midpoint at `|x| = |y| = e^{−1/2}`.
+- With `Y` and `D` as in the comparison Check of 5.1 and integral weights `α ∈ ℕ^{J(η)}`, all positive,
+  the valuation of the function field given by `Mon(η, α)` is the monomial valuation `v_{c,α}` of
+  LogCalabiYauPairs §3.2, with `c` the component of branches over `η` whose `i`-th branch is `D_i`, and a
+  zero cell gives the trivial valuation on both sides; on `V(uw) ⊆ 𝔸²_k` with weights `(2, 1)` both give
+  `v(u) = 2`, `v(w) = 1` and `v(u + w) = 1`.
 
 ### 5.3 The retraction onto the skeleton
 
-Let `W(Y, D) = {x ∈ Y^ℶ : s(x) ∉ Supp D}`, an open set containing `Sk(Y, D)` and `T(Y, Supp D)`. Define
+Assume moreover that distinct irreducible components of `Y` are disjoint (for instance `Y` normal, or
+regular), so that every point of `Y` lies on exactly one of them. Let
+`W(Y, D) = {x ∈ Y^ℶ : s(x) ∉ Supp D}`, an open set containing `Sk(Y, D)` and `T(Y, Supp D)`. Define
 `ρ_{Y,D}(x)` as the point of the cell `η` with coordinates `(v_x(D_i))_{i ∈ J(c(x))}`, where `η` is the
-stratum point of `D_{J(c(x))}` generizing `c(x)` (the component of `Y` when `J(c(x)) = ∅`), mapped by `Mon`.
-Prove (JM §4.3, Lemmas 4.6, 4.7, Corollary 4.8; MN (3.1.5), Propositions 3.1.6, 3.1.7; BFJ16 Lemma 3.5,
-Propositions 3.6, 3.12; BFJ08 §1.6, Proposition 1.11; BdFFU §2.2, Proposition 2.4):
+stratum point of `D_{J(c(x))}` generizing `c(x)` (the generic point of the irreducible component of `Y`
+through `c(x)` when `J(c(x)) = ∅`), mapped by `Mon`. Prove (JM §4.3, Lemmas 4.6, 4.7, Corollary 4.8; MN
+(3.1.5), Propositions 3.1.6, 3.1.7; BFJ16 Lemma 3.5, Propositions 3.6, 3.12; BFJ08 §1.6, Proposition
+1.11; BdFFU §2.2, Proposition 2.4):
 
 - `ρ_{Y,D}` is a continuous retraction of `W(Y, D)` onto `Sk(Y, D)`, equivariant for scaling, with
   `v_{ρ(x)}(D_i) = v_x(D_i)` and `c(x)` in the closure of `c(ρ(x))`; it maps `T(Y, Supp D)` onto
   `Sk(Y, D) ∩ T(Y, Supp D)`;
 - `v_{ρ(x)}(f) ≤ v_x(f)` for every germ `f` at `c(x)`, so `v_{ρ(x)}(𝔟) ≤ v_x(𝔟)` for every coherent ideal,
   with equality when `𝔟` is, near `c(x)`, the ideal of a divisor supported on `D`;
-- for a morphism `h : Y′ → Y` and a strict normal crossings divisor `D′` on `Y′` with
+- for a morphism `h : Y′ → Y` and a strict normal crossings divisor `D′` on `Y′`, with `Y′` Noetherian,
+  regular at the points of `Supp D′` and with disjoint irreducible components, and
   `h⁻¹(Supp D) ⊆ Supp D′`, `h^ℶ` maps `W(Y′, D′)` into `W(Y, D)` and
   `ρ_{Y,D} ∘ h^ℶ ∘ ρ_{Y′,D′} = ρ_{Y,D} ∘ h^ℶ`; if moreover `h` is proper and an isomorphism over
   `Y ∖ Supp D` with `h⁻¹(Supp D) = Supp D′`, then `Sk(Y, D) ⊆ h^ℶ(Sk(Y′, D′))`.
 
 Route. Continuity at `x₀`: the open set `c⁻¹({η₀}‾)` (1.3) contains `x₀`, its points retract into the
-finitely many cells above `η₀`, and the coordinates `v(D_i)` are continuous and tend to `0` for `i ∉ J(η₀)`.
-The inequality: expand `f` at `η` with coefficients in `𝒪_{Y,c(x)}` (LocalUniformization §1.1, the
-expansion lemma with `B = 𝒪_{Y,c(x)}`); every coefficient has `|·| ≤ 1` at `x` and `= 1` at `ρ(x)`, and the
-monomials have the same values at both (MN, proof of Proposition 3.1.6). Compatibility: `h^*D_i` is a
-combination of the `D′_j`, so the equality case gives the same coordinates, and the centres lie on the
-same stratum component. The inclusion of skeleta: admissible expansions at `η` stay admissible in the
-coordinates of `Y′`, because a monomial `z^{β − β′}` that is a unit at every point of `Y′` over `η` is a
-unit at `η` (`Y` is normal there and `h` proper birational; MN, proof of Proposition 3.1.7).
-*Needs:* 1.3, 1.6, 2.2, 5.2; LocalUniformization §§1.1, 1.2.
+finitely many cells above `η₀`, and the coordinates `v(D_i)` are continuous and tend to `0` for
+`i ∉ J(η₀)`; when `η₀` is the generic point of a component `Y_α`, the disjointness of the components puts
+every point centred in `Y_α ∖ Supp D` in the zero cell of `Y_α`. The inequality: expand `f` at `η` with
+coefficients in `𝒪_{Y,c(x)}` (LocalUniformization §1.1, the expansion lemma with `B = 𝒪_{Y,c(x)}`); every
+coefficient has `|·| ≤ 1` at `x` and `= 1` at `ρ(x)`, and the monomials have the same values at both (MN,
+proof of Proposition 3.1.6). Compatibility: `h^*D_i` is a combination of the `D′_j`, so the equality case
+gives the same coordinates, and the centres lie on the same stratum component. The inclusion of skeleta:
+admissible expansions at `η` stay admissible in the coordinates of `Y′`, because a monomial `z^{β − β′}`
+that is a unit at every point of `Y′` over `η` is a unit at `η` (`Y` is normal there and `h` proper
+birational; MN, proof of Proposition 3.1.7). *Needs:* 1.3, 1.6, 2.2, 5.2; LocalUniformization §§1.1, 1.2.
 
 **Checks.**
 - `Y = 𝔸²_k`, `D = V(uw)`, and `x` the monomial valuation in the coordinates `(u, w − u)` with weights
@@ -891,8 +956,14 @@ unit at `η` (`Y` is normal there and `h` proper birational; MN, proof of Propos
   same example with `𝔞 = (w − u)` gives `1 ≥ 2`, false; the inequality is `≤`, as in JM Corollary 4.8 and
   BFJ16 Proposition 3.12 (ii) (`log|𝔞| ≤ log|𝔞| ∘ p_𝒳`).
 - On `𝔸²` with `D = V(uw)`: a point centred at `(1, 1)`, off `Supp D`, retracts to the trivial point of
-  `𝔸²`; a point centred at `(1, 0)`, which lies on `V(w)` only, with `v(w) = 2`, retracts to `2·ord_{w=0}`, the
-  point of the ray of `V(w)` with coordinate `2`.
+  `𝔸²`; a point centred at `(1, 0)`, which lies on `V(w)` only, with `v(w) = 2`, retracts to
+  `2·ord_{w=0}`, the point of the ray of `V(w)` with coordinate `2`.
+- Distinct components of `Y` must be disjoint: let `Y = Spec k[u, w]/(uw)`, the two axes meeting at the
+  origin `O`, and `D = V(u − 1)`, the reduced point `(1, 0)`, where `Y` is regular. Let `x_t` have
+  support the generic point `η₁` of the axis `w = 0`, centre `O` and `v(u) = t`, and `y_t` the same on
+  the axis `u = 0` with `v(w) = t`. The inequality forces `ρ(x_t) = σ(η₁)` (at `σ(η₂)` the germ `u` has
+  value `∞ > t`) and `ρ(y_t) = σ(η₂)`, while `x_t` and `y_t` both tend to `σ(O) ∈ W(Y, D)` as `t → ∞`: no
+  continuous retraction exists.
 
 ### 5.4 Quasi-monomial valuations, skeleta of models and dual complexes of models
 
@@ -914,15 +985,16 @@ Prove that the constructions of the sources are 5.2–5.3 in their settings:
   `ρ_𝒳 = ρ_{𝒳,D}` on `𝒳̂_η` satisfies `|f|(x) ≤ |f|(ρ_𝒳(x))` for `f ∈ 𝒪_{𝒳,red(x)}`; for a morphism of
   sncd-models `𝒳′ → 𝒳`, `𝒳̂′_η ⊆ 𝒳̂_η` and `ρ_𝒳 ∘ ρ_{𝒳′} = ρ_𝒳` there, and if it is proper `𝒳̂′_η = 𝒳̂_η` and
   `Sk(𝒳) ⊆ Sk(𝒳′)`. The residue characteristic is arbitrary.
-- (BFJ16 Definition 1.1, §§3.1–3.2, Theorem 3.1, Definition 3.4, Lemma 3.5, Propositions 3.6, 3.12) `X` normal
-  projective over `K` and `𝒳` an *SNC model* (regular, special fibre `Σ b_i E_i` of strict normal crossings
-  support with every `E_J` irreducible or empty). For `ev_𝒳 : X^an → Div₀(𝒳)^*_ℝ` (4.3),
-  `⟨ev_𝒳(x), E_i⟩ = v_x(E_i)`; the image is `Δ_𝒳 = ⋃_{E_J ≠ ∅} Conv{e_j : j ∈ J}`, `e_j = ev_𝒳(x_{E_j})`, identified with
-  `|Δ(𝒳_k)|` by `w_i = b_i⟨·, E_i⟩`; `emb_𝒳 = Mon` on `Δ_𝒳` is the unique continuous section of `ev_𝒳` with
-  `c_𝒳(emb_𝒳(s))` the generic point of `E_J` for `s` in the relative interior of the face of `J`; and
-  `p_𝒳 = emb_𝒳 ∘ ev_𝒳 = ρ_𝒳`, so `φ_D ∘ p_𝒳 = φ_D` for `D ∈ Div₀(𝒳)_ℝ`, `log|𝔞| ≤ log|𝔞| ∘ p_𝒳` and
-  `log|𝔞| ∘ emb_𝒳` is convex and piecewise affine on faces for vertical fractional ideals `𝔞`, and
-  `p_𝒴 ∘ p_𝒳 = p_𝒴 = p_𝒳 ∘ p_𝒴` for SNC models `𝒳 ≥ 𝒴`. Residue characteristic zero is not used.
+- (BFJ16 Definition 1.1, §§3.1–3.2, Theorem 3.1, Definition 3.4, Lemma 3.5, Propositions 3.6, 3.12) `X`
+  normal projective over `K` and `𝒳` an *SNC model* (regular, special fibre `Σ b_i E_i` of strict normal
+  crossings support with every `E_J` irreducible or empty). For `ev_𝒳 : X^an → Div₀(𝒳)^*_ℝ` (4.3),
+  `⟨ev_𝒳(x), E_i⟩ = v_x(E_i)`; the image is `Δ_𝒳 = ⋃_{E_J ≠ ∅} Conv{e_j : j ∈ J}`, `e_j = ev_𝒳(x_{E_j})`,
+  identified with `|Δ(𝒳_k)|` by `w_i = b_i⟨·, E_i⟩`; `emb_𝒳 = Mon` on `Δ_𝒳` is the unique continuous
+  section of `ev_𝒳` with `c_𝒳(emb_𝒳(s))` the generic point of `E_J` for `s` in the relative interior of
+  the face of `J`; and `p_𝒳 = emb_𝒳 ∘ ev_𝒳 = ρ_𝒳`, so `φ_D ∘ p_𝒳 = φ_D` for `D ∈ Div₀(𝒳)_ℝ`,
+  `log|𝔞| ≤ log|𝔞| ∘ p_𝒳` and `log|𝔞| ∘ emb_𝒳` is convex and piecewise affine on faces for vertical
+  fractional ideals `𝔞`, and `p_𝒴 ∘ p_𝒳 = p_𝒴 = p_𝒳 ∘ p_𝒴` for SNC models `𝒳 ≥ 𝒴`. Residue characteristic
+  zero is not used.
 
 Route. Each item restates 5.2–5.3 through 2.2 and 2.4: the valuative criteria make `π^ℶ` bijective on
 valuations; `Val_Y` is the full preimage of `Val_X`, so the closedness argument of 2.2 gives the
@@ -940,8 +1012,8 @@ ResolutionOfSingularitiesCharacteristicZero §7.7.
 **Checks.**
 - `QM(X, ∅)` is the trivial valuation alone: the only cell is the zero cell of `X`.
 - On the annulus model `xy = ϖ` (an SNC model, `b = (1, 1)`), `Δ_𝒳` is the segment `[e₁, e₂]` in
-  `Div₀(𝒳)^*_ℝ ≅ ℝ²` cut by `w₁ + w₂ = 1`, and `p_𝒳` sends a point with `|x| = e^{−a}`, `0 < a < 1`, centred at
-  the node, to the monomial point with `v(x) = a`, `v(y) = 1 − a`.
+  `Div₀(𝒳)^*_ℝ ≅ ℝ²` cut by `w₁ + w₂ = 1`, and `p_𝒳` sends a point with `|x| = e^{−a}`, `0 < a < 1`,
+  centred at the node, to the monomial point with `v(x) = a`, `v(y) = 1 − a`.
 - An sncd-model whose two components meet in two points is not an SNC model in BFJ16's sense: there `ev_𝒳`
   identifies the two edges of `|Δ(𝒳_k)|`, while `Sk_𝒳` keeps them apart.
 
@@ -966,18 +1038,20 @@ BdFFU Definition 2.2; MN Proposition 3.1.9):
   BdFFU's good resolutions of `N` with `𝔞 = I_N`, and BFJ16's projective SNC models.
 
 Route. Existence and domination: the scheme-theoretic closure of `X ∖ Z` in `Y₁ ×_X Y₂` is reduced,
-proper over `X` and an isomorphism over `X ∖ Z`; resolve it by ResolutionOfSingularitiesCharacteristicZero
-§7.5 (an isomorphism over the regular locus, which contains the preimage of `X ∖ Z`), then apply §7.7 to
-`𝔞·𝒪` (nonzero at every generic point, as `Z` is nowhere dense), which preserves the regular locus off
-`V(𝔞)` and makes `𝔞·𝒪` invertible and monomial with strict normal crossings support; both are projective
-over their sources, and a proper log resolution is dominated by a projective one through Chow's lemma
-(SchemeAndStackFoundations §4.12) followed by these two steps. Blow-ups of stratum closures:
-LocalUniformization §2.2 (a monoidal transform along a prime generated by part of a regular system of
-parameters is regular, with the explicit parameters `z₁, z₂/z₁, …`) and MN, proof of Proposition 3.1.9, for the strata and the skeleton; the order of the
+proper over `X` and an isomorphism over `X ∖ Z`; resolve it by
+ResolutionOfSingularitiesCharacteristicZero §7.5 (an isomorphism over the regular locus, which contains
+the preimage of `X ∖ Z`), then apply §7.7 to `𝔞·𝒪` (nonzero at every generic point, as `Z` is nowhere
+dense), which preserves the regular locus off `V(𝔞)` and makes `𝔞·𝒪` invertible and monomial with strict
+normal crossings support; both are projective over their sources, and a proper log resolution is
+dominated by a projective one through Chow's lemma (SchemeAndStackFoundations §4.12) followed by these
+two steps. Blow-ups of stratum closures: LocalUniformization §2.2 (a monoidal transform along a prime
+generated by part of a regular system of parameters is regular, with the explicit parameters
+`z₁, z₂/z₁, …`) and MN, proof of Proposition 3.1.9, for the strata and the skeleton; the order of the
 barycentric subdivision is ConeComplexesAndSubdivisions §5.1's. *Needs:* 2.2, 5.1–5.3;
 ResolutionOfSingularitiesCharacteristicZero §§7.5, 7.7; SchemeAndStackFoundations §§0.21, 4.11, 4.12,
 4.17; LocalUniformization §2.2; ConeComplexesAndSubdivisions §§3.3, 5.1; Tau Ceti
-`AlgebraicGeometry.Scheme.IdealSheafData.blowup`, `AlgebraicGeometry.Scheme.IdealSheafData.isProper_blowupToBase`.
+`AlgebraicGeometry.Scheme.IdealSheafData.blowup`,
+`AlgebraicGeometry.Scheme.IdealSheafData.isProper_blowupToBase`.
 
 **Checks.**
 - `X = 𝔸²_ℚ`, `𝔞 = 𝔪`: the blow-up of the origin is a simple log resolution with one component `E`,
@@ -998,9 +1072,9 @@ and `ρ_π = π^ℶ ∘ ρ_{Y_π, D_π} ∘ (π^ℶ)⁻¹` on `T(X, Z)` (2.2). P
 corrected; BFJ08 Theorem 1.13, Lemma 1.10, Propositions 1.11, 1.14; BFJ16 Corollaries 3.2, 3.9, Remark
 3.3):
 
-- `ρ_π` is a continuous retraction of `T(X, Z)` onto `Sk_π`, equivariant for scaling, preserving the slice
-  `S_𝔞`, and `Sk_π ∩ S_𝔞 ≅ |Δ(D_π)|` through the coordinates `w_i = a_i v(D_i)`; for `π′ ≥ π`, `Sk_π ⊆ Sk_{π′}`
-  and `ρ_π ∘ ρ_{π′} = ρ_π`;
+- `ρ_π` is a continuous retraction of `T(X, Z)` onto `Sk_π`, equivariant for scaling, preserving the
+  slice `S_𝔞`, and `Sk_π ∩ S_𝔞 ≅ |Δ(D_π)|` through the coordinates `w_i = a_i v(D_i)`; for `π′ ≥ π`,
+  `Sk_π ⊆ Sk_{π′}` and `ρ_π ∘ ρ_{π′} = ρ_π`;
 - the retractions induce homeomorphisms `T(X, Z) ≅ lim_π Sk_π` and `S_𝔞 ≅ lim_π |Δ(D_π)|`; `ρ_π → id`
   pointwise; `⋃_π Sk_π` is dense in `T(X, Z)`, and so are the divisorial points; the same holds over any
   cofinal family, in particular over simple log resolutions (5.5);
@@ -1021,12 +1095,12 @@ Route. Retractions: 5.3 and the equality case for `𝔞`. Injectivity of the lim
 `S_𝔞` are separated by some `𝔟 + 𝔞^N` (1.6), cosupported in `Z`; on a log resolution principalizing
 `(𝔟 + 𝔞^N)·𝔞` (5.5), `ρ_π` preserves that value. The limit of compact Hausdorff spaces is compact
 Hausdorff, `S_𝔞` is compact (2.3), and the image is dense: a compatible family is approximated by the
-images of its own coordinates `s_{π₀}`, since `ρ_π(s_{π₀}) = s_π` for `π ≤ π₀` (BFJ16, proof of Corollary 3.2).
-The cone version follows by scaling. Divisorial density: rational points of the slices (5.2). BFJ08
+images of its own coordinates `s_{π₀}`, since `ρ_π(s_{π₀}) = s_π` for `π ≤ π₀` (BFJ16, proof of Corollary
+3.2). The cone version follows by scaling. Divisorial density: rational points of the slices (5.2). BFJ08
 Proposition 1.14: on a simple modification `π` dominating the blow-up of `𝔪`, a `ℤ`-divisor supported on
 `π⁻¹(0)` is a difference of two `π`-globally generated ones, each `𝒪(−D_k) = 𝔟_k·𝒪`, `𝔟_k` primary to `𝔪`
-(BFJ08's argument). *Needs:* 1.6, 2.1–2.4, 4.3, 5.1–5.5; ResolutionOfSingularitiesCharacteristicZero §§7.5,
-7.7.
+(BFJ08's argument). *Needs:* 1.6, 2.1–2.4, 4.3, 5.1–5.5; ResolutionOfSingularitiesCharacteristicZero
+§§7.5, 7.7.
 
 **Checks.**
 - `X = 𝔸²_ℚ`, `𝔞 = 𝔪`: after one blow-up the slice of the skeleton is the single vertex `ord_E`; after
@@ -1100,42 +1174,52 @@ Layers 1–4; SchemeAndStackFoundations §§0.21, 4.11, 4.17; ConeComplexesAndSu
 **Owned here.** The space `X^ℶ` of centred seminorms of a locally Noetherian scheme with its topology,
 centre and support maps, functoriality, scaling action and values of ideals (Layer 1); tubes, punctured
 tubes, normalized links and their slices, invariance under modifications, generic fibres of models over a
-complete discrete valuation ring as slices, links at infinity and at closed points, and de Felipe's map from
-the Zariski–Riemann space (Layer 2); divisorial points in the senses of the sources, functions of ideals and
-of vertical fractional ideals, and the integral-closure criterion on the punctured tube (Layer 3);
-functions of ideals cosupported in the centre, flag ideals and piecewise linear functions, model functions of
-algebraic models, and the density theorems (Layer 4); dual complexes and cone complexes of strict normal
-crossings divisors on Noetherian schemes, the skeleton of a pair with its retraction, log resolutions of a
-pair and the limit theorems (Layer 5). No other roadmap owns these objects. The carrier is stated for
-locally Noetherian schemes because every proof is affine-local and uses only Noetherianity; the
-trivially valued and discretely valued settings of the sources are its instances (1.7, 2.4).
+complete discrete valuation ring as slices, links at infinity and at closed points, and de Felipe's map
+from the Zariski–Riemann space (Layer 2); divisorial points in the senses of the sources, functions of
+ideals and of vertical fractional ideals, and the integral-closure criterion on the punctured tube (Layer
+3); functions of ideals cosupported in the centre, flag ideals and piecewise linear functions, model
+functions of algebraic models, and the density theorems (Layer 4); dual complexes and cone complexes of
+strict normal crossings divisors on Noetherian schemes, the skeleton of a pair with its retraction, log
+resolutions of a pair and the limit theorems (Layer 5). The dual and cone complexes, the monomial points
+and the blow-ups of strata are also planned, for normal crossing divisors on smooth varieties over a
+field, by LogCalabiYauPairs (compared below). The carrier is stated for locally Noetherian schemes
+because every proof is affine-local and uses only Noetherianity; the trivially valued and discretely
+valued settings of the sources are its instances (1.7, 2.4).
 
 **Stated by other roadmaps and imported.** The Berkovich spectrum of a normed ring with its topology,
 compactness and pull-back, completed residue fields, affinoid domains and analytification:
 TropicalAndBerkovichArithmetic §§0.1, 0.3, 0.7–0.9, 0.15, 0.19, 0.22. Valuative points and the space of
 valuation rings with a centre: AdicCoefficientsAndComparisonsPartII §§PA.1.3, PA.1.7. Composites and
 coarsening chains of valuations: LocalFieldsRamificationPartII §§5.1–5.2. Integral closure, persistence,
-localization, discrete valuation rings over a Noetherian domain, the valuative criterion, values on ideals,
-the dimension formula, Rees valuations and divisorial valuations with respect to a Noetherian domain:
-IntegralClosureOfIdealsAndReductionsPartII §§5.1, 5.2, 7.1, 7.3, 7.4, 8.1, 12.1, 12.2, 12.7. Expansions
-with unit coefficients, monomial valuations of regular local rings in every residue characteristic,
-monoidal transforms, quasi-monomial valuations and their characterization on excellent regular
-`ℚ`-schemes: LocalUniformization §§1.1, 1.2, 2.2, 2.5, 6.3. Cone complexes, their supports, slicing
-functions, star and barycentric subdivisions: ConeComplexesAndSubdivisions §§1.1–1.3, 3.3, 5.1. Excellent
-schemes, modifications, domination by admissible blow-ups and Chow's lemma, strict normal crossings
-divisors: SchemeAndStackFoundations §§0.21, 4.11, 4.12, 4.17. Strong resolution and principalization of
-Noetherian quasi-excellent `ℚ`-schemes: ResolutionOfSingularitiesCharacteristicZero §§7.5, 7.7. Density of
-divisorial points over a trivially valued field for integral quasi-projective varieties:
-ArakelovGeometryAndAbelianHeightsPartII §2.4. Nagata compactification: EtaleCohomologyFoundations §G.2.
+localization, discrete valuation rings over a Noetherian domain, the valuative criterion, values on
+ideals, the dimension formula, analytic unramifiedness of Nagata local domains, Rees valuations and
+divisorial valuations with respect to a Noetherian domain: IntegralClosureOfIdealsAndReductionsPartII
+§§5.1, 5.2, 7.1, 7.3, 7.4, 8.1, 11.2, 12.1, 12.2, 12.7. Expansions with unit coefficients, monomial
+valuations of regular local rings in every residue characteristic, monoidal transforms, quasi-monomial
+valuations and their characterization on excellent regular `ℚ`-schemes: LocalUniformization §§1.1, 1.2,
+2.2, 2.5, 6.3. Cone complexes, their supports, slicing functions, star and barycentric subdivisions:
+ConeComplexesAndSubdivisions §§1.1–1.3, 3.3, 5.1. Excellent schemes, modifications, domination by
+admissible blow-ups and Chow's lemma, strict normal crossings divisors: SchemeAndStackFoundations §§0.21,
+4.11, 4.12, 4.17. Strong resolution and principalization of Noetherian quasi-excellent `ℚ`-schemes:
+ResolutionOfSingularitiesCharacteristicZero §§7.5, 7.7. Density of divisorial points over a trivially
+valued field for integral quasi-projective varieties: ArakelovGeometryAndAbelianHeightsPartII §2.4.
+Nagata compactification: EtaleCohomologyFoundations §G.2.
 
 **Compared, not imported.** The hybrid analytic spaces and the dual complexes of SNC hybrid models over
 `ℂ((t))` (TropicalAndBerkovichArithmetic §0.23) are the case of 5.6 for those models, through 2.4. Formal
 model functions and their density over every complete nontrivially valued rank-one field
 (TropicalAndBerkovichArithmetic §§6.1, 6.4) contain the model functions of algebraic models of 4.3; each
 density theorem is proved in its own roadmap and neither is restated. The power homeomorphism for curves
-of genus at least one and their squares (ArakelovGeometryAndAbelianHeightsPartII §7.6 (1)) is the scaling
-action of 1.5 there. The dual graph of a nodal curve (StableReduction §1.4) is the dual complex of 5.1 in
-their common range. The good-reduction locus of AdicSpacesPartIII §R2.8 is the adic form of 2.4.
+of genus at least one and their squares (ArakelovGeometryAndAbelianHeightsPartII §7.6 (1)) is, over a
+trivially valued field, the scaling action of 1.5 there. The dual graph of a nodal curve (StableReduction
+§1.4) is the dual complex of 5.1 in their common range. The good-reduction locus of AdicSpacesPartIII
+§R2.8 is the adic form of 2.4. LogCalabiYauPairs §§3.1–3.3 plan the dual complex `𝒟(D)`, the cone complex
+`Σ(D)`, the monomial valuations `v_{c,w}` and the blow-ups of strata for a normal crossing divisor,
+possibly crossing itself, on a smooth variety over a field; for a divisor that is strict relative to the
+field these are `|Δ(D)|`, `|Σ(Y, D)|`, `Mon` at integral weights (Checks of 5.1 and 5.2) and the second
+bullet of 5.5. They are stated here as well because 5.4–5.6 need them on Noetherian schemes regular along
+`D`, such as regular models over a complete discrete valuation ring and log resolutions of
+quasi-excellent `ℚ`-schemes, which a roadmap over a field does not reach.
 
 **Already in the library.** Multiplicative ring seminorms (Mathlib `MulRingSeminorm`), the lattice
 Stone–Weierstrass theorem (Mathlib `ContinuousMap.sublattice_closure_eq_top`), ideal sheaves, relative
@@ -1162,8 +1246,8 @@ schemes: Tau Ceti. Normalized blow-ups enter only as the normalization of a blow
 - The structure sheaf of the normalized space (Fa §§4–6) and tubular descent of coherent sheaves (BBT
   Theorem 2.4.8); log discrepancies, weight functions and multiplier ideals (JM §§5–7; BdFFU §§3–5; MN
   §§4–6); test configurations and the interpretation of piecewise linear functions through them (BJ
-  §§1.2–1.4, 2.2); the realization of subdivisions of a dual complex by blow-ups (BFJ16 Theorem 3.15): roadmaps
-  on these subjects.
+  §§1.2–1.4, 2.2); the realization of subdivisions of a dual complex by blow-ups (BFJ16 Theorem 3.15):
+  roadmaps on these subjects.
 - Models of a function field as sets of local rings (EGA1 Chapitre I §8; ZS2 Chapter VI §17) and
   Zariski–Riemann spaces of valuation rings of every height (AdicCoefficientsAndComparisonsPartII Layer
   PA.1; ClassicalAdicEtaleCohomology §2.4); Berkovich spectra of Banach rings and general analytic spaces
@@ -1184,12 +1268,12 @@ schemes: Tau Ceti. Normalized blow-ups enter only as the normalization of a blow
 - `AlgebraicGeometry.Scheme.IdealSheafData`; `AlgebraicGeometry.Scheme.Hom.normalization`
   (`AlgebraicGeometry/Normalization.lean`: the relative normalization of a quasi-compact quasi-separated
   morphism, used along the generic point of an integral scheme); `AlgebraicGeometry.Scheme.Hom.stalkMap`;
-  `AlgebraicGeometry.IsOpenImmersion`, `AlgebraicGeometry.IsClosedImmersion`, `AlgebraicGeometry.IsAffineOpen`,
-  `AlgebraicGeometry.IsLocallyNoetherian`.
+  `AlgebraicGeometry.IsOpenImmersion`, `AlgebraicGeometry.IsClosedImmersion`,
+  `AlgebraicGeometry.IsAffineOpen`, `AlgebraicGeometry.IsLocallyNoetherian`.
 - `AlgebraicGeometry.IsSeparated.eq_valuativeCriterion`,
-  `AlgebraicGeometry.UniversallyClosed.eq_valuativeCriterion`, `AlgebraicGeometry.IsProper.eq_valuativeCriterion`
-  (`AlgebraicGeometry/ValuativeCriterion.lean`): the valuative criteria, with uniqueness and existence of lifts
-  of `Spec V → X` for valuation rings `V`.
+  `AlgebraicGeometry.UniversallyClosed.eq_valuativeCriterion`,
+  `AlgebraicGeometry.IsProper.eq_valuativeCriterion` (`AlgebraicGeometry/ValuativeCriterion.lean`): the
+  valuative criteria, with uniqueness and existence of lifts of `Spec V → X` for valuation rings `V`.
 - `AdicCompletion`, `IsDiscreteValuationRing`, `ValuationSubring`, `LocalSubring.exists_le_valuationSubring`,
   `Real.rpow`, `Topology.IsInducing`, `SSet`, `SimplexCategory`.
 
@@ -1198,11 +1282,13 @@ schemes: Tau Ceti. Normalized blow-ups enter only as the normalization of a blow
 - `Valuation.centerIdeal`, `Valuation.mem_centerIdeal`, `Valuation.isPrime_centerIdeal`
   (`TauCeti/RingTheory/Valuation/Center.lean`): for a valuation `w` on a ring `K` with an algebra map from
   `R` and `w ≤ 1` on `R`, the prime ideal of the `r` with `w(r) < 1`; applied with `R = K = A`.
-- `AlgebraicGeometry.Scheme.IdealSheafData.blowup`, `AlgebraicGeometry.Scheme.IdealSheafData.isProper_blowupToBase`
+- `AlgebraicGeometry.Scheme.IdealSheafData.blowup`,
+  `AlgebraicGeometry.Scheme.IdealSheafData.isProper_blowupToBase`
   (`TauCeti/AlgebraicGeometry/Blowup/IdealSheaf.lean`) and
   `AlgebraicGeometry.Scheme.IdealSheafData.isEffectiveCartier_comap_blowupToBase`
-  (`TauCeti/AlgebraicGeometry/Blowup/ExceptionalDivisor.lean`): the blow-up along an ideal sheaf, proper when
-  the ideal is finitely generated on affine opens, on which the pulled-back ideal is effective Cartier.
+  (`TauCeti/AlgebraicGeometry/Blowup/ExceptionalDivisor.lean`): the blow-up along an ideal sheaf, proper
+  when the ideal is finitely generated on affine opens, on which the pulled-back ideal is effective
+  Cartier.
 - `TauCeti.AlgebraicGeometry.IsNormalScheme` (`TauCeti/AlgebraicGeometry/Scheme/Normal.lean`).
 
 ### From TauCetiRoadmap.TropicalAndBerkovichArithmetic
@@ -1210,16 +1296,19 @@ schemes: Tau Ceti. Normalized blow-ups enter only as the normalization of a blow
 §0.1 (the spectrum of a normed ring as norm-dominated multiplicative seminorms), §0.3 (pointwise
 topology), §§0.7–0.9 (compactness, Hausdorffness, pull-back), §0.15 (completed residue fields `H(x)`),
 §0.19 (affinoid domains), §0.22 (analytification of a scheme locally of finite type over a complete
-non-archimedean field, the trivially valued one included, Hausdorff for separated and compact for proper
-`X`). For comparison only: §0.23, §§6.1, 6.4.
+non-archimedean field, the trivially valued one included; Hausdorff and compact for proper `X`, the only
+case used here, separation being tested on chart overlaps for `X` locally of finite type). For comparison
+only: §0.23, §§6.1, 6.4.
 
 ### From TauCetiRoadmap.IntegralClosureOfIdealsAndReductionsPartII
 
-§5.1 (persistence `φ(Ī) ⊆ (IS)‾`), §5.2 (localization), §7.1 (a discrete valuation ring between a Noetherian
-domain and its fraction field with given nonzero centre), §7.3 (c) (for Noetherian `R`, `J ⊆ Ī` exactly
-when `JV ⊆ IV` for every map to a field or a discrete valuation ring), §7.4 (`v(Ī) = v(I)`), §8.1 (the
-dimension formula), §12.1 (Rees valuations, (a) at `n = 1`), §12.2 (a) (existence for ideals in no minimal
-prime), §12.7 (divisorial valuations with respect to a Noetherian domain).
+§5.1 (persistence `φ(Ī) ⊆ (IS)‾`), §5.2 (localization), §7.1 (a discrete valuation ring between a
+Noetherian domain and its fraction field with given nonzero centre), §7.3 (c) (for Noetherian `R`,
+`J ⊆ Ī` exactly when `JV ⊆ IV` for every map to a field or a discrete valuation ring), §7.4
+(`v(Ī) = v(I)`), §8.1 (the dimension formula), §11.2 (d) (a Nagata Noetherian local domain is
+analytically unramified), §12.1 (Rees valuations, (a) at `n = 1`), §12.2 (a) (existence for ideals in no
+minimal prime), §12.7 (divisorial valuations with respect to a Noetherian domain; (a): essentially of
+finite type over a locally analytically unramified ring).
 
 ### From TauCetiRoadmap.LocalUniformization
 
@@ -1276,7 +1365,7 @@ its subset `Val_K(X)′` of rings with a centre on `X`).
 - **BBT**: Oren Ben-Bassat and Michael Temkin, *Berkovich spaces and tubular descent*, Advances in
   Mathematics 234 (2013), 217–238; arXiv:1201.4227v3.
 - **dF**: Ana Belén de Felipe, *Topology of spaces of valuations and geometry of singularities*,
-  Transactions of the AMS (2019); arXiv:1711.03909v1, whose numbering is cited.
+  Transactions of the AMS 371 (2019), 3593–3626; arXiv:1711.03909v1, whose numbering is cited.
 - **BFJ08**: Sébastien Boucksom, Charles Favre and Mattias Jonsson, *Valuations and plurisubharmonic
   singularities*, Publications of the RIMS 44 (2008), 449–494; arXiv:math/0702487v2.
 - **JM**: Mattias Jonsson and Mircea Mustaţă, *Valuations and asymptotic invariants for sequences of
