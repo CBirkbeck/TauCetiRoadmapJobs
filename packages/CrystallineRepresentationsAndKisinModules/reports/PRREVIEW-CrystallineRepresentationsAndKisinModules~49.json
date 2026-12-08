@@ -1,0 +1,16 @@
+{
+ "review": {
+  "status": "accepted",
+  "reviewer": "independent-review-PRREVIEW-CrystallineRepresentationsAndKisinModules~49",
+  "head": "97abea898547528d673255603679c722c57ed178",
+  "pr": 4656,
+  "folder": "ShortGRH/CrystallineRepresentationsAndKisinModules",
+  "date": "2026-12-08",
+  "findings": 0,
+  "blocking": 0,
+  "corrections": 3,
+  "format_notes": 1,
+  "notes": "review of the change against main: 189 changed lines since 0898baf. Checked: every PadicPeriodRings citation of the README and Suggested.lean resolved against that roadmap at this head (sections 1.1, 1.2, 1.6, 1.9, 3.1-3.3, 4.3, 5.1-5.3, 5.5, 6.1-6.3, 7.1-7.4); PadicHodgeTheory 0.3 read; the rewritten bullet of 1.3 compared with PadicPeriodRings 5.2 and with Tau Ceti at the pin and at f98bd9c; of the seeded sample, the sections the change touches (1.4, 3.2, 3.5, 7.1), with Caruso2019 Theorem 4.3.6 read at its locator; record comparison (7 layers kept, no heading or item removed); adversarial table of 14 rows with computed values; dependency check 0 problems; Suggested.lean elaborates with no error or warning; all automatic checks passed. No finding; 3 small corrections (four misdirected section pointers, the owner of the lift of Q_p-bar to B_dR+ given two ways, library names not at the pin) and 1 format note. The human reviewers' decision on the new PadicPeriodRings numbering was applied.",
+  "text": "1fb4d63abd775aba"
+ }
+}
