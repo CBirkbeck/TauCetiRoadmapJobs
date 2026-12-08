@@ -1,0 +1,16 @@
+{
+ "review": {
+  "status": "accepted",
+  "reviewer": "independent-review-PRREVIEW-PolynomialDecompositionAndRittTheory~1",
+  "head": "5df75f537456e741260169e73f038678ca5cea31",
+  "pr": 4775,
+  "folder": "PolynomialDecompositionAndRittTheory",
+  "date": "2026-12-08",
+  "findings": 0,
+  "blocking": 0,
+  "corrections": 2,
+  "format_notes": 1,
+  "notes": "Full review. Seeded sample (15 sections) and every other statement instantiated at degenerate cases and recomputed (Pell brute force over F3, F5, F7; rigidity over F7, F11; Dickson formula and factorization; right components over F7; subgroups with a full cycle in S4-S7; Ritt counterexamples); adversarial table in the report. No source locator checked against a text: the five cited books are not legally readable (listed under Not verifiable and for the human reviewers). Library and cross-roadmap citations resolved at the pins and on main. Automatic checks all passed; dependency check 0 problems; Suggested.lean elaborates with 41 sorry warnings only; one-tactic probe closes none of the 41 admitted statements.",
+  "text": "3b324270be1cce30"
+ }
+}
