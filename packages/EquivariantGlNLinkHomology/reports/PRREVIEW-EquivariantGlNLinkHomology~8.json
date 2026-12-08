@@ -1,0 +1,16 @@
+{
+ "review": {
+  "status": "needs_changes",
+  "reviewer": "independent-review-PRREVIEW-EquivariantGlNLinkHomology~8",
+  "head": "376a4d19b45850c6830cf8405907a3168d4a8cdd",
+  "pr": 3924,
+  "folder": "EquivariantGlNLinkHomology",
+  "date": "2026-12-08",
+  "findings": 1,
+  "blocking": 1,
+  "corrections": 2,
+  "format_notes": 3,
+  "notes": "Full review. The previous review's five small corrections are repaired; its two format notes and its question stand. One finding (P1): the quantum shifts q^(k-x) written out in section 2.2 are not invariant under the first Reidemeister move (positive curl gives q^(2-2N); Hopf link at N=2 lands in (0,-4),(0,-2),(2,0),(2,2) against the Check of 2.4), and the quantum shifts of the new section 3.3 inherit the sign; the source's display (3-2) carries the same misprint. Seeded sample (1.1, 1.2, 1.4, 2.1, 2.2, 2.3, 3.1, 3.3, 4.1, 5.2, 5.3, 5.4, 6.2, 6.3, 7.2) read against the arXiv texts of Ehrig-Tubbenhauer-Wedrich, Queffelec-Rose, Rose-Wedrich, Lewark-Lobb (2016, 2019), Wu (2009, 2011), Liu et al., Krasner, Gornik, Lewark, Rasmussen. Automatic checks all passed; dependency check 0 problems; Suggested.lean elaborates with two sorry warnings; one-tactic probes close neither sorried theorem; no change outside the folder.",
+  "text": "b699ce682ec2cd60"
+ }
+}
