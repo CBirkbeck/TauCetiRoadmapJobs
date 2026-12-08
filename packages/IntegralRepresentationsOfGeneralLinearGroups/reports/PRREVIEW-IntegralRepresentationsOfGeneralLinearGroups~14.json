@@ -1,0 +1,16 @@
+{
+ "review": {
+  "status": "accepted",
+  "reviewer": "independent-review-PRREVIEW-IntegralRepresentationsOfGeneralLinearGroups~14",
+  "head": "73cfb5f846f8319caa3d4bbfc5aab4877a108dfd",
+  "pr": 3533,
+  "folder": "ShortGRH/IntegralRepresentationsOfGeneralLinearGroups",
+  "date": "2026-12-08",
+  "findings": 0,
+  "blocking": 0,
+  "corrections": 0,
+  "format_notes": 5,
+  "notes": "incremental re-review of 4 changed lines since 0773b4c: the two anchor lines before 1.1 and 1.2 repair the previous small correction (the links of ModularSchurWeyl on main resolve; no other fragment link exists on main or at an open head); no statement changed, adversarial rows computed for 1.2 (d), (f) and 1.1 (i), which the linked sections state. The quoted part of the pull request's title and description was read against the head and the merge base (the table row for 2.4, 4.4, 5.3; the sibling citations of 1.1 (i), 1.2 (d), (f), 2.2 (b), 2.4, 3.1, 3.4; the count of 25 roadmaps): no sentence contradicted; the part beyond the cut was not read. Automatic checks all passed; dependency check 0 problems; Suggested.lean elaborates with no output and declares nothing. Seeded sample: only 1.2 is adjacent to a changed line, its statements unchanged; sources of 1.1, 1.2 not readable. Five format notes carried from the previous review.",
+  "text": "4f4d76cf33ac5f88"
+ }
+}
