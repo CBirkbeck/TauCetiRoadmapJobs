@@ -1,0 +1,38 @@
+schema = "tauceti-roadmap-sources/v1"
+roadmap = "FusionExtensionsAndBrauerPicard"
+
+[[source]]
+id = "ENO"
+authors = "Pavel Etingof, Dmitri Nikshych, Victor Ostrik, with an appendix by Ehud Meir"
+title = "Fusion categories and homotopy theory"
+year = 2009
+arxiv = "0909.3140v2"
+locator_scheme = "theorem"
+locator = "Theorem 1.1"
+url = "https://arxiv.org/abs/0909.3140v2"
+fetched_from = "https://arxiv.org/pdf/0909.3140v2"
+fetched_at = "2026-12-08T07:33:12Z"
+sha256 = "42214a000c7be54843c51108f07cce44fd27d8b36be8f392d425decb22d86444"
+licence_class = "open-repository"
+status = "certified"
+accessed = "2026-12-08"
+version_note = "arXiv v2"
+cited_for = ["1.1"]
+
+[[source]]
+id = "DN"
+authors = "Alexei Davydov, Dmitri Nikshych"
+title = "The Picard crossed module of a braided tensor category"
+year = 2012
+arxiv = "1202.0061v1"
+locator_scheme = "theorem"
+locator = "Theorem 4.3"
+url = "https://arxiv.org/abs/1202.0061v1"
+fetched_from = "https://arxiv.org/pdf/1202.0061v1"
+fetched_at = "2026-12-08T07:35:05Z"
+sha256 = "9fd74be59320bd75065fa3301ea18409c16d270a413aaaca2eda1f5f9d2d0766"
+licence_class = "open-repository"
+status = "certified"
+accessed = "2026-12-08"
+version_note = "arXiv v1"
+cited_for = ["0.3"]

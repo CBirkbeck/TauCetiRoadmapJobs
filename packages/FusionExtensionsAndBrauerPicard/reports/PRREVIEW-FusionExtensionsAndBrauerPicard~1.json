@@ -1,0 +1,16 @@
+{
+ "review": {
+  "status": "needs_changes",
+  "reviewer": "independent-review-PRREVIEW-FusionExtensionsAndBrauerPicard~1",
+  "head": "7c0c74a8add478c0b2a55a49ca1ac8ec4ac8cb79",
+  "pr": 4753,
+  "folder": "FusionExtensionsAndBrauerPicard",
+  "date": "2026-12-08",
+  "findings": 4,
+  "blocking": 4,
+  "corrections": 7,
+  "format_notes": 2,
+  "notes": "Full review. All twelve sampled targets (0.1-4.2) checked against ENO arXiv:0909.3140v2 at their locators (19 locators) and Davydov-Nikshych arXiv:1202.0061v1 (2 locators); adversarial table with computed values for each. Supplier citations resolved at the open heads of TensorMoritaAndCentres, ConcreteFusionCategories, TensorGroupActionsAndEquivariantization, BraidedFusionAndModularData and on main for CohomologyOfGroups. Dependency check: one CYCLE with ConcreteFusionCategories (R01, P1). Supplier base field C versus general k (R02). ENO Theorem 5.2 stated without proof (R03). No Suggested.lean in the folder, so nothing was elaborated (R04); the automatic check on the folder's files is a real failure, none set aside. EGNO and the published numberings not read.",
+  "text": "330fc29a84f09a4e"
+ }
+}
