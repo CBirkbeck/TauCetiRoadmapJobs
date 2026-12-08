@@ -1,0 +1,16 @@
+{
+ "review": {
+  "status": "accepted",
+  "reviewer": "independent-review-PRREVIEW-PadicPeriodRings~37",
+  "head": "4c023280d07ae1a11285f1da05a9c3fe3230d20d",
+  "pr": 4656,
+  "folder": "PadicPeriodRings",
+  "date": "2026-12-08",
+  "findings": 0,
+  "blocking": 0,
+  "corrections": 1,
+  "format_notes": 0,
+  "notes": "incremental re-review of 5 changed lines since 4d010d0. Checked: the previous small correction and format note (both repaired); the added locator Colmez 2012 Lemma 1.3, pp. 111-112, against the text; the new Check of 3.1 (non-canonical ring lift of Q_p) computed and found true; the move of VectorBundlesAndIsocrystalsPartII 0.8 compared item by item with main (one secondary locator not carried: C01); the two READMEs changed outside the folder; pull request text against the head; dependency check 0 problems; Suggested.lean elaborates with 14 sorry warnings only, unchanged since 4d010d0. None of the seeded sample falls in the changed passages. One automatic process-word hit set aside as a false positive.",
+  "text": "244c53c99140acb7"
+ }
+}
