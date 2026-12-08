@@ -1,0 +1,16 @@
+{
+ "review": {
+  "status": "accepted",
+  "reviewer": "independent-review-PRREVIEW-ClassicalArithmeticCompletion~13",
+  "head": "dbb307908fdee0e395cb3ca43d68b82beb535dea",
+  "pr": 4811,
+  "folder": "ClassicalArithmeticCompletion",
+  "date": "2026-12-08",
+  "findings": 0,
+  "blocking": 0,
+  "corrections": 3,
+  "format_notes": 2,
+  "notes": "review of the change against main: 79 changed lines since 7d85c93; checked the four new units 2.82-2.85 statement by statement (identities, ranges and Check values recomputed exactly to n = 9, n = 4 by decide in Lean, real-rootedness by Sturm counts, the CLT probed against MeasureTheory.TendstoInDistribution at the pin); the seeded sample has no target in the changed or affected passages; the one new locator (Stanley EC1 Ex. 1.49-1.50) could not be read; new supplier MathematicalStatisticsAsymptotic 1.2 resolves on main; depcheck 0 problems; automatic checks: only the TeX-brace scan failed (format note); Suggested.lean unchanged, elaborates with 45 sorry warnings and nothing else; previous review's format note on 7.26 not repaired, carried as an untouched-text note",
+  "text": "b84675e18f4df600"
+ }
+}
