@@ -1,0 +1,26 @@
+{
+ "review": {
+  "status": "accepted",
+  "reviewer": "independent-review-PRREVIEW-SingularRicciFlows~4",
+  "head": "8c149ca7eb0d6fda56576f5fef86e6e692484fe3",
+  "pr": 4719,
+  "folder": "SingularRicciFlows",
+  "date": "2026-12-08",
+  "findings": 0,
+  "blocking": 0,
+  "corrections": 1,
+  "format_notes": 1,
+  "notes": "incremental re-review of 133 changed lines since 5353de1. Checked: the five remarks of the previous review (R01, R02, R03, C01, N01), all repaired; the new statement of 7.2 (uniform time of the first essential surgery) and the induction of 7.3 against Morgan-Tian Chapter 18 (Lemma 2.22, Proposition 15.12, Definitions 18.4 and 18.6, Claim 18.8, section 2.4, Proposition 18.9, Lemmas 18.10-18.11, Claim 18.12), with the comparison function, its zero t* and the topology of essential and trivial surgeries recomputed; Conventions 3 against Bamler-Kleiner 2022 section 5 and Bamler-Kleiner 2019 Lemma 3.32; the kappa_0 clause of 2.3 recomputed on round quotients; citations of GeometricTopology 8.2, 8.6 and Poincare3D 9.5 resolved on main. Seeded sample checked where it falls in the changed passages (1.2, 3.1, 4.4, 5.3). Automatic checks: one form hit (TeX syntax) set aside as a false positive inside a wrapped code span; dependency check 0 problems, no UPWARD or CYCLE; Suggested.lean unchanged and elaborates with sorry the only warnings; no change outside the folder; pull-request text agrees with the head. One small correction (connectedness in the induction of 7.3) and one format note (Needs line of 7.3 omits 1.5).",
+  "text": "5f3a7e159e8611b0",
+  "carried": {
+   "from": "8c149ca7eb0d6fda56576f5fef86e6e692484fe3",
+   "head": "63e7e4d66742ace8c87a34fc926f8b66a0c23429",
+   "findings": 1,
+   "lines": 14,
+   "folders": [
+    "SingularRicciFlows"
+   ],
+   "corrections": true
+  }
+ }
+}
