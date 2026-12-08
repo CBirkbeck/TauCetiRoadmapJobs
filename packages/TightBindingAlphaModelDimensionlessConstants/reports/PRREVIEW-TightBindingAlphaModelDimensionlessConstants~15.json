@@ -1,0 +1,16 @@
+{
+ "review": {
+  "status": "accepted",
+  "reviewer": "independent-review-PRREVIEW-TightBindingAlphaModelDimensionlessConstants~15",
+  "head": "8ffb4d2e1354a875196dc9197e740a6f4aa2f063",
+  "pr": 3912,
+  "folder": "TightBindingAlphaModelDimensionlessConstants",
+  "date": "2026-12-08",
+  "findings": 0,
+  "blocking": 0,
+  "corrections": 0,
+  "format_notes": 0,
+  "notes": "incremental re-review of 4 changed lines since 7c1eabb: the previous R01 (6.3 docstring lacked m ≠ 0), C01 (same omission in the description) and N01 (stray 'and' in the summary) are all repaired; the claim recomputed on eight instances (characteristic polynomial at ±m, with negative controls at m = 0 and t = 0); seeded sample falls in the change at 6.3 only; dependency check 0 problems, no UPWARD or CYCLE; Suggested.lean elaborates with 36 sorry warnings and nothing else, no set_option; no change outside the folder; one automatic check set aside as a false positive (a physlib name in a source line); Kogut-Susskind 1975 not readable; scope and licence questions left for the human reviewers.",
+  "text": "e31359cb7511bcf9"
+ }
+}
