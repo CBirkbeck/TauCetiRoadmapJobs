@@ -1,0 +1,16 @@
+{
+ "review": {
+  "status": "accepted",
+  "reviewer": "independent-review-PRREVIEW-VectorBundlesAndIsocrystalsPartII~8",
+  "head": "4c023280d07ae1a11285f1da05a9c3fe3230d20d",
+  "pr": 4656,
+  "folder": "VectorBundlesAndIsocrystalsPartII",
+  "date": "2026-12-08",
+  "findings": 0,
+  "blocking": 0,
+  "corrections": 1,
+  "format_notes": 1,
+  "notes": "incremental re-review of 2 changed lines since 4d010d0. Checked: the changed sentence of 0.8 (notation only); the previous R01 against the human reviewers' decision on 0.8, by reading PadicPeriodRings 3.1 at this head against 0.8 at the merge base (lift with existence, uniqueness, equivariance; density; five Checks all present; base field equal; CN25 Proposition 2.13(ii) locator absent from 3.1, small correction); citations of the lift and density in the changed roadmaps; CN25 Proposition 2.13 and Colmez12 hypotheses in the source texts; sample target 0.8; pull request text; automatic checks all passed; dependency check 0 problems; Suggested.lean elaborates with sorry warnings only. Acceptance conditional on declared gap G-HOM.",
+  "text": "244c53c99140acb7"
+ }
+}
