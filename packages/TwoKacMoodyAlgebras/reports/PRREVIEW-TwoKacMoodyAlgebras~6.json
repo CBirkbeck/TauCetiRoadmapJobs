@@ -1,0 +1,26 @@
+{
+ "review": {
+  "status": "accepted",
+  "reviewer": "independent-review-PRREVIEW-TwoKacMoodyAlgebras~6",
+  "head": "4a3384ecb2c92f7a8b6a65896ba4c158dec1272c",
+  "pr": 4043,
+  "folder": "TwoKacMoodyAlgebras",
+  "date": "2026-12-08",
+  "findings": 0,
+  "blocking": 0,
+  "corrections": 1,
+  "format_notes": 2,
+  "notes": "incremental re-review of 25 changed lines since 924222e. Checked: the Convention and the (1, 1) Check added to 5.3 against EquivariantGlNLinkHomology §§2.2 and 3.3 at its open head (cochain degrees and quantum factor recomputed at (1, 1), (2, 1) and in general), Queffelec–Rose (2.42)–(2.43), (4.1)–(4.2), (4.5) and their shift convention, Liu–Mazel-Gee–Reutter–Stroppel–Wedrich Def. 2.2.3 and 2.2.7, Ehrig–Tubbenhauer–Wedrich Remark 3.8; the new supplier line and reference. The previous report had no finding; its format note on the Layer 4 dependency line is carried over. One small correction (the Liu et al. comparison holds for labels (1, 1) only and omits the signs). Automatic checks all passed; dependency check 0 problems, no UPWARD or CYCLE; Suggested.lean elaborates with the sorry warning only; nothing changed outside the folder; pull request text agrees with the head.",
+  "text": "ce9dee9ebf1d95e7",
+  "carried": {
+   "from": "4a3384ecb2c92f7a8b6a65896ba4c158dec1272c",
+   "head": "8b19e33762ff12e8fcc19d4f77a69e9d5ef27e04",
+   "findings": 1,
+   "lines": 5,
+   "folders": [
+    "TwoKacMoodyAlgebras"
+   ],
+   "corrections": true
+  }
+ }
+}
