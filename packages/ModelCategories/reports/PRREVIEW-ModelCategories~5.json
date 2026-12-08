@@ -1,0 +1,16 @@
+{
+ "review": {
+  "status": "needs_changes",
+  "reviewer": "independent-review-PRREVIEW-ModelCategories~5",
+  "head": "81bf7a9e20f6a00fb9b35389607f2dd350179a0e",
+  "pr": 4660,
+  "folder": "ModelCategoryTheory/ModelCategories",
+  "date": "2026-12-08",
+  "findings": 7,
+  "blocking": 7,
+  "corrections": 6,
+  "format_notes": 3,
+  "notes": "incremental re-review of 0 changed lines since 9c28f29. The folder is identical; the new commits change only Part AccessibleLimits (the base of the stack). Each of the seven previous findings was checked again at this head and at the pins (Tau Ceti 2fd255d, Mathlib 1b1ccf4): the three derived-functor composition lemmas and ModelCategory.under are absent (names searched, #check fails); no saturation statement for weak equivalences at the pins; counterexamples for the Quillen bifunctor definition, the parallel-map statement and the two false Checks recomputed; the scratch statement of the projective structure elaborates. None repaired. The nine section ids of Part AccessibleLimits this README cites were resolved against its revised head: all present with the same subjects. Suggested.lean elaborates with five sorry warnings only. Automatic checks: all pass except the dependency check, whose one cycle line is a false positive (a family name in a heading read as a citation); no UPWARD line. Seeded sample: no sampled section lies in a changed passage. Pull request text: one stale sentence about the family index (small correction). For a human: the relation to pull request #2269, which adds the same folder.",
+  "text": "de9b715c6b5b5f6d"
+ }
+}
