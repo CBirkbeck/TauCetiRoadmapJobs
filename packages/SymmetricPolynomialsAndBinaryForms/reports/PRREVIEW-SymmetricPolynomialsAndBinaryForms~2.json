@@ -1,0 +1,16 @@
+{
+ "review": {
+  "status": "accepted",
+  "reviewer": "independent-review-PRREVIEW-SymmetricPolynomialsAndBinaryForms~2",
+  "head": "90dd0e4d02954c44c311b5158b1ba2661e83a83f",
+  "pr": 4778,
+  "folder": "SymmetricPolynomialsAndBinaryForms",
+  "date": "2026-12-08",
+  "findings": 0,
+  "blocking": 0,
+  "corrections": 0,
+  "format_notes": 1,
+  "notes": "incremental re-review of 143 changed lines since 7b2c589. Checked: the four small corrections and the format note of the previous review (all repaired); the restated theorem of 3.2 on n = 0, 1, the zero ring, F_2, Z/4 and f = Delta^3, with the one-tactic probe (not closed); the new Checks of 3.1 and 3.4 recomputed at 2000 integer points with the negative control; the new Scope bullets against ReflectionInvariantTheory 2.1, 2.2, 2.4, 3.6 on main; the description against the head (counts, sources, Checks). Seeded sample: of its targets only 3.2 falls in the changed passages; its Prasolov locator could not be reopened this round (read in the previous review). Elaboration: 21 sorry warnings, no error. Automatic checks all passed; dependency check 0 problems, no UPWARD or CYCLE; nothing changed outside the folder. One question for the author on the wording of Prasolov's substitution.",
+  "text": "64ed35aef5b416ea"
+ }
+}
