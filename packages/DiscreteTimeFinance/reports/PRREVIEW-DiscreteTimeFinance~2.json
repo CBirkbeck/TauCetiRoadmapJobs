@@ -1,0 +1,16 @@
+{
+ "review": {
+  "status": "accepted",
+  "reviewer": "independent-review-PRREVIEW-DiscreteTimeFinance~2",
+  "head": "f9a8470a8eac1d94c67c1149aea96df3362feaf1",
+  "pr": 2876,
+  "folder": "DiscreteTimeFinance",
+  "date": "2026-12-08",
+  "findings": 0,
+  "blocking": 0,
+  "corrections": 0,
+  "format_notes": 0,
+  "notes": "incremental re-review of 138 changed lines since 918cdfb. The previous report had no finding; its small correction C01 (Summary's tree criterion) and format note N01 (addresses of the lecture notes) are repaired. Recomputed: the changed statement 4.3 under a != -1 (a = -2, b = 1, T = 3; a = -1; T = 0), the new convention on the markets of the Checks against every Check, the changed Checks of 1.3, 1.5, 2.1, 3.5, 4.2, 4.3, the remark of 2.3, the Tucker step of 3.5 against the pinned declaration, the remark of 5.2 on trivial F_0 with its counterexample, the sign in the scope paragraph. Sources: Kevei read from the author's page, 5 of 5 citation sites agree; Echenim-Guiol-Peltier read on arXiv, agrees; Cuchiero and Grasselli not readable legally (27 sites unchecked, left to the human reviewers). OptimalStopping and ConvexAnalysisAndDuality resolved on main; BinomialToBlackScholes and PortfolioTheory read for ownership, nothing shared. Automatic checks all passed; dependency check 0 problems; elaboration with sorry the only warning; one-tactic probe of the changed theorem does not close; pull request text agrees with the head.",
+  "text": "e5e8d5e0d2c99861"
+ }
+}
