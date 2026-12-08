@@ -1,0 +1,16 @@
+{
+ "review": {
+  "status": "accepted",
+  "reviewer": "independent-review-PRREVIEW-TightBindingAlphaModelDimensionlessConstants~7",
+  "head": "d3428161778300ac23e92c6d58a5282150511506",
+  "pr": 3912,
+  "folder": "TightBindingAlphaModelDimensionlessConstants",
+  "date": "2026-12-08",
+  "findings": 0,
+  "blocking": 0,
+  "corrections": 2,
+  "format_notes": 2,
+  "notes": "incremental re-review of 18 changed lines since 5cc5df0; the previous report had no finding and its 4 small corrections and 2 format notes are repaired; recomputed the new 3.1 clauses (prefactor = Var H/(t cos θ)^2 for the maximal-current state, junk values at d = 0, 1) and an instance of 4.1 and 4.2; read the 6 newly cited physlib declarations in 3 files and Mathlib's Matrix.IsHermitian.spectral_theorem at the pin; resolved GraphSpectra 2.6 and TightBindingAlphaModel 1.1; automatic checks all passed, dependency check 0 problems, Suggested.lean elaborates with 18 sorry warnings only; pull request text agrees with the head",
+  "text": "e7ccf2bf8a0aebb6"
+ }
+}
