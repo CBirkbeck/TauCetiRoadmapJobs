@@ -1,0 +1,16 @@
+{
+ "review": {
+  "status": "accepted",
+  "reviewer": "independent-review-PRREVIEW-WeightedResolutionCharacteristicZero~1",
+  "head": "4918aad9e5060a5201fa4a29601a3757c34d1bc4",
+  "pr": 4797,
+  "folder": "WeightedResolutionCharacteristicZero",
+  "date": "2026-12-08",
+  "findings": 0,
+  "blocking": 0,
+  "corrections": 2,
+  "format_notes": 0,
+  "notes": "Full review. Seeded sample of 15 targets (0.1, 0.2, 1.1, 1.2, 1.4, 1.6, 2.1, 2.2, 2.4, 3.2, 4.1, 5.2, 6.1, 6.3, 6.5) checked against the cached texts of ATW 2024, Quek 2022, Kollar 2007, Temkin 2023, ATW 2020, Wlodarczyk 2005 and Stacks 06A6: 88 locators, all correct; three source issues recorded. Adversarial pass recomputed every Check and the 5.1 drop chain. Automatic checks all passed; dependency check 0 problems; elaboration gives sorry warnings only; #check of all 12 declarations matches the README; one-tactic probes close nothing. Supplier citations to WeightedBlowUps (open head), ResolutionOfSingularitiesCharacteristicZero, SchemeAndStackFoundations, StackPointsAndResidualGerbes and VirtualFundamentalClass (main) resolved; the three declared gaps are precise and declared in plan and README. Two small corrections: WeightedBlowUpsPartII named as existing; Gamma_n with possibly infinite n.",
+  "text": "fd3b85518fac28e8"
+ }
+}
