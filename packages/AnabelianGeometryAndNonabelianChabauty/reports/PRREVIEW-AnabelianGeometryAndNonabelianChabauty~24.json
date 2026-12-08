@@ -1,0 +1,16 @@
+{
+ "review": {
+  "status": "accepted",
+  "reviewer": "independent-review-PRREVIEW-AnabelianGeometryAndNonabelianChabauty~24",
+  "head": "4e8b9f1c71a6da7df1d69f3839a111ec678bb86e",
+  "pr": 4656,
+  "folder": "AnabelianGeometryAndNonabelianChabauty",
+  "date": "2026-12-08",
+  "findings": 0,
+  "blocking": 0,
+  "corrections": 1,
+  "format_notes": 1,
+  "notes": "incremental re-review of 0 changed lines since dbc05b1. Checked: the title and description against the head (42 sections in 8 layers counted; correspondence table against this folder's 17 changed lines; the five changed Lean files are comment-only; merge base 0898baf); the 23 citations of PadicPeriodRings against the supplier's headings and its changes to sections 3.1, 5.1, 5.5 and 7.2 since dbc05b1; no citation of the lift or density theorem here; files changed against the base all in folders the pull request owns; dependency check 0 problems; automatic checks all passed; Suggested.lean elaborates with the sorry warning only. No seeded-sample target has a changed statement. One small correction (description states no order against #3027, which conflicts in this README by trial merge) and one format note in untouched text. Two decisions of the human reviewers applied.",
+  "text": "244c53c99140acb7"
+ }
+}
