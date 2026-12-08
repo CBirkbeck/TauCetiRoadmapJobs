@@ -1,0 +1,33 @@
+schema = "tauceti-roadmap-sources/v1"
+roadmap = "BraidedFusionAndModularData"
+
+[[source]]
+id = "DGNO"
+authors = "Vladimir Drinfeld, Shlomo Gelaki, Dmitri Nikshych, Victor Ostrik"
+title = "On braided fusion categories I"
+year = 2009
+arxiv = "0906.0620v3"
+locator_scheme = "theorem"
+locator = "Proposition 3.7"
+url = "https://arxiv.org/abs/0906.0620v3"
+fetched_from = "https://arxiv.org/pdf/0906.0620v3"
+fetched_at = "2026-12-08T18:53:33Z"
+sha256 = "ac52274d8a94fcd0f346a3ac7d0cff6e97aca14eec6ec0a7c0825722c69d0587"
+licence_class = "open-repository"
+status = "certified"
+accessed = "2026-12-08"
+version_note = "arXiv v3"
+cited_for = ["1.2"]
+
+[[source]]
+id = "EGNO"
+locator_scheme = "theorem"
+locator = "Theorem 8.16.1"
+url = "https://math.mit.edu/~etingof/egnobookfinal.pdf"
+fetched_from = "https://math.mit.edu/~etingof/egnobookfinal.pdf"
+fetched_at = "2026-12-08T18:53:57Z"
+sha256 = "a40d076197b666d8b3b231ac59748a95f9b311d49ce57f4024c0da8308796db3"
+licence_class = "author-page"
+status = "certified"
+accessed = "2026-12-08"
+cited_for = ["3.2"]
