@@ -1,0 +1,16 @@
+{
+ "review": {
+  "status": "accepted",
+  "reviewer": "independent-review-PRREVIEW-DivisibilityOfThetaDerivatives~20",
+  "head": "0773b4c86c5a100d70cb42873b2c55054b4365bc",
+  "pr": 3533,
+  "folder": "ShortGRH/DivisibilityOfThetaDerivatives",
+  "date": "2026-12-08",
+  "findings": 0,
+  "blocking": 0,
+  "corrections": 0,
+  "format_notes": 3,
+  "notes": "review of the change against main: 274 changed lines since c5393aa. Checked: every changed passage against the supplier sections it cites at this head (ThetaFunctionsAndUnitsOfCMLattices 1.4, 3.2, 3.6, 4.3, 6.4; IntegralRepresentationsOfGeneralLinearGroups 1.1, 1.2, 1.3; IdelicReciprocityCountsAndCyclotomicClassGroups 7.2); the numbers at a prime of 2.1, the Frobenius element of 1.2 (f) and the frame-operator readings of 2.5 and 4.1 recomputed; 9 library declarations opened at the pins; the README at the merge base compared layer by layer (no layer or item removed). The seeded sample falls in untouched text except 1.2, whose published locator could not be read; no source text is recorded. Automatic checks all pass; dependency check 0 problems; Suggested.lean elaborates with no message and has no declaration. Previous review had no finding; its two format notes are carried. The human reviewers' decision on the elliptic formal group was applied. The description as quoted is cut, so its later sections were not read.",
+  "text": "742c0f1df07aaf89"
+ }
+}
