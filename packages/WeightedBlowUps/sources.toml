@@ -16,7 +16,7 @@ licence_class = "operator-local"
 status = "certified"
 accessed = "2026-12-07"
 version_note = "published journal text (MSP, open access); the arXiv version 1906.07106v3 numbers its sections and statements differently and is not used"
-cited_for = ["Layer 1: stack-theoretic Proj over a smooth Deligne–Mumford stack (§3.1, opening of §3; étale descent, opening of §2)", "Layer 4: blow-up of an ideal and of a valuative Q-ideal, flat base change (§3.2, Definition 3.3.1, note after it)", "Layer 5: weighted regular parameters: filtration, charts, exceptional ideal, coarse space (§§3.4–3.5), root stacks (Lemma 3.4.1), toric model (§3.6), monomial valuation (Remark 2.4.2)", "Layer 7: Zariski–Riemann spaces and valuative Q-ideals (§2.1, Definition 2.2.1, §2.2), idealistic exponents (§2.3), centres (Definition 2.4.1, Definition 2.4.3, Lemma 2.4.4)"]
+cited_for = ["1.1, 1.3: stack-theoretic Proj and its agreement with Proj in degree one (§3.1)", "1.2: charts of the stack-theoretic Proj (§3.5)", "1.5, 4.7: base a Deligne–Mumford stack (opening of §2, opening of §3)", "4.1, 4.3, 4.4: blow-up of a Rees algebra and of an ideal, flat base change (Definition 3.3.1, §3.2, note after Definition 3.3.1)", "5.1, 5.2: Zariski–Riemann spaces, valuative Q-ideals, preimages (§2.1, Definition 2.2.1, §2.2)", "5.3, 5.4: idealistic exponents and their blow-ups (§2.3, Definition 3.3.1 (2))", "6.1–6.4: weighted regular parameters, charts, root stacks, coarse space, toric model (§§3.4–3.6, Lemma 3.4.1, Remark 2.4.2)", "6.5: centres, reduced centres, admissibility, preimages, centres on Deligne–Mumford stacks (Definition 2.4.1, Lemma 2.4.4, Definition 2.4.3)"]
 
 [[source]]
 id = "quek2022"
@@ -34,7 +34,7 @@ licence_class = "operator-local"
 status = "certified"
 accessed = "2026-12-07"
 version_note = "published text (open access). Published numbering is used: Definition 2.5, Definition 2.7, Lemma 2.8, Proposition 2.9, Corollary 2.11, Notation 2.12, §4.1 items (a)–(e), Lemmas 4.1–4.3, 4.6. arXiv v7 prints the same statements as Definition (2.5), …, §4.1 items (i)–(v), Lemma (4.1), …"
-cited_for = ["Layer 1: properties of the stack-theoretic Proj over a scheme or algebraic stack (§4.1 (a)–(e))", "Layer 3: Rees algebras (Definition 2.5 and the correspondence after it)", "Layer 4: blow-up along a Rees algebra (§4.2), along an idealistic exponent (§4.3)", "Layer 5: charts along weighted regular parameters (Lemma 4.1, text after Lemma 4.2, Lemma 4.3, Lemma 4.6 (i))", "Layer 7: valuative Q-ideals of Rees algebras, idealistic exponents, integral closure (§2.2, Definition 2.7, Lemma 2.8, Proposition 2.9, Corollary 2.11)"]
+cited_for = ["1.1, 1.4, 1.5: properties of the stack-theoretic Proj over a scheme or an algebraic stack (§4.1 (a)–(e))", "3.1: Rees algebras (Definition 2.5 and the correspondence after it)", "3.4: finiteness of the integral closure of a Rees algebra (Proposition 2.9)", "4.1, 4.7: blow-up along a Rees algebra (§4.2, §4.1 (c))", "5.3: valuative Q-ideals of Rees algebras, idealistic exponents, integral closure (§2.2, Definition 2.7, Lemma 2.8, Proposition 2.9, Corollary 2.11)", "5.4: blow-up along an idealistic exponent (§4.3)", "6.1–6.3: charts along weighted regular parameters (Lemma 4.1, text after Lemma 4.2, Lemma 4.3, Lemma 4.6 (i), Notation 2.12, §4.4)"]
 
 [[source]]
 id = "abramovich-quek2024"
@@ -51,7 +51,7 @@ licence_class = "operator-local"
 status = "certified"
 accessed = "2026-12-07"
 version_note = "published text (journal typesetting), standing hypothesis a base field of characteristic zero"
-cited_for = ["Layer 0: change of group for graded rings (Lemma A.1, with its proof in the appendix)", "Layers 3–4: monomial Rees algebras, extended presentation and charts (Remark 2.9, Definition 3.1, Lemma 3.2, Remark 3.3, Definition 3.4, §3.1.1, Remarks 3.5, 3.9–3.11)", "Layer 5: relation of weighted and multi-weighted blow-ups (Example 2.10)", "Layer 8: multi-weighted blow-ups of affine space (§§2.1–2.4: Definitions 2.1, 2.5, 2.13, 2.17, 2.18, Remarks 2.2–2.4, 2.6, 2.12, 2.19, §2.1.3, Example 2.11, §2.3.1, Proposition 2.14, §2.4.1)", "named only: Theorem 5.9 (a quotation of Bergh–Rydh)"]
+cited_for = ["0.4: change of group for graded rings (Lemma A.1, with its proof in the appendix)", "3.2, 3.3, 4.2, 4.5, 4.6: monomial Rees algebras, extended presentation, charts, coarse space (Definition 3.1, Remark 3.5, Definition 3.4, §3.1.1, Remark 3.11)", "6.4, 7.4: weighted blow-ups as multi-weighted blow-ups (Example 2.10)", "7.1–7.3: multi-weighted blow-ups of affine space (Definitions 2.1, 2.5, 2.13, 2.17, 2.18, Remarks 2.2–2.4, 2.6, 2.9, 2.12, 2.19, 2.21, §2.1.3, Examples 2.11, 2.20, §2.3.1, Proposition 2.14, §2.4.1)", "7.5: multi-weighted blow-ups along monomial Rees algebras (Definition 3.1, Lemma 3.2, Remarks 3.3, 3.9–3.11)"]
 
 [[source]]
 id = "abramovich-hassett2011"
@@ -68,7 +68,7 @@ licence_class = "operator-local"
 status = "certified"
 accessed = "2026-12-07"
 version_note = "book version, read in the copy on the second author's web page; its numbering of §1.5, §1.7, §§2.1–2.3 agrees with arXiv v1. The claims after Definition 2.1.1 and in §1.5 are stated without proof; the remark after Lemma 2.3.4 and Lemma 2.3.6 quote Abramovich–Olsson–Vistoli"
-cited_for = ["Layer 2: weighted projective stacks and schemes (Definition 2.1.1 and the text after it), weighted projective bundle stacks (Definition 2.1.2), their functor of points (Lemma 2.1.3)", "Layer 2: cyclotomic stacks (Definition 2.3.1, remark after Lemma 2.3.4, Lemma 2.3.6, §1.5)"]
+cited_for = ["2.1, 2.2: weighted projective stacks and schemes (Definition 2.1.1 and the text after it), weighted projective bundle stacks (Definition 2.1.2), their functor of points (Lemma 2.1.3)", "1.3: the coarse space of a weighted projective stack (text after Definition 2.1.1)", "2.3: cyclotomic stacks (Definition 2.3.1, Lemma 2.3.6, §1.5)"]
 
 [[source]]
 id = "brenner-schroer2003"
@@ -86,7 +86,7 @@ licence_class = "operator-local"
 status = "certified"
 accessed = "2026-12-07"
 version_note = "arXiv v3 (2007, posted after publication); the DOI resolves through the sources service to the same arXiv text; journal numbering not compared"
-cited_for = ["Layer 0: Noetherian graded rings (Lemma 2.4), periodic rings (§2, Lemma 2.1), homogeneous spectra of multigraded rings (Definition 2.2, the text after it, Proposition 2.5)"]
+cited_for = ["0.1: Noetherian multigraded rings (Lemma 2.4)", "0.2: gradings and diagonalizable actions (§2, opening paragraph)", "0.5: periodic rings and homogeneous spectra (Lemma 2.1, Definition 2.2 and the text around it, Lemma 2.7, Example 2.8, Proposition 2.5, §3 before Proposition 3.1, Propositions 3.1, 3.2)"]
 
 [[source]]
 id = "alper2013"
@@ -104,7 +104,7 @@ licence_class = "operator-local"
 status = "certified"
 accessed = "2026-12-07"
 version_note = "arXiv v3; the journal text is open on Numdam and is the version SchemeAndStackFoundations cites; check Definition 4.1 against it before citing a page"
-cited_for = ["Layer 8: good moduli spaces (Definition 4.1), the notion asked of SchemeAndStackFoundations §1.22a"]
+cited_for = ["0.3, 7.2: good moduli spaces (Definition 4.1) and their properties (Theorem 4.16 (i)–(iii)), proved directly for quotients by diagonalizable groups"]
 
 [[source]]
 id = "bergh2017"
@@ -121,7 +121,7 @@ licence_class = "operator-local"
 status = "certified"
 accessed = "2026-12-07"
 version_note = "arXiv v1, the only arXiv version (43 pages); the journal version (59 pages) was not opened and its numbering is not checked: cite as arXiv v1"
-cited_for = ["Layer 9: standard pairs, smooth stacky blow-up sequences, destackification (Definitions 2.1–2.3, §2.2, §2.5), functorial destackification (Theorem 1.2), divisorialification (Theorem 1.1)"]
+cited_for = ["named only: the subject of the destackification part (Definitions 2.1–2.3, Theorems 1.1, 1.2)"]
 
 [[source]]
 id = "olsson2016"
@@ -136,7 +136,7 @@ url = "https://doi.org/10.1090/coll/062"
 licence_class = "none"
 status = "uncertified"
 version_note = "paywalled book (the publisher's page answers HTTP 403); cited by its locator alone, as the source that Quek §4.1 and Abramovich–Temkin–Włodarczyk §3 name for the stack-theoretic Proj over an algebraic stack; no target rests on its text"
-cited_for = ["Layer 1: attribution: stack-theoretic Proj over an algebraic stack"]
+cited_for = ["1.1: attribution: stack-theoretic Proj over an algebraic stack"]
 
 [[source]]
 id = "wlodarczyk2023"
@@ -182,7 +182,7 @@ licence_class = "operator-local"
 status = "certified"
 accessed = "2026-12-07"
 version_note = "unpublished manuscript dated 2022-03-29 (sections 6 and 7 marked incomplete or missing), posted on the second author's KTH page"
-cited_for = ["Layer 1 (f) route: coarse space of the stack-theoretic Proj (Proposition 1.6.1 (iii))", "Layer 4 (f) route: extended presentation for every Rees algebra (Remark 3.2.4)", "named only: stack-theoretic Proj (§1), examples (§2), Rees algebras and weighted blow-ups (§3), weighted normal cones (§4), regular weighted centres (§5)"]
+cited_for = ["1.1 route: functor of points of the stack-theoretic Proj (Proposition 1.5.1)", "1.2, 1.3, 1.4 routes: finite diagonal, coarse space, functoriality (Proposition 1.6.1 (i), (iii), (vi))", "3.3, 4.2 route: extended presentation for every Rees algebra (Remark 3.2.4)", "named only: weighted normal cones and regular weighted centres (§§4–5)"]
 
 [[source]]
 id = "wlodarczyk2025-torus-actions"
@@ -212,4 +212,4 @@ url = "https://doi.org/10.1007/978-3-642-57916-5"
 licence_class = "none"
 status = "uncertified"
 version_note = "paywalled; cited by its locator without the text"
-cited_for = ["Layer 0: geometric quotients (definition used by Brenner–Schröer Lemma 2.1 and after Definition 2.2)"]
+cited_for = ["0.5: attribution: geometric quotients (Definition 0.6, Theorem 1.1, Amplification 1.3, as used by Brenner–Schröer, Lemma 2.1)"]
