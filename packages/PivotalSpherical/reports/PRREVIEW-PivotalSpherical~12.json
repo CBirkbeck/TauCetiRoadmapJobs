@@ -1,0 +1,16 @@
+{
+ "review": {
+  "status": "accepted",
+  "reviewer": "independent-review-PRREVIEW-PivotalSpherical~12",
+  "head": "4686573a460e8b4f85e891ccee5c950e160459b5",
+  "pr": 4745,
+  "folder": "PivotalSpherical",
+  "date": "2026-12-08",
+  "findings": 0,
+  "blocking": 0,
+  "corrections": 2,
+  "format_notes": 2,
+  "notes": "incremental re-review of 86 changed lines since 907cfd9: the previous R01 (unowned and circular inputs of 11.6) is repaired; 11.6 recomputed on Vec, Vec(C2), Vec(S3), Yang-Lee and Z(Vec(C2)) in characteristic 2; EGNO 6.2.1, 6.2.4, 7.16.5, 7.16.6 and ENO 5.4, 8.8, 8.12 read at their locators; pinned FrobeniusPerron declarations opened; Suggested.lean elaborates with 20 sorry warnings only, the new theorem is not closed by a one-tactic probe and its elaborated signature matches the README; dependency check 0 problems; automatic checks all passed; pull-request text read against the head (C02).",
+  "text": "0c3bee14a6c102bb"
+ }
+}
