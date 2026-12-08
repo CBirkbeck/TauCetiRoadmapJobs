@@ -1,0 +1,16 @@
+{
+ "review": {
+  "status": "accepted",
+  "reviewer": "independent-review-PRREVIEW-PositivstellensatzAndHilbertSeventeenth~2",
+  "head": "5835e6cd9e01a74f03361e683ed555a983e2c2ce",
+  "pr": 4776,
+  "folder": "PositivstellensatzAndHilbertSeventeenth",
+  "date": "2026-12-08",
+  "findings": 0,
+  "blocking": 0,
+  "corrections": 1,
+  "format_notes": 0,
+  "notes": "incremental re-review of 133 changed lines since c1d51b4. The previous report had no finding; its four small corrections and two format notes are repaired. Checked: the five new locators into Pfister-Scheiderer (arXiv:1009.3144v1) against the text; the newly named supplier MultivariateMomentProblemsAndPositivstellensatze (sections 1.1, 1.2, 3.2 and the copied definition) at its open head; the 10 + 4 + 1 split of the proved statements; the pull request text against the head. Dependency check: 0 problems. Elaboration: 26 sorry warnings, no error. Automatic checks all passed. The four books could not be read (for the human reviewers).",
+  "text": "7206cf825f4f370a"
+ }
+}
