@@ -1,0 +1,26 @@
+{
+ "review": {
+  "status": "accepted",
+  "reviewer": "independent-review-PRREVIEW-WeightedBlowUps~2",
+  "head": "64c83ffbc0d4b6c48f6fc7af826317f77e5cdbd7",
+  "pr": 4787,
+  "folder": "WeightedBlowUps",
+  "date": "2026-12-08",
+  "findings": 0,
+  "blocking": 0,
+  "corrections": 3,
+  "format_notes": 2,
+  "notes": "Full second review of an unchanged head. Sample: the 15 seeded targets (0.1, 0.2, 0.5, 1.1, 1.3, 2.1, 3.1, 3.3, 3.4, 4.1, 4.6, 4.7, 6.2, 7.3, 7.5) and about 70 locators read in 7 source texts; olsson2016, mumford-fogarty-kirwan1994 and wlodarczyk2023 are uncertified and not verifiable. Adversarial table of 27 rows with computed values; all five Suggested.lean statements true on the instances tried. 24 library declarations checked at the pins; about 60 cross-roadmap citations into 16 roadmaps resolved (13 on main, 3 at open heads). Automatic checks all passed; dependency check 0 problems; lake env lean gives five sorry warnings only; one-tactic probe closes none; one downstream specialisation elaborated. The three declared supplier gaps are precise and minimal; the acceptance is conditional on them. The previous review's three small corrections are unrepaired (same commit) and restated; two format notes; one question for the author; one item for the human reviewers (an unpublished manuscript among the sources).",
+  "text": "519c6c79594d6bd3",
+  "carried": {
+   "from": "64c83ffbc0d4b6c48f6fc7af826317f77e5cdbd7",
+   "head": "bb962864f1df24b525e18188b5fb657d0668873b",
+   "findings": 3,
+   "lines": 20,
+   "folders": [
+    "WeightedBlowUps"
+   ],
+   "corrections": true
+  }
+ }
+}
