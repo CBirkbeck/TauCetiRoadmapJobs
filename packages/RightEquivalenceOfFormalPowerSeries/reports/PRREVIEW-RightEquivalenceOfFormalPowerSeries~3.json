@@ -1,0 +1,16 @@
+{
+ "review": {
+  "status": "accepted",
+  "reviewer": "independent-review-PRREVIEW-RightEquivalenceOfFormalPowerSeries~3",
+  "head": "f078015df6826abbc27a879572c787cf033a8848",
+  "pr": 4675,
+  "folder": "RightEquivalenceOfFormalPowerSeries",
+  "date": "2026-12-08",
+  "findings": 0,
+  "blocking": 0,
+  "corrections": 4,
+  "format_notes": 1,
+  "notes": "Full re-review. Previous R01 and R02 repaired, C01-C06 and N01-N03 addressed. All 15 sampled targets recomputed (adversarial table); 16 source locators read in BGM and Greuel; 25 Mathlib and 8 Tau Ceti declarations opened at the pins; 4 citations into FormalLagrangeInversion resolved at its open head; (D1), (D2) rechecked exactly at 300 random integer points; Suggested.lean elaborates with 16 sorry warnings only; one-tactic probe closes nothing; dependency check 0 problems; automatic checks all passed. Not verified: PaperLib repository, the article Greuel cites for existence of the splitting.",
+  "text": "4f54c08442f90cfa"
+ }
+}
