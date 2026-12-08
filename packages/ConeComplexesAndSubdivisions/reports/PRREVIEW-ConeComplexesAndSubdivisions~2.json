@@ -1,0 +1,26 @@
+{
+ "review": {
+  "status": "accepted",
+  "reviewer": "independent-review-PRREVIEW-ConeComplexesAndSubdivisions~2",
+  "head": "23fc4cca08872fd1289d64cd79b3a4816a809b18",
+  "pr": 4702,
+  "folder": "ConeComplexesAndSubdivisions",
+  "date": "2026-12-08",
+  "findings": 0,
+  "blocking": 0,
+  "corrections": 3,
+  "format_notes": 1,
+  "notes": "Full review at the head the previous review read (no change in the folder): its three small corrections and one format note were rechecked and stand. Seeded sample of 15 targets (1.2, 1.3, 1.4, 2.1, 3.3, 4.2, 4.4, 5.2, 6.2, 7.2, 9.4, 10.1, 10.3, 11.1, 11.2): 58 source locators read at the text in 11 sources; kkms1973, fulton1993 and cls2011 are uncertified and not readable. Adversarial table of 31 rows with computed values; three downstream-use statements written out clause by clause, one elaborated in a scratch file. Automatic checks rerun: all passed; dependency check 0 problems; no change outside the folder. The three imported Tau Ceti modules were built, then Suggested.lean elaborated with only four sorry warnings; #check pass on all 20 declarations (no lost binder); the one-tactic probe closes none of the four sorried theorems. 17 cross-roadmap citations and 53 library names resolved at main, the open heads and the pins. For the human reviewers: an outside Lean project is reported to prove a KMW theorem for cone complexes.",
+  "text": "ed843083093454b0",
+  "carried": {
+   "from": "23fc4cca08872fd1289d64cd79b3a4816a809b18",
+   "head": "b098b63520e3311280ee246b25556621543e7a0a",
+   "findings": 3,
+   "lines": 7,
+   "folders": [
+    "ConeComplexesAndSubdivisions"
+   ],
+   "corrections": true
+  }
+ }
+}
