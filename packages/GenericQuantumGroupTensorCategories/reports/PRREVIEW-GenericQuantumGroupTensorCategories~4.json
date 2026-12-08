@@ -1,0 +1,16 @@
+{
+ "review": {
+  "status": "accepted",
+  "reviewer": "independent-review-PRREVIEW-GenericQuantumGroupTensorCategories~4",
+  "head": "919e04ccbfd2adc0efd368de5a91493a6cd5bc5c",
+  "pr": 4750,
+  "folder": "GenericQuantumGroupTensorCategories",
+  "date": "2026-12-08",
+  "findings": 0,
+  "blocking": 0,
+  "corrections": 2,
+  "format_notes": 2,
+  "notes": "Full review. Previous finding R01 and corrections C01-C04, notes N01-N03 checked one by one: all repaired. Sample: all six sections 0.1-2.2; 11 EGNO locators and 3 errata entries read at the text; Jantzen, Lusztig, Kassel not readable (References only). Supplier sections resolved at main and at the open heads of QuantumGroupsAtRootsOfUnity, NonsymmetricTannakaReconstruction, HopfBraidingAndDoubles. Adversarial table with computed values (A1 braiding eigenvalues t and -t^-3, twist t^3, balancing, torus, X=0, GL2, positive characteristic). Automatic checks all passed; dependency check 0 problems; Suggested.lean elaborates with no warning and declares nothing (no headline statable at the pins, each named in the docstring).",
+  "text": "99b4488a3cf3b2af"
+ }
+}
