@@ -1,0 +1,16 @@
+{
+ "review": {
+  "status": "needs_changes",
+  "reviewer": "independent-review-PRREVIEW-PadicHodgeTheory~15",
+  "head": "30a5c546d793ba81655a3f44b58ba127811e471b",
+  "pr": 4656,
+  "folder": "PadicHodgeTheory",
+  "date": "2026-12-08",
+  "findings": 2,
+  "blocking": 2,
+  "corrections": 1,
+  "format_notes": 1,
+  "notes": "review of the change against main: 62 changed lines since e13c39f. Checked: every changed passage of the README against PadicPeriodRings as renumbered at this head (30 repointed citations, all resolve); the new paragraphs of 0.4, 2.5, the Layer 3 introduction, 3.1, 3.3, 3.5 and the supplier contract, with computed instances; 28 Brinon-Conrad locators in changed or affected lines at their printed pages (seeded sample where it falls in 0.5, 2.5 and 3.3); merge base against head, no layer or item removed; title and description against the head, accurate for this folder; automatic checks all passed; depcheck 0 problems, no UPWARD or CYCLE; Suggested.lean unchanged and elaborates with sorry the only warning. Findings: R01 (P2) the relative localization in 2.5 inverts all nonzero periods, not equivalent to a basis period on a cover with a profinite factor; R02 (P2) the imported semistable-to-de Rham route in the supplier uses the tensor injectivity only this roadmap's 0.5 states. Fontaine-Ouyang not readable legally; its locators unchecked.",
+  "text": "f14bf25c9fa3d361"
+ }
+}
