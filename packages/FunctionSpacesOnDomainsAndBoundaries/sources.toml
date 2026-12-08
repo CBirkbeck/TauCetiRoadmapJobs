@@ -1,0 +1,79 @@
+schema = "tauceti-roadmap-sources/v1"
+roadmap = "FunctionSpacesOnDomainsAndBoundaries"
+
+[[source]]
+id = "DNPV2012"
+authors = "Eleonora Di Nezza, Giampiero Palatucci, Enrico Valdinoci"
+title = "Hitchhiker's guide to the fractional Sobolev spaces"
+year = 2011
+arxiv = "1104.4345v3"
+locator_scheme = "theorem"
+locator = "Theorem 5.4"
+url = "https://arxiv.org/abs/1104.4345v3"
+fetched_from = "https://arxiv.org/pdf/1104.4345v3"
+fetched_at = "2026-12-08T22:44:00Z"
+sha256 = "9c766906f32852c89caf6b9aec08fd3d6ef134bee939e3bd70046b1b20da5c32"
+licence_class = "open-repository"
+status = "certified"
+accessed = "2026-12-08"
+version_note = "arXiv v3"
+cited_for = ["1.2"]
+
+[[source]]
+id = "Jones1981"
+authors = "Peter W. Jones"
+title = "Quasiconformal mappings and extendability of functions in sobolev spaces"
+year = 1981
+venue = "Acta Mathematica 147"
+doi = "10.1007/BF02392869"
+locator_scheme = "theorem"
+locator = "Theorem 1"
+url = "https://projecteuclid.org/journals/acta-mathematica/volume-147/issue-none/Quasiconformal-mappings-and-extendability-of-functions-in-Sobolev-spaces/10.1007/BF02392869.full"
+fetched_from = "https://projecteuclid.org/journals/acta-mathematica/volume-147/issue-none/Quasiconformal-mappings-and-extendability-of-functions-in-Sobolev-spaces/10.1007/BF02392869.full"
+fetched_at = "2026-12-08T22:44:23Z"
+sha256 = "b17226ec43c82e0af6cb704dd2981a7eb5810105af958900ff3aa214e2daf809"
+licence_class = "open-repository"
+status = "certified"
+accessed = "2026-12-08"
+cited_for = ["10.2"]
+
+[[source]]
+id = "Gagliardo1957"
+locator_scheme = "theorem"
+locator = "Teorema 1.I"
+url = "http://www.numdam.org/item/RSMUP_1957__27__284_0/"
+fetched_from = "https://www.numdam.org/item/RSMUP_1957__27__284_0.pdf"
+fetched_at = "2026-12-08T22:44:06Z"
+sha256 = "ab222edb3e3ff388c766d2b1b53d43c68cdfc27f709977bc6b5461e117fc10b7"
+licence_class = "open-repository"
+status = "certified"
+accessed = "2026-12-08"
+cited_for = ["3.1"]
+
+[[source]]
+id = "JerisonKenig1995"
+authors = "D. Jerison, C.E. Kenig"
+title = "The Inhomogeneous Dirichlet Problem in Lipschitz Domains"
+year = 1995
+venue = "Journal of Functional Analysis 130"
+doi = "10.1006/jfan.1995.1067"
+locator_scheme = "theorem"
+locator = "Theorem 3.1"
+url = "https://doi.org/10.1006/jfan.1995.1067"
+licence_class = "none"
+status = "uncertified"
+version_note = "paywalled; cited by its locator without the text"
+cited_for = ["9.5"]
+
+[[source]]
+id = "McShane1934"
+locator_scheme = "theorem"
+locator = "Theorem 1"
+url = "https://projecteuclid.org/journals/bulletin-of-the-american-mathematical-society/volume-40/issue-12/Extension-of-range-of-functions/bams/1183497871.full"
+fetched_from = "https://projecteuclid.org/journals/bulletin-of-the-american-mathematical-society/volume-40/issue-12/Extension-of-range-of-functions/bams/1183497871.full"
+fetched_at = "2026-12-08T22:44:23Z"
+sha256 = "c7b15439bc56bf890a934e9f3f856dc98b0d231d8c7eac6a38cdb1af24c52770"
+licence_class = "open-repository"
+status = "certified"
+accessed = "2026-12-08"
+cited_for = ["3.3"]
