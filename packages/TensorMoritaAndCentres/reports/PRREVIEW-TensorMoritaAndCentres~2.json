@@ -1,0 +1,16 @@
+{
+ "review": {
+  "status": "needs_changes",
+  "reviewer": "independent-review-PRREVIEW-TensorMoritaAndCentres~2",
+  "head": "e65bb5a5cbeed48d704437681a4d390be7299f86",
+  "pr": 4743,
+  "folder": "TensorMoritaAndCentres",
+  "date": "2026-12-08",
+  "findings": 4,
+  "blocking": 4,
+  "corrections": 9,
+  "format_notes": 3,
+  "notes": "incremental re-review of 57 changed lines since 777960d. Checked: the rewritten 3.1 dimension passage and 3.3 against CSZ (arXiv 2501.06629v2, Thm 7.1, 6.16, Prop 6.12), OU (arXiv 2602.10519v2, section 5.5, Thm 5.13, Cor 5.14, Rem 5.15, Prop 5.6) and EGNO (Lemma 6.2.4, Prop 7.16.5, Thm 7.16.6, Cor 7.16.7, Prop 4.6.1, proof of Thm 8.12.3); the new supplier citation TensorFibreFunctorsAndReconstruction 0.1 at its open head, which cites this roadmap's 2.1 back (R02); previous R01 partly repaired, R02, R03 and C01-C06, N01-N02 not repaired; dependency check 0 problems; automatic checks: missing Suggested.lean (real, R04), so no elaboration or probe; description read against the head (C09).",
+  "text": "4922b41332ec522a"
+ }
+}
