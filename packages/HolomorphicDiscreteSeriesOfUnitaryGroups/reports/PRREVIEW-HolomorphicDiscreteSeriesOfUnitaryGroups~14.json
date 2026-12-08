@@ -1,0 +1,28 @@
+{
+ "review": {
+  "status": "accepted",
+  "reviewer": "independent-review-PRREVIEW-HolomorphicDiscreteSeriesOfUnitaryGroups~14",
+  "head": "73cfb5f846f8319caa3d4bbfc5aab4877a108dfd",
+  "pr": 3533,
+  "folder": "ShortGRH/HolomorphicDiscreteSeriesOfUnitaryGroups",
+  "date": "2026-12-08",
+  "findings": 0,
+  "blocking": 0,
+  "corrections": 1,
+  "format_notes": 3,
+  "notes": "incremental re-review of 0 changed lines since 0773b4c; this round read the pull request's title and description against the folder's change from main (table row for 4.1, the derivation list, the paragraph on 9.5 (b), the sentences of other roadmaps naming §2.3 and §4.1): none contradicted, one table row incomplete (C01). Adversarial rows computed for 9.5 (b) and the root cone of 4.1 (c). Seeded sample: falls in no changed passage. Automatic checks all passed; dependency check 0 problems; Suggested.lean elaborates with sorry as the only warning; ClassicalGroups §3.2 and AdelicUnitaryGroupsAndAlgebraicModularForms §1.1 resolved. The description after its cut was not available.",
+  "text": "4f4d76cf33ac5f88",
+  "carried": {
+   "from": "73cfb5f846f8319caa3d4bbfc5aab4877a108dfd",
+   "head": "73cfb5f846f8319caa3d4bbfc5aab4877a108dfd",
+   "findings": 1,
+   "lines": 0,
+   "folders": [],
+   "corrections": true
+  },
+  "rewrote": {
+   "from": "26ea2b6b3e89d200",
+   "to": "4f4d76cf33ac5f88"
+  }
+ }
+}
