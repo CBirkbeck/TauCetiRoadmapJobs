@@ -1,0 +1,16 @@
+{
+ "review": {
+  "status": "needs_changes",
+  "reviewer": "independent-review-PRREVIEW-MonoidalModelCategories~1",
+  "head": "3329780f7dfe6544d5b8263fe850c0bf09c56d79",
+  "pr": 4665,
+  "folder": "ModelCategoryTheory/MonoidalModelCategories",
+  "date": "2026-12-08",
+  "findings": 6,
+  "blocking": 6,
+  "corrections": 8,
+  "format_notes": 2,
+  "notes": "Full review. All 14 sampled sections checked; 38 source locators read in HTT, Higher Algebra, Schwede-Shipley (arXiv numbering), HKRS and Schwede-Shipley II; Hovey and Riehl not readable legally. Suggested.lean elaborates with sorry only; a Lean probe proves that the constant bifunctor satisfies IsLeftQuillenBifunctor, which refutes the file's theorem. Dependency check: three cycle lines set aside as false positives (family-level name, superseded older pull request); no upward edge. One cited Tau Ceti file is missing at the pin.",
+  "text": "a18ed650a7de0b4a"
+ }
+}
