@@ -1,0 +1,39 @@
+schema = "tauceti-roadmap-sources/v1"
+roadmap = "DoubleAffineHeckeAlgebras"
+
+[[source]]
+id = "RamYip2008"
+authors = "Arun Ram, Martha Yip"
+title = "A combinatorial formula for Macdonald polynomials"
+year = 2008
+arxiv = "0803.1146v1"
+locator_scheme = "theorem"
+locator = "Theorem 3.1"
+url = "https://arxiv.org/abs/0803.1146v1"
+fetched_from = "https://arxiv.org/pdf/0803.1146v1"
+fetched_at = "2026-12-08T22:09:33Z"
+sha256 = "09866cb5926a041fc73c0b7b6fb7dc347abd99847ce16776887111309ce7c228"
+licence_class = "open-repository"
+status = "certified"
+accessed = "2026-12-08"
+version_note = "arXiv v1"
+cited_for = ["3.3"]
+
+[[source]]
+id = "Sahi1999"
+authors = "Siddhartha Sahi"
+title = "Nonsymmetric Koornwinder polynomials and duality"
+year = 1997
+venue = "Ann. of Math. (2) 150 (1999), no. 1, 267-282"
+arxiv = "q-alg/9710032v2"
+locator_scheme = "page"
+locator = "pp. 267-268"
+url = "https://arxiv.org/abs/q-alg/9710032v2"
+fetched_from = "https://arxiv.org/pdf/q-alg/9710032v2"
+fetched_at = "2026-12-08T22:09:37Z"
+sha256 = "8d5899a614ecd0f1e3a5552983ad7b332b661435adb5bbdeba093d34f09a349e"
+licence_class = "open-repository"
+status = "certified"
+accessed = "2026-12-08"
+version_note = "arXiv v2"
+cited_for = ["Koornwinder comparison boundary"]

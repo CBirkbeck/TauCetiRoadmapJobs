@@ -1,0 +1,16 @@
+{
+ "review": {
+  "status": "needs_changes",
+  "reviewer": "independent-review-PRREVIEW-DoubleAffineHeckeAlgebras~3",
+  "head": "2b9aaceebe2f7fa8c1e26512658687cdf1ae3d9a",
+  "pr": 4805,
+  "folder": "DoubleAffineHeckeAlgebras",
+  "date": "2026-12-08",
+  "findings": 3,
+  "blocking": 3,
+  "corrections": 6,
+  "format_notes": 4,
+  "notes": "Full review. Sample: 1.1, 1.2, 2.1, 2.2, 3.1, 3.2, 3.3; source locators read for 3.3 (Ram-Yip Thm 2.2, 3.1, 3.4) and the Koornwinder paragraph (Sahi pp. 267-268, section 3); Macdonald 1995, Macdonald 2003 and Yip's thesis not readable legally, so the locators of 1.1-3.2 are unverified and their mathematics was checked by exact computation in the polynomial representation for N<=4 (Y commutation, eigenvalues and order of E_a, D_N^r comparison, anti-duality relations, evaluation symmetry, principal evaluation, Pieri). Suggested.lean elaborates with two sorry warnings only; one-tactic probe and #check on all four declarations done. Dependency check: 0 problems. Automatic checks: all passed except the TeX-syntax scan (format note); none set aside. Findings: R01 undefined scalar product and unstated recurrences in 2.1; R02 alcove-walk formula unstated and source hypothesis excludes Z^N; R03 wording follows Sahi's introduction.",
+  "text": "990d5605526bb279"
+ }
+}
