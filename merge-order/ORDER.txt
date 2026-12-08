@@ -458,6 +458,7 @@ EquivariantKhovanovHomology
 SkeinLasagnaModules
 ConeComplexesAndSubdivisions
 ToroidalEmbeddings
+ToroidalSemistableReduction
 NormalizedLinksAndModelFunctions
 WeightedBlowUps
 WeightedResolutionCharacteristicZero
