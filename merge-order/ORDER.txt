@@ -459,4 +459,5 @@ SkeinLasagnaModules
 ConeComplexesAndSubdivisions
 NormalizedLinksAndModelFunctions
 WeightedBlowUps
+WeightedResolutionCharacteristicZero
 ToricWeakFactorization
