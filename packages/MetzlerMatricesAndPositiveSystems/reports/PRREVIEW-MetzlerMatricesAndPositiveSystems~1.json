@@ -1,0 +1,16 @@
+{
+ "review": {
+  "status": "accepted",
+  "reviewer": "independent-review-PRREVIEW-MetzlerMatricesAndPositiveSystems~1",
+  "head": "74df76e10b5e69b067c0ec3d2c341bf2fe42f06a",
+  "pr": 4784,
+  "folder": "MetzlerMatricesAndPositiveSystems",
+  "date": "2026-12-08",
+  "findings": 0,
+  "blocking": 0,
+  "corrections": 3,
+  "format_notes": 3,
+  "notes": "Full review. All 13 sampled targets recomputed by hand on degenerate and 2x2 instances (adversarial table in the report); every route re-derived. Source locators: Rantzer (Propositions 1 and 2, proof of Theorem 3, proof of Theorem 4, section VI) and Angeli-Sontag (Theorem 1, section 3.1 conditions (4) and (6), Proposition 3.3, Corollary 3.4) read and confirmed; Bullo's book, which carries 12 of the 17 locators, could not be read legally (the author's page links the PDF only through a file-sharing link) and its locators are listed as not verifiable and flagged to the human reviewers. Suggested.lean elaborates with sorry as the only warning (12); the one-tactic probe closes none of the 12 theorems; 36 cited Mathlib and Tau Ceti declarations opened at the pins; supplier sections of ContinuousTimeMarkovChains, LinearSystemsAndControl, RegularSplittingsAndMMatrices (main) and ReducibleNonnegativeMatrices (open, new roadmap) resolved; dependency check: 0 problems; the worker's automatic checks all passed. Four PaperLib credits spot-checked at the cited commit.",
+  "text": "fda994cd46c0ffa0"
+ }
+}
