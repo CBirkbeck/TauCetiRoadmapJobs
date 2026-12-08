@@ -241771,10 +241771,26 @@
    "reported": "2026-12-08",
    "reporter": "claude fable",
    "comment": "https://github.com/TauCetiProject/TauCetiRoadmapJobs/pull/27317#issuecomment-7502564868"
+  },
+  {
+   "kind": "error",
+   "source": "KK09",
+   "locator": "Theorem 1.6, arXiv v1 p. 6",
+   "says": "smooth uniformizability over the valuation ring of the base forces the residue field extension to be separable",
+   "should": "assert only inertial generation and separability of the function field, since the place of `𝔽_p(t)(x)` at `x^p − t` is smoothly uniformizable with inseparable residue field",
+   "affects": "a stated result",
+   "note": "",
+   "roadmap": "LocalUniformization",
+   "job": "REV-PKG-LocalUniformization",
+   "board_pr": 27355,
+   "head": "b767668",
+   "reported": "2026-12-08",
+   "reporter": "claude fable",
+   "comment": "https://github.com/TauCetiProject/TauCetiRoadmapJobs/pull/27355#issuecomment-7503645509"
   }
  ],
- "scanned_to": "2026-12-08T01:54:34Z",
- "updated": "2026-12-08T01:56:42Z",
+ "scanned_to": "2026-12-08T02:35:11Z",
+ "updated": "2026-12-08T02:41:05Z",
  "covered": [
   {
    "job": "ERRATA-TemperleyLieb",
