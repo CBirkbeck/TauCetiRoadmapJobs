@@ -17,7 +17,7 @@ The headline theorems are these.
   every extension of discrete valuation rings R → R′ whose ramification index is divisible by e, a
   projective toroidal blow-up of the fine saturated base change `X ×^fs_R R′` is Zariski locally étale
   over a model `R′[T_0, …, T_n]/(T_0 ⋯ T_r − ϖ)`, isomorphically over `U ⊗_K K′`.
-- *Residue characteristic zero.* If moreover R has residue characteristic 0 and X is integral,
+- *Residue characteristic zero.* If R is a discrete valuation ring of residue characteristic 0 and X is integral,
   separated, flat and of finite type over R with smooth generic fibre, then after `R′ = R[π^{1/e′}]`
   for every multiple e′ of some e ≥ 1, a projective modification of `X ⊗_R R′`, isomorphic over the
   generic fibre, has strictly semistable connected components. Over an algebraically closed field of
@@ -142,7 +142,9 @@ choose `f ∈ P` with `u(f) = 0` and `u′(f)` large for the other rays (the fac
   flat.
 - `ℕ² → ℕ⁴`, `e₁ ↦ e₁ + e₂`, `e₂ ↦ e₃ + e₄` (`t₁ = x₁x₂`, `t₂ = x₃x₄`) is integral; the log diagonal
   `ℕ² → ℕ`, `(a, b) ↦ a + b`, sends the ray `ℝ≥0` onto the diagonal of `ℝ²_{≥0}`, not a face, and is not
-  integral (CR.5:log-algebra.2, *Exact morphisms*, Checks).
+  integral: the one ray of ℕ is positive on both `t_1` and `t_2`, so (ii) fails; equivalently, the map is local and
+  not exact (CR.5:log-algebra.2, *Exact morphisms*, Checks), and an integral local map is exact (*Integral
+  morphisms*).
 
 ### 0.2 The lattice criterion for reduced fibres
 
@@ -729,10 +731,17 @@ Prove:
   Stacks, Tag 00R4, hence étale.
 - *Characterization* (T. Saito, after Definition 1.6, whose list of conditions omits the reducedness of `X_s`;
   that condition is added here, Checks). If κ is perfect, (X, U) is an étale (resp. Zariski)
-  semistable pair exactly when X is regular and flat over R, `X_K` is smooth, `X_s` is reduced, and `X ∖ U` is
-  a normal crossings (resp. strict normal crossings) divisor whose horizontal part is a relative normal
-  crossings divisor of `X_K` over K. Route: the chart lemma, regular schemes of finite type over a perfect
-  field being smooth (SchemeAndStackFoundations §4.13, *regularLocus_eq_smoothLocus*).
+  semistable pair exactly when `U ⊆ X_K`, X is regular and flat over R, `X_K` is smooth, `X_s` is reduced, and
+  `X ∖ U` is a normal crossings (resp. strict normal crossings) divisor whose horizontal part is a relative
+  normal crossings divisor of `X_K` over K. Route (étale locally in the étale case, where the boundary becomes
+  strict): at a point x of `X_s`, `X_s ⊆ X ∖ U` is a reduced divisor, so `π = u·T_0 ⋯ T_r` with `T_0, …, T_r` the
+  local equations of its components through x; the intersection of all components of `X ∖ U` through x is cut out
+  by part of a regular system of parameters, so it is regular, and it lies in `X_s`, hence is smooth over κ,
+  regular schemes of finite type over a perfect field being smooth (SchemeAndStackFoundations §4.13,
+  *regularLocus_eq_smoothLocus*); the chart lemma applies. At a point of `X_K` the chart is the one with
+  `r = 0` (`T_0 = π`, target `R[T_1, …, T_n]`, containing `A^n_K` as an open subscheme): the local equations of
+  the horizontal components through x and étale coordinates of their stratum, which is smooth over K, give a
+  morphism to `A^n_K` from a neighbourhood inside `X_K`, étale at x by the argument of the chart lemma over K.
 
 **Checks.**
 
@@ -740,6 +749,11 @@ Prove:
   3 and the dimension 2); `x² − π` is not, although `R[x]/(x² − π)` is regular with smooth generic fibre (K of
   characteristic ≠ 2): its special fibre is not reduced, so reducedness of `X_s` cannot be dropped from the
   characterization.
+- The condition `U ⊆ X_K` cannot be dropped from the characterization: `X = U = Spec R`, and `X = A¹_R` with
+  `U = X ∖ V(T)`, are regular and flat with smooth generic fibre and reduced special fibre, and `X ∖ U` is empty,
+  resp. the horizontal section `V(T)`, a strict normal crossings divisor whose horizontal part is a relative
+  normal crossings divisor of `X_K`; neither is a semistable pair, since a chart makes `π = T_0 ⋯ T_r` invertible
+  on U while here U contains points of `X_s`.
 - Perfectness is needed: for κ = 𝔽_p(t) inside R and `X = Spec R[x, y]/(y(x^p − t) − π)`, X is regular and flat,
   `X_K` is an open subscheme of `A¹_K`, `X_s` is reduced with strict normal crossings support, but its
   component `x^p = t` is not smooth over κ, so X is not an étale semistable model.
@@ -796,8 +810,12 @@ Route. A chart `ℕ → ℕ^{m+1}`, `1 ↦ (1, …, 1, 0, …, 0)`, has free cok
 criterion, with Zariski charts. Conversely, by 4.2 and ToroidalEmbeddings §6.1, X is regular with strict normal
 crossings boundary and `π = u·T_0 ⋯ T_r` at x; the stratum of x is smooth over κ, being smooth over the closed
 orbit `Spec κ[P^×]` of a chart with `P^×` torsion free (AdicCoefficientsAndComparisonsPartII §4.5 with G = 1),
-so the chart lemma of 5.1 gives a Zariski chart. AdicCoefficientsAndComparisonsPartII §4.8 (ii) is the étale
-local form of every log smooth regular pair over a trait and is compared, not used.
+so the chart lemma of 5.1 gives a Zariski chart. At a point of `X_K` the chart is the one with `r = 0` (`T_0 = π`,
+target `R[T_1, …, T_n]`): `(X_K, U)` is log smooth over K with trivial log structure, so `X_K` is smooth over K
+with relative strict normal crossings boundary (AdicCoefficientsAndComparisonsPartII §4.8 (i)), and the
+local equations of the boundary components through the point with étale coordinates of their stratum give a
+Zariski chart to `A^n_K`, as in the characterization of 5.1. AdicCoefficientsAndComparisonsPartII §4.8 (ii) is the
+étale local form of every log smooth regular pair over a trait and is compared, not used.
 
 **Checks.**
 
@@ -871,8 +889,8 @@ toroidal scheme log étale over X; the fine saturated base change of that blow-u
 - `x²y = π`: `ℓ = 2a + b`, `c₀ = 2`, the quadrant is regular in `ℤ × 2ℤ` with both primitive generators at height 2;
   for `e(R′/R) = 2` the normalized base change is the plane with `x w = ϖ` (`w = ϖ/x`, `y = w²`), already
   semistable.
-- `e(R′/R) = 1`, for instance the completion: the base change is the ordinary one and W can be taken to be X
-  when X is semistable.
+- `e(R′/R) = 1`, for instance the completion: the base change is the ordinary one and W can be taken to be
+  `X ×_R R′` when X is semistable, a uniformizer π of R being one of R′.
 
 ### 6.2 Residue characteristic zero
 
@@ -1036,8 +1054,9 @@ Route. Each boundary component E is normal (ToroidalEmbeddings §3.1) and, Σ_B 
 Cartier (ToroidalEmbeddings §3.3, boundary Cartier divisors). As in 7.1, take an ample M with every `m_E M − m_E E` very
 ample and, for each E, general members `H_{E,1}, …, H_{E,n}`, `n = dim B`, of `|m_E M − m_E E|`, transverse to every
 stratum of (B, U_B) and to the previously chosen divisors (SchemeAndStackFoundations §4.13 on each stratum;
-Abramovich–Karu, Lemma 7.3), so that the `H_{E,j}` for fixed E have no common point on E. Let `B_{E,j}` be the
-normalization of B in `k(B)(φ_{E,j}^{1/m_E})`, `div φ_{E,j} = m_E E + H_{E,j} − m_E M`, and B′ the normalization of their
+Abramovich–Karu, Lemma 7.3), so that the `H_{E,j}` for fixed E have no common point on E. On each connected component
+of B (B is normal, so its connected components are disjoint and integral, and `k(B)` below is the function field of
+the component), let `B_{E,j}` be the normalization of B in `k(B)(φ_{E,j}^{1/m_E})`, `div φ_{E,j} = m_E E + H_{E,j} − m_E M`, and B′ the normalization of their
 fibre product (the covering package of the proof of Abramovich–Karu, Proposition 5.9, which their proof of
 Proposition 7.1 uses). Étale locally at a point b, with roots of units adjoined, B is the toric chart of its cell σ
 times a smooth factor on which the `H_{E,j}` through b are coordinate hyperplanes. For each E through b some

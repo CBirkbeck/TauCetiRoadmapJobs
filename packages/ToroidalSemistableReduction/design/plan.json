@@ -27,7 +27,7 @@
           "tests": [
             {"name": "xy_eq_t", "kind": "computation", "statement": "N -> N^2, 1 |-> (1,1) is integral; every homomorphism from N is integral."},
             {"name": "blowup_chart", "kind": "non-example", "statement": "theta(e1) = (1,0), theta(e2) = (1,1): the ray (1,0)^* is positive on both, theta is not integral, and xv is a zero divisor modulo x in k[x,v]."},
-            {"name": "log_diagonal", "kind": "non-example", "statement": "N^2 -> N, (a,b) |-> a+b sends R>=0 onto the diagonal of R^2_{>=0}, not a face; not integral."}
+            {"name": "log_diagonal", "kind": "non-example", "statement": "N^2 -> N, (a,b) |-> a+b sends R>=0 onto the diagonal of R^2_{>=0}, not a face; not integral (the one ray is positive on t_1 and t_2; equivalently local and not exact)."}
           ]
         },
         {
@@ -298,10 +298,11 @@
           "api": [
             {"name": "consequences", "role": "structure", "statement": "X regular and flat, U in X_K, X_K smooth, X_s reduced, X \\ U strict normal crossings (Zariski) or normal crossings (etale), horizontal part relative nc over K."},
             {"name": "chart_lemma", "role": "constructor", "statement": "X regular flat lft, x in X_s, regular divisors D_0..D_m through x with local equations part of an r.s.p., pi = u T_0...T_r, stratum smooth over kappa at x: after T_0 -> uT_0 and etale coordinates T_{m+1}..T_n of the stratum, V -> R[T]/(T_0...T_r - pi) is etale at x (unramified, equal dimension, Stacks Tag 00R4)."},
-            {"name": "characterization_perfect", "role": "characterization", "statement": "kappa perfect: semistable pair iff X regular flat, X_K smooth, X_s reduced, X \\ U (strict) normal crossings with horizontal part relative nc over K."}
+            {"name": "characterization_perfect", "role": "characterization", "statement": "kappa perfect: semistable pair iff U in X_K, X regular flat, X_K smooth, X_s reduced, X \\ U (strict) normal crossings with horizontal part relative nc over K (at points of X_s the chart lemma; at points of X_K the chart with r = 0, target R[T_1..T_n])."}
           ],
           "tests": [
             {"name": "three_models", "kind": "computation", "statement": "xy - pi is a semistable model; xy - pi^2 is not (embedding dimension 3); x^2 - pi is not (non-reduced special fibre though regular)."},
+            {"name": "U_in_generic_fibre", "kind": "non-example", "statement": "X = U = Spec R, and X = A^1_R with U = X \\ V(T), satisfy every other condition of the characterization but are not semistable pairs: charts make pi invertible on U."},
             {"name": "perfectness", "kind": "non-example", "statement": "kappa = F_p(t), X = Spec R[x,y]/(y(x^p - t) - pi): regular, flat, X_K smooth, X_s reduced snc support, component x^p = t not smooth over kappa."},
             {"name": "not_integral_not_separated", "kind": "degenerate", "statement": "A disjoint union and the line with doubled origin over R are Zariski semistable models."}
           ]
@@ -365,7 +366,7 @@
           "tests": [
             {"name": "running_witness", "kind": "computation", "statement": "e = 1; for e(R'/R) = 2, W is the blow-up of the singular point of xy = w^2."},
             {"name": "x2y", "kind": "computation", "statement": "x^2 y = pi: c0 = 2, quadrant regular in Z x 2Z; for e = 2 the normalized base change xw = w' is semistable."},
-            {"name": "unramified", "kind": "degenerate", "statement": "e(R'/R) = 1 (completion): the base change is the ordinary one."}
+            {"name": "unramified", "kind": "degenerate", "statement": "e(R'/R) = 1 (completion): the base change is the ordinary one, and W = X x_R R' when X is semistable."}
           ]
         },
         {
