@@ -1,0 +1,16 @@
+{
+ "review": {
+  "status": "accepted",
+  "reviewer": "independent-review-PRREVIEW-DimensionalStability3Plus1~14",
+  "head": "42ad187f1b364dd66d53650bc4d151ea80d4caa3",
+  "pr": 3910,
+  "folder": "DimensionalStability3Plus1",
+  "date": "2026-12-08",
+  "findings": 0,
+  "blocking": 0,
+  "corrections": 0,
+  "format_notes": 1,
+  "notes": "incremental re-review of 16 changed lines since d332e5a: the previous report's C01-C04 and N01-N02 are all repaired; the restored sharp-constant derivation of 3.4 recomputed (supplier Hardy 1.1 at p=1, s=0, n=3, constant 1/2, extremal e^(-kr/2)) and the supplier's hypothesis case read at its open head; Real.sin_lt, Real.sinc_zero, Real.continuous_sinc opened at the pin; seeded sample checked where it falls in the changed passages (1.1-1.3, 2.2, 3.3, 3.4, 4.2), Ehrenfest locators as read in the previous review; automatic checks all passed; depcheck 0 problems; Suggested.lean elaborates with sorry as the only warning; title and description agree with the head; no change outside the folder.",
+  "text": "83b603d0c9553b51"
+ }
+}
