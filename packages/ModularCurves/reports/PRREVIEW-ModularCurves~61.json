@@ -1,0 +1,33 @@
+{
+ "review": {
+  "status": "accepted",
+  "reviewer": "independent-review-PRREVIEW-ModularCurves~61",
+  "head": "3b31ce5026063e18951bfcee1f3f3e01d91d15d2",
+  "pr": 4687,
+  "folder": "ModularCurves",
+  "date": "2026-12-08",
+  "findings": 0,
+  "blocking": 0,
+  "corrections": 1,
+  "format_notes": 0,
+  "notes": "incremental re-review of 0 changed lines since 608f067. Checked: the pull request's title and description against the head (the ModularCurves bullet agrees; the closing paragraph on #4186, #4189, #4349 is out of date, one small correction: all eight open pull requests changing this roadmap carry this head's README and merge cleanly); the two changed citations of §0.10 in FiniteFlatGroupsAndIntegralPadicHodgeTheory and the 22 sibling citing lines of §0.10; previous C01 and C02 repaired, C03 deferred (D01 stands). Seeded sample falls in no changed passage. Automatic checks all pass; depcheck 0 problems; Suggested.lean elaborates, 32 sorry warnings only, no set_option.",
+  "deferred": [
+   {
+    "id": "D01",
+    "severity": "",
+    "title": "C03: in `TauCetiRoadmap/SmallRamificationAndAbelianVarietyBaseCases/README.md` (line 150 on `main`), the row \"`ModularCurves`, Layers 0B–0C\" cites \"representable fppf quotients and exactness\", which a",
+    "where": "SmallRamificationAndAbelianVarietyBaseCases README, supplier-table row citing ModularCurves Layers 0B–0C",
+    "raised": "PRREVIEW-ModularCurves~60"
+   }
+  ],
+  "text": "e903a79603fc8237",
+  "carried": {
+   "from": "3b31ce5026063e18951bfcee1f3f3e01d91d15d2",
+   "head": "3b31ce5026063e18951bfcee1f3f3e01d91d15d2",
+   "findings": 1,
+   "lines": 0,
+   "folders": [],
+   "corrections": true
+  }
+ }
+}
