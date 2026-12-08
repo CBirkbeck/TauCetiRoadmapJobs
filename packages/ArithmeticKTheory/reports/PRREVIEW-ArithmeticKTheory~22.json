@@ -1,0 +1,16 @@
+{
+ "review": {
+  "status": "accepted",
+  "reviewer": "independent-review-PRREVIEW-ArithmeticKTheory~22",
+  "head": "dbb307908fdee0e395cb3ca43d68b82beb535dea",
+  "pr": 4811,
+  "folder": "ArithmeticKTheory",
+  "date": "2026-12-08",
+  "findings": 0,
+  "blocking": 0,
+  "corrections": 1,
+  "format_notes": 1,
+  "notes": "review of the change against main: 23 changed lines since 7d85c93. Checked: the replacement of gap:number-ring-witt-signature by GeometryOfNumbersAndQuadraticArithmetic §6.12 (added by this pull request), clause by clause against §6.12.1 at this head; the Calmès et al. locator (Corollary 2.3.16, p. 47; proof p. 48) against the text; supply direction (GoN earlier in the merge order, both on main, no cycle; depcheck 0 problems); no other open pull request defines or drops GoN §6.12; object ownership search on main and open heads; elaboration of the unchanged Suggested.lean (sorry warnings only) and #check of all six declarations. The fifteen seeded targets lie in untouched, unaffected text and were not re-read. Automatic checks: all passed (only the bare import Mathlib note). Remarks: one small correction and one format note, both on untouched text. Board note: design/plan.json still lists the closed gap at §6.11.",
+  "text": "624034684ab05899"
+ }
+}
