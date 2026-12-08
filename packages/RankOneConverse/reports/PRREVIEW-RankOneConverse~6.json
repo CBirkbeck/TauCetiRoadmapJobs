@@ -1,0 +1,16 @@
+{
+ "review": {
+  "status": "accepted",
+  "reviewer": "independent-review-PRREVIEW-RankOneConverse~6",
+  "head": "b0ef9fd57006b8c2b89ba418cb6a63677016b91c",
+  "pr": 3403,
+  "folder": "RankOneConverse",
+  "date": "2026-12-08",
+  "findings": 0,
+  "blocking": 0,
+  "corrections": 2,
+  "format_notes": 0,
+  "notes": "review of the change against main: 10 changed lines since ee5214c. Checked: SelmerIwasawaCohomology §2.12b at this head clause by clause against the withdrawn gap quadratic-abelian-sha and against the routes of 3.1, 4.3, 6.2 and 5.3; sample targets 3.1, 4.3, 6.2 against skinner-2020 (5 locators); README at merge base vs head (no layer or item removed); depcheck 0 problems; all automatic checks passed; Suggested.lean elaborates with two sorry warnings only. The previous review had no findings. C01: three untouched lines and the supplier list still name the removed quadratic contract instead of §2.12b. C02: description omits the revision of RankOneConverse and its dependency sentence is stale. Operator note: the board's plan still declares gap quadratic-abelian-sha, which the README no longer states.",
+  "text": "e36b94be06d93612"
+ }
+}
