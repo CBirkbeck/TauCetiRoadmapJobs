@@ -67,3 +67,29 @@ licence_class = "open-repository"
 status = "certified"
 accessed = "2026-12-08"
 cited_for = ["3.1"]
+
+[[source]]
+id = "Colmez94"
+locator_scheme = "theorem"
+locator = "Theorem 1(iii)"
+url = "https://www.numdam.org/item/AST_1994__223__103_0/"
+fetched_from = "https://www.numdam.org/item/AST_1994__223__103_0.pdf"
+fetched_at = "2026-12-08T19:25:05Z"
+sha256 = "ff7413f4235a375a8f4a1483e47b3b895b6083e63bf08b1784a1de3e39210f64"
+licence_class = "open-repository"
+status = "certified"
+accessed = "2026-12-08"
+cited_for = ["3.1"]
+
+[[source]]
+id = "Colmez12"
+locator_scheme = "theorem"
+locator = "Proposition 3.6; Theorem 3.1(iii)"
+url = "https://www.numdam.org/item/RSMUP_2012__128__109_0/"
+fetched_from = "https://www.numdam.org/item/RSMUP_2012__128__109_0.pdf"
+fetched_at = "2026-12-08T19:27:02Z"
+sha256 = "8220b19474d1f4e4a02e4914019cb501c60d220525cfc4175de99377f87e3f6e"
+licence_class = "open-repository"
+status = "certified"
+accessed = "2026-12-08"
+cited_for = ["3.1"]
