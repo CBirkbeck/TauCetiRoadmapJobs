@@ -1,0 +1,241 @@
+schema = "tauceti-roadmap-sources/v1"
+roadmap = "ToroidalSemistableReduction"
+
+[[source]]
+id = "abramovich-karu2000"
+authors = "Dan Abramovich, Kalle Karu"
+title = "Weak semistable reduction in characteristic 0"
+year = 2000
+venue = "Invent. Math. 139 (2000), 241-273"
+arxiv = "alg-geom/9707012v1"
+locator_scheme = "theorem"
+locator = "§0.3, Definition 0.1, Theorem 0.3, Definition 0.4, §0.10, Theorem 2.1, Lemma 4.1, Proposition 4.4 with its proof, Proposition 5.1, Lemmas 5.2, 5.3, 5.6, 5.8, Proposition 5.9, Proposition 6.5, Proposition 7.1, Definitions 8.1-8.3, Conjecture 8.4, Proposition 8.5 with its proof"
+url = "https://arxiv.org/abs/alg-geom/9707012v1"
+fetched_at = "2026-12-08T08:11:49Z"
+sha256 = "d8ea2413d02d52091b06aab4581f42628a3678f082c20784c204961ffbbed8d3"
+licence_class = "operator-local"
+status = "certified"
+accessed = "2026-12-08"
+version_note = "read as arXiv:alg-geom/9707012v1, a preliminary version; numbering of that version, the published numbering not checked (the published text is paywalled); Casalaina-Martin and Illusie-Temkin cite the published Theorem 0.3, Definition 1.3 and an item 4.6 that v1 does not have"
+cited_for = ["S2", "S3", "S5", "S6", "Scope (Conjectures 0.2 and 8.4, named only)"]
+
+[[source]]
+id = "karu2000"
+authors = "Kalle Karu"
+title = "Semistable reduction in characteristic zero for families of surfaces and threefolds"
+year = 2000
+venue = "Discrete Comput. Geom. 23 (2000), 111-120"
+doi = "10.1007/s004549910006"
+arxiv = "alg-geom/9711020"
+locator_scheme = "theorem"
+locator = "Theorem 1.1, Conjecture 1.3, §1.1, Definition 1.4, Conjecture 1.5 and the paragraphs after it, Theorem 1.6 (printed pp. 111-114)"
+url = "https://personal.math.ubc.ca/~karu/papers/semist23.pdf"
+fetched_from = "https://personal.math.ubc.ca/~karu/papers/semist23.pdf"
+fetched_at = "2026-12-08T08:11:56Z"
+sha256 = "216dc6f6ca899f1d3c72acd105a4a715c075c0cd6c991d81ed5a55c2200cc854"
+licence_class = "author-page"
+status = "certified"
+accessed = "2026-12-08"
+version_note = "published text from the author page; the arXiv version alg-geom/9711020 numbers the definition and the combinatorial conjecture 1.3 and 1.4"
+cited_for = ["S2", "S4", "S6"]
+
+[[source]]
+id = "kkms1973"
+authors = "G. Kempf, F. Knudsen, D. Mumford, B. Saint-Donat"
+title = "Toroidal Embeddings I"
+year = 1973
+venue = "Lecture Notes in Mathematics 339, Springer"
+doi = "10.1007/BFb0070318"
+locator_scheme = "page"
+locator = "the theorem on p. 53; Chapter II, pp. 98-108 (Lemma 1, p. 102; Lemma 2, p. 103; p. 107); Chapter III, Theorem 4.1, p. 161; Chapter IV §3"
+url = "https://doi.org/10.1007/BFb0070318"
+licence_class = "none"
+status = "uncertified"
+version_note = "paywalled; cited by its locator without the text, the locators being those printed by Casalaina-Martin (Theorem 3.1, Examples 3.2-3.4), Karu (Theorem 1.1), Abramovich-Rojas and Kollar-Nicaise-Xu (paragraph 16)"
+cited_for = ["S3", "S4"]
+
+[[source]]
+id = "casalaina-martin2013"
+authors = "Sebastian Casalaina-Martin"
+title = "A tour of stable reduction with applications"
+year = 2013
+venue = "A Celebration of Algebraic Geometry, Clay Math. Proc. 18, Amer. Math. Soc., 2013, 65-117"
+arxiv = "1207.1048v3"
+locator_scheme = "theorem"
+locator = "Theorem 3.1 (printed p. 78), Examples 3.2-3.4, Remark 3.5 and the sketch of proof of Theorem 3.1 (pp. 78-80), Theorem 9.1 (printed p. 106) and the paragraphs after it"
+url = "https://www.claymath.org/library/proceedings/cmip018c.pdf"
+fetched_at = "2026-12-08T08:12:33Z"
+sha256 = "c019fddc17137e46149d03feef3d29a73b1f33aa51a902e5fe5db359b609f44e"
+licence_class = "operator-local"
+status = "certified"
+accessed = "2026-12-08"
+version_note = "published text: the Clay Mathematics Institute's open copy of the whole volume, operator-local copy; printed page numbers are those of the volume"
+cited_for = ["S3", "S4", "S5"]
+
+[[source]]
+id = "kawamata1981"
+authors = "Yujiro Kawamata"
+title = "Characterization of abelian varieties"
+year = 1981
+venue = "Compositio Math. 43 (1981), 253-276"
+locator_scheme = "theorem"
+locator = "§0 (standing hypothesis: over the complex numbers), Theorem 17 (printed p. 262)"
+url = "https://www.numdam.org/item/CM_1981__43_2_253_0.pdf"
+fetched_at = "2026-12-08T08:12:34Z"
+sha256 = "2239d4496505c21443b775c8472e77693363c175c3bf3a85ce3eb1169967de38"
+licence_class = "operator-local"
+status = "certified"
+accessed = "2026-12-08"
+version_note = "published text (Numdam), operator-local copy"
+cited_for = ["S3"]
+
+[[source]]
+id = "saito2004"
+authors = "Takeshi Saito"
+title = "Log smooth extension of a family of curves and semi-stable reduction"
+year = 2004
+venue = "J. Algebraic Geom. 13 (2004), 287-321"
+locator_scheme = "theorem"
+locator = "§1.2, Definition 1.6, Lemma 1.7, Theorem 1.8; §2.1, Lemma 2.1; §2.2, Definition 2.2, Lemmas 2.3-2.5; §2.3, Lemmas 2.6-2.8, Theorem 2.9"
+url = "https://www.ms.u-tokyo.ac.jp/preprint/pdf/2001-27.pdf"
+fetched_at = "2026-12-08T08:12:35Z"
+sha256 = "3509222cb54cbd32e85eeea3cffe54d3940e0ee116a15322def8b2810174e0fa"
+licence_class = "operator-local"
+status = "certified"
+accessed = "2026-12-08"
+version_note = "read as the preprint UTMS 2001-27 (University of Tokyo, 2001), operator-local copy; numbering of the preprint, the published numbering not checked (the published text was not opened)"
+cited_for = ["S1", "S3", "S4"]
+
+[[source]]
+id = "illusie-temkin2014-x"
+authors = "Luc Illusie, Michael Temkin"
+title = "Gabber's modification theorem (log smooth case)"
+year = 2014
+venue = "Astérisque 363-364 (2014), 167-212, Exposé X"
+arxiv = "1207.3648"
+locator_scheme = "theorem"
+locator = "§3.3.3, Remark 3.3.4, Theorem 3.4, §3.6.1, Remark 3.6.2, Propositions 3.6.4 and 3.6.5, Remark 3.6.6, Theorem 3.7 with its proof, Theorem 3.9, Theorem 3.10, Remark 3.10.1, Erratum"
+url = "https://www.numdam.org/item/AST_2014__363-364__167_0.pdf"
+fetched_at = "2026-12-08T08:12:38Z"
+sha256 = "d83e8f2c0b3149ec3e92596ef6d0c2760ef9321943b41116f01cc5662edfb41a"
+licence_class = "operator-local"
+status = "certified"
+accessed = "2026-12-08"
+version_note = "published text (Numdam), operator-local copy; Proposition 3.6.5 differs from the arXiv version of the volume (the published text adds a hypothesis)"
+cited_for = ["S2", "S5"]
+
+[[source]]
+id = "knx2018"
+authors = "János Kollár, Johannes Nicaise, Chenyang Xu"
+title = "Semi-stable extensions over 1-dimensional bases"
+year = 2018
+venue = "Acta Math. Sin. (Engl. Ser.) 34 (2018), 103-113"
+arxiv = "1510.02446v1"
+locator_scheme = "section"
+locator = "Notation 15, paragraph 16"
+url = "https://arxiv.org/abs/1510.02446v1"
+fetched_at = "2026-12-08T08:12:39Z"
+sha256 = "830bc2f0683f9741c4f1e2479ac1c7f74e75769b0e83925a00b955e4bae04441"
+licence_class = "operator-local"
+status = "certified"
+accessed = "2026-12-08"
+version_note = "read as arXiv:1510.02446v1, operator-local copy; numbering of that version, the published numbering not checked"
+cited_for = ["S4"]
+
+[[source]]
+id = "adk2013"
+authors = "Dan Abramovich, Jan Denef, Kalle Karu"
+title = "Weak toroidalization over non-closed fields"
+year = 2013
+venue = "Manuscripta Math. 142 (2013), 257-271"
+doi = "10.1007/s00229-013-0610-5"
+arxiv = "1010.6171"
+locator_scheme = "theorem"
+locator = "Theorem 1.1; §2.1 (divisors); §2.2 (toroidal embeddings)"
+fetched_at = "2026-12-08T08:12:40Z"
+sha256 = "510d30465dce9a23bf2f3058a672059c41070f8b1f67cec2a1866d3cd4a58692"
+licence_class = "operator-local"
+status = "certified"
+accessed = "2026-12-08"
+version_note = "published text (journal typesetting) from the page of K. Karu, one of the authors; operator-local copy"
+cited_for = ["S5"]
+
+[[source]]
+id = "abramovich2018icm"
+authors = "Dan Abramovich"
+title = "Resolution of singularities of complex algebraic varieties and their families"
+year = 2018
+venue = "Proc. Int. Cong. Math. 2018 (Rio de Janeiro), Vol. 2, 523-546"
+arxiv = "1711.09976"
+locator_scheme = "theorem"
+locator = "Theorems 5.2.2 and 5.3.2 and the paragraph after the latter"
+url = "https://arxiv.org/abs/1711.09976"
+fetched_at = "2026-12-08T08:12:41Z"
+sha256 = "7496e76d16ef2ecb54586539c0f3e33c7d860a74afaa44a36ddbc60671fc2b7e"
+licence_class = "operator-local"
+status = "certified"
+accessed = "2026-12-08"
+version_note = "read as the arXiv version, operator-local copy; used only to cross-check the published numbering of Abramovich-Karu (Theorems 0.3 and 2.1) and the status of the general conjecture"
+cited_for = ["Sources (numbering cross-check)"]
+
+[[source]]
+id = "abramovich-rojas1998"
+authors = "Dan Abramovich, J. Maurice Rojas"
+title = "Extending triangulations and semistable reduction"
+year = 1998
+arxiv = "math/9804058v1"
+locator_scheme = "theorem"
+locator = "Theorem 0.6"
+url = "https://arxiv.org/abs/math/9804058v1"
+fetched_at = "2026-12-08T08:12:01Z"
+sha256 = "b06f68b29e458411e495a05ef488481b5cdb3c5d7c08c24511b045a12bf46002"
+licence_class = "operator-local"
+status = "certified"
+accessed = "2026-12-08"
+version_note = "preprint, arXiv v1 only; no published version found; named only, not a target"
+cited_for = ["Scope (named only, not a target)"]
+
+[[source]]
+id = "alt2019"
+authors = "Karim Adiprasito, Gaku Liu, Michael Temkin"
+title = "Semistable reduction in characteristic 0"
+year = 2019
+arxiv = "1810.03131v2"
+locator_scheme = "theorem"
+locator = "Theorems 2.7, 4.5, 4.7"
+url = "https://arxiv.org/abs/1810.03131v2"
+fetched_at = "2026-12-08T08:12:05Z"
+sha256 = "09ac6958cc75d7fb2223a17b3109831da2ff5c8cc8a4df51e4fa577cea578700"
+licence_class = "operator-local"
+status = "certified"
+accessed = "2026-12-08"
+version_note = "preprint, arXiv v2; no journal record found; named only, not a target"
+cited_for = ["Scope (named only, not a target)"]
+
+[[source]]
+id = "tsuji2019"
+authors = "Takeshi Tsuji"
+title = "Saturated morphisms of logarithmic schemes"
+year = 2019
+venue = "Tunis. J. Math. 1 (2019), 185-220"
+doi = "10.2140/tunis.2019.1.185"
+locator_scheme = "section"
+locator = "II 2.13, II 3.5, II 4.2 (numbering of the 1997 preprint, as cited by Illusie-Temkin, Remark 3.6.2 and Proposition 3.6.4)"
+url = "https://doi.org/10.2140/tunis.2019.1.185"
+licence_class = "none"
+status = "uncertified"
+version_note = "not opened: the landing page is on a host in no licence class; cited only for attribution, the statements used being printed in Illusie-Temkin, Exposé X, §3.6"
+cited_for = ["S2 (attribution)"]
+
+[[source]]
+id = "yoshioka1995"
+authors = "H. Yoshioka"
+title = "Semistable reduction theorem for logarithmically smooth varieties"
+year = 1995
+venue = "Master's thesis, University of Tokyo, 1995"
+locator_scheme = "section"
+locator = "the case U = X_K of T. Saito, Theorem 1.8, as attributed there"
+licence_class = "none"
+status = "uncertified"
+version_note = "not opened; cited only for attribution, as T. Saito cites it after Theorem 1.8"
+cited_for = ["S4 (attribution)"]
