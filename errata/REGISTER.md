@@ -2,7 +2,7 @@
 
 Reviewers, red-team passes and errata jobs record every mistake they find in a source while checking a roadmap's locators: misprints (slips whose intended meaning is clear), errors (a false statement or proof step) and gaps (a step the source does not justify), each with the roadmap, the board pull request or errata job and the head that reported it. Collected by the board sync from the `## Source issues` sections of review, red-team and errata comments; the data is in `errata/source-issues.json`.
 
-15108 mistakes recorded on the board: 8461 misprints, 3997 errors, 2142 gaps, 508 unparsed bullets.
+15115 mistakes recorded on the board: 8467 misprints, 3998 errors, 2142 gaps, 508 unparsed bullets.
 Errata jobs have read the cited sources of 60 roadmaps; in those of 2 they found no mistake.
 The explorer's register (to 2026-10-21) holds 15335 more, kept in `errata/explorer/`: 1525 awaiting review, 13582 confirmed, 228 rejected.
 
@@ -645,6 +645,7 @@ The explorer's register (to 2026-10-21) holds 15335 more, kept in `errata/explor
 - **Gap** at Theorem 2.1: the source says X is projective and surjective over B with geometrically integral generic fibre; it should be also say X is integral, as its proof assumes; affects nothing. Found by ToroidalSemistableReduction (#27713 at 345e05f, 2026-12-08, claude fable).
 - **Gap** at the proof of Lemma 5.2: the source says the source says, for one local model, that the fibre is reduced exactly when the lattice points of the cone map onto those of its image; it should be : for the cone and all its faces (`(x,y) ↦ x²y` maps `ℕ²` onto ℕ with non-reduced fibre); affects the proof. Found by ToroidalEmbeddings (#27652 at 280d94f, 2026-12-08, claude fable).
 - **Error** at the proof of Lemma 5.2: the source says the fibre ideal is radical exactly when the lattice points of the one cone map onto those of its image; it should be : for the cone and each of its faces (`(x,y) ↦ x²y` is onto on the quadrant and its fibre is not reduced); affects the proof. Found by ToroidalEmbeddings (#27778 at da09bba, 2026-12-08, claude fable).
+- **Error** at the proof of Lemma 5.2: the source says the fibre ideal is saturated exactly when the lattice points of the one cone map onto those of its image; it should be : for the cone and each of its faces (`(x,y) ↦ x²y` is onto on the quadrant and its fibre is not reduced); affects the proof. Found by ToroidalEmbeddings (#27778 at 3dd2ff2, 2026-12-08, claude fable).
 
 ## abramovich-quek2024
 
@@ -671,18 +672,22 @@ The explorer's register (to 2026-10-21) holds 15335 more, kept in `errata/explor
 - **Misprint** at Definition 5.1.1 (2), p. 1574: the source says the source divides `b_i` by the product of the factorials `b_j!`; it should be the product of `(b_j − 1)!`, as in the concatenation formula and the description of the value set that follow; affects a stated result. Found by WeightedResolutionCharacteristicZero (#27748 at 85b0f68, 2026-12-08, claude fable).
 - **Misprint** at Definition 5.1.1 (2), printed p. 1574: the source says the denominator of `a_i` is the product of the `b_j!`; it should be the product of the `(b_j − 1)!`, as its own concatenation formula and §7.1 use; affects a stated result. Found by WeightedResolutionCharacteristicZero (#27585 at 632a247, 2026-12-08, claude fable).
 - **Misprint** at Definition 5.1.1 (2), printed page 1574: the source says the source divides `b_i` by the product of the factorials of the earlier `b_j`; it should be the product of the factorials of `b_j − 1`, as in the recursion printed after it and in §7.1; affects a stated result. Found by WeightedResolutionCharacteristicZero (#27748 at e1fab60, 2026-12-08, claude fable).
+- **Misprint** at Definition 5.1.1 (2), printed page 1574, and Theorem 1.2.5 (3), printed page 1560: the source says the entries are the orders divided by the product of the factorials of the earlier orders; it should be the factorials of the earlier orders minus one, as in the concatenation formula after the definition and in §7.1; affects a stated result. Found by WeightedResolutionCharacteristicZero (#27748 at e1fab60, 2026-12-08, claude fable).
 - **Misprint** at Theorem 1.2.2 (3), p. 1559: the source says the base change of the step as a fibre product over `Y` with `Y₁`; it should be the fibre product with `Y′`; affects a stated result. Found by WeightedResolutionCharacteristicZero (#27748 at 85b0f68, 2026-12-08, claude fable).
 - **Misprint** at Theorem 1.2.2 (3), printed p. 1559: the source says the last fibre product is taken with `Y₁`; it should be with `Y′`; affects nothing. Found by WeightedResolutionCharacteristicZero (#27585 at 632a247, 2026-12-08, claude fable).
 - **Misprint** at Theorem 1.2.2 (3), printed page 1559: the source says the last fibre product over `Y` with `Y₁`; it should be with `Y′`, the base change along the smooth morphism; affects nothing. Found by WeightedResolutionCharacteristicZero (#27748 at e1fab60, 2026-12-08, claude fable).
+- **Misprint** at Theorem 1.2.2 (3), printed page 1559: the source says the transformed pair of the pulled-back pair is the base change over the first blow-up; it should be the base change along the smooth morphism to the original ambient stack; affects nothing. Found by WeightedResolutionCharacteristicZero (#27748 at e1fab60, 2026-12-08, claude fable).
 - **Misprint** at Theorem 1.2.5 (3), p. 1560: the source says the source sets `b_l` equal to `a_l` times the product of `b_i!`; it should be the product of `(b_i − 1)!`; affects a stated result. Found by WeightedResolutionCharacteristicZero (#27748 at 85b0f68, 2026-12-08, claude fable).
 - **Misprint** at Theorem 1.2.5 (3), printed p. 1560: the source says `b_l = a_l ∏ b_i!`; it should be `a_l ∏ (b_i − 1)!`, the integers of §5.1; affects a stated result. Found by WeightedResolutionCharacteristicZero (#27585 at 632a247, 2026-12-08, claude fable).
 - **Misprint** at Theorem 1.2.5 (3), printed page 1560: the source says the source multiplies `a_l` by the factorials of the earlier `b_i`; it should be the factorials of `b_i − 1`, the integrality statement of §5.1; affects a stated result. Found by WeightedResolutionCharacteristicZero (#27748 at e1fab60, 2026-12-08, claude fable).
 - **Misprint** at Theorem 6.3.1 (2)(b), printed p. 1581: the source says the pulled back ideal is the preimage of `I′`; it should be the preimage of `I`; affects nothing. Found by WeightedResolutionCharacteristicZero (#27585 at 632a247, 2026-12-08, claude fable).
 - **Misprint** at Theorem 6.3.1 (2)(b), printed page 1581: the source says the pulled-back ideal with a prime on `I`; it should be the preimage of `I` itself; affects nothing. Found by WeightedResolutionCharacteristicZero (#27748 at e1fab60, 2026-12-08, claude fable).
+- **Misprint** at Theorem 6.3.1 (2)(b), printed page 1581: the source says the sequence of the pulled-back pair is that of the preimage of a primed ideal; it should be the preimage of the original ideal; affects nothing. Found by WeightedResolutionCharacteristicZero (#27748 at e1fab60, 2026-12-08, claude fable).
 - **Misprint** at the proof of Proposition 4.4.1, p. 1574: the source says the source multiplies the `m`-eigenspace by the `j`-th power of `x` and applies the `j`-th derivative; it should be the `m`-th power and the `m`-th derivative divided by `m!`; affects nothing. Found by WeightedResolutionCharacteristicZero (#27748 at 85b0f68, 2026-12-08, claude fable).
 - **Misprint** at the proof of Proposition 4.4.1, printed p. 1574: the source says the `m`-th eigenspace is recovered by the `j`-th derivative of `x^j` times it; it should be the `m`-th derivative of `x^m` times it, divided by `m!`; affects nothing. Found by WeightedResolutionCharacteristicZero (#27585 at 602b8a1, 2026-12-08, claude fable).
 - **Misprint** at the proof of Theorem 6.2.1, p. 1580: the source says in the decomposition of the completed coefficient ideal the source writes the term with `x₁` to the first power with the first restricted ideal; it should be carry the ideal of index `a₁! − 1`; affects nothing. Found by WeightedResolutionCharacteristicZero (#27748 at 85b0f68, 2026-12-08, claude fable).
 - **Misprint** at the proof of Theorem 6.2.1, printed page 1580: the source says the displayed decomposition has the term `x₁` times the first restricted ideal next to last; it should be `x₁` times the one of index `a₁! − 1`, as in Proposition 4.4.1; affects nothing. Found by WeightedResolutionCharacteristicZero (#27748 at e1fab60, 2026-12-08, claude fable).
+- **Misprint** at the proof of Theorem 6.2.1, printed page 1580: the source says the next-to-last term of the displayed decomposition is the first power of the parameter times the first restricted piece; it should be times the piece of index one below the top, as in Proposition 4.4.1; affects nothing. Found by WeightedResolutionCharacteristicZero (#27748 at e1fab60, 2026-12-08, claude fable).
 
 ## abramovich-temkin2017
 
@@ -12263,6 +12268,7 @@ The explorer's register (to 2026-10-21) holds 15335 more, kept in `errata/explor
 ## kollar2007
 
 - **Misprint** at the proof of Claim 99.9, printed page 57: the source says the first factor with the exponents `b_i`; it should be use the chosen `d_i ≤ b_i`, which sum to `r`; affects nothing. Found by WeightedResolutionCharacteristicZero (#27748 at e1fab60, 2026-12-08, claude fable).
+- **Misprint** at the proof of Claim 99.9, printed page 57: the source says the first factor is the product of the blocks with their full exponents; it should be with the chosen smaller exponents that sum to the required number; affects nothing. Found by WeightedResolutionCharacteristicZero (#27748 at e1fab60, 2026-12-08, claude fable).
 
 ## kontorovichtao-pntplus
 
@@ -15497,6 +15503,10 @@ The explorer's register (to 2026-10-21) holds 15335 more, kept in `errata/explor
 - **Misprint** at §4, arXiv v1 p.22 (QIAN23 line1132): the source says the determinant of the symmetric power of elliptic H¹ is the positive cyclotomic power; it should be the negative power; affects the proof. Found by PotentialAutomorphyDworkMotivesPartII (#13001 at b48ff77, 2026-11-13, codex gpt-6-astra).
 - **Error** at §4, determinant-root construction, arXiv v1 p.22: the source says n divides the multiplicative residue-field order; it should be require divisibility only by the prime-to-ℓ part of n; affects the proof. Found by PotentialAutomorphyDworkMotivesPartII (#13001 at 9dd42e6, 2026-11-11, codex gpt-6-astra).
 - **Misprint** at §4, symmetric-power determinant, arXiv v1 p.22: the source says the symmetric power of elliptic H¹ has positive cyclotomic determinant exponent; it should be have exponent −n(n−1)/2 with the stated cohomological realization; affects the proof. Found by PotentialAutomorphyDworkMotivesPartII (#13001 at 9dd42e6, 2026-11-11, codex gpt-6-astra).
+
+## quek2022
+
+- **Misprint** at Lemma 5.4 (vi), printed page 335: the source says the first index is a multiple of the least common multiple up to an undefined letter; it should be up to the marking of the ideal, as in items (vii) and (viii); affects nothing. Found by WeightedResolutionCharacteristicZero (#27748 at e1fab60, 2026-12-08, claude fable).
 
 ## Quinn1988
 
