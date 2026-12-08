@@ -1,0 +1,16 @@
+{
+ "review": {
+  "status": "accepted",
+  "reviewer": "independent-review-PRREVIEW-ArakelovGeometryAndAbelianHeights~14",
+  "head": "dbb307908fdee0e395cb3ca43d68b82beb535dea",
+  "pr": 4811,
+  "folder": "ArakelovGeometryAndAbelianHeights",
+  "date": "2026-12-08",
+  "findings": 0,
+  "blocking": 0,
+  "corrections": 2,
+  "format_notes": 4,
+  "notes": "review of the change against main: 35 changed lines since 7d85c93; checked the new section 3.7 in full (metric convention, conjugation condition, Neron base-change isometry, saturation, slope invariance, L^m rescaling, all five Checks computed) and the added Downstream consumers line; supplier sections AbelianSchemesAndArithmeticModuli A5.1-A5.3 and NeronModelsAndSemistableAbelianVarieties 1.1, 1.11, 3.3 resolved on main; Tau Ceti symmetricPower, pullbackSymmetricPowerIso and tildeSymmetricPowerIso opened at the pin; consumer FaltingsFinitenessAndIsogenyTheoremsPartII's tangent-metric contract matches; Bost 1996 sections 2.1.2, 5.1.1 and A.4 read for the missing locator; seeded targets lie in untouched, unaffected text; overlap with SlopesOfHermitianVectorBundles 1.3a and with section 1.2a of the other open revision noted as a small correction (no textual conflict); PR description consistent with this folder; worker checks all passed; depcheck 0 problems; Suggested.lean unchanged, 0 declarations, elaborates with no output",
+  "text": "624034684ab05899"
+ }
+}
