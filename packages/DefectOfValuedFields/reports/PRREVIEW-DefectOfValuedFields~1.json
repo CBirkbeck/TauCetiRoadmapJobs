@@ -1,0 +1,16 @@
+{
+ "review": {
+  "status": "accepted",
+  "reviewer": "independent-review-PRREVIEW-DefectOfValuedFields~1",
+  "head": "9f07653a4c255d68d0d8940a32101282270f9775",
+  "pr": 4714,
+  "folder": "DefectOfValuedFields",
+  "date": "2026-12-08",
+  "findings": 0,
+  "blocking": 0,
+  "corrections": 1,
+  "format_notes": 1,
+  "notes": "Full review. Seeded sample (0.1, 1.5, 1.6, 2.1, 2.3, 2.4, 2.5, 3.2, 4.1, 5.5, 6.5, 7.3, 8.3, 8.4, 10.1) checked against the cached texts: about 170 locators in 19 sources. 16 source errata confirmed; the README works around each or does not rely on it. Adversarial pass over all 15 theorems and the key definitions of Suggested.lean with computed instances. lake env lean: 15 sorry warnings only. #check of all 36 declarations: no lost binder. One-tactic probe closes nothing. Automatic checks all passed; depcheck 0 problems. Every supplier section resolved on main. Ownership checked against main and the open roadmap pull requests: no second owner. One small correction (the description names two of the seven suppliers) and one format note (a §1.5 Check with nontrivial residual defect).",
+  "text": "32d4da372348e042"
+ }
+}
