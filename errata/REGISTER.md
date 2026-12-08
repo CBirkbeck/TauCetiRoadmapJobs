@@ -2,7 +2,7 @@
 
 Reviewers, red-team passes and errata jobs record every mistake they find in a source while checking a roadmap's locators: misprints (slips whose intended meaning is clear), errors (a false statement or proof step) and gaps (a step the source does not justify), each with the roadmap, the board pull request or errata job and the head that reported it. Collected by the board sync from the `## Source issues` sections of review, red-team and errata comments; the data is in `errata/source-issues.json`.
 
-14979 mistakes recorded on the board: 8411 misprints, 3962 errors, 2103 gaps, 503 unparsed bullets.
+14980 mistakes recorded on the board: 8411 misprints, 3963 errors, 2103 gaps, 503 unparsed bullets.
 Errata jobs have read the cited sources of 60 roadmaps; in those of 2 they found no mistake.
 The explorer's register (to 2026-10-21) holds 15335 more, kept in `errata/explorer/`: 1525 awaiting review, 13582 confirmed, 228 rejected.
 
@@ -12018,6 +12018,7 @@ The explorer's register (to 2026-10-21) holds 15335 more, kept in `errata/explor
 - **Error** at Proposition 2.16: the source says the residue fields of `K` and `L` coincide, citing its result on perfect residue fields; it should be assume the place nontrivial on `K`, as Proposition 2.14 does; affects a stated result. Found by DefectOfValuedFields (#26745 at 7141fa6, 2026-12-07, claude fable).
 - **Misprint** at Proposition 2.16, proof: the source says the perfectness of the residue field comes from Lemma 2.14; it should be Proposition 2.14; affects nothing. Found by DefectOfValuedFields (#26745 at 7141fa6, 2026-12-07, claude fable).
 - **Error** at Theorem 1.6 (arXiv version, §1): the source says smooth uniformizability over the valuation ring of the base makes the residue field extension separable; it should be claim separability only for the function field extension; affects a stated result. Found by LocalUniformization (#26898 at d483be4, 2026-12-07, claude fable).
+- **Error** at Theorem 1.6, arXiv v1 p. 6: the source says smooth uniformizability over the valuation ring of the base forces the residue field extension to be separable; it should be assert only inertial generation and separability of the function field, since the place of `𝔽_p(t)(x)` at `x^p − t` is smoothly uniformizable with inseparable residue field; affects a stated result. Found by LocalUniformization (#27355 at b767668, 2026-12-08, claude fable).
 
 ## KL16
 
