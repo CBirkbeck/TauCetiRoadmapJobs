@@ -243035,10 +243035,42 @@
    "reported": "2026-12-08",
    "reporter": "claude fable",
    "comment": "https://github.com/TauCetiProject/TauCetiRoadmapJobs/pull/27554#issuecomment-7512543606"
+  },
+  {
+   "kind": "error",
+   "source": "abramovich-temkin2017",
+   "locator": "the proof of Lemma 5.3.5 (and again in the proof of Corollary 5.3.6)",
+   "says": "the Rees monoid of an ideal I of a toric monoid P is saturated as soon as P and I are",
+   "should": ": exactly when every multiple nI is saturated (for `I = {a/2 + b/3 + c/7 ≥ 1} ⊆ ℕ³`, `(1,2,6) ∈ (2I)^sat ∖ 2I`)",
+   "affects": "the proof",
+   "note": "",
+   "roadmap": "ToroidalEmbeddings",
+   "job": "REV-DESIGN-ToroidalEmbeddings",
+   "board_pr": 27652,
+   "head": "280d94f",
+   "reported": "2026-12-08",
+   "reporter": "claude fable",
+   "comment": "https://github.com/TauCetiProject/TauCetiRoadmapJobs/pull/27652#issuecomment-7513206826"
+  },
+  {
+   "kind": "gap",
+   "source": "abramovich-karu2000",
+   "locator": "the proof of Lemma 5.2",
+   "says": "the source says, for one local model, that the fibre is reduced exactly when the lattice points of the cone map onto those of its image",
+   "should": ": for the cone and all its faces (`(x,y) ↦ x²y` maps `ℕ²` onto ℕ with non-reduced fibre)",
+   "affects": "the proof",
+   "note": "",
+   "roadmap": "ToroidalEmbeddings",
+   "job": "REV-DESIGN-ToroidalEmbeddings",
+   "board_pr": 27652,
+   "head": "280d94f",
+   "reported": "2026-12-08",
+   "reporter": "claude fable",
+   "comment": "https://github.com/TauCetiProject/TauCetiRoadmapJobs/pull/27652#issuecomment-7513206826"
   }
  ],
- "scanned_to": "2026-12-08T09:44:43Z",
- "updated": "2026-12-08T09:47:46Z",
+ "scanned_to": "2026-12-08T09:55:31Z",
+ "updated": "2026-12-08T10:00:20Z",
  "covered": [
   {
    "job": "ERRATA-TemperleyLieb",
