@@ -542,7 +542,7 @@ ToroidalEmbeddings §6.1), V ⊆ B an affine open on which the boundary componen
 `V(t_1), …, V(t_r)`, and `m_1, …, m_r ≥ 1`. Let `V′ = V[s_1, …, s_r]/(s_i^{m_i} − t_i)` with the log structure of the chart
 `ℕ^r → O(V′)`, `e_i ↦ s_i`. Prove: V′ → V is finite, flat and Kummer, and at a point b′ of V′ over b ∈ V the
 characteristic map is `ℕ^I → ℕ^I`, `e_i ↦ m_i e_i`, for I the set of i with `t_i(b) = 0`; so the characteristic
-monoids of V′ are free, in every characteristic, although V′ need not be log regular (Checks). If every `m_i` is
+monoids of V′ are free, in every characteristic, although V′ need not be reduced or log regular (Checks). If every `m_i` is
 invertible on V, then V′ is regular, `V(s_1 ⋯ s_r)` is a strict normal crossings divisor,
 `(V′, V′ ∖ V(s_1 ⋯ s_r))` is a toroidal scheme, and each cell of V′ maps isomorphically, as a cone, onto a cell of
 V carrying the `(m_i)`-sublattice; distinct cells of V′ may lie over the same cell of V (Checks)
@@ -561,13 +561,17 @@ statement is 3.2 for the toric Kummer map `A^r → A^r`, `s ↦ s^m`.
   at the interior point `x = −1/2`, `s = a` with `a^p = −1/4`, where the equation is `(s − a)^p − (x + 1/2)²`; with
   the local equation `t = x` instead, `V[s]/(s^p − x)` is regular. With the chart log structure the singular
   cover is not log regular, yet its characteristic monoids are free (0 or ℕ).
+- V′ need not be reduced: over a field k of characteristic p, on `V = Spec k[x, y][1/y]` with the disjoint regular
+  boundary components `V(x)` and `V(y^p + x)` and `m = (p, p)`, the relations `s_1^p = x` and `s_2^p = y^p + x` give
+  `(s_2 − y − s_1)^p = 0`, while `s_2 − y − s_1 ≠ 0`, V′ being free over V on the monomials `s_1^a s_2^b`,
+  `0 ≤ a, b < p`. The reduction of V′ is `V[s_1]/(s_1^p − x)`, with `s_2 = y + s_1`.
 - The cell map need not be injective: on `V = Spec k[x, y][1/y]`, 2 invertible in k, with the disjoint boundary
   components `V(x)` and `V(y² + x)` and `m = (1, 2)`, the divisor `s_1 = 0` of V′ is `x = 0`, `s_2 = ±y`: two
   cells of V′ over the ray of `V(x)`.
 
 ### Examples
 
-Root covers `t = s^e` of a trait; the family `xy = t` along root covers; Kummer covers of `A^r` with
+Root covers `t = s^e` of a discrete valuation ring; the family `xy = t` along root covers; Kummer covers of `A^r` with
 coordinate boundary.
 
 ### Dependencies
@@ -866,7 +870,7 @@ target `R[T_1, …, T_n]`): `(X_K, U)` is log smooth over K with trivial log str
 with relative strict normal crossings boundary (AdicCoefficientsAndComparisonsPartII §4.8 (i)), and the
 local equations of the boundary components through the point with étale coordinates of their stratum give a
 Zariski chart to `A^n_K`, as in the characterization of 5.1. AdicCoefficientsAndComparisonsPartII §4.8 (ii) is the
-étale local form of every log smooth regular pair over a trait and is compared, not used.
+étale local form of every log smooth regular pair over a regular one-dimensional base and is compared, not used.
 
 **Checks.**
 
@@ -1084,7 +1088,8 @@ is a finite flat surjective `p : B′ → B` with B′ regular, projective and c
 component of a cover with the other properties again has them, p being open and closed), `p⁻¹(D)` a strict normal
 crossings support, `p^* D_i = m_i·D′_i` with `D′_i` reduced, and `p : (B′, B′ ∖ p⁻¹(D)) → (B, B ∖ D)` a morphism of toroidal schemes with
 Kummer characteristic maps whose map of complexes is a cellwise isomorphism onto the `(m_i)`-sublattice
-(Kawamata, Theorem 17, printed p. 262, over ℂ; Abramovich–Karu, Lemma 5.6 and Proposition 5.9 (ii), over an
+(Kawamata, Theorem 17, printed p. 262, over ℂ, where `m_i` is only said to divide the multiplicities of the components
+of `p^* D_i`; the equality and the toroidal statements are Abramovich–Karu, Lemma 5.6 and Proposition 5.9 (ii), over an
 algebraically closed field of characteristic 0). *Needs:* 3.2; SchemeAndStackFoundations §§4.13, 4.17;
 ToroidalEmbeddings §§2.3, 3.4; StableReduction §2.5.
 
@@ -1236,12 +1241,13 @@ base change of every `V_j` is log smooth over V′ (CR.5:log-algebra.3, *Base ch
 morphisms*), and by the stalkwise form of 3.2 its characteristic maps are dual to the cell maps of the induced
 lattice alteration over the `(m_ρ)`-sublattice, so they satisfy 0.1 (ii) and 0.2 (ii) (2.2 with 1.1); by the
 base change statement of 4.1 it is integral with geometrically reduced fibres, even where V′ is not regular
-(3.3, Checks). (5) Close each
-cover in a projective space over S_1, together with the identity over the components it misses, dominate all of
-them by one projective alteration, and resolve it with the preimage of the boundary by universal resolvability
-(AdicCoefficientsAndComparisonsPartII §0.9), obtaining S′. (6) Over each affine of (4), `S′ → S_1` factors through the
-local Kummer cover by a morphism of fine saturated log schemes (the roots `s_i` are sections of the boundary log
-structure of the normal S′), so the base change to S′ is a further fine saturated base change of the base change
+(3.3, Checks). (5) Close the reduction of each cover in a projective space over S_1 (in positive characteristic a cover
+can be non-reduced, 3.3, Checks, and a morphism from a reduced scheme to it factors through its reduction), together
+with the identity over the components it misses, dominate all of them by one projective alteration, and resolve it
+with the preimage of the boundary by universal resolvability (AdicCoefficientsAndComparisonsPartII §0.9), obtaining
+S′. (6) Over each affine of (4), `S′ → S_1` factors through the local Kummer cover, through its reduction, by a
+morphism of fine saturated log schemes (the roots `s_i` are sections of the boundary log structure of the normal
+S′), so the base change to S′ is a further fine saturated base change of the base change
 over V′ of (4), which satisfies the hypotheses of the base change statement of 4.1; that statement makes it
 integral with geometrically reduced fibres over the regular S′, hence weakly semistable, the source being log
 regular as it is log smooth over S′ (CR.5:log-algebra.4).
@@ -1400,8 +1406,8 @@ Owned elsewhere and cited:
   morphisms are asked of CR.5:log-algebra.2 (below).
 - AdicCoefficientsAndComparisonsPartII owns log regular pairs (§4.1), strict normal crossings supports (§0.8),
   alterations, pseudo-projective morphisms and universal resolvability (§§0.2–0.9), Gabber's preparation lemma (§4.5),
-  local forms over traits (§4.8) and the log smooth desingularization of morphisms (§6.1), whose case P = ∅ is
-  toroidalization; 8.1 states only its classical forms. Conclusion (4) of Abramovich–Denef–Karu, Theorem 1.1 (the
+  local forms of log smooth morphisms to a field or a regular one-dimensional base (§4.8) and the log smooth
+  desingularization of morphisms (§6.1), whose case P = ∅ is toroidalization; 8.1 states only its classical forms. Conclusion (4) of Abramovich–Denef–Karu, Theorem 1.1 (the
   source modification an isomorphism over the toroidal interior), is a refinement of that theorem and is not stated
   here; no target here needs it.
 - SchemeAndStackFoundations owns strict semistability, `Formal.DeJong.IsSVariety` and de Jong's semistable alteration
