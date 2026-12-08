@@ -49,7 +49,8 @@ graded ring, expansions with unit coefficients, monomial valuations and the orde
 builds local blow-ups along a valuation, monoidal and quadratic transforms, their behaviour under
 composition of valuations, Abhyankar's factorization in dimension two, and quasi-monomial valuations.
 Layer 3 defines the forms of local uniformization (local, on schemes, cofinal and logarithmic, over a
-base ring, with monomialization) and proves their equivalences and the étale ascent. Layer 4 gives the
+base ring, with monomialization) and proves the facts on blow-ups they rest on, their equivalences and
+the étale ascent. Layer 4 gives the
 tools for valuations without transcendence defect: Perron transforms, positive bases and the
 uniformization of valued rational function fields. Layer 5 proves the uniformization theorems for
 valuations without transcendence defect, their density and the necessary condition of inertial
@@ -562,6 +563,26 @@ Remark 1.3.4 for models of function fields):
 morphism from `Spec V` over `c` whose image of the closed point is a regular point; (b) is (a) by
 §2.1.
 
+The forms (c) and (d), and the cofinal forms of §3.3, rest on three facts on blow-ups. Let `X` be an
+integral scheme with function field `K`, `I` a nonzero quasi-coherent ideal sheaf and `b : X′ → X` the
+blow-up along `I`. Prove that `X′` is integral (stacks, Tag 02ND); that if `I` is of finite type, `b`
+is a modification, an isomorphism over the dense open `X ∖ V(I)`; and that if moreover `X` is
+Noetherian (so is `X′`, of finite type over `X`) and `I′` is a nonzero ideal sheaf on `X′`, the
+composite of `b` with the blow-up of `X′` along `I′` is isomorphic over `X` to the blow-up of `X` along a
+nonzero ideal sheaf of finite type whose zero locus is `V(I) ∪ b(V(I′))` as a set (stacks, Tag 080B,
+both parts). By induction, the composite of a finite sequence of such blow-ups, each of the scheme the
+previous one produces, is the blow-up of `X` along a nonzero ideal sheaf of finite type. Route. Over an
+affine open `Spec A` of `X` the charts `Spec A[I/a]` with `a` a nonzero section of `I` cover the preimage
+(the chart of `a = 0` is empty); each is the spectrum of a subring of `K` and contains the generic point
+of the open `b⁻¹(X ∖ V(I))`, which `b` maps isomorphically onto the irreducible `X ∖ V(I)`, so `X′` is
+reduced and irreducible. `b` is proper and an isomorphism over `X ∖ V(I)` (Tau Ceti), and `X ∖ V(I)`
+contains `D(a)` for a nonzero section `a`, so it is dense in `X` and its preimage dense in `X′`. For the
+composite (stacks, Tag 080B) the centre is `V(I·J)` for an ideal sheaf `J` of finite type with
+`V(J) = V(I) ∪ b(V(I′))` that cuts out `V(I′)` over `X ∖ V(I)`; the blow-up of `X` along `I·J` is that
+of `X′` along `J·O_{X′}`, which the universal property of the blow-up identifies with that of `X′` along
+`I′`. Its ideal sheaf is nonzero: `b` is an isomorphism over the generic point of `X`, whose preimage,
+the generic point of the integral `X′`, is not in `V(I′)`.
+
 Route. The lift of `V` in (c) and (d) exists and is unique by the valuative criterion, as the blow-up
 along a nonzero ideal sheaf of finite type and every modification are proper and isomorphisms over a
 dense open of the integral `X`. (a) ⇔ (b) is §2.1. (b) ⇒ (c): write the regular ring as `R[a₁, …, a_r]_V`
@@ -569,13 +590,19 @@ with `aᵢ ∈ V`; choose an affine open `Spec A ∋ x` and `aᵢ = bᵢ/c` with
 value among `c, b₁, …, b_r`, the centre of `V` on the blow-up of `Spec A` along `(c, b₁, …, b_r)` lies in
 the `c`-chart, whose local ring there is the given one (NS14, Lemma 2.10); this blow-up of `Spec A` is
 centred off the nonempty `D(c)` and extends to a blow-up of `X` along an ideal of finite type whose
-centre is also disjoint from `D(c)`, hence nonzero (the Stacks project (stacks), Tag 080M). (c) ⇒ (d): a
-blow-up of the integral `X` along a nonzero ideal of finite type is a modification. (d) ⇒ (b): the local
+centre is also disjoint from `D(c)`, hence nonzero, and whose restriction to `Spec A` is the given
+blow-up (the Stacks project (stacks), Tag 080M; Tau Ceti's
+`AlgebraicGeometry.Scheme.IdealSheafData.exists_blowup_extension`). (c) ⇒ (d): a blow-up of the integral
+`X` along a nonzero ideal of finite type is a modification (above). (d) ⇒ (b): the local
 ring at the centre on a modification is essentially of finite type over `R`, has fraction field `K`
 (`TauCeti.AlgebraicGeometry.IsModification.birational`) and is dominated by `V`.
 
 *Needs:* §§2.1, 3.1; Tau Ceti `AlgebraicGeometry.Scheme.IdealSheafData.blowup`,
-`AlgebraicGeometry.Scheme.IdealSheafData.isProper_blowupToBase`, `Ideal.affineBlowup`,
+`AlgebraicGeometry.Scheme.IdealSheafData.blowupChart`,
+`AlgebraicGeometry.Scheme.IdealSheafData.isProper_blowupToBase`,
+`AlgebraicGeometry.Scheme.IdealSheafData.isIso_blowupToBase_restrict_of_disjoint_support`,
+`AlgebraicGeometry.Scheme.IdealSheafData.existsUnique_comp_blowupToBase_eq_of_isEffectiveCartier`,
+`AlgebraicGeometry.Scheme.IdealSheafData.exists_blowup_extension`, `Ideal.affineBlowup`,
 `TauCeti.AlgebraicGeometry.IsModification`, `TauCeti.AlgebraicGeometry.IsModification.birational`;
 Mathlib `AlgebraicGeometry.IsProper.eq_valuativeCriterion`; AdicCoefficientsAndComparisonsPartII §PA.1.3;
 SchemeAndStackFoundations §4.11.
@@ -585,35 +612,43 @@ SchemeAndStackFoundations §4.11.
 - On the line with doubled origin and `V = k[t]_{(t)}`, `V` has two centres; the statement is about the
   centre given with `V`, and both local rings are regular here.
 - The cusp `Spec k[t², t³]` with `V = k[t]_{(t)}`: (c) holds with the ideal `(t², t³)`.
+- On `A²` over a field, the blow-up of the origin followed by the blow-up of the point `x = y/x = 0` of
+  the exceptional curve is the blow-up of `A²` along `(x, y)·(x², y) = (x³, xy, y²)`, whose zero locus is
+  the origin, as `V(I) ∪ b(V(I′))` requires: in the chart `y = x·y₁` the ideal `(x², y)` becomes
+  `x·(x, y₁)`, an invertible ideal times the ideal of the point, and in the other chart it is invertible.
+  The reduced origin as centre gives only the first blow-up.
+- Integrality of `X` is used for the modification: for `X = Spec k[x, y]/(xy)` and `I = (x)` the blow-up
+  is `Spec k[x]`, mapping onto the component `V(y)`, and no dense open of `X` has an isomorphic preimage,
+  since points of `V(x)` off the origin have none.
 
 ### 3.3 The cofinal and logarithmic forms
 
 Let `X` be an integral scheme and `V` a valuation of its function field with a centre on `X`. In this
 section a *blow-up* of `X` is the blow-up `Bl_Z(X) → X` along a nonzero ideal sheaf of finite type, that
-is, along a closed subscheme `Z ≠ X` of finite presentation; it is integral (stacks, Tag 02ND), proper,
-and an isomorphism over the dense open `X ∖ Z`, so `V` lifts to it uniquely. A *desingularization of `X`
-along `V`* is a blow-up `Bl_Z(X) → X` regular at the centre of the lift of `V`; for a closed `D ⊊ X`, a
-*log desingularization of `(X, D)` along `V`* is a blow-up `f : Bl_Z(X) → X` regular at the centre `x′`
-of the lift and such that the reduced `f⁻¹(D ∪ Z)` is a strict normal crossings divisor at `x′` (T24
-§2.1.4, Definition 2.1.6). `V` is *uniformizable* when the desingularizations along `V` are cofinal among
-the blow-ups of `X` (every blow-up `X′ → X` has a desingularization `X″ → X` factoring through it), and
-*log uniformizable* when for every closed `D ⊊ X` the log desingularizations of `(X, D)` are cofinal (T24
-Definition 2.1.9, which with the conventions of its §1.3 also admits the centre `Z = X`; the restriction
-to `Z ≠ X` is this roadmap's, see the Checks). For a centre `c` of `V`, `IsUniformizable V c` is the
-cofinal form: for every nonzero ideal sheaf `I` of finite type there are a nonzero ideal sheaf `J` of
-finite type, a morphism over `X` from the blow-up along `J` to the blow-up along `I`, and a lift of `c`
-to the blow-up along `J` whose image of the closed point is a regular point. Prove, for Noetherian
-`X`:
+is, along a closed subscheme `Z ≠ X` of finite presentation; it is integral, proper, and an isomorphism
+over the dense open `X ∖ Z` (§3.2; stacks, Tag 02ND), so `V` lifts to it uniquely. A *desingularization
+of `X` along `V`* is a blow-up `Bl_Z(X) → X` regular at the centre of the lift of `V`; for a closed
+`D ⊊ X`, a *log desingularization of `(X, D)` along `V`* is a blow-up `f : Bl_Z(X) → X` regular at the
+centre `x′` of the lift and such that the reduced `f⁻¹(D ∪ Z)` is a strict normal crossings divisor at
+`x′` (T24 §2.1.4, Definition 2.1.6). `V` is *uniformizable* when the desingularizations along `V` are
+cofinal among the blow-ups of `X` (every blow-up `X′ → X` has a desingularization `X″ → X` factoring
+through it), and *log uniformizable* when for every closed `D ⊊ X` the log desingularizations of `(X, D)`
+are cofinal (T24 Definition 2.1.9, which with the conventions of its §1.3 also admits the centre `Z = X`;
+the restriction to `Z ≠ X` is this roadmap's, see the Checks). For a centre `c` of `V`,
+`IsUniformizable V c` is the cofinal form: for every nonzero ideal sheaf `I` of finite type there are a
+nonzero ideal sheaf `J` of finite type, a morphism over `X` from the blow-up along `J` to the blow-up
+along `I`, and a lift of `c` to the blow-up along `J` whose image of the closed point is a regular point.
+Prove, for Noetherian `X`:
 
 - uniformizable implies the four forms of §3.2, and log uniformizable implies uniformizable;
 - if `𝒮` is a class of integral Noetherian schemes closed under blow-ups (along nonzero ideal sheaves, as
   above) and every member has a (log) desingularization along every valuation with a centre on it, every
   such valuation is (log) uniformizable (T24 Remark 2.1.11 (ii)). Route: a desingularization of a blow-up
-  `X₁ → X` along the lift of `V` composes with `X₁ → X` to a blow-up of `X` (stacks, Tag 080B, whose
-  centres of finite presentation are all closed subschemes of a Noetherian scheme). The composite of
-  `f₁ : X₁ = Bl_{Z₁}(X) → X` and `f₂ : Bl_{Z₂}(X₁) → X₁` is the blow-up along a centre equal to
-  `Z₁ ∪ f₁(Z₂)` as a set (Tag 080B (1)), again not all of `X`: `f₁(Z₂)` is closed and misses the generic
-  point, over which `f₁` is an isomorphism. In the logarithmic case apply the hypothesis to
+  `X₁ → X` along the lift of `V` composes with `X₁ → X` to a blow-up of `X` (§3.2; stacks, Tag 080B,
+  whose centres of finite presentation are all closed subschemes of a Noetherian scheme). The composite
+  of `f₁ : X₁ = Bl_{Z₁}(X) → X` and `f₂ : Bl_{Z₂}(X₁) → X₁` is the blow-up along a centre equal to
+  `Z₁ ∪ f₁(Z₂)` as a set (§3.2; Tag 080B (1)), again not all of `X`: `f₁(Z₂)` is closed and misses the
+  generic point, over which `f₁` is an isomorphism. In the logarithmic case apply the hypothesis to
   `(X₁, f₁⁻¹(D ∪ Z₁))`, where `f₁⁻¹(D ∪ Z₁) ≠ X₁` since `D ∪ Z₁ ≠ X` for the irreducible `X` and `f₁` is
   an isomorphism over the nonempty `X ∖ (D ∪ Z₁)`: as `f₁` is an isomorphism off `f₁⁻¹(Z₁)`,
   `f₁⁻¹(f₁(Z₂)) ⊆ Z₂ ∪ f₁⁻¹(Z₁)`, so `(f₁f₂)⁻¹(D ∪ Z₁ ∪ f₁(Z₂)) = f₂⁻¹(f₁⁻¹(D ∪ Z₁) ∪ Z₂)`.
@@ -705,7 +740,11 @@ The four forms for the cusp; uniformizing models of `k(x)` along its valuations;
 ### Dependencies
 
 Layers 0–2; Tau Ceti `AlgebraicGeometry.Scheme.IdealSheafData.blowup`,
-`AlgebraicGeometry.Scheme.IdealSheafData.isProper_blowupToBase`, `Ideal.affineBlowup`,
+`AlgebraicGeometry.Scheme.IdealSheafData.blowupChart`,
+`AlgebraicGeometry.Scheme.IdealSheafData.isProper_blowupToBase`,
+`AlgebraicGeometry.Scheme.IdealSheafData.isIso_blowupToBase_restrict_of_disjoint_support`,
+`AlgebraicGeometry.Scheme.IdealSheafData.existsUnique_comp_blowupToBase_eq_of_isEffectiveCartier`,
+`AlgebraicGeometry.Scheme.IdealSheafData.exists_blowup_extension`, `Ideal.affineBlowup`,
 `TauCeti.AlgebraicGeometry.IsModification`, `TauCeti.AlgebraicGeometry.IsRegular.of_smooth`,
 `TauCeti.IsRegularLocalRing.of_flat_of_formallyUnramified`; Mathlib `Algebra.IsSmoothAt`,
 `AlgebraicGeometry.IsProper.eq_valuativeCriterion`, `Algebra.IsStandardEtale`;
@@ -866,8 +905,9 @@ DefectOfValuedFields §8.4 over the defectless `K`, §4.3 with §4.4 for (NC) an
 **Checks.**
 - `K = ℚ`, `R = ℤ_{(p)}`, `F = ℚ(x)` with the Gauss valuation: `rr = 0`, `dim R = 1`, centre of dimension
   `1`, the generic point of the special fibre of `A¹_{ℤ_{(p)}}`.
-- The torsion-free hypothesis excludes `F = ℚ(x)` with `v(x) = 1/2` over the `p`-adic `ℚ`, where
-  `Γ_V/Γ_ℚ ≅ ℤ/2`.
+- The torsion-free hypothesis excludes the valuation of `F = ℚ(x)` over the `p`-adic `ℚ` that gives
+  `Σ aᵢxⁱ` the value `min(v_p(aᵢ) + i/2)`: it is without transcendence defect (`rr(Γ_V/Γ_ℚ) = 0`, and the
+  residue of `x²/p` is transcendental over `𝔽_p`), while `Γ_V/Γ_ℚ = ½ℤ/ℤ ≅ ℤ/2`.
 
 ### 5.3 Very good parameters and primitive transforms
 
@@ -939,10 +979,11 @@ hence without transcendence defect (§0.4), with `κ_V/k` separable as `k` is pe
 
 ### 5.6 A necessary condition: inertial generation
 
-Prove (KK09 Theorem 1.6 without its assertion on residue fields; K00 Theorem 6.2): let `F/K` be a
-function field and `V` a valuation of `F` with `(V, ∅)` smoothly `V ∩ K`-uniformizable. Then `F/K` is
-inertially generated: some transcendence basis `T` has `F` in the absolute inertia field of `K(T)`; in
-particular `F/K` is separable. If moreover `κ_V = κ_{V∩K}`, `F` lies in the henselization of `K(T)`.
+Prove (KK09 Theorem 1.6, as stated in arXiv v1, without its assertion on residue fields; K00 Theorem
+6.2): let `F/K` be a function field and `V` a valuation of `F` with `(V, ∅)` smoothly
+`V ∩ K`-uniformizable. Then `F/K` is inertially generated: some transcendence basis `T` has `F` in
+the absolute inertia field of `K(T)`; in particular `F/K` is separable. If moreover
+`κ_V = κ_{V∩K}`, `F` lies in the henselization of `K(T)`.
 Route: a smooth algebra at the centre is étale over a polynomial ring `(V ∩ K)[T]` (Mathlib); §3.5 makes
 `V` essentially étale over `V ∩ K(T)`, and LocalFieldsRamificationPartII §2.1 places `F` in the inertia
 field; with equal residue fields the unramified `Fʰ/K(T)ʰ` has residue degree, hence degree, one.
@@ -951,9 +992,9 @@ field; with equal residue fields the unramified `Fʰ/K(T)ʰ` has residue degree,
 `Algebra.IsSmoothAt.exists_isStandardEtale_mvPolynomial`.
 
 **Checks.**
-- The residue assertion of KK09 Theorem 1.6 fails: for `K = 𝔽_p(t)`, `F = K(x)` and `V` at `x^p − t`,
-  `(V, ∅)` is smoothly `K`-uniformizable on `A¹_K` (§3.4, Checks), `T = {x}` and `F = K(T)`, while
-  `κ_V = K(t^{1/p})` is inseparable over `K`.
+- The residue assertion of KK09 Theorem 1.6 (arXiv v1) fails: for `K = 𝔽_p(t)`, `F = K(x)` and `V` at
+  `x^p − t`, `(V, ∅)` is smoothly `K`-uniformizable on `A¹_K` (§3.4, Checks), `T = {x}` and `F = K(T)`,
+  while `κ_V = K(t^{1/p})` is inseparable over `K`.
 - `F = ℚ(√x)` with the trivially valued `ℚ` and `v(x) = 1`: `T = {√x}` works, while `F` is ramified over
   `ℚ(x)`; the transcendence basis is part of the conclusion.
 
@@ -994,20 +1035,20 @@ Prove that every valuation with a centre on an integral Noetherian quasi-excelle
 uniformizable and log uniformizable (§3.3; T24 Remark 2.1.11 (iii)–(iv), after Zariski 1944 (Z44r),
 Theorem U1). `isUniformizable_of_charZero` states the first assertion, for `X` all of whose residue
 fields have characteristic zero (a `ℚ`-scheme) and quasi-excellent in the sense of
-`IsQuasiExcellentScheme` (Conventions). Route: a blow-up `X₁ → X` along a nonzero ideal sheaf (§3.3)
-is again integral (stacks, Tag
-02ND), Noetherian and quasi-excellent (SchemeAndStackFoundations §0.21); the resolution of `X₁` by
-ResolutionOfSingularitiesCharacteristicZero §7.5 is a finite sequence of blow-ups, whose composite with
-`X₁ → X` is a blow-up of `X` (stacks, Tag 080B), regular everywhere. For the logarithmic form, let `Y₂`
-be the centre of the resolution `X₂ → X` and `J` the ideal of the preimage in `X₂` of `D ∪ Y₂`, nonzero
-since `D ∪ Y₂` is nowhere dense, and apply §7.7 there to the regular `X₂` and `J`. Realised by blow-ups
-`X₃ → X₂` whose centres lie over `V(J)`, the principalizing modification makes `J·O_{X₃}` invertible with
-strict normal crossings support containing its exceptional locus. The composite `f : X₃ → X` is the
-blow-up along a `Y` equal as a set to `Y₂` together with the images of all these centres (stacks, Tag
-080B (1)); these images lie in `D ∪ Y₂`, so `D ∪ Y = D ∪ Y₂`, the reduced `f⁻¹(D ∪ Y)` is the support of
-`J·O_{X₃}`, and the composite is a log desingularization.
+`IsQuasiExcellentScheme` (Conventions). Route: a blow-up `X₁ → X` along a nonzero ideal sheaf (§3.3) is
+again integral (§3.2; stacks, Tag 02ND), Noetherian and quasi-excellent (SchemeAndStackFoundations
+§0.21); the resolution of `X₁` by ResolutionOfSingularitiesCharacteristicZero §7.5 is a finite sequence
+of blow-ups, whose composite with `X₁ → X` is a blow-up of `X` (§3.2; stacks, Tag 080B), regular
+everywhere. For the logarithmic form, let `Y₂` be the centre of the resolution `X₂ → X` and `J` the ideal
+of the preimage in `X₂` of `D ∪ Y₂`, nonzero since `D ∪ Y₂` is nowhere dense, and apply §7.7 there to the
+regular `X₂` and `J`. Realised by blow-ups `X₃ → X₂` whose centres lie over `V(J)`, the principalizing
+modification makes `J·O_{X₃}` invertible with strict normal crossings support containing its exceptional
+locus. The composite `f : X₃ → X` is the blow-up along a `Y` equal as a set to `Y₂` together with the
+images of all these centres (§3.2; stacks, Tag 080B (1)); these images lie in `D ∪ Y₂`, so
+`D ∪ Y = D ∪ Y₂`, the reduced `f⁻¹(D ∪ Y)` is the support of `J·O_{X₃}`, and the composite is a log
+desingularization.
 
-*Needs:* §3.3; ResolutionOfSingularitiesCharacteristicZero §§7.5, 7.7 (gap:principalization-by-blowups:
+*Needs:* §§3.2–3.3; ResolutionOfSingularitiesCharacteristicZero §§7.5, 7.7 (gap:principalization-by-blowups:
 on a regular scheme, principalizing blow-ups centred over `V(J)`); SchemeAndStackFoundations §§0.21,
 4.17.
 
@@ -1046,13 +1087,16 @@ IntegralClosureOfIdealsAndReductionsPartII §8.1.
 
 ### 6.4 Dimension at most three
 
-Prove: if `X` is an integral Noetherian quasi-excellent scheme of dimension at most three, separated if
-of dimension three, every valuation with a centre on `X` satisfies the four forms of §3.2.
+Prove: if `X` is an integral Noetherian quasi-excellent scheme of dimension at most three, every
+valuation with a centre on `X` satisfies the four forms of §3.2.
 `hasLocalUniformization_of_dim_le_three` states (a) at the centre point, the dimension of `X` being the
-Krull dimension of its underlying space. Route: by
-AdicCoefficientsAndComparisonsPartII §§PA.0.10–PA.0.12 the identity alteration of `X` has a degree-one
-alteration `X′ → X` with `X′` regular, a modification of the integral `X` (proper in dimension three);
-`V` lifts to `X′` by properness, and (d) of §3.2 holds.
+Krull dimension of its underlying space. Route: replace `X` by an affine open neighbourhood `U` of the
+centre point `x`, through which the centre factors (its preimage is an open of `Spec V` containing the
+closed point, hence all of it); `U` is integral, Noetherian, quasi-excellent, separated and of dimension
+at most three, with `O_{U,x} = O_{X,x}`. By AdicCoefficientsAndComparisonsPartII §§PA.0.10–PA.0.12 the
+identity alteration of `U` has a degree-one alteration `U′ → U` with `U′` regular, a proper modification
+of the integral `U`; `V` lifts to `U′` by properness, so (d) of §3.2 holds on `U`, hence (a) at
+`O_{U,x} = O_{X,x}`, which concerns the stalk only, and §3.2 on `X` gives the other forms.
 
 *Needs:* §3.2; AdicCoefficientsAndComparisonsPartII §§PA.0.10–PA.0.12; Mathlib
 `AlgebraicGeometry.IsProper.eq_valuativeCriterion`.
@@ -1060,8 +1104,12 @@ alteration `X′ → X` with `X′` regular, a modification of the integral `X` 
 **Checks.**
 - The cone `z² = xy` over a field: every valuation centred at the vertex is uniformized on the blow-up
   of the vertex, which is regular.
-- The affine plane over `ℤ` with doubled zero section is three-dimensional and not separated; it is
-  outside the statement, as in AdicCoefficientsAndComparisonsPartII §PA.0.12.
+- Separatedness of `X` is not needed. The threefold cone `xy = zw` over a field with its vertex doubled
+  (two copies of the affine cone glued off the vertex) is integral, Noetherian, excellent and
+  three-dimensional but not separated, so AdicCoefficientsAndComparisonsPartII §PA.0.12 does not apply
+  to it. A centre at either vertex factors through the copy containing it, on which the blow-up of the
+  vertex is regular (in the chart `y = x·y′`, `z = x·z′`, `w = x·w′` the strict transform is `y′ = z′w′`,
+  a copy of `A³`); so (d) holds on that copy and (a) at the vertex.
 
 ### Examples
 
@@ -1119,7 +1167,9 @@ with flat base change). Put `C = A/(t₁, …, t_n)` and `W = Spec C`, which con
 agree at `η`, `Y` is open in `W` off `V_Y(b)` for some nonzero `b` in the coordinate ring of `Y`; in the
 second clause `b` is an equation of `E`, off which `W` agrees with `Y` by the hypothesis on `Y ∖ E`.
 Lemma 2.2.2 makes the prime of `C` cutting out `Y` the annihilator of a lift `c ∈ C` of a power `bˡ`.
-Blow up `V(t₁, …, t_n, a)` for a lift `a ∈ A` of `c`, and `V(t₁, …, t_n, a²)` for the second clause. By
+The centre is `Z = V(t₁, …, t_n, a)` for a lift `a ∈ A` of `c`, and `Z = V(t₁, …, t_n, a²)` for the
+second clause. As `c` lifts the nonzero `bˡ`, `a ∉ (t₁, …, t_n)`; so when `X` is integral the ideal of
+`Z` is nonzero and `f` is a blow-up in the sense of §3.3. By
 Lemma 2.2.4 the strict transform of `W` lies in the `a`-chart (the `a²`-chart), is `Y`, and is cut out
 there by the `tᵢ/a` (the `tᵢ/a²`). With lifts of a regular system of parameters of `O_{Y,x}` these are
 `n + dim O_{Y,x} ≤ dim O_{X′,x′}` generators of the maximal ideal at `x′`, so `X′` is regular at `x′`. In
@@ -1152,15 +1202,15 @@ member of `𝒮` is uniformizable (respectively log uniformizable), so is every 
 an integral member of `𝒮`. `isUniformizable_of_height_one` states the cofinal form, with quasi-excellence
 as `IsQuasiExcellentScheme` (Conventions). Route
 (T24 §2.3): by §3.3 one (log) desingularization suffices (a blow-up of an integral member is an integral
-modification, so again in `𝒮`), and the height is finite (§0.3); decompose the valuation through a
+modification by §3.2, so again in `𝒮`), and the height is finite (§0.3); decompose the valuation through a
 coarsening with centre `η` and the induced valuation on the closure `Y` of `η`; make `(X, D)` regular at
 `η`; turn local parameters at `η` into Cartier divisors by blowing up their closures; desingularize
 `(Y, E)` along the induced valuation by a blow-up whose centre is also blown up in `X`; conclude by §7.2.
-Composites of blow-ups are blow-ups (stacks, Tag 080B). The source states the theorem for its qe schemes;
-the restriction to Noetherian ones is this roadmap's, the setting of T24 Lemmas 2.1.3 and 2.2.6, of §§3.3
-and 7.2 and of Tag 080B, all used by the route.
+Composites of blow-ups are blow-ups (§3.2; stacks, Tag 080B). The source states the theorem for its
+qe schemes; the restriction to Noetherian ones is this roadmap's, the setting of T24 Lemmas 2.1.3 and
+2.2.6, of §§3.2, 3.3 and 7.2 and of Tag 080B, all used by the route.
 
-*Needs:* §§0.1, 0.3, 3.3, 7.2.
+*Needs:* §§0.1, 0.3, 3.2–3.3, 7.2.
 
 **Checks.**
 - For the class of Noetherian quasi-excellent `ℚ`-schemes, closed under modifications and closed
@@ -1203,8 +1253,10 @@ coefficients, monomial valuations of regular local rings in every residue charac
 weights in `ℝ_{≥0}`, the order valuation and Sally's theorem (Layer 1); local blow-ups along a
 valuation, monoidal, quadratic and Perron transforms, their behaviour under composite valuations,
 Abhyankar's factorization of two-dimensional regular local rings, and quasi-monomial valuations
-(Layers 2 and 4); the local, scheme, cofinal, logarithmic and base-ring forms of local uniformization,
-monomialization with and without divisibility, and the étale ascent (Layer 3); positive bases of
+(Layers 2 and 4); the integrality, the modification property and the composites of blow-ups of
+integral schemes along nonzero ideal sheaves of finite type, the local, scheme, cofinal, logarithmic and
+base-ring forms of local uniformization, monomialization with and without divisibility, and the étale
+ascent (Layer 3); positive bases of
 finitely generated ordered groups and the uniformization of valued rational function fields (Layer
 4); the uniformization theorems for valuations without transcendence defect, their density and the
 necessary condition of inertial generation (Layer 5); the characteristic-zero and low-dimensional
@@ -1215,9 +1267,10 @@ crossings divisor on a variety, through the branch equations in the completed st
 ring; on a strict normal crossings stratum it is `val_{t,w}` for the local ring at the generic point of
 the stratum and its branch equations `t`. IntegralClosureOfIdealsAndReductionsPartII §12.9 defines
 `v_w` on `k[X₁, …, X_d]` for nonzero `w ∈ ℕ^d`; it is the restriction of `val_{X,w}` of
-`k[X₁, …, X_d]_{(X₁, …, X_d)}`. The Abhyankar inequality for local rings and the polynomial structure of
-the associated graded ring of a regular local ring are general commutative algebra that no other
-roadmap owns; they are built here because local uniformization is their first user.
+`k[X₁, …, X_d]_{(X₁, …, X_d)}`. The Abhyankar inequality for local rings, the polynomial structure of
+the associated graded ring of a regular local ring and the three facts on blow-ups of §3.2 are general
+commutative algebra and scheme theory that no other roadmap owns; they are built here because local
+uniformization is their first user.
 
 **Stated by other roadmaps and imported.** Composites, coarsening chains, the Abhyankar inequality for
 field extensions and the étale criterion for unramified extensions: LocalFieldsRamificationPartII §§2.1,
@@ -1241,8 +1294,9 @@ existence of a dominating valuation (`LocalSubring.exists_le_valuationSubring`),
 smoothness and étaleness at a prime with their local structure theorems, function fields and generic
 points of integral schemes, ideal sheaves and the valuative criterion: Mathlib. Centres of
 valuations, blow-ups and their affine charts, modifications, regular schemes, G-rings and regular
-loci, Nagata and universally catenary rings, and the stability of regularity under quotients by
-nonzerodivisors and under flat unramified maps: Tau Ceti.
+loci, Nagata and universally catenary rings, the properness of a blow-up along an ideal sheaf of
+finite type, its isomorphism away from the centre and its extension from an open subscheme, and the
+stability of regularity under quotients by nonzerodivisors and under flat unramified maps: Tau Ceti.
 
 **Outside this roadmap.**
 
@@ -1308,8 +1362,19 @@ nonzerodivisors and under flat unramified maps: Tau Ceti.
   valuation bounded by `1` on `R`, a prime ideal (`Valuation.isPrime_centerIdeal`).
 - `AlgebraicGeometry.Scheme.IdealSheafData.blowup` (`AlgebraicGeometry/Blowup/IdealSheaf.lean`, the
   relative `Proj` of the Rees algebra) and `Ideal.affineBlowup` (`RingTheory/Ideal/AffineBlowup.lean`,
-  the chart algebra `A[I/a]`); `AlgebraicGeometry.Scheme.IdealSheafData.isProper_blowupToBase` (the
-  blow-up along an ideal sheaf that is finitely generated on every affine open is proper).
+  the chart algebra `A[I/a]`), with `AlgebraicGeometry.Scheme.IdealSheafData.blowupChart` (the chart
+  over an affine open, an open immersion); `AlgebraicGeometry.Scheme.IdealSheafData.isProper_blowupToBase`
+  (the blow-up along an ideal sheaf that is finitely generated on every affine open is proper);
+  `AlgebraicGeometry.Scheme.IdealSheafData.isIso_blowupToBase_restrict_of_disjoint_support`
+  (`AlgebraicGeometry/Blowup/Restriction.lean`: the blow-up is an isomorphism over every open disjoint
+  from the centre, for any ideal sheaf);
+  `AlgebraicGeometry.Scheme.IdealSheafData.existsUnique_comp_blowupToBase_eq_of_isEffectiveCartier`
+  (`AlgebraicGeometry/Blowup/UniversalProperty.lean`: a morphism pulling the centre back to an effective
+  Cartier divisor factors uniquely through the blow-up);
+  `AlgebraicGeometry.Scheme.IdealSheafData.exists_blowup_extension`
+  (`AlgebraicGeometry/Blowup/Extension.lean`: on a locally Noetherian scheme, a blow-up of an open
+  subscheme whose centre avoids the preimage of an open `U` extends to a proper blow-up of the scheme,
+  with centre disjoint from `U`, restricting to the given one in a cartesian square).
 - `TauCeti.AlgebraicGeometry.IsModification` (`AlgebraicGeometry/Morphisms/Modification/Basic.lean`:
   proper, an isomorphism over a dense open with dense preimage) and
   `TauCeti.AlgebraicGeometry.IsModification.birational`.

@@ -234,7 +234,7 @@ the ring of sections over every affine open is quasi-excellent. -/
 def IsQuasiExcellentScheme (X : Scheme.{u}) : Prop :=
   ∀ U : X.affineOpens, IsQuasiExcellentRing Γ(X, U)
 
-/-- **The cofinal form in characteristic zero** (README §6.2; Temkin 2024, Remark 2.1.11 (iii),
+/-- **The cofinal form in characteristic zero** (README §6.2; Temkin 2024, Remark 2.1.11 (iii)–(iv),
 after Zariski). Every valuation with a centre on an integral Noetherian quasi-excellent scheme over
 `ℚ` (all of whose residue fields have characteristic zero) is uniformizable. The logarithmic form
 of README §6.2 is not stated (module docstring). -/
@@ -245,12 +245,10 @@ theorem isUniformizable_of_charZero {X : Scheme.{u}} [IsIntegral X] [IsNoetheria
   sorry
 
 /-- **Local uniformization in dimension at most three** (README §6.4). Let `X` be an integral
-Noetherian quasi-excellent scheme of dimension at most three, separated if its dimension is three.
-Every valuation with a centre `c` on `X` has local uniformization on the local ring at the centre
-point. -/
+Noetherian quasi-excellent scheme of dimension at most three. Every valuation with a centre `c` on
+`X` has local uniformization on the local ring at the centre point. -/
 theorem hasLocalUniformization_of_dim_le_three {X : Scheme.{u}} [IsIntegral X] [IsNoetherian X]
     (hX : IsQuasiExcellentScheme X) (hdim : topologicalKrullDim X ≤ 3)
-    (hsep : topologicalKrullDim X = 3 → X.IsSeparated)
     (V : ValuationSubring X.functionField) (c : Spec (CommRingCat.of V) ⟶ X)
     (hc : IsCentre V c) : HasLocalUniformization (X.presheaf.stalk (c (closedPoint V))) V := by
   sorry
