@@ -1,0 +1,40 @@
+schema = "tauceti-roadmap-sources/v1"
+roadmap = "RightEquivalenceOfFormalPowerSeries"
+
+[[source]]
+id = "BGM"
+authors = "Yousra Boubakri, Gert-Martin Greuel, Thomas Markwig"
+title = "Invariants of Hypersurface Singularities in Positive Characteristic"
+year = 2010
+venue = "Rev. Math. Comp. 25, 1 (2011), 61-85"
+doi = "10.1007/s13163-010-0056-1"
+arxiv = "1005.4503v3"
+locator_scheme = "theorem"
+locator = "Theorem 2.1"
+url = "https://arxiv.org/abs/1005.4503v3"
+fetched_from = "https://arxiv.org/pdf/1005.4503v3"
+fetched_at = "2026-12-08T01:56:07Z"
+sha256 = "5a832be6181e10fa51cd077be29fb677772840867eefc729d7959f2260a840d6"
+licence_class = "open-repository"
+status = "certified"
+accessed = "2026-12-08"
+version_note = "arXiv v3"
+cited_for = ["2.1"]
+
+[[source]]
+id = "Greuel"
+authors = "Gert-Martin Greuel"
+title = "Singularities in any Characteristic"
+year = 2026
+arxiv = "2602.02042v2"
+locator_scheme = "theorem"
+locator = "Theorem 2.4"
+url = "https://arxiv.org/abs/2602.02042v2"
+fetched_from = "https://arxiv.org/pdf/2602.02042v2"
+fetched_at = "2026-12-08T01:56:14Z"
+sha256 = "9ed79c0f9cfa26e749b79bb9146cea5601362669522f234169b87d53041e4398"
+licence_class = "open-repository"
+status = "certified"
+accessed = "2026-12-08"
+version_note = "arXiv v2"
+cited_for = ["4.1"]
