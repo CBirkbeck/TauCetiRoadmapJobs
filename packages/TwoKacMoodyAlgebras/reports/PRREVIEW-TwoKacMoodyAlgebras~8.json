@@ -1,0 +1,16 @@
+{
+ "review": {
+  "status": "accepted",
+  "reviewer": "independent-review-PRREVIEW-TwoKacMoodyAlgebras~8",
+  "head": "e658392121a60635bfcc0a41281e8fbdb2e108c0",
+  "pr": 4043,
+  "folder": "TwoKacMoodyAlgebras",
+  "date": "2026-12-08",
+  "findings": 0,
+  "blocking": 0,
+  "corrections": 0,
+  "format_notes": 0,
+  "notes": "incremental re-review of 27 changed lines since 4a3384e: previous C01, N01, N02 repaired; the conversion factor of the Convention of 5.3 recomputed against EquivariantGlNLinkHomology §§2.2 and 3.3 at its open head; the sign of (3-2) recomputed on a 1-labelled curl; Rose–Wedrich (2.10)–(2.13), Example 52, Remark 56 and Ehrig–Tubbenhauer–Wedrich Def. 3.3, (3-2), Remark 3.8 read on arXiv; QuantumEnvelopingAlgebras §5.3 resolved on main; automatic checks all passed; dependency check 0 problems; Suggested.lean elaborates with the sorry warning only; one bullet for the human reviewers (the comparison of differentials in 5.3 has no source proof).",
+  "text": "ce9dee9ebf1d95e7"
+ }
+}
