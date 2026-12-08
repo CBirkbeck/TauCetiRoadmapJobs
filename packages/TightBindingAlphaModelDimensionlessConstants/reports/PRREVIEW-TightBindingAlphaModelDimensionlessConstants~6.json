@@ -1,0 +1,16 @@
+{
+ "review": {
+  "status": "accepted",
+  "reviewer": "independent-review-PRREVIEW-TightBindingAlphaModelDimensionlessConstants~6",
+  "head": "5cc5df03b02cdd83fab267db1810a9c81353df98",
+  "pr": 3912,
+  "folder": "TightBindingAlphaModelDimensionlessConstants",
+  "date": "2026-12-08",
+  "findings": 0,
+  "blocking": 0,
+  "corrections": 4,
+  "format_notes": 2,
+  "notes": "Full review. The previous review's finding (GraphSpectra credited with nonexistent declarations) is repaired; its corrections and notes are repaired except one stale name in the description. All 12 sampled targets and every statement recomputed (exact values at d = 2, 3, 4; floats for d up to 20000 and d = 1e7; variance bridge for d = 1..30; degenerate N, t, a, k, n; 20000 random spectra for Layer 4); all true as written. Brouwer-Haemers 1.4.4 p. 9 read in the cached text; six physlib files opened and the cited declarations found. Dependency check 0 problems; Suggested.lean elaborates with sorry as the only warning (18); padding probe run on a scratch copy; automatic checks all passed. Four small corrections (scope sentence about Tau Ceti declarations not at the pin; the bridge prefactor unexplained; 4.2 hypothesis not repeated; stale name in the description) and two format notes. Scope, licence and the unconsumed Layer 4 left for the human reviewers.",
+  "text": "1e924f06bb3ea2b3"
+ }
+}
