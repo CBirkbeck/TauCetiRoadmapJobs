@@ -1,0 +1,16 @@
+{
+ "review": {
+  "status": "accepted",
+  "reviewer": "independent-review-PRREVIEW-HalfSpaceElasticityAndHertzContact~1",
+  "head": "27db9c7cc88991c13296a6e925f9b6c9cd157b93",
+  "pr": 4786,
+  "folder": "HalfSpaceElasticityAndHertzContact",
+  "date": "2026-12-08",
+  "findings": 0,
+  "blocking": 0,
+  "corrections": 1,
+  "format_notes": 5,
+  "notes": "Full review. Sample: all ten sampled targets (1.1, 1.2, 2.1, 2.2, 2.3, 3.1, 4.1, 4.2, 4.3, 4.4) recomputed: Kelvin, Boussinesq, Cerruti and Flamant fields, Navier equations, stresses and degenerate-constant Checks by 70-digit finite differences for four pairs of Lame constants; Hertz's identity numerically on three ellipses and a boundary point against Carlson integrals; contact law both directions; flat punch; impact law by integrating the equation. Source locators: 0 of 17 checked, Love 1906 not readable through the sources service (Internet Archive host unclassified), recorded as a missing text and under Not verifiable. Library: 31 cited declarations checked at the pins (one needs its namespace). Supplier EllipsoidalFiguresOfEquilibrium 1.1-1.2 resolved at its open head. Automatic checks all passed; Suggested.lean elaborates with sorry as the only warning; one-tactic probe closes 0 of 9 theorems; dependency check 0 problems. One small correction (flat-punch displacement reading not covered by 3.1's bounded pressure), five format notes. Scope and the licence status of the source copy left to the human reviewers.",
+  "text": "8ed477830ad6faa7"
+ }
+}
