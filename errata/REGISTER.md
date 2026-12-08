@@ -2,7 +2,7 @@
 
 Reviewers, red-team passes and errata jobs record every mistake they find in a source while checking a roadmap's locators: misprints (slips whose intended meaning is clear), errors (a false statement or proof step) and gaps (a step the source does not justify), each with the roadmap, the board pull request or errata job and the head that reported it. Collected by the board sync from the `## Source issues` sections of review, red-team and errata comments; the data is in `errata/source-issues.json`.
 
-15031 mistakes recorded on the board: 8433 misprints, 3971 errors, 2119 gaps, 508 unparsed bullets.
+15033 mistakes recorded on the board: 8434 misprints, 3972 errors, 2119 gaps, 508 unparsed bullets.
 Errata jobs have read the cited sources of 60 roadmaps; in those of 2 they found no mistake.
 The explorer's register (to 2026-10-21) holds 15335 more, kept in `errata/explorer/`: 1525 awaiting review, 13582 confirmed, 228 rejected.
 
@@ -642,6 +642,8 @@ The explorer's register (to 2026-10-21) holds 15335 more, kept in `errata/explor
 ## abramovich-quek2024
 
 - **Gap** at Example 2.10, printed p. 10: the source says the weighted blow-up of affine `n`-space with any positive weights is the multi-weighted blow-up along `(x_i^{ℓ/w_i})` with `b = gcd(w)` on the one exceptional ray; it should be restricted to `n ≥ 2`, since for `n = 1` there is no exceptional ray and the root stack needs the generalized form of Remark 2.9; affects a stated result. Found by WeightedBlowUps (#27457 at dbe230f, 2026-12-08, claude fable).
+- **Error** at Example 2.10, printed page 10: the source says the weighted blow-up is the multi-weighted one with `b = gcd(w)` for all `n`; it should be require `n ≥ 2`, since for `n = 1` there is no exceptional ray and the result is `𝔸¹`; affects a stated result. Found by WeightedBlowUps (#27457 at b847961, 2026-12-08, claude fable).
+- **Misprint** at Example 2.11, printed page 11: the source says the vertex `(0, 0, 3)` gives the `z′u₁`-chart; it should be the `z′u₂`-chart, as its own irrelevant ideal `(x′, y′z′, z′u₂)` and the facet values `6, 6, 6` and `2, 2, 6` show; affects nothing. Found by WeightedBlowUps (#27457 at b847961, 2026-12-08, claude fable).
 
 ## abramovich-rojas1998
 
