@@ -1,0 +1,16 @@
+{
+ "review": {
+  "status": "accepted",
+  "reviewer": "independent-review-PRREVIEW-IntegrableSystems~31",
+  "head": "2279c5ebd74b8da72560b8d5d6ad089764da981b",
+  "pr": 4352,
+  "folder": "SymplecticGeometry/IntegrableSystems",
+  "date": "2026-12-08",
+  "findings": 0,
+  "blocking": 0,
+  "corrections": 0,
+  "format_notes": 1,
+  "notes": "review of the change against main: 18 changed lines since 109d9bc. Checked: the nine renamed prose lines of README.md (sections 3.3, 4.2, Layer 3 dependencies, scope, supplier contracts); of the seeded sample, 3.3 and 4.2 fall in the change and were recomputed (Noether sign, cotangent-lift momentum map of SO(2) equals q1p2-q2p1); Cannas da Silva Thm 24.1 p. 147 read at its locator; four Tau Ceti declarations opened at the pin; HamiltonianReduction R1/R3 resolved at this head; no layer, heading or Lean declaration changed; automatic checks all passed; depcheck 0 problems; Suggested.lean elaborates with sorry warnings only. One format note on untouched text; one terminology question for the human reviewers.",
+  "text": "1ed344e6a4f79bbe"
+ }
+}
