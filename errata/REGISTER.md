@@ -2,7 +2,7 @@
 
 Reviewers, red-team passes and errata jobs record every mistake they find in a source while checking a roadmap's locators: misprints (slips whose intended meaning is clear), errors (a false statement or proof step) and gaps (a step the source does not justify), each with the roadmap, the board pull request or errata job and the head that reported it. Collected by the board sync from the `## Source issues` sections of review, red-team and errata comments; the data is in `errata/source-issues.json`.
 
-14986 mistakes recorded on the board: 8413 misprints, 3965 errors, 2105 gaps, 503 unparsed bullets.
+14991 mistakes recorded on the board: 8415 misprints, 3967 errors, 2106 gaps, 503 unparsed bullets.
 Errata jobs have read the cited sources of 60 roadmaps; in those of 2 they found no mistake.
 The explorer's register (to 2026-10-21) holds 15335 more, kept in `errata/explorer/`: 1525 awaiting review, 13582 confirmed, 228 rejected.
 
@@ -1194,8 +1194,11 @@ The explorer's register (to 2026-10-21) holds 15335 more, kept in `errata/explor
 ## amr1999
 
 - **Error** at Example 4.1: the source says the eight-cone cobordism is π-nonsingular; it should be π-singular, with another example needed; affects nothing; corrected in print at matsuki2000, item 3. Found by ToricWeakFactorization (#27317 at 90e500b, 2026-12-08, claude fable).
+- **Error** at Example 4.1: the source says the eight-cone cobordism between the two square fans is π-nonsingular; it should be π-singular, with another example for non-collapsibility; affects nothing; corrected in print at matsuki2000, item 3. Found by ToricWeakFactorization (#27376 at 68377bb, 2026-12-08, claude fable).
+- **Error** at Proposition 7.8 and §7: the source says its procedure keeps the pointing-up condition and yields strong factorization; it should be not claim this, the condition can be lost; affects a stated result; corrected in print at matsuki2000, item 1. Found by ToricWeakFactorization (#27376 at 68377bb, 2026-12-08, claude fable).
 - **Misprint** at the end of the proof of Proposition 4.7 (arXiv p. 19): the source says Step 3 completes the proof of Theorem 4.5; it should be Theorem 4.3, whose three steps these are; affects nothing. Found by ToricWeakFactorization (#27317 at 90e500b, 2026-12-08, claude fable).
 - **Gap** at the proof of Proposition 4.7 (arXiv p. 18, last display): the source says an assembling is closed by two cones on the lifted rays; it should be their joins with the lifted cones of the link of the assembled cone; affects the proof. Found by ToricWeakFactorization (#27317 at 90e500b, 2026-12-08, claude fable).
+- **Gap** at the proof of Proposition 4.7 (the star assembling case): the source says the source closes the construction with two cones over τ only; it should be add the cones joining them with the link of τ when τ lies in a larger cone; affects the proof. Found by ToricWeakFactorization (#27376 at 68377bb, 2026-12-08, claude fable).
 
 ## an
 
@@ -18524,7 +18527,9 @@ The explorer's register (to 2026-10-21) holds 15335 more, kept in `errata/explor
 
 - **Misprint** at Definition 4.2.1, type (2): the source says the symmetric case has k at least two and k equal to one; it should be k at least two and l equal to one; affects nothing. Found by ToricWeakFactorization (#27317 at 90e500b, 2026-12-08, claude fable).
 - **Misprint** at Definition 4.2.1, type (5): the source says the symmetric case has k at least one and positive sign; it should be k at least two and negative sign, by the definition of the sign just above; affects nothing. Found by ToricWeakFactorization (#27317 at 90e500b, 2026-12-08, claude fable).
+- **Misprint** at Definition 4.2.1, types (2) and (5): the source says "k ≥ 2 and k = 1" and gives sign + in the symmetric case of (5); it should be l = 1 and sign −; affects nothing. Found by ToricWeakFactorization (#27376 at 68377bb, 2026-12-08, claude fable).
 - **Misprint** at Lemma 3.4.2: the source says both alternatives of the statement concern the upper boundary; it should be the upper boundary for a negative coefficient and the lower boundary for a positive one; affects nothing. Found by ToricWeakFactorization (#27317 at 90e500b, 2026-12-08, claude fable).
+- **Misprint** at Lemma 3.4.2: the source says upper boundary in both alternatives; it should be lower boundary in the second, for an omitted ray of positive coefficient; affects nothing. Found by ToricWeakFactorization (#27376 at 68377bb, 2026-12-08, claude fable).
 - **Misprint** at the proof of Corollary 4.4.2: the source says cones of type (3) have one positive and one negative ray; it should be type (4), the type with a single ray of each sign; affects nothing. Found by ToricWeakFactorization (#27317 at 90e500b, 2026-12-08, claude fable).
 - **Misprint** at §4.6, Step 2a: the source says the count of cones does not increase by Lemma 4.4.1; it should be Corollary 4.4.2, since 4.4.1 is a definition; affects nothing. Found by ToricWeakFactorization (#27317 at 90e500b, 2026-12-08, claude fable).
 
