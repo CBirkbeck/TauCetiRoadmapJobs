@@ -1,0 +1,16 @@
+{
+ "review": {
+  "status": "needs_changes",
+  "reviewer": "independent-review-PRREVIEW-GenericQuantumGroupTensorCategories~1",
+  "head": "fddb1de3ecc004c928bbeddf0a04116bab7f231f",
+  "pr": 4750,
+  "folder": "GenericQuantumGroupTensorCategories",
+  "date": "2026-12-08",
+  "findings": 4,
+  "blocking": 4,
+  "corrections": 5,
+  "format_notes": 2,
+  "notes": "Full review. Sampled sections 0.1, 0.2, 1.1, 1.2, 2.1, 2.2 carry no source locators (R03); EGNO read at 5.8, 8.3, 8.10, 8.11 from the authors' page; Jantzen, Lusztig and Kassel not readable. Supplier citations resolved against QuantumGroupsAtRootsOfUnity, NonsymmetricTannakaReconstruction and HopfBraidingAndDoubles at their open heads and QuantumEnvelopingAlgebras, KacMoodyPartII, PivotalSpherical on main. Pinned Tau Ceti opened for the finite dual, FiniteHopfModuleCat and comodule categories. Conventions and worked examples recomputed (twist 3/2, R scalar 1/2, quantum dimension, S^2 against the pivot). Dependency check: 0 problems, no UPWARD or CYCLE. The one automatic failure (no Suggested.lean) is real and is R04; no elaboration was possible. No check set aside.",
+  "text": "02c5b098fc2b9db7"
+ }
+}
