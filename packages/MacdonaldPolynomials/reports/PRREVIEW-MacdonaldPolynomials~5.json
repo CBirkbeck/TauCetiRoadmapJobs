@@ -1,0 +1,16 @@
+{
+ "review": {
+  "status": "accepted",
+  "reviewer": "independent-review-PRREVIEW-MacdonaldPolynomials~5",
+  "head": "494f328866edc8c9cc963307ba8dffa0be81e1ad",
+  "pr": 4803,
+  "folder": "MacdonaldPolynomials",
+  "date": "2026-12-08",
+  "findings": 0,
+  "blocking": 0,
+  "corrections": 0,
+  "format_notes": 0,
+  "notes": "incremental re-review of 17 changed lines since 68d17fd. The previous review had no finding; its C01, C02, N01, N02 and its locator question are all repaired or answered. Changed passages recomputed: the q-adic product form of the Cauchy kernel in 2.1 (degrees 1 and 2), the positive-alpha regularity and positive definiteness of 3.1 (degree 2, control at alpha=-1), the alpha=1 and alpha=2 comparisons of 3.2; SchurWeyl 7.5 and DoubleAffineHeckeAlgebras 3.2 resolved. Seeded sample (1.1-3.2): source locators not verifiable, Macdonald 1995 and Stanley 1989 not legally readable. Automatic checks all passed; dependency check 0 problems; Suggested.lean elaborates with three sorry warnings only; pull request text agrees with the head.",
+  "text": "87ed6e607d9f1b18"
+ }
+}
