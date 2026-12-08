@@ -1,0 +1,16 @@
+{
+ "review": {
+  "status": "needs_changes",
+  "reviewer": "independent-review-PRREVIEW-PadicPeriodRings~28",
+  "head": "30a5c546d793ba81655a3f44b58ba127811e471b",
+  "pr": 4656,
+  "folder": "PadicPeriodRings",
+  "date": "2026-12-08",
+  "findings": 3,
+  "blocking": 3,
+  "corrections": 6,
+  "format_notes": 2,
+  "notes": "review of the change against main: 590 changed lines since e13c39f. Checked: every added or changed passage of the README and the docstring-only change of Suggested.lean; the merge-base README against the head line by line (107 base lines not verbatim in the head, one item removed, ids 1.3-1.6, 3, 4, 4.1-4.3 and Layer 2 given other subjects); the seeded sample (0.4, 1.1-1.5, 2.2-2.5, 2.8, 4.1, 5.5, 6.3, 7.3) with 38 locators read in Brinon-Conrad, Fontaine-Ouyang, Fontaine 1994 (both papers), Serre 1961 and Colmez 1998 (37 match, one page off); an adversarial table of 21 rows with computed values; the cited Tau Ceti declarations at the pin (11 named as existing are absent); 21 cross-roadmap section ids resolved at this head; dependency check 0 problems; Suggested.lean elaborates with 14 sorry warnings only; one automatic check (a process-word hit on 'catalogue') set aside as a false positive. Findings: the injectivity of K tensor B_st into B_dR is used and needed but is no target (P1); the presentation embedding of the divided-power envelope was removed (P1); section and layer ids of main reused for other subjects (P1). Serre's Local Fields and Tate 1967 not readable legally: cited by locator only.",
+  "text": "f14bf25c9fa3d361"
+ }
+}
