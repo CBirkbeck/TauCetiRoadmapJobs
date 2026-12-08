@@ -1,0 +1,40 @@
+schema = "tauceti-roadmap-sources/v1"
+roadmap = "GeometricalOpticsAndPerfectImaging"
+
+[[source]]
+id = "Marle2014"
+authors = "Charles-Michel Marle"
+title = "A direct proof of Malus' theorem using the symplectic structure of the set of oriented straight lines"
+year = 2014
+arxiv = "1409.0381v1"
+locator_scheme = "theorem"
+locator = "Proposition 5.1; Theorem 6.1"
+url = "https://arxiv.org/abs/1409.0381v1"
+fetched_from = "https://arxiv.org/pdf/1409.0381v1"
+fetched_at = "2026-12-08T02:07:54Z"
+sha256 = "67afb255d493a66dbc46268d47718e68965ddcba0e3f7851bd776a9e10b695a3"
+licence_class = "open-repository"
+status = "certified"
+accessed = "2026-12-08"
+version_note = "arXiv v1"
+cited_for = ["2.1, 2.2"]
+
+[[source]]
+id = "TycEtAl2011"
+authors = "Tomas Tyc, Lenka Herzanova, Martin Sarbort, Klaus Bering"
+title = "Absolute instruments and perfect imaging in geometrical optics"
+year = 2011
+venue = "New J. Phys. 13, 115004 (2011)"
+doi = "10.1088/1367-2630/13/11/115004"
+arxiv = "1107.2524v1"
+locator_scheme = "equation"
+locator = "§2.1 eq. (1); §5 eqs. (20), (21)"
+url = "https://arxiv.org/abs/1107.2524v1"
+fetched_from = "https://arxiv.org/pdf/1107.2524v1"
+fetched_at = "2026-12-08T02:08:00Z"
+sha256 = "9fcd366d7fef99d83499a6da78ba8e3050a173de4713a7e69b461be58931d6a6"
+licence_class = "open-repository"
+status = "certified"
+accessed = "2026-12-08"
+version_note = "arXiv v1"
+cited_for = ["4.1, 4.2, 4.3"]
