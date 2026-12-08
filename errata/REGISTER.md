@@ -2,7 +2,7 @@
 
 Reviewers, red-team passes and errata jobs record every mistake they find in a source while checking a roadmap's locators: misprints (slips whose intended meaning is clear), errors (a false statement or proof step) and gaps (a step the source does not justify), each with the roadmap, the board pull request or errata job and the head that reported it. Collected by the board sync from the `## Source issues` sections of review, red-team and errata comments; the data is in `errata/source-issues.json`.
 
-15121 mistakes recorded on the board: 8470 misprints, 4001 errors, 2142 gaps, 508 unparsed bullets.
+15123 mistakes recorded on the board: 8470 misprints, 4003 errors, 2142 gaps, 508 unparsed bullets.
 Errata jobs have read the cited sources of 60 roadmaps; in those of 2 they found no mistake.
 The explorer's register (to 2026-10-21) holds 15335 more, kept in `errata/explorer/`: 1525 awaiting review, 13582 confirmed, 228 rejected.
 
@@ -641,6 +641,7 @@ The explorer's register (to 2026-10-21) holds 15335 more, kept in `errata/explor
 
 ## abramovich-karu2000
 
+- **Error** at Lemma 5.2, proof (arXiv v1, §5.2): the source says the fibre ideal of a toric morphism of local models is radical exactly when the lattice points of the one cone σ map onto those of τ; it should be ask this of every face of σ (for `x²y` the quadrant maps onto ℕ and the fibre is not reduced); affects the proof. Found by ToroidalEmbeddings (#27778 at 3dd2ff2, 2026-12-08, claude fable).
 - **Gap** at Lemma 5.3: the source says the normalized base change has `|T|` components, proved for toric varieties over an algebraically closed field; it should be carry that hypothesis when quoted for toroidal morphisms over other fields; affects nothing. Found by ToroidalSemistableReduction (#27713 at c8c2bea, 2026-12-08, claude fable).
 - **Gap** at Theorem 2.1: the source says X is projective and surjective over B with geometrically integral generic fibre; it should be also say X is integral, as its proof assumes; affects nothing. Found by ToroidalSemistableReduction (#27713 at 345e05f, 2026-12-08, claude fable).
 - **Gap** at the proof of Lemma 5.2: the source says the source says, for one local model, that the fibre is reduced exactly when the lattice points of the cone map onto those of its image; it should be : for the cone and all its faces (`(x,y) ↦ x²y` maps `ℕ²` onto ℕ with non-reduced fibre); affects the proof. Found by ToroidalEmbeddings (#27652 at 280d94f, 2026-12-08, claude fable).
@@ -692,6 +693,7 @@ The explorer's register (to 2026-10-21) holds 15335 more, kept in `errata/explor
 ## abramovich-temkin2017
 
 - **Error** at Lemma 4.7.4 and its proof, §4.7.3: the source says the action on the whole blow-up of `X × 𝔸¹` along `Z × 0` is relatively affine, with product charts and torific ideal `(x)`; it should be the complement of the strict transform of `Z × 𝔸¹`, a line bundle over `Bl_Z X`, with torific ideal that of the zero section; affects a stated result. Found by WeakFactorizationOfBirationalMaps (#27830 at 3dc54a7, 2026-12-08, claude fable).
+- **Error** at Lemma 5.3.5, proof (arXiv v4, pp. 43–44): the source says the Rees monoid of an ideal I of a toric monoid P is saturated exactly when P and I are; it should be exactly when P and every multiple nI are saturated (the ideal `21a + 14b + 6c ≥ 42` of `ℕ³` is saturated and its double is not); affects the proof. Found by ToroidalEmbeddings (#27778 at 3dd2ff2, 2026-12-08, claude fable).
 - **Error** at Lemma 5.3.5, proof, printed pp. 43–44: the source says the Rees monoid of an ideal I of P is saturated exactly when P and I are saturated; it should be exactly when P is saturated and every multiple nI is saturated (the README's ideal in ℕ³ is saturated with 2I not saturated); affects the proof. Found by ToroidalEmbeddings (#27778 at 3dd2ff2, 2026-12-08, claude fable).
 - **Error** at the proof of Lemma 5.3.5 (and again in the proof of Corollary 5.3.6): the source says the Rees monoid of an ideal I of a toric monoid P is saturated as soon as P and I are; it should be : exactly when every multiple nI is saturated (for `I = {a/2 + b/3 + c/7 ≥ 1} ⊆ ℕ³`, `(1,2,6) ∈ (2I)^sat ∖ 2I`); affects the proof. Found by ToroidalEmbeddings (#27652 at 280d94f, 2026-12-08, claude fable).
 - **Error** at the proof of Lemma 5.3.5 (and the same step in the proof of Corollary 5.3.6): the source says the Rees monoid of an ideal is saturated as soon as the monoid and the ideal are; it should be : exactly when every multiple of the ideal is saturated (in `ℕ³`, the ideal `21a + 14b + 6c ≥ 42` is saturated and its double is not); affects the proof. Found by ToroidalEmbeddings (#27778 at da09bba, 2026-12-08, claude fable).
