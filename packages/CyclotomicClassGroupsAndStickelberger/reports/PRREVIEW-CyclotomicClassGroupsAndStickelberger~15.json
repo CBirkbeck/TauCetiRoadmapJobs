@@ -1,0 +1,16 @@
+{
+ "review": {
+  "status": "accepted",
+  "reviewer": "independent-review-PRREVIEW-CyclotomicClassGroupsAndStickelberger~15",
+  "head": "608f067cb2b2c698e8a4caf36a29c1e4f5bfbb2c",
+  "pr": 4687,
+  "folder": "CyclotomicClassGroupsAndStickelberger",
+  "date": "2026-12-08",
+  "findings": 0,
+  "blocking": 0,
+  "corrections": 0,
+  "format_notes": 0,
+  "notes": "review of the change against main: 6 changed lines since 0a7d567. Checked: the three changed README passages (the 4.4 Needs line, the 4.4 schematic-closure paragraph, the ModularCurves supplier contract) against ModularCurves 0.2, 0.3 and 0.10 at this head; the previous review's C01 is repaired in both places; Raynaud 2.1 pp.259-260 read at its locator; 8 library declarations opened at the pins; record kept (9 layers, no heading or Lean declaration changed); dependency check 0 problems; automatic checks all passed; Suggested.lean elaborates with sorry warnings only. The seeded sample has no target in changed or affected text. One question for the author on untouched text; Tate 1.4 not verifiable (uncertified).",
+  "text": "6ce9862e3d30a8d1"
+ }
+}
