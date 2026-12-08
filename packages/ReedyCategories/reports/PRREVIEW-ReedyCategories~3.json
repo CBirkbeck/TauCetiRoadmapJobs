@@ -1,0 +1,16 @@
+{
+ "review": {
+  "status": "needs_changes",
+  "reviewer": "independent-review-PRREVIEW-ReedyCategories~3",
+  "head": "ef8e789b3888662034766ba5eaa6bfe1d021bece",
+  "pr": 4661,
+  "folder": "ModelCategoryTheory/ReedyCategories",
+  "date": "2026-12-08",
+  "findings": 1,
+  "blocking": 1,
+  "corrections": 4,
+  "format_notes": 2,
+  "notes": "Full review. All six findings and the eight minor remarks of the previous review are repaired. One new finding (P2): the last clause of 5.1.4 (cells of a projective Reedy left map are cell complexes) is false, witness the group of order 2 on rational vector spaces. Seeded sample 1.1-6.2 and every other statement recomputed; locators read in Riehl (63), Berger-Moerdijk (12), Shulman (3), HTT (8); Hovey Thm 5.2.5 not readable. Suggested.lean elaborates with sorry the only warning; #check of all 14 declarations, no binder lost. Dependency check: 0 problems. Automatic checks: admitted proof fields in two defs raised as a small correction (no data admitted); the sibling-module import as a format note; the outside-folder report set aside (base branch rewritten after this head, files identical), with a rebase asked for as a small correction.",
+  "text": "1fadbedd097c6a88"
+ }
+}
