@@ -1,0 +1,16 @@
+{
+ "review": {
+  "status": "accepted",
+  "reviewer": "independent-review-PRREVIEW-PadicHodgeRegulators~17",
+  "head": "dbc05b14977a693dbc353e00478b92318abf63ee",
+  "pr": 4656,
+  "folder": "PadicHodgeRegulators",
+  "date": "2026-12-08",
+  "findings": 0,
+  "blocking": 0,
+  "corrections": 0,
+  "format_notes": 1,
+  "notes": "incremental re-review of 0 changed lines since 30a5c54. Checked: the title and description against the head and the folder's change against main (12 citation lines; no sentence contradicted, the seven conflicting open pull requests named with their order); every PadicPeriodRings, PadicHodgeTheory and SelmerIwasawaCohomology citation of the README against those READMEs at this head, which changed since 30a5c54 (all sections present with the cited subjects); three adversarial rows with computed values; no seeded sample target falls in a changed passage (there is none). Automatic checks all pass; depcheck 0 problems, no UPWARD or CYCLE; Suggested.lean elaborates with sorry warnings only (lines 48, 86, 107). One format note carried over (contract lines wider than the Needs lines). Kato1993 and BK1990 not readable, as before. Human reviewers' decision on the PadicPeriodRings numbering applied.",
+  "text": "d260e31dc0a1d59e"
+ }
+}
