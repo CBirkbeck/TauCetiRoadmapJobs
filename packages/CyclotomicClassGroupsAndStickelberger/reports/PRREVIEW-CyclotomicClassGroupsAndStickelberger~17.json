@@ -1,0 +1,16 @@
+{
+ "review": {
+  "status": "accepted",
+  "reviewer": "independent-review-PRREVIEW-CyclotomicClassGroupsAndStickelberger~17",
+  "head": "3b31ce5026063e18951bfcee1f3f3e01d91d15d2",
+  "pr": 4687,
+  "folder": "CyclotomicClassGroupsAndStickelberger",
+  "date": "2026-12-08",
+  "findings": 0,
+  "blocking": 0,
+  "corrections": 0,
+  "format_notes": 0,
+  "notes": "incremental re-review of 0 changed lines since 608f067; the previous review had no findings. Checked: the pull request's title and description against the head (the sentence on this roadmap matches the three changed README passages; nothing unstated); the 6-line change against the base; ModularCurves 0.10, 0.2, 0.3 and 7.1 PD-2 resolved at this head; adversarial rows computed for the 0.10 quotient and the supplier contract; dependency check 0 problems; automatic checks all passed; Suggested.lean elaborates with 21 sorry warnings only. Seeded sample falls in no changed passage. One question for the author carried over (untouched text, line 816).",
+  "text": "e903a79603fc8237"
+ }
+}
