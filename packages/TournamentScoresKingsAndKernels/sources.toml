@@ -1,0 +1,35 @@
+schema = "tauceti-roadmap-sources/v1"
+roadmap = "TournamentScoresKingsAndKernels"
+
+[[source]]
+id = "ErdosEtAl2023"
+authors = "Péter L. Erdős, Ervin Győri, Tamás Róbert Mezei, Nika Salia, Mykhaylo Tyomkyn"
+title = "On the Small Quasi-kernel conjecture"
+year = 2023
+arxiv = "2307.04112v3"
+locator_scheme = "theorem"
+locator = "Theorem 1"
+url = "https://arxiv.org/abs/2307.04112v3"
+fetched_from = "https://arxiv.org/pdf/2307.04112v3"
+fetched_at = "2026-12-08T10:42:09Z"
+sha256 = "c0f1ec0f6c40ced2fdeb76d98ea27b531fd182b5ff479cc79232542a750bd363"
+licence_class = "open-repository"
+status = "certified"
+accessed = "2026-12-08"
+version_note = "arXiv v3"
+cited_for = ["4.4"]
+
+[[source]]
+id = "KostochkaLuoShan2020"
+arxiv = "2001.04003v1"
+locator_scheme = "theorem"
+locator = "Theorem 1"
+url = "https://arxiv.org/abs/2001.04003v1"
+fetched_from = "https://arxiv.org/pdf/2001.04003v1"
+fetched_at = "2026-12-08T10:43:13Z"
+sha256 = "b08b7567ac71aeab9a3f55f4ffb437faacb2c025b61e7177aacb78e743a1e8e9"
+licence_class = "open-repository"
+status = "certified"
+accessed = "2026-12-08"
+version_note = "arXiv v1"
+cited_for = ["4.3"]

@@ -1,0 +1,16 @@
+{
+ "review": {
+  "status": "accepted",
+  "reviewer": "independent-review-PRREVIEW-TournamentScoresKingsAndKernels~1",
+  "head": "53f6cf16c14c65fae04db515ebdf7f7b96582e41",
+  "pr": 4765,
+  "folder": "TournamentScoresKingsAndKernels",
+  "date": "2026-12-08",
+  "findings": 0,
+  "blocking": 0,
+  "corrections": 1,
+  "format_notes": 1,
+  "notes": "Full review. Seeded sample 1.1-4.4: every statement, route and Check recomputed by hand and by an independent exhaustive enumeration (all tournaments on at most 6 vertices; all digraphs with loops on at most 4 vertices, at most 3 for 3.1; subset form for all d up to n+2 on at most 4 vertices): all counts in the Checks confirmed. Sources: survey arXiv:2307.04112v3 and Kostochka-Luo-Shan arXiv:2001.04003v1 read at their locators (6 locators); Moon (Project Gutenberg host refused by the sources service, request filed) and Diestel (protected preview PDFs, no text obtainable) not verifiable. 24 library declarations opened at the pins; 6 cross-roadmap citations resolved on main; dependency check 0 problems; Suggested.lean elaborates with sorry as the only warning, 16 signatures compared, one-tactic probe closes none. Automatic checks all passed, none set aside. One source misprint recorded. Human reviewers: unread sources, PaperLib reuse, scope.",
+  "text": "921e1d544047fdbb"
+ }
+}
