@@ -1,0 +1,16 @@
+{
+ "review": {
+  "status": "accepted",
+  "reviewer": "independent-review-PRREVIEW-PivotalSpherical~13",
+  "head": "32e5d507922d72bfe7db4e7a915a2bea15f8d35e",
+  "pr": 4745,
+  "folder": "PivotalSpherical",
+  "date": "2026-12-08",
+  "findings": 0,
+  "blocking": 0,
+  "corrections": 0,
+  "format_notes": 0,
+  "notes": "incremental re-review of 56 changed lines since 4686573 (README only). Previous C01, C02, N01, N02 all repaired. Checked: the rewritten 11.6 route recomputed on Vec, Vec(C2), Vec(S3) and Yang-Lee; README hypotheses against the Lean signature of frobeniusPerronGlobalDim_center; five Tau Ceti declarations opened at the pin; EGNO Theorem 6.2.1, Lemma 6.2.4, Proposition 7.16.5, Theorem 7.16.6 at their locators; no seeded-sample target lies in changed text. Automatic checks all passed; depcheck 0 problems; Suggested.lean elaborates with 20 sorry warnings only; nothing changed outside the folder; title and description agree with the head. One question of form for a human (credit line in 11.6).",
+  "text": "eb22a1c3b4e6f68f"
+ }
+}
