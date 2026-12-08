@@ -1,0 +1,16 @@
+{
+ "review": {
+  "status": "accepted",
+  "reviewer": "independent-review-PRREVIEW-WeightsInEtaleCohomology~8",
+  "head": "30a5c546d793ba81655a3f44b58ba127811e471b",
+  "pr": 4656,
+  "folder": "WeightsInEtaleCohomology",
+  "date": "2026-12-08",
+  "findings": 0,
+  "blocking": 0,
+  "corrections": 0,
+  "format_notes": 0,
+  "notes": "incremental re-review of 2 changed lines since a7a9df2: the narrowed citation in 3.10 (PadicPeriodRings 5.5 for N_pi = e_K N_p) read against PadicPeriodRings 5.5 and FiniteFlatGroupsAndIntegralPadicHodgeTheory R07.3.0 at this head, both state the identity; values recomputed against the Checks of 3.10; the sixteen PadicPeriodRings headings cited in the next sentence resolve at this head; previous format note N01 repaired; seeded sample falls in the change only at 3.10; automatic checks all passed; depcheck 0 problems; Suggested.lean elaborates with sorry as the only warning; no change outside the pull request's own folders; pull-request text consistent with the head.",
+  "text": "f14bf25c9fa3d361"
+ }
+}
