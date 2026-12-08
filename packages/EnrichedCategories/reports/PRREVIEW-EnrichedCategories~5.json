@@ -1,0 +1,16 @@
+{
+ "review": {
+  "status": "accepted",
+  "reviewer": "independent-review-PRREVIEW-EnrichedCategories~5",
+  "head": "99b674b6e51961686680f4c8f9630567df8d9358",
+  "pr": 4664,
+  "folder": "EnrichedCategories",
+  "date": "2026-12-08",
+  "findings": 0,
+  "blocking": 0,
+  "corrections": 1,
+  "format_notes": 2,
+  "notes": "Full review. Previous R01 (sorry in definition fields) repaired; C01-C04 and N01-N03 applied. Seeded sample of 15 targets plus headlines in the adversarial table with computed values. Source locators checked: Muro section 2, (2.5), Prop. 2.6, section 5; HTT Rem. A.1.4.3, A.1.4, A.3.2 with the proof of Prop. A.3.2.4. Kelly, Kelly-Lack, Hovey, Dwyer-Kan not verifiable. Automatic checks all passed; dependency check 0 problems; Suggested.lean elaborates with six sorry warnings on theorems only; one-tactic probe closes none; universe-general form of the two headline theorems elaborates (C01).",
+  "text": "262959c270a6465a"
+ }
+}
