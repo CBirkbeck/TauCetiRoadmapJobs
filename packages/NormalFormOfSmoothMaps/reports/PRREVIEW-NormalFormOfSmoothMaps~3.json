@@ -1,0 +1,16 @@
+{
+ "review": {
+  "status": "needs_changes",
+  "reviewer": "independent-review-PRREVIEW-NormalFormOfSmoothMaps~3",
+  "head": "dab8274c1ad701a5929844af2793464a021e987c",
+  "pr": 4640,
+  "folder": "NormalFormOfSmoothMaps",
+  "date": "2026-12-08",
+  "findings": 1,
+  "blocking": 1,
+  "corrections": 3,
+  "format_notes": 3,
+  "notes": "Full review of a repaired head. Previous findings R01, R02 and C01-C04, N01-N03 checked one by one: all repaired. Sample: all 15 seeded sections; 33 locators into Diez-Rudolph (arXiv v2) and Glockner Theorems A and H read at the text; every statement recomputed (adversarial table, 17 rows). 58 library declarations opened at the pins; 8 cross-roadmap citations resolved on main; open pull requests searched by object. Suggested.lean elaborates with sorry warnings only; #check of all 96 declarations compared with the README: centredPartialDiffeomorph lost [I.Boundaryless], and its open-target obligation is false on the closed half-line (R01, confirmed on a probe). One-tactic probe on all 72 sorried theorems: none closes. Bridge probe: the 2.1 equivalences and exists_maximalAtlas_eqOn feed Mathlib's mk_of_charts for immersions and submersions. Dependency check: 0 problems. Automatic checks: the sorry-in-definition hits are proof fields with real data (C01, and R01 for the one that hides a false obligation); the choice hit on coreEquiv set aside as a false positive. Not read: AMR, MO, La, Ch, Ha, Ku, MS, Sm, Di.",
+  "text": "b3a133feaa93968a"
+ }
+}
