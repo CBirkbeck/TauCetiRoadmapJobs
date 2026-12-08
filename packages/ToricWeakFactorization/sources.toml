@@ -9,14 +9,14 @@ year = 1999
 venue = "Tohoku Math. J. (2) 51 (1999), 489-537"
 arxiv = "math/9803126v2"
 locator_scheme = "theorem"
-locator = "Definitions 2.1, 2.2, 3.1, 4.2, 5.2; Theorems 2.3, 3.2, 4.3, 4.5, 5.1, 6.2; Propositions 4.4, 4.7, 6.1 and the proof of 6.1; Proposition-Definition 4.6 (printed p. 503); Lemma 4.8; §5"
+locator = "Definitions 2.1, 2.2, 3.1, 4.2, 5.2; Theorems 2.3, 3.2, 4.3, 4.5, 5.1, 6.2; Propositions 4.4, 4.7, 6.1 and the proofs of 4.7 and 6.1; Proposition-Definition 4.6; Lemma 4.8; §5"
 url = "https://arxiv.org/abs/math/9803126v2"
 fetched_at = "2026-12-07T20:05:32Z"
 sha256 = "f8d6de590e469d568c3601d67958a4e2b177f5340beb8dee257fbca1d25bc521"
 licence_class = "operator-local"
 status = "certified"
 accessed = "2026-12-07"
-version_note = "read as arXiv:math/9803126v2; its numbering agrees with the published version (J-STAGE open copy, also held by the operator), where Proposition-Definition 4.6 is on printed p. 503. Section 7 (strong factorization) is withdrawn by matsuki2000, item 1, and is not used. Proposition 6.1 and Theorem 6.2 are phrased for toric varieties; their proofs are statements about fans"
+version_note = "read as arXiv:math/9803126v2; its numbering agrees with the published version (J-STAGE open copy, also held by the operator), and results are cited by number alone. Section 7 (strong factorization) is withdrawn by matsuki2000, item 1, and is not used. Proposition 6.1 and Theorem 6.2 are phrased for toric varieties; their proofs are statements about fans"
 cited_for = ["0.1: smooth star subdivisions and assemblings (Definition 2.1)", "1.4: toric Moishezon for fans of N+ (Theorem 4.5)", "2.1-2.5: pi-strict convexity, cobordisms, circuits, regular circuit operation, composition (Definitions 2.2, 3.1, Theorem 3.2, Proposition-Definition 4.6)", "3.1-3.7: circuit graph, collapsing a source circuit, Lemma 4.8, cobordism of a sequence of moves, Proposition 4.4, existence (Theorems 2.3, 4.3), chains and cobordisms (Proposition 6.1)", "4.1, 4.5: pi-multiplicity (Definition 5.2), pi-desingularization (Theorem 5.1, §5)", "5.3: critical values increase along edges (proof of Proposition 4.4)", "6.2: weak factorization (Theorem 6.2)"]
 
 [[source]]
@@ -53,7 +53,7 @@ licence_class = "operator-local"
 status = "certified"
 accessed = "2026-12-07"
 version_note = "read as arXiv:math/9904135v4; numbering of that version"
-cited_for = ["0.4: reduction to a projective morphism (proof of Theorem 2.7.1)", "5.1-5.4: relatively projective cobordisms and their decomposition, printed for varieties (Theorem 2.3.1, Definition 2.4.2, Propositions 2.4.3, 2.4.4, 2.5.2, Lemma 2.5.1, proof of Theorem 2.7.1)", "6.1, 6.2: relative factorization and the projectivity index (Theorem 2.7.1)", "7.3, 7.4: toroidal form (Theorems 1.6.1, 2.7.1), equivariance (§5.6)", "Scope: status of strong factorization (§§0.5, 6.1)"]
+cited_for = ["Conventions: the base fan sits at the upper boundary in the proof of Theorem 2.7.1", "5.1-5.4: relatively projective cobordisms and their decomposition, printed for varieties (Theorem 2.3.1, Definition 2.4.2, Propositions 2.4.3, 2.4.4, 2.5.2, Lemma 2.5.1, proof of Theorem 2.7.1)", "6.1, 6.2: relative factorization and the projectivity index (Theorem 2.7.1)", "7.3, 7.4: toroidal form (Theorems 1.6.1, 2.7.1), equivariance (§5.6)", "Scope: status of strong factorization (§§0.5, 6.1)"]
 
 [[source]]
 id = "abramovich-temkin2019"
@@ -73,7 +73,7 @@ licence_class = "open-repository"
 status = "certified"
 accessed = "2026-12-07"
 version_note = "read as arXiv:1606.08414v1; Lemmas 3.3.1, 3.4.1, 3.4.2, 3.5.1 carry the same numbers in the published version (MSP copy held by the operator)"
-cited_for = ["0.2, 0.3: projective subdivisions (§3.2 (1)) and their bookkeeping in the proof of Lemma 3.4.2", "6.1: relative factorization (Lemma 3.4.2 for the complex of a fan)", "7.1-7.4: simultaneous star subdivisions (§3.2 (6), §3.3), factorization of regular generalized cone complexes (Lemma 3.4.2), final objects (Lemma 3.3.1), functoriality (Lemma 3.5.1)"]
+cited_for = ["0.3: cancellation of projectivity, used without statement in the proof of Lemma 3.4.2", "6.1: relative factorization (Lemma 3.4.2 for the complex of a fan)", "7.1-7.4: simultaneous star subdivisions (§3.2 (6), §3.3), factorization of regular generalized cone complexes (Lemma 3.4.2), final objects (Lemma 3.3.1), functoriality (Lemma 3.5.1)"]
 
 [[source]]
 id = "wlodarczyk2009"
@@ -83,7 +83,7 @@ year = 2009
 venue = "Algebraic geometry, Seattle 2005, Part 2, Proc. Sympos. Pure Math. 80, Amer. Math. Soc. (2009), 957-1004"
 arxiv = "math/0601649v1"
 locator_scheme = "theorem"
-locator = "Proposition 1.3.2; Lemmas 1.6.1, 1.7.2, 1.9.2, 1.10.1, 1.10.2; Proposition 1.10.3; Definitions 3.1.1, 3.1.2, 3.3.1, 3.4.1, 3.6.1; Lemmas 3.1.3, 3.4.2, 3.4.5, 3.6.2, 3.7.1; Corollary 3.6.3; Lemma 4.1.1; Definitions 4.1.2, 4.2.1, 4.4.1; §4.2; Lemmas 4.3.1, 4.3.2; Corollaries 4.3.3, 4.3.4, 4.4.2; Lemmas 4.5.1-4.5.3; §4.6 (Steps 1-6); Theorem 4.7.1 and its proof"
+locator = "Proposition 1.3.2; Lemmas 1.6.1, 1.7.2, 1.9.2, 1.10.1, 1.10.2; Proposition 1.10.3; Definitions 3.1.1, 3.1.2, 3.3.1, 3.4.1, 3.6.1; Lemmas 3.1.3, 3.4.2, 3.4.5, 3.6.2, 3.7.1; Corollaries 3.4.4, 3.6.3; Lemma 4.1.1; Definitions 4.1.2, 4.2.1, 4.4.1; §4.2; Lemmas 4.3.1, 4.3.2; Corollaries 4.3.3, 4.3.4, 4.4.2; Lemmas 4.5.1-4.5.3; §4.6 (Steps 1-6); Theorem 4.7.1 and its proof"
 url = "https://arxiv.org/abs/math/0601649v1"
 fetched_at = "2026-12-07T20:05:58Z"
 sha256 = "811c0cbf4c8376cc073302b74a8dd7b1b26cfeac44bd2d39527f99e72f3cded8"
@@ -91,7 +91,7 @@ licence_class = "operator-local"
 status = "certified"
 accessed = "2026-12-07"
 version_note = "read as arXiv:math/0601649v1; numbering of that version"
-cited_for = ["Conventions, 2.1-2.4: positive and negative rays, cobordisms, circuits of a simplicial dependent cone, general and regular circuit operations (Definitions 3.1.1, 3.1.2, 3.3.1, 3.4.1, 3.6.1, Lemmas 3.1.3, 3.4.2, 3.4.5, 3.6.2, Corollary 3.6.3)", "4.1-4.5: normal relations, types, mid-point and box-point subdivisions, pi-desingularization (Lemma 3.7.1, §4)", "5.1-5.4: relatively projective cobordisms, printed for varieties (Proposition 1.3.2, Lemmas 1.6.1-1.10.2, Proposition 1.10.3, proof of Theorem 4.7.1)", "6.2: weak factorization of complete fans (Theorem 4.7.1)"]
+cited_for = ["Conventions, 2.1-2.4: positive and negative rays, cobordisms, circuits of a simplicial dependent cone, general and regular circuit operations (Definitions 3.1.1, 3.1.2, 3.3.1, 3.4.1, 3.6.1, Lemmas 3.1.3, 3.4.2, 3.4.5, 3.6.2, Corollaries 3.4.4, 3.6.3)", "4.1-4.5: normal relations, types, mid-point and box-point subdivisions, pi-desingularization (Lemma 3.7.1, §4)", "5.1-5.4: relatively projective cobordisms, printed for varieties (Proposition 1.3.2, Lemmas 1.6.1-1.10.2, Proposition 1.10.3, proof of Theorem 4.7.1)", "6.2: weak factorization of complete fans (Theorem 4.7.1)"]
 
 [[source]]
 id = "wlodarczyk2003"
@@ -255,7 +255,7 @@ year = 1985
 venue = "Algebraic groups and related topics (Kyoto/Nagoya, 1983), Adv. Stud. Pure Math. 6 (1985), 481-513"
 doi = "10.2969/aspm/00610481"
 locator_scheme = "section"
-locator = "the lemma on eliminating the indeterminacy of an equivariant birational map of smooth complete toric varieties by blow-ups of orbit closures of codimension two (exact number to be read from the text)"
+locator = "the lemma on eliminating the indeterminacy of an equivariant birational map of smooth complete toric varieties by blow-ups of orbit closures of codimension two"
 licence_class = "none"
 status = "waived"
 resolution = "https://github.com/TauCetiProject/TauCetiRoadmapJobs/issues/26495#issuecomment-7495573024"
