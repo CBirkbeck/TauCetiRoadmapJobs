@@ -1,0 +1,16 @@
+{
+ "review": {
+  "status": "accepted",
+  "reviewer": "independent-review-PRREVIEW-IrreducibilityCriteriaAndPrimeDivisors~3",
+  "head": "269767bd6da84495a81793744d6225290089f723",
+  "pr": 4760,
+  "folder": "IrreducibilityCriteriaAndPrimeDivisors",
+  "date": "2026-12-08",
+  "findings": 0,
+  "blocking": 0,
+  "corrections": 1,
+  "format_notes": 2,
+  "notes": "Full review. Sample: all 15 seeded targets checked mathematically at degenerate cases; the Prasolov locators (2.3, 3.1, 3.3, 4.1 and others, 14 in all) read in the author's Russian third edition; Schinzel, Polya-Szego, Mignotte-Stefanescu, Lang and the English Prasolov could not be read (listed under Not verifiable). Numerical Checks of Layers 1-7 recomputed and agree. Cross-roadmap citations resolved on main; dependency check 0 problems; automatic checks all passed; Suggested.lean elaborates with 38 sorry warnings only; one-tactic probes (rfl/simp/omega/decide and exact?) close 0 of 38. The six remarks of the previous review are repaired. One question for the author, three for the human reviewers.",
+  "text": "87886012a9f5fecf"
+ }
+}
