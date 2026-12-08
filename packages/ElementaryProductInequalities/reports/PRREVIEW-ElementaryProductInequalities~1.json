@@ -1,0 +1,16 @@
+{
+ "review": {
+  "status": "accepted",
+  "reviewer": "independent-review-PRREVIEW-ElementaryProductInequalities~1",
+  "head": "3d0c2b2ee8940c755c6b4b651d7705f914c5a8f8",
+  "pr": 4799,
+  "folder": "ElementaryProductInequalities",
+  "date": "2026-12-08",
+  "findings": 0,
+  "blocking": 0,
+  "corrections": 5,
+  "format_notes": 0,
+  "notes": "Full review. All 12 statements recomputed on degenerate and boundary instances (table in the report) and every route checked. Sample: the 11 seeded targets; Wisniewska section 1 (2) read at its locator; the 5 Bromwich locators not verifiable (no legal copy found). 59 cited library declarations found at the pins by #check; the README's two-line derivation of the exponential upper bound elaborated; Suggested.lean elaborates with 12 sorry warnings only; simp, rfl and exact? close none of the 12. Dependency check: 0 problems. Automatic checks all passed. Cross-roadmap citations (GlobalHolomorphicFunctions 1.4 and 1.5, ComplexHessianEquations 2.1, MeansMajorizationAndDiscreteInequalities) resolved on main; no overlap with ExplicitExpLogBounds or HausdorffSummability. Scope and licence questions left to the human reviewers.",
+  "text": "c19274fa676a59de"
+ }
+}
