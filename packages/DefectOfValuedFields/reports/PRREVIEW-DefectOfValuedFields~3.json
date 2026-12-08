@@ -1,0 +1,16 @@
+{
+ "review": {
+  "status": "accepted",
+  "reviewer": "independent-review-PRREVIEW-DefectOfValuedFields~3",
+  "head": "c161e7d7ff4763e7736c95c33eb057141516785c",
+  "pr": 4714,
+  "folder": "DefectOfValuedFields",
+  "date": "2026-12-08",
+  "findings": 0,
+  "blocking": 0,
+  "corrections": 0,
+  "format_notes": 1,
+  "notes": "incremental re-review of 21 changed lines since 9f07653: the repaired passages of §5.1 (corrected K10a Lemma 2.27; the route for Lemma 2.31 from K11b Theorems 1.1 and 1.2) recomputed and checked against K10a and K11b at their locators (5 locators; of the seeded sample only §5.1 falls in the change); the References entry for K10a; the pull request's title and description read against the head and the supplier contracts (both previous small corrections repaired, the format note on the Checks of §1.5 carried over); automatic checks all passed, dependency check 0 problems, no change outside the folder, Suggested.lean elaborates with 15 sorry warnings and nothing else.",
+  "text": "b3a4767460a19cec"
+ }
+}
