@@ -2,7 +2,7 @@
 
 Reviewers, red-team passes and errata jobs record every mistake they find in a source while checking a roadmap's locators: misprints (slips whose intended meaning is clear), errors (a false statement or proof step) and gaps (a step the source does not justify), each with the roadmap, the board pull request or errata job and the head that reported it. Collected by the board sync from the `## Source issues` sections of review, red-team and errata comments; the data is in `errata/source-issues.json`.
 
-15058 mistakes recorded on the board: 8444 misprints, 3979 errors, 2127 gaps, 508 unparsed bullets.
+15060 mistakes recorded on the board: 8444 misprints, 3980 errors, 2128 gaps, 508 unparsed bullets.
 Errata jobs have read the cited sources of 60 roadmaps; in those of 2 they found no mistake.
 The explorer's register (to 2026-10-21) holds 15335 more, kept in `errata/explorer/`: 1525 awaiting review, 13582 confirmed, 228 rejected.
 
@@ -639,6 +639,10 @@ The explorer's register (to 2026-10-21) holds 15335 more, kept in `errata/explor
 
 - **Gap** at Proposition 3.3.5, printed page 35: the source says the source derives the Fredholm property of Gelfand rings by citing And21 Theorem 5.50 for the Banach uniform completion; it should be supply the argument for the structure induced from ℚ_{p,■} without sheafiness, since And21 §5 assumes a sheafy pair and the solid Huber structure; affects the proof. Found by RationalAnalyticPrismatization (#2065 at 60f0a62, 2026-10-26, claude fable).
 
+## abramovich-karu2000
+
+- **Gap** at the proof of Lemma 5.2: the source says the source says, for one local model, that the fibre is reduced exactly when the lattice points of the cone map onto those of its image; it should be : for the cone and all its faces (`(x,y) ↦ x²y` maps `ℕ²` onto ℕ with non-reduced fibre); affects the proof. Found by ToroidalEmbeddings (#27652 at 280d94f, 2026-12-08, claude fable).
+
 ## abramovich-quek2024
 
 - **Error** at Example 2.10: the source says the weighted blow-up of affine `n`-space is the multi-weighted blow-up of the stated monomial ideal for all `n`; it should be for `n ≥ 2`, since for `n = 1` there is no exceptional ray; affects nothing. Found by WeightedBlowUps (#27554 at b813be1, 2026-12-08, claude fable).
@@ -665,6 +669,10 @@ The explorer's register (to 2026-10-21) holds 15335 more, kept in `errata/explor
 - **Misprint** at Theorem 1.2.2 (3), printed p. 1559: the source says the last fibre product is taken with `Y₁`; it should be with `Y′`; affects nothing. Found by WeightedResolutionCharacteristicZero (#27585 at 632a247, 2026-12-08, claude fable).
 - **Misprint** at Theorem 1.2.5 (3), printed p. 1560: the source says `b_l = a_l ∏ b_i!`; it should be `a_l ∏ (b_i − 1)!`, the integers of §5.1; affects a stated result. Found by WeightedResolutionCharacteristicZero (#27585 at 632a247, 2026-12-08, claude fable).
 - **Misprint** at Theorem 6.3.1 (2)(b), printed p. 1581: the source says the pulled back ideal is the preimage of `I′`; it should be the preimage of `I`; affects nothing. Found by WeightedResolutionCharacteristicZero (#27585 at 632a247, 2026-12-08, claude fable).
+
+## abramovich-temkin2017
+
+- **Error** at the proof of Lemma 5.3.5 (and again in the proof of Corollary 5.3.6): the source says the Rees monoid of an ideal I of a toric monoid P is saturated as soon as P and I are; it should be : exactly when every multiple nI is saturated (for `I = {a/2 + b/3 + c/7 ≥ 1} ⊆ ℕ³`, `(1,2,6) ∈ (2I)^sat ∖ 2I`); affects the proof. Found by ToroidalEmbeddings (#27652 at 280d94f, 2026-12-08, claude fable).
 
 ## abramovich-temkin2019
 
