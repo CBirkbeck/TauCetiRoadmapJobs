@@ -1,0 +1,16 @@
+{
+ "review": {
+  "status": "accepted",
+  "reviewer": "independent-review-PRREVIEW-SolvingPolynomialEquationsByRadicals~1",
+  "head": "732fa51e936a1da6105c884566f08e56f74d460e",
+  "pr": 4777,
+  "folder": "SolvingPolynomialEquationsByRadicals",
+  "date": "2026-12-08",
+  "findings": 0,
+  "blocking": 0,
+  "corrections": 3,
+  "format_notes": 4,
+  "notes": "Full review. All 15 sampled targets and every headline recomputed (identities by hand, the numerical Checks of 5.4, 6.4 and 7.2 by computation); adversarial table in the report. No source text could be read legally (Stewart, Escofier, Lang, Pohst-Zassenhaus, Prasolov), so 0 locators were checked against the text: listed under Not verifiable and flagged to the human reviewers. 17 cross-roadmap citations resolved on main; 92 library names found at the pins; dependency check 0 problems; targeted build passed; one-tactic probe closes none of the 19 admitted statements; no lost binders. The one automatic hit (haveI in a signature) is a format note; the 16 unresolved-name leads are the roadmap's own declarations and Mathlib Archive names.",
+  "text": "276293486d0bc5aa"
+ }
+}
