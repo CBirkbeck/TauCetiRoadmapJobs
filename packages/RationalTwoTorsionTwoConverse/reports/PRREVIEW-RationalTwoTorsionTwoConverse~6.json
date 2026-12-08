@@ -1,0 +1,16 @@
+{
+ "review": {
+  "status": "accepted",
+  "reviewer": "independent-review-PRREVIEW-RationalTwoTorsionTwoConverse~6",
+  "head": "b0ef9fd57006b8c2b89ba418cb6a63677016b91c",
+  "pr": 3403,
+  "folder": "RationalTwoTorsionTwoConverse",
+  "date": "2026-12-08",
+  "findings": 0,
+  "blocking": 0,
+  "corrections": 2,
+  "format_notes": 1,
+  "notes": "Full review of the whole README (4772 lines) and Suggested.lean at a head that moves the ten supplier requests into sections of the supplier roadmaps. The previous review had no findings to recheck. Each use of the new sections (SelmerIwasawaCohomology 2.12b, 3.15a, 3.15b; HalfIntegralWeightModularForms 4.8, 4.9, 5.6a, 5.6b; PadicMeasuresIwasawaAlgebras 5.1a) was checked against the section as it stands in this pull request. Sample: the 15 seeded targets (0.3, 0.6, 1.2, 2.3, 2.13, 3.3, 3.6, 3.10, 3.12, 4.2, 6.1, 8.2, 9.0, 9.6, 9.8) read against the preprint at their locators; all agree. Checks recomputed by hand and by script (the recurrence of 3.12 exhaustively, point counts of 9.0, the congruence counts of 2.3, the constants of 1.2, the b = 1 program of 3.6, root numbers and filters in Layers 0, 1 and 6). Automatic checks all passed; dependency check 0 problems; Suggested.lean elaborates with sorry the only warning; one-tactic probes close none of the seven theorems; no change outside the pull request's five folders. Two small corrections (the description is out of date; the scope paragraph and the supplier contract disagree on the owner of the quadratic corank identity) and one format note (line numbers of library files). Waldspurger 1981 and Shimura 1973 could not be read.",
+  "text": "e36b94be06d93612"
+ }
+}
