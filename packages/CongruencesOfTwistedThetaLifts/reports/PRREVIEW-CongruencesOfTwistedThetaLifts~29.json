@@ -1,0 +1,26 @@
+{
+ "review": {
+  "status": "accepted",
+  "reviewer": "independent-review-PRREVIEW-CongruencesOfTwistedThetaLifts~29",
+  "head": "a8751b265ed53a88c908cc23d082687fc31afd54",
+  "pr": 3533,
+  "folder": "ShortGRH/CongruencesOfTwistedThetaLifts",
+  "date": "2026-12-08",
+  "findings": 0,
+  "blocking": 0,
+  "corrections": 1,
+  "format_notes": 1,
+  "notes": "incremental re-review of 3 changed lines since 0773b4c: the changed consumer bullet checked against SelmerBoundsForAnticyclotomicTwists §§4.1, 4.3, 5.4 and against 3.1 (2), 8.5 (a), (b) of this README; previous C01 repaired, previous N01 carried; title and quoted description read against the head (the part beyond the cut not read); diffs of the sibling folders that this roadmap cites read; automatic checks all passed; depcheck 0 problems; Suggested.lean elaborates with no output (no declaration); seeded sample falls in no changed passage.",
+  "text": "ab3359184169ce93",
+  "carried": {
+   "from": "a8751b265ed53a88c908cc23d082687fc31afd54",
+   "head": "73cfb5f846f8319caa3d4bbfc5aab4877a108dfd",
+   "findings": 1,
+   "lines": 8,
+   "folders": [
+    "ShortGRH/CongruencesOfTwistedThetaLifts"
+   ],
+   "corrections": true
+  }
+ }
+}
