@@ -1,0 +1,16 @@
+{
+ "review": {
+  "status": "needs_changes",
+  "reviewer": "independent-review-PRREVIEW-IntegralIwasawaTheory~21",
+  "head": "651443e5d5902f9fa04f14ce7a16ba96efe6b753",
+  "pr": 4800,
+  "folder": "IntegralIwasawaTheory",
+  "date": "2026-12-08",
+  "findings": 1,
+  "blocking": 1,
+  "corrections": 4,
+  "format_notes": 3,
+  "notes": "review of the change against main: 204 changed lines since 77d86a9. Checked: every statement added in 0.2a, 0.2b, 2.7a and the new paragraphs of 0.3 and 0.4, and the 17 new Lean declarations, on computed degenerate instances (all true); the sampled targets 0.2, 0.2a, 0.3 that fall in the change, with Sharifi and Rodrigues Jacinto-Williams read at their locators (the other sampled targets are untouched and unaffected); the record (13 layers kept, nothing removed); cross-roadmap citations resolved; dependency check 0 problems; Suggested.lean elaborates with sorry as the only warning; one-tactic probe. One P2: the route of 0.2a re-plans the character-group duality that LocallyCompactAbelianGroups 1.4, 1.6, 1.7, 3.2 states. The automatic check on sorry inside definitions was set aside: all five are proofs of propositions.",
+  "text": "3ca7a5b07e4aabc4"
+ }
+}
