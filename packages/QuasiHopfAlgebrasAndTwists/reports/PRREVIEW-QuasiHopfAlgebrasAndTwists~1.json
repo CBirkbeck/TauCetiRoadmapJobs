@@ -1,0 +1,16 @@
+{
+ "review": {
+  "status": "needs_changes",
+  "reviewer": "independent-review-PRREVIEW-QuasiHopfAlgebrasAndTwists~1",
+  "head": "f659edf85fb5b87386f9e0e0df315565b4f0d42b",
+  "pr": 4748,
+  "folder": "QuasiHopfAlgebrasAndTwists",
+  "date": "2026-12-08",
+  "findings": 4,
+  "blocking": 4,
+  "corrections": 4,
+  "format_notes": 3,
+  "notes": "Full review. All eleven sampled targets checked; every displayed formula recomputed (quasi-coassociativity, pentagon, twist, twisted and changed quasi-antipode, quasi-hexagon, twisted R, k^G_omega data, Goff-Mason dictionary). 13 EGNO locators and Goff-Mason section 2 read at the text; Majid q-alg/9701002 read for the centre equivalence; Kassel, DPR and the EGNO errata list not readable. Automatic checks: missing Suggested.lean is real (R02); dependency check reports one cycle with TensorFibreFunctorsAndReconstruction (R01), no upward line; no change outside the folder; none set aside. A scratch quasi-bialgebra structure elaborates at the pinned Mathlib. Nine cross-roadmap citations resolved at main or open heads.",
+  "text": "445863357658678a"
+ }
+}
