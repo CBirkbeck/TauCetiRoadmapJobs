@@ -1,0 +1,16 @@
+{
+ "review": {
+  "status": "accepted",
+  "reviewer": "independent-review-PRREVIEW-ScalarDiffractionAndFourierOptics~2",
+  "head": "ad126ca644e09129be72e8bfb96fe84e4e3d14ee",
+  "pr": 4783,
+  "folder": "ScalarDiffractionAndFourierOptics",
+  "date": "2026-12-08",
+  "findings": 0,
+  "blocking": 0,
+  "corrections": 0,
+  "format_notes": 0,
+  "notes": "incremental re-review of 83 changed lines since 4dc7f59. R01 (Check of 2.4 false at k = 0) repaired and recomputed; the three earlier format notes repaired. Changed passages recomputed: Check of 2.4, the intended-use claim (2.4 after translation), the axial disc asymptotics at k = 0 and k != 0, the Check of 4.3, Step 0 of 3.1. Three new Mansuripur2020 locators read at the text (sec. 3 Eqs. (20)-(21), sec. 4 before Eq. (23)); the new Stamnes locators and the Bempp page not readable from a legal place. One new Mathlib declaration opened at the pin. Automatic checks all passed; depcheck 0 problems; Suggested.lean (unchanged) elaborates with 11 sorry warnings only. Pull request text read against the head: nothing contradicted. Overlaps: none; six closest roadmaps read, nothing shared.",
+  "text": "471a25fa9a9cd004"
+ }
+}
