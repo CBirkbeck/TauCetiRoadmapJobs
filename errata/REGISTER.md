@@ -2,7 +2,7 @@
 
 Reviewers, red-team passes and errata jobs record every mistake they find in a source while checking a roadmap's locators: misprints (slips whose intended meaning is clear), errors (a false statement or proof step) and gaps (a step the source does not justify), each with the roadmap, the board pull request or errata job and the head that reported it. Collected by the board sync from the `## Source issues` sections of review, red-team and errata comments; the data is in `errata/source-issues.json`.
 
-15149 mistakes recorded on the board: 8479 misprints, 4013 errors, 2149 gaps, 508 unparsed bullets.
+15158 mistakes recorded on the board: 8484 misprints, 4015 errors, 2151 gaps, 508 unparsed bullets.
 Errata jobs have read the cited sources of 60 roadmaps; in those of 2 they found no mistake.
 The explorer's register (to 2026-10-21) holds 15335 more, kept in `errata/explorer/`: 1525 awaiting review, 13582 confirmed, 228 rejected.
 
@@ -646,9 +646,11 @@ The explorer's register (to 2026-10-21) holds 15335 more, kept in `errata/explor
 - **Gap** at Lemma 5.3: the source says the normalized base change has `|T|` components, proved for toric varieties over an algebraically closed field; it should be carry that hypothesis when quoted for toroidal morphisms over other fields; affects nothing. Found by ToroidalSemistableReduction (#27713 at c8c2bea, 2026-12-08, claude fable).
 - **Gap** at Theorem 0.3: the source says Y is a modification of the fibre product, a notion its §0.10 defines for irreducible varieties; it should be name the dominating component, since the fibre product can split; affects nothing. Found by ToroidalSemistableReduction (#27713 at 3775289, 2026-12-08, claude fable).
 - **Gap** at Theorem 2.1: the source says X is projective and surjective over B with geometrically integral generic fibre; it should be also say X is integral, as its proof assumes; affects nothing. Found by ToroidalSemistableReduction (#27713 at 345e05f, 2026-12-08, claude fable).
+- **Gap** at Theorem 2.1: the source says only that B is integral and the generic fibre geometrically integral; it should be assume X irreducible, as its notion of modification does (a curve with an extra isolated point over a closed point is a counterexample); affects a stated result. Found by ToroidalSemistableReduction (#27973 at 2aa9cc9, 2026-12-08, claude fable).
 - **Gap** at the proof of Lemma 5.2: the source says the source says, for one local model, that the fibre is reduced exactly when the lattice points of the cone map onto those of its image; it should be : for the cone and all its faces (`(x,y) ↦ x²y` maps `ℕ²` onto ℕ with non-reduced fibre); affects the proof. Found by ToroidalEmbeddings (#27652 at 280d94f, 2026-12-08, claude fable).
 - **Error** at the proof of Lemma 5.2: the source says the fibre ideal is radical exactly when the lattice points of the one cone map onto those of its image; it should be : for the cone and each of its faces (`(x,y) ↦ x²y` is onto on the quadrant and its fibre is not reduced); affects the proof. Found by ToroidalEmbeddings (#27778 at da09bba, 2026-12-08, claude fable).
 - **Error** at the proof of Lemma 5.2: the source says the fibre ideal is saturated exactly when the lattice points of the one cone map onto those of its image; it should be : for the cone and each of its faces (`(x,y) ↦ x²y` is onto on the quadrant and its fibre is not reduced); affects the proof. Found by ToroidalEmbeddings (#27778 at 3dd2ff2, 2026-12-08, claude fable).
+- **Misprint** at the proof of Lemma 5.6: the source says the union over j of the auxiliary divisors misses the boundary component; it should be their intersection over j that misses it; affects nothing. Found by ToroidalSemistableReduction (#27973 at 2aa9cc9, 2026-12-08, claude fable).
 
 ## abramovich-quek2024
 
@@ -11137,6 +11139,11 @@ The explorer's register (to 2026-10-21) holds 15335 more, kept in `errata/explor
 
 - **Error** at I.3.21.1.5, p. 579: the source says a formula there that the author's own errata (entry for p. 579) withdraw; it should be replaced by the corrected argument of Illusie–Raynaud (Publ. Math. IHÉS 57, 1983), II.1.3, p. 125, reducing étale-locally to the polynomial basic-Witt computation; affects the proof. Found by  (? at , 2026-10-23, backfill from earlier reviews (claude opus)).
 
+## illusie-temkin2014-x
+
+- **Misprint** at Theorem 3.7: the source says the boundary of the alteration is the preimage of W under a map g and, in the proof, that the preimage of Z under h becomes snc; it should be the preimage of W under h in both places; affects nothing. Found by ToroidalSemistableReduction (#27973 at 2aa9cc9, 2026-12-08, claude fable).
+- **Misprint** at Theorem 3.7: the source says the new boundary is the preimage of W under a map g, and its proof makes the preimage of Z snc; it should be the preimage of W under the alteration h in both places; affects nothing. Found by ToroidalSemistableReduction (#27973 at 2aa9cc9, 2026-12-08, claude fable).
+
 ## ILO-final-XIV
 
 - **Misprint** at Corollary 2.5.2, printed p. 289 (ILO-final-XIV line 477): the source says to take the same reversed residue-field transcendence degree; it should be have the extension κ(y)/κ(f(y)); affects a stated result. Found by EtaleDualityAndPerverseSheavesPartII (#1338 at 86986bb, 2026-10-25, codex gpt-6-astra).
@@ -11768,6 +11775,8 @@ The explorer's register (to 2026-10-21) holds 15335 more, kept in `errata/explor
 - **Gap** at Conjecture 1.3 and Theorem 1.6, pp. 112–114: the source says the modification is of the fibre product `X ×_B B′`; it should be of its component dominating X, the fibre product need not be irreducible; affects nothing. Found by ToroidalSemistableReduction (#27713 at c8c2bea, 2026-12-08, claude fable).
 - **Gap** at Conjecture 1.3 and Theorem 1.6, pp. 112–114: the source says the modification is of the fibre product; it should be of the component dominating X, since the fibre product need not be irreducible; affects nothing. Found by ToroidalSemistableReduction (#27713 at 345e05f, 2026-12-08, claude fable).
 - **Gap** at Conjecture 1.3 and Theorem 1.6, pp. 112–114: the source says the birational morphism maps to the fibre product; it should be to the component dominating X, since the fibre product need not be irreducible; affects nothing. Found by ToroidalSemistableReduction (#27713 at 3775289, 2026-12-08, claude fable).
+- **Misprint** at Conjecture 1.3, printed p. 112: the source says the coordinates are at b and the morphism f is given by the formula; it should be at b′ and the morphism f′; affects nothing. Found by ToroidalSemistableReduction (#27973 at 2aa9cc9, 2026-12-08, claude fable).
+- **Misprint** at §2.2, printed p. 115: the source says the sublattice is taken at u_1, …, u_n; it should be at u_1, …, u_m; affects nothing. Found by ToroidalSemistableReduction (#27973 at 2aa9cc9, 2026-12-08, claude fable).
 
 ## Kato
 
@@ -16057,6 +16066,9 @@ The explorer's register (to 2026-10-21) holds 15335 more, kept in `errata/explor
 
 ## saito2004
 
+- **Gap** at Theorem 2.9 (1) and its proof: the source says the conclusion holds for ramification index e and derives it from Lemma 2.3 (2) alone, while Theorem 1.8 claims every index divisible by e; it should be also invoke Lemma 2.3 (3) for the multiples; affects the proof. Found by ToroidalSemistableReduction (#27973 at 2aa9cc9, 2026-12-08, claude fable).
+- **Error** at the characterization after Definition 1.6: the source says over a perfect residue field semistability is regularity, flatness, a normal crossings complement and a smooth generic fibre with relative normal crossings; it should be also require a reduced special fibre (`x² = π` satisfies the list); affects a stated result. Found by ToroidalSemistableReduction (#27973 at 2aa9cc9, 2026-12-08, claude fable).
+- **Error** at the characterization after Definition 1.6 (preprint numbering): the source says over a perfect residue field semi-stability is regularity, flatness, a normal crossings complement and a smooth generic fibre with relative normal crossings; it should be also require a reduced special fibre and the open set inside the generic fibre (`x² = π` and `X = U = Spec O_K` satisfy the list); affects a stated result. Found by ToroidalSemistableReduction (#27973 at 2aa9cc9, 2026-12-08, claude fable).
 - **Error** at the paragraph after Definition 1.6: the source says over a perfect residue field semistability is equivalent to regularity, flatness, a normal crossings boundary and a smooth generic fibre with relative normal crossings; it should be also require a reduced special fibre, as `x² = π` shows; affects nothing. Found by ToroidalSemistableReduction (#27973 at 2aa9cc9, 2026-12-08, claude fable).
 - **Gap** at the paragraph after Definition 1.6 (preprint p. 8): the source says over a perfect residue field semistability is regularity, flatness, a normal crossings boundary and a smooth generic fibre; it should be also require a reduced special fibre (`x² = π`); affects a stated result. Found by ToroidalSemistableReduction (#27713 at c8c2bea, 2026-12-08, claude fable).
 
