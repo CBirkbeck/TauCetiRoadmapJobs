@@ -1,0 +1,33 @@
+{
+ "review": {
+  "status": "accepted",
+  "reviewer": "independent-review-PRREVIEW-ModularCurves~60",
+  "head": "608f067cb2b2c698e8a4caf36a29c1e4f5bfbb2c",
+  "pr": 4687,
+  "folder": "ModularCurves",
+  "date": "2026-12-08",
+  "findings": 0,
+  "blocking": 0,
+  "corrections": 3,
+  "format_notes": 0,
+  "notes": "review of the change against main: 190 changed lines since 0a7d567. Checked the new sections 0.10 and 10.5, the rewritten passages of 0.2 and 10.1, the changed Needs lines of 10.3-10.4 and the new supplier entries, with computed instances for each changed statement (adversarial table of 20 rows); the previous review's two small corrections and one format note are repaired. Seeded sample checked where it falls in changed or affected text (0.2, 10.2, 10.3): 4 locators of Mazur 1977 II 1-2 read at the text; Katz-Mazur not readable. 9 library declarations opened at the pins. Automatic checks all pass; dependency check 0 problems; Suggested.lean (unchanged) elaborates with sorry warnings only. Three small corrections: three other open pull requests carry an earlier text of 0.10 with no stated order; the description omits the changed representability claim of 0.10; one roadmap on main still cites Layers 0B-0C alone for the quotient now in 0.10.",
+  "text": "6ce9862e3d30a8d1",
+  "carried": {
+   "from": "608f067cb2b2c698e8a4caf36a29c1e4f5bfbb2c",
+   "head": "608f067cb2b2c698e8a4caf36a29c1e4f5bfbb2c",
+   "findings": 3,
+   "lines": 0,
+   "folders": [],
+   "corrections": true
+  },
+  "deferred": [
+   {
+    "id": "D01",
+    "severity": "",
+    "title": "C03: in `TauCetiRoadmap/SmallRamificationAndAbelianVarietyBaseCases/README.md` (line 150 on `main`), the row \"`ModularCurves`, Layers 0B–0C\" cites \"representable fppf quotients and exactness\", which a",
+    "where": "SmallRamificationAndAbelianVarietyBaseCases README, supplier-table row citing ModularCurves Layers 0B–0C",
+    "raised": "PRREVIEW-ModularCurves~60"
+   }
+  ]
+ }
+}
