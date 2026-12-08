@@ -29,8 +29,10 @@ semistable morphism at a point, README §4.4, in the local rings of the two sche
   closed point `o`, becomes, after a finite base change totally ramified over `o` and the blow-up of
   an ideal sheaf supported on the fibre over `o`, a regular variety with semistable coordinates at
   every point over `o`; this is `semistableReduction_curve`;
-* Karu's semistable reduction in relative dimension at most three (README §8.5), in Karu's own
-  form, with semistable coordinates at every point; this is `semistableReduction_relDim_le_three`.
+* Karu's semistable reduction in relative dimension at most three (README §8.5), with projective
+  `B′` and `X′` (Karu asks for proper morphisms; the projective form is that of Abramovich–Karu,
+  Conjecture 0.2) and semistable coordinates in the local rings at every point; this is
+  `semistableReduction_relDim_le_three`.
 
 Headline theorems that are not statable at the pins, and what each lacks:
 
@@ -40,10 +42,13 @@ Headline theorems that are not statable at the pins, and what each lacks:
   fine saturated fibre products (CrystallineCohomology CR.5:log-algebra), hence toroidal schemes and
   their toroidal blow-ups (ToroidalEmbeddings).
 * Semistable reduction over a discrete valuation ring of residue characteristic zero (README §6.2)
-  and its global form over a regular one-dimensional base (README §6.3) lack projective morphisms to
-  a scheme that is not affine: Tau Ceti has projectivity only over an affine base
-  (`AlgebraicGeometry.Scheme.IsProjectiveOver`), and the morphism `X′ → X ×_R R′` of the conclusion
-  has a target of finite type over `R′`, not proper.
+  and its global form over a regular one-dimensional base (README §6.3) lack a predicate of
+  projective morphisms to a scheme that is not affine: the only predicate of projectivity at the
+  pins is `AlgebraicGeometry.Scheme.IsProjectiveOver`, over an affine base, and the morphism
+  `X′ → X ×_R R′` of the conclusion has a target of finite type over `R′`, not proper. Both are
+  stated in the README with an arbitrary projective morphism, not a blow-up (`X ×_R R′` need not be
+  integral, README §6.2, Checks), so the device used for §6.4, the blow-up of an ideal sheaf, which
+  the pinned Tau Ceti constructs over any scheme, does not apply.
 * The theorem of Abramovich and Karu (README §8.4) lacks toroidal embeddings and toroidal morphisms
   (classical or log), which its conclusion asserts.
 * Combinatorial weak semistable reduction and Karu's combinatorial theorem (README §§2.2, 2.3) lack
@@ -118,7 +123,8 @@ subscheme of `B` (a projective alteration), and an integral scheme `X′` projec
 morphism `g : X′ ⟶ X ×_B B′` over `k`, an isomorphism over a nonempty open subscheme of
 `X ×_B B′`, whose composite `f′ : X′ ⟶ B′` is surjective (so that `g` is a projective
 modification of the proper transform of `X`), such that `f′` has semistable coordinates at every
-point of `X′`. -/
+point of `X′`. Karu asks for proper `B′ → B` and `X′ → X ×_B B′`; the projective form is that of
+Abramovich–Karu, Conjecture 0.2, and is what the route of README §8.5 gives. -/
 theorem semistableReduction_relDim_le_three (k : Type u) [Field k] [IsAlgClosed k] [CharZero k]
     {X B : Scheme.{u}} [X.Over (Spec (.of k))] [B.Over (Spec (.of k))]
     [X.IsProjectiveOver k] [B.IsProjectiveOver k] [IsIntegral X] [IsIntegral B]

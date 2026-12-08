@@ -51,7 +51,7 @@ locator = "the theorem on p. 53; Chapter II, Lemma 1, p. 102, and Lemma 2, p. 10
 url = "https://doi.org/10.1007/BFb0070318"
 licence_class = "none"
 status = "uncertified"
-version_note = "paywalled; cited by its locator without the text, the locators being those printed by Casalaina-Martin (Theorem 3.1, Examples 3.2-3.4), Karu (Theorem 1.1, §1.1), T. Saito (proof of Lemma 2.3 (3), Lemma 2.5) and Kollar-Nicaise-Xu (paragraph 16)"
+version_note = "paywalled; cited by its locator without the text, the locators being those printed by Casalaina-Martin (Theorem 3.1, Examples 3.2-3.4), Karu (Theorem 1.1, §1.1), T. Saito (proof of Lemma 2.3 (3), the sentence before Lemma 2.5), Abramovich-Rojas (§1, for the page of Chapter III, Theorem 4.1) and Kollar-Nicaise-Xu (paragraph 16)"
 cited_for = ["1.2", "1.3", "3.2", "6.2", "6.4"]
 
 [[source]]
@@ -96,7 +96,7 @@ title = "Log smooth extension of a family of curves and semi-stable reduction"
 year = 2004
 venue = "J. Algebraic Geom. 13 (2004), 287-321"
 locator_scheme = "theorem"
-locator = "Definition 1.6 and the statements after it, Lemma 1.7, Theorem 1.8; §2.2 with Definition 2.2, Lemmas 2.3 and 2.5 and the proof of Lemma 2.3; Lemmas 2.7 and 2.8, Theorem 2.9"
+locator = "Definition 1.6 and the statements after it, Lemma 1.7, Theorem 1.8; §2.2 with Definition 2.2, Lemmas 2.3 and 2.5, the sentence before Lemma 2.5 and the proof of Lemma 2.3; Lemmas 2.7 and 2.8, Theorem 2.9"
 url = "https://www.ms.u-tokyo.ac.jp/preprint/pdf/2001-27.pdf"
 fetched_at = "2026-12-08T08:12:35Z"
 sha256 = "3509222cb54cbd32e85eeea3cffe54d3940e0ee116a15322def8b2810174e0fa"
@@ -185,7 +185,7 @@ title = "Extending triangulations and semistable reduction"
 year = 1998
 arxiv = "math/9804058v1"
 locator_scheme = "theorem"
-locator = "Theorem 0.6"
+locator = "Theorem 0.6 (named only); §1 (its citation of Kempf-Knudsen-Mumford-Saint-Donat, Chapter III, Theorem 4.1, p. 161)"
 url = "https://arxiv.org/abs/math/9804058v1"
 fetched_at = "2026-12-08T08:12:01Z"
 sha256 = "b06f68b29e458411e495a05ef488481b5cdb3c5d7c08c24511b045a12bf46002"
@@ -193,7 +193,7 @@ licence_class = "operator-local"
 status = "certified"
 accessed = "2026-12-08"
 version_note = "preprint, arXiv v1 only; no published version found; named only, not a target"
-cited_for = ["Scope (named only, not a target)"]
+cited_for = ["1.2 (the page of a citation)", "Scope (named only, not a target)"]
 
 [[source]]
 id = "alt2019"
