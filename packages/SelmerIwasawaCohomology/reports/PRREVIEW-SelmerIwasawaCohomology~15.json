@@ -1,0 +1,16 @@
+{
+ "review": {
+  "status": "accepted",
+  "reviewer": "independent-review-PRREVIEW-SelmerIwasawaCohomology~15",
+  "head": "f740ae1359389f80094b7e91984390074abdac51",
+  "pr": 4656,
+  "folder": "SelmerIwasawaCohomology",
+  "date": "2026-12-08",
+  "findings": 0,
+  "blocking": 0,
+  "corrections": 0,
+  "format_notes": 0,
+  "notes": "incremental re-review of 8 changed lines since 18b4017. Previous R01 (three PadicPeriodRings citations stopping at 4.1-4.3) and N01 (code spans) are repaired: every cited section range was resolved against the PadicPeriodRings headings at this head and against NeronModelsAndSemistableAbelianVarieties 5.3. No statement or Lean declaration changed; the seeded sample lies in no changed passage. Record comparison against the merge base: nothing removed or renumbered. Automatic checks all pass; dependency check 0 problems; Suggested.lean elaborates with six sorry warnings only. Pull request text matches the head.",
+  "text": "f14bf25c9fa3d361"
+ }
+}
