@@ -1,0 +1,78 @@
+# Review of ToroidalSemistableReduction (pull request #4807 at 4040771)
+
+**Verdict:** accepted
+
+**Summary.** Nothing needs changing before human approval. The head is the one the previous review read, and a second full pass (every sampled locator reread in Abramovich–Karu, Illusie–Temkin, T. Saito, Karu, Casalaina-Martin and Kawamata; the Checks recomputed; the two Lean theorems tested on degenerate instances) found no false statement, no missing hypothesis and no supplier later in the merge order. The two small corrections of the previous review are still open, since the text did not change: the consumers line on Kollár–Nicaise–Xu, and the attribution in ConeComplexesAndSubdivisions of a general combinatorial theorem this README declines. There is one question for the author and nothing for the human reviewers beyond the approval itself.
+
+## C01 — The consumers list says Kollár–Nicaise–Xu use 8.3–8.5, but their paper works over one-dimensional bases only
+
+The last line of Downstream consumers (line 1379) reads "Compactifications of moduli of higher-dimensional varieties (Kollár–Nicaise–Xu) use 6.2 and 8.3–8.5". A reader who follows it finds no use of semistable reduction over a base of dimension at least two: the paper's title and every statement concern one-dimensional bases, and its paragraph 16 takes a log resolution and then invokes Kempf–Knudsen–Mumford–Saint-Donat, Chapter IV §3, which is 6.2 here. It cites neither Abramovich–Karu nor Karu. The smallest change is "use 6.2"; or keep 8.3–8.5 with a source that uses them (Abramovich–Karu §0.7 motivates the higher-dimensional case by moduli theory).
+
+## C02 — ConeComplexesAndSubdivisions hands this roadmap the combinatorial semistable reduction over every base, which this README names as not a target
+
+At the head of its open pull request, ConeComplexesAndSubdivisions' Scope and ownership (its lines 1497–1501) lists "semistable reduction of morphisms of schemes and the combinatorial statement over a base of dimension at least two (Abramovich–Karu, Conjecture 8.4; Karu, Conjecture 1.5; Adiprasito–Liu–Temkin, Theorems 2.7 and 3.3)" as "for ToroidalSemistableReduction". Scope and ownership here (lines 1429–1435) says Conjecture 8.4, Conjecture 1.5 beyond relative dimension three and the Adiprasito–Liu–Temkin theorems are "named only, not targets"; 2.3 proves the combinatorial statement in relative dimension at most three. So a reader of the two roadmaps cannot tell whether anyone owns Adiprasito–Liu–Temkin, Theorem 2.7. This README is consistent with itself; the smallest repair is one clause in the ConeComplexesAndSubdivisions line (the case of relative dimension at most three is 2.3 here; the general statement is stated by neither roadmap). If this roadmap is meant to own the general theorem instead, it needs a target for it.
+
+## Questions for the author
+
+- The module docstring says 6.2 cannot be stated in the blow-up form used for 6.4 because `X ×_R R′` need not be integral. In the Check of 6.2 the model X′ (two copies of `Spec R′`) is nevertheless the blow-up of `y² = s²` along `(y, s)`, and the pinned Tau Ceti blows up ideal sheaves on any scheme. Is a blow-up form of 6.2 excluded on purpose? What stopped me from deciding: the only supplier statement that a composite of blow-ups is a blow-up (LocalUniformization §3.2) is for integral schemes, so I could not confirm that the X′ of the route is a single blow-up when the base change is reducible.
+
+## Verified sound
+
+| Statement | Instances tried | Roadmap side (computed) | Source or library side | Result |
+|---|---|---|---|---|
+| 0.1 integrality criterion | `1 ↦ (1,1)`; blow-up chart `(1,0),(1,1)`; log diagonal `ℕ² → ℕ`; `1 ↦` a unit | r = 1: (ii) empty; ray `(1,0)^*` positive on both; one ray positive on `t₁`, `t₂` | CrystallineCohomology *Integral morphisms* (Kato's form), *Exact morphisms* Check on the log diagonal | holds |
+| 0.3 saturation of pushouts | `x² = s²`; `xy = s²`; `ℕ → ℤ`, `1 ↦ 2`, along `1 ↦ 2` | `(1,−1)` has no representative in `ℕ²` mod `(2,−2)`, twice it is 0; unit case: pushout is the whole group, saturated | Illusie–Temkin §3.6.1 (pushout along fs targets), Rem 3.6.2 (ii)(b) | holds |
+| 1.1 lattice bullet; 4.3 comparison | quadrant, `(a,b) ↦ 2a+b` | cone points `ℕ² → ℕ` onto, ray `e₁`: `ℤ → 2ℤ`; group form on every cell detects it | ToroidalEmbeddings §7.3 third Check; Abramovich–Karu L5.2 ("any cone") | holds |
+| 1.2 Check | `ℓ = a + 2b`, m = 2 | `N^(4)` index 4; `(4,0),(0,2)` index 8; determinants with `(2,1)`: 4 and 4 | ConeComplexesAndSubdivisions §11.2 first Check (`N^(2) = 2ℤ × ℤ`) | holds |
+| 3.1 fs base change | `x² = s²` in characteristic 2 and ≠ 2 | char 2: `k[s,τ]/((τ−1)²)` non-reduced, but `1 ↦ 2` has cokernel ℤ/2, not log smooth; char ≠ 2: two lines | Saito L2.8 (1); Illusie–Temkin after Thm 3.7 | holds; Check carries "2 invertible" |
+| 3.2 lattice and local count | `x² = s²`; `x^p y = s^p` at `x = 0, y ≠ 0`; `x²y = s²` | `|T| = 2`, two points; `T = ℤ/p`, algebra `κ[τ]/(τ^p − y₀)`, one point; `(2,1,−2)` primitive, fibre `κ[w]/(w²)` | Abramovich–Karu L5.3 (`|T|` components, k closed), P5.9 (ii); Karu D1.4 operation 2 | holds |
+| 3.3 local Kummer covers | `s^p = x(1+x)`; `(p,p)` on `V(x)`, `V(y^p + x)`; `(1,2)` on `V(x)`, `V(y² + x)` | `(s−a)^p = (x+½)²`; `(s₂ − y − s₁)^p = 0`; `s₂ = ±y` on `x = 0` | Abramovich–Karu L5.6 (`z^{m_i} = x_i`); Illusie–Temkin proof of 3.7 (inseparable Kummer allowed) | holds |
+| 4.1 base change | `xy = ϖ²`; chart `P̄ ⊕ ℤ^k` with a unit image | saturated pushout, ordinary product normal | Illusie–Temkin P3.6.4 (ii), Rem 3.6.2 (ii), Rem 3.6.6; Abramovich–Karu D0.1 (1)–(5) | holds |
+| 4.2 dictionary | `xy`; `x²y`; blow-up chart | ray `e₁` of multiplicity 2; cone `⟨e₁, e₁+e₂⟩` not a cell | Abramovich–Karu L4.1, Rem 4.2, L5.2, P4.4 last paragraph | holds |
+| 4.4 `HasSemistableCoordinatesAt` | generic point; `x²`; `(x, xv)`; nodal cubic; `t₁ = x₁x₂, t₂ = x₃x₄` | m = 0: span ∅ = ⊥ = 𝔪 of a field; `u·x²` has no admissible factorization; f prime locally; toric model regular | Karu Conj 1.3 p. 112 (formal, closed points); Abramovich–Karu §§0.3–0.4; ToroidalEmbeddings §7.1 third bullet | holds |
+| 5.1 semistable pairs | `x² = π`; `X = U = Spec R`; `y(x^p − t) = π` | regular, reduced-fibre condition fails; U meets `X_s`; 𝔪 = `(y, x^p − t)`, component `κ(t^{1/p})[y]` not smooth | Saito D1.6 p. 6; list after it (p. 7) lacks reducedness | README right; source issue below |
+| 5.4 log smoothness | `x²y = π`; `x^p = p` | cokernel ℤ; cokernel ℤ/p | Kato chart criterion as in CrystallineCohomology CR.5:log-algebra.3 | holds |
+| 6.1 Saito's theorem | running witness; `x²y = π`, e(R′/R) = 2 | `xw = ϖ`, `y = w²` | Saito T1.8 (divisible by e), T2.9 (1)–(2), L2.3 (2)–(3), L2.5 (2) | holds |
+| 6.4, `semistableReduction_curve` | π = id; `y² = t` along `s^e = t`, `s² = t(t−1)`, and an elliptic B′ (`div = 2o′ − 2∞`); `xy = t²` | e even: two generic points; e odd: `s = w²`; `s² = y²(y²−1)`: node, `s = yw` a uniformizer; `xt₁ = t` reduced | Casalaina-Martin T3.1 p. 78 (blow-up of an ideal trivial off the fibre); Karu T1.1 p. 111 | holds; the choice of B′ in the route is needed |
+| 6.4 Check on Reeve tetrahedra | cone of an empty simplex of volume r > 1 | a divisor over the origin with value 1 at t has a height-1 lattice point as monomial shadow; four vertex divisors force a degree-r completion | Zariski's main theorem on `Ô_{X,0} → Ô_{X′,p}` | holds: a cover is needed |
+| 7.1 Kawamata covers | `P¹`, one point, m = 2, M a point | one `H₁₁`, two branch points, genus 0 | Kawamata T17 p. 262 (`m_i ∣ m_ij`); Abramovich–Karu L5.6 (index `m_i`) | holds |
+| 7.2 base change along the cover | `t = x²y`, m = 2 | flat f: interior dense in `X ×_B B′`; normalization `xw = s` | Abramovich–Karu P5.1, P5.9, L5.7–5.8 (auxiliary divisors removed there) | holds |
+| 7.3 Cartier covers | `P(1,1,2)`; `P(1,1,2) × P²` | determinants 1, 1, 2; `e = (2,−1)`, `e′ = (0,−1)`; `N′ = {b ≡ c ≡ d}`, index 4, determinant −8 | Abramovich–Karu P7.1 (unnormalized product, f mild), L7.2, L7.3, D0.4, P6.5 | holds |
+| 8.2 saturation by alteration | S a field; `x²y = π` | h = id; `s² = π` | Illusie–Temkin T3.7 and proof (projective alterations), Rem 3.7.1, §3.3.3 | holds |
+| 8.3 weak semistable reduction | f = id, Z snc | S′ = S | Illusie–Temkin T3.10, Rem 3.3.4 (i), Rem 3.10.1 | holds; projectivity is the README's own addition, argued in the route |
+| 8.4 Abramovich–Karu | relative dimension 0 | strict log smooth ⇒ étale ⇒ isomorphism | Abramovich–Karu T0.3, §0.10; Casalaina-Martin T9.1 p. 106 | holds |
+| 8.5, `semistableReduction_relDim_le_three` | B a point; relative dimension 0, 1; f = id | m = 0: resolution; l = m; at most one block of size 2; W ⊆ g(X′) ⊆ P | Karu Conj 1.3, T1.6 pp. 112–114; Abramovich–Karu Conj 0.2 | holds; type matches README |
+| Consumers line on Kollár–Nicaise–Xu | their ¶16 | "use 6.2 and 8.3–8.5" | one-dimensional bases; KKMS IV §3 only | C01 |
+| Scope, general combinatorial theorem | ConeComplexesAndSubdivisions scope | "named only, not targets" | "(for ToroidalSemistableReduction)" | C02 |
+
+- Previous review: no findings to repair; its C01 and C02 are unchanged at this head (the folder has no changed line) and are carried above.
+- Source locators read at the text: 58 in 7 sources (Abramovich–Karu 27, Illusie–Temkin 11, T. Saito 9, Karu 6, Casalaina-Martin 5, Kawamata 1, Kollár–Nicaise–Xu 1); printed pages 78 and 106 (Casalaina-Martin), 111–114 (Karu), 262 (Kawamata) read from the pages' own numbering.
+- Library declarations found at the pins: Tau Ceti `isPullback_blowupMap_of_flat` (Blowup/Pullback), `isIso_blowupToBase_restrict_of_disjoint_support` (Blowup/Restriction), `blowupToBase` (Blowup/IdealSheaf), `IsProjectiveOver` (ProjectiveSpectrum/ProjectiveOver), `relativeProjToBase`, `isProper_relativeProjToBase`, `IsModification`, `specialFiberι`, `genericFiber`; Mathlib `IsDedekindDomain.exists_forall_sub_mem_ideal`, `IsIntegralClosure.isDedekindDomain`, `IsIntegralClosure.finite`, `Scheme.Hom.normalization`, `fiberToSpecResidueField`, `GeometricallyIntegral`. No log structure or cone complex carrier at either pin.
+- Cross-roadmap citations resolved: ToroidalEmbeddings and ConeComplexesAndSubdivisions (open heads, every cited section heading; §§7.1–7.3, 8.3, 10.1, 11.2 and the cited Checks read), LocalUniformization §3.2 (read), CrystallineCohomology CR.5:log-algebra.1–4 (named items read), AdicCoefficientsAndComparisonsPartII §§0.2–0.9, 4.1, 4.5, 4.8, 6.1, 6.2, SchemeAndStackFoundations §§0.21, 4.12, 4.13, 4.17, 4.20 with its `Formal.DeJong` names, ResolutionOfSingularitiesCharacteristicZero §§5.1, 5.5, 5.6, 7.7 (read), AbhyankarLemma §0.2, StableReduction §§2.5, 4.1.
+- Automatic checks: all passed. Dependency check: `depcheck: 50 roadmaps, 205 edges, 0 problem(s)`. No change outside the folder.
+- Elaboration: `lake env lean` on `Suggested.lean` gives two `sorry` warnings and nothing else. The file has no section variables; the three elaborated types were compared with README 4.4, 6.4 and 8.5 and agree. Padding decided by reading: one definition with a real body, two theorems no library lemma closes.
+- Declared gaps: both slugs are in `design/plan.json` and in the supplier contracts with the same `needs`. Layer 10 of ConeComplexesAndSubdivisions has the intersection property as standing hypothesis; saturated morphisms are defined by no roadmap on main (PrismaticCohomologyPartIV §8.75 uses the word as a hypothesis without defining it).
+- Downstream use: Kempf–Knudsen–Mumford–Saint-Donat (`semistableReduction_curve`, 6.4), 9 clauses: field → `IsAlgClosed`, `CharZero`; curve → `IsIntegral`, `IsRegular`, `IsSeparated`, `LocallyOfFiniteType`, `QuasiCompact`, `topologicalKrullDim`; closed point → `IsClosed`; smooth off o → `Smooth`, `morphismRestrict`; cover → `IsFinite`, `Surjective`, preimage; ideal sheaf → `IdealSheafData.support`; blow-up → Tau Ceti `blowup`; fibre → 4.4; route → 6.3, 6.1, 5.4, ResolutionOfSingularitiesCharacteristicZero §§5.1, 5.5, 5.6, LocalUniformization §3.2.
+- Downstream use: Karu (`semistableReduction_relDim_le_three`, 8.5), 7 clauses: projective → Tau Ceti `IsProjectiveOver`; generic fibre → `GeometricallyIntegral`, `fiberToSpecResidueField`; dimension → `topologicalKrullDim`; alteration → `Surjective`, `IsFinite` over an open; modification → `IsIso` over an open, f′ surjective (the paragraph "The two forms agree"); semistability → 4.4; route → 2.3, 7.1, 7.2, 8.4.
+- Downstream use: T. Saito (6.1, not statable), 6 clauses: toroidal scheme and morphism → ToroidalEmbeddings §§2.2, 7.1; ramification index → SchemeAndStackFoundations §4.20; fs base change → CR.5:log-algebra.2; its complex → 3.2; toroidal blow-up → ToroidalEmbeddings §§5.2, 5.4; semistable pair → 5.1, 5.3.
+
+Overlap check: read ToroidalEmbeddings, ConeComplexesAndSubdivisions, WeakFactorizationOfBirationalMaps, NormalizedLinksAndModelFunctions, ToricWeakFactorization (open), AdicCoefficientsAndComparisonsPartII, LefschetzPencilsAndVanishingCycles, SchemeAndStackFoundations (main). Cone complexes, subdivisions, lattice alterations → ConeComplexesAndSubdivisions; toroidal schemes, Σ_f, toroidal blow-ups, equidimensionality and reduced fibres in characteristic 0 → ToroidalEmbeddings (which leaves Kummer base change, the classical forms of toroidalization and semistable reduction to this roadmap, as does WeakFactorizationOfBirationalMaps); toroidalization → AdicCoefficientsAndComparisonsPartII §6.1; strict semistability → SchemeAndStackFoundations §4.20; semistable degenerations as input → LefschetzPencilsAndVanishingCycles LPV.7a. The general combinatorial theorem has no owner (C02).
+
+Source independence: 22 passages compared with 7 sources, none shared beyond formulas and statements of a dozen words (longest common run about 7 tokens, the proper-transform formula of 8.3); largest share abramovich-karu2000, 33 of about 112 locators; contents compared with abramovich-karu2000 §§0–8: independent (its §8 is Layers 1–2 here, its §2 is 8.1, its §§5.3 and 7 are Layer 7, and Layers 0, 5 and 6 have no counterpart).
+
+Research link: Layers 6 and 8 state the semistable reduction theorems of Kempf–Knudsen–Mumford–Saint-Donat (1973), T. Saito (2004), Abramovich–Karu (2000), Karu (2000) and Illusie–Temkin (2014); Kollár–Nicaise–Xu (2018, paragraph 16) use the one-dimensional case. Rests on the README's references and on the cached texts of those papers.
+
+## Not verifiable
+
+- kkms1973 (uncertified): Ch. II theorem p. 53, Ch. II Lemmas 1–2 pp. 102–103, Ch. III Theorem 4.1 p. 161, Ch. III Example 2.3 and Ch. IV §3 were checked only through the citations of them in Casalaina-Martin, T. Saito, Abramovich–Karu and Kollár–Nicaise–Xu, which agree with the README.
+- tsuji2019 (uncertified): cited only through Illusie–Temkin Remark 3.6.2 and Proposition 3.6.4, which I read.
+- yoshioka1995 (uncertified): cited only for T. Saito's attribution, which I read.
+- Adiprasito–Liu–Temkin, Abramovich–Rojas, Abramovich–Denef–Karu and Abramovich's ICM text were not reopened this round (none is in the sample); the previous review read them.
+
+## Source issues
+
+- **Error** in saito2004 at the characterization after Definition 1.6, printed p. 7 (UTMS 2001-27): the source says that over a perfect residue field semi-stability is equivalent to regularity, flatness, a normal crossings complement of U and smooth generic fibre with relative normal crossings boundary; it should also require a reduced special fibre, since `O_K[x]/(x² − π)` in residue characteristic ≠ 2 meets every listed condition and is not semi-stable; affects nothing.
+
+## For the human reviewers
+
+- none
