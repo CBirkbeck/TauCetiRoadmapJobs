@@ -33,7 +33,7 @@
           {"name": "coarsen_to_mu_d", "kind": "computation", "statement": "Coarsening ℤ → ℤ/d on R[x] (x of degree 1) gives μ_d acting by ζ·x = ζx with invariant ring R[x^d]."}
         ]},
        {"id": "0.3", "kind": "theorem", "name": "WeightedBlowUps.diagonalizableQuotient_isGoodQuotient",
-        "statement": "For an M-graded ring A, the morphism π : [Spec A/D(M)] → Spec A_0 identifies quasi-coherent modules with M-graded A-modules and π_* with the degree-zero part; π is cohomologically affine with O → π_*O an isomorphism, universally closed and surjective, separates disjoint closed substacks, and its formation commutes with every base change A_0 → B. If M is finite, π is a coarse moduli space, uniformly in base change, and the geometric stabilisers are linearly reductive; if moreover A is of finite presentation over A_0, [Spec A/D(M)] is tame over Spec A_0 (IsTame being defined for stacks locally of finite presentation with finite inertia).",
+        "statement": "For an M-graded ring A, the morphism π : [Spec A/D(M)] → Spec A_0 identifies quasi-coherent modules with M-graded A-modules and π_* with the degree-zero part; π is cohomologically affine with O → π_*O an isomorphism, universally closed and surjective, takes the intersection of two closed substacks to the scheme-theoretic intersection of their images ((I + J)_0 = I_0 + J_0 for homogeneous I, J), and its formation commutes with every base change A_0 → B. If M is finite, π is a coarse moduli space, uniformly in base change, and the geometric stabilisers are linearly reductive; if moreover A is of finite presentation over A_0, [Spec A/D(M)] is tame over Spec A_0 (IsTame being defined for stacks locally of finite presentation with finite inertia).",
         "hypotheses": ["A an M-graded commutative ring", "M a finitely generated abelian group", "M finite for the coarse-space and tameness clauses", "A of finite presentation over A_0 for the tameness clause"],
         "locator": {"source": "alper2013", "where": "Definition 4.1; Theorem 4.16 (i)–(iii) for the properties proved directly here"},
         "prerequisites": ["target:0.2", "roadmap:SchemeAndStackFoundations §1.20", "roadmap:SchemeAndStackFoundations §1.21", "roadmap:SchemeAndStackFoundations §1.22", "roadmap:SchemeAndStackFoundations §1.22a", "roadmap:SchemeAndStackFoundations §1.23", "gap:ssf-finite-flat-quotient-coarse", "tauceti:TauCeti.DiagonalizableGroup.linearlyReductiveAffineGroupSchemeProperty_groupScheme"],
@@ -179,7 +179,7 @@
           {"name": "fg_needed", "kind": "non-example", "statement": "I_n = (x^{⌈√n⌉}) is a decreasing multiplicative filtration that is not finitely generated."}
         ]},
        {"id": "3.2", "kind": "theorem", "name": "WeightedBlowUps.ReesAlgebra.exists_veronese",
-        "statement": "On a quasi-compact X there is e ≥ 1 with I_{rd} = (I_d)^r for all r ≥ 1 and all multiples d of e; the d-th Veronese subalgebra is the Rees algebra of I_d.",
+        "statement": "On a quasi-compact X there is e ≥ 1 with I_{rd} = (I_d)^r for all r ≥ 1 and all multiples d of e; for every positive multiple d of e the d-th Veronese subalgebra is the Rees algebra of I_d.",
         "hypotheses": ["X quasi-compact", "I_• a Rees algebra"],
         "locator": {"source": "abramovich-quek2024", "where": "Definition 3.1 (a Veronese subalgebra generated in degree one)"},
         "prerequisites": ["target:3.1", "tauceti:TauCeti.GradedAlgebra.exists_grade_mul_eq_pow"],
@@ -261,14 +261,15 @@
           {"name": "nonflat_base_change", "kind": "non-example", "statement": "For Bl₀𝔸² and the line y = 0, 𝒫roj(g^*I_•) is the total transform (strict transform plus exceptional ℙ¹) while Bl_{I_•O}𝔸¹ = 𝔸¹."}
         ]},
        {"id": "4.5", "kind": "theorem", "name": "WeightedBlowUps.weightedBlowUp_coarseSpace",
-        "statement": "For X quasi-compact and e as in 3.2, for every multiple d of e the coarse moduli space of Bl_{I_•}X relative to X is the blow-up IdealSheafData.blowup of I_d. Affine headline form: for a ring A and a finitely generated Rees algebra on Spec A given by a decreasing multiplicative family of ideals I_n with I_0 = A, there is d ≥ 1 with Proj of coeffSubalgebra (n ↦ I_n) isomorphic over Spec A to Proj of reesAlgebra (I_d).",
-        "hypotheses": ["X quasi-compact", "d a multiple of e"],
+        "statement": "For X quasi-compact and e as in 3.2, for every positive multiple d of e the coarse moduli space of Bl_{I_•}X relative to X is the blow-up IdealSheafData.blowup of I_d. Affine headline form: for a ring A and a finitely generated Rees algebra on Spec A given by a decreasing multiplicative family of ideals I_n with I_0 = A, there is d ≥ 1 with Proj of coeffSubalgebra (n ↦ I_n) isomorphic over Spec A to Proj of reesAlgebra (I_d).",
+        "hypotheses": ["X quasi-compact", "d a positive multiple of e"],
         "locator": {"source": "abramovich-quek2024", "where": "Remark 3.11 (instance); Abramovich–Temkin–Włodarczyk §3.4 (instance)"},
         "prerequisites": ["target:1.3", "target:3.2", "target:4.3", "roadmap:SchemeAndStackFoundations §0.3", "gap:ssf-finite-flat-quotient-coarse", "mathlib:AlgebraicGeometry.Proj", "mathlib:reesAlgebra", "tauceti:TauCeti.coeffSubalgebra"],
         "api": [],
         "tests": [
           {"name": "root_stack_coarse", "kind": "computation", "statement": "For I_n = (x^{⌈n/2⌉}), the coarse space of [𝔸¹_u/μ₂] is Bl_{(x)}𝔸¹ = 𝔸¹ with x = u²."},
-          {"name": "veronese_degree_matters", "kind": "non-example", "statement": "For weights (1,2) on 𝔸², I₁ = (x,y), I₂ = (x²,y), I_{2r} = I₂^r but I₂ ≠ I₁²: the coarse space is the singular Bl_{(x²,y)}𝔸², not Bl₀𝔸²."}
+          {"name": "veronese_degree_matters", "kind": "non-example", "statement": "For weights (1,2) on 𝔸², I₁ = (x,y), I₂ = (x²,y), I_{2r} = I₂^r but I₂ ≠ I₁²: the coarse space is the singular Bl_{(x²,y)}𝔸², not Bl₀𝔸²."},
+          {"name": "positive_multiple", "kind": "degenerate", "statement": "For I_n = (x, y)ⁿ on 𝔸²_k, e = 1: every d ≥ 1 gives Bl_{(x,y)^d}𝔸² = Bl₀𝔸², the coarse space, while d = 0 would give the blow-up along I_0 = O, which is 𝔸²."}
         ]},
        {"id": "4.6", "kind": "theorem", "name": "WeightedBlowUps.monomialWeightedBlowUp_charts",
         "statement": "For a Rees algebra 𝔞_• of monomial ideals on 𝔸ⁿ_A equal to the monomial closure of the algebra generated by 𝔞_ℓ t^ℓ (𝔞_m spanned by x^b with b ∈ (m/ℓ)P, P the Newton polyhedron of 𝔞_ℓ): the charts D_+(x^v t^ℓ), v a vertex of P, cover Bl_{𝔞_•}𝔸ⁿ_A; t⁻¹ = (x^v t^{ℓ−1})(x^v t^ℓ)⁻¹ on each chart and E = V(t⁻¹); the stabilisers are subgroups of μ_ℓ, so the stack is Deligne–Mumford over A[1/ℓ].",
@@ -278,7 +279,7 @@
         "api": [],
         "tests": [
           {"name": "maximal_ideal", "kind": "degenerate", "statement": "𝔞_• = Rees algebra of (x, y), ℓ = 1: the two charts of Bl₀𝔸²."},
-          {"name": "x2_y3", "kind": "computation", "statement": "𝔞_6 = (x², y³): vertices (2,0), (0,3) give charts [𝔸²/μ₃] and [𝔸²/μ₂] of the weights (3,2) blow-up."}
+          {"name": "x2_y3", "kind": "computation", "statement": "𝔞_• = (x², y³)^{1/6}, the monomial closure of the algebra generated by (x², y³)t⁶ (ℓ = 6, P: 3a + 2b ≥ 6, so 𝔞_6 = (x², xy², y³), not (x², y³)): vertices (2,0), (0,3) give charts [𝔸²/μ₃] and [𝔸²/μ₂] of the weights (3,2) blow-up."}
         ]},
        {"id": "4.7", "kind": "construction", "name": "WeightedBlowUps.weightedBlowUpOverStack",
         "statement": "For a Rees algebra on an algebraic stack 𝒳, Bl_{I_•}𝒳 = 𝒫roj_𝒳(I_•); its base change along smooth U → 𝒳 is Bl_{I_•O_U}U; E descends to an effective Cartier divisor; proper over locally Noetherian 𝒳; an isomorphism away from V(I_1); the blow-up of an algebraic stack along an ideal sheaf of finite type.",
@@ -343,7 +344,7 @@
     {"key": "6", "title": "Weighted regular parameters and centres",
      "targets": [
        {"id": "6.1", "kind": "theorem", "name": "WeightedBlowUps.weightedModel",
-        "statement": "For a scheme S and w ∈ ℤ_{>0}^k, the weighted monomial filtration I_w on 𝔸^k_S (I_{w,m} spanned by x^b with w·b ≥ m) has extended Rees algebra O_S[u, x′₁,…,x′_k] (u = t⁻¹, x′_i = x_i t^{w_i}, x_i = u^{w_i}x′_i) with positive part (x′); B_w = Bl_{I_w}𝔸^k_S ≅ [(𝔸^{k+1}_S ∖ V(x′))/𝔾_m]; B_w is smooth of relative dimension k, proper over 𝔸^k_S, an isomorphism off V(x); E = V(u) ≅ 𝒫_S(w); charts [Spec O_S[u, x′_j, j ≠ i]/μ_{w_i}] with ζ·u = ζ⁻¹u, ζ·x′_j = ζ^{w_j}x′_j; stabilisers μ_{gcd{w_i : x′_i ≠ 0}} on u = 0; Deligne–Mumford exactly over the locus where all w_i are invertible; B_{cw} is the c-th root stack of B_w along E; products with 𝔸^{n−k}.",
+        "statement": "For a scheme S and w ∈ ℤ_{>0}^k, the weighted monomial filtration I_w on 𝔸^k_S (I_{w,m} spanned by x^b with w·b ≥ m) has extended Rees algebra O_S[u, x′₁,…,x′_k] (u = t⁻¹, x′_i = x_i t^{w_i}, x_i = u^{w_i}x′_i) with positive part (x′); B_w = Bl_{I_w}𝔸^k_S ≅ [(𝔸^{k+1}_S ∖ V(x′))/𝔾_m], the base change of B_w over Spec ℤ (ℤ[x]/I_{w,m} is free on the monomials outside I_{w,m}, so g^*I_w → I_wO is an isomorphism for every S); B_w is smooth of relative dimension k, proper over 𝔸^k_S, an isomorphism off V(x); E = V(u) ≅ 𝒫_S(w); charts [Spec O_S[u, x′_j, j ≠ i]/μ_{w_i}] with ζ·u = ζ⁻¹u, ζ·x′_j = ζ^{w_j}x′_j; stabilisers μ_{gcd{w_i : x′_i ≠ 0}} on u = 0; Deligne–Mumford exactly over the locus where all w_i are invertible; B_{cw} is the c-th root stack of B_w along E; products with 𝔸^{n−k}.",
         "hypotheses": ["S a scheme", "w_i positive integers", "c ≥ 1"],
         "locator": {"source": "abramovich-temkin-wlodarczyk2024", "where": "§§3.4–3.5, Lemma 3.4.1"},
         "prerequisites": ["target:3.1", "target:3.3", "target:4.1", "target:4.2", "target:4.4", "target:1.2", "target:2.1", "roadmap:SchemeAndStackFoundations §1.21", "roadmap:FunctionFieldArithmeticPartII §2.1"],
@@ -373,7 +374,7 @@
           {"name": "singular_slice", "kind": "non-example", "statement": "Over 𝔽_p, p odd, x = a + a^p + a^{p+1} on 𝔸¹ (squarefree, dx = (1 + a)^p da), w = (p): the slice 𝔽_p[a, u]/(x − u^p) of D₊(x′) is singular at (a, u) = (−1, −1), where x = −1 and u ≠ 0, while W is regular there."}
         ]},
        {"id": "6.3", "kind": "theorem", "name": "WeightedBlowUps.weightedBlowUp_regular_structure",
-        "statement": "For weighted regular parameters: the coarse space of Bl_{x,w}Y is Proj_Y(I_{x,w}) = Bl_{I_{x,w,d}}Y for d a multiple of e; the strict transform of V(x₁) is Bl_{x_H,w_H}V(x₁); E ≅ 𝒫_{V(x)}(w); for Y integral and k ≥ 1, on W_i = Spec I^ext[x′_i⁻¹], the preimage of (x_i^{1/w_i}) is v(u).",
+        "statement": "For weighted regular parameters: the coarse space of Bl_{x,w}Y is Proj_Y(I_{x,w}) = Bl_{I_{x,w,d}}Y for d a positive multiple of the e of 3.2, which exists for every Y since I_{x,w} is extended from I_w on 𝔸^k_ℤ; the strict transform of V(x₁) is Bl_{x_H,w_H}V(x₁); E ≅ 𝒫_{V(x)}(w); for Y integral and k ≥ 1, on W_i = Spec I^ext[x′_i⁻¹], the preimage of (x_i^{1/w_i}) is v(u).",
         "hypotheses": ["x weighted regular parameters on regular Y", "Y integral and k ≥ 1 for the preimage clause"],
         "locator": {"source": "abramovich-temkin-wlodarczyk2024", "where": "§3.4, Lemma 3.4.1 (second part)"},
         "prerequisites": ["target:6.1", "target:6.2", "target:4.4", "target:4.5", "target:2.1", "target:5.2", "target:3.2", "target:3.3", "gap:ssf-finite-flat-quotient-coarse"],
@@ -382,8 +383,8 @@
           {"name": "weights_1_2_coarse", "kind": "computation", "statement": "w = (1,2) on 𝔸²: coarse space Bl_{(x²,y)}𝔸² with one A₁ point on the exceptional curve."}
         ]},
        {"id": "6.4", "kind": "theorem", "name": "WeightedBlowUps.weightedBlowUp_toricModel",
-        "statement": "For 𝔸ⁿ_A and weights w on x₁,…,x_k, v = Σ w_i e_i: Proj_{𝔸ⁿ}(I_w) is the toric scheme over A of the star subdivision at v of the orthant fan; B_w carries on σ_i = ⟨v, e_j : j ≠ i⟩ the sublattice of index w_i with chart [𝔸ⁿ_A/μ_{w_i}]; for k = n, B_w = [(𝔸^{n+1}_A ∖ V(x′))/𝔾_m] with weights w_i and −1.",
-        "hypotheses": ["A a ring"],
+        "statement": "For 𝔸ⁿ_A and weights w on x₁,…,x_k with 1 ≤ k ≤ n (v ≠ 0), v = Σ w_i e_i: Proj_{𝔸ⁿ}(I_w) is the toric scheme over A of the star subdivision at v of the orthant fan; B_w carries on σ_i = ⟨v, e_j : j ≠ i⟩ the sublattice of index w_i with chart [𝔸ⁿ_A/μ_{w_i}]; for k = n, B_w = [(𝔸^{n+1}_A ∖ V(x′))/𝔾_m] with weights w_i and −1.",
+        "hypotheses": ["A a ring", "1 ≤ k ≤ n"],
         "locator": {"source": "abramovich-temkin-wlodarczyk2024", "where": "§3.6"},
         "prerequisites": ["target:6.1", "target:6.3", "roadmap:WeilConjectures §6.2", "roadmap:ConeComplexesAndSubdivisions §1.4", "roadmap:ConeComplexesAndSubdivisions §3.2", "roadmap:ConeComplexesAndSubdivisions §3.3", "tauceti:TauCeti.Toric.Fan", "tauceti:TauCeti.Toric.Fan.starSubdivisionAlong"],
         "api": [],
@@ -436,7 +437,7 @@
         "prerequisites": ["target:7.1", "target:7.2", "target:0.2", "roadmap:EquivariantIntersectionTheory §1.4", "roadmap:SchemeAndStackFoundations §1.21", "roadmap:FunctionFieldArithmeticPartII §2.1"],
         "api": [],
         "tests": [
-          {"name": "proper_transform_generators", "kind": "non-example", "statement": "For I = (x² + y², z − y²) and 𝔞 = (x², y²z, z³), x′²u₁⁴ + z′ lies in the proper transform but not in the ideal of the transforms of the generators."},
+          {"name": "proper_transform_generators", "kind": "non-example", "statement": "For I = (x² + y², z − y²) and the second blow-up of 7.1 (𝔞 = (x², y²z, z³), Abramovich–Quek, Example 2.11), x′²u₁⁴ + z′ lies in the proper transform but not in the ideal of the transforms of the generators."},
           {"name": "weak_transform_rays", "kind": "non-example", "statement": "For 𝔞 = (y, z) on 𝔸³ (one exceptional ray (0,1,1), N_{e_x}(𝔞) = 0) and I = (x): both transforms are (x′); dividing also by x′ on the standard ray e_x would give the unit ideal, not contained in the proper transform."},
           {"name": "principal_needs_domain", "kind": "non-example", "statement": "Over A = k[a, c]/(ac), 𝔞 = (x, y), b = 1, I = (a + cx): c²x′ lies in the proper transform (c(a + cx′u) = c²x′u) but not in the weak transform (a + cx′u), even where x′ is invertible."}
         ]},
@@ -451,8 +452,8 @@
           {"name": "one_variable", "kind": "degenerate", "statement": "n = 1, w = (2): 𝔞 = (x) has no exceptional ray and Bl^{mw}_{(x)}𝔸¹ = 𝔸¹, not B_{(2)} = [𝔸¹/μ₂]; b̃ = 2 on the standard ray gives [𝔸¹_{x′}/μ₂], x = x′², which is B_{(2)}."}
         ]},
        {"id": "7.5", "kind": "construction", "name": "WeightedBlowUps.multiWeightedBlowUpOfRees",
-        "statement": "For a monomial Rees algebra 𝔞_• with (𝔞_{ℓr})_r generated in degree one, Bl^{mw}_{𝔞_•} = generalized multi-weighted blow-up of 𝔞_ℓ with b̃_ρ = ℓ/gcd(ℓ, N_ρ(𝔞_ℓ)); independent of ℓ; depends only on the monomial closure; for 𝔞_• monomially closed a birational, universally closed, surjective morphism Bl^{mw}_{𝔞_•} → Bl_{𝔞_•} (x_i ↦ x′_i^{b̃_i}∏_{ρ∈E(𝔞_ℓ)}x′_ρ^{b̃_ρu_{ρ,i}}, t⁻¹ ↦ ∏_{ρ∈Σ_{𝔞_ℓ}(1)}x′_ρ^{N_ρ/gcd(ℓ,N_ρ)}); over a field the coarse space Bl_{𝔞_ℓ}𝔸ⁿ is normal and equals X_{Σ_{𝔞_ℓ}}.",
-        "hypotheses": ["𝔞_• a monomial Rees algebra on 𝔸ⁿ_A", "a field for the normality clause"],
+        "statement": "For a nonzero monomial Rees algebra 𝔞_• (so 𝔞_ℓ ≠ 0) with (𝔞_{ℓr})_r generated in degree one, Bl^{mw}_{𝔞_•} = generalized multi-weighted blow-up of 𝔞_ℓ with b̃_ρ = ℓ/gcd(ℓ, N_ρ(𝔞_ℓ)); independent of ℓ; depends only on the monomial closure; for 𝔞_• monomially closed a birational, universally closed, surjective morphism Bl^{mw}_{𝔞_•} → Bl_{𝔞_•} (x_i ↦ x′_i^{b̃_i}∏_{ρ∈E(𝔞_ℓ)}x′_ρ^{b̃_ρu_{ρ,i}}, t⁻¹ ↦ ∏_{ρ∈Σ_{𝔞_ℓ}(1)}x′_ρ^{N_ρ/gcd(ℓ,N_ρ)}); over a field the coarse space Bl_{𝔞_ℓ}𝔸ⁿ is normal and equals X_{Σ_{𝔞_ℓ}}.",
+        "hypotheses": ["𝔞_• a nonzero monomial Rees algebra on 𝔸ⁿ_A", "a field for the normality clause"],
         "locator": {"source": "abramovich-quek2024", "where": "Definition 3.1, Lemma 3.2, Remarks 3.3, 3.9, 3.10, 3.11"},
         "prerequisites": ["target:7.1", "target:7.2", "target:7.3", "target:4.5", "target:4.6", "target:3.2"],
         "api": [],

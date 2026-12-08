@@ -21,8 +21,8 @@ The headline theorems are these.
 - *Coarse spaces.* For every `ℕ`-graded quasi-coherent algebra `R` on a scheme `X`, the usual
   `Proj_X(R)` is the coarse moduli space of `𝒫roj_X(R)`, whose geometric stabilisers are the groups
   `μ_d`. For a Rees algebra `I_•` on a quasi-compact `X` there is `e ≥ 1` such that, for every
-  multiple `d` of `e`, the coarse space of the weighted blow-up `𝒫roj_X(I_•)` is the blow-up of `X`
-  along the ideal `I_d`.
+  positive multiple `d` of `e`, the coarse space of the weighted blow-up `𝒫roj_X(I_•)` is the blow-up
+  of `X` along the ideal `I_d`.
 - *The model over any base.* For a scheme `S` and weights `w`, the weighted blow-up of `𝔸^k_S` is
   `[(𝔸^{k+1}_S ∖ V(x′₁, …, x′_k))/𝔾_m]`, with `u` of weight `−1`, `x′_i` of weight `w_i` and
   `x_i = u^{w_i} x′_i`; it is smooth over `S`, Deligne–Mumford exactly over the locus where every
@@ -175,8 +175,10 @@ induced by the invariant morphism `Spec A → Spec A₀` (0.2). Prove:
 - `π` is universally closed and surjective (the property `UniversallyClosedStack` of
   SchemeAndStackFoundations §1.20): the closed substacks are the `[V(I)/D(M)]` for homogeneous ideals
   `I`, with image `V(I ∩ A₀)` since `(A/I)₀ = A₀/(I ∩ A₀)` and `Spec(A/I) → Spec (A/I)₀` is surjective
-  (a direct summand is universally injective), and the base changes have the same form; two disjoint
-  closed substacks have disjoint images, since `I + J = A` forces `I₀ + J₀ = A₀`;
+  (a direct summand is universally injective), and the base changes have the same form; the image of
+  the intersection `[V(I + J)/D(M)]` of two closed substacks is the scheme-theoretic intersection
+  `V(I₀ + J₀)` of their images, since `(I + J) ∩ A₀ = (I ∩ A₀) + (J ∩ A₀)` for homogeneous `I`, `J`
+  (take degree-zero parts);
 - the first item is the definition of a good moduli space (Alper, Definition 4.1), and the third
   proves directly, for diagonalizable groups, the properties (i)–(iii) of Alper's Theorem 4.16;
 - if `M` is finite, `π` is a coarse moduli space (SchemeAndStackFoundations §1.23, `IsCoarseModuliSpace`)
@@ -209,8 +211,9 @@ Let `A` be an `M`-graded ring and `r ∈ A_a` homogeneous. Then `A/(r − 1)` is
 closed immersion `Spec A/(r − 1) → Spec A` is equivariant along `D(M/⟨a⟩) ⊆ D(M)`, inducing a morphism
 `[Spec(A/(r − 1))/D(M/⟨a⟩)] → [Spec A/D(M)]`. Prove that if `r` is a unit and `a` has infinite order,
 the `D(M)`-equivariant morphism `D(M) ×^{D(M/⟨a⟩)} Spec(A/(r − 1)) → Spec A` is an isomorphism,
-equivalently the graded homomorphism `A → ⊕_{α∈M} (A/(r − 1))_{[α]} v^α` is bijective (a homogeneous
-`y` of degree `α + k a` goes to `y r^{−k}`), so the morphism of quotient stacks is an isomorphism
+equivalently the graded homomorphism `A → ⊕_{α∈M} (A/(r − 1))_{[α]} v^α`, sending `y ∈ A_α` to
+`[y]v^α`, is bijective (its inverse sends `[y]v^α`, for `y` homogeneous of degree `α + k a`, to
+`y r^{−k}`), so the morphism of quotient stacks is an isomorphism
 (Abramovich–Quek, Lemma A.1, with its appendix proof, which uses no hypothesis on the base). The
 passage from the contracted product to the stacks is EquivariantIntersectionTheory §1.4's change of
 group, with `H = D(M/⟨a⟩)`, the kernel of the faithfully flat `D(M) → D(⟨a⟩) = 𝔾_m`
@@ -580,8 +583,9 @@ base change.
 Prove that on a quasi-compact `X` there is `e ≥ 1` such that `I_{rd} = (I_d)^r` for every `r ≥ 1` and
 every multiple `d` of `e`: on each affine of a finite affine cover this is Tau Ceti's
 `TauCeti.GradedAlgebra.exists_grade_mul_eq_pow`, and a common multiple
-serves all of them. Hence the `d`-th Veronese subalgebra `⊕_r I_{rd} t^{rd}`, regraded, is the Rees
-algebra of the ideal `I_d`. *Needs:* 3.1; Tau Ceti `TauCeti.GradedAlgebra.exists_grade_mul_eq_pow`.
+serves all of them. Hence, for every positive multiple `d` of `e`, the `d`-th Veronese subalgebra
+`⊕_r I_{rd} t^{rd}`, regraded, is the Rees algebra of the ideal `I_d`. *Needs:* 3.1; Tau Ceti
+`TauCeti.GradedAlgebra.exists_grade_mul_eq_pow`.
 
 **Checks.**
 - For `I_n = (x^{⌈n/2⌉})`, `e = 2` works: `I_{2r} = (x^r) = (I₂)^r`, while `d = 1` fails.
@@ -618,8 +622,8 @@ degree). Prove:
   §6.1 for `ℕ`), it commutes with localization (Mathlib `IsLocalization.integralClosure`), and if
   `f t^{n+1}` is integral over `R` then so is `f tⁿ` (divide an equation by powers of `t`, using
   `R_{i(n+1)} ⊆ R_{in}`);
-- `R̄_n` is the closure of `I_n` in the sense of IntegralClosureOfIdealsAndReductionsPartII §6.2 when
-  `R` is the Rees algebra of an ideal, `R̄_n = (Iⁿ)‾`;
+- when `R` is the Rees algebra of an ideal `I`, `R̄_n = (Iⁿ)‾`, the closure in the sense of
+  IntegralClosureOfIdealsAndReductionsPartII §6.2;
 - if `X` is locally Noetherian, reduced and Nagata (SchemeAndStackFoundations §0.20) and `R` is a Rees
   algebra, then `R̄` is a Rees algebra, finite over `R` (IntegralClosureOfIdealsAndReductionsPartII
   §11.4);
@@ -732,8 +736,8 @@ Prove:
 
 ### 4.5 Coarse spaces
 
-Prove that if `X` is quasi-compact and `e` is as in 3.2, then for every multiple `d` of `e` the coarse
-moduli space of `Bl_{I_•}X`, relative to `X`, is the blow-up of `X` along `I_d`: by 1.3 it is
+Prove that if `X` is quasi-compact and `e` is as in 3.2, then for every positive multiple `d` of `e` the
+coarse moduli space of `Bl_{I_•}X`, relative to `X`, is the blow-up of `X` along `I_d`: by 1.3 it is
 `Proj_X(I_•)`, which is `Proj_X` of the `d`-th Veronese subalgebra (SchemeAndStackFoundations §0.3,
 `relativeProj_veronese`), the Rees algebra of `I_d` (3.2), whose `Proj` is Tau Ceti's blow-up (4.3).
 Abramovich–Quek, Remark 3.11, and Abramovich–Temkin–Włodarczyk, §3.4 (coarse space of a weighted
@@ -747,6 +751,9 @@ ssf-finite-flat-quotient-coarse (through 1.3).
   weights `(1, 2)` on `𝔸²_k`, `I_m = (x^a y^b : a + 2b ≥ m)`, so `I₁ = (x, y)`, `I₂ = (x², y)` and
   `I_{2r} = (x², y)^r`, while `I₂ ≠ I₁²`; the coarse space is the classical weighted blow-up
   `Bl_{(x², y)}𝔸²`, singular at one point of the exceptional curve, not `Bl_{I₁}𝔸² = Bl₀𝔸²`.
+- The multiple must be positive: for the Rees algebra `I_n = (x, y)ⁿ` on `𝔸²_k`, `e = 1`, and every
+  `d ≥ 1` gives `Bl_{(x, y)^d}𝔸² = Bl₀𝔸²`, the coarse space; `d = 0` would give the blow-up along
+  `I₀ = 𝒪`, which is `𝔸²` itself.
 
 ### 4.6 Monomial Rees algebras on affine space
 
@@ -768,8 +775,10 @@ algebras, by IntegralClosureOfIdealsAndReductionsPartII §6.4). Prove (Abramovic
 
 **Checks.**
 - `𝔞_• = (x, y)^{1/1}` (`ℓ = 1`, `P` with vertices `(1, 0)`, `(0, 1)`): the two charts of `Bl₀𝔸²`.
-- For `𝔞_ℓ = (x², y³)` with `ℓ = 6`, the vertices `(2, 0)` and `(0, 3)` give the charts `[𝔸²/μ₃]` and
-  `[𝔸²/μ₂]` of the weighted blow-up with weights `(3, 2)` (6.1).
+- For `𝔞_• = (x², y³)^{1/6}`, the monomial closure of the algebra generated by `(x², y³)t⁶` (`ℓ = 6`,
+  `P` the polyhedron `3a + 2b ≥ 6`, so `𝔞₆ = (x², xy², y³)`, not `(x², y³)`: `xy²` has `3 + 4 ≥ 6`), the
+  vertices `(2, 0)` and `(0, 3)` give the charts `[𝔸²/μ₃]` and `[𝔸²/μ₂]` of the weighted blow-up with
+  weights `(3, 2)` (6.1).
 
 ### 4.7 Over an algebraic stack
 
@@ -941,7 +950,9 @@ spanned by the monomials `x^b` with `w·b ≥ m`: the *weighted monomial filtrat
   `−1`, `x′_i = x_i t^{w_i}` of degree `w_i` and `x_i = u^{w_i} x′_i`: the monomials `x^b tᵐ` with
   `m ≤ w·b` are exactly the `x′^b u^{w·b − m}`; its homogeneous elements of positive degree generate
   exactly `(x′₁, …, x′_k)`. Hence `B_w := Bl_{I_w}𝔸^k_S ≅ [(𝔸^{k+1}_S ∖ V(x′₁, …, x′_k))/𝔾_m]` (4.2), the base change of
-  `B_w` over `Spec ℤ` (4.4);
+  `B_w` over `Spec ℤ`: `ℤ[x]/I_{w,m}` is a free `ℤ`-module on the monomials outside `I_{w,m}`, so for
+  `g : 𝔸^k_S → 𝔸^k_ℤ`, flat or not, `g^*I_w → I_w𝒪_{𝔸^k_S}` is an isomorphism and the first part of the
+  base-change item of 4.4 applies (equivalently, both sides have the presentation above);
 - `B_w` is smooth over `S` of relative dimension `k`, proper over `𝔸^k_S`, an isomorphism over
   `𝔸^k_S ∖ V(x₁, …, x_k)`, and its exceptional divisor `E = V(u)` is the weighted projective stack
   `𝒫_S(w)` (2.1);
@@ -1027,8 +1038,10 @@ its weighted blow-up is `Bl_{x,w}Y`. Prove:
 For weighted regular parameters `x` on `Y` (6.2), prove:
 
 - the coarse space of `Bl_{x,w}Y` is the classical weighted blow-up `Proj_Y(I_{x,w})`, the blow-up of
-  `I_{x,w,d}` for `d` a multiple of the `e` of 3.2 (4.5) (Abramovich–Temkin–Włodarczyk, §3.4; Quek, text
-  after Lemma 4.2, Lemma 4.3);
+  `I_{x,w,d}` for `d` a positive multiple of the `e` of 3.2 (4.5) (Abramovich–Temkin–Włodarczyk, §3.4;
+  Quek, text after Lemma 4.2, Lemma 4.3). Such an `e` exists although `Y` need not be quasi-compact:
+  3.2 gives one for `I_w` on the affine `𝔸^k_ℤ`, and `I_{w,rd} = (I_{w,d})^r` passes to
+  `I_{x,w} = I_w𝒪_Y` because extension of ideals respects products;
 - the strict transform (4.4) of `H = V(x₁)` is `Bl_{x_H, w_H}H` with `x_H = (x₂, …, x_k)|_H` and
   `w_H = (w₂, …, w_k)`, because `I_{x,w}𝒪_H = I_{x_H,w_H}`; with the root stacks of 6.1 this is
   Abramovich–Temkin–Włodarczyk, Lemma 3.4.1, second part;
@@ -1048,7 +1061,8 @@ For weighted regular parameters `x` on `Y` (6.2), prove:
 
 ### 6.4 The toric model
 
-For `Y = 𝔸ⁿ_A` over a ring `A`, weights `w` on `x₁, …, x_k`, and `v = Σ_{i≤k} w_i e_i` in `ℤⁿ`, prove
+For `Y = 𝔸ⁿ_A` over a ring `A`, weights `w` on `x₁, …, x_k` with `1 ≤ k ≤ n` (so that `v` below is
+nonzero, as a star subdivision requires), and `v = Σ_{i≤k} w_i e_i` in `ℤⁿ`, prove
 (Abramovich–Temkin–Włodarczyk, §3.6; Abramovich–Quek, Example 2.10):
 
 - the coarse space `Proj_{𝔸ⁿ}(I_w)` is WeilConjectures §6.2's toric scheme over `A` of the star
@@ -1210,7 +1224,8 @@ FunctionFieldArithmeticPartII §2.1.
 
 **Checks.**
 - The proper transform is not generated by the transforms of generators (Abramovich–Quek, Example
-  2.20): for `I = (x² + y², z − y²)` and the blow-up of 7.1, Checks, `x² + z ∈ I` gives an element
+  2.20): for `I = (x² + y², z − y²)` and the second blow-up of 7.1, Checks (`𝔞 = (x², y²z, z³)`,
+  Abramovich–Quek, Example 2.11), `x² + z ∈ I` gives an element
   `x′²u₁⁴ + z′` of the proper transform outside the ideal of the transforms of the two generators.
 - The product in the weak transform runs over the rays with `N_ρ(𝔞) > 0`: for `𝔞 = (y, z)` on `𝔸³_A`,
   with one exceptional ray `u = (0, 1, 1)` and `N_{e_x}(𝔞) = 0`, and `I = (x)`, with `N_{e_x}(I) = 1`,
@@ -1244,9 +1259,11 @@ multi-weighted blow-up of 7.1 with `b̃ = d` on the standard ray, as 7.5 gives f
 
 ### 7.5 Multi-weighted blow-ups along monomial Rees algebras
 
-Let `𝔞_•` be a Rees algebra on `𝔸ⁿ_A` with monomial ideals, and `ℓ ≥ 1` with `(𝔞_{ℓr})_r` generated in
-degree one (3.2). Define `Bl^{mw}_{𝔞_•}𝔸ⁿ_A` as the generalized multi-weighted blow-up of `𝔞_ℓ` with
-`b̃_ρ = ℓ/gcd(ℓ, N_ρ(𝔞_ℓ))` on every ray (Abramovich–Quek, Definition 3.1). Prove:
+Let `𝔞_•` be a nonzero Rees algebra on `𝔸ⁿ_A` with monomial ideals, and `ℓ ≥ 1` with `(𝔞_{ℓr})_r`
+generated in degree one (3.2); then `𝔞_ℓ` is a nonzero ideal, as 7.1 requires, since a monomial
+`x^b ∈ 𝔞_m` with `m ≥ 1` gives `x^{ℓb} ∈ 𝔞_m^ℓ ⊆ 𝔞_{mℓ} = 𝔞_ℓ^m ⊆ 𝔞_ℓ`. Define `Bl^{mw}_{𝔞_•}𝔸ⁿ_A` as
+the generalized multi-weighted blow-up of `𝔞_ℓ` with `b̃_ρ = ℓ/gcd(ℓ, N_ρ(𝔞_ℓ))` on every
+ray (Abramovich–Quek, Definition 3.1). Prove:
 
 - it does not depend on `ℓ` (Abramovich–Quek, Lemma 3.2): `𝔞_{rℓ} = (𝔞_ℓ)^r` has the same normal fan and
   `N_ρ` multiplied by `r`;
