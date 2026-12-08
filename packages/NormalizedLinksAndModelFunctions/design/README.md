@@ -289,10 +289,11 @@ EtaleCohomologyFoundations §G.2; Mathlib `AlgebraicGeometry.IsSeparated.eq_valu
   `∞`.
 - The line with doubled origin: `i_X` identifies the two twins of 1.2, so it is not injective.
 - `X = ⊔_{n ∈ ℕ} Spec k`, locally of finite type and separated over `k` but not quasi-compact: every
-  local ring and residue field is `k`, which carries only the trivial absolute value, so `X^ℶ` and `X^an`
-  both have one point per copy and `i_X` is a bijection, indeed a homeomorphism of discrete spaces,
-  although `X` is not proper. A criterion "bijective exactly when proper" for every `X` locally of finite
-  type is false.
+  local ring and residue field is `k`; a seminorm on `k` bounded by `1` is trivial (`p(λ)p(λ⁻¹) = 1` with
+  both factors at most `1`), and so is an absolute value on `κ(ξ) = k` extending the trivial one of `k`.
+  So `X^ℶ` and `X^an` both have one point per copy and `i_X` is a bijection, indeed a homeomorphism of
+  discrete spaces, although `X` is not proper. A criterion "bijective exactly when proper" for every `X`
+  locally of finite type is false.
 
 ### Examples
 
@@ -355,8 +356,9 @@ coherent ideal `𝔟` of `X`; in particular `T(X, Z)` is unchanged by blowing up
 supported in `Z` (Th Proposition 1.11; BBT Proposition 4.5.1; Fa (2.27), (3.5)). Prove also the
 *valuative description* of the points used here: a point of `X^ℶ` is the same as a point `ξ` of `X`, a
 real valuation of `κ(ξ)` with valuation ring `V`, and a morphism `Spec V → X` extending the canonical
-morphism `Spec κ(ξ) → X` (a valuative point in the sense of AdicCoefficientsAndComparisonsPartII
-§PA.1.3), the centre being the image of the closed point.
+morphism `Spec κ(ξ) → X` (for `X` Noetherian, a valuative point in the sense of
+AdicCoefficientsAndComparisonsPartII §PA.1.3, whose pointed schemes are quasi-compact and
+quasi-separated), the centre being the image of the closed point.
 
 Route. Bijectivity: for `x ∈ T(X, Z)`, `s(x)` lies in `X ∖ Z` and lifts uniquely to `X′`; the valuative
 criteria of separatedness and universal closedness (Mathlib) lift `Spec V → X` uniquely to `X′`, and the
@@ -528,10 +530,13 @@ PA.1.7; LocalFieldsRamificationPartII §§5.1–5.2; Mathlib `AdicCompletion`, `
 
 The sources use three notions; each is defined here and they are compared.
 
-- *Divisorial points of a scheme* (JM §1.3, Remark 3.9; BdFFU §2.1; BFJ08 §1.4). For `X` locally
-  Noetherian, `x ∈ X^ℶ` is divisorial when `s(x)` is the generic point of an irreducible component `X_α`
-  and `v_x = c·ord_E` for some real `c > 0` and some prime divisor `E` on a normal integral scheme `Y`
-  with a proper birational morphism `Y → (X_α)_red`. The trivial points are not divisorial.
+- *Divisorial points of a scheme* (JM §1.3, Remark 3.9; BdFFU §2.1; BFJ08 §1.4, there with `Y` normal).
+  For `X` locally Noetherian, `x ∈ X^ℶ` is divisorial when `s(x)` is the generic point of an irreducible
+  component `X_α` and `v_x = c·ord_E` for some real `c > 0` and some prime divisor `E` on an integral
+  scheme `Y` with a proper birational morphism `Y → (X_α)_red`, `Y` being normal at the generic point
+  `ξ_E` of `E`, so that `𝒪_{Y,ξ_E}` is a discrete valuation ring. Normality is asked only at `ξ_E`: when
+  the normalization of `X_α` is not finite, no normal `Y` need exist (Checks). The trivial points are
+  not divisorial.
 - *The set `X^div`* of BJ §§1.1.1, 1.1.3, for `X` proper over a field: the trivial points of the
   irreducible components together with the points `t·ord_E`, `t ∈ ℚ_{>0}`, `E` a prime divisor on a
   normal projective variety birational to a component.
@@ -540,18 +545,24 @@ The sources use three notions; each is defined here and they are compared.
   the unique point of `𝒳̂_η` with `red_𝒳(x_E) = ξ_E`; `v_{x_E} = ord_E/N_E`.
 
 Prove: `𝒪_{𝒳,ξ_E}` is a discrete valuation ring and `x_E` is unique; `x_E` is a divisorial point of `𝒳`
-(take `Y = 𝒳`, `c = 1/N_E`); for `X` proper over a field, `X^div` consists of the trivial points of the
-components and the divisorial points of `X` with `c ∈ ℚ_{>0}`; and if `X` is integral and of finite
-type over a field and `x` is divisorial with centre `ζ`, the valuation ring of `v_x` is divisorial with
-respect to `𝒪_{X,ζ}` in the sense of IntegralClosureOfIdealsAndReductionsPartII §12.7. Route. `ξ_E` has
-codimension one in the normal `𝒳`; a seminorm on a discrete valuation ring with centre its maximal ideal
-is `e^{−λ·ord}`, and `|ϖ| = e⁻¹` fixes `λ = 1/N_E`. For `X^div`: Chow's lemma (SchemeAndStackFoundations
-§4.12) and normalization replace a proper `Y` by a normal projective one, on which the centre of `ord_E`
-is a prime divisor by the dimension formula (IntegralClosureOfIdealsAndReductionsPartII §8.1). The
-residue field of `ord_E` has transcendence degree `dim X − 1` over the base field and `κ(ζ)` has
-`dim X − dim 𝒪_{X,ζ}`, which gives the comparison with §12.7. *Needs:* 1.6, 2.4;
-IntegralClosureOfIdealsAndReductionsPartII §§8.1, 12.7; SchemeAndStackFoundations §4.12; Mathlib
-`IsDiscreteValuationRing`; Tau Ceti `TauCeti.AlgebraicGeometry.IsNormalScheme`.
+(take `Y = 𝒳`, `c = 1/N_E`); when `X_α` is Nagata (for instance quasi-excellent), `Y` may be taken
+normal, which is the definition of the sources; for `X` proper over a field, `X^div` consists of the
+trivial points of the components and the divisorial points of `X` with `c ∈ ℚ_{>0}`; and if `X` is
+integral and of finite type over a field and `x` is divisorial with centre `ζ`, the valuation ring of
+`v_x` is divisorial with respect to `𝒪_{X,ζ}` in the sense of IntegralClosureOfIdealsAndReductionsPartII
+§12.7. Route. `ξ_E` has codimension one in the normal `𝒳`; a seminorm on a discrete valuation ring with
+centre its maximal ideal is `e^{−λ·ord}`, and `|ϖ| = e⁻¹` fixes `λ = 1/N_E`. Normal `Y`: `Y` is of finite
+type over the Nagata `X_α`, hence Nagata, so its normalization is finite (SchemeAndStackFoundations
+§§0.20, 0.21), hence proper and birational over `(X_α)_red`, with local ring `𝒪_{Y,ξ_E}` at the one point
+over `ξ_E`, since normalization commutes with localization. For `X^div`: Chow's lemma
+(SchemeAndStackFoundations §4.12) and normalization replace a proper `Y` by a normal projective one, on
+which the centre of `ord_E` is a prime divisor by the dimension formula
+(IntegralClosureOfIdealsAndReductionsPartII §8.1). The residue field of `ord_E` has transcendence degree
+`dim X − 1` over the base field and `κ(ζ)` has `dim X − dim 𝒪_{X,ζ}`, which gives the comparison with
+§12.7. *Needs:* 1.6, 2.4; IntegralClosureOfIdealsAndReductionsPartII §§8.1, 12.7;
+SchemeAndStackFoundations §§0.20, 0.21, 4.12; Mathlib `IsDiscreteValuationRing`; Tau Ceti
+`TauCeti.AlgebraicGeometry.IsNormalScheme`,
+`TauCeti.AlgebraicGeometry.isFinite_fromNormalization_of_isJapanese`.
 
 **Checks.**
 - On `𝔸²_k`, the order of vanishing at the origin is `ord_E` for the exceptional curve of the blow-up:
@@ -563,6 +574,14 @@ IntegralClosureOfIdealsAndReductionsPartII §§8.1, 12.7; SchemeAndStackFoundati
   normalization `v_{x_E} = ord_E` would give `v(ϖ) = 2`, not a point of `𝒳̂_η`.
 - The trivial point of a component lies in `X^div` but is not divisorial in the first sense; in
   dimension zero `X^div = X^an` while there are no divisorial points.
+- Normality only at `ξ_E`: let `A` be a one-dimensional Noetherian local domain whose normalization `Ā`
+  is not finite over `A` (for instance `A₀[f]`, for the non-Japanese discrete valuation ring `A₀` of
+  SchemeAndStackFoundations §0.22 and `f` as there), `F` its fraction field, `π ≠ 0` in its maximal ideal,
+  `Y = Spec A[t]` and `η` the closed point `V(πt − 1)`. Then `A[t]/(πt − 1) = A[1/π] = F` and
+  `𝒪_{Y,η} = F[t]_{(t − 1/π)}` is a discrete valuation ring, so `exp(−ord_η)` is divisorial (take `Y`
+  itself and `E = {η}`); it is the point `Mon(η, 1)` of 5.2 for `D = {η}`. A definition asking for a
+  normal `Y` excludes it: a normal integral `Y′` proper and birational over `Y` would have as global
+  sections a finite `A[t]`-algebra integrally closed in `F(t)`, that is `Ā[t]`, which is not finite.
 
 ### 3.2 Functions of ideals and of vertical fractional ideals
 
@@ -646,9 +665,10 @@ valuations); `x_E` for the exceptional component of the blown-up node; `log|(x, 
 ### Dependencies
 
 Layers 1–2; IntegralClosureOfIdealsAndReductionsPartII §§5.1, 5.2, 7.3, 7.4, 8.1, 12.1, 12.2, 12.7;
-SchemeAndStackFoundations §§0.21, 4.12; Mathlib `AlgebraicGeometry.Scheme.Hom.normalization`,
+SchemeAndStackFoundations §§0.20, 0.21, 4.12; Mathlib `AlgebraicGeometry.Scheme.Hom.normalization`,
 `IsDiscreteValuationRing`; Tau Ceti `AlgebraicGeometry.Scheme.IdealSheafData.blowup`,
-`TauCeti.AlgebraicGeometry.IsNormalScheme`.
+`TauCeti.AlgebraicGeometry.IsNormalScheme`,
+`TauCeti.AlgebraicGeometry.isFinite_fromNormalization_of_isJapanese`.
 
 ## Layer 4: Piecewise linear functions and model functions
 
@@ -893,10 +913,14 @@ stratum point or at the generic point of a component, which lies on one componen
 cell is determined; near a point centred at `η₀`, the open set `c⁻¹({η₀}‾)` (1.3) meets `Sk(Y, D)` only
 in the finitely many cells above `η₀`, on which the values `v(D_i)` are continuous coordinates (1.6).
 Concavity: `v(𝔟)` is the minimum over generators of minima of linear forms. Divisoriality: if
-`α ∈ t·ℚ_{>0}^r`, blow up the closure of `η` (5.5): the weights become `(α₁, α₂ − α₁, …)` for a least
-`α₁`, and Euclid's algorithm ends at one weight, a multiple of `ord_E` (MN Proposition 2.4.11); an
-irrational ratio gives a value group of rank at least two, never that of a discrete valuation. *Needs:*
-1.5, 1.6, 3.1, 5.1; LocalUniformization §§1.1, 1.2, 2.5; ConeComplexesAndSubdivisions §§1.2, 1.3.
+`α ∈ t·ℚ_{>0}^r`, blow up the closure of `η`, which is regular along the exceptional divisor with the
+parameters `z₁, z₂/z₁, …` (LocalUniformization §2.2): the weights become `(α₁, α₂ − α₁, …)` for a least
+`α₁`, and Euclid's algorithm ends at one weight, a multiple of `ord_E` for a prime divisor `E` of an
+iterated blow-up of the component of `Y` through `η` that is regular at the generic point of `E`
+(MN Proposition 2.4.11); so the point is divisorial in the sense of 3.1, with no finiteness of
+normalization. An irrational ratio gives a value group of rank at least two, never that of a discrete
+valuation. *Needs:* 1.5, 1.6, 3.1, 5.1; LocalUniformization §§1.1, 1.2, 2.2, 2.5;
+ConeComplexesAndSubdivisions §§1.2, 1.3.
 
 **Checks.**
 - `Y = 𝔸²_k`, `D = V(uw)`: `Mon(1, √2)` is the monomial valuation of LocalUniformization §1.2 with
@@ -1003,11 +1027,23 @@ homeomorphism. A regular model has `Div₀(𝒳)` free on the `E_i`, so `ev_𝒳
 face with rationally independent coordinates, a point with those values on the `E_i` and centre the
 generic point of `E_J` takes pairwise distinct values on the monomials of an admissible expansion, so it is
 the monomial point (LocalUniformization §1.2); such points are dense in each face, and two continuous
-sections that agree on them agree. Quasi-monomial valuations: LocalUniformization §6.3 gives a regular `Y₀`
-and coordinates at the centre; ResolutionOfSingularitiesCharacteristicZero §7.7, preserving the points
-where the divisor of the coordinates is already strictly monomial, extends them to a log-smooth pair
-(JM Remark 3.3). *Needs:* 1.6, 2.2, 2.4, 3.1, 4.3, 5.2, 5.3; LocalUniformization §6.3;
-ResolutionOfSingularitiesCharacteristicZero §7.7.
+sections that agree on them agree. Quasi-monomial valuations: in the sense recalled in LocalUniformization
+§6.3, `v = val_{y,α}` for coordinates `y = (y₁, …, y_r)` at a point `ξ` of a regular `Y₀` proper and
+birational over `X`, and after passing to the generic point of `V(yᵢ : αᵢ > 0)` (LocalUniformization §1.2)
+every `αᵢ > 0` and `ξ` is the centre of `v`. The coordinates need not extend to a log-smooth pair, as the
+exceptional locus of `Y₀ → X` may meet every neighbourhood of `ξ` outside `V(y₁⋯y_r)` (Checks; JM
+Remark 3.4 argues through Remark 3.3, which assumes such an extension). Instead take an affine `W ∋ ξ` with
+`yᵢ ∈ 𝒪(W)`, the ideal `𝔡` of the scheme-theoretic closure of `V(y₁⋯y_r) ⊆ W` in `Y₀`, a coherent ideal
+`𝔍` of `X` vanishing exactly where `Y₀ → X` is not an isomorphism, and a principalization
+`μ : Y → Y₀` of `𝔡·𝔍𝒪_{Y₀}` (ResolutionOfSingularitiesCharacteristicZero §7.7), an isomorphism off its
+zero locus. With `D` the reduced support of the principalized ideal, `(Y, D)` is a log-smooth pair over
+`X`, and near `μ⁻¹(ξ)` each `μ^*yᵢ` divides a monomial in the local equations of the components of `D`,
+which are prime, so it is a unit times such a monomial. For the lift `x` of `v` to `Y`, 5.3 gives
+`ρ_{Y,D}(x) ≤ x` on the germs at `c(x)`, with equality on the `μ^*yᵢ`; so `μ^ℶ(ρ_{Y,D}(x))` is a
+valuation nonnegative on `𝒪_{Y₀,ξ}` with the values `αᵢ` on the `yᵢ`, the minimality of
+LocalUniformization §1.2 gives `v ≤ μ^ℶ(ρ_{Y,D}(x))` there, hence equality, and `ρ_{Y,D}(x) = x` by the
+valuative criterion of separatedness: `v ∈ QM(Y, D)`. *Needs:* 1.6, 2.2, 2.4, 3.1, 4.3, 5.2, 5.3;
+LocalUniformization §§1.2, 6.3; ResolutionOfSingularitiesCharacteristicZero §7.7.
 
 **Checks.**
 - `QM(X, ∅)` is the trivial valuation alone: the only cell is the zero cell of `X`.
@@ -1016,6 +1052,16 @@ ResolutionOfSingularitiesCharacteristicZero §7.7.
   centred at the node, to the monomial point with `v(x) = a`, `v(y) = 1 − a`.
 - An sncd-model whose two components meet in two points is not an SNC model in BFJ16's sense: there `ev_𝒳`
   identifies the two edges of `|Δ(𝒳_k)|`, while `Sk_𝒳` keeps them apart.
+- Coordinates need not extend: on the blow-up `Y₀` of `𝔸²_ℚ` at the origin, in the chart with
+  coordinates `(u, w′ = w/u)` and exceptional curve `E = {u = 0}`, let `v = val_{y,(1, √2)}` for
+  `y = (u + w′, w′)` at the origin `p` of the chart. A log-smooth pair over `𝔸²_ℚ` containing a
+  neighbourhood of `p` in `Y₀` as an open subscheme has `E` in its divisor there, since `Y₀ → 𝔸²_ℚ` is
+  not an isomorphism along `E`, and `E = {y₁ = y₂}` is not in `V(y₁y₂)`. The route
+  principalizes `u·y₁·y₂` near `p`, for instance by blowing up `p`, where the three curves meet, and finds
+  `v = Mon(1, √2 − 1)` in the parameters `(y₁, y₂/y₁)` of the new exceptional curve and of the strict
+  transform of `V(y₂)`. Equally, `v(u) = v(y₁ − y₂) = 1` and `v(w′) = √2`, so minimality in both
+  directions gives `v = val_{(u, w′),(1, √2)}`, a point of `QM(Y₀, E + L)` for `L` the strict transform
+  of `{w = 0}`, which is `{w′ = 0}` in the chart.
 
 ### 5.5 Log resolutions of a pair
 
@@ -1198,10 +1244,11 @@ divisorial valuations with respect to a Noetherian domain: IntegralClosureOfIdea
 valuations of regular local rings in every residue characteristic, monoidal transforms, quasi-monomial
 valuations and their characterization on excellent regular `ℚ`-schemes: LocalUniformization §§1.1, 1.2,
 2.2, 2.5, 6.3. Cone complexes, their supports, slicing functions, star and barycentric subdivisions:
-ConeComplexesAndSubdivisions §§1.1–1.3, 3.3, 5.1. Excellent schemes, modifications, domination by
-admissible blow-ups and Chow's lemma, strict normal crossings divisors: SchemeAndStackFoundations §§0.21,
-4.11, 4.12, 4.17. Strong resolution and principalization of Noetherian quasi-excellent `ℚ`-schemes:
-ResolutionOfSingularitiesCharacteristicZero §§7.5, 7.7. Density of divisorial points over a trivially
+ConeComplexesAndSubdivisions §§1.1–1.3, 3.3, 5.1. Nagata and excellent schemes and finiteness of
+normalization, modifications, domination by admissible blow-ups and Chow's lemma, strict normal crossings
+divisors: SchemeAndStackFoundations §§0.20, 0.21, 4.11, 4.12, 4.17. Strong resolution and
+principalization of Noetherian quasi-excellent `ℚ`-schemes: ResolutionOfSingularitiesCharacteristicZero
+§§7.5, 7.7. Density of divisorial points over a trivially
 valued field for integral quasi-projective varieties: ArakelovGeometryAndAbelianHeightsPartII §2.4.
 Nagata compactification: EtaleCohomologyFoundations §G.2.
 
@@ -1224,9 +1271,10 @@ quasi-excellent `ℚ`-schemes, which a roadmap over a field does not reach.
 **Already in the library.** Multiplicative ring seminorms (Mathlib `MulRingSeminorm`), the lattice
 Stone–Weierstrass theorem (Mathlib `ContinuousMap.sublattice_closure_eq_top`), ideal sheaves, relative
 normalization and the valuative criteria: Mathlib. Centres of valuations
-(`Valuation.centerIdeal`), blow-ups along ideal sheaves with their exceptional divisors, and normal
-schemes: Tau Ceti. Normalized blow-ups enter only as the normalization of a blow-up (3.2); their theory
-(universal property, Rees algebra description, contracted ideals) has no owner and is not needed here.
+(`Valuation.centerIdeal`), blow-ups along ideal sheaves with their exceptional divisors, normal
+schemes, and finiteness of the normalization of integral schemes with Japanese rings of sections: Tau
+Ceti. Normalized blow-ups enter only as the normalization of a blow-up (3.2); their theory (universal
+property, Rees algebra description, contracted ideals) has no owner and is not needed here.
 
 **Outside this roadmap.**
 
@@ -1290,6 +1338,9 @@ schemes: Tau Ceti. Normalized blow-ups enter only as the normalization of a blow
   when the ideal is finitely generated on affine opens, on which the pulled-back ideal is effective
   Cartier.
 - `TauCeti.AlgebraicGeometry.IsNormalScheme` (`TauCeti/AlgebraicGeometry/Scheme/Normal.lean`).
+- `TauCeti.AlgebraicGeometry.isFinite_fromNormalization_of_isJapanese`
+  (`TauCeti/AlgebraicGeometry/Normalization/Finite.lean`): the normalization of an integral scheme whose
+  rings of sections over nonempty affine opens are Japanese (for instance Nagata) is finite.
 
 ### From TauCetiRoadmap.TropicalAndBerkovichArithmetic
 
@@ -1325,17 +1376,19 @@ valuations on excellent regular `ℚ`-schemes).
 
 ### From TauCetiRoadmap.SchemeAndStackFoundations
 
-§0.21 (excellent schemes, stable under finite type), §4.11 (modifications), §4.12 (*modification_domination*
-by admissible blow-ups and *chow_lemma*), §4.17 (`SNCData`, `IsStrictNormalCrossings`: components, strata
-regular of the right codimension, local equations part of a regular system of parameters).
+§0.20 (*IsNagata.of_finiteType*, *nagata_normalization_finite*: the normalization of an integral
+Nagata scheme is finite), §0.21 (excellent schemes, stable under finite type, and Nagata), §4.11
+(modifications), §4.12 (*modification_domination* by admissible blow-ups and *chow_lemma*), §4.17
+(`SNCData`, `IsStrictNormalCrossings`: components, strata regular of the right codimension, local equations
+part of a regular system of parameters). For a Check only: §0.22 (a non-Japanese discrete valuation
+ring).
 
 ### From TauCetiRoadmap.ResolutionOfSingularitiesCharacteristicZero
 
 §7.5 (strong resolution of a generically reduced Noetherian quasi-excellent `ℚ`-scheme by blow-ups in
 regular centres, projective, an isomorphism over the regular locus), §7.7 (principalization of a coherent
 ideal nonzero at the generic points, by a projective modification with regular source, monomial ideal and
-strict normal crossings support, preserving the regular locus off the ideal and the strictly monomial
-points).
+strict normal crossings support, an isomorphism off the zero locus of the ideal on a regular scheme).
 
 ### From TauCetiRoadmap.ArakelovGeometryAndAbelianHeightsPartII
 
@@ -1345,7 +1398,8 @@ field). For comparison only: §7.6 (1).
 
 ### From TauCetiRoadmap.AdicCoefficientsAndComparisonsPartII
 
-§PA.1.3 (valuative points and their centres), §PA.1.7 (the space `Val_K` of valuation rings of a field and
+§PA.1.3 (valuative points of pointed schemes, quasi-compact and quasi-separated, and their centres),
+§PA.1.7 (the space `Val_K` of valuation rings of a field and
 its subset `Val_K(X)′` of rings with a centre on `X`).
 
 ### From TauCetiRoadmap.LocalFieldsRamificationPartII

@@ -372,7 +372,7 @@
      "id": "2.2",
      "kind": "theorem",
      "name": "AlgebraicGeometry.Scheme.puncturedTube.homeomorph_of_isProper",
-     "statement": "If f : X′ → X is proper and an isomorphism over X ∖ Z, f^ℶ restricts to a scaling-equivariant homeomorphism T(X′, f⁻¹Z) ≅ T(X, Z) preserving values of pulled-back ideals; points of X^ℶ are valuative points (ξ, V, Spec V → X extending the canonical Spec κ(ξ) → X).",
+     "statement": "If f : X′ → X is proper and an isomorphism over X ∖ Z, f^ℶ restricts to a scaling-equivariant homeomorphism T(X′, f⁻¹Z) ≅ T(X, Z) preserving values of pulled-back ideals; points of X^ℶ are valuative points (ξ, V, Spec V → X extending the canonical Spec κ(ξ) → X), for X Noetherian those of AdicCoefficientsAndComparisonsPartII §PA.1.3 (pointed schemes are qcqs).",
      "hypotheses": [
       "X, X′ locally Noetherian",
       "f proper, iso over X ∖ Z"
@@ -606,7 +606,7 @@
      "id": "3.1",
      "kind": "definition",
      "name": "AlgebraicGeometry.Scheme.centredSeminorms.IsDivisorial",
-     "statement": "Divisorial points (support generic, v = c·ord_E on a normal proper birational model); BJ's X^div (trivial points and rational multiples); x_E = ord_E/N_E for components of a model's special fibre; x_E divisorial; X^div = trivial points ∪ rational divisorial points for X proper; divisorial ⇒ divisorial valuation ring with respect to 𝒪_{X,ζ} (ICP2 §12.7) for X integral of finite type over a field.",
+     "statement": "Divisorial points (support generic, v = c·ord_E for a prime divisor E on an integral Y proper birational over the component, Y normal at the generic point of E; Y may be taken normal when the component is Nagata); BJ's X^div (trivial points and rational multiples); x_E = ord_E/N_E for components of a model's special fibre; x_E divisorial; X^div = trivial points ∪ rational divisorial points for X proper; divisorial ⇒ divisorial valuation ring with respect to 𝒪_{X,ζ} (ICP2 §12.7) for X integral of finite type over a field.",
      "hypotheses": [
       "X locally Noetherian; X^div: X proper over a field; x_E: 𝒳 an R-model"
      ],
@@ -621,7 +621,10 @@
       "roadmap:IntegralClosureOfIdealsAndReductionsPartII §12.7",
       "roadmap:SchemeAndStackFoundations §4.12",
       "mathlib:IsDiscreteValuationRing",
-      "tauceti:TauCeti.AlgebraicGeometry.IsNormalScheme"
+      "tauceti:TauCeti.AlgebraicGeometry.IsNormalScheme",
+      "roadmap:SchemeAndStackFoundations §0.20",
+      "roadmap:SchemeAndStackFoundations §0.21",
+      "tauceti:TauCeti.AlgebraicGeometry.isFinite_fromNormalization_of_isJapanese"
      ],
      "api": [
       {
@@ -645,6 +648,11 @@
        "name": "multiplicity_two",
        "kind": "computation",
        "statement": "blown-up node: N_E = 2, x_E = midpoint; ord_E would give v(ϖ) = 2"
+      },
+      {
+       "name": "normal_only_at_E",
+       "kind": "non-example",
+       "statement": "A one-dimensional Noetherian local domain with non-finite normalization Ā, Y = Spec A[t], η = V(πt − 1): 𝒪_{Y,η} = F[t]_{(t − 1/π)} is a DVR and exp(−ord_η) = Mon(η, 1) is divisorial with Y itself; no normal Y′ is proper birational over Y (its sections would be Ā[t], not finite)"
       }
      ]
     },
@@ -1005,7 +1013,7 @@
      "id": "5.2",
      "kind": "construction",
      "name": "AlgebraicGeometry.SNCData.monomialPoint",
-     "statement": "Mon : |Σ(Y, D)| → Y^ℶ via LocalUniformization §1.2's val_{z,α}; well defined, continuous, injective, equivariant, homeomorphism onto Sk(Y, D) (inverse read off the centre and the v(D_i), no hypothesis on the components of Y); centres and values; slices ≅ |Δ(D)|; divisorial iff rational up to scaling.",
+     "statement": "Mon : |Σ(Y, D)| → Y^ℶ via LocalUniformization §1.2's val_{z,α}; well defined, continuous, injective, equivariant, homeomorphism onto Sk(Y, D) (inverse read off the centre and the v(D_i), no hypothesis on the components of Y); centres and values; slices ≅ |Δ(D)|; divisorial (3.1, normality only at E) iff rational up to scaling, with no finiteness of normalization.",
      "hypotheses": [
       "Y Noetherian, regular along Supp D",
       "D strict normal crossings"
@@ -1021,6 +1029,7 @@
       "target:5.1",
       "roadmap:LocalUniformization §1.1",
       "roadmap:LocalUniformization §1.2",
+      "roadmap:LocalUniformization §2.2",
       "roadmap:LocalUniformization §2.5",
       "roadmap:ConeComplexesAndSubdivisions §1.2",
       "roadmap:ConeComplexesAndSubdivisions §1.3"
@@ -1116,7 +1125,7 @@
      "id": "5.4",
      "kind": "theorem",
      "name": "AlgebraicGeometry.SNCData.retraction_eq_sources",
-     "statement": "JM's QM(Y, D), r_{Y,D}; MN's Sk(𝒳), ρ_𝒳 for sncd-models (any residue characteristic); BFJ16's ev_𝒳, Δ_𝒳, emb_𝒳 (unique), p_𝒳 for SNC models are 5.2–5.3; quasi-monomial valuations lie in some QM(Y, D).",
+     "statement": "JM's QM(Y, D), r_{Y,D}; MN's Sk(𝒳), ρ_𝒳 for sncd-models (any residue characteristic); BFJ16's ev_𝒳, Δ_𝒳, emb_𝒳 (unique), p_𝒳 for SNC models are 5.2–5.3; quasi-monomial valuations lie in some QM(Y, D) (principalize the coordinate divisor times the non-isomorphism locus, then 5.3 and the minimality of LocalUniformization §1.2; JM Remark 3.3's extension of coordinates fails).",
      "hypotheses": [
       "JM: X separated regular connected Noetherian excellent ℚ-scheme",
       "MN: X connected regular separated of finite type over K, sncd-model",
@@ -1134,6 +1143,7 @@
       "target:4.3",
       "target:5.2",
       "target:5.3",
+      "roadmap:LocalUniformization §1.2",
       "roadmap:LocalUniformization §6.3",
       "roadmap:ResolutionOfSingularitiesCharacteristicZero §7.7"
      ],
@@ -1159,6 +1169,11 @@
        "name": "not_SNC",
        "kind": "non-example",
        "statement": "two components meeting twice: ev identifies two edges, Sk does not"
+      },
+      {
+       "name": "coordinates_do_not_extend",
+       "kind": "non-example",
+       "statement": "Bl_0 𝔸²_ℚ, chart (u, w′), y = (u + w′, w′), v = val_{y,(1,√2)}: E = {y₁ = y₂} ⊄ V(y₁y₂), so no log-smooth pair extends the coordinates; blowing up p gives v = Mon(1, √2 − 1), and v = val_{(u,w′),(1,√2)} ∈ QM(Y₀, E + L)"
       }
      ]
     },
@@ -1378,12 +1393,13 @@
   {
    "roadmap": "SchemeAndStackFoundations",
    "sections": [
+    "§0.20",
     "§0.21",
     "§4.11",
     "§4.12",
     "§4.17"
    ],
-   "what": "excellence, modifications, domination by admissible blow-ups and Chow's lemma, strict normal crossings divisors"
+   "what": "Nagata and excellent schemes and finite normalization, modifications, domination by admissible blow-ups and Chow's lemma, strict normal crossings divisors (a Check: §0.22)"
   },
   {
    "roadmap": "ResolutionOfSingularitiesCharacteristicZero",
