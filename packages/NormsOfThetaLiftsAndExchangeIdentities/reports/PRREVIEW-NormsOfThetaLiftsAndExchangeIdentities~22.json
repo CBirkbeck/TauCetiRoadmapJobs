@@ -1,0 +1,27 @@
+{
+ "review": {
+  "status": "accepted",
+  "reviewer": "independent-review-PRREVIEW-NormsOfThetaLiftsAndExchangeIdentities~22",
+  "head": "0773b4c86c5a100d70cb42873b2c55054b4365bc",
+  "pr": 3533,
+  "folder": "ShortGRH/NormsOfThetaLiftsAndExchangeIdentities",
+  "date": "2026-12-08",
+  "findings": 0,
+  "blocking": 0,
+  "corrections": 2,
+  "format_notes": 2,
+  "notes": "incremental re-review of 13 changed lines since 803f4cc: the repointed citation of AdelicUnitaryGroupsAndAlgebraicModularForms §5.1 (three places) and the new paragraph In standard terms and Needs entry of 7.2 were read against the supplier sections at this head and on main; hook-length product recomputed on a row and a column; no seeded sample target falls in the changed passages; previous report had no finding, its two format notes are carried; pull request text read against the head (one unstated supplier, C02); dependency check 0 problems; automatic checks all passed; Suggested.lean elaborates with no message.",
+  "text": "742c0f1df07aaf89",
+  "carried": {
+   "from": "0773b4c86c5a100d70cb42873b2c55054b4365bc",
+   "head": "10c6f42f79eb8264eef862573128a695dc01e0cb",
+   "findings": 2,
+   "lines": 2,
+   "folders": [
+    "ShortGRH/NormsOfThetaLiftsAndExchangeIdentities"
+   ],
+   "corrections": true,
+   "onto": "7209fbe265adf9e0d3e083f7457a6a5906da6a36"
+  }
+ }
+}
