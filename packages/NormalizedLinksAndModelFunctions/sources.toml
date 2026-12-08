@@ -1,0 +1,237 @@
+schema = "tauceti-roadmap-sources/v1"
+roadmap = "NormalizedLinksAndModelFunctions"
+
+[[source]]
+id = "Fa"
+authors = "Lorenzo Fantini"
+title = "Normalized Berkovich spaces and surface singularities"
+year = 2018
+venue = "Transactions of the American Mathematical Society 370 (2018), no. 11, 7815-7859"
+doi = "10.1090/tran/7209"
+arxiv = "1412.4676v2"
+locator_scheme = "theorem"
+locator = "2.1, 2.2, 2.5, 2.17, 2.21-2.23, 2.26-2.28, 3.1-3.6, 3.10, 3.11, 3.14, 3.15, 3.18, 4.6-4.8, 4.11, Proposition 4.21, Proposition 5.7, proof of Theorem 6.4"
+url = "https://doi.org/10.1090/tran/7209"
+fetched_at = "2026-12-08T03:01:54Z"
+sha256 = "621d6f607e3a6240e867b57d310e620dcc9d97afa3d8c6a396df8a20ddd094b1"
+licence_class = "operator-local"
+status = "certified"
+accessed = "2026-12-08"
+version_note = "The arXiv version 1412.4676v2 was read; its paragraph numbering (n.m) is the one cited. The printed journal text was not opened."
+cited_for = ["Layer 1 (b), (e)", "Layer 2 (a), (b), (d), (g)", "Part II scope: Remark 3.18"]
+
+[[source]]
+id = "BBT"
+authors = "Oren Ben-Bassat, Michael Temkin"
+title = "Berkovich spaces and tubular descent"
+year = 2013
+venue = "Advances in Mathematics 234 (2013), 217-238"
+doi = "10.1016/j.aim.2012.10.016"
+arxiv = "1201.4227v3"
+locator_scheme = "theorem"
+locator = "§2.4.1, §2.4.2, §3.3.2, Proposition 4.5.1; Theorem 2.4.8 (scope only)"
+url = "https://doi.org/10.1016/j.aim.2012.10.016"
+fetched_at = "2026-12-08T03:01:57Z"
+sha256 = "05471491c3a6ced24de83fa540ddc3d0ee6b375c357d50625afbe4615737f25b"
+licence_class = "operator-local"
+status = "certified"
+accessed = "2026-12-08"
+version_note = "The arXiv version 1201.4227v3 was read and is the numbering cited."
+cited_for = ["Layer 2 (a)-(c)"]
+
+[[source]]
+id = "dF"
+authors = "Ana Belén de Felipe"
+title = "Topology of spaces of valuations and geometry of singularities"
+year = 2019
+venue = "Transactions of the American Mathematical Society (volume not confirmed from an opened copy)"
+doi = "10.1090/tran/7441"
+arxiv = "1711.03909v1"
+locator_scheme = "theorem"
+locator = "§§2.1-2.3, Definition 2.4, Lemmas 2.5-2.8, Propositions 2.9, 2.12, 3.1, 5.1; Theorem B (scope only)"
+url = "https://doi.org/10.1090/tran/7441"
+fetched_at = "2026-12-08T03:01:59Z"
+sha256 = "7c6dfa861ee57fcf2159975df1fa9fa28abe2d9cf71cf4e4796229009626c664"
+licence_class = "operator-local"
+status = "certified"
+accessed = "2026-12-08"
+version_note = "The arXiv version 1711.03909v1 was read and is the numbering cited; the printed text was not opened."
+cited_for = ["Layer 1 (a)", "Layer 2 (d), (h)"]
+
+[[source]]
+id = "BFJ08"
+authors = "Sébastien Boucksom, Charles Favre, Mattias Jonsson"
+title = "Valuations and plurisubharmonic singularities"
+year = 2008
+venue = "Publications of the Research Institute for Mathematical Sciences 44 (2008), no. 2, 449-494"
+arxiv = "math/0702487v2"
+locator_scheme = "theorem"
+locator = "Setting, §§1.1-1.7, Definitions 1.3, 1.7, 1.12, Remark 1.4, Lemma 1.6, Propositions 1.11, 1.14, 1.15, Theorem 1.13"
+url = "https://arxiv.org/abs/math/0702487v2"
+fetched_at = "2026-12-08T03:02:06Z"
+sha256 = "ed10edf37ef2a9e8feab63e03fba83f283325ea7e0b6568b3eb5af12777dcf3a"
+licence_class = "operator-local"
+status = "certified"
+accessed = "2026-12-08"
+version_note = "The arXiv version math/0702487v2 was read and is the numbering cited; the operator also holds the published text, whose numbering the design compares."
+cited_for = ["Layer 3 (a)", "Layer 4 (a)(iii), (b)", "Layer 5 (a), (d)(ii)"]
+
+[[source]]
+id = "JM"
+authors = "Mattias Jonsson, Mircea Mustaţă"
+title = "Valuations and asymptotic invariants for sequences of ideals"
+year = 2012
+venue = "Annales de l'Institut Fourier 62 (2012), no. 6, 2145-2209"
+doi = "10.5802/aif.2746"
+arxiv = "1011.3699v3"
+locator_scheme = "theorem"
+locator = "§1.2 with (1.1), §1.3, Definition 3.2, §3.1, Remarks 3.8, 3.9, §4.2, §4.3, Lemmas 4.1, 4.5-4.7, Corollary 4.8, Theorem 4.9, Corollary 4.10, Remark 4.11"
+url = "https://arxiv.org/abs/1011.3699v3"
+fetched_at = "2026-12-08T03:02:13Z"
+sha256 = "178c42377426fd9160366b6b48093a48b41a9fa33d9ee813818f8d2553c7bf38"
+licence_class = "operator-local"
+status = "certified"
+accessed = "2026-12-08"
+version_note = "The arXiv version 1011.3699v3 was read; the filing reports the same numbering in the journal's open copy for §4.3 and Remarks 3.9, 4.11."
+cited_for = ["Layer 1 (f)", "Layer 3 (a)", "Layer 5 (a)-(d)"]
+
+[[source]]
+id = "BdFFU"
+authors = "Sébastien Boucksom, Tommaso de Fernex, Charles Favre, Stefano Urbinati"
+title = "Valuation spaces and multiplier ideals on singular varieties"
+year = 2015
+venue = "Recent advances in algebraic geometry, London Mathematical Society Lecture Note Series 417 (2015), 29-51"
+arxiv = "1307.0227v1"
+locator_scheme = "theorem"
+locator = "§§2.1-2.3, Definitions 2.1, 2.2, Theorem 2.3, Proposition 2.4"
+url = "https://arxiv.org/abs/1307.0227v1"
+fetched_at = "2026-12-08T03:02:15Z"
+sha256 = "066ba2c3792a01ac1e0edbc202e4b9efe4c6ed3e0aa0181868ffb194173bb7eb"
+licence_class = "operator-local"
+status = "certified"
+accessed = "2026-12-08"
+version_note = "The arXiv version 1307.0227v1 was read and is the numbering cited; the printed volume was not opened. Proposition 2.4 (b) prints the inequality in the direction opposite to its proof; the roadmap states the direction the proof gives."
+cited_for = ["Layer 3 (a)", "Layer 5 (d)(iii)"]
+
+[[source]]
+id = "BJ"
+authors = "Sébastien Boucksom, Mattias Jonsson"
+title = "Global pluripotential theory over a trivially valued field"
+year = 2022
+venue = "Annales de la Faculté des Sciences de Toulouse, Mathématiques (6) 31 (2022), no. 3, 647-836"
+doi = "10.5802/afst.1705"
+arxiv = "1801.08229v4"
+locator_scheme = "theorem"
+locator = "Notation and conventions, §§1.1.1-1.1.5 with (1.1)-(1.3), §2.1 with (2.1)-(2.6), Definition 2.1, Theorem 2.2, Lemma 2.3, Theorem 2.14, proof of Lemma 2.15"
+url = "https://arxiv.org/abs/1801.08229v4"
+fetched_at = "2026-12-08T03:02:19Z"
+sha256 = "8d5975337f4ac88a475929ea6a436ec4a15d08715d5582bc0ba0eb3e07152c52"
+licence_class = "operator-local"
+status = "certified"
+accessed = "2026-12-08"
+version_note = "The arXiv version 1801.08229v4 was read and is the numbering cited; the operator also holds the published text, whose numbering the design compares."
+cited_for = ["Layer 1 (e), (f)", "Layer 3 (a), (b)", "Layer 4 (a)(ii), (b), (c)"]
+
+[[source]]
+id = "BFJ16"
+authors = "Sébastien Boucksom, Charles Favre, Mattias Jonsson"
+title = "Singular semipositive metrics in non-Archimedean geometry"
+year = 2016
+venue = "Journal of Algebraic Geometry 25 (2016), 77-139"
+arxiv = "1201.0187v2"
+locator_scheme = "theorem"
+locator = "§1.1, Definition 1.1, §§2.3-2.5 with (2.1), Definition 2.1, Proposition 2.2, Corollaries 2.3-2.5, §3.1, Theorem 3.1, Corollary 3.2, Definition 3.4, Lemma 3.5, Proposition 3.6, Corollary 3.9, Proposition 3.12; Theorem 3.15 (scope only)"
+url = "https://arxiv.org/abs/1201.0187v2"
+fetched_at = "2026-12-08T03:02:21Z"
+sha256 = "8b684713055b9147de0d3379ad925c58f031bafe10a77e769a2791cdaa128270"
+licence_class = "operator-local"
+status = "certified"
+accessed = "2026-12-08"
+version_note = "The arXiv version 1201.0187v2 was read and is the numbering cited."
+cited_for = ["Layer 2 (f)", "Layer 3 (a), (b)", "Layer 4 (a)(i), (b)-(d)", "Layer 5 (a)-(d)"]
+
+[[source]]
+id = "MN"
+authors = "Mircea Mustaţă, Johannes Nicaise"
+title = "Weight functions on non-archimedean analytic spaces and the Kontsevich-Soibelman skeleton"
+year = 2015
+venue = "Algebraic Geometry 2 (2015), no. 3, 365-404"
+doi = "10.14231/AG-2015-016"
+arxiv = "1212.6328v3"
+locator_scheme = "theorem"
+locator = "(1.9.1), (2.2.1), (2.2.2), (2.2.5), (2.4.1), (2.4.2), Lemma 2.4.4, Proposition 2.4.6, (2.4.8)-(2.4.10), Proposition 2.4.12, (3.1.2)-(3.1.5), Propositions 3.1.4, 3.1.6, 3.1.7"
+url = "https://arxiv.org/abs/1212.6328v3"
+fetched_at = "2026-12-08T03:02:24Z"
+sha256 = "05d51fa465db70c58f4cde401dca493c2c2ab976acf10f991cae45a3552e19fd"
+licence_class = "operator-local"
+status = "certified"
+accessed = "2026-12-08"
+version_note = "The arXiv version 1212.6328v3 was read and is the numbering cited; the operator also holds the published text, whose numbering the design compares."
+cited_for = ["Layer 2 (f)", "Layer 3 (a)", "Layer 4 (c)", "Layer 5 (a)-(c)"]
+
+[[source]]
+id = "ACP"
+authors = "Dan Abramovich, Lucia Caporaso, Sam Payne"
+title = "The tropicalization of the moduli space of curves"
+year = 2015
+venue = "Annales Scientifiques de l'École Normale Supérieure (4) 48 (2015), no. 4, 765-809"
+doi = "10.24033/asens.2258"
+arxiv = "1212.0373"
+locator_scheme = "theorem"
+locator = "Remark 6.1.6, Example 6.1.7, Proposition 6.2.6"
+url = "https://www.numdam.org/item/10.24033/asens.2258.pdf"
+fetched_from = "https://www.numdam.org/item/10.24033/asens.2258.pdf"
+fetched_at = "2026-12-08T03:02:25Z"
+sha256 = "c5c03d153ebd4d37cba5a5e5ea5355c5a7120a81d7a7ce816fe78f6eb3d0e13d"
+licence_class = "open-repository"
+status = "certified"
+accessed = "2026-12-08"
+version_note = "The published text on Numdam was read."
+cited_for = ["Scope: complexes of normal crossings divisors that are not strict (later extension)"]
+
+[[source]]
+id = "Th"
+authors = "Amaury Thuillier"
+title = "Géométrie toroïdale et géométrie analytique non archimédienne. Application au type d'homotopie de certains schémas formels"
+year = 2007
+venue = "manuscripta mathematica 123 (2007), no. 4, 381-451"
+doi = "10.1007/s00229-007-0094-2"
+locator_scheme = "theorem"
+locator = "Proposition et Définition 1.3, Remarque 1.4, Propositions 1.5, 1.6, Définition et Proposition 1.7, Remarque 1.8, Propositions 1.9-1.12, Définition 4.1, Définition et Proposition 4.4; for the later extension: §§2-3, Théorème 3.26, Corollaire 3.27, Définition et Proposition 4.6, Proposition 4.7, Théorèmes 4.8, 4.10"
+fetched_at = "2026-12-08T03:02:54Z"
+sha256 = "6672b60c8194d0af19c27c49848918516ebae6a971917c3e745fac67046343dd"
+licence_class = "operator-local"
+status = "certified"
+accessed = "2026-12-08"
+version_note = "The published article was read (operator-local copy). Définition et Proposition 4.4 (2) prints that the incidence complex is independent of the total order up to canonical isomorphism; the simplicial set does depend on the order (three components in a chain), and only its geometric realization does not."
+cited_for = ["Layer 1 (a)-(d), (g)", "Layer 2 (a)-(c)", "Layer 5 (a)", "Scope: later extension (toroidal skeleta and homotopy type)"]
+
+[[source]]
+id = "EGA1"
+authors = "Alexander Grothendieck, Jean Dieudonné"
+title = "Éléments de géométrie algébrique. I. Le langage des schémas"
+year = 1960
+venue = "Publications Mathématiques de l'IHÉS 4 (1960)"
+locator_scheme = "section"
+locator = "Chapitre I, §8"
+url = "https://www.numdam.org/item/PMIHES_1960__4__5_0.pdf"
+fetched_from = "https://www.numdam.org/item/PMIHES_1960__4__5_0.pdf"
+fetched_at = "2026-12-08T03:02:30Z"
+sha256 = "9aba23020217535977e279bdd06a0413f48da703086865ba4c00766c85df4ae6"
+licence_class = "open-repository"
+status = "certified"
+accessed = "2026-12-08"
+cited_for = ["Scope: models of a function field (not here)"]
+
+[[source]]
+id = "ZS2"
+authors = "Oscar Zariski, Pierre Samuel"
+title = "Commutative Algebra, Volume II"
+year = 1960
+venue = "Van Nostrand, Princeton, 1960"
+locator_scheme = "chapter"
+locator = "Chapter VI, §17"
+licence_class = "none"
+status = "uncertified"
+version_note = "No legal copy; cited by its locator without the text, for scope only. The service's guessed DOI was not kept: it was not checked to name this volume."
+cited_for = ["Scope: models of a function field (not here)"]
