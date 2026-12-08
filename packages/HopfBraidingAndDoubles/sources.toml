@@ -1,0 +1,15 @@
+schema = "tauceti-roadmap-sources/v1"
+roadmap = "HopfBraidingAndDoubles"
+
+[[source]]
+id = "EGNO"
+locator_scheme = "theorem"
+locator = "Definition 8.3.1"
+url = "https://math.mit.edu/~etingof/egnobookfinal.pdf"
+fetched_from = "https://math.mit.edu/~etingof/egnobookfinal.pdf"
+fetched_at = "2026-12-08T18:58:37Z"
+sha256 = "a40d076197b666d8b3b231ac59748a95f9b311d49ce57f4024c0da8308796db3"
+licence_class = "author-page"
+status = "certified"
+accessed = "2026-12-08"
+cited_for = ["1.1"]
