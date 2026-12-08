@@ -1,0 +1,16 @@
+{
+ "review": {
+  "status": "accepted",
+  "reviewer": "independent-review-PRREVIEW-TensorMoritaAndCentres~4",
+  "head": "41d4f082a5d60a1873f6754fa3b7d12005e03245",
+  "pr": 4743,
+  "folder": "TensorMoritaAndCentres",
+  "date": "2026-12-08",
+  "findings": 0,
+  "blocking": 0,
+  "corrections": 2,
+  "format_notes": 4,
+  "notes": "incremental re-review of 121 changed lines since e65bb5a. All four previous findings (unowned tensor structure on the Deligne product, mutual supply with TensorFibreFunctorsAndReconstruction, unstated module 2-equivalence, missing Suggested.lean) and the nine small corrections were checked against this head: repaired, two only partly (library paths, now C01). Changed passages of 0.1, 0.2, 2.1, 2.2, 3.1, 3.2, 3.3, the Checks, the supplier contracts and the new Suggested.lean were reviewed; seeded sample checked where it falls in them (1.1, 1.2 untouched). Locators read in EGNO (7.11.3-7.11.6, 7.12.16, 7.16.1-7.16.7, 8.5.2-8.5.3), OU (5.5, Prop. 5.6, Thm 5.13) and DSPS (Thm 3.3); supplier sections of FiniteTensorAndExactModuleCategories resolved at its open head, PivotalSpherical on main and at its open revision. Automatic checks all passed; dependency check 0 problems; Suggested.lean elaborates with no message (no declarations, so no one-tactic probe); nothing changed outside the folder. Adversarial table has computed rows for every changed statement.",
+  "text": "873161dadc12aabc"
+ }
+}
