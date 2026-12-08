@@ -1,0 +1,16 @@
+{
+ "review": {
+  "status": "accepted",
+  "reviewer": "independent-review-PRREVIEW-SolvingPolynomialEquationsByRadicals~4",
+  "head": "b60de7c71daba78970632406d36aef370094310b",
+  "pr": 4777,
+  "folder": "SolvingPolynomialEquationsByRadicals",
+  "date": "2026-12-08",
+  "findings": 0,
+  "blocking": 0,
+  "corrections": 1,
+  "format_notes": 0,
+  "notes": "Full re-review. The three small corrections of the previous review are repaired. Seeded sample (1.1, 2.1, 2.2, 3.1, 3.3, 4.2, 5.1-5.4, 6.1-6.4, 7.1) and the remaining headlines checked for mathematics with computed values; all numerical Checks recomputed (quintic sweep, totient criterion to 100000, factorization patterns below 20000). Suggested.lean elaborates with 19 sorry warnings only; a one-tactic probe closes none of the 19. 24 library declarations opened at the pins; 19 cross-roadmap citations resolved; dependency check 0 problems; automatic checks all passed. None of the five cited books could be read legally, so no source locator, wording or table of contents was compared: listed under Not verifiable and for the human reviewers.",
+  "text": "df6f9d6aa32a235d"
+ }
+}
