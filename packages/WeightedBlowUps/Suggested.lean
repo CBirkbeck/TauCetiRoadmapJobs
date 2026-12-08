@@ -44,9 +44,9 @@ Not statable at the pins:
   property;
 * the correspondence between nonzero integrally closed Rees algebras and idealistic exponents on an
   integral Noetherian Nagata scheme (README §5.3; Quek, Corollary 2.11): it lacks the
-  Zariski–Riemann space of a scheme with its sheaf of value groups (AdicCoefficientsAndComparisonsPartII
-  §PA.1), on which valuative `ℚ`-ideals are sections, and the Rees algebras of filtrations of ideal
-  sheaves.
+  Zariski–Riemann space of a scheme (AdicCoefficientsAndComparisonsPartII §PA.1) with its sheaf of
+  value groups (README §5.1), on which valuative `ℚ`-ideals are sections, and the Rees algebras of
+  filtrations of ideal sheaves.
 -/
 
 open CategoryTheory AlgebraicGeometry Polynomial

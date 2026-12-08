@@ -177,8 +177,10 @@ the action of `D_S(M)` on the relative spectrum `Spec_S A` (Tau Ceti's
 whose coaction `A → A ⊗ 𝒪_S[M]` sends a local section of `A_m` to its product with the character
 `χ^m`. Prove:
 
-- the construction is an equivalence between `M`-graded quasi-coherent `𝒪_S`-algebras, with graded
-  homomorphisms, and affine schemes over `S` with an action of `D_S(M)`, with equivariant morphisms;
+- the construction is an anti-equivalence (an equivalence from the opposite category) between
+  `M`-graded quasi-coherent `𝒪_S`-algebras, with graded homomorphisms, and affine schemes over `S` with
+  an action of `D_S(M)`, with equivariant morphisms: a graded homomorphism `A → A′` gives an equivariant
+  morphism `Spec_S A′ → Spec_S A`;
   the inverse reads off the weight decomposition of the coaction on each affine open (Tau Ceti
   `TauCeti.Comodule.isInternal_weightSpace`), and it is compatible with base change along every
   `S′ → S` (the base-changed grading is `A_m ⊗ 𝒪_{S′}`) (Brenner–Schröer, §2, opening paragraph);
@@ -310,9 +312,18 @@ arbitrary `M`); SchemeAndStackFoundations §1.17; Mathlib `AlgebraicGeometry.Pro
 - `Proj(A)` need not be separated: `k[X, Y]` with degrees `1` and `−1` has `A₀ = k[XY]`, the relevant
   elements `X` and `Y` give two copies of `Spec k[XY]` glued away from the origin, and `Proj(A)` is the
   affine line with doubled origin (Brenner–Schröer, §3, before Proposition 3.1).
-- The ideal `A₊` does not commute with base change, only its radical: for `A = K[u][x, y, z]/(yz − ux)`
-  graded by `ℤ²` with `x, y, z` of degrees `e₁ + e₂`, `e₁`, `e₂`, `x` is not relevant, but it becomes
-  relevant over `K(u)`, where `x = yz/u` (Brenner–Schröer, Example 2.8).
+- The ideal `A₊` does not commute with base change, only its radical: let
+  `A = K[u][x, y, z, w]/(x² − yz − uw)`, graded by `ℤ²` with `x, y, z, w` of degrees `(1, 1)`, `(2, 0)`,
+  `(0, 2)`, `(2, 2)`, so that `A₀ = K[u]`, and base change along `u ↦ 0`. There `x² = yz`, so inverting
+  `x` inverts `y` and `z`, and `x` is relevant. In `A` the elements of degree `(1, 1)` are the `h(u)x`,
+  and none is relevant: `A_{hx}/(y, z)` is a nonzero ring graded by `ℤ(1, 1)`, so every homogeneous
+  unit of `A_{hx}` has its degree in `ℤ(1, 1)`, a subgroup of infinite index. A relevant element of
+  degree `0` is `0`, since for `f ≠ 0` in `K[u]` the domain `A_f` is graded by a pointed monoid, so
+  its homogeneous units have degree `0`. So `A₊`
+  has no nonzero element of degree `(1, 1)`, and its image misses `x`. The radicals agree, since `yz`
+  is relevant in `A`. Brenner–Schröer, Example 2.8 (`K[u][x, y, z]/(yz − ux)` over `K(u)`), shows only
+  that a non-relevant element, `x`, can become relevant; there the extended ideal `(yz) = (x)` is
+  still the irrelevant ideal.
 - For `A = k[x, y]` with the standard `ℕ`-grading, the relevant elements are the homogeneous elements
   of positive degree and `Proj(A) = ℙ¹_k`; a homogeneous element of degree `0` that is not nilpotent is
   not relevant.
@@ -507,8 +518,8 @@ For `n ≥ 0` and positive integers `w = (w₀, …, w_n)`, grade `ℤ[x₀, …
 origin, so `W` is Tau Ceti's `TauCeti.puncturedAffineSpace`), and the *weighted projective scheme*
 `P(w)`, Mathlib's `AlgebraicGeometry.Proj` of the same ring; over a scheme `S`, `𝒫_S(w)` and `P_S(w)`
 are their base changes (1.4; Tau Ceti `AlgebraicGeometry.Proj.isPullback_baseChange`)
-(Abramovich–Hassett, Definition 2.1.1). For a scheme `B` and a locally free `𝒪_B`-module
-`V = V_{w₁} ⊕ ⋯ ⊕ V_{w_m}` with distinct positive weights, define the *weighted projective bundle
+(Abramovich–Hassett, Definition 2.1.1). For a scheme `B` and a locally free `𝒪_B`-module of finite
+rank `V = V_{w₁} ⊕ ⋯ ⊕ V_{w_m}` with distinct positive weights, define the *weighted projective bundle
 stack* `𝒫_B(V) = 𝒫roj_B(Sym V)`, where `Sym^k V_{w_i}` is placed in degree `k w_i` (Abramovich–Hassett,
 Definition 2.1.2). Prove that `𝒫_B(V)` represents, over `T → B`, the groupoid of an invertible `L` on
 `T` with homomorphisms `φ_i : V_{w_i} ⊗ 𝒪_T → L^{⊗w_i}` that do not vanish simultaneously at any point,
@@ -599,6 +610,9 @@ item); SchemeAndStackFoundations §§1.20, 1.23.
 - `Bμ_p` over `𝔽_p` is cyclotomic and not Deligne–Mumford; `B(ℤ/2)` over `𝔽₂` is not cyclotomic, its
   stabiliser being the étale group `ℤ/2`, not the infinitesimal `μ₂`.
 - The closed substack `V(x₀) ⊆ 𝒫(1, 2)` over a field is `Bμ₂`: it is cyclotomic, with stabiliser `μ₂`.
+- The rank of `V` must be finite: for `B = Spec k` and `V` free on countably many generators `x₁, x₂, …`
+  of weight `1`, the chart `D₊(x₁)` of `𝒫roj_B(Sym V)` is `Spec k[x_i/x₁ : i ≥ 2]`, which is not of finite
+  type over `k`, so this stack is not cyclotomic.
 
 ### Examples
 
@@ -891,10 +905,12 @@ IntegralClosureOfIdealsAndReductionsPartII §6.4. Within the layer 4.1 → 4.2 �
 
 Let `Y` be an integral Noetherian scheme with function field `K`. Its *Zariski–Riemann space* `ZR(Y)` is
 AdicCoefficientsAndComparisonsPartII §PA.1.2's `RZ_K(Y)` for the generic point, a quasi-compact space
-whose points are the valuation rings of `K` with a centre on `Y` (§PA.1.4), with the sheaf `𝒪` of
-valuation rings, the constant sheaf `K`, and the sheaf of ordered groups `Γ = K^×/𝒪^×` whose stalk at `v`
-is the value group of `v`; `Γ₊` is its subsheaf of nonnegative sections and `Γ_ℚ = Γ ⊗ ℚ`, `Γ_{ℚ+}`
-likewise (Abramovich–Temkin–Włodarczyk, §2.1; Quek, §2 opening). Define (Abramovich–Temkin–Włodarczyk,
+whose points are the valuation rings of `K` with a chosen centre on `Y`, that is, with a morphism from
+their spectrum to `Y` extending the generic point (§§PA.1.3, PA.1.4; one centre at most when `Y` is
+separated), with the sheaf `𝒪` of valuation rings (its structure sheaf) and the constant sheaf `K`.
+On it this roadmap defines the sheaf of ordered groups `Γ = K^×/𝒪^×`, whose stalk at `v` is the value
+group of `v`; `Γ₊` is its subsheaf of nonnegative sections and `Γ_ℚ = Γ ⊗ ℚ`, `Γ_{ℚ+}` likewise
+(Abramovich–Temkin–Włodarczyk, §2.1; Quek, §2 opening). Define (Abramovich–Temkin–Włodarczyk,
 Definition 2.2.1 and the two paragraphs after it):
 
 - a *valuative ideal* is a section of `Γ₊` and a *valuative `ℚ`-ideal* a section of `Γ_{ℚ+}` over `ZR(Y)`;
@@ -1021,7 +1037,10 @@ Prove:
 - define the *blow-up* of an idealistic exponent `γ` on an integral Noetherian Nagata `Y` as
   `Bl_Y(γ) = Bl_{R_γ}Y = 𝒫roj_Y(R_γ)` (Abramovich–Temkin–Włodarczyk, Definition 3.3.1 (2); Quek, §4.3);
   for a flat `g : Y₁ → Y`, `Bl_{R_γ𝒪_{Y₁}}Y₁ = Bl_Y(γ) ×_Y Y₁` (4.4; Abramovich–Temkin–Włodarczyk, the
-  note after Definition 3.3.1), and for smooth `g` this is `Bl_{Y₁}(g⁻¹γ)` by the first item;
+  note after Definition 3.3.1); for smooth `g` with `Y₁` Noetherian and integral this is `Bl_{Y₁}(g⁻¹γ)`
+  by the first item, and with `Y₁` Noetherian and only reduced (a connected étale double cover of a
+  nodal cubic is reducible) it is `Bl_{R_{g⁻¹γ}}Y₁` for the componentwise preimage `g⁻¹γ` (5.2), by the
+  componentwise form of the first item;
 - the unit idealistic exponent `0 = v(𝒪_Y)` has `R₀ = 𝒪_Y[t]` and `Bl_Y(0) = Y` (4.1).
 
 *Needs:* 5.2, 5.3; 3.4; 4.1, 4.4.
@@ -1115,8 +1134,8 @@ its weighted blow-up is `Bl_{x,w}Y`. Prove:
   regular), so `I_{x,w,m}` is an intersection of contracted valuation ideals and is integrally closed
   (IntegralClosureOfIdealsAndReductionsPartII §7.2); `I_{x,w}` is the integral closure in `𝒪_Y[t]` of the
   algebra generated by the `x_i t^{w_i}`, since `(x_i t^j)^{w_i} = (x_i t^{w_i})^j x_i^{w_i − j}`; and
-  for `Y` integral and `k ≥ 1`, `I_{x,w} = R_γ` with `γ = (x₁^{1/w₁}, …, x_k^{1/w_k})` (5.3)
-  (Abramovich–Temkin–Włodarczyk, §3.4; Quek, Notation 2.12 and §4.4).
+  for `Y` integral Noetherian and `k ≥ 1`, `I_{x,w} = R_γ` with `γ = (x₁^{1/w₁}, …, x_k^{1/w_k})`
+  (5.3) (Abramovich–Temkin–Włodarczyk, §3.4; Quek, Notation 2.12 and §4.4).
 
 *Needs:* 6.1; 3.1, 3.4; 4.4; 5.3; LocalUniformization §§1.1, 1.2; IntegralClosureOfIdealsAndReductionsPartII
 §7.2; Mathlib `IsRegularLocalRing`, `RingTheory.Sequence.IsRegular`.
@@ -1155,10 +1174,10 @@ For weighted regular parameters `x` on `Y` (6.2), prove:
   trivial graded bundle, the free module on the `x̄_i` with `x̄_i` in weight `w_i` (2.1): `I^ext/(u)` is
   the associated graded algebra `𝒪_{V(x)}[x̄₁, …, x̄_k]`, `deg x̄_i = w_i` (3.3, 6.2); for `k = 0` it is
   empty, as in 6.1;
-- for `Y` integral and `k ≥ 1`, on the part `W_i = Spec_Y I^ext_{x,w}[x′_i⁻¹]` of the atlas `W` (an
-  integral scheme dominating `Y`), the preimage (5.2) of `γ = (x₁^{1/w₁}, …, x_k^{1/w_k})` is `v(u)`: the
-  centre becomes the invertible ideal of `E` (Abramovich–Temkin–Włodarczyk, §3.4; Quek, text after
-  Lemma 4.2, Lemma 4.3), since
+- for `Y` integral Noetherian and `k ≥ 1`, on the part `W_i = Spec_Y I^ext_{x,w}[x′_i⁻¹]` of the atlas
+  `W` (an integral Noetherian scheme dominating `Y`), the preimage (5.2) of
+  `γ = (x₁^{1/w₁}, …, x_k^{1/w_k})` is `v(u)`: the centre becomes the invertible ideal of `E`
+  (Abramovich–Temkin–Włodarczyk, §3.4; Quek, text after Lemma 4.2, Lemma 4.3), since
   `x_j = u^{w_j}x′_j`, `x′_i` is a unit and the other `x′_j` are regular, so `min_j v(x_j)/w_j = v(u)`.
 
 *Needs:* 6.1, 6.2; 4.4, 4.5; 2.1; 5.2; 3.2, 3.3.
@@ -1182,7 +1201,8 @@ nonzero, as a star subdivision requires), and `v = Σ_{i≤k} w_i e_i` in `ℤ�
 - for `k = n`, `B_w = [(𝔸^{n+1}_A ∖ V(x′))/𝔾_m]` with weights `w_i` on `x′_i` and `−1` on `u` (6.1).
 
 *Needs:* 6.1, 6.3; WeilConjectures §6.2; ConeComplexesAndSubdivisions §§1.4, 3.2, 3.3; Tau Ceti
-`TauCeti.Toric.Fan`, `TauCeti.Toric.Fan.starSubdivisionAlong` (the regular case).
+`TauCeti.Toric.Fan`, `TauCeti.Toric.Fan.starSubdivisionAlong` (the case `w = (1, …, 1)`: it subdivides a
+regular fan at the sum of the primitive generators of the rays of one of its cones).
 
 **Checks.**
 - `w = (1, 1)`: the star subdivision of the quadrant at `(1, 1)`, the fan of `Bl₀𝔸²`, with regular
@@ -1261,12 +1281,14 @@ minimum of `⟨·, u_ρ⟩` on `P_𝔞`, `[1, n]` for the standard rays and `E(�
 `Bl^{mw}_{𝔞,b}𝔸ⁿ_A = [(𝔸^{Σ_𝔞(1)}_A ∖ V(J_Σ))/D(ℤ^{E(𝔞)})]`, where `x′_i` has degree `(b_ρ u_{ρ,i})_ρ`,
 `x′_ρ` (`ρ ∈ E(𝔞)`) has degree `−e_ρ`, `J_Σ` is generated by the `x′_σ = ∏_{ρ ∉ σ(1)} x′_ρ` over the
 maximal cones `σ`, and the morphism to `𝔸ⁿ_A` is `x_i ↦ x′_i ∏_{ρ∈E(𝔞)} x′_ρ^{b_ρ u_{ρ,i}}`, of degree
-zero (Abramovich–Quek, Definitions 2.1, 2.5, §2.1.3). Prove that the `ℤ^{E(𝔞)}`-graded algebra
-`A[x′_i, x′_ρ]` is isomorphic to the multi-graded Rees algebra of Abramovich–Quek, §2.4.1, inside
-`A[x][t_ρ^{±1}]` (`x′_i ↦ x_i ∏ t_ρ^{b_ρ u_{ρ,i}}`, `x′_ρ ↦ t_ρ⁻¹`), and that more generally for
-`b̃ ∈ ℤ_{>0}^{Σ_𝔞(1)}` the same construction with `D(coker β̃^∨)` and
-`x_i ↦ x′_i^{b̃_i} ∏_{ρ∈E(𝔞)} x′_ρ^{b̃_ρ u_{ρ,i}}` gives the generalized multi-weighted blow-up
-(Abramovich–Quek, Remark 2.9). *Needs:* 0.2; ConeComplexesAndSubdivisions §§7.1, 7.2;
+zero (Abramovich–Quek, Definitions 2.1, 2.5, §2.1.3). Prove that `x′_i ↦ x_i ∏_ρ t_ρ^{b_ρ u_{ρ,i}}`,
+`x′_ρ ↦ t_ρ⁻¹` is an isomorphism of `ℤ^{E(𝔞)}`-graded algebras (`t_ρ` of degree `e_ρ`) from
+`A[x′_i, x′_ρ]` onto the subalgebra of `A[x][t_ρ^{±1} : ρ ∈ E(𝔞)]` generated by the `t_ρ⁻¹` and the
+`x_i ∏_ρ t_ρ^{b_ρ u_{ρ,i}}`, which contains every `x_i` (the image of `x′_i ∏_ρ x′_ρ^{b_ρ u_{ρ,i}}`): it
+sends distinct monomials to distinct monomials. This subalgebra is the multi-graded Rees algebra of
+Abramovich–Quek, §2.4.1. More generally, for `b̃ ∈ ℤ_{>0}^{Σ_𝔞(1)}` the same construction with
+`D(coker β̃^∨)` and `x_i ↦ x′_i^{b̃_i} ∏_{ρ∈E(𝔞)} x′_ρ^{b̃_ρ u_{ρ,i}}` gives the generalized
+multi-weighted blow-up (Abramovich–Quek, Remark 2.9). *Needs:* 0.2; ConeComplexesAndSubdivisions §§7.1, 7.2;
 IntegralClosureOfIdealsAndReductionsPartII §6.4; GroupSchemesOverABase §§1.1, 1.4;
 SchemeAndStackFoundations §1.21.
 
@@ -1305,7 +1327,7 @@ Prove (Abramovich–Quek, Remarks 2.2–2.4, 2.6, §2.1.3 (iii)):
   `{(s, t) : s³t = 1} ≅ 𝔾_m`; the morphism to `X_{Σ_𝔞}` is then a good quotient and not a coarse space.
 - For the weighted case of 7.1, Checks, the toric scheme is the one of 6.4.
 
-### 7.3 Exceptional divisors and transforms
+### 7.3 Divisors of the exceptional rays, root stacks and transforms of ideals
 
 Prove:
 
@@ -1532,7 +1554,8 @@ Not in this roadmap:
 - `TauCeti.puncturedAffineSpace`; `TauCeti.Comodule.isInternal_weightSpace` (a comodule over a monoid
   algebra is the direct sum of its weight spaces);
   `TauCeti.DiagonalizableGroup.linearlyReductiveAffineGroupSchemeProperty_groupScheme`;
-  `TauCeti.Toric.Fan`, `TauCeti.Toric.Fan.starSubdivisionAlong`.
+  `TauCeti.Toric.Fan`, `TauCeti.Toric.Fan.starSubdivisionAlong` (the star subdivision of a regular fan
+  at the sum of the primitive generators of the rays of one of its cones).
 
 ### From TauCetiRoadmap.SchemeAndStackFoundations
 
