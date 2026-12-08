@@ -1,0 +1,16 @@
+{
+ "review": {
+  "status": "accepted",
+  "reviewer": "independent-review-PRREVIEW-GaugeQuiltFieldTheory~13",
+  "head": "2279c5ebd74b8da72560b8d5d6ad089764da981b",
+  "pr": 4352,
+  "folder": "GaugeQuiltFieldTheory",
+  "date": "2026-12-08",
+  "findings": 0,
+  "blocking": 0,
+  "corrections": 0,
+  "format_notes": 0,
+  "notes": "incremental re-review of 0 changed lines since cdf5b6b. Checked: the pull request's title and description against the head (folder diff of 8 lines against the merge base, hyphenation, completed roadmaps untouched, 11 renamed headings with 11 kept anchors, Lean diffs comments only, merge order with the conflicting open pull requests now stated: previous C01 repaired); the R5 momentum map sign convention recomputed against HamiltonianReduction R5.1 at head; citations to HamiltonianReduction R5 and SmoothBundlesConnections B2-B5 resolved; no change outside the pull request's own folders; automatic checks all passed; elaboration gives three sorry warnings only; dependency check 0 problems. No seeded-sample target falls in changed text. One point for the human reviewers (prose term versus library identifiers).",
+  "text": "1ed344e6a4f79bbe"
+ }
+}
