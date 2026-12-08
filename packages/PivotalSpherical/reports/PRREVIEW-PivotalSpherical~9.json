@@ -1,0 +1,16 @@
+{
+ "review": {
+  "status": "needs_changes",
+  "reviewer": "independent-review-PRREVIEW-PivotalSpherical~9",
+  "head": "9faea79973551105e83977fc3c2b0a4bf4b9e4c0",
+  "pr": 4733,
+  "folder": "PivotalSpherical",
+  "date": "2026-12-08",
+  "findings": 1,
+  "blocking": 1,
+  "corrections": 6,
+  "format_notes": 2,
+  "notes": "review of the change against main: 274 changed lines since 47d46b1. Checked: the rewritten 6.5-6.9, the two new Tau Ceti supplier bullets and the new supplier subsection, against EGNO, ENO04 and ENO at 21 locators (seeded sample: 6.8, 6.9 changed and 6.2, 6.3, 6.4, 11.3, 11.4 affected; the other eight targets lie in untouched text); the README at the merge base item by item (nothing removed, 9 layers kept); pinned declarations ringHom_apply_dual and globalDim_ne_zero; the cited sections of PresentationsOfMonoidalCategories and OcneanuRigidity on main; the four conflicting open pull requests. Automatic checks all passed; dependency check 0 problems; Suggested.lean (unchanged from main) elaborates with 19 sorry warnings only. One finding (P2): 6.9 takes PresentationsOfMonoidalCategories as supplier while that roadmap is built on this one, and the stated theorem does not need the transport. Six small corrections (supplier declarations cited as at the pin that are only on Tau Ceti main, three undeclared Lean headline names, notation in the 6.5 example, 'finite-field descent', the description, conflicting open pull requests) and two format notes. The previous review had no finding to repair.",
+  "text": "e1726774777100b5"
+ }
+}
