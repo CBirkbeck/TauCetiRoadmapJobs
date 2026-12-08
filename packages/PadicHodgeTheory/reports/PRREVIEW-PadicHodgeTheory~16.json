@@ -1,0 +1,16 @@
+{
+ "review": {
+  "status": "needs_changes",
+  "reviewer": "independent-review-PRREVIEW-PadicHodgeTheory~16",
+  "head": "5ae19388fa3636c13f66b8901435da30f99be828",
+  "pr": 4656,
+  "folder": "PadicHodgeTheory",
+  "date": "2026-12-08",
+  "findings": 2,
+  "blocking": 2,
+  "corrections": 1,
+  "format_notes": 1,
+  "notes": "incremental re-review of 0 changed lines since 30a5c54. The folder and PadicPeriodRings section 7.3 are unchanged, so R01 (section 2.5, nonzero versus nowhere-zero local Tate periods) and R02 (semistable implies de Rham imported from a supplier whose proof uses the tensor injectivity owned by section 0.5 here) are not repaired and are raised again; C01 and N01 carried. Rechecked the supplier's sections 5.1, 5.4, 5.5, 7.3 at this head, the files changed outside the folder (BreuilKisinModules, DerivedDeRhamCohomology, SelmerIwasawaCohomology, all the pull request's own), and the pull request text. Automatic checks all passed; dependency check 0 problems; Suggested.lean elaborates with sorry the only warning. The seeded sample falls in no changed passage.",
+  "text": "f14bf25c9fa3d361"
+ }
+}
