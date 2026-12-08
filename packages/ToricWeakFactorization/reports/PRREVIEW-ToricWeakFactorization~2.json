@@ -1,0 +1,26 @@
+{
+ "review": {
+  "status": "accepted",
+  "reviewer": "independent-review-PRREVIEW-ToricWeakFactorization~2",
+  "head": "4016394f18804dcefd616a105ef6c29bb59217c0",
+  "pr": 4746,
+  "folder": "ToricWeakFactorization",
+  "date": "2026-12-08",
+  "findings": 0,
+  "blocking": 0,
+  "corrections": 3,
+  "format_notes": 2,
+  "notes": "Full review at the head the previous review read (no change since). All 15 sampled targets checked against amr1999, wlodarczyk2009, akmw2002, abramovich-temkin2019, bonavero2002, matsuki2000, rohrer2011 at their locators; every Check and worked example recomputed; the roadmap's own routes in 0.3, 1.2, 3.3, 3.4, 3.6 followed step by step. Suggested.lean elaborates with six sorry warnings only; no theorem closes by a one-tactic probe; reflexivity of IsProjectiveSubdivision proved in a probe file. Automatic checks all passed; dependency check: 46 roadmaps, 199 edges, 0 problems; no change outside the folder. Suppliers resolved at ConeComplexesAndSubdivisions' open head and on main (ScatteringDiagrams 1.1, WeilConjectures 6.2-6.4). Small corrections: the description's missing dependency list; the form in which WeilConjectures 6.3 is consumed; the wording of the barycentric steps in 7.1. Not read: morelli1996, wlodarczyk1997, sumihiro1974 (uncertified), deconcini-procesi1985 (waived).",
+  "text": "05f98ca62fc5da01",
+  "carried": {
+   "from": "4016394f18804dcefd616a105ef6c29bb59217c0",
+   "head": "62a78f394d965aa111e29c8a940e3525a55bb2a4",
+   "findings": 3,
+   "lines": 21,
+   "folders": [
+    "ToricWeakFactorization"
+   ],
+   "corrections": true
+  }
+ }
+}
