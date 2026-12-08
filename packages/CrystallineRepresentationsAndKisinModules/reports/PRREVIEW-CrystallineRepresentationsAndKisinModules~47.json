@@ -1,0 +1,16 @@
+{
+ "review": {
+  "status": "accepted",
+  "reviewer": "independent-review-PRREVIEW-CrystallineRepresentationsAndKisinModules~47",
+  "head": "30a5c546d793ba81655a3f44b58ba127811e471b",
+  "pr": 4656,
+  "folder": "ShortGRH/CrystallineRepresentationsAndKisinModules",
+  "date": "2026-12-08",
+  "findings": 0,
+  "blocking": 0,
+  "corrections": 3,
+  "format_notes": 1,
+  "notes": "review of the change against main: 103 changed lines since e13c39f. Checked: all 58 README and 4 Suggested.lean citations of PadicPeriodRings resolved against its 42 sections at this head; the new sentences of 1.3 on the canonical A_max, B_max+ and B_max compared with PadicPeriodRings 5.2 and with the pinned Tau Ceti (AMax is not at the pin; read on Tau Ceti main); seeded sample where it falls in changed text (1.3, 1.4, 1.5, 3.1, 3.2, 7.2), with Caruso2019 Theorem 4.3.6 read at its locator; adversarial table of 13 rows with computed values; layers 7 at base and 7 at head, none removed or retitled; dependency check 0 problems; lake env lean on Suggested.lean clean (no declarations, docstring-only change); automatic checks all passed. Small corrections: two pointers left in the old numbering (1.6 line 388, 3.1 line 588), a library name not at the pin (1.3 line 213), citation ranges wider than the owning section. For humans: the main source [ShortProof] is an unpublished Lean repository whose text and licence were not read.",
+  "text": "f14bf25c9fa3d361"
+ }
+}
