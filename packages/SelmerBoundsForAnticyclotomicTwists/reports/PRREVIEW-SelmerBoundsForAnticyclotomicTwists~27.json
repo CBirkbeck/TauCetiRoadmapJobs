@@ -1,0 +1,27 @@
+{
+ "review": {
+  "status": "accepted",
+  "reviewer": "independent-review-PRREVIEW-SelmerBoundsForAnticyclotomicTwists~27",
+  "head": "0773b4c86c5a100d70cb42873b2c55054b4365bc",
+  "pr": 3533,
+  "folder": "ShortGRH/SelmerBoundsForAnticyclotomicTwists",
+  "date": "2026-12-08",
+  "findings": 0,
+  "blocking": 0,
+  "corrections": 1,
+  "format_notes": 4,
+  "notes": "review of the change against main: 1585 changed lines since c5393aa. Every changed statement recomputed (1.3 (e), the three steps of 1.5, the routes of 2.1, 2.2, 2.5, the definitions of 3.1 on classes, 4.3, 4.4, 4.7, Layer 6), with a table of computed values; the seeded sample read in the formal proof at the cited commit (13 files) and in CEGS2022 section 3.1; the cited supplier sections opened at this head or on main; record against main kept (0 layers or lettered statements removed, 1.3 (e) added, 7 headings retitled under their numbers by the human reviewers' decision); automatic checks all passed; dependency check 0 problems; Suggested.lean elaborates with no output and declares nothing. Previous four format notes not repaired and carried; one small correction (the definitions of 3.1 are also stated in IdelicReciprocityCountsAndCyclotomicClassGroups 5.1). The end of the description was not available and is asked about.",
+  "text": "ab3359184169ce93",
+  "carried": {
+   "from": "0773b4c86c5a100d70cb42873b2c55054b4365bc",
+   "head": "3892eac331d7704656f5db00b2d9ab7099aecc13",
+   "findings": 1,
+   "lines": 13,
+   "folders": [
+    "ShortGRH/SelmerBoundsForAnticyclotomicTwists"
+   ],
+   "corrections": true,
+   "onto": "202dce65e82f3451841517d8750b5ea0c88e6f66"
+  }
+ }
+}
