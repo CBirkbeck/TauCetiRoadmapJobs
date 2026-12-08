@@ -1,0 +1,16 @@
+{
+ "review": {
+  "status": "accepted",
+  "reviewer": "independent-review-PRREVIEW-DimensionalStability3Plus1~15",
+  "head": "f3c8100a3cc16ba4ba3d95e87138ddd1437c3ce8",
+  "pr": 3910,
+  "folder": "DimensionalStability3Plus1",
+  "date": "2026-12-08",
+  "findings": 0,
+  "blocking": 0,
+  "corrections": 0,
+  "format_notes": 0,
+  "notes": "incremental re-review of 2 changed lines since 42ad187: the one changed README line adds 'Vol. 3' to the overview's Landau-Lifshitz citation (previous N01 repaired; the previous report had no finding); all six citations of the work now agree with the References entry; no statement changed; adversarial row recomputed for 3.2 (Hardy constant 1/4 at d = 3, d = 4 scaling at k = 1/2, 1, 2); title and description accurate at this head; no change outside the folder; automatic checks all passed; depcheck 0 problems (no UPWARD or CYCLE); Suggested.lean elaborates with sorry as the only warning (15). Landau-Lifshitz, Martini-Shcherba, Golab and Tangherlini beyond its abstract remain unread (Not verifiable).",
+  "text": "83b603d0c9553b51"
+ }
+}
