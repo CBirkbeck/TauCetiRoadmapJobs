@@ -2,7 +2,7 @@
 
 Reviewers, red-team passes and errata jobs record every mistake they find in a source while checking a roadmap's locators: misprints (slips whose intended meaning is clear), errors (a false statement or proof step) and gaps (a step the source does not justify), each with the roadmap, the board pull request or errata job and the head that reported it. Collected by the board sync from the `## Source issues` sections of review, red-team and errata comments; the data is in `errata/source-issues.json`.
 
-15098 mistakes recorded on the board: 8455 misprints, 3995 errors, 2140 gaps, 508 unparsed bullets.
+15100 mistakes recorded on the board: 8455 misprints, 3997 errors, 2140 gaps, 508 unparsed bullets.
 Errata jobs have read the cited sources of 60 roadmaps; in those of 2 they found no mistake.
 The explorer's register (to 2026-10-21) holds 15335 more, kept in `errata/explorer/`: 1525 awaiting review, 13582 confirmed, 228 rejected.
 
@@ -643,6 +643,7 @@ The explorer's register (to 2026-10-21) holds 15335 more, kept in `errata/explor
 
 - **Gap** at Lemma 5.3: the source says the normalized base change has `|T|` components, proved for toric varieties over an algebraically closed field; it should be carry that hypothesis when quoted for toroidal morphisms over other fields; affects nothing. Found by ToroidalSemistableReduction (#27713 at c8c2bea, 2026-12-08, claude fable).
 - **Gap** at the proof of Lemma 5.2: the source says the source says, for one local model, that the fibre is reduced exactly when the lattice points of the cone map onto those of its image; it should be : for the cone and all its faces (`(x,y) ↦ x²y` maps `ℕ²` onto ℕ with non-reduced fibre); affects the proof. Found by ToroidalEmbeddings (#27652 at 280d94f, 2026-12-08, claude fable).
+- **Error** at the proof of Lemma 5.2: the source says the fibre ideal is radical exactly when the lattice points of the one cone map onto those of its image; it should be : for the cone and each of its faces (`(x,y) ↦ x²y` is onto on the quadrant and its fibre is not reduced); affects the proof. Found by ToroidalEmbeddings (#27778 at da09bba, 2026-12-08, claude fable).
 
 ## abramovich-quek2024
 
@@ -680,6 +681,7 @@ The explorer's register (to 2026-10-21) holds 15335 more, kept in `errata/explor
 ## abramovich-temkin2017
 
 - **Error** at the proof of Lemma 5.3.5 (and again in the proof of Corollary 5.3.6): the source says the Rees monoid of an ideal I of a toric monoid P is saturated as soon as P and I are; it should be : exactly when every multiple nI is saturated (for `I = {a/2 + b/3 + c/7 ≥ 1} ⊆ ℕ³`, `(1,2,6) ∈ (2I)^sat ∖ 2I`); affects the proof. Found by ToroidalEmbeddings (#27652 at 280d94f, 2026-12-08, claude fable).
+- **Error** at the proof of Lemma 5.3.5 (and the same step in the proof of Corollary 5.3.6): the source says the Rees monoid of an ideal is saturated as soon as the monoid and the ideal are; it should be : exactly when every multiple of the ideal is saturated (in `ℕ³`, the ideal `21a + 14b + 6c ≥ 42` is saturated and its double is not); affects the proof. Found by ToroidalEmbeddings (#27778 at da09bba, 2026-12-08, claude fable).
 - **Error** at the proof of Lemma 5.3.5, printed p. 44 (and used again in the proof of Corollary 5.3.6): the source says the Rees monoid of an ideal I of a toric monoid P is saturated as soon as P and I are; it should be : exactly when every multiple nI is saturated (for `I = {a/2 + b/3 + c/7 ≥ 1} ⊆ ℕ³`, `(1,2,6)` lies in the saturation of 2I and not in 2I); affects the proof. Found by ToroidalEmbeddings (#27652 at dfad8ca, 2026-12-08, claude fable).
 
 ## abramovich-temkin2019
