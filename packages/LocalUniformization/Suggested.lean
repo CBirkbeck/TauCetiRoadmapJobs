@@ -40,7 +40,8 @@ Headline theorems stated below:
   (Layer 5);
 * local uniformization of function fields of characteristic zero (Zariski), and the cofinal form
   on Noetherian quasi-excellent `ℚ`-schemes (Layer 6);
-* local uniformization on Noetherian quasi-excellent schemes of dimension at most three (Layer 6);
+* local uniformization, and its cofinal form, on Noetherian quasi-excellent schemes of dimension at
+  most three (Layer 6);
 * the reduction of local uniformization to valuations of height one, for classes of Noetherian
   local domains (Novacoski–Spivakovsky) and, in the cofinal form, for classes of Noetherian
   quasi-excellent schemes (Temkin) (Layer 7).
@@ -251,6 +252,16 @@ theorem hasLocalUniformization_of_dim_le_three {X : Scheme.{u}} [IsIntegral X] [
     (hX : IsQuasiExcellentScheme X) (hdim : topologicalKrullDim X ≤ 3)
     (V : ValuationSubring X.functionField) (c : Spec (CommRingCat.of V) ⟶ X)
     (hc : IsCentre V c) : HasLocalUniformization (X.presheaf.stalk (c (closedPoint V))) V := by
+  sorry
+
+/-- **The cofinal form in dimension at most three** (README §6.4, through Temkin 2024, Remark
+2.1.11 (ii), README §3.3). Every valuation with a centre on an integral Noetherian quasi-excellent
+scheme of dimension at most three is uniformizable. The logarithmic form is not stated (module
+docstring). -/
+theorem isUniformizable_of_dim_le_three {X : Scheme.{u}} [IsIntegral X] [IsNoetherian X]
+    (hX : IsQuasiExcellentScheme X) (hdim : topologicalKrullDim X ≤ 3)
+    (V : ValuationSubring X.functionField) (c : Spec (CommRingCat.of V) ⟶ X)
+    (hc : IsCentre V c) : IsUniformizable V c := by
   sorry
 
 /-! ## Layer 7: reduction to height one -/
