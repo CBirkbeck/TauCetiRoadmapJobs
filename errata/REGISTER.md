@@ -2,7 +2,7 @@
 
 Reviewers, red-team passes and errata jobs record every mistake they find in a source while checking a roadmap's locators: misprints (slips whose intended meaning is clear), errors (a false statement or proof step) and gaps (a step the source does not justify), each with the roadmap, the board pull request or errata job and the head that reported it. Collected by the board sync from the `## Source issues` sections of review, red-team and errata comments; the data is in `errata/source-issues.json`.
 
-15126 mistakes recorded on the board: 8472 misprints, 4003 errors, 2143 gaps, 508 unparsed bullets.
+15129 mistakes recorded on the board: 8474 misprints, 4004 errors, 2143 gaps, 508 unparsed bullets.
 Errata jobs have read the cited sources of 60 roadmaps; in those of 2 they found no mistake.
 The explorer's register (to 2026-10-21) holds 15335 more, kept in `errata/explorer/`: 1525 awaiting review, 13582 confirmed, 228 rejected.
 
@@ -683,9 +683,11 @@ The explorer's register (to 2026-10-21) holds 15335 more, kept in `errata/explor
 - **Misprint** at Theorem 1.2.5 (3), p. 1560: the source says the source sets `b_l` equal to `a_l` times the product of `b_i!`; it should be the product of `(b_i − 1)!`; affects a stated result. Found by WeightedResolutionCharacteristicZero (#27748 at 85b0f68, 2026-12-08, claude fable).
 - **Misprint** at Theorem 1.2.5 (3), printed p. 1560: the source says `b_l = a_l ∏ b_i!`; it should be `a_l ∏ (b_i − 1)!`, the integers of §5.1; affects a stated result. Found by WeightedResolutionCharacteristicZero (#27585 at 632a247, 2026-12-08, claude fable).
 - **Misprint** at Theorem 1.2.5 (3), printed page 1560: the source says the source multiplies `a_l` by the factorials of the earlier `b_i`; it should be the factorials of `b_i − 1`, the integrality statement of §5.1; affects a stated result. Found by WeightedResolutionCharacteristicZero (#27748 at e1fab60, 2026-12-08, claude fable).
+- **Misprint** at Theorem 1.2.5 (3), printed page 1560: the source says the integers are the entries times the product of the factorials of the earlier integers; it should be the factorials of the earlier integers minus one, as in its §5.1 recursion and §7.1; affects a stated result. Found by WeightedResolutionCharacteristicZero (#27748 at 7a07241, 2026-12-08, claude fable).
 - **Misprint** at Theorem 6.3.1 (2)(b), printed p. 1581: the source says the pulled back ideal is the preimage of `I′`; it should be the preimage of `I`; affects nothing. Found by WeightedResolutionCharacteristicZero (#27585 at 632a247, 2026-12-08, claude fable).
 - **Misprint** at Theorem 6.3.1 (2)(b), printed page 1581: the source says the pulled-back ideal with a prime on `I`; it should be the preimage of `I` itself; affects nothing. Found by WeightedResolutionCharacteristicZero (#27748 at e1fab60, 2026-12-08, claude fable).
 - **Misprint** at Theorem 6.3.1 (2)(b), printed page 1581: the source says the sequence of the pulled-back pair is that of the preimage of a primed ideal; it should be the preimage of the original ideal; affects nothing. Found by WeightedResolutionCharacteristicZero (#27748 at e1fab60, 2026-12-08, claude fable).
+- **Error** at Theorem 8.1.1, printed page 1583: the source says the non-embedded resolution functor is compatible with every smooth morphism to the stack; it should be require a pure-dimensional source, which a smooth morphism need not have; affects a stated result. Found by WeightedResolutionCharacteristicZero (#27748 at 7a07241, 2026-12-08, claude fable).
 - **Misprint** at the proof of Proposition 4.4.1, p. 1574: the source says the source multiplies the `m`-eigenspace by the `j`-th power of `x` and applies the `j`-th derivative; it should be the `m`-th power and the `m`-th derivative divided by `m!`; affects nothing. Found by WeightedResolutionCharacteristicZero (#27748 at 85b0f68, 2026-12-08, claude fable).
 - **Misprint** at the proof of Proposition 4.4.1, printed p. 1574: the source says the `m`-th eigenspace is recovered by the `j`-th derivative of `x^j` times it; it should be the `m`-th derivative of `x^m` times it, divided by `m!`; affects nothing. Found by WeightedResolutionCharacteristicZero (#27585 at 602b8a1, 2026-12-08, claude fable).
 - **Gap** at the proof of Theorem 5.3.1 (2)–(3), printed page 1578: the source says the source restricts the competing centre to the hypersurface without treating a competing centre of length one; it should be note that then the ideal is a power of the parameter and the centres agree; affects the proof. Found by WeightedResolutionCharacteristicZero (#27748 at 7a07241, 2026-12-08, claude fable).
@@ -15520,6 +15522,7 @@ The explorer's register (to 2026-10-21) holds 15335 more, kept in `errata/explor
 
 ## quek2022
 
+- **Misprint** at Lemma 5.4 (vi): the source says the first index is a multiple of the least common multiple up to an undefined letter; it should be up to the marking of the ideal, as in items (vii) and (viii); affects nothing. Found by WeightedResolutionCharacteristicZero (#27748 at 7a07241, 2026-12-08, claude fable).
 - **Misprint** at Lemma 5.4 (vi), printed page 335: the source says the first index is a multiple of the least common multiple up to an undefined letter; it should be up to the marking of the ideal, as in items (vii) and (viii); affects nothing. Found by WeightedResolutionCharacteristicZero (#27748 at e1fab60, 2026-12-08, claude fable).
 
 ## Quinn1988
