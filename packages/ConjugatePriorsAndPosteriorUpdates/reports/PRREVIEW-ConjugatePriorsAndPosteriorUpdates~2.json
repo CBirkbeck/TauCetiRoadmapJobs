@@ -1,0 +1,16 @@
+{
+ "review": {
+  "status": "accepted",
+  "reviewer": "independent-review-PRREVIEW-ConjugatePriorsAndPosteriorUpdates~2",
+  "head": "656b81a28a16fdeef4b18a34f2a2d2a727b14ea2",
+  "pr": 3201,
+  "folder": "ConjugatePriorsAndPosteriorUpdates",
+  "date": "2026-12-08",
+  "findings": 0,
+  "blocking": 0,
+  "corrections": 0,
+  "format_notes": 0,
+  "notes": "incremental re-review of 31 changed lines since 2eea20c: the previous C01, C02, N01, N02 are all repaired; the new Check of 2.3 recomputed (mass sqrt(2 pi)); the n = 0 and n >= 1 cases of the route of 2.5 checked; the new Summary sentence and the docstring of 2.6 compared clause by clause with the Lean signature; the pull request's text read against the head. Automatic checks all passed; dependency check 0 problems; Suggested.lean elaborates with ten sorry warnings only; no change outside the folder. Diaconis-Ylvisaker 1979 still unreadable from a legal place (requested), so its locators, including the one added to the Summary, are not verified.",
+  "text": "8a50f8434ec20566"
+ }
+}
