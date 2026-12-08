@@ -1,0 +1,46 @@
+schema = "tauceti-roadmap-sources/v1"
+roadmap = "UniformQuantifierEliminationForRealClosedFields"
+
+[[source]]
+id = "cohen-mahboubi-2012"
+arxiv = "1201.3731"
+locator_scheme = "section"
+locator = "§5.2"
+url = "https://arxiv.org/abs/1201.3731"
+fetched_from = "https://arxiv.org/pdf/1201.3731"
+fetched_at = "2026-12-08T10:00:57Z"
+sha256 = "b1aa781c9674f4aa7bf13eb21677656452cf4d2df20dcb20fd9e9f50c949dca6"
+licence_class = "open-repository"
+status = "certified"
+accessed = "2026-12-08"
+version_note = "arXiv, latest version"
+cited_for = ["3.1"]
+
+[[source]]
+id = "bcr-1998"
+authors = "Bochnak"
+title = "Real Algebraic Geometry"
+year = 1998
+doi = "10.1007/978-3-662-03718-8"
+locator_scheme = "theorem"
+locator = "Theorem 1.4.2"
+url = "https://doi.org/10.1007/978-3-662-03718-8"
+licence_class = "none"
+status = "uncertified"
+version_note = "paywalled; cited by its locator without the text"
+cited_for = ["4.1"]
+
+[[source]]
+id = "bpr-2006"
+authors = "Basu"
+title = "Algorithms in Real Algebraic Geometry"
+year = 2006
+venue = "Algorithms and Computation in Mathematics"
+doi = "10.1007/3-540-33099-2"
+locator_scheme = "theorem"
+locator = "Theorem 2.76"
+url = "https://doi.org/10.1007/3-540-33099-2"
+licence_class = "none"
+status = "uncertified"
+version_note = "paywalled; cited by its locator without the text"
+cited_for = ["4.1"]

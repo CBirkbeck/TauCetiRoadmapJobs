@@ -1,0 +1,16 @@
+{
+ "review": {
+  "status": "accepted",
+  "reviewer": "independent-review-PRREVIEW-UniformQuantifierEliminationForRealClosedFields~1",
+  "head": "08b519a0a92870f8a4daa26065b0876e2d03829c",
+  "pr": 4759,
+  "folder": "UniformQuantifierEliminationForRealClosedFields",
+  "date": "2026-12-08",
+  "findings": 0,
+  "blocking": 0,
+  "corrections": 3,
+  "format_notes": 0,
+  "notes": "Full review. Adversarial pass over all 19 statement groups with computed values (degenerate families, zero members, degree drops, non-real-closed sources, non-semialgebraic sets). Sources: Cohen-Mahboubi 2012 read, 2 locators verified (5.2 pp. 22-23, 6.2.1 p. 31); Bochnak-Coste-Roy, Basu-Pollack-Roy and Marker are paywalled and listed as not verifiable. Suggested.lean elaborates at the pins with 11 sorry warnings only; one-tactic probe closes none of the 11 targets; downstream statements under the instance elaborate in a probe file. 21 pinned declarations opened; 13 cross-roadmap citations resolved on main; dependency check 0 problems; no change outside the folder. One automatic check (an identifier ending in a prime, a Mathlib lemma) set aside as a false positive. For the humans: relation to K3BlochGroups 5.8, licence of lean-POLY, largest-share source not readable.",
+  "text": "b52fe9a87fd541be"
+ }
+}
