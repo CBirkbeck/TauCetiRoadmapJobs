@@ -1,0 +1,16 @@
+{
+ "review": {
+  "status": "needs_changes",
+  "reviewer": "independent-review-PRREVIEW-RealRootCountingAndIsolation~1",
+  "head": "1e7361af39fe218a3660c70fb03b598d4e9cb8d1",
+  "pr": 4758,
+  "folder": "RealRootCountingAndIsolation",
+  "date": "2026-12-08",
+  "findings": 1,
+  "blocking": 1,
+  "corrections": 2,
+  "format_notes": 1,
+  "notes": "Full review. All 15 sampled targets and every Lean statement were tested on degenerate and small instances, and the README's numerical Checks of Layers 2-7 were recomputed in exact rational arithmetic (including 300 random instances of the Hermite-Bezout congruence and of the Horner determinant, 3000 of the normal-polynomial statements, 5000 of the reflection bound); one prose target (6.4, isolation by bisection) is false at a root that is a subdivision point. 41 library declarations opened at the pins; 9 cross-roadmap citations resolved; four closest open roadmaps and the cited roadmaps on main read for ownership. Automatic checks all passed; dependency check 0 problems; Suggested.lean elaborates with 41 sorry warnings only; one-tactic probe closes none. No cited source text could be read legally (paywalled or not found), so no locator was verified against a text and wording and arrangement were not compared: recorded under Not verifiable and for the human reviewers.",
+  "text": "effcab61b83c5fc5"
+ }
+}
