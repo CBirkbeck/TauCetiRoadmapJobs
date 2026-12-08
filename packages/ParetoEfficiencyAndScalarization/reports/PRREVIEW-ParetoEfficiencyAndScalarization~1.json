@@ -1,0 +1,16 @@
+{
+ "review": {
+  "status": "accepted",
+  "reviewer": "independent-review-PRREVIEW-ParetoEfficiencyAndScalarization~1",
+  "head": "51654c9f66b9e11721f3caf956fdd21d36a9a89c",
+  "pr": 4756,
+  "folder": "ParetoEfficiencyAndScalarization",
+  "date": "2026-12-08",
+  "findings": 0,
+  "blocking": 0,
+  "corrections": 1,
+  "format_notes": 2,
+  "notes": "Full review. Seeded sample: all 13 targets (1.1-5.2) recomputed on degenerate and separating instances and each route read as a proof; adversarial table has 15 rows. Sources: 11 locators checked in the two arXiv texts (Emmerich-Deutz 2407.00359v1, Huong 2312.01428v1); Geoffrion 1968, Benson 1979, Isermann 1974, Chankong-Haimes 1983 not readable. 18 Mathlib declarations opened at the pin; 4 supplier citations resolved on main (ConvexAnalysisAndDuality 1.4; NonlinearProgrammingOptimality 1.1, 1.2, 2.2). Automatic checks all passed; dependency check 0 problems; Suggested.lean elaborates with sorry warnings only; one-tactic probe closes none of the 11 theorems. One question on the attribution of 2.3 to Geoffrion. For humans: declared overlap with PaperLib (Apache-2.0), primary sources unread.",
+  "text": "f0a0e0732c746b52"
+ }
+}
