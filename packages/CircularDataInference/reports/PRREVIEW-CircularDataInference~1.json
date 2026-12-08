@@ -1,0 +1,16 @@
+{
+ "review": {
+  "status": "accepted",
+  "reviewer": "independent-review-PRREVIEW-CircularDataInference~1",
+  "head": "13896d7ee231d9e88222a039c817b2705cf2862b",
+  "pr": 4682,
+  "folder": "CircularDataInference",
+  "date": "2026-12-08",
+  "findings": 0,
+  "blocking": 0,
+  "corrections": 1,
+  "format_notes": 3,
+  "notes": "Full review. Sample: all 13 targets (1.1-1.4, 2.1, 3.1-3.5, 4.1-4.3) recomputed in degenerate cases and every numerical Check reproduced; 5 of 8 in-text locators read in GPV (arXiv:1804.00286v1); BDGS and HG could not be read (hosts unclassified) and are under Not verifiable. Supplier sections of MathematicalStatisticsFoundations, Nonparametric, Asymptotic and StochasticCalculus resolved on main; five copied definitions identical to their owners; 14 library declarations opened at the pins. Automatic checks all passed; dependency check 0 problems; Suggested.lean elaborates with sorry as the only warning; one-tactic probe closes none of the 15 theorems. PaperLib credit for 1.1 confirmed at the named commit.",
+  "text": "31a6a2318a600469"
+ }
+}
