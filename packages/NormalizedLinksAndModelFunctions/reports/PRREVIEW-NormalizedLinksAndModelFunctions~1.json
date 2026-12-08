@@ -1,0 +1,16 @@
+{
+ "review": {
+  "status": "accepted",
+  "reviewer": "independent-review-PRREVIEW-NormalizedLinksAndModelFunctions~1",
+  "head": "8241663f788be0a2e99016cefc3b36f388eb7f22",
+  "pr": 4796,
+  "folder": "NormalizedLinksAndModelFunctions",
+  "date": "2026-12-08",
+  "findings": 0,
+  "blocking": 0,
+  "corrections": 2,
+  "format_notes": 2,
+  "notes": "Full review. Seeded sample of 15 targets (1.2, 1.4, 1.5, 1.7, 2.1, 2.2, 2.3, 2.4, 3.2, 3.3, 4.1, 4.2, 5.3, 5.5, 5.6) verified against Th, Fa, dF, BBT, MN, BFJ08, BFJ16, BJ, JM, BdFFU, HS at their numbers and pages; the README's corrections to Th 1.10 (2), Th 4.4 (2), BdFFU 2.4 (b), JM 3.3-3.4, 4.10, 4.11 confirmed; 11 source issues recorded. Adversarial table with computed values for every sampled target and headline. Gate: all checks passed; dependency check 46 roadmaps, 172 edges, 0 problems. Suggested.lean elaborates with only 9 sorry warnings; #check @ of every declaration matches the README; one-tactic probe closes none of the 9 theorems; 31 library names cited by the README elaborate at the pins. Cross-roadmap citations (about 50 sections, 10 suppliers, 8 comparisons) resolved. Ownership: ToroidalEmbeddings (board design, earlier in the merge order) plans the regular SNC case of 5.1 and 5.5 (C01, not a finding as it is neither open nor on main). Downstream-use check on three headline statements: every clause has a provider.",
+  "text": "ab5949634b198a43"
+ }
+}
