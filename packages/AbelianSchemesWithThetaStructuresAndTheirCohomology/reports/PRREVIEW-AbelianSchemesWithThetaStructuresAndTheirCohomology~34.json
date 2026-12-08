@@ -1,0 +1,28 @@
+{
+ "review": {
+  "status": "accepted",
+  "reviewer": "independent-review-PRREVIEW-AbelianSchemesWithThetaStructuresAndTheirCohomology~34",
+  "head": "a8751b265ed53a88c908cc23d082687fc31afd54",
+  "pr": 3533,
+  "folder": "ShortGRH/AbelianSchemesWithThetaStructuresAndTheirCohomology",
+  "date": "2026-12-08",
+  "findings": 0,
+  "blocking": 0,
+  "corrections": 1,
+  "format_notes": 0,
+  "notes": "incremental re-review of 0 changed lines since 0773b4c; this round checked the pull request's title and description against the head (every sentence about this folder in the part available agrees; the description was cut before its later sections). Supplier set unchanged against the merge base; citations of AdelicUnitaryGroupsAndAlgebraicModularForms and IntegralRepresentationsOfGeneralLinearGroups re-resolved after their changes since 0773b4c; no change outside ShortGRH; automatic checks passed; elaboration gives the sorry warning only; depcheck 0 problems. One small correction: pull request 4656 conflicts in five PadicPeriodRings citations of this README and no order is stated. Seeded sample lies in untouched text and was not reopened.",
+  "text": "ab3359184169ce93",
+  "carried": {
+   "from": "a8751b265ed53a88c908cc23d082687fc31afd54",
+   "head": "a8751b265ed53a88c908cc23d082687fc31afd54",
+   "findings": 1,
+   "lines": 0,
+   "folders": [],
+   "corrections": true
+  },
+  "rewrote": {
+   "from": "ab3359184169ce93",
+   "to": "ab3359184169ce93"
+  }
+ }
+}
