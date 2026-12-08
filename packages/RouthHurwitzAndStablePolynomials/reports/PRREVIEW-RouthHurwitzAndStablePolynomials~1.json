@@ -1,0 +1,16 @@
+{
+ "review": {
+  "status": "accepted",
+  "reviewer": "independent-review-PRREVIEW-RouthHurwitzAndStablePolynomials~1",
+  "head": "f0f1abc8080dc8b8a0319e5daa928bc40eaecff3",
+  "pr": 4688,
+  "folder": "RouthHurwitzAndStablePolynomials",
+  "date": "2026-12-08",
+  "findings": 0,
+  "blocking": 0,
+  "corrections": 2,
+  "format_notes": 4,
+  "notes": "Full review. All 13 sampled targets recomputed by hand on degenerate and small cases; 1.3 and Orlando's formula tested in exact rational arithmetic (2,411 and 420 cases). Source locators: Holtz Theorems 1 and 4 and Ameur-Helmer-Tellander Lemma 3.2 read at the text; 11 Gantmacher locators and 1 Meinsma locator not verifiable (no legal copy; Meinsma paywalled). 24 library declarations opened at the pins, all present; cross-roadmap citations resolved on main; dependency check 0 problems; automatic checks all passed; Suggested.lean elaborates with 17 sorry warnings only; one-tactic probe closed none. Left to humans: links to third-party copies in the References, the declared overlap with public Lean formalisations, wording and arrangement untested against Gantmacher.",
+  "text": "87e192af6c757150"
+ }
+}
