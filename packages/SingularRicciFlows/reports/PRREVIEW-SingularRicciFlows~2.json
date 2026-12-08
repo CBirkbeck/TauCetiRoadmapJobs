@@ -1,0 +1,16 @@
+{
+ "review": {
+  "status": "needs_changes",
+  "reviewer": "independent-review-PRREVIEW-SingularRicciFlows~2",
+  "head": "86736b80041b6b10403cc34bcfecf4b3992f9754",
+  "pr": 4719,
+  "folder": "SingularRicciFlows",
+  "date": "2026-12-08",
+  "findings": 1,
+  "blocking": 1,
+  "corrections": 2,
+  "format_notes": 3,
+  "notes": "Full review. The four findings of the previous review are repaired (Ehrlich 1974 read for the injectivity radius). One P2 remains: the extinction bound uniform over compact sets of metrics (7.2 item 2, used by 7.3 items 3 and 7) has no route for reducible manifolds and the cited proofs do not supply one. Sample: all fifteen seeded targets checked against the arXiv texts of 13 sources, about 95 locators. Automatic checks all passed; dependency check 0 problems; Suggested.lean elaborates with sorry as the only warning; one-tactic probes close neither theorem; cross-roadmap citations resolved on main. Not verifiable: Ye 1993, Morgan-Tian Chapter 18 (named only as an unchecked candidate route), journal numbering.",
+  "text": "5f3a7e159e8611b0"
+ }
+}
