@@ -1,0 +1,16 @@
+{
+ "review": {
+  "status": "accepted",
+  "reviewer": "independent-review-PRREVIEW-TightBindingAlphaModel~5",
+  "head": "f4faf29d992e2fd2ef4bc7f256879014dba4ae4c",
+  "pr": 4632,
+  "folder": "TightBindingAlphaModel",
+  "date": "2026-12-08",
+  "findings": 0,
+  "blocking": 0,
+  "corrections": 1,
+  "format_notes": 0,
+  "notes": "incremental re-review of 19 changed lines since ed5a268. Checked: the five remarks of the previous report (four repaired, C03 partly: the citations are removed but the new scope sentence misattributes the bit area and the de Sitter horizon area, raised as C01); the changed definition of bitsAvailable at d = 0..4 and the availability iff at d = 4 (proved in scratch from 0 < CM 4; not closed by simp); the 2.2 identity at N = 0, l = 0 and generic; the six sampled sections (no external source locator exists at this head); supplier citations resolved at the open heads of TightBindingAlphaModelDimensionlessConstants and HorizonThermodynamicsAndUnruh; pull request title and description against the head. Automatic checks: all pass except one set aside as a false positive (four supplier names in code font); dependency check 0 problems; Suggested.lean elaborates with 8 sorry warnings only; no change outside the folder. Scope left to the human reviewers.",
+  "text": "4e9818a1e106f19a"
+ }
+}
