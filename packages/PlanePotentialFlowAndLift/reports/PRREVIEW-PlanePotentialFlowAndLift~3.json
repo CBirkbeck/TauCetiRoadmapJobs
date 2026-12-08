@@ -1,0 +1,16 @@
+{
+ "review": {
+  "status": "accepted",
+  "reviewer": "independent-review-PRREVIEW-PlanePotentialFlowAndLift~3",
+  "head": "3cceaa3b6a35fd810b4c497459958a93728ea715",
+  "pr": 4677,
+  "folder": "PlanePotentialFlowAndLift",
+  "date": "2026-12-08",
+  "findings": 0,
+  "blocking": 0,
+  "corrections": 1,
+  "format_notes": 4,
+  "notes": "Full re-review. Previous findings R01, R02, C01 and notes N01-N04 all repaired. All 14 sampled targets recomputed (algebra by hand, quadrature for 2.2, 3.2-3.4, 4.2-4.4); 25 source locators read in dunkel-18354-ch20, sola-morales-complex-methods, tong-fluids and the Wikipedia article; Milne-Thomson 1940 not readable (attribution only). 23 Mathlib and 10 Tau Ceti declarations opened at the pins. Automatic checks all passed; Suggested.lean elaborates with sorry as the only warning; one-tactic probe closed none of the 14 theorems; dependency check 0 problems; no change outside the folder. One small correction (idle hypotheses in 1.4), four format notes.",
+  "text": "b453d130bec5252f"
+ }
+}
