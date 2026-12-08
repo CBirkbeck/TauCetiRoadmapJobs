@@ -1,0 +1,16 @@
+{
+ "review": {
+  "status": "accepted",
+  "reviewer": "independent-review-PRREVIEW-AccessibleLimits~3",
+  "head": "7423af9e7051371ca66d6af098c08d303cb73b7b",
+  "pr": 4658,
+  "folder": "ModelCategoryTheory/AccessibleLimits",
+  "date": "2026-12-08",
+  "findings": 0,
+  "blocking": 0,
+  "corrections": 0,
+  "format_notes": 0,
+  "notes": "incremental re-review of 51 changed lines since 3dc8034. Checked: previous R01, C01-C04 and N01 all repaired; #check of the two preimage theorems (kappa and the closure instance now binders), of both adjoint statements and of isIsofibration_i at the pins; the widened left-adjoint half of 7.1.2 (locally small target) computed on the terminal category, the identity and the power set functor, and its route against Mathlib's general adjoint functor theorem; the Check of 7.1 and the Example of Layer 7 recomputed; the seeded sample where it falls in the changed passages (1.1, 6.2, 7.1); 28 consumer citations resolved at the stacked heads; title and description read against the head. Automatic checks all passed; elaboration gives 19 sorry warnings only; depcheck 0 problems. Adamek-Rosicky and Makkai-Pare not readable (for the human reviewers).",
+  "text": "37f9a6a5e12588e2"
+ }
+}
