@@ -1,0 +1,16 @@
+{
+ "review": {
+  "status": "accepted",
+  "reviewer": "independent-review-PRREVIEW-CyclotomicPolynomialsAndMahlerMeasure~2",
+  "head": "f1039f30f1cac4fd29adbeb08b55914ed757e9bc",
+  "pr": 4761,
+  "folder": "CyclotomicPolynomialsAndMahlerMeasure",
+  "date": "2026-12-08",
+  "findings": 0,
+  "blocking": 0,
+  "corrections": 0,
+  "format_notes": 0,
+  "notes": "incremental re-review of 97 changed lines since ddc7e3e. Previous report had no finding; its C01, C02 and N01 are repaired. Checked: the seven prefix collisions against all 40 declared names at the pinned Mathlib and Tau Ceti; the restated additivity of m (PQ != 0) at degenerate cases and against Mathlib's one-variable statement; the rewritten proof of multiplicativity; README/Lean/description agreement on the rename. Automatic checks all pass; dependency check 0 problems, no UPWARD or CYCLE; Suggested.lean elaborates with 24 sorry warnings only; one-tactic probe does not close the changed statement. Seeded sample: the locators in the changed passages (Brunault-Zudilin (3.1), p. 30) could not be read legally, as before; no source text was compared.",
+  "text": "432806a6e884768a"
+ }
+}
