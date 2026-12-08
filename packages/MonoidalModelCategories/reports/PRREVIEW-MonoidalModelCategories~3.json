@@ -1,0 +1,16 @@
+{
+ "review": {
+  "status": "needs_changes",
+  "reviewer": "independent-review-PRREVIEW-MonoidalModelCategories~3",
+  "head": "1bd821230d7770d3132465eda0548eaa1d7cdc61",
+  "pr": 4665,
+  "folder": "ModelCategoryTheory/MonoidalModelCategories",
+  "date": "2026-12-08",
+  "findings": 1,
+  "blocking": 1,
+  "corrections": 3,
+  "format_notes": 2,
+  "notes": "Full review. All six findings of the previous review are repaired. Sample: all 14 seeded sections; 47 locators read in HTT, Higher Algebra, Hovey 1998, Schwede-Shipley (arXiv), Riehl and HKRS; Hovey's book (22 of 77 locators) not readable. 41 cross-roadmap sections resolved at this head; 24 library declarations opened at the pins. Suggested.lean elaborates with sorry as the only warning; one-tactic probe closes none of the ten theorems; two scratch statements for the downstream-use check elaborate. Dependency check: 0 problems. The one finding is an uncited overlap with GeneralizedCohomology G2.11 on main. Automatic checks set aside: files outside the folder (lower Parts of the stack), lost-binder lead, two phantom declarations.",
+  "text": "a18ed650a7de0b4a"
+ }
+}
