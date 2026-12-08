@@ -1,0 +1,16 @@
+{
+ "review": {
+  "status": "needs_changes",
+  "reviewer": "independent-review-PRREVIEW-ReedyCategories~2",
+  "head": "c84c4876a3a7e0b75cc1072f0b1bd10b7d007e02",
+  "pr": 4661,
+  "folder": "ModelCategoryTheory/ReedyCategories",
+  "date": "2026-12-08",
+  "findings": 6,
+  "blocking": 6,
+  "corrections": 7,
+  "format_notes": 1,
+  "notes": "incremental re-review of 0 changed lines since 634967e: the folder is unchanged (the head moved by a rebase of the base), so each of the six previous findings was checked against this head and none is repaired. Recomputed the counterexamples of R01 and R02, the typing of R03, re-read the supplier's definition of left Quillen bifunctor (unchanged), reopened Mathlib's weighted limits at the pin, and elaborated again the scratch statement of the strict Reedy model structure (sorry the only warning). Suggested.lean elaborates with no message; the dependency check shows no UPWARD line and two cycles through open pull requests, set aside as false positives (the family folder name shared by its members and by another open pull request). The pull request's text agrees with the head. No source passage changed, so no locator was re-read.",
+  "text": "1fadbedd097c6a88"
+ }
+}
