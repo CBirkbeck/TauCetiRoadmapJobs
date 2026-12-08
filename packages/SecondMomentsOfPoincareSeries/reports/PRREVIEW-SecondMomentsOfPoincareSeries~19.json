@@ -1,0 +1,16 @@
+{
+ "review": {
+  "status": "accepted",
+  "reviewer": "independent-review-PRREVIEW-SecondMomentsOfPoincareSeries~19",
+  "head": "0773b4c86c5a100d70cb42873b2c55054b4365bc",
+  "pr": 3533,
+  "folder": "ShortGRH/SecondMomentsOfPoincareSeries",
+  "date": "2026-12-08",
+  "findings": 0,
+  "blocking": 0,
+  "corrections": 0,
+  "format_notes": 1,
+  "notes": "review of the change against main: 509 changed lines since c5393aa. Read the whole change; recomputed every changed statement (13 table rows): the Hecke algebra away from the level as the double-coset ring of (J^M, G^M) in 2.1, 2.1a, 2.2, 2.4, 6.1, 6.2, the quotient measure in 3.1 and 4.8, the proof routes of 4.3 (b) and 5.4 (a). Resolved 12 cross-roadmap citations (AdelicUnitaryGroupsAndAlgebraicModularForms 1.1, 1.4, 7.2, 7.13, 8.4 at this head; others on main) and opened 5 library declarations at the pins. The record: no heading removed or retitled; 6.1 is an index by the human reviewers' decision on the Hecke algebra, its former (a)-(c) now in the supplier's 1.4 (b) and in 2.1a (a). Seeded sample: 2.1, 2.3, 3.1, 4.8, 6.1 fall in changed passages; their only published locators are [ShortProof] names, not readable (not verifiable). Automatic checks all passed; lake env lean on Suggested.lean exits 0 with no message (no declaration); depcheck 0 problems; no change outside TauCetiRoadmap/ShortGRH. Previous review had no finding; its C01 on the description is repaired as far as the description could be read. One format note on untouched text (Petersson 1930 without locator); one question for the author on the description, whose later part was not available.",
+  "text": "ab3359184169ce93"
+ }
+}
