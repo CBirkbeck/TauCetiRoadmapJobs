@@ -1,0 +1,16 @@
+{
+ "review": {
+  "status": "accepted",
+  "reviewer": "independent-review-PRREVIEW-TightBindingAlphaModel~6",
+  "head": "4f9e0d5e69d21a884df29e76dc19a4795bac0dcb",
+  "pr": 4632,
+  "folder": "TightBindingAlphaModel",
+  "date": "2026-12-08",
+  "findings": 0,
+  "blocking": 0,
+  "corrections": 0,
+  "format_notes": 0,
+  "notes": "incremental re-review of 2 changed lines since f4faf29: the rewritten scope sentence (previous C01) checked against the README's supplier lines and the open head of HorizonThermodynamicsAndUnruh (bitAreaOfLength), repaired; horizon-area identity recomputed (N=0, l=0, N=l=1, generic); seeded sample sections unchanged and carry no external locator; automatic checks read (one form check set aside as a false positive: supplier names in 1.1); dependency check 0 problems; Suggested.lean elaborates with 8 sorry warnings only; title and description agree with the head; scope question left to the human reviewers.",
+  "text": "4e9818a1e106f19a"
+ }
+}
