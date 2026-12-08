@@ -1,0 +1,20 @@
+schema = "tauceti-roadmap-sources/v1"
+roadmap = "RobustStabilityOfPolynomialFamilies"
+
+[[source]]
+id = "SW"
+authors = "Jason Elsinger, Anthony Stefan, Aaron Welters"
+title = "Kharitonov's Theorem with Degree Drop: a Wronskian Approach"
+year = 2025
+arxiv = "2502.14754v1"
+locator_scheme = "theorem"
+locator = "Theorem 1"
+url = "https://arxiv.org/abs/2502.14754v1"
+fetched_from = "https://arxiv.org/pdf/2502.14754v1"
+fetched_at = "2026-12-08T14:12:18Z"
+sha256 = "743e1c81497726fcfd69d873360e41545c198e78d4a57e64fad7decbc74fe1d4"
+licence_class = "open-repository"
+status = "certified"
+accessed = "2026-12-08"
+version_note = "arXiv v1"
+cited_for = ["2.4"]

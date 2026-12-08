@@ -1,0 +1,16 @@
+{
+ "review": {
+  "status": "accepted",
+  "reviewer": "independent-review-PRREVIEW-RobustStabilityOfPolynomialFamilies~1",
+  "head": "acc1f1f1b97651021455ecd2d6e7412a3d87e6ea",
+  "pr": 4789,
+  "folder": "RobustStabilityOfPolynomialFamilies",
+  "date": "2026-12-08",
+  "findings": 0,
+  "blocking": 0,
+  "corrections": 1,
+  "format_notes": 3,
+  "notes": "Full review. Sample: all nine sections 1.1-3.2; every statement, Check and route recomputed (adversarial table in the report). Sources: 9 locators in Stefan-Welters-Elsinger (arXiv:2502.14754v1) checked against the text; the Bhattacharyya-Chapellat-Keel locators could not be read legally and are listed as not verifiable (1.3, 2.3, 3.1, 3.2 cite that book alone and were checked as mathematics). Supplier RouthHurwitzAndStablePolynomials resolved at its open head: 5 of 5 citations, copied definitions identical. Pinned Tau Ceti and Mathlib declarations opened. Suggested.lean elaborates with 15 sorry warnings only; one-tactic probes close nothing. Automatic checks all passed; dependency check 0 problems. One source error recorded (SW Corollary 1 and Theorem 1 at order zero). Four questions left to the human reviewers (host of the book chapters, untested largest source, scope, a shared declaration name).",
+  "text": "f7d37d78c5c97fb4"
+ }
+}
