@@ -1,0 +1,16 @@
+{
+ "review": {
+  "status": "accepted",
+  "reviewer": "independent-review-PRREVIEW-ExplicitNumberFields~18",
+  "head": "dbb307908fdee0e395cb3ca43d68b82beb535dea",
+  "pr": 4811,
+  "folder": "ExplicitNumberFields",
+  "date": "2026-12-08",
+  "findings": 0,
+  "blocking": 0,
+  "corrections": 2,
+  "format_notes": 0,
+  "notes": "review of the change against main: 13 changed lines since 7d85c93. Checked: the replacement of gap:artin-norm-compatibility by ClassFieldTheory §11.2 in the 0.4 Needs line, the Layer 0 Dependencies and the supplier contract; §11.2 read at this head and compared with the contract (same hypotheses: abelian H/F, finite K/F, ideals away from the ramified primes); its two Checks recomputed; the 0.4 divisibility route tested through §11.2 on Q(sqrt -5) and Q(i, sqrt 10); pinned Tau Ceti artinHomAway, artinHomAway_restrict, idealsAway and Mathlib Ideal.relNorm opened (no base-change statement at the pin); the description's account of the two gaps that stay declared checked against ExplicitPrimeCounting §4.10 and §6.8; record kept (no layer or item removed, Suggested.lean unchanged); seeded sample: none of the 15 targets lies in changed or affected text; depcheck 0 problems; Suggested.lean elaborates with sorry warnings only; automatic checks all passed. Small corrections: the description does not state the conflict with #3027 on the Layer 0 Dependencies line; untouched text cites sources by extraction line numbers in 63 places.",
+  "text": "b84675e18f4df600"
+ }
+}
