@@ -1,0 +1,16 @@
+{
+ "review": {
+  "status": "accepted",
+  "reviewer": "independent-review-PRREVIEW-CyclotomicClassGroupsAndStickelberger~18",
+  "head": "42cf8636c383dc1d8aed6848165f86ff4a6f8b8f",
+  "pr": 4740,
+  "folder": "CyclotomicClassGroupsAndStickelberger",
+  "date": "2026-12-08",
+  "findings": 0,
+  "blocking": 0,
+  "corrections": 3,
+  "format_notes": 1,
+  "notes": "review of the change against main: 8 changed lines since b7348be; rewritten §4.4 lattice route checked against AbelianSchemesAndArithmeticModuli A3.1–A3.4 on main, raynaud §2.1 and ribet p.161, with computed instances (X0(11) at 5, degenerate lattices, n=0); section-level trace shows no cycle through A3.2–A3.3; duplication audit found NeronModels §5.2 owning the untouched good-reduction statement (non-blocking); seeded sample has no target in the changed or affected text; PR title and description match the head; 10 open PRs touching this README merge with it cleanly; gate passes, depcheck 0 problems, direct elaboration exit 0 with 21 sorry warnings only; three small corrections, one format note.",
+  "text": "013f7efcf7c785d9"
+ }
+}
