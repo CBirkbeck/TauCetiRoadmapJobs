@@ -1,4 +1,4 @@
-# Roadmap: toroidal embeddings, kato fans and the dictionary with cone complexes
+# Roadmap: toroidal embeddings, Kato fans and the dictionary with cone complexes
 
 **Summary.** A toroidal scheme is a pair (X, U) of a Noetherian scheme X and an open subscheme U
 such that X looks locally like a toric variety with U as its torus: precisely, (X, X ∖ U) is a log
@@ -269,8 +269,11 @@ Prove:
 Let P be a fine saturated monoid with torsion-free group, a toric monoid in the sense of
 Abramovich–Temkin 2017, §2.1.2: a toric monoid of 0.1 or the product of one with a lattice
 (sharpness is used only in the first statement below, where P is toric in the sense of 0.1). Let
-J ⊆ P be a nonempty finitely generated ideal, `J = G + P` for a finite set G of generators. For a
-subset S of P let `ℤ[S] ⊆ ℤ[P]` be the ideal spanned by the monomials `x^m`, m ∈ S, which is
+J ⊆ P be a finitely generated ideal, `J = G + P` for a finite set G of generators, nonempty in the
+first statement below; the second and third hold for every finite G (for `G = ∅`, `ℤ[J] = 0` and
+`(nJ)^sat = ∅` for n ≥ 1, and they say that `ℤ[P]`, a domain, is integrally closed in `ℤ[P][t]`, and
+that `0^k = 0` for k ≥ 1). For a subset S of P let `ℤ[S] ⊆ ℤ[P]` be the ideal spanned by the
+monomials `x^m`, m ∈ S, which is
 `monomialIdeal` in `Suggested.lean`; so `ℤ[J]` is the monomial ideal of J. Let `(nJ)^sat` be the
 saturation of the n-fold sum nJ (0.2), which is `saturatedMultiple` in `Suggested.lean`: the m with
 `c·m ∈ c(nJ) = (cn)J` for some c ≥ 1, a subset of P because P is saturated, equal to P for n = 0.
@@ -487,7 +490,13 @@ Abramovich–Karu §1.3):
   point y of Z, Z is the strict base change of `A_{M̄_y}` to `Spec ℤ[F]` for the face F complementary to the
   prime of S, and the dimension formula `dim O_{Z,y} = dim O_{X,y} − ht p` holds.
 - The closures of strata are exactly the irreducible components of X and the irreducible components
-  of intersections of irreducible components of X ∖ U (Abramovich–Temkin 2017, Corollary 2.3.14).
+  of intersections of irreducible components of X ∖ U (from Abramovich–Temkin 2017, Lemma 2.3.13 (i),
+  (ii) and Corollary 2.3.14, which states the local case of the closed stratum). Route: at the generic
+  point z of a stratum of positive codimension, Corollary 2.3.14 on `Spec O_{X,z}` makes its closure,
+  near z, the intersection of the components of X ∖ U through z; conversely, at the generic point w of a
+  component of such an intersection, the intersection is near w the toroidal subscheme of an ideal of
+  `M̄_w` (Lemma 2.3.13 (ii)) with support {w}, so every prime containing that ideal is the maximal ideal
+  of `M̄_w` (Lemma 2.3.13 (i)) and the component is the closure of the stratum of w.
 - The star of S is open, contains S as a closed subset, and each of its points is a generization of a
   point of S.
 - *Zariski criterion.* A log regular pair (X, Z) (AdicCoefficientsAndComparisonsPartII §4.1) has a
@@ -850,8 +859,14 @@ Prove (Nizioł, Lemmas 3.2, 3.3, 3.10, 3.12, Propositions 3.7, 3.14):
 **Checks.**
 
 - `A²_k`, `J = (x², y²)·M`: `ord_J = 2 min(a,b)`, `J^sat = (x, y)²·M`.
-- The ideal of the closure of a stratum S: `ord = min` over the rays of the face of S, e.g. `min(a,b)` for
-  the origin of `A²` with `xy = 0`; its toroidal subscheme is the closure of S (3.1).
+- The ideal of the closure of a stratum S with generic point z (3.1): on the cell σ_x of a point x of the
+  closure, `ord` is the minimum over the irreducible elements of `M̄_x` that do not vanish on the face σ_z,
+  which generate the prime of S. When σ_x is regular these are the dual basis vectors of the rays of σ_z,
+  so `ord` is the minimum of the coordinates along those rays, e.g. `min(a,b)` for the origin of `A²` with
+  `xy = 0`. A singular cone separates the two: at the vertex of the A₁ pair of the Conventions the
+  irreducible elements are `f₁ + f₂`, `f₁`, `f₁ − f₂`, so `ord(p,q) = min(p + q, p, p − q) = p − |q|` for
+  `p ≥ |q|`, which is `2·min(a,b)` at `u = a(1,1) + b(1,−1)`; at `u = (2,0)` it is 2, while the minimum of
+  the ray coordinates is 1. In each case the toroidal subscheme is the closure of S (3.1).
 - An empty stalk: on `A¹ ⊔ A¹` with boundaries the origins, the ideal equal to M on the first copy and
   empty on the second has `J·O_X = 0` on the second copy, and `ord_J` is not defined there by a minimum
   (the coherent ideals of the bijection have nonempty stalks).
@@ -1444,7 +1459,7 @@ Layers 2, 3, 4, 7; CrystallineCohomology CR.5.1, CR.5:log-algebra.3–4; Algebra
   field, for strict and non-strict normal crossing divisors), the cone complex of a normal crossing pair
   on a smooth variety and the blow-ups of its strata. This roadmap states 3.4, 6.2 and 8.1 on the
   complexes of ConeComplexesAndSubdivisions and states no comparison with that coend; the comparison
-  is outside this roadmap and is for LogCalabiYauPairs to state, citing 3.4, 6.2 and 8.1.
+  is outside this roadmap, and no roadmap states it (Scope and ownership below).
 
 ## Scope and ownership
 
@@ -1490,12 +1505,13 @@ Owned elsewhere and cited:
 - Outside this roadmap: factorization of subdivisions (ToricWeakFactorization); toroidal weak
   factorization, torification and toroidal group actions (the planned WeakFactorizationOfBirationalMaps);
   Kummer base change, lattice alterations in geometric form, toroidalization of morphisms and semistable
-  reduction (ToroidalSemistableReduction); toroidal orbifolds and stacks, Kummer and weighted toroidal
-  blow-ups and destackification (the logarithmic part proposed by WeightedBlowUps and the proposed
-  WeightedBlowUpsPartII); the embedding of Σ_X in a Berkovich space and Thuillier's retraction (the
+  reduction (the planned ToroidalSemistableReduction); toroidal orbifolds and stacks, Kummer and
+  weighted toroidal blow-ups and destackification (the logarithmic part proposed by WeightedBlowUps and
+  the proposed WeightedBlowUpsPartII); the embedding of Σ_X in a Berkovich space and Thuillier's retraction (the
   proposed NormalizedLinksAndModelFunctionsPartII); stratified toroidal varieties of Włodarczyk and Artin
   fans; the comparison of Σ_X for a regular toroidal scheme over a field with the coend complex of a
-  normal crossing pair (LogCalabiYauPairs §§3.1, 3.3). This roadmap consumes none of them.
+  normal crossing pair of LogCalabiYauPairs §3.1, which no roadmap states: it rests on 3.4, 6.2 and 8.1
+  above and on LogCalabiYauPairs §§3.1, 3.3. This roadmap consumes none of them.
 - The equivalence "X_Σ′ → X projective exactly when Σ′ projective" for an arbitrary relatively ample line
   bundle is not stated: 5.4 states the form through toroidal blow-ups, which is what the consumers use.
 
