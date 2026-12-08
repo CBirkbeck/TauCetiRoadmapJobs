@@ -1,0 +1,16 @@
+{
+ "review": {
+  "status": "needs_changes",
+  "reviewer": "independent-review-PRREVIEW-ModelCategories~6",
+  "head": "fb3fc5ea53403c6a6559bb51531e5d0d2bf59ee4",
+  "pr": 4660,
+  "folder": "ModelCategoryTheory/ModelCategories",
+  "date": "2026-12-08",
+  "findings": 1,
+  "blocking": 1,
+  "corrections": 5,
+  "format_notes": 2,
+  "notes": "Full review. All seven findings of the previous review are repaired. One new finding (P1): README 6.2.2 asserts that every diagram has a cocone exhibiting a homotopy colimit; false for the span of a point, the boundary of the 1-simplex and a point in simplicial sets (HTT Rem. A.2.8.8). Seeded sample of 15 sections checked: 62 locators read in Cisinski, HTT, HKRS, GKR, Rosicky, Beke, Simpson, Joyal-Tierney, Berger-Moerdijk, Muro, all supporting; Hovey and Hirschhorn not readable. Automatic checks all passed; dependency check 0 problems; Suggested.lean elaborates with sorry the only warning; #check of all 26 declarations shows no lost binder; one-tactic probe closes none of the 17 theorems from the library. The three Tau Ceti lemmas cited past the pin exist on Tau Ceti main (small correction). 18 cross-roadmap section citations resolved.",
+  "text": "de9b715c6b5b5f6d"
+ }
+}
