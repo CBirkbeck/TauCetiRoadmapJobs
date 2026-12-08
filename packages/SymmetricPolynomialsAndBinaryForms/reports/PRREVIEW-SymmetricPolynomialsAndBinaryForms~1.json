@@ -1,0 +1,16 @@
+{
+ "review": {
+  "status": "accepted",
+  "reviewer": "independent-review-PRREVIEW-SymmetricPolynomialsAndBinaryForms~1",
+  "head": "7b2c589e013422648f144001c7c4f273b4ca1922",
+  "pr": 4778,
+  "folder": "SymmetricPolynomialsAndBinaryForms",
+  "date": "2026-12-08",
+  "findings": 0,
+  "blocking": 0,
+  "corrections": 4,
+  "format_notes": 1,
+  "notes": "Full review. Adversarial pass on all 21 admitted and 6 proved statements with computed values (Waring formulas in 0-5 variables for k<=7, Waring coefficients for k<=12, Cayley-Sylvester counts for d,k<=10, power sums over F_5, the 55 subgroups of GL_2(F_3), Jacobians of the modular examples); none failed. Suggested.lean elaborates with sorry as the only warning; the one-tactic probe closes none of the 21 admitted statements; elaborated signatures compared with the README. 34 Tau Ceti declarations and 21 sections of 14 roadmaps on main resolved; no target is proved at the pins; dependency check 0 problems; all automatic checks passed. Seeded source sample: only Prasolov Theorem 3.1.2 could be read (Russian edition on the author's page) and agrees; Macdonald, Bourbaki, Lang, Benson, Smith, Sturmfels, Olver and Derksen-Kemper have no legal copy and are listed as not verifiable. For the human reviewers: Layer 4 generalizes ReflectionInvariantTheory 2.2, 2.4, 3.6 from characteristic 0; the Lean file shares statements with the author's own lean-POLY (Apache 2.0).",
+  "text": "407a681353107fb2"
+ }
+}
