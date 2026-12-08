@@ -1,0 +1,35 @@
+schema = "tauceti-roadmap-sources/v1"
+roadmap = "FiniteTensorAndExactModuleCategories"
+
+[[source]]
+id = "DSPS"
+authors = "Christopher L. Douglas, Christopher Schommer-Pries, Noah Snyder"
+title = "The balanced tensor product of module categories"
+year = 2014
+venue = "Kyoto J. Math. 59, no. 1 (2019), 167-179"
+doi = "10.1215/21562261-2018-0006"
+arxiv = "1406.4204v3"
+locator_scheme = "theorem"
+locator = "Corollary 2.26"
+url = "https://arxiv.org/abs/1406.4204v3"
+fetched_from = "https://arxiv.org/pdf/1406.4204v3"
+fetched_at = "2026-12-08T16:22:07Z"
+sha256 = "8d1382bea87086bf5247c8410a40e0fc8e0933660e267073d8d49c43ff122a5f"
+licence_class = "open-repository"
+status = "certified"
+accessed = "2026-12-08"
+version_note = "arXiv v3"
+cited_for = ["3.3"]
+
+[[source]]
+id = "EGNO"
+locator_scheme = "theorem"
+locator = "Theorem 7.10.1"
+url = "https://math.mit.edu/~etingof/egnobookfinal.pdf"
+fetched_from = "https://math.mit.edu/~etingof/egnobookfinal.pdf"
+fetched_at = "2026-12-08T16:22:34Z"
+sha256 = "a40d076197b666d8b3b231ac59748a95f9b311d49ce57f4024c0da8308796db3"
+licence_class = "author-page"
+status = "certified"
+accessed = "2026-12-08"
+cited_for = ["3.2"]
