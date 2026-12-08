@@ -242731,10 +242731,42 @@
    "reported": "2026-12-08",
    "reporter": "claude fable",
    "comment": "https://github.com/TauCetiProject/TauCetiRoadmapJobs/pull/27554#issuecomment-7509499306"
+  },
+  {
+   "kind": "error",
+   "source": "JM",
+   "locator": "Corollary 4.10, printed page 27 of the arXiv version",
+   "says": "every valuation has, in each neighbourhood, a retraction from a log-smooth pair adapted to it",
+   "should": "omit \"adapted\", defined only for quasi-monomial valuations",
+   "affects": "a stated result",
+   "note": "",
+   "roadmap": "NormalizedLinksAndModelFunctions",
+   "job": "REV-DESIGN-NormalizedLinksAndModelFunctions~3",
+   "board_pr": 27487,
+   "head": "76fcc00",
+   "reported": "2026-12-08",
+   "reporter": "claude fable",
+   "comment": "https://github.com/TauCetiProject/TauCetiRoadmapJobs/pull/27487#issuecomment-7509840121"
+  },
+  {
+   "kind": "gap",
+   "source": "JM",
+   "locator": "Remark 3.4, printed page 20 of the arXiv version",
+   "says": "the coordinate divisor near the centre extends to a log-smooth pair by Remark 3.3",
+   "should": "allow for an exceptional locus outside that divisor",
+   "affects": "the proof",
+   "note": "",
+   "roadmap": "NormalizedLinksAndModelFunctions",
+   "job": "REV-DESIGN-NormalizedLinksAndModelFunctions~3",
+   "board_pr": 27487,
+   "head": "76fcc00",
+   "reported": "2026-12-08",
+   "reporter": "claude fable",
+   "comment": "https://github.com/TauCetiProject/TauCetiRoadmapJobs/pull/27487#issuecomment-7509840121"
   }
  ],
- "scanned_to": "2026-12-08T07:25:15Z",
- "updated": "2026-12-08T07:28:52Z",
+ "scanned_to": "2026-12-08T07:40:41Z",
+ "updated": "2026-12-08T07:49:22Z",
  "covered": [
   {
    "job": "ERRATA-TemperleyLieb",
