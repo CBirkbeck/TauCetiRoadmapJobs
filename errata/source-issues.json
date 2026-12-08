@@ -241787,10 +241787,42 @@
    "reported": "2026-12-08",
    "reporter": "claude fable",
    "comment": "https://github.com/TauCetiProject/TauCetiRoadmapJobs/pull/27355#issuecomment-7503645509"
+  },
+  {
+   "kind": "error",
+   "source": "KK09",
+   "locator": "Theorem 1.6 (arXiv v1)",
+   "says": "smooth uniformizability over the valuation ring of the base makes the residue field extension separable",
+   "should": "claimed only for the function field extension, since the place of `𝔽_p(t)(x)` at `xᵖ − t` is a counterexample",
+   "affects": "a stated result",
+   "note": "",
+   "roadmap": "LocalUniformization",
+   "job": "RT-LocalUniformization~1a",
+   "board_pr": 27355,
+   "head": "b767668",
+   "reported": "2026-12-08",
+   "reporter": "claude fable",
+   "comment": "https://github.com/TauCetiProject/TauCetiRoadmapJobs/pull/27355#issuecomment-7504242201"
+  },
+  {
+   "kind": "gap",
+   "source": "T24",
+   "locator": "Definition 2.1.9 with §1.3",
+   "says": "cofinality is taken among all blow-ups, whose centres by its conventions may be the whole scheme",
+   "should": "exclude that centre, whose blow-up is empty and carries no lift",
+   "affects": "nothing",
+   "note": "Source independence: 16 passages compared with 9 sources, none shared beyond statements the mathematics forces; largest share KK05, 17 of 114 source citations; contents compared with KK05 (its five sections against Layers 0–7): independent, only §4.3 and §§5.1–5.2 draw on its §§4–5. Research link: Layers 5 and 7 state the theorems of Knaf–Kuhlmann 2005, Cutkosky 2022, Novacoski–Spivakovsky 2014 and Temkin 2024, which reduce or settle cases of local uniformization in positive and mixed characteristic, open in general (T24 Conjecture 2.1.10); rests on the README's sources, read at their locators",
+   "roadmap": "LocalUniformization",
+   "job": "RT-LocalUniformization~1a",
+   "board_pr": 27355,
+   "head": "b767668",
+   "reported": "2026-12-08",
+   "reporter": "claude fable",
+   "comment": "https://github.com/TauCetiProject/TauCetiRoadmapJobs/pull/27355#issuecomment-7504242201"
   }
  ],
- "scanned_to": "2026-12-08T02:35:11Z",
- "updated": "2026-12-08T02:41:05Z",
+ "scanned_to": "2026-12-08T03:02:12Z",
+ "updated": "2026-12-08T03:02:28Z",
  "covered": [
   {
    "job": "ERRATA-TemperleyLieb",
