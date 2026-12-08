@@ -1,0 +1,16 @@
+{
+ "review": {
+  "status": "accepted",
+  "reviewer": "independent-review-PRREVIEW-CyclotomicPolynomialsAndMahlerMeasure~1",
+  "head": "ddc7e3ee0b24bdb7372704a3f1f1b4805a4f00ec",
+  "pr": 4761,
+  "folder": "CyclotomicPolynomialsAndMahlerMeasure",
+  "date": "2026-12-08",
+  "findings": 0,
+  "blocking": 0,
+  "corrections": 2,
+  "format_notes": 1,
+  "notes": "Full review. Adversarial pass on all 22 statement groups with recomputed values (exact integer arithmetic for the index rule to n=399, discriminants to n=60, signed resultants for indices below 80, coefficients to n<3000, Schur truncations for 3, 5, 7 and 9 primes; quadrature for the two-variable Mahler measures). Suggested.lean elaborates at the pins with 24 sorry warnings only; one-tactic probe closes none of the 24 admitted statements. 14 library declarations opened at the pin; 15 cross-roadmap citations resolved on main; dependency check 0 problems; automatic checks all passed. Seeded source sample: none of the six cited books could be read from a legal place, so 0 of 40 locators were checked against the text and wording and arrangement were not compared (reported under Not verifiable and to the human reviewers).",
+  "text": "641cc8cd653829b3"
+ }
+}
