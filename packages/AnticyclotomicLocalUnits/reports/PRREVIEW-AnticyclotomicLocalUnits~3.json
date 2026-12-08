@@ -1,0 +1,16 @@
+{
+ "review": {
+  "status": "accepted",
+  "reviewer": "independent-review-PRREVIEW-AnticyclotomicLocalUnits~3",
+  "head": "dbb307908fdee0e395cb3ca43d68b82beb535dea",
+  "pr": 4811,
+  "folder": "AnticyclotomicLocalUnits",
+  "date": "2026-12-08",
+  "findings": 0,
+  "blocking": 0,
+  "corrections": 1,
+  "format_notes": 2,
+  "notes": "review of the change against main: 24 changed lines since 7d85c93. Previous R01 (letI in the headline signature) repaired. Re-pointed citations checked against what sections 4.1, 5.1 and 5.4 use: ImaginaryQuadraticClassNumber 2.3 (1+log bound implies the 2+log bound), AbelianVarietiesOverFiniteFields 4.6 (Waterhouse, a=0 for q=p), EllipticCurves Layer 3 and Layer 5 units at this head (twist counts at p=5,7,11,13,47). BKO21 locators of the changed sections (Lemma 3.1, 5.0.1, Lemmas 5.1-5.2) read; seeded sample: no target in a changed passage, 5.3 checked (source sign error in Lemma 5.1(ii) recorded). Automatic checks all passed; depcheck 0 problems; elaboration exit 0, sorry the only warning; #check of the headline matches the README. C01: conflict with #4628/#4629 on four changed lines, no stated order.",
+  "text": "624034684ab05899"
+ }
+}
