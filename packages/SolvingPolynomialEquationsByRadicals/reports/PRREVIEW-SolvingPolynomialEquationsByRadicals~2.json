@@ -1,0 +1,16 @@
+{
+ "review": {
+  "status": "accepted",
+  "reviewer": "independent-review-PRREVIEW-SolvingPolynomialEquationsByRadicals~2",
+  "head": "eed535300262f7bc81556f78b792f60fbd167c7d",
+  "pr": 4777,
+  "folder": "SolvingPolynomialEquationsByRadicals",
+  "date": "2026-12-08",
+  "findings": 0,
+  "blocking": 0,
+  "corrections": 3,
+  "format_notes": 0,
+  "notes": "Full re-review of the repaired head. The seven remarks and the question of the previous review were checked one by one: six repaired, one format note partly (17 proved statements remain, marked as API). Every statement and Check was recomputed (adversarial table of 21 rows, with the numerical Checks of 5.4, 6.4 and 7.2 rerun); the new prose derivation of the Galois group of the general polynomial was checked against the pinned declarations it names. 31 library declarations opened at the pins, all dotted names resolved, 19 cross-roadmap citations resolved (17 on main, 2 at open heads). Suggested.lean elaborates with 19 sorry warnings only; a one-tactic probe closes none of the 19. Dependency check: 47 roadmaps, 173 edges, 0 problems. All automatic checks passed. Seeded sample: all 15 targets checked for mathematics and at the pins; no source locator could be checked against its text, since none of the five cited books has a legal copy (listed under Not verifiable and flagged to the human reviewers).",
+  "text": "ad607d002864696a"
+ }
+}
