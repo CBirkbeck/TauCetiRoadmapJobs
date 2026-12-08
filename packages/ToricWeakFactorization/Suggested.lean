@@ -26,7 +26,7 @@ The headline theorems of the README's summary on fans, all stated below:
   projectivity index.
 
 Also stated below are the two deep results of Layer 1, through which the README obtains
-collapsible cobordisms between complete fans from projectivity (README 3.6):
+collapsible cobordisms from projectivity (README 3.6):
 
 * `exists_regularStarSubdivisions_forall_le` (README 1.3): domination of a regular fan, by
   regular star subdivisions along two-dimensional cones, below any fan whose support contains

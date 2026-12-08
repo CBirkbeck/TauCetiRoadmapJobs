@@ -40,8 +40,8 @@ How to read the build. Layer 0 sets up chains of regular fans and the bookkeepin
 projectivity. Layer 1 proves completion of fans, the De Concini–Procesi domination (a regular fan
 is refined below any fan with larger support by regular star subdivisions along two-dimensional
 cones), and the toric Moishezon theorem (a complete regular fan becomes the fan of a projective
-toric variety after such steps), through which Layer 3 obtains collapsible cobordisms between
-complete fans from projectivity. Layer 2 introduces cobordisms of fans in one dimension higher,
+toric variety after such steps), through which Layer 3 obtains collapsible cobordisms from
+projectivity. Layer 2 introduces cobordisms of fans in one dimension higher,
 their circuits and the circuit operations; Layer 3 collapsibility, and the passage between
 collapsible π-nonsingular cobordisms and chains; Layer 4 π-desingularization. Layer 5 treats cobordisms projective over a base fan and their level fans,
 which carry the projectivity of the intermediate fans. Layer 6 proves the factorization theorems
@@ -173,8 +173,9 @@ and subdivisions of the complex of a fan (§2.1, last statement):
 ### 0.3 Cancellation
 
 Prove: let D be a generalized cone complex, D′ a subdivision of D and D″ a subdivision of D′
-(ConeComplexesAndSubdivisions §6.2, read as a subdivision of D through the composition of
-subdivisions there; for cone complexes these are the subdivisions of §2.1). If D″ is projective
+(ConeComplexesAndSubdivisions §6.2), read as a subdivision of D through the composition of
+subdivisions (stated in §2.1 for cone complexes, whose subdivisions these are, and presupposed for
+generalized cone complexes by the composite statements of §6.2). If D″ is projective
 over D, then D″ is projective over D′. Cone complexes are the case of §6.1, last statement, and
 fans the case of the complex of a fan (§1.4): for fans `Z ⊑ Ψ ⊑ Φ` with Z a projective subdivision
 of Φ, Z is a projective subdivision of Ψ. The argument is this roadmap's own; the proof of
@@ -308,10 +309,11 @@ star subdivisions along two-dimensional cones (Bonavero, Théorème 3.5); and ev
 becomes, after finitely many star subdivisions at lattice points, a subfan of an absolutely
 projective complete fan (Abramovich–Matsuki–Rashid, Theorem 4.5). The first statement is
 `exists_regularStarSubdivisions_isAbsolutelyProjective` in `Suggested.lean`. Route for the first:
-let Φ′ be a regular absolutely projective subdivision of Φ (WeilConjectures §6.3) and apply 1.3 to
-Φ and Φ′; the last fan Φ_k refines Φ′, is a projective subdivision of Φ (0.2), hence of Φ′ (0.3),
-hence absolutely projective (0.2). For the second: complete Σ (1.1), make it regular by star
-subdivisions keeping its regular cones (ConeComplexesAndSubdivisions §8.3, the steps being star
+let Φ′ be a regular subdivision of Φ that is absolutely projective in the function form of
+Conventions (WeilConjectures §6.3) and apply 1.3 to Φ and Φ′; the last fan Φ_k refines Φ′, is a
+projective subdivision of Φ (0.2), hence of Φ′ (0.3), hence absolutely projective (0.2). For the
+second: complete Σ (1.1), make it regular by star subdivisions keeping its regular cones
+(ConeComplexesAndSubdivisions §8.3, the steps being star
 subdivisions at lattice points by §8.2), apply the first statement, and restrict: the cones of the
 star subdivision of a fan at a nonzero point x that lie in the support of a subfan form the star
 subdivision of the subfan at x when x lies in that support, and the subfan itself otherwise (a
@@ -605,42 +607,57 @@ and its proof). *Needs:* 2.2, 3.1.
 
 ### 3.6 Existence of collapsible cobordisms
 
-Prove: two simplicial fans with the same support are the lower and upper boundaries of a simplicial
-collapsible cobordism, empty when the fans are empty (Abramovich–Matsuki–Rashid, Theorems 2.3 and
-4.3). Route when the support is all of V: place the first fan at height −1 and the second at height
-+1, join common rays by vertical segments, complete (1.1), cut out the region between the two levels
-and make it simplicial by barycentric star subdivisions of the non-simplicial cones in decreasing
-order (Theorem 2.3). The cones of the completion lying in the region cover it: a cone with a point p
-strictly between the levels and a point q outside the region meets a level at a point r of the
-open segment from p to q, r lies in a cone γ of that level, and the intersection of the cone with γ,
-a face of the cone, contains r, hence p, which would then lie on the level. Make the cobordism part
-of an absolutely projective fan by star subdivisions (1.4), which by 3.5 gives a collapsible
-cobordism between fans obtained from the two given ones by star subdivisions; close the gaps at both
-ends with the collapsible cobordisms of 3.4 and compose (2.5, 3.3). For an arbitrary common support
-the cut need not cover the region (the check below), and the proof of Abramovich–Matsuki–Rashid,
-Theorem 2.3, takes it for every support. Route then: regular subdivisions of the two fans, each
-reached by star subdivisions at lattice points through simplicial fans (ConeComplexesAndSubdivisions
-§8.3, the steps by §8.2), are joined by a chain (6.2 (i), whose route does not use this item); so the second fan is
-obtained from the first by star subdivisions at lattice points and star assemblings through
-simplicial fans, and 3.4, with the first fan at height 0 as lower boundary, gives the cobordism.
-*Needs:* for complete support 1.1, 1.4, 2.2, 2.5, 3.3, 3.4, 3.5; for any support 3.4, 6.2 and
-ConeComplexesAndSubdivisions §§8.2, 8.3.
+Prove: two simplicial fans with the same support S are the lower and upper boundaries of a
+simplicial collapsible cobordism, empty when the fans are empty (Abramovich–Matsuki–Rashid, Theorems
+2.3 and 4.3). Route: complete the two fans to simplicial complete fans Δ̄ and Δ̄′ (1.1), place Δ̄ at
+height −1 and Δ̄′ at height +1, join common rays by vertical segments, complete (1.1), cut out the
+region between the two levels and make it simplicial by barycentric star subdivisions of the
+non-simplicial cones in decreasing order (Theorem 2.3). The cones of the completion lying in the
+region cover it: a cone with a point p strictly between the levels and a point q outside the region
+meets a level at a point r of the open segment from p to q, r lies in a cone γ of that level, and
+the intersection of the cone with γ, a face of the cone, contains r, hence p, which would then lie
+on the level. So the cut is a simplicial cobordism between Δ̄ and Δ̄′; its cones need not project
+into S, nor into cones of Δ̄ (the check below). For each hyperplane H spanned by a facet of an
+n-dimensional cone of Δ̄, with ℓ an integral linear form with kernel H, take a two-dimensional cone
+`⟨a, b⟩` with `ℓ(π(a)) > 0 > ℓ(π(b))` and star subdivide at its nonzero lattice point
+`ℓ(π(a)) b − ℓ(π(b)) a` (ConeComplexesAndSubdivisions §3.3; the new cones lie in old ones, so they
+are π-strictly convex). The form `ℓ ∘ π` vanishes on the new ray, so the step removes `⟨a, b⟩` and
+creates no such cone; a simplicial cone straddles `π⁻¹(H)` exactly when it has such a
+two-dimensional face, so after finitely many steps none does, and later steps, replacing cones by
+cones inside them, keep this. Then the projection of every cone straddles none of these hyperplanes,
+so it lies in a cone of Δ̄ (the straddling argument in the route of 1.3), and a cone whose relative
+interior meets `π⁻¹(S)` projects into a face of that cone lying in S. Hence the cones projecting
+into S form a subfan whose support is the part of the cobordism over S: a simplicial cobordism
+between fans obtained from the two given ones by star subdivisions at lattice points (the
+restrictions to S, as in the route of 1.4). Make it part of an absolutely projective fan by star
+subdivisions (1.4), which by 3.5 gives a collapsible cobordism between fans obtained from the two
+given ones by star subdivisions; close the gaps at both ends with the collapsible cobordisms of 3.4
+and compose (2.5, 3.3). When S is all of V the hyperplane steps are not needed. The proof of
+Abramovich–Matsuki–Rashid, Theorem 2.3, cuts the region over S without completing the two fans
+first, which covers the region only when S is all of V. *Needs:* 1.1, 1.3, 1.4, 2.2, 2.5, 3.3, 3.4,
+3.5; ConeComplexesAndSubdivisions §3.3.
 
 **Checks.**
 
-- Both fans the faces of the orthant of `ℤ³`: the cone `ω = ⟨(1,1,1,0), (1,1,−1,0)⟩` meets the two
-  levels and the vertical cones only in 0, so some completion contains it. Its point `(1,1,0,0)` lies
-  in the region (between `(1,1,0,−2)` and `(1,1,0,2)`), but every cone of that completion containing
-  it contains ω, hence `(1,1,−1,0)`, which is outside: the cut is not a cobordism. The route for any
-  support gives the orthant fan at height 0, a cobordism without circuits.
+- Both fans the faces of the orthant of `ℤ³`. Placed at heights −1 and +1 without being completed
+  first, as in the proof of Abramovich–Matsuki–Rashid, Theorem 2.3, they leave room for the cone
+  `ω = ⟨(1,1,1,0), (1,1,−1,0)⟩`, which meets the two levels and the vertical cones only in 0, so some
+  completion contains it. Its point `(1,1,0,0)` lies in the region (between `(1,1,0,−2)` and
+  `(1,1,0,2)`), but every cone of that completion containing it contains ω, hence `(1,1,−1,0)`, which
+  is outside: that cut is not a cobordism. Completed first to the eight orthants, the fans give
+  levels over all of `ℝ³` that ω still meets only in 0; in a completion containing ω, it lies in the
+  region and in the cut, and its projection straddles `x₃ = 0`. The step for `ℓ = x₃` at
+  `(1,1,1,0) + (1,1,−1,0) = (2,2,0,0)` replaces it by `⟨(1,1,1,0), (1,1,0,0)⟩`, over the orthant, and
+  `⟨(1,1,0,0), (1,1,−1,0)⟩`, over `x₃ ≤ 0`, which the restriction to S drops.
 
 ### 3.7 Chains and cobordisms
 
 Prove: two regular fans Δ, Δ′ are joined by a chain (0.1) if and only if there is a simplicial,
 collapsible, π-nonsingular cobordism between them (Abramovich–Matsuki–Rashid, Proposition 6.1, with
 Proposition 4.7 and Theorem 3.2; stated there for toric varieties, whose proof is this statement on
-fans). Either side forces `|Δ| = |Δ′|` (0.1, 2.2), and by 6.2 (i) both sides hold whenever the
-supports are equal; the content of the equivalence lies in its two constructions. From such a
+fans). Either side forces `|Δ| = |Δ′|` (0.1, 2.2), and by 6.2 (i) below, whose route does not use
+this item, both sides hold whenever the supports are equal; the content of the equivalence lies in
+its two constructions. From such a
 cobordism a chain is read off by numbering the circuits compatibly with the circuit graph and
 collapsing them in that order (3.2), each collapse being at most two elementary steps, so a cobordism
 with m circuits gives a chain of length at most 2m; a cobordism without circuits gives the chain of
@@ -661,8 +678,7 @@ non-collapsible cobordism over the fan of `ℙ²`.
 
 ### Dependencies
 
-Layers 0, 1 and 2, and 6.2 for 3.6 on an arbitrary support; ConeComplexesAndSubdivisions §§3.3,
-8.2, 8.3.
+Layers 0, 1 and 2; ConeComplexesAndSubdivisions §3.3.
 
 ## Layer 4: π-desingularization
 
@@ -728,23 +744,25 @@ The centres lie in the relative interiors of circuits, which τ does not contain
 
 ### 4.4 Star subdivisions at box points of independent faces
 
-For an independent cone τ and a box point w of `π(τ)` (ConeComplexesAndSubdivisions §3.1), let
-`v = (π|τ)⁻¹(w)`. Prove (Włodarczyk 2009, Lemmas 4.5.1–4.5.3): if τ is a codefinite face of every
-dependent cone containing it, the star subdivision at v gives the normal relations of the new
-dependent cones explicitly, creates dependent n-cones only of smaller type or of type (3) or (5) as
-listed there, and for a dependent n-cone δ of type (2), (4) or (5) with `n > 1` the face `δ_{−sgn(δ)}` is
-a maximal independent n-cone with a box point whose star subdivision leaves only n-cones of smaller
-type; and for a nonzero box point w of `π(τ)` lying in the relative interior of `π(τ₀)`, τ₀ a face of τ,
-the cones replacing an independent cone that contains τ₀ have smaller π-multiplicity (Włodarczyk
-2009, §4.6, Step 6b). *Needs:* 4.1, 4.3; ConeComplexesAndSubdivisions §§3.1–3.3.
+For an independent cone τ and a nonzero box point w of `π(τ)` (ConeComplexesAndSubdivisions §3.1),
+let `v = (π|τ)⁻¹(w)`. Prove (Włodarczyk 2009, Lemmas 4.5.1–4.5.3): if τ is a codefinite face of
+every dependent cone containing it, the star subdivision at v gives the normal relations of the new
+dependent cones explicitly, creates dependent n-cones only of smaller invariant (a larger type
+number, 4.1) or of type (3) or (5) as listed there, and for a dependent n-cone δ of type (2), (4) or
+(5) with `n > 1` the face `δ_{−sgn(δ)}` is a maximal independent n-cone with a nonzero box point
+whose star subdivision leaves only n-cones of smaller invariant (a type (4) cone gives one of type
+(5), and a type (5) cone none); and for a nonzero box point w of `π(τ)` lying in the relative
+interior of `π(τ₀)`, τ₀ a face of τ, the cones replacing an independent cone that contains τ₀ have
+smaller π-multiplicity (Włodarczyk 2009, §4.6, Step 6b). *Needs:* 4.1, 4.3;
+ConeComplexesAndSubdivisions §§3.1–3.3.
 
 ### 4.5 π-desingularization
 
 Prove: for every simplicial cobordism Σ there is a simplicial cobordism Σ′ obtained from Σ by finitely
 many star subdivisions at nonzero lattice points that is π-nonsingular, such that every π-independent
 π-nonsingular cone of Σ is a cone of Σ′ and Σ′ is collapsible when Σ is (Abramovich–Matsuki–Rashid,
-Theorem 5.1; Włodarczyk 2009, Lemma 3.7.1, with the centres `(π|τ)⁻¹` of box points of independent
-cones τ and the points `Mid(Ctr_±(σ), σ)` of dependent cones σ; Włodarczyk 2003, Lemma 10.4.3;
+Theorem 5.1; Włodarczyk 2009, Lemma 3.7.1, with the centres `(π|τ)⁻¹` of nonzero box points of
+independent cones τ and the points `Mid(Ctr_±(σ), σ)` of dependent cones σ; Włodarczyk 2003, Lemma 10.4.3;
 Bonavero, Théorème 3.2; attributed to Morelli). Σ′ is a cobordism between the projections of its
 boundaries, which subdivide those of Σ; in particular, if the boundary fans of Σ are regular, Σ′ is
 a cobordism between the same two fans, with the same boundary cones. In `Suggested.lean` this is
@@ -1070,8 +1088,10 @@ not need. *Needs:* 0.3, 6.1, 7.1; ConeComplexesAndSubdivisions §§4.3, 5.1, 5.2
 
 A *common subdivision* of two cone complexes Δ and Δ′ is a cone complex Z with morphisms `Z → Δ`
 and `Z → Δ′` (ConeComplexesAndSubdivisions §1.3), each bijective on supports and mapping the lattice
-of every cell of Z isomorphically onto the lattice of the cell of its image cone: by the
-characterization of ConeComplexesAndSubdivisions §2.1, first item, each morphism is, up to
+of every cell of Z isomorphically onto the lattice of its image cone, that is, onto the points of the
+lattice of the cell of the target containing the image that lie in the span of the image
+(`TauCeti.Toric.coneSublattice`): by the characterization of ConeComplexesAndSubdivisions §2.1,
+first item, each morphism is, up to
 isomorphism over its target, the subdivided complex of exactly one subdivision. The two morphisms
 identify `|Δ|` with `|Δ′|`, and a subdivision of Δ refining Z is, through this identification, a
 subdivision of Δ′ refining Z.
@@ -1086,7 +1106,7 @@ subdivision of Δ′ through the identification above (ConeComplexesAndSubdivisi
 projective over `Z₁` by 0.3 and over Δ by composition (§4.3); a regular `Z₃` projective over `Z₂`
 (§8.2) is then projective over Δ and over Δ′ (§4.3); apply 7.2 to Δ and to Δ′ with integral
 witnesses of `Z₃` (§4.2) and join the two chains at `Z₃`. *Needs:* 0.3, 7.2;
-ConeComplexesAndSubdivisions §§1.3, 2.1, 4.2–4.4, 8.2.
+ConeComplexesAndSubdivisions §§1.3, 2.1, 4.2–4.4, 8.2; Tau Ceti `TauCeti.Toric.coneSublattice`.
 
 ### 7.4 Functoriality and equivariance
 
@@ -1167,8 +1187,9 @@ Owned elsewhere and cited:
   and `starCones` its star subdivision at a point (§3.3).
 - ScatteringDiagrams §1.1 owns the common refinement of two fans in one space and the passage between
   conical complexes and Tau Ceti fans (0.4).
-- WeilConjectures §6.3 owns a regular absolutely projective subdivision of every complete fan (1.4), and
-  §6.4 a complete regular fan that is not absolutely projective.
+- WeilConjectures §6.3 owns a regular absolutely projective subdivision of every complete fan (1.4,
+  which consumes it in the function form of Conventions), and §6.4 a complete regular fan that is
+  not absolutely projective.
 - Geometric statements are not made here: toric schemes of fans, the identification of a regular star
   subdivision with the blowing up of an orbit closure, birational cobordisms with a `𝔾_m`-action and
   their quotients, torification, and toroidal embeddings belong to the planned roadmaps on weak
@@ -1256,8 +1277,12 @@ Tau Ceti has no projective fans, no cone complexes and no cobordisms of fans.
 
 ### From TauCetiRoadmap.WeilConjectures
 
-- §6.3: a regular absolutely projective subdivision of every complete fan; §6.4: a complete regular
-  fan that is not absolutely projective (a Check of 1.4).
+- §6.3: for every complete fan Φ, a regular subdivision Φ′ of Φ that is absolutely projective in the
+  function form of Conventions: a rational function, linear on the cones of Φ′, convex on all of V,
+  and additive on two points only when they lie in a common cone of Φ′. 1.4 consumes this form; it
+  does not pass from a projective toric variety to such a function, which Scope leaves to the
+  geometric roadmaps. §6.4: a complete regular fan that is not absolutely projective (Checks of 1.4
+  and 5.1).
 
 ## References
 
