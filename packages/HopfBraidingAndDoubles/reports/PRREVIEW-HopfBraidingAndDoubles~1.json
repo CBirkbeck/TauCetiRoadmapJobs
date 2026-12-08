@@ -1,0 +1,16 @@
+{
+ "review": {
+  "status": "needs_changes",
+  "reviewer": "independent-review-PRREVIEW-HopfBraidingAndDoubles~1",
+  "head": "a0ecaf01737247270326055067370f740d3ac401",
+  "pr": 4747,
+  "folder": "HopfBraidingAndDoubles",
+  "date": "2026-12-08",
+  "findings": 4,
+  "blocking": 4,
+  "corrections": 5,
+  "format_notes": 3,
+  "notes": "Full review. All nine sampled targets (0.1-3.2) checked against EGNO at their locators (17 locators) and against the authors' corrections list (5 entries); Kassel not readable (paywalled), listed as not verifiable. Adversarial table of 21 rows with computed values. Supplier citations resolved on main (QuantumGroups, HopfologicalAlgebra) and at open heads (TensorMoritaAndCentres, NonsymmetricTannakaReconstruction); dependency check: 0 problems. Pinned Mathlib and Tau Ceti searched by object. Automatic checks: one failure (no Suggested.lean), real, raised as R04 with a scratch statement that elaborates at the pins. Findings: R01 ribbon structure on all modules has no carrier; R02 Yetter-Drinfeld supplier cited at a section with only the diagonal case; R03 pivotal structure and module-category comparisons restate QuantumGroups 8.5 / HopfologicalAlgebra 2.1 / Tau Ceti; R04 Suggested.lean absent though headlines are statable.",
+  "text": "e6f65f9431c36b44"
+ }
+}
