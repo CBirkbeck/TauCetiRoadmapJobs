@@ -725,7 +725,8 @@ regular system of parameters, so `X` is smooth near `p` (1.1); conversely smooth
 - Smooth points: `X = V(x, y) ⊂ 𝔸³` has `inv = (1, 1)`; the node `V(xy) ⊂ 𝔸²` has `inv = (2, 2) > (1)` at the
   origin; the cusp has `(2, 3) > (1)`.
 - The codimension must be the local one: for `X = V(x) ∪ {(1, 0)} ⊂ 𝔸²`, at the isolated point `c = 2` and
-  `inv = (1, 1)`, which is larger than the value `(1)` on the line.
+  `inv = (1, 1)`, which is smaller than the value `(1)` on the line (a proper prefix is larger): with the global
+  codimension `c = 1` the bound `inv ≥ (1)` would fail at this regular point.
 
 ### Examples
 
@@ -1033,18 +1034,26 @@ and §8.1; Kollár, Seattle lecture, Proposition 37, Lemmas 39 and 41):
   for `A′ → 𝔸^m` compares the two sequences, and 6.3 with 6.2 for open immersions passes from `A′` to an embedding
   of a smaller neighbourhood in an affine space (a principal open `D(g)` of `𝔸^N` is the smooth hypersurface
   `{gt = 1}` of `𝔸^{N+1}`);
-- *gluing:* for `X` as above the Rees algebras `R_i` on `X_i` computed on an étale atlas by affine schemes, each
-  embedded in an affine space as a nowhere dense closed subscheme, descend to `X_i` (WeightedBlowUps §3.5), the
-  steps on the atlas and on its fibre square corresponding without empty steps since the projections are étale
-  and surjective (Kollár, Proposition 37); so `X` carries a finite sequence of weighted blow-ups
-  `X_{i+1} = Bl_{R_i}X_i` (WeightedBlowUps §4.7), and `F_ner(X) = X_n`;
+- *gluing:* for nonempty `X` as above (`F_ner(∅) = ∅`), take one affine scheme `U` with an étale surjection
+  `U → X` (a finite disjoint union of affine schemes, `X` being quasi-compact), embedded in one affine space as a
+  nowhere dense closed subscheme: `U` is reduced and pure of the dimension of `X`, so it has constant codimension
+  and 6.2 applies to it, and the sequence of each affine piece of `U` is that of `U` with the empty steps removed
+  (the smooth-morphisms item). Pieces embedded in affine spaces of different dimensions would not form one pair of
+  constant codimension (Checks). The fibre square `U ×_X U` is an algebraic space, not in general an affine
+  scheme; it is compared through the affine schemes `V` étale over it whose two composites `V → U` are surjective,
+  which cover it (adjoin to any affine scheme étale over `U ×_X U` finitely many whose images cover `U` under both
+  projections, `U` being quasi-compact): the smooth-morphisms item for these étale surjections gives both
+  pullbacks of the sequence of `U`, which has no empty step, as the sequence of `V` (Kollár, Proposition 37). So
+  the Rees algebras of the sequence of `U` descend step by step to Rees algebras `R_i` on `X_i` (WeightedBlowUps
+  §3.5), `X` carries a finite sequence of weighted blow-ups `X_{i+1} = Bl_{R_i}X_i` (WeightedBlowUps §4.7), and
+  `F_ner(X) = X_n`;
 - `F_ner(X)` is smooth over `k`, and `F_ner(X) → X` is proper, birational, generically representable (it is an
   isomorphism over the smooth locus of `X`, which is dense, `X` being reduced) (gap ssf-birational-stack-morphisms),
   and `F_ner(X′) = F_ner(X) ×_X X′` for every smooth `X′ → X` from a pure-dimensional Deligne–Mumford stack `X′` of
   finite type over `k` (reduced, as `X` is), for instance one of constant relative dimension over `X`.
 
 *Needs:* 6.2, 6.3; WeightedBlowUps §§3.1, 3.5, 4.4, 4.7; VirtualFundamentalClass §0.2; SchemeAndStackFoundations
-§1.20; gap ssf-birational-stack-morphisms.
+§§1.19, 1.20; gap ssf-birational-stack-morphisms.
 
 **Checks.**
 - The cusp embedded in `𝔸²` and in `𝔸³` gives the same `X₁` (6.3, Checks).
@@ -1053,6 +1062,11 @@ and §8.1; Kollár, Seattle lecture, Proposition 37, Lemmas 39 and 41):
   union of the irreducible components resolves each (Abramovich–Temkin–Włodarczyk, Remark 8.1.2).
 - A smooth morphism to a pure-dimensional stack need not have a pure-dimensional source: `Spec k ⊔ 𝔸¹ → Spec k` is
   smooth, of relative dimensions `0` and `1`, and its source is not in the domain of `F_ner`.
+- One affine space for the whole atlas: for cusps `C₁ ⊂ 𝔸²` and `C₂` in the plane `x₀ = 0` of `𝔸³`, the pair
+  `(C₁ ⊔ C₂, 𝔸² ⊔ 𝔸³)` is not of constant codimension; its maximal invariant `(2, 3)` is at the origin of `C₁`,
+  above `(1, 2, 3)` at that of `C₂`; after that step the maximum `(1) > (1, 2, 3)` is attained on all of the strict
+  transform of `C₁`, a component, and the sequence stops with `C₂` singular. With both in `𝔸³`, in the planes
+  `x₀ = 0` and `x₀ = 1`, both singular points have `(1, 2, 3)` and one step resolves both.
 
 ### 6.5 Stabilisers and coarse spaces
 
@@ -1110,8 +1124,8 @@ SchemeAndStackFoundations §§1.3–1.8, 1.20, 1.23; gap ssf-dm-local-structure.
 
 ### Dependencies
 
-Layers 3–5; WeightedBlowUps §§1.5, 3.1, 3.5, 4.1, 4.4, 4.7, 6.1, 6.3; SchemeAndStackFoundations §§1.3–1.8, 1.20, 1.23;
-StackPointsAndResidualGerbes §§0.1, 0.2, 0.4, 1.3; VirtualFundamentalClass §0.2; gaps wbu-stack-strict-transform,
+Layers 3–5; WeightedBlowUps §§1.5, 3.1, 3.5, 4.1, 4.4, 4.7, 6.1, 6.3; SchemeAndStackFoundations §§1.3–1.8, 1.19, 1.20,
+1.23; StackPointsAndResidualGerbes §§0.1, 0.2, 0.4, 1.3; VirtualFundamentalClass §0.2; gaps wbu-stack-strict-transform,
 ssf-birational-stack-morphisms, ssf-dm-local-structure. Within the layer 6.1 → 6.2 → 6.3 → 6.4, with 6.5 after 6.2.
 
 ## Downstream consumers
@@ -1231,7 +1245,8 @@ with normal crossings, for the comparison of 5.3, Checks).
 ### From TauCetiRoadmap.SchemeAndStackFoundations
 
 §§1.3–1.8 (the algebraic-space predicate, points of algebraic spaces, étale morphisms and étale-local properties),
-for 6.5; §1.19 (`IsDeligneMumford`), §1.20 (`SmoothLocal`, finite type, `Stacks.points` with
+for 6.5; §1.19 (`IsDeligneMumford`, and the diagonal representable by algebraic spaces, so that `U ×_X U` is an
+algebraic space for an étale `U → X` from a scheme, for 6.4), §1.20 (`SmoothLocal`, finite type, `Stacks.points` with
 `Stacks.points.atlasOpenSurjective`, `IsProperStack`, `stack_presentation`, `inertia`, `relativeInertia`,
 `IsSeparatedStack`), §1.21 (`rootStack`), §1.22 (`Stacks.QCoh`), §1.23 (`IsCoarseModuliSpace`, `keel_mori` with the
 compatibility of coarse spaces with flat base change, `finite_quotient_coarse`).

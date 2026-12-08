@@ -855,7 +855,7 @@
       {
        "name": "local_codimension",
        "kind": "non-example",
-       "statement": "V(x) ∪ {(1,0)} ⊂ 𝔸²: (1,1) at the isolated point, larger than (1) on the line."
+       "statement": "V(x) ∪ {(1,0)} ⊂ 𝔸²: (1,1) at the isolated point (c = 2), smaller than (1) on the line (a proper prefix is larger); with c = 1 the bound inv ≥ (1) would fail at this regular point."
       }
      ]
     }
@@ -1210,7 +1210,7 @@
      "id": "6.4",
      "kind": "construction",
      "name": "nonEmbeddedResolution",
-     "statement": "For a reduced pure-dimensional Deligne-Mumford stack X of finite type over k, the Rees algebras R(X_i ⊂ 𝒴_i) = R_{J̄}·O_{X_i} computed on local embeddings in which X is nowhere dense are independent of the embedding, compatible with smooth morphisms and glue, giving weighted blow-ups X_{i+1} = Bl_{R_i}X_i and F_ner(X) = X_n smooth over k, with F_ner(X) → X proper, birational and generically representable, and F_ner(X') = F_ner(X) ×_X X' for smooth X' → X with X' a pure-dimensional Deligne-Mumford stack of finite type over k.",
+     "statement": "For a reduced pure-dimensional Deligne-Mumford stack X of finite type over k, the Rees algebras R(X_i ⊂ 𝒴_i) = R_{J̄}·O_{X_i} computed on one affine étale atlas U of X, embedded in one affine space as a nowhere dense closed subscheme (so of constant codimension), are independent of the embedding, compatible with smooth morphisms and glue (the algebraic space U ×_X U compared through affine schemes étale over it whose two composites to U are surjective), giving weighted blow-ups X_{i+1} = Bl_{R_i}X_i and F_ner(X) = X_n smooth over k, with F_ner(X) → X proper, birational and generically representable, and F_ner(X') = F_ner(X) ×_X X' for smooth X' → X with X' a pure-dimensional Deligne-Mumford stack of finite type over k.",
      "hypotheses": [
       "X a reduced pure-dimensional Deligne-Mumford stack of finite type over k"
      ],
@@ -1226,6 +1226,7 @@
       "roadmap:WeightedBlowUps §4.4",
       "roadmap:WeightedBlowUps §4.7",
       "roadmap:VirtualFundamentalClass §0.2",
+      "roadmap:SchemeAndStackFoundations §1.19",
       "roadmap:SchemeAndStackFoundations §1.20",
       "gap:ssf-birational-stack-morphisms"
      ],
@@ -1245,6 +1246,11 @@
        "name": "non_pure_source",
        "kind": "non-example",
        "statement": "Spec k ⊔ 𝔸¹ → Spec k is smooth with a source that is not pure-dimensional, outside the domain of F_ner."
+      },
+      {
+       "name": "one_ambient_for_atlas",
+       "kind": "non-example",
+       "statement": "Cusps C_1 ⊂ 𝔸², C_2 ⊂ plane of 𝔸³: (C_1 ⊔ C_2, 𝔸² ⊔ 𝔸³) has maximum (2,3) at C_1, then (1) > (1,2,3) on all of C_1', a component, and stops with C_2 singular; both in 𝔸³ (planes x_0 = 0, 1): (1,2,3) at both, one step resolves both."
       }
      ]
     },
