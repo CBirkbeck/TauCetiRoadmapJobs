@@ -1,0 +1,16 @@
+{
+ "review": {
+  "status": "needs_changes",
+  "reviewer": "independent-review-PRREVIEW-VariationalInequalities~3",
+  "head": "c5bc8da0e211c71e2d4babae18a970ff5531fc2a",
+  "pr": 4670,
+  "folder": "VariationalInequalities",
+  "date": "2026-12-08",
+  "findings": 1,
+  "blocking": 1,
+  "corrections": 1,
+  "format_notes": 2,
+  "notes": "Full re-review. Previous R01, C01, C02, N02 repaired; N01 partly. One P2: the Conventions sentence that strong monotonicity with modulus alpha <= 0 'says nothing' is false (alpha = 0 is monotonicity). Seeded sample: all 13 targets 1.1-5.3 recomputed (table with values); 10 locators read in 5 sources ([C], [AN], [L], [G], [O]); 29 library declarations opened at the pins; 13 cross-roadmap citations resolved on main; dependency check 0 problems; Suggested.lean elaborates with 14 sorry warnings only; one-tactic probe closes none; automatic checks all passed; pull request text agrees with the head. Not read: Rosen 1965, Kinderlehrer-Stampacchia 1980, the credited public Lean repositories.",
+  "text": "b8964bb2b641da31"
+ }
+}
