@@ -1,0 +1,16 @@
+{
+ "review": {
+  "status": "needs_changes",
+  "reviewer": "independent-review-PRREVIEW-PlanePotentialFlowAndLift~1",
+  "head": "dcca844f74078840c3e95d86755741ebf9c92807",
+  "pr": 4677,
+  "folder": "PlanePotentialFlowAndLift",
+  "date": "2026-12-08",
+  "findings": 2,
+  "blocking": 2,
+  "corrections": 1,
+  "format_notes": 4,
+  "notes": "Full review. All 13 sampled targets recomputed by hand (degenerate cases, signs, the README's numerical Checks) and three witnesses confirmed by quadrature; 21 source locators checked against Dunkel ch. 20, the Sola-Morales slides and Tong's notes (Milne-Thomson 1940 paywalled, cited without locator). Supplier names opened at the pins (17 Mathlib, 11 Tau Ceti); IncompressibleFluids 1.1 and 6.1 resolved on main. Automatic checks all passed; dependency check 0 problems; Suggested.lean elaborates with sorry only; one-tactic probe closed none of the 13 theorems. Findings: injectivity of the Joukowski map on the exterior of the cambered circle has no provider (P2); planarCurl restates TauCeti.Green.curl at the pin (P2, equality proved in scratch).",
+  "text": "fb8b52dd344883f4"
+ }
+}
