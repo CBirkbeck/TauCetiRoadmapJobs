@@ -1,0 +1,16 @@
+{
+ "review": {
+  "status": "accepted",
+  "reviewer": "independent-review-PRREVIEW-PlanarLinkagesAndPolygonSpaces~2",
+  "head": "fc1d1cd64a7306834e7848f4d1f34623b3ce95cb",
+  "pr": 4790,
+  "folder": "PlanarLinkagesAndPolygonSpaces",
+  "date": "2026-12-08",
+  "findings": 0,
+  "blocking": 0,
+  "corrections": 0,
+  "format_notes": 1,
+  "notes": "incremental re-review of 42 changed lines since ccc4e6c. Checked: the four previous remarks (R01, C01, N01, N02), all repaired; the trace classifications of 3.2 and 3.4 recomputed including the boundary cases, a <= 0, b <= 0 and X = O; the new example X = (3/2, 0); mfderiv_eq_fderiv and NormedSpace.fromTangentSpace opened at the pinned Mathlib; the new scope paragraph against Farber-Schuetz section 1; the pull request text against the head. Automatic checks all passed; dependency check 0 problems; Suggested.lean (unchanged) elaborates with nine sorry warnings only. Kempe's text not read, as before.",
+  "text": "804bc96cbcdb0593"
+ }
+}

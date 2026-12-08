@@ -1,0 +1,20 @@
+schema = "tauceti-roadmap-sources/v1"
+roadmap = "PlanarLinkagesAndPolygonSpaces"
+
+[[source]]
+id = "FarberSchutz2006"
+authors = "Michael Farber, Dirk Schuetz"
+title = "Homology of planar polygon spaces"
+year = 2006
+arxiv = "math/0609140v1"
+locator_scheme = "section"
+locator = "§1"
+url = "https://arxiv.org/abs/math/0609140v1"
+fetched_from = "https://arxiv.org/pdf/math/0609140v1"
+fetched_at = "2026-12-08T19:48:15Z"
+sha256 = "d66aeac661cde2228b35d9b4ef93efc019dbdcffd924d123b361375fefab3843"
+licence_class = "open-repository"
+status = "certified"
+accessed = "2026-12-08"
+version_note = "arXiv v1"
+cited_for = ["1.2"]
