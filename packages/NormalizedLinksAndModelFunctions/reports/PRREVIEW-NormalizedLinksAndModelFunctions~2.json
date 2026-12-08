@@ -1,0 +1,26 @@
+{
+ "review": {
+  "status": "accepted",
+  "reviewer": "independent-review-PRREVIEW-NormalizedLinksAndModelFunctions~2",
+  "head": "8241663f788be0a2e99016cefc3b36f388eb7f22",
+  "pr": 4796,
+  "folder": "NormalizedLinksAndModelFunctions",
+  "date": "2026-12-08",
+  "findings": 0,
+  "blocking": 0,
+  "corrections": 2,
+  "format_notes": 2,
+  "notes": "Full review at the same head the previous review read (no findings then; its two small corrections and two format notes are unchanged and restated). Checked: the 15 sampled targets against Th, Fa, dF, BBT, MN, BFJ08, BFJ16, BJ, JM, BdFFU and HS at their locators; the adversarial pass with computed instances on every sampled target and all nine Lean theorems; cross-roadmap citations resolved on main and at the open heads; library names at the pins; the dependency check (47 roadmaps, 176 edges, 0 problems); elaboration of Suggested.lean (nine sorry warnings only; no theorem closes under one tactic); all automatic checks passed. ZS2 is uncertified and was not read; locators of unsampled sections were not all opened.",
+  "text": "ab5949634b198a43",
+  "carried": {
+   "from": "8241663f788be0a2e99016cefc3b36f388eb7f22",
+   "head": "d8b2a38038509455c4b5eba42a787e53144d53d1",
+   "findings": 2,
+   "lines": 73,
+   "folders": [
+    "NormalizedLinksAndModelFunctions"
+   ],
+   "corrections": true
+  }
+ }
+}
