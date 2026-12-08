@@ -1,0 +1,28 @@
+{
+ "review": {
+  "status": "accepted",
+  "reviewer": "independent-review-PRREVIEW-LubinTateFormalModulesAndQuasiCanonicalLifts~19",
+  "head": "3b31ce5026063e18951bfcee1f3f3e01d91d15d2",
+  "pr": 4687,
+  "folder": "LubinTateFormalModulesAndQuasiCanonicalLifts",
+  "date": "2026-12-08",
+  "findings": 0,
+  "blocking": 0,
+  "corrections": 1,
+  "format_notes": 0,
+  "notes": "incremental re-review of 0 changed lines since 608f067; this round read the pull request's title and description against the head. Checked: the folder's 8-line diff against the base (four citations adding ModularCurves §0.10) against the description's sentence on this roadmap; ModularCurves §0.10 at this head; the description's Context paragraph against the heads of #4186, #4189 and #4349 (each contains this head, merges clean, identical in ModularCurves, LFunctions and this folder: one small correction); the adversarial row for §2.1 recomputed on Z_3 with f = 3X + X^3; dependency check 0 problems; automatic checks all passed; Suggested.lean elaborates with 8 sorry warnings only. No seeded-sample target lies in a changed passage.",
+  "text": "50f59df803658629",
+  "carried": {
+   "from": "3b31ce5026063e18951bfcee1f3f3e01d91d15d2",
+   "head": "3b31ce5026063e18951bfcee1f3f3e01d91d15d2",
+   "findings": 1,
+   "lines": 0,
+   "folders": [],
+   "corrections": true
+  },
+  "rewrote": {
+   "from": "e903a79603fc8237",
+   "to": "50f59df803658629"
+  }
+ }
+}
