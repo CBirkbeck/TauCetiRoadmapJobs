@@ -2,7 +2,7 @@
 
 Reviewers, red-team passes and errata jobs record every mistake they find in a source while checking a roadmap's locators: misprints (slips whose intended meaning is clear), errors (a false statement or proof step) and gaps (a step the source does not justify), each with the roadmap, the board pull request or errata job and the head that reported it. Collected by the board sync from the `## Source issues` sections of review, red-team and errata comments; the data is in `errata/source-issues.json`.
 
-15033 mistakes recorded on the board: 8434 misprints, 3972 errors, 2119 gaps, 508 unparsed bullets.
+15036 mistakes recorded on the board: 8434 misprints, 3974 errors, 2120 gaps, 508 unparsed bullets.
 Errata jobs have read the cited sources of 60 roadmaps; in those of 2 they found no mistake.
 The explorer's register (to 2026-10-21) holds 15335 more, kept in `errata/explorer/`: 1525 awaiting review, 13582 confirmed, 228 rejected.
 
@@ -10757,6 +10757,10 @@ The explorer's register (to 2026-10-21) holds 15335 more, kept in `errata/explor
 - **Misprint** at Proposition 5.15 proof, p.42 (HPT-Unitary line 2078): the source says the last sphericality diagram changes n to an undefined k; it should be keep n and P[2n] on both sides; affects the proof. Found by CategoricalOperatorAlgebras (ERRATA-CategoricalOperatorAlgebras at c8831bc, 2026-10-24, codex gpt-6-astra).
 - **Misprint** at §5.3, p.44 (HPT-Unitary line 2215; HPT-Unitary line 2254): the source says the reconstructed category is Λ(∆(C)), and the final adjunction norm uses Φ(x^⊗j); it should be use ∆(Λ(C)) and Tr_V(x^⊗j), respectively; affects the proof. Found by CategoricalOperatorAlgebras (ERRATA-CategoricalOperatorAlgebras at c8831bc, 2026-10-24, codex gpt-6-astra).
 
+## HS
+
+- **Error** at Theorem 6.8.3 (3): the source says for Noetherian `R` the discrete valuation rings between `R/P` and `κ(P)` suffice; it should be include the fields `κ(P)`, since for a field with `I = 0`, `r = 1` there are none; affects a stated result. Found by NormalizedLinksAndModelFunctions (#27487 at 7f5b06b, 2026-12-08, claude fable).
+
 ## HS06
 
 - **Misprint** at the proof of Theorem 6.6.7, printed p. 133: the source says the first reduction is made when the residual transcendence degree exceeds one; it should be when it is positive; affects the proof. Found by LocalUniformization (#27355 at b767668, 2026-12-08, claude fable).
@@ -11253,6 +11257,7 @@ The explorer's register (to 2026-10-21) holds 15335 more, kept in `errata/explor
 
 ## JM
 
+- **Gap** at Remark 3.3, printed pages 19–20 of the arXiv version: the source says a reduced divisor on `Y` restricts to `D_W` on `W` and contains the exceptional locus; it should be assume that the exceptional locus meets `W` inside `D_W`; affects the proof. Found by NormalizedLinksAndModelFunctions (#27487 at 7f5b06b, 2026-12-08, claude fable).
 - **Error** at Remark 4.11, printed page 27 of the arXiv version: the source says divisorial valuations are dense in `Val_X` and in every `QM(Y, D)`; it should be assume `dim X ≥ 1` and `D ≠ ∅`, since for a field `Val_X` is the trivial valuation; affects a stated result. Found by NormalizedLinksAndModelFunctions (#27487 at 6be7f18, 2026-12-08, claude fable).
 
 ## JMW16
@@ -17927,6 +17932,7 @@ The explorer's register (to 2026-10-21) holds 15335 more, kept in `errata/explor
 ## Th
 
 - **Error** at Définition et Proposition 4.4 (2), printed page 444: the source says the incidence simplicial set is independent, up to canonical isomorphism, of the total order on the components; it should be claimed for the geometric realization only, a chain of three components being a counterexample; affects a stated result. Found by NormalizedLinksAndModelFunctions (#27487 at 6be7f18, 2026-12-08, claude fable).
+- **Error** at Définition et Proposition 4.4 (2), printed pages 443–444: the source says the incidence simplicial set is independent, up to canonical isomorphism, of the total order on the components; it should be claimed for the geometric realization only; affects a stated result. Found by NormalizedLinksAndModelFunctions (#27487 at 7f5b06b, 2026-12-08, claude fable).
 - **Error** at Proposition 1.10 (2), printed page 399: the source says `i_X` is an isomorphism onto `X^an` exactly when a locally algebraic `X` is proper; it should be restricted to `X` of finite type, since an infinite disjoint union of points gives an isomorphism; affects a stated result. Found by NormalizedLinksAndModelFunctions (#27487 at 6be7f18, 2026-12-08, claude fable).
 
 ## th24
