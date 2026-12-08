@@ -1,0 +1,16 @@
+{
+ "review": {
+  "status": "accepted",
+  "reviewer": "independent-review-PRREVIEW-TensorFibreFunctorsAndReconstruction~4",
+  "head": "3a94625ee4015a0a6cd570521befecff08d63024",
+  "pr": 4749,
+  "folder": "TensorFibreFunctorsAndReconstruction",
+  "date": "2026-12-08",
+  "findings": 0,
+  "blocking": 0,
+  "corrections": 1,
+  "format_notes": 1,
+  "notes": "incremental re-review of 42 changed lines since 265a4ae. Checked: the five remarks of the previous report (C01-C03, N01-N02), all repaired; the rewritten 2.3 against Majid Proposition 3.3 (arXiv q-alg/9701002v2) and against QuasiHopfAlgebrasAndTwists 3.1 and 4.2 and TensorMoritaAndCentres 3.1 at their open heads, with dimension counts for trivial G, Z/2 and S3; the reworded 3.1 against EGNO 7.23 and (7.94); the docstring of Suggested.lean; the pull request's title and description against the head. Automatic checks all passed; dependency check 0 problems; Suggested.lean elaborates with no message (no declaration). Nothing changed outside the folder.",
+  "text": "5daf29a1ae60d25b"
+ }
+}
