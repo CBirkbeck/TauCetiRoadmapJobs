@@ -1,0 +1,28 @@
+{
+ "review": {
+  "status": "accepted",
+  "reviewer": "independent-review-PRREVIEW-ConeComplexesAndSubdivisions~3",
+  "head": "b098b63520e3311280ee246b25556621543e7a0a",
+  "pr": 4702,
+  "folder": "ConeComplexesAndSubdivisions",
+  "date": "2026-12-08",
+  "findings": 0,
+  "blocking": 0,
+  "corrections": 1,
+  "format_notes": 1,
+  "notes": "incremental re-review of 7 changed lines since 23fc4cc: the new Check of 3.2 recomputed (x = (3,2), multiplicities 4 and 2 against mult 2, index formula on both sides); the Karu attribution of 11.2 read at printed p. 113 and section 2.2; previous C01-C03 repaired, N01 carried; title and description read against the head (suppliers resolved on main and at the open head of UnimodularTriangulationsAndKnudsenMumfordWaterman; one clause overstates, C01); automatic checks all pass, depcheck 0 problems, Suggested.lean elaborates with four sorry warnings only; none of the seeded sample falls in the changed passages.",
+  "text": "57c0636de932c674",
+  "carried": {
+   "from": "b098b63520e3311280ee246b25556621543e7a0a",
+   "head": "b098b63520e3311280ee246b25556621543e7a0a",
+   "findings": 1,
+   "lines": 0,
+   "folders": [],
+   "corrections": true
+  },
+  "rewrote": {
+   "from": "d63da1f7cc4c1f05",
+   "to": "57c0636de932c674"
+  }
+ }
+}
