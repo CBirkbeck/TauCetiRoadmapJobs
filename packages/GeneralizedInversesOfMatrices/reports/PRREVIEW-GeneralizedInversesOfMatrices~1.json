@@ -1,0 +1,16 @@
+{
+ "review": {
+  "status": "needs_changes",
+  "reviewer": "independent-review-PRREVIEW-GeneralizedInversesOfMatrices~1",
+  "head": "3a51f5d7b6df6061c72e82b470dc1c614a58dbf8",
+  "pr": 4679,
+  "folder": "GeneralizedInversesOfMatrices",
+  "date": "2026-12-08",
+  "findings": 1,
+  "blocking": 1,
+  "corrections": 3,
+  "format_notes": 3,
+  "notes": "Full review. One P2: the second Check of 5.1 prints 2x2 Moore-Penrose inverses as 2x1 columns. All 13 theorems recomputed in exact rational arithmetic (1.1, 1.2, 2.2, 2.3, Layer 4 on 200 to 1500 random instances each, 0 mismatches) and on degenerate cases; Checks of Layers 3 and 5 recomputed by hand. Suggested.lean elaborates with sorry as the only warning; one-tactic probe closed 0 of 13; signatures compared with the README. 31 Mathlib names and 14 Tau Ceti declarations opened at the pins (two names cited as Mathlib's are Tau Ceti's). 7 cross-roadmap citations resolved on main; dependency check 0 problems; automatic checks all passed. Source sample: none of the 13 sampled targets' locators could be checked, since neither Ben-Israel-Greville nor Penrose 1955 is readable from a legal place; listed under Not verifiable and flagged to the human reviewers.",
+  "text": "20218d9856b67efb"
+ }
+}
