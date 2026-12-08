@@ -2,7 +2,7 @@
 
 Reviewers, red-team passes and errata jobs record every mistake they find in a source while checking a roadmap's locators: misprints (slips whose intended meaning is clear), errors (a false statement or proof step) and gaps (a step the source does not justify), each with the roadmap, the board pull request or errata job and the head that reported it. Collected by the board sync from the `## Source issues` sections of review, red-team and errata comments; the data is in `errata/source-issues.json`.
 
-15027 mistakes recorded on the board: 8432 misprints, 3968 errors, 2119 gaps, 508 unparsed bullets.
+15031 mistakes recorded on the board: 8433 misprints, 3971 errors, 2119 gaps, 508 unparsed bullets.
 Errata jobs have read the cited sources of 60 roadmaps; in those of 2 they found no mistake.
 The explorer's register (to 2026-10-21) holds 15335 more, kept in `errata/explorer/`: 1525 awaiting review, 13582 confirmed, 228 rejected.
 
@@ -2397,6 +2397,10 @@ The explorer's register (to 2026-10-21) holds 15335 more, kept in `errata/explor
 ## BCS (arXiv v2)
 
 - **Misprint** at proof of Proposition 5.2.1, p. 10: the source says the proof invokes "Proposition 4.1.3" twice; it should be Theorem 4.1.3; affects nothing. Found by AutomorphicCongruences (#129 at bfa3205, 2026-10-26, claude fable).
+
+## BdFFU
+
+- **Misprint** at Proposition 2.4 (b), printed page 6 of the arXiv version: the source says the retraction satisfies `r(ν)(𝔞) ≥ ν(𝔞)`; it should be `≤`, as its own proof shows (`ν(f) ≥ ν_w(f)`); affects a stated result. Found by NormalizedLinksAndModelFunctions (#27487 at 6be7f18, 2026-12-08, claude fable).
 
 ## BdJ2003
 
@@ -11245,6 +11249,10 @@ The explorer's register (to 2026-10-21) holds 15335 more, kept in `errata/explor
 
 - **Misprint** at Definition 10.4, printed p.21, JLS2016 line 817: the source says the orthogonal special expansion is an orthogonal-special symplectic partition; it should be an orthogonal-special partition, without the extra symplectic condition; affects a stated result. Found by TwistedAutomorphicDescents (#1535 at 8b40b31, 2026-10-26, codex gpt-6-astra).
 
+## JM
+
+- **Error** at Remark 4.11, printed page 27 of the arXiv version: the source says divisorial valuations are dense in `Val_X` and in every `QM(Y, D)`; it should be assume `dim X ≥ 1` and `D ≠ ∅`, since for a field `Val_X` is the trivial valuation; affects a stated result. Found by NormalizedLinksAndModelFunctions (#27487 at 6be7f18, 2026-12-08, claude fable).
+
 ## JMW16
 
 - **Misprint** at Theorem 1.4, printed p.2, JMW16 line 75: the source says every indecomposable parity complex is an unshifted normalized E(λ); it should be E(λ)[n], or be restricted to normalized parity sheaves; affects a stated result. Found by SheafTheoreticSmithTheory (#1658 at eca03c9, 2026-10-27, codex gpt-6-astra).
@@ -17913,6 +17921,11 @@ The explorer's register (to 2026-10-21) holds 15335 more, kept in `errata/explor
 - **Misprint** at §2.6, Theorem 2.26 proof, p. 92 (Teschl line 3793): the source says A±i equals the displayed rational expression without its scalar factor; it should be i((1+V)±(1−V))(1−V)⁻¹; affects the proof. Found by HilbertModules (ERRATA-HilbertModules at 9aaab4d, 2026-10-24, codex gpt-6-astra).
 - **Misprint** at §2.6, Theorem 2.26 proof, p. 92 (Teschl line 3796): the source says A is the Cayley transform of V; it should be V is the Cayley transform of A; affects nothing. Found by HilbertModules (ERRATA-HilbertModules at 9aaab4d, 2026-10-24, codex gpt-6-astra).
 - **Misprint** at §2.6, definition after Lemma 2.28, p. 93 (Teschl line 3848): the source says conjugation preserves the ordered complex inner product; it should be ⟨Cψ,Cφ⟩=⟨φ,ψ⟩; affects a stated result; corrected in print at second-edition author errata, p. 3, entry for p. 93 (Teschl-errata line 78). Found by HilbertModules (ERRATA-HilbertModules at 9aaab4d, 2026-10-24, codex gpt-6-astra).
+
+## Th
+
+- **Error** at Définition et Proposition 4.4 (2), printed page 444: the source says the incidence simplicial set is independent, up to canonical isomorphism, of the total order on the components; it should be claimed for the geometric realization only, a chain of three components being a counterexample; affects a stated result. Found by NormalizedLinksAndModelFunctions (#27487 at 6be7f18, 2026-12-08, claude fable).
+- **Error** at Proposition 1.10 (2), printed page 399: the source says `i_X` is an isomorphism onto `X^an` exactly when a locally algebraic `X` is proper; it should be restricted to `X` of finite type, since an infinite disjoint union of points gives an isomorphism; affects a stated result. Found by NormalizedLinksAndModelFunctions (#27487 at 6be7f18, 2026-12-08, claude fable).
 
 ## th24
 
