@@ -564,7 +564,7 @@
       "title": "Saturated morphisms of fine saturated log schemes",
       "neededBy": ["4.3"],
       "detail": "Saturated morphisms (Illusie-Temkin X §3.6.1, after Tsuji) are not defined on main; CrystallineCohomology CR.5:log-algebra.2 has strict, exact, integral and Kummer morphisms. Only the comparison 4.3 uses them; the routes of the theorems use 0.3 instead.",
-      "needs": "Saturated homomorphisms and morphisms, stability under composition and fs base change, chart description, saturated implies integral, and saturated iff reduced fibres for integral log smooth morphisms.",
+      "needs": "Saturated homomorphisms and morphisms (stalkwise on characteristic monoids), saturated implies integral, and saturated iff reduced fibres for integral log smooth morphisms.",
       "supplier": "CrystallineCohomology",
       "section": "CR.5:log-algebra.2"
     }
