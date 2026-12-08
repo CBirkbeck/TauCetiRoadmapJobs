@@ -1,0 +1,53 @@
+schema = "tauceti-roadmap-sources/v1"
+roadmap = "MonoidalModelCategories"
+
+[[source]]
+id = "HKRS"
+authors = "Kathryn Hess, Magdalena Kedziorek, Emily Riehl, Brooke Shipley"
+title = "A necessary and sufficient condition for induced model structures"
+year = 2015
+venue = "J. Topology 10(2) June 2017 Pages 324-369; see also 13(1) March 2020 Pages 59-76 arXiv:1802.09889 for a correction"
+doi = "10.1112/topo.12011"
+arxiv = "1509.08154v2"
+locator_scheme = "theorem"
+locator = "Theorem 2.2.3"
+url = "https://arxiv.org/abs/1509.08154v2"
+fetched_from = "https://arxiv.org/pdf/1509.08154v2"
+fetched_at = "2026-12-08T17:58:24Z"
+sha256 = "e723bedff6831780981c9cf1e75ffbc25cd5d086060aefe925ea163cdeef0a20"
+licence_class = "open-repository"
+status = "certified"
+accessed = "2026-12-08"
+version_note = "arXiv v2"
+cited_for = ["4.2.4"]
+
+[[source]]
+id = "Hovey1998"
+authors = "Mark Hovey"
+title = "Monoidal model categories"
+year = 1998
+arxiv = "math/9803002v1"
+locator_scheme = "theorem"
+locator = "Definition 1.2"
+url = "https://arxiv.org/abs/math/9803002v1"
+fetched_from = "https://arxiv.org/pdf/math/9803002v1"
+fetched_at = "2026-12-08T17:58:30Z"
+sha256 = "0f0b2cb3ab4ac9da90706111bdd5bdc66ce563b26bcdf4811e615efe17f84ce0"
+licence_class = "open-repository"
+status = "certified"
+accessed = "2026-12-08"
+version_note = "arXiv v1"
+cited_for = ["2.1.1"]
+
+[[source]]
+id = "HTT"
+locator_scheme = "theorem"
+locator = "Remark A.3.1.9"
+url = "https://www.math.ias.edu/~lurie/papers/HTT.pdf"
+fetched_from = "https://www.math.ias.edu/~lurie/papers/HTT.pdf"
+fetched_at = "2026-12-08T17:58:55Z"
+sha256 = "58855f3a0ad6d9c470ded74a38938b9468927592e9ae1209bab6a068e67ede6e"
+licence_class = "author-page"
+status = "certified"
+accessed = "2026-12-08"
+cited_for = ["3.3.2"]
