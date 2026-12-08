@@ -599,7 +599,7 @@
      "id": "2.4",
      "kind": "theorem",
      "name": "derivative_transform",
-     "statement": "For an I-admissible centre J = (x_1^{a_1}, …) at p with a_1 integer, weights w_1 ≥ ⋯ ≥ w_k, ℓ = a_1w_1, c ≥ 1 and I·O = E_c^{ℓc}I'_c: D^j(I)·O ⊆ E_c^{(a_1−j)w_1c}·D^j(I'_c) for 0 ≤ j ≤ a_1; with C = C(I,a_1), C·O = E_c^{a_1!w_1c}C'_c and (I'_c)^{(a_1−1)!} ⊆ C'_c ⊆ C(I'_c, a_1); for k = 1 the strict transform of H = V(x_1) is empty, and for k ≥ 2 it is the blow-up of J̄_H^{1/(cc')} with c' = gcd(w_2..w_k), its exceptional divisor is E_c|_{H'_c}, and restrictions of weak transforms to H'_c are weak transforms on H; x_1 = u^{cw_1}x'_1 with x'_1 a unit on its chart and an equation of H'_c elsewhere.",
+     "statement": "For an I-admissible centre J = (x_1^{a_1}, …) at p with a_1 integer, weights w_1 ≥ ⋯ ≥ w_k, ℓ = a_1w_1, c ≥ 1 and I·O = E_c^{ℓc}I'_c: D^j(I)·O ⊆ E_c^{(a_1−j)w_1c}·D^j(I'_c) for 0 ≤ j ≤ a_1; with C = C(I,a_1), C·O = E_c^{a_1!w_1c}C'_c and (I'_c)^{(a_1−1)!} ⊆ C'_c ⊆ C(I'_c, a_1); for k = 1 the strict transform of H = V(x_1) is empty, and for k ≥ 2 it is the blow-up of J̄_H^{1/(cc')} with c' = gcd(w_2..w_k), its exceptional divisor is E_c|_{H'_c}, and restriction to H'_c turns K·O = E_c^m K' into K|_H·O_{H'_c} = (E_c|_{H'_c})^m K'|_{H'_c}, so K'|_{H'_c} is the weak transform of K|_H with exponent m/(cc') when m is a positive multiple of cc'; x_1 = u^{cw_1}x'_1 with x'_1 a unit on its chart and an equation of H'_c elsewhere.",
      "hypotheses": [
       "k a field of characteristic zero; Y a smooth k-scheme (smooth morphism of finite type to Spec k, quasi-compact)",
       "J an I-admissible centre at p, a_1 ∈ ℤ≥1",
@@ -629,6 +629,11 @@
        "name": "cusp_coefficient_transform",
        "kind": "computation",
        "statement": "Cusp: C·O = (u⁶y'², u⁷y', u⁶), C' = (1)."
+      },
+      {
+       "name": "cusp_hypersurface_exponent",
+       "kind": "computation",
+       "statement": "Cusp, c = 1, H = V(y), c' = 2, x = v²: C(I,2)|_H·O_{H'} = (v⁶) = E⁶·(1), the weak transform of (x³) with exponent 3 = 6/2, not 6 ((x⁶) is not (x³)-admissible)."
       }
      ]
     }
@@ -1082,7 +1087,7 @@
      "id": "6.1",
      "kind": "theorem",
      "name": "resolutionStep",
-     "statement": "For a DM pair (X, 𝒴) with X nonempty and nowhere dense, inv_{(X,𝒴)} = inv_{I_X}, J(X,𝒴) = J(I_X), F_1(X,𝒴) = (X_1, Bl_{J̄}𝒴) with X_1 the strict transform: the support of J̄ is the maximal locus of inv_{(X,𝒴)} on |X|; (X_1, 𝒴_1) is a DM pair and max inv(X_1,𝒴_1) < max inv(X,𝒴) when X_1 ≠ ∅; for smooth f : 𝒴' → 𝒴, inv_{(X',𝒴')} = inv_{(X,𝒴)} ∘ f and either f^{-1}J(X,𝒴) = 0 or J(X',𝒴') = f^{-1}J(X,𝒴) and F_1(X',𝒴') = F_1(X,𝒴) ×_𝒴 𝒴'.",
+     "statement": "For a DM pair (X, 𝒴) with X nonempty and nowhere dense, inv_{(X,𝒴)} = inv_{I_X}, J(X,𝒴) = J(I_X), F_1(X,𝒴) = (X_1, Bl_{J̄}𝒴) with X_1 the strict transform: the support of J̄ is the maximal locus of inv_{(X,𝒴)} on |X|; (X_1, 𝒴_1) is a DM pair and max inv(X_1,𝒴_1) < max inv(X,𝒴) when X_1 ≠ ∅; for smooth f : 𝒴' → 𝒴, inv_{(X',𝒴')} = inv_{(X,𝒴)} ∘ f and either f^{-1}J(X,𝒴) = 0 (in particular when X' = ∅) or J(X',𝒴') = f^{-1}J(X,𝒴) and F_1(X',𝒴') = F_1(X,𝒴) ×_𝒴 𝒴'.",
      "hypotheses": [
       "(X, 𝒴) a DM pair: 𝒴 quasi-compact Deligne-Mumford smooth over k, X a closed substack",
       "X nonempty and nowhere dense"
@@ -1125,10 +1130,10 @@
      "id": "6.2",
      "kind": "theorem",
      "name": "weightedEmbeddedResolution",
-     "statement": "The maximal sequence F(X,𝒴) of steps whose centres are nowhere dense in X_i is finite and X_n → X is proper and birational; if X is generically reduced and of constant codimension c then X_n is smooth over k with inv ≡ (1, …, 1) (c entries), F is compatible with smooth morphisms after removing empty blow-ups, and X_n → X is an isomorphism over the smooth locus of X.",
+     "statement": "The maximal sequence F(X,𝒴) of steps whose centres are nowhere dense in X_i is finite and X_n → X is proper and birational; if X is generically reduced and of constant codimension c then X_n is smooth over k with inv ≡ (1, …, 1) (c entries), F is compatible with smooth morphisms after removing empty blow-ups (F(∅, 𝒴') being the empty sequence), and X_n → X is an isomorphism over the smooth locus of X.",
      "hypotheses": [
       "(X, 𝒴) a DM pair with X nonempty and nowhere dense",
-      "for smoothness: X generically reduced and of constant codimension c"
+      "for smoothness: X generically reduced and of constant codimension c, tested on one étale atlas U → 𝒴, equivalently on every étale U → 𝒴 from a scheme"
      ],
      "locator": {
       "source": "abramovich-temkin-wlodarczyk2024",
@@ -1205,7 +1210,7 @@
      "id": "6.4",
      "kind": "construction",
      "name": "nonEmbeddedResolution",
-     "statement": "For a reduced pure-dimensional Deligne-Mumford stack X of finite type over k, the Rees algebras R(X_i ⊂ 𝒴_i) = R_{J̄}·O_{X_i} computed on local embeddings in which X is nowhere dense are independent of the embedding, compatible with smooth morphisms and glue, giving weighted blow-ups X_{i+1} = Bl_{R_i}X_i and F_ner(X) = X_n smooth over k, with F_ner(X) → X proper, birational and generically representable, and F_ner(X') = F_ner(X) ×_X X' for smooth X' → X.",
+     "statement": "For a reduced pure-dimensional Deligne-Mumford stack X of finite type over k, the Rees algebras R(X_i ⊂ 𝒴_i) = R_{J̄}·O_{X_i} computed on local embeddings in which X is nowhere dense are independent of the embedding, compatible with smooth morphisms and glue, giving weighted blow-ups X_{i+1} = Bl_{R_i}X_i and F_ner(X) = X_n smooth over k, with F_ner(X) → X proper, birational and generically representable, and F_ner(X') = F_ner(X) ×_X X' for smooth X' → X with X' a pure-dimensional Deligne-Mumford stack of finite type over k.",
      "hypotheses": [
       "X a reduced pure-dimensional Deligne-Mumford stack of finite type over k"
      ],
@@ -1235,6 +1240,11 @@
        "name": "pure_dimension_needed",
        "kind": "non-example",
        "statement": "Plane with a cuspidal curve: reduced, not pure-dimensional; resolve the disjoint union of components instead (ATW Remark 8.1.2)."
+      },
+      {
+       "name": "non_pure_source",
+       "kind": "non-example",
+       "statement": "Spec k ⊔ 𝔸¹ → Spec k is smooth with a source that is not pure-dimensional, outside the domain of F_ner."
       }
      ]
     },
@@ -1242,7 +1252,7 @@
      "id": "6.5",
      "kind": "theorem",
      "name": "stabilisers_coarseSpaces",
-     "statement": "Define abelian quotient singularities (étale locally V/G with V smooth affine and G finite abelian). For a reduced centre J̄ on a smooth Deligne-Mumford stack 𝒴 and c ≥ 1, the automorphism group of a point of Bl_{J̄^{1/c}}𝒴 embeds in that of its image times 𝔾_m; if 𝒴 = Y is a scheme, the stacks of P(Y, I) and F(X, Y) and their closed substacks have finite diagonalizable abelian stabilisers, 𝒴_n has a coarse moduli space with abelian quotient singularities, and so does X_n when X is generically reduced of constant codimension.",
+     "statement": "Define abelian quotient singularities of an algebraic space of finite type over k (étale locally, by schemes, V/G with V smooth affine and G finite abelian). For a reduced centre J̄ on a smooth Deligne-Mumford stack 𝒴 and c ≥ 1, the automorphism group of a point of Bl_{J̄^{1/c}}𝒴 embeds in that of its image times 𝔾_m; if 𝒴 = Y is a scheme, the stacks of P(Y, I) and F(X, Y) and their closed substacks have finite diagonalizable abelian stabilisers, 𝒴_n has finite inertia and a coarse moduli space, an algebraic space, with abelian quotient singularities (by the local structure over affine opens of Y, where 𝒴_n is separated), and so does X_n when X is generically reduced of constant codimension.",
      "hypotheses": [
       "𝒴 a Deligne-Mumford stack smooth of finite type over k",
       "for the last items, 𝒴 = Y a scheme"
@@ -1255,10 +1265,15 @@
       "target:5.3",
       "target:6.2",
       "roadmap:WeightedBlowUps §1.5",
+      "roadmap:WeightedBlowUps §4.7",
       "roadmap:WeightedBlowUps §6.1",
       "roadmap:WeightedBlowUps §6.3",
       "roadmap:StackPointsAndResidualGerbes §0.2",
       "roadmap:StackPointsAndResidualGerbes §1.3",
+      "roadmap:SchemeAndStackFoundations §1.3",
+      "roadmap:SchemeAndStackFoundations §1.7",
+      "roadmap:SchemeAndStackFoundations §1.8",
+      "roadmap:SchemeAndStackFoundations §1.20",
       "roadmap:SchemeAndStackFoundations §1.23",
       "gap:ssf-dm-local-structure"
      ],
@@ -1266,7 +1281,7 @@
       {
        "name": "abelianQuotientSingularity",
        "role": "definition",
-       "statement": "A point of a k-scheme of finite type with an étale neighbourhood isomorphic to one of a point of V/G, V smooth affine, G finite abelian."
+       "statement": "A point m of an algebraic space M of finite type over k such that some scheme M' with a point over m has étale morphisms to M and to V/G, the coarse space of [V/G], V smooth affine over k, G finite abelian."
       }
      ],
      "tests": [
@@ -1289,6 +1304,11 @@
        "name": "stack_base",
        "kind": "non-example",
        "statement": "[𝔸²/S_3] with the ideal of a non-zero orbit: the origin keeps the non-abelian stabiliser S_3."
+      },
+      {
+       "name": "doubled_origin",
+       "kind": "degenerate",
+       "statement": "Plane with doubled origin, I = (y² − x³): 𝒴_1 is not separated; over each affine plane it is the (3,2) weighted blow-up, and its coarse space is two copies glued along 𝔸² ∖ {0}, with two 1/3(1,1) and two A_1 points."
       }
      ]
     }
@@ -1406,7 +1426,7 @@
     "6.5"
    ],
    "detail": "SchemeAndStackFoundations §1.23's tame_local_structure gives étale-local quotients [Spec A/G] with G linearly reductive, not identified with the stabiliser; abelian quotient singularities of coarse spaces need G to be the stabiliser of a geometric point.",
-   "needs": "A separated Deligne-Mumford stack of finite type over a field of characteristic zero with finite inertia is, étale locally on its coarse space, [V/G_x] with V affine (smooth when the stack is) and G_x the stabiliser of a geometric point.",
+   "needs": "A separated Deligne-Mumford stack of finite type over a field of characteristic zero with finite inertia is, étale locally on its coarse space (an algebraic space), [V/G_x] with V affine (smooth when the stack is) and G_x the stabiliser of a geometric point, the coarse space of the chart V/G_x being étale over it.",
    "supplier": "SchemeAndStackFoundations",
    "section": "§1.23"
   }

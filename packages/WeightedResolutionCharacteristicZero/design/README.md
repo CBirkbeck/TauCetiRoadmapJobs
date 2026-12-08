@@ -30,8 +30,9 @@ The headline theorems are these.
   after finitely many steps with a strict transform `X_n` smooth over `k`; `X_n → X` is proper,
   birational and an isomorphism over the smooth locus of `X`, and the construction commutes with smooth
   morphisms. Every reduced pure-dimensional Deligne–Mumford stack of finite type over `k` thereby has
-  a proper birational resolution by a smooth stack, functorial for smooth morphisms; over a scheme the
-  stabilisers are abelian and the coarse spaces have abelian quotient singularities.
+  a proper birational resolution by a smooth stack, functorial for smooth morphisms between such
+  stacks; when the ambient space is a scheme the stabilisers are abelian and the coarse spaces, which
+  are algebraic spaces, have abelian quotient singularities.
 
 WeightedBlowUps supplies the weighted blow-ups of Rees algebras over schemes and stacks, valuative
 `ℚ`-ideals, centres, their reductions and the root stacks along exceptional divisors.
@@ -368,7 +369,8 @@ Then `κ(p̃) = κ(p)`, `φ` and `φ′` induce isomorphisms of completions, and
 they define sends `x′₁ ↦ x₁`, fixes the `x_i` and the `y_j`, hence preserves the unique `K₀`-coefficient
 field of 1.1, on which it is the identity because it induces the identity of `κ(p)`: it is the
 automorphism above. The conclusions hold at `p̃` by faithful flatness of completion, hence near `p̃` (for
-`h`, it suffices to take finitely many generators of the `k`-algebra `𝒪(U)`, `U` affine). At a closed point
+all `j` at once because `G(I, a)` is generated in degrees at most `a` (1.4), so that finitely many `G_j`
+suffice; for `h`, it suffices to take finitely many generators of the `k`-algebra `𝒪(U)`, `U` affine). At a closed point
 `r = n_p` and there are no `y_j`: that is the setting of Kollár's proof (95), which takes a full coordinate
 system and a residue field finite over `k`, and of Abramovich–Temkin–Włodarczyk, Theorem 4.3.1. The étale
 gluing of ResolutionOfSingularitiesCharacteristicZero §4.1 for its homogenized ideal is the same
@@ -553,9 +555,10 @@ book, Theorem 3.67, whose ordinary-blow-up form is Kollár, Seattle lecture, The
   WeightedBlowUps §6.3 `H′_c` is the weighted blow-up of `H` along `x₂, …, x_k` with weights
   `c(w₂, …, w_k)`, that is, the blow-up of `J̄_H^{1/(cc′)}` for the reduced centre `J̄_H` of
   `J_H = (x₂^{a₂}, …, x_k^{a_k})|_H` and `c′ = gcd(w₂, …, w_k)` (Abramovich–Temkin–Włodarczyk, Lemma 3.4.1;
-  Quek, Lemma 4.6 (ii)); its exceptional divisor is
-  `E_c|_{H′_c}`, and for an ideal `K` on `Y` with `K·𝒪_{Y′_c} = E_c^m·K′`, the restriction `K′|_{H′_c}` is the
-  weak transform of `K|_H` with exponent `m`;
+  Quek, Lemma 4.6 (ii)); its exceptional divisor is `E_c|_{H′_c}`, and for an ideal `K` on `Y` with
+  `K·𝒪_{Y′_c} = E_c^m·K′`, the restriction satisfies `K|_H·𝒪_{H′_c} = (E_c|_{H′_c})^m·K′|_{H′_c}`, so that, when
+  `m` is a positive multiple of `cc′`, `K′|_{H′_c}` is the weak transform of `K|_H` with exponent `m/(cc′)` in the
+  sense of 2.3 (for `J̄_H` and the integer `cc′`);
 - *charts:* on the chart where `x′₁` is invertible `x₁ = u^{cw₁}·x′₁` with `x′₁` a unit, and on the other charts
   `x₁ = u^{cw₁}x′₁` with `x′₁` an equation of `H′_c` (WeightedBlowUps §6.1).
 
@@ -565,6 +568,10 @@ book, Theorem 3.67, whose ordinary-blow-up form is Kollár, Seattle lecture, The
 - The cusp, `j = 1`: on the `x`-chart `D(I)·𝒪 = (u³y′, u⁴) = u³·(y′, u) ⊆ E^{(2−1)·3}·D(y′² − 1) = E³·(1)`.
 - The cusp: `C·𝒪 = (u⁶y′², u⁷y′, u⁶)` on the `x`-chart, so `C′ = (1)`, consistent with
   `(I′)^{1!} ⊆ C′ ⊆ C(I′, 2)`.
+- The exponent on the hypersurface is divided by `cc′`: for the cusp with `c = 1`, `x₁ = y`, `H = 𝔸¹_x`,
+  `J̄_H = (x)` and `c′ = 2`, `H′ = [Spec k[v]/μ₂]` with `x = v²`; `K = C(I, 2) = (y², x²y, x³)` has `m = 6` and
+  `K|_H·𝒪_{H′} = (v⁶) = E⁶·(1)`, the weak transform of `(x³)` with exponent `3 = 6/2`. Exponent `6` would
+  need `J̄_H^6 = (x⁶)` to be `(x³)`-admissible, which it is not.
 
 ### Examples
 
@@ -826,7 +833,10 @@ strict transform `H′_c` of `H = V(x₁)`, where `x′₁^{a₁!} ∈ C′_c`, 
                    < (a₁!, inv_p(C|_H)) = inv_p(C),
 
 the strict inequality being the induction hypothesis for `I[2] = C|_H` on `H`, whose centre at `p` is
-`J_H^{(a₁−1)!}`, blown up through `H′_c → H` with weak transform `C′_c|_{H′_c}` (2.4, the hypersurface of `x₁`).
+`J_H^{(a₁−1)!}`, blown up through `H′_c → H` with weak transform `C′_c|_{H′_c}` (2.4, the hypersurface of `x₁`):
+the local form on `H` with `cc′` in place of `c`, the exponent `a₁!w₁c/(cc′) = b₂w₂/c′` (as `a₁w₁ = a₂w₂` and
+`b₂ = a₂(a₁ − 1)!`) being the integer with `J_H^{(a₁−1)!} = J̄_H^{b₂w₂/c′}`, `J̄_H` having the weights `w_i/c′`
+(on the cusp `3·2/2 = 3`).
 For the global form, pass to an étale atlas (4.2; WeightedBlowUps §6.5 for base change of the blow-up): over
 points outside the support of `J(I)`, `I′ = I` and the invariant is below the maximum; over a point `p` of the
 support `J(I) = J_p(I)` near `p` (4.1) and the local form applies. Smoothness and finite type of `𝒴′_c`:
@@ -917,8 +927,10 @@ transform of `X` (WeightedBlowUps §4.4 over a scheme; over a stack, gap wbu-sta
   5.1;
 - for a smooth `f : 𝒴′ → 𝒴` with `X′ = X ×_𝒴 𝒴′`: `inv_{(X′,𝒴′)} = inv_{(X,𝒴)} ∘ f`, and either `f⁻¹J(X, 𝒴) = 0` or
   `J(X′, 𝒴′) = f⁻¹J(X, 𝒴)` and `F₁(X′, 𝒴′) = F₁(X, 𝒴) ×_𝒴 𝒴′` (strict transforms commute with flat base change,
-  WeightedBlowUps §4.4). Abramovich–Temkin–Włodarczyk, Theorem 1.2.2 (3), prints the last base change over `Y₁`;
-  it is the base change along `𝒴′ → 𝒴`.
+  WeightedBlowUps §4.4). `X′` is nowhere dense in `𝒴′`, `f` being open, and it is empty exactly when `f(𝒴′)` misses
+  `|X|`; then the first case holds, as the support of `J(X, 𝒴)` lies in `|X|`, and `F₁(X′, 𝒴′)` is not needed.
+  Abramovich–Temkin–Włodarczyk, Theorem 1.2.2 (3), prints the last base change over `Y₁`; it is the base change
+  along `𝒴′ → 𝒴`.
 
 *Needs:* 4.2, 5.1, 5.2, 3.5; WeightedBlowUps §§4.4, 4.7; gap wbu-stack-strict-transform;
 StackPointsAndResidualGerbes §0.4; SchemeAndStackFoundations §1.20.
@@ -936,18 +948,23 @@ StackPointsAndResidualGerbes §0.4; SchemeAndStackFoundations §1.20.
 
 For a DM pair `(X, 𝒴)` with `X` nonempty and nowhere dense, let `F(X, 𝒴) : (X_n, 𝒴_n) → ⋯ → (X₀, 𝒴₀) = (X, 𝒴)` be
 the maximal sequence of steps `(X_{i+1}, 𝒴_{i+1}) = F₁(X_i, 𝒴_i)` whose centres are nowhere dense in `X_i`. Call `X`
-*generically reduced* when `X_U` is generically reduced for one, equivalently every, étale `U → 𝒴` from a scheme
-with `X_U = X ×_𝒴 U` (a smooth-local property: StackPointsAndResidualGerbes §0.1's framework), and *of constant
-codimension `c`* in `𝒴` when `dim 𝒪_{U,q} − dim 𝒪_{X_U,q} = c` at every point `q` of `X_U`, for one, equivalently
-every, such `U` (étale morphisms preserve these local dimensions). Prove (Abramovich–Temkin–Włodarczyk, Corollary
-1.2.3 and Remark 1.2.4, and the paragraph after the proof of Theorem 1.2.2 in §6.3):
+*generically reduced* when `X_U = X ×_𝒴 U` is generically reduced for one étale surjective `U → 𝒴` from a scheme
+(an étale atlas), equivalently for every étale `U → 𝒴` from a scheme (a smooth-local property:
+StackPointsAndResidualGerbes §0.1's framework), and *of constant codimension `c`* in `𝒴` when
+`dim 𝒪_{U,q} − dim 𝒪_{X_U,q} = c` at every point `q` of `X_U`, for one étale atlas `U`, equivalently for every étale
+`U → 𝒴` from a scheme (étale morphisms preserve these local dimensions). Surjectivity matters: for `U = ∅`, or
+`U = 𝒴 ∖ X`, `X_U` is empty and satisfies both conditions for every `X` and `c`. Prove
+(Abramovich–Temkin–Włodarczyk, Corollary 1.2.3 and Remark 1.2.4, and the paragraph after the proof of Theorem 1.2.2
+in §6.3):
 
 - `F(X, 𝒴)` is finite, and `X_n → X` is proper and birational: an isomorphism over a dense open substack of `X`
   whose preimage is dense (gap ssf-birational-stack-morphisms for the notion on stacks);
 - if `X` is generically reduced and of constant codimension `c`, then `X_n` is smooth over `k` and
   `inv_{(X_n,𝒴_n)} = (1, …, 1)` (`c` entries) everywhere;
 - under the same hypotheses, for a smooth `f : 𝒴′ → 𝒴` with `X′ = X ×_𝒴 𝒴′`, `F(X′, 𝒴′)` is obtained from
-  `F(X, 𝒴) ×_𝒴 𝒴′` by removing the empty blow-ups, so `(X′_{n′}, 𝒴′_{n′}) = (X_n, 𝒴_n) ×_𝒴 𝒴′`;
+  `F(X, 𝒴) ×_𝒴 𝒴′` by removing the empty blow-ups, so `(X′_{n′}, 𝒴′_{n′}) = (X_n, 𝒴_n) ×_𝒴 𝒴′`; here `F(∅, 𝒴′)` is
+  the empty sequence, which is the case when `f(𝒴′)` misses `|X|`: every step then pulls back to an empty blow-up
+  and `(X_n, 𝒴_n) ×_𝒴 𝒴′ = (∅, 𝒴′)`;
 - under the same hypotheses, `X_n → X` is an isomorphism over the smooth locus of `X`.
 
 Route: finiteness from 6.1 and the well-ordering of `Γ̄_n` (0.2). Smoothness: the sequence stops at a centre
@@ -1002,15 +1019,20 @@ For a DM pair `(X, 𝒴)` as in 6.2, the strict transform `X₁` is the weighted
 finite type over `k` (dimension: VirtualFundamentalClass §0.2). Prove (Abramovich–Temkin–Włodarczyk, Theorem 8.1.1
 and §8.1; Kollár, Seattle lecture, Proposition 37, Lemmas 39 and 41):
 
-- *independence of the embedding:* for a nonempty affine scheme `X` of finite type over `k` and two closed
-  embeddings `X ⊆ 𝔸^m_k`, `X ⊆ 𝔸^{m′}_k` in which `X` is nowhere dense, as 6.1–6.2 require (composing an embedding
-  with `𝔸^m ⊂ 𝔸^{m+1}` gives one), the sequences of Rees algebras `R(X_i ⊂ 𝒴_i)` on the strict transforms `X_i`,
-  and the `X_i`, agree. Route: the two embeddings into `𝔸^{m+m′}` through the coordinate subspaces are equivalent
-  under an automorphism of `𝔸^{m+m′}` (Kollár, Lemma 39); the inclusion `𝔸^m ⊂ 𝔸^{m+m′}` is a chain of smooth
+- *independence of the embedding:* for a nonempty reduced pure-dimensional affine scheme `X` of finite type over
+  `k` and two closed embeddings `X ⊆ 𝔸^m_k`, `X ⊆ 𝔸^{m′}_k` in which `X` is nowhere dense, as 6.1–6.2 require
+  (composing an embedding with `𝔸^m ⊂ 𝔸^{m+1}` gives one), so that `X` is generically reduced and of constant
+  codimension in each, the sequences of Rees algebras `R(X_i ⊂ 𝒴_i)` on the strict transforms `X_i`, and the `X_i`,
+  agree. Route: the two embeddings into `𝔸^{m+m′}` through the coordinate subspaces are equivalent under an
+  automorphism of `𝔸^{m+m′}` (Kollár, Lemma 39); the inclusion `𝔸^m ⊂ 𝔸^{m+m′}` is a chain of smooth
   hypersurfaces (6.3); and `F` commutes with isomorphisms (6.2);
-- *smooth morphisms:* for a smooth `X′ → X` of affine schemes of finite type over `k` the sequences correspond after
-  removing empty steps. Route: étale locally an embedding of `X` lifts to a smooth morphism of ambient affine spaces
-  whose pullback is `X′` (Kollár, Lemma 41), and 6.2;
+- *smooth morphisms:* for a smooth `X′ → X` of nonempty reduced pure-dimensional affine schemes of finite type over
+  `k` the sequences correspond after removing empty steps. Route: near each point of `X′`, an embedding `X ⊆ 𝔸^m`
+  lifts to a smooth morphism `A′ → 𝔸^m` from a smooth hypersurface `A′` of an open subset of `𝔸^{m+d+1}`, `d` the
+  relative dimension, whose pullback of `X` is an open neighbourhood of the point in `X′` (Kollár, Lemma 41); 6.2
+  for `A′ → 𝔸^m` compares the two sequences, and 6.3 with 6.2 for open immersions passes from `A′` to an embedding
+  of a smaller neighbourhood in an affine space (a principal open `D(g)` of `𝔸^N` is the smooth hypersurface
+  `{gt = 1}` of `𝔸^{N+1}`);
 - *gluing:* for `X` as above the Rees algebras `R_i` on `X_i` computed on an étale atlas by affine schemes, each
   embedded in an affine space as a nowhere dense closed subscheme, descend to `X_i` (WeightedBlowUps §3.5), the
   steps on the atlas and on its fibre square corresponding without empty steps since the projections are étale
@@ -1018,7 +1040,8 @@ and §8.1; Kollár, Seattle lecture, Proposition 37, Lemmas 39 and 41):
   `X_{i+1} = Bl_{R_i}X_i` (WeightedBlowUps §4.7), and `F_ner(X) = X_n`;
 - `F_ner(X)` is smooth over `k`, and `F_ner(X) → X` is proper, birational, generically representable (it is an
   isomorphism over the smooth locus of `X`, which is dense, `X` being reduced) (gap ssf-birational-stack-morphisms),
-  and `F_ner(X′) = F_ner(X) ×_X X′` for every smooth `X′ → X`.
+  and `F_ner(X′) = F_ner(X) ×_X X′` for every smooth `X′ → X` from a pure-dimensional Deligne–Mumford stack `X′` of
+  finite type over `k` (reduced, as `X` is), for instance one of constant relative dimension over `X`.
 
 *Needs:* 6.2, 6.3; WeightedBlowUps §§3.1, 3.5, 4.4, 4.7; VirtualFundamentalClass §0.2; SchemeAndStackFoundations
 §1.20; gap ssf-birational-stack-morphisms.
@@ -1028,13 +1051,17 @@ and §8.1; Kollár, Seattle lecture, Proposition 37, Lemmas 39 and 41):
 - Pure dimension is needed for the embedded hypotheses: the plane and cuspidal curve of 6.2, Checks, are reduced but
   not pure-dimensional, and the embedded process stops before resolving the curve; applying `F_ner` to the disjoint
   union of the irreducible components resolves each (Abramovich–Temkin–Włodarczyk, Remark 8.1.2).
+- A smooth morphism to a pure-dimensional stack need not have a pure-dimensional source: `Spec k ⊔ 𝔸¹ → Spec k` is
+  smooth, of relative dimensions `0` and `1`, and its source is not in the domain of `F_ner`.
 
 ### 6.5 Stabilisers and coarse spaces
 
-Call a scheme `M` of finite type over `k` an *abelian quotient singularity* at a point when the point has an étale
-neighbourhood isomorphic to an étale neighbourhood of a point of `V/G`, the coarse space of `[V/G]`
-(SchemeAndStackFoundations §1.23, `finite_quotient_coarse`), for a smooth affine `k`-scheme `V` with an action of a
-finite abelian group `G`; `M` *has abelian quotient singularities* when this holds at every point. Prove
+Call an algebraic space `M` of finite type over `k` (SchemeAndStackFoundations §§1.3–1.8) an *abelian quotient
+singularity* at a point `m ∈ |M|` (§1.7) when there are a scheme `M′`, a point `m′` of `M′` over `m` and étale
+morphisms `M′ → M` and `M′ → V/G` (§1.8), where `V/G` is the coarse space of `[V/G]` (§1.23,
+`finite_quotient_coarse`) for a smooth affine `k`-scheme `V` with an action of a finite abelian group `G`; `M` *has
+abelian quotient singularities* when this holds at every point. For a scheme `M` the étale morphism `M′ → M` is an
+étale neighbourhood of schemes. Prove
 (Abramovich–Temkin–Włodarczyk, §8.2, given there with a sketch, and Remark 1.2.4):
 
 - for a reduced centre `J̄` on a Deligne–Mumford stack `𝒴` smooth and of finite type over `k`, `c ≥ 1`, and a point `y′`
@@ -1045,13 +1072,20 @@ finite abelian group `G`; `M` *has abelian quotient singularities* when this hol
 - if `𝒴 = Y` is a scheme, the stacks `𝒴_i` of `P(Y, I)` (5.3) and of `F(X, Y)` (6.2) have finite stabilisers embedded in
   `𝔾_m^i`, hence diagonalizable and abelian, and so do their closed substacks `X_i` (a closed immersion induces
   isomorphisms of automorphism groups, StackPointsAndResidualGerbes §§0.2, 1.3);
-- if `𝒴 = Y` is a scheme, `𝒴_n` has finite inertia and a coarse moduli space (SchemeAndStackFoundations §1.23,
-  `keel_mori`), which has abelian quotient singularities, and so has the coarse space of `X_n` when `X` is
-  generically reduced of constant codimension (gap ssf-dm-local-structure); for one step the coarse space is the
-  classical weighted blow-up (WeightedBlowUps §6.3).
+- if `𝒴 = Y` is a scheme, `𝒴_n` has finite inertia: as `Y` has trivial inertia, the inertia of `𝒴_n` is the
+  relative inertia of the proper morphism `𝒴_n → Y` (WeightedBlowUps §4.7), a base change of its proper diagonal,
+  hence proper and, `𝒴_n` being Deligne–Mumford, quasi-finite, so finite (SchemeAndStackFoundations §1.20). So `𝒴_n`
+  has a coarse moduli space `𝒴_n → M`, an algebraic space over `Y` (§1.23, `keel_mori`), and `M` has abelian
+  quotient singularities; so has the coarse space of `X_n` when `X` is generically reduced of constant codimension
+  (gap ssf-dm-local-structure). Route: formation of the coarse space commutes with flat base change (`keel_mori`),
+  so over an affine open `Y° ⊆ Y` the coarse space of `𝒴_n ×_Y Y°` is `M ×_Y Y°`; there `𝒴_n ×_Y Y°` is separated,
+  being proper over `Y°`, and the local structure of the gap writes it étale locally on `M ×_Y Y°` as `[V/G_x]`
+  with `V` smooth affine and `G_x` a finite subgroup of a torus (second item), and the coarse space `V/G_x` of the
+  chart is the required scheme `M′`, étale over `M`; the same holds for `X_n`, smooth (6.2) and closed in `𝒴_n`. For one step
+  the coarse space is the classical weighted blow-up, a scheme (WeightedBlowUps §6.3).
 
-*Needs:* 5.3, 6.2; WeightedBlowUps §§1.5, 6.1, 6.3; StackPointsAndResidualGerbes §§0.2, 1.3;
-SchemeAndStackFoundations §1.23; gap ssf-dm-local-structure.
+*Needs:* 5.3, 6.2; WeightedBlowUps §§1.5, 4.7, 6.1, 6.3; StackPointsAndResidualGerbes §§0.2, 1.3;
+SchemeAndStackFoundations §§1.3–1.8, 1.20, 1.23; gap ssf-dm-local-structure.
 
 **Checks.**
 - The weighted blow-up of `𝔸²` with weights `(1, 2)` has one point with stabiliser `μ₂`, and its coarse space one `A₁`
@@ -1063,6 +1097,10 @@ SchemeAndStackFoundations §1.23; gap ssf-dm-local-structure.
 - The scheme hypothesis is needed: for `𝒴 = [𝔸²/S₃]`, with `S₃` acting through its two-dimensional reflection
   representation, and `I` the ideal of the orbit of a point other than the origin, every centre avoids the origin,
   whose stabiliser `S₃` survives in `𝒴_n` and is not abelian.
+- A non-separated ambient scheme: for `Y` the plane with a doubled origin and `I = (y² − x³)`, which has a cusp at
+  both origins, `𝒴₁` is proper over `Y` and not separated, so the local structure applies only over each of the two
+  affine planes, where `𝒴₁` is the weighted blow-up with weights `(3, 2)` above; the coarse space of `𝒴₁` is two copies
+  of its coarse space glued along `𝔸² ∖ {0}`, not separated, with two points of type `1/3(1, 1)` and two `A₁` points.
 
 ### Examples
 
@@ -1072,7 +1110,7 @@ SchemeAndStackFoundations §1.23; gap ssf-dm-local-structure.
 
 ### Dependencies
 
-Layers 3–5; WeightedBlowUps §§1.5, 3.1, 3.5, 4.1, 4.4, 4.7, 6.1, 6.3; SchemeAndStackFoundations §§1.20, 1.23;
+Layers 3–5; WeightedBlowUps §§1.5, 3.1, 3.5, 4.1, 4.4, 4.7, 6.1, 6.3; SchemeAndStackFoundations §§1.3–1.8, 1.20, 1.23;
 StackPointsAndResidualGerbes §§0.1, 0.2, 0.4, 1.3; VirtualFundamentalClass §0.2; gaps wbu-stack-strict-transform,
 ssf-birational-stack-morphisms, ssf-dm-local-structure. Within the layer 6.1 → 6.2 → 6.3 → 6.4, with 6.5 after 6.2.
 
@@ -1114,11 +1152,11 @@ Stated elsewhere and used above:
   divisor, coarse spaces of one weighted blow-up, centres, reduced centres, the unit centre, admissibility as a
   definition, preimages of centres, centres on Deligne–Mumford stacks and their blow-ups: WeightedBlowUps §§1.5, 3.1,
   3.5, 4.1, 4.4, 4.7, 5.1, 5.2, 5.4, 6.1–6.3, 6.5.
-- Algebraic and Deligne–Mumford stacks, `Stacks.points`, smooth and finite-type morphisms, presentations, root
-  stacks, quasi-coherent modules on stacks, coarse moduli spaces and the Keel–Mori theorem: SchemeAndStackFoundations
-  §§1.19–1.23. Reduced and regular stacks, monomorphisms, closed substacks and their ideals, reduced induced substacks
-  and automorphism groups of points: StackPointsAndResidualGerbes §§0.1–0.5, 1.3. Dimension and pure dimension of
-  stacks: VirtualFundamentalClass §0.2.
+- Algebraic spaces, their points and étale morphisms, algebraic and Deligne–Mumford stacks, `Stacks.points`, inertia,
+  smooth and finite-type morphisms, presentations, root stacks, quasi-coherent modules on stacks, coarse moduli spaces
+  and the Keel–Mori theorem: SchemeAndStackFoundations §§1.3–1.8, 1.19–1.23. Reduced and regular stacks,
+  monomorphisms, closed substacks and their ideals, reduced induced substacks and automorphism groups of points:
+  StackPointsAndResidualGerbes §§0.1–0.5, 1.3. Dimension and pure dimension of stacks: VirtualFundamentalClass §0.2.
 - Regular local rings, Kähler differentials, derivations, power series and their partial derivatives,
   semicontinuity and well-founded sets are Mathlib's; smooth schemes have regular local rings, étale coordinates,
   coefficient fields and the Cohen surjection, and completions of Noetherian local rings are faithfully flat, in Tau
@@ -1192,9 +1230,11 @@ with normal crossings, for the comparison of 5.3, Checks).
 
 ### From TauCetiRoadmap.SchemeAndStackFoundations
 
-§1.19 (`IsDeligneMumford`), §1.20 (`SmoothLocal`, finite type, `Stacks.points` with `Stacks.points.atlasOpenSurjective`,
-`IsProperStack`, `stack_presentation`), §1.21 (`rootStack`), §1.22 (`Stacks.QCoh`), §1.23 (`IsCoarseModuliSpace`,
-`keel_mori`, `finite_quotient_coarse`).
+§§1.3–1.8 (the algebraic-space predicate, points of algebraic spaces, étale morphisms and étale-local properties),
+for 6.5; §1.19 (`IsDeligneMumford`), §1.20 (`SmoothLocal`, finite type, `Stacks.points` with
+`Stacks.points.atlasOpenSurjective`, `IsProperStack`, `stack_presentation`, `inertia`, `relativeInertia`,
+`IsSeparatedStack`), §1.21 (`rootStack`), §1.22 (`Stacks.QCoh`), §1.23 (`IsCoarseModuliSpace`, `keel_mori` with the
+compatibility of coarse spaces with flat base change, `finite_quotient_coarse`).
 
 - What SchemeAndStackFoundations must provide (gap:ssf-birational-stack-morphisms): dense open substacks of an
   algebraic stack, and the notions of a birational morphism (an isomorphism over dense open substacks of source and
@@ -1202,10 +1242,11 @@ with normal crossings, for the comparison of 5.3, Checks).
   of the target), with stability under smooth base change. Needed by 6.2 and 6.4. Section: §1.20 (properties of
   morphisms of stacks).
 - What SchemeAndStackFoundations must provide (gap:ssf-dm-local-structure): a separated Deligne–Mumford stack of finite
-  type over a field of characteristic zero, with finite inertia and coarse space `M`, is étale locally on `M` of the
-  form `[V/G_x]`, with `V` affine and `G_x` the (finite constant) stabiliser of a geometric point `x`, the coarse space
-  being `V/G_x`; for a smooth stack `V` is smooth. Needed by 6.5. Section: §1.23 (beside `tame_local_structure`, whose
-  group is linearly reductive but not identified with the stabiliser).
+  type over a field of characteristic zero, with finite inertia and coarse space `M` (an algebraic space), is étale
+  locally on `M` of the form `[V/G_x]`, with `V` affine and `G_x` the (finite constant) stabiliser of a geometric
+  point `x`, the coarse space of the chart being the scheme `V/G_x`, étale over `M`; for a smooth stack `V` is smooth.
+  Needed by 6.5, over the affine opens of the ambient scheme, where the stacks of 6.5 are separated. Section: §1.23
+  (beside `tame_local_structure`, whose group is linearly reductive but not identified with the stabiliser).
 
 ### From TauCetiRoadmap.StackPointsAndResidualGerbes
 
