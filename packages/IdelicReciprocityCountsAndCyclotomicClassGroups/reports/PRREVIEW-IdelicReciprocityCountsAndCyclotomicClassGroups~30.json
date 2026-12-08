@@ -1,0 +1,16 @@
+{
+ "review": {
+  "status": "accepted",
+  "reviewer": "independent-review-PRREVIEW-IdelicReciprocityCountsAndCyclotomicClassGroups~30",
+  "head": "97abea898547528d673255603679c722c57ed178",
+  "pr": 4656,
+  "folder": "ShortGRH/IdelicReciprocityCountsAndCyclotomicClassGroups",
+  "date": "2026-12-08",
+  "findings": 0,
+  "blocking": 0,
+  "corrections": 1,
+  "format_notes": 1,
+  "notes": "review of the change against main: 2 changed lines since 0898baf. Checked: the changed citation (PadicPeriodRings §7.3 defines the crystalline predicate at this head; it was in §4.3 at the merge base) and the affected sentences of the Layer 5 introduction and 5.1 (CrystallineRepresentationsAndKisinModules §3.1 (a) resolves); 5.2 (a) recomputed on the trivial lattice including l = 2; none of the fifteen sampled targets lies in the changed line; record against main kept (11 layers, no heading or declaration changed); dependency check 0 problems; automatic checks all passed; Suggested.lean elaborates with no error or warning and declares nothing. Previous review had no finding; its format note on untouched text is partly repaired and carried. One small correction (the description does not name #4629, which also changes this README) and one format note, none blocking. The human reviewers' decision on PadicPeriodRings numbering was applied.",
+  "text": "1fb4d63abd775aba"
+ }
+}
