@@ -16,3 +16,21 @@ licence_class = "open-repository"
 status = "certified"
 accessed = "2026-11-15"
 cited_for = ["PD.5"]
+
+[[source]]
+id = "Bhatt12"
+authors = "Bhargav Bhatt"
+title = "p-adic derived de Rham cohomology"
+year = 2012
+arxiv = "1204.6560v1"
+locator_scheme = "theorem"
+locator = "Remark 9.17"
+url = "https://arxiv.org/abs/1204.6560v1"
+fetched_from = "https://arxiv.org/pdf/1204.6560v1"
+fetched_at = "2026-12-08T01:08:42Z"
+sha256 = "e5ca4056c89eaed462a12038c29d5c3b0a7e06d02d18a7db6dfdf1cfe9f4f00f"
+licence_class = "open-repository"
+status = "certified"
+accessed = "2026-12-08"
+version_note = "arXiv v1"
+cited_for = ["5.14"]
