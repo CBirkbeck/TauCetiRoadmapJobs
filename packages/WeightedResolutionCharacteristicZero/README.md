@@ -61,7 +61,8 @@ its suggested route use, so that a target proved by another route is not held be
 section. Mathlib and Tau Ceti have neither algebraic stacks nor the Zariski–Riemann spaces on which
 centres live as global objects. The acceptance test `Suggested.lean` states the well-ordering of the
 values of the invariant (0.2) and, read in the local rings of a smooth `k`-scheme, unique admissibility
-(3.4), smooth invariance (3.2), and the semicontinuity and finiteness of the invariant (3.3); the
+with the support of the centre near the point (3.4), smooth invariance (3.2), and the semicontinuity and
+finiteness of the invariant (3.3); the
 maximal admissible centre, the drop of the invariant, principalization and resolution are specified in
 this README only.
 
@@ -222,9 +223,10 @@ regular system of parameters of the regular local ring `𝒪_{Y,p}` (Mathlib `Is
   acts on coefficients and so does not enlarge the set of monomials of a power series. Route: the
   nonzero polynomials in the `y_j` are units of `𝒪_{Y,p}`, so `K₀ = k(y_{r+1}, …, y_{n_p})` is a subfield over
   which `κ(p)` is finite separable; Tau Ceti `TauCeti.residueFieldSection` gives the unique
-  `K₀`-coefficient field, which the `∂_i`, `i ≤ r`, kill because they kill `K₀`; Tau Ceti
-  `TauCeti.exists_surjective_mvPowerSeries_of_span_eq_maximalIdeal` gives a surjection
-  `κ(p)[[X]] → 𝒪̂_{Y,p}`, injective because both rings are regular local of dimension `r`.
+  `K₀`-coefficient field `s`, which the `∂_i`, `i ≤ r`, kill because they kill `K₀`; Tau Ceti
+  `MvPowerSeries.exists_surjective_ringHom_of_isAdicComplete`, applied to `s` and the `x_i`, gives a
+  surjection `κ(p)[[X]] → 𝒪̂_{Y,p}` that is `s` on constants and sends `X_i` to `x_i`, injective because both
+  rings are regular local of dimension `r`.
 
 An element of `𝔪_p` is part of a regular system of parameters exactly when its order at `p` is one,
 that is, when its class in the cotangent space `𝔪_p/𝔪_p²` is nonzero; a nonzero `x ∈ 𝔪_p` has a regular
@@ -234,7 +236,7 @@ At closed points the three items above are ResolutionOfSingularitiesCharacterist
 the closed points. *Needs:* Mathlib `IsRegularLocalRing`, `KaehlerDifferential`, `Derivation`,
 `Algebra.FormallySmooth`, `MvPowerSeries.pderiv`; Tau Ceti
 `TauCeti.AlgebraicGeometry.isRegularLocalRing_stalk_of_smooth`, `TauCeti.formallySmooth_of_perfectField`,
-`TauCeti.residueFieldSection`, `TauCeti.exists_surjective_mvPowerSeries_of_span_eq_maximalIdeal`,
+`TauCeti.residueFieldSection`, `MvPowerSeries.exists_surjective_ringHom_of_isAdicComplete`,
 `TauCeti.IsRegularLocalRing.quotient_span_singleton`, `AlgebraicGeometry.Smooth.exists_etale_affineSpace`;
 ResolutionOfSingularitiesCharacteristicZero §1.1.
 
@@ -279,8 +281,9 @@ StackPointsAndResidualGerbes §0.4; SchemeAndStackFoundations §1.22; Mathlib `D
 `MvPowerSeries.pderiv`, `UpperSemicontinuous`; Tau Ceti `AlgebraicGeometry.Smooth.exists_etale_affineSpace`.
 
 **Checks.**
-- Over `ℚ`, `D((x³)) = (x²)`, `D²((x³)) = (x)`, `D³((x³)) = (1)`, as in ResolutionOfSingularitiesCharacteristicZero
-  §2.15, Checks; over `𝔽₃` the derivative ideal of `(x³)` is `(x³)` and the order does not drop.
+- Over `ℚ`, `D((x³)) = (x²)` (as in ResolutionOfSingularitiesCharacteristicZero §2.15, Checks, which also has the
+  `𝔽₃` case), `D²((x³)) = (x)`, `D³((x³)) = (1)`; over `𝔽₃` the derivative ideal of `(x³)` is `(x³)` and the order
+  does not drop.
 - At a point that is not closed: on `𝔸²_k`, at the generic point `p` of `V(x)`, `I = (x²y)` has
   `ord_p(I) = 2` (`y` is a unit at `p`) and `D(I) = (x²y, xy, x²)` has `ord_p = 1`.
 - Restriction is only an inclusion: `I = (xy + y³)` on `𝔸²` with `H = V(x)` has `D_H(I|_H) = (y²)` while
@@ -608,7 +611,7 @@ book, Theorem 3.67, whose ordinary-blow-up form is Kollár, Seattle lecture, The
 - *charts:* on the chart where `x′₁` is invertible `x₁ = u^{cw₁}·x′₁` with `x′₁` a unit, and on the other charts
   `x₁ = u^{cw₁}x′₁` with `x′₁` an equation of `H′_c` (WeightedBlowUps §6.1).
 
-*Needs:* 2.3; 1.2, 1.4; WeightedBlowUps §§6.1, 6.2, 6.3.
+*Needs:* 2.2, 2.3; 1.2, 1.4; WeightedBlowUps §§6.1, 6.2, 6.3.
 
 **Checks.**
 - The cusp, `j = 1`: on the `x`-chart `D(I)·𝒪 = (u³y′, u⁴) = u³·(y′, u) ⊆ E^{(2−1)·3}·D(y′² − 1) = E³·(1)`.
@@ -626,7 +629,7 @@ book, Theorem 3.67, whose ordinary-blow-up form is Kollár, Seattle lecture, The
 ### Dependencies
 
 WeightedBlowUps §§4.1, 4.4, 5.1, 5.2, 5.3, 6.1, 6.2, 6.3, 6.5; StackPointsAndResidualGerbes §0.4; Layer 1; Tau
-Ceti `AdicCompletion.faithfullyFlat_of_isLocalRing`. Within the layer 2.1 → 2.2, 2.3 → 2.4.
+Ceti `AdicCompletion.faithfullyFlat_of_isLocalRing`. Within the layer 2.1 → 2.2, 2.3 → 2.4, with 2.4 also after 2.2.
 
 ## Layer 3: the invariant and the centre of an ideal at a point
 
@@ -658,7 +661,7 @@ Temkin, §6.4.18). Prove:
   Definition 6.2). Route: if `I[2]_p = 0`, then `C_{a!} = 0` and so every `C_j = 0` (1.6, third item, in the
   domain `κ(p)[[x₂, …, x_r]]`), whence `Î ⊆ Ĝ_a = (x₁^a)`, and `ord_p(I) = a` gives equality.
 
-*Needs:* 1.1, 1.3, 1.4, 1.6; 0.2; WeightedBlowUps §§6.2, 6.5.
+*Needs:* 1.1, 1.3, 1.4, 1.6; 0.2; 2.1; WeightedBlowUps §§6.2, 6.5.
 
 **Checks.**
 - The cusp `(y² − x³)` at the origin: `b₁ = 2`, `x₁ = y`, `I[2] = (x³)`, `b₂ = 3`, `a₂ = 3/1! = 3`; `inv = (2, 3)`
@@ -685,7 +688,7 @@ homogeneity (1.5) to `(I, b₁)`, which identifies `C(I, b₁)` and `V(x₁)`, `
 `I[2]` with the ideal built from `x′₁`, and conclude with the induction hypothesis for étale morphisms; for
 smooth `g`, maximal contact sequences, orders and coefficient ideals pull back (1.2, 1.3, 1.4).
 In the local rings, with 3.4, the second statement is `exists_admissible_le_stalkMap_iff` (3.4, *In the
-local ring*). *Needs:* 3.1; 1.2–1.5.
+local ring*); 3.4 enters only that reading, not the statement or the route above. *Needs:* 3.1; 1.2–1.5.
 
 **Checks.**
 - The cusp with the maximal contact element `y + x²` instead of `y`: substituting `y = −x²` in
@@ -699,7 +702,8 @@ Prove that `inv_I` is upper semicontinuous for the invariant order: for every `�
 `upperSemicontinuous_iff_isClosed_preimage`; and that, when `Y` is quasi-compact, `inv_I : Y → Γ̄_n` takes
 finitely many values and each level set is constructible (Abramovich–Temkin–Włodarczyk, Theorem 5.1.3 (2);
 Quek, Lemma 6.3 (ii)). In the local rings, with 3.4, these are `isClosed_setOf_exists_admissible_le` and
-`finite_setOf_maximal_admissible_inv` (3.4, *In the local ring*). Route, by induction on the length of
+`finite_setOf_maximal_admissible_inv` (3.4, *In the local ring*); 3.4 enters only that reading, not the
+statement or the route here. Route, by induction on the length of
 `α`: `{inv ≥ ()}` is the union of the components where `I = 0`; for `α₁ ≤ 0`, `{inv ≥ α} = Y`, since every
 value other than `()` is `(0)` or begins with an integer `≥ 1`, and `(0)` is at least every sequence whose first
 entry is `0`, being a prefix of it; for `α₁ > 0` not an integer, `{inv ≥ α} = V(D^{⌈α₁⌉−1}(I))`; for
@@ -750,8 +754,14 @@ say: for a nonzero proper ideal `I` of `𝒪_{Y,p}` there is a `CentrePresentati
 presentation admissible for `I`; its invariant lies in `Γ_k`, `k` its length, by 3.1; and every admissible
 presentation with the same invariant has the same monomial ideals for all rational `q`
 (`exists_maximal_admissible_centre`). Every ideal of `𝒪_{Y,p}` is the stalk of a coherent ideal on a
-neighbourhood of `p`, so this is the statement for coherent ideals, at every point, closed or not. With 3.2
-and 3.3 it gives three further statements of `Suggested.lean`:
+neighbourhood of `p`, so this is the statement for coherent ideals, at every point, closed or not. The fourth
+item, without its last clause on the points of `V(J) ∩ U`, is read on a neighbourhood: for an ideal sheaf `I`
+on `Y` whose stalk at `p` is neither zero nor the unit ideal, there are an open `U ∋ p` and an admissible
+presentation at `p` by germs of sections `x₁, …, x_k` over `U` such that at every `q ∈ U` every presentation
+admissible for `I_q` has invariant at most that of the presentation at `p`, and one with equal invariant
+exists exactly when all `x_i` vanish at `q` (`exists_maximal_admissible_centre_nhds`); at `q = p` this
+identifies the presentation with `J_p(I)`.
+With 3.2 and 3.3 the first three items give three further statements of `Suggested.lean`:
 
 - for a smooth `g : Y′ → Y` of smooth `k`-schemes, `p′ ∈ Y′`, an ideal `I` of `𝒪_{Y,g(p′)}` and an invariant
   `α`, some centre at `p′` admissible for `I·𝒪_{Y′,p′}` has invariant at least `α` exactly when some centre
@@ -867,7 +877,7 @@ Remark 5.1.4, Definition 2.4.3 and Theorem 6.1.1 (3); Quek, Corollary 6.13):
 The compatibility uses 4.1 for the étale morphisms `U′ → U` over `𝒴`: if `max inv(I·𝒪_{U′})` equals `max inv(I)`
 so does `max inv(I·𝒪_U)` and `g⁻¹J(I·𝒪_U) = J(I·𝒪_{U′})`, and otherwise both sides are `0`. The converse of
 Abramovich–Temkin–Włodarczyk, Lemma 2.4.4 (their Remark 2.4.5, stated without proof) is not asserted.
-*Needs:* 4.1, 3.3; SchemeAndStackFoundations §§1.19, 1.20; StackPointsAndResidualGerbes §0.4;
+*Needs:* 4.1, 3.2, 3.3; SchemeAndStackFoundations §§1.19, 1.20; StackPointsAndResidualGerbes §0.4;
 VirtualFundamentalClass §0.2; WeightedBlowUps §6.5.
 
 **Checks.**
@@ -982,8 +992,13 @@ lies in `V(I_i)`, being `I_i`-admissible; functoriality is that of `P₁` (5.2).
 - `(x^a)` on `𝔸¹`: one step, the identity, with `I₁ = 𝒪`; `I = 𝒪_𝒴`: no step.
 - Principalization here is not principalization with normal crossings in the sense of
   ResolutionOfSingularitiesCharacteristicZero §5.1: for `x²yz + yz⁴` in `𝔸³`, `max inv = (4, 4, 4)` with reduced
-  centre `(x, y, z)`, and on the `z`-chart the next reduced centre `(y₃, x₃² + z)` is tangent to the exceptional
-  divisor `z = 0` (Abramovich–Temkin–Włodarczyk, §8.3).
+  centre `(x, y, z)`, the ordinary blow-up of the origin. On its `z`-chart (`x = x₃z`, `y = y₃z`) the weak transform
+  is `y₃(x₃² + z)`, of maximal invariant `(2, 2)` there, along the curve `y₃ = x₃² + z = 0`; the first centre of the
+  sequence that meets this chart is therefore `(y₃, x₃² + z)` reduced (functoriality, last item, for the open
+  chart), and it is tangent to the exceptional divisor `z = 0` (Abramovich–Temkin–Włodarczyk, §8.3). It is not the
+  second centre of the sequence: on the `y`-chart (`x = x₂y`, `z = z₂y`) the weak transform `z₂(x₂² + yz₂³)` has
+  order `3` along `x₂ = z₂ = 0`, the strict transform of the `y`-axis, which misses the `z`-chart, and the weak
+  transform has order at most `2` elsewhere.
 
 ### Examples
 
@@ -1018,7 +1033,7 @@ transform of `X` (WeightedBlowUps §4.4 over a scheme; over a stack, gap wbu-sta
   Abramovich–Temkin–Włodarczyk, Theorem 1.2.2 (3), prints the last base change over `Y₁`; it is the base change
   along `𝒴′ → 𝒴`.
 
-*Needs:* 4.2, 5.1, 5.2, 3.5; WeightedBlowUps §§4.4, 4.7; gap wbu-stack-strict-transform;
+*Needs:* 4.2, 5.1, 5.2, 3.1, 3.5; 0.2; WeightedBlowUps §§4.4, 4.7; gap wbu-stack-strict-transform;
 StackPointsAndResidualGerbes §0.4; SchemeAndStackFoundations §1.20.
 
 **Checks.**
@@ -1026,9 +1041,11 @@ StackPointsAndResidualGerbes §0.4; SchemeAndStackFoundations §1.20.
   charts, smooth, with `max inv(X₁, 𝒴₁) = (1)`.
 - A pair with a component of `𝒴` inside `X` (Abramovich–Temkin–Włodarczyk, Theorem 1.2.2, allows it): there
   `I_X = 0` and the invariant is `()`, the largest value, attained exactly on those components, which are open
-  and closed in `𝒴`. The step deletes them and changes nothing else: over them it blows up the zero Rees algebra,
-  that of the empty family of invariant `()` (2.1), whose blow-up is empty (WeightedBlowUps §4.1), and elsewhere
-  the centre is the unit centre, with blow-up the identity. So `(X₁, 𝒴₁)` is `(X, 𝒴)` with those components
+  and closed in `𝒴`. The definition of `F₁` above, made for `X` nowhere dense, extends to such pairs by taking as
+  centre the zero Rees algebra over those components and the unit centre elsewhere, as 4.2 does where the maximum
+  is not attained. The step then deletes them and changes nothing else: over them it blows up the zero Rees
+  algebra, that of the empty family of invariant `()` (2.1), whose blow-up is empty (WeightedBlowUps §4.1), and
+  elsewhere the centre is the unit centre, with blow-up the identity. So `(X₁, 𝒴₁)` is `(X, 𝒴)` with those components
   removed; `X₁` contains no component of `𝒴₁`, so it is nowhere dense when nonempty, and the following steps
   are those of the statement above.
 - For `X = V(x²) ⊂ 𝔸²`, `F₁` blows up the Cartier centre `(x)` (the identity) and `X₁ = ∅`: the strict transform is
@@ -1036,8 +1053,9 @@ StackPointsAndResidualGerbes §0.4; SchemeAndStackFoundations §1.20.
 
 ### 6.2 Weighted embedded resolution
 
-For a DM pair `(X, 𝒴)` with `X` nonempty and nowhere dense, let `F(X, 𝒴) : (X_n, 𝒴_n) → ⋯ → (X₀, 𝒴₀) = (X, 𝒴)` be
-the maximal sequence of steps `(X_{i+1}, 𝒴_{i+1}) = F₁(X_i, 𝒴_i)` whose centres are nowhere dense in `X_i`. Call `X`
+For a DM pair `(X, 𝒴)` with `X` nonempty and nowhere dense, start from `(X₀, 𝒴₀) = (X, 𝒴)` and put
+`(X_{i+1}, 𝒴_{i+1}) = F₁(X_i, 𝒴_i)` for as long as the support of `J̄(X_i, 𝒴_i)` is nowhere dense in `X_i`; the
+resulting tower `(X_n, 𝒴_n) → ⋯ → (X₀, 𝒴₀)`, of length `n`, is `F(X, 𝒴)`. Call `X`
 *generically reduced* when `X_U = X ×_𝒴 U` is generically reduced for one étale surjective `U → 𝒴` from a scheme
 (an étale atlas), equivalently for every étale `U → 𝒴` from a scheme (a smooth-local property:
 StackPointsAndResidualGerbes §0.1's framework), and *of constant codimension `c`* in `𝒴` when
@@ -1216,7 +1234,7 @@ SchemeAndStackFoundations §§1.3–1.8, 1.20, 1.23; gap ssf-dm-local-structure.
 
 ### Dependencies
 
-Layers 3–5; WeightedBlowUps §§1.5, 3.1, 3.5, 4.1, 4.4, 4.7, 6.1, 6.3; SchemeAndStackFoundations §§1.3–1.8, 1.19, 1.20,
+Layers 0 and 2–5; WeightedBlowUps §§1.5, 3.1, 3.5, 4.1, 4.4, 4.7, 6.1, 6.3; SchemeAndStackFoundations §§1.3–1.8, 1.19, 1.20,
 1.23; StackPointsAndResidualGerbes §§0.1, 0.2, 0.4, 1.3; VirtualFundamentalClass §0.2; gaps wbu-stack-strict-transform,
 ssf-birational-stack-morphisms, ssf-dm-local-structure. Within the layer 6.1 → 6.2 → 6.3 → 6.4, with 6.5 after 6.2.
 
@@ -1307,9 +1325,10 @@ Not in this roadmap, named by locator only:
   a field for instance, are regular local rings.
 - `AlgebraicGeometry.Smooth.exists_etale_affineSpace`: étale coordinates near every point of a smooth morphism.
 - `TauCeti.formallySmooth_of_perfectField`: field extensions of a perfect field are formally smooth.
-- `TauCeti.residueFieldSection` and `TauCeti.exists_surjective_mvPowerSeries_of_span_eq_maximalIdeal`: the coefficient
-  field of a complete local ring whose residue field is formally smooth over the base, and the surjection from a power
-  series ring sending the variables to generators of the maximal ideal.
+- `TauCeti.residueFieldSection` and `MvPowerSeries.exists_surjective_ringHom_of_isAdicComplete`: the coefficient
+  field of a complete local ring whose residue field is formally smooth over the base, and, for a prescribed ring map
+  `s` onto the residue classes of an `I`-adically complete ring and a finite family generating `I`, a surjection from
+  the power series ring that is `s` on constants and sends the variables to that family.
 - `AdicCompletion.faithfullyFlat_of_isLocalRing`: the completion of a Noetherian local ring is faithfully flat.
 - `TauCeti.IsRegularLocalRing.quotient_span_singleton` and `TauCeti.IsRegularLocalRing.quotient_span_singleton_iff`:
   for `x` in the maximal ideal `𝔪` of a regular local ring, `R/(x)` is regular when `x ∉ 𝔪²`, and for `x ≠ 0` only
@@ -1384,9 +1403,10 @@ induced substacks), §1.3 (the automorphism group algebraic space of a point).
   Theory* 18 (2024), no. 8, 1557–1587, doi:10.2140/ant.2024.18.1557 (journal numbering; the arXiv numbering differs).
 - M. H. Quek, « Logarithmic resolution via weighted toroidal blow-ups », *Algebraic Geometry* 9 (2022), no. 3, 311–363,
   doi:10.14231/AG-2022-010 (published numbering; arXiv:2005.05939 writes the same numbers in parentheses).
-- J. Kollár, « Resolution of singularities – Seattle lecture », arXiv:math/0508332v3 (cited in its own numbering; the
-  book *Lectures on resolution of singularities*, Ann. of Math. Stud. 166, numbers the same statements 3.67, 3.92 and
-  3.99).
+- J. Kollár, « Resolution of singularities – Seattle lecture », arXiv:math/0508332v3 (cited in its own numbering;
+  Abramovich–Temkin–Włodarczyk cite the book *Lectures on resolution of singularities*, Ann. of Math. Stud. 166,
+  Theorem 3.67, Theorem 3.92 and Proposition 3.99, for the statements that are Theorem 76, Theorem 92 and
+  Proposition 99 of the lecture).
 - J. Włodarczyk, « Simple Hironaka resolution in characteristic zero », *J. Amer. Math. Soc.* 18 (2005), 779–822,
   doi:10.1090/S0894-0347-05-00493-5 (cited in the numbering of arXiv:math/0401401v1).
 - D. Abramovich, M. Temkin, J. Włodarczyk, « Principalization of ideals on toroidal orbifolds », *J. Eur. Math. Soc.*

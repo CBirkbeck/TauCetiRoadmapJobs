@@ -16,7 +16,8 @@ Stated here:
 * unique admissibility at an arbitrary point of a smooth `k`-scheme, `k` of characteristic zero
   (README §3.4): among the centres at the point admissible for a nonzero proper ideal of the local
   ring there is one of largest invariant, its invariant lies in `Γ_k`, and every admissible centre
-  with that invariant is the same centre;
+  with that invariant is the same centre; and, for an ideal sheaf, near the point the invariant is
+  at most its value there, with equality exactly on the support of that centre;
 * upper semicontinuity of the invariant, and finiteness of its values on a quasi-compact smooth
   `k`-scheme (README §3.3);
 * invariance of the invariant under smooth morphisms (README §3.2).
@@ -37,8 +38,8 @@ Not statable at the pins:
   need strict transforms over stacks and birational, generically representable morphisms of
   stacks (README, supplier gaps on WeightedBlowUps §4.7 and SchemeAndStackFoundations §1.20);
 * the abelian stabilisers of the output over a scheme and the abelian quotient singularities of
-  its coarse space (README §6.5): they need automorphism groups of points of stacks, coarse moduli
-  spaces and algebraic spaces, none of which is at the pins.
+  its coarse space (README §6.5): they need stacks, automorphism groups of their points and coarse
+  moduli spaces, none of which is at the pins.
 -/
 
 open AlgebraicGeometry IsLocalRing
@@ -152,6 +153,30 @@ theorem exists_maximal_admissible_centre {k : Type u} [Field k] [CharZero k] {Y 
         c'.invariant ≤ c.invariant) ∧
       ∀ c' : CentrePresentation (Y.presheaf.stalk p), I ≤ c'.ideal 1 →
         c'.invariant = c.invariant → ∀ q, c'.ideal q = c.ideal q := by
+  sorry
+
+/-- **The support of the centre near the point** (README §3.4, fourth item;
+Abramovich–Temkin–Włodarczyk, Theorem 5.3.1 (4) and Theorem 1.2.5 (1)). Let `k` be a field of
+characteristic zero, `Y` a smooth `k`-scheme, `I` an ideal sheaf on `Y` and `p ∈ Y` a point at which
+the stalk `I_p` is neither zero nor the unit ideal. There are an open neighbourhood `U` of `p` and a
+centre at `p` admissible for `I_p`, presented by the germs at `p` of sections `x₁, …, x_k` of `𝒪_Y`
+over `U` with exponents `a₁ ≤ ⋯ ≤ a_k`, such that at every point `q ∈ U` every centre admissible for
+`I_q` has invariant at most `(a₁, …, a_k)`, and some centre admissible for `I_q` has invariant
+`(a₁, …, a_k)` exactly when every `x_i` vanishes at `q`. At `q = p` this makes `(a₁, …, a_k)` the
+invariant `inv_I(p)`, so the centre is `J_p(I)`: on `U`, `inv_I ≤ inv_I(p)`, and the locus where
+`inv_I = inv_I(p)` is the support `V(x₁, …, x_k)` of `J_p(I)`. -/
+theorem exists_maximal_admissible_centre_nhds {k : Type u} [Field k] [CharZero k]
+    {Y : Scheme.{u}} (f : Y ⟶ Spec (.of k)) [Smooth f] (I : Y.IdealSheafData) (p : Y)
+    (hI : stalkIdeal I p ≠ ⊥) (hI' : stalkIdeal I p ≠ ⊤) :
+    ∃ (U : Y.Opens) (hp : p ∈ U) (c : CentrePresentation (Y.presheaf.stalk p))
+      (x : Fin c.length → Γ(Y, U)),
+      (∀ i, (Y.presheaf.germ U p hp).hom (x i) = c.x i) ∧ stalkIdeal I p ≤ c.ideal 1 ∧
+      ∀ q (hq : q ∈ U),
+        (∀ c' : CentrePresentation (Y.presheaf.stalk q), stalkIdeal I q ≤ c'.ideal 1 →
+          c'.invariant ≤ c.invariant) ∧
+        ((∃ c' : CentrePresentation (Y.presheaf.stalk q), stalkIdeal I q ≤ c'.ideal 1 ∧
+            c'.invariant = c.invariant) ↔
+          ∀ i, (Y.presheaf.germ U q hq).hom (x i) ∈ maximalIdeal (Y.presheaf.stalk q)) := by
   sorry
 
 /-- **Smooth invariance of the invariant** (README §3.2; Abramovich–Temkin–Włodarczyk, Theorem 5.1.3
