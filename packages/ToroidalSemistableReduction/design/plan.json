@@ -18,7 +18,7 @@
           "name": "integral_iff_forall_ray",
           "statement": "For a homomorphism theta : N^r -> P into a fine saturated monoid, with t_i = theta(e_i): theta is integral iff every primitive ray generator v of Hom(P, R>=0) is positive on at most one t_i iff the dual cone map sends every face of Hom(P, R>=0) onto a face of R^r_{>=0}. If P is sharp and no t_i is 0, theta is then injective and Z[N^r] -> Z[P] is flat.",
           "hypotheses": ["P fine and saturated", "theta : N^r -> P a monoid homomorphism"],
-          "locator": {"source": "abramovich-karu2000", "where": "Lemma 4.1 and Remark 4.2 (toric form); own route through Kato's criterion as stated in CrystallineCohomology CR.5:log-algebra.2"},
+          "locator": {"source": "abramovich-karu2000", "where": "Lemma 4.1 and Remark 4.2 (the cone conditions (ii), (iii), for equidimensionality of toroidal morphisms); the equivalence with integrality is own route through Kato's criterion as stated in CrystallineCohomology CR.5:log-algebra.2"},
           "prerequisites": ["roadmap:CrystallineCohomology CR.5:log-algebra.1", "roadmap:CrystallineCohomology CR.5:log-algebra.2", "roadmap:ToroidalEmbeddings §0.1"],
           "api": [
             {"name": "integral_of_forall_ray", "role": "direction (ii) => (i)", "statement": "If every primitive ray generator is positive on at most one t_i, Kato's criterion holds with b = b1 - theta(a2) after cancelling the common part of a1, a2."},
@@ -111,7 +111,7 @@
           "statement": "If every cell of Sigma is regular and l takes the value 0 or 1 on every primitive ray generator, then for every m >= 1 some subdivision projective over Sigma makes (Sigma', N^(m)) -> (R>=0, mZ) semistable.",
           "hypotheses": ["Sigma regular", "l in {0,1} on primitive generators"],
           "locator": {"source": "saito2004", "where": "Lemma 2.3 (3), citing KKMS Chapter III, Example 2.3"},
-          "prerequisites": ["target:1.2", "roadmap:ConeComplexesAndSubdivisions §2.4", "roadmap:ConeComplexesAndSubdivisions §9.3", "gap:canonical-refinement-without-intersection"],
+          "prerequisites": ["target:1.2", "roadmap:ConeComplexesAndSubdivisions §2.4", "roadmap:ConeComplexesAndSubdivisions §9.1", "roadmap:ConeComplexesAndSubdivisions §9.3", "roadmap:ConeComplexesAndSubdivisions §10.1", "gap:canonical-refinement-without-intersection"],
           "api": [],
           "tests": [
             {"name": "running_witness_m2", "kind": "computation", "statement": "m = 2: the canonical refinement adds (1,1); <(2,0),(1,1)> and <(1,1),(0,2)> have determinant -1 in the basis (1,1), (1,-1) of N^(2)."},
@@ -157,7 +157,7 @@
           "statement": "If f : Sigma_X -> Sigma_B is vertical of relative dimension at most 3, a finite sequence of operations (regular projective subdivision of the base with the induced subdivision; (m_rho)-sublattice of a regular base with the induced alteration; projective subdivision of Sigma_X mapping cells onto cells) makes f semistable; equivalently projective subdivisions followed by a lattice alteration do.",
           "hypotheses": ["f vertical", "max over cells of dim sigma - dim f(sigma) <= 3"],
           "locator": {"source": "karu2000", "where": "Theorem 1.6 and Conjecture 1.5 (printed pp. 113-114), proof §§2-5"},
-          "prerequisites": ["target:1.1", "target:1.2", "target:2.1", "target:2.2", "roadmap:ConeComplexesAndSubdivisions §2.1", "roadmap:ConeComplexesAndSubdivisions §2.3", "roadmap:ConeComplexesAndSubdivisions §2.4", "roadmap:ConeComplexesAndSubdivisions §3.1", "roadmap:ConeComplexesAndSubdivisions §3.3", "roadmap:ConeComplexesAndSubdivisions §4.3", "roadmap:ConeComplexesAndSubdivisions §5.1", "roadmap:ConeComplexesAndSubdivisions §8.1"],
+          "prerequisites": ["target:1.1", "target:1.2", "target:2.1", "target:2.2", "roadmap:ConeComplexesAndSubdivisions §1.1", "roadmap:ConeComplexesAndSubdivisions §2.1", "roadmap:ConeComplexesAndSubdivisions §2.3", "roadmap:ConeComplexesAndSubdivisions §2.4", "roadmap:ConeComplexesAndSubdivisions §3.1", "roadmap:ConeComplexesAndSubdivisions §3.3", "roadmap:ConeComplexesAndSubdivisions §4.3", "roadmap:ConeComplexesAndSubdivisions §5.1", "roadmap:ConeComplexesAndSubdivisions §8.1"],
           "api": [],
           "tests": [
             {"name": "relDim2", "kind": "computation", "statement": "AK §8.2 cone: W(sigma) \\ 0 = {w}, w = 1/2 sum e_i, maps to the barycentre (1,1); after the star subdivision of the base at (1,1), the induced subdivision and the star subdivision at w, the facets with four rays (e.g. c = 0, rays e1, e2, e1+e4, e2+e4) give five-ray cones; a triangulation without new rays (diagonals) gives twelve cones of determinant 1/2 with primitive generators mapping to (1,0), (0,1), (1,1): semistable."},
@@ -247,7 +247,7 @@
           "name": "weaklySemistable_iff_coneComplex",
           "statement": "For a toroidal morphism f with B regular: U_X = f^{-1}(U_B) iff Sigma_f is vertical; f integral iff Sigma_f maps every cell onto a cell; for integral f, geometric fibres reduced iff the lattice of every cell maps onto the lattice of its image; hence f weakly semistable (semistable, vertical) iff Sigma_f is.",
           "hypotheses": ["f toroidal", "B regular"],
-          "locator": {"source": "abramovich-karu2000", "where": "Lemma 4.1, Lemma 5.2, proof of Proposition 4.4"},
+          "locator": {"source": "abramovich-karu2000", "where": "Lemma 4.1 (equidimensionality), Lemma 5.2 (reduced fibres of equidimensional morphisms), proof of Proposition 4.4; the integrality form is own route through 0.1, compared with equidimensionality in 4.3"},
           "prerequisites": ["target:0.1", "target:0.2", "target:1.1", "target:4.1", "roadmap:ToroidalEmbeddings §3.3", "roadmap:ToroidalEmbeddings §3.5", "roadmap:ToroidalEmbeddings §6.1", "roadmap:ToroidalEmbeddings §7.1", "roadmap:AdicCoefficientsAndComparisonsPartII §4.5"],
           "api": [],
           "tests": [
@@ -274,7 +274,7 @@
           "name": "semistable_coordinate_form",
           "statement": "For a vertical semistable toroidal morphism of toroidal schemes of finite type over a field of characteristic 0, at every x with b = f(x) there are a regular system of parameters t_1..t_m of O_{B,b} (t_1..t_s cutting out the boundary) and part x_1..x_l of a regular system of parameters of O_{X,x} (x_1..x_{l_s} cutting out the boundary) with f(t_i) = x_{l_{i-1}+1} ... x_{l_i}, 0 = l_0 < ... < l_m <= l, l_i = l_{i-1}+1 for i > s; conversely.",
           "hypotheses": ["k of characteristic 0", "f vertical semistable", "X, B of finite type over k"],
-          "locator": {"source": "karu2000", "where": "Conjecture 1.3 (printed p. 112); Abramovich-Karu §0.3; Adiprasito-Liu-Temkin §4.2.1"},
+          "locator": {"source": "karu2000", "where": "Conjecture 1.3 (printed p. 112); Abramovich-Karu §0.3; Adiprasito-Liu-Temkin §4.2.1; Abramovich ICM 2018 §5.3 (boundary coordinates alone)"},
           "prerequisites": ["target:4.2", "roadmap:ToroidalEmbeddings §6.1", "roadmap:ToroidalEmbeddings §7.1"],
           "api": [],
           "tests": [
@@ -447,11 +447,12 @@
           "name": "cartierCover",
           "statement": "For (B, U_B) toroidal, B projective over a field of characteristic 0 and Sigma_B simplicial: a finite surjective p : B' -> B, B' regular projective toroidal, p Kummer, complex map a cellwise isomorphism onto the lattice alteration generated by primitive ray generators; for every toroidal f the fs base change has the induced alteration; no mildness needed.",
           "hypotheses": ["k of characteristic 0", "B projective, Sigma_B simplicial"],
-          "locator": {"source": "abramovich-karu2000", "where": "Proposition 7.1 with Lemmas 7.2 and 7.3"},
+          "locator": {"source": "abramovich-karu2000", "where": "Proposition 7.1 with Lemmas 7.2 and 7.3; the covering package of the proof of Proposition 5.9 (dim B divisors per boundary component), which that proof uses"},
           "prerequisites": ["target:3.1", "target:3.2", "target:7.1", "roadmap:ToroidalEmbeddings §3.1", "roadmap:ToroidalEmbeddings §3.3", "roadmap:ToroidalEmbeddings §6.1", "roadmap:SchemeAndStackFoundations §4.13"],
           "api": [],
           "tests": [
-            {"name": "P112", "kind": "computation", "statement": "P(1,1,2): the cone <(-1,-2),(1,0)> has determinant 2 and Cartier lattice Z x 2Z of index 2; the regular cones keep Z^2."}
+            {"name": "P112", "kind": "computation", "statement": "P(1,1,2): the cone <(-1,-2),(1,0)> has determinant 2 and Cartier lattice Z x 2Z of index 2; the regular cones keep Z^2."},
+            {"name": "P112xP2_single_H", "kind": "non-example", "statement": "B = P(1,1,2) x P^2, E = D x P^2 and E' = D' x P^2 (rays (1,0), (-1,-2)), m = 2, e = (2,-1), e' = (0,-1): with one H per component, at a point of H_E, H_E' and Y = {singular point} x P^2 the covers z^2 = chi^e h, z'^2 = chi^e' h' give the lattice {b = c = d mod 2} of index 4, primitive generators (1,0,0,0), (-1,-2,0,0), (0,0,2,0), (0,0,0,2) of determinant -8: multiplicity 2, singular. With dim B = 4 covers per component: index 8, multiplicity 1, regular. On P(1,1,2) x P^1 one H per component already gives the regular lattice Z x 2Z x 2Z."}
           ]
         }
       ]
@@ -464,13 +465,14 @@
           "id": "8.1",
           "kind": "theorem",
           "name": "toroidalization_classical",
-          "statement": "(AK 2.1) k algebraically closed char 0, f : X -> B projective surjective with geometrically integral generic fibre, Z proper closed: projective modifications m_B, m_X with X', B' nonsingular toroidal embeddings without self-intersection, f' toroidal, m_X^{-1}(Z) snc in the boundary. (ADK 1.1 (1)-(3)) k char 0, f dominant morphism of varieties: the same with X', B' quasi-projective, strict toroidal over k, f' quasi-projective.",
-          "hypotheses": ["char k = 0"],
-          "locator": {"source": "abramovich-karu2000", "where": "Theorem 2.1; Abramovich-Denef-Karu Theorem 1.1 (1)-(3)"},
+          "statement": "(AK 2.1) k algebraically closed char 0, X and B integral of finite type over k, f : X -> B projective surjective with geometrically integral generic fibre, Z proper closed: projective modifications m_B, m_X with X', B' nonsingular toroidal embeddings without self-intersection, f' toroidal, m_X^{-1}(Z) snc in the boundary. (ADK 1.1 (1)-(3)) k char 0, f dominant morphism of varieties: the same with X', B' quasi-projective, strict toroidal over k, f' quasi-projective.",
+          "hypotheses": ["char k = 0", "first form: X and B integral of finite type over k (X integral as the proof of AK Theorem 2.1 assumes, §2.3)"],
+          "locator": {"source": "abramovich-karu2000", "where": "Theorem 2.1 with §2.3 (X integral); Abramovich-Denef-Karu Theorem 1.1 (1)-(3)"},
           "prerequisites": ["roadmap:AdicCoefficientsAndComparisonsPartII §0.5", "roadmap:AdicCoefficientsAndComparisonsPartII §0.8", "roadmap:AdicCoefficientsAndComparisonsPartII §0.9", "roadmap:AdicCoefficientsAndComparisonsPartII §6.1", "roadmap:AdicCoefficientsAndComparisonsPartII §6.2", "roadmap:SchemeAndStackFoundations §4.12", "roadmap:ToroidalEmbeddings §2.3", "roadmap:ToroidalEmbeddings §7.1", "roadmap:ToroidalEmbeddings §9.1", "roadmap:ToroidalEmbeddings §9.2", "roadmap:ToroidalEmbeddings §9.3"],
           "api": [],
           "tests": [
-            {"name": "identity", "kind": "degenerate", "statement": "f the identity of a nonsingular B with Z snc: the identity works."}
+            {"name": "identity", "kind": "degenerate", "statement": "f the identity of a nonsingular B with Z snc: the identity works."},
+            {"name": "reducible_X", "kind": "non-example", "statement": "X = P^1 disjoint union a point x0 -> P^1 (identity, x0 to a closed point): projective, surjective, generic fibre Spec k(B), but every modification keeps an isolated point over a closed point of the curve B', which no toroidal structure makes toroidal (the dense interior contains it, and a point is not smooth over a curve). X must be integral."}
           ]
         },
         {
