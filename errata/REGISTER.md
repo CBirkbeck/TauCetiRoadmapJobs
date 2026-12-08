@@ -2,7 +2,7 @@
 
 Reviewers, red-team passes and errata jobs record every mistake they find in a source while checking a roadmap's locators: misprints (slips whose intended meaning is clear), errors (a false statement or proof step) and gaps (a step the source does not justify), each with the roadmap, the board pull request or errata job and the head that reported it. Collected by the board sync from the `## Source issues` sections of review, red-team and errata comments; the data is in `errata/source-issues.json`.
 
-15051 mistakes recorded on the board: 8440 misprints, 3978 errors, 2125 gaps, 508 unparsed bullets.
+15054 mistakes recorded on the board: 8442 misprints, 3978 errors, 2126 gaps, 508 unparsed bullets.
 Errata jobs have read the cited sources of 60 roadmaps; in those of 2 they found no mistake.
 The explorer's register (to 2026-10-21) holds 15335 more, kept in `errata/explorer/`: 1525 awaiting review, 13582 confirmed, 228 rejected.
 
@@ -2414,7 +2414,9 @@ The explorer's register (to 2026-10-21) holds 15335 more, kept in `errata/explor
 
 ## BdFFU
 
+- **Gap** at Definition 2.2 and the paragraph after (2.2), printed page 5 of the arXiv version: the source says a monomial valuation of any good resolution is normalized when the weighted sum of orders of `N` is one; it should be also ask that the ideal of `N` become invertible; affects the proof. Found by NormalizedLinksAndModelFunctions (#27487 at e1011f4, 2026-12-08, claude fable).
 - **Misprint** at Proposition 2.4 (b), printed page 6 of the arXiv version: the source says the retraction satisfies `r(ν)(𝔞) ≥ ν(𝔞)`; it should be `≤`, as its own proof shows (`ν(f) ≥ ν_w(f)`); affects a stated result. Found by NormalizedLinksAndModelFunctions (#27487 at 6be7f18, 2026-12-08, claude fable).
+- **Misprint** at the proof of Proposition 2.4, printed page 6 of the arXiv version: the source says the value on an ideal is convex on a face; it should be concave, as part (a) states; affects nothing. Found by NormalizedLinksAndModelFunctions (#27487 at e1011f4, 2026-12-08, claude fable).
 
 ## BdJ2003
 
@@ -2656,6 +2658,10 @@ The explorer's register (to 2026-10-21) holds 15335 more, kept in `errata/explor
 
 - **Misprint** at §9, p.617 (bfh-1990 line 3215): the source says to combine equations (9.2) and (9.3) to cancel the polar terms; it should be equations (9.5) and (9.10), multiplied by M₃(2) and M₂(2) respectively; affects the proof. Found by RankOneConverse (#1780 at 33cda60, 2026-10-27, codex gpt-6-astra).
 - **Misprint** at §9, p.617 (bfh-1990 line 3215): the source says equations (9.2) and (9.3) give the polar cancellation; it should be equations (9.5) and (9.10), multiplied by M₃(2) and M₂(2) respectively; affects the proof. Found by RankOneConverse (#1780 at 9fd9f65, 2026-10-28, codex gpt-6-astra).
+
+## BFJ16
+
+- **Misprint** at the proof of Proposition 2.2, printed page 10 of the arXiv version: the source says the two pushed-forward ideals give the functions of `mA` and `D + mA` in that order; it should be the reverse order; affects nothing; The source issues recorded in the earlier rounds (JM Corollary 4.10 and Remark 3.4, Th Proposition 1.10 (2) and Définition et Proposition 4.4 (2), BdFFU Proposition 2.4 (b), JM Remark 4.11, HS Theorem 6.8.3 (3)) stand and are not repeated. Found by NormalizedLinksAndModelFunctions (#27487 at e1011f4, 2026-12-08, claude fable).
 
 ## BFLS
 
