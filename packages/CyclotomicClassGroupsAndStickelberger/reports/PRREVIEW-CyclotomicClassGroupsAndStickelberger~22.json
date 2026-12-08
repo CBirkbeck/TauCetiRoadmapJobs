@@ -1,0 +1,16 @@
+{
+ "review": {
+  "status": "accepted",
+  "reviewer": "independent-review-PRREVIEW-CyclotomicClassGroupsAndStickelberger~22",
+  "head": "97abea898547528d673255603679c722c57ed178",
+  "pr": 4656,
+  "folder": "CyclotomicClassGroupsAndStickelberger",
+  "date": "2026-12-08",
+  "findings": 0,
+  "blocking": 0,
+  "corrections": 1,
+  "format_notes": 0,
+  "notes": "incremental re-review of 6 changed lines since dbc05b1. The three changed lines (ModularCurves 0.10 added to two Needs/route sentences of 4.4 and to the supplier contract) arrive from the merge of main and are identical to main; against the merge base 0898baf the folder still differs only in six PadicPeriodRings citation lines. Checked: ModularCurves 0.10 heading and statement, its mapping of the labels 0B, 0C, 7E to 0.2, 0.3, 7.1/7.3; PadicPeriodRings 1.9 and 2.8 and the three tateSen declarations at this head; Raynaud 2.1 pp.259-260 in the changed paragraph of the sampled section 4.4; dependency check (47 roadmaps, 176 edges, 0 problems); elaboration (exit 0, 21 sorry warnings only); automatic checks all passed; title and description read against the head. Previous report had no findings; its small correction C01 is not repaired and is carried, not blocking.",
+  "text": "1fb4d63abd775aba"
+ }
+}
