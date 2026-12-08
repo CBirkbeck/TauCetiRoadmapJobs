@@ -1,0 +1,16 @@
+{
+ "review": {
+  "status": "needs_changes",
+  "reviewer": "independent-review-PRREVIEW-RealVariableHarmonicAnalysis~1",
+  "head": "3452098a32923626c448b331fae89a20c4a5d926",
+  "pr": 4810,
+  "folder": "RealVariableHarmonicAnalysis",
+  "date": "2026-12-08",
+  "findings": 2,
+  "blocking": 2,
+  "corrections": 5,
+  "format_notes": 3,
+  "notes": "Full review. Every Check and displayed constant of the README recomputed (table of 44 rows; two integrals also by numerical quadrature). Seeded sample of 15 targets: checked by computation; source locators read against the text for 2 works only (Hytonen-Kairema Theorem 2.2, Meda-Sjogren-Vallarino Theorem 3.1 and Corollary 3.4), the other cited papers being paywalled or refused (listed under Not verifiable). 40 library declarations named by the README opened at the pins, all present. Suppliers PDE 1.5, 2.1, 2.3, 2.4 and PseudodifferentialOperators 5.1 read on main; dependency check 0 problems. Suggested.lean elaborates (exit 0, 50 sorry warnings only); #check of all 77 declarations; one-tactic probe closes none. Findings: R01 the Whitney decomposition is owned both here (3.1) and by the open roadmap FunctionSpacesOnDomainsAndBoundaries (6.1); R02 the accretive T(b) theorem, the tent-space pairing and the area-integral description of H1 are called not statable but elaborate against the file's carriers (scratch statements elaborated). Automatic checks: the import of PDE's target module is a format note; two resolver leads set aside as false positives.",
+  "text": "3379b41b218d91a8"
+ }
+}
