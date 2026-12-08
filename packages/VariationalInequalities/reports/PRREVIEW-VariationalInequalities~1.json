@@ -1,0 +1,16 @@
+{
+ "review": {
+  "status": "needs_changes",
+  "reviewer": "independent-review-PRREVIEW-VariationalInequalities~1",
+  "head": "d6e93d45b2cf4ec89bd5cec476b71b2ccf1a70af",
+  "pr": 4670,
+  "folder": "VariationalInequalities",
+  "date": "2026-12-08",
+  "findings": 1,
+  "blocking": 1,
+  "corrections": 2,
+  "format_notes": 2,
+  "notes": "Full review. Sources: all 10 locators read in 5 sources ([C] Thms 2.1-2.2 and proof, [AN] Lemma 1, [L] Thm 3.2, [G] Thm 2.1 and Remark 4.1, [O] slides 3-14); all 12 sampled targets recomputed with their Checks. 21 Mathlib declarations opened at the pin, 13 cross-roadmap citations resolved on main, the three copied definitions compared with their originals. Dependency check: 0 problems. Suggested.lean elaborates with 13 sorry warnings only; one-tactic probe closes none. Automatic checks all passed; none set aside. One finding (P2): 3.2 is narrowed to finite dimension by its route. Not verified: four of the five credited outside Lean repositories, Rosen 1965, Kinderlehrer-Stampacchia 1980, claims about current Tau Ceti main.",
+  "text": "93945c09b6f92b79"
+ }
+}
