@@ -1,0 +1,16 @@
+{
+ "review": {
+  "status": "accepted",
+  "reviewer": "independent-review-PRREVIEW-ToricWeakFactorization~3",
+  "head": "62a78f394d965aa111e29c8a940e3525a55bb2a4",
+  "pr": 4746,
+  "folder": "ToricWeakFactorization",
+  "date": "2026-12-08",
+  "findings": 0,
+  "blocking": 0,
+  "corrections": 0,
+  "format_notes": 2,
+  "notes": "incremental re-review of 21 changed lines since 4016394. Checked: the two changed README passages (the barycentric bullet of 7.1, recomputed on the orthant of Z^3, the quadrant, two glued quadrants and a ray-only complex; the WeilConjectures 6.3 supplier contract, read against 6.3 on main) and what cites them (1.4, 7.2, Scope); the previous small corrections C01-C03 repaired, format notes N01-N02 carried; the pull request's title and description against this head (no contradiction, nothing unstated); ConeComplexesAndSubdivisions sections resolved at its open head; abramovich-temkin2019 Lemma 3.4.1 and 3.2 (6) read for the changed passage; automatic checks all pass; depcheck 0 problems, no UPWARD or CYCLE; Suggested.lean elaborates with six sorry warnings only; no change outside the folder.",
+  "text": "7b69f09230bb0037"
+ }
+}
