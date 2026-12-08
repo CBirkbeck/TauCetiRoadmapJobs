@@ -1,0 +1,16 @@
+{
+ "review": {
+  "status": "accepted",
+  "reviewer": "independent-review-PRREVIEW-SelmerIwasawaCohomology~17",
+  "head": "b0ef9fd57006b8c2b89ba418cb6a63677016b91c",
+  "pr": 3403,
+  "folder": "SelmerIwasawaCohomology",
+  "date": "2026-12-08",
+  "findings": 0,
+  "blocking": 0,
+  "corrections": 3,
+  "format_notes": 1,
+  "notes": "review of the change against main: 92 changed lines since ee5214c. Checked: the three added sections (2.12b, 3.15a, 3.15b) statement by statement with computed values for every Check; the new Milne 1972 locators and the Milne ADT locators against the texts; supplier citations on main (A6.34, ProfiniteCohomology Layer 7, DerivedModuleAlgebra 1.T.1, ArithmeticGaloisDuality D7.7.4) and the consumer sections at this head; no layer or item of main removed or renumbered; dependency check 0 problems; automatic checks all passed, Suggested.lean unchanged and not re-elaborated. Seeded sample: no target is in the changed text; 2.21 and 2.22a read as cited by 3.15b. Kato 8.2 not opened.",
+  "text": "e36b94be06d93612"
+ }
+}
