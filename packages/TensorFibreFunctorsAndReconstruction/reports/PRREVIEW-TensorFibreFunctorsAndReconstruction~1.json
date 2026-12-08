@@ -1,0 +1,16 @@
+{
+ "review": {
+  "status": "needs_changes",
+  "reviewer": "independent-review-PRREVIEW-TensorFibreFunctorsAndReconstruction~1",
+  "head": "b9c86c827d1f01390f637cee1ea297f307e772f4",
+  "pr": 4749,
+  "folder": "TensorFibreFunctorsAndReconstruction",
+  "date": "2026-12-08",
+  "findings": 3,
+  "blocking": 3,
+  "corrections": 6,
+  "format_notes": 2,
+  "notes": "Full review. All ten sampled targets (0.1-4.2) checked against EGNO (author's final version) at their locators, with BNS and Szlachanyi read from arXiv; 21 locators agree. Adversarial table with computed values (Sweedler H4, two-object groupoid algebra, M_n separability idempotents, Fibonacci dimension 13, EGNO Ex. 7.23.16). Findings: two roadmap-level supply cycles (QuasiHopfAlgebrasAndTwists #4748, reported by the dependency check; TensorMoritaAndCentres #4743, found by reading its section 3.1); no Suggested.lean in the folder (the one automatic check that failed, real); section 0.2 duplicates NonsymmetricTannakaReconstruction 1.3. No elaboration possible (no Lean file). Not verifiable: the dated EGNO corrections (author page HTTP 403). No manifest edited; no change outside the folder.",
+  "text": "992feae2a521f65a"
+ }
+}
