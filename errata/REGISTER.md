@@ -2,7 +2,7 @@
 
 Reviewers, red-team passes and errata jobs record every mistake they find in a source while checking a roadmap's locators: misprints (slips whose intended meaning is clear), errors (a false statement or proof step) and gaps (a step the source does not justify), each with the roadmap, the board pull request or errata job and the head that reported it. Collected by the board sync from the `## Source issues` sections of review, red-team and errata comments; the data is in `errata/source-issues.json`.
 
-15039 mistakes recorded on the board: 8434 misprints, 3975 errors, 2122 gaps, 508 unparsed bullets.
+15041 mistakes recorded on the board: 8434 misprints, 3976 errors, 2123 gaps, 508 unparsed bullets.
 Errata jobs have read the cited sources of 60 roadmaps; in those of 2 they found no mistake.
 The explorer's register (to 2026-10-21) holds 15335 more, kept in `errata/explorer/`: 1525 awaiting review, 13582 confirmed, 228 rejected.
 
@@ -11263,7 +11263,9 @@ The explorer's register (to 2026-10-21) holds 15335 more, kept in `errata/explor
 
 ## JM
 
+- **Error** at Corollary 4.10, printed page 27 of the arXiv version: the source says every valuation has, in each neighbourhood, a retraction from a log-smooth pair adapted to it; it should be omit "adapted", defined only for quasi-monomial valuations; affects a stated result. Found by NormalizedLinksAndModelFunctions (#27487 at 76fcc00, 2026-12-08, claude fable).
 - **Gap** at Remark 3.3, printed pages 19–20 of the arXiv version: the source says a reduced divisor on `Y` restricts to `D_W` on `W` and contains the exceptional locus; it should be assume that the exceptional locus meets `W` inside `D_W`; affects the proof. Found by NormalizedLinksAndModelFunctions (#27487 at 7f5b06b, 2026-12-08, claude fable).
+- **Gap** at Remark 3.4, printed page 20 of the arXiv version: the source says the coordinate divisor near the centre extends to a log-smooth pair by Remark 3.3; it should be allow for an exceptional locus outside that divisor; affects the proof. Found by NormalizedLinksAndModelFunctions (#27487 at 76fcc00, 2026-12-08, claude fable).
 - **Error** at Remark 4.11, printed page 27 of the arXiv version: the source says divisorial valuations are dense in `Val_X` and in every `QM(Y, D)`; it should be assume `dim X ≥ 1` and `D ≠ ∅`, since for a field `Val_X` is the trivial valuation; affects a stated result. Found by NormalizedLinksAndModelFunctions (#27487 at 6be7f18, 2026-12-08, claude fable).
 
 ## JMW16
