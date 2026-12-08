@@ -1,0 +1,16 @@
+{
+ "review": {
+  "status": "accepted",
+  "reviewer": "independent-review-PRREVIEW-EnrichedHomotopyTheory~5",
+  "head": "c932b1bf955166bd090c5a805e63003ef1ca245c",
+  "pr": 4666,
+  "folder": "ModelCategoryTheory/EnrichedHomotopyTheory",
+  "date": "2026-12-08",
+  "findings": 0,
+  "blocking": 0,
+  "corrections": 0,
+  "format_notes": 3,
+  "notes": "incremental re-review of 90 changed lines since 8b13ee6. Checked: the previous finding R01 (smallness hypothesis of 5.1.1) and small corrections C01-C03 are repaired, N03 repaired, N01 and N02 carried as format notes; the changed passages 3.1.2, 4.2.1, 4.5.1, 4.5.2, 5.1.1 against Muro Def. 4.10, Berger-Moerdijk Def. 1.11 and Lemma 1.12, HTT Prop. A.3.2.27 and Cor. A.3.2.28, Guillou-May Def. 4.31 and Thm 4.32 (7 locators, all found); supplier citations Part ModelCategories 5.1.3, Part KanQuillen 6.1.1 and EnrichedCategories' Suggested.lean names resolved at their open heads; the changed last clause of the Lean headline computed on the empty and terminal categories and against clause 4; Suggested.lean elaborates with sorry as the only warning, one-tactic probe does not close it; dependency check 0 problems; the pull request text agrees with the head. Automatic check on files outside the folder set aside as a false positive of the stacked base. Adversarial table: 6 rows with values; untouched rows stand as in the review of 8b13ee6.",
+  "text": "58e24cd31d7f7ea6"
+ }
+}
