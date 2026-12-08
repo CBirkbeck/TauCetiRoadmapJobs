@@ -1,0 +1,51 @@
+schema = "tauceti-roadmap-sources/v1"
+roadmap = "StablePopulationTheory"
+
+[[source]]
+id = "BDM"
+authors = "B. Boldin, O. Diekmann, J. A. J. Metz"
+title = "Population growth in discrete time: a renewal equation oriented survey"
+year = 2023
+arxiv = "2306.09193v2"
+locator_scheme = "theorem"
+locator = "Theorem 2.1"
+url = "https://arxiv.org/abs/2306.09193v2"
+fetched_from = "https://arxiv.org/pdf/2306.09193v2"
+fetched_at = "2026-12-08T11:10:51Z"
+sha256 = "84c4e5cb89eeaf77d018cc4fe2712fba2451fed76dc071566dc8cf96b664ab43"
+licence_class = "open-repository"
+status = "certified"
+accessed = "2026-12-08"
+version_note = "arXiv v2"
+cited_for = ["2.2"]
+
+[[source]]
+id = "LS"
+authors = "Chi-Kwong Li, Hans Schneider"
+title = "Applications of Perron-Frobenius Theory to Population Dynamics"
+year = 2001
+arxiv = "math/0109008v1"
+locator_scheme = "theorem"
+locator = "Theorem 2.4"
+url = "https://arxiv.org/abs/math/0109008v1"
+fetched_from = "https://arxiv.org/pdf/math/0109008v1"
+fetched_at = "2026-12-08T11:10:57Z"
+sha256 = "73d7d6159defcde4b91c02b899d3964067eef9cd463529e96b83e3e7fc91c2b5"
+licence_class = "open-repository"
+status = "certified"
+accessed = "2026-12-08"
+version_note = "arXiv v1"
+cited_for = ["3.6"]
+
+[[source]]
+id = "Als"
+locator_scheme = "theorem"
+locator = "Theorem 3.1.1"
+url = "https://www.uni-muenster.de/Stochastik/alsmeyer/Skripten/rt_book.pdf"
+fetched_from = "https://www.uni-muenster.de/Stochastik/alsmeyer/Skripten/rt_book.pdf"
+fetched_at = "2026-12-08T11:10:59Z"
+sha256 = "6c3fb2906b37f58d1cc38dc272f7ec6758a911d45451fe1977126c169abcd413"
+licence_class = "author-page"
+status = "certified"
+accessed = "2026-12-08"
+cited_for = ["2.1"]
