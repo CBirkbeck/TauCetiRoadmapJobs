@@ -1,0 +1,16 @@
+{
+ "review": {
+  "status": "accepted",
+  "reviewer": "independent-review-PRREVIEW-CohomologyOfFunctorsOnTestRings~19",
+  "head": "73cfb5f846f8319caa3d4bbfc5aab4877a108dfd",
+  "pr": 3533,
+  "folder": "ShortGRH/CohomologyOfFunctorsOnTestRings",
+  "date": "2026-12-08",
+  "findings": 0,
+  "blocking": 0,
+  "corrections": 0,
+  "format_notes": 2,
+  "notes": "incremental re-review of 0 changed lines since 2580282; the folder's diff between the two heads is empty, so the seeded sample falls in no changed passage. This round checked the pull request's title and description against the head: each sentence about this folder (3.4 and 8.3 retitled, 8.8 (c) and (e), the comparison of P^d in 8.4, 8.2 without 5.6, 1.4 (a), the Layer 8 derivations) holds, and no supplier is added or dropped against the merge base. Automatic checks all passed; depcheck 46 roadmaps, 203 edges, 0 problems; Suggested.lean elaborates silently and declares nothing. Two format notes carried from the previous review.",
+  "text": "ab3359184169ce93"
+ }
+}
