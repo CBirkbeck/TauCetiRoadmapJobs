@@ -1,0 +1,28 @@
+{
+ "review": {
+  "status": "accepted",
+  "reviewer": "independent-review-PRREVIEW-WeightedResolutionCharacteristicZero~3",
+  "head": "0d1dae2efd0ab95a4478d3f85ee40990048dd6ef",
+  "pr": 4797,
+  "folder": "WeightedResolutionCharacteristicZero",
+  "date": "2026-12-08",
+  "findings": 0,
+  "blocking": 0,
+  "corrections": 1,
+  "format_notes": 0,
+  "notes": "incremental re-review of 10 changed lines since 4918aad: the three small corrections of the previous review (proposed WeightedBlowUpsPartII, local value sets in 3.1 and the route of 3.4, exchange of one parameter in 2.2) are repaired and each repair recomputed; Quek Remark 3.5 read at its locator; title and description read against the head (one small correction: finiteness of the values stated without quasi-compactness); automatic checks all passed, dependency check 0 problems, Suggested.lean unchanged and elaborates with sorry as the only warning; no change outside the folder.",
+  "text": "6cef874d3de26772",
+  "carried": {
+   "from": "0d1dae2efd0ab95a4478d3f85ee40990048dd6ef",
+   "head": "0d1dae2efd0ab95a4478d3f85ee40990048dd6ef",
+   "findings": 1,
+   "lines": 0,
+   "folders": [],
+   "corrections": true
+  },
+  "rewrote": {
+   "from": "afc9bcba1b2a7277",
+   "to": "6cef874d3de26772"
+  }
+ }
+}
