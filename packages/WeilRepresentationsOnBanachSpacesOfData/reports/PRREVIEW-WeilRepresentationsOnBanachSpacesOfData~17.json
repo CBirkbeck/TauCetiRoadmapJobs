@@ -1,0 +1,16 @@
+{
+ "review": {
+  "status": "accepted",
+  "reviewer": "independent-review-PRREVIEW-WeilRepresentationsOnBanachSpacesOfData~17",
+  "head": "0773b4c86c5a100d70cb42873b2c55054b4365bc",
+  "pr": 3533,
+  "folder": "ShortGRH/WeilRepresentationsOnBanachSpacesOfData",
+  "date": "2026-12-08",
+  "findings": 0,
+  "blocking": 0,
+  "corrections": 0,
+  "format_notes": 2,
+  "notes": "incremental re-review of 8 changed lines since 803f4cc: the Needs lines of 8.4, 8.8, 8.9 and one docstring line of Suggested.lean now cite the quotient measures of AdelicUnitaryGroupsAndAlgebraicModularForms 1.1; the citation was resolved at this head and checked against 8.4 (a), 8.8 (b), 8.9 (b) and 6.4 with computed instances; no statement, heading or supplier changed; no seeded target falls in the changed passages; the previous review had no finding, its two format notes on untouched text are carried; the pull request's title and whole description were read against the head and nothing about this folder is contradicted; automatic checks all passed, depcheck 0 problems, Suggested.lean elaborates with exit 0 and declares nothing; the human reviewers' decision on quotient integration was applied.",
+  "text": "ab3359184169ce93"
+ }
+}
