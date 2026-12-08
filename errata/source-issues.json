@@ -243675,10 +243675,42 @@
    "reported": "2026-12-08",
    "reporter": "claude fable",
    "comment": "https://github.com/TauCetiProject/TauCetiRoadmapJobs/pull/27748#issuecomment-7517327987"
+  },
+  {
+   "kind": "error",
+   "source": "abramovich-temkin2017",
+   "locator": "the proof of Lemma 5.3.5 (and the same step in the proof of Corollary 5.3.6)",
+   "says": "the Rees monoid of an ideal is saturated as soon as the monoid and the ideal are",
+   "should": ": exactly when every multiple of the ideal is saturated (in `ℕ³`, the ideal `21a + 14b + 6c ≥ 42` is saturated and its double is not)",
+   "affects": "the proof",
+   "note": "",
+   "roadmap": "ToroidalEmbeddings",
+   "job": "REV-PKG-ToroidalEmbeddings",
+   "board_pr": 27778,
+   "head": "da09bba",
+   "reported": "2026-12-08",
+   "reporter": "claude fable",
+   "comment": "https://github.com/TauCetiProject/TauCetiRoadmapJobs/pull/27778#issuecomment-7518357563"
+  },
+  {
+   "kind": "error",
+   "source": "abramovich-karu2000",
+   "locator": "the proof of Lemma 5.2",
+   "says": "the fibre ideal is radical exactly when the lattice points of the one cone map onto those of its image",
+   "should": ": for the cone and each of its faces (`(x,y) ↦ x²y` is onto on the quadrant and its fibre is not reduced)",
+   "affects": "the proof",
+   "note": "",
+   "roadmap": "ToroidalEmbeddings",
+   "job": "REV-PKG-ToroidalEmbeddings",
+   "board_pr": 27778,
+   "head": "da09bba",
+   "reported": "2026-12-08",
+   "reporter": "claude fable",
+   "comment": "https://github.com/TauCetiProject/TauCetiRoadmapJobs/pull/27778#issuecomment-7518357563"
   }
  ],
- "scanned_to": "2026-12-08T13:09:15Z",
- "updated": "2026-12-08T13:13:00Z",
+ "scanned_to": "2026-12-08T13:24:22Z",
+ "updated": "2026-12-08T13:36:04Z",
  "covered": [
   {
    "job": "ERRATA-TemperleyLieb",
