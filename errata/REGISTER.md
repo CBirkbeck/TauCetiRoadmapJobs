@@ -2,7 +2,7 @@
 
 Reviewers, red-team passes and errata jobs record every mistake they find in a source while checking a roadmap's locators: misprints (slips whose intended meaning is clear), errors (a false statement or proof step) and gaps (a step the source does not justify), each with the roadmap, the board pull request or errata job and the head that reported it. Collected by the board sync from the `## Source issues` sections of review, red-team and errata comments; the data is in `errata/source-issues.json`.
 
-15067 mistakes recorded on the board: 8445 misprints, 3984 errors, 2130 gaps, 508 unparsed bullets.
+15068 mistakes recorded on the board: 8446 misprints, 3984 errors, 2130 gaps, 508 unparsed bullets.
 Errata jobs have read the cited sources of 60 roadmaps; in those of 2 they found no mistake.
 The explorer's register (to 2026-10-21) holds 15335 more, kept in `errata/explorer/`: 1525 awaiting review, 13582 confirmed, 228 rejected.
 
@@ -669,6 +669,7 @@ The explorer's register (to 2026-10-21) holds 15335 more, kept in `errata/explor
 - **Misprint** at Theorem 1.2.2 (3), printed p. 1559: the source says the last fibre product is taken with `Y₁`; it should be with `Y′`; affects nothing. Found by WeightedResolutionCharacteristicZero (#27585 at 632a247, 2026-12-08, claude fable).
 - **Misprint** at Theorem 1.2.5 (3), printed p. 1560: the source says `b_l = a_l ∏ b_i!`; it should be `a_l ∏ (b_i − 1)!`, the integers of §5.1; affects a stated result. Found by WeightedResolutionCharacteristicZero (#27585 at 632a247, 2026-12-08, claude fable).
 - **Misprint** at Theorem 6.3.1 (2)(b), printed p. 1581: the source says the pulled back ideal is the preimage of `I′`; it should be the preimage of `I`; affects nothing. Found by WeightedResolutionCharacteristicZero (#27585 at 632a247, 2026-12-08, claude fable).
+- **Misprint** at the proof of Proposition 4.4.1, printed p. 1574: the source says the `m`-th eigenspace is recovered by the `j`-th derivative of `x^j` times it; it should be the `m`-th derivative of `x^m` times it, divided by `m!`; affects nothing. Found by WeightedResolutionCharacteristicZero (#27585 at 602b8a1, 2026-12-08, claude fable).
 
 ## abramovich-temkin2017
 
