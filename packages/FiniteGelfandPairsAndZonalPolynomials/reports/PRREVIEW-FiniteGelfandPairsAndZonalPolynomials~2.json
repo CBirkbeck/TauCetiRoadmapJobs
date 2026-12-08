@@ -1,0 +1,16 @@
+{
+ "review": {
+  "status": "needs_changes",
+  "reviewer": "independent-review-PRREVIEW-FiniteGelfandPairsAndZonalPolynomials~2",
+  "head": "9cbbf1fcb5a07710d62b039649ba9bd44a489089",
+  "pr": 4806,
+  "folder": "FiniteGelfandPairsAndZonalPolynomials",
+  "date": "2026-12-08",
+  "findings": 2,
+  "blocking": 2,
+  "corrections": 7,
+  "format_notes": 4,
+  "notes": "Full review. All seven sampled targets (1.1, 1.2, 1.3, 2.1, 2.2, 3.1, 3.2) recomputed on n = 1, 2 and small groups; no false formula found. Macdonald's text could not be read legally, so no source locator was checked against the text and the wording and arrangement comparisons were not made (flagged to the human reviewers). Supplier citations resolved on main and at the open head of MacdonaldPolynomials; dependency check 0 problems, no UPWARD or CYCLE; no change outside the folder. Suggested.lean elaborates with three sorry warnings; one-tactic probes closed none; a scratch statement of the Layer 2 headline elaborated (R02). Duplication by object found SpecialFunctionsGroupModels 5.1 on main (R01). Automatic checks: only form hits (TeX-style scripts), raised as a format note; none set aside.",
+  "text": "a1492fbf53414cdb"
+ }
+}
