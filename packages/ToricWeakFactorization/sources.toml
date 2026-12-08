@@ -9,7 +9,7 @@ year = 1999
 venue = "Tohoku Math. J. (2) 51 (1999), 489-537"
 arxiv = "math/9803126v2"
 locator_scheme = "theorem"
-locator = "Definitions 2.1, 2.2, 3.1, 4.2, 5.2; Theorems 2.3, 3.2, 4.3, 4.5, 5.1, 6.2; Propositions 4.4, 4.7, 6.1; Proposition-Definition 4.6 (printed p. 503); Lemma 4.8; §5 (Steps 1-4)"
+locator = "Definitions 2.1, 2.2, 3.1, 4.2, 5.2; Theorems 2.3, 3.2, 4.3, 4.5, 5.1, 6.2; Propositions 4.4, 4.7, 6.1 and the proof of 6.1; Proposition-Definition 4.6 (printed p. 503); Lemma 4.8; §5"
 url = "https://arxiv.org/abs/math/9803126v2"
 fetched_at = "2026-12-07T20:05:32Z"
 sha256 = "f8d6de590e469d568c3601d67958a4e2b177f5340beb8dee257fbca1d25bc521"
@@ -17,7 +17,7 @@ licence_class = "operator-local"
 status = "certified"
 accessed = "2026-12-07"
 version_note = "read as arXiv:math/9803126v2; its numbering agrees with the published version (J-STAGE open copy, also held by the operator), where Proposition-Definition 4.6 is on printed p. 503. Section 7 (strong factorization) is withdrawn by matsuki2000, item 1, and is not used. Proposition 6.1 and Theorem 6.2 are phrased for toric varieties; their proofs are statements about fans"
-cited_for = ["Layer 2: cobordisms, circuits, regular circuit operation, composition, cobordism of a sequence of moves", "Layer 3: circuit graph, collapsibility, Proposition 4.4, existence (Theorems 2.3, 4.3), chains and cobordisms (Proposition 6.1)", "Layer 1: toric Moishezon for fans in N+ (Theorem 4.5)", "Layer 5: pi-desingularization (Theorem 5.1), pi-multiplicity (Definition 5.2)", "Layer 6: T2 (Theorem 6.2)"]
+cited_for = ["0.1: smooth star subdivisions and assemblings (Definition 2.1)", "1.4: toric Moishezon for fans of N+ (Theorem 4.5)", "2.1-2.5: pi-strict convexity, cobordisms, circuits, regular circuit operation, composition (Definitions 2.2, 3.1, Theorem 3.2, Proposition-Definition 4.6)", "3.1-3.7: circuit graph, collapsing a source circuit, Lemma 4.8, cobordism of a sequence of moves, Proposition 4.4, existence (Theorems 2.3, 4.3), chains and cobordisms (Proposition 6.1)", "4.1, 4.5: pi-multiplicity (Definition 5.2), pi-desingularization (Theorem 5.1, §5)", "5.3: critical values increase along edges (proof of Proposition 4.4)", "6.2: weak factorization (Theorem 6.2)"]
 
 [[source]]
 id = "matsuki2000"
@@ -35,7 +35,7 @@ licence_class = "operator-local"
 status = "certified"
 accessed = "2026-12-07"
 version_note = "read as arXiv:math/0006038v1; the operator also holds the published J-STAGE copy"
-cited_for = ["Scope: withdrawal of the strong factorization algorithm (item 1)", "Layer 6: T1/T2 projectivity index for toroidal morphisms (item 2)", "Layer 3: pi-nonsingular does not imply collapsible (item 3)"]
+cited_for = ["Scope: withdrawal of the strong factorization algorithm (item 1)", "6.1, 6.2: projectivity index for toroidal morphisms (item 2)", "3.1: a pi-nonsingular cobordism that is not collapsible (item 3)"]
 
 [[source]]
 id = "akmw2002"
@@ -45,7 +45,7 @@ year = 2002
 venue = "J. Amer. Math. Soc. 15 (2002), 531-572"
 arxiv = "math/9904135v4"
 locator_scheme = "theorem"
-locator = "§0.5; §6.1; Theorems 0.1.1, 1.6.1, 2.3.1, 2.7.1 and its proof; Definition 2.4.2; Propositions 2.4.3, 2.4.4, 2.5.2; Lemma 2.5.1; §5.6"
+locator = "§§0.5, 5.6, 6.1; Theorems 1.6.1, 2.3.1, 2.7.1 and its proof; Definition 2.4.2; Propositions 2.4.3, 2.4.4, 2.5.2; Lemma 2.5.1"
 url = "https://arxiv.org/abs/math/9904135v4"
 fetched_at = "2026-12-07T20:05:47Z"
 sha256 = "55bbc2c58f29d4b9dbe965035f80f3844f6968eaf98076ac625132ac3b3977a5"
@@ -53,7 +53,7 @@ licence_class = "operator-local"
 status = "certified"
 accessed = "2026-12-07"
 version_note = "read as arXiv:math/9904135v4; numbering of that version"
-cited_for = ["Layer 4: relatively projective cobordisms and their decomposition (printed for varieties: Theorem 2.3.1, Definition 2.4.2, Propositions 2.4.3, 2.4.4, 2.5.2, Lemma 2.5.1)", "Layer 6: T1 and the projectivity index of T2 (Theorem 2.7.1)", "Layer 7: toroidal form (Theorem 1.6.1), equivariance (§5.6)", "Scope: status of strong factorization (§§0.5, 6.1)"]
+cited_for = ["0.4: reduction to a projective morphism (proof of Theorem 2.7.1)", "5.1-5.4: relatively projective cobordisms and their decomposition, printed for varieties (Theorem 2.3.1, Definition 2.4.2, Propositions 2.4.3, 2.4.4, 2.5.2, Lemma 2.5.1, proof of Theorem 2.7.1)", "6.1, 6.2: relative factorization and the projectivity index (Theorem 2.7.1)", "7.3, 7.4: toroidal form (Theorems 1.6.1, 2.7.1), equivariance (§5.6)", "Scope: status of strong factorization (§§0.5, 6.1)"]
 
 [[source]]
 id = "abramovich-temkin2019"
@@ -64,7 +64,7 @@ venue = "Algebra Number Theory 13 (2019), 379-424"
 doi = "10.2140/ant.2019.13.379"
 arxiv = "1606.08414v1"
 locator_scheme = "theorem"
-locator = "§3.2 items (1), (2), (6); §3.3; Lemmas 3.3.1, 3.4.1, 3.4.2, 3.5.1"
+locator = "§3.2 items (1), (6); §3.3; Lemmas 3.3.1, 3.4.2 and its proof, 3.5.1"
 url = "https://arxiv.org/abs/1606.08414v1"
 fetched_from = "https://arxiv.org/pdf/1606.08414v1"
 fetched_at = "2026-12-07T20:05:54Z"
@@ -73,7 +73,7 @@ licence_class = "open-repository"
 status = "certified"
 accessed = "2026-12-07"
 version_note = "read as arXiv:1606.08414v1; Lemmas 3.3.1, 3.4.1, 3.4.2, 3.5.1 carry the same numbers in the published version (MSP copy held by the operator)"
-cited_for = ["Layer 6: T1 (Lemma 3.4.2 for the complex of a fan)", "Layer 7: factorization of regular generalized cone complexes (Lemma 3.4.2), final objects (Lemma 3.3.1), functoriality (Lemma 3.5.1), simultaneous star subdivisions (§3.2 (6), §3.3)"]
+cited_for = ["0.2, 0.3: projective subdivisions (§3.2 (1)) and their bookkeeping in the proof of Lemma 3.4.2", "6.1: relative factorization (Lemma 3.4.2 for the complex of a fan)", "7.1-7.4: simultaneous star subdivisions (§3.2 (6), §3.3), factorization of regular generalized cone complexes (Lemma 3.4.2), final objects (Lemma 3.3.1), functoriality (Lemma 3.5.1)"]
 
 [[source]]
 id = "wlodarczyk2009"
@@ -83,7 +83,7 @@ year = 2009
 venue = "Algebraic geometry, Seattle 2005, Part 2, Proc. Sympos. Pure Math. 80, Amer. Math. Soc. (2009), 957-1004"
 arxiv = "math/0601649v1"
 locator_scheme = "theorem"
-locator = "Proposition 1.3.2; Lemmas 1.6.1, 1.7.2, 1.9.2, 1.10.1, 1.10.2; Proposition 1.10.3; Definitions 3.1.1, 3.1.2, 3.3.1, 3.4.1, 3.6.1; Lemmas 3.1.3, 3.4.2, 3.4.5, 3.6.2, 3.7.1; Corollary 3.6.3; §3.7; §4.6 (Step 6); Theorem 4.7.1 and its proof"
+locator = "Proposition 1.3.2; Lemmas 1.6.1, 1.7.2, 1.9.2, 1.10.1, 1.10.2; Proposition 1.10.3; Definitions 3.1.1, 3.1.2, 3.3.1, 3.4.1, 3.6.1; Lemmas 3.1.3, 3.4.2, 3.4.5, 3.6.2, 3.7.1; Corollary 3.6.3; Lemma 4.1.1; Definitions 4.1.2, 4.2.1, 4.4.1; §4.2; Lemmas 4.3.1, 4.3.2; Corollaries 4.3.3, 4.3.4, 4.4.2; Lemmas 4.5.1-4.5.3; §4.6 (Steps 1-6); Theorem 4.7.1 and its proof"
 url = "https://arxiv.org/abs/math/0601649v1"
 fetched_at = "2026-12-07T20:05:58Z"
 sha256 = "811c0cbf4c8376cc073302b74a8dd7b1b26cfeac44bd2d39527f99e72f3cded8"
@@ -91,7 +91,7 @@ licence_class = "operator-local"
 status = "certified"
 accessed = "2026-12-07"
 version_note = "read as arXiv:math/0601649v1; numbering of that version"
-cited_for = ["Layer 2: circuits of a simplicial dependent cone, general circuit operation (Lemmas 3.1.3, 3.4.2, 3.4.5, 3.6.2, Corollary 3.6.3)", "Layer 4: relatively projective cobordisms (printed for varieties: Proposition 1.3.2, Lemmas 1.6.1-1.10.2, Proposition 1.10.3)", "Layer 5: pi-desingularization (Lemma 3.7.1, §4)", "Layer 6: T2 for complete fans (Theorem 4.7.1)"]
+cited_for = ["Conventions, 2.1-2.4: positive and negative rays, cobordisms, circuits of a simplicial dependent cone, general and regular circuit operations (Definitions 3.1.1, 3.1.2, 3.3.1, 3.4.1, 3.6.1, Lemmas 3.1.3, 3.4.2, 3.4.5, 3.6.2, Corollary 3.6.3)", "4.1-4.5: normal relations, types, mid-point and box-point subdivisions, pi-desingularization (Lemma 3.7.1, §4)", "5.1-5.4: relatively projective cobordisms, printed for varieties (Proposition 1.3.2, Lemmas 1.6.1-1.10.2, Proposition 1.10.3, proof of Theorem 4.7.1)", "6.2: weak factorization of complete fans (Theorem 4.7.1)"]
 
 [[source]]
 id = "wlodarczyk2003"
@@ -101,7 +101,7 @@ year = 2003
 venue = "Invent. Math. 154 (2003), 223-331"
 arxiv = "math/9904076v5"
 locator_scheme = "theorem"
-locator = "Definitions 10.4.1, 10.4.2; Lemmas 10.4.3, 10.4.5, 10.4.6; §10.4 (Step 5 of the proof of Lemma 10.4.3)"
+locator = "Lemmas 10.4.3, 10.4.5, 10.4.6; §10.4"
 url = "https://arxiv.org/abs/math/9904076v5"
 fetched_at = "2026-12-07T20:06:12Z"
 sha256 = "2f7a0bce5871db86bf84f54c4562fc053c53a4313180a6eecb66587d21e4fcfe"
@@ -109,7 +109,7 @@ licence_class = "operator-local"
 status = "certified"
 accessed = "2026-12-07"
 version_note = "read as arXiv:math/9904076v5; numbering of that version"
-cited_for = ["Layer 5: pi-desingularization (Lemma 10.4.3) including independent cones that are faces of no dependent cone (Step 5)", "Layer 2: unimodular relations of a pi-nonsingular circuit (Lemmas 10.4.5, 10.4.6)"]
+cited_for = ["4.5: pi-desingularization (Lemma 10.4.3, §10.4), including independent cones that are faces of no dependent cone", "2.4: unimodular relations of a pi-nonsingular circuit (Lemmas 10.4.5, 10.4.6)", "6.1: Lemma 10.4.3 states no projectivity"]
 
 [[source]]
 id = "bonavero2002"
@@ -119,7 +119,7 @@ year = 2002
 venue = "Séminaire Bourbaki 2000/2001, exposé 880, Astérisque 282 (2002), 1-37"
 arxiv = "math/0011043v1"
 locator_scheme = "theorem"
-locator = "Théorèmes 3.1, 3.2, 3.3, 3.4, 3.5; §3.5"
+locator = "Théorèmes 3.1, 3.2, 3.4, 3.5"
 url = "https://arxiv.org/abs/math/0011043v1"
 fetched_at = "2026-12-07T20:06:17Z"
 sha256 = "7b5f50d11839aea7b5e3301f6211581c6fe2986c6729881c44ccd9beb06c5a23"
@@ -127,7 +127,7 @@ licence_class = "operator-local"
 status = "certified"
 accessed = "2026-12-07"
 version_note = "read as arXiv:math/0011043v1; Théorèmes 3.1-3.5 carry the same numbers in the published exposé (Numdam copy held by the operator). Théorème 3.4 (De Concini-Procesi) is stated without proof"
-cited_for = ["Layer 1: De Concini-Procesi domination (Théorème 3.4), toric Moishezon (Théorème 3.5)", "Layer 5: pi-desingularization (Théorème 3.2)", "Layer 6: T2 for complete fans (Théorème 3.1)"]
+cited_for = ["1.2, 1.3: De Concini-Procesi domination (Théorème 3.4)", "1.4: toric Moishezon (Théorème 3.5)", "4.5: pi-desingularization (Théorème 3.2)", "6.2: weak factorization of complete fans (Théorème 3.1)"]
 
 [[source]]
 id = "hu2002"
@@ -137,7 +137,7 @@ year = 2002
 venue = "Discrete Comput. Geom. 28 (2002), 151-174"
 arxiv = "math/0004171v1"
 locator_scheme = "theorem"
-locator = "§1 (Definition 1.1 and the paragraphs after Definition 1.2); Lemma 4.1; Definition 4.2; Proposition 4.3"
+locator = "Lemma 4.1; Proposition 4.3"
 url = "https://arxiv.org/abs/math/0004171v1"
 fetched_at = "2026-12-07T20:06:20Z"
 sha256 = "3291faa890d70ffb79653a178239dccc1145b1464b5f2231b0a528fabb13b8c5"
@@ -145,7 +145,7 @@ licence_class = "operator-local"
 status = "certified"
 accessed = "2026-12-07"
 version_note = "read as arXiv:math/0004171v1; numbering of that version, the published numbering not checked. Hu takes normal cones by maxima"
-cited_for = ["Layer 4: level fans of a polytope (complete projective case)"]
+cited_for = ["5.3: level fans of the normal fan of a polytope are the normal fans of its slices (absolutely projective complete case)"]
 
 [[source]]
 id = "dasilva-karu2011"
@@ -173,7 +173,7 @@ year = 2024
 venue = "preprint"
 arxiv = "2404.05930v2"
 locator_scheme = "theorem"
-locator = "Theorem 1.1; Corollary 1.2; §7.1; Question 7.1"
+locator = "Theorem 1.1; Corollary 1.2; Question 7.1"
 url = "https://arxiv.org/abs/2404.05930v2"
 fetched_at = "2026-12-07T20:06:26Z"
 sha256 = "b6035e518ee5e2b775986927f11ecd5f219f2f9e203f57cce708225f29d106b9"
@@ -192,7 +192,7 @@ venue = "J. Geom. 100 (2011), 147-169"
 doi = "10.1007/s00022-011-0073-3"
 arxiv = "1107.2483v2"
 locator_scheme = "theorem"
-locator = "(1.7) (semifans, fans, completions); Theorem (5.3); Corollary (5.4)"
+locator = "Theorem (5.3); Corollary (5.4)"
 url = "https://arxiv.org/abs/1107.2483v2"
 fetched_from = "https://arxiv.org/pdf/1107.2483v2"
 fetched_at = "2026-12-07T20:17:37Z"
@@ -201,7 +201,7 @@ licence_class = "open-repository"
 status = "certified"
 accessed = "2026-12-07"
 version_note = "read as arXiv:1107.2483v2 (2014); numbering of that version, the published numbering not checked"
-cited_for = ["Layer 1: every rational fan is a subfan of a complete rational fan, simplicial if it is (the fan form of the completion used in the proof of amr1999 Theorem 2.3)"]
+cited_for = ["1.1: every rational fan is a subfan of a complete rational fan, simplicial if it is (the fan form of the completion used in the proof of amr1999 Theorem 2.3)"]
 
 [[source]]
 id = "wlodarczyk1997"
@@ -216,7 +216,7 @@ licence_class = "none"
 status = "uncertified"
 accessed = "2026-12-07"
 version_note = "not opened: cited for attribution only (T2 for complete fans). The DOI resolves to this title; the publisher page refused the sources service (HTTP 403). Every statement of the roadmap that this work proves is read from amr1999, wlodarczyk2003 or wlodarczyk2009"
-cited_for = ["Layer 6: attribution of T2 for complete regular fans"]
+cited_for = ["6.2: attribution of weak factorization of complete regular fans"]
 
 [[source]]
 id = "morelli1996"
@@ -230,7 +230,7 @@ licence_class = "none"
 status = "uncertified"
 accessed = "2026-12-07"
 version_note = "not opened: cited for attribution only (cobordisms of fans, pi-desingularization, T2 for complete fans). The proofs used by the roadmap are read from amr1999, wlodarczyk2003 and wlodarczyk2009, which also record the gaps of the original"
-cited_for = ["Layers 2, 5, 6: attribution"]
+cited_for = ["Layers 2, 4, 6: attribution (cobordisms of fans, pi-desingularization, weak factorization)"]
 
 [[source]]
 id = "sumihiro1974"
@@ -245,7 +245,7 @@ licence_class = "none"
 status = "uncertified"
 accessed = "2026-12-07"
 version_note = "not opened: cited for attribution only; the fan form used by the roadmap is read from rohrer2011. The Project Euclid landing page gave the sources service no PDF link"
-cited_for = ["Layer 1: attribution of the completion of fans"]
+cited_for = ["1.1: attribution of the completion of fans"]
 
 [[source]]
 id = "deconcini-procesi1985"
@@ -260,4 +260,4 @@ licence_class = "none"
 status = "waived"
 resolution = "https://github.com/TauCetiProject/TauCetiRoadmapJobs/issues/26495#issuecomment-7495573024"
 version_note = "not opened: the request for a legal copy (Project Euclid gave the sources service no PDF link) was answered by a waiver, so the work is cited by its locator alone and its lemma number is not given. The statement used (domination of a complete regular fan by regular star subdivisions along two-dimensional cones) is read from bonavero2002, Théorème 3.4, which attributes it to this work without proof"
-cited_for = ["Layer 1: domination of complete regular fans by regular star subdivisions along two-dimensional cones (T5 (a), target 1.2), attribution and statement only"]
+cited_for = ["1.3: domination of complete regular fans by regular star subdivisions along two-dimensional cones, attribution and statement only"]
