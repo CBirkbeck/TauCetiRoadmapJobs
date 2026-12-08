@@ -1,0 +1,16 @@
+{
+ "review": {
+  "status": "accepted",
+  "reviewer": "independent-review-PRREVIEW-AnabelianGeometryAndNonabelianChabauty~25",
+  "head": "dbb307908fdee0e395cb3ca43d68b82beb535dea",
+  "pr": 4811,
+  "folder": "AnabelianGeometryAndNonabelianChabauty",
+  "date": "2026-12-08",
+  "findings": 0,
+  "blocking": 0,
+  "corrections": 2,
+  "format_notes": 3,
+  "notes": "review of the change against main: 28 changed lines since 7d85c93. Checked: the new §2.14 (statement (a)-(d), route, five Checks) recomputed on A^1 in characteristic p, G_m, an elliptic curve, P^2 and an order-2 character; the added downstream-consumer line against EllAdicHomotopyTypesAndWeights §§8.4-8.5 and its contract (same hypotheses and objects); suppliers IG.0.3 and EtaleCohomologyFoundations §§F.0.2, F.3, F.4.5 on main; §1.3 with Stacks Lemmas 59.64.4 and 59.65.1 at their locators; ownership (the unipotent completion is owned here only; the group-Lie cohomology comparison is owned by CohomologyOfGroupSchemesAndCurrentAlgebras §§1.3, 3.3, uncited: C01); seeded sample: only §2.14 falls in the change and it carries no locator (C02); previous review: C01 moot, N01 still in untouched text (N03); dependency check 0 problems; automatic checks all passed; elaboration gives only the sorry warning; Suggested.lean unchanged; trial merge with the head of #3027 conflicts only in a paragraph this pull request does not change.",
+  "text": "624034684ab05899"
+ }
+}
