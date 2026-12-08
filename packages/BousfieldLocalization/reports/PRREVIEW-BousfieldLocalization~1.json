@@ -1,0 +1,16 @@
+{
+ "review": {
+  "status": "needs_changes",
+  "reviewer": "independent-review-PRREVIEW-BousfieldLocalization~1",
+  "head": "d0bfb5b3151a1c5eea1b7a2dad7a78cfb7ea6fc7",
+  "pr": 4667,
+  "folder": "ModelCategoryTheory/BousfieldLocalization",
+  "date": "2026-12-08",
+  "findings": 8,
+  "blocking": 8,
+  "corrections": 5,
+  "format_notes": 2,
+  "notes": "Full review. Sources read at their locators: HTT (author's PDF, 9 April 2017) section A.3.7 complete; Dugger, Universal homotopy theories (arXiv v1) sections 2-3; Dugger, Combinatorial model categories have presentations (arXiv v1) sections 1-7; 19 locators checked, including all six sampled targets. Findings: R01 (P1) false clause in 3.3.1; R02 generating category of 3.3.2 supported only for simplicial M; R03 2.2.1 unsupported at the generality 3.3.3 uses; R04 uniqueness in 3.2.2 fails off cofibrant objects; R05 proof route of 2.1.1 fails for non-cofibrant domains; R06 SSet.IsWeakHomotopyEquivalence absent at the pinned Tau Ceti; R07 Postnikov Check false off Kan complexes; R08 same theorems planned by EnrichedLocalization Layer 3 in open pull request 2269. All 34 cited sibling section labels resolved at the open heads. Targeted build succeeds with sorry the only warning; signatures checked with #check (no binder lost); one-tactic probe does not close the theorem. Dependency check: no UPWARD line; three cycle lines set aside as false positives (the family index is treated as one roadmap). Automatic import check is real and is a format note (import of Part KanQuillen's Suggested module). Three source issues recorded for HTT. One question left for a human: which of the two open roadmaps owns the subject.",
+  "text": "e3fbecb591239905"
+ }
+}
