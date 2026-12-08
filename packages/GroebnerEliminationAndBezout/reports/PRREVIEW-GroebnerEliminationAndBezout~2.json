@@ -1,0 +1,16 @@
+{
+ "review": {
+  "status": "accepted",
+  "reviewer": "independent-review-PRREVIEW-GroebnerEliminationAndBezout~2",
+  "head": "2150d22273568f5ad97c5f581be0a79c2ad1143d",
+  "pr": 4774,
+  "folder": "GroebnerEliminationAndBezout",
+  "date": "2026-12-08",
+  "findings": 0,
+  "blocking": 0,
+  "corrections": 2,
+  "format_notes": 1,
+  "notes": "Full re-review. The four remarks of the previous review (Liang locators for 5.3/5.4, the chosen hilbertPolynomial, deg P < n for P != 0, the field of the cubic Checks) are all repaired. Adversarial pass over every statement with computed values (21 rows); worked examples recomputed by hand, including the grevlex example of 5.3. Sources: 5 locators in Fulton and 3 in Liang (arXiv:1905.07517v3) checked against the text, all correct; Cox-Little-O'Shea (IVA, UAG), Becker-Weispfenning and von zur Gathen-Gerhard are paywalled and not verifiable. Cross-roadmap citations resolved on main and at the open heads of MacaulayHilbertFunctions and PolynomialRemainderSequencesAndResultants. Dependency check: 0 problems. Suggested.lean elaborates with 21 sorry warnings only; the one-tactic probe closes none. All automatic checks passed. Two small corrections (a Check of 5.3 points at the wrong Check; four Checks hold only outside characteristic 2 or 3 and do not name the field) and one format note.",
+  "text": "724d5ca7900334e8"
+ }
+}
