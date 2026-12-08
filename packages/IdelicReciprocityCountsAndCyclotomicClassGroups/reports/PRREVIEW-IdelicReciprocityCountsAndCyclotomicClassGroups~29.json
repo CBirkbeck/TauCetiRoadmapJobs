@@ -1,0 +1,28 @@
+{
+ "review": {
+  "status": "accepted",
+  "reviewer": "independent-review-PRREVIEW-IdelicReciprocityCountsAndCyclotomicClassGroups~29",
+  "head": "73cfb5f846f8319caa3d4bbfc5aab4877a108dfd",
+  "pr": 3533,
+  "folder": "ShortGRH/IdelicReciprocityCountsAndCyclotomicClassGroups",
+  "date": "2026-12-08",
+  "findings": 0,
+  "blocking": 0,
+  "corrections": 1,
+  "format_notes": 0,
+  "notes": "incremental re-review of 8 changed lines since 0773b4c: the three changed passages (method paragraphs of 4.5 and 4.6, last clause of 5.1 (f)) read against 4.5 (b1), (b2), (c), (d) and 5.1 (3); both small corrections of the previous review repaired; title and full description read against the head and the change from main (table row, Selmer bullet, counts, letters of 4.5, suppliers, constants, stated order against the two other open pull requests): one small correction, the description omits the retitled Layers 3-5 and sixteen sections. Seeded sample falls in the change at 4.6 only, which cites no source. Automatic checks pass for the folder; dependency check 0 problems; Suggested.lean elaborates with no output and declares nothing.",
+  "text": "4f4d76cf33ac5f88",
+  "carried": {
+   "from": "73cfb5f846f8319caa3d4bbfc5aab4877a108dfd",
+   "head": "73cfb5f846f8319caa3d4bbfc5aab4877a108dfd",
+   "findings": 1,
+   "lines": 0,
+   "folders": [],
+   "corrections": true
+  },
+  "rewrote": {
+   "from": "4f4d76cf33ac5f88",
+   "to": "4f4d76cf33ac5f88"
+  }
+ }
+}
