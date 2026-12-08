@@ -1,0 +1,27 @@
+{
+ "review": {
+  "status": "accepted",
+  "reviewer": "independent-review-PRREVIEW-OneSidedPrimeSumBoundsAndAdmissibleData~23",
+  "head": "0773b4c86c5a100d70cb42873b2c55054b4365bc",
+  "pr": 3533,
+  "folder": "ShortGRH/OneSidedPrimeSumBoundsAndAdmissibleData",
+  "date": "2026-12-08",
+  "findings": 0,
+  "blocking": 0,
+  "corrections": 1,
+  "format_notes": 4,
+  "notes": "review of the change against main: 478 changed lines since c5393aa. Checked every changed passage: 1.1 on the zeroth Fitting ideal with the determinant criterion, its statements (h)-(j) and four Checks (recomputed), the Proof route of 6.2 against ZerosOfLFunctions 8.7 (Dirichlet series, main terms and the tail integral recomputed), 7.2 (e) against ArakelovGeometryAndAbelianHeights 1.3, the index 7.3, the additions to 0.2, 1.2, 1.3 (c), 1.4, 5.1, 5.3 and the docstring of Suggested.lean. Seeded sample: 1.2, 1.4, 5.3, 6.2, 7.2, 7.3 fall in the change; no new source locator. 15 library declarations opened at the pins; supplier sections resolved on main and at the head. Automatic checks all passed; dependency check 0 problems; Suggested.lean elaborates with sorry the only warning. Record against the merge base kept (8 layers, ids and subjects stable); the decision of the human reviewers on Fitting ideals applied to 7.3. No finding; one small correction (a Needs line of 1.1 omits PadicMeasuresIwasawaAlgebras 6.5a) and four format notes. Not verifiable: the cut part of the description; two claims about what [ShortProof] states.",
+  "text": "742c0f1df07aaf89",
+  "carried": {
+   "from": "0773b4c86c5a100d70cb42873b2c55054b4365bc",
+   "head": "202dce65e82f3451841517d8750b5ea0c88e6f66",
+   "findings": 1,
+   "lines": 3,
+   "folders": [
+    "ShortGRH/OneSidedPrimeSumBoundsAndAdmissibleData"
+   ],
+   "corrections": true,
+   "onto": "94d387f143c1d7ac933082f98b7caed604a872b3"
+  }
+ }
+}
