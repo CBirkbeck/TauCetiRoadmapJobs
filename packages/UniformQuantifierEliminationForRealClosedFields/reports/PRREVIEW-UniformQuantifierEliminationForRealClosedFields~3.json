@@ -1,0 +1,16 @@
+{
+ "review": {
+  "status": "accepted",
+  "reviewer": "independent-review-PRREVIEW-UniformQuantifierEliminationForRealClosedFields~3",
+  "head": "153d0a4c20292671d91ff4366096572d06c381eb",
+  "pr": 4759,
+  "folder": "UniformQuantifierEliminationForRealClosedFields",
+  "date": "2026-12-08",
+  "findings": 0,
+  "blocking": 0,
+  "corrections": 1,
+  "format_notes": 0,
+  "notes": "incremental re-review of 120 changed lines since 08b519a. Checked: the three previous small corrections (all repaired); the changed passages of the README (Summary transfer bullet, citation of 1.2 against Cohen-Mahboubi 6.2.1 p. 31, prose form of the Boolean cases in 2.2, the bullet of Beyond this roadmap against PositivstellensatzAndHilbertSeventeenth at its open head and RealSurfacePeriodIndex 0.5a on main); the Lean diff (five one-term theorems removed, three proofs of 2.3 rewritten, no signature changed), with computed instances for the rewritten proofs; elaboration of Suggested.lean (11 sorry warnings only); dependency check (0 problems, no UPWARD or CYCLE); no change outside the folder; the pull request's title and description against the head. The two added Bochnak-Coste-Roy locators could not be read (uncertified). One automatic check set aside as a false positive (a Mathlib name ending in a prime).",
+  "text": "80cc68f5a377edb9"
+ }
+}
