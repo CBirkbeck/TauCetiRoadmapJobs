@@ -83,7 +83,7 @@ year = 2009
 venue = "Algebraic geometry, Seattle 2005, Part 2, Proc. Sympos. Pure Math. 80, Amer. Math. Soc. (2009), 957-1004"
 arxiv = "math/0601649v1"
 locator_scheme = "theorem"
-locator = "Proposition 1.3.2; Lemmas 1.6.1, 1.7.2, 1.9.2, 1.10.1, 1.10.2; Proposition 1.10.3; Definitions 3.1.1, 3.1.2, 3.3.1, 3.4.1, 3.6.1; Lemmas 3.1.3, 3.4.2, 3.4.5, 3.6.2, 3.7.1; Corollary 3.6.3; Lemma 4.1.1; Definitions 4.1.2, 4.2.1, 4.4.1; §4.2; Lemmas 4.3.1, 4.3.2; Corollaries 4.3.3, 4.3.4, 4.4.2; Lemmas 4.5.1-4.5.3; §4.6 (Steps 1-6); Theorem 4.7.1 and its proof"
+locator = "Proposition 1.3.2; Lemmas 1.6.1, 1.7.2, 1.9.2, 1.10.1, 1.10.2; Proposition 1.10.3; Definitions 3.1.1, 3.1.2, 3.3.1, 3.4.1, 3.6.1; Lemmas 3.1.3, 3.4.2, 3.4.5, 3.6.2, 3.7.1; Corollaries 3.4.4, 3.6.3; Lemma 4.1.1; Definitions 4.1.2, 4.2.1, 4.4.1; §4.2; Lemmas 4.3.1, 4.3.2; Corollaries 4.3.3, 4.3.4, 4.4.2; Lemmas 4.5.1-4.5.3; §4.6 (Steps 1-6); Theorem 4.7.1 and its proof"
 url = "https://arxiv.org/abs/math/0601649v1"
 fetched_at = "2026-12-07T20:05:58Z"
 sha256 = "811c0cbf4c8376cc073302b74a8dd7b1b26cfeac44bd2d39527f99e72f3cded8"
@@ -91,7 +91,7 @@ licence_class = "operator-local"
 status = "certified"
 accessed = "2026-12-07"
 version_note = "read as arXiv:math/0601649v1; numbering of that version"
-cited_for = ["Conventions, 2.1-2.4: positive and negative rays, cobordisms, circuits of a simplicial dependent cone, general and regular circuit operations (Definitions 3.1.1, 3.1.2, 3.3.1, 3.4.1, 3.6.1, Lemmas 3.1.3, 3.4.2, 3.4.5, 3.6.2, Corollary 3.6.3)", "4.1-4.5: normal relations, types, mid-point and box-point subdivisions, pi-desingularization (Lemma 3.7.1, §4)", "5.1-5.4: relatively projective cobordisms, printed for varieties (Proposition 1.3.2, Lemmas 1.6.1-1.10.2, Proposition 1.10.3, proof of Theorem 4.7.1)", "6.2: weak factorization of complete fans (Theorem 4.7.1)"]
+cited_for = ["Conventions, 2.1-2.4: positive and negative rays, cobordisms, circuits of a simplicial dependent cone, general and regular circuit operations (Definitions 3.1.1, 3.1.2, 3.3.1, 3.4.1, 3.6.1, Lemmas 3.1.3, 3.4.2, 3.4.5, 3.6.2, Corollaries 3.4.4, 3.6.3)", "4.1-4.5: normal relations, types, mid-point and box-point subdivisions, pi-desingularization (Lemma 3.7.1, §4)", "5.1-5.4: relatively projective cobordisms, printed for varieties (Proposition 1.3.2, Lemmas 1.6.1-1.10.2, Proposition 1.10.3, proof of Theorem 4.7.1)", "6.2: weak factorization of complete fans (Theorem 4.7.1)"]
 
 [[source]]
 id = "wlodarczyk2003"

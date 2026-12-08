@@ -16,20 +16,23 @@ are fans for `liftLattice i : N × ℤ →+ V × ℝ`, the vertical vector is `v
 projection `π` is the first projection `LinearMap.fst ℝ V ℝ`. A cobordism, written Σ in the
 README, is written `Θ` here, since `Σ` is reserved notation in Lean.
 
-The headline theorems, all stated below:
+The headline theorems of the README's summary on fans, all stated below:
+
+* `reflTransGen_isElementaryStep_iff_exists_cobordism` (README 3.7): two regular fans are joined
+  by a chain exactly when they bound a simplicial, collapsible, π-nonsingular cobordism.
+* `exists_piNonsingular_starSubdivisions` (README 4.5): π-desingularization.
+* `exists_chain_of_isProjectiveSubdivision` (README 6.1): relative factorization.
+* `exists_chain_of_support_eq` (README 6.2): weak factorization of regular fans with the
+  projectivity index.
+
+Also stated below are the two deep results of Layer 1, through which the README obtains
+collapsible cobordisms between complete fans from projectivity (README 3.6):
 
 * `exists_regularStarSubdivisions_forall_le` (README 1.3): domination of a regular fan, by
   regular star subdivisions along two-dimensional cones, below any fan whose support contains
   its support.
 * `exists_regularStarSubdivisions_isAbsolutelyProjective` (README 1.4): the toric Moishezon
   theorem.
-* `reflTransGen_isElementaryStep_iff_exists_cobordism` (README 3.7): two regular fans with the
-  same support are joined by a chain exactly when they bound a simplicial, collapsible,
-  π-nonsingular cobordism.
-* `exists_piNonsingular_starSubdivisions` (README 4.5): π-desingularization.
-* `exists_chain_of_isProjectiveSubdivision` (README 6.1): relative factorization.
-* `exists_chain_of_support_eq` (README 6.2): weak factorization of regular fans with the
-  projectivity index.
 
 Not statable at the pins: the factorization of regular generalized cone complexes (README 7.2),
 its form for two regular cone complexes with a common subdivision (README 7.3), and its
@@ -219,12 +222,12 @@ def IsCollapsible {N V : Type*} [AddCommGroup N] [AddCommGroup V] [Module ℝ V]
   ∀ δ : PointedCone ℝ (V × ℝ), ¬Relation.TransGen (CircuitEdge Θ) δ δ
 
 /-- **Chains and cobordisms** (README 3.7; the fan form of Abramovich–Matsuki–Rashid,
-Proposition 6.1, with Proposition 4.7 and Theorem 3.2). Two regular fans with the same support
-are joined by a chain of elementary steps exactly when there is a simplicial, collapsible,
-π-nonsingular cobordism between them. -/
+Proposition 6.1, with Proposition 4.7 and Theorem 3.2). Two regular fans are joined by a chain
+of elementary steps exactly when there is a simplicial, collapsible, π-nonsingular cobordism
+between them; either side forces the two supports to be equal. -/
 theorem reflTransGen_isElementaryStep_iff_exists_cobordism {N V : Type*} [AddCommGroup N]
     [AddCommGroup V] [Module ℝ V] {i : N →+ V} {Δ Δ' : Fan i} (hΔ : Δ.IsRegular)
-    (hΔ' : Δ'.IsRegular) (hsupp : Δ.support = Δ'.support) :
+    (hΔ' : Δ'.IsRegular) :
     Relation.ReflTransGen IsElementaryStep Δ Δ' ↔
       ∃ Θ : Fan (liftLattice i), IsCobordism Θ Δ Δ' ∧
         (∀ τ ∈ Θ.cones, PointedCone.IsSimplicial τ) ∧ IsCollapsible Θ ∧ IsPiNonsingular Θ := by

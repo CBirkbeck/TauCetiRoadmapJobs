@@ -18,7 +18,7 @@ The headline theorems are these.
   and it can be chosen so that its fans up to some index are projective subdivisions of Δ and the
   remaining ones projective subdivisions of Δ′; when Δ and Δ′ are complete and absolutely projective
   (the fans of projective toric varieties), every fan of the chain is absolutely projective.
-- *Chains and cobordisms.* Two regular fans with the same support are joined by a chain exactly
+- *Chains and cobordisms.* Two regular fans are joined by a chain exactly
   when they are the two boundaries of a simplicial, collapsible, π-nonsingular cobordism of fans in
   `N ⊕ ℤ`; and every simplicial cobordism becomes π-nonsingular after finitely many star
   subdivisions that keep its π-nonsingular independent cones.
@@ -40,7 +40,8 @@ How to read the build. Layer 0 sets up chains of regular fans and the bookkeepin
 projectivity. Layer 1 proves completion of fans, the De Concini–Procesi domination (a regular fan
 is refined below any fan with larger support by regular star subdivisions along two-dimensional
 cones), and the toric Moishezon theorem (a complete regular fan becomes the fan of a projective
-toric variety after such steps). Layer 2 introduces cobordisms of fans in one dimension higher,
+toric variety after such steps), through which Layer 3 obtains collapsible cobordisms between
+complete fans from projectivity. Layer 2 introduces cobordisms of fans in one dimension higher,
 their circuits and the circuit operations; Layer 3 collapsibility, and the passage between
 collapsible π-nonsingular cobordisms and chains; Layer 4 π-desingularization. Layer 5 treats cobordisms projective over a base fan and their level fans,
 which carry the projectivity of the intermediate fans. Layer 6 proves the factorization theorems
@@ -139,8 +140,8 @@ API, proved here:
 
 - On the quadrant fan, the star subdivision along the quadrant adds the ray through `(1,1)` and is
   an elementary step. The fan with the rays `e₁`, `(1,2)`, `e₂` subdivides the quadrant but is not
-  regular (`⟨e₁, (1,2)⟩` has multiplicity 2), so it is joined to nothing by a chain: a definition of
-  steps by arbitrary star subdivisions would accept it.
+  regular (`⟨e₁, (1,2)⟩` has multiplicity 2), so no elementary step starts or ends at it and a chain
+  joins it only to itself: a definition of steps by arbitrary star subdivisions would accept it.
 - Along the ray `ℝ_{≥0}e₁` of the quadrant fan the star subdivision is the quadrant fan itself;
   the dimension bound keeps such identity steps out of the count of lengths.
 
@@ -252,9 +253,8 @@ and R has lost an element. Hence the pair `(m, |R|)` decreases lexicographically
 R is cleared (m is recomputed when R becomes empty, and can only drop), and the process stops with
 no cut cone. Choosing a fresh ray of R at each step does not give this measure: for the orthant
 fan of `ℤ³` and `ℓ = (2, −1, −2)`, the step along `⟨e₁, e₂⟩` adds `(1,1,0)` with `ℓ = 1` and raises
-the number of cut cones through `e₃` from one to two. This route is not printed: the statement it
-serves (1.3) is printed without proof in the texts read, and the original is cited by its locator
-alone. *Needs:* 0.1; Tau Ceti
+the number of cut cones through `e₃` from one to two. This route is the roadmap's own: Bonavero
+states the result it serves (1.3) without proof. *Needs:* 0.1; Tau Ceti
 `TauCeti.Toric.Fan.starSubdivisionAlong`, `TauCeti.Toric.IsRegularCone`; Mathlib
 `PointedCone.IsSimplicial`.
 
@@ -272,7 +272,9 @@ alone. *Needs:* 0.1; Tau Ceti
 ### 1.3 Domination
 
 Prove (the De Concini–Procesi lemma in its fan form, Bonavero, Théorème 3.4, stated there for
-complete regular fans; De Concini–Procesi, cited by its locator alone): if Φ is a regular fan and Ψ a
+complete regular fans without proof; De Concini–Procesi, the lemma eliminating the indeterminacy of
+an equivariant birational map of smooth complete toric varieties by blowing up orbit closures of
+codimension two): if Φ is a regular fan and Ψ a
 fan whose support contains that of Φ, a finite chain of regular star subdivisions along
 two-dimensional cones, starting from Φ, ends in a fan each of whose cones lies in a cone of Ψ. In
 particular, for complete regular fans Φ and Φ′ such a chain from Φ ends in a fan each of whose cones
@@ -388,12 +390,14 @@ API, proved here:
 - For p in the relative interior of a cone γ, whether `p − εv₀` lies in `|Σ|` for small ε depends
   only on γ, namely on whether some cone ζ containing γ has `−v₀` in `ζ + span(γ)`; so the lowest
   points of `|Σ|` form a union of relative interiors of cones.
-- The empty fan is a cobordism between empty fans; a cobordism between Δ₋ and Δ₊ is one between
-  the reflected fans after `t ↦ −t`, with the boundaries exchanged; a cobordism with no dependent
-  cone has `∂₋Σ = ∂₊Σ = Σ`.
+- The empty fan is a cobordism between empty fans; the image of a cobordism Σ between Δ₋ and Δ₊
+  under `t ↦ −t` is a cobordism between Δ₊ and Δ₋, the images of `∂₊Σ` and `∂₋Σ` being its lower and
+  upper boundaries; a cobordism with no dependent cone has `∂₋Σ = ∂₊Σ = Σ`.
 - A π-independent cone of a cobordism that is a face of no dependent cone lies in both boundaries:
   for a maximal such τ and p in its relative interior, `p ∓ εv₀` in a cone γ would force `γ ⊇ τ`,
-  hence `γ = τ`, hence `v₀` in the span of τ.
+  hence `γ = τ`, hence `v₀` in the span of τ. So the relative interior of τ consists of lowest and
+  of highest points of `|Σ|`, which by the support condition lie in `|∂₋Σ|` and in `|∂₊Σ|`; hence τ
+  is a face of a cone of each boundary, and both boundaries are closed under faces.
 
 **Checks.**
 
@@ -406,8 +410,8 @@ API, proved here:
 ### 2.3 Circuit structure of a simplicial dependent cone
 
 Let η be a simplicial dependent cone with rays `ρ_1, …, ρ_m` and relation `Σ r_j u_{ρ_j} = v₀`
-(Conventions). Prove (Włodarczyk 2009, Lemmas 3.4.2 and 3.4.5, Definition 3.4.1;
-Abramovich–Matsuki–Rashid, Theorem 3.2, (3.2.2)):
+(Conventions). Prove (Włodarczyk 2009, Definition 3.4.1, Lemma 3.4.2, Corollary 3.4.4 and the fan
+statement of Lemma 3.4.5; Abramovich–Matsuki–Rashid, Theorem 3.2, (3.2.2)):
 
 - both signs occur among the `r_j`, by π-strict convexity; the circuit of η is spanned by the rays
   with `r_j ≠ 0`; write `η₊` and `η₋` for the faces spanned by the positive and by the negative rays;
@@ -515,28 +519,56 @@ API, proved here:
 Let Σ be a simplicial cobordism between Δ₋ and Δ₊ and δ a circuit with no incoming edge. Prove: the
 union Σ° of the closed stars of the other circuits and of `∂₊Σ` is a subfan and a simplicial
 cobordism between a fan Δ₋° and Δ₊, its circuits are those of Σ other than δ with the edges of Σ
-among them, and Δ₋° is Δ₋ with `π(∂₋St(δ))` replaced by `π(∂₊St(δ))`. If Σ is π-nonsingular, Δ₋ and
+among them, and Δ₋° is Δ₋ with `π(∂₋St(δ))` replaced by `π(∂₊St(δ))`. Moreover `St(δ) ∪ ∂₋Σ` is a
+simplicial cobordism between Δ₋ and Δ₋° whose only circuit is δ, its intersection with Σ° is its
+upper boundary, which is `∂₋Σ°`, and Σ is their composite (2.5). If Σ is π-nonsingular, Δ₋ and
 Δ₋° are regular, `π(δ₋)` is a cone of Δ₋ and `π(δ₊)` one of Δ₋°, every cone of Δ₋ containing `π(δ₋)` is a
 cone of `π(∂₋St(δ))`, and `Δ₋ * π(δ₋) = Δ₋° * π(δ₊)`. (Abramovich–Matsuki–Rashid, proof of
 Proposition 6.1, which removes the circuits in an order compatible with the circuit graph.) Route:
 on every vertical line the pieces of `|Σ|` in the closed star of δ form one segment, at the bottom of
-`|Σ|` over that line because δ has no incoming edge; the cones of `∂₋St(δ)` through `δ₋` cover a
+`|Σ|` over that line because δ has no incoming edge; every cone of Σ outside `St(δ) ∪ ∂₋Σ` lies in
+Σ° (3.1), so over each point `|St(δ) ∪ ∂₋Σ|` is the bottom part of `|Σ|`, `|Σ°|` the rest, and the two
+meet in the lowest points of `|Σ°|`; the cones of `∂₋St(δ)` through `δ₋` cover a
 neighbourhood of the relative interior of `δ₋` in `|∂₋Σ|`, since the vertical line through a point of
-the relative interior of `δ₋` enters the relative interior of δ; then 2.4. *Needs:* 2.2–2.4, 3.1.
+the relative interior of `δ₋` enters the relative interior of δ; then 2.4. *Needs:* 2.2–2.5, 3.1.
 
 **Checks.**
 
 - For the one-circuit cobordism of 2.2, `Σ° = ∂₊Σ`, and `Δ₋°` is the star subdivision of the quadrant
   at `(1,1)`; here `δ₊` is a ray and the identity of 2.4 reads `Δ₋ * (quadrant) = Δ₋°`.
+- Over the two quadrants `Q₁ = ⟨e₁,e₂⟩`, `Q₂ = ⟨e₂,−e₁⟩`, the cones
+  `δ₁ = ⟨(e₁,0), (e₂,0), ((1,1),1)⟩` and `δ₂ = ⟨(e₂,0), (−e₁,0), ((−1,1),1)⟩` with their faces form a
+  cobordism between the fan of the two quadrants and the fan obtained from it by the star
+  subdivisions at `(1,1)` and at `(−1,1)`; its circuits are `δ₁`, `δ₂`, with no edge. For `δ = δ₁`,
+  `Σ° = St(δ₂) ∪ ∂₊Σ` and `∂₋Σ°` consists of the two upper cones over `Q₁` and `Q₂ × {0}`. The
+  closed star `St(δ₁)` meets Σ° only in its upper boundary, which lies over `Q₁`, so it does not
+  compose with Σ° by 2.5; `St(δ₁) ∪ ∂₋Σ` adds `Q₂ × {0}`, and its upper boundary is `∂₋Σ°`.
 
 ### 3.3 Star subdivisions and composition preserve collapsibility
 
 Prove: a simplicial cobordism obtained from a collapsible one by a star subdivision at a lattice point
 is collapsible (Abramovich–Matsuki–Rashid, Lemma 4.8); the composite of two simplicial collapsible
-cobordisms (2.5) is collapsible (Abramovich–Matsuki–Rashid, Proposition-Definition 4.6). Route: write
-the cobordism as the composite of the closed stars of its circuits in an order compatible with the
-graph and of its upper boundary, and subdivide each piece. *Needs:* 2.5, 3.1, 3.2;
-ConeComplexesAndSubdivisions §3.3.
+cobordisms (2.5) is collapsible (Abramovich–Matsuki–Rashid, Proposition-Definition 4.6). Route for
+the composite: its circuits, with their closed stars, are those of the two pieces, and an edge
+between circuits of different pieces goes from the lower piece to the upper one, since over each
+point the lower piece fills the part of the segment below the common boundary. Route for the star
+subdivision Σ*v at a lattice point v, first when Σ has a single circuit δ: every dependent cone of Σ
+contains δ (2.1), and two of them that meet over a point x have over x the fibre of their common
+face (points over x differ by a multiple of `v₀`, a combination of the rays of δ), so the vertical
+segment of `|Σ|` over x lies in one cone of Σ. A function k witnessing that Σ*v is a projective
+subdivision of Σ (0.2) is convex on that cone, with the additivity clause; its slope along `v₀` is
+the same on all cones containing a given circuit of Σ*v, and at the point p of an edge `δ₁ → δ₂` of
+Σ*v the points `p ∓ εv₀` lie in no common cone of Σ*v, so the slope at `δ₂` exceeds that at `δ₁`, and
+Σ*v has no directed cycle. In general, number the circuits `δ_1, …, δ_m` so that every edge raises
+the index, and let `Σ_{≥j}` be the cobordism left by collapsing `δ_1, …, δ_{j−1}` (3.2, with
+`Σ_{≥1} = Σ` and `Σ_{≥m+1} = ∂₊Σ`); by 3.2, Σ is the composite of the one-circuit cobordisms
+`St(δ_j) ∪ ∂₋Σ_{≥j}` and of `∂₊Σ`. A cone of Σ whose relative interior meets the support of one of
+these subfans belongs to it, so the cones of Σ*v in that support form its star subdivision at v (the
+subfan itself when v lies outside), a cobordism with the same support; hence Σ*v is the composite of
+these subdivided pieces, collapsible by the two cases above. The proof of Abramovich–Matsuki–Rashid,
+Lemma 4.8, composes the closed stars of the circuits themselves, which need not meet along full
+boundaries (3.2, second check). *Needs:* 0.2, 2.1, 2.2, 2.5, 3.1, 3.2; ConeComplexesAndSubdivisions
+§3.3.
 
 ### 3.4 The cobordism of a sequence of moves
 
@@ -575,25 +607,46 @@ and its proof). *Needs:* 2.2, 3.1.
 
 Prove: two simplicial fans with the same support are the lower and upper boundaries of a simplicial
 collapsible cobordism, empty when the fans are empty (Abramovich–Matsuki–Rashid, Theorems 2.3 and
-4.3). Route: place the first fan at height −1 and the second at height +1, join common rays by
-vertical segments, complete (1.1), cut out the region between the two levels and make it simplicial
-by barycentric star subdivisions of the non-simplicial cones in decreasing order (Theorem 2.3); make
-it part of an absolutely projective fan by star subdivisions (1.4), which by 3.5 gives a collapsible
+4.3). Route when the support is all of V: place the first fan at height −1 and the second at height
++1, join common rays by vertical segments, complete (1.1), cut out the region between the two levels
+and make it simplicial by barycentric star subdivisions of the non-simplicial cones in decreasing
+order (Theorem 2.3). The cones of the completion lying in the region cover it: a cone with a point p
+strictly between the levels and a point q outside the region meets a level at a point r of the
+open segment from p to q, r lies in a cone γ of that level, and the intersection of the cone with γ,
+a face of the cone, contains r, hence p, which would then lie on the level. Make the cobordism part
+of an absolutely projective fan by star subdivisions (1.4), which by 3.5 gives a collapsible
 cobordism between fans obtained from the two given ones by star subdivisions; close the gaps at both
-ends with the collapsible cobordisms of 3.4 and compose (2.5, 3.3). *Needs:* 1.1, 1.4, 2.2, 2.5, 3.3,
-3.4, 3.5.
+ends with the collapsible cobordisms of 3.4 and compose (2.5, 3.3). For an arbitrary common support
+the cut need not cover the region (the check below), and the proof of Abramovich–Matsuki–Rashid,
+Theorem 2.3, takes it for every support. Route then: regular subdivisions of the two fans, each
+reached by star subdivisions at lattice points through simplicial fans (ConeComplexesAndSubdivisions
+§8.3, the steps by §8.2), are joined by a chain (6.2 (i), whose route does not use this item); so the second fan is
+obtained from the first by star subdivisions at lattice points and star assemblings through
+simplicial fans, and 3.4, with the first fan at height 0 as lower boundary, gives the cobordism.
+*Needs:* for complete support 1.1, 1.4, 2.2, 2.5, 3.3, 3.4, 3.5; for any support 3.4, 6.2 and
+ConeComplexesAndSubdivisions §§8.2, 8.3.
+
+**Checks.**
+
+- Both fans the faces of the orthant of `ℤ³`: the cone `ω = ⟨(1,1,1,0), (1,1,−1,0)⟩` meets the two
+  levels and the vertical cones only in 0, so some completion contains it. Its point `(1,1,0,0)` lies
+  in the region (between `(1,1,0,−2)` and `(1,1,0,2)`), but every cone of that completion containing
+  it contains ω, hence `(1,1,−1,0)`, which is outside: the cut is not a cobordism. The route for any
+  support gives the orthant fan at height 0, a cobordism without circuits.
 
 ### 3.7 Chains and cobordisms
 
-Prove: two regular fans Δ, Δ′ with the same support are joined by a chain (0.1) if and only if there
-is a simplicial, collapsible, π-nonsingular cobordism between them (Abramovich–Matsuki–Rashid,
-Proposition 6.1, with Proposition 4.7 and Theorem 3.2; stated there for toric varieties, whose proof
-is this statement on fans). From such a cobordism a chain is read off by numbering the circuits
-compatibly with the circuit graph and collapsing them in that order (3.2), each collapse being at most
-two elementary steps; a cobordism without circuits gives the chain of length zero. Conversely the
-cobordism of 3.4 built from a chain is simplicial, collapsible and π-nonsingular. In
-`Suggested.lean` this is `reflTransGen_isElementaryStep_iff_exists_cobordism`, with Δ as the lower
-boundary. *Needs:* 0.1, 2.4, 3.1, 3.2, 3.4.
+Prove: two regular fans Δ, Δ′ are joined by a chain (0.1) if and only if there is a simplicial,
+collapsible, π-nonsingular cobordism between them (Abramovich–Matsuki–Rashid, Proposition 6.1, with
+Proposition 4.7 and Theorem 3.2; stated there for toric varieties, whose proof is this statement on
+fans). Either side forces `|Δ| = |Δ′|` (0.1, 2.2), and by 6.2 (i) both sides hold whenever the
+supports are equal; the content of the equivalence lies in its two constructions. From such a
+cobordism a chain is read off by numbering the circuits compatibly with the circuit graph and
+collapsing them in that order (3.2), each collapse being at most two elementary steps, so a cobordism
+with m circuits gives a chain of length at most 2m; a cobordism without circuits gives the chain of
+length zero. Conversely the cobordism of 3.4 built from a chain is simplicial, collapsible and
+π-nonsingular. In `Suggested.lean` this is `reflTransGen_isElementaryStep_iff_exists_cobordism`,
+with Δ as the lower boundary. *Needs:* 0.1, 2.4, 3.1, 3.2, 3.4.
 
 **Checks.**
 
@@ -608,7 +661,8 @@ non-collapsible cobordism over the fan of `ℙ²`.
 
 ### Dependencies
 
-Layers 1 and 2; ConeComplexesAndSubdivisions §3.3.
+Layers 0, 1 and 2, and 6.2 for 3.6 on an arbitrary support; ConeComplexesAndSubdivisions §§3.3,
+8.2, 8.3.
 
 ## Layer 4: π-desingularization
 
@@ -621,11 +675,17 @@ For a dependent cone δ with rays `ρ_1, …, ρ_m` and `w_j = v_{ρ_j}`, define
 absolute determinant of the `w_k`, `k ≠ j`, in the lattice of `π(δ)` for every j with `r_j ≠ 0`
 (Włodarczyk 2009, Lemma 4.1.1 and Definition 4.1.2). Call an independent cone an *n-cone* when its
 π-multiplicity is n, and a dependent cone an n-cone when its largest independent face multiplicity is
-n (Włodarczyk 2009, Definition 4.2.1). For a dependent n-cone with `n > 1` define its type, one of five
-according to whether the largest positive and the largest negative coefficient both equal n and how
-many rays of each sign carry n, its sign, and the invariant `(n, −type)` ordered lexicographically
-(Włodarczyk 2009, §4.2; compare the π-multiplicity profile of Abramovich–Matsuki–Rashid,
-Definition 5.2). *Needs:* 2.1, 2.3; ConeComplexesAndSubdivisions §3.1.
+n (Włodarczyk 2009, Definition 4.2.1). For a dependent n-cone with `n > 1`, with k positive and l
+negative rays, define its type by the largest positive coefficient and the largest absolute value of
+a negative one, and by the numbers k and l: (1) both equal n and `k, l ≥ 2`; (2) both equal n, one of
+k, l is 1 and the other at least 2; (3) only one of them equals n, and there are at least two rays of
+that sign; (4) both equal n and `k = l = 1`; (5) only one of them equals n, and there is a single ray
+of that sign. Its sign is + when the largest positive coefficient exceeds the largest absolute
+negative one, or the two are equal and `l ≥ 2`, and − otherwise; the invariant `(n, −type)` is
+ordered lexicographically (Włodarczyk 2009, §4.2, the list after Definition 4.2.1,
+whose second cases of types (2) and (5) are read as `k ≥ 2, l = 1` with sign −; compare the
+π-multiplicity profile of Abramovich–Matsuki–Rashid, Definition 5.2). *Needs:* 2.1, 2.3;
+ConeComplexesAndSubdivisions §3.1.
 
 API, proved here:
 
@@ -636,7 +696,14 @@ API, proved here:
 **Checks.**
 
 - For the circuit of 2.3 (`r = (−1,−2,1)` for `w = (e₁, e₂, (1,2))`), the minors are
-  `det(e₂,(1,2)) = −1`, `det(e₁,(1,2)) = 2`, `det(e₁,e₂) = 1`, matching `|r_j|`; it is a 2-cone.
+  `det(e₂,(1,2)) = −1`, `det(e₁,(1,2)) = 2`, `det(e₁,e₂) = 1`, matching `|r_j|`; it is a 2-cone. Its
+  one positive ray has coefficient 1 and its two negative rays 2 and 1, so it is of type (3) with
+  sign −, although a single ray carries 2.
+- The cone `⟨(e₁,1), (e₂,0), (e₃,0), ((2,1,−2),0)⟩` of `ℤ³ × ℤ` has
+  `2(e₁,1) + (e₂,0) − 2(e₃,0) − ((2,1,−2),0) = 2v₀` and absolute minors 2, 1, 2, 1, so its normal
+  relation has the coefficients `2, 1` on the positive and `−2, −1` on the negative rays: a dependent
+  2-cone of type (1) with sign +. One ray of each sign carries 2, as in a cone of type (4), so counting
+  the rays that carry n does not separate the two types.
 
 ### 4.2 Star subdivisions at the mid-points of the centres
 
@@ -692,7 +759,7 @@ cones of the largest invariant. Every centre lies in the relative interior of a 
 of which is a π-nonsingular independent cone; collapsibility is kept by 3.3. An independent cone that
 is a face of no dependent cone lies in both boundaries (2.2), so when the boundaries are regular it is
 already π-nonsingular and Step 6 is empty; the profile of Abramovich–Matsuki–Rashid, §5, does not
-treat such cones, which is why the route is read from Włodarczyk 2009, §4, and Włodarczyk 2003,
+treat such cones, and the route is that of Włodarczyk 2009, §4, and Włodarczyk 2003,
 §10.4. *Needs:* 2.2, 3.3, 4.1–4.4; ConeComplexesAndSubdivisions §3.3.
 
 **Checks.**
@@ -1094,7 +1161,7 @@ Owned elsewhere and cited:
   lemma, barycentric subdivisions and their realisation as fans, and regular projective subdivisions;
   Layers 0, 4, 5 and 7 cite its §§1.1–8.3 and do not restate them. Cancellation (0.3) is not among
   its permanence statements and is proved here. Four definitions of `Suggested.lean` read its
-  notions in a single fan, because a roadmap's Lean file cannot import another's:
+  notions in a single fan:
   `IsProjectiveSubdivision` is its projective subdivision (§4.2) for the complex of a fan,
   `IsAbsolutelyProjective` its absolute projectivity (§4.3), `closedStar` its closed star (§1.1)
   and `starCones` its star subdivision at a point (§3.3).
@@ -1197,20 +1264,25 @@ Tau Ceti has no projective fans, no cone complexes and no cobordisms of fans.
 - D. Abramovich, K. Karu, K. Matsuki, J. Włodarczyk, *Torification and factorization of birational
   maps*, J. Amer. Math. Soc. 15 (2002), 531–572; numbering of arXiv:math/9904135v4.
 - D. Abramovich, K. Matsuki, S. Rashid, *A note on the factorization theorem of toric birational maps
-  after Morelli and its toroidal extension*, Tohoku Math. J. 51 (1999), 489–537.
+  after Morelli and its toroidal extension*, Tohoku Math. J. 51 (1999), 489–537;
+  numbering of arXiv:math/9803126v2.
 - D. Abramovich, M. Temkin, *Functorial factorization of birational maps for qe schemes in
-  characteristic 0*, Algebra Number Theory 13 (2019), 379–424.
+  characteristic 0*, Algebra Number Theory 13 (2019), 379–424;
+  numbering of arXiv:1606.08414v1.
 - K. Adiprasito, I. Pak, *All triangulations have a common stellar subdivision*, preprint 2024,
   arXiv:2404.05930v2.
 - L. Bonavero, *Factorisation faible des applications birationnelles [d'après Abramovich, Karu,
-  Matsuki, Włodarczyk et Morelli]*, Séminaire Bourbaki, exposé 880, Astérisque 282 (2002), 1–37.
-- S. Da Silva, K. Karu, *On Oda's strong factorization conjecture*, Tohoku Math. J. 63 (2011), 163–182.
+  Matsuki, Włodarczyk et Morelli]*, Séminaire Bourbaki, exposé 880, Astérisque 282 (2002), 1–37;
+  numbering of arXiv:math/0011043v1.
+- S. Da Silva, K. Karu, *On Oda's strong factorization conjecture*, Tohoku Math. J. 63 (2011),
+  163–182; numbering of arXiv:0911.4693v1.
 - C. De Concini, C. Procesi, *Complete symmetric varieties II. Intersection theory*, Adv. Stud. Pure
   Math. 6 (1985), 481–513.
 - Y. Hu, *Combinatorics and quotients of toric varieties*, Discrete Comput. Geom. 28 (2002), 151–174;
   numbering of arXiv:math/0004171v1.
 - K. Matsuki, *Correction: A note on the factorization theorem of toric birational maps after Morelli
-  and its toroidal extension*, Tohoku Math. J. 52 (2000), 629–631.
+  and its toroidal extension*, Tohoku Math. J. 52 (2000), 629–631;
+  items of arXiv:math/0006038v1.
 - R. Morelli, *The birational geometry of toric varieties*, J. Algebraic Geom. 5 (1996), 751–782.
 - F. Rohrer, *Completions of fans*, J. Geom. 100 (2011), 147–169; numbering of arXiv:1107.2483v2.
 - H. Sumihiro, *Equivariant completion*, J. Math. Kyoto Univ. 14 (1974), 1–28.
