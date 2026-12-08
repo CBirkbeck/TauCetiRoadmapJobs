@@ -1,0 +1,16 @@
+{
+ "review": {
+  "status": "needs_changes",
+  "reviewer": "independent-review-PRREVIEW-ConcreteFusionCategories~1",
+  "head": "a8f4ac8de49c3b81e5ae84e4947fa1b4bde0ece0",
+  "pr": 4752,
+  "folder": "ConcreteFusionCategories",
+  "date": "2026-12-08",
+  "findings": 3,
+  "blocking": 3,
+  "corrections": 8,
+  "format_notes": 2,
+  "notes": "Full review. All twelve sampled sections read against Natale (arXiv:1608.04435), Meir-Musicantov (arXiv:1010.4333v2), ENO (arXiv:0909.3140) section 9.2, Siehler (arXiv:math/0011037) section 2.2 and EGNO sections 2.6, 8.4, 8.13, 8.23, 9.7 (author-page copy); Tambara-Yamagami is paywalled and was checked only through Siehler and ENO. The identity dOmega_g = omega/omega^g and the cocycle condition of 1.2 were computed on S3. Dependency check: one cycle with FusionExtensionsAndBrauerPicard (real). Automatic checks: one failure, the missing Suggested.lean (real); no build was possible because the folder has no Lean file. Supplier sections of the open tensor-category roadmaps were confirmed to exist by name but not resolved section by section, since the README gives no section numbers.",
+  "text": "a2d20c51279267eb"
+ }
+}
