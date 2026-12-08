@@ -1,0 +1,16 @@
+{
+ "review": {
+  "status": "accepted",
+  "reviewer": "independent-review-PRREVIEW-AgeingClassesAndCoherentSystems~3",
+  "head": "a4a9bb504654716f0e57b92e81a2f379e44f5e81",
+  "pr": 4779,
+  "folder": "AgeingClassesAndCoherentSystems",
+  "date": "2026-12-08",
+  "findings": 0,
+  "blocking": 0,
+  "corrections": 3,
+  "format_notes": 0,
+  "notes": "incremental re-review of 41 changed lines since 4ad4af7. Checked: R01 repaired (2.1 limit by continuity from below, valid for finite measures); the earlier small corrections and format note repaired; the changed passages of 1.6, 2.1, 2.2 and the Mathlib contract recomputed (interior-case Check exact over the 125 coherent systems on 2 to 4 components, 61 of the kind, bounds hold); the three newly cited Mathlib declarations opened at the pin (one file name wrong: small correction); Brown-Mol section 1, p. 2 read for the added sentences; pull request text against the head; dependency check 0 problems; Suggested.lean unchanged, elaborates with sorry the only warning; the worker's automatic checks all passed. Enger and Mteza remain unreadable (for the human reviewers).",
+  "text": "156d1af4aa365338"
+ }
+}
