@@ -1,0 +1,1440 @@
+{
+ "roadmap": "WeightedResolutionCharacteristicZero",
+ "title": "weighted resolution of singularities in characteristic zero",
+ "parent": null,
+ "summary": "Over a field of characteristic zero: the ordered value sets of the invariant; derivative ideals, maximal contact, saturated coefficient algebras and coefficient ideals on smooth schemes at arbitrary points, their homogeneity and formal decomposition; centres, the monomial test and the calculus of admissibility, admissibility through the weighted blow-up and weak transforms; the invariant and centre of an ideal at a point, independence, upper semicontinuity and unique admissibility; the maximal admissible centre on smooth schemes and Deligne-Mumford stacks; the drop of the invariant under the weighted blow-up of the reduced maximal centre and principalization; embedded resolution of Deligne-Mumford pairs, re-embedding, non-embedded resolution, stabilisers and abelian quotient singularities of coarse spaces.",
+ "baseline": {
+  "mathlib": "1b1ccf4b088b32fa3f23f2de1127433254a81e1e",
+  "tauceti": "2fd255d997f47c0b5d834ee416c7015d55444ce5"
+ },
+ "layers": [
+  {
+   "key": "0",
+   "title": "Values of the invariant",
+   "targets": [
+    {
+     "id": "0.1",
+     "kind": "definition",
+     "name": "invariantOrder",
+     "statement": "The invariant order on finite sequences of rationals: s < t when s_i < t_i at the first index where they differ, or s and t agree up to the length of t and s is longer (a proper initial segment is larger). It is a strict linear order with largest element (), preserved by multiplication by a positive rational, compatible with prefixing a common entry, with (a, s) < (a) for s nonempty and (0) < s whenever s_1 > 0.",
+     "hypotheses": [],
+     "locator": {
+      "source": "abramovich-temkin-wlodarczyk2024",
+      "where": "§1.2 after Remark 1.2.4 (before Theorem 1.2.5); §5.1 after Remark 5.1.2"
+     },
+     "prerequisites": [
+      "mathlib:List",
+      "mathlib:Rat"
+     ],
+     "api": [
+      {
+       "name": "invariantOrder_linear",
+       "role": "structure",
+       "statement": "The invariant order is a strict linear order with () its largest element."
+      },
+      {
+       "name": "invariantOrder_smul",
+       "role": "compatibility",
+       "statement": "For rational λ > 0, s < t iff λs < λt."
+      },
+      {
+       "name": "invariantOrder_cons",
+       "role": "evaluation",
+       "statement": "(a, s) < (a, t) iff s < t, and (a, s) < (a) for s ≠ ()."
+      }
+     ],
+     "tests": [
+      {
+       "name": "atw_chain",
+       "kind": "computation",
+       "statement": "(1,1,1) < (1,1,2) < (1,2,1) < (1,2) < (2,2,1)."
+      },
+      {
+       "name": "not_list_lex",
+       "kind": "non-example",
+       "statement": "Mathlib's list lexicographic order puts (1,2) below (1,2,1) and () at the bottom; the invariant order reverses both."
+      }
+     ]
+    },
+    {
+     "id": "0.2",
+     "kind": "theorem",
+     "name": "valueSet_isWF",
+     "statement": "For n ≥ 1 let Γ_n be the set of sequences (a_1, …, a_k) of positive rationals with 1 ≤ k ≤ n such that b_1 = a_1 and b_i = a_i ∏_{j<i}(b_j − 1)! are positive integers, and Γ̄_n = Γ_n ∪ {(0), ()}. Then Γ_1 = {(a) : a ∈ ℤ≥1}, Γ_n = Γ_1 ∪ ⋃_{a≥1}{(a, t/(a−1)!) : t ∈ Γ_{n−1}}, Γ_n ⊆ Γ_{n+1}, the map a ↦ b is an order isomorphism onto the sequences of positive integers of length between 1 and n, and Γ̄_n is well-ordered for the invariant order with least element (0) and largest ().",
+     "hypotheses": [
+      "n ≥ 1"
+     ],
+     "locator": {
+      "source": "abramovich-temkin-wlodarczyk2024",
+      "where": "§5.1 after Remark 5.1.2; Theorem 1.2.2; Theorem 1.2.5 (3) (factorials read as (b_i − 1)!)"
+     },
+     "prerequisites": [
+      "target:0.1",
+      "mathlib:Set.IsWF",
+      "mathlib:Nat.factorial"
+     ],
+     "api": [
+      {
+       "name": "valueSet_mono",
+       "role": "structure",
+       "statement": "Γ_n ⊆ Γ_{n+1}."
+      },
+      {
+       "name": "valueSet_recursion",
+       "role": "characterisation",
+       "statement": "Γ_n = Γ_1 ∪ ⋃_{a≥1}{(a, t/(a−1)!) : t ∈ Γ_{n−1}}."
+      },
+      {
+       "name": "valueSet_orderIso",
+       "role": "structure",
+       "statement": "a ↦ b is an order isomorphism onto positive-integer sequences of length 1..n."
+      }
+     ],
+     "tests": [
+      {
+       "name": "mem_five_fifteen_halves",
+       "kind": "computation",
+       "statement": "(5, 15/2) ∈ Γ_2 since (15/2)·4! = 180; (4,4,4) ∈ Γ_3 with b = (4, 24, 24·23!)."
+      },
+      {
+       "name": "length_bound_needed",
+       "kind": "non-example",
+       "statement": "(1) > (1,1) > (1,1,1) > ⋯ is an infinite descending chain in the union of all Γ_n."
+      },
+      {
+       "name": "integrality_needed",
+       "kind": "non-example",
+       "statement": "(1,1) > (1,1/2) > (1,1/3) > ⋯ descends; (1,1/m) ∉ Γ_2 for m ≥ 2."
+      },
+      {
+       "name": "not_monotone",
+       "kind": "degenerate",
+       "statement": "(2,1) ∈ Γ_2: Γ_n does not require nondecreasing entries."
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "key": "1",
+   "title": "Derivative ideals, maximal contact and coefficient ideals",
+   "targets": [
+    {
+     "id": "1.1",
+     "kind": "theorem",
+     "name": "exists_regularParameters_derivations",
+     "statement": "Let Y be a smooth k-scheme, p ∈ Y, n_p the dimension of the component through p, r = dim O_{Y,p} and x_1..x_r a regular system of parameters. There are y_{r+1}..y_{n_p} whose residues are a separating transcendence basis of κ(p)/k with dx, dy a basis of Ω_{Y/k} near p and dual derivations ∂_i; V(x_1..x_i) is smooth near p with local ring of dimension r − i and x_{i+1}..x_r a regular system there; Ô_{Y,p} ≅ κ(p)[[x_1..x_r]] for a coefficient field killed by ∂_1..∂_r, under which ∂_i (i ≤ r) is the formal partial derivative and ∂_j (j > r) acts on coefficients; an element of m_p is part of a regular system of parameters iff it has order one.",
+     "hypotheses": [
+      "k a field of characteristic zero; Y a smooth k-scheme (smooth morphism of finite type to Spec k, quasi-compact)",
+      "p ∈ Y",
+      "x_1..x_r a regular system of parameters of O_{Y,p}"
+     ],
+     "locator": {
+      "source": "abramovich-temkin-wlodarczyk2024",
+      "where": "§4.4 (formal coordinates at a point); Quek §5.3; ResolutionOfSingularitiesCharacteristicZero §1.1 at closed points"
+     },
+     "prerequisites": [
+      "mathlib:IsRegularLocalRing",
+      "mathlib:KaehlerDifferential",
+      "mathlib:Derivation",
+      "mathlib:Algebra.FormallySmooth",
+      "mathlib:MvPowerSeries.pderiv",
+      "tauceti:TauCeti.AlgebraicGeometry.isRegularLocalRing_stalk_of_smooth",
+      "tauceti:TauCeti.formallySmooth_of_perfectField",
+      "tauceti:TauCeti.residueFieldSection",
+      "tauceti:TauCeti.exists_surjective_mvPowerSeries_of_span_eq_maximalIdeal",
+      "tauceti:AlgebraicGeometry.Smooth.exists_etale_affineSpace",
+      "roadmap:ResolutionOfSingularitiesCharacteristicZero §1.1"
+     ],
+     "api": [
+      {
+       "name": "smooth_vanishing_regularParameters",
+       "role": "structure",
+       "statement": "V(x_1..x_i) is a smooth k-scheme near p with x_{i+1}..x_r a regular system of parameters."
+      },
+      {
+       "name": "completion_iso_powerSeries",
+       "role": "structure",
+       "statement": "Ô_{Y,p} ≅ κ(p)[[x_1..x_r]] with ∂_i the formal partial derivatives."
+      }
+     ],
+     "tests": [
+      {
+       "name": "generic_point_line",
+       "kind": "computation",
+       "statement": "At the generic point of V(x) in 𝔸²: r = 1 < n = 2, Ô = k(y)[[x]], ∂_y acts on coefficients; TauCeti.exists_coordinates does not apply."
+      },
+      {
+       "name": "cusp_not_parameter",
+       "kind": "non-example",
+       "statement": "y² − x³ ∈ m² at the origin is not a regular parameter and V(y² − x³) is not smooth there."
+      }
+     ]
+    },
+    {
+     "id": "1.2",
+     "kind": "theorem",
+     "name": "derivativeIdeal_api",
+     "statement": "For a coherent ideal I on a smooth k-scheme Y, D(I) (ResolutionOfSingularitiesCharacteristicZero §§2.15, 4.1), generated by I and δ(f) for local k-derivations δ, satisfies: local generation by f_s and ∂_j f_s; D^iD^j = D^{i+j}; I ⊆ D(I); additivity; D(0) = 0, D(O) = O; product rule; ord_p(D(I)) = ord_p(I) − 1 when 1 ≤ ord_p(I) < ∞, hence ord_p(I) ≥ a iff p ∈ V(D^{a−1}(I)), the order is upper semicontinuous and bounded for I nowhere zero, and D^a(I) = O iff max-ord(I) ≤ a; D commutes with smooth pullback and completion; D_H(I|_H) ⊆ D_Y(I)|_H for a hypersurface H = V(x) with x a regular parameter; on a Deligne-Mumford stack smooth of finite type over k, D(I) is defined by descent along étale atlases.",
+     "hypotheses": [
+      "k a field of characteristic zero; Y a smooth k-scheme (smooth morphism of finite type to Spec k, quasi-compact)",
+      "I a coherent ideal on Y"
+     ],
+     "locator": {
+      "source": "kollar2007",
+      "where": "Lemma 74; ATW §4.1; Quek Lemma 5.2, Remark 5.3, text after Definition 5.6"
+     },
+     "prerequisites": [
+      "target:1.1",
+      "roadmap:ResolutionOfSingularitiesCharacteristicZero §1.2",
+      "roadmap:ResolutionOfSingularitiesCharacteristicZero §1.10",
+      "roadmap:ResolutionOfSingularitiesCharacteristicZero §2.15",
+      "roadmap:ResolutionOfSingularitiesCharacteristicZero §4.1",
+      "roadmap:StackPointsAndResidualGerbes §0.4",
+      "roadmap:SchemeAndStackFoundations §1.22",
+      "mathlib:Derivation",
+      "mathlib:MvPowerSeries.pderiv",
+      "mathlib:UpperSemicontinuous",
+      "tauceti:AlgebraicGeometry.Smooth.exists_etale_affineSpace"
+     ],
+     "api": [
+      {
+       "name": "ord_derivativeIdeal",
+       "role": "evaluation",
+       "statement": "ord_p(D(I)) = ord_p(I) − 1 for 1 ≤ ord_p(I) < ∞."
+      },
+      {
+       "name": "derivativeIdeal_smooth_pullback",
+       "role": "functoriality",
+       "statement": "D(I·O_{Y'}) = D(I)·O_{Y'} for smooth Y' → Y."
+      },
+      {
+       "name": "derivativeIdeal_restrict",
+       "role": "compatibility",
+       "statement": "D_H(I|_H) ⊆ D_Y(I)|_H."
+      }
+     ],
+     "tests": [
+      {
+       "name": "cube",
+       "kind": "computation",
+       "statement": "Over ℚ, D((x³)) = (x²), D²((x³)) = (x), D³ = (1); over 𝔽_3 the derivative ideal of (x³) is (x³)."
+      },
+      {
+       "name": "nonclosed_point",
+       "kind": "computation",
+       "statement": "At the generic point of V(x) in 𝔸², (x²y) has order 2 and D((x²y)) order 1."
+      },
+      {
+       "name": "restriction_strict",
+       "kind": "non-example",
+       "statement": "(xy + y³) with H = V(x): D_H(I|_H) = (y²) ⊊ D(I)|_H = (y)."
+      },
+      {
+       "name": "product_rule_equality",
+       "kind": "computation",
+       "statement": "D((xy)) = (x, y) = D((x))(y) + (x)D((y))."
+      }
+     ]
+    },
+    {
+     "id": "1.3",
+     "kind": "definition",
+     "name": "IsMaximalContact",
+     "statement": "For a ≥ 1 with max-ord(I) ≤ a, a maximal contact element of (I, a) at p is a section of MC(I, a) = D^{a−1}(I) near p of order one at p; I is MC-invariant for a when MC(I, a)·D(I) ⊆ I. Maximal contact elements exist at points of order a, cut out smooth hypersurfaces containing {ord ≥ a} near p, and pull back along smooth morphisms; in κ(p)[[x_1..x_r]], with D(I) generated by I and the ∂f/∂x_i (no derivation of the coefficients), an ideal is invariant under all automorphisms x_i ↦ x_i + b_i with b_i ∈ B iff B·D(I) ⊆ I iff B^j D^j(I) ⊆ I for all j (over any coefficient field of characteristic zero).",
+     "hypotheses": [
+      "k a field of characteristic zero; Y a smooth k-scheme (smooth morphism of finite type to Spec k, quasi-compact)",
+      "a ≥ 1, max-ord(I) ≤ a"
+     ],
+     "locator": {
+      "source": "abramovich-temkin-wlodarczyk2024",
+      "where": "§4.2; Quek §5.1; Kollár Seattle lecture (51.2), (53), Proposition 94"
+     },
+     "prerequisites": [
+      "target:1.1",
+      "target:1.2",
+      "roadmap:ResolutionOfSingularitiesCharacteristicZero §4.1",
+      "mathlib:Ideal.iInf_pow_eq_bot_of_isLocalRing"
+     ],
+     "api": [
+      {
+       "name": "exists_maximalContact",
+       "role": "constructor",
+       "statement": "If ord_p(I) = a, a maximal contact element exists at p."
+      },
+      {
+       "name": "maximalContact_contains_locus",
+       "role": "structure",
+       "statement": "Near p, V(x) ⊇ {ord ≥ a} and V(x) is smooth."
+      },
+      {
+       "name": "invariant_of_one_add",
+       "role": "characterisation",
+       "statement": "Kollár, Proposition 94, with D(I) generated by I and the ∂f/∂x_i, over any coefficient field of characteristic zero."
+      }
+     ],
+     "tests": [
+      {
+       "name": "cusp_mc",
+       "kind": "computation",
+       "statement": "For the cusp, D(I) = (y, x²): y is a maximal contact element at the origin, x is not."
+      },
+      {
+       "name": "mark_one",
+       "kind": "non-example",
+       "statement": "For I = (x), a = 1: y has order one but is not in MC(I, 1) = I."
+      },
+      {
+       "name": "cusp_not_mc_invariant",
+       "kind": "non-example",
+       "statement": "MC(I,2)·D(I) = (y², x²y, x⁴) ⊄ (y² − x³)."
+      }
+     ]
+    },
+    {
+     "id": "1.4",
+     "kind": "definition",
+     "name": "coefficientAlgebra",
+     "statement": "G(I, a) ⊆ O_Y[T] is the graded subalgebra generated by O_Y and D^i(I)·T^{a−i} (0 ≤ i < a), with pieces G_j (sums of ∏ D^i(I)^{c_i} with Σ(a−i)c_i ≥ j), and C(I, a) = G_{a!}. For every a: G(I, a) is a Rees algebra (WeightedBlowUps §3.1) with D(G_{j+1}) ⊆ G_j; G and C commute with smooth pullback; ord_p(I) ≥ a implies ord_p(G_j) ≥ j; G_j(I,1) = I^j; G_j(I|_H, a) ⊆ G_j(I, a)|_H; Σ_{j<a} D^j(I)^{a!/(a−j)} ⊆ C(I, a). When a = max-ord(I): D(G_{s+1}) = G_s, D^{s−1}(G_s) = G_1 = D^{a−1}(I), max-ord(G_s) = s, G_s is MC-invariant, (G_N)^j = G_{jN} and (D^i(G_N))^N ⊆ (G_N)^{N−i} for N = a! or N = r·lcm(1..a) with r ≥ a − 1, and at p with ord_p(I) = a, ord_p(G_s) = s and maximal contact elements of (I, a) are maximal contact elements of (G_s, s).",
+     "hypotheses": [
+      "k a field of characteristic zero; Y a smooth k-scheme (smooth morphism of finite type to Spec k, quasi-compact)",
+      "a ≥ 1 an integer"
+     ],
+     "locator": {
+      "source": "abramovich-temkin-wlodarczyk2024",
+      "where": "Definition 4.1.1 and §4.1; Quek §5.2, Definition 5.6, Lemmas 5.2, 5.4, Corollary 5.5; Kollár Seattle lecture Definition 98, Proposition 99, Aside 99.10"
+     },
+     "prerequisites": [
+      "target:1.2",
+      "target:1.3",
+      "roadmap:WeightedBlowUps §3.1",
+      "roadmap:ResolutionOfSingularitiesCharacteristicZero worked examples"
+     ],
+     "api": [
+      {
+       "name": "coefficientAlgebra_isRees",
+       "role": "structure",
+       "statement": "G(I, a) is a Rees algebra in the sense of WeightedBlowUps §3.1."
+      },
+      {
+       "name": "coefficientAlgebra_smooth_pullback",
+       "role": "functoriality",
+       "statement": "G_j(I, a)·O_{Y'} = G_j(I·O_{Y'}, a) for smooth Y' → Y."
+      },
+      {
+       "name": "derivativeIdeal_coefficient",
+       "role": "evaluation",
+       "statement": "D(G_{s+1}) = G_s when a = max-ord(I)."
+      },
+      {
+       "name": "coefficientIdeal_DBalanced",
+       "role": "structure",
+       "statement": "(D^i(G_N))^N ⊆ (G_N)^{N−i} for N = a!."
+      }
+     ],
+     "tests": [
+      {
+       "name": "cusp_coefficient",
+       "kind": "computation",
+       "statement": "Cusp, a = 2: C(I,2) = (y², x²y, x³), C|_{V(y)} = (x³)."
+      },
+      {
+       "name": "saturated_vs_rsc",
+       "kind": "non-example",
+       "statement": "I = (x⁴, y³), a = 3: x⁷y ∈ C(I,3) but x⁷y ∉ I² + D(I)³ + D²(I)⁶."
+      },
+      {
+       "name": "atw_example",
+       "kind": "computation",
+       "statement": "x⁵ + x³y³ + y^k: C(I,5)|_{V(x)} = (y^{180}) for k ≥ 8 and (y^{168}) for k = 7."
+      },
+      {
+       "name": "max_order_needed",
+       "kind": "non-example",
+       "statement": "I = (x²), a = 1: D(G_2) = (x³) ≠ (x²) = G_1."
+      },
+      {
+       "name": "product_ideal",
+       "kind": "computation",
+       "statement": "C((x_1x_2), 2) = (x_1², x_1x_2, x_2²)."
+      }
+     ]
+    },
+    {
+     "id": "1.5",
+     "kind": "theorem",
+     "name": "homogeneity",
+     "statement": "If max-ord(I) ≤ a, x_1 and x'_1 are maximal contact elements of (I, a) at p, and x_2..x_r complete both to regular systems of parameters, there are Ỹ, p̃ and φ, φ' : Ỹ → Y étale near p̃ with φ(p̃) = φ'(p̃) = p, φ*x_1 = φ'*x'_1, φ*x_i = φ'*x_i (2 ≤ i ≤ r), φ*G_j(I,a) = φ'*G_j(I,a) for all j, and φ*h − φ'*h ∈ MC(I, a)·O_Ỹ for every local h; at a point that is not closed the étale realisation adds y_j ⊗ 1 = 1 ⊗ y_j for the transcendence basis of 1.1 and takes p̃ the diagonal point over p.",
+     "hypotheses": [
+      "k a field of characteristic zero; Y a smooth k-scheme (smooth morphism of finite type to Spec k, quasi-compact)",
+      "max-ord(I) ≤ a",
+      "x_1, x'_1 maximal contact elements at p",
+      "x_2..x_r completing both to regular systems"
+     ],
+     "locator": {
+      "source": "abramovich-temkin-wlodarczyk2024",
+      "where": "Theorem 4.3.1; Kollár Seattle lecture Theorem 92 and its proof (95); Quek Theorem 5.1; Włodarczyk 2005 arXiv Lemma 2.9.5"
+     },
+     "prerequisites": [
+      "target:1.1",
+      "target:1.2",
+      "target:1.3",
+      "target:1.4",
+      "mathlib:AlgebraicGeometry.Etale",
+      "roadmap:ResolutionOfSingularitiesCharacteristicZero §4.1",
+      "tauceti:AdicCompletion.faithfullyFlat_of_isLocalRing"
+     ],
+     "api": [],
+     "tests": [
+      {
+       "name": "cusp_homogeneity",
+       "kind": "computation",
+       "statement": "y ↦ y + x² preserves G_2 = (y², x²y, x³) but not (y² − x³)."
+      },
+      {
+       "name": "non_mc_change",
+       "kind": "non-example",
+       "statement": "y ↦ y + x sends y² ∈ G_2 to y² + 2xy + x² ∉ G_2."
+      },
+      {
+       "name": "nonclosed_point_realisation",
+       "kind": "non-example",
+       "statement": "Generic point of V(x) in 𝔸², I = (x²), x_1 = x, x'_1 = x(1 + y): {x = x̃(1 + ỹ)} is a threefold with one-dimensional fibres; adding y = ỹ gives a surface whose projections are open immersions on 1 + y ≠ 0, with p̃ the generic point of x = x̃ = 0."
+      }
+     ]
+    },
+    {
+     "id": "1.6",
+     "kind": "theorem",
+     "name": "formalDecomposition",
+     "statement": "At p with ord_p(I) = a = max-ord(I) near p, x_1 a maximal contact element and Ô = κ(p)[[x_1..x_r]], with C_j the image of Ĝ_j under x_1 ↦ 0 and C̃_j its extension: Ĝ_j = Σ_{i=0}^{j} x_1^{j−i}C̃_i; C_{a!} is the completion of C(I,a)|_{V(x_1)}; (C̃_{a!−j})^{a!} ⊆ (C̃_{a!})^{a!−j}.",
+     "hypotheses": [
+      "k a field of characteristic zero; Y a smooth k-scheme (smooth morphism of finite type to Spec k, quasi-compact)",
+      "ord_p(I) = a = max-ord(I) near p",
+      "x_1 a maximal contact element at p"
+     ],
+     "locator": {
+      "source": "abramovich-temkin-wlodarczyk2024",
+      "where": "Proposition 4.4.1, Corollary 4.4.2; Quek Proposition 5.7"
+     },
+     "prerequisites": [
+      "target:1.1",
+      "target:1.4",
+      "mathlib:MvPowerSeries",
+      "mathlib:Ideal.iInf_pow_eq_bot_of_isLocalRing"
+     ],
+     "api": [],
+     "tests": [
+      {
+       "name": "cusp_decomposition",
+       "kind": "computation",
+       "statement": "Cusp with x_1 = y: C_1 = (x²), C_2 = (x³), Ĝ_2 = (y², x²y, x³)."
+      },
+      {
+       "name": "cusp_balanced",
+       "kind": "computation",
+       "statement": "C̃_1² = (x⁴) ⊆ C̃_2 = (x³)."
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "key": "2",
+   "title": "Admissible centres",
+   "targets": [
+    {
+     "id": "2.1",
+     "kind": "theorem",
+     "name": "admissible_iff_monomial",
+     "statement": "For a centre J = (x_1^{a_1}, …, x_k^{a_k}) at p presented by weighted regular parameters (a_1 ≤ ⋯ ≤ a_k), J = J̄^ℓ with weights w: inv_J(p) = (a_1..a_k) is well defined; I_J = I_{x,w,⌈ℓ⌉}, generated by the monomials x^b with Σ b_i/a_i ≥ 1; J is I-admissible near p iff every monomial with nonzero coefficient in the expansion in κ(p)[[x_1..x_r]] of an element of I satisfies Σ_{i≤k} b_i/a_i ≥ 1; admissibility pulls back along smooth morphisms, with the converse for surjective ones.",
+     "hypotheses": [
+      "k a field of characteristic zero; Y a smooth k-scheme (smooth morphism of finite type to Spec k, quasi-compact)",
+      "J a centre at p (WeightedBlowUps §6.5)"
+     ],
+     "locator": {
+      "source": "abramovich-temkin-wlodarczyk2024",
+      "where": "Remark 5.2.3 and the text after it; Quek Lemmas 3.2, 3.9, 4.12"
+     },
+     "prerequisites": [
+      "roadmap:WeightedBlowUps §5.1",
+      "roadmap:WeightedBlowUps §5.2",
+      "roadmap:WeightedBlowUps §6.2",
+      "roadmap:WeightedBlowUps §6.5",
+      "target:1.1",
+      "tauceti:AdicCompletion.faithfullyFlat_of_isLocalRing"
+     ],
+     "api": [
+      {
+       "name": "invariant_centre",
+       "role": "definition",
+       "statement": "inv_J(p) = (a_1..a_k), the sorted exponents."
+      },
+      {
+       "name": "idealOfCentre_eq_monomial",
+       "role": "evaluation",
+       "statement": "I_J = I_{x,w,⌈ℓ⌉}."
+      }
+     ],
+     "tests": [
+      {
+       "name": "two_centres",
+       "kind": "computation",
+       "statement": "(x_1⁶, x_2⁶) and (x_1⁵, x_2^{15/2}) are both admissible for (x_1³x_2³): 3/6+3/6 = 3/5+3/(15/2) = 1."
+      },
+      {
+       "name": "atw_k7",
+       "kind": "non-example",
+       "statement": "(x⁵, y^{15/2}) is not admissible for x⁵ + x³y³ + y⁷: y⁷ gives 14/15 < 1."
+      },
+      {
+       "name": "cusp_centre",
+       "kind": "computation",
+       "statement": "(y², x³) is admissible for y² − x³."
+      },
+      {
+       "name": "rounding_up",
+       "kind": "non-example",
+       "statement": "J = (x^{1/2}) on 𝔸¹: I_J = (x); rounding ℓ = 1/2 down would give the unit ideal."
+      }
+     ]
+    },
+    {
+     "id": "2.2",
+     "kind": "theorem",
+     "name": "admissibility_calculus",
+     "statement": "For a centre J = (x_1^{a_1}, …, x_k^{a_k}) at p with a_1 ≤ ⋯ ≤ a_k: admissibility for I_1 + I_2 iff for both; J^{c_j} admissible for I_j implies J^{Σc_j} admissible for ∏I_j; J admissible for I iff J^m for I^m; J^c admissible for I with c ≥ 1/a_1 implies J^{c−1/a_1} admissible for D(I), so J^{(a_1−j)/a_1} for D^j(I); J^c for I implies J^{c+1/a_1} for x_1 I; a_1 ≤ ord_p(I); for a_1 integer and 1 ≤ m ≤ a_1, J admissible for I iff J^{(m−1)!} admissible for C(I, m), and J^{s/m} admissible for G_s(I, m); for k ≥ 2, restriction to and formal extension from H = V(x_1); exchange of x_1 for a second maximal contact parameter x'_1 when J ≤ v(x'_1^{a_1}), and invariance under x_i ↦ x_i + Σ_{a_j ≤ a_i} λ_ij x_j.",
+     "hypotheses": [
+      "k a field of characteristic zero; Y a smooth k-scheme (smooth morphism of finite type to Spec k, quasi-compact)",
+      "J a centre at p with a_1 ≤ ⋯ ≤ a_k"
+     ],
+     "locator": {
+      "source": "abramovich-temkin-wlodarczyk2024",
+      "where": "Lemmas 5.2.6-5.2.10; Quek Remark 3.5, Lemmas 3.10, 3.11, 4.13, 6.7, Proposition 4.8, Corollary 4.11"
+     },
+     "prerequisites": [
+      "target:2.1",
+      "target:1.1",
+      "target:1.2",
+      "target:1.4"
+     ],
+     "api": [],
+     "tests": [
+      {
+       "name": "smallest_exponent",
+       "kind": "non-example",
+       "statement": "J = (x², y³) admissible for (x²): J^{1/2} admissible for D = (x), J^{2/3} = (x^{4/3}, y²) is not."
+      },
+      {
+       "name": "coefficient_needs_bound",
+       "kind": "non-example",
+       "statement": "(x_1) is (x_1x_2)-admissible but not C((x_1x_2),2) = (x_1,x_2)²-admissible."
+      },
+      {
+       "name": "order_bound",
+       "kind": "degenerate",
+       "statement": "(x³) is not (x²)-admissible."
+      },
+      {
+       "name": "exchange_cusp",
+       "kind": "computation",
+       "statement": "((y + x²)², x³) = (y², x³)."
+      }
+     ]
+    },
+    {
+     "id": "2.3",
+     "kind": "theorem",
+     "name": "admissible_iff_factor_blowup",
+     "statement": "For a reduced centre J̄ with nonempty support, c ≥ 1, π_c : Y'_c = Bl_{J̄^{1/c}}Y → Y with exceptional divisor E_c and ℓ ≥ 1: J̄^ℓ is I-admissible iff I·O_{Y'_c} = E_c^{ℓc}·I' for an ideal I', which is then unique (the weak transform with exponent ℓ); weak transforms commute with flat base change, are nowhere zero when I is, and equal I away from the support.",
+     "hypotheses": [
+      "k a field of characteristic zero; Y a smooth k-scheme (smooth morphism of finite type to Spec k, quasi-compact)",
+      "J̄ a reduced centre with nonempty support",
+      "c ≥ 1, ℓ ≥ 1 integers"
+     ],
+     "locator": {
+      "source": "quek2022",
+      "where": "Proposition 4.4, Definition 4.5; ATW §5.2.1, Definition 5.2.2"
+     },
+     "prerequisites": [
+      "target:2.1",
+      "roadmap:WeightedBlowUps §4.1",
+      "roadmap:WeightedBlowUps §4.4",
+      "roadmap:WeightedBlowUps §6.1",
+      "roadmap:WeightedBlowUps §6.2",
+      "roadmap:WeightedBlowUps §6.5",
+      "roadmap:StackPointsAndResidualGerbes §0.4"
+     ],
+     "api": [
+      {
+       "name": "weakTransform",
+       "role": "definition",
+       "statement": "The unique I' with I·O = E^{ℓc}·I'."
+      },
+      {
+       "name": "weakTransform_flat_baseChange",
+       "role": "functoriality",
+       "statement": "Weak transforms commute with flat base change."
+      }
+     ],
+     "tests": [
+      {
+       "name": "cusp_weak_transform",
+       "kind": "computation",
+       "statement": "Cusp, J̄ = (y^{1/3}, x^{1/2}), ℓ = 6: weak transforms (y'² − 1) and (1 − x'³)."
+      },
+      {
+       "name": "ell_too_large",
+       "kind": "non-example",
+       "statement": "ℓ = 7: y² has weighted degree 6 < 7 and y'² − 1 is not divisible by u."
+      },
+      {
+       "name": "cartier_centre",
+       "kind": "degenerate",
+       "statement": "(x^a) on 𝔸¹: blow-up of (x) is the identity and I = E^a·(1)."
+      }
+     ]
+    },
+    {
+     "id": "2.4",
+     "kind": "theorem",
+     "name": "derivative_transform",
+     "statement": "For an I-admissible centre J = (x_1^{a_1}, …) at p with a_1 integer, weights w_1 ≥ ⋯ ≥ w_k, ℓ = a_1w_1, c ≥ 1 and I·O = E_c^{ℓc}I'_c: D^j(I)·O ⊆ E_c^{(a_1−j)w_1c}·D^j(I'_c) for 0 ≤ j ≤ a_1; with C = C(I,a_1), C·O = E_c^{a_1!w_1c}C'_c and (I'_c)^{(a_1−1)!} ⊆ C'_c ⊆ C(I'_c, a_1); for k = 1 the strict transform of H = V(x_1) is empty, and for k ≥ 2 it is the blow-up of J̄_H^{1/(cc')} with c' = gcd(w_2..w_k), its exceptional divisor is E_c|_{H'_c}, and restriction to H'_c turns K·O = E_c^m K' into K|_H·O_{H'_c} = (E_c|_{H'_c})^m K'|_{H'_c}, so K'|_{H'_c} is the weak transform of K|_H with exponent m/(cc') when m is a positive multiple of cc'; x_1 = u^{cw_1}x'_1 with x'_1 a unit on its chart and an equation of H'_c elsewhere.",
+     "hypotheses": [
+      "k a field of characteristic zero; Y a smooth k-scheme (smooth morphism of finite type to Spec k, quasi-compact)",
+      "J an I-admissible centre at p, a_1 ∈ ℤ≥1",
+      "c ≥ 1"
+     ],
+     "locator": {
+      "source": "quek2022",
+      "where": "Lemmas 4.6 (ii), 4.7, 4.9, 4.10, 7.4; ATW proof of Theorem 6.2.1, Lemma 3.4.1; Kollár Seattle lecture Theorem 76"
+     },
+     "prerequisites": [
+      "target:2.3",
+      "target:2.2",
+      "target:1.2",
+      "target:1.4",
+      "roadmap:WeightedBlowUps §6.1",
+      "roadmap:WeightedBlowUps §6.2",
+      "roadmap:WeightedBlowUps §6.3"
+     ],
+     "api": [],
+     "tests": [
+      {
+       "name": "cusp_derivative_transform",
+       "kind": "computation",
+       "statement": "Cusp, x-chart: D(I)O = u³(y', u) ⊆ E³·(1)."
+      },
+      {
+       "name": "cusp_coefficient_transform",
+       "kind": "computation",
+       "statement": "Cusp: C·O = (u⁶y'², u⁷y', u⁶), C' = (1)."
+      },
+      {
+       "name": "cusp_hypersurface_exponent",
+       "kind": "computation",
+       "statement": "Cusp, c = 1, H = V(y), c' = 2, x = v²: C(I,2)|_H·O_{H'} = (v⁶) = E⁶·(1), the weak transform of (x³) with exponent 3 = 6/2, not 6 ((x⁶) is not (x³)-admissible)."
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "key": "3",
+   "title": "The invariant and the centre of an ideal at a point",
+   "targets": [
+    {
+     "id": "3.1",
+     "kind": "definition",
+     "name": "invariantAt",
+     "statement": "inv_I(p) = () if I_p = 0, (0) if I_p = O_{Y,p}, and otherwise (a_1..a_k) with a_i = b_i/∏_{j<i}(b_j − 1)! for a maximal contact sequence: I[1] = I, b_i = ord_p(I[i]), x_i a lift of a maximal contact element of (I[i], b_i), I[i+1] = C(I[i], b_i)|_{V(x_1..x_i)}, stopping at the first k with I[k+1]_p = 0; J_p(I) = (x_1^{a_1}, …, x_k^{a_k}). The recursion is well defined with b_{i+1} ≥ b_i! and 1 ≤ k ≤ dim O_{Y,p}; J_p(I) is a centre at p with invariant inv_I(p); a_1 ≤ ⋯ ≤ a_k; inv_I(p) ∈ Γ_{dim O_{Y,p}}; inv_I(p) = (a_1, inv_{I[2]}(p)/(a_1 − 1)!); inv_I(p) = (a) with a ≥ 1 iff I_p = (x^a) for a regular parameter x.",
+     "hypotheses": [
+      "k a field of characteristic zero; Y a smooth k-scheme (smooth morphism of finite type to Spec k, quasi-compact)",
+      "I a coherent ideal",
+      "p ∈ Y"
+     ],
+     "locator": {
+      "source": "abramovich-temkin-wlodarczyk2024",
+      "where": "Definition 5.1.1 with the denominators (b_j − 1)!; Quek §6.1, Definitions 6.2, 6.4; Temkin §6.4.18"
+     },
+     "prerequisites": [
+      "target:1.1",
+      "target:1.3",
+      "target:1.4",
+      "target:1.6",
+      "target:0.2",
+      "roadmap:WeightedBlowUps §6.2",
+      "roadmap:WeightedBlowUps §6.5"
+     ],
+     "api": [
+      {
+       "name": "invariant_concat",
+       "role": "evaluation",
+       "statement": "inv_I(p) = (a_1, inv_{I[2]}(p)/(a_1−1)!)."
+      },
+      {
+       "name": "invariant_mem_valueSet",
+       "role": "structure",
+       "statement": "inv_I(p) ∈ Γ_{dim O_{Y,p}} with b-sequence (b_1..b_k)."
+      }
+     ],
+     "tests": [
+      {
+       "name": "cusp_invariant",
+       "kind": "computation",
+       "statement": "Cusp: inv = (2, 3), J = (y², x³) at the origin; (1) elsewhere on the curve; (0) off it."
+      },
+      {
+       "name": "atw_section7",
+       "kind": "computation",
+       "statement": "x⁵ + x³y³ + y^k: (5, 15/2) for k ≥ 8, (5, 7) for k = 7."
+      },
+      {
+       "name": "misprint_refuted",
+       "kind": "non-example",
+       "statement": "With denominator b_1! the k ≥ 8 value would be (5, 3/2), violating a_1 ≤ a_2."
+      },
+      {
+       "name": "whitney_umbrella",
+       "kind": "computation",
+       "statement": "x² − y²z: (2,3,3) at the origin with J = (x², y³, z³); (2,2) on the rest of the z-axis."
+      },
+      {
+       "name": "zero_unit",
+       "kind": "degenerate",
+       "statement": "inv of 0 is (), of the unit ideal (0); (x²) on 𝔸² has inv (2) at every point of V(x), generic point included."
+      }
+     ]
+    },
+    {
+     "id": "3.2",
+     "kind": "theorem",
+     "name": "invariantAt_independent_smooth",
+     "statement": "inv_I(p) does not depend on the maximal contact sequence, and inv_{I·O_{Y'}}(p') = inv_I(g(p')) for every smooth morphism g : Y' → Y of smooth k-schemes.",
+     "hypotheses": [
+      "k a field of characteristic zero; Y a smooth k-scheme (smooth morphism of finite type to Spec k, quasi-compact)",
+      "g : Y' → Y smooth"
+     ],
+     "locator": {
+      "source": "abramovich-temkin-wlodarczyk2024",
+      "where": "Theorem 5.1.3 (1), (3) (attributed to ATW 2020 §2.9.4, §5.3); Quek Lemmas 6.1, 6.3 (iii)"
+     },
+     "prerequisites": [
+      "target:3.1",
+      "target:1.2",
+      "target:1.3",
+      "target:1.4",
+      "target:1.5"
+     ],
+     "api": [],
+     "tests": [
+      {
+       "name": "cusp_other_mc",
+       "kind": "computation",
+       "statement": "With y + x²: C|_{y=−x²} = (x³), same b_2 = 3."
+      },
+      {
+       "name": "non_mc_wrong_value",
+       "kind": "non-example",
+       "statement": "With y + x: (x²), giving the wrong (2,2)."
+      }
+     ]
+    },
+    {
+     "id": "3.3",
+     "kind": "theorem",
+     "name": "invariantAt_upperSemicontinuous",
+     "statement": "inv_I : Y → Γ̄_n takes finitely many values, has constructible level sets, and {p : inv_I(p) ≥ α} is closed for every α, i.e. inv_I is UpperSemicontinuous for the invariant order.",
+     "hypotheses": [
+      "k a field of characteristic zero; Y a smooth k-scheme (smooth morphism of finite type to Spec k, quasi-compact)",
+      "I a coherent ideal"
+     ],
+     "locator": {
+      "source": "abramovich-temkin-wlodarczyk2024",
+      "where": "Theorem 5.1.3 (2); Quek Lemma 6.3 (ii)"
+     },
+     "prerequisites": [
+      "target:3.1",
+      "target:3.2",
+      "target:1.2",
+      "target:0.2",
+      "mathlib:UpperSemicontinuous",
+      "mathlib:upperSemicontinuous_iff_isClosed_preimage"
+     ],
+     "api": [],
+     "tests": [
+      {
+       "name": "cusp_superlevel",
+       "kind": "computation",
+       "statement": "Cusp: {inv ≥ (2,3)} = {0}, {inv ≥ (1)} = the curve."
+      },
+      {
+       "name": "umbrella_superlevel",
+       "kind": "computation",
+       "statement": "Whitney umbrella: {inv ≥ (2,2)} is the z-axis, {inv ≥ (2,3,3)} the origin."
+      }
+     ]
+    },
+    {
+     "id": "3.4",
+     "kind": "theorem",
+     "name": "unique_admissibility",
+     "statement": "For I_p ≠ 0, O_{Y,p} and J = J_p(I): J is I-admissible near p; inv_I(p) is the maximum of inv_{J'}(p) over centres J' at p admissible for I near p; near p, J is the only such centre with that invariant, so J_p(I) is independent of choices; there is a neighbourhood U of p with inv_I ≤ inv_I(p) on U and V(J) ∩ U = {q ∈ U : inv_I(q) = inv_I(p)}, and J_q(I) = J near every q ∈ V(J) ∩ U.",
+     "hypotheses": [
+      "k a field of characteristic zero; Y a smooth k-scheme (smooth morphism of finite type to Spec k, quasi-compact)",
+      "I_p ≠ 0, O_{Y,p}"
+     ],
+     "locator": {
+      "source": "abramovich-temkin-wlodarczyk2024",
+      "where": "Theorem 5.3.1; Theorem 1.2.5 (1), (2); Quek Theorem 6.5, Corollary 6.6"
+     },
+     "prerequisites": [
+      "target:3.1",
+      "target:3.2",
+      "target:3.3",
+      "target:2.1",
+      "target:2.2",
+      "target:1.4",
+      "target:1.6"
+     ],
+     "api": [],
+     "tests": [
+      {
+       "name": "remark_5_3_2",
+       "kind": "computation",
+       "statement": "(x_1³x_2³): inv = (6,6) with centre (x_1⁶, x_2⁶); (x_1⁵, x_2^{15/2}) admissible with smaller (5, 15/2)."
+      },
+      {
+       "name": "cusp_uniqueness",
+       "kind": "computation",
+       "statement": "Cusp: (y², x²) admissible with (2,2) < (2,3); ((y+x²)², x³) = (y², x³)."
+      }
+     ]
+    },
+    {
+     "id": "3.5",
+     "kind": "theorem",
+     "name": "invariant_consequences",
+     "statement": "inv_{I^m}(p) = m·inv_I(p); for 1 ≤ m ≤ ord_p(I) < ∞, inv_{C(I,m)}(p) = (m−1)!·inv_I(p); I ⊆ K implies inv_K ≤ inv_I; for a closed subscheme X ⊆ Y and p ∈ X with c = dim O_{Y,p} − dim O_{X,p} ≥ 1, inv_{I_X}(p) ≥ (1, …, 1) (c entries) with equality iff O_{X,p} is regular iff X is smooth over k near p.",
+     "hypotheses": [
+      "k a field of characteristic zero; Y a smooth k-scheme (smooth morphism of finite type to Spec k, quasi-compact)",
+      "I a coherent ideal, p ∈ Y"
+     ],
+     "locator": {
+      "source": "abramovich-temkin-wlodarczyk2024",
+      "where": "Corollary 5.3.3; §6.3 last paragraph (stated without proof); Quek Corollary 6.8"
+     },
+     "prerequisites": [
+      "target:3.4",
+      "target:2.2",
+      "target:1.1",
+      "tauceti:TauCeti.AlgebraicGeometry.isRegularLocalRing_stalk_of_smooth"
+     ],
+     "api": [],
+     "tests": [
+      {
+       "name": "monotone",
+       "kind": "computation",
+       "statement": "(x²) ⊆ (x): (1) ≤ (2)."
+      },
+      {
+       "name": "coefficient_scaling",
+       "kind": "computation",
+       "statement": "I = (x³): C(I,3) = (x⁶) of inv (6) = 2!·(3); C(I,2) = (x³)."
+      },
+      {
+       "name": "bound_needed",
+       "kind": "non-example",
+       "statement": "I = (x), m = 2: C(I,2) = O with inv (0), not (1)."
+      },
+      {
+       "name": "smooth_points",
+       "kind": "computation",
+       "statement": "V(x,y) ⊂ 𝔸³: (1,1); node: (2,2) > (1); cusp (2,3) > (1)."
+      },
+      {
+       "name": "local_codimension",
+       "kind": "non-example",
+       "statement": "V(x) ∪ {(1,0)} ⊂ 𝔸²: (1,1) at the isolated point (c = 2), smaller than (1) on the line (a proper prefix is larger); with c = 1 the bound inv ≥ (1) would fail at this regular point."
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "key": "4",
+   "title": "The maximal admissible centre",
+   "targets": [
+    {
+     "id": "4.1",
+     "kind": "construction",
+     "name": "maximalAdmissibleCentre",
+     "statement": "For a nowhere zero coherent ideal I on a smooth k-scheme Y with I ≠ O_Y, there is a unique I-admissible centre J(I) whose support is {inv_I = max inv(I)} and whose invariant there is max inv(I); near each point p of the support J(I) = J_p(I); J(O_Y) = 0. For smooth g : Y' → Y, g^{-1}J(I) = 0 exactly when g(Y') misses the support, and g^{-1}J(I) = J(I·O_{Y'}) otherwise.",
+     "hypotheses": [
+      "k a field of characteristic zero; Y a smooth k-scheme (smooth morphism of finite type to Spec k, quasi-compact)",
+      "I nowhere zero"
+     ],
+     "locator": {
+      "source": "abramovich-temkin-wlodarczyk2024",
+      "where": "Theorem 6.1.1 (1), (2), Definition 6.1.2; Quek Theorem 6.9, Definition 6.10, Lemma 6.12"
+     },
+     "prerequisites": [
+      "target:3.2",
+      "target:3.3",
+      "target:3.4",
+      "roadmap:WeightedBlowUps §6.5"
+     ],
+     "api": [
+      {
+       "name": "maximalAdmissibleCentre_smooth_pullback",
+       "role": "functoriality",
+       "statement": "g^{-1}J(I) = 0 or J(I·O_{Y'})."
+      }
+     ],
+     "tests": [
+      {
+       "name": "cusp_max_centre",
+       "kind": "computation",
+       "statement": "Cusp: max inv (2,3), J(I) = (y², x³) at the origin."
+      },
+      {
+       "name": "divisorial",
+       "kind": "computation",
+       "statement": "(x²) on 𝔸²: J(I) = (x²) along V(x)."
+      },
+      {
+       "name": "dichotomy_needed",
+       "kind": "non-example",
+       "statement": "Punctured plane and the cusp: g^{-1}J(I) = 0 while J(I·O) is the centre of the punctured curve."
+      },
+      {
+       "name": "char_two",
+       "kind": "non-example",
+       "statement": "Over a perfect field of characteristic 2, x² + y²z has local centres along V(x,y) that do not glue (Temkin Example 6.4.17)."
+      }
+     ]
+    },
+    {
+     "id": "4.2",
+     "kind": "construction",
+     "name": "maximalAdmissibleCentre_stack",
+     "statement": "For a Deligne-Mumford stack 𝒴 smooth and of finite type over k and a coherent ideal I: inv_I on |𝒴| (Stacks.points) computed on any smooth atlas by a smooth k-scheme is well defined, takes finitely many values, is upper semicontinuous and smooth-invariant; for I nowhere zero, J(I)_U = J(I·O_U) when max inv(I·O_U) = max inv(I) and 0 otherwise defines a centre J(I) on 𝒴 (WeightedBlowUps §6.5) supported on the maximal locus, with f^{-1}J(I) = 0 or J(I·O_{𝒴'}) for smooth f.",
+     "hypotheses": [
+      "a Deligne-Mumford stack smooth and of finite type over k (SchemeAndStackFoundations §§1.19-1.20)",
+      "I a coherent ideal"
+     ],
+     "locator": {
+      "source": "abramovich-temkin-wlodarczyk2024",
+      "where": "Remark 5.1.4, Definition 2.4.3, Theorem 6.1.1 (3); Quek Corollary 6.13"
+     },
+     "prerequisites": [
+      "target:4.1",
+      "target:3.3",
+      "roadmap:SchemeAndStackFoundations §1.19",
+      "roadmap:SchemeAndStackFoundations §1.20",
+      "roadmap:StackPointsAndResidualGerbes §0.4",
+      "roadmap:VirtualFundamentalClass §0.2",
+      "roadmap:WeightedBlowUps §6.5"
+     ],
+     "api": [],
+     "tests": [
+      {
+       "name": "mu2_quotient",
+       "kind": "computation",
+       "statement": "[𝔸¹/μ_2], I = (x²): inv (2) at the origin and J(I) = (x²)."
+      },
+      {
+       "name": "compatibility_needs_max",
+       "kind": "non-example",
+       "statement": "Taking J(I·O_U) on every étale U fails: on 𝔸² ⊔ (𝔸² ∖ 0) the second piece carries the punctured curve's centre."
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "key": "5",
+   "title": "The invariant drops and principalization",
+   "targets": [
+    {
+     "id": "5.1",
+     "kind": "theorem",
+     "name": "invariant_drops",
+     "statement": "Local form: for p with I_p ≠ 0, O_{Y,p}, J = J_p(I) = J̄^ℓ with ℓ = a_1w_1, c ≥ 1 and the weak transform I'_c on U'_c = Bl_{J̄^{1/c}}U, inv_{I'_c}(p') < inv_I(p) for every p' over p. Global form: for 𝒴 a Deligne-Mumford stack smooth of finite type over k, I ≠ O nowhere zero, max inv(I) = (a_1..a_k), J̄ the reduced centre of J(I) with weights w, c ≥ 1, 𝒴'_c = Bl_{J̄^{1/c}}𝒴 is a Deligne-Mumford stack smooth of finite type over k and I' = E_c^{−a_1w_1c}·I·O satisfies max inv(I') < max inv(I).",
+     "hypotheses": [
+      "a Deligne-Mumford stack smooth and of finite type over k (SchemeAndStackFoundations §§1.19-1.20)",
+      "I ≠ O_𝒴 nowhere zero",
+      "c ≥ 1"
+     ],
+     "locator": {
+      "source": "abramovich-temkin-wlodarczyk2024",
+      "where": "Theorem 6.2.1; Quek Theorem 7.2, Lemmas 7.3-7.4, Corollary 7.5"
+     },
+     "prerequisites": [
+      "target:2.3",
+      "target:2.4",
+      "target:3.1",
+      "target:3.4",
+      "target:3.5",
+      "target:4.1",
+      "target:4.2",
+      "target:1.4",
+      "roadmap:WeightedBlowUps §4.7",
+      "roadmap:WeightedBlowUps §6.2",
+      "roadmap:WeightedBlowUps §6.5"
+     ],
+     "api": [],
+     "tests": [
+      {
+       "name": "cusp_drop",
+       "kind": "computation",
+       "statement": "Cusp: weak transforms y'² − 1 and 1 − x'³ of max inv (1) < (2,3)."
+      },
+      {
+       "name": "atw_section7_drop",
+       "kind": "computation",
+       "statement": "k ≥ 8: y-chart x'⁵ + x'³ + v^{2k−15} with inv (3, 2k−15) < (5, 15/2) for k ≥ 9; smooth for k = 8; k = 7 smooth on both charts."
+      },
+      {
+       "name": "x2_y1y2y3",
+       "kind": "computation",
+       "statement": "x² − y_1y_2y_3: (2,3,3,3), J = (x², y_1³, y_2³, y_3³); y_3-chart x'² − y'_1y'_2 of (2,2,2); the ordinary blow-up reproduces x'² = y'_1y'_2y'_3."
+      },
+      {
+       "name": "total_transform",
+       "kind": "non-example",
+       "statement": "Cusp total transform u⁶(y'² − 1) has order 7 at u = 0, y' = 1: only the weak transform drops."
+      }
+     ]
+    },
+    {
+     "id": "5.2",
+     "kind": "construction",
+     "name": "principalizationStep",
+     "statement": "P_1(𝒴, I) = (Bl_{J̄}𝒴, weak transform of I with exponent a_1w_1) (and (𝒴, I) for I = O): max inv(I_1) < max inv(I) for I ≠ O, and for smooth f : 𝒴'' → 𝒴 either f^{-1}J(I) = 0 and the base change is an isomorphism, or P_1(𝒴'', I·O) = P_1(𝒴, I) ×_𝒴 𝒴''.",
+     "hypotheses": [
+      "a Deligne-Mumford stack smooth and of finite type over k (SchemeAndStackFoundations §§1.19-1.20)",
+      "I nowhere zero"
+     ],
+     "locator": {
+      "source": "abramovich-temkin-wlodarczyk2024",
+      "where": "§6.3, Theorem 6.3.1 (1)"
+     },
+     "prerequisites": [
+      "target:5.1",
+      "target:4.2",
+      "target:2.3",
+      "roadmap:WeightedBlowUps §4.4",
+      "roadmap:WeightedBlowUps §4.7",
+      "roadmap:WeightedBlowUps §5.4",
+      "roadmap:WeightedBlowUps §6.5"
+     ],
+     "api": [],
+     "tests": [
+      {
+       "name": "cylinder",
+       "kind": "computation",
+       "statement": "For 𝔸³ → 𝔸² and the cusp, P_1 of the cylinder is P_1 of the cusp times 𝔸¹."
+      }
+     ]
+    },
+    {
+     "id": "5.3",
+     "kind": "theorem",
+     "name": "principalization",
+     "statement": "The sequence (𝒴_{i+1}, I_{i+1}) = P_1(𝒴_i, I_i) from (𝒴, I) stabilises at the least n with I_n = O; 𝒴_n → 𝒴 is proper and an isomorphism over 𝒴 ∖ V(I); I·O_{𝒴_n} is invertible, the product of the pullbacks of E_i^{ℓ_i}; for smooth f : 𝒴' → 𝒴, P(𝒴', I·O) is P(𝒴, I) ×_𝒴 𝒴' with empty blow-ups removed.",
+     "hypotheses": [
+      "a Deligne-Mumford stack smooth and of finite type over k (SchemeAndStackFoundations §§1.19-1.20)",
+      "I nowhere zero"
+     ],
+     "locator": {
+      "source": "abramovich-temkin-wlodarczyk2024",
+      "where": "Theorem 6.3.1 (2)"
+     },
+     "prerequisites": [
+      "target:5.1",
+      "target:5.2",
+      "target:0.2",
+      "target:2.3",
+      "roadmap:WeightedBlowUps §4.7"
+     ],
+     "api": [],
+     "tests": [
+      {
+       "name": "cusp_two_steps",
+       "kind": "computation",
+       "statement": "Cusp: two steps, the second the identity blow-up of the Cartier centre (y'² − 1)."
+      },
+      {
+       "name": "degenerate_cases",
+       "kind": "degenerate",
+       "statement": "(x^a) on 𝔸¹: one step; I = O: no step."
+      },
+      {
+       "name": "not_snc",
+       "kind": "non-example",
+       "statement": "x²yz + yz⁴: max inv (4,4,4); on the z-chart the next reduced centre (y_3, x_3² + z) is tangent to z = 0 (ATW §8.3)."
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "key": "6",
+   "title": "Resolution",
+   "targets": [
+    {
+     "id": "6.1",
+     "kind": "theorem",
+     "name": "resolutionStep",
+     "statement": "For a DM pair (X, 𝒴) with X nonempty and nowhere dense, inv_{(X,𝒴)} = inv_{I_X}, J(X,𝒴) = J(I_X), F_1(X,𝒴) = (X_1, Bl_{J̄}𝒴) with X_1 the strict transform: the support of J̄ is the maximal locus of inv_{(X,𝒴)} on |X|; (X_1, 𝒴_1) is a DM pair and max inv(X_1,𝒴_1) < max inv(X,𝒴) when X_1 ≠ ∅; for smooth f : 𝒴' → 𝒴, inv_{(X',𝒴')} = inv_{(X,𝒴)} ∘ f and either f^{-1}J(X,𝒴) = 0 (in particular when X' = ∅) or J(X',𝒴') = f^{-1}J(X,𝒴) and F_1(X',𝒴') = F_1(X,𝒴) ×_𝒴 𝒴'.",
+     "hypotheses": [
+      "(X, 𝒴) a DM pair: 𝒴 quasi-compact Deligne-Mumford smooth over k, X a closed substack",
+      "X nonempty and nowhere dense"
+     ],
+     "locator": {
+      "source": "abramovich-temkin-wlodarczyk2024",
+      "where": "Definition 1.2.1, Theorem 1.2.2, Theorem 1.2.5 and their proof in §6.3"
+     },
+     "prerequisites": [
+      "target:4.2",
+      "target:5.1",
+      "target:5.2",
+      "target:3.5",
+      "roadmap:WeightedBlowUps §4.4",
+      "roadmap:WeightedBlowUps §4.7",
+      "gap:wbu-stack-strict-transform",
+      "roadmap:StackPointsAndResidualGerbes §0.4",
+      "roadmap:SchemeAndStackFoundations §1.20"
+     ],
+     "api": [],
+     "tests": [
+      {
+       "name": "cusp_step",
+       "kind": "computation",
+       "statement": "Cusp: X_1 = V(y'² − 1), V(1 − x'³), smooth, max inv (1)."
+      },
+      {
+       "name": "component_inside",
+       "kind": "degenerate",
+       "statement": "A component of 𝒴 inside X has inv () and empty blow-up; delete it."
+      },
+      {
+       "name": "double_line",
+       "kind": "degenerate",
+       "statement": "X = V(x²): the centre is the Cartier divisor (x), and X_1 = ∅."
+      }
+     ]
+    },
+    {
+     "id": "6.2",
+     "kind": "theorem",
+     "name": "weightedEmbeddedResolution",
+     "statement": "The maximal sequence F(X,𝒴) of steps whose centres are nowhere dense in X_i is finite and X_n → X is proper and birational; if X is generically reduced and of constant codimension c then X_n is smooth over k with inv ≡ (1, …, 1) (c entries), F is compatible with smooth morphisms after removing empty blow-ups (F(∅, 𝒴') being the empty sequence), and X_n → X is an isomorphism over the smooth locus of X.",
+     "hypotheses": [
+      "(X, 𝒴) a DM pair with X nonempty and nowhere dense",
+      "for smoothness: X generically reduced and of constant codimension c, tested on one étale atlas U → 𝒴, equivalently on every étale U → 𝒴 from a scheme"
+     ],
+     "locator": {
+      "source": "abramovich-temkin-wlodarczyk2024",
+      "where": "Corollary 1.2.3, Remark 1.2.4, §6.3"
+     },
+     "prerequisites": [
+      "target:6.1",
+      "target:3.5",
+      "target:0.2",
+      "roadmap:StackPointsAndResidualGerbes §0.1",
+      "roadmap:VirtualFundamentalClass §0.2",
+      "gap:ssf-birational-stack-morphisms"
+     ],
+     "api": [],
+     "tests": [
+      {
+       "name": "cusp_one_step",
+       "kind": "computation",
+       "statement": "Cusp: F has one step, P two."
+      },
+      {
+       "name": "node",
+       "kind": "computation",
+       "statement": "Node V(xy): inv (2,2), J̄ = (x,y), X_1 two disjoint lines."
+      },
+      {
+       "name": "constant_codimension_needed",
+       "kind": "non-example",
+       "statement": "V(x) ∪ V(x−1, y²−z³) ⊂ 𝔸³: (1) on the plane exceeds (1,2,3) at the cusp, so F is empty and X stays singular."
+      },
+      {
+       "name": "generically_reduced_needed",
+       "kind": "non-example",
+       "statement": "V(x²) ⊂ 𝔸²: the first centre is X and F is empty."
+      },
+      {
+       "name": "smooth_locus",
+       "kind": "computation",
+       "statement": "Cusp: X_1 → X is an isomorphism away from the origin."
+      }
+     ]
+    },
+    {
+     "id": "6.3",
+     "kind": "theorem",
+     "name": "reembedding",
+     "statement": "For X ⊆ H ⊂ 𝒴 with H étale locally V(x_0) for a regular parameter x_0 and X nowhere dense in H: inv_{(X,𝒴)} = (1, inv_{(X,H)}); J(X,𝒴) = (x_0, lifts of J(X,H)) with weights (a_1w_1, w_1..w_k) of gcd one; the strict transform of H under F_1(X,𝒴) is Bl_{J̄(X,H)}H, containing the strict transform of X under F_1(X,H), and is again a smooth hypersurface near it; so F(X,𝒴) and F(X,H) have the same X_i and centres on them.",
+     "hypotheses": [
+      "𝒴 a Deligne-Mumford stack smooth of finite type over k",
+      "H ⊂ 𝒴 a smooth hypersurface",
+      "X ⊆ H closed and nowhere dense in H"
+     ],
+     "locator": {
+      "source": "abramovich-temkin-wlodarczyk2024",
+      "where": "§8.1; Quek Lemma 1.3 and §7.5"
+     },
+     "prerequisites": [
+      "target:6.1",
+      "target:6.2",
+      "target:3.1",
+      "target:2.4",
+      "roadmap:WeightedBlowUps §6.3"
+     ],
+     "api": [],
+     "tests": [
+      {
+       "name": "cusp_in_A3",
+       "kind": "computation",
+       "statement": "Cusp in x_0 = 0 of 𝔸³: inv (1,2,3), centre (x_0, y², x³), weights (6,3,2); strict transform of the plane is the blow-up of (y^{1/3}, x^{1/2})."
+      }
+     ]
+    },
+    {
+     "id": "6.4",
+     "kind": "construction",
+     "name": "nonEmbeddedResolution",
+     "statement": "For a reduced pure-dimensional Deligne-Mumford stack X of finite type over k, the Rees algebras R(X_i ⊂ 𝒴_i) = R_{J̄}·O_{X_i} computed on one affine étale atlas U of X, embedded in one affine space as a nowhere dense closed subscheme (so of constant codimension), are independent of the embedding, compatible with smooth morphisms and glue (the algebraic space U ×_X U compared through affine schemes étale over it whose two composites to U are surjective), giving weighted blow-ups X_{i+1} = Bl_{R_i}X_i and F_ner(X) = X_n smooth over k, with F_ner(X) → X proper, birational and generically representable, and F_ner(X') = F_ner(X) ×_X X' for smooth X' → X with X' a pure-dimensional Deligne-Mumford stack of finite type over k.",
+     "hypotheses": [
+      "X a reduced pure-dimensional Deligne-Mumford stack of finite type over k"
+     ],
+     "locator": {
+      "source": "abramovich-temkin-wlodarczyk2024",
+      "where": "Theorem 8.1.1, §8.1, Remark 1.3.1; Kollár Seattle lecture Proposition 37, Lemmas 39, 41"
+     },
+     "prerequisites": [
+      "target:6.2",
+      "target:6.3",
+      "roadmap:WeightedBlowUps §3.1",
+      "roadmap:WeightedBlowUps §3.5",
+      "roadmap:WeightedBlowUps §4.4",
+      "roadmap:WeightedBlowUps §4.7",
+      "roadmap:VirtualFundamentalClass §0.2",
+      "roadmap:SchemeAndStackFoundations §1.19",
+      "roadmap:SchemeAndStackFoundations §1.20",
+      "gap:ssf-birational-stack-morphisms"
+     ],
+     "api": [],
+     "tests": [
+      {
+       "name": "cusp_two_embeddings",
+       "kind": "computation",
+       "statement": "The cusp in 𝔸² and in 𝔸³ gives the same X_1."
+      },
+      {
+       "name": "pure_dimension_needed",
+       "kind": "non-example",
+       "statement": "Plane with a cuspidal curve: reduced, not pure-dimensional; resolve the disjoint union of components instead (ATW Remark 8.1.2)."
+      },
+      {
+       "name": "non_pure_source",
+       "kind": "non-example",
+       "statement": "Spec k ⊔ 𝔸¹ → Spec k is smooth with a source that is not pure-dimensional, outside the domain of F_ner."
+      },
+      {
+       "name": "one_ambient_for_atlas",
+       "kind": "non-example",
+       "statement": "Cusps C_1 ⊂ 𝔸², C_2 ⊂ plane of 𝔸³: (C_1 ⊔ C_2, 𝔸² ⊔ 𝔸³) has maximum (2,3) at C_1, then (1) > (1,2,3) on all of C_1', a component, and stops with C_2 singular; both in 𝔸³ (planes x_0 = 0, 1): (1,2,3) at both, one step resolves both."
+      }
+     ]
+    },
+    {
+     "id": "6.5",
+     "kind": "theorem",
+     "name": "stabilisers_coarseSpaces",
+     "statement": "Define abelian quotient singularities of an algebraic space of finite type over k (étale locally, by schemes, V/G with V smooth affine and G finite abelian). For a reduced centre J̄ on a smooth Deligne-Mumford stack 𝒴 and c ≥ 1, the automorphism group of a point of Bl_{J̄^{1/c}}𝒴 embeds in that of its image times 𝔾_m; if 𝒴 = Y is a scheme, the stacks of P(Y, I) and F(X, Y) and their closed substacks have finite diagonalizable abelian stabilisers, 𝒴_n has finite inertia and a coarse moduli space, an algebraic space, with abelian quotient singularities (by the local structure over affine opens of Y, where 𝒴_n is separated), and so does X_n when X is generically reduced of constant codimension.",
+     "hypotheses": [
+      "𝒴 a Deligne-Mumford stack smooth of finite type over k",
+      "for the last items, 𝒴 = Y a scheme"
+     ],
+     "locator": {
+      "source": "abramovich-temkin-wlodarczyk2024",
+      "where": "§8.2 (with a sketch), Remark 1.2.4"
+     },
+     "prerequisites": [
+      "target:5.3",
+      "target:6.2",
+      "roadmap:WeightedBlowUps §1.5",
+      "roadmap:WeightedBlowUps §4.7",
+      "roadmap:WeightedBlowUps §6.1",
+      "roadmap:WeightedBlowUps §6.3",
+      "roadmap:StackPointsAndResidualGerbes §0.2",
+      "roadmap:StackPointsAndResidualGerbes §1.3",
+      "roadmap:SchemeAndStackFoundations §1.3",
+      "roadmap:SchemeAndStackFoundations §1.7",
+      "roadmap:SchemeAndStackFoundations §1.8",
+      "roadmap:SchemeAndStackFoundations §1.20",
+      "roadmap:SchemeAndStackFoundations §1.23",
+      "gap:ssf-dm-local-structure"
+     ],
+     "api": [
+      {
+       "name": "abelianQuotientSingularity",
+       "role": "definition",
+       "statement": "A point m of an algebraic space M of finite type over k such that some scheme M' with a point over m has étale morphisms to M and to V/G, the coarse space of [V/G], V smooth affine over k, G finite abelian."
+      }
+     ],
+     "tests": [
+      {
+       "name": "weights_one_two",
+       "kind": "computation",
+       "statement": "Weights (1,2) on 𝔸²: one μ_2 point, an A_1 point on the coarse space."
+      },
+      {
+       "name": "weights_three_two",
+       "kind": "computation",
+       "statement": "Weights (3,2): μ_3 with weights (−1,2) and μ_2 by −1; coarse points of type 1/3(1,1) and A_1."
+      },
+      {
+       "name": "cusp_not_quotient",
+       "kind": "non-example",
+       "statement": "The cusp is not normal, so not an abelian quotient singularity."
+      },
+      {
+       "name": "stack_base",
+       "kind": "non-example",
+       "statement": "[𝔸²/S_3] with the ideal of a non-zero orbit: the origin keeps the non-abelian stabiliser S_3."
+      },
+      {
+       "name": "doubled_origin",
+       "kind": "degenerate",
+       "statement": "Plane with doubled origin, I = (y² − x³): 𝒴_1 is not separated; over each affine plane it is the (3,2) weighted blow-up, and its coarse space is two copies glued along 𝔸² ∖ {0}, with two 1/3(1,1) and two A_1 points."
+      }
+     ]
+    }
+   ]
+  }
+ ],
+ "suppliers": [
+  {
+   "roadmap": "WeightedBlowUps",
+   "sections": [
+    "§1.5",
+    "§3.1",
+    "§3.5",
+    "§4.1",
+    "§4.4",
+    "§4.7",
+    "§5.1",
+    "§5.2",
+    "§5.4",
+    "§6.1",
+    "§6.2",
+    "§6.3",
+    "§6.5"
+   ],
+   "what": "Rees algebras on schemes and stacks, weighted blow-ups with exceptional divisors, base change and strict transforms, valuative Q-ideals and preimages, weighted regular parameters and their monomial ideals, charts, root stacks, coarse spaces of one step, centres and their blow-ups on Deligne-Mumford stacks."
+  },
+  {
+   "roadmap": "ResolutionOfSingularitiesCharacteristicZero",
+   "sections": [
+    "§1.1",
+    "§1.2",
+    "§1.10",
+    "§2.15",
+    "§4.1",
+    "§5.1"
+   ],
+   "what": "Regular coordinates at closed points, stalk order and order at a prime, derivative ideals and their iterates, the tangent ideal and homogenization, the worked-example coefficient ideal (comparison), normal-crossings principalization (comparison)."
+  },
+  {
+   "roadmap": "SchemeAndStackFoundations",
+   "sections": [
+    "§1.19",
+    "§1.20",
+    "§1.21",
+    "§1.22",
+    "§1.23"
+   ],
+   "what": "Deligne-Mumford stacks, smooth and finite-type morphisms, Stacks.points, presentations, root stacks, quasi-coherent modules on stacks, coarse moduli spaces, Keel-Mori, finite quotients."
+  },
+  {
+   "roadmap": "StackPointsAndResidualGerbes",
+   "sections": [
+    "§0.1",
+    "§0.2",
+    "§0.3",
+    "§0.4",
+    "§0.5",
+    "§1.3"
+   ],
+   "what": "Smooth-local properties of stacks, monomorphisms, open and closed substacks and their ideals, pullback ideals, reduced induced substacks, automorphism groups of points."
+  },
+  {
+   "roadmap": "VirtualFundamentalClass",
+   "sections": [
+    "§0.2"
+   ],
+   "what": "Dimension and pure dimension of algebraic stacks locally of finite type over a field."
+  }
+ ],
+ "consumers": [
+  {
+   "roadmap": "logarithmic weighted resolution (proposed, after toroidal embeddings)",
+   "what": "Coefficient algebras, the admissibility calculus, the drop argument, comparison of invariants for the trivial logarithmic structure."
+  },
+  {
+   "roadmap": "McQuillan's excellent champs and quasi-excellent weighted resolution (proposed)",
+   "what": "Comparison of centres and invariants with Layers 3-4."
+  },
+  {
+   "roadmap": "WeightedBlowUpsPartII (proposed)",
+   "what": "The output of weighted embedded resolution and its stabilisers, as input to destackification and coarse resolution."
+  }
+ ],
+ "gaps": [
+  {
+   "slug": "wbu-stack-strict-transform",
+   "title": "Strict transforms over an algebraic-stack base",
+   "neededBy": [
+    "6.1",
+    "6.2",
+    "6.3",
+    "6.4"
+   ],
+   "detail": "WeightedBlowUps §4.4 defines the strict transform Bl_{I_•O_Z}Z of a closed subscheme only over a scheme; §4.7 defines the blow-up over an algebraic stack without strict transforms. The step F_1 of embedded resolution on a Deligne-Mumford stack needs the strict transform of a closed substack, with its compatibility with smooth (flat) base change.",
+   "needs": "The strict transform of a closed substack under the weighted blow-up of a Rees algebra on an algebraic stack, compatible with flat base change.",
+   "supplier": "WeightedBlowUps",
+   "section": "§4.7"
+  },
+  {
+   "slug": "ssf-birational-stack-morphisms",
+   "title": "Birational and generically representable morphisms of stacks",
+   "neededBy": [
+    "6.2",
+    "6.4"
+   ],
+   "detail": "SchemeAndStackFoundations §1.20 defines properties of morphisms of stacks (smooth, finite type, proper, separated) but not dense open substacks, birational morphisms or generically representable morphisms; §4.11's modifications are for schemes.",
+   "needs": "Dense open substacks, birational morphisms (isomorphisms over dense open substacks) and generically representable morphisms of algebraic stacks, stable under smooth base change.",
+   "supplier": "SchemeAndStackFoundations",
+   "section": "§1.20"
+  },
+  {
+   "slug": "ssf-dm-local-structure",
+   "title": "Local structure of Deligne-Mumford stacks with the stabiliser as group",
+   "neededBy": [
+    "6.5"
+   ],
+   "detail": "SchemeAndStackFoundations §1.23's tame_local_structure gives étale-local quotients [Spec A/G] with G linearly reductive, not identified with the stabiliser; abelian quotient singularities of coarse spaces need G to be the stabiliser of a geometric point.",
+   "needs": "A separated Deligne-Mumford stack of finite type over a field of characteristic zero with finite inertia is, étale locally on its coarse space (an algebraic space), [V/G_x] with V affine (smooth when the stack is) and G_x the stabiliser of a geometric point, the coarse space of the chart V/G_x being étale over it.",
+   "supplier": "SchemeAndStackFoundations",
+   "section": "§1.23"
+  }
+ ]
+}
