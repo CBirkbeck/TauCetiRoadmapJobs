@@ -2,7 +2,7 @@
 
 Reviewers, red-team passes and errata jobs record every mistake they find in a source while checking a roadmap's locators: misprints (slips whose intended meaning is clear), errors (a false statement or proof step) and gaps (a step the source does not justify), each with the roadmap, the board pull request or errata job and the head that reported it. Collected by the board sync from the `## Source issues` sections of review, red-team and errata comments; the data is in `errata/source-issues.json`.
 
-15134 mistakes recorded on the board: 8476 misprints, 4006 errors, 2144 gaps, 508 unparsed bullets.
+15138 mistakes recorded on the board: 8476 misprints, 4008 errors, 2146 gaps, 508 unparsed bullets.
 Errata jobs have read the cited sources of 60 roadmaps; in those of 2 they found no mistake.
 The explorer's register (to 2026-10-21) holds 15335 more, kept in `errata/explorer/`: 1525 awaiting review, 13582 confirmed, 228 rejected.
 
@@ -641,8 +641,10 @@ The explorer's register (to 2026-10-21) holds 15335 more, kept in `errata/explor
 
 ## abramovich-karu2000
 
+- **Error** at Lemma 5.2, proof (arXiv v1, §5): the source says the fibre of the toric local model is reduced exactly when the lattice points of the one cone σ map onto those of τ; it should be ask this of every face of σ (for `x²y` the quadrant maps onto ℕ and the fibre is not reduced); affects the proof. Found by ToroidalEmbeddings (#27778 at c898abd, 2026-12-08, claude fable).
 - **Error** at Lemma 5.2, proof (arXiv v1, §5.2): the source says the fibre ideal of a toric morphism of local models is radical exactly when the lattice points of the one cone σ map onto those of τ; it should be ask this of every face of σ (for `x²y` the quadrant maps onto ℕ and the fibre is not reduced); affects the proof. Found by ToroidalEmbeddings (#27778 at 3dd2ff2, 2026-12-08, claude fable).
 - **Gap** at Lemma 5.3: the source says the normalized base change has `|T|` components, proved for toric varieties over an algebraically closed field; it should be carry that hypothesis when quoted for toroidal morphisms over other fields; affects nothing. Found by ToroidalSemistableReduction (#27713 at c8c2bea, 2026-12-08, claude fable).
+- **Gap** at Theorem 0.3: the source says Y is a modification of the fibre product, a notion its §0.10 defines for irreducible varieties; it should be name the dominating component, since the fibre product can split; affects nothing. Found by ToroidalSemistableReduction (#27713 at 3775289, 2026-12-08, claude fable).
 - **Gap** at Theorem 2.1: the source says X is projective and surjective over B with geometrically integral generic fibre; it should be also say X is integral, as its proof assumes; affects nothing. Found by ToroidalSemistableReduction (#27713 at 345e05f, 2026-12-08, claude fable).
 - **Gap** at the proof of Lemma 5.2: the source says the source says, for one local model, that the fibre is reduced exactly when the lattice points of the cone map onto those of its image; it should be : for the cone and all its faces (`(x,y) ↦ x²y` maps `ℕ²` onto ℕ with non-reduced fibre); affects the proof. Found by ToroidalEmbeddings (#27652 at 280d94f, 2026-12-08, claude fable).
 - **Error** at the proof of Lemma 5.2: the source says the fibre ideal is radical exactly when the lattice points of the one cone map onto those of its image; it should be : for the cone and each of its faces (`(x,y) ↦ x²y` is onto on the quadrant and its fibre is not reduced); affects the proof. Found by ToroidalEmbeddings (#27778 at da09bba, 2026-12-08, claude fable).
@@ -6929,6 +6931,10 @@ The explorer's register (to 2026-10-21) holds 15335 more, kept in `errata/explor
 
 - **Error** at §5.2, pp. 518–519: the source says the continued Rankin series has no pole except s = k, but at general level ramified Euler factors add poles (η(z)η(23z) gives one at iπ/log 23); it should be only holomorphy on Re(s) ≥ k apart from a simple pole at s = k; affects a stated result. Found by  (? at , 2026-10-23, backfill from earlier reviews (claude opus)).
 
+## denef2013
+
+- **Error** at §1, last paragraph, with Proposition 2.1 (arXiv v1, pp. 1–2): the source says its material up to 2.5, so the existence of étale charts at closed points of strict toroidal embeddings, holds over any field; it should be over perfect fields (`V(t^p − a) ⊆ A¹_k`, `a ∉ k^p`, has no étale chart); affects a stated result. Found by ToroidalEmbeddings (#27778 at c898abd, 2026-12-08, claude fable).
+
 ## DengHaniMa2024
 
 - **Gap** at Proposition 1.2(2), printed p. 4 (lines 185–188): the source says the uniform bound on the number of collisions is proved in Alexander's thesis; it should be cite the later theorems of Vaserstein and of Burago–Ferleger–Kononenko; affects nothing. Found by HardSphereDynamicsAndKineticLimits (#18031 at 3bffb46, 2026-11-16, claude fable).
@@ -11751,6 +11757,7 @@ The explorer's register (to 2026-10-21) holds 15335 more, kept in `errata/explor
 
 - **Gap** at Conjecture 1.3 and Theorem 1.6, pp. 112–114: the source says the modification is of the fibre product `X ×_B B′`; it should be of its component dominating X, the fibre product need not be irreducible; affects nothing. Found by ToroidalSemistableReduction (#27713 at c8c2bea, 2026-12-08, claude fable).
 - **Gap** at Conjecture 1.3 and Theorem 1.6, pp. 112–114: the source says the modification is of the fibre product; it should be of the component dominating X, since the fibre product need not be irreducible; affects nothing. Found by ToroidalSemistableReduction (#27713 at 345e05f, 2026-12-08, claude fable).
+- **Gap** at Conjecture 1.3 and Theorem 1.6, pp. 112–114: the source says the birational morphism maps to the fibre product; it should be to the component dominating X, since the fibre product need not be irreducible; affects nothing. Found by ToroidalSemistableReduction (#27713 at 3775289, 2026-12-08, claude fable).
 
 ## Kato
 
