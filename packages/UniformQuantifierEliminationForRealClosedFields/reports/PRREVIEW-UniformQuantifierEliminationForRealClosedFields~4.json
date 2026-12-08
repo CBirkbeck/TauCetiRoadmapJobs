@@ -1,0 +1,16 @@
+{
+ "review": {
+  "status": "accepted",
+  "reviewer": "independent-review-PRREVIEW-UniformQuantifierEliminationForRealClosedFields~4",
+  "head": "9993a66159e2a94d23a9f2d5f845a921f4b45f9c",
+  "pr": 4759,
+  "folder": "UniformQuantifierEliminationForRealClosedFields",
+  "date": "2026-12-08",
+  "findings": 0,
+  "blocking": 0,
+  "corrections": 0,
+  "format_notes": 0,
+  "notes": "incremental re-review of 8 changed lines since 153d0a4: the previous C01 (citation of Cohen-Mahboubi in 1.2) is repaired and was checked against the text at section 6.2.1, formula (6.2), printed p. 31; no statement changed; one adversarial row for 1.2 with computed values; Suggested.lean elaborates with 11 sorry warnings and nothing else; dependency check 0 problems; overlaps none; title and description read against the head; one automatic check set aside as a false positive (a Mathlib name ending in a prime). Basu-Pollack-Roy, Bochnak-Coste-Roy and Marker remain unreadable.",
+  "text": "80cc68f5a377edb9"
+ }
+}
