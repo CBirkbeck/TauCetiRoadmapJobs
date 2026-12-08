@@ -1,0 +1,16 @@
+{
+ "review": {
+  "status": "needs_changes",
+  "reviewer": "independent-review-PRREVIEW-EquivariantGlNLinkHomology~10",
+  "head": "a1a1f37de80caba32f795e69a5688c1024573162",
+  "pr": 3924,
+  "folder": "EquivariantGlNLinkHomology",
+  "date": "2026-12-08",
+  "findings": 2,
+  "blocking": 2,
+  "corrections": 1,
+  "format_notes": 1,
+  "notes": "incremental re-review of 90 changed lines since 25bebfe. Checked: the two new targets of 5.2 against Robert-Wagner Definition 2.12, Propositions 4.2, 4.7, Lemma 4.4, Ehrig-Tubbenhauer-Wedrich Proposition 2.20, Lemma 2.31, Rose-Wedrich Theorem 65, Lemma 67, Proposition 68 and Foams 1.1, 1.2, 2.8, 2.10, 6.5 on main; the first target recomputed and correct; the second refuted over Q at P = x^2(x-2) (needs a square root of g_lambda), and its descent and fullness steps unsupported. Sampled sections falling in the change: 4.1, 5.2, 5.3. Previous R01 partly repaired, N01 repaired. Automatic checks all passed; depcheck 0 problems; Suggested.lean elaborates with sorry warnings only; pull request text matches this head.",
+  "text": "67d8f732b4fafa9c"
+ }
+}
