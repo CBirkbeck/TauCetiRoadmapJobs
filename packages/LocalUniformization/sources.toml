@@ -9,14 +9,14 @@ year = 2005
 venue = "Annales scientifiques de l'École Normale Supérieure (4) 38, no. 6, 833–846"
 arxiv = "math/0304159"
 locator_scheme = "theorem"
-locator = "Theorems 1.1, 1.2, 2.1, 3.4, 4.1, 5.3; Corollaries 1.3, 2.2, 5.2; Lemmas 4.2, 5.1; §4"
+locator = "Theorems 1.1, 1.2, 3.4, 4.1, 5.3; Corollaries 1.3, 5.2; Lemmas 4.2, 5.1; §§1, 4 (cases (1)–(3)), 5"
 fetched_at = "2026-12-07T15:33:57Z"
 sha256 = "42f5976f4c8a808b6a421af9e3903fe584b122c3601877092704f5049df1cd3d"
 licence_class = "operator-local"
 status = "certified"
 accessed = "2026-12-07"
 version_note = "The published (Numdam) text was read; theorem numbers are those of the journal. The arXiv version math/0304159v1 also has Theorem 1.4 and Corollary 1.5 (simultaneous uniformization), absent from the published text."
-cited_for = ["(0.1)", "(0.3)", "(1.2)", "(1.3)", "(2.1)", "(2.4)", "(2.5)", "(3.3)", "(3.4)", "(3.8)"]
+cited_for = ["Conventions", "§2.2", "§3.4", "§3.5", "§4.2", "§4.3", "§4.4", "§5.1", "§5.2", "§5.5"]
 
 [[source]]
 id = "KK09"
@@ -26,14 +26,14 @@ year = 2009
 venue = "Advances in Mathematics 221, 428–453"
 arxiv = "math/0702856"
 locator_scheme = "theorem"
-locator = "Theorems 1.1, 1.2, 1.4, 1.5, 1.6, 3.8; Corollaries 1.3, 3.6; Propositions 2.3, 3.4, 3.5; Lemma 3.7"
+locator = "§1; Theorem 1.6; Lemma 3.7 (Theorems 1.1–1.5 outside the design)"
 fetched_at = "2026-12-07T15:34:26Z"
 sha256 = "ac50151de81d1e30ea746ada1500636c2457b1ad5e3887c5ab814f9ca9a64a03"
 licence_class = "operator-local"
 status = "certified"
 accessed = "2026-12-07"
-version_note = "Numbering of arXiv math/0702856v1, which was read; the journal text was not opened. The operator also holds an author-page version (from F.-V. Kuhlmann's page); it was not compared at triage."
-cited_for = ["(0.1)", "(1.2)", "(2.5)", "(3.7)", "(4.1)"]
+version_note = "Numbering of arXiv math/0702856v1, which was read; the journal text was not opened. The operator also holds an author-page version (from F.-V. Kuhlmann's page); it was not compared at triage. Correction the design makes: the residue clause of Theorem 1.6 (the residue field extension separable) fails for K = F_p(t), F = K(x) and the valuation at x^p − t, which is smoothly K-uniformizable on the affine line with residue field K(t^{1/p}); §5.6 states the theorem without that clause."
+cited_for = ["Conventions", "§3.4", "§3.5", "§5.6", "Scope (outside)"]
 
 [[source]]
 id = "K00"
@@ -43,30 +43,14 @@ year = 2000
 venue = "Resolution of Singularities, Progress in Mathematics 181, Birkhäuser, 381–456"
 arxiv = "1003.5689"
 locator_scheme = "theorem"
-locator = "Theorems 6.2, 15.1, 20.3; §15"
+locator = "Theorems 6.2, 15.1, 20.3"
 fetched_at = "2026-12-07T15:34:31Z"
 sha256 = "f7c6532d199b835c73997e450b21988f5115066853fa402dedd50d9a43d13e6a"
 licence_class = "operator-local"
 status = "certified"
 accessed = "2026-12-07"
 version_note = "Numbering of arXiv 1003.5689v1."
-cited_for = ["(1.2)", "(3.1)", "(3.7)", "(3.8)"]
-
-[[source]]
-id = "K10"
-authors = "Franz-Viktor Kuhlmann"
-title = "Elimination of ramification I: the generalized stability theorem"
-year = 2010
-venue = "Transactions of the American Mathematical Society 362, 5697–5727"
-arxiv = "1003.5678"
-locator_scheme = "theorem"
-locator = "Lemma 2.5, Corollary 2.6, Lemma 2.8"
-fetched_at = "2026-12-07T15:34:35Z"
-sha256 = "fd49b1873fc245363d1bae9edcef02c96e3d37c7d6ab8a4c7e1c852e954ab808"
-licence_class = "operator-local"
-status = "certified"
-accessed = "2026-12-07"
-cited_for = ["(0.5)"]
+cited_for = ["§5.5", "§5.6", "§6.1"]
 
 [[source]]
 id = "T13"
@@ -76,14 +60,14 @@ year = 2013
 venue = "Journal of Algebra 373, 65–119"
 arxiv = "0804.1554"
 locator_scheme = "theorem"
-locator = "Theorem 1.3.2, Corollary 1.3.3, Remark 1.3.4, §1.2"
+locator = "Remark 1.3.4; Theorem 1.3.2 and Corollary 1.3.3 (outside the design)"
 fetched_at = "2026-12-07T15:34:39Z"
 sha256 = "507d1b37351d176a8a016ab8a9fd05ac315ed85533a80ff1fb5dc7caf32c4f8b"
 licence_class = "operator-local"
 status = "certified"
 accessed = "2026-12-07"
 version_note = "Numbering of arXiv 0804.1554v3."
-cited_for = ["(1.1)", "(4.2)", "(6.4)"]
+cited_for = ["§3.2", "Scope (outside)"]
 
 [[source]]
 id = "T24"
@@ -93,14 +77,14 @@ year = 2024
 venue = "Journal of Algebra 646, 205–235"
 arxiv = "2301.09160"
 locator_scheme = "theorem"
-locator = "§2.1.1, Lemma 2.1.3, §2.1.4, Definitions 2.1.6, 2.1.9, Conjecture 2.1.10, Remark 2.1.11, Theorem 2.3.1"
+locator = "§2.1.4, Lemma 2.1.3, Definitions 2.1.6, 2.1.9, Remark 2.1.11, Lemmas 2.2.2, 2.2.4, 2.2.6, Theorem 2.3.1"
 fetched_at = "2026-12-07T15:34:42Z"
 sha256 = "c60c7fb28afcbcda4490cf72b33104f84c80d9e13a320d185ef50bf1eeca67f7"
 licence_class = "operator-local"
 status = "certified"
 accessed = "2026-12-07"
-version_note = "Numbering of arXiv 2301.09160v2."
-cited_for = ["(0.5)", "(1.1)", "(1.4)", "(3.1)", "(3.2)", "(5.2)", "(6.4)"]
+version_note = "Numbering of arXiv 2301.09160v2. Corrections the design makes: Definition 2.1.9, with the blowing-up convention of §1.3, also admits the centre equal to the whole scheme, whose blowing up is empty, so that cofinality as printed fails for every valuation; §3.3 takes blow-ups along nonzero ideal sheaves of finite type. Theorem 2.3.1 is stated for qe schemes in the sense of Temkin 2011, §2.3 (not read); §7.3 states it for Noetherian ones, the setting of Lemmas 2.1.3 and 2.2.6 that its proof uses."
+cited_for = ["Conventions", "§0.3", "§3.2", "§3.3", "§6.2", "§7.2", "§7.3", "Scope (outside)"]
 
 [[source]]
 id = "NS14"
@@ -110,14 +94,14 @@ year = 2014
 venue = "Valuation Theory in Interaction, EMS Series of Congress Reports, 404–431"
 arxiv = "1204.4751"
 locator_scheme = "theorem"
-locator = "Theorems 1.1–1.3; Lemmas 2.3, 2.9, 2.10, 2.12; Corollaries 2.14, 2.17; Definitions 2.8, 2.11, 2.20–2.22"
+locator = "Theorems 1.1–1.3; Definitions 2.8, 2.11, 2.20–2.22; Lemmas 2.3, 2.5, 2.9, 2.10, 2.12, 2.15, 2.18, 2.19; Corollaries 2.13, 2.14, 2.17; §3"
 fetched_at = "2026-12-07T15:34:44Z"
 sha256 = "dce3083e6ed6406a90e24f56f69c8ba9ef59f3ab8ce7b3e570c87195067f1461"
 licence_class = "operator-local"
 status = "certified"
 accessed = "2026-12-07"
 version_note = "Numbering of arXiv 1204.4751v1; the printed chapter was not opened."
-cited_for = ["(0.2)", "(0.4)", "(1.1)", "(1.3)", "(5.1)"]
+cited_for = ["Conventions", "§0.1", "§2.1", "§2.3", "§3.1", "§3.2", "§7.1"]
 
 [[source]]
 id = "NS16"
@@ -127,14 +111,14 @@ year = 2016
 venue = "Banach Center Publications 108, 231–238"
 arxiv = "1509.06350"
 locator_scheme = "section"
-locator = "§1, §2, Theorem 3.1"
+locator = "§2, Theorem 3.1"
 fetched_at = "2026-12-07T15:34:46Z"
 sha256 = "ba4cede03e0cc76e5bf6a5ce4f6d7cd66a9e39c1d95bfaf5fa5bab3d06e9d0e5"
 licence_class = "operator-local"
 status = "certified"
 accessed = "2026-12-07"
 version_note = "Numbering of arXiv 1509.06350v1."
-cited_for = ["(0.2)", "(1.1)", "(5.1)", "(6.1)"]
+cited_for = ["§3.2", "§7.1"]
 
 [[source]]
 id = "NS16z"
@@ -150,7 +134,7 @@ licence_class = "operator-local"
 status = "certified"
 accessed = "2026-12-07"
 version_note = "arXiv 1509.03122v1 (2015); named only, to exclude it from the scope."
-cited_for = ["Scope (excluded)"]
+cited_for = ["Scope (outside)"]
 
 [[source]]
 id = "C22"
@@ -160,14 +144,14 @@ year = 2022
 venue = "Michigan Mathematical Journal 71, 859–891"
 arxiv = "2003.06374"
 locator_scheme = "theorem"
-locator = "Theorems 1.1–1.3; Definitions 4.1, 4.2; Proposition 4.3"
+locator = "Theorems 1.1–1.3; Definitions 4.1, 4.2; Proposition 4.3; Lemma 4.4; Theorems 4.9, 4.10, 4.14; §5"
 fetched_at = "2026-12-07T15:34:49Z"
 sha256 = "21fae593e0bfa67b7997246aac2a1212835048af3023176edad630c253a1cfd7"
 licence_class = "operator-local"
 status = "certified"
 accessed = "2026-12-07"
 version_note = "Numbering of arXiv 2003.06374v3. The operator also holds the accepted manuscript from the NSF Public Access Repository; it was not compared at triage."
-cited_for = ["(0.1)", "(2.3)", "(3.5)"]
+cited_for = ["§4.1", "§5.3"]
 
 [[source]]
 id = "CP19"
@@ -177,14 +161,14 @@ year = 2019
 venue = "Journal of Algebra 529, 268–535"
 arxiv = "1412.0868"
 locator_scheme = "theorem"
-locator = "Theorem 1.1; §4.1, condition (LU); Propositions 4.1–4.4, 4.6; Lemma 4.5"
+locator = "Proposition 4.6 (outside the design)"
 fetched_at = "2026-12-07T15:35:02Z"
 sha256 = "4ef87334b650bb451b0e9801496dd7c95b361233ca3615b1c45e2bef50a3f9ec"
 licence_class = "operator-local"
 status = "certified"
 accessed = "2026-12-07"
 version_note = "Numbering of arXiv 1412.0868v2."
-cited_for = ["(1.1)", "(1.6)", "(6.1)", "(6.2)", "(6.3)"]
+cited_for = ["Scope (outside)"]
 
 [[source]]
 id = "JM12"
@@ -202,7 +186,7 @@ licence_class = "operator-local"
 status = "certified"
 accessed = "2026-12-07"
 version_note = "The published text (publisher open access) was read."
-cited_for = ["(2.2)"]
+cited_for = ["§1.2", "§2.5", "§6.3"]
 
 [[source]]
 id = "MN15"
@@ -220,7 +204,7 @@ licence_class = "operator-local"
 status = "certified"
 accessed = "2026-12-07"
 version_note = "The published text (publisher open access) was read; numbering of the journal."
-cited_for = ["(2.2)"]
+cited_for = ["§1.1", "§1.2"]
 
 [[source]]
 id = "ELS03"
@@ -230,14 +214,14 @@ year = 2003
 venue = "American Journal of Mathematics 125"
 arxiv = "math/0202303"
 locator_scheme = "theorem"
-locator = "Proposition 2.8 and its proof"
+locator = "Proposition 2.8"
 fetched_at = "2026-12-07T15:35:09Z"
 sha256 = "0226e98e218be242f2753d47f45cf5b60739963fcb2dbe6f738fd0a6c92b0f56"
 licence_class = "operator-local"
 status = "certified"
 accessed = "2026-12-07"
 version_note = "Numbering of arXiv math/0202303v1."
-cited_for = ["(1.4)", "(2.2)"]
+cited_for = ["§5.3", "§6.3"]
 
 [[source]]
 id = "Te14"
@@ -247,30 +231,14 @@ year = 2014
 venue = "Valuation Theory in Interaction, EMS Series of Congress Reports, 474–565"
 arxiv = "1401.5204"
 locator_scheme = "theorem"
-locator = "Introduction; §7.3; Definition 7.23; Corollary 7.25"
+locator = "Definition 7.23; Corollary 7.25 (outside the design)"
 fetched_at = "2026-12-07T15:35:17Z"
 sha256 = "8f210419ee78532a94b9c52f7f37ffcf594a19cf146f96ac1b310a6bdee265b7"
 licence_class = "operator-local"
 status = "certified"
 accessed = "2026-12-07"
 version_note = "arXiv 1401.5204v4 (2016), a revision later than the printed chapter; the printed text was not opened."
-cited_for = ["(1.1)", "(1.5)", "(1.6)", "(2.2)", "(3.6)"]
-
-[[source]]
-id = "Te03"
-authors = "Bernard Teissier"
-title = "Valuations, deformations, and toric geometry"
-year = 2003
-venue = "Valuation Theory and its Applications II, Fields Institute Communications 33"
-arxiv = "math/0303200"
-locator_scheme = "section"
-locator = "the statements marked there as conditional"
-fetched_at = "2026-12-07T15:35:25Z"
-sha256 = "753b20b499bd979ba8c2bc1dd3623f0d0f49847d9d311fe4d90e85072d26d29e"
-licence_class = "operator-local"
-status = "certified"
-accessed = "2026-12-07"
-cited_for = ["(3.6)"]
+cited_for = ["§2.5", "Scope (outside)"]
 
 [[source]]
 id = "dMN20"
@@ -280,14 +248,14 @@ year = 2020
 venue = "Journal of Algebra"
 arxiv = "1907.02094"
 locator_scheme = "theorem"
-locator = "Theorem 2.1; §§3–4"
+locator = "§2, Theorem 2.1"
 fetched_at = "2026-12-07T15:35:28Z"
 sha256 = "c1a91475171ef33d8e97fca5d6d02f57c611e24e35a5d004b3d14fcffaf042d3"
 licence_class = "operator-local"
 status = "certified"
 accessed = "2026-12-07"
 version_note = "Numbering of arXiv 1907.02094v1."
-cited_for = ["(2.3)"]
+cited_for = ["§4.1", "§4.2", "Scope (outside)"]
 
 [[source]]
 id = "HS06"
@@ -296,13 +264,13 @@ title = "Integral closure of ideals, rings, and modules"
 year = 2006
 venue = "London Mathematical Society Lecture Note Series 336, Cambridge University Press"
 locator_scheme = "theorem"
-locator = "Theorem 6.6.7 (printed pp. 132–133); Theorem 14.5.2; Theorem B.3.2"
+locator = "Corollary 5.5.9; Propositions 6.6.4, 6.6.6; Theorem 6.6.7 (printed pp. 132–133); Lemma 6.6.8; Theorem 6.7.9; Theorem 8.8.1; Lemma 8.8.2; Definition 14.5.1; Theorem 14.5.2; Theorem B.3.2"
 fetched_at = "2026-12-07T15:36:00Z"
 sha256 = "a12705f066aee67648768bc37b58a37c661907dc3918a71974c1441bc551a18b"
 licence_class = "operator-local"
 status = "certified"
 accessed = "2026-12-07"
-cited_for = ["(0.5)", "(2.4)", "(6.2)"]
+cited_for = ["§0.2", "§0.3", "§0.4", "§1.1", "§1.3", "§2.2", "§2.4"]
 
 [[source]]
 id = "stacks"
@@ -310,16 +278,16 @@ authors = "The Stacks project authors"
 title = "The Stacks project"
 year = 2026
 locator_scheme = "tag"
-locator = "Tags 0C5R, 080B, 080M"
-url = "https://stacks.math.columbia.edu/tag/0C5R"
-fetched_from = "https://stacks.math.columbia.edu/download/resolve.pdf#nameddest=0C5R"
-fetched_at = "2026-12-07T15:36:30Z"
-sha256 = "6c6efffce73e982fa6c090792042a1842e7f53816a18c24ea172749571fa3db7"
+locator = "Tags 02ND, 080B, 080M"
+url = "https://stacks.math.columbia.edu/tag/080B"
+fetched_from = "https://stacks.math.columbia.edu/download/divisors.pdf#nameddest=080B"
+fetched_at = "2026-12-07T18:51:00Z"
+sha256 = "0527740ac9877baff00aaad784e66aae83ff541dad40d4939028059f9f28a493"
 licence_class = "open-repository"
 status = "certified"
 accessed = "2026-12-07"
-version_note = "The fetch record is that of Tag 0C5R (chapter Resolution of Surfaces). Tags 080B and 080M (chapter Divisors, composite of blow-ups and extension of a blow-up from an open) were read through the same service on 2026-12-07 from https://stacks.math.columbia.edu/download/divisors.pdf."
-cited_for = ["(1.1)", "(3.1)", "(6.2)"]
+version_note = "All three tags are in the chapter Divisors: Tag 02ND is Lemma 33.9 (the blow-up of an integral scheme along a nonzero quasi-coherent ideal sheaf is integral), Tag 080B is Lemma 33.14 (a composite of two blow-ups along closed subschemes of finite presentation of a quasi-compact quasi-separated scheme is a blow-up), Tag 080M is Lemma 35.3 (an admissible blow-up of a quasi-compact open extends to the scheme). Lemma numbers are those of the fetched chapter; the tags are stable."
+cited_for = ["§3.2", "§3.3", "§6.2", "§7.3"]
 
 [[source]]
 id = "A65"
@@ -334,22 +302,7 @@ url = "https://doi.org/10.1007/bf01359903"
 licence_class = "none"
 status = "uncertified"
 version_note = "Paywalled; cited by its locator without the text. It is the input of Knaf–Kuhlmann 2005 §4, case (3) (dim R = 2, R Nagata)."
-cited_for = ["(2.4)", "(3.4)"]
-
-[[source]]
-id = "K04"
-authors = "Franz-Viktor Kuhlmann"
-title = "Places of algebraic function fields in arbitrary characteristic"
-year = 2004
-venue = "Advances in Mathematics 188, 399–424"
-doi = "10.1016/j.aim.2003.07.021"
-locator_scheme = "theorem"
-locator = "density of the places without transcendence defect for the Zariski patch topology"
-url = "https://doi.org/10.1016/j.aim.2003.07.021"
-licence_class = "none"
-status = "uncertified"
-version_note = "Paywalled; cited by its locator without the text. The density statements are also stated in Kuhlmann 2000 (K00), Theorem 20.3, which was read."
-cited_for = ["(3.8)"]
+cited_for = ["§4.4"]
 
 [[source]]
 id = "Z40"
@@ -363,21 +316,7 @@ locator = "main theorem; Theorem 2 (Perron's algorithm)"
 licence_class = "none"
 status = "uncertified"
 version_note = "Attribution only; no legal copy found (JSTOR landing page). Its theorems are cited from Kuhlmann 2000, Theorem 15.1, Knaf–Kuhlmann 2005, Lemma 4.2, and Cutkosky 2022, Proposition 4.3."
-cited_for = ["(2.1)", "(2.3)", "(3.1)"]
-
-[[source]]
-id = "Z44c"
-authors = "Oscar Zariski"
-title = "The compactness of the Riemann manifold of an abstract field of algebraic functions"
-year = 1944
-venue = "Bulletin of the American Mathematical Society 50, 683–691"
-doi = "10.1090/S0002-9904-1944-08206-2"
-locator_scheme = "section"
-locator = "the compactness theorem and resolving systems"
-licence_class = "none"
-status = "uncertified"
-version_note = "Attribution only; the publisher's page answered HTTP 403 to the sources service. Quasi-compactness is taken from AdicCoefficientsAndComparisonsPartII PA.1.4 and the argument from Cossart–Piltant 2019, proof of Proposition 4.6."
-cited_for = ["(6.1)"]
+cited_for = ["§4.1", "§4.2", "§6.1"]
 
 [[source]]
 id = "Z44r"
@@ -391,7 +330,7 @@ locator = "Theorem U1; Fundamental Theorem, p. 539"
 licence_class = "none"
 status = "uncertified"
 version_note = "Attribution only; no legal copy found (JSTOR landing page). Theorem U1 is cited as recorded in Temkin 2024, Remark 2.1.11(iii); the Fundamental Theorem as Cossart–Piltant 2019, Proposition 4.1."
-cited_for = ["(3.1)", "(6.3)"]
+cited_for = ["§6.2"]
 
 [[source]]
 id = "A56v"
@@ -401,38 +340,11 @@ year = 1956
 venue = "American Journal of Mathematics 78, 321–348"
 doi = "10.2307/2372519"
 locator_scheme = "theorem"
-locator = "Theorems 1 and 3"
+locator = "Theorems 1 and 3; Lemma 12"
 licence_class = "none"
 status = "uncertified"
-version_note = "Attribution only; no legal copy found (JSTOR landing page). Both theorems are proved in Huneke–Swanson 2006, Theorems 6.6.7 and 14.5.2."
-cited_for = ["(0.5)", "(6.2)"]
-
-[[source]]
-id = "A56s"
-authors = "Shreeram S. Abhyankar"
-title = "Local uniformization on algebraic surfaces over ground fields of characteristic p ≠ 0"
-year = 1956
-venue = "Annals of Mathematics 63, 491–526"
-doi = "10.2307/1970014"
-locator_scheme = "section"
-locator = "main theorem"
-licence_class = "none"
-status = "uncertified"
-version_note = "Attribution only (historical case of (3.2)); no legal copy found (JSTOR landing page)."
-cited_for = ["(3.2)"]
-
-[[source]]
-id = "A66"
-authors = "Shreeram S. Abhyankar"
-title = "Resolution of singularities of embedded algebraic surfaces"
-year = 1966
-venue = "Academic Press; second edition Springer, 1998"
-locator_scheme = "chapter"
-locator = "local uniformization of threefolds in characteristic at least seven"
-licence_class = "none"
-status = "uncertified"
-version_note = "Attribution only (historical case of (3.2)); a book, not opened."
-cited_for = ["(3.2)"]
+version_note = "Attribution only; no legal copy found (JSTOR landing page). Both theorems are proved in Huneke–Swanson 2006, Theorems 6.6.7 and 14.5.2. Lemma 12 (the union of the quadratic sequence along a valuation dominating a two-dimensional regular local ring is the valuation ring) is cited for §2.4 under the number the literature uses; Huneke–Swanson's proof of Theorem 14.5.2 shows the union statement only for chains inside a two-dimensional regular local ring."
+cited_for = ["§0.3", "§2.4"]
 
 [[source]]
 id = "E79"
@@ -445,4 +357,24 @@ locator = "Theorem 2.2"
 licence_class = "none"
 status = "uncertified"
 version_note = "Attribution only; not opened. Knaf–Kuhlmann 2005, Lemma 4.2, states the result and notes it follows by induction on the rank."
-cited_for = ["(2.1)"]
+cited_for = ["§4.2"]
+
+[[source]]
+id = "T08"
+authors = "Michael Temkin"
+title = "Desingularization of quasi-excellent schemes in characteristic zero"
+year = 2008
+venue = "Advances in Mathematics 219 (2008), pp. 488-522"
+doi = "10.1016/j.aim.2008.05.006"
+arxiv = "math/0703678v2"
+locator_scheme = "theorem"
+locator = "Theorem 1.1 (iii); Definitions 2.2.6, 2.2.10 (iii)"
+url = "https://arxiv.org/abs/math/0703678v2"
+fetched_from = "https://arxiv.org/pdf/math/0703678v2"
+fetched_at = "2026-12-07T21:14:52Z"
+sha256 = "c62cdd3884756d303dfe905aba19bde837e735a0445654bb6b4ea6f33220f426"
+licence_class = "open-repository"
+status = "certified"
+accessed = "2026-12-07"
+version_note = "arXiv v2 (September 2008), the refereed text; numbering read there"
+cited_for = ["§6.2", "Exact supplier contracts (gap:principalization-by-blowups)"]
