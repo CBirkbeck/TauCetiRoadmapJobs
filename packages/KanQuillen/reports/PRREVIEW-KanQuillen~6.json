@@ -1,0 +1,16 @@
+{
+ "review": {
+  "status": "needs_changes",
+  "reviewer": "independent-review-PRREVIEW-KanQuillen~6",
+  "head": "12496043b097796e072dd6064bdff4e4f934b4b3",
+  "pr": 4663,
+  "folder": "ModelCategoryTheory/KanQuillen",
+  "date": "2026-12-08",
+  "findings": 1,
+  "blocking": 1,
+  "corrections": 3,
+  "format_notes": 2,
+  "notes": "Full review of a repaired head. The six findings of the previous review are repaired (the Tau Ceti contract partly: honestly labelled, still ahead of the pin; its 22 post-pin names found at Tau Ceti 7949594). One new finding (P2): Quillen's Theorem A is owned on main by StableHomotopyKTheory 2.31 and the Scope does not name it. Sample: all 15 seeded sections; every Cisinski (28), Kerodon (44 items), HTT (4) and Higher Algebra (1) locator read at the text; May, Goerss-Jardine, Hirschhorn, Bousfield-Kan, Quillen not readable legally. Cross-roadmap citations of Parts ModelCategories, ReedyCategories, CylinderModelStructures and GeneralizedCohomology G2.1 resolved. Suggested.lean elaborates with nine sorry warnings only; one-tactic probe closes none; downstream probe elaborates. Dependency check: three cycles through the superseded pull request #2269, no UPWARD line, set aside as false positives together with the outside-folder hits (stacked series) and one post-pin Tau Ceti name.",
+  "text": "40541a996ed3b8a3"
+ }
+}
