@@ -1,0 +1,16 @@
+{
+ "review": {
+  "status": "accepted",
+  "reviewer": "independent-review-PRREVIEW-HolomorphicDiscreteSeriesOfUnitaryGroups~13",
+  "head": "0773b4c86c5a100d70cb42873b2c55054b4365bc",
+  "pr": 3533,
+  "folder": "ShortGRH/HolomorphicDiscreteSeriesOfUnitaryGroups",
+  "date": "2026-12-08",
+  "findings": 0,
+  "blocking": 0,
+  "corrections": 0,
+  "format_notes": 3,
+  "notes": "incremental re-review of 32 changed lines since 803f4cc: 2.6 (b) and 2.8 (c) of the README, now stated for the quotient measure of AdelicUnitaryGroupsAndAlgebraicModularForms §1.1 (read at this head: Quotient measures, Cutoffs, (g) (i)-(iii)), checked for hypotheses and on computed instances (trivial group, Z/2, the Heisenberg case rank 3); previous C01 repaired in the description; N01-N03 carried as format notes; seeded sample: 2.6 falls in the change, no locator added; automatic checks all passed; dependency check 0 problems; Suggested.lean elaborates with sorry as the only warning; decision of the human reviewers on quotient integration applied.",
+  "text": "742c0f1df07aaf89"
+ }
+}
