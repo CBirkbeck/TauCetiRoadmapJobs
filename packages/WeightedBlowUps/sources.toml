@@ -1,0 +1,215 @@
+schema = "tauceti-roadmap-sources/v1"
+roadmap = "WeightedBlowUps"
+
+[[source]]
+id = "abramovich-temkin-wlodarczyk2024"
+authors = "Dan Abramovich, Michael Temkin, Jarosław Włodarczyk"
+title = "Functorial embedded resolution via weighted blowings up"
+year = 2024
+venue = "Algebra & Number Theory 18 (2024), no. 8, 1557–1587"
+doi = "10.2140/ant.2024.18.1557"
+locator_scheme = "section"
+locator = "§§2.1–2.4, 3.1–3.6"
+fetched_at = "2026-12-07T23:21:42Z"
+sha256 = "c78a2d0bed38dc17ea34e57e98f139140c451615c6db7b9a6d7bc32ede0074d2"
+licence_class = "operator-local"
+status = "certified"
+accessed = "2026-12-07"
+version_note = "published journal text (MSP, open access); the arXiv version 1906.07106v3 numbers its sections and statements differently and is not used"
+cited_for = ["Layer 1: stack-theoretic Proj over a smooth Deligne–Mumford stack (§3.1, opening of §3; étale descent, opening of §2)", "Layer 4: blow-up of an ideal and of a valuative Q-ideal, flat base change (§3.2, Definition 3.3.1, note after it)", "Layer 5: weighted regular parameters: filtration, charts, exceptional ideal, coarse space (§§3.4–3.5), root stacks (Lemma 3.4.1), toric model (§3.6), monomial valuation (Remark 2.4.2)", "Layer 7: Zariski–Riemann spaces and valuative Q-ideals (§2.1, Definition 2.2.1, §2.2), idealistic exponents (§2.3), centres (Definition 2.4.1, Definition 2.4.3, Lemma 2.4.4)"]
+
+[[source]]
+id = "quek2022"
+authors = "Ming Hao Quek"
+title = "Logarithmic resolution via weighted toroidal blow-ups"
+year = 2022
+venue = "Algebraic Geometry 9 (2022), no. 3, 311–363"
+doi = "10.14231/AG-2022-010"
+arxiv = "2005.05939v7"
+locator_scheme = "section"
+locator = "§2.2, §4.1, §4.2, §4.3, §4.4"
+fetched_at = "2026-12-07T23:21:50Z"
+sha256 = "9656d9318cf3fd2beaf0828a018e2c864ace98e641e009bb2b72e04ec2f088bd"
+licence_class = "operator-local"
+status = "certified"
+accessed = "2026-12-07"
+version_note = "published text (open access). Published numbering is used: Definition 2.5, Definition 2.7, Lemma 2.8, Proposition 2.9, Corollary 2.11, Notation 2.12, §4.1 items (a)–(e), Lemmas 4.1–4.3, 4.6. arXiv v7 prints the same statements as Definition (2.5), …, §4.1 items (i)–(v), Lemma (4.1), …"
+cited_for = ["Layer 1: properties of the stack-theoretic Proj over a scheme or algebraic stack (§4.1 (a)–(e))", "Layer 3: Rees algebras (Definition 2.5 and the correspondence after it)", "Layer 4: blow-up along a Rees algebra (§4.2), along an idealistic exponent (§4.3)", "Layer 5: charts along weighted regular parameters (Lemma 4.1, text after Lemma 4.2, Lemma 4.3, Lemma 4.6 (i))", "Layer 7: valuative Q-ideals of Rees algebras, idealistic exponents, integral closure (§2.2, Definition 2.7, Lemma 2.8, Proposition 2.9, Corollary 2.11)"]
+
+[[source]]
+id = "abramovich-quek2024"
+authors = "Dan Abramovich, Ming Hao Quek"
+title = "Logarithmic resolution via multi-weighted blow-ups"
+year = 2024
+venue = "Épijournal de Géométrie Algébrique 8 (2024), Article No. 15"
+arxiv = "2112.06361"
+locator_scheme = "section"
+locator = "§2.1.1"
+fetched_at = "2026-12-07T23:21:52Z"
+sha256 = "c1d8503aa9999e68cd24ba344b14a37b469152313406c676af1d1bf364f226d0"
+licence_class = "operator-local"
+status = "certified"
+accessed = "2026-12-07"
+version_note = "published text (journal typesetting), standing hypothesis a base field of characteristic zero"
+cited_for = ["Layer 0: change of group for graded rings (Lemma A.1, with its proof in the appendix)", "Layers 3–4: monomial Rees algebras, extended presentation and charts (Remark 2.9, Definition 3.1, Lemma 3.2, Remark 3.3, Definition 3.4, §3.1.1, Remarks 3.5, 3.9–3.11)", "Layer 5: relation of weighted and multi-weighted blow-ups (Example 2.10)", "Layer 8: multi-weighted blow-ups of affine space (§§2.1–2.4: Definitions 2.1, 2.5, 2.13, 2.17, 2.18, Remarks 2.2–2.4, 2.6, 2.12, 2.19, §2.1.3, Example 2.11, §2.3.1, Proposition 2.14, §2.4.1)", "named only: Theorem 5.9 (a quotation of Bergh–Rydh)"]
+
+[[source]]
+id = "abramovich-hassett2011"
+authors = "Dan Abramovich, Brendan Hassett"
+title = "Stable varieties with a twist"
+year = 2011
+venue = "Classification of algebraic varieties, EMS Series of Congress Reports, European Mathematical Society, 2011, pp. 1–38"
+arxiv = "0904.2797v1"
+locator_scheme = "theorem"
+locator = "Definitions 2.1.1, 2.1.2"
+fetched_at = "2026-12-07T23:21:54Z"
+sha256 = "97959b30cc1312b6de7a4cf800a8139528d495d4eefa5b229ffa704158298b28"
+licence_class = "operator-local"
+status = "certified"
+accessed = "2026-12-07"
+version_note = "book version, read in the copy on the second author's web page; its numbering of §1.5, §1.7, §§2.1–2.3 agrees with arXiv v1. The claims after Definition 2.1.1 and in §1.5 are stated without proof; the remark after Lemma 2.3.4 and Lemma 2.3.6 quote Abramovich–Olsson–Vistoli"
+cited_for = ["Layer 2: weighted projective stacks and schemes (Definition 2.1.1 and the text after it), weighted projective bundle stacks (Definition 2.1.2), their functor of points (Lemma 2.1.3)", "Layer 2: cyclotomic stacks (Definition 2.3.1, remark after Lemma 2.3.4, Lemma 2.3.6, §1.5)"]
+
+[[source]]
+id = "brenner-schroer2003"
+authors = "Holger Brenner, Stefan Schröer"
+title = "Ample families, multihomogeneous spectra, and algebraization of formal schemes"
+year = 2003
+venue = "Pacific Journal of Mathematics 208 (2003), 209–230"
+doi = "10.2140/pjm.2003.208.209"
+arxiv = "math/0012082v3"
+locator_scheme = "theorem"
+locator = "Lemma 2.4, Proposition 2.5"
+fetched_at = "2026-12-07T23:22:04Z"
+sha256 = "c0dfd6c0c325fbfd7e6a3ad24cb4191326c2aaef0e8e85ce1ef67caf0d42062e"
+licence_class = "operator-local"
+status = "certified"
+accessed = "2026-12-07"
+version_note = "arXiv v3 (2007, posted after publication); the DOI resolves through the sources service to the same arXiv text; journal numbering not compared"
+cited_for = ["Layer 0: Noetherian graded rings (Lemma 2.4), periodic rings (§2, Lemma 2.1), homogeneous spectra of multigraded rings (Definition 2.2, the text after it, Proposition 2.5)"]
+
+[[source]]
+id = "alper2013"
+authors = "Jarod Alper"
+title = "Good moduli spaces for Artin stacks"
+year = 2013
+venue = "Annales de l'Institut Fourier 63 (2013), no. 6, 2349–2402"
+doi = "10.5802/aif.2833"
+arxiv = "0804.2242v3"
+locator_scheme = "theorem"
+locator = "Definition 4.1"
+fetched_at = "2026-12-07T23:22:07Z"
+sha256 = "43a920b0af82ebdf9950bc3bdddef02454945592d1d64b7adbdf1bae7a72cc0c"
+licence_class = "operator-local"
+status = "certified"
+accessed = "2026-12-07"
+version_note = "arXiv v3; the journal text is open on Numdam and is the version SchemeAndStackFoundations cites; check Definition 4.1 against it before citing a page"
+cited_for = ["Layer 8: good moduli spaces (Definition 4.1), the notion asked of SchemeAndStackFoundations §1.22a"]
+
+[[source]]
+id = "bergh2017"
+authors = "Daniel Bergh"
+title = "Functorial destackification of tame stacks with abelian stabilisers"
+year = 2017
+venue = "Compositio Mathematica 153 (2017), no. 6, 1257–1315"
+arxiv = "1409.5713v1"
+locator_scheme = "theorem"
+locator = "Theorem 1.2"
+fetched_at = "2026-12-07T23:22:03Z"
+sha256 = "762c2140634c1798c3f6c2cca7d9773c18efbd8b24bb57feb83d21c5907b2587"
+licence_class = "operator-local"
+status = "certified"
+accessed = "2026-12-07"
+version_note = "arXiv v1, the only arXiv version (43 pages); the journal version (59 pages) was not opened and its numbering is not checked: cite as arXiv v1"
+cited_for = ["Layer 9: standard pairs, smooth stacky blow-up sequences, destackification (Definitions 2.1–2.3, §2.2, §2.5), functorial destackification (Theorem 1.2), divisorialification (Theorem 1.1)"]
+
+[[source]]
+id = "olsson2016"
+authors = "Martin Olsson"
+title = "Algebraic Spaces and Stacks"
+year = 2016
+venue = "American Mathematical Society Colloquium Publications 62"
+doi = "10.1090/coll/062"
+locator_scheme = "section"
+locator = "§10.2.7"
+url = "https://doi.org/10.1090/coll/062"
+licence_class = "none"
+status = "uncertified"
+version_note = "paywalled book (the publisher's page answers HTTP 403); cited by its locator alone, as the source that Quek §4.1 and Abramovich–Temkin–Włodarczyk §3 name for the stack-theoretic Proj over an algebraic stack; no target rests on its text"
+cited_for = ["Layer 1: attribution: stack-theoretic Proj over an algebraic stack"]
+
+[[source]]
+id = "wlodarczyk2023"
+authors = "Jarosław Włodarczyk"
+title = "Weighted Resolution of Singularities. A Rees Algebra Approach"
+year = 2023
+venue = "Oberwolfach Seminars"
+doi = "10.1007/978-3-031-32115-3_6"
+locator_scheme = "section"
+locator = "whole chapter"
+url = "https://doi.org/10.1007/978-3-031-32115-3_6"
+licence_class = "none"
+status = "uncertified"
+version_note = "paywalled; cited by its locator without the text"
+cited_for = ["named only: Rees-algebra approach to weighted resolution and cobordant blow-ups, a possible published source for the deformation to the weighted normal cone"]
+
+[[source]]
+id = "bergh-rydh2019"
+authors = "Daniel Bergh, David Rydh"
+title = "Functorial destackification and weak factorization of orbifolds"
+year = 2019
+arxiv = "1905.00872v1"
+locator_scheme = "theorem"
+locator = "Theorem B, Theorem (7.1)"
+fetched_at = "2026-12-07T23:22:09Z"
+sha256 = "dd358b6e10e8b28bbc5b34d1e3d28dd6e112712d0220fd342023d498e943983c"
+licence_class = "operator-local"
+status = "certified"
+accessed = "2026-12-07"
+version_note = "preprint, arXiv v1; no journal reference"
+cited_for = ["named only: destackification for tame stacks with finite inertia (Theorem B, Theorem (7.1))"]
+
+[[source]]
+id = "quek-rydh-weighted-blowups"
+authors = "Ming Hao Quek, David Rydh"
+title = "Weighted blow-ups"
+year = 2022
+locator_scheme = "section"
+locator = "§§1–5"
+fetched_at = "2026-12-07T23:22:10Z"
+sha256 = "846b9bd09fb65021d8462d90b30d983b56c7a438726c4627931c3e5394568875"
+licence_class = "operator-local"
+status = "certified"
+accessed = "2026-12-07"
+version_note = "unpublished manuscript dated 2022-03-29 (sections 6 and 7 marked incomplete or missing), posted on the second author's KTH page"
+cited_for = ["Layer 1 (f) route: coarse space of the stack-theoretic Proj (Proposition 1.6.1 (iii))", "Layer 4 (f) route: extended presentation for every Rees algebra (Remark 3.2.4)", "named only: stack-theoretic Proj (§1), examples (§2), Rees algebras and weighted blow-ups (§3), weighted normal cones (§4), regular weighted centres (§5)"]
+
+[[source]]
+id = "wlodarczyk2025-torus-actions"
+authors = "Jarosław Włodarczyk"
+title = "Functorial resolution by torus actions"
+year = 2025
+arxiv = "2203.03090v4"
+locator_scheme = "section"
+locator = "§§2.1–2.3"
+fetched_at = "2026-12-07T23:22:13Z"
+sha256 = "112fd1d1d9a652c0f4921e162f5736a61ad273e399dcce9112a95eecb121981f"
+licence_class = "operator-local"
+status = "certified"
+accessed = "2026-12-07"
+version_note = "preprint, arXiv v4 (2025); no journal reference"
+cited_for = ["named only: Q-ideals and rational Rees algebras (§§2.1–2.2), monomial valuations of regular weighted centres (Definition 2.1.8, Lemmas 2.1.9, 2.1.11, 2.1.12), cobordant blow-ups (§2.3)"]
+
+[[source]]
+id = "mumford-fogarty-kirwan1994"
+authors = "David Mumford, John Fogarty, Frances Kirwan"
+title = "Geometric Invariant Theory"
+year = 1994
+doi = "10.1007/978-3-642-57916-5"
+locator_scheme = "theorem"
+locator = "Definition 0.6, Theorem 1.1, Amplification 1.3"
+url = "https://doi.org/10.1007/978-3-642-57916-5"
+licence_class = "none"
+status = "uncertified"
+version_note = "paywalled; cited by its locator without the text"
+cited_for = ["Layer 0: geometric quotients (definition used by Brenner–Schröer Lemma 2.1 and after Definition 2.2)"]
