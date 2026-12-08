@@ -1,0 +1,16 @@
+{
+ "review": {
+  "status": "needs_changes",
+  "reviewer": "independent-review-PRREVIEW-ScalarDiffractionAndFourierOptics~1",
+  "head": "4dc7f5942354f209c2950d16cfee343a55d330ce",
+  "pr": 4783,
+  "folder": "ScalarDiffractionAndFourierOptics",
+  "date": "2026-12-08",
+  "findings": 1,
+  "blocking": 1,
+  "corrections": 0,
+  "format_notes": 3,
+  "notes": "Full review. All 11 sampled targets recomputed (routes, Checks, worked examples, numerical values); one false Check (2.4 at k = 0). Mansuripur arXiv:2009.06706v1 read at Eq. (22), (25), Appendix E, (J1)-(J5); the Stamnes notes and the Bempp page could not be read from a legal place (not verifiable). 27 pinned declarations opened; 4 cross-roadmap citations resolved on main; dependency check 0 problems; Suggested.lean elaborates with sorry as the only warning; one-tactic probe closes none of the 11 theorems; automatic checks all passed, none set aside.",
+  "text": "0c7d2ce838b20711"
+ }
+}
