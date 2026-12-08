@@ -1,0 +1,16 @@
+{
+ "review": {
+  "status": "accepted",
+  "reviewer": "independent-review-PRREVIEW-EnrichedCategories~6",
+  "head": "8c3d3006a70549ab58eb1a88f59019e37f0bff07",
+  "pr": 4664,
+  "folder": "EnrichedCategories",
+  "date": "2026-12-08",
+  "findings": 0,
+  "blocking": 0,
+  "corrections": 0,
+  "format_notes": 1,
+  "notes": "incremental re-review of 33 changed lines since 99b674b. Checked: the previous report's C01 (universe of V in the two headline theorems), N01, N02 and its question are all applied; the two changed Lean theorems elaborate with V : Type v (six sorry warnings, all theorems, no error), keep their binders under #check and do not close with one tactic; the Scope citation of ModelCategoryTheory Part ReedyCategories 2.1.1 resolves; Summary agrees with 6.2.1; no change outside the folder against the base; pull request text agrees with the head; automatic checks all passed; depcheck 0 problems. Not verifiable: Kelly (including the new locator Thm 4.85), Kelly-Lack, Hovey, Dwyer-Kan.",
+  "text": "262959c270a6465a"
+ }
+}
