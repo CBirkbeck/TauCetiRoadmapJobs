@@ -21,8 +21,9 @@ The headline theorems are these.
   ℚ-scheme with a normal crossings divisor D₂ and `X₁ → X₂` is the birational blow-up of a coherent ideal
   with X₁ regular and the inverse image of D₂ in X₁ a normal crossings divisor, the factorization can be
   chosen with every term a blow-up of X₂ along a named ideal, every centre having normal crossings with
-  the inverse image of D₂, and compatibly with every regular surjective morphism `X₂′ → X₂` along which
-  the ideal and the divisor pull back; in particular it is equivariant under automorphisms.
+  the inverse image of D₂, and compatibly with every regular surjective morphism `X₂′ → X₂` of Noetherian
+  quasi-excellent schemes along which the ideal and the divisor pull back; in particular it is
+  equivariant under automorphisms.
 - *Toroidal weak factorization.* A proper toroidal birational map of regular toroidal schemes is a
   chain of toroidal blowings up and down along disjoint unions of closures of strata, with a
   projectivity index and no hypothesis on the characteristic; the factorization of a toroidal
@@ -116,9 +117,14 @@ to an open immersion of U into X₂; then φ(U) denotes its image. *Needs:* Math
   modifications in the sense of Tau Ceti's `TauCeti.AlgebraicGeometry.IsModification` when the `X_i`
   are integral; a modification `f : Y → X` of reduced separated schemes is a proper birational map
   with Γ the graph of f.
-- The inverse of a proper birational map is one (swap the factors). A composite of proper birational
-  maps of reduced separated Noetherian schemes is one: the graph closure of the composite is closed in
-  the image of `Γ₁ ×_{X₂} Γ₂` in `X₁ × X₃`, which is proper over both ends. Composition is associative.
+- The inverse of a proper birational map is one (swap the factors). Proper birational maps compose as
+  partial isomorphisms, associatively. For proper birational maps `φ₁ : X₁ ⇢ X₂`, `φ₂ : X₂ ⇢ X₃` of reduced
+  separated Noetherian schemes, `φ₂ ∘ φ₁` is again one when `φ₁` is a morphism: its graph closure is a
+  closed subscheme of `X₁ ×_{X₂} Γ₂ ⊆ X₁ × X₃`, proper over X₁ as a base change of `Γ₂ → X₂`, and over X₃
+  through the base change `X₁ ×_{X₂} Γ₂ → Γ₂` of the proper `φ₁`. By inversion the same holds when `φ₂⁻¹`
+  is a morphism, and it holds when the three schemes are proper over a separated scheme S and the maps
+  are over S, the graph closures then lying in the closed products over S, which are proper over both
+  factors.
 - A proper birational map of regular Noetherian schemes induces a bijection of connected components
   (the dense opens meet every component), compatible with φ.
 
@@ -246,14 +252,20 @@ unit ideal on φ(U), for `i ≥ i₀` (Abramovich–Karu–Matsuki–Włodarczyk
 (2); Abramovich–Temkin 2019, §1.2 condition (5)). Centres need not be irreducible.
 
 A *blowing up with boundary* is a triple `(X₂, I, D₂)` with X₂ a regular Noetherian quasi-excellent
-scheme, I a coherent ideal such that `X₁ = Bl_I X₂` is regular and `X₁ → X₂` birational, and `D₂` a
-normal crossings divisor whose preimage `D₁` is a normal crossings divisor; its open is
-`U = X₂ ∖ (D₂ ∪ V(I))`. A *weak factorization* of it (Abramovich–Temkin 2019, §1.2, conditions (1)–(5)) is a
-weak factorization of `X₁ → X₂` respecting the preimage of U, with ideals `J_i` on X₂, `J₀ = I`, `J_l = O_{X₂}`,
-such that every `V_i → X₂` is a morphism, the blow-up of `J_i`, with `J_i` the unit ideal on U; the preimage
-`D_{V_i}` of `D₂` is a normal crossings divisor; and each centre `Z_i` has normal crossings with the
-preimage of `D₂` in the scheme containing it. The *regular surjective category of blowings up* `Bl_rs`
-has these triples as objects and, as arrows `(X₂′, I′, D₂′) → (X₂, I, D₂)`, the regular surjective
+scheme, not necessarily separated, I a coherent ideal such that `X₁ = Bl_I X₂` is regular and `X₁ → X₂`
+birational, and `D₂` a normal crossings divisor whose preimage `D₁` is a normal crossings divisor; its
+open is `U = X₂ ∖ (D₂ ∪ V(I))`, dense in X₂. A *weak factorization* of it (Abramovich–Temkin 2019, §1.2,
+conditions (1)–(5)) is a chain `X₁ = V₀ ⇢ V₁ ⇢ ⋯ ⇢ V_l = X₂` of regular Noetherian schemes with ideals `J_i` on
+X₂, `J₀ = I`, `J_l = O_{X₂}`, each the unit ideal on U, and regular closed subschemes `Z_i`, such that every
+`V_i` is the blow-up of `J_i`, with its morphism to X₂; each `ϕ_i : V_{i−1} ⇢ V_i` is the birational map over X₂
+given by the identity of the preimages of U, whose graph closure in `V_{i−1} ×_{X₂} V_i` is proper over both
+factors since `V_{i−1}` and `V_i` are proper over X₂; for each i one of `ϕ_i`, `ϕ_i⁻¹` is a morphism which is the
+blow-up of `Z_i`, a closed subscheme of its target disjoint from the preimage of U; the preimage `D_{V_i}` of
+`D₂` is a normal crossings divisor; and each centre `Z_i` has normal crossings with the preimage of `D₂` in
+the scheme containing it. When X₂ is separated, so is every `V_i`, the graph closure of `ϕ_i` in
+`V_{i−1} × V_i` lies in the closed `V_{i−1} ×_{X₂} V_i`, and the chain is a weak factorization of `X₁ → X₂`
+respecting the preimage of U in the first sense, with projectivity index `i₀ = 0`. The *regular surjective
+category of blowings up* `Bl_rs` has these triples as objects and, as arrows `(X₂′, I′, D₂′) → (X₂, I, D₂)`, the regular surjective
 morphisms `g : X₂′ → X₂` (ResolutionOfSingularitiesCharacteristicZero §7.0) with `g*I = I′` and `g⁻¹D₂ = D₂′`;
 the *regular surjective category of weak factorizations* `Fact_rs` has the weak factorizations as objects
 and, as arrows, the arrows g of `Bl_rs` with `g*J_i = J_i′` for all i, the induced `g_i : V_i′ → V_i` carrying
@@ -277,6 +289,11 @@ Prove:
   blow-ups; the categories only see the ideals and centres.
 - With `D₂ = ∅` the open is `X₂ ∖ V(I)`; with `V(I) ⊆ D₂` it is `X₂ ∖ D₂`, and every exceptional divisor then lies
   in some `D_{V_i}` (Abramovich–Temkin 2019, §1.2, cases (i), (ii)).
+- Blowings up need no separatedness: for X₂ the affine line over ℚ with doubled origin, `(X₂, O_{X₂}, ∅)` is
+  an object of `Bl_rs` with an arrow `X₂ → Spec ℚ` to `(Spec ℚ, O, ∅)`, and the chain with `l = 0` is its weak
+  factorization and the pull-back of that of `Spec ℚ`. Read through the first definition it would have none:
+  the closure of the diagonal in `X₂ × X₂` has four points over the two origins and is not separated over
+  X₂, so the identity of X₂ is no proper birational map in the sense of 0.1.
 
 ### Examples
 
@@ -309,8 +326,9 @@ Prove (Abramovich–Temkin 2018, Theorem 5.1.2, Lemma 5.1.5, Example 5.1.6):
   orbit of the fibre.
 - If X is covered by equivariant opens with relatively affine actions whose pairwise intersections are
   strongly equivariant in both, the action on X is relatively affine and the opens are strongly
-  equivariant; for `X = Spec A` and a homogeneous f, `Spec A_f` is strongly equivariant exactly when it is
-  the preimage of `D(g)` for some `g ∈ A₀`, in particular when f has degree zero.
+  equivariant; for `X = Spec A` and a homogeneous f, `Spec A_f` is an equivariant open, strongly
+  equivariant when f has degree zero (it is then the preimage of `D(f) ⊆ Spec A₀`) but not in general
+  (Checks).
 
 **Checks.**
 
@@ -319,9 +337,11 @@ Prove (Abramovich–Temkin 2018, Theorem 5.1.2, Lemma 5.1.5, Example 5.1.6):
   (WeightedBlowUps §0.3, Checks).
 - `Spec k[x]_x = 𝔾_m ⊆ 𝔸¹` (weight 1) is equivariant but not strongly equivariant: its quotient is `Spec k`, the
   same as that of `𝔸¹`, but it is not the whole preimage.
-- The action of 𝔾_m on `ℙ¹_k` by `t·[a : b] = [ta : b]` is not relatively affine: an affine equivariant map to
-  a scheme with trivial action would have to be constant on the connected `ℙ¹_k`, hence `ℙ¹_k` would be
-  affine.
+- The action of 𝔾_m on `ℙ¹_k` by `t·[a : b] = [ta : b]` is not relatively affine: an equivariant map f to a
+  scheme with trivial action is constant on the dense orbit `{ab ≠ 0}`, and on the invariant opens
+  `{b ≠ 0}` and `{a ≠ 0}` containing the two fixed points, whose invariant functions are the constants
+  (coordinates of weights 1 and −1); so f is constant, and if f were affine, `ℙ¹_k` would be the preimage
+  of an affine open, hence affine.
 
 ### 1.2 Stabilizers, special orbits and equivariant localization
 
@@ -375,8 +395,8 @@ geometric (WeightedBlowUps §0.5).
 - 𝔾_m on `𝔸² ∖ {0}` with weights `1, 1`: the quotient `ℙ¹` is geometric, the fibres being the punctured
   lines; on `𝔸²` itself the quotient is a point whose fibre `𝔸²` contains the fixed origin and the
   punctured lines through it, two orbit types, so it is not geometric.
-- The trivial action on `Spec k`: the quotient is geometric (one orbit, the fixed point), although the
-  graded ring is not periodic; periodicity is sufficient, not necessary.
+- The trivial action of 𝔾_m on `Spec k`: the quotient is geometric (one orbit, the fixed point), although
+  the graded ring is not periodic; periodicity is sufficient, not necessary.
 - `μ₂` on `Spec k[x]_{x}` with x of odd degree, `char k ≠ 2`: a single free orbit over each point of
   `Spec k[x²]_{x²}`, a geometric quotient.
 
@@ -454,14 +474,21 @@ fixed-point reflecting (`G_{x′} = G_{f(x′)}`), *fiberwise inert* when each `
 §§5.5.1, 5.5.3). *Needs:* 1.2, 2.1.
 
 Prove (Abramovich–Temkin 2018, Lemma 5.5.2 and Remark 5.5.4): inert implies fiberwise inert implies
-pointwise inert; fiberwise inertness is equivalent to `X′^H = X^H ×_X X′` for all subgroups H, and to
-pointwise inertness together with triviality of the action of `G_x` on `Ω_{X′/X} ⊗ k(x′)`; for f with reduced
-fibres, pointwise inert implies fiberwise inert; strongly equivariant morphisms are inert.
+pointwise inert, and strongly equivariant morphisms are inert; for locally Noetherian X and X′,
+fiberwise inertness is equivalent to `X′^H = X^H ×_X X′` for all subgroups H, and to pointwise inertness
+together with triviality of the action of `G_x` on `Ω_{X′/X} ⊗ k(x′)`, and for f with reduced fibres,
+pointwise inert implies fiberwise inert.
 
 **Checks.**
 
 - `𝔸¹ → 𝔸¹`, `x ↦ x²`, equivariant for 𝔾_m with weights 1 and 2: the origin has stabilizer 𝔾_m on both sides
   and a point `x ≠ 0` has trivial stabilizer upstairs and `μ₂` downstairs, so f is not pointwise inert.
+- The equivalence with fixed-point schemes needs the Noetherian hypothesis. Let 𝔾_m act trivially on
+  `X = Spec A`, `A = k[t]_{(t)}` with fraction field K, and through the grading on `X′ = Spec B`, `B = A ⊕ K/A`
+  with `K/A` in degree 1 and of square zero, and let f be the projection. Every point is fixed, so f
+  carries special orbits to special orbits. As `K/A` is torsion and divisible, `B ⊗_A K = K` and
+  `B ⊗_A k = k`: both fibres carry the trivial action, so f is fiberwise inert. But `X′^{𝔾_m} = Spec B/(K/A) = Spec A` (1.2, the coinvariant
+  ideal), while `X^{𝔾_m} ×_X X′ = X′`. Here B is not Noetherian.
 
 ### 2.3 Luna's fundamental lemma for diagonalizable groups
 
@@ -679,7 +706,7 @@ Prove (Abramovich–Temkin 2017, Lemmas 4.2.4, 4.2.6, 4.2.11, 4.2.13):
 For a reduced X with a relatively affine action and a locally constant coherent S, the *S-torific
 blowing up* `X_S → X` is the G-normalized blow-up along `I_S` (Abramovich–Temkin 2017, §§4.3.1, 4.3.3): the
 G-normalization of an L-graded ring adjoins the fractions `a/b` of homogeneous elements integral over it.
-*Needs:* 4.1; 0.4 (normalized blow-up); ToroidalEmbeddings §§5.1, 5.2; AdicCoefficientsAndComparisonsPartII
+*Needs:* 4.1; Conventions (normalized blow-up); ToroidalEmbeddings §§5.1, 5.2; AdicCoefficientsAndComparisonsPartII
 §4.2; 3.3, 3.4.
 
 Prove (Abramovich–Temkin 2017, Remark 4.3.2, Lemma 4.3.7, Lemma 4.4.3, Lemma 4.4.5, Corollary 4.4.7):
@@ -938,8 +965,8 @@ when B is regular and the preimage `D_B` of `D₂` is strict normal crossings (A
 Prove:
 
 - *Comparison with 6.1.* Let `B° = B ∖ (B ∩ P(E_{a₀}) ∪ B ∩ P(E_{a_m}))`. Then `B°₋ = B^{ss}_{a₀+}` and `B°₊ = B^{ss}_{a_m−}`, so for
-  normal B, `B°` is a birational cobordism for `X₁′ ⇢ X₂′` respecting U (Abramovich–Karu–Matsuki–Włodarczyk,
-  Theorem 2.3.1 (2)). Route: by 5.2 the limit of x at 0 lies in `P(E_{b_min(x)})`, removed from `B°` exactly when
+  normal B and separated X₂ (6.1 asks for separated schemes), `B°` is a birational cobordism for `X₁′ ⇢ X₂′`
+  respecting U (Abramovich–Karu–Matsuki–Włodarczyk, Theorem 2.3.1 (2)). Route: by 5.2 the limit of x at 0 lies in `P(E_{b_min(x)})`, removed from `B°` exactly when
   `b_min(x) = a₀`.
 - *Collapsibility.* The weight `χ(F)` of the summand `P(E_b)` containing a fixed component F is strictly
   increasing, so `B°` is collapsible (Abramovich–Karu–Matsuki–Włodarczyk, Proposition 2.4.4 and Lemma 2.4.5);
@@ -950,7 +977,7 @@ Prove:
 **Checks.**
 
 - For B as in 6.3 with `I = O_{X₂}` and `D₂ = ∅`, `B = ℙ¹_{X₂}` with weights 0, 1 (Veronese 0, 2): `B° = 𝔾_{m,X₂}`, both
-  quotients are X₂, and the cobordism is elementary with no fixed point in `B°`.
+  quotients are X₂, and the cobordism is quasi-elementary with no fixed point in `B°`.
 
 ### 6.3 Deformation to the normal cone
 
@@ -983,23 +1010,32 @@ Prove (Abramovich–Temkin 2019, Appendix A, Steps 2b–2e):
 
 Prove (Abramovich–Temkin 2019, Proposition 4.4.1 and Appendix A, Steps 3a–3c): for every object
 `(X₂, I, D₂)` of `Bl_rs` with X₂ a ℚ-scheme, there is a regular birational cobordism of blowings up `B(X₂, I, D₂)`
-respecting U, embedded in `P(Ẽ)` for a graded coherent `Ẽ` on X₂ with extreme walls 0 and 2d (before the Veronese
-re-embedding of 5.2), functorial
-for the arrows of `Bl_rs`: an arrow `g : X₂′ → X₂` gives `B(X₂′, I′, D₂′) = B(X₂, I, D₂) ×_{X₂} X₂′` with
-`Ẽ′ = g*Ẽ`. Route: B is the functorial resolution of the pair `(B_I, D_{B_I})` (gap
+respecting U, embedded in `P(Ẽ)` for a graded coherent `Ẽ` on X₂ with extreme walls 0 and 2d for an integer
+`d ≥ 1` (before the Veronese re-embedding of 5.2), functorial for the arrows of `Bl_rs`: an arrow
+`g : X₂′ → X₂` gives `B(X₂′, I′, D₂′) = B(X₂, I, D₂) ×_{X₂} X₂′` with `Ẽ′ = g*Ẽ`. Route: B is the functorial resolution of the pair `(B_I, D_{B_I})` (gap
 `functorial-resolution-of-pairs`), 𝔾_m-equivariant because functoriality applies to the action and the
 projection `𝔾_m × B_I → B_I`, both smooth and surjective with the same pull-back of `D_{B_I}`; it is projectively
 the identity outside `D_{B_I}` and the singular locus of `B_I`, which lies over `P((E_I)₁)`; composites of
-projective morphisms (0.2) make `B → B_I → B_O` the blow-up of a functorial ideal J, and for the least d with
-`J·O_{B_I}(d)` relatively globally generated, `B ⊆ P(π_*(J·O_{B_I}(d)))`; the weights 0 and 2d survive over U; over the
-smooth `(B_I)^{ss}_0 → X₁` and `(B_I)^{ss}_2 → X₂` the resolution is the pull-back of the resolutions of `(X₁, D₁)` and
-`(X₂, D₂)`, which are composites of blow-ups as 6.2 requires (Assumption 2.2.7 of the gap). *Needs:* 0.2, 0.4,
+projective morphisms (0.2) make `B → B_I → B_O` the blow-up of a functorial ideal J, the unit ideal on `ℙ¹_U`.
+Put `J̃ = J·O_{B_I}`, so that `B = Bl_{J̃} B_I`, write `π : B_I → X₂` and `O_{B_I}(1)` for the restriction of `O(1)`
+of `P(E_I)`, and let `n ≥ 0` be least with `J̃(n)` globally generated relative to X₂ (n is unchanged by an
+arrow g, since `π_*` commutes with flat base change and surjectivity descends along faithfully flat maps).
+Then `B ⊆ P_{B_I}(J̃(n)) ⊆ B_I ×_{X₂} P(π_*J̃(n)) ⊆ P(E_I) ×_{X₂} P(π_*J̃(n))`, and the Segre embedding puts B in
+`P(Ẽ)` with `Ẽ = E_I ⊗ π_*J̃(n)`; global generation alone embeds B only over `B_I`, not in `P(π_*J̃(n))`. Put
+`d = n + 1`: the sections of `J̃(n)` are determined on the dense `ℙ¹_U`, where `J̃ = O` and `O_{B_I}(1) = O(2)`,
+so the weights of `π_*J̃(n)` lie in `[0, 2n]` and those of Ẽ in `[0, 2d]`, and 0 and 2d occur at the points
+`T₁ = 0` and `T₀ = 0` of `ℙ¹_U`; over the smooth `(B_I)^{ss}_0 → X₁` and `(B_I)^{ss}_2 → X₂` the resolution is the
+pull-back of the resolutions of `(X₁, D₁)` and `(X₂, D₂)`, which are composites of blow-ups as 6.2 requires (Assumption 2.2.7 of the gap). *Needs:* 0.2, 0.4,
 5.2, 6.2, 6.3; gap `functorial-resolution-of-pairs`; ResolutionOfSingularitiesCharacteristicZero §§7.0, 7.5.
 
 **Checks.**
 
 - `D₂ = ∅` and X₂ regular: `X₂′ = X₂` and `X₁′ = X₁` (the pairs have empty boundary and regular schemes, whose
   resolution is the identity).
+- `I = O_{X₂}` and `D₂ = ∅`: `B = B_I = ℙ¹_{X₂}`, `J = O`, `n = 0` and `Ẽ = E_I`, in which B has the coordinates
+  `T₀², T₀T₁, T₀T₁, T₁²` of weights 0, 1, 1, 2, so `d = 1` and the walls are 0 and 2, as in 6.2 and 6.5. Taking d
+  itself least with `J̃(d)` globally generated would give `d = 0` and `P(π_*O_{B_I}) = X₂`, which does not contain
+  B.
 
 ### 6.5 The initial factorization
 
@@ -1236,7 +1272,8 @@ blow-up of `Z₂` (0.2, blow-ups through a modification), so `Z₁ → X₂` is 
 composites); the resolution `R → Z₁` of ResolutionOfSingularitiesCharacteristicZero §7.5 is a composite of blow-ups
 along regular centres disjoint from the preimage of the regular locus, which contains the preimage of U,
 so R is a U-admissible blow-up of X₁ and a φ(U)-admissible blow-up of X₂ (0.2, composites), regular and
-quasi-excellent; 8.4 with `D₂ = ∅` factors `R → X₁` and `R → X₂`; reverse the first chain and join the two at R,
+quasi-excellent; 8.4 with `D₂ = ∅` factors `R → X₁` and `R → X₂`, by weak factorizations in the first sense of 0.4
+since X₁ and X₂ are separated; reverse the first chain and join the two at R,
 which is the index. *Needs:* 0.1, 0.2, 0.4, 8.4; SchemeAndStackFoundations §§0.21, 4.12;
 ResolutionOfSingularitiesCharacteristicZero §7.5; LocalUniformization §3.2.
 

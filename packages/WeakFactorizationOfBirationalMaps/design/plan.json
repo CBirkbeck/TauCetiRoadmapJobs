@@ -42,7 +42,7 @@
             {
               "name": "comp",
               "role": "construction",
-              "statement": "Composites of proper birational maps of reduced separated Noetherian schemes are proper birational; composition is associative."
+              "statement": "Proper birational maps compose as partial isomorphisms, associatively; for reduced separated Noetherian schemes the composite is again proper birational when the first map or the inverse of the second is a morphism (graph closure in X1 ×_{X2} Γ2), or when all three schemes are proper over a separated base and the maps are over it."
             },
             {
               "name": "ofModification",
@@ -191,10 +191,10 @@
           "id": "0.4",
           "kind": "definition",
           "name": "WeakFactorization",
-          "statement": "A weak factorization of a proper birational map φ : X1 ⇢ X2 of separated regular Noetherian schemes respecting U is a chain of proper birational maps through separated regular Noetherian schemes composing to φ, each an isomorphism on U, each step or its inverse the blow-up of a regular centre disjoint from U, with projectivity index i0; for a blowing up with boundary (X2, I, D2) the terms are blow-ups of ideals J_i unit on U, the preimages of D2 are normal crossings and the centres have normal crossings with them; the categories Bl_rs and Fact_rs have regular surjective morphisms pulling back I, D2 and the J_i as arrows.",
+          "statement": "A weak factorization of a proper birational map φ : X1 ⇢ X2 of separated regular Noetherian schemes respecting U is a chain of proper birational maps through separated regular Noetherian schemes composing to φ, each an isomorphism on U, each step or its inverse the blow-up of a regular centre disjoint from U, with projectivity index i0; a blowing up with boundary (X2, I, D2) needs no separatedness, and its weak factorization is a chain of regular Noetherian blow-ups V_i of ideals J_i on X2, unit on U, with the birational maps over X2 that are the identity over U, each step or its inverse the blow-up of a regular centre disjoint from U, the preimages of D2 normal crossings and the centres with normal crossings with them; for separated X2 it is a weak factorization in the first sense with i0 = 0; the categories Bl_rs and Fact_rs have regular surjective morphisms pulling back I, D2 and the J_i as arrows.",
           "hypotheses": [
-            "X1, X2 separated regular Noetherian",
-            "for Bl_rs, X2 quasi-excellent"
+            "for proper birational maps, X1, X2 separated regular Noetherian",
+            "for Bl_rs, X2 regular Noetherian quasi-excellent, not necessarily separated"
           ],
           "locator": {
             "source": "abramovich-temkin2019",
@@ -231,6 +231,11 @@
               "name": "open_cases",
               "kind": "computation",
               "statement": "D2 = ∅ gives U = X2 ∖ V(I); V(I) ⊆ D2 gives U = X2 ∖ D2."
+            },
+            {
+              "name": "doubled_line",
+              "kind": "degenerate",
+              "statement": "X2 the affine line over ℚ with doubled origin, I = O, D2 = ∅: an object of Bl_rs with an arrow to Spec ℚ and the weak factorization l = 0; the identity of X2 is no proper birational map in the sense of 0.1."
             }
           ]
         }
@@ -358,7 +363,7 @@
             {
               "name": "trivial_action",
               "kind": "degenerate",
-              "statement": "Trivial action on Spec k: geometric although not periodic."
+              "statement": "Trivial action of 𝔾_m on Spec k: geometric although not periodic (for μ_n the ring k is periodic)."
             }
           ]
         },
@@ -447,9 +452,10 @@
           "id": "2.2",
           "kind": "definition",
           "name": "IsInert",
-          "statement": "Pointwise inert (fixed-point reflecting), fiberwise inert (stabilizers act trivially on fibres) and inert (stabilizer schemes pull back) morphisms, with their implications and the reduced-fibre equivalence.",
+          "statement": "Pointwise inert (fixed-point reflecting), fiberwise inert (stabilizers act trivially on fibres) and inert (stabilizer schemes pull back) morphisms, with their implications; for locally Noetherian X and X′, the equivalences of fiberwise inertness with X′^H = X^H ×_X X′ and with the differential criterion, and the reduced-fibre equivalence.",
           "hypotheses": [
-            "equivariant morphism carrying special orbits to special orbits"
+            "equivariant morphism carrying special orbits to special orbits",
+            "X, X′ locally Noetherian, for the equivalences and the reduced-fibre implication"
           ],
           "locator": {
             "source": "abramovich-temkin2018",
@@ -465,6 +471,11 @@
               "name": "square_map",
               "kind": "non-example",
               "statement": "x ↦ x² from weight 1 to weight 2 on 𝔸¹ is not pointwise inert."
+            },
+            {
+              "name": "non_noetherian_fixed_points",
+              "kind": "non-example",
+              "statement": "A = k[t]_(t), B = A ⊕ K/A with K/A in degree 1 and square zero: fiberwise inert, but X′^{𝔾_m} = Spec A ≠ X′ = X^{𝔾_m} ×_X X′; B is not Noetherian."
             }
           ]
         },
@@ -949,7 +960,7 @@
           "id": "6.2",
           "kind": "definition",
           "name": "BlowupCobordism",
-          "statement": "A birational cobordism of a blowing up with boundary: a blow-up of ℙ¹_{X2} along an invariant ideal embedded in P(E) satisfying Assumptions 4.2.2, 4.2.3, with extreme chambers giving blow-up sequences X1′ → X1, X2′ → X2 making the boundaries strict normal crossings, commuting with φ; respecting U; regular; B° is a Włodarczyk cobordism with B°₋ = B^ss_{a0+}, collapsible by the weight function, with AKMW's B_{a_i} = B^ss_{a_i}.",
+          "statement": "A birational cobordism of a blowing up with boundary: a blow-up of ℙ¹_{X2} along an invariant ideal embedded in P(E) satisfying Assumptions 4.2.2, 4.2.3, with extreme chambers giving blow-up sequences X1′ → X1, X2′ → X2 making the boundaries strict normal crossings, commuting with φ; respecting U; regular; for separated X2, B° is a Włodarczyk cobordism with B°₋ = B^ss_{a0+}, collapsible by the weight function, with AKMW's B_{a_i} = B^ss_{a_i}.",
           "hypotheses": [
             "(X2, I, D2) object of Bl_rs"
           ],
@@ -968,7 +979,7 @@
             {
               "name": "identity",
               "kind": "degenerate",
-              "statement": "I = O, D2 = ∅: B = ℙ¹_{X2}, B° = 𝔾_{m,X2}, elementary with no fixed point."
+              "statement": "I = O, D2 = ∅: B = ℙ¹_{X2}, B° = 𝔾_{m,X2}, quasi-elementary with no fixed point."
             }
           ]
         },
@@ -1012,7 +1023,7 @@
           "id": "6.4",
           "kind": "theorem",
           "name": "exists_functorial_regular_cobordism",
-          "statement": "Every object of Bl_rs over ℚ has a regular birational cobordism of blowings up respecting U, embedded in P(Ẽ) with extreme walls 0 and 2d, functorial for the arrows of Bl_rs.",
+          "statement": "Every object of Bl_rs over ℚ has a regular birational cobordism of blowings up respecting U, embedded in P(Ẽ) with extreme walls 0 and 2d for an integer d ≥ 1, functorial for the arrows of Bl_rs; route: Ẽ = E_I ⊗ π_*J̃(n) through the Segre embedding, n least with J̃(n) relatively globally generated, d = n + 1.",
           "hypotheses": [
             "(X2, I, D2) object of Bl_rs",
             "X2 a ℚ-scheme"
@@ -1037,6 +1048,11 @@
               "name": "empty_boundary",
               "kind": "degenerate",
               "statement": "D2 = ∅, X2 regular: X1′ = X1, X2′ = X2."
+            },
+            {
+              "name": "trivial_blowup",
+              "kind": "degenerate",
+              "statement": "I = O, D2 = ∅: n = 0, Ẽ = E_I, coordinates T0², T0T1, T0T1, T1², walls 0 and 2, d = 1; the least d with J̃(d) generated would be 0, with P(π_*O) = X2 not containing B."
             }
           ]
         },
