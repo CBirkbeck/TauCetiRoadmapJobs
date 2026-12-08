@@ -1,0 +1,16 @@
+{
+ "review": {
+  "status": "accepted",
+  "reviewer": "independent-review-PRREVIEW-ArithmeticGaloisRepresentations~36",
+  "head": "dbb307908fdee0e395cb3ca43d68b82beb535dea",
+  "pr": 4811,
+  "folder": "ArithmeticGaloisRepresentations",
+  "date": "2026-12-08",
+  "findings": 0,
+  "blocking": 0,
+  "corrections": 4,
+  "format_notes": 1,
+  "notes": "review of the change against main: 35 changed lines since 7d85c93. Checked: the replacement of gap:unit-filtration-reciprocity by ClassFieldTheory §7.1 (on main, unchanged by this pull request, declaring normResidue_map_unitFiltration and map_artinMap_unitFiltration_eq_upper) in all six changed passages; the new supplier contract against ClassFieldTheory's statements and RamificationOfCompleteDiscretelyValuedFields §4a.1's local-field agreement; the §3.2 character-conductor comparison computed on chi_8, chi_-4, tame quadratic, unramified and Artin–Schreier instances; the seeded §3.2 locators (Serre 1987 §1.2 and (4.9.1)–(4.9.2); Serre 1961 n° 3.7 (28)–(29), (33)); Tau Ceti declarations at the pin; record against the merge base (no layer, item or declaration removed); pull-request text; overlap with ArtinRepresentations, PotentialAutomorphyInfrastructurePartII, NeronModelsAndSemistableAbelianVarieties; depcheck 0 problems; elaboration 20 sorry warnings only; automatic checks all passed. One small correction from the change (*Needs:* of the Characters target omits §4a.1); three small corrections and one format note carried over in untouched text.",
+  "text": "624034684ab05899"
+ }
+}
