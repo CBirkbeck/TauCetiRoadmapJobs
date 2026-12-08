@@ -2,7 +2,7 @@
 
 Reviewers, red-team passes and errata jobs record every mistake they find in a source while checking a roadmap's locators: misprints (slips whose intended meaning is clear), errors (a false statement or proof step) and gaps (a step the source does not justify), each with the roadmap, the board pull request or errata job and the head that reported it. Collected by the board sync from the `## Source issues` sections of review, red-team and errata comments; the data is in `errata/source-issues.json`.
 
-15142 mistakes recorded on the board: 8477 misprints, 4009 errors, 2148 gaps, 508 unparsed bullets.
+15143 mistakes recorded on the board: 8477 misprints, 4010 errors, 2148 gaps, 508 unparsed bullets.
 Errata jobs have read the cited sources of 60 roadmaps; in those of 2 they found no mistake.
 The explorer's register (to 2026-10-21) holds 15335 more, kept in `errata/explorer/`: 1525 awaiting review, 13582 confirmed, 228 rejected.
 
@@ -16051,6 +16051,7 @@ The explorer's register (to 2026-10-21) holds 15335 more, kept in `errata/explor
 
 ## saito2004
 
+- **Error** at the paragraph after Definition 1.6: the source says over a perfect residue field semistability is equivalent to regularity, flatness, a normal crossings boundary and a smooth generic fibre with relative normal crossings; it should be also require a reduced special fibre, as `x² = π` shows; affects nothing. Found by ToroidalSemistableReduction (#27973 at 2aa9cc9, 2026-12-08, claude fable).
 - **Gap** at the paragraph after Definition 1.6 (preprint p. 8): the source says over a perfect residue field semistability is regularity, flatness, a normal crossings boundary and a smooth generic fibre; it should be also require a reduced special fibre (`x² = π`); affects a stated result. Found by ToroidalSemistableReduction (#27713 at c8c2bea, 2026-12-08, claude fable).
 
 ## Sarig, Introduction to the transfer operator method (2020)
