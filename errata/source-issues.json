@@ -242827,10 +242827,42 @@
    "reported": "2026-12-08",
    "reporter": "claude fable",
    "comment": "https://github.com/TauCetiProject/TauCetiRoadmapJobs/pull/27554#issuecomment-7510126481"
+  },
+  {
+   "kind": "gap",
+   "source": "brenner-schroer2003",
+   "locator": "Lemma 2.4, proof of the last assertion, printed page 8",
+   "says": "the submonoid may be assumed saturated, with no reason",
+   "should": "apply Gordan's lemma to the fibre product of the two degree maps, or add finiteness over the unsaturated ring",
+   "affects": "the proof",
+   "note": "",
+   "roadmap": "WeightedBlowUps",
+   "job": "RT-WeightedBlowUps~1b",
+   "board_pr": 27554,
+   "head": "b813be1",
+   "reported": "2026-12-08",
+   "reporter": "claude fable",
+   "comment": "https://github.com/TauCetiProject/TauCetiRoadmapJobs/pull/27554#issuecomment-7510519070"
+  },
+  {
+   "kind": "error",
+   "source": "abramovich-quek2024",
+   "locator": "Example 2.10, printed page 10",
+   "says": "every weighted blow-up of affine `n`-space is the multi-weighted blow-up with `b = gcd(w)`",
+   "should": "require `n ≥ 2`, since for `n = 1` there is no exceptional ray",
+   "affects": "a stated result",
+   "note": "Source independence: 16 passages compared with 6 sources (0.1 route, 0.5 definitions, 1.1 functor of points, 1.2 diagonal, 2.1 bundle stacks, 2.3 cyclotomic stacks, 3.1 Rees algebras, 4.6 charts, 5.1 valuative ideals, 5.3 closure, 6.1 chart, 6.5 centres, 7.1 definition, 7.3 transforms, and the docstrings of the first and last theorems), none shared beyond what a definition forces (longest run about 9 words, the definition of a centre against `abramovich-temkin-wlodarczyk2024` line 433); largest share abramovich-temkin-wlodarczyk2024, 33 of about 123 locators; contents compared with abramovich-temkin-wlodarczyk2024 (its §2 valuative ideals and centres, then §3 Proj, Rees algebras, local equations, toric picture): independent, the README puts graded rings, Proj and Rees algebras first and centres last. Layer 7 alone draws on one source (Abramovich–Quek §§2.1, 2.3, 2.2, 3.1 for 7.1–7.5), in a different order and with 7.1 → 7.2 → 7.3 forced by the `*Needs:*` lines. Research link: Layers 3–6 are the Rees algebras, valuative `ℚ`-ideals, centres and weighted blow-ups on which Abramovich–Temkin–Włodarczyk (2024) and Quek (2022) build weighted resolution of singularities; Layer 7 is the multi-weighted blow-up of Abramovich–Quek (2024); Layer 2 the weighted projective stacks of Abramovich–Hassett (2011). Rests on the README summary and those four texts",
+   "roadmap": "WeightedBlowUps",
+   "job": "RT-WeightedBlowUps~1b",
+   "board_pr": 27554,
+   "head": "b813be1",
+   "reported": "2026-12-08",
+   "reporter": "claude fable",
+   "comment": "https://github.com/TauCetiProject/TauCetiRoadmapJobs/pull/27554#issuecomment-7510519070"
   }
  ],
- "scanned_to": "2026-12-08T07:53:00Z",
- "updated": "2026-12-08T07:56:42Z",
+ "scanned_to": "2026-12-08T08:10:27Z",
+ "updated": "2026-12-08T08:13:21Z",
  "covered": [
   {
    "job": "ERRATA-TemperleyLieb",
