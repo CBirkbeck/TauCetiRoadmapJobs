@@ -1,0 +1,16 @@
+{
+ "review": {
+  "status": "accepted",
+  "reviewer": "independent-review-PRREVIEW-ArithmeticDynamics~6",
+  "head": "dbb307908fdee0e395cb3ca43d68b82beb535dea",
+  "pr": 4811,
+  "folder": "ArithmeticDynamics",
+  "date": "2026-12-08",
+  "findings": 0,
+  "blocking": 0,
+  "corrections": 3,
+  "format_notes": 0,
+  "notes": "review of the change against main: 14 changed lines since 7d85c93. Checked the new citation of EisensteinIdealAndRationalTorsion §§8.1, 8.6 for X1(13) (sections on main and unconditional; substitution y = 2y' + x^3 + x^2 + 1 and the six cusp images computed), Poonen 1995 Theorem 2 and its proof (printed pp. 5-6, arXiv v1), and the reworded EffectiveDiophantineMethods gap contract against that roadmap's §§3.26-3.31 and 4.23-4.24 at this head. Gate passes (its outside-folder flags are the pull request's own folders); depcheck 0 problems; Suggested.lean unchanged since 7d85c93 and elaborates with only sorry warnings; no seeded-sample target lies in the change. Three small corrections (gap-contract rationale, Layer 3 Dependencies, description's dependency list), no findings, no format notes.",
+  "text": "624034684ab05899"
+ }
+}
