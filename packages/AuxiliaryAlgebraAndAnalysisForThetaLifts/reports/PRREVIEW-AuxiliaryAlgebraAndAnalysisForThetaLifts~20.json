@@ -1,0 +1,16 @@
+{
+ "review": {
+  "status": "accepted",
+  "reviewer": "independent-review-PRREVIEW-AuxiliaryAlgebraAndAnalysisForThetaLifts~20",
+  "head": "a8751b265ed53a88c908cc23d082687fc31afd54",
+  "pr": 3533,
+  "folder": "ShortGRH/AuxiliaryAlgebraAndAnalysisForThetaLifts",
+  "date": "2026-12-08",
+  "findings": 0,
+  "blocking": 0,
+  "corrections": 0,
+  "format_notes": 2,
+  "notes": "incremental re-review of 0 changed lines since 0773b4c; this round read the pull request's title and description against the head: the table row (1.1 IntegralHeckeAndGaloisDeterminants, 1.2 ModularInduction) and the paragraph (4.1 (c) from ModularInduction §1.3, §4.6; ModularCharactersAndBlocks no longer cited; 1.1 retitled) agree with the Needs lines at the merge base and at the head; 6 supplier sections resolved on main; adversarial rows computed for 4.1 (c) and 1.1 (b); depcheck 0 problems; Suggested.lean elaborates with 12 sorry warnings only; every automatic check passed; the two format notes of the previous review stand; the description quote is cut, the rest was not read.",
+  "text": "ab3359184169ce93"
+ }
+}
