@@ -1,0 +1,16 @@
+{
+ "review": {
+  "status": "needs_changes",
+  "reviewer": "independent-review-PRREVIEW-PadicPeriodRings~29",
+  "head": "5ae19388fa3636c13f66b8901435da30f99be828",
+  "pr": 4656,
+  "folder": "PadicPeriodRings",
+  "date": "2026-12-08",
+  "findings": 3,
+  "blocking": 3,
+  "corrections": 7,
+  "format_notes": 2,
+  "notes": "incremental re-review of 0 changed lines since 30a5c54. Checked: the folder is byte-identical to the previous head, so R01 (missing target: injectivity of K⊗_{K0}B_st→B_dR), R02 (presentation embedding of the divided-power envelope dropped) and R03 (ids of main reused for other subjects) were each re-read at this head and are not repaired; C01–C06, N01, N02 carried. The four files changed outside the folder (BreuilKisinModules README and Suggested.lean, DerivedDeRhamCohomology README, SelmerIwasawaCohomology README) were read: every cited PadicPeriodRings section and name resolves at this head; the new BreuilKisinModules citations of §§5.4–5.5 for the tensor embedding fall under R01. Pull request text checked against the head (one new small correction, C07). Seeded sample: no target falls in a changed passage. Automatic checks: dependency check 0 problems; Suggested.lean elaborates with 14 sorry warnings only; one process-word hit set aside as a false positive.",
+  "text": "f14bf25c9fa3d361"
+ }
+}
