@@ -1,0 +1,16 @@
+{
+ "review": {
+  "status": "accepted",
+  "reviewer": "independent-review-PRREVIEW-AutomorphicCongruences~18",
+  "head": "bc160634f3006c47a3d6f38ea9e678773fee410f",
+  "pr": 4867,
+  "folder": "AutomorphicCongruences",
+  "date": "2026-12-09",
+  "findings": 0,
+  "blocking": 0,
+  "corrections": 0,
+  "format_notes": 0,
+  "notes": "review of the change against main: 16 changed lines since a0d9a08. Checked: the eight rewritten sentences (§§1.11, 3.1, 3.4, 3.10, 7.9, 8.1, Downstream consumers, Scope and ownership), each new citation resolved against ModularIwasawaMainConjectures at this head (its §§0.7, 1.1, 1.3, 2.2, 3.4, 3.5, 4.1, 4.2 and its supplier contract); §7.10 confirmed to state the full BCS integral range, so closing the removed gap is sound; SU Cor. 3.6.3, BCS-v2 Thm 1.1.2 and FW Thms 1.6, 1.7, 5.1 against the rewritten statements; seeded sample: §3.4 (FW §3.3) is the only sampled section in a changed passage, and it matches. No layer or item removed; Suggested.lean unchanged and elaborates with no error and no warning; automatic checks all passed; dependency check 0 problems; the two other open pull requests changing this README do not touch the rewritten lines. Previous review left nothing to carry. Two FW source issues recorded.",
+  "text": "032ed3b05bc54fd2"
+ }
+}
