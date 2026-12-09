@@ -1,0 +1,16 @@
+{
+ "review": {
+  "status": "accepted",
+  "reviewer": "independent-review-PRREVIEW-JackIntegralTransforms~8",
+  "head": "8e434d9205056b85122f34c64ea2632c21b5fb0c",
+  "pr": 4816,
+  "folder": "JackIntegralTransforms",
+  "date": "2026-12-09",
+  "findings": 0,
+  "blocking": 0,
+  "corrections": 0,
+  "format_notes": 0,
+  "notes": "incremental re-review of 18 changed lines since 1fb9178: the reworded historical paragraph and three reference entries (README only). Previous C01 and N01 both repaired; the two reworded sentences read against Koornwinder's 2010 review p. 2 and supported; no seeded-sample target lies in a changed passage; 2.2 recomputed at n = 1. Automatic checks all passed; dependency check 0 problems, no UPWARD or CYCLE; Suggested.lean unchanged and elaborates with three sorry warnings only; no file changed outside the folder; pull request text agrees with the head.",
+  "text": "0ff8c83d36667b57"
+ }
+}
