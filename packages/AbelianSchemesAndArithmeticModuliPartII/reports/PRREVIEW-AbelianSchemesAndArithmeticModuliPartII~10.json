@@ -1,0 +1,27 @@
+{
+ "review": {
+  "status": "accepted",
+  "reviewer": "independent-review-PRREVIEW-AbelianSchemesAndArithmeticModuliPartII~10",
+  "head": "55cb48fac3bdf98887ad906d6f476b9f6dceabe7",
+  "pr": 5059,
+  "folder": "AbelianSchemesAndArithmeticModuliPartII",
+  "date": "2026-12-09",
+  "findings": 0,
+  "blocking": 0,
+  "corrections": 1,
+  "format_notes": 2,
+  "notes": "review of the change against main: 42 changed lines since b1afaa5. Checked the new unit B2.25 (basic block, covering theorem, three Checks) against Pila 2009 Definition 3.2 and Theorem 3.5 in the author copy, with computed instances; resolved its citations of ShimuraVarieties 3.4b-3.4d and the consumer sections 6.14-6.16 of LogicAndDefinabilityInNumberTheory at this head; compared the README with the merge base (no heading removed, one added). Automatic checks all passed; dependency check 0 problems; Suggested.lean elaborates with three sorry warnings only. The seeded sample lies in untouched, unaffected text. One small correction (the relation between B2.6 and B2.25 is not recorded) and two format notes.",
+  "text": "8022985e9b1af249",
+  "carried": {
+   "from": "55cb48fac3bdf98887ad906d6f476b9f6dceabe7",
+   "head": "d0c29c3fb32f9021d153b9bed8507d05718446fa",
+   "findings": 1,
+   "lines": 20,
+   "folders": [
+    "AbelianSchemesAndArithmeticModuliPartII"
+   ],
+   "corrections": true,
+   "onto": "797268ac0ba32d97ebe9e37442eb41a65ac94202"
+  }
+ }
+}
