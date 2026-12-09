@@ -1,0 +1,16 @@
+{
+ "review": {
+  "status": "needs_changes",
+  "reviewer": "independent-review-PRREVIEW-TightBindingDiscreteLatticeAlphaModelDimensionlessGap~1",
+  "head": "a9f4008bf6169b1a0fba88d5a92ddcf2a71e3c56",
+  "pr": 4861,
+  "folder": "TightBindingDiscreteLatticeAlphaModelDimensionlessGap",
+  "date": "2026-12-09",
+  "findings": 4,
+  "blocking": 4,
+  "corrections": 6,
+  "format_notes": 2,
+  "notes": "Full review. All 15 sampled targets and every other statement were computed numerically (chains N<=8, cubes N<=4, d up to 3999, 300 random Z2 complexes, a scan of zero-defect states for the velocity band); the Robertson bound of 3.4 is false at d=0, confirmed by a Lean probe. Sources: Al-Hashimi-Wiese read on arXiv (2 locators), 8 physlib files opened for statements and hypotheses; Brouwer-Haemers, Kogut-Susskind, Wegner and Osterwalder-Seiler have no legal copy and are listed as not verifiable. Suppliers resolved on main (GraphSpectra 2.6 and 1.1, QuantumFoundations 4.2) and consumers at their open heads; dependency check 0 problems. Suggested.lean elaborates with sorry as the only warning; one-tactic probe run on ten statements. Automatic checks: one flagged identifier set aside as a false positive (a physlib name in a Source line); the bare Mathlib import is not raised. Scope and a licence question are left to the human reviewers.",
+  "text": "4d55d33173cb68d6"
+ }
+}
