@@ -1,0 +1,16 @@
+{
+ "review": {
+  "status": "accepted",
+  "reviewer": "independent-review-PRREVIEW-HamiltonianReduction~14",
+  "head": "22651bd1008225a493a6727e043adc187efba999",
+  "pr": 4352,
+  "folder": "SymplecticGeometry/HamiltonianReduction",
+  "date": "2026-12-09",
+  "findings": 0,
+  "blocking": 0,
+  "corrections": 0,
+  "format_notes": 1,
+  "notes": "incremental re-review of 0 changed lines since 2279c5e. Checked: the folder is byte-identical to 2279c5e; the pull request's title and description against this head (word-level diff against the merge base is a pure moment->momentum rename plus 4 kept anchors; all 11 renamed headings of the pull request keep their old anchors; the 3 changed Lean files change comments only; file list matches the roadmaps the description names; no Completed file; nothing outside the pull request's own folders); one adversarial row recomputed (circle on C, momentum map -|z|^2/2). Previous report had no finding; its format note N01 is carried. Automatic checks: anchor-tag hits set aside (kept anchors of renamed headings); dependency check 0 problems; Suggested.lean elaborates with two sorry warnings only. Seeded sample: no target falls in a changed passage.",
+  "text": "3d6dc70ee1a5ede4"
+ }
+}
