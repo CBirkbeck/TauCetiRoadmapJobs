@@ -1,0 +1,16 @@
+{
+ "review": {
+  "status": "accepted",
+  "reviewer": "independent-review-PRREVIEW-ArithmeticGaloisDuality~22",
+  "head": "bc160634f3006c47a3d6f38ea9e678773fee410f",
+  "pr": 4867,
+  "folder": "ArithmeticGaloisDuality",
+  "date": "2026-12-09",
+  "findings": 0,
+  "blocking": 0,
+  "corrections": 2,
+  "format_notes": 1,
+  "notes": "review of the change against main: 160 changed lines since a0d9a08. Checked the three added units (R02.3.6 cyclic Hasse norm for global function fields, R02.4.7 cyclic extensions with full local degrees including its dyadic lemma, D7.8 Euler characteristic and amplitude of lattice cohomology at every p) by recomputing every proof step and Check; the Dependencies and Downstream-consumer lines against BorelRegulators 3.1, LogicAndDefinabilityInNumberTheoryPartII 0.7 and CMRankZeroConverse 1.2-1.3 at this head; Milne ADT I Thm 4.10(c) and Thm 5.1 against the cached text; no seeded-sample target falls in changed text. Record kept (8 layers, 0 deletions); new ids fresh; Tau Ceti has only the number-field cyclicHasseNorm. Dependency check 0 problems; elaboration 12 sorry warnings only; nothing changed outside the pull request's folders. TeX-syntax hits set aside as false positives (inside code). Previous review had no findings.",
+  "text": "032ed3b05bc54fd2"
+ }
+}
