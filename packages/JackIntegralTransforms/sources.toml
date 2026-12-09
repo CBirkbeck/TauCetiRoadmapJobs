@@ -137,3 +137,21 @@ status = "certified"
 accessed = "2026-12-09"
 version_note = "arXiv v2"
 cited_for = ["1.2"]
+
+[[source]]
+id = "Roesler2002"
+authors = "Margit Rösler"
+title = "Dunkl operators: Theory and applications"
+year = 2002
+arxiv = "math/0210366v1"
+locator_scheme = "section"
+locator = "§§2.3, 2.6, Example 3.5(3), Theorem 2.41"
+url = "https://arxiv.org/abs/math/0210366v1"
+fetched_from = "https://arxiv.org/pdf/math/0210366v1"
+fetched_at = "2026-12-09T18:57:33Z"
+sha256 = "eea2574a66dfd26a531f66b2928238ee3e265faf2c902480fb3b8567423f4632"
+licence_class = "open-repository"
+status = "certified"
+accessed = "2026-12-09"
+version_note = "arXiv v1"
+cited_for = ["Scope, references and credits"]

@@ -1,0 +1,16 @@
+{
+ "review": {
+  "status": "accepted",
+  "reviewer": "independent-review-PRREVIEW-JackIntegralTransforms~9",
+  "head": "06261e7dd0cac087a2dbc329927b5464a2e0af85",
+  "pr": 4816,
+  "folder": "JackIntegralTransforms",
+  "date": "2026-12-09",
+  "findings": 0,
+  "blocking": 0,
+  "corrections": 1,
+  "format_notes": 1,
+  "notes": "incremental re-review of 17 changed lines since 8e434d9: the added paragraph on Rösler's 2002 survey and its reference entry were read against arXiv:math/0210366v1 (§2.3, §2.6, Examples 3.5(3), Theorem 2.41, printed pages; full-text search for Jack's integral), all supported; the previous report had no findings to carry; adversarial rows computed for the Fourier-type against orthant Laplace distinction and for 2.2 at n = 1; automatic checks all passed, dependency check 0 problems, Suggested.lean unchanged and elaborates with three sorry warnings only; pull request text agrees with the head; none of the eight seeded targets lies in a changed passage.",
+  "text": "a3130d467a8e976d"
+ }
+}
