@@ -1,0 +1,16 @@
+{
+ "review": {
+  "status": "accepted",
+  "reviewer": "independent-review-PRREVIEW-ModularDataClassificationCertificates~6",
+  "head": "af499b791c43839d43df28cb2159f1b1672c50f7",
+  "pr": 4815,
+  "folder": "ModularDataClassificationCertificates",
+  "date": "2026-12-09",
+  "findings": 0,
+  "blocking": 0,
+  "corrections": 1,
+  "format_notes": 1,
+  "notes": "incremental re-review of 28 changed lines since c093044: the previous small correction (finite order N = ord(T) > 0 for unitarity and divisibility) is repaired and recomputed on rank one, the semion and Z/3; the eight Ng-Wang-Wilson locators of 2.1 were read in arXiv:2203.15701v1 and the DOI record checked; the generator adapter s_NWW = s^-1 and the polar-decomposition step were computed; one small correction (generality of the decomposition against its route) and one format note; dependency check 0 problems, automatic checks all passed, Suggested.lean unchanged and elaborates with five sorry warnings; pull request text agrees with the head.",
+  "text": "7b928d3b25b650e6"
+ }
+}
