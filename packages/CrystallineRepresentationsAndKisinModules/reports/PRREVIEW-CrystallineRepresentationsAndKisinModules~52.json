@@ -1,0 +1,16 @@
+{
+ "review": {
+  "status": "accepted",
+  "reviewer": "independent-review-PRREVIEW-CrystallineRepresentationsAndKisinModules~52",
+  "head": "e0cd262fbbe7d888bf3e1e72c0131fea27ff4e9c",
+  "pr": 4880,
+  "folder": "ShortGRH/CrystallineRepresentationsAndKisinModules",
+  "date": "2026-12-09",
+  "findings": 0,
+  "blocking": 0,
+  "corrections": 1,
+  "format_notes": 1,
+  "notes": "review of the change against main: 25 changed lines since a7c9b7b. The 12 changed citations of NoncommutativeAndEquivariantIwasawa (section F.6 once, F.6.4 eleven times) were read against the supplier at this head: companion sequence and last map in F.6, D_pst as a colimit, the recipe w_D∘φ^(−f_K deg_K(w)) and the finite-residue domain in F.6.4, values computed for Q_p(1) and a ramified quadratic character; the affected sentence on PadicHodgeTheory 5.3 holds. No sampled section contains a changed passage. Record kept (0 headings removed, 7 layers). Dependency check 0 problems; Suggested.lean elaborates with no warning; automatic checks all passed. One small correction (description omits the new subsection numbers), one format note (notation table still cites F.6).",
+  "text": "e1c7bda27f848f13"
+ }
+}
