@@ -1,0 +1,16 @@
+{
+ "review": {
+  "status": "accepted",
+  "reviewer": "independent-review-PRREVIEW-PadicFamilies~19",
+  "head": "4cdc0a8ed3596664a826dbadf11b0a2fa98373f4",
+  "pr": 4458,
+  "folder": "PadicFamilies",
+  "date": "2026-12-09",
+  "findings": 0,
+  "blocking": 0,
+  "corrections": 1,
+  "format_notes": 0,
+  "notes": "incremental re-review of 21 changed lines since 14ff4c5: R01 (parity relation of 0.18) repaired, C01, C02 and N01 repaired, C03 (unstated order against the other open revision of this README) carried as a small correction. Read Ghate-Kumar Theorems 3.1, 8.1, Proposition 9.2 and Kumar Theorems 5.2-5.3 at their locators; recomputed the Checks of 0.18 (15a1, 11a1, the weight-three level-7 form); checked the dyadic paragraph of 4.2 and the p=3 clause of 4.6 against their sections. Seeded sample outside the changed passages not re-read. Automatic checks all passed; dependency check 0 problems; Suggested.lean elaborates with three sorry warnings only; no change outside the pull request's four folders.",
+  "text": "271fa537bd9f908f"
+ }
+}
