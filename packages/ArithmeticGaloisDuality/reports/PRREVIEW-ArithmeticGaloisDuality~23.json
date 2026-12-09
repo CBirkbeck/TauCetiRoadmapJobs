@@ -1,0 +1,27 @@
+{
+ "review": {
+  "status": "accepted",
+  "reviewer": "independent-review-PRREVIEW-ArithmeticGaloisDuality~23",
+  "head": "bc160634f3006c47a3d6f38ea9e678773fee410f",
+  "pr": 4867,
+  "folder": "ArithmeticGaloisDuality",
+  "date": "2026-12-09",
+  "findings": 0,
+  "blocking": 0,
+  "corrections": 2,
+  "format_notes": 1,
+  "notes": "review of the change against main: 160 changed lines since a0d9a08. Checked the three added units (R02.3.6, R02.4.7, D7.8) statement by statement, with proof steps and Checks recomputed (adversarial table of 16 rows); the cited internal targets and three consumer sections resolved at this head; Milne ADT I Theorems 4.10 and 5.1 opened; one seeded target (Cyclic extensions with full local degrees) lies in the change and has no locator (C01). Dependency check 0 problems; Suggested.lean elaborates with 12 sorry warnings only and is unchanged. The TeX-syntax hits are false positives (code spans and fenced blocks). Previous review at the same head: its two corrections and one format note stand and are restated.",
+  "text": "539d9c416b864222",
+  "carried": {
+   "from": "bc160634f3006c47a3d6f38ea9e678773fee410f",
+   "head": "d7ff4a925dff70f7b1309862931ce6970fcc8154",
+   "findings": 2,
+   "lines": 27,
+   "folders": [
+    "ArithmeticGaloisDuality"
+   ],
+   "corrections": true,
+   "onto": "06ed6db7067b40123d3d4b7209053ff4ee345a2a"
+  }
+ }
+}

@@ -46,3 +46,21 @@ licence_class = "open-repository"
 status = "certified"
 accessed = "2026-11-24"
 cited_for = ["D7.6a"]
+
+[[source]]
+id = "MilneCFT"
+authors = "J. S. Milne"
+title = "Class Field Theory"
+year = 2020
+venue = "course notes, version 4.03"
+locator_scheme = "theorem"
+locator = "Chapter VIII, Example 2.2, pp. 231–232; Corollary 2.5, p. 232; Theorem 3.1, p. 234"
+url = "https://www.jmilne.org/math/CourseNotes/CFT.pdf"
+fetched_from = "https://www.jmilne.org/math/CourseNotes/CFT.pdf"
+fetched_at = "2026-12-09T09:32:55Z"
+sha256 = "50d79af78250a9f1117ad9d337e0b231704a533fc707966ed1bfa52e13d498f5"
+licence_class = "open-repository"
+status = "certified"
+accessed = "2026-12-09"
+version_note = "Version 4.03 (August 6, 2020); pages are the printed pages of that version"
+cited_for = ["R02.3.6", "R02.4.7"]
