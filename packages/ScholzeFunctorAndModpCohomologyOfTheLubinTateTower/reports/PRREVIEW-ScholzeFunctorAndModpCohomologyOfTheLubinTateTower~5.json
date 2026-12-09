@@ -1,0 +1,16 @@
+{
+ "review": {
+  "status": "accepted",
+  "reviewer": "independent-review-PRREVIEW-ScholzeFunctorAndModpCohomologyOfTheLubinTateTower~5",
+  "head": "34bb5531cb1502d46705b18cece37aa9a588dbbf",
+  "pr": 4856,
+  "folder": "ScholzeFunctorAndModpCohomologyOfTheLubinTateTower",
+  "date": "2026-12-09",
+  "findings": 0,
+  "blocking": 0,
+  "corrections": 2,
+  "format_notes": 2,
+  "notes": "review of the change against main: 8 changed lines since 6efc72c. Checked: the closed Lubin–Tate descent contract against EndoscopicTransferAndUnitaryTraceComparison §12.23 (added by this pull request) clause by clause; §6.4 against CDN23 Theorem 4.26, §4.3.3, Lemmas 4.27–4.28 and the Chapter 4 hypotheses; supplier order (depcheck 0 problems, Endoscopic earlier, no cycle); ownership of the Lubin–Tate quotient descent on main and the open heads; the record (no layer or id removed); the description against the head. The fifteen seeded targets lie outside the changed and affected text. Suggested.lean unchanged, elaborates with sorry warnings only. Automatic checks: all passed. Remaining declared gaps: six; the seventh is closed by §12.23.",
+  "text": "dfd2b58680ba0ef6"
+ }
+}
