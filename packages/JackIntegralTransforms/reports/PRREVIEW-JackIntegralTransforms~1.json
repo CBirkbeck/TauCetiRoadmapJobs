@@ -1,0 +1,16 @@
+{
+ "review": {
+  "status": "needs_changes",
+  "reviewer": "independent-review-PRREVIEW-JackIntegralTransforms~1",
+  "head": "6274b4dd25a5451b81bcb8f2af03b1c1a12df178",
+  "pr": 4816,
+  "folder": "JackIntegralTransforms",
+  "date": "2026-12-09",
+  "findings": 3,
+  "blocking": 3,
+  "corrections": 3,
+  "format_notes": 3,
+  "notes": "Seeded sample 1.1, 1.2, 2.1, 2.2 verified against Brennecken-Roesler (arXiv:2202.12164v2: section 2, (3.7), Thms 3.3 and 3.5, Lemmas 6.1-6.2, Remark 6.6), Forrester-Warnaar (2.46) and Macdonald Conjecture (C); both headline formulas, the d_n factor and the C-normalization recomputed at n=1,2. Suppliers resolved: SpecialFunctionsGamma 10.2-10.3 on main, MacdonaldPolynomials section 3 and AffineHeckePolynomialRepresentations 1.3 at their open heads. Findings: Jack Pieri/norm/evaluation unowned (P1); operator identity of 2.2 has no owned route (P2); kernel bound and base transform unstated (P2). Automatic checks all passed; dependency check 0 problems; Suggested.lean elaborates with sorry warnings only; padding decided by reading. Roesler's Dunkl-Laplace paper and Kadell's paper not read.",
+  "text": "314986f080207d97"
+ }
+}
