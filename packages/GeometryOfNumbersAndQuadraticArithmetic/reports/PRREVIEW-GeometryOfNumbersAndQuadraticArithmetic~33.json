@@ -1,0 +1,27 @@
+{
+ "review": {
+  "status": "accepted",
+  "reviewer": "independent-review-PRREVIEW-GeometryOfNumbersAndQuadraticArithmetic~33",
+  "head": "efa4dcac9b7996bf4a573256553de17f9e4b4714",
+  "pr": 4811,
+  "folder": "GeometryOfNumbersAndQuadraticArithmetic",
+  "date": "2026-12-09",
+  "findings": 0,
+  "blocking": 0,
+  "corrections": 4,
+  "format_notes": 1,
+  "notes": "review of the change against main: 38 changed lines since 7d85c93. Checked the three new sections 2.10, 2.11 and 6.12: statements, routes and all ten Checks recomputed (adversarial table with values); of the seeded sample only 2.11 falls in the change, and its locator (Pila–Tsimerman Lemma 3.7, p. 9) and that of 6.12 (CDH III Corollary 2.3.16, pp. 47–48) were read in the text; supplier sections of ReductiveGroups, SchemeAndStackFoundations, GlobalQuadraticForms, QuadraticFormInvariants and SuccessiveMinima resolved on main; five library declarations opened at the pins; dependency check 0 problems; automatic checks all passed; Suggested.lean unchanged and elaborates with 21 sorry warnings only. Previous review had no findings; its four small corrections and one format note stand.",
+  "text": "bf8ca8f7eeaa8584",
+  "carried": {
+   "from": "efa4dcac9b7996bf4a573256553de17f9e4b4714",
+   "head": "fae7f6f07af84c76c4186cf1f125778d86bba26b",
+   "findings": 4,
+   "lines": 31,
+   "folders": [
+    "GeometryOfNumbersAndQuadraticArithmetic"
+   ],
+   "corrections": true,
+   "onto": "2defaf556329c6bbc3c68805b155f28684906f32"
+  }
+ }
+}
