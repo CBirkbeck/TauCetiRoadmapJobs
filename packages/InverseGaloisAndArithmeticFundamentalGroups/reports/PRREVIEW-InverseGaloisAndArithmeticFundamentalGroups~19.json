@@ -1,0 +1,16 @@
+{
+ "review": {
+  "status": "accepted",
+  "reviewer": "independent-review-PRREVIEW-InverseGaloisAndArithmeticFundamentalGroups~19",
+  "head": "a1addea0416944c496ea37a50b870d01fa88b325",
+  "pr": 4811,
+  "folder": "InverseGaloisAndArithmeticFundamentalGroups",
+  "date": "2026-12-09",
+  "findings": 0,
+  "blocking": 0,
+  "corrections": 0,
+  "format_notes": 0,
+  "notes": "incremental re-review of 27 changed lines since efa4dca: the three small corrections of the previous review (layer descriptions, SGA 1 page range, one sentence of the description) are repaired; the repaired SGA 1 locator (Expose XIII, proof of Corollary 2.12, p. 291) was read in the text, the one sampled target in a changed passage; Submodule.IsFullLattice, GaloisLattice.IntegralModel and IsTopologicallyFinitelyGenerated.of_openSubgroup were opened at the pins; automatic checks all passed, dependency check 0 problems, Suggested.lean elaborates with 0 errors and 18 sorry warnings; title and description agree with the head; nothing changed outside the pull request's own roadmap folders.",
+  "text": "3e5b587c34156cc9"
+ }
+}
