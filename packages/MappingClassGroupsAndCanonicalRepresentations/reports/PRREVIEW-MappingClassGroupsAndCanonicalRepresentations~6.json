@@ -1,0 +1,27 @@
+{
+ "review": {
+  "status": "accepted",
+  "reviewer": "independent-review-PRREVIEW-MappingClassGroupsAndCanonicalRepresentations~6",
+  "head": "2defaf556329c6bbc3c68805b155f28684906f32",
+  "pr": 4811,
+  "folder": "MappingClassGroupsAndCanonicalRepresentations",
+  "date": "2026-12-09",
+  "findings": 0,
+  "blocking": 0,
+  "corrections": 2,
+  "format_notes": 1,
+  "notes": "review of the change against main: 24 changed lines since 7d85c93. Folder and its supplier InverseGaloisAndArithmeticFundamentalGroups are identical to the previously reviewed head. Checked: the changed passages (section 5.10 step 5 and Needs, Layer 5 Dependencies, scope sentence, IG contract) against IG IG.1.5 at this head and against KP20 (Theorem 1.2, section 5.2 footnote 3, section 6.2); instances recomputed (ordinary elliptic curve, relative dimension 2, residue characteristic zero); record comparison with the merge base (no layer or item removed); dependency check 0 problems; Suggested.lean elaborates with six sorry warnings only; automatic checks all passed. Two small corrections (extraction line numbers as locators), one format note, one question on untouched text.",
+  "text": "0b8b2a0a80f804d2",
+  "carried": {
+   "from": "2defaf556329c6bbc3c68805b155f28684906f32",
+   "head": "d2526af35ed66e56d58aa01eefb3574ae96f0018",
+   "findings": 1,
+   "lines": 7,
+   "folders": [
+    "MappingClassGroupsAndCanonicalRepresentations"
+   ],
+   "corrections": true,
+   "onto": "97f490e1ac13c3806b1564e42e17286329993653"
+  }
+ }
+}
