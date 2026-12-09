@@ -1,0 +1,16 @@
+{
+ "review": {
+  "status": "accepted",
+  "reviewer": "independent-review-PRREVIEW-JackIntegralTransforms~4",
+  "head": "ce7bb65e1b18f0f50071e7b6a17f08ff68236e83",
+  "pr": 4816,
+  "folder": "JackIntegralTransforms",
+  "date": "2026-12-09",
+  "findings": 0,
+  "blocking": 0,
+  "corrections": 1,
+  "format_notes": 2,
+  "notes": "incremental re-review of 149 changed lines since 369d2b1. Checked: both previous findings (R01, R02) and the four small corrections are repaired; the new 2.1 route (Okounkov-Olshanski formula, Dixon-Anderson integral, dimension recurrence) read against Warnaar arXiv:0708.3107 Theorems 3-4 and the proof of Theorem 3 and recomputed at n=2 for lambda=0,(1),(2); Okounkov Theorem I (3.2) and Proposition 3.10 located; the new 2.1a against Roesler 2020 Lemma 5.1 with the limit and majorant recomputed; L_k and the Dunkl pairing against Roesler 2020 (3.1) and Brennecken-Roesler (6.2); Opdam printed pages (one small correction). Build order 2.1 -> 2.1a -> transform -> 2.2 has no cycle. Automatic checks all pass; dependency check 0 problems; elaboration gives three sorry warnings only; Suggested.lean unchanged. Pull request text agrees with the head. Macdonald's book and Stanley's paper remain unread (paywalled).",
+  "text": "fb7d092112c5f83e"
+ }
+}
