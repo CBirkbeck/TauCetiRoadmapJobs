@@ -1,0 +1,33 @@
+{
+ "review": {
+  "status": "accepted",
+  "reviewer": "independent-review-PRREVIEW-GeometryOfNumbersAndQuadraticArithmetic~34",
+  "head": "a1addea0416944c496ea37a50b870d01fa88b325",
+  "pr": 4811,
+  "folder": "GeometryOfNumbersAndQuadraticArithmetic",
+  "date": "2026-12-09",
+  "findings": 0,
+  "blocking": 0,
+  "corrections": 1,
+  "format_notes": 2,
+  "notes": "incremental re-review of 55 changed lines since efa4dca. Checked: the new item 6.12.2 with its route recomputed and its locator read (CDH III, proof of Corollary 2.3.16, p. 48, with Remark 2.3.17); step (i) of 6.12.1; the extended Needs lines, Dependencies and supplier contracts of 2.10, 2.11 and 6.12; every library declaration and file path the changed text names, opened at the new pins (IsFullLattice, the Gaussian Fourier transform, CharP.sq_add_sq, the two Module declarations, weak approximation, globalToLocal); the consumers' citations; the pull request's description against the head. Previous report had no findings; its C02, C03, C04 are repaired, C01 partly (the consumer PartII section 0.2 still restates the injection), N01 stands. Automatic checks all passed; dependency check 0 problems; elaboration gives 21 sorry warnings and nothing else.",
+  "text": "3e5b587c34156cc9",
+  "carried": {
+   "from": "a1addea0416944c496ea37a50b870d01fa88b325",
+   "head": "a1addea0416944c496ea37a50b870d01fa88b325",
+   "findings": 1,
+   "lines": 0,
+   "folders": [],
+   "corrections": true
+  },
+  "deferred": [
+   {
+    "id": "D01",
+    "severity": "",
+    "title": "C01: GeometryOfNumbersAndQuadraticArithmeticPartII §0.2 should cite GeometryOfNumbersAndQuadraticArithmetic 6.12.2 for the injectivity of `Ws(R) → Ws(K)` when the fraction field has characteristic not",
+    "where": "GeometryOfNumbersAndQuadraticArithmeticPartII §0.2, which should cite 6.12.2 for fraction characteristic not 2",
+    "raised": "PRREVIEW-GeometryOfNumbersAndQuadraticArithmetic~34"
+   }
+  ]
+ }
+}
