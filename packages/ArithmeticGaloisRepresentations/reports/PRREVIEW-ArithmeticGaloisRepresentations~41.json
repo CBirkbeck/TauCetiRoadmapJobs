@@ -1,0 +1,27 @@
+{
+ "review": {
+  "status": "accepted",
+  "reviewer": "independent-review-PRREVIEW-ArithmeticGaloisRepresentations~41",
+  "head": "a1addea0416944c496ea37a50b870d01fa88b325",
+  "pr": 4811,
+  "folder": "ArithmeticGaloisRepresentations",
+  "date": "2026-12-09",
+  "findings": 0,
+  "blocking": 0,
+  "corrections": 2,
+  "format_notes": 1,
+  "notes": "incremental re-review of 32 changed lines since fd47e42. Checked: the repairs of the previous small corrections C01-C03 (all repaired; N01 carried); the six library names newly cited in section 2.1 opened at the pins with their hypotheses; the new supplier contract against SubspaceTheorem sections 0.1 and 0.2 on main; six adversarial rows with computed values; the effect of the merged pin move (two import lines valid; three exterior-power names of section 1.2 no longer at the pins, small correction C02); the pull request's title and description against the head (C01: section 2.1 edits and the new contract unstated). No seeded sample target lies in the changed passages. Automatic checks all passed; dependency check 0 problems; Suggested.lean elaborates with 20 sorry warnings only.",
+  "text": "5c1d7433d0b5c61d",
+  "carried": {
+   "from": "a1addea0416944c496ea37a50b870d01fa88b325",
+   "head": "a47937ec860fe4996c702e539539c2de5534a5fb",
+   "findings": 2,
+   "lines": 10,
+   "folders": [
+    "ArithmeticGaloisRepresentations"
+   ],
+   "corrections": true,
+   "onto": "75bc534a0c8a927b9ca3e76521dca3aea4783278"
+  }
+ }
+}
