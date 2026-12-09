@@ -1,0 +1,27 @@
+{
+ "review": {
+  "status": "accepted",
+  "reviewer": "independent-review-PRREVIEW-ZagierConjecturePolylogarithms~5",
+  "head": "0bcebc6d247eb967ae576cb530b312d564a556ac",
+  "pr": 4856,
+  "folder": "ZagierConjecturePolylogarithms",
+  "date": "2026-12-09",
+  "findings": 0,
+  "blocking": 0,
+  "corrections": 3,
+  "format_notes": 0,
+  "notes": "review of the change against main: 18 changed lines since 6efc72c. Checked: the nine passages that replace the contract mixed-tate-number-fields by PeriodsAndSpecialValues PS.9.24, against PS.9.24 at this head (all four clauses stated); 12 source locators of the changed passages in GR and G08 (the seeded target 3.8 among them; the other fourteen sampled targets lie in untouched text); adversarial table with computed values (Borel ranks, beta(4), zeta_{Q(i)}(4), Ext2 weights); layers against the merge base (none removed or retitled); dependency check 0 problems; elaboration with only the two sorry warnings; automatic checks all passed. Folder identical to the previously reviewed head 34bb553; its three small corrections remain (description, scope sentence, one in untouched text). Downstream-use check not run (review of a change).",
+  "text": "03b793910eb39c0a",
+  "carried": {
+   "from": "0bcebc6d247eb967ae576cb530b312d564a556ac",
+   "head": "ec19fa87edeb45ed1db36c183b6f2e72549be79f",
+   "findings": 2,
+   "lines": 2,
+   "folders": [
+    "ZagierConjecturePolylogarithms"
+   ],
+   "corrections": true,
+   "onto": "35d53856610c13ae5e81d74c7bae8fc484d60e96"
+  }
+ }
+}
