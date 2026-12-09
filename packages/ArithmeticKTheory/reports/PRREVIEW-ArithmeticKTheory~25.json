@@ -1,0 +1,30 @@
+{
+ "review": {
+  "status": "accepted",
+  "reviewer": "independent-review-PRREVIEW-ArithmeticKTheory~25",
+  "head": "9025d40e2482e0b8a1fc52e1268ed4686d053d3a",
+  "pr": 4811,
+  "folder": "ArithmeticKTheory",
+  "date": "2026-12-09",
+  "findings": 0,
+  "blocking": 0,
+  "corrections": 2,
+  "format_notes": 1,
+  "notes": "incremental re-review of 0 changed lines since 27d4498; checked the pull request's title and full description against the head (one imprecise sentence on §3.5, C01), the supplier section GeometryOfNumbersAndQuadraticArithmetic §6.12 as changed since (6.12.1 statement unchanged, new 6.12.2), the hermitian locator Corollary 2.3.16 pp. 47-48, the dependency check (0 problems), the automatic checks (all passed) and the elaboration (sorry warnings only); the seeded sample lies in unchanged text and was not re-read; previous C01 and N01 on untouched text carried as C02 and N01.",
+  "text": "ced844d747837cf8",
+  "carried": {
+   "from": "9025d40e2482e0b8a1fc52e1268ed4686d053d3a",
+   "head": "c3f9d101cc6143d83e2d85cf87adae2e6fb2d87e",
+   "findings": 2,
+   "lines": 4,
+   "folders": [
+    "ArithmeticKTheory"
+   ],
+   "corrections": true
+  },
+  "rewrote": {
+   "from": "1f6bb473b80eda29",
+   "to": "ced844d747837cf8"
+  }
+ }
+}
