@@ -1,0 +1,16 @@
+{
+ "review": {
+  "status": "accepted",
+  "reviewer": "independent-review-PRREVIEW-NoncommutativeAndEquivariantIwasawa~13",
+  "head": "e0cd262fbbe7d888bf3e1e72c0131fea27ff4e9c",
+  "pr": 4880,
+  "folder": "NoncommutativeAndEquivariantIwasawa",
+  "date": "2026-12-09",
+  "findings": 0,
+  "blocking": 0,
+  "corrections": 7,
+  "format_notes": 1,
+  "notes": "review of the change against main: 75 changed lines since a7c9b7b. Checked: every changed statement of F.6 and F.6.1-F.6.4 recomputed on the general perfect-residue base (residue field F_p against its algebraic closure), with a 12-row adversarial table; 17 cited sections of 8 roadmaps resolved at this head; section-level order of the three new two-way supplier relations (no cycle); Berger's base field, overconvergence theorem and proof of Theoreme 5.19 read in arXiv math/0102179v3; the record against the merge base (no layer removed; the dual exponential, adjunction and annihilator clause now cites PadicHodgeRegulators 1.4 and 1.6, reported to the human reviewers); title and description against the head. The seeded sample lies in untouched, unaffected text and was not re-read. Automatic checks all passed; dependency check 0 problems; Suggested.lean elaborates with seven sorry warnings only. Seven small corrections (one on untouched text) and one format note, none blocking.",
+  "text": "e1c7bda27f848f13"
+ }
+}
