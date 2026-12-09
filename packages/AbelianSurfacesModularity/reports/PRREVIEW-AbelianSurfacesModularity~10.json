@@ -1,0 +1,24 @@
+{
+ "review": {
+  "status": "accepted",
+  "reviewer": "independent-review-PRREVIEW-AbelianSurfacesModularity~10",
+  "head": "dcd4f41490d042459a8c7b2a672058f6a0c7e305",
+  "pr": 4856,
+  "folder": "AbelianSurfacesModularity",
+  "date": "2026-12-09",
+  "findings": 0,
+  "blocking": 0,
+  "corrections": 1,
+  "format_notes": 1,
+  "notes": "review of the change against main: 14 changed lines since 6efc72c. Checked the rewritten route of 0.3, its Needs line, the three changed supplier-contract passages and the scope sentence against ModularityAndLanglandsExtensions 3.9, 3.26, 3.28, ArithmeticGaloisRepresentations 5.3 and GSp4NonregularModularityLifting 2.5-2.6 (identical on main and at the head), and against BCGP21 (2.6 p. 33, Lemma 2.9.1 p. 38, proof of Lemma 8.3.2 p. 247) and BCGP25 (Definition 1.8.16, Theorem 1.8.17). Seeded sample checked where it falls in affected text: 6.4 (BCGP25 Theorem 9.5.3) and 6.5 (Theorems B and 9.5.4); the other sampled targets lie in untouched, unaffected text. The previous R01 and C01 are repaired (gap forward-singular-spin-transfer closed by deduction); previous N01 carried as an untouched-text format note. Dependency check: 0 problems, no UPWARD or CYCLE. Automatic checks pass for the folder; a hand-run outside-folder flag on the pull request's own 36 other folders set aside. Suggested.lean elaborates (exit 0, no declarations). One small correction: the pull request's title and opening count 53 closed gaps, the head closes 54.",
+  "text": "5701d8b46150ae9d",
+  "carried": {
+   "from": "dcd4f41490d042459a8c7b2a672058f6a0c7e305",
+   "head": "dcd4f41490d042459a8c7b2a672058f6a0c7e305",
+   "findings": 1,
+   "lines": 0,
+   "folders": [],
+   "corrections": true
+  }
+ }
+}
