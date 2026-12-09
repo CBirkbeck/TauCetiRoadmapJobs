@@ -1,0 +1,27 @@
+{
+ "review": {
+  "status": "accepted",
+  "reviewer": "independent-review-PRREVIEW-ShimuraVarietiesPartII~6",
+  "head": "0bcebc6d247eb967ae576cb530b312d564a556ac",
+  "pr": 4856,
+  "folder": "ShimuraVarietiesPartII",
+  "date": "2026-12-09",
+  "findings": 0,
+  "blocking": 0,
+  "corrections": 1,
+  "format_notes": 0,
+  "notes": "review of the change against main: 6 changed lines since 6efc72c. Checked: the replacement of gap:rg3-cyclic-torus-and-neatness by ReductiveGroupsPartIII §3.9 (resolved at this head, restatement agrees; instances GL2 diag(2,-2), PGL2, mu_2 computed); HT §§2.1.5-2.1.7, Prop 2.1.6, Cor 2.1.9 read; affected Checks of §4.9 recomputed; sampled targets §§4.1, 4.3, 4.11 against HT §1.3.8, Thm 1.3.14, Lemma 2.1.4 and KZ §4.4.2; automatic checks all passed; depcheck 0 problems; Suggested.lean elaborates with no output; description agrees with head. One small correction (Scope and ownership omits §3.9), carried over unrepaired from the previous review; no finding.",
+  "text": "03b793910eb39c0a",
+  "carried": {
+   "from": "0bcebc6d247eb967ae576cb530b312d564a556ac",
+   "head": "35d53856610c13ae5e81d74c7bae8fc484d60e96",
+   "findings": 1,
+   "lines": 2,
+   "folders": [
+    "ShimuraVarietiesPartII"
+   ],
+   "corrections": true,
+   "onto": "3f5023ff370756b8ea934eb9a3d700a232678c53"
+  }
+ }
+}
