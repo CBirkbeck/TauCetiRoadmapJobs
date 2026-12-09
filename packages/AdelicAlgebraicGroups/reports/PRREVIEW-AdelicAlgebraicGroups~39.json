@@ -1,0 +1,30 @@
+{
+ "review": {
+  "status": "accepted",
+  "reviewer": "independent-review-PRREVIEW-AdelicAlgebraicGroups~39",
+  "head": "ec19fa87edeb45ed1db36c183b6f2e72549be79f",
+  "pr": 4856,
+  "folder": "AdelicAlgebraicGroups",
+  "date": "2026-12-09",
+  "findings": 0,
+  "blocking": 0,
+  "corrections": 2,
+  "format_notes": 1,
+  "notes": "incremental re-review of 45 changed lines since dcd4f41, and of the title and description. Checked: the six new source locators of 3.9 against the texts (BPCZ section 2.4, (2.4.1.3), Lemma 2.4.4.1 (3) and (4), (2.4.5.23); Arthur section 8), the comparison of Siegel-set regions with the d_P^Q regions computed for SL2, SL3 and GL3, the compactness argument added to 4.15 (i), the two split consumer rows against AutomorphicSpectralTheoryPartII at this head; previous C01-C04 repaired, C05 and N01 carried over. Description recounted (55 units, 12 suppliers, 37 READMEs) and its merge orders tested by simulated merges with nine open heads: six conflicting heads have no stated order for this README (C01). Seeded sample falls in the changed text only at 3.9. Automatic checks all passed; dependency check 0 problems; Suggested.lean elaborates with 19 sorry warnings and no error.",
+  "text": "3402f9892c18c07e",
+  "carried": {
+   "from": "ec19fa87edeb45ed1db36c183b6f2e72549be79f",
+   "head": "2cecffcd7475791e6f46d2bdd6b8e2408629d57e",
+   "findings": 2,
+   "lines": 23,
+   "folders": [
+    "AdelicAlgebraicGroups"
+   ],
+   "corrections": true
+  },
+  "rewrote": {
+   "from": "427524e529ae6f75",
+   "to": "3402f9892c18c07e"
+  }
+ }
+}
