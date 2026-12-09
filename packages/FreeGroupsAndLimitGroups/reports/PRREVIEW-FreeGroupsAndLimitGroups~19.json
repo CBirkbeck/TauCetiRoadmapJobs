@@ -1,0 +1,16 @@
+{
+ "review": {
+  "status": "needs_changes",
+  "reviewer": "independent-review-PRREVIEW-FreeGroupsAndLimitGroups~19",
+  "head": "5cfe8dfd6549c586cde852185e573ac7f836d5b0",
+  "pr": 2221,
+  "folder": "FreeGroupsAndLimitGroups",
+  "date": "2026-12-09",
+  "findings": 1,
+  "blocking": 1,
+  "corrections": 4,
+  "format_notes": 0,
+  "notes": "incremental re-review of 1 changed lines since 62ac341: the added import of TauCeti.GroupTheory.GroupAlgGeom.CoordGroup is needed at the new pin and Suggested.lean elaborates with 13 sorry warnings only. The merge of main moves Tau Ceti from 2fd255d to f98bd9c; the module docstring and README library claims were re-checked at that pin. R01 (P2): §11.6 is statable on NTQ.System / Lift.HasCompleteLift (probe elaborated) but the docstring calls it not statable. C01: five stated headlines are proved at the pin (each closed in one step in a probe). C02: local definitions duplicate pin carriers. C03: stale library pointers. C04: description names the old pins and treats #4770 as open. The previous report had no finding to account for. Automatic checks all passed; depcheck 0 problems; no change outside the folder against origin/main; the seeded sample does not fall in the changed line.",
+  "text": "744c9089a8da8623"
+ }
+}
