@@ -1,0 +1,27 @@
+{
+ "review": {
+  "status": "accepted",
+  "reviewer": "independent-review-PRREVIEW-ModularityAndLanglandsExtensions~13",
+  "head": "ad6870937cf82809704164ec137c623be5d195c3",
+  "pr": 4867,
+  "folder": "ModularityAndLanglandsExtensions",
+  "date": "2026-12-09",
+  "findings": 0,
+  "blocking": 0,
+  "corrections": 1,
+  "format_notes": 1,
+  "notes": "review of the change against main: 51 changed lines since a0d9a08. Previous review's R01 and C01 both repaired at this head. Checked the lifting theorem for extensions in 2.53 against Emerton-Gee Thm 6.1.1, Lemma 6.3.1, Thm 6.3.2 (printed pages 160, 165-167) and the route against Boeckle-Iyengar-Paskunas Props 2.6-2.7; recomputed the new reversed-weights Check and the Checks of 3.33; resolved LocalGaloisDeformationRings 3.4 and the other supplier citations; dependency check 0 problems; Suggested.lean elaborates with sorry the only warning; automatic checks all passed. No seeded-sample target lies in changed text. Arthur's book (3.33) not readable: flagged to the human reviewers. One small correction (twist balance in the route sketch), one format note.",
+  "text": "4cb55a0913e84e22",
+  "carried": {
+   "from": "ad6870937cf82809704164ec137c623be5d195c3",
+   "head": "4c8ef93d5ad47621b553f9c20764ec1e48c01407",
+   "findings": 1,
+   "lines": 2,
+   "folders": [
+    "ModularityAndLanglandsExtensions"
+   ],
+   "corrections": true,
+   "onto": "670dab2860f5868347332d96a5d782540d2a739f"
+  }
+ }
+}
