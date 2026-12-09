@@ -1,0 +1,16 @@
+{
+ "review": {
+  "status": "accepted",
+  "reviewer": "independent-review-PRREVIEW-CapacityAndFinePotentialTheory~2",
+  "head": "80541afddb66c69237dc44d8ea4a4b98defe9479",
+  "pr": 4871,
+  "folder": "CapacityAndFinePotentialTheory",
+  "date": "2026-12-09",
+  "findings": 0,
+  "blocking": 0,
+  "corrections": 2,
+  "format_notes": 1,
+  "notes": "incremental re-review of 150 changed lines since 7e84ec7. Checked: both previous findings repaired (Keldysh's stability criterion of 7.2 with its route and new Check, verified step by step; six new theorems in Suggested.lean, each checked on degenerate instances and against the pinned definitions of UniformlyEllipticOn and D1p0); previous small corrections C02, C03 and note N02 repaired, C01 partly, C04 and N01 not (carried as C01, C02, N01). Suggested.lean elaborates with 40 sorry warnings only; one-tactic probes close none of the six new theorems; elaborated types compared with the README. Dependency check: 0 problems, no UPWARD or CYCLE. Automatic checks: one form failure (pull-request numbers in the README), no false positive set aside. Seeded sample: 7.2, 7.3, 8.2, 9.1, 10.3 fall in the changed passages; the new locators of 7.3, 10.2, 10.3 agree with the previous review's reading; Stampacchia could not be fetched again (the service returned another document). Description read against the head: no contradiction.",
+  "text": "ee0cfac05f54102e"
+ }
+}
