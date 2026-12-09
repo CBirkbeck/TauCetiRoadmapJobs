@@ -1,0 +1,27 @@
+{
+ "review": {
+  "status": "accepted",
+  "reviewer": "independent-review-PRREVIEW-ArithmeticGaloisRepresentations~43",
+  "head": "fdb346796fed5033590f0127cf316a62c0e94ee6",
+  "pr": 4811,
+  "folder": "ArithmeticGaloisRepresentations",
+  "date": "2026-12-09",
+  "findings": 0,
+  "blocking": 0,
+  "corrections": 1,
+  "format_notes": 1,
+  "notes": "review of the change against main: 77 changed lines since b1afaa5. Checked: the citations of ClassFieldTheory §7.1 replacing gap:unit-filtration-reciprocity (README §3.2, scope, contracts; Suggested.lean docstring) against that roadmap's README and Suggested.lean at this head; RamificationOfCompleteDiscretelyValuedFields §4a.1 and SubspaceTheorem §§0.1-0.2 on main; 13 library declarations opened at the pins (exterior-power base change, places over an infinite place, nonarchimedean lying-over); the previous review's C01 and C02 repaired, N01 (untouched text) repeated. Seeded sample: only 1.1 contains a changed passage (library names, no locator); the other fourteen targets are untouched and unaffected. Record: no layer, item or declaration removed. Automatic checks all passed; depcheck 0 problems; Suggested.lean elaborates with 20 sorry warnings only. One small correction (Tau Ceti names of §2.1 that exist at the pins were dropped; AbsoluteValue.toValuation no longer named), one format note on untouched text.",
+  "text": "18b44ec7a343fe0c",
+  "carried": {
+   "from": "fdb346796fed5033590f0127cf316a62c0e94ee6",
+   "head": "30ce5e680451512f71cac05fa396c75183ba5f18",
+   "findings": 1,
+   "lines": 16,
+   "folders": [
+    "ArithmeticGaloisRepresentations"
+   ],
+   "corrections": true,
+   "onto": "dc07a5aafd7b09a93ef395a803773739def6cacd"
+  }
+ }
+}
