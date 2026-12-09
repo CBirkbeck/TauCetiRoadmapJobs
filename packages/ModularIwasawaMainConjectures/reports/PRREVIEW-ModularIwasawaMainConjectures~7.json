@@ -1,0 +1,16 @@
+{
+ "review": {
+  "status": "accepted",
+  "reviewer": "independent-review-PRREVIEW-ModularIwasawaMainConjectures~7",
+  "head": "bc160634f3006c47a3d6f38ea9e678773fee410f",
+  "pr": 4867,
+  "folder": "ModularIwasawaMainConjectures",
+  "date": "2026-12-09",
+  "findings": 0,
+  "blocking": 0,
+  "corrections": 1,
+  "format_notes": 0,
+  "notes": "review of the change against main: 12 changed lines since a0d9a08. Checked: the replacement of gap:automorphic-endpoints by AutomorphicCongruences §7.10, whose hypotheses on main (unchanged at this head and at two open AutomorphicCongruences revisions) equal BCS Theorem 1.1.2(b), which was read at its locator (p.2) together with the proof (p.12). Adversarial rows: 11a1 at p=7, y^2=x^3-4x+7 at p=5, CM split-ordinary curves, p=3 and 11a1 at p=5. All cited AutomorphicCongruences sections resolve on main. Dependency check: 0 problems, no upward or cycle line. Automatic checks pass. Suggested.lean is unchanged and elaborates with three sorry warnings only. No seeded-sample target falls in a changed passage. One small correction concerns untouched text: KatoEulerSystems and AutomorphicCongruences are still called proposed, though both are on main.",
+  "text": "49ff25e7b66f9c7d"
+ }
+}
