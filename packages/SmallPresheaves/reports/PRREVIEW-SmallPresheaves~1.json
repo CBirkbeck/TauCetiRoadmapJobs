@@ -1,0 +1,16 @@
+{
+ "review": {
+  "status": "needs_changes",
+  "reviewer": "independent-review-PRREVIEW-SmallPresheaves~1",
+  "head": "15aa77388ffd2974fda20b2f5771cb791e537f01",
+  "pr": 4989,
+  "folder": "SmallPresheaves",
+  "date": "2026-12-09",
+  "findings": 2,
+  "blocking": 2,
+  "corrections": 4,
+  "format_notes": 3,
+  "notes": "Full review. Sample: sections 1.1, 1.2, 2.1, 2.2, 3.1, 3.2 located in Day-Lack (arXiv math/0610439v1) and Di Liberti (arXiv 2009.14145v3), both read; every statement recomputed on degenerate instances (empty diagram, terminal base, large discrete base, identity functor) and found true. Suggested.lean elaborates with no error, warning or sorry, and also with its five set_option lines removed (R01). Pinned Mathlib opened for ColimitPresentation and ColimitPresentation.Total/bind, which section 2.1 rebuilds without citing (R02). Dependency check: 0 problems. Automatic checks: the set_option hits are real (finding), the TeX delimiter hits are real (format note); none set aside.",
+  "text": "b9f775f5a38097e4"
+ }
+}
