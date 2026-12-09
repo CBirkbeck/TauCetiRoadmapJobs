@@ -1,0 +1,27 @@
+{
+ "review": {
+  "status": "accepted",
+  "reviewer": "independent-review-PRREVIEW-EllAdicHomotopyTypesAndWeights~10",
+  "head": "efa4dcac9b7996bf4a573256553de17f9e4b4714",
+  "pr": 4811,
+  "folder": "EllAdicHomotopyTypesAndWeights",
+  "date": "2026-12-09",
+  "findings": 0,
+  "blocking": 0,
+  "corrections": 1,
+  "format_notes": 1,
+  "notes": "review of the change against main: 14 changed lines since 7d85c93. Checked: the gap-to-citation change against AnabelianGeometryAndNonabelianChabauty §2.14 as re-read at this head (clauses (a)-(d), hypotheses, Needs; no cycle); seeded target 8.5 and affected 8.4 against weil-II (5.3.8) and poids (7.1), (8.3), 10; the other 14 seeded targets lie outside the change. Adversarial table with computed values (A^1 in char p, G_m x E, elliptic curve, P^1 minus 3 points, P^2). Dependency check 0 problems; automatic checks all passed; Suggested.lean elaborates with no output (no declarations). Previous review had no finding; its C01 carried, C02 repaired in the description, N01 carried.",
+  "text": "146a624c23c728dd",
+  "carried": {
+   "from": "efa4dcac9b7996bf4a573256553de17f9e4b4714",
+   "head": "7db37f0c66b921f3dcdc086ce8001fea57aaf5a0",
+   "findings": 1,
+   "lines": 2,
+   "folders": [
+    "EllAdicHomotopyTypesAndWeights"
+   ],
+   "corrections": true,
+   "onto": "65c3c113b216201c49aa4894d1e9d60437bebe7f"
+  }
+ }
+}
