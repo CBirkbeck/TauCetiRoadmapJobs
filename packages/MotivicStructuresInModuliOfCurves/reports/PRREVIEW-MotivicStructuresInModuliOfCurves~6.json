@@ -1,0 +1,27 @@
+{
+ "review": {
+  "status": "accepted",
+  "reviewer": "independent-review-PRREVIEW-MotivicStructuresInModuliOfCurves~6",
+  "head": "ac43bb3c9329ed9747e92b44973dcdccdeacc3b4",
+  "pr": 4811,
+  "folder": "MotivicStructuresInModuliOfCurves",
+  "date": "2026-12-09",
+  "findings": 0,
+  "blocking": 0,
+  "corrections": 2,
+  "format_notes": 0,
+  "notes": "review of the change against main: 8 changed lines since 7d85c93. Checked: the four changed passages (1.4 Needs line and scaling Check, Layer 1 Dependencies, the HabiroNahmSeries 5.8 contract) against HabiroNahmSeries 5.8 at this head and GK section 8; the scaling Check recomputed; none of the 15 seeded targets lies in changed or affected text; automatic checks all passed; depcheck 0 problems; Suggested.lean elaborates with sorry the only warning. The previous review's two small corrections (filtration by ideals in the 5.8 restatement; Scope and ownership names only 5.1) are unrepaired and repeated, non-blocking.",
+  "text": "02e33a33d8e99894",
+  "carried": {
+   "from": "ac43bb3c9329ed9747e92b44973dcdccdeacc3b4",
+   "head": "e464eaa0da3f6a85284a9d5888a6b170fc658694",
+   "findings": 2,
+   "lines": 4,
+   "folders": [
+    "MotivicStructuresInModuliOfCurves"
+   ],
+   "corrections": true,
+   "onto": "38a09c46b024235bc2510fc43e5dec9c0295a805"
+  }
+ }
+}
