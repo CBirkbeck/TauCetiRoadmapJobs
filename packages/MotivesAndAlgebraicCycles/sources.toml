@@ -52,7 +52,6 @@ id = "DeligneMilne"
 authors = "P. Deligne and J. S. Milne"
 title = "Tannakian Categories"
 year = 2012
-version_note = "Corrected 2012 text; theorem numbering unchanged from the 1982 article."
 locator_scheme = "theorem"
 locator = "Theorem 2.11, pp.20–24"
 url = "https://www.jmilne.org/math/xnotes/tc.pdf"
@@ -62,4 +61,18 @@ sha256 = "48f8af5249081217fc4a806414a764d9d69d66eff9092ddd8e2cf0ea078579e8"
 licence_class = "open-repository"
 status = "certified"
 accessed = "2026-11-15"
+version_note = "Corrected 2012 text; theorem numbering unchanged from the 1982 article."
 cited_for = ["6.1–6.2"]
+
+[[source]]
+id = "BlochOgus"
+locator_scheme = "theorem"
+locator = "Definition (1.3), Lemma (1.4), Lemma (2.1.2), Example (2.3), Theorem 4.2"
+url = "https://www.numdam.org/article/ASENS_1974_4_7_2_181_0.pdf"
+fetched_from = "https://www.numdam.org/article/ASENS_1974_4_7_2_181_0.pdf"
+fetched_at = "2026-12-09T01:24:51Z"
+sha256 = "e5304dd3656a18a82d1df1ccdf89b2aaf8837e29e726ad0b56898f587fbe38ec"
+licence_class = "open-repository"
+status = "certified"
+accessed = "2026-12-09"
+cited_for = ["0.5a"]
