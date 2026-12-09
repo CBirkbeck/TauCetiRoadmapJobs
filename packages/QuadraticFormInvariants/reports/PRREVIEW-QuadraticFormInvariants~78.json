@@ -1,0 +1,16 @@
+{
+ "review": {
+  "status": "accepted",
+  "reviewer": "independent-review-PRREVIEW-QuadraticFormInvariants~78",
+  "head": "efa4dcac9b7996bf4a573256553de17f9e4b4714",
+  "pr": 4811,
+  "folder": "QuadraticFormInvariants",
+  "date": "2026-12-09",
+  "findings": 0,
+  "blocking": 0,
+  "corrections": 2,
+  "format_notes": 2,
+  "notes": "review of the change against main: 37 changed lines since 7d85c93. The change adds one Layer 9 unit, the Witt-ring exact sequence of a quadratic extension (restriction, transfer along s with s(1)=0, multiplication by <1,-a>). Checked its three exactness clauses, the induced module isomorphism, the three composites, the change of functional and both Checks by computation (C/R, F9/F3, Q(sqrt 2)/Q) and against EKM Corollary 34.12 p. 141 with Theorems 34.4 and 34.7; stated it in a scratch Lean probe against TauCeti.WittRing.baseChange, TauCeti.WittRing.scharlauTransfer and TauCeti.oneFoldPfisterClass (elaborates, sorry only). It supplies exactly the contract GeometryOfNumbersAndQuadraticArithmeticPartII 5.3 consumes; no other roadmap owns the object. Seeded sample: none of the 13 targets falls in the changed or affected text. Worker gate passes; depcheck 0 problems; Suggested.lean unchanged and elaborates with no output; no change outside the pull request's folders; README at the merge base fully kept (37 insertions, 0 deletions). Two small corrections (scope and build-guide sentences saying every milestone is discharged in Tau Ceti; the Layer 9 conflict with #4396, #4628, #4629 not described) and two format notes (EKM locator beside Lam; the open target is statable in Suggested.lean). Lam VII Theorem 3.5 not verifiable (uncertified).",
+  "text": "146a624c23c728dd"
+ }
+}
