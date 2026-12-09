@@ -1,0 +1,16 @@
+{
+ "review": {
+  "status": "accepted",
+  "reviewer": "independent-review-PRREVIEW-FormalConnectionsOpers~20",
+  "head": "22651bd1008225a493a6727e043adc187efba999",
+  "pr": 4352,
+  "folder": "FormalConnectionsOpers",
+  "date": "2026-12-09",
+  "findings": 0,
+  "blocking": 0,
+  "corrections": 0,
+  "format_notes": 0,
+  "notes": "incremental re-review of 0 changed lines since 2279c5e. Checked: the pull request's title and description sentence by sentence against the head and the folder's diff against the merge base (4 renamed prose lines, 1 reworded heading with its old anchor kept, no Lean change, no change outside the listed folders): nothing contradicted or unstated. Recomputed the sl2 witness for the momentum-map bullet of 7.2 and the anchor slug. Elaboration of Suggested.lean: exit 0, three sorry warnings only. Dependency check: 0 problems, no UPWARD or CYCLE. Automatic checks: one form hit (the kept anchor line) set aside as a false positive. Seeded sample: no target in a changed passage; not re-read. One terminology point for the human reviewers.",
+  "text": "3d6dc70ee1a5ede4"
+ }
+}
