@@ -1,0 +1,16 @@
+{
+ "review": {
+  "status": "accepted",
+  "reviewer": "independent-review-PRREVIEW-SmallRamificationAndAbelianVarietyBaseCasesPartII~6",
+  "head": "3e2190bc64fb4cc9d39bb360515df31e761c4130",
+  "pr": 4867,
+  "folder": "SmallRamificationAndAbelianVarietyBaseCasesPartII",
+  "date": "2026-12-09",
+  "findings": 0,
+  "blocking": 0,
+  "corrections": 1,
+  "format_notes": 0,
+  "notes": "review of the change against main: 14 changed lines since a0d9a08. Checked: the replacement of gap:finite-torsion-kernel-dictionary by ArithmeticGaloisRepresentations §1.16 clause by clause (computed instances in the adversarial table); the seeded targets the change affects (Fontaine93 §2.2, §2.4 Lemma 2, §3.6 Lemma 3) against the text; four Mathlib declarations at the pin; dependency check 0 problems; automatic checks all passed; elaboration gives only two sorry warnings; pull request text agrees with the head (26 gap declarations closed). Previous C02 repaired, previous C01 raised again as a small correction. Accepted conditional on the seven remaining declared gaps.",
+  "text": "b952bffbfd4dc0b3"
+ }
+}
