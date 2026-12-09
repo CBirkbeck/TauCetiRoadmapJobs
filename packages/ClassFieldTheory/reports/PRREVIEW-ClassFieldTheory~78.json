@@ -1,0 +1,27 @@
+{
+ "review": {
+  "status": "accepted",
+  "reviewer": "independent-review-PRREVIEW-ClassFieldTheory~78",
+  "head": "a1addea0416944c496ea37a50b870d01fa88b325",
+  "pr": 4811,
+  "folder": "ClassFieldTheory",
+  "date": "2026-12-09",
+  "findings": 0,
+  "blocking": 0,
+  "corrections": 1,
+  "format_notes": 2,
+  "notes": "incremental re-review of 85 changed lines since efa4dca. Checked: the six small corrections of the previous review are repaired (rayClassArtinEquiv, isArithFrobAt_rayClassArtinMap_idealClass and apply_globalArtinMap_eq_finsum opened at the pins; Milne CFT V Prop. 3.3, V Thm 1.7, I Prop. A.8 and the AGHMP proof of Prop. 9.5.2 with Lemma 9.5.4 read at their locators), the two format notes are carried; the parity route recomputed on Q(sqrt 3) in Q(zeta_12) and on Q(i)/Q; Suggested.lean elaborates with sorry as the only warning (ten); all automatic checks passed; depcheck 0 problems; no change outside the named roadmap folders; the pull request text agrees with the head. One new small correction: two Tau Ceti names in Layer 14 and Scope (untouched text, also on main) do not exist at the pin.",
+  "text": "3e5b587c34156cc9",
+  "carried": {
+   "from": "a1addea0416944c496ea37a50b870d01fa88b325",
+   "head": "8bec7066b63a7d26af006d8a63db947eca15a8ee",
+   "findings": 1,
+   "lines": 9,
+   "folders": [
+    "ClassFieldTheory"
+   ],
+   "corrections": true,
+   "onto": "a47937ec860fe4996c702e539539c2de5534a5fb"
+  }
+ }
+}
