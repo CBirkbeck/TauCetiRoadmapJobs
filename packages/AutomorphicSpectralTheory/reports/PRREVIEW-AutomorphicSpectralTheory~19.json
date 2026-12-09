@@ -1,0 +1,35 @@
+{
+ "review": {
+  "status": "accepted",
+  "reviewer": "independent-review-PRREVIEW-AutomorphicSpectralTheory~19",
+  "head": "7213758fd60f3db02a5be926068d09aa9f997410",
+  "pr": 4856,
+  "folder": "AutomorphicSpectralTheory",
+  "date": "2026-12-09",
+  "findings": 0,
+  "blocking": 0,
+  "corrections": 1,
+  "format_notes": 2,
+  "notes": "incremental re-review of 0 changed lines since dcd4f41. Checked: the folder's diff since dcd4f41 is empty; the pull request's title and description read against the head for everything they say of this roadmap (new units 4.21 and 4.22 at the end of Layer 4, 55 units in 12 suppliers recounted, 37 README files and no Lean change, PseudodifferentialOperators first cited, no heading removed or renumbered), no sentence contradicted; the description's quotation is cut inside the paragraph on #4629 and the rest was not read. Consumer citations of 4.21, 4.22 and the newly added citation of 1.1 by AutomorphicSpectralTheoryPartII resolved at this head; supplier sections of PseudodifferentialOperators present on main. The seeded sample lies in untouched text. Automatic checks all passed; depcheck 36 roadmaps, 169 edges, 0 problems; Suggested.lean elaborates with two sorry warnings only. Previous review had no finding; its C01 (second PseudodifferentialOperators row from #3027), N01 and N02 are carried, none blocking.",
+  "text": "4b2e8b0eea5486e2",
+  "carried": {
+   "from": "7213758fd60f3db02a5be926068d09aa9f997410",
+   "head": "1d53fcfa8cbbb66c675c95b783697100c154e1c0",
+   "findings": 1,
+   "lines": 0,
+   "folders": [
+    "AutomorphicFormsOnReductiveGroups",
+    "CongruenceSpectralGap",
+    "GL2AutomorphicRepresentationsAndTransfer",
+    "GL2ModularityLiftingPartII",
+    "HodgeClassesForJacquetLanglands",
+    "MetaplecticAutomorphicForms",
+    "QSeriesPartitionsAndMockModularForms",
+    "ReductiveGroupsPartIII",
+    "ShimuraVarietiesPartII"
+   ],
+   "corrections": true,
+   "outside": true
+  }
+ }
+}
