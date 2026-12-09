@@ -1,0 +1,16 @@
+{
+ "review": {
+  "status": "needs_changes",
+  "reviewer": "independent-review-PRREVIEW-QSeriesPartitionsAndMockModularForms~18",
+  "head": "efa4dcac9b7996bf4a573256553de17f9e4b4714",
+  "pr": 4811,
+  "folder": "QSeriesPartitionsAndMockModularForms",
+  "date": "2026-12-09",
+  "findings": 1,
+  "blocking": 1,
+  "corrections": 4,
+  "format_notes": 1,
+  "notes": "review of the change against main: 80 changed lines since 7d85c93. Checked by computation the new §3.6 (q-Lucas: 3402 cases at m≤7, n∈[−12,14], k∈[−3,14]; exact product identity; all Checks), §3.7 (Andrews–Gordon: r=0…3 to q^30, exponent identity, R=Q and its q-difference system for r≤3) and §5.8 (Rogers–Ramanujan theta quotients, S and T laws at four points, ρ relations, H(i)/G(i)). Checked the §8.6 gap closure against ModularForms §10E at this head, every new supplier citation and the Mathlib names at the pin, and ownership: QuantumEnvelopingAlgebras §0.3 on main already owns the Lucas theorem at every root of unity (R01). Seeded sample: only §3.7 falls in the change, and it has no locator. Worker's automatic checks all passed; depcheck 0 problems (also with the R01 citation added); Suggested.lean unchanged and elaborates with 19 sorry warnings only. Conflict with #4856 in this README noted.",
+  "text": "146a624c23c728dd"
+ }
+}

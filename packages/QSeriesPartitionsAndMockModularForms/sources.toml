@@ -310,3 +310,56 @@ licence_class = "open-repository"
 status = "certified"
 accessed = "2026-10-21"
 cited_for = ["3.2"]
+
+[[source]]
+id = "FormichellaStraub2018"
+authors = "Sam Formichella, Armin Straub"
+title = "Gaussian binomial coefficients with negative arguments"
+year = 2018
+arxiv = "1802.02684v1"
+locator_scheme = "theorem"
+locator = "arXiv v1 Lemma 1.3(c), p. 3; Theorem 1.7, p. 4"
+url = "https://arxiv.org/abs/1802.02684v1"
+fetched_from = "https://arxiv.org/pdf/1802.02684v1"
+fetched_at = "2026-12-09T03:14:14Z"
+sha256 = "ae52772e0c313ba6f7bd76557f3e8efffa610142c79c7a7001c402ac0f631071"
+licence_class = "open-repository"
+status = "certified"
+accessed = "2026-12-09"
+version_note = "arXiv v1; locators use its numbering and printed pages. For k<0 its q-binomial convention is not the zero convention of 3.6."
+cited_for = ["3.6"]
+
+[[source]]
+id = "CGZ2017"
+authors = "Frank Calegari, Stavros Garoufalidis, Don Zagier"
+title = "Bloch groups, algebraic K-theory, units, and Nahm's Conjecture"
+year = 2017
+arxiv = "1712.04887v3"
+locator_scheme = "equation"
+locator = "arXiv v3 §7.2, (45), p. 37"
+url = "https://arxiv.org/abs/1712.04887v3"
+fetched_from = "https://arxiv.org/pdf/1712.04887v3"
+fetched_at = "2026-12-09T03:15:30Z"
+sha256 = "024317c20a1d8b66234e608af46941093a675b6399ef480dfedd52a31dcd7bf5"
+licence_class = "open-repository"
+status = "certified"
+accessed = "2026-12-09"
+version_note = "arXiv v3"
+cited_for = ["3.7"]
+
+[[source]]
+id = "Zagier2007"
+authors = "Don Zagier"
+title = "The dilogarithm function"
+year = 2007
+locator_scheme = "equation"
+locator = "Chapter II, §3A, (23), p. 41, and (24), p. 42"
+url = "https://people.mpim-bonn.mpg.de/zagier/files/doi/10.1007/978-3-540-30308-4_1/fulltext.pdf"
+fetched_from = "https://people.mpim-bonn.mpg.de/zagier/files/doi/10.1007/978-3-540-30308-4_1/fulltext.pdf"
+fetched_at = "2026-12-09T03:13:22Z"
+sha256 = "05079cf525c6ba0f0d00b5c0d948bad202d291bc4910149d5d4abbab0515e7a0"
+licence_class = "author-page"
+status = "certified"
+accessed = "2026-12-09"
+version_note = "Author copy of the chapter in Frontiers in Number Theory, Physics, and Geometry II; locators use the book's printed pages."
+cited_for = ["5.8"]
