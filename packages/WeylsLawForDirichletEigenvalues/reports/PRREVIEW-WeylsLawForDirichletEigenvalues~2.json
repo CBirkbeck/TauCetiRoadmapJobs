@@ -1,0 +1,16 @@
+{
+ "review": {
+  "status": "needs_changes",
+  "reviewer": "independent-review-PRREVIEW-WeylsLawForDirichletEigenvalues~2",
+  "head": "899f7936f345439296ddc96e55063fece3959d62",
+  "pr": 3529,
+  "folder": "WeylsLawForDirichletEigenvalues",
+  "date": "2026-12-09",
+  "findings": 1,
+  "blocking": 1,
+  "corrections": 5,
+  "format_notes": 2,
+  "notes": "incremental re-review of 33 changed lines since b2aff1e. Checked: the previous report had no finding (its 2 corrections and 2 format notes are carried); every changed passage against the pinned Tau Ceti f98bd9c (renamed completeness lemma, three moved files, adapted copies of the two PDE definitions); all supplier names and files located again at the new pins (one moved file); Suggested.lean elaborates with 14 sorry warnings only; a probe proves 1.1 and four clauses of 1.2 from pinned declarations on the library's own mixedEigenvalue/dirichletEigenvalue, hence R01 (P2): the new pin has the copied carriers, boxDomain and 1.1-1.2. Automatic checks all passed; depcheck 0 problems; title and description read against the head (C03).",
+  "text": "9702d14e33536faa"
+ }
+}
