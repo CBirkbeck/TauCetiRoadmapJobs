@@ -1,0 +1,28 @@
+{
+ "review": {
+  "status": "accepted",
+  "reviewer": "independent-review-PRREVIEW-AnabelianGeometryAndNonabelianChabauty~27",
+  "head": "953bb295c214ba80876766f0b60217fa64553c30",
+  "pr": 4811,
+  "folder": "AnabelianGeometryAndNonabelianChabauty",
+  "date": "2026-12-09",
+  "findings": 0,
+  "blocking": 0,
+  "corrections": 1,
+  "format_notes": 4,
+  "notes": "incremental re-review of 6 changed lines since 27d4498: the two small corrections of the previous review are repaired (new *Needs:* entries and supplier contract for CohomologyOfGroupSchemesAndCurrentAlgebras §§1.3, 3.3, resolved on main with hypotheses compared and values computed on G_a, G_a^2, Heisenberg and the free pro-unipotent group; the route sentence for (b)); no cycle through the new supplier; dependency check 0 problems; automatic checks passed; Suggested.lean elaborates with sorry as the only warning; no seeded-sample target lies in the changed passages; the pull request's title and full description were checked against the head: one small correction (the list of new dependencies omits this roadmap's new supplier); three format notes carried and one new.",
+  "text": "04e6ce92aade88f3",
+  "carried": {
+   "from": "953bb295c214ba80876766f0b60217fa64553c30",
+   "head": "953bb295c214ba80876766f0b60217fa64553c30",
+   "findings": 1,
+   "lines": 0,
+   "folders": [],
+   "corrections": true
+  },
+  "rewrote": {
+   "from": "412383fab97ef3f5",
+   "to": "04e6ce92aade88f3"
+  }
+ }
+}
