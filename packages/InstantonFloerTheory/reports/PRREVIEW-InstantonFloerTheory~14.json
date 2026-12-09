@@ -1,0 +1,16 @@
+{
+ "review": {
+  "status": "accepted",
+  "reviewer": "independent-review-PRREVIEW-InstantonFloerTheory~14",
+  "head": "22651bd1008225a493a6727e043adc187efba999",
+  "pr": 4352,
+  "folder": "InstantonFloerTheory",
+  "date": "2026-12-09",
+  "findings": 0,
+  "blocking": 0,
+  "corrections": 0,
+  "format_notes": 0,
+  "notes": "incremental re-review of 0 changed lines since 2279c5e. Checked: folder byte-identical to 2279c5e (the head merges main only); the folder's change against the merge base is one sentence of README 9.4 (moment map -> momentum map), recomputed against the supplier's sign conventions; title and description read against the head (list of renamed roadmaps equals the changed folders, no Completed/ file, only comments in three Lean files, 11 renamed headings each with its old anchor, no change outside the pull request's own folders); previous review had no remark to account for; seeded sample falls in no changed passage; dependency check 0 problems, no UPWARD or CYCLE; automatic checks all passed; Suggested.lean elaborates with no output; one terminology question left to the human reviewers.",
+  "text": "3d6dc70ee1a5ede4"
+ }
+}
