@@ -1,0 +1,16 @@
+{
+ "review": {
+  "status": "needs_changes",
+  "reviewer": "independent-review-PRREVIEW-CapacityAndFinePotentialTheory~1",
+  "head": "7e84ec7f11a7a5f905d10cd178245230dbcea08e",
+  "pr": 4871,
+  "folder": "CapacityAndFinePotentialTheory",
+  "date": "2026-12-09",
+  "findings": 2,
+  "blocking": 2,
+  "corrections": 4,
+  "format_notes": 2,
+  "notes": "Full review. Every formula and Check of the README recomputed (table of 29 rows). R01: Keldysh's stability theorem of 7.2 false in one direction, explicit open set in R^3. R02: four Summary headlines statable at the pins and absent from Suggested.lean (each elaborated on a copy). Sources: of the seeded sample, 7.3 and 12.3 checked against Deny and Miller, plus Littman-Stampacchia-Weinberger and Stampacchia for Layer 10; the books and Grueter-Widman, Martin, Walsh, Kilpelainen could not be read legally; seven sampled sections cite no source. 24 library declarations and all cross-roadmap citations resolved at the pins, main and the open heads; dependency check 0 problems; elaboration: sorry the only warning, no theorem closes with one tactic. Automatic checks: pull-request numbers in the README are real (format note); three library names reported missing exist after the pin (set aside).",
+  "text": "fba42123115a1372"
+ }
+}
