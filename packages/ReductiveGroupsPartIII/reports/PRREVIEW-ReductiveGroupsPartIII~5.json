@@ -1,0 +1,16 @@
+{
+ "review": {
+  "status": "accepted",
+  "reviewer": "independent-review-PRREVIEW-ReductiveGroupsPartIII~5",
+  "head": "34bb5531cb1502d46705b18cece37aa9a588dbbf",
+  "pr": 4856,
+  "folder": "ReductiveGroupsPartIII",
+  "date": "2026-12-09",
+  "findings": 0,
+  "blocking": 0,
+  "corrections": 2,
+  "format_notes": 1,
+  "notes": "review of the change against main: 52 changed lines since 6efc72c. Checked: the new §3.9 (statement, route and six Checks) by computation on GL2, GL3, PGL2, Gm and the norm-one torus of Q(i), including e, the groups S_n, the n=0 exclusion and base change; its suppliers, ReductiveGroups Layers 2-4 and 7 on main and six pinned Tau Ceti declarations (centralizer Lie algebra and smoothness, dynamic Levi as a centralizer, Cartier's theorem, IsSemisimplePoint); the consumer contract in ShimuraVarietiesPartII §4.9; ownership against EndoscopicTransferAndUnitaryTraceComparison §1.3, ReductiveGroupsPartII, GlobalGaloisDeformationsPartII and the overlaps report; KMPS22 §2.1.5 pp. 22-24 for the missing locator; the pull request's text. The seeded sample lies outside the changed passages. Gate clean apart from the pull request's own 36 sibling folders; dependency check 0 problems; Suggested.lean unchanged, elaborates with six sorry warnings only. The previous review had no finding.",
+  "text": "dfd2b58680ba0ef6"
+ }
+}
