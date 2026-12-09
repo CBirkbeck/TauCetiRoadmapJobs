@@ -1,0 +1,28 @@
+{
+ "review": {
+  "status": "accepted",
+  "reviewer": "independent-review-PRREVIEW-FreeGroupsAndLimitGroups~23",
+  "head": "6e4cfa5f97d222f141465657f3b5f363fea005ad",
+  "pr": 2221,
+  "folder": "FreeGroupsAndLimitGroups",
+  "date": "2026-12-09",
+  "findings": 0,
+  "blocking": 0,
+  "corrections": 1,
+  "format_notes": 1,
+  "notes": "incremental re-review of 4 changed lines since af19785: both changed sentences (scope bullet and supplier contract on the Schreier formula) checked against §2.11 (2) and the pinned Tau Ceti declarations (4 opened), with computed instances; previous C01 and C02 repaired, N01 carried; title and description read against the head and against #2205 at 4c55b09 (three-way README merge on d31b59b: 16 hunks, more places than the description lists: C01); elaboration with sorry the only warning (12); automatic checks all passed; depcheck 0 problems; no change outside the folder; the seeded sample does not fall in the changed passages",
+  "text": "47477bbbeeaf7e9c",
+  "carried": {
+   "from": "6e4cfa5f97d222f141465657f3b5f363fea005ad",
+   "head": "6e4cfa5f97d222f141465657f3b5f363fea005ad",
+   "findings": 1,
+   "lines": 0,
+   "folders": [],
+   "corrections": true
+  },
+  "rewrote": {
+   "from": "3dc9e179601208c1",
+   "to": "47477bbbeeaf7e9c"
+  }
+ }
+}
