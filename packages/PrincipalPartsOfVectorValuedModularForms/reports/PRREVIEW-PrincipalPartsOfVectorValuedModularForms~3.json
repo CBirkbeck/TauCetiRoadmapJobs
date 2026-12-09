@@ -1,0 +1,16 @@
+{
+ "review": {
+  "status": "needs_changes",
+  "reviewer": "independent-review-PRREVIEW-PrincipalPartsOfVectorValuedModularForms~3",
+  "head": "605051e99d150e2063ef2305b0f907a27ebec8d4",
+  "pr": 5004,
+  "folder": "PrincipalPartsOfVectorValuedModularForms",
+  "date": "2026-12-09",
+  "findings": 2,
+  "blocking": 2,
+  "corrections": 5,
+  "format_notes": 3,
+  "notes": "Full review. All ten sampled targets (1.1-3.3) checked against Gannon arXiv:1310.4458v1 (14 locators, one page off) and Bantay-Gannon arXiv:0705.2467 (2.4), (2.14)-(2.16); index constant, beta convention, equation (32), recurrence (36), change-of-exponent matrix, pairing and examples recomputed. Automatic checks: one real failure (no Suggested.lean, R01), so no elaboration; dependency check 0 problems; nothing changed outside the folder. R02: the Riemann-Hilbert/local-normal-form input of 1.2 is unstated and unowned. Rohrl, Bolibruch, Kimura, Levelt not readable legally (not verifiable).",
+  "text": "cdd475553eb38dac"
+ }
+}
