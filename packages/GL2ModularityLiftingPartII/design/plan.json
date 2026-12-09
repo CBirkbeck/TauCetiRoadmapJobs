@@ -3859,9 +3859,9 @@
     },
     {
       "slug": "defect-one-presentations",
-      "supplier": "GlobalGaloisDeformations",
-      "section": "3.6–3.7, R04.6",
-      "needs": "Provide the CG18 Propositions 3.2 and 5.1 tangent equality or inequality and q−1-variable presentations for the CG18 Definition 3.1 minimal problem over ℚ unramified at p and the CG18 §5.1 minimal problem over imaginary quadratic F, with the dual adjoint Tate twist and diamond augmentation quotient."
+      "supplier": "LocalGaloisDeformationRings",
+      "section": "2.2, 2.8, 2.34, 4.1",
+      "needs": "Provide the local defects δ_v = dim_k L_v − h⁰(G_v, ad⁰ρ̄) of GlobalGaloisDeformations §5.14, where L_v ⊆ H¹(G_v, ad⁰ρ̄) is the tangent space of the local problem at v, for the local problems used here: Σ_(v∈S) δ_v = 0 for the CG18 Definition 3.1 conditions over ℚ unramified at p, and Σ_(v∈S) δ_v ≤ 2 for the CG18 §5.1 conditions over imaginary quadratic F (CG18, proofs of Propositions 3.2 and 5.1, pp. 311 and 370)."
     },
     {
       "slug": "rational-minimal-conditions",

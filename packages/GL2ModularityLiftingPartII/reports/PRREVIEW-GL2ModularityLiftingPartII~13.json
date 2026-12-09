@@ -1,0 +1,27 @@
+{
+ "review": {
+  "status": "accepted",
+  "reviewer": "independent-review-PRREVIEW-GL2ModularityLiftingPartII~13",
+  "head": "71836618da0985ea68d50c8a04c45df0b4261cc8",
+  "pr": 4867,
+  "folder": "GL2ModularityLiftingPartII",
+  "date": "2026-12-09",
+  "findings": 0,
+  "blocking": 0,
+  "corrections": 3,
+  "format_notes": 2,
+  "notes": "review of the change against main: 26 changed lines since a0d9a08. Folder unchanged since the previously reviewed head (accepted, no findings). Rechecked the rewritten routes of 5.2, 6.1, 6.5, the Needs/Dependencies lines of Layers 5-6 and the three rewritten supplier contracts against AutomorphyLiftingBeyondTaylorWiles 3.5/3.9, GlobalGaloisDeformations 5.13/5.14 (changed since) and LocalGaloisDeformationRings 2.34 at this head, and against CG18 at 7 locators; sampled targets 5.2 and 6.5 fall in the changed text and were verified, the other 13 are untouched. Automatic checks all passed; depcheck 0 problems; Suggested.lean elaborates with two sorry warnings only. Three small corrections (citations of 5.14/2.34/3.9 missing from Needs and Scope; addressee of the remaining defect-values clause; description bullet) and two format notes (extraction line locators).",
+  "text": "1b2361b4d855e2b4",
+  "carried": {
+   "from": "71836618da0985ea68d50c8a04c45df0b4261cc8",
+   "head": "88d24617421cb43ec05e175feb9f27d41a7fb367",
+   "findings": 3,
+   "lines": 28,
+   "folders": [
+    "GL2ModularityLiftingPartII"
+   ],
+   "corrections": true,
+   "onto": "a35967ff4319cdc34bda5d52ef90b7d6f7823b55"
+  }
+ }
+}
