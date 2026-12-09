@@ -1,0 +1,25 @@
+{
+ "review": {
+  "status": "accepted",
+  "reviewer": "independent-review-PRREVIEW-ArakelovGeometryAndAbelianHeights~16",
+  "head": "953bb295c214ba80876766f0b60217fa64553c30",
+  "pr": 4811,
+  "folder": "ArakelovGeometryAndAbelianHeights",
+  "date": "2026-12-09",
+  "findings": 0,
+  "blocking": 0,
+  "corrections": 0,
+  "format_notes": 4,
+  "notes": "incremental re-review of 2 changed lines since 27d4498: the new source sentence of §3.7 checked at its three Bost locators (text and scan; g ≥ 2 and symmetric L confirmed on p. 132, quotient metric on p. 149, Riemann metric pp. 117–118); title and description read against the head and agree for this folder; previous C02 repaired, C01 deferred (D01 stands), N01–N04 carried; of the seeded sample only §3.7 lies in the change; automatic checks passed, depcheck 0 problems, Suggested.lean elaborates with no output.",
+  "deferred": [
+   {
+    "id": "D01",
+    "severity": "",
+    "title": "C01: whichever of this pull request and #3027 merges second must make §3.7 cite §1.2a (ii) and (iv) of this README for the symmetric-power metrics and their base change, and point its `Sym²` Check the",
+    "where": "#3027's §1.2a, cited from §3.7 by whichever pull request merges second",
+    "raised": "PRREVIEW-ArakelovGeometryAndAbelianHeights~15"
+   }
+  ],
+  "text": "04e6ce92aade88f3"
+ }
+}
