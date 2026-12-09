@@ -1,0 +1,27 @@
+{
+ "review": {
+  "status": "accepted",
+  "reviewer": "independent-review-PRREVIEW-IgusaVarietiesAndTorsionConcentrationPartII~9",
+  "head": "0383a67b005b8dc4b87886e6c7721bb9cb621d31",
+  "pr": 4856,
+  "folder": "IgusaVarietiesAndTorsionConcentrationPartII",
+  "date": "2026-12-09",
+  "findings": 0,
+  "blocking": 0,
+  "corrections": 2,
+  "format_notes": 1,
+  "notes": "review of the change against main: 34 changed lines since 6efc72c. Folder identical to the head the previous review read. Checked: the 17 changed lines (gap auxiliary-character-finite-avoidance replaced by citations of EndoscopicTransferAndUnitaryTraceComparison 6.30; part (a) of gap unitary-torus-igusa-trace assigned to 6.30(a)) against 6.30, 6.3, 1.8 at this head and this roadmap's 8.1 and 11.9, with computed instances; README headings against the merge base (identical); 4 source locators (CS17, Shin11); seeded sample where it falls in changed text (11.4, 11.6); dependency check 0 problems; automatic checks all passed; Suggested.lean unchanged and elaborates with two sorry warnings only; description against the head. Previous remarks: C01 not repaired, C02 partly repaired, N01 untouched text; none blocking.",
+  "text": "f8bdc46a5eb026c6",
+  "carried": {
+   "from": "0383a67b005b8dc4b87886e6c7721bb9cb621d31",
+   "head": "f37c3123529671ec5c3e615baaf26ec9b3a1cb71",
+   "findings": 2,
+   "lines": 4,
+   "folders": [
+    "IgusaVarietiesAndTorsionConcentrationPartII"
+   ],
+   "corrections": true,
+   "onto": "3133ffd1e09b87701aeaaf248770ee91e8678716"
+  }
+ }
+}
