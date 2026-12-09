@@ -3314,7 +3314,7 @@
  },
  {
   "slug": "tame-place-fixed-exponent-descent",
-  "needs": "Extend fixed-exponent descent of §6.2 to x∤p for GLₙ and PGLₙ arithmetic groupoid level systems with fixed level and local system away from x: for each b≥1 construct the discrete smooth pullback colimit Mʲ_b=colim_t Hʲ(Z(xᵗ),O(ψ)⊗O/ϖᵇ), using principal x-levels cofinal inside each hyperspecial or line-parahoric U, and convergent first-quadrant spectral sequences Hⁱ_cts(U,Mʲ_b)⇒Hⁱ⁺ʲ(Z(U),O(ψ)⊗O/ϖᵇ), natural for the hyperspecial-to-parahoric comparison, coefficient maps, away-from-x Hecke operators and localization; prove the required regular-cover or groupoid descent comparisons retaining all arithmetic stabilizers rather than assuming faithful deck quotients.",
+  "needs": "For GLₙ and PGLₙ, extend the spectral sequences of §6.8 by (1) compatibility with the Hecke operator at x of line-parahoric level and with its factorial root projector, acting on E₂ through a smooth action of GLₙ(F_x), respectively PGLₙ(F_x), on Mʲ_b by conjugating levels and on the abutment as a Hecke operator; (2) naturality for the coefficient maps between different exponents b; (3) the same statements, with (1) and (2), for the quotients by the identity component K∞⁰ of the maximal compact subgroup at infinity, used in the Conventions, when the group at infinity is disconnected.",
   "supplier": "CompletedCohomologyPartII",
   "section": "6.2"
  }

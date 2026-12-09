@@ -1,0 +1,27 @@
+{
+ "review": {
+  "status": "accepted",
+  "reviewer": "independent-review-PRREVIEW-AutomorphyLiftingBeyondTaylorWiles~9",
+  "head": "bc160634f3006c47a3d6f38ea9e678773fee410f",
+  "pr": 4867,
+  "folder": "AutomorphyLiftingBeyondTaylorWiles",
+  "date": "2026-12-09",
+  "findings": 0,
+  "blocking": 0,
+  "corrections": 1,
+  "format_notes": 3,
+  "notes": "review of the change against main: 54 changed lines since a0d9a08. Checked the new section 3.9 against the proof of CG18 Lemma 9.6 (residual eigenvalues only; instances p=7 roots 2,4 and p=5 roots 2,3 computed), the two closed contracts against LocalGaloisDeformationRings 2.33 and ArithmeticGaloisRepresentations 7.14, the amended descent contract against CompletedCohomologyPartII 6.8, the remaining rank-n Taylor-Wiles gap against GlobalGaloisDeformations 5.13, and the consumer GL2ModularityLiftingPartII 5.2. Seeded sample checked where it falls in changed or affected text (1.6, 2.4, 3.5, 5.6): 11 locators correct. Record: 6 layers kept, one heading added, no Lean change. Dependency check 0 problems; automatic checks all pass; Suggested.lean elaborates with no messages and declares nothing. Previous review had no findings; its one small correction and three format notes stand unchanged.",
+  "text": "611c00ed2bf80938",
+  "carried": {
+   "from": "bc160634f3006c47a3d6f38ea9e678773fee410f",
+   "head": "37abc36986bcf77ac96a945ac7090b4056c01c4a",
+   "findings": 1,
+   "lines": 12,
+   "folders": [
+    "AutomorphyLiftingBeyondTaylorWiles"
+   ],
+   "corrections": true,
+   "onto": "426ab304cbb50daac9653b80167a9df8fbc84d94"
+  }
+ }
+}
