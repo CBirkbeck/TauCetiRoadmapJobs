@@ -1,0 +1,16 @@
+{
+ "review": {
+  "status": "accepted",
+  "reviewer": "independent-review-PRREVIEW-TypeTwoComputability~1",
+  "head": "ef40e3836c8e1e190a223dff7481d1d09595243b",
+  "pr": 5036,
+  "folder": "TypeTwoComputability",
+  "date": "2026-12-09",
+  "findings": 0,
+  "blocking": 0,
+  "corrections": 3,
+  "format_notes": 3,
+  "notes": "Full review. All 14 sampled targets (0.1-5.2) recomputed; Suggested.lean elaborated at the pins (five sorry warnings only), all 14 theorem signatures compared with the README via #check in a scratch copy, one-tactic probe of the five sorried targets (none closes). 11 Tau Ceti declarations and Nat.RecursiveIn opened at the pins; ComputabilityTheory 0.2 resolved on main; dependency check: 0 problems. The two source locators (Moschovakis Exercise 3D.21 p. 117; Soare III.1.9) could not be read legally and are listed as not verifiable. One automatic check set aside as a false positive (names of the related repository's declarations). Related repository checked at commit 8e75bb7.",
+  "text": "f77f9a3ea2e9fb94"
+ }
+}
