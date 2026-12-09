@@ -31,3 +31,40 @@ licence_class = "author-page"
 status = "certified"
 accessed = "2026-12-08"
 cited_for = ["2.2"]
+
+[[source]]
+id = "KO"
+authors = "Alexander Kirillov, Viktor Ostrik"
+title = "On q-analog of McKay correspondence and ADE classification of sl^(2) conformal field theories"
+year = 2001
+arxiv = "math/0101219v3"
+locator_scheme = "theorem"
+locator = "Theorem 1.10"
+url = "https://arxiv.org/abs/math/0101219v3"
+fetched_from = "https://arxiv.org/pdf/math/0101219v3"
+fetched_at = "2026-12-09T00:25:15Z"
+sha256 = "a7b92a227b31e94802b65254ea33b5aca5bc74b32091619a65cf20bb616d7f5b"
+licence_class = "open-repository"
+status = "certified"
+accessed = "2026-12-09"
+version_note = "arXiv v3"
+cited_for = ["0.3"]
+
+[[source]]
+id = "HKL"
+authors = "Yi-Zhi Huang, Alexander Kirillov, James Lepowsky"
+title = "Braided tensor categories and extensions of vertex operator algebras"
+year = 2014
+doi = "10.1007/s00220-015-2292-1"
+arxiv = "1406.3420v1"
+locator_scheme = "theorem"
+locator = "Theorem 3.2"
+url = "https://arxiv.org/abs/1406.3420v1"
+fetched_from = "https://arxiv.org/pdf/1406.3420v1"
+fetched_at = "2026-12-09T00:25:20Z"
+sha256 = "a820ea3b268209f32b11a2be917d1a1da9fda1b26a79626156e2b13016bb2645"
+licence_class = "open-repository"
+status = "certified"
+accessed = "2026-12-09"
+version_note = "arXiv v1"
+cited_for = ["Layer 4"]
