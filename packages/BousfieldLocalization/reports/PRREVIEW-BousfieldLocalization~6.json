@@ -1,0 +1,16 @@
+{
+ "review": {
+  "status": "accepted",
+  "reviewer": "independent-review-PRREVIEW-BousfieldLocalization~6",
+  "head": "af0847247214bfd975e826082882d103d6a3975e",
+  "pr": 4667,
+  "folder": "ModelCategoryTheory/BousfieldLocalization",
+  "date": "2026-12-09",
+  "findings": 0,
+  "blocking": 0,
+  "corrections": 5,
+  "format_notes": 2,
+  "notes": "incremental re-review of 8 changed lines since 4aec5e7. Checked: the repointing of the gluing lemma in the Needs line of 1.1.5 and in the supplier contract from Part ModelCategories 3.2.5 to 3.3.5, against that roadmap in the stacked branch and at the head of its pull request, with a computed instance (attaching a 1-simplex along a non-injective map: only one leg is a cofibration, so 3.3.5 is the form needed) and the hypotheses of 3.3.5 and 3.2.6; the pull request's title and description against the head; the pins of this head (Tau Ceti now f98bd9c, which declares SSet.IsWeakHomotopyEquivalence: the README, docstring and description still say it is absent at 2fd255d, small corrections C04 and C05). Previous corrections C01-C03 and notes carried. Dependency check: 0 problems. Suggested.lean elaborates with sorry the only warning. Automatic checks: only the note on the header's imports (format note N01).",
+  "text": "d3116cbc826092ff"
+ }
+}
