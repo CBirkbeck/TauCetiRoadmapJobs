@@ -1,0 +1,27 @@
+{
+ "review": {
+  "status": "accepted",
+  "reviewer": "independent-review-PRREVIEW-CompletedCohomologyPartII~11",
+  "head": "71836618da0985ea68d50c8a04c45df0b4261cc8",
+  "pr": 4867,
+  "folder": "CompletedCohomologyPartII",
+  "date": "2026-12-09",
+  "findings": 0,
+  "blocking": 0,
+  "corrections": 3,
+  "format_notes": 2,
+  "notes": "review of the change against main: 22 changed lines since a0d9a08. Folder identical to the head the previous review read; its remarks C01-C03, N01, N02 are not repaired and are repeated (none blocking). Checked section 6.8 (statements 1-3, route, both Checks, recomputed for G_m over Q at p=2 and p=3) against ALS.0.4, ALS.1.5, ALS.6.1-6.2 and ProfiniteCohomology 1.4, 10.1-10.2 on main and three Tau Ceti declarations at the pin; the Dependencies sentence and the consumers entry against AutomorphyLiftingBeyondTaylorWiles at this head. Of the seeded sample only 6.8 and 6.2 fall in changed or affected text; the rest was not re-read. Automatic checks all passed; depcheck 0 problems; Suggested.lean elaborates with sorry the only warning. One licence question (E11, unchanged) for the humans.",
+  "text": "9cad7dd5d215e48e",
+  "carried": {
+   "from": "71836618da0985ea68d50c8a04c45df0b4261cc8",
+   "head": "5164e8e4d9d23e760b30ead139d0e5a26780f1fd",
+   "findings": 3,
+   "lines": 10,
+   "folders": [
+    "CompletedCohomologyPartII"
+   ],
+   "corrections": true,
+   "onto": "7bc1b65be2574c4047f62d1eed2cfcb2f0b0aca7"
+  }
+ }
+}
