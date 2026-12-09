@@ -1,0 +1,16 @@
+{
+ "review": {
+  "status": "accepted",
+  "reviewer": "independent-review-PRREVIEW-CompletedCohomologyPartII~10",
+  "head": "bc160634f3006c47a3d6f38ea9e678773fee410f",
+  "pr": 4867,
+  "folder": "CompletedCohomologyPartII",
+  "date": "2026-12-09",
+  "findings": 0,
+  "blocking": 0,
+  "corrections": 3,
+  "format_notes": 2,
+  "notes": "review of the change against main: 22 changed lines since a0d9a08. Checked the new section 6.8 (statements (1)-(3), the route, both Checks recomputed on G_m over Q and on GL_2 pro-l levels), its Layer 6 Dependencies sentence and its Downstream consumers entry against ALS sections ALS.1.5 and ALS.6.1-ALS.6.2 and ProfiniteCohomology sections 1.4 and 10.1-10.2 on main, and against the AutomorphyLiftingBeyondTaylorWiles contract at this head. Sample: 6.8 is the only sampled target in changed text and has no source locator, so its supplier sections were checked instead. Previous review: C01 and C02 repaired; N01 not repaired, now raised as an untouched-text format note. Automatic checks rerun: only outside-folder hits, all of them this pull request's own folders (false positive). Dependency check: 0 problems. Suggested.lean is unchanged and elaborates with one sorry warning. Three small corrections (standing hypothesis of a fixed tame level, ProfiniteCohomology contract, one description sentence) and two format notes, none blocking.",
+  "text": "032ed3b05bc54fd2"
+ }
+}
