@@ -1,0 +1,16 @@
+{
+ "review": {
+  "status": "accepted",
+  "reviewer": "independent-review-PRREVIEW-IntegralIwasawaTheory~22",
+  "head": "7de5ab8bdd295638fce48d839fc92d98c9ee649f",
+  "pr": 4800,
+  "folder": "IntegralIwasawaTheory",
+  "date": "2026-12-09",
+  "findings": 0,
+  "blocking": 0,
+  "corrections": 2,
+  "format_notes": 0,
+  "notes": "incremental re-review of 54 changed lines since 651443e. Checked: all eight previous remarks (R01, C01-C04, N01-N03) repaired; LocallyCompactAbelianGroups §§1.1, 1.4-1.7, 3.2 and SelmerIwasawaCohomology §3.0 read on main; new locators read at their places (Sharifi Thm 1.5.7, Cor 1.5.8, Prop 3.1.13; Kiehlmann Cor 1.2; Rubin Def II.1.1(ii)); of the seeded sample only §0.4 lies in a changed passage; changed statements recomputed on degenerate instances; dependency check 0 problems; Suggested.lean elaborates with sorry as the only warning (20), no set_option; the four reported sorry-in-definition hits are proofs of propositions (false positives); no change outside the pull request's three folders; description checked against the head (one conflict with #3027 in the References unstated: C02).",
+  "text": "fbae5d7bfc8ddaed"
+ }
+}
