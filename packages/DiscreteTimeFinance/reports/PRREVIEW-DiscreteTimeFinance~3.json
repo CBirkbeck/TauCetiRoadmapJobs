@@ -1,0 +1,16 @@
+{
+ "review": {
+  "status": "accepted",
+  "reviewer": "independent-review-PRREVIEW-DiscreteTimeFinance~3",
+  "head": "5fadbd5552bb35bbcc25ef4e796ea33713a91223",
+  "pr": 2876,
+  "folder": "DiscreteTimeFinance",
+  "date": "2026-12-09",
+  "findings": 0,
+  "blocking": 0,
+  "corrections": 0,
+  "format_notes": 0,
+  "notes": "incremental re-review of 19 changed lines since f9a8470 (README only; no Lean statement changed). The previous report had no finding, correction or note. Recomputed the four changed passages: the Summary sentence that the supremum over equivalent martingale measures is attained exactly when the claim is attainable (trinomial call: supremum 1/2 not attained; attainable claim: single mean), the 3.3 Check on the tree with S0 = 1, a = -1, b = 1/2, T = 2 (masses 4/9, 2/9, s/3, (1-s)/3; indicator of (down, up) not attainable, means (0, 1/3)), the 2.2 Check (that tree is not complete; complete under the hypotheses of 4.3) and the Layer 3 Examples line. The seeded sample falls in the changed passages only at 2.2 and 3.3 Checks, which cite no source. Automatic checks all passed; dependency check 0 problems, no UPWARD or CYCLE; elaboration with sorry the only warning (13 theorems). Pull request title and description agree with the head; nothing changed outside the folder. Cuchiero's and Grasselli's notes remain unreadable legally (Not verifiable; flagged to the human reviewers with the scope question).",
+  "text": "e5e8d5e0d2c99861"
+ }
+}
