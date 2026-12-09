@@ -1,0 +1,16 @@
+{
+ "review": {
+  "status": "accepted",
+  "reviewer": "independent-review-PRREVIEW-LevelOneAutomorphicFormsForClassicalGroups~9",
+  "head": "34bb5531cb1502d46705b18cece37aa9a588dbbf",
+  "pr": 4856,
+  "folder": "LevelOneAutomorphicFormsForClassicalGroups",
+  "date": "2026-12-09",
+  "findings": 0,
+  "blocking": 0,
+  "corrections": 2,
+  "format_notes": 1,
+  "notes": "review of the change against main: 19 changed lines since 6efc72c. Checked the replacement of gap:sp2g-lowest-weight-modules by citations of AutomorphicFormsOnReductiveGroups §6.9 (added by this pull request) in §3.4, its Needs line, the Layer 3 dependencies, the scope and the supplier contract, against §6.9 and CT20 §5.2 and footnote 15. Computed the Enright-Howe-Wallach criterion, the infinitesimal character and the discrete-series identification on instances for g = 1 to 4. None of the fifteen seeded targets lies in the changed passages. Automatic checks all passed; depcheck 0 problems; Suggested.lean elaborates with sorry the only warning and is unchanged. The previous review's two remarks on untouched text are carried as untouched-text remarks. Accepted conditional on the eight declared gaps.",
+  "text": "98e3234846f669b5"
+ }
+}
