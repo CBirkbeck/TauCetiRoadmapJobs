@@ -1,0 +1,27 @@
+{
+ "review": {
+  "status": "accepted",
+  "reviewer": "independent-review-PRREVIEW-CongruenceSpectralGap~10",
+  "head": "70e094aab616cc2b3f32cc1d354b37cd2f5de5f8",
+  "pr": 4856,
+  "folder": "CongruenceSpectralGap",
+  "date": "2026-12-09",
+  "findings": 0,
+  "blocking": 0,
+  "corrections": 3,
+  "format_notes": 2,
+  "notes": "review of the change against main: 32 changed lines since 6efc72c. The folder is identical to the previously reviewed head 34bb553; the five cited supplier sections (AutomorphicFormsOnReductiveGroups 4.7; AutomorphicLFunctionsAndLocalFactors AL.3.3.9, AL.3.3.10, AL.3.6.4, AL.3.9.7) were read again in full at this head, two of them having changed, and still state what the README attributes to them. Adversarial table of 13 rows with computed values. Seeded sample: only 2.1 lies in the change; its sources rs96 and lrs95 are uncertified and listed as not verifiable. Dependency check 0 problems; automatic checks all 0 except the outside-folder count (36, the pull request's own folders, set aside); Suggested.lean elaborates with three sorry warnings only. Three small corrections and two format notes carried over, none blocking.",
+  "text": "20f09ac74180cbd3",
+  "carried": {
+   "from": "70e094aab616cc2b3f32cc1d354b37cd2f5de5f8",
+   "head": "90b719cafb659ccb2acf08d91d927724e15c4036",
+   "findings": 3,
+   "lines": 10,
+   "folders": [
+    "CongruenceSpectralGap"
+   ],
+   "corrections": true,
+   "onto": "08718bda41d6e958720fb645fc998dfd3c28f2fc"
+  }
+ }
+}
