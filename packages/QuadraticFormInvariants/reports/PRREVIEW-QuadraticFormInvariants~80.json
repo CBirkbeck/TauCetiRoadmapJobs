@@ -1,0 +1,27 @@
+{
+ "review": {
+  "status": "accepted",
+  "reviewer": "independent-review-PRREVIEW-QuadraticFormInvariants~80",
+  "head": "a1addea0416944c496ea37a50b870d01fa88b325",
+  "pr": 4811,
+  "folder": "QuadraticFormInvariants",
+  "date": "2026-12-09",
+  "findings": 0,
+  "blocking": 0,
+  "corrections": 2,
+  "format_notes": 2,
+  "notes": "incremental re-review of 38 changed lines since ac43bb3. Checked: previous C01 and C02 repaired, N01 and N02 unchanged and restated; the two repaired paragraphs against the pinned Tau Ceti (no declaration proves Layer 9's exact sequence); the five renamed file paths and the renamed declaration cliffordInvariant_formClass_eq_mk opened at the pin; every full file path in the README exists at the pins; Suggested.lean elaborates with no output after dropping import Mathlib; automatic checks all passed; dependency check 0 problems; trial merge with #1411 shows a conflict the description does not name (C01); three stale library pointers in unchanged text (C02). Seeded sample lies in untouched text except the Clifford invariant's renamed pointer, which was checked. Lam VII Theorem 3.5 not readable (uncertified).",
+  "text": "2a7b0e5a05ed1ad1",
+  "carried": {
+   "from": "a1addea0416944c496ea37a50b870d01fa88b325",
+   "head": "f5cb9f95000f5524f52b784d235c7853b8b4204d",
+   "findings": 2,
+   "lines": 24,
+   "folders": [
+    "QuadraticFormInvariants"
+   ],
+   "corrections": true,
+   "onto": "b7977b8afe2a4ca716a14313aa2d96282c44da19"
+  }
+ }
+}
