@@ -1,0 +1,16 @@
+{
+ "review": {
+  "status": "accepted",
+  "reviewer": "independent-review-PRREVIEW-BorelRegulators~7",
+  "head": "bc160634f3006c47a3d6f38ea9e678773fee410f",
+  "pr": 4867,
+  "folder": "BorelRegulators",
+  "date": "2026-12-09",
+  "findings": 0,
+  "blocking": 0,
+  "corrections": 0,
+  "format_notes": 3,
+  "notes": "review of the change against main: 8 changed lines since a0d9a08. The citation of ArithmeticGaloisDuality §R02.4.7 that replaces gap:cyclic-local-degrees was checked clause by clause against that section at this head (all eight clauses present) and against poonen2017 Theorem 1.5.36(iii), p.26. Instances computed: Q(zeta_32)+ and the fixed field of {1,15}, odd a, a=1, and the Hamilton quaternions through the §3.1 route. The seeded sample falls in the changed text only at §3.1, which was checked. The merge-base README and the head both have 6 layers, none removed or retitled. Dependency check: 0 problems. Automatic checks: all pass. Suggested.lean (unchanged) elaborates with four sorry warnings only. Outside the folder: only the pull request's own roadmap folders. Three format notes (one on untouched text) and one manifest question for the human reviewers (borel1980 missing from sources.toml).",
+  "text": "032ed3b05bc54fd2"
+ }
+}
