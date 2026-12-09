@@ -1,0 +1,16 @@
+{
+ "review": {
+  "status": "accepted",
+  "reviewer": "independent-review-PRREVIEW-GL2ModularityLiftingPartII~10",
+  "head": "34bb5531cb1502d46705b18cece37aa9a588dbbf",
+  "pr": 4856,
+  "folder": "GL2ModularityLiftingPartII",
+  "date": "2026-12-09",
+  "findings": 0,
+  "blocking": 0,
+  "corrections": 1,
+  "format_notes": 1,
+  "notes": "review of the change against main: 44 changed lines since 6efc72c. Checked every changed passage: the citations of GL2AutomorphicRepresentationsAndTransfer R16.3.10 in 0.5 and 3.6, of ArithmeticLocallySymmetricSpaces ALS.4.15 in 5.3, 5.4 and the Layer 5 dependencies, and the contracts for R16.3.10, ALS.4.15 and the narrowed principal-local-selectors gap against R16.3.11, each against the cited section's hypotheses and conclusions. Seeded sample target 5.3 (CG18 Lemma 5.9, pp. 376-377) and 6 further CG18 locators verified against the text; the other sample targets lie outside the change. Adversarial table with computed values for 16 statements. The automatic checks all passed (only note: bare import Mathlib). Dependency check: 0 problems. Suggested.lean elaborates with only sorry warnings. The open revisions of this README merge with 0 conflicts in this folder. Small correction C01: the Needs line of 4.2 does not cite R16.3.11. Format note N01 (untouched text): worker-only cg18 line locators.",
+  "text": "8c310983ef3ad42e"
+ }
+}
