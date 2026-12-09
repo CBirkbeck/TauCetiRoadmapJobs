@@ -1,0 +1,16 @@
+{
+ "review": {
+  "status": "accepted",
+  "reviewer": "independent-review-PRREVIEW-MotivesAndAlgebraicCycles~12",
+  "head": "64fcdc7ddc9983befd3741d5392c7d4c75e9153e",
+  "pr": 4615,
+  "folder": "MotivesAndAlgebraicCycles",
+  "date": "2026-12-09",
+  "findings": 0,
+  "blocking": 0,
+  "corrections": 1,
+  "format_notes": 1,
+  "notes": "incremental re-review of 81 changed lines since c0e58fc. Checked: the previous report's six small corrections and two format notes (all repaired; it had no finding); the changed passages of §§0.5a, 2.6, 7.1a, the Dependencies of Layers 0 and 2, the consumer and scope sentences, the supplier paragraph and the References, with computed instances (semi-purity via Bloch–Ogus duality and dimension bound, the restriction isomorphism, cl_B on P1 and on P1 ⊔ P2, connected smooth pieces); 6 Bloch–Ogus locators read in the Numdam text; 7 supplier section ids resolved on main; the description against the head (one small correction). No seeded sample target lies in a changed passage. Automatic checks all passed; dependency check 0 problems; Suggested.lean elaborates with four sorry warnings only. Not read: Totaro's PCMI notes and the cited Lean repository (hosts in no licence class), left to the human reviewers.",
+  "text": "c4f2f3f39eb43e5e"
+ }
+}
