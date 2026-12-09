@@ -241,3 +241,39 @@ licence_class = "open-repository"
 status = "certified"
 accessed = "2026-11-24"
 cited_for = ["AL.3.3.8a"]
+
+[[source]]
+id = "LuoRudnickSarnak1995"
+authors = "Wenzhi Luo, Zeév Rudnick, Peter Sarnak"
+title = "On Selberg's eigenvalue conjecture"
+year = 1995
+doi = "10.1007/BF01895672"
+locator_scheme = "theorem"
+locator = "Lemma 2.1, pp.392–394"
+url = "https://gdz.sub.uni-goettingen.de/download/pdf/PPN359089402_0005/LOG_0020.pdf"
+fetched_from = "https://gdz.sub.uni-goettingen.de/download/pdf/PPN359089402_0005/LOG_0020.pdf"
+fetched_at = "2026-12-09T04:35:49Z"
+sha256 = "43aa4f5e6fbdabe18ebd6d60f3563b60b3d4346afddc77d90c815fd5d99f1098"
+licence_class = "open-repository"
+status = "certified"
+accessed = "2026-12-09"
+version_note = "GDZ scan of the published article, Geometric and Functional Analysis 5 (1995), 387–401"
+cited_for = ["AL.3.3.10"]
+
+[[source]]
+id = "Leslie2019"
+authors = "Spencer Leslie"
+title = "The endoscopic fundamental lemma for unitary Friedberg-Jacquet periods"
+year = 2019
+arxiv = "1911.07907v3"
+locator_scheme = "section"
+locator = "§1.5.4, pp.11–12; §8.2, (8.3); Proposition 8.3 and Corollary 8.4"
+url = "https://arxiv.org/abs/1911.07907v3"
+fetched_from = "https://arxiv.org/pdf/1911.07907v3"
+fetched_at = "2026-12-09T04:36:49Z"
+sha256 = "167574c84c7a7e9bed4be72ca08be2769dd1442741fe7ffa6d1024627b682b76"
+licence_class = "open-repository"
+status = "certified"
+accessed = "2026-12-09"
+version_note = "arXiv v3"
+cited_for = ["AL.3.8.1", "AL.3.8.2", "AL.3.8.3"]
