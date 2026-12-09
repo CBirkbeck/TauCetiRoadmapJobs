@@ -1,0 +1,16 @@
+{
+ "review": {
+  "status": "accepted",
+  "reviewer": "independent-review-PRREVIEW-SlopesOfHermitianVectorBundles~17",
+  "head": "2defaf556329c6bbc3c68805b155f28684906f32",
+  "pr": 4811,
+  "folder": "RiemannHypothesisForDirichletLFunctions/SlopesOfHermitianVectorBundles",
+  "date": "2026-12-09",
+  "findings": 0,
+  "blocking": 0,
+  "corrections": 2,
+  "format_notes": 0,
+  "notes": "review of the change against main: 4 changed lines since 7d85c93. Checked the two rewritten sentences (overview, Downstream consumers) against 2.1, 2.2, 2.4 (a), 1.3, 3.5 and 4.5 (b2) with computed instances, against FaltingsFinitenessAndIsogenyTheoremsPartII at this head (cites 1.3, 1.7, 2.1, 2.2, 2.4, 3.5; keeps gap:hermitian-symmetric-power-slope to ArakelovGeometryAndAbelianHeights), and against #3027's head of this README and of ArakelovGeometryAndAbelianHeights. Seeded sample where it falls in the change: 2.1 and 3.5 locators verified (Bost 2001 pp. 195-196, Bost 1996 Prop. A.2 pp. 148-149, Gaudron 2008 Def. 5.4 p. 64, Rem. 5.5 p. 65), plus 4.5 (Bost 1996 Prop. A.4 p. 149, Bost 2001 (4.6) p. 196, Gaudron 2008 Thm 7.1 p. 82, Gaudron-Remond 2014 6.8 p. 22). Automatic checks: worker run passed; rerun flagged only the 45 files in the pull request's other roadmap folders (false positive). Dependency check 0 problems; Suggested.lean unchanged and elaborates with no output. Two small corrections, both to the description: the description says FaltingsFinitenessAndIsogenyTheoremsPartII takes 1.3a and 4.5 and closes five gaps, but the head shows four; the conflict with #3027 over the same two paragraphs, which name a different owner there, is not stated.",
+  "text": "e7087c47224b0a16"
+ }
+}
