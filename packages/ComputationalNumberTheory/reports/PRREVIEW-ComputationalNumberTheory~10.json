@@ -1,0 +1,16 @@
+{
+ "review": {
+  "status": "accepted",
+  "reviewer": "independent-review-PRREVIEW-ComputationalNumberTheory~10",
+  "head": "efa4dcac9b7996bf4a573256553de17f9e4b4714",
+  "pr": 4811,
+  "folder": "ComputationalNumberTheory",
+  "date": "2026-12-09",
+  "findings": 0,
+  "blocking": 0,
+  "corrections": 1,
+  "format_notes": 0,
+  "notes": "review of the change against main: 2 changed lines since 7d85c93. The change deletes the gap:local-two-quotient header above the HeightsRationalPointsAndObstructions contract; §1.17 on main states the p-adic and real doubling indices (recomputed: 8, 4, 16 at Q_2, Q_3, unramified quadratic; 2^k over R) and agrees with the §3.19 size hypotheses. Record unchanged (6 layers, no item or Lean declaration removed). Seeded sample: 1.10, 1.15, 1.16, 3.10 checked against Shoup, Thery, BCG; the rest lie in untouched unaffected text. Automatic checks all passed; depcheck 0 problems; Suggested.lean elaborates with 27 sorry warnings only. One small correction in untouched text (scope entry says 'a local field').",
+  "text": "bf8ca8f7eeaa8584"
+ }
+}
