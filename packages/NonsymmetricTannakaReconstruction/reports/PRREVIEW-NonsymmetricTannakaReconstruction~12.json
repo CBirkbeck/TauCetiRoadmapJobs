@@ -1,0 +1,24 @@
+{
+ "review": {
+  "status": "accepted",
+  "reviewer": "independent-review-PRREVIEW-NonsymmetricTannakaReconstruction~12",
+  "head": "90b3692a73b1a9873ec1d9ece45f03778d72d7e1",
+  "pr": 3786,
+  "folder": "NonsymmetricTannakaReconstruction",
+  "date": "2026-12-09",
+  "findings": 0,
+  "blocking": 0,
+  "corrections": 1,
+  "format_notes": 1,
+  "notes": "incremental re-review of 104 changed lines since 3024bbf. Checked: R01 and R02 of the previous review repaired (surjectivity criterion cited from Tau Ceti and removed from Suggested.lean; section 0.1 cites the library's linear and monoidal-linear instances, keeping linearity of corestriction, which instance search at the pin does not find); the cited instances and the library theorem opened and found by instance search at the pin; EGNO Exercise 1.9.6, Definitions 1.8.18 and 1.8.3 read at their locators; seeded sample covered where it falls in the change (0.1, 6.1); Suggested.lean elaborates with sorry the only warning (12 theorems, one structure); dependency check 0 problems; automatic checks all passed; nothing changed outside the folder. One small correction (the description calls TemperleyLieb an open pull request though it is on main) and one format note (five works cited without a locator).",
+  "text": "cb19832d389e3b15",
+  "carried": {
+   "from": "90b3692a73b1a9873ec1d9ece45f03778d72d7e1",
+   "head": "90b3692a73b1a9873ec1d9ece45f03778d72d7e1",
+   "findings": 1,
+   "lines": 0,
+   "folders": [],
+   "corrections": true
+  }
+ }
+}
