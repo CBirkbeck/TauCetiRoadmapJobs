@@ -1,0 +1,27 @@
+{
+ "review": {
+  "status": "accepted",
+  "reviewer": "independent-review-PRREVIEW-AutomorphicSpectralTheoryPartII~10",
+  "head": "70e094aab616cc2b3f32cc1d354b37cd2f5de5f8",
+  "pr": 4856,
+  "folder": "AutomorphicSpectralTheoryPartII",
+  "date": "2026-12-09",
+  "findings": 0,
+  "blocking": 0,
+  "corrections": 2,
+  "format_notes": 2,
+  "notes": "review of the change against main: 64 changed lines since 6efc72c. Checked: the folder is unchanged since the previous review, the supplier AutomorphicFormsOnReductiveGroups changed (only 2.11 among the cited sections' neighbours); the five closed contracts re-read against AutomorphicFormsOnReductiveGroups 2.10, 2.12, 2.13, 2.14 and AdelicAlgebraicGroups 4.15 at this head (signs, lattices, hypotheses, the interface with affine_lattice_interpolation); the four kept AdelicAlgebraicGroups contracts against 3.1 and 3.9 (GL2(R) conjugate of O(2) computed); the seeded sample where it falls in changed or affected text (0.4, 1.5) plus the locators of 1.4, 1.6, 3.1, 4.6-4.8 against BPLZZ Lemmas 2.19, 2.22, 2.25, Prop. 2.24, Lemmas 3.12-3.14 and BPCZ Prop. 2.8.4.1; the previous review's remarks (C01 partly repaired, carried as C02; N01, N02 carried as untouched-text notes; its question on 3.1 is now small correction C01: the Petersson-norm seminorm bound of the 3.1 route is not what 2.14 states); overlaps with #4628 and #4629; the pull request's text. Automatic checks all passed; dependency check 0 problems; elaboration: three sorry warnings only; Lean file unchanged since the merge base. Nothing for the human reviewers.",
+  "text": "07e2793f31aaff32",
+  "carried": {
+   "from": "70e094aab616cc2b3f32cc1d354b37cd2f5de5f8",
+   "head": "b9b5446c1f62b12c50d78bbf11124b7ebb0443ae",
+   "findings": 2,
+   "lines": 6,
+   "folders": [
+    "AutomorphicSpectralTheoryPartII"
+   ],
+   "corrections": true,
+   "onto": "0bcebc6d247eb967ae576cb530b312d564a556ac"
+  }
+ }
+}
