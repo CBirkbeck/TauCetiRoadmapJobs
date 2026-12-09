@@ -1,0 +1,16 @@
+{
+ "review": {
+  "status": "needs_changes",
+  "reviewer": "independent-review-PRREVIEW-TensorGroupActionsAndEquivariantization~7",
+  "head": "b7b62108a55caf2e82140800afd95d4c3055a91d",
+  "pr": 4751,
+  "folder": "TensorGroupActionsAndEquivariantization",
+  "date": "2026-12-09",
+  "findings": 1,
+  "blocking": 1,
+  "corrections": 3,
+  "format_notes": 2,
+  "notes": "incremental re-review of 124 changed lines since f4346a3. Checked: the new sections 0.3, 0.4, Layer 4, the braided addition to 1.1, the two new worked examples and the module docstring; 11 locators of the two new sources (Kirillov-Ostrik, Huang-Kirillov-Lepowsky) read at the text; the seeded targets 0.3 and 0.4; supplier citations resolved at the open heads; dependency check 0 problems; automatic checks all passed; Suggested.lean elaborates with no message; the pull request text read against the head. One P2 finding: Layer 4 is stated for a module category that need not be fusion, while 0.3 builds local modules only for a fusion category.",
+  "text": "5992612f99301222"
+ }
+}
