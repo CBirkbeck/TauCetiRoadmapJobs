@@ -1,0 +1,16 @@
+{
+ "review": {
+  "status": "accepted",
+  "reviewer": "independent-review-PRREVIEW-RiskMeasures~2",
+  "head": "00eda43abbd97275b6b82e7e5f9d3b63425c15d6",
+  "pr": 2895,
+  "folder": "RiskMeasures",
+  "date": "2026-12-09",
+  "findings": 0,
+  "blocking": 0,
+  "corrections": 0,
+  "format_notes": 1,
+  "notes": "Full re-review. The previous review's three small corrections and its format note are repaired. All twelve sampled sections checked against the four sources (37 locators, Rockafellar-Uryasev now read from the first author's page); 29 library declarations checked at the pins; 9 cross-roadmap citations resolved; Checks recomputed exactly (4.1 on 2970 cases, the zero-penalty set of 5.1 on 990 cases); Suggested.lean elaborates with 12 sorry warnings only and no theorem closes with one tactic; dependency check 0 problems; automatic checks all passed. One format note (no locator in Layer 5).",
+  "text": "e85c4991e066d12e"
+ }
+}
