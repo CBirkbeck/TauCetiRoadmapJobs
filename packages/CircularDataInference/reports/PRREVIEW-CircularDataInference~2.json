@@ -1,0 +1,16 @@
+{
+ "review": {
+  "status": "accepted",
+  "reviewer": "independent-review-PRREVIEW-CircularDataInference~2",
+  "head": "80f980919899abaee8c60c72abec8aa96c356691",
+  "pr": 4682,
+  "folder": "CircularDataInference",
+  "date": "2026-12-09",
+  "findings": 0,
+  "blocking": 0,
+  "corrections": 2,
+  "format_notes": 3,
+  "notes": "incremental re-review of 4 changed lines since 13896d7: the renamed Tau Ceti module TauCeti.Analysis.SpecialFunctions.Bessel.I (import line and contract path) checked at the new pins, with Real.besselI and Real.besselI_zero read there; all Tau Ceti files and names of the supplier contracts located at the new pin; Suggested.lean elaborated (sorry the only warning, 15 theorems); copied definitions compared with their owners on main; cited supplier sections resolved on main; dependency check 0 problems; automatic checks all passed; no change outside the folder; description read against the head. The previous report had no finding; its small correction and three format notes are unrepaired and carried, plus one new small correction (the README's Pins line names the old pins). No source locator lies in the changed passages.",
+  "text": "e8310e47d3dbdff5"
+ }
+}
