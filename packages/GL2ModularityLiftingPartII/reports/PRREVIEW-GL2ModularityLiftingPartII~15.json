@@ -1,0 +1,26 @@
+{
+ "review": {
+  "status": "accepted",
+  "reviewer": "independent-review-PRREVIEW-GL2ModularityLiftingPartII~15",
+  "head": "cb1d41fdbc299ac5755a348d41debc0734b169a9",
+  "pr": 4856,
+  "folder": "GL2ModularityLiftingPartII",
+  "date": "2026-12-09",
+  "findings": 0,
+  "blocking": 0,
+  "corrections": 1,
+  "format_notes": 2,
+  "notes": "incremental re-review of 42 changed lines since 1d53fcf: all come from merging main (citations of GlobalGaloisDeformations 5.13-5.14, AutomorphyLiftingBeyondTaylorWiles 3.9, LocalGaloisDeformationRings 2.34 in place of three closed gaps; gap:defect-one-presentations moved to LocalGaloisDeformationRings) and four lines keeping both sides' edits. Each cited section read on main and compared with the README's contract sentences; generator counts recomputed (q-1 over Q and imaginary quadratic F); seeded sample targets 5.2 and 6.5 checked against CG18 Lemma 5.8, Props 5.1-5.2, Theorem 5.11 with printed pages; CG18 Def 3.1 read against the remaining rational-minimal-conditions contract (C01). Previous C01 repaired, N01 carried. Automatic checks all passed; depcheck 0 problems; Suggested.lean elaborates with two sorry warnings only; trial merge with main clean; PR text agrees with the head.",
+  "text": "6ab3300ebe32c841",
+  "carried": {
+   "from": "cb1d41fdbc299ac5755a348d41debc0734b169a9",
+   "head": "87ada76a1f2893e1bce45a42adcc98e1e2b3f1df",
+   "findings": 1,
+   "lines": 2,
+   "folders": [
+    "GL2ModularityLiftingPartII"
+   ],
+   "corrections": true
+  }
+ }
+}
