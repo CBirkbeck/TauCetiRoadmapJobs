@@ -1,0 +1,16 @@
+{
+ "review": {
+  "status": "accepted",
+  "reviewer": "independent-review-PRREVIEW-JackIntegralTransforms~6",
+  "head": "b8f6902b82378b97064e8d5ee4b1dce7790cf44f",
+  "pr": 4816,
+  "folder": "JackIntegralTransforms",
+  "date": "2026-12-09",
+  "findings": 0,
+  "blocking": 0,
+  "corrections": 0,
+  "format_notes": 0,
+  "notes": "incremental re-review of 6 changed lines since 21f9340: the previous small correction C01 (two pointers left by the move of the general-z transform to 1.2a) is repaired; both changed sentences read against 1.2, 1.2a, the Needs lines and the sources (Roesler 2020 Lemma 3.3, Lemma 5.1, Theorem 5.2; Brennecken-Roesler Theorems 3.3, 3.5); n=1 values recomputed for 1.2a and 2.2; seeded sample checked where it falls in the diff (1.2a, 2.2); automatic checks all passed; dependency check 0 problems; Suggested.lean unchanged and elaborates with three sorry warnings only; pull request text agrees with the head; no file changed outside the folder.",
+  "text": "a6ad3b16e0ca75e0"
+ }
+}
