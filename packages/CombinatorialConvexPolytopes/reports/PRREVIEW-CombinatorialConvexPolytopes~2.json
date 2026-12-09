@@ -1,0 +1,16 @@
+{
+ "review": {
+  "status": "accepted",
+  "reviewer": "independent-review-PRREVIEW-CombinatorialConvexPolytopes~2",
+  "head": "4eecc1cd079542784ef724a5d0da0d9e605711a4",
+  "pr": 4859,
+  "folder": "CombinatorialConvexPolytopes",
+  "date": "2026-12-09",
+  "findings": 0,
+  "blocking": 0,
+  "corrections": 1,
+  "format_notes": 2,
+  "notes": "incremental re-review of 78 changed lines since e4e47fd: all seven previous remarks (R01, C01-C03, N01-N03) verified repaired at this head; the changed Conventions, Scope, Dependencies, supplier-contract and docstring passages read in full; six cross-roadmap citations resolved (EulerianPosetsAndCdIndex, RandomTessellations and IntegralGeometryOfConvexBodies on main, OrderAndChainPolytopes at its open head); automatic checks all passed; dependency check 0 problems, no UPWARD or CYCLE; Suggested.lean elaborates with 14 sorry warnings only; no source locator changed, so no source was re-read; Ziegler, Bruggesser-Mani and McMullen remain unreadable (left to the human reviewers).",
+  "text": "2b4ef4aeb6c6bb14"
+ }
+}
