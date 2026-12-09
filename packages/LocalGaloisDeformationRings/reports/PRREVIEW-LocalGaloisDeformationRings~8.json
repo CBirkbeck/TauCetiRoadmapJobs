@@ -1,0 +1,16 @@
+{
+ "review": {
+  "status": "accepted",
+  "reviewer": "independent-review-PRREVIEW-LocalGaloisDeformationRings~8",
+  "head": "e0cd262fbbe7d888bf3e1e72c0131fea27ff4e9c",
+  "pr": 4880,
+  "folder": "LocalGaloisDeformationRings",
+  "date": "2026-12-09",
+  "findings": 0,
+  "blocking": 0,
+  "corrections": 1,
+  "format_notes": 0,
+  "notes": "review of the change against main: 11 changed lines since a7c9b7b. Checked: the two added paragraphs of 0.2 and 0.4, their citations of PadicPeriodRings 6.1-6.3 and 7.3, NoncommutativeAndEquivariantIwasawa F.6.1 and F.6.4 and FiniteFlatGroupsAndIntegralPadicHodgeTheory R07.3.0-R07.3.3, R07.4.13, R07.4.27-R07.4.28 resolved at this head; conventions and the finite-K restrictions recomputed (adversarial table, six rows with values); no layer, id or Lean declaration changed; none of the fifteen sampled targets lies in changed or affected text; automatic checks all passed; dependency check 0 problems; Suggested.lean elaborates with three sorry warnings only. One small correction: the new suppliers are missing from the Needs lines, Layer 0 Dependencies and the supplier contracts.",
+  "text": "e1c7bda27f848f13"
+ }
+}
