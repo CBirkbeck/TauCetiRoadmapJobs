@@ -1,0 +1,25 @@
+{
+ "review": {
+  "status": "accepted",
+  "reviewer": "independent-review-PRREVIEW-AnalyticNumberTheoryPartI~34",
+  "head": "a1addea0416944c496ea37a50b870d01fa88b325",
+  "pr": 4811,
+  "folder": "AnalyticNumberTheoryPartI",
+  "date": "2026-12-09",
+  "findings": 0,
+  "blocking": 0,
+  "corrections": 0,
+  "format_notes": 3,
+  "notes": "incremental re-review of 4 changed lines since 953bb29. Checked: the §0.6 locator 'Bombieri §6 p.39' against Bombieri 1987 (Landau-Page lemma at the opening of §6, printed p. 39) and the §0.6 Checks recomputed; the changed import TauCeti.RingTheory.LocalRing.RamificationGroup.Basic against the pinned Tau Ceti (module exists, defines TauCeti.IsLocalRing.ramificationGroup); elaboration of Suggested.lean (exit 0, 63 sorry warnings, no error); automatic checks all passed; dependency check 0 problems, no UPWARD or CYCLE; the pull request's title and full description against the head (previous C01 and C02 repaired); record comparison with the merge base (0 layers or items removed or retitled). None of the fifteen seeded targets lies in the changed text. D01 deferred, stands. Three format notes carried over in untouched text.",
+  "deferred": [
+   {
+    "id": "D01",
+    "severity": "P2",
+    "title": "Linnik's theorem already has an owner, so §1.10 gives it a second one, and a third once #3027 merges",
+    "where": "GaloisSectionsPadicPeriodMaps README, its four citations of §1.10, this pull request",
+    "raised": "PRREVIEW-AnalyticNumberTheoryPartI~31"
+   }
+  ],
+  "text": "5c1d7433d0b5c61d"
+ }
+}
