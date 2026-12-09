@@ -1,0 +1,16 @@
+{
+ "review": {
+  "status": "accepted",
+  "reviewer": "independent-review-PRREVIEW-JackIntegralTransforms~11",
+  "head": "c4f20199327f49b62924710fe175e043732c74d0",
+  "pr": 4816,
+  "folder": "JackIntegralTransforms",
+  "date": "2026-12-09",
+  "findings": 0,
+  "blocking": 0,
+  "corrections": 2,
+  "format_notes": 0,
+  "notes": "incremental re-review of 0 changed lines since c4f2019; this round read the pull request's title and description against the head: pins, head, files added, last-commit scope and supplier sections (MacdonaldPolynomials §3 at its open head, SpecialFunctionsGamma §10.2-10.3 on main) checked; previous C01 repaired; two small corrections to the description (supplier clause understates the positive pairing; opening paragraph describes the last push). Automatic checks all passed; dependency check 0 problems; Suggested.lean elaborates with three sorry warnings only; adversarial rows computed for 2.1 and 2.1a at n=1, lambda=(1) and the Dunkl Check. Seeded sample not re-read: no changed passage.",
+  "text": "d1cb4ee3b5805e28"
+ }
+}
