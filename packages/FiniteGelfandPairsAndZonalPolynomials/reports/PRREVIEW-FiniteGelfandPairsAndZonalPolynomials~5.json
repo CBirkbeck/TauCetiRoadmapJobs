@@ -1,0 +1,16 @@
+{
+ "review": {
+  "status": "accepted",
+  "reviewer": "independent-review-PRREVIEW-FiniteGelfandPairsAndZonalPolynomials~5",
+  "head": "ccf75e10511b7d811d466986c69b2f30771a286d",
+  "pr": 4806,
+  "folder": "FiniteGelfandPairsAndZonalPolynomials",
+  "date": "2026-12-09",
+  "findings": 0,
+  "blocking": 0,
+  "corrections": 1,
+  "format_notes": 2,
+  "notes": "incremental re-review of 82 changed lines since af78b91. Checked: the previous report's six small corrections, two format notes and one question (all repaired; it had no findings); the changed statements recomputed on small cases (trivial group, C2, S3 in characteristics 3 and 5, n = 0, 1, 2), with an adversarial row each; Suggested.lean elaborated (seven sorry warnings only), #check of the changed theorems, one-tactic probes (only the marked sanity check closes); citations of SpecialFunctionsGroupModels 5.2-5.3, SchurWeyl 7.5 and MacdonaldPolynomials 3.1 resolved; dependency check 0 problems; automatic checks all passed; pull request text agrees with the head. Seeded sample: all seven targets cite Macdonald 1995, which could not be read legally, so no locator was checked against the text (reported to the human reviewers).",
+  "text": "043e618104908a76"
+ }
+}
