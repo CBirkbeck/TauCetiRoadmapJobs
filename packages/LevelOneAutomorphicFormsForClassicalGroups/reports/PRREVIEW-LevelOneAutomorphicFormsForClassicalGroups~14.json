@@ -1,0 +1,24 @@
+{
+ "review": {
+  "status": "accepted",
+  "reviewer": "independent-review-PRREVIEW-LevelOneAutomorphicFormsForClassicalGroups~14",
+  "head": "fdb346796fed5033590f0127cf316a62c0e94ee6",
+  "pr": 4811,
+  "folder": "LevelOneAutomorphicFormsForClassicalGroups",
+  "date": "2026-12-09",
+  "findings": 0,
+  "blocking": 0,
+  "corrections": 1,
+  "format_notes": 1,
+  "notes": "incremental re-review of 23 changed lines since efa4dca: the citations of ModularityAndLanglandsExtensions §3.33 (same-type root number) in §1.8, three Dependencies paragraphs, the scope and the supplier contract, resolved on main and compared with §3.33's statement, premises and normalisation; root numbers computed for a symplectic pair, an orthogonal pair, an opposite-type pair and GL1; CT20 §2.2 read at its locator; no seeded-sample target in the changed passages; automatic checks all passed, dependency check 0 problems, Suggested.lean elaborates with sorry the only warning; previous review had no finding, its small correction and format note on untouched text carried; accepted conditional on the seven declared gaps",
+  "text": "dc7a82df2520c620",
+  "carried": {
+   "from": "fdb346796fed5033590f0127cf316a62c0e94ee6",
+   "head": "fdb346796fed5033590f0127cf316a62c0e94ee6",
+   "findings": 1,
+   "lines": 0,
+   "folders": [],
+   "corrections": true
+  }
+ }
+}
