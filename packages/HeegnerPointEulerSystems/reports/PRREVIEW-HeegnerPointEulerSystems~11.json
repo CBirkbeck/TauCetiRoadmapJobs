@@ -1,0 +1,24 @@
+{
+ "review": {
+  "status": "accepted",
+  "reviewer": "independent-review-PRREVIEW-HeegnerPointEulerSystems~11",
+  "head": "71836618da0985ea68d50c8a04c45df0b4261cc8",
+  "pr": 4867,
+  "folder": "HeegnerPointEulerSystems",
+  "date": "2026-12-09",
+  "findings": 0,
+  "blocking": 0,
+  "corrections": 2,
+  "format_notes": 0,
+  "notes": "review of the change against main: 14 changed lines since a0d9a08. Checked: every changed line (sections 7.2, 7.3, the route-table row, two supplier contracts) against ArithmeticGaloisRepresentations 6.7 at this head and against Nekovar Propositions 6.1.1-6.1.2 at the locator; all cross-roadmap citations on the changed lines resolved; layers 10 of 10 kept; previous review had no finding, its small correction is repaired for #4629 and not for #4628; seeded sample outside the changed and affected passages; automatic checks all passed; depcheck 0 problems; Suggested.lean elaborates with no output and has no declaration. Two small corrections, both about the description.",
+  "text": "64993578325144b3",
+  "carried": {
+   "from": "71836618da0985ea68d50c8a04c45df0b4261cc8",
+   "head": "71836618da0985ea68d50c8a04c45df0b4261cc8",
+   "findings": 2,
+   "lines": 0,
+   "folders": [],
+   "corrections": true
+  }
+ }
+}
