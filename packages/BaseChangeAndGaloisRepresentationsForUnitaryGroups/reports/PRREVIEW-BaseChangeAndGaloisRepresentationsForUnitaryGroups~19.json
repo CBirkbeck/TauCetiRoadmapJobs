@@ -1,0 +1,16 @@
+{
+ "review": {
+  "status": "accepted",
+  "reviewer": "independent-review-PRREVIEW-BaseChangeAndGaloisRepresentationsForUnitaryGroups~19",
+  "head": "e0cd262fbbe7d888bf3e1e72c0131fea27ff4e9c",
+  "pr": 4880,
+  "folder": "RiemannHypothesisForDirichletLFunctions/BaseChangeAndGaloisRepresentationsForUnitaryGroups",
+  "date": "2026-12-09",
+  "findings": 0,
+  "blocking": 0,
+  "corrections": 1,
+  "format_notes": 1,
+  "notes": "review of the change against main: 8 changed lines since a7c9b7b. The change re-points four citations of NoncommutativeAndEquivariantIwasawa from §F.6 to §F.6.3; §F.6.3 at this head was read and states de Rham implies potentially semistable over every mixed-characteristic complete discretely valued field with perfect residue field, covering the finite extensions of Q_p used in 15.1 (the one sampled target in the change). PadicHodgeTheory §5.3 at this head still supplies what 15.1 cites. No heading or Lean declaration removed. Dependency check 0 problems; Suggested.lean elaborates with no message; all automatic checks passed. One small correction (adjacent-line conflict with open revision #4629, no order stated), one format note. No source locator lies in the changed lines; [FormalProof] not reread.",
+  "text": "e1c7bda27f848f13"
+ }
+}
