@@ -55,3 +55,85 @@ status = "certified"
 accessed = "2026-12-09"
 version_note = "arXiv v1"
 cited_for = ["2.2"]
+
+[[source]]
+id = "Roesler2020"
+authors = "Margit Rösler"
+title = "Riesz distributions and Laplace transform in the Dunkl setting of type A"
+year = 2019
+arxiv = "1905.09493v2"
+locator_scheme = "theorem"
+locator = "Theorem 5.2"
+url = "https://arxiv.org/abs/1905.09493v2"
+fetched_from = "https://arxiv.org/pdf/1905.09493v2"
+fetched_at = "2026-12-09T04:29:14Z"
+sha256 = "5dfe2f956e72ef6fb48ef60fa63da73b6e4f92d04f29de61b386b9f47bc7cc87"
+licence_class = "open-repository"
+status = "certified"
+accessed = "2026-12-09"
+version_note = "arXiv v2"
+cited_for = ["1.2"]
+
+[[source]]
+id = "BakerForrester1998"
+authors = "T. H. Baker, P. J. Forrester"
+title = "Non-Symmetric Jack Polynomials and Integral Kernels"
+year = 1996
+arxiv = "q-alg/9612003v1"
+locator_scheme = "section"
+locator = "§2"
+url = "https://arxiv.org/abs/q-alg/9612003v1"
+fetched_from = "https://arxiv.org/pdf/q-alg/9612003v1"
+fetched_at = "2026-12-09T04:29:27Z"
+sha256 = "9ad98144656e63ab487a8c8147ecde454abf4fcb06f8d3f7f2577762e7aeb7fd"
+licence_class = "open-repository"
+status = "certified"
+accessed = "2026-12-09"
+version_note = "arXiv v1"
+cited_for = ["1.1b"]
+
+[[source]]
+id = "Opdam1993"
+locator_scheme = "theorem"
+locator = "Proposition 6.7"
+url = "http://www.numdam.org/item/CM_1993__85_3_333_0/"
+fetched_from = "https://www.numdam.org/item/CM_1993__85_3_333_0.pdf"
+fetched_at = "2026-12-09T04:29:28Z"
+sha256 = "6b79b6cd80992da1a5569a90a9ed9fdfe72141681d888be99940f5831eb49853"
+licence_class = "open-repository"
+status = "certified"
+accessed = "2026-12-09"
+cited_for = ["1.2"]
+
+[[source]]
+id = "Stanley1989"
+authors = "Richard P Stanley"
+title = "Some combinatorial properties of Jack symmetric functions"
+year = 1989
+venue = "Advances in Mathematics 77"
+doi = "10.1016/0001-8708(89)90015-7"
+locator_scheme = "theorem"
+locator = "Theorem 6.1"
+url = "https://doi.org/10.1016/0001-8708(89)90015-7"
+licence_class = "none"
+status = "uncertified"
+version_note = "paywalled; cited by its locator without the text"
+cited_for = ["1.1a"]
+
+[[source]]
+id = "Roesler1999"
+authors = "Margit Rösler"
+title = "Positivity of Dunkl's intertwining operator"
+year = 1997
+arxiv = "q-alg/9710029v2"
+locator_scheme = "theorem"
+locator = "Theorem 1.2"
+url = "https://arxiv.org/abs/q-alg/9710029v2"
+fetched_from = "https://arxiv.org/pdf/q-alg/9710029v2"
+fetched_at = "2026-12-09T04:29:57Z"
+sha256 = "31877243e4472887b6cc93508bccd885b43a2572f9d4cc38c441a3b95b1e1cb2"
+licence_class = "open-repository"
+status = "certified"
+accessed = "2026-12-09"
+version_note = "arXiv v2"
+cited_for = ["1.2"]

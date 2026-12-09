@@ -1,0 +1,16 @@
+{
+ "review": {
+  "status": "needs_changes",
+  "reviewer": "independent-review-PRREVIEW-JackIntegralTransforms~2",
+  "head": "369d2b1d4db3232abbe8a29096a573e801a67adb",
+  "pr": 4816,
+  "folder": "JackIntegralTransforms",
+  "date": "2026-12-09",
+  "findings": 2,
+  "blocking": 2,
+  "corrections": 4,
+  "format_notes": 2,
+  "notes": "Full re-review. Previous findings: R01, R02 repaired, R03 partly (now R01), corrections repaired. Seeded sample 1.1, 1.1a, 1.1b, 1.2, 2.1, 2.2 checked: 17 locators read in Brennecken-Roesler, Roesler 2020, Roesler 1999, Baker-Forrester, Opdam, Forrester-Warnaar; Macdonald's book and Stanley 1989 paywalled (not verifiable, formulas recomputed). Adversarial table of 21 rows with computed values. Automatic checks all passed; Suggested.lean elaborates with three sorry warnings only; one-tactic probe closes nothing; depcheck 0 problems; overlap and ownership read against four closest open roadmaps.",
+  "text": "1b120a1be848eaaf"
+ }
+}
