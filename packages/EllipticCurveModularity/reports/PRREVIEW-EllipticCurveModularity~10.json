@@ -1,0 +1,16 @@
+{
+ "review": {
+  "status": "accepted",
+  "reviewer": "independent-review-PRREVIEW-EllipticCurveModularity~10",
+  "head": "bc160634f3006c47a3d6f38ea9e678773fee410f",
+  "pr": 4867,
+  "folder": "EllipticCurveModularity",
+  "date": "2026-12-09",
+  "findings": 0,
+  "blocking": 0,
+  "corrections": 2,
+  "format_notes": 7,
+  "notes": "review of the change against main: 75 changed lines since a0d9a08. Checked the new R29.6 unit 'Quadratic base change factorization' (four statements, route, five Checks recomputed, extra instances at 3 and at additive primes), its suppliers on main (ArithmeticGaloisRepresentations §1.3 and §2.5, NeronModelsAndSemistableAbelianVarieties §5.3i, EllipticCurves Layer 5) and the Tau Ceti/Mathlib declarations at the pin, the consumer citations (CMRankZeroConverse §4.4, RankZeroOneBSDPartII §§1.1, 2.3, 3.1), duplication against main and the open heads, the description against the head. Seeded sample: only 'Quadratic base change factorization' falls in the change; 'Elliptic coefficient summability' read with it. Automatic checks all passed; dependency check 0 problems; Suggested.lean elaborates with 12 sorry warnings only; a Lean probe shows statement (2) statable at the pins.",
+  "text": "032ed3b05bc54fd2"
+ }
+}
