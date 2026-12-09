@@ -1,0 +1,16 @@
+{
+ "review": {
+  "status": "accepted",
+  "reviewer": "independent-review-PRREVIEW-QuantitativeOrbitMethodAndMicrolocalAnalysisOnLieGroups~10",
+  "head": "34bb5531cb1502d46705b18cece37aa9a588dbbf",
+  "pr": 4856,
+  "folder": "QuantitativeOrbitMethodAndMicrolocalAnalysisOnLieGroups",
+  "date": "2026-12-09",
+  "findings": 0,
+  "blocking": 0,
+  "corrections": 4,
+  "format_notes": 0,
+  "notes": "review of the change against main: 44 changed lines since 6efc72c. Checked every replaced gap against the cited supplier sections at this head (AutomorphicFormsOnReductiveGroups 2.17, AutomorphicSpectralTheory 4.21-4.22, GanGrossPrasadUnitaryGroups 2.7a and 3.11a, TwistedAutomorphicDescents 1.4 on main), with computed instances; the affected passages 2.3, 4.5, 6.3, 7.5, 9.1, 9.2 and the scope; merge order and dependency check (0 problems); no changes outside the PR's folders; the README at the merge base against the head (no layer or item removed); PR text against the head. Automatic checks all passed; Suggested.lean elaborates with seven sorry warnings only (file unchanged). Seeded sample: no target lies in changed or affected text; nv21 unreadable here (encrypted PDF). Four small corrections, none blocking.",
+  "text": "dfd2b58680ba0ef6"
+ }
+}
