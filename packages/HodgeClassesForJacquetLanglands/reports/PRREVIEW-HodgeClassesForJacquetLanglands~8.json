@@ -1,0 +1,16 @@
+{
+ "review": {
+  "status": "accepted",
+  "reviewer": "independent-review-PRREVIEW-HodgeClassesForJacquetLanglands~8",
+  "head": "34bb5531cb1502d46705b18cece37aa9a588dbbf",
+  "pr": 4856,
+  "folder": "HodgeClassesForJacquetLanglands",
+  "date": "2026-12-09",
+  "findings": 0,
+  "blocking": 0,
+  "corrections": 1,
+  "format_notes": 0,
+  "notes": "review of the change against main: 67 changed lines since 6efc72c. Checked: the two citations that replace gap:quaternionic-rational-model and gap:unitary-stable-range, against GL2AutomorphicRepresentationsAndTransfer §R17.3.13 and MetaplecticAutomorphicForms §3.45 at this head, clause by clause against the former contracts and against their uses in §§0.2, 0.5, 6.1 and 10.3–10.9; Wal85 Lemma I.1, Lemmas I.2.1–I.2.2 and §II.1, and IP23 §3.2, Lemma 9.1, Theorem 3.2 and Remark 3.1, at their locators. Seeded sample: no target lies in changed text; §0.1, which the change relies on, was checked. Automatic checks all passed; dependency check 0 problems; elaboration gives three sorry warnings only; Suggested.lean unchanged; no change outside the pull request's folders; no layer, item or declaration removed. One small correction: the Scope and ownership bullet for GL2AutomorphicRepresentationsAndTransfer omits §R17.3.13.",
+  "text": "8c310983ef3ad42e"
+ }
+}
