@@ -1,0 +1,27 @@
+{
+ "review": {
+  "status": "accepted",
+  "reviewer": "independent-review-PRREVIEW-ArithmeticGaloisRepresentations~39",
+  "head": "bc160634f3006c47a3d6f38ea9e678773fee410f",
+  "pr": 4867,
+  "folder": "ArithmeticGaloisRepresentations",
+  "date": "2026-12-09",
+  "findings": 0,
+  "blocking": 0,
+  "corrections": 9,
+  "format_notes": 1,
+  "notes": "review of the change against main: 226 changed lines since a0d9a08. Checked: every statement, route and Check of the six new units (1.15-1.17, 6.7, 7.13, 7.14) recomputed, with an adversarial table of 23 rows; 5 source locators read in the text (Serre arXiv:1708.00046, Bate-Martin-Roehrle, Nekovar, BCGP25, CHT); 4 Mathlib declarations opened at the pin; 11 cross-roadmap citations resolved; the README at the merge base compared (226 insertions, 0 deletions, no id removed or retitled); dependency check 0 problems; Suggested.lean unchanged, elaborates with sorry warnings only; all automatic checks passed. The seeded sample lies in untouched, unaffected text and was not re-verified. No finding; 6 small corrections on the changed text, 3 small corrections and 1 format note on untouched text.",
+  "text": "539d9c416b864222",
+  "carried": {
+   "from": "bc160634f3006c47a3d6f38ea9e678773fee410f",
+   "head": "06ed6db7067b40123d3d4b7209053ff4ee345a2a",
+   "findings": 6,
+   "lines": 86,
+   "folders": [
+    "ArithmeticGaloisRepresentations"
+   ],
+   "corrections": true,
+   "onto": "07511bc99a2fadfbb6ea276785188904471d8140"
+  }
+ }
+}

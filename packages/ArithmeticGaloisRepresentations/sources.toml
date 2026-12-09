@@ -334,3 +334,81 @@ licence_class = "none"
 status = "uncertified"
 version_note = "paywalled; cited by its locator without the text"
 cited_for = ["1.11"]
+
+[[source]]
+id = "Serre-orthogonal"
+authors = "Jean-Pierre Serre"
+title = "On the mod p reduction of orthogonal representations"
+year = 2017
+arxiv = "1708.00046v3"
+locator_scheme = "theorem"
+locator = "Theorem 4.2.1 and Lemma 4.2.4, pp. 9–10"
+url = "https://arxiv.org/abs/1708.00046v3"
+fetched_from = "https://arxiv.org/pdf/1708.00046v3"
+fetched_at = "2026-12-09T09:30:14Z"
+sha256 = "d7dd0dd3ec4b26513f9785a0acae39df55d4b9f52c34a07fe818ce3ab1fb4ae0"
+licence_class = "open-repository"
+status = "certified"
+accessed = "2026-12-09"
+version_note = "arXiv v3"
+cited_for = ["1.15 Forms on semisimplifications"]
+
+[[source]]
+id = "BateMartinRohrle2005"
+authors = "Michael Bate, Benjamin Martin, Gerhard Röhrle"
+title = "A Geometric Approach to Complete Reducibility"
+year = 2005
+arxiv = "math/0408109v2"
+locator_scheme = "section"
+locator = "§2.4, p. 6"
+url = "https://arxiv.org/abs/math/0408109v2"
+fetched_from = "https://arxiv.org/pdf/math/0408109v2"
+fetched_at = "2026-12-09T09:30:50Z"
+sha256 = "6d0342a79f8178a51f0dcded98d02952453238136a709eec0cfbc0fce9caae58"
+licence_class = "open-repository"
+status = "certified"
+accessed = "2026-12-09"
+version_note = "arXiv v2 (2004), the version read; published Invent. Math. 161 (2005), 177–218"
+cited_for = ["1.17 Complete reducibility and reductive identity components"]
+
+[[source]]
+id = "nekovar"
+authors = "Jan Nekovář"
+title = "The Euler system method for CM points on Shimura curves"
+year = 2007
+locator_scheme = "theorem"
+locator = "Proposition 6.1.1, p. 35 (53-page author preprint)"
+url = "https://web.archive.org/web/20221115094729id_/https://webusers.imj-prg.fr/~jan.nekovar/pu/euler.pdf"
+fetched_from = "https://web.archive.org/web/20221115094729id_/https://webusers.imj-prg.fr/~jan.nekovar/pu/euler.pdf"
+fetched_at = "2026-10-22T11:35:31Z"
+sha256 = "05c8debf4783f4604afe71a0b4367554ac62d52a6a462daa5e2e8c2ed6bfd26a"
+licence_class = "author-page"
+status = "certified"
+accessed = "2026-10-22"
+cited_for = ["6.7 Homotheties in the image"]
+
+[[source]]
+id = "bogomolov-1980"
+authors = "Fedor A. Bogomolov"
+title = "Sur l'algébricité des représentations l-adiques"
+year = 1980
+venue = "C. R. Acad. Sci. Paris Sér. A–B 290, no. 15"
+locator_scheme = "page"
+locator = "pp. A701–A703"
+licence_class = "none"
+status = "uncertified"
+version_note = "no open copy found; cited by its locator without the text, as reference [Bo] of Nekovář, Proposition 6.1.1(i)"
+cited_for = ["6.7 Homotheties in the image"]
+
+[[source]]
+id = "serre-1986-letter-vigneras"
+authors = "Jean-Pierre Serre"
+title = "Lettre à Marie-France Vignéras du 10/2/1986"
+year = 1986
+venue = "Collected Papers IV, Springer, 2000"
+locator_scheme = "page"
+locator = "pp. 38–55"
+licence_class = "none"
+status = "uncertified"
+version_note = "no open copy found; cited by its locator without the text, as reference [Se 3] of Nekovář, Proposition 6.1.1(ii)"
+cited_for = ["6.7 Homotheties in the image"]
