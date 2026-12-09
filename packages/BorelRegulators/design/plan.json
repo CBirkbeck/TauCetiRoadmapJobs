@@ -622,8 +622,7 @@
           "prerequisites": [
             "target:3.3",
             "roadmap:AdelicAlgebraicGroups §§1.2,2.4",
-            "roadmap:LFunctions Layer 3",
-            "gap:adelic-rational-masses"
+            "roadmap:LFunctions Layer 3"
           ],
           "api": [
             {
@@ -1812,20 +1811,9 @@
         "3.6"
       ],
       "detail": "AdelicAlgebraicGroups §3.4 explicitly constructs SL₁(D), its semisimplicity and quotient compactness. Strong approximation in §4.2 additionally needs absolute almost simplicity and simple connectedness. Supply these properties by base change to SL_a for every central division algebra of degree a≥2; no new group carrier is needed.",
-      "needs": "For every number field F and finite-dimensional central division F-algebra D of degree a≥2, prove that the existing AdelicAlgebraicGroups §3.4 group SL₁(D) is absolutely almost simple and simply connected.",
+      "needs": "For every number field F and finite-dimensional central division F-algebra D of degree a≥2, prove that the existing AdelicAlgebraicGroups §3.4 group SL₁(D) is absolutely almost simple; its simple connectedness is ClassicalArithmeticCompletion §7.44, through the identification of ClassicalArithmeticCompletion §7.26.",
       "supplier": "AdelicAlgebraicGroups",
       "section": "§3.4 norm-one construction, structure extension"
-    },
-    {
-      "slug": "adelic-rational-masses",
-      "title": "Rational masses of compact opens at ramified places",
-      "neededBy": [
-        "3.5"
-      ],
-      "detail": "Extend AdelicAlgebraicGroups §2.4’s smooth integral-model masses (with the gauge a generator of invariant top forms) and gauge scaling to rationality of every compact-open mass for every rational invariant form at an arbitrary finite place. Require the extension for smooth affine algebraic groups over nonarchimedean characteristic-zero local fields with finite residue field, using the fixed coordinate Haar normalization. Include finite-index comparison and compatibility with a single global rational gauge; a hyperspecial-only theorem cannot discharge the ramified factors.",
-      "needs": "For every nonarchimedean local field K of characteristic zero, smooth affine K-group H, nonzero K-rational invariant top form ω on H and compact open subgroup U⊂H(K), prove |ω|(U)∈ℚ_>0, where the gauge measure uses the additive coordinate measure on K giving O_K mass 1.",
-      "supplier": "AdelicAlgebraicGroups",
-      "section": "Part II, rational gauge masses extending §2.4"
     },
     {
       "slug": "universal-deligne",
