@@ -1,0 +1,16 @@
+{
+ "review": {
+  "status": "needs_changes",
+  "reviewer": "independent-review-PRREVIEW-KazhdanLusztigCombinatorics~1",
+  "head": "b114af4087786b3d509d5add3a5d891bceb731dd",
+  "pr": 4814,
+  "folder": "KazhdanLusztigCombinatorics",
+  "date": "2026-12-09",
+  "findings": 3,
+  "blocking": 3,
+  "corrections": 6,
+  "format_notes": 4,
+  "notes": "Full review. All nine sampled targets recomputed (R, R-tilde and P recursions, chain identity, S3 and S4 values); the only source, Bjorner-Brenti 2005, could not be read legally, so no locator was checked against the text. Automatic checks all passed; dependency check 0 problems; Suggested.lean elaborates with sorry warnings only; one-tactic probe and a scratch statement of the distinguished-subexpression formula elaborated against the pins.",
+  "text": "8d4143afcd8ec4af"
+ }
+}
