@@ -6485,7 +6485,7 @@
     "slug": "unrestricted-trianguline-variety",
     "supplier": "CompletedCohomologyAndLocalGlobalCompatibility",
     "section": "§5.2a",
-    "needs": "For every finite K/ℚₚ, every n≥1 and every continuous r̄:G_K→GLₙ(k_E), with none of §5.1's global hypotheses, provide X_tri(r̄) as the reduced Zariski closure in X_r̄^□×Tⁿ of the locus U_tri(r̄) of points (r,δ) with δ∈T_regⁿ the parameter of a saturated triangulation of the Robba module of r, equidimensional of dimension n²+dn(n+1)/2, with U_tri(r̄) Zariski open and dense in X_tri(r̄), smooth over E, and with the full-character projection smooth on U_tri(r̄) of relative dimension n²+dn(n−1)/2−n."
+    "needs": "The statement of §5.11 for p = 2, that is, for every finite K/ℚ₂, every n≥1 and every continuous r̄:G_K→GLₙ(k_E), with none of §5.1's global hypotheses: X_tri(r̄), the reduced Zariski closure of U_tri(r̄) in X_r̄^□×Tⁿ, is equidimensional of dimension n²+dn(n+1)/2, U_tri(r̄) is Zariski open and dense in X_tri(r̄) and smooth over E, and the full-character projection is smooth on U_tri(r̄) of relative dimension n²+dn(n−1)/2−n."
   }
 ],
   "pendingSuppliers": [

@@ -1,0 +1,16 @@
+{
+ "review": {
+  "status": "needs_changes",
+  "reviewer": "independent-review-PRREVIEW-TriangulineVarietyAndItsLocalModel~4",
+  "head": "ad6870937cf82809704164ec137c623be5d195c3",
+  "pr": 4867,
+  "folder": "TriangulineVarietyAndItsLocalModel",
+  "date": "2026-12-09",
+  "findings": 1,
+  "blocking": 1,
+  "corrections": 2,
+  "format_notes": 0,
+  "notes": "review of the change against main: 22 changed lines since a0d9a08. Checked the 11 changed lines (the declared gap gap:unrestricted-trianguline-variety replaced by CompletedCohomologyAndLocalGlobalCompatibility §§5.2a, 5.11 in six needs lines, two Dependencies paragraphs, the scope bullet and the supplier paragraph) against that supplier's §5.11 at this head, which is stated for odd p only, while this roadmap's Conventions include p = 2 (R01, P1: the p = 2 case of Layers 7-8 is unowned and lines 2155 and 2235 are false at p = 2). Seeded targets in the change: 7.4 and 8.6, whose locators were verified (BHS19 Cor. 3.7.8 p. 370, (3.33) p. 371, (4.2)-(4.5) p. 376, Rem. 4.2.4 p. 377; BHSsmooth17 §2.2 pp. 8-12; HartlHellmann 8.15-8.17 pp. 43-44, (9.1) p. 45); BHS17 Def. 2.4 p. 8, Thm 2.6 pp. 8-9 and the p > 2 Notations p. 5 were also verified. The other seeded targets lie in untouched, unaffected text. Gate rerun: all checks 0 except the outside-folder check, which flags the pull request's own 30 folders (a false positive); depcheck 0 problems, no UPWARD or CYCLE line; lake env lean exits 0 with no output (no declarations). Corrections: an extraction line locator in the changed line 2235, and one remark on untouched text about extraction and library line numbers throughout. Previous review raised no finding.",
+  "text": "fbb637fdd4aefbd1"
+ }
+}
