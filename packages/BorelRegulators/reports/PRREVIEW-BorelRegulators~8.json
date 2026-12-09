@@ -1,0 +1,16 @@
+{
+ "review": {
+  "status": "accepted",
+  "reviewer": "independent-review-PRREVIEW-BorelRegulators~8",
+  "head": "bc160634f3006c47a3d6f38ea9e678773fee410f",
+  "pr": 4867,
+  "folder": "BorelRegulators",
+  "date": "2026-12-09",
+  "findings": 0,
+  "blocking": 0,
+  "corrections": 0,
+  "format_notes": 4,
+  "notes": "review of the change against main: 8 changed lines since a0d9a08. Checked: the 4 changed passages against ArithmeticGaloisDuality §§R02.4.5b–R02.4.7 at this head (all eight clauses of the former gap cyclic-local-degrees are stated by §R02.4.7) and against poonen2017 Theorem 1.5.36(iii), p.26; the §3.1 Checks recomputed (ℚ(ζ₃₂)⁺, fixed field of {1,15}, Hamilton algebra); no layer, heading or Lean declaration removed; same head as the previous review, which had no finding. Dependency check 0 problems, no UPWARD or CYCLE; automatic checks all pass; Suggested.lean unchanged and elaborates with 4 sorry warnings only. The 15 seeded sample targets lie in untouched, unaffected text and were not re-checked. Four format notes (two on untouched text); two bookkeeping facts for the human reviewers (borel1980 missing from the manifest; plan.json still lists the closed gap).",
+  "text": "49ff25e7b66f9c7d"
+ }
+}
