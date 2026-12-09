@@ -1,0 +1,27 @@
+{
+ "review": {
+  "status": "accepted",
+  "reviewer": "independent-review-PRREVIEW-ExplicitPrimeCounting~20",
+  "head": "efa4dcac9b7996bf4a573256553de17f9e4b4714",
+  "pr": 4811,
+  "folder": "ExplicitPrimeCounting",
+  "date": "2026-12-09",
+  "findings": 0,
+  "blocking": 0,
+  "corrections": 4,
+  "format_notes": 3,
+  "notes": "review of the change against main: 527 changed lines since 7d85c93. Checked: the seven new sections (1.8, 3.9, 3.10, 4.8-4.10, 6.8) recomputed constant by constant, with a sieve to 2e8 for the three finite-range hypotheses of 1.8 and numerical tests of Bach's two bounds; sources read for 1.8, 3.9, 3.10 (preprint Lemma A.5 fetched from arXiv), 4.8, 4.10, 6.6, 6.8; seeded sample checked where it falls in changed text (3.9, 3.10 in full; 3.8, 6.6, 6.7, 7.2 for their changed citations), the rest lies in untouched text; the 13 supplier sections that replace the six closed gaps resolved on main; merge-base README compared with head (only gap tokens and the six gap contracts removed, no layer or item lost); dependency check 0 problems; Suggested.lean unchanged and elaborates with 16 sorry warnings only; TeX scanner's five hits set aside as false positives (multi-line code spans). axler-2018 not readable (uncertified).",
+  "text": "108fc0388365c1da",
+  "carried": {
+   "from": "efa4dcac9b7996bf4a573256553de17f9e4b4714",
+   "head": "65c3c113b216201c49aa4894d1e9d60437bebe7f",
+   "findings": 4,
+   "lines": 61,
+   "folders": [
+    "ExplicitPrimeCounting"
+   ],
+   "corrections": true,
+   "onto": "e4eebdf171ccb5a29ac83464007a1d75218834a2"
+  }
+ }
+}
