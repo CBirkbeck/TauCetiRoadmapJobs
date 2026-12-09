@@ -1,0 +1,35 @@
+{
+ "review": {
+  "status": "accepted",
+  "reviewer": "independent-review-PRREVIEW-AutomorphicLFunctionsAndLocalFactorsPartII~6",
+  "head": "2cecffcd7475791e6f46d2bdd6b8e2408629d57e",
+  "pr": 4856,
+  "folder": "AutomorphicLFunctionsAndLocalFactorsPartII",
+  "date": "2026-12-09",
+  "findings": 0,
+  "blocking": 0,
+  "corrections": 1,
+  "format_notes": 1,
+  "notes": "incremental re-review of 3 changed lines since 70e094a: the changed route sentence of §10.8 and the new CHEN06 references entry checked against JL18 p.9 (Lemmas 3.2-3.3 and bibliography) and the Crossref record of the DOI; previous C01 repaired, C02 and N01 carried (untouched text), D01 stands; title and description read against the head (37 README files, 55 new units, §10.8 sources and overlap note agree); seeded sample lies outside the changed passages; worker's automatic checks all passed; depcheck 0 problems; Suggested.lean elaborates with no output.",
+  "deferred": [
+   {
+    "id": "D01",
+    "severity": "P2",
+    "title": "With §10.8, two roadmaps on main own the local converse theorem for generic `GL_n`: this one and LocalFactorsOfTwistsAndTypes (§6.4)",
+    "where": "RiemannHypothesisForDirichletLFunctions/LocalFactorsOfTwistsAndTypes §6.4 must cite §10.8",
+    "raised": "PRREVIEW-AutomorphicLFunctionsAndLocalFactorsPartII~4"
+   }
+  ],
+  "text": "3402f9892c18c07e",
+  "carried": {
+   "from": "2cecffcd7475791e6f46d2bdd6b8e2408629d57e",
+   "head": "7213758fd60f3db02a5be926068d09aa9f997410",
+   "findings": 1,
+   "lines": 2,
+   "folders": [
+    "AutomorphicLFunctionsAndLocalFactorsPartII"
+   ],
+   "corrections": true
+  }
+ }
+}
