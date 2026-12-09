@@ -1,0 +1,27 @@
+{
+ "review": {
+  "status": "accepted",
+  "reviewer": "independent-review-PRREVIEW-ShimuraVarietiesPartII~7",
+  "head": "1d53fcfa8cbbb66c675c95b783697100c154e1c0",
+  "pr": 4856,
+  "folder": "ShimuraVarietiesPartII",
+  "date": "2026-12-09",
+  "findings": 0,
+  "blocking": 0,
+  "corrections": 1,
+  "format_notes": 1,
+  "notes": "incremental re-review of 4 changed lines since 0bcebc6. Checked: the previous small correction (ownership sentence now names ReductiveGroupsPartIII §3.9) is repaired and agrees with §3.9 at this head; the changed 'From Tau Ceti' paragraph against the Tau Ceti pin f98bd9c (12 named declarations present; the claim that conjugation is not registered as a comodule algebra is out of date: C01; stale line numbers: N01); adversarial rows computed for §3.9 (GL2, diag(2,-2)), the conjugation orientation Check and the rank-two multiplier identity; automatic checks all passed; lake env lean on Suggested.lean exit 0; depcheck 0 problems; description agrees with the folder; seeded sample lies in untouched text.",
+  "text": "912017acefd951e9",
+  "carried": {
+   "from": "1d53fcfa8cbbb66c675c95b783697100c154e1c0",
+   "head": "d3fc87cf1d817b94ff3c7574f0383c52745cf975",
+   "findings": 1,
+   "lines": 13,
+   "folders": [
+    "ShimuraVarietiesPartII"
+   ],
+   "corrections": true,
+   "onto": "098e3131301fb40d09f1b426ad2950c39b403cdd"
+  }
+ }
+}
