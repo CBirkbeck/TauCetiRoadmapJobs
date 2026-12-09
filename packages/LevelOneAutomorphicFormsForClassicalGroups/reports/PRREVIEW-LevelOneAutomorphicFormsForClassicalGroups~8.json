@@ -1,0 +1,16 @@
+{
+ "review": {
+  "status": "accepted",
+  "reviewer": "independent-review-PRREVIEW-LevelOneAutomorphicFormsForClassicalGroups~8",
+  "head": "efa4dcac9b7996bf4a573256553de17f9e4b4714",
+  "pr": 4811,
+  "folder": "LevelOneAutomorphicFormsForClassicalGroups",
+  "date": "2026-12-09",
+  "findings": 0,
+  "blocking": 0,
+  "corrections": 1,
+  "format_notes": 1,
+  "notes": "review of the change against main: 18 changed lines since 7d85c93. Checked the four changed passages (the 4.7 Needs line, Layer 4 Dependencies, scope line, supplier contract) against GeometryOfNumbersAndQuadraticArithmetic 2.10.1 and 2.4.2 at this head and against CT20 Proposition 3.7 (the one seeded target in affected text), with computed instances in the adversarial table; folder and supplier text unchanged since the previous review's head. Automatic checks all passed; depcheck 0 problems; Suggested.lean elaborates with sorry the only warning; layers unchanged against the merge base. Accepted conditional on the eight declared gaps. One small correction and one format note, both on untouched text.",
+  "text": "59c3bdd039e51bbd"
+ }
+}
