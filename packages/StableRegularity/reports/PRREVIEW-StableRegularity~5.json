@@ -1,0 +1,16 @@
+{
+ "review": {
+  "status": "accepted",
+  "reviewer": "independent-review-PRREVIEW-StableRegularity~5",
+  "head": "723931e10ae0aa9ceb413b31e8c7af265f7426cf",
+  "pr": 4820,
+  "folder": "StableRegularity",
+  "date": "2026-12-09",
+  "findings": 0,
+  "blocking": 0,
+  "corrections": 0,
+  "format_notes": 0,
+  "notes": "incremental re-review of 4 changed lines since f2c9c06: the previous C01 is repaired (Conventions free η and γ for §§4.1–4.2, matching the Lean binders); the §4.1 sampling estimate recomputed for real η and γ > 0 (degenerate cases by hand, enumeration for n ≤ 12, 0 violations); pull request text agrees with the head; nothing changed outside the folder; automatic checks all passed; depcheck 0 problems; Suggested.lean elaborates with ten sorry warnings only.",
+  "text": "863dfaa7b22f8540"
+ }
+}
