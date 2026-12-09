@@ -1,0 +1,16 @@
+{
+ "review": {
+  "status": "accepted",
+  "reviewer": "independent-review-PRREVIEW-TensorGroupActionsAndEquivariantization~10",
+  "head": "91bb53ea64cc5d8cfb9ea5a09cde484614972aea",
+  "pr": 4751,
+  "folder": "TensorGroupActionsAndEquivariantization",
+  "date": "2026-12-09",
+  "findings": 0,
+  "blocking": 0,
+  "corrections": 1,
+  "format_notes": 0,
+  "notes": "incremental re-review of 9 changed lines since 49bd0f6: the three changed README passages (authorship paragraph, hypotheses of 0.3, extension sentence of 1.1) and what cites them (Layer 4, 0.4, the module docstring of Suggested.lean, the pull request description); the previous C01, C02 and N01 are repaired; seeded target 0.3 checked against HKL Theorem 3.2 and Appendix Condition 1 and KO section 1; dependency check 0 problems; automatic checks all passed; Suggested.lean elaborates with no message; one small correction (the module docstring still says finite-length).",
+  "text": "17a2a241c3faa600"
+ }
+}
