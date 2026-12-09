@@ -1,0 +1,27 @@
+{
+ "review": {
+  "status": "accepted",
+  "reviewer": "independent-review-PRREVIEW-ArithmeticGaloisRepresentations~37",
+  "head": "27d4498567c243c1d54fea89698119b5b2a66f2f",
+  "pr": 4811,
+  "folder": "ArithmeticGaloisRepresentations",
+  "date": "2026-12-09",
+  "findings": 0,
+  "blocking": 0,
+  "corrections": 4,
+  "format_notes": 1,
+  "notes": "review of the change against main: 35 changed lines since 7d85c93. Folder identical to the previously reviewed head dbb3079 (only AnalyticNumberTheoryPartI changed since). Checked: the gap-to-citation replacement against ClassFieldTheory 7.1 (on main, both reciprocity statements, unchanged by this pull request) and RamificationOfCompleteDiscretelyValuedFields 4a.1; the 3.2 character-conductor comparison on five computed instances; Serre 1961 n. 3.7 (33) p. 138 read in the text; the seeded sample falls outside the changed and affected passages; record comparison (nothing removed or renumbered); pull request text; depcheck 0 problems; Suggested.lean elaborates with 20 sorry warnings only; automatic checks all passed. One small correction in changed text (Needs line omits 4a.1), three small corrections and one format note on untouched text.",
+  "text": "fd260d8dada5a1b2",
+  "carried": {
+   "from": "27d4498567c243c1d54fea89698119b5b2a66f2f",
+   "head": "0c6c6b9606a24cdfc216e21398cf126f8a8f4917",
+   "findings": 1,
+   "lines": 4,
+   "folders": [
+    "ArithmeticGaloisRepresentations"
+   ],
+   "corrections": true,
+   "onto": "ebfef08e0654068aba6332bd5cb6867f63b878b8"
+  }
+ }
+}
