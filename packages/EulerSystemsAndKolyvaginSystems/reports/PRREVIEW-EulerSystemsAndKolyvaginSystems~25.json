@@ -1,0 +1,16 @@
+{
+ "review": {
+  "status": "accepted",
+  "reviewer": "independent-review-PRREVIEW-EulerSystemsAndKolyvaginSystems~25",
+  "head": "7de5ab8bdd295638fce48d839fc92d98c9ee649f",
+  "pr": 4800,
+  "folder": "EulerSystemsAndKolyvaginSystems",
+  "date": "2026-12-09",
+  "findings": 0,
+  "blocking": 0,
+  "corrections": 0,
+  "format_notes": 0,
+  "notes": "incremental re-review of 16 changed lines since 651443e. Checked: the four small corrections and the format note of the previous review (all repaired, no finding existed); the rewritten sentences of §8.1, its Needs line, the Layer 8 dependencies and the new supplier contract against IntegralIwasawaTheory §§0.2a–0.2b at this head and SelmerIwasawaCohomology §3.0 on main, with five computed rows; the three changed reference entries (archive listing and publisher page opened); the pull request's description against this head. The seeded sample lies outside the changed passages. Automatic checks all pass; dependency check 0 problems; Suggested.lean elaborates with sorry the only warning.",
+  "text": "fbae5d7bfc8ddaed"
+ }
+}
