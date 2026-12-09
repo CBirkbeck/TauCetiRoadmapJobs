@@ -1,0 +1,16 @@
+{
+ "review": {
+  "status": "needs_changes",
+  "reviewer": "independent-review-PRREVIEW-GeneralEllipticBoundaryProblems~1",
+  "head": "89524f14c90230d0f26cb519548b6412d2e2b775",
+  "pr": 4870,
+  "folder": "GeneralEllipticBoundaryProblems",
+  "date": "2026-12-09",
+  "findings": 1,
+  "blocking": 1,
+  "corrections": 1,
+  "format_notes": 2,
+  "notes": "Full review. All 15 sampled sections and every Check recomputed by hand; all 21 Lean statements tested on degenerate cases; Suggested.lean elaborates with sorry warnings only; one-tactic probe run (one target holds by unfolding). Sources: Cattabriga, Schechter and Agranovich-Vishik read from Numdam and Math-Net.Ru, the contents of Wloka-Rowley-Lawruk from the publisher; Agmon-Douglis-Nirenberg, Agmon and the books could not be read. Supplier citations resolved on main and at the open heads; dependency check 0 problems. Automatic checks: pull-request links in the README are a format note; the empty-section-header hit is set aside.",
+  "text": "dcab0cd3cc2f159d"
+ }
+}
