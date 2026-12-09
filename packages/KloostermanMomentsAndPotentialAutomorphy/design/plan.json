@@ -3996,10 +3996,16 @@
       "section": "§2.7"
     },
     {
-      "slug": "semisimplification-similitude-form",
-      "needs": "For a characteristic-zero field E, an E-algebra with E-linear anti-involution and a finite-dimensional module with a nondegenerate involution-compatible symmetric or alternating form, the semisimplification carries a nondegenerate compatible form of the same type (Serre, arXiv:1708.00046v3, Theorem 4.2.1).",
-      "supplier": "ArithmeticGaloisRepresentations",
-      "section": "§7.4"
+      "slug": "toric-exponential-sum-hodge-bound",
+      "needs": "The Adolphson–Sperber bound at every prime p: for a Laurent polynomial f in N variables over F_q of characteristic p whose Newton polyhedron Δ(f) (the convex hull of the origin and the exponents of f) has dimension N, nondegenerate on every face of Δ(f) not containing the origin, and a nontrivial additive character of F_p, the function exp(Σ_m S_m(f) T^m/m)^((−1)^(N−1)) of the toric sums S_m(f) over (F_{q^m}^×)^N is a polynomial of degree N!·Vol(Δ(f)) whose Newton polygon for v(q) = 1 lies on or above the Hodge polygon of Δ(f), the polygon with slope k/D of multiplicity Σ_{i=0}^{N} (−1)^i C(N,i) W(k − iD), where W(k) counts the lattice points of the cone over Δ(f) of weight k/D.",
+      "supplier": "PadicDifferentialEquationsAndRigidCohomology",
+      "section": "Layer RD.6 (§§RD.6.4–RD.6.7, RD.6.25: L-functions, Dwork operators, rationality)"
+    },
+    {
+      "slug": "toric-exponential-sum-ordinarity",
+      "needs": "Wan's ordinarity criteria for f as in toric-exponential-sum-hodge-bound, ordinary meaning Newton polygon equal to Hodge polygon: (a) f is ordinary if and only if, for every codimension-one face δ of Δ(f) not containing the origin, the part of f supported on δ is ordinary with respect to the convex hull of the origin and δ; (b) a diagonal f (exactly N monomials, linearly independent exponents V_1, …, V_N) is nondegenerate exactly when p ∤ det V, the group S(V) = {s ∈ (Q ∩ [0,1))^N : Σ s_i V_i ∈ Z^N} has order |det V|, and f is ordinary when p ≡ 1 modulo the exponent of S(V).",
+      "supplier": "PadicDifferentialEquationsAndRigidCohomology",
+      "section": "Layer RD.6 (§§RD.6.4–RD.6.7, RD.6.25: L-functions, Dwork operators, rationality)"
     },
     {
       "slug": "toric-polytope-projective-embedding",
