@@ -1,0 +1,16 @@
+{
+ "review": {
+  "status": "accepted",
+  "reviewer": "independent-review-PRREVIEW-BunGAndNewtonStrata~13",
+  "head": "55cb48fac3bdf98887ad906d6f476b9f6dceabe7",
+  "pr": 5059,
+  "folder": "BunGAndNewtonStrata",
+  "date": "2026-12-09",
+  "findings": 0,
+  "blocking": 0,
+  "corrections": 5,
+  "format_notes": 1,
+  "notes": "review of the change against main: 105 changed lines since b1afaa5; checked the new sections 1.46-1.49 and the appended sentences: every statement and Check computed (adversarial table), the 7 new locators read in HKW22, FU25, Kot14 and H26, seeded target 1.49 (the other 14 sampled targets lie in untouched, unaffected text), the cited supplier sections on main, the consumer's citations, and the overlap with 8 conflicting open pull requests; automatic checks all passed; dependency check 0 problems; Suggested.lean (unchanged) elaborates with sorry warnings only",
+  "text": "70a56f0989447868"
+ }
+}
