@@ -1,0 +1,16 @@
+{
+ "review": {
+  "status": "accepted",
+  "reviewer": "independent-review-PRREVIEW-AutomorphyLiftingBeyondTaylorWiles~8",
+  "head": "bc160634f3006c47a3d6f38ea9e678773fee410f",
+  "pr": 4867,
+  "folder": "AutomorphyLiftingBeyondTaylorWiles",
+  "date": "2026-12-09",
+  "findings": 0,
+  "blocking": 0,
+  "corrections": 1,
+  "format_notes": 3,
+  "notes": "review of the change against main: 54 changed lines since a0d9a08; checked the new §3.9 against CG18 Lemma 9.6 and its proof (residual eigenvalues only), the closed contracts against LocalGaloisDeformationRings §2.33 and ArithmeticGaloisRepresentations §7.14, the amended tame-place descent contract against CompletedCohomologyPartII §6.8, and the new consumer GL2ModularityLiftingPartII §5.2; seeded locators in affected text (§§0.6, 2.4, 3.1, 5.4, 5.7) verified, the rest lie in untouched unaffected text; dependency check 0 problems; automatic checks pass (the outside-folder hits are this pull request's own sibling folders); Suggested.lean unchanged and elaborates cleanly; overlap with #4856 is textual only and its order is stated; no findings, 1 small correction, 3 format notes",
+  "text": "032ed3b05bc54fd2"
+ }
+}
