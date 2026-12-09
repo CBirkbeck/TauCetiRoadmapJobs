@@ -1,0 +1,27 @@
+{
+ "review": {
+  "status": "accepted",
+  "reviewer": "independent-review-PRREVIEW-EndoscopicTransferAndUnitaryTraceComparison~24",
+  "head": "70e094aab616cc2b3f32cc1d354b37cd2f5de5f8",
+  "pr": 4856,
+  "folder": "EndoscopicTransferAndUnitaryTraceComparison",
+  "date": "2026-12-09",
+  "findings": 0,
+  "blocking": 0,
+  "corrections": 6,
+  "format_notes": 1,
+  "notes": "review of the change against main: 199 changed lines since 6efc72c. Folder unchanged since the previous review's head. Recomputed every statement, Check and route of the eight new units (§§2.17-2.21, 3.20, 6.30, 12.23); of the seeded sample only §2.18 lies in changed text and was checked (the rest is untouched text, not re-verified); read 4 source locators (Hansen 2026 §§2.1, 2.3; Colmez-Dospinescu-Niziol §4.3.3; Hansen-Kaletha-Weinstein Lemma 3.1.1); resolved 11 supplier citations on main; automatic checks all passed; depcheck 0 problems, no UPWARD or CYCLE; Suggested.lean unchanged, no declarations, elaborates cleanly. No finding; 6 small corrections (2 on untouched text, 1 new: the source of §12.23 divides by p^Z, not by the uniformizer) and 1 format note; one licence question for the human reviewers.",
+  "text": "e69881959d54d8d9",
+  "carried": {
+   "from": "70e094aab616cc2b3f32cc1d354b37cd2f5de5f8",
+   "head": "e9bc6129c5ce7b55df71545feb1f1d2473031139",
+   "findings": 4,
+   "lines": 10,
+   "folders": [
+    "EndoscopicTransferAndUnitaryTraceComparison"
+   ],
+   "corrections": true,
+   "onto": "d24408a4e15879f7461f20f524ab6630d29be436"
+  }
+ }
+}
