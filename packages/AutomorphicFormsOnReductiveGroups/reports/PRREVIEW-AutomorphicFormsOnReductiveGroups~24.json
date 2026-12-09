@@ -1,0 +1,16 @@
+{
+ "review": {
+  "status": "accepted",
+  "reviewer": "independent-review-PRREVIEW-AutomorphicFormsOnReductiveGroups~24",
+  "head": "1d53fcfa8cbbb66c675c95b783697100c154e1c0",
+  "pr": 4856,
+  "folder": "AutomorphicFormsOnReductiveGroups",
+  "date": "2026-12-09",
+  "findings": 0,
+  "blocking": 0,
+  "corrections": 0,
+  "format_notes": 1,
+  "notes": "incremental re-review of 10 changed lines since ec19fa8: the four renames Submodule.IsLattice -> Submodule.IsFullLattice and the module path of the isotypic projectors were opened at the new Mathlib and Tau Ceti pins and are correct (the §5.6 rank-one Check holds only for the full notion); EtaleCohomologyFoundations F.4.0 resolved on main; no seeded sample target lies in a changed passage; automatic checks all passed; dependency check 0 problems; Suggested.lean elaborates with the one sorry warning; title and description agree with the head; previous format note N01 carried over.",
+  "text": "4b2e8b0eea5486e2"
+ }
+}
