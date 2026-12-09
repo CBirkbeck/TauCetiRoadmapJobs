@@ -1,0 +1,16 @@
+{
+ "review": {
+  "status": "accepted",
+  "reviewer": "independent-review-PRREVIEW-LanglandsParameterStacks~7",
+  "head": "55cb48fac3bdf98887ad906d6f476b9f6dceabe7",
+  "pr": 5059,
+  "folder": "LanglandsParameterStacks",
+  "date": "2026-12-09",
+  "findings": 0,
+  "blocking": 0,
+  "corrections": 2,
+  "format_notes": 1,
+  "notes": "review of the change against main: 20 changed lines since b1afaa5. Checked the new target 2.16 (statement, two consequences, four Checks) against Lawrence-Sawin Definitions 5.34-5.36 and Lemma 5.37 (pp. 55-56, arXiv v5; Annals 202 (2025) confirmed); the supplier sentence against ReductiveGroups layer 6 (Milne Cor. 22.43); the downstream bullet against MordellLawrenceVenkateshPartII section 2.3 at this head; 2.3's extension to disconnected groups against Fargues-Scholze printed p. 287. Seeded sample: 2.16 and 2.3 fall in changed or affected text; the other thirteen are untouched and unaffected. Previous review had no finding. Overlap: the connected case is ArithmeticGaloisRepresentations section 1.17 and SurfaceGroupCharacterVarieties section 6.4 on main (C01, not cited). Pull request description omits the consumer of 2.16 (C02); Layer 2 opening does not place 2.16 (N01). Automatic checks: worker's run all passed; my gate run passed apart from flagging the pull request's own 22 folders (set aside); depcheck 34 roadmaps, 160 edges, 0 problems; lake env lean exit 0, no output; Suggested.lean unchanged with 0 declarations; nothing changes outside the pull request's folders. Source independence: changed passages only, none shared.",
+  "text": "70a56f0989447868"
+ }
+}
