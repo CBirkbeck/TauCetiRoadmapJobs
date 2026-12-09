@@ -1,0 +1,16 @@
+{
+ "review": {
+  "status": "accepted",
+  "reviewer": "independent-review-PRREVIEW-QSeriesPartitionsAndMockModularForms~19",
+  "head": "34bb5531cb1502d46705b18cece37aa9a588dbbf",
+  "pr": 4856,
+  "folder": "QSeriesPartitionsAndMockModularForms",
+  "date": "2026-12-09",
+  "findings": 0,
+  "blocking": 0,
+  "corrections": 1,
+  "format_notes": 0,
+  "notes": "review of the change against main: 22 changed lines since 6efc72c. The declared gap classical-metaplectic-model is replaced by citations of MetaplecticAutomorphicForms §2.8a, added in the same pull request; §2.8a was checked against every citing site (5.2, 6.1, 6.3, 8.1, Layer 5/6/8 dependencies, scope sentence, supplier contract), with computed values for S̃²=Z, (S̃T̃)³=Z, σ(−I,−I)=−1, the Gaussian law at S̃, F_S over S in the w↦wg⁻¹ convention, ω(Z)=−i against the ρ_L convention, and the 5.2 lifted character law. Seeded sample checked where it falls in the change (5.1, 6.1, plus 5.2 locator) against Zwegers2002; others lie in untouched text. Dependency check 0 problems; Suggested.lean (unchanged) elaborates with sorry warnings only; worker's automatic checks all passed. One small correction on untouched text (extraction line numbers in locators).",
+  "text": "ff0ba29b2a968e3c"
+ }
+}
