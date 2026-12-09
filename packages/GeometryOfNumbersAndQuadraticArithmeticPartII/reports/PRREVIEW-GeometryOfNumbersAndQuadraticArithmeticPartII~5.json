@@ -1,0 +1,27 @@
+{
+ "review": {
+  "status": "accepted",
+  "reviewer": "independent-review-PRREVIEW-GeometryOfNumbersAndQuadraticArithmeticPartII~5",
+  "head": "efa4dcac9b7996bf4a573256553de17f9e4b4714",
+  "pr": 4811,
+  "folder": "GeometryOfNumbersAndQuadraticArithmeticPartII",
+  "date": "2026-12-09",
+  "findings": 0,
+  "blocking": 0,
+  "corrections": 2,
+  "format_notes": 1,
+  "notes": "review of the change against main: 4 changed lines since 7d85c93; checked the edited §5.3 Needs line and the QuadraticFormInvariants contract against the QuadraticFormInvariants Layer 9 exact-sequence unit this pull request adds (same hypotheses; ℚ₂, 𝔽₃ and ℝ instances computed); seeded sample: only §5.3 falls in the change, checked at CDHHLMNNS-III-v4 Example 2.3.14 p. 47, Lam-2005 uncertified; previous review had no finding, folder unchanged since its head; elaboration sorry-only at lines 53, 83, 111, 124; depcheck 0 problems; worker's checks all passed; nothing changed outside the pull request's own roadmap folders; pull request text read; conditional on three remaining declared gaps",
+  "text": "962e679f6135d34f",
+  "carried": {
+   "from": "efa4dcac9b7996bf4a573256553de17f9e4b4714",
+   "head": "edebf4f71f9f05d99908077d87d390ebf48172f6",
+   "findings": 1,
+   "lines": 2,
+   "folders": [
+    "GeometryOfNumbersAndQuadraticArithmeticPartII"
+   ],
+   "corrections": true,
+   "onto": "012f4e27676618d9db058669c3c5d4612353f754"
+  }
+ }
+}
