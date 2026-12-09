@@ -1,0 +1,16 @@
+{
+ "review": {
+  "status": "accepted",
+  "reviewer": "independent-review-PRREVIEW-MetastabilityAndCapacitiesOfMarkovChains~1",
+  "head": "4efbb2e5ece01c9d5d3639347ea72f3563e856e0",
+  "pr": 4858,
+  "folder": "MetastabilityAndCapacitiesOfMarkovChains",
+  "date": "2026-12-09",
+  "findings": 0,
+  "blocking": 0,
+  "corrections": 2,
+  "format_notes": 3,
+  "notes": "Full review. All 13 sampled targets (1.1-4.5) recomputed on the README's triangle and two-well networks and tested on random connected networks (about 200,000 instances, no failure); 17 source locators read in BEGK (arXiv math/0007160v1) and Landim (arXiv 1807.04144v1); 15 library declarations opened at the pins; supplier citations to ElectricalNetworksAndRandomWalks, HittingAndCoverTimes and MarkovChainMixing resolved on main; the eleven credited outside declarations opened at their commits. Automatic checks all passed; dependency check 0 problems; Suggested.lean elaborates with 17 sorry warnings only; one-tactic probe closes none; two downstream statements elaborated in scratch. Two small corrections (description of BEGK Theorem 3.5; Theorem 1.3 (ii) missing from the not-treated list) and three format notes. One licence question for the human reviewers.",
+  "text": "3c60640127f94ec8"
+ }
+}
