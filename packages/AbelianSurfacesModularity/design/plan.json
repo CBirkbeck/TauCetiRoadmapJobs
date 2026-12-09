@@ -3049,12 +3049,6 @@
     "needs": "For a pure general-type weight-two system realized by an abelian surface with good ordinary reduction at finitely many primes, choose a global automorphic representation with its Arthur parameter, spherical and ordinarily stabilized at those primes, preserving the other prescribed local members and the archimedean weight, and identify its ordinary Galois attachment at each chosen prime."
   },
   {
-    "slug": "forward-singular-spin-transfer",
-    "supplier": "EndoscopicTransferAndUnitaryTraceComparison",
-    "section": "11.1",
-    "needs": "Supply the forward cuspidal spin transfer from a singular weight-two GSp₄ representation with absolutely irreducible attached Galois representation, with every-place parameters and central-character twists, as well as the classification-based exclusion of nongeneral types."
-  },
-  {
     "slug": "all-place-exterior-transfers",
     "supplier": "AutomorphicLFunctionsAndLocalFactors",
     "section": "AL.4",
