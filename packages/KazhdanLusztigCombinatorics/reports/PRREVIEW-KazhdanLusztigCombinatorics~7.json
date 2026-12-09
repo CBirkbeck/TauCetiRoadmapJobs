@@ -1,0 +1,16 @@
+{
+ "review": {
+  "status": "accepted",
+  "reviewer": "independent-review-PRREVIEW-KazhdanLusztigCombinatorics~7",
+  "head": "9531ed5cb0ecee2ea9d9f176423ecadead4f887d",
+  "pr": 4814,
+  "folder": "KazhdanLusztigCombinatorics",
+  "date": "2026-12-09",
+  "findings": 0,
+  "blocking": 0,
+  "corrections": 0,
+  "format_notes": 1,
+  "notes": "incremental re-review of 5 changed lines since be84295: the previous format note N01 is repaired; the new sentence of 1.2 (finite-W right matrices are v times the normalized right operators at c = v - v^-1, braid relation homogeneous) was recomputed from the pinned definitions heckeRightMatrix and heckeRightMul and matches the pinned theorem heckeRightMatrix_eq_toMatrix_heckeRightMul; no seeded-sample locator falls in the changed passage and Bjorner-Brenti remains unreadable (not verifiable, flagged to the humans); automatic checks all passed, dependency check 0 problems, Suggested.lean elaborates with six sorry warnings only; pull request text agrees with the head; no change outside the folder.",
+  "text": "bc8fd4cb044d30a9"
+ }
+}
