@@ -1,0 +1,16 @@
+{
+ "review": {
+  "status": "accepted",
+  "reviewer": "independent-review-PRREVIEW-CountingBundlesAndHallAlgebrasOfCurves~10",
+  "head": "dbb307908fdee0e395cb3ca43d68b82beb535dea",
+  "pr": 4811,
+  "folder": "CountingBundlesAndHallAlgebrasOfCurves",
+  "date": "2026-12-08",
+  "findings": 0,
+  "blocking": 0,
+  "corrections": 3,
+  "format_notes": 1,
+  "notes": "review of the change against main: 58 changed lines since 7d85c93. Checked HabiroNahmSeries §5.8 at this head clause by clause against the rewritten supplier contract and against every ring where the roadmap takes Exp/Log (S16's K_g[[z,T]], §2.3 specialization, §4.9 rank-one Check). Sampled targets in changed sections (§0.1, §8.3, §11.6) verified against S16 §§1.1, 1.4, 8 and MS14 §4; the other 12 sampled targets lie in untouched text. Gate: all scanners 0 except outside-folder=44 (the PR's own folders; residual outside diff empty); depcheck 0 problems; Suggested.lean (unchanged) elaborates with only sorry warnings; #check @ and one-tactic probes clean. No layer or item removed. Remarks: C01 (line 1544 credits §5.8 with Adams operations that §0.1 defines), C02 (PR text omits this roadmap), C03 and N01 on untouched text (bundleDegree duplicates pinned vectorBundleDegree; private extraction line locators).",
+  "text": "b84675e18f4df600"
+ }
+}
