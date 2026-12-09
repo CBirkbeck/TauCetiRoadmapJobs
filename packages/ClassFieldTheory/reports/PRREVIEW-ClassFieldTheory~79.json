@@ -1,0 +1,16 @@
+{
+ "review": {
+  "status": "accepted",
+  "reviewer": "independent-review-PRREVIEW-ClassFieldTheory~79",
+  "head": "fdb346796fed5033590f0127cf316a62c0e94ee6",
+  "pr": 4811,
+  "folder": "ClassFieldTheory",
+  "date": "2026-12-09",
+  "findings": 0,
+  "blocking": 0,
+  "corrections": 0,
+  "format_notes": 2,
+  "notes": "incremental re-review of 42 changed lines since a1addea: the previous C01 is repaired (the two placewise Hilbert-symbol comparisons of Layer 14 and Scope now carry names the pinned Tau Ceti declares, opened in NumberTheory/QuadraticForm/Global/CohomologicalSymbol.lean and computed on K=Q at 3 and at the real place); PROGRESS.md and STATUS.md changed only by the merge of main; the pull request text agrees with the head; automatic checks all passed, depcheck 0 problems, Suggested.lean elaborates with ten sorry warnings only; two format notes carried over; one licence fact for the human reviewers.",
+  "text": "dc7a82df2520c620"
+ }
+}
