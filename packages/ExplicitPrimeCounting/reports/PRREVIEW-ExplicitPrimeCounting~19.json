@@ -1,0 +1,16 @@
+{
+ "review": {
+  "status": "accepted",
+  "reviewer": "independent-review-PRREVIEW-ExplicitPrimeCounting~19",
+  "head": "dbb307908fdee0e395cb3ca43d68b82beb535dea",
+  "pr": 4811,
+  "folder": "ExplicitPrimeCounting",
+  "date": "2026-12-09",
+  "findings": 0,
+  "blocking": 0,
+  "corrections": 4,
+  "format_notes": 2,
+  "notes": "review of the change against main: 527 changed lines since 7d85c93. Checked: the seven new sections (1.8, 3.9, 3.10, 4.8-4.10, 6.8), every constant recomputed (Axler2018MertensRange sieved to 2e8, SchoenfeldMertensRange on [13.5, 2657], 6.8's route at both parities) and checked against ramare2013aa, ramare-rumely-1996, schoenfeld-1976, mcgowntrevinotrudgian2016, vanlalngaia-2017 and BKLNW; the six closed gaps re-pointed to ExplicitZetaBounds 0.2-0.4b, 5.3, 7.6, 7.9, 8.1, 8.3 on main (resolved); base-to-head comparison: no layer or item removed; seeded sample where touched (3.4, 3.7, 7.3 locators; 2.6, 3.2, 3.8, 6.1, 6.5, 6.7 citations); gate rerun (only TeX false positives in wrapped code spans and the PR's own folders), depcheck 0 problems, elaboration 16 sorry warnings only. Corrections: 1.8 provenance of RamarePsiRange; BMOR record unnamed in 6.1/6.5 statements; ZetaLogDerivRecord unnamed in 6.8; Layer 4/6 Dependencies incomplete.",
+  "text": "b84675e18f4df600"
+ }
+}
