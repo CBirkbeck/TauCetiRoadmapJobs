@@ -1,0 +1,16 @@
+{
+ "review": {
+  "status": "accepted",
+  "reviewer": "independent-review-PRREVIEW-ScatteredSpacesAndCantorBendixsonRank~2",
+  "head": "e692782b2f34b399a8182e081561831fdcabe5e3",
+  "pr": 3355,
+  "folder": "ScatteredSpacesAndCantorBendixsonRank",
+  "date": "2026-12-09",
+  "findings": 0,
+  "blocking": 0,
+  "corrections": 0,
+  "format_notes": 2,
+  "notes": "incremental re-review of 18 changed lines since 794e2ba: the renaming of Mathlib's iteratedDerivedSet and perfectKernel to root-namespace names and the scoped notation were checked against the pinned Mathlib (deprecated aliases confirmed); all 36 Mathlib names of the supplier contracts resolve by #check and Perfect.mk_eq_continuum was read in the pinned Tau Ceti; Suggested.lean elaborates with 10 sorry warnings only; dependency check 0 problems; automatic checks all passed; title and description agree with the head; the previous review had no finding, its two format notes are carried.",
+  "text": "18dca21804cb3055"
+ }
+}
