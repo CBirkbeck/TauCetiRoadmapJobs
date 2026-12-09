@@ -1,0 +1,16 @@
+{
+ "review": {
+  "status": "accepted",
+  "reviewer": "independent-review-PRREVIEW-JackIntegralTransforms~5",
+  "head": "21f9340177b191a37dbc81023ff571683915dd2e",
+  "pr": 4816,
+  "folder": "JackIntegralTransforms",
+  "date": "2026-12-09",
+  "findings": 0,
+  "blocking": 0,
+  "corrections": 1,
+  "format_notes": 0,
+  "notes": "incremental re-review of 51 changed lines since ce7bb65. Checked: the three remarks of the previous report (C01, N01, N02) are repaired; the new target 1.2a against Rösler 2020 Theorem 5.2 and its proof (n = 1 recomputed, d_n convention); the rewritten misprint note of 1.1b recomputed against the proof of Brennecken–Rösler Theorem 3.3, Case 2; Opdam printed pages 350–352; the Needs lines after the move (no cycle: 2.1 → 2.1a → 1.2a → 2.2). Seeded sample checked where the diff touches it (seven of eight targets). Automatic checks all passed; dependency check 0 problems; Suggested.lean unchanged and elaborates with three sorry warnings only; supplier citations resolved (SpecialFunctionsGamma §10.2–10.3 on main, MacdonaldPolynomials §3 at its open head); pull request text agrees with the head. One small correction: two pointers left behind by the move to 1.2a.",
+  "text": "25be652059b57e6b"
+ }
+}
