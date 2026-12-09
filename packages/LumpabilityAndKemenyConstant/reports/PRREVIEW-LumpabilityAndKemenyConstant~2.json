@@ -1,0 +1,16 @@
+{
+ "review": {
+  "status": "needs_changes",
+  "reviewer": "independent-review-PRREVIEW-LumpabilityAndKemenyConstant~2",
+  "head": "3dff577b73afaf73bccdffd98c153c2f8ba9144c",
+  "pr": 3196,
+  "folder": "LumpabilityAndKemenyConstant",
+  "date": "2026-12-09",
+  "findings": 1,
+  "blocking": 1,
+  "corrections": 4,
+  "format_notes": 3,
+  "notes": "incremental re-review of 26 changed lines since 920f509: every changed Mathlib and Tau Ceti name opened at the new pins (all correct); the pinned Tau Ceti now defines Kernel.transitionMatrix, Measure.stationaryMatrix and Kernel.fundamentalMatrix, which Suggested.lean copies and the README says the pins lack (R01, P2), verified by elaborating a copy stated on the library's definitions (ten sorry warnings only) and proving 3.1 there from the pinned rank-one identity; previous small corrections and format notes accounted for (one partly repaired, four not); cross-roadmap citations resolved (two suppliers now on main); dependency check 0 problems; Suggested.lean elaborates with ten sorry warnings only; automatic checks all passed; pull-request description read against the head (C04).",
+  "text": "9f1f6aba3d27dcc1"
+ }
+}
