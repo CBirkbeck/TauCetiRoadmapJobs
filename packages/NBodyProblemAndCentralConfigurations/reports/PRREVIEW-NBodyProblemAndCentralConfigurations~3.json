@@ -1,0 +1,16 @@
+{
+ "review": {
+  "status": "accepted",
+  "reviewer": "independent-review-PRREVIEW-NBodyProblemAndCentralConfigurations~3",
+  "head": "22651bd1008225a493a6727e043adc187efba999",
+  "pr": 4352,
+  "folder": "NBodyProblemAndCentralConfigurations",
+  "date": "2026-12-09",
+  "findings": 0,
+  "blocking": 0,
+  "corrections": 2,
+  "format_notes": 1,
+  "notes": "review of the change against main: 2 changed lines since 29845f9. The one changed sentence (scope section, 'moment maps' to 'momentum maps') was read against HamiltonianSystems at its open head and the Layer 1 statements it cites were recomputed (adversarial table with values); layers, headings and Lean declarations compared with the merge base (none removed or changed); cross-roadmap citations resolved; dependency check 0 problems; Suggested.lean elaborates with 21 sorry warnings only; no change outside the pull request's own folders; pull-request text agrees with the head. No sampled locator lies in changed text, so no source was reread. The retired-name scan hit on HamiltonianSystems was set aside as a false positive (named as a non-dependency). Two small corrections and one format note, all in untouched text, none blocking.",
+  "text": "3d6dc70ee1a5ede4"
+ }
+}
