@@ -1,0 +1,27 @@
+{
+ "review": {
+  "status": "accepted",
+  "reviewer": "independent-review-PRREVIEW-HodgeClassesForJacquetLanglands~9",
+  "head": "0383a67b005b8dc4b87886e6c7721bb9cb621d31",
+  "pr": 4856,
+  "folder": "HodgeClassesForJacquetLanglands",
+  "date": "2026-12-09",
+  "findings": 0,
+  "blocking": 0,
+  "corrections": 1,
+  "format_notes": 0,
+  "notes": "review of the change against main: 67 changed lines since 6efc72c. The folder is unchanged since the previous reviewed head; the two citations that replace closed gaps (GL2AutomorphicRepresentationsAndTransfer R17.3.13, MetaplecticAutomorphicForms 3.45) were re-read at this head against the former contracts and their uses in 0.2, 0.5, 6.1, 10.3-10.9; seeded sample checked where it falls in the change (0.2); Wal85 and IP23 locators re-read; automatic checks all passed; depcheck 0 problems; Suggested.lean elaborates with three sorry warnings only. One small correction carried over (Scope bullet does not name R17.3.13).",
+  "text": "f8bdc46a5eb026c6",
+  "carried": {
+   "from": "0383a67b005b8dc4b87886e6c7721bb9cb621d31",
+   "head": "c0fe9fc2f7f1f89381537494693c9e71eed1b860",
+   "findings": 1,
+   "lines": 8,
+   "folders": [
+    "HodgeClassesForJacquetLanglands"
+   ],
+   "corrections": true,
+   "onto": "e9bc6129c5ce7b55df71545feb1f1d2473031139"
+  }
+ }
+}
