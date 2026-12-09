@@ -1,0 +1,27 @@
+{
+ "review": {
+  "status": "accepted",
+  "reviewer": "independent-review-PRREVIEW-MappingClassGroupsAndCanonicalRepresentations~7",
+  "head": "a1addea0416944c496ea37a50b870d01fa88b325",
+  "pr": 4811,
+  "folder": "MappingClassGroupsAndCanonicalRepresentations",
+  "date": "2026-12-09",
+  "findings": 0,
+  "blocking": 0,
+  "corrections": 4,
+  "format_notes": 1,
+  "notes": "incremental re-review of 9 changed lines since 2defaf5. Checked: the two rewritten Klevdal-Patrikis locators against KP20 (footnote 3 of section 5.2; proof of Theorem 1.2 in section 6.2); the corrected file path of TauCeti.FreeGroup.nielsenMul and every library path and Tau Ceti contract name of the README at the new pins (one stale name, IsFreeGroup.commute_iff_exists_common_zpow, now Mathlib's IsFreeGroup.commute_iff_exists_zpow; Nielsen generation now proved at the pin, so one contract sentence is out of date); IG section IG.1.5 at this head; the dependency check (0 problems, no UPWARD or CYCLE); elaboration of Suggested.lean (six sorry warnings only, no set_option); automatic checks all passed; no change outside the pull request's own folders; pull request text (one unstated change). The seeded sample falls outside the changed passages. No finding; previous small correction C01 repaired, C02 and N01 carried.",
+  "text": "2a7b0e5a05ed1ad1",
+  "carried": {
+   "from": "a1addea0416944c496ea37a50b870d01fa88b325",
+   "head": "b7977b8afe2a4ca716a14313aa2d96282c44da19",
+   "findings": 4,
+   "lines": 147,
+   "folders": [
+    "MappingClassGroupsAndCanonicalRepresentations"
+   ],
+   "corrections": true,
+   "onto": "bc143b0c1a0d586b3dc46455f35d1ed53a5516db"
+  }
+ }
+}
