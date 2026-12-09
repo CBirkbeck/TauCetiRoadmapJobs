@@ -1,0 +1,28 @@
+{
+ "review": {
+  "status": "accepted",
+  "reviewer": "independent-review-PRREVIEW-FreeGroupsAndLimitGroups~18",
+  "head": "3165910244bc42b154fe0e52a010c395a23937ae",
+  "pr": 2205,
+  "folder": "FreeGroupsAndLimitGroups",
+  "date": "2026-12-09",
+  "findings": 0,
+  "blocking": 0,
+  "corrections": 2,
+  "format_notes": 2,
+  "notes": "incremental re-review of 8 changed lines since 785b93e: the four changed README passages (sections 4.1, 4.2, 6.1, 11.5) read in context and recomputed; previous C01-C03 repaired, N01-N02 carried as format notes; sampled 11.4c checked against IFT Theorem 9, Claim 9 and Proposition 8; title and description read against the head and the merge base (two small corrections: no stated order with #4172, #4628, #4770, whose conflicts were confirmed at their heads, and three Tau Ceti pull requests called open that are merged); automatic checks all passed; depcheck 0 problems, no UPWARD or CYCLE; Suggested.lean elaborates with 13 sorry warnings only; no change outside the folder.",
+  "text": "1ad4bf35578c0d13",
+  "carried": {
+   "from": "3165910244bc42b154fe0e52a010c395a23937ae",
+   "head": "3165910244bc42b154fe0e52a010c395a23937ae",
+   "findings": 2,
+   "lines": 0,
+   "folders": [],
+   "corrections": true
+  },
+  "rewrote": {
+   "from": "24718e537137cfca",
+   "to": "1ad4bf35578c0d13"
+  }
+ }
+}
