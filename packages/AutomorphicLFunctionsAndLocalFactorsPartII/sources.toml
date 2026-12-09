@@ -268,3 +268,18 @@ status = "certified"
 accessed = "2026-12-09"
 version_note = "arXiv v3 (14 March 2017); locators and pages are those of v3, not the journal pagination"
 cited_for = ["10.8"]
+
+[[source]]
+id = "CHEN06"
+authors = "Jiang-Ping Jeff Chen"
+title = "The n × (n − 2) local converse theorem for GL(n) over a p-adic field"
+year = 2006
+venue = "Journal of Number Theory 120"
+doi = "10.1016/j.jnt.2005.12.001"
+locator_scheme = "theorem"
+locator = "Lemma 3.1; Proposition 3.1"
+url = "https://doi.org/10.1016/j.jnt.2005.12.001"
+licence_class = "none"
+status = "uncertified"
+version_note = "paywalled; cited by its locator without the text"
+cited_for = ["10.8"]
