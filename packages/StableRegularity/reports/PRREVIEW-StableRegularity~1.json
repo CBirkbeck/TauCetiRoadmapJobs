@@ -1,0 +1,16 @@
+{
+ "review": {
+  "status": "accepted",
+  "reviewer": "independent-review-PRREVIEW-StableRegularity~1",
+  "head": "e57f114d3078d590ee43e48764cbe6eea4d76d22",
+  "pr": 4820,
+  "folder": "StableRegularity",
+  "date": "2026-12-09",
+  "findings": 0,
+  "blocking": 0,
+  "corrections": 3,
+  "format_notes": 1,
+  "notes": "Full review. All 13 sampled targets checked against the published Malliaris-Shelah paper and the published Notes (13 locators read; Hodges Lemma 6.7.9 not readable, listed as not verifiable). Every statement recomputed by hand: the counterexample to Claim 5.13(3), the bridge lemma, the sampling estimate, the splitting lemma, the parameter calculation 39/92 and the bounds 2(8/eps)^t and 2(4/eps)^(2t), Claim 5.17 against Mathlib's IsUniform. Library declarations opened at the pins (Mathlib Shatter, Uniform, Density, SubGaussian; Tau Ceti McDiarmid). No duplication in Mathlib, Tau Ceti, main or open roadmap pull requests. Dependency check: 0 problems. Automatic checks all passed. Suggested.lean elaborates with ten sorry warnings only; one-tactic probe closes none of the ten. Two source errors recorded (Claim 5.13(3) of the paper, Corollary 1.16 of the Notes). Three questions for the human reviewers.",
+  "text": "993b999e9ab9afcb"
+ }
+}

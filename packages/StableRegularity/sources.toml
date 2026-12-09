@@ -1,0 +1,37 @@
+schema = "tauceti-roadmap-sources/v1"
+roadmap = "StableRegularity"
+
+[[source]]
+id = "MalliarisShelah2014"
+authors = "M. Malliaris, S. Shelah"
+title = "Regularity lemmas for stable graphs"
+year = 2011
+venue = "Trans. Amer. Math Soc, 366 (2014), 1551-1585"
+arxiv = "1102.3904v1"
+locator_scheme = "theorem"
+locator = "Theorem 5.18"
+url = "https://arxiv.org/abs/1102.3904v1"
+fetched_from = "https://arxiv.org/pdf/1102.3904v1"
+fetched_at = "2026-12-09T01:37:29Z"
+sha256 = "848b8a5bcaddf087bc2870ef27c937b6d99d9cc6c5fb41880507e3d900f8a430"
+licence_class = "open-repository"
+status = "certified"
+accessed = "2026-12-09"
+version_note = "arXiv v1; the published version (Trans. AMS 366) was also read from the author page https://shelah.logic.at/files/95896/978.pdf"
+cited_for = ["5.2"]
+
+[[source]]
+id = "MalliarisShelahNotes2021"
+authors = "M. Malliaris, S. Shelah"
+title = "Notes on the stable regularity lemma"
+year = 2020
+locator_scheme = "theorem"
+locator = "Fact 1.7(1)"
+url = "https://shelah.logic.at/files/217705/notes_on_the_stable_regularity_lemma.pdf"
+fetched_from = "https://shelah.logic.at/files/217705/notes_on_the_stable_regularity_lemma.pdf"
+fetched_at = "2026-12-09T01:40:45Z"
+sha256 = "b635f29554516dd715b0b660d0495967c09c1964c218387a1a3b00404d46e67e"
+licence_class = "author-page"
+status = "certified"
+accessed = "2026-12-09"
+cited_for = ["0.2"]
