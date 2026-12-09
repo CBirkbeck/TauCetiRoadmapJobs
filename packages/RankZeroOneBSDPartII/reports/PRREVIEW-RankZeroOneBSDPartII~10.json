@@ -1,0 +1,24 @@
+{
+ "review": {
+  "status": "accepted",
+  "reviewer": "independent-review-PRREVIEW-RankZeroOneBSDPartII~10",
+  "head": "0274a6ae727a11b57feeb2df55f3aa9faf0f4129",
+  "pr": 4867,
+  "folder": "RankZeroOneBSDPartII",
+  "date": "2026-12-09",
+  "findings": 0,
+  "blocking": 0,
+  "corrections": 1,
+  "format_notes": 1,
+  "notes": "review of the change against main: 18 changed lines since a0d9a08. Checked: the previous finding (repaired: the quadratic factorization contract now cites EllipticCurveModularity R29.6 and GrossZagierAndArithmeticHeights §8.3, both resolved at this head); the Needs and Dependencies lines of §§1.1, 2.3, 3.1 and Layers 2-3; sampled CGLS locators for §§1.1, 2.3, 3.1 against the text; adversarial table with computed Euler factors, central orders and root signs; dependency check 0 problems; automatic checks all passed; Suggested.lean elaborates (no declarations). One small correction (description still lists the gap as open), one format note on untouched text.",
+  "text": "4cb55a0913e84e22",
+  "carried": {
+   "from": "0274a6ae727a11b57feeb2df55f3aa9faf0f4129",
+   "head": "0274a6ae727a11b57feeb2df55f3aa9faf0f4129",
+   "findings": 1,
+   "lines": 0,
+   "folders": [],
+   "corrections": true
+  }
+ }
+}
