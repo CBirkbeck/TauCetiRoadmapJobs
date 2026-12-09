@@ -1,0 +1,16 @@
+{
+ "review": {
+  "status": "accepted",
+  "reviewer": "independent-review-PRREVIEW-SymmetricGroupBlocks~4",
+  "head": "af19cf755d10b29f09209c7b298b2f3a2c094f98",
+  "pr": 3512,
+  "folder": "SymmetricGroupBlocks",
+  "date": "2026-12-09",
+  "findings": 0,
+  "blocking": 0,
+  "corrections": 1,
+  "format_notes": 2,
+  "notes": "incremental re-review of 59 changed lines since c52b91b. Checked: each small correction and format note of the previous report against this head (C01-C03, N01, N02 repaired; N03 partly; N04 not); the Vershik-Okounkov locators (Prop 5.3, Thm 5.8, Prop 6.1) against the cached text; Nat.Partition.Dominates and the docstring's missing-carrier claims at the pinned Tau Ceti; ModularSchurWeyl, TypeAHeckeAlgebras and TemperleyLieb 5.1 on main; the dependency check (0 problems); elaboration of Suggested.lean (16 sorry warnings only); automatic checks all passed; title and description agree with the head. Seeded sample checked where it falls in the changed passages (1.5 only).",
+  "text": "4fa07d78bd4436d4"
+ }
+}
