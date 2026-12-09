@@ -1,0 +1,16 @@
+{
+ "review": {
+  "status": "needs_changes",
+  "reviewer": "independent-review-PRREVIEW-ModularityAndLanglandsExtensionsPartII~11",
+  "head": "71836618da0985ea68d50c8a04c45df0b4261cc8",
+  "pr": 4867,
+  "folder": "ModularityAndLanglandsExtensionsPartII",
+  "date": "2026-12-09",
+  "findings": 1,
+  "blocking": 1,
+  "corrections": 1,
+  "format_notes": 1,
+  "notes": "review of the change against main: 21 changed lines since a0d9a08. Checked: the re-pointing of gap:auxiliary-place-reducible-lifting to PotentialAutomorphyInfrastructurePartII §8.18 in §§11.6 and 13.8, the Layer 11 and Layer 13 dependency lists, and the two supplier-contract paragraphs; §8.18 against the former contract and against th24 Theorem 7.5 (p. 44, proof p. 45); the seeded target §11.6 against nt26 Proposition 3.9 (pp. 20-21); the other 14 seeded targets are outside the change. Finding R01 (P2): §8.18 and the contract assume rho semisimple, but §11.6 applies them to a deformation-ring point not shown semisimple, and th24 does not assume it. Dependency check: 0 problems. Gate: all checks pass. A manual rerun flags the pull request's own 30 folders as outside the folder (false positive). Suggested.lean is unchanged and elaborates with sorry at lines 103 and 123 as the only warnings. Overlap: #4629 changes this roadmap and conflicts in two supplier READMEs, and the description states no order (C01).",
+  "text": "539d9c416b864222"
+ }
+}
