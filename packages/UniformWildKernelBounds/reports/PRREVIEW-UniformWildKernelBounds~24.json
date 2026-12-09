@@ -1,0 +1,16 @@
+{
+ "review": {
+  "status": "accepted",
+  "reviewer": "independent-review-PRREVIEW-UniformWildKernelBounds~24",
+  "head": "e0cd262fbbe7d888bf3e1e72c0131fea27ff4e9c",
+  "pr": 4880,
+  "folder": "RiemannHypothesisForDirichletLFunctions/UniformWildKernelBounds",
+  "date": "2026-12-09",
+  "findings": 0,
+  "blocking": 0,
+  "corrections": 1,
+  "format_notes": 1,
+  "notes": "review of the change against main: 4 changed lines since a7c9b7b. Both lines repoint the citation of 3.17(a) from NoncommutativeAndEquivariantIwasawa §F.6 to §F.6.3; the subsection was read at this head and proves de Rham iff potentially semistable over every perfect-residue p-adic field, covering the finite extensions used. PadicHodgeTheory §§3.6, 5.1, 5.3 and the other changed suppliers cited here were checked against the diff. None of the 15 sampled sections is changed or affected, so no source locator was due. Automatic checks pass (the outside-folder report of a hand run set aside: the other folders are the pull request's own); depcheck 0 problems; Suggested.lean elaborates with no messages and declares nothing. No layer or item removed. One small correction (description omits the subdivision of §F.6) and one format note (contract line still says §F.6).",
+  "text": "e1c7bda27f848f13"
+ }
+}
