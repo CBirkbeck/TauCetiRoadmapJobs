@@ -1,0 +1,16 @@
+{
+ "review": {
+  "status": "accepted",
+  "reviewer": "independent-review-PRREVIEW-AutomorphicCongruences~19",
+  "head": "bc160634f3006c47a3d6f38ea9e678773fee410f",
+  "pr": 4867,
+  "folder": "AutomorphicCongruences",
+  "date": "2026-12-09",
+  "findings": 0,
+  "blocking": 0,
+  "corrections": 0,
+  "format_notes": 0,
+  "notes": "review of the change against main: 16 changed lines since a0d9a08. Eight rewritten sentences (sections 1.11, 3.1, 3.4, 3.10, 7.9, 8.1, Downstream consumers, Scope and ownership) checked: every cited section of ModularIwasawaMainConjectures resolved at this head, the two section lists equal the set of sections that roadmap cites, the removed gap is named nowhere. Seeded sample: 3.1 and 3.10 changed, 4.5 and 7.10 affected, all four checked against FW, BCS and Kato at their locators; 11 source locators read (SU, FW, BCS, Kato). Adversarial table with computed values for 10 statements. Automatic checks all passed; dependency check 0 problems, no UPWARD or CYCLE; Suggested.lean unchanged, elaborates with exit 0 and no warning. No layer or item removed; previous review had no findings. One source issue recorded (FW remark after Assumption 2.1). Not verifiable: published page of the BCS proof in untouched text.",
+  "text": "879198c3ff176a7b"
+ }
+}
