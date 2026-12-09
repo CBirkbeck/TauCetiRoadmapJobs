@@ -1,0 +1,16 @@
+{
+ "review": {
+  "status": "accepted",
+  "reviewer": "independent-review-PRREVIEW-LevelOneAutomorphicFormsForClassicalGroups~11",
+  "head": "bc160634f3006c47a3d6f38ea9e678773fee410f",
+  "pr": 4867,
+  "folder": "LevelOneAutomorphicFormsForClassicalGroups",
+  "date": "2026-12-09",
+  "findings": 0,
+  "blocking": 0,
+  "corrections": 2,
+  "format_notes": 0,
+  "notes": "review of the change against main: 12 changed lines since a0d9a08. Checked the replacement of gap:same-type-pair-root-number by ModularityAndLanglandsExtensions §3.33. At this head §3.33 is new (absent on main and at the merge base), has a single owner and fits §1.8's generality and premises. Also checked same-type and opposite-type root numbers computed on both sides; the affected Layer 5 Dependencies and Scope lists (C01); CT20 §2.2, (2.3.2)-(2.3.3), footnote 7, §5.1 and Prop. 4.1 (seeded §5.7, the only seeded target in affected text). Automatic checks all passed; dependency check 0 problems; Suggested.lean unchanged, elaborates with four sorry warnings.",
+  "text": "49ff25e7b66f9c7d"
+ }
+}
