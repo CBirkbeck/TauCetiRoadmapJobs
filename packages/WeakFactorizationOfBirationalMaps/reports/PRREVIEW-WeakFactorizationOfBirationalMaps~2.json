@@ -1,0 +1,26 @@
+{
+ "review": {
+  "status": "accepted",
+  "reviewer": "independent-review-PRREVIEW-WeakFactorizationOfBirationalMaps~2",
+  "head": "0863f6bd1c8e5ae31da3b43648956e9a2e0acddd",
+  "pr": 4809,
+  "folder": "WeakFactorizationOfBirationalMaps",
+  "date": "2026-12-09",
+  "findings": 0,
+  "blocking": 0,
+  "corrections": 3,
+  "format_notes": 2,
+  "notes": "Full review of an unchanged head. The previous review had no findings; its three small corrections and two format notes are unrepaired and restated after re-derivation. Seeded sample of 15 targets (1.2, 2.1, 2.3, 3.5, 4.1, 4.3, 4.4, 6.1, 6.2, 6.3, 6.4, 7.1, 8.1, 8.2, 8.3): 62 source locators opened in 6 cached texts, all matching; the README's departure from Abramovich-Temkin 2019 5.3.4-5.3.6 (charts at the walls) recomputed and confirmed. Adversarial table of 23 rows with computed values. Automatic checks rerun: all passed; dependency check 0 problems, no UPWARD or CYCLE; Suggested.lean elaborates with sorry as the only warning; #check of the five declarations matches the README; one-tactic probe does not close the headline. Cross-roadmap citations resolved at current heads; three declared gaps slug-matched in the plan; no second owner found among open pull requests or main.",
+  "text": "9a6d2f9133657e32",
+  "carried": {
+   "from": "0863f6bd1c8e5ae31da3b43648956e9a2e0acddd",
+   "head": "b5f451c57e6550b894754efdc6a77d750b74cb6b",
+   "findings": 3,
+   "lines": 15,
+   "folders": [
+    "WeakFactorizationOfBirationalMaps"
+   ],
+   "corrections": true
+  }
+ }
+}
