@@ -2087,18 +2087,6 @@
     "needs": "For dominant μ and basic b∈B(G,μ), prove the elliptic character formula of HKW22 Theorem 6.5.2 for i₁* T_(V_μ dual) i_b! and i_b* T_(V_μ) i₁! in Hansen's labels, that is for the supplier's i₁* T^AG_(V_μ) i_b! and i_b* T^AG_(V_μ dual) i₁!, with the sign of (3.3.3), transported from HKW's star extension by smooth duality and inversion (HKW22 line 3018 and line 3190)."
   },
   {
-    "slug": "elliptic-torus-representatives",
-    "supplier": "EndoscopicTransferAndUnitaryTraceComparison",
-    "section": "§§1.3–1.16, maximal tori",
-    "needs": "For every connected reductive G over E/ℚ_p finite, provide finiteness of the set of G(E)-conjugacy classes of maximal E-tori of G (HKW22, Lemma 3.1.1 and proof, p. 13; HKW22 line 577)."
-  },
-  {
-    "slug": "stable-orbital-inversion-duality",
-    "supplier": "EndoscopicTransferAndUnitaryTraceComparison",
-    "section": "§§2.1 and 2.4, inversion of stable orbital integrals",
-    "needs": "For every connected reductive G/E and strongly regular γ, prove SO_γ(f^vee)=SO_(γ⁻¹)(f), so f↦f^vee preserves U(G), with the same centralizer measure for γ and γ⁻¹ (deduced by inverting the integrand in HKW22, §3.4, p. 19, HKW22 line 891, and summing the stable classes of H26, §1.1, p. 1, H26 line 39)."
-  },
-  {
     "slug": "basic-invariant-comparison",
     "supplier": "BunGAndNewtonStrata",
     "section": "§1.36, comparison with the stable-class invariant",
@@ -2120,7 +2108,7 @@
     "slug": "kazhdan-cuspidal-decomposition",
     "supplier": "EndoscopicTransferAndUnitaryTraceComparison",
     "section": "§2.16",
-    "needs": "For every connected reductive G/E, identify the common kernels of irreducible characters, tempered characters, regular orbital integrals and conjugation commutators, split I(G) as cuspidal classes plus the annihilator of D_ell(G), and prove that a class f∈I(G) is cuspidal, every proper-Levi normalized constant term f_M being zero, if and only if its orbital integrals vanish at every non-elliptic regular semisimple element (H26, §2.1, pp. 4–5; H26 line 181, line 209 and line 240)."
+    "needs": "For every connected reductive G/E, identify the common kernels of irreducible characters, tempered characters, regular orbital integrals and conjugation commutators, split I(G) as cuspidal classes plus the annihilator of D_ell(G), and prove that a class f∈I(G) is cuspidal, every proper-Levi normalized constant term f_M being zero, if and only if its orbital integrals vanish at every non-elliptic regular semisimple element (H26, §2.1, pp. 4–5). EndoscopicTransferAndUnitaryTraceComparison §§2.20 and 2.21 state the common kernel of irreducible characters, regular semisimple orbital integrals and commutators, with the quotient I(G) (§2.20), and the criterion that a class is cuspidal exactly when its non-elliptic regular orbital integrals vanish (§2.21); this contract is for the rest: the tempered-character kernel and the splitting of I(G) into cuspidal classes and the annihilator of D_ell(G)."
   },
   {
     "slug": "arthur-stable-decompositions",
@@ -2139,12 +2127,6 @@
     "supplier": "EndoscopicTransferAndUnitaryTraceComparison",
     "section": "§2.16",
     "needs": "For every connected reductive G/E, provide a projection P_st:D_temp(G)→SD_temp(G) whose elliptic restriction is finite arithmetic averaging over rational classes in each stable class (H26, §2.1 and Lemma 2.6, pp. 6 and 10–11; H26 line 262 and line 501)."
-  },
-  {
-    "slug": "bounded-elliptic-orbital-integrals",
-    "supplier": "EndoscopicTransferAndUnitaryTraceComparison",
-    "section": "§2.1, compact elliptic orbital support",
-    "needs": "For every f∈H(G) and elliptic maximal E-torus T, prove that the closure in T(E) of {t∈T(E)∩G(E)_ell : O_t(f)≠0} is compact (H26, §2.3, p. 10; H26 line 486)."
   },
   {
     "slug": "stable-inner-character-transfer",
