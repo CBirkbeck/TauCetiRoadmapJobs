@@ -1,0 +1,16 @@
+{
+ "review": {
+  "status": "accepted",
+  "reviewer": "independent-review-PRREVIEW-ComputationalNumberTheory~9",
+  "head": "dbb307908fdee0e395cb3ca43d68b82beb535dea",
+  "pr": 4811,
+  "folder": "ComputationalNumberTheory",
+  "date": "2026-12-09",
+  "findings": 0,
+  "blocking": 0,
+  "corrections": 1,
+  "format_notes": 0,
+  "notes": "review of the change against main: 2 changed lines since 7d85c93 (the gap:local-two-quotient header removed from the HeightsRationalPointsAndObstructions contract). Checked: HeightsRationalPointsAndObstructions §1.17 on main states both the p-adic and the real doubling-index formulas and is earlier in the merge order; EffectiveDiophantineMethods §3.1 and §§3.18-3.19 here agree with it at g=1, with values computed for y^2=x^3-x over Q2, Q3 and R, y^2=x^3+1 and y^2=x^3-sqrt(2)x. Layers and items at the merge base all kept. Seeded sample spot-checked at the locator: 1.9 (Shoup Thm 10.3), 1.11 (Shoup Fig. 21.1), 2.23 (Milne Prop. 8.2), 3.10 (BCG Cor. 3.2); the other eleven lie in unaffected text. Dependency check 0 problems; Suggested.lean elaborates with 27 sorry warnings only; worker gate passed; no changes outside the PR's folders; #4628 and #4629 do not conflict in this file. One small correction on untouched scope text (line 2363, 'local field' overstates §1.17).",
+  "text": "b84675e18f4df600"
+ }
+}
