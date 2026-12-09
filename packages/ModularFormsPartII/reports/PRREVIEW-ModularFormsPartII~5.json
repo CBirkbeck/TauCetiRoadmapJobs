@@ -1,0 +1,16 @@
+{
+ "review": {
+  "status": "accepted",
+  "reviewer": "independent-review-PRREVIEW-ModularFormsPartII~5",
+  "head": "55cb48fac3bdf98887ad906d6f476b9f6dceabe7",
+  "pr": 5059,
+  "folder": "ModularFormsPartII",
+  "date": "2026-12-09",
+  "findings": 0,
+  "blocking": 0,
+  "corrections": 1,
+  "format_notes": 1,
+  "notes": "review of the change against main: 10 changed lines since b1afaa5. Checked: the replacement of gap:udc-rational-cusp-of-twisted-full-level by ModularCurvesPartII §8.8 in §§5.1 and 5.4, the Layer 5 Dependencies, the scope and the supplier contract, clause by clause against §8.8 at this head (m >= 3 against consumer levels >= 4; pairing, j-expansion and rational-descent instances); CDT25 locators of sample §5.1 and of §5.4 (Lemma 4.2.3 pp.655-656, Theorem 4.3.2 pp.656-657, (4.3.3) p.657); open revisions of ModularCurvesPartII (no §8.8) and of this README (other lines only); depcheck 0 problems; automatic checks all pass; Suggested.lean unchanged, elaborates with 15 sorry warnings only. Previous review had no findings; its two small corrections concern another pull request's §5.8 citation, absent here. C01: §5.1 could name Tau Ceti linearDisjoint_coeffIntermediateField; N01: name §8.8 instead of 'the rational cusp below'.",
+  "text": "70a56f0989447868"
+ }
+}
