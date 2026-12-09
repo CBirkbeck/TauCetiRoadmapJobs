@@ -1,0 +1,27 @@
+{
+ "review": {
+  "status": "accepted",
+  "reviewer": "independent-review-PRREVIEW-MordellLawrenceVenkateshPartII~6",
+  "head": "ac43bb3c9329ed9747e92b44973dcdccdeacc3b4",
+  "pr": 4811,
+  "folder": "MordellLawrenceVenkateshPartII",
+  "date": "2026-12-09",
+  "findings": 0,
+  "blocking": 0,
+  "corrections": 2,
+  "format_notes": 0,
+  "notes": "review of the change against main: 24 changed lines since 7d85c93. Checked: the changed Needs lines of 8.3 and 8.8, the Layer 8 Dependencies and the four ClassicalArithmeticCompletion contract bullets against that roadmap's sections 2.82-2.85 at this head, with Eulerian rows, moments, the difference law and log-concavity recomputed for n <= 7 and negative controls; seeded-sample targets 8.2 and 8.8 (the two in affected text; LS Lemmas A.2-A.3 p. 91 read, LV uncertified); merge-base README against head (11 layers kept); dependency check 0 problems; elaboration with sorry the only warning; the worker's automatic checks all passed; pull request text agrees with the head. Two small corrections (scope bullet incomplete; untouched extraction-line locators), no finding.",
+  "text": "4211b5fd15ced363",
+  "carried": {
+   "from": "ac43bb3c9329ed9747e92b44973dcdccdeacc3b4",
+   "head": "38a09c46b024235bc2510fc43e5dec9c0295a805",
+   "findings": 1,
+   "lines": 6,
+   "folders": [
+    "MordellLawrenceVenkateshPartII"
+   ],
+   "corrections": true,
+   "onto": "e3a66e5682109058635eec6f98ec4a518afc073c"
+  }
+ }
+}
