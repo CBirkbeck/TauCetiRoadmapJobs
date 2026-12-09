@@ -1,0 +1,16 @@
+{
+ "review": {
+  "status": "accepted",
+  "reviewer": "independent-review-PRREVIEW-LocallyAnalyticRepresentationsOfLocalGroups~4",
+  "head": "34bb5531cb1502d46705b18cece37aa9a588dbbf",
+  "pr": 4856,
+  "folder": "LocallyAnalyticRepresentationsOfLocalGroups",
+  "date": "2026-12-09",
+  "findings": 0,
+  "blocking": 0,
+  "corrections": 1,
+  "format_notes": 0,
+  "notes": "review of the change against main: 8 changed lines since 6efc72c; checked the replacement of gap:kostant-split-reductive by ArithmeticLocallySymmetricSpaces ALS.4.14 (present at this head, states the gap's needs, downward supply, no cycle), the unchanged statement of 4.6 recomputed on GL_2 and GL_3 and against Schraen Theoreme 4.10 p. 82 (the sampled target in the changed text), the record (no layer or item removed), gate (all pass; the check for files outside the folder flags the pull request's own 36 sibling folders and is set aside), depcheck 0 problems, Suggested.lean elaborates with no output; one small correction: the scope section names only ALS.4.5",
+  "text": "98e3234846f669b5"
+ }
+}
