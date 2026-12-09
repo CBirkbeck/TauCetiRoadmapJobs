@@ -1,0 +1,16 @@
+{
+ "review": {
+  "status": "accepted",
+  "reviewer": "independent-review-PRREVIEW-ModularDataClassificationCertificates~11",
+  "head": "866931379a166d9cbd3a9b4644b15c1b83731f47",
+  "pr": 4815,
+  "folder": "ModularDataClassificationCertificates",
+  "date": "2026-12-09",
+  "findings": 0,
+  "blocking": 0,
+  "corrections": 0,
+  "format_notes": 0,
+  "notes": "incremental re-review of 2 changed lines since be7c9b1: the previous format note N01 (undefined subscript in 2.1) is repaired by s_source and no NWW remains; the convention sentence recomputed (inverse generator, Z/3 and semion data, a non-symmetric control); of the seeded sample only 2.1 contains the changed line, which carries no locator; Suggested.lean and metadata.toml unchanged; automatic checks all passed; dependency check 0 problems, no UPWARD or CYCLE; Suggested.lean elaborates with five sorry warnings only; pull request text agrees with the head; no file changed outside the folder.",
+  "text": "2bb9090191e9c0d1"
+ }
+}
