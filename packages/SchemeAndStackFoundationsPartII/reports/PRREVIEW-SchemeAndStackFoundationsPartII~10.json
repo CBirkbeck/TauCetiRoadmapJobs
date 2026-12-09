@@ -1,0 +1,25 @@
+{
+ "review": {
+  "status": "accepted",
+  "reviewer": "independent-review-PRREVIEW-SchemeAndStackFoundationsPartII~10",
+  "head": "d3f806f8984378de3fbb7078510521d9ad051f87",
+  "pr": 2272,
+  "folder": "SchemeAndStackFoundationsPartII",
+  "date": "2026-12-09",
+  "findings": 0,
+  "blocking": 0,
+  "corrections": 1,
+  "format_notes": 2,
+  "notes": "incremental re-review of 58 changed lines since 7fca6d3: the retitle (README, Suggested.lean docstring, Scope sentence), the file-and-line column of the Mathlib and Tau Ceti supplier tables (33 rows and 5 inline names opened at main's pins and at the branch's older pins: all right at main's, 10 of 33 at the branch's) and the restated slice-comparison row (matches the declaration at main's pin). The seeded sample falls in no changed passage. Automatic checks all pass; dependency check 0 problems, no UPWARD or CYCLE; Suggested.lean elaborates at the branch's pins with sorry as the only warning; pull request text read against the head. One small correction (branch manifest older than main's), two format notes carried.",
+  "text": "6bf5ae1564f22214",
+  "carried": {
+   "from": "d3f806f8984378de3fbb7078510521d9ad051f87",
+   "head": "af0e80554510791dfcc9ebeb0821e4287ba896d2",
+   "findings": 1,
+   "lines": 0,
+   "folders": [],
+   "corrections": true,
+   "outside": true
+  }
+ }
+}
