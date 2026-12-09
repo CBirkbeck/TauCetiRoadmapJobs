@@ -1,0 +1,27 @@
+{
+ "review": {
+  "status": "accepted",
+  "reviewer": "independent-review-PRREVIEW-ModularForms~22",
+  "head": "8679e9971c6670709d8ed3558d3ad284b0982376",
+  "pr": 4811,
+  "folder": "ModularForms",
+  "date": "2026-12-09",
+  "findings": 0,
+  "blocking": 0,
+  "corrections": 3,
+  "format_notes": 2,
+  "notes": "incremental re-review of 2 changed lines since 2defaf5: the two H⁰ expressions of the §10E proof paragraph (README line 1404) are now code spans, mathematics unchanged; the Serre-duality step recomputed on P^1 (E=O(-3)+O, n=1,2) and genus one. No seeded sample target falls in the change and it has no source locator. Previous report had no finding; its C01-C03, N01-N02 and one question are carried, not repaired. Dependency check: 0 problems. Suggested.lean unchanged, elaborates with 11 sorry warnings only. Automatic checks: only the TeX of lines 885-904 (format note N02). Pull request text agrees with the head for this folder.",
+  "text": "1cdfff9971de2c8c",
+  "carried": {
+   "from": "8679e9971c6670709d8ed3558d3ad284b0982376",
+   "head": "e3a66e5682109058635eec6f98ec4a518afc073c",
+   "findings": 3,
+   "lines": 61,
+   "folders": [
+    "ModularForms"
+   ],
+   "corrections": true,
+   "onto": "7389045cfe800322c037d548b9690b345fab5375"
+  }
+ }
+}
