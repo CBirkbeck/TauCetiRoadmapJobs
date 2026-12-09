@@ -1,0 +1,27 @@
+{
+ "review": {
+  "status": "accepted",
+  "reviewer": "independent-review-PRREVIEW-ClassicalArithmeticCompletion~14",
+  "head": "efa4dcac9b7996bf4a573256553de17f9e4b4714",
+  "pr": 4811,
+  "folder": "ClassicalArithmeticCompletion",
+  "date": "2026-12-09",
+  "findings": 0,
+  "blocking": 0,
+  "corrections": 3,
+  "format_notes": 3,
+  "notes": "review of the change against main: 79 changed lines since 7d85c93. Checked the four new units 2.82-2.85: every identity, range, proof step and Check recomputed exactly for n <= 9 (moments, recurrence of the descent polynomials, Sturm counts of their roots, log-concavity, convolution controls, 3000 random convolution tests); library declarations opened at the pin; supplier MathematicalStatisticsAsymptotic 1.2 resolved on main; consumer MordellLawrenceVenkateshPartII 8.3 and 8.8 read clause by clause. Dependency check: 48 roadmaps, 182 edges, 0 problems. Suggested.lean unchanged against main and elaborates with 45 sorry warnings only. No seeded sample target lies in the changed or affected text. Folder unchanged since the previous review: its three small corrections and format notes stand, none blocking. Automatic checks: one real form failure (TeX braces outside code spans), a format note. Stanley (the one new locator) could not be read. Lawrence-Sawin and Johnson-Goldschmidt read for the wording comparison.",
+  "text": "9df79fc13f10b236",
+  "carried": {
+   "from": "efa4dcac9b7996bf4a573256553de17f9e4b4714",
+   "head": "e4eebdf171ccb5a29ac83464007a1d75218834a2",
+   "findings": 3,
+   "lines": 22,
+   "folders": [
+    "ClassicalArithmeticCompletion"
+   ],
+   "corrections": true,
+   "onto": "d7ecea2d57f2adee23bbbf5e1422e4ab5b869c24"
+  }
+ }
+}
