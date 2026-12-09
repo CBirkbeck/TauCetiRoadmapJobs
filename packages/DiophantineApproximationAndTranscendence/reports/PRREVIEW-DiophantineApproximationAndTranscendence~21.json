@@ -1,0 +1,16 @@
+{
+ "review": {
+  "status": "needs_changes",
+  "reviewer": "independent-review-PRREVIEW-DiophantineApproximationAndTranscendence~21",
+  "head": "dbb307908fdee0e395cb3ca43d68b82beb535dea",
+  "pr": 4811,
+  "folder": "DiophantineApproximationAndTranscendence",
+  "date": "2026-12-09",
+  "findings": 3,
+  "blocking": 3,
+  "corrections": 3,
+  "format_notes": 1,
+  "notes": "review of the change against main: 15 changed lines since 7d85c93. Checked the added §5.8 (statement, proof route, three Checks with computed values) and the CDT reference; its locator against CDT pp. 690-691 (author's copy), Katz 1970 (9.1) and Theorem 13.0, Bost 2001 §3.4; its supplier edges (PCurvature §§1.1, 1.5 and scope, ConformalMappingPartII §0.3 and its needs on §5.1, ComplexComparisonPartII C5.6); ownership on main and in open pull requests; overlaps with nine open pull requests (eight add a different §5.8); the record against the merge base (no layer or item removed); the pull request's text. Automatic checks all passed; dependency check 0 problems; Suggested.lean elaborates with sorry warnings only. The seeded sample lies outside the changed text.",
+  "text": "b84675e18f4df600"
+ }
+}

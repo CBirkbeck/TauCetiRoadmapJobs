@@ -332,3 +332,38 @@ licence_class = "open-repository"
 status = "certified"
 accessed = "2026-11-24"
 cited_for = ["2.5b"]
+
+[[source]]
+id = "CDT"
+authors = "Frank Calegari, Vesselin Dimitrov, Yunqing Tang"
+title = "The Unbounded Denominators Conjecture"
+year = 2025
+doi = "10.1090/jams/1053"
+arxiv = "2109.09040v4"
+locator_scheme = "theorem"
+locator = "Theorem 7.3.3 and its proof, pp. 690–691"
+url = "https://arxiv.org/abs/2109.09040v4"
+fetched_from = "https://arxiv.org/pdf/2109.09040v4"
+fetched_at = "2026-12-09T00:37:36Z"
+sha256 = "9bffb12953db37d237e75451ed659219d955bf57d55da8dbc09ad888f62956ad"
+licence_class = "open-repository"
+status = "certified"
+accessed = "2026-12-09"
+version_note = "Locators are journal pages of the published article (J. Amer. Math. Soc. 38 (2025), 627–702), read in the authors' offprint; arXiv v4 numbers Theorem 7.3.3 the same way and gives the same proof, on other pages."
+cited_for = ["5.8"]
+
+[[source]]
+id = "Katz 1970"
+authors = "Nicholas M. Katz"
+title = "Nilpotent connections and the monodromy theorem: applications of a result of Turrittin"
+year = 1970
+locator_scheme = "theorem"
+locator = "(9.1), p. 209; Theorems 11.9, 11.10, 13.0, pp. 214–228"
+url = "http://www.numdam.org/item/PMIHES_1970__39__175_0/"
+fetched_from = "https://www.numdam.org/item/PMIHES_1970__39__175_0.pdf"
+fetched_at = "2026-12-09T00:38:41Z"
+sha256 = "c982f327b47df3ca184151556b7c95545ba63cdd095092a702431a4ee0c2ba09"
+licence_class = "open-repository"
+status = "certified"
+accessed = "2026-12-09"
+cited_for = ["5.8"]
