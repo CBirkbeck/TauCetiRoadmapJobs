@@ -1,0 +1,16 @@
+{
+ "review": {
+  "status": "accepted",
+  "reviewer": "independent-review-PRREVIEW-GaugeQuiltFieldTheory~14",
+  "head": "22651bd1008225a493a6727e043adc187efba999",
+  "pr": 4352,
+  "folder": "GaugeQuiltFieldTheory",
+  "date": "2026-12-09",
+  "findings": 0,
+  "blocking": 0,
+  "corrections": 0,
+  "format_notes": 0,
+  "notes": "incremental re-review of 0 changed lines since 2279c5e. Checked: the previous report had no finding to carry; the pull request's title and description read against the head (folder diff against the merge base is 4 one-word prose renames in README.md, no heading, layer or Lean declaration changed; 11 renamed headings with 11 kept anchors across the pull request; only comments change in Lean files; Completed/ untouched; no change outside the pull request's own folders); the R5 momentum-map sign convention recomputed; HamiltonianReduction R5/R5.1 and SmoothBundlesConnections B2-B5 resolved at this head; automatic checks all passed; Suggested.lean elaborates with three sorry warnings only; dependency check 0 problems. The seeded sample falls in no changed passage.",
+  "text": "3d6dc70ee1a5ede4"
+ }
+}
