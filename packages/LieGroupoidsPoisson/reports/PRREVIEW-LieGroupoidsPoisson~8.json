@@ -1,0 +1,16 @@
+{
+ "review": {
+  "status": "accepted",
+  "reviewer": "independent-review-PRREVIEW-LieGroupoidsPoisson~8",
+  "head": "22651bd1008225a493a6727e043adc187efba999",
+  "pr": 4352,
+  "folder": "LieGroupoidsPoisson",
+  "date": "2026-12-09",
+  "findings": 0,
+  "blocking": 0,
+  "corrections": 1,
+  "format_notes": 0,
+  "notes": "incremental re-review of 0 changed lines since 2279c5e; the head merges main (new Tau Ceti and Mathlib pins). Checked: folder byte-identical to 2279c5e; diff against merge base 29845f9 is 11 one-word substitutions in README.md, no heading, layer or Lean declaration changed; no change outside the pull request's own folders; title and description read against this head (step 8), nothing contradicted or unstated; Suggested.lean elaborates at the new pins with two sorry warnings only; IsMomentMap and IsHamiltonianVectorField reopened at the new Tau Ceti pin, sign agrees with G7.3; depcheck 0 problems; overlaps: no dropped ids, conflicts only in other folders. The previous report had no finding; its C01 (HamiltonianSystems named as supplier, untouched text) is carried over as a small correction. Seeded sample targets lie outside the changed passages; GSM 217 not readable.",
+  "text": "3d6dc70ee1a5ede4"
+ }
+}
