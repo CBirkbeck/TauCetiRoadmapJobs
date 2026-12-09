@@ -1,0 +1,16 @@
+{
+ "review": {
+  "status": "needs_changes",
+  "reviewer": "independent-review-PRREVIEW-CertifiedFourierApproximation~1",
+  "head": "2e9c539c92775b92c5a6bb9af874e739380a89e0",
+  "pr": 4975,
+  "folder": "CertifiedFourierApproximation",
+  "date": "2026-12-09",
+  "findings": 3,
+  "blocking": 3,
+  "corrections": 8,
+  "format_notes": 4,
+  "notes": "Full review. All nine sampled sections recomputed (adversarial table, 13 rows); source locators read: DLMF 1.8, DLMF 1.9 (1.9.31, 1.9.48), Rump 2010 Theorem 10.2 p. 339; Serre VII 3.2 not read. 14 library declarations opened at the pins; 6 cross-roadmap citations resolved on main; dependency check 0 problems. Automatic checks: one failed (no Suggested.lean), upheld as R03; none set aside. Probe elaboration of four headline statements succeeded with sorry as the only warning. Findings: R01 alias identity owned by FastAndNonequispacedFourierTransforms 5.1; R02 sup bound of 1.1 and realification of 3.1 already in pinned Tau Ceti; R03 Suggested.lean absent though headlines statable.",
+  "text": "ad73edca1dbf7670"
+ }
+}
