@@ -1,0 +1,27 @@
+{
+ "review": {
+  "status": "accepted",
+  "reviewer": "independent-review-PRREVIEW-QuadraticFormInvariants~79",
+  "head": "ac43bb3c9329ed9747e92b44973dcdccdeacc3b4",
+  "pr": 4811,
+  "folder": "QuadraticFormInvariants",
+  "date": "2026-12-09",
+  "findings": 0,
+  "blocking": 0,
+  "corrections": 2,
+  "format_notes": 2,
+  "notes": "review of the change against main: 37 changed lines since 7d85c93. Checked the new Layer 9 unit (exact sequence of a quadratic extension) in full: three exactness clauses, three composites, change of functional and both Checks computed over C/R, F9/F3 and Q(sqrt 2)/Q; statement read against EKM Theorem 34.4, Theorem 34.7 and Corollary 34.12 (Lam VII 3.5 uncertified, not readable); pinned Tau Ceti declarations opened; scratch Lean probe of the statement elaborates. Folder unchanged since the previous review (no findings there; its 2 small corrections and 2 format notes carried over unrepaired). Seeded sample: no target falls in changed or affected text. Automatic checks all passed; depcheck 0 problems; Suggested.lean unchanged and elaborates silently. Overlap check: QuadraticFormInvariantsPartII, GlobalQuadraticForms, ProfiniteCohomology, nothing shared.",
+  "text": "02e33a33d8e99894",
+  "carried": {
+   "from": "ac43bb3c9329ed9747e92b44973dcdccdeacc3b4",
+   "head": "3398ce76bacf07c21aff787ae35eaca1705df6a1",
+   "findings": 2,
+   "lines": 25,
+   "folders": [
+    "QuadraticFormInvariants"
+   ],
+   "corrections": true,
+   "onto": "e464eaa0da3f6a85284a9d5888a6b170fc658694"
+  }
+ }
+}
