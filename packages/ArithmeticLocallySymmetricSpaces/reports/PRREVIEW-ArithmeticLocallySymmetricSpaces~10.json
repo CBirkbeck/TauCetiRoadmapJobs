@@ -1,0 +1,16 @@
+{
+ "review": {
+  "status": "accepted",
+  "reviewer": "independent-review-PRREVIEW-ArithmeticLocallySymmetricSpaces~10",
+  "head": "34bb5531cb1502d46705b18cece37aa9a588dbbf",
+  "pr": 4856,
+  "folder": "ArithmeticLocallySymmetricSpaces",
+  "date": "2026-12-09",
+  "findings": 0,
+  "blocking": 0,
+  "corrections": 3,
+  "format_notes": 1,
+  "notes": "review of the change against main: 144 changed lines since 6efc72c. Checked the three new units ALS.4.14, ALS.4.15 and ALS.6.5, the KTheoryLowDegrees contract and the Layer ALS.6 dependency line. Each was recomputed on small cases (GL3 Kostant dimensions, the Q(i) and p = 3 eigenvalue, q-binomial Hecke polynomials for n = 2, 3, congruence-kernel orders) and read against CG18 section 5.1, Definition 5.5, Lemma 5.9 and Remark 9.3, HR15 (4.5), KTheoryLowDegrees 11.6 and AdelicAlgebraicGroups 4.2 on main, and the three consumers. The README record is kept: no layer or item removed or retitled. The seeded sample falls outside the change except the neat-component group cohomology supplier, which resolves. Automatic checks all passed; dependency check 0 problems; Suggested.lean elaborates with sorry warnings only. Corrections: build order and ownership lists, supplier bookkeeping, missing locators.",
+  "text": "ff0ba29b2a968e3c"
+ }
+}
