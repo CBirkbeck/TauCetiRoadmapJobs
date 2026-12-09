@@ -1,0 +1,16 @@
+{
+ "review": {
+  "status": "accepted",
+  "reviewer": "independent-review-PRREVIEW-MappingClassGroupsAndCanonicalRepresentations~5",
+  "head": "efa4dcac9b7996bf4a573256553de17f9e4b4714",
+  "pr": 4811,
+  "folder": "MappingClassGroupsAndCanonicalRepresentations",
+  "date": "2026-12-09",
+  "findings": 0,
+  "blocking": 0,
+  "corrections": 2,
+  "format_notes": 1,
+  "notes": "review of the change against main: 24 changed lines since 7d85c93. Checked: the replacement of gap:tame-specialization by InverseGaloisAndArithmeticFundamentalGroups §IG.1.5 in §5.10 step 5, its Needs line, the Layer 5 Dependencies, the scope sentence and the supplier contract, against §IG.1.5 at this head (setting, every relative dimension, prime-to-p compatibility), with recomputed instances (ordinary elliptic curve, P^2 minus three lines, the non-relative-NC control, p = 1). Also checked: sampled target §5.10 against KP20 Theorem 1.2, §5.2 footnote 3 and §6.2; the merge-base README layer by layer (nothing removed or renumbered); ownership (IG the single owner); the dependency check (0 problems); elaboration (six sorry warnings only); no change outside the pull request's folders; the automatic checks all passed. Two small corrections (extraction line numbers as locators, one in changed text and one for untouched text), one format note, one question on untouched text.",
+  "text": "9df79fc13f10b236"
+ }
+}
