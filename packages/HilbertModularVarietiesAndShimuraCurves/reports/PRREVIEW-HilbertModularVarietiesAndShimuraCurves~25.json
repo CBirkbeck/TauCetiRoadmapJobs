@@ -1,0 +1,16 @@
+{
+ "review": {
+  "status": "accepted",
+  "reviewer": "independent-review-PRREVIEW-HilbertModularVarietiesAndShimuraCurves~25",
+  "head": "e0cd262fbbe7d888bf3e1e72c0131fea27ff4e9c",
+  "pr": 4880,
+  "folder": "HilbertModularVarietiesAndShimuraCurves",
+  "date": "2026-12-09",
+  "findings": 0,
+  "blocking": 0,
+  "corrections": 1,
+  "format_notes": 0,
+  "notes": "review of the change against main: 6 changed lines since a7c9b7b. Checked: the three re-pointed links to FiniteFlatGroupsAndIntegralPadicHodgeTheory R07.3.0 resolve at this head; the seven cited supplier ids keep id and subject, and the generalised R07.3.0 covers the finite-K use of R18.3.29, R18.4.19 and R18.4.27; conventions for Q_p(1) and N = e N_p recomputed; 13 layers kept; depcheck 0 problems; Suggested.lean elaborates with no output; all automatic checks passed. No seeded-sample target falls in changed or affected text. One small correction: merge order against the two open pull requests that edit the same three lines with the old anchor.",
+  "text": "e1c7bda27f848f13"
+ }
+}
