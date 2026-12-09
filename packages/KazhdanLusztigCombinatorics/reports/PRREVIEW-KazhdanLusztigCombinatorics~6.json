@@ -1,0 +1,16 @@
+{
+ "review": {
+  "status": "accepted",
+  "reviewer": "independent-review-PRREVIEW-KazhdanLusztigCombinatorics~6",
+  "head": "be842951b058cc1e7ef17959b0efe2e8da2c79e8",
+  "pr": 4814,
+  "folder": "KazhdanLusztigCombinatorics",
+  "date": "2026-12-09",
+  "findings": 0,
+  "blocking": 0,
+  "corrections": 0,
+  "format_notes": 1,
+  "notes": "incremental re-review of 27 changed lines since 45f5b2d. Checked: the four remarks of the previous report (C01, C02, N01, N02), all repaired; the changed passages of 1.1, 1.2, 1.3 and the ownership paragraph, with the normalisation c = v - v^-1, the rescaling T_x = v^l(x) H_x and the bar^2 = id derivation of the twisted convolution recomputed; nine pinned Hecke declarations opened; both supplier citations resolved on main; ownership of the general-Coxeter Hecke algebra searched in open and main roadmaps; pull request text against the head. Automatic checks all passed; dependency check 0 problems; Suggested.lean elaborates with six sorry warnings only. Seeded sample: 1.1-1.3 fall in the change, their Bjorner-Brenti locators could not be read (not verifiable); no legal copy.",
+  "text": "18c62c265678c05e"
+ }
+}
