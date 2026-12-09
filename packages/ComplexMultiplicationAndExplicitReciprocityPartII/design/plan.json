@@ -4227,12 +4227,6 @@
   ],
   "gaps": [
     {
-      "slug": "ramified-component-determinants",
-      "needs": "Extend §4.7 to relative/image component determinants over every mixed-characteristic DVR with ramified coefficient field, proving Cartier-dual length cancellation for a self-dual kernel with conjugation-invariant action and identifying its metrized height with §4.6.",
-      "supplier": "ArakelovGeometryAndAbelianHeights",
-      "section": "§4.7"
-    },
-    {
       "slug": "quantitative-cm-torus-orbit",
       "needs": "For a dimension-g CM Mumford–Tate torus T in GSp, maximal compact T(Ẑ), K=T(A_f)∩GSp(Ẑ), I=[T(Ẑ):K], bad set S={p:p divides [O_x:R_x]} and normal-closure reflex image r_T:Cl(L)→T(ℚ)\\T(A_f)/T(Ẑ), prove after a dimension-bounded rigid level change that the absolute polarized orbit is at least c_g B_g^(#S) I |im r_T| with c_g>0 and 0<B_g≤1, compatibly with all primitive-factor projections.",
       "supplier": "ShimuraVarieties",
@@ -4240,7 +4234,7 @@
     },
     {
       "slug": "narrow-cm-norm-different",
-      "needs": "For quadratic CM E/F, identify Nm Cl(E) in Cl⁺(F) as all of Cl⁺(F) if some finite place ramifies and as ker χ_E/F otherwise, and in the latter case prove g even and χ_E/F(d_F)=(-1)^(g/2).",
+      "needs": "For quadratic CM E/F with no finite prime of F ramified in E, χ_E/F(d_F)=(-1)^(g/2), where d_F is the class of the different of F in Cl⁺(F) and χ_E/F is the character of §13.3.",
       "supplier": "ClassFieldTheory",
       "section": "Layer 13"
     },
@@ -4255,24 +4249,6 @@
       "needs": "For each fixed g≥1 there are C_g,a_g>0 such that every Z in genus-g Siegel space admits γ∈Sp_(2g)(ℤ) with γZ in the chosen standard fundamental set and every entry of γ bounded in absolute value by C_g max(1,max_ij|z_ij|,1/det Im Z)^a_g.",
       "supplier": "GeometryOfNumbersAndQuadraticArithmetic",
       "section": "§2.7"
-    },
-    {
-      "slug": "quantitative-hermitian-lattice-balancing",
-      "needs": "For fixed n,r≥1 there are C_n,r,a_n,r>0 such that, for every degree-2n CM field E, conjugation-stable full order R⊂E, full R-stable lattice L⊂E^r, hermitian form h positive definite at every archimedean place, and integer N≥1 for which q=N Tr_E/ℚ h is integral on L, setting D=max(2,|disc R|,N,det Gram_L(q)), there are E-linearly independent v₁,…,v_r∈L for which every |σ(h(v_i,v_j))| and the finite index [L:Σ_i Rv_i] are at most C_n,r D^a_n,r.",
-      "supplier": "GeometryOfNumbersAndQuadraticArithmetic",
-      "section": "§2.7"
-    },
-    {
-      "slug": "ramified-quaternionic-bridge",
-      "needs": "Extend the pointwise bridge determinant comparison of §§R18.2.17–R18.2.18 to ramified F_v/ℚ_p on relative/image Hodge lattices with the exact different twist and archimedean isometry, retaining finite-local crystalline descent and proving independence of the pro-level lift.",
-      "supplier": "HilbertModularVarietiesAndShimuraCurves",
-      "section": "§§R18.2.17–R18.2.18"
-    },
-    {
-      "slug": "embedded-quaternion-orders",
-      "needs": "Provide the local maximal-order descriptions with an embedded quadratic integer ring in split and division quaternion algebras, including dyadic residue field 𝔽₂, sufficient to identify the different-torsion projection lattices of §6.5.",
-      "supplier": "HilbertModularVarietiesAndShimuraCurves",
-      "section": "Layer R18.1"
     },
     {
       "slug": "absolute-hodge-padic-comparison",
