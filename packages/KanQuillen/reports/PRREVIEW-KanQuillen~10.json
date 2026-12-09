@@ -1,0 +1,16 @@
+{
+ "review": {
+  "status": "accepted",
+  "reviewer": "independent-review-PRREVIEW-KanQuillen~10",
+  "head": "a27128153e1018be2a56add573d9f5d053f5fdc2",
+  "pr": 4663,
+  "folder": "ModelCategoryTheory/KanQuillen",
+  "date": "2026-12-09",
+  "findings": 0,
+  "blocking": 0,
+  "corrections": 3,
+  "format_notes": 0,
+  "notes": "incremental re-review of 14 changed lines since 695da53. Checked: the five Needs lines and the supplier-contract paragraph that move the gluing lemma from Part ModelCategories §3.2.5 to §3.3.5, each against §3.2.5, §3.2.6 and §3.3.5 at this head and against the proof route that uses it (one-sided cofibration, so §3.3.5 is the right form); every other Part ModelCategories citation resolved at this head; the previous review had no remark to carry. The Tau Ceti pin moved from 2fd255d to f98bd9c: the 22 declarations the README lists as not yet at the pin were opened at the pin and are there, so Suggested.lean's restated class, the README's list and the description are out of date (three small corrections); a probe copy with the class deleted and the library module imported elaborates. Seeded sample: only §3.5 falls in the change, in Needs lines without locators. Automatic checks: three cycles through the superseded older pull request and one library name read as this roadmap's own, set aside as false positives; no UPWARD line; Suggested.lean elaborates with nine sorry warnings only.",
+  "text": "76b96b7c4c3c42e6"
+ }
+}
