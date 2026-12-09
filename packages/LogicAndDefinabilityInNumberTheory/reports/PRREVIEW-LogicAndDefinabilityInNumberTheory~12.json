@@ -1,0 +1,16 @@
+{
+ "review": {
+  "status": "accepted",
+  "reviewer": "independent-review-PRREVIEW-LogicAndDefinabilityInNumberTheory~12",
+  "head": "55cb48fac3bdf98887ad906d6f476b9f6dceabe7",
+  "pr": 5059,
+  "folder": "LogicAndDefinabilityInNumberTheory",
+  "date": "2026-12-09",
+  "findings": 0,
+  "blocking": 0,
+  "corrections": 2,
+  "format_notes": 0,
+  "notes": "review of the change against main: 38 changed lines since b1afaa5. Checked the three replaced gap contracts against ShimuraVarieties 3.17 and 3.20 and AbelianSchemesAndArithmeticModuliPartII B2.25 at this head, and against Pila 2009 Def. 3.2 and Thm 3.5, Peterzil-Starchenko Thm 4.4, van den Dries-Miller 4.2 and Mok-Pila-Tsimerman 2.2. Checked the routes of 6.8, 6.10 and 6.14-6.16, and the scope and contract text. Seeded sample where the change falls: 6.13 and the 6.17 locator. Automatic checks all passed; dependency check 0 problems; Suggested.lean (unchanged) elaborates with 11 sorry warnings only; the three-way merge with the other open revision of this README is clean. Acceptance is conditional on the one remaining declared gap (neron-pairing-perfect-finite-residue).",
+  "text": "70a56f0989447868"
+ }
+}

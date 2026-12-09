@@ -1,0 +1,62 @@
+# Review of LogicAndDefinabilityInNumberTheory (pull request #5059 at 55cb48f)
+
+**Verdict:** accepted
+
+**Summary.** A review of the change against `main`: 38 changed lines since `b1afaa5`. I checked the three replaced supplier contracts (analytic cells of R_an,exp, definable Remmert–Stein closure, block covering) against ShimuraVarieties §§3.17 and 3.20 and AbelianSchemesAndArithmeticModuliPartII B2.25 at this head, and against Pila 2009 (Definition 3.2, Theorem 3.5), Peterzil–Starchenko (Theorem 4.4) and van den Dries–Miller (§4.2). I also checked the routes of §§6.8, 6.10 and 6.14–6.16 that now use those units, the dependency check and the elaboration. There is no finding. Every cited unit states what its consumer here uses. The narrower Remmert–Stein statement, with a definable exceptional set, is exactly what §6.8 needs. There are two small corrections: one supplier bullet is out of date, and one citation is misattributed. Neither blocks. For a human, the conditional acceptance now rests on one declared gap instead of four.
+
+## C01 — The scope bullet and supplier contract for AbelianSchemesAndArithmeticModuliPartII still credit the counting corollaries to B2.6 alone, although §§6.14–6.16 now apply B2.25
+
+A reader looking for which units of that roadmap this one consumes will not find B2.25 in the list of units it owns and supplies. The bullet under Scope and ownership (line 1842) reads "B2.6, B2.7, B2.14, B2.15 and B2.18 own semirational block counting with its parameter-uniform decomposition, … Sections 6.14 and 6.15–6.16 here add rational, integral, image-block and bounded-degree corollaries of B2.6". The first sentence of the contract "From TauCetiRoadmap.AbelianSchemesAndArithmeticModuliPartII" (line 1930) says the same. Meanwhile the routes of §6.14 (line 1646), §6.15 (line 1660) and §6.16 (line 1674) apply B2.25, and their *Needs:* lines list it. B2.25 is the rational block covering that those routes use. Add B2.25 to the bullet's list, for example "B2.6 and B2.25 own semirational block counting, its parameter-uniform decomposition and the rational block covering". In both sentences, say "corollaries of B2.25" (or "of B2.6 and B2.25").
+
+## C02 — Van den Dries–Miller §4.2 cites van den Dries–Miller (Israel J. Math., 1994) and Miller (1994) for analytic decomposition, not van den Dries–Macintyre–Marker
+
+The citation sends a reader to the wrong primary source for analytic cell decomposition of R_an,exp. In the contract taken from ShimuraVarieties §3.17 (line 1920), the citation reads "van den Dries–Miller §4.2, p.12, citing van den Dries–Macintyre–Marker". At §4.2, p.12, van den Dries–Miller attribute analytic decomposition of S(R_an) and S(R_an,exp) to their references [7] and [19] (`geometric_categories_and_o_minimal_structures` lines 508–510). Their reference list (lines 1594–1620) shows that these are van den Dries–Miller, *On the real exponential field with restricted analytic functions*, Israel J. Math. 85 (1994), and Miller, *Expansions of the real field with power functions* (1994). Van den Dries–Macintyre–Marker are their [5]. They are cited for analytic decomposition, together with [7] and [19], only at 5.1(3), pp.16–17 (lines 676–679). Either name [7] and [19] at the §4.2 locator, or keep the attribution and move the locator to 5.1(3), pp.16–17. The References entry for van den Dries–Macintyre–Marker (line 2005, untouched) and the source line of ShimuraVarieties §3.17 carry the same attribution; correcting them together keeps the three consistent.
+
+## Verified sound
+
+| Statement | Instances tried | Left side / computed value | Right side / required value | Result; change |
+| --- | --- | --- | --- | --- |
+| §6.3: analytic cell decomposition of R_an,exp is ShimuraVarieties §3.17 | `|x|` on ℝ; graph of `x|x|`; ℝ⁰ | cells (−∞,0), {0}, (0,∞) with −x, 0, x; `x|x|` forces {0} as a base cell; {ℝ⁰} | §3.17 (1), (2) and Checks; vdD–Miller §4.2 p.12: analytic decomposition holds for S(R_an,exp) | True; none |
+| §6.8 route through §3.20 | node Y={xy=0} in W=ℂ²; E={(0,0)}, A={(x,0):x≠0}; Y=ℂ, E={0}; E=Y | A = {y=0}∖{0} is closed in W∖E; closures {y=0} and ℂ; E=Y gives A=∅ | §3.20 makes the closure in W analytic; it lies in Y because Y is closed in W | True; none |
+| Contract §3.20 against Peterzil–Starchenko Thm 4.4 | E definable vs. arbitrary; E=∅; E=S | README: E and A both definable; E=∅ gives cl(A)=A; E=S gives A=∅ | P–S p.12: E any closed analytic set, A in C(M); MPT Thm 2.1 assumes E definable | Narrower than the source, equal to the only use (§6.8); none |
+| Contract §3.17 against vdD–Miller §4.2 | graph of exp over ℝ; finitely many sets A₁,…,A_k | an analytic cell of dimension 1; connected | p.12: C^ω decomposition compatible with A₁…A_k; cells connected (note on p.12) | True; attribution C02 |
+| Contract B2.25: basic block | U=(0,1)×{0} inside A={xy=0}; graph of exp on (0,1) | README variant needs A regular at all of A's points: take reg₁(A)=A∖{0} ⊇ U; exp graph lies in no 1-dimensional semialgebraic set | Pila Def. 3.2 p.5: regularity only at points of U | Same blocks; none |
+| Contract B2.25: covering | Z_t=(0,1); t outside π₂(Z) | one fibre (0,1) covers Z_t(ℚ,T); empty fibre needs 0 blocks | Pila Thm 3.5(2) p.6: O_{Z,ε}(T^ε) fibres of the W_j | True; none |
+| §6.14 route (`pila_wilkie`) with B2.25 | X_t = graph of 2^x on (0,3); n=0 with X_t={()} | points (1,2),(2,4); algebraic part ∅; 2 singleton blocks; n=0 gives count 1 | ≤ c·T^ε needs c ≥ 2 (resp. ≥ 1); positive-dimensional blocks lie in X_alg (Pila Prop. 3.4(1)) | True; none |
+| §6.16 route (`bounded_degree_counting`) with B2.25, exponent ε′<ε/k | k=2, T=2, x=√2 | coefficient vector (−2,0,1) has height 2 ≤ 2²·2² = 16; c(2^kT^k)^{ε′} = c·2^{kε′}·T^{kε′} | ≤ C·T^ε for T ≥ 1 | True; none |
+| §6.13 changed sentence (Pila Def. 3.2) | (0,1) inside A=(0,1); a point | basic blocks of dimension 1 and 0 | Pila Def. 3.2 p.5 (lines 220–224) | True; none |
+| Scope: which sections of ShimuraVarieties are consumed where | *Needs:* lines of §§6.2, 6.3, 6.6, 6.8, 6.9, 6.10 | 6.2, 6.6: §3.5a; 6.3: §3.5a and §3.17; 6.8: §3.20; 6.9: §3.5d; 6.10: §3.17 | the scope sentence lists the same pairs | True; none |
+| Scope bullet for AbelianSchemesAndArithmeticModuliPartII | units cited by §§6.14–6.16 | B2.6 and B2.25 (*Needs:* lines 1656, 1668, 1686) | the bullet lists B2.6, B2.7, B2.14, B2.15, B2.18 | Out of date: C01 |
+
+- Source locators checked against the text: 8. Pila 2009 Def. 3.2 and Prop. 3.4 on p.5 and Thm 3.5 on p.6 (`on_the_algebraic_points_of_a_definable_set` lines 220–283). Peterzil–Starchenko Thm 4.4, p.12 (`peterzil_starchenko_agc` lines 590–605). Van den Dries–Miller §4.2, p.12, and 5.1(3), pp.16–17, with references [5], [7], [19] (`geometric_categories_and_o_minimal_structures` lines 472–511, 668–679, 1594–1620). Mok–Pila–Tsimerman §2.2, Thm 2.1, p.5 (`ax_schanuel_for_shimura_varieties` lines 168–199). Tsimerman §§6.2–6.4, pp.387–388 (`the_andr_oort_conjecture_for_a_g` lines 328–388). For the seeded sample, the change touches §6.13 (checked); §6.17's locator was also checked; the other sampled targets lie in text the change neither touches nor affects.
+- Cross-roadmap citations resolved at this head: ShimuraVarieties §3.17 (line 1054), §3.20 (line 1072), §§3.4c and 3.5d; AbelianSchemesAndArithmeticModuliPartII B2.25 (line 1470) and B2.6 (line 1095). The anchors `#317-analytic-cell-decomposition-of-r_anexp` and `#320-definable-remmertstein-closure` match the headings. Both roadmaps are on `main` and earlier in the merge order. Neither unit cites this roadmap.
+- Record: nineteen lines were replaced in place. No layer, heading, item or Check was removed or renumbered. The layer ids are unchanged. Only the Néron gap is still declared (lines 474 and 1890).
+- Dependency check, my run: `depcheck: 34 roadmaps, 163 edges, 0 problem(s)`; no UPWARD or CYCLE line. Automatic checks: all passed.
+- Elaboration of `TauCetiRoadmap/LogicAndDefinabilityInNumberTheory/Suggested.lean` with `lake env lean`: exit 0, eleven `sorry` warnings and nothing else. The file is unchanged since `b1afaa5`. `pila_wilkie` and `bounded_degree_counting` were read against the new routes.
+- Other open revision of this README (pull request #4811, which adds §0.5): a three-way merge of the two heads' READMEs over `b1afaa5` is clean, and the description states that whichever merges later takes `main` first.
+- Previous review: it reviewed pull request #4811, not this change, and had no finding. Its small correction concerned that pull request's title. Its format note concerned §0.5, which this head does not contain. Nothing carries over.
+- Pull request text against this head: for this folder, "ShimuraVarieties §3.20 states it with a definable one, which is what the only use has" (§6.8 is the only use), "Every cited roadmap is on `main`" and "no Lean file changes" all hold.
+
+Downstream use: `pila_wilkie` (§6.14), 6 clauses: o-minimal expansion → `IsOMinimalExpansion` with §6.1 and ShimuraVarieties §3.4b; definable family and fibre X_t → `Set.Definable`, `Fin.append`; rational height ≤ T → §6.12 `Height.mulHeight₁`; algebraic part → §6.11 `algebraicPart`; block covering uniform in t and T → AbelianSchemesAndArithmeticModuliPartII B2.25; positive-dimensional blocks inside X_alg and singleton blocks of dimension 0 → §6.13 (Pila Prop. 3.4(1), Def. 3.2).
+
+Overlap check: I read the scope of SaturationAndQuantifierElimination, AxKochenErshov and ShimuraVarieties, and of ComplexComparisonPartII for Remmert–Stein. ShimuraVarieties §3.17 owns analytic cell decomposition of R_an,exp, and §3.20 owns the definable Remmert–Stein closure on smooth varieties; this roadmap cites both and keeps the singular case (§6.8). AbelianSchemesAndArithmeticModuliPartII B2.25 owns the block covering, which this roadmap cites. ComplexComparisonPartII C4.1 owns the classical Remmert–Stein theorem with its dimension hypothesis, which is not used here. Neither SaturationAndQuantifierElimination nor AxKochenErshov states any of these objects. Nothing is shared.
+
+Source independence: changed passages only. I compared 7 passages (the §6.3 sentence, the §6.8 route, the §6.13 sentence, the §6.14 route and the three rewritten contracts) with 4 sources (Pila 2009, Peterzil–Starchenko, van den Dries–Miller, Mok–Pila–Tsimerman). Nothing is shared beyond the six-word name of the defined notion and the hypotheses the definition of a basic block forces. The largest share is `cluckers_loeser_2008`, 19 of 115 linked citations. The arrangement was not compared, since no layer is added, removed or reordered.
+
+Research link: Layer 6 states the Pila–Wilkie counting theorem (2006), Pila's block refinement and bounded-degree count (2009), and definable Remmert–Stein and Chow (Peterzil–Starchenko 2005; Mok–Pila–Tsimerman 2017). These are the o-minimal inputs of Pila–Tsimerman's Ax–Lindemann for A_g (2014) and Tsimerman's André–Oort for A_g (2018). The line rests on README §§6.8–6.17 and the sources read.
+
+## Not verifiable
+
+- Selecta pagination of Pila 2009 (pp.157–158, cited in §6.13): only the author copy was read; the locators of the changed text use the author-copy pages 5 and 6, which agree with it.
+- Van den Dries–Macintyre–Marker (manifest: waived): not read; C02 rests on what van den Dries–Miller cite, not on what that paper proves.
+
+Automatic checks set aside as false positives: the citation lookup's lead that `Diophantine.mrdp` (README §4.15, line 959) occurs nowhere. `Suggested.lean` declares `mrdp` inside `namespace Diophantine` (lines 66–73), and the file elaborates.
+
+## Source issues
+
+- **Misprint** in `on_the_algebraic_points_of_a_definable_set` at Proposition 3.4, proof of part 1, p.5: the source says the piece of A near x is regular of dimension κ in X; it should be regular of dimension κ in A; affects nothing.
+- **Misprint** in `on_the_algebraic_points_of_a_definable_set` at Proposition 3.4, proof of part 2, p.6: the source takes the preimages P, Q of the two points in the block U; they should be taken in the basic block V that U is the image of; affects nothing.
+
+## For the human reviewers
+
+- Conditional acceptance now rests on one declared gap, `gap:neron-pairing-perfect-finite-residue` (NeronModelsAndSemistableAbelianVarieties §4.6, README lines 474 and 1890). This change replaces the other three with ShimuraVarieties §§3.17 and 3.20 and AbelianSchemesAndArithmeticModuliPartII B2.25, which the same pull request adds.
