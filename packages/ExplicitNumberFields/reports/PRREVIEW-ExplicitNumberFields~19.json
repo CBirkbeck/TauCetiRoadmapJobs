@@ -1,0 +1,16 @@
+{
+ "review": {
+  "status": "accepted",
+  "reviewer": "independent-review-PRREVIEW-ExplicitNumberFields~19",
+  "head": "27d4498567c243c1d54fea89698119b5b2a66f2f",
+  "pr": 4811,
+  "folder": "ExplicitNumberFields",
+  "date": "2026-12-09",
+  "findings": 0,
+  "blocking": 0,
+  "corrections": 1,
+  "format_notes": 0,
+  "notes": "review of the change against main: 13 changed lines since 7d85c93. Checked: the three changed passages (0.4 Needs line, Layer 0 Dependencies, the ClassFieldTheory contract) against ClassFieldTheory 11.2 at this head; its Checks recomputed (Q(zeta_5)/Q(sqrt 5) at 2, Q(cbrt 2) at 3, K = F); the 0.4 divisibility route on Q(sqrt -5) and Q(i, sqrt 15); the pin has no change-of-base Artin statement; README record unchanged (78 heading lines both sides), Suggested.lean identical to the merge base and elaborating with 16 sorry warnings only; dependency check 0 problems; automatic checks all passed; the seeded sample falls outside changed or affected text. Previous review: its remark on the description is repaired; its remark on extraction line numbers (untouched text) is kept as the one small correction.",
+  "text": "2cef846f42432c81"
+ }
+}
