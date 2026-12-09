@@ -1,0 +1,16 @@
+{
+ "review": {
+  "status": "accepted",
+  "reviewer": "independent-review-PRREVIEW-AnticyclotomicLocalUnits~5",
+  "head": "953bb295c214ba80876766f0b60217fa64553c30",
+  "pr": 4811,
+  "folder": "AnticyclotomicLocalUnits",
+  "date": "2026-12-09",
+  "findings": 0,
+  "blocking": 0,
+  "corrections": 0,
+  "format_notes": 2,
+  "notes": "incremental re-review of 0 changed lines since 27d4498; this round read the pull request's title and description against the folder's change and the head: the four sentences bearing on this roadmap agree with it (gap citations, §5.4 mass identity from ModularCurvesPartII §12.1, new supplier AbelianVarietiesOverFiniteFields §4.6, merge order against the open tree-wide revisions); the end of the description beyond the quoted cut was not read. Cited supplier units re-resolved (EllipticCurves Layer 3 and Layer 5 units at this head after that README's changes; AbelianVarietiesOverFiniteFields §4.6, ModularCurvesPartII §12.1, ImaginaryQuadraticClassNumber §2.3 on main); Check values recomputed at p=5, 7, 47, 53 and |d|=424. Seeded sample: no target lies in a changed passage. Automatic checks all passed; dependency check 0 problems, no UPWARD or CYCLE; Suggested.lean elaborates with sorry the only warning. Two format notes carried from the previous review.",
+  "text": "412383fab97ef3f5"
+ }
+}
