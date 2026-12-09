@@ -1,0 +1,16 @@
+{
+ "review": {
+  "status": "accepted",
+  "reviewer": "independent-review-PRREVIEW-TriangulineVarietyAndItsLocalModel~5",
+  "head": "3e2190bc64fb4cc9d39bb360515df31e761c4130",
+  "pr": 4867,
+  "folder": "TriangulineVarietyAndItsLocalModel",
+  "date": "2026-12-09",
+  "findings": 0,
+  "blocking": 0,
+  "corrections": 1,
+  "format_notes": 0,
+  "notes": "review of the change against main: 24 changed lines since a0d9a08. Checked the changed needs lines, Dependencies paragraphs, scope bullet and supplier paragraph with its contract against CompletedCohomologyAndLocalGlobalCompatibility §§5.2a and 5.11 at this head and against BHS17 (Notations p. 5, Définition 2.4 p. 8, Théorème 2.6 pp. 8-9); the previous finding (p = 2 left without a supplier) and the previous small correction on the changed paragraph are repaired; the seeded sample lies in untouched text. Automatic checks rerun (all pass; the outside-folder check set aside as the pull request's own 30 folders), dependency check 0 problems, elaboration exit 0. Accepted conditional on the declared gaps, including gap:unrestricted-trianguline-variety for p = 2. One small correction on untouched text (line-number locators).",
+  "text": "b952bffbfd4dc0b3"
+ }
+}
