@@ -1,0 +1,16 @@
+{
+ "review": {
+  "status": "accepted",
+  "reviewer": "independent-review-PRREVIEW-KazhdanLusztigCombinatorics~5",
+  "head": "45f5b2d7812c30f4633f8c824323ad7aaa9b4c92",
+  "pr": 4814,
+  "folder": "KazhdanLusztigCombinatorics",
+  "date": "2026-12-09",
+  "findings": 0,
+  "blocking": 0,
+  "corrections": 2,
+  "format_notes": 2,
+  "notes": "incremental re-review of 93 changed lines since e6a7b8d. Checked: both previous findings repaired (RootSystems §§1.1–1.2 and SpringerResolutionAndCharacteristicCycles §11.3 resolved on main); the new formulas of 1.2 and 1.3 (twisted convolution, reciprocal symmetry, Eulerian identity, right-descent recurrence, Hecke-basis comparison and bar formula) recomputed by brute force in S2, S3, S4; the five Hecke operator declarations opened at the pin; Dyer locators re-read; dependency check 0 problems; automatic checks all passed; Suggested.lean elaborates with six sorry warnings only. Björner–Brenti locators not verifiable (no legal copy).",
+  "text": "a794f3e29490d06a"
+ }
+}
