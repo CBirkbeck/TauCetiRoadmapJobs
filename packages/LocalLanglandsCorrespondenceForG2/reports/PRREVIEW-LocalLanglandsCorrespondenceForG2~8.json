@@ -1,0 +1,16 @@
+{
+ "review": {
+  "status": "accepted",
+  "reviewer": "independent-review-PRREVIEW-LocalLanglandsCorrespondenceForG2~8",
+  "head": "0383a67b005b8dc4b87886e6c7721bb9cb621d31",
+  "pr": 4856,
+  "folder": "LocalLanglandsCorrespondenceForG2",
+  "date": "2026-12-09",
+  "findings": 0,
+  "blocking": 0,
+  "corrections": 0,
+  "format_notes": 0,
+  "notes": "review of the change against main: 44 changed lines since 6efc72c. The folder is unchanged since the previous review; the five supplier sections the change cites (AutomorphicFormsOnReductiveGroups 2.18 and 2.21, rewritten since; AutomorphicLFunctionsAndLocalFactorsPartII 10.8, route rewritten; MetaplecticAutomorphicForms 3.45a and 3.45b) were reopened at this head and still cover every changed line, with constants recomputed (C = 5, C' = sqrt 28 for both groups). Previous C01 repaired in the description. Seeded sample: only 2.3 lies in changed text. Automatic checks all pass; depcheck 0 problems; Suggested.lean elaborates with three sorry warnings only; no change outside the pull request's own folders.",
+  "text": "b807b016ce57aace"
+ }
+}
