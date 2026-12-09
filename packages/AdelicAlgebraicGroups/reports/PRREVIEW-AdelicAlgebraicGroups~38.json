@@ -1,0 +1,27 @@
+{
+ "review": {
+  "status": "accepted",
+  "reviewer": "independent-review-PRREVIEW-AdelicAlgebraicGroups~38",
+  "head": "dcd4f41490d042459a8c7b2a672058f6a0c7e305",
+  "pr": 4856,
+  "folder": "AdelicAlgebraicGroups",
+  "date": "2026-12-09",
+  "findings": 0,
+  "blocking": 0,
+  "corrections": 5,
+  "format_notes": 1,
+  "notes": "review of the change against main: 219 changed lines since 6efc72c. Folder identical to the previously reviewed head; units 2.8, 3.9, 4.15 and the two new consumer rows recomputed statement by statement (adversarial table with values); merge-base README compared (no id removed); seeded sample falls in no changed passage; Arthur §8 read for the suggested locators; dependency check 0 problems; Suggested.lean elaborates with 19 sorry warnings and no error; one TeX-scanner hit set aside as a false positive. Previous review's five small corrections and one format note still apply; none blocks.",
+  "text": "5701d8b46150ae9d",
+  "carried": {
+   "from": "dcd4f41490d042459a8c7b2a672058f6a0c7e305",
+   "head": "7dcd5da902e0422d0902fded372083bdabfd200a",
+   "findings": 4,
+   "lines": 45,
+   "folders": [
+    "AdelicAlgebraicGroups"
+   ],
+   "corrections": true,
+   "onto": "505c1c3b41cd3282caa25c49b3c9e8c77cc57feb"
+  }
+ }
+}
