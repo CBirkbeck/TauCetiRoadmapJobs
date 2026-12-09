@@ -1,0 +1,26 @@
+{
+ "review": {
+  "status": "accepted",
+  "reviewer": "independent-review-PRREVIEW-CountingBundlesAndHallAlgebrasOfCurves~11",
+  "head": "efa4dcac9b7996bf4a573256553de17f9e4b4714",
+  "pr": 4811,
+  "folder": "CountingBundlesAndHallAlgebrasOfCurves",
+  "date": "2026-12-09",
+  "findings": 0,
+  "blocking": 0,
+  "corrections": 3,
+  "format_notes": 1,
+  "notes": "review of the change against main: 58 changed lines since 7d85c93. Checked: HabiroNahmSeries §5.8 at this head against each clause of the rewritten contract and the rings K_g[[z,T]] where Exp/Log are taken; sampled target §5.8 (S16 Lemma 5.5, p.333) recomputed on five partitions, the other 14 sampled targets lie in untouched text; automatic checks all passed; depcheck 0 problems; Suggested.lean elaborates with only sorry warnings; one-tactic probe closes nothing. Remarks: C01 (changed text, attribution of Adams operations on K_g), C02 (pull request description), C03 and N01 (untouched text).",
+  "text": "108fc0388365c1da",
+  "carried": {
+   "from": "efa4dcac9b7996bf4a573256553de17f9e4b4714",
+   "head": "0bfb310ef8868315d6ecc159d501efabe3ba5dbb",
+   "findings": 2,
+   "lines": 2,
+   "folders": [
+    "CountingBundlesAndHallAlgebrasOfCurves"
+   ],
+   "corrections": true
+  }
+ }
+}
