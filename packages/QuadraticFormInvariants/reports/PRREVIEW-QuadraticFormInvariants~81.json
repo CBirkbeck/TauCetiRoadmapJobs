@@ -1,0 +1,27 @@
+{
+ "review": {
+  "status": "accepted",
+  "reviewer": "independent-review-PRREVIEW-QuadraticFormInvariants~81",
+  "head": "97e9c63c331943cfd6f9e399f1c807897a0056ad",
+  "pr": 1411,
+  "folder": "QuadraticFormInvariants",
+  "date": "2026-12-09",
+  "findings": 0,
+  "blocking": 0,
+  "corrections": 4,
+  "format_notes": 0,
+  "notes": "review of the change against main: 637 changed lines since 29845f9. Checked: the rewritten overview statement by statement against Layers 2, 6D, 7B, 7C, 8 and 9 and against Kahn Lemme II.2.1 and Prop. II.3.5 (the one seeded target in changed text; the other twelve lie in untouched, unaffected text); the five added Checks blocks recomputed; the ProfiniteCohomology contract against that roadmap's Suggested.lean; no layer or item of the merge-base README removed. Automatic checks pass; dependency check 0 problems; Suggested.lean elaborates with no output. Corrections: an added Checks heading names TauCeti.hilbertSign, absent at the pin; the same stale names in untouched text; the description omits the rewritten overview and moved sections, and the order with five conflicting pull requests.",
+  "text": "476e0c743819f7b0",
+  "carried": {
+   "from": "97e9c63c331943cfd6f9e399f1c807897a0056ad",
+   "head": "c3905dd2d7bb19ce9166b9930dd98938a4791819",
+   "findings": 3,
+   "lines": 2,
+   "folders": [
+    "QuadraticFormInvariants"
+   ],
+   "corrections": true,
+   "onto": "49392343e352ccdfb444f3319724a4cb1ed777ab"
+  }
+ }
+}
