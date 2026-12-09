@@ -1,0 +1,30 @@
+{
+ "review": {
+  "status": "accepted",
+  "reviewer": "independent-review-PRREVIEW-ArithmeticDynamics~8",
+  "head": "fd47e42ffdfeefd06531bf8dda4a6b497a14a3ff",
+  "pr": 4811,
+  "folder": "ArithmeticDynamics",
+  "date": "2026-12-09",
+  "findings": 0,
+  "blocking": 0,
+  "corrections": 1,
+  "format_notes": 0,
+  "notes": "incremental re-review of 4 changed lines since 27d4498: the two changed README sentences (gap contract, Layer 3 Dependencies) checked against EffectiveDiophantineMethods §§3.26, 3.30, 3.31, 4.23, 4.24 at this head and EisensteinIdealAndRationalTorsion §§8.1, 8.6 on main; previous corrections C01-C03 repaired, C04 (untouched PDE pointer) carried as the one small correction; title and description read against the head, nothing contradicted; seeded sample not touched by the change; automatic checks all pass; depcheck 0 problems; Suggested.lean elaborates with sorry warnings only.",
+  "text": "1f6bb473b80eda29",
+  "carried": {
+   "from": "fd47e42ffdfeefd06531bf8dda4a6b497a14a3ff",
+   "head": "50343b9b0a1372c4564d79cc3580b9c32c1e4e96",
+   "findings": 1,
+   "lines": 4,
+   "folders": [
+    "ArithmeticDynamics"
+   ],
+   "corrections": true
+  },
+  "rewrote": {
+   "from": "d2ad8cf087333f06",
+   "to": "1f6bb473b80eda29"
+  }
+ }
+}
