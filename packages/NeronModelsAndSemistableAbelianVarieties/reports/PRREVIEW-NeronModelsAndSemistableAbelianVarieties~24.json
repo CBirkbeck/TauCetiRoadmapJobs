@@ -1,0 +1,16 @@
+{
+ "review": {
+  "status": "needs_changes",
+  "reviewer": "independent-review-PRREVIEW-NeronModelsAndSemistableAbelianVarieties~24",
+  "head": "e0cd262fbbe7d888bf3e1e72c0131fea27ff4e9c",
+  "pr": 4880,
+  "folder": "NeronModelsAndSemistableAbelianVarieties",
+  "date": "2026-12-09",
+  "findings": 1,
+  "blocking": 1,
+  "corrections": 0,
+  "format_notes": 6,
+  "notes": "review of the change against main: 41 changed lines since a7c9b7b. Checked every changed passage of 5.3, the scope and the supplier contracts against NoncommutativeAndEquivariantIwasawa F.6.4, FiniteFlatGroupsAndIntegralPadicHodgeTheory R07.P2-P5a and R07.3.0, and PadicPeriodRings at this head (all resolve); the untouched Raynaud realization and period comparison that the new base field of 5.3 governs, against Coleman-Iovita (arXiv math/9701229v1, 3 locators): one P2 finding, the finite-residue hypothesis is dropped. Seeded sample: no target in a changed or affected passage; 5.4 and 5.6 read for dependence, none. Automatic checks all passed, none set aside; dependency check 0 problems; elaboration gives only the four sorry warnings. Previous review: no findings; its four format notes on untouched text carried.",
+  "text": "e1c7bda27f848f13"
+ }
+}
