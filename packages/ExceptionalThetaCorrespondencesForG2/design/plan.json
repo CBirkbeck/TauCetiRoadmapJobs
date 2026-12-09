@@ -4738,12 +4738,6 @@
     "section": "D.6, extension to the exceptional Langlands–Shahidi spin factor"
   },
   {
-    "slug": "regular-real-unitarity",
-    "needs": "For each of split G₂(ℝ) and split PGSp₆(ℝ), with a fixed positive root system, prove that there exists C≥0 depending only on the group and that system such that every irreducible unitary Harish–Chandra module with real integral discrete-series infinitesimal character Λ and ⟨Λ,α∨⟩>C for every positive root α is a discrete-series module.",
-    "supplier": "AutomorphicFormsOnReductiveGroups",
-    "section": "§§2.4, 5.4, extension of real unitary theory"
-  },
-  {
     "slug": "schematic-centralizers",
     "needs": "For an affine finite-type group over a characteristic-zero field and a closed subgroup, construct the scheme-theoretic centralizer as a closed subgroup scheme and prove its test-algebra and scalar-extension characterizations.",
     "supplier": "ReductiveGroups",
