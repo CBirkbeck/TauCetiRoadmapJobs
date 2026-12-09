@@ -1,0 +1,26 @@
+{
+ "review": {
+  "status": "accepted",
+  "reviewer": "independent-review-PRREVIEW-FreeGroupsAndLimitGroups~16",
+  "head": "785b93ee9f7a1790017a26868eb877b9b1e5ba80",
+  "pr": 2205,
+  "folder": "FreeGroupsAndLimitGroups",
+  "date": "2026-12-09",
+  "findings": 0,
+  "blocking": 0,
+  "corrections": 3,
+  "format_notes": 2,
+  "notes": "review of the change against main: 3081 changed lines since 02729e8. Checked: every changed README passage (word-level against main, moved lines excluded) and all 27 declarations of Suggested.lean; the previous review had no finding and main's additions (section 5.12 (4), the Tau Ceti bullet for sections 1.4-1.8) are kept by the merge. Recomputed the corrected statements: ET1 and ET3 backward witnesses and the ET3 end-point hypothesis against IFT Definitions 9-10 and section 5.1; the section 11.3 composition order against IFT Lemma 44 and the transport witness for m=n=1; the section 10.9 leaves against JSJ section 11.1; regularity predicates against IFT Definition 6; the five new Grushko Checks. Seeded sample: sections 2.2, 2.9, 2.10, 2.11 (KM02), 3.4, 6.1, 7.3, 7.10, 7.11, 10.7, 10.9 (IFT, JSJ, GL-JSJ, LIMITS, LIFT) verified at their locators, 47 locators in 6 sources; sections 1.6, 1.7 (ALG part), 5.4, 5.11 not verifiable (author copies the sources service did not accept) and checked by computation. Record against main: 158 headings both sides, no section or anchor removed, API bullets 705 to 718. Automatic checks all passed; dependency check 36 roadmaps, 161 edges, 0 problems; Suggested.lean elaborates with 13 sorry warnings only; one-tactic probe leaves all 13 theorems open; pins 1b1ccf4 and 2fd255d match. Three small corrections: seven proposed names cited by GraphsOfSpaces, MappingClassGroupsAndCanonicalRepresentations and SurfaceGroupCharacterVarieties on main are no longer in sections 4.1, 4.2, 6.1; the description predates the merge of main; section 11.5 is narrower than its route and section 11.6. Two format notes. Two licence questions for the human reviewers; three source issues recorded (two errors in IFT section 5.1, one misprint in KM02).",
+  "text": "16e7daa59dcdfb05",
+  "carried": {
+   "from": "785b93ee9f7a1790017a26868eb877b9b1e5ba80",
+   "head": "3165910244bc42b154fe0e52a010c395a23937ae",
+   "findings": 3,
+   "lines": 8,
+   "folders": [
+    "FreeGroupsAndLimitGroups"
+   ],
+   "corrections": true
+  }
+ }
+}
