@@ -1,0 +1,16 @@
+{
+ "review": {
+  "status": "needs_changes",
+  "reviewer": "independent-review-PRREVIEW-CertifiedModularFunctionComputation~3",
+  "head": "3ed54f808f4f5131dc73b459612ba8c5c2df476e",
+  "pr": 5005,
+  "folder": "CertifiedModularFunctionComputation",
+  "date": "2026-12-09",
+  "findings": 1,
+  "blocking": 1,
+  "corrections": 7,
+  "format_notes": 4,
+  "notes": "Full review. All 15 sampled sections recomputed (adversarial table, 19 rows); 4 source locators read in the two arXiv texts; 12 pinned declarations opened; 24 cross-roadmap section citations resolved on main and at open heads; dependency check 0 problems; the one failed automatic check (no Suggested.lean in the folder) is real and is R01; scratch probe of the section 4.4 statement elaborates with sorry only.",
+  "text": "b3a6902f4f843cd8"
+ }
+}
