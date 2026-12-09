@@ -1,0 +1,26 @@
+{
+ "review": {
+  "status": "accepted",
+  "reviewer": "independent-review-PRREVIEW-FreeGroupsAndLimitGroups~21",
+  "head": "af1978543326b6f8f434f51535b39f32940b81ea",
+  "pr": 2221,
+  "folder": "FreeGroupsAndLimitGroups",
+  "date": "2026-12-09",
+  "findings": 0,
+  "blocking": 0,
+  "corrections": 2,
+  "format_notes": 1,
+  "notes": "review of the change against main: 3209 changed lines since 29845f9. Checked: the previous review's R01 and C01-C04 (all repaired; one sentence of C03 carried as C02); every substantive changed README passage (typography-only hunks set apart) and the record (11 layers kept, no item removed); the twelve statements of Suggested.lean against the pinned definitions (Grushko, GTree/JSJ/QH, formula coding and positivity, lifts, standard quadratic regularity, NTQ systems, Lyndon length) with degenerate instances computed for each; one-tactic probe (all twelve stay open); the seeded sample (1.1, 1.4, 1.5, 2.1a, 2.7, 4.10, 4.11, 5.4, 6.0c, 6.8, 7.5, 7.6, 8.6, 9.4, 11.6), with 67 locators read in KM02, IFT, GL-JSJ, JSJ, FOLD, RECOMP, LENGTH, LIMITS and HATCHER, including GL-JSJ Theorem 9.5 for the new JSJ headline and IFT Theorem 11 for section 11.6; ALG, VAR-I, VAR-II, SUBGROUPS and MRS-REGULAR could not be read (host not accepted as an author's page). Automatic checks all passed; elaboration gives 12 sorry warnings only; dependency check 0 problems, no UPWARD or CYCLE; no change outside the folder. Small corrections: the description omits the added GraphConnectivityAndFlows Target 2.1 citation and the replacement of the ClassifyingSpaces citation by the pinned TauCeti.PresentationComplex (C01); two sentences still present the Schreier equality as only asked for (C02). Format note: about 38 code-font names are declared nowhere after the catalogue's removal. One question for the author (whether Makanin's bound of section 7.6 is a statable headline). Three source issues in IFT recorded.",
+  "text": "8fe5ca455a325e51",
+  "carried": {
+   "from": "af1978543326b6f8f434f51535b39f32940b81ea",
+   "head": "6e4cfa5f97d222f141465657f3b5f363fea005ad",
+   "findings": 2,
+   "lines": 4,
+   "folders": [
+    "FreeGroupsAndLimitGroups"
+   ],
+   "corrections": true
+  }
+ }
+}
