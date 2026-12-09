@@ -170,3 +170,23 @@ licence_class = "open-repository"
 status = "certified"
 accessed = "2026-11-09"
 cited_for = ["Layer 5"]
+
+[[source]]
+id = "agmp"
+authors = "Fabrizio Andreatta, Eyal Z. Goren, Benjamin Howard, Keerthi Madapusi Pera"
+title = "Faltings heights of abelian varieties with complex multiplication"
+year = 2018
+venue = "Ann. of Math. 187 (2018) 391-531"
+doi = "10.4007/annals.2018.187.2.3"
+arxiv = "1508.00178v3"
+locator_scheme = "theorem"
+locator = "Proposition 9.5.2 (proof, norm map (9.5.4)); Lemma 9.5.4"
+url = "https://arxiv.org/abs/1508.00178v3"
+fetched_from = "https://arxiv.org/pdf/1508.00178v3"
+fetched_at = "2026-12-09T02:25:05Z"
+sha256 = "ecf6c8c08cf81867c40a58381830ff3d6ee53aa3857262790f717f5466b05118"
+licence_class = "open-repository"
+status = "certified"
+accessed = "2026-12-09"
+version_note = "arXiv v3 read (first posted 2015); the README cites the same proposition, lemma and equation numbers for the published version, which was not compared"
+cited_for = ["Layer 13 (§13.3)"]
