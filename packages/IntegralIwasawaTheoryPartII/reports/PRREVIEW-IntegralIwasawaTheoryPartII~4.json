@@ -1,0 +1,27 @@
+{
+ "review": {
+  "status": "accepted",
+  "reviewer": "independent-review-PRREVIEW-IntegralIwasawaTheoryPartII~4",
+  "head": "71836618da0985ea68d50c8a04c45df0b4261cc8",
+  "pr": 4867,
+  "folder": "IntegralIwasawaTheoryPartII",
+  "date": "2026-12-09",
+  "findings": 0,
+  "blocking": 0,
+  "corrections": 1,
+  "format_notes": 0,
+  "notes": "review of the change against main: 2 changed lines since a0d9a08. Checked: the sentence appended to the contract gap:hida-family-representations-all-degrees against OrdinaryAutomorphicFormsAndModularityLifting §6.15 at this head, PadicFamilies §§5.10-5.13 on main and DKV16 Theorem 4.1 (pp. 857-858); the division of cases and the Frobenius and reciprocity normalizations agree. Of the seeded sample only 4.1 is affected text; its locators are exact. The previous review's small correction (4.1 Needs line, Layer 4 Dependencies and a scope bullet still cite §2.12(b)) is unrepaired and raised again as C01; the folder is unchanged since that review. Automatic checks all passed; dependency check 0 problems, no UPWARD or CYCLE; Suggested.lean elaborates with sorry as the only warning; pull request text matches this head for this folder. Accepted conditional on the declared gaps.",
+  "text": "094b3f718b5a237f",
+  "carried": {
+   "from": "71836618da0985ea68d50c8a04c45df0b4261cc8",
+   "head": "57f9bd7f70ddbb93cf19113d9024ea4b62314457",
+   "findings": 1,
+   "lines": 6,
+   "folders": [
+    "IntegralIwasawaTheoryPartII"
+   ],
+   "corrections": true,
+   "onto": "157e71d317251782400741183d8d20fdface7a89"
+  }
+ }
+}
