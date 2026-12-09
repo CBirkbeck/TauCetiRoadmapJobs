@@ -1,0 +1,16 @@
+{
+ "review": {
+  "status": "accepted",
+  "reviewer": "independent-review-PRREVIEW-AutomorphyLiftingBeyondTaylorWiles~13",
+  "head": "cb1d41fdbc299ac5755a348d41debc0734b169a9",
+  "pr": 4856,
+  "folder": "AutomorphyLiftingBeyondTaylorWiles",
+  "date": "2026-12-09",
+  "findings": 0,
+  "blocking": 0,
+  "corrections": 0,
+  "format_notes": 1,
+  "notes": "incremental re-review of 103 changed lines since 70e094a (all from merging main: new §3.9 and citations of LocalGaloisDeformationRings §2.33, ArithmeticGaloisRepresentations §7.14, CompletedCohomologyPartII §6.8). Checked: §3.9 against CG18 Lemma 9.6 with its computations redone; the three cited sections read against the contract sentences; the narrowed tame-place gap against §6.8; seeded sample where it falls in changed text (§§3.9, 3.5, 3.6, 1.5); previous C01 settled (#4867 merged, description says so); automatic checks all passed; depcheck 0 problems; Suggested.lean elaborates (declares nothing); diff outside the pull request's folders empty.",
+  "text": "6ab3300ebe32c841"
+ }
+}
