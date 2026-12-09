@@ -1,0 +1,24 @@
+{
+ "review": {
+  "status": "accepted",
+  "reviewer": "independent-review-PRREVIEW-AutomorphicSpectralTheory~17",
+  "head": "dcd4f41490d042459a8c7b2a672058f6a0c7e305",
+  "pr": 4856,
+  "folder": "AutomorphicSpectralTheory",
+  "date": "2026-12-09",
+  "findings": 0,
+  "blocking": 0,
+  "corrections": 1,
+  "format_notes": 2,
+  "notes": "review of the change against main: 43 changed lines since 6efc72c. Checked the new sections 4.21 and 4.22 (statements, API bullets, routes, eight Checks, all recomputed), the new PseudodifferentialOperators supplier row against its sections 5.2, 5.3, 6.2 and 7.1 on main, and the new downstream-consumer sentence against the consumer's README at this head. The folder is identical to the previously reviewed head; the earlier small correction and two format notes are carried over. The seeded sample lies wholly in untouched, unaffected text. Automatic checks all pass; dependency check 0 problems; Suggested.lean (unchanged) elaborates with two sorry warnings only; layer record intact (two headings added, none removed).",
+  "text": "dfd2b58680ba0ef6",
+  "carried": {
+   "from": "dcd4f41490d042459a8c7b2a672058f6a0c7e305",
+   "head": "dcd4f41490d042459a8c7b2a672058f6a0c7e305",
+   "findings": 1,
+   "lines": 0,
+   "folders": [],
+   "corrections": true
+  }
+ }
+}
