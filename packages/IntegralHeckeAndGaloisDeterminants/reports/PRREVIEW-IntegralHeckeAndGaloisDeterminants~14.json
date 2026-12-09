@@ -1,0 +1,16 @@
+{
+ "review": {
+  "status": "accepted",
+  "reviewer": "independent-review-PRREVIEW-IntegralHeckeAndGaloisDeterminants~14",
+  "head": "bc160634f3006c47a3d6f38ea9e678773fee410f",
+  "pr": 4867,
+  "folder": "IntegralHeckeAndGaloisDeterminants",
+  "date": "2026-12-09",
+  "findings": 0,
+  "blocking": 0,
+  "corrections": 3,
+  "format_notes": 1,
+  "notes": "review of the change against main: 35 changed lines since a0d9a08. Checked: the new §3b.3 (theorem, route, spherical-Hecke application and three Checks recomputed, including infinite V, uniformity in I, ramified O_λ, and the T_{v,n}⁻¹ generator question); the new Downstream consumers row against SelmerIwasawaCohomologyPartII §7.2 and its gap contract at this head; the merge-base README against the head (one heading added, nothing removed or retitled); the pull request's text about this folder; ownership by object across main and open pull requests; the previous review's remarks (no findings; its note and deferred anchor remark carried as untouched-text remarks). Seeded sample: outside the change, not re-checked. Automatic checks: all passed; depcheck 48 roadmaps, 179 edges, 0 problems; lake env lean on Suggested.lean: 20 sorry warnings only.",
+  "text": "032ed3b05bc54fd2"
+ }
+}
