@@ -1,0 +1,16 @@
+{
+ "review": {
+  "status": "accepted",
+  "reviewer": "independent-review-PRREVIEW-FiniteGelfandPairsAndZonalPolynomials~7",
+  "head": "5ed94cec18bb03433642d44d5fe804b0ea762c35",
+  "pr": 4806,
+  "folder": "FiniteGelfandPairsAndZonalPolynomials",
+  "date": "2026-12-09",
+  "findings": 0,
+  "blocking": 0,
+  "corrections": 1,
+  "format_notes": 0,
+  "notes": "incremental re-review of 5 changed lines since 2aa82be. Checked: the previous format note N01 (repaired); the changed isometry sentence of §3.1, recomputed for general μ and n=1,2 against §3.2 and the Examples (one small correction: the domain, the bi-H_n-invariant functions, is not named); the pull request text against the head; the automatic checks (all passed), the dependency check (0 problems, no UPWARD or CYCLE) and the elaboration of Suggested.lean (seven sorry warnings only). The seeded sample's locators are all to Macdonald 1995, which could not be read legally: not verified, reported to the human reviewers.",
+  "text": "ef07629d6900792c"
+ }
+}
