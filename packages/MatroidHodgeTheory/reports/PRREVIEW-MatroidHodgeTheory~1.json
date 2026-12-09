@@ -1,0 +1,16 @@
+{
+ "review": {
+  "status": "needs_changes",
+  "reviewer": "independent-review-PRREVIEW-MatroidHodgeTheory~1",
+  "head": "cbc1a4914354a94f6922a8d03e3dd1953f473a4f",
+  "pr": 4869,
+  "folder": "MatroidHodgeTheory",
+  "date": "2026-12-09",
+  "findings": 2,
+  "blocking": 2,
+  "corrections": 3,
+  "format_notes": 4,
+  "notes": "Full review. All seven sampled sections checked against AHK arXiv:1511.02888v2 at their locators (31 locators read); 7 cross-roadmap citations resolved; dependency check 0 problems; Suggested.lean elaborated (four sorry warnings only); one-term probe closes half of alpha_beta_independent; characteristic-polynomial headline written in scratch and elaborated. The one automatic check that failed (a pull-request number in the README) is real and is a format note.",
+  "text": "5dfed2aaf1d4ad43"
+ }
+}
