@@ -1,0 +1,16 @@
+{
+ "review": {
+  "status": "accepted",
+  "reviewer": "independent-review-PRREVIEW-AnticyclotomicLocalUnits~7",
+  "head": "55cb48fac3bdf98887ad906d6f476b9f6dceabe7",
+  "pr": 5059,
+  "folder": "AnticyclotomicLocalUnits",
+  "date": "2026-12-09",
+  "findings": 0,
+  "blocking": 0,
+  "corrections": 3,
+  "format_notes": 1,
+  "notes": "review of the change against main: 18 changed lines since b1afaa5. Checked §5.8 against ModularCurvesPartII §5.22 (p=5,7,11 at N=27,32, and generic j), §§6.3-6.4 against §17.11 (recomputed at p=5), and the new sentence on GrossZagierAndArithmeticHeights §3.7 against §3.7 on main and AU96 Theorem A. Sample target 5.8 locator (BKO21 pp.957-958) verified; also BKO21 Theorem 5.5 p.959 and AU96 pp.269, 276-279. No layer, item or Lean declaration removed. Worker gate passed; a re-run flags only the pull request's own 22 folders (set aside). Depcheck: 0 problems. Suggested.lean is unchanged and elaborates with only the sorry warning. Corrections: C01, the integral-congruence contract is unneeded given GZ §3.7; C02, the scope bullet omits §§5.22 and 17.11; C03, no stated order with #4628 and #4629. Format note N01: §9.11 cited twice.",
+  "text": "70a56f0989447868"
+ }
+}
