@@ -249,3 +249,22 @@ status = "certified"
 accessed = "2026-10-25"
 version_note = "arXiv v5"
 cited_for = ["Exact supplier contracts; 5.2"]
+
+[[source]]
+id = "JL18"
+authors = "Hervé Jacquet; Baiying Liu"
+title = "On the local converse theorem for p-adic GL_n"
+year = 2018
+venue = "American Journal of Mathematics 140 (2018), no. 5, 1399–1422"
+arxiv = "1601.03656v3"
+locator_scheme = "theorem"
+locator = "§1, p.2; Propositions 2.1–2.2, p.5; Lemma 2.4, pp.7–8; Lemmas 3.2–3.4 and the double-coset decomposition, p.9"
+url = "https://arxiv.org/abs/1601.03656v3"
+fetched_from = "https://arxiv.org/pdf/1601.03656v3"
+fetched_at = "2026-12-09T04:33:35Z"
+sha256 = "ad7a37e291c0136a3792451f1331f3cc57860d293e766c5263654b6e0feca7a8"
+licence_class = "open-repository"
+status = "certified"
+accessed = "2026-12-09"
+version_note = "arXiv v3 (14 March 2017); locators and pages are those of v3, not the journal pagination"
+cited_for = ["10.8"]
