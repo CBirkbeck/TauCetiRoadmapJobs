@@ -1,0 +1,27 @@
+{
+ "review": {
+  "status": "accepted",
+  "reviewer": "independent-review-PRREVIEW-EllipticCurveModularity~11",
+  "head": "71836618da0985ea68d50c8a04c45df0b4261cc8",
+  "pr": 4867,
+  "folder": "EllipticCurveModularity",
+  "date": "2026-12-09",
+  "findings": 0,
+  "blocking": 0,
+  "corrections": 2,
+  "format_notes": 6,
+  "notes": "review of the change against main: 75 changed lines since a0d9a08. Checked: the new R29.6 unit 'Quadratic base change factorization' (four statements, route, five Checks) recomputed at split, inert, ramified, multiplicative and additive primes; of the seeded sample only that unit and the 'Elliptic coefficient summability' section it cites fall in the change; supplier sections ArithmeticGaloisRepresentations 1.3 and 2.5, NeronModelsAndSemistableAbelianVarieties 5.3i, EllipticCurves Layer 5 and the consumer citations resolved; 11 pinned declarations opened; dependency check 0 problems; Suggested.lean (unchanged) elaborates with 12 sorry warnings only; automatic checks all passed; folder identical to the previously reviewed head, whose two small corrections remain open; pull request text agrees with the head.",
+  "text": "1b2361b4d855e2b4",
+  "carried": {
+   "from": "71836618da0985ea68d50c8a04c45df0b4261cc8",
+   "head": "a35967ff4319cdc34bda5d52ef90b7d6f7823b55",
+   "findings": 2,
+   "lines": 37,
+   "folders": [
+    "EllipticCurveModularity"
+   ],
+   "corrections": true,
+   "onto": "5164e8e4d9d23e760b30ead139d0e5a26780f1fd"
+  }
+ }
+}
