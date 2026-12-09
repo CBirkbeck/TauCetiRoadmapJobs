@@ -1,0 +1,39 @@
+{
+ "review": {
+  "status": "accepted",
+  "reviewer": "independent-review-PRREVIEW-AnalyticNumberTheoryPartI~33",
+  "head": "953bb295c214ba80876766f0b60217fa64553c30",
+  "pr": 4811,
+  "folder": "AnalyticNumberTheoryPartI",
+  "date": "2026-12-09",
+  "findings": 0,
+  "blocking": 0,
+  "corrections": 2,
+  "format_notes": 3,
+  "notes": "incremental re-review of 18 changed lines since 27d4498: the new Suggested.lean statement linnik_least_prime computed on m=2,3,4,10 and compared binder by binder with README §1.10; its Bombieri locator checked against the text; no seeded target lies in the changed text; pinned Mathlib and Tau Ceti searched for an existing statement (none); name checked against main and the open heads; title and description checked against the head (one omission, C01: the Suggested.lean conflict with the open revision #3027, confirmed by a three-way merge); automatic checks all passed; depcheck 0 problems; lake env lean gives 63 sorry warnings and no error; D01 stands, deferred.",
+  "deferred": [
+   {
+    "id": "D01",
+    "severity": "P2",
+    "title": "Linnik's theorem already has an owner, so §1.10 gives it a second one, and a third once #3027 merges",
+    "where": "GaloisSectionsPadicPeriodMaps README, its four citations of §1.10, this pull request",
+    "raised": "PRREVIEW-AnalyticNumberTheoryPartI~31"
+   }
+  ],
+  "text": "d2ad8cf087333f06",
+  "carried": {
+   "from": "953bb295c214ba80876766f0b60217fa64553c30",
+   "head": "fd47e42ffdfeefd06531bf8dda4a6b497a14a3ff",
+   "findings": 2,
+   "lines": 2,
+   "folders": [
+    "AnalyticNumberTheoryPartI"
+   ],
+   "corrections": true
+  },
+  "rewrote": {
+   "from": "04e6ce92aade88f3",
+   "to": "d2ad8cf087333f06"
+  }
+ }
+}
