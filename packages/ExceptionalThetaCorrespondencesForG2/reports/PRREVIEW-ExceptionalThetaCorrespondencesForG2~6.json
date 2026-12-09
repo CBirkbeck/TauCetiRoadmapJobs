@@ -1,0 +1,27 @@
+{
+ "review": {
+  "status": "accepted",
+  "reviewer": "independent-review-PRREVIEW-ExceptionalThetaCorrespondencesForG2~6",
+  "head": "70e094aab616cc2b3f32cc1d354b37cd2f5de5f8",
+  "pr": 4856,
+  "folder": "ExceptionalThetaCorrespondencesForG2",
+  "date": "2026-12-09",
+  "findings": 0,
+  "blocking": 0,
+  "corrections": 1,
+  "format_notes": 3,
+  "notes": "review of the change against main: 8 changed lines since 6efc72c. Checked the four changed passages (the §10.7 route and Needs line, the Layer 10 Dependencies, the supplier contract sentence) against AutomorphicFormsOnReductiveGroups §2.18 as rewritten at this head and against LL §8.4 p. 25; recomputed C_G=5 for C3 and G2 and the transport of the coroot pairings through G2 in Spin7; dependency check 0 problems; all automatic checks passed; Suggested.lean elaborates with no output and declares nothing. None of the 15 seeded-sample targets lies in changed or affected text. The folder is unchanged since the previous review, which had no finding; its small correction and format notes are repeated. Accepted with 1 small correction and 3 format notes (one on untouched text).",
+  "text": "66714e0f19bb73a1",
+  "carried": {
+   "from": "70e094aab616cc2b3f32cc1d354b37cd2f5de5f8",
+   "head": "d24408a4e15879f7461f20f524ab6630d29be436",
+   "findings": 1,
+   "lines": 2,
+   "folders": [
+    "ExceptionalThetaCorrespondencesForG2"
+   ],
+   "corrections": true,
+   "onto": "bdace720f156c0de2b88095c1e32dd36af074980"
+  }
+ }
+}
