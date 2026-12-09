@@ -1,0 +1,16 @@
+{
+ "review": {
+  "status": "accepted",
+  "reviewer": "independent-review-PRREVIEW-RationalAnalyticPrismatization~6",
+  "head": "e0cd262fbbe7d888bf3e1e72c0131fea27ff4e9c",
+  "pr": 4880,
+  "folder": "RationalAnalyticPrismatization",
+  "date": "2026-12-09",
+  "findings": 0,
+  "blocking": 0,
+  "corrections": 0,
+  "format_notes": 1,
+  "notes": "review of the change against main: 2 changed lines since a7c9b7b. The one changed citation (NoncommutativeAndEquivariantIwasawa §F.6 to §F.6.3, scope paragraph) was resolved against that roadmap at this head and against the merge base; §F.6.3 states de Rham iff potentially semistable. ABLB Theorem 7.1.1 checked at its locator. No sampled target lies in changed or affected text. Automatic checks all pass; depcheck 0 problems; Suggested.lean elaborates with no message (it declares nothing). One format note on untouched text (extraction line numbers).",
+  "text": "555affca11ef004b"
+ }
+}
