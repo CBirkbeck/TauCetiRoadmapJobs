@@ -1,0 +1,16 @@
+{
+ "review": {
+  "status": "accepted",
+  "reviewer": "independent-review-PRREVIEW-DAHAQuantumInvariants~8",
+  "head": "5d6e19d60cec9d4688d7e71e6a4b24dd03be92f1",
+  "pr": 4845,
+  "folder": "DAHAQuantumInvariants",
+  "date": "2026-12-09",
+  "findings": 0,
+  "blocking": 0,
+  "corrections": 0,
+  "format_notes": 0,
+  "notes": "incremental re-review of 8 changed lines since 97bb31d. Checked: the previous format note N01 (repaired); the changed braiding sentences of 2.3 recomputed (native T_Jimbo eigenvalues Q^(-1/2), -Q^(1/2); scaled generator Q_T, -1; control Q=4) and resolved against TypeAHeckeAlgebras Conventions 4, 3.10, 3.11, 4.7 on main; no sampled locator falls in the change; pull-request text agrees with the head; automatic checks all passed; dependency check 0 problems; Suggested.lean elaborates with only two sorry warnings; no change outside the folder.",
+  "text": "7930ee3715baabf8"
+ }
+}
