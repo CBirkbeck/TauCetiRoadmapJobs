@@ -1,0 +1,22 @@
+schema = "tauceti-roadmap-sources/v1"
+roadmap = "ModularDataClassificationCertificates"
+
+[[source]]
+id = "ABPP2023"
+authors = "Max A. Alekseyev, Winfried Bruns, Sebastien Palcoux, Fedor V. Petrov"
+title = "Classification of integral modular data up to rank 13"
+year = 2023
+venue = "J. Math. Phys. 67, 081701 (2026)"
+doi = "10.1063/5.0334158"
+arxiv = "2302.01613v10"
+locator_scheme = "section"
+locator = "classification algorithm"
+url = "https://arxiv.org/abs/2302.01613v10"
+fetched_from = "https://arxiv.org/pdf/2302.01613v10"
+fetched_at = "2026-12-09T02:06:25Z"
+sha256 = "16d91f3d2f67bdab76efb23dfbacbbb921fa04f52fef7d2df8e143c84a738121"
+licence_class = "open-repository"
+status = "certified"
+accessed = "2026-12-09"
+version_note = "arXiv v10"
+cited_for = ["2.2"]

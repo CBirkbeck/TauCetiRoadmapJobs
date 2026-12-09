@@ -1,0 +1,16 @@
+{
+ "review": {
+  "status": "needs_changes",
+  "reviewer": "independent-review-PRREVIEW-ModularDataClassificationCertificates~1",
+  "head": "38ef27dde3fcf02a10f899f53d617ad40bf11985",
+  "pr": 4815,
+  "folder": "ModularDataClassificationCertificates",
+  "date": "2026-12-09",
+  "findings": 2,
+  "blocking": 2,
+  "corrections": 4,
+  "format_notes": 3,
+  "notes": "Full review. Sample: 1.1, 1.2, 1.3, 2.1, 2.2, 2.3. Sources: Ng-Rowell-Wen Propositions II.1 and II.4 read in arXiv v1 (v2, 828 pages, could not be extracted; its level 5/7/14 claim read on the abstract page only); Alekseyev-Bruns-Palcoux-Petrov v10 abstract, section 1 and Proposition 4.1 read. Adversarial pass with computed values on rank 1, the semion and Z/3; verlinde_associative proved by hand. Suggested.lean elaborates with sorry warnings only; one-tactic probe closed four of six theorems from Mathlib. Dependency check: 0 problems; no change outside the folder. One automatic check (process vocabulary on the word certificates) set aside as a false positive.",
+  "text": "97553b2b7384ae5c"
+ }
+}
