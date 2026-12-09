@@ -37,3 +37,18 @@ status = "certified"
 accessed = "2026-12-08"
 version_note = "arXiv v2"
 cited_for = ["Koornwinder comparison boundary"]
+
+[[source]]
+id = "IonSahi2017"
+arxiv = "1506.06417"
+locator_scheme = "theorem"
+locator = "Definition 11.1, Theorem 11.3, Table 5"
+url = "https://arxiv.org/abs/1506.06417"
+fetched_from = "https://arxiv.org/pdf/1506.06417"
+fetched_at = "2026-12-09T09:44:10Z"
+sha256 = "1a138721e6a1ed0310e180ff1fc95aada4ddd914c4250308e79103c2bbac729f"
+licence_class = "open-repository"
+status = "certified"
+accessed = "2026-12-09"
+version_note = "arXiv, latest version"
+cited_for = ["Conventions: source boundaries"]
