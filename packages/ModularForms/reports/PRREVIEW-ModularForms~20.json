@@ -1,0 +1,16 @@
+{
+ "review": {
+  "status": "accepted",
+  "reviewer": "independent-review-PRREVIEW-ModularForms~20",
+  "head": "efa4dcac9b7996bf4a573256553de17f9e4b4714",
+  "pr": 4811,
+  "folder": "ModularForms",
+  "date": "2026-12-09",
+  "findings": 0,
+  "blocking": 0,
+  "corrections": 3,
+  "format_notes": 2,
+  "notes": "review of the change against main: 73 changed lines since 7d85c93. Checked the new §7.2 (newform L-function conjugation and one removed Euler factor), the new §10E (vanishing of high twists of vector bundles on compact Riemann surfaces) and the new consumer line, with every Check recomputed. The Mathlib and Tau Ceti declarations they name were opened at the pins; a scratch probe shows both §7.2 identities are statable. ComplexKahlerGeometry §§2.5, 4.1, 4.4 and 5.10 on main, and the CMRankZeroConverse and QSeriesPartitionsAndMockModularForms citations at this head, were resolved. Seeded sample: only §7.2 falls in the change; it has no locator and was checked against the library. Comparison with the README at the merge base: 0 deletions, nothing removed or retitled. Overlap: no other owner. Dependency check: 0 problems. Suggested.lean is unchanged and elaborates with 11 sorry warnings only. Automatic checks: TeX hits lie in untouched §9.1 text (a format note); the outside-folder hits are the pull request's own folders.",
+  "text": "bf8ca8f7eeaa8584"
+ }
+}
