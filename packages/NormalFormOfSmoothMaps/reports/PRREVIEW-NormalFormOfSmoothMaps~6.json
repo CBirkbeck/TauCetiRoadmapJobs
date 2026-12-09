@@ -1,0 +1,16 @@
+{
+ "review": {
+  "status": "accepted",
+  "reviewer": "independent-review-PRREVIEW-NormalFormOfSmoothMaps~6",
+  "head": "3cc78b94aedd8ffc6d0303412a3f266c56e5a278",
+  "pr": 4640,
+  "folder": "NormalFormOfSmoothMaps",
+  "date": "2026-12-09",
+  "findings": 0,
+  "blocking": 0,
+  "corrections": 3,
+  "format_notes": 1,
+  "notes": "incremental re-review of 109 changed lines since 5b06559. Checked: the previous report's two small corrections and one format note (none taken up, repeated); every changed passage of README.md and Suggested.lean; 19 library declarations named by the new text opened at the pinned Mathlib and Tau Ceti; the cross-roadmap citations of LieGroupoidsPoisson G0.1, AbelianSchemesAndArithmeticModuliPartII B2.10, AdicSpacesPartV 6.1 and HeegaardFloer F0.0 on main; DR Lemma 2.2 and section 4 at their locators; the pull request's title and description against the head. Elaboration: sorry warnings only (78). Dependency check: 0 problems, no UPWARD or CYCLE. One automatic check (coreEquiv choosing its datum) set aside as a false positive. One-tactic probe: the two statements of C01 close with rfl.",
+  "text": "463ab62cf93b38b6"
+ }
+}
