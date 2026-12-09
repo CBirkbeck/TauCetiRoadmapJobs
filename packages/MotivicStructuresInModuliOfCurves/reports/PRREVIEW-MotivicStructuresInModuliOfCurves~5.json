@@ -1,0 +1,16 @@
+{
+ "review": {
+  "status": "accepted",
+  "reviewer": "independent-review-PRREVIEW-MotivicStructuresInModuliOfCurves~5",
+  "head": "efa4dcac9b7996bf4a573256553de17f9e4b4714",
+  "pr": 4811,
+  "folder": "MotivicStructuresInModuliOfCurves",
+  "date": "2026-12-09",
+  "findings": 0,
+  "blocking": 0,
+  "corrections": 2,
+  "format_notes": 0,
+  "notes": "review of the change against main: 8 changed lines since 7d85c93. Checked: HabiroNahmSeries §5.8 at this head against the contract it replaces (hypotheses side by side, Exp/Log formulas against GK §§8.1–8.6); the recomputed scaling Check of §1.4; the citations of §§5.1 and 5.8; the direction of supply (depcheck: 48 roadmaps, 191 edges, 0 problems); the elaboration of the unchanged Suggested.lean (exit 0, sorry warning only); the overlap with #4628 and #4629 (no conflict in this folder) and with SymmetricFunctions §4.5. Every automatic check passed. None of the 15 seeded sample targets falls in the changed or affected passages. The previous review had no findings. Corrections: the restatement of §5.8 omits 'by ideals', which only the non-negative-degree subring of the §1.4 ring satisfies; Scope and ownership does not name §5.8.",
+  "text": "146a624c23c728dd"
+ }
+}
