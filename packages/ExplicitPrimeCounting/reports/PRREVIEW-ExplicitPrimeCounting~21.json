@@ -1,0 +1,26 @@
+{
+ "review": {
+  "status": "accepted",
+  "reviewer": "independent-review-PRREVIEW-ExplicitPrimeCounting~21",
+  "head": "a1addea0416944c496ea37a50b870d01fa88b325",
+  "pr": 4811,
+  "folder": "ExplicitPrimeCounting",
+  "date": "2026-12-09",
+  "findings": 0,
+  "blocking": 0,
+  "corrections": 1,
+  "format_notes": 3,
+  "notes": "incremental re-review of 63 changed lines since efa4dca. Checked: the four small corrections of the previous review are repaired (the Table 2 note of ramare-rumely-1996 at printed p. 423, row k = 1, 0.790594; the threshold 628^2 = 394 384 and 0.047 + 0.003 = 0.05 in 4.8 against vanlalngaia-2017 Theorem 9; BennettMartinOBryantRechnitzerRecord in 6.1 and 6.5 against ExplicitZetaBounds 5.3; ZetaLogDerivRecord in 6.8 against ExplicitZetaBounds 0.4b, values recomputed); one small correction introduced by the repair (the instances of 6.4 do not name the record) and three format notes carried over. Automatic checks passed; depcheck 36 roadmaps, 160 edges, 0 problems; lake env lean on Suggested.lean gives 16 sorry warnings only; the pull request's text agrees with the head. Seeded sample: only 6.1 falls in the changed passages.",
+  "text": "ced844d747837cf8",
+  "carried": {
+   "from": "a1addea0416944c496ea37a50b870d01fa88b325",
+   "head": "75bc534a0c8a927b9ca3e76521dca3aea4783278",
+   "findings": 1,
+   "lines": 5,
+   "folders": [
+    "ExplicitPrimeCounting"
+   ],
+   "corrections": true
+  }
+ }
+}
