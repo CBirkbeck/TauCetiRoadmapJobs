@@ -1,0 +1,16 @@
+{
+ "review": {
+  "status": "accepted",
+  "reviewer": "independent-review-PRREVIEW-FiniteFlatGroupsAndIntegralPadicHodgeTheoryPartII~17",
+  "head": "8ee6911d690d1a40748eeba97e147a18451a5d62",
+  "pr": 4880,
+  "folder": "FiniteFlatGroupsAndIntegralPadicHodgeTheoryPartII",
+  "date": "2026-12-09",
+  "findings": 0,
+  "blocking": 0,
+  "corrections": 0,
+  "format_notes": 1,
+  "notes": "review of the change against main: 8 changed lines since a7c9b7b. Checked the three edited passages (the route and Needs line of 5.17 and the FiniteFlatGroupsAndIntegralPadicHodgeTheory contract): the removed contract perfect-residue-bt-realization asked for what R07.4.20 already states for every perfect residue field, at the merge base and at this head; the remaining period-torsor contract is still needed (PadicHodgeTheory 5.5 at this head keeps K finite over the completed maximal unramified extension). Kisin17 Proposition 1.1.19 read at its locator; the seeded sample has no target in changed or affected text. Seven layers kept; automatic checks all passed; dependency check 0 problems; Suggested.lean elaborates with no output. One format note on untouched text; plan.json still lists the removed gap (for the human reviewers).",
+  "text": "e1c7bda27f848f13"
+ }
+}
