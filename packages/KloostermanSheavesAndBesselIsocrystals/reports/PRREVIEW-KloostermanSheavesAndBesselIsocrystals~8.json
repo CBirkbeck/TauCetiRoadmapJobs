@@ -1,0 +1,16 @@
+{
+ "review": {
+  "status": "accepted",
+  "reviewer": "independent-review-PRREVIEW-KloostermanSheavesAndBesselIsocrystals~8",
+  "head": "55cb48fac3bdf98887ad906d6f476b9f6dceabe7",
+  "pr": 5059,
+  "folder": "KloostermanSheavesAndBesselIsocrystals",
+  "date": "2026-12-09",
+  "findings": 0,
+  "blocking": 0,
+  "corrections": 2,
+  "format_notes": 1,
+  "notes": "review of the change against main: 16 changed lines since b1afaa5. Checked the replacement of gap:cuspidal-newton-bound by GlobalShtukasAndFunctionFieldLanglands §1.22 (added in this pull request) in the route of §5.2, the Layer 5 dependencies, the scope bullet and the supplier contract, against that section at this head and against V. Lafforgue, Bull. SMF 139 (2011), Proposition 2.1 (p. 461) and Xu-Zhu Theorem 5.4.2(i). The hypotheses cover the HNY eigenfunction (level [0]+2[inf], central lattice, finite-order central character). Previous review's two corrections are repaired. Seeded sample: no target in changed or affected text. Automatic checks all passed; depcheck 0 problems; Suggested.lean unchanged and elaborates with four sorry warnings. Small corrections: stale description note on the merged Galois batch; untouched [Wan93] first page 247 should be 249.",
+  "text": "70a56f0989447868"
+ }
+}
