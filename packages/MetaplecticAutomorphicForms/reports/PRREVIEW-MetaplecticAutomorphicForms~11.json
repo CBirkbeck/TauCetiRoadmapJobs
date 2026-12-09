@@ -1,0 +1,16 @@
+{
+ "review": {
+  "status": "accepted",
+  "reviewer": "independent-review-PRREVIEW-MetaplecticAutomorphicForms~11",
+  "head": "34bb5531cb1502d46705b18cece37aa9a588dbbf",
+  "pr": 4856,
+  "folder": "MetaplecticAutomorphicForms",
+  "date": "2026-12-09",
+  "findings": 0,
+  "blocking": 0,
+  "corrections": 5,
+  "format_notes": 2,
+  "notes": "review of the change against main: 65 changed lines since 6efc72c. Checked the four added units (2.8a, 3.45, 3.45a, 3.45b) and the changed Downstream consumers line: every identity, branch and convention of 2.8a recomputed and checked against Kudla96 I.2 (Prop. 2.3, p. 9); both cases of 3.45 (Pontryagin extension, AL.1.2.5 eigendistributions); the compact-induction twist of 3.45a and its PGSO6/PGSO5,1 restrictions; 3.45b against GS23b (arXiv v2) and Atobe-Gan Thm 4.1(1). Supplier sections AL.0.3.1, AL.1.2.5, SR.2.1 resolved on main; consumers HodgeClassesForJacquetLanglands, LocalLanglandsCorrespondenceForG2, QSeriesPartitionsAndMockModularForms read at this head. Seeded sample: only 2.8a changed; 1.3 and 3.3 read as cited suppliers. Overlap: 3.45 duplicates 3.9a(ii) of the open revision #3027 (small correction). Automatic checks all pass (outside-folder hits are the PR's own folders); depcheck 0 problems; Suggested.lean unchanged, elaborates with 4 sorry warnings, #check probe of 11 declarations clean. No findings; 5 small corrections (one on untouched text), 2 format notes.",
+  "text": "98e3234846f669b5"
+ }
+}
