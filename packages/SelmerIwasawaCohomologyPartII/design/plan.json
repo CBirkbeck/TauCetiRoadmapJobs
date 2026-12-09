@@ -1374,7 +1374,6 @@
             "roadmap:Chebotarev Layers 1–2 and 10",
             "roadmap:ProfiniteCohomology Layers 5–8",
             "roadmap:EulerSystemsAndKolyvaginSystems §§1.3, 1.6, 1.11, 1.15",
-            "gap:hecke-finite-support",
             "roadmap:EulerSystemsAndKolyvaginSystems §4.4"
           ],
           "api": [],
@@ -2068,17 +2067,6 @@
       "needs": "Bind finite congruence image and prime-to-ℓ lifting operations with their polarization/cyclotomic compatibilities.",
       "supplier": "ArithmeticGaloisRepresentations",
       "section": "new obligation: prime-to-ℓ image lifting"
-    },
-    {
-      "slug": "hecke-finite-support",
-      "title": "Finite Hecke-support contraction at chosen Frobenius",
-      "neededBy": [
-        "7.2"
-      ],
-      "detail": "Need finite support of localized native Hecke modules, distinction of nonisomorphic residual Galois systems by Frobenius, and contraction invariance between Oλ-coefficient Hecke algebras after omitting an auxiliary rational support, simultaneously with the detecting conjugacy class, for the n_(Π,m) coefficient kernels including ramified coefficients. ltxzz line 5173, ltxzz line 5880, ltxzz line 6617, ltxzz line 6856. Chebotarev alone does not prove a Hecke quotient map is an isomorphism.",
-      "needs": "Bind the finite-support/Frobenius separation theorem proving congruence quotient comparisons for the Oλ-extended Hecke algebras and their n_(Π,m) coefficient kernels, including ramified coefficients.",
-      "supplier": "IntegralHeckeAndGaloisDeterminants",
-      "section": "new obligation: PI6, PI8 and PII8"
     },
     {
       "slug": "eventual-images",

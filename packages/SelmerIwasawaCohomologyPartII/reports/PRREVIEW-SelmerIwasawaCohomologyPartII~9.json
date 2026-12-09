@@ -1,0 +1,16 @@
+{
+ "review": {
+  "status": "needs_changes",
+  "reviewer": "independent-review-PRREVIEW-SelmerIwasawaCohomologyPartII~9",
+  "head": "ad6870937cf82809704164ec137c623be5d195c3",
+  "pr": 4867,
+  "folder": "SelmerIwasawaCohomologyPartII",
+  "date": "2026-12-09",
+  "findings": 2,
+  "blocking": 2,
+  "corrections": 0,
+  "format_notes": 1,
+  "notes": "review of the change against main: 2 changed lines since a0d9a08; checked the sentence appended to the hecke-finite-support contract against IntegralHeckeAndGaloisDeterminants §3b.3 and the consumer row this pull request adds there, against §§7.2-7.3, ltxzz conditions P6, PI6, PI8 and PII8 (pp. 106, 121, 136, 141) and Chebotarev Layers 2 and 10 on main; two items of the residual list are wrong (R01 ownership handed both ways, R02 comparison at a prescribed omitted place); no seeded target falls in the changed or affected text; automatic checks all pass; depcheck 0 problems; Suggested.lean unchanged and elaborates (exit 0); previous review's C01/C02 concern another open pull request's text, its N01 kept as an untouched-text format note",
+  "text": "539d9c416b864222"
+ }
+}
