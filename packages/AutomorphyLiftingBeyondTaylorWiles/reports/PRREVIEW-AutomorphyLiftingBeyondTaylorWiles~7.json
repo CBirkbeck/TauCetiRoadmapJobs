@@ -1,0 +1,24 @@
+{
+ "review": {
+  "status": "accepted",
+  "reviewer": "independent-review-PRREVIEW-AutomorphyLiftingBeyondTaylorWiles~7",
+  "head": "70e094aab616cc2b3f32cc1d354b37cd2f5de5f8",
+  "pr": 4856,
+  "folder": "AutomorphyLiftingBeyondTaylorWiles",
+  "date": "2026-12-09",
+  "findings": 0,
+  "blocking": 0,
+  "corrections": 1,
+  "format_notes": 1,
+  "notes": "review of the change against main: 14 changed lines since 6efc72c. Checked: the gap congruence-character-localized-h1 replaced by ArithmeticLocallySymmetricSpaces ALS.6.5, read clause by clause against section 2.8(2) (pairs (n,F), degrees, levels, dual ideal, Hecke polynomial computed for n=2,3); KTheoryLowDegrees 11.6 on main; CG18 locators of the sampled 2.8 and 2.3 (the other sampled sections are untouched and unaffected); dependency check 0 problems; automatic checks all pass; Suggested.lean elaborates with no output; no change outside the pull request's folders. One small correction (description does not name the conflicting #4867 on the Layer 2 dependencies line), one format note on untouched text (line-number locators).",
+  "text": "07e2793f31aaff32",
+  "carried": {
+   "from": "70e094aab616cc2b3f32cc1d354b37cd2f5de5f8",
+   "head": "70e094aab616cc2b3f32cc1d354b37cd2f5de5f8",
+   "findings": 1,
+   "lines": 0,
+   "folders": [],
+   "corrections": true
+  }
+ }
+}
