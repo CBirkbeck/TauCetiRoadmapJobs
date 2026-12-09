@@ -1,0 +1,16 @@
+{
+ "review": {
+  "status": "needs_changes",
+  "reviewer": "independent-review-PRREVIEW-MatroidHodgeTheory~2",
+  "head": "a7514137d6f42d8968df60ec1ba461181d406b3e",
+  "pr": 4869,
+  "folder": "MatroidHodgeTheory",
+  "date": "2026-12-09",
+  "findings": 1,
+  "blocking": 1,
+  "corrections": 3,
+  "format_notes": 2,
+  "notes": "Full re-review. Previous findings R01, R02 and corrections C01-C03 repaired. All seven sampled sections checked against AHK arXiv:1511.02888v2 at 38 locators, printed pages confirmed. Suppliers resolved: MatroidZetaFunctions 1.1 and 2.2 at its open head, MatroidOptimization, TuttePolynomialAndArrangements, NonintersectingPathsAndLGV, QuadraticFormInvariants on main, AnalyticToricGeometry completed, ConeComplexesAndSubdivisions at its open head. Dependency check: 0 problems. Suggested.lean elaborates with six sorry warnings only; one-tactic probe closes none. Automatic checks all passed. One finding: the normalised degree map is attributed to a supplier section that does not state it.",
+  "text": "a69ebf3a72488d9b"
+ }
+}
