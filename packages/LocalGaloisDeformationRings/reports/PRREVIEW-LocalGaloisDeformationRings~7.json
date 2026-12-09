@@ -1,0 +1,27 @@
+{
+ "review": {
+  "status": "accepted",
+  "reviewer": "independent-review-PRREVIEW-LocalGaloisDeformationRings~7",
+  "head": "ad6870937cf82809704164ec137c623be5d195c3",
+  "pr": 4867,
+  "folder": "LocalGaloisDeformationRings",
+  "date": "2026-12-09",
+  "findings": 0,
+  "blocking": 0,
+  "corrections": 4,
+  "format_notes": 1,
+  "notes": "review of the change against main: 148 changed lines since a0d9a08. The folder text is unchanged since the previous review, whose remarks stand unrepaired (none blocking). Recomputed the six new units (F.0.3, 1.25, 2.31, 2.33, 2.34, 4.16) with instances; resolved ArithmeticGaloisRepresentations §7.4, DeformationAndDerivedPatchingAlgebra §6.8, SchemeAndStackFoundations §§0.16/0.21 and ClassFieldTheory Layer 7 on main and the consumer sections at the head. Read CG18 §8.5.1, Lemma 8.2 and Definition 3.1 and CN23 Lemma 5.3.4; KisinFlat unreadable (DVI only). Of the seeded sample only 2.31 lies in changed text (no locator; proof checked). The worker's automatic checks passed; dependency check: 0 problems; Suggested.lean unchanged, three sorry warnings only. Four small corrections (2.33 source qualifier, 1.25 oddness sentence, the description's placement of the defect-one-presentations contract, untouched 4.15 at e=p-1) and one format note; one source erratum (CN23 Lemma 5.3.4).",
+  "text": "4cb55a0913e84e22",
+  "carried": {
+   "from": "ad6870937cf82809704164ec137c623be5d195c3",
+   "head": "8bf3c9d93a33c0e54a3557fcd139902c9a18ec8a",
+   "findings": 3,
+   "lines": 4,
+   "folders": [
+    "LocalGaloisDeformationRings"
+   ],
+   "corrections": true,
+   "onto": "4c8ef93d5ad47621b553f9c20764ec1e48c01407"
+  }
+ }
+}
