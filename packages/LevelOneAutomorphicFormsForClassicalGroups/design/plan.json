@@ -5598,12 +5598,6 @@
       "needs": "For the centralizer H of a finite-order semisimple element of a split classical group over Q, with Euler-Poincare measure at infinity and measures giving the integral maximal compact subgroups volume one at finite places, the rationality of the volume of H(Q)\\H(A) through Gross's motive of H and the values of its Artin L-functions at non-positive critical integers."
     },
     {
-      "slug": "same-type-pair-root-number",
-      "supplier": "ModularityAndLanglandsExtensions",
-      "section": "3.4",
-      "needs": "For unitary self-dual cuspidal representations pi of GL_n(A_Q) and pi' of GL_m(A_Q) of the same type (both orthogonal or both symplectic), the global root number epsilon(1/2, pi x pi') equals 1 (Arthur, Theorem 1.5.3(b))."
-    },
-    {
       "slug": "scalar-lowest-weight-packet-character",
       "supplier": "ModularityAndLanglandsExtensions",
       "section": "3.22",
@@ -5620,12 +5614,6 @@
       "supplier": "GeometryOfNumbersAndQuadraticArithmetic",
       "section": "2.4",
       "needs": "For p = 2 and every regular quadratic form q on Z_2^n (nondegenerate, or of odd rank with unit half-discriminant), the spinor norm of every element of SO(q)(Z_2) lies in the image of Z_2^x in Q_2^x/Q_2^x2, proved by lifting to GSpin(q)(Z_2); for p odd GeometryOfNumbersAndQuadraticArithmetic 2.4.2 already supplies it."
-    },
-    {
-      "slug": "split-orthogonal-regular-form",
-      "supplier": "ReductiveGroups",
-      "section": "Layer 9",
-      "needs": "The identification of the pinned Chevalley-Demazure group schemes of types B_n and D_n over Z with the special orthogonal group schemes of the regular forms x_1 x_2n + ... + x_n x_(n+1) and x_1 x_(2n+1) + ... + x_n x_(n+2) + x_(n+1)^2, compatible with points over Z_2."
     },
     {
       "slug": "conway-group-average-charpoly",

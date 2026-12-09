@@ -1,0 +1,27 @@
+{
+ "review": {
+  "status": "accepted",
+  "reviewer": "independent-review-PRREVIEW-LevelOneAutomorphicFormsForClassicalGroups~13",
+  "head": "cb1d41fdbc299ac5755a348d41debc0734b169a9",
+  "pr": 4856,
+  "folder": "LevelOneAutomorphicFormsForClassicalGroups",
+  "date": "2026-12-09",
+  "findings": 0,
+  "blocking": 0,
+  "corrections": 1,
+  "format_notes": 1,
+  "notes": "incremental re-review of 26 changed lines since 0383a67. Checked: the previous small correction on the scope bullet is repaired (2 lines, the pull request's own); the other 24 lines came from merging main and replace gap:same-type-pair-root-number by citations of ModularityAndLanglandsExtensions 3.33, resolved on main and compared with section 1.8 (hypotheses, normalisation, premises, two computed root numbers: +1 for Delta11 x Delta15, -1 for Delta17 x 1). No seeded sample target lies in a changed passage. Automatic checks all passed; depcheck 0 problems, no UPWARD or CYCLE; lake env lean on Suggested.lean gives sorry warnings only; Suggested.lean unchanged. One small correction and one format note on untouched text carried over; acceptance conditional on the seven declared gaps that remain in the README.",
+  "text": "6ab3300ebe32c841",
+  "carried": {
+   "from": "cb1d41fdbc299ac5755a348d41debc0734b169a9",
+   "head": "8dbbd5d981714bd4c08f042a4788d9d7325e5bc9",
+   "findings": 1,
+   "lines": 11,
+   "folders": [
+    "LevelOneAutomorphicFormsForClassicalGroups"
+   ],
+   "corrections": true,
+   "onto": "87ada76a1f2893e1bce45a42adcc98e1e2b3f1df"
+  }
+ }
+}
