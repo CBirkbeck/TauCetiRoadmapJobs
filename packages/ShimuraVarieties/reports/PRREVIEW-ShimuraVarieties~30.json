@@ -1,0 +1,16 @@
+{
+ "review": {
+  "status": "needs_changes",
+  "reviewer": "independent-review-PRREVIEW-ShimuraVarieties~30",
+  "head": "55cb48fac3bdf98887ad906d6f476b9f6dceabe7",
+  "pr": 5059,
+  "folder": "ShimuraVarieties",
+  "date": "2026-12-09",
+  "findings": 1,
+  "blocking": 1,
+  "corrections": 1,
+  "format_notes": 4,
+  "notes": "review of the change against main: 62 changed lines since b1afaa5. Checked the new sections 3.17, 3.20 and 8.24, the appended Downstream consumers sentences, the ReductiveGroups 9B.5 contract and the two References entries. Sources: van den Dries-Miller, Geometric categories 4.2 p.12 (authors' copy), which credits [7] and [19], not van den Dries-Macintyre-Marker (C01); Peterzil-Starchenko Theorem 4.4 p.12 (authors' copy), which needs no definability of E (R01, P2). Suppliers resolved on main: AdelicAlgebraicGroups 4.2, ReductiveGroups 9B.5, AbelianSchemesAndArithmeticModuli A3.5/A3.7, ComplexComparisonPartII C4.5. Consumers resolved at the head: LogicAndDefinabilityInNumberTheory 6.3/6.8/6.10 and AbelianSurfacesModularity 4.8. Adversarial table with computed values for every added statement and Check. The seeded sample lies outside the change. Automatic checks: 12 TeX hits, all in untouched text (format note); the hand-run outside-folder count was set aside (the PR's own folders). Dependency check: 0 problems. Elaboration exit 0, sorry warnings only. No layer or item of main's README was removed or retitled.",
+  "text": "70a56f0989447868"
+ }
+}
