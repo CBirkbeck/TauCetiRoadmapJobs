@@ -1,0 +1,24 @@
+{
+ "review": {
+  "status": "accepted",
+  "reviewer": "independent-review-PRREVIEW-RankOneConverse~8",
+  "head": "0bcebc6d247eb967ae576cb530b312d564a556ac",
+  "pr": 4856,
+  "folder": "RankOneConverse",
+  "date": "2026-12-09",
+  "findings": 0,
+  "blocking": 0,
+  "corrections": 1,
+  "format_notes": 0,
+  "notes": "review of the change against main: 18 changed lines since 6efc72c. Checked: the nine changed lines (citations of GL2AutomorphicRepresentationsAndTransfer R17.4.18 in place of gap:squarefree-base-change-signs) against R17.4.18 at this head and against skinner-2020 §2.1 p.336, Theorem B p.331, §3 pp.350-351 and §4 pp.351-352; the sign computations of sample targets 3.1, 4.2 and 6.1/6.2 recomputed; the other sample targets lie outside the change. Record: 7 layers kept, no heading changed. Automatic checks all passed; depcheck 0 problems; Suggested.lean elaborates with sorry warnings only. Previous review had no findings; its small correction (description silent on the conflict with #3403) stands as C01. bfh-1990 uncertified, not read.",
+  "text": "b3a25e461bf6c168",
+  "carried": {
+   "from": "0bcebc6d247eb967ae576cb530b312d564a556ac",
+   "head": "0bcebc6d247eb967ae576cb530b312d564a556ac",
+   "findings": 1,
+   "lines": 0,
+   "folders": [],
+   "corrections": true
+  }
+ }
+}
