@@ -1,0 +1,16 @@
+{
+ "review": {
+  "status": "needs_changes",
+  "reviewer": "independent-review-PRREVIEW-DAHAQuantumInvariants~1",
+  "head": "4111b9875f222de80ffedff85c81e9e674cf8eb7",
+  "pr": 4845,
+  "folder": "DAHAQuantumInvariants",
+  "date": "2026-12-09",
+  "findings": 5,
+  "blocking": 5,
+  "corrections": 4,
+  "format_notes": 3,
+  "notes": "Full review. All seven sampled targets (1.1, 1.2, 2.1, 2.2, 2.3, 3.1, 3.2) checked against the five cited arXiv texts: 31 locators read, all present where cited; Gorsky-Negut Theorems 4.1-4.2 and (33)-(37) and Cherednik-Danilenko Theorems 4.2-4.3, 5.1 are quoted or sketched there, not proved (R04). Supplier sections resolved on main and at the open heads; two content claims fail (R03). GeometricTopology on main and the pinned Tau Ceti own torus knots, satellites and HOMFLY/Jones, uncited (R01); the quantum-group comparison has no stated theorem or owned input (R02); primitive_completion is Mathlib's IsCoprime.exists_SL2_col (R05). Automatic checks all passed; dependency check 0 problems; Suggested.lean elaborates with sorry as the only warning; signature pass on 5 declarations; one-tactic and library probes run on a scratch copy. No source issues. Ownership against the open pull requests listed was checked with the roadmaps search.",
+  "text": "500112b390dc2f61"
+ }
+}
