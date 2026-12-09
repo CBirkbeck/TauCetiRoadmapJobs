@@ -1,0 +1,16 @@
+{
+ "review": {
+  "status": "accepted",
+  "reviewer": "independent-review-PRREVIEW-ZagierConjecturePolylogarithms~4",
+  "head": "34bb5531cb1502d46705b18cece37aa9a588dbbf",
+  "pr": 4856,
+  "folder": "ZagierConjecturePolylogarithms",
+  "date": "2026-12-09",
+  "findings": 0,
+  "blocking": 0,
+  "corrections": 3,
+  "format_notes": 0,
+  "notes": "review of the change against main: 18 changed lines since 6efc72c. Checked the replacement of the contract mixed-tate-number-fields by PeriodsAndSpecialValues PS.9.24 in §§3.8, 3.11, 3.13 and 6.3, in the Layer 3 and Layer 6 dependencies, in scope and in the supplier contracts, against PS.9.24 at this head (every clause provided). Checked the 13 GR/G08 locators of the changed passages, including the seeded §3.8. The previous R01 is repaired. Automatic checks all passed; depcheck 0 problems; lake env lean gives two sorry warnings only, and #check @ of the 10 declarations matches the README. Adversarial rows computed on Q, Q(i) and Q(sqrt 2). Three small corrections (description, scope wording, one on untouched text); no finding.",
+  "text": "dfd2b58680ba0ef6"
+ }
+}
