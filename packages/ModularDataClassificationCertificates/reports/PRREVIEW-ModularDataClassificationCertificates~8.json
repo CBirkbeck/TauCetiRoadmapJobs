@@ -1,0 +1,16 @@
+{
+ "review": {
+  "status": "accepted",
+  "reviewer": "independent-review-PRREVIEW-ModularDataClassificationCertificates~8",
+  "head": "843f697fa0ad217dc47f2a1c90a66aea1696df96",
+  "pr": 4815,
+  "folder": "ModularDataClassificationCertificates",
+  "date": "2026-12-09",
+  "findings": 0,
+  "blocking": 0,
+  "corrections": 3,
+  "format_notes": 0,
+  "notes": "incremental re-review of 53 changed lines since 74d4960: previous C01 and C02 both repaired; the parameterized symmetric-sum lemma of 2.1 recomputed (Maschke, block sums of symmetric models, polar decomposition) and tested against a non-unitary symmetric-form model; seeded sample target 2.1 falls in the changed passage and its Ng-Wang-Wilson arXiv v1 locators were read at the text (Definition 2.1, Remark 2.2(ii), Lemma 2.9, Theorem 2.10, Propositions 2.11, 3.2, 4.9-4.11, sections 4.1-4.5); supplier citation BraidedFusionAndModularData 3.2 resolved at its open head; dependency check 0 problems; automatic checks all passed; Suggested.lean unchanged and elaborates with five sorry warnings only; no change outside the folder; pull request text agrees with the head; three small corrections (unitarity of supplied models implicit; unary models are in section 4.4; Nobs-Wolfart inputs of the model subspaces unnamed), none blocking.",
+  "text": "07406dfe341237b0"
+ }
+}
