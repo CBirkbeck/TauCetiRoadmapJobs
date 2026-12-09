@@ -1,0 +1,16 @@
+{
+ "review": {
+  "status": "accepted",
+  "reviewer": "independent-review-PRREVIEW-ExplicitMultiplicativeFunctions~20",
+  "head": "27d4498567c243c1d54fea89698119b5b2a66f2f",
+  "pr": 4811,
+  "folder": "ExplicitMultiplicativeFunctions",
+  "date": "2026-12-09",
+  "findings": 0,
+  "blocking": 0,
+  "corrections": 1,
+  "format_notes": 2,
+  "notes": "review of the change against main: 109 changed lines since 7d85c93. Folder unchanged since the previously reviewed head. The five new ExplicitPrimeCounting contract bullets (sections 1.8, 3.9, 3.10, 4.8, 4.9) read against the supplier at this head; bounds recomputed (psi and sum 1/p stepwise to 10^7, constants of 3.9 and 3.10, Vanlalngaia threshold 394384); sample targets 1.5 and 1.8 fall in the change, the rest outside; ramare2013aa (4.1)-(4.2) and vanlalngaia2017 Theorem 9 read; three uncertified sources not read. Automatic checks all passed; depcheck 0 problems; Suggested.lean elaborates with 16 sorry warnings only. One small correction and two format notes, none blocking.",
+  "text": "326da53f871523f2"
+ }
+}
