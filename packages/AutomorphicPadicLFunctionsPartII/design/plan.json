@@ -3222,12 +3222,6 @@
       "needs": "Supply criticality of the restricted Hecke motive and the CM expression for its nonzero Deligne c⁺ period modulo Qbar×, separately from algebraicity of the possibly zero L-value.",
       "supplier": "PeriodsAndSpecialValues",
       "section": "PS.1"
-    },
-    {
-      "slug": "ray-tower-tame-unit-kernel",
-      "needs": "Supply the inverse-limit fp∞ ray-class Galois comparison and exact kernel over Cl_f equal to the local p-unit group modulo the closure of O_f×, with arithmetic Artin on ideals, the ideal-theoretic local-unit inclusion inverse to local idelic Artin, and finite-level transition compatibility.",
-      "supplier": "ClassFieldTheory",
-      "section": "Layers 11–13"
     }
   ],
   "coverage": [
