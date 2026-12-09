@@ -5807,12 +5807,6 @@
       "section": "Layer 9"
     },
     {
-      "slug": "auxiliary-place-reducible-lifting",
-      "needs": "beside §8.16 (Layer 8), the lifting form of its auxiliary-place variant (Thorne 2024 Theorem 7.5, th24 p. 44, proof p. 45): under the hypotheses of ModularityAndLanglandsExtensions §4.2 with its clause `F(ζ_l) ⊄ F̄^{ker ad(ρ̄^{ss})}` replaced by a place `w ∤ l` of `F` at which `ρ̄^{ss}` is unramified and `H⁰(G_{F_w}, ad ρ̄^{ss}(1)) = 0`, with weak primitivity tested over `k̄` and with `ρ̄^{ss}(G_{F(ζ_l)})` without nontrivial quotient of `l`-power order (the added hypothesis of §8.16), `ρ` is the Galois representation of an ι-ordinary RACSDC automorphic representation of `GL_n(𝔸_F)`; the finiteness of §8.16 and the route of ModularityAndLanglandsExtensions §4.2 are its inputs, and only this lifting conclusion is requested.",
-      "supplier": "PotentialAutomorphyInfrastructurePartII",
-      "section": "§8.16 (Layer 8)"
-    },
-    {
       "slug": "steinberg-equivariant-k-theory",
       "needs": "in Layer 6, for a connected complex reductive group `G^∨` with simply connected derived group and the Steinberg variety `Z` of §6.4, the convolution algebra `K^{G^∨ × ℂ^×}(Z)` and its isomorphism with the affine Hecke algebra of the dual root datum, `q` being the coordinate of `ℂ^×`; for semisimple `s ∈ G^∨` and `q` not a root of unity, the standard modules `Hom_{A(s,u)}(ρ, H_*(ℬ_u^s, ℂ))` obtained by localisation at `(s, q)`; the theorem that the simple modules with central character `(s, q)` are exactly their unique simple quotients, indexed by the `Z_{G^∨}(s)`-classes of pairs `(u, ρ)` with `s u s^{−1} = u^q` and `ρ` occurring in `H_*(ℬ_u^s, ℂ)` (kl87 Theorem 7.12); and the irreducibility of the standard module when the factor `s₀` of an `s`-adapted homomorphism lies in a compact subgroup (kl87 §8).",
       "supplier": "SpringerResolutionAndCharacteristicCycles",
