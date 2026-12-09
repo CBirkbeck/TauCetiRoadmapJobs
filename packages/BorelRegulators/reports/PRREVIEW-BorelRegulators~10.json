@@ -1,0 +1,24 @@
+{
+ "review": {
+  "status": "accepted",
+  "reviewer": "independent-review-PRREVIEW-BorelRegulators~10",
+  "head": "cb1d41fdbc299ac5755a348d41debc0734b169a9",
+  "pr": 4856,
+  "folder": "BorelRegulators",
+  "date": "2026-12-09",
+  "findings": 0,
+  "blocking": 0,
+  "corrections": 1,
+  "format_notes": 4,
+  "notes": "incremental re-review of 47 changed lines since 7213758 (the merge of main): the four changed README lines read against ArithmeticGaloisDuality R02.4.7 on main and poonen2017 Theorem 1.5.36(iii); two Checks of 3.1 recomputed; previous C01 repaired, N01-N03 carried; no sampled target falls in a changed passage; dependency check 0 problems; automatic checks all pass; Suggested.lean elaborates with four sorry warnings only; description read against the head (one small correction on the #4867 sentence).",
+  "text": "1117e31cbb5321be",
+  "carried": {
+   "from": "cb1d41fdbc299ac5755a348d41debc0734b169a9",
+   "head": "cb1d41fdbc299ac5755a348d41debc0734b169a9",
+   "findings": 1,
+   "lines": 0,
+   "folders": [],
+   "corrections": true
+  }
+ }
+}
