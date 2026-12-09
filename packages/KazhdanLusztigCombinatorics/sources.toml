@@ -1,0 +1,15 @@
+schema = "tauceti-roadmap-sources/v1"
+roadmap = "KazhdanLusztigCombinatorics"
+
+[[source]]
+id = "D93"
+locator_scheme = "theorem"
+locator = "Proposition 2.3; Proposition 2.5; Corollary 3.4"
+url = "https://www.numdam.org/article/CM_1993__89_1_91_0.pdf"
+fetched_from = "https://www.numdam.org/article/CM_1993__89_1_91_0.pdf"
+fetched_at = "2026-12-09T05:05:30Z"
+sha256 = "9d7a7ece7091f8b83e9f7f3ed35d1fc07c7e57890f1e573e77fae99ae188ef4c"
+licence_class = "open-repository"
+status = "certified"
+accessed = "2026-12-09"
+cited_for = ["2.3"]
