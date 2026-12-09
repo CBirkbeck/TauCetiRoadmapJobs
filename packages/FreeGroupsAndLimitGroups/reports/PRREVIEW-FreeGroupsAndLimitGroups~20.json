@@ -1,0 +1,26 @@
+{
+ "review": {
+  "status": "accepted",
+  "reviewer": "independent-review-PRREVIEW-FreeGroupsAndLimitGroups~20",
+  "head": "a20ee95d767bb7562ed03a70ad360a20fad132dc",
+  "pr": 2205,
+  "folder": "FreeGroupsAndLimitGroups",
+  "date": "2026-12-09",
+  "findings": 0,
+  "blocking": 0,
+  "corrections": 4,
+  "format_notes": 2,
+  "notes": "incremental re-review of 1 changed lines since 3165910: the added import of TauCeti.GroupTheory.GroupAlgGeom.CoordGroup is needed at the new pins and correct. Suggested.lean elaborates (exit 0, 13 sorry warnings); automatic checks all passed; dependency check 0 problems; no file changed outside the folder. No target of the seeded sample falls in the changed line. 22 library declarations checked at the new pins (Tau Ceti f98bd9c, Mathlib 9a422c5). One-tactic probe: fg_inf, rank_sub_one_eq_index_mul and isFullyResiduallyFree_centralizerExt are now proved by the pinned Tau Ceti (C01); stale library names, files and commit hashes after the pin move (C02); Grushko definitions now have library counterparts with another convention for the trivial group (C03); description out of date on pins and imports (C04). Two format notes carried. Previous review had no finding; its two corrections are repaired.",
+  "text": "1ad4bf35578c0d13",
+  "carried": {
+   "from": "a20ee95d767bb7562ed03a70ad360a20fad132dc",
+   "head": "4c55b09a895c10d8ccdb5fcddc91ffd380e28f37",
+   "findings": 4,
+   "lines": 121,
+   "folders": [
+    "FreeGroupsAndLimitGroups"
+   ],
+   "corrections": true
+  }
+ }
+}
