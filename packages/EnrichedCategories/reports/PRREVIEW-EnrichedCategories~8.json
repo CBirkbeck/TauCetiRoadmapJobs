@@ -1,0 +1,16 @@
+{
+ "review": {
+  "status": "needs_changes",
+  "reviewer": "independent-review-PRREVIEW-EnrichedCategories~8",
+  "head": "a27128153e1018be2a56add573d9f5d053f5fdc2",
+  "pr": 4663,
+  "folder": "EnrichedCategories",
+  "date": "2026-12-09",
+  "findings": 2,
+  "blocking": 2,
+  "corrections": 3,
+  "format_notes": 2,
+  "notes": "Full review. The folder's text is identical to the one read at 8c3d300, but the pinned Tau Ceti is now f98bd9c: it has CategoryTheory.EnrichedCat.category (R01: Suggested.lean stand-in instance and README 'not at the pin' sentences) and SymmetricSpectrum.cotensor (R02: 8.1.5 still asks to construct it); UnitGradedNatTrans.unitComp is UnitGradedNatTrans.comp at the pin (C01). Sample: all 15 seeded sections; locators read in Muro (sections 2, 5) and HTT (A.1.4, A.3.2); Kelly, Kelly-Lack, Hovey, Dwyer-Kan not verifiable. Adversarial table with computed values for every sampled target and the four headlines. Suggested.lean elaborates with six sorry warnings and no error; one-tactic probe closes none; repair of R01 checked on a copy (elaborates against the library instance, the two instances are equal by rfl). Automatic checks all passed; depcheck 32 roadmaps, 149 edges, 0 problems. Pull request text does not mention this folder (C02). Scope silent on GeneralizedCohomology G2.11 (C03).",
+  "text": "76b96b7c4c3c42e6"
+ }
+}
