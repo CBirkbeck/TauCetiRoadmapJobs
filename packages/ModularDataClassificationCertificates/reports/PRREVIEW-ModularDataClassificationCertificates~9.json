@@ -1,0 +1,16 @@
+{
+ "review": {
+  "status": "accepted",
+  "reviewer": "independent-review-PRREVIEW-ModularDataClassificationCertificates~9",
+  "head": "c99b37a80bb32b337264546efa9ca48eec2be784",
+  "pr": 4815,
+  "folder": "ModularDataClassificationCertificates",
+  "date": "2026-12-09",
+  "findings": 0,
+  "blocking": 0,
+  "corrections": 0,
+  "format_notes": 2,
+  "notes": "incremental re-review of 18 changed lines since 843f697: the three previous small corrections (C01 unitary models, C02 locator and prime restrictions, C03 owned invariance and irreducibility) checked as repaired against Ng-Wang-Wilson arXiv v1 (Definition 2.1, Lemma 2.9, Theorem 4.7, sections 4.1-4.4, 8 locators); of the seeded sample only 2.1 falls in the changed passages; adversarial rows computed for the changed lemma and model target; pull request text read against the head; automatic checks all passed, dependency check 0 problems, Suggested.lean elaborates with sorry warnings only; two format notes.",
+  "text": "9f049aefd3596b72"
+ }
+}
