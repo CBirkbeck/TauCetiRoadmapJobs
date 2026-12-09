@@ -1,0 +1,16 @@
+{
+ "review": {
+  "status": "accepted",
+  "reviewer": "independent-review-PRREVIEW-ConvexityToric~31",
+  "head": "22651bd1008225a493a6727e043adc187efba999",
+  "pr": 4352,
+  "folder": "SymplecticGeometry/ConvexityToric",
+  "date": "2026-12-09",
+  "findings": 0,
+  "blocking": 0,
+  "corrections": 0,
+  "format_notes": 0,
+  "notes": "incremental re-review of 6 changed lines since 2279c5e: two Tau Ceti file paths in the README's supplier contracts and one import of Suggested.lean, all arriving with main merged into the branch. Checked: the three paths and the 7 declarations cited from them exist at the pins; all 21 file paths the README names exist; Suggested.lean elaborates (exit 0, five sorry warnings only) after building its Tau Ceti imports, and the targeted build completes; dependency check 0 problems; no change outside the pull request's own folders; title and description still hold; previous review had no remark to carry. The seeded source sample falls in no changed passage. Automatic checks set aside: the three kept anchor lines, and a build failure caused by a missing compiled file in the cache. Two points for the human reviewers (terminology, host of one source).",
+  "text": "3d6dc70ee1a5ede4"
+ }
+}
