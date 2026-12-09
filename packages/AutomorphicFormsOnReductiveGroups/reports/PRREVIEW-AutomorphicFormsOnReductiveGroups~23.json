@@ -1,0 +1,16 @@
+{
+ "review": {
+  "status": "accepted",
+  "reviewer": "independent-review-PRREVIEW-AutomorphicFormsOnReductiveGroups~23",
+  "head": "ec19fa87edeb45ed1db36c183b6f2e72549be79f",
+  "pr": 4856,
+  "folder": "AutomorphicFormsOnReductiveGroups",
+  "date": "2026-12-09",
+  "findings": 0,
+  "blocking": 0,
+  "corrections": 0,
+  "format_notes": 1,
+  "notes": "incremental re-review of 13 changed lines since 70e094a: the generalised isolation statement of §2.21 recomputed (SL2, GL2, U(1,1), compact groups, G2, C3) with its real-root step under the compact-centre hypothesis; the new Taïbi §4.2.1 p.44 locator read in the text; ClassicalGroups §3.3, LieGroups Layer 6 and SmoothRepresentationsOfLocalGroupsPartII §§0.6, 1.7 resolved on main; previous C01-C05 repaired, N01 carried as a format note; title and description checked against the head (37 READMEs, 13 units, sources, first-time suppliers, order with the other open revision); no seeded sample target lies in the changed passages; automatic checks all passed, dependency check 0 problems, Suggested.lean elaborates with sorry the only warning.",
+  "text": "427524e529ae6f75"
+ }
+}
