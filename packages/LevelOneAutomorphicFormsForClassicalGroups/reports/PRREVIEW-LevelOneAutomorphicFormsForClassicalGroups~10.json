@@ -1,0 +1,27 @@
+{
+ "review": {
+  "status": "accepted",
+  "reviewer": "independent-review-PRREVIEW-LevelOneAutomorphicFormsForClassicalGroups~10",
+  "head": "0383a67b005b8dc4b87886e6c7721bb9cb621d31",
+  "pr": 4856,
+  "folder": "LevelOneAutomorphicFormsForClassicalGroups",
+  "date": "2026-12-09",
+  "findings": 0,
+  "blocking": 0,
+  "corrections": 2,
+  "format_notes": 1,
+  "notes": "review of the change against main: 19 changed lines since 6efc72c. Checked the replacement of gap:sp2g-lowest-weight-modules by citations of AutomorphicFormsOnReductiveGroups 6.9 at this head: the Enright-Howe-Wallach criterion, the infinitesimal character and the discrete-series identification recomputed on g = 1..4 instances and against CT20 5.2 with footnote 15; no seeded sample target lies in a changed passage. Automatic checks all passed (targeted build included); dependency check 0 problems, no UPWARD or CYCLE; elaboration gives sorry as the only warning. Folder unchanged since the previous reviewed head; its remarks stand: one small correction on a changed line (scope bullet topics), one small correction and one format note on untouched text. Acceptance conditional on the eight declared gaps that remain. Two facts for the human reviewers (plan.json gap list; overlap of the supplier's 6.9 with other statements).",
+  "text": "b807b016ce57aace",
+  "carried": {
+   "from": "0383a67b005b8dc4b87886e6c7721bb9cb621d31",
+   "head": "a2b29852b887c53545c1d56b673614866c628cfc",
+   "findings": 1,
+   "lines": 3,
+   "folders": [
+    "LevelOneAutomorphicFormsForClassicalGroups"
+   ],
+   "corrections": true,
+   "onto": "f37c3123529671ec5c3e615baaf26ec9b3a1cb71"
+  }
+ }
+}

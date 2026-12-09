@@ -5586,12 +5586,6 @@
   ],
   "gaps": [
     {
-      "slug": "sp2g-lowest-weight-modules",
-      "supplier": "AutomorphicFormsOnReductiveGroups",
-      "section": "6.8",
-      "needs": "For every dominant k = (k_1 >= ... >= k_g >= 0), the irreducible unitary lowest-weight module rho_k of Sp_2g(R) with lowest K-type of highest weight k, the Enright-Howe-Wallach criterion that it exists exactly when k_g >= g - u - v/2 (u = #{i : k_i = k_g}, v = #{i : k_i = k_g + 1}), its infinitesimal character 0, +-(k_i - i), and its identification with the holomorphic discrete series when k_g > g."
-    },
-    {
       "slug": "siegel-adelic-lift",
       "supplier": "AutomorphicFormsOnReductiveGroups",
       "section": "7.2a",
@@ -5608,6 +5602,12 @@
       "supplier": "ModularityAndLanglandsExtensions",
       "section": "3.4",
       "needs": "For unitary self-dual cuspidal representations pi of GL_n(A_Q) and pi' of GL_m(A_Q) of the same type (both orthogonal or both symplectic), the global root number epsilon(1/2, pi x pi') equals 1 (Arthur, Theorem 1.5.3(b))."
+    },
+    {
+      "slug": "scalar-lowest-weight-packet-character",
+      "supplier": "ModularityAndLanglandsExtensions",
+      "section": "3.22",
+      "needs": "For psi and the scalar module pi_g(k) of Sp_2g(R) as in ModularityAndLanglandsExtensions 3.22, in both of its branches and for each of the two classes of Whittaker datum, the value of the packet character of pi_g(k) on every element of the component group of psi (Moeglin-Renard 2018, Proposition 18.3 and Remarque 18.4, p. 46)."
     },
     {
       "slug": "boecherer-theta-image",
