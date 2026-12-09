@@ -1,0 +1,16 @@
+{
+ "review": {
+  "status": "needs_changes",
+  "reviewer": "independent-review-PRREVIEW-OrderAndChainPolytopes~1",
+  "head": "63f439dbbb75ee5d5f3421e5bd8a5f87ca1416d3",
+  "pr": 4813,
+  "folder": "OrderAndChainPolytopes",
+  "date": "2026-12-09",
+  "findings": 2,
+  "blocking": 2,
+  "corrections": 5,
+  "format_notes": 1,
+  "notes": "Full review. Sample 1.1-2.3: every statement computed on small posets (empty, point, 2-chain, 2-antichain, fence of 3); Gessel section 2 (2.1)-(2.3) read at its locator; Stanley 1986 (12 of 13 locators) not legally readable, text requested, locators unverified. Cross-roadmap citations resolved on main; duplication of Euler-number material with ClassicalArithmeticCompletion 2.4, 2.29-2.31 (R01). Suggested.lean elaborates with sorry only; lattice-count and volume headlines elaborate in a probe and are absent (R02). Automatic checks all passed; dependency check 0 problems.",
+  "text": "2b7723e8656285f5"
+ }
+}
