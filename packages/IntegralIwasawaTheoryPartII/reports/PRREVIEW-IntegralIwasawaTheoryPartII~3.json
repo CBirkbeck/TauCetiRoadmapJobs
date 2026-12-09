@@ -1,0 +1,16 @@
+{
+ "review": {
+  "status": "accepted",
+  "reviewer": "independent-review-PRREVIEW-IntegralIwasawaTheoryPartII~3",
+  "head": "bc160634f3006c47a3d6f38ea9e678773fee410f",
+  "pr": 4867,
+  "folder": "IntegralIwasawaTheoryPartII",
+  "date": "2026-12-09",
+  "findings": 0,
+  "blocking": 0,
+  "corrections": 1,
+  "format_notes": 0,
+  "notes": "review of the change against main: 2 changed lines since a0d9a08. Checked the sentence appended to the contract gap:hida-family-representations-all-degrees against OrdinaryAutomorphicFormsAndModularityLifting §6.15 at this head and PadicFamilies §§5.10-5.13 on main: the cases split correctly (odd p with tame chi there, p = 2 and chi ramified above p here), and the reciprocity and Frobenius normalizations agree with the contract and with 4.1 and 4.6. Locators of the changed line and of sample targets 4.1 and 4.6 were checked against DKV16 (7, all exact); the other sample targets lie in untouched, unaffected text. The previous review had no findings to re-check. All automatic checks passed; depcheck reported 0 problems; Suggested.lean (unchanged) elaborates with only the sorry warning. Ownership: the eigenfamily representation has the single owner OrdinaryAutomorphicFormsAndModularityLifting §6.15, with the gap covering the rest. One small correction: the Needs line of 4.1, the Layer 4 dependencies and the scope bullet still cite §2.12(b) rather than §6.15.",
+  "text": "49ff25e7b66f9c7d"
+ }
+}
