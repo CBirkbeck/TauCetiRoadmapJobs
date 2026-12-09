@@ -1,0 +1,16 @@
+{
+ "review": {
+  "status": "accepted",
+  "reviewer": "independent-review-PRREVIEW-StableRegularity~4",
+  "head": "f2c9c0644d0dbbba425be0248728056e9896dfc0",
+  "pr": 4820,
+  "folder": "StableRegularity",
+  "date": "2026-12-09",
+  "findings": 0,
+  "blocking": 0,
+  "corrections": 1,
+  "format_notes": 0,
+  "notes": "incremental re-review of 93 changed lines since e57f114. The previous report had no finding; its three small corrections and one format note are repaired. Checked: the splitting lemma of 4.2 without the hypothesis eta + gamma < 1/2, recomputed for eta <= 0, eta >= 1/2, eta + gamma >= 1 and the empty vertex type; the sampling estimate of 4.1 at that generality; the new citations of Claim 5.6, Claim 5.17(1)-(2) and the Notes' Corollary 1.16 (p. 421) against the texts, with the claim that the seven-type example has no half-graph of size 8; the three statements about the public repository regularity-lemmata against its files at commit 8e24d2db; the pull request's title and description against this head. Seeded sample: checked where it falls in the changed passages (2.1, 4.1, 4.2, 6.1). Automatic checks all passed; dependency check 0 problems, no UPWARD or CYCLE line; Suggested.lean elaborates with ten sorry warnings only. One small correction (the Conventions sentence frees eta and gamma for 4.2 only, though 4.2 applies 4.1 at the same generality). Hodges Lemma 6.7.9 not read.",
+  "text": "863dfaa7b22f8540"
+ }
+}
