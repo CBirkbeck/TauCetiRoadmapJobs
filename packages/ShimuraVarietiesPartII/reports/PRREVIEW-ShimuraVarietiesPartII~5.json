@@ -1,0 +1,16 @@
+{
+ "review": {
+  "status": "accepted",
+  "reviewer": "independent-review-PRREVIEW-ShimuraVarietiesPartII~5",
+  "head": "34bb5531cb1502d46705b18cece37aa9a588dbbf",
+  "pr": 4856,
+  "folder": "ShimuraVarietiesPartII",
+  "date": "2026-12-09",
+  "findings": 0,
+  "blocking": 0,
+  "corrections": 1,
+  "format_notes": 0,
+  "notes": "review of the change against main: 6 changed lines since 6efc72c. Checked the replacement of gap:rg3-cyclic-torus-and-neatness by ReductiveGroupsPartIII §3.9 (§4.9 Needs, Layer 4 dependencies, supplier contracts) against §3.9 at this head and HT §§2.1.5-2.1.7, with computed instances (diag(2,-2), PGL2, the F5 and F3 elliptic points); the affected §§4.9 Checks, 4.12, 4.13 and Scope and ownership (C01); the seeded sample where it falls (§4.8), plus §0.3 and §7.6 locators; the previous R01 is repaired on main. Worker gate passed; hand-run gate flags on the pull request's own other folders set aside; depcheck 48 roadmaps, 203 edges, 0 problems; Suggested.lean unchanged, lake env lean exit 0, no declarations.",
+  "text": "dfd2b58680ba0ef6"
+ }
+}
