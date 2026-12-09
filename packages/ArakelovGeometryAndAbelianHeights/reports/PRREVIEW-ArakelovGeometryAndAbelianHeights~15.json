@@ -1,0 +1,36 @@
+{
+ "review": {
+  "status": "accepted",
+  "reviewer": "independent-review-PRREVIEW-ArakelovGeometryAndAbelianHeights~15",
+  "head": "27d4498567c243c1d54fea89698119b5b2a66f2f",
+  "pr": 4811,
+  "folder": "ArakelovGeometryAndAbelianHeights",
+  "date": "2026-12-09",
+  "findings": 0,
+  "blocking": 0,
+  "corrections": 2,
+  "format_notes": 4,
+  "notes": "review of the change against main: 35 changed lines since 7d85c93. Checked: every statement, proof paragraph and Check of the new section 3.7 by computation (adversarial table of 15 rows with values), its 7 supplier citations on main (AbelianSchemesAndArithmeticModuli A5.1-A5.3, NeronModelsAndSemistableAbelianVarieties 1.1, 1.11, 3.3), 3 Tau Ceti declarations at the pin, the consumer FaltingsFinitenessAndIsogenyTheoremsPartII, the description against the head, and 3 Bost1996 locators on Numdam. Of the seeded sample only 3.7 lies in the change; the rest is untouched text and was not re-read. Automatic checks all passed; depcheck 0 problems; Suggested.lean elaborates with no output (no declarations). Folder unchanged since the previous review; its small corrections and format notes are restated. One question for the author about two gaps the consumer still addresses to this roadmap.",
+  "text": "2cef846f42432c81",
+  "carried": {
+   "from": "27d4498567c243c1d54fea89698119b5b2a66f2f",
+   "head": "895b1b0ed691829cb80e1bb9a68cf16197b25b4c",
+   "findings": 2,
+   "lines": 2,
+   "folders": [
+    "ArakelovGeometryAndAbelianHeights"
+   ],
+   "corrections": true,
+   "onto": "2cb201fec2374f02d0493fb7860f8e9e61beb65f"
+  },
+  "deferred": [
+   {
+    "id": "D01",
+    "severity": "",
+    "title": "C01: whichever of this pull request and #3027 merges second must make §3.7 cite §1.2a (ii) and (iv) of this README for the symmetric-power metrics and their base change, and point its `Sym²` Check the",
+    "where": "#3027's §1.2a, cited from §3.7 by whichever pull request merges second",
+    "raised": "PRREVIEW-ArakelovGeometryAndAbelianHeights~15"
+   }
+  ]
+ }
+}

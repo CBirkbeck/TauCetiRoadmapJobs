@@ -1,0 +1,19 @@
+schema = "tauceti-roadmap-sources/v1"
+roadmap = "ArakelovGeometryAndAbelianHeights"
+
+[[source]]
+id = "Bost1996"
+authors = "Jean-Benoît Bost"
+title = "Périodes et isogénies des variétés abéliennes sur les corps de nombres (d'après D. Masser et G. Wüstholz)"
+year = 1996
+venue = "Séminaire Bourbaki 795, Astérisque 237, 115–161"
+locator_scheme = "section"
+locator = "§2.1.2, pp. 117–118; §5.1.1, pp. 132–133; Appendice A.4, p. 149"
+url = "https://www.numdam.org/item/SB_1994-1995__37__115_0/"
+fetched_from = "https://www.numdam.org/item/SB_1994-1995__37__115_0.pdf"
+fetched_at = "2026-12-09T00:57:58Z"
+sha256 = "13d2911a3b4460552d2ba649609f626a0342beae85966929940ab7df205b0edb"
+licence_class = "open-repository"
+status = "certified"
+accessed = "2026-12-09"
+cited_for = ["3.7"]
