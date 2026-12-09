@@ -3013,12 +3013,6 @@
     "needs": "Prove that geometric End is ℤ for a characteristic-zero abelian surface with symplectically identified mod-2 image containing A₅(b), by the five-point very-simple module and the Galois-stable endomorphism algebra, and for prime-to-3-polarized surfaces with surjective mod-3 image."
   },
   {
-    "slug": "integral-enormity",
-    "supplier": "ArithmeticGaloisRepresentations",
-    "section": "7.11",
-    "needs": "Provide BCGP25 Definition 7.1.1 integral enormousness and Corollary 7.1.4, including its Sp₄ and induced SL₂ × SL₂ alternatives and the residual regular-semisimple and cyclotomic restriction hypotheses."
-  },
-  {
     "slug": "dyadic-weight-one-change",
     "supplier": "OrdinaryAutomorphicFormsAndModularityLifting",
     "section": "2.11",
