@@ -1,0 +1,16 @@
+{
+ "review": {
+  "status": "accepted",
+  "reviewer": "independent-review-PRREVIEW-BorelRegulators~5",
+  "head": "34bb5531cb1502d46705b18cece37aa9a588dbbf",
+  "pr": 4856,
+  "folder": "BorelRegulators",
+  "date": "2026-12-09",
+  "findings": 0,
+  "blocking": 0,
+  "corrections": 1,
+  "format_notes": 2,
+  "notes": "review of the change against main: 10 changed lines since 6efc72c. Checked: the closure of the rational-mass gap against AdelicAlgebraicGroups §2.8 at this head; the sentence added to the inner-type-A contract against ClassicalArithmeticCompletion §§7.26 and 7.44, plus a search of main and the open heads for absolute almost simplicity of SL1(D); the changed §3.5 Check and Needs line and the Layer 3 Dependencies, with computed values; borel1977 Prop. 2.4 p.619. The seeded sample lies outside the changed text. Automatic checks all pass; dependency check 0 problems; Suggested.lean unchanged and elaborates with four sorry warnings only. One small correction: the Needs lines of §§3.4 and 3.6 do not follow the narrowed contract. Two format notes: Layer 3 Dependencies lacks AdelicAlgebraicGroups §1.2; untouched extraction line numbers in locators.",
+  "text": "ff0ba29b2a968e3c"
+ }
+}
