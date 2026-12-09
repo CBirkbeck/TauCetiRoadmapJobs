@@ -1,0 +1,16 @@
+{
+ "review": {
+  "status": "accepted",
+  "reviewer": "independent-review-PRREVIEW-DoubleAffineHeckeAlgebras~6",
+  "head": "29391e0e34c4ef2a3ccffa859b9def4c2ac8976a",
+  "pr": 4805,
+  "folder": "DoubleAffineHeckeAlgebras",
+  "date": "2026-12-09",
+  "findings": 0,
+  "blocking": 0,
+  "corrections": 0,
+  "format_notes": 0,
+  "notes": "incremental re-review of 61 changed lines since 36ddf2f. Checked: the previous R01, C01, N01, N02 (all repaired); the new alcove-walk formula of 3.3 recomputed at N=2 for a=(1,0) and (2,0) walk by walk and against E-functions rebuilt from the 2.1 recurrences at two rational (q,t); fold signs and multipliers against Ram-Yip (2.20), Theorem 3.1, Remark 3.2 and the A_1 example; b_lambda product in 3.2; title and description against the head. Seeded sample: 3.3 falls in the change and was checked; the other six targets are untouched. Automatic checks all passed; depcheck 0 problems; Suggested.lean elaborates with two sorry warnings only. Macdonald 1995/2003 not readable (for the human reviewers).",
+  "text": "4bf5b971445de930"
+ }
+}
