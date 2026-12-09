@@ -1,0 +1,16 @@
+{
+ "review": {
+  "status": "accepted",
+  "reviewer": "independent-review-PRREVIEW-ShimuraData~5",
+  "head": "55cb48fac3bdf98887ad906d6f476b9f6dceabe7",
+  "pr": 5059,
+  "folder": "ShimuraData",
+  "date": "2026-12-09",
+  "findings": 0,
+  "blocking": 0,
+  "corrections": 1,
+  "format_notes": 1,
+  "notes": "review of the change against main: 88 changed lines since b1afaa5. Checked the new sections 3.19, 4.10 and 4.11 claim by claim on explicit instances (constant and monodromy -1 local systems, Siegel, CM torus, GL2 x GL2 and matched GL2 pairs); read CDK Theorem 1.1 and Corollary 1.3 (p.2), Kisin-Zhou Lemma 4.3.8 (pp.40-41) and Kisin-Pappas-Zhou Lemma 7.2.5 (arXiv v3; published page not checkable); resolved ComplexComparisonPartII C4.5 and the consumer citations in ShimuraVarietiesPartII and SheafConvolutionOnAbelianVarieties at this head; no seeded target falls in a changed passage. Automatic checks pass; dependency check 0 problems; Suggested.lean elaborates with sorry only and is unchanged. One small correction (the Needs line of 3.19 omits its proof inputs) and one format note.",
+  "text": "70a56f0989447868"
+ }
+}
