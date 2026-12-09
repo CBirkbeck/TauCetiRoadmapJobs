@@ -1,0 +1,16 @@
+{
+ "review": {
+  "status": "accepted",
+  "reviewer": "independent-review-PRREVIEW-KloostermanSheavesAndBesselIsocrystals~6",
+  "head": "bc160634f3006c47a3d6f38ea9e678773fee410f",
+  "pr": 4867,
+  "folder": "KloostermanSheavesAndBesselIsocrystals",
+  "date": "2026-12-09",
+  "findings": 0,
+  "blocking": 0,
+  "corrections": 1,
+  "format_notes": 0,
+  "notes": "review of the change against main: 23 changed lines since a0d9a08; the previous review had no findings. Checked: the gap scalar-kloosterman-ordinarity replaced by KloostermanMomentsAndPotentialAutomorphy §1.7 (added by this pull request) in the overview, §11.3, the Layer 11 dependencies, the scope and the supplier contract; §1.7 matches the old contract (every p, r >= 2, weight-zero slopes); Sperber Theorem (2.35) p. 26 against the text; XZ Theorem 5.4.2(ii)(a) p. 62 route; slope values computed for ranks 2 and 3 over F2 and F3 and the rho pairing for SL3 and Sp4; dependency check 0 problems; worker's checks all passed; lake env lean: four sorry warnings only; seeded sample outside the changed passages. One small correction: 'by §8.1' in the new contract bullet means this roadmap's §8.1.",
+  "text": "49ff25e7b66f9c7d"
+ }
+}
