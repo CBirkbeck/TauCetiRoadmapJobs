@@ -1,0 +1,16 @@
+{
+ "review": {
+  "status": "accepted",
+  "reviewer": "independent-review-PRREVIEW-TightBindingDiscreteLatticeAlphaModelDimensionlessGap~2",
+  "head": "9538e90c65077475eb92a1f7d893e38a87761765",
+  "pr": 4861,
+  "folder": "TightBindingDiscreteLatticeAlphaModelDimensionlessGap",
+  "date": "2026-12-09",
+  "findings": 0,
+  "blocking": 0,
+  "corrections": 2,
+  "format_notes": 0,
+  "notes": "incremental re-review of 148 changed lines since a9f4008. Checked: all four previous findings (R01-R04), six small corrections and two format notes repaired; the new and changed statements computed numerically (Robertson bound with 2 <= d, the two maximal-current identities and the defect for d = 2..8 on five (t, a) pairs, the sign anticommutation and the bound on 400 random 2-coloured graphs with an improper-colouring control); GraphSpectra 1.1 and 2.6 resolved on main; Al-Hashimi-Wiese eqs. (2.13), (3.10), (3.11) read; Suggested.lean elaborates with sorry warnings only; one-tactic probe on three new statements (none closes); dependency check 0 problems; the one automatic-check hit (a physlib name in a Source line) set aside as a false positive. Two small corrections: the description is out of date; the defect step in 3.5 needs the cross term.",
+  "text": "5516c0efe623b92f"
+ }
+}
