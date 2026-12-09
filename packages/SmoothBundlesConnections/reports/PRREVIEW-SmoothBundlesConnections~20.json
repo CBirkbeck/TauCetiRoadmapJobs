@@ -1,0 +1,16 @@
+{
+ "review": {
+  "status": "accepted",
+  "reviewer": "independent-review-PRREVIEW-SmoothBundlesConnections~20",
+  "head": "22651bd1008225a493a6727e043adc187efba999",
+  "pr": 4352,
+  "folder": "SmoothBundlesConnections",
+  "date": "2026-12-09",
+  "findings": 0,
+  "blocking": 0,
+  "corrections": 1,
+  "format_notes": 0,
+  "notes": "incremental re-review of 2 changed lines since 2279c5e: the one changed line is the import TauCeti.Topology.FiberBundle.Principal.Basic in Suggested.lean, brought by merging main (pin bump); module checked at the pin, file elaborated (7 sorry warnings, no error); folder against main is still the one-word rename in README line 2219; title and description read against the head and hold; no previous findings to account for; README file pointers and the changed import's declarations resolved at the new Tau Ceti pin (3 moved files and one unresolved name, in text identical on main: small correction C01); dependency check 0 problems; automatic checks all passed; no change outside the pull request's own folders; seeded sample falls in no changed passage.",
+  "text": "3d6dc70ee1a5ede4"
+ }
+}
