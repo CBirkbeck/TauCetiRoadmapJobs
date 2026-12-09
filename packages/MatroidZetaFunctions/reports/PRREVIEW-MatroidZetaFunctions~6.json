@@ -1,0 +1,16 @@
+{
+ "review": {
+  "status": "accepted",
+  "reviewer": "independent-review-PRREVIEW-MatroidZetaFunctions~6",
+  "head": "fd0f8f3b24f46e584aa6fcf7b13c5a82029184c1",
+  "pr": 4817,
+  "folder": "MatroidZetaFunctions",
+  "date": "2026-12-09",
+  "findings": 0,
+  "blocking": 0,
+  "corrections": 0,
+  "format_notes": 0,
+  "notes": "incremental re-review of 5 changed lines since d7a3463: the [JKU] reference entry and the credits paragraph of the README; previous N01 repaired in both places; no statement, locator or supplier citation changed; the seeded sample (1.1, 1.2, 2.1, 2.2, 2.3) does not fall in the changed passages; one adversarial row recomputed for the constant-shift invariance of 1.1; pull request text read against the head, no contradiction; automatic checks all passed; dependency check 0 problems; Suggested.lean elaborates with three sorry warnings only; no change outside the folder.",
+  "text": "e8e8cd1776d8fe4c"
+ }
+}
