@@ -1,0 +1,16 @@
+{
+ "review": {
+  "status": "accepted",
+  "reviewer": "independent-review-PRREVIEW-ModularDataClassificationCertificates~7",
+  "head": "74d49601f97479567aa5a4e14af4e9bcb8744458",
+  "pr": 4815,
+  "folder": "ModularDataClassificationCertificates",
+  "date": "2026-12-09",
+  "findings": 0,
+  "blocking": 0,
+  "corrections": 2,
+  "format_notes": 0,
+  "notes": "incremental re-review of 63 changed lines since af499b7: previous C01 and N01 both repaired; the restricted symmetric-sum target of 2.1 recomputed (Maschke, direct sums and tensor products of symmetric models, polar decomposition, s_NWW = s^-1); Ng-Wang-Wilson arXiv v1 locators of the changed passage read at the text (Definition 2.1 and Remark 2.2(ii) p. 2, Theorem 2.10 and Proposition 2.11 p. 5, section 4.5 p. 12); supplier citation BraidedFusionAndModularData 3.2 resolved at its open head; dependency check 0 problems; automatic checks all passed; Suggested.lean unchanged and elaborates with five sorry warnings only; pull request text agrees with the head; two small corrections (idle rank bound; candidate family as parameter versus specific unlisted family), none blocking.",
+  "text": "7c068240eea57ff7"
+ }
+}
