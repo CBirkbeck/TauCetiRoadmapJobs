@@ -1,0 +1,16 @@
+{
+ "review": {
+  "status": "accepted",
+  "reviewer": "independent-review-PRREVIEW-CongruenceSpectralGap~12",
+  "head": "1d53fcfa8cbbb66c675c95b783697100c154e1c0",
+  "pr": 4856,
+  "folder": "CongruenceSpectralGap",
+  "date": "2026-12-09",
+  "findings": 0,
+  "blocking": 0,
+  "corrections": 0,
+  "format_notes": 1,
+  "notes": "incremental re-review of 12 changed lines since 70e094a. Checked: the previous report had no finding; its three small corrections (C01 §0.5a re-proving what AutomorphicFormsOnReductiveGroups §4.7 supplies, C02 ownership list, C03 merge order in the description) are repaired, its two format notes on extraction line numbers are carried as one. The five changed passages were read against AutomorphicFormsOnReductiveGroups §4.7 at this head (c_N at N=1,2,3; component action at N=5 and N=3) and §0.1's measure; the moved file path of UpperHalfPlane.riemannianVolume_eq_volume and every other library path the README names were checked at the new pin. Seeded sample: only §0.5a lies in the change, its lrs95 locator is uncertified and untouched. Dependency check 0 problems; automatic checks all 0 except the outside-folder count (36, the pull request's own folders, set aside); Suggested.lean elaborates with three sorry warnings only. Accepted conditional on the declared gap form-rayleigh-core.",
+  "text": "4b2e8b0eea5486e2"
+ }
+}
