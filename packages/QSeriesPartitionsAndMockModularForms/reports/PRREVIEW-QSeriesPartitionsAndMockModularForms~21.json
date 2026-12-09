@@ -1,0 +1,16 @@
+{
+ "review": {
+  "status": "accepted",
+  "reviewer": "independent-review-PRREVIEW-QSeriesPartitionsAndMockModularForms~21",
+  "head": "dcd4f41490d042459a8c7b2a672058f6a0c7e305",
+  "pr": 4856,
+  "folder": "QSeriesPartitionsAndMockModularForms",
+  "date": "2026-12-09",
+  "findings": 0,
+  "blocking": 0,
+  "corrections": 1,
+  "format_notes": 0,
+  "notes": "review of the change against main: 22 changed lines since 6efc72c. The closed gap classical-metaplectic-model now cites MetaplecticAutomorphicForms §2.8a (added by the same pull request) at nine places; §2.8a was read and its lifts, Z, principal-root cocycle and Weil convention recomputed numerically against 5.2, 8.1 and the Conventions. Folder and §2.8a unchanged since the previous review's head (accepted, no finding). Sample: 5.2 locator (Zwegers2002 Thm 1.11(2)) checked; the other sampled targets lie in unaffected text. Depcheck 0 problems; Suggested.lean elaborates with 19 sorry warnings only; automatic checks all passed; one small correction on untouched text (extraction line numbers in locators).",
+  "text": "6e5add5fc6ffaf11"
+ }
+}
