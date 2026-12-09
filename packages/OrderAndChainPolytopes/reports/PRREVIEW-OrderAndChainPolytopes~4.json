@@ -1,0 +1,16 @@
+{
+ "review": {
+  "status": "accepted",
+  "reviewer": "independent-review-PRREVIEW-OrderAndChainPolytopes~4",
+  "head": "72516ba68697fb5091c59503db7b09cc5a81c6e5",
+  "pr": 4813,
+  "folder": "OrderAndChainPolytopes",
+  "date": "2026-12-09",
+  "findings": 0,
+  "blocking": 0,
+  "corrections": 0,
+  "format_notes": 0,
+  "notes": "incremental re-review of 12 changed lines since 640c2e4. Checked: the two small corrections and the format note of the previous review are repaired (description names SymmetricFunctions §5.2; analytic sec+tan cited at ClassicalArithmeticCompletion §2.49; wording); cited supplier sections §§2.4, 2.29, 2.30, 2.49 and SymmetricFunctions §5.2 read on main; fence series coefficients computed for n=0..4; pull request text read against the head; dependency check 0 problems; automatic checks all passed; Suggested.lean (unchanged) elaborates with nine sorry warnings only; the seeded sample falls in no changed source locator. One scope question for the human reviewers.",
+  "text": "4d8a1606e7d001c6"
+ }
+}
