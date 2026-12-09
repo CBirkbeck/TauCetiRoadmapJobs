@@ -1,0 +1,16 @@
+{
+ "review": {
+  "status": "accepted",
+  "reviewer": "independent-review-PRREVIEW-RankZeroOneBSDPartII~11",
+  "head": "fdb346796fed5033590f0127cf316a62c0e94ee6",
+  "pr": 4811,
+  "folder": "RankZeroOneBSDPartII",
+  "date": "2026-12-09",
+  "findings": 0,
+  "blocking": 0,
+  "corrections": 0,
+  "format_notes": 1,
+  "notes": "incremental re-review of 20 changed lines since ac43bb3. Checked: the previous small correction C01 (repaired by the closing clause of the EllipticCurves contract); the citations of EllipticCurveModularity R29.6 'Quadratic base change factorization' and GrossZagierAndArithmeticHeights §8.3 that replace gap:quadratic-analytic-factorization, each read at this head with computed instances (11a1 with D=-7 and D=-11; N=20, D=-71); the seeded sample where it falls in changed passages (§§1.1, 2.3, 3.1) against CGLS Corollary 4.2.3 and Theorem 5.2.1 with its proof; the dependency check (0 problems); the automatic checks (all passed); elaboration of Suggested.lean (exit 0, no declarations); the pull request text. One format note on untouched text (extraction line numbers in locator lines). gap:cgls-ordinary-control stays declared.",
+  "text": "dc7a82df2520c620"
+ }
+}
