@@ -1,0 +1,35 @@
+{
+ "review": {
+  "status": "accepted",
+  "reviewer": "independent-review-PRREVIEW-QSeriesPartitionsAndMockModularForms~24",
+  "head": "1d53fcfa8cbbb66c675c95b783697100c154e1c0",
+  "pr": 4856,
+  "folder": "QSeriesPartitionsAndMockModularForms",
+  "date": "2026-12-09",
+  "findings": 0,
+  "blocking": 0,
+  "corrections": 2,
+  "format_notes": 0,
+  "notes": "incremental re-review of 6 changed lines since dcd4f41: the Suggested.lean import and the two module names of the Tau Ceti supplier contract (Erf.Basic, IncompleteGamma.Basic), identical to main; both modules and their 13 listed declarations opened at the pinned Tau Ceti f98bd9c; the adapters of 5.3 and the 8.4 incomplete-gamma identity recomputed numerically; sample target 5.3 checked against Zwegers2002; previous report had no finding; elaboration gives 19 sorry warnings and nothing else; depcheck 0 problems; automatic checks all passed; pull-request text holds for this folder. Two small corrections on untouched text (extraction line numbers in locators; README names the earlier pin hashes).",
+  "text": "4b2e8b0eea5486e2",
+  "carried": {
+   "from": "1d53fcfa8cbbb66c675c95b783697100c154e1c0",
+   "head": "19a9c6c29a035ca53687f5fe04279823651a79e8",
+   "findings": 2,
+   "lines": 4,
+   "folders": [
+    "QSeriesPartitionsAndMockModularForms"
+   ],
+   "corrections": true
+  },
+  "deferred": [
+   {
+    "id": "D01",
+    "severity": "",
+    "title": "C01: #4811, the open pull request that also revises this README, already deletes the extraction line numbers from 73 of the 97 README lines that carry one (all of Layers 1–6 and 8, and 8 of the 10 lin",
+    "where": "#4811, which already strips 73 of these 97 locator lines",
+    "raised": "PRREVIEW-QSeriesPartitionsAndMockModularForms~24"
+   }
+  ]
+ }
+}
