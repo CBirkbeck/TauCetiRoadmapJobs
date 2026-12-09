@@ -5385,12 +5385,6 @@
       "needs": "Provide character-linearized reductive GIT for products of general linear groups, the Hilbert–Mumford and King invariant-subspace criteria, geometric free projective-group quotients, base change and the projective morphism from the character quotient to the affine quotient."
     },
     {
-      "slug": "complete-adams-series",
-      "supplier": "HabiroNahmSeries",
-      "section": "§5.1, complete filtered coefficient continuation",
-      "needs": "Extend the plethystic coefficient family and inverse Exp/Log calculus of §5.1 from ℚ(q) coefficients to augmentation-complete series over complete filtered rational special λ-algebras supplied by SchemeKTheoryOperations §§6.2.1–6.2.2, with continuous Adams operations acting on every coefficient parameter and grading variable; include coefficientwise functoriality, the finite-extension Möbius identity and agreement with HabiroCyclotomicCompletions §1.1 under Laurent-series specialization."
-    },
-    {
       "slug": "macdonald-admissibility",
       "supplier": "QSeriesPartitionsAndMockModularForms",
       "section": "§3.5, symmetric-function Part II",
