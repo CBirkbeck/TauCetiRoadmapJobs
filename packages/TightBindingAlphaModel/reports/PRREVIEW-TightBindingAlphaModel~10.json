@@ -1,0 +1,16 @@
+{
+ "review": {
+  "status": "needs_changes",
+  "reviewer": "independent-review-PRREVIEW-TightBindingAlphaModel~10",
+  "head": "51b27b3db8ef4bbc0ff7c9c8f3bfdb590ef33989",
+  "pr": 4632,
+  "folder": "TightBindingAlphaModel",
+  "date": "2026-12-09",
+  "findings": 1,
+  "blocking": 1,
+  "corrections": 5,
+  "format_notes": 2,
+  "notes": "Full review. Previous R01 and C01 repaired. All ten sampled targets recomputed (table in the report); the one external locator (Mass.lean of the cited formalisation, 3.3) read at its repository; all supplier citations resolved at the two suppliers' open heads; Suggested.lean elaborates with 13 sorry warnings only; one-tactic probe run on a copy; dependency check 0 problems; no change outside the folder. Automatic checks: three supplier theorem names flagged as own declarations set aside as false positives; bare import Mathlib not raised. One P2: the velocity-band sentence of 1.1 drops t, a != 0.",
+  "text": "b09a1e17d2996b18"
+ }
+}
