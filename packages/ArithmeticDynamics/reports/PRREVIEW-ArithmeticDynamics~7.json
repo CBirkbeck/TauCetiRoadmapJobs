@@ -1,0 +1,27 @@
+{
+ "review": {
+  "status": "accepted",
+  "reviewer": "independent-review-PRREVIEW-ArithmeticDynamics~7",
+  "head": "27d4498567c243c1d54fea89698119b5b2a66f2f",
+  "pr": 4811,
+  "folder": "ArithmeticDynamics",
+  "date": "2026-12-09",
+  "findings": 0,
+  "blocking": 0,
+  "corrections": 4,
+  "format_notes": 0,
+  "notes": "review of the change against main: 14 changed lines since 7d85c93. Checked: the new X1(13) citation (EisensteinIdealAndRationalTorsion 8.1 and 8.6 read on main; substitution, six cusp images and both sextic reductions of 3.77 recomputed); the reworded EffectiveDiophantineMethods gap contract against its 3.26-3.31 at this head; poonen95 Theorem 2 (p. 5) and its proof (p. 6) read in the arXiv text; automatic checks all pass; depcheck 0 problems; Suggested.lean elaborates with sorry warnings only (file unchanged). Seeded sample: no target lies in or is affected by the change. No findings; four small corrections (C01-C03 repeated from the previous review, the folder and description being unchanged; C04 on untouched text), no format notes.",
+  "text": "2cef846f42432c81",
+  "carried": {
+   "from": "27d4498567c243c1d54fea89698119b5b2a66f2f",
+   "head": "ebfef08e0654068aba6332bd5cb6867f63b878b8",
+   "findings": 3,
+   "lines": 4,
+   "folders": [
+    "ArithmeticDynamics"
+   ],
+   "corrections": true,
+   "onto": "778b0d069bdfee7aceb4f0ffe95b20d419ec3efe"
+  }
+ }
+}
