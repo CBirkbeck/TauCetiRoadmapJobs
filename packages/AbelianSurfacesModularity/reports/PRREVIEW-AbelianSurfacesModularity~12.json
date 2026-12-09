@@ -1,0 +1,27 @@
+{
+ "review": {
+  "status": "accepted",
+  "reviewer": "independent-review-PRREVIEW-AbelianSurfacesModularity~12",
+  "head": "bc160634f3006c47a3d6f38ea9e678773fee410f",
+  "pr": 4867,
+  "folder": "AbelianSurfacesModularity",
+  "date": "2026-12-09",
+  "findings": 0,
+  "blocking": 0,
+  "corrections": 3,
+  "format_notes": 1,
+  "notes": "review of the change against main: 12 changed lines since a0d9a08. Checked the three supplier sections the change names (LocalGaloisDeformationRings 2.31, ArithmeticGaloisRepresentations 7.13, PotentialAutomorphyInfrastructurePartII 5.10, at this head) against their uses in 2.3, 3.2, 4.5, 6.1 and 6.6; of the seeded sample, 4.5 and 6.6 fall in changed or affected text and their locators were verified against BCGP25 (Lemmas 9.2.6, 9.2.7, 9.2.11, 9.2.12, 9.2.19, Theorem 9.5.5, Remark 9.5.6), with Theorem 8.3.2, Definition 7.1.1, Corollary 7.1.4, Lemma 5.2.7, Remark 5.2.8 and ZARHIN00 Theorems 2.1, 4.1 for the contract sentences; the other sampled sections are untouched and unaffected. Adversarial table with computed values (eigenvalue ratios mod 3, the q = 1 mod p counterexample to the exclusive reading, the antidiagonal test, the char-2 square). Same head as the earlier review: no finding then or now; its three small corrections and one format note stand. Dependency check: 0 problems. Automatic checks all passed; Suggested.lean elaborates with no output (no declarations). No change outside the pull request's own roadmap folders.",
+  "text": "539d9c416b864222",
+  "carried": {
+   "from": "bc160634f3006c47a3d6f38ea9e678773fee410f",
+   "head": "07511bc99a2fadfbb6ea276785188904471d8140",
+   "findings": 3,
+   "lines": 14,
+   "folders": [
+    "AbelianSurfacesModularity"
+   ],
+   "corrections": true,
+   "onto": "ad6870937cf82809704164ec137c623be5d195c3"
+  }
+ }
+}
