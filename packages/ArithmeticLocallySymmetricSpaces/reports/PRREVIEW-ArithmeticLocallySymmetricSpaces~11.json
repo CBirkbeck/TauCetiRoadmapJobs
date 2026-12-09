@@ -1,0 +1,27 @@
+{
+ "review": {
+  "status": "accepted",
+  "reviewer": "independent-review-PRREVIEW-ArithmeticLocallySymmetricSpaces~11",
+  "head": "dcd4f41490d042459a8c7b2a672058f6a0c7e305",
+  "pr": 4856,
+  "folder": "ArithmeticLocallySymmetricSpaces",
+  "date": "2026-12-09",
+  "findings": 0,
+  "blocking": 0,
+  "corrections": 3,
+  "format_notes": 1,
+  "notes": "review of the change against main: 144 changed lines since 6efc72c. The three new units ALS.4.14, ALS.4.15 and ALS.6.5 were recomputed on small cases (Kostant representatives for GL3, the Satake image and mod-p eigenvalue for PGL2, the Gaussian-binomial Hecke polynomial for n=2,3, the five-term sequence) and read against CG18 (Definition 5.5, Lemma 5.9 and proof, Remark 9.3) and HR15 (4.5); suppliers KTheoryLowDegrees 11.6 and AdelicAlgebraicGroups 4.2 resolved on main. No layer or item removed or retitled; the folder is unchanged since the previous review, whose three small corrections and one format note are repeated. Seeded sample: one target (neat-component group cohomology) lies in affected text and resolves; six lie in untouched text. Automatic checks all passed; depcheck 0 problems; Suggested.lean elaborates with sorry warnings only. Adversarial table: 17 rows with computed values.",
+  "text": "5701d8b46150ae9d",
+  "carried": {
+   "from": "dcd4f41490d042459a8c7b2a672058f6a0c7e305",
+   "head": "505c1c3b41cd3282caa25c49b3c9e8c77cc57feb",
+   "findings": 3,
+   "lines": 32,
+   "folders": [
+    "ArithmeticLocallySymmetricSpaces"
+   ],
+   "corrections": true,
+   "onto": "0383a67b005b8dc4b87886e6c7721bb9cb621d31"
+  }
+ }
+}
