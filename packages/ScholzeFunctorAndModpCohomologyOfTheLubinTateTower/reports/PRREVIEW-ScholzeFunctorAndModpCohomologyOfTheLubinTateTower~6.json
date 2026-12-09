@@ -1,0 +1,27 @@
+{
+ "review": {
+  "status": "accepted",
+  "reviewer": "independent-review-PRREVIEW-ScholzeFunctorAndModpCohomologyOfTheLubinTateTower~6",
+  "head": "0bcebc6d247eb967ae576cb530b312d564a556ac",
+  "pr": 4856,
+  "folder": "ScholzeFunctorAndModpCohomologyOfTheLubinTateTower",
+  "date": "2026-12-09",
+  "findings": 0,
+  "blocking": 0,
+  "corrections": 1,
+  "format_notes": 2,
+  "notes": "review of the change against main: 8 changed lines since 6efc72c. Folder identical to the head the previous review read. Checked: EndoscopicTransferAndUnitaryTraceComparison §12.23 against the closed contract clause by clause (8 clauses); the seeded target §6.4 against CDN23 Theorem 4.26, §4.3.3 and Lemmas 4.27-4.28 (the only seeded target in changed text); supplier direction (depcheck: 0 problems, no UPWARD or CYCLE); Suggested.lean unchanged and elaborating with sorry warnings only; record (no id removed or retitled); the description against the head. Previous C02 repaired in the description; C01, N01, N02 stand. The worker's automatic checks all passed; I reran the dependency check and the elaboration only. One source error recorded (CDN23 footnote 23).",
+  "text": "03b793910eb39c0a",
+  "carried": {
+   "from": "0bcebc6d247eb967ae576cb530b312d564a556ac",
+   "head": "2d8707ad34f3e94d21649c0d7fa114257c1a2893",
+   "findings": 1,
+   "lines": 2,
+   "folders": [
+    "ScholzeFunctorAndModpCohomologyOfTheLubinTateTower"
+   ],
+   "corrections": true,
+   "onto": "afc315153f07c5bec078c06cd5b83af4e48b0814"
+  }
+ }
+}
