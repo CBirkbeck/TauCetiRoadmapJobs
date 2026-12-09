@@ -1,0 +1,16 @@
+{
+ "review": {
+  "status": "needs_changes",
+  "reviewer": "independent-review-PRREVIEW-MatroidZetaFunctions~1",
+  "head": "96e2ccbcc33eed92c04a32f93c66d8255b8e3963",
+  "pr": 4817,
+  "folder": "MatroidZetaFunctions",
+  "date": "2026-12-09",
+  "findings": 3,
+  "blocking": 3,
+  "corrections": 2,
+  "format_notes": 4,
+  "notes": "Full review. All five seeded targets (1.1, 1.2, 2.1, 2.2, 2.3) read against arXiv:1910.01291v1 at 12 locators; formulas recomputed on U(1,m), U(2,2), U(2,3) and on U(1,1) plus a loop. Automatic checks all passed; Suggested.lean elaborates with sorry warnings only; one-tactic probe run in scratch; dependency check 0 problems. Findings: looplessness missing in 1.1/2.1/2.3 (R01) and in 2.2 (R02); maximum-weight bases restate MatroidOptimization 1.1 on main (R03).",
+  "text": "394e3892a789a9e9"
+ }
+}

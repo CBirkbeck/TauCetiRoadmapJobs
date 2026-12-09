@@ -1,0 +1,21 @@
+schema = "tauceti-roadmap-sources/v1"
+roadmap = "MatroidZetaFunctions"
+
+[[source]]
+id = "JKU"
+authors = "David Jensen, Max Kutler, Jeremy Usatine"
+title = "The motivic zeta functions of a matroid"
+year = 2019
+doi = "10.1112/jlms.12386"
+arxiv = "1910.01291v1"
+locator_scheme = "theorem"
+locator = "Theorem 3.1"
+url = "https://arxiv.org/abs/1910.01291v1"
+fetched_from = "https://arxiv.org/pdf/1910.01291v1"
+fetched_at = "2026-12-09T01:38:11Z"
+sha256 = "9f00ada4c22f43a8707a7802c528857e5be9c58a60ed7bae331bafbfdbc77f17"
+licence_class = "open-repository"
+status = "certified"
+accessed = "2026-12-09"
+version_note = "arXiv v1"
+cited_for = ["2.1"]
