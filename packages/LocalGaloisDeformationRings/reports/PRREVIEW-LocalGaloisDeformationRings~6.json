@@ -1,0 +1,16 @@
+{
+ "review": {
+  "status": "accepted",
+  "reviewer": "independent-review-PRREVIEW-LocalGaloisDeformationRings~6",
+  "head": "bc160634f3006c47a3d6f38ea9e678773fee410f",
+  "pr": 4867,
+  "folder": "LocalGaloisDeformationRings",
+  "date": "2026-12-09",
+  "findings": 0,
+  "blocking": 0,
+  "corrections": 3,
+  "format_notes": 1,
+  "notes": "review of the change against main: 148 changed lines since a0d9a08. Checked the six new units (F.0.3, 1.25, 2.31, 2.33, 2.34, 4.16) with computed instances, the new consumer paragraph against 13 consumer sections at the head, and the DeformationAndDerivedPatchingAlgebra §6.8 contract and the ArithmeticGaloisRepresentations §7.4, SchemeAndStackFoundations §§0.16/0.21 and ClassFieldTheory Layer 7 citations on main. Read CG18 §8.5.1 and Definition 3.1 and CN23 Lemma 5.3.4; KisinFlat is unreadable (DVI only). Of the seeded sample only 2.31 falls in changed text (no locator; proof checked). The worker's gate passed; dependency check: 0 problems; Suggested.lean is unchanged and elaborates with three sorry warnings. Three small corrections (2.33 source qualifier, 1.25 oddness sentence, untouched 4.15 at e=p-1) and one format note; one source erratum (CN23 Lemma 5.3.4).",
+  "text": "49ff25e7b66f9c7d"
+ }
+}
