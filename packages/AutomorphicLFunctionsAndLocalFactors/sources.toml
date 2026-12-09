@@ -277,3 +277,52 @@ status = "certified"
 accessed = "2026-12-09"
 version_note = "arXiv v3"
 cited_for = ["AL.3.8.1", "AL.3.8.2", "AL.3.8.3"]
+
+[[source]]
+id = "Tadic2015"
+authors = "Marko Tadic"
+title = "Remark on representation theory of general linear groups over a non-archimedean local division algebra"
+year = 2016
+venue = "Rad HAZU, Matematicke Znanosti, vol. 19 / 523, 2015, pages 27-53"
+arxiv = "1601.07602v1"
+locator_scheme = "theorem"
+locator = "Corollary 6.1 and Proposition 6.2 (numbered as in arXiv:1601.07602v1)"
+url = "https://arxiv.org/abs/1601.07602v1"
+fetched_from = "https://arxiv.org/pdf/1601.07602v1"
+fetched_at = "2026-12-09T07:42:04Z"
+sha256 = "ca38251295d50aa236736be53cc22074d0ee9a544792fcc4732c6ab46c850b4b"
+licence_class = "open-repository"
+status = "certified"
+accessed = "2026-12-09"
+version_note = "arXiv v1"
+cited_for = ["AL.3.3.9"]
+
+[[source]]
+id = "JPSS1983"
+authors = "Hervé Jacquet, Ilya I. Piatetski-Shapiro, Joseph A. Shalika"
+title = "Rankin–Selberg convolutions"
+year = 1983
+venue = "American Journal of Mathematics 105"
+doi = "10.2307/2374264"
+locator_scheme = "theorem"
+locator = "Theorem 3.1"
+url = "https://doi.org/10.2307/2374264"
+licence_class = "none"
+status = "uncertified"
+accessed = "2026-12-09"
+cited_for = ["AL.3.3.10"]
+
+[[source]]
+id = "rs96"
+authors = "Zeev Rudnick and Peter Sarnak"
+title = "Zeros of principal L-functions and random matrix theory"
+year = 1996
+venue = "Duke Mathematical Journal 81"
+doi = "10.1215/S0012-7094-96-08115-6"
+locator_scheme = "section"
+locator = "Appendix §5.2, (5.4)–(5.14), Lemma 5.1"
+url = "https://doi.org/10.1215/S0012-7094-96-08115-6"
+licence_class = "none"
+status = "uncertified"
+version_note = "cited by its locator; no text is held"
+cited_for = ["AL.3.3.9", "AL.3.6.4"]
