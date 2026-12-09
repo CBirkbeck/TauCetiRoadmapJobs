@@ -1,0 +1,16 @@
+{
+ "review": {
+  "status": "accepted",
+  "reviewer": "independent-review-PRREVIEW-MordellLawrenceVenkateshPartII~7",
+  "head": "55cb48fac3bdf98887ad906d6f476b9f6dceabe7",
+  "pr": 5059,
+  "folder": "MordellLawrenceVenkateshPartII",
+  "date": "2026-12-09",
+  "findings": 0,
+  "blocking": 0,
+  "corrections": 2,
+  "format_notes": 0,
+  "notes": "review of the change against main: 18 changed lines since b1afaa5. The gap for the characteristic-zero complete-reducibility criterion becomes a citation of LanglandsParameterStacks §2.16 (added by this pull request); that section was read at this head and matched clause by clause to the contract it replaces and to §2.3's use. The criterion was checked against LS Lemma 5.37, p. 56, and recomputed on GL2 (Borel, torus normalizer), O2, SL2^2 ⋊ C2 and a characteristic-p counterexample. Dependency check: 0 problems. Elaboration: sorry the only warning. Automatic checks: all passed. Three-way merge with the other open change to this README: no conflict. Seeded sample outside the changed text, not checked. Two small corrections (extraction line numbers in the changed citation and in untouched text).",
+  "text": "70a56f0989447868"
+ }
+}
