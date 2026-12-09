@@ -1,0 +1,16 @@
+{
+ "review": {
+  "status": "needs_changes",
+  "reviewer": "independent-review-PRREVIEW-FiniteLinearConstraintCertificates~3",
+  "head": "bcf15de631b533d6d5545915d66dc5590a3b497a",
+  "pr": 4976,
+  "folder": "FiniteLinearConstraintCertificates",
+  "date": "2026-12-09",
+  "findings": 4,
+  "blocking": 4,
+  "corrections": 4,
+  "format_notes": 3,
+  "notes": "Full review. All fifteen sampled targets recomputed (adversarial table in the report); the one source locator (Kaibel arXiv:1001.2161, Theorem 1(i)) read at the text; all cross-roadmap citations resolved on main or at open heads; pinned Tau Ceti Farkas module opened and built; a scratch statement of the 4.6 theorem elaborated. Automatic checks: one failed (no Suggested.lean), confirmed as R01; dependency check 0 problems; no check set aside. No Suggested.lean, so no targeted build or padding probe.",
+  "text": "0d9996dfaa6ac0b6"
+ }
+}
