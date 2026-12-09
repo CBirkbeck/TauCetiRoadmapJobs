@@ -1,0 +1,26 @@
+{
+ "review": {
+  "status": "accepted",
+  "reviewer": "independent-review-PRREVIEW-IntegralLattices~46",
+  "head": "97e9c63c331943cfd6f9e399f1c807897a0056ad",
+  "pr": 1411,
+  "folder": "IntegralLattices",
+  "date": "2026-12-09",
+  "findings": 0,
+  "blocking": 0,
+  "corrections": 5,
+  "format_notes": 0,
+  "notes": "review of the change against main: 1379 changed lines since 29845f9. Checked: every statement, Check and citation the change adds or alters (3D O'Meara 93:28 against beli2010 lines 255, 302, 398-400, 493-505 and its four Checks recomputed; 3E against ten locators of allcock-gal-mark2016; B2, B3, B5 with rho-cycles at Delta = 12 and 8; N0, N1, 4B, 5A, 6F; the 7C dictionary on four lattices at p = 3 and its exponent identity; the new opening overview). 56 cited library names located at the new pins, 14 statements opened. Previous R01 (description list) repaired. Seeded sample B1-B8: the changed parts of B2, B3, B5 recomputed; Cox, Cohen, Cassels, Conway-Sloane not readable (uncertified or waived). The record against the merge base: no layer or item removed. Worker's automatic checks all pass; depcheck 0 problems; Suggested.lean elaborates with 15 sorry warnings only, no declaration changed. Five small corrections: three on the description (it treats #617 as open and counts five dropped suppliers against main where two are dropped; it does not state the rewritten overview and the reordered sections; no order with #4355, #4396, #4628, #4629, which conflict in this README), one on the overview's ownership sentence for IntegralLatticesPartII, which exists nowhere, and one on the same ownership in untouched text.",
+  "text": "476e0c743819f7b0",
+  "carried": {
+   "from": "97e9c63c331943cfd6f9e399f1c807897a0056ad",
+   "head": "49392343e352ccdfb444f3319724a4cb1ed777ab",
+   "findings": 4,
+   "lines": 4,
+   "folders": [
+    "IntegralLattices"
+   ],
+   "corrections": true
+  }
+ }
+}
