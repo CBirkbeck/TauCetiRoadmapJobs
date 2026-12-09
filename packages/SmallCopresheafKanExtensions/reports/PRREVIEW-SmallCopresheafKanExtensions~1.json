@@ -1,0 +1,16 @@
+{
+ "review": {
+  "status": "needs_changes",
+  "reviewer": "independent-review-PRREVIEW-SmallCopresheafKanExtensions~1",
+  "head": "15aa77388ffd2974fda20b2f5771cb791e537f01",
+  "pr": 4989,
+  "folder": "SmallCopresheafKanExtensions",
+  "date": "2026-12-09",
+  "findings": 2,
+  "blocking": 2,
+  "corrections": 4,
+  "format_notes": 3,
+  "notes": "Full review. Sample: 1.1, 1.2, 2.1, 2.2 checked against Di Liberti arXiv:2009.14145v3 §2.2 (does not contain them) and Day-Lack arXiv:math/0610439v1 §§2-3, Prop. 3.3, Ex. 6.1 (does, in presheaf form); Mac Lane Ch. X not readable. Suggested.lean elaborates with no error or warning (fully proved, no sorry, no set_option); 11 signatures compared; instance probes show the small-source Kan hypotheses are inferable. Dependency check: 0 problems. Three automatic form checks failed (TeX delimiters, TeX macros, import of another roadmap's module), all real, recorded as format notes. Findings: Layer 1 conditional on the ambient Kan functor (fails on large sources); adjunction only for small source although Day-Lack 3.3 gives it for admissible functors.",
+  "text": "b9f775f5a38097e4"
+ }
+}
