@@ -1,0 +1,27 @@
+{
+ "review": {
+  "status": "accepted",
+  "reviewer": "independent-review-PRREVIEW-EllAdicHomotopyTypesAndWeights~11",
+  "head": "a1addea0416944c496ea37a50b870d01fa88b325",
+  "pr": 4811,
+  "folder": "EllAdicHomotopyTypesAndWeights",
+  "date": "2026-12-09",
+  "findings": 0,
+  "blocking": 0,
+  "corrections": 1,
+  "format_notes": 1,
+  "notes": "incremental re-review of 4 changed lines since efa4dca. Checked: the changed statement of §8.4 (seeded target) against AnabelianGeometryAndNonabelianChabauty §2.14 at this head (previous C01 repaired); the changed Tau Ceti contract line against the pinned library (8 declarations opened; file right, line numbers and named pins stale: C01); the pull request's text against the folder; the dependency check (0 problems); the automatic checks (all passed); elaboration of Suggested.lean (exit 0, no declarations). The other seeded targets lie outside the changed passages.",
+  "text": "d2f65333f65eab16",
+  "carried": {
+   "from": "a1addea0416944c496ea37a50b870d01fa88b325",
+   "head": "1386631dff08245c7ab3dfc33aefc8bfa2efd726",
+   "findings": 1,
+   "lines": 14,
+   "folders": [
+    "EllAdicHomotopyTypesAndWeights"
+   ],
+   "corrections": true,
+   "onto": "8bec7066b63a7d26af006d8a63db947eca15a8ee"
+  }
+ }
+}
