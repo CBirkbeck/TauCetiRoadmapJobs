@@ -1,0 +1,25 @@
+{
+ "review": {
+  "status": "needs_changes",
+  "reviewer": "independent-review-PRREVIEW-AutomorphicLFunctionsAndLocalFactorsPartII~4",
+  "head": "34bb5531cb1502d46705b18cece37aa9a588dbbf",
+  "pr": 4856,
+  "folder": "AutomorphicLFunctionsAndLocalFactorsPartII",
+  "date": "2026-12-09",
+  "findings": 2,
+  "blocking": 2,
+  "corrections": 1,
+  "format_notes": 2,
+  "notes": "review of the change against main: 31 changed lines since 6efc72c. Checked the new section 10.8 (statement, Checks, route, Needs), the Dependencies, Downstream consumers and supplier-contract additions, and section 10.2 as the new route relies on it; read HEN02 sections 1.4, 1.9 and 5.1-5.3 at their locators; resolved 15 cross-roadmap citations on main; compared the merge-base README layer by layer (nothing removed or retitled). Seeded sample: only 10.8 falls in the change. Gate rerun: every check 0 except outside-folder, which lists exactly the pull request's own 36 folders; depcheck 0 problems; Suggested.lean unchanged and elaborates with no output. Findings: the route of 10.8 hands its supercuspidal case to 10.2, whose cited proof (HEN02 section 5.3) assumes it; and 10.8 doubles the ownership of the local converse theorem with LocalFactorsOfTwistsAndTypes section 6.4 on main.",
+  "text": "e480b7f059d0d7fa",
+  "deferred": [
+   {
+    "id": "D01",
+    "severity": "P2",
+    "title": "With §10.8, two roadmaps on main own the local converse theorem for generic `GL_n`: this one and LocalFactorsOfTwistsAndTypes (§6.4)",
+    "where": "RiemannHypothesisForDirichletLFunctions/LocalFactorsOfTwistsAndTypes §6.4 must cite §10.8",
+    "raised": "PRREVIEW-AutomorphicLFunctionsAndLocalFactorsPartII~4"
+   }
+  ]
+ }
+}
