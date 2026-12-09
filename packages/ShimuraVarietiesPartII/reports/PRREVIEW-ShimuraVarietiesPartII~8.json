@@ -1,0 +1,16 @@
+{
+ "review": {
+  "status": "needs_changes",
+  "reviewer": "independent-review-PRREVIEW-ShimuraVarietiesPartII~8",
+  "head": "55cb48fac3bdf98887ad906d6f476b9f6dceabe7",
+  "pr": 5059,
+  "folder": "ShimuraVarietiesPartII",
+  "date": "2026-12-09",
+  "findings": 1,
+  "blocking": 1,
+  "corrections": 1,
+  "format_notes": 1,
+  "notes": "review of the change against main: 28 changed lines since b1afaa5. Checked: the three gap-to-citation rewrites against ShimuraData §§4.10-4.11 and GlobalShtukasAndFunctionFieldLanglands §6.6 at this head (all resolve and agree with the contracts); seeded sample where it falls in changed or affected text (§2.5 vs KPZ Prop 7.2.19, §2.1 vs KZ Def 4.2.2); KZ §4.3.7-Lemma 4.3.8 and KPZ Lemma 7.2.5. One P2: §5.2 fixes the unsigned direct-sum form, which the new §4.10 contract sentence contradicts and the rewritten §5.3 sketch relies on. Automatic checks pass; depcheck 0 problems; Suggested.lean elaborates (exit 0, unchanged, declares nothing). The previous review's correction and format note are carried over as untouched-text remarks.",
+  "text": "70a56f0989447868"
+ }
+}
