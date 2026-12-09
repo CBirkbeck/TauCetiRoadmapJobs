@@ -1,0 +1,16 @@
+{
+ "review": {
+  "status": "accepted",
+  "reviewer": "independent-review-PRREVIEW-LocalLanglandsCorrespondenceForG2~7",
+  "head": "34bb5531cb1502d46705b18cece37aa9a588dbbf",
+  "pr": 4856,
+  "folder": "LocalLanglandsCorrespondenceForG2",
+  "date": "2026-12-09",
+  "findings": 0,
+  "blocking": 0,
+  "corrections": 1,
+  "format_notes": 0,
+  "notes": "review of the change against main: 44 changed lines since 6efc72c. Five gap contracts were repointed to MetaplecticAutomorphicForms §§3.45a-3.45b, AutomorphicFormsOnReductiveGroups §§2.18, 2.21 and AutomorphicLFunctionsAndLocalFactorsPartII §10.8; each section was opened at this head and compared with the dropped contract and with every route and Needs line that uses it. GS locators on the changed lines were checked at 10 places, all on their printed pages. Seeded sample: only §2.3 falls in changed text; it was checked. Automatic checks: all pass. Dependency check: 0 problems. lake env lean: 3 sorry warnings, no error. Record: no layer or item removed. One small correction: no stated merge order with #4628/#4629, which rewrite README lines 302, 742 and 953.",
+  "text": "98e3234846f669b5"
+ }
+}
