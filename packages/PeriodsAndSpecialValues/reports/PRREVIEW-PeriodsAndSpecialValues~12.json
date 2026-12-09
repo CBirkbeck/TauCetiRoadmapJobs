@@ -1,0 +1,27 @@
+{
+ "review": {
+  "status": "accepted",
+  "reviewer": "independent-review-PRREVIEW-PeriodsAndSpecialValues~12",
+  "head": "70e094aab616cc2b3f32cc1d354b37cd2f5de5f8",
+  "pr": 4856,
+  "folder": "PeriodsAndSpecialValues",
+  "date": "2026-12-09",
+  "findings": 0,
+  "blocking": 0,
+  "corrections": 3,
+  "format_notes": 3,
+  "notes": "review of the change against main: 22 changed lines since 6efc72c. Folder text identical to the head the previous review read. New PS.9.24 recomputed (Beilinson-Soule vanishing, Ext1, Ext2, four Checks) and its six supplier sections read on main; DG (1.1.5), (1.6.11)-(1.6.12), (2.1.2) and the seeded Park sample (Def 3.1, Def 4.8, Rem 4.9, Thm 4.11, Cor 4.12, Prop 5.2) read at their locators; residue matrix recomputed (det 12). Automatic checks rerun: only three TeX subscripts (format note) and the pull request's own other folders (set aside). Elaboration: 13 sorry warnings only. Dependency check: 0 problems. Three small corrections (scope list, missing DG locator, weight-zero case of the vanishing route) and three format notes, none blocking.",
+  "text": "05441e61b23db5f2",
+  "carried": {
+   "from": "70e094aab616cc2b3f32cc1d354b37cd2f5de5f8",
+   "head": "440d17640f9f70e620ee07ba44b9baed2a3915c5",
+   "findings": 3,
+   "lines": 10,
+   "folders": [
+    "PeriodsAndSpecialValues"
+   ],
+   "corrections": true,
+   "onto": "b9b5446c1f62b12c50d78bbf11124b7ebb0443ae"
+  }
+ }
+}
