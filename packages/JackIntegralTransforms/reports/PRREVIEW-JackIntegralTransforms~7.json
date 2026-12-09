@@ -1,0 +1,16 @@
+{
+ "review": {
+  "status": "accepted",
+  "reviewer": "independent-review-PRREVIEW-JackIntegralTransforms~7",
+  "head": "1fb91780199207255ec6eb75c4ce1e5693e5b8c4",
+  "pr": 4816,
+  "folder": "JackIntegralTransforms",
+  "date": "2026-12-09",
+  "findings": 0,
+  "blocking": 0,
+  "corrections": 1,
+  "format_notes": 1,
+  "notes": "incremental re-review of 25 changed lines since b8f6902: the added historical paragraph and three references (Jack 1970, Jack 1972, Koornwinder 2010) were read against the two publisher abstracts (Crossref) and all four pages of the review (author page); every claim supported, one sentence unclear (C01), process wording (N01). No statement, layer, supplier or Lean declaration changed; the previous report had no findings. Automatic checks all passed; dependency check 0 problems, no UPWARD or CYCLE; Suggested.lean elaborates with three sorry warnings only; pull request text agrees with the head; adversarial row for 2.2 at n = 1 computed. Seeded sample targets are outside the changed passages and stand as before. Jack's full papers are paywalled and listed as not verifiable.",
+  "text": "0a6b8555f9d9047e"
+ }
+}
