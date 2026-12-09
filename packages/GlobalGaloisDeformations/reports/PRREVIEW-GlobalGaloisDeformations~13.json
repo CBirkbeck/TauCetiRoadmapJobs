@@ -1,0 +1,16 @@
+{
+ "review": {
+  "status": "accepted",
+  "reviewer": "independent-review-PRREVIEW-GlobalGaloisDeformations~13",
+  "head": "71836618da0985ea68d50c8a04c45df0b4261cc8",
+  "pr": 4867,
+  "folder": "GlobalGaloisDeformations",
+  "date": "2026-12-09",
+  "findings": 0,
+  "blocking": 0,
+  "corrections": 0,
+  "format_notes": 0,
+  "notes": "review of the change against main: 256 changed lines since a0d9a08. Checked the new targets 5.13, 5.14 and 8.8 with their Checks, Needs lines, consumer sentences and supplier contracts; the previous review's C01, C02, N01 and N02 are repaired and R01 is the deferred D01 (settled by a later commit on the branch that re-addresses the contract to LocalGaloisDeformationRings). Sample: Calegari-Geraghty Propositions 3.2, 3.3, 5.1, 5.2 (arXiv v2), Gee 3.23, 3.24(1), 5.6, 5.10 and CHT 2.2.9 checked against the text; the other seeded targets lie in untouched, unaffected text. Two Tau Ceti declarations opened at the pin; 17 cross-roadmap citations resolved. Automatic checks all passed; dependency check 0 problems; Suggested.lean (unchanged) elaborates with two sorry warnings only. Not verifiable: the printed journal pages of Calegari-Geraghty. One source issue recorded (Gee 3.23, pp. 17-18), affecting nothing.",
+  "text": "094b3f718b5a237f"
+ }
+}
