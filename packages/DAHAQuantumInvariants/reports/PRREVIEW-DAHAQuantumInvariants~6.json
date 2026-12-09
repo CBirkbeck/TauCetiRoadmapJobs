@@ -1,0 +1,16 @@
+{
+ "review": {
+  "status": "accepted",
+  "reviewer": "independent-review-PRREVIEW-DAHAQuantumInvariants~6",
+  "head": "2df0a3ae6a808ea4aed189ee819ccf349e7434e7",
+  "pr": 4845,
+  "folder": "DAHAQuantumInvariants",
+  "date": "2026-12-09",
+  "findings": 0,
+  "blocking": 0,
+  "corrections": 1,
+  "format_notes": 0,
+  "notes": "incremental re-review of 30 changed lines since 24eba49. Previous R01, C01, N01 all repaired. Recomputed the printed-factor tableau ratio P21/P11 and the corrected P21/P11, P23/P11 in exact arithmetic at six rational points: q(uqt+u-t)/t = -q+uq(qt+1)/t holds at all six. Read TypeAHeckeAlgebras 4.7 on main against the new citation in 2.3 (accurate). Seeded sample checked where it falls in the changed passages (2.3, 3.2 Check); no locator changed. Automatic checks all passed; depcheck 0 problems, no UPWARD or CYCLE; Suggested.lean elaborates with two sorry warnings only (file unchanged); no change outside the folder; pull-request text agrees with the head. One small correction: the coefficient-field/module-model comparison added to 2.3 is unstated and QuantumEnvelopingAlgebras is not on its Needs line. Two points for the human reviewers (AI drafting credit; departure from the printed Gorsky-Negut formula).",
+  "text": "aeed278c741c35de"
+ }
+}
