@@ -1,0 +1,16 @@
+{
+ "review": {
+  "status": "accepted",
+  "reviewer": "independent-review-PRREVIEW-SchemeAndStackFoundationsPartII~11",
+  "head": "af0e80554510791dfcc9ebeb0821e4287ba896d2",
+  "pr": 2272,
+  "folder": "SchemeAndStackFoundationsPartII",
+  "date": "2026-12-09",
+  "findings": 0,
+  "blocking": 0,
+  "corrections": 0,
+  "format_notes": 2,
+  "notes": "incremental re-review of 0 changed lines since d3f806f. Checked: the previous small correction C01 is repaired (the head's manifest is now main's, Mathlib 9a422c5 and Tau Ceti f98bd9c, the pins the supplier tables describe; two rows reopened there); the two format notes are carried. The title, the summary block and every sentence of the description were read against the head: none contradicted; the ten cited roadmaps and the cited sections (SchemeAndStackFoundations 2.9a, PrismaticCohomologyPartIII 6.0, PurityForFlatCohomology Layer 3, DerivedModuleAlgebra 1.1-1.9) resolved on main. Seeded sample: falls in no changed passage (empty diff). Automatic checks all pass; depcheck 33 roadmaps, 155 edges, 0 problems; no change outside the folder against the merge base; Suggested.lean elaborates with sorry on the two theorems as the only warnings. Acceptance is conditional on the twenty declared supplier gaps.",
+  "text": "3e66ec282fff481c"
+ }
+}
