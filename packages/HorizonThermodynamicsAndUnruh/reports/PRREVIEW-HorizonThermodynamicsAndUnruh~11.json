@@ -1,0 +1,16 @@
+{
+ "review": {
+  "status": "accepted",
+  "reviewer": "independent-review-PRREVIEW-HorizonThermodynamicsAndUnruh~11",
+  "head": "29f49a074e8956f800b0927d689418e501707bcb",
+  "pr": 4384,
+  "folder": "HorizonThermodynamicsAndUnruh",
+  "date": "2026-12-09",
+  "findings": 0,
+  "blocking": 0,
+  "corrections": 5,
+  "format_notes": 4,
+  "notes": "incremental re-review of 77 changed lines since 1b1b51e: the new Layer 4 (4.1-4.3, four definitions, seven statements) recomputed by hand with degenerate cases, four statements proved in a scratch copy, #check of the seven signatures against the README; Jacobson 1995 (arXiv gr-qc/9504004v2) Eqs. (1)-(6) read against the definitions; the credited outside repository read at 4c2a5d9 (names present, no sorry); Bekenstein attribution checked against two of his arXiv surveys; duplication search (LorentzianGeometry 8.2 owns Raychaudhuri, TightBindingAlphaModel consumes); pull request text read against the head; previous N01 not repaired and carried; automatic checks all passed; depcheck 0 problems; Suggested.lean elaborates with 23 sorry warnings only. Unruh 1976, Bekenstein 1973 and Bisognano-Wichmann 1975 not readable (paywalled). Licence and scope questions left to the human reviewers.",
+  "text": "71d8af341401b8b9"
+ }
+}
