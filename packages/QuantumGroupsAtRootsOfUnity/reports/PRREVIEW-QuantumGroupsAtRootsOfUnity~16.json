@@ -1,0 +1,16 @@
+{
+ "review": {
+  "status": "accepted",
+  "reviewer": "independent-review-PRREVIEW-QuantumGroupsAtRootsOfUnity~16",
+  "head": "f2c4353b24ee8be358d431bc4f3c07e42ebaddb5",
+  "pr": 3300,
+  "folder": "QuantumGroupsAtRootsOfUnity",
+  "date": "2026-12-09",
+  "findings": 0,
+  "blocking": 0,
+  "corrections": 0,
+  "format_notes": 1,
+  "notes": "incremental re-review of 5 changed lines since ab055b5: the module docstring's reason for not stating 10.4-10.7 was checked at the pin (TauCeti.TLCat and monoidal Mat_/Karoubi present; no functor from TLCat into comodules, no tilting modules) and against README 10.4-10.7 and TemperleyLieb 8.4-8.6 on main; previous C01 and C02 repaired, N01 carried. Title and description read against the head: 34 cross-roadmap ids resolved on main, ReductiveGroups 10A.2 only at its open revision as the description says; no sentence contradicted. Suggested.lean elaborates with 19 sorry warnings only; dependency check 0 problems; all automatic checks passed; the seeded sample falls in no changed passage.",
+  "text": "6c530c5c95bd2da6"
+ }
+}
