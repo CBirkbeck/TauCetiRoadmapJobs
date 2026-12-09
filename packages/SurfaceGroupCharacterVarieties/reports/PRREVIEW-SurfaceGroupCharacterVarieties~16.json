@@ -1,0 +1,26 @@
+{
+ "review": {
+  "status": "accepted",
+  "reviewer": "independent-review-PRREVIEW-SurfaceGroupCharacterVarieties~16",
+  "head": "0274a6ae727a11b57feeb2df55f3aa9faf0f4129",
+  "pr": 4867,
+  "folder": "SurfaceGroupCharacterVarieties",
+  "date": "2026-12-09",
+  "findings": 0,
+  "blocking": 0,
+  "corrections": 2,
+  "format_notes": 0,
+  "notes": "review of the change against main: 20 changed lines since a0d9a08. Checked the replacement of gap:gcr-reductive-identity-component by ArithmeticGaloisRepresentations §1.17 against that section at this head, the BateMartinRohrle2005 §2.4 locator, the kept Borel-Tits route (computed on GL2 and SL2 instances), and §6.7's headline on two instances; the seeded sample falls outside the changed and affected text. Folder unchanged since the previous review; its two small corrections (stale gap:borel-tits need on §6.4, scope list omits §1.17) are carried over, not blocking. Automatic checks all passed; depcheck 0 problems; Suggested.lean elaborates with sorry warnings only.",
+  "text": "fbb637fdd4aefbd1",
+  "carried": {
+   "from": "0274a6ae727a11b57feeb2df55f3aa9faf0f4129",
+   "head": "c2c8a27134724bee331f2a6f3ae82b585b94805b",
+   "findings": 2,
+   "lines": 14,
+   "folders": [
+    "SurfaceGroupCharacterVarieties"
+   ],
+   "corrections": true
+  }
+ }
+}
