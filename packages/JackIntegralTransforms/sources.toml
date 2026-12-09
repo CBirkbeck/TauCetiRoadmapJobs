@@ -1,0 +1,57 @@
+schema = "tauceti-roadmap-sources/v1"
+roadmap = "JackIntegralTransforms"
+
+[[source]]
+id = "BrenneckenRoesler2022"
+authors = "Dominik Brennecken, Margit Rösler"
+title = "The Dunkl-Laplace transform and Macdonald's hypergeometric series"
+year = 2022
+arxiv = "2202.12164v2"
+locator_scheme = "theorem"
+locator = "Theorem 3.5"
+url = "https://arxiv.org/abs/2202.12164v2"
+fetched_from = "https://arxiv.org/pdf/2202.12164v2"
+fetched_at = "2026-12-09T01:46:21Z"
+sha256 = "b33f7a516f332d7b1cac455f7c1e2ba3657cf6ab87dcce083dc7fcca8e776ef5"
+licence_class = "open-repository"
+status = "certified"
+accessed = "2026-12-09"
+version_note = "arXiv v2"
+cited_for = ["2.2"]
+
+[[source]]
+id = "ForresterWarnaar2008"
+authors = "Peter J. Forrester, S. Ole Warnaar"
+title = "The importance of the Selberg integral"
+year = 2007
+venue = "Bull. Amer. Math. Soc. (N.S.) 45 (2008), 489-534."
+arxiv = "0710.3981v1"
+locator_scheme = "theorem"
+locator = "(2.46)"
+url = "https://arxiv.org/abs/0710.3981v1"
+fetched_from = "https://arxiv.org/pdf/0710.3981v1"
+fetched_at = "2026-12-09T01:46:27Z"
+sha256 = "73accac4a5b9d23f5d21edd3570e1d3e95d0b0b6766757586415960707785d00"
+licence_class = "open-repository"
+status = "certified"
+accessed = "2026-12-09"
+version_note = "arXiv v1"
+cited_for = ["2.1"]
+
+[[source]]
+id = "Macdonald1987"
+authors = "Ian G. Macdonald"
+title = "Hypergeometric Functions I"
+year = 2013
+arxiv = "1309.4568v1"
+locator_scheme = "theorem"
+locator = "Conjecture (C)"
+url = "https://arxiv.org/abs/1309.4568v1"
+fetched_from = "https://arxiv.org/pdf/1309.4568v1"
+fetched_at = "2026-12-09T01:46:33Z"
+sha256 = "97605c19865647ab5642e642931a963f9dc47f7e3c50486f80028bf22db72f37"
+licence_class = "open-repository"
+status = "certified"
+accessed = "2026-12-09"
+version_note = "arXiv v1"
+cited_for = ["2.2"]
