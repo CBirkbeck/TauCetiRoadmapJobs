@@ -1,0 +1,36 @@
+{
+ "review": {
+  "status": "accepted",
+  "reviewer": "independent-review-PRREVIEW-AnalyticNumberTheoryPartI~32",
+  "head": "27d4498567c243c1d54fea89698119b5b2a66f2f",
+  "pr": 4811,
+  "folder": "AnalyticNumberTheoryPartI",
+  "date": "2026-12-09",
+  "findings": 0,
+  "blocking": 0,
+  "corrections": 2,
+  "format_notes": 3,
+  "notes": "review of the change against main: 19 changed lines since 7d85c93. Checked: §1.10 (Linnik's theorem) statement, route step by step against §§0.6, 1.4, 1.4c, 1.4d, 1.7, its five Checks, the Bombieri §6 Théorème 13 p. 39 locator against the text, the consumer bullet and GaloisSectionsPadicPeriodMaps's citation; three library declarations by #check at the pin; no seeded sample target lies in the changed text. Previous R01 is deferred (D01 stands); previous C01 repaired; C02, C03, N01, N02 carried as non-blocking remarks. Automatic checks all passed; depcheck 0 problems; Suggested.lean elaborates with sorry warnings only (62).",
+  "deferred": [
+   {
+    "id": "D01",
+    "severity": "P2",
+    "title": "Linnik's theorem already has an owner, so §1.10 gives it a second one, and a third once #3027 merges",
+    "where": "GaloisSectionsPadicPeriodMaps README, its four citations of §1.10, this pull request",
+    "raised": "PRREVIEW-AnalyticNumberTheoryPartI~31"
+   }
+  ],
+  "text": "2cef846f42432c81",
+  "carried": {
+   "from": "27d4498567c243c1d54fea89698119b5b2a66f2f",
+   "head": "2cb201fec2374f02d0493fb7860f8e9e61beb65f",
+   "findings": 1,
+   "lines": 18,
+   "folders": [
+    "AnalyticNumberTheoryPartI"
+   ],
+   "corrections": true,
+   "onto": "dffeb64038fd04c864f038ec9ef046d84cd6db7a"
+  }
+ }
+}
