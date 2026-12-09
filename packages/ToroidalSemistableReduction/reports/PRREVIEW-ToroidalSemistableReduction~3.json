@@ -1,0 +1,16 @@
+{
+ "review": {
+  "status": "accepted",
+  "reviewer": "independent-review-PRREVIEW-ToroidalSemistableReduction~3",
+  "head": "a683525ec60457ec405ef8e1d75a6c745c08590a",
+  "pr": 4807,
+  "folder": "ToroidalSemistableReduction",
+  "date": "2026-12-09",
+  "findings": 0,
+  "blocking": 0,
+  "corrections": 0,
+  "format_notes": 0,
+  "notes": "incremental re-review of 8 changed lines since 4040771. Checked: the two small corrections of the previous review (both repaired: the Kollár–Nicaise–Xu consumers line against their paragraph 16; the scope sentence on the general combinatorial theorem against Abramovich–Karu Conjecture 8.4, Adiprasito–Liu–Temkin Theorem 2.7 and Karu Theorem 1.6); the import moved to ProjectiveOver.Basic exists at the Tau Ceti pin; Suggested.lean elaborates with sorry as the only warning; automatic checks all passed; dependency check 0 problems, no UPWARD or CYCLE; no change outside the folder; title and description consistent with the head. No sampled target falls in the changed passages.",
+  "text": "baac7f6155fc9be9"
+ }
+}
