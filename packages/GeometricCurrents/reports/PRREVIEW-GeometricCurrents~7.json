@@ -1,0 +1,16 @@
+{
+ "review": {
+  "status": "accepted",
+  "reviewer": "independent-review-PRREVIEW-GeometricCurrents~7",
+  "head": "520839143b49146650a455c4e230379492564d96",
+  "pr": 4935,
+  "folder": "GeometricCurrents",
+  "date": "2026-12-09",
+  "findings": 0,
+  "blocking": 0,
+  "corrections": 4,
+  "format_notes": 2,
+  "notes": "review of the change against main: 195 changed lines since ff31e05. Checked: main's G6 against the six new subitems G6.1-G6.6 block by block (no target removed, G6 heading and headline statement kept); the new statements on instances (flat plane and tilted line for the G6.3 acceptance theorem, crossing lines and the Simons cone as negative controls, nested circles for the perimeter layers of G6.2, the product splitting and the base case of the cone classification in G6.5); 13 supplier sections of the new Needs lines resolved on main; the seeded G3a locators (5) reread in LeuzingerYoung2017 and RiedwegSchaeppi2009, the seeded Checks and Acceptance theorem as adversarial rows; dependency check 0 problems; automatic checks all pass; Suggested.lean elaborates with sorry as the only warning; description read against the head. Federer and Simon were not readable, so the new statements carry no verified locator (small correction C04).",
+  "text": "99a40b7fefb34a0b"
+ }
+}
