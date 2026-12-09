@@ -1,0 +1,16 @@
+{
+ "review": {
+  "status": "needs_changes",
+  "reviewer": "independent-review-PRREVIEW-NeronModelsAndSemistableAbelianVarieties~25",
+  "head": "8ee6911d690d1a40748eeba97e147a18451a5d62",
+  "pr": 4880,
+  "folder": "NeronModelsAndSemistableAbelianVarieties",
+  "date": "2026-12-09",
+  "findings": 1,
+  "blocking": 1,
+  "corrections": 0,
+  "format_notes": 6,
+  "notes": "incremental re-review of 0 changed lines since e0cd262. The folder is unchanged, so the previous R01 (5.3's general base field drops the finite-residue hypothesis of the Raynaud realization and semistable comparison) is not repaired and is raised again; re-read lines 2712, 2734, 2801, 2843-2848, 2887, 2932 and Coleman-Iovita (arXiv math/9701229v1) pp. 3, 4, 12. The six READMEs changed outside the folder were checked: none is a supplier here and none changes a citation of this roadmap. Automatic checks all passed; depcheck 0 problems; Suggested.lean elaborates with sorry warnings only; pull request text read against the head. No seeded-sample target lies in a changed passage.",
+  "text": "e1c7bda27f848f13"
+ }
+}
