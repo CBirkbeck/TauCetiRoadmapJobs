@@ -1,0 +1,27 @@
+{
+ "review": {
+  "status": "accepted",
+  "reviewer": "independent-review-PRREVIEW-IntegralHeckeAndGaloisDeterminants~15",
+  "head": "71836618da0985ea68d50c8a04c45df0b4261cc8",
+  "pr": 4867,
+  "folder": "IntegralHeckeAndGaloisDeterminants",
+  "date": "2026-12-09",
+  "findings": 0,
+  "blocking": 0,
+  "corrections": 3,
+  "format_notes": 1,
+  "notes": "review of the change against main: 35 changed lines since a0d9a08. Checked: new section 3b.3 (statement, route, application, three Checks, each recomputed) and the new Downstream consumers row against SelmerIwasawaCohomologyPartII 7.2 and its contract; folder unchanged since the previous review (no findings then), its remarks re-verified; merge-base README against head (nothing removed or retitled); pull request text for this folder; ownership search; dependency check 0 problems; Suggested.lean elaborates with 20 sorry warnings only; automatic checks all passed. Seeded sample targets lie outside the change (0 locators in changed text). 3 small corrections (2 on the change, 1 untouched text) and 1 format note (untouched text), none blocking.",
+  "text": "094b3f718b5a237f",
+  "carried": {
+   "from": "71836618da0985ea68d50c8a04c45df0b4261cc8",
+   "head": "157e71d317251782400741183d8d20fdface7a89",
+   "findings": 2,
+   "lines": 25,
+   "folders": [
+    "IntegralHeckeAndGaloisDeterminants"
+   ],
+   "corrections": true,
+   "onto": "88d24617421cb43ec05e175feb9f27d41a7fb367"
+  }
+ }
+}
