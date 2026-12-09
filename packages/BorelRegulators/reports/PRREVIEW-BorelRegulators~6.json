@@ -1,0 +1,27 @@
+{
+ "review": {
+  "status": "accepted",
+  "reviewer": "independent-review-PRREVIEW-BorelRegulators~6",
+  "head": "dcd4f41490d042459a8c7b2a672058f6a0c7e305",
+  "pr": 4856,
+  "folder": "BorelRegulators",
+  "date": "2026-12-09",
+  "findings": 0,
+  "blocking": 0,
+  "corrections": 1,
+  "format_notes": 2,
+  "notes": "review of the change against main: 10 changed lines since 6efc72c. Checked the 5 changed passages (the §3.5 Check and Needs line, the Layer 3 Dependencies, the sentence added to the inner-type-A contract, the §2.8 supplier paragraph) against AdelicAlgebraicGroups §2.8 and ClassicalArithmeticCompletion §§7.26, 7.44 at this head, with computed values in the adversarial table; borel1977 Proposition 2.4 read at its locator; of the seeded sample only §3.6 lies in affected text, the other 14 targets are untouched and were not re-checked. Folder text identical to the previously reviewed head; that review had no finding. Automatic checks all pass; dependency check 0 problems; Suggested.lean (unchanged) elaborates with four sorry warnings only. One small correction (C01), two format notes (one on untouched text), one manifest question for the human reviewers.",
+  "text": "e480b7f059d0d7fa",
+  "carried": {
+   "from": "dcd4f41490d042459a8c7b2a672058f6a0c7e305",
+   "head": "3c4511c9de958fd424f7b8bf38610809f9e08aca",
+   "findings": 1,
+   "lines": 6,
+   "folders": [
+    "BorelRegulators"
+   ],
+   "corrections": true,
+   "onto": "2a3bd701d18591500eee1e0aa200511111e79f40"
+  }
+ }
+}
