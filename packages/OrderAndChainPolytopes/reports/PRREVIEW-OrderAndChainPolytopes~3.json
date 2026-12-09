@@ -1,0 +1,16 @@
+{
+ "review": {
+  "status": "accepted",
+  "reviewer": "independent-review-PRREVIEW-OrderAndChainPolytopes~3",
+  "head": "640c2e4d1694218a23d7aea19b6f47da87816935",
+  "pr": 4813,
+  "folder": "OrderAndChainPolytopes",
+  "date": "2026-12-09",
+  "findings": 0,
+  "blocking": 0,
+  "corrections": 2,
+  "format_notes": 1,
+  "notes": "incremental re-review of 123 changed lines since 63f439d. Checked: both previous findings and five corrections repaired; the changed passages of 1.3, 2.1, 2.2, 2.3 and the four new Lean theorems, with computed instances (empty poset, m=0, 2-chain, 2-antichain, fence); all 12 locators into Stanley 1986 read against the text from the author's page (the seeded sample 1.1-2.3); supplier sections on main (SymmetricFunctions 5.2, TopologicalCombinatorics 1.1, ClassicalArithmeticCompletion 2.4, 2.29-2.31, 2.49); automatic checks all passed; dependency check 0 problems; Suggested.lean elaborates with nine sorry warnings only; one-tactic probe closes none; title and description read against the head (one wrong supplier name, a small correction).",
+  "text": "107b6c1a58372e05"
+ }
+}
