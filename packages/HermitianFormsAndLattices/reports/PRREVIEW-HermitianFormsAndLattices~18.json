@@ -1,0 +1,27 @@
+{
+ "review": {
+  "status": "accepted",
+  "reviewer": "independent-review-PRREVIEW-HermitianFormsAndLattices~18",
+  "head": "a1addea0416944c496ea37a50b870d01fa88b325",
+  "pr": 4811,
+  "folder": "RiemannHypothesisForDirichletLFunctions/HermitianFormsAndLattices",
+  "date": "2026-12-09",
+  "findings": 0,
+  "blocking": 0,
+  "corrections": 2,
+  "format_notes": 0,
+  "notes": "incremental re-review of 10 changed lines since ac43bb3: the rename Submodule.IsLattice -> Submodule.IsFullLattice (4 README lines, 1 docstring line), checked against Mathlib at the pin (IsFullLattice = IsLattice + span_eq_top; scratch probe with the zero lattice of Q separating the two) and against 4.0(a) (bidual fails for a non-spanning lattice). The library names of the changed contract line and docstring checked by #check and in Tau Ceti at the pin. No seeded-sample target falls in the changed passages. Automatic checks all passed; depcheck 0 problems; Suggested.lean elaborates with two sorry warnings only. Previous C01 (description omits the conflict with #3027 in this README) and C02 (untouched sentence on PELModuliPartII) carried as small corrections.",
+  "text": "2a7b0e5a05ed1ad1",
+  "carried": {
+   "from": "a1addea0416944c496ea37a50b870d01fa88b325",
+   "head": "7a1241844e141dd25a0f1ebcc91ba5dd73d96093",
+   "findings": 2,
+   "lines": 4,
+   "folders": [
+    "RiemannHypothesisForDirichletLFunctions/HermitianFormsAndLattices"
+   ],
+   "corrections": true,
+   "onto": "f5cb9f95000f5524f52b784d235c7853b8b4204d"
+  }
+ }
+}
