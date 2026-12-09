@@ -1,0 +1,16 @@
+{
+ "review": {
+  "status": "accepted",
+  "reviewer": "independent-review-PRREVIEW-RankZeroOneBSDPartII~7",
+  "head": "efa4dcac9b7996bf4a573256553de17f9e4b4714",
+  "pr": 4811,
+  "folder": "RankZeroOneBSDPartII",
+  "date": "2026-12-09",
+  "findings": 0,
+  "blocking": 0,
+  "corrections": 1,
+  "format_notes": 0,
+  "notes": "review of the change against main: 10 changed lines since 7d85c93. Checked the replacement of gap:eisenstein-local-dictionary by EllipticCurves Layer 2, 4 and 5 units at this head: titles resolve and each unit supplies the clause the contract assigns it, with computed instances (p=3 supersingular valuations, the four character cases, nineteen-a3 a_3=-2 and density 3/8). Seeded sample checked where it falls in the change (4.1, 4.2, 5.2): 11 CGLS/BKLOS locators hold; the rest is untouched text. The previous review left no finding open. Automatic checks: the worker's run passed; my own run's outside-folder report covers only this pull request's own folders; depcheck 0 problems; Suggested.lean (unchanged, no declarations) elaborates with exit 0. One small correction: 'the local dictionary' has lost its antecedent.",
+  "text": "146a624c23c728dd"
+ }
+}
