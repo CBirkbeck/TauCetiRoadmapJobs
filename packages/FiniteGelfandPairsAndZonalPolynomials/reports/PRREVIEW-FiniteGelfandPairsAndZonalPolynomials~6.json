@@ -1,0 +1,16 @@
+{
+ "review": {
+  "status": "accepted",
+  "reviewer": "independent-review-PRREVIEW-FiniteGelfandPairsAndZonalPolynomials~6",
+  "head": "2aa82beb644825d56e4bb5ca7a264dc2b7784227",
+  "pr": 4806,
+  "folder": "FiniteGelfandPairsAndZonalPolynomials",
+  "date": "2026-12-09",
+  "findings": 0,
+  "blocking": 0,
+  "corrections": 0,
+  "format_notes": 1,
+  "notes": "incremental re-review of 20 changed lines since ccf75e1. Checked: the previous C01, N01, N02 are repaired; the uniqueness argument now owned by 3.2 (valid for the dominance partial order, inputs all stated by MacdonaldPolynomials 3.1 at its open head); the isometry sentence of 3.1 and the n=2 norms recomputed; the docstring's not-statable claim against both pins. Seeded sample (1.1-3.2) rests on Macdonald 1995, not legally readable: locators unchecked, listed under Not verifiable. Automatic checks all passed; depcheck 0 problems; Suggested.lean elaborates with seven sorry warnings only; pull request text agrees with the head.",
+  "text": "c2f8e05f56f59778"
+ }
+}
