@@ -1,0 +1,16 @@
+{
+ "review": {
+  "status": "accepted",
+  "reviewer": "independent-review-PRREVIEW-WeakFactorizationSystems~7",
+  "head": "d6824a2f79c5d777a59df20c1428e1a511df7ebe",
+  "pr": 4660,
+  "folder": "ModelCategoryTheory/WeakFactorizationSystems",
+  "date": "2026-12-09",
+  "findings": 0,
+  "blocking": 0,
+  "corrections": 2,
+  "format_notes": 0,
+  "notes": "review of the change against main: 2 changed lines since 75253ee. The changed sentence (the sections Part ModelCategories uses, §4.1.1 in place of §3.3.2) was matched against all eleven citations of this roadmap in the ModelCategories README at this head and against its supplier contract; §4.1.1 recomputed on two instances and its locator GKR (2.2), p. 5 read at the text; llp_rlp_llp and rlp_llp_rlp opened at the pin. No layer, item, heading or declaration changed against the merge base. Automatic checks pass; Suggested.lean elaborates with sorry warnings only; dependency check 0 problems. Two small corrections, both to the description (it does not mention this one-line revision; it still says the pull request is stacked on the WeakFactorizationSystems branch).",
+  "text": "1c2f28e8b8541a5c"
+ }
+}
