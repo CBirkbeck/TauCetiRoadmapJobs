@@ -1,0 +1,16 @@
+{
+ "review": {
+  "status": "accepted",
+  "reviewer": "independent-review-PRREVIEW-SelmerIwasawaCohomologyPartII~11",
+  "head": "cb1d41fdbc299ac5755a348d41debc0734b169a9",
+  "pr": 4856,
+  "folder": "SelmerIwasawaCohomologyPartII",
+  "date": "2026-12-09",
+  "findings": 0,
+  "blocking": 0,
+  "corrections": 0,
+  "format_notes": 1,
+  "notes": "incremental re-review of 12 changed lines since dcd4f41. Previous C01 (description) and C02 (ltxzz locator of the definite/indefinite switch) repaired; N01 kept. The other changed passages are main's text merged in: gap hecke-finite-support replaced by IntegralHeckeAndGaloisDeterminants §3b.3, read on main and checked against §7.2 at the p, p1 and p2 edges with a computed negative control. Locators PI6, PI8, PII8 and Definitions 4.4.1, 5.2.6 read in ltxzz. Automatic checks pass; depcheck 0 problems, no UPWARD or CYCLE; Suggested.lean elaborates with no output (declares nothing). Adversarial table of 9 rows with values. Title and description read against the head.",
+  "text": "c4c90bfde1cad0b3"
+ }
+}
