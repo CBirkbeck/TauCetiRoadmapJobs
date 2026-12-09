@@ -1,0 +1,16 @@
+{
+ "review": {
+  "status": "accepted",
+  "reviewer": "independent-review-PRREVIEW-TensorGroupActionsAndEquivariantization~11",
+  "head": "5c207e74af4fd7566f90633b62fbbe3f33ccfa62",
+  "pr": 4751,
+  "folder": "TensorGroupActionsAndEquivariantization",
+  "date": "2026-12-09",
+  "findings": 0,
+  "blocking": 0,
+  "corrections": 0,
+  "format_notes": 0,
+  "notes": "incremental re-review of 2 changed lines since 91bb53e. Checked: the previous small correction C01 (module docstring of Suggested.lean said 'finite-length') is repaired and agrees clause by clause with README 0.3, 1.1 and Layer 4; the changed sentence against [HKL] Theorem 3.2 and the standing assumption of [KO] section 1; pull request title and description against this head; no change outside the folder. Automatic checks all passed; dependency check 0 problems (no UPWARD or CYCLE); Suggested.lean elaborates with no message (no declaration, no sorry, no set_option). Adversarial table: 3 rows with values for the changed sentence; rows for untouched statements stand as in the review of 91bb53e. Two points for the human reviewers carried over.",
+  "text": "13f8bb19efbac8f4"
+ }
+}
