@@ -1,0 +1,16 @@
+{
+ "review": {
+  "status": "needs_changes",
+  "reviewer": "independent-review-PRREVIEW-GanGrossPrasadUnitaryGroups~13",
+  "head": "34bb5531cb1502d46705b18cece37aa9a588dbbf",
+  "pr": 4856,
+  "folder": "GanGrossPrasadUnitaryGroups",
+  "date": "2026-12-09",
+  "findings": 1,
+  "blocking": 1,
+  "corrections": 3,
+  "format_notes": 1,
+  "notes": "review of the change against main: 112 changed lines since 6efc72c. Checked the new sections 2.7a and 3.11a (computed GL2>GL1 real, p-adic and complex exponents, GL3>GL2 and U(2,1)>U(1,1) exponent margins, the hyperbolic-plane and split Checks) against bp-arch Lemma 6.5.1, (6.5.1), Prop. 4.8.1 and Cor. 7.6.1 and bp-unitary-tempered Lemme 12.0.5 and Prop. 15.2.1; the four gaps replaced by AutomorphicFormsOnReductiveGroups 2.11, 2.23, 2.24 and AL.3.8.3, the AL.3.3.11 sentence and the new SmoothRepresentationsOfLocalGroupsPartII 3.7 supplier against the suppliers at this head and on main; the seeded sample where it falls in changed text (3.11, 3.11a, 5.3, 6.1 routes; 3.5 as affected); the consumer bullet and the description; previous review's C01 and N01 not repaired. Automatic checks all passed; Suggested.lean elaborates with no diagnostic; depcheck 0 problems. Finding: the route of 3.11a uses Rodier's germ-Whittaker theorem, which no target or supplier states.",
+  "text": "ff0ba29b2a968e3c"
+ }
+}
