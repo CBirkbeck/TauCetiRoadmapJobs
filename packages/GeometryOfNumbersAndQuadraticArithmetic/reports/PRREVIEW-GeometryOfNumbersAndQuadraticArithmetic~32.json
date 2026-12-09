@@ -1,0 +1,16 @@
+{
+ "review": {
+  "status": "accepted",
+  "reviewer": "independent-review-PRREVIEW-GeometryOfNumbersAndQuadraticArithmetic~32",
+  "head": "dbb307908fdee0e395cb3ca43d68b82beb535dea",
+  "pr": 4811,
+  "folder": "GeometryOfNumbersAndQuadraticArithmetic",
+  "date": "2026-12-09",
+  "findings": 0,
+  "blocking": 0,
+  "corrections": 4,
+  "format_notes": 1,
+  "notes": "review of the change against main: 38 changed lines since 7d85c93. Checked the three new sections 2.10, 2.11 and 6.12 (statements, routes and Checks recomputed), the new reference entry, the two new locators (CDH III Corollary 2.3.16 pp. 47-48 and Pila-Tsimerman Lemma 3.7 p. 9, read in the cached texts), the cited supplier sections on main (ReductiveGroups 9B.5-9B.7, SchemeAndStackFoundations 2.11, GlobalQuadraticForms 8.3, QuadraticFormInvariants Layers 1, 3, 4 and 6, SuccessiveMinima 0.1), the five new library names at the pins, and the three consumers of the new sections. The seeded sample falls on 2.10 within the change. The dependency check reports 0 problems; the automatic checks all passed; Suggested.lean is unchanged and elaborates with 21 sorry warnings only. Overlaps: #3027 conflicts textually in this README (C04). No findings: four small corrections and one format note.",
+  "text": "326da53f871523f2"
+ }
+}
