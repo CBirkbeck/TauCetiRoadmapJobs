@@ -1,0 +1,16 @@
+{
+ "review": {
+  "status": "accepted",
+  "reviewer": "independent-review-PRREVIEW-AnticyclotomicLocalUnits~4",
+  "head": "27d4498567c243c1d54fea89698119b5b2a66f2f",
+  "pr": 4811,
+  "folder": "AnticyclotomicLocalUnits",
+  "date": "2026-12-09",
+  "findings": 0,
+  "blocking": 0,
+  "corrections": 0,
+  "format_notes": 2,
+  "notes": "review of the change against main: 24 changed lines since 7d85c93. Checked: every changed passage (the §4.1 class-number route and contract against ImaginaryQuadraticClassNumber §2.3; the §5.1 trace-zero route against AbelianVarietiesOverFiniteFields §4.6; §5.4 and the contract against the EllipticCurves Layer 3 and Layer 5 supersingular units), with recomputed values at p=3, 5, 7, 11, 47, 53; 4 BKO21 locators at the changed passages (no seeded-sample target lies in changed or affected text); the record against the merge base (no layer or item removed); the description against the head; the dependency check (0 problems, no UPWARD or CYCLE); all automatic checks passed; Suggested.lean elaborates with sorry the only warning. The previous review's small correction is met by the description; its two format notes remain (one on untouched text).",
+  "text": "2cef846f42432c81"
+ }
+}
