@@ -1,0 +1,16 @@
+{
+ "review": {
+  "status": "accepted",
+  "reviewer": "independent-review-PRREVIEW-RankOneConverse~7",
+  "head": "34bb5531cb1502d46705b18cece37aa9a588dbbf",
+  "pr": 4856,
+  "folder": "RankOneConverse",
+  "date": "2026-12-09",
+  "findings": 0,
+  "blocking": 0,
+  "corrections": 1,
+  "format_notes": 0,
+  "notes": "review of the change against main: 18 changed lines since 6efc72c. The supplier request gap:squarefree-base-change-signs is replaced by a citation of GL2AutomorphicRepresentationsAndTransfer R17.4.18, added by this pull request. Checked: R17.4.18 read at this head, where it states the contract (q odd or two) with its three values recomputed; the values agree with skinner-2020 §2.1 p.336 and with GrossZagierAndArithmeticHeights §§0.7, 4.2 and 8.3. Sample targets 3.1, 4.2, 4.3 and 6.2 (Theorems B, A, E; §2.9; §3) checked against skinner-2020. Record: 7 layers, none removed or retitled. Dependency check: 0 problems. Automatic checks passed. Elaboration: exit 0, two sorry warnings. No change outside the pull request's folders. One small correction: the description does not state the merge order with #3403, which rewrites the same Needs lines of 3.1, 4.3 and 6.1. bfh-1990 uncertified, not read.",
+  "text": "dfd2b58680ba0ef6"
+ }
+}
