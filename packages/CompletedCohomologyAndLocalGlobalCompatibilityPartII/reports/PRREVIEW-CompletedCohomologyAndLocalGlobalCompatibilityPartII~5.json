@@ -1,0 +1,27 @@
+{
+ "review": {
+  "status": "accepted",
+  "reviewer": "independent-review-PRREVIEW-CompletedCohomologyAndLocalGlobalCompatibilityPartII~5",
+  "head": "71836618da0985ea68d50c8a04c45df0b4261cc8",
+  "pr": 4867,
+  "folder": "CompletedCohomologyAndLocalGlobalCompatibilityPartII",
+  "date": "2026-12-09",
+  "findings": 0,
+  "blocking": 0,
+  "corrections": 4,
+  "format_notes": 0,
+  "notes": "review of the change against main: 60 changed lines since a0d9a08. The folder is unchanged since the previously reviewed head; the cited sections (parent §§5.9, 5.10, 5.12 and ModularityAndLanglandsExtensions §2.53) were re-resolved at this head, where the parent's §5.11 is now stated for odd p only, and compared with every use here. Locators read: EP Prop. 3.1, Thm 5.3 proof; CEGGPS Lemma 4.17(1); NAK Lemma 4.2; BIPD Props 2.6-2.7, Cor. 2.8, Thm 3.3, Thm 4.2 proof; IYE Props 5.9-5.10. Automatic checks all passed; dependency check 0 problems; Suggested.lean elaborates (no declarations). Four small corrections (one on untouched text), one question for the author on the p = 2 case of gap:crystalline-closure-components; accepted conditional on the 13 declared gaps.",
+  "text": "64993578325144b3",
+  "carried": {
+   "from": "71836618da0985ea68d50c8a04c45df0b4261cc8",
+   "head": "7bc1b65be2574c4047f62d1eed2cfcb2f0b0aca7",
+   "findings": 3,
+   "lines": 14,
+   "folders": [
+    "CompletedCohomologyAndLocalGlobalCompatibilityPartII"
+   ],
+   "corrections": true,
+   "onto": "3e2190bc64fb4cc9d39bb360515df31e761c4130"
+  }
+ }
+}
