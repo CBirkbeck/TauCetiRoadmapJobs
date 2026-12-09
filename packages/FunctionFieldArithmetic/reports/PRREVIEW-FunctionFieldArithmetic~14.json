@@ -1,0 +1,16 @@
+{
+ "review": {
+  "status": "accepted",
+  "reviewer": "independent-review-PRREVIEW-FunctionFieldArithmetic~14",
+  "head": "55cb48fac3bdf98887ad906d6f476b9f6dceabe7",
+  "pr": 5059,
+  "folder": "FunctionFieldArithmetic",
+  "date": "2026-12-09",
+  "findings": 0,
+  "blocking": 0,
+  "corrections": 2,
+  "format_notes": 2,
+  "notes": "review of the change against main: 241 changed lines since b1afaa5. Checked the four new sections (0.4 rational theta characteristic, 6.8 unipotent factorization of SL2(A), 6.9 determinant fibres and pushforward, 7.7 Eisenstein constituents for split GL2), their Checks, and the added dependency, consumer, supplier-contract and reference sentences. Every statement was recomputed: the matrix factorization on 2000 random cases and 2449 5-integral cases; the derivative -2 alpha in 7.7; the theta checks on P^1, y^2=x^3+x+1 over F5 and the real conic. Cited sections were resolved on main (AlgebraicCurves 4.3, JacobianChallenge A.2/B.2, AnalyticNumberTheoryPartII 5.3k, AdelicAlgebraicGroups 1.5, ReductiveGroupsPartII RG2.4.4, ArithmeticGaloisDuality R02.3.2), plus the consumer ExoticMonoidalStructuresAndAbstractAutomorphicity 8.5/10.5/11.1 at this head. Sample sources checked where the change relies on them: Dor23 Remark A.2 p.50, and Morris I pp.134/160/168 for 7.2 as imported by 7.7; the other sampled targets lie in untouched, unaffected text. Arm67 is paywalled and not verifiable. Gate rerun: only TeX hits in code spans broken across lines and the PR's own other folders, both set aside. Depcheck: 0 problems. lake env lean on Suggested.lean (unchanged): 16 sorry warnings only. No finding; small corrections: p odd unnecessary in 0.4; untouched 5.1 Tau Ceti name renamed at the pin.",
+  "text": "70a56f0989447868"
+ }
+}
