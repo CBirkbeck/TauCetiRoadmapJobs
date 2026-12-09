@@ -1,0 +1,27 @@
+{
+ "review": {
+  "status": "accepted",
+  "reviewer": "independent-review-PRREVIEW-FaltingsFinitenessAndIsogenyTheoremsPartII~7",
+  "head": "efa4dcac9b7996bf4a573256553de17f9e4b4714",
+  "pr": 4811,
+  "folder": "FaltingsFinitenessAndIsogenyTheoremsPartII",
+  "date": "2026-12-09",
+  "findings": 0,
+  "blocking": 0,
+  "corrections": 2,
+  "format_notes": 1,
+  "notes": "review of the change against main: 20 changed lines since 7d85c93. Folder unchanged since the previously reviewed head. Rechecked the four rewritten slope and tangent-metric contracts and the Needs lines of 2.3, 2.4 and Layer 2 against SlopesOfHermitianVectorBundles 1.3, 1.7, 2.1, 2.2, 2.4, 3.5 and ArakelovGeometryAndAbelianHeights 3.7 at this head, with computed instances (adversarial table, 8 rows); 8 bost95/gr14 locators checked; depcheck 0 problems; Suggested.lean elaborates with two sorry warnings only; automatic checks all passed. Previous C01 (symmetric-power gap addressed to a roadmap that does not define the maximal slope), C02 (description omits the new supplier) and N01 (untouched line-number locators) are unrepaired and repeated; none blocks.",
+  "text": "146a624c23c728dd",
+  "carried": {
+   "from": "efa4dcac9b7996bf4a573256553de17f9e4b4714",
+   "head": "012f4e27676618d9db058669c3c5d4612353f754",
+   "findings": 2,
+   "lines": 8,
+   "folders": [
+    "FaltingsFinitenessAndIsogenyTheoremsPartII"
+   ],
+   "corrections": true,
+   "onto": "82e2dd422a853e75381b57b24379dec8156ce9f0"
+  }
+ }
+}
