@@ -1,0 +1,16 @@
+{
+ "review": {
+  "status": "accepted",
+  "reviewer": "independent-review-PRREVIEW-AbelianSurfacesModularity~16",
+  "head": "55cb48fac3bdf98887ad906d6f476b9f6dceabe7",
+  "pr": 5059,
+  "folder": "AbelianSurfacesModularity",
+  "date": "2026-12-09",
+  "findings": 0,
+  "blocking": 0,
+  "corrections": 2,
+  "format_notes": 0,
+  "notes": "review of the change against main: 4 changed lines since b1afaa5. Checked: the §4.8 Needs line and the supplier contract now cite ShimuraVarieties §8.24 in place of gap:siegel-prime-to-level-monodromy; §8.24 read at this head and found to give what §4.8 uses (g=2, N=3, l=2, degree 720); its inputs resolved on main. Seeded sample: §4.8 (the only sampled target in the changed or affected text), 6 locators checked against BCGP21 §10.2 and BCGP25 §9.2. Merge-base README compared layer by layer: nothing removed or renumbered. Other open pull requests editing this README do not touch the changed lines. Dependency check: 0 problems. Automatic checks pass (the flags on the 22 other folders the pull request revises are set aside as false positives). Suggested.lean elaborates with no messages. Two small corrections: the contract sentence should name the fixed pairing value and the field Q(zeta, zeta'); untouched text cites private extraction line numbers.",
+  "text": "70a56f0989447868"
+ }
+}
