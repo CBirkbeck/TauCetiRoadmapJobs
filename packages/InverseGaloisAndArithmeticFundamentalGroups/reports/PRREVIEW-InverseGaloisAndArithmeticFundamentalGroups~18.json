@@ -1,0 +1,27 @@
+{
+ "review": {
+  "status": "accepted",
+  "reviewer": "independent-review-PRREVIEW-InverseGaloisAndArithmeticFundamentalGroups~18",
+  "head": "efa4dcac9b7996bf4a573256553de17f9e4b4714",
+  "pr": 4811,
+  "folder": "InverseGaloisAndArithmeticFundamentalGroups",
+  "date": "2026-12-09",
+  "findings": 0,
+  "blocking": 0,
+  "corrections": 3,
+  "format_notes": 0,
+  "notes": "review of the change against main: 100 changed lines since 7d85c93. Checked the two new units (IG.1.5 tame specialization surjection, IG.5.9 configuration carriers) with computed instances, their Checks, the untouched units they rely on (IG.1.2, IG.1.3, IG.5.1) and the two consumers citing them. Sample: of the 15 seeded targets only 'Configurations in an arbitrary space' lies in the change (no source locator; computed and compared with Mathlib). 4 SGA 1 Exp. XIII locators read in the arXiv text. Previous review had no findings; its 3 small corrections are unapplied and carried again (stale layer descriptions, SGA page range, one description sentence). Automatic checks all passed; depcheck 0 problems; Suggested.lean elaborates with 0 errors and 18 sorry warnings; merge-base README compared layer by layer, nothing removed or renumbered.",
+  "text": "146a624c23c728dd",
+  "carried": {
+   "from": "efa4dcac9b7996bf4a573256553de17f9e4b4714",
+   "head": "f83b8a084bf400a4df3683c5793e84d16c55e98d",
+   "findings": 3,
+   "lines": 21,
+   "folders": [
+    "InverseGaloisAndArithmeticFundamentalGroups"
+   ],
+   "corrections": true,
+   "onto": "fae7f6f07af84c76c4186cf1f125778d86bba26b"
+  }
+ }
+}
