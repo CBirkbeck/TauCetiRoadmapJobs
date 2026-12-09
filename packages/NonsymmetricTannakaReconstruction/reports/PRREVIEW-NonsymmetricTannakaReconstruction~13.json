@@ -1,0 +1,16 @@
+{
+ "review": {
+  "status": "accepted",
+  "reviewer": "independent-review-PRREVIEW-NonsymmetricTannakaReconstruction~13",
+  "head": "90b3692a73b1a9873ec1d9ece45f03778d72d7e1",
+  "pr": 3786,
+  "folder": "NonsymmetricTannakaReconstruction",
+  "date": "2026-12-09",
+  "findings": 0,
+  "blocking": 0,
+  "corrections": 0,
+  "format_notes": 1,
+  "notes": "incremental re-review of 0 changed lines since 90b3692: the pull request's title and description read against the head (supplier citations, headline list, Suggested.lean declarations and docstring, summary block), all in agreement; previous C01 repaired, N01 carried; adversarial rows computed for the loop value tr(E^t E^-1), Bichon's trace condition, the abelianization on k[S3] and the cited surjectivity criterion; overlap read against five open roadmaps that cite this one and TemperleyLieb on main, nothing owned twice; elaboration clean (sorry only), dependency check 0 problems, automatic checks all passed, nothing changed outside the folder; seeded sample falls in no changed passage.",
+  "text": "13d0b2650458685f"
+ }
+}
