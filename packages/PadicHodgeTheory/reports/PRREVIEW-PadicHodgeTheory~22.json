@@ -1,0 +1,16 @@
+{
+ "review": {
+  "status": "accepted",
+  "reviewer": "independent-review-PRREVIEW-PadicHodgeTheory~22",
+  "head": "8ee6911d690d1a40748eeba97e147a18451a5d62",
+  "pr": 4880,
+  "folder": "PadicHodgeTheory",
+  "date": "2026-12-09",
+  "findings": 0,
+  "blocking": 0,
+  "corrections": 7,
+  "format_notes": 0,
+  "notes": "review of the change against main: 85 changed lines since a7c9b7b. Checked every changed passage (Conventions, 0.6, 3.1, 3.3, 4.1, 4.3-4.5, 5.1, 5.3, 6.3, 6.4, 8.1, 9.3 and the supplier contracts) and the untouched passages the new general-base convention affects; the seeded sample where it falls in them (0.6, 4.4, 4.5, 5.3, 6.3, 6.4, 9.3). 14 source locators read in the text (Breuil, Disegni-Liu, Colmez-Dospinescu-Niziol, BMS, Liu, Coleman-Iovita, Brinon-Conrad, Fontaine 2004, Berger 2002, Fontaine-Ouyang, Ohkubo); supplier sections resolved at this head. Automatic checks all passed; dependency check 0 problems; Suggested.lean elaborates with sorry the only warning; one-tactic probe does not close the headline. Seven small corrections (overview still says K finite; two mislocated or unlisted citations; one locator narrower than the target; stale finite-K wording; section 4.3 lost its locator; no stated order with conflicting open pull requests). Not verifiable: Kato, SGA 7, Ding, the lemma behind Disegni-Liu B.14.",
+  "text": "e1c7bda27f848f13"
+ }
+}
