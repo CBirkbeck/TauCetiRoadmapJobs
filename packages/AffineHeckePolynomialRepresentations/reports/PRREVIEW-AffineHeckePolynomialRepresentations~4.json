@@ -1,0 +1,16 @@
+{
+ "review": {
+  "status": "accepted",
+  "reviewer": "independent-review-PRREVIEW-AffineHeckePolynomialRepresentations~4",
+  "head": "e4698149246de279a9161d1bedfebbd2afd62449",
+  "pr": 4804,
+  "folder": "AffineHeckePolynomialRepresentations",
+  "date": "2026-12-09",
+  "findings": 0,
+  "blocking": 0,
+  "corrections": 1,
+  "format_notes": 1,
+  "notes": "incremental re-review of 77 changed lines since 6fec9e8. Checked: the three small corrections and four format notes of the previous report against this head (all repaired except one format note, partly); the changed passages of 1.1, 1.3, 2.1, 2.2, the Summary and the module docstring, with the central localization at the product of 1 - X_j/X_k and the Laurent extension at the product of the coordinates recomputed; Kato 1981 Theorems 2.1 and 2.2 read at printed p. 935; Macdonald 2003 not readable, its locators (including the new (4.2.10)) unverified; SmoothRepresentationsOfLocalGroupsPartII SRU.5.4 resolved on main; dependency check 0 problems; Suggested.lean elaborates with five sorry warnings only, no statement changed; automatic checks all passed; pull request text read against the head.",
+  "text": "bebe7be4ba1d7d4b"
+ }
+}
