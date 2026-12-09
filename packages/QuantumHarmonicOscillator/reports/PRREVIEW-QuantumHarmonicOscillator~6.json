@@ -1,0 +1,16 @@
+{
+ "review": {
+  "status": "needs_changes",
+  "reviewer": "independent-review-PRREVIEW-QuantumHarmonicOscillator~6",
+  "head": "04f7360dc0c37f250a30ccc63833b605ede07d7a",
+  "pr": 3033,
+  "folder": "QuantumHarmonicOscillator",
+  "date": "2026-12-09",
+  "findings": 1,
+  "blocking": 1,
+  "corrections": 3,
+  "format_notes": 1,
+  "notes": "incremental re-review of 19 changed lines since 7c5e877. Checked: the rewritten parenthesis of 4.0, the scope sentence on the pinned library, the new path of TauCeti.hermiteSchwartzMap and the new import of Suggested.lean, each against the pinned Tau Ceti. The pin now proves the first two statements of 4.0 under the same names (Hermite/Function/Schwartz/Seminorm.lean); a scratch copy of the two declarations closes each with one exact of the library theorem, so they are restated targets of a new roadmap (R01, P2). The third statement of 4.0 is not in the pinned library. Previous C01 not repaired (raised again), previous N01 repaired, previous N02 not repaired (raised again as N01); new small corrections on the complex transfer of 4.2, now in the library, and on the description's count of headlines and its probe claim. Seeded sample: only 4.0 falls in the changed text; no source locator is touched. Suggested.lean elaborates at the new pins with sorry the only warning; automatic checks all passed; dependency check 0 problems, no UPWARD or CYCLE; no change outside the folder against the base.",
+  "text": "bc22c02e2e44eade"
+ }
+}
