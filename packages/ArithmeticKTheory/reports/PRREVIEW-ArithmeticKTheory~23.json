@@ -1,0 +1,16 @@
+{
+ "review": {
+  "status": "accepted",
+  "reviewer": "independent-review-PRREVIEW-ArithmeticKTheory~23",
+  "head": "27d4498567c243c1d54fea89698119b5b2a66f2f",
+  "pr": 4811,
+  "folder": "ArithmeticKTheory",
+  "date": "2026-12-09",
+  "findings": 0,
+  "blocking": 0,
+  "corrections": 1,
+  "format_notes": 1,
+  "notes": "review of the change against main: 23 changed lines since 7d85c93. Checked the four changed README passages (the section 3.5 route and Needs line, the scope sentence, the supplier paragraph) clause by clause against GeometryOfNumbersAndQuadraticArithmetic section 6.12 at this head; computed instances F=Q with S empty and S={2}, Q(sqrt 5), Q(i) and infinite S; verified the Calmes et al. locator (Corollary 2.3.16, p. 47, proof p. 48) in the text. Dependency check: 0 problems, no UPWARD or CYCLE. Automatic checks all passed. Suggested.lean unchanged and elaborates with sorry as the only warning. No layer, heading or declaration removed. The fifteen seeded targets lie in untouched, unaffected text and were not re-read. The previous review had no finding; its small correction and format note on untouched text are repeated. The board's plan still lists the closed gap number-ring-witt-signature.",
+  "text": "6a0ce47f7d939a1b"
+ }
+}
