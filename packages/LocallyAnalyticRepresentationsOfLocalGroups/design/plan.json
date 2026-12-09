@@ -7344,12 +7344,6 @@
    "needs": "For spaces of compact type over a finite extension of ℚ_p, the completed tensor product of §0.0's compact-type tensor comparison is functorial in each variable and exact in each variable on strict short exact sequences of spaces of compact type, equivalently completed projective tensor product with a nuclear Fréchet space is exact on strict short exact sequences of nuclear Fréchet spaces."
   },
   {
-   "slug": "kostant-split-reductive",
-   "supplier": "ArithmeticLocallySymmetricSpaces",
-   "section": "ALS.4.5",
-   "needs": "Kostant's theorem H^q(n_P, V_λ) ≅ ⊕_{w∈W^P, ℓ(w)=q} V^M_{w·λ} for an arbitrary split connected reductive group over a field of characteristic zero and a parabolic containing a Borel, not only for base changes of Weil restrictions from number fields."
-  },
-  {
    "slug": "generic-principal-series-finite-coefficients",
    "supplier": "SmoothRepresentationsOfLocalGroups",
    "section": "SR.3.1",
