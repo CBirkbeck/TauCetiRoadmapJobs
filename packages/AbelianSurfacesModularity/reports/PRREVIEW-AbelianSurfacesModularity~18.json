@@ -1,0 +1,27 @@
+{
+ "review": {
+  "status": "accepted",
+  "reviewer": "independent-review-PRREVIEW-AbelianSurfacesModularity~18",
+  "head": "55cb48fac3bdf98887ad906d6f476b9f6dceabe7",
+  "pr": 5059,
+  "folder": "AbelianSurfacesModularity",
+  "date": "2026-12-09",
+  "findings": 0,
+  "blocking": 0,
+  "corrections": 2,
+  "format_notes": 0,
+  "notes": "review of the change against main: 4 changed lines since b1afaa5. Checked: the new citation of ShimuraVarieties 8.24 in the Needs line of 4.8 and in the supplier contracts against 8.24 at this head (g=2, N=3, l=2, degree 720); the seeded target 4.8 with 5 locators in BCGP25 and BCGP21 read at the text; the record (10 layers kept, no id changed); dependency check 0 problems; Suggested.lean elaborates with no message (no declarations); automatic checks all pass; previous review of the same head had no finding. Two small corrections (contract sentence omits the fixed pairing value; untouched text cites extraction line numbers), none blocking.",
+  "text": "8022985e9b1af249",
+  "carried": {
+   "from": "55cb48fac3bdf98887ad906d6f476b9f6dceabe7",
+   "head": "797268ac0ba32d97ebe9e37442eb41a65ac94202",
+   "findings": 1,
+   "lines": 2,
+   "folders": [
+    "AbelianSurfacesModularity"
+   ],
+   "corrections": true,
+   "onto": "89b57a9ade4a380532aa073f4a01855269fcd10c"
+  }
+ }
+}
