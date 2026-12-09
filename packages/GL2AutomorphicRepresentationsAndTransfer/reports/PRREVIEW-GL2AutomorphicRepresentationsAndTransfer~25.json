@@ -1,0 +1,16 @@
+{
+ "review": {
+  "status": "needs_changes",
+  "reviewer": "independent-review-PRREVIEW-GL2AutomorphicRepresentationsAndTransfer~25",
+  "head": "70e094aab616cc2b3f32cc1d354b37cd2f5de5f8",
+  "pr": 4856,
+  "folder": "GL2AutomorphicRepresentationsAndTransfer",
+  "date": "2026-12-09",
+  "findings": 1,
+  "blocking": 1,
+  "corrections": 2,
+  "format_notes": 2,
+  "notes": "review of the change against main: 124 changed lines since 6efc72c. The seven new units were recomputed (adversarial table with values) and hold; the previous review's R01 (R17.3.13 restates the rationality field and GL2 exact descent of AutomorphicFormsOnReductiveGroups 5.7 without citing it) is not repaired and is raised again as P2; C01, C02 not repaired, N01 partly. Six source locators read (wal85, jl70-ubc); bh06 and ip23 not read. Seeded sample: no target in changed text, one affected and checked. Dependency check 0 problems; elaboration exits 0 with sorry warnings only; one automatic check failed (TeX-style braces outside code spans), real, format notes.",
+  "text": "07e2793f31aaff32"
+ }
+}
