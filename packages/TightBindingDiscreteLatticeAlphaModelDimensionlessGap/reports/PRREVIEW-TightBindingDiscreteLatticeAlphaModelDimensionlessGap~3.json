@@ -1,0 +1,16 @@
+{
+ "review": {
+  "status": "accepted",
+  "reviewer": "independent-review-PRREVIEW-TightBindingDiscreteLatticeAlphaModelDimensionlessGap~3",
+  "head": "7fbb1028e9df9bf9144bc57cfb17034ccc2f2396",
+  "pr": 4861,
+  "folder": "TightBindingDiscreteLatticeAlphaModelDimensionlessGap",
+  "date": "2026-12-09",
+  "findings": 0,
+  "blocking": 0,
+  "corrections": 0,
+  "format_notes": 1,
+  "notes": "incremental re-review of 2 changed lines since 9538e90: the changed first bullet of 3.5 (|<u|w>| = |a t| cos theta_d, vanishing real part, defect (C_N(d)^2 - 1)(a t cos theta_d)^2) computed for d = 2..8 at five (t, a) pairs, all hold; previous C01 (description) and C02 (covariance step) repaired; seeded sample falls in the change at 3.5 only, physlib not reopened; title and description read against the head, nothing contradicted; dependency check 0 problems, no UPWARD or CYCLE; Suggested.lean elaborates with 66 sorry warnings and nothing else; no file changed outside the folder; one automatic check set aside as a false positive (a physlib name in a Source line).",
+  "text": "a8248a6c9e7e554c"
+ }
+}
