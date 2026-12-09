@@ -1,0 +1,16 @@
+{
+ "review": {
+  "status": "accepted",
+  "reviewer": "independent-review-PRREVIEW-GeneralEllipticBoundaryProblems~2",
+  "head": "972f774a9efea5ae1c1a14193dd41b0993439ae0",
+  "pr": 4870,
+  "folder": "GeneralEllipticBoundaryProblems",
+  "date": "2026-12-09",
+  "findings": 0,
+  "blocking": 0,
+  "corrections": 0,
+  "format_notes": 2,
+  "notes": "incremental re-review of 111 changed lines since 89524f1. Checked: the previous finding R01 (repaired: the Agranovich-Vishik locators of 6.1 and 6.2 read in the Russian original on Math-Net.Ru, section 4 Conditions I and II, Theorems 4.1 and 5.1, section 6 no. 4; the Wloka-Rowley-Lawruk chapters 9, 10, 11 against the publisher's contents, chapters unread, one question), C01 (theorem removed), N01 and N02 (repaired); the changed passages of 1.1, 5.3 and 6.1 recomputed against the Lean statements they name (adversarial table, 8 rows with values); the seeded sample where it falls in changed passages (3.1, 4.1, 5.3, 6.1; the Agmon-Douglis-Nirenberg sections are paywalled and listed as not verifiable); the pull request's title and description against the head; elaboration of Suggested.lean (20 sorry warnings only); the dependency check (0 problems, no UPWARD or CYCLE); nothing changed outside the folder. One automatic check set aside as a false positive (the section comment above the #check block). Two format notes, none blocking.",
+  "text": "9f42e40ab6148baf"
+ }
+}
