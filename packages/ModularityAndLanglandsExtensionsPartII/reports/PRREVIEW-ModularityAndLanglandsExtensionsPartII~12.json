@@ -1,0 +1,16 @@
+{
+ "review": {
+  "status": "accepted",
+  "reviewer": "independent-review-PRREVIEW-ModularityAndLanglandsExtensionsPartII~12",
+  "head": "0274a6ae727a11b57feeb2df55f3aa9faf0f4129",
+  "pr": 4867,
+  "folder": "ModularityAndLanglandsExtensionsPartII",
+  "date": "2026-12-09",
+  "findings": 0,
+  "blocking": 0,
+  "corrections": 0,
+  "format_notes": 0,
+  "notes": "review of the change against main: 62 changed lines since a0d9a08. Checked: the previous review's R01 (repaired: §11.6 applies §8.18 to the semisimplified point and proves irreducibility from the Steinberg place; flag-merging, unlinked-segment and Jordan-block arguments recomputed), C01 and N01 (repaired); the seeded sample where it falls in the change (§13.8: nt26 Proposition 6.3, th24 Theorem 7.5 and Proposition 7.4) and nt26 Proposition 3.9 for §11.6; supplier sections PotentialAutomorphyInfrastructurePartII §§0.1, 8.16, 8.18, AutomorphicGaloisRepresentationsPartII AG2.5, AutomorphicFormsOnReductiveGroups §4.3, SmoothRepresentationsOfLocalGroups SR.5.2 at this head; automatic checks all passed; depcheck 0 problems; Suggested.lean elaborates with sorry the only warning; record unchanged (no layer or item removed); pull request text agrees with the head. Accepted conditional on the 4 declared gaps the README still uses.",
+  "text": "4cb55a0913e84e22"
+ }
+}
