@@ -1,0 +1,27 @@
+{
+ "review": {
+  "status": "accepted",
+  "reviewer": "independent-review-PRREVIEW-ArithmeticGaloisRepresentations~40",
+  "head": "fd47e42ffdfeefd06531bf8dda4a6b497a14a3ff",
+  "pr": 4811,
+  "folder": "ArithmeticGaloisRepresentations",
+  "date": "2026-12-09",
+  "findings": 0,
+  "blocking": 0,
+  "corrections": 3,
+  "format_notes": 1,
+  "notes": "incremental re-review of 4 changed lines since 27d4498: the new Needs item of §3.2 Characters (RamificationOfCompleteDiscretelyValuedFields §4a.1) checked against §4a.1's local-field bullet and ClassFieldTheory §7.1 (unchanged by this pull request) and recomputed on Q_2(sqrt 2), u = -1, 0 and the unramified case; previous small correction C01 repaired, C02-C04 and N01 (untouched text) carried; title and description checked against this head (quoted part), no contradiction; seeded sample not in the changed passage; automatic checks all passed; depcheck 0 problems; Suggested.lean elaborates with 20 sorry warnings only.",
+  "text": "d2ad8cf087333f06",
+  "carried": {
+   "from": "fd47e42ffdfeefd06531bf8dda4a6b497a14a3ff",
+   "head": "9025d40e2482e0b8a1fc52e1268ed4686d053d3a",
+   "findings": 3,
+   "lines": 28,
+   "folders": [
+    "ArithmeticGaloisRepresentations"
+   ],
+   "corrections": true,
+   "onto": "50343b9b0a1372c4564d79cc3580b9c32c1e4e96"
+  }
+ }
+}
