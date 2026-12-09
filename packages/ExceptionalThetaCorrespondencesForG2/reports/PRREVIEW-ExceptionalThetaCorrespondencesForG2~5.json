@@ -1,0 +1,16 @@
+{
+ "review": {
+  "status": "accepted",
+  "reviewer": "independent-review-PRREVIEW-ExceptionalThetaCorrespondencesForG2~5",
+  "head": "34bb5531cb1502d46705b18cece37aa9a588dbbf",
+  "pr": 4856,
+  "folder": "ExceptionalThetaCorrespondencesForG2",
+  "date": "2026-12-09",
+  "findings": 0,
+  "blocking": 0,
+  "corrections": 1,
+  "format_notes": 3,
+  "notes": "review of the change against main: 8 changed lines since 6efc72c. Checked: the previous finding (D4 groupScheme locator, repaired on main); the replacement of the real-unitarity contract in section 10.7 by AutomorphicFormsOnReductiveGroups section 2.18 (added by this pull request), with C_G = 5 computed for G2 and C3, and the fit with the 10.7 consequence under G2-dual inside Spin7; the Needs and Dependencies lines; the LL section 8.4, p. 25 locator; no seeded-sample target falls in a changed passage; dependency check 0 problems; every automatic check passed; Suggested.lean elaborates with no output; the description needs no change for this folder. One small correction (stale gaps sentence in Layer 10 Dependencies), three format notes.",
+  "text": "6e5add5fc6ffaf11"
+ }
+}
