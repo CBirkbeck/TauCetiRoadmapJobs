@@ -1,0 +1,16 @@
+{
+ "review": {
+  "status": "accepted",
+  "reviewer": "independent-review-PRREVIEW-RefinedMinimaxLowerBounds~2",
+  "head": "200aa58ba87e0a476a603c9a5e0acae4b52c6802",
+  "pr": 3301,
+  "folder": "RefinedMinimaxLowerBounds",
+  "date": "2026-12-09",
+  "findings": 0,
+  "blocking": 0,
+  "corrections": 1,
+  "format_notes": 5,
+  "notes": "incremental re-review of 6 changed lines since 80c321e: the two re-pointed Tau Ceti file names and the import were resolved at the new pins (etvDist_eq_two_mul_iSup_sub in TotalVariation/Basic.lean, categoricalMeasure in Categorical/Basic.lean); the other nine contract files and the Nonparametric and Asymptotic citations were re-resolved; Suggested.lean elaborates with sorry the only warning (8 theorems); automatic checks all passed; dependency check 0 problems, no UPWARD or CYCLE; pull request text agrees with the head. The previous review had no finding; its C01 and N01-N05 are untouched and repeated. Seeded sample lies outside the changed passages; Duchi's notes remain unreadable (for the human reviewers).",
+  "text": "9d180af7aedeafbf"
+ }
+}
