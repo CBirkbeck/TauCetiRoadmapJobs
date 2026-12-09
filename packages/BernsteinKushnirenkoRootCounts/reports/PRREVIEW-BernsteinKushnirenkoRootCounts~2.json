@@ -1,0 +1,16 @@
+{
+ "review": {
+  "status": "accepted",
+  "reviewer": "independent-review-PRREVIEW-BernsteinKushnirenkoRootCounts~2",
+  "head": "25b0d4f4fff01ec7f389525b1a47c8319a2c13b2",
+  "pr": 4860,
+  "folder": "BernsteinKushnirenkoRootCounts",
+  "date": "2026-12-09",
+  "findings": 0,
+  "blocking": 0,
+  "corrections": 4,
+  "format_notes": 5,
+  "notes": "Full review of the repaired head. Earlier findings R01, R02 and corrections checked passage by passage: repaired (the description keeps one old sentence, C03). Seeded sample 1.0, 2.0-2.6, 3.1-3.7 and all headline theorems recomputed on degenerate and small instances; 44 locators read in Mondal arXiv v1 and v5; every Mathlib and Tau Ceti declaration of the supplier contracts found at the pins; 9 cross-roadmap citations resolved; 19 outside-formalisation credits found at their commits. Automatic checks all passed; dependency check 0 problems; Suggested.lean elaborates with 29 sorry warnings and no error; one-tactic probe closes none of the 29 theorems; signatures compared with the README, no binder lost.",
+  "text": "fa6d337f555d2dd4"
+ }
+}
