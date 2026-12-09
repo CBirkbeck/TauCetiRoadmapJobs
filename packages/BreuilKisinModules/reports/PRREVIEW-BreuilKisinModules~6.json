@@ -1,0 +1,16 @@
+{
+ "review": {
+  "status": "accepted",
+  "reviewer": "independent-review-PRREVIEW-BreuilKisinModules~6",
+  "head": "8ee6911d690d1a40748eeba97e147a18451a5d62",
+  "pr": 4880,
+  "folder": "BreuilKisinModules",
+  "date": "2026-12-09",
+  "findings": 0,
+  "blocking": 0,
+  "corrections": 1,
+  "format_notes": 0,
+  "notes": "review of the change against main: 22 changed lines since a7c9b7b. Checked: the removal of gap:breuil-ast-general-K against PadicHodgeTheory §0.6 at this head, clause by clause (ring, g, φ, N_π, S-algebra structure, filtration, B̂⁺_st, union of kernels of N, general base), with computed compatibilities of signs and normalisations for 3.1 and 3.3; 10 source locators of 3.1 and 3.3 (the sampled 3.3 is the only sampled target the change touches) against Liu2008, Liu2018, Liu2010, DuLiu2026, Breuil1998; cross-roadmap citations resolved; record unchanged (7 layers, nothing removed); pull request text agrees with the head; automatic checks all passed; depcheck 0 problems, no UPWARD or CYCLE; Suggested.lean elaborates with no output and declares nothing. One small correction (filtration of Â_st: generated versus p-adic closure). For the humans: the board plan still lists the gap the README no longer declares.",
+  "text": "e1c7bda27f848f13"
+ }
+}
