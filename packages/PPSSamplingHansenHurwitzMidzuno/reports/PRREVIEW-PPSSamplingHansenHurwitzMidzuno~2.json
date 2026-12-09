@@ -1,0 +1,16 @@
+{
+ "review": {
+  "status": "accepted",
+  "reviewer": "independent-review-PRREVIEW-PPSSamplingHansenHurwitzMidzuno~2",
+  "head": "c1f429a677897327f071459c3194f92608f41e92",
+  "pr": 4388,
+  "folder": "PPSSamplingHansenHurwitzMidzuno",
+  "date": "2026-12-09",
+  "findings": 0,
+  "blocking": 0,
+  "corrections": 2,
+  "format_notes": 3,
+  "notes": "incremental re-review of 6 changed lines since f65d07f: the new import TauCeti.Probability.Distributions.Categorical.Basic and the two README sentences about Tau Ceti were checked against the pinned Tau Ceti (categoricalMeasure, its probability-measure instance and integral formula; Uniform/Finite/Inclusion.lean; no unequal-probability content); Suggested.lean elaborates with 13 sorry warnings only; dependency check 0 problems; automatic checks all passed; copied definitions still equal RatioAndRegressionEstimators at its open head; pull request text consistent with the head; previous report had no finding, its C01, C02, N02, N03 carried, N01 repaired. SH7 not readable from a legal place: 0 locators verified, left to the human reviewers.",
+  "text": "861808fa8ccf64ff"
+ }
+}
