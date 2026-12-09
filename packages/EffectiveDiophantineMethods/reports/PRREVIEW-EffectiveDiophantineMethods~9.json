@@ -1,0 +1,16 @@
+{
+ "review": {
+  "status": "accepted",
+  "reviewer": "independent-review-PRREVIEW-EffectiveDiophantineMethods~9",
+  "head": "dbb307908fdee0e395cb3ca43d68b82beb535dea",
+  "pr": 4811,
+  "folder": "EffectiveDiophantineMethods",
+  "date": "2026-12-09",
+  "findings": 0,
+  "blocking": 0,
+  "corrections": 1,
+  "format_notes": 1,
+  "notes": "review of the change against main: 78 changed lines since 7d85c93. Recomputed every value of the new sections 3.30-3.31: discriminants (-2^11, -2^15*3^4), point counts over F_p and F_p^2, #J(F_p) at 3, 5, 7, 11, the orders and group structure of the cuspidal classes (Z/2 x Z/10 over Q by Cantor's algorithm; Z/21 and the relations 13D, 9D, 3D, 19D at 11, 41, 43), and the sextic model fed to 3.23. Read both locators (Morton 1998 Prop. 3 and proof of Thm 4, p. 93; Poonen 1995 proof of Thm 2, p. 6). Resolved the JacobianChallenge D/F and HeightsRationalPointsAndObstructions Layer 1 citations and both consumers' gap contracts (C01: the new consumer line is false). Six findings of the previous review: five repaired, one partly (N01, untouched text). Seeded sample outside the changed text. Gate passed; Suggested.lean elaborates with 12 sorry warnings only; depcheck 0 problems; no change outside the pull request's folders.",
+  "text": "b84675e18f4df600"
+ }
+}
