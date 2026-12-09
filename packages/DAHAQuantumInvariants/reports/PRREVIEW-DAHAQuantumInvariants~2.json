@@ -1,0 +1,16 @@
+{
+ "review": {
+  "status": "needs_changes",
+  "reviewer": "independent-review-PRREVIEW-DAHAQuantumInvariants~2",
+  "head": "4111b9875f222de80ffedff85c81e9e674cf8eb7",
+  "pr": 4845,
+  "folder": "DAHAQuantumInvariants",
+  "date": "2026-12-09",
+  "findings": 5,
+  "blocking": 5,
+  "corrections": 5,
+  "format_notes": 3,
+  "notes": "incremental re-review of 0 changed lines since 4111b98. The folder is unchanged; only the pull request's title and description were rewritten. Checked: each of the five previous findings against the head (none repaired), with the supplier claims re-resolved at the open heads of DoubleAffineHeckeAlgebras and MacdonaldPolynomials and on main for GeometricTopology, and the Mathlib lemma behind R05 re-elaborated in a scratch copy; every claim of the rewritten description against the head (pins, merge base, head hash, open suppliers all correct; two suppliers missing from the prose, one sentence on verified owners contradicted by R01/R03). Automatic checks all passed; dependency check 0 problems, no UPWARD or CYCLE; Suggested.lean elaborates with three sorry warnings only. Source locators not re-read (no passage changed).",
+  "text": "55dd452962aaaf76"
+ }
+}
