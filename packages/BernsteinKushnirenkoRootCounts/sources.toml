@@ -1,0 +1,22 @@
+schema = "tauceti-roadmap-sources/v1"
+roadmap = "BernsteinKushnirenkoRootCounts"
+
+[[source]]
+id = "Mondal"
+authors = "Pinaki Mondal"
+title = "How many zeroes? Counting the number of solutions of systems of polynomials via geometry at infinity (Draft III)"
+year = 2018
+venue = "CMS/CAIMS Books in Mathematics, Volume 2, 2021"
+doi = "10.1007/978-3-030-75174-6"
+arxiv = "1806.05346v5"
+locator_scheme = "theorem"
+locator = "Corollary VII.10"
+url = "https://arxiv.org/abs/1806.05346v5"
+fetched_from = "https://arxiv.org/pdf/1806.05346v5"
+fetched_at = "2026-12-09T06:02:50Z"
+sha256 = "6fed5b20d631b83eca120ecf4f17fb03e14b8d8fce03382cd5aedb04c723332d"
+licence_class = "open-repository"
+status = "certified"
+accessed = "2026-12-09"
+version_note = "arXiv v5"
+cited_for = ["2.3", "2.6"]

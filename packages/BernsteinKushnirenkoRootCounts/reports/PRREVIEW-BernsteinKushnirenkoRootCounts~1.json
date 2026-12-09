@@ -1,0 +1,16 @@
+{
+ "review": {
+  "status": "needs_changes",
+  "reviewer": "independent-review-PRREVIEW-BernsteinKushnirenkoRootCounts~1",
+  "head": "b0fa097a6fb2c77d5ad7bf9bcfbad91997eed717",
+  "pr": 4860,
+  "folder": "BernsteinKushnirenkoRootCounts",
+  "date": "2026-12-09",
+  "findings": 2,
+  "blocking": 2,
+  "corrections": 3,
+  "format_notes": 2,
+  "notes": "Full review. Sample: all twelve seeded targets (1.0-1.3, 2.0-2.7) read against Mondal arXiv:1806.05346 v1 and v5 at their locators (31 locators); every Check recomputed exactly (mixed volumes n = 0..3, polarization at n = 3, Minkowski at (2,3), root counts of the bilinear, Laurent, dense and Example 3.26 systems). 11 pinned declarations opened; 6 cross-roadmap citations resolved. Automatic checks all passed; dependency check 0 problems; Suggested.lean elaborates with sorry the only warning; #check of all 28 declarations agrees with the README; one-tactic probe closes none of the 14 theorems. Findings: R01 (P1) the routes of Layer 2 use results no layer, supplier or pinned declaration provides; R02 (P2) a factor n! slip in the route of 1.3. Bernstein 1975 and Kushnirenko 1976 not read (attribution only).",
+  "text": "b1cb17171ce88aea"
+ }
+}
