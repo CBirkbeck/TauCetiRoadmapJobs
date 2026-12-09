@@ -1,0 +1,27 @@
+{
+ "review": {
+  "status": "accepted",
+  "reviewer": "independent-review-PRREVIEW-RankZeroOneBSDPartII~8",
+  "head": "ac43bb3c9329ed9747e92b44973dcdccdeacc3b4",
+  "pr": 4811,
+  "folder": "RankZeroOneBSDPartII",
+  "date": "2026-12-09",
+  "findings": 0,
+  "blocking": 0,
+  "corrections": 1,
+  "format_notes": 1,
+  "notes": "review of the change against main: 10 changed lines since 7d85c93. Checked: the four changed Needs lines (0.1, 4.1, 4.2, 5.2) and the EllipticCurves contract sentence against EllipticCurves Layers 2, 4, 5 at this head; recomputed the nineteen-a3 discriminant, point count and 3/8 density, the supersingular valuations at p=3 and the squareclass dictionary at 3; 7 source locators in CGLS and BKLOS; merge-base record (0 layers or declarations removed); dependency check 0 problems; automatic checks all passed; Suggested.lean elaborates with no output. Previous small correction C01 not repaired, repeated; one format note on untouched text.",
+  "text": "02e33a33d8e99894",
+  "carried": {
+   "from": "ac43bb3c9329ed9747e92b44973dcdccdeacc3b4",
+   "head": "ededd6d98eeef94d48b6a3a47b5c5a621cd5e403",
+   "findings": 1,
+   "lines": 2,
+   "folders": [
+    "RankZeroOneBSDPartII"
+   ],
+   "corrections": true,
+   "onto": "3398ce76bacf07c21aff787ae35eaca1705df6a1"
+  }
+ }
+}
