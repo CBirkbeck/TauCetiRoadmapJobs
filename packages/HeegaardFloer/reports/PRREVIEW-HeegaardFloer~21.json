@@ -1,0 +1,16 @@
+{
+ "review": {
+  "status": "accepted",
+  "reviewer": "independent-review-PRREVIEW-HeegaardFloer~21",
+  "head": "22651bd1008225a493a6727e043adc187efba999",
+  "pr": 4352,
+  "folder": "HeegaardFloer",
+  "date": "2026-12-09",
+  "findings": 0,
+  "blocking": 0,
+  "corrections": 0,
+  "format_notes": 0,
+  "notes": "incremental re-review of 74 changed lines since 2279c5e: all in the generated PROGRESS.md and STATUS.md, identical to main at the merge base 29845f9 (merge of main); README.md and Suggested.lean unchanged since 2279c5e; folder diff against main is still the five renamed README lines, 9 layers kept. Previous report had no finding. Seeded sample: no target falls in a changed passage. Three computed rows for statements the new progress text cites. Automatic checks: the dropped-names scan set aside as a false positive (HamiltonianSystems named as consumer); Suggested.lean elaborates at the new pins with six sorry warnings only; dependency check 0 problems; no change outside the pull request's roadmap folders; title and description agree with the head.",
+  "text": "3d6dc70ee1a5ede4"
+ }
+}
