@@ -1,0 +1,16 @@
+{
+ "review": {
+  "status": "accepted",
+  "reviewer": "independent-review-PRREVIEW-SmallRamificationAndAbelianVarietyBaseCasesPartII~5",
+  "head": "8ee6911d690d1a40748eeba97e147a18451a5d62",
+  "pr": 4880,
+  "folder": "SmallRamificationAndAbelianVarietyBaseCasesPartII",
+  "date": "2026-12-09",
+  "findings": 0,
+  "blocking": 0,
+  "corrections": 0,
+  "format_notes": 0,
+  "notes": "review of the change against main: 8 changed lines since a7c9b7b; the three passages replacing gap:witt-proper-smooth-comparison by PadicHodgeTheory §8.1 checked clause by clause against §8.1 at this head (perfect-residue base, proper smooth W(k)-scheme through its p-adic completion, k=F̄_p included, compatibility with de Rham and Hodge–Tate comparisons); §3.5 descent input present; seeded target 0.2 verified against Fontaine93 §2.1, printed pp. 4–5; previous review had no finding; automatic checks all passed; dependency check 0 problems; elaboration two sorry warnings only; no layer, heading or declaration removed; pull request text agrees with the head (four gap slugs removed); for the humans: the design plan still lists the gap, and the acceptance rests on §8.1 as rewritten in the same pull request",
+  "text": "e1c7bda27f848f13"
+ }
+}
