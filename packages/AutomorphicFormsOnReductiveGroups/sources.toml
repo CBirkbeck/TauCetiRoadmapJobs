@@ -52,3 +52,183 @@ status = "certified"
 accessed = "2026-11-24"
 version_note = "arXiv v1"
 cited_for = ["6.8a"]
+
+[[source]]
+id = "jiang-sun-zhu-bessel"
+authors = "Dihua Jiang, Binyong Sun, Chen-Bo Zhu"
+title = "Uniqueness of Bessel models: the archimedean case"
+year = 2009
+venue = "Geom. Funct. Anal. 20 (2010), 690-709"
+arxiv = "0908.1728v2"
+locator_scheme = "theorem"
+locator = "§3.2 and Proposition 3.1, p.6"
+url = "https://arxiv.org/abs/0908.1728v2"
+fetched_from = "https://arxiv.org/pdf/0908.1728v2"
+fetched_at = "2026-12-09T04:48:38Z"
+sha256 = "4eb27d5be576b980cf6fd49bc59df7c0a961f465f26299b314e608fa97d1c36b"
+licence_class = "open-repository"
+status = "certified"
+accessed = "2026-12-09"
+version_note = "arXiv v2"
+cited_for = ["2.11"]
+
+[[source]]
+id = "blggt-change-of-weight"
+authors = "Thomas Barnet-Lamb, Toby Gee, David Geraghty, Richard Taylor"
+title = "Potential automorphy and change of weight"
+year = 2010
+arxiv = "1010.2561v4"
+locator_scheme = "theorem"
+locator = "Lemma 2.2.3, p.36"
+url = "https://arxiv.org/abs/1010.2561v4"
+fetched_from = "https://arxiv.org/pdf/1010.2561v4"
+fetched_at = "2026-12-09T04:48:47Z"
+sha256 = "c953df6229ba8d8b4ae25b1a00cf11592864c74692859d324ff10d3eef645d24"
+licence_class = "open-repository"
+status = "certified"
+accessed = "2026-12-09"
+version_note = "arXiv v4"
+cited_for = ["2.26"]
+
+[[source]]
+id = "salamanca-riba-vogan-classification"
+authors = "Susana A. Salamanca-Riba, David A. Vogan"
+title = "On the classification of unitary representations of reductive Lie groups"
+year = 1998
+venue = "Ann. of Math. (2) 148 (1998), no. 3, 1067-1133"
+arxiv = "math/9811189v1"
+locator_scheme = "theorem"
+locator = "Lemma 8.2 and Theorem 8.5, p.1128"
+url = "https://arxiv.org/abs/math/9811189v1"
+fetched_from = "https://arxiv.org/pdf/math/9811189v1"
+fetched_at = "2026-12-09T04:48:52Z"
+sha256 = "d9ff088b010d9a104ee81ea414ac13d24347e7bb65bf6a8fc01a146944e7b749"
+licence_class = "open-repository"
+status = "certified"
+accessed = "2026-12-09"
+version_note = "arXiv v1"
+cited_for = ["2.21"]
+
+[[source]]
+id = "huang-dirac-elliptic-endoscopy"
+authors = "Jing-Song Huang"
+title = "Dirac cohomology, elliptic representations and endoscopy"
+year = 2015
+arxiv = "1511.07618v1"
+locator_scheme = "theorem"
+locator = "Theorem 9.8, p.24"
+url = "https://arxiv.org/abs/1511.07618v1"
+fetched_from = "https://arxiv.org/pdf/1511.07618v1"
+fetched_at = "2026-12-09T04:48:58Z"
+sha256 = "20191ded786dd7135b8675290a59e777fb38f1cd99dc27f8ff75e189b965a342"
+licence_class = "open-repository"
+status = "certified"
+accessed = "2026-12-09"
+version_note = "arXiv v1"
+cited_for = ["2.18"]
+
+[[source]]
+id = "nelson-venkatesh-orbit-method"
+authors = "Paul D. Nelson, Akshay Venkatesh"
+title = "The orbit method and analysis of automorphic forms"
+year = 2018
+venue = "Acta Math. 226 (2021), no. 1, 1-209"
+doi = "10.4310/ACTA.2021.v226.n1.a1"
+arxiv = "1805.07750v3"
+locator_scheme = "section"
+locator = "§11.4.2, Lemma, p.61"
+url = "https://arxiv.org/abs/1805.07750v3"
+fetched_from = "https://arxiv.org/pdf/1805.07750v3"
+fetched_at = "2026-12-09T04:49:05Z"
+sha256 = "9bce49cb7d3f6f2f6994c7af0ecbf3f12c3e4f79599091543d331824f522c03e"
+licence_class = "open-repository"
+status = "certified"
+accessed = "2026-12-09"
+version_note = "arXiv v3"
+cited_for = ["2.21"]
+
+[[source]]
+id = "chenevier-taibi-discrete-series"
+authors = "Gaëtan Chenevier, Olivier Taïbi"
+title = "Discrete series multiplicities for classical groups over Z and level 1 algebraic cusp forms"
+year = 2019
+venue = "Publ. Math. IHÉS 131 (2020), 261-323"
+arxiv = "1907.08783v1"
+locator_scheme = "section"
+locator = "§5.2 and footnote 15 (HAL hal-02265675v1)"
+url = "https://hal.science/hal-02265675v1"
+fetched_from = "https://hal.science/hal-02265675/document"
+fetched_at = "2026-12-09T04:49:16Z"
+sha256 = "1d65fd3946d950e340b4a99f18fbbef4a76a4a085bc56e2ba84664e09a9e76c0"
+licence_class = "open-repository"
+status = "certified"
+accessed = "2026-12-09"
+version_note = "HAL hal-02265675v1 for §5.2 and footnote 15; arXiv v1 for §2.1"
+cited_for = ["6.9"]
+
+[[source]]
+id = "gan-savin-llc-g2"
+authors = "Wee Teck Gan, Gordan Savin"
+title = "The Local Langlands Conjecture for $G_2$"
+year = 2022
+arxiv = "2209.07346v2"
+locator_scheme = "theorem"
+locator = "Proposition 5.1, p.19; Lemma 8.3, pp.24–25; Lemma 10.8, p.30; Lemma 12.4, p.36"
+url = "https://arxiv.org/abs/2209.07346v2"
+fetched_from = "https://arxiv.org/pdf/2209.07346v2"
+fetched_at = "2026-12-09T04:49:28Z"
+sha256 = "025a257e0450ce545d608208f9757c26b3f51630e8794a5c5834a796696decb7"
+licence_class = "open-repository"
+status = "certified"
+accessed = "2026-12-09"
+version_note = "arXiv v2"
+cited_for = ["2.18", "2.21"]
+
+[[source]]
+id = "bplzz-isolation"
+authors = "Raphaël Beuzart-Plessis, Yifeng Liu, Wei Zhang, Xinwen Zhu"
+title = "Isolation of cuspidal spectrum, with application to the Gan--Gross--Prasad conjecture"
+year = 2019
+arxiv = "1912.07169v3"
+locator_scheme = "theorem"
+locator = "Lemma 2.22, p.16; Lemma 2.25, p.20"
+url = "https://arxiv.org/abs/1912.07169v3"
+fetched_from = "https://arxiv.org/pdf/1912.07169v3"
+fetched_at = "2026-12-09T04:49:34Z"
+sha256 = "f2834146d4fee02b38c4849ee9a7ef76a3dbc1131e7eef799e6f95b0f0d0ac13"
+licence_class = "open-repository"
+status = "certified"
+accessed = "2026-12-09"
+version_note = "arXiv v3"
+cited_for = ["2.12", "2.13"]
+
+[[source]]
+id = "langlands-classification"
+authors = "Robert P. Langlands"
+title = "On the classification of irreducible representations of real algebraic groups"
+year = 1973
+locator_scheme = "theorem"
+locator = "Lemmas 3.11–3.12, p.42; Lemmas 3.13–3.14, pp.44–45; Lemma 4.2, p.50"
+url = "https://publications.ias.edu/sites/default/files/classification-algebraic-groups_rpl_7.pdf"
+fetched_from = "https://publications.ias.edu/sites/default/files/classification-algebraic-groups_rpl_7.pdf"
+fetched_at = "2026-12-09T04:49:37Z"
+sha256 = "a7bf2317ec7f3746f479d1b0761648dc6b41199c524e160fbd219f1620b72fab"
+licence_class = "institutional"
+status = "certified"
+accessed = "2026-12-09"
+cited_for = ["2.4", "2.17"]
+
+[[source]]
+id = "kostant-whittaker-vectors"
+authors = "Bertram Kostant"
+title = "On Whittaker vectors and representation theory"
+year = 1978
+venue = "Inventiones Mathematicae 48"
+doi = "10.1007/BF01390249"
+locator_scheme = "theorem"
+locator = "Theorem 6.7.2"
+url = "https://doi.org/10.1007/BF01390249"
+licence_class = "none"
+status = "uncertified"
+version_note = "paywalled; cited by its locator without the text"
+cited_for = ["2.21"]
