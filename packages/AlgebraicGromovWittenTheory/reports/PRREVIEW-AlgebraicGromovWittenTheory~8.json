@@ -1,0 +1,16 @@
+{
+ "review": {
+  "status": "accepted",
+  "reviewer": "independent-review-PRREVIEW-AlgebraicGromovWittenTheory~8",
+  "head": "bd1ac424e4759debb12ab058d07f043c8db9383e",
+  "pr": 1998,
+  "folder": "AlgebraicGromovWittenTheory",
+  "date": "2026-12-09",
+  "findings": 0,
+  "blocking": 0,
+  "corrections": 1,
+  "format_notes": 0,
+  "notes": "incremental re-review of 53 changed lines since 5aa032e. The previous review had no finding; its four small corrections and three format notes are all repaired. Checked: the new hypotheses of the dilaton and divisor equations (6.2, 6.3) and the two new Checks of 6.3 recomputed (-1/24 on an elliptic curve, 1/12 on P^1); the restated numerical descent of 0.2 against VirtualFundamentalClass 2.5; the new locators of 4.5 (Behrend 1997) and 8.1 (Fulton-Pandharipande section 10, (65)-(66)) and Kontsevich-Manin 1998 eq. (9), (12), Lemma 1.5.3 read in the texts; the new supplier citations (StableReduction 9.2, SchemeAndStackFoundations 1.18-1.20, 4.1, 4.14-4.15, VirtualFundamentalClassPartII 9.1) resolved on main. Sampled targets falling in the change: 6.2 (and 0.1/5.3, 8.3 through the passages they cite). One small correction: the gloss on the 8.1 source line misdescribes which parameters the source sets to zero. Automatic checks all passed; dependency check 0 problems, no UPWARD or CYCLE; Suggested.lean elaborates with no output and has no declaration; nothing changed outside the folder; pull-request text agrees with the head.",
+  "text": "09a4b19fe104af13"
+ }
+}
