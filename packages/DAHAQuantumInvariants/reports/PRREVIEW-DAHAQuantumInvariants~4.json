@@ -1,0 +1,16 @@
+{
+ "review": {
+  "status": "needs_changes",
+  "reviewer": "independent-review-PRREVIEW-DAHAQuantumInvariants~4",
+  "head": "cc8967016ceed69f89afa80fadbb554916957f0d",
+  "pr": 4845,
+  "folder": "DAHAQuantumInvariants",
+  "date": "2026-12-09",
+  "findings": 3,
+  "blocking": 3,
+  "corrections": 1,
+  "format_notes": 3,
+  "notes": "Full review. All five findings of the previous review are repaired. Seeded sample (1.1, 1.2, 2.1, 2.2, 2.3, 3.1, 3.2) checked against 14 fetched sources, about 60 locators. Adversarial pass computed in exact arithmetic: the tableau sum of headline 4 is zero for n>=2 with standard tableaux and fails the unknot test with the reversed labelling (R01, P1); headline 3 attaches t=-q^2 to the sign module (R02, P2); the cabling projection is attributed to a supplier that does not state it and TypeAHeckeAlgebras is uncited (R03, P2). The cabling exponents A, B and the closed RT torus formula recompute correctly (trefoil N=2 gives Q+Q^3-Q^4). Automatic checks all passed; dependency check 0 problems; Suggested.lean elaborates with two sorry warnings only; one-tactic probe closes neither theorem; no headline statable at the pins and the docstring names all four. One small correction (principal evaluation is DoubleAffineHeckeAlgebras 3.2, not MacdonaldPolynomials), three format notes, two source issues, one point for the human reviewers.",
+  "text": "2a10c3a126abe601"
+ }
+}
