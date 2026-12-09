@@ -232,3 +232,18 @@ licence_class = "none"
 status = "uncertified"
 version_note = "paywalled; cited by its locator without the text"
 cited_for = ["2.21"]
+
+[[source]]
+id = "vogan-gk-dimension"
+authors = "David A. Vogan"
+title = "Gelfand-Kirillov dimension for Harish-Chandra modules"
+year = 1978
+venue = "Inventiones mathematicae 48"
+doi = "10.1007/BF01390063"
+locator_scheme = "theorem"
+locator = "Theorem 6.2"
+url = "https://doi.org/10.1007/BF01390063"
+licence_class = "none"
+status = "uncertified"
+version_note = "paywalled; cited by its locator without the text"
+cited_for = ["2.21"]

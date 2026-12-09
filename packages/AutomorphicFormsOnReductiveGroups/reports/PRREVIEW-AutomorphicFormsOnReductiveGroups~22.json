@@ -1,0 +1,27 @@
+{
+ "review": {
+  "status": "accepted",
+  "reviewer": "independent-review-PRREVIEW-AutomorphicFormsOnReductiveGroups~22",
+  "head": "70e094aab616cc2b3f32cc1d354b37cd2f5de5f8",
+  "pr": 4856,
+  "folder": "AutomorphicFormsOnReductiveGroups",
+  "date": "2026-12-09",
+  "findings": 0,
+  "blocking": 0,
+  "corrections": 5,
+  "format_notes": 1,
+  "notes": "review of the change against main: 210 changed lines since 6efc72c. Checked all 13 new units (2.10-2.14, 2.17, 2.18, 2.21, 2.23, 2.24, 2.26, 4.7, 6.9), the supplier contracts, three dependency paragraphs and the references; the previous round's finding on 2.18 is repaired and the new routes of 2.18 and 2.21 were recomputed step by step. 14 locators verified in 9 sources; seeded sample targets 2.26 and 4.7 fall in changed text and were checked, the other 13 lie in untouched unaffected text. Tau Ceti CompletedProjectiveTensorProduct declarations opened at the pin; cross-roadmap citations resolved on main; dependency check 0 problems; Suggested.lean elaborates with sorry as the only warning (unchanged since the merge base); automatic checks all passed. Five small corrections (2.21 isolation stated for two groups though its argument is uniform; an unsourced step in 2.21; 6.9 cites LieGroups Layer 6 for highest weights it does not state; description out of date; no stated order with the open revision 3027) and one format note, none blocking.",
+  "text": "5701d8b46150ae9d",
+  "carried": {
+   "from": "70e094aab616cc2b3f32cc1d354b37cd2f5de5f8",
+   "head": "c94c95139dd836486e257bb6e7c11d948b2627ea",
+   "findings": 5,
+   "lines": 13,
+   "folders": [
+    "AutomorphicFormsOnReductiveGroups"
+   ],
+   "corrections": true,
+   "onto": "7dcd5da902e0422d0902fded372083bdabfd200a"
+  }
+ }
+}
