@@ -1,0 +1,27 @@
+{
+ "review": {
+  "status": "accepted",
+  "reviewer": "independent-review-PRREVIEW-ClassFieldTheory~75",
+  "head": "efa4dcac9b7996bf4a573256553de17f9e4b4714",
+  "pr": 4811,
+  "folder": "ClassFieldTheory",
+  "date": "2026-12-09",
+  "findings": 0,
+  "blocking": 0,
+  "corrections": 6,
+  "format_notes": 2,
+  "notes": "review of the change against main: 161 changed lines since 7d85c93. Recomputed the statements, routes and Checks of the added sections 11.2, 13.2, 13.3 (the seeded sample where it falls in the change); adversarial table with computed values; opened 27 cited library declarations at the pins; resolved the NumberFieldArithmetic and GlobalNumberFields citations and the three consumers' citations; read AGHMP Prop. 9.5.2 and Lemmas 9.5.3-9.5.4 in arXiv v3 and three Milne CFT locators; automatic checks all passed; depcheck 0 problems; Suggested.lean (unchanged) elaborates with only sorry warnings. The folder is unchanged since the previous review (no findings); its five small corrections and two format notes are unrepaired and repeated, one small correction added. Printed Annals pages of the AGHMP locator not verifiable; one licence fact for the human reviewers.",
+  "text": "108fc0388365c1da",
+  "carried": {
+   "from": "efa4dcac9b7996bf4a573256553de17f9e4b4714",
+   "head": "d7ecea2d57f2adee23bbbf5e1422e4ab5b869c24",
+   "findings": 6,
+   "lines": 80,
+   "folders": [
+    "ClassFieldTheory"
+   ],
+   "corrections": true,
+   "onto": "0bfb310ef8868315d6ecc159d501efabe3ba5dbb"
+  }
+ }
+}
