@@ -1,0 +1,16 @@
+{
+ "review": {
+  "status": "accepted",
+  "reviewer": "independent-review-PRREVIEW-FreeGroupsAndLimitGroups~17",
+  "head": "62ac341fbeb38b11385e736456f7c46f18e034c2",
+  "pr": 2221,
+  "folder": "FreeGroupsAndLimitGroups",
+  "date": "2026-12-09",
+  "findings": 0,
+  "blocking": 0,
+  "corrections": 0,
+  "format_notes": 0,
+  "notes": "incremental re-review of 16 changed lines since 99d8c59. Checked: R01 repaired (the §11.4b forward clause again has V-dependent words, identical to main and to IFT Theorem 8(2), read at its locator; recomputed on S=[y,x]); C01-C03 repaired in the description (verified against #2205's head: Suggested.lean differs only in rank_coprod, one README conflict in the overview); N01 repaired (seven Dependencies paragraphs). The seeded sample does not fall in the changed passages. Automatic checks all passed; dependency check 0 problems; elaboration gives 13 sorry warnings only; no change outside the folder. Not verified: the eight tree-wide revisions' heads.",
+  "text": "744c9089a8da8623"
+ }
+}
