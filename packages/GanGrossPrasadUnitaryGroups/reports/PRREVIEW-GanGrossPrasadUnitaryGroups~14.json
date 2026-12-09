@@ -1,0 +1,16 @@
+{
+ "review": {
+  "status": "accepted",
+  "reviewer": "independent-review-PRREVIEW-GanGrossPrasadUnitaryGroups~14",
+  "head": "dcd4f41490d042459a8c7b2a672058f6a0c7e305",
+  "pr": 4856,
+  "folder": "GanGrossPrasadUnitaryGroups",
+  "date": "2026-12-09",
+  "findings": 0,
+  "blocking": 0,
+  "corrections": 1,
+  "format_notes": 1,
+  "notes": "review of the change against main: 114 changed lines since 6efc72c. Checked the repairs of the previous review (R01 repaired: the germ-Whittaker equality is now a target inside section 3.11a with route and Needs; C01-C03 repaired; N01 repaired in changed lines), 6 source locators read at their printed pages (bp-arch Prop. 4.8.1, Lemma 6.5.1, (6.5.1), Cor. 7.6.1; bp-unitary-tempered Lemme 12.0.5, Prop. 15.2.1), 5 cross-roadmap citations resolved, the adversarial table with computed values (GL1, GL2 Steinberg, principal series, trivial representation, regular orbits of gl2 against sl2), the description against the head. Of the seeded sample only 3.3a is affected by the change. Automatic checks all passed; Suggested.lean elaborates (no declaration); depcheck 0 problems. One small correction and one format note, both in untouched text; one question for the author (residual characteristic 2 in the Rodier route).",
+  "text": "e480b7f059d0d7fa"
+ }
+}
