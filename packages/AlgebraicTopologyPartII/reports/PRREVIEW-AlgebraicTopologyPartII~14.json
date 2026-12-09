@@ -1,0 +1,27 @@
+{
+ "review": {
+  "status": "accepted",
+  "reviewer": "independent-review-PRREVIEW-AlgebraicTopologyPartII~14",
+  "head": "27d4498567c243c1d54fea89698119b5b2a66f2f",
+  "pr": 4811,
+  "folder": "AlgebraicTopologyPartII",
+  "date": "2026-12-09",
+  "findings": 0,
+  "blocking": 0,
+  "corrections": 1,
+  "format_notes": 1,
+  "notes": "review of the change against main: 2 changed lines since 7d85c93. The changed supplier-contract sentence (gap on configuration carriers replaced by a citation of InverseGaloisAndArithmeticFundamentalGroups §IG.5.9) was checked clause by clause against §IG.5.9 at this head, with computed instances (empty space, one-point space, indiscrete two-point space, zero ring, (0,2) over Z, X^2+X over F_2, the left-action composition for S_3), together with the untouched contract paragraphs and Checks that rest on it. Folder identical to the head the previous review read (no finding then; its small correction C01 carried). Seeded sample lies outside the changed and affected passages. Automatic checks all passed; dependency check 0 problems; Suggested.lean elaborates with 14 sorry warnings only; 16 layers kept. One small correction (ownership bullet names only §IG.5.1) and one format note on untouched text (extraction line numbers in locators).",
+  "text": "326da53f871523f2",
+  "carried": {
+   "from": "27d4498567c243c1d54fea89698119b5b2a66f2f",
+   "head": "47749c013250a4530faa82f28789ae11b0f51472",
+   "findings": 1,
+   "lines": 2,
+   "folders": [
+    "AlgebraicTopologyPartII"
+   ],
+   "corrections": true,
+   "onto": "757c85164ebd39225e81675b9b52d84a0fe9a0e3"
+  }
+ }
+}
