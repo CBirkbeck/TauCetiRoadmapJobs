@@ -1,0 +1,25 @@
+{
+ "review": {
+  "status": "needs_changes",
+  "reviewer": "independent-review-PRREVIEW-EllipticCurves~10",
+  "head": "dbb307908fdee0e395cb3ca43d68b82beb535dea",
+  "pr": 4811,
+  "folder": "EllipticCurves",
+  "date": "2026-12-09",
+  "findings": 1,
+  "blocking": 1,
+  "corrections": 3,
+  "format_notes": 4,
+  "notes": "review of the change against main: 199 changed lines since 7d85c93. The five new units in Layers 2-5 were recomputed instance by instance (10-row adversarial table); BKO21 Lemma 5.1 and the proof of Lemma 5.2 were read at printed pp. 956-957; the consumer citations in AnticyclotomicLocalUnits and RankZeroOneBSDPartII were resolved at this head; ModularCurvesPartII section 12.1 on main was compared and states the same mass identity (R01, P2); merges with the open #4396, #4628 and #4629 were tested (C03); the seeded sample lies in untouched text; automatic checks all passed; the dependency check reports 0 problems; Suggested.lean is unchanged and elaborates with four sorry warnings only.",
+  "text": "b84675e18f4df600",
+  "deferred": [
+   {
+    "id": "D01",
+    "severity": "P2",
+    "title": "The Layer 3 unit restates the Eichler–Deuring mass identity and the j = 0, 1728 criteria, which ModularCurvesPartII §12.1 on `main` already owns",
+    "where": "ModularCurvesPartII §12.1 and AnticyclotomicLocalUnits §5.4 cite EllipticCurves Layer 3",
+    "raised": "PRREVIEW-EllipticCurves~10"
+   }
+  ]
+ }
+}
