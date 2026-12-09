@@ -1,0 +1,16 @@
+{
+ "review": {
+  "status": "accepted",
+  "reviewer": "independent-review-PRREVIEW-Orbifolds~9",
+  "head": "22651bd1008225a493a6727e043adc187efba999",
+  "pr": 4352,
+  "folder": "Orbifolds",
+  "date": "2026-12-09",
+  "findings": 0,
+  "blocking": 0,
+  "corrections": 0,
+  "format_notes": 0,
+  "notes": "incremental re-review of 0 changed lines since 2279c5e. Checked: the folder is identical to 2279c5e (the head merges main); the pull request's title and description against the head and the folder's 2-line change against the merge base (no sentence contradicted, no change unstated; completed roadmaps untouched; Suggested.lean changes are comments only); the citation of HamiltonianReduction R3.0 resolved at this head with the S^1-on-C momentum map computed; no change outside the pull request's own folders; automatic checks all passed; dependency check 0 problems; Suggested.lean elaborates with sorry the only warning. No seeded-sample target lies in a changed passage. Previous report had no remarks to carry. One terminology question left for the human reviewers.",
+  "text": "3d6dc70ee1a5ede4"
+ }
+}
