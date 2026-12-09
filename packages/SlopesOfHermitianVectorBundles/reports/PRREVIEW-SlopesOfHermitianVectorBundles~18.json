@@ -1,0 +1,27 @@
+{
+ "review": {
+  "status": "accepted",
+  "reviewer": "independent-review-PRREVIEW-SlopesOfHermitianVectorBundles~18",
+  "head": "97f490e1ac13c3806b1564e42e17286329993653",
+  "pr": 4811,
+  "folder": "RiemannHypothesisForDirichletLFunctions/SlopesOfHermitianVectorBundles",
+  "date": "2026-12-09",
+  "findings": 0,
+  "blocking": 0,
+  "corrections": 2,
+  "format_notes": 0,
+  "notes": "review of the change against main: 4 changed lines since 7d85c93. The two rewritten sentences (overview, Downstream consumers) checked against sections 1.3, 2.1, 2.2, 2.4 (a), 3.5, 4.5 (b2), against Bost1996 Prop. A.4, Bost2001 (4.6), Gaudron2008 Thm 7.1, and against FaltingsFinitenessAndIsogenyTheoremsPartII at this head; adversarial table with computed values. C01: the two sentences still say the consumer requests the symmetric-power bound from ArakelovGeometryAndAbelianHeights through a gap, while at this head it takes 4.5 (b2) and declares no such gap. C02: the conflict with #3027 in the same paragraphs is not named in the description. Previous C01 partly repaired, C02 not. The seeded sample does not fall in the changed or affected passages. Automatic checks all passed; depcheck 48 roadmaps, 182 edges, 0 problems; Suggested.lean elaborates with no output. One licence fact for the human reviewers.",
+  "text": "4efc397928eed166",
+  "carried": {
+   "from": "97f490e1ac13c3806b1564e42e17286329993653",
+   "head": "953bb295c214ba80876766f0b60217fa64553c30",
+   "findings": 2,
+   "lines": 4,
+   "folders": [
+    "RiemannHypothesisForDirichletLFunctions/SlopesOfHermitianVectorBundles"
+   ],
+   "corrections": true,
+   "onto": "ededd6d98eeef94d48b6a3a47b5c5a621cd5e403"
+  }
+ }
+}
