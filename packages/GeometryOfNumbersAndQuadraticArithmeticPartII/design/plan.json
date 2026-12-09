@@ -1864,12 +1864,6 @@
       "needs": "for a homomorphism f:R→B of discrete rings, invertible coefficient bimodules M,N with involution, an involution-compatible f⊗f-linear map α:M→N, a multiplicative subset S⊂R, and m∈ℤ∪{±∞}, for every involution-stable subgroup c⊂K₀(R) the square with the saturated control c̄ and its image controls from CDHHLMNNS-II-v5 §4.5 is Poincaré–Verdier if B⊗_R M→N is an isomorphism, S is compatible with M, R/s→B/f(s) is an equivalence in D(R) for every s∈S (cofibers of right multiplication), (R,S) and (B,f(S)) satisfy the left Ore condition, and the boundary Ĥ^(−m)(C₂;N[f(S)⁻¹])→Ĥ^(−m+1)(C₂;M) vanishes (vacuous for m=±∞), as in CDHHLMNNS-II-v5 Proposition 4.5.5, pp.108–110, lines 5253–5274."
     },
     {
-      "slug": "quadratic-extension-witt-exactness",
-      "supplier": "QuadraticFormInvariants",
-      "section": "Layer 9",
-      "needs": "for a field F with char F≠2 and a nonsquare a∈F×, restriction to E=F(√a), transfer for a nonzero F-linear functional s:E→F with s(1)=0, and multiplication by ⟨1,−a⟩ form an exact cyclic sequence, identifying the restriction kernel with that principal ideal and its cokernel with that element's annihilator."
-    },
-    {
       "slug": "henselian-pair-completion-regular",
       "supplier": "SchemeAndStackFoundations",
       "section": "0.21",
