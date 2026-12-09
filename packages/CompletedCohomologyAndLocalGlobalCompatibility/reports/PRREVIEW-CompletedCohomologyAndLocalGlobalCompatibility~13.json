@@ -1,0 +1,16 @@
+{
+ "review": {
+  "status": "needs_changes",
+  "reviewer": "independent-review-PRREVIEW-CompletedCohomologyAndLocalGlobalCompatibility~13",
+  "head": "bc160634f3006c47a3d6f38ea9e678773fee410f",
+  "pr": 4867,
+  "folder": "CompletedCohomologyAndLocalGlobalCompatibility",
+  "date": "2026-12-09",
+  "findings": 1,
+  "blocking": 1,
+  "corrections": 2,
+  "format_notes": 2,
+  "notes": "review of the change against main: 70 changed lines since a0d9a08; checked the new sections 5.9-5.12, the Layer 5 dependencies and downstream-consumer sentences and the NAK14 reference against EP (Proposition 3.1, proof of Theorem 5.3), CEGGPS (section 1.8, Theorem 3.7, Lemmas 4.17-4.18), BHS (Notations, Definition 2.4, Theoreme 2.6) and NAK14 (Definition 2.8, Lemma 4.2, arXiv v4); seeded targets 5.10 and 5.11 and the affected 5.2a; supplier and consumer citations resolved on main and at this head; dependency check 0 problems; gate shows TeX-style syntax only in untouched lines; Suggested.lean unchanged and elaborates cleanly. One P2: 5.11 extends BHS Theoreme 2.6 to p = 2, which BHS exclude (p > 2 fixed in their Notations).",
+  "text": "032ed3b05bc54fd2"
+ }
+}
