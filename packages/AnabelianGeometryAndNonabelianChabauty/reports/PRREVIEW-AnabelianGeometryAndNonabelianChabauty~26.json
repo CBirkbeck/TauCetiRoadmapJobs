@@ -1,0 +1,27 @@
+{
+ "review": {
+  "status": "accepted",
+  "reviewer": "independent-review-PRREVIEW-AnabelianGeometryAndNonabelianChabauty~26",
+  "head": "27d4498567c243c1d54fea89698119b5b2a66f2f",
+  "pr": 4811,
+  "folder": "AnabelianGeometryAndNonabelianChabauty",
+  "date": "2026-12-09",
+  "findings": 0,
+  "blocking": 0,
+  "corrections": 2,
+  "format_notes": 3,
+  "notes": "review of the change against main: 28 changed lines since 7d85c93. Checked: the new section 2.14 (clauses a-d, its route and five Checks recomputed on A^1 in characteristic p, G_m, an elliptic curve, P^2 and a finite-order character) and the added consumer line; supplier citations resolved on main (IG.0.3, EtaleCohomologyFoundations F.0.2, F.3, F.4.5) and the consumer EllAdicHomotopyTypesAndWeights 8.4-8.5 at this head; two Stacks locators behind section 1.3 read in the text (no seeded sample target lies in the changed passages); dependency check 0 problems; automatic checks all passed; Suggested.lean elaborates with sorry the only warning; no layer, item or declaration removed. The folder is unchanged since the previous review, whose two small corrections and three format notes are carried forward unrepaired.",
+  "text": "326da53f871523f2",
+  "carried": {
+   "from": "27d4498567c243c1d54fea89698119b5b2a66f2f",
+   "head": "778b0d069bdfee7aceb4f0ffe95b20d419ec3efe",
+   "findings": 2,
+   "lines": 6,
+   "folders": [
+    "AnabelianGeometryAndNonabelianChabauty"
+   ],
+   "corrections": true,
+   "onto": "895b1b0ed691829cb80e1bb9a68cf16197b25b4c"
+  }
+ }
+}
