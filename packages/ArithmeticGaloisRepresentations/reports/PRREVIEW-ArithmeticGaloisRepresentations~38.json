@@ -1,0 +1,16 @@
+{
+ "review": {
+  "status": "accepted",
+  "reviewer": "independent-review-PRREVIEW-ArithmeticGaloisRepresentations~38",
+  "head": "bc160634f3006c47a3d6f38ea9e678773fee410f",
+  "pr": 4867,
+  "folder": "ArithmeticGaloisRepresentations",
+  "date": "2026-12-09",
+  "findings": 0,
+  "blocking": 0,
+  "corrections": 8,
+  "format_notes": 1,
+  "notes": "review of the change against main: 226 changed lines since a0d9a08. Every statement, route and Check of the six added units (1.15-1.17, 6.7, 7.13, 7.14) recomputed with an adversarial table; seeded targets 1.16, 1.17, 6.7 checked, the other twelve lie in untouched text; 5 locators read in their texts (Serre Thm 4.2.1/Lemma 4.2.4; BMR 2.4; Nekovar Prop 6.1.1; BCGP25 Def 7.1.1, Lemma 7.1.2, Cor 7.1.4; CHT Def 2.5.1); 4 Mathlib declarations opened at the pin; 9 cross-roadmap citations resolved; record intact (0 deletions); depcheck 0 problems; Suggested.lean unchanged, elaborates with 20 sorry warnings only; automatic checks all passed. Five small corrections in changed text, three corrections and one format note in untouched text carried over from the previous review.",
+  "text": "032ed3b05bc54fd2"
+ }
+}
