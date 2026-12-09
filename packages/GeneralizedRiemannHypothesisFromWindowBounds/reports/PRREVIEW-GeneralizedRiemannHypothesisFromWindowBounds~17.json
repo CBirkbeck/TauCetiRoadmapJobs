@@ -1,0 +1,16 @@
+{
+ "review": {
+  "status": "accepted",
+  "reviewer": "independent-review-PRREVIEW-GeneralizedRiemannHypothesisFromWindowBounds~17",
+  "head": "efa4dcac9b7996bf4a573256553de17f9e4b4714",
+  "pr": 4811,
+  "folder": "RiemannHypothesisForDirichletLFunctions/GeneralizedRiemannHypothesisFromWindowBounds",
+  "date": "2026-12-09",
+  "findings": 0,
+  "blocking": 0,
+  "corrections": 1,
+  "format_notes": 0,
+  "notes": "review of the change against main: 6 changed lines since 7d85c93. Checked: the three sentences of 6.22 and 6.23 that replace gap:dirichlet-zero-count-error by ExplicitZetaBounds §5.3, against ExplicitZetaBounds §5.3 on main, ExplicitPrimeCounting §§6.1, 6.3, 6.5 at this head, the Layer 6 introduction, the Needs lines, the Checks and the supplier contracts, with zero counts recomputed at q = 3 and q = 1, T = 15. Layer record unchanged (7 layers). Seeded sample: all fifteen targets lie outside the change; 6.20's constant recomputed. Automatic checks all passed; depcheck 0 problems; Suggested.lean (unchanged) elaborates with 11 sorry warnings only. One small correction: the description does not name the conflict with #3027, which moves 6.22-6.23 with the old gap token to ConsequencesOfTheRiemannHypothesisForDirichletLFunctions §§3.2-3.3.",
+  "text": "146a624c23c728dd"
+ }
+}
