@@ -1,0 +1,16 @@
+{
+ "review": {
+  "status": "accepted",
+  "reviewer": "independent-review-PRREVIEW-DoubleAffineHeckeAlgebras~7",
+  "head": "7245cb9156443f4d6a51afe3d1f0ebc9bb25b0a4",
+  "pr": 4805,
+  "folder": "DoubleAffineHeckeAlgebras",
+  "date": "2026-12-09",
+  "findings": 0,
+  "blocking": 0,
+  "corrections": 0,
+  "format_notes": 0,
+  "notes": "incremental re-review of 18 changed lines since 29391e0. The previous report had no remarks to carry. The added Ion-Sahi paragraph and References entry were read against arXiv:1506.06417v4 (Definition 11.1, Theorem 11.3, Table 5, sections 11.4-11.7, printed pp. 71-76; parameter counts of Tables 1, 4, 5 recomputed); the seeded sample lies outside the changed passages. Automatic checks all passed; dependency check 0 problems; Suggested.lean elaborates with two sorry warnings only; no change outside the folder; title and description agree with the head. Macdonald 1995/2003 and Yip's thesis not readable (for the human reviewers).",
+  "text": "249277d63c26e84f"
+ }
+}
