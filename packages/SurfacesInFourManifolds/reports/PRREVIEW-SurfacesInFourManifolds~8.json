@@ -1,0 +1,16 @@
+{
+ "review": {
+  "status": "accepted",
+  "reviewer": "independent-review-PRREVIEW-SurfacesInFourManifolds~8",
+  "head": "7d763eeb1520a196698b39e848e4967611f2d910",
+  "pr": 3781,
+  "folder": "SurfacesInFourManifolds",
+  "date": "2026-12-09",
+  "findings": 0,
+  "blocking": 0,
+  "corrections": 0,
+  "format_notes": 1,
+  "notes": "incremental re-review of 10 changed lines since 26ee277: the previous C01 (docstring reason for the parallel-copies pairs) is repaired and was probed in a scratch copy (the pair class closes by mapFundamentalClass_neg and mapFundamentalClass_eq_of_homotopic; no orientation of a disjoint union is constructed at the pin); the changed import resolves to Sublevel/Basic.lean at the pin; lake env lean gives five sorry warnings only; all automatic checks pass; depcheck 0 problems, no UPWARD or CYCLE; nothing changed outside the folder; pull request text agrees with the head; the seeded sample does not fall in the changed passage. One format note (a 147-character docstring line). Hirsch 1976 unreadable, flagged to the human reviewers.",
+  "text": "106d82a66e6ead70"
+ }
+}
