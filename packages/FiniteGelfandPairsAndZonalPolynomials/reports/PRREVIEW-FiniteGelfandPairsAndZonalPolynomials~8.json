@@ -1,0 +1,16 @@
+{
+ "review": {
+  "status": "accepted",
+  "reviewer": "independent-review-PRREVIEW-FiniteGelfandPairsAndZonalPolynomials~8",
+  "head": "784e51d5a601e6c1228c8f88c4f4561f10e27b95",
+  "pr": 4806,
+  "folder": "FiniteGelfandPairsAndZonalPolynomials",
+  "date": "2026-12-09",
+  "findings": 0,
+  "blocking": 0,
+  "corrections": 0,
+  "format_notes": 0,
+  "notes": "incremental re-review of 2 changed lines since 5ed94ce: the previous small correction C01 (domain of the isometry of 3.1) is repaired; the changed sentence was recomputed on the bi-invariant functions for general mu and n = 1, 2 and against 3.2 and the Examples; the pull request text agrees with the head; all automatic checks passed, the dependency check shows 0 problems, Suggested.lean elaborates with seven sorry warnings only; no file changed outside the folder. Macdonald's book could not be read legally, so the sampled locators (1.1-3.2) are under Not verifiable.",
+  "text": "7ae7c3bdbe151590"
+ }
+}
