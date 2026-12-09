@@ -1,0 +1,16 @@
+{
+ "review": {
+  "status": "accepted",
+  "reviewer": "independent-review-PRREVIEW-ArithmeticLocallySymmetricSpaces~12",
+  "head": "ec19fa87edeb45ed1db36c183b6f2e72549be79f",
+  "pr": 4856,
+  "folder": "ArithmeticLocallySymmetricSpaces",
+  "date": "2026-12-09",
+  "findings": 0,
+  "blocking": 0,
+  "corrections": 0,
+  "format_notes": 1,
+  "notes": "incremental re-review of 32 changed lines since dcd4f41. Checked: the previous report's three small corrections (all repaired) and its format note (partly repaired, repeated); the changed passages (build order, Layer ALS.4 and ALS.6 dependencies, ownership and supplier paragraphs, the AdelicAlgebraicGroups 4.2 and KTheoryLowDegrees 11.6 contracts, the CG18 Remark 9.3 locator read in the text at printed page 87, the Kos61 citation, not opened); the pull request's title and description against this head (no correction; the quote is cut); automatic checks all passed; depcheck 0 problems; Suggested.lean elaborates with sorry warnings only; adversarial table has computed rows for ALS.6.5 and the new contracts. No seeded-sample target lies in a changed passage.",
+  "text": "427524e529ae6f75"
+ }
+}
