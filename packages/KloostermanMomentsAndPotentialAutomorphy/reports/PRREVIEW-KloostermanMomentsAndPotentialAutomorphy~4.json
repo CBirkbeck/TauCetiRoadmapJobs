@@ -1,0 +1,27 @@
+{
+ "review": {
+  "status": "accepted",
+  "reviewer": "independent-review-PRREVIEW-KloostermanMomentsAndPotentialAutomorphy~4",
+  "head": "71836618da0985ea68d50c8a04c45df0b4261cc8",
+  "pr": 4867,
+  "folder": "KloostermanMomentsAndPotentialAutomorphy",
+  "date": "2026-12-09",
+  "findings": 0,
+  "blocking": 0,
+  "corrections": 1,
+  "format_notes": 0,
+  "notes": "review of the change against main: 112 changed lines since a0d9a08. Checked: the previous review's finding R01 (repaired by two declared supplier contracts on PadicDifferentialEquationsAndRigidCohomology) and corrections C01-C03 (repaired; Wan93 theorem number still not given); the new section 1.7 with computed instances (ranks 2 and 3, p = 2 and 3, polytope degree, facet determinants, Hodge numbers, normalization); the two contracts on computed instances; the section 1.15 citation in 9.2 against ArithmeticGaloisRepresentations at this head; 6 source locators in Sperber and XZ; merge base against head (12 layers, nothing removed); the pull request's text. Wan93, AS89 and Wan 2004 could not be read. Automatic checks all passed; dependency check 0 problems; Suggested.lean unchanged and elaborates with sorry warnings only. One small correction (name of Wan's theorem), accepted conditional on the declared gaps.",
+  "text": "4cb55a0913e84e22",
+  "carried": {
+   "from": "71836618da0985ea68d50c8a04c45df0b4261cc8",
+   "head": "fe3a92d15ff178895a4254582e550935386186fe",
+   "findings": 1,
+   "lines": 8,
+   "folders": [
+    "KloostermanMomentsAndPotentialAutomorphy"
+   ],
+   "corrections": true,
+   "onto": "781a50abe9fd1aa6cfb6a6ab2d41cbaa6b2e6c15"
+  }
+ }
+}
