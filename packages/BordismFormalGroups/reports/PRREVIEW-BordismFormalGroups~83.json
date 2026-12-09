@@ -1,0 +1,16 @@
+{
+ "review": {
+  "status": "accepted",
+  "reviewer": "independent-review-PRREVIEW-BordismFormalGroups~83",
+  "head": "22651bd1008225a493a6727e043adc187efba999",
+  "pr": 4352,
+  "folder": "BordismFormalGroups",
+  "date": "2026-12-09",
+  "findings": 0,
+  "blocking": 0,
+  "corrections": 4,
+  "format_notes": 0,
+  "notes": "incremental re-review of 2 changed lines since 2279c5e: the one changed import line of Suggested.lean (from the merge of main and its pin bump) resolves at the pin and the file elaborates with sorry the only warning; automatic checks all passed; dependency check 0 problems, no UPWARD or CYCLE; previous review had no finding, its two small corrections carried over (C01, C02); the new pin proves the Lazard classification headline (one-tactic probe closes it) and has its own IsStarIso, raised as small corrections C03 and C04 for a separate pull request since the Lean file is main's; no seeded source target lies in the changed line; pull request text read against the head; folder change against main still six one-word README replacements, 0 layers or declarations changed.",
+  "text": "3d6dc70ee1a5ede4"
+ }
+}
