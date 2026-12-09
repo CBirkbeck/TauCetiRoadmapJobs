@@ -1,0 +1,16 @@
+{
+ "review": {
+  "status": "accepted",
+  "reviewer": "independent-review-PRREVIEW-GlauberDynamicsOfTheIsingModel~2",
+  "head": "c733371206b81925345c5bdeba6edb4bc5987841",
+  "pr": 2979,
+  "folder": "GlauberDynamicsOfTheIsingModel",
+  "date": "2026-12-09",
+  "findings": 0,
+  "blocking": 0,
+  "corrections": 1,
+  "format_notes": 2,
+  "notes": "incremental re-review of 4 changed lines since 3b52933: the renamed Tau Ceti module TauCeti.Probability.Kernel.Matrix.Basic was opened at the pin (Kernel.toMatrix is there) for both the README contract line and the import; Suggested.lean elaborates with sorry the only warning (13); dependency check 0 problems; all automatic checks passed; nothing changed outside the folder; the four suppliers are now on main and the cited sections and declarations resolve there; pull request text agrees with the head; the previous review had no finding, its two format notes stand; one small correction (scope paragraph should name CurieWeissModel, now on main, for slow mixing on the complete graph and the free energy). The seeded source sample does not fall in the changed passages.",
+  "text": "4d1bd16d071e8da2"
+ }
+}
