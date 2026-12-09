@@ -1,0 +1,16 @@
+{
+ "review": {
+  "status": "accepted",
+  "reviewer": "independent-review-PRREVIEW-AutomorphyLiftingBeyondTaylorWiles~6",
+  "head": "34bb5531cb1502d46705b18cece37aa9a588dbbf",
+  "pr": 4856,
+  "folder": "AutomorphyLiftingBeyondTaylorWiles",
+  "date": "2026-12-09",
+  "findings": 0,
+  "blocking": 0,
+  "corrections": 0,
+  "format_notes": 1,
+  "notes": "review of the change against main: 14 changed lines since 6efc72c. The change replaces gap:congruence-character-localized-h1 by ArithmeticLocallySymmetricSpaces ALS.6.5 (added by this pull request) in 2.8, the Layer 2 dependencies, scope and ownership, and the ALS and KTheoryLowDegrees contracts. Checked: ALS.6.5 against the gap's needs sentence and against 2.8(2) clause by clause ((n,F), every level including non-neat, p>n unramified, Galois type and non-Eisenstein at m and m*, trivial k via 0.5(1)); the Hecke-polynomial and Eisenstein conventions of 2.1 against ALS.4.10; the H0 eigenvalue formula for n=2,3; KTheoryLowDegrees 11.6 on main; the CG18 locators of 2.8 and 2.3 (Remark 9.3 p.415, Lemma 5.9 p.376, Conjecture B(4) p.414). Seeded sample: no sampled section falls in the changed passages. The previous review's format note (line-number locators) is in untouched text and is carried as an untouched-text format note. Automatic checks re-run: all pass apart from the outside-folder scan, a false positive (the 36 sibling folders are this pull request's own); depcheck 0 problems (also for ALS); lake env lean on Suggested.lean exit 0, no output (unchanged, declares nothing); nothing changed outside the named folders; pull-request text not contradicted.",
+  "text": "e480b7f059d0d7fa"
+ }
+}
