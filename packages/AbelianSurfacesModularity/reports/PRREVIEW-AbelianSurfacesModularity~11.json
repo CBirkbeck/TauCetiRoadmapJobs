@@ -1,0 +1,16 @@
+{
+ "review": {
+  "status": "accepted",
+  "reviewer": "independent-review-PRREVIEW-AbelianSurfacesModularity~11",
+  "head": "bc160634f3006c47a3d6f38ea9e678773fee410f",
+  "pr": 4867,
+  "folder": "AbelianSurfacesModularity",
+  "date": "2026-12-09",
+  "findings": 0,
+  "blocking": 0,
+  "corrections": 3,
+  "format_notes": 1,
+  "notes": "review of the change against main: 12 changed lines since a0d9a08. Checked LocalGaloisDeformationRings 2.31, ArithmeticGaloisRepresentations 7.13 and PotentialAutomorphyInfrastructurePartII 5.10 at the head against their uses in sections 2.3, 3.2, 4.5, 6.1 and 6.6 (eigenvalue ratios over F9, char-2 involution tests, integral enormousness at p = 2 and 3); sample targets inside the change (3.2, 6.6) and the 4.5 locators checked against BCGP25 and ZARHIN00; merge-base layers all kept; overlap with #4856 and #4629 checked; automatic checks all passed (only the bare import Mathlib note); dependency check 0 problems; Suggested.lean elaborates with no output. Three small corrections (integral-enormity contract left for an unused alternative and Needs lines not citing 7.13; stale sentence and 2.3 Needs line around 5.10; 2.31 paraphrase omits the i = j case) and one untouched-text format note (extraction line numbers in locators).",
+  "text": "032ed3b05bc54fd2"
+ }
+}
