@@ -1,0 +1,27 @@
+{
+ "review": {
+  "status": "accepted",
+  "reviewer": "independent-review-PRREVIEW-KloostermanSheavesAndBesselIsocrystals~7",
+  "head": "71836618da0985ea68d50c8a04c45df0b4261cc8",
+  "pr": 4867,
+  "folder": "KloostermanSheavesAndBesselIsocrystals",
+  "date": "2026-12-09",
+  "findings": 0,
+  "blocking": 0,
+  "corrections": 2,
+  "format_notes": 0,
+  "notes": "review of the change against main: 23 changed lines since a0d9a08. Checked the changed passages (overview sentence, section 11.3 route and needs line, Layer 11 dependencies, scope bullet, contract bullet for KloostermanMomentsAndPotentialAutomorphy 1.7) against that section as revised at this head; recomputed rank 2 over F_2 and F_3 and rank 3 over F_3, and the degree and Hodge slopes of the supplier's toric route for r = 2, 3; read Sperber 1980 Theorem (2.35) and Proposition (2.1); no seeded-sample target lies in changed or affected text; dependency check 0 problems; automatic checks all passed; Suggested.lean elaborates with four sorry warnings only. Previous review had no finding; its small correction is carried as C01. One question on the Wan93 page range in untouched text; the board's plan.json still lists the closed gap (for the humans).",
+  "text": "4cb55a0913e84e22",
+  "carried": {
+   "from": "71836618da0985ea68d50c8a04c45df0b4261cc8",
+   "head": "781a50abe9fd1aa6cfb6a6ab2d41cbaa6b2e6c15",
+   "findings": 2,
+   "lines": 8,
+   "folders": [
+    "KloostermanSheavesAndBesselIsocrystals"
+   ],
+   "corrections": true,
+   "onto": "57f9bd7f70ddbb93cf19113d9024ea4b62314457"
+  }
+ }
+}
