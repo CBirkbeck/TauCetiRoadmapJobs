@@ -1,0 +1,16 @@
+{
+ "review": {
+  "status": "needs_changes",
+  "reviewer": "independent-review-PRREVIEW-KazhdanLusztigCombinatorics~3",
+  "head": "e6a7b8dce33c937ac99279667b1597ec7c674f15",
+  "pr": 4814,
+  "folder": "KazhdanLusztigCombinatorics",
+  "date": "2026-12-09",
+  "findings": 2,
+  "blocking": 2,
+  "corrections": 4,
+  "format_notes": 2,
+  "notes": "Full review of a repaired head. The three findings of the previous review are repaired. All nine sampled targets recomputed by brute force in S3 and S4 (R, R-tilde and P recursions, Eulerian identity, right-descent recurrence, distinguished masks with the Lean conventions, increasing paths for a reflection order and its reverse, chain identity, Psi/Upsilon identities for n <= 6, lattice-path identity); all hold. Dyer 1993 read at Propositions 2.3, 2.5, Remark 2.4(i) and Corollary 3.4; Bjorner-Brenti 2005 (18 of 22 locators) could not be read legally. Two ownership findings: positive roots (RootSystems 1.1-1.2 on main) and Kazhdan-Lusztig polynomials of finite Weyl groups (SpringerResolutionAndCharacteristicCycles 11.3 on main). Automatic checks all passed; dependency check 0 problems; Suggested.lean elaborates with six sorry warnings only; one-tactic probe closes none of the six theorems.",
+  "text": "82cfcc2b40b3fa68"
+ }
+}
