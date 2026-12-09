@@ -1,0 +1,27 @@
+{
+ "review": {
+  "status": "accepted",
+  "reviewer": "independent-review-PRREVIEW-LocallyAnalyticRepresentationsOfLocalGroups~5",
+  "head": "0383a67b005b8dc4b87886e6c7721bb9cb621d31",
+  "pr": 4856,
+  "folder": "LocallyAnalyticRepresentationsOfLocalGroups",
+  "date": "2026-12-09",
+  "findings": 0,
+  "blocking": 0,
+  "corrections": 1,
+  "format_notes": 0,
+  "notes": "review of the change against main: 8 changed lines since 6efc72c. Checked: the four changed lines (4.6 statement and Needs, Layer 4 dependencies, the ALS.4.14 contract) against ArithmeticLocallySymmetricSpaces ALS.4.14 and ALS.4.5 at this head; 4.6 recomputed on GL_2 (both radicals and the P = B identity); sampled target 4.6 verified in SCH11 Theoreme 4.10, p. 82 (the other sampled targets lie in untouched, unaffected text); record comparison (11 layers kept, nothing removed); automatic checks all pass; depcheck 0 problems, no UPWARD or CYCLE; Suggested.lean elaborates with no output and is unchanged. Previous review had no finding; its small correction C01 (scope bullet still names only ALS.4.5) is not repaired and is raised again. The plan's gaps on the board still list kostant-split-reductive, which the README no longer uses.",
+  "text": "b807b016ce57aace",
+  "carried": {
+   "from": "0383a67b005b8dc4b87886e6c7721bb9cb621d31",
+   "head": "ad23f86a5d105ff790c595e8509512f997a35cfa",
+   "findings": 1,
+   "lines": 2,
+   "folders": [
+    "LocallyAnalyticRepresentationsOfLocalGroups"
+   ],
+   "corrections": true,
+   "onto": "a2b29852b887c53545c1d56b673614866c628cfc"
+  }
+ }
+}
