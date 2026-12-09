@@ -1832,12 +1832,6 @@
       "section": "4.6, 5.1 and 5.3"
     },
     {
-      "slug": "newform-central-analytic-interface",
-      "needs": "for every normalized cuspidal newform of weight k≥2 and every coefficient embedding, export L(f*,h)=conjugate L(f,h) for the coefficient-conjugate cusp form, and L⁽ᵖ⁾(f*,s)=P_p(f*,p⁻ˢ)L(f*,s) on all of ℂ, with the actual bad-prime factor when p divides the level.",
-      "supplier": "ModularForms",
-      "section": "Layer 7"
-    },
-    {
       "slug": "elliptic-quadratic-analytic-identities",
       "needs": "for every elliptic A/ℚ and every quadratic field K, export the identity L(A_K,s)=L(A,s)L(Aᶜʰⁱ_K,s) of entire continuations, including the local factors at primes dividing the conductor and at primes ramified in K.",
       "supplier": "EllipticCurveModularity",

@@ -1,0 +1,27 @@
+{
+ "review": {
+  "status": "accepted",
+  "reviewer": "independent-review-PRREVIEW-CMRankZeroConverse~5",
+  "head": "27d4498567c243c1d54fea89698119b5b2a66f2f",
+  "pr": 4811,
+  "folder": "CMRankZeroConverse",
+  "date": "2026-12-09",
+  "findings": 0,
+  "blocking": 0,
+  "corrections": 1,
+  "format_notes": 2,
+  "notes": "review of the change against main: 6 changed lines since 7d85c93. Checked: the three changed lines (Needs of 3.1 and 4.2, the ModularForms contract) against ModularForms 7.2 at this head, Kato Theorem 12.5(1) and BT Theorems 1.1 and 3.1 at their locators; seeded targets 4.2 and 4.5 where the change falls; 7 pinned declarations; record unchanged (7 layers, Suggested.lean identical); elaboration gives 7 sorry warnings only; depcheck 0 problems; automatic checks all pass. Folder unchanged since the previous review; its C01, N01, N02 repeated. Accepted conditional on the twelve remaining declared gaps.",
+  "text": "108fc0388365c1da",
+  "carried": {
+   "from": "27d4498567c243c1d54fea89698119b5b2a66f2f",
+   "head": "efa4dcac9b7996bf4a573256553de17f9e4b4714",
+   "findings": 1,
+   "lines": 2,
+   "folders": [
+    "CMRankZeroConverse"
+   ],
+   "corrections": true,
+   "onto": "c90e3376ccd1a38a500f4bd3e64aab7fb135b2dc"
+  }
+ }
+}
