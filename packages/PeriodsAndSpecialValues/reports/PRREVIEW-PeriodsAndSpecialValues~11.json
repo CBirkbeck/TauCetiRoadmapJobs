@@ -1,0 +1,16 @@
+{
+ "review": {
+  "status": "accepted",
+  "reviewer": "independent-review-PRREVIEW-PeriodsAndSpecialValues~11",
+  "head": "34bb5531cb1502d46705b18cece37aa9a588dbbf",
+  "pr": 4856,
+  "folder": "PeriodsAndSpecialValues",
+  "date": "2026-12-09",
+  "findings": 0,
+  "blocking": 0,
+  "corrections": 2,
+  "format_notes": 3,
+  "notes": "review of the change against main: 22 changed lines since 6efc72c. The new PS.9.24 (mixed Tate motives over a number field) was checked against MotivesAndAlgebraicCycles §3.6, §4.19 and §§6.1-6.3, ArithmeticKTheory §3.4 and BorelRegulators §6.3 on main, and against DG §1.1, (1.6.11)-(1.6.12) and (2.1.2); its vanishing, Ext and Check values were recomputed. Seeded sample: Park Def 3.1, 4.8, Rem 4.9, Thm 4.11, Cor 4.12, Prop 5.2 and SH Lemma 4.8 were verified, with the matrix R and det 12 recomputed. Automatic checks were rerun: only the three TeX subscripts (a format note) and the 36 folders this pull request revises by design (set aside). Elaboration gives 13 sorry warnings only, and 38 #check @ elaborate with no error. The dependency check shows 0 problems. The merge-base layers are all kept. MT(F) has one owner across main and the open heads. Corrections: the scope bullet does not name PS.9.24, and PS.9.24 lacks the DG locator.",
+  "text": "e480b7f059d0d7fa"
+ }
+}
