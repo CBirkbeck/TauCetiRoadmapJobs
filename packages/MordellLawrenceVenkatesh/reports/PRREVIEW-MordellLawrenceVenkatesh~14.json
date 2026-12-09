@@ -1,0 +1,16 @@
+{
+ "review": {
+  "status": "accepted",
+  "reviewer": "independent-review-PRREVIEW-MordellLawrenceVenkatesh~14",
+  "head": "a1addea0416944c496ea37a50b870d01fa88b325",
+  "pr": 4811,
+  "folder": "MordellLawrenceVenkatesh",
+  "date": "2026-12-09",
+  "findings": 0,
+  "blocking": 0,
+  "corrections": 0,
+  "format_notes": 2,
+  "notes": "incremental re-review of 26 changed lines since 2defaf5: the previous C01 (local constancy of the relative dimension in 2.12) and C02 (locators of 2.12, 3.20, 7.10, 8.15) are repaired; six LV20 locators read in the source; the two library names changed with main (LinearMap.isometryGroup, adicCompletionSemilocalEquiv) opened at the pinned Tau Ceti; adversarial rows with computed values for the changed statements; dependency check 0 problems; Suggested.lean elaborates with sorry as the only warning; automatic checks all passed; pull request text checked against the head; two format notes on untouched text carried over.",
+  "text": "2a7b0e5a05ed1ad1"
+ }
+}
