@@ -1,0 +1,28 @@
+{
+ "review": {
+  "status": "accepted",
+  "reviewer": "independent-review-PRREVIEW-BorelRegulators~9",
+  "head": "7213758fd60f3db02a5be926068d09aa9f997410",
+  "pr": 4856,
+  "folder": "BorelRegulators",
+  "date": "2026-12-09",
+  "findings": 0,
+  "blocking": 0,
+  "corrections": 1,
+  "format_notes": 3,
+  "notes": "incremental re-review of 6 changed lines since dcd4f41: the three changed lines (Needs of 3.4 and 3.6, Layer 3 Dependencies) read against ClassicalArithmeticCompletion 7.26 and 7.44 on main; previous C01 repaired, N01 and N02 carried as format notes; sampled 3.4 and 3.6 checked against borel1977 2.3 and Prop. 2.4 (pp.618-619); title and description checked against the head (one small correction: ClassicalArithmeticCompletion is a new supplier, unstated; the #4867 order is stated); dependency check 0 problems; automatic checks pass; Suggested.lean elaborates with four sorry warnings only.",
+  "text": "4b2e8b0eea5486e2",
+  "carried": {
+   "from": "7213758fd60f3db02a5be926068d09aa9f997410",
+   "head": "7213758fd60f3db02a5be926068d09aa9f997410",
+   "findings": 1,
+   "lines": 0,
+   "folders": [],
+   "corrections": true
+  },
+  "rewrote": {
+   "from": "87b54e7f18c348bd",
+   "to": "4b2e8b0eea5486e2"
+  }
+ }
+}
