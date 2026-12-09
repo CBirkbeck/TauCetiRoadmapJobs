@@ -1,0 +1,16 @@
+{
+ "review": {
+  "status": "accepted",
+  "reviewer": "independent-review-PRREVIEW-EllAdicHomotopyTypesAndWeights~9",
+  "head": "dbb307908fdee0e395cb3ca43d68b82beb535dea",
+  "pr": 4811,
+  "folder": "EllAdicHomotopyTypesAndWeights",
+  "date": "2026-12-09",
+  "findings": 0,
+  "blocking": 0,
+  "corrections": 2,
+  "format_notes": 1,
+  "notes": "review of the change against main: 14 changed lines since 7d85c93. Checked that AnabelianGeometryAndNonabelianChabauty §2.14 at this head covers the replaced gap normal-variety-unipotent-category clause by clause, with the same hypotheses, and that no open head defines another §2.14. Sample: §8.5 locators checked against weil-II (5.3.8) p. 242, poids §§7.1, 8.3, 10 pp. 82-83, morgan Thm 9.4 pp. 198-199 and morgan-correction p. 185; the other 14 seeded targets lie outside the changed passages. Adversarial rows for the overview sentence, the contract, §8.4 and §8.5. Dependency check: 0 problems, no UPWARD or CYCLE. Gate: all clear apart from the outside-folder check, set aside because those files are the PR's own folders. Suggested.lean is unchanged and elaborates with exit 0 and no output. C01: the §8.4 statement still points at §§2.1-2.3. C02: the PR title covers number theory only. N01: untouched extraction line numbers in the README. The board plan.json still lists the closed gap.",
+  "text": "b84675e18f4df600"
+ }
+}
