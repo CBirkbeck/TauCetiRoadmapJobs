@@ -1,0 +1,27 @@
+{
+ "review": {
+  "status": "accepted",
+  "reviewer": "independent-review-PRREVIEW-SelmerIwasawaCohomologyPartII~10",
+  "head": "0274a6ae727a11b57feeb2df55f3aa9faf0f4129",
+  "pr": 4867,
+  "folder": "SelmerIwasawaCohomologyPartII",
+  "date": "2026-12-09",
+  "findings": 0,
+  "blocking": 0,
+  "corrections": 2,
+  "format_notes": 1,
+  "notes": "review of the change against main: 10 changed lines since a0d9a08. Checked the rewritten auxiliary-place paragraph of 7.2, the Needs and Dependencies lines and the new IntegralHeckeAndGaloisDeterminants contract against that roadmap's 3b.3 and consumer row at this head, Conventions, 5.1, 7.3 and ltxzz PI6/PI8/PII8 (pp. 121, 136, 141); previous R01 and R02 repaired. Seeded sample lies in untouched, unaffected text. Automatic checks all pass; dependency check 0 problems; Suggested.lean elaborates (exit 0, declares nothing). Two small corrections (description still says the gap stays declared; PI6 set at p2 depends on p1), one format note (line-number locators).",
+  "text": "fbb637fdd4aefbd1",
+  "carried": {
+   "from": "0274a6ae727a11b57feeb2df55f3aa9faf0f4129",
+   "head": "3e2190bc64fb4cc9d39bb360515df31e761c4130",
+   "findings": 2,
+   "lines": 2,
+   "folders": [
+    "SelmerIwasawaCohomologyPartII"
+   ],
+   "corrections": true,
+   "onto": "59881769a4532ebaec5073b1b92471be1f0fdc0e"
+  }
+ }
+}
