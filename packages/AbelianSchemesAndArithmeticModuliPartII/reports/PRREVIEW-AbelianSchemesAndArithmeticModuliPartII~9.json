@@ -1,0 +1,16 @@
+{
+ "review": {
+  "status": "accepted",
+  "reviewer": "independent-review-PRREVIEW-AbelianSchemesAndArithmeticModuliPartII~9",
+  "head": "55cb48fac3bdf98887ad906d6f476b9f6dceabe7",
+  "pr": 5059,
+  "folder": "AbelianSchemesAndArithmeticModuliPartII",
+  "date": "2026-12-09",
+  "findings": 0,
+  "blocking": 0,
+  "corrections": 1,
+  "format_notes": 2,
+  "notes": "review of the change against main: 42 changed lines since b1afaa5. New unit B2.25 checked against Pila09 Definition 3.2 and Theorem 3.5 (author copy, printed pp.5-6): basic-block definition equivalent, covering theorem matches, three Checks computed true; ShimuraVarieties 3.4b-3.4d (main) and LogicAndDefinabilityInNumberTheory 6.14-6.16 (head) resolved; seeded sample lies in untouched text (six of its citations resolved on main); previous R01 repaired; no layer or item removed; automatic checks all passed; depcheck 0 problems; Suggested.lean (unchanged) elaborates with three sorry warnings. One small correction (B2.25/B2.6 dependency and ownership unrecorded), two format notes (link definitions swallowed by the Pila09 entry; Mathlib height not named).",
+  "text": "70a56f0989447868"
+ }
+}
