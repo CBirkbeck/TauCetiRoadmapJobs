@@ -169,7 +169,6 @@
             "roadmap:PELModuli §§M0.25–M0.26, M4.7–M4.9",
             "roadmap:PELModuli §§M2.8, M4.3, M4.5–M4.9",
             "roadmap:EndoscopicTransferAndUnitaryTraceComparison §§13.1, 13.8",
-            "gap:hermitian-local-global",
             "gap:old-form-dimension"
           ],
           "api": [
@@ -566,7 +565,6 @@
           "prerequisites": [
             "target:2.5",
             "target:3.1",
-            "gap:rigid-r-equals-t",
             "gap:old-form-dimension",
             "roadmap:GlobalGaloisDeformations §5.2 (rank-two IsCyclotomicAbsIrred specialization)",
             "roadmap:EndoscopicTransferAndUnitaryTraceComparison §§13.6–13.9"
@@ -644,7 +642,6 @@
           },
           "prerequisites": [
             "target:3.5",
-            "gap:rigid-r-equals-t",
             "gap:automorphic-multiplicity"
           ],
           "api": [],
@@ -1519,8 +1516,7 @@
             "target:1.6",
             "gap:eventual-images",
             "roadmap:IgusaVarietiesAndTorsionConcentration §IG.7.2",
-            "roadmap:AutomorphicGaloisRepresentationsPartII AG2.7 (Residual genericity outside finitely many λ)",
-            "gap:eventual-rigidity"
+            "roadmap:AutomorphicGaloisRepresentationsPartII AG2.7 (Residual genericity outside finitely many λ)"
           ],
           "api": [],
           "tests": [],
@@ -1970,18 +1966,6 @@
       "section": "new obligation: ltxzz Lemma 6.1.11"
     },
     {
-      "slug": "rigid-r-equals-t",
-      "title": "Rigid R=T, complete intersections and Hecke freeness",
-      "neededBy": [
-        "3.3",
-        "3.6"
-      ],
-      "detail": "For the polarized problem retain D0–D4 of ltxzz-deformation Theorem 3.6.3, including Fontaine–Laffaille width, ℓ≥2(N+1), arbitrary-rank cyclotomic irreducibility, rigidity, residual concentration and a nonzero localized module; Σlr=∅ in odd rank. Require Runiv≃T_m, finite free middle cohomology, and the mixed-to-congruence maps, using local rings from LocalGaloisDeformationRings (ltxzz-deformation line 1444; ltxzz line 5662; ltxzz-published Theorem 6.3.4(a), p. 277, line 6408).",
-      "needs": "Supply the polarized global rigid R=T and freeness theorem and its mixed-to-congruence deformation maps at full coefficient generality.",
-      "supplier": "GlobalGaloisDeformations",
-      "section": "§§3.3–3.8; new obligation: polarized rigid R=T"
-    },
-    {
       "slug": "old-form-dimension",
       "title": "Transfer dimension comparison in even rank",
       "neededBy": [
@@ -2108,17 +2092,6 @@
       "section": "new obligation: ltxzz Proposition 2.7.2 and Lemma 8.1.5"
     },
     {
-      "slug": "eventual-rigidity",
-      "title": "Eventual rigidity in the two specified families",
-      "neededBy": [
-        "7.4"
-      ],
-      "detail": "Require eventual minimal/FL rigidity for the non-CM symmetric-power family and the supercuspidal relevant family, with their respective hypotheses, as used in ltxzz Lemmas 8.1.3–8.1.4; ltxzz-deformation line 1880; ltxzz line 6410, ltxzz line 6429.",
-      "needs": "Bind eventual rigidity and cyclotomic residual irreducibility for the stated families only.",
-      "supplier": "GlobalGaloisDeformations",
-      "section": "new obligation: ltxzz-deformation Corollary 4.1.2 and Theorem 4.2.6"
-    },
-    {
       "slug": "hilbert-precursor",
       "title": "Hilbert modular level raising comparison",
       "neededBy": [
@@ -2128,17 +2101,6 @@
       "needs": "Supply Liu–Tian Theorem 4.7 on its exact Assumption 4.1 and Definition 4.5 domain for the comparison in §8.5.",
       "supplier": "HilbertModularVarietiesAndShimuraCurves",
       "section": "new obligation: Liu–Tian §4.1 and Theorem 4.7"
-    },
-    {
-      "slug": "hermitian-local-global",
-      "title": "Global hermitian spaces with prescribed invariants",
-      "neededBy": [
-        "2.1"
-      ],
-      "supplier": "AdelicAlgebraicGroups",
-      "section": "new obligation after §4.1: hermitian local-global classification",
-      "detail": "For CM F/F⁺, construct standard hermitian spaces with the specified real signatures and finite local invariants exactly when the determinant/Hasse product compatibility holds; include the definite/indefinite switch used in ltxzz §§3.2, 3.4 and 5.1.",
-      "needs": "Supply the Hasse classification and existence of global hermitian spaces with compatible prescribed local invariants."
     }
   ]
 }
