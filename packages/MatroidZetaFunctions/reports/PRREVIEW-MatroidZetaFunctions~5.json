@@ -1,0 +1,16 @@
+{
+ "review": {
+  "status": "accepted",
+  "reviewer": "independent-review-PRREVIEW-MatroidZetaFunctions~5",
+  "head": "d7a34631233747185649b341ff0c887971ef3fb3",
+  "pr": 4817,
+  "folder": "MatroidZetaFunctions",
+  "date": "2026-12-09",
+  "findings": 0,
+  "blocking": 0,
+  "corrections": 0,
+  "format_notes": 1,
+  "notes": "incremental re-review of 12 changed lines since 5c9250d (README only): previous N01 and N02 repaired; the two identities of 2.3 re-read at JKU Proposition 2.2 and Corollaries 2.3-2.4 and recomputed on U_(2,3), U_(1,m) and U_(1,1) plus a loop; the added DOI 10.1112/jlms.12386 confirmed in Crossref as the JLMS version of JKU; pull request text read against the head; automatic checks all passed; depcheck 0 problems; Suggested.lean elaborates with three sorry warnings only; no change outside the folder. One format note (process wording in two new sentences).",
+  "text": "8ec63ee55ecc9d33"
+ }
+}
