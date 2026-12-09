@@ -1,0 +1,38 @@
+schema = "tauceti-roadmap-sources/v1"
+roadmap = "ArithmeticLocallySymmetricSpaces"
+
+[[source]]
+id = "CG18"
+authors = "Frank Calegari, David Geraghty"
+title = "Modularity Lifting beyond the Taylor-Wiles Method"
+year = 2012
+arxiv = "1207.4224v2"
+locator_scheme = "theorem"
+locator = "Lemma 5.9"
+url = "https://arxiv.org/abs/1207.4224v2"
+fetched_from = "https://arxiv.org/pdf/1207.4224v2"
+fetched_at = "2026-12-09T07:00:52Z"
+sha256 = "67896c853258801967270f8927e5bb33c0315989d3a4188d53435a9305993ebb"
+licence_class = "open-repository"
+status = "certified"
+accessed = "2026-12-09"
+version_note = "arXiv v2"
+cited_for = ["ALS.4.15"]
+
+[[source]]
+id = "HR15"
+authors = "Günter Harder, A. Raghuram"
+title = "Eisenstein Cohomology for GL(N) and ratios of critical values of Rankin-Selberg L-functions"
+year = 2014
+arxiv = "1405.6513v2"
+locator_scheme = "equation"
+locator = "(4.5)"
+url = "https://arxiv.org/abs/1405.6513v2"
+fetched_from = "https://arxiv.org/pdf/1405.6513v2"
+fetched_at = "2026-12-09T07:03:49Z"
+sha256 = "1d3af2de1c1a370dc339e10c74cda84f5e6f5b25c09810bfdf8bbbbc8df6ca06"
+licence_class = "open-repository"
+status = "certified"
+accessed = "2026-12-09"
+version_note = "arXiv v2"
+cited_for = ["ALS.4.5"]
