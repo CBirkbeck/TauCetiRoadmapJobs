@@ -1,0 +1,16 @@
+{
+ "review": {
+  "status": "needs_changes",
+  "reviewer": "independent-review-PRREVIEW-ComplexMultiplicationAndExplicitReciprocityPartII~9",
+  "head": "dbb307908fdee0e395cb3ca43d68b82beb535dea",
+  "pr": 4811,
+  "folder": "ComplexMultiplicationAndExplicitReciprocityPartII",
+  "date": "2026-12-08",
+  "findings": 1,
+  "blocking": 1,
+  "corrections": 0,
+  "format_notes": 2,
+  "notes": "review of the change against main: 12 changed lines since 7d85c93. Checked: GeometryOfNumbersAndQuadraticArithmetic §2.11 against the contract it replaces (clause by clause, with computed instances) and the §13.3 Checks against it; PT Lemmas 3.4, 3.5, 3.7 locators of the changed lines; sampled §4.4 against A Prop. 9.5.2 and Lemmas 9.5.3-9.5.4; affected untouched passages, which give one P2: ClassFieldTheory §13.3, added by the same pull request, proves three of the four clauses of gap:narrow-cm-norm-different, so the gap should be narrowed to the different identity and §13.3 cited. Automatic checks all passed; depcheck 0 problems; Suggested.lean unchanged and elaborates with two sorry warnings; the previous review's C01 is repaired.",
+  "text": "b84675e18f4df600"
+ }
+}
