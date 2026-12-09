@@ -1,0 +1,16 @@
+{
+ "review": {
+  "status": "accepted",
+  "reviewer": "independent-review-PRREVIEW-ModularDataClassificationCertificates~10",
+  "head": "be7c9b118a6360aa1b63d072442b502422b2bc87",
+  "pr": 4815,
+  "folder": "ModularDataClassificationCertificates",
+  "date": "2026-12-09",
+  "findings": 0,
+  "blocking": 0,
+  "corrections": 0,
+  "format_notes": 1,
+  "notes": "incremental re-review of 12 changed lines since c99b37a: previous format notes N01 and N02 both repaired (timeless wording on Nobs-Wolfart in 2.1, source named in full, Nobs-Wolfart reference added and checked against Ng-Wang-Wilson bibliography item [22]); of the seeded sample only 2.1 falls in the changed passages; attribution of Hauptsatz 1, section 6 and Satz 8 rechecked in arXiv:2203.15701v1; no Lean statement changed, Suggested.lean elaborates with five sorry warnings only; automatic checks all passed; depcheck 0 problems; pull request text agrees with the head; one format note (a remaining s_NWW subscript).",
+  "text": "ebea763556c5aaa7"
+ }
+}
