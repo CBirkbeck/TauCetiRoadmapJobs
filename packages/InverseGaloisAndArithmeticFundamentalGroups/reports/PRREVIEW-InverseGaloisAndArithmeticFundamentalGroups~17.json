@@ -1,0 +1,16 @@
+{
+ "review": {
+  "status": "accepted",
+  "reviewer": "independent-review-PRREVIEW-InverseGaloisAndArithmeticFundamentalGroups~17",
+  "head": "27d4498567c243c1d54fea89698119b5b2a66f2f",
+  "pr": 4811,
+  "folder": "InverseGaloisAndArithmeticFundamentalGroups",
+  "date": "2026-12-09",
+  "findings": 0,
+  "blocking": 0,
+  "corrections": 3,
+  "format_notes": 0,
+  "notes": "review of the change against main: 100 changed lines since 7d85c93. Checked the two new units (IG.1.5 tame specialization surjection, IG.5.9 configuration carriers over arbitrary spaces and rings) with computed adversarial rows for every statement and Check; SGA 1 Expose XIII Theorem 2.4, Corollaries 2.8-2.9 and 2.10-2.12 read at their pages; Mathlib Polynomial.discr, MvPolynomial.esymm, MulAction.orbitRel, IsEmbedding/IsOpenEmbedding opened at the pin; seeded sample target 'Monic polynomials over every ring' (the only one in the change) checked, the other 14 lie in untouched unaffected text; both consumers (AlgebraicTopologyPartII, MappingClassGroupsAndCanonicalRepresentations) resolved; merge-base layers compared, none removed or retitled; worker gate passed all checks; depcheck 48 roadmaps, 189 edges, 0 problems; lake env lean exit 0 with 18 sorry warnings, #check of all 36 declarations 0 errors. Small corrections: out-of-date layer descriptions (lines 79, 638, 5076), SGA 1 page range for the surjectivity (proof of Cor. 2.12, p. 291), PR description's consumer count.",
+  "text": "2cef846f42432c81"
+ }
+}
