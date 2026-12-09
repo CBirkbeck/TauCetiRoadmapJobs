@@ -1,0 +1,16 @@
+{
+ "review": {
+  "status": "needs_changes",
+  "reviewer": "independent-review-PRREVIEW-NonsymmetricTannakaReconstruction~11",
+  "head": "3024bbfcf10f2a28c0101151ac11640dff53ece4",
+  "pr": 3786,
+  "folder": "NonsymmetricTannakaReconstruction",
+  "date": "2026-12-09",
+  "findings": 2,
+  "blocking": 2,
+  "corrections": 1,
+  "format_notes": 3,
+  "notes": "incremental re-review of 8 changed lines since 48c8b79: the three statements changed to .toCoalgHom and the moved import were checked (elaboration clean, sorry the only warning; meaning unchanged; degenerate instances computed); the automatic checks all passed and the dependency check shows 0 problems; no seeded-sample target falls in the change. The Tau Ceti pin moved from 2fd255d to f98bd9c with this head and was re-read: it now proves the surjectivity criterion of §6.1 (CoalgHom.surjective_iff_forall_exists_mono_epi closes surjective_iff_forall_subquotient by exact) and has the Linear, MonoidalPreadditive and MonoidalLinear instances §0.1 plans (found by instance search), hence two P2 findings; one small correction on the description, three format notes carried.",
+  "text": "6136014142dcc297"
+ }
+}
