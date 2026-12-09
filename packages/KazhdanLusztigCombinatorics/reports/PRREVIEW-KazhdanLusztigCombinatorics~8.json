@@ -1,0 +1,16 @@
+{
+ "review": {
+  "status": "accepted",
+  "reviewer": "independent-review-PRREVIEW-KazhdanLusztigCombinatorics~8",
+  "head": "b48fb57c0be31ea565d77550aa7052bb6e8c4050",
+  "pr": 4814,
+  "folder": "KazhdanLusztigCombinatorics",
+  "date": "2026-12-09",
+  "findings": 0,
+  "blocking": 0,
+  "corrections": 0,
+  "format_notes": 0,
+  "notes": "incremental re-review of 3 changed lines since 9531ed5: the Needs line of 1.2 now names CoxeterSystem.heckeRightMatrix_eq_toMatrix_heckeRightMul; opened at the pinned Tau Ceti (Coxeter/Hecke/Matrix), statement and hypotheses (unit parameter, finite W) match the sentence, entries recomputed. Previous N01 repaired. Automatic checks all passed; depcheck 0 problems; Suggested.lean elaborates with six sorry warnings only; pull request text agrees with the head; no change outside the folder. Bjorner-Brenti locators not verifiable (text not held).",
+  "text": "903cfb38cfe613f1"
+ }
+}
