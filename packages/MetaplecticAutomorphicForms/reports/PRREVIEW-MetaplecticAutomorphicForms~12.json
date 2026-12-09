@@ -1,0 +1,27 @@
+{
+ "review": {
+  "status": "accepted",
+  "reviewer": "independent-review-PRREVIEW-MetaplecticAutomorphicForms~12",
+  "head": "0bcebc6d247eb967ae576cb530b312d564a556ac",
+  "pr": 4856,
+  "folder": "MetaplecticAutomorphicForms",
+  "date": "2026-12-09",
+  "findings": 0,
+  "blocking": 0,
+  "corrections": 6,
+  "format_notes": 2,
+  "notes": "review of the change against main: 65 changed lines since 6efc72c. Checked the four added sections (2.8a, 3.45, 3.45a, 3.45b) and the changed consumer paragraph: all identities, branches and conventions of 2.8a recomputed (including that F_S, not its inverse, lies over S); both cases of 3.45; the twist of 3.45a; the Steinberg vanishing of 3.45b against Atobe-Gan Theorem 4.1; GS23b and Kudla96 locators read; supplier sections AL.0.3.1, AL.1.2.5, SR.2.1 and the three consumers resolved. Seeded sample: no target is changed; 3.2a read where 3.45 uses it. Automatic checks all pass; dependency check 0 problems; Suggested.lean unchanged, elaborates with sorry warnings only. Six small corrections (one on untouched text) and two format notes, none blocking.",
+  "text": "f56a53b18a5fd6fd",
+  "carried": {
+   "from": "0bcebc6d247eb967ae576cb530b312d564a556ac",
+   "head": "c34e553dbb21402de4efe3f6f1d3a5b9b3e68707",
+   "findings": 5,
+   "lines": 18,
+   "folders": [
+    "MetaplecticAutomorphicForms"
+   ],
+   "corrections": true,
+   "onto": "ad23f86a5d105ff790c595e8509512f997a35cfa"
+  }
+ }
+}
