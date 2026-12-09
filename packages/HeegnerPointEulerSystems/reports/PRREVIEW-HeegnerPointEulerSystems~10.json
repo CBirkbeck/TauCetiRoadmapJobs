@@ -1,0 +1,16 @@
+{
+ "review": {
+  "status": "accepted",
+  "reviewer": "independent-review-PRREVIEW-HeegnerPointEulerSystems~10",
+  "head": "bc160634f3006c47a3d6f38ea9e678773fee410f",
+  "pr": 4867,
+  "folder": "HeegnerPointEulerSystems",
+  "date": "2026-12-09",
+  "findings": 0,
+  "blocking": 0,
+  "corrections": 1,
+  "format_notes": 0,
+  "notes": "review of the change against main: 14 changed lines since a0d9a08. Checked: the gap:abelian-scalar-image replacement in sections 7.2-7.3, the route table and two supplier contracts, against ArithmeticGaloisRepresentations section 6.7 at this head (agrees clause by clause) and against nekovar Propositions 6.1.1-6.1.2, printed p.35; the C2 argument recomputed at p=2, p=3 and ramified primes; cross-roadmap citations on the changed lines resolved on main or at this head; no other open head defines an ArithmeticGaloisRepresentations section 6.7. The previous review had no findings. The seeded sample lies outside the changed passages. Automatic checks all passed; depcheck 0 problems; Suggested.lean elaborates with no output; nothing changed outside the PR's own folders. One small correction: the description states no merge order with #4628/#4629, which edit the same section 7.3 Needs line.",
+  "text": "032ed3b05bc54fd2"
+ }
+}
