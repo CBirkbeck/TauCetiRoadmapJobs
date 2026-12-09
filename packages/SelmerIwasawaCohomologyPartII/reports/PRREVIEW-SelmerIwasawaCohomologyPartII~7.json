@@ -1,0 +1,16 @@
+{
+ "review": {
+  "status": "accepted",
+  "reviewer": "independent-review-PRREVIEW-SelmerIwasawaCohomologyPartII~7",
+  "head": "34bb5531cb1502d46705b18cece37aa9a588dbbf",
+  "pr": 4856,
+  "folder": "SelmerIwasawaCohomologyPartII",
+  "date": "2026-12-09",
+  "findings": 0,
+  "blocking": 0,
+  "corrections": 2,
+  "format_notes": 1,
+  "notes": "review of the change against main: 14 changed lines since 6efc72c. Checked: the replacement of gap hermitian-local-global (AdelicAlgebraicGroups) by HermitianFormsAndLattices §§3.1-3.2, 3.4 on main, against those sections and §2.4 (N=1 and N=2 coherence witnesses over Q(i) with p=3, and a negative control); the §2.1 locator (ltxzz §6.1, Notation 6.1.3, pp. 106-107), the only seeded target in changed text; the ltxzz locators of the switch (Definitions 3.2.1, 4.4.1, 5.2.6, Remark 4.2.5); the previous review's C02, now repaired; the record (8 layers kept); the dependency check (0 problems, no cycle through HermitianFormsAndLattices); the automatic checks (all pass); elaboration of the unchanged Suggested.lean (exit 0); the overlap check; and the description against the head (C01).",
+  "text": "ff0ba29b2a968e3c"
+ }
+}
