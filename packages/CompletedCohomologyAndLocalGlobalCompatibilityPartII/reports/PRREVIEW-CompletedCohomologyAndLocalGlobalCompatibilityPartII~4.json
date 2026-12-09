@@ -1,0 +1,16 @@
+{
+ "review": {
+  "status": "accepted",
+  "reviewer": "independent-review-PRREVIEW-CompletedCohomologyAndLocalGlobalCompatibilityPartII~4",
+  "head": "bc160634f3006c47a3d6f38ea9e678773fee410f",
+  "pr": 4867,
+  "folder": "CompletedCohomologyAndLocalGlobalCompatibilityPartII",
+  "date": "2026-12-09",
+  "findings": 0,
+  "blocking": 0,
+  "corrections": 4,
+  "format_notes": 0,
+  "notes": "review of the change against main: 60 changed lines since a0d9a08. Checked: the four closed gaps against the new supplier sections CompletedCohomologyAndLocalGlobalCompatibility §§5.9, 5.10, 5.12 and ModularityAndLanglandsExtensions §2.53 (hypotheses, prime ranges, weight dictionary h=k); every changed use in §§3.1, 3.2, 5.2-5.4, 6.1, 6.5 and the contracts; 22 source locators in changed passages (EP, CEGGPS, NAK, BIPD, EG, BIP), all matching; sampled targets 3.2, 5.2, 5.3, 6.5 (the rest lie in untouched text); no layer or item removed; dependency check 0 problems; Suggested.lean unchanged, elaborates with exit 0 and no declarations; all automatic checks passed; overlap check against the parent, PadicLocalLanglandsForGL2Qp, PotentialAutomorphyInfrastructurePartII, HilbertModularVarietiesAndShimuraCurvesPartII, ModpRepresentationsOfGL2OverLocalFields. Four non-blocking corrections: capture contract partly stated by §5.9; closure contract omits §5.11; mixed section references in 'From §5.10'; untouched extraction-line locators.",
+  "text": "032ed3b05bc54fd2"
+ }
+}
