@@ -1,0 +1,27 @@
+{
+ "review": {
+  "status": "accepted",
+  "reviewer": "independent-review-PRREVIEW-PotentialAutomorphyInfrastructurePartII~7",
+  "head": "0bcebc6d247eb967ae576cb530b312d564a556ac",
+  "pr": 4856,
+  "folder": "PotentialAutomorphyInfrastructurePartII",
+  "date": "2026-12-09",
+  "findings": 0,
+  "blocking": 0,
+  "corrections": 1,
+  "format_notes": 1,
+  "notes": "review of the change against main: 4 changed lines since 6efc72c. Checked: the two changed lines (Needs line of 0.10 and the AutomorphicFormsOnReductiveGroups contract) against that roadmap's section 2.26 at this head and against BLGGT14 Lemma 2.2.3 (statement, proof, use in Lemma 2.2.4); adversarial table with computed values on GL_1(R), GL_1(C), GL_2(R) and the twist step of the 0.10 route; no seeded-sample target lies in changed or affected text; automatic checks all pass; depcheck 0 problems (no UPWARD or CYCLE); Suggested.lean elaborates with no message and is unchanged; trial merge with the other open pull request touching this README merges it cleanly; pull request text consistent with the head. One small correction (Needs line wider than the route), one format note on untouched text.",
+  "text": "b3a25e461bf6c168",
+  "carried": {
+   "from": "0bcebc6d247eb967ae576cb530b312d564a556ac",
+   "head": "1f585104d834cc193b5b13e7eecd7c144b98230a",
+   "findings": 1,
+   "lines": 4,
+   "folders": [
+    "PotentialAutomorphyInfrastructurePartII"
+   ],
+   "corrections": true,
+   "onto": "57ead608e414584b831d803c1c203513f8560759"
+  }
+ }
+}
