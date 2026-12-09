@@ -1,0 +1,27 @@
+{
+ "review": {
+  "status": "accepted",
+  "reviewer": "independent-review-PRREVIEW-QSeriesPartitionsAndMockModularForms~20",
+  "head": "ac43bb3c9329ed9747e92b44973dcdccdeacc3b4",
+  "pr": 4811,
+  "folder": "QSeriesPartitionsAndMockModularForms",
+  "date": "2026-12-09",
+  "findings": 0,
+  "blocking": 0,
+  "corrections": 2,
+  "format_notes": 0,
+  "notes": "review of the change against main: 96 changed lines since 7d85c93. Checked: the previous review's one finding and its corrections (all repaired); the new units 3.6, 3.7 and 5.8 recomputed (q-Lucas at m=1..7, the transfer from QuantumEnvelopingAlgebras 0.3 and its exponent, Andrews-Gordon for r=0..3 to degree 25 with its q-difference route, the Rogers-Ramanujan theta quotients, S- and T-laws and rho relations); new locators read in FormichellaStraub2018, CGZ2017, Zagier2007 and, for the sampled 8.6, BruinierFunke2003; ModularForms 10E and QuantumEnvelopingAlgebras 0.3 resolved; dependency check 0 problems; elaboration gives 19 sorry warnings only; automatic checks all passed. Two small corrections (one on untouched text), none blocking.",
+  "text": "0b8b2a0a80f804d2",
+  "carried": {
+   "from": "ac43bb3c9329ed9747e92b44973dcdccdeacc3b4",
+   "head": "97f490e1ac13c3806b1564e42e17286329993653",
+   "findings": 1,
+   "lines": 2,
+   "folders": [
+    "QSeriesPartitionsAndMockModularForms"
+   ],
+   "corrections": true,
+   "onto": "d53749fa5cad76802c80ff5e24ac7e08170e5fda"
+  }
+ }
+}
