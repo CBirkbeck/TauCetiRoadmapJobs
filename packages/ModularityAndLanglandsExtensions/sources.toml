@@ -270,3 +270,39 @@ status = "certified"
 accessed = "2026-11-18"
 version_note = "arXiv v3"
 cited_for = ["2.6", "2.29"]
+
+[[source]]
+id = "bipd-2022"
+authors = "Gebhard Böckle, Ashwin Iyengar, Vytautas Paškūnas"
+title = "Zariski density of crystalline points"
+year = 2022
+doi = "10.1073/pnas.2221042120"
+arxiv = "2206.06944v1"
+locator_scheme = "theorem"
+locator = "Proposition 2.7"
+url = "https://arxiv.org/abs/2206.06944v1"
+fetched_from = "https://arxiv.org/pdf/2206.06944v1"
+fetched_at = "2026-12-09T08:35:54Z"
+sha256 = "a52a55f1185869db58c2d1b87cc0c09b2a91c400481b1c8a3e411c1014590a65"
+licence_class = "open-repository"
+status = "certified"
+accessed = "2026-12-09"
+version_note = "arXiv v1"
+cited_for = ["2.53"]
+
+[[source]]
+id = "emerton-gee-2023"
+authors = "Matthew Emerton, Toby Gee"
+title = "Moduli stacks of étale (φ, Γ)-modules and the existence of crystalline lifts"
+year = 2023
+locator_scheme = "theorem"
+locator = "Theorem 6.3.2"
+url = "https://www.math.uchicago.edu/~emerton/pdffiles/moduli.pdf"
+fetched_from = "https://www.math.uchicago.edu/~emerton/pdffiles/moduli.pdf"
+fetched_at = "2026-12-09T08:36:05Z"
+sha256 = "b8c522277ac29f85f4ab901d772acd5d4f9d3d733e36931cf6f4fbbf81c70b7e"
+licence_class = "author-page"
+status = "certified"
+accessed = "2026-12-09"
+version_note = "author copy of Annals of Mathematics Studies 215 (2023); pages as printed in the author copy"
+cited_for = ["2.53"]
