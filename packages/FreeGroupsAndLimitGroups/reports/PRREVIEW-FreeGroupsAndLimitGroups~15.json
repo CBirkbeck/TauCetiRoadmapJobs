@@ -1,0 +1,16 @@
+{
+ "review": {
+  "status": "needs_changes",
+  "reviewer": "independent-review-PRREVIEW-FreeGroupsAndLimitGroups~15",
+  "head": "99d8c59a76050cef782c66d7c43440f5b9bc4b6c",
+  "pr": 2221,
+  "folder": "FreeGroupsAndLimitGroups",
+  "date": "2026-12-09",
+  "findings": 1,
+  "blocking": 1,
+  "corrections": 3,
+  "format_notes": 1,
+  "notes": "review of the change against main: 3141 changed lines since 02729e8. Checked: the previous review had no finding to carry; the README at the merge base against the head section by section (no layer or item removed; the lines main added since the old merge base are all present; the reordering is a pure permutation); the new overview against Layers 6, 7, 10, 11; the sampled targets where they fall in changed passages (2.4, 5.6, 6.7, 7.9, 8.6a, 9.3, 9.5, 11.4b; 14 locators in KM02, IFT, ALG, VAR-I, KMS-ACTIONS, LENGTH); 16 library declarations at the pins; elaboration (13 sorry warnings only) and a one-tactic probe (all 13 open); automatic checks all passed; depcheck 0 problems. One finding (P2): the 11.4b forward clause with a fixed reconstruction tuple fails for S=[y,x] and exceeds IFT Theorem 8(2). Three small corrections to the description (stale #2205 head and conflict, 13 not 12 theorems and unmentioned reordering/overview, no order against other revisions of the folder) and one format note.",
+  "text": "07333e35b52b85a6"
+ }
+}
