@@ -1,0 +1,16 @@
+{
+ "review": {
+  "status": "accepted",
+  "reviewer": "independent-review-PRREVIEW-TightBindingAlphaModelDimensionlessConstants~17",
+  "head": "5a7b2edbcc84538b7ad663074eb40aa57ad855fe",
+  "pr": 3912,
+  "folder": "TightBindingAlphaModelDimensionlessConstants",
+  "date": "2026-12-09",
+  "findings": 0,
+  "blocking": 0,
+  "corrections": 1,
+  "format_notes": 0,
+  "notes": "incremental re-review of 19 changed lines since 6ce4a58: the previous finding R01 (source line of 8.1) and small corrections C01-C04 are repaired; the rewritten introduction of Layer 7 was recomputed on instances (the quoted identity fails only at a = 0: one small correction) and its physlib citation read at the repository; 7.1 and 7.2 recomputed; one-tactic probe on cubeSublattice_mul_self; cross-roadmap citations of 'Closing the model' resolved at the open heads; dependency check 0 problems; Suggested.lean elaborates with 43 sorry warnings only, no set_option; pull request text agrees with the head; one automatic check set aside as a false positive (a physlib name read as this roadmap's own).",
+  "text": "f0a7de9cbe01131d"
+ }
+}
