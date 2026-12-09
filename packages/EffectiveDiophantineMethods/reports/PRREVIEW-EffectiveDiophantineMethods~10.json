@@ -1,0 +1,27 @@
+{
+ "review": {
+  "status": "accepted",
+  "reviewer": "independent-review-PRREVIEW-EffectiveDiophantineMethods~10",
+  "head": "efa4dcac9b7996bf4a573256553de17f9e4b4714",
+  "pr": 4811,
+  "folder": "EffectiveDiophantineMethods",
+  "date": "2026-12-09",
+  "findings": 0,
+  "blocking": 0,
+  "corrections": 2,
+  "format_notes": 1,
+  "notes": "review of the change against main: 78 changed lines since 7d85c93. Folder unchanged since the previous review's head. Recomputed every value of the new sections 3.30-3.31 (discriminants, point counts over F_p and F_p^2, #J(F_p), class orders by Cantor arithmetic over Q and finite fields, the relations 13D, 9D, 3D, 19D); both source locators (Morton 1998 p. 93; Poonen arXiv v1 p. 6) read and agree; the seeded sample lies outside the changed text (3.20, cited by the change, read). Automatic checks all passed; Suggested.lean elaborates with sorry warnings only; dependency check 0 problems. Two small corrections (Downstream consumers line; one sentence of the description) and one format note on untouched text.",
+  "text": "bf8ca8f7eeaa8584",
+  "carried": {
+   "from": "efa4dcac9b7996bf4a573256553de17f9e4b4714",
+   "head": "873dfafdfd401e8de8d5851dcb1b21e9be081750",
+   "findings": 2,
+   "lines": 1,
+   "folders": [
+    "EffectiveDiophantineMethods"
+   ],
+   "corrections": true,
+   "onto": "7db37f0c66b921f3dcdc086ce8001fea57aaf5a0"
+  }
+ }
+}
