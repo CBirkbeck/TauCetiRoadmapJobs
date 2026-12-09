@@ -175,3 +175,22 @@ licence_class = "author-page"
 status = "certified"
 accessed = "2026-10-22"
 cited_for = ["1", "4"]
+
+[[source]]
+id = "Mozgovoy"
+authors = "Sergey Mozgovoy"
+title = "A computational criterion for the Kac conjecture"
+year = 2006
+doi = "10.1016/j.jalgebra.2007.02.018"
+arxiv = "math/0608321v2"
+locator_scheme = "theorem"
+locator = "Appendix A, Lemma 20 and Corollary 21"
+url = "https://arxiv.org/abs/math/0608321v2"
+fetched_from = "https://arxiv.org/pdf/math/0608321v2"
+fetched_at = "2026-12-09T03:37:25Z"
+sha256 = "c39dda125be411380c2d6aeb1487e01aa0c8992d312d81894a556d8128b61b3d"
+licence_class = "open-repository"
+status = "certified"
+accessed = "2026-12-09"
+version_note = "arXiv v2"
+cited_for = ["5.8"]
