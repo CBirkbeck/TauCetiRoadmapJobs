@@ -1,0 +1,16 @@
+{
+ "review": {
+  "status": "accepted",
+  "reviewer": "independent-review-PRREVIEW-AdelicAlgebraicGroups~37",
+  "head": "34bb5531cb1502d46705b18cece37aa9a588dbbf",
+  "pr": 4856,
+  "folder": "AdelicAlgebraicGroups",
+  "date": "2026-12-09",
+  "findings": 0,
+  "blocking": 0,
+  "corrections": 5,
+  "format_notes": 1,
+  "notes": "review of the change against main: 219 changed lines since 6efc72c. Checked every statement and Check of the new units 2.8, 3.9 and 4.15 by computation (an adversarial table with values), and the two new downstream-consumer rows against AutomorphicSpectralTheoryPartII and BorelRegulators at this head. Compared the README with the merge base: nothing removed or renumbered. Seeded sample: only 3.9 falls in the change, and it carries no locators; Arthur §8, pp. 37-39, was read for the suggested locators. Dependency check: 0 problems. Gate: one TeX hit (a code span across a line break) and the PR's own other folders, both false positives. Elaboration of the unchanged Suggested.lean: 19 sorry warnings, no errors. Overlap and ownership checked by object; conflict with the open revision that adds AA §2.6 confirmed by merge simulation.",
+  "text": "ff0ba29b2a968e3c"
+ }
+}
