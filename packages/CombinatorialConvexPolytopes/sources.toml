@@ -1,0 +1,51 @@
+schema = "tauceti-roadmap-sources/v1"
+roadmap = "CombinatorialConvexPolytopes"
+
+[[source]]
+id = "Hlineny2016"
+authors = "Petr Hliněný"
+title = "A Short Proof of Euler--Poincaré Formula"
+year = 2016
+arxiv = "1612.01271v3"
+locator_scheme = "section"
+locator = "§3"
+url = "https://arxiv.org/abs/1612.01271v3"
+fetched_from = "https://arxiv.org/pdf/1612.01271v3"
+fetched_at = "2026-12-09T04:51:01Z"
+sha256 = "0b412430c382df0419e691d376927ef97a4c73ce8f7fa367106a100eb9c51f9a"
+licence_class = "open-repository"
+status = "certified"
+accessed = "2026-12-09"
+version_note = "arXiv v3"
+cited_for = ["2.1"]
+
+[[source]]
+id = "Gallier2008"
+authors = "Jean Gallier"
+title = "Notes on Convex Sets, Polytopes, Polyhedra, Combinatorial Topology, Voronoi Diagrams and Delaunay Triangulations"
+year = 2008
+arxiv = "0805.0292v1"
+locator_scheme = "theorem"
+locator = "Theorems 7.4, 7.8, Corollary 7.5, Propositions 7.9, 7.10"
+url = "https://arxiv.org/abs/0805.0292v1"
+fetched_from = "https://arxiv.org/pdf/0805.0292v1"
+fetched_at = "2026-12-09T04:51:12Z"
+sha256 = "13ed4297c0f4eb60e8af0b6563dabc5b7f61188bfd032e9bfbf639014ed42388"
+licence_class = "open-repository"
+status = "certified"
+accessed = "2026-12-09"
+version_note = "arXiv v1"
+cited_for = ["3.2, 3.4, 3.5"]
+
+[[source]]
+id = "Pak2009"
+locator_scheme = "theorem"
+locator = "Theorems 8.1, 25.1, 25.3"
+url = "https://www.math.ucla.edu/~pak/geompol8.pdf"
+fetched_from = "https://www.math.ucla.edu/~pak/geompol8.pdf"
+fetched_at = "2026-12-09T04:51:38Z"
+sha256 = "2fa4730cdbcf16f401e3a708ba306dd5b19c4f85516a60aaa639056f51565879"
+licence_class = "author-page"
+status = "certified"
+accessed = "2026-12-09"
+cited_for = ["2.5, 3.3"]
