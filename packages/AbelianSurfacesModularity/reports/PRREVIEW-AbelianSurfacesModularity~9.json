@@ -1,0 +1,16 @@
+{
+ "review": {
+  "status": "needs_changes",
+  "reviewer": "independent-review-PRREVIEW-AbelianSurfacesModularity~9",
+  "head": "34bb5531cb1502d46705b18cece37aa9a588dbbf",
+  "pr": 4856,
+  "folder": "AbelianSurfacesModularity",
+  "date": "2026-12-09",
+  "findings": 1,
+  "blocking": 1,
+  "corrections": 1,
+  "format_notes": 1,
+  "notes": "review of the change against main: 2 changed lines since 6efc72c. Checked the sentence added to the gap:forward-singular-spin-transfer contract against ModularityAndLanglandsExtensions 3.9, 3.26 and 3.28 (main), EndoscopicTransferAndUnitaryTraceComparison 11.1 (head), GSp4NonregularModularityLifting 2.5 and ArithmeticGaloisRepresentations 5.3, and against BCGP21 Lemma 2.9.1 and BCGP25 1.8.17 and 1.8.22. R01 (P2): the remaining contract follows from ModularityAndLanglandsExtensions 3.28 and is addressed to an upstream supplier. Seeded sample in affected text: 6.3 and 6.6 verified against BCGP25 Theorem A and Theorem 9.5.5. Previous review's C01 repaired, N01 not (untouched). Automatic checks all passed; depcheck 0 problems; Suggested.lean elaborates with exit 0 and no declarations; no change outside the pull request's roadmap folders.",
+  "text": "ff0ba29b2a968e3c"
+ }
+}
