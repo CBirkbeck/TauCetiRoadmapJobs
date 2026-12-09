@@ -1,0 +1,16 @@
+{
+ "review": {
+  "status": "accepted",
+  "reviewer": "independent-review-PRREVIEW-FreeGroupsAndLimitGroups~22",
+  "head": "4c55b09a895c10d8ccdb5fcddc91ffd380e28f37",
+  "pr": 2205,
+  "folder": "FreeGroupsAndLimitGroups",
+  "date": "2026-12-09",
+  "findings": 0,
+  "blocking": 0,
+  "corrections": 0,
+  "format_notes": 2,
+  "notes": "incremental re-review of 121 changed lines since a20ee95: the four small corrections of the previous review (C01-C04) are repaired, the two format notes are carried. Checked: 41 library declarations named in the changed passages by #check at the pins (Tau Ceti f98bd9c, Mathlib 9a422c5), all resolving; the Grushko headlines on TauCeti.GrushkoDecomposition computed on the trivial group, Z and Z/2*Z; one-tactic probes of the changed statements (none closes); Suggested.lean elaborates with 10 sorry warnings only; automatic checks all passed; dependency check 0 problems; no change outside the folder; title and description read against the head, nothing to correct. No seeded-sample target falls in a changed passage, so no source locator was re-read.",
+  "text": "7b889fefb868deeb"
+ }
+}
