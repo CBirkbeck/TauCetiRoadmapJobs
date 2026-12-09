@@ -1,0 +1,16 @@
+{
+ "review": {
+  "status": "needs_changes",
+  "reviewer": "independent-review-PRREVIEW-PadicHodgeRegulators~18",
+  "head": "e0cd262fbbe7d888bf3e1e72c0131fea27ff4e9c",
+  "pr": 4880,
+  "folder": "PadicHodgeRegulators",
+  "date": "2026-12-09",
+  "findings": 1,
+  "blocking": 1,
+  "corrections": 3,
+  "format_notes": 2,
+  "notes": "review of the change against main: 94 changed lines since a7c9b7b. Checked every changed passage (1.0, 1.1, 1.2, 1.4, 1.7, Needs of 7.7, Layer 7 dependencies, ownership paragraph, supplier contracts) against the suppliers at this head; recomputed the dual exponential, its kernel and its trace compatibility on V=Q_p and Q_p(1). One finding (P2): NoncommutativeAndEquivariantIwasawa F.6 and 7.15 now cite PadicHodgeRegulators 1.4 and 1.6 while this roadmap consumes F.6, so the two supply each other. No seeded sample target lies in a changed passage; Kato1993 and Kato2004 not readable. Automatic checks all pass; elaboration gives sorry warnings only; dependency check 0 problems (it reads other roadmaps from main).",
+  "text": "e1c7bda27f848f13"
+ }
+}
