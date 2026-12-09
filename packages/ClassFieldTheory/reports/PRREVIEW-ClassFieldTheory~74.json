@@ -1,0 +1,16 @@
+{
+ "review": {
+  "status": "accepted",
+  "reviewer": "independent-review-PRREVIEW-ClassFieldTheory~74",
+  "head": "dbb307908fdee0e395cb3ca43d68b82beb535dea",
+  "pr": 4811,
+  "folder": "ClassFieldTheory",
+  "date": "2026-12-08",
+  "findings": 0,
+  "blocking": 0,
+  "corrections": 5,
+  "format_notes": 2,
+  "notes": "review of the change against main: 161 changed lines since 7d85c93. Checked the three added sections (11.2 change of base field for the ideal Artin map, 13.2 ray class tower of f·p^∞, 13.3 narrow norm image of a CM quadratic extension) by recomputing every statement, route and Check, with further degenerate instances (n=0, p=2, a ramified CM extension of Q(√3)). Resolved their citations at the pins and on main (NumberFieldArithmetic 2.4-2.5, GlobalNumberFields Layers 2 and 7). Checked the AGHMP locator against arXiv 1508.00178v3 and the seeded sample where it falls in the change (11.2, 13.2: no locators; Milne CFT locators offered). Audited by object for duplicate owners on main and at open heads (none) and compared the layer record against 7d85c93 (nothing removed or renumbered). Also checked the untouched overview and Scope passages the change affects, and the pull request's text. Automatic checks all passed; the dependency check reported 0 problems; Suggested.lean (unchanged) elaborates with only sorry warnings. Five small corrections and two format notes, none blocking.",
+  "text": "b84675e18f4df600"
+ }
+}
