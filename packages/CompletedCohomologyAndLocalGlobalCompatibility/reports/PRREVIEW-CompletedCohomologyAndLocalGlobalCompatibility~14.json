@@ -1,0 +1,27 @@
+{
+ "review": {
+  "status": "accepted",
+  "reviewer": "independent-review-PRREVIEW-CompletedCohomologyAndLocalGlobalCompatibility~14",
+  "head": "71836618da0985ea68d50c8a04c45df0b4261cc8",
+  "pr": 4867,
+  "folder": "CompletedCohomologyAndLocalGlobalCompatibility",
+  "date": "2026-12-09",
+  "findings": 0,
+  "blocking": 0,
+  "corrections": 1,
+  "format_notes": 0,
+  "notes": "review of the change against main: 104 changed lines since a0d9a08. Checked the new sections 5.9-5.12, the 5.3 needs line, supplier contract 9, the Layer 5 dependencies and downstream-consumers sentences and the fifteen code-span lines against EP, CEGGPS, BHS (author version), NAK14 and EM11 at their locators (19 locators); seeded sample where it falls in the change (5.10, 4.4). Previous R01, C01, C02, N01, N02 repaired; the previous question on 5.10(1) is now small correction C01. Automatic checks all passed; depcheck 0 problems; Suggested.lean unchanged and elaborates with no output. One licence question for the human reviewers.",
+  "text": "fbb637fdd4aefbd1",
+  "carried": {
+   "from": "71836618da0985ea68d50c8a04c45df0b4261cc8",
+   "head": "46ac2f1c9e75d7c60a337499ac566258dfadd0d7",
+   "findings": 1,
+   "lines": 6,
+   "folders": [
+    "CompletedCohomologyAndLocalGlobalCompatibility"
+   ],
+   "corrections": true,
+   "onto": "c2c8a27134724bee331f2a6f3ae82b585b94805b"
+  }
+ }
+}
