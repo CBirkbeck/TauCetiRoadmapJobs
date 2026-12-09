@@ -367,3 +367,18 @@ licence_class = "open-repository"
 status = "certified"
 accessed = "2026-12-09"
 cited_for = ["5.8"]
+
+[[source]]
+id = "DGS94"
+authors = "Bernard Dwork, Giovanni Gerotto, Francis J. Sullivan"
+title = "An introduction to G-functions"
+year = 1994
+venue = "Annals of Mathematics Studies 133, Princeton University Press"
+doi = "10.1515/9781400882540"
+locator_scheme = "theorem"
+locator = "Theorem VII.2.1; VII.2.(2.1), p. 226; VII.2.(2.3), p. 227"
+url = "https://doi.org/10.1515/9781400882540"
+licence_class = "none"
+status = "uncertified"
+version_note = "paywalled; cited by its locator without the text, at the locators CDT (proof of Theorem 7.3.3) gives"
+cited_for = ["5.8"]
