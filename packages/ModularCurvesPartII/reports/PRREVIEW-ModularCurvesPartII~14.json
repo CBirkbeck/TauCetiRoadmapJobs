@@ -1,0 +1,16 @@
+{
+ "review": {
+  "status": "accepted",
+  "reviewer": "independent-review-PRREVIEW-ModularCurvesPartII~14",
+  "head": "55cb48fac3bdf98887ad906d6f476b9f6dceabe7",
+  "pr": 5059,
+  "folder": "ModularCurvesPartII",
+  "date": "2026-12-09",
+  "findings": 0,
+  "blocking": 0,
+  "corrections": 1,
+  "format_notes": 1,
+  "notes": "review of the change against main: 96 changed lines since b1afaa5. Checked the four new units (5.22, 6.8, 8.8, 17.11) by computation on degenerate and boundary cases, every internal and supplier section they cite (ModularCurves 0.4, 0.5, 2.1, 2.5, 2.6, 3.3, 5.2, 5.3; ComplexComparisonPartII C1.9), the consumer contracts they close (AnticyclotomicLocalUnits 5.8, 6.3-6.4; ModularFormsPartII 5.1, 5.4; PotentialAutomorphyDworkMotivesPartII 9.11-9.12), the merge-base README as a record (nothing removed), the PR text, and wording against Milne MF. Seeded sample: no target lies in changed or affected text. Automatic checks all passed; depcheck 0 problems; Suggested.lean unchanged and elaborates with sorry warnings only.",
+  "text": "70a56f0989447868"
+ }
+}
