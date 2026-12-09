@@ -1,0 +1,16 @@
+{
+ "review": {
+  "status": "accepted",
+  "reviewer": "independent-review-PRREVIEW-DelaunayTriangulations~1",
+  "head": "897f9cbc801d1e21743e9147fdbac120baa05f86",
+  "pr": 4857,
+  "folder": "DelaunayTriangulations",
+  "date": "2026-12-09",
+  "findings": 0,
+  "blocking": 0,
+  "corrections": 1,
+  "format_notes": 1,
+  "notes": "Full review. Every statement, route, Check and example recomputed by hand or by exact enumeration (pentagon flip chains, six cocircular points); Suggested.lean elaborated (15 sorry warnings only), one-tactic probe closed none of the 15 theorems, 17 Mathlib and 9 Tau Ceti declarations opened at the pins; dependency check clean (0 problems); automatic checks all passed. The 15 sampled Shewchuk locators could not be verified: the sources service found no legal copy of the notes, so wording and arrangement were not compared with the source (flagged to the human reviewers).",
+  "text": "79a247dbfe111b2c"
+ }
+}
