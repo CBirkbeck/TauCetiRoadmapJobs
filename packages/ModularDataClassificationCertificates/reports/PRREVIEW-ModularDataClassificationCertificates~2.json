@@ -1,0 +1,16 @@
+{
+ "review": {
+  "status": "needs_changes",
+  "reviewer": "independent-review-PRREVIEW-ModularDataClassificationCertificates~2",
+  "head": "d89e6f662ab53ce73409d3eead588c89495b28ca",
+  "pr": 4815,
+  "folder": "ModularDataClassificationCertificates",
+  "date": "2026-12-09",
+  "findings": 3,
+  "blocking": 3,
+  "corrections": 5,
+  "format_notes": 3,
+  "notes": "Full re-review. Previous findings checked one by one (R01 repaired, R02 partly, corrections repaired except the supplier of the comparison). Sample: all seven sections against Ng-Rowell-Wen v2 (abstract, I.C, Propositions II.1 and II.4, III, VI.A-C, Table VII, Appendix G rank 2) and ABPP2023 (section 1, Proposition 4.1, 5.2, Lemma 5.3, Proposition 5.4); EGNO 8.13.8 for the categorical balancing. Rank-two members and Z/3 Check recomputed numerically; rank-two classification derived by hand. Suggested.lean elaborates (three sorry warnings only), one-tactic probes close nothing, a rank-two statement elaborates. Dependency check: 0 problems; automatic checks all passed; no change outside the folder. BraidedFusionAndModularData read at its open head. Not verified: sections IV-V of Ng-Rowell-Wen in full, Appendix G lists for ranks 3-12.",
+  "text": "c06123a5f5387042"
+ }
+}
