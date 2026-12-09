@@ -1,0 +1,36 @@
+{
+ "review": {
+  "status": "accepted",
+  "reviewer": "independent-review-PRREVIEW-EllipticCurves~12",
+  "head": "a1addea0416944c496ea37a50b870d01fa88b325",
+  "pr": 4811,
+  "folder": "EllipticCurves",
+  "date": "2026-12-09",
+  "findings": 0,
+  "blocking": 0,
+  "corrections": 1,
+  "format_notes": 2,
+  "notes": "incremental re-review of 1 changed lines since efa4dca: the merge of main removes the bare `import Mathlib` from Suggested.lean (now identical to main's) and moves the pins; the README is unchanged. Suggested.lean elaborates with four sorry warnings only; automatic checks all passed; dependency check 0 problems; every file changed against main is in one of the pull request's own folders. The seeded sample (No schemes, Out of scope, Complex uniformisation, Already in Tau Ceti, Pinned sources) was read and its 119 library names resolved at the new pins: one stale name (small correction C01, untouched text). The previous review had no finding; its two format notes are carried; D01 stands. The pull request's text on EllipticCurves agrees with the head. Adversarial table: four rows with computed values.",
+  "deferred": [
+   {
+    "id": "D01",
+    "severity": "P2",
+    "title": "The Layer 3 unit restates the Eichler–Deuring mass identity and the j = 0, 1728 criteria, which ModularCurvesPartII §12.1 on `main` already owns",
+    "where": "ModularCurvesPartII §12.1 and AnticyclotomicLocalUnits §5.4 cite EllipticCurves Layer 3",
+    "raised": "PRREVIEW-EllipticCurves~10"
+   }
+  ],
+  "text": "394fcdea0d3986be",
+  "carried": {
+   "from": "a1addea0416944c496ea37a50b870d01fa88b325",
+   "head": "5f7bb0faac296dc66811a79ee3eac44fd4468066",
+   "findings": 1,
+   "lines": 2,
+   "folders": [
+    "EllipticCurves"
+   ],
+   "corrections": true,
+   "onto": "1386631dff08245c7ab3dfc33aefc8bfa2efd726"
+  }
+ }
+}
