@@ -1,0 +1,27 @@
+{
+ "review": {
+  "status": "accepted",
+  "reviewer": "independent-review-PRREVIEW-OrdinaryAutomorphicFormsAndModularityLifting~9",
+  "head": "0274a6ae727a11b57feeb2df55f3aa9faf0f4129",
+  "pr": 4867,
+  "folder": "OrdinaryAutomorphicFormsAndModularityLifting",
+  "date": "2026-12-09",
+  "findings": 0,
+  "blocking": 0,
+  "corrections": 2,
+  "format_notes": 2,
+  "notes": "review of the change against main: 26 changed lines since a0d9a08. Checked the new section 6.15 against Dasgupta-Kakde-Ventullo Theorem 4.1, section 3.1 and footnote 3 (arXiv v1), its three Checks by computation, its local normalization against the pinned geometricArtinMap, the cited PadicFamilies 5.10-5.13 and ClassFieldTheory Layers 7, 11, 12 on main, the consumer IntegralIwasawaTheoryPartII 4.1, and the pull request's text. Folder unchanged since the previously reviewed head; that review's two small corrections and two format notes stand. Automatic checks all passed; dependency check 0 problems; Suggested.lean elaborates with four sorry warnings only. The seeded sample lies in untouched, unaffected text and was not read. Published pagination of the source and Wiles 1988 not verifiable.",
+  "text": "4cb55a0913e84e22",
+  "carried": {
+   "from": "0274a6ae727a11b57feeb2df55f3aa9faf0f4129",
+   "head": "e06774a256421ccd3a0ca04420565ce265d2ceaa",
+   "findings": 1,
+   "lines": 6,
+   "folders": [
+    "OrdinaryAutomorphicFormsAndModularityLifting"
+   ],
+   "corrections": true,
+   "onto": "8bf3c9d93a33c0e54a3557fcd139902c9a18ec8a"
+  }
+ }
+}
