@@ -1,0 +1,16 @@
+{
+ "review": {
+  "status": "accepted",
+  "reviewer": "independent-review-PRREVIEW-JackIntegralTransforms~10",
+  "head": "c4f20199327f49b62924710fe175e043732c74d0",
+  "pr": 4816,
+  "folder": "JackIntegralTransforms",
+  "date": "2026-12-09",
+  "findings": 0,
+  "blocking": 0,
+  "corrections": 1,
+  "format_notes": 0,
+  "notes": "incremental re-review of 19 changed lines since 06261e7: the previous report had no findings; its C01 and N01 are repaired. The rewritten survey paragraph and reference entry were read against Roesler2002 (arXiv:math/0210366v1) at 4 locators with printed pages; adversarial rows with computed values for the Fourier-type versus Laplace distinction and for 2.2; no seeded-sample target lies in a changed passage. Automatic checks all passed; dependency check 0 problems; Suggested.lean unchanged and elaborates with three sorry warnings only; no file changed outside the folder. One small correction: the description still describes the removed candidate/remembered-article wording.",
+  "text": "31f80a5010e06796"
+ }
+}
