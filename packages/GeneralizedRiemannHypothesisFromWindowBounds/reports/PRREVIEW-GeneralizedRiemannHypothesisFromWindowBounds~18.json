@@ -1,0 +1,24 @@
+{
+ "review": {
+  "status": "accepted",
+  "reviewer": "independent-review-PRREVIEW-GeneralizedRiemannHypothesisFromWindowBounds~18",
+  "head": "ac43bb3c9329ed9747e92b44973dcdccdeacc3b4",
+  "pr": 4811,
+  "folder": "RiemannHypothesisForDirichletLFunctions/GeneralizedRiemannHypothesisFromWindowBounds",
+  "date": "2026-12-09",
+  "findings": 0,
+  "blocking": 0,
+  "corrections": 1,
+  "format_notes": 0,
+  "notes": "review of the change against main: 6 changed lines since 7d85c93. The three changed sentences of 6.22 and 6.23 (gap:dirichlet-zero-count-error replaced by ExplicitZetaBounds §5.3) were read against ExplicitZetaBounds §5.3 on main and ExplicitPrimeCounting §§6.1, 6.3, 6.5 at this head, with computed instances (q = 3, T = 15; conductor 1 as negative control; the minimum of (phi(q) log q)^2 above 20 000; the cyclotomic bound at q <= 3). Sampled target 6.23 lies in the change; the other fourteen sampled targets lie outside the changed and affected text. No layer, item or Lean declaration removed. Automatic checks all passed; depcheck 0 problems; Suggested.lean elaborates with 11 sorry warnings only. One small correction carried over from the previous review (the description does not name the conflict with #3027 in this README).",
+  "text": "02e33a33d8e99894",
+  "carried": {
+   "from": "ac43bb3c9329ed9747e92b44973dcdccdeacc3b4",
+   "head": "ac43bb3c9329ed9747e92b44973dcdccdeacc3b4",
+   "findings": 1,
+   "lines": 0,
+   "folders": [],
+   "corrections": true
+  }
+ }
+}
