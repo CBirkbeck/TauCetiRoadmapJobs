@@ -1,0 +1,25 @@
+{
+ "review": {
+  "status": "accepted",
+  "reviewer": "independent-review-PRREVIEW-EllipticCurves~11",
+  "head": "efa4dcac9b7996bf4a573256553de17f9e4b4714",
+  "pr": 4811,
+  "folder": "EllipticCurves",
+  "date": "2026-12-09",
+  "findings": 0,
+  "blocking": 0,
+  "corrections": 0,
+  "format_notes": 2,
+  "notes": "review of the change against main: 228 changed lines since 7d85c93. Checked: every statement and Check of the five new units (Layers 2-5) and of the extended Layer 1 formal-group item, recomputed (adversarial table with values); the four BKO21 locators against the text; the Tau Ceti and Mathlib declarations the new text names, at the pin; the consumers' citations at this head; the seeded sample (untouched text, read); the record (12 layers kept, no heading changed); depcheck 0 problems; Suggested.lean elaborates with four sorry warnings only; automatic checks all passed. Previous C01-C03 and N02 repaired, N01 partly; R01 deferred as D01 (stands). Two format notes on untouched text. AEC/ATAEC not readable.",
+  "deferred": [
+   {
+    "id": "D01",
+    "severity": "P2",
+    "title": "The Layer 3 unit restates the Eichler–Deuring mass identity and the j = 0, 1728 criteria, which ModularCurvesPartII §12.1 on `main` already owns",
+    "where": "ModularCurvesPartII §12.1 and AnticyclotomicLocalUnits §5.4 cite EllipticCurves Layer 3",
+    "raised": "PRREVIEW-EllipticCurves~10"
+   }
+  ],
+  "text": "146a624c23c728dd"
+ }
+}
