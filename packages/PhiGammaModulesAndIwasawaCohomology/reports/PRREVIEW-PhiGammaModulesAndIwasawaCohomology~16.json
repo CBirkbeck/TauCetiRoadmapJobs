@@ -1,0 +1,16 @@
+{
+ "review": {
+  "status": "needs_changes",
+  "reviewer": "independent-review-PRREVIEW-PhiGammaModulesAndIwasawaCohomology~16",
+  "head": "035b47c8e93b32df109bd017181894ea1bef0b86",
+  "pr": 4880,
+  "folder": "PhiGammaModulesAndIwasawaCohomology",
+  "date": "2026-12-09",
+  "findings": 3,
+  "blocking": 3,
+  "corrections": 3,
+  "format_notes": 1,
+  "notes": "review of the change against main: 139 changed lines since a7c9b7b. Checked every added or changed passage (Summary, Conventions, 3.4.1, 3.4a, 3.6, 3.6a, 3.7, 5.6a, 5.7, 6.0, 6.1, supplier contracts, references) and the untouched sections whose base field the new Conventions alter. Sources read at their locators: Herr, Loeffler-Zerbes, Liu, KPX, Berger (Wach and differential equations), Cherbonnier-Colmez 1999; seeded sample checked where it falls in changed or affected text (3.4a, 3.7, KPX locators of 3.1/3.2/3.4). Supplier sections F.3, F.6, F.6.1-F.6.3 and P9.0 resolved; dependency check 0 problems; automatic checks all passed; Suggested.lean elaborates with sorry the only warning. Findings: 5.1 asserts a finiteness false over an infinite residue field and is not placed on the finite base (P2); 5.7 gives the all-level criterion two base fields (P2); 3.6 lost the statement of the affinoid comparison (P2).",
+  "text": "e1c7bda27f848f13"
+ }
+}
