@@ -1,0 +1,26 @@
+{
+ "review": {
+  "status": "accepted",
+  "reviewer": "independent-review-PRREVIEW-QSeriesPartitionsAndMockModularForms~22",
+  "head": "8679e9971c6670709d8ed3558d3ad284b0982376",
+  "pr": 4811,
+  "folder": "QSeriesPartitionsAndMockModularForms",
+  "date": "2026-12-09",
+  "findings": 0,
+  "blocking": 0,
+  "corrections": 1,
+  "format_notes": 0,
+  "notes": "incremental re-review of 6 changed lines since ac43bb3. Checked: the previous report had no findings; its C01 (the §3.6 locator covers m>=2) is repaired and the added clause on m=1 was recomputed (228 cases, G(n,k)(1)=Ring.choose n k) and read against FormichellaStraub2018 Theorem 1.7 (seeded-sample target §3.6); the code-span changes in §3.7 and the QuantumEnvelopingAlgebras supplier paragraph alter no formula; its C02 (line-number locators in untouched text) is carried as a small correction. Automatic checks all passed; dependency check 0 problems; Suggested.lean elaborates with 19 sorry warnings only and is unchanged; the diff outside the pull request's own folders is empty; the pull request's text agrees with the head.",
+  "text": "4d07692b069dc0f3",
+  "carried": {
+   "from": "8679e9971c6670709d8ed3558d3ad284b0982376",
+   "head": "7389045cfe800322c037d548b9690b345fab5375",
+   "findings": 1,
+   "lines": 146,
+   "folders": [
+    "QSeriesPartitionsAndMockModularForms"
+   ],
+   "corrections": true
+  }
+ }
+}
