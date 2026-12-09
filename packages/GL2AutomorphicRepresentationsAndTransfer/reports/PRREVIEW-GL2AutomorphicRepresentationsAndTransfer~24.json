@@ -1,0 +1,16 @@
+{
+ "review": {
+  "status": "needs_changes",
+  "reviewer": "independent-review-PRREVIEW-GL2AutomorphicRepresentationsAndTransfer~24",
+  "head": "34bb5531cb1502d46705b18cece37aa9a588dbbf",
+  "pr": 4856,
+  "folder": "GL2AutomorphicRepresentationsAndTransfer",
+  "date": "2026-12-09",
+  "findings": 1,
+  "blocking": 1,
+  "corrections": 2,
+  "format_notes": 2,
+  "notes": "review of the change against main: 124 changed lines since 6efc72c; checked the seven new units R16.2.14-R16.2.16, R16.3.10, R16.3.11, R17.3.13 and R17.4.18 by computation (adversarial table with values), every supplier citation they make against main, and the five consumer back-references; verified wal85 Lemma I.1, Lemmas I.2.1-I.2.2 and section II.1 and ip23 section 3.2 (arXiv v2), plus jl70-ubc Proposition 2.9 and Theorem 2.13 for C01; bh06 and the printed ip23 page not readable; seeded sample: none of the 13 targets lies in changed or affected text; automatic checks: TeX-syntax hits real (N01, N02), dependency check 0 problems, elaboration exit 0 with 19 sorry warnings only, no change outside the pull request's folders; one finding R01 (P2): R17.3.13 restates AutomorphicFormsOnReductiveGroups section 5.7 (rationality field, GL2 exact descent) without citing it.",
+  "text": "e480b7f059d0d7fa"
+ }
+}
