@@ -1,0 +1,16 @@
+{
+ "review": {
+  "status": "accepted",
+  "reviewer": "independent-review-PRREVIEW-DAHAQuantumInvariants~7",
+  "head": "97bb31d7f45485d1fcd80aba1c861267fd9e72d2",
+  "pr": 4845,
+  "folder": "DAHAQuantumInvariants",
+  "date": "2026-12-09",
+  "findings": 0,
+  "blocking": 0,
+  "corrections": 0,
+  "format_notes": 1,
+  "notes": "incremental re-review of 18 changed lines since 2df0a3a: the previous C01 is repaired; the new field embedding, reciprocal fibre Q_T and braiding identity of 2.3 were computed (eigenvalues for general N, the two-colour block) and resolved against TypeAHeckeAlgebras 4.7, 2.4, 3.10, 3.11 and QuantumEnvelopingAlgebras Layer 1 and 2.3 on main and GenericQuantumGroupTensorCategories at its open head; seeded sample: 2.3 falls in the change, no locator added; automatic checks all passed, Suggested.lean elaborates with two sorry warnings only, dependency check 0 problems, no change outside the folder; pull-request text agrees with the head.",
+  "text": "a898568935ef44fa"
+ }
+}
