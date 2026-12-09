@@ -1,0 +1,15 @@
+schema = "tauceti-roadmap-sources/v1"
+roadmap = "ExplicitExpLogBounds"
+
+[[source]]
+id = "DLMF14"
+locator_scheme = "equation"
+locator = "1.4.36"
+url = "https://dlmf.nist.gov/1.4"
+fetched_from = "https://dlmf.nist.gov/1.4"
+fetched_at = "2026-12-09T21:30:27Z"
+sha256 = "6e916c84cb397115a7f400001eab0b62d4c92551cc0559df1114d9d6aaaaed19"
+licence_class = "institutional"
+status = "certified"
+accessed = "2026-12-09"
+cited_for = ["1.1"]
