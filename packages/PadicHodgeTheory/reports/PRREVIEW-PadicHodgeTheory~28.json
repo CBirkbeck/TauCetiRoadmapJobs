@@ -1,0 +1,37 @@
+{
+ "review": {
+  "status": "accepted",
+  "reviewer": "independent-review-PRREVIEW-PadicHodgeTheory~28",
+  "head": "a9fb820d39bf68a5520712845261a7f7a4950f9e",
+  "pr": 4856,
+  "folder": "PadicHodgeTheory",
+  "date": "2026-12-10",
+  "findings": 0,
+  "blocking": 0,
+  "corrections": 2,
+  "format_notes": 0,
+  "notes": "incremental re-review of 12 changed lines since 805936a. Checked: the rewritten §8.4 (new compatibility target at general perfect residue field, locator range, Mumford–Tate and specialization route) against Kisin–Madapusi Pera–Shin (1.3.3), (1.3.4.2), Prop. 1.3.7 at their printed pages, against own §§7.2, 7.3, 8.1–8.3 and against FiniteFlatGroupsAndIntegralPadicHodgeTheory §R07.4.19, AbelianSchemesAndArithmeticModuli §A4.CR.7.2, ShimuraVarieties §§7.0i–7.0j on main; the four changed list lines; previous R01 and C01 repaired, C02 deferred (D01 stands). Seeded sample: only §8.4 falls in the change. Automatic checks all passed; depcheck 0 problems; Suggested.lean elaborates with sorry the only warning; description read against the head. Two small corrections (route for the compatibility target at general residue field; §8.4 id shared with #4811), none blocking.",
+  "deferred": [
+   {
+    "id": "D01",
+    "severity": "",
+    "title": "C02: ShimuraVarietiesPartII §0.6 (its *Needs:* lines 159 and 181 at this head) still cites \"PadicHodgeTheory §8.5\", which this README does not have.",
+    "where": "ShimuraVarietiesPartII §0.6 must cite the family comparison's owner instead",
+    "raised": "PRREVIEW-PadicHodgeTheory~26"
+   }
+  ],
+  "text": "3f35d95a23acaf8e",
+  "supplier_gaps": "add",
+  "carried": {
+   "from": "a9fb820d39bf68a5520712845261a7f7a4950f9e",
+   "head": "2c26c4cb68ce7c26cf270eb282a02760655d3bc6",
+   "findings": 2,
+   "lines": 5,
+   "folders": [
+    "PadicHodgeTheory"
+   ],
+   "corrections": true,
+   "onto": "eb32a7723b163a15b32ddde2dbaa992a539e3e8c"
+  }
+ }
+}
