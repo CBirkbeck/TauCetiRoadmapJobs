@@ -1,0 +1,25 @@
+{
+ "review": {
+  "status": "accepted",
+  "reviewer": "independent-review-PRREVIEW-KloostermanSheavesAndBesselIsocrystals~9",
+  "head": "55cb48fac3bdf98887ad906d6f476b9f6dceabe7",
+  "pr": 5059,
+  "folder": "KloostermanSheavesAndBesselIsocrystals",
+  "date": "2026-12-10",
+  "findings": 0,
+  "blocking": 0,
+  "corrections": 2,
+  "format_notes": 1,
+  "notes": "review of the change against main: 16 changed lines since b1afaa5. Checked the route and Needs line of 5.2, the Layer 5 Dependencies, the scope bullet and the supplier contract against GlobalShtukasAndFunctionFieldLanglands 1.22 (added by this pull request) and against V. Lafforgue Proposition 2.1 (p. 461); recomputed the bound on rank-two Kloosterman sums for q = 2, 3; resolved the supplier citations 0.10, 0.14, 1.4, 1.12, 1.22 at this head. Seeded sample: no target lies in changed or affected text. Automatic checks all passed; dependency check 0 problems; Suggested.lean (unchanged) elaborates with four sorry warnings only. Two small corrections (a stale sentence of the description; Wan93 first page in untouched text) and one format note, none blocking; 11 gaps inherited from main in untouched text.",
+  "text": "c614522c1f571a5f",
+  "supplier_gaps": "add",
+  "carried": {
+   "from": "55cb48fac3bdf98887ad906d6f476b9f6dceabe7",
+   "head": "55cb48fac3bdf98887ad906d6f476b9f6dceabe7",
+   "findings": 1,
+   "lines": 0,
+   "folders": [],
+   "corrections": true
+  }
+ }
+}
