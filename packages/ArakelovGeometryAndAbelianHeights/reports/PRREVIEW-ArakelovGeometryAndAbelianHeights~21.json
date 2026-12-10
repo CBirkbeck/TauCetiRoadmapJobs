@@ -1,0 +1,37 @@
+{
+ "review": {
+  "status": "accepted",
+  "reviewer": "independent-review-PRREVIEW-ArakelovGeometryAndAbelianHeights~21",
+  "head": "2af33df689d70761f1aed3f5e39a3eed3c57e4f7",
+  "pr": 4811,
+  "folder": "ArakelovGeometryAndAbelianHeights",
+  "date": "2026-12-10",
+  "findings": 0,
+  "blocking": 0,
+  "corrections": 2,
+  "format_notes": 4,
+  "notes": "incremental re-review of 27 changed lines since fac0236: the new section 5.10 (cubist models of symmetric ample line bundles), one Dependencies sentence and one Downstream consumers sentence. Checked: the statement against Bost 1996 section 4.2 / Theoreme 4.2 (pp. 128-130) and Pazuki Definition 3.1 and Theorem 3.4 (normalisation, slope formula, rank, isometric translations, base change); both Checks recomputed; the five supplier citations (AbelianSchemesAndArithmeticModuli A1.5, A2.4, A3.6, A5.2; NeronModelsAndSemistableAbelianVarieties 3.10) opened and tabulated; the consumer's citations of 5.10; duplication by object (cubist models); pull request text. Automatic checks all passed; depcheck 0 problems; Suggested.lean elaborates with no output (no declarations). Previous C01 settled in the live description; N01-N04 restated; D01 stands. The seeded sample lies in untouched text.",
+  "deferred": [
+   {
+    "id": "D01",
+    "severity": "",
+    "title": "C01: whichever of this pull request and #3027 merges second must make §3.7 cite §1.2a (ii) and (iv) of this README for the symmetric-power metrics and their base change, and point its `Sym²` Check the",
+    "where": "#3027's §1.2a, cited from §3.7 by whichever pull request merges second",
+    "raised": "PRREVIEW-ArakelovGeometryAndAbelianHeights~15"
+   }
+  ],
+  "text": "a1809699695d3f09",
+  "supplier_gaps": "add",
+  "carried": {
+   "from": "2af33df689d70761f1aed3f5e39a3eed3c57e4f7",
+   "head": "ff56e8c2baf5f9773961fb31be75811a30e8e184",
+   "findings": 2,
+   "lines": 2,
+   "folders": [
+    "ArakelovGeometryAndAbelianHeights"
+   ],
+   "corrections": true,
+   "onto": "3a6f7fd426cfec5ba19fe5e8a15096f507261f9e"
+  }
+ }
+}
