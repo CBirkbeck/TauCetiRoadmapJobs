@@ -68,3 +68,19 @@ licence_class = "institutional"
 status = "certified"
 accessed = "2026-11-15"
 cited_for = ["6.36"]
+
+[[source]]
+id = "DR80"
+authors = "Pierre Deligne, Kenneth A. Ribet"
+title = "Values of abelian L-functions at negative integers over totally real fields"
+year = 1980
+locator_scheme = "theorem"
+locator = "§4, Theorem (4.5) and Corollary (4.6), pp. 254–258"
+url = "https://gdz.sub.uni-goettingen.de/download/pdf/PPN356556735_0059/LOG_0021.pdf"
+fetched_from = "https://gdz.sub.uni-goettingen.de/download/pdf/PPN356556735_0059/LOG_0021.pdf"
+fetched_at = "2026-12-10T03:45:02Z"
+sha256 = "686455853c893666773ac7a86763878c5e00280705bf8ee950f5f245caf37223"
+licence_class = "open-repository"
+status = "certified"
+accessed = "2026-12-10"
+cited_for = ["5.14", "5.15"]
