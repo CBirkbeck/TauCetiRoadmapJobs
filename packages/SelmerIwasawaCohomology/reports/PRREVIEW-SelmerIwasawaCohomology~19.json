@@ -1,0 +1,17 @@
+{
+ "review": {
+  "status": "accepted",
+  "reviewer": "independent-review-PRREVIEW-SelmerIwasawaCohomology~19",
+  "head": "329dc8eaf05f912b868042114b35aa3ee79dfc26",
+  "pr": 5277,
+  "folder": "SelmerIwasawaCohomology",
+  "date": "2026-12-10",
+  "findings": 0,
+  "blocking": 0,
+  "corrections": 5,
+  "format_notes": 1,
+  "notes": "review of the change against main: 184 changed lines since 9c39f15. The six new sections (2.26-2.28, 3.23, 4.31, 4.32) were rederived clause by clause with every Check recomputed. The ten added list lines and 21 supplier citations were resolved on main (AbelianSchemesAndArithmeticModuli A6.30-A6.34, ArithmeticGaloisDuality R02.1.2, R02.1.3, R02.4.3, R02.4.4, D7.3, SchemeAndStackFoundations 2.2 and 2.15, DerivedModuleAlgebra 1.1 and 1.T.1, EllipticCurves Layers 1-4 and 7, ProfiniteCohomology Layer 11), and nine library declarations were opened at the pins. Of the seeded sample, only 4.31 lies in the change; it has no locator and was rederived from 2.26 and 4.26. Record check: no layer or item removed or renumbered. Dependency check clean (31 roadmaps, 150 edges, 0 problems); all automatic checks passed; Suggested.lean unchanged and elaborates with sorry warnings only. Corrections: open PR #3403 adds 2.12b and 3.15a covering the same objects as 2.28 and 3.23, with no stated order; the 3.15 j_* remark is out of date; three untouched-text corrections are carried from the previous review. Format note: scope and From Mathlib lists. Source independence: changed passages only, 5 passages against Kato 2004 and Nekovar 2006, none shared.",
+  "text": "0a2ac91127a45919",
+  "supplier_gaps": "add"
+ }
+}
