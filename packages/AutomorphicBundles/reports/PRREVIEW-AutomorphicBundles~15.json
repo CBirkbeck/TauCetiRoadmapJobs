@@ -1,0 +1,25 @@
+{
+ "review": {
+  "status": "accepted",
+  "reviewer": "independent-review-PRREVIEW-AutomorphicBundles~15",
+  "head": "9b1c0719e6fe0bc6f35d050b27b96f8610529111",
+  "pr": 5133,
+  "folder": "AutomorphicBundles",
+  "date": "2026-12-10",
+  "findings": 0,
+  "blocking": 0,
+  "corrections": 3,
+  "format_notes": 1,
+  "notes": "review of the change against main: 445 changed lines since 46f53a0. Checked the four new sections (11.22, 12.24-12.26), the scope and supplier-contract lines and the repairs of the previous review: both earlier findings repaired (cusp finiteness now cited to AdelicAlgebraicGroups 3.1 and 3.4, each step recomputed; relation to IntegralIwasawaTheory 9.3 stated and checked against that section on main). Adversarial table with computed values for every changed statement; 8 cross-roadmap citations resolved; 21 library declarations confirmed at the pins; automatic checks all passed; dependency check 0 problems; Suggested.lean (unchanged) elaborates with sorry as the only warning. No seeded target lies in changed text. Small corrections: description written for the earlier head; the head now conflicts with open pull request 3027 in one hunk with no stated order; one remark on untouched text. One format note on untouched text.",
+  "text": "3833ba6ebf74260f",
+  "supplier_gaps": "add",
+  "carried": {
+   "from": "9b1c0719e6fe0bc6f35d050b27b96f8610529111",
+   "head": "9b1c0719e6fe0bc6f35d050b27b96f8610529111",
+   "findings": 2,
+   "lines": 0,
+   "folders": [],
+   "corrections": true
+  }
+ }
+}
