@@ -1,0 +1,28 @@
+{
+ "review": {
+  "status": "accepted",
+  "reviewer": "independent-review-PRREVIEW-AutomorphicLFunctionsAndLocalFactors~38",
+  "head": "c55486b2e6381711452169946bff8797aeb3ebff",
+  "pr": 4856,
+  "folder": "AutomorphicLFunctionsAndLocalFactors",
+  "date": "2026-12-10",
+  "findings": 0,
+  "blocking": 0,
+  "corrections": 1,
+  "format_notes": 3,
+  "notes": "incremental re-review of 26 changed lines since 3ada124: the new unit AL.3.1.4, its downstream-consumers sentence and its reference entry. Checked AL.3.1.4 against Zhang (arXiv:1208.6280v4) at equation (3.2), the unramified value (3.3) and Lemma 4.9, with the measure conventions of pp.11 and 29; computed the unramified value and the Fourier identity for k=1 and k=2; checked its placement and numbering as a supplier addition, its Needs line, and the citations of it in GanGrossPrasadUnitaryGroups 5.1a and 5.3; read the live description (61 units in 13 suppliers recounted). The seeded sample (Check for the theta-Mellin formula) lies in untouched text and was not repeated. Automatic checks all passed; depcheck 0 problems; lake env lean on Suggested.lean gave 14 sorry warnings and no error. One small correction (Summary and Conventions omit AL.3.1.4 from the characteristic-zero exceptions), three format notes.",
+  "text": "205d7cd0d473d3c8",
+  "supplier_gaps": "add",
+  "carried": {
+   "from": "c55486b2e6381711452169946bff8797aeb3ebff",
+   "head": "8aa671ca6c21294e3ce764c98c3413aed38013f2",
+   "findings": 1,
+   "lines": 4,
+   "folders": [
+    "AutomorphicLFunctionsAndLocalFactors"
+   ],
+   "corrections": true,
+   "onto": "96f2c1d8a533046de2acea36647a0acbfb624b87"
+  }
+ }
+}
