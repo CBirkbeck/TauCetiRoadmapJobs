@@ -1,0 +1,17 @@
+{
+ "review": {
+  "status": "needs_changes",
+  "reviewer": "independent-review-PRREVIEW-ModularFormsPartII~8",
+  "head": "560cf8e07d339c9af3490d4698abc19eaf5041e3",
+  "pr": 4811,
+  "folder": "ModularFormsPartII",
+  "date": "2026-12-10",
+  "findings": 1,
+  "blocking": 1,
+  "corrections": 1,
+  "format_notes": 1,
+  "notes": "incremental re-review of 74 changed lines since e2faae5. Checked: the new proof sketch, API item and Check of 9.1, the reworded 9.2, the Layer 9 Dependencies, the scope lines and the two new contract subsections, each against StableReduction 4.4, 4.5, 5.2, RelativeJacobiansAndIntegralCurveModels 0.2, 5.1 and ModularCurvesPartII 4.1, 4.11, 6.3 on main; CDT Theorem 7.4.10 p.696 and Stacks Definition 54.14.2 read; none of the seeded sample falls in the changed passages. One finding (P2): 9.1 assumes that the resolution of StableReduction 4.4 blows up only singular points, which 4.4 does not state and the integral q_N-expansion needs. Automatic checks all pass; dependency check 0 problems; Suggested.lean elaborates with 15 sorry warnings and no error. One small correction (the description omits the 9.1 change and the two new suppliers), one format note.",
+  "text": "6f19e8de2a7354fb",
+  "supplier_gaps": "add"
+ }
+}
