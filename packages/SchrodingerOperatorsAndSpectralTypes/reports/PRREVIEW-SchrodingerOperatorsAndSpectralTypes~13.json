@@ -1,0 +1,17 @@
+{
+ "review": {
+  "status": "accepted",
+  "reviewer": "independent-review-PRREVIEW-SchrodingerOperatorsAndSpectralTypes~13",
+  "head": "9824995c5e24cb930d185437649572f541e8030e",
+  "pr": 5316,
+  "folder": "SchrodingerOperatorsAndSpectralTypes",
+  "date": "2026-12-10",
+  "findings": 0,
+  "blocking": 0,
+  "corrections": 3,
+  "format_notes": 1,
+  "notes": "review of the change against main: 47 changed lines since d0f41ab. Checked: the three new supplier citations (UO-A09 in 1.1, UO-D08 in 2.1, UO-C06 in 3.10) against the units this pull request adds to UnboundedOperators, with computed instances; of the seeded sample, 1.1 and 2.1 (the targets in changed passages); four teschl locators against the text; the README at the merge base against the head (nothing removed or renumbered); the pull request text against the head; the automatic checks (all passed), the dependency check (0 problems) and the elaboration (13 sorry warnings only); a one-tactic probe showing katoRellich_lowerBound_hasCore follows from two Tau Ceti theorems. Same head as the previous review, which had no finding; its three small corrections and one format note, all on untouched text, are kept.",
+  "text": "3dd07a459e7d8a69",
+  "supplier_gaps": "add"
+ }
+}
