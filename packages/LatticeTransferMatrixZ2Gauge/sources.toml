@@ -1,0 +1,60 @@
+schema = "tauceti-roadmap-sources/v1"
+roadmap = "LatticeTransferMatrixZ2Gauge"
+
+[[source]]
+id = "NachtergaeleSims2006"
+authors = "Bruno Nachtergaele, Robert Sims"
+title = "Lieb-Robinson Bounds and the Exponential Clustering Theorem"
+year = 2005
+venue = "Commun. Math. Phys., 265 (2006) 119-130"
+doi = "10.1007/s00220-006-1556-1"
+arxiv = "math-ph/0506030v3"
+locator_scheme = "theorem"
+locator = "Theorem 2"
+url = "https://arxiv.org/abs/math-ph/0506030v3"
+fetched_from = "https://arxiv.org/pdf/math-ph/0506030v3"
+fetched_at = "2026-12-10T20:04:42Z"
+sha256 = "c6af8d70ba5081a5d5bf000881d47fca6bfd19eb9a9bc74ff40939e48079c498"
+licence_class = "open-repository"
+status = "certified"
+accessed = "2026-12-10"
+version_note = "arXiv v3"
+cited_for = ["Layer 1 context"]
+
+[[source]]
+id = "HastingsKoma2006"
+authors = "Matthew B. Hastings, Tohru Koma"
+title = "Spectral Gap and Exponential Decay of Correlations"
+year = 2005
+venue = "Commun.Math.Phys. 265 (2006) 781-804"
+doi = "10.1007/s00220-006-0030-4"
+arxiv = "math-ph/0507008v3"
+locator_scheme = "theorem"
+locator = "Theorem 2.8"
+url = "https://arxiv.org/abs/math-ph/0507008v3"
+fetched_from = "https://arxiv.org/pdf/math-ph/0507008v3"
+fetched_at = "2026-12-10T20:04:48Z"
+sha256 = "6c9f89f335e707bab8961014ee87cad129e6da50cd423b3485e4206db088224b"
+licence_class = "open-repository"
+status = "certified"
+accessed = "2026-12-10"
+version_note = "arXiv v3"
+cited_for = ["Layer 1 context"]
+
+[[source]]
+id = "LiebRobinson1972"
+authors = "Elliott H. Lieb, Derek W. Robinson"
+title = "The finite group velocity of quantum spin systems"
+year = 1972
+venue = "Communications in Mathematical Physics 28"
+doi = "10.1007/BF01645779"
+locator_scheme = "section"
+locator = "§3, p. 253"
+url = "https://projecteuclid.org/journals/communications-in-mathematical-physics/volume-28/issue-3/The-finite-group-velocity-of-quantum-spin-systems/cmp/1103858407.pdf"
+fetched_from = "https://projecteuclid.org/journals/communications-in-mathematical-physics/volume-28/issue-3/The-finite-group-velocity-of-quantum-spin-systems/cmp/1103858407.pdf"
+fetched_at = "2026-12-10T20:05:27Z"
+sha256 = "0d96b723a247fee67b2ed06f3716418be6fa6c851f6aa2a5f48126714b948b00"
+licence_class = "open-repository"
+status = "certified"
+accessed = "2026-12-10"
+cited_for = ["Layer 1 context"]
