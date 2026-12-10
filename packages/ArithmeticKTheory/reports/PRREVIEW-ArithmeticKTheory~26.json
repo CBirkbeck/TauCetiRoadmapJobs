@@ -1,0 +1,32 @@
+{
+ "review": {
+  "status": "accepted",
+  "reviewer": "independent-review-PRREVIEW-ArithmeticKTheory~26",
+  "head": "a6f7a80a506c40b9adfa1206416fd1f49a58f6d4",
+  "pr": 4811,
+  "folder": "ArithmeticKTheory",
+  "date": "2026-12-10",
+  "findings": 0,
+  "blocking": 0,
+  "corrections": 2,
+  "format_notes": 1,
+  "notes": "incremental re-review of 4 changed lines since 9025d40. Checked: the new sentence of Layer 3's Dependencies against §3.5's Needs lines and against the eight cited sections of GeometryOfNumbersAndQuadraticArithmetic (§§6.1a, 6.4.2, 6.8a, 6.10a, 6.12) and HermitianKTheoryOfPoincareCategories (§§4.4, 7.1-7.5, 8.1-8.2), all found and stating what is used; §6.12.1 recomputed at Q, Q(sqrt 5), Q(i); the pull request's title and quoted description against the head (previous C01 repaired; the description is cut and the rest was not read); dependency check 0 problems; automatic checks all passed; Suggested.lean elaborates with sorry warnings only. Previous C02 repaired; previous N01 carried. New small corrections: the inherited supplier gap on StableHomotopyKTheory Layer 7, and §6.9 missing from the new Dependencies sentence. Seeded sample lies in unchanged text, not re-read.",
+  "text": "d4fff018f3b66903",
+  "supplier_gaps": "add",
+  "carried": {
+   "from": "a6f7a80a506c40b9adfa1206416fd1f49a58f6d4",
+   "head": "68f683764a7847b54c062337eaf81778e02a9a6f",
+   "findings": 2,
+   "lines": 35,
+   "folders": [
+    "ArithmeticKTheory"
+   ],
+   "corrections": true,
+   "outside": true
+  },
+  "rewrote": {
+   "from": "50a6fdf2bf41e29a",
+   "to": "d4fff018f3b66903"
+  }
+ }
+}
