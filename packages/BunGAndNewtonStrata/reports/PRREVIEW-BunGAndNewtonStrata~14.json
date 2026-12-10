@@ -1,0 +1,27 @@
+{
+ "review": {
+  "status": "accepted",
+  "reviewer": "independent-review-PRREVIEW-BunGAndNewtonStrata~14",
+  "head": "55cb48fac3bdf98887ad906d6f476b9f6dceabe7",
+  "pr": 5059,
+  "folder": "BunGAndNewtonStrata",
+  "date": "2026-12-10",
+  "findings": 0,
+  "blocking": 0,
+  "corrections": 5,
+  "format_notes": 1,
+  "notes": "review of the change against main: 105 changed lines since b1afaa5. Checked the new sections 1.46-1.49 and the appended sentences: every statement and Check recomputed on worked cases (GL2 and D^x, SL2, GL4, ramified norm-one torus over Q_3, a torus); 7 new locators read in HKW22 (arXiv v4), FU25, Kot14 and H26; the cocycle convention of 1.47 compared with EndoscopicTransferAndUnitaryTraceComparison 1.14(a); supplier sections resolved on main; no layer or id removed. Of the seeded sample only 1.47 lies in the change. Automatic checks all passed; depcheck 0 problems; Suggested.lean (unchanged) elaborates with sorry warnings only. Same head as the previous review: its five small corrections and one format note are unrepaired and repeated. Published page numbers of HKW22 not verifiable this time (arXiv v4 read).",
+  "text": "be38cb1d39be6425",
+  "carried": {
+   "from": "55cb48fac3bdf98887ad906d6f476b9f6dceabe7",
+   "head": "61472f5e193828fd3c525e0131550d26688707a2",
+   "findings": 5,
+   "lines": 23,
+   "folders": [
+    "BunGAndNewtonStrata"
+   ],
+   "corrections": true,
+   "onto": "4a737678d1f420240f9d205452c0b6ccb2f8358a"
+  }
+ }
+}
