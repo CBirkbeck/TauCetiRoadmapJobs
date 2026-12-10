@@ -1,0 +1,19 @@
+schema = "tauceti-roadmap-sources/v1"
+roadmap = "PadicHodgeTheory"
+
+[[source]]
+id = "KMPS"
+authors = ["Mark Kisin", "Keerthi Madapusi Pera", "Sug Woo Shin"]
+title = "Honda–Tate theory for Shimura varieties"
+year = 2022
+version_note = "Author PDF of 27 January 2021; published in Duke Math. J. 171 (2022). Page locators are those printed in the author PDF."
+locator_scheme = "equation"
+locator = "(1.3.4.2), p. 16; proof of Proposition 1.3.7, pp. 17–18"
+url = "https://math.berkeley.edu/~swshin/HT.pdf"
+fetched_from = "https://math.berkeley.edu/~swshin/HT.pdf"
+fetched_at = "2026-12-10T13:03:47Z"
+sha256 = "fd22990bc3eff8a726375cf8f0c9015828c39f1c32b0717347a9ef23ce9b52db"
+licence_class = "author-page"
+status = "certified"
+accessed = "2026-12-10"
+cited_for = ["8.4"]

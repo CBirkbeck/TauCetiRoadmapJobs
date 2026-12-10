@@ -1,0 +1,26 @@
+{
+ "review": {
+  "status": "needs_changes",
+  "reviewer": "independent-review-PRREVIEW-PadicHodgeTheory~24",
+  "head": "0eb9d1bf2270bd329319f17c7164263b58613753",
+  "pr": 4856,
+  "folder": "PadicHodgeTheory",
+  "date": "2026-12-10",
+  "findings": 3,
+  "blocking": 3,
+  "corrections": 2,
+  "format_notes": 1,
+  "notes": "review of the change against main: 37 changed lines since cc01c42. Checked the new sections 8.4 and 8.5, the seven added list lines and the new reference: their five Kisin-Madapusi Pera-Shin locators against the author PDF ((1.3.4.2) p.16, Prop. 1.3.7 pp.17-18, A.2 p.37, Lemma A.4 and Prop. A.6 p.38, Cor. A.7 p.39); every supplier citation (ShimuraVarieties 7.0i, PadicDifferentialEquationsAndRigidCohomology RD.3 and RD.5.73, FiniteFlatGroupsAndIntegralPadicHodgeTheory R07.2 and R07.4.19, AbelianSchemesAndArithmeticModuli A4.CR.7.2, CrystallineCohomology CR.5 and CR.7.1, SchemeAndStackFoundations 4.20); CohomologyComparisons 3.4 and Scope; consumers ShimuraVarietiesPartII and ReductiveGroupsPartIII 5.11. Findings: 8.4-8.5 use 8.3's finite-K comparisons at arbitrary perfect residue field (R01); 8.5's route needs Faltings's semistable comparison, unowned and assigned by the Scope to CohomologyComparisons (R02); the Dieudonne crystal is credited to R07.2 instead of AbelianSchemesAndArithmeticModuli A4.CR.7.2 (R03). Automatic checks all passed; dependency check 0 problems; Suggested.lean elaborates with one sorry warning and is unchanged. The seeded sample lies in untouched, unaffected text. Blasius 1994 not readable (question for the author). The previous review read another pull request's sections; none of its findings applies at this head.",
+  "text": "c563d380e8d62ec1",
+  "supplier_gaps": "add",
+  "deferred": [
+   {
+    "id": "D01",
+    "severity": "P2",
+    "title": "§8.5's route rests on Faltings's comparison on semistable log models, which no cited section states and which the Scope assigns to CohomologyComparisons",
+    "where": "CohomologyComparisons Layer 6 states KMPS Corollary A.7; ShimuraVarietiesPartII §0.6 cites it",
+    "raised": "PRREVIEW-PadicHodgeTheory~24"
+   }
+  ]
+ }
+}
