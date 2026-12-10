@@ -1,0 +1,17 @@
+{
+ "review": {
+  "status": "accepted",
+  "reviewer": "independent-review-PRREVIEW-OrdinaryAutomorphicFormsAndModularityLifting~15",
+  "head": "5eb64da80915f0ef3ed15333f89cde1b69af598d",
+  "pr": 5277,
+  "folder": "OrdinaryAutomorphicFormsAndModularityLifting",
+  "date": "2026-12-10",
+  "findings": 0,
+  "blocking": 0,
+  "corrections": 1,
+  "format_notes": 2,
+  "notes": "review of the change against main: 24 changed lines since 9c39f15. Checked: the new §6.16, read against DKV16 Theorem 4.1 (pp. 857-858) and §3.1 (25)-(27) (p. 846), with p = 2 and ramified-character tests computed (chi_-7 at p = 2, chi_-3 at p = 3); its citations of PadicFamilies §5.15, NoncommutativeAndEquivariantIwasawa §F.9 and ClassFieldTheory Layers 7, 11 and 12; the consumer IntegralIwasawaTheoryPartII §4.1 and its former contract on main; the three grown list lines (812, 818, 901); the description against the head. The seeded sample is checked where it falls in the change, which is only 6.16. Automatic checks all passed; Suggested.lean is unchanged and elaborates with four sorry warnings; depcheck reports 0 problems. One small correction (the description omits §6.16 and still lists the closed family gaps as open) and two format notes (one in untouched text); one question to the author (Wiles 1988 at p = 2, paywalled).",
+  "text": "e694c8ee2b38f4a4",
+  "supplier_gaps": "add"
+ }
+}
