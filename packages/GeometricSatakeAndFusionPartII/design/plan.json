@@ -3939,12 +3939,6 @@
   ],
   "gaps": [
   {
-    "slug": "algebraic-compatible-schubert-splitting",
-    "needs": "For split SL_n and Sp_(2n) over an algebraically closed field of positive characteristic, supply Frobenius splittings of finite affine Schubert bounds compatible with every Schubert subvariety, so scheme-theoretic intersections of finite Schubert unions in a common bound are reduced. This is the affine-flag extension of GS0 “Equal-characteristic Schubert models and coefficient comparison” used in §2.5 (GORGL Corollary 3.4.4, p. 19, GORGL line 643; GORSP Theorem 3.3, p. 9, GORSP line 352).",
-    "supplier": "GeometricSatakeAndFusion",
-    "section": "GS0, Equal-characteristic Schubert models and coefficient comparison (affine-flag extension)"
-  },
-  {
     "slug": "pointed-tangent-chain-rule",
     "needs": "Give the derivative of pointed scheme morphisms and its chain rule on Tau Ceti’s Zariski tangent carrier, for the formal curves of §4.1.",
     "supplier": "SchemeAndStackFoundations",
@@ -4017,24 +4011,6 @@
     "section": "RG2.1–RG2.3"
   },
   {
-    "slug": "minuscule-dominance-tests",
-    "needs": "Give dominance detection in the integral coroot coset by the type-dependent minuscule weight sets of §4.4, on the simply connected cover.",
-    "supplier": "RootSystemsPartII",
-    "section": "Downstream consumers; minuscule-bounds continuation of §1.1 integral root dominance (not contained in §§4.3–4.4)"
-  },
-  {
-    "slug": "minuscule-root-coefficients",
-    "needs": "Give the minuscule root-string coefficient computation identifying the FM root bound j_α with k_α in §4.7 at the stated characteristics.",
-    "supplier": "RootSystemsPartII",
-    "section": "Downstream consumers; minuscule-bounds continuation of §1.1 integral root dominance (not contained in §§4.3–4.4)"
-  },
-  {
-    "slug": "minuscule-cartan-coefficients",
-    "needs": "Give the minuscule Cartan detecting-weight calculation of §4.9, retaining the Dᴴ endpoint and p≠2 hypotheses.",
-    "supplier": "RootSystemsPartII",
-    "section": "Downstream consumers; minuscule-bounds continuation of §1.1 integral root dominance (not contained in §§4.3–4.4)"
-  },
-  {
     "slug": "algebraic-loop-representability",
     "needs": "Give arbitrary-field fpqc algebraic Grassmannians and twisted partial affine flags on the shared GS0 carriers.",
     "supplier": "GeometricSatakeAndFusion",
@@ -4063,12 +4039,6 @@
     "needs": "Give algebraic Schubert normality, geometric unibranchness and normal Cohen–Macaulay components in the prime-to-p companion range.",
     "supplier": "GeometricSatakeAndFusion",
     "section": "GS0, algebraic Schubert prefix"
-  },
-  {
-    "slug": "algebraic-demazure-fibres",
-    "needs": "In GS0’s algebraic extension of “Relative-position flag correspondences”, prove geometric connectedness of the fibres of the Iwahori-to-parahoric projection of admissible loci, using the reduced-word resolutions from “Equal-characteristic Schubert models and coefficient comparison” (GL Lemma 5.2, p. 10; GL line 430).",
-    "supplier": "GeometricSatakeAndFusion",
-    "section": "GS0, Relative-position flag correspondences; algebraic extension"
   },
   {
     "slug": "algebraic-coherence",
