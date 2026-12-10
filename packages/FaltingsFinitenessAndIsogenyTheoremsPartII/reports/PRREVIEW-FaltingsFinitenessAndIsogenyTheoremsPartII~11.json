@@ -1,0 +1,25 @@
+{
+ "review": {
+  "status": "accepted",
+  "reviewer": "independent-review-PRREVIEW-FaltingsFinitenessAndIsogenyTheoremsPartII~11",
+  "head": "8d62e660a071ed8afe1c9c1dd9dce42aaf858f41",
+  "pr": 4811,
+  "folder": "FaltingsFinitenessAndIsogenyTheoremsPartII",
+  "date": "2026-12-10",
+  "findings": 0,
+  "blocking": 0,
+  "corrections": 2,
+  "format_notes": 2,
+  "notes": "review of the change against main: 201 changed lines since 8d192db. Checked: the previous finding R01 (repaired: Fourier expansion, Koecher and cusp criterion now from SiegelModularForms 2.2, 2.4, 3.2; comparison for g>=2 a target of 2.5) and format note (repaired: no extraction or file line numbers remain); every changed passage of 2.3-2.6, 3.4, 8.2 and the supplier contracts, with every supplier citation of the changed sections resolved (85 rows, one per section and roadmap) at this head; the decay estimate and the frame comparison recomputed; the 15 seeded sample targets and the new locators against the cached texts (21 locators; mw93-periods, mw95-refine, igusa, fw84 not readable); record against the merge-base README (8 layers kept, no Lean declaration changed); dependency check 0 problems; Suggested.lean elaborates with two sorry warnings only; automatic checks all passed, three leads set aside as false positives. Two small corrections (a sentence of the description about SlopesOfHermitianVectorBundles; untouched text citing GeometryOfNumbersAndQuadraticArithmetic 1.3, which does not exist), two format notes, one question on the merge order against the other open revision of this README.",
+  "text": "5f6150d2fc2d7c30",
+  "supplier_gaps": "add",
+  "carried": {
+   "from": "8d62e660a071ed8afe1c9c1dd9dce42aaf858f41",
+   "head": "8d62e660a071ed8afe1c9c1dd9dce42aaf858f41",
+   "findings": 1,
+   "lines": 0,
+   "folders": [],
+   "corrections": true
+  }
+ }
+}
