@@ -1,0 +1,17 @@
+{
+ "review": {
+  "status": "accepted",
+  "reviewer": "independent-review-PRREVIEW-CohomologyComparisonsPartII~12",
+  "head": "75e1bfe4f8c57f5d845dd12306ae2fc29a738daa",
+  "pr": 5289,
+  "folder": "CohomologyComparisonsPartII",
+  "date": "2026-12-10",
+  "findings": 0,
+  "blocking": 0,
+  "corrections": 3,
+  "format_notes": 2,
+  "notes": "review of the change against main: 23 changed lines since e63e000. Checked: the added §4.6 (formal semistable schemes) against CN §2.2.2, Theorems 4.14, 4.16, 5.4 with proof, §§5.1.3-5.1.6 and §5.2.3; its supplier citation ClassicalAdicEtaleCohomology §4.1 on main; the three added list lines (Dependencies, downstream consumer ProetaleCohomologyOfPAdicCurvesAndTowers §5.3, supplier contract); the sampled locators of the affected §§3.2 and 4.4 (EN §2.1, Proposition 2.1, Theorems 2.2-2.3; CN Theorem 1.1, §§2.2.1, 5.1.2); id 4.6 the next free one; the pull request description. Automatic checks all passed; depcheck 0 problems; Suggested.lean (unchanged) elaborates with no output. No finding; small corrections on the attribution of the local period map to 4.2, on the p=2 dimension dependence of the constants for non-quasi-compact formal schemes, and on one sentence of the description.",
+  "text": "c5354d528adad5ec",
+  "supplier_gaps": "add"
+ }
+}
