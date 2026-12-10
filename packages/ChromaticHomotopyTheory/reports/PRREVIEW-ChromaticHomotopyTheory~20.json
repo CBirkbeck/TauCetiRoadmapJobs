@@ -1,0 +1,17 @@
+{
+ "review": {
+  "status": "accepted",
+  "reviewer": "independent-review-PRREVIEW-ChromaticHomotopyTheory~20",
+  "head": "1b862162672f7709eac3023b80407ebbae8e5b92",
+  "pr": 5314,
+  "folder": "ChromaticHomotopyTheory",
+  "date": "2026-12-10",
+  "findings": 0,
+  "blocking": 0,
+  "corrections": 2,
+  "format_notes": 1,
+  "notes": "review of the change against main: 16 changed lines since 8671a3a. Checked the two new supplier citations (GeneralizedCohomology G5.8, EllipticCohomology E2.6) against the contracts they replace, clause by clause, and the corrected GeneralAlgebraicKTheoryPartII §8.6 citation against its table of former numbers. All 35 sections in 10 roadmaps cited by the changed lines resolve at this head. Seeded sample where affected: §4.2's csy locators (13) and §5.1's mm Theorem 7.6; §§4.1, 4.3 and 4.4 spot-checked; §3.1 untouched. The adversarial table has 11 rows with computed values. Record: no layer or item removed or retitled. Dependency check: 0 problems. Suggested.lean is unchanged and elaborates with no output. The automatic checks passed; a run not told the pull request's own folders flags those nine folders, set aside. Two inherited supplier gaps are raised as a non-blocking remark on untouched text.",
+  "text": "4fc3c52c771db190",
+  "supplier_gaps": "add"
+ }
+}
