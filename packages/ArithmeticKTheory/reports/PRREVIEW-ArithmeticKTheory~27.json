@@ -1,0 +1,17 @@
+{
+ "review": {
+  "status": "accepted",
+  "reviewer": "independent-review-PRREVIEW-ArithmeticKTheory~27",
+  "head": "340fcd3d780057648e33c6c8acd76f7d6259dca2",
+  "pr": 4811,
+  "folder": "ArithmeticKTheory",
+  "date": "2026-12-10",
+  "findings": 0,
+  "blocking": 0,
+  "corrections": 0,
+  "format_notes": 1,
+  "notes": "incremental re-review of 80 changed lines since a6f7a80: the 35 README lines (section 3.5's Needs lines and route, Layer 3 Dependencies, Scope and ownership, the StableHomotopyKTheory supplier paragraph) read against StableHomotopyKTheory 7.35 (added by this pull request), GeometryOfNumbersAndQuadraticArithmetic 6.1a and 6.9, HermitianKTheoryOfPoincareCategories 4.4, 7.1-7.5 and 8.1-8.2 and BordismFormalGroups F6.5; 9 cross-roadmap citations resolved; previous C01 and C02 repaired, N01 carried; adversarial rows computed for the homotopy-orbit spectral sequence at C2 (trivial and sign action on HZ, finite generation, the unbounded counterexample); one source locator rechecked (Calmes et al., proof of Corollary 2.3.18); title and description read against the head, one question on the count of closed gaps; automatic checks all passed, depcheck 0 problems, Suggested.lean elaborates with sorry warnings only; the seeded sample lies in unchanged text and was not re-read.",
+  "text": "b2a3d9f0bc2059b7",
+  "supplier_gaps": "add"
+ }
+}
