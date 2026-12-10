@@ -1,0 +1,17 @@
+{
+ "review": {
+  "status": "needs_changes",
+  "reviewer": "independent-review-PRREVIEW-AlgebraicTopology~148",
+  "head": "1b862162672f7709eac3023b80407ebbae8e5b92",
+  "pr": 5314,
+  "folder": "AlgebraicTopology",
+  "date": "2026-12-10",
+  "findings": 1,
+  "blocking": 1,
+  "corrections": 3,
+  "format_notes": 1,
+  "notes": "review of the change against main: 496 changed lines since 8671a3a. Checked every statement and Check of the seven added units (5.9, 5.10, 8.17-8.21) on degenerate and separating instances (Moore spaces, the semi-simplicial point and interval, n = 0/1 tori with sign and trivial coefficients and index-2 covers, Check 2's S1 v S2 with a (2-t) 3-cell, nerves, Gamma(A[2]), boundary of Delta[2], S0*S0 and sphere joins); all true; the 8.5 rectification statement touched by R01 also checked on A = X, A empty, {0} in [0,1]. Checked the index and downstream-consumer lines against the consumers' gap contracts on main (ArithmeticKTheoryPartII, AutomorphicPadicLFunctionsPartII, EtaleHomotopyTypes) and against InverseGaloisAndArithmeticFundamentalGroupsPartII at this head. Resolved 56 cited declarations with #check at the pins; checked placement, ids and that no old line changed; no layer or item of the README at 8671a3a removed. Seeded sample: 8.17 and 8.19 fall in the change and cite no locators; the other 13 are untouched. Automatic checks: the only failed check, three deprecation warnings (continuous_subtype_val, deprecated at the pin) in untouched Suggested.lean lines 489-496, is real and is finding R01 (P2), since the file must build with sorry as its only warning; lake env lean exit 0 with 22 sorry warnings plus those three; a scratch copy with continuous_subtypeVal exits 0 with the 22 sorry warnings alone; depcheck 28 roadmaps, 132 edges, 0 problems. Ownership: no second owner on main or at the open heads. Remarks: R01 (P2) Suggested.lean uses a deprecated Mathlib name three times; C01 relative simplicial approximation form used by 8.21 is only named in 8.2; C02 description says AlgebraicTopology has no simplicial-space material; C03 untouched 5.5/8.8 name three absent Tau Ceti declarations; N01 5.10 swaps 5.0's bigrading letters.",
+  "text": "4fc3c52c771db190",
+  "supplier_gaps": "add"
+ }
+}
