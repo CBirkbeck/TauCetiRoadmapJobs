@@ -1,0 +1,17 @@
+{
+ "review": {
+  "status": "accepted",
+  "reviewer": "independent-review-PRREVIEW-AbelianSchemesAndArithmeticModuli~23",
+  "head": "2af33df689d70761f1aed3f5e39a3eed3c57e4f7",
+  "pr": 4811,
+  "folder": "AbelianSchemesAndArithmeticModuli",
+  "date": "2026-12-10",
+  "findings": 0,
+  "blocking": 0,
+  "corrections": 4,
+  "format_notes": 1,
+  "notes": "review of the change against main: 33 changed lines since 5255483. Checked the added supplier section A6.39 (statement, proof route step by step, both Checks with computed values, numbering against main and the open heads) and the added Downstream consumers line against FaltingsFinitenessAndIsogenyTheoremsPartII at this head; the record of the merge-base README (7 layers kept, nothing removed); seeded-sample target 'Finite étale morphisms over normal bases' (Stacks 58.10.7 tag 0BQI, 58.4.1 tag 0BN6) read at the source; the other seeded targets lie in untouched, unaffected text. Mathlib and Tau Ceti inputs opened at the pins. Elaboration: 21 sorry warnings, no error, no set_option. Dependency check: 0 problems. Automatic checks: one form flag set aside as a false positive (a Tau Ceti name with its namespace), one note on import Mathlib. Small corrections: A6.39 id collision with pull request #5133 and no stated order; the generic-fibre sentence of A6.39 leaves the spreading step implicit; two untouched-text slips (A1.7 kernel name, A1.2 commutativity sentence). Format note: A6.39 needs line omits A3.3 and the Mathlib inputs.",
+  "text": "758c5ca9329d7cc0",
+  "supplier_gaps": "add"
+ }
+}
