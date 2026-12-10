@@ -1,0 +1,37 @@
+{
+ "review": {
+  "status": "accepted",
+  "reviewer": "independent-review-PRREVIEW-EllipticCurveModularityPartII~30",
+  "head": "7dd32de053786699b33fb23f8b51c17867f133ab",
+  "pr": 5277,
+  "folder": "EllipticCurveModularityPartII",
+  "date": "2026-12-10",
+  "findings": 0,
+  "blocking": 0,
+  "corrections": 2,
+  "format_notes": 1,
+  "notes": "review of the change against main: 27 changed lines since 9c39f15. Checked the citations of KatoEulerSystems §§2.0, 4.1, 5.1 and 5.3 that replace the two gaps on PadicFamilies, each against the cited section at this head (k=2, r=1, n=0, trivial character: twist 1, sign +, value L_{p}(f*,1)γ⁺); the new Check recomputed (10/7, 0.3626); admissibility and that one coefficient place suffices; 4 Kato locators read at the text; 31 supplier sections resolved; dependency check 0 problems; Suggested.lean elaborates with 17 sorry warnings only; description agrees with the head. Previous R02 repaired; previous R01 deferred (D01 stands). No seeded sample target lies in the changed passages. Automatic checks all passed; one inherited gap (untouched text) is C02.",
+  "deferred": [
+   {
+    "id": "D01",
+    "severity": "P2",
+    "title": "This change makes EllipticCurveModularityPartII and KatoEulerSystems cite each other as suppliers, so no merge order can serve both",
+    "where": "KatoEulerSystems README, Exact supplier contracts, subsection \"From EllipticCurveModularityPartII\"",
+    "raised": "PRREVIEW-EllipticCurveModularityPartII~29"
+   }
+  ],
+  "text": "0a2ac91127a45919",
+  "supplier_gaps": "add",
+  "carried": {
+   "from": "7dd32de053786699b33fb23f8b51c17867f133ab",
+   "head": "c8a49f7195cce6ab459c00367ea5f82968911c28",
+   "findings": 1,
+   "lines": 2,
+   "folders": [
+    "EllipticCurveModularityPartII"
+   ],
+   "corrections": true,
+   "onto": "6423bd03979a804ae5d0ee713f69731dcdaa3d9d"
+  }
+ }
+}
