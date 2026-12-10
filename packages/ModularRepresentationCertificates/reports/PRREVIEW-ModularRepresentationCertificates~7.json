@@ -1,0 +1,17 @@
+{
+ "review": {
+  "status": "accepted",
+  "reviewer": "independent-review-PRREVIEW-ModularRepresentationCertificates~7",
+  "head": "de4cd965ae9913042702ee1ce90877cb0ce19d9f",
+  "pr": 5002,
+  "folder": "ModularRepresentationCertificates",
+  "date": "2026-12-10",
+  "findings": 0,
+  "blocking": 0,
+  "corrections": 0,
+  "format_notes": 1,
+  "notes": "incremental re-review of 11 changed lines since df695ad: two docstrings of Suggested.lean. Previous C01 and N01 repaired; the new sentence on README 4.1 checked against 4.1-4.2 with computed instances (L=0, L=1, N=1, 2, a Jordan block, the L=6 control) and against Mathlib's finite-index instance of Gamma N and X_pow_sub_one_separable_iff at the pin. Automatic checks all passed; Suggested.lean elaborates with six sorry warnings only; dependency check 0 problems; nothing changed outside the folder; pull request text agrees with the head. No seeded sample target falls in the changed passages beyond 4.1-4.2, whose README text is unchanged.",
+  "text": "45f21290ae204423",
+  "supplier_gaps": "add"
+ }
+}
