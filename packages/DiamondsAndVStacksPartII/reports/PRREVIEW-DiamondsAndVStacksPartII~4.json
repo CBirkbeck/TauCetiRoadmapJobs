@@ -1,0 +1,17 @@
+{
+ "review": {
+  "status": "accepted",
+  "reviewer": "independent-review-PRREVIEW-DiamondsAndVStacksPartII~4",
+  "head": "bcc3230433d54b29372162668e21070d61734f16",
+  "pr": 5304,
+  "folder": "DiamondsAndVStacksPartII",
+  "date": "2026-12-10",
+  "findings": 0,
+  "blocking": 0,
+  "corrections": 4,
+  "format_notes": 2,
+  "notes": "review of the change against main: 36 changed lines since 88b1f7a. Checked the new D11.21 against GLE Lemma 5.26 (p. 45; statement, proof route via GLE Prop. 4.20, Prop. 4.54, Lemma 4.55, three Checks recomputed); D7.1/D7.2 repointed to AdicSpacesPartII R0.22/R0.21 (both found at this head and state what is used; R0.21 needs applying on affinoid charts, C01); rewritten contracts, the F0.11 sentence (true; D9.7/D11.4 not updated, C02) and contract Checks; the consumer sentence against GeometricSatakeAndFusionPartII §7.5; seeded sample where it falls in the change (SW20 p. 77 for D7.1/D7.2, GLE Lemma 5.26). Automatic checks all passed; depcheck 0 problems; Suggested.lean unchanged and elaborates with sorry the only warning; no layer or item removed; 7 inherited gaps remain (C04).",
+  "text": "7860b0943b30d6ee",
+  "supplier_gaps": "add"
+ }
+}
