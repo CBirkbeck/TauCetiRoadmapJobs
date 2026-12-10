@@ -1,0 +1,17 @@
+{
+ "review": {
+  "status": "accepted",
+  "reviewer": "independent-review-PRREVIEW-CertifiedModularFunctionComputation~6",
+  "head": "fc54bdf485f4ef23d13c1a86c32036f967498e4e",
+  "pr": 5005,
+  "folder": "CertifiedModularFunctionComputation",
+  "date": "2026-12-10",
+  "findings": 0,
+  "blocking": 0,
+  "corrections": 0,
+  "format_notes": 0,
+  "notes": "incremental re-review of 37 changed lines since 764641e. Checked: the three format notes of the previous review (all repaired; it had no finding); the new Check of §4.3 recomputed against the pinned Tau Ceti (partCountGenFun, formalQPochhammerTail, the two cited theorems, file and commit) and Mathlib Nat.Partition.genFun/hasProd_genFun, coefficients 1,1,2,3,5 against the pentagonal tail to degree 4; the renamed symbols of §3.4; the 9 cross-roadmap citations of the changed Needs lines of §§3.4 and 4.3 resolved on main and at the open head; the description against the head; automatic checks all passed; depcheck 0 problems; elaboration with sorry as the only warning; nothing changed outside the folder. The seeded sample falls in the changed passages at §§3.4 and 4.3, which add no source locator.",
+  "text": "e160f60c8bf11b6b",
+  "supplier_gaps": "add"
+ }
+}
