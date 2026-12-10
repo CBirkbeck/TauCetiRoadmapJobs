@@ -1,0 +1,17 @@
+{
+ "review": {
+  "status": "needs_changes",
+  "reviewer": "independent-review-PRREVIEW-EnhancedDerivedSheaves~40",
+  "head": "bcc3230433d54b29372162668e21070d61734f16",
+  "pr": 5304,
+  "folder": "EnhancedDerivedSheaves",
+  "date": "2026-12-10",
+  "findings": 1,
+  "blocking": 1,
+  "corrections": 2,
+  "format_notes": 1,
+  "notes": "review of the change against main: 109 changed lines since 88b1f7a. Checked the four added units (E3.5, E5:presentability.5, E5:presentability.6, E2.9), the four added consumer lines and the added reference against Liu-Zheng v4, Mondal-Reinecke v2 and HTT at their locators, 16 pinned library declarations, and the consuming sections at the pull request's head. Seeded sample sections 0.1-0.4 are untouched and only spot-checked. Automatic checks all passed; dependency check 0 problems; Suggested.lean (unchanged) elaborates with sorry warnings only. One P2: E3.5 cites Prop. 2.2.4 for the right-adjoint form (the source states the left one) and derives the left form from an unowned opposite involution of Cat-infinity.",
+  "text": "7860b0943b30d6ee",
+  "supplier_gaps": "add"
+ }
+}
