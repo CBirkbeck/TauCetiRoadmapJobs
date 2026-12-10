@@ -1,0 +1,17 @@
+{
+ "review": {
+  "status": "needs_changes",
+  "reviewer": "independent-review-PRREVIEW-FaltingsFinitenessAndIsogenyTheoremsPartII~10",
+  "head": "560cf8e07d339c9af3490d4698abc19eaf5041e3",
+  "pr": 4811,
+  "folder": "FaltingsFinitenessAndIsogenyTheoremsPartII",
+  "date": "2026-12-10",
+  "findings": 1,
+  "blocking": 1,
+  "corrections": 0,
+  "format_notes": 1,
+  "notes": "incremental re-review of 58 changed lines since 340fcd3. Checked: the previous small correction (four must-provide contracts, repaired) and format note (not repaired); every supplier citation of the changed passages resolved at this head (AbelianSchemesAndArithmeticModuli A6.40, ArakelovGeometryAndAbelianHeights 5.0b and 5.10, SlopesOfHermitianVectorBundles 3.4, ArithmeticGaloisDuality R02.4.8, AutomorphicBundles 11.2, 11.9, 12.2, 12.14); the new decay estimate of 2.6 and the existence target of 2.5 computed; bost95 Theoreme 4.2 and mz20 Lemma 4.3 re-read. One P2: the analytic Fourier expansion used in 2.5-2.6 is cited to AutomorphicBundles B5.1a, which does not state it; SiegelModularForms 2.2 and 3.2 on main do. Automatic checks all passed; dependency check 0 problems; Suggested.lean elaborates with two sorry warnings only; pull request text agrees with the head.",
+  "text": "6f19e8de2a7354fb",
+  "supplier_gaps": "add"
+ }
+}
