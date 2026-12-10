@@ -1,0 +1,16 @@
+{
+ "review": {
+  "status": "accepted",
+  "reviewer": "independent-review-PRREVIEW-CrystallineCohomology~19",
+  "head": "2c21dcbb4f3a7931851ede02b5d631c75a898323",
+  "pr": 4801,
+  "folder": "CrystallineCohomology",
+  "date": "2026-12-10",
+  "findings": 0,
+  "blocking": 0,
+  "corrections": 0,
+  "format_notes": 0,
+  "notes": "incremental re-review of 62 changed lines since bd5c946. Checked: all seven remarks of the previous review (C01-C03, N01-N04; it had no finding) are repaired; the nine new Tau Ceti contract entries and three moved module names opened at the pin f98bd9c and compared with their signatures (11 table rows with computed instances); the new locator Illusie 2002 section 1.5, p.274 read in the text; PadicPeriodRings 1.1 and Layers 3, 5-7 and SchemeAndStackFoundations 0.12 resolved on main; title and description read against the head. None of the 15 seeded targets lies in a changed passage. Automatic checks all passed; depcheck 0 problems, no UPWARD or CYCLE; Suggested.lean elaborates with sorry as the only warning; no change outside the pull request's two roadmap folders. One question for the author (Kato (6.1) part number) and one item for the human reviewers (Kato 1994 unreadable) carried over.",
+  "text": "5ed4455aa3ddd9a4"
+ }
+}
