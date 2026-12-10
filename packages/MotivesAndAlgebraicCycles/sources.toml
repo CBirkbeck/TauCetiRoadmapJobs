@@ -76,3 +76,40 @@ licence_class = "open-repository"
 status = "certified"
 accessed = "2026-12-09"
 cited_for = ["0.5a"]
+
+[[source]]
+id = "BenoistWittenbergI"
+authors = "Olivier Benoist, Olivier Wittenberg"
+title = "On the integral Hodge conjecture for real varieties, I"
+year = 2020
+venue = "Inventiones mathematicae 222 (2020), 1-77"
+doi = "10.1007/s00222-020-00965-8"
+arxiv = "1801.00872v3"
+locator_scheme = "theorem"
+locator = "Proposition 2.9"
+url = "https://www.math.ens.psl.eu/~benoist/articles/hodgereel1.pdf"
+fetched_from = "https://www.math.ens.psl.eu/~benoist/articles/hodgereel1.pdf"
+fetched_at = "2026-12-10T17:26:04Z"
+sha256 = "daeb43ec861bd6c30564543dac796c55c7f21aa943c442f826b32613e72a46a9"
+licence_class = "author-page"
+status = "certified"
+accessed = "2026-12-10"
+version_note = "Authors' copy of the published version; printed page numbers are those of Invent. math. 222. The arXiv v3 numbering agrees for the sections, propositions and equations the README cites; its pages differ."
+cited_for = ["7.6a", "7.20", "7.21", "7.25", "7.26", "7.27"]
+
+[[source]]
+id = "EsnaultHaiSun"
+authors = "Hélène Esnault, Phùng Hô Hai, Xiaotao Sun"
+title = "On Nori's fundamental group scheme"
+year = 2007
+version_note = "Author version (2007) from the first author's page; Appendix A, Theorem A.1."
+locator_scheme = "theorem"
+locator = "Theorem A.1"
+url = "https://page.mi.fu-berlin.de/esnault/preprints/helene/83nori070514c.pdf"
+fetched_from = "https://page.mi.fu-berlin.de/esnault/preprints/helene/83nori070514c.pdf"
+fetched_at = "2026-12-10T17:26:21Z"
+sha256 = "c9c8968777a0be26532738b2592cd8763d571b629ef83d1b1ff7c4f21ea7701d"
+licence_class = "author-page"
+status = "certified"
+accessed = "2026-12-10"
+cited_for = ["6.15"]

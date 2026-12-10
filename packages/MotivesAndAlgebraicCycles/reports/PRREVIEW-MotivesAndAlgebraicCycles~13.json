@@ -1,0 +1,17 @@
+{
+ "review": {
+  "status": "needs_changes",
+  "reviewer": "independent-review-PRREVIEW-MotivesAndAlgebraicCycles~13",
+  "head": "bcc3230433d54b29372162668e21070d61734f16",
+  "pr": 5304,
+  "folder": "MotivesAndAlgebraicCycles",
+  "date": "2026-12-10",
+  "findings": 2,
+  "blocking": 2,
+  "corrections": 3,
+  "format_notes": 2,
+  "notes": "review of the change against main: 141 changed lines since 88b1f7a. Checked the nine added supplier sections (6.13, 6.15, 7.20-7.23, 7.25-7.27) and the three added list lines (consumers, Tau Ceti contract sentence, Esnault-Hai-Sun reference) against Deligne-Milne Prop. 2.21, Esnault-Hai-Sun Thm A.1(iii), Benoist-Wittenberg I (arXiv v3 and the published version: 1.1.3, 1.1.5, 1.6.3-1.6.4, Props 1.22 and 2.9), the consumers AdmissiblePairsAndPadicHodgeStructures, SheafConvolutionOnAbelianVarieties, RealSurfacePeriodIndex and AlgebraicTopologyPartII, SchemeAndStackFoundations 5.1, and the Tau Ceti declarations at f98bd9c. Seeded sample: 6.15 and 7.22 fall in changed text and were checked; the rest is untouched. Automatic checks all passed; depcheck 0 problems; Suggested.lean elaborates with four sorry warnings only. Findings: 7.26 cites BW I 1.6.3-1.6.4 for identities it does not state; 7.20 narrowed to R=reals below its source and the roadmap's generality. Source issue recorded: BW I Prop. 1.22 display truncates Sq^-1 (counterexample computed); README 7.21 states the correct form.",
+  "text": "7860b0943b30d6ee",
+  "supplier_gaps": "add"
+ }
+}
