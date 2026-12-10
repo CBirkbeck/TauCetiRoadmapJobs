@@ -1,0 +1,27 @@
+{
+ "review": {
+  "status": "accepted",
+  "reviewer": "independent-review-PRREVIEW-QuasiregularMaps~14",
+  "head": "9824995c5e24cb930d185437649572f541e8030e",
+  "pr": 5316,
+  "folder": "QuasiregularMaps",
+  "date": "2026-12-10",
+  "findings": 0,
+  "blocking": 0,
+  "corrections": 3,
+  "format_notes": 0,
+  "notes": "review of the change against main: 74 changed lines since d0f41ab. Checked: all 16 changed Needs lines and the six rewritten contract paragraphs against SobolevMapsBetweenManifolds on main (every cited section exists and states what is used; 18 Lean names declared in its Suggested.lean); sampled targets in changed text (1.5, 2.3, 2.5, 2.6, 2.9, 4.3) with computed instances; source locators in MartioRickmanVaisala1969, Prywes2019, HeikkilaPankka2025; automatic checks all passed; depcheck 0 problems; Suggested.lean elaborates with sorry warnings only; one-tactic probe on a copy. Three small corrections (one on changed Needs lines, two on untouched text), none blocking.",
+  "text": "3dd07a459e7d8a69",
+  "supplier_gaps": "add",
+  "carried": {
+   "from": "9824995c5e24cb930d185437649572f541e8030e",
+   "head": "46cf05cb6d1fe344169601e0c880c773b23173e0",
+   "findings": 1,
+   "lines": 10,
+   "folders": [
+    "QuasiregularMaps"
+   ],
+   "corrections": true
+  }
+ }
+}
