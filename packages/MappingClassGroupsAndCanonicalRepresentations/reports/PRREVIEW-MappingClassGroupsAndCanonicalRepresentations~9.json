@@ -1,0 +1,28 @@
+{
+ "review": {
+  "status": "accepted",
+  "reviewer": "independent-review-PRREVIEW-MappingClassGroupsAndCanonicalRepresentations~9",
+  "head": "5759a5c67eeab88c21122ff274f69a3316beeb8b",
+  "pr": 4811,
+  "folder": "MappingClassGroupsAndCanonicalRepresentations",
+  "date": "2026-12-10",
+  "findings": 0,
+  "blocking": 0,
+  "corrections": 1,
+  "format_notes": 1,
+  "notes": "review of the change against main: 346 changed lines since 5255483. Checked: both findings and both small corrections of the previous review, all repaired (Legendre Check and ShimuraData 3.19 citation in 5.12, Andre locator, the two inherited supplier gaps replaced by ComplexComparisonPartII C6.7 and GlobalShtukasAndFunctionFieldLanglands 6.1, 6.2, 6.6); the new local-factor route of 5.10 step 3 computed on four instances; 58 cited supplier headings resolved; 9 source locators read (And92, KP20, LL24, LL22), sampled targets 5.2, 5.3, 5.7 in changed text; dependency check 0 problems; Suggested.lean elaborates with six sorry warnings only; automatic checks all passed. One small correction, one format note.",
+  "text": "6f19e8de2a7354fb",
+  "supplier_gaps": "add",
+  "carried": {
+   "from": "5759a5c67eeab88c21122ff274f69a3316beeb8b",
+   "head": "de1b75561702707bde79570866dec91b50469295",
+   "findings": 1,
+   "lines": 32,
+   "folders": [
+    "MappingClassGroupsAndCanonicalRepresentations"
+   ],
+   "corrections": true,
+   "onto": "324ffc63db39a2478a8284c57dee30544d5dc6c4"
+  }
+ }
+}
