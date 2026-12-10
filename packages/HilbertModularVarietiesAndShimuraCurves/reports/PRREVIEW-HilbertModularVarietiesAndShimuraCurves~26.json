@@ -1,0 +1,17 @@
+{
+ "review": {
+  "status": "needs_changes",
+  "reviewer": "independent-review-PRREVIEW-HilbertModularVarietiesAndShimuraCurves~26",
+  "head": "389e90fdf7dd82142db6004140ad3a2f794a7991",
+  "pr": 5144,
+  "folder": "HilbertModularVarietiesAndShimuraCurves",
+  "date": "2026-12-10",
+  "findings": 1,
+  "blocking": 1,
+  "corrections": 1,
+  "format_notes": 1,
+  "notes": "review of the change against main: 77 changed lines since 280fad0; checked the three added sections H1.11, H2.10 and R18.2.19 against all 14 locators (Rap78 p.273, DR80 pp.254-258, Car86 pp.208-212, Car86a pp.416-417; the seeded 'Theorem' targets that fall in changed text), plus DP94 §2.4 for the finding; 7 supplier citations on main; 21 pinned declarations; the 5 added list lines; depcheck 0 problems; Suggested.lean unchanged, elaborates with exit 0; the worker's automatic checks all passed. Finding: H2.10 restricted to primes unramified in F although DP94 §2.4 gives it at every p not dividing N.",
+  "text": "b50397d16ee8f043",
+  "supplier_gaps": "add"
+ }
+}
