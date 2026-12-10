@@ -1,0 +1,17 @@
+{
+ "review": {
+  "status": "accepted",
+  "reviewer": "independent-review-PRREVIEW-AnalyticToricGeometryPartII~11",
+  "head": "82c775f54b4e3d42c2890c5c75b7fcb4206bb110",
+  "pr": 5304,
+  "folder": "AnalyticToricGeometryPartII",
+  "date": "2026-12-10",
+  "findings": 0,
+  "blocking": 0,
+  "corrections": 1,
+  "format_notes": 1,
+  "notes": "review of the change against main: 69 changed lines since 88b1f7a. Checked: new sections 0.8 and 0.11 with their Checks recomputed (adversarial table with values), the 4.2 route through ClassicalAdicEtaleCohomology 1.10, 12 cross-roadmap citations resolved, 15 Tau Ceti and 3 Mathlib declarations opened at the pin, SCH12 Definition/Proposition 8.4 and Proposition 8.6 read at their locators, the record against the merge base (7 layers, none removed or renumbered), the previous review's findings (R01, C01, C02, N01 repaired; the two untouched-text remarks carried). Automatic checks all passed; depcheck 0 problems, no UPWARD or CYCLE; Suggested.lean elaborates with sorry as the only warning. One small correction (six inherited supplier gaps) and one format note (extraction line numbers as locators), both on untouched text.",
+  "text": "7860b0943b30d6ee",
+  "supplier_gaps": "add"
+ }
+}
