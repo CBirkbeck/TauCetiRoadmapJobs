@@ -1,0 +1,28 @@
+{
+ "review": {
+  "status": "accepted",
+  "reviewer": "independent-review-PRREVIEW-KatoEulerSystems~18",
+  "head": "7dd32de053786699b33fb23f8b51c17867f133ab",
+  "pr": 5277,
+  "folder": "KatoEulerSystems",
+  "date": "2026-12-10",
+  "findings": 0,
+  "blocking": 0,
+  "corrections": 4,
+  "format_notes": 1,
+  "notes": "review of the change against main: 66 changed lines since 9c39f15. Checked the new section 4.10 against Kato Proposition 14.12 (statement, hypotheses, pages) and against the seven supplier sections its Needs line cites, all on main; recomputed its route and four Checks on the Tate curve and at r=0, r=k; read the rewritten scope sentence and the added list lines against EllipticCurveModularityPartII at this head and CMRankZeroConverse on main. The folder is unchanged since the earlier review, whose four small corrections and one format note stand. Seeded sample: no target lies in or is affected by the change. Automatic checks all passed; dependency check 0 problems; Suggested.lean elaborates with sorry as the only warning.",
+  "text": "f3d049eec78a4de0",
+  "supplier_gaps": "add",
+  "carried": {
+   "from": "7dd32de053786699b33fb23f8b51c17867f133ab",
+   "head": "b406fbd20de84b30ad3f777f8ca5f2dc4d56c60e",
+   "findings": 4,
+   "lines": 25,
+   "folders": [
+    "KatoEulerSystems"
+   ],
+   "corrections": true,
+   "onto": "c6b2639289fec856087d5554da4f943b8c2bfbc4"
+  }
+ }
+}
