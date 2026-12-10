@@ -1,0 +1,28 @@
+{
+ "review": {
+  "status": "accepted",
+  "reviewer": "independent-review-PRREVIEW-MordellLawrenceVenkateshPartII~8",
+  "head": "55cb48fac3bdf98887ad906d6f476b9f6dceabe7",
+  "pr": 5059,
+  "folder": "MordellLawrenceVenkateshPartII",
+  "date": "2026-12-10",
+  "findings": 0,
+  "blocking": 0,
+  "corrections": 2,
+  "format_notes": 0,
+  "notes": "review of the change against main: 18 changed lines since b1afaa5. Checked: the six changed passages (the gap for the characteristic-zero complete-reducibility criterion becomes a citation of LanglandsParameterStacks §2.16); §2.16 read at this head and compared clause by clause with the contract bullet and with what §2.3 uses; LS Lemma 5.37 p. 56 read in the text; the criterion recomputed on GL2, SL2, O2, finite and characteristic-p instances; ReductiveGroups Layer 6, LanglandsParameterStacks §§2.3-2.4, ArithmeticGaloisRepresentations §§1.11 and 1.17 resolved; merge-base README against head (11 layers, none removed or retitled); dependency check 0 problems; Suggested.lean elaborates with the sorry warning only; automatic checks all passed; pull request text read against the head; trial merge with the other open pull request changing this roadmap (no conflict in this README). The seeded sample does not fall in changed or affected text. Two small corrections (extraction line numbers in the changed citation; the same in untouched text), none blocking.",
+  "text": "75993f3ac5eae305",
+  "supplier_gaps": "add",
+  "carried": {
+   "from": "55cb48fac3bdf98887ad906d6f476b9f6dceabe7",
+   "head": "79a40f68aee9c6a930ac8e310335e80cb90a1e78",
+   "findings": 1,
+   "lines": 6,
+   "folders": [
+    "MordellLawrenceVenkateshPartII"
+   ],
+   "corrections": true,
+   "onto": "4d2b9e9045543369aa2036f5f6106095af8f3da0"
+  }
+ }
+}
