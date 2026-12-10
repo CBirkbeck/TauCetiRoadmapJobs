@@ -1,0 +1,17 @@
+{
+ "review": {
+  "status": "accepted",
+  "reviewer": "independent-review-PRREVIEW-K3Surfaces~21",
+  "head": "08eb5005e909b4868d06cddb4a68038a7fa3d034",
+  "pr": 4246,
+  "folder": "K3Surfaces",
+  "date": "2026-12-10",
+  "findings": 0,
+  "blocking": 0,
+  "corrections": 2,
+  "format_notes": 0,
+  "notes": "review of the change against main: 18 changed lines since 52ce718. Checked: the replacement of the Enriques ruledness contract in section 0.2 by the citation of SchemeAndStackFoundations 5.13 (found at this head, states what is used; computed on P1xP1 and ExP1); the README at the merge base against the head (no layer, heading or declaration removed); the seeded sample where it falls in the change (0.2; four Liedtke locators read); automatic checks all pass, depcheck 0 problems, Suggested.lean elaborates with five sorry warnings only. Two small corrections: stale 'contract' wording in two untouched sentences; another section 5.13 at other open pull requests.",
+  "text": "82f68d78c582b74f",
+  "supplier_gaps": "add"
+ }
+}
