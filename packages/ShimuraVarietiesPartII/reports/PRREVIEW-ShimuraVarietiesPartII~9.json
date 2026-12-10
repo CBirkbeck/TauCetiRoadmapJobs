@@ -1,0 +1,17 @@
+{
+ "review": {
+  "status": "accepted",
+  "reviewer": "independent-review-PRREVIEW-ShimuraVarietiesPartII~9",
+  "head": "89b57a9ade4a380532aa073f4a01855269fcd10c",
+  "pr": 5059,
+  "folder": "ShimuraVarietiesPartII",
+  "date": "2026-12-10",
+  "findings": 0,
+  "blocking": 0,
+  "corrections": 2,
+  "format_notes": 1,
+  "notes": "review of the change against main: 31 changed lines since b1afaa5. Checked: the previous finding R01 (sign of Psi_2 in section 5.2) is repaired, its conjugation argument and new Check recomputed; the three closed gaps against ShimuraData 4.10-4.11 and GlobalShtukasAndFunctionFieldLanglands 6.6 at this head; the seeded sample where it falls in changed or affected text (5.2, 5.4, 2.1) against KZ at its locators, and KPZ proof of Proposition 7.2.19; every supplier citation of the changed sections resolved; the pull request text against the head; trial merge with the other open pull request changing this README (clean in this folder). Automatic checks all pass at this head; dependency check 0 problems; Suggested.lean elaborates with exit 0 and declares nothing. Two small corrections and one format note, all on untouched text (one already reworded by another open pull request; nineteen gaps inherited from main).",
+  "text": "7300c7d0cc086f96",
+  "supplier_gaps": "add"
+ }
+}
