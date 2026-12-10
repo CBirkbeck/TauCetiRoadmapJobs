@@ -1,0 +1,27 @@
+{
+ "review": {
+  "status": "accepted",
+  "reviewer": "independent-review-PRREVIEW-GeometricSatakeAndFusion~6",
+  "head": "55cb48fac3bdf98887ad906d6f476b9f6dceabe7",
+  "pr": 5059,
+  "folder": "GeometricSatakeAndFusion",
+  "date": "2026-12-10",
+  "findings": 0,
+  "blocking": 0,
+  "corrections": 2,
+  "format_notes": 0,
+  "notes": "review of the change against main: 55 changed lines since b1afaa5. Checked the new units 0.40 and 0.41 (statements, Checks recomputed, Needs lines), the GS0 Dependencies sentence, the Downstream consumers paragraph, the three new references, the README at the merge base against the head (nothing removed or renumbered) and the pull request's text. Locators read: GL Lemma 5.2 (arXiv v1 p. 10, v2 p. 14), GORGL Cor. 3.4.4 p. 19, GORSP Thm 3.3 p. 9 and section 3.1, PR Thm 8.4. Cross-roadmap citations resolved on main (ReductiveGroupsPartII RG2.3.3, RG2.4.1-RG2.4.3; SchubertGeometry 5.2) and at this head (GeometricSatakeAndFusionPartII 2.5, 7.5). Dependency check: 0 problems, no UPWARD or CYCLE. Automatic checks: all pass except the outside-folder check, set aside as a false positive (the other files are this pull request's own roadmap folders). Suggested.lean elaborates with no message and declares nothing. The seeded sample does not fall in the changed text. Two small corrections (normality hypothesis of the SL_n locator in 0.41; 0.40 restricted to p-adic E), both carried over unrepaired from the previous review of the same head; one licence question for the human reviewers (host of the GL link).",
+  "text": "623c1d68783e0d9f",
+  "carried": {
+   "from": "55cb48fac3bdf98887ad906d6f476b9f6dceabe7",
+   "head": "c5d5a1e250518d15fb0c9c6c151b02e176074ced",
+   "findings": 2,
+   "lines": 4,
+   "folders": [
+    "GeometricSatakeAndFusion"
+   ],
+   "corrections": true,
+   "onto": "059a67789ed3fadd2f1c33fbb7926843985fcd7c"
+  }
+ }
+}
