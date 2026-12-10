@@ -3025,12 +3025,6 @@
     "needs": "Prove local persistence in smooth polarized families of prescribed finite-level generic torsion, prime-to-p rational Weil–Deligne data, semistable ordinarity and distinguishedness, and separately openness of the prescribed integral ordinary W/ℤ₂ isomorphism class, without claiming constancy of the full p-adic representation."
   },
   {
-    "slug": "genus-two-level-three-monodromy",
-    "supplier": "AbelianSchemesAndArithmeticModuli",
-    "section": "A3.8 and A4.9",
-    "needs": "Prove geometric Sp₄(𝔽₃) level-3 monodromy for the smooth genus-two coefficient family and the universal ordered-six-branch hyperelliptic family, compatibly with characteristic-zero base change, and the resulting arithmetic GSp₄(𝔽₃) monodromy over ℚ and thin proper-image specialization loci."
-  },
-  {
     "slug": "ordinary-spherical-attachment",
     "supplier": "GSp4NonregularModularityLifting",
     "section": "NR2.5–NR2.6",
@@ -3049,22 +3043,10 @@
     "needs": "For the ordinary finite flat group scheme W/ℤ₂ of order 16 killed by 2 in §9.3, prove that existence of a Cartier self-duality implies existence of a skew self-duality to which A4.13 applies, retaining the specified underlying W and distinguishing this from lifting an arbitrarily prescribed self-duality or asserting strong alternation."
   },
   {
-    "slug": "ordinary-polarized-three-model",
-    "supplier": "AbelianSchemesAndArithmeticModuli",
-    "section": "A4.12",
-    "needs": "For an ordinary finite-flat symplectic mod-3 representation over ℚ₃ with multiplier ε̄, construct the compatible polarized height-four level-one truncated Barsotti–Tate model and identify its special fibre with V extended by its multiplicative dual so that A4.12 applies to each seed."
-  },
-  {
     "slug": "all-place-surface-comparison",
     "supplier": "GSp4NonregularModularityLifting",
     "section": "NR2.5–NR2.6",
     "needs": "For a weight-two general-type GSp₄ representation attached at p to the pure H¹ of an abelian surface, prove the compatible-system comparison with its GL₄ transfer at every finite place including ramified places above p, and compare conductors and the archimedean factors in the stated motivic normalization."
-  },
-  {
-    "slug": "forward-singular-spin-transfer",
-    "supplier": "EndoscopicTransferAndUnitaryTraceComparison",
-    "section": "11.1",
-    "needs": "Supply the forward cuspidal spin transfer from a singular weight-two GSp₄ representation with absolutely irreducible attached Galois representation, with every-place parameters and central-character twists, as well as the classification-based exclusion of nongeneral types."
   }
 ],
  "sourceIssues": [
