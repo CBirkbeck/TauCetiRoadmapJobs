@@ -1,0 +1,29 @@
+{
+ "review": {
+  "status": "accepted",
+  "reviewer": "independent-review-PRREVIEW-ShimuraCompactifications~13",
+  "head": "1d1496282e5a2b5981dcb485bbb72d8843bfb2e2",
+  "pr": 5133,
+  "folder": "ShimuraCompactifications",
+  "date": "2026-12-10",
+  "findings": 0,
+  "blocking": 0,
+  "corrections": 3,
+  "format_notes": 2,
+  "notes": "incremental re-review of 61 changed lines since 0bd3bce: the seven new In Tau Ceti lines (0.19, 8.1-8.3, 8.5, 8.7, 8.8) checked against the nine declarations opened at the pin, with computed instances; the removal of the 8.5 restatement from Suggested.lean checked against the record rule; Suggested.lean elaborated (one sorry warning); automatic checks all passed, dependency check 0 problems; no seeded sample target lies in a changed passage; title and description read against this head (gen_umbrella.py --stats rerun at head and merge base: 84 dropped, 29 components, 463 unresolved, not 470); the previous small correction is repaired; three small corrections (two on the description, one on the id 0.22 shared with #4246) and two carried format notes, none blocking.",
+  "text": "b16e94c54fda5f64",
+  "supplier_gaps": "add",
+  "carried": {
+   "from": "1d1496282e5a2b5981dcb485bbb72d8843bfb2e2",
+   "head": "1d1496282e5a2b5981dcb485bbb72d8843bfb2e2",
+   "findings": 3,
+   "lines": 0,
+   "folders": [],
+   "corrections": true
+  },
+  "rewrote": {
+   "from": "60dc90961e6526fc",
+   "to": "b16e94c54fda5f64"
+  }
+ }
+}
