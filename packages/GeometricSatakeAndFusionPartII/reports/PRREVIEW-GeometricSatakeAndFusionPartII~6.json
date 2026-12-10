@@ -1,0 +1,28 @@
+{
+ "review": {
+  "status": "accepted",
+  "reviewer": "independent-review-PRREVIEW-GeometricSatakeAndFusionPartII~6",
+  "head": "55cb48fac3bdf98887ad906d6f476b9f6dceabe7",
+  "pr": 5059,
+  "folder": "GeometricSatakeAndFusionPartII",
+  "date": "2026-12-10",
+  "findings": 0,
+  "blocking": 0,
+  "corrections": 5,
+  "format_notes": 2,
+  "notes": "review of the change against main: 14 changed lines since b1afaa5. Checked: the two gap citations replaced by GeometricSatakeAndFusion GS0 §0.40 and §0.41 (both read at this head against the routes of §7.5 and §2.5, with computed instances for SL2, GL2 mu=(1,0), mu=0, p=2); the three locators of the changed contract paragraphs (GORGL Cor 3.4.4, GORSP Thm 3.3, GL Lemma 5.2) read in the texts; ten supplier citations of §§2.5 and 7.5 resolved; no seeded-sample target falls in changed or affected text; dependency check 0 problems; Suggested.lean elaborates (declares nothing); gate passes except the outside-folder check, set aside (the other 22 folders are the pull request's own); trial merges confirm conflicts with seven open pull requests in this README (C02). Five small corrections (three on untouched text, one of them the 43 inherited gaps) and two format notes; none blocking.",
+  "text": "f4ea006ff1a81b87",
+  "supplier_gaps": "add",
+  "carried": {
+   "from": "55cb48fac3bdf98887ad906d6f476b9f6dceabe7",
+   "head": "25b3017a31452a5963d3bf362681ce325ac08fca",
+   "findings": 2,
+   "lines": 8,
+   "folders": [
+    "GeometricSatakeAndFusionPartII"
+   ],
+   "corrections": true,
+   "onto": "91d4fd4c9480ada1d2230bb68db9cc5733503766"
+  }
+ }
+}
