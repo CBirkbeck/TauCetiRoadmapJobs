@@ -4708,34 +4708,10 @@
       "needs": "Supply the closed tensor–Hom structure for firm modules over commutative locally unital algebras, roughening/smoothing and finite-Bernstein-support enrichment with its tensor–Hom adjunction."
     },
     {
-      "slug": "rational-theta-characteristic",
-      "supplier": "FunctionFieldArithmetic",
-      "section": "0.3",
-      "needs": "Supply existence of a rational theta characteristic on a smooth proper geometrically connected curve over a finite field of odd characteristic, using the line-bundle tensor carriers of AlgebraicVectorBundles (Dor23, Remark A.2, p. 50, citing Armitage 1967, pp. 238–246; Dor23 line 2512)."
-    },
-    {
       "slug": "ordinary-presentable-linear-tensor",
       "supplier": "EnhancedDerivedSheaves",
       "section": "E5:presentability.2",
       "needs": "Supply the ordinary presentable complex-linear categorical tensor representing separately cocontinuous complex-bilinear functors and its comparison with the corresponding module-category universal property, without replacing smooth abelian categories by stable derived categories."
-    },
-    {
-      "slug": "determinant-pushforward",
-      "supplier": "FunctionFieldArithmetic",
-      "section": "6.2",
-      "needs": "Supply determinant pushforward C_c^∞(GL₂(F)\\GL₂(A)) → C_c^∞(F×\\A×) by integration on SL₂ quotient fibres, with compatible Haar disintegration."
-    },
-    {
-      "slug": "sl2-rational-unipotent-generation",
-      "supplier": "FunctionFieldArithmetic",
-      "section": "6.1",
-      "needs": "Supply the inclusion SL₂(A) ⊆ ⟨U(A), GL₂(F)⟩ inside GL₂(A), where U is the upper unipotent subgroup and F is a global function field."
-    },
-    {
-      "slug": "eisenstein-constituent-automorphicity",
-      "supplier": "FunctionFieldArithmetic",
-      "section": "6.3",
-      "needs": "Supply classical automorphicity, as subquotients of unrestricted smooth functions on GL₂(F)\\GL₂(A), of every irreducible constituent of global parabolic induction from a smooth character of T(F)\\T(A)."
     }
   ],
   "sourceIssues": [
