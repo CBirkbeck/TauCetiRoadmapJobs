@@ -1,0 +1,28 @@
+{
+ "review": {
+  "status": "accepted",
+  "reviewer": "independent-review-PRREVIEW-FiniteFlatGroupsAndIntegralPadicHodgeTheory~29",
+  "head": "e8a2a568628966bbfcafd05e6899114592bad354",
+  "pr": 5289,
+  "folder": "FiniteFlatGroupsAndIntegralPadicHodgeTheory",
+  "date": "2026-12-10",
+  "findings": 0,
+  "blocking": 0,
+  "corrections": 3,
+  "format_notes": 2,
+  "notes": "review of the change against main: 499 changed lines since e63e000. The eleven new units (R07.3.20-R07.3.22, R07.4.41-R07.4.43, R07.5.16-R07.5.18, R07.6.11, R07.6.12), the corrected Frobenius formula of R07.4.15 and the added list entries were recomputed statement by statement, with an adversarial table of 16 rows; 9 cross-roadmap citations resolved on main; 10 Tau Ceti declarations opened at f98bd9c; 7 source locators read (LLHLM23, Newton-Thorne, Schroeer, Hu, Breuil-Paskunas, CDN23); Barthel-Livne not readable (paywalled). The seeded sample lies in untouched, unaffected text and was not re-read. Automatic checks all passed; depcheck 0 problems; Suggested.lean (unchanged) elaborates with 7 sorry warnings only. Three small corrections (one in untouched text) and two format notes, none blocking.",
+  "text": "ebe2cb44d49cd116",
+  "supplier_gaps": "add",
+  "carried": {
+   "from": "e8a2a568628966bbfcafd05e6899114592bad354",
+   "head": "d7b8b9397edf6618146818b770d4f99e3b37fe01",
+   "findings": 2,
+   "lines": 17,
+   "folders": [
+    "FiniteFlatGroupsAndIntegralPadicHodgeTheory"
+   ],
+   "corrections": true,
+   "onto": "be9280dcdaf27361cad767c33410a4f2769a13a7"
+  }
+ }
+}
