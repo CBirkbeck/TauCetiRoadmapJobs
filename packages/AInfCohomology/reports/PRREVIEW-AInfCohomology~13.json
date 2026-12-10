@@ -1,0 +1,28 @@
+{
+ "review": {
+  "status": "accepted",
+  "reviewer": "independent-review-PRREVIEW-AInfCohomology~13",
+  "head": "1afd8194d1640e65eff91df0e20902be113e399e",
+  "pr": 5304,
+  "folder": "AInfCohomology",
+  "date": "2026-12-10",
+  "findings": 0,
+  "blocking": 0,
+  "corrections": 4,
+  "format_notes": 3,
+  "notes": "review of the change against main: 41 changed lines since 88b1f7a. Checked the two added units (AI.1.8 flat base change of filtered decalage, AI.3.4 almost finite restriction images on toric charts) with computed instances for every clause and Check, against Sch13 Lemma 5.6, SCH18 Definition 3.4 and Lemma 3.5, BMS1 Proposition 6.12 and Lemma 6.14, BMS2 section 5.1; 13 cross-roadmap citations resolved; the four added list lines and the new reference are true. Of the seeded sample only the Bockstein comparison chain map touches text the change relies on; it was checked. Automatic checks all passed; dependency check 0 problems; Suggested.lean elaborates with six sorry warnings only. The folder is identical to the head the previous review read; its four small corrections and two format notes stand (two corrections and two notes in added text, two corrections and one note in untouched text), plus one new format note.",
+  "text": "7860b0943b30d6ee",
+  "supplier_gaps": "add",
+  "carried": {
+   "from": "1afd8194d1640e65eff91df0e20902be113e399e",
+   "head": "14216262965ed5be5234dfeca7ee0a0bab4a1c53",
+   "findings": 2,
+   "lines": 11,
+   "folders": [
+    "AInfCohomology"
+   ],
+   "corrections": true,
+   "onto": "2c3a763040cf74b7e2c14044fa9c26b2703a7170"
+  }
+ }
+}
