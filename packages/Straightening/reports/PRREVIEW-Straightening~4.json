@@ -1,0 +1,17 @@
+{
+ "review": {
+  "status": "needs_changes",
+  "reviewer": "independent-review-PRREVIEW-Straightening~4",
+  "head": "42a5d0ff10902730913e7a7fa4c75e5f534b8de1",
+  "pr": 5273,
+  "folder": "InfinityCategoryTheory/Straightening",
+  "date": "2026-12-10",
+  "findings": 3,
+  "blocking": 3,
+  "corrections": 4,
+  "format_notes": 3,
+  "notes": "Full review. Sample: the 15 seeded sections read against Kerodon (PDF of 25 June 2026), Cisinski-Nguyen (arXiv:2210.08945v1) and HTT; all 415 Kerodon locators checked for kind, number and tag; 11 HTT pages. Findings: 14 definitions of Suggested.lean have body sorry (P1); sections map one to one onto Kerodon 5.4-5.6, 8.1.1, 8.6.7-8.6.8 and Cisinski-Nguyen 2-7 with their titles (P2); the classification by functors to Cat-infinity is owned on main by GeneralizedCohomology 2.11 and not cited (P2). No false mathematical statement found. Automatic checks: elaboration passes with sorry the only warning; dependency check 0 problems; the sorry-in-definition check is real for 14 data definitions and set aside for 13 proposition-valued instances; the TeX check is a format note. 75 sibling sections with 181 tags and the ModelCategoryTheory and EnrichedCategories citations resolve. Not verified: Cisinski's book, Nguyen Thm 4.45, HA Prop. 5.2.1.3.",
+  "text": "0c2e47c20315bc63",
+  "supplier_gaps": "add"
+ }
+}
