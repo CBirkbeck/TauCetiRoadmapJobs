@@ -1,0 +1,17 @@
+{
+ "review": {
+  "status": "accepted",
+  "reviewer": "independent-review-PRREVIEW-HodgeTateAndCanonicalSubgroups~7",
+  "head": "389e90fdf7dd82142db6004140ad3a2f794a7991",
+  "pr": 5144,
+  "folder": "HodgeTateAndCanonicalSubgroups",
+  "date": "2026-12-10",
+  "findings": 0,
+  "blocking": 0,
+  "corrections": 2,
+  "format_notes": 0,
+  "notes": "review of the change against main: 61 changed lines since 280fad0. Checked the new sections 5.14-5.15 and the four old lines that gain a sentence: all 6 DR80 locators read in the open GDZ scan (section 4, printed pp. 254-258), and DP94 (introduction p. 59, 2.4 p. 65) for the unramified range; 10 cross-roadmap citations resolved (HilbertModularVarietiesAndShimuraCurves H1.6, H2.2, H2.2b, H2.5, H2.6 on main and H2.10 at this head; AbelianSchemesAndArithmeticModuli A3.5; FiniteFlatGroupsAndIntegralPadicHodgeTheory R07.1.4, R07.2.1, R07.2.2); 5 library declarations opened at the pins; computed adversarial rows for every new statement and Check, including p = 2, ramified p and split p = 3. Record kept against the merge base (no layer or item removed). Automatic checks pass on this folder; dependency check 0 problems; Suggested.lean is unchanged and elaborates with one sorry warning. The seeded sample lies outside the changed text. Ownership checked against main and the readable open pull requests.",
+  "text": "b50397d16ee8f043",
+  "supplier_gaps": "add"
+ }
+}
