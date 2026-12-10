@@ -1,0 +1,28 @@
+{
+ "review": {
+  "status": "accepted",
+  "reviewer": "independent-review-PRREVIEW-AlgebraicVectorBundles~18",
+  "head": "82c775f54b4e3d42c2890c5c75b7fcb4206bb110",
+  "pr": 5304,
+  "folder": "AlgebraicVectorBundles",
+  "date": "2026-12-10",
+  "findings": 0,
+  "blocking": 0,
+  "corrections": 3,
+  "format_notes": 2,
+  "notes": "review of the change against main: 69 changed lines since 88b1f7a. Checked: the added section 1.3 (coordinates of sections of the free rank-one sheaf), the guide line and the consumer paragraph; the folder is identical to the head of the previous review and the pins are unchanged. All 22 library names of 1.3 opened at the pinned Mathlib and Tau Ceti; every clause and both Checks computed (adversarial table in the report); Stacks Tags 0098 and 01CD read at their locators; the consumer sections 1.8, 1.31, 1.64 of FunctionFieldArithmeticPartII resolved at this head. Automatic checks all pass; dependency check 0 problems; Suggested.lean elaborates with sorry warnings only. Previous remarks C01-C03, N01-N02 not repaired and restated (non-blocking); previous N03 not raised again. Seeded-sample targets 2.1-4.2 lie in untouched, unaffected text.",
+  "text": "7860b0943b30d6ee",
+  "supplier_gaps": "add",
+  "carried": {
+   "from": "82c775f54b4e3d42c2890c5c75b7fcb4206bb110",
+   "head": "f40fc58156f757ec50a22894d21df53a458caa03",
+   "findings": 2,
+   "lines": 16,
+   "folders": [
+    "AlgebraicVectorBundles"
+   ],
+   "corrections": true,
+   "onto": "14216262965ed5be5234dfeca7ee0a0bab4a1c53"
+  }
+ }
+}
