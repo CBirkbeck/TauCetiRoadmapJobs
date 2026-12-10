@@ -1,0 +1,35 @@
+{
+ "review": {
+  "status": "accepted",
+  "reviewer": "independent-review-PRREVIEW-ResolutionOfSingularitiesCharacteristicZero~5",
+  "head": "800bf264d754a7e696c51ed518cfbb7ea40ce85d",
+  "pr": 4741,
+  "folder": "ResolutionOfSingularitiesCharacteristicZero",
+  "date": "2026-12-10",
+  "findings": 0,
+  "blocking": 0,
+  "corrections": 2,
+  "format_notes": 2,
+  "notes": "review of the change against main: 24 changed lines since 8767275. Checked the new section 7.15 (main statement, the strictification and one-blowup statements it now proves, proof route, five Checks), the downstream-consumer sentence and the new Tau Ceti contract paragraph against Temkin 2008 (arXiv v2) at Theorem 1.1(iii), Definitions 2.2.1-2.2.10, Lemmas 2.1.4, 2.2.2, 2.3.3, 2.3.7, 4.2.4, Proposition 4.2.1 and section 4.3, against section 7.7, SchemeAndStackFoundations 0.21/4.13/4.17 and StableReduction Layer 4 on main, the pinned Tau Ceti, and LocalUniformization 6.2 at this head. Of the seeded sample, 7.7 and 7.15 fall in changed or affected text and were checked; the other thirteen are in untouched text. Previous finding R01 repaired, C01, C02 and N02 repaired; N01 deferred (D01 stands). Automatic checks all passed; dependency check 0 problems; Suggested.lean elaborates with three sorry warnings only. Two small corrections (the new contract paragraph sits under a stale Tau Ceti commit; one on untouched text) and two format notes (one on untouched text).",
+  "deferred": [
+   {
+    "id": "D01",
+    "severity": "",
+    "title": "N01: renumbering §7.15 to §7.9 has to change, in the same commit, LocalUniformization's citations at `TauCetiRoadmap/LocalUniformization/README.md` lines 1069, 1076, 1160, 1328 and 1482, which this jo",
+    "where": "LocalUniformization README cites \"§7.15\" in five places in this pull request",
+    "raised": "PRREVIEW-ResolutionOfSingularitiesCharacteristicZero~4"
+   }
+  ],
+  "text": "6941559a0a523238",
+  "carried": {
+   "from": "800bf264d754a7e696c51ed518cfbb7ea40ce85d",
+   "head": "0e132aed08b2ec59624acc5680b9ef854d89ddac",
+   "findings": 1,
+   "lines": 2,
+   "folders": [
+    "ResolutionOfSingularitiesCharacteristicZero"
+   ],
+   "corrections": true
+  }
+ }
+}
