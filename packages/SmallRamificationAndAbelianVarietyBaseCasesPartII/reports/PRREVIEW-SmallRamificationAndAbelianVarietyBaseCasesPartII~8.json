@@ -1,0 +1,28 @@
+{
+ "review": {
+  "status": "accepted",
+  "reviewer": "independent-review-PRREVIEW-SmallRamificationAndAbelianVarietyBaseCasesPartII~8",
+  "head": "95512eedac55b72454b85fd76c37d220cdbd9fe1",
+  "pr": 5289,
+  "folder": "SmallRamificationAndAbelianVarietyBaseCasesPartII",
+  "date": "2026-12-10",
+  "findings": 0,
+  "blocking": 0,
+  "corrections": 4,
+  "format_notes": 1,
+  "notes": "review of the change against main: 22 changed lines since e63e000. Checked: the four new supplier sections FiniteFlatGroupsAndIntegralPadicHodgeTheory R07.3.20, R07.3.21, R07.3.22 and R07.6.11 against their uses in 1.7, 2.3, 2.5 and 2.6 (13 cross-roadmap citations resolved, orientation and integrality step recomputed, 12 adversarial rows with values); 5 Fontaine93 locators read in the text (Theorem 2, 2.3 Lemma 1, 2.5 Lemma 3, 2.6 Lemma 4, 3.8), including the seeded targets 2.3 and 2.6 that fall in changed sections; record comparison with the merge base (nothing removed or retitled); dependency check 0 problems; elaboration with sorry the only warning; all automatic checks passed; the pull request's text read against the head. The folder is unchanged since the previous review; its four small corrections stand (two on untouched or inherited text), plus one note on a section id two pull requests add.",
+  "text": "c5354d528adad5ec",
+  "supplier_gaps": "add",
+  "carried": {
+   "from": "95512eedac55b72454b85fd76c37d220cdbd9fe1",
+   "head": "26e12260b373654cb9f267ff5236b0f82610e033",
+   "findings": 3,
+   "lines": 2,
+   "folders": [
+    "SmallRamificationAndAbelianVarietyBaseCasesPartII"
+   ],
+   "corrections": true,
+   "onto": "a03892b629339f270dc2617f8259393b5f726845"
+  }
+ }
+}
