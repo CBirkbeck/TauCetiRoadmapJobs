@@ -1,0 +1,27 @@
+{
+ "review": {
+  "status": "accepted",
+  "reviewer": "independent-review-PRREVIEW-CohomologyOfGroups~4",
+  "head": "cf484cdaf1e9023390b64d65f7db7a2bbfc1c21f",
+  "pr": 5313,
+  "folder": "CohomologyOfGroups",
+  "date": "2026-12-10",
+  "findings": 0,
+  "blocking": 0,
+  "corrections": 2,
+  "format_notes": 0,
+  "notes": "review of the change against main: 50 changed lines since 8671a3a. Checked: the two gap tokens of 5.1 and 8.4 replaced by citations of SpectralSequencesAndConvergencePartII §4.5 and K3BlochGroups §5.9 (both read at this head, hypotheses compared, 12 computed rows: Künneth rows for Z/2 x Z/2 -> Z/2, the §4.5 Check, periods of A5, S3, C7:C3, Q8, SL2(F3)); 10 supplier citations resolved; 7 source locators (Loh19, Hutchinson13) read, of the seeded sample only 5.1 lies in changed text; Mathlib and Tau Ceti declarations opened at the pins; dependency check 0 problems; Suggested.lean unchanged and elaborates with sorry warnings only; automatic checks pass except an outside-folder report set aside as a false positive (the pull request's own consumer folders). Two small corrections: the gap inherited from main (untouched text) and the scope paragraph that does not name K3BlochGroups §5.9.",
+  "text": "ee9c017105ea86eb",
+  "supplier_gaps": "add",
+  "carried": {
+   "from": "cf484cdaf1e9023390b64d65f7db7a2bbfc1c21f",
+   "head": "13f2ee2ff91d669fed83be609c8dc4a55921cd19",
+   "findings": 1,
+   "lines": 4,
+   "folders": [
+    "CohomologyOfGroups"
+   ],
+   "corrections": true
+  }
+ }
+}
