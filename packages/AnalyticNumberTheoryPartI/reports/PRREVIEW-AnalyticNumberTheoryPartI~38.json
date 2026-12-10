@@ -1,0 +1,26 @@
+{
+ "review": {
+  "status": "accepted",
+  "reviewer": "independent-review-PRREVIEW-AnalyticNumberTheoryPartI~38",
+  "head": "fac02367a9241e4f5edfe8e0cc9fb732b4682889",
+  "pr": 4811,
+  "folder": "AnalyticNumberTheoryPartI",
+  "date": "2026-12-10",
+  "findings": 0,
+  "blocking": 0,
+  "corrections": 0,
+  "format_notes": 3,
+  "notes": "incremental re-review of 0 changed lines since 34f1e05; this round read the pull request's title and description against the head: every sentence about this folder (the §0.6 locator, §1.10, linnik_least_prime, the four changed Lean files and five continuity proofs, the second statement of Linnik's theorem in RieszSumsOverPrimesAndExceptionalZeros §1.7b on main, the one-hunk docstring conflict with #3027 checked by a three-way merge) agrees with the head, and the title's 60 equals the description's 52 + 8. No seeded sample target lies in changed text. Automatic checks passed; dependency check 0 problems; Suggested.lean elaborates with 63 sorry warnings and no error. Deferred finding D01 stands and is not counted. Three format notes carried over in untouched text.",
+  "deferred": [
+   {
+    "id": "D01",
+    "severity": "P2",
+    "title": "Linnik's theorem already has an owner, so §1.10 gives it a second one, and a third once #3027 merges",
+    "where": "GaloisSectionsPadicPeriodMaps README, its four citations of §1.10, this pull request",
+    "raised": "PRREVIEW-AnalyticNumberTheoryPartI~31"
+   }
+  ],
+  "text": "4b7090445aacef34",
+  "supplier_gaps": "add"
+ }
+}
