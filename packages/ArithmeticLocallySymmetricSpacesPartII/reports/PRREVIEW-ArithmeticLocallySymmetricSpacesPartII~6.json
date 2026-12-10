@@ -1,0 +1,28 @@
+{
+ "review": {
+  "status": "accepted",
+  "reviewer": "independent-review-PRREVIEW-ArithmeticLocallySymmetricSpacesPartII~6",
+  "head": "329dc8eaf05f912b868042114b35aa3ee79dfc26",
+  "pr": 5277,
+  "folder": "ArithmeticLocallySymmetricSpacesPartII",
+  "date": "2026-12-10",
+  "findings": 0,
+  "blocking": 0,
+  "corrections": 1,
+  "format_notes": 0,
+  "notes": "review of the change against main: 35 changed lines since 9c39f15. Checked: the two gaps replaced by citations of NoncommutativeAndEquivariantIwasawa §1.15 and §0.19, both read at this head against every use in §§1.3, 2.1, 2.7, 3.4 and the Conventions, Scope and contract paragraphs (20 supplier citations tabled); 6 source locators in fu24 and aw13 read at the text (seeded sample: §§2.1 and 3.4 fall in the change); merge-base README against head (6 layers, no heading or item removed); dependency check 0 problems, no UPWARD or CYCLE; Suggested.lean elaborates with two sorry warnings only and is unchanged; the worker's automatic checks all passed; pull-request text agrees with the head for this folder. One small correction: aw13 Lemma 10.13 is stated for congruence kernels of depth at least two, so the route of §2.7 should pass to an open subgroup.",
+  "text": "0a2ac91127a45919",
+  "supplier_gaps": "add",
+  "carried": {
+   "from": "329dc8eaf05f912b868042114b35aa3ee79dfc26",
+   "head": "6423bd03979a804ae5d0ee713f69731dcdaa3d9d",
+   "findings": 1,
+   "lines": 2,
+   "folders": [
+    "ArithmeticLocallySymmetricSpacesPartII"
+   ],
+   "corrections": true,
+   "onto": "48207fa42b0ab10dc3bc0be8787027d30d41fdd6"
+  }
+ }
+}
