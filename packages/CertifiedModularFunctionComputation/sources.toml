@@ -1,0 +1,38 @@
+schema = "tauceti-roadmap-sources/v1"
+roadmap = "CertifiedModularFunctionComputation"
+
+[[source]]
+id = "BMR2022"
+authors = "David Berghaus, Hartmut Monien, Danylo Radchenko"
+title = "On the computation of modular forms on noncongruence subgroups"
+year = 2022
+arxiv = "2207.13365v1"
+locator_scheme = "section"
+locator = "§3.1"
+url = "https://arxiv.org/abs/2207.13365v1"
+fetched_from = "https://arxiv.org/pdf/2207.13365v1"
+fetched_at = "2026-12-10T01:20:04Z"
+sha256 = "4cc5756d34dc39366af26c57a2debc6f0fd9b8bf6c86d95d3bc2df2ab1186191"
+licence_class = "open-repository"
+status = "certified"
+accessed = "2026-12-10"
+version_note = "arXiv v1"
+cited_for = ["2.1"]
+
+[[source]]
+id = "MagnussonRaum2022"
+authors = "Tobias Magnusson, Martin Raum"
+title = "On the Computation of General Vector-valued Modular Forms"
+year = 2022
+arxiv = "2202.06676v2"
+locator_scheme = "section"
+locator = "§1"
+url = "https://arxiv.org/abs/2202.06676v2"
+fetched_from = "https://arxiv.org/pdf/2202.06676v2"
+fetched_at = "2026-12-10T01:20:09Z"
+sha256 = "48a59d35f5e84b4246f650823a0f0f71209171dac8ceb24ad01177a6d6463b57"
+licence_class = "open-repository"
+status = "certified"
+accessed = "2026-12-10"
+version_note = "arXiv v2"
+cited_for = ["Sources"]

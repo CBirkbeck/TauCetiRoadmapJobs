@@ -1,0 +1,17 @@
+{
+ "review": {
+  "status": "accepted",
+  "reviewer": "independent-review-PRREVIEW-CertifiedModularFunctionComputation~4",
+  "head": "759929652a9eb1f7eae861fb250b97e9061eb6c7",
+  "pr": 5005,
+  "folder": "CertifiedModularFunctionComputation",
+  "date": "2026-12-10",
+  "findings": 0,
+  "blocking": 0,
+  "corrections": 4,
+  "format_notes": 4,
+  "notes": "Full re-review. Previous R01 (missing Suggested.lean) repaired; previous C01-C07 and N01-N04 repaired apart from residue noted. All 15 sampled sections recomputed (adversarial table, 20 rows); 5 source locators read in the two arXiv sources; 13 library declarations opened at the pins; 17 supplier citations resolved on main or at open heads. Automatic checks all passed; Suggested.lean elaborates with sorry as the only warning; one-tactic probe closes neither theorem; dependency check 0 problems, no UPWARD or CYCLE. Published versions of the two preprints not read.",
+  "text": "753885e68c52aa87",
+  "supplier_gaps": "add"
+ }
+}
