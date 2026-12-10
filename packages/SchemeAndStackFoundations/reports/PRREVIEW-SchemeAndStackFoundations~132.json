@@ -1,0 +1,30 @@
+{
+ "review": {
+  "status": "accepted",
+  "reviewer": "independent-review-PRREVIEW-SchemeAndStackFoundations~132",
+  "head": "427d7213ed6a819df629a2b479f3c8cd881e9a58",
+  "pr": 4787,
+  "folder": "SchemeAndStackFoundations",
+  "date": "2026-12-10",
+  "findings": 0,
+  "blocking": 0,
+  "corrections": 1,
+  "format_notes": 3,
+  "notes": "incremental re-review of 20 changed lines since 8206d6e. Checked: the previous report's C01 and C02 are repaired (the three Tau Ceti names StackInGroupoids.Hom, ofScheme, yonedaEquiv opened at the pin; WeightedBlowUps 4.8 read at this head); the title and description read against the head and the folder's change (159 insertions, 0 deletions), no sentence contradicted; no seeded-sample section contains a changed passage; gate rerun (only the outside-folder check, on the pull request's own WeightedBlowUps folder, set aside); depcheck 0 problems, no UPWARD or CYCLE; Suggested.lean elaborates with 66 sorry warnings only. One small correction on untouched text (1.18 names) and three format notes, none blocking.",
+  "text": "666859b70c9fd06e",
+  "carried": {
+   "from": "427d7213ed6a819df629a2b479f3c8cd881e9a58",
+   "head": "03c711f379a6ecbc9bee30ecd2feae3159c172e4",
+   "findings": 1,
+   "lines": 3,
+   "folders": [
+    "SchemeAndStackFoundations"
+   ],
+   "corrections": true
+  },
+  "rewrote": {
+   "from": "f0838045528bd3b9",
+   "to": "666859b70c9fd06e"
+  }
+ }
+}
