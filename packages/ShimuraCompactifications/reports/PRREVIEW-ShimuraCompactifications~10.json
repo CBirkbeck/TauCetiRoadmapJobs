@@ -1,0 +1,28 @@
+{
+ "review": {
+  "status": "accepted",
+  "reviewer": "independent-review-PRREVIEW-ShimuraCompactifications~10",
+  "head": "0bd3bce099a7820cbd4bc589a62575f752f163ee",
+  "pr": 5133,
+  "folder": "ShimuraCompactifications",
+  "date": "2026-12-10",
+  "findings": 0,
+  "blocking": 0,
+  "corrections": 1,
+  "format_notes": 2,
+  "notes": "incremental re-review of 23 changed lines since 9b1c071: the new sentences of 0.22 (limit) and 0.23 (regular case) recomputed (filtration axioms, cofinality, the degree filtration of ScatteringDiagrams 4.1 for Q = P, principalCompletionEquiv for Fin r and Z^s); ScatteringDiagrams 0.1, 0.3, 3.1, 4.1 read on main, 5 citations resolved; no seeded sample target lies in a changed passage and the change cites no source; the previous report had no finding, its small correction on ScatteringDiagrams is repaired, its other small correction and two format notes on untouched text are carried; title and description checked against the head (section count, new supplier, cycle figures recomputed: 84 dropped, 29 components, 470 unresolved); automatic checks passed, depcheck 0 problems, Suggested.lean elaborates with sorry warnings only.",
+  "text": "06a886420aa8620e",
+  "supplier_gaps": "add",
+  "carried": {
+   "from": "0bd3bce099a7820cbd4bc589a62575f752f163ee",
+   "head": "6942eab3993612111d1a44a35afb17d2b5af7549",
+   "findings": 1,
+   "lines": 61,
+   "folders": [
+    "ShimuraCompactifications"
+   ],
+   "corrections": true,
+   "onto": "2245225ca870348dd63ad8fb49341ea42f78f1d5"
+  }
+ }
+}
