@@ -1,0 +1,28 @@
+{
+ "review": {
+  "status": "accepted",
+  "reviewer": "independent-review-PRREVIEW-PadicDifferentialEquationsAndRigidCohomologyPartII~6",
+  "head": "e8a2a568628966bbfcafd05e6899114592bad354",
+  "pr": 5289,
+  "folder": "PadicDifferentialEquationsAndRigidCohomologyPartII",
+  "date": "2026-12-10",
+  "findings": 0,
+  "blocking": 0,
+  "corrections": 4,
+  "format_notes": 1,
+  "notes": "review of the change against main: 17 changed lines since e63e000. Checked: the six citations of the new supplier sections RD.5.118 and RD.5.119 resolved at this head (table in the report); adversarial rows with computed values for RD.5.118 (zero, rank one, split and non-split rank two), the docile sentence (d = 2, 3) and the count of eight remaining contracts; the seeded sample (PBQ: Tsuzuki Thm 3.23(1), Chiarellotto-Tsuzuki 5.6, 5.7, 5.10; Lefschetz condition: Tsuzuki 6.3) read in the sources, 11 locators in all; dependency check 0 problems, no UPWARD or CYCLE; Suggested.lean elaborates with no output; all automatic checks passed, none set aside; nothing changed outside the pull request's own folders. Small corrections: the docile contract's new sentence does not name the Frobenius hypothesis the description and the branch's later commit give RD.5.119; MS.5.8 does not cite RD.5.119; eight inherited contracts remain; the description omits two of them. The branch has moved nine commits past this head without changing this folder. de Jong 1998 Prop. 6.4 is uncertified and unread.",
+  "text": "ebe2cb44d49cd116",
+  "supplier_gaps": "add",
+  "carried": {
+   "from": "e8a2a568628966bbfcafd05e6899114592bad354",
+   "head": "a20f6c9c75dccda8d009976088b4a295bfe731ce",
+   "findings": 4,
+   "lines": 2,
+   "folders": [
+    "PadicDifferentialEquationsAndRigidCohomologyPartII"
+   ],
+   "corrections": true,
+   "onto": "a9d952d5f4141bb43a682dfb0481f15c18569e1a"
+  }
+ }
+}
