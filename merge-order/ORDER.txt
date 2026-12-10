@@ -456,6 +456,7 @@ TanglesLongKnotsAndSatellites
 GlNLinkHomologyFunctoriality
 EquivariantKhovanovHomology
 SkeinLasagnaModules
+UnimodularTriangulationsAndKnudsenMumfordWaterman
 ConeComplexesAndSubdivisions
 ToroidalEmbeddings
 ToroidalSemistableReduction
