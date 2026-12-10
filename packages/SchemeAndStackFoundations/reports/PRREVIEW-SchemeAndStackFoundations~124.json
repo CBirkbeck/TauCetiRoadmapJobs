@@ -1,0 +1,16 @@
+{
+ "review": {
+  "status": "needs_changes",
+  "reviewer": "independent-review-PRREVIEW-SchemeAndStackFoundations~124",
+  "head": "64875596a096ae1fb4c3a6098561f1732948ab8f",
+  "pr": 2450,
+  "folder": "SchemeAndStackFoundations",
+  "date": "2026-12-10",
+  "findings": 1,
+  "blocking": 1,
+  "corrections": 3,
+  "format_notes": 2,
+  "notes": "review of the change against main: 117 changed lines since 8767275. Checked the added sections 1.26 and 1.27 in full: the statement of 1.26 against SGA1 VIII Prop. 7.8 (printed p. 174) and its page offset; 17 Tau Ceti and Mathlib declarations at the pin; all six Checks and the route of 1.27 recomputed; the consumer line against QuasicoherentSheavesOnPrestacks 8.4; ownership by object across main and every open head. Finding R01 (P2): AlgebraicModuliForArithmeticGeometry 3.5 on main already claims general-base polarized descent, and neither text says which roadmap owns it. The seeded sample lies in untouched text that the change does not affect. Automatic checks all passed; depcheck reports 0 problems; Suggested.lean, which the change does not touch, elaborates with only sorry warnings (66). The previous review read another pull request's head (#5133) and does not apply to this one.",
+  "text": "8611fc1b7ddc7f9c"
+ }
+}

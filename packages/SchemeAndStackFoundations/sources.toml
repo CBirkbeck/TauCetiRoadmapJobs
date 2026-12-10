@@ -546,3 +546,22 @@ status = "certified"
 accessed = "2026-11-18"
 version_note = "arXiv v2"
 cited_for = ["0.9"]
+
+[[source]]
+id = "SGA1"
+authors = "Alexander Grothendieck, Michele Raynaud"
+title = "Revêtements étales et groupe fondamental (SGA 1)"
+year = 1971
+venue = "Lecture Notes in Math. 224 (1971); retyped edition, Documents Mathématiques 3, Société Mathématique de France (2003)"
+arxiv = "math/0206203v2"
+locator_scheme = "theorem"
+locator = "Exposé VIII, Proposition 7.8, p. 174"
+url = "https://arxiv.org/abs/math/0206203v2"
+fetched_from = "https://arxiv.org/pdf/math/0206203v2"
+fetched_at = "2026-12-10T09:00:50Z"
+sha256 = "8e64218d356456c534eebf996940f0f957e43b54f1a080241debe12cbaf60d3c"
+licence_class = "open-repository"
+status = "certified"
+accessed = "2026-12-10"
+version_note = "arXiv v2, the retyped edition; printed page = PDF page minus 16 (Proposition 7.8 is on printed page 174)."
+cited_for = ["1.26"]
