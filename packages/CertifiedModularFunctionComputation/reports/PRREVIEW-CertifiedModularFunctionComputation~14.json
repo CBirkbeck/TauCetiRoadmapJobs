@@ -1,0 +1,17 @@
+{
+ "review": {
+  "status": "accepted",
+  "reviewer": "independent-review-PRREVIEW-CertifiedModularFunctionComputation~14",
+  "head": "0a41a95482cb7ce238529d083637f4405cb6022e",
+  "pr": 5005,
+  "folder": "CertifiedModularFunctionComputation",
+  "date": "2026-12-10",
+  "findings": 0,
+  "blocking": 0,
+  "corrections": 1,
+  "format_notes": 0,
+  "notes": "incremental re-review of 0 changed lines since 0a41a95; this round checked the pull request's title and description against the head: every prose paragraph read against README §§4.2, 4.6-4.9, the dependency and sources sections and Suggested.lean, values recomputed for the 4.2 bridge, the gauge labels, the even-weight interval, the weight-12 determinant control and the j constant; the three pinned Tau Ceti declarations of the weight-zero principle opened. Previous C01 repaired; one new small correction (the description does not say the pull request adds a new roadmap). No seeded-sample target falls in a changed passage. Elaboration: sorry the only warning; dependency check 0 problems; automatic checks pass except two word-scanner hits on 'catalogue', set aside as false positives.",
+  "text": "b05255f8e3e10fce",
+  "supplier_gaps": "add"
+ }
+}
