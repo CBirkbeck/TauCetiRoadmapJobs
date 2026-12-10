@@ -1,0 +1,17 @@
+{
+ "review": {
+  "status": "accepted",
+  "reviewer": "independent-review-PRREVIEW-AdicSpacesPartII~8",
+  "head": "bcc3230433d54b29372162668e21070d61734f16",
+  "pr": 5304,
+  "folder": "AdicSpacesPartII",
+  "date": "2026-12-10",
+  "findings": 0,
+  "blocking": 0,
+  "corrections": 4,
+  "format_notes": 3,
+  "notes": "review of the change against main: 275 changed lines since 88b1f7a. Checked the four added units (R0.19.11, R0.19.12, R0.21, R0.22), their Checks and the two added list lines: each statement and proof route against the pinned Tau Ceti Pro, pre-adic-space and Pruefer files and Mathlib ULiftHom/AsSmall/Ind/uliftFunctor, with 39 cited names #check'ed at the pins, all resolving. Adversarial values were computed for every new statement and Check, and no false statement was found. Consumer citations were resolved at this head (DiamondsAndVStacksPartII D7.1, D7.2; EtaleHomotopyTypes 0.1, 1.2, 3.0a, 3.1, 6.2, 6.3), and AdicSpaces 2.2, 3.1, 3.3, 3.4 and PerfectoidSpaces P4.5 on main. Nine Zavyalov-Q locators behind R0.13-R0.14 agree with the text; Huber96 has no open copy. None of the seeded sample lies in the changed passages. Dependency check: 0 problems. Suggested.lean (unchanged) elaborates with sorry warnings only. Automatic checks: the flagged suggested names became a format note; the admitted examples, the choice/letI in Suggested.lean and the pinned links are untouched-text remarks. Small corrections: a missing citation for Tate neighbourhoods in R0.22, the consumer line omitting EtaleHomotopyTypes 6.3, and two untouched-text remarks.",
+  "text": "7860b0943b30d6ee",
+  "supplier_gaps": "add"
+ }
+}
