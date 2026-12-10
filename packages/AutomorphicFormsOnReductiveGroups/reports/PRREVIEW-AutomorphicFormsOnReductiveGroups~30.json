@@ -1,0 +1,28 @@
+{
+ "review": {
+  "status": "accepted",
+  "reviewer": "independent-review-PRREVIEW-AutomorphicFormsOnReductiveGroups~30",
+  "head": "e19a7c0f392108bfaaa79bddc77f273e967bbc4b",
+  "pr": 4856,
+  "folder": "AutomorphicFormsOnReductiveGroups",
+  "date": "2026-12-10",
+  "findings": 0,
+  "blocking": 0,
+  "corrections": 2,
+  "format_notes": 2,
+  "notes": "incremental re-review of 21 changed lines since c55486b: the new §7.8 (Siegel adelization for Sp2g) reviewed in full, with its well-definedness, K-type, Hecke relation and four Checks recomputed; Chenevier–Taïbi §5.2 read at its locator; the three supplier citations (ALS.F.6, AdelicAlgebraicGroups §4.2, ClassicalGroups §3.3) and four Tau Ceti Siegel declarations opened; seeded sample checked where it falls in the change (§7.8, with §§7.2 and 7.2a as cited); automatic checks all passed, dependency check 0 problems, Suggested.lean elaborates with sorry as the only warning; description checked against the head (64 new units in 15 roadmaps). Previous format note N01 carried; two small corrections (scope of the §7.8 locator; premise of its third Check); the two inherited supplier contracts noted once.",
+  "text": "1a5a4718695f8786",
+  "supplier_gaps": "add",
+  "carried": {
+   "from": "e19a7c0f392108bfaaa79bddc77f273e967bbc4b",
+   "head": "b09145d26a5a72dbdba200b9675e85e16411f077",
+   "findings": 2,
+   "lines": 4,
+   "folders": [
+    "AutomorphicFormsOnReductiveGroups"
+   ],
+   "corrections": true,
+   "onto": "a23fad3a31e950feda007c9c71bf620cde0b85ab"
+  }
+ }
+}
