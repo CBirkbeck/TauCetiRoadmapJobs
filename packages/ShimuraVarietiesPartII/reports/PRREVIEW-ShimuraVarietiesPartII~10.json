@@ -1,0 +1,30 @@
+{
+ "review": {
+  "status": "accepted",
+  "reviewer": "independent-review-PRREVIEW-ShimuraVarietiesPartII~10",
+  "head": "c55486b2e6381711452169946bff8797aeb3ebff",
+  "pr": 4856,
+  "folder": "ShimuraVarietiesPartII",
+  "date": "2026-12-10",
+  "findings": 0,
+  "blocking": 0,
+  "corrections": 1,
+  "format_notes": 1,
+  "notes": "incremental re-review of 44 changed lines since 1d53fcf. Checked: the previous small correction (conjugation comodule algebra and quotient at the Tau Ceti pin f98bd9c: repaired, five declarations opened) and format note (line numbers at an earlier revision: carried); the new citations of ShimuraData §§4.10-4.11 and GlobalShtukasAndFunctionFieldLanglands §6.6 in §§2.3-2.5, 5.2, 5.3, 5.6, 7.4 and the layer dependencies, each read in the supplier and found to state what is used; the sign normalization and new Check of §5.2, recomputed on GL2; the sampled targets in changed passages (§§2.4, 2.5, 5.6, 7.4) against KPZ and KZ at their locators; the description against the head. Automatic checks all passed; Suggested.lean elaborates with no output (it declares nothing); dependency check 0 problems. One small correction (18 gaps inherited from main), one format note, one source gap recorded (KZ §4.3.7).",
+  "text": "e396b65cdefbf42f",
+  "supplier_gaps": "add",
+  "carried": {
+   "from": "c55486b2e6381711452169946bff8797aeb3ebff",
+   "head": "0eb9d1bf2270bd329319f17c7164263b58613753",
+   "findings": 1,
+   "lines": 150,
+   "folders": [
+    "ReductiveGroupsPartIII",
+    "ShimuraVarietiesPartII"
+   ],
+   "corrections": true,
+   "outside": true,
+   "onto": "e19a7c0f392108bfaaa79bddc77f273e967bbc4b"
+  }
+ }
+}
