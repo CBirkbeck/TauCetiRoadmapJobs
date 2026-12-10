@@ -1,0 +1,31 @@
+{
+ "review": {
+  "status": "accepted",
+  "reviewer": "independent-review-PRREVIEW-AbelianSchemesAndArithmeticModuli~22",
+  "head": "0bd3bce099a7820cbd4bc589a62575f752f163ee",
+  "pr": 5133,
+  "folder": "AbelianSchemesAndArithmeticModuli",
+  "date": "2026-12-10",
+  "findings": 0,
+  "blocking": 0,
+  "corrections": 2,
+  "format_notes": 2,
+  "notes": "incremental re-review of 18 changed lines since d46e653. Checked: the needs lines of A1.3a and A4.7a now citing A1.9 (no cycle; conventions recomputed), the product formula for relative differentials added to the target of A1.9(6) (computed on three instances), and the new docstring paragraph of Suggested.lean (six Tau Ceti declarations and the five structure fields opened at the pin). The previous review had no finding; of its four small corrections two are repaired, one partly, one carried; both format notes carried. Title and description read against the head for this folder: no sentence contradicted. Seeded sample: two targets fall in changed sections, whose source locators are untouched. Automatic checks all passed; dependency check 0 problems; Suggested.lean elaborates with 21 sorry warnings only.",
+  "text": "38f425dc94fd377e",
+  "supplier_gaps": "add",
+  "carried": {
+   "from": "0bd3bce099a7820cbd4bc589a62575f752f163ee",
+   "head": "dffe99a4b36d2ecce9933a7c31ab767ae9acda7c",
+   "findings": 2,
+   "lines": 78,
+   "folders": [
+    "AbelianSchemesAndArithmeticModuli"
+   ],
+   "corrections": true
+  },
+  "rewrote": {
+   "from": "06a886420aa8620e",
+   "to": "38f425dc94fd377e"
+  }
+ }
+}
