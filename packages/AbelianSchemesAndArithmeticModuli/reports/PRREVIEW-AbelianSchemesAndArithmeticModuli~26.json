@@ -1,0 +1,17 @@
+{
+ "review": {
+  "status": "accepted",
+  "reviewer": "independent-review-PRREVIEW-AbelianSchemesAndArithmeticModuli~26",
+  "head": "560cf8e07d339c9af3490d4698abc19eaf5041e3",
+  "pr": 4811,
+  "folder": "AbelianSchemesAndArithmeticModuli",
+  "date": "2026-12-10",
+  "findings": 0,
+  "blocking": 0,
+  "corrections": 0,
+  "format_notes": 2,
+  "notes": "review of the change against main: 40 changed lines since 8d192db. Checked: the statement, proof route and both Checks of the new A6.40 (recomputed, with degenerate cases); the reworded A1.2 sentence against the four Tau Ceti base-change declarations at the pin; the consumer's citations of A6.40 at this head; the numbering against main; the record (7 layers kept, no heading or Lean declaration removed); the seeded target in affected text (A6.25, Stacks tags 0BQI and 0BN6); the previous review's remarks (C01, C02, C03 repaired or no longer applicable, N01 carried); the pull request's description. Automatic checks all passed; Suggested.lean elaborates with sorry warnings only; dependency check 0 problems. The other fourteen seeded targets lie in untouched, unaffected text and were not re-read.",
+  "text": "6f19e8de2a7354fb",
+  "supplier_gaps": "add"
+ }
+}
