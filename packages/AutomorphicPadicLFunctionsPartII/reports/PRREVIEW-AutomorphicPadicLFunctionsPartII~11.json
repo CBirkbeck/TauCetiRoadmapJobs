@@ -1,0 +1,33 @@
+{
+ "review": {
+  "status": "accepted",
+  "reviewer": "independent-review-PRREVIEW-AutomorphicPadicLFunctionsPartII~11",
+  "head": "a6f7a80a506c40b9adfa1206416fd1f49a58f6d4",
+  "pr": 4811,
+  "folder": "AutomorphicPadicLFunctionsPartII",
+  "date": "2026-12-10",
+  "findings": 0,
+  "blocking": 0,
+  "corrections": 2,
+  "format_notes": 3,
+  "notes": "incremental re-review of 0 changed lines since 9025d40; the folder is unchanged, so the round read the pull request's title and whole description against the folder's change (10 lines against the base: one gap token replaced by ClassFieldTheory §13.2 at three places, deleted with its citation at two) and against this head. No sentence contradicted; C01: the description does not state that §5.7 and the Layer 5 Dependencies stop citing ClassFieldTheory; C02: nine inherited gap declarations, listed once. ClassFieldTheory §13.2 resolved again at this head (untouched since 9025d40); two ray-class kernel instances and the §5.7 Check recomputed. Seeded sample: no target in a changed passage. Automatic checks all passed; elaboration gives only the two sorry warnings; depcheck 0 problems. Three format notes carried over.",
+  "text": "50a6fdf2bf41e29a",
+  "supplier_gaps": "add",
+  "carried": {
+   "from": "a6f7a80a506c40b9adfa1206416fd1f49a58f6d4",
+   "head": "8b6fcbfa0f4d7680f7829ba7378931d0b12591ca",
+   "findings": 2,
+   "lines": 90,
+   "folders": [
+    "AutomorphicPadicLFunctionsPartII"
+   ],
+   "corrections": true,
+   "outside": true,
+   "onto": "68f683764a7847b54c062337eaf81778e02a9a6f"
+  },
+  "rewrote": {
+   "from": "d4fff018f3b66903",
+   "to": "1c6970db2e39c761"
+  }
+ }
+}
