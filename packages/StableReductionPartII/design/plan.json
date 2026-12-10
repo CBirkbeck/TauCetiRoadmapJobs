@@ -32454,12 +32454,6 @@
   ],
   "gaps": [
   {
-    "slug": "cm-duality-arbitrary-base",
-    "needs": "Extend rigid relative duality to arbitrary-base flat finitely presented Cohen–Macaulay maps of pure relative dimension d, with a base-flat dualizing module in degree −d, Gorenstein invertibility and coherent arbitrary base change.",
-    "supplier": "SchemeAndStackFoundations",
-    "section": "§2.20"
-  },
-  {
     "slug": "source-dense-valuative",
     "needs": "Provide the locally Noetherian source-dense trait criterion for properness of the universal finite-presentation Isom relation with its separation and generic-density hypotheses, before specialization to arbitrary pairs of stable curves.",
     "supplier": "SchemeAndStackFoundations",
@@ -32494,12 +32488,6 @@
     "needs": "Provide tame abelian Teichmüller-level normalization with flatness, geometrically normal fibres, boundary Kummer charts and locally constant component count when N is invertible, without requiring the frame deck-group order invertible.",
     "supplier": "AlgebraicModuliForArithmeticGeometry",
     "section": "§§5.4, 8.3"
-  },
-  {
-    "slug": "strong-torelli-faithfulness",
-    "needs": "Provide strong Torelli and faithfulness of curve automorphisms on the principally polarized Jacobian in every characteristic, with the two signs and the hyperelliptic distinction retained.",
-    "supplier": "JacobianChallengePartII",
-    "section": "§1.4"
   },
   {
     "slug": "polarized-atlas-descent",
@@ -32608,12 +32596,6 @@
     "supplier": "SchemeAndStackFoundations",
     "section": "§§5.1–5.10",
     "needs": "For a projective integral d-dimensional scheme X over any field and an invertible line L, provide field-extension invariance of nefness and bigness, detection on the normalized reduced geometric components with their generic multiplicities, for finite surjective h:Y→X with Y integral, the degree formula (c₁(h*L)^d·[Y])=deg(Y/X)(c₁(L)^d·[X]), and the criterion that a nef L is big exactly when (c₁(L)^d·[X])>0, including d=0."
-  },
-  {
-    "slug": "stable-tricanonical-embedding",
-    "needs": "For every geometrically connected projective nodal stable curve C of arithmetic genus g≥2 over an algebraically closed field of any characteristic, including reducible curves and curves with self-nodes, prove that ω_C³ is very ample and H¹(C,ω_C³)=0.",
-    "supplier": "StableReduction",
-    "section": "Layer 8"
   }
 ],
   "sourceIssues": [
