@@ -1,0 +1,17 @@
+{
+ "review": {
+  "status": "needs_changes",
+  "reviewer": "independent-review-PRREVIEW-TimeFrequencyAnalysis~1",
+  "head": "3790cc8e6c5e15aaa04d6f36cc4bcfe8fe0010ac",
+  "pr": 5225,
+  "folder": "TimeFrequencyAnalysis",
+  "date": "2026-12-10",
+  "findings": 1,
+  "blocking": 1,
+  "corrections": 3,
+  "format_notes": 3,
+  "notes": "Full review. Sample: sections 1.1-1.4, each recomputed by hand (product rule, covariance, Moyal, weak synthesis, all Checks and the worked example) and checked against Abreu-Groechenig-Romero arXiv:1704.03042v3 (2.1)-(2.4) and section 2.3; Groechenig 2001 is paywalled and not verifiable. 14 library declarations opened at the pins; Suggested.lean elaborates with no sorry; scratch probes show the three headlines are statable and that norm_shift closes by simp. Dependency check: 0 problems. Automatic checks: build passes; TeX delimiters and commit-pinned links are real and raised as format notes. One P2 finding: Suggested.lean states no headline theorem, only Prop-valued definitions over an arbitrary operator family.",
+  "text": "a821334d527956fa",
+  "supplier_gaps": "add"
+ }
+}
