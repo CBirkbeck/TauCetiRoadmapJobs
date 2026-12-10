@@ -1,0 +1,17 @@
+{
+ "review": {
+  "status": "accepted",
+  "reviewer": "independent-review-PRREVIEW-JacobianChallengePartII~8",
+  "head": "bcc3230433d54b29372162668e21070d61734f16",
+  "pr": 5304,
+  "folder": "JacobianChallengePartII",
+  "date": "2026-12-10",
+  "findings": 0,
+  "blocking": 0,
+  "corrections": 2,
+  "format_notes": 1,
+  "notes": "review of the change against main: 17 changed lines since 88b1f7a. Checked the added §2.8 (pointed Albanese property over a base) by computation (pointed elliptic curve, [n]∘i, dual numbers, disconnected base, sign of u), the sentence added to the Layer 2 Dependencies and the downstream-consumer entry, and the supplier citations A0.1, A2.2 (dualMap, bidual), AlgebraicModuliForArithmeticGeometry §7.6.1a and JacobianChallenge F.1 on main. Checked the consumer's use in SheafConvolutionOnAbelianVarieties §9.2, searched for duplicates on main, in open checkouts and at the Tau Ceti pin, and compared the wording with Milne JV Proposition 6.1. Automatic checks: all passed; depcheck 0 problems; Suggested.lean (unchanged) elaborates with nine sorry warnings only. Seeded sample: §2.8, the only sampled target in changed text. Two small corrections (supplier contract row lacks dualMap/bidual; untouched scope paragraph omits §2.8) and one format note.",
+  "text": "7860b0943b30d6ee",
+  "supplier_gaps": "add"
+ }
+}
