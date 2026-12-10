@@ -1,0 +1,17 @@
+{
+ "review": {
+  "status": "accepted",
+  "reviewer": "independent-review-PRREVIEW-StaggeredMassBipartiteLattices~4",
+  "head": "b620817e0a3aea6079cc408f276762fb071bb9d4",
+  "pr": 5260,
+  "folder": "StaggeredMassBipartiteLattices",
+  "date": "2026-12-10",
+  "findings": 0,
+  "blocking": 0,
+  "corrections": 2,
+  "format_notes": 1,
+  "notes": "incremental re-review of 83 changed lines since 2d6e850. Checked: R01 and the eight earlier corrections and notes against this head (R01 repaired; N03 partly, its new locator unreadable); the changed statements 1.1 over a NonAssocRing, 1.3 with eigenvalue m, and the two-factor product lemma of 2.1, each recomputed on small instances; the cube identity derived from the lemma twice by elaboration; the seeded sample where it falls in the changed passages (1.1, 1.2, 1.3, 2.1); Kapusta-Gale eq. (10.35) read in the publisher's open-access chapter; Kogut-Susskind 1975 and Susskind 1977 not readable (paywalled); supplier citations GraphSpectra 1.1 and 2.6 and CharacteristicPolynomialsAndStarComplements Layer 3 resolved on main; ownership of the product lemma searched on main and at the open heads (SpectralQuantumWalks plans only the Kronecker-sum identity); automatic checks all passed; Suggested.lean elaborates with 13 sorry warnings only; dependency check 0 problems; pull request description out of date (small correction).",
+  "text": "1c22834d19cb7384",
+  "supplier_gaps": "add"
+ }
+}
