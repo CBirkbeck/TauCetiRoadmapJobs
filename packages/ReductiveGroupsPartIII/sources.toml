@@ -193,3 +193,19 @@ licence_class = "open-repository"
 status = "certified"
 accessed = "2026-11-10"
 cited_for = ["§2.1a", "§2.2"]
+
+[[source]]
+id = "BT65"
+authors = "Armand Borel, Jacques Tits"
+title = "Groupes réductifs"
+year = 1965
+locator_scheme = "theorem"
+locator = "Proposition 9.3, p.126"
+url = "https://www.numdam.org/item/PMIHES_1965__27__55_0.pdf"
+fetched_from = "https://www.numdam.org/item/PMIHES_1965__27__55_0.pdf"
+fetched_at = "2026-12-10T12:55:12Z"
+sha256 = "ec6674ba292deaadd77a449f4bad3750db79c0b87b117a892ef6b09bb16357ad"
+licence_class = "open-repository"
+status = "certified"
+accessed = "2026-12-10"
+cited_for = ["§2.9"]
