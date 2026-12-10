@@ -1,0 +1,17 @@
+{
+ "review": {
+  "status": "needs_changes",
+  "reviewer": "independent-review-PRREVIEW-KTheoryLowDegrees~8",
+  "head": "cf484cdaf1e9023390b64d65f7db7a2bbfc1c21f",
+  "pr": 5313,
+  "folder": "KTheoryLowDegrees",
+  "date": "2026-12-10",
+  "findings": 1,
+  "blocking": 1,
+  "corrections": 1,
+  "format_notes": 1,
+  "notes": "review of the change against main: 30 changed lines since 8671a3a. Checked: the added §1.9 (statement, the equivalence of its two definitions, route steps (a)-(c), injectivity and surjectivity, the three bullets, and all seven Checks recomputed), the sentence added to Downstream consumers (GeneralAlgebraicKTheoryPartII §4.35 on main) and the line added under the library contracts. Every library name opened at Mathlib 9a422c5 and Tau Ceti f98bd9c, with its generality. Statement confirmed against weibel-kbook Lemma II.2.2, p. 70. Ownership checked by object on main and at the open heads: NoncommutativeAndEquivariantIwasawa §2.1 on main already states and owns the same complete-ideal K0 comparison on the same K0 (R01, P2). Description read against the head: its DerivedModuleAlgebra §0.26 unit and its counts are not in this head (C01). The seeded sample lies outside the changed text and the change affects none of it. Automatic checks: all passed; depcheck 0 problems; lake env lean on Suggested.lean exits 0, 13 sorry warnings; Suggested.lean unchanged. The previous review had no findings.",
+  "text": "bca1dbecd0c22fba",
+  "supplier_gaps": "add"
+ }
+}
