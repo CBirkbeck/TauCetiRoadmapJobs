@@ -1,0 +1,17 @@
+{
+ "review": {
+  "status": "accepted",
+  "reviewer": "independent-review-PRREVIEW-GlimmEffros~1",
+  "head": "9111a781ef463f0e42f8c43b6bd8a076a0d1c933",
+  "pr": 5308,
+  "folder": "GlimmEffros",
+  "date": "2026-12-10",
+  "findings": 0,
+  "blocking": 0,
+  "corrections": 4,
+  "format_notes": 2,
+  "notes": "Full review. All 14 sampled targets and both headline theorems recomputed by hand (degenerate cases, both directions, index bookkeeping of the approximations and the fusion); adversarial table with values in the report. Miller's Lecture III, the source of every page locator, could not be read from a legal place (host refused by the sources service), nor Harrington-Kechris-Louveau 1990 or Miller 2012: all Lecture III locators are under Not verifiable and flagged to the human reviewers; one locator (Lecture I, p. 3) checked against the cached text. 21 Tau Ceti and 10 Mathlib declarations opened at the pins. Suggested.lean elaborates with 9 sorry warnings only; one-tactic probe closed none of the 9 admitted theorems. Automatic checks all passed; dependency check 0 problems; one cross-roadmap citation resolved (BorelEquivalenceRelations 5.4); no overlap with main or open roadmaps.",
+  "text": "14e523730872af90",
+  "supplier_gaps": "add"
+ }
+}
