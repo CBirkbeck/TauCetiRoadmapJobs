@@ -20,3 +20,57 @@ status = "certified"
 accessed = "2026-11-15"
 version_note = "arXiv v1"
 cited_for = ["7.15"]
+
+[[source]]
+id = "ddp"
+authors = "Samit Dasgupta, Henri Darmon, Robert Pollack"
+title = "Hilbert modular forms and the Gross-Stark conjecture"
+year = 2011
+venue = "Ann. of Math. (2) 174 (2011), no. 1, 439-484"
+doi = "10.4007/annals.2011.174.1.12"
+locator_scheme = "theorem"
+locator = "§2.2, Proposition 2.1, (48)–(51), pp. 459–461"
+url = "https://www.math.mcgill.ca/darmon/pub/Articles/Research/49.DDP/pub49.pdf"
+fetched_from = "https://www.math.mcgill.ca/darmon/pub/Articles/Research/49.DDP/pub49.pdf"
+fetched_at = "2026-12-10T12:15:32Z"
+sha256 = "ea435711bca5526cdc06e57ae33fa485eebf486274b0899dc808b83bff567854"
+licence_class = "author-page"
+status = "certified"
+accessed = "2026-12-10"
+cited_for = ["F.7", "F.8", "F.9"]
+
+[[source]]
+id = "ardakov-wadsley"
+authors = "Konstantin Ardakov, Simon Wadsley"
+title = "On irreducible representations of compact p-adic analytic groups"
+year = 2013
+venue = "Ann. of Math. (2) 178 (2013), 453-557"
+locator_scheme = "theorem"
+locator = "Lemma 10.13"
+url = "https://people.maths.ox.ac.uk/ardakov/Smith.pdf"
+fetched_from = "https://people.maths.ox.ac.uk/ardakov/Smith.pdf"
+fetched_at = "2026-12-10T12:17:38Z"
+sha256 = "597f490e9c8521fdc8d740b32375c4d005531ada0be65a29cec0fc0eb811158d"
+licence_class = "author-page"
+status = "certified"
+accessed = "2026-12-10"
+cited_for = ["0.19"]
+
+[[source]]
+id = "venjakob2002"
+authors = "Otmar Venjakob"
+title = "On the structure theory of the Iwasawa algebra of a p-adic Lie group"
+year = 2002
+venue = "J. Eur. Math. Soc. 4 (2002), 271-311"
+arxiv = "math/0106269v1"
+locator_scheme = "theorem"
+locator = "Theorem 3.21"
+url = "https://arxiv.org/abs/math/0106269v1"
+fetched_from = "https://arxiv.org/pdf/math/0106269v1"
+fetched_at = "2026-12-10T12:17:42Z"
+sha256 = "e0941131157703e16013f02b65a046a3f6051ec92b7efe061006eff71b8d0f64"
+licence_class = "open-repository"
+status = "certified"
+accessed = "2026-12-10"
+version_note = "arXiv v1"
+cited_for = ["0.17"]
