@@ -1,0 +1,17 @@
+{
+ "review": {
+  "status": "accepted",
+  "reviewer": "independent-review-PRREVIEW-IndexTheory~10",
+  "head": "1b862162672f7709eac3023b80407ebbae8e5b92",
+  "pr": 5314,
+  "folder": "IndexTheory",
+  "date": "2026-12-10",
+  "findings": 0,
+  "blocking": 0,
+  "corrections": 2,
+  "format_notes": 2,
+  "notes": "review of the change against main: 25 changed lines since 8671a3a. Checked the five changed citations of GeometricTopology §1.7 (on main, unchanged at this head) against what §7.4 uses, with computed instances (genus 2 and 0, non-orientable and bounded controls); the remaining items of the changed §7.4 Needs line; the merge-base layers (8 on both sides, none removed, retitled or added); the pull request text against the head; and the overlaps with open pull requests (four conflicting heads without a stated order, C01). The automatic checks all pass, with one gap inherited from main that CompactGroupsPartII §2.1 already states (C02, untouched text). Dependency check: 0 problems. Suggested.lean elaborates with sorry as the only warning, and the #check types are unchanged. Of the seeded sample only §7.4 lies in changed text, and it carries no source locator. The previous review's two format notes are unrepaired in untouched text (N01, N02).",
+  "text": "061994388117d098",
+  "supplier_gaps": "add"
+ }
+}
