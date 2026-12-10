@@ -1,0 +1,28 @@
+{
+ "review": {
+  "status": "accepted",
+  "reviewer": "independent-review-PRREVIEW-CohomologyComparisonsPartII~13",
+  "head": "c5d74b7b264d2c84bbcb0ad71cbe5effcd828c8a",
+  "pr": 5289,
+  "folder": "CohomologyComparisonsPartII",
+  "date": "2026-12-10",
+  "findings": 0,
+  "blocking": 0,
+  "corrections": 3,
+  "format_notes": 2,
+  "notes": "review of the change against main: 23 changed lines since e63e000. Checked the added §4.6 and the four added list lines; the folder is identical to the one the previous review read, whose three small corrections and two format notes remain open (no finding then or now). §4.6 verified against Colmez–Nizioł (13 locators: Theorems 1.1, 4.14, 4.16, 5.4 and proof, §§2.2.1–2.2.2, Proposition 3.10, Lemma 5.8, §§5.1.4–5.1.5, Lemma 5.9, §5.2.3), the supplier ClassicalAdicEtaleCohomology §4.1 on main (states the formal étale site, its identification with the special fibre and the specialization morphism) and the consumer ProetaleCohomologyOfPAdicCurvesAndTowers §5.3. Sample targets 3.2, 4.1, 4.4 and 4.6 checked where the change relies on them. Adversarial table with computed values (r=0; p=2,r=1; lattice exponents; dimension dependence at p=2; stalk passage; both Checks). Record kept: no unit removed or renumbered, id 4.6 is the next free one. Automatic checks all passed; dependency check rerun with 0 problems, no UPWARD or CYCLE; Suggested.lean elaborates with exit 0 and is unchanged; no change outside the folders the pull request names. Small corrections: the local map glued in 4.6 is not constructed in 4.2; exponents at p=2 depend on chart dimension, unbounded for a non-quasi-compact formal scheme; one description sentence about locators. Format notes: Needs line of 4.6; extraction-line locators in untouched text.",
+  "text": "1831644963f09513",
+  "supplier_gaps": "add",
+  "carried": {
+   "from": "c5d74b7b264d2c84bbcb0ad71cbe5effcd828c8a",
+   "head": "90cd1e344ba0f1c364057db65c58dfe16a830cfb",
+   "findings": 3,
+   "lines": 4,
+   "folders": [
+    "CohomologyComparisonsPartII"
+   ],
+   "corrections": true,
+   "onto": "3d228f4d3d62e4d8ffe491546436b17c1af7c2b6"
+  }
+ }
+}
