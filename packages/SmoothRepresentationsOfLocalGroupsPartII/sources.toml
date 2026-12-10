@@ -530,3 +530,22 @@ licence_class = "none"
 status = "uncertified"
 version_note = "paywalled (the sources service found no legal copy; the publisher's chapter page is on a host in no licence class); cited by its locator without the text"
 cited_for = ["3.7", "5.5"]
+
+[[source]]
+id = "CS20"
+authors = "Kei Yuen Chan, Gordan Savin"
+title = "Iwahori component of Bessel model spaces"
+year = 2020
+venue = "Proceedings of the American Mathematical Society 148 (2020), no. 4, 1487–1497"
+arxiv = "1806.04125v1"
+locator_scheme = "theorem"
+locator = "§5, Proposition 5 and Corollary 7, p. 8"
+url = "https://arxiv.org/abs/1806.04125v1"
+fetched_from = "https://arxiv.org/pdf/1806.04125v1"
+fetched_at = "2026-12-10T21:36:43Z"
+sha256 = "2f234200aabf03d3df9ee6963ffaf467e90d2210edd77c4f621f2e02f467c46d"
+licence_class = "open-repository"
+status = "certified"
+accessed = "2026-12-10"
+version_note = "arXiv v1 (11 June 2018); locators refer to its numbering and printed pages"
+cited_for = ["4.10"]
