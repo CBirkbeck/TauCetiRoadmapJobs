@@ -1,0 +1,17 @@
+{
+ "review": {
+  "status": "accepted",
+  "reviewer": "independent-review-PRREVIEW-MarkovDiffusionOperators~10",
+  "head": "2b945d2e67d28a7ab6ba449e4e1c9368b9aabf33",
+  "pr": 5290,
+  "folder": "MarkovDiffusionOperators",
+  "date": "2026-12-10",
+  "findings": 0,
+  "blocking": 0,
+  "corrections": 2,
+  "format_notes": 1,
+  "notes": "review of the change against main: 37 changed lines since e63e000. Checked: the one new declaration prekopa_secondOrder, recomputed on quadratic and non-quadratic instances, m = 0, d = 0, the junk values, the C2 claim under the domination hypothesis, the route through the Brascamp-Lieb inequality and the Schur complement, and its agreement with the README item; the module docstring's changed lines (the pinned Tau Ceti already has LinearPMap.friedrichsExtension: small correction). No target of the seeded sample lies in changed text. Brascamp-Lieb 1976 Theorem 4.2 not readable (paywalled). Automatic checks all passed; depcheck 0 problems; elaboration gives eleven sorry warnings only; one-tactic probe fails on all four tactics; trial merge with the other open pull request on this roadmap is clean; nothing changed outside the folder.",
+  "text": "3c6caff441498510",
+  "supplier_gaps": "add"
+ }
+}
