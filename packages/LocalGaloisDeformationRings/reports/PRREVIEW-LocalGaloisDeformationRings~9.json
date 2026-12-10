@@ -1,0 +1,26 @@
+{
+ "review": {
+  "status": "needs_changes",
+  "reviewer": "independent-review-PRREVIEW-LocalGaloisDeformationRings~9",
+  "head": "a20f6c9c75dccda8d009976088b4a295bfe731ce",
+  "pr": 5289,
+  "folder": "LocalGaloisDeformationRings",
+  "date": "2026-12-10",
+  "findings": 2,
+  "blocking": 2,
+  "corrections": 4,
+  "format_notes": 1,
+  "notes": "review of the change against main: 55 changed lines since e63e000. Checked the added sections 6.36, 6.37 and 8.20 and the added list lines (line 3760 Dependencies, line 4090 downstream consumers, four reference entries). All 18 new locators were checked against LLHLM23, LLHL19, LLHLM18, BHHMS23 and GHLS17; the transformation law, the Hodge-bound criterion and the Checks were recomputed; FiniteFlatGroupsAndIntegralPadicHodgeTheory sections R07.4.1, .2, .5, .6, .10, .14, .28, .36, .39 were resolved on main and at the head, and the consumer's citations were checked. The fifteen sampled targets lie outside the changed text. Dependency check: 0 problems. Automatic checks all passed; Suggested.lean (unchanged) elaborates with three sorry warnings only. Findings: 8.20's global proof rests on inputs owned only by later roadmaps that consume this one (R01); 6.37's Needs omits the Kisin criterion sections R07.4.10 and R07.4.14 (R02).",
+  "text": "1831644963f09513",
+  "supplier_gaps": "add",
+  "deferred": [
+   {
+    "id": "D01",
+    "severity": "P2",
+    "title": "8.20 cannot be proved inside this roadmap: its route rests on global theorems owned only by later roadmaps that consume this one",
+    "where": "state GHLS17 Theorem D in PotentialAutomorphyInfrastructurePartII or LocalGaloisDeformationRingsPartII §5.6, then drop §8.20",
+    "raised": "PRREVIEW-LocalGaloisDeformationRings~9"
+   }
+  ]
+ }
+}
