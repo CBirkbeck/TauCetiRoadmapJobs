@@ -1,0 +1,151 @@
+# Review of ReductiveGroupsPartII (pull request #4856 at 0eb9d1b)
+
+**Verdict:** needs changes
+
+**Summary.** A review of the change against `main`: 25 changed lines since `cc01c42`. I checked the following:
+
+- the new §RG2.3.8 and its two Checks against Layer RG2.3;
+- its one cross-roadmap citation and the Kisin–Zhou locator;
+- the consumer's use in ShimuraVarietiesPartII;
+- the id collision with other open pull requests;
+- the dependency check and the elaboration.
+
+Changes are needed for four P2 findings:
+
+- the second route asserts an embedding of buildings for every `ρ`, although `ρ` may have a kernel;
+- the `G_m` Check calls the extended building, a line, a single point;
+- the statement is restricted to finite extensions of `ℚ_p`, although nothing in it or its route needs that;
+- the route's finiteness step for subcomodules over `O_F` is cited to a layer that works over a field.
+
+There are also two small corrections (the id §RG2.3.8 is taken by #4172 and the pull requests built on it; the roadmap's lists do not record the new section's edges) and one format note on untouched text. Nothing is left for a human to decide.
+
+## R01 (P2) — The second route asserts an equivariant embedding of buildings attached to every `ρ`, but no such embedding exists when `ρ` has a kernel, which the statement allows
+
+An implementer who follows this route for a non-faithful `ρ` looks for an object that does not exist. For a faithful `ρ`, this roadmap has no section that states it. The route reads "via the `G(F̆)`- and Galois-equivariant embedding of buildings attached to `ρ`" (line 5105), two sentences after "`ρ` may have a kernel".
+
+- **Counterexample.** Take the trivial one-dimensional representation of `SL₂`. Then `SL₂(F̆)` acts trivially on `B(GL₁, F̆) = ℝ`, so an equivariant map from the tree is constant on each `SL₂(F̆)`-orbit of vertices and is not injective.
+- **What the roadmap states.** *toral-embedding-into-gl-building* (RG2.2.4, line 3190) assumes `ρ` faithful and `K` a local field, and it gives only `G(K)`-equivariance. Scope and ownership (line 6943) says that Galois equivariance of toral embeddings into the `GL_n` building is not stated for non-split groups.
+- **What the source states.** Kisin–Zhou §4.3.5 (arXiv v2 p. 40) apply Landvogt's embedding to a Hodge embedding, which is faithful.
+- **Citations.** The section's *Needs:* line cites none of these.
+
+You could make the sentence a remark on the source, restricted to faithful `ρ`: "For a faithful `ρ`, Kisin–Zhou obtain such a lattice from Landvogt's `G(F̆)`- and Galois-equivariant embedding of buildings ([Kisin–Zhou], §4.3.5, arXiv v2 p. 40). This roadmap does not state that equivariance; the comodule argument is the route." Alternatively, delete the sentence: the comodule route suffices.
+
+## R02 (P2) — The first Check calls `x` "the unique point" of the extended building of `G_m`, which is a line
+
+The section works on the extended building. The roadmap's own *building-of-tori-and-anisotropic-groups* (1) (RG2.2.4, line 3403) gives `B(T,K) = X_*(S_T) ⊗ ℝ`. For `G_m` this is `ℝ`, on which `F^×` acts by translations, so the Check contradicts that item. The conclusion of the Check holds at every point:
+
+- every point has stabilizer `O_F^×`;
+- so `𝒢_x = G_{m,O_F}` for every `x` (Check `GroupScheme.torus`);
+- both `O_F` and `ϖO_F` are stable.
+
+On line 5112, replace "and `x` the unique point" with "and `x` any point of `B(G_m,F) = ℝ`, each of which has fixer `O_F^×`".
+
+## R03 (P2) — The section is stated only over finite extensions of `ℚ_p`, although the fixer scheme, the extension principle and the route all work over any `ModelField`
+
+As written, a consumer in equal characteristic (`𝔽_q((t))`) cannot cite the section, and the restriction comes from the one consumer and from Kisin–Zhou, not from the mathematics.
+
+- *bruhat-tits-group-scheme* (line 3840) defines `𝒢_x` for every `ModelField K`.
+- *extension-principle* (RG2.3.1) holds for every discrete valuation ring, with points over `O^sh` when the ring is not strictly henselian.
+- The comodule route uses only that `O(𝒢_x)` is flat over the valuation ring.
+- The second Check holds verbatim over `K = 𝔽_q((t))`: `𝒢_x(O)` is the Iwahori subgroup `[[a,b],[tc,d]]`, `O²` and `O ⊕ tO` are stable, and `tO ⊕ O` is not.
+- The Conventions assume mixed characteristic only where stated, and nothing here uses it.
+
+Repair:
+
+- Open the section with "Let `K` be a `ModelField` with valuation ring `O`", and read `O`, `K` for `O_F`, `F`.
+- Write the criterion as stability under `𝒢_x(O^sh)`, the form *extension-principle* gives. For `K` local this is equivalent to stability under `𝒢_x(O_K̆)`.
+- Keep `F/ℚ_p` and `F̆` in the Kisin–Zhou remark of R01.
+
+## R04 (P2) — The route's finiteness step over `O_F` is cited to ReductiveGroups Layer 1, which states finiteness of subcomodules only over a field
+
+The whole route rests on the claim (lines 5103–5104) that the subcomodule generated by any lattice is finitely generated, because `O(𝒢_x)` is flat over `O_F`. Its only comodule citation is "ReductiveGroups layer 1 (comodules)". None of the candidate providers covers this step:
+
+- **ReductiveGroups Layer 1.** It states finite subcomodules over a field and leaves coefficient-ring versions open. Its §1.1 gives the comodule/action dictionary over a ring, with no finiteness statement.
+- **Tau Ceti.** `TauCeti.Subcomodule.exists_finite_subcomodule_mem` (`TauCeti/Algebra/Coalgebra/Subcomodule/Finite.lean`) requires `[Module.Projective R C]`, and nothing here proves that `O(𝒢_x)` is projective.
+- **SchemeKTheoryOperations §6.3.1** (on `main`). It does state finite subcomodules for flat coalgebras over a Dedekind domain. But it consumes AlgebraicModuliForArithmeticGeometry, whose route cites this roadmap's RG2.0a.1, so citing it would close a cycle.
+
+Derive the step here from flatness alone:
+
+1. Choose `N` with `ρ(Λ₀) ⊂ ϖ^{−N}Λ₀ ⊗ O(𝒢_x)`.
+2. Let `Λ` be the set of `v ∈ V` with `ρ(v) ∈ ϖ^{−N}Λ₀ ⊗ O(𝒢_x)`. It contains `Λ₀`, and it lies in `ϖ^{−N}Λ₀` by the counit.
+3. `Λ` is a subcomodule. It is the kernel of a map out of `V`. Tensoring with the flat `O(𝒢_x)` keeps that kernel, and coassociativity then gives `ρ(Λ) ⊂ Λ ⊗ O(𝒢_x)`.
+
+Then cite ReductiveGroups §1.1 for passing from the subcomodule `Λ` to the morphism `𝒢_x → GL(Λ)`.
+
+## C01 — The id §RG2.3.8 is also added by #4172 and the pull requests built on it; the second of them to merge renumbers its addition and its citations
+
+At the heads of #4172, #4186, #4628 and #4629, §RG2.3.8 is "tame descent of buildings and twisted Levi subgroups", and §RG2.3.9 also exists there. #4189, #4349, #4355 and #4396 add the same id.
+
+The merge order this pull request gives for this folder puts #4172 and #4355 first. This section would then become §RG2.3.10, and ShimuraVarietiesPartII's four mentions of it (lines 1007, 1009, 1120 and 1378) move with it.
+
+The description settles the same kind of collision for EndoscopicTransferAndUnitaryTraceComparison §2.17 but says nothing of this one. One sentence of the same kind would do.
+
+## C02 — The new section's supplier layer and its consumer are not recorded in the roadmap's lists
+
+The *Needs:* line cites ReductiveGroups layer 1, but neither list names it:
+
+- the Layer RG2.3 Dependencies (line 5213) name ReductiveGroups layers 0, 2, 3, 5, 6 and 7;
+- the contract "From TauCetiRoadmap.ReductiveGroups" (line 7161) does not mention layer 1 either.
+
+Downstream consumers (line 6884) do not name ShimuraVarietiesPartII, whose §5.4 uses §RG2.3.8.
+
+Add layer 1 to both lists (or §1.1, if the repair of R04 is adopted), and add one sentence on ShimuraVarietiesPartII §5.4 under Downstream consumers.
+
+## N01 — Untouched text: `TauCetiRoadmap/ReductiveGroupsPartII/Suggested.lean`, `lang_surjective`, `lang_proAlgebraic_surjective`, `modularCharacter_eq_adjointModulus`, `modularCharacter_eq_one` (lines 212, 225, 317, 333)
+
+These use `[Fintype F]` where the convention is `[Finite F]` with `Nat.card`, and they put a `letI` for the Borel σ-algebra inside the statement. The head of #3027 already makes both changes, so nothing is asked of this pull request.
+
+## Verified sound
+
+| Statement | Instances tried | Values computed (text / independent) | Result | Change |
+|---|---|---|---|---|
+| §RG2.3.8 main claim | `G_m`, weights 0, 1, 2, any `x` | `𝒢_x = G_{m,O}`; `Λ = O` stable for each weight; extensions `t ↦ t^k` with kernels `G_m`, `1`, `μ₂` | holds; kernels allowed | none |
+| main claim, second Check | `GL₂`, edge midpoint, standard representation | fixer = Iwahori `[[a,b],[ϖc,d]]` (det of valuation 0); `O²`, `O⊕ϖO` stable; `(0,1) ↦ (1,1) ∉ ϖO⊕O` | agrees | none |
+| main claim, disconnected fixer | `PGL₂`, edge midpoint, adjoint on `sl₂` | `τ=(0 1;ϖ 0)` sends `[[a,b],[ϖc,−a]]` to `[[−a,c],[ϖb,a]]`: Iwahori Lie lattice stable under the full fixer | agrees | none |
+| "exactly when stable under `𝒢_x(O_F̆)`" | `O^sh` against `O_F̆` | `O_F̆`-stable ⇒ `O^sh`-stable (intersect with `V_{F^sh}`); `O^sh`-stable ⇒ extension over `O` ⇒ `O_F̆`-stable | equivalent | none (R03 writes `O^sh`) |
+| "need not be a closed immersion" | Iwahori scheme → `GL(O²)` | special fibre sends the `c`-coordinate to `ϖc ≡ 0`: not a monomorphism | agrees | none |
+| comodule route | `GL₂` vertex, `Λ₀ = O⊕ϖO` | `N = 1`; largest subcomodule inside `ϖ⁻¹O⊕O` is `O² ⊇ Λ₀`; smallest containing `Λ₀` is `O²` | true; step not supplied | R04 |
+| building route | trivial representation of `SL₂` | `SL₂(F̆)` acts trivially on `B(GL₁) = ℝ`; equivariant map constant on vertex orbits, not injective | false for kernels | R01 |
+| first Check | `G_m` over `F` | text: unique point / independent: `B(G_m,F) = ℝ` (line 3403), stabilizer `O_F^×` everywhere | false sentence | R02 |
+| generality | `K = 𝔽_q((t))`, `GL₂`, edge midpoint | Iwahori `[[a,b],[tc,d]]`; `O²`, `O⊕tO` stable, `tO⊕O` not; route uses flatness only | holds | R03 |
+| degenerate cases | `V = 0`; trivial `G` | `Λ = 0`; building a point, `𝒢_x = Spec O`, every lattice stable | holds | none |
+| Tau Ceti finiteness | `TauCeti.Subcomodule.exists_finite_subcomodule_mem` | needs `[Module.Projective R C]`; projectivity of `O(𝒢_x)` stated nowhere | not a provider as cited | R04 |
+
+| section | cites | found | states what is used? | note |
+|---|---|---|---|---|
+| §RG2.3.8 | ReductiveGroups Layer 1 (comodules) | yes, on `main` | partly: comodule dictionary over a field, and over a ring in §1.1; no finiteness of subcomodules over `O_F` | R04 |
+
+- Source locators checked against the text: 1. Kisin–Zhou §4.3.5, printed p. 40 (arXiv 2103.09945v2, lines 1744–1766): for a Hodge embedding, Landvogt's equivariant embedding of buildings and Zarhin's trick give a self-dual lattice. None of the 15 sampled targets lies in the changed or affected text.
+- Library declarations opened at the pin: `TauCeti.Subcomodule.exists_finite_subcomodule_mem` (`TauCeti/Algebra/Coalgebra/Subcomodule/Finite.lean`). Mathlib and Tau Ceti have no stable-lattice theorem for comodules over a valuation ring.
+- Cross-roadmap citations resolved:
+  - ReductiveGroups Layer 1 and §1.1 (main);
+  - SchemeKTheoryOperations §6.3.1 and its supplier AlgebraicModuliForArithmeticGeometry, whose route cites RG2.0a.1 (main);
+  - ShimuraVarietiesPartII lines 1007, 1009, 1120 and 1378 (this head);
+  - §RG2.3.8 at the heads of #4172, #4186, #4628 and #4629.
+- Dependency check: `depcheck: 30 roadmaps, 143 edges, 0 problem(s)`.
+- Elaboration: the change leaves `Suggested.lean` untouched. `lake env lean` gives 11 `sorry` warnings and no error, and `#check @` of all 18 declarations elaborates.
+- Automatic checks: four signature points in untouched lines of `Suggested.lean` (N01). The bare `import Mathlib` note is no remark.
+- Placement: §RG2.3.8 follows the last unit of RG2.3.7, before `### Examples`. Its id is unused at the merge base and on `main`, and no old line changes.
+- Downstream use: ShimuraVarietiesPartII §5.4 (existence of Hodge data), 4 clauses:
+  - the full fixer `G_2^fix` of a very special point → *bruhat-tits-group-scheme*;
+  - the field `ℚ_p` → within §RG2.3.8;
+  - a lattice `Λ_0` with `G_2^fix → GL(Λ_0)` → §RG2.3.8;
+  - the faithful Hodge embedding → the consumer's own datum.
+
+Overlap check: read AdelicAlgebraicGroups (on main, and at #4172 and the heads built on it), HeckeStacksAndLocalShtukasPartII and ReductiveGroupsPartIII. None shares the object of §RG2.3.8. AdelicAlgebraicGroups' stable lattices for compact `p`-adic matrix groups concern groups of rational points, not fixer schemes. The only shared item is the id §RG2.3.8 (C01). A search of the open heads found no other statement of a lattice stable under a fixer or parahoric scheme.
+
+Source independence: 3 passages compared with 1 source (changed passages only: the statement, the comodule route and the building route, against Kisin–Zhou §4.3.5). Nothing is shared beyond the standard phrase "equivariant embedding of buildings". Kisin–Zhou has the largest share of the change's locators, 1 of 1. Contents were not compared, since no layer is added, removed or reordered.
+
+Research link: §RG2.3.8 supplies the lattice input of Kisin–Zhou (2025, §4.3.5) for extending Siegel maps of integral models of abelian-type Shimura varieties at very special parahoric level, which ShimuraVarietiesPartII §5.4 uses. The layer's fixer and parahoric models are those of Bruhat–Tits (1984) and Kisin–Pappas (2018). This rests on the README's references and on Kisin–Zhou §4.3.5, read.
+
+## Not verifiable
+
+- none
+
+## Source issues
+
+- none
+
+## For the human reviewers
+
+- none
