@@ -1,0 +1,17 @@
+{
+ "review": {
+  "status": "accepted",
+  "reviewer": "independent-review-PRREVIEW-DirectSummandsAndBigCohenMacaulay~4",
+  "head": "f451ded801694055bc17a9d6eff555e68230bb70",
+  "pr": 5319,
+  "folder": "DirectSummandsAndBigCohenMacaulay",
+  "date": "2026-12-10",
+  "findings": 0,
+  "blocking": 0,
+  "corrections": 3,
+  "format_notes": 1,
+  "notes": "review of the change against main: 12 changed lines since 32c9f79. Checked: the four changed passages (§4.7 proof route and Needs, Layer 4 Dependencies, Scope and ownership, the DeformationAndDerivedPatchingAlgebraPartII supplier contract) against the new supplier section §K0.8 at this head, with §K0.8's criterion proved in a scratch Lean file against the pinned Tau Ceti and its four cases computed by hand; the other supplier citations of §4.7 (§K0.3 at this head, DeformationAndDerivedPatchingAlgebra §1.10 on main); the affected §0.4 (missing §K0.8 citation, a small correction); ANDRE18B §4.2 p. 86 and Théorème 0.7.1 for §4.7 (the seeded sample lies outside the changed passages); nine Tau Ceti and Mathlib declarations at the pins; the record (no layer, heading or declaration removed); overlap with #4628 and #4629 (no conflict in this folder); the title and description. Automatic checks: all passed. Elaboration: ten sorry warnings only. Dependency check: 0 problems, no UPWARD or CYCLE. Untouched-text remarks: three inherited supplier gaps, Tau Ceti predicates not named in §§0.3–0.4, extraction line numbers in locators.",
+  "text": "f2ebe3557901c598",
+  "supplier_gaps": "add"
+ }
+}
