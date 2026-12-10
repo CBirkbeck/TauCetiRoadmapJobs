@@ -1,0 +1,17 @@
+{
+ "review": {
+  "status": "accepted",
+  "reviewer": "independent-review-PRREVIEW-K3Surfaces~22",
+  "head": "78e9b88f11c4d0de569231c1e4a6965d3582ad83",
+  "pr": 4246,
+  "folder": "K3Surfaces",
+  "date": "2026-12-10",
+  "findings": 0,
+  "blocking": 0,
+  "corrections": 0,
+  "format_notes": 0,
+  "notes": "incremental re-review of 14 changed lines since 08eb500: the ruledness citation in §0.2, its Needs paragraph, the scope paragraph and the supplier contracts moved from SchemeAndStackFoundations §5.13 to NeronModelsAndSemistableAbelianVarietiesPartII §6.4; §6.4 opened at this head and found to state what §0.2 uses (ruledness from vanishing plurigenera, h1(O)=g(C)=b1/2, every characteristic), with no dependence on K3Surfaces; previous C01 and C02 both settled; Liedtke Theorem 4.4 checked in the cached text; automatic checks all pass, depcheck 0 problems, Suggested.lean (unchanged from main) elaborates with five sorry warnings only; no change outside the pull request's own folders; description agrees with the head.",
+  "text": "1898b3ddd3154cee",
+  "supplier_gaps": "add"
+ }
+}
