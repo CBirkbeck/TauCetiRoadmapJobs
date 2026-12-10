@@ -1,0 +1,28 @@
+{
+ "review": {
+  "status": "accepted",
+  "reviewer": "independent-review-PRREVIEW-CohomologyOfGroups~5",
+  "head": "13f2ee2ff91d669fed83be609c8dc4a55921cd19",
+  "pr": 5313,
+  "folder": "CohomologyOfGroups",
+  "date": "2026-12-10",
+  "findings": 0,
+  "blocking": 0,
+  "corrections": 1,
+  "format_notes": 0,
+  "notes": "incremental re-review of 4 changed lines since cf484cd. Checked: the one changed sentence of Scope and ownership (K3BlochGroups §5.9) against K3BlochGroups §5.9 at this head, with computed instances (S3, C7:C3, SL2(F3), Q8); the previous report's two small corrections (C02 repaired, C01 the inherited gap homological-low-degree stands, not blocking); the pull request's title and description against the head; the automatic checks rerun (all pass except the outside-folder lines for the pull request's own sibling folders, set aside); dependency check 0 problems; elaboration of Suggested.lean gives 14 sorry warnings and nothing else. No seeded-sample target lies in the changed passage.",
+  "text": "9aa02df2b3f62fce",
+  "supplier_gaps": "add",
+  "carried": {
+   "from": "13f2ee2ff91d669fed83be609c8dc4a55921cd19",
+   "head": "153219d7290db1b0cde3267b5187ab6ba12cb1d3",
+   "findings": 1,
+   "lines": 24,
+   "folders": [
+    "CohomologyOfGroups"
+   ],
+   "corrections": true,
+   "outside": true
+  }
+ }
+}
