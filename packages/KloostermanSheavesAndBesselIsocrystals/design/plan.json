@@ -3567,12 +3567,6 @@
    "section": "Layer RD.6"
   },
   {
-   "slug": "formal-slope-comparison",
-   "needs": "Baldassarri's comparison: for an algebraic connection on a punctured disc over a p-adic field whose analytification is solvable at the boundary, every p-adic break at the puncture is at most the largest formal (characteristic-zero) slope of the algebraic connection.",
-   "supplier": "PadicDifferentialEquationsAndRigidCohomology",
-   "section": "Layer RD.1 (§§RD.1.17–RD.1.19)"
-  },
-  {
    "slug": "companion-monodromy",
    "needs": "D'Addezio's theorem (Selecta Math. 26 (2020), Theorem 1.2.1 and §4.3): for an E-compatible system of semisimple coefficient objects on a smooth connected variety over a finite field, after a finite extension of E there is one connected split reductive group G₀ over E with a faithful representation ρ₀ whose base changes are the neutral monodromy components of all members with their tautological representations, and the component groups agree.",
    "supplier": "PadicDifferentialEquationsAndRigidCohomology",

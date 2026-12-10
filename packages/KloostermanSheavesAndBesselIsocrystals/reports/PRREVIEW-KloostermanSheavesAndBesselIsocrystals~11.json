@@ -1,0 +1,28 @@
+{
+ "review": {
+  "status": "accepted",
+  "reviewer": "independent-review-PRREVIEW-KloostermanSheavesAndBesselIsocrystals~11",
+  "head": "e8a2a568628966bbfcafd05e6899114592bad354",
+  "pr": 5289,
+  "folder": "KloostermanSheavesAndBesselIsocrystals",
+  "date": "2026-12-10",
+  "findings": 0,
+  "blocking": 0,
+  "corrections": 3,
+  "format_notes": 2,
+  "notes": "review of the change against main: 29 changed lines since e63e000. Checked: the changed §3.4 and its new citation of PadicDifferentialEquationsAndRigidCohomology §RD.3.54 (hypotheses cover the use; its Dwork Check recomputed), the appended sentence of the formal-slope contract against §RD.6.99 and §§6.3–6.4 (small correction: a unit rescaling of the coordinate puts the connection over Q(π), where §RD.6.99 applies), 5 source locators in Xu–Zhu and Miyatani read in the texts, every supplier citation of the changed passages resolved at this head, merge base against head (no layer, item or declaration removed), the dependency check (0 problems, no UPWARD or CYCLE), all automatic checks passed, Suggested.lean elaborates with sorry warnings only. The seeded sample lies in untouched text; the changed and affected sections were checked instead. Two of the three corrections and one of the two format notes concern untouched text; nine supplier gaps are inherited from main (one remark, not blocking).",
+  "text": "87332b1ff658c0f5",
+  "supplier_gaps": "add",
+  "carried": {
+   "from": "e8a2a568628966bbfcafd05e6899114592bad354",
+   "head": "be9280dcdaf27361cad767c33410a4f2769a13a7",
+   "findings": 1,
+   "lines": 41,
+   "folders": [
+    "KloostermanSheavesAndBesselIsocrystals"
+   ],
+   "corrections": true,
+   "onto": "bcd3416c78cc4d15bbfee1809b3befd9feb08fea"
+  }
+ }
+}
