@@ -1,0 +1,17 @@
+{
+ "review": {
+  "status": "needs_changes",
+  "reviewer": "independent-review-PRREVIEW-AutomorphicSpectralTheory~22",
+  "head": "c55486b2e6381711452169946bff8797aeb3ebff",
+  "pr": 4856,
+  "folder": "AutomorphicSpectralTheory",
+  "date": "2026-12-10",
+  "findings": 3,
+  "blocking": 3,
+  "corrections": 2,
+  "format_notes": 2,
+  "notes": "incremental re-review of 75 changed lines since 3ada124: the new sections 0.52, 2.26 and 2.27 and the list lines added with them, read in full; every BP15 locator (sections 1.5, 2.2, 2.6, 2.7, 7.2) checked against the text; ten supplier citations resolved (one does not state what is used: R01); Checks recomputed (PGL2 Xi and volumes, GL1, SL2(R)); of the seeded sample only 2.2 and 0.48 are touched, as citations; automatic checks all passed; depcheck 0 problems; Suggested.lean unchanged, elaborates with two sorry warnings only; description read against the head, no contradiction.",
+  "text": "b210c9f5f1ffaee7",
+  "supplier_gaps": "add"
+ }
+}
