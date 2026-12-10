@@ -1,0 +1,17 @@
+{
+ "review": {
+  "status": "accepted",
+  "reviewer": "independent-review-PRREVIEW-ArithmeticKTheoryPartII~4",
+  "head": "329dc8eaf05f912b868042114b35aa3ee79dfc26",
+  "pr": 5277,
+  "folder": "ArithmeticKTheoryPartII",
+  "date": "2026-12-10",
+  "findings": 0,
+  "blocking": 0,
+  "corrections": 3,
+  "format_notes": 1,
+  "notes": "review of the change against main: 16 changed lines since 9c39f15. Checked: the replacement of the IntegralIwasawaTheory Bernoulli gap by citations of the new IntegralIwasawaTheory §12.7 (§3.5 Check and Needs, §8.6 route and Needs, Layer 3 and Layer 8 Dependencies, supplier contracts); §12.7 covers both uses (even 2<=n<=p-1, i.e. odd m<p), values computed at p=3, 5, 37, 691 and at the boundary n=p-1; the seeded sample where it falls in changed text (§3.5 against FGV Prop. 5.1 and §5.3); every cross-roadmap citation of the changed lines resolved; the previous review's R01 is repaired on main; the automatic checks all passed; dependency check 0 problems; Suggested.lean elaborates with four sorry warnings only (file unchanged). Corrections: scope paragraph omits §12.7; untouched text: the §5.1 and contract CM reciprocity formula is inverted under the arithmetic normalisation (Q(sqrt -23) witness), and 11 inherited supplier gaps. Format note: extraction-line locator in the changed §3.5 Check.",
+  "text": "a90595935a635f1a",
+  "supplier_gaps": "add"
+ }
+}
