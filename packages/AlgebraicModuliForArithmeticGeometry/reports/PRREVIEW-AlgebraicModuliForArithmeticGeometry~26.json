@@ -1,0 +1,17 @@
+{
+ "review": {
+  "status": "needs_changes",
+  "reviewer": "independent-review-PRREVIEW-AlgebraicModuliForArithmeticGeometry~26",
+  "head": "438a9714dece25495603d43cf9997a635a379b68",
+  "pr": 5289,
+  "folder": "AlgebraicModuliForArithmeticGeometry",
+  "date": "2026-12-10",
+  "findings": 3,
+  "blocking": 3,
+  "corrections": 2,
+  "format_notes": 2,
+  "notes": "review of the change against main: 19 changed lines since e63e000. Checked the new §7.10.3 (statement, route, three Checks, Needs line) against Ekedahl-Hyland-Shepherd-Barron Proposition 4.2 and proof (printed pp. 31-32, read in the arXiv text), against SchemeAndStackFoundations §§0.9 and 4.4-4.6, DeformationAndDerivedPatchingAlgebra §§2.2-2.5, ComplexComparisonPartII picardTorsionComponent, GroupSchemesOverABase §4.5 and this roadmap's §§7.3, 7.6.1 and 7.9; the three added list lines (Layer 7 Dependencies, Downstream consumers, reference) against the Enriques consumer at this head. Previous review: its C01 does not apply to this pull request, its N01 (line 9333) carried as untouched text. Seeded sample: none of the fifteen targets lies in the change; no locator flagged unverified. Automatic checks all passed; dependency check 28 roadmaps, 126 edges, 0 problems; Suggested.lean unchanged and elaborates with five sorry warnings only. Findings: relation bound of the hull cited to SchemeAndStackFoundations §4.5, which excludes it (R01); 'formal Brauer functor' vanishing false for Artin-Mazur's functor on the section's own alpha_2-Enriques example (R02); l-adic b1 and dim Pic = b1/2 unowned (R03).",
+  "text": "c5354d528adad5ec",
+  "supplier_gaps": "add"
+ }
+}
