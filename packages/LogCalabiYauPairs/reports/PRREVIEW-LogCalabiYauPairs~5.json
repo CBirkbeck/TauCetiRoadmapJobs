@@ -1,0 +1,17 @@
+{
+ "review": {
+  "status": "accepted",
+  "reviewer": "independent-review-PRREVIEW-LogCalabiYauPairs~5",
+  "head": "78e9b88f11c4d0de569231c1e4a6965d3582ad83",
+  "pr": 4246,
+  "folder": "LogCalabiYauPairs",
+  "date": "2026-12-10",
+  "findings": 0,
+  "blocking": 0,
+  "corrections": 1,
+  "format_notes": 2,
+  "notes": "incremental re-review of 110 changed lines since 08eb500. Checked: the previous finding R01 (route of §5.3 item 4) is repaired, each step of the new route recomputed (existence of Y → C, Leray, vanishing of R¹f_*O, fibre contradiction, negative control E × P¹); 14 supplier citations of the changed sections resolved on main or at this head (NeronModelsAndSemistableAbelianVarietiesPartII §4.0, §6.1, §6.4; SchemeAndStackFoundations §2.2, §2.5, §2.6, §4.9; JacobianChallenge §C.2; AlgebraicCurves §3.5, §12E; ShimuraCompactifications §0.7; AnalyticToricGeometryPartII §0.1); five library declarations confirmed at the pins with #check; Liedtke Theorem 4.4 read at its locator; seeded sample checked where it falls in the changed passages (§4.2). Automatic checks: one failure, no Suggested.lean in the folder, real and kept as small correction C01; dependency check 0 problems; the embedded Lean block elaborates at the pins with sorry the only warning. Pull request title and description agree with this head.",
+  "text": "e7cab2bb91cbd246",
+  "supplier_gaps": "add"
+ }
+}
