@@ -1,0 +1,17 @@
+{
+ "review": {
+  "status": "needs_changes",
+  "reviewer": "independent-review-PRREVIEW-SmoothRepresentationsOfLocalGroups~15",
+  "head": "c55486b2e6381711452169946bff8797aeb3ebff",
+  "pr": 4856,
+  "folder": "SmoothRepresentationsOfLocalGroups",
+  "date": "2026-12-10",
+  "findings": 1,
+  "blocking": 1,
+  "corrections": 2,
+  "format_notes": 1,
+  "notes": "review of the change against main: 55 changed lines since cc01c42. Checked: the added SR.5.4 and SR.5.5 clause by clause with their six Checks; their locators BZ77 Cor. 2.13(c) p. 449, EH Prop. 3.1.6 p. 15 and GGP09 §15 pp. 61-63 read in the texts; the added consumers sentence against GanGrossPrasadUnitaryGroups §§2.4 and 3.10 and the [GGP09] reference entry. Also checked duplication against Mathlib, Tau Ceti, LocalFactorsOfTwistsAndTypes §1.1, AutomorphicLFunctionsAndLocalFactors AL.3.1.1 and the open revision #3027. Seeded sample: none of the 15 targets lies in or is affected by the change; two (essentially-aig, segment-representations) were checked against EH. Automatic checks: dependency check 0 problems; Suggested.lean (unchanged) elaborates with sorry warnings only; two TeX subscripts in added text kept as a format note. Finding R01 (P2): the SR.5.5 route takes dim of the top derivative of a cuspidal representation as 1 without citing highest-derivative-adapter or any other provider.",
+  "text": "b210c9f5f1ffaee7",
+  "supplier_gaps": "add"
+ }
+}
