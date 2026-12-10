@@ -1,0 +1,30 @@
+{
+ "review": {
+  "status": "accepted",
+  "reviewer": "independent-review-PRREVIEW-LevelOneAutomorphicFormsForClassicalGroups~16",
+  "head": "c55486b2e6381711452169946bff8797aeb3ebff",
+  "pr": 4856,
+  "folder": "LevelOneAutomorphicFormsForClassicalGroups",
+  "date": "2026-12-10",
+  "findings": 0,
+  "blocking": 0,
+  "corrections": 1,
+  "format_notes": 2,
+  "notes": "incremental re-review of 50 changed lines since cb1d41f. Checked: the repair of the previous C01 (the *Needs:* line of 1.3 and the ReductiveGroups contract bullet now cite ReductiveGroups 9B.6, read on main: same forms, adjoint B_n and D_n (n >= 2) data, Z_2-points by base change, six computed rows); STATUS.md and PROGRESS.md identical to main; no seeded sample target lies in a changed passage; the pull request's sentence on this roadmap and its counts against the head; automatic checks all passed, depcheck 0 problems, elaboration with sorry the only warning. One small correction (six supplier gaps inherited from main) and two format notes on untouched text; none blocks.",
+  "text": "205d7cd0d473d3c8",
+  "supplier_gaps": "add",
+  "carried": {
+   "from": "c55486b2e6381711452169946bff8797aeb3ebff",
+   "head": "e19a7c0f392108bfaaa79bddc77f273e967bbc4b",
+   "findings": 1,
+   "lines": 133,
+   "folders": [
+    "AutomorphicFormsOnReductiveGroups",
+    "LevelOneAutomorphicFormsForClassicalGroups"
+   ],
+   "corrections": true,
+   "outside": true,
+   "onto": "8aa671ca6c21294e3ce764c98c3413aed38013f2"
+  }
+ }
+}
