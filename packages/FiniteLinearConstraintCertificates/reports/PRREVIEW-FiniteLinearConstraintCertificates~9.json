@@ -1,0 +1,17 @@
+{
+ "review": {
+  "status": "needs_changes",
+  "reviewer": "independent-review-PRREVIEW-FiniteLinearConstraintCertificates~9",
+  "head": "a5eeb62e48c983848f556e93337730e561f49c20",
+  "pr": 4976,
+  "folder": "FiniteLinearConstraintCertificates",
+  "date": "2026-12-10",
+  "findings": 1,
+  "blocking": 1,
+  "corrections": 0,
+  "format_notes": 1,
+  "notes": "incremental re-review of 25 changed lines since 09eefd2. Checked: the previous format note (repaired); the new §4.2 real-projection paragraph and integer-key control, recomputed on instances and against the signature of actual_relative_affine_outer; the new citation of CertifiedModularFunctionComputation §3.5, read at its open head (states what is used, but that README cites this roadmap, so the dependency check reports a cycle through open pull requests: R01, P2); the §4.8 Needs wording; the pull request text against the head. Sampled sections falling in the change (4.2, 4.8) carry no source locator. Elaboration: sorry the only warning. No change outside the folder; other automatic checks passed.",
+  "text": "3a5835e6eb400dcc",
+  "supplier_gaps": "add"
+ }
+}
