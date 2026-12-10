@@ -1,0 +1,17 @@
+{
+ "review": {
+  "status": "accepted",
+  "reviewer": "independent-review-PRREVIEW-EtaleHomotopyTypes~8",
+  "head": "bcc3230433d54b29372162668e21070d61734f16",
+  "pr": 5304,
+  "folder": "EtaleHomotopyTypes",
+  "date": "2026-12-10",
+  "findings": 0,
+  "blocking": 0,
+  "corrections": 3,
+  "format_notes": 0,
+  "notes": "review of the change against main: 74 changed lines since 88b1f7a. Checked: the 8 closed gaps against their replacements (Tau Ceti Pro.isIso_reindex, Pro.isIso_reindexNatTrans, IsCofiltered.exists_cofinite_directed opened at pin f98bd9c and probed in Lean; AdicSpacesPartII R0.19.11-R0.19.12, EnhancedDerivedSheaves E5:presentability.5, LocalPurity 2.3 read at this head, each states what is used); 18 cross-roadmap citations of the changed Needs lines resolved; seeded sample in changed text (0.1, 1.2, 1.6, 3.6) against I01 and SS; LocalPurity 2.3 contract against SGA2 XIV 1.19; depcheck 0 problems; elaboration two sorry warnings only; no layer or item removed; description consistent with the head. Corrections: 22 inherited gaps; carrier of the E5:presentability.5 adapter sentence; untouched 2.2 derived-limit invariance step.",
+  "text": "7860b0943b30d6ee",
+  "supplier_gaps": "add"
+ }
+}
