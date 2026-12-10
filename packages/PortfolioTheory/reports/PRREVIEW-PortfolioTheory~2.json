@@ -1,0 +1,17 @@
+{
+ "review": {
+  "status": "accepted",
+  "reviewer": "independent-review-PRREVIEW-PortfolioTheory~2",
+  "head": "d4dd9ef0dad8cfdbf8dcff66c0381a26f02de036",
+  "pr": 2902,
+  "folder": "PortfolioTheory",
+  "date": "2026-12-10",
+  "findings": 0,
+  "blocking": 0,
+  "corrections": 2,
+  "format_notes": 0,
+  "notes": "Full review of a repaired head. The previous review's small correction and second format note are repaired; its first format note is no longer needed. Sample: all 14 sections 1.1-4.4 recomputed at degenerate inputs, every number of a Check recomputed; 10 locators read in Algoet-Cover and 3 in Cover's typescript; Breiman, Blum-Kalai and Haugh not readable from a legal place (listed as not verifiable). 30 Mathlib and 10 Tau Ceti declarations opened at the pins. Suggested.lean elaborates with 15 sorry warnings only; one-tactic probe closes none of the 15 theorems. Automatic checks all passed; dependency check 0 problems; no change outside the folder; no duplicate owner on main or in open pull requests.",
+  "text": "ca678808420de356",
+  "supplier_gaps": "add"
+ }
+}
