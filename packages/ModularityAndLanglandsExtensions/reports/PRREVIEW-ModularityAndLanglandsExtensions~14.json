@@ -1,0 +1,17 @@
+{
+ "review": {
+  "status": "needs_changes",
+  "reviewer": "independent-review-PRREVIEW-ModularityAndLanglandsExtensions~14",
+  "head": "e19a7c0f392108bfaaa79bddc77f273e967bbc4b",
+  "pr": 4856,
+  "folder": "ModularityAndLanglandsExtensions",
+  "date": "2026-12-10",
+  "findings": 1,
+  "blocking": 1,
+  "corrections": 1,
+  "format_notes": 2,
+  "notes": "review of the change against main: 18 changed lines since cc01c42. Checked the new section 3.34 (supplier addition used by LevelOneAutomorphicFormsForClassicalGroups 3.9, 3.11-3.12) against Moeglin-Renard Prop. 18.3 and Rem. 18.4, p. 46 (arXiv v4): the formulas agree, and the unipotent cases agree with their Cor. 18.2. Its three Checks were recomputed (true) and the added consumer line was checked (true). R01 (P2): section 3.34 never says which Whittaker class Wh_delta is (MR 4.2 (4.1)-(4.2) fix it by exp(2 pi i delta x)), and its values on odd blocks change sign with the labelling. C01: the proof route omits the global argument (MR Thm. 17.5, Prop. 17.6) for the unipotent case. N01: delta used for both signs and W_R representations. N02 (untouched text): supplier contracts lack LocalGaloisDeformationRings 3.4 (previous review's N01; its C01 is repaired on main). The worker's automatic checks all passed; a rerun's reports on the pull request's other folders were set aside. Suggested.lean unchanged and elaborates with the single sorry warning. Dependency check 31 roadmaps, 183 edges, 0 problems. Supplier ET 11.0g resolved at this head. None of the 15 sampled targets lies in changed text. Overlap check: nothing shared. Pull request text agrees with the head as far as the quoted description runs.",
+  "text": "1a5a4718695f8786",
+  "supplier_gaps": "add"
+ }
+}
