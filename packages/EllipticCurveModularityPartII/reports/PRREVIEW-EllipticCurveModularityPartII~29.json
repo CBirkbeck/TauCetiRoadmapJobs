@@ -1,0 +1,26 @@
+{
+ "review": {
+  "status": "needs_changes",
+  "reviewer": "independent-review-PRREVIEW-EllipticCurveModularityPartII~29",
+  "head": "329dc8eaf05f912b868042114b35aa3ee79dfc26",
+  "pr": 5277,
+  "folder": "EllipticCurveModularityPartII",
+  "date": "2026-12-10",
+  "findings": 2,
+  "blocking": 2,
+  "corrections": 2,
+  "format_notes": 0,
+  "notes": "review of the change against main: 23 changed lines since 9c39f15. Checked the replacement of the labelled-pushforward gap by KatoEulerSystems §2.0 clause by clause, the rewritten reciprocity contract, every supplier citation of §6.0e at this head and on main, six Kato2004 locators in the changed lines (all correct), the dependency check (0 problems as given; the new edge is upward #300 -> #392 without the on-main exemption, and KatoEulerSystems lists this roadmap as its own supplier), the automatic checks (all passed) and the elaboration (17 sorry warnings only). No seeded target lies in the changed passages. Findings: mutual supplier citation with KatoEulerSystems (R01); reciprocity contract addressed to PadicFamilies over KatoEulerSystems' classes (R02).",
+  "text": "a90595935a635f1a",
+  "supplier_gaps": "add",
+  "deferred": [
+   {
+    "id": "D01",
+    "severity": "P2",
+    "title": "This change makes EllipticCurveModularityPartII and KatoEulerSystems cite each other as suppliers, so no merge order can serve both",
+    "where": "KatoEulerSystems README, Exact supplier contracts, subsection \"From EllipticCurveModularityPartII\"",
+    "raised": "PRREVIEW-EllipticCurveModularityPartII~29"
+   }
+  ]
+ }
+}
