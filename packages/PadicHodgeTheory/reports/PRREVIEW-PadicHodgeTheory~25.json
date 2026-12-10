@@ -1,0 +1,28 @@
+{
+ "review": {
+  "status": "accepted",
+  "reviewer": "independent-review-PRREVIEW-PadicHodgeTheory~25",
+  "head": "ff56e8c2baf5f9773961fb31be75811a30e8e184",
+  "pr": 4811,
+  "folder": "PadicHodgeTheory",
+  "date": "2026-12-10",
+  "findings": 0,
+  "blocking": 0,
+  "corrections": 3,
+  "format_notes": 0,
+  "notes": "review of the change against main: 45 changed lines since 5255483. Checked the new sections 4.6 (Hodge-Tate cocharacter) and 8.4 (relative crystalline comparison), the added list lines and the new reference against Lawrence-Sawin (Lemma 3.14 proof p.26, Example 5.10 p.43), Tan-Tong (Prop 5.1(1), Prop 5.2 p.43, Thm 5.5 p.51), Scholze 2013 (Thm 8.8, Remark 8.9, Thm 5.1, Cor 5.11, Prop 3.15, Cor 3.17) and Brinon-Conrad Thm 15.1.2; against ReductiveGroups Layer 1, CrystallineCohomology CR.7.3, PadicDifferentialEquationsAndRigidCohomology RD.5.109-RD.5.110, CohomologyComparisons 2.24/6.3 and the consumer MordellLawrenceVenkateshPartII 0.7/7.2. Both findings of the previous review (two owners of the comparison; Frobenius and convergence credited to CR.7.3) and its corrections are repaired. No finding. Small corrections: 8.4 points to 8.1 for fibres although 8.1 is for finite K; the constant-family Check calls a pulled-back local system constant; another open pull request adds a different 8.4. Seeded sample checked where it falls in changed or affected text (2.7, 4.4, 7.3, 8.4). Automatic checks all passed; depcheck 0 problems; Suggested.lean elaborates with one sorry warning and is unchanged; README merges cleanly with main.",
+  "text": "6f19e8de2a7354fb",
+  "supplier_gaps": "add",
+  "carried": {
+   "from": "ff56e8c2baf5f9773961fb31be75811a30e8e184",
+   "head": "324ffc63db39a2478a8284c57dee30544d5dc6c4",
+   "findings": 3,
+   "lines": 4,
+   "folders": [
+    "PadicHodgeTheory"
+   ],
+   "corrections": true,
+   "onto": "88764a502eee7ddd2eb1e0835488cf690bcb71d2"
+  }
+ }
+}
