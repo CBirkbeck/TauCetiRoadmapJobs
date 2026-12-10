@@ -1,0 +1,17 @@
+{
+ "review": {
+  "status": "accepted",
+  "reviewer": "independent-review-PRREVIEW-LieHighestWeight~54",
+  "head": "5c0b8084eea8ea66bea6cd15b479a07d7e8b2677",
+  "pr": 5317,
+  "folder": "RepresentationTheory/LieHighestWeight",
+  "date": "2026-12-10",
+  "findings": 0,
+  "blocking": 0,
+  "corrections": 2,
+  "format_notes": 2,
+  "notes": "review of the change against main: 68 changed lines since 32c9f79. Checked the added §9.4 and the added downstream-consumer line. The 13 Tau Ceti declarations named in §9.4 (plus reductiveCenterEquiv_symm_tmul, dotAction, weylVector) were opened and elaborated with #check at the pin. Both §9.4 statements were written against the pinned carriers and elaborate; the ordinary orbit theorem closes from reductiveCentralCharacter_eq_iff and dotAction_def. All three Checks were recomputed (gl2 Casimir values, abelian case, rho shift). The consumer AutomorphicFormsOnReductiveGroups §2.2 was resolved on main and at open heads. Etingof Theorems 13.5 and 14.1 were read at pp. 69-71. Automatic checks: the worker gate passed; a standalone rerun gives 0 for this folder; the dependency check reports 0 problems; Suggested.lean is unchanged and elaborates with 15 sorry warnings only. Two small corrections: the chi_lambda notation differs between §7.1 and §9.4, and the highest-weight item carries an unneeded algebraic-closure hypothesis. Two format notes: a locator, and the From Tau Ceti contract.",
+  "text": "69488c50cd567078",
+  "supplier_gaps": "add"
+ }
+}
