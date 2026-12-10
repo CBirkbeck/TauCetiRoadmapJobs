@@ -1,0 +1,17 @@
+{
+ "review": {
+  "status": "accepted",
+  "reviewer": "independent-review-PRREVIEW-LocalPurity~64",
+  "head": "bcc3230433d54b29372162668e21070d61734f16",
+  "pr": 5304,
+  "folder": "LocalPurity",
+  "date": "2026-12-10",
+  "findings": 0,
+  "blocking": 0,
+  "corrections": 3,
+  "format_notes": 2,
+  "notes": "review of the change against main: 53 changed lines since 88b1f7a; checked the added §2.3 against SGA 2 Exposé XIV Corollaries 1.19 and 1.4, computed its three Checks and degenerate cases, opened the cited Mathlib and Tau Ceti declarations at the pins, elaborated a Lean probe of §2.3, checked the consumer EtaleHomotopyTypes §3.8a at this head, spot-checked eight Stacks locators of the seeded sample, and found the previous review's R01 and R02 repaired and R03 partly repaired; automatic checks all passed, depcheck 0 problems, Suggested.lean unchanged and elaborating with four sorry warnings only",
+  "text": "7860b0943b30d6ee",
+  "supplier_gaps": "add"
+ }
+}
