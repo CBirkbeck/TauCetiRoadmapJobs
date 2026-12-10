@@ -1,0 +1,28 @@
+{
+ "review": {
+  "status": "accepted",
+  "reviewer": "independent-review-PRREVIEW-AutomorphicCongruences~23",
+  "head": "e8a2a568628966bbfcafd05e6899114592bad354",
+  "pr": 5289,
+  "folder": "AutomorphicCongruences",
+  "date": "2026-12-10",
+  "findings": 0,
+  "blocking": 0,
+  "corrections": 3,
+  "format_notes": 0,
+  "notes": "review of the change against main: 20 changed lines since e63e000. Checked: the ten changed lines, which replace the p = 3 Paskunas freeness gap by citations of PadicLocalLanglandsForGL2Qp 6.12; that section read against Paskunas 2016 section 2.3 and Props 2.13, 2.33, Nakamura Thm 4.7 and FW's remark after Thm 3.6; the residual hypotheses at p = 3 computed on three instances; the seeded sample where it falls in the change (section 3.8, all locators agree; the other fourteen targets are in untouched, unaffected text); 19 source locators; 16 cross-roadmap sections resolved; headings identical to the merge base; dependency check 0 problems; Suggested.lean elaborates with no messages and declares nothing; no change outside the pull request's named folders. Previous review had no findings and the head is unchanged; its three small corrections are confirmed (fixed versus free determinant in the identification with Nakamura Thm 4.7; 'patched module' misnomer; twenty gaps inherited from main). One automatic form hit (anchor line before 2.15) set aside.",
+  "text": "0c8d5fc60ab8a9ee",
+  "supplier_gaps": "add",
+  "carried": {
+   "from": "e8a2a568628966bbfcafd05e6899114592bad354",
+   "head": "bcd3416c78cc4d15bbfee1809b3befd9feb08fea",
+   "findings": 3,
+   "lines": 10,
+   "folders": [
+    "AutomorphicCongruences"
+   ],
+   "corrections": true,
+   "onto": "438a9714dece25495603d43cf9997a635a379b68"
+  }
+ }
+}
