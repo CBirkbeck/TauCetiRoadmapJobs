@@ -1,0 +1,16 @@
+{
+ "review": {
+  "status": "accepted",
+  "reviewer": "independent-review-PRREVIEW-NeronModelsAndSemistableAbelianVarieties~26",
+  "head": "c6b0513bc898d50cbc1a28371bdfaa0b39ca20e5",
+  "pr": 4880,
+  "folder": "NeronModelsAndSemistableAbelianVarieties",
+  "date": "2026-12-10",
+  "findings": 0,
+  "blocking": 0,
+  "corrections": 2,
+  "format_notes": 6,
+  "notes": "incremental re-review of 9 changed lines since 8ee6911. Checked: previous finding R01 (repaired: finite K/Q_p now stated on RaynaudFilteredRealization, RaynaudPeriodComparison, AbelianVariety.deRham and the semistable clause of PadicComparison); the four changed sentences of 5.3 with five adversarial rows; the suppliers and consumers they name, resolved at this head (FiniteFlat R07.3.0/R07.P5, NoncommutativeAndEquivariantIwasawa F.6.4, PadicHodgeTheory 5.3/8.3, PadicHodgeRegulators 1.9, SelmerIwasawaCohomology 4.26); the pull request text; the automatic checks (all passed), the dependency check (0 problems) and the elaboration (sorry warnings only). No seeded-sample target lies in a changed passage; no source text was re-read this round.",
+  "text": "e1c7bda27f848f13"
+ }
+}
