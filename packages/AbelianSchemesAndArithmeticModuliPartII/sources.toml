@@ -370,3 +370,39 @@ status = "certified"
 accessed = "2026-10-22"
 version_note = "Author version, 41 pages; Theorem 7.1 on p.23"
 cited_for = ["B2: Lang–Néron modulo the trace"]
+
+[[source]]
+id = "BT"
+authors = "Benjamin Bakker, Jacob Tsimerman"
+title = "The Ax-Schanuel conjecture for variations of Hodge structures"
+year = 2017
+arxiv = "1712.05088v1"
+locator_scheme = "theorem"
+locator = "§1.2, Theorems 1.1–1.2 and footnote 1, pp. 1–2; §3, Proposition 3.2 and Theorem 4.2, pp. 7–8; Lemma 5.1, Proposition 5.2 and Lemma 5.3, pp. 10–12"
+url = "https://arxiv.org/abs/1712.05088v1"
+fetched_from = "https://arxiv.org/pdf/1712.05088v1"
+fetched_at = "2026-12-10T10:37:20Z"
+sha256 = "a60d609ebb57ad818bde9bcfe89cdf2124758cf3e03e53d44a80a7a4cf61cb49"
+licence_class = "open-repository"
+status = "certified"
+accessed = "2026-12-10"
+version_note = "arXiv v1; page numbers are those printed on arXiv v1"
+cited_for = ["B3.11: Ax–Schanuel for pure polarized integral variations, its monodromy-orbit ambient, and the volume, fundamental-set and height estimates of its route"]
+
+[[source]]
+id = "LS"
+authors = "Brian Lawrence, Will Sawin"
+title = "The Shafarevich conjecture for hypersurfaces in abelian varieties"
+year = 2020
+arxiv = "2004.09046v5"
+locator_scheme = "theorem"
+locator = "Lemmas 6.1–6.2, pp. 63–64"
+url = "https://arxiv.org/abs/2004.09046v5"
+fetched_from = "https://arxiv.org/pdf/2004.09046v5"
+fetched_at = "2026-12-10T10:37:31Z"
+sha256 = "5e5f829e2841637de38852bde0d5f0a0b80183e6f9d23b60250cc2be1ee21d97"
+licence_class = "open-repository"
+status = "certified"
+accessed = "2026-12-10"
+version_note = "arXiv v5"
+cited_for = ["B3.11: the monodromy orbit D_mon contains the periods and is a quotient by a parabolic subgroup"]
