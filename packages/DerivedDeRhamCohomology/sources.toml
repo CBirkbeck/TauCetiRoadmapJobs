@@ -34,3 +34,20 @@ status = "certified"
 accessed = "2026-12-08"
 version_note = "arXiv v1"
 cited_for = ["5.14"]
+
+[[source]]
+id = "Avr77"
+authors = "Luchezar L. Avramov"
+title = "Homology of local flat extensions and complete intersection defects"
+year = 1977
+doi = "10.1007/BF01360771"
+locator_scheme = "theorem"
+locator = "Proposition 3.6, p. 34"
+url = "https://gdz.sub.uni-goettingen.de/download/pdf/PPN235181684_0228/LOG_0012.pdf"
+fetched_from = "https://gdz.sub.uni-goettingen.de/download/pdf/PPN235181684_0228/LOG_0012.pdf"
+fetched_at = "2026-12-10T23:14:55Z"
+sha256 = "e9f035de3c3b7f2ad8ff150f6a5dfd6202915fe76a3468306da4c6a03c2c8c99"
+licence_class = "open-repository"
+status = "certified"
+accessed = "2026-12-10"
+cited_for = ["0.26"]
