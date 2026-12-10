@@ -1,0 +1,38 @@
+{
+ "review": {
+  "status": "accepted",
+  "reviewer": "independent-review-PRREVIEW-ArakelovGeometryAndAbelianHeights~20",
+  "head": "fac02367a9241e4f5edfe8e0cc9fb732b4682889",
+  "pr": 4811,
+  "folder": "ArakelovGeometryAndAbelianHeights",
+  "date": "2026-12-10",
+  "findings": 0,
+  "blocking": 0,
+  "corrections": 1,
+  "format_notes": 4,
+  "notes": "incremental re-review of 0 changed lines since 34f1e05. Checked: the folder's diff since 34f1e05 is empty and the six files changed elsewhere (the pull request's own folders) do not mention this roadmap; the pull request's title and description against the head (the §3.7 row, the Bost locators, the five gaps closed in FaltingsFinitenessAndIsogenyTheoremsPartII and its citations of §3.7, 37 insertions and 0 deletions against the merge base, 6 layers kept); one small correction on the description's opening counts (52 and 18) against the title (60) and the table (19 rows); the automatic checks (all 0 except the pull request's own other folders, set aside), the dependency check (0 problems, no UPWARD or CYCLE), elaboration of Suggested.lean (exit 0, no output, no declaration); D01 stands; N01-N04 of the previous review restated. The seeded sample lies in untouched text and was not reread; the description beyond the cut of the quoted copy was not read.",
+  "deferred": [
+   {
+    "id": "D01",
+    "severity": "",
+    "title": "C01: whichever of this pull request and #3027 merges second must make §3.7 cite §1.2a (ii) and (iv) of this README for the symmetric-power metrics and their base change, and point its `Sym²` Check the",
+    "where": "#3027's §1.2a, cited from §3.7 by whichever pull request merges second",
+    "raised": "PRREVIEW-ArakelovGeometryAndAbelianHeights~15"
+   }
+  ],
+  "text": "b2a3d9f0bc2059b7",
+  "supplier_gaps": "add",
+  "carried": {
+   "from": "fac02367a9241e4f5edfe8e0cc9fb732b4682889",
+   "head": "fac02367a9241e4f5edfe8e0cc9fb732b4682889",
+   "findings": 1,
+   "lines": 0,
+   "folders": [],
+   "corrections": true
+  },
+  "rewrote": {
+   "from": "4b7090445aacef34",
+   "to": "b2a3d9f0bc2059b7"
+  }
+ }
+}
