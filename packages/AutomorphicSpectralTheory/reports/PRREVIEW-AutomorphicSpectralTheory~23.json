@@ -1,0 +1,17 @@
+{
+ "review": {
+  "status": "accepted",
+  "reviewer": "independent-review-PRREVIEW-AutomorphicSpectralTheory~23",
+  "head": "1b6e971b8f8d881521ebf98649fc5d6113ce2e83",
+  "pr": 4856,
+  "folder": "AutomorphicSpectralTheory",
+  "date": "2026-12-10",
+  "findings": 0,
+  "blocking": 0,
+  "corrections": 0,
+  "format_notes": 1,
+  "notes": "incremental re-review of 30 changed lines since c55486b: R01-R03, C01-C02 and N01-N02 of the previous review all repaired (finite-place admissibility now a hypothesis of 0.52 and 2.26; GL1 tempered Check; regularity on a_M; Mathlib isOpenMap_smul_of_sigmaCompact opened at the pin; Layer 4 Dependencies). Changed passages recomputed (6 adversarial rows), 9 supplier citations resolved, [BP15] 2.2 p.46 read; seeded sample has no target in the changed passages. Automatic checks all passed; depcheck 0 problems; Suggested.lean elaborates with two sorry warnings only; description agrees with the head. One format note.",
+  "text": "88f3e158a42712f7",
+  "supplier_gaps": "add"
+ }
+}
