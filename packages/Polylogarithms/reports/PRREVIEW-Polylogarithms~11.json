@@ -1,0 +1,28 @@
+{
+ "review": {
+  "status": "accepted",
+  "reviewer": "independent-review-PRREVIEW-Polylogarithms~11",
+  "head": "7dd32de053786699b33fb23f8b51c17867f133ab",
+  "pr": 5277,
+  "folder": "Polylogarithms",
+  "date": "2026-12-10",
+  "findings": 0,
+  "blocking": 0,
+  "corrections": 2,
+  "format_notes": 2,
+  "notes": "review of the change against main: 27 changed lines since 9c39f15. Checked: the new section 3.9 (definition against GR 7.1 (131)-(132) p. 63, the coning and K-projective routes, all four Checks recomputed, F_2 ranks 1,3,6,6), the new downstream paragraph and the rewritten scope sentence against ZagierConjecturePolylogarithms 4.2-4.4 on main; 5 Mathlib declarations opened at the pin; of the seeded sample only 3.9 lies in changed text; automatic checks all passed; depcheck 0 problems; Suggested.lean elaborates with sorry warnings only (unchanged). The previous review's two small corrections and two format notes are not repaired and are repeated; no findings.",
+  "text": "f3d049eec78a4de0",
+  "supplier_gaps": "add",
+  "carried": {
+   "from": "7dd32de053786699b33fb23f8b51c17867f133ab",
+   "head": "5a032d9c754aca7202e5a6ddb4eec05a559292f5",
+   "findings": 2,
+   "lines": 2,
+   "folders": [
+    "Polylogarithms"
+   ],
+   "corrections": true,
+   "onto": "b406fbd20de84b30ad3f777f8ca5f2dc4d56c60e"
+  }
+ }
+}
