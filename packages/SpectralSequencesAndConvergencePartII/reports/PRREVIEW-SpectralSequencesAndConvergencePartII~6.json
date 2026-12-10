@@ -1,0 +1,28 @@
+{
+ "review": {
+  "status": "accepted",
+  "reviewer": "independent-review-PRREVIEW-SpectralSequencesAndConvergencePartII~6",
+  "head": "13f2ee2ff91d669fed83be609c8dc4a55921cd19",
+  "pr": 5313,
+  "folder": "SpectralSequencesAndConvergencePartII",
+  "date": "2026-12-10",
+  "findings": 0,
+  "blocking": 0,
+  "corrections": 2,
+  "format_notes": 2,
+  "notes": "incremental re-review of 0 changed lines since cf484cd. Checked: the previous review's remarks (no findings; title correction repaired; two corrections and two format notes on untouched text carried over); the one file changed outside the folder (a CohomologyOfGroups scope sentence that cites no section of this roadmap); CohomologyOfGroups §5.1's citation of §4.5; two recomputed instances of 4.5; the five supplier citations of 4.5 on main; the Tau Ceti Künneth declarations at the pin; the pull request's text against this head (its DerivedModuleAlgebra §0.26 sentences describe the later commit 153219d, which does not touch this folder). Automatic checks all passed; depcheck 0 problems; lake env lean on Suggested.lean gives 11 sorry warnings only. The seeded sample falls in no changed passage.",
+  "text": "f8eddfd7fbae9506",
+  "supplier_gaps": "add",
+  "carried": {
+   "from": "13f2ee2ff91d669fed83be609c8dc4a55921cd19",
+   "head": "3ce0a5748a70b3547c02388b3bfc883f5017b2ab",
+   "findings": 2,
+   "lines": 52,
+   "folders": [
+    "SpectralSequencesAndConvergencePartII"
+   ],
+   "corrections": true,
+   "onto": "153219d7290db1b0cde3267b5187ab6ba12cb1d3"
+  }
+ }
+}
