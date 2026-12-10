@@ -1,0 +1,28 @@
+{
+ "review": {
+  "status": "accepted",
+  "reviewer": "independent-review-PRREVIEW-HodgeTateAndCanonicalSubgroups~9",
+  "head": "8fac42736a45e35b7ed5f8ba3ad594b496939988",
+  "pr": 5144,
+  "folder": "HodgeTateAndCanonicalSubgroups",
+  "date": "2026-12-10",
+  "findings": 0,
+  "blocking": 0,
+  "corrections": 1,
+  "format_notes": 1,
+  "notes": "incremental re-review of 14 changed lines since 15d8cfd: the previous finding R01 and small corrections C01, C02 are repaired; 5.15's changed range paragraph, proof route, Checks, the scope sentence and the supplier contract were checked against HilbertModularVarietiesAndShimuraCurves H2.5, H2.6, H2.10 at this head and against DR80 §4 pp. 255-258 (seeded sample: 5.14 where it meets the change); new Check values computed (F=Q(sqrt 2), p=2: unit groups of order 2 and 8); 6 cross-roadmap citations and 4 library declarations resolved; automatic checks all pass, depcheck 0 problems, Suggested.lean elaborates with sorry as the only warning; pull request text agrees with the head.",
+  "text": "d46ee7e16b7909b2",
+  "supplier_gaps": "add",
+  "carried": {
+   "from": "8fac42736a45e35b7ed5f8ba3ad594b496939988",
+   "head": "4f8d0724a0a031773b6f0adb419c16d202a80cdc",
+   "findings": 1,
+   "lines": 6,
+   "folders": [
+    "HodgeTateAndCanonicalSubgroups"
+   ],
+   "corrections": true,
+   "onto": "ca717dcbb8ad727f2c236d198e72a23db1dd68c9"
+  }
+ }
+}
