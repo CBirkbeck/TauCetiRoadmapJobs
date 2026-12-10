@@ -1,0 +1,17 @@
+{
+ "review": {
+  "status": "needs_changes",
+  "reviewer": "independent-review-PRREVIEW-InverseGaloisAndArithmeticFundamentalGroupsPartII~4",
+  "head": "1b862162672f7709eac3023b80407ebbae8e5b92",
+  "pr": 5314,
+  "folder": "InverseGaloisAndArithmeticFundamentalGroupsPartII",
+  "date": "2026-12-10",
+  "findings": 1,
+  "blocking": 1,
+  "corrections": 5,
+  "format_notes": 0,
+  "notes": "review of the change against main: 80 changed lines since 8671a3a. Checked the four gap tokens turned into citations against GeometricTopology 3.12-3.13 and AlgebraicTopology 5.10 and 8.21 (15 supplier citations of the changed sections resolved), the rewritten 2.1 route sentence and Check, the Tau Ceti fat-realization entry, 11 locators of the changed sections (EVW16 2.1, 5.3, Prop 5.1, Prop 5.6; SMA59 Thm B, Thm 4; HW10 Lemma 7.1, Prop 7.2, Def 3.4; HAT91; WAH08 Lemma 2.5), the elaboration (exit 0; one deprecation warning in an untouched proof besides sorry), the dependency check (0 problems) and the automatic checks (build warning real, four inherited gaps, no false positives). The previous review's finding on Layer 1 headings is repaired. One P2: 2.6 applies the 8.21 criterion to the link of a bad simplex, which must be a sphere, and nothing cited states it. Five small corrections, four of them on untouched text.",
+  "text": "061994388117d098",
+  "supplier_gaps": "add"
+ }
+}
