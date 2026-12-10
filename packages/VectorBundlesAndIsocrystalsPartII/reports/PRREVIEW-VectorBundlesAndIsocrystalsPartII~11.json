@@ -1,0 +1,28 @@
+{
+ "review": {
+  "status": "accepted",
+  "reviewer": "independent-review-PRREVIEW-VectorBundlesAndIsocrystalsPartII~11",
+  "head": "95512eedac55b72454b85fd76c37d220cdbd9fe1",
+  "pr": 5289,
+  "folder": "VectorBundlesAndIsocrystalsPartII",
+  "date": "2026-12-10",
+  "findings": 0,
+  "blocking": 0,
+  "corrections": 1,
+  "format_notes": 1,
+  "notes": "review of the change against main: 39 changed lines since e63e000. Checked the new section 2.15 (statement, route, three Checks, computed instances), the citations of the parent's new unit Bounded period targets of BC maps in sections 6.1 and 6.4, the Dependencies lines, the supplier contracts and the downstream line; sample targets 2.15, 6.1 and 6.6 against CN25 (Corollary 3.18 and proof p. 18, section 3.3 p. 19, Lemma 3.26 pp. 19-20, proof of Theorem 9.8 p. 57); the other twelve sample targets are untouched and unaffected. Ten cross-roadmap citations resolved at this head. Automatic checks all passed; dependency check 0 problems, no UPWARD or CYCLE; Suggested.lean unchanged and elaborates with two sorry warnings only. The previous review's small correction (Summary line 11 out of date) and format note (locator form in 2.15) are not repaired and are raised again; neither blocks.",
+  "text": "1831644963f09513",
+  "supplier_gaps": "add",
+  "carried": {
+   "from": "95512eedac55b72454b85fd76c37d220cdbd9fe1",
+   "head": "c5d74b7b264d2c84bbcb0ad71cbe5effcd828c8a",
+   "findings": 1,
+   "lines": 2,
+   "folders": [
+    "VectorBundlesAndIsocrystalsPartII"
+   ],
+   "corrections": true,
+   "onto": "26e12260b373654cb9f267ff5236b0f82610e033"
+  }
+ }
+}
