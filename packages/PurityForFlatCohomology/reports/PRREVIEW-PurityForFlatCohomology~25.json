@@ -1,0 +1,27 @@
+{
+ "review": {
+  "status": "accepted",
+  "reviewer": "independent-review-PRREVIEW-PurityForFlatCohomology~25",
+  "head": "78fa45e6f0ec98ed9262354d6a4fa7a2e9add453",
+  "pr": 2272,
+  "folder": "PurityForFlatCohomology",
+  "date": "2026-12-10",
+  "findings": 0,
+  "blocking": 0,
+  "corrections": 2,
+  "format_notes": 2,
+  "notes": "review of the change against main: 8 changed lines since cf0d268. Checked: the four renamed lines (Scope and ownership, Downstream consumers) against FlatCohomologyOfHenselianAndCompleteRings at this head (its Needs lines, Scope and contract for sections 0.2-0.3, 2.1, 3.2-3.6, 7.10); the sampled targets that fall in cited sections (2.1, 3.1, 3.3) against CS24 at Theorem 4.1.8, Corollary 4.1.9, Lemma 4.1.11, section 5.1.11, Corollaries 5.2.9-5.2.10, with computed instances in the adversarial table; the record (9 layers kept, nothing removed); no change outside the pull request's own folders; the description's paragraph on this roadmap agrees with the diff. Automatic checks all passed; dependency check 0 problems, no UPWARD or CYCLE; Suggested.lean elaborates with 15 sorry warnings only. Two small corrections (a parenthetical naming the wrong part of the consumer; an untouched degree bound in the route of 3.3) and two format notes, none blocking.",
+  "text": "0508f852df7bf057",
+  "carried": {
+   "from": "78fa45e6f0ec98ed9262354d6a4fa7a2e9add453",
+   "head": "6a4a062d7205f552c2cd3f2fabfdbf701aa82d76",
+   "findings": 1,
+   "lines": 3,
+   "folders": [
+    "PurityForFlatCohomology"
+   ],
+   "corrections": true,
+   "onto": "88ed3fe940d630c553ab9f66c0901909a9009c4f"
+  }
+ }
+}
