@@ -1,0 +1,17 @@
+{
+ "review": {
+  "status": "accepted",
+  "reviewer": "independent-review-PRREVIEW-YangMillsConnectionsAndCaloricGauge~7",
+  "head": "5c0b8084eea8ea66bea6cd15b479a07d7e8b2677",
+  "pr": 5317,
+  "folder": "YangMillsConnectionsAndCaloricGauge",
+  "date": "2026-12-10",
+  "findings": 0,
+  "blocking": 0,
+  "corrections": 4,
+  "format_notes": 2,
+  "notes": "review of the change against main: 24 changed lines since 32c9f79. Checked: the replacement of the compact-su2-subalgebra gap by LieGroups §6.10 (statement, route and hypotheses against §7.7's use on the identity component, computed on SU(2), SU(3), SO(3), U(2), B2 and su(2)+su(2)); OhTataru-TopClass Theorem 1.32, Lemma 6.4 and (6.3) and GKS Definition 2.3 against the text; 9 cross-roadmap citations; Tau Ceti QuadraticMap.lieBracketNorm at the pin; overlap with 6 closest roadmaps; PR text. Seeded sample: no target lies in the changed text. Automatic checks re-run: all clean except the outside-folder check, set aside (other folders of this pull request); 5 inherited PDE gaps remarked as untouched text; depcheck 0 problems; lake env lean exit 0 with 2 sorry warnings; #check signatures unchanged. Previous review left no open finding.",
+  "text": "69488c50cd567078",
+  "supplier_gaps": "add"
+ }
+}
