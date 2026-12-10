@@ -1,0 +1,28 @@
+{
+ "review": {
+  "status": "accepted",
+  "reviewer": "independent-review-PRREVIEW-ShimuraData~8",
+  "head": "e010cdd4786f05fe41597c40930f2fdda3c57ab5",
+  "pr": 4856,
+  "folder": "ShimuraData",
+  "date": "2026-12-10",
+  "findings": 0,
+  "blocking": 0,
+  "corrections": 5,
+  "format_notes": 2,
+  "notes": "review of the change against main: 40 changed lines since cc01c42. Checked: the added units 4.12 and 4.13 recomputed on explicit data (PGL2, a quaternionic datum over a real quadratic field, SU(1,n), D4) and read against KPZ 7.2.1-7.2.8 (published text), Deligne 1.3.8-1.3.10 and 2.3.4-2.3.11, and KP Lemma 4.6.22; the four added list lines; 10 supplier citations and the consumer ShimuraVarietiesPartII; both findings of the previous review repaired; the record against the merge base (nothing removed or retitled); the pull request text. Of the seeded sample only 4.12 lies in the change. Automatic checks all pass; dependency check 0 problems; Suggested.lean elaborates with sorry the only warning. Five small corrections (one on untouched text) and two format notes on untouched text, none blocking.",
+  "text": "b72e94bbb63adbd7",
+  "supplier_gaps": "add",
+  "carried": {
+   "from": "e010cdd4786f05fe41597c40930f2fdda3c57ab5",
+   "head": "4648290ff1e84c4297e27379b57bf527f82f8368",
+   "findings": 4,
+   "lines": 10,
+   "folders": [
+    "ShimuraData"
+   ],
+   "corrections": true,
+   "onto": "b50301799e528988e3b6c1d99b899621f9d19cd1"
+  }
+ }
+}
