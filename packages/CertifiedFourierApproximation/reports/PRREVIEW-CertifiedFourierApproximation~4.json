@@ -1,0 +1,17 @@
+{
+ "review": {
+  "status": "accepted",
+  "reviewer": "independent-review-PRREVIEW-CertifiedFourierApproximation~4",
+  "head": "112fa412237974e219389959ee8a4bf6e009b52d",
+  "pr": 4975,
+  "folder": "CertifiedFourierApproximation",
+  "date": "2026-12-10",
+  "findings": 0,
+  "blocking": 0,
+  "corrections": 0,
+  "format_notes": 0,
+  "notes": "incremental re-review of 2 changed lines since cd0b686: the one deleted sentence of 3.2 (the previous report's format note N01, now repaired) and the sentence that remains were read at this head; the statement of 3.2 was recomputed on three scalar instances against the elaborated signature; the supplier citation of 3.2 (IntervalArithmeticAndVerifiedEnclosures §5.1) and the two Tau Ceti residual theorems were reopened on main and at the pin; the pull request's title and description were read against the head; automatic checks all passed; dependency check 0 problems, no UPWARD or CYCLE line; Suggested.lean elaborates with four sorry warnings only; no change outside the folder. The previous report had no finding. The seeded sample falls in no changed passage except 3.2.",
+  "text": "a3d2ab2412251a70",
+  "supplier_gaps": "add"
+ }
+}
