@@ -87,3 +87,21 @@ licence_class = "none"
 status = "uncertified"
 version_note = "paywalled; cited by its locator without the text"
 cited_for = ["Exact supplier contracts, rational-theta-characteristic; 9.1"]
+
+[[source]]
+id = "JL70"
+authors = "Hervé Jacquet, Robert P. Langlands"
+title = "Automorphic forms on GL(2)"
+year = 1970
+venue = "Lecture Notes in Mathematics 114"
+locator_scheme = "theorem"
+locator = "Theorem 2.18(i)"
+url = "https://publications.ias.edu/sites/default/files/jl-ps.pdf"
+fetched_from = "https://publications.ias.edu/sites/default/files/jl-ps.pdf"
+fetched_at = "2026-12-10T05:11:22Z"
+sha256 = "4cec7d6b333228f05611be6b722bde69715d1ae360a8a9e7d2294d351f69e5e3"
+licence_class = "institutional"
+status = "certified"
+accessed = "2026-12-10"
+version_note = "Retypeset text in the Institute for Advanced Study archive of Langlands's work; its pagination differs from the printed volume, the theorem numbering is the same; cited by theorem number only"
+cited_for = ["0.5"]
