@@ -1,0 +1,17 @@
+{
+ "review": {
+  "status": "accepted",
+  "reviewer": "independent-review-PRREVIEW-GeometricSatakeAndFusionPartII~7",
+  "head": "0eb9d1bf2270bd329319f17c7164263b58613753",
+  "pr": 4856,
+  "folder": "GeometricSatakeAndFusionPartII",
+  "date": "2026-12-10",
+  "findings": 0,
+  "blocking": 0,
+  "corrections": 6,
+  "format_notes": 2,
+  "notes": "review of the change against main: 17 changed lines since cc01c42. Checked: the supplier addition §7.9 (unique maximal element of the parahoric admissible set at very special level; integral geometric special fibre of the normal minuscule local model) with computed instances (hyperspecial and Iwahori GL2 mu=(1,0), mu=0, split torus, unramified SU3 special non-very-special vertex, ramified U3 coinvariants, p=2); its KZ locators (Theorem 4.4.4 p. 43, §5.2.1 pp. 48-49) and PZ Corollary 8.4 read in the texts; its three supplier citations (GS4 §4.17, RG2.3.4, RG2.4.3) resolved on main; the two appended list sentences (Layer 7 Dependencies, Downstream consumers) against §7.9 and ShimuraVarietiesPartII; id 7.9 free and added by no other open pull request; no seeded-sample target in changed or affected text; dependency check 0 problems; Suggested.lean elaborates (declares nothing); all automatic checks passed. Six small corrections (three on the change, three on untouched text, one of them the 42 inherited gaps) and two format notes; none blocking.",
+  "text": "c016836f1499fdef",
+  "supplier_gaps": "add"
+ }
+}
