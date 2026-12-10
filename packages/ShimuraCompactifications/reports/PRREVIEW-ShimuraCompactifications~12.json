@@ -1,0 +1,17 @@
+{
+ "review": {
+  "status": "needs_changes",
+  "reviewer": "independent-review-PRREVIEW-ShimuraCompactifications~12",
+  "head": "08eb5005e909b4868d06cddb4a68038a7fa3d034",
+  "pr": 4246,
+  "folder": "ShimuraCompactifications",
+  "date": "2026-12-10",
+  "findings": 1,
+  "blocking": 1,
+  "corrections": 2,
+  "format_notes": 0,
+  "notes": "review of the change against main: 30 changed lines since 52ce718. The one added unit, 0.22, was recomputed clause by clause (zero cone, ray, quadrant, a singular cone, rank 0, empty fan, field extension) and its two Checks evaluated; its Lan locator 6.1.1.7-6.1.2.8 was read on printed pp. 442-445; its internal Needs (0.4-0.5, 0.7, 0.9-0.11, 0.16) were read at the head, and it cites no other roadmap. One P2 finding: the pinned Tau Ceti (f98bd9c) already proves every clause in wider generality (FieldFibres.lean, InvariantDivisor.lean, RayIdeal.lean, AddSubmonoid.faceIdeal_map), confirmed by a test file that elaborates against 11 declarations, so the section restates the library. Two small corrections: the id 0.22 is also added by #5133, whose head conflicts in this README; untouched items 0.19, 8.1-8.3, 8.5, 8.7, 8.8 lack In Tau Ceti lines. No seeded sample target lies in or depends on the changed passage. Automatic checks all passed; dependency check 0 problems; Suggested.lean (unchanged) elaborates with two sorry warnings only. The previous review read another pull request (#4856); its findings concern sections this head does not contain.",
+  "text": "82f68d78c582b74f",
+  "supplier_gaps": "add"
+ }
+}
