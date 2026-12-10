@@ -1,0 +1,16 @@
+{
+ "review": {
+  "status": "accepted",
+  "reviewer": "independent-review-PRREVIEW-AdelicAlgebraicGroups~41",
+  "head": "7b11bcafce9f4f4f4b28b230a179d5849fb49efb",
+  "pr": 4856,
+  "folder": "AdelicAlgebraicGroups",
+  "date": "2026-12-10",
+  "findings": 0,
+  "blocking": 0,
+  "corrections": 0,
+  "format_notes": 1,
+  "notes": "incremental re-review of 23 changed lines since ec19fa8: the archimedean Cartan-involution condition added to admissibility in 3.1, the new statement that K ∩ M_P(𝔸) is admissible with its route, the new GL2 Check (recomputed), the 3.9 standing sentence and the consumer-table row; [Witte Morris] §19.4 Exercise 1, p. 402 read at the source; previous C01 and C02 repaired, N01 carried; title and description checked against the head (40 files, 37 READMEs, three Lean files; merge simulations against nine open heads agree with the stated conflicts); automatic checks all passed, depcheck 0 problems, Suggested.lean elaborates with 19 sorry warnings and no error.",
+  "text": "f592354dc35ce298"
+ }
+}
