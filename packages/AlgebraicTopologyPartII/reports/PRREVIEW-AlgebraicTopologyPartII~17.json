@@ -1,0 +1,30 @@
+{
+ "review": {
+  "status": "accepted",
+  "reviewer": "independent-review-PRREVIEW-AlgebraicTopologyPartII~17",
+  "head": "30ce5e680451512f71cac05fa396c75183ba5f18",
+  "pr": 4811,
+  "folder": "AlgebraicTopologyPartII",
+  "date": "2026-12-10",
+  "findings": 0,
+  "blocking": 0,
+  "corrections": 1,
+  "format_notes": 1,
+  "notes": "incremental re-review of 0 changed lines since 953bb29; checked the pull request's title and description against the folder's change and the head (no remark), the two citations of InverseGaloisAndArithmeticFundamentalGroups §IG.5.9 at this head, the dependency check (0 problems), the pull request's files outside the folder (all in its own roadmap folders) and the elaboration at the moved pins: 14 sorry warnings plus 2 deprecation warnings for continuous_subtype_val (C01, rename verified on a scratch copy). No seeded target lies in changed text. N01 (extraction line numbers) carried over.",
+  "text": "8299ec86fcb4fd49",
+  "carried": {
+   "from": "30ce5e680451512f71cac05fa396c75183ba5f18",
+   "head": "34f1e051cf1d4dcc407a070147fcc1b3b8f5ace5",
+   "findings": 1,
+   "lines": 4,
+   "folders": [
+    "AlgebraicTopologyPartII"
+   ],
+   "corrections": true
+  },
+  "rewrote": {
+   "from": "dc7a82df2520c620",
+   "to": "8299ec86fcb4fd49"
+  }
+ }
+}
