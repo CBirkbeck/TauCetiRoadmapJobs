@@ -1,0 +1,17 @@
+{
+ "review": {
+  "status": "accepted",
+  "reviewer": "independent-review-PRREVIEW-ClassicalAdicEtaleCohomology~8",
+  "head": "bcc3230433d54b29372162668e21070d61734f16",
+  "pr": 5304,
+  "folder": "ClassicalAdicEtaleCohomology",
+  "date": "2026-12-10",
+  "findings": 0,
+  "blocking": 0,
+  "corrections": 3,
+  "format_notes": 2,
+  "notes": "review of the change against main: 54 changed lines since 88b1f7a. Checked the three added sections (1.10 cohomology pullback along geometric morphisms, 5.12 adapted plurinodal alterations, 10.6 relative duality over annuli) and the four added list lines (Layer 1 and Layer 5 Dependencies, Downstream consumers, From Tau Ceti). Sample target 10.6 and the 5.12 locators were read in Ito arXiv:2008.07794 (v1, v2 and published); Huber (1996) Corollary 7.5.5 was not readable (uncertified). 1.10 was checked against Tau Ceti Sheaf.H.pullback at the pin, with a Lean probe of 1.10(d). Every Check was recomputed. Supplier citations (EnhancedDerivedSheaves 0.3, SchemeAndStackFoundations 4.16 and 4.18) and the consumers (AnalyticToricGeometryPartII 4.2, DeligneWeightsAndPurityPartII 3.4) were resolved. Automatic checks all passed; depcheck 0 problems; Suggested.lean (unchanged) elaborates with four sorry warnings. The previous review's finding is repaired on main. Three small corrections (one in untouched text), two format notes and one question, none blocking.",
+  "text": "7860b0943b30d6ee",
+  "supplier_gaps": "add"
+ }
+}
