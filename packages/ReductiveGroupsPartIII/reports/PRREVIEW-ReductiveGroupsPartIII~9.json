@@ -1,0 +1,28 @@
+{
+ "review": {
+  "status": "accepted",
+  "reviewer": "independent-review-PRREVIEW-ReductiveGroupsPartIII~9",
+  "head": "0eb9d1bf2270bd329319f17c7164263b58613753",
+  "pr": 4856,
+  "folder": "ReductiveGroupsPartIII",
+  "date": "2026-12-10",
+  "findings": 0,
+  "blocking": 0,
+  "corrections": 5,
+  "format_notes": 4,
+  "notes": "review of the change against main: 294 changed lines since cc01c42. Checked: the seven new units (2.6-2.9, 3.9, 5.10, 5.11) on degenerate instances with computed values; 14 source locators read in KZ25, KPZ, KP, K17 and KMPS22 (the seeded target 2.9 among them; the other sampled targets lie in untouched text); 45 Tau Ceti names of the In Tau Ceti lines and the 3.9 contract found at the pin; 23 supplier citations resolved at this head; README at the merge base kept item by item; dependency check 0 problems; Suggested.lean elaborates with five sorry warnings only; automatic checks all passed. The previous review's two small corrections are repaired, its two format notes carried. Noot09 and Borel-Tits not read: one question to the author on 5.11.",
+  "text": "c016836f1499fdef",
+  "supplier_gaps": "add",
+  "carried": {
+   "from": "0eb9d1bf2270bd329319f17c7164263b58613753",
+   "head": "bdea842d457add2c79b9c732fa0b3f7064237b70",
+   "findings": 5,
+   "lines": 119,
+   "folders": [
+    "ReductiveGroupsPartIII"
+   ],
+   "corrections": true,
+   "onto": "ccdc014beeda578d3afbe44032211f7067d5db6e"
+  }
+ }
+}
