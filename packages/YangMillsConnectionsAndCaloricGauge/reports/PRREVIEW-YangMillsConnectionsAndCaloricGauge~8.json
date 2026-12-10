@@ -1,0 +1,27 @@
+{
+ "review": {
+  "status": "accepted",
+  "reviewer": "independent-review-PRREVIEW-YangMillsConnectionsAndCaloricGauge~8",
+  "head": "5c0b8084eea8ea66bea6cd15b479a07d7e8b2677",
+  "pr": 5317,
+  "folder": "YangMillsConnectionsAndCaloricGauge",
+  "date": "2026-12-10",
+  "findings": 0,
+  "blocking": 0,
+  "corrections": 4,
+  "format_notes": 2,
+  "notes": "review of the change against main: 24 changed lines since 32c9f79. Checked: the four changed passages (Needs of 7.7, Layer 7 Dependencies, Scope bullet, LieGroups contract entry) and LieGroups 6.10 as cited, against OhTataru-TopClass Lemma 6.4 and Theorem 1.32; computed on SU(2), SU(3), SO(3), SO(4), U(2), SO(5) and a non-simple sum; no seeded-sample target falls in changed text (7.6 recomputed as used by 7.7). Automatic checks re-run: all clean except the outside-folder check, set aside (the flagged folders are the pull request's own); depcheck 0 problems; Suggested.lean elaborates with only the two sorry warnings. Same head as the previous review: no finding; 2 small corrections on changed lines, 2 small corrections and 1 format note on untouched text (5 inherited PDE gaps among them), 1 note on the shared LieGroups 5.5 id.",
+  "text": "69488c50cd567078",
+  "supplier_gaps": "add",
+  "carried": {
+   "from": "5c0b8084eea8ea66bea6cd15b479a07d7e8b2677",
+   "head": "56ea2166e4f7155b571c9c21936317df5072b810",
+   "findings": 2,
+   "lines": 9,
+   "folders": [
+    "YangMillsConnectionsAndCaloricGauge"
+   ],
+   "corrections": true
+  }
+ }
+}
