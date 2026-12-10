@@ -1,0 +1,34 @@
+{
+ "review": {
+  "status": "accepted",
+  "reviewer": "independent-review-PRREVIEW-GanGrossPrasadUnitaryGroups~16",
+  "head": "1b8ac42bf867b15ca0dd78a59ac9346c80548a9b",
+  "pr": 4856,
+  "folder": "GanGrossPrasadUnitaryGroups",
+  "date": "2026-12-10",
+  "findings": 0,
+  "blocking": 0,
+  "corrections": 2,
+  "format_notes": 1,
+  "notes": "incremental re-review of 0 changed lines since dcd4f41. Checked: the pull request's title and description against this head (counts 58+2=60 and 55 units in 12 suppliers; the two new units; the four gap declarations closed and the one kept with its sentence on AL.3.3.11; the new supplier SmoothRepresentationsOfLocalGroupsPartII §3.7; the consumer's citations of §§2.7a and 3.11a), all accurate; the description is quoted to a cut and the rest was not read. Previous report had no finding; its C01 and N01 are unrepaired and written again, plus one remark on the 30 inherited gaps. Automatic checks all passed; lake env lean on Suggested.lean exit 0 with no diagnostic; dependency check 0 problems. Seeded sample falls in no changed passage.",
+  "text": "fdd328a75332a00b",
+  "supplier_gaps": "add",
+  "carried": {
+   "from": "1b8ac42bf867b15ca0dd78a59ac9346c80548a9b",
+   "head": "390cc447880f44573e37c47fadc16de099ba25e4",
+   "findings": 2,
+   "lines": 60,
+   "folders": [
+    "AutomorphicLFunctionsAndLocalFactors",
+    "AutomorphicSpectralTheory",
+    "GanGrossPrasadUnitaryGroups"
+   ],
+   "corrections": true,
+   "outside": true
+  },
+  "rewrote": {
+   "from": "2325a56b12e8371d",
+   "to": "fdd328a75332a00b"
+  }
+ }
+}
