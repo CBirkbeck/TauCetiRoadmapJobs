@@ -1,0 +1,26 @@
+{
+ "review": {
+  "status": "accepted",
+  "reviewer": "independent-review-PRREVIEW-NoncommutativeAndEquivariantIwasawa~18",
+  "head": "83ee72fe52008b80b8d93dd6ea118542a415a720",
+  "pr": 5277,
+  "folder": "NoncommutativeAndEquivariantIwasawa",
+  "date": "2026-12-10",
+  "findings": 0,
+  "blocking": 0,
+  "corrections": 0,
+  "format_notes": 1,
+  "notes": "incremental re-review of 124 changed lines since 5eb64da. Checked: the four previous findings (R01, R02, R04 settled by dropping §§F.7, F.8, F.10; R03 by the widened §0.19, read against Ardakov–Wadsley §§2.5, 2.6, 6.8, 10.12, 10.13 and the proof of Theorem A), the new proof of §0.17 against Venjakob 2002 Remark 3.4, Definition 3.19, Theorem 3.21 (sampled target), the renaming in §1.15, the cut §F.9 and its citations of IntegralIwasawaTheory §§6.3, 9.3, the consumer and Tau Ceti list lines, two Tau Ceti declarations at the pin, the pull request text. Automatic checks all passed; depcheck 0 problems; Suggested.lean elaborates with sorry warnings only. D01–D03 resolved in this folder, D04 stands.",
+  "deferred": [
+   {
+    "id": "D04",
+    "severity": "",
+    "title": "C02: CompletedCohomologyPartII §F.5 has to define the rank of a finitely generated `Λ_U`-module as the skew rank `rk_R` of §1.15 for `R=O[[U]]`, and keep only its own criterion and index formula.",
+    "where": "CompletedCohomologyPartII §F.5 takes the skew rank from NoncommutativeAndEquivariantIwasawa §1.15",
+    "raised": "PRREVIEW-NoncommutativeAndEquivariantIwasawa~17"
+   }
+  ],
+  "text": "ee63cbce22e7d374",
+  "supplier_gaps": "add"
+ }
+}
