@@ -1,0 +1,25 @@
+{
+ "review": {
+  "status": "needs_changes",
+  "reviewer": "independent-review-PRREVIEW-ResolutionOfSingularitiesCharacteristicZero~4",
+  "head": "30f8cdc62937d2279a01c5f6e74eccb9926c73c9",
+  "pr": 4741,
+  "folder": "ResolutionOfSingularitiesCharacteristicZero",
+  "date": "2026-12-10",
+  "findings": 1,
+  "blocking": 1,
+  "corrections": 3,
+  "format_notes": 3,
+  "notes": "review of the change against main: 17 changed lines since 8767275. Checked the new section 7.15 (statement, proof route, four Checks) and the downstream-consumer sentence against Temkin 2008 (arXiv v2) at Theorem 1.1(iii), Definitions 2.2.1-2.2.10, Lemmas 2.2.2, 2.3.7 and 4.2.4, against section 7.7, SchemeAndStackFoundations 0.21/4.13/4.17 and StableReduction Layer 4 on main, and against LocalUniformization 6.2 at this head; none of the 15 seeded targets falls in changed text. Automatic checks all passed; dependency check 0 problems; Suggested.lean elaborates with three sorry warnings only. One P2 finding: the centre clause of 7.15 rests on Temkin's blowup-form desingularization and Lemma 4.2.4, which no target or supplier section states.",
+  "text": "a56e9c49eb487f35",
+  "deferred": [
+   {
+    "id": "D01",
+    "severity": "",
+    "title": "N01: renumbering §7.15 to §7.9 has to change, in the same commit, LocalUniformization's citations at `TauCetiRoadmap/LocalUniformization/README.md` lines 1069, 1076, 1160, 1328 and 1482, which this jo",
+    "where": "LocalUniformization README cites \"§7.15\" in five places in this pull request",
+    "raised": "PRREVIEW-ResolutionOfSingularitiesCharacteristicZero~4"
+   }
+  ]
+ }
+}
