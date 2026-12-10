@@ -5586,36 +5586,6 @@
   ],
   "gaps": [
     {
-      "slug": "siegel-adelic-lift",
-      "supplier": "AutomorphicFormsOnReductiveGroups",
-      "section": "7.2a",
-      "needs": "The Sp_2g analogue of the GL_2 adelic-lift predicate at level one: square-integrable vector-valued Siegel modular forms of weight k for Sp_2g(Z) correspond to (g,K)-homomorphisms from rho_k into the square-integrable automorphic forms of Sp_2g fixed by Sp_2g(Zhat), compatibly with Hecke operators, with cusp forms going to cuspidal automorphic forms."
-    },
-    {
-      "slug": "gross-volume-rationality",
-      "supplier": "AutomorphicSpectralTheory",
-      "section": "6.17",
-      "needs": "For the centralizer H of a finite-order semisimple element of a split classical group over Q, with Euler-Poincare measure at infinity and measures giving the integral maximal compact subgroups volume one at finite places, the rationality of the volume of H(Q)\\H(A) through Gross's motive of H and the values of its Artin L-functions at non-positive critical integers."
-    },
-    {
-      "slug": "scalar-lowest-weight-packet-character",
-      "supplier": "ModularityAndLanglandsExtensions",
-      "section": "3.22",
-      "needs": "For psi and the scalar module pi_g(k) of Sp_2g(R) as in ModularityAndLanglandsExtensions 3.22, in both of its branches and for each of the two classes of Whittaker datum, the value of the packet character of pi_g(k) on every element of the component group of psi (Moeglin-Renard 2018, Proposition 18.3 and Remarque 18.4, p. 46)."
-    },
-    {
-      "slug": "boecherer-theta-image",
-      "supplier": "MetaplecticAutomorphicForms",
-      "section": "6.14",
-      "needs": "Boecherer's criterion (Boecherer 1989, Theorem 5): a Siegel cusp eigenform F of weight k = n/2 + nu for Sp_2g(Z) lies in the image of the theta map with pluriharmonic coefficients of determinant weight nu from even unimodular lattices of rank n exactly when gamma_g^k(s) C_g(n/2 + s, nu) L(n/2 - g + 2s, F, St) / omega_g(n/2 + 2s) has a finite nonzero value at s = 0."
-    },
-    {
-      "slug": "conway-group-average-charpoly",
-      "supplier": "CFSGBasicProperties",
-      "section": "P2-L",
-      "needs": "The average characteristic polynomial of Conway's group O(Leech) on Leech tensor Q, (1/|O(Leech)|) sum over gamma in O(Leech) of det(t - gamma) = t^24 + t^16 + t^12 + t^8 + 1, from the conjugacy classes of O(Leech) and the character of its 24-dimensional representation."
-    },
-    {
       "slug": "sp2g-lowest-weight-modules",
       "supplier": "AutomorphicFormsOnReductiveGroups",
       "section": "6.8",
