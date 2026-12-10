@@ -1253,20 +1253,7 @@
       ]
     }
   ],
-  "gaps": [
-    {
-      "slug": "eisenstein-local-dictionary",
-      "supplier": "EllipticCurves",
-      "section": "Layers 2, 4 and 5",
-      "needs": "For a fixed rational cyclic odd-prime isogeny at good reduction, identify its actual kernel and quotient characters, deduce ordinarity and local p-torsion vanishing under the two-character exclusion, and at p=3 prove the good unramified versus bad ramified twist dictionary with its connected/étale kernel alternatives."
-    },
-    {
-      "slug": "cgls-ordinary-control",
-      "supplier": "SelmerIwasawaCohomology",
-      "section": "§§3.9–3.11",
-      "needs": "For the CGLS self-dual ordinary anticyclotomic Selmer groups with both residual local characters nontrivial, prove that compact specialization S[1/p]→H¹_f(K,V_pE) has kernel (γ−1)S[1/p], retaining the local-image, H² and Tor cokernel terms."
-    }
-  ],
+  "gaps": [],
   "sourceIssues": [
     {
       "id": "RankZeroOneBSDPartII/E1",
