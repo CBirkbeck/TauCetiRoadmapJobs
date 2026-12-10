@@ -1,0 +1,29 @@
+{
+ "review": {
+  "status": "accepted",
+  "reviewer": "independent-review-PRREVIEW-AnticyclotomicLocalUnits~10",
+  "head": "34f1e051cf1d4dcc407a070147fcc1b3b8f5ace5",
+  "pr": 4811,
+  "folder": "AnticyclotomicLocalUnits",
+  "date": "2026-12-10",
+  "findings": 0,
+  "blocking": 0,
+  "corrections": 1,
+  "format_notes": 3,
+  "notes": "incremental re-review of 0 changed lines since 953bb29; this round read the pull request's title and whole description against the folder's 24-line change against main: no sentence contradicted, one omission (the conflict of this README with the open pull request #5059 in the Layer 5 Dependencies paragraph is not named; small correction). Six supplier citations of the changed passages resolved again at this head or on main (EllipticCurves Layer 3 and Layer 5 units, AbelianVarietiesOverFiniteFields 4.6, ModularCurvesPartII 12.1, ImaginaryQuadraticClassNumber 2.3), with values recomputed at p=5, 7, 47 and |d|=424. Seeded source sample falls outside the change (no changed passage). Automatic checks of the folder pass; a local rerun's outside-folder lines are the pull request's own other folders (set aside). Dependency check: 0 problems. Suggested.lean elaborates, sorry the only warning. Two format notes carried over, one on the seven gaps inherited from main.",
+  "text": "8299ec86fcb4fd49",
+  "supplier_gaps": "add",
+  "carried": {
+   "from": "34f1e051cf1d4dcc407a070147fcc1b3b8f5ace5",
+   "head": "34f1e051cf1d4dcc407a070147fcc1b3b8f5ace5",
+   "findings": 1,
+   "lines": 0,
+   "folders": [],
+   "corrections": true
+  },
+  "rewrote": {
+   "from": "8299ec86fcb4fd49",
+   "to": "8299ec86fcb4fd49"
+  }
+ }
+}
