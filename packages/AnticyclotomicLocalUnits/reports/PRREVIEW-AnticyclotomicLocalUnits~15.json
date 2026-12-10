@@ -1,0 +1,17 @@
+{
+ "review": {
+  "status": "accepted",
+  "reviewer": "independent-review-PRREVIEW-AnticyclotomicLocalUnits~15",
+  "head": "dbe097a24c5c3c52bc012e687f83af4862f3203a",
+  "pr": 5277,
+  "folder": "AnticyclotomicLocalUnits",
+  "date": "2026-12-10",
+  "findings": 0,
+  "blocking": 0,
+  "corrections": 3,
+  "format_notes": 1,
+  "notes": "review of the change against main: 17 changed lines since 9c39f15. Checked the added §4.6 (statement, route, both Checks, placement and numbering, sources BKO21 (3.4)-(3.6) pp.952-953 and p.949, Kato93 uncertified) and the appended Downstream consumers sentence; recomputed the level-n and character formulas, the twisting threshold and both Checks at p=5; resolved PadicHodgeRegulators §1.4, ClassFieldTheory Layer 7 and InertAnticyclotomicCMMainConjecture §2.2; duplication search on main and this pull request; seeded sample outside the change except §4.2 (verified); automatic checks all pass; depcheck 0 problems; Suggested.lean unchanged and elaborates (sorry only). Small corrections: §4.6 Needs line routes through §§4.2-4.3; untouched §0.2 supplier pointer; two inherited gaps (closed by #4811). One format note on untouched line-N locators.",
+  "text": "e694c8ee2b38f4a4",
+  "supplier_gaps": "add"
+ }
+}
