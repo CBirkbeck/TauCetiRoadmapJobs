@@ -1,0 +1,17 @@
+{
+ "review": {
+  "status": "accepted",
+  "reviewer": "independent-review-PRREVIEW-AbelianSchemesAndArithmeticModuli~25",
+  "head": "1d1496282e5a2b5981dcb485bbb72d8843bfb2e2",
+  "pr": 5133,
+  "folder": "AbelianSchemesAndArithmeticModuli",
+  "date": "2026-12-10",
+  "findings": 0,
+  "blocking": 0,
+  "corrections": 2,
+  "format_notes": 2,
+  "notes": "incremental re-review of 78 changed lines since 0bd3bce; checked: the carrier swap of Suggested.lean to TauCeti.AlgebraicGeometry.AbelianScheme (field lists compared, #check of the eleven declarations over a base, elaboration with sorry the only warning, one-tactic probes), the 19 declarations of A0.1's In Tau Ceti line and isPullback_kernel_left at the pin, the title and description against the head (no sentence contradicted), the dependency check (0 problems), the automatic checks (all passed), the overlap with #4811 (same id A6.39, order stated). No seeded-sample target falls in a changed passage. Previous C01 and C02 repaired; N01 and N02 carried.",
+  "text": "60dc90961e6526fc",
+  "supplier_gaps": "add"
+ }
+}
