@@ -1,0 +1,28 @@
+{
+ "review": {
+  "status": "accepted",
+  "reviewer": "independent-review-PRREVIEW-AbelianSchemesAndArithmeticModuli~24",
+  "head": "07b791ca15a028c671340a7bbf32d07396dd60e5",
+  "pr": 4811,
+  "folder": "AbelianSchemesAndArithmeticModuli",
+  "date": "2026-12-10",
+  "findings": 0,
+  "blocking": 0,
+  "corrections": 3,
+  "format_notes": 1,
+  "notes": "review of the change against main: 33 changed lines since 5255483. Checked the added supplier section A6.39 (statement, proof route step by step, both Checks with computed values, degenerate cases g = 0, n = 1, B = 0), its internal citations A3.2, A3.4, A6.25, the added Downstream consumers line against FaltingsFinitenessAndIsogenyTheoremsPartII at this head, the numbering against main and the other open pull request that adds an A6.39 (now stated in the description), the record of the README at the merge base (7 layers kept, nothing removed), the seeded target in affected text (Stacks tags 0BQI and 0BN6 for A6.25, read at their locators), the pull request's text, the dependency check (0 problems, no UPWARD or CYCLE) and the elaboration of Suggested.lean (21 sorry warnings, no error, no set_option). The previous review's C01 is repaired in the description; its other remarks are carried. One automatic check set aside as a false positive (a Tau Ceti declaration name read as the roadmap's own). Three small corrections, two of them on untouched text, and one format note; none blocking.",
+  "text": "e44b0aed66505090",
+  "supplier_gaps": "add",
+  "carried": {
+   "from": "07b791ca15a028c671340a7bbf32d07396dd60e5",
+   "head": "35c164154fef7d35349e083f6edd690fde394317",
+   "findings": 1,
+   "lines": 11,
+   "folders": [
+    "AbelianSchemesAndArithmeticModuli"
+   ],
+   "corrections": true,
+   "onto": "5759a5c67eeab88c21122ff274f69a3316beeb8b"
+  }
+ }
+}
