@@ -1,0 +1,17 @@
+{
+ "review": {
+  "status": "accepted",
+  "reviewer": "independent-review-PRREVIEW-CertifiedModularFunctionComputation~13",
+  "head": "0a41a95482cb7ce238529d083637f4405cb6022e",
+  "pr": 5005,
+  "folder": "CertifiedModularFunctionComputation",
+  "date": "2026-12-10",
+  "findings": 0,
+  "blocking": 0,
+  "corrections": 1,
+  "format_notes": 0,
+  "notes": "incremental re-review of 87 changed lines since 802f354. Checked: the previous R01, C01 and N01 are repaired (ComputationalNumberTheory §§3.1, 3.3a read on main and confirmed to state the integral lattice and pivot basis now cited; status phrases gone; §4.9 and the docstring say where the scalar part of §4.6 stands). Recomputed the changed §4.6 passages (unit-triangular monomial basis at weights 0-26, dimensions, the weight 2, 14, -10 transport cases); sampled targets 4.6 and 4.9 fall in the change. Dependency check 0 problems, no UPWARD or CYCLE; Suggested.lean elaborates with sorry as the only warning (docstring-only change). Automatic checks pass except two false-positive hits on the word 'catalogue'. One small correction: a description sentence saying Suggested.lean is unchanged.",
+  "text": "5791b40d3e51e948",
+  "supplier_gaps": "add"
+ }
+}
