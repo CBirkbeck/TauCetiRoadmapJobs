@@ -1,0 +1,26 @@
+{
+ "review": {
+  "status": "needs_changes",
+  "reviewer": "independent-review-PRREVIEW-PadicPeriodRings~40",
+  "head": "e8a2a568628966bbfcafd05e6899114592bad354",
+  "pr": 5289,
+  "folder": "PadicPeriodRings",
+  "date": "2026-12-10",
+  "findings": 1,
+  "blocking": 1,
+  "corrections": 4,
+  "format_notes": 0,
+  "notes": "review of the change against main: 51 changed lines since e63e000. Checked: the new units 5.7 and 7.5, every statement and proof step recomputed including p=2; the new Scope paragraph and Tau Ceti supplier row; 25 cited Tau Ceti declarations opened at f98bd9c; PerfectoidSpaces P1.6 and P1.16-P1.18, PadicHodgeTheory 0.5, VectorBundlesAndIsocrystals and the ProetaleCohomologyOfPAdicCurvesAndTowers contract resolved; seeded sample: Fontaine 1994 locators of 4.2 checked, other sampled targets outside the changed passages; source independence of the changed passages against Colmez 2002 section 9 and Fontaine 1994 5.3. Dependency check 0 problems; elaboration exit 0 with 14 sorry warnings; automatic checks: two form hits set aside as false positives. Finding: two owners of the Teichmuller logarithm series (5.7 and PadicHodgeTheory 0.5).",
+  "text": "82b4cc9ca71cd02c",
+  "supplier_gaps": "add",
+  "deferred": [
+   {
+    "id": "D01",
+    "severity": "P2",
+    "title": "After this change, the Teichmüller logarithm series on `1+m_{C^♭}` and its laws have two owners on `main`: §5.7 here and PadicHodgeTheory §0.5",
+    "where": "PadicHodgeTheory §0.5 cites PadicPeriodRings §5.7 for the series on `1+m`",
+    "raised": "PRREVIEW-PadicPeriodRings~40"
+   }
+  ]
+ }
+}
