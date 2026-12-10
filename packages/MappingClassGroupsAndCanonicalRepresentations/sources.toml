@@ -598,3 +598,38 @@ status = "certified"
 accessed = "2026-11-13"
 version_note = "arXiv v1"
 cited_for = ["5.4"]
+
+[[source]]
+id = "And92"
+authors = "Yves André"
+title = "Mumford–Tate groups of mixed Hodge structures and the theorem of the fixed part"
+year = 1992
+locator_scheme = "theorem"
+locator = "§5, Theorem 1, p. 10; Corollary 1, p. 11"
+url = "https://www.numdam.org/item/CM_1992__82_1_1_0.pdf"
+fetched_from = "https://www.numdam.org/item/CM_1992__82_1_1_0.pdf"
+fetched_at = "2026-12-10T12:07:44Z"
+sha256 = "074b1c8edfaef320e24b617bf4dda594e80ac5f555f28dc8cee9fcb371d2d14e"
+licence_class = "open-repository"
+status = "certified"
+accessed = "2026-12-10"
+version_note = "Compositio Math. 82 (1992), 1–24, Numdam scan; page numbers are the printed ones"
+cited_for = ["5.12"]
+
+[[source]]
+id = "LS"
+authors = "Brian Lawrence, Will Sawin"
+title = "The Shafarevich conjecture for hypersurfaces in abelian varieties"
+year = 2020
+arxiv = "2004.09046v5"
+locator_scheme = "page"
+locator = "proof of Lemma 6.2, p. 64"
+url = "https://arxiv.org/abs/2004.09046v5"
+fetched_from = "https://arxiv.org/pdf/2004.09046v5"
+fetched_at = "2026-12-10T12:08:09Z"
+sha256 = "5e5f829e2841637de38852bde0d5f0a0b80183e6f9d23b60250cc2be1ee21d97"
+licence_class = "open-repository"
+status = "certified"
+accessed = "2026-12-10"
+version_note = "arXiv v5"
+cited_for = ["5.12"]
