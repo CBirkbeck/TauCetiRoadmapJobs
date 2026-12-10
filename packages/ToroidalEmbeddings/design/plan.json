@@ -980,7 +980,6 @@
       "roadmap:ConeComplexesAndSubdivisions §2.2",
       "roadmap:ConeComplexesAndSubdivisions §3.3",
       "roadmap:CrystallineCohomology CR.5:log-algebra.3",
-      "gap:log-etale-cancellation",
       "mathlib:AlgebraicGeometry.IsProper.eq_valuativeCriterion",
       "mathlib:AlgebraicGeometry.IsSeparated.valuativeCriterion",
       "mathlib:AlgebraicGeometry.IsFinite.of_isProper_of_locallyQuasiFinite",
@@ -1215,7 +1214,6 @@
       "roadmap:AdicCoefficientsAndComparisonsPartII §4.1",
       "roadmap:AdicCoefficientsAndComparisonsPartII §4.2",
       "roadmap:CrystallineCohomology CR.5:log-algebra.4",
-      "gap:log-regular-tor-independence",
       "tauceti:AlgebraicGeometry.Scheme.IdealSheafData.blowup"
      ],
      "api": [
@@ -1857,8 +1855,6 @@
       "target:2.2",
       "target:3.1",
       "target:3.3",
-      "gap:kato-completed-local-structure",
-      "gap:log-regular-generization",
       "roadmap:AlgebraicModuliForArithmeticGeometry §6.1",
       "roadmap:AdicCoefficientsAndComparisonsPartII §4.1"
      ],
@@ -1904,7 +1900,6 @@
       "target:1.1",
       "target:2.2",
       "target:2.3",
-      "gap:kato-completed-local-structure",
       "roadmap:CrystallineCohomology CR.5:log-algebra.3",
       "roadmap:CrystallineCohomology CR.5:log-algebra.4",
       "roadmap:AdicCoefficientsAndComparisonsPartII §4.1"
@@ -2110,51 +2105,5 @@
    "what": "Its proposed Part II (skeleta of toroidal embeddings) starts from Layers 2–5."
   }
  ],
- "gaps": [
-  {
-   "slug": "kato-completed-local-structure",
-   "title": "Kato's completed local form of log regular schemes",
-   "neededBy": [
-    "9.1",
-    "9.2"
-   ],
-   "detail": "For a log regular fs log scheme (X, M), X locally Noetherian, a geometric point x̄ with P = M̄_x̄ and residue field k, and a chart P → M_x̄ lifting the identity of M̄_x̄, the completion of the strict localization is k[[P]][[t₁…t_n]] when it contains a field and C(k)[[P]][[t₁…t_n]]/(θ), θ ≡ p mod (P∖0, t), in mixed characteristic (0, p) (Kato (3.2); Illusie VI §1.6; AT17 Lemma 2.3.9).",
-   "needs": "CR.5:log-algebra.4 defines log regularity but does not state Kato's form of the completed strict local ring of a log regular scheme.",
-   "supplier": "CrystallineCohomology",
-   "section": "CR.5:log-algebra.4"
-  },
-  {
-   "slug": "log-regular-generization",
-   "title": "Generization of log regularity",
-   "neededBy": [
-    "9.1"
-   ],
-   "detail": "For an fs log scheme on a local Noetherian scheme with a chart at the closed point, log regularity at the closed point implies log regularity at every point (Kato (7.1); AT17 Theorem 2.3.11).",
-   "needs": "CR.5:log-algebra.4 does not state that log regularity at the closed point of a local scheme with a chart holds at every point.",
-   "supplier": "CrystallineCohomology",
-   "section": "CR.5:log-algebra.4"
-  },
-  {
-   "slug": "log-regular-tor-independence",
-   "title": "Tor-independence of log regular charts",
-   "neededBy": [
-    "5.3"
-   ],
-   "detail": "For a log regular fs log scheme with a chart P → M on an affine open Spec A and every ideal I of P, Tor_i^{ℤ[P]}(A, ℤ[P]/I) = 0 for i ≥ 1 (Kato (6.1); Nizioł proof of Prop. 4.3; ILO VIII proof of Lemma 3.4.3 and §3.4.5).",
-   "needs": "CR.5:log-algebra.4 does not state the Tor-vanishing of a log regular scheme over the monoid algebra of a chart.",
-   "supplier": "CrystallineCohomology",
-   "section": "CR.5:log-algebra.4"
-  },
-  {
-   "slug": "log-etale-cancellation",
-   "title": "Cancellation for log étale morphisms",
-   "neededBy": [
-    "4.4"
-   ],
-   "detail": "For g : X → Y, h : Y → S of fine log schemes locally of finite presentation with h and h∘g log étale, g is log étale. Formal from the unique-lifting definition of CR.5:log-algebra.3.",
-   "needs": "CR.5:log-algebra.3 states composition of log smooth morphisms and the strict smooth case but not cancellation for log étale morphisms.",
-   "supplier": "CrystallineCohomology",
-   "section": "CR.5:log-algebra.3"
-  }
- ]
+ "gaps": []
 }

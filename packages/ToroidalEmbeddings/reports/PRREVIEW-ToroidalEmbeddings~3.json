@@ -1,0 +1,26 @@
+{
+ "review": {
+  "status": "accepted",
+  "reviewer": "independent-review-PRREVIEW-ToroidalEmbeddings~3",
+  "head": "cff639bb9f4ffd34236466de59a481d7fe278e8b",
+  "pr": 4801,
+  "folder": "ToroidalEmbeddings",
+  "date": "2026-12-10",
+  "findings": 0,
+  "blocking": 0,
+  "corrections": 2,
+  "format_notes": 0,
+  "notes": "incremental re-review of 75 changed lines since 1bc3ad5: the four former supplier gaps, now citations of CrystallineCohomology CR.5:log-algebra.7-10 (added by this pull request), compared hypothesis by hypothesis with those sections and with their uses in 4.4, 5.3, 9.1, 9.2; the previous small correction on 9.2 is repaired; 6 source locators of the changed passages read (Kato uncertified); the sampled target 4.4 checked where the diff touches it; automatic checks pass, dependency check 0 problems, Suggested.lean (unchanged) elaborates with two sorry warnings only; pull-request text checked against the head (2 small corrections: scope sentence, description omits the CrystallineCohomology revision).",
+  "text": "d73bf67df90a021f",
+  "carried": {
+   "from": "cff639bb9f4ffd34236466de59a481d7fe278e8b",
+   "head": "bd5c94692558d13349becaa6610147422512af71",
+   "findings": 2,
+   "lines": 6,
+   "folders": [
+    "ToroidalEmbeddings"
+   ],
+   "corrections": true
+  }
+ }
+}
