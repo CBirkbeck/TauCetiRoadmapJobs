@@ -1,0 +1,27 @@
+{
+ "review": {
+  "status": "accepted",
+  "reviewer": "independent-review-PRREVIEW-LocalUniformization~3",
+  "head": "30f8cdc62937d2279a01c5f6e74eccb9926c73c9",
+  "pr": 4741,
+  "folder": "LocalUniformization",
+  "date": "2026-12-10",
+  "findings": 0,
+  "blocking": 0,
+  "corrections": 3,
+  "format_notes": 1,
+  "notes": "incremental re-review of 25 changed lines since cc422b5. Checked: the changed passages of section 6.2, the Layer 6 dependencies, the scope section and the supplier contract against ResolutionOfSingularitiesCharacteristicZero section 7.15 as this pull request adds it; the seeded sample where it falls in them (6.2: T24 Remark 2.1.11, T08 Theorem 1.1 (iii), Definitions 2.2.6 and 2.2.10, Lemmas 2.3.7 and 4.2.4, stacks 080B); five adversarial rows with computed values; the pull request's text against the head; the automatic checks (all passed), the dependency check (0 problems) and the elaboration of Suggested.lean (11 sorry warnings, no error). The previous review had no finding. Acceptance presupposes the review of the supplier's new section 7.15 in the same pull request.",
+  "text": "a56e9c49eb487f35",
+  "carried": {
+   "from": "30f8cdc62937d2279a01c5f6e74eccb9926c73c9",
+   "head": "800bf264d754a7e696c51ed518cfbb7ea40ce85d",
+   "findings": 3,
+   "lines": 19,
+   "folders": [
+    "LocalUniformization"
+   ],
+   "corrections": true,
+   "onto": "93caced9f15a926765d3da8d0a98e962b2dbf6a9"
+  }
+ }
+}
