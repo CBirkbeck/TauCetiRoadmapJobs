@@ -1,0 +1,26 @@
+{
+ "review": {
+  "status": "accepted",
+  "reviewer": "independent-review-PRREVIEW-QuasicoherentSheavesOnPrestacks~5",
+  "head": "ca60629d3efbf0cbfad06d3be4a842b663d9d316",
+  "pr": 2450,
+  "folder": "QuasicoherentSheavesOnPrestacks",
+  "date": "2026-12-10",
+  "findings": 0,
+  "blocking": 0,
+  "corrections": 2,
+  "format_notes": 0,
+  "notes": "incremental re-review of 113 changed lines since 6487559: R01 (HypercompletenessAndCoherence section numbers) repaired and each renumbered section read at that roadmap's head; previous C01-C03 repaired; every library declaration the diff names opened at the pins; the sampled sections 1.3, 3.1, 3.3, 3.4 read where changed; SchemeAndStackFoundations 1.26-1.27 and ReductiveGroups 3A.8 re-read at this head against 8.4; automatic checks all passed, dependency check 0 problems, Suggested.lean elaborates with sorry as the only warning; two small corrections (description and the label of 3A.8 describe the suppliers' earlier state).",
+  "text": "5f9ac462ce1d1907",
+  "carried": {
+   "from": "ca60629d3efbf0cbfad06d3be4a842b663d9d316",
+   "head": "7766da917c0e1a3a9d4ec0dbb9adc01edbdb4e21",
+   "findings": 2,
+   "lines": 4,
+   "folders": [
+    "QuasicoherentSheavesOnPrestacks"
+   ],
+   "corrections": true
+  }
+ }
+}
