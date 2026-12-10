@@ -213,6 +213,10 @@ enabled = true
 # The library's collecting issues carry this label (on GitHub: TauCetiProject/TauCeti#51017). A worker whose
 # round opened no pull request comments its report there; such a job says it is unreviewed.
 collecting_label = "roadmap-reports"
+# Temporarily 10 (the default is 3): workers have written reports since 2026-12-04 and twelve reached the
+# library's main between 2026-12-06 and 2026-12-09, before this harvest was on. Set it back to 3 (or delete
+# this line) once those are filed.
+lookback_days = 10
 
 [agents]
 # Default agent for every lane: "codex" or "claude". Operators override per run with --agent.
