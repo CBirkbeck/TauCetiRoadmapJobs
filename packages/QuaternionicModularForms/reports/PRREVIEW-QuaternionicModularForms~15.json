@@ -1,0 +1,28 @@
+{
+ "review": {
+  "status": "accepted",
+  "reviewer": "independent-review-PRREVIEW-QuaternionicModularForms~15",
+  "head": "15d8cfdfc4002a4fa4d91f02e9b85b62dcea84c2",
+  "pr": 5144,
+  "folder": "QuaternionicModularForms",
+  "date": "2026-12-10",
+  "findings": 0,
+  "blocking": 0,
+  "corrections": 3,
+  "format_notes": 1,
+  "notes": "review of the change against main: 434 changed lines since 280fad0. Checked: the new sections 2.8, 2.9 and 3.5 (every formula, proof step and Check recomputed; 32-row adversarial table), the three amended sentences, the new supplier-contract and Dependencies entries; 11 cross-roadmap citations resolved on main with what each states; the Mathlib and Tau Ceti declarations named in the new text found at the pins, key statements read. Sample: sections 2.8 and 2.9 carry no source locator; buzzard-eigen read for the untouched 1.3 and 3.3 (the weight dictionary is in section 9, not 8: small correction on untouched text) and williams for 2.6. Automatic checks: substance checks clean, 8 TeX-syntax hits set aside (inside fenced code blocks); Suggested.lean elaborates with no output and declares nothing; dependency check 0 problems; no change outside the pull request's six folders. The folder is unchanged since the previously reviewed head; the previous review's two small corrections stand (C01, C02), its format note on numbering is withdrawn.",
+  "text": "1de60ec509d89d88",
+  "supplier_gaps": "add",
+  "carried": {
+   "from": "15d8cfdfc4002a4fa4d91f02e9b85b62dcea84c2",
+   "head": "ca717dcbb8ad727f2c236d198e72a23db1dd68c9",
+   "findings": 2,
+   "lines": 31,
+   "folders": [
+    "QuaternionicModularForms"
+   ],
+   "corrections": true,
+   "onto": "8fac42736a45e35b7ed5f8ba3ad594b496939988"
+  }
+ }
+}
