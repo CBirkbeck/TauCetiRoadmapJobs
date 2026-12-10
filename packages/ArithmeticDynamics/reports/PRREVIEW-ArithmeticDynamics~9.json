@@ -1,0 +1,31 @@
+{
+ "review": {
+  "status": "accepted",
+  "reviewer": "independent-review-PRREVIEW-ArithmeticDynamics~9",
+  "head": "34f1e051cf1d4dcc407a070147fcc1b3b8f5ace5",
+  "pr": 4811,
+  "folder": "ArithmeticDynamics",
+  "date": "2026-12-10",
+  "findings": 0,
+  "blocking": 0,
+  "corrections": 2,
+  "format_notes": 0,
+  "notes": "incremental re-review of 4 changed lines since fd47e42: the two changed Needs lines of §2.80 and §2.86 (PDE Layer 3, §§3.2–3.4) resolved against PDE on main and against this README's PDE contract; previous small correction repaired; title and description read against the head, none contradicted; automatic checks all pass; depcheck 0 problems; Suggested.lean elaborates with sorry warnings only; seeded sample not touched by the change. Two small corrections on untouched text (PDE contract wording; two gaps inherited from main).",
+  "text": "50a6fdf2bf41e29a",
+  "supplier_gaps": "add",
+  "carried": {
+   "from": "34f1e051cf1d4dcc407a070147fcc1b3b8f5ace5",
+   "head": "a6f7a80a506c40b9adfa1206416fd1f49a58f6d4",
+   "findings": 2,
+   "lines": 24,
+   "folders": [
+    "ArithmeticDynamics"
+   ],
+   "corrections": true
+  },
+  "rewrote": {
+   "from": "8299ec86fcb4fd49",
+   "to": "50a6fdf2bf41e29a"
+  }
+ }
+}
