@@ -1,0 +1,17 @@
+{
+ "review": {
+  "status": "accepted",
+  "reviewer": "independent-review-PRREVIEW-PadicLocalLanglandsForGL2Qp~11",
+  "head": "e8a2a568628966bbfcafd05e6899114592bad354",
+  "pr": 5289,
+  "folder": "PadicLocalLanglandsForGL2Qp",
+  "date": "2026-12-10",
+  "findings": 0,
+  "blocking": 0,
+  "corrections": 3,
+  "format_notes": 0,
+  "notes": "review of the change against main: 41 changed lines since e63e000. Checked the two new Layer 6 sections (6.12, 6.13) and the added consumer sentence. Read all 13 locators of 6.12 at their printed pages in PASKUNAS16 (arXiv v2) and PASKUNAS15 (arXiv v3). Checked the derivation of 6.13 step by step against 2.1-2.3, 5.1, 5.3 and 6.7. Computed all nine new Checks. Resolved both consumers: AutomorphicCongruences cites 6.12; ModpRepresentationsOfGL2OverLocalFields 1.4 does not yet cite 6.13 (small correction). Seeded sample: only 6.13 lies in changed text. Worker's automatic checks all passed; dependency check 0 problems; Suggested.lean unchanged and elaborates with two sorry warnings. The previous review's small correction on 0.2 is not made and is carried as an untouched-text remark.",
+  "text": "82b4cc9ca71cd02c",
+  "supplier_gaps": "add"
+ }
+}
