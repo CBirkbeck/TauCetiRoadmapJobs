@@ -1,0 +1,16 @@
+{
+ "review": {
+  "status": "accepted",
+  "reviewer": "independent-review-PRREVIEW-AnabelianGeometryAndNonabelianChabauty~30",
+  "head": "30ce5e680451512f71cac05fa396c75183ba5f18",
+  "pr": 4811,
+  "folder": "AnabelianGeometryAndNonabelianChabauty",
+  "date": "2026-12-10",
+  "findings": 0,
+  "blocking": 0,
+  "corrections": 0,
+  "format_notes": 4,
+  "notes": "incremental re-review of 0 changed lines since a1addea. Checked the pull request's title and description against the head for this folder (the row for §2.14, the placement and numbering claims, the new dependency on CohomologyOfGroupSchemesAndCurrentAlgebras §§1.3 and 3.3, no Lean change): all hold; the description as supplied is cut inside its bullet on new dependencies and the rest was not read. Folder diff against the merge base b1afaa5 is 30 insertions, no deletion; no layer or item removed. Cited supplier sections resolved on main; consumer EllAdicHomotopyTypesAndWeights cites §2.14. Adversarial row for §2.14(b) computed on G_m, an elliptic curve, P^2 and A^1 in characteristic p. No seeded sample target lies in a changed passage. Automatic checks all passed; dependency check 0 problems; Suggested.lean elaborates with sorry as the only warning. Four format notes carried from the previous review, none blocking.",
+  "text": "dc7a82df2520c620"
+ }
+}
