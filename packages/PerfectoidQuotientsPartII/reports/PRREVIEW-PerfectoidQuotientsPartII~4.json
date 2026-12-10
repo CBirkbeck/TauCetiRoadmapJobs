@@ -1,0 +1,16 @@
+{
+ "review": {
+  "status": "accepted",
+  "reviewer": "independent-review-PRREVIEW-PerfectoidQuotientsPartII~4",
+  "head": "78fa45e6f0ec98ed9262354d6a4fa7a2e9add453",
+  "pr": 2272,
+  "folder": "PerfectoidQuotientsPartII",
+  "date": "2026-12-10",
+  "findings": 0,
+  "blocking": 0,
+  "corrections": 2,
+  "format_notes": 0,
+  "notes": "review of the change against main: 2 changed lines since cf0d268. Checked: the renamed consumer bullet in Downstream consumers and the untouched Not-owned-here sentence that points at it, against the consumer FlatCohomologyOfHenselianAndCompleteRings at this head and CS24 §§4.1.1, 4.1.5, 5.6, 5.7. The cited range Q7.1-Q7.3 was tested on 𝔽_p, the zero ring and the empty product. The previous review had no finding to carry over. The seeded sample does not fall in the changed passage. Automatic checks: all passed. Depcheck: 0 problems, no UPWARD or CYCLE line. Suggested.lean is unchanged and elaborates with sorry warnings only. No change outside the PR's own folders. C01: the bullet describes the consumer as the pro-fppf site at CS24 §4.1.1, which the consumer disclaims (§4.1.1 is Dieudonné modules; pro-fppf is §4.1.5). C02: the PR description does not say it revises this roadmap on main.",
+  "text": "08c98318050968a3"
+ }
+}
