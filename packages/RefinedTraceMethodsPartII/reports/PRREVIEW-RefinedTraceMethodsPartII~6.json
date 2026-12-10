@@ -1,0 +1,17 @@
+{
+ "review": {
+  "status": "accepted",
+  "reviewer": "independent-review-PRREVIEW-RefinedTraceMethodsPartII~6",
+  "head": "cf484cdaf1e9023390b64d65f7db7a2bbfc1c21f",
+  "pr": 5313,
+  "folder": "RefinedTraceMethodsPartII",
+  "date": "2026-12-10",
+  "findings": 0,
+  "blocking": 0,
+  "corrections": 4,
+  "format_notes": 0,
+  "notes": "review of the change against main: 18 changed lines since 8671a3a. Checked: the gap for homotopy invariance over perfect F_p-algebras is replaced by citations of SchemeKTheoryOperations §5.17 in the overview, §4.3, §6.2, the Layer 4 and 6 Dependencies and the contract; §5.17 states what §§4.3 and 6.2 use and agrees with amm-perfectoid Proposition 5.1 (K nonconnective, R = A); the seeded targets in the change (§4.3, §6.2) were verified against amm-perfectoid, hn-cusp, riggenbach-cusp, speirs-axes and hesselholt-axes; adversarial rows with computed values for every changed statement and the three Lean headlines; supplier-citation table (5 rows, all found and sufficient); dependency check 0 problems; Suggested.lean unchanged, elaborates with three sorry warnings only; worker's automatic checks all passed (a command-line re-run's outside-folder report on the pull request's own consumer folders set aside); ownership search finds no second owner. Small corrections: scope import list omits §5.17; extraction-line locators in the two rewritten sentences; inherited gap bigwitt-ptypical-decomposition (repair: QWittVectors §1.9); untouched line locators elsewhere.",
+  "text": "bca1dbecd0c22fba",
+  "supplier_gaps": "add"
+ }
+}
