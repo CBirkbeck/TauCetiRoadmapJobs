@@ -1,0 +1,17 @@
+{
+ "review": {
+  "status": "accepted",
+  "reviewer": "independent-review-PRREVIEW-IntegralIwasawaTheory~24",
+  "head": "329dc8eaf05f912b868042114b35aa3ee79dfc26",
+  "pr": 5277,
+  "folder": "IntegralIwasawaTheory",
+  "date": "2026-12-10",
+  "findings": 0,
+  "blocking": 0,
+  "corrections": 2,
+  "format_notes": 1,
+  "notes": "review of the change against main: 55 changed lines since 9c39f15. Checked the new §4.6 (Leopoldt for abelian extensions of imaginary quadratic fields) and §12.7 (H² of Z[1/p] and Bernoulli numerators): proofs and all Checks recomputed, adversarial table with values; corrected Layer 4 Dependencies sentence, appended Layer 12 Dependencies sentence and two downstream-consumer lines resolved against ArithmeticKTheoryPartII §§3.5, 8.6 and InertAnticyclotomicCMMainConjecture §4.3; supplier citation ProfiniteCohomology Layer 6 (§§6.3-6.4) confirmed on main; Mathlib and Tau Ceti declarations opened at the pins; Sharifi §1.5 (pp. 31-36) and Kolster 2009 (pp. 13-15) locators verified, covering the seeded targets 4.1 and 12.3 that the new units rely on; other seeded targets lie in untouched, unaffected text. Record kept (no layer or item removed). Dependency check 0 problems; Suggested.lean unchanged and elaborates with sorry warnings only; the four sorry-in-definition hits are Prop proofs (false positives). Duplication and overlap checked on main and open heads: nothing shared. Brumer 1967 not readable (paywalled).",
+  "text": "a90595935a635f1a",
+  "supplier_gaps": "add"
+ }
+}
