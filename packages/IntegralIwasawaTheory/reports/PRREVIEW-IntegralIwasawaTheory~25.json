@@ -1,0 +1,28 @@
+{
+ "review": {
+  "status": "accepted",
+  "reviewer": "independent-review-PRREVIEW-IntegralIwasawaTheory~25",
+  "head": "7dd32de053786699b33fb23f8b51c17867f133ab",
+  "pr": 5277,
+  "folder": "IntegralIwasawaTheory",
+  "date": "2026-12-10",
+  "findings": 0,
+  "blocking": 0,
+  "corrections": 2,
+  "format_notes": 1,
+  "notes": "review of the change against main: 55 changed lines since 9c39f15. Checked: the two new units (4.6 Leopoldt for abelian extensions of imaginary quadratic fields; 12.7 the order of H2_et(Z[1/p],Z_p(n)) and the Bernoulli-numerator criterion), every proof step and Check recomputed, against Sharifi 1.5.14-1.5.21 (pp. 33-36) and Kolster 2009 Thm 3.3, Cor. 3.4 (pp. 14-15); of the seeded sample, 4.2 and 4.4 fall in affected text and were verified, the other thirteen lie in untouched, unaffected text; the corrected Layer 4 Dependencies sentence and the three added list lines; four citations resolved (ProfiniteCohomology Layer 6, two consumers); four library declarations opened at the pins. Automatic checks: dependency check 0 problems; Suggested.lean unchanged and elaborates with sorry warnings only; the four sorry-in-definition hits are proofs of propositions in untouched text (set aside). Previous review had no finding; its two small corrections and one format note are carried over unrepaired. Brumer 1967 not readable (paywalled).",
+  "text": "0a2ac91127a45919",
+  "supplier_gaps": "add",
+  "carried": {
+   "from": "7dd32de053786699b33fb23f8b51c17867f133ab",
+   "head": "c6b2639289fec856087d5554da4f943b8c2bfbc4",
+   "findings": 2,
+   "lines": 46,
+   "folders": [
+    "IntegralIwasawaTheory"
+   ],
+   "corrections": true,
+   "onto": "85e379e6dc07e0937a54fa01da111843e7dbe34a"
+  }
+ }
+}
