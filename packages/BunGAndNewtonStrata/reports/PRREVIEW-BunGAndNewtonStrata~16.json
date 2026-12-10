@@ -1,0 +1,31 @@
+{
+ "review": {
+  "status": "accepted",
+  "reviewer": "independent-review-PRREVIEW-BunGAndNewtonStrata~16",
+  "head": "b60c94ba32125a3ae21deeaec8942f272c326045",
+  "pr": 5059,
+  "folder": "BunGAndNewtonStrata",
+  "date": "2026-12-10",
+  "findings": 0,
+  "blocking": 0,
+  "corrections": 4,
+  "format_notes": 1,
+  "notes": "incremental re-review of 23 changed lines since 55cb48f, and a check of the title and description against this head. Checked: the six remarks of the previous report (four repaired, the description's conflict sentence and the Needs-line note not); the generalisation of sections 1.46, 1.47(1) and 1.48 to every nonarchimedean local field, recomputed on SL2, GL2, G_m and a norm-one torus against ReductiveGroupsPartII RG2.1.1; the new route of 1.49 through FlagVarieties 3.2 and smoothness in characteristic 0 (Cartier's theorem found at the pin in TauCeti/Algebra/AlgebraicGroup/Smooth/CharZero.lean, uncited: a small correction); 11 supplier citations of the changed sections resolved on main; seeded-sample targets 1.47 and 1.48, the only ones in the change; HKW22 items re-read in arXiv v4 (printed pages of the published version not readable). Description: three sentences out of date (the two-facts bullet, the first-cited list without FlagVarieties, no order against eight conflicting open pull requests, two trial merges run). Automatic checks all passed; depcheck 0 problems; Suggested.lean elaborates with two sorry warnings only.",
+  "text": "f9cb20ce099e8223",
+  "supplier_gaps": "add",
+  "carried": {
+   "from": "b60c94ba32125a3ae21deeaec8942f272c326045",
+   "head": "eacd4c9b4267d1a98726a4b8d9aeb0ad712c2f23",
+   "findings": 4,
+   "lines": 5,
+   "folders": [
+    "BunGAndNewtonStrata"
+   ],
+   "corrections": true
+  },
+  "rewrote": {
+   "from": "d0ce138cd71d79bb",
+   "to": "f9cb20ce099e8223"
+  }
+ }
+}
