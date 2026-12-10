@@ -1,0 +1,17 @@
+{
+ "review": {
+  "status": "needs_changes",
+  "reviewer": "independent-review-PRREVIEW-StableLevyTrees~1",
+  "head": "329f4ad5073e707fb511903f206263c5510da7a4",
+  "pr": 5305,
+  "folder": "StableLevyTrees",
+  "date": "2026-12-10",
+  "findings": 1,
+  "blocking": 1,
+  "corrections": 1,
+  "format_notes": 2,
+  "notes": "Full review. Sources: all 15 sampled targets checked against DLG (authors' revised version), DLG05, DLG06 and Kortchemski (arXiv v3, numbering); D03 and Feller unreadable, K's printed pages not comparable. Adversarial pass with computed values on 20 rows; 157 supplier citations resolved on main and at the open heads of StableSupremumLadder and StableHeightProcess. Automatic checks: dependency check clean (0 problems); the targeted build fails on two imports of modules that only open pull requests contain (R01, P2); on a copy with those two files prepended the file elaborates with sorry on 25 targets and two deprecation warnings (N01); one-tactic probe closes none of the 25. One identifier check set aside as a false positive (a supplier's name under a shared dot-namespace). One small correction (the mixture law of the summary has no named target), two format notes.",
+  "text": "b0d7be2b7b60cbdf",
+  "supplier_gaps": "add"
+ }
+}
