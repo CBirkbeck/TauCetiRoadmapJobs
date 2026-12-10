@@ -1,0 +1,17 @@
+{
+ "review": {
+  "status": "accepted",
+  "reviewer": "independent-review-PRREVIEW-PrincipalPartsOfVectorValuedModularForms~7",
+  "head": "af458644d913462ea27c36c15d0957a2ba48a6d8",
+  "pr": 5004,
+  "folder": "PrincipalPartsOfVectorValuedModularForms",
+  "date": "2026-12-10",
+  "findings": 0,
+  "blocking": 0,
+  "corrections": 2,
+  "format_notes": 2,
+  "notes": "incremental re-review of 0 changed lines since af45864: the pull request's title and description were read against the head and agree with it (new roadmap, five headlines, weight 2-k inverse-transpose obstruction, suppliers and sections, the cited CI run opened and found successful for this head, both open suppliers in the depends-on block); the index constant and the duality recomputed for the trivial representation at k=0 and k=2; the four supplier citations of the description resolved on main and at the open heads; dependency check 0 problems; all automatic checks passed; Suggested.lean elaborates with eight sorry warnings only. The previous report had no finding; its two small corrections and two format notes are carried unchanged.",
+  "text": "fdf69ca51839c2c3",
+  "supplier_gaps": "add"
+ }
+}
