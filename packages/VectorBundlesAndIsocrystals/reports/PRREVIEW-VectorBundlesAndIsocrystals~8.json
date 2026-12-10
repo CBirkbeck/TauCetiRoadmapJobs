@@ -1,0 +1,28 @@
+{
+ "review": {
+  "status": "accepted",
+  "reviewer": "independent-review-PRREVIEW-VectorBundlesAndIsocrystals~8",
+  "head": "95512eedac55b72454b85fd76c37d220cdbd9fe1",
+  "pr": 5289,
+  "folder": "VectorBundlesAndIsocrystals",
+  "date": "2026-12-10",
+  "findings": 0,
+  "blocking": 0,
+  "corrections": 4,
+  "format_notes": 2,
+  "notes": "review of the change against main: 42 changed lines since e63e000. Checked the two units added at the end of Layer 5 and the two added list lines: both statements and all six Checks recomputed; Colmez-Niziol author copy read at Remark 3.15, Corollary 3.18 with proof, section 3.3, Remark 3.1 and Proposition 3.2; LocallyAnalyticDistributions sections 0.0 and 0.2 and the Tau Ceti Mittag-Leffler shift lemma opened at this head and pin; four consumer citations resolved; duplication search over main and open heads. Automatic checks all passed; dependency check 0 problems; Suggested.lean (unchanged since the merge base) elaborates with sorry as the only warning. The seeded sample labels (all 'API') identify no target. Small corrections: Layer 5 Dependencies omit LocallyAnalyticDistributions; the input of the cited proof of Corollary 3.18 is not named; the description's counts do not match this head; one on untouched text.",
+  "text": "c5354d528adad5ec",
+  "supplier_gaps": "add",
+  "carried": {
+   "from": "95512eedac55b72454b85fd76c37d220cdbd9fe1",
+   "head": "a03892b629339f270dc2617f8259393b5f726845",
+   "findings": 3,
+   "lines": 4,
+   "folders": [
+    "VectorBundlesAndIsocrystals"
+   ],
+   "corrections": true,
+   "onto": "75e1bfe4f8c57f5d845dd12306ae2fc29a738daa"
+  }
+ }
+}
