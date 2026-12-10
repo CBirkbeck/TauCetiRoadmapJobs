@@ -202,3 +202,91 @@ status = "certified"
 accessed = "2026-11-13"
 version_note = "arXiv v3"
 cited_for = ["RD.6.14"]
+
+[[source]]
+id = "DrinfeldKedlaya-Slopes"
+authors = "Vladimir Drinfeld, Kiran Kedlaya"
+title = "Slopes of indecomposable F-isocrystals"
+year = 2016
+arxiv = "1604.00660v11"
+locator_scheme = "theorem"
+locator = "Theorem 1.1.5; Proposition 4.2.3; Corollary 4.2.4"
+url = "https://arxiv.org/abs/1604.00660v11"
+fetched_from = "https://arxiv.org/pdf/1604.00660v11"
+fetched_at = "2026-12-10T14:39:15Z"
+sha256 = "d4e6c409f78e2ae25e3cadd932999807b3481af1aad5b4b52d273f0accd1c37a"
+licence_class = "open-repository"
+status = "certified"
+accessed = "2026-12-10"
+version_note = "arXiv v11"
+cited_for = ["RD.3.55"]
+
+[[source]]
+id = "AbeEsnault-Lefschetz"
+authors = "Tomoyuki Abe; Hélène Esnault"
+title = "A Lefschetz theorem for overconvergent isocrystals with Frobenius structure"
+year = 2019
+venue = "Ann. Sci. Éc. Norm. Supér. (4) 52 (2019), 1243–1264"
+doi = "10.24033/asens.2408"
+arxiv = "1607.07112v1"
+locator_scheme = "theorem"
+locator = "§1.1; Corollary 2.4; Remark 2.5"
+url = "https://www.numdam.org/item/10.24033/asens.2408.pdf"
+fetched_from = "https://www.numdam.org/item/10.24033/asens.2408.pdf"
+fetched_at = "2026-12-10T14:39:16Z"
+sha256 = "8125437cc7f75c1d15b168e1f77d3316fc5432e63fdc5ec01972fe75836a0be7"
+licence_class = "open-repository"
+status = "certified"
+accessed = "2026-12-10"
+version_note = "journal version (Numdam); the arXiv v1 numbering differs"
+cited_for = ["RD.5.119"]
+
+[[source]]
+id = "Andre-Bessel"
+authors = "Yves André"
+title = "Représentations galoisiennes et opérateurs de Bessel p-adiques"
+year = 2002
+venue = "Ann. Inst. Fourier 52 (2002), 779–808"
+locator_scheme = "theorem"
+locator = "Proposition 3.2"
+url = "https://www.numdam.org/item/AIF_2002__52_3_779_0.pdf"
+fetched_from = "https://www.numdam.org/item/AIF_2002__52_3_779_0.pdf"
+fetched_at = "2026-12-10T14:39:23Z"
+sha256 = "74b46efc4191486bfab60b4d5ab67d0823599b85703c19b14dd0181b311b1b32"
+licence_class = "open-repository"
+status = "certified"
+accessed = "2026-12-10"
+cited_for = ["RD.6.97", "RD.6.99"]
+
+[[source]]
+id = "KatzMessing-RH"
+authors = "Nicholas M. Katz; William Messing"
+title = "Some consequences of the Riemann hypothesis for varieties over finite fields"
+year = 1974
+venue = "Invent. Math. 23 (1974), 73–77"
+doi = "10.1007/BF01405203"
+locator_scheme = "theorem"
+locator = "Theorem 2"
+url = "https://gdz.sub.uni-goettingen.de/download/pdf/PPN356556735_0023/LOG_0010.pdf"
+fetched_from = "https://gdz.sub.uni-goettingen.de/download/pdf/PPN356556735_0023/LOG_0010.pdf"
+fetched_at = "2026-12-10T14:39:49Z"
+sha256 = "38e44230b2ca855eac8f79f180231e66ca83eecbcd609b3c5db76795fc69d93d"
+licence_class = "open-repository"
+status = "certified"
+accessed = "2026-12-10"
+cited_for = ["RD.7.23"]
+
+[[source]]
+id = "deJong-Homs"
+authors = "A. J. de Jong"
+title = "Homomorphisms of Barsotti-Tate groups and crystals in positive characteristic"
+year = 1998
+venue = "Inventiones Mathematicae 134"
+doi = "10.1007/s002220050266"
+locator_scheme = "theorem"
+locator = "Proposition 6.4"
+url = "https://doi.org/10.1007/s002220050266"
+licence_class = "none"
+status = "uncertified"
+version_note = "paywalled; cited by its locator without the text"
+cited_for = ["RD.5.118"]
