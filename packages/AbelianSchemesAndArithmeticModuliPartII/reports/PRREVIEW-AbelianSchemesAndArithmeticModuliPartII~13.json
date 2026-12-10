@@ -1,0 +1,17 @@
+{
+ "review": {
+  "status": "accepted",
+  "reviewer": "independent-review-PRREVIEW-AbelianSchemesAndArithmeticModuliPartII~13",
+  "head": "ff56e8c2baf5f9773961fb31be75811a30e8e184",
+  "pr": 4811,
+  "folder": "AbelianSchemesAndArithmeticModuliPartII",
+  "date": "2026-12-10",
+  "findings": 0,
+  "blocking": 0,
+  "corrections": 0,
+  "format_notes": 3,
+  "notes": "review of the change against main: 108 changed lines since 5255483. Checked the new B3.11 (statement, D_mon derivation, three period-domain estimates, route, three Checks), its added list lines and its seven supplier citations against Bakker-Tsimerman arXiv:1712.05088v1 and Lawrence-Sawin arXiv:2004.09046v5 at 11 locators; both findings and the three small corrections of the previous review are repaired; the seeded sample falls in untouched text only; dependency check 0 problems; automatic checks all passed; Suggested.lean unchanged and elaborates with three sorry warnings; three format notes on untouched text carried over.",
+  "text": "6f19e8de2a7354fb",
+  "supplier_gaps": "add"
+ }
+}
