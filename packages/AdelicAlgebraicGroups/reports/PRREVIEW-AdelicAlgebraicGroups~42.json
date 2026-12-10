@@ -1,0 +1,17 @@
+{
+ "review": {
+  "status": "accepted",
+  "reviewer": "independent-review-PRREVIEW-AdelicAlgebraicGroups~42",
+  "head": "5556c3e1c525717a8d2911225736116727993748",
+  "pr": 5162,
+  "folder": "AdelicAlgebraicGroups",
+  "date": "2026-12-10",
+  "findings": 0,
+  "blocking": 0,
+  "corrections": 3,
+  "format_notes": 3,
+  "notes": "review of the change against main: 512 changed lines since d53a00b; the eight new targets of 1.6 and 5.4 checked statement by statement with their Checks computed (adversarial table), all 72 Tau Ceti and Mathlib names of the added lines found at the pin and the used statements read, citations of GlobalNumberFields Layers 1, 2, 4, 7, ReductiveGroups Layer 6 and ReductiveGroupsPartII RG2.3.1 resolved on main, the new locator Dasgupta-Kakde 7.2.1 p. 44 verified in arXiv v3, seeded sample checked where it falls in the change (1.6, owned deductions); no layer or item removed; dependency check 0 problems; Suggested.lean unchanged, elaborates with 19 sorry warnings; one form hit of the automatic checks set aside as a false positive; description read against the head",
+  "text": "a541fbe218a11ecc",
+  "supplier_gaps": "add"
+ }
+}
