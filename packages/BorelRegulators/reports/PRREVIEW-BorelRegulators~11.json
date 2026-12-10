@@ -1,0 +1,17 @@
+{
+ "review": {
+  "status": "accepted",
+  "reviewer": "independent-review-PRREVIEW-BorelRegulators~11",
+  "head": "146eab349fd296c0451114f39449a7ccefa98f68",
+  "pr": 4856,
+  "folder": "BorelRegulators",
+  "date": "2026-12-10",
+  "findings": 0,
+  "blocking": 0,
+  "corrections": 0,
+  "format_notes": 5,
+  "notes": "incremental re-review of 0 changed lines since cb1d41f; checked the pull request's title and description against this head for this folder (the #4867 sentence of the previous C01 is repaired; 37 READMEs and four Lean files, 55 new units in 12 suppliers and the seven kept contracts all hold); resolved the supplier citations of the folder's change (AdelicAlgebraicGroups §§1.2, 2.4, 2.8 at this head, ClassicalArithmeticCompletion §§7.26, 7.44 on main) and recomputed the §3.5 mass Checks against §2.8; no sampled target lies in a changed passage; automatic checks all pass, dependency check 0 problems, Suggested.lean elaborates with four sorry warnings only; four format notes carried and one on the seven contracts inherited from main",
+  "text": "f30d2e08e5ec5b25",
+  "supplier_gaps": "add"
+ }
+}
