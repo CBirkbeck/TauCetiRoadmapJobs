@@ -67,3 +67,37 @@ licence_class = "none"
 status = "uncertified"
 version_note = "paywalled; cited by its locator without the text"
 cited_for = ["R2.7"]
+
+[[source]]
+id = "deJ"
+authors = "A. J. de Jong"
+title = "Crystalline Dieudonné module theory via formal and rigid geometry"
+year = 1995
+locator_scheme = "theorem"
+locator = "Lemma 7.1.9"
+url = "https://www.numdam.org/item/PMIHES_1995__82__5_0.pdf"
+fetched_from = "https://www.numdam.org/item/PMIHES_1995__82__5_0.pdf"
+fetched_at = "2026-12-10T15:32:27Z"
+sha256 = "7295b9cb11cb2fed09c139738f71d3983199373d7bf91e21f4278e9c0954cb7d"
+licence_class = "open-repository"
+status = "certified"
+accessed = "2026-12-10"
+cited_for = ["R2.14"]
+
+[[source]]
+id = "Zavyalov-PD"
+authors = "Bogdan Zavyalov"
+title = "Mod-p Poincaré Duality in p-adic Analytic Geometry"
+year = 2021
+arxiv = "2111.01830v3"
+locator_scheme = "theorem"
+locator = "Theorem 2.7.1; Theorem B.9; Lemma B.5"
+url = "https://arxiv.org/abs/2111.01830v3"
+fetched_from = "https://arxiv.org/pdf/2111.01830v3"
+fetched_at = "2026-12-10T15:32:38Z"
+sha256 = "a984d973782649972a835b302e20ec91fc9c1abc5e5b43c7eccc5934b9c2c951"
+licence_class = "open-repository"
+status = "certified"
+accessed = "2026-12-10"
+version_note = "arXiv v3"
+cited_for = ["R2.12", "R2.13"]
