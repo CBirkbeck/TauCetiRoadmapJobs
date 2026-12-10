@@ -1,0 +1,28 @@
+{
+ "review": {
+  "status": "accepted",
+  "reviewer": "independent-review-PRREVIEW-DeligneWeightsAndPurityPartII~11",
+  "head": "82c775f54b4e3d42c2890c5c75b7fcb4206bb110",
+  "pr": 5304,
+  "folder": "DeligneWeightsAndPurityPartII",
+  "date": "2026-12-10",
+  "findings": 0,
+  "blocking": 0,
+  "corrections": 3,
+  "format_notes": 3,
+  "notes": "review of the change against main: 18 changed lines since 88b1f7a. The folder is unchanged since the previously accepted head. Re-read ClassicalAdicEtaleCohomology §§5.12 and 10.6 against ITO20 Theorem 3.3 and the proof of Lemma 7.1 (7 locators); resolved 10 rows of supplier citations at this head; none of the 15 seeded targets lies in changed or affected text; automatic checks all pass with one inherited supplier gap (C01); depcheck 0 problems; Suggested.lean elaborates (no declarations). Three small corrections (inherited gap, adaptedness interface not in §5.12, unstated order with seven conflicting pull requests) and three format notes, none blocking.",
+  "text": "7860b0943b30d6ee",
+  "supplier_gaps": "add",
+  "carried": {
+   "from": "82c775f54b4e3d42c2890c5c75b7fcb4206bb110",
+   "head": "aadb53613c6956c465dec71e18aad921021c0ab1",
+   "findings": 3,
+   "lines": 22,
+   "folders": [
+    "DeligneWeightsAndPurityPartII"
+   ],
+   "corrections": true,
+   "onto": "908f95e7ce859af2df354f0487c1f4a07c1d26cd"
+  }
+ }
+}
