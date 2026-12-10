@@ -1,0 +1,27 @@
+{
+ "review": {
+  "status": "accepted",
+  "reviewer": "independent-review-PRREVIEW-ReductiveGroups~140",
+  "head": "ca60629d3efbf0cbfad06d3be4a842b663d9d316",
+  "pr": 2450,
+  "folder": "ReductiveGroups",
+  "date": "2026-12-10",
+  "findings": 0,
+  "blocking": 0,
+  "corrections": 4,
+  "format_notes": 1,
+  "notes": "review of the change against main: 233 changed lines since 8767275. Checked the rewritten 3A.8 (every affine group of finite type), both routes, its six Checks, the new supplier-contract paragraphs and the reworded passages of the scope, Layers 3A and 7 and How to read the build; the previous finding R01 is repaired. Seeded sample 1.1, 8.1, 8.2 verified against Jantzen 1985 and Conrad; 16 source locators and 18 library declarations opened at the pins. Automatic checks all passed; dependency check 0 problems, no UPWARD or CYCLE; Suggested.lean elaborates with 13 sorry warnings only; one-tactic probe run on a scratch copy. Four small corrections (two on untouched text) and one format note, none blocking.",
+  "text": "683993f9c5a1d95f",
+  "carried": {
+   "from": "ca60629d3efbf0cbfad06d3be4a842b663d9d316",
+   "head": "3a2488b0f8ebaec1ee64e8d73d08bb66c0a4d279",
+   "findings": 2,
+   "lines": 49,
+   "folders": [
+    "ReductiveGroups"
+   ],
+   "corrections": true,
+   "onto": "7766da917c0e1a3a9d4ec0dbb9adc01edbdb4e21"
+  }
+ }
+}
