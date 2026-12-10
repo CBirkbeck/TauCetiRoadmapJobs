@@ -1,0 +1,17 @@
+{
+ "review": {
+  "status": "needs_changes",
+  "reviewer": "independent-review-PRREVIEW-ModularRepresentationCertificates~8",
+  "head": "6b1f6140be7bea0a68ccf8163865773583860bea",
+  "pr": 5002,
+  "folder": "ModularRepresentationCertificates",
+  "date": "2026-12-10",
+  "findings": 1,
+  "blocking": 1,
+  "corrections": 3,
+  "format_notes": 1,
+  "notes": "incremental re-review of 18 changed lines since de4cd96: the new README section 4.3 and one reworded docstring of Suggested.lean. Checked: the relative-assembly equivalence of 4.3 in both directions on computed instances (the reverse direction fails without AllowedInput passing back along a transport: R01, P2); the four Checks of 4.3; the one cross-roadmap citation of 4.3 against VectorValuedModularFunctions at its open head (sections 1.1, 2.1-2.2 exist; the citation names no section: C01); the previous format note (repaired in the Lean file, remaining in the README); the pull request's description against the head (no contradiction); overlap against the four closest open roadmaps. The seeded sample falls in the changed text only at 4.3, which cites no source. Dependency check: 0 problems. Elaboration: six sorry warnings only. Automatic checks: one form check (the word 'catalogue' in 4.3) set aside as a false positive; all others passed.",
+  "text": "d91f344a3bcd91c0",
+  "supplier_gaps": "add"
+ }
+}
