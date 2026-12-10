@@ -1,0 +1,17 @@
+{
+ "review": {
+  "status": "accepted",
+  "reviewer": "independent-review-PRREVIEW-JackIntegralTransforms~12",
+  "head": "c4f20199327f49b62924710fe175e043732c74d0",
+  "pr": 4816,
+  "folder": "JackIntegralTransforms",
+  "date": "2026-12-10",
+  "findings": 0,
+  "blocking": 0,
+  "corrections": 1,
+  "format_notes": 0,
+  "notes": "incremental re-review of 0 changed lines since c4f2019; this round checked the pull request's title and description against the head: both small corrections of the previous review are repaired, one sentence still describes the last push only (C01). Seeded sample: no target lies in a changed passage. Re-run: elaboration of Suggested.lean (three sorry warnings only), the dependency check (0 problems, no UPWARD or CYCLE), 4 cross-roadmap citations resolved (MacdonaldPolynomials §3 at its open head, SpecialFunctionsGamma §10.2-10.3 on main, AffineHeckePolynomialRepresentations §1.3 at its open head); automatic checks all passed; adversarial rows computed for 2.2, 1.2a, the 2.1 to 2.1a limit and the Dunkl targets at n = 1, n = 0 and a transposition.",
+  "text": "b42bdd62f11c3cc6",
+  "supplier_gaps": "add"
+ }
+}
