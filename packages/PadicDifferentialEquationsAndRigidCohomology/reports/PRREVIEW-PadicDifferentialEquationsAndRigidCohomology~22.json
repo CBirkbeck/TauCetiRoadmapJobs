@@ -1,0 +1,28 @@
+{
+ "review": {
+  "status": "accepted",
+  "reviewer": "independent-review-PRREVIEW-PadicDifferentialEquationsAndRigidCohomology~22",
+  "head": "95512eedac55b72454b85fd76c37d220cdbd9fe1",
+  "pr": 5289,
+  "folder": "PadicDifferentialEquationsAndRigidCohomology",
+  "date": "2026-12-10",
+  "findings": 0,
+  "blocking": 0,
+  "corrections": 4,
+  "format_notes": 1,
+  "notes": "review of the change against main: 153 changed lines since e63e000. Checked the six added units (RD.3.54, RD.3.55, RD.5.118, RD.5.119, RD.6.99, RD.7.23) and the fifteen added or grown list lines; both findings of the previous review are repaired (Abe-Esnault Frobenius hypothesis in RD.5.119; RD.7.23 derived through Dieudonne modules). Read Drinfeld-Kedlaya (Theorem 1.1.5, Proposition 4.2.3, Corollary 4.2.4), Abe-Esnault (section 1.1, Corollary 2.4, Remark 2.5) and Andre (Proposition 3.2) at their locators; de Jong Proposition 6.4 not readable (a question for the author). Resolved 7 supplier citations and 4 consumer citations; the seeded sample names only kinds of statement, so every statement of the added units was checked. Automatic checks all passed; dependency check 0 problems, no UPWARD or CYCLE; Suggested.lean unchanged and elaborates with 14 sorry warnings only. Four small corrections (two in untouched text) and one format note, none blocking.",
+  "text": "0a8affa36e98e2b2",
+  "supplier_gaps": "add",
+  "carried": {
+   "from": "95512eedac55b72454b85fd76c37d220cdbd9fe1",
+   "head": "6323f43ca6272f80854b7c70b0f201c559a95517",
+   "findings": 2,
+   "lines": 7,
+   "folders": [
+    "PadicDifferentialEquationsAndRigidCohomology"
+   ],
+   "corrections": true,
+   "onto": "a20f6c9c75dccda8d009976088b4a295bfe731ce"
+  }
+ }
+}

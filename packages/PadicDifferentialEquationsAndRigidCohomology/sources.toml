@@ -290,3 +290,18 @@ licence_class = "none"
 status = "uncertified"
 version_note = "paywalled; cited by its locator without the text"
 cited_for = ["RD.5.118"]
+
+[[source]]
+id = "BerthelotBreenMessing-DieudonneII"
+authors = "Pierre Berthelot; Lawrence Breen; William Messing"
+title = "Théorie de Dieudonné cristalline II"
+year = 1982
+venue = "Lecture Notes in Mathematics 930"
+doi = "10.1007/BFb0093025"
+locator_scheme = "theorem"
+locator = "Théorème 2.5.6; Proposition 3.3.7"
+url = "https://doi.org/10.1007/BFb0093025"
+licence_class = "none"
+status = "uncertified"
+version_note = "paywalled; cited by its locator without the text"
+cited_for = ["RD.7.23"]
