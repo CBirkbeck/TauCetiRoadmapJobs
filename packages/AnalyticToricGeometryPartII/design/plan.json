@@ -2284,12 +2284,6 @@
       "needs": "For every infinite field k and projective k-scheme W of dimension d>0 with a fixed projective embedding, supply an m≥1 and a k-defined hypersurface in |O(m)| containing no top-dimensional geometric component of W, whose intersection with W is nonempty of dimension d−1."
     },
     {
-      "slug": "geometric-morphism-cup-pullback",
-      "supplier": "ClassicalAdicEtaleCohomology",
-      "section": "1.1",
-      "needs": "Extend ordinary constant-torsion cohomology pullback and its coefficient-forgetting comparison to geometric morphisms of the adic étale topoi, with cup-product, identity, composition and field-base-change compatibility."
-    },
-    {
       "slug": "split-torus-divisors",
       "supplier": "SchemeAndStackFoundations",
       "section": "3.4",
