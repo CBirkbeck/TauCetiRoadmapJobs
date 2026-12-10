@@ -1,0 +1,37 @@
+{
+ "review": {
+  "status": "accepted",
+  "reviewer": "independent-review-PRREVIEW-ShimuraData~6",
+  "head": "89b57a9ade4a380532aa073f4a01855269fcd10c",
+  "pr": 5059,
+  "folder": "ShimuraData",
+  "date": "2026-12-10",
+  "findings": 0,
+  "blocking": 0,
+  "corrections": 1,
+  "format_notes": 1,
+  "notes": "review of the change against main: 88 changed lines since b1afaa5. Checked: the three new units (3.19, 4.10, 4.11, all in the seeded sample) recomputed on explicit instances (constant and sign-monodromy rank-one variations; GSp_2g, CM torus, GL2 x_det GL2); CDK Thm 1.1 and Cor 1.3 p.2, KZ Lemma 4.3.8 pp.40-41 and KPZ Lemma 7.2.5 (arXiv v3 p.81; published p.78 not readable) read at their locators; 6 supplier citations and 2 consumer roadmaps resolved; record comparison with the merge base (nothing removed or retitled); depcheck 0 problems; automatic checks all pass; Suggested.lean elaborates with sorry as the only warning and is unchanged. The folder text is unchanged since the previous accepted review; its small correction (Needs line of 3.19) and format note (guide does not place 3.19) are repeated, non-blocking. One licence question for the humans (Cambridge Core link for KPZ).",
+  "text": "7300c7d0cc086f96",
+  "supplier_gaps": "add",
+  "carried": {
+   "from": "89b57a9ade4a380532aa073f4a01855269fcd10c",
+   "head": "54df0c2bb731db6fa26c7c8bdcbca277af6d4bc5",
+   "findings": 1,
+   "lines": 2,
+   "folders": [
+    "ShimuraData"
+   ],
+   "corrections": true,
+   "onto": "c23a936d29ec7ce6683c7ddd3f62b8af444d9bf0"
+  },
+  "deferred": [
+   {
+    "id": "D01",
+    "severity": "",
+    "title": "C01: ShimuraVarieties needs a section after §3.5b.2 that states, for the polarized unipotent degenerations of §3.5b.1, the several-variable SL(2)-orbit theorem of Cattani–Kaplan–Schmid in the form CDK",
+    "where": "ShimuraVarieties, a section after §3.5b.2 stating the several-variable SL(2)-orbit theorem",
+    "raised": "PRREVIEW-ShimuraData~6"
+   }
+  ]
+ }
+}
