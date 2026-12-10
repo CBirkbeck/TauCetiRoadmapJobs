@@ -1,0 +1,29 @@
+{
+ "review": {
+  "status": "accepted",
+  "reviewer": "independent-review-PRREVIEW-ProetaleCohomologyOfPAdicCurvesAndTowers~10",
+  "head": "95512eedac55b72454b85fd76c37d220cdbd9fe1",
+  "pr": 5289,
+  "folder": "ProetaleCohomologyOfPAdicCurvesAndTowers",
+  "date": "2026-12-10",
+  "findings": 0,
+  "blocking": 0,
+  "corrections": 5,
+  "format_notes": 1,
+  "notes": "review of the change against main: 11 changed lines since e63e000. The folder is unchanged since the previous review; the changed lines were checked again against the suppliers as repaired in this pull request: PadicDifferentialEquationsAndRigidCohomology RD.7.23 (now derived from Dieudonné theory, no longer taken from Katz-Messing) and PadicPeriodRings 5.7 and 7.5. 7 supplier citations resolved and their hypotheses compared with the uses. Adversarial rows computed for RD.7.23 (E: y^2=x^3-x over F_5, [n], l=p), the 4.6 Check (y^2+y=x^3 over F_2), the similarity step, and the three claims of the appended contract sentence. Seeded sample: none of the 15 targets lies in changed or affected text; CDN-CURVES Theoreme 8.12 and its proof read for 4.6 (2 locators). Automatic checks all pass; depcheck: 28 roadmaps, 146 edges, 0 problems; Suggested.lean unchanged and elaborates with sorry warnings only. Corrections: a new one (the supplier list and KM74 entry still credit Katz-Messing Theorem 2, which RD.7.23 now says does not give the statement), the 2 inherited gaps with repairs, Needs lines lacking PadicPeriodRings 5.7 and 7.5, and on untouched text the uncited steps of 4.6 and Suggested.lean carriers duplicated by the pinned Tau Ceti. One format note on untouched line-number locators. KM74 is uncertified and was not read.",
+  "text": "0a8affa36e98e2b2",
+  "supplier_gaps": "add",
+  "carried": {
+   "from": "95512eedac55b72454b85fd76c37d220cdbd9fe1",
+   "head": "75e1bfe4f8c57f5d845dd12306ae2fc29a738daa",
+   "findings": 3,
+   "lines": 43,
+   "folders": [
+    "ProetaleCohomologyOfPAdicCurvesAndTowers"
+   ],
+   "corrections": true,
+   "outside": true,
+   "onto": "f47dca7dd594b3029169b0a115d71e399db0d9d6"
+  }
+ }
+}
