@@ -1,0 +1,17 @@
+{
+ "review": {
+  "status": "accepted",
+  "reviewer": "independent-review-PRREVIEW-AbelianSchemesAndArithmeticModuli~20",
+  "head": "d46e653e002dbd50440c266f849acb930f3f90ac",
+  "pr": 5133,
+  "folder": "AbelianSchemesAndArithmeticModuli",
+  "date": "2026-12-10",
+  "findings": 0,
+  "blocking": 0,
+  "corrections": 3,
+  "format_notes": 2,
+  "notes": "review of the change against main: 274 changed lines since 46f53a0 (insertions only: A1.9, A6.39, one Layer A6 dependency line, one scope paragraph, two Tau Ceti supplier-contract paragraphs). Checked: every statement of A1.9 and A6.39 computed on degenerate and test instances (dimension zero, Z[i] and M2(Z) ideal kernels, the y^2 = x^3 - x base change, the E x E swap, characteristic p, k = 0 and k < 0); every cited Tau Ceti and Mathlib declaration opened at the pin (Tau Ceti f98bd9c) and found as described; AlgebraicVectorBundles 3.2 on main states the direct-sum determinant and its sign; internal citations A0.1-A6.38 consistent. Small corrections: the needs lines of A1.3a and A4.7a omit A1.9; the fibre-product formula for differentials in A1.9(6) has no provider; untouched text, Suggested.lean restates Tau Ceti's AbelianScheme carrier. Format notes: Tau Ceti prefixes in A1.9; an ambiguous pronoun in A6.39. The seeded sample lies wholly in untouched text outside the change and was not re-verified. Dependency check: 0 problems. Elaboration of Suggested.lean (unchanged): exit 0, 21 sorry warnings only. Pull request title and description agree with the head; no change outside the four named folders. One form check (backticked names presented as the roadmap's own) set aside as a false positive: six Tau Ceti declarations named as such in the text.",
+  "text": "3833ba6ebf74260f",
+  "supplier_gaps": "add"
+ }
+}
