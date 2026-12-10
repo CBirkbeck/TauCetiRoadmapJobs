@@ -1,0 +1,17 @@
+{
+ "review": {
+  "status": "accepted",
+  "reviewer": "independent-review-PRREVIEW-AdicCoefficientsAndComparisonsPartII~4",
+  "head": "e8a2a568628966bbfcafd05e6899114592bad354",
+  "pr": 5289,
+  "folder": "AdicCoefficientsAndComparisonsPartII",
+  "date": "2026-12-10",
+  "findings": 0,
+  "blocking": 0,
+  "corrections": 2,
+  "format_notes": 0,
+  "notes": "review of the change against main: 2 changed lines since e63e000. Checked the changed paragraph (gap contract for maximal separable P-extensions replaced by a citation of LocalFieldsRamificationPartII GF.0/maximal-p-extension = §0.4 on main, which states the separable form with the same hypotheses) and the affected §§PA.2.5-PA.2.6 and Checks; 15 computed adversarial rows; temkin17 §2.1.1, Lemma 3.2.5/Remark 3.2.6 and Theorem 3.2.12 checked at their locators (no seeded sample target lies in the changed or affected text); overlap with the closest roadmaps and open pull requests; PR text against the head. Automatic checks all pass; dependency check 0 problems; direct elaboration exit 0 with only two sorry warnings. Two non-blocking small corrections on untouched text: six inherited supplier gaps, and extraction line numbers used as locators.",
+  "text": "82b4cc9ca71cd02c",
+  "supplier_gaps": "add"
+ }
+}
