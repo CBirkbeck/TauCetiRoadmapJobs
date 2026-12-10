@@ -256,3 +256,33 @@ status = "certified"
 accessed = "2026-11-06"
 version_note = "arXiv v1"
 cited_for = ["Scope and ownership (parabolic theorem); RepresentationTheory/SchurWeyl supplier contract (stable symmetric functions, Hall pairing); 11.2"]
+
+[[source]]
+id = "MFK94"
+authors = "David Mumford; John Fogarty; Frances Kirwan"
+title = "Geometric invariant theory"
+year = 1994
+venue = "Ergebnisse der Mathematik und ihrer Grenzgebiete 34, third edition"
+doi = "10.1007/978-3-642-57916-5"
+locator_scheme = "theorem"
+locator = "Proposition 0.9"
+url = "https://doi.org/10.1007/978-3-642-57916-5"
+licence_class = "none"
+status = "uncertified"
+version_note = "paywalled; cited by its locator without the text"
+cited_for = ["7.4"]
+
+[[source]]
+id = "KING94"
+authors = "A. D. King"
+title = "Moduli of representations of finite dimensional algebras"
+year = 1994
+venue = "Quarterly Journal of Mathematics, Oxford Second Series 45"
+doi = "10.1093/qmath/45.4.515"
+locator_scheme = "theorem"
+locator = "Proposition 2.5"
+url = "https://doi.org/10.1093/qmath/45.4.515"
+licence_class = "none"
+status = "uncertified"
+version_note = "paywalled; cited by its locator without the text"
+cited_for = ["7.4"]
