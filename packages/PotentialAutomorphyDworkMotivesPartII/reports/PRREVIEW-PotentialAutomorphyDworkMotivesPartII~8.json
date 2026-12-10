@@ -1,0 +1,17 @@
+{
+ "review": {
+  "status": "needs_changes",
+  "reviewer": "independent-review-PRREVIEW-PotentialAutomorphyDworkMotivesPartII~8",
+  "head": "e8a2a568628966bbfcafd05e6899114592bad354",
+  "pr": 5289,
+  "folder": "PotentialAutomorphyDworkMotivesPartII",
+  "date": "2026-12-10",
+  "findings": 1,
+  "blocking": 1,
+  "corrections": 1,
+  "format_notes": 0,
+  "notes": "review of the change against main: 10 changed lines since e63e000. Checked the new citations of PadicDifferentialEquationsAndRigidCohomology §RD.3.55 in §7.12 (Needs line, use sentence), the Layer 7 Dependencies, the scope bullet and the supplier contract against §RD.3.55 at this head and against Drinfeld-Kedlaya arXiv v11 (Theorem 1.1.5 p. 3, §4.2 p. 11, §5 pp. 11-13); also the affected §7.12 statement and Checks, §7.13, and BCGNT25 Proposition 4.2.6 (pp. 43-45). R01 (P2): §RD.3.55 is stated over W(k)[1/p] without coefficients, while §7.12 applies it to companions with Qp-bar coefficients (DK Proposition 4.2.3 / Corollary 4.2.4 step not stated). One small correction: three supplier gaps inherited from main, in untouched text. The seeded sample does not fall in the changed text. Automatic checks pass apart from the outside-folder check, which flags the pull request's own other folders; depcheck 30 roadmaps, 164 edges, 0 problems; Suggested.lean unchanged, elaborates with nine sorry warnings only.",
+  "text": "82b4cc9ca71cd02c",
+  "supplier_gaps": "add"
+ }
+}
