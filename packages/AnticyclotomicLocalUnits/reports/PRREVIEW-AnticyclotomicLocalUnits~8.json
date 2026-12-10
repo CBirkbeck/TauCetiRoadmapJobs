@@ -1,0 +1,27 @@
+{
+ "review": {
+  "status": "accepted",
+  "reviewer": "independent-review-PRREVIEW-AnticyclotomicLocalUnits~8",
+  "head": "55cb48fac3bdf98887ad906d6f476b9f6dceabe7",
+  "pr": 5059,
+  "folder": "AnticyclotomicLocalUnits",
+  "date": "2026-12-09",
+  "findings": 0,
+  "blocking": 0,
+  "corrections": 3,
+  "format_notes": 1,
+  "notes": "review of the change against main: 18 changed lines since b1afaa5. Checked the two closed contracts against ModularCurvesPartII §5.22 and §17.11 at this head (computed at p=5,7,11 with N=27,32 and at s=0,1), the added sentence against GrossZagierAndArithmeticHeights §3.7 on main, and BKO21 pp.957-959 (3 locators; the seeded sample does not fall in the changed passages). Same head as the previous review, which had no finding; its 3 small corrections and 1 format note re-verified and restated. Record check: no layer, item or Lean declaration removed. Dependency check 0 problems; Suggested.lean elaborates with sorry as the only warning; the worker's automatic checks all passed, none set aside. Adversarial table: 11 rows with computed values.",
+  "text": "8022985e9b1af249",
+  "carried": {
+   "from": "55cb48fac3bdf98887ad906d6f476b9f6dceabe7",
+   "head": "203a9bee04d811d65ab61b7de60ca31f2d20f90c",
+   "findings": 3,
+   "lines": 12,
+   "folders": [
+    "AnticyclotomicLocalUnits"
+   ],
+   "corrections": true,
+   "onto": "d0c29c3fb32f9021d153b9bed8507d05718446fa"
+  }
+ }
+}
