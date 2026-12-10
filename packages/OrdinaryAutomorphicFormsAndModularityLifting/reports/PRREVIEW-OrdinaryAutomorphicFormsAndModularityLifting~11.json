@@ -1,0 +1,28 @@
+{
+ "review": {
+  "status": "accepted",
+  "reviewer": "independent-review-PRREVIEW-OrdinaryAutomorphicFormsAndModularityLifting~11",
+  "head": "e0866ca35d48518b08bbce1536d0a859116c76ac",
+  "pr": 5162,
+  "folder": "OrdinaryAutomorphicFormsAndModularityLifting",
+  "date": "2026-12-10",
+  "findings": 0,
+  "blocking": 0,
+  "corrections": 4,
+  "format_notes": 3,
+  "notes": "review of the change against main: 122 changed lines since d53a00b. Checked the new sections 2.13-2.15 (the seeded targets 2.13 and 2.15 fall in the change): the locators of Dasgupta-Kakde (arXiv:2010.00650v1, 2010.00657v3) and Silliman (arXiv:2009.14353v2) read at the text; the Checks and the proof of 2.15 recomputed (adversarial table of 23 rows); 6 supplier citations resolved on main; 49 Tau Ceti names located at the pin f98bd9c and one Mathlib name at 9a422c5; the dependency check (0 problems), the automatic checks (all passed) and the elaboration of Suggested.lean (sorry warnings only). The folder's text is unchanged since the previous review's head; its description correction is repaired, its three corrections on the folder stand. One source error and one misprint in Dasgupta-Kakde recorded.",
+  "text": "cfe4e5d03a89eaa7",
+  "supplier_gaps": "add",
+  "carried": {
+   "from": "e0866ca35d48518b08bbce1536d0a859116c76ac",
+   "head": "46dbfa0a691b6b841df9613b014a4b197f836990",
+   "findings": 3,
+   "lines": 14,
+   "folders": [
+    "OrdinaryAutomorphicFormsAndModularityLifting"
+   ],
+   "corrections": true,
+   "onto": "e7bb77f00242115cc930e4621e2c01ae05e116f7"
+  }
+ }
+}
