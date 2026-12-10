@@ -1,0 +1,17 @@
+{
+ "review": {
+  "status": "accepted",
+  "reviewer": "independent-review-PRREVIEW-BinomialToBlackScholes~2",
+  "head": "af829289fd351a1d0be78c405e661a262d38efc6",
+  "pr": 2961,
+  "folder": "BinomialToBlackScholes",
+  "date": "2026-12-10",
+  "findings": 0,
+  "blocking": 0,
+  "corrections": 0,
+  "format_notes": 2,
+  "notes": "Full re-review. Previous C01 (summary headline lacked T > 0) repaired. Seeded sample 1.1, 1.2, 2.1, 3.1, 3.2 and all four headlines recomputed: exact series of the risk-neutral probability at four rational parameter pairs, limits of mean, variance and characteristic function, put and call prices against the closed forms at three parameter sets, every negative-control Check. Bingham's Lectures 17 and 18 read from the author's page: 5 of 5 locators agree. 21 Mathlib and 5 Tau Ceti names resolve at the pins; Tau Ceti's Lindeberg-Feller theorem and DiscreteTimeFinance 4.1-4.3, 1.3, 2.2, 5.3 read on main; formal-mathfin credit checked at the named commit. One-tactic probes close no theorem. Dependency check: 0 problems. Automatic checks all passed; Suggested.lean elaborates with four sorry warnings only. Two format notes.",
+  "text": "6340152e47414322",
+  "supplier_gaps": "add"
+ }
+}
