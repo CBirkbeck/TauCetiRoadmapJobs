@@ -1,0 +1,16 @@
+{
+ "review": {
+  "status": "accepted",
+  "reviewer": "independent-review-PRREVIEW-FlatCohomologyOfHenselianAndCompleteRings~3",
+  "head": "769a74a415ea79e7d0cdb9e8ed51907ffcb6e23c",
+  "pr": 2272,
+  "folder": "FlatCohomologyOfHenselianAndCompleteRings",
+  "date": "2026-12-10",
+  "findings": 0,
+  "blocking": 0,
+  "corrections": 0,
+  "format_notes": 2,
+  "notes": "incremental re-review of 18 changed lines since 78fa45e. Checked: the six small corrections of the previous review, all repaired (the two Tau Ceti declarations opened at the pin; the routes of 1.4, 1.6 and 2.6 read against CS24 at the proof of Lemma 5.6.5, Example 5.6.7 and the proof of Corollary 5.6.13; PurityForFlatCohomology 3.4 and 7.10 and the two sibling READMEs at this head); the title and description against the head and the folder's change, no sentence contradicted; the automatic checks (all passed), the dependency check (0 problems), elaboration of Suggested.lean (sorry the only warning). Two format notes carried (library line numbers, two unused supplier rows).",
+  "text": "d61da61d35ec2c2f"
+ }
+}
