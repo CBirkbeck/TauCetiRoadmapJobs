@@ -1,0 +1,17 @@
+{
+ "review": {
+  "status": "accepted",
+  "reviewer": "independent-review-PRREVIEW-QWittVectors~8",
+  "head": "f451ded801694055bc17a9d6eff555e68230bb70",
+  "pr": 5319,
+  "folder": "QWittVectors",
+  "date": "2026-12-10",
+  "findings": 0,
+  "blocking": 0,
+  "corrections": 4,
+  "format_notes": 2,
+  "notes": "review of the change against main: 34 changed lines since 32c9f79. Checked the new §1.10 (prime-to-p decomposition of big Witt rings): its statement, operator laws, proof steps and four Checks were computed on S=∅, Div(6) at p=3, {1,5,7} at p=5, {1,2,3,4} and {1,3} at p=2; it agrees with hesselholt Proposition 1.10 (p. 12); its seven Tau Ceti declarations exist at the manifest pin f98bd9c but not at the pin the README names (C02). The replacement of gap:cohomology-completion by DerivedModuleAlgebra §1.10 in §9.5, the Layer 9 dependencies, the scope and the supplier contract was checked against that section at this head (it states every law §9.5 uses) and the contract locator against Wagner Lemma 4.25 (pp. 64-65). Also checked: the RefinedTraceMethodsPartII consumer line against main, and the pull request text. Merge-base README compared layer by layer: nothing removed or retitled. Dependency check: 0 problems. Elaboration of Suggested.lean at the pins: exit 0, two sorry warnings, #check types unchanged. Automatic checks: the two TeX hits are real (N01); six supplier gaps inherited from main (C04, untouched). C03 (pinned Tau Ceti now realises Layer 1 and the ghost-image headline) is on untouched text. The seeded sample lies outside the changed passages.",
+  "text": "59b069c1c5401bcd",
+  "supplier_gaps": "add"
+ }
+}
