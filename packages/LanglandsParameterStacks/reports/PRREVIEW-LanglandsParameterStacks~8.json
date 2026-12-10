@@ -1,0 +1,28 @@
+{
+ "review": {
+  "status": "accepted",
+  "reviewer": "independent-review-PRREVIEW-LanglandsParameterStacks~8",
+  "head": "55cb48fac3bdf98887ad906d6f476b9f6dceabe7",
+  "pr": 5059,
+  "folder": "LanglandsParameterStacks",
+  "date": "2026-12-10",
+  "findings": 0,
+  "blocking": 0,
+  "corrections": 2,
+  "format_notes": 0,
+  "notes": "review of the change against main: 20 changed lines since b1afaa5. Checked the added section 2.16 (statement, two consequences, four Checks, each computed), the three added list lines, Lawrence-Sawin Definitions 5.34, 5.36 and Lemma 5.37 (pp. 55-56) and Fargues-Scholze p. 287 against the text, ReductiveGroups layer 6, the consumer MordellLawrenceVenkateshPartII 2.3, duplication against all roadmaps and the pinned libraries. Seeded sample: 2.3 falls in affected text and was checked; the other fourteen targets are untouched. Automatic checks all passed in the worker's run; dependency check rerun with 0 problems; Suggested.lean elaborates with no output. Two small corrections (cite ArithmeticGaloisRepresentations 1.17 as the connected case; the description does not name the gap 2.16 closes), none blocking.",
+  "text": "623c1d68783e0d9f",
+  "supplier_gaps": "add",
+  "carried": {
+   "from": "55cb48fac3bdf98887ad906d6f476b9f6dceabe7",
+   "head": "91d4fd4c9480ada1d2230bb68db9cc5733503766",
+   "findings": 2,
+   "lines": 8,
+   "folders": [
+    "LanglandsParameterStacks"
+   ],
+   "corrections": true,
+   "onto": "c5d5a1e250518d15fb0c9c6c151b02e176074ced"
+  }
+ }
+}
