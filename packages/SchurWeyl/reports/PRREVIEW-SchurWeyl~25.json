@@ -1,0 +1,17 @@
+{
+ "review": {
+  "status": "accepted",
+  "reviewer": "independent-review-PRREVIEW-SchurWeyl~25",
+  "head": "5c0b8084eea8ea66bea6cd15b479a07d7e8b2677",
+  "pr": 5317,
+  "folder": "RepresentationTheory/SchurWeyl",
+  "date": "2026-12-10",
+  "findings": 0,
+  "blocking": 0,
+  "corrections": 5,
+  "format_notes": 0,
+  "notes": "review of the change against main: 81 changed lines since 32c9f79. Checked the new sections 7.10 (Littlewood-Richardson rule in Lambda_R) and 7.11 (evacuation and the reverse complement): statements, routes and every Check recomputed (all true); every cited Tau Ceti declaration opened at the pin; a scratch statement of 7.10 elaborates. Also checked the guide sentence, the consumer and scope lines, the module docstring the change contradicts, and the description. Seeded sample: only 7.11 falls in the change (it cites no source); the other seeded targets are in untouched text. Automatic checks all passed; the inherited-gap line was set aside as a false positive (the token names another roadmap's gap, which 10.10 meets). Dependency check: 0 problems. Suggested.lean elaborates with 51 sorry warnings and nothing else. Ownership: SymmetricFunctions on main leaves the rule and evacuation to SchurWeyl; nothing shared. Five small corrections: undeclared code-font names in 7.10-7.11; docstring reasons false at the pin; 7.10 counts with a different tableau carrier than the theorem it cites; one sentence of the description; one untouched-text duplication of the pinned finite rule.",
+  "text": "69488c50cd567078",
+  "supplier_gaps": "add"
+ }
+}
