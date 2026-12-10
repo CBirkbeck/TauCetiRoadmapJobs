@@ -749,8 +749,7 @@
             "target:1.1",
             "target:2.2",
             "roadmap:EnhancedDerivedSheaves E0.8",
-            "roadmap:EnhancedDerivedSheaves E5:presentability.2",
-            "gap:cardinal-interchange"
+            "roadmap:EnhancedDerivedSheaves E5:presentability.2"
           ],
           "api": [],
           "tests": [
@@ -1561,17 +1560,6 @@
       "needs": "For every pair of uncountable strong limit cutoffs κ≤λ and every common light presentation of total size less than κ as defined in Conventions, provide light, compact-Hausdorff and cutoff realization functors with coherent natural comparisons identifying the free integer objects, their solidification units and measure Dirac maps, preserving the specified colimit cocones, and commuting with derived tensor, internal Hom and compatible analytic scalar extension whenever the objects compared have such presentations.",
       "supplier": "VStackSheavesAndLisseCategories",
       "section": "VS2.2, Analytic measures and complete modules; VS2.1 integer free measures"
-    },
-    {
-      "slug": "cardinal-interchange",
-      "title": "Abstract cardinal-filtered colimits and cardinal-small limits",
-      "neededBy": [
-        "4.1"
-      ],
-      "detail": "EnhancedDerivedSheaves E0.8 defines cardinal filteredness and E5:presentability.2 constructs spectra, but neither section states the full interchange for spaces and spectra. The spaces assertion is HTT Proposition 5.3.3.3, HTT line 18705; stabilization gives the spectral assertion. The supplier extension is in that roadmap’s categorical direction.",
-      "needs": "For every infinite regular κ, every small κ-filtered ∞-category J and every κ-small simplicial set K, colim_J:Fun(J,C)→C preserves K-indexed limits, for C=Spaces and for C=Sp(Spaces_*) of E5:presentability.2.",
-      "supplier": "EnhancedDerivedSheaves",
-      "section": "E0.8 and E5:presentability.2; proposed EnhancedDerivedSheaves, Part II, cardinal interchange"
     },
     {
       "slug": "light-countable-ab6",
