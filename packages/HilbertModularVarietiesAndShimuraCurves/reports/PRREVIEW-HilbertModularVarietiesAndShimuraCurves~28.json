@@ -1,0 +1,29 @@
+{
+ "review": {
+  "status": "accepted",
+  "reviewer": "independent-review-PRREVIEW-HilbertModularVarietiesAndShimuraCurves~28",
+  "head": "4f8d0724a0a031773b6f0adb419c16d202a80cdc",
+  "pr": 5144,
+  "folder": "HilbertModularVarietiesAndShimuraCurves",
+  "date": "2026-12-10",
+  "findings": 0,
+  "blocking": 0,
+  "corrections": 1,
+  "format_notes": 0,
+  "notes": "incremental re-review of 0 changed lines since 15d8cfd; checked the pull request's title and description against this head (one small correction: seven of the eight named pull requests also conflict in QuaternionArithmetic, verified by three-way merges with their heads); D01 resolved (HodgeTateAndCanonicalSubgroups 5.15 no longer calls H2.10 restricted); consumer citations of H2.10 reread; adversarial rows with computed values for H2.10 as cited; dependency check 0 problems; Suggested.lean elaborates (exit 0); automatic checks all passed; seeded sample falls in no changed passage.",
+  "text": "74dc7a5d5143e4ea",
+  "supplier_gaps": "add",
+  "carried": {
+   "from": "4f8d0724a0a031773b6f0adb419c16d202a80cdc",
+   "head": "4f8d0724a0a031773b6f0adb419c16d202a80cdc",
+   "findings": 1,
+   "lines": 0,
+   "folders": [],
+   "corrections": true
+  },
+  "rewrote": {
+   "from": "618b53e40e863d2c",
+   "to": "74dc7a5d5143e4ea"
+  }
+ }
+}
