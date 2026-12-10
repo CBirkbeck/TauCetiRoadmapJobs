@@ -1,0 +1,28 @@
+{
+ "review": {
+  "status": "accepted",
+  "reviewer": "independent-review-PRREVIEW-GeometricSatakeAndFusionPartII~8",
+  "head": "ccdc014beeda578d3afbe44032211f7067d5db6e",
+  "pr": 4856,
+  "folder": "GeometricSatakeAndFusionPartII",
+  "date": "2026-12-10",
+  "findings": 0,
+  "blocking": 0,
+  "corrections": 5,
+  "format_notes": 2,
+  "notes": "review of the change against main: 17 changed lines since cc01c42. Checked the new §7.9 (statement, route, both Checks computed for GL2 at hyperspecial and Iwahori level, the SU3 and ramified U3 controls, generality at every p), its three supplier citations (GS4 §4.17, RG2.3.4, RG2.4.3) and the two added list sentences; KZ Theorem 4.4.4 p. 43 and §5.2.1 p. 49 read at their locators; no seeded-sample target lies in changed or affected text; previous review's remarks rechecked (description remark repaired, the others stand as non-blocking); dependency check 0 problems; Suggested.lean elaborates with no output; automatic checks all passed. Two small corrections on the change, three on untouched text, two format notes.",
+  "text": "b72e94bbb63adbd7",
+  "supplier_gaps": "add",
+  "carried": {
+   "from": "ccdc014beeda578d3afbe44032211f7067d5db6e",
+   "head": "9a2c997f1c801cbd01bab4784777655b5142fe82",
+   "findings": 2,
+   "lines": 4,
+   "folders": [
+    "GeometricSatakeAndFusionPartII"
+   ],
+   "corrections": true,
+   "onto": "3163b67968426f84c76fb7fa70e1dd28d7dc05ce"
+  }
+ }
+}
