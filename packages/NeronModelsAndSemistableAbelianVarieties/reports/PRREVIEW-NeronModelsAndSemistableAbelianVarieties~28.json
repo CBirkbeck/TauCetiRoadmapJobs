@@ -1,0 +1,28 @@
+{
+ "review": {
+  "status": "accepted",
+  "reviewer": "independent-review-PRREVIEW-NeronModelsAndSemistableAbelianVarieties~28",
+  "head": "858b07dede9cb68e637e294c90aff6e13da29d8c",
+  "pr": 4811,
+  "folder": "NeronModelsAndSemistableAbelianVarieties",
+  "date": "2026-12-10",
+  "findings": 0,
+  "blocking": 0,
+  "corrections": 2,
+  "format_notes": 0,
+  "notes": "review of the change against main: 31 changed lines since 5255483. Checked the supplier addition §4.15, its two Checks (type IV for y² = x³ + p², non-split I₄), the added consumer line and reference entry against Lorenzini p. 2032, Werner Prop. 5.1 and LogicAndDefinabilityInNumberTheory §2.10; of the seeded sample only 4.6 falls in affected text and its Werner locators were read. Adversarial table with computed values; duplication searched on main and the open heads; dependency check 0 problems; automatic checks all passed; Suggested.lean (unchanged) elaborates with sorry warnings only; head merges with main. Two small corrections, both in untouched text (Layer 4 scope sentences now out of date; 4.6's lattice pairing is in the pinned Tau Ceti). Previous review had no finding; its title-count remark is repaired.",
+  "text": "6f19e8de2a7354fb",
+  "supplier_gaps": "add",
+  "carried": {
+   "from": "858b07dede9cb68e637e294c90aff6e13da29d8c",
+   "head": "88764a502eee7ddd2eb1e0835488cf690bcb71d2",
+   "findings": 1,
+   "lines": 4,
+   "folders": [
+    "NeronModelsAndSemistableAbelianVarieties"
+   ],
+   "corrections": true,
+   "onto": "35c164154fef7d35349e083f6edd690fde394317"
+  }
+ }
+}
