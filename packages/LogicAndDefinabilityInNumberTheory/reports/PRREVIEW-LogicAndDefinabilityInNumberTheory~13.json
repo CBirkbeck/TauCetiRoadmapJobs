@@ -1,0 +1,28 @@
+{
+ "review": {
+  "status": "accepted",
+  "reviewer": "independent-review-PRREVIEW-LogicAndDefinabilityInNumberTheory~13",
+  "head": "55cb48fac3bdf98887ad906d6f476b9f6dceabe7",
+  "pr": 5059,
+  "folder": "LogicAndDefinabilityInNumberTheory",
+  "date": "2026-12-10",
+  "findings": 0,
+  "blocking": 0,
+  "corrections": 3,
+  "format_notes": 0,
+  "notes": "review of the change against main: 38 changed lines since b1afaa5. Checked the three supplier contracts replacing declared gaps against ShimuraVarieties 3.17 and 3.20 and AbelianSchemesAndArithmeticModuliPartII B2.25 at this head, and 9 source locators (Pila 2009 Def. 3.2, Prop. 3.4, Thm 3.5; Peterzil-Starchenko Thm 4.4, Cor. 4.5; van den Dries-Miller 4.2 and 5.1(3); Mok-Pila-Tsimerman Thms 2.1, 2.2); sampled target 6.15 checked in full, the rest of the sample lies in untouched, unaffected text. Routes of 6.8, 6.10, 6.14-6.16 recomputed with instances. Dependency check: 0 problems, no UPWARD or CYCLE. Automatic checks all passed; Suggested.lean elaborates with eleven sorry warnings only. Three small corrections (ownership sentences still credit B2.6; misattributed citation at van den Dries-Miller 4.2; one inherited gap in untouched text). The branch tip has moved to 25b3017 without changing this folder.",
+  "text": "1499c90e1dec7bc9",
+  "supplier_gaps": "add",
+  "carried": {
+   "from": "55cb48fac3bdf98887ad906d6f476b9f6dceabe7",
+   "head": "b8ae355f13fc5f6b2d3a37a50d4f79fd62c1c228",
+   "findings": 2,
+   "lines": 12,
+   "folders": [
+    "LogicAndDefinabilityInNumberTheory"
+   ],
+   "corrections": true,
+   "onto": "5c4f6d4b3d21456658a402c8ed49a479927d9f58"
+  }
+ }
+}
