@@ -31,3 +31,23 @@ licence_class = "open-repository"
 status = "certified"
 accessed = "2026-11-24"
 cited_for = ["5.3a"]
+
+[[source]]
+id = "Diamond22"
+authors = "Fred Diamond"
+title = "Compactifications of Iwahori-level Hilbert modular varieties"
+year = 2022
+venue = "JNT, vol 263 (2024), pp. 255-296"
+doi = "10.1016/j.jnt.2024.04.009"
+arxiv = "2211.06922v2"
+locator_scheme = "section"
+locator = "§2.2"
+url = "https://arxiv.org/abs/2211.06922v2"
+fetched_from = "https://arxiv.org/pdf/2211.06922v2"
+fetched_at = "2026-12-10T01:26:59Z"
+sha256 = "01ab6d4548862f4a3437fda871515175c560ac6dfc2037041b7884f17138dda5"
+licence_class = "open-repository"
+status = "certified"
+accessed = "2026-12-10"
+version_note = "arXiv v2"
+cited_for = ["7.2"]

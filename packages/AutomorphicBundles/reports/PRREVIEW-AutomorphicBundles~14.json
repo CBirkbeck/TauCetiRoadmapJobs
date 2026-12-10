@@ -1,0 +1,17 @@
+{
+ "review": {
+  "status": "needs_changes",
+  "reviewer": "independent-review-PRREVIEW-AutomorphicBundles~14",
+  "head": "d46e653e002dbd50440c266f849acb930f3f90ac",
+  "pr": 5133,
+  "folder": "AutomorphicBundles",
+  "date": "2026-12-10",
+  "findings": 2,
+  "blocking": 2,
+  "corrections": 2,
+  "format_notes": 2,
+  "notes": "review of the change against main: 408 changed lines since 46f53a0. Checked the four new sections 11.22, 12.24, 12.25, 12.26 and the added scope, Mathlib, Tau Ceti and other-roadmap contract lines; their internal citations (0.4, 5.10, 7.1-7.5, 11.1, 11.15, 11.19, 11.20, 12.2-12.19); supplier citations ShimuraCompactifications 4.3, 4.10, 7.3 and SchemeAndStackFoundations 1.22, 2.23a (the latter added in this pull request); 15 Tau Ceti and 6 Mathlib declarations at the pins; an adversarial table of 23 rows. Findings: R01 finiteness of Hilbert cusps in 12.25 uncited (AdelicAlgebraicGroups 3.1, 3.4 supply it); R02 second owner of the Hilbert constant-term module beside IntegralIwasawaTheory 9.3. Seeded sample: no target in a changed passage; 12.12 and 12.19 read for what they state, sources not in cache. Automatic checks all passed; depcheck 0 problems; Suggested.lean unchanged and elaborates with one sorry warning. Previous review's format note (PadicPeriodRings range) not repaired, carried as an untouched-text note.",
+  "text": "3833ba6ebf74260f",
+  "supplier_gaps": "add"
+ }
+}
