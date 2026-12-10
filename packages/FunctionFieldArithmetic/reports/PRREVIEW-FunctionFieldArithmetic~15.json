@@ -1,0 +1,27 @@
+{
+ "review": {
+  "status": "accepted",
+  "reviewer": "independent-review-PRREVIEW-FunctionFieldArithmetic~15",
+  "head": "55cb48fac3bdf98887ad906d6f476b9f6dceabe7",
+  "pr": 5059,
+  "folder": "FunctionFieldArithmetic",
+  "date": "2026-12-10",
+  "findings": 0,
+  "blocking": 0,
+  "corrections": 2,
+  "format_notes": 3,
+  "notes": "review of the change against main: 241 changed lines since b1afaa5. Recomputed the four new sections (0.4, 6.8, 6.9, 7.7) and their Checks; resolved on main every section they cite (AlgebraicCurves 4.3, JacobianChallenge A.2 and B.2, AnalyticNumberTheoryPartII 5.3k, AdelicAlgebraicGroups 1.5, ReductiveGroupsPartII RG2.4.4, ArithmeticGaloisDuality R02.3.2); read Dor23 Remark A.2 at its locator (Arm67 not readable); checked the consumer's citations at this head and the pull request's text. The seeded sample lies in untouched text. Automatic checks: dependency check 0 problems; Suggested.lean (unchanged) elaborates with sorry warnings only; ten TeX-syntax hits set aside as code spans over a line break. Two small corrections (one in untouched text), three format notes, one question, one fact for the human reviewers.",
+  "text": "0b98ba42a61a0d59",
+  "carried": {
+   "from": "55cb48fac3bdf98887ad906d6f476b9f6dceabe7",
+   "head": "67e0f31bb3eb6d9e3292dcc98e32d293cca4956a",
+   "findings": 1,
+   "lines": 64,
+   "folders": [
+    "FunctionFieldArithmetic"
+   ],
+   "corrections": true,
+   "onto": "af1d32f583fdb635da25b7e51d66c95db3d62dc9"
+  }
+ }
+}
