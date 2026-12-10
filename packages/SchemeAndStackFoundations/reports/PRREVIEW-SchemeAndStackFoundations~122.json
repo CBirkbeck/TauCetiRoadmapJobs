@@ -1,0 +1,28 @@
+{
+ "review": {
+  "status": "accepted",
+  "reviewer": "independent-review-PRREVIEW-SchemeAndStackFoundations~122",
+  "head": "d46e653e002dbd50440c266f849acb930f3f90ac",
+  "pr": 5133,
+  "folder": "SchemeAndStackFoundations",
+  "date": "2026-12-10",
+  "findings": 0,
+  "blocking": 0,
+  "corrections": 2,
+  "format_notes": 2,
+  "notes": "review of the change against main: 325 changed lines since 46f53a0. Checked the new sections 2.23a and 2.23b, the sentences appended to Layer 2's Dependencies and to the scope, the five new supplier-contract entries and the reference: every Check and route step recomputed (adversarial table with values), 33 library declarations opened at the pin, Silliman 2020 Proposition 8.2 read at its locator (the roadmap's per-character bound is what its proof gives; one source gap recorded), 2 cross-roadmap citations resolved on main, the README at the merge base compared (nothing removed or renumbered). The seeded sample's 15 targets lie in untouched, unaffected text. Automatic checks all passed; dependency check 0 problems; Suggested.lean elaborates with 66 sorry warnings only (no Lean change in the pull request). Same head as the previous review, which had no findings. Two small corrections (needs line of 2.23a lacks the input for coherence of the push-forward; one target is a single library lemma) and two format notes, none blocking.",
+  "text": "3833ba6ebf74260f",
+  "supplier_gaps": "add",
+  "carried": {
+   "from": "d46e653e002dbd50440c266f849acb930f3f90ac",
+   "head": "26d262a4a5e0532d4e1c108ae878775950883d97",
+   "findings": 2,
+   "lines": 18,
+   "folders": [
+    "SchemeAndStackFoundations"
+   ],
+   "corrections": true,
+   "onto": "0aa34a7d68ec2e3155824ec4b37aad4f306cdb7d"
+  }
+ }
+}
