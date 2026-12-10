@@ -1,0 +1,17 @@
+{
+ "review": {
+  "status": "accepted",
+  "reviewer": "independent-review-PRREVIEW-MarkovDiffusionOperators~13",
+  "head": "203fadb0406fa5f00f394ea22a18da0f7a522123",
+  "pr": 5275,
+  "folder": "MarkovDiffusionOperators",
+  "date": "2026-12-10",
+  "findings": 0,
+  "blocking": 0,
+  "corrections": 1,
+  "format_notes": 1,
+  "notes": "incremental re-review of 25 changed lines since 9e7230b. Checked: the three remarks of the previous review (all repaired); every changed passage recomputed (adjoint and weak hypo-ellipticity against the R x N example, LS => P expansion, the LS(C) criterion route with its integrability, cutoffs and second derivative, the local Bobkov converse at first and second order, right-continuity in the enlargement route, operator monotonicity through closed forms and the counterexample to the operator-domain inclusion); the two Tau Ceti paths and two Mathlib thickening lemmas at the pin; the UO-D06 citation on main; the description against the head (one small correction). Seeded sample: only 4.1 lies in changed text, its BGL locator unreadable (paywalled). Automatic checks all passed; dependency check 0 problems; Suggested.lean elaborates with ten sorry warnings only and is unchanged; nothing changed outside the folder.",
+  "text": "01f9a4fc3c9211d7",
+  "supplier_gaps": "add"
+ }
+}
