@@ -1,0 +1,17 @@
+{
+ "review": {
+  "status": "accepted",
+  "reviewer": "independent-review-PRREVIEW-CertifiedModularFunctionComputation~5",
+  "head": "764641e9ac4ced11bd5e06e01cae44483ae5af11",
+  "pr": 5005,
+  "folder": "CertifiedModularFunctionComputation",
+  "date": "2026-12-10",
+  "findings": 0,
+  "blocking": 0,
+  "corrections": 0,
+  "format_notes": 3,
+  "notes": "Full re-review. Previous small corrections C01-C03 repaired, C04 repaired in prose (generated list left to humans). All 15 sampled targets and both Lean headlines recomputed (adversarial table, 21 rows); 6 source locators checked in BMR2022 and MagnussonRaum2022; 14 library declarations opened at the pins, including Nat.Partition.genFun/hasProd_genFun for the rewritten 4.3; 18 cross-roadmap citations resolved (6 roadmaps on main, 4 open heads). Automatic checks all passed; depcheck 0 problems; Suggested.lean elaborates with sorry as the only warning; one-tactic probes close nothing.",
+  "text": "f00342a2edd48ec7",
+  "supplier_gaps": "add"
+ }
+}
