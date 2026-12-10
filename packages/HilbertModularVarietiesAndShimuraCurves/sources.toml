@@ -76,3 +76,20 @@ status = "certified"
 accessed = "2026-11-07"
 version_note = "arXiv v2"
 cited_for = ["R18.3.29", "R18.4.24a", "R18.4.27", "R18.4.34", "R18.4.35"]
+
+[[source]]
+id = "DP94"
+authors = "Pierre Deligne; Georgios Pappas"
+title = "Singularités des espaces de modules de Hilbert, en les caractéristiques divisant le discriminant"
+year = 1994
+venue = "Compositio Mathematica 90 (1994), 59-79"
+locator_scheme = "section"
+locator = "§2.4, p.65"
+url = "https://www.numdam.org/item/CM_1994__90_1_59_0.pdf"
+fetched_from = "https://www.numdam.org/item/CM_1994__90_1_59_0.pdf"
+fetched_at = "2026-12-10T01:56:19Z"
+sha256 = "bc795da7fcc57b4b5fd2257bc22fc2187c98bf70eaeb1f7efddc92f4af58c2d5"
+licence_class = "open-repository"
+status = "certified"
+accessed = "2026-12-10"
+cited_for = ["H2.1", "H2.2", "H2.2b", "H2.3", "H2.4", "H2.5", "H2.5a", "H2.10", "H6.3"]
