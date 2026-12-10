@@ -1,0 +1,28 @@
+{
+ "review": {
+  "status": "accepted",
+  "reviewer": "independent-review-PRREVIEW-ToroidalEmbeddings~4",
+  "head": "567071bfbee1f08d4efa0d466fa193b20561dccd",
+  "pr": 4801,
+  "folder": "ToroidalEmbeddings",
+  "date": "2026-12-10",
+  "findings": 0,
+  "blocking": 0,
+  "corrections": 1,
+  "format_notes": 0,
+  "notes": "incremental re-review of 6 changed lines since cff639b; checked the scope sentence against CrystallineCohomology CR.5:log-algebra.7-10 at this head, both earlier small corrections (repaired), the title and description against the head and the diff of both folders (one small correction on the summary's resolution clause), instances for log etale cancellation and Tor-independence; no sampled target falls in the change; gate passed, depcheck 0 problems, Suggested.lean elaborates with sorry the only warning",
+  "text": "975fc5cc19d70c5e",
+  "carried": {
+   "from": "567071bfbee1f08d4efa0d466fa193b20561dccd",
+   "head": "567071bfbee1f08d4efa0d466fa193b20561dccd",
+   "findings": 1,
+   "lines": 0,
+   "folders": [],
+   "corrections": true
+  },
+  "rewrote": {
+   "from": "c352a94c51cb1ced",
+   "to": "975fc5cc19d70c5e"
+  }
+ }
+}
