@@ -1,0 +1,28 @@
+{
+ "review": {
+  "status": "accepted",
+  "reviewer": "independent-review-PRREVIEW-SheafConvolutionOnAbelianVarieties~8",
+  "head": "89b57a9ade4a380532aa073f4a01855269fcd10c",
+  "pr": 5059,
+  "folder": "SheafConvolutionOnAbelianVarieties",
+  "date": "2026-12-10",
+  "findings": 0,
+  "blocking": 0,
+  "corrections": 2,
+  "format_notes": 1,
+  "notes": "review of the change against main: 8 changed lines since b1afaa5. Checked the four replaced README lines (the §9.3 route and Needs line, the Layer 9 Dependencies, the ShimuraData supplier paragraph) against ShimuraData §3.19 at this head and CDK Theorem 1.1 and Corollary 1.3; §9.4 of the seeded sample (LS Proposition 4.11), the only sampled target in affected text; six cross-roadmap citations resolved; three Tau Ceti declarations opened at the pin; all automatic checks passed; dependency check 0 problems; Suggested.lean elaborates with sorry warnings only. Small corrections: the §9.3(c) route uses ComplexComparisonPartII §C4.5 without listing it (carried from the previous review, unrepaired); 17 supplier contracts inherited from main. One format note on untouched line-number locators.",
+  "text": "75993f3ac5eae305",
+  "supplier_gaps": "add",
+  "carried": {
+   "from": "89b57a9ade4a380532aa073f4a01855269fcd10c",
+   "head": "c23a936d29ec7ce6683c7ddd3f62b8af444d9bf0",
+   "findings": 1,
+   "lines": 6,
+   "folders": [
+    "SheafConvolutionOnAbelianVarieties"
+   ],
+   "corrections": true,
+   "onto": "a0878050386486f4f934b45c89b78114531949e1"
+  }
+ }
+}
