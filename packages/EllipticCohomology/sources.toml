@@ -1,0 +1,36 @@
+schema = "tauceti-roadmap-sources/v1"
+roadmap = "EllipticCohomology"
+
+[[source]]
+id = "lurie-elliptic-ii"
+authors = "Jacob Lurie"
+title = "Elliptic Cohomology II: Orientations"
+year = 2018
+locator_scheme = "theorem"
+locator = "Theorem 5.0.2; Remarks 5.0.6–5.0.7"
+url = "https://www.math.ias.edu/~lurie/papers/Elliptic-II.pdf"
+fetched_from = "https://www.math.ias.edu/~lurie/papers/Elliptic-II.pdf"
+fetched_at = "2026-12-10T19:31:54Z"
+sha256 = "741e87d7eed621a2f4c4f91ed7ba2a255b47255a16644d55e7b5f6270e22ee5d"
+licence_class = "author-page"
+status = "certified"
+accessed = "2026-12-10"
+cited_for = ["E2.6"]
+
+[[source]]
+id = "goerss-tmf"
+authors = "Paul G. Goerss"
+title = "Topological modular forms (aftern Hopkins, Miller, and Lurie)"
+year = 2009
+arxiv = "0910.5130v1"
+locator_scheme = "theorem"
+locator = "Theorem 3.6"
+url = "https://arxiv.org/abs/0910.5130v1"
+fetched_from = "https://arxiv.org/pdf/0910.5130v1"
+fetched_at = "2026-12-10T19:32:03Z"
+sha256 = "ca808b23bf2b22bf0fe1a7ef39f59b3c732a0538371a33200b6025915c9258d8"
+licence_class = "open-repository"
+status = "certified"
+accessed = "2026-12-10"
+version_note = "arXiv v1"
+cited_for = ["E2.2", "E2.6"]
