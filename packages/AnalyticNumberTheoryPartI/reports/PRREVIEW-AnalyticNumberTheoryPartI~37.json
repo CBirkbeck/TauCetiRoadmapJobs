@@ -1,0 +1,26 @@
+{
+ "review": {
+  "status": "accepted",
+  "reviewer": "independent-review-PRREVIEW-AnalyticNumberTheoryPartI~37",
+  "head": "34f1e051cf1d4dcc407a070147fcc1b3b8f5ace5",
+  "pr": 4811,
+  "folder": "AnalyticNumberTheoryPartI",
+  "date": "2026-12-10",
+  "findings": 0,
+  "blocking": 0,
+  "corrections": 0,
+  "format_notes": 3,
+  "notes": "incremental re-review of 0 changed lines since a1addea; this round checked the pull request's title and description against the head: the sentences on §1.10, linnik_least_prime, the §0.6 Bombieri locator, the Lean files changed (three, all named), the second statement of Linnik's theorem in RieszSumsOverPrimesAndExceptionalZeros §1.7b on main and the conflict with #3027 (trial three-way merge: one docstring hunk in Suggested.lean, none in the README) all agree with the head. None of the fifteen seeded targets lies in changed text. Automatic checks all passed; dependency check 0 problems; Suggested.lean elaborates with 63 sorry warnings and no error. D01 (second owner of Linnik's theorem) stands, deferred. Three format notes carried over in untouched text. The quoted description is cut near its end; the remainder was not read.",
+  "deferred": [
+   {
+    "id": "D01",
+    "severity": "P2",
+    "title": "Linnik's theorem already has an owner, so §1.10 gives it a second one, and a third once #3027 merges",
+    "where": "GaloisSectionsPadicPeriodMaps README, its four citations of §1.10, this pull request",
+    "raised": "PRREVIEW-AnalyticNumberTheoryPartI~31"
+   }
+  ],
+  "text": "8299ec86fcb4fd49",
+  "supplier_gaps": "add"
+ }
+}
