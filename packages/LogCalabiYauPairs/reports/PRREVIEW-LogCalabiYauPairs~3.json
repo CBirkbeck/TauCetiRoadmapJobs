@@ -1,0 +1,17 @@
+{
+ "review": {
+  "status": "needs_changes",
+  "reviewer": "independent-review-PRREVIEW-LogCalabiYauPairs~3",
+  "head": "08eb5005e909b4868d06cddb4a68038a7fa3d034",
+  "pr": 4246,
+  "folder": "LogCalabiYauPairs",
+  "date": "2026-12-10",
+  "findings": 1,
+  "blocking": 1,
+  "corrections": 1,
+  "format_notes": 1,
+  "notes": "incremental re-review of 99 changed lines since b749460. Checked: every changed passage; the seven earlier small corrections and format notes (six repaired, the missing Suggested.lean carried); the new supplier sections ShimuraCompactifications 0.22 and SchemeAndStackFoundations 5.13 against their uses in 4.2, 5.3 and 7.1; Liedtke Theorems 4.4, 4.5, Definition 7.5 and Merindol Theoreme 4.5 (1) read at their locators; the embedded Lean block elaborated at this head's pins (sorry the only warning) and recomputed for n = 1, 2, 8, 9 without the dropped evenness hypothesis; dependency check 0 problems; automatic checks: one failure, the missing Suggested.lean, real and carried as a small correction; pull request text agrees with the head. One finding (P2): the route of 5.3 item 4 uses the classification of minimal irrational ruled surfaces, which has no owner.",
+  "text": "82f68d78c582b74f",
+  "supplier_gaps": "add"
+ }
+}
