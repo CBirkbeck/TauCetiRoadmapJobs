@@ -1,0 +1,17 @@
+{
+ "review": {
+  "status": "accepted",
+  "reviewer": "independent-review-PRREVIEW-AutomorphicFormsOnReductiveGroups~28",
+  "head": "146eab349fd296c0451114f39449a7ccefa98f68",
+  "pr": 4856,
+  "folder": "AutomorphicFormsOnReductiveGroups",
+  "date": "2026-12-10",
+  "findings": 0,
+  "blocking": 0,
+  "corrections": 0,
+  "format_notes": 1,
+  "notes": "incremental re-review of 0 changed lines since 1d53fcf; this round checked the pull request's title and description against the head: the row of 13 new units, the count of 55 units in 12 suppliers, the sources named for 2.18, 2.21 and 2.24, the skipped identifiers (each occurs in a source locator of the README), the three roadmaps cited for the first time, 37 README files and 4 Lean files, the order with #3027; no sentence contradicts the head. Citations of ArithmeticLocallySymmetricSpaces resolved again after its change outside the folder. Seeded sample: no target in a changed passage. Automatic checks all passed; depcheck 0 problems; Suggested.lean elaborates with the one sorry warning. The previous format note (N01, the meaning of real in 2.18) is carried over.",
+  "text": "f30d2e08e5ec5b25",
+  "supplier_gaps": "add"
+ }
+}
