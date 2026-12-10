@@ -1,0 +1,25 @@
+{
+ "review": {
+  "status": "accepted",
+  "reviewer": "independent-review-PRREVIEW-ExcursionOperatorsAndSpectralActionPartII~13",
+  "head": "96f2c1d8a533046de2acea36647a0acbfb624b87",
+  "pr": 4856,
+  "folder": "ExcursionOperatorsAndSpectralActionPartII",
+  "date": "2026-12-10",
+  "findings": 0,
+  "blocking": 0,
+  "corrections": 2,
+  "format_notes": 1,
+  "notes": "incremental re-review of 46 changed lines since 1b8ac42. The change is the merge of main: two BunGAndNewtonStrata contracts (weight fibres, basic Levi lifts) became citations of its sections 1.46, 1.48 and 1.49, on main. Checked: those sections and 1.47 read in full against the eight citing sections and the three changed contract paragraphs (9-row citation table); the sampled targets 2.3, 2.5, 5.1, 5.3, 6.1 that fall in the changed passages; 6 source locators (H26, HKW22, FU25) against the texts; computed instances for GL2, SL2, GL1, D^x, GL2(D) and the A1 masses; the description's paragraphs on this roadmap at the pull request's tip (folder identical there). Automatic checks all passed; depcheck 0 problems, no UPWARD or CYCLE; Suggested.lean elaborates with sorry as the only warning. Previous C01 (other adders of a section 2.17 unnamed in the description) and N01 (line-number locators) carried; C02 carried with 11 inherited contracts instead of 13.",
+  "text": "88f3e158a42712f7",
+  "supplier_gaps": "add",
+  "carried": {
+   "from": "96f2c1d8a533046de2acea36647a0acbfb624b87",
+   "head": "96f2c1d8a533046de2acea36647a0acbfb624b87",
+   "findings": 2,
+   "lines": 0,
+   "folders": [],
+   "corrections": true
+  }
+ }
+}
