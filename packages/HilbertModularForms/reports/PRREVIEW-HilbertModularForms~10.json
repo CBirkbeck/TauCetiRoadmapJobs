@@ -1,0 +1,17 @@
+{
+ "review": {
+  "status": "needs_changes",
+  "reviewer": "independent-review-PRREVIEW-HilbertModularForms~10",
+  "head": "5556c3e1c525717a8d2911225736116727993748",
+  "pr": 5162,
+  "folder": "HilbertModularForms",
+  "date": "2026-12-10",
+  "findings": 1,
+  "blocking": 1,
+  "corrections": 5,
+  "format_notes": 1,
+  "notes": "review of the change against main: 1182 changed lines since d53a00b. Read every added section (2.8, 2.9, 3.6, 5.7, 6.5-6.7, 7.8, 7.9), the changed 2.7 needs paragraph and the new list entries; recomputed their Checks and worked values (all correct); opened about 60 of the 131 cited Mathlib/Tau Ceti declarations at the pins (all exist, statements match); verified the Dasgupta-Kakde arXiv:2010.00657v3 locators (pp. 45-48) and Dembele-Voight (7.10)-(7.14); resolved 11 supplier citations (AdelicAlgebraicGroups 3.1, 3.6, 4.2, 5.2, 5.4; GlobalNumberFields Layers 1, 2, 7, 9; NoncommutativeAndEquivariantIwasawa F.5; GL2AutomorphicRepresentationsAndTransfer R16.1.6). Seeded sample: 2.7, 5.7, 6.5, 6.6, 7.8 in changed text. Gate passed; elaboration exit 0 with 11 sorry warnings; depcheck 0 problems; nothing outside the three folders. Finding R01 (P2): Gamma1-level cusps and constant terms owned both by 6.7 and OrdinaryAutomorphicFormsAndModularityLifting 2.13, uncited. Corrections: 2.7 needs drops 6.1-6.2; 7.9 lattice vs 5.7 scope; eight conflicting tree-wide PRs adding other 6.5/AAG 5.4; description sentences; untouched Layer 0 lacks In Tau Ceti lines.",
+  "text": "a541fbe218a11ecc",
+  "supplier_gaps": "add"
+ }
+}
