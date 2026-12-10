@@ -1,0 +1,17 @@
+{
+ "review": {
+  "status": "accepted",
+  "reviewer": "independent-review-PRREVIEW-ArithmeticFuchsianGroups~9",
+  "head": "389e90fdf7dd82142db6004140ad3a2f794a7991",
+  "pr": 5144,
+  "folder": "ArithmeticFuchsianGroups",
+  "date": "2026-12-10",
+  "findings": 0,
+  "blocking": 0,
+  "corrections": 2,
+  "format_notes": 1,
+  "notes": "review of the change against main: 351 changed lines since 280fad0. Every statement and Check of the new sections 1.8 and 1.9 recomputed (18-row adversarial table); 59 Mathlib and Tau Ceti declarations they name opened at the pins; seeded sample falls in no changed passage, Voight 38.2-38.3, Prop. 38.3.8 and Main Thm 38.4.3 checked for the sections they rely on; description read against the head; gate re-run (seven TauCeti.RealSplitting names and the four other folders of this pull request set aside as false positives); dependency check 0 problems; Suggested.lean elaborates with only sorry warnings; overlap with QuaternionArithmetic, FuchsianOrbifolds, KleinianGroups, AdelicAlgebraicGroups, QuaternionicModularForms and HilbertModularVarietiesAndShimuraCurves: nothing shared. Small corrections: no source locators in 1.8-1.9 (Voight 38.2.6-38.2.10); 1.9 mixes Tau Ceti's RealSplitting/normOneImage with Suggested.lean's own copies.",
+  "text": "b50397d16ee8f043",
+  "supplier_gaps": "add"
+ }
+}
