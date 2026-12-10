@@ -1,0 +1,17 @@
+{
+ "review": {
+  "status": "accepted",
+  "reviewer": "independent-review-PRREVIEW-PrismaticCohomologyPartII~5",
+  "head": "bcc3230433d54b29372162668e21070d61734f16",
+  "pr": 5304,
+  "folder": "PrismaticCohomologyPartII",
+  "date": "2026-12-10",
+  "findings": 0,
+  "blocking": 0,
+  "corrections": 2,
+  "format_notes": 2,
+  "notes": "review of the change against main: 24 changed lines since 88b1f7a (supplier addition §3.27 at the end of Layer 3 and one sentence appended to the downstream consumers). Checked: every clause of §3.27 and its three Checks computed (q-de Rham to crystalline at p = 2, 3; diagonal prism; finite projective versus completed base change; zero ring); its supplier citations on main (PrismaticCohomology §§1.10, 1.21, 2.1, DerivedModuleAlgebra §§1.1-1.9) and the uncited PrismaticCohomology §2.7 and DerivedDeRhamCohomology §§1.14, 1.17; the consumer HabiroCohomologyFoundations §4.26 and its contract at this head; seeded targets 3.13, 3.14, 3.16, on which §3.27 rests, against BS22 Theorems 1.16, 15.2, 15.3, BL22 Proposition 5.1.1, Example 5.1.4, Lemma 5.1.7, Remark 5.1.10, Corollaries 5.2.11, 5.2.14, BMS2 Proposition 5.8, BMS1 Lemma 6.10 and Proposition 6.12, all holding; the other seeded targets lie in untouched, unaffected text. Small corrections: the Needs line of §3.27 cites PrismaticCohomology §1.10 (finite Tor amplitude only) and omits §2.7 and DerivedDeRhamCohomology §§1.14, 1.17; the consumer sentence names HabiroCohomologyFoundations §4.26, which cites §3.27 only through its contract. Automatic checks: dependency check 0 problems; elaboration of Suggested.lean exits 0 with no output (0 declarations); every counter of the rerun 0 except edits in the pull request's other roadmap folders, which have their own reviews; no hidden characters or markup in the added lines.",
+  "text": "7860b0943b30d6ee",
+  "supplier_gaps": "add"
+ }
+}
