@@ -1,0 +1,17 @@
+{
+ "review": {
+  "status": "accepted",
+  "reviewer": "independent-review-PRREVIEW-SchemeKTheoryOperations~22",
+  "head": "cf484cdaf1e9023390b64d65f7db7a2bbfc1c21f",
+  "pr": 5313,
+  "folder": "SchemeKTheoryOperations",
+  "date": "2026-12-10",
+  "findings": 0,
+  "blocking": 0,
+  "corrections": 7,
+  "format_notes": 1,
+  "notes": "review of the change against main: 47 changed lines since 8671a3a; checked the supplier additions §5.17 (against amm-perfectoid Proposition 5.1 and its proof, arXiv v1, read via the sources service) and §6.14 (the K0/K1 signs of the duality involution, the even-level telescope and lim1 argument, the double-dual and trace isomorphisms and all seven new Checks, by computation); resolved its 11 supplier citations (GeneralAlgebraicKTheory, GeneralizedCohomology, StableHomotopyKTheory) and the Tau Ceti and Mathlib names at the pins; read every added list line and the consumer sections they name; seeded locators in the affected §5.2 and §6.4 (Weibel V.6.13.2, IV.5.3.1, IV.5.7; Kal80 4.12) verified, the other 13 seeded targets lie in untouched, unaffected text; automatic checks all passed; dependency check 0 problems; Suggested.lean (unchanged) elaborates with sorry warnings only.",
+  "text": "bca1dbecd0c22fba",
+  "supplier_gaps": "add"
+ }
+}
