@@ -1,0 +1,17 @@
+{
+ "review": {
+  "status": "needs_changes",
+  "reviewer": "independent-review-PRREVIEW-AlgebraicModuliForArithmeticGeometry~24",
+  "head": "0eb9d1bf2270bd329319f17c7164263b58613753",
+  "pr": 4856,
+  "folder": "AlgebraicModuliForArithmeticGeometry",
+  "date": "2026-12-10",
+  "findings": 1,
+  "blocking": 1,
+  "corrections": 4,
+  "format_notes": 1,
+  "notes": "review of the change against main: 33 changed lines since cc01c42. Checked the supplier addition §7.10.3 (statement, route, both Checks, generality against the ShimuraVarietiesPartII contract it closes) and its three list lines (Layer 7 Dependencies, Downstream consumers, Kisin–Zhou reference); the seeded sample's only target in the change, §7.10.3; the Kisin–Zhou locator (arXiv v2, Corollary 5.2.7, proof p. 53) and Stacks Decent Spaces Lemma 11.4 (0BBP), Definition 11.5 remark, Section 6; SchemeAndStackFoundations §§0.8, 1.2, 1.6–1.9, 1.17–1.20, 1.24 and StackPointsAndResidualGerbes §§1.1, 1.2, 6.4 on main; ShimuraVarietiesPartII §6.3 at this head. R01 (P2): the route's last step, an étale neighbourhood with the same residue field at a point of a quasi-separated algebraic space, is stated by no cited section, no roadmap on main (an open gap of StackPointsAndResidualGerbes) and neither pinned library; the separable-point step cites nothing although SchemeAndStackFoundations §0.8 states it. Automatic checks all passed; depcheck 31 roadmaps, 144 edges, 0 problems; Suggested.lean unchanged and elaborates with five sorry warnings only. Previous review's format note on line 9333 unrepaired, carried as untouched text.",
+  "text": "1a5a4718695f8786",
+  "supplier_gaps": "add"
+ }
+}
