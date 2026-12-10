@@ -1,0 +1,28 @@
+{
+ "review": {
+  "status": "accepted",
+  "reviewer": "independent-review-PRREVIEW-PotentialAutomorphyDworkMotivesPartII~9",
+  "head": "95512eedac55b72454b85fd76c37d220cdbd9fe1",
+  "pr": 5289,
+  "folder": "PotentialAutomorphyDworkMotivesPartII",
+  "date": "2026-12-10",
+  "findings": 0,
+  "blocking": 0,
+  "corrections": 2,
+  "format_notes": 0,
+  "notes": "review of the change against main: 14 changed lines since e63e000. Checked: the diff in full (Needs line, use sentence and new coefficient-step paragraph of 7.12, Layer 7 dependencies, scope bullet, two contract sentences) and the affected 7.12 statement and 7.13; the coefficient step recomputed (degree-2 coefficient field, slope gap 2; unit-object control; Hom vanishing in rank one) and read against Drinfeld-Kedlaya arXiv v11 (Theorem 1.1.5, 1.3.2, Theorem 1.3.3, Propositions 4.1.1, 4.1.3, 4.2.3, Remarks 4.1.2, 4.2.2, Corollary 4.2.4, 5.1) and BCGNT Proposition 4.2.6; ten supplier citations of 7.12 resolved in PadicDifferentialEquationsAndRigidCohomology at this head (RD.1.32, RD.2.3, RD.3.33, RD.3.34, RD.3.37, RD.3.43, RD.3.55, RD.5.8, RD.7.7, companions contract). Previous finding R01 repaired. Of the seeded sample only 7.12 falls in changed text. Automatic checks all pass; depcheck 28 roadmaps, 147 edges, 0 problems; Suggested.lean unchanged, elaborates with nine sorry warnings only. Small corrections: 7.12 and the description disagree on which form of RD.3.55 is applied (RD.3.55 now states the coefficient form too); three gaps inherited from main in untouched text.",
+  "text": "0a8affa36e98e2b2",
+  "supplier_gaps": "add",
+  "carried": {
+   "from": "95512eedac55b72454b85fd76c37d220cdbd9fe1",
+   "head": "f47dca7dd594b3029169b0a115d71e399db0d9d6",
+   "findings": 1,
+   "lines": 2,
+   "folders": [
+    "PotentialAutomorphyDworkMotivesPartII"
+   ],
+   "corrections": true,
+   "onto": "6323f43ca6272f80854b7c70b0f201c559a95517"
+  }
+ }
+}
