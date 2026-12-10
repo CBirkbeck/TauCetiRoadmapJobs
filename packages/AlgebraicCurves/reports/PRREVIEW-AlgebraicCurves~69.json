@@ -1,0 +1,17 @@
+{
+ "review": {
+  "status": "needs_changes",
+  "reviewer": "independent-review-PRREVIEW-AlgebraicCurves~69",
+  "head": "bcc3230433d54b29372162668e21070d61734f16",
+  "pr": 5304,
+  "folder": "AlgebraicCurves",
+  "date": "2026-12-10",
+  "findings": 1,
+  "blocking": 1,
+  "corrections": 4,
+  "format_notes": 1,
+  "notes": "review of the change against main: 210 changed lines since 88b1f7a. The change is a supplier addition: §10.7, §12F and §12G, plus list lines (Layer 12 Dependencies, three downstream-consumer entries, a SchemeAndStackFoundations §4.13 supplier row and From subsection). Checked every statement and Check of the three units by computation (18 adversarial rows: cube-sum substitution, det, discriminant, uniformizer pullback, idele/lattice signs and weighted degrees on P^1 over k and R, doubled-origin non-separated target, the sextic map onto the nodal cubic and its char-2 failure). Elaborated #check of all 39 cited Mathlib and Tau Ceti declarations at the pins; all exist with the hypotheses used. One finding: §10.7's first item re-plans primality of the projective Weierstrass polynomial, already Tau Ceti WeierstrassCurve.Projective.prime_polynomial. Supplier citation SchemeAndStackFoundations §4.13 resolved on main and states what §12G uses. Consumer lines resolved: CMRankZeroConverse §6.2 (main), FunctionFieldArithmeticPartII §6.7 and GeometricFreyMazur §§6.2-10.4 (this head). New ids unused at the merge base. Seeded sample lies outside the change; Fulton locators of §10.5 (relied on by §10.7) checked; Stichtenoth2009 uncertified. Automatic checks: all passed (bare import Mathlib noted as form only). Depcheck: 30 roadmaps, 142 edges, 0 problems. Elaboration of Suggested.lean (unchanged): only the two sorry warnings. Overlap check with CanonicalModelsAndGonality, GlobalFields, JacobianChallenge: nothing shared. Small corrections: the description omits the new supplier edge, there are seven conflicting open pull requests with no stated order, and two untouched-text remarks (§8.7 names a missing declaration; 'following Stichtenoth').",
+  "text": "7860b0943b30d6ee",
+  "supplier_gaps": "add"
+ }
+}
