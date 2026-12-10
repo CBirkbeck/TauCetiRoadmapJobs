@@ -1,0 +1,17 @@
+{
+ "review": {
+  "status": "accepted",
+  "reviewer": "independent-review-PRREVIEW-UnimodularTriangulationsAndKnudsenMumfordWaterman~4",
+  "head": "bc2f1b6c245e6c9afe941f603036c8eefff2ea84",
+  "pr": 4526,
+  "folder": "UnimodularTriangulationsAndKnudsenMumfordWaterman",
+  "date": "2026-12-10",
+  "findings": 0,
+  "blocking": 0,
+  "corrections": 4,
+  "format_notes": 1,
+  "notes": "Full review after the passage to a general full lattice. All 14 sampled sections and the Conventions checked by computation (adversarial table with values) and against Haase-Paffenholz-Piechnik-Santos at 21 locators; Kempf-Knudsen-Mumford-Saint-Donat and Reeve not readable. Library names opened at the pins; Suggested.lean elaborates with 15 sorry warnings only; one-tactic probe closes nothing, 1.4 closes in four lines (C02); the copied simplexGrid and kuhnVertex are rfl-equal to declarations of the pinned Tau Ceti (C01). Automatic checks all passed; dependency check 0 problems; overlaps read (ConeComplexesAndSubdivisions consumes this roadmap, nothing owned twice). Previous C01, C02 repaired; N01 partly.",
+  "text": "2a8fb6adfcc64ee6",
+  "supplier_gaps": "add"
+ }
+}
