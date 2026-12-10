@@ -1,0 +1,28 @@
+{
+ "review": {
+  "status": "accepted",
+  "reviewer": "independent-review-PRREVIEW-Polylogarithms~9",
+  "head": "eda7449247b2b23923a4381960cb71ff4f19f890",
+  "pr": 4811,
+  "folder": "Polylogarithms",
+  "date": "2026-12-10",
+  "findings": 0,
+  "blocking": 0,
+  "corrections": 3,
+  "format_notes": 1,
+  "notes": "review of the change against main: 14 changed lines since 5255483. Read in full the added section 2.6 and the added Downstream consumers paragraph; resolved its nine supplier citations (Polylogarithms 2.1, 2.3; K3BlochGroups 3.5, 3.8, 3.13-3.16, 4.20, 6.6; BorelRegulators 2.3) on main; recomputed the Checks (2D(w)=2.0298832, D=+-0.7915833 at the complex roots of x^3+x-1, the two embeddings of Q(zeta_12)); adversarial table with computed values; no sampled section lies in the changed passages; wording compared with Z07 section 5 and G04 Theorems 5.7, 5.11. Automatic checks pass (the outside-folder check, rerun without the pull request's own folder list, set aside); depcheck 0 problems; Suggested.lean elaborates with sorry warnings only. Three small corrections (Needs line omits K3BlochGroups 3.13-3.15; conflict with pull request 5277 in the Downstream consumers paragraph with no stated order; untouched docstring on Bloch-group carriers) and one format note.",
+  "text": "d2d3855ed99c1e49",
+  "supplier_gaps": "add",
+  "carried": {
+   "from": "eda7449247b2b23923a4381960cb71ff4f19f890",
+   "head": "5759a5c67eeab88c21122ff274f69a3316beeb8b",
+   "findings": 2,
+   "lines": 2,
+   "folders": [
+    "Polylogarithms"
+   ],
+   "corrections": true,
+   "onto": "b991f187fcdad5ebd41bcee77e94df72a3092cde"
+  }
+ }
+}
