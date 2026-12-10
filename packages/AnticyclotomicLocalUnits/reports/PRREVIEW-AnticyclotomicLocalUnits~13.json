@@ -1,0 +1,17 @@
+{
+ "review": {
+  "status": "accepted",
+  "reviewer": "independent-review-PRREVIEW-AnticyclotomicLocalUnits~13",
+  "head": "fac02367a9241e4f5edfe8e0cc9fb732b4682889",
+  "pr": 4811,
+  "folder": "AnticyclotomicLocalUnits",
+  "date": "2026-12-10",
+  "findings": 0,
+  "blocking": 0,
+  "corrections": 0,
+  "format_notes": 3,
+  "notes": "incremental re-review of 0 changed lines since 34f1e05; this round checked the pull request's title and full description against the folder's change and the head: no sentence contradicted, no change left unstated; the previous C01 (conflict with #5059 not named) is repaired, verified by trial merges with #5059, #4628 and #4629 (2, 4 and 4 conflict hunks, in the passages the description names). Three format notes carried over (N01 two labels for one supplier section, N02 extraction-line locators, N03 seven inherited gaps). Six supplier citations resolved again; PadicMeasuresIwasawaAlgebras, the only cited roadmap changed since 34f1e05, gained §2.13 with no renumbering. Automatic checks pass for the folder (outside-folder reports of the pull request's own other folders set aside); depcheck 0 problems; Suggested.lean elaborates, sorry the only warning. Seeded sample falls outside the change.",
+  "text": "b2a3d9f0bc2059b7",
+  "supplier_gaps": "add"
+ }
+}
