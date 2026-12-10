@@ -1,0 +1,17 @@
+{
+ "review": {
+  "status": "needs_changes",
+  "reviewer": "independent-review-PRREVIEW-ModularDataClassificationCertificates~12",
+  "head": "ff160165484aa4bbe125f5d472e4acab5cb57c2c",
+  "pr": 4815,
+  "folder": "ModularDataClassificationCertificates",
+  "date": "2026-12-10",
+  "findings": 2,
+  "blocking": 2,
+  "corrections": 1,
+  "format_notes": 1,
+  "notes": "incremental re-review of 121 changed lines since 8669313 (README section 3.3 added; Suggested.lean unchanged). Checked: the new target under three readings of L_r and at ranks one and two with computed values; its providers against sections 2.1 and 3.2; the previous report (no finding carried); the pull request text against the head; overlap with BraidedFusionAndModularData and ModularRepresentationCertificates. Automatic checks all passed; dependency check 0 problems; Suggested.lean elaborates with five sorry warnings only; no change outside the folder. Seeded sample: only 3.3 falls in the change; its locators into Ng-Rowell-Wen v2 were not verified because the text could not be obtained this round (abstract page read).",
+  "text": "6e13d846ccbd4bed",
+  "supplier_gaps": "add"
+ }
+}
