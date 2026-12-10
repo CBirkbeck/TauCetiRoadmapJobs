@@ -1,0 +1,30 @@
+{
+ "review": {
+  "status": "accepted",
+  "reviewer": "independent-review-PRREVIEW-ReductiveGroups~141",
+  "head": "3a2488b0f8ebaec1ee64e8d73d08bb66c0a4d279",
+  "pr": 2450,
+  "folder": "ReductiveGroups",
+  "date": "2026-12-10",
+  "findings": 0,
+  "blocking": 0,
+  "corrections": 2,
+  "format_notes": 1,
+  "notes": "incremental re-review of 49 changed lines since ca60629: the three reworded passages on the pinned orbit library checked declaration by declaration against Tau Ceti's GroupAction directory at the pin (17 declarations with their variable blocks, 11 adversarial rows with computed instances); the previous C01 and C02 are repaired, C03, C04 and N01 are carried as C01, C02 and N01; the pull request's title and description read against the diff from the merge base and against the README of #4172, no sentence contradicted; the seeded sample (1.1, 8.1, 8.2) lies outside the changed passages; automatic checks all passed, depcheck 0 problems, Suggested.lean elaborates with 13 sorry warnings only.",
+  "text": "04c4825b3d26ce1d",
+  "carried": {
+   "from": "3a2488b0f8ebaec1ee64e8d73d08bb66c0a4d279",
+   "head": "87d85cc37271ebfaef73ab2916595388aaa1a292",
+   "findings": 2,
+   "lines": 83,
+   "folders": [
+    "ReductiveGroups"
+   ],
+   "corrections": true
+  },
+  "rewrote": {
+   "from": "32c10010c226cd8d",
+   "to": "04c4825b3d26ce1d"
+  }
+ }
+}
