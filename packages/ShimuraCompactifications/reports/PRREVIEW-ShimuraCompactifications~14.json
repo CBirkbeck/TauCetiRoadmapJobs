@@ -1,0 +1,26 @@
+{
+ "review": {
+  "status": "needs_changes",
+  "reviewer": "independent-review-PRREVIEW-ShimuraCompactifications~14",
+  "head": "805936a14532bcb80db9adc1364590934bec03b7",
+  "pr": 4856,
+  "folder": "ShimuraCompactifications",
+  "date": "2026-12-10",
+  "findings": 1,
+  "blocking": 1,
+  "corrections": 5,
+  "format_notes": 1,
+  "notes": "review of the change against main: 139 changed lines since cc01c42. Checked: the added sections 7.35 and 7.36 statement by statement with computed instances (chain members, Zarhin level, GSp4 Iwahori degrees, modular curve of level 5 at p = 11, punctured torus charts), all 16 supplier citations in the cited roadmaps, every added list line, the source locators KPZ Theorem 7.1.8 p. 74 and MP19 Theorem 1 p. 3, Theorem 4.1.5, Corollary 4.1.11 p. 73 and Theorem 3.4.3 against the texts, Stacks Tags 0A1B and 0E0D, the previous review's findings (R01 statement, R02, R03, C01, C02, N01 repaired), the sampled 7.5 where 7.36 uses it. One finding (P2): the route of 7.36(a) omits the p-adic comparison inputs of MP19 Theorem 3.4.3 from its needs. Automatic checks all passed; dependency check 0 problems; Suggested.lean unchanged, elaborates with two sorry warnings only.",
+  "text": "b72e94bbb63adbd7",
+  "supplier_gaps": "add",
+  "deferred": [
+   {
+    "id": "D01",
+    "severity": "",
+    "title": "C03: ShimuraVarietiesPartII's README, line 1474 (unchanged at the pull request's tip `9a2c997`), should restate §7.36(c) as it stands: the bijections are over the completions `O_{F_w}` and `O_Ĕ`, with",
+    "where": "ShimuraVarietiesPartII's supplier-contract paragraph on ShimuraCompactifications §7.36",
+    "raised": "PRREVIEW-ShimuraCompactifications~14"
+   }
+  ]
+ }
+}
