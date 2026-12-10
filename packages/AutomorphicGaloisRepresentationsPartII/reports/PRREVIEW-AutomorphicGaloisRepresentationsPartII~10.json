@@ -1,0 +1,25 @@
+{
+ "review": {
+  "status": "accepted",
+  "reviewer": "independent-review-PRREVIEW-AutomorphicGaloisRepresentationsPartII~10",
+  "head": "389e90fdf7dd82142db6004140ad3a2f794a7991",
+  "pr": 5144,
+  "folder": "AutomorphicGaloisRepresentationsPartII",
+  "date": "2026-12-10",
+  "findings": 0,
+  "blocking": 0,
+  "corrections": 1,
+  "format_notes": 4,
+  "notes": "review of the change against main: 397 changed lines since 280fad0. Checked: every formula and Check of the new Hecke-eigensystem unit of AG2.0 recomputed (adversarial table with values); 12 supplier sections opened on main and 4 internal labels resolved; 46 Tau Ceti and 5 Mathlib declarations found at the pin; record comparison (10 layers kept, nothing removed); seeded sample (Bounded boundary comparison and degree shifting; P-ordinary arithmetic block comparison) read against AHTW 5.2.6-5.2.10, 5.4.12, 5.4.13, 5.4.18; automatic checks all pass; dependency check 0 problems; Suggested.lean elaborates with sorry warnings only; description read against the head; conflicts with #4628 and #4172 confirmed by trial merge. One small correction (no merge order stated), four format notes on untouched text.",
+  "text": "4dea26aaf865fc53",
+  "supplier_gaps": "add",
+  "carried": {
+   "from": "389e90fdf7dd82142db6004140ad3a2f794a7991",
+   "head": "389e90fdf7dd82142db6004140ad3a2f794a7991",
+   "findings": 1,
+   "lines": 0,
+   "folders": [],
+   "corrections": true
+  }
+ }
+}
