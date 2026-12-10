@@ -1,0 +1,17 @@
+{
+ "review": {
+  "status": "accepted",
+  "reviewer": "independent-review-PRREVIEW-SelmerIwasawaCohomology~18",
+  "head": "6e2ba981fa7e586fb3b5958f9aae0aea960b8990",
+  "pr": 5059,
+  "folder": "SelmerIwasawaCohomology",
+  "date": "2026-12-10",
+  "findings": 0,
+  "blocking": 0,
+  "corrections": 3,
+  "format_notes": 0,
+  "notes": "review of the change against main: 45 changed lines since b1afaa5. Checked the two added sections (3.22 coordinates under coefficient change, basis change and specialization; 4.30 Wintenberger norm control for local units in Z_p^r-towers) statement by statement with every Check recomputed, 4.30 rederived from 0.8, 3.1, 3.3 and checked against Wintenberger Lemma 5.2 and the Proposition of section 4 in the Numdam text; the six added list lines against PadicMeasuresIwasawaAlgebras 4.4-4.5 and 5.3, ClassFieldTheory Layers 5-6 and the consumer AnticyclotomicLocalUnits 0.3 and 0.5; pinned Tau Ceti completed-group-algebra base change, twist and class-field-theory declarations. Seeded sample: none of its targets is changed; 0.10 and 0.8 were read as inputs of 4.30. Automatic checks all passed; dependency check 0 problems; Suggested.lean unchanged and elaborates with sorry warnings only. Three small corrections: 3.22(i) should cite Tau Ceti mapRingHom/baseChangeEquiv and PadicMeasuresIwasawaAlgebras 5.3; a Check of 3.22 says freeness where it shows finiteness; 4.30 should cite 0.10 for the H2 inverse limit, and the new ClassFieldTheory contract sentence should credit Layer 5 with the finite-level invariant only.",
+  "text": "18ac58265de4347f",
+  "supplier_gaps": "add"
+ }
+}
