@@ -1,0 +1,17 @@
+{
+ "review": {
+  "status": "needs_changes",
+  "reviewer": "independent-review-PRREVIEW-StableHomotopyKTheory~22",
+  "head": "68f683764a7847b54c062337eaf81778e02a9a6f",
+  "pr": 4811,
+  "folder": "StableHomotopyKTheory",
+  "date": "2026-12-10",
+  "findings": 1,
+  "blocking": 1,
+  "corrections": 2,
+  "format_notes": 0,
+  "notes": "review of the change against main: 20 changed lines since b1afaa5; checked the added §7.35 (statement, three Checks, Needs) by computation (C2 on Z and the sign module, trivial group, induced spectra, a non-bounded-below wedge, edge isomorphism), its supplier citations (BordismFormalGroups F6.5, GeneralizedCohomology G2.3-G2.6 and G3.4, Mathlib groupHomology) and the three added list lines against ArithmeticKTheory §3.5; no mathematical error found in the change; seeded sample: none in the changed text, the W IV locators of §§1.28, 1.32 and 7.23 that §7.35 rests on read; dependency check clean (0 problems); one finding: Suggested.lean (untouched, same pin) builds with three deprecation warnings (continuous_subtype_val at lines 103, 121, 212) besides sorry, so the build is not clean; a scratch copy with continuous_subtypeVal elaborates with sorry warnings only; duplication search on main and the 36 open roadmap pull requests found no other owner of the homotopy-orbit spectral sequence",
+  "text": "d4fff018f3b66903",
+  "supplier_gaps": "add"
+ }
+}
