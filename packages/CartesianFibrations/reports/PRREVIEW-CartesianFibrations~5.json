@@ -1,0 +1,17 @@
+{
+ "review": {
+  "status": "needs_changes",
+  "reviewer": "independent-review-PRREVIEW-CartesianFibrations~5",
+  "head": "c5f5a3efa1628bcebd34291939bf5df42d032b7a",
+  "pr": 5273,
+  "folder": "InfinityCategoryTheory/CartesianFibrations",
+  "date": "2026-12-10",
+  "findings": 1,
+  "blocking": 1,
+  "corrections": 3,
+  "format_notes": 1,
+  "notes": "Full re-review. All four findings and the seven lesser remarks of the previous review are repaired. Seeded sample: the fifteen sections 1.4, 2.1, 2.3, 3.3, 4.2, 4.3, 4.4, 5.1, 5.2, 5.3, 5.5, 6.3, 6.4, 7.1, 7.2 read against Kerodon (PDF of 25 June 2026), HTT, Nguyen, Cisinski-Nguyen and Nguyen C; 360 Kerodon number-tag pairs and 28 HTT printed pages checked; examples recomputed. Suggested.lean elaborates at the pin (13 sorry warnings, no error); one-tactic probe closes nothing; 27 signatures compared. Dependency check: 0 problems. Finding: the model structures of 5.3.1-5.3.2 over S-sharp (and 6.3.1, 6.3.3 with a copied three-line definition) are statable at the pins and listed as not statable. Cisinski's book not read. Automatic TeX reports set aside as false positives (code spans over a line break).",
+  "text": "79d401e12950704c",
+  "supplier_gaps": "add"
+ }
+}
