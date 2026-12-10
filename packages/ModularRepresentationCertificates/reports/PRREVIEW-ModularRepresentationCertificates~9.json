@@ -1,0 +1,17 @@
+{
+ "review": {
+  "status": "accepted",
+  "reviewer": "independent-review-PRREVIEW-ModularRepresentationCertificates~9",
+  "head": "8081f38677ffecc1065d2927de90fa92689f54f9",
+  "pr": 5002,
+  "folder": "ModularRepresentationCertificates",
+  "date": "2026-12-10",
+  "findings": 0,
+  "blocking": 0,
+  "corrections": 0,
+  "format_notes": 0,
+  "notes": "incremental re-review of 30 changed lines since 6b1f614. Checked: R01 (the reverse direction of the §4.3 relative assembly) is repaired by the two-way AllowedInput clause, recomputed in both directions with the negative control and the empty cases; C01-C03 and N01 repaired; 7 supplier citations of the changed sections resolved against VectorValuedModularFunctions at its open head; no source locator in the changed text (sampled targets 3.2, 3.3, 4.2, 4.3 touched, none with a changed locator); dependency check 0 problems; Suggested.lean elaborates with six sorry warnings only and is untouched; pull request text agrees with the head; one form check (the word 'catalogue' in §4.3) set aside as a false positive; three scope questions left for the human reviewers.",
+  "text": "e73e88df63f34f4d",
+  "supplier_gaps": "add"
+ }
+}
