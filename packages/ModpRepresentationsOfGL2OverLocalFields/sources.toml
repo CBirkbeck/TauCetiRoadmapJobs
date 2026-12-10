@@ -342,3 +342,43 @@ status = "certified"
 accessed = "2026-11-13"
 version_note = "arXiv:0810.2106v5 (21 April 2010); locators use the arXiv pagination; the tame recipe is read for semisimple restrictions to inertia only"
 cited_for = ["3.4"]
+
+[[source]]
+id = "LLHL19"
+authors = "Daniel Le, Bao V. Le Hung, Brandon Levin"
+title = "Weight elimination in Serre-type conjectures"
+year = 2016
+venue = "Duke Math. J. 168, no. 13 (2019), 2433-2506"
+doi = "10.1215/00127094-2019-0015"
+arxiv = "1610.04819v4"
+locator_scheme = "theorem"
+locator = "Corollary 2.3.5"
+url = "https://arxiv.org/abs/1610.04819v4"
+fetched_from = "https://arxiv.org/pdf/1610.04819v4"
+fetched_at = "2026-12-10T22:07:33Z"
+sha256 = "c976fac5c200cb175ca0462f3575d934410b6e07850e729ac97a55a06bf76e10"
+licence_class = "open-repository"
+status = "certified"
+accessed = "2026-12-10"
+version_note = "arXiv v4"
+cited_for = ["5.7"]
+
+[[source]]
+id = "DL21"
+authors = "Andrea Dotto, Daniel Le"
+title = "Diagrams in the mod $p$ cohomology of Shimura curves"
+year = 2019
+venue = "Compositio Mathematica, Volume 157, Issue 8, August 2021, pp. 1653 - 1723"
+doi = "10.1112/S0010437X21007375"
+arxiv = "1909.12219v2"
+locator_scheme = "theorem"
+locator = "Proposition 2.15"
+url = "https://arxiv.org/abs/1909.12219v2"
+fetched_from = "https://arxiv.org/pdf/1909.12219v2"
+fetched_at = "2026-12-10T22:10:53Z"
+sha256 = "8c4f82ec57c4b961bca5d9adc8a3862e5614e97fb28cfd09c2cc5e3516cfaab3"
+licence_class = "open-repository"
+status = "certified"
+accessed = "2026-12-10"
+version_note = "arXiv v2"
+cited_for = ["5.7"]

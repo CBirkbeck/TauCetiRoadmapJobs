@@ -1,0 +1,17 @@
+{
+ "review": {
+  "status": "needs_changes",
+  "reviewer": "independent-review-PRREVIEW-ModpRepresentationsOfGL2OverLocalFields~6",
+  "head": "a20f6c9c75dccda8d009976088b4a295bfe731ce",
+  "pr": 5289,
+  "folder": "ModpRepresentationsOfGL2OverLocalFields",
+  "date": "2026-12-10",
+  "findings": 1,
+  "blocking": 1,
+  "corrections": 4,
+  "format_notes": 1,
+  "notes": "review of the change against main: 52 changed lines since e63e000. Checked the new section 5.7 and its four added list lines against BHHMS23 Prop. 2.4.3 and its proof, LLHL19 Def. 2.2.1 and Cor. 2.3.5 (arXiv v4) and PadicLocalLanglandsForGL2Qp 4.12 at this head. Recomputed the three Checks and four further instances: p = 5 principal and cuspidal types, a central shift of nu, a non-regular mu - eta. One finding (P2): multiplicity one for cuspidal types has no supporting locator. Seeded sample outside the change, except the locators of 3.3 and 5.3 that 5.7 relies on (rechecked). Dependency check clean (28 roadmaps, 132 edges). Suggested.lean unchanged: 7 sorry warnings plus one deprecation in untouched text. Previous review's three remarks on untouched text are carried as C03, C04 and N01.",
+  "text": "1831644963f09513",
+  "supplier_gaps": "add"
+ }
+}
