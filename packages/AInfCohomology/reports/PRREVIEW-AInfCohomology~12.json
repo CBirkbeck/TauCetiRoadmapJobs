@@ -1,0 +1,17 @@
+{
+ "review": {
+  "status": "accepted",
+  "reviewer": "independent-review-PRREVIEW-AInfCohomology~12",
+  "head": "bcc3230433d54b29372162668e21070d61734f16",
+  "pr": 5304,
+  "folder": "AInfCohomology",
+  "date": "2026-12-10",
+  "findings": 0,
+  "blocking": 0,
+  "corrections": 4,
+  "format_notes": 2,
+  "notes": "review of the change against main: 41 changed lines since 88b1f7a. Checked the two supplier additions §AI.1.8 (flat base change of filtered décalage) and §AI.3.4 (almost finite restriction images on toric charts): statements, Checks computed, placement and ids, duplication against main and open pull requests, every supplier citation (9) and every added list line (3 consumer/dependency lines, 1 reference), against Sch13 Lemma 5.6, SCH18 Definition 3.4/Lemma 3.5, BMS2 §5.1 and BMS1 §6. Seeded sample falls in untouched text; two of its items near the change spot-checked (BMS1 Prop. 6.12, Lemmas 6.17-6.18). Automatic checks all passed; depcheck 0 problems; Suggested.lean elaborates with six sorry warnings. Previous review's carried remarks restated as untouched-text corrections.",
+  "text": "7860b0943b30d6ee",
+  "supplier_gaps": "add"
+ }
+}
