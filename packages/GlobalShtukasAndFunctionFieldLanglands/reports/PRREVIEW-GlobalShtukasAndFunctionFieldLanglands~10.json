@@ -1,0 +1,28 @@
+{
+ "review": {
+  "status": "accepted",
+  "reviewer": "independent-review-PRREVIEW-GlobalShtukasAndFunctionFieldLanglands~10",
+  "head": "55cb48fac3bdf98887ad906d6f476b9f6dceabe7",
+  "pr": 5059,
+  "folder": "GlobalShtukasAndFunctionFieldLanglands",
+  "date": "2026-12-10",
+  "findings": 0,
+  "blocking": 0,
+  "corrections": 3,
+  "format_notes": 2,
+  "notes": "review of the change against main: 34 changed lines since b1afaa5. Checked: new §1.22 against V. Lafforgue, Bull. SMF 2011, Proposition 2.1 (with Proposition 1.1, Corollary 1.2, Lemma 1.3, read from Numdam); new §6.6 against §§6.1-6.2, L. Lafforgue Theorem VII.6 and Chin Theorem 4.6; every new Check recomputed; the two new consumer lines, the new reference and the supplier citations (SmoothRepresentationsOfLocalGroups SR.4.1, FunctionFieldArithmetic 6.6) resolved at the head; pull request text read against the head. Seeded sample: 1.22 and 6.2 checked, the other 13 targets lie in untouched, unaffected text. Automatic checks all passed; dependency check 0 problems, no UPWARD or CYCLE; Suggested.lean elaborates with no output (unchanged, no declarations). No finding; 3 small corrections (unneeded central-character hypothesis in 1.22, p-integral Satake input not supplied by SR.4.1, scope bullet omits 1.22) and 2 format notes.",
+  "text": "cc7346d02810ac05",
+  "supplier_gaps": "add",
+  "carried": {
+   "from": "55cb48fac3bdf98887ad906d6f476b9f6dceabe7",
+   "head": "5c4f6d4b3d21456658a402c8ed49a479927d9f58",
+   "findings": 3,
+   "lines": 10,
+   "folders": [
+    "GlobalShtukasAndFunctionFieldLanglands"
+   ],
+   "corrections": true,
+   "onto": "25b3017a31452a5963d3bf362681ce325ac08fca"
+  }
+ }
+}
