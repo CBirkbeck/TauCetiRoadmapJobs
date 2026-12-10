@@ -1,0 +1,33 @@
+{
+ "review": {
+  "status": "accepted",
+  "reviewer": "independent-review-PRREVIEW-AnticyclotomicLocalUnits~12",
+  "head": "b60c94ba32125a3ae21deeaec8942f272c326045",
+  "pr": 5059,
+  "folder": "AnticyclotomicLocalUnits",
+  "date": "2026-12-10",
+  "findings": 0,
+  "blocking": 0,
+  "corrections": 1,
+  "format_notes": 3,
+  "notes": "incremental re-review of 12 changed lines since 55cb48f: the withdrawal of the integral-congruence contract in favour of GrossZagierAndArithmeticHeights §3.7 (hypotheses computed at p=5,7,11 and the excluded cases p=2,3 and 11a3), every citation of §5.2's needs line resolved at this head, AU96 Theorem A and its proof read at their locators, the previous C01-C03 repaired and N01 carried, the title and description checked against the head for this folder (no correction), all automatic checks passed, dependency check 0 problems, Suggested.lean elaborates with sorry as the only warning; no seeded sample target falls in the changed passages",
+  "text": "d0ce138cd71d79bb",
+  "supplier_gaps": "add",
+  "carried": {
+   "from": "b60c94ba32125a3ae21deeaec8942f272c326045",
+   "head": "6e2ba981fa7e586fb3b5958f9aae0aea960b8990",
+   "findings": 1,
+   "lines": 40,
+   "folders": [
+    "AnticyclotomicLocalUnits"
+   ],
+   "corrections": true,
+   "outside": true,
+   "onto": "eacd4c9b4267d1a98726a4b8d9aeb0ad712c2f23"
+  },
+  "rewrote": {
+   "from": "f9cb20ce099e8223",
+   "to": "18ac58265de4347f"
+  }
+ }
+}

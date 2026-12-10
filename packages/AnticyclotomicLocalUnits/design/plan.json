@@ -3159,46 +3159,10 @@
   ],
   "gaps": [
     {
-      "slug": "quadratic-coefficient-coordinates",
-      "supplier": "SelmerIwasawaCohomology",
-      "section": "3.0",
-      "needs": "Relative to §3.0's coordinates and twists, identify the two-variable coordinate under finite free unramified coefficient extension and changes of the selected Γ⁺ and Γ⁻ generators, and prove that specialization of the plus coordinate to zero equals PadicMeasuresIwasawaAlgebras §4.5's selected Γ⁻ coordinate."
-    },
-    {
-      "slug": "compact-coefficient-duality",
-      "supplier": "PadicMeasuresIwasawaAlgebras",
-      "section": "5.2",
-      "needs": "Finite free coefficient extension O → W commutes, as a topological module equivalence, with the compact inverse limits of §§0.2 and 2.3, including ℤ_p → O for the ambient principal-unit limit."
-    },
-    {
-      "slug": "general-unit-norm-control",
-      "supplier": "IntegralIwasawaTheory",
-      "section": "7.2",
-      "needs": "For any prime p, finite K/ℚ_p and abelian K∞/K with G=Δ×Γ, Δ finite of order prime to p and Γ≃ℤ_p^r, r≥1, put Z(F)=lim_(K⊆E⊆F, [E:K]<∞) lim_m Eˣ/(Eˣ)^(p^m), with norm transitions in E, and Z∞=Z(K∞); require, for K⊆F⊆F′⊆K∞ with Gal(F′/F)≃ℤ_p and σ∈G restricting to its topological generator, ker(N:Z(F′)→Z(F))=(σ−1)Z(F′), Z(F)/N Z(F′)≃ℤ_p with trivial G-action, and injectivity of σ−1 on Z(F′); moreover, for each nontrivial irreducible ℚ_p-character ψ of Δ, with idempotent e_ψ and A_ψ=e_ψℤ_p[Δ], K_n=K∞^(p^nΓ) and I_n=(γ_1^(p^n)−1,…,γ_r^(p^n)−1) for a ℤ_p-basis γ_i of Γ, require ker(Z∞,ψ→Z(K_n)_ψ)=I_n Z∞,ψ for every n≥0, identifying these coinvariants with the norm image in Z(K_n)_ψ."
-    },
-    {
-      "slug": "formal-point-completion-realization",
-      "supplier": "LubinTateFormalModulesAndQuasiCanonicalLifts",
-      "section": "LT.4",
-      "needs": "Identify the unramified quadratic local field and every finite extension of Φ used for the elliptic formal-point comparison with a height-one completion of a number field, transporting integer rings, maximal ideals, the chosen elliptic model, formal logarithm, group law and the native formal-point homomorphism compatibly with the finite inclusions used here."
-    },
-    {
       "slug": "supersingular-trace-classes",
       "supplier": "EllipticCurves",
       "section": "Layer 3",
       "needs": "Extend Layer 3 by trace-zero existence over every 𝔽_p for p≥5, supersingular j rationality over 𝔽_(p²), and the twist-sensitive 𝔽_(p²)-isomorphism-class counts N(±2p)=(p+6−4(−3/p)−3(−1/p))/12, N(±p)=1−(−3/p) and N(0)=1−(−1/p), with scalar-Frobenius representatives."
-    },
-    {
-      "slug": "mixed-level-disk-comparison",
-      "supplier": "ModularCurvesPartII",
-      "section": "3.9; 5.3",
-      "needs": "For arbitrary p∤NM with M≥6 and p∤φ(M), supply the mixed Γ₀(N),Γ₁(M) fine good model and the coarse-forgetful map on the chosen unramified locus, identifying completed local disks and their universal elliptic families compatibly with unramified coefficient extension and reduction, including the stabilizer-free loci at N=27,32."
-    },
-    {
-      "slug": "good-model-hecke-comparison",
-      "supplier": "ModularCurvesPartII",
-      "section": "9.11; 13.2; 16.6",
-      "needs": "Identify the integral T_p correspondence on these arbitrary composite-level good models with the geometric p+1 subgroup quotient correspondence, its transported prime-to-p marking and the Hecke action on the cusp-normalized modular quotient, compatibly with the tame/relative traces of its marked CM points."
     },
     {
       "slug": "quadratic-class-number-upper-bound",
