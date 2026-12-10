@@ -1,0 +1,17 @@
+{
+ "review": {
+  "status": "accepted",
+  "reviewer": "independent-review-PRREVIEW-QuaternionArithmetic~13",
+  "head": "389e90fdf7dd82142db6004140ad3a2f794a7991",
+  "pr": 5144,
+  "folder": "QuaternionArithmetic",
+  "date": "2026-12-10",
+  "findings": 0,
+  "blocking": 0,
+  "corrections": 2,
+  "format_notes": 1,
+  "notes": "review of the change against main: 328 changed lines since 280fad0. Checked: every statement and Check of the new section 0.8 recomputed (25-row adversarial table), its roughly 70 pinned Mathlib and Tau Ceti declarations opened with their hypotheses, its two roadmap citations (GlobalNumberFields Layer 4, ClassicalArithmeticCompletion 7.72) resolved on main, the sampled target it affects (3.4, [V, 27.6.8], printed p. 457) verified; previous review had no findings; dependency check 0 problems; Suggested.lean unchanged and elaborates with 30 sorry warnings only; gate: one unqualified Tau Ceti name and, in my rerun, the pull request's own five other folders, both set aside as false positives; no layer removed or retitled; pull-request text agrees with the head. Small corrections: 3.4's needs line lacks 0.8; the unit-group comparison does not name AdelicAlgebraicGroups AA.1.2. Format note on untouched library line numbers.",
+  "text": "b50397d16ee8f043",
+  "supplier_gaps": "add"
+ }
+}
