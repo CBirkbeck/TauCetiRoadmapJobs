@@ -1,0 +1,26 @@
+{
+ "review": {
+  "status": "accepted",
+  "reviewer": "independent-review-PRREVIEW-WeightedBlowUps~4",
+  "head": "2a966d0b9e15cfc7f7cd46d445791f7ca07d808e",
+  "pr": 4787,
+  "folder": "WeightedBlowUps",
+  "date": "2026-12-10",
+  "findings": 0,
+  "blocking": 0,
+  "corrections": 1,
+  "format_notes": 3,
+  "notes": "incremental re-review of 68 changed lines since 8206d6e. Checked: the three small corrections of the previous review are repaired (four Tau Ceti Veronese declarations opened at the pin with their hypotheses; EquivariantIntersectionTheory §0.1 no longer cited; description now states the revision of SchemeAndStackFoundations); the title and description read against the head and against the other open head of SchemeAndStackFoundations, no contradiction; adversarial rows with computed values for the Veronese routes of 1.3, 2.2, 4.5 and the unit degrees; one source locator beside the changed passage (Abramovich-Quek Remark 3.11); dependency check 0 problems; Suggested.lean elaborates with five sorry warnings only; automatic checks all pass. One small correction (the module docstring says the pinned libraries lack quotient stacks and gerbes, which the pinned Tau Ceti has; non-statability stands), three format notes (two broken code spans left, two carried).",
+  "text": "f0838045528bd3b9",
+  "carried": {
+   "from": "2a966d0b9e15cfc7f7cd46d445791f7ca07d808e",
+   "head": "427d7213ed6a819df629a2b479f3c8cd881e9a58",
+   "findings": 1,
+   "lines": 23,
+   "folders": [
+    "WeightedBlowUps"
+   ],
+   "corrections": true
+  }
+ }
+}
