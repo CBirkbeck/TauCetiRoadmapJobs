@@ -1,0 +1,17 @@
+{
+ "review": {
+  "status": "accepted",
+  "reviewer": "independent-review-PRREVIEW-PurityForFlatCohomology~28",
+  "head": "5797591bd2ccdb377028091f4a005feeafdfe5a7",
+  "pr": 5331,
+  "folder": "PurityForFlatCohomology",
+  "date": "2026-12-10",
+  "findings": 0,
+  "blocking": 0,
+  "corrections": 4,
+  "format_notes": 1,
+  "notes": "review of the change against main: 137 changed lines since 1345a6e. Checked the new §§3.8 (animated henselization) and 3.9 (tower convergence) with every Check recomputed, the changed Scope, contract and Downstream sentences, and the affected §§3.4 and 3.6. The seeded sample's one target in the change (§3.9, CS24 Cor. 5.2.7 p. 56) matches; §3.8's locator Claim 5.3.5.3 does not (C01). Citations of PrismaticCohomologyPartIII §§6.34-6.35, SchemeAndStackFoundations §0.12, EnhancedDerivedSheaves E5:animation and 8 Tau Ceti declarations resolved at the pin; consumer Needs lines verified. Automatic checks all passed; depcheck 0 problems; Suggested.lean (unchanged) elaborates with only sorry warnings. One question on supply direction with PrismaticCohomologyPartIII §6.0.",
+  "text": "6745c0cf2d7fdabf",
+  "supplier_gaps": "add"
+ }
+}
