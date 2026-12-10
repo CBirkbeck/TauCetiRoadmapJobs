@@ -1,0 +1,17 @@
+{
+ "review": {
+  "status": "accepted",
+  "reviewer": "independent-review-PRREVIEW-QuaternionicModularForms~14",
+  "head": "389e90fdf7dd82142db6004140ad3a2f794a7991",
+  "pr": 5144,
+  "folder": "QuaternionicModularForms",
+  "date": "2026-12-10",
+  "findings": 0,
+  "blocking": 0,
+  "corrections": 2,
+  "format_notes": 1,
+  "notes": "review of the change against main: 434 changed lines since 280fad0. Checked the new sections 2.8, 2.9 and 3.5, the amended Scope, Generality and Convention 3 sentences, and the new supplier-contract and Dependencies entries against AdelicAlgebraicGroups 3.4, 4.1, 4.6 and 5.3, ArithmeticLocallySymmetricSpaces ALS.F.1, F.6, F.7 and 3.1, AutomorphicFormsOnReductiveGroups 7.4, and the pinned Mathlib and Tau Ceti declarations (all resolve and state what is used). Recomputed the slash law, twist, splittings, finiteness, the lowering operator, Casimir and infinitesimal character, the Hermitian pairing's invariance, the level formula, the Hecke adjoint and every Check of 2.8-3.5: all hold. Seeded sample: 2.8 and 2.9 fall in the change and carry no source locator; williams Definitions 1.1-1.2 and Theorem 1.3 were read for the untouched 2.6. Automatic checks: TeX hits inside fenced code blocks and hits in the pull request's own other folders set aside as false positives, all substance checks clean; lake env lean exits 0 with no output; dependency check 0 problems. Corrections: the opening summary omits 2.8-3.5; the uniqueness of the coefficient form in 3.5 lacks an input for two or more ramified real places. Format note: numbering gaps 2.7 and 3.4.",
+  "text": "b50397d16ee8f043",
+  "supplier_gaps": "add"
+ }
+}
