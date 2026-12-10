@@ -1,0 +1,17 @@
+{
+ "review": {
+  "status": "accepted",
+  "reviewer": "independent-review-PRREVIEW-PadicMeasuresIwasawaAlgebras~12",
+  "head": "dbe097a24c5c3c52bc012e687f83af4862f3203a",
+  "pr": 5277,
+  "folder": "PadicMeasuresIwasawaAlgebras",
+  "date": "2026-12-10",
+  "findings": 0,
+  "blocking": 0,
+  "corrections": 2,
+  "format_notes": 2,
+  "notes": "review of the change against main: 37 changed lines since 9c39f15. Checked: the new section 4.8, its statement, proof route and four Checks, recomputed (including ramified, unramified, degenerate and equal-characteristic inseparable instances), and its agreement with the restriction of scalars of 4.6 and the Conventions; the added consumer line against InertAnticyclotomicCMMainConjecture 4.6 at this head; duplication against Mathlib and Tau Ceti at the pins and against roadmaps on main and open heads (none states 4.8); the record (no layer or item removed or renumbered; id 4.8 unused at the merge base); the seeded sample falls only on 4.8, which cites no source; the automatic checks (TeX scripts in 4.8 as a format note; the other hits lie in untouched text); dependency check 0 problems; Suggested.lean elaborates with only sorry warnings; the pull request text agrees with the head for this folder. The previous review had no findings. Two small corrections (one on untouched text) and two format notes, none blocking.",
+  "text": "e694c8ee2b38f4a4",
+  "supplier_gaps": "add"
+ }
+}
