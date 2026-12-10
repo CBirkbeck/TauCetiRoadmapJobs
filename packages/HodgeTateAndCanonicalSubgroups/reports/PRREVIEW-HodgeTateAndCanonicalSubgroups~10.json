@@ -1,0 +1,17 @@
+{
+ "review": {
+  "status": "accepted",
+  "reviewer": "independent-review-PRREVIEW-HodgeTateAndCanonicalSubgroups~10",
+  "head": "4f8d0724a0a031773b6f0adb419c16d202a80cdc",
+  "pr": 5144,
+  "folder": "HodgeTateAndCanonicalSubgroups",
+  "date": "2026-12-10",
+  "findings": 0,
+  "blocking": 0,
+  "corrections": 0,
+  "format_notes": 1,
+  "notes": "incremental re-review of 6 changed lines since 8fac427: the range paragraph and proof route of 5.15 and the supplier-contract sentence for HilbertModularVarietiesAndShimuraCurves, checked step by step against H2.10 (ii)-(iii) at this head and DR80 pp. 256-258; previous C01 repaired, N01 carried as a format note; the title and description read in full against this head and agree; of the seeded sample only 5.14 touches the changed text; automatic checks all pass, dependency check 0 problems, Suggested.lean elaborates with sorry as the only warning.",
+  "text": "74dc7a5d5143e4ea",
+  "supplier_gaps": "add"
+ }
+}
