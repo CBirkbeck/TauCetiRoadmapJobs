@@ -1,0 +1,17 @@
+{
+ "review": {
+  "status": "needs_changes",
+  "reviewer": "independent-review-PRREVIEW-CrystallineCohomology~16",
+  "head": "0eb9d1bf2270bd329319f17c7164263b58613753",
+  "pr": 4856,
+  "folder": "CrystallineCohomology",
+  "date": "2026-12-10",
+  "findings": 2,
+  "blocking": 2,
+  "corrections": 2,
+  "format_notes": 1,
+  "notes": "review of the change against main: 43 changed lines since cc01c42. Checked the added §CR.7.4 (statement, proof sketch, two Checks) and its three added list lines (Dependencies sentence, ShimuraVarietiesPartII consumer entry, KMPS reference); KMPS Prop. 1.3.7 proof pp.17-18 read at its locator; AdicSpacesPartIII Layer R2 and ShimuraVarietiesPartII §0.5 citations resolved; the convergence step refuted by a computed quasi-nilpotent counterexample (R01); §CR.7.3 hypotheses compared with the use (R02); the seeded sample lies wholly in untouched layers and was not rechecked; depcheck 0 problems; Suggested.lean unchanged and elaborates with only sorry warnings; the only failed automatic check (braced subscripts) is format note N01.",
+  "text": "1a5a4718695f8786",
+  "supplier_gaps": "add"
+ }
+}
