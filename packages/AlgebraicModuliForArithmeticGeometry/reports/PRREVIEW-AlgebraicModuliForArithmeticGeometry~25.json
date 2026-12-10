@@ -1,0 +1,28 @@
+{
+ "review": {
+  "status": "accepted",
+  "reviewer": "independent-review-PRREVIEW-AlgebraicModuliForArithmeticGeometry~25",
+  "head": "ccdc014beeda578d3afbe44032211f7067d5db6e",
+  "pr": 4856,
+  "folder": "AlgebraicModuliForArithmeticGeometry",
+  "date": "2026-12-10",
+  "findings": 0,
+  "blocking": 0,
+  "corrections": 1,
+  "format_notes": 1,
+  "notes": "review of the change against main: 69 changed lines since cc01c42. Checked the supplier addition §7.10.3 and the new §7.10.4 (statements, the route of §7.10.3 step by step, all four Checks recomputed) and the four added list lines (Layer 7 Dependencies, Downstream consumers, two references); the seeded sample's only target in the change, §7.10.3; Stacks Decent Algebraic Spaces Lemma 5.1, Definition 6.1, Example 6.2, Lemma 11.1, Definition 11.2, Lemma 11.4 and Kisin–Zhou arXiv v2 Corollary 5.2.7 (proof p. 53) against the texts; SchemeAndStackFoundations §§0.8, 1.2, 1.3, 1.6–1.9, 1.12, 1.17–1.24 and StackPointsAndResidualGerbes §§5.1–5.3 on main; ShimuraVarietiesPartII §6.3 at this head; Mathlib Scheme.residueField at the pin. Previous review: R01 and C01–C04 repaired, N01 (untouched line 9333) carried. One small correction: §7.10.4 says it belongs in SchemeAndStackFoundations Layer 1, where StackPointsAndResidualGerbes already requests the same definition. Automatic checks all passed; depcheck 30 roadmaps, 143 edges, 0 problems; Suggested.lean unchanged and elaborates with five sorry warnings only.",
+  "text": "b72e94bbb63adbd7",
+  "supplier_gaps": "add",
+  "carried": {
+   "from": "ccdc014beeda578d3afbe44032211f7067d5db6e",
+   "head": "af137913dbcc931662c431fac5e54bea007587d3",
+   "findings": 1,
+   "lines": 3,
+   "folders": [
+    "AlgebraicModuliForArithmeticGeometry"
+   ],
+   "corrections": true,
+   "onto": "64f7427a175f5dac9796d72c0962fc0d684bd8ee"
+  }
+ }
+}
