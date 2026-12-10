@@ -1,0 +1,17 @@
+{
+ "review": {
+  "status": "accepted",
+  "reviewer": "independent-review-PRREVIEW-RandomMatrices~14",
+  "head": "21b200da67e28fcf1fde465a68bb82714562db0e",
+  "pr": 5276,
+  "folder": "RandomMatrices",
+  "date": "2026-12-10",
+  "findings": 0,
+  "blocking": 0,
+  "corrections": 0,
+  "format_notes": 1,
+  "notes": "review of the change against main: 9 changed lines since 9c39f15. Checked: the changed statement of 9.4 and its Check at x = 3 (recomputed, 2.4293; strictness fails for a bumped potential, so the non-strict bound is needed), consistency with 9.5, the authors' correction sheet items 19-20 read on an author's page, the README at the merge base against the head (no layer or item removed), ownership against the three closest roadmaps and the open potential-theory roadmap, the pull request's text. No seeded-sample target lies in the changed passage. Automatic checks rerun: all pass; depcheck 0 problems; Suggested.lean elaborates with sorry as the only warning (18).",
+  "text": "e49c5c1fcd631561",
+  "supplier_gaps": "add"
+ }
+}
