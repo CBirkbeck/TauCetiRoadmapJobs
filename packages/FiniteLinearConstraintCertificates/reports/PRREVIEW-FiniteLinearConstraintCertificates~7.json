@@ -1,0 +1,17 @@
+{
+ "review": {
+  "status": "accepted",
+  "reviewer": "independent-review-PRREVIEW-FiniteLinearConstraintCertificates~7",
+  "head": "36ed7ec61df42fe54fe81872a93a79490ecddc41",
+  "pr": 4976,
+  "folder": "FiniteLinearConstraintCertificates",
+  "date": "2026-12-10",
+  "findings": 0,
+  "blocking": 0,
+  "corrections": 3,
+  "format_notes": 2,
+  "notes": "Full re-review. Previous R01 and C01-C03, N01-N02 repaired. All sampled targets (1.1, 2.1-2.3, 3.1-3.3, 4.1, 4.3-4.9) checked by computed instances; all 12 sorried statements of Suggested.lean proved on a scratch copy; the four Tau Ceti Farkas declarations and Mathlib modules opened at the pin; Kaibel Theorem 1(i) read; 10 cross-roadmap citations resolved; dependency check 0 problems; elaboration clean (sorry only); automatic checks all passed. Scope questions left for the human reviewers (elementary statements, no research link found).",
+  "text": "ac3ada1df24b139d",
+  "supplier_gaps": "add"
+ }
+}
