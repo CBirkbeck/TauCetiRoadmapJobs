@@ -2929,40 +2929,10 @@
   ],
   "gaps": [
     {
-      "slug": "polynomial-forms-de-rham",
-      "supplier": "AlgebraicTopologyPartII",
-      "section": "AT2.4",
-      "needs": "For every simplicial set X and characteristic-zero field K, provide A_PL(Δʳ;K) as the polynomial/exterior algebra with Σxᵢ=1, Σdxᵢ=0 and d(xᵢ)=dxᵢ, and A_PL(X;K) as its degreewise compatible-family algebra, with equality detected by simplex evaluations, contravariant pullbacks and a natural multiplicative de Rham isomorphism H*(A_PL(X;K))≃H*(X,K); the simplex filtration counting both coordinates and differentials is preserved by d, faces and degeneracies, while the full compatible-family algebra permits unbounded simplexwise degrees (DGMS §2, Theorem 2.1, pp. 254–255; dgms line 448; Sullivan Theorem 7.1 and its polynomial-form example, pp. 296–299; sullivan line 1121)."
-    },
-    {
-      "slug": "sullivan-minimal-models",
-      "supplier": "AlgebraicTopologyPartII",
-      "section": "AT2.4",
-      "needs": "Over every characteristic-zero field define positive-degree Sullivan algebras as free graded-commutative algebras with ordered Hirsch extensions, call them minimal when generator differentials are decomposable, identify their indecomposable quotient M⁺/(M⁺)² with zero induced differential in the minimal case, prove that a DG map out of a Hirsch extension is determined by its restriction to the base and generator images satisfying the differential equation, and give every connected nonnegative commutative DG algebra ordered full and 1-minimal model maps, respectively quasi-isomorphisms and H¹ isomorphisms with H² injections, without a nilpotence hypothesis on a realizing space (Morgan Definitions 5.1–5.3 and Theorem 5.6, pp. 163–166; morgan line 1017; morgan line 1064)."
-    },
-    {
-      "slug": "sullivan-quasi-isomorphism-rigidity",
-      "supplier": "AlgebraicTopologyPartII",
-      "section": "AT2.4",
-      "needs": "In §AT2.4, every quasi-isomorphism between Sullivan minimal algebras over a characteristic-zero field is an algebra isomorphism (Morgan Proposition 5.9 and its degreewise application, p. 167; morgan line 1162)."
-    },
-    {
-      "slug": "sullivan-homotopy-lifting",
-      "supplier": "AlgebraicTopologyPartII",
-      "section": "AT2.4",
-      "needs": "Over a characteristic-zero field define polynomial homotopies M→A⊗K[t,dt], d(t)=dt, with endpoint evaluations killing dt, and prove equal induced cohomology maps, constant paths, pre- and postcomposition, an equivalence relation for ordered positive-degree Sullivan sources with a single homotopy for transitivity, bijectivity [M,A]→[M,B] for every quasi-isomorphism A→B of nonnegative commutative DG algebras, and lifting of each automorphism of a connected target to a homotopy class of automorphisms of a chosen minimal model, without asserting a compatible choice of actual lifts (Morgan Proposition 5.5, Theorems 5.6–5.7 and the relative uniqueness argument, pp. 164–167; morgan line 1043; morgan line 1119; DGMS Theorem 1.2 and Corollaries 1.3–1.6, pp. 252–253; dgms line 331)."
-    },
-    {
-      "slug": "sullivan-scalar-extension",
-      "supplier": "AlgebraicTopologyPartII",
-      "section": "AT2.4",
-      "needs": "In §AT2.4, extension of scalars K→L between characteristic-zero fields carries a full or 1-minimal map M→A to a full or 1-minimal map M⊗_K L→A⊗_K L (Morgan Definition 5.3, p. 163; morgan line 1036; flat field extension preserves its cohomology conditions)."
-    },
-    {
       "slug": "compatible-good-cover-refinement",
       "supplier": "ComplexComparisonPartII",
       "section": "C6.0–C6.1",
-      "needs": "For every separated finite-type complex scheme and finite diagram of étale covers, supply a cofinal compatible system of analytic good-cover refinements and a refinement-natural nerve equivalence, without requiring compactness or smoothness."
+      "needs": "For every separated finite-type complex scheme X and every countable tower U^α of étale hypercovers of X whose transition maps are relative hypercovers (as in the finite-component contract above), supply a tower of open hypercovers V^α of X(C) in which every simplicial degree is a disjoint union of contractible open subsets of X(C), with simplicial maps V^α→U^α(C) over X(C) and V^(α+1)→V^α making each square with U^(α+1)(C)→U^α(C) commute strictly. The maps are built degree by degree: the analytified matching maps U_n(C)→M_nU(C) and the maps U^(α+1)_n(C)→U^α_n(C)×_(M_nU^α(C))M_nU^(α+1)(C) are surjective local homeomorphisms, so each piece of the matching object of the partial V can be covered by contractible opens carrying lifts; a degree-zero lift alone determines the map only when the target is a Čech nerve. Supply also, naturally in the tower, the zigzag of weak equivalences of simplicial sets π₀V^α←diag Sing(V^α)→Sing X(C), the left map because every piece is contractible and the right map by the hypercover form of the nerve theorem; no compactness, smoothness or finiteness of the open covers is required (Weil II §5.2.4, p. 239, for the Čech case with degree-zero lifts, and the hypercover remark in §5.2.2, p. 238; weil-II line 3835; weil-II line 3813; Dugger–Isaksen, Theorem 1.2; dugger-isaksen line 57)."
     },
     {
       "slug": "geometric-mixed-hodge-realization",
@@ -2983,16 +2953,10 @@
       "needs": "For every normal separated finite-type scheme over an algebraically closed field with ℓ invertible, extend §7.12 and §§8.20–8.24 to Gr_w^W H¹_(ét)(X,ℚ_ℓ)=0 for w outside {1,2}, for the spread-independent weight filtration (Poids §8.3, p. 82; poids line 152; Weil II §5.3.6, p. 241; weil-II line 3938)."
     },
     {
-      "slug": "normal-variety-unipotent-category",
-      "supplier": "AnabelianGeometryAndNonabelianChabauty",
-      "section": "2.2–2.3",
-      "needs": "Extend §§2.2–2.3’s pointed unipotent étale Tannakian category, finite-dimensional quotient towers and H¹/Ext¹ and H² obstruction interfaces to every connected normal separated finite-type variety over an algebraically closed field with ℓ invertible."
-    },
-    {
       "slug": "finite-component-etale-presentation",
       "supplier": "EtaleHomotopyTypes",
       "section": "EH.3",
-      "needs": "For every separated finite-type scheme over a countable algebraically closed field k₁, provide a small cofiltered presentation E_fin by connected components of étale hypercovers with finitely many components in every simplicial degree, and a refinement pro-map Et_rig→E_fin inducing the ordinary finite-coefficient étale cohomology isomorphism for every invertible prime ℓ and r≥1, naturally in maps, coefficients and common fields of definition; for a descent to k₀ choose the presentation Galois-compatible, with finite Galois orbits of each truncated stage and finite-extension descent of its components and maps (Weil II §5.2.2–§5.2.3, pp. 238–239; weil-II line 3804; weil-II line 3823)."
+      "needs": "For every separated finite-type scheme over a countable algebraically closed field k₁, provide a presentation E_fin=(π₀U^α)_(α∈ℕ) by connected components of a countable tower of étale hypercovers U^α of finite type in every simplicial degree (hence with finitely many components there), whose transition maps U^(α+1)→U^α are relative hypercovers, that is, each U^(α+1)_n→U^α_n×_(M_nU^α)M_nU^(α+1) is étale and surjective, with M_n the matching object, and a refinement pro-map Et_rig→E_fin inducing the ordinary finite-coefficient étale cohomology isomorphism for every invertible prime ℓ and r≥1, naturally in maps, coefficients and common fields of definition; for a descent to k₀ choose the presentation Galois-compatible, with finite Galois orbits of each truncated stage and finite-extension descent of its components and maps (Weil II §5.2.2–§5.2.3, pp. 238–239; weil-II line 3804; weil-II line 3823)."
     },
     {
       "slug": "ordinary-cohomology-weight-bounds",
