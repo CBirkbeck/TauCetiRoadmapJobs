@@ -1,0 +1,25 @@
+{
+ "review": {
+  "status": "accepted",
+  "reviewer": "independent-review-PRREVIEW-QuadraticFormInvariants~82",
+  "head": "340fcd3d780057648e33c6c8acd76f7d6259dca2",
+  "pr": 4811,
+  "folder": "QuadraticFormInvariants",
+  "date": "2026-12-10",
+  "findings": 0,
+  "blocking": 0,
+  "corrections": 1,
+  "format_notes": 2,
+  "notes": "review of the change against main: 86 changed lines since 428e90c. Checked: the new Layer 9 exact sequence of a quadratic extension and its two Checks by computation (F_5, R, Q) and against ekm2008 Corollary 34.12; the renamed Tau Ceti and Mathlib declarations (11 opened at the pins); the previous review's corrections (C02 repaired, C01 overtaken by the merge of #1411, now a description correction); the seeded sample where it falls in changed text (Milestone 2, 6C item 13); automatic checks all passed; depcheck 0 problems; Suggested.lean elaborates with no output; scratch statement of the new theorem elaborates. Lam VII Theorem 3.5 not verifiable (uncertified).",
+  "text": "758c5ca9329d7cc0",
+  "supplier_gaps": "add",
+  "carried": {
+   "from": "340fcd3d780057648e33c6c8acd76f7d6259dca2",
+   "head": "340fcd3d780057648e33c6c8acd76f7d6259dca2",
+   "findings": 1,
+   "lines": 0,
+   "folders": [],
+   "corrections": true
+  }
+ }
+}
