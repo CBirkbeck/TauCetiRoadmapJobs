@@ -1,0 +1,28 @@
+{
+ "review": {
+  "status": "accepted",
+  "reviewer": "independent-review-PRREVIEW-ModularityAndLanglandsExtensions~15",
+  "head": "05cc492c0dd932c8008b89b23d55b009d6676995",
+  "pr": 4856,
+  "folder": "ModularityAndLanglandsExtensions",
+  "date": "2026-12-10",
+  "findings": 0,
+  "blocking": 0,
+  "corrections": 1,
+  "format_notes": 1,
+  "notes": "review of the change against main: 21 changed lines since cc01c42. Checked the new section 3.34 against Moeglin-Renard section 4.2, Theorem 17.5, Proposition 17.6, Lemma 17.1, Corollary 18.2, Proposition 18.3 and Remarque 18.4 (9 locators read in the text), its four Checks recomputed, its proof route, its five supplier citations resolved, and the two added list lines. The previous review's finding (the Whittaker class was undefined) is repaired, as are its small correction and its first format note. None of the 15 seeded sample targets lies in changed or affected text. The automatic checks all passed; Suggested.lean elaborates with sorry as the only warning; the dependency check reports 0 problems, no UPWARD or CYCLE line. One small correction (two steps of the proof route name no owner for their tools) and one format note on untouched text; neither blocks.",
+  "text": "b72e94bbb63adbd7",
+  "supplier_gaps": "add",
+  "carried": {
+   "from": "05cc492c0dd932c8008b89b23d55b009d6676995",
+   "head": "64f7427a175f5dac9796d72c0962fc0d684bd8ee",
+   "findings": 1,
+   "lines": 6,
+   "folders": [
+    "ModularityAndLanglandsExtensions"
+   ],
+   "corrections": true,
+   "onto": "52f136de5667e5c04096cca463490bf5ab49f33a"
+  }
+ }
+}
