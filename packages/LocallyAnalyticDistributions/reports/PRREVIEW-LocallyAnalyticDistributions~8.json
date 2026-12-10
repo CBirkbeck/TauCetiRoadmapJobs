@@ -1,0 +1,17 @@
+{
+ "review": {
+  "status": "accepted",
+  "reviewer": "independent-review-PRREVIEW-LocallyAnalyticDistributions~8",
+  "head": "e8a2a568628966bbfcafd05e6899114592bad354",
+  "pr": 5289,
+  "folder": "LocallyAnalyticDistributions",
+  "date": "2026-12-10",
+  "findings": 0,
+  "blocking": 0,
+  "corrections": 1,
+  "format_notes": 1,
+  "notes": "review of the change against main: 57 changed lines since e63e000. Checked the three new units of §0.0 (lattice barrelledness and its comparison with BarrelledSpace, Banach–Steinhaus for lattice-barrelled sources, exactness of the compact-type completed tensor), every Check recomputed, the downstream-consumer line against LocallyAnalyticRepresentationsOfLocalGroups on main and #4856, and the AdicSpacesPartII §R0.18 citation and contract sentence on main. Mathlib and Tau Ceti declarations opened at the pins. Wording compared with Schneider's notes §6. The seeded sample lies outside the changed passages. Automatic checks all passed; depcheck 0 problems; Suggested.lean unchanged and elaborates with four sorry warnings only. Previous review had no open finding.",
+  "text": "82b4cc9ca71cd02c",
+  "supplier_gaps": "add"
+ }
+}
