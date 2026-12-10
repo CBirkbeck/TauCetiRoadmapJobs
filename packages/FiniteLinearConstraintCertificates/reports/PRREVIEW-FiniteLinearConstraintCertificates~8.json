@@ -1,0 +1,17 @@
+{
+ "review": {
+  "status": "accepted",
+  "reviewer": "independent-review-PRREVIEW-FiniteLinearConstraintCertificates~8",
+  "head": "09eefd291ccdc81967bb56988b589df2e5ba8b3d",
+  "pr": 4976,
+  "folder": "FiniteLinearConstraintCertificates",
+  "date": "2026-12-10",
+  "findings": 0,
+  "blocking": 0,
+  "corrections": 0,
+  "format_notes": 1,
+  "notes": "incremental re-review of 132 changed lines since 36ed7ec: the previous report had no finding; its three small corrections and two format notes are applied. Checked the changed passages (Summary, 3.3, 3.4 part 1, 4.2, 4.5, 4.6, 4.7, 4.8, 4.9) and the three moved or re-documented Lean declarations (no signature changed) with computed instances; sampled sections falling in the change carry no source locator. Automatic checks all passed; dependency check 0 problems; Suggested.lean elaborates with sorry the only warning; no change outside the folder; pull request text agrees with the head.",
+  "text": "0ddcea6acecca815",
+  "supplier_gaps": "add"
+ }
+}
