@@ -243,7 +243,6 @@
           "prerequisites": [
             "CompletedCohomologyAndLocalGlobalCompatibility §5.3",
             "gap:algebraic-capture",
-            "gap:projective-products",
             "CompletedCohomologyPartII §§F.1, 3.2",
             "Mathlib LinearMap.ker, FaithfulSMul, Module.annihilator_eq_bot"
           ],
@@ -372,9 +371,7 @@
             "§3.1",
             "SmoothRepresentationsOfLocalGroups §SR.2.1",
             "SmoothRepresentationsOfLocalGroups §§SR.3.1–SR.3.2, SR.5.2",
-            "PadicMeasuresIwasawaAlgebras Layer 1",
-            "gap:principal-series-types",
-            "gap:minimal-stratum-types"
+            "PadicMeasuresIwasawaAlgebras Layer 1"
           ],
           "locator": {
             "source": "EP",
@@ -451,8 +448,7 @@
             "§3.1",
             "§3.4",
             "ReductiveGroups Layers 6, 10B",
-            "CompletedCohomologyPartII §3.2",
-            "gap:projective-products"
+            "CompletedCohomologyPartII §3.2"
           ],
           "locator": {
             "source": "BIP",
@@ -671,8 +667,7 @@
             "§3.3",
             "§3.2",
             "SmoothRepresentationsOfLocalGroups §§SR.3.1–SR.3.2, SR.5.2",
-            "CompletedCohomologyAndLocalGlobalCompatibility §5.2",
-            "gap:principal-series-types"
+            "CompletedCohomologyAndLocalGlobalCompatibility §5.2"
           ],
           "locator": {
             "source": "BIP",
@@ -712,8 +707,7 @@
             "§3.2",
             "SmoothRepresentationsOfLocalGroups §§SR.3.1–SR.3.2, SR.5.2",
             "EndoscopicTransferAndUnitaryTraceComparison §§10.21, 10.30",
-            "CompletedCohomologyAndLocalGlobalCompatibility §5.2",
-            "gap:minimal-stratum-types"
+            "CompletedCohomologyAndLocalGlobalCompatibility §5.2"
           ],
           "locator": {
             "source": "BIP",
@@ -909,8 +903,7 @@
           "prerequisites": [
             "§1.1",
             "SmoothRepresentationsOfLocalGroups §§SR.3.1–SR.3.2, SR.5.2",
-            "EndoscopicTransferAndUnitaryTraceComparison §§10.21, 10.30",
-            "gap:minimal-stratum-types"
+            "EndoscopicTransferAndUnitaryTraceComparison §§10.21, 10.30"
           ],
           "locator": {
             "source": "EP",
@@ -957,8 +950,7 @@
             "§1.2",
             "§3.2",
             "SmoothRepresentationsOfLocalGroups §§SR.3.1–SR.3.2, SR.5.2",
-            "CompletedCohomologyAndLocalGlobalCompatibility §5.2",
-            "gap:minimal-stratum-types"
+            "CompletedCohomologyAndLocalGlobalCompatibility §5.2"
           ],
           "locator": {
             "source": "EP",
@@ -1143,44 +1135,6 @@
       "detail": "CEGGPS Theorem 3.7, p. 41, and §3.13, pp. 48–49 (CEGGPS lines 1651–1663, 1950–1952)."
     },
     {
-      "slug": "principal-series-types",
-      "title": "principal series types",
-      "supplier": "SmoothRepresentationsOfLocalGroups",
-      "section": "§SR.5.2",
-      "needs": "For n₀>d with the Iwahori-type subgroup `I_{n₀}` (unipotent upper triangular modulo `𝔭_F^{n₀}`) torsion free, every n with n−d+1≥n₀, and every tuple χ=(χ_1,…,χ_d) of smooth characters of `U_F^{n₀}` with χ_i of conductor n−i+1, the representation `Vχ=Ind_{T^{n₀}J_{n+1}}^{I_{n₀}}χ`, defined over a finite extension of L, is irreducible of dimension `[I_{n₀}:T^{n₀}J_{n+1}]`, is fixed by the congruence subgroup `K_{n+1}` and has no nonzero K_n-invariants, satisfies Vχ≇Vχ′ for χ≠χ′, and has `Hom_{I_{n₀}}(Vχ,π)≠0` for an irreducible smooth π exactly when π is an irreducible principal series `Ind_B^G ψ` with `ψ|_{T^{n₀}}=χ`.",
-      "neededBy": [
-        "3.3",
-        "5.3"
-      ],
-      "detail": "EP §3.3, Lemma 3.6, Proposition 3.7, Lemma 3.9 and proof of Lemma 3.10, pp. 352–354 (EP lines 657–746)."
-    },
-    {
-      "slug": "minimal-stratum-types",
-      "title": "minimal stratum types",
-      "supplier": "SmoothRepresentationsOfLocalGroups",
-      "section": "§SR.5.2",
-      "needs": "For an embedded degree-d extension E/F containing an element minimal over F, the hereditary order 𝔄 of the chain (𝔭_E^i) and integers m≥1 and n>2m, and for each α∈E minimal over F with v_E(α)=−n, the set C(m,α) of simple characters of `H^{m+1}(α)`, the representation η(θ) of `J^{m+1}(α)` and `V(α,θ)=Ind_{J^{m+1}(α)}^{U^{m+1}(𝔄)}η(θ)`, defined over a finite extension of L, satisfy: V(α,θ) is irreducible, fixed by `U^{n+1}(𝔄)`, without nonzero U^n(𝔄)-invariants, of dimension `[U^{m+1}(𝔄):J^{m+1}(α)]·dim η(θ)` with `(dim η(θ))²=[J^{m+1}(α):H^{m+1}(α)]`; `|C(m,α)|=[U_E^{m+1}:U_E^{[n/2]+1}]`; the number of isomorphism classes of such V(α,θ) at depth n lies between two positive constant multiples of q_E^n, independent of n, at every depth n for which a minimal element of valuation −n exists, and is zero at every other depth; and `Hom_{U^{m+1}(𝔄)}(V(α,θ),π)≠0` for an irreducible smooth π exactly when `π≅c-Ind_{E^×J^0(α)}^G Λ` for an irreducible Λ whose restriction to `H^{m+1}(α)` is a multiple of θ, which for tame E/F is equivalent to the Langlands parameter of π being `Ind_{W_E}^{W_F}ψ` with `ψ|U_E^{m+1}=θ|U_E^{m+1}`.",
-      "neededBy": [
-        "3.3",
-        "5.4",
-        "6.4",
-        "6.5"
-      ],
-      "detail": "EP Definition 3.17, p. 355, Lemma 3.18 and Proposition 3.19, p. 356, Lemmas 3.20–3.24, pp. 356–357, and Proposition 3.25, p. 358 (EP lines 783–916), with the count of Proposition 3.25 restricted to the depths at which a minimal element exists."
-    },
-    {
-      "slug": "projective-products",
-      "title": "projective products",
-      "supplier": "PadicMeasuresIwasawaAlgebras",
-      "section": "Layer 1, §1.7",
-      "needs": "For a profinite group H with an open pro-p subgroup, every projective pseudo-compact O[[H]]-module is a product of indecomposable summands of the regular module, with the same statement in the fixed-central-character category using its completed regular quotient.",
-      "neededBy": [
-        "3.1",
-        "3.5"
-      ],
-      "detail": "EP §2.1 and proof of Lemma 2.8, pp. 342–344, where the group is any profinite group with an open pro-p subgroup; BIP proof of Lemma 6.7, p. 49 (EP lines 261, 325–332; BIP lines 2435–2439). This is the generality of gap:capture-formalism, whose passage from O[[H]] to every projective uses it."
-    },
-    {
       "slug": "completed-tensor-reduced-equidimensional",
       "title": "completed tensor reduced equidimensional",
       "supplier": "DeformationAndDerivedPatchingAlgebra",
@@ -1283,23 +1237,6 @@
         "2.2"
       ],
       "detail": "CEGGPS §4.22, p. 67, Proposition 4.23 and Corollary 4.26, pp. 68–70 (CEGGPS lines 2749–2765, 2774–2775, 2867–2884); BIP Lemma 6.6, p. 48 (BIP lines 2396–2412). The paragraph before CEGGPS Corollary 4.26 (CEGGPS lines 2867–2875) labels the compact category by ξ=x_Z and its smooth dual by ξ⁻¹; the transposition of CEGGPS §4.22 puts ξ⁻¹ on the compact side, as BIP Lemma 6.6 states."
-    },
-    {
-      "slug": "capture-formalism",
-      "title": "capture formalism",
-      "supplier": "CompletedCohomologyAndLocalGlobalCompatibility",
-      "section": "§5.3",
-      "needs": "For a compact group H with an open pro-p subgroup and a family (V_i) of finite-dimensional continuous L-representations of H, capture of a compact O[[H]]-module M is equivalent to the vanishing of the common kernel of all continuous H-maps M→V_i*; captured modules are O-torsion free; for O-torsion-free M, capture is equivalent to density of the evaluation map ⊕_i Hom_H(V_i,Π(M))⊗V_i→Π(M); a product is captured exactly when every factor is; capture of O[[H]] is equivalent to capture of every projective; a family of representations over finite extensions L_i of L captures M exactly when the family obtained by any further finite extension of each L_i does; and if (V_i) captures every projective and W≠0 is a finite-dimensional continuous representation, then (V_i⊗W) captures every projective. The parent's §5.9 states the first two clauses: it defines capture by the vanishing of this common kernel, shows the equivalence with the quotient formulation and notes that captured modules are O-torsion free; the contract asks for the other five.",
-      "neededBy": [
-        "3.1",
-        "3.3",
-        "5.1",
-        "5.3",
-        "5.4",
-        "6.3",
-        "6.5"
-      ],
-      "detail": "EP Definition 2.1, Lemmas 2.2–2.5, 2.8 and 2.9, pp. 342–344, and Lemmas 2.14–2.17, pp. 346–347 (EP lines 266–319, 325–345, 404–442); W=0 is excluded as in the Check of §3.1, since EP Lemmas 2.6 and 2.9 fail for W=0. The vanishing of an endomorphism killed by every test (EP Lemma 2.7) follows from the first clause and is proved in §3.1."
     },
     {
       "slug": "smooth-test-quotients",

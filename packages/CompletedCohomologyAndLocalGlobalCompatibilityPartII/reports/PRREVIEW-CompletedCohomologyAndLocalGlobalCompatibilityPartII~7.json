@@ -1,0 +1,29 @@
+{
+ "review": {
+  "status": "accepted",
+  "reviewer": "independent-review-PRREVIEW-CompletedCohomologyAndLocalGlobalCompatibilityPartII~7",
+  "head": "329dc8eaf05f912b868042114b35aa3ee79dfc26",
+  "pr": 5277,
+  "folder": "CompletedCohomologyAndLocalGlobalCompatibilityPartII",
+  "date": "2026-12-10",
+  "findings": 0,
+  "blocking": 0,
+  "corrections": 3,
+  "format_notes": 0,
+  "notes": "review of the change against main: 14 changed lines since 9c39f15. Checked: the replacement of gap:torsion-free-iwasawa-domain by NoncommutativeAndEquivariantIwasawa §0.18 (section read at this head; covers §3.3 (b)); sample target 3.3 and the changed passages against AB §§4.2-4.3 and EP §2.5, Lemmas 2.21-2.22, 3.16, Props 3.25-3.26; sections citing §3.3 unaffected; 9 supplier citations resolved; automatic checks all passed; depcheck 0 problems; Suggested.lean elaborates (no declaration); trial merge with main clean. Three small corrections (12 inherited gaps; extraction line-number locators in changed and in untouched text); one source error recorded (EP Prop. 3.25).",
+  "text": "0a2ac91127a45919",
+  "supplier_gaps": "add",
+  "carried": {
+   "from": "329dc8eaf05f912b868042114b35aa3ee79dfc26",
+   "head": "85e379e6dc07e0937a54fa01da111843e7dbe34a",
+   "findings": 2,
+   "lines": 70,
+   "folders": [
+    "CompletedCohomologyAndLocalGlobalCompatibilityPartII"
+   ],
+   "corrections": true,
+   "outside": true,
+   "onto": "c8a49f7195cce6ab459c00367ea5f82968911c28"
+  }
+ }
+}
