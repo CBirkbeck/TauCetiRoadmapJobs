@@ -1,0 +1,28 @@
+{
+ "review": {
+  "status": "accepted",
+  "reviewer": "independent-review-PRREVIEW-QWittVectors~9",
+  "head": "f451ded801694055bc17a9d6eff555e68230bb70",
+  "pr": 5319,
+  "folder": "QWittVectors",
+  "date": "2026-12-10",
+  "findings": 0,
+  "blocking": 0,
+  "corrections": 4,
+  "format_notes": 2,
+  "notes": "review of the change against main: 34 changed lines since 32c9f79. Checked: the new section 1.10 (prime-to-p decomposition of big Witt rings) recomputed law by law, proof step by proof step and Check by Check, and against Hesselholt Proposition 1.10; the replacement of the cohomology-completion gap by DerivedModuleAlgebra 1.10 (read at this head, statement covers the use; Wagner Lemma 4.25 checked); the seven Tau Ceti declarations of its Needs line opened at the pin; the consumer line against RefinedTraceMethodsPartII 6.2 and 7.2 on main; seeded sample checked where it falls in the changed or affected text (1.10, 1.3). Dependency check: 0 problems. Suggested.lean (unchanged) elaborates with sorry the only warning. Automatic checks: two TeX hits real (format note), six gaps inherited from main (one non-blocking remark). Four small corrections (two on untouched text) and two format notes; no finding.",
+  "text": "59b069c1c5401bcd",
+  "supplier_gaps": "add",
+  "carried": {
+   "from": "f451ded801694055bc17a9d6eff555e68230bb70",
+   "head": "9998ec0af660a0e2bf1877030e74f5ffef129519",
+   "findings": 2,
+   "lines": 10,
+   "folders": [
+    "QWittVectors"
+   ],
+   "corrections": true,
+   "onto": "a056ab491e18579e18a4e49283b31f8cc4214940"
+  }
+ }
+}
