@@ -1,0 +1,17 @@
+{
+ "review": {
+  "status": "accepted",
+  "reviewer": "independent-review-PRREVIEW-OrthogonalTamagawaAndLatticeMass~24",
+  "head": "5c0b8084eea8ea66bea6cd15b479a07d7e8b2677",
+  "pr": 5317,
+  "folder": "OrthogonalTamagawaAndLatticeMass",
+  "date": "2026-12-10",
+  "findings": 0,
+  "blocking": 0,
+  "corrections": 0,
+  "format_notes": 1,
+  "notes": "review of the change against main: 23 changed lines since 32c9f79. Checked the supplier addition §0.4 (Kneser's spinor-norm image over a number field): statement, route and three Checks recomputed on seven instances, including n = 2 and a field with no real place; all 20 library declarations it uses were opened at the pins (Tau Ceti f98bd9c3, Mathlib 9a422c5b); ownership was checked against main, the open pull requests and the pins (no other owner); placement and id are correct; the two grown list lines (pin sentence, downstream consumer §8.7) are true. Seeded sample: only §0.4 lies in the change, and it cites no source. Depcheck 0 problems; elaboration gives 8 sorry warnings only; #check of all 9 declarations; a probe statement of §0.4 elaborates. The automatic checks all passed; a standalone gate rerun flags only this pull request's other folders (set aside). One format note: the Needs line omits the K_v local-field instance and the binary-image theorem.",
+  "text": "69488c50cd567078",
+  "supplier_gaps": "add"
+ }
+}
