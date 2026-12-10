@@ -1,0 +1,17 @@
+{
+ "review": {
+  "status": "accepted",
+  "reviewer": "independent-review-PRREVIEW-AutomorphicGaloisRepresentationsPartII~9",
+  "head": "389e90fdf7dd82142db6004140ad3a2f794a7991",
+  "pr": 5144,
+  "folder": "AutomorphicGaloisRepresentationsPartII",
+  "date": "2026-12-10",
+  "findings": 0,
+  "blocking": 0,
+  "corrections": 1,
+  "format_notes": 4,
+  "notes": "review of the change against main: 397 changed lines since 280fad0. Checked: the new AG2.0 Hecke-eigensystem section (every formula and Check recomputed, 18 table rows), its 16 supplier and internal citations (IntegralHeckeAndGaloisDeterminants 3a.1, 3b.1-3b.2; ArithmeticGaloisRepresentations 1.2, 1.7-1.8, 2.1-2.2, 5.1, 5.3; AutomorphicFormsOnReductiveGroups 5.8a-5.8b), 46 Tau Ceti and 5 Mathlib names at the pin, the added Dependencies, Scope and supplier-contract sentences, the record (no layer or item removed), ownership against main and open roadmaps; seeded sample (AHTW locators of the two sampled targets, untouched text) read; automatic checks all pass; dependency check 0 problems; Suggested.lean unchanged and elaborates with sorry only. One small correction (no merge order against conflicting open pull requests); four format notes on untouched text carried from the previous review.",
+  "text": "b50397d16ee8f043",
+  "supplier_gaps": "add"
+ }
+}
