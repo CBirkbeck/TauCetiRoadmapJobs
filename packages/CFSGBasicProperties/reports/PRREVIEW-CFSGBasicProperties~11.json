@@ -1,0 +1,17 @@
+{
+ "review": {
+  "status": "accepted",
+  "reviewer": "independent-review-PRREVIEW-CFSGBasicProperties~11",
+  "head": "e19a7c0f392108bfaaa79bddc77f273e967bbc4b",
+  "pr": 4856,
+  "folder": "CFSGBasicProperties",
+  "date": "2026-12-10",
+  "findings": 0,
+  "blocking": 0,
+  "corrections": 2,
+  "format_notes": 1,
+  "notes": "review of the change against main: 24 changed lines since cc01c42. Checked the supplier addition §8.5 (Co0 conjugacy data and average characteristic polynomial) and its References line against Chenevier-Taibi arXiv:1907.08781v1 formula (1), Fact 1.1 and Proposition 1.4; recomputed the derivation (trace identity, averaging, det = 1) and both Checks ({±1} t^22 coefficient 276 vs 0; rooted Niemeier mean det 0 vs 1); resolved its citations (§§4.5, 8.2, TauCeti.ClassData, Matrix.charpoly) and the consumer's citation in LevelOneAutomorphicFormsForClassicalGroups; duplication audit on main, the 33 open checkouts, Mathlib and Tau Ceti found no other owner. Seeded sample: §4.5 read (cited by §8.5); the other sampled targets lie in untouched text. Previous review's four corrections repaired on main; Bourbaki reference still missing (format note). Worker's automatic checks all passed; depcheck 0 problems; Suggested.lean unchanged and elaborates with 10 sorry warnings only. Small corrections: §8.5 Needs line omits the library identities it uses; untouched §4.2 cites a Tau Ceti name absent at the pin.",
+  "text": "1a5a4718695f8786",
+  "supplier_gaps": "add"
+ }
+}
