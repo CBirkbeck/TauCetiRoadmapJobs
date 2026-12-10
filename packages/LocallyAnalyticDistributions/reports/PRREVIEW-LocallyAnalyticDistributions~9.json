@@ -1,0 +1,28 @@
+{
+ "review": {
+  "status": "accepted",
+  "reviewer": "independent-review-PRREVIEW-LocallyAnalyticDistributions~9",
+  "head": "e8a2a568628966bbfcafd05e6899114592bad354",
+  "pr": 5289,
+  "folder": "LocallyAnalyticDistributions",
+  "date": "2026-12-10",
+  "findings": 0,
+  "blocking": 0,
+  "corrections": 1,
+  "format_notes": 1,
+  "notes": "review of the change against main: 57 changed lines since e63e000. Checked the three units added to §0.0 (barrelled spaces, Banach–Steinhaus for barrelled spaces, exactness of the compact-type completed tensor), the added consumer line and supplier sentence: all statements, proof steps and Checks recomputed; AdicSpacesPartII §R0.18 resolved on main; Mathlib and Tau Ceti declarations opened at the pins; Schneider's notes §6 read for wording. The seeded sample lies outside the changed and affected passages. Automatic checks all passed; dependency check 0 problems; Suggested.lean elaborates with sorry as the only warning. One small correction (a Check's pointer), one format note (a locator); none blocking.",
+  "text": "ebe2cb44d49cd116",
+  "supplier_gaps": "add",
+  "carried": {
+   "from": "e8a2a568628966bbfcafd05e6899114592bad354",
+   "head": "969dc7ea7662ff1867704b227350a55e8c67099b",
+   "findings": 1,
+   "lines": 2,
+   "folders": [
+    "LocallyAnalyticDistributions"
+   ],
+   "corrections": true,
+   "onto": "d7b8b9397edf6618146818b770d4f99e3b37fe01"
+  }
+ }
+}
