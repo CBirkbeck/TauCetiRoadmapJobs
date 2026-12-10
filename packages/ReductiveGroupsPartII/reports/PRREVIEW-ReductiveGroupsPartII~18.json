@@ -1,0 +1,17 @@
+{
+ "review": {
+  "status": "accepted",
+  "reviewer": "independent-review-PRREVIEW-ReductiveGroupsPartII~18",
+  "head": "805936a14532bcb80db9adc1364590934bec03b7",
+  "pr": 4856,
+  "folder": "ReductiveGroupsPartII",
+  "date": "2026-12-10",
+  "findings": 0,
+  "blocking": 0,
+  "corrections": 0,
+  "format_notes": 0,
+  "notes": "review of the change against main: 56 changed lines since cc01c42. Checked: the new section RG2.3.8 (statement, criteria over O^sh and O_L, comodule route recomputed on GL2 at an edge midpoint, both Checks), its citation of ReductiveGroups 1.1, the three added list lines, the consumer use in ShimuraVarietiesPartII 5.4, the four restated Suggested.lean declarations (elaboration: 11 sorry warnings, no error; elaborated types read; one-tactic probe closes none). Seeded sample: only Lang's theorem lies in changed text; Milne Prop. 27.54 and Cor. 27.55 and Kisin-Zhou 4.3.5 verified at their locators. Previous review's four findings, two small corrections and format note are repaired. Automatic checks all passed; dependency check 0 problems; description agrees with the head.",
+  "text": "b72e94bbb63adbd7",
+  "supplier_gaps": "add"
+ }
+}
