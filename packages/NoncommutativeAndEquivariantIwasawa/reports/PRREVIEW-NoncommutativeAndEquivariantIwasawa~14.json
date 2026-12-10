@@ -1,0 +1,16 @@
+{
+ "review": {
+  "status": "accepted",
+  "reviewer": "independent-review-PRREVIEW-NoncommutativeAndEquivariantIwasawa~14",
+  "head": "c6b0513bc898d50cbc1a28371bdfaa0b39ca20e5",
+  "pr": 4880,
+  "folder": "NoncommutativeAndEquivariantIwasawa",
+  "date": "2026-12-10",
+  "findings": 0,
+  "blocking": 0,
+  "corrections": 10,
+  "format_notes": 2,
+  "notes": "incremental re-review of 12 changed lines since e0cd262. Checked: the four changed passages of the README (annihilator theorem of F.6, perfect-residue monodromy in F.6.2, F.6.3 and 7.15 Needs lines, consumer table row), recomputed on instances (Q_p, Q_p(1), a non-Hodge-Tate character; a ramified coefficient field with a Frobenius that is not a power of a p-Frobenius lift); Kedlaya's monodromy paper read at section 2.1, Proposition 6.11 and Theorem 6.12; PadicHodgeRegulators 1.4 and 1.6 and PadicDifferentialEquationsAndRigidCohomology RD.2.27, RD.2.31-RD.2.33 read at this head; the previous review had no finding, its corrections are accounted for (one partly repaired, seven carried); the seeded sample lies in untouched text; automatic checks all passed; dependency check 0 problems; Suggested.lean elaborates with seven sorry warnings only; title and description read against the head.",
+  "text": "e1c7bda27f848f13"
+ }
+}
