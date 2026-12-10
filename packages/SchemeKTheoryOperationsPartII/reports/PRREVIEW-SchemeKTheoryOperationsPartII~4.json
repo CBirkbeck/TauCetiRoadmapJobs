@@ -1,0 +1,17 @@
+{
+ "review": {
+  "status": "accepted",
+  "reviewer": "independent-review-PRREVIEW-SchemeKTheoryOperationsPartII~4",
+  "head": "bcc3230433d54b29372162668e21070d61734f16",
+  "pr": 5304,
+  "folder": "SchemeKTheoryOperationsPartII",
+  "date": "2026-12-10",
+  "findings": 0,
+  "blocking": 0,
+  "corrections": 2,
+  "format_notes": 3,
+  "notes": "review of the change against main: 10 changed lines since 88b1f7a. Checked: the replacement of gap:proper-formal-coherent-direct-images by AdicSpacesPartIII §F0.10 in §4.7 (proof route, Needs), Layer 4 Dependencies and the supplier contracts; §F0.10 at the head states coherence, the inverse-limit comparison and Mittag-Leffler over noetherian opens for proper morphisms of locally noetherian formal schemes, covering §4.7; EGA III1 (3.4.2)-(3.4.4), pp. 119-120, read in the text; 13 supplier citations of the changed lines resolved; the record kept (5 layers, nothing removed); the PR text and merge order against the folder change. The 15 seeded sample targets lie in untouched, unaffected text. Worker's automatic checks all passed; dependency check 0 problems; lake env lean on Suggested.lean exit 0 with no output (zero declarations). Two small corrections and one format note concern untouched text (the bumped Tau Ceti pin now realises parts of §§0.2, 0.3, 4.1; stale reasons in the Suggested.lean docstring; extraction-line locators throughout).",
+  "text": "7860b0943b30d6ee",
+  "supplier_gaps": "add"
+ }
+}
