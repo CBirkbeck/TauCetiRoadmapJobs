@@ -1,0 +1,17 @@
+{
+ "review": {
+  "status": "needs_changes",
+  "reviewer": "independent-review-PRREVIEW-AnalyticToricGeometryPartII~10",
+  "head": "bcc3230433d54b29372162668e21070d61734f16",
+  "pr": 5304,
+  "folder": "AnalyticToricGeometryPartII",
+  "date": "2026-12-10",
+  "findings": 1,
+  "blocking": 1,
+  "corrections": 3,
+  "format_notes": 2,
+  "notes": "review of the change against main: 61 changed lines since 88b1f7a. Checked the new sections 0.8 and 0.11 (statements, routes and all nine Checks recomputed), the replacement of the Layer 4 geometric-morphism gap by ClassicalAdicEtaleCohomology 1.10 (read in full), and eleven supplier citations of the changed sections. Opened 15 Tau Ceti declarations at the pin. Compared the README with the merge-base README: no layer or item was removed or renumbered. Read SCH12 Proposition 8.6 at its locator. Read the seeded-sample target 0.8, which cites no source; the other sample targets are untouched by the change. Automatic checks all passed; six inherited gaps are listed as one remark. The dependency check reports 0 problems. Suggested.lean (unchanged) elaborates with only the sorry warning. Blocking: the normal fan of lattice polytopes in 0.8 is also planned in ConeComplexesAndSubdivisions 7.1, 7.2, 7.4 and 8.3 (open #4702), which claims the same consumers.",
+  "text": "7860b0943b30d6ee",
+  "supplier_gaps": "add"
+ }
+}
