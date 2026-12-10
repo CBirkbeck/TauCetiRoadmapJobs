@@ -1,0 +1,17 @@
+{
+ "review": {
+  "status": "accepted",
+  "reviewer": "independent-review-PRREVIEW-InertAnticyclotomicCMMainConjecture~9",
+  "head": "329dc8eaf05f912b868042114b35aa3ee79dfc26",
+  "pr": 5277,
+  "folder": "InertAnticyclotomicCMMainConjecture",
+  "date": "2026-12-10",
+  "findings": 0,
+  "blocking": 0,
+  "corrections": 1,
+  "format_notes": 2,
+  "notes": "review of the change against main: 14 changed lines since 9c39f15. The gap:leopoldt-abelian-over-imaginary-quadratic declaration is replaced by a citation of IntegralIwasawaTheory §4.6, added by this pull request; it exists and states δ(M,p)=0 for every finite abelian M over an imaginary quadratic field and every p, covering Billot's hypothesis (BIL86 p.353, checked) for the finite subextensions of K0(E[p^∞])/K0. 17 supplier citations of the changed lines resolved at the head; no layer or item removed or renumbered against the merge base; seeded sample falls in no changed or affected passage; depcheck 0 problems; Suggested.lean elaborates with no message and is unchanged; automatic checks all passed. One small correction: three supplier gaps inherited from main remain. Two format notes on untouched text, carried over from the last review. BRU67 waived, not read.",
+  "text": "a90595935a635f1a",
+  "supplier_gaps": "add"
+ }
+}
