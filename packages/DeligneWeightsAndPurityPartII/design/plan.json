@@ -2330,12 +2330,6 @@
  ],
  "gaps": [
   {
-    "slug": "huber-compact-support-nearby-cycles",
-    "needs": "For a strictly henselian microbial valuation ring R with separable closure, a separated finite-type f : X → Spec R and a torsion étale sheaf F on X, the stalk of R^n d(f)_! F^a at the closed geometric point of Spa(L,R) is Galois-equivariantly isomorphic to H^n_c of the geometric special fibre with coefficients in the sliced nearby cycles of F, compatibly with specialization maps.",
-    "supplier": "ClassicalAdicEtaleCohomology",
-    "section": "4.5, 5.2, 8.3–8.4"
-  },
-  {
     "slug": "adapted-plurinodal-alteration",
     "needs": "For a proper surjective morphism of Noetherian excellent integral schemes with irreducible geometric generic fibre and a dense open of the source, integral alterations of source and base and a factorization of the altered map into nodal curves adapted to dense opens at every stage (smooth over the lower open, with an étale marked boundary in the smooth locus), whose top open lies in the inverse image of the given open (de Jong, Theorem 5.9; ITO20 Theorem 3.3).",
     "supplier": "ClassicalAdicEtaleCohomology",
