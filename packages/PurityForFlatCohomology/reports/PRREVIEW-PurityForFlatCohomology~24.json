@@ -1,0 +1,16 @@
+{
+ "review": {
+  "status": "accepted",
+  "reviewer": "independent-review-PRREVIEW-PurityForFlatCohomology~24",
+  "head": "78fa45e6f0ec98ed9262354d6a4fa7a2e9add453",
+  "pr": 2272,
+  "folder": "PurityForFlatCohomology",
+  "date": "2026-12-10",
+  "findings": 0,
+  "blocking": 0,
+  "corrections": 2,
+  "format_notes": 2,
+  "notes": "review of the change against main: 8 changed lines since cf0d268. The four renamed lines (Scope and ownership 234-244, Downstream consumers 3312) checked against FlatCohomologyOfHenselianAndCompleteRings at this head: its Needs lines and contract cite sections 0.2-0.3 and 3.2-3.6 and its Conventions section 7.10; the 'Layer 1 Brauer comparison' pointer is wrong (C01). Seeded sample: sections 3.2 and 3.5, the cited sections, checked against CS24 at Proposition 5.2.4, 5.2.5, Theorem 5.2.6, Lemma 5.4.3, Theorem 5.4.4, Corollary 5.4.5 (pages 54-68). Previous remarks: C01 repaired on main, N01 and N02 not repaired (raised again as format notes). Description omits the edits to two roadmaps on main (C02). Elaboration: 15 sorry warnings only. Dependency check: 0 problems, no UPWARD or CYCLE. Worker's automatic checks all passed; rerun of the full gate stopped at a GitHub rate limit.",
+  "text": "08c98318050968a3"
+ }
+}
