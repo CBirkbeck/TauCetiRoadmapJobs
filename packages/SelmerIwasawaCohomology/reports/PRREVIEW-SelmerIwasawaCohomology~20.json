@@ -1,0 +1,28 @@
+{
+ "review": {
+  "status": "accepted",
+  "reviewer": "independent-review-PRREVIEW-SelmerIwasawaCohomology~20",
+  "head": "7dd32de053786699b33fb23f8b51c17867f133ab",
+  "pr": 5277,
+  "folder": "SelmerIwasawaCohomology",
+  "date": "2026-12-10",
+  "findings": 0,
+  "blocking": 0,
+  "corrections": 5,
+  "format_notes": 1,
+  "notes": "review of the change against main: 184 changed lines since 9c39f15. The folder is unchanged since the previous review's head; the six new sections (2.26-2.28, 3.23, 4.31, 4.32) were derived again with their Checks, 21 supplier citations resolved on main, nine library declarations opened at the pins, ten added list lines read. No target of the seeded sample lies in changed or affected text. Automatic checks all passed; depcheck 0 problems; Suggested.lean elaborates with sorry warnings only. Five small corrections (open pull request 3403 overlap; a remark of 3.15 out of date; three in untouched text) and one format note, none blocking.",
+  "text": "ee63cbce22e7d374",
+  "supplier_gaps": "add",
+  "carried": {
+   "from": "7dd32de053786699b33fb23f8b51c17867f133ab",
+   "head": "3fe10766ec2764b8c24d882d75bdd24365e44858",
+   "findings": 2,
+   "lines": 2,
+   "folders": [
+    "SelmerIwasawaCohomology"
+   ],
+   "corrections": true,
+   "onto": "83ee72fe52008b80b8d93dd6ea118542a415a720"
+  }
+ }
+}
