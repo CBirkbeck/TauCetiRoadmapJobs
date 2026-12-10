@@ -1,0 +1,16 @@
+{
+ "review": {
+  "status": "needs_changes",
+  "reviewer": "independent-review-PRREVIEW-ReductiveGroups~139",
+  "head": "64875596a096ae1fb4c3a6098561f1732948ab8f",
+  "pr": 2450,
+  "folder": "ReductiveGroups",
+  "date": "2026-12-10",
+  "findings": 1,
+  "blocking": 1,
+  "corrections": 6,
+  "format_notes": 1,
+  "notes": "review of the change against main: 84 changed lines since 8767275. Checked: the new section 3A.8 (statement, route against 18 pinned Tau Ceti declarations and one Mathlib lemma, five Checks computed) and the downstream-consumer sentence; affected untouched passages (orbit-library contract, Layer 3A introduction, How to read the build, Layer 7 parabolics); seeded sample 1.1 (Jantzen 1985 2.8, 2.10), 8.1 (Conrad Def. 5.1.1) and 8.2 (Conrad Def. 6.1.1, Rem. 6.1.2), all verified; Milne Thm 4.27, Prop. 5.25, 7.17-7.20 read for the new section. One finding: 3A.8 assumes G smooth although Milne Prop. 7.20 gives its conclusions for every affine group of finite type. Dependency check 0 problems; gate all clear except outside-folder, which lists the pull request's own two other folders (false positive); Suggested.lean elaborates with sorry warnings only; one-tactic probe closes the untouched headline orbit_locallyClosed.",
+  "text": "8611fc1b7ddc7f9c"
+ }
+}
