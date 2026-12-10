@@ -1,0 +1,17 @@
+{
+ "review": {
+  "status": "accepted",
+  "reviewer": "independent-review-PRREVIEW-HabiroCohomologyFoundations~7",
+  "head": "bcc3230433d54b29372162668e21070d61734f16",
+  "pr": 5304,
+  "folder": "HabiroCohomologyFoundations",
+  "date": "2026-12-10",
+  "findings": 0,
+  "blocking": 0,
+  "corrections": 3,
+  "format_notes": 1,
+  "notes": "review of the change against main: 4 changed lines since 88b1f7a. Checked the two sentences appended to the contracts gap:finite-projective-nygaard and gap:finite-projective-filtered-decalage clause by clause against PrismaticCohomologyPartII §3.27 and AInfCohomology §AI.1.8 at this head (both found, both state what is claimed, both earlier in the merge order); the affected §4.26 and its QH paragraph 3.38 locator (printed p.42); the record (no layer, heading or Lean declaration removed); the pull request's text for this roadmap. No seeded target falls in the changed or affected passages. Automatic checks: the worker's run passed; on rerun the scanners, gap and dependency checks are clean (depcheck 0 problems, no UPWARD or CYCLE), 7 gaps inherited from main; outside-folder flags on the pull request's own folders set aside. Elaboration: three sorry warnings only. Corrections: the inherited gaps, with the remainder of the two narrowed contracts belonging in this roadmap; §4.26 not citing §3.27; an ambiguous section reference. Format note on untouched extraction line locators.",
+  "text": "7860b0943b30d6ee",
+  "supplier_gaps": "add"
+ }
+}
