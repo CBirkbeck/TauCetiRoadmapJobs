@@ -1,0 +1,37 @@
+{
+ "review": {
+  "status": "accepted",
+  "reviewer": "independent-review-PRREVIEW-ClassicalAdicEtaleCohomology~9",
+  "head": "82c775f54b4e3d42c2890c5c75b7fcb4206bb110",
+  "pr": 5304,
+  "folder": "ClassicalAdicEtaleCohomology",
+  "date": "2026-12-10",
+  "findings": 0,
+  "blocking": 0,
+  "corrections": 3,
+  "format_notes": 2,
+  "notes": "review of the change against main: 54 changed lines since 88b1f7a. The folder is unchanged since the previous review's head. Checked again at this head: the added sections 1.10, 5.12 and 10.6 and the four added list lines, against Tau Ceti's Sheaf.H.pullback lemmas, Module.Baer.zmod_self and Mathlib's Ext.mapExactFunctor lemmas at the pins, against Ito arXiv:2008.07794v1 (section 3.1, Theorem 3.3, proof of Lemma 7.1), against SchemeAndStackFoundations 4.16 and 4.18 and EnhancedDerivedSheaves 0.3, and against the two consumers at this head. All Checks recomputed (adversarial table with values). Seeded sample meets the change only in 1.10, which has no source locator. Huber Corollary 7.5.5 not readable (uncertified). Automatic checks all passed; dependency check 0 problems; Suggested.lean elaborates with four sorry warnings only. Three small corrections (one on untouched text), two format notes, one question; none blocking.",
+  "text": "7860b0943b30d6ee",
+  "supplier_gaps": "add",
+  "carried": {
+   "from": "82c775f54b4e3d42c2890c5c75b7fcb4206bb110",
+   "head": "908f95e7ce859af2df354f0487c1f4a07c1d26cd",
+   "findings": 2,
+   "lines": 6,
+   "folders": [
+    "ClassicalAdicEtaleCohomology"
+   ],
+   "corrections": true,
+   "onto": "119b03313d9ed7c4ea8e99d070cf950afc71dddc"
+  },
+  "deferred": [
+   {
+    "id": "D01",
+    "severity": "",
+    "title": "C02: DeligneWeightsAndPurityPartII §3.5 should cite ClassicalAdicEtaleCohomology §1.10(c) for the arrows between adic étale topoi and keep its own statement only for the scheme–adic analytification mo",
+    "where": "DeligneWeightsAndPurityPartII §3.5 cites ClassicalAdicEtaleCohomology §1.10(c) for adic étale arrows",
+    "raised": "PRREVIEW-ClassicalAdicEtaleCohomology~9"
+   }
+  ]
+ }
+}
