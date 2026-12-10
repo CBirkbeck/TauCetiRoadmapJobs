@@ -1,0 +1,17 @@
+{
+ "review": {
+  "status": "accepted",
+  "reviewer": "independent-review-PRREVIEW-FiniteLinearConstraintCertificates~10",
+  "head": "08de3560a22ed3d0d270f9c31c2ac38f9125ea4c",
+  "pr": 4976,
+  "folder": "FiniteLinearConstraintCertificates",
+  "date": "2026-12-10",
+  "findings": 0,
+  "blocking": 0,
+  "corrections": 0,
+  "format_notes": 0,
+  "notes": "incremental re-review of 14 changed lines since a5eeb62: previous R01 (circular supplier citation in section 4.2) and N01 (three undefined terms) both repaired; the reworded projection and enclosure paragraphs of 4.2 recomputed on explicit instances; dependency check 0 problems (no UPWARD or CYCLE); Suggested.lean unchanged and elaborates with sorry the only warning; all automatic checks passed; pull request text read against the head; no change outside the folder.",
+  "text": "4095b7418a66c247",
+  "supplier_gaps": "add"
+ }
+}
