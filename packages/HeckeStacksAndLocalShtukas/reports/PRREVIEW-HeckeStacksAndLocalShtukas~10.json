@@ -1,0 +1,26 @@
+{
+ "review": {
+  "status": "accepted",
+  "reviewer": "independent-review-PRREVIEW-HeckeStacksAndLocalShtukas~10",
+  "head": "9a2c997f1c801cbd01bab4784777655b5142fe82",
+  "pr": 4856,
+  "folder": "HeckeStacksAndLocalShtukas",
+  "date": "2026-12-10",
+  "findings": 0,
+  "blocking": 0,
+  "corrections": 0,
+  "format_notes": 0,
+  "notes": "incremental re-review of 99 changed lines since 0eb9d1b: R01-R04, C01-C03, C05-C07 and N01 of the previous review repaired, C04 deferred (D01 stands); the 9 new source locators (PaRa26, GLX, DvHKZ) read at their printed pages, PaRa24 section 2.6 read for the sign convention; 12 supplier citations of HS2.19-HS2.20 resolved on main; the Pi_G two-point instance and the G_m reduction recomputed; seeded sample checked where it falls in the change (BunGAndNewtonStrata section 1.23); pull request description checked against the head; automatic checks pass (outside-folder counter set aside as a false positive), depcheck 0 problems, Suggested.lean elaborates with no output.",
+  "deferred": [
+   {
+    "id": "D01",
+    "severity": "",
+    "title": "C04: the étale exact sequence `1→𝒢°→𝒢→i_*π₀(𝒢)→1` of HS2.20(1) would be a new unit at the end of ReductiveGroupsPartII RG2.3 (after §RG2.3.8), and the Liu–Zhu rigidity of HS2.19(3) a new unit at the e",
+    "where": "ReductiveGroupsPartII end of RG2.3; PadicHodgeTheory end of Layer 7",
+    "raised": "PRREVIEW-HeckeStacksAndLocalShtukas~8"
+   }
+  ],
+  "text": "b72e94bbb63adbd7",
+  "supplier_gaps": "add"
+ }
+}
