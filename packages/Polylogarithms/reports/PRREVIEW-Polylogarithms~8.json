@@ -1,0 +1,17 @@
+{
+ "review": {
+  "status": "accepted",
+  "reviewer": "independent-review-PRREVIEW-Polylogarithms~8",
+  "head": "2af33df689d70761f1aed3f5e39a3eed3c57e4f7",
+  "pr": 4811,
+  "folder": "Polylogarithms",
+  "date": "2026-12-10",
+  "findings": 0,
+  "blocking": 0,
+  "corrections": 2,
+  "format_notes": 1,
+  "notes": "review of the change against main: 14 changed lines since 5255483. Checked the new §2.6 (rational injectivity of the weight-two regulator and of rational Bloch restriction along algebraic extensions) and the added HabiroNahmSeries consumer line. Every supplier citation (K3BlochGroups §§3.5, 3.8, 3.13-3.16, 4.20, 6.6; BorelRegulators §2.3) was resolved on main. The Checks' values were recomputed numerically (2D(e^{iπ/3}) ≈ 2.0298832; D at the roots of x³+x−1: 0 and ±0.7915833). The nonzero Borel scalar was checked in G04 Theorems 1.1, 5.7 and 5.11. No sampled section lies in the changed passages. Duplication was searched across eight related roadmaps; there is no previous finding to repair. Automatic checks were rerun: all pass, except the outside-folder flags on seven folders the pull request owns, set aside as false positives. Dependency check: 0 problems. Suggested.lean elaborates with eight sorry warnings only.",
+  "text": "3b4415c839311b57",
+  "supplier_gaps": "add"
+ }
+}
