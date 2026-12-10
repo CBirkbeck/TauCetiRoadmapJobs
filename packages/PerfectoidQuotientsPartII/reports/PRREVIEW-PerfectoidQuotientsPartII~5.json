@@ -1,0 +1,26 @@
+{
+ "review": {
+  "status": "accepted",
+  "reviewer": "independent-review-PRREVIEW-PerfectoidQuotientsPartII~5",
+  "head": "78fa45e6f0ec98ed9262354d6a4fa7a2e9add453",
+  "pr": 2272,
+  "folder": "PerfectoidQuotientsPartII",
+  "date": "2026-12-10",
+  "findings": 0,
+  "blocking": 0,
+  "corrections": 2,
+  "format_notes": 0,
+  "notes": "review of the change against main: 2 changed lines since cf0d268. Checked the renamed consumer bullet against FlatCohomologyOfHenselianAndCompleteRings at this head, the affected 'Not owned here' sentence, Q7.1-Q7.3 (computed instances in the adversarial table), 4 CS24 locators, and the description against the head. Same head as the previous review: its two small corrections are unrepaired and repeated (C01 consumer description and locator, C02 description omits the revision). The seeded sample does not fall in the changed passage. Automatic checks all passed; depcheck 0 problems, no UPWARD or CYCLE; Suggested.lean elaborates with 16 sorry warnings and no error; no file changed outside the pull request's three folders.",
+  "text": "08c98318050968a3",
+  "carried": {
+   "from": "78fa45e6f0ec98ed9262354d6a4fa7a2e9add453",
+   "head": "88ed3fe940d630c553ab9f66c0901909a9009c4f",
+   "findings": 2,
+   "lines": 12,
+   "folders": [
+    "PerfectoidQuotientsPartII"
+   ],
+   "corrections": true
+  }
+ }
+}
