@@ -1,0 +1,16 @@
+{
+ "review": {
+  "status": "needs_changes",
+  "reviewer": "independent-review-PRREVIEW-TightBindingAlphaModel~11",
+  "head": "8dafb9376788648583201e4663a2e9aed07eae5c",
+  "pr": 4632,
+  "folder": "TightBindingAlphaModel",
+  "date": "2026-12-10",
+  "findings": 1,
+  "blocking": 1,
+  "corrections": 2,
+  "format_notes": 0,
+  "notes": "incremental re-review of 65 changed lines since 51b27b3. All eight remarks of the previous report (R01, C01-C05, N01, N02) are repaired. Changed passages recomputed: Conventions on darkRingTransfer (rank claim false at kappa = -1: R01), 1.1, 1.2 for every d >= 4, 3.2 on an arbitrary index type (true; cited Mathlib lemma needs Finite: C01), 4.2, 4.3; sampled targets 1.1, 1.2, 3.2, 4.2, 4.3 checked where the diff touches them. Suggested.lean elaborates with 14 sorry warnings only; probes on a scratch copy; supplier citations (sections 3.5, 5.3 and others) resolved at the open heads; dependency check 0 problems; no change outside the folder; description's supplier line out of date (C02). Three flagged names set aside as supplier theorems.",
+  "text": "e79a32ef0003bbdf"
+ }
+}
