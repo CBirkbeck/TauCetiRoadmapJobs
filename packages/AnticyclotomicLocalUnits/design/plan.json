@@ -3201,12 +3201,6 @@
       "needs": "Identify the integral T_p correspondence on these arbitrary composite-level good models with the geometric p+1 subgroup quotient correspondence, its transported prime-to-p marking and the Hecke action on the cusp-normalized modular quotient, compatibly with the tame/relative traces of its marked CM points."
     },
     {
-      "slug": "integral-congruence-comparison",
-      "supplier": "ModularCurvesPartII",
-      "section": "13.7",
-      "needs": "Extend §13.7 by the exact Néron-differential and q-expansion lattices, degree/congruence identity and p-unit cokernel comparison at p∤N used in AU96 Propositions 3.3–3.4 and Zagier’s Lemma 3.2, retaining optimality and integrality so that the good-prime Manin-unit theorem can be applied to every conductor N."
-    },
-    {
       "slug": "quadratic-class-number-upper-bound",
       "supplier": "ImaginaryQuadraticClassNumber",
       "section": "H2.3",
