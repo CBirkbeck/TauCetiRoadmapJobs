@@ -1,0 +1,28 @@
+{
+ "review": {
+  "status": "accepted",
+  "reviewer": "independent-review-PRREVIEW-LocalUniformization~4",
+  "head": "0e132aed08b2ec59624acc5680b9ef854d89ddac",
+  "pr": 4741,
+  "folder": "LocalUniformization",
+  "date": "2026-12-10",
+  "findings": 0,
+  "blocking": 0,
+  "corrections": 1,
+  "format_notes": 1,
+  "notes": "incremental re-review of 19 changed lines since 30f8cdc. Checked: the three small corrections of the previous review (all repaired); the changed supplier-contract entries for ResolutionOfSingularitiesCharacteristicZero §§7.7 and 7.15 and the Needs line of §6.2 against those sections at this head; the four T08 locators the §7.15 entry carries, read at the text; the title and description against the head (one sentence out of date: DefectOfValuedFields is on main, not in an open pull request). Automatic checks all passed; dependency check 0 problems, no UPWARD or CYCLE; Suggested.lean elaborates with 11 sorry warnings and no error. Adversarial table: 4 rows with computed values.",
+  "text": "9465678a906306cb",
+  "carried": {
+   "from": "0e132aed08b2ec59624acc5680b9ef854d89ddac",
+   "head": "0e132aed08b2ec59624acc5680b9ef854d89ddac",
+   "findings": 1,
+   "lines": 0,
+   "folders": [],
+   "corrections": true
+  },
+  "rewrote": {
+   "from": "6941559a0a523238",
+   "to": "9465678a906306cb"
+  }
+ }
+}
