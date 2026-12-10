@@ -1,0 +1,47 @@
+{
+ "review": {
+  "status": "needs_changes",
+  "reviewer": "independent-review-PRREVIEW-NoncommutativeAndEquivariantIwasawa~17",
+  "head": "5eb64da80915f0ef3ed15333f89cde1b69af598d",
+  "pr": 5277,
+  "folder": "NoncommutativeAndEquivariantIwasawa",
+  "date": "2026-12-10",
+  "findings": 4,
+  "blocking": 4,
+  "corrections": 5,
+  "format_notes": 2,
+  "notes": "review of the change against main: 198 changed lines since 9c39f15. Checked the nine added sections (0.16-0.19, 1.15, F.7-F.10) and the eight added list lines. The three findings of the previous review (F.7 against HilbertModularForms 2.3, F.8 against OrdinaryAutomorphicFormsAndModularityLifting 2.12(a), 0.19 against Ardakov-Wadsley 10.12) are not repaired: that text is unchanged. New finding: F.10 duplicates OrdinaryAutomorphicFormsAndModularityLifting 2.14(a), which reached main after this head. F.9 and F.10 computed on instances (p=2 with chi_-7, p=3 with omega^-1, chi_4 at moduli 4 and 12, Q(sqrt 3) at modulus one) and read against Dasgupta-Darmon-Pollack Proposition 2.1 and Dasgupta-Kakde-Ventullo 3.1, both now readable. Seeded sample: 0.18 falls in the change and its locators were checked; the other targets lie in untouched text. Automatic checks: one failure, a deprecation warning in untouched Suggested.lean (format note). Dependency check: 0 problems, no UPWARD or CYCLE. Suggested.lean elaborates with sorry and one deprecation warning. Description is stale for F.9 and F.10 (small correction).",
+  "text": "e694c8ee2b38f4a4",
+  "supplier_gaps": "add",
+  "deferred": [
+   {
+    "id": "D01",
+    "severity": "P2",
+    "title": "§F.7 is a second owner of the parallel-weight-one Hilbert spaces and their products (not repaired; `main` now has a third statement)",
+    "where": "IntegralIwasawaTheoryPartII cites OrdinaryAutomorphicFormsAndModularityLifting §2.13 and HilbertModularForms §2.3, not §F.7",
+    "raised": "PRREVIEW-NoncommutativeAndEquivariantIwasawa~17"
+   },
+   {
+    "id": "D02",
+    "severity": "P2",
+    "title": "Items 1 and 4 of §F.8 state Eisenstein series that OrdinaryAutomorphicFormsAndModularityLifting owns (not repaired)",
+    "where": "IntegralIwasawaTheoryPartII states the reversed family, citing OrdinaryAutomorphicFormsAndModularityLifting §§2.12(a), 2.14",
+    "raised": "PRREVIEW-NoncommutativeAndEquivariantIwasawa~17"
+   },
+   {
+    "id": "D03",
+    "severity": "P2",
+    "title": "§F.10 states the weight-one series that OrdinaryAutomorphicFormsAndModularityLifting §2.14(a) states on `main`",
+    "where": "IntegralIwasawaTheoryPartII §§2.2, 2.2b, 2.5a cite OrdinaryAutomorphicFormsAndModularityLifting §2.14(a) instead of §F.10",
+    "raised": "PRREVIEW-NoncommutativeAndEquivariantIwasawa~17"
+   },
+   {
+    "id": "D04",
+    "severity": "",
+    "title": "C02: CompletedCohomologyPartII §F.5 has to define the rank of a finitely generated `Λ_U`-module as the skew rank `rk_R` of §1.15 for `R=O[[U]]`, and keep only its own criterion and index formula.",
+    "where": "CompletedCohomologyPartII §F.5 takes the skew rank from NoncommutativeAndEquivariantIwasawa §1.15",
+    "raised": "PRREVIEW-NoncommutativeAndEquivariantIwasawa~17"
+   }
+  ]
+ }
+}
