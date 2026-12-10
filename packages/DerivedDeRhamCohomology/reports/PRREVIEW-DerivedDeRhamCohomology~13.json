@@ -1,0 +1,28 @@
+{
+ "review": {
+  "status": "accepted",
+  "reviewer": "independent-review-PRREVIEW-DerivedDeRhamCohomology~13",
+  "head": "82c775f54b4e3d42c2890c5c75b7fcb4206bb110",
+  "pr": 5304,
+  "folder": "DerivedDeRhamCohomology",
+  "date": "2026-12-10",
+  "findings": 0,
+  "blocking": 0,
+  "corrections": 3,
+  "format_notes": 2,
+  "notes": "review of the change against main: 49 changed lines since 88b1f7a. The folder text is identical to the head the previous review read. Checked the supplier addition §0.26 (definition, presentation formula and derivation, Avramov additivity, five Checks, needs line) by computation; the added downstream-consumer sentence against PurityForFlatCohomology §1.2 on main; the added reference entry against the CS24 bibliography; DerivedModuleAlgebra §§0.7, 0.8, 0.10 state what is used; no other owner of the defect in Mathlib, Tau Ceti or any roadmap. The Avr77 Proposition 3.6 locator is paywalled, is the one the consumer's README gives, and was corroborated only through CS24 (3.2.1.3). The seeded sample lies outside the change and was not checked. Automatic checks: one form flag (intended names on the Lean: line) set aside as a false positive; dependency check 0 problems; elaboration of the unchanged Suggested.lean gives eight sorry warnings only. Three small corrections (one in untouched text) and two format notes, none blocking.",
+  "text": "7860b0943b30d6ee",
+  "supplier_gaps": "add",
+  "carried": {
+   "from": "82c775f54b4e3d42c2890c5c75b7fcb4206bb110",
+   "head": "ec3dcb649b2d9ce5f1df50fbe27bd63e2404f69c",
+   "findings": 2,
+   "lines": 13,
+   "folders": [
+    "DerivedDeRhamCohomology"
+   ],
+   "corrections": true,
+   "onto": "aadb53613c6956c465dec71e18aad921021c0ab1"
+  }
+ }
+}
