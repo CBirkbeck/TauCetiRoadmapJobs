@@ -1,0 +1,17 @@
+{
+ "review": {
+  "status": "accepted",
+  "reviewer": "independent-review-PRREVIEW-CompletedCohomologyAndLocalGlobalCompatibilityPartII~6",
+  "head": "329dc8eaf05f912b868042114b35aa3ee79dfc26",
+  "pr": 5277,
+  "folder": "CompletedCohomologyAndLocalGlobalCompatibilityPartII",
+  "date": "2026-12-10",
+  "findings": 0,
+  "blocking": 0,
+  "corrections": 2,
+  "format_notes": 0,
+  "notes": "review of the change against main: 14 changed lines since 9c39f15. The change replaces gap:torsion-free-iwasawa-domain with NoncommutativeAndEquivariantIwasawa §0.18, which this pull request adds; §0.18 was read at the head and states the domain property for every torsion-free compact p-adic analytic H and every O and k, covering §3.3 (b). Checked against AB §§4.2-4.3 (p. 10) and EP §2.5 (p. 349). Seeded sample: 3.3 (changed) and 5.3 and 6.5 (cite §3.3) verified against EP, BIP and AB at their locators; the other sampled targets lie in untouched text. 9 supplier citations of the changed sections resolved on main or at this head; no duplicate owner of the domain property in the closest roadmaps, Mathlib or Tau Ceti. Automatic checks all passed; depcheck 0 problems; Suggested.lean (unchanged, no declarations) elaborates with exit 0. Earlier review's corrections C01-C03 are repaired on main; extraction line-number locators remain (C02). Twelve inherited supplier gaps remain (C01). One source error recorded (EP Prop. 3.25).",
+  "text": "a90595935a635f1a",
+  "supplier_gaps": "add"
+ }
+}
