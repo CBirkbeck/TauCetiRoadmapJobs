@@ -1,0 +1,26 @@
+{
+ "review": {
+  "status": "accepted",
+  "reviewer": "independent-review-PRREVIEW-ArakelovGeometryAndAbelianHeights~19",
+  "head": "34f1e051cf1d4dcc407a070147fcc1b3b8f5ace5",
+  "pr": 4811,
+  "folder": "ArakelovGeometryAndAbelianHeights",
+  "date": "2026-12-10",
+  "findings": 0,
+  "blocking": 0,
+  "corrections": 0,
+  "format_notes": 4,
+  "notes": "incremental re-review of 0 changed lines since 953bb29. Checked: the folder's diff since 953bb29 is empty; the pull request's title and description against the head and the folder's change against the base (37 insertions, §3.7 at the end of Layer 3 and one Downstream consumers sentence; the 17 supplier rows, the nine source exceptions, the Bost locators and the consumer's citations of §3.7 all agree; the quoted description is cut and its end was not read); one adversarial row recomputed for §3.7's scaling law (m = 4 on C/(Z+iZ): slope drops by log 2); the automatic checks (all zero except the pull request's own other folders reported as outside the folder, set aside); dependency check 0 problems, no UPWARD or CYCLE; Suggested.lean elaborates with no output. D01 stands. Four format notes of the previous review restated.",
+  "deferred": [
+   {
+    "id": "D01",
+    "severity": "",
+    "title": "C01: whichever of this pull request and #3027 merges second must make §3.7 cite §1.2a (ii) and (iv) of this README for the symmetric-power metrics and their base change, and point its `Sym²` Check the",
+    "where": "#3027's §1.2a, cited from §3.7 by whichever pull request merges second",
+    "raised": "PRREVIEW-ArakelovGeometryAndAbelianHeights~15"
+   }
+  ],
+  "text": "8299ec86fcb4fd49",
+  "supplier_gaps": "add"
+ }
+}
