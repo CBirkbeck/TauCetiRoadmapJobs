@@ -1,0 +1,17 @@
+{
+ "review": {
+  "status": "accepted",
+  "reviewer": "independent-review-PRREVIEW-ShimuraVarieties~31",
+  "head": "89b57a9ade4a380532aa073f4a01855269fcd10c",
+  "pr": 5059,
+  "folder": "ShimuraVarieties",
+  "date": "2026-12-10",
+  "findings": 0,
+  "blocking": 0,
+  "corrections": 0,
+  "format_notes": 1,
+  "notes": "review of the change against main: 84 changed lines since b1afaa5. Checked the new units 3.17, 3.20 and 8.24, the code spans in P.4, 8.14, 8.20 and 8.21, the Downstream consumers sentences, the Layer 8 Dependencies, the Tau Ceti supplier contract and the References entry; the earlier finding R01 and correction C01 are repaired. Sources read at their locators: van den Dries-Miller, Geometric categories 4.2 p.12; Peterzil-Starchenko Theorem 4.4 (authors' copy). The seeded sample of 15 targets lies in untouched text and was not rechecked. Supplier sections resolved on main (AdelicAlgebraicGroups 4.2, AbelianSchemesAndArithmeticModuli A3.5 and A3.7, ComplexComparisonPartII C4.5) and the pinned TauCeti.Symplectic.instSmoothCoordinateHopfAlgebra opened. Automatic checks all passed; depcheck 0 problems; Suggested.lean elaborates with 27 sorry warnings only.",
+  "text": "75993f3ac5eae305",
+  "supplier_gaps": "add"
+ }
+}
