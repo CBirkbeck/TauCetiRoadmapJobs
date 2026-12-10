@@ -1,0 +1,17 @@
+{
+ "review": {
+  "status": "needs_changes",
+  "reviewer": "independent-review-PRREVIEW-StableHeightProcess~1",
+  "head": "b6f3722baf83578646f07863e4d14c5fa2a25675",
+  "pr": 5303,
+  "folder": "StableHeightProcess",
+  "date": "2026-12-10",
+  "findings": 1,
+  "blocking": 1,
+  "corrections": 3,
+  "format_notes": 1,
+  "notes": "Full review. One finding (P2): Suggested.lean does not build at this head because it imports TauCetiRoadmap.StableSupremumLadder.Suggested, which exists only in the open pull request adding that roadmap; on a copy with that file at its open head it elaborates with 41 sorry warnings and nothing else. No mathematical defect found. Sample: all fifteen seeded targets plus the headline theorems, checked against Duquesne-Le Gall 2002 (revised version, Chapter 1 pp. 24-44 and section 3.1 pp. 71-80), Duquesne-Le Gall 2005 (arXiv v1, pp. 12-18) and Kortchemski (arXiv v3, sections 2.1-2.2); 46 locators read; Le Gall-Le Jan 1998 and Duquesne 2003 could not be read (Project Euclid) and are listed as not verifiable. Adversarial table of 23 rows with computed values; 32 supplier-citation rows resolved on main and at the supplier's open head; dependency check 0 problems; one-tactic probe found no padding; pull request text not contradicted; no change outside the folder. Automatic checks: the TeX-syntax hits (braces inside line-wrapped code spans) and the two undeclared names (an external library's, in Prior work) set aside as false positives; the build failure is the finding. Three small corrections (null zero set of X - I cited from inside a supplier's route and missing from two Needs lines; a Check comparing two infinite quantities; two page locators) and one format note (line length).",
+  "text": "5150938a5418e09e",
+  "supplier_gaps": "add"
+ }
+}
