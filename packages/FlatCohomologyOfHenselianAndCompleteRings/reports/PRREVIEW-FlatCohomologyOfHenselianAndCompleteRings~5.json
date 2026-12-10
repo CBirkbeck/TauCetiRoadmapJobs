@@ -1,0 +1,17 @@
+{
+ "review": {
+  "status": "accepted",
+  "reviewer": "independent-review-PRREVIEW-FlatCohomologyOfHenselianAndCompleteRings~5",
+  "head": "5797591bd2ccdb377028091f4a005feeafdfe5a7",
+  "pr": 5331,
+  "folder": "FlatCohomologyOfHenselianAndCompleteRings",
+  "date": "2026-12-10",
+  "findings": 0,
+  "blocking": 0,
+  "corrections": 1,
+  "format_notes": 0,
+  "notes": "review of the change against main: 121 changed lines since 1345a6e. Checked: the seeded sample of 15 targets (1.1-1.7, 2.0, 2.2-2.6, 3.1, 3.2) read at their locators in CS24 (Lemma 5.6.2 to Theorem 5.7.2), BC22 (2.1.1) and found matching; 41 locators in all, including those of the changed supplier entries (CS24 Example 5.1.10, 5.1.11, 5.2.1-5.3.5, BC22 2.1.4, 2.1.6, 2.1.12-2.1.15, 2.3.5(c), Y18 1.8/4.3/5.9, BG80 2.2.1); the 37 new supplier citations read in the cited sections at this head (PrismaticCohomologyPartIII 6.34-6.41, SchemeAndStackFoundations 0.31/1.31/1.32/4.23-4.25, DerivedModuleAlgebra 1.11-1.14, PurityForFlatCohomology 3.8-3.9, HodgeTateAndCanonicalSubgroups 0.26 on main), all stating what is used; adversarial table for every changed entry and sampled target; record comparison (no layer, item or declaration removed); dependency check 0 problems; Suggested.lean unchanged and elaborates with only sorry warnings; automatic checks all passed; PR text agrees with the head. One small correction (two CS24 locators cover only part of their entries), one question on the square-zero step of 3.2 in unchanged text, one source gap (CS24 p.80).",
+  "text": "6745c0cf2d7fdabf",
+  "supplier_gaps": "add"
+ }
+}
