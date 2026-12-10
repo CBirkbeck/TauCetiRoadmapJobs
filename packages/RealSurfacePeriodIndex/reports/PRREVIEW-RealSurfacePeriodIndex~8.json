@@ -1,0 +1,17 @@
+{
+ "review": {
+  "status": "accepted",
+  "reviewer": "independent-review-PRREVIEW-RealSurfacePeriodIndex~8",
+  "head": "bcc3230433d54b29372162668e21070d61734f16",
+  "pr": 5304,
+  "folder": "RealSurfacePeriodIndex",
+  "date": "2026-12-10",
+  "findings": 0,
+  "blocking": 0,
+  "corrections": 2,
+  "format_notes": 1,
+  "notes": "review of the change against main: 20 changed lines since 88b1f7a. Checked: the citations of MotivesAndAlgebraicCycles §7.20 that replace gap:picard-cokernel-torsion-free in §§5.6, 5.8, 8.9, the Layer 5 and Layer 8 Dependencies and the supplier contracts; §7.20 at the head against BW20 Proposition 2.9 and BW20's convention on varieties; the algebra of the three proof steps; the generality of the uses (over ℝ only); 9 supplier citations of the changed sections resolved; the README record (no layer, heading, item or declaration removed); ownership of the cokernel statement by object on main and the open heads; the description against the folder. Automatic checks run again: all substantive checks pass, depcheck 0 problems, outside-folder flags set aside (folders of this pull request); Suggested.lean, unchanged, elaborates with only sorry warnings. The seeded sample falls outside the changed passages. Two small corrections (the scope list lacks §7.20; two inherited gaps remain) and one format note on untouched text.",
+  "text": "7860b0943b30d6ee",
+  "supplier_gaps": "add"
+ }
+}
