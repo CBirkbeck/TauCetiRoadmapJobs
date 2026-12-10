@@ -1,0 +1,16 @@
+{
+ "review": {
+  "status": "accepted",
+  "reviewer": "independent-review-PRREVIEW-SchemeAndStackFoundations~125",
+  "head": "ca60629d3efbf0cbfad06d3be4a842b663d9d316",
+  "pr": 2450,
+  "folder": "SchemeAndStackFoundations",
+  "date": "2026-12-10",
+  "findings": 0,
+  "blocking": 0,
+  "corrections": 0,
+  "format_notes": 1,
+  "notes": "review of the change against main: 169 changed lines since 8767275. Checked: the previous review's finding, three small corrections and two format notes (all repaired); §1.26 against SGA1 VIII Prop. 7.8 (p. 174) in the text; §1.27 over a general base along its route; 18 library declarations at the pins; six Checks recomputed; the scope sentence against StableReduction §2.8, ModularCurves 0E and AlgebraicModuliForArithmeticGeometry §3.5 on main; the consumer line against QuasicoherentSheavesOnPrestacks §8.4 at this head; the description against the head. The seeded sample lies in untouched, unaffected text. Automatic checks all passed; dependency check 0 problems; Suggested.lean elaborates with sorry as the only warning (66).",
+  "text": "683993f9c5a1d95f"
+ }
+}
