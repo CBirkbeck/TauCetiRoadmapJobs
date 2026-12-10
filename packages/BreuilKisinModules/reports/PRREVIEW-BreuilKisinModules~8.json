@@ -1,0 +1,17 @@
+{
+ "review": {
+  "status": "accepted",
+  "reviewer": "independent-review-PRREVIEW-BreuilKisinModules~8",
+  "head": "e8a2a568628966bbfcafd05e6899114592bad354",
+  "pr": 5289,
+  "folder": "BreuilKisinModules",
+  "date": "2026-12-10",
+  "findings": 0,
+  "blocking": 0,
+  "corrections": 2,
+  "format_notes": 0,
+  "notes": "review of the change against main: 13 changed lines since e63e000. Checked: the three changed passages (Needs line of 1.2, Layer 1 Dependencies, supplier-contract bullet) against FiniteFlatGroupsAndIntegralPadicHodgeTheory §R07.4.41 and §R07.4.15 at this head, with the twist Frobenius recomputed (phi(E_r) = E_{r+1}/E, base change along iota_1, p = 2, change of basis, powers n = 2, 0, -1) and the bounds of 1.2 rederived; 9 supplier citations resolved; 6 source locators of the affected 1.1-1.2 read (Kisin2006, Liu2010, Gao2023); README at merge base against head: 7 layers, 56 headings, none removed or retitled; automatic checks all passed; dependency check 0 problems; Suggested.lean elaborates with no output and declares nothing. Two small corrections, both on untouched text (3.1 filtration wording; stale docstring reasons). Seeded targets outside the changed and affected text were not re-verified.",
+  "text": "82b4cc9ca71cd02c",
+  "supplier_gaps": "add"
+ }
+}
