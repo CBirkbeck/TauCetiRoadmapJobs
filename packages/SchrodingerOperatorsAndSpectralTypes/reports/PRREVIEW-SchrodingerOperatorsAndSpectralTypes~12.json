@@ -1,0 +1,17 @@
+{
+ "review": {
+  "status": "accepted",
+  "reviewer": "independent-review-PRREVIEW-SchrodingerOperatorsAndSpectralTypes~12",
+  "head": "9824995c5e24cb930d185437649572f541e8030e",
+  "pr": 5316,
+  "folder": "SchrodingerOperatorsAndSpectralTypes",
+  "date": "2026-12-10",
+  "findings": 0,
+  "blocking": 0,
+  "corrections": 3,
+  "format_notes": 1,
+  "notes": "review of the change against main: 47 changed lines since d0f41ab. Checked: the three new citations (UO-A09 in 1.1, UO-D08 in 2.1 and Layer 2 dependencies, UO-C06 in 3.10, Layer 3 dependencies and the supplier contracts) against the units this pull request adds to UnboundedOperators, and every other cross-roadmap item of the changed Needs lines on main; the seeded sample where it falls in the change (3.10), with teschl Lemma 6.17 p. 145, Theorem 3.7 p. 96 and Theorem 4.10 p. 119 read at the source; adversarial rows for every changed statement and every headline of Suggested.lean; README at d0f41ab against the head (no layer, item, heading or Lean declaration lost); automatic checks all passed; depcheck 0 problems; Suggested.lean elaborates with sorry warnings only, #check @name for all 20 declarations; probe shows katoRellich_lowerBound_hasCore follows from two Tau Ceti lemmas (untouched text, C02). Three small corrections on untouched text and one format note, none blocking.",
+  "text": "3dd07a459e7d8a69",
+  "supplier_gaps": "add"
+ }
+}
