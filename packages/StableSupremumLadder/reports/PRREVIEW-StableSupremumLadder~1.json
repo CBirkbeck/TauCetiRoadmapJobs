@@ -1,0 +1,17 @@
+{
+ "review": {
+  "status": "accepted",
+  "reviewer": "independent-review-PRREVIEW-StableSupremumLadder~1",
+  "head": "239bb1825b0248bc9a7a02c8b4864428683dcf77",
+  "pr": 5302,
+  "folder": "StableSupremumLadder",
+  "date": "2026-12-10",
+  "findings": 0,
+  "blocking": 0,
+  "corrections": 1,
+  "format_notes": 3,
+  "notes": "Full review. Seeded sample: all thirteen sections 1.1-4.3 checked; formulas and every Check recomputed (ladder exponent, gap-length tail, terminal jump, record weight, duality at F = exp(-q sigma)). DLG read at pp. 19-24, 27, 43, 48 (author's page); D03 read by OCR of the arXiv version; B96 and K14 not readable (listed under Not verifiable). 72 supplier citations resolved on main, one pointing at the wrong subsection (C01). Targeted build passes with sorry as the only warning; dependency check 0 problems; #check of all 48 declarations and a one-tactic probe run on scratch copies (no target closes). TeX-syntax scan hits set aside as false positives (code spans wrapping a line). Import of the supplier roadmap's module noted as form and flagged to the human reviewers.",
+  "text": "075fe87ce78ee728",
+  "supplier_gaps": "add"
+ }
+}
