@@ -1,0 +1,17 @@
+{
+ "review": {
+  "status": "accepted",
+  "reviewer": "independent-review-PRREVIEW-RigidAnalyticGeometry~65",
+  "head": "bcc3230433d54b29372162668e21070d61734f16",
+  "pr": 5304,
+  "folder": "RigidAnalyticGeometry",
+  "date": "2026-12-10",
+  "findings": 0,
+  "blocking": 0,
+  "corrections": 0,
+  "format_notes": 2,
+  "notes": "review of the change against main: 67 changed lines since 88b1f7a. Checked the added section 8.5 (statements (a)-(c), proof route and three Checks recomputed on 13 instances), its id and placement, its citations (4.2, 6.2, 7.3, 8.1, two Tau Ceti and four Mathlib declarations opened at the pins), and the added consumer line against TriangulineVarietyAndItsLocalModel 7.5 and 8.4 at this head. Overlap with AdicSpacesPartV 1.2 read; that section is downstream and covers only the reduced case. Conrad locators 2.1.2, 2.1.4, 2.1.5 and A.1.3 checked. Seeded sample: all outside the changed passages. Automatic checks all pass; depcheck 0 problems; Suggested.lean unchanged and elaborates with 12 sorry warnings only. Two format notes: 1.1 missing from the needs line, and Tau Ceti's Cohen-Macaulay module not recorded.",
+  "text": "7860b0943b30d6ee",
+  "supplier_gaps": "add"
+ }
+}
