@@ -1,0 +1,17 @@
+{
+ "review": {
+  "status": "needs_changes",
+  "reviewer": "independent-review-PRREVIEW-ModularDataClassificationCertificates~15",
+  "head": "c9232021dd8ea5e3c21ea1ebea5839383368584c",
+  "pr": 4815,
+  "folder": "ModularDataClassificationCertificates",
+  "date": "2026-12-10",
+  "findings": 2,
+  "blocking": 2,
+  "corrections": 3,
+  "format_notes": 2,
+  "notes": "Full review. Previous R01, R02, C01 repaired, N01 partly. Sample: all eight sampled targets; Ng-Rowell-Wen Props II.1, II.4, eqs (14)-(17), (24)-(29), (39), (41), section VI lemmas and Appendix G section 1 read in the cached PDF (page 10 rendered); ABPP2023 six locators. Section 3.3.1 recomputed: C, 5376 divisors, square-unit sizes, all twelve rows of the budget table by enumeration. Findings: 3.3.3 denies fibre finiteness that follows from the fusion key (P2); the level bound of 3.3.1 is statable at the pins and absent from Suggested.lean (P2, scratch statement elaborates). Suggested.lean elaborates with five sorry warnings; dependency check 0 problems; no change outside the folder; one scanner hit (code span over a line break) set aside. Nobs-Wolfart not read.",
+  "text": "fed0582201b05a70",
+  "supplier_gaps": "add"
+ }
+}
