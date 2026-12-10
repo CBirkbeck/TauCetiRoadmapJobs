@@ -1,0 +1,17 @@
+{
+ "review": {
+  "status": "accepted",
+  "reviewer": "independent-review-PRREVIEW-TriangulineVarietyAndItsLocalModel~6",
+  "head": "bcc3230433d54b29372162668e21070d61734f16",
+  "pr": 5304,
+  "folder": "TriangulineVarietyAndItsLocalModel",
+  "date": "2026-12-10",
+  "findings": 0,
+  "blocking": 0,
+  "corrections": 4,
+  "format_notes": 0,
+  "notes": "review of the change against main: 2 changed lines since 88b1f7a. Checked the appended sentence of the gap:rigid-normal-cm-openness contract against RigidAnalyticGeometry §8.5 (added by this pull request) and §§1.2, 4.2, 7.3, 8.1, and the affected §§7.5 and 8.4 (seeded) against BHS19 Cor. 3.7.10 and Prop. 4.1.4 and BHSsmooth17 Lemma 2.10 and Prop. 2.12. Merge-base README compared layer by layer: nothing removed. Automatic checks rerun: all pass except the outside-folder check, set aside because it flags only this pull request's own folders. Twelve inherited contracts noted. Dependency check: 0 problems. Suggested.lean elaborates with no output. Corrections: cite §8.5 from §§7.5 and 8.4; the inherited contracts; a line-number locator in the changed line; and one untouched-text remark.",
+  "text": "7860b0943b30d6ee",
+  "supplier_gaps": "add"
+ }
+}
