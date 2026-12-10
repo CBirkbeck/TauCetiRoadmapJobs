@@ -1,0 +1,17 @@
+{
+ "review": {
+  "status": "accepted",
+  "reviewer": "independent-review-PRREVIEW-GeneralizedCohomology~70",
+  "head": "c5f5a3efa1628bcebd34291939bf5df42d032b7a",
+  "pr": 5273,
+  "folder": "GeneralizedCohomology",
+  "date": "2026-12-10",
+  "findings": 0,
+  "blocking": 0,
+  "corrections": 4,
+  "format_notes": 1,
+  "notes": "review of the change against main: 28 changed lines since 9862bad. Checked: the one added paragraph of §2.11; its 33 section citations of Parts InfinityCategoryFoundations, CartesianFibrations and Straightening opened at this head (all exist; one pointer misses §7.9.4, one sentence drops essential smallness: small corrections); the four comparisons it asserts recomputed (Mathlib SimplicialNerve against Kerodon's nerve, the two definitions of categorical equivalence, the cone definition of covariant equivalences, QC against SSet.catInfty at the pin); of the seeded sample only §2.11 lies in changed text; 3 HTT locators behind the compared definitions; README at the merge base against the head (28 insertions, nothing removed or renumbered); automatic checks all pass; dependency check 0 problems; Suggested.lean unchanged and elaborates with seven sorry warnings only; pull request text agrees with the head. Left for the human reviewers: ownership passing from main's §2.11 to the new family, the mutual citation between the two roadmaps, the reliance on ModelCategoryTheory Parts not on main.",
+  "text": "79d401e12950704c",
+  "supplier_gaps": "add"
+ }
+}
