@@ -1,0 +1,17 @@
+{
+ "review": {
+  "status": "needs_changes",
+  "reviewer": "independent-review-PRREVIEW-CartesianFibrations~7",
+  "head": "f0bcaf72f7334c09bb932a7b837a43f541fe3228",
+  "pr": 5273,
+  "folder": "InfinityCategoryTheory/CartesianFibrations",
+  "date": "2026-12-10",
+  "findings": 2,
+  "blocking": 2,
+  "corrections": 1,
+  "format_notes": 1,
+  "notes": "Full review. Sample: 1.1, 1.4, 2.1, 2.2, 4.0, 4.1, 4.2, 4.3, 5.4, 6.3, 6.4, 7.0, 7.1, 7.2, 7.5 read against Kerodon (PDF of 25 June 2026), HTT, Nguyen, Cisinski-Nguyen and Nguyen C; the whole README read. All 366 Kerodon number-tag pairs and 60 HTT pages checked; 325 section-tag pairs and 25 labels of Part InfinityCategoryFoundations and 32 labels of ModelCategoryTheory resolved. Targeted build and elaboration pass (29 sorry warnings only); dependency check 0 problems; one-tactic probe closes none of the 29 theorems. Previous findings R01, C01-C03, N01 repaired. Findings: R01 (P2) the smallness clause of 6.3.1 over a base that is not kappa-small rests on an argument through the universal cocartesian fibration of Part Straightening; R02 (P2) the mapping-cylinder headline 3.2.15 is statable at the pins and absent. Automatic checks set aside: 145 TeX-syntax reports inside multi-line code spans. Cisinski's book not read.",
+  "text": "2f97399a8b182872",
+  "supplier_gaps": "add"
+ }
+}
