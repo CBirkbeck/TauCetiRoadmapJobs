@@ -234,8 +234,7 @@
             "target:1.3",
             "mathlib:Representation.IntertwiningMap",
             "mathlib:Representation.tprod",
-            "gap:local-categories",
-            "gap:archimedean-globalization"
+            "gap:local-categories"
           ],
           "api": [
             {
@@ -299,8 +298,7 @@
             "where": "Theorem 2′, p. 3, agrs line 80–83; split Theorem 2, p. 2, agrs line 35–40; sun-zhu Theorem A, pp. 1–2, line 49–54"
           },
           "prerequisites": [
-            "target:1.3",
-            "gap:archimedean-globalization"
+            "target:1.3"
           ],
           "api": [
             {
@@ -391,8 +389,7 @@
           "prerequisites": [
             "target:2.1",
             "gap:local-categories",
-            "gap:local-bernstein",
-            "gap:local-mirabolic"
+            "gap:local-bernstein"
           ],
           "api": [
             {
@@ -451,10 +448,7 @@
             "where": "Theorem A and §3, Propositions 3.3–3.4; pp. 1–2, 6–8; jsz-bessel line 24; line 215; line 260–283"
           },
           "prerequisites": [
-            "target:2.1",
-            "gap:archimedean-globalization",
-            "gap:archimedean-generic-induction",
-            "gap:archimedean-seminorms"
+            "target:2.1"
           ],
           "api": [
             {
@@ -543,8 +537,7 @@
             "where": "Proposition 2.1 and proof, pp. 5–8; harris line 230–250; bpcz §1.1.6, p. 4, line 166"
           },
           "prerequisites": [
-            "target:1.2",
-            "gap:local-tempered-bounds"
+            "target:1.2"
           ],
           "api": [],
           "tests": [
@@ -691,11 +684,7 @@
           "prerequisites": [
             "target:2.6",
             "gap:local-categories",
-            "gap:archimedean-globalization",
-            "gap:local-tempered-bounds",
-            "gap:local-plancherel",
-            "target:2.7",
-            "gap:real-plancherel-decomposition"
+            "target:2.7"
           ],
           "api": [
             {
@@ -821,10 +810,7 @@
           },
           "prerequisites": [
             "target:3.3",
-            "target:3.4",
-            "gap:local-tempered-bounds",
-            "gap:local-plancherel",
-            "gap:real-plancherel-decomposition"
+            "target:3.4"
           ],
           "api": [],
           "tests": [
@@ -1035,8 +1021,7 @@
             "target:2.1",
             "gap:local-categories",
             "gap:enhanced-packets",
-            "gap:gl-tempered-genericity",
-            "gap:local-jacquet-filtration"
+            "gap:gl-tempered-genericity"
           ],
           "api": [
             {
@@ -1094,7 +1079,6 @@
             "target:2.6",
             "target:2.4",
             "target:3.10",
-            "gap:local-rankin-selberg",
             "gap:local-categories",
             "gap:gl-tempered-genericity"
           ],
@@ -1427,10 +1411,7 @@
             "target:2.7",
             "target:2.6",
             "gap:local-categories",
-            "gap:archimedean-globalization",
             "gap:tempered-local-regularity",
-            "gap:local-rankin-selberg",
-            "gap:whittaker-pairing-fourier",
             "gap:gl-tempered-genericity"
           ],
           "api": [
@@ -1483,8 +1464,7 @@
             "target:5.1",
             "target:3.3",
             "gap:local-categories",
-            "target:5.1a",
-            "gap:archimedean-globalization"
+            "target:5.1a"
           ],
           "api": [
             {
@@ -1556,8 +1536,6 @@
             "target:5.2",
             "gap:factor-epsilon-identities",
             "gap:tempered-local-regularity",
-            "gap:local-rankin-selberg",
-            "gap:whittaker-pairing-fourier",
             "gap:local-spherical",
             "target:5.1a",
             "gap:automorphic-realization"
@@ -1724,7 +1702,6 @@
           },
           "prerequisites": [
             "gap:hermitian-global-values",
-            "gap:local-rankin-selberg",
             "gap:global-mirabolic-norms",
             "gap:automorphic-realization",
             "gap:automorphic-spectrum",
@@ -1799,8 +1776,7 @@
             "target:6.1",
             "gap:automorphic-spectrum",
             "target:2.7",
-            "target:5.2",
-            "gap:local-smoothing-trace"
+            "target:5.2"
           ],
           "api": [
             {
@@ -2346,17 +2322,6 @@
       "section": "SR.3.1–SR.3.3: simultaneous auxiliary-support avoidance supplement"
     },
     {
-      "slug": "local-mirabolic",
-      "title": "Generic supercuspidal mirabolic restriction",
-      "neededBy": [
-        "2.4"
-      ],
-      "detail": "For a generic supercuspidal τ of GL_k(K), its restriction to the last-row mirabolic P_k is compact induction from the maximal upper unipotent N_k with the fixed nondegenerate character, functorially with the source induction normalizations (ggp §15, pp. 62–63, ggp line 2190–2226). Include all residue characteristics. The Bessel open-orbit Hom comparison remains §2.4.",
-      "needs": "For every nonarchimedean characteristic-zero local field K and k≥1, supply the mirabolic restriction of generic supercuspidal GL_k(K) representations.",
-      "supplier": "SmoothRepresentationsOfLocalGroups",
-      "section": "SR.5, mirabolic-derivatives and schwartz-submodule: supercuspidal restriction supplement"
-    },
-    {
       "slug": "gl-tempered-genericity",
       "title": "Nonarchimedean tempered GL genericity",
       "supplier": "SmoothRepresentationsOfLocalGroups",
@@ -2370,17 +2335,6 @@
       ]
     },
     {
-      "slug": "local-jacquet-filtration",
-      "title": "Principal-series Jacquet filtration",
-      "supplier": "SmoothRepresentationsOfLocalGroups",
-      "section": "SR.2.2, geometric-lemma and principal-series-jacquet; SR.2.3: regular unitary GL comparison supplement",
-      "needs": "Using the SR.2.2 Weyl-character Jacquet filtration, prove for GL_k(K) over every finite extension K/Q_p that normalized induction of pairwise distinct unitary characters is irreducible unitary tempered, its ordinary maximal-unipotent coinvariants have dimension k!, and its nondegenerate Whittaker quotient has dimension one, with the δ_B^(-1/2) torus-action comparison.",
-      "detail": "For pairwise distinct unitary χ_i the normalized induction is irreducible unitary tempered and the ordinary N_k-coinvariants have dimension k!; dualizing gives dim Hom_N(π,1)=k!. For a nondegenerate character the Whittaker quotient has dimension 1. Keep the normalization distinction between ordinary coinvariants and the torus action twisted by δ_B^(-1/2). The filtration is the general geometric lemma, rather than an asserted splitting (bernstein-zelevinsky §2.12, p. 448, line 329–338; ggp Theorem 17.2(ii), p. 68, line 2398).",
-      "neededBy": [
-        "3.10"
-      ]
-    },
-    {
       "slug": "local-spherical",
       "title": "Spherical GL and unitary test data",
       "neededBy": [
@@ -2390,72 +2344,6 @@
       "needs": "For every finite extension K/Q_p, including p=2, and split or unramified reductive groups with specified hyperspecials, supply Satake parameters, normalized spherical matrix coefficients, spherical Whittaker vectors, and their Cartan double-coset volumes and Iwasawa/Weyl formulas with the actual Haar normalization.",
       "supplier": "SmoothRepresentationsOfLocalGroups",
       "section": "SR.4.1–SR.4.2: all-residue matrix-coefficient and Whittaker normalization supplement"
-    },
-    {
-      "slug": "archimedean-globalization",
-      "title": "Casselman–Wallach globalization, tensors and duals",
-      "neededBy": [
-        "2.1",
-        "2.2",
-        "2.5",
-        "3.3",
-        "5.1a",
-        "5.2"
-      ],
-      "detail": "For the H=N⋊U(W) actions of §1.2, the first factor acts by u i(g), the second by g, and the target has character ν; retain these actions and the character twist in the curried map. Include the split adjacent GL actions of §5.1a and r=0, where the identification is Hom_H(π_V completed-tensor π_W,1)≃Hom_H(π_V,π_W^∨). The contragredient carries its supplied smooth topology, and the comparison is natural in continuous intertwiners. A raw algebraic dual is insufficient (sun-zhu Theorem B, p. 2, line 66–68; jsz-bessel §§3.2–3.3, pp. 6–7, line 190–233).",
-      "needs": "On the finite-length Casselman–Wallach globalizations of §2.7 for U(p,q) and GL_k(R/C), using the §2.7 nuclear smooth topologies and NoncommutativeGeometry N1 tensor, supply the functorial identification of continuous equivariant bilinear forms with continuous maps to the smooth contragredient under the relative subgroup actions.",
-      "supplier": "AutomorphicFormsOnReductiveGroups",
-      "section": "2.7: relative smooth-contragredient comparison supplement"
-    },
-    {
-      "slug": "archimedean-generic-induction",
-      "title": "Generic irreducibility of real inducing families",
-      "neededBy": [
-        "2.5"
-      ],
-      "detail": "Fix r≥1, irreducible π_W and generic irreducible auxiliary σ of GL_(r+1)(E), where E is C, R×R or C×C as appropriate. In unnormalized induction with transformation f(n g m x)=χ_(U(W))(g)^(-1)|det m|^s(π_W⊠σ)(g m)f(x), the reducible parameters form a Lebesgue-null subset of C^d, d=1 for a field and d=2 for a split algebra. Every componentwise right half-plane therefore contains an irreducible parameter; the finite-dimensional space S and its half-plane belong to §2.5 (jsz-bessel Proposition 3.1, p. 6, line 207–216).",
-      "needs": "For the real unitary and split GL parabolics with Levi GL_(r+1)(E)×U(W), supply generic irreducibility for the precise Casselman–Wallach families in jsz-bessel §3.2, unnumbered inducing transformation and Proposition 3.1, p. 6, line 207–216.",
-      "supplier": "AutomorphicFormsOnReductiveGroups",
-      "section": "2.3 and 2.7: specified JSZ induction-family supplement"
-    },
-    {
-      "slug": "archimedean-seminorms",
-      "title": "Quantified moderate growth and Whittaker decay",
-      "neededBy": [
-        "2.5"
-      ],
-      "detail": "For ρ=π_W completed-tensor σ, Λ=id⊗λ and a nonzero continuous generic Whittaker λ, the supplied growth estimate applied to the continuous seminorm q∘Λ gives q(Λρ(g)v)≤||g||^c p_0(v). For every integer N>0 require a continuous seminorm p_N with q(Λρ(a_t)v)≤ξ(t)^(-N)||a_t||^c p_N(v) for all positive diagonal t and v; ξ(t)=∏_(i=1..k-1)(1+t_i/t_(i+1)), multiplied over the two factors for split E. The exponent c is fixed by the initial growth bound; p_N may depend on ρ,q,λ,N, not on t,v. Compare the actual Haar measure with the Cartan Jacobian in these coordinates. Bounds for a finite basis of S are combined by taking maxima; the relative quotient integral and half-plane are derived in §2.5 (jsz-bessel Lemma 6.2, p. 18, line 652–656; §6.4, pp. 20–22, line 765–804).",
-      "needs": "Using §2.7 seminormEstimate and the NoncommutativeGeometry N1 tensor, supply vector-valued generic Whittaker decay for Casselman–Wallach representations of U(p,q) and GL_k(R/C), with the Haar/Cartan comparison in the JSZ coordinates used in §2.5.",
-      "supplier": "AutomorphicFormsOnReductiveGroups",
-      "section": "2.7: vector-valued Whittaker-decay and Haar-comparison supplement"
-    },
-    {
-      "slug": "local-tempered-bounds",
-      "title": "Tempered matrix-coefficient bounds and integration",
-      "neededBy": [
-        "2.7",
-        "3.2a",
-        "3.3",
-        "3.3a",
-        "3.5"
-      ],
-      "detail": "For each irreducible unitary tempered π there are d≥0 and continuous seminorms p,q on smooth vectors such that |B(π(g)v,w)|≤p(v)q(w)Ξ_G(g)(1+σ_G(g))^d for all g,v,w (on each compact-open fixed-vector stage at finite places). Retain arbitrary maximal-compact types, all real signatures and dyadic fields. The adjacent integral of the product of two Ξ functions is proved in §2.7 (harris Proposition 2.1 and proof, pp. 5–8; bp-arch §1.5 and §2.2).",
-      "needs": "For reductive groups over every characteristic-zero local field, supply tempered matrix-coefficient bounds by Harish–Chandra Ξ and powers of a proper logarithmic norm, and Cartan integration with its Haar Jacobian.",
-      "supplier": "AutomorphicSpectralTheory",
-      "section": "§0.48 and §§2.1–2.2: tempered matrix-coefficient supplement on the real representation adapter and the local induced-representation layer"
-    },
-    {
-      "slug": "local-plancherel",
-      "title": "Nonarchimedean tempered Plancherel and character independence",
-      "neededBy": [
-        "3.3",
-        "3.5",
-        "6.3a"
-      ],
-      "detail": "For every f in the Schwartz algebra, inversion and pairing against a Schwartz test converge in the stated Schwartz/distribution topologies using the actual tempered dual and Plancherel measure, whose density on each component induced from a square-integrable datum is given by the §2.2 μ-function and the formal degree; include elliptic character independence and the Levi disintegration with its Weyl and formal-degree factors. The archimedean theorem is gap:real-plancherel-decomposition of AutomorphicFormsOnReductiveGroups. These are group spectral theorems, not the relative trace identity of §3.5 (bp-arch §2.6, pp. 58–60, bp-arch line 2224–2243).",
-      "needs": "For reductive groups over every nonarchimedean characteristic-zero local field, supply tempered Plancherel inversion on Harish–Chandra Schwartz functions, distribution characters and normalized-induction disintegration.",
-      "supplier": "AutomorphicSpectralTheory",
-      "section": "§§2.1–2.2: nonarchimedean Plancherel supplement on the local intertwining and μ-function layer"
     },
     {
       "slug": "enhanced-packets",
@@ -2601,32 +2489,6 @@
       "section": "§§AL.3–AL.5 global Rankin–Selberg and signed-Asai values: exact normalization and all-place comparison supplement"
     },
     {
-      "slug": "local-rankin-selberg",
-      "title": "Local Rankin–Selberg differential and quotient Haar comparison",
-      "neededBy": [
-        "3.11",
-        "5.1a",
-        "5.3",
-        "6.1"
-      ],
-      "needs": "Compare the existing §AL.3 adjacent Rankin–Selberg integral and normalized period with dg_n^d=|det g|^(-n)∏dx_ij and its N_n quotient measure, using the same ψ-self-dual root measures at every characteristic-zero local K.",
-      "detail": "At finite K normalize the supplier GL_n(O_K) volume to 1; with κ=vol_dx(O_K) and c_n=κ^(n²)∏_(j=1..n)(1−q^(-j)), require dg_n^d=c_n dg_n^AL, dḡ_n^d=c_n dḡ_n^AL and λ^d/L=c_n λ^AL/L, with λ(s)=Ψ₀(s+1/2). At infinity choose the supplier differential Haar so c_n=1. Under dg→a dg and du_N→b du_N, the quotient and λ scale by a/b. For conductor-zero ψ, the existing AL3.NormalizedRsPeriod.unramified value 1 becomes c_n=vol_(dg_n^d)(GL_n(O_K)); Zhang’s earlier finite-place ζ_K(1)dg_n^d convention has an additional ζ_K(1), absent in the unnormalized local convention here. This gap requests only the measure comparison; rs-local-convergence, rs-local-factor, normalized-rs-period, AL3.RsLocalFactor.normalize and .nonvanishing, AL3.NormalizedRsPeriod.entire, .invariant and .unramified are consumed from §AL.3 (zhang-period §2.1, pp. 10–11, line 489–522; p. 9, line 424–440; §3.3, p. 19, line 962–986).",
-      "supplier": "AutomorphicLFunctionsAndLocalFactors",
-      "section": "§AL.3 local Rankin–Selberg periods: differential and quotient Haar comparison supplement"
-    },
-    {
-      "slug": "whittaker-pairing-fourier",
-      "title": "Whittaker pairings and Fourier matrix coefficients",
-      "neededBy": [
-        "5.1a",
-        "5.3"
-      ],
-      "needs": "For every characteristic-zero local K, k≥1 and generic unitary GL_k(K) representation, supply the absolutely convergent positive invariant Whittaker pairing ϑ_k(W,W′)=∫_(N_(k-1)\\GL_(k-1))W(diag(g,1))conj(W′(diag(g,1)))dḡ; for tempered representations supply the Fourier identity F̂_(W,W′)(ψ_t)=δ_(B_k)(t)^(-1)W(t)conj(W′(t)) on regular unipotent characters.",
-      "detail": "Here F(u)=∫_([N_k,N_k])B(π(vu)W,W′)dv converges absolutely, F lies in L² of the unipotent abelianization, and its Fourier transform is smooth on the regular-character open set. Fix self-dual root measures and quotient measures by disintegration; include k=1, R,C and dyadic K. For unramified π and conductor-zero ψ, its spherical W(1)=1 has ϑ_k(W,W)=vol(GL_k(O_K))L_K(1,π×π^∨) in the unnormalized differential measures (zhang-period equation (3.2), pp. 13–14, line 656–678; Lemma 4.9, pp. 30–31, line 1523–1542). The relative split integral identity remains §5.1a.",
-      "supplier": "AutomorphicLFunctionsAndLocalFactors",
-      "section": "§§AL.3–AL.4 Whittaker pairing and Fourier continuation: exact normalization and all-place comparison supplement"
-    },
-    {
       "slug": "global-mirabolic-norms",
       "title": "Global distinction and Whittaker norm leading coefficients",
       "neededBy": [
@@ -2636,17 +2498,6 @@
       "detail": "Prove convergence of the corresponding mirabolic integrals, independence of sufficiently large S, nonzero leading coefficients of the stated orders, and equality of the Whittaker norm with the normalized induced Petersson norm; retain endoscopic inductions, all infinite places and local ramification. This is the general one-degree distinction/norm input. Its two-degree assembly, the continued global λ and their relative-character factorization remain §§6.1–6.5 (bpcz §8.1.2 and Theorem 8.1.2.1, pp. 76–77, line 4132–4154; zhang-period §§3.1–3.2, pp. 13–19).",
       "supplier": "AutomorphicLFunctionsAndLocalFactors",
       "section": "§§AL.3–AL.5 global mirabolic distinction and norm residues: exact normalization and all-place comparison supplement"
-    },
-    {
-      "slug": "local-smoothing-trace",
-      "title": "Local smoothing tensors and trace coefficients",
-      "neededBy": [
-        "6.2"
-      ],
-      "needs": "For every reductive group G over a characteristic-zero local F and every irreducible unitary tempered σ, prove that σ(f)=∫_G f(g)σ(g)dg is a smooth trace-class operator for f∈C_c∞(G(F)) at finite places or the Nash Schwartz space S(G(F)) at infinity; f↦σ(f) is continuous into the smooth endomorphism space and defines a canonical tensor admitting an absolutely convergent rank-one expansion.",
-      "detail": "For a positive invariant linear-first B, require σ(f)=Σ_j T_(x_j,y_j), T_(x,y)(z)=B(z,y)x, with smooth x_j,y_j and Σ_j p(x_j)q(y_j)<∞ for every pair of continuous smooth-vector seminorms (a finite sum on a fixed compact-open stage at finite places). Require Tr(σ(g)σ(f))=Σ_j B(σ(g)x_j,y_j), continuously in the weak Harish–Chandra Schwartz topology, and equality with the absolutely convergent smooth K-basis expansion. The global automorphic-spectrum clause supplies nuclear sums on induced automorphic realizations, not this local assertion. Here the general smoothing/tensor bridge is supplied; §6.2 proves its H-integrability and interchange using §2.7 (bp-arch §7.2, pp. 180–181, line 6780–6801 and line 6827–6833; bpcz §10.3.1, pp. 90–91, line 4873–4888).",
-      "supplier": "AutomorphicSpectralTheory",
-      "section": "§0.9 and §§0.48–0.49: smooth convolution trace supplement on the operator-trace and real-globalization adapters"
     },
     {
       "slug": "automorphic-spectrum",
@@ -2730,19 +2581,6 @@
       "needs": "For every characteristic-zero local F, quadratic étale E/F, n≥1 and actual irreducible tempered distinguished σ of U_h with Π=BC(σ), prove I_Π(f′)=κ_(h,ψ)J_σ(f_h) for every matching Schwartz family, with κ_(h,ψ) explicit and nonzero.",
       "supplier": "EndoscopicTransferAndUnitaryTraceComparison",
       "section": "Part II relative comparison continuation (local spectral comparison)"
-    },
-    {
-      "slug": "real-plancherel-decomposition",
-      "title": "Harish-Chandra's real Plancherel decomposition",
-      "neededBy": [
-        "3.3",
-        "3.5",
-        "6.3a"
-      ],
-      "detail": "Inversion and pairing against a Schwartz test converge in the stated Schwartz/distribution topologies and use the actual tempered dual and Plancherel measure. These are group spectral theorems, not the relative trace identity of §3.5 (bp-arch §2.6, pp. 58–60). This is the same real Plancherel request, with the same owner, that the Schwartz-multiplier continuation of AutomorphicSpectralTheory makes for its real multipliers.",
-      "needs": "For every real reductive group G in the sense of §§2.1–2.4 with a fixed Haar measure, supply Harish-Chandra's Plancherel decomposition: tempered Plancherel inversion on the Harish-Chandra Schwartz algebra C(G) and on the Nash Schwartz algebra, distribution characters of tempered representations, the disintegration over finitely many real Levi components with its Weyl-group and formal-degree factors, and linear independence of the characters of elliptic tempered representations.",
-      "supplier": "AutomorphicFormsOnReductiveGroups",
-      "section": "§§2.4, 2.7: real Plancherel supplement"
     }
   ]
 }
