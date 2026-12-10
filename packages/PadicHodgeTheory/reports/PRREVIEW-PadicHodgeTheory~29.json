@@ -1,0 +1,28 @@
+{
+ "review": {
+  "status": "accepted",
+  "reviewer": "independent-review-PRREVIEW-PadicHodgeTheory~29",
+  "head": "560cf8e07d339c9af3490d4698abc19eaf5041e3",
+  "pr": 4811,
+  "folder": "PadicHodgeTheory",
+  "date": "2026-12-10",
+  "findings": 0,
+  "blocking": 0,
+  "corrections": 2,
+  "format_notes": 0,
+  "notes": "incremental re-review of 89 changed lines since ff56e8c: 2 lines are the repair of the previous C01 and C02 in §8.4 (both repaired), 87 arrived by merging main and equal main at this head. Checked the repaired sentences against §8.1 and the Conventions as they are now, the §8.4 Checks on computed instances, the supplier citations of §8.4 and §4.6 on main, the description's lines on this roadmap, the overlap with #4856 (a second §8.4), #4628 and #4629. Seeded sample: no target lies in a passage this pull request changes. Automatic checks all passed; depcheck 0 problems; Suggested.lean elaborates with sorry as the only warning.",
+  "text": "1dc974b1682dbcaa",
+  "supplier_gaps": "add",
+  "carried": {
+   "from": "560cf8e07d339c9af3490d4698abc19eaf5041e3",
+   "head": "8d62e660a071ed8afe1c9c1dd9dce42aaf858f41",
+   "findings": 2,
+   "lines": 2,
+   "folders": [
+    "PadicHodgeTheory"
+   ],
+   "corrections": true,
+   "onto": "c3fb47f90904a39853333689be9631fb50796cd8"
+  }
+ }
+}
