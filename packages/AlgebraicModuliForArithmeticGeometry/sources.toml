@@ -150,3 +150,19 @@ licence_class = "none"
 status = "uncertified"
 version_note = "paywalled; cited by its locator without the text"
 cited_for = ["9.12"]
+
+[[source]]
+id = "stacks_decent_spaces"
+authors = ["The Stacks Project Authors"]
+title = "The Stacks Project, Decent Algebraic Spaces"
+year = 2026
+locator_scheme = "tag"
+locator = "0BBP"
+url = "https://stacks.math.columbia.edu/download/decent-spaces.pdf"
+fetched_from = "https://stacks.math.columbia.edu/download/decent-spaces.pdf"
+fetched_at = "2026-12-10T12:23:56Z"
+sha256 = "2e29935b33d7a90b4fcdfa1ce801af37406a0f0dc6d9103d54ffd2263122a3e6"
+licence_class = "open-repository"
+status = "certified"
+accessed = "2026-12-10"
+cited_for = ["7.10.4"]
