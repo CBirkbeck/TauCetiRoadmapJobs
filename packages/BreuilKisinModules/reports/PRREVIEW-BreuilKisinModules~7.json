@@ -1,0 +1,17 @@
+{
+ "review": {
+  "status": "accepted",
+  "reviewer": "independent-review-PRREVIEW-BreuilKisinModules~7",
+  "head": "e8a2a568628966bbfcafd05e6899114592bad354",
+  "pr": 5289,
+  "folder": "BreuilKisinModules",
+  "date": "2026-12-10",
+  "findings": 0,
+  "blocking": 0,
+  "corrections": 2,
+  "format_notes": 0,
+  "notes": "review of the change against main: 13 changed lines since e63e000. Checked: the removal of gap:bk-twist-frobenius-pole and its replacement by FiniteFlatGroupsAndIntegralPadicHodgeTheory §R07.4.41 (new, next free id) and the corrected §R07.4.15, read at this head and computed against the Conventions table, 1.1 and 1.2 (base change along iota_1, change of basis, tensor powers n = 2, 0, -1, the bounds and optimality of 1.2); every supplier citation of the changed 1.2 Needs line, Layer 1 Dependencies and contract bullet resolved; seeded sample where it falls in the change (1.1, 1.2): 8 locators in Kisin2006, Liu2010, Gao2023, BhattScholze2023 verified; previous review's correction on 3.1 not repaired, carried as untouched text (C01); Suggested.lean docstring reasons stale against Tau Ceti f98bd9c (C02, untouched). Automatic checks all passed; depcheck 30 roadmaps, 149 edges, 0 problems; Suggested.lean elaborates with no output; no change outside the pull request's own folders.",
+  "text": "82b4cc9ca71cd02c",
+  "supplier_gaps": "add"
+ }
+}
