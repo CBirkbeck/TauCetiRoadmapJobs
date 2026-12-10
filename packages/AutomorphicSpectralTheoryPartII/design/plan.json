@@ -4159,64 +4159,10 @@
       "needs": "Supply Harish-Chandra's Plancherel decomposition of the Nash Schwartz algebra of a real reductive group with the chosen Haar measure, retaining finitely many real components."
     },
     {
-      "slug": "tempered-characters-in-torus-strips",
-      "supplier": "AutomorphicFormsOnReductiveGroups",
-      "section": "§§2.2–2.4",
-      "needs": "Supply containment of every tempered infinitesimal character in the union, over realized maximal real tori, of the shifted spectral lattice strips of §0.4 with purely imaginary split part."
-    },
-    {
-      "slug": "kostant-centralizer",
-      "supplier": "AutomorphicFormsOnReductiveGroups",
-      "section": "§2.2",
-      "needs": "Supply Kostant’s finite-free enveloping-algebra centralizer theorem with its tensor-character annihilator for finite-dimensional algebraic representations."
-    },
-    {
-      "slug": "generic-tensor-semisimplicity",
-      "supplier": "AutomorphicFormsOnReductiveGroups",
-      "section": "§2.3",
-      "needs": "Supply generic semisimplicity of minimal principal series tensored with a finite-dimensional algebraic representation, away from reducibility and character-collision hyperplanes."
-    },
-    {
       "slug": "minimal-type-detection",
       "supplier": "AutomorphicFormsOnReductiveGroups",
       "section": "§2.4",
       "needs": "Supply finite minimal-K-type detection for bounded discrete inducing parameters, uniformly under split twists and including limits of discrete series."
-    },
-    {
-      "slug": "k-type-growth",
-      "supplier": "AutomorphicFormsOnReductiveGroups",
-      "section": "§2.1",
-      "needs": "Supply polynomial compact-Casimir bounds for K-type dimensions and smooth seminorms in finite-length admissible moderate-growth Fréchet representations at each fixed finite level."
-    },
-    {
-      "slug": "quotient-height-comparison",
-      "supplier": "AdelicAlgebraicGroups",
-      "section": "§3.5",
-      "needs": "Supply proper heights on intermediate adelic parabolic quotients and their polynomial comparison with fixed Siegel-chart group heights."
-    },
-    {
-      "slug": "cusp-fiber-bounds",
-      "supplier": "AdelicAlgebraicGroups",
-      "section": "§3.6",
-      "needs": "Supply, for standard P⊂Q, the polynomial bound c ε^(−r) for fibers of P(F)N_Q(𝔸)∖G(𝔸)→[G]_Q restricted to its Siegel cusp region of threshold ε, uniformly for 0 < ε ≤ 1."
-    },
-    {
-      "slug": "deep-cusp-uniqueness",
-      "supplier": "AdelicAlgebraicGroups",
-      "section": "§3.6",
-      "needs": "Supply, for standard P⊂Q, deep-cusp uniqueness for P(F)N_Q(𝔸)∖G(𝔸)→[G]_Q: for every positive Siegel cusp threshold ε there is C > 0 such that points in the ε-region and C-region with the same image coincide."
-    },
-    {
-      "slug": "quotient-neighborhood-volumes",
-      "supplier": "AdelicAlgebraicGroups",
-      "section": "§3.6",
-      "needs": "Supply comparison of quotient identity-neighborhood volumes on [G]_P with exp(−2⟨ρ₀,H₀(x)⟩) on fixed Siegel charts, uniformly at each fixed finite level."
-    },
-    {
-      "slug": "central-character-affine-lattice",
-      "supplier": "AdelicAlgebraicGroups",
-      "section": "§§2.1–2.3, 4.6–4.7",
-      "needs": "Identify the fixed-level norm-one central quotient as a compact abelian Lie quotient and compare its character differentials, the fixed split-central character and normalized unramified twists in i(a_M^G)* (trivial on the split centre Z(𝔸)) with a discrete affine lattice in the remaining central parameter space having complex-linearly independent generators and finitely many component characters at each differential."
     },
     {
       "slug": "satake-exponential-family",
