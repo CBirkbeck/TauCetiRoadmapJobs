@@ -678,3 +678,21 @@ status = "certified"
 accessed = "2026-11-24"
 version_note = "authors' copy on Werner Müller's page; cited in its numbering and pagination"
 cited_for = ["6.4a"]
+
+[[source]]
+id = "BP15"
+authors = "Raphaël Beuzart-Plessis"
+title = "A local trace formula for the Gan-Gross-Prasad conjecture for unitary groups: the archimedean case"
+year = 2015
+arxiv = "1506.01452v3"
+locator_scheme = "section"
+locator = "§§1.5, 1.6, 2.2, 2.6, 2.7, 7.2"
+url = "https://arxiv.org/abs/1506.01452v3"
+fetched_from = "https://arxiv.org/pdf/1506.01452v3"
+fetched_at = "2026-12-10T07:46:30Z"
+sha256 = "57ab4b3eaa14a704dc960c7df8354d70b73d7f4aeda1b0d3e22255c6644a7bf1"
+licence_class = "open-repository"
+status = "certified"
+accessed = "2026-12-10"
+version_note = "arXiv v3"
+cited_for = ["0.52", "2.26", "2.27"]
