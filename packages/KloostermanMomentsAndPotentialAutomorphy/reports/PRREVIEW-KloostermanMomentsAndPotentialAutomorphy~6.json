@@ -1,0 +1,17 @@
+{
+ "review": {
+  "status": "accepted",
+  "reviewer": "independent-review-PRREVIEW-KloostermanMomentsAndPotentialAutomorphy~6",
+  "head": "bcc3230433d54b29372162668e21070d61734f16",
+  "pr": 5304,
+  "folder": "KloostermanMomentsAndPotentialAutomorphy",
+  "date": "2026-12-10",
+  "findings": 0,
+  "blocking": 0,
+  "corrections": 3,
+  "format_notes": 0,
+  "notes": "review of the change against main: 15 changed lines since 88b1f7a. Checked: the new citation AnalyticToricGeometryPartII §0.11 against the supplier at this head (hypotheses, the min/max sign convention for D_P on P_1 and P_2, regularity, base change), the scope and contract bullets, and the sections that rest on the projectivity (§§6.2, 7.1, 11.3); seeded sample §§6.2 and 7.1 with 6 FSY locators; merge base against head (12 layers, nothing removed); depcheck 0 problems; Suggested.lean elaborates with sorry warnings only; automatic checks all passed. Three small corrections: §0.8 missing from the §6.1 Needs line, and two on untouched text (six inherited supplier gaps; the irregular-stationary-phase contract is false as written).",
+  "text": "7860b0943b30d6ee",
+  "supplier_gaps": "add"
+ }
+}
