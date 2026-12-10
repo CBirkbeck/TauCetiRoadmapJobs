@@ -1,0 +1,25 @@
+{
+ "review": {
+  "status": "accepted",
+  "reviewer": "independent-review-PRREVIEW-SpectralSequencesAndConvergencePartII~5",
+  "head": "cf484cdaf1e9023390b64d65f7db7a2bbfc1c21f",
+  "pr": 5313,
+  "folder": "SpectralSequencesAndConvergencePartII",
+  "date": "2026-12-10",
+  "findings": 0,
+  "blocking": 0,
+  "corrections": 3,
+  "format_notes": 3,
+  "notes": "review of the change against main: 57 changed lines since 8671a3a. Checked the added section 4.5 (statement on four instances, route step by step, both Checks recomputed), the three added list lines, the five supplier citations on main, the Tau Ceti declaration at the pin, CohomologyOfGroups 5.1 at this head, and the sampled 4.3 locators (stacks-more-algebra 0H7Z, 0H80). All automatic checks passed; dependency check 0 problems; Suggested.lean unchanged and elaborates with sorry warnings only. Three small corrections (title; two on untouched text) and three format notes.",
+  "text": "ee9c017105ea86eb",
+  "supplier_gaps": "add",
+  "carried": {
+   "from": "cf484cdaf1e9023390b64d65f7db7a2bbfc1c21f",
+   "head": "cf484cdaf1e9023390b64d65f7db7a2bbfc1c21f",
+   "findings": 1,
+   "lines": 0,
+   "folders": [],
+   "corrections": true
+  }
+ }
+}
