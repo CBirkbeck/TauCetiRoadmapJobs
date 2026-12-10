@@ -1,0 +1,26 @@
+{
+ "review": {
+  "status": "accepted",
+  "reviewer": "independent-review-PRREVIEW-CrystallineCohomology~15",
+  "head": "bd5c94692558d13349becaa6610147422512af71",
+  "pr": 4801,
+  "folder": "CrystallineCohomology",
+  "date": "2026-12-10",
+  "findings": 0,
+  "blocking": 0,
+  "corrections": 3,
+  "format_notes": 4,
+  "notes": "review of the change against main: 321 changed lines since 8767275. Checked: the four new sections CR.5:log-algebra.7-10 (statements, proof sketches and all Checks recomputed; adversarial table with values), the new supplier entry SchemeAndStackFoundations 0.12, the consumer entry, the references and the pull request's text. Sources read: Abramovich-Temkin 2.3.8-2.3.11, Illusie VI 1.6, Illusie-Temkin VIII 3.4.3 and 3.4.5, Nizioł 4.3 (8 locators); Kato 1994 not readable (paywalled), noted for the human reviewers. None of the 15 seeded targets lies in changed or affected text. 11 library declarations opened at the pins. Automatic checks all passed; dependency check 0 problems, no UPWARD or CYCLE; Suggested.lean elaborates with sorry as the only warning and is unchanged. Previous review's description remark repaired; its supplier-contract remark restated. 3 small corrections (1 in untouched text), 4 format notes (2 in untouched text), none blocking.",
+  "text": "f87c19b168dd596a",
+  "carried": {
+   "from": "bd5c94692558d13349becaa6610147422512af71",
+   "head": "567071bfbee1f08d4efa0d466fa193b20561dccd",
+   "findings": 2,
+   "lines": 36,
+   "folders": [
+    "CrystallineCohomology"
+   ],
+   "corrections": true
+  }
+ }
+}
