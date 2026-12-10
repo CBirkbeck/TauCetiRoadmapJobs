@@ -1,0 +1,28 @@
+{
+ "review": {
+  "status": "accepted",
+  "reviewer": "independent-review-PRREVIEW-ShimuraCompactifications~9",
+  "head": "9b1c0719e6fe0bc6f35d050b27b96f8610529111",
+  "pr": 5133,
+  "folder": "ShimuraCompactifications",
+  "date": "2026-12-10",
+  "findings": 0,
+  "blocking": 0,
+  "corrections": 2,
+  "format_notes": 2,
+  "notes": "review of the change against main: 431 changed lines since 46f53a0. Checked: the four new sections 0.22, 0.23, 8.58, 8.59 by computed degenerate cases, Checks and composition laws (adversarial table, 21 rows); 62 cited Mathlib and Tau Ceti declarations resolved at the pins; the coefficient relation of 8.59 read in Dimitrov p. 546; supplier citations of AnalyticToricGeometry Layer 0 and SchemeAndStackFoundations 2.5-2.6 resolved; the merge-base record (9 layers kept, no item removed). Seeded sample: only 0.23 lies in changed text. Automatic checks all passed; dependency check 0 problems; Suggested.lean elaborates with sorry warnings only; one-tactic probe closes 8.5 (untouched text, small correction). Folder unchanged since the previous review, whose remarks stand as C01, C02, N01.",
+  "text": "3833ba6ebf74260f",
+  "supplier_gaps": "add",
+  "carried": {
+   "from": "9b1c0719e6fe0bc6f35d050b27b96f8610529111",
+   "head": "0bd3bce099a7820cbd4bc589a62575f752f163ee",
+   "findings": 1,
+   "lines": 23,
+   "folders": [
+    "ShimuraCompactifications"
+   ],
+   "corrections": true,
+   "onto": "26d262a4a5e0532d4e1c108ae878775950883d97"
+  }
+ }
+}
