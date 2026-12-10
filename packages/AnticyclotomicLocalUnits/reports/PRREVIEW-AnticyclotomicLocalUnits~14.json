@@ -1,0 +1,28 @@
+{
+ "review": {
+  "status": "accepted",
+  "reviewer": "independent-review-PRREVIEW-AnticyclotomicLocalUnits~14",
+  "head": "e2faae5b64b7cffd0ca7ba237c7691295f27a1b5",
+  "pr": 4811,
+  "folder": "AnticyclotomicLocalUnits",
+  "date": "2026-12-10",
+  "findings": 0,
+  "blocking": 0,
+  "corrections": 2,
+  "format_notes": 2,
+  "notes": "incremental re-review of 64 changed lines since fac0236: the closures of the seven remaining gap declarations, which came with the merge of main. Checked: the seven newly cited supplier sections (PadicMeasuresIwasawaAlgebras 5.3, SelmerIwasawaCohomology 3.22 and 4.30, GrossZagierAndArithmeticHeights 3.7, ModularCurvesPartII 5.22 and 17.11, LubinTateFormalModulesAndQuasiCanonicalLifts 0.4) exist on main and state what is used; the merge keeps both sides in the two combined passages; seeded sample sections 0.2, 0.3, 5.2, 5.8, 6.3 with three source locators read (Win80, AU96, BKO21); adversarial rows with values for seven changed statements; live description read (one stale passage on the merged #5059, C01); previous N03 repaired, N01 and N02 carried. Automatic checks all pass; dependency check 0 problems; Suggested.lean elaborates with sorry the only warning. Every roadmap cited by the Needs line of each changed section was opened on main (28 rows); one label in untouched text, LocalFieldsRamification Layer 1 in 0.2, does not land on the facts used (C02, not blocking).",
+  "text": "758c5ca9329d7cc0",
+  "supplier_gaps": "add",
+  "carried": {
+   "from": "e2faae5b64b7cffd0ca7ba237c7691295f27a1b5",
+   "head": "cf792ad491054a5bde981cda6819d8ab2d402406",
+   "findings": 2,
+   "lines": 8,
+   "folders": [
+    "AnticyclotomicLocalUnits"
+   ],
+   "corrections": true,
+   "onto": "78f1157f0a885f86598fe7ddb97b75f19b739dd9"
+  }
+ }
+}
