@@ -1,0 +1,26 @@
+{
+ "review": {
+  "status": "accepted",
+  "reviewer": "independent-review-PRREVIEW-EllipticCurves~13",
+  "head": "340fcd3d780057648e33c6c8acd76f7d6259dca2",
+  "pr": 4811,
+  "folder": "EllipticCurves",
+  "date": "2026-12-10",
+  "findings": 0,
+  "blocking": 0,
+  "corrections": 0,
+  "format_notes": 2,
+  "notes": "incremental re-review of 33 changed lines since a1addea: the one changed README line (the Néron–Ogg–Shafarevich declaration name in Scope and ownership) resolved at the pinned Tau Ceti, repairing the previous C01; the other names of that bullet resolved at the pin; PROGRESS.md, STATUS.md and Suggested.lean equal main's; Suggested.lean elaborates with four sorry warnings only; dependency check 0 problems; automatic checks all passed; the description states the change; D01 stands deferred; two format notes on untouched text carried.",
+  "deferred": [
+   {
+    "id": "D01",
+    "severity": "P2",
+    "title": "The Layer 3 unit restates the Eichler–Deuring mass identity and the j = 0, 1728 criteria, which ModularCurvesPartII §12.1 on `main` already owns",
+    "where": "ModularCurvesPartII §12.1 and AnticyclotomicLocalUnits §5.4 cite EllipticCurves Layer 3",
+    "raised": "PRREVIEW-EllipticCurves~10"
+   }
+  ],
+  "text": "b2a3d9f0bc2059b7",
+  "supplier_gaps": "add"
+ }
+}
