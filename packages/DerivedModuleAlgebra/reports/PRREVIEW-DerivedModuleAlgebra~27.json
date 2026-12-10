@@ -1,0 +1,17 @@
+{
+ "review": {
+  "status": "accepted",
+  "reviewer": "independent-review-PRREVIEW-DerivedModuleAlgebra~27",
+  "head": "153219d7290db1b0cde3267b5187ab6ba12cb1d3",
+  "pr": 5313,
+  "folder": "DerivedModuleAlgebra",
+  "date": "2026-12-10",
+  "findings": 0,
+  "blocking": 0,
+  "corrections": 2,
+  "format_notes": 1,
+  "notes": "review of the change against main: 33 changed lines since 8671a3a. Checked the added section 0.26 (homological edge morphisms and five-term sequence) and the added consumer sentence. The route was checked page by page against the homological form of S.1. Computed: the S.1 four-generator Check, single row, single column, and a non-split Z/4 example. Duplication: Mathlib and Tau Ceti at the pins have only the cohomological five-term sequence (TauCeti FirstQuadrant.lean). SpectralSequencesAndConvergence 3.6 is cohomological and consumes S.1. Open pull request #5319 adds the same statement as S.2 (C02). The CohomologyOfGroups citations of 0.26 match its former request. The description is stale about this folder (C01). Seeded sample: only 0.26 lies in changed text; it has no locators. Automatic checks: the worker's all pass. My gate run passes except the outside-folder check, which flags the PR's own consumer folders (set aside). Dependency check: 0 problems. Suggested.lean is unchanged and elaborates with 33 sorry warnings only. No previous findings to check.",
+  "text": "4c9ac140c09c510e",
+  "supplier_gaps": "add"
+ }
+}
