@@ -1,0 +1,16 @@
+{
+ "review": {
+  "status": "accepted",
+  "reviewer": "independent-review-PRREVIEW-FlatCohomologyOfHenselianAndCompleteRings~1",
+  "head": "78fa45e6f0ec98ed9262354d6a4fa7a2e9add453",
+  "pr": 2272,
+  "folder": "FlatCohomologyOfHenselianAndCompleteRings",
+  "date": "2026-12-10",
+  "findings": 0,
+  "blocking": 0,
+  "corrections": 5,
+  "format_notes": 2,
+  "notes": "Seeded sample of 15 targets read at their locators in CS24 (Lemma 5.6.2 to Theorem 5.7.2, Section 5.2.5, Example 4.1.2), BC22 (2.1.1, Lemma 2.1.3, Theorem 2.1.6, Theorem 2.1.15, Corollary 2.3.5(c)) and Stacks 09XI/0954/0A6R: all match. Adversarial table recomputed for every sampled target and the four headlines. Automatic checks all passed; dependency check 0 problems (32 roadmaps, 149 edges). Suggested.lean elaborates with sorry warnings only; #check of all six declarations matches the README; probes confirm HasExt.{u+2} and HasSheafify at u+1 (not u) and the zero-subring and Z-in-Z Checks of 2.0. About 45 cross-roadmap citations and 23 library declarations resolved at main and the pins. Overlap check against PurityForFlatCohomology, PrismaticCohomologyPartIII, ArcTopologyAndDescent and SchemeAndStackFoundations: nothing shared unowned. Corrections: PR description (Part II framing, outside-folder edits), sibling consumer lines, routes of 1.4 and 1.6.",
+  "text": "08c98318050968a3"
+ }
+}
