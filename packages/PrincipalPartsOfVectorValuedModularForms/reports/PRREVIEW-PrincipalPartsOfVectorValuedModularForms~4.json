@@ -1,0 +1,16 @@
+{
+ "review": {
+  "status": "needs_changes",
+  "reviewer": "independent-review-PRREVIEW-PrincipalPartsOfVectorValuedModularForms~4",
+  "head": "d9661700253f8c5e775739cb313b11b4cc6945b5",
+  "pr": 5004,
+  "folder": "PrincipalPartsOfVectorValuedModularForms",
+  "date": "2026-12-10",
+  "findings": 3,
+  "blocking": 3,
+  "corrections": 4,
+  "format_notes": 2,
+  "notes": "Full review. All 15 sampled targets and the headlines recomputed (adversarial table, 21 rows); 21 Gannon2013 locators and Bantay-Gannon (2.14)-(2.16) read at the text; cited library declarations opened at the pins; cross-roadmap citations resolved on main and at the open heads of VectorValuedModularFunctions and ModularCovariantDifferentialEquations; dependency check 0 problems. Suggested.lean elaborated: 4 errors (roadmap import, missing coercions); a scratch copy with a local carrier elaborates. Automatic checks: build failure, sorry in three definitions and the roadmap import are all real; none set aside. Roehrl, Bolibruch, Kimura, Levelt not read.",
+  "text": "4d7e8ea64cb98457"
+ }
+}

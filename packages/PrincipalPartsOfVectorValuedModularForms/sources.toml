@@ -1,0 +1,38 @@
+schema = "tauceti-roadmap-sources/v1"
+roadmap = "PrincipalPartsOfVectorValuedModularForms"
+
+[[source]]
+id = "Gannon2013"
+authors = "Terry Gannon"
+title = "The theory of vector-modular forms for the modular group"
+year = 2013
+arxiv = "1310.4458v1"
+locator_scheme = "theorem"
+locator = "Theorem 3.2"
+url = "https://arxiv.org/abs/1310.4458v1"
+fetched_from = "https://arxiv.org/pdf/1310.4458v1"
+fetched_at = "2026-12-10T00:55:11Z"
+sha256 = "392e6a534b1dcc3793d8778c85a274dc29cab5f390577ebba01870a4b3bc31c3"
+licence_class = "open-repository"
+status = "certified"
+accessed = "2026-12-10"
+version_note = "arXiv v1"
+cited_for = ["2.1"]
+
+[[source]]
+id = "BantayGannon2007"
+authors = "P. Bantay, T. Gannon"
+title = "Vector-valued modular functions for the modular group and the hypergeometric equation"
+year = 2007
+arxiv = "0705.2467v1"
+locator_scheme = "equation"
+locator = "(2.14)"
+url = "https://arxiv.org/abs/0705.2467v1"
+fetched_from = "https://arxiv.org/pdf/0705.2467v1"
+fetched_at = "2026-12-10T00:56:52Z"
+sha256 = "33f56da15a71bf8b6b2b06fee9313508bf3a54ec04d00172f1ee92f0618b57b5"
+licence_class = "open-repository"
+status = "certified"
+accessed = "2026-12-10"
+version_note = "arXiv v1"
+cited_for = ["2.5"]
