@@ -1,0 +1,17 @@
+{
+ "review": {
+  "status": "needs_changes",
+  "reviewer": "independent-review-PRREVIEW-PadicDifferentialEquationsAndRigidCohomology~21",
+  "head": "e8a2a568628966bbfcafd05e6899114592bad354",
+  "pr": 5289,
+  "folder": "PadicDifferentialEquationsAndRigidCohomology",
+  "date": "2026-12-10",
+  "findings": 2,
+  "blocking": 2,
+  "corrections": 5,
+  "format_notes": 2,
+  "notes": "review of the change against main: 142 changed lines since e63e000. Read the six added units (RD.3.54, RD.3.55, RD.5.118, RD.5.119, RD.6.99, RD.7.23) and every added or grown list line. Sources checked at their locators: Drinfeld-Kedlaya Thm 1.1.5 and Prop 4.2.3 (arXiv v11), Abe-Esnault journal version (Numdam) Cor 2.4, Rem 2.5, section 1.1, Andre Prop 3.2 (Numdam), Katz-Messing Thm 2 (GDZ scan); de Jong Prop 6.4 not readable (paywalled). Opened the supplier sections AdicSpacesPartIII R3.2 and AbelianSchemesAndArithmeticModuli A6.11, Tau Ceti PowerSeries.HasGaussNorm.subring at f98bd9c, and the consumer sections named in the new downstream lines. Automatic checks all passed; dependency check 0 problems; Suggested.lean (unchanged) elaborates with 14 sorry warnings and no error. Findings: RD.5.119 drops the source's requirement that constituents carry a Frobenius structure; RD.7.23's crystalline claim is not stated by Katz-Messing Thm 2, whose part 2 is for Weil cohomologies only.",
+  "text": "82b4cc9ca71cd02c",
+  "supplier_gaps": "add"
+ }
+}
