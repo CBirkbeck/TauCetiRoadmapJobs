@@ -17,3 +17,39 @@ licence_class = "author-page"
 status = "certified"
 accessed = "2026-12-10"
 cited_for = ["8.4"]
+
+[[source]]
+id = "SW"
+authors = ["Peter Scholze", "Jared Weinstein"]
+title = "Berkeley lectures on p-adic geometry"
+year = 2020
+version_note = "Authors' text of 27 March 2020 of the book in Annals of Mathematics Studies 207 (Princeton University Press, 2020); page locators are those printed in it."
+locator_scheme = "theorem"
+locator = "Propositions 14.8.1 and 14.9.3, pp. 126–129"
+url = "https://people.mpim-bonn.mpg.de/scholze/Berkeley.pdf"
+fetched_from = "https://people.mpim-bonn.mpg.de/scholze/Berkeley.pdf"
+fetched_at = "2026-12-10T20:28:27Z"
+sha256 = "225505171ef809aa0070c023c881ff1da844923775f2d631474c0b42eea4bffc"
+licence_class = "author-page"
+status = "certified"
+accessed = "2026-12-10"
+cited_for = ["8.4"]
+
+[[source]]
+id = "BMS1"
+authors = ["Bhargav Bhatt", "Matthew Morrow", "Peter Scholze"]
+title = "Integral p-adic Hodge theory"
+year = 2018
+doi = "10.1007/s10240-019-00102-z"
+arxiv = "1602.03148v3"
+version_note = "arXiv v3; published in Publ. Math. IHÉS 128 (2018), 219–397; theorem numbers and page numbers of the arXiv version are cited."
+locator_scheme = "theorem"
+locator = "Theorem 14.6(i) and its proof, pp. 121–122 (arXiv v3)"
+url = "https://arxiv.org/abs/1602.03148v3"
+fetched_from = "https://arxiv.org/pdf/1602.03148v3"
+fetched_at = "2026-11-15T08:19:16Z"
+sha256 = "285f7d2088607688365ca92222dcf44c0acd6c4788dd872fe6a6191b9c4e072a"
+licence_class = "open-repository"
+status = "certified"
+accessed = "2026-12-10"
+cited_for = ["8.4"]
