@@ -1,0 +1,28 @@
+{
+ "review": {
+  "status": "accepted",
+  "reviewer": "independent-review-PRREVIEW-EnhancedDerivedSheaves~41",
+  "head": "840ca8d7d94f0f9432f2d6d19676397b869ad593",
+  "pr": 5304,
+  "folder": "EnhancedDerivedSheaves",
+  "date": "2026-12-10",
+  "findings": 0,
+  "blocking": 0,
+  "corrections": 1,
+  "format_notes": 0,
+  "notes": "review of the change against main: 112 changed lines since 88b1f7a. Checked the four added units (E3.5, E5:presentability.5, E5:presentability.6, E2.9), the seven added list lines and the description against the head. Previous review: R01 (E3.5 Liu-Zheng locators and route), C01 (G2.11 entries), C02 (order against #1330) and N01 (SSet.IsCofiltered) are all repaired. Liu-Zheng Proposition 2.2.4 (p. 79), its proof (pp. 79-81) and Remark 2.2.5(1) (p. 81) read at their locators; 3 supplier citations resolved on main; 4 consumer lines confirmed at the head; 6 library declarations opened at the pins. Seeded sample (0.1-0.4) lies in untouched, unaffected text and was not re-read. Automatic checks all passed; dependency check 0 problems; Suggested.lean elaborates with ten sorry warnings only. One small correction (E3.5 states finite I where the source has any set I).",
+  "text": "9a1a14ede0616dd1",
+  "supplier_gaps": "add",
+  "carried": {
+   "from": "840ca8d7d94f0f9432f2d6d19676397b869ad593",
+   "head": "77e9a663b7eee5f31dd786a60375b486037abc69",
+   "findings": 1,
+   "lines": 8,
+   "folders": [
+    "EnhancedDerivedSheaves"
+   ],
+   "corrections": true,
+   "onto": "ec3dcb649b2d9ce5f1df50fbe27bd63e2404f69c"
+  }
+ }
+}
