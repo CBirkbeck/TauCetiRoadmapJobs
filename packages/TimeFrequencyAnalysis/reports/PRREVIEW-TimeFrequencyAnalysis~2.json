@@ -1,0 +1,17 @@
+{
+ "review": {
+  "status": "accepted",
+  "reviewer": "independent-review-PRREVIEW-TimeFrequencyAnalysis~2",
+  "head": "185c0ff32f02ce1bdd4d577ecc93fe97bd5d439a",
+  "pr": 5225,
+  "folder": "TimeFrequencyAnalysis",
+  "date": "2026-12-10",
+  "findings": 0,
+  "blocking": 0,
+  "corrections": 1,
+  "format_notes": 1,
+  "notes": "incremental re-review of 110 changed lines since 3790cc8. Checked: all seven previous points (R01, C01-C03, N01-N03; six repaired, N03 partly, carried as a format note); the four new sorry'd theorems recomputed against README sections 1.2-1.4 with degenerate cases and a one-tactic probe (none closes); #check of the eight changed declarations; the seeded sample 1.1-1.4 against Abreu-Groechenig-Romero arXiv v3 (2.1)-(2.4), the covariance display and section 2.3 (5 locators, all agree; Groechenig 2001 paywalled, not verifiable); 3 cross-roadmap citations resolved on main; dependency check 0 problems; elaboration with sorry the only warning; automatic checks all passed; title and description agree with the head.",
+  "text": "8101653fc99e3339",
+  "supplier_gaps": "add"
+ }
+}
