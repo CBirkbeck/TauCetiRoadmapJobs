@@ -1,0 +1,28 @@
+{
+ "review": {
+  "status": "accepted",
+  "reviewer": "independent-review-PRREVIEW-NeronModelsAndSemistableAbelianVarieties~29",
+  "head": "560cf8e07d339c9af3490d4698abc19eaf5041e3",
+  "pr": 4811,
+  "folder": "NeronModelsAndSemistableAbelianVarieties",
+  "date": "2026-12-10",
+  "findings": 0,
+  "blocking": 0,
+  "corrections": 1,
+  "format_notes": 0,
+  "notes": "incremental re-review of 54 changed lines since 858b07d. Checked: the sentence added to §4.15 against the Layer 4 introduction and §4.6 (true; repairs the previous C01); the §5.3 lines, which equal main's text taken in by a merge, and their citations of NoncommutativeAndEquivariantIwasawa §F.6.4, FiniteFlatGroupsAndIntegralPadicHodgeTheory §§R07.P2-R07.P5 and R07.3.0, and PadicPeriodRings, all resolved on main; the consumer citation from LogicAndDefinabilityInNumberTheory §2.10; the pull request's description of §4.15. No sampled target lies in a changed passage. Automatic checks all passed; dependency check 0 problems; Suggested.lean (unchanged) elaborates with sorry warnings only. Previous report had no finding; its C02 is carried as C01.",
+  "text": "6f19e8de2a7354fb",
+  "supplier_gaps": "add",
+  "carried": {
+   "from": "560cf8e07d339c9af3490d4698abc19eaf5041e3",
+   "head": "c3fb47f90904a39853333689be9631fb50796cd8",
+   "findings": 1,
+   "lines": 16,
+   "folders": [
+    "NeronModelsAndSemistableAbelianVarieties"
+   ],
+   "corrections": true,
+   "onto": "659572f469f9a547e488b88d41fed62a66668e4e"
+  }
+ }
+}
