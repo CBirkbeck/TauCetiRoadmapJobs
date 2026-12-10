@@ -1,0 +1,17 @@
+{
+ "review": {
+  "status": "accepted",
+  "reviewer": "independent-review-PRREVIEW-CstConjectureForDaggerVarieties~8",
+  "head": "e8a2a568628966bbfcafd05e6899114592bad354",
+  "pr": 5289,
+  "folder": "CstConjectureForDaggerVarieties",
+  "date": "2026-12-10",
+  "findings": 0,
+  "blocking": 0,
+  "corrections": 2,
+  "format_notes": 1,
+  "notes": "review of the change against main: 16 changed lines since e63e000. Two declared gaps (bc-countable-inverse-limits, qbc-pairs) become citations of new supplier units: VectorBundlesAndIsocrystals Layer 5 'Countable inverse systems of BC objects' and VectorBundlesAndIsocrystalsPartII §2.15. Both resolved at this head and checked against the consumer's use (9 citations, table in the report). Seeded sample in the change: §5.4 (CN25 Theorem 9.8, p. 57). 8 CN25 locators checked (Remark 3.15, §8.2.1, Remarks 8.9 and 8.11, Lemma 8.10, Theorem 9.8, Proposition 5.20, Corollary 3.18). Adversarial table with computed values. Record unchanged: no layer, item or declaration removed. depcheck 0 problems; automatic checks all passed; Suggested.lean unchanged, elaborates (exit 0, no output). Corrections: the 'VB3' label used in the new citations does not exist in the supplier; 21 inherited gaps (untouched text). One format note on extraction line numbers in the rewritten contracts. One question on the B_st half of §5.4.",
+  "text": "82b4cc9ca71cd02c",
+  "supplier_gaps": "add"
+ }
+}
