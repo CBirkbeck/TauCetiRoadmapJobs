@@ -649,3 +649,37 @@ cited_for = ["4.30b The James reduced product"]
 url = "https://www.jstor.org/stable/2007107"
 status = "uncertified"
 note = "paywalled publisher page (JSTOR); cited by locator only; the statements it is cited for are read in hatcher, Theorem 4J.1 and §3.2"
+
+[[source]]
+id = "lurie-ell2"
+authors = "Jacob Lurie"
+title = "Elliptic Cohomology II: Orientations"
+year = 2018
+locator_scheme = "theorem"
+locator = "Theorem 5.0.2(ii), pp.216–217"
+url = "https://www.math.ias.edu/~lurie/papers/Elliptic-II.pdf"
+fetched_from = "https://www.math.ias.edu/~lurie/papers/Elliptic-II.pdf"
+fetched_at = "2026-12-10T19:43:09Z"
+sha256 = "741e87d7eed621a2f4c4f91ed7ba2a255b47255a16644d55e7b5f6270e22ee5d"
+licence_class = "author-page"
+status = "certified"
+accessed = "2026-12-10"
+version_note = "Version of April 26, 2018, on the author's page; printed page numbers."
+cited_for = ["6.3 Yuan’s Lubin–Tate nonvanishing input"]
+
+[[source]]
+id = "lurie-252x-13"
+authors = "Jacob Lurie"
+title = "The Stratification of M_FG (Lecture 13), Chromatic Homotopy Theory (Math 252x)"
+year = 2010
+locator_scheme = "theorem"
+locator = "Theorem 11 and the paragraph after it, p.4"
+url = "https://people.math.harvard.edu/~lurie/252xnotes/Lecture13.pdf"
+fetched_from = "https://people.math.harvard.edu/~lurie/252xnotes/Lecture13.pdf"
+fetched_at = "2026-12-10T19:43:11Z"
+sha256 = "f8db9de7a31a5f518730cc0078ebf6e78be1be4bfad7f19f7920db03e4f9daad"
+licence_class = "author-page"
+status = "certified"
+accessed = "2026-12-10"
+version_note = "Lecture notes of April 27, 2010, on the author's page; printed page numbers."
+cited_for = ["6.3 Yuan’s Lubin–Tate nonvanishing input"]
