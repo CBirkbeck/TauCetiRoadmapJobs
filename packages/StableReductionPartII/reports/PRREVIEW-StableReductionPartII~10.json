@@ -1,0 +1,17 @@
+{
+ "review": {
+  "status": "needs_changes",
+  "reviewer": "independent-review-PRREVIEW-StableReductionPartII~10",
+  "head": "bcc3230433d54b29372162668e21070d61734f16",
+  "pr": 5304,
+  "folder": "StableReductionPartII",
+  "date": "2026-12-10",
+  "findings": 1,
+  "blocking": 1,
+  "corrections": 3,
+  "format_notes": 1,
+  "notes": "review of the change against main: 35 changed lines since 88b1f7a. Checked the two gap closures: StableReduction §8.8 (supplier addition at this head) states what §§1.2-1.3 use and matches Deligne-Mumford Thm 1.2, p. 77. FaltingsFinitenessAndIsogenyTheorems §R28.5.14 states only rational Torelli (injectivity); the uniqueness and faithfulness cited by §§4.4, 6.6 and 6.14 are proof-route steps (R01, P2). AbelianSchemesAndArithmeticModuliPartII §B4.1 states strong Torelli existence. Milne Thm 12.1(a)-(b), pp. 38-39, and DM §5.14, p. 108, checked. None of the seeded sample falls in changed passages. Dependency check: 28 roadmaps, 137 edges, 0 problems. Elaboration exit 0 (4 deprecated-Ext warnings in untouched Suggested.lean, 5 sorry). Text scanners clean for this folder; 25 inherited gaps noted (C03); conflict with open #4172/#4628 on the Layer 6 Dependencies line (C02).",
+  "text": "7860b0943b30d6ee",
+  "supplier_gaps": "add"
+ }
+}
