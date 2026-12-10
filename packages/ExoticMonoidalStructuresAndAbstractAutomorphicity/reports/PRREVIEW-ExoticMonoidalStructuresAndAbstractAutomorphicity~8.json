@@ -1,0 +1,27 @@
+{
+ "review": {
+  "status": "accepted",
+  "reviewer": "independent-review-PRREVIEW-ExoticMonoidalStructuresAndAbstractAutomorphicity~8",
+  "head": "55cb48fac3bdf98887ad906d6f476b9f6dceabe7",
+  "pr": 5059,
+  "folder": "ExoticMonoidalStructuresAndAbstractAutomorphicity",
+  "date": "2026-12-10",
+  "findings": 0,
+  "blocking": 0,
+  "corrections": 1,
+  "format_notes": 2,
+  "notes": "review of the change against main: 24 changed lines since b1afaa5. Checked the four gap-to-citation conversions against FunctionFieldArithmetic §§0.4, 6.8, 6.9 and 7.7 at this head (each states what §§8.5, 10.5 and 11.1 consume, under hypotheses the odd-characteristic global context meets; the SL2 factorization, the pushforward scaling and the theta-characteristic examples recomputed); the record (13 layers, no heading or item removed, no leftover token of the four closed gaps); seeded targets 8.4, 8.7, 10.6 and 11.3 and the changed 8.5, 10.5 and 11.1 against Dor23 and Dor21 (13 locators); the other seeded targets lie in untouched, unaffected text. The previous review's small correction and format note are unrepaired (same head) and raised again. Automatic checks all passed; depcheck 0 problems; Suggested.lean unchanged, elaborates with no output and declares nothing. Overlap with AL, AL Part II and SR: nothing shared. One small correction (8.5 route and scope list still treat the pushforward as built here), two format notes (extraction line locator in the rewritten 0.4 contract; the same in untouched text).",
+  "text": "0b98ba42a61a0d59",
+  "carried": {
+   "from": "55cb48fac3bdf98887ad906d6f476b9f6dceabe7",
+   "head": "af1d32f583fdb635da25b7e51d66c95db3d62dc9",
+   "findings": 1,
+   "lines": 4,
+   "folders": [
+    "ExoticMonoidalStructuresAndAbstractAutomorphicity"
+   ],
+   "corrections": true,
+   "onto": "61472f5e193828fd3c525e0131550d26688707a2"
+  }
+ }
+}
