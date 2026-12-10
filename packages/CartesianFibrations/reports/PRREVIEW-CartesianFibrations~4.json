@@ -1,0 +1,17 @@
+{
+ "review": {
+  "status": "needs_changes",
+  "reviewer": "independent-review-PRREVIEW-CartesianFibrations~4",
+  "head": "42a5d0ff10902730913e7a7fa4c75e5f534b8de1",
+  "pr": 5273,
+  "folder": "InfinityCategoryTheory/CartesianFibrations",
+  "date": "2026-12-10",
+  "findings": 4,
+  "blocking": 4,
+  "corrections": 4,
+  "format_notes": 3,
+  "notes": "Full review. Sample: the 15 seeded sections read against Kerodon (PDF of 25 June 2026), HTT, Nguyen and Cisinski-Nguyen: 59 Kerodon statements read for hypotheses, all 307 Kerodon number/tag pairs and all cited statement kinds matched, 8 HTT printed pages checked; no false statement found. Automatic checks: targeted build passes (26 sorry warnings, no error); dependency check 0 problems; the TeX-syntax reports and the lost-binder reports set aside as false positives; the sorry-in-definition reports are real (R01). One-tactic probe on a copy: no theorem closes by rfl, simp or infer_instance; two close by one library lemma (C01; the other is already marked a sanity check). Findings: sorry'd data definitions and theorems about them (P1); Layers 1-3 follow Kerodon 5.1-5.3 section for section (P2); objects planned by GeneralizedCohomology 2.11 on main planned again (P2); 3.2.5 and 3.2.10 restate Part KanQuillen 3.5.3 (P2). Not opened: Cisinski's book, Nguyen's note on coCartesian fibrations.",
+  "text": "0c2e47c20315bc63",
+  "supplier_gaps": "add"
+ }
+}
