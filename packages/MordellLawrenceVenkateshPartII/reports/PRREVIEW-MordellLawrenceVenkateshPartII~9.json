@@ -1,0 +1,30 @@
+{
+ "review": {
+  "status": "accepted",
+  "reviewer": "independent-review-PRREVIEW-MordellLawrenceVenkateshPartII~9",
+  "head": "e2faae5b64b7cffd0ca7ba237c7691295f27a1b5",
+  "pr": 4811,
+  "folder": "MordellLawrenceVenkateshPartII",
+  "date": "2026-12-10",
+  "findings": 0,
+  "blocking": 0,
+  "corrections": 2,
+  "format_notes": 0,
+  "notes": "incremental re-review of 26 changed lines since ac43bb3: the citation of LanglandsParameterStacks §2.16 that replaces the complete-reducibility gap in §2.3, the Layer 2 Dependencies, the scope bullets and the supplier contract were read against §2.16 on main and LS Lemma 5.37, p. 56, and the criterion was tested on instances (trivial group, S3 in GL2, unipotent and Borel of SL2, O2, a characteristic-p control); the previous small correction on the ownership paragraph is repaired. No seeded-sample target falls in the changed passages. Automatic checks all passed; dependency check 0 problems; Suggested.lean elaborates with sorry the only warning; pull request text agrees with the head. Two small corrections (five gaps inherited from main; 51 extraction line numbers in untouched locators), none blocking.",
+  "text": "3b4415c839311b57",
+  "supplier_gaps": "add",
+  "carried": {
+   "from": "e2faae5b64b7cffd0ca7ba237c7691295f27a1b5",
+   "head": "858b07dede9cb68e637e294c90aff6e13da29d8c",
+   "findings": 2,
+   "lines": 149,
+   "folders": [
+    "MappingClassGroupsAndCanonicalRepresentations",
+    "MordellLawrenceVenkateshPartII"
+   ],
+   "corrections": true,
+   "outside": true,
+   "onto": "eda7449247b2b23923a4381960cb71ff4f19f890"
+  }
+ }
+}
