@@ -1,0 +1,17 @@
+{
+ "review": {
+  "status": "needs_changes",
+  "reviewer": "independent-review-PRREVIEW-ReductiveGroupsPartII~17",
+  "head": "0eb9d1bf2270bd329319f17c7164263b58613753",
+  "pr": 4856,
+  "folder": "ReductiveGroupsPartII",
+  "date": "2026-12-10",
+  "findings": 4,
+  "blocking": 4,
+  "corrections": 2,
+  "format_notes": 1,
+  "notes": "review of the change against main: 25 changed lines since cc01c42. Checked: the new section RG2.3.8 (stable lattices for full fixers) and its two Checks against Layer RG2.3, with computed instances (G_m in weights 0-2, GL2 Iwahori, PGL2 full fixer on sl2, the trivial representation of SL2, F_q((t))). Also checked: its citation of ReductiveGroups Layer 1, Tau Ceti's finite-subcomodule theorem at the pin, SchemeKTheoryOperations 6.3.1 (a cycle through AlgebraicModuliForArithmeticGeometry), the Kisin-Zhou 4.3.5 locator (read, arXiv v2 p. 40), the consumer ShimuraVarietiesPartII 5.4, and the RG2.3.8 id taken by #4172 and the heads on it. No seeded sample target falls in the change. Dependency check: 0 problems. Elaboration: 11 sorry warnings, no error; #check of all 18 declarations elaborates. Automatic checks: four signature points in untouched Suggested.lean lines, already changed by #3027 (N01). Four P2 findings: the building route claims an embedding for non-faithful representations; the G_m Check calls a line a point; the restriction to finite extensions of Q_p; the comodule finiteness step lacks a provider. Two small corrections and one format note.",
+  "text": "c563d380e8d62ec1",
+  "supplier_gaps": "add"
+ }
+}
