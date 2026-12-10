@@ -1,0 +1,17 @@
+{
+ "review": {
+  "status": "accepted",
+  "reviewer": "independent-review-PRREVIEW-QuasiregularMaps~13",
+  "head": "9824995c5e24cb930d185437649572f541e8030e",
+  "pr": 5316,
+  "folder": "QuasiregularMaps",
+  "date": "2026-12-10",
+  "findings": 0,
+  "blocking": 0,
+  "corrections": 3,
+  "format_notes": 0,
+  "notes": "review of the change against main: 74 changed lines since d0f41ab. Checked every SobolevMapsBetweenManifolds citation of the 16 changed Needs lines and the 6 rewritten contract paragraphs against that roadmap on main (identical at merge base, head and main): all sections found and stating what is used, with covering hypotheses; the 15 Lean names attributed to its Suggested.lean all declared. Seeded sample where it falls in changed text (2.4, 2.5, 2.6, 2.9): MartioRickmanVaisala1969 Definition 2.20 p. 14, Prywes2019 §1 p. 1 and HeikkilaPankka2025 (1.1) read; Rickman1993 uncertified. Automatic checks all passed; depcheck 28 roadmaps, 125 edges, 0 problems; elaboration gives 5 sorry warnings only. One correction in changed text (SobolevMapsBetweenManifolds §3.1 pointer dropped from five Needs lines); two about untouched text (the pinned Tau Ceti proves 4 of the 5 Suggested.lean theorems, three closing by one exact; README items realised by Tau Ceti carry no In Tau Ceti line).",
+  "text": "3dd07a459e7d8a69",
+  "supplier_gaps": "add"
+ }
+}
