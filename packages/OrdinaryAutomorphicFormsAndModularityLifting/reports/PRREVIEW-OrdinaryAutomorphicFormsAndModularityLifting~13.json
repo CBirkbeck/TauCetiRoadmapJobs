@@ -1,0 +1,31 @@
+{
+ "review": {
+  "status": "accepted",
+  "reviewer": "independent-review-PRREVIEW-OrdinaryAutomorphicFormsAndModularityLifting~13",
+  "head": "bc4bcb902c5fff287b5e13cd6d5b2897e8627240",
+  "pr": 5162,
+  "folder": "OrdinaryAutomorphicFormsAndModularityLifting",
+  "date": "2026-12-10",
+  "findings": 0,
+  "blocking": 0,
+  "corrections": 1,
+  "format_notes": 3,
+  "notes": "incremental re-review of 14 changed lines since e0866ca: the repairs of the previous C01 (pins 9a422c5/f98bd9c against the manifest, module path StrongMultiplicityOne.Basic at the pin), C02 (both Layer 2 guides) and C03 (correctedE2 q for prime q with the trivial character of modulus (q), recomputed at q = 2 against correctedE2 and constantTermAt_correctedE2 at the pin; the two Checks now with q prime) are correct and introduce nothing; previous C04 and N01-N03 stand in untouched text. Title and description read against the head and the diff against main: fourteen sections, README-only, the changed existing text, merge-order and citation claims all hold; no correction to them. Automatic checks all passed; depcheck 0 problems; Suggested.lean elaborates with four sorry warnings only. The seeded sample lies outside the changed passages.",
+  "text": "19092f6cf4d20f95",
+  "supplier_gaps": "add",
+  "carried": {
+   "from": "bc4bcb902c5fff287b5e13cd6d5b2897e8627240",
+   "head": "7860f4e8aec1fc4873051a59e4a7e78a0a4d1dfc",
+   "findings": 1,
+   "lines": 2,
+   "folders": [
+    "OrdinaryAutomorphicFormsAndModularityLifting"
+   ],
+   "corrections": true
+  },
+  "rewrote": {
+   "from": "b6344ed22e69cb09",
+   "to": "19092f6cf4d20f95"
+  }
+ }
+}
