@@ -1,0 +1,16 @@
+{
+ "review": {
+  "status": "accepted",
+  "reviewer": "independent-review-PRREVIEW-SchemeAndStackFoundations~134",
+  "head": "03c711f379a6ecbc9bee30ecd2feae3159c172e4",
+  "pr": 4787,
+  "folder": "SchemeAndStackFoundations",
+  "date": "2026-12-10",
+  "findings": 0,
+  "blocking": 0,
+  "corrections": 0,
+  "format_notes": 3,
+  "notes": "incremental re-review of 23 changed lines since 8206d6e: the previous report's C01, C02, C03 are repaired (N01, N02 carried as format notes, one new format note on a spelling in 1.18); the eight Tau Ceti declarations of the new In Tau Ceti line of 1.18 and the three cited in 1.27 were opened at the pin and match; WeightedBlowUps 4.8 read at this head; the pull request's description agrees with the head; the seeded sample falls outside the changed passages; automatic checks pass (outside-folder report on rerun set aside: WeightedBlowUps is the pull request's own folder); depcheck 0 problems, no UPWARD or CYCLE; Suggested.lean elaborates with exit 0 and 66 sorry warnings only.",
+  "text": "666859b70c9fd06e"
+ }
+}
