@@ -1,0 +1,16 @@
+{
+ "review": {
+  "status": "accepted",
+  "reviewer": "independent-review-PRREVIEW-ReductiveGroups~142",
+  "head": "595adc5c98738a8754d1d35c7702a4a8137ad05f",
+  "pr": 2450,
+  "folder": "ReductiveGroups",
+  "date": "2026-12-10",
+  "findings": 0,
+  "blocking": 0,
+  "corrections": 1,
+  "format_notes": 1,
+  "notes": "review of the change against main: 333 changed lines since 8d192db. Checked: the new section 3A.8 with its route and six Checks (values computed), 12 Milne locators at their printed pages, 26 library declarations at the pins, the reworded orbit-library passages, 3A.2's In Tau Ceti line and the removal of orbit_locallyClosed from Suggested.lean, the Kostant toral scheme-point comparison, the description against the head. Both small corrections of the previous review are repaired; its format note is carried. One small correction on untouched text (a consumer citation of a roadmap that does not exist). The seeded targets 1.1, 8.1, 8.2 lie outside the change. Automatic checks all passed; dependency check 0 problems; elaboration gives 12 sorry warnings only.",
+  "text": "04c4825b3d26ce1d"
+ }
+}
