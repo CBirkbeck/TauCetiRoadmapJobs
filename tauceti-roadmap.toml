@@ -87,6 +87,11 @@ pool = ["CBirkbeck", "kim-em", "roed-math", "WilliamCoram"]
 open_as_draft = true
 # Roadmaps already on main that open pull requests extend: suppliers for everyone, never consumers.
 main_extended = []
+# No supplier gaps ("add"): a roadmap that needs a statement another roadmap does not state adds it to
+# that roadmap in the same pull request, purely additively, and declares no gap. "contract" is the
+# earlier mode: a declared gap with a contract. (owner, 2026-12-08; on since 2026-12-10, worker build
+# 0.1.0+0869ca6c6f or later on every worker)
+supplier_gaps = "add"
 
 [gates]
 # Targeted build of one roadmap module, run in the port worktree. {module} expands to
