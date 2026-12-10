@@ -1,0 +1,17 @@
+{
+ "review": {
+  "status": "needs_changes",
+  "reviewer": "independent-review-PRREVIEW-NoncommutativeAndEquivariantIwasawa~15",
+  "head": "329dc8eaf05f912b868042114b35aa3ee79dfc26",
+  "pr": 5277,
+  "folder": "NoncommutativeAndEquivariantIwasawa",
+  "date": "2026-12-10",
+  "findings": 3,
+  "blocking": 3,
+  "corrections": 4,
+  "format_notes": 2,
+  "notes": "review of the change against main: 166 changed lines since 9c39f15. Checked the seven added sections (0.16-0.19, 1.15, F.7, F.8) and the seven added list lines: 12 locators read in Venjakob 2002, BHHMS23, Ardakov-Brown, Emerton-Paskunas, Ardakov-Wadsley, Fu and Dasgupta-Kakde-Ventullo (Dasgupta-Darmon-Pollack and Deligne-Ribet paywalled, not read); citations resolved in IntegralIwasawaTheory 6.3, HilbertModularForms 2.3, OrdinaryAutomorphicFormsAndModularityLifting 2.12(a), CompletedCohomologyPartII F.5 and the four consumers; Tau Ceti PBW and Hilbert-form declarations and Mathlib Ore/rank declarations opened at the pins. Findings: two owners for F.7 (HilbertModularForms 2.3) and for F.8 item 1 (OAFML 2.12(a)); 0.19 rests on a lemma whose hypotheses exclude its group. Seeded sample: the Venjakob locator of 0.5 verified; the other targets lie in untouched, unaffected text. Automatic checks: one deprecation warning in untouched Suggested.lean (format note); depcheck 31 roadmaps, 152 edges, 0 problems; elaboration: seven sorry warnings and the deprecation warning.",
+  "text": "0a2ac91127a45919",
+  "supplier_gaps": "add"
+ }
+}
