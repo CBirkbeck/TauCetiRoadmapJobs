@@ -1236,3 +1236,18 @@ licence_class = "open-repository"
 status = "certified"
 accessed = "2026-11-13"
 cited_for = ["1.5; 4.1–4.16; 6.12"]
+
+[[source]]
+id = "vdd-miller"
+authors = "Lou van den Dries, Chris Miller"
+title = "On the real exponential field with restricted analytic functions"
+year = 1994
+venue = "Israel Journal of Mathematics 85"
+doi = "10.1007/BF02758635"
+locator_scheme = "section"
+locator = "analytic cell decomposition of R_an,exp, as cited by van den Dries–Miller, Geometric categories and o-minimal structures, §4.2, p.12"
+url = "https://doi.org/10.1007/BF02758635"
+licence_class = "none"
+status = "uncertified"
+version_note = "paywalled; cited by its locator without the text"
+cited_for = ["Exact supplier contracts: From TauCetiRoadmap.ShimuraVarieties"]
