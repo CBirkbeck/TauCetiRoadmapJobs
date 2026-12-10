@@ -1,0 +1,17 @@
+{
+ "review": {
+  "status": "accepted",
+  "reviewer": "independent-review-PRREVIEW-ShimuraCompactifications~8",
+  "head": "d46e653e002dbd50440c266f849acb930f3f90ac",
+  "pr": 5133,
+  "folder": "ShimuraCompactifications",
+  "date": "2026-12-10",
+  "findings": 0,
+  "blocking": 0,
+  "corrections": 2,
+  "format_notes": 1,
+  "notes": "review of the change against main: 431 changed lines since 46f53a0. Checked the four new sections 0.22, 0.23, 8.58, 8.59 with computed instances (degenerate monoids, Checks, twist and cocycle laws, Q(sqrt5) cone, cone (1,0),(1,2)); every cited Tau Ceti and Mathlib declaration opened at the pins (about 45); cross-roadmap citations AnalyticToricGeometry Layer 0 and SchemeAndStackFoundations 2.5-2.6 resolved; 8.59's coefficient relation and 8.10 read against Dimitrov pp. 546-547; record kept (9 layers, no item removed, 3 old lines extended only); new ids free. The seeded sample lies in untouched, unaffected sections apart from 8.10 and 8.40. Automatic checks all passed; depcheck 34 roadmaps, 170 edges, 0 problems; Suggested.lean (unchanged) elaborates with sorry the only warning. C01: cite ScatteringDiagrams 0.3/4.1 completions in 0.22 limit and the 0.23 regular case. C02 (untouched text): 0.19, 8.1-8.3, 8.5, 8.7, 8.8 are proved in Tau Ceti; add In Tau Ceti lines and drop the 8.5 restatement. N01: the Dependencies paragraphs of Layers 0 and 8 do not list the new library inputs.",
+  "text": "3833ba6ebf74260f",
+  "supplier_gaps": "add"
+ }
+}
