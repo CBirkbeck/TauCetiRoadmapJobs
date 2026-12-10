@@ -1,0 +1,17 @@
+{
+ "review": {
+  "status": "needs_changes",
+  "reviewer": "independent-review-PRREVIEW-HodgeTateAndCanonicalSubgroups~8",
+  "head": "15d8cfdfc4002a4fa4d91f02e9b85b62dcea84c2",
+  "pr": 5144,
+  "folder": "HodgeTateAndCanonicalSubgroups",
+  "date": "2026-12-10",
+  "findings": 1,
+  "blocking": 1,
+  "corrections": 2,
+  "format_notes": 0,
+  "notes": "review of the change against main: 61 changed lines since 280fad0. The folder's text is unchanged since the previous review, but the supplier section HilbertModularVarietiesAndShimuraCurves H2.10 in the same pull request now covers every prime not dividing the level; 5.14 and 5.15 were reread against it and against Deligne-Ribet section 4 (pp. 254-258). One P2 finding: 5.15 excludes primes dividing disc(F) on the ground that H2.10 is stated only at primes not dividing N*disc(F), which the head contradicts, while DR80 (4.5) and H2.10 cover those primes. Two small corrections carried over (description says 5.14 cites H2.10; F=Q Check of 5.15 lacks the citation of AlgebraicModularFormsAndSerreWeights 3.5). 12 cross-roadmap citations and 4 library declarations resolved; no seeded-sample target lies in the changed text; automatic checks all pass; depcheck 0 problems; Suggested.lean elaborates with sorry as the only warning.",
+  "text": "144c746a99804320",
+  "supplier_gaps": "add"
+ }
+}
