@@ -1,0 +1,17 @@
+{
+ "review": {
+  "status": "accepted",
+  "reviewer": "independent-review-PRREVIEW-AnalyticToricGeometryPartII~9",
+  "head": "08eb5005e909b4868d06cddb4a68038a7fa3d034",
+  "pr": 4246,
+  "folder": "AnalyticToricGeometryPartII",
+  "date": "2026-12-10",
+  "findings": 0,
+  "blocking": 0,
+  "corrections": 3,
+  "format_notes": 3,
+  "notes": "review of the change against main: 6 changed lines since 52ce718. Checked: the three changed passages (route and Needs line of 0.1, the ShimuraCompactifications contract) against the new ShimuraCompactifications 0.22, which exists at the head and states what 0.1 uses (5 supplier citations resolved, table in the report); adversarial rows with computed instances for 0.1, 0.22, the contract sentence, the SCH12 Definition/Proposition 8.4 locator (read at p. 304) and the description; record against the merge base (7 layers kept); pinned Tau Ceti opened for toric normality (no duplicate); elaboration of Suggested.lean (sorry the only warning); dependency check 0 problems; all automatic checks pass. No seeded-sample target lies in the changed passages. Small corrections: Layer 0 Dependencies omits 0.22; two open pull requests add different sections under ShimuraCompactifications 0.22; six inherited supplier gaps (untouched text). Format notes: scope sentence wording; worker-only line locators and two books missing from References (both untouched text).",
+  "text": "82f68d78c582b74f",
+  "supplier_gaps": "add"
+ }
+}
