@@ -1,0 +1,17 @@
+{
+ "review": {
+  "status": "accepted",
+  "reviewer": "independent-review-PRREVIEW-MixedHodgeModulesAndIrregularHodgeTheory~7",
+  "head": "bcc3230433d54b29372162668e21070d61734f16",
+  "pr": 5304,
+  "folder": "MixedHodgeModulesAndIrregularHodgeTheory",
+  "date": "2026-12-10",
+  "findings": 0,
+  "blocking": 0,
+  "corrections": 2,
+  "format_notes": 2,
+  "notes": "review of the change against main: 10 changed lines since 88b1f7a. Checked: the replacement of gap:toric-normal-fan by AnalyticToricGeometryPartII §0.8 in 10.4, 10.7, the Layer 10 Dependencies and the supplier contracts; §0.8 (a), (c), (d) read at this head against the use, with §§0.1-0.3 and WeilConjectures §6.3, and recomputed on [0,1], [-1,1], the n = 0 case and the triangle of x + y + 1/(xy), plus the sign of the contract; Yu §4 locators on the changed lines (pp. 25, 26, 31) read in the source; seeded sample outside the change. Automatic checks rerun: all 0 except the check on changes outside the roadmap folder (24, all in the pull request's own folders, set aside); depcheck 0 problems; Suggested.lean unchanged, elaborates with one sorry warning. Overlap: ConeComplexesAndSubdivisions (open) also plans normal fans; owner AnalyticToricGeometryPartII on main. Corrections: untouched Layer 1 cites the closed StratifiedSpacesAndTameTopology (C01); five inherited gaps (C02).",
+  "text": "7860b0943b30d6ee",
+  "supplier_gaps": "add"
+ }
+}
