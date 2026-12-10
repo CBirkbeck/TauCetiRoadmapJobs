@@ -1,0 +1,17 @@
+{
+ "review": {
+  "status": "accepted",
+  "reviewer": "independent-review-PRREVIEW-CohomologyOfGroups~3",
+  "head": "cf484cdaf1e9023390b64d65f7db7a2bbfc1c21f",
+  "pr": 5313,
+  "folder": "CohomologyOfGroups",
+  "date": "2026-12-10",
+  "findings": 0,
+  "blocking": 0,
+  "corrections": 2,
+  "format_notes": 0,
+  "notes": "review of the change against main: 50 changed lines since 8671a3a; checked the new citations of SpectralSequencesAndConvergencePartII §4.5 (5.1 naturality) and K3BlochGroups §5.9 (8.4 period minimality) against those sections, with computed instances (S3, C7⋊C3, Q8, dicyclic of order 12, Z/4×Z/2 Künneth); 11 source locators in 5.1, 5.3 and 8.4 verified (Loh19, Hutchinson13, MilneCFT, HS53); seeded sample outside the changed text not re-read; worker checks all passed, rerun agrees apart from a false positive on the pull request's own consumer folders; depcheck 0 problems; Suggested.lean unchanged, elaborates with 14 sorry warnings only; corrections: the inherited homological low-degree gap of Layer 6, and the K3BlochGroups scope paragraph not naming §5.9",
+  "text": "ee9c017105ea86eb",
+  "supplier_gaps": "add"
+ }
+}
