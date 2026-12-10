@@ -1,0 +1,17 @@
+{
+ "review": {
+  "status": "needs_changes",
+  "reviewer": "independent-review-PRREVIEW-MappingClassGroupsAndCanonicalRepresentations~8",
+  "head": "858b07dede9cb68e637e294c90aff6e13da29d8c",
+  "pr": 4811,
+  "folder": "MappingClassGroupsAndCanonicalRepresentations",
+  "date": "2026-12-10",
+  "findings": 2,
+  "blocking": 2,
+  "corrections": 2,
+  "format_notes": 2,
+  "notes": "review of the change against main: 223 changed lines since 5255483. Checked: the new section 5.12 (statement, route, four Checks, its ShimuraData citations), the IG.1.5 citation of 5.10, 19 rewritten source locators against the texts (sampled targets 0.1, 5.3, 5.8, 9.6 fall in changed text), the Mathlib and Tau Ceti names of 0.2 and 9.6 at the pins, the previous review's remarks (four repaired, one format note open). Findings: the Legendre Check of 5.12 misidentifies the monodromy group as Gamma(2) (it has index two in it); 5.12 uses closedness of Hodge loci without citing ShimuraData 3.19. Automatic checks all passed; dependency check 0 problems; Suggested.lean elaborates with sorry warnings only. Two supplier gaps inherited from main remain (one non-blocking remark). The pull request's head has moved since 858b07d.",
+  "text": "d2d3855ed99c1e49",
+  "supplier_gaps": "add"
+ }
+}
