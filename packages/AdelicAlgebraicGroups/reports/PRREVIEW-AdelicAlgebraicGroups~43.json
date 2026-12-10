@@ -1,0 +1,28 @@
+{
+ "review": {
+  "status": "accepted",
+  "reviewer": "independent-review-PRREVIEW-AdelicAlgebraicGroups~43",
+  "head": "5556c3e1c525717a8d2911225736116727993748",
+  "pr": 5162,
+  "folder": "AdelicAlgebraicGroups",
+  "date": "2026-12-10",
+  "findings": 0,
+  "blocking": 0,
+  "corrections": 2,
+  "format_notes": 3,
+  "notes": "review of the change against main: 512 changed lines since d53a00b. Checked: the eight new targets of sections 1.6 and 5.4 recomputed with their Checks (adversarial table with values); the seeded sample where it falls in the change (1.6, 5.4); the one new source locator (Dasgupta-Kakde 7.2.1, p. 44) read in the arXiv text; 72 library names found at the pin and the key statements read; supplier citations of GlobalNumberFields Layers 1, 2, 4, 7, ReductiveGroups Layer 6 and ReductiveGroupsPartII RG2.3.1 resolved on main; dependency check 0 problems; Suggested.lean elaborates with 19 sorry warnings only; no change outside the pull request's three folders; one automatic form hit set aside as a false positive. The previous review's remark on the description is repaired; its other remarks stand as two small corrections and three format notes. The pull request's live head had moved past 5556c3e when the description was read.",
+  "text": "cfe4e5d03a89eaa7",
+  "supplier_gaps": "add",
+  "carried": {
+   "from": "5556c3e1c525717a8d2911225736116727993748",
+   "head": "e7bb77f00242115cc930e4621e2c01ae05e116f7",
+   "findings": 2,
+   "lines": 10,
+   "folders": [
+    "AdelicAlgebraicGroups"
+   ],
+   "corrections": true,
+   "onto": "e0866ca35d48518b08bbce1536d0a859116c76ac"
+  }
+ }
+}
