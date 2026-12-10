@@ -1,0 +1,16 @@
+{
+ "review": {
+  "status": "accepted",
+  "reviewer": "independent-review-PRREVIEW-PadicDifferentialEquationsAndRigidCohomology~20",
+  "head": "c6b0513bc898d50cbc1a28371bdfaa0b39ca20e5",
+  "pr": 4880,
+  "folder": "PadicDifferentialEquationsAndRigidCohomology",
+  "date": "2026-12-10",
+  "findings": 0,
+  "blocking": 0,
+  "corrections": 3,
+  "format_notes": 0,
+  "notes": "incremental re-review of 17 changed lines since 8ee6911. Checked: the previous finding R01 (mutual supply with NoncommutativeAndEquivariantIwasawa) is repaired, read in the Needs lines of its F.6.1-F.6.3 at this head and of RD.2.7, RD.2.31-RD.2.33 here; the six changed passages against the supplier's F.6.2 as it now stands; one computed instance of RD.2.33 over a perfect non-finite residue field; Kedlaya-LMT Theorems 1.1, 6.12, 6.13 for the perfect/imperfect split (the seeded sample falls in no changed passage); files changed outside the folder; the pull request's description. Automatic checks all passed; dependency check 0 problems, no UPWARD or CYCLE; Suggested.lean elaborates with 14 sorry warnings and nothing else. Three small corrections (restriction clauses still naming finite extensions of Q_p, eight former section titles, description), none blocking.",
+  "text": "e1c7bda27f848f13"
+ }
+}
