@@ -1,0 +1,30 @@
+{
+ "review": {
+  "status": "accepted",
+  "reviewer": "independent-review-PRREVIEW-FaltingsFinitenessAndIsogenyTheoremsPartII~9",
+  "head": "340fcd3d780057648e33c6c8acd76f7d6259dca2",
+  "pr": 4811,
+  "folder": "FaltingsFinitenessAndIsogenyTheoremsPartII",
+  "date": "2026-12-10",
+  "findings": 0,
+  "blocking": 0,
+  "corrections": 1,
+  "format_notes": 1,
+  "notes": "incremental re-review of 39 changed lines since a1addea: the change is a merge of main bringing only the generated PROGRESS.md and STATUS.md; README.md and Suggested.lean are unchanged. Checked: citations of the three suppliers the merge rewrote (SemisimpleAlgebras Layers 2-3 and 6, ClassFieldTheory Layer 10, ArithmeticGaloisRepresentations 5.8, 6.4a, 7.6) re-resolved at this head; dependency check 0 problems; Suggested.lean elaborates with two sorry warnings only; worker's automatic checks all passed; pull-request text still matches; adversarial rows computed for the class-index bound the status text cites. The seeded sample lies in untouched text and was not re-read. One small correction (four supplier gaps inherited from main) and one repeated format note (line-number locators), neither blocking.",
+  "text": "b2a3d9f0bc2059b7",
+  "supplier_gaps": "add",
+  "carried": {
+   "from": "340fcd3d780057648e33c6c8acd76f7d6259dca2",
+   "head": "52bf6f841d33d0d1d4548cd2588de41c875c837c",
+   "findings": 1,
+   "lines": 58,
+   "folders": [
+    "ArakelovGeometryAndAbelianHeights",
+    "FaltingsFinitenessAndIsogenyTheoremsPartII"
+   ],
+   "corrections": true,
+   "outside": true,
+   "onto": "978126cf46a70c0b7df778233b5f9f3ab5a92fed"
+  }
+ }
+}
