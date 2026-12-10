@@ -1,0 +1,16 @@
+{
+ "review": {
+  "status": "accepted",
+  "reviewer": "independent-review-PRREVIEW-WeightedBlowUps~5",
+  "head": "03c711f379a6ecbc9bee30ecd2feae3159c172e4",
+  "pr": 4787,
+  "folder": "WeightedBlowUps",
+  "date": "2026-12-10",
+  "findings": 0,
+  "blocking": 0,
+  "corrections": 0,
+  "format_notes": 3,
+  "notes": "incremental re-review of 23 changed lines since 2a966d0: the previous C01 (docstring reasons for the non-statable stack-level headlines) is repaired and the two Tau Ceti declarations now cited (CategoryTheory.Over.actionQuotient, CategoryTheory.Pseudofunctor.StrongTrans.IsRelativeGerbe) were opened at the pin and match the README's description; absence of algebraic stacks, coarse moduli spaces, relative inertia and the Deligne-Mumford property at the pin confirmed by search; the 3 changed lines of SchemeAndStackFoundations (In Tau Ceti line of 1.18) read and its eight names found at the pin; title and description checked against the head and the change against the base (two folders, insertions only; consumers sentence; sections 1.26/1.27 at the head of QuasicoherentSheavesOnPrestacks) and found accurate; no source locator changed, so none was re-checked; dependency check 0 problems, no UPWARD or CYCLE; Suggested.lean elaborates with five sorry warnings only; automatic checks all pass; three format notes carried from earlier rounds (N01-N03).",
+  "text": "666859b70c9fd06e"
+ }
+}
