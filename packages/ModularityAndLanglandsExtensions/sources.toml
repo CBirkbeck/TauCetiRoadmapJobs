@@ -306,3 +306,21 @@ status = "certified"
 accessed = "2026-12-09"
 version_note = "author copy of Annals of Mathematics Studies 215 (2023); pages as printed in the author copy"
 cited_for = ["2.53"]
+
+[[source]]
+id = "moeglin-renard-2018"
+authors = "Colette Mœglin, David Renard"
+title = "Sur les paquets d'Arthur de Sp(2n,R) contenant des modules unitaires de plus haut poids, scalaires"
+year = 2018
+arxiv = "1802.04611v4"
+locator_scheme = "theorem"
+locator = "§4.2, (4.1)-(4.2); Theorems 7.1-7.2; Lemma 17.1; Theorem 17.5; Proposition 17.6; Proposition 18.1; Corollary 18.2; Proposition 18.3; Remarque 18.4"
+url = "https://arxiv.org/abs/1802.04611"
+fetched_from = "https://arxiv.org/pdf/1802.04611"
+fetched_at = "2026-12-10T12:05:39Z"
+sha256 = "6fadbad5b976e5b55264cfb8ebacb485bd7e3aa6187bf5e1cc9cc450884a9b61"
+licence_class = "open-repository"
+status = "certified"
+accessed = "2026-12-10"
+version_note = "arXiv v4 (30 January 2019), the version fetched and the one the README links"
+cited_for = ["3.22", "3.34"]
