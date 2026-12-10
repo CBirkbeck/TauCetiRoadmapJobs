@@ -1,0 +1,17 @@
+{
+ "review": {
+  "status": "accepted",
+  "reviewer": "independent-review-PRREVIEW-AnabelianGeometryAndNonabelianChabauty~31",
+  "head": "fac02367a9241e4f5edfe8e0cc9fb732b4682889",
+  "pr": 4811,
+  "folder": "AnabelianGeometryAndNonabelianChabauty",
+  "date": "2026-12-10",
+  "findings": 0,
+  "blocking": 0,
+  "corrections": 0,
+  "format_notes": 4,
+  "notes": "incremental re-review of 0 changed lines since 30ce5e6; this round checked the pull request's title and description against the head: the 19-row table of new units (row §2.14), the sentences on placement, numbering and added list lines, the Lean sentence and the new-dependency bullet (CohomologyOfGroupSchemesAndCurrentAlgebras §§1.3, 3.3, resolved on main) all hold for this folder. No seeded-sample locator falls in a changed passage. Adversarial rows computed for §2.14(b) (genus-2 curve, G_m x G_m, P^1). Automatic checks all passed; dependency check 0 problems; Suggested.lean elaborates with sorry as the only warning; all changes outside the folder lie in the pull request's own roadmap folders. Four format notes carried from the previous review.",
+  "text": "b2a3d9f0bc2059b7",
+  "supplier_gaps": "add"
+ }
+}
