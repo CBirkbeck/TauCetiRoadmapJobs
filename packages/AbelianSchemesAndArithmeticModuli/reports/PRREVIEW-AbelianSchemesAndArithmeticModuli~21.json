@@ -1,0 +1,28 @@
+{
+ "review": {
+  "status": "accepted",
+  "reviewer": "independent-review-PRREVIEW-AbelianSchemesAndArithmeticModuli~21",
+  "head": "d46e653e002dbd50440c266f849acb930f3f90ac",
+  "pr": 5133,
+  "folder": "AbelianSchemesAndArithmeticModuli",
+  "date": "2026-12-10",
+  "findings": 0,
+  "blocking": 0,
+  "corrections": 4,
+  "format_notes": 2,
+  "notes": "review of the change against main: 274 changed lines since 46f53a0. Checked the added sections A1.9 and A6.39 and the added scope, dependency and supplier-contract lines: 30 Tau Ceti declarations opened at pin f98bd9c, 15 internal sections and AlgebraicVectorBundles 3.2 resolved, adversarial table with computed values for every added statement. The seeded sample lies in untouched text and the change adds no source locator. Automatic checks: dependency check 0 problems; Suggested.lean elaborates with sorry warnings only; the six flagged backticked names are Tau Ceti declarations (false positive, see N01). Head unchanged since the previous review, which had no finding; its small corrections stand, plus one on untouched text (A1.7 names a declaration absent at the pin).",
+  "text": "3833ba6ebf74260f",
+  "supplier_gaps": "add",
+  "carried": {
+   "from": "d46e653e002dbd50440c266f849acb930f3f90ac",
+   "head": "0aa34a7d68ec2e3155824ec4b37aad4f306cdb7d",
+   "findings": 2,
+   "lines": 18,
+   "folders": [
+    "AbelianSchemesAndArithmeticModuli"
+   ],
+   "corrections": true,
+   "onto": "9b1c0719e6fe0bc6f35d050b27b96f8610529111"
+  }
+ }
+}
