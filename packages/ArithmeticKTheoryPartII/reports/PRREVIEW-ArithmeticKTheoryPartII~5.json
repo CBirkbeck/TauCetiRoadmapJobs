@@ -1,0 +1,28 @@
+{
+ "review": {
+  "status": "accepted",
+  "reviewer": "independent-review-PRREVIEW-ArithmeticKTheoryPartII~5",
+  "head": "329dc8eaf05f912b868042114b35aa3ee79dfc26",
+  "pr": 5277,
+  "folder": "ArithmeticKTheoryPartII",
+  "date": "2026-12-10",
+  "findings": 0,
+  "blocking": 0,
+  "corrections": 3,
+  "format_notes": 1,
+  "notes": "review of the change against main: 16 changed lines since 9c39f15. Checked: the citations of the new IntegralIwasawaTheory §12.7 that replace the Bernoulli supplier gap in §§3.5 and 8.6, the Layer 3 and Layer 8 Dependencies and the supplier contracts; §12.7's statement against both uses with values recomputed (p=3, 5, 691; n=p-1 and n=10 at p=5); FGV §1.1.1, Theorem 8.1 and Theorem 6.6 at their locators; Mathlib and Tau Ceti declarations at the pin; 13 cross-roadmap citations resolved. No seeded sample target lies in changed or affected text. Automatic checks all passed, none set aside; dependency check 0 problems; Suggested.lean elaborates with four sorry warnings only. Small corrections: scope paragraph does not name §12.7; untouched text: §5.1 Artin formula inverted (from FGV (6.3)); untouched text: eleven supplier gaps inherited from main. One format note (extraction line locator).",
+  "text": "0a2ac91127a45919",
+  "supplier_gaps": "add",
+  "carried": {
+   "from": "329dc8eaf05f912b868042114b35aa3ee79dfc26",
+   "head": "48207fa42b0ab10dc3bc0be8787027d30d41fdd6",
+   "findings": 1,
+   "lines": 2,
+   "folders": [
+    "ArithmeticKTheoryPartII"
+   ],
+   "corrections": true,
+   "onto": "7dd32de053786699b33fb23f8b51c17867f133ab"
+  }
+ }
+}
