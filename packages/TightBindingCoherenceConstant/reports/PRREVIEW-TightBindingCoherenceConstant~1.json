@@ -1,0 +1,17 @@
+{
+ "review": {
+  "status": "needs_changes",
+  "reviewer": "independent-review-PRREVIEW-TightBindingCoherenceConstant~1",
+  "head": "0e303af434fbb811addb2b3b17cce2392a7b2261",
+  "pr": 5259,
+  "folder": "TightBindingCoherenceConstant",
+  "date": "2026-12-10",
+  "findings": 1,
+  "blocking": 1,
+  "corrections": 3,
+  "format_notes": 2,
+  "notes": "Full review. All seven sampled sections recomputed (values at d = 0..5, monotonicity and the two-sided bound numerically to d = 200000, the limit, the path gap at N = 0..5); 10 physlib declarations read at their files; 8 Mathlib and 3 Tau Ceti declarations opened at the pins; Suggested.lean elaborates with sorry as the only warning; one-tactic probe run; dependency check 0 problems; overlaps read against TightBindingAlphaModel, OpenTightBindingChain, StaggeredMassBipartiteLattices. Brouwer-Haemers 1.4.4 not readable (paywalled). One automatic check set aside as a false positive (a physlib lemma name read as the roadmap's own).",
+  "text": "4f2d0abc24b252df",
+  "supplier_gaps": "add"
+ }
+}
