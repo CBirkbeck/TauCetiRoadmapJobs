@@ -1,0 +1,17 @@
+{
+ "review": {
+  "status": "accepted",
+  "reviewer": "independent-review-PRREVIEW-FunctionSpacesOnDomainsAndBoundaries~3",
+  "head": "5a6667a7fa8f2e83037943a517b98287a34e4afb",
+  "pr": 4808,
+  "folder": "FunctionSpacesOnDomainsAndBoundaries",
+  "date": "2026-12-10",
+  "findings": 0,
+  "blocking": 0,
+  "corrections": 3,
+  "format_notes": 0,
+  "notes": "incremental re-review of 90 changed lines since 29f3e74. Checked: the removed local Gagliardo energy against TauCeti.slobodeckijEnergy at the pin f98bd9c (same body and binders); the renamed Rellich theorem, the moved IteratedGradient file and every file path of the Mathlib and Tau Ceti contracts at the new pins; the ten new #check lines; the four supplier citations of the changed passages on main; the pull request's text against the head. Suggested.lean elaborates with 34 sorry warnings only; the automatic checks all passed; the dependency check reports 0 problems. A scratch statement showed the real-method identity for 0 < s < 1 is statable at the pin, so the docstring's reason for leaving Layer 7 out is inexact (small correction). The seeded sample carried no source locator in the changed passages; the previous small correction on chapter-only citations is carried over. Books and paywalled articles remain unread.",
+  "text": "cf6b258487ad5a60",
+  "supplier_gaps": "add"
+ }
+}
