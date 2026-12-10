@@ -1,0 +1,17 @@
+{
+ "review": {
+  "status": "accepted",
+  "reviewer": "independent-review-PRREVIEW-IntegralIwasawaTheoryPartII~5",
+  "head": "329dc8eaf05f912b868042114b35aa3ee79dfc26",
+  "pr": 5277,
+  "folder": "IntegralIwasawaTheoryPartII",
+  "date": "2026-12-10",
+  "findings": 0,
+  "blocking": 0,
+  "corrections": 2,
+  "format_notes": 1,
+  "notes": "review of the change against main: 20 changed lines since 9c39f15. Checked the replacement of gap:reversed-ordinary-eisenstein-family and gap:weight-one-hilbert-forms-and-products by NoncommutativeAndEquivariantIwasawa §F.7 and §F.8 against every use (2.2, 2.2b, 2.3, 2.5, 2.5a, Layer 2 Dependencies, Scope, supplier contracts). Computed coefficients, eigenvalues, constants and weight-one specialization of E(chi,1), the product weights, levels and characters, the constant cancellation of 2.5, and a degenerate trivial-branch case (Q(sqrt6), p = 3). Seeded sample checked where it falls in changed or affected text (2.2b, 2.3, 2.5): 18 DKV16, DDP11 and V15 locators exact. The previous review's correction (section 2.12(b) pointers) is repaired. Automatic checks all passed; depcheck 0 problems; Suggested.lean elaborates with only the sorry warning. Two small corrections: the dyadic contract still places E(chi,1) in F.5; six inherited gaps. One format note.",
+  "text": "a90595935a635f1a",
+  "supplier_gaps": "add"
+ }
+}
