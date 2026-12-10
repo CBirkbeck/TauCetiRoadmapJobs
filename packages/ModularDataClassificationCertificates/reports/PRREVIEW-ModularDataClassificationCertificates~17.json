@@ -1,0 +1,17 @@
+{
+ "review": {
+  "status": "needs_changes",
+  "reviewer": "independent-review-PRREVIEW-ModularDataClassificationCertificates~17",
+  "head": "b6ffc0a8cae543fa12af0d2f4ff3f78c64ef4f0d",
+  "pr": 4815,
+  "folder": "ModularDataClassificationCertificates",
+  "date": "2026-12-10",
+  "findings": 2,
+  "blocking": 2,
+  "corrections": 2,
+  "format_notes": 2,
+  "notes": "Full review. All seven remarks of the previous review are repaired. Recomputed: the constant, 5376 divisors and all twelve budget rows of 3.3.1; the eigenvector identity and r^r count of 3.3.3; the codegree, S-unit and triangle-bound steps of 3.3.5; the eight rank-two members; the Z/3 Check; the lift relations. Sources read: Evertse Theorem 1, Bruillard-Ng-Rowell-Wang 3.2/3.19/4.1/4.3/4.6, ABPP2023 sections 4-5, Ng-Wang-Wilson v1; Ng-Rowell-Wen v2 could not be reread this round (text not available in time) and is listed under Not verifiable. Suggested.lean elaborates with seven sorry warnings only; two scratch statements (fusion bound for a fixed field and primes, fibre count) elaborate. Dependency check: 0 problems. Automatic checks: one TeX hit, real, a format note. Findings: SubspaceTheorem 8.2 on main owns the S-unit equation that 3.3.5 leaves unowned; two statable headline results of 3.3 are absent from Suggested.lean.",
+  "text": "1aa0032d1b26de9f",
+  "supplier_gaps": "add"
+ }
+}
