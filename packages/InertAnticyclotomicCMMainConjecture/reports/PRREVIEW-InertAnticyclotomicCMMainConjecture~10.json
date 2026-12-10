@@ -1,0 +1,29 @@
+{
+ "review": {
+  "status": "accepted",
+  "reviewer": "independent-review-PRREVIEW-InertAnticyclotomicCMMainConjecture~10",
+  "head": "7dd32de053786699b33fb23f8b51c17867f133ab",
+  "pr": 5277,
+  "folder": "InertAnticyclotomicCMMainConjecture",
+  "date": "2026-12-10",
+  "findings": 0,
+  "blocking": 0,
+  "corrections": 1,
+  "format_notes": 2,
+  "notes": "review of the change against main: 14 changed lines since 9c39f15. Checked: the 7 changed sentences (the Leopoldt gap of §4.3 replaced by a citation of IntegralIwasawaTheory §4.6, added by this pull request); that §4.6 exists, is on no other head, and states what §4.3 uses; 17 cross-roadmap citations resolved at the head; 10 source locators of the sampled and changed §4.3 read in BIL86, AHI06 and AHII05 (BRU67 waived, not read); adversarial table with computed values (12 rows); dependency check 0 problems; Suggested.lean elaborates with no message and declares nothing; automatic checks all passed. One small correction (three supplier gaps inherited from main still declared), two format notes on untouched text, one question on the description.",
+  "text": "d26b425c135e1311",
+  "supplier_gaps": "add",
+  "carried": {
+   "from": "7dd32de053786699b33fb23f8b51c17867f133ab",
+   "head": "dbe097a24c5c3c52bc012e687f83af4862f3203a",
+   "findings": 1,
+   "lines": 32,
+   "folders": [
+    "InertAnticyclotomicCMMainConjecture"
+   ],
+   "corrections": true,
+   "outside": true,
+   "onto": "6551da9af589eb08846a1d22b0203d97a2b01946"
+  }
+ }
+}
