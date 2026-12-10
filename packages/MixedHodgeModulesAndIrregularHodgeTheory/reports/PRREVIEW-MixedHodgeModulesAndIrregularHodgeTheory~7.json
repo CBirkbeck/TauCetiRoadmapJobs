@@ -1,0 +1,17 @@
+{
+ "review": {
+  "status": "accepted",
+  "reviewer": "independent-review-PRREVIEW-MixedHodgeModulesAndIrregularHodgeTheory~7",
+  "head": "bcc3230433d54b29372162668e21070d61734f16",
+  "pr": 5304,
+  "folder": "MixedHodgeModulesAndIrregularHodgeTheory",
+  "date": "2026-12-10",
+  "findings": 0,
+  "blocking": 0,
+  "corrections": 3,
+  "format_notes": 1,
+  "notes": "review of the change against main: 10 changed lines since 88b1f7a. The normal-fan gap in 10.4, 10.7, the Layer 10 dependencies and the supplier contracts becomes a citation of AnalyticToricGeometryPartII section 0.8 (added by this pull request): checked that 0.8 states the normal fan, the regular complete refinement and W(floor(tD)) = t Delta cap M, and recomputed the sign and rounding conventions on [0,1], the triangle (1,0),(0,1),(-1,-1) and n = 0. Read the 7 Yu and FSY locators in the changed lines against the sources; no seeded target falls in the change. Citation table of 7 supplier citations, all found and sufficient. Automatic checks all passed (5 inherited gaps, correction C02); depcheck 30 roadmaps, 152 edges, 0 problems; lake env lean: one sorry warning, no error; Suggested.lean unchanged. Corrections: Scope bullet should name 0.8 (C01); inherited gaps (C02); untouched text cites the nonexistent StratifiedSpacesAndTameTopology (C03). Format note: extraction line numbers in untouched locators (N01).",
+  "text": "7860b0943b30d6ee",
+  "supplier_gaps": "add"
+ }
+}
