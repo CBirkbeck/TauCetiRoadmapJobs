@@ -1,0 +1,29 @@
+{
+ "review": {
+  "status": "accepted",
+  "reviewer": "independent-review-PRREVIEW-LogicAndDefinabilityInNumberTheory~14",
+  "head": "e2faae5b64b7cffd0ca7ba237c7691295f27a1b5",
+  "pr": 4811,
+  "folder": "LogicAndDefinabilityInNumberTheory",
+  "date": "2026-12-10",
+  "findings": 0,
+  "blocking": 0,
+  "corrections": 2,
+  "format_notes": 2,
+  "notes": "incremental re-review of 44 changed lines since efa4dca: the closures of three supplier gaps of Layer 6 (ShimuraVarieties 3.17 and 3.20, AbelianSchemesAndArithmeticModuliPartII B2.25), which the merge of main brought in; each cited section opened and compared with sections 6.3, 6.8, 6.10, 6.13-6.16 and the supplier contracts; five source locators read (Pila 2009 Def. 3.2, Prop. 3.4, Thm 3.5; Peterzil-Starchenko Thm 4.4; van den Dries-Miller 4.2); no seeded-sample target lies in the changed passages; the previous report had no finding, its small correction on the title is repaired; automatic checks all passed, dependency check 0 problems, Suggested.lean elaborates with eleven sorry warnings only; pull request text checked against the head; one gap inherited from main remains declared (small correction, not blocking).",
+  "text": "758c5ca9329d7cc0",
+  "supplier_gaps": "add",
+  "carried": {
+   "from": "e2faae5b64b7cffd0ca7ba237c7691295f27a1b5",
+   "head": "07b791ca15a028c671340a7bbf32d07396dd60e5",
+   "findings": 2,
+   "lines": 10,
+   "folders": [
+    "LogicAndDefinabilityInNumberTheory"
+   ],
+   "corrections": true,
+   "outside": true,
+   "onto": "cf792ad491054a5bde981cda6819d8ab2d402406"
+  }
+ }
+}
