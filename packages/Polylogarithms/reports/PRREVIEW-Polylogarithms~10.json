@@ -1,0 +1,17 @@
+{
+ "review": {
+  "status": "accepted",
+  "reviewer": "independent-review-PRREVIEW-Polylogarithms~10",
+  "head": "329dc8eaf05f912b868042114b35aa3ee79dfc26",
+  "pr": 5277,
+  "folder": "Polylogarithms",
+  "date": "2026-12-10",
+  "findings": 0,
+  "blocking": 0,
+  "corrections": 2,
+  "format_notes": 2,
+  "notes": "review of the change against main: 27 changed lines since 9c39f15. Checked the new §3.9 (decorated flags, exactness over an infinite field, comparison and naturality) against GR §7.1 (131)-(132) p. 63, against the contract decorated-flag-lengths of ZagierConjecturePolylogarithms (on main and at its open head), and against the five Mathlib declarations it names at the pin. Recomputed all four Checks, including the F2 counterexample (ranks 1,3,6,6, H3 = Q^2). Also checked the downstream-consumer paragraph and the rewritten scope sentence. The seeded sample falls in changed text only at 3.9. Automatic checks all passed; depcheck reports 0 problems; Suggested.lean (unchanged) elaborates with only sorry warnings. No findings; two small corrections (miscount in the description; §3.9 not tied to the resolution that §§3.4 and 3.7 use) and two format notes.",
+  "text": "0a2ac91127a45919",
+  "supplier_gaps": "add"
+ }
+}
