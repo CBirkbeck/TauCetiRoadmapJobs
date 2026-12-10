@@ -1,0 +1,28 @@
+{
+ "review": {
+  "status": "accepted",
+  "reviewer": "independent-review-PRREVIEW-DiamondsAndVStacksPartII~5",
+  "head": "840ca8d7d94f0f9432f2d6d19676397b869ad593",
+  "pr": 5304,
+  "folder": "DiamondsAndVStacksPartII",
+  "date": "2026-12-10",
+  "findings": 0,
+  "blocking": 0,
+  "corrections": 4,
+  "format_notes": 2,
+  "notes": "review of the change against main: 36 changed lines since 88b1f7a. Checked: D11.21 against GLE Lemma 5.26 (statement, proof route step by step, three Checks recomputed); D7.1 and D7.2 repointed to AdicSpacesPartII R0.22 and R0.21 (both read at this head); the rewritten supplier contracts, contract Check and consumer sentence; AdicSpacesPartIII F0.11; the merge-base README against the head (7 layers kept, one unit added). No target of the seeded sample lies in a changed or affected passage. Automatic checks all passed; dependency check 0 problems; Suggested.lean (unchanged) elaborates with sorry as the only warning. The folder's text equals the previously reviewed head; that review's four small corrections and two format notes are not repaired and are repeated.",
+  "text": "9a1a14ede0616dd1",
+  "supplier_gaps": "add",
+  "carried": {
+   "from": "840ca8d7d94f0f9432f2d6d19676397b869ad593",
+   "head": "6e41decae89e672f4c1968843ae92fba42e536a4",
+   "findings": 4,
+   "lines": 12,
+   "folders": [
+    "DiamondsAndVStacksPartII"
+   ],
+   "corrections": true,
+   "onto": "77e9a663b7eee5f31dd786a60375b486037abc69"
+  }
+ }
+}
