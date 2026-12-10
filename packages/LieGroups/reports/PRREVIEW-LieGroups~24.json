@@ -1,0 +1,17 @@
+{
+ "review": {
+  "status": "accepted",
+  "reviewer": "independent-review-PRREVIEW-LieGroups~24",
+  "head": "5c0b8084eea8ea66bea6cd15b479a07d7e8b2677",
+  "pr": 5317,
+  "folder": "RepresentationTheory/LieGroups",
+  "date": "2026-12-10",
+  "findings": 0,
+  "blocking": 0,
+  "corrections": 2,
+  "format_notes": 2,
+  "notes": "review of the change against main: 157 changed lines since 32c9f79. Checked the new §5.5 (pi_1 of SU(r), U(r), Sp_2r(R); the double cover and its uniqueness) and §6.10 (bracket constant = longest root length) by computation on r = 0, 1, 2, SU(2), SO(3), SO(5); elaborated all 30 cited Tau Ceti and Mathlib declarations at the pins; checked the consumer sentence against YangMills §7.7 (head) and SymplecticReidemeisterTorsionModSquares §8.1 (main), the merge-base record (no layer removed or retitled), overlaps (the §5.5 id is also added by eight other open pull requests: C01), the dependency check (0 problems), the automatic checks (all passed) and the elaboration of Suggested.lean (26 sorry warnings only). Locators read: kirillov2008 Thm. 2.5 and the p. 18 table; OhTataru-TopClass Lemma 6.4 for source independence. The seeded sample lies in untouched text. Untouched-text remark C02: simplyConnectedSpace_SU2 is closed by inferInstance from Tau Ceti.",
+  "text": "69488c50cd567078",
+  "supplier_gaps": "add"
+ }
+}
