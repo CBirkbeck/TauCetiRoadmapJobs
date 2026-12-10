@@ -1,0 +1,25 @@
+{
+ "review": {
+  "status": "accepted",
+  "reviewer": "independent-review-PRREVIEW-AbelianSurfacesModularity~21",
+  "head": "c55486b2e6381711452169946bff8797aeb3ebff",
+  "pr": 4856,
+  "folder": "AbelianSurfacesModularity",
+  "date": "2026-12-10",
+  "findings": 0,
+  "blocking": 0,
+  "corrections": 2,
+  "format_notes": 1,
+  "notes": "review of the change against main: 14 changed lines since cc01c42. Checked in full: the §0.3 deduction of general type, its Needs line, the Scope and ownership sentence and the three changed supplier contracts; 11 supplier citations resolved at this head (all state what is used); 5 source locators read in BCGP21 and BCGP25; no sampled section lies in a changed passage. Automatic checks all pass; depcheck 0 problems; Suggested.lean elaborates (no declaration). Description counts recomputed (67 gaps in 26 READMEs, 38 READMEs, 4 Lean files). Two small corrections (description still treats merged #5059 as open; nine inherited supplier gaps, untouched text) and one format note (line-number locators, untouched text). Previous C01 repaired then overtaken, previous N01 partly repaired.",
+  "text": "8757361f6b9e1919",
+  "supplier_gaps": "add",
+  "carried": {
+   "from": "c55486b2e6381711452169946bff8797aeb3ebff",
+   "head": "c55486b2e6381711452169946bff8797aeb3ebff",
+   "findings": 1,
+   "lines": 0,
+   "folders": [],
+   "corrections": true
+  }
+ }
+}
