@@ -1,0 +1,17 @@
+{
+ "review": {
+  "status": "accepted",
+  "reviewer": "independent-review-PRREVIEW-StableHomotopyKTheory~23",
+  "head": "fac02367a9241e4f5edfe8e0cc9fb732b4682889",
+  "pr": 4811,
+  "folder": "StableHomotopyKTheory",
+  "date": "2026-12-10",
+  "findings": 0,
+  "blocking": 0,
+  "corrections": 1,
+  "format_notes": 0,
+  "notes": "review of the change against main: 26 changed lines since b1afaa5. Checked: the new §7.35 (statement, three Checks, Needs) by computation on C2 with trivial and sign action, the induced spectrum, an unbounded wedge, the trivial group and the zero spectrum; its 7 cross-roadmap citations (BordismFormalGroups F6.5, GeneralizedCohomology G2.3-G2.6 and G3.4, ArithmeticKTheory §3.5) and Mathlib groupHomology at the pin; the three added list sentences; the three Lean lines now using continuous_subtypeVal. Previous review: R01 (deprecated lemma name) and C01 (augmentation wording) repaired; its C02 is untouched text and stays as the one small correction (W IV Exercise 3.7 cited in §7.23). Seeded sample: no target lies in changed or affected text; 4 WeibelKbookIV locators read. Automatic checks all passed; dependency check 0 problems; Suggested.lean elaborates with 11 sorry warnings and nothing else. Layers unchanged (7), no id removed. Pull request text agrees with the head for this folder.",
+  "text": "4b7090445aacef34",
+  "supplier_gaps": "add"
+ }
+}
