@@ -1,0 +1,17 @@
+{
+ "review": {
+  "status": "accepted",
+  "reviewer": "independent-review-PRREVIEW-SmoothRepresentationsOfLocalGroups~16",
+  "head": "bfdff7dba4b267a38f2f4dcbcc16b526d2d05e4b",
+  "pr": 4856,
+  "folder": "SmoothRepresentationsOfLocalGroups",
+  "date": "2026-12-10",
+  "findings": 0,
+  "blocking": 0,
+  "corrections": 1,
+  "format_notes": 0,
+  "notes": "review of the change against main: 62 changed lines since cc01c42. Checked the added sections SR.5.4 and SR.5.5 with their Checks (adversarial table with computed values), the three added list lines, every Needs citation (ReductiveGroupsPartII RG2.4 on main and nine targets of this roadmap), four source locators at the text (EH, GGP09) and the one seeded target the change cites (schwartz-submodule); the other 14 seeded targets lie in untouched, unaffected text. The previous review's finding R01 and its remarks C01 and N01 are repaired; its untouched-text correction stands as C01. Automatic checks all passed; dependency check 0 problems, no UPWARD or CYCLE; Suggested.lean (unchanged) elaborates with 12 sorry warnings and no error.",
+  "text": "88f3e158a42712f7",
+  "supplier_gaps": "add"
+ }
+}
