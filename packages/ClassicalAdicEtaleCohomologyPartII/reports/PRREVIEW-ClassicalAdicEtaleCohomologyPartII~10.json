@@ -1,0 +1,28 @@
+{
+ "review": {
+  "status": "accepted",
+  "reviewer": "independent-review-PRREVIEW-ClassicalAdicEtaleCohomologyPartII~10",
+  "head": "82c775f54b4e3d42c2890c5c75b7fcb4206bb110",
+  "pr": 5304,
+  "folder": "ClassicalAdicEtaleCohomologyPartII",
+  "date": "2026-12-10",
+  "findings": 0,
+  "blocking": 0,
+  "corrections": 3,
+  "format_notes": 2,
+  "notes": "review of the change against main: 22 changed lines since 88b1f7a. Checked: the eight lines that now cite AdicSpacesPartIII R2.12 and R2.13 against those sections at this head (11 supplier-citation rows); the sampled targets the change touches (1.4, 1.6, 1.7, 5.1) against Z at 11 locators; 7 adversarial rows with computed values; the README at the merge base against the head (7 layers, nothing removed); the automatic checks (all passed; the outside-folder flag on the pull request's other roadmap folders set aside); depcheck 0 problems; Suggested.lean elaborates with sorry as the only warning. No finding; 3 small corrections (two carried from the previous review, one on inherited gaps), 2 format notes, 1 question.",
+  "text": "7860b0943b30d6ee",
+  "supplier_gaps": "add",
+  "carried": {
+   "from": "82c775f54b4e3d42c2890c5c75b7fcb4206bb110",
+   "head": "119b03313d9ed7c4ea8e99d070cf950afc71dddc",
+   "findings": 2,
+   "lines": 4,
+   "folders": [
+    "ClassicalAdicEtaleCohomologyPartII"
+   ],
+   "corrections": true,
+   "onto": "f40fc58156f757ec50a22894d21df53a458caa03"
+  }
+ }
+}
