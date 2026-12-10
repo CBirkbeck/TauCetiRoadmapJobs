@@ -1,0 +1,32 @@
+{
+ "review": {
+  "status": "accepted",
+  "reviewer": "independent-review-PRREVIEW-AbelianSurfacesModularity~20",
+  "head": "54df0c2bb731db6fa26c7c8bdcbca277af6d4bc5",
+  "pr": 5059,
+  "folder": "AbelianSurfacesModularity",
+  "date": "2026-12-10",
+  "findings": 0,
+  "blocking": 0,
+  "corrections": 2,
+  "format_notes": 0,
+  "notes": "incremental re-review of 2 changed lines since 55cb48f: the changed supplier-contract sentence for ShimuraVarieties §8.24 checked against §8.24 at this head (instances g=2,N=3,l=2; g=1,N=3,l=2; g=2,N=4,l=3), the Tau Ceti declaration §8.24 now cites opened at the pin, §4.8's citation re-resolved; the pull request's title and description checked against the head (23 READMEs, 26 contracts over 14 consumers, 24 new units, no Lean change) with nothing to correct; dependency check 0 problems; automatic checks all pass; Suggested.lean elaborates with no message. The seeded sample does not fall in the changed passage. Two small corrections on untouched text (extraction line locators; eleven contracts inherited from main).",
+  "text": "d0ce138cd71d79bb",
+  "supplier_gaps": "add",
+  "carried": {
+   "from": "54df0c2bb731db6fa26c7c8bdcbca277af6d4bc5",
+   "head": "b60c94ba32125a3ae21deeaec8942f272c326045",
+   "findings": 2,
+   "lines": 150,
+   "folders": [
+    "AbelianSurfacesModularity"
+   ],
+   "corrections": true,
+   "onto": "2a30491c9db539a075d157f5810e09f459eb1c72"
+  },
+  "rewrote": {
+   "from": "7300c7d0cc086f96",
+   "to": "d0ce138cd71d79bb"
+  }
+ }
+}
