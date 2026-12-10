@@ -1,0 +1,17 @@
+{
+ "review": {
+  "status": "accepted",
+  "reviewer": "independent-review-PRREVIEW-CharacteristicClasses~78",
+  "head": "1b862162672f7709eac3023b80407ebbae8e5b92",
+  "pr": 5314,
+  "folder": "CharacteristicClasses",
+  "date": "2026-12-10",
+  "findings": 0,
+  "blocking": 0,
+  "corrections": 2,
+  "format_notes": 1,
+  "notes": "review of the change against main: 118 changed lines since 8671a3a. Checked: the added sections 5a.8 and 6.6 with computed instances (n=1,2,3; m<n; F2 exterior algebra; k[u]; Lambda(x3,x5); Q<R<C base change); the five added list lines; the supplier citations of 6.6 (TopologicalKTheory T1, T3.4, T4.8; AlgebraicTopology 5.5, 8.3) on main; the 17 Tau Ceti and 6 Mathlib names of 5a.8 at the pins; BorelRegulators 2.1, 2.3, 4.1, 5.2, 6.0a on main; sample locators of 6.2-6.3 (Hatcher VBKT 4.1-4.5) and 5a.2 (Hatcher AT 3.G); the automatic checks (all passed), the dependency check (0 problems) and the elaboration of Suggested.lean (sorry warnings only). Corrections: the layer C5a convention (Q or R coefficients) versus 5a.8 over every field; an untouched C2.1 name absent at the pin.",
+  "text": "4fc3c52c771db190",
+  "supplier_gaps": "add"
+ }
+}
