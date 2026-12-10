@@ -1,0 +1,28 @@
+{
+ "review": {
+  "status": "accepted",
+  "reviewer": "independent-review-PRREVIEW-CFSGBasicProperties~12",
+  "head": "b09145d26a5a72dbdba200b9675e85e16411f077",
+  "pr": 4856,
+  "folder": "CFSGBasicProperties",
+  "date": "2026-12-10",
+  "findings": 0,
+  "blocking": 0,
+  "corrections": 2,
+  "format_notes": 1,
+  "notes": "review of the change against main: 24 changed lines since cc01c42. Checked the new section 8.5 (class data of Co0, average characteristic polynomial) and its References line against Chenevier-Taibi arXiv v1 formula (1), the trace/invariants derivation and both Checks by computation, the cited sections 4.5 and 8.2, the library declarations at the pins, the consumer's citation, duplication and overlaps, the description's text. Folder identical to the previously reviewed head. Automatic checks all passed; depcheck 0 problems; Suggested.lean elaborates with 10 sorry warnings only. Seeded sample lies in untouched, unaffected text. Two small corrections (one untouched text), one format note (untouched text).",
+  "text": "b72e94bbb63adbd7",
+  "supplier_gaps": "add",
+  "carried": {
+   "from": "b09145d26a5a72dbdba200b9675e85e16411f077",
+   "head": "52f136de5667e5c04096cca463490bf5ab49f33a",
+   "findings": 1,
+   "lines": 3,
+   "folders": [
+    "CFSGBasicProperties"
+   ],
+   "corrections": true,
+   "onto": "e010cdd4786f05fe41597c40930f2fdda3c57ab5"
+  }
+ }
+}
