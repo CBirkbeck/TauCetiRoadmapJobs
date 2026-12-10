@@ -1,0 +1,37 @@
+{
+ "review": {
+  "status": "accepted",
+  "reviewer": "independent-review-PRREVIEW-ExoticMonoidalStructuresAndAbstractAutomorphicity~12",
+  "head": "96f2c1d8a533046de2acea36647a0acbfb624b87",
+  "pr": 4856,
+  "folder": "ExoticMonoidalStructuresAndAbstractAutomorphicity",
+  "date": "2026-12-10",
+  "findings": 0,
+  "blocking": 0,
+  "corrections": 3,
+  "format_notes": 2,
+  "notes": "incremental re-review of 60 changed lines since 146eab3. Checked: the new statements and routes of §0.5 (transpose invariance of the Bernstein centre of GL2(F), recomputed with g^-T = det(g)^-1 w g w^-1 and JL70 Theorem 2.18(i)) and §4.1 (projectivity, blockwise compactness and endomorphism algebra of the spherical generator); the new inversion Check (true for normalized induction, C01); nine supplier citations resolved (SmoothRepresentationsOfLocalGroups SR.0.3, SR.1.3, SR.2.1-2.3, SR.3.2, SR.4.1 at this head; FunctionFieldArithmetic 0.4, 6.8, 6.9, 7.7 on main); two source locators read (JL70 Theorem 2.18(i), Dor23 p. 31 after Remark 3.43); previous remarks accounted for (C01 partly repaired, four inherited gaps remain; N03 repaired); description read against the head (README count 40 vs 38, C03). Automatic checks all passed; depcheck 0 problems, no UPWARD or CYCLE; Suggested.lean elaborates with no output; no heading, layer or Lean declaration removed.",
+  "text": "88f3e158a42712f7",
+  "supplier_gaps": "add",
+  "carried": {
+   "from": "96f2c1d8a533046de2acea36647a0acbfb624b87",
+   "head": "a23fad3a31e950feda007c9c71bf620cde0b85ab",
+   "findings": 3,
+   "lines": 2,
+   "folders": [
+    "ExoticMonoidalStructuresAndAbstractAutomorphicity"
+   ],
+   "corrections": true,
+   "onto": "0eb9d1bf2270bd329319f17c7164263b58613753"
+  },
+  "deferred": [
+   {
+    "id": "D01",
+    "severity": "",
+    "title": "C02: SmoothRepresentationsOfLocalGroups needs new sections at the ends of four layers, and EnhancedDerivedSheaves one at the end of Layer E5.",
+    "where": "new sections in SmoothRepresentationsOfLocalGroups Layers SR.0d, SR.1, SR.2, SR.3 and EnhancedDerivedSheaves E5",
+    "raised": "PRREVIEW-ExoticMonoidalStructuresAndAbstractAutomorphicity~12"
+   }
+  ]
+ }
+}
