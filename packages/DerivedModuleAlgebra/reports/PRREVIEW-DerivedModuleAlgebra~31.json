@@ -1,0 +1,17 @@
+{
+ "review": {
+  "status": "accepted",
+  "reviewer": "independent-review-PRREVIEW-DerivedModuleAlgebra~31",
+  "head": "5797591bd2ccdb377028091f4a005feeafdfe5a7",
+  "pr": 5331,
+  "folder": "DerivedModuleAlgebra",
+  "date": "2026-12-10",
+  "findings": 0,
+  "blocking": 0,
+  "corrections": 5,
+  "format_notes": 1,
+  "notes": "review of the change against main: 230 changed lines since 1345a6e. Checked the four units added to Layer 3 (1.11-1.14) in full: statements, routes and every Check recomputed (adversarial table with values); locators read in Yekutieli arXiv v3 (Thms 1.8, 4.3, 5.9, Def 3.2), Cesnavicius-Scholze arXiv v3 (end of 5.2.5, Lemma 5.7.1, Thm 5.7.2 pp.78-81) and Stacks Lemma 47.9.1 (0A6R); seeded sample: 1.12 checked, the other sampled targets lie in untouched, unaffected text. Library names opened at the pins (17). Consumer citations in FlatCohomologyOfHenselianAndCompleteRings 3.1/3.2 resolved; merge-base record kept (0 layers or items removed, no tags touched); overlap with closest roadmaps: nothing shared. Automatic checks all passed (one form note); depcheck 0 problems; Suggested.lean unchanged, elaborates with 33 sorry warnings only. Small corrections: layer guide stops at 1.9; CS24 locators of 1.12-1.14 partly point at the neighbouring statement or the quotient formula; 1.14 omits Tau Ceti's Cech complex of localizations; 1.12-1.13 name derivedLimit (valued in D(A)) where Tot needs the strict homotopy limit; description says Layer 1 for Layer 3. Format note: supplier contracts rows not extended to the new sections.",
+  "text": "6745c0cf2d7fdabf",
+  "supplier_gaps": "add"
+ }
+}
