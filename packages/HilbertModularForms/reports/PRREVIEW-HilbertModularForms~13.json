@@ -1,0 +1,25 @@
+{
+ "review": {
+  "status": "accepted",
+  "reviewer": "independent-review-PRREVIEW-HilbertModularForms~13",
+  "head": "19530521dc99e84847f062293bd8b4a59da24ce1",
+  "pr": 5162,
+  "folder": "HilbertModularForms",
+  "date": "2026-12-10",
+  "findings": 0,
+  "blocking": 0,
+  "corrections": 1,
+  "format_notes": 2,
+  "notes": "review of the change against main: 1462 changed lines since 8ee26d4. Previous review had no finding; its Layer 0 correction is repaired (33 Tau Ceti names found at the pin); its correction on the description's citation list is withdrawn (the merge base already cites GlobalNumberFields Layer 7 in 6.1). The 245 lines added since the previous head (Hecke comparison on ramified nebentypus spaces in 2.7, 5.7, 6.3, 6.6, 9.1, 9.3; comparison with AutomorphicBundles 12.25 in 6.5) were recomputed and read against GL2AutomorphicRepresentationsAndTransfer R16.4.2-R16.4.4, R16.5.4, R16.6.1-R16.6.2, R16.6.7, AutomorphicLFunctionsAndLocalFactors AL.2.2.1, AL.2.2.3-AL.2.2.5 and AutomorphicBundles 12.25 at the head of its open pull request; the nine new sections were read with computed Checks. Seeded sample: the targets in changed text (2.7, 6.3) checked against Dembele-Voight (7.10), (7.13)-(7.14); Dasgupta-Kakde arXiv:2010.00657v3 locators of 2.8 and 5.7 checked; untouched targets not reopened. Automatic checks all passed; dependency check 0 problems; elaboration gives eleven sorry warnings only; no Lean change in the pull request. One small correction on the description, two format notes.",
+  "text": "62e8afbb6e8b7692",
+  "supplier_gaps": "add",
+  "carried": {
+   "from": "19530521dc99e84847f062293bd8b4a59da24ce1",
+   "head": "19530521dc99e84847f062293bd8b4a59da24ce1",
+   "findings": 1,
+   "lines": 0,
+   "folders": [],
+   "corrections": true
+  }
+ }
+}
