@@ -1,0 +1,17 @@
+{
+ "review": {
+  "status": "accepted",
+  "reviewer": "independent-review-PRREVIEW-NeronModelsAndSemistableAbelianVarieties~27",
+  "head": "07b791ca15a028c671340a7bbf32d07396dd60e5",
+  "pr": 4811,
+  "folder": "NeronModelsAndSemistableAbelianVarieties",
+  "date": "2026-12-10",
+  "findings": 0,
+  "blocking": 0,
+  "corrections": 3,
+  "format_notes": 0,
+  "notes": "review of the change against main: 31 changed lines since 5255483. Checked the supplier addition 4.15 (statement, Galois-module and cardinality clauses, both Checks computed), its placement and numbering, the added downstream-consumer and reference lines, and the untouched Layer 4 text it affects. The Lorenzini locator (p. 2032) was read in the Numdam copy, and Werner 1997 (Prop. 5.1 and the 4 sign remark, p. 213; introduction, p. 205) and the five Stacks tags of 2.2 were checked. The consumer LogicAndDefinabilityInNumberTheory 2.10 was resolved at this head. Duplication was searched on main and at the open heads, and the pinned Tau Ceti was checked (LatticePairing/Discriminant.lean). Dependency check: 0 problems. Automatic checks all passed. Suggested.lean (unchanged) elaborates with sorry warnings only. The branch merges with main without conflict. Corrections: two Layer 4 scope sentences out of date after 4.15; 4.6 lacks an In Tau Ceti line for the pinned lattice pairing (untouched text); title and description give different gap counts.",
+  "text": "a1809699695d3f09",
+  "supplier_gaps": "add"
+ }
+}
