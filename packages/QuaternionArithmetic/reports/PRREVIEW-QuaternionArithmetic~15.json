@@ -1,0 +1,17 @@
+{
+ "review": {
+  "status": "accepted",
+  "reviewer": "independent-review-PRREVIEW-QuaternionArithmetic~15",
+  "head": "4f8d0724a0a031773b6f0adb419c16d202a80cdc",
+  "pr": 5144,
+  "folder": "QuaternionArithmetic",
+  "date": "2026-12-10",
+  "findings": 0,
+  "blocking": 0,
+  "corrections": 0,
+  "format_notes": 1,
+  "notes": "incremental re-review of 23 changed lines since 15d8cfd. Checked: the previous C01 (3.4 needs 0.8) and C02 (0.8's unit-group comparison named as the GL_1(B) case of AdelicAlgebraicGroups AA.1.2) are repaired and the new sentences are true against AA.1.1, AA.1.2 and AA.5.3 on main (integral model C -> (O tensor C)^x, local points O_v^x, point topology = units topology); the full name TauCeti.QuaternionAlgebra.toSubmodule_standardOrder at the pin; 3.4's six supplier citations resolved on main; the pull request's title and description read against this head (agree for this folder); N01 (drifted library line numbers in untouched text) carried as a format note. No seeded-sample target lies in the changed passages. Automatic checks all passed; depcheck 0 problems; Suggested.lean elaborates with 30 sorry warnings only.",
+  "text": "74dc7a5d5143e4ea",
+  "supplier_gaps": "add"
+ }
+}
