@@ -1,0 +1,16 @@
+{
+ "review": {
+  "status": "needs_changes",
+  "reviewer": "independent-review-PRREVIEW-CrystallineCohomology~18",
+  "head": "567071bfbee1f08d4efa0d466fa193b20561dccd",
+  "pr": 4801,
+  "folder": "CrystallineCohomology",
+  "date": "2026-12-10",
+  "findings": 1,
+  "blocking": 1,
+  "corrections": 1,
+  "format_notes": 4,
+  "notes": "incremental re-review of 36 changed lines since bd5c946: the Tau Ceti pin, the three moved module names and the nine new contract declarations opened at the pinned Tau Ceti (f98bd9c); the SchemeAndStackFoundations 0.12 entry checked against main and the Needs lines of CR.5:log-algebra.8 and .9; the title and description checked against the head (agree). One P2: the new contract sentence states the strict-henselization results for a local ring pointed in a field without the local-homomorphism hypothesis of the declarations (counterexample Z_(p) pointed in Q). Seeded sample: none of the 15 targets lies in a changed passage; one is named by it and is unchanged. Automatic checks all passed; depcheck 0 problems; Suggested.lean elaborates with sorry as the only warning. Previous C01 and C02 repaired; C03 and N01-N04 (untouched text) carried, non-blocking.",
+  "text": "975fc5cc19d70c5e"
+ }
+}
