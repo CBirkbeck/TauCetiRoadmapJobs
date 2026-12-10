@@ -1,0 +1,17 @@
+{
+ "review": {
+  "status": "accepted",
+  "reviewer": "independent-review-PRREVIEW-EtaleDualityAndPerverseSheavesPartII~26",
+  "head": "bcc3230433d54b29372162668e21070d61734f16",
+  "pr": 5304,
+  "folder": "EtaleDualityAndPerverseSheavesPartII",
+  "date": "2026-12-10",
+  "findings": 0,
+  "blocking": 0,
+  "corrections": 1,
+  "format_notes": 2,
+  "notes": "review of the change against main: 14 changed lines since 88b1f7a. Checked: the new citation LefschetzPencilsAndVanishingCycles §6.7 exists at this head and states what §5.5 uses (hypotheses, δ normalisation agreeing with §5.4 here and the supplier's §6.2); the bound computed on the trait, G_m and closed-point cases; SchemeAndStackFoundations §2.15; locators ILO14 XV 1.1.3 and 3.3.2 (pp. 219, 224) and the seeded §5.4 (XIV 2.5.1-2.5.4, XVII 4.1.1-4.1.2); the earlier review's deferred overlap is resolved at PurityForFlatCohomology; automatic checks rerun (pass for this folder; the other changed folders are the pull request's own), dependency check 0 problems, elaboration exit 0 with nine sorry warnings only; other open pull requests touch none of the changed lines. Ill03 uncertified (question to the author on non-excellent traits).",
+  "text": "7860b0943b30d6ee",
+  "supplier_gaps": "add"
+ }
+}
