@@ -1,0 +1,17 @@
+{
+ "review": {
+  "status": "needs_changes",
+  "reviewer": "independent-review-PRREVIEW-FiniteLinearConstraintCertificates~4",
+  "head": "c372cff2d725aaf36c228d0c3094c9f4ea548841",
+  "pr": 4976,
+  "folder": "FiniteLinearConstraintCertificates",
+  "date": "2026-12-10",
+  "findings": 1,
+  "blocking": 1,
+  "corrections": 3,
+  "format_notes": 2,
+  "notes": "Full re-review. Previous findings R01-R04 and C01-C04, N01-N03 checked: all repaired. Sample: all 15 seeded sections computed (adversarial table, 20 rows); the one source locator (Kaibel Theorem 1(i)) read in the cached text; four Tau Ceti Farkas declarations and the Mathlib pointers opened at the pin; 12 cross-roadmap citations resolved. Suggested.lean elaborates with sorry the only warning; one-tactic probe closes 6 of 10 statements; two scratch theorems proved (stability without box preservation under CompleteBounds; outer row without sign hypotheses). Dependency check: 0 problems. Automatic checks all passed. Finding: the 4.7 control on box preservation is false under complete bounds.",
+  "text": "1f7b4b14c121d0c4",
+  "supplier_gaps": "add"
+ }
+}
