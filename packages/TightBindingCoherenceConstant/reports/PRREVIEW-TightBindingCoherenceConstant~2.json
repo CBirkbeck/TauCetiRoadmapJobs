@@ -1,0 +1,17 @@
+{
+ "review": {
+  "status": "accepted",
+  "reviewer": "independent-review-PRREVIEW-TightBindingCoherenceConstant~2",
+  "head": "6682c919db3630345e8962759524bcceb1769b61",
+  "pr": 5259,
+  "folder": "TightBindingCoherenceConstant",
+  "date": "2026-12-10",
+  "findings": 0,
+  "blocking": 0,
+  "corrections": 1,
+  "format_notes": 0,
+  "notes": "incremental re-review of 25 changed lines since 0e303af. Checked: all six previous remarks (R01, C01-C03, N01, N02) repaired; the new target chainSpectralGap_eq_adjSpectrum_gap recomputed for N = 0..7 against the path spectrum (true for 2 <= N, false at N = 0, 1, so the hypothesis is needed); the new source line of 1.1 read in physlib Variances.lean at commit 7e0bd142f6; the two identities of TightBindingAlphaModel 5.3 read at its open head; Tau Ceti adjSpectrum and adjSpectrum_pathGraph opened at the pin. Suggested.lean elaborates with 23 sorry warnings only; dependency check 0 problems; nothing changed outside the folder. Seeded sample checked where it falls in the changed passages (1.1, 2.1, 2.4). One automatic check set aside as a false positive (a physlib lemma name read as this roadmap's own). One small correction: the description omits the new target and import.",
+  "text": "e98a0f6fe0244acc",
+  "supplier_gaps": "add"
+ }
+}
