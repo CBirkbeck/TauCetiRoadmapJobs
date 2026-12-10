@@ -1,0 +1,16 @@
+{
+ "review": {
+  "status": "accepted",
+  "reviewer": "independent-review-PRREVIEW-PhiGammaModulesAndIwasawaCohomology~18",
+  "head": "c6b0513bc898d50cbc1a28371bdfaa0b39ca20e5",
+  "pr": 4880,
+  "folder": "PhiGammaModulesAndIwasawaCohomology",
+  "date": "2026-12-10",
+  "findings": 0,
+  "blocking": 0,
+  "corrections": 6,
+  "format_notes": 2,
+  "notes": "incremental re-review of 62 changed lines since 8ee6911. Previous R01-R03 checked at this head: R02, R03 and C03 repaired, R01 repaired in its false statement (residue carried as a small correction), C01, C02, N01 carried. Changed passages (Conventions, 3.6, 3.6a, 5.1, 5.7) read in full; sampled targets 3.6a and 5.1 checked against Gao-Zhao (Notation 1.1, Prop 9.7, Thms 10.6, 10.10), Loeffler-Zerbes (Props 2.3, 2.5) and CC-1999 (Lemmas I.7.2-I.7.3); the new psi-cokernel bound recomputed on the trivial F_p-representation over finite and infinite perfect residue fields. Automatic checks all passed; depcheck 0 problems; Suggested.lean elaborates with sorry as the only warning; pull request text checked against the head (one small correction).",
+  "text": "e1c7bda27f848f13"
+ }
+}
