@@ -1,0 +1,17 @@
+{
+ "review": {
+  "status": "accepted",
+  "reviewer": "independent-review-PRREVIEW-SchemeAndStackFoundations~137",
+  "head": "5797591bd2ccdb377028091f4a005feeafdfe5a7",
+  "pr": 5331,
+  "folder": "SchemeAndStackFoundations",
+  "date": "2026-12-10",
+  "findings": 0,
+  "blocking": 0,
+  "corrections": 3,
+  "format_notes": 1,
+  "notes": "review of the change against main: 258 changed lines since 1345a6e. Seven new units (0.31, 1.31, 1.32, 2.25, 4.23-4.25) and four list lines checked by computation. Every locator read in the source: Stacks 0AH2/0AH3; BC22 Prop 2.1.4, Thm 2.1.6, 2.1.12-2.1.15, Cor 2.3.5; CS 2019 v3 Lemma 5.6.4, Cor 5.6.13; BG80 Prop 2.2.1; R70 Lemme 6.2.2. Seeded sample checked where it falls in the change (1.13); the other samples lie in untouched text. Cited sections and Tau Ceti/Mathlib names opened at the pins. Dependency check clean (0 problems). Suggested.lean unchanged; elaborates with 66 sorry warnings and nothing else. Automatic checks all passed. Overlap with open pull requests checked (#2450, #4787, #4172; no shared ids or objects).",
+  "text": "6745c0cf2d7fdabf",
+  "supplier_gaps": "add"
+ }
+}
