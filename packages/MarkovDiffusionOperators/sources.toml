@@ -1,0 +1,17 @@
+schema = "tauceti-roadmap-sources/v1"
+roadmap = "MarkovDiffusionOperators"
+
+[[source]]
+id = "BGL"
+authors = "Dominique Bakry, Ivan Gentil, Michel Ledoux"
+title = "Analysis and Geometry of Markov Diffusion Operators"
+year = 2014
+venue = "Grundlehren der mathematischen Wissenschaften"
+doi = "10.1007/978-3-319-00227-9"
+locator_scheme = "theorem"
+locator = "Lemma 4.9.2"
+url = "https://doi.org/10.1007/978-3-319-00227-9"
+licence_class = "none"
+status = "uncertified"
+version_note = "paywalled; cited by its locator without the text"
+cited_for = ["Layer 11"]
