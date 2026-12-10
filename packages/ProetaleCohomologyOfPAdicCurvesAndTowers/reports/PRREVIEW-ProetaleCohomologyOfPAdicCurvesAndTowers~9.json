@@ -1,0 +1,17 @@
+{
+ "review": {
+  "status": "accepted",
+  "reviewer": "independent-review-PRREVIEW-ProetaleCohomologyOfPAdicCurvesAndTowers~9",
+  "head": "e8a2a568628966bbfcafd05e6899114592bad354",
+  "pr": 5289,
+  "folder": "ProetaleCohomologyOfPAdicCurvesAndTowers",
+  "date": "2026-12-10",
+  "findings": 0,
+  "blocking": 0,
+  "corrections": 4,
+  "format_notes": 1,
+  "notes": "review of the change against main: 11 changed lines since e63e000. Checked the replacement of gap:endomorphism-characteristic-polynomials by PadicDifferentialEquationsAndRigidCohomology RD.7.23 in the Needs of 4.6, the Layer 4 Dependencies, the supplier contracts and the KM74 entry, and the sentence that narrows gap:period-rings-general-C against PadicPeriodRings 5.7 and 7.5 at this head. Supplier citations: 7 resolved and their hypotheses compared with the uses. Adversarial rows were computed for RD.7.23 (E: y^2=x^3-x over F_5, [0], l=p, F_9 endomorphisms), the 4.6 Check, and the claims about the section choice, the eigenspaces and the embeddings into B_dR^+. Seeded sample: 1.2, 1.4, 4.6 and 4.7 checked against CDN-CURVES and CDN-STEIN (9 locators); the rest is untouched. Automatic checks all pass; depcheck: 0 problems; Suggested.lean unchanged and elaborates with sorry warnings only. Corrections: the 2 inherited gaps (with repairs), Needs lines lacking PadicPeriodRings 5.7 and 7.5, and on untouched text the curve-to-Jacobian crystalline step of 4.6 and Suggested.lean carriers duplicated by the pinned Tau Ceti. One format note on untouched line-number locators.",
+  "text": "82b4cc9ca71cd02c",
+  "supplier_gaps": "add"
+ }
+}
