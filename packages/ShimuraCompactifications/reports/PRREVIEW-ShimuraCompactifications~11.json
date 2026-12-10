@@ -1,0 +1,17 @@
+{
+ "review": {
+  "status": "needs_changes",
+  "reviewer": "independent-review-PRREVIEW-ShimuraCompactifications~11",
+  "head": "0eb9d1bf2270bd329319f17c7164263b58613753",
+  "pr": 4856,
+  "folder": "ShimuraCompactifications",
+  "date": "2026-12-10",
+  "findings": 3,
+  "blocking": 3,
+  "corrections": 4,
+  "format_notes": 1,
+  "notes": "review of the change against main: 73 changed lines since cc01c42. Checked the supplier addition of 7.35 and 7.36 and the five added list lines; every supplier section they cite (PELModuli M2.2, M2.8, M6.1-M6.4; ShimuraVarieties P.1, 5.0, 5.13, 8.1, 8.2; SchemeAndStackFoundations 4.9); KPZ Theorem 7.1.8 p. 74 and section 7.1.2, MP19 Theorem 1 p. 3 and Corollary 4.1.11 with its proof p. 73, read in the texts. The seeded sample does not fall in the changed passages. Automatic checks all passed; depcheck 0 problems; Suggested.lean (unchanged) elaborates with two sorry warnings only. Findings: 7.36's route uses MP19's integral compactification of normalized Hodge-type models, which no section states, and fibrewise density does not carry connected components to N; 7.35's route reaches quasi-projectivity only when the chain has a self-dual member; 7.35's second Check miscounts the Gamma0(p) special fibre.",
+  "text": "c563d380e8d62ec1",
+  "supplier_gaps": "add"
+ }
+}
