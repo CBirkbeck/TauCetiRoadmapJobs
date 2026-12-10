@@ -1,0 +1,17 @@
+{
+ "review": {
+  "status": "accepted",
+  "reviewer": "independent-review-PRREVIEW-FiniteFlatGroupsAndIntegralPadicHodgeTheory~28",
+  "head": "e8a2a568628966bbfcafd05e6899114592bad354",
+  "pr": 5289,
+  "folder": "FiniteFlatGroupsAndIntegralPadicHodgeTheory",
+  "date": "2026-12-10",
+  "findings": 0,
+  "blocking": 0,
+  "corrections": 3,
+  "format_notes": 2,
+  "notes": "review of the change against main: 499 changed lines since e63e000. Checked the 11 new units (R07.3.20-22, R07.4.41-43, R07.5.16-18, R07.6.11-12), the corrected Frobenius of the Breuil-Kisin twist in R07.4.15 and the added list entries, with an adversarial table of 16 rows of computed values. Resolved 9 supplier citations (PrismaticCohomologyPartII 3.8, AbelianSchemesAndArithmeticModuli A4.5, RamificationOfCompleteDiscretelyValuedFields 3a.1, SmoothRepresentationsOfLocalGroups SR.2.1, PadicLocalLanglandsForGL2Qp 2.6/2.7/2.9, ProfiniteCohomology Layer 9) and 11 Tau Ceti declarations at f98bd9c. Read 6 source locators (LLHLM Lemma 7.2.10(1) p.107, Newton-Thorne Lemma 2.2 p.7, Schroer Prop 4.2 pp.15-16, Hu pp.16/29/30, Breuil-Paskunas pp.43-44, CDN Prop 1.17 proof p.20). Automatic checks all passed; depcheck 0 problems; Suggested.lean (unchanged) elaborates with 7 sorry warnings only. The seeded sample lies outside the changed passages. Small corrections: provenance of Barthel-Livne Prop 18, Schroer's perfect-field hypothesis, untouched R07.4.15 torsion-proof sentence. Format notes: Checks citing sections not in Needs; stale pins in the untouched library headings.",
+  "text": "82b4cc9ca71cd02c",
+  "supplier_gaps": "add"
+ }
+}
