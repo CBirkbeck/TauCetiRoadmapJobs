@@ -1,0 +1,17 @@
+{
+ "review": {
+  "status": "needs_changes",
+  "reviewer": "independent-review-PRREVIEW-AdicSpacesPartIII~5",
+  "head": "bcc3230433d54b29372162668e21070d61734f16",
+  "pr": 5304,
+  "folder": "AdicSpacesPartIII",
+  "date": "2026-12-10",
+  "findings": 1,
+  "blocking": 1,
+  "corrections": 2,
+  "format_notes": 1,
+  "notes": "review of the change against main: 224 changed lines since 88b1f7a. Checked the five added units F0.10, F0.11, R2.12, R2.13, R2.14 against EGA III-1 3.4.2-3.4.4 and 5.4.3, Zavyalov-PD Thm 2.7.1, Lemma B.5, Lemma B.7, Thm B.9 and de Jong Lemma 7.1.9 at their locators; the six consumer lines against SchemeKTheoryOperationsPartII 4.7, DiamondsAndVStacksPartII D9.7 and D11.1, ClassicalAdicEtaleCohomologyPartII 1.4, 1.6, 1.7, 5.1 and CompletedCohomologyAndLocalGlobalCompatibilityPartII 5.2, 6.1; the Zavyalov-PD reference; supplier citations to AdicSpacesPartII R0.16 and R1.1 and Tau Ceti IsAdic.radical_eq; duplication against main and the 32 open checkouts; the seeded-sample units the new sections build on (completed-localization, coherent-as-inverse-system); the previous review's four findings (all repaired). Automatic checks all passed; depcheck 0 problems; elaboration 22 sorry warnings, no error. One finding: R2.14 is stated only for complete local A, narrower than de Jong 7.1.9 and R2.9's FS_R.",
+  "text": "7860b0943b30d6ee",
+  "supplier_gaps": "add"
+ }
+}
