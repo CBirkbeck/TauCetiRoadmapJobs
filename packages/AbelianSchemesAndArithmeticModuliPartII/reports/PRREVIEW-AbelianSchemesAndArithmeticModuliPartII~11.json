@@ -1,0 +1,27 @@
+{
+ "review": {
+  "status": "accepted",
+  "reviewer": "independent-review-PRREVIEW-AbelianSchemesAndArithmeticModuliPartII~11",
+  "head": "54df0c2bb731db6fa26c7c8bdcbca277af6d4bc5",
+  "pr": 5059,
+  "folder": "AbelianSchemesAndArithmeticModuliPartII",
+  "date": "2026-12-10",
+  "findings": 0,
+  "blocking": 0,
+  "corrections": 1,
+  "format_notes": 3,
+  "notes": "incremental re-review of 20 changed lines since 55cb48f. Checked: the new derivation of B2.6 from B2.25 (both cases, the pigeonhole step and the three Checks of B2.6 recomputed), the B2.25 closing sentence, the scope bullet and the Needs line against ShimuraVarieties 3.4b-3.4e and 3.5a on main and at the head; GH proof of Lemma 5.2 read for the semirational statement; the pull request's title and description against the head (they agree); previous C01 repaired, N01 and N02 carried. Seeded sample: all targets in untouched text. Automatic checks all passed; depcheck 0 problems; Suggested.lean elaborates with three sorry warnings only.",
+  "text": "7300c7d0cc086f96",
+  "supplier_gaps": "add",
+  "carried": {
+   "from": "54df0c2bb731db6fa26c7c8bdcbca277af6d4bc5",
+   "head": "2a30491c9db539a075d157f5810e09f459eb1c72",
+   "findings": 1,
+   "lines": 6,
+   "folders": [
+    "AbelianSchemesAndArithmeticModuliPartII"
+   ],
+   "corrections": true
+  }
+ }
+}
