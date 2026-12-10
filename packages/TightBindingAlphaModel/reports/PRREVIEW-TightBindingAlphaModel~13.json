@@ -1,0 +1,17 @@
+{
+ "review": {
+  "status": "needs_changes",
+  "reviewer": "independent-review-PRREVIEW-TightBindingAlphaModel~13",
+  "head": "91cad642e6cebf6b6306d0396b74f3cdd8bb0710",
+  "pr": 4632,
+  "folder": "TightBindingAlphaModel",
+  "date": "2026-12-10",
+  "findings": 1,
+  "blocking": 1,
+  "corrections": 3,
+  "format_notes": 1,
+  "notes": "Full review. Seeded sample: all 16 targets of Layers 1-5 recomputed (numerically for Layer 5 at d = 2..9 and the cube at N = 2, 3, 4); sources read at their locators: arXiv:0907.5178v1 eqs. (2.13), (3.10), (3.11), three physlib files, Mass.lean of the cited formalisation. All cross-roadmap citations resolved at the five suppliers' open heads and QuantumFoundations on main. Automatic checks: the targeted build fails on the import of TauCeti.Combinatorics.SimpleGraph.PathGraph.AdjSpectrum, absent at the branch's Tau Ceti pin and present at main's (R01); a copy with pathSinVec defined locally elaborates with 26 sorry warnings only. Dependency check: 0 problems. One source misprint recorded.",
+  "text": "112262c4257a8bcb",
+  "supplier_gaps": "add"
+ }
+}
