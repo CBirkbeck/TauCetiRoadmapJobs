@@ -1,0 +1,27 @@
+{
+ "review": {
+  "status": "accepted",
+  "reviewer": "independent-review-PRREVIEW-SchemeAndStackFoundations~127",
+  "head": "8206d6e37594ed71bf5ff36757ae04a14826745b",
+  "pr": 4787,
+  "folder": "SchemeAndStackFoundations",
+  "date": "2026-12-10",
+  "findings": 0,
+  "blocking": 0,
+  "corrections": 3,
+  "format_notes": 2,
+  "notes": "review of the change against main: 155 changed lines since 8767275. Checked the new sections 1.26 and 1.27 and the new Downstream consumers sentence: 8 source locators read in the text (Stacks 106.12.1-106.12.4, 106.13.2, 106.13.4, 106.13.6; Rydh Theorem (4.1)), 24 library declarations opened at the pins, every Check recomputed, the WeightedBlowUps sections that cite the change read at this head, the trial merge with the open QuasicoherentSheavesOnPrestacks revision (conflict; order stated in the description). The seeded sample lies in untouched, unaffected text. Automatic checks pass except the outside-folder check on rerun, set aside (the pull request's own WeightedBlowUps folder); dependency check 0 problems; Suggested.lean (unchanged) elaborates with sorry the only warning. Three small corrections (one on untouched text) and two format notes, none blocking.",
+  "text": "a09fcbbd37cb3811",
+  "carried": {
+   "from": "8206d6e37594ed71bf5ff36757ae04a14826745b",
+   "head": "2a966d0b9e15cfc7f7cd46d445791f7ca07d808e",
+   "findings": 2,
+   "lines": 20,
+   "folders": [
+    "SchemeAndStackFoundations"
+   ],
+   "corrections": true,
+   "onto": "95e338607bed32f2f99024d16bb9ba556c74c230"
+  }
+ }
+}
