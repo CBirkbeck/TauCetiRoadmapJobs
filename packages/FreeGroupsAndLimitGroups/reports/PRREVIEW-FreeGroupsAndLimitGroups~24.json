@@ -1,0 +1,25 @@
+{
+ "review": {
+  "status": "accepted",
+  "reviewer": "independent-review-PRREVIEW-FreeGroupsAndLimitGroups~24",
+  "head": "3afa773455af63210649889c97316c732b9fc4ab",
+  "pr": 2221,
+  "folder": "FreeGroupsAndLimitGroups",
+  "date": "2026-12-10",
+  "findings": 0,
+  "blocking": 0,
+  "corrections": 1,
+  "format_notes": 1,
+  "notes": "incremental re-review of 74 changed lines since 6e4cfa5. Checked: the previous C01 (repaired, then overtaken by #2205 reaching main: new C01 on the description) and N01 (carried); every changed README passage and docstring against the pins (24 declarations opened in Tau Ceti and Mathlib, all present with the stated hypotheses); the record against main at the merge base (headings identical, every name of main's In Tau Ceti lines kept); eight adversarial rows with computed values; the seeded sample does not fall in the changed passages and no source locator changed; elaboration of Suggested.lean (sorry the only warning, 12 theorems); automatic checks all passed; dependency check 0 problems; no file changed outside the folder; overlaps read, nothing shared.",
+  "text": "47477bbbeeaf7e9c",
+  "supplier_gaps": "add",
+  "carried": {
+   "from": "3afa773455af63210649889c97316c732b9fc4ab",
+   "head": "3afa773455af63210649889c97316c732b9fc4ab",
+   "findings": 1,
+   "lines": 0,
+   "folders": [],
+   "corrections": true
+  }
+ }
+}
