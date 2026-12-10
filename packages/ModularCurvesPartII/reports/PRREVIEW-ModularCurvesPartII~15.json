@@ -1,0 +1,28 @@
+{
+ "review": {
+  "status": "accepted",
+  "reviewer": "independent-review-PRREVIEW-ModularCurvesPartII~15",
+  "head": "55cb48fac3bdf98887ad906d6f476b9f6dceabe7",
+  "pr": 5059,
+  "folder": "ModularCurvesPartII",
+  "date": "2026-12-10",
+  "findings": 0,
+  "blocking": 0,
+  "corrections": 1,
+  "format_notes": 2,
+  "notes": "review of the change against main: 96 changed lines since b1afaa5. Checked the four added units (5.22, 6.8, 8.8, 17.11) by computation on boundary cases and against every cited section of this roadmap, ModularCurves and ComplexComparisonPartII; the five added list lines; the merge-base README as a record (nothing removed or retitled); the consumers' citations at the head; duplication by object on main and at the open heads; the dependency check (0 problems, no UPWARD or CYCLE); elaboration of Suggested.lean (sorry warnings only, file unchanged); the pull request's text. Seeded sample: only 17.11 lies in changed text, verified by computation and read beside Milne MF section 10 p.106. Automatic checks all passed. One small correction (5.22(3) assumes p prime to 6 without using it), two format notes.",
+  "text": "1499c90e1dec7bc9",
+  "supplier_gaps": "add",
+  "carried": {
+   "from": "55cb48fac3bdf98887ad906d6f476b9f6dceabe7",
+   "head": "9beb902b4555d25f6ba155f01d631d9c8deca3bb",
+   "findings": 1,
+   "lines": 2,
+   "folders": [
+    "ModularCurvesPartII"
+   ],
+   "corrections": true,
+   "onto": "b8ae355f13fc5f6b2d3a37a50d4f79fd62c1c228"
+  }
+ }
+}
