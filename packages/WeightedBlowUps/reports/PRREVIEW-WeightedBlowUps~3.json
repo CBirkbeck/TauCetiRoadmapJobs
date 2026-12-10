@@ -1,0 +1,26 @@
+{
+ "review": {
+  "status": "accepted",
+  "reviewer": "independent-review-PRREVIEW-WeightedBlowUps~3",
+  "head": "8206d6e37594ed71bf5ff36757ae04a14826745b",
+  "pr": 4787,
+  "folder": "WeightedBlowUps",
+  "date": "2026-12-10",
+  "findings": 0,
+  "blocking": 0,
+  "corrections": 3,
+  "format_notes": 3,
+  "notes": "Full review of the repaired head. The previous review's three small corrections are repaired; its two format notes are restated. New section 4.8 (strict transforms over an algebraic stack) checked item by item and on both Checks; the three former supplier gaps are closed by SchemeAndStackFoundations 1.26 and 1.27 (added by this pull request) and by TauCeti.homogeneousUnitDegrees at the pin. Seeded sample of 15 targets: 58 source locators read in seven cached texts, all supported. Suggested.lean elaborates at the new pins with five sorry warnings only; one-tactic probe leaves all five open. Dependency check: 31 roadmaps, 146 edges, 0 problems. Automatic checks: only the TeX hits from code spans broken over a line (format note). Small corrections: description omits the revision of SchemeAndStackFoundations; pinned Tau Ceti now has the Veronese invariance of Proj and it should be named; stale citations of EquivariantIntersectionTheory 0.1. Acceptance assumes SchemeAndStackFoundations 1.26 and 1.27 as stated at this head.",
+  "text": "519c6c79594d6bd3",
+  "carried": {
+   "from": "8206d6e37594ed71bf5ff36757ae04a14826745b",
+   "head": "95e338607bed32f2f99024d16bb9ba556c74c230",
+   "findings": 3,
+   "lines": 68,
+   "folders": [
+    "WeightedBlowUps"
+   ],
+   "corrections": true
+  }
+ }
+}
