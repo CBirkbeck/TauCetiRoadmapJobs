@@ -1,0 +1,17 @@
+{
+ "review": {
+  "status": "accepted",
+  "reviewer": "independent-review-PRREVIEW-CompletedCohomologyAndLocalGlobalCompatibility~15",
+  "head": "c6b2639289fec856087d5554da4f943b8c2bfbc4",
+  "pr": 5277,
+  "folder": "CompletedCohomologyAndLocalGlobalCompatibility",
+  "date": "2026-12-10",
+  "findings": 0,
+  "blocking": 0,
+  "corrections": 2,
+  "format_notes": 1,
+  "notes": "review of the change against main: 16 changed lines since 9c39f15. Checked the new §5.13 clause by clause against EP §2 (Lemmas 2.3, 2.5, 2.6, 2.8 with proof, 2.9, 2.14-2.17; arXiv v3 and published numbering agree) and CDP §2.4, recomputed both Checks, and checked the grown downstream-consumers line against CompletedCohomologyAndLocalGlobalCompatibilityPartII §§3.1, 3.3, 3.5 at this head. The seeded sample does not fall in the changed or affected text; no locator is flagged unverified. Duplication searched on main, the listed open heads, pinned Tau Ceti and Mathlib: none. Merge base against head: no layer or item removed or retitled. Automatic checks all passed; depcheck 0 problems; Suggested.lean elaborates with no output. Previous review's C01 (§5.10(1)) is repaired on main. Two small corrections (justification of the fixed-character case of (3); the description lists units in AnticyclotomicLocalUnits and PadicMeasuresIwasawaAlgebras that the head does not add), one format note (EP 2.16 is a definition).",
+  "text": "e694c8ee2b38f4a4",
+  "supplier_gaps": "add"
+ }
+}
