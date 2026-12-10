@@ -1,0 +1,17 @@
+{
+ "review": {
+  "status": "accepted",
+  "reviewer": "independent-review-PRREVIEW-MarkovDiffusionOperators~9",
+  "head": "9e7230bab33ca1a7e789678db1a5b557eed3f807",
+  "pr": 5275,
+  "folder": "MarkovDiffusionOperators",
+  "date": "2026-12-10",
+  "findings": 0,
+  "blocking": 0,
+  "corrections": 2,
+  "format_notes": 1,
+  "notes": "review of the change against main: 7 changed lines since ac3b443. Checked: the three changed passages (2.3 citation, Helffer-Sjöstrand item, quantitative Prékopa item) and the new reference; the statements they cite recomputed on Gaussian and quadratic instances; supplier citations UnboundedOperators UO-D06 and PDE §5.1 resolved on main; Tau Ceti declarations opened at the pin; layers and headings unchanged against the merge base; description agrees with the head; trial merge with the other open revision clean. Automatic checks all passed; depcheck 0 problems; Suggested.lean elaborates with ten sorry warnings only. Seeded sample: only 2.3 lies in changed text. None of the newly cited sources (Davies, Helffer 2002, Brascamp-Lieb) could be read legally: locators unverified, flagged to the human reviewers. Two small corrections on untouched text, one format note.",
+  "text": "b46032c8c63e542f",
+  "supplier_gaps": "add"
+ }
+}
