@@ -1,0 +1,17 @@
+{
+ "review": {
+  "status": "accepted",
+  "reviewer": "independent-review-PRREVIEW-TightBindingAlphaModel~14",
+  "head": "258a0512db7c444abec56da92dd0a6468b448d54",
+  "pr": 4632,
+  "folder": "TightBindingAlphaModel",
+  "date": "2026-12-10",
+  "findings": 0,
+  "blocking": 0,
+  "corrections": 1,
+  "format_notes": 0,
+  "notes": "incremental re-review of 14 changed lines since 91cad64. Checked: the five previous remarks (R01, C01, C02, C03, N01), all repaired; the changed passages of 1.2, 5.2, 5.4 and the References, with the seeded sample where it falls in them (1.2, 5.2, 5.4); the AW09 entry against arXiv:0907.5178v1 (eqs. 2.13, 3.10, 3.11, journal reference, DOI); the five cross-roadmap citations of the changed sections, resolved at the suppliers' heads and on main; recomputed the Robertson ratio for d = 2..6 and the axis symmetry of 5.4; one-tactic probe of the d = 4 instance. Automatic checks all passed including the targeted build; lake env lean gives 26 sorry warnings only at main's pins; depcheck 0 problems; nothing changed outside the folder. One small correction: the description's supplier list omits QuantumFoundations §4.2.",
+  "text": "112262c4257a8bcb",
+  "supplier_gaps": "add"
+ }
+}
