@@ -1,0 +1,17 @@
+{
+ "review": {
+  "status": "accepted",
+  "reviewer": "independent-review-PRREVIEW-GeneralizedCohomology~71",
+  "head": "1b862162672f7709eac3023b80407ebbae8e5b92",
+  "pr": 5314,
+  "folder": "GeneralizedCohomology",
+  "date": "2026-12-10",
+  "findings": 0,
+  "blocking": 0,
+  "corrections": 1,
+  "format_notes": 0,
+  "notes": "review of the change against main: 145 changed lines since 8671a3a. Checked: the new sections G2.12 (Kan-Quillen properness) and G5.8 (finite p-local spectra and p-local duality), their proofs step by step and their seven Checks with computed values; the changed guide sentence, Dependencies lines, downstream consumers and supplier entry; supplier citations AlgebraicTopology 4.5 and 4.7 at this head; eight library declarations opened at the pins; the Schwede and HSS locators behind the sampled sections G2.4, G3.7 and G3.9 that G5.8 relies on; the record against the merge base (no layer or item removed); the overlap facts and open pull request 4663 on Kan-Quillen properness. Automatic checks all pass; dependency check 0 problems; Suggested.lean unchanged and elaborates with sorry warnings only. One small correction: the supplier contracts omit the library declarations G2.12 cites.",
+  "text": "4fc3c52c771db190",
+  "supplier_gaps": "add"
+ }
+}
