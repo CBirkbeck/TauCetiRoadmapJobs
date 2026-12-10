@@ -5610,16 +5610,22 @@
       "needs": "Boecherer's criterion (Boecherer 1989, Theorem 5): a Siegel cusp eigenform F of weight k = n/2 + nu for Sp_2g(Z) lies in the image of the theta map with pluriharmonic coefficients of determinant weight nu from even unimodular lattices of rank n exactly when gamma_g^k(s) C_g(n/2 + s, nu) L(n/2 - g + 2s, F, St) / omega_g(n/2 + 2s) has a finite nonzero value at s = 0."
     },
     {
-      "slug": "integral-spinor-norm-units",
-      "supplier": "GeometryOfNumbersAndQuadraticArithmetic",
-      "section": "2.4",
-      "needs": "For p = 2 and every regular quadratic form q on Z_2^n (nondegenerate, or of odd rank with unit half-discriminant), the spinor norm of every element of SO(q)(Z_2) lies in the image of Z_2^x in Q_2^x/Q_2^x2, proved by lifting to GSpin(q)(Z_2); for p odd GeometryOfNumbersAndQuadraticArithmetic 2.4.2 already supplies it."
-    },
-    {
       "slug": "conway-group-average-charpoly",
       "supplier": "CFSGBasicProperties",
       "section": "P2-L",
       "needs": "The average characteristic polynomial of Conway's group O(Leech) on Leech tensor Q, (1/|O(Leech)|) sum over gamma in O(Leech) of det(t - gamma) = t^24 + t^16 + t^12 + t^8 + 1, from the conjugacy classes of O(Leech) and the character of its 24-dimensional representation."
+    },
+    {
+      "slug": "sp2g-lowest-weight-modules",
+      "supplier": "AutomorphicFormsOnReductiveGroups",
+      "section": "6.8",
+      "needs": "For every dominant k = (k_1 >= ... >= k_g >= 0) the irreducible unitary lowest-weight module rho_k of Sp_2g(R) with lowest K-type of highest weight k, the Enright-Howe-Wallach criterion that it exists exactly when k_g >= g - u - v/2 (with u = #{i : k_i = k_g}, v = #{i : k_i = k_g + 1}), its infinitesimal character 0, +-(k_i - i), and its identification with the holomorphic discrete series when k_g > g."
+    },
+    {
+      "slug": "split-orthogonal-regular-form",
+      "supplier": "ReductiveGroups",
+      "section": "Layer 9",
+      "needs": "The identification of the pinned Chevalley-Demazure groups of types B_n and D_n over Z with the special orthogonal group schemes of the regular forms x_1 x_{2n+1} + ... + x_n x_{n+2} + x_{n+1}^2 (odd rank 2n + 1) and x_1 x_{2n} + ... + x_n x_{n+1} (even rank 2n) respectively, compatible with points over Z_2."
     }
   ],
   "requests": [
