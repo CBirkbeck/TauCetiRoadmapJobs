@@ -1,0 +1,30 @@
+{
+ "review": {
+  "status": "accepted",
+  "reviewer": "independent-review-PRREVIEW-PurityForFlatCohomology~26",
+  "head": "769a74a415ea79e7d0cdb9e8ed51907ffcb6e23c",
+  "pr": 2272,
+  "folder": "PurityForFlatCohomology",
+  "date": "2026-12-10",
+  "findings": 0,
+  "blocking": 0,
+  "corrections": 1,
+  "format_notes": 2,
+  "notes": "incremental re-review of 3 changed lines since 78fa45e: the changed bullet on §7.10 checked against the consumer's Conventions at this head (previous C01 repaired); previous C02, N01, N02 not repaired and carried as C01, N01, N02; §3.4 checked against CS24 Corollaries 5.3.7 and 5.3.8 because the consumer newly cites it; title and description read against the head and the diff against main, no sentence contradicted; automatic checks all passed, dependency check 0 problems, Suggested.lean elaborates with 15 sorry warnings only; no change outside the pull request's three folders.",
+  "text": "f4145ea31dba471b",
+  "carried": {
+   "from": "769a74a415ea79e7d0cdb9e8ed51907ffcb6e23c",
+   "head": "83a577b8a15bde9116e705227e6b7e7baef7a1ad",
+   "findings": 1,
+   "lines": 4,
+   "folders": [
+    "PurityForFlatCohomology"
+   ],
+   "corrections": true
+  },
+  "rewrote": {
+   "from": "d61da61d35ec2c2f",
+   "to": "f4145ea31dba471b"
+  }
+ }
+}
