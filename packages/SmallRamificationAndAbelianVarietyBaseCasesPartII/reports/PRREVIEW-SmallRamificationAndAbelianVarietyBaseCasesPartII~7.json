@@ -1,0 +1,17 @@
+{
+ "review": {
+  "status": "accepted",
+  "reviewer": "independent-review-PRREVIEW-SmallRamificationAndAbelianVarietyBaseCasesPartII~7",
+  "head": "e8a2a568628966bbfcafd05e6899114592bad354",
+  "pr": 5289,
+  "folder": "SmallRamificationAndAbelianVarietyBaseCasesPartII",
+  "date": "2026-12-10",
+  "findings": 0,
+  "blocking": 0,
+  "corrections": 4,
+  "format_notes": 0,
+  "notes": "review of the change against main: 22 changed lines since e63e000. Checked the four new supplier sections the change cites (FiniteFlatGroupsAndIntegralPadicHodgeTheory R07.3.20-R07.3.22 and R07.6.11) against their uses in sections 1.7, 2.3, 2.5 and 2.6, with computed instances at p=3, r=1 and p=7, r=3; Fontaine93 locators of the changed sections (Theorem 2, sections 2.3, 2.5, 2.6, 3.8); the previous review's remark (not repaired, untouched text); the dependency check (0 problems); elaboration (two sorry warnings only); the automatic checks (all passed; two inherited gaps listed as one correction); the pull request's text (one sentence corrected).",
+  "text": "82b4cc9ca71cd02c",
+  "supplier_gaps": "add"
+ }
+}
