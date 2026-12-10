@@ -1,0 +1,26 @@
+{
+ "review": {
+  "status": "accepted",
+  "reviewer": "independent-review-PRREVIEW-ConeComplexesAndSubdivisions~4",
+  "head": "d10fca876a78ac59ba69e547ab26223dfdd63773",
+  "pr": 4702,
+  "folder": "ConeComplexesAndSubdivisions",
+  "date": "2026-12-10",
+  "findings": 0,
+  "blocking": 0,
+  "corrections": 1,
+  "format_notes": 2,
+  "notes": "incremental re-review of 90 changed lines since b098b63. Checked: the new section 10.4 (statement, route, both Checks recomputed: values 8,6,8 and 12,8,12, interval counts, vertex-order increments), the changed standing hypothesis of Layer 10, the Scope and Downstream-consumer lines, against 1.1, 1.4, 2.1, 2.4, 4.1-4.3, 9.1-9.3, 10.1; hpps2021 Theorem 4.11 and Lemma 4.24 read at their locators; ToroidalSemistableReduction 1.3 and its contract read at its open head; previous C01 repaired, N01 carried; pull request text agrees with the head; automatic checks all pass, depcheck 0 problems, no outside-folder change, Suggested.lean unchanged and elaborates with sorry as the only warning.",
+  "text": "57c0636de932c674",
+  "carried": {
+   "from": "d10fca876a78ac59ba69e547ab26223dfdd63773",
+   "head": "18c4af83b0ec5f9694b1adc442c413707f768355",
+   "findings": 1,
+   "lines": 4,
+   "folders": [
+    "ConeComplexesAndSubdivisions"
+   ],
+   "corrections": true
+  }
+ }
+}
