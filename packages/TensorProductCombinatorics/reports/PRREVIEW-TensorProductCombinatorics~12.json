@@ -1,0 +1,17 @@
+{
+ "review": {
+  "status": "accepted",
+  "reviewer": "independent-review-PRREVIEW-TensorProductCombinatorics~12",
+  "head": "5c0b8084eea8ea66bea6cd15b479a07d7e8b2677",
+  "pr": 5317,
+  "folder": "TensorProductCombinatorics",
+  "date": "2026-12-10",
+  "findings": 0,
+  "blocking": 0,
+  "corrections": 5,
+  "format_notes": 0,
+  "notes": "review of the change against main: 136 changed lines since 32c9f79. Checked: all 15 citations that replace the five gap tokens (SchurWeyl 7.1-7.2, 7.5, 7.10, 7.11; ClassicalGroups Layer 6A; Tau Ceti isEmpty_lrTableau_of_card_ne), each found and stating what is used, and the 4 other supplier citations of the changed 2.3 and 8.2 (ClassicalGroups Layers 3-4 and 6, ReductiveGroups Layer 6: stating what is used; RootSystems Layer 5: does not state the type-A sum-zero model, untouched text, C05); seeded sample where it falls in changed text (2.3: KTW positive proof Thm 1, KT I Thm 4 with App. 2 Prop. 4); record of layers and items (none removed); pull request text; adversarial rows for every changed statement and the four headlines; depcheck 0 problems; elaboration 22 sorry warnings, no error; worker's automatic checks all passed. Corrections: stale Suggested.lean docstring on 2.7 (C01), 8.2 does not name SchurWeyl's semistandard evacuation (C02); untouched text: Tau Ceti hive declarations not named in the README (C03), 7.2 Check factor (C04), RootSystems Layer 5 cited for a type-A model it does not state (C05).",
+  "text": "69488c50cd567078",
+  "supplier_gaps": "add"
+ }
+}
