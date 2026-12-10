@@ -1,0 +1,26 @@
+{
+ "review": {
+  "status": "accepted",
+  "reviewer": "independent-review-PRREVIEW-HeckeStacksAndLocalShtukas~9",
+  "head": "805936a14532bcb80db9adc1364590934bec03b7",
+  "pr": 4856,
+  "folder": "HeckeStacksAndLocalShtukas",
+  "date": "2026-12-10",
+  "findings": 0,
+  "blocking": 0,
+  "corrections": 0,
+  "format_notes": 0,
+  "notes": "review of the change against main: 146 changed lines since cc01c42; checked the repaired sections HS2.19-HS2.20, the rewritten scope sentence and every added list line; the previous review's R01-R04 are repaired (B(G,mu^-1); generic fibre as a disjoint union over Pi_G; prekimberlite with reduction the affine Deligne-Lusztig variety; quasi-parahoric local model via GeometricSatakeAndFusion 0.32), C01-C03, C05-C07 and N01 repaired, C04 deferred (D01 stands); 12 source locators read in the arXiv texts of PaRa26, GLX and DvHKZ; 13 supplier citations of the changed sections resolved at this head (ReductiveGroupsPartII RG2.3.3-RG2.3.4, DiamondsAndVStacksPartII D9.6/D9.8, GeometricSatakeAndFusion 0.31/0.32/0.37/4.17, PadicHodgeTheory Layer 7, BunGAndNewtonStrata 1.23); adversarial table with computed values for every changed statement; seeded sample where it falls in changed text (BunGAndNewtonStrata), the other targets lie in untouched text; record kept (no layer or heading removed); the worker's automatic checks passed on this head; depcheck rerun 0 problems; lake env lean on Suggested.lean exits 0 with no output (file unchanged, declares nothing); no small correction and no format note",
+  "deferred": [
+   {
+    "id": "D01",
+    "severity": "",
+    "title": "C04: the étale exact sequence `1→𝒢°→𝒢→i_*π₀(𝒢)→1` of HS2.20(1) would be a new unit at the end of ReductiveGroupsPartII RG2.3 (after §RG2.3.8), and the Liu–Zhu rigidity of HS2.19(3) a new unit at the e",
+    "where": "ReductiveGroupsPartII end of RG2.3; PadicHodgeTheory end of Layer 7",
+    "raised": "PRREVIEW-HeckeStacksAndLocalShtukas~8"
+   }
+  ],
+  "text": "b72e94bbb63adbd7",
+  "supplier_gaps": "add"
+ }
+}
