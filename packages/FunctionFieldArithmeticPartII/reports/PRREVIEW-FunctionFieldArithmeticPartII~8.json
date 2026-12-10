@@ -1,0 +1,17 @@
+{
+ "review": {
+  "status": "accepted",
+  "reviewer": "independent-review-PRREVIEW-FunctionFieldArithmeticPartII~8",
+  "head": "bcc3230433d54b29372162668e21070d61734f16",
+  "pr": 5304,
+  "folder": "FunctionFieldArithmeticPartII",
+  "date": "2026-12-10",
+  "findings": 0,
+  "blocking": 0,
+  "corrections": 3,
+  "format_notes": 2,
+  "notes": "review of the change against main: 14 changed lines since 88b1f7a. Checked the two gap closures: AlgebraicCurves §12F (cited by §§6.5, 6.7 and the contract) and AlgebraicVectorBundles §1.3 (cited by §1.64 and the contract) exist at this head, cover the hypotheses used and state what is cited (sign, weighted degree, product of coordinates, unit coordinate 1). Adversarial table with computed values for every changed statement and the three headlines; a citation table of 12 rows. YZ19 Lemma A.5 (p. 518) checked: the source's printed ratio is a misprint, and the roadmap's reciprocal is correct. Pinned declarations opened. Merge base against head: no layer, item or declaration removed. Seeded sample: no target in changed text. Automatic checks all passed; depcheck: 0 problems; Suggested.lean elaborates with only sorry warnings. Remarks: C01 *Needs:* lines omit AlgebraicVectorBundles §1.3; C02 five inherited gaps (untouched); C03 nonexistent convInv_apply (untouched); N01 bare §1.3 in the contract; N02 line-number locators (untouched).",
+  "text": "7860b0943b30d6ee",
+  "supplier_gaps": "add"
+ }
+}
