@@ -1,0 +1,17 @@
+{
+ "review": {
+  "status": "needs_changes",
+  "reviewer": "independent-review-PRREVIEW-GolombRulersAndPlanarGapCertificates~3",
+  "head": "066ed98d7b538a6ad93ee5ba6b4c6c36c9595fa2",
+  "pr": 5288,
+  "folder": "GolombRulersAndPlanarGapCertificates",
+  "date": "2026-12-10",
+  "findings": 4,
+  "blocking": 4,
+  "corrections": 8,
+  "format_notes": 5,
+  "notes": "Full review. All 15 sampled targets and the headline theorems recomputed by hand or by script: ledger identity (also on a non-Sidon set), Hall route and common centre, cuts, gap division, exact coefficients C2, C3, C5, score certificates at q = 32768, 81, 625, the joint coefficient, the two-window envelope and constants, Singer-orbit minima at q = 32, 64, 81, 128, RelaxMax(0..4), J(17,28), J(17,29). One Lean target is false (3.2.2). Sources: Jones Example 2.7 read and confirmed; Hall-Ryser, Hall, Lu, the manuscript and OEIS could not be read. Supplier citations resolved against SidonSetsAndLinearEquations on main; dependency check clean. Automatic checks: the targeted build fails because the branch's Tau Ceti pin (358314d) lacks the Sidon modules, raised as R01; LaTeX and import notes are format notes; the pull-request-number scan set aside. Suggested.lean could not be elaborated, so the signature comparison and the one-tactic probe were done by reading.",
+  "text": "bc197655c5097365",
+  "supplier_gaps": "add"
+ }
+}
