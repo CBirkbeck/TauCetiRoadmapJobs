@@ -1,0 +1,17 @@
+{
+ "review": {
+  "status": "needs_changes",
+  "reviewer": "independent-review-PRREVIEW-ComplexComparisonPartII~49",
+  "head": "858b07dede9cb68e637e294c90aff6e13da29d8c",
+  "pr": 4811,
+  "folder": "ComplexComparisonPartII",
+  "date": "2026-12-10",
+  "findings": 2,
+  "blocking": 2,
+  "corrections": 2,
+  "format_notes": 3,
+  "notes": "review of the change against main: 47 changed lines since 5255483. Checked: the new C5.8 (statement, route, four Checks) against Batyrev-Cox arXiv:alg-geom/9306011v1 Section 10 (Theorems 10.6 and 10.13, Lemma 10.7, Definition 10.9, Proposition 10.11, Remark 10.14); the internal citations properPureHodge, regularSingularDeRhamComparison, CanonicalLogExtension and properDeRhamBetti; the added consumer line (MordellLawrenceVenkateshPartII 8.6 at the head) and reference line; ownership of the Gysin map, the smooth-divisor residue sequence and Bott vanishing across roadmaps and the pinned libraries; the pull request text. None of the 15 seeded sample targets lies in the changed passages. Automatic checks: build at the pins gives sorry warnings plus one deprecation warning in untouched Suggested.lean line 167; dependency check 31 roadmaps, 148 edges, 0 problems. Findings: R01 Batyrev-Cox generality overclaimed (middle degree is an exact sequence); R02 Gysin map, residue sequence and Bott vanishing unowned.",
+  "text": "a1809699695d3f09",
+  "supplier_gaps": "add"
+ }
+}

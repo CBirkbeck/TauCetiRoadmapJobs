@@ -221,3 +221,21 @@ licence_class = "author-page"
 status = "certified"
 accessed = "2026-11-24"
 cited_for = ["C5.4j"]
+
+[[source]]
+id = "BC"
+authors = "Victor V. Batyrev, David A. Cox"
+title = "On the Hodge Structure of Projective Hypersurfaces in Toric Varieties"
+year = 1993
+arxiv = "alg-geom/9306011v1"
+locator_scheme = "theorem"
+locator = "Theorem 10.6 and proof, pp. 31-32; Theorem 10.13 and Remark 10.14, p. 34"
+url = "https://arxiv.org/abs/alg-geom/9306011v1"
+fetched_from = "https://arxiv.org/pdf/alg-geom/9306011v1"
+fetched_at = "2026-12-10T10:48:07Z"
+sha256 = "902d7002fde43e786122cb1c11cf792c31eba1f27ea911e998234172b92b937f"
+licence_class = "open-repository"
+status = "certified"
+accessed = "2026-12-10"
+version_note = "arXiv v1"
+cited_for = ["C5.8"]
