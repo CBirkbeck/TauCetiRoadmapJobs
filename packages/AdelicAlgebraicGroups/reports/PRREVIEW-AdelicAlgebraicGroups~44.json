@@ -1,0 +1,25 @@
+{
+ "review": {
+  "status": "accepted",
+  "reviewer": "independent-review-PRREVIEW-AdelicAlgebraicGroups~44",
+  "head": "46dbfa0a691b6b841df9613b014a4b197f836990",
+  "pr": 5162,
+  "folder": "AdelicAlgebraicGroups",
+  "date": "2026-12-10",
+  "findings": 0,
+  "blocking": 0,
+  "corrections": 1,
+  "format_notes": 3,
+  "notes": "incremental re-review of 10 changed lines since 5556c3e: the compact open clause of 1.6 recomputed without the dropped hypothesis (G_m with U = ker chi_3 chi_5, GL2, a non-compact control); the Tau Ceti continuity lemma of the finite local projection opened at the pin in the namespace the three changed passages name; the changed Needs line's citation of GlobalNumberFields Layer 4 resolved; the previous small correction C02 repaired, C01 and the three format notes carried. Title and description checked against the head (section count, files changed, citations of this roadmap by HilbertModularForms, pins, conflicting open pull requests): no sentence contradicted. Automatic checks all passed; dependency check 0 problems; Suggested.lean elaborates with sorry warnings only.",
+  "text": "7c8ea79ab9d12eb2",
+  "supplier_gaps": "add",
+  "carried": {
+   "from": "46dbfa0a691b6b841df9613b014a4b197f836990",
+   "head": "46dbfa0a691b6b841df9613b014a4b197f836990",
+   "findings": 1,
+   "lines": 0,
+   "folders": [],
+   "corrections": true
+  }
+ }
+}
