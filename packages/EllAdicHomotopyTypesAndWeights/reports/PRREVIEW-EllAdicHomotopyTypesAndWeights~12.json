@@ -1,0 +1,28 @@
+{
+ "review": {
+  "status": "accepted",
+  "reviewer": "independent-review-PRREVIEW-EllAdicHomotopyTypesAndWeights~12",
+  "head": "340fcd3d780057648e33c6c8acd76f7d6259dca2",
+  "pr": 4811,
+  "folder": "EllAdicHomotopyTypesAndWeights",
+  "date": "2026-12-10",
+  "findings": 0,
+  "blocking": 0,
+  "corrections": 2,
+  "format_notes": 1,
+  "notes": "incremental re-review of 53 changed lines since a1addea. Checked: the seven changed paragraphs of the supplier contracts with Mathlib and Tau Ceti, each of 41 library declarations opened in its named file at the pins of the lake manifest (two corrected file paths confirmed); the previous C01 is repaired, N01 carried; four cross-roadmap citations in the changed lines resolved on main; the seeded sample has no target in the changed passages; dependency check 0 problems; all automatic checks passed; Suggested.lean elaborates with no output; no change outside the pull request's own folders; description checked against the head (C01); inherited supplier gaps listed once (C02).",
+  "text": "b2a3d9f0bc2059b7",
+  "supplier_gaps": "add",
+  "carried": {
+   "from": "340fcd3d780057648e33c6c8acd76f7d6259dca2",
+   "head": "82a9bc7a37b76c591735c7d8356d2f754630eaf3",
+   "findings": 2,
+   "lines": 10,
+   "folders": [
+    "EllAdicHomotopyTypesAndWeights"
+   ],
+   "corrections": true,
+   "onto": "e2faae5b64b7cffd0ca7ba237c7691295f27a1b5"
+  }
+ }
+}
