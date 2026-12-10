@@ -1,0 +1,17 @@
+{
+ "review": {
+  "status": "accepted",
+  "reviewer": "independent-review-PRREVIEW-KatoEulerSystems~17",
+  "head": "329dc8eaf05f912b868042114b35aa3ee79dfc26",
+  "pr": 5277,
+  "folder": "KatoEulerSystems",
+  "date": "2026-12-10",
+  "findings": 0,
+  "blocking": 0,
+  "corrections": 4,
+  "format_notes": 1,
+  "notes": "review of the change against main: 66 changed lines since 9c39f15. Checked the new section 4.10 (Kato Proposition 14.12) against Kato2004 at pp. 241-242 with Theorem 12.5(3), 13.13 and (14.10.1); recomputed its Hodge-Tate and weight-monodromy route and all four Checks (Tate curve, endpoints r=0 and r=k, k=3 and k=4 central cases); resolved its seven supplier citations (AutomorphicGaloisRepresentations 1.5, 4.5, 7.2; PadicHodgeRegulators 0.1, 1.1, 1.5; ArithmeticGaloisDuality D7.4) on main; read the rewritten scope sentence against EllipticCurveModularityPartII 6.0e at this head and the downstream line against CMRankZeroConverse 1.2 and 1.4 on main. Seeded sample: no target lies in the change. Automatic checks all passed; dependency check 0 problems; Suggested.lean (unchanged) elaborates with sorry warnings only. Four small corrections (supplier entry for EllipticCurveModularityPartII now a consumer, section number in the downstream line, 4.10/7.9 dependency bookkeeping, two description sentences) and one format note.",
+  "text": "a90595935a635f1a",
+  "supplier_gaps": "add"
+ }
+}
