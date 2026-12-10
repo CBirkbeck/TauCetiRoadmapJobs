@@ -1,0 +1,17 @@
+{
+ "review": {
+  "status": "accepted",
+  "reviewer": "independent-review-PRREVIEW-UnboundedOperators~14",
+  "head": "9824995c5e24cb930d185437649572f541e8030e",
+  "pr": 5316,
+  "folder": "OperatorTheory/UnboundedOperators",
+  "date": "2026-12-10",
+  "findings": 0,
+  "blocking": 0,
+  "corrections": 5,
+  "format_notes": 1,
+  "notes": "review of the change against main: 87 changed lines since d0f41ab. Checked the three added sections (1.9 spectral measure of id[P], 3.6 Weyl's criterion, 4.10 form cores and Rayleigh infima on reducing subspaces) and the five added list lines; adversarial table of 20 rows with computed values; all 7 SelfAdjointSpectralTheory citations on main and 18 pinned declarations opened; seeded sample where the change falls: 4.10 (derived, no locator), affected 1.2 and 4.7 locators and Teschl Lemma 6.17 p.145 read and matching; Lean probe: the three statements elaborate at the pins and the 4.10 form-core clause is proved from the cited Tau Ceti declarations; automatic checks all pass; depcheck 0 problems; Suggested.lean elaborates with 22 sorry warnings only. Two small corrections in changed text (consumer line omits Schrodinger 2.1's use of 4.10; 3.6 Needs should name the parts of 3.2 used), three on untouched text (stale Suggested.lean docstring on P_A; two items the pin proves lack In Tau Ceti lines; three library names absent at the pin), one format note.",
+  "text": "3dd07a459e7d8a69",
+  "supplier_gaps": "add"
+ }
+}
