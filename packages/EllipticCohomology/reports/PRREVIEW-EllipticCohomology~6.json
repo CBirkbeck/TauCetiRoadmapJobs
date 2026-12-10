@@ -1,0 +1,17 @@
+{
+ "review": {
+  "status": "needs_changes",
+  "reviewer": "independent-review-PRREVIEW-EllipticCohomology~6",
+  "head": "1b862162672f7709eac3023b80407ebbae8e5b92",
+  "pr": 5314,
+  "folder": "EllipticCohomology",
+  "date": "2026-12-10",
+  "findings": 2,
+  "blocking": 2,
+  "corrections": 0,
+  "format_notes": 1,
+  "notes": "review of the change against main: 311 changed lines since 8671a3a. Checked the six new units (E2.6, E3.1, E5.1-E5.3, E6.1), the two new supplier subsections, the new Tau Ceti, ModularCurves and downstream paragraphs; recomputed automorphism groups, point and orbit counts and every new Check; opened 15 cited supplier sections and the two Tau Ceti and one Mathlib declaration at the pins; read Goerss Theorem 3.6 (lacks the mapping-space clause, R02) and Lurie Elliptic Cohomology II Theorem 5.0.2; seeded sample E4.U checked against Carrick-Davies-van Nigtevecht Props 5.4, 5.9, 6.19, 7.2, Lemma 5.7, Notation 5.10, Cor 5.11, all match. Automatic checks all passed; dependency check 0 problems at section level, but E5.3 and StableHomotopyKTheory 7.31 make the two roadmaps cite each other (R01). Suggested.lean unchanged and elaborates with sorry warnings only. One question (commutative rectification in GeneralizedCohomology G2.11) and one format note (pin hash).",
+  "text": "4fc3c52c771db190",
+  "supplier_gaps": "add"
+ }
+}
