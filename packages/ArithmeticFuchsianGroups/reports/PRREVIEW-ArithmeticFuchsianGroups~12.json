@@ -1,0 +1,17 @@
+{
+ "review": {
+  "status": "accepted",
+  "reviewer": "independent-review-PRREVIEW-ArithmeticFuchsianGroups~12",
+  "head": "0e8b065472a9af237dffb24d3874f13d237254df",
+  "pr": 5144,
+  "folder": "ArithmeticFuchsianGroups",
+  "date": "2026-12-10",
+  "findings": 0,
+  "blocking": 0,
+  "corrections": 0,
+  "format_notes": 2,
+  "notes": "incremental re-review of 0 changed lines since 4f8d072; this round checked the pull request's title and description against the head: the section table (12 sections, 6 READMEs, no Lean file), the skipped ids 1.6 and 1.7, every removed line of the six READMEs against the description's list of amended text (QuaternionicModularForms 5 lines, HilbertModularVarietiesAndShimuraCurves 3 lines, all others grown at the end), the list of eight conflicting open pull requests, no change outside the six folders; all agree. Adversarial rows computed for section 1.8 (norm to Q and signs on Q(sqrt 2), (-1, sqrt 2), x = j) and TauCeti.RealSplitting opened at the pin. Automatic checks re-run: all pass except the report that the changes in the five sibling folders are not supplier additions, set aside (those folders are the pull request's own); dependency check 0 problems; Suggested.lean elaborates with 17 sorry warnings only. Seeded sample falls in no changed passage. Two format notes (six undeclared names in code font, carried; the label 'FuchsianOrbifolds L2.1' for its section 2.1).",
+  "text": "0495013cb3e15b39",
+  "supplier_gaps": "add"
+ }
+}
