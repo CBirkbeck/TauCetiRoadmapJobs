@@ -1,0 +1,16 @@
+{
+ "review": {
+  "status": "accepted",
+  "reviewer": "independent-review-PRREVIEW-SchemeAndStackFoundations~126",
+  "head": "8206d6e37594ed71bf5ff36757ae04a14826745b",
+  "pr": 4787,
+  "folder": "SchemeAndStackFoundations",
+  "date": "2026-12-10",
+  "findings": 0,
+  "blocking": 0,
+  "corrections": 5,
+  "format_notes": 2,
+  "notes": "review of the change against main: 155 changed lines since 8767275. Checked the new 1.26 (coarse moduli of finite locally free groupoid and group-scheme quotients), 1.27 (graded quasi-coherent algebras on stacks) and the Downstream consumers sentence. Verified Stacks 106.12.2/106.12.3/106.13.2/106.13.4/106.13.6 and Rydh (4.1) locators (seeded target 1.26) plus 1.14/1.21 tags, and opened 27 Mathlib/Tau Ceti declarations at the pins. Recomputed every Check and the route (A^G for constant, mu_p and G_m actions, flat versus non-flat base change of invariants, the antipode identification, universes of yonedaEquiv, the Sym L counterexample). Resolved the WeightedBlowUps citations and the QuasicoherentSheavesOnPrestacks citations at the head of #2450; that pull request adds different 1.26/1.27 and conflicts with this head (C01). Automatic checks: the gate passes except the outside-folder flag on the pull request's own WeightedBlowUps folder (set aside); depcheck 33 roadmaps, 163 edges, 0 problems; Suggested.lean (unchanged) elaborates with sorry warnings only.",
+  "text": "519c6c79594d6bd3"
+ }
+}
