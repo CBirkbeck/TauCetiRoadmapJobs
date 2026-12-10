@@ -1,0 +1,28 @@
+{
+ "review": {
+  "status": "accepted",
+  "reviewer": "independent-review-PRREVIEW-ArithmeticFuchsianGroups~10",
+  "head": "389e90fdf7dd82142db6004140ad3a2f794a7991",
+  "pr": 5144,
+  "folder": "ArithmeticFuchsianGroups",
+  "date": "2026-12-10",
+  "findings": 0,
+  "blocking": 0,
+  "corrections": 2,
+  "format_notes": 1,
+  "notes": "review of the change against main: 351 changed lines since 280fad0. Checked: every statement, route and Check of the new sections 1.8 and 1.9 recomputed (18 rows of computed values); the seeded sample where it falls in the change (1.8, 1.9; they carry no locator; Voight 38.2.6-38.2.10, 38.3.1, Prop. 38.3.8 and Main Thm 38.4.3 read at the text); 59 Mathlib and Tau Ceti declarations opened at the pins; the cross-roadmap citation FuchsianOrbifolds 0.2 resolved on main; merge-base record intact (no layer or item removed or renumbered); description read against the head; overlap report and closest roadmaps read, nothing shared; dependency check 0 problems; Suggested.lean (unchanged) elaborates with sorry warnings only. Automatic checks: two set aside as false positives (Tau Ceti library names read as the roadmap's own; the pull request's own other folders reported as outside changes). Same head as the previous review: its two small corrections and one format note stand (no source cited for 1.8-1.9; 1.9 mixes Tau Ceti's RealSplitting/normOneImage with the copies of Suggested.lean; six undeclared names in code font). One licence question left to the human reviewers.",
+  "text": "4dea26aaf865fc53",
+  "supplier_gaps": "add",
+  "carried": {
+   "from": "389e90fdf7dd82142db6004140ad3a2f794a7991",
+   "head": "1aaeda4c7dda8be6db541f7f5f977fe208940175",
+   "findings": 2,
+   "lines": 58,
+   "folders": [
+    "ArithmeticFuchsianGroups"
+   ],
+   "corrections": true,
+   "onto": "15d8cfdfc4002a4fa4d91f02e9b85b62dcea84c2"
+  }
+ }
+}
