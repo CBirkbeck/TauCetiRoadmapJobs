@@ -1,0 +1,16 @@
+{
+ "review": {
+  "status": "accepted",
+  "reviewer": "independent-review-PRREVIEW-ToroidalEmbeddings~5",
+  "head": "2c21dcbb4f3a7931851ede02b5d631c75a898323",
+  "pr": 4801,
+  "folder": "ToroidalEmbeddings",
+  "date": "2026-12-10",
+  "findings": 0,
+  "blocking": 0,
+  "corrections": 0,
+  "format_notes": 0,
+  "notes": "incremental re-review of 0 changed lines since 567071b. Checked: the previous small correction (repaired in the description's summary); the title and description against this head and against the CrystallineCohomology change, hunk by hunk (13 deleted lines accounted for, four sections, contracts, consumers and references as described); the citations CR.5:log-algebra.7-10 at this head; none of the fifteen sampled targets falls in a changed passage. Automatic checks all passed; depcheck 0 problems; Suggested.lean elaborates with two sorry warnings only. One fact for the human reviewers.",
+  "text": "5ed4455aa3ddd9a4"
+ }
+}
