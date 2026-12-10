@@ -1,0 +1,30 @@
+{
+ "review": {
+  "status": "accepted",
+  "reviewer": "independent-review-PRREVIEW-LocalGaloisDeformationRingsPartII~6",
+  "head": "e8a2a568628966bbfcafd05e6899114592bad354",
+  "pr": 5289,
+  "folder": "LocalGaloisDeformationRingsPartII",
+  "date": "2026-12-10",
+  "findings": 0,
+  "blocking": 0,
+  "corrections": 2,
+  "format_notes": 1,
+  "notes": "review of the change against main: 16 changed lines since e63e000. Checked: the two gap closures (0.1 Artin normalization of the fundamental character via ClassicalArithmeticCompletion §1.14 and the pinned Tau Ceti tame formula, recomputed on Q_5 and the unramified quadratic extension of Q_2; 3.8 via FiniteFlatGroupsAndIntegralPadicHodgeTheory §R07.4.42, hypotheses and tower matched, negative control computed); 9 cross-roadmap citations resolved; 3 source locators read (BHHMS23 Def. 2.3.1 and Lemma 3.2.8, LLHLM23 Lemma 7.2.10); seeded sample: only 0.1 lies in changed text; dependency check 0 problems; Suggested.lean unchanged and elaborates with sorry as the only warning; worker's automatic checks all passed, six inherited gaps listed once (C02); previous review had no findings. Small corrections: description table omits relative-monodromy-criterion; inherited gaps. Format note: Scope list lacks the two new imports.",
+  "text": "ebe2cb44d49cd116",
+  "supplier_gaps": "add",
+  "carried": {
+   "from": "e8a2a568628966bbfcafd05e6899114592bad354",
+   "head": "a9d952d5f4141bb43a682dfb0481f15c18569e1a",
+   "findings": 2,
+   "lines": 52,
+   "folders": [
+    "LocalGaloisDeformationRingsPartII",
+    "PadicLocalLanglandsForGL2Qp"
+   ],
+   "corrections": true,
+   "outside": true,
+   "onto": "969dc7ea7662ff1867704b227350a55e8c67099b"
+  }
+ }
+}
