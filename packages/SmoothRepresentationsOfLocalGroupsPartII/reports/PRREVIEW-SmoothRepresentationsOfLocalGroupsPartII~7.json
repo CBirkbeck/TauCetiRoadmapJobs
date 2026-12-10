@@ -1,0 +1,17 @@
+{
+ "review": {
+  "status": "needs_changes",
+  "reviewer": "independent-review-PRREVIEW-SmoothRepresentationsOfLocalGroupsPartII~7",
+  "head": "5c0b8084eea8ea66bea6cd15b479a07d7e8b2677",
+  "pr": 5317,
+  "folder": "SmoothRepresentationsOfLocalGroupsPartII",
+  "date": "2026-12-10",
+  "findings": 1,
+  "blocking": 1,
+  "corrections": 0,
+  "format_notes": 2,
+  "notes": "review of the change against main: 23 changed lines since 32c9f79; checked the new section 4.10 (statement, route of (ii) recomputed, four Checks evaluated, Needs line with its five citations resolved on main and at the pins) and the sentence added to the downstream consumers against ExceptionalThetaCorrespondencesForG2 9.5; GS23 checked at printed pp. 27, 28 and 32 (the seeded 4.3, cited by a new Check); the other seeded targets lie in untouched text; one P2 finding: 4.10(i) is stated for every split group but GS23's proof of Lemma 10.3 asserts it only for PGSp6, citing Chan-Savin 2020 Prop. 5, which could not be read; automatic checks all passed; depcheck 0 problems; Suggested.lean unchanged and elaborates with eight sorry warnings only",
+  "text": "69488c50cd567078",
+  "supplier_gaps": "add"
+ }
+}
