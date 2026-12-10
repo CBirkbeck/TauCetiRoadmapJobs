@@ -130,3 +130,21 @@ licence_class = "open-repository"
 status = "certified"
 accessed = "2026-11-09"
 cited_for = ["E1.6"]
+
+[[source]]
+id = "LiuZheng"
+authors = "Yifeng Liu, Weizhe Zheng"
+title = "Enhanced six operations and base change theorem for higher Artin stacks"
+year = 2012
+arxiv = "1211.5948v4"
+locator_scheme = "theorem"
+locator = "Proposition 2.2.4; Remark 2.2.5"
+url = "https://arxiv.org/abs/1211.5948v4"
+fetched_from = "https://arxiv.org/pdf/1211.5948v4"
+fetched_at = "2026-12-10T16:16:54Z"
+sha256 = "ceac019a2be786cd2168ac2ea5e88e97136c0c1e7780684967d6cd09fd1a0e0d"
+licence_class = "open-repository"
+status = "certified"
+accessed = "2026-12-10"
+version_note = "arXiv v4"
+cited_for = ["E3.4, E3.5"]
