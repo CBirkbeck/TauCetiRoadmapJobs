@@ -1,0 +1,31 @@
+{
+ "review": {
+  "status": "accepted",
+  "reviewer": "independent-review-PRREVIEW-HilbertModularForms~12",
+  "head": "46dbfa0a691b6b841df9613b014a4b197f836990",
+  "pr": 5162,
+  "folder": "HilbertModularForms",
+  "date": "2026-12-10",
+  "findings": 0,
+  "blocking": 0,
+  "corrections": 2,
+  "format_notes": 0,
+  "notes": "incremental re-review of 0 changed lines since e0866ca; this round read the pull request's title and description against the head: section count and headings, the one changed paragraph of §2.7, pins, files changed, new citations (GlobalNumberFields Layer 7 unnamed: C01), conflicting pull requests. Changes outside the folder since e0866ca (AdelicAlgebraicGroups §1.6, OrdinaryAutomorphicFormsAndModularityLifting guides, §2.14 Checks and pins) leave the sections this folder cites (§5.4, §2.13) untouched; the §1.6 compact open clause was recomputed on a non-product level. Automatic checks all passed; depcheck 0 problems; Suggested.lean elaborates with eleven sorry warnings only. No seeded-sample target lies in changed text.",
+  "text": "b6344ed22e69cb09",
+  "supplier_gaps": "add",
+  "carried": {
+   "from": "46dbfa0a691b6b841df9613b014a4b197f836990",
+   "head": "bc4bcb902c5fff287b5e13cd6d5b2897e8627240",
+   "findings": 2,
+   "lines": 6,
+   "folders": [
+    "HilbertModularForms"
+   ],
+   "corrections": true
+  },
+  "rewrote": {
+   "from": "7c8ea79ab9d12eb2",
+   "to": "b6344ed22e69cb09"
+  }
+ }
+}
