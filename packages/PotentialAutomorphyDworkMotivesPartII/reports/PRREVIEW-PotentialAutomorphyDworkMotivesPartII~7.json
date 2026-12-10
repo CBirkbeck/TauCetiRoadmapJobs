@@ -1,0 +1,28 @@
+{
+ "review": {
+  "status": "accepted",
+  "reviewer": "independent-review-PRREVIEW-PotentialAutomorphyDworkMotivesPartII~7",
+  "head": "89b57a9ade4a380532aa073f4a01855269fcd10c",
+  "pr": 5059,
+  "folder": "PotentialAutomorphyDworkMotivesPartII",
+  "date": "2026-12-10",
+  "findings": 0,
+  "blocking": 0,
+  "corrections": 3,
+  "format_notes": 0,
+  "notes": "review of the change against main: 14 changed lines since b1afaa5. Checked: the whole diff (Needs lines and use sentences of 9.11 and 9.12, proof sketch of 9.12(2), Layer 9 dependencies, the ModularCurvesPartII contract) against ModularCurvesPartII 6.8 at this head, with computed instances (r >= 7, p != r, determinants, level pq, p = 2, p | r, r = 2); the affected untouched text (9.9, 9.11 sketch, scope and contracts); 7 supplier citations resolved; 5 BCGNT25 locators (pp. 40, 62, 66, 67) read; the seeded sample does not fall in the changed text. Automatic checks all pass (outside-folder lines are the pull request's own folders), depcheck 0 problems, Suggested.lean elaborates with 9 sorry warnings only. Previous review had no findings; its two small corrections are unrepaired (C01 order against 7 open pull requests, C02 scope bullet); C03 lists the 4 supplier gaps inherited from main.",
+  "text": "75993f3ac5eae305",
+  "supplier_gaps": "add",
+  "carried": {
+   "from": "89b57a9ade4a380532aa073f4a01855269fcd10c",
+   "head": "a0878050386486f4f934b45c89b78114531949e1",
+   "findings": 2,
+   "lines": 2,
+   "folders": [
+    "PotentialAutomorphyDworkMotivesPartII"
+   ],
+   "corrections": true,
+   "onto": "79a40f68aee9c6a930ac8e310335e80cb90a1e78"
+  }
+ }
+}
