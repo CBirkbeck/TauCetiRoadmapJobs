@@ -1,0 +1,17 @@
+{
+ "review": {
+  "status": "accepted",
+  "reviewer": "independent-review-PRREVIEW-OpenTightBindingChain~3",
+  "head": "7ac592243dab06ab365f7c6d85d31a76dc6b46c8",
+  "pr": 5258,
+  "folder": "OpenTightBindingChain",
+  "date": "2026-12-10",
+  "findings": 0,
+  "blocking": 0,
+  "corrections": 3,
+  "format_notes": 1,
+  "notes": "incremental re-review of 82 changed lines since b271185. Checked: the eight remarks of the previous review (all repaired); the new statements 1.4 and 2.5 recomputed at N = 0, 1, 2, 4 and probed on a scratch copy; the changed Conventions, summary, Layer 3 and scope sentences; the new supplier citations (GraphSpectra 2.6, SpectralGraphBounds 1.1, Tau Ceti largestEigenvalue_pathGraph at the pin); Nachtergaele-Sims Theorem 1, eqs. (4) and (7) read in arXiv v3, Lieb-Robinson p. 253 not readable (paywalled, context only); the description against the head; automatic checks all passed; dependency check 0 problems; Suggested.lean elaborates with 12 sorry warnings only.",
+  "text": "0af2cc085f408339",
+  "supplier_gaps": "add"
+ }
+}
