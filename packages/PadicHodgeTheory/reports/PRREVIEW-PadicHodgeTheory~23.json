@@ -1,0 +1,17 @@
+{
+ "review": {
+  "status": "needs_changes",
+  "reviewer": "independent-review-PRREVIEW-PadicHodgeTheory~23",
+  "head": "858b07dede9cb68e637e294c90aff6e13da29d8c",
+  "pr": 4811,
+  "folder": "PadicHodgeTheory",
+  "date": "2026-12-10",
+  "findings": 2,
+  "blocking": 2,
+  "corrections": 3,
+  "format_notes": 1,
+  "notes": "review of the change against main: 41 changed lines since 5255483. Checked the new sections 4.6 (Hodge-Tate cocharacter, sound) and 8.4 (relative crystalline comparison) and the eight added list lines against ReductiveGroups Layer 1 and the pinned TauCeti.Tannaka.pointsFunctorIsoTensorAutFunctor, CrystallineCohomology CR.7.3, CohomologyComparisons 2.24/6.3, PadicDifferentialEquationsAndRigidCohomology RD.5.109-RD.5.110, PadicLocalLanglandsForGL2Qp 0.2 on main, and the consumer MordellLawrenceVenkateshPartII 0.1/0.5/0.7/7.2. Findings: 8.4 duplicates CohomologyComparisons' relative comparison and contradicts this roadmap's Scope (P2); 8.4 takes Frobenius, convergence and filtration from CR.7.3, which does not state them (P2). Sample locators read in the affected sections (4.4 BC Thms 15.1.2/15.1.7; 7.3 S13 Thm 8.8; 8.1 BC (7.3.1)) and the new LS (Lemma 3.14, Example 5.10) and TT (Prop 5.1(1)) locators, plus TT Prop 5.2/5.4, Thm 5.5 and GR Thm B. Automatic checks all passed; depcheck 0 problems; Suggested.lean elaborates with one sorry warning; README merges cleanly with main.",
+  "text": "a1809699695d3f09",
+  "supplier_gaps": "add"
+ }
+}
