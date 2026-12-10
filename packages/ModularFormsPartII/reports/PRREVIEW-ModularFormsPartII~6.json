@@ -1,0 +1,28 @@
+{
+ "review": {
+  "status": "accepted",
+  "reviewer": "independent-review-PRREVIEW-ModularFormsPartII~6",
+  "head": "55cb48fac3bdf98887ad906d6f476b9f6dceabe7",
+  "pr": 5059,
+  "folder": "ModularFormsPartII",
+  "date": "2026-12-10",
+  "findings": 0,
+  "blocking": 0,
+  "corrections": 2,
+  "format_notes": 1,
+  "notes": "review of the change against main: 10 changed lines since b1afaa5. Checked: the new ModularCurvesPartII §8.8 clause by clause against the contract it replaces and its use in §§5.1 and 5.4 (hypothesis m ≥ 3 against levels ≥ 4, the cusp parameter, the degree formula at N = 2, 3); every supplier citation of the changed lines; 3 CDT25 locators (Lemma 4.2.3, Theorem 4.3.2, (4.3.3)); no sampled target lies in changed or affected text. Automatic checks all pass; dependency check 0 problems; Suggested.lean unchanged and elaborates with 15 sorry warnings, no error. Two small corrections (a pinned Tau Ceti theorem not named in the Needs of §5.1; untouched text: two supplier contracts inherited from main) and one format note.",
+  "text": "75993f3ac5eae305",
+  "supplier_gaps": "add",
+  "carried": {
+   "from": "55cb48fac3bdf98887ad906d6f476b9f6dceabe7",
+   "head": "4d2b9e9045543369aa2036f5f6106095af8f3da0",
+   "findings": 1,
+   "lines": 7,
+   "folders": [
+    "ModularFormsPartII"
+   ],
+   "corrections": true,
+   "onto": "9beb902b4555d25f6ba155f01d631d9c8deca3bb"
+  }
+ }
+}
