@@ -1,0 +1,28 @@
+{
+ "review": {
+  "status": "accepted",
+  "reviewer": "independent-review-PRREVIEW-QuaternionArithmetic~14",
+  "head": "15d8cfdfc4002a4fa4d91f02e9b85b62dcea84c2",
+  "pr": 5144,
+  "folder": "QuaternionArithmetic",
+  "date": "2026-12-10",
+  "findings": 0,
+  "blocking": 0,
+  "corrections": 2,
+  "format_notes": 1,
+  "notes": "review of the change against main: 328 changed lines since 280fad0. The folder is unchanged since the previous review's head. Recomputed every statement and Check of the new section 0.8 (25 table rows with values); opened the 84 pinned Mathlib and Tau Ceti declarations it names; resolved its 2 roadmap citations on main (GlobalNumberFields Layer 4, ClassicalArithmeticCompletion 7.72); checked [V, 27.6.8] for the affected 3.4; no seeded sample target lies in changed text. Dependency check: 0 problems. Suggested.lean elaborates with 30 sorry warnings only. One automatic check set aside as a false positive (a pinned Tau Ceti theorem read as the roadmap's own name). Two small corrections (3.4's needs line omits 0.8; the unit-group comparison is the GL_1(B) case of AdelicAlgebraicGroups AA.1.2) and one format note on untouched text; none blocking.",
+  "text": "144c746a99804320",
+  "supplier_gaps": "add",
+  "carried": {
+   "from": "15d8cfdfc4002a4fa4d91f02e9b85b62dcea84c2",
+   "head": "8fac42736a45e35b7ed5f8ba3ad594b496939988",
+   "findings": 2,
+   "lines": 23,
+   "folders": [
+    "QuaternionArithmetic"
+   ],
+   "corrections": true,
+   "onto": "130edcbf172ecef8676781d8a4cc690f979317c9"
+  }
+ }
+}
