@@ -1,0 +1,17 @@
+{
+ "review": {
+  "status": "needs_changes",
+  "reviewer": "independent-review-PRREVIEW-GolombRulersAndPlanarGapCertificates~4",
+  "head": "88b4bf0191f6a1e94e90628093cb41b1d1d5ae7d",
+  "pr": 5288,
+  "folder": "GolombRulersAndPlanarGapCertificates",
+  "date": "2026-12-10",
+  "findings": 5,
+  "blocking": 5,
+  "corrections": 7,
+  "format_notes": 6,
+  "notes": "Full re-review. Previous findings checked one by one (build not repaired; prefix equivalence and all-planar minima repaired; finite targets partly). Recomputed: the census of invariant planar sets at q=32,64,81,128, the three score certificates, the exact coefficients, the six-order relaxation, the 13-mark witness, relaxed cover maxima for 0-8 gaps, small inventory maxima. Source read: Jones Example 2.7; Hall-Ryser, Hall, Lu and the manuscript not readable. Automatic checks: targeted build fails (finding), LaTeX and import notes kept as format notes, pull-request-number scan set aside; dependency check 0 problems; no elaboration possible.",
+  "text": "bc197655c5097365",
+  "supplier_gaps": "add"
+ }
+}
