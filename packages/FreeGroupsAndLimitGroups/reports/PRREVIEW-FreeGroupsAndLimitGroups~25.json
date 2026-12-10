@@ -1,0 +1,29 @@
+{
+ "review": {
+  "status": "accepted",
+  "reviewer": "independent-review-PRREVIEW-FreeGroupsAndLimitGroups~25",
+  "head": "3afa773455af63210649889c97316c732b9fc4ab",
+  "pr": 2221,
+  "folder": "FreeGroupsAndLimitGroups",
+  "date": "2026-12-10",
+  "findings": 0,
+  "blocking": 0,
+  "corrections": 2,
+  "format_notes": 1,
+  "notes": "incremental re-review of 0 changed lines since 3afa773. Checked: the pull request's title and description against the head and the folder's diff with main (overview paragraphs, six In Tau Ceti lines, items 1-14, locators of item 11, counts of Suggested.lean declarations); the previous report's C01 (repaired) and N01 (not repaired, written again); 11 pin declarations opened; the three elaborable claims of the description's Checks probed in a scratch copy of main's file (five examples elaborate); five IFT locators quoted by the description; elaboration of Suggested.lean (sorry the only warning, 12 theorems); automatic checks all passed; dependency check 0 problems; overlaps re-read, nothing shared. Two small corrections on the description (section 11.6 missing from the list of changed targets; title and description name different layers) and one format note. The seeded sample falls in no changed passage.",
+  "text": "ac3c26336492f9f6",
+  "supplier_gaps": "add",
+  "carried": {
+   "from": "3afa773455af63210649889c97316c732b9fc4ab",
+   "head": "3afa773455af63210649889c97316c732b9fc4ab",
+   "findings": 2,
+   "lines": 0,
+   "folders": [],
+   "corrections": true
+  },
+  "rewrote": {
+   "from": "45faeaa924713575",
+   "to": "ac3c26336492f9f6"
+  }
+ }
+}
