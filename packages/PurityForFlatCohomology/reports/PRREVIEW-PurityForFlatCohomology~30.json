@@ -1,0 +1,31 @@
+{
+ "review": {
+  "status": "accepted",
+  "reviewer": "independent-review-PRREVIEW-PurityForFlatCohomology~30",
+  "head": "b4576c747fea35d4f06ff9a7293bc04ff87f6cf3",
+  "pr": 5331,
+  "folder": "PurityForFlatCohomology",
+  "date": "2026-12-11",
+  "findings": 0,
+  "blocking": 0,
+  "corrections": 1,
+  "format_notes": 1,
+  "notes": "incremental re-review of 25 changed lines since 5797591: the previous report had no finding; its corrections C01-C03 are repaired (locators of §3.8 read in CS24 at pp. 54, 64, 69, 70, 74; §3.8 added to the Needs lines of §§3.4 and 3.6; new fourth item of §3.8 recomputed, exponent r(n-1)+1 checked sharp, route checked against PrismaticCohomologyPartIII §6.34 and TauCeti.Henselization.quotient_pow_bijective at the pin); C04 (three inherited supplier gaps) and N01 carried. Title and description checked against the head and the folder's change: no contradiction. Seeded sample: no target in the changed passages. Automatic checks all passed; depcheck 0 problems; Suggested.lean elaborates with sorry warnings only.",
+  "text": "7ab1fd47fb9acef3",
+  "supplier_gaps": "add",
+  "carried": {
+   "from": "b4576c747fea35d4f06ff9a7293bc04ff87f6cf3",
+   "head": "38d58528a5f3534b9ec2089b54545e10354ed46d",
+   "findings": 1,
+   "lines": 45,
+   "folders": [
+    "PurityForFlatCohomology"
+   ],
+   "corrections": true
+  },
+  "rewrote": {
+   "from": "def8c663ea259804",
+   "to": "7ab1fd47fb9acef3"
+  }
+ }
+}

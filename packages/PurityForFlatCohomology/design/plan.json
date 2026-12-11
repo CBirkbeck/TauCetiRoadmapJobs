@@ -3865,18 +3865,6 @@
    "supplier": "PrismaticCohomologyPartII",
    "section": "Layer 4",
    "needs": "For a perfectoid ring A with a generator ξ of ker θ, the covariant prismatic Dieudonné functor G ↦ 𝕄(G) = Ext¹(G^*, 𝒪_Δ) on the absolute prismatic site is an exact, base-change compatible equivalence from commutative finite locally free A-groups of p-power order to finitely presented p-power-torsion A_inf(A)-modules of projective dimension ≤ 1 with F, V satisfying FV = φ(ξ), VF = ξ, sending μ_{p^n} and ℤ/p^n to A_inf/p^n with (F, V) = (φ, ξφ^{-1}) and (φ(ξ)φ, φ^{-1}), sending p^n-torsion of p-divisible groups to finite projective A_inf/p^n-modules, and agreeing over perfect 𝔽_p-algebras with the crystalline classification of Berthelot, Gabber and Lau (Anschütz–Le Bras, Theorem 5.4; Česnavičius–Scholze §4.2.1, Example 4.2.2)."
-  },
-  {
-   "slug": "ci-defect-additivity",
-   "supplier": "DerivedDeRhamCohomology",
-   "section": "§0.21",
-   "needs": "The complete-intersection defect dim − vdim of Noetherian local rings is additive along flat local homomorphisms (Avramov 1977, Proposition 3.6)."
-  },
-  {
-   "slug": "regular-tower-tilt",
-   "supplier": "PerfectoidQuotientsPartII",
-   "section": "§Q10.1",
-   "needs": "For a perfect field k and R_∞ = W(k)⟦x_1^{1/p^∞},…,x_d^{1/p^∞}⟧/(p − f) as in §Q10.1, the tilt of the p-adic completion of R_∞ is the f′-adic completion of k⟦(x_1^♭)^{1/p^∞},…,(x_d^♭)^{1/p^∞}⟧ for some f′ ∈ (x_1^♭,…,x_d^♭), and the two agree modulo every ideal ((x_1^♭)^{n_1},…,(x_d^♭)^{n_d}) (Česnavičius–Scholze, proofs of Theorems 3.1.3 and 6.2.7)."
   }
  ],
  "sourceIssues": [
