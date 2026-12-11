@@ -3,7 +3,7 @@ roadmap = "AdjointFunctorsAndLocalizations"
 
 [[source]]
 id = "Kerodon"
-authors = "['Jacob Lurie']"
+authors = ["Jacob Lurie"]
 title = "Kerodon: an online resource for homotopy-coherent mathematics (PDF of 25 June 2026)"
 year = 2026
 locator_scheme = "tag"
@@ -17,7 +17,7 @@ status = "certified"
 accessed = "2026-12-11"
 resolution = "https://github.com/TauCetiProject/TauCetiRoadmapJobs/issues/31090#issuecomment-7622618113"
 version_note = "The PDF of 25 June 2026, as the InfinityCategoryTheory family cites it: numbers and four-character tags are those of this PDF; the tag list above is the representative set, and target.md cites further chapter 6 numbers with their tags from the same PDF."
-cited_for = ["Final targets (a)", "Final targets (b)", "Final targets (c)", "Final targets (d)", "Final targets (e)", "Final targets: adjoints through morphism spaces", "Final targets: short morphisms", "Scope: boundary of export (c), Cor. 8.3.4.10"]
+cited_for = ["Layer 1 (§1.1–§1.4; with Def. 1.4.4.1 and Prop. 2.1.5.23)", "Layer 2 (§2.1–§2.3)", "Layer 3 (§3.1)", "Layer 4 (§4.1–§4.4; with Prop. 3.3.6.7 and Prop. 4.4.3.17)", "Layer 5 (§5.1–§5.2)", "Layer 6 (§6.1–§6.2)", "Layer 7 (§7.1; with Prop. 4.9.1.35)", "Layer 8 (§8.1–§8.3)", "Layer 9 (§9.1–§9.2)", "Layer 10 (§10.1)", "Layer 11 (§11.1)", "Layer 12 (§12.1; with Prop. 1.1.4.12)", "Layer 13 (§13.1–§13.2)", "Scope and ownership: boundary with Part YonedaEmbedding, Cor. 8.3.4.10 (tag 04B7)", "Downstream consumers: Cor. 7.2.1.11 (tag 02NA), Cor. 7.2.1.12 (tag 02NB)"]
 
 [[source]]
 id = "HTT"
@@ -25,7 +25,7 @@ authors = ["Jacob Lurie"]
 title = "Higher Topos Theory"
 year = 2009
 locator_scheme = "theorem"
-locator = "Definition 5.2.2.1; Remark 5.2.2.2; Proposition 5.2.2.8; Proposition 5.2.2.12; Proposition 5.2.4.2; Definition 5.2.6.1; Proposition 5.2.6.2; Definition 5.2.7.2; Proposition 5.2.7.4; Proposition 5.2.7.8; Proposition 5.2.7.12"
+locator = "Remark 5.2.1.6 (p. 340); Definition 5.2.2.1 (p. 340); Remark 5.2.2.2 (p. 340); Proposition 5.2.2.8 (p. 343); Proposition 5.2.4.2 (p. 350); Proposition 5.2.6.2 (p. 360); Definition 5.2.7.2 (p. 365); Proposition 5.2.7.4 (p. 365); Proposition 5.2.7.8 (p. 367); Proposition 5.2.7.12 (p. 368)"
 version_note = "Read in the author's revised PDF (running head dated April 9, 2017); theorem numbers are cited from that version."
 url = "https://www.math.ias.edu/~lurie/papers/HTT.pdf"
 fetched_from = "https://www.math.ias.edu/~lurie/papers/HTT.pdf"
@@ -34,4 +34,4 @@ sha256 = "58855f3a0ad6d9c470ded74a38938b9468927592e9ae1209bab6a068e67ede6e"
 licence_class = "author-page"
 status = "certified"
 accessed = "2026-12-11"
-cited_for = ["Final targets (a)", "Final targets (b)", "Final targets (c)", "Final targets (e)", "Final targets: adjoints through morphism spaces"]
+cited_for = ["Conventions (reflective localization, Def. 5.2.7.2)", "§4.2.3, §4.3.3 (Prop. 5.2.7.4)", "§4.2.4 (Prop. 5.2.7.8)", "§5.1.2 (Def. 5.2.2.1, Rem. 5.2.1.6)", "§5.1.3 (Def. 5.2.2.1, Prop. 5.2.2.8)", "§6.1.2 (Prop. 5.2.2.8)", "§6.1.3 (Prop. 5.2.4.2)", "§6.2.2 (Rem. 5.2.2.2)", "§6.2.3 (Prop. 5.2.6.2, core form)", "§9.1.2 (Def. 5.2.7.2)", "§9.1.3 (Prop. 5.2.7.12)", "Scope and ownership: boundary with Part YonedaEmbedding (Prop. 5.2.6.2)"]
