@@ -1,0 +1,17 @@
+{
+ "review": {
+  "status": "accepted",
+  "reviewer": "independent-review-PRREVIEW-NonordinaryCMSpecialValues~16",
+  "head": "7659f4451096a3de8481a0aa3a93b1e487d30e2e",
+  "pr": 5337,
+  "folder": "NonordinaryCMSpecialValues",
+  "date": "2026-12-11",
+  "findings": 0,
+  "blocking": 0,
+  "corrections": 0,
+  "format_notes": 2,
+  "notes": "incremental re-review of 20 changed lines since 1f9774c. Checked: the previous R01, C01 and N01 (all repaired); the changed sentences of §2.5 recomputed against LocalExplicitReciprocity §§LER.2.1–LER.2.2 at h = 1, s_1 = r − 1, on the connected component (inert, ramified, split p) and on the étale component (both sides zero); the new supplier contract's claim that the connection condition is a map of zero spaces; the repointing of the theta unit from PadicFamilies §4.0.1 to KatoEulerSystems §0.0, read at this head; 9 cross-roadmap citations of §§2.1 and 2.5 resolved; KATO04 §15.4 and proof of Proposition 15.9 read; of the seeded sample only §2.6 depends on a changed passage. Dependency check: 0 problems, no cycle through KatoEulerSystems read by hand. Automatic checks all passed on this head, targeted build included; Suggested.lean unchanged from the merge base and not re-elaborated. Pull request text agrees with the head. Kato 1999 not readable (uncertified).",
+  "text": "564c7b555c7027f8",
+  "supplier_gaps": "add"
+ }
+}
