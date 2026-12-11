@@ -1,0 +1,17 @@
+{
+ "review": {
+  "status": "needs_changes",
+  "reviewer": "independent-review-PRREVIEW-HilbertTransformAndLittlewoodPaleyTheory~1",
+  "head": "2b3ca2ca811c9e0bc196db921b1aeffe8188d16b",
+  "pr": 5338,
+  "folder": "HilbertTransformAndLittlewoodPaleyTheory",
+  "date": "2026-12-11",
+  "findings": 1,
+  "blocking": 1,
+  "corrections": 3,
+  "format_notes": 2,
+  "notes": "Full review. Sample: all 11 sections (1.1-4.2). Sources: Potapov-Sukochev Theorem 1 and Section 2 read at the locator; Analysis in Banach Spaces vols I-III are paywalled (uncertified) and the authors' errata page did not answer, so their 24 locators are under Not verifiable and flagged to the human reviewers. Adversarial pass computed on every section (25 table rows: Petermichl factor -8/pi, truncation bound 1.179, reciprocal bound 8.75<9, 324, shape count, hat-extension bound, cot recursion). 22 cross-roadmap citations resolved (UMDSpaces at its open head, the rest on main). Dependency check: 0 problems. Suggested.lean elaborates with sorry as the only warning (98); one-tactic probe closed none. Automatic checks all passed. One finding (P2): operator-Lipschitz theorem stated for compact operators only, narrower than the cited theorem.",
+  "text": "d62be9ae93009f74",
+  "supplier_gaps": "add"
+ }
+}
