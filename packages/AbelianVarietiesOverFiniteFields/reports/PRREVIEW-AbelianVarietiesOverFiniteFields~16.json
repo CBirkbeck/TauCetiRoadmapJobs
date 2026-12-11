@@ -1,0 +1,29 @@
+{
+ "review": {
+  "status": "accepted",
+  "reviewer": "independent-review-PRREVIEW-AbelianVarietiesOverFiniteFields~16",
+  "head": "7550235f655ed60803f1f02b643f7477c1f0931f",
+  "pr": 5319,
+  "folder": "AbelianVarietiesOverFiniteFields",
+  "date": "2026-12-11",
+  "findings": 0,
+  "blocking": 0,
+  "corrections": 1,
+  "format_notes": 0,
+  "notes": "incremental re-review of 0 changed lines since adeab3b. Checked: the pull request's title and description against this head and against main as it is now (counts of units, citations, files and requests; the 8.8 table row and notes); one small correction, the sentence giving the open pull request #4811 as the reason the consumer of 8.8 keeps its token, since #4811 has merged. Recomputed two Checks of 8.8 (784, 3136, Gram determinant 4); reopened 8 library declarations at the pins; resolved the consumer's 12.1 and 12.4 on main; dependency check 0 problems; automatic checks all passed; Suggested.lean elaborates with four sorry warnings only; trial merge with main clean. No source text read: no changed passage carries a locator.",
+  "text": "5f6f61220b10d35d",
+  "supplier_gaps": "add",
+  "carried": {
+   "from": "7550235f655ed60803f1f02b643f7477c1f0931f",
+   "head": "7550235f655ed60803f1f02b643f7477c1f0931f",
+   "findings": 1,
+   "lines": 0,
+   "folders": [],
+   "corrections": true
+  },
+  "rewrote": {
+   "from": "2d2978d21ecec8ea",
+   "to": "5f6f61220b10d35d"
+  }
+ }
+}
