@@ -1,0 +1,25 @@
+{
+ "review": {
+  "status": "accepted",
+  "reviewer": "independent-review-PRREVIEW-AdelicAlgebraicGroups~49",
+  "head": "a918dfc89b706c7b7c0b08eee021ff51848213b8",
+  "pr": 3027,
+  "folder": "AdelicAlgebraicGroups",
+  "date": "2026-12-11",
+  "findings": 0,
+  "blocking": 0,
+  "corrections": 1,
+  "format_notes": 0,
+  "notes": "review of the change against main: 682 changed lines since d2ef351. Checked every added or changed passage: the new sections 1.5a, 2.6, 3.4a, 4.1a, 4.2a, 4.5a, the replaced citation of 1.5 and the edited overview, dependency, scope, supplier and reference lines. 22 source locators read at the text (Oesterle, Borel, Rapinchuk, Loeffler, Arthur), all with the cited number and page; Tate, Weil, Ono, Kneser, Gross and two Platonov-Rapinchuk locators could not be read. 13 supplier citations resolved at this head, 10 library declarations opened at the pins, all worked Checks recomputed (adversarial table of 13 rows). Seeded sample: 1.5, 2.5, 3.4a, 4.2a fall in changed passages. Record kept: no layer, heading or Lean declaration removed; Suggested.lean identical to main. Automatic checks all passed; elaboration exits 0 with sorry warnings only; dependency check 0 problems. Previous C01 repaired by the description; one small correction now (the description names three of the six added sections).",
+  "text": "41be7bf60124e193",
+  "supplier_gaps": "add",
+  "carried": {
+   "from": "a918dfc89b706c7b7c0b08eee021ff51848213b8",
+   "head": "a918dfc89b706c7b7c0b08eee021ff51848213b8",
+   "findings": 1,
+   "lines": 0,
+   "folders": [],
+   "corrections": true
+  }
+ }
+}
