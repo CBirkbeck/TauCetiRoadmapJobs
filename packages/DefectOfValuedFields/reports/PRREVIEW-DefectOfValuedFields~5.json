@@ -1,0 +1,28 @@
+{
+ "review": {
+  "status": "accepted",
+  "reviewer": "independent-review-PRREVIEW-DefectOfValuedFields~5",
+  "head": "ca148cb5287bb49eb417cbe98b883949d24cf2c3",
+  "pr": 5442,
+  "folder": "DefectOfValuedFields",
+  "date": "2026-12-11",
+  "findings": 0,
+  "blocking": 0,
+  "corrections": 2,
+  "format_notes": 2,
+  "notes": "review of the change against main: 48 changed lines since eb02585. Checked: the three moved Checks recomputed (two into 5.6, one into 5.4); the Needs lines of 2.3, 3.3, 5.2, 5.3, 5.6 and Layer 3's Dependencies against their routes; 12 supplier citations resolved on main; of the seeded sample, 3.3 and 5.6 fall in the changed text and their 17 locators (K10a, KR23) were read at the source; record comparison with the merge base (same 97 headings, no item removed); description read against the head. Automatic checks all passed; dependency check 0 problems; Suggested.lean (unchanged) elaborates with 15 sorry warnings only. Head unchanged since the previous review: its two small corrections and two format notes stand (one format note on untouched text of 1.5).",
+  "text": "4489f7cde11b3a77",
+  "supplier_gaps": "add",
+  "carried": {
+   "from": "ca148cb5287bb49eb417cbe98b883949d24cf2c3",
+   "head": "6e2deecb7df0b96d59e1ccdc5e27005d301c28ce",
+   "findings": 2,
+   "lines": 12,
+   "folders": [
+    "DefectOfValuedFields"
+   ],
+   "corrections": true,
+   "onto": "3460ee36534614029fc6ee7b3c79726200786437"
+  }
+ }
+}
