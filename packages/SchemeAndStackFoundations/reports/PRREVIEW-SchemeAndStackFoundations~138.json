@@ -1,0 +1,28 @@
+{
+ "review": {
+  "status": "accepted",
+  "reviewer": "independent-review-PRREVIEW-SchemeAndStackFoundations~138",
+  "head": "5797591bd2ccdb377028091f4a005feeafdfe5a7",
+  "pr": 5331,
+  "folder": "SchemeAndStackFoundations",
+  "date": "2026-12-11",
+  "findings": 0,
+  "blocking": 0,
+  "corrections": 3,
+  "format_notes": 1,
+  "notes": "review of the change against main: 258 changed lines since 1345a6e. Checked the seven added units (0.31, 1.31, 1.32, 2.25, 4.23, 4.24, 4.25), the three added list paragraphs and the three added references: every statement and Check recomputed; all 11 source locators read in the sources (Stacks 0AH2, 0AH3, 09XI; Bouthier-Cesnavicius v4; Cesnavicius-Scholze v3; Begueri; Raynaud), including the sampled unit 1.32; cited sections and Tau Ceti declarations opened at the pins; consumer citations resolved at this head. Automatic checks all passed; dependency check 0 problems; Suggested.lean (unchanged) elaborates with 66 sorry warnings only. The earlier review of the same head had no finding; its three small corrections (Needs lines, H1 bijectivity narrower than the source, an unnamed consumer) and one format note (a page range) are restated.",
+  "text": "def8c663ea259804",
+  "supplier_gaps": "add",
+  "carried": {
+   "from": "5797591bd2ccdb377028091f4a005feeafdfe5a7",
+   "head": "a7316f1a03b55736768b304d174b2f04effa9579",
+   "findings": 3,
+   "lines": 37,
+   "folders": [
+    "SchemeAndStackFoundations"
+   ],
+   "corrections": true,
+   "onto": "f5cd432ac9fdf5245fb0a1eb71884cf9783f4bb4"
+  }
+ }
+}
