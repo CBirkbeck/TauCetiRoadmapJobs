@@ -906,7 +906,7 @@
           "id": "5.4",
           "kind": "construction",
           "name": "nPr_changeOfCardinal",
-          "statement": "For κ ≤ λ, nPr_κ → nPr_λ (identity, inclusion, then base change M ↦ nPr_λ ⊗_{nPr_κ} M) is symmetric monoidal, colimit-preserving, compatible with the tower, preserves μ-compact objects for κ ≤ λ ≤ μ, and is dominant at n = 2.",
+          "statement": "For κ ≤ λ, nPr_κ → nPr_λ (identity, inclusion, then base change M ↦ nPr_λ ⊗_{nPr_κ} M) is symmetric monoidal, colimit-preserving, compatible with the tower, preserves μ-compact objects for κ ≤ λ ≤ μ; at n = 2, for every object M of 2Pr_κ the functor M → Pr_λ ⊗_{Pr_κ} M, m ↦ Ani ⊠ m, is dominant, and in particular the image of 2Pr_κ → 2Pr_λ generates 2Pr_λ under colimits.",
           "hypotheses": [
             "κ ≤ λ regular"
           ],
@@ -916,6 +916,7 @@
           },
           "prerequisites": [
             "target:0.4",
+            "target:2.1",
             "target:2.5",
             "target:3.2",
             "target:4.1",
@@ -1075,7 +1076,7 @@
             {
               "name": "product",
               "kind": "computation",
-              "statement": "For R = 1 × 1, Mod_R(V) = V × V with the diagonal pairing."
+              "statement": "For a semiadditive V (stable, or V = 1Pr) and R = 1 × 1 = 1 ⊕ 1, Mod_R(V) = V × V with the diagonal pairing (a_ij) ↦ a_11 ⊕ a_22; for V = Ani with the cartesian product 1 × 1 = ∗, so Mod_R(Ani) = Ani, not Ani × Ani."
             },
             {
               "name": "aleph0",
@@ -1098,8 +1099,8 @@
           },
           "prerequisites": [
             "target:0.2",
-            "target:2.3",
             "target:3.2",
+            "target:3.4",
             "target:5.1",
             "target:6.1",
             "roadmap:EnhancedDerivedSheaves §E5:presentability.2",
@@ -1337,7 +1338,7 @@
           "id": "9.1",
           "kind": "construction",
           "name": "nPrAoki",
-          "statement": "nPr = colim over small regular κ of nPr_κ along the change-of-cardinal functors; n = 1 gives PrL; also the colimit of the (nPr_κ)^κ.",
+          "statement": "nPr = colim over small regular κ of nPr_κ along the change-of-cardinal functors, formed in the ∞-category of all ∞-categories of universe u + 1, not necessarily locally small; n = 1 gives PrL, which is not locally small; also the colimit of the (nPr_κ)^κ.",
           "hypotheses": [
             "n ≥ 0"
           ],
@@ -1347,7 +1348,8 @@
           },
           "prerequisites": [
             "target:0.4",
-            "target:5.4"
+            "target:5.4",
+            "roadmap:GeneralizedCohomology §2.11"
           ],
           "api": [],
           "tests": [
@@ -1367,13 +1369,13 @@
           "id": "9.2",
           "kind": "theorem",
           "name": "nPr_equiv_stefanich",
-          "statement": "With universes u < v and K = Cardinal.univ, REX_K is K-compactly generated with K-compact objects PrL, and nPr ≃ Stefanich's (Mod^pr)^n(Ani), independent of the enlargement.",
+          "statement": "With universes u < v and K = Cardinal.univ, REX_K, the ∞-category of ∞-categories of universe v with u-small colimits (no local smallness), is K-compactly generated relative to v with K-compact objects PrL, and nPr ≃ Stefanich's (Mod^pr)^n(Ani), independent of the enlargement.",
           "hypotheses": [
             "universes u < v"
           ],
           "locator": {
             "source": "Aok25",
-            "where": "Theorem A = Theorem 2.18, Proposition 2.15, Definition 2.17, Lemmas 2.19–2.20; Ste20 Proposition 5.1.4, Definitions 1.1.1 and 5.2.2"
+            "where": "Theorem A = Theorem 2.18, §2.3, Proposition 2.15, Definition 2.17, Lemmas 2.19–2.20; Ste20 Notation 5.1.1, Proposition 5.1.4, Definitions 1.1.1 and 5.2.2"
           },
           "prerequisites": [
             "target:0.1",
@@ -1396,6 +1398,11 @@
               "name": "not_ind",
               "kind": "non-example",
               "statement": "Presentable ∞-categories of universe v are not IND_K(PrL): their only K-compact object is 0."
+            },
+            {
+              "name": "not_locally_small",
+              "kind": "non-example",
+              "statement": "With locally small objects REX_K would not be K-compactly generated: for G free on K generators the constant BG-diagram at Ani has colimit the u-small-colimit closure of the representable in Fun(BG, ANI), whose endomorphisms G are not u-small, and no colimit among locally small ∞-categories (a finite quotient of G separates an element acting trivially on the universal object)."
             }
           ]
         },
@@ -1403,7 +1410,7 @@
           "id": "9.3",
           "kind": "theorem",
           "name": "dominant_complexity",
-          "statement": "Closure ordinals T^α_κ, dominant morphisms with unique factorization and the retract criterion, dominance iff zero cofibre in the stable case, complexity c_κ with c_λ ≤ c_κ + ω + 2, Aoki's example of complexity ≥ κ, and the equivalence on α-nilpotent objects. E : μ^op → Sp is α-nilpotent when E(β + α) → E(β) is zero for all β with β + α < μ; in the example every object of T^α_λ(F(C^λ)) is 2^α-nilpotent (ordinal exponentiation) and the representable Y(2^α), 2^α < κ, is not, Aok25's witness Y(0) being the 1-nilpotent X(0). Morphisms of Rex_κ carry T^α_κ(S) into T^α_κ of the image of S.",
+          "statement": "Closure ordinals T^α_κ, dominant morphisms with unique factorization and the retract criterion, dominance iff zero cofibre in the stable case, complexity c_κ with c_λ ≤ c_κ + ω + 2, Aoki's functor F_ρ : Fun(ρ^δ, Sp) → Fun(ρ^op, Sp) for an ordinal ρ, λ-good for regular λ iff ρ ≤ λ, whose instance F_κ has complexity ≥ κ, and the equivalence on α-nilpotent objects for ordinals ρ closed under adding α (Aok25 Lemma 4.17 for an infinite cardinal). E : μ^op → Sp is α-nilpotent when E(β + α) → E(β) is zero for all β with β + α < μ; in the example every object of T^α_λ(F(C^λ)) is 2^α-nilpotent (ordinal exponentiation) and the representable Y(2^α), 2^α < κ, is not, Aok25's witness Y(0) being the 1-nilpotent X(0). Morphisms of Rex_κ carry T^α_κ(S) into T^α_κ of the image of S.",
           "hypotheses": [
             "κ uncountable for complexity"
           ],
@@ -1435,6 +1442,11 @@
               "name": "nilpotence_at_zero",
               "kind": "computation",
               "statement": "At α = 0 the bound is 1-nilpotent (2^0 = 1): X(0) = Y(0) ≠ 0 lies in T^0_λ(F(C^λ)), so a bound 2·α (zero objects) fails; Y(1), 𝕊 at 0 and 1 with identity transition, is not 1-nilpotent and is not in T^0_λ(F(C^λ))."
+            },
+            {
+              "name": "not_good_above",
+              "kind": "non-example",
+              "statement": "For regular λ and ρ > λ (e.g. ρ = λ + λ, of cardinality λ), F_ρ is not λ-good: Map(X(λ), Y(j)) = 0 for j < λ while Map(X(λ), colim_j Y(j)) = Σ^{-1}𝕊."
             }
           ]
         },
@@ -1521,7 +1533,7 @@
       "neededBy": [
         "2.3"
       ],
-      "detail": "For presentable C and D, Fun^L(C, D) is presentable and is the internal Hom of PrL: Fun^L(C ⊗ D, E) ≃ Fun^L(C, Fun^L(D, E)) naturally (HTT Proposition 5.5.3.8, printed p. 468; HA Proposition 4.8.1.17, p. 714).",
+      "detail": "For presentable C and D, Fun^L(C, D) is presentable and is the internal Hom of PrL: Fun^L(C ⊗ D, E) ≃ Fun^L(C, Fun^L(D, E)) naturally (HTT Proposition 5.5.3.8, printed p. 468; HA Remark 4.8.1.18 and the proof of Proposition 4.8.1.17, p. 714, and Remark 4.8.1.24, p. 715).",
       "needs": "A statement that the colimit-preserving functor ∞-category of two presentable ∞-categories is presentable and is the internal Hom for the tensor product of PrL.",
       "supplier": "EnhancedDerivedSheaves",
       "section": "Layer E5:presentability: Presentable categories, Ind-completion and their extensions"
