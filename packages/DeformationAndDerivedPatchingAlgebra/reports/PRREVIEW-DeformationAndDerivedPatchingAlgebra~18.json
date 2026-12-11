@@ -1,0 +1,28 @@
+{
+ "review": {
+  "status": "accepted",
+  "reviewer": "independent-review-PRREVIEW-DeformationAndDerivedPatchingAlgebra~18",
+  "head": "010f360b56b3fd18d7e4cc4e9dbccac5d04be32b",
+  "pr": 5277,
+  "folder": "DeformationAndDerivedPatchingAlgebra",
+  "date": "2026-12-11",
+  "findings": 0,
+  "blocking": 0,
+  "corrections": 4,
+  "format_notes": 1,
+  "notes": "review of the change against main: 32 changed lines since d2ef351. Checked the added §4.8 and §4.9 against Caraiani–Emerton–Gee–Geraghty–Paškūnas–Shin Appendix A (Proposition A.1, Corollary A.2, pp. 82–84) and Hu–Paškūnas Appendix A (Lemmas A.2–A.5, pp. 48–50) in the cached texts, and Böckle–Iyengar–Paškūnas's proof of Lemma 6.3; recomputed all six Checks; resolved the two cross-roadmap citations (SchemeAndStackFoundations §0.17 on main, the consumer's §2.1 at this head); read the three added list lines. Of the seeded sample only §4.9 lies in changed text. Automatic checks all passed; dependency check 0 problems; Suggested.lean unchanged and elaborates with 18 sorry warnings only. Previous small corrections: two repeated (C01, C02), the description one partly repaired (C03), the order against #5289 now stated; two remarks on untouched text (C04, N01).",
+  "text": "89e46b8ec75d0d73",
+  "supplier_gaps": "add",
+  "carried": {
+   "from": "010f360b56b3fd18d7e4cc4e9dbccac5d04be32b",
+   "head": "04695310adab61b2818f709e46d269799fb9373a",
+   "findings": 3,
+   "lines": 4,
+   "folders": [
+    "DeformationAndDerivedPatchingAlgebra"
+   ],
+   "corrections": true,
+   "onto": "17e3492c3f10e0a73d147b8e265a258109d62252"
+  }
+ }
+}
