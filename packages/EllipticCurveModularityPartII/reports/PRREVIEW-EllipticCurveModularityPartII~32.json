@@ -1,0 +1,17 @@
+{
+ "review": {
+  "status": "needs_changes",
+  "reviewer": "independent-review-PRREVIEW-EllipticCurveModularityPartII~32",
+  "head": "7659f4451096a3de8481a0aa3a93b1e487d30e2e",
+  "pr": 5337,
+  "folder": "EllipticCurveModularityPartII",
+  "date": "2026-12-11",
+  "findings": 2,
+  "blocking": 2,
+  "corrections": 3,
+  "format_notes": 1,
+  "notes": "review of the change against main: 34 changed lines since 45dc7df. Every changed sentence (§6.0e, Layer 6 Dependencies, downstream consumers, scope, supplier contracts) read against KatoEulerSystems §§0.0, 2.0, 3a.1-3a.4, 3.3, 5.3, 7.9, NonordinaryCMSpecialValues §2.6 and ModularIwasawaMainConjecturesPartII §§7.5-7.9, 8.4 at this head, and against Kato Theorems 9.5-9.7 and 12.5 in the text. R01 (P2): §3a.4 gives the zeta modular form, not the L-value §6.0e takes from it (the period formula is §3.3 or §5.3, uncited). R02 (P2): the rank-zero theorem of §6.0e is the K=Q, chi=1 case of the supplier's §7.9, which no longer cites it; two owners. Corrections: Checks displaced under the CM contract heading; description omits the suppliers dropped and added; untouched inherited gap on ModularCurvesPartII. Format note: Theorem 12.5(1) is on p. 221. No seeded target lies in a changed passage. Automatic checks all passed; dependency check 0 problems; Suggested.lean unchanged and elaborates with 17 sorry warnings only; nothing changed outside the pull request's own folders.",
+  "text": "564c7b555c7027f8",
+  "supplier_gaps": "add"
+ }
+}
