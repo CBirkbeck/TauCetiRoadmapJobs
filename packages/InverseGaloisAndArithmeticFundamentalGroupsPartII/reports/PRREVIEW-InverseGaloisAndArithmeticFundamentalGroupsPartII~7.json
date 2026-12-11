@@ -1,0 +1,32 @@
+{
+ "review": {
+  "status": "accepted",
+  "reviewer": "independent-review-PRREVIEW-InverseGaloisAndArithmeticFundamentalGroupsPartII~7",
+  "head": "9189cff534c0aa10a5567323fef637d4625fbf45",
+  "pr": 5314,
+  "folder": "InverseGaloisAndArithmeticFundamentalGroupsPartII",
+  "date": "2026-12-11",
+  "findings": 0,
+  "blocking": 0,
+  "corrections": 4,
+  "format_notes": 0,
+  "notes": "incremental re-review of 14 changed lines since 348ad1d. Checked: the two steps §2.6 now proves (boundary of the cone on a combinatorial sphere; homeomorphism of each ball onto a disc fixing |T|) by computation; the three Tau Ceti declarations newly named, opened at the pin with the stellar linear map's formula; HW10 Proposition 7.2 p. 35 against the text; §2.6's four supplier citations; the title and the full description against the change (17 gap tokens removed, 15 as citations, 19 new units, 13 files). Automatic checks all passed (4 inherited gaps and the whole-Mathlib import are notes); elaboration exit 0 with sorry the only warning; dependency check 0 problems. The previous review's C01 and C02 are repaired; its three corrections on untouched text are carried; one new small correction (the From Tau Ceti entry omits the three new names).",
+  "text": "2953e63c96f461cf",
+  "supplier_gaps": "add",
+  "carried": {
+   "from": "9189cff534c0aa10a5567323fef637d4625fbf45",
+   "head": "9462c3833d3888738e24b5b90338992d588be140",
+   "findings": 4,
+   "lines": 25,
+   "folders": [
+    "InverseGaloisAndArithmeticFundamentalGroupsPartII"
+   ],
+   "corrections": true,
+   "onto": "67054e0898991b2f02de80d8167101236e7f6243"
+  },
+  "rewrote": {
+   "from": "db5905aecc726e1b",
+   "to": "0a86900980a28831"
+  }
+ }
+}

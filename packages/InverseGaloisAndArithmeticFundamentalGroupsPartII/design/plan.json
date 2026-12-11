@@ -3080,7 +3080,7 @@
     },
     {
       "slug": "geomtop-arc-isotopy-extension",
-      "needs": "For a compact surface F with boundary, a finite set Λ of interior points and a finite system of smooth arcs from points of ∂F to points of Λ, disjoint except at common endpoints: isotopy extension for such systems relative to ∂F ∪ Λ, and the cut surface along the system as a compact surface to which diffeomorphisms fixing ∂F and the arcs pointwise restrict, with two arcs disjoint from the system isotopic in the cut surface when they are isotopic in F relative to ∂F ∪ Λ.",
+      "needs": "For a compact surface F with boundary, a finite set Λ of interior points and a finite system of smooth arcs from points of ∂F to points of Λ, with initial vectors not tangent to ∂F, disjoint except at common endpoints, where their tangent directions are distinct: isotopy extension relative to ∂F ∪ Λ for isotopies of such systems that are constant near the endpoints, and the cut surface along the system as a compact surface to which diffeomorphisms fixing ∂F and the arcs pointwise restrict, with two arcs that each form such a system with it and share no point of Λ with it isotopic in the cut surface when they are isotopic in F relative to ∂F ∪ Λ.",
       "supplier": "GeometricTopology",
       "section": "§3.3"
     },
