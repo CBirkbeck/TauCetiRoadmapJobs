@@ -4239,12 +4239,6 @@
       "section": "Layer 13"
     },
     {
-      "slug": "etale-order-discriminant",
-      "needs": "Extend the trace-discriminant index-square formula to a full ℤ-order R in a finite product ∏K_i, giving |disc R|=[∏O_Ki:R]²∏|disc K_i| with no assumption that R decomposes as a product.",
-      "supplier": "GlobalNumberFields",
-      "section": "Layer 11"
-    },
-    {
       "slug": "quantitative-siegel-hermitian-reduction",
       "needs": "For each fixed g≥1 there are C_g,a_g>0 such that every Z in genus-g Siegel space admits γ∈Sp_(2g)(ℤ) with γZ in the chosen standard fundamental set and every entry of γ bounded in absolute value by C_g max(1,max_ij|z_ij|,1/det Im Z)^a_g.",
       "supplier": "GeometryOfNumbersAndQuadraticArithmetic",
