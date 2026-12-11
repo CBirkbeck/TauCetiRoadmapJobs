@@ -1,0 +1,17 @@
+{
+ "review": {
+  "status": "needs_changes",
+  "reviewer": "independent-review-PRREVIEW-CertifiedModularFunctionComputation~18",
+  "head": "86097c174ab99755cf8800cb8d336870890a88b3",
+  "pr": 5005,
+  "folder": "CertifiedModularFunctionComputation",
+  "date": "2026-12-11",
+  "findings": 1,
+  "blocking": 1,
+  "corrections": 2,
+  "format_notes": 2,
+  "notes": "Full review. Previous R01 and R02 repaired, N01 partly. Every formula of the 15 sampled targets and of the new §4.2 subsections recomputed (22 table rows); 3 source locators read in BMR2022 and MagnussonRaum2022; 34 library declarations opened at the pins; 13 cited roadmaps resolved (12 on main, 1 open). Dependency check 0 problems; Suggested.lean elaborates with sorry as the only warning; one-tactic probes close neither theorem. One P2: the quantitative growth paragraph of §4.2 consumes a coloured-partition dimension bound and estimate that VertexOperatorAlgebrasAndTensorCategories does not state. Automatic checks: one commit-pinned roadmap link (format note), two 'catalogue' hits set aside as false positives.",
+  "text": "bd251e9d74dcbf3d",
+  "supplier_gaps": "add"
+ }
+}
