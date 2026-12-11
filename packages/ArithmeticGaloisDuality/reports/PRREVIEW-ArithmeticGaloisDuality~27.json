@@ -1,0 +1,31 @@
+{
+ "review": {
+  "status": "accepted",
+  "reviewer": "independent-review-PRREVIEW-ArithmeticGaloisDuality~27",
+  "head": "c8fbd9474e90586a7778381dafacc78ac8c8d651",
+  "pr": 4811,
+  "folder": "ArithmeticGaloisDuality",
+  "date": "2026-12-11",
+  "findings": 0,
+  "blocking": 0,
+  "corrections": 2,
+  "format_notes": 3,
+  "notes": "incremental re-review of 0 changed lines since eda7449. Checked: the pull request's title and full description against the head and the folder's change against main (70 insertions, the new section R02.4.8, one new supplier, one consumer; nothing contradicted or left unstated); the citations of R02.4.8 re-resolved at this head (R02.4.7, ClassFieldTheory Layers 5 and 10, SemisimpleAlgebras 6.1-6.2, the consumer FaltingsFinitenessAndIsogenyTheoremsPartII 3.4); 11 library declarations at the pins; both Checks of R02.4.8 recomputed; dependency check 0 problems; Suggested.lean elaborates with exit 0 (sorry warnings and one deprecation warning, carried as a small correction; the build report set aside as a false positive). No previous findings to repair; two small corrections and three format notes carried. Seeded sample not rechecked: no changed passage.",
+  "text": "9c3c299da916a5da",
+  "supplier_gaps": "add",
+  "carried": {
+   "from": "c8fbd9474e90586a7778381dafacc78ac8c8d651",
+   "head": "e402987a4c0537a56a80cd0d88647a6cf375aa09",
+   "findings": 2,
+   "lines": 15,
+   "folders": [
+    "ArithmeticGaloisDuality"
+   ],
+   "corrections": true
+  },
+  "rewrote": {
+   "from": "62f97f774b4c87bd",
+   "to": "9c3c299da916a5da"
+  }
+ }
+}
