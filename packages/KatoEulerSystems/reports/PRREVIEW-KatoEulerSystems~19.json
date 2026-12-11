@@ -1,0 +1,17 @@
+{
+ "review": {
+  "status": "needs_changes",
+  "reviewer": "independent-review-PRREVIEW-KatoEulerSystems~19",
+  "head": "1f9774c108b825d4af58b0cde67fabb81651ad4d",
+  "pr": 5337,
+  "folder": "KatoEulerSystems",
+  "date": "2026-12-11",
+  "findings": 3,
+  "blocking": 3,
+  "corrections": 6,
+  "format_notes": 2,
+  "notes": "review of the change against main: 399 changed lines since 45dc7df. Checked the new sections 0.0, 3a.1-3a.4 and 4.0, the retitled 3.1 and every redirected pointer against Kato 2004 at 19 locators and against 17 supplier citations (all resolve; two only partly state what 4.0 uses). Seeded sample: 0.1, 0.2, 0.3, 2.1, 4.0, 4.2, 7.2 fall in changed or affected text and were checked; the other eight targets are untouched and unaffected. Findings: R01 (P2) loop KatoEulerSystems -> CompletedCohomologyAndLocalGlobalCompatibility -> PadicFamilies -> KatoEulerSystems, and a second through the EllipticCurveModularityPartII supplier entry; R02 (P2) 4.0 is a need of 4.3, 4.4, 5.1, 7.2 whose results its own proof uses, with an incomplete Needs line; R03 (P2) the CM clause of 4.0 rests on Rubin's bound and Kato 15.12-15.14, stated only in ModularIwasawaMainConjecturesPartII, a consumer of 4.4. Record: no layer or section id of the merge base removed. Automatic checks all passed; depcheck 0 problems (it does not see the three-roadmap loop); Suggested.lean unchanged, elaborates with sorry warnings only. Kato 1999 not readable (uncertified); one licence question for the human reviewers.",
+  "text": "66fce9d09047f169",
+  "supplier_gaps": "add"
+ }
+}
