@@ -1,0 +1,17 @@
+{
+ "review": {
+  "status": "accepted",
+  "reviewer": "independent-review-PRREVIEW-RandomMatrices~15",
+  "head": "90c5486ee2540d26402a96f1169aa1357ed22eb5",
+  "pr": 5420,
+  "folder": "RandomMatrices",
+  "date": "2026-12-11",
+  "findings": 0,
+  "blocking": 0,
+  "corrections": 2,
+  "format_notes": 1,
+  "notes": "review of the change against main: 21 changed lines since d2ef351. Checked: the complex Ginibre eigenvalue density of 5.4 (normalising constant recomputed for n = 0, 1, 2 and general n; entry normalisation against TauCeti.Probability.ginibreComplex at the pin; the n = 2 Check); the 9.4 paragraph against CoulombAndRieszGases 1.2 at this head (energy E_V/2, constant C = 2c, hypotheses, zero capacity against polar sets, AGZ's capacity definition read); the downstream entry against CoulombAndRieszGases 2.2; of the seeded sample only 5.4 is changed and the change adds no locator; one open locator for the density read (Khoruzhenko-Sommers (18.2.3)). Automatic checks all pass; dependency check 0 problems; Suggested.lean elaborates with 18 sorry warnings only; a scratch statement of the Ginibre density elaborates at the pins. Two small corrections (a code-font name declared nowhere; no locator for the new formula) and one format note.",
+  "text": "bb723ee5687c043b",
+  "supplier_gaps": "add"
+ }
+}
