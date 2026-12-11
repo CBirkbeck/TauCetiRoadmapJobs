@@ -1,0 +1,28 @@
+{
+ "review": {
+  "status": "accepted",
+  "reviewer": "independent-review-PRREVIEW-DGAInfinity~7",
+  "head": "9998ec0af660a0e2bf1877030e74f5ffef129519",
+  "pr": 5319,
+  "folder": "DGAInfinity",
+  "date": "2026-12-11",
+  "findings": 0,
+  "blocking": 0,
+  "corrections": 3,
+  "format_notes": 1,
+  "notes": "review of the change against main: 51 changed lines since 32c9f79. Checked: the new section 8.5 recomputed by hand (cocycle property of the corner, gauge identity, adjacent blocks, clearing the corner, nonunital case, the three Checks; witnesses for the category reduction and the sign translation); the added consumer line against ProfiniteCohomologyPartII 0.3-0.4 at this head; duplication by object in the pinned Tau Ceti and Mathlib and in every roadmap on main and at the open heads; the record against the merge base (12 layers kept, 0 deletions, 8.5 the next free id); the dependency check (0 problems); the automatic checks (all pass); elaboration of Suggested.lean (three sorry warnings only); the pull request's text. The folder is unchanged since the previous review's head, so its three small corrections (one on untouched text) and one format note stand unrepaired; none blocks. The seeded sample falls wholly in untouched, unaffected text and was not re-read.",
+  "text": "6ee9e3fcd0e2f59e",
+  "supplier_gaps": "add",
+  "carried": {
+   "from": "9998ec0af660a0e2bf1877030e74f5ffef129519",
+   "head": "b4aebb02d0ecd477e478cec8ac219dd3c1179e14",
+   "findings": 2,
+   "lines": 8,
+   "folders": [
+    "DGAInfinity"
+   ],
+   "corrections": true,
+   "onto": "a1407b0854cf74783a94f0ca89b962f4f8cecbbd"
+  }
+ }
+}
