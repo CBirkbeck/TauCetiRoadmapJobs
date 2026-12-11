@@ -1,0 +1,17 @@
+{
+ "review": {
+  "status": "accepted",
+  "reviewer": "independent-review-PRREVIEW-EllipticCohomology~7",
+  "head": "963e02fde0c01e906933f1cbddf0222a0ebff365",
+  "pr": 5314,
+  "folder": "EllipticCohomology",
+  "date": "2026-12-11",
+  "findings": 0,
+  "blocking": 0,
+  "corrections": 0,
+  "format_notes": 0,
+  "notes": "review of the change against main: 314 changed lines since 8671a3a. Checked the six new units (E2.6, E3.1, E5.1-E5.3, E6.1) with recomputed values, the previous review's R01, R02 and N01 (all repaired) and its question on GeneralizedCohomology G2.11 (settled by reading G2.11), Goerss Theorem 3.6 and Lurie Theorem 5.0.2 with Remarks 5.0.6-5.0.7 at their texts, the E4.U sample against Carrick-Davies-van Nigtevecht Section 5.2, 14 supplier citations, the dependency check (0 problems), the automatic checks (all passed) and the elaboration of Suggested.lean (sorry warnings only; file unchanged).",
+  "text": "7afa096e028eb40a",
+  "supplier_gaps": "add"
+ }
+}
