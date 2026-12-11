@@ -1,0 +1,29 @@
+{
+ "review": {
+  "status": "accepted",
+  "reviewer": "independent-review-PRREVIEW-AbelianSchemesAndArithmeticModuliPartII~14",
+  "head": "c8fbd9474e90586a7778381dafacc78ac8c8d651",
+  "pr": 4811,
+  "folder": "AbelianSchemesAndArithmeticModuliPartII",
+  "date": "2026-12-11",
+  "findings": 0,
+  "blocking": 0,
+  "corrections": 1,
+  "format_notes": 4,
+  "notes": "incremental re-review of 0 changed lines since ff56e8c. Checked: the pull request's title and full live description against this head (one small correction: title says 77 closed gaps, description 78); the supplier citations of B3.11 resolved again (MappingClassGroupsAndCanonicalRepresentations §§5.4, 5.12 at this head, ShimuraVarieties §§3.5a-3.5d, MordellLawrenceVenkateshPartII §3.3); the seeded sample falls in untouched text; automatic checks all passed; dependency check 0 problems; Suggested.lean elaborates with three sorry warnings only.",
+  "text": "01f41ca874447687",
+  "supplier_gaps": "add",
+  "carried": {
+   "from": "c8fbd9474e90586a7778381dafacc78ac8c8d651",
+   "head": "c8fbd9474e90586a7778381dafacc78ac8c8d651",
+   "findings": 1,
+   "lines": 0,
+   "folders": [],
+   "corrections": true
+  },
+  "rewrote": {
+   "from": "54df0776f71606b2",
+   "to": "01f41ca874447687"
+  }
+ }
+}
