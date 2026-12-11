@@ -1,0 +1,17 @@
+{
+ "review": {
+  "status": "accepted",
+  "reviewer": "independent-review-PRREVIEW-RigidAnalyticGeometry~66",
+  "head": "2c3a763040cf74b7e2c14044fa9c26b2703a7170",
+  "pr": 5304,
+  "folder": "RigidAnalyticGeometry",
+  "date": "2026-12-11",
+  "findings": 0,
+  "blocking": 0,
+  "corrections": 0,
+  "format_notes": 2,
+  "notes": "review of the change against main: 67 changed lines since 88b1f7a. Checked the added §8.5 (statements (a)-(c), proof route, three Checks, recomputed on degenerate and nonreduced instances), its needs citations (§§4.2, 6.2, 7.3, 8.1 and the pinned Tau Ceti declarations, opened at the pin), the added consumer line against TriangulineVarietyAndItsLocalModel §§7.5 and 8.4 at this head, the record (0 deletions, 9 layers kept), the dependency check (0 problems), the elaboration of Suggested.lean (12 sorry warnings only), the automatic checks (all pass) and the pull request text. Previous review had no findings; folder unchanged since. Two format notes, one question; BGR and Bosch not readable.",
+  "text": "d463ab53a7c15c7a",
+  "supplier_gaps": "add"
+ }
+}
