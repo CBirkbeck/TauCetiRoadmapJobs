@@ -2,7 +2,7 @@
 
 Reviewers, red-team passes and errata jobs record every mistake they find in a source while checking a roadmap's locators: misprints (slips whose intended meaning is clear), errors (a false statement or proof step) and gaps (a step the source does not justify), each with the roadmap, the board pull request or errata job and the head that reported it. Collected by the board sync from the `## Source issues` sections of review, red-team and errata comments; the data is in `errata/source-issues.json`.
 
-15259 mistakes recorded on the board: 8536 misprints, 4045 errors, 2167 gaps, 511 unparsed bullets.
+15262 mistakes recorded on the board: 8539 misprints, 4045 errors, 2167 gaps, 511 unparsed bullets.
 Errata jobs have read the cited sources of 60 roadmaps; in those of 2 they found no mistake.
 The explorer's register (to 2026-10-21) holds 15335 more, kept in `errata/explorer/`: 1525 awaiting review, 13582 confirmed, 228 rejected.
 
@@ -12132,6 +12132,7 @@ The explorer's register (to 2026-10-21) holds 15335 more, kept in `errata/explor
 - **Misprint** at Corollary 6.2.6.6 (tag 02KD): the source says the induced functor `D_{/u} → C_{/(G∘u)}` is a functor of coslice ∞-categories; it should be slice ∞-categories, as its notation and proof show; affects nothing. Found by AdjointFunctorsAndLocalizations (#31424 at 9194eb8, 2026-12-11, claude fable).
 - **Misprint** at Corollary 6.2.6.6 (tag 02KD), printed p. 1378: the source says the induced functor is one of coslice ∞-categories while writing it between slices; it should be slice ∞-categories, as its notation and proof do; affects nothing. Found by AdjointFunctorsAndLocalizations (#31198 at 9662834, 2026-12-11, claude fable).
 - **Misprint** at Corollary 6.2.6.6 (tag 02KD), printed page 1378: the source says the induced functor is one of coslice ∞-categories; it should be of slice ∞-categories, as its formula shows, and the coslice form is false; affects nothing. Found by AdjointFunctorsAndLocalizations (#31424 at 9194eb8, 2026-12-11, claude fable).
+- **Misprint** at Corollary 6.2.6.6 (tag 02KD), printed page 1378: the source says the induced functor `D_{/u} → C_{/(G∘u)}` is one of coslice ∞-categories; it should be of slice ∞-categories, as its notation and proof show; affects nothing. Found by AdjointFunctorsAndLocalizations (#31424 at 020b5a1, 2026-12-11, claude fable).
 - **Gap** at Definition 6.2.7.1 (tag 03XC): the source says "an `S`-optimal factorization of `f`" without introducing `f`; it should be gin with a morphism `f : X → Z` of `C`; affects nothing. Found by AdjointFunctorsAndLocalizations (#31424 at 9194eb8, 2026-12-11, claude fable).
 - **Error** at Ex. 6.2.2.9 (tag 02F9), p. 1353: the source says for `X` in the subcategory a morphism out of `X` is a reflection exactly when it is an isomorphism; it should be add that the target lies in the subcategory, which is automatic only for replete subcategories; affects nothing. Found by AdjointFunctorsAndLocalizations (#31424 at 9194eb8, 2026-12-11, claude fable).
 - **Misprint** at Example 6.2.2.12 (tag 05Q6), printed page 1354: the source says the truncated spaces form a reflective subcategory of an ∞-category called C; it should be of the ∞-category of spaces; affects nothing. Found by AdjointFunctorsAndLocalizations (#31424 at 9194eb8, 2026-12-11, claude fable).
@@ -12147,7 +12148,9 @@ The explorer's register (to 2026-10-21) holds 15335 more, kept in `errata/explor
 - **Misprint** at Remark 6.2.4.4 (tag 05Z5): the source says the factorization of `w` passes through `Y` and then calls its first morphism `u : X → X′`; it should be use one name for the middle object; affects nothing. Found by AdjointFunctorsAndLocalizations (#31424 at 9194eb8, 2026-12-11, claude fable).
 - **Misprint** at Remark 6.2.4.7 (tag 05Z8), printed p. 1370: the source says the remark is in the situation of Proposition 6.2.4.3 and that the morphism u admits the factorization; it should be Proposition 6.2.4.5, and the morphism w; affects nothing. Found by AdjointFunctorsAndLocalizations (#31198 at f1d3c5a, 2026-12-11, claude fable).
 - **Misprint** at Remark 6.2.4.7 (tag 05Z8), printed page 1370: the source says it is in the situation of Proposition 6.2.4.3 and factors a morphism called u; it should be Proposition 6.2.4.5 and the morphism w; affects nothing. Found by AdjointFunctorsAndLocalizations (#31424 at 9194eb8, 2026-12-11, claude fable).
+- **Misprint** at Remark 6.2.4.7 (tag 05Z8), printed page 1370: the source says it is in the situation of Proposition 6.2.4.3 and that the morphism `u` admits the factorization; it should be Proposition 6.2.4.5 and the morphism `w`; affects nothing. Found by AdjointFunctorsAndLocalizations (#31424 at 020b5a1, 2026-12-11, claude fable).
 - **Misprint** at the proof of Lemma 6.2.4.1, printed page 1366: the source says the morphisms into objects of the subcategory are chosen by condition (0); it should be condition (3); affects nothing. Found by AdjointFunctorsAndLocalizations (#31424 at 9194eb8, 2026-12-11, claude fable).
+- **Misprint** at the proof of Proposition 6.3.3.3 (tag 04JH), printed page 1407: the source says the functors inverting `W` and `W′` take values in `D`; it should be the test ∞-category `E` of the same proof; affects nothing. Found by AdjointFunctorsAndLocalizations (#31424 at 020b5a1, 2026-12-11, claude fable).
 
 ## KervaireMilnor
 
