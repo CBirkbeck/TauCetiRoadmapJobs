@@ -1,0 +1,17 @@
+{
+ "review": {
+  "status": "accepted",
+  "reviewer": "independent-review-PRREVIEW-EndoscopicTransferAndUnitaryTraceComparison~28",
+  "head": "6370523fde3b9a05b5bfb32972b62cdca2a56e0d",
+  "pr": 4856,
+  "folder": "EndoscopicTransferAndUnitaryTraceComparison",
+  "date": "2026-12-11",
+  "findings": 0,
+  "blocking": 0,
+  "corrections": 0,
+  "format_notes": 2,
+  "notes": "incremental re-review of 18 changed lines since 146eab3. Checked: the repointing of §6.3 (route, Needs line, Layer 6 dependencies, two supplier contracts) to LocallyCompactAbelianGroups §1.4, with the closed-subgroup hypothesis computed for C_Q in C_F0 and the infinity type recomputed; the replacement of the nonexistent CohCorr names in §§7.10a, 8.2 and the supplier contract by citations of EtaleDualityAndPerverseSheaves §§6.1-6.5, each map found in the cited section on main; 9 supplier citations resolved; the previous report's three small corrections all repaired, its format note partly applied and written again. Title and full description read against the head: the paragraph on corrected owners and citations covers all ten rewritten lines, no sentence contradicted. Dependency check 0 problems; automatic checks all passed; Suggested.lean unchanged, declares nothing, elaborates without error or warning. The seeded sample does not fall in the changed passages and was not re-verified.",
+  "text": "554978125e8679b9",
+  "supplier_gaps": "add"
+ }
+}
