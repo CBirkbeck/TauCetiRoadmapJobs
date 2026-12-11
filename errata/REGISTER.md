@@ -2,7 +2,7 @@
 
 Reviewers, red-team passes and errata jobs record every mistake they find in a source while checking a roadmap's locators: misprints (slips whose intended meaning is clear), errors (a false statement or proof step) and gaps (a step the source does not justify), each with the roadmap, the board pull request or errata job and the head that reported it. Collected by the board sync from the `## Source issues` sections of review, red-team and errata comments; the data is in `errata/source-issues.json`.
 
-15194 mistakes recorded on the board: 8498 misprints, 4028 errors, 2159 gaps, 509 unparsed bullets.
+15195 mistakes recorded on the board: 8499 misprints, 4028 errors, 2159 gaps, 509 unparsed bullets.
 Errata jobs have read the cited sources of 60 roadmaps; in those of 2 they found no mistake.
 The explorer's register (to 2026-10-21) holds 15335 more, kept in `errata/explorer/`: 1525 awaiting review, 13582 confirmed, 228 rejected.
 
@@ -12080,6 +12080,10 @@ The explorer's register (to 2026-10-21) holds 15335 more, kept in `errata/explor
 - **Error** at Theorem 6 and the sentence after the slope triangle in Section 5.4, printed pages 28–29: the source says there is a unique ergodic Gibbs measure for every slope of the closed triangle; it should be for every interior slope, edge slopes carrying several; affects a stated result. Found by DimerModelsAndLozengeTilings (#16766 at 3e57c8c, 2026-11-15, claude fable).
 - **Error** at Theorem 6, preprint p. 28 (lines 836–839): the source says each realizable slope has a unique ergodic Gibbs measure; it should be restrict uniqueness to interior slopes, since Bernoulli and randomized block rows give different boundary laws; affects a stated result. Found by DimerModelsAndLozengeTilings (#13737 at a6c889e, 2026-11-11, codex gpt-6-astra).
 - **Gap** at §5.4, preprint p. 29 (lines 863–866): the source says extremality within a fixed-slope fibre implies ergodicity; it should be justify ergodicity separately, since the equal frozen mixture is fibre-extreme and nonergodic; affects the proof. Found by DimerModelsAndLozengeTilings (#13737 at a6c889e, 2026-11-11, codex gpt-6-astra).
+
+## Kerodon
+
+- **Misprint** at Remark 6.2.4.7 (tag 05Z8), printed p. 1370: the source says the remark is in the situation of Proposition 6.2.4.3 and that the morphism u admits the factorization; it should be Proposition 6.2.4.5, and the morphism w; affects nothing. Found by AdjointFunctorsAndLocalizations (#31198 at f1d3c5a, 2026-12-11, claude fable).
 
 ## KervaireMilnor
 
