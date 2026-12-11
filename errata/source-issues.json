@@ -245211,10 +245211,26 @@
    "reported": "2026-12-11",
    "reporter": "claude fable",
    "comment": "https://github.com/TauCetiProject/TauCetiRoadmapJobs/pull/31142#issuecomment-7625107323"
+  },
+  {
+   "kind": "misprint",
+   "source": "Kerodon",
+   "locator": "Remark 6.2.4.7 (tag 05Z8), printed p. 1370",
+   "says": "the remark is in the situation of Proposition 6.2.4.3 and that the morphism u admits the factorization",
+   "should": "Proposition 6.2.4.5, and the morphism w",
+   "affects": "nothing",
+   "note": "",
+   "roadmap": "AdjointFunctorsAndLocalizations",
+   "job": "REV-DESIGN-AdjointFunctorsAndLocalizations",
+   "board_pr": 31198,
+   "head": "f1d3c5a",
+   "reported": "2026-12-11",
+   "reporter": "claude fable",
+   "comment": "https://github.com/TauCetiProject/TauCetiRoadmapJobs/pull/31198#issuecomment-7627185261"
   }
  ],
- "scanned_to": "2026-12-11T15:19:57Z",
- "updated": "2026-12-11T15:31:12Z",
+ "scanned_to": "2026-12-11T16:27:57Z",
+ "updated": "2026-12-11T16:28:47Z",
  "covered": [
   {
    "job": "ERRATA-TemperleyLieb",
