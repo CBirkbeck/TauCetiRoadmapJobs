@@ -1,0 +1,17 @@
+{
+ "review": {
+  "status": "accepted",
+  "reviewer": "independent-review-PRREVIEW-BorelRegulators~12",
+  "head": "1aad0c0f4a59342d9ebdee64307f69b7f56abce0",
+  "pr": 4856,
+  "folder": "BorelRegulators",
+  "date": "2026-12-11",
+  "findings": 0,
+  "blocking": 0,
+  "corrections": 0,
+  "format_notes": 5,
+  "notes": "incremental re-review of 0 changed lines since 146eab3. Checked the pull request's title and whole description against this head for this folder: 94 = 88 + 6, 82 new units in 23 suppliers (recounted), 48 READMEs and six Lean files (recounted), the seven contracts that stay declared, the sentences on ClassicalArithmeticCompletion §§7.26/7.44, on #4867 in Layer 3 and on the AdelicAlgebraicGroups consumer-table row; all hold. Folder against base: 14 README lines, no heading, layer or declaration removed. Five cross-roadmap citations resolved; §3.5 Checks recomputed (3/8, 1/8, 21/32). Dependency check 0 problems; automatic checks all pass; Suggested.lean elaborates with four sorry warnings only. No seeded-sample locator falls in a changed passage. Five format notes carried, none blocking; borel1980 manifest entry left to the human reviewers.",
+  "text": "8acc116d4ea75c66",
+  "supplier_gaps": "add"
+ }
+}
