@@ -1,0 +1,28 @@
+{
+ "review": {
+  "status": "accepted",
+  "reviewer": "independent-review-PRREVIEW-KloostermanMomentsAndPotentialAutomorphy~7",
+  "head": "840ca8d7d94f0f9432f2d6d19676397b869ad593",
+  "pr": 5304,
+  "folder": "KloostermanMomentsAndPotentialAutomorphy",
+  "date": "2026-12-11",
+  "findings": 0,
+  "blocking": 0,
+  "corrections": 3,
+  "format_notes": 0,
+  "notes": "review of the change against main: 15 changed lines since 88b1f7a. Checked the four changed citations (section 6.1 bullet and Needs line, scope bullet, contract bullet) against AnalyticToricGeometryPartII 0.3, 0.5, 0.8, 0.11 and ShimuraCompactifications 0.16-0.18 at this head; computed P_1 and P_2 (support values 2 and 3, 21 lattice points, regular vertices) on both sign conventions; affected sections 6.2, 7.1, 11.3 (11.3 is in the seeded sample; FSY locators 4.3.2 pp. 35-36 and 5.3.3 p. 58 read in the text). Previous review's C01 not repaired (small correction, carried); two remarks on untouched text (six inherited gaps; the stationary-phase contract false as written). Automatic checks all passed; Suggested.lean elaborates with five sorry warnings only; depcheck 0 problems, no UPWARD or CYCLE; README merges cleanly with the other open pull request that touches it.",
+  "text": "7ddd122afc67eb86",
+  "supplier_gaps": "add",
+  "carried": {
+   "from": "840ca8d7d94f0f9432f2d6d19676397b869ad593",
+   "head": "25dc3a0c3cccd4281dabecba66793c1d1f7e9466",
+   "findings": 1,
+   "lines": 7,
+   "folders": [
+    "KloostermanMomentsAndPotentialAutomorphy"
+   ],
+   "corrections": true,
+   "onto": "a9c7a8bfa26293c8f0ec868d06a6ecedb994dbd7"
+  }
+ }
+}
