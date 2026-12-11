@@ -1,0 +1,1567 @@
+{
+  "roadmap": "PresentableNCategories",
+  "title": "presentable n-categories",
+  "parent": null,
+  "summary": "For a regular cardinal κ: κ-compactly generated ∞-categories and κ-good functors, Gabriel–Ulmer duality, limits, colimits, tensor product and internal Hom of Pr^L_κ and the fact that Pr^L_κ is κ-compactly generated (κ-compact in itself for successor κ); algebras, modules and enrichment in commutative algebras of Pr^L_κ; the fully faithful κ-good embedding A ↦ Mod_A(C); the tower 0Pr = Ani, 1Pr = Pr^L_κ, (n+1)Pr = Mod_{nPr}(1Pr) with its embeddings and change of cardinal; dualizable objects, full faithfulness on them, self-duality of module categories and the stable case; homotopy bicategories of objects of nPr, adjoint 1-morphisms and the ambidexterity criterion; and Aoki's and Stefanich's definitions without a fixed cardinal, their equivalence, and the failure of pullbacks in presentable 2-categories.",
+  "baseline": {
+    "mathlib": "9a422c5b432b4aff2bbb4f8c6a3dd49f0c778e52",
+    "tauceti": "f98bd9c3c208db35fc8f57a4d28b8c152fb83008"
+  },
+  "layers": [
+    {
+      "key": "0",
+      "title": "κ-compactly generated ∞-categories and κ-good functors",
+      "targets": [
+        {
+          "id": "0.1",
+          "kind": "definition",
+          "name": "IsKappaCompactlyGenerated",
+          "statement": "A large locally small ∞-category C is κ-compactly generated when it is presentable and κ-accessible; equivalently it has small colimits and is generated under them by a small set of κ-compact objects; equivalently C^κ is essentially small and Ind_κ(C^κ) → C is an equivalence.",
+          "hypotheses": [
+            "κ an infinite regular cardinal of universe u",
+            "C a quasicategory in universe u+1, locally small"
+          ],
+          "locator": {
+            "source": "HTT",
+            "where": "Definition 5.5.7.1, printed p. 501; Gest Definition 2.2(3) and Theorem 2.4, p. 17"
+          },
+          "prerequisites": [
+            "roadmap:EnhancedDerivedSheaves §E0.8",
+            "roadmap:EnhancedDerivedSheaves §E3.2",
+            "roadmap:EnhancedDerivedSheaves §E5:presentability.1",
+            "roadmap:GeneralizedCohomology §2.11",
+            "tauceti:SSet.IsLocallySmall",
+            "tauceti:SSet.IsCardinalFiltered",
+            "mathlib:Cardinal.IsRegular"
+          ],
+          "api": [
+            {
+              "name": "compactObjects_closed",
+              "role": "closure",
+              "statement": "C^κ is closed under κ-small colimits and retracts (HTT Corollary 5.3.4.15)."
+            },
+            {
+              "name": "of_le",
+              "role": "monotonicity",
+              "statement": "κ-compactly generated implies λ-compactly generated for regular λ ≥ κ; λ-compact objects are retracts of λ-small colimits of κ-compact ones (Aok25 Lemma 4.11)."
+            },
+            {
+              "name": "hasLimits",
+              "role": "limits",
+              "statement": "A κ-compactly generated ∞-category has all small limits."
+            }
+          ],
+          "tests": [
+            {
+              "name": "ani",
+              "kind": "computation",
+              "statement": "Ani is κ-compactly generated for every κ, by the ω-compact point."
+            },
+            {
+              "name": "discrete_nat",
+              "kind": "non-example",
+              "statement": "The discrete anima ℕ is κ-compact exactly for κ > ℵ0."
+            },
+            {
+              "name": "proper_class",
+              "kind": "non-example",
+              "statement": "The free cocompletion of a proper class is locally small and cocomplete but has no small limits and is κ-compactly generated for no κ (Aok25 Example 1.1)."
+            }
+          ]
+        },
+        {
+          "id": "0.2",
+          "kind": "definition",
+          "name": "PrLKappa",
+          "statement": "Pr^L_κ is the subcategory of PrL whose objects are the κ-compactly generated ∞-categories and whose morphisms are the κ-good functors (colimit-preserving and κ-compact-preserving).",
+          "hypotheses": [
+            "κ regular"
+          ],
+          "locator": {
+            "source": "Gest",
+            "where": "Definition 2.7 and Remark 2.8, p. 18; HTT Notation 5.5.7.7, printed p. 503; HA Notation 5.3.2.8, p. 900"
+          },
+          "prerequisites": [
+            "target:0.1",
+            "roadmap:EnhancedDerivedSheaves §E5:presentability.2",
+            "roadmap:EnhancedDerivedSheaves §E5:presentability.3",
+            "roadmap:GeneralizedCohomology §2.11"
+          ],
+          "api": [
+            {
+              "name": "faithful_forget",
+              "role": "structure",
+              "statement": "Mapping anima of Pr^L_κ are unions of components of those of PrL; the forgetful functor is faithful, not full."
+            },
+            {
+              "name": "map_ani",
+              "role": "evaluation",
+              "statement": "Map_{Pr^L_κ}(Ani, C) ≃ (C^κ)^≃; Pr^L_κ is locally small."
+            },
+            {
+              "name": "kappaGood_iff",
+              "role": "characterisation",
+              "statement": "A colimit-preserving functor is κ-good iff its right adjoint preserves κ-filtered colimits."
+            }
+          ],
+          "tests": [
+            {
+              "name": "prl_not_locally_small",
+              "kind": "non-example",
+              "statement": "Map_{PrL}(Ani, Ani) ≃ Ani^≃ is not essentially small."
+            },
+            {
+              "name": "times_A",
+              "kind": "non-example",
+              "statement": "X ↦ X × A on Ani for infinite A is in PrL but not in Pr^L_ℵ0; it is in Pr^L_κ for κ > |A|."
+            }
+          ]
+        },
+        {
+          "id": "0.3",
+          "kind": "theorem",
+          "name": "prLKappa_equiv_prRKappa_op",
+          "statement": "Pr^R_κ (κ-compactly generated ∞-categories, limit-preserving κ-continuous functors) is a subcategory of PrR, and passing to adjoints restricts PrL ≃ PrR^op to Pr^L_κ ≃ (Pr^R_κ)^op.",
+          "hypotheses": [
+            "κ regular"
+          ],
+          "locator": {
+            "source": "HTT",
+            "where": "Proposition 5.5.7.2, printed p. 501; Definition 5.5.7.5 and Notation 5.5.7.7, printed p. 503; Gest Corollary 3.2, p. 21"
+          },
+          "prerequisites": [
+            "target:0.2",
+            "roadmap:EnhancedDerivedSheaves §E5:presentability.2",
+            "roadmap:EnhancedDerivedSheaves §E5:presentability.3",
+            "roadmap:EnhancedDerivedSheaves §E3.2"
+          ],
+          "api": [],
+          "tests": [
+            {
+              "name": "ab_set",
+              "kind": "computation",
+              "statement": "Forgetful Ab → Set is in Pr^R_ℵ0; its left adjoint preserves compact objects."
+            },
+            {
+              "name": "prod_N",
+              "kind": "non-example",
+              "statement": "∏_ℕ on D(ℤ), right adjoint of − ⊗ ⊕_ℕ ℤ, is not in Pr^R_ℵ0."
+            }
+          ]
+        },
+        {
+          "id": "0.4",
+          "kind": "theorem",
+          "name": "prLKappa_subset_prLLambda",
+          "statement": "For regular κ ≤ λ, Pr^L_κ ⊆ Pr^L_λ is a (non-full) subcategory, and PrL is the union of the Pr^L_κ.",
+          "hypotheses": [
+            "κ ≤ λ regular"
+          ],
+          "locator": {
+            "source": "Aok25",
+            "where": "Definition 1.2 and Lemma 4.11; Gest discussion before Fact 1.14, p. 11"
+          },
+          "prerequisites": [
+            "target:0.1",
+            "target:0.2",
+            "roadmap:EnhancedDerivedSheaves §E0.8",
+            "roadmap:EnhancedDerivedSheaves §E3.2"
+          ],
+          "api": [],
+          "tests": [
+            {
+              "name": "not_full",
+              "kind": "non-example",
+              "statement": "X ↦ X × ℕ is ℵ1-good, not ℵ0-good."
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "key": "1",
+      "title": "Gabriel–Ulmer duality, limits and colimits",
+      "targets": [
+        {
+          "id": "1.1",
+          "kind": "definition",
+          "name": "RexKappa",
+          "statement": "Rex_κ is the subcategory of Cat∞ of small idempotent complete ∞-categories with κ-small colimits and κ-small-colimit-preserving functors. The forgetful functor G to Cat∞ is conservative, preserves small limits and κ-filtered colimits, has a left adjoint F (S ↦ Fun(S^op, Ani)^κ) and is monadic.",
+          "hypotheses": [
+            "κ regular",
+            "idempotent completeness automatic for κ > ℵ0"
+          ],
+          "locator": {
+            "source": "Aok25",
+            "where": "Proposition 2.7; HTT Proposition 5.5.7.11, printed p. 504, Corollary 4.4.5.15, printed p. 308, Corollary 4.4.5.21, printed p. 310; Gest proof of Proposition 3.3, p. 22"
+          },
+          "prerequisites": [
+            "roadmap:EnhancedDerivedSheaves §E0.5",
+            "roadmap:EnhancedDerivedSheaves §E0.8",
+            "roadmap:EnhancedDerivedSheaves §E5:abstract.4",
+            "roadmap:EnhancedDerivedSheaves §E5:abstract.5",
+            "roadmap:GeneralizedCohomology §2.11",
+            "gap:kappa-small-simplicial-sets-compact-in-catinfty",
+            "tauceti:SSet.catInfty"
+          ],
+          "api": [
+            {
+              "name": "forget_preservesLimits",
+              "role": "limits",
+              "statement": "G preserves small limits."
+            },
+            {
+              "name": "forget_preservesKappaFiltered",
+              "role": "colimits",
+              "statement": "G preserves κ-filtered colimits (ℵ0: filtered colimits of idempotent complete ∞-categories are idempotent complete)."
+            },
+            {
+              "name": "monadic",
+              "role": "structure",
+              "statement": "G is monadic, by Barr–Beck–Lurie with split realizations preserved by Fun(I, −), applied to κ-small I and, at ℵ0, to the walking idempotent Idem."
+            }
+          ],
+          "tests": [
+            {
+              "name": "finsets",
+              "kind": "computation",
+              "statement": "Finite sets form an object of Rex_ℵ0; finite nonempty sets do not."
+            },
+            {
+              "name": "coproduct",
+              "kind": "non-example",
+              "statement": "The coproduct of two copies of Δ[0] in Rex_ℵ0 is Δ[0], not the two-point ∞-category."
+            }
+          ]
+        },
+        {
+          "id": "1.2",
+          "kind": "theorem",
+          "name": "gabrielUlmer",
+          "statement": "C ↦ C^κ is an equivalence Pr^L_κ → Rex_κ with inverse Ind_κ, both functors.",
+          "hypotheses": [
+            "κ regular"
+          ],
+          "locator": {
+            "source": "HTT",
+            "where": "Propositions 5.5.7.8 and 5.5.7.10, printed pp. 503–504; HA Lemma 5.3.2.9(1), p. 900; Ara26 Corollary B.6; Gest proof of Theorem 2.9 and footnote 9, p. 19"
+          },
+          "prerequisites": [
+            "target:0.1",
+            "target:0.2",
+            "target:1.1",
+            "roadmap:GeneralizedCohomology §2.11",
+            "roadmap:EnhancedDerivedSheaves §E5:presentability.1",
+            "roadmap:EnhancedDerivedSheaves §E5:abstract.4"
+          ],
+          "api": [
+            {
+              "name": "compact_ind",
+              "role": "evaluation",
+              "statement": "For idempotent complete A with κ-small colimits, A ≃ Ind_κ(A)^κ (HTT Lemma 5.4.2.4)."
+            },
+            {
+              "name": "kappaGood_equiv_rex",
+              "role": "universal property",
+              "statement": "κ-good functors C → D ≃ κ-small-colimit-preserving functors C^κ → D^κ."
+            }
+          ],
+          "tests": [
+            {
+              "name": "ani",
+              "kind": "computation",
+              "statement": "Ani ↔ Ani^κ."
+            },
+            {
+              "name": "even_euler",
+              "kind": "non-example",
+              "statement": "At ℵ0, finite spectra of even Euler characteristic have the same Ind as all finite spectra; idempotent completeness cannot be dropped."
+            }
+          ]
+        },
+        {
+          "id": "1.3",
+          "kind": "theorem",
+          "name": "prLKappa_limits",
+          "statement": "Pr^L_κ has small limits preserved by (−)^κ to Cat∞; for uncountable κ, Pr^L_κ → PrL preserves and creates κ-small limits.",
+          "hypotheses": [
+            "κ regular; κ uncountable for the second part"
+          ],
+          "locator": {
+            "source": "Gest",
+            "where": "Proposition 3.3 and proof, pp. 21–22; Ste20 Lemma 5.5.5; Aok25 Propositions 3.1–3.2, Remark 3.3; HTT Lemma 5.4.6.5, printed p. 446"
+          },
+          "prerequisites": [
+            "target:1.1",
+            "target:1.2",
+            "roadmap:EnhancedDerivedSheaves §E5:presentability.2",
+            "roadmap:EnhancedDerivedSheaves §E0.4"
+          ],
+          "api": [],
+          "tests": [
+            {
+              "name": "empty",
+              "kind": "degenerate",
+              "statement": "The empty limit is the zero ∞-category in both."
+            },
+            {
+              "name": "small_product",
+              "kind": "computation",
+              "statement": "For κ-small I the product of copies of Ani is ∏_I Ani."
+            }
+          ]
+        },
+        {
+          "id": "1.4",
+          "kind": "theorem",
+          "name": "prLKappa_colimits",
+          "statement": "Pr^L_κ has small colimits preserved by the inclusion into PrL; the colimit is the limit in large ∞-categories of the right adjoints.",
+          "hypotheses": [
+            "κ regular"
+          ],
+          "locator": {
+            "source": "Gest",
+            "where": "Theorem 3.4, p. 23; HTT Theorem 5.5.3.18, printed p. 472, Proposition 5.5.7.6, printed p. 503, Corollary 5.5.3.4, printed p. 467; HA Lemma 5.3.2.9(3), p. 900"
+          },
+          "prerequisites": [
+            "target:0.3",
+            "target:1.2",
+            "roadmap:EnhancedDerivedSheaves §E5:presentability.2"
+          ],
+          "api": [],
+          "tests": [
+            {
+              "name": "not_union",
+              "kind": "non-example",
+              "statement": "The colimit of ∏_{i<n} Ani along extension by ∅ is ∏_ℕ Ani, not the union in Cat∞."
+            }
+          ]
+        },
+        {
+          "id": "1.5",
+          "kind": "theorem",
+          "name": "prLKappa_coproduct_eq_naiveProduct",
+          "statement": "The coproduct in Pr^L_κ of a set family is the naive product; the product is Ind_κ(∏ C_i^κ); they agree for |I| < κ.",
+          "hypotheses": [
+            "κ regular"
+          ],
+          "locator": {
+            "source": "Gest",
+            "where": "Example 3.5 (1κ) and (2κ), p. 23"
+          },
+          "prerequisites": [
+            "target:1.3",
+            "target:1.4"
+          ],
+          "api": [],
+          "tests": [
+            {
+              "name": "terminal_not_compact",
+              "kind": "non-example",
+              "statement": "For |I| ≥ κ, (∗)_I lies in ∏ Ani^κ but is not κ-compact in ∏_I Ani."
+            },
+            {
+              "name": "binary",
+              "kind": "computation",
+              "statement": "Ani ⊔ Ani = Ani × Ani in Pr^L_κ."
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "key": "2",
+      "title": "Tensor product, internal Hom, and Pr^L_κ inside itself",
+      "targets": [
+        {
+          "id": "2.1",
+          "kind": "theorem",
+          "name": "prLKappa_isKappaCompactlyGenerated",
+          "statement": "Rex_κ, equivalently Pr^L_κ, is κ-compactly generated, generated by F(Δ[1]); so Pr^L_κ is an object of Pr^L_κ.",
+          "hypotheses": [
+            "κ regular"
+          ],
+          "locator": {
+            "source": "Aok25",
+            "where": "Proposition 2.3; Gest Theorem 2.9 and Fact 1.14, pp. 12, 19; HA Lemma 5.3.2.9(2), p. 900"
+          },
+          "prerequisites": [
+            "target:1.1",
+            "target:1.2",
+            "target:1.4",
+            "roadmap:EnhancedDerivedSheaves §E5:presentability.3",
+            "gap:kappa-small-simplicial-sets-compact-in-catinfty"
+          ],
+          "api": [],
+          "tests": [
+            {
+              "name": "free_point",
+              "kind": "computation",
+              "statement": "F(Δ[0]) = Ani^κ, the image of the unit Ani; for ℵ0 the retracts of finite anima."
+            }
+          ]
+        },
+        {
+          "id": "2.2",
+          "kind": "theorem",
+          "name": "prLKappa_symmetricMonoidal",
+          "statement": "Pr^L_κ with Lurie's tensor product is a symmetric monoidal subcategory of PrL with unit Ani; (C ⊗ D)^κ is generated by c ⊠ d; ⊗ preserves colimits separately; Ind_κ is a symmetric monoidal equivalence from Rex_κ; for uncountable κ, CAlg(Pr^L_κ) ≃ essentially small symmetric monoidal ∞-categories with κ-small colimits preserved separately; Pr^L_κ ∈ CAlg(Pr^L_κ).",
+          "hypotheses": [
+            "κ regular; κ uncountable for the CAlg description"
+          ],
+          "locator": {
+            "source": "HA",
+            "where": "Lemma 5.3.2.11(1)–(4), p. 901; Gest Definition/Proposition 3.6, p. 25; Ara26 Theorem B.8, Corollaries B.10–B.11; Aok25 Proposition 2.3 and Lemma 2.4"
+          },
+          "prerequisites": [
+            "target:2.1",
+            "target:1.2",
+            "roadmap:EnhancedDerivedSheaves §E5:presentability.2",
+            "roadmap:EnhancedDerivedSheaves §E5:abstract.1",
+            "roadmap:EnhancedDerivedSheaves §E5:abstract.2",
+            "roadmap:GeneralizedCohomology §2.11",
+            "gap:kappa-small-simplicial-sets-compact-in-catinfty"
+          ],
+          "api": [],
+          "tests": [
+            {
+              "name": "presheaf_tensor",
+              "kind": "computation",
+              "statement": "Ani^S ⊗ Ani^T = Ani^9 for three-point S, T, while their product is Ani^6."
+            },
+            {
+              "name": "sp_sp",
+              "kind": "computation",
+              "statement": "Sp ⊗ Sp ≃ Sp."
+            },
+            {
+              "name": "unit_compact",
+              "kind": "computation",
+              "statement": "Ani is κ-compact in Pr^L_κ for every κ."
+            }
+          ]
+        },
+        {
+          "id": "2.3",
+          "kind": "theorem",
+          "name": "prLKappa_internalHom",
+          "statement": "Pr^L_κ is closed with internal Hom Ind_κ Fun^{κ-rex}(C^κ, D^κ); for uncountable κ and C κ-compact the comparison to Fun^L(C, D) is an equivalence; for every κ it is one for C = Fun(N(A), Ani), A a finite poset.",
+          "hypotheses": [
+            "κ regular; κ uncountable and C κ-compact for the comparison"
+          ],
+          "locator": {
+            "source": "Gest",
+            "where": "Proposition 3.8 and proof, p. 26; HTT Proposition 5.3.5.15, printed p. 410"
+          },
+          "prerequisites": [
+            "target:1.2",
+            "target:1.3",
+            "target:2.1",
+            "target:2.2",
+            "gap:presentable-internal-hom"
+          ],
+          "api": [],
+          "tests": [
+            {
+              "name": "large_coproduct",
+              "kind": "non-example",
+              "statement": "For C the coproduct of |I| ≥ κ copies of Ani and D = Ani the two Homs differ."
+            },
+            {
+              "name": "Bnat_aleph0",
+              "kind": "non-example",
+              "statement": "At ℵ0, C = Fun(Bℕ, Ani) is compact but the comparison fails: the free ℕ-anima is not a retract of a finite one."
+            }
+          ]
+        },
+        {
+          "id": "2.4",
+          "kind": "theorem",
+          "name": "prLKappa_isKappaCompact_self",
+          "statement": "For successor κ, Pr^L_κ is κ-compact in itself (Rex_κ^κ is κ-compact in Rex_κ); for uncountable limit κ it is not, being the κ-filtered colimit of the Pr^L_λ, λ < κ.",
+          "hypotheses": [
+            "κ a successor cardinal (first part)",
+            "κ uncountable and weakly inaccessible (second part)"
+          ],
+          "locator": {
+            "source": "Gest",
+            "where": "Proposition 2.11 and its sketch, pp. 19–20; Corollary 2.12, p. 20; HTT Proposition 4.4.2.6, printed p. 296"
+          },
+          "prerequisites": [
+            "target:1.1",
+            "target:1.2",
+            "target:2.1",
+            "target:2.5",
+            "target:0.4",
+            "gap:kappa-small-simplicial-sets-compact-in-catinfty"
+          ],
+          "api": [],
+          "tests": [
+            {
+              "name": "aleph1_shapes",
+              "kind": "computation",
+              "statement": "For ℵ1 the shapes are ∅, the span and a countable set."
+            },
+            {
+              "name": "limit_index",
+              "kind": "characterisation",
+              "statement": "For a limit κ the index poset has cardinality κ, κ-filtered, not κ-small."
+            }
+          ]
+        },
+        {
+          "id": "2.5",
+          "kind": "theorem",
+          "name": "changeOfCardinal_compact",
+          "statement": "For κ ≤ λ ≤ μ, Pr^L_κ ⊆ Pr^L_λ is symmetric monoidal, colimit-preserving and preserves μ-compact objects; for κ < λ the only κ-compact object of Pr^L_λ is 0.",
+          "hypotheses": [
+            "κ ≤ λ ≤ μ regular"
+          ],
+          "locator": {
+            "source": "Aok25",
+            "where": "Remark 2.9, Definition 1.2 and Proposition 2.12"
+          },
+          "prerequisites": [
+            "target:0.4",
+            "target:1.4",
+            "target:1.5",
+            "target:2.1",
+            "target:2.2"
+          ],
+          "api": [],
+          "tests": [
+            {
+              "name": "ani",
+              "kind": "non-example",
+              "statement": "Ani is κ-compact in Pr^L_κ but not in Pr^L_λ for λ > κ."
+            },
+            {
+              "name": "zero",
+              "kind": "degenerate",
+              "statement": "The zero ∞-category is κ-compact in every Pr^L_λ."
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "key": "3",
+      "title": "Algebras and modules in κ-compactly generated symmetric monoidal ∞-categories",
+      "targets": [
+        {
+          "id": "3.1",
+          "kind": "theorem",
+          "name": "exists_kappa_calg",
+          "statement": "Every presentably symmetric monoidal C lies in CAlg(Pr^L_κ) for some uncountable κ with RMod_A(C) κ-compactly generated and κ-good action for every algebra A; CAlg(Pr^L_κ) ⊆ CAlg(Pr^L_λ) for λ ≥ κ.",
+          "hypotheses": [
+            "C presentably symmetric monoidal"
+          ],
+          "locator": {
+            "source": "HA",
+            "where": "Lemma 5.3.2.12, p. 902"
+          },
+          "prerequisites": [
+            "target:0.1",
+            "target:2.2",
+            "target:2.5",
+            "roadmap:EnhancedDerivedSheaves §E5:abstract.2"
+          ],
+          "api": [],
+          "tests": [
+            {
+              "name": "derived_ring",
+              "kind": "computation",
+              "statement": "D(R) lies in CAlg(Pr^L_ℵ0)."
+            },
+            {
+              "name": "borel",
+              "kind": "non-example",
+              "statement": "Fun(BC_p, Sp) pointwise is not in CAlg(Pr^L_ℵ0) (unit not compact) but is in CAlg(Pr^L_ℵ1)."
+            }
+          ]
+        },
+        {
+          "id": "3.2",
+          "kind": "theorem",
+          "name": "module_kappaCompactlyGenerated",
+          "statement": "For C ∈ CAlg(Pr^L_κ) and an algebra A: LMod_A(C) is κ-compactly generated with κ-good free functor; Mod_A(C) ∈ CAlg(Pr^L_κ) for commutative A; base change is symmetric monoidal κ-good with colimit-preserving linear right adjoint, κ-good when B is κ-compact over A; for uncountable κ and A κ-compact, a module is κ-compact iff its underlying object is.",
+          "hypotheses": [
+            "C ∈ CAlg(Pr^L_κ)",
+            "κ uncountable and A κ-compact for the last part"
+          ],
+          "locator": {
+            "source": "Aok25",
+            "where": "Lemmas 2.1–2.2; HA Corollary 4.2.3.7, p. 529; HA Lemma 5.3.2.12(3), p. 902; Gest proof of Proposition 4.1, p. 30, and p. 26"
+          },
+          "prerequisites": [
+            "target:2.2",
+            "target:3.1",
+            "roadmap:EnhancedDerivedSheaves §E5:abstract.2",
+            "roadmap:GeneralizedCohomology §2.11"
+          ],
+          "api": [],
+          "tests": [
+            {
+              "name": "unit",
+              "kind": "degenerate",
+              "statement": "Mod_1(C) ≃ C."
+            },
+            {
+              "name": "dual_numbers",
+              "kind": "non-example",
+              "statement": "k is not compact in D(k[ε]/ε²) though its underlying object is; it is ℵ1-compact."
+            },
+            {
+              "name": "polynomial_restriction",
+              "kind": "non-example",
+              "statement": "Restriction D(k[x]) → D(k) is not ℵ0-good; it is ℵ1-good."
+            }
+          ]
+        },
+        {
+          "id": "3.3",
+          "kind": "theorem",
+          "name": "calg_kappaCompactlyGenerated",
+          "statement": "CAlg(C) and Alg(C) are κ-compactly generated for every κ, coproducts in CAlg(C) are tensor products, and for uncountable κ an algebra is κ-compact iff its underlying object is.",
+          "hypotheses": [
+            "C ∈ CAlg(Pr^L_κ)",
+            "κ uncountable for the last part"
+          ],
+          "locator": {
+            "source": "HA",
+            "where": "Corollary 3.2.3.5, pp. 366–367; Proposition 3.2.3.1, p. 365; Proposition 3.2.4.7, p. 371; Gest proof of Proposition 4.1, p. 30"
+          },
+          "prerequisites": [
+            "target:3.1",
+            "target:3.2",
+            "roadmap:EnhancedDerivedSheaves §E5:abstract.2"
+          ],
+          "api": [],
+          "tests": [
+            {
+              "name": "comm_monoids",
+              "kind": "compatibility",
+              "statement": "CAlg(Ani) is commutative monoids in anima."
+            },
+            {
+              "name": "free_einfty",
+              "kind": "non-example",
+              "statement": "The free E∞-ring on S is compact in CAlg(Sp) but ⊕ Σ^∞_+BΣ_n is not compact."
+            },
+            {
+              "name": "coproduct",
+              "kind": "computation",
+              "statement": "ℚ[t] ⊔ ℚ[t] = ℚ[t1, t2] in CAlg(D(ℚ))."
+            }
+          ]
+        },
+        {
+          "id": "3.4",
+          "kind": "theorem",
+          "name": "modCat_prLKappa",
+          "statement": "Mod_C(Pr^L_κ) ∈ CAlg(Pr^L_κ) with ⊗_C and unit C; CAlg(Mod_A(C)) ≃ CAlg(C)_{A/} compatibly with modules, Mod_B(Mod_A(C)) ≃ Mod_B(C); Mod_C(Pr^L_κ) → Mod_C(PrL) is faithful symmetric monoidal and compatible with module base change.",
+          "hypotheses": [
+            "C ∈ CAlg(Pr^L_κ)"
+          ],
+          "locator": {
+            "source": "Gest",
+            "where": "Definition 3.9, p. 27, and p. 26; HA Corollaries 3.4.1.7 and 3.4.1.9, p. 402"
+          },
+          "prerequisites": [
+            "target:2.2",
+            "target:3.2",
+            "roadmap:EnhancedDerivedSheaves §E5:presentability.2",
+            "roadmap:EnhancedDerivedSheaves §E5:abstract.2"
+          ],
+          "api": [],
+          "tests": [
+            {
+              "name": "ani",
+              "kind": "degenerate",
+              "statement": "Mod_Ani(Pr^L_κ) ≃ Pr^L_κ."
+            },
+            {
+              "name": "not_full",
+              "kind": "non-example",
+              "statement": "Mod_Ani(Pr^L_κ) omits X ↦ X × A for |A| ≥ κ."
+            }
+          ]
+        },
+        {
+          "id": "3.5",
+          "kind": "construction",
+          "name": "linearHom",
+          "statement": "For D ∈ Mod_C(Pr^L_κ) and X ∈ D, Hom_D(X, −) : D → C right adjoint to − ⊗ X, with evaluation, composition, units, associativity and unit equivalences coherent up to homotopy, End_D(X) ∈ Alg(C), functoriality along morphisms of Mod_C(PrL), lax monoidality, κ-filtered colimit preservation for κ-compact X, End_D(1) ∈ CAlg(C).",
+          "hypotheses": [
+            "C ∈ CAlg(Pr^L_κ)",
+            "D ∈ Mod_C(Pr^L_κ)"
+          ],
+          "locator": {
+            "source": "Gest",
+            "where": "Remark 3.10, p. 27; HA Proposition 4.2.1.33, p. 511; HA Theorem 4.8.5.11, p. 749, and Remark 4.8.5.12, p. 750"
+          },
+          "prerequisites": [
+            "target:3.4",
+            "roadmap:EnhancedDerivedSheaves §E3.2",
+            "roadmap:EnhancedDerivedSheaves §E5:abstract.2"
+          ],
+          "api": [],
+          "tests": [
+            {
+              "name": "ani",
+              "kind": "compatibility",
+              "statement": "For C = Ani, Hom_D(X, Y) = Map_D(X, Y) (Aok25 Example 1.11)."
+            },
+            {
+              "name": "self",
+              "kind": "compatibility",
+              "statement": "For C = D = Pr^L_κ it is the internal Hom of 2.3, not Fun^L."
+            },
+            {
+              "name": "free_module",
+              "kind": "computation",
+              "statement": "For D = Mod_A(C), Hom_D(A, Y) is the underlying object and End_D(A) = A."
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "key": "4",
+      "title": "Module categories of commutative algebras",
+      "targets": [
+        {
+          "id": "4.1",
+          "kind": "theorem",
+          "name": "modCat_fullyFaithful",
+          "statement": "A ↦ Mod_A(C) : CAlg(C) → CAlg(Mod_C(PrL)) is fully faithful with right adjoint End(1) and HA's essential image; for C ∈ CAlg(Pr^L_κ) it lands in CAlg(Mod_C(Pr^L_κ)), is fully faithful there and is a morphism of Pr^L_κ, preserves coproducts, and is natural in C by base change.",
+          "hypotheses": [
+            "C presentably symmetric monoidal; C ∈ CAlg(Pr^L_κ) for the κ-version"
+          ],
+          "locator": {
+            "source": "Gest",
+            "where": "Theorem 3.11, p. 27; Aok25 Lemma 2.11; HA Corollary 4.8.5.21, pp. 754–755; HA Theorem 4.8.5.11 and Remark 4.8.5.12, pp. 749–750"
+          },
+          "prerequisites": [
+            "target:1.1",
+            "target:3.2",
+            "target:3.3",
+            "target:3.4",
+            "target:3.5",
+            "roadmap:EnhancedDerivedSheaves §E5:abstract.2",
+            "roadmap:EnhancedDerivedSheaves §E5:presentability.2"
+          ],
+          "api": [],
+          "tests": [
+            {
+              "name": "end_unit",
+              "kind": "computation",
+              "statement": "End of the unit of Mod_{D(k)}(1Pr) is D(k); of 1Pr is Ani."
+            },
+            {
+              "name": "not_calg_morphism",
+              "kind": "non-example",
+              "statement": "The coCartesian tensor of CAlg(D(ℚ)) does not preserve colimits separately (3 vs 4 variables; ℚ[t] ⊗ ℚ not initial)."
+            },
+            {
+              "name": "polynomial_colimit",
+              "kind": "non-example",
+              "statement": "The colimit of D(ℤ[x1..xm]) is D(ℤ[x1, x2, ...]); ℤ with all xi = 0 is extended from no stage."
+            }
+          ]
+        },
+        {
+          "id": "4.2",
+          "kind": "theorem",
+          "name": "modCat_relativeTensor",
+          "statement": "Mod_B(C) ⊗_{Mod_A(C)} Mod_{B'}(C) ≃ Mod_{B ⊗_A B'}(C) naturally, as commutative algebras of Mod_C(Pr^L_κ).",
+          "hypotheses": [
+            "A → B, A → B' commutative algebras of C ∈ CAlg(Pr^L_κ)"
+          ],
+          "locator": {
+            "source": "Gest",
+            "where": "Example 3.12, p. 27; HA Proposition 3.2.4.7, p. 371"
+          },
+          "prerequisites": [
+            "target:3.4",
+            "target:4.1",
+            "roadmap:EnhancedDerivedSheaves §E5:presentability.2"
+          ],
+          "api": [],
+          "tests": [
+            {
+              "name": "polynomial",
+              "kind": "computation",
+              "statement": "D(k[x]) ⊗_{D(k)} D(k[x]) = D(k[x, y]), not D(k[x] × k[x])."
+            },
+            {
+              "name": "degenerate",
+              "kind": "degenerate",
+              "statement": "For B' = A both sides are Mod_B(C)."
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "key": "5",
+      "title": "The tower of presentable n-categories",
+      "targets": [
+        {
+          "id": "5.1",
+          "kind": "construction",
+          "name": "nPr",
+          "statement": "0Pr = Ani, 1Pr = Pr^L_κ, (n+1)Pr = Mod_{nPr}(1Pr) ∈ CAlg(1Pr), with symmetric monoidal κ-good maps (n−1)Pr → nPr (unit of 1Pr, then Mod_{(−)}(1Pr)) and forgetful right adjoints; nPr is the unit of (n+1)Pr; End_{nPr}(1) ≃ (n−1)Pr; Hom_M(X, Y) ∈ (n−1)Pr for M ∈ nPr.",
+          "hypotheses": [
+            "κ regular",
+            "n ≥ 0"
+          ],
+          "locator": {
+            "source": "Gest",
+            "where": "Definition 1.15, p. 12; paragraph after Example 3.12, p. 27; Remark 4.3, p. 31; Definition 6.1, p. 47; Aok25 Definition 1.2"
+          },
+          "prerequisites": [
+            "target:2.2",
+            "target:3.2",
+            "target:3.4",
+            "target:3.5",
+            "target:4.1"
+          ],
+          "api": [],
+          "tests": [
+            {
+              "name": "level_one",
+              "kind": "degenerate",
+              "statement": "Mod_Ani(1Pr) = 1Pr."
+            },
+            {
+              "name": "hom_1Pr",
+              "kind": "compatibility",
+              "statement": "For M = 1Pr ∈ 2Pr, Hom_{1Pr}(C, D) is the internal Hom of 2.3."
+            }
+          ]
+        },
+        {
+          "id": "5.2",
+          "kind": "theorem",
+          "name": "nPr_embedding",
+          "statement": "C ↦ Mod_C(nPr) : CAlg(nPr) → CAlg((n+1)Pr) is fully faithful with right adjoint End(1) and a morphism of Pr^L_κ, including n = 0.",
+          "hypotheses": [
+            "n ≥ 0"
+          ],
+          "locator": {
+            "source": "Gest",
+            "where": "Definition 6.1 and footnote 17, p. 47; Aok25 Remark 2.10"
+          },
+          "prerequisites": [
+            "target:4.1",
+            "target:5.1"
+          ],
+          "api": [],
+          "tests": [
+            {
+              "name": "integers",
+              "kind": "computation",
+              "statement": "Mod_ℤ(Ani) = Fun(Bℤ, Ani) with End of the unit ℤ."
+            },
+            {
+              "name": "not_surjective",
+              "kind": "non-example",
+              "statement": "Sp ∈ CAlg(1Pr) is not Mod_M(Ani) for any M."
+            }
+          ]
+        },
+        {
+          "id": "5.3",
+          "kind": "theorem",
+          "name": "nPr_sequentialColimit",
+          "statement": "The sequence CAlg(Ani) → CAlg(1Pr) → ⋯ has a colimit in Pr^L_κ, the limit along End(1), of sequences (A_n) with A_n ≃ End_{A_{n+1}}(1); embeddings preserve colimits and send pushouts to relative tensor products; each CAlg(nPr) maps fully faithfully by A_n ↦ (…, A_n, Mod_{A_n}(nPr), …), left adjoint to the projection A ↦ A_n. The colimit is the ∞-category StRing of RationalAnalyticPrismatization §0.1, which owns its name and further theory (there for uncountable κ).",
+          "hypotheses": [
+            "κ regular"
+          ],
+          "locator": {
+            "source": "Gest",
+            "where": "Definition 3.13 and Remark 3.14, p. 28; Definition 6.1, p. 47; Aok25 Remark 2.10"
+          },
+          "prerequisites": [
+            "target:1.4",
+            "target:4.2",
+            "target:5.2"
+          ],
+          "api": [],
+          "tests": [
+            {
+              "name": "unit",
+              "kind": "computation",
+              "statement": "The image of ∗ is (∗, Ani, 1Pr, 2Pr, ...)."
+            },
+            {
+              "name": "terminal",
+              "kind": "degenerate",
+              "statement": "The terminal sequence is (∗, 0, 0, ...)."
+            }
+          ]
+        },
+        {
+          "id": "5.4",
+          "kind": "construction",
+          "name": "nPr_changeOfCardinal",
+          "statement": "For κ ≤ λ, nPr_κ → nPr_λ (identity, inclusion, then base change M ↦ nPr_λ ⊗_{nPr_κ} M) is symmetric monoidal, colimit-preserving, compatible with the tower, preserves μ-compact objects for κ ≤ λ ≤ μ; at n = 2, for every object M of 2Pr_κ the functor M → Pr_λ ⊗_{Pr_κ} M, m ↦ Ani ⊠ m, is dominant, and in particular the image of 2Pr_κ → 2Pr_λ generates 2Pr_λ under colimits.",
+          "hypotheses": [
+            "κ ≤ λ regular"
+          ],
+          "locator": {
+            "source": "Aok25",
+            "where": "Definition 1.2, Remark 2.9 and Example 4.5"
+          },
+          "prerequisites": [
+            "target:0.4",
+            "target:2.1",
+            "target:2.5",
+            "target:3.2",
+            "target:4.1",
+            "target:5.1",
+            "target:5.2"
+          ],
+          "api": [],
+          "tests": [
+            {
+              "name": "unit",
+              "kind": "computation",
+              "statement": "The unit 1Pr_κ of 2Pr_κ goes to 1Pr_λ."
+            },
+            {
+              "name": "low",
+              "kind": "degenerate",
+              "statement": "For n = 1 it is the inclusion, for n = 0 the identity."
+            }
+          ]
+        },
+        {
+          "id": "5.5",
+          "kind": "theorem",
+          "name": "nPr_compactObjects",
+          "statement": "For uncountable κ, if nPr is κ-compact in 1Pr then ((n+1)Pr)^κ ≃ Mod_{nPr}((1Pr)^κ) and (n+1)Pr ≃ Ind_κ of it; for successor κ this applies for n = 0, 1 (Gest Remark 3.16 read as (nPr)^κ ≃ nRex^κ_κ for n = 1, 2).",
+          "hypotheses": [
+            "κ uncountable",
+            "nPr κ-compact in 1Pr; κ a successor for the unconditional cases"
+          ],
+          "locator": {
+            "source": "Gest",
+            "where": "Remark 3.16, p. 28; Corollary 2.12, p. 20; Aok25 Remark 2.9"
+          },
+          "prerequisites": [
+            "target:1.2",
+            "target:2.2",
+            "target:2.4",
+            "target:3.2",
+            "target:5.1"
+          ],
+          "api": [],
+          "tests": [
+            {
+              "name": "n0",
+              "kind": "degenerate",
+              "statement": "For n = 0, (1Pr)^κ = Mod_Ani((1Pr)^κ)."
+            },
+            {
+              "name": "noncompact_algebra",
+              "kind": "non-example",
+              "statement": "For A = k[x_i : i ∈ I], |I| ≥ ℵ1, the unit of Mod_A(D(k)) is ℵ1-compact but its underlying object is not."
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "key": "6",
+      "title": "Dualizable objects",
+      "targets": [
+        {
+          "id": "6.1",
+          "kind": "definition",
+          "name": "IsDualizable",
+          "statement": "X in a symmetric monoidal ∞-category is dualizable if some e : X^∨ ⊗ X → 1 extends to a duality datum in the homotopy category; equivalently A ⊗ X^∨ is an exponential; duality data form an anima equivalent to the core of dualizable objects; preserved by symmetric monoidal functors, closed under ⊗; dualizable implies κ-compact when the unit is κ-compact.",
+          "hypotheses": [
+            "C a symmetric monoidal ∞-category"
+          ],
+          "locator": {
+            "source": "HA",
+            "where": "Definition 4.6.1.7, Lemmas 4.6.1.6 and 4.6.1.10, Remark 4.6.1.12, pp. 617–620"
+          },
+          "prerequisites": [
+            "roadmap:EnhancedDerivedSheaves §E5:abstract.1",
+            "tauceti:SSet.SymmetricMonoidal"
+          ],
+          "api": [],
+          "tests": [
+            {
+              "name": "perfect",
+              "kind": "compatibility",
+              "statement": "In D(k) dualizable = perfect; ⊕_ℕ k is not dualizable."
+            },
+            {
+              "name": "anima",
+              "kind": "computation",
+              "statement": "In (Ani, ×) only the point is dualizable."
+            },
+            {
+              "name": "presheaves",
+              "kind": "non-example",
+              "statement": "Ani^S is self-dual in Pr^L_κ for |S| < κ, dualizable in PrL but not in Pr^L_κ for |S| ≥ κ."
+            }
+          ]
+        },
+        {
+          "id": "6.2",
+          "kind": "theorem",
+          "name": "fullyFaithful_on_dualizable",
+          "statement": "If F : C → D is symmetric monoidal with right adjoint G and 1 → G(1) an equivalence, Map(X, Y) → Map(FX, FY) is an equivalence for every X and dualizable Y; for C, D ∈ Pr^L_κ and F κ-good, also for Y a κ-filtered colimit of dualizable objects.",
+          "hypotheses": [
+            "F symmetric monoidal with right adjoint G",
+            "1_C → G(1_D) an equivalence",
+            "F κ-good for the second part"
+          ],
+          "locator": {
+            "source": "Gest",
+            "where": "Lemma 6.3 and proof, p. 49"
+          },
+          "prerequisites": [
+            "target:0.2",
+            "target:6.1"
+          ],
+          "api": [],
+          "tests": [
+            {
+              "name": "localization",
+              "kind": "non-example",
+              "statement": "Sp → Mod_{S[1/p]}(Sp) fails on S: G(1) = S[1/p]."
+            },
+            {
+              "name": "equivalence",
+              "kind": "degenerate",
+              "statement": "For an equivalence the conclusion is full faithfulness everywhere."
+            }
+          ]
+        },
+        {
+          "id": "6.3",
+          "kind": "theorem",
+          "name": "modCat_selfDual",
+          "statement": "Mod_R(V) is self-dual in Mod_V(PrL) with the multiplication pairing; for uncountable κ and R κ-compact, in Mod_V(Pr^L_κ); every Mod_R(V) is a κ-filtered colimit of the Mod_{R_i}(V), R_i κ-compact.",
+          "hypotheses": [
+            "V ∈ CAlg(Pr^L_κ)",
+            "R ∈ CAlg(V)",
+            "κ uncountable and R κ-compact for the κ-version"
+          ],
+          "locator": {
+            "source": "Gest",
+            "where": "Corollary 4.7 and proof, pp. 32–33; HA Remark 4.8.4.8, p. 737"
+          },
+          "prerequisites": [
+            "target:3.2",
+            "target:3.3",
+            "target:3.4",
+            "target:4.1",
+            "target:6.1",
+            "roadmap:EnhancedDerivedSheaves §E5:presentability.2"
+          ],
+          "api": [],
+          "tests": [
+            {
+              "name": "unit",
+              "kind": "degenerate",
+              "statement": "For R = 1, evaluation and coevaluation are identities."
+            },
+            {
+              "name": "product",
+              "kind": "computation",
+              "statement": "For a semiadditive V (stable, or V = 1Pr) and R = 1 × 1 = 1 ⊕ 1, Mod_R(V) = V × V with the diagonal pairing (a_ij) ↦ a_11 ⊕ a_22; for V = Ani with the cartesian product 1 × 1 = ∗, so Mod_R(Ani) = Ani, not Ani × Ani."
+            },
+            {
+              "name": "aleph0",
+              "kind": "non-example",
+              "statement": "For κ = ℵ0, V = D(k), R = k[x] the evaluation is not ℵ0-good."
+            }
+          ]
+        },
+        {
+          "id": "6.4",
+          "kind": "theorem",
+          "name": "stable_dualizable_iff",
+          "statement": "Pr^L_{κ,st} = Mod_Sp(Pr^L_κ) is a symmetric monoidal subcategory of stable presentable ∞-categories with unit Sp and a commutative algebra of 2Pr; for uncountable κ, C is dualizable in Pr^L_{κ,st} iff it is dualizable as a presentable stable ∞-category and κ-compact in Pr^L_{κ,st}.",
+          "hypotheses": [
+            "κ uncountable for the dualizability criterion"
+          ],
+          "locator": {
+            "source": "Gest",
+            "where": "Theorem 4.19 (ii) ⇔ (iii) and proof, p. 38; HA Proposition 4.8.2.18, p. 722"
+          },
+          "prerequisites": [
+            "target:0.2",
+            "target:3.2",
+            "target:3.4",
+            "target:5.1",
+            "target:6.1",
+            "roadmap:EnhancedDerivedSheaves §E5:presentability.2",
+            "roadmap:EnhancedDerivedSheaves §E5:presentability.4",
+            "gap:spectra-idempotent-in-prl"
+          ],
+          "api": [],
+          "tests": [
+            {
+              "name": "large_product",
+              "kind": "non-example",
+              "statement": "∏_I Sp, |I| ≥ κ, is dualizable as a presentable stable ∞-category but not in Pr^L_{κ,st}."
+            },
+            {
+              "name": "small_product",
+              "kind": "computation",
+              "statement": "∏_I Sp, |I| < κ, is self-dual in Pr^L_{κ,st}."
+            },
+            {
+              "name": "rationals",
+              "kind": "computation",
+              "statement": "For uncountable κ, D(ℚ) is self-dual in Pr^L_{κ,st}."
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "key": "7",
+      "title": "Homotopy bicategories and adjoint 1-morphisms",
+      "targets": [
+        {
+          "id": "7.1",
+          "kind": "construction",
+          "name": "homotopyBicategory",
+          "statement": "For n ≥ 2 and M ∈ nPr, the bicategory h₂M (objects of M; 1-cells objects of Hom_M(X, Y); 2-cells π0 of mapping anima for n = 2, equivalence classes of objects of Hom_{Hom_M(X,Y)}(f, g) for n ≥ 3) and its sub-bicategory h₂^κM of κ-compact cells, the homotopy bicategory of the Hom_M(X, Y)^κ; independent of choices up to biequivalence.",
+          "hypotheses": [
+            "n ≥ 2",
+            "M ∈ nPr"
+          ],
+          "locator": {
+            "source": "Gest",
+            "where": "Definition 4.2 and footnote 10, p. 30; Remark 4.3, p. 31; Proposition 4.1, pp. 29–30"
+          },
+          "prerequisites": [
+            "target:2.2",
+            "target:3.5",
+            "target:5.1",
+            "mathlib:CategoryTheory.Bicategory",
+            "mathlib:CategoryTheory.Bicategory.Adjunction",
+            "tauceti:TauCeti.Biequivalence"
+          ],
+          "api": [],
+          "tests": [
+            {
+              "name": "level_one",
+              "kind": "compatibility",
+              "statement": "For M = 1Pr the 1-cells of h₂^κM are the κ-good functors; those of h₂M the objects of Ind_κ Fun^{κ-rex}."
+            },
+            {
+              "name": "not_locally_full",
+              "kind": "non-example",
+              "statement": "For M = 2Pr, X = Y = 1Pr, the 2-cells of the identity are all anima in h₂M and κ-compact anima in h₂^κM."
+            }
+          ]
+        },
+        {
+          "id": "7.2",
+          "kind": "theorem",
+          "name": "homotopyBicategory_functorial",
+          "statement": "Morphisms of nPr induce pseudofunctors of h₂ and h₂^κ; forgetful functors nPr → kPr induce pseudofunctors; whiskering by a 1-cell induces pseudofunctors of the homotopy bicategories of the internal Homs (n ≥ 3).",
+          "hypotheses": [
+            "n ≥ 2"
+          ],
+          "locator": {
+            "source": "Gest",
+            "where": "Remark 4.3, p. 31"
+          },
+          "prerequisites": [
+            "target:3.4",
+            "target:3.5",
+            "target:5.1",
+            "target:7.1",
+            "mathlib:CategoryTheory.Pseudofunctor"
+          ],
+          "api": [],
+          "tests": [
+            {
+              "name": "identity",
+              "kind": "degenerate",
+              "statement": "The identity morphism induces the identity pseudofunctor."
+            }
+          ]
+        },
+        {
+          "id": "7.3",
+          "kind": "theorem",
+          "name": "adjunction_kappa_iff",
+          "statement": "If F, G are κ-compact 1-cells with F ⊣ G in h₂M, unit and counit are κ-compact; so F has a right adjoint in h₂^κM iff it has one in h₂M with κ-compact 1-cell.",
+          "hypotheses": [
+            "n ≥ 2",
+            "M ∈ nPr"
+          ],
+          "locator": {
+            "source": "Gest",
+            "where": "Definition 4.2 and Remark 4.3, pp. 30–31"
+          },
+          "prerequisites": [
+            "target:3.5",
+            "target:7.1",
+            "target:7.2"
+          ],
+          "api": [],
+          "tests": [
+            {
+              "name": "inclusion",
+              "kind": "compatibility",
+              "statement": "An adjunction in h₂^κM is one in h₂M through the inclusion pseudofunctor."
+            }
+          ]
+        },
+        {
+          "id": "7.4",
+          "kind": "theorem",
+          "name": "linear_rightAdjoint_iff",
+          "statement": "For M = Mod_V(1Pr): κ-compact 1-cells are V-linear κ-good functors; F has a right adjoint in h₂^κM iff its underlying right adjoint preserves colimits and κ-compact objects and its lax V-linear structure is strict (automatic if V is generated by dualizables); h₂^κ(1Pr) is the locally full sub-bicategory of the homotopy bicategory of quasicategories on κ-compactly generated ∞-categories and κ-good functors.",
+          "hypotheses": [
+            "V ∈ CAlg(1Pr)"
+          ],
+          "locator": {
+            "source": "Gest",
+            "where": "Proposition 4.1, pp. 29–30, and proof of Proposition 6.2, p. 48; Ste20 Definition 5.5.2 and Proposition 5.5.3(ii); HA Corollary 7.3.2.7, p. 1292"
+          },
+          "prerequisites": [
+            "target:2.3",
+            "target:3.4",
+            "target:3.5",
+            "target:5.1",
+            "target:7.1",
+            "target:7.2",
+            "roadmap:GeneralizedCohomology §2.11",
+            "mathlib:SSet.QCat.bicategory"
+          ],
+          "api": [],
+          "tests": [
+            {
+              "name": "polynomial",
+              "kind": "computation",
+              "statement": "− ⊗ ℤ[T] on D(ℤ) has a κ-good right adjoint for uncountable κ and none for ℵ0."
+            },
+            {
+              "name": "spectra",
+              "kind": "computation",
+              "statement": "V = Sp is generated by the dualizable sphere, so strictness is automatic."
+            },
+            {
+              "name": "arrow_category",
+              "kind": "compatibility",
+              "statement": "ev_1 ⊣ const ⊣ ev_0 on Fun(Δ[1], Ani) lie in h₂^κ(1Pr), images of p ⊣ t₁ and t₀ ⊣ p."
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "key": "8",
+      "title": "The ambidexterity criterion",
+      "targets": [
+        {
+          "id": "8.1",
+          "kind": "theorem",
+          "name": "rightAdjoint_comp_whisker",
+          "statement": "In h₂(Hom_M(X, Y)), right adjoints of 2-cells compose in the opposite order, are unique, the identity is self-adjoint, and whiskering preserves adjunctions; likewise in h₂^κ.",
+          "hypotheses": [
+            "n ≥ 3",
+            "M ∈ nPr"
+          ],
+          "locator": {
+            "source": "Gest",
+            "where": "proof of Proposition 4.4, p. 31"
+          },
+          "prerequisites": [
+            "target:7.2",
+            "mathlib:CategoryTheory.Bicategory.Adjunction",
+            "mathlib:CategoryTheory.Pseudofunctor"
+          ],
+          "api": [],
+          "tests": []
+        },
+        {
+          "id": "8.2",
+          "kind": "theorem",
+          "name": "ambidexterity_criterion",
+          "statement": "For n ≥ 3, M ∈ nPr and a 1-cell F of h₂M: F has a right adjoint whose unit and counit have right adjoints in h₂(End_M(−)) iff F has a left adjoint whose unit and counit have left adjoints; then F^R ⊣ F with unit ε^R and counit η^R, F^L ≅ F^R; dual form; same in h₂^κ.",
+          "hypotheses": [
+            "n ≥ 3",
+            "M ∈ nPr"
+          ],
+          "locator": {
+            "source": "Gest",
+            "where": "Proposition 4.4 and Remark 4.5, p. 31"
+          },
+          "prerequisites": [
+            "target:7.1",
+            "target:7.2",
+            "target:7.3",
+            "target:8.1"
+          ],
+          "api": [],
+          "tests": [
+            {
+              "name": "identity",
+              "kind": "degenerate",
+              "statement": "The identity 1-cell is its own two-sided adjoint."
+            },
+            {
+              "name": "diagonal",
+              "kind": "characterisation",
+              "statement": "For the diagonal of Mod_V(1Pr): (i) holds for stable V; for V = Ani only the dual form applies."
+            },
+            {
+              "name": "level_two",
+              "kind": "non-example",
+              "statement": "At n = 2, − ⊗ k[x] has a right adjoint but no left adjoint, and the criterion does not apply."
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "key": "9",
+      "title": "Presentable n-categories without a fixed cardinal",
+      "targets": [
+        {
+          "id": "9.1",
+          "kind": "construction",
+          "name": "nPrAoki",
+          "statement": "nPr = colim over small regular κ of nPr_κ along the change-of-cardinal functors, formed in the ∞-category of all ∞-categories of universe u + 1, not necessarily locally small; n = 1 gives PrL, which is not locally small; also the colimit of the (nPr_κ)^κ.",
+          "hypotheses": [
+            "n ≥ 0"
+          ],
+          "locator": {
+            "source": "Aok25",
+            "where": "Definition 1.2 and Remarks 1.14, 2.9"
+          },
+          "prerequisites": [
+            "target:0.4",
+            "target:5.4",
+            "roadmap:GeneralizedCohomology §2.11"
+          ],
+          "api": [],
+          "tests": [
+            {
+              "name": "fixed_kappa_limits",
+              "kind": "compatibility",
+              "statement": "Each nPr_κ has all small limits."
+            },
+            {
+              "name": "n0",
+              "kind": "degenerate",
+              "statement": "For n = 0 the colimit is constant at Ani."
+            }
+          ]
+        },
+        {
+          "id": "9.2",
+          "kind": "theorem",
+          "name": "nPr_equiv_stefanich",
+          "statement": "With universes u < v and K = Cardinal.univ, REX_K, the ∞-category of ∞-categories of universe v with u-small colimits (no local smallness), is K-compactly generated relative to v with K-compact objects PrL, and nPr ≃ Stefanich's (Mod^pr)^n(Ani), independent of the enlargement.",
+          "hypotheses": [
+            "universes u < v"
+          ],
+          "locator": {
+            "source": "Aok25",
+            "where": "Theorem A = Theorem 2.18, §2.3, Proposition 2.15, Definition 2.17, Lemmas 2.19–2.20; Ste20 Notation 5.1.1, Proposition 5.1.4, Definitions 1.1.1 and 5.2.2"
+          },
+          "prerequisites": [
+            "target:0.1",
+            "target:1.2",
+            "target:2.1",
+            "target:2.5",
+            "target:3.2",
+            "target:3.4",
+            "target:9.1",
+            "mathlib:Cardinal.univ"
+          ],
+          "api": [],
+          "tests": [
+            {
+              "name": "n1",
+              "kind": "degenerate",
+              "statement": "For n = 1 both sides are PrL."
+            },
+            {
+              "name": "not_ind",
+              "kind": "non-example",
+              "statement": "Presentable ∞-categories of universe v are not IND_K(PrL): their only K-compact object is 0."
+            },
+            {
+              "name": "not_locally_small",
+              "kind": "non-example",
+              "statement": "With locally small objects REX_K would not be K-compactly generated: for G free on K generators the constant BG-diagram at Ani has colimit the u-small-colimit closure of the representable in Fun(BG, ANI), whose endomorphisms G are not u-small, and no colimit among locally small ∞-categories (a finite quotient of G separates an element acting trivially on the universal object)."
+            }
+          ]
+        },
+        {
+          "id": "9.3",
+          "kind": "theorem",
+          "name": "dominant_complexity",
+          "statement": "Closure ordinals T^α_κ, dominant morphisms with unique factorization and the retract criterion, dominance iff zero cofibre in the stable case, complexity c_κ with c_λ ≤ c_κ + ω + 2, Aoki's functor F_ρ : Fun(ρ^δ, Sp) → Fun(ρ^op, Sp) for an ordinal ρ, λ-good for regular λ iff ρ ≤ λ, whose instance F_κ has complexity ≥ κ, and the equivalence on α-nilpotent objects for ordinals ρ closed under adding α (Aok25 Lemma 4.17 for an infinite cardinal). E : μ^op → Sp is α-nilpotent when E(β + α) → E(β) is zero for all β with β + α < μ; in the example every object of T^α_λ(F(C^λ)) is 2^α-nilpotent (ordinal exponentiation) and the representable Y(2^α), 2^α < κ, is not, Aok25's witness Y(0) being the 1-nilpotent X(0). Morphisms of Rex_κ carry T^α_κ(S) into T^α_κ of the image of S.",
+          "hypotheses": [
+            "κ uncountable for complexity"
+          ],
+          "locator": {
+            "source": "Aok25",
+            "where": "Definitions 4.1, 4.4, 4.9; Lemmas 4.2–4.3, 4.6–4.8, 4.11, 4.17; Proposition 4.10; Example 4.13 (witness corrected from Y(0) to Y(2^α))"
+          },
+          "prerequisites": [
+            "target:0.1",
+            "target:1.2",
+            "target:1.5",
+            "target:6.4",
+            "roadmap:EnhancedDerivedSheaves §E3.1",
+            "roadmap:EnhancedDerivedSheaves §E0.4"
+          ],
+          "api": [],
+          "tests": [
+            {
+              "name": "closure",
+              "kind": "degenerate",
+              "statement": "T^0_κ(S) = S, and T^1_κ(A) = A."
+            },
+            {
+              "name": "identity",
+              "kind": "computation",
+              "statement": "The identity is dominant of complexity 0; 0 → C is not dominant for C ≠ 0."
+            },
+            {
+              "name": "nilpotence_at_zero",
+              "kind": "computation",
+              "statement": "At α = 0 the bound is 1-nilpotent (2^0 = 1): X(0) = Y(0) ≠ 0 lies in T^0_λ(F(C^λ)), so a bound 2·α (zero objects) fails; Y(1), 𝕊 at 0 and 1 with identity transition, is not 1-nilpotent and is not in T^0_λ(F(C^λ))."
+            },
+            {
+              "name": "not_good_above",
+              "kind": "non-example",
+              "statement": "For regular λ and ρ > λ (e.g. ρ = λ + λ, of cardinality λ), F_ρ is not λ-good: Map(X(λ), Y(j)) = 0 for j < λ while Map(X(λ), colim_j Y(j)) = Σ^{-1}𝕊."
+            }
+          ]
+        },
+        {
+          "id": "9.4",
+          "kind": "theorem",
+          "name": "twoPr_not_hasPullbacks",
+          "statement": "For uncountable κ, Dom_κ ∈ 2Pr_κ; for μ ≥ λ > κ > ℵ0 the comparison Pr_μ ⊗_{Pr_κ} Dom_κ → Pr_μ ⊗_{Pr_λ} Dom_λ is not dominant, so 2Pr_κ → 2Pr_λ does not preserve pullbacks; in 2Pr the cospan Fun(Δ[1], Pr_st) → Pr_st ← 0 has no pullback, so Stefanich's conjecture fails for n = 2.",
+          "hypotheses": [
+            "κ uncountable"
+          ],
+          "locator": {
+            "source": "Aok25",
+            "where": "Theorem B, Theorem 4.14, Definition 4.15, Proposition 4.16; Ste20 Conjecture 5.5.1"
+          },
+          "prerequisites": [
+            "target:1.3",
+            "target:2.2",
+            "target:5.4",
+            "target:6.4",
+            "target:9.1",
+            "target:9.3"
+          ],
+          "api": [],
+          "tests": [
+            {
+              "name": "objects",
+              "kind": "computation",
+              "statement": "Dom_κ contains identities and 0 → 0 but not 0 → C for C ≠ 0."
+            },
+            {
+              "name": "fixed_kappa",
+              "kind": "compatibility",
+              "statement": "In each 2Pr_κ the cospan has the pullback Dom_κ."
+            }
+          ]
+        }
+      ]
+    }
+  ],
+  "suppliers": [
+    {
+      "roadmap": "EnhancedDerivedSheaves",
+      "sections": [
+        "§E0.4",
+        "§E0.5",
+        "§E0.8",
+        "§E3.1",
+        "§E3.2",
+        "§E5:abstract.1",
+        "§E5:abstract.2",
+        "§E5:abstract.4",
+        "§E5:abstract.5",
+        "§E5:presentability.1",
+        "§E5:presentability.2",
+        "§E5:presentability.3",
+        "§E5:presentability.4",
+        "§E5:presentability.6"
+      ],
+      "what": "presentable ∞-categories, κ-compact objects, PrL and PrR with limits, the tensor product of presentable ∞-categories and module base change, operadic algebras and modules, idempotent completion, Barr–Beck–Lurie, the adjoint functor theorem, dualizable presentable stable ∞-categories, spectra"
+    },
+    {
+      "roadmap": "GeneralizedCohomology",
+      "sections": [
+        "§2.11"
+      ],
+      "what": "Cat∞, space-valued presheaves and Ind_κ with its universal property, monoidal Ind, relative adjunctions over a simplicial base, nested universes"
+    }
+  ],
+  "consumers": [
+    {
+      "roadmap": "RationalAnalyticPrismatization",
+      "what": "Layer 0 states for its uncountable κ what these sections prove for every regular κ, and would cite them: §0.1 is Layers 0–5 (StRing is the colimit of §5.3), the §0.2 route is §§6.2–6.3, the §0.3 adjoints are §7.4, the §0.4 ambidexterity criterion is §8.2"
+    },
+    {
+      "roadmap": "AnalyticStacks",
+      "what": "§§7.2–7.3 state for its κ the cases they use, and would cite: Mod_{D(S)}(Pr^L_κ) and CAlg of it are §§3.3–3.4, A ↦ Mod_A(V) is §4.1, enrichment and linear adjoints are §§3.5, 7.4"
+    }
+  ],
+  "gaps": [
+    {
+      "slug": "presentable-internal-hom",
+      "title": "The internal Hom of PrL",
+      "neededBy": [
+        "2.3"
+      ],
+      "detail": "For presentable C and D, Fun^L(C, D) is presentable and is the internal Hom of PrL: Fun^L(C ⊗ D, E) ≃ Fun^L(C, Fun^L(D, E)) naturally (HTT Proposition 5.5.3.8, printed p. 468; HA Remark 4.8.1.18 and the proof of Proposition 4.8.1.17, p. 714, and Remark 4.8.1.24, p. 715).",
+      "needs": "A statement that the colimit-preserving functor ∞-category of two presentable ∞-categories is presentable and is the internal Hom for the tensor product of PrL.",
+      "supplier": "EnhancedDerivedSheaves",
+      "section": "Layer E5:presentability: Presentable categories, Ind-completion and their extensions"
+    },
+    {
+      "slug": "spectra-idempotent-in-prl",
+      "title": "Spectra as an idempotent commutative algebra of PrL",
+      "neededBy": [
+        "6.4"
+      ],
+      "detail": "For presentable C, Sp ⊗ C ≃ Sp(C) is stable; Sp is an idempotent commutative algebra of PrL; the forgetful functor Mod_Sp(PrL) → PrL is fully faithful with essential image the stable presentable ∞-categories (HA Proposition 4.8.2.18, p. 722; Example 4.8.1.23, p. 715).",
+      "needs": "A statement identifying Sp-modules in PrL with stable presentable ∞-categories through the idempotent algebra Sp.",
+      "supplier": "EnhancedDerivedSheaves",
+      "section": "Layer E5:presentability: Presentable categories, Ind-completion and their extensions"
+    },
+    {
+      "slug": "kappa-small-simplicial-sets-compact-in-catinfty",
+      "title": "κ-small simplicial sets are κ-compact in Cat∞",
+      "neededBy": [
+        "1.1",
+        "2.1",
+        "2.2",
+        "2.4"
+      ],
+      "detail": "For every regular κ, every ∞-category categorically equivalent to a κ-small simplicial set (finite for κ = ℵ0) is a κ-compact object of Cat∞ (EnhancedDerivedSheaves §§E0.5, E0.8), and Cat∞ is compactly generated by Δ[1] (HTT Proposition 5.4.1.2, printed p. 419, for uncountable κ; for κ = ℵ0 Aok25 Lemma 2.4 for the simplices, a finite simplicial set being built from finitely many simplices by pushouts along boundary inclusions; colimits of Cat∞ from GeneralizedCohomology §2.11). It goes at the end of Layer E0, after §E0.8, where both Cat∞ and κ-compactness are defined; GeneralizedCohomology defines no κ-compact objects and is a supplier of EnhancedDerivedSheaves.",
+      "needs": "A statement that κ-small simplicial sets are κ-compact objects of Cat∞ and that Cat∞ is compactly generated.",
+      "supplier": "EnhancedDerivedSheaves",
+      "section": "Layer E0: A concrete enhancement and higher-category operations"
+    }
+  ]
+}
