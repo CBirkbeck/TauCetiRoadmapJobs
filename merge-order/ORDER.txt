@@ -465,3 +465,4 @@ WeightedBlowUps
 WeightedResolutionCharacteristicZero
 ToricWeakFactorization
 WeakFactorizationOfBirationalMaps
+PresentableNCategories
