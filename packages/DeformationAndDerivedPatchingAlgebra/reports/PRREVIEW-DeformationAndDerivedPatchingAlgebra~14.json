@@ -1,0 +1,28 @@
+{
+ "review": {
+  "status": "accepted",
+  "reviewer": "independent-review-PRREVIEW-DeformationAndDerivedPatchingAlgebra~14",
+  "head": "3d228f4d3d62e4d8ffe491546436b17c1af7c2b6",
+  "pr": 5289,
+  "folder": "DeformationAndDerivedPatchingAlgebra",
+  "date": "2026-12-11",
+  "findings": 0,
+  "blocking": 0,
+  "corrections": 5,
+  "format_notes": 1,
+  "notes": "review of the change against main: 16 changed lines since e63e000. Checked: the added section 1.17 (statement, second paragraph, both Checks, Needs line) with computed instances; Hamann's Theorems 4, 5 and 8 read at pp. 155, 156, 158; the Tau Ceti coefficient-field declarations at the pin; the consumer LocalGaloisDeformationRingsPartII 6.3 at this head; the two added list lines; the layer record against the merge base; the dependency check (0 problems); the automatic checks (all passed); elaboration of Suggested.lean (exit 0, 18 sorry warnings only); the description against the head (one sentence on a Lean file contradicted, a small correction). Folder unchanged since the previously reviewed head; three small corrections on 1.17 and two remarks on untouched text carried over.",
+  "text": "2f7b92afc6492973",
+  "supplier_gaps": "add",
+  "carried": {
+   "from": "3d228f4d3d62e4d8ffe491546436b17c1af7c2b6",
+   "head": "fc0a1fe9bc61676cfb0dd6f0e6de22b046c7ee1c",
+   "findings": 4,
+   "lines": 10,
+   "folders": [
+    "DeformationAndDerivedPatchingAlgebra"
+   ],
+   "corrections": true,
+   "onto": "c4077b551b4c7047b4c88191ea81b13b2a907d74"
+  }
+ }
+}
