@@ -1,0 +1,17 @@
+{
+ "review": {
+  "status": "needs_changes",
+  "reviewer": "independent-review-PRREVIEW-MacdonaldParkingFunctions~1",
+  "head": "b76c168a799d0ebdc336f0028e71c61531f92744",
+  "pr": 5348,
+  "folder": "MacdonaldParkingFunctions",
+  "date": "2026-12-11",
+  "findings": 4,
+  "blocking": 4,
+  "corrections": 4,
+  "format_notes": 3,
+  "notes": "Full review. Sample: sections 1.1, 1.2, 2.1, 2.2, 2.3 and Layer 3 checked against Carlsson-Mellit arXiv v3 (27 locators read), HMZ (4), HHL (3), HHLRU (3); boundary locators in Haiman 2001/2002 and Gordon-Stafford located. Garsia-Haiman-Tesler and Macdonald Ch. VI p. 362 not readable (listed under Not verifiable). Adversarial values computed at n=1,2,3 (the order of creation operators separates at alpha=(1,2)). Nine supplier citations resolved on main; dependency check 0 problems; automatic checks all passed; Suggested.lean declarations elaborate in a probe copy with sorry warnings only, no theorem closes in one tactic, and the q,t-symmetry statement elaborates. Four source issues recorded for Carlsson-Mellit.",
+  "text": "9c106549af81fc17",
+  "supplier_gaps": "add"
+ }
+}
