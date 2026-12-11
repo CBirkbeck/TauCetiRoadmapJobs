@@ -1,0 +1,26 @@
+{
+ "review": {
+  "status": "accepted",
+  "reviewer": "independent-review-PRREVIEW-LocalGaloisDeformationRings~10",
+  "head": "463f53a7f8839368bfc2b20fd7fa1efd8daceeab",
+  "pr": 5289,
+  "folder": "LocalGaloisDeformationRings",
+  "date": "2026-12-11",
+  "findings": 0,
+  "blocking": 0,
+  "corrections": 1,
+  "format_notes": 0,
+  "notes": "review of the change against main: 55 changed lines since e63e000. Checked the added sections 6.36, 6.37 and 8.20 and the six added list lines; 9 source locators read in BHHMS23, LLHLM23 and GHLS17 (of the seeded sample only 8.20 lies in changed text); 9 supplier sections of FiniteFlatGroupsAndIntegralPadicHodgeTheory resolved at this head; the previous review's R02, C01-C03 and N01 are repaired, R01 is deferred (D01 stands), C04 is untouched text (C01 here). Automatic checks all passed; depcheck 0 problems; Suggested.lean (unchanged) elaborates with three sorry warnings only.",
+  "deferred": [
+   {
+    "id": "D01",
+    "severity": "P2",
+    "title": "8.20 cannot be proved inside this roadmap: its route rests on global theorems owned only by later roadmaps that consume this one",
+    "where": "state GHLS17 Theorem D in PotentialAutomorphyInfrastructurePartII or LocalGaloisDeformationRingsPartII §5.6, then drop §8.20",
+    "raised": "PRREVIEW-LocalGaloisDeformationRings~9"
+   }
+  ],
+  "text": "2f7b92afc6492973",
+  "supplier_gaps": "add"
+ }
+}
