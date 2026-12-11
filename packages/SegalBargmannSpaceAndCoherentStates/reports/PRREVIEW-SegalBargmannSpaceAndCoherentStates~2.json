@@ -1,0 +1,17 @@
+{
+ "review": {
+  "status": "accepted",
+  "reviewer": "independent-review-PRREVIEW-SegalBargmannSpaceAndCoherentStates~2",
+  "head": "9e205279278c65859d441005e21727396aaac042",
+  "pr": 3282,
+  "folder": "SegalBargmannSpaceAndCoherentStates",
+  "date": "2026-12-11",
+  "findings": 0,
+  "blocking": 0,
+  "corrections": 1,
+  "format_notes": 3,
+  "notes": "Full re-review. Previous review had no findings; its two format notes are unrepaired and repeated. All ten theorems, conventions, Checks and examples recomputed (adversarial table with values); 14 of 14 Hall locators read in the text, including the seeded sample 1.1-3.5; 20 Mathlib and 18 Tau Ceti declarations opened at the pin; supplier citations resolved on main and at the open head of QuantumHarmonicOscillator; dependency check 0 problems; Suggested.lean elaborates with ten sorry warnings only; one-tactic probe closes none; automatic checks all passed; title and description agree with the head. One small correction (file path of TauCeti.hermiteSchwartzMap), three format notes.",
+  "text": "9b496b999adda52d",
+  "supplier_gaps": "add"
+ }
+}
