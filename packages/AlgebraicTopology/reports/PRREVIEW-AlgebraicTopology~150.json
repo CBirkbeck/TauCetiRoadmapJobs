@@ -1,0 +1,31 @@
+{
+ "review": {
+  "status": "accepted",
+  "reviewer": "independent-review-PRREVIEW-AlgebraicTopology~150",
+  "head": "26cc846a83a4b7b0ee8072d86a599ebccdf59c97",
+  "pr": 5314,
+  "folder": "AlgebraicTopology",
+  "date": "2026-12-11",
+  "findings": 0,
+  "blocking": 0,
+  "corrections": 2,
+  "format_notes": 0,
+  "notes": "incremental re-review of 0 changed lines since 963e02f; this round checked the pull request's title and description against the head: unit list, Lean rename, gap counts (14 closed, 9 kept, 10 not closed), the sections and 8 library declarations it names, and the citation of §8.21 by InverseGaloisAndArithmeticFundamentalGroupsPartII §2.6 changed outside the folder. Automatic checks all passed; depcheck 0 problems; Suggested.lean elaborates with 22 sorry warnings only. C01: the description does not say that six declarations against AlgebraicTopology are outside its count; C02: three undeclared library names in untouched text, carried.",
+  "text": "5deeac1bf54722d5",
+  "supplier_gaps": "add",
+  "carried": {
+   "from": "26cc846a83a4b7b0ee8072d86a599ebccdf59c97",
+   "head": "5b9221279437bbe9f143b22c2046ad45a15eca10",
+   "findings": 2,
+   "lines": 27,
+   "folders": [
+    "AlgebraicTopology"
+   ],
+   "corrections": true
+  },
+  "rewrote": {
+   "from": "6e954548902f7eb0",
+   "to": "5deeac1bf54722d5"
+  }
+ }
+}
