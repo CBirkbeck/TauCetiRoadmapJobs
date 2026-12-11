@@ -1,0 +1,31 @@
+{
+ "review": {
+  "status": "accepted",
+  "reviewer": "independent-review-PRREVIEW-GanGrossPrasadUnitaryGroups~17",
+  "head": "055b6d5ef41b0afec44f441837143af491f117ff",
+  "pr": 4856,
+  "folder": "GanGrossPrasadUnitaryGroups",
+  "date": "2026-12-11",
+  "findings": 0,
+  "blocking": 0,
+  "corrections": 3,
+  "format_notes": 1,
+  "notes": "incremental re-review of 60 changed lines since 1b8ac42: seven supplier contracts became citations (AutomorphicSpectralTheory §§0.52, 2.26, 2.27; SmoothRepresentationsOfLocalGroups SR.5.4, SR.5.5; AutomorphicLFunctionsAndLocalFactors AL.3.1.4) and the G8 label of §2.7 was replaced. Each cited section was opened at this head and compared with its uses (conventions of the trace and Fourier identities computed for k=1, 2 and GL1); 7 source locators of the rewritten contract paragraphs read in ggp, bp-arch and zhang-period; sampled targets 3.10, 5.1a, 6.2, 6.3a fall in changed lines. Title and description read against the head, including the live text past the quotation's cut: counts 82/23/95 consistent, one small correction (the sentence on this roadmap names 7 of its 11 closed contracts). Automatic checks all passed; lake env lean on Suggested.lean exit 0 with no diagnostic; depcheck 0 problems. Previous C01 repaired, C02 partly (23 inherited gaps remain), N01 not (215 extraction line numbers).",
+  "text": "bc2aeda747582b4c",
+  "supplier_gaps": "add",
+  "carried": {
+   "from": "055b6d5ef41b0afec44f441837143af491f117ff",
+   "head": "cd4313139536d50c8a2e8bf783e1dacca1f65064",
+   "findings": 3,
+   "lines": 32,
+   "folders": [
+    "GanGrossPrasadUnitaryGroups"
+   ],
+   "corrections": true
+  },
+  "rewrote": {
+   "from": "163140b90aef4850",
+   "to": "bc2aeda747582b4c"
+  }
+ }
+}
