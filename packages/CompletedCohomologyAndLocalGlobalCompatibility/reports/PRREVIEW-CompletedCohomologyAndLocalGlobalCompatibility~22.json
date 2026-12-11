@@ -1,0 +1,27 @@
+{
+ "review": {
+  "status": "accepted",
+  "reviewer": "independent-review-PRREVIEW-CompletedCohomologyAndLocalGlobalCompatibility~22",
+  "head": "010f360b56b3fd18d7e4cc4e9dbccac5d04be32b",
+  "pr": 5277,
+  "folder": "CompletedCohomologyAndLocalGlobalCompatibility",
+  "date": "2026-12-11",
+  "findings": 0,
+  "blocking": 0,
+  "corrections": 3,
+  "format_notes": 1,
+  "notes": "incremental re-review of 48 changed lines since 069e2a6: the new sections 5.14 and 5.15 (both in the seeded sample) read against CEGGPS 4.22-4.26, BIP Lemma 6.6, IYE Definition 5.8 and Propositions 5.9-5.10, BIPD Theorems 3.3 and 4.2 at their locators (9 locators); all Checks recomputed; supplier citations LocalGaloisDeformationRings 1.18 and 3.4 and the consumer sentence for Part II 2.2 and 5.2 resolved; no other owner of either statement found in the open roadmaps or on main; title and description read against this head (one omission, C03); automatic checks all passed; dependency check 0 problems; Suggested.lean elaborates with exit 0 and no output (untouched, no theorem declared). Small corrections: 5.1 keeps the opposite sign for the smooth dual; the route of 5.15 uses local Tate duality with no supplier named; the description's note omits 5.14-5.15. Format note carried: EP 2.16 is a definition.",
+  "text": "c62be02e76ed50d0",
+  "supplier_gaps": "add",
+  "carried": {
+   "from": "010f360b56b3fd18d7e4cc4e9dbccac5d04be32b",
+   "head": "17e3492c3f10e0a73d147b8e265a258109d62252",
+   "findings": 3,
+   "lines": 16,
+   "folders": [
+    "CompletedCohomologyAndLocalGlobalCompatibility"
+   ],
+   "corrections": true
+  }
+ }
+}
