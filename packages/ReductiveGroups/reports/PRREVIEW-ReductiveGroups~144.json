@@ -1,0 +1,24 @@
+{
+ "review": {
+  "status": "accepted",
+  "reviewer": "independent-review-PRREVIEW-ReductiveGroups~144",
+  "head": "2bc86d6555026306f101379ee838c55274641ad9",
+  "pr": 2450,
+  "folder": "ReductiveGroups",
+  "date": "2026-12-11",
+  "findings": 0,
+  "blocking": 0,
+  "corrections": 2,
+  "format_notes": 1,
+  "notes": "review of the change against main: 333 changed lines since c62fffa. The change is line for line the one accepted at the previous head; only main's reordering of Layer 7 moved its context. Checked: §3A.8 with its route and six Checks recomputed; 16 Milne and 3 Conrad–Feng locators at their printed pages (seeded sample §§7.1 and 7.3 fall in changed passages; §§1.1, 7.2, 7.4, 8.1, 8.2 untouched); 33 pinned Tau Ceti declarations and one Mathlib declaration opened with their hypotheses; the record (no layer or item removed, orbit_locallyClosed leaves Suggested.lean because the pin proves it); ownership against GroupSchemesOverABase, FlagVarieties, ChevalleyGroups; dependency check 0 problems; automatic checks all passed; elaboration gives 12 sorry warnings only. Small corrections: an untouched citation of a roadmap that does not exist, and a description sentence about a rebase already done. One format note carried over.",
+  "text": "04c4825b3d26ce1d",
+  "carried": {
+   "from": "2bc86d6555026306f101379ee838c55274641ad9",
+   "head": "2bc86d6555026306f101379ee838c55274641ad9",
+   "findings": 1,
+   "lines": 0,
+   "folders": [],
+   "corrections": true
+  }
+ }
+}
