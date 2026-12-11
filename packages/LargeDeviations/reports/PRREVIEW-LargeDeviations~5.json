@@ -1,0 +1,17 @@
+{
+ "review": {
+  "status": "accepted",
+  "reviewer": "independent-review-PRREVIEW-LargeDeviations~5",
+  "head": "90c5486ee2540d26402a96f1169aa1357ed22eb5",
+  "pr": 5420,
+  "folder": "LargeDeviations",
+  "date": "2026-12-11",
+  "findings": 0,
+  "blocking": 0,
+  "corrections": 3,
+  "format_notes": 1,
+  "notes": "review of the change against main: 39 changed lines since d2ef351. Checked: the four statements added to 1.2 (scaling, limit of the log of the total mass, renormalization, almost-sure convergence) recomputed with degenerate cases (empty set, zero and infinite masses, nonpositive speeds, slow speed, non-measurable maps) and found true; their proof routes; the two new Mathlib citations at the pin; the pinned Tau Ceti large deviations files for duplication; the consumer bullet against CoulombAndRieszGases 2.2; the completion criterion; the pull request's sentence on this folder. A scratch elaboration of the four statements succeeded; Suggested.lean elaborates with 36 sorry warnings only; dependency check 0 problems; no layer or item removed. The sampled target 1.2 falls in the change; its added passages carry no source locator, and the paywalled locators were not read. Automatic checks: the README names four declarations Suggested.lean lacks (small correction C01); the empty-section-header hit was set aside as a false positive. One small correction is on untouched text.",
+  "text": "bb723ee5687c043b",
+  "supplier_gaps": "add"
+ }
+}
