@@ -35,3 +35,20 @@ licence_class = "author-page"
 status = "certified"
 accessed = "2026-11-07"
 cited_for = ["2.5", "6.3"]
+
+[[source]]
+id = "GABRIEL62"
+authors = "Pierre Gabriel"
+title = "Des catégories abéliennes"
+year = 1962
+doi = "10.24033/bsmf.1583"
+locator_scheme = "theorem"
+locator = "Chapitre IV, §3, Théorème 3, p. 392; Corollaire 1, p. 393; preuve du Corollaire 3, p. 394"
+url = "https://www.numdam.org/item/10.24033/bsmf.1583.pdf"
+fetched_from = "https://www.numdam.org/item/10.24033/bsmf.1583.pdf"
+fetched_at = "2026-12-11T01:44:53Z"
+sha256 = "abf954b8f5dd3b3d8485492d96887573a88fe7911464ac82694b528966597ae2"
+licence_class = "open-repository"
+status = "certified"
+accessed = "2026-12-11"
+cited_for = ["5.13"]
