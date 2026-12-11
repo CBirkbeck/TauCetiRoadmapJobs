@@ -1,0 +1,17 @@
+{
+ "review": {
+  "status": "accepted",
+  "reviewer": "independent-review-PRREVIEW-ClassicalSolutionsOfLinearElasticity~1",
+  "head": "71e9e809056b85664661de9542fcbe4ef5e2d997",
+  "pr": 5441,
+  "folder": "ClassicalSolutionsOfLinearElasticity",
+  "date": "2026-12-11",
+  "findings": 0,
+  "blocking": 0,
+  "corrections": 3,
+  "format_notes": 3,
+  "notes": "All 12 sampled targets (1.1-5.2) recomputed by hand: fields, stresses, constants of each iff, jumps, both integrals, the Checks; values in the adversarial table. Suggested.lean elaborates (12 sorry warnings only); elaborated signatures compared with the README; simp probe closes none of the 12 theorems. Supplier citations resolved on main (EllipticSystemsAndElasticity 4.2, 4.4, 5.2, 5.3) and at the open head of HalfSpaceElasticityAndHertzContact (1.1); copied definitions identical. 9 Mathlib declarations and TauCeti.Stokes.stress opened at the pins. Automatic checks all passed; dependency check 0 problems; no change outside the folder. Love (1920), the only external source, could not be read through the sources service (archive.org host unclassified): 0 of 19 locators checked against the text, wording and arrangement not compared; reported under Not verifiable and to the human reviewers.",
+  "text": "ee7cec1e64a69403",
+  "supplier_gaps": "add"
+ }
+}
