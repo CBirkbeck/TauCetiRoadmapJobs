@@ -1,0 +1,28 @@
+{
+ "review": {
+  "status": "accepted",
+  "reviewer": "independent-review-PRREVIEW-LevelOneAutomorphicFormsForClassicalGroups~17",
+  "head": "e022175b04151ced4136541eed5bde446b903603",
+  "pr": 4856,
+  "folder": "LevelOneAutomorphicFormsForClassicalGroups",
+  "date": "2026-12-11",
+  "findings": 0,
+  "blocking": 0,
+  "corrections": 1,
+  "format_notes": 3,
+  "notes": "review of the change against main: 160 changed lines since d2ef351. Checked: every changed passage (the Needs lines and statements of 1.3, 3.4, 3.9, 3.11, 3.12, 4.2, 6.2, 6.10, 6.12, 7.1, 8.5, the Dependencies of Layers 3, 6, 7, Scope and the supplier contracts); the 12 supplier citations of the changed sections resolved at this head (AutomorphicFormsOnReductiveGroups 6.9 and 7.8, ModularityAndLanglandsExtensions 3.34, AutomorphicSpectralTheory 6.20, MetaplecticAutomorphicForms 6.14, CFSGBasicProperties 8.5, ReductiveGroups 9B.6, LieHighestWeight Layer 6, ClassicalGroups Layers 3-5); the packet-character signs of 3.9-3.12 recomputed against 3.34; the induction of 4.2 checked on SO3 and Sp4; 6.12 against BoechererNote p. 1 and CT20 Proposition 5.12; of the seeded sample, 1.3 and 4.3 lie in changed or affected text and were checked against the supplier and CT20 1.4. The previous review's C01 (six supplier gaps) is repaired; its two format notes on untouched text stand. Automatic checks all passed; depcheck 0 problems; lake env lean gives sorry warnings only; Suggested.lean unchanged. Not verifiable: Boecherer 1989 Theorem 5 in the original. The pull request's live head has moved past e022175.",
+  "text": "b3c49ad3b7fa2923",
+  "supplier_gaps": "add",
+  "carried": {
+   "from": "e022175b04151ced4136541eed5bde446b903603",
+   "head": "b28c3edfc8d2c99d18191a2dd444f690ef350dfb",
+   "findings": 1,
+   "lines": 3,
+   "folders": [
+    "LevelOneAutomorphicFormsForClassicalGroups"
+   ],
+   "corrections": true,
+   "onto": "4278eb6b897fadf41e45f32aed024b878d8cc251"
+  }
+ }
+}
