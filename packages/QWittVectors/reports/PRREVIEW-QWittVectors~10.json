@@ -1,0 +1,17 @@
+{
+ "review": {
+  "status": "accepted",
+  "reviewer": "independent-review-PRREVIEW-QWittVectors~10",
+  "head": "fd8a500994489c4b29967dc08f8260fd8ee0d4ac",
+  "pr": 5319,
+  "folder": "QWittVectors",
+  "date": "2026-12-11",
+  "findings": 0,
+  "blocking": 0,
+  "corrections": 2,
+  "format_notes": 1,
+  "notes": "incremental re-review of 10 changed lines since f451ded: the previous C01, C02 and N01 are repaired (the §1.10 p-typical display recomputed on S={1,2,3,4}, p=2; both pin sentences equal the manifest's commits; the seven big Witt declarations, the two Frobenius continuity theorems and the Kaehler basis opened at Tau Ceti f98bd9c in the files named; 41 Mathlib names checked by #check at 9a422c5); previous C03, C04 and N02 concern untouched text and are carried as two small corrections and one format note. Title and description checked against the head and the folder's change against main: no sentence contradicted, no change unstated. Seeded sample: §1.5 (cited by the changed sentence) checked against wagner Remark 2.7; the other targets lie in untouched text. Automatic checks all pass; depcheck 0 problems; Suggested.lean elaborates with sorry warnings only.",
+  "text": "74b074bb2cd499b9",
+  "supplier_gaps": "add"
+ }
+}
