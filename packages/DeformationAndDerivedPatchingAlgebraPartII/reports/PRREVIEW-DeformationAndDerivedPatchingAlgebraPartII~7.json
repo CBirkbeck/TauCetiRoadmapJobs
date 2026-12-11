@@ -1,0 +1,28 @@
+{
+ "review": {
+  "status": "accepted",
+  "reviewer": "independent-review-PRREVIEW-DeformationAndDerivedPatchingAlgebraPartII~7",
+  "head": "9998ec0af660a0e2bf1877030e74f5ffef129519",
+  "pr": 5319,
+  "folder": "DeformationAndDerivedPatchingAlgebraPartII",
+  "date": "2026-12-11",
+  "findings": 0,
+  "blocking": 0,
+  "corrections": 2,
+  "format_notes": 0,
+  "notes": "review of the change against main: 61 changed lines since 32c9f79. Checked the added section K0.8 (criterion, completion, quotient, finite and flat cases, all four Checks, with computed instances), the 8 cited Tau Ceti and Mathlib declarations at the pins, the added Downstream consumers line against DirectSummandsAndBigCohenMacaulay 4.7, duplication by object, placement and numbering, the dependency check (0 problems), the automatic checks (all passed) and the elaboration of Suggested.lean (exit 0, sorry warnings only). No sampled target lies in the changed text. Two small corrections: the consumer line names a finite-map use that 4.7 does not make; IsSystemOfParameters is absent at the Tau Ceti commit the supplier contracts name and the four modules are unlisted there.",
+  "text": "6ee9e3fcd0e2f59e",
+  "supplier_gaps": "add",
+  "carried": {
+   "from": "9998ec0af660a0e2bf1877030e74f5ffef129519",
+   "head": "0659ec47757c75af901bfe5bd83f6226364ba78e",
+   "findings": 2,
+   "lines": 17,
+   "folders": [
+    "DeformationAndDerivedPatchingAlgebraPartII"
+   ],
+   "corrections": true,
+   "onto": "b4aebb02d0ecd477e478cec8ac219dd3c1179e14"
+  }
+ }
+}
