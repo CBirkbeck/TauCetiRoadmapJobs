@@ -1,0 +1,29 @@
+{
+ "review": {
+  "status": "accepted",
+  "reviewer": "independent-review-PRREVIEW-EllipticCohomology~9",
+  "head": "a493cbc1dc9ee7ebb1e3ba9765a75ac2429135b1",
+  "pr": 5314,
+  "folder": "EllipticCohomology",
+  "date": "2026-12-11",
+  "findings": 0,
+  "blocking": 0,
+  "corrections": 2,
+  "format_notes": 0,
+  "notes": "incremental re-review of 0 changed lines since 963e02f. Checked the pull request's title and description against the head: the sentences about EllipticCohomology (six units, sources of E2 item 6, the EnhancedDerivedSheaves supplier subsection, no citation of StableHomotopyKTheory), the consumer citations in GeneralAlgebraicKTheoryPartII and ChromaticHomotopyTheory, and the counts (19 units, 33 requests). Two small corrections to the description: the automorphism action of E2 item 6 is not cited to Goerss Theorem 3.6, and the changed existing text of CharacteristicClasses C2.1 is not stated. The previous review had no finding. Automatic checks all passed; dependency check 0 problems; Suggested.lean elaborates with sorry as the only warning; sample E4.U lies in no changed passage.",
+  "text": "27c8ff5bd0dde386",
+  "supplier_gaps": "add",
+  "carried": {
+   "from": "a493cbc1dc9ee7ebb1e3ba9765a75ac2429135b1",
+   "head": "a493cbc1dc9ee7ebb1e3ba9765a75ac2429135b1",
+   "findings": 2,
+   "lines": 0,
+   "folders": [],
+   "corrections": true
+  },
+  "rewrote": {
+   "from": "1b88a6704b0090bc",
+   "to": "27c8ff5bd0dde386"
+  }
+ }
+}
