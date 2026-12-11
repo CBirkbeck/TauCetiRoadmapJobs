@@ -1,0 +1,17 @@
+{
+ "review": {
+  "status": "accepted",
+  "reviewer": "independent-review-PRREVIEW-GL2ModularityLiftingPartII~18",
+  "head": "cd4313139536d50c8a2e8bf783e1dacca1f65064",
+  "pr": 4856,
+  "folder": "GL2ModularityLiftingPartII",
+  "date": "2026-12-11",
+  "findings": 0,
+  "blocking": 0,
+  "corrections": 0,
+  "format_notes": 2,
+  "notes": "incremental re-review of 2 changed lines since cb1d41f. Checked: the rewritten last clause of the gap:rational-minimal-conditions contract against CG18 Definition 3.1 (all four clauses) and LocalGaloisDeformationRings §2.34 at this head, with the forcing statement computed on instances (p=3, l=7; p=5, l=3; vexing p=3, l=5; irreducible inertia); previous C01 repaired, N01 and N02 carried as format notes on untouched text. Seeded sample: no target lies in the changed line; §3.5 and §3.6 cite the contract consistently. Title and description read in full against the head: counts 96 = 89 + 7, 82 new units in 23 suppliers, 48 READMEs and seven Lean files, and the sentences on this folder all agree. Automatic checks all passed; depcheck 0 problems; Suggested.lean elaborates with two sorry warnings only.",
+  "text": "bc2aeda747582b4c",
+  "supplier_gaps": "add"
+ }
+}
