@@ -1,0 +1,25 @@
+{
+ "review": {
+  "status": "accepted",
+  "reviewer": "independent-review-PRREVIEW-ChromaticHomotopyTheory~21",
+  "head": "d35dedd40239182b32c14ebf214fae26f1337bff",
+  "pr": 5314,
+  "folder": "ChromaticHomotopyTheory",
+  "date": "2026-12-11",
+  "findings": 0,
+  "blocking": 0,
+  "corrections": 2,
+  "format_notes": 1,
+  "notes": "review of the change against main: 16 changed lines since 8671a3a. Checked: the folder is unchanged since the previously reviewed head (no earlier finding to repair); the new citations GeneralizedCohomology G5.8 and EllipticCohomology E2.6 and the corrected GeneralAlgebraicKTheoryPartII §8.6 read in full at this head and matched clause by clause against the removed contracts; adversarial table with computed values for the changed citations and the six sampled targets (3.1, 4.1, 4.2, 4.3, 4.4, 5.1); 12 source locators opened (lmmt, bhm, cm-tate, csy, mm); record comparison (6 layers kept); duplication search on main; trial merges with seven open pull requests (all conflict in this README; four are not named in the description: small correction); dependency check 0 problems; automatic checks pass except the outside-folder report of the pull request's own nine other folders, set aside; Suggested.lean elaborates with no output and declares nothing. Two supplier gaps inherited from main are one non-blocking remark on untouched text.",
+  "text": "75e3fbdb46720988",
+  "supplier_gaps": "add",
+  "carried": {
+   "from": "d35dedd40239182b32c14ebf214fae26f1337bff",
+   "head": "d35dedd40239182b32c14ebf214fae26f1337bff",
+   "findings": 1,
+   "lines": 0,
+   "folders": [],
+   "corrections": true
+  }
+ }
+}
