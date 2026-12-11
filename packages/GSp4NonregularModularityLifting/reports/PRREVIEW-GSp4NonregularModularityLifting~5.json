@@ -1,0 +1,26 @@
+{
+ "review": {
+  "status": "needs_changes",
+  "reviewer": "independent-review-PRREVIEW-GSp4NonregularModularityLifting~5",
+  "head": "4278eb6b897fadf41e45f32aed024b878d8cc251",
+  "pr": 4856,
+  "folder": "GSp4NonregularModularityLifting",
+  "date": "2026-12-11",
+  "findings": 1,
+  "blocking": 1,
+  "corrections": 5,
+  "format_notes": 1,
+  "notes": "review of the change against main: 21 changed lines since d2ef351. Checked the added §2.9 (statement, route, Checks, citations) against BCGP25 §1.8.8, Definition 1.8.10, §1.8.12, Remark 1.8.15, Definition 1.8.16, Theorem 1.8.17 and Remark 1.8.20; its four supplier citations (PadicHodgeTheory §5.3, ModularityAndLanglandsExtensions §3.5 and (vii), SmoothRepresentationsOfLocalGroups SR.4.5) and the three grown list lines (434, 1479, 1543) against the suppliers and AbelianSurfacesModularity at this head; seeded sample where it falls in affected text (§§2.5–2.6 locators). The previous review had no findings. Automatic checks all passed (19 inherited supplier contracts noted once); lake env lean on the unchanged Suggested.lean: no output; depcheck: 28 roadmaps, 147 edges, 0 problems. One P2: the route of §2.9 uses the regular-weight ordinary diagonal over a totally real F⁺, which no cited section or roadmap states.",
+  "text": "b3c49ad3b7fa2923",
+  "supplier_gaps": "add",
+  "deferred": [
+   {
+    "id": "D01",
+    "severity": "P2",
+    "title": "§2.9's proof route needs a regular-weight ordinary diagonal over F⁺ that no cited section or roadmap states",
+    "where": "AutomorphicGaloisRepresentationsPartII Layer AG2.6, a regular-weight ordinary GSp₄ unit over totally real F⁺",
+    "raised": "PRREVIEW-GSp4NonregularModularityLifting~5"
+   }
+  ]
+ }
+}
