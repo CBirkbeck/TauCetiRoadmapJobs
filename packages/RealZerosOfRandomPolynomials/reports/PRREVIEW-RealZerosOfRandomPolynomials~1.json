@@ -1,0 +1,17 @@
+{
+ "review": {
+  "status": "accepted",
+  "reviewer": "independent-review-PRREVIEW-RealZerosOfRandomPolynomials~1",
+  "head": "c97e4c4d496445af3ad6efa701762b9492db4a58",
+  "pr": 5439,
+  "folder": "RealZerosOfRandomPolynomials",
+  "date": "2026-12-11",
+  "findings": 0,
+  "blocking": 0,
+  "corrections": 2,
+  "format_notes": 1,
+  "notes": "Full review. Sample: all eleven sections 1.1-5.4 read against Edelman-Kostlan (arXiv math/9501224v1, 17 locators) and Azais-Wschebor (authors' 2004 copy, 3 locators). Every formula and Check recomputed (Gram identities, Kac quarters, C1 = 0.6257358072, E_n - (2/pi) log n for n up to 10^4, Shub-Smale density and total, Wishart constant, power-series kernels). Supplier GaussianFieldsSupremaAndExcursions 5.4 read on main, hypotheses matched to the routes. 23 Mathlib and 7 Tau Ceti declarations opened at the pins. Automatic checks all passed; dependency check 0 problems; Suggested.lean elaborates with 11 sorry warnings only; one-tactic probe closes none of the 11 theorems. Not opened: the external formalisation repositories named in the README, Adler-Taylor.",
+  "text": "23059979699c357c",
+  "supplier_gaps": "add"
+ }
+}
