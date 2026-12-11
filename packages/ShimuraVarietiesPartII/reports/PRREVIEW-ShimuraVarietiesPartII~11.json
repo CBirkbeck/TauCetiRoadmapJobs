@@ -1,0 +1,17 @@
+{
+ "review": {
+  "status": "needs_changes",
+  "reviewer": "independent-review-PRREVIEW-ShimuraVarietiesPartII~11",
+  "head": "e022175b04151ced4136541eed5bde446b903603",
+  "pr": 4856,
+  "folder": "ShimuraVarietiesPartII",
+  "date": "2026-12-11",
+  "findings": 1,
+  "blocking": 1,
+  "corrections": 0,
+  "format_notes": 2,
+  "notes": "incremental re-review of 150 changed lines since c55486b: the 18 supplier contracts turned into citations were each read against the cited section at this head (17 state what is used; PadicHodgeTheory §8.5 does not state the isocrystal tensor descent cited by §0.6: R01, P2); 14 source locators checked (HT, KZ, KPZ, MP19, PaRa26); all 270 supplier items of the changed Needs lines resolve; automatic checks all passed; Suggested.lean elaborates with no output and declares nothing; dependency check 0 problems; description checked against the head.",
+  "text": "695ab13134494106",
+  "supplier_gaps": "add"
+ }
+}
