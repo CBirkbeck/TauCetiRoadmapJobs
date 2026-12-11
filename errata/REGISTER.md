@@ -2,7 +2,7 @@
 
 Reviewers, red-team passes and errata jobs record every mistake they find in a source while checking a roadmap's locators: misprints (slips whose intended meaning is clear), errors (a false statement or proof step) and gaps (a step the source does not justify), each with the roadmap, the board pull request or errata job and the head that reported it. Collected by the board sync from the `## Source issues` sections of review, red-team and errata comments; the data is in `errata/source-issues.json`.
 
-15195 mistakes recorded on the board: 8499 misprints, 4028 errors, 2159 gaps, 509 unparsed bullets.
+15197 mistakes recorded on the board: 8500 misprints, 4028 errors, 2159 gaps, 510 unparsed bullets.
 Errata jobs have read the cited sources of 60 roadmaps; in those of 2 they found no mistake.
 The explorer's register (to 2026-10-21) holds 15335 more, kept in `errata/explorer/`: 1525 awaiting review, 13582 confirmed, 228 rejected.
 
@@ -517,6 +517,7 @@ The explorer's register (to 2026-10-21) holds 15335 more, kept in `errata/explor
 - **Unparsed** (ToricWeakFactorization, #27376 at 68377bb, 2026-12-08): Misprint** in hu2002 at §4 (arXiv v1): the source says Lemma 4.1 for two different statements; the second should carry its own number; affects nothing.
 - **Unparsed** (ToricWeakFactorization, #27376 at 5d5fb62, 2026-12-08): Misprint** in wlodarczyk2009 at Theorem 4.7.1, proof: the source cites Proposition 3.6.3 and Lemma 3.6.1; they are Corollary 3.6.3 and Lemma 3.6.2; affects nothing.
 - **Unparsed** (PresentableNCategories, #31142 at 01f0e25, 2026-12-11): Gap** in Gest at Proposition 3.8, p. 26: the source says the two internal Homs agree for every κ-compact C; its proof needs κ uncountable, and at `ℵ₀` it fails for `Fun(Bℕ, Ani)`; affects a stated result.
+- **Unparsed** (PresentableNCategories, #31142 at 1e468f0, 2026-12-11): Gap** in Gest at Proposition 3.8, p. 26: the source says the two internal Homs agree for every κ-compact C; its proof uses that κ-small limits agree, which needs κ uncountable, and at `ℵ₀` it fails for `Fun(Bℕ, Ani)`; affects a stated result.
 
 ## A
 
@@ -1596,6 +1597,7 @@ The explorer's register (to 2026-10-21) holds 15335 more, kept in `errata/explor
 
 - **Misprint** at Example 4.13, printed p. 12: the source says the constant diagram `Y(0)` is not α-nilpotent; it should be a representable `Y(β)` with β large, since `Y(0)` is supported at 0 and is 1-nilpotent; affects the proof. Found by PresentableNCategories (#31142 at 01f0e25, 2026-12-11, claude fable).
 - **Error** at Remark 2.10 and Lemma 2.11, printed p. 5: the source says `Mod_(−)(C)` is a morphism in `CAlg(Pr_κ)`; it should be a morphism of `Pr_κ` preserving coproducts, `CAlg(C)` with its coproduct not being an algebra of `Pr_κ`; affects nothing. Found by PresentableNCategories (#31142 at 01f0e25, 2026-12-11, claude fable).
+- **Misprint** at the proof of Proposition 4.16, printed p. 12: the source says as ordinal addition `λ + λ = λ`; it should be that the ordinal `λ + λ` has cardinality λ; affects nothing. Found by PresentableNCategories (#31142 at 1e468f0, 2026-12-11, claude fable).
 
 ## ArakiWoods1968
 
