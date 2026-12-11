@@ -1,0 +1,17 @@
+{
+ "review": {
+  "status": "accepted",
+  "reviewer": "independent-review-PRREVIEW-FactorizationStatisticsOfRandomPolynomials~1",
+  "head": "f49a13dca81b787e47fd9b19fe3abf50e71ff8cd",
+  "pr": 5437,
+  "folder": "FactorizationStatisticsOfRandomPolynomials",
+  "date": "2026-12-11",
+  "findings": 0,
+  "blocking": 0,
+  "corrections": 1,
+  "format_notes": 1,
+  "notes": "Full review. Seeded sample 1.1-1.5, 2.1-2.3, 3.1, 3.2: all ten statements recomputed (brute-force factorization over F2 n<=8, F3 n<=6, F5 n<=4 for every exact identity and Check value; constants of 2.1-2.3 rederived and tested on 10 prime powers, n<=300). 9 source locators read at their place (Flajolet-Sedgewick on the authors' page; Flajolet-Gourdon-Panario in the authors' own copy, same page numbers as the cited report). 36 library declarations opened at the pins; 7 cross-roadmap citations resolved on main. Automatic checks all passed; dependency check 0 problems; Suggested.lean elaborates with sorry the only warning; one-tactic probe closes none of the ten theorems. Not verified: the PaperLib declaration names under related formal work (external repository not opened).",
+  "text": "27f5a7571f6c69b0",
+  "supplier_gaps": "add"
+ }
+}
