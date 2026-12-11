@@ -1,0 +1,32 @@
+{
+ "review": {
+  "status": "accepted",
+  "reviewer": "independent-review-PRREVIEW-KloostermanSheavesAndBesselIsocrystals~12",
+  "head": "8d7f2addc0d1dd1b568c34fbc9f0b9ac2b5ec113",
+  "pr": 5289,
+  "folder": "KloostermanSheavesAndBesselIsocrystals",
+  "date": "2026-12-11",
+  "findings": 0,
+  "blocking": 0,
+  "corrections": 3,
+  "format_notes": 2,
+  "notes": "incremental re-review of 41 changed lines since e8a2a56. Checked: the repair of the previous C01 (the rescaling y = ux in §6.3, recomputed for A1, A2, B2, G2, E8; the hypotheses of PadicDifferentialEquationsAndRigidCohomology §RD.6.99 with F = Q(pi); §6.4, the Layer 6 Dependencies, the scope bullet and the RD.6 contract bullet); the removal of the formal-slope contract and token; two Xu-Zhu locators against the text; ten cross-roadmap citations resolved at this head; the title and description against the head (one small correction: three remaining declarations against the same supplier are not listed); no seeded-sample target lies in changed text. Automatic checks all passed; depcheck 0 problems; Suggested.lean elaborates with four sorry warnings only. Carried, not blocking: nine inherited supplier gaps, the Wan93 page range, two format notes.",
+  "text": "950fcab8d7091d0e",
+  "supplier_gaps": "add",
+  "carried": {
+   "from": "8d7f2addc0d1dd1b568c34fbc9f0b9ac2b5ec113",
+   "head": "b79a7df5a8ff49770c1821ebe001ff2a5ef170ca",
+   "findings": 3,
+   "lines": 2,
+   "folders": [
+    "KloostermanSheavesAndBesselIsocrystals"
+   ],
+   "corrections": true,
+   "onto": "5259d21b5d68bfdb787b503d9d565444d55bed18"
+  },
+  "rewrote": {
+   "from": "e6e3eaca4507ea2a",
+   "to": "8c66e1257228bd08"
+  }
+ }
+}
