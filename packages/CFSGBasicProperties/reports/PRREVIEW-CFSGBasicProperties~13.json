@@ -1,0 +1,27 @@
+{
+ "review": {
+  "status": "accepted",
+  "reviewer": "independent-review-PRREVIEW-CFSGBasicProperties~13",
+  "head": "1aad0c0f4a59342d9ebdee64307f69b7f56abce0",
+  "pr": 4856,
+  "folder": "CFSGBasicProperties",
+  "date": "2026-12-11",
+  "findings": 0,
+  "blocking": 0,
+  "corrections": 1,
+  "format_notes": 1,
+  "notes": "incremental re-review of 3 changed lines since b09145d: the Needs line of §8.5 now names Tau Ceti LinearMap.trace_exteriorPower_map and Mathlib FDRep.average_char_eq_finrank_invariants, both opened at the pins and computed on instances (previous C01 repaired; previous C02 and N01, in untouched text, repeated as C01 and N01). The pull request's title and description were read against the head (82 units in 23 suppliers, 48 README and 6 Lean files, the §8.5 row and citation): they agree. Seeded sample lies in untouched text, not reread. Automatic checks pass for the folder (the outside-folder report concerns the pull request's own other folders); dependency check 0 problems; Suggested.lean elaborates with 10 sorry warnings only.",
+  "text": "8acc116d4ea75c66",
+  "supplier_gaps": "add",
+  "carried": {
+   "from": "1aad0c0f4a59342d9ebdee64307f69b7f56abce0",
+   "head": "a1a286716c4f468bbb8c435917a870bcc79202d0",
+   "findings": 1,
+   "lines": 4,
+   "folders": [
+    "CFSGBasicProperties"
+   ],
+   "corrections": true
+  }
+ }
+}
