@@ -1,0 +1,17 @@
+{
+ "review": {
+  "status": "needs_changes",
+  "reviewer": "independent-review-PRREVIEW-MonoidalModelCategories~8",
+  "head": "73d024a3d05a6fb6f363c4b8a448ba038ecfbb7b",
+  "pr": 5440,
+  "folder": "ModelCategoryTheory/MonoidalModelCategories",
+  "date": "2026-12-11",
+  "findings": 2,
+  "blocking": 2,
+  "corrections": 2,
+  "format_notes": 0,
+  "notes": "full review of the folder (unchanged since the accepted head of #4665): previous C01 no longer applies; sample of 14 subsections checked against HTT, Higher Algebra, Hovey 1998, Schwede-Shipley (arXiv v1), HKRS and Riehl (57 locators; Hovey's book not readable); adversarial pass over every Check, definition and Lean statement with computed values; all supplier citations resolved against main (ModelCategories, WeakFactorizationSystems, AccessibleLimits, GeneralizedCohomology) and this head (KanQuillen, ReedyCategories, EnrichedCategories); Suggested.lean elaborates with sorry only, #check @ on all 16 declarations keeps every binder; a probe shows the closed-module headline statable; automatic checks all pass; depcheck 0 problems. Findings: AccessibleLimits §5.2.2 cited for local presentability it does not prove (R01); closed-module headline statable but absent (R02). Corrections: description does not name the added roadmap; overview drops 'accessible' from the realization headline.",
+  "text": "aa9e290ff0876407",
+  "supplier_gaps": "add"
+ }
+}
