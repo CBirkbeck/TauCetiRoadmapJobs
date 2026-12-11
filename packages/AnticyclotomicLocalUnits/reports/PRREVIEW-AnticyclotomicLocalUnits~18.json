@@ -1,0 +1,25 @@
+{
+ "review": {
+  "status": "accepted",
+  "reviewer": "independent-review-PRREVIEW-AnticyclotomicLocalUnits~18",
+  "head": "4d3c1d33aaf15431abb3a83032d63d96b862fca5",
+  "pr": 5277,
+  "folder": "AnticyclotomicLocalUnits",
+  "date": "2026-12-11",
+  "findings": 0,
+  "blocking": 0,
+  "corrections": 2,
+  "format_notes": 1,
+  "notes": "incremental re-review of 4 changed lines since 5eb64da: the repair of the previous C01 (the Kummer map written out in §4.6, Needs now §0.2 and §0.4 instead of §§4.2-4.3) was recomputed (identification through §§0.2 and 0.4, cocycle and norm/corestriction compatibility, dependency closure) and is correct; the title and description were read against this head for this folder and hold (the §4.6 table row, 24 units in 11 suppliers, 19 READMEs and three Lean files, no conflict with #4811 in this folder). Seeded sample: only §4.6 lies in the changed text. Both supplier citations of §4.6 resolved on main. Automatic checks all pass; depcheck 0 problems; Suggested.lean elaborates with sorry the only warning. Two small corrections and one format note carried on untouched text.",
+  "text": "fcfb2db8e3f4be4b",
+  "supplier_gaps": "add",
+  "carried": {
+   "from": "4d3c1d33aaf15431abb3a83032d63d96b862fca5",
+   "head": "4d3c1d33aaf15431abb3a83032d63d96b862fca5",
+   "findings": 2,
+   "lines": 0,
+   "folders": [],
+   "corrections": true
+  }
+ }
+}
