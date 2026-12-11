@@ -1,0 +1,17 @@
+{
+ "review": {
+  "status": "accepted",
+  "reviewer": "independent-review-PRREVIEW-SmoothRepresentationsOfLocalGroupsPartII~8",
+  "head": "5c5a00d0f61875ed304301c1df8f2533ba22e2c3",
+  "pr": 5317,
+  "folder": "SmoothRepresentationsOfLocalGroupsPartII",
+  "date": "2026-12-11",
+  "findings": 0,
+  "blocking": 0,
+  "corrections": 0,
+  "format_notes": 1,
+  "notes": "review of the change against main: 29 changed lines since 32c9f79. Checked: the previous finding (4.10(i) supported for PGSp6 only) is repaired by the Chan-Savin citation, read at its locator (CS20 section 5, Proposition 5 and Corollary 7, printed p. 8), and by a Bruhat-cell route whose every step was recomputed (injectivity by the sign character, surjectivity by induction on cell dimension, GL2 and SL3 instances); the previous format note on the Tau Ceti contract entry is repaired. Seeded sample: 4.10 is the only target in changed text. All eight citations of the Needs line resolved on main or at the pins; automatic checks all passed; dependency check 0 problems; Suggested.lean elaborates with eight sorry warnings only. One format note on untouched text.",
+  "text": "8bd749231a043e70",
+  "supplier_gaps": "add"
+ }
+}
