@@ -1,0 +1,17 @@
+{
+ "review": {
+  "status": "accepted",
+  "reviewer": "independent-review-PRREVIEW-QuasiHopfAlgebrasAndTwists~8",
+  "head": "8c8c8423f93c4e65f34333725cf2e411d712e885",
+  "pr": 5372,
+  "folder": "QuasiHopfAlgebrasAndTwists",
+  "date": "2026-12-11",
+  "findings": 0,
+  "blocking": 0,
+  "corrections": 1,
+  "format_notes": 0,
+  "notes": "review of the change against main: 19 changed lines since 21a025e. The change adds [Kassel] locators and convention sentences to 2.1, 2.2, 3.2 and 4.2 of the README; no statement, layer or Lean declaration changes. Adversarial rows computed for each added convention sentence (tensorator J^-1 against F^-1=J, twisted associator under F=J^-1, alpha^J, x=Q^-1, R^J=(J_21)^-1 R J, the omega^-1 substitution with alpha=1 and beta on C2) and for twistedAssociator_eq_one_iff. 4 cross-roadmap citations of the changed sections resolved (HopfBraidingAndDoubles 1.2, 3.1-3.2 and TensorFibreFunctorsAndReconstruction 2.3 on main; NonsymmetricTannakaReconstruction 4.2 at its open head). Automatic checks all passed; depcheck 0 problems; Suggested.lean elaborates with sorry the only warning; folder identical to the commit the description names. The 10 added Kassel locators could not be read (paywalled): listed as not verifiable and left to the human reviewers. One small correction on untouched text (a supplier not yet on main), one question (page of XV.3.6-3.9).",
+  "text": "c222eb81bf68537e",
+  "supplier_gaps": "add"
+ }
+}
