@@ -1,0 +1,17 @@
+{
+ "review": {
+  "status": "accepted",
+  "reviewer": "independent-review-PRREVIEW-NeronModelsAndSemistableAbelianVarieties~31",
+  "head": "90c0e114901a0faeb70fa119da03e7b98580857e",
+  "pr": 4856,
+  "folder": "NeronModelsAndSemistableAbelianVarieties",
+  "date": "2026-12-11",
+  "findings": 0,
+  "blocking": 0,
+  "corrections": 0,
+  "format_notes": 0,
+  "notes": "review of the change against main: 62 changed lines since d2ef351. Checked the supplier addition 6.15 (three items, route, three Checks, recomputed on split Tate curves and ordinary elliptic curves over F_p), the five added list lines, the citations of AbelianSchemesAndArithmeticModuli A3.2, A3.7, A4.9-A4.10 and of 3.5, 3.11, 5.1, 6.10, 6.11, and the consumer AbelianSurfacesModularity. The previous review's finding R01 and corrections C01-C04 are repaired. None of the fifteen sampled targets lies in the changed passages; Kisin 1999 Theorem 5.1 is paywalled and not read. Automatic checks all passed; Suggested.lean elaborates with sorry warnings only; depcheck 0 problems.",
+  "text": "baec04bfa7824df7",
+  "supplier_gaps": "add"
+ }
+}
