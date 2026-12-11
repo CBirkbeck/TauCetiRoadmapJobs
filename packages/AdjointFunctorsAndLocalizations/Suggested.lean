@@ -1,6 +1,7 @@
 module
 
 public import Mathlib.AlgebraicTopology.Quasicategory.StrictBicategory
+public import Mathlib.AlgebraicTopology.SimplicialSet.AnodyneExtensions.Inner.Basic
 public import Mathlib.AlgebraicTopology.SimplicialSet.Finite
 public import Mathlib.AlgebraicTopology.SimplicialSet.Homotopy
 public import Mathlib.AlgebraicTopology.SimplicialSet.Nerve
@@ -13,6 +14,7 @@ public import TauCeti.AlgebraicTopology.Quasicategory.Postcomposition
 public import TauCeti.AlgebraicTopology.Quasicategory.CoCartesian.Basic
 public import TauCeti.AlgebraicTopology.Quasicategory.Cartesian.Basic
 public import TauCeti.AlgebraicTopology.Quasicategory.Core
+public import TauCeti.AlgebraicTopology.Quasicategory.Slice
 public import TauCeti.AlgebraicTopology.SimplicialSet.Comma
 public import TauCeti.AlgebraicTopology.SimplicialSet.WeaklyContractible
 public import TauCeti.AlgebraicTopology.SimplicialSet.Fiber
@@ -38,6 +40,7 @@ The headline theorems stated here:
 * §6.2.2, the space of adjoints with their units: `rightAdjointsWithUnit_contractible`,
   `leftAdjointsWithUnit_contractible`;
 * §6.2.3, cores of left and right adjoints: `exists_homotopyEquiv_core_leftAdjointFunctors`;
+* §7.1.5, the theorem on short morphisms: `innerAnodyneExtensions_shortSubcomplex_ι`;
 * §9.1.3, reflective localizations: `exists_fullyFaithful_rightAdjoint_iff`,
   `isLocalization_invertedEdges_of_fullyFaithful_rightAdjoint`,
   `exists_fullyFaithful_leftAdjoint_iff`;
@@ -107,6 +110,16 @@ def HasRightAdjoint {C D : SSet.{u}} (F : C ⟶ D) : Prop :=
 /-- 2.1.2. `G` admits a left adjoint. -/
 def HasLeftAdjoint {C D : SSet.{u}} (G : D ⟶ C) : Prop :=
   ∃ F, IsLeftAdjointTo F G
+
+/-- 2.1.2. `LFun(C, D)`: the full subcategory of `Fun(C, D)` on the functors with a right
+adjoint. -/
+def leftAdjointFunctors (C D : SSet.{u}) : ((ihom C).obj D).Subcomplex :=
+  ((ihom C).obj D).fullEnhancedSubcategory fun v ↦ HasRightAdjoint (ihomObj₀Equiv C D v)
+
+/-- 2.1.2. `RFun(D, C)`: the full subcategory of `Fun(D, C)` on the functors with a left
+adjoint. -/
+def rightAdjointFunctors (D C : SSet.{u}) : ((ihom D).obj C).Subcomplex :=
+  ((ihom D).obj C).fullEnhancedSubcategory fun v ↦ HasLeftAdjoint (ihomObj₀Equiv D C v)
 
 /-- The `2`-morphism `[α] : f ⟶ g` of the strict bicategory `SSet.QCat.bicategory` given by the
 homotopy class of an edge `α` of `Fun(X, Y)` from the vertex of `f` to the vertex of `g`. -/
@@ -229,9 +242,10 @@ def leftAdjointsWithUnit {C D : SSet.{u}} (G : D ⟶ C) :
   (comma ((ihom C).map G) ((ihomObj₀Equiv C C).symm (𝟙 C))).fullEnhancedSubcategory fun p ↦
     IsAdjunctionUnit (ihomObj₀Equiv C D ((comma.π _ _).app _ p)) G (commaEdge _ _ p)
 
-/-- 6.2.2 (Kerodon, Warning 6.2.1.20; HTT, Rem. 5.2.2.2). For a functor `F` of ∞-categories, the
-right adjoints of `F` with their units form a Kan complex which is empty or contractible, and
-nonempty exactly when `F` admits a right adjoint. -/
+/-- 6.2.2. For a functor `F` of ∞-categories, the right adjoints of `F` with their units form a Kan
+complex which is empty or contractible, and nonempty exactly when `F` admits a right adjoint. The
+sources have no numbered statement of it (Kerodon, Warning 6.2.1.20, and HTT, Rem. 5.2.2.2, assert
+it informally); the proof is the route of §6.2.1, units being initial objects of the comma. -/
 theorem rightAdjointsWithUnit_contractible {C D : SSet.{u}} [C.Quasicategory] [D.Quasicategory]
     (F : C ⟶ D) :
     KanComplex (rightAdjointsWithUnit F : SSet.{u}) ∧
@@ -250,16 +264,6 @@ theorem leftAdjointsWithUnit_contractible {C D : SSet.{u}} [C.Quasicategory] [D.
       (Nonempty ((leftAdjointsWithUnit G : SSet.{u}) _⦋0⦌) ↔ HasLeftAdjoint G) := by
   sorry
 
-/-- 2.1.2. `LFun(C, D)`: the full subcategory of `Fun(C, D)` on the functors with a right
-adjoint. -/
-def leftAdjointFunctors (C D : SSet.{u}) : ((ihom C).obj D).Subcomplex :=
-  ((ihom C).obj D).fullEnhancedSubcategory fun v ↦ HasRightAdjoint (ihomObj₀Equiv C D v)
-
-/-- 2.1.2. `RFun(D, C)`: the full subcategory of `Fun(D, C)` on the functors with a left
-adjoint. -/
-def rightAdjointFunctors (D C : SSet.{u}) : ((ihom D).obj C).Subcomplex :=
-  ((ihom D).obj C).fullEnhancedSubcategory fun v ↦ HasLeftAdjoint (ihomObj₀Equiv D C v)
-
 /-- 6.2.3 (HTT, Prop. 5.2.6.2, on cores). The cores of `LFun(C, D)` and `RFun(D, C)` are homotopy
 equivalent, by a map sending each functor to a right adjoint of it. -/
 theorem exists_homotopyEquiv_core_leftAdjointFunctors {C D : SSet.{u}} [C.Quasicategory]
@@ -271,6 +275,39 @@ theorem exists_homotopyEquiv_core_leftAdjointFunctors {C D : SSet.{u}} [C.Quasic
       Nonempty (Homotopy (φ ≫ ψ) (𝟙 _)) ∧ Nonempty (Homotopy (ψ ≫ φ) (𝟙 _)) ∧
       ∀ v : ((leftAdjointFunctors C D : SSet.{u}).core : SSet.{u}) _⦋0⦌,
         IsLeftAdjointTo (ihomObj₀Equiv C D v.1.1) (ihomObj₀Equiv D C (φ.app _ v).1.1) := by
+  sorry
+
+/-! ## Layer 7: ∞-categories with short morphisms -/
+
+/-- 7.1.1. For a vertex `p` of the slice `C_{/z}` over a vertex `z` of `C`, the edge `x ⟶ z` of `C`
+that `p` carries; through it the objects of `C_{/z}` are the morphisms of `C` with target `z`. -/
+def sliceEdge {C : SSet.{u}} (z : C _⦋0⦌) (p : (slice (yonedaEquiv.symm z)) _⦋0⦌) : C _⦋1⦌ :=
+  yonedaEquiv ((join.stdSimplexIso 0 0).inv ≫ (slice.homEquiv (yonedaEquiv.symm p)).val)
+
+/-- 7.1.2 (Kerodon, Def. 6.2.7.4, with Def. 6.2.7.1 and Rem. 6.2.7.9). `S` is a class of short
+morphisms for the ∞-category `C`: (1) it contains every identity; (2) in a `2`-simplex whose long
+edge and second edge lie in `S`, the first edge lies in `S`; (3) every morphism `f : x ⟶ z` has an
+`S`-optimal factorization, that is, for every object `z` the full subcategory of the slice `C_{/z}`
+on the morphisms of `S` is reflective; (4) every morphism is a composite of morphisms of `S`: the
+long edge of an `n`-simplex whose spine lies in `S`. -/
+def IsShortMorphismClass {C : SSet.{u}} [C.Quasicategory] (S : Set (C _⦋1⦌)) : Prop :=
+  (∀ x : C _⦋0⦌, C.σ 0 x ∈ S) ∧
+  (∀ σ : C _⦋2⦌, C.δ 1 σ ∈ S → C.δ 0 σ ∈ S → C.δ 2 σ ∈ S) ∧
+  (∀ z : C _⦋0⦌, IsReflective fun p : (slice (yonedaEquiv.symm z)) _⦋0⦌ ↦ sliceEdge z p ∈ S) ∧
+  ∀ f : C _⦋1⦌, ∃ (n : ℕ) (σ : C _⦋n⦌),
+    C.map (SimplexCategory.mkOfLe 0 (Fin.last n) (Fin.zero_le _)).op σ = f ∧
+    ∀ i : Fin n, C.map (SimplexCategory.mkOfSucc i).op σ ∈ S
+
+/-- 7.1.2 (Kerodon, Notation 6.2.7.6). `C^short`: the largest simplicial subset of `C` all of whose
+edges lie in `S`. Its simplices are the `σ` with `σ(i) ⟶ σ(j)` in `S` for all `i ≤ j`. -/
+def shortSubcomplex {C : SSet.{u}} (S : Set (C _⦋1⦌)) : C.Subcomplex :=
+  ⨆ (A : C.Subcomplex) (_ : A.obj (Opposite.op ⦋1⦌) ⊆ S), A
+
+/-- 7.1.5 (Kerodon, Thm 6.2.7.10). For a class `S` of short morphisms of an ∞-category `C`, the
+inclusion `C^short ⊆ C` is inner anodyne. -/
+theorem innerAnodyneExtensions_shortSubcomplex_ι {C : SSet.{u}} [C.Quasicategory]
+    (S : Set (C _⦋1⦌)) (hS : IsShortMorphismClass S) :
+    innerAnodyneExtensions (shortSubcomplex S).ι := by
   sorry
 
 /-! ## Layer 9: Reflective localizations and local objects -/
@@ -288,8 +325,9 @@ theorem exists_fullyFaithful_rightAdjoint_iff {C D : SSet.{u}} [C.Quasicategory]
       (∃ W, IsLocalization F W) ∧ HasRightAdjoint F := by
   sorry
 
-/-- 9.1.3 (Kerodon, Rem. 6.3.3.8). A functor of ∞-categories with a fully faithful right adjoint
-is a localization at the morphisms it carries to isomorphisms. -/
+/-- 9.1.3 (Kerodon, Prop. 6.3.3.7, (1) ⇒ (2), with Prop. 6.3.3.3; HTT, Prop. 5.2.7.12). A functor
+of ∞-categories with a fully faithful right adjoint is a localization at the morphisms it carries
+to isomorphisms. -/
 theorem isLocalization_invertedEdges_of_fullyFaithful_rightAdjoint {C D : SSet.{u}}
     [C.Quasicategory] [D.Quasicategory] {F : C ⟶ D} {G : D ⟶ C} (hFG : IsLeftAdjointTo F G)
     (hG : IsFullyFaithful G) : IsLocalization F (invertedEdges F) := by
