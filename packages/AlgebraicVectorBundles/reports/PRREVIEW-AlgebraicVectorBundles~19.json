@@ -1,0 +1,31 @@
+{
+ "review": {
+  "status": "accepted",
+  "reviewer": "independent-review-PRREVIEW-AlgebraicVectorBundles~19",
+  "head": "d2b4281bbe0c102e82cbed4fa9c0c45fdd0ea35f",
+  "pr": 5304,
+  "folder": "AlgebraicVectorBundles",
+  "date": "2026-12-11",
+  "findings": 0,
+  "blocking": 0,
+  "corrections": 1,
+  "format_notes": 2,
+  "notes": "incremental re-review of 16 changed lines since 82c775f: the two sentences and six library names added to README §1.3, each opened at the pinned Tau Ceti and compared with the text (previous C01 and C02 repaired; C03, N01, N02 carried, not blocking); adversarial rows computed for the changed statements; the pull request's title and description read against this head (row for §1.3, counts 46/17 and 35, no supplier statement moved); automatic checks all pass; depcheck 0 problems; Suggested.lean elaborates with sorry warnings only. Seeded source sample lies in untouched text and was not re-read.",
+  "text": "8420b27f95b98dd3",
+  "supplier_gaps": "add",
+  "carried": {
+   "from": "d2b4281bbe0c102e82cbed4fa9c0c45fdd0ea35f",
+   "head": "04ccaa501f47d9995d4e27125aa057341fd5cac5",
+   "findings": 1,
+   "lines": 15,
+   "folders": [
+    "AlgebraicVectorBundles"
+   ],
+   "corrections": true
+  },
+  "rewrote": {
+   "from": "8420b27f95b98dd3",
+   "to": "8420b27f95b98dd3"
+  }
+ }
+}
