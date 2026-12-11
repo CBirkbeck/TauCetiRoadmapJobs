@@ -46,7 +46,7 @@
        "statement": "cmCharacter K is the quadratic Hecke character η of K/K⁺ (AnalyticNumberTheoryPartI §2.7); relativeClassNumber K = h_K / h_{K⁺} with h_{K⁺} ∣ h_K; relativeClassNumber_eq: h⁻_K = Q_K w_K √(d_K/d_{K⁺}) L(1, η)/(2π)ⁿ.",
        "hypotheses": ["IsCMField K", "[K:ℚ] = 2n"],
        "locator": {"source": "louboutin2003", "where": "lines 262–272, (6); Washington, Theorem 4.10"},
-       "prerequisites": ["mathlib:NumberField.IsCMField", "mathlib:NumberField.IsCMField.indexRealUnits", "mathlib:NumberField.IsCMField.regulator_div_regulator_eq_two_pow_mul_indexRealUnits_inv", "mathlib:NumberField.dedekindZeta_residue_def", "roadmap:AnalyticNumberTheoryPartI §2.7", "roadmap:AnalyticNumberTheoryPartI §2.17a", "roadmap:AnalyticNumberTheoryPartI §2.22", "roadmap:LFunctions Layer 5", "roadmap:ClassFieldTheory Layer 13", "gap:artin-norm-compatibility", "roadmap:CyclotomicClassGroupsAndStickelberger §3.4"],
+       "prerequisites": ["mathlib:NumberField.IsCMField", "mathlib:NumberField.IsCMField.indexRealUnits", "mathlib:NumberField.IsCMField.regulator_div_regulator_eq_two_pow_mul_indexRealUnits_inv", "mathlib:NumberField.dedekindZeta_residue_def", "roadmap:AnalyticNumberTheoryPartI §2.7", "roadmap:AnalyticNumberTheoryPartI §2.17a", "roadmap:AnalyticNumberTheoryPartI §2.22", "roadmap:LFunctions Layer 5", "roadmap:ClassFieldTheory Layer 13", "roadmap:CyclotomicClassGroupsAndStickelberger §3.4"],
        "api": [
          {"name": "cmCharacter_order_two", "role": "structure", "statement": "η is nontrivial of order 2; ζ_K = ζ_{K⁺} L(s, η); L(s, η) entire; L(1, η) = κ_K/κ_{K⁺} > 0; L(σ, η) real for real σ"},
          {"name": "cmCharacter_conductor", "role": "conductor", "statement": "the infinite part is every real place of K⁺ and d_K = d_{K⁺}² N(𝔣_η); the completed function (d_K/d_{K⁺})^{s/2} Γ_ℝ(s+1)ⁿ L(s, η) has root number 1"},
@@ -106,7 +106,7 @@
        "statement": "|ζ_K(s)| ≤ 3|(1+s)/(1−s)| (d_K (|1+s|/(2π))ⁿ)^{(1+η−σ)/2} ζ(1+η)ⁿ.",
        "hypotheses": ["0 < η ≤ 1/2", "−η ≤ Re s ≤ 1 + η", "s ≠ 1"],
        "locator": {"source": "rademacher1959", "where": "Theorem 4; restated at lee2023ideals lines 173–179"},
-       "prerequisites": ["gap:rademacher-general-convexity", "roadmap:LFunctions Layer 3", "roadmap:ZerosOfLFunctions Layer 2", "target:0.3"],
+       "prerequisites": ["roadmap:LFunctions Layer 3", "roadmap:ZerosOfLFunctions Layer 2", "target:0.3"],
        "api": [], "tests": []}
     ]},
     {"key": "2", "title": "Counting ideals", "targets": [
@@ -120,13 +120,13 @@
        "statement": "|#idealsLE K x − κ_K x| ≤ e^{28.2n+5}(n+1)^{5(n+1)/2} d_K^{1/(n+1)} (log d_K)ⁿ x^{(n−1)/(n+1)}.",
        "hypotheses": ["n ≥ 2", "x > 0"],
        "locator": {"source": "sunley1973", "where": "Theorem 1.1(1), lines 110–112; lee2023ideals lines 39–41"},
-       "prerequisites": ["target:1.1", "gap:iterated-perron", "gap:complex-stirling-constants", "roadmap:LFunctions Layer 3", "tauceti:TauCeti.idealsLE"],
+       "prerequisites": ["target:1.1", "roadmap:LFunctions Layer 3", "tauceti:TauCeti.idealsLE"],
        "api": [], "tests": []},
       {"id": "2.3", "kind": "definition", "name": "leeIdealConstant",
        "statement": "leeIdealConstant n = 0.54(3n−1)λ(n) n^{3/2} n!/((n−1)²(log 𝔪(n))^{n−1}) with 𝔪(n) = (π/4)ⁿ n^{2n}/(n!)² and the two-case λ(n); idealCount_lee: |#idealsLE K x − κ_K x| ≤ leeIdealConstant n · d_K^{1/(n+1)} (log d_K)^{n−1} x^{1−2/(n+1)} for n ≥ 2, x > 0.",
        "hypotheses": ["n ≥ 2", "x > 0"],
        "locator": {"source": "lee2023ideals", "where": "Theorem 1.2, p. 2, lines 57–70; Table 1, lines 44–53"},
-       "prerequisites": ["target:2.2", "target:1.1", "gap:iterated-perron", "gap:complex-stirling-constants"],
+       "prerequisites": ["target:2.2", "target:1.1"],
        "api": [
          {"name": "idealCount_lee", "role": "theorem", "statement": "the explicit ideal count with constant leeIdealConstant n"},
          {"name": "leeIdealConstant_pos", "role": "positivity", "statement": "0 < leeIdealConstant n for n ≥ 2 since 𝔪(n) > 1"}],
@@ -218,7 +218,7 @@
        "statement": "dedekindQuotientData K: the Layer-0 record of ζ_K/ζ (degree n − 1, conductor d_K, real shifts 0^{r₁+r₂−1}, 1^{r₂}, completed function Λ_K/Λ_ℚ, root number 1); GarciaLeeMertensSmallRange (Prop): |Σ_{p≤x} 1/p − log log x − M| < m(x) for 1.048 ≤ x < 13.5, m(x) = (3 log x + 4)/(8π√x) + 5/x², M = mertensConstant ℚ; primeReciprocalSum_sub_lt_rh: under RiemannHypothesis and that Prop, the same for every x ≥ 1.048 (Lemma 3); dukeShortSum_explicit: for a unit-disc Euler-product record d of degree m ≥ 1, conductor N ≥ 3, shifts in {0,1}, entire completion, functional equation, GRH for d, RiemannHypothesis and GarciaLeeMertensSmallRange, |log L(1) − Σ_{p ≤ (log N)^{1/2}} a(p)/p| ≤ 13.53 m, with log L(1) the value at 1 of the continuous logarithm of L on [1, ∞) that equals the Euler-product series for σ > 1.",
        "hypotheses": ["record with Dirichlet agreement, Euler product with inverse roots in the unit disc, entire completion, functional equation, GRH", "RiemannHypothesis", "GarciaLeeMertensSmallRange"],
        "locator": {"source": "garcialee2022artin", "where": "Theorem 1, lines 24–29; Lemma 3, lines 121–131; the logarithm, lines 136, 152–167"},
-       "prerequisites": ["roadmap:LFunctions Layer 0", "roadmap:LFunctions Layer 3", "mathlib:Complex.Gammaℝ_mul_Gammaℝ_add_one", "mathlib:RiemannHypothesis", "tauceti:TauCeti.LFunctions.mertensConstant", "roadmap:AnalyticNumberTheoryPartI §2.18", "roadmap:ZerosOfLFunctions 5.5", "roadmap:ZerosOfLFunctions 5.6", "roadmap:ZerosOfLFunctions Layer 9", "gap:explicit-mertens-second", "gap:complex-stirling-constants", "target:0.5"],
+       "prerequisites": ["roadmap:LFunctions Layer 0", "roadmap:LFunctions Layer 3", "mathlib:Complex.Gammaℝ_mul_Gammaℝ_add_one", "mathlib:RiemannHypothesis", "tauceti:TauCeti.LFunctions.mertensConstant", "roadmap:AnalyticNumberTheoryPartI §2.18", "roadmap:ZerosOfLFunctions 5.5", "roadmap:ZerosOfLFunctions 5.6", "roadmap:ZerosOfLFunctions Layer 9", "target:0.5"],
        "api": [
          {"name": "dedekindQuotientData_dirichletAgreement", "role": "structure", "statement": "Dirichlet agreement on Re s > 1, degree n − 1, Euler product with roots of unity as inverse roots, functional equation Λ(s) = Λ(1−s)"},
          {"name": "dedekindQuotientData_entire_of_dedekindConjecture", "role": "continuation", "statement": "under DedekindConjecture K the completion is entire; DedekindERH K gives GRH for the record"},
@@ -236,7 +236,7 @@
        "statement": "κ_K ≤ (2e^γ (log log d_K)^{1 + 19/log log d_K})^{n−1} and κ_K ≥ ζ(n)/(2e^γ (log log d_K)^{1 + 19(n−1)/log log d_K}) for d_K ≥ 14; Palojärvi–Simonič: κ_K ≤ (2e^{γ + 2.475/log log d_K} log log d_K)^{n−1} for d_K ≥ 5.4·10⁶; Garcia–Lee (kept, needing neither ζ_K(1/2) ≠ 0 nor the table): e^{−17.81(n−1)}/log log d_K ≤ κ_K ≤ (e^{17.81} log log d_K)^{n−1} with the sharper pairs for n = 2..6.",
        "hypotheses": ["n ≥ 2", "DedekindERH K", "DedekindConjecture K", "dedekindZetaC K (1/2) ≠ 0 (new bounds)", "d_K ≥ 14 (GGLM), d_K ≥ 5.4·10⁶ (Palojärvi–Simonič)", "GGLMPsiSmallRange, GGLMSmallDiscriminantTable (GGLM)", "GarciaLeeMertensSmallRange (Garcia–Lee)"],
        "locator": {"source": "gglm2026", "where": "Theorem 1.1; Theorem 2.1; Lemmas 2.2–2.5; Theorem 3.1 with Lemma 3.2; §4 and Remark 4.2 (fields with d_K < 1.6·10⁶); Remark 1.2 (palojarvisimonic2026 Corollary 4); garcialee2022artin Corollary 2, lines 62–71, proof lines 850–929"},
-       "prerequisites": ["target:3.5", "target:0.5", "roadmap:AnalyticNumberTheoryPartI §2.42", "roadmap:ZerosOfLFunctions 5.5", "roadmap:ZerosOfLFunctions 5.6", "roadmap:ZerosOfLFunctions Layer 9", "gap:iterated-perron", "gap:complex-stirling-constants", "gap:schoenfeld-psi-rh", "gap:rh-mertens-product", "gap:explicit-mertens-second", "mathlib:riemannZeta", "mathlib:ArithmeticFunction.vonMangoldt"],
+       "prerequisites": ["target:3.5", "target:0.5", "roadmap:AnalyticNumberTheoryPartI §2.42", "roadmap:ZerosOfLFunctions 5.5", "roadmap:ZerosOfLFunctions 5.6", "roadmap:ZerosOfLFunctions Layer 9", "mathlib:riemannZeta", "mathlib:ArithmeticFunction.vonMangoldt"],
        "api": [
          {"name": "GGLMPsiSmallRange", "role": "computation", "statement": "|Σ_{2≤m≤x} Λ(m)/(m log m) − log log x − γ| ≤ 3(log x + 2)/(8π√x) for e ≤ x < 73.2"},
          {"name": "GGLMSmallDiscriminantTable", "role": "computation", "statement": "the two GGLM inequalities for every K with 14 ≤ d_K < 1.6·10⁶ (all of degree ≤ 8, tabulated)"},
@@ -257,7 +257,7 @@
        "statement": "dedekindZetaZeroCount K T = zeroCount Λ_K univ (Icc 0 1 ×ℂ Icc (−T) T); dedekindZeta_zeroCount_trudgian: |N_K(T) − (T/π) log(d_K (T/(2πe))ⁿ)| ≤ 0.317(log d_K + n log T) + 6.333n + 3.482 for T ≥ 1.",
        "hypotheses": ["T ≥ 1"],
        "locator": {"source": "trudgian2015", "where": "Theorem 2, lines 25–27; N_K definition line 17; supported by hasanalizadeshenwong2022 Table 1, line 76 (the row (0.296, 3.971, 3.969) for T ≥ 1), after its lines 37–50"},
-       "prerequisites": ["roadmap:ZerosOfLFunctions 4.1", "roadmap:ZerosOfLFunctions 4.2", "roadmap:ZerosOfLFunctions 6.5", "roadmap:ZerosOfLFunctions 7.2", "roadmap:ZerosOfLFunctions 7.3", "target:1.1", "gap:backlund-argument-lemma", "gap:complex-stirling-constants", "roadmap:LFunctions Layer 3"],
+       "prerequisites": ["roadmap:ZerosOfLFunctions 4.1", "roadmap:ZerosOfLFunctions 4.2", "roadmap:ZerosOfLFunctions 6.5", "roadmap:ZerosOfLFunctions 7.2", "roadmap:ZerosOfLFunctions 7.3", "target:1.1", "roadmap:LFunctions Layer 3"],
        "api": [
          {"name": "dedekindZetaZeroCount_eq_symm", "role": "compatibility", "statement": "equals ZerosOfLFunctions' N±(T) for dedekindZetaData K; the poles at 0, 1 count 0"},
          {"name": "dedekindZeta_zeroCount_trudgian", "role": "theorem", "statement": "Trudgian's explicit Riemann–von Mangoldt formula"},
@@ -270,7 +270,7 @@
        "statement": "|N_K(T) − (T/π) log(d_K (T/(2πe))ⁿ) + r₁/4| ≤ 0.22737 log(d_K (T+2)ⁿ/(2π)ⁿ) + 23.02528n + 4.51954, and the corollary with 0.228(log d_K + n log T) + 23.108n + 4.520. Amberger (preprint), under AmbergerMajorantCertificate: |N_K(T) − (T/π) log(d_K (T/(2πe))ⁿ)| ≤ 0.194(log d_K + n log T) + 7.806n + 1.808 for T ≥ 1.",
        "hypotheses": ["T ≥ 1", "AmbergerMajorantCertificate (Amberger's count)"],
        "locator": {"source": "hasanalizadeshenwong2022", "where": "Theorem 1.1, lines 52–54; Corollary 1.2, lines 63–65; amberger2026 Theorem 1 and Lemma 3 (parameters, certified by script)"},
-       "prerequisites": ["target:4.1", "gap:backlund-argument-lemma", "gap:complex-stirling-constants", "roadmap:ComputationalNumberTheory §4.17a"],
+       "prerequisites": ["target:4.1", "roadmap:ComputationalNumberTheory §4.17a"],
        "api": [
          {"name": "AmbergerMajorantCertificate", "role": "computation", "statement": "admissibility of the parameters of amberger2026 Lemma 3 (Taylor boxes, Sturm sequences)"},
          {"name": "dedekindZeta_zeroCount_amberger", "role": "theorem", "statement": "amberger2026 Theorem 1, Turing-type contour shift, no Backlund lemma"}],
@@ -301,7 +301,7 @@
        "statement": "∃ absolute D₀: for d_K ≥ D₀, no zero with |t| ≥ 1 and σ ≥ 1 − 1/(12.55 log d_K + 9.69 n log|t| + 3.03n + 58.63); at most one zero, real and simple, with |t| ≤ 1 and σ ≥ 1 − 1/(12.74 log d_K); Corollary 1.2: the (1/2,1/2) and (1/1.70,1/4) regions.",
        "hypotheses": ["d_K ≥ D₀"],
        "locator": {"source": "kadiri2012", "where": "Theorem 1.1 lines 79–85, Corollary 1.2 lines 87–92"},
-       "prerequisites": ["roadmap:ZerosOfLFunctions 5.6", "roadmap:ZerosOfLFunctions 6.1", "roadmap:ZerosOfLFunctions 6.4", "roadmap:ZerosOfLFunctions 6.5", "gap:nonnegative-trig-polynomials", "roadmap:ComputationalNumberTheory §4.17a", "roadmap:LFunctions Layer 3"],
+       "prerequisites": ["roadmap:ZerosOfLFunctions 5.6", "roadmap:ZerosOfLFunctions 6.1", "roadmap:ZerosOfLFunctions 6.4", "roadmap:ZerosOfLFunctions 6.5", "roadmap:ComputationalNumberTheory §4.17a", "roadmap:LFunctions Layer 3"],
        "api": [],
        "tests": [
          {"name": "constant_1_62", "kind": "characterisation", "statement": "1.62 is Kadiri's real-zero constant 1.6110 (kadiri2012 p. 146) rounded up; 1/1.6110 = 0.62073 < C2 = 0.620756 of 4.4"}]},
@@ -309,7 +309,7 @@
        "statement": "for every K and |t| ≥ 1, no zero with σ ≥ 1 − 1/(12.2411 log d_K + 9.5347 n log|t| + 0.05017n + 2.2692); ∃ absolute D₁: for d_K ≥ D₁ at most one zero with |t| < 1 and σ ≥ 1 − 1/(12.43436 log d_K), real and simple.",
        "hypotheses": ["|t| ≥ 1 (first clause)", "d_K ≥ D₁ (second clause)"],
        "locator": {"source": "lee2021zerofree", "where": "Theorem 1 lines 103–105, Theorem 2 lines 106–109 (arXiv v3)"},
-       "prerequisites": ["target:4.5", "gap:nonnegative-trig-polynomials"],
+       "prerequisites": ["target:4.5"],
        "api": [],
        "tests": [
          {"name": "lee_printings", "kind": "compatibility", "statement": "dglsw2025 records (12.2411, 9.5347, 0.05017, 2.2692) and the low-lying 12.44, implied by 12.43436; 4.8 removes the threshold D₁"}]},
@@ -332,7 +332,7 @@
        "statement": "n ≥ 3, |t| ≥ 1: no zero with σ ≥ 1 − 1/(12.21124 log d_K + n(9.54177 log|t| − 11.59548) + 4.57803); n ≥ 2: at most one zero with |t| ≤ 1 and σ ≥ 1 − 1/(A(n) log d_K), real and simple, A = 16.01983, 19.55293, 16.72207, 13.71235, 11.78180, 11.51910 (n = 2..6, ≥ 7); at most one real zero in σ ≥ 1 − 1/(A''(n) log d_K), A'' = 1.61094, 1.93173, 1.88178, 1.69958, 1.61857, 1.61094; no threshold on d_K.",
        "hypotheses": ["n ≥ 3 (Theorem 1.1), n ≥ 2 (Theorems 1.2, 1.4)", "MinimalDiscriminantTable"],
        "locator": {"source": "dglsw2025", "where": "Theorems 1.1, 1.2, 1.4; Lemma 2.1 (gamma factors); Table 1 (minimal discriminants, from kadiriwong2022); Tables 9–11"},
-       "prerequisites": ["target:4.3", "target:4.5", "gap:nonnegative-trig-polynomials", "roadmap:ComputationalNumberTheory §4.17a", "roadmap:ZerosOfLFunctions 5.6", "roadmap:ZerosOfLFunctions 6.4"],
+       "prerequisites": ["target:4.3", "target:4.5", "roadmap:ComputationalNumberTheory §4.17a", "roadmap:ZerosOfLFunctions 5.6", "roadmap:ZerosOfLFunctions 6.4"],
        "api": [
          {"name": "MinimalDiscriminantTable", "role": "computation", "statement": "d_K ≥ d_min(n) for n = 2..20 and d_K ≥ 10ⁿ for n ≥ 21"},
          {"name": "dedekindZeta_one_zero_dglsw", "role": "theorem", "statement": "Theorem 1.2"},
@@ -345,7 +345,7 @@
        "statement": "UniformQuadraticZeroGap (1/100) (guo2026, preprint); under LuZamanZhaoRealZeroCheck, UniformQuadraticZeroGap (3/1000) (banks2026siegel, preprint); for 0 < c₀ ≤ 1/4 and UniformQuadraticZeroGap c₀: every real zero β ∈ (0,1) of ζ_K has (1 − β) log d_K ≥ c₀ for K/ℚ Galois, and ≥ c₀/m_N ≥ c₀/n! in general (N the normal closure).",
        "hypotheses": ["n ≥ 2", "0 < c₀ ≤ 1/4 and UniformQuadraticZeroGap c₀ (corollaries)", "LuZamanZhaoRealZeroCheck (Banks's constant)"],
        "locator": {"source": "guo2026", "where": "main theorem; banks2026siegel Theorem 1.1 and Remark 7.1; luzamanzhao2026 Theorem 1.1"},
-       "prerequisites": ["target:0.5", "target:4.3", "gap:uniform-landau-siegel-gap", "roadmap:LFunctions Layer 4", "roadmap:AnalyticNumberTheoryPartI §2.31d", "roadmap:AnalyticNumberTheoryPartI §2.31e", "roadmap:AnalyticNumberTheoryPartI §2.39b", "mathlib:normalClosure"],
+       "prerequisites": ["target:0.5", "target:4.3", "roadmap:LFunctions Layer 4", "roadmap:AnalyticNumberTheoryPartI §2.31d", "roadmap:AnalyticNumberTheoryPartI §2.31e", "roadmap:AnalyticNumberTheoryPartI §2.39b", "mathlib:normalClosure"],
        "api": [
          {"name": "LuZamanZhaoRealZeroCheck", "role": "computation", "statement": "no real zero of ζ_F in [1 − 1/(5 log d_F), 1) for d_F ≤ 10¹⁰"},
          {"name": "uniformQuadraticZeroGap_banks", "role": "theorem", "statement": "LuZamanZhaoRealZeroCheck → UniformQuadraticZeroGap (3/1000)"},
@@ -388,19 +388,19 @@
        "statement": "for K/ℚ abelian: h_K R_K ≤ (w_K/2)(2/π)^{r₂}(log d_K/(4n−4) + (5 − 2 log 6)/4)^{n−1} √d_K; for K abelian totally real: h_K R_K ≤ (log d_K/(4n−4))^{n−1} √d_K.",
        "hypotheses": ["K/ℚ abelian of degree n ≥ 2"],
        "locator": {"source": "louboutin2005", "where": "lines 42–43; ramare2001 Corollary 1 through ExplicitZetaBounds"},
-       "prerequisites": ["roadmap:CyclotomicClassGroupsAndStickelberger §3.4", "roadmap:ClassFieldTheory Layer 13", "gap:ramare-L1-bounds", "roadmap:AnalyticNumberTheoryPartI §2.5", "mathlib:Real.geom_mean_le_arith_mean_weighted"],
+       "prerequisites": ["roadmap:CyclotomicClassGroupsAndStickelberger §3.4", "roadmap:ClassFieldTheory Layer 13", "roadmap:AnalyticNumberTheoryPartI §2.5", "mathlib:Real.geom_mean_le_arith_mean_weighted"],
        "api": [], "tests": []},
       {"id": "5.3", "kind": "theorem", "name": "classNumber_le_bordelles",
        "statement": "h_K ≤ b(log b + γ + 1/b)^{n−1}; h_K ≤ 2b(log b)^{n−1} (n ≥ 2, b ≥ 6); h_K ≤ (2^{n−1}/(n−1)!)√d_K(log d_K)^{n−1} and the general-a form; h_K ≤ (b/(n−1)!)(log b + n − 2)^{n−1} (n ≥ 3, b ≥ 13).",
        "hypotheses": ["b = minkowskiBoundReal K", "the stated ranges of n and b"],
        "locator": {"source": "bordelles2002", "where": "Theorems 5.1–5.3, lines 185–204; bordelles2006 Theorem 2.2, lines 158–161"},
-       "prerequisites": ["target:0.1", "target:0.3", "gap:piltz-divisor-sums", "mathlib:NumberField.abs_discr_ge'"],
+       "prerequisites": ["target:0.1", "target:0.3", "mathlib:NumberField.abs_discr_ge'"],
        "api": [], "tests": []},
       {"id": "5.4", "kind": "theorem", "name": "classNumber_le_quartic",
        "statement": "h_K ≤ (1/3) b_K (log b_K)³.",
        "hypotheses": ["n = 4", "b_K ≥ 193", "DivisorRemainderInitialRangeVerified"],
        "locator": {"source": "cullyhugilltrudgian2021", "where": "Theorem 2 and its corollary, via ExplicitMultiplicativeFunctions T7.5"},
-       "prerequisites": ["target:0.1", "target:0.3", "gap:piltz-divisor-sums", "gap:tudzi-tau3-remainder"],
+       "prerequisites": ["target:0.1", "target:0.3"],
        "api": [
          {"name": "classNumber_le_cubic", "role": "theorem", "statement": "n = 3, b_K ≥ 2: h_K ≤ b_K P₃(log b_K) + 2.968 b_K^{2/3}(log b_K)^{1/3}"}],
        "tests": [
@@ -415,7 +415,7 @@
        "statement": "louboutinV n = (n/(n−1))^{n−1}; louboutinB k = ∏_{1≠χ∈X(k)} (log f_χ)/2 for k totally real abelian; NoImaginaryQuadraticRealZero K c D; the lower bounds (12) and (13) of Theorem 9 and of Theorem 11 (the latter under CMPositivity K and ρ_K ≥ max(louboutinRho n, louboutinRhoEmpty n)), (17) of Theorem 12, and (18) of Theorem 13 under ImaginaryQuadraticRealZeroGap (π/6).",
        "hypotheses": ["IsCMField K", "the stated degree, root-discriminant and zero hypotheses", "CMPositivity K and ρ_K ≥ max(louboutinRho n, louboutinRhoEmpty n) for Theorem 11", "K normal and ρ_K ≥ 50 for Theorem 9", "ImaginaryQuadraticRealZeroGap (π/6) for Theorem 13"],
        "locator": {"source": "louboutin2003", "where": "Theorem 9 lines 399–427, Theorem 11 lines 475–479 (with the thresholds of Theorem 1, lines 65–82, that its proof uses), Theorem 12 lines 481–492, Theorem 13 lines 503–514, Lemma 8 lines 341–360, Notation 5 line 282, (9)–(11) lines 307–318, Lemma 7 lines 333–339"},
-       "prerequisites": ["target:0.4", "target:0.5", "target:3.1", "target:3.4", "target:4.3", "target:5.2", "roadmap:AnalyticNumberTheoryPartI §2.15", "roadmap:AnalyticNumberTheoryPartI §2.31d", "roadmap:AnalyticNumberTheoryPartI §2.31e", "roadmap:AnalyticNumberTheoryPartI §2.39b", "roadmap:CyclotomicClassGroupsAndStickelberger §3.4", "roadmap:ClassFieldTheory Layer 13", "gap:ramare-L1-bounds", "mathlib:normalClosure"],
+       "prerequisites": ["target:0.4", "target:0.5", "target:3.1", "target:3.4", "target:4.3", "target:5.2", "roadmap:AnalyticNumberTheoryPartI §2.15", "roadmap:AnalyticNumberTheoryPartI §2.31d", "roadmap:AnalyticNumberTheoryPartI §2.31e", "roadmap:AnalyticNumberTheoryPartI §2.39b", "roadmap:CyclotomicClassGroupsAndStickelberger §3.4", "roadmap:ClassFieldTheory Layer 13", "mathlib:normalClosure"],
        "api": [
          {"name": "louboutinV_bounds", "role": "bound", "statement": "2 ≤ louboutinV n < e for n ≥ 2; louboutinV 1 = 1"},
          {"name": "residue_le_louboutinB", "role": "bound", "statement": "κ_k ≤ louboutinB k (10); louboutinB k ≤ (louboutinV n/2^{n−1})(log ρ_k)^{n−1} (9); if ζ_k(β) = 0 with β ∈ [1/2, 1), κ_k ≤ (1−β)(log f_k/4) louboutinB k (11), via louboutin2001 Theorem 7"},
@@ -463,7 +463,7 @@
        "statement": "McGownTrudgianOmegaChecks (Prop): the ω-range verification of (9) for Corollary 1 (9 ≤ ω ≤ 17, 18 ≤ ω ≤ 50, 50 < ω < 200 with the stated s) and of its analogue for Corollary 2; leastPrimitiveRoot_lt_mcGownTrudgian (Theorem 3); Theorem 1: g(p) < 2^r 2^{rω(p−1)} p^{1/4+1/(4r)} for p ≥ 10⁵⁶, r ≥ 2; Theorem 2 (sieved); Corollary 1 (leastPrimitiveRoot_lt_pow_of_ge): g(p) < p^{5/8} for p ≥ 10²²; Corollary 2: g(p) < 0.999√p < √p − 2 for p ≥ 10⁵⁶. McGownSorensonTable, McGownSorensonGapChecks (Props); leastPrimitiveRoot_lt_pow: g(p) < p^{5/8} for every prime p > 3; grosswald_outside_gap: g(p) < √p − 2 for every prime p > 409 outside (10¹⁶, 10⁵⁶).",
        "hypotheses": ["p an odd prime", "the stated ranges", "McGownTrudgianMoebiusChecks", "McGownTrudgianOmegaChecks (Corollaries 1–2, Theorem 1)", "McGownSorensonTable, McGownSorensonGapChecks (McGown–Sorenson)"],
        "locator": {"source": "mcgowntrudgian2020", "where": "Theorem 3 lines 421–430, Theorem 1 lines 59–60, Theorem 2 lines 88–93, Corollary 1 line 72, Corollary 2 line 85, checks lines 630–644; mcgownsorenson2024 Theorems 1–3, §§2, 3.1"},
-       "prerequisites": ["target:6.1", "target:6.2", "gap:burgess-moment-estimate", "gap:omega-pointwise-robin", "mathlib:ArithmeticFunction.cardDistinctFactors"],
+       "prerequisites": ["target:6.1", "target:6.2", "mathlib:ArithmeticFunction.cardDistinctFactors"],
        "api": [
          {"name": "leastPrimitiveRoot_lt_mcGownTrudgian", "role": "theorem", "statement": "Theorem 3 with parameters e, s, δ, r, h, H and the Burgess moment constant W(p,h,r)"},
          {"name": "leastPrimitiveRoot_lt_of_ge", "role": "theorem", "statement": "Theorem 1"},
@@ -484,7 +484,7 @@
        "statement": "GrosswaldFiniteRange (Prop): g(p) ≤ √p − 2 for 409 < p < 2.5·10¹⁵; GrosswaldSieveVerification (Prop): the empty exception lists for ω ∈ {12,13,14}; leastPrimePrimitiveRoot_le_grh: under GRHMod p, p ≥ 10⁹, ĝ(p) ≤ ((8/5)(2^{ω(p−1)} − 1) log p)²; the sieved Theorem 3; grosswald_of_grh: under GRHMod p and the two Props, ĝ(p) < √p − 2 for p > 2791 and g(p) < √p − 2 for p > 409.",
        "hypotheses": ["GRHMod p", "GrosswaldFiniteRange", "GrosswaldSieveVerification"],
        "locator": {"source": "mcgowntrevinotrudgian2016", "where": "Theorem 1 lines 40–41, Theorem 2 lines 56–61, Lemma 1 lines 70–76, Theorem 3 lines 163–168, Corollaries 2–4 lines 142–210; cohenoliveirasilvatrudgian2016 lines 35–36, 287–290"},
-       "prerequisites": ["target:6.1", "target:0.5", "target:0.6", "gap:bach-grh-smoothed-sum", "gap:omega-pointwise-robin", "mathlib:ArithmeticFunction.vonMangoldt", "target:6.3"],
+       "prerequisites": ["target:6.1", "target:0.5", "target:0.6", "mathlib:ArithmeticFunction.vonMangoldt", "target:6.3"],
        "api": [
          {"name": "leastPrimePrimitiveRoot_le_grh", "role": "theorem", "statement": "Theorem 2"},
          {"name": "leastPrimePrimitiveRoot_le_grh_sieved", "role": "theorem", "statement": "Theorem 3"},
@@ -498,7 +498,7 @@
        "statement": "PaszkiewiczTable (Prop): h(p) = g(p) for odd p ≤ 10¹², p ∉ {40487, 6692367337}; SmallPrimitiveRootsModPSquare (Prop): h(p) < p^{0.99} for odd p ≤ 409 and the two exceptions; pPowerResidues_le: #{1 ≤ m ≤ X : (m, P_z) = 1, m a p-th power mod p²} ≤ √p X^ε for z ≥ 2^{1/ε} and 1 ≤ X < p (Lemma 6 needs the set in [1, p); false for p = 3, X = 1000: 111 > 54.8); primitiveRoots_coprime_ge (Theorem 3 with the Pólya–Vinogradov constant A as a parameter); leastPrimitiveRoot_sq_lt: h(p) < p^{0.99} for every odd prime p under the three Props. paszkiewiczTable_of_mcGownSorenson; chen_criterion (chen2022 (2.5) by locator); leastPrimitiveRoot_sq_lt_two_thirds: h(p) < p^{2/3} for every odd prime p under McGownSorensonTable and McGownSorensonGapChecks.",
        "hypotheses": ["p an odd prime", "PaszkiewiczTable", "SmallPrimitiveRootsModPSquare", "GrosswaldFiniteRange", "McGownSorensonTable, McGownSorensonGapChecks (exponent 2/3)"],
        "locator": {"source": "kerrmcgowntrudgian2020", "where": "Theorem 1 line 50, Theorem 2 line 62 with Lemma 6 lines 139–185, Theorem 3 lines 64–79, lines 41–43, 278–297; mcgownsorenson2024 Theorem 4 and §3.2 (chen2022 (2.5))"},
-       "prerequisites": ["target:6.1", "target:0.6", "target:6.4", "gap:polya-vinogradov-lapkova", "gap:totient-quotient-bound", "gap:omega-pointwise-robin", "mathlib:ZMod.isCyclic_units_of_prime_pow", "target:6.3"],
+       "prerequisites": ["target:6.1", "target:0.6", "target:6.4", "mathlib:ZMod.isCyclic_units_of_prime_pow", "target:6.3"],
        "api": [
          {"name": "pPowerResidues_le", "role": "theorem", "statement": "Theorem 2"},
          {"name": "primitiveRoots_coprime_ge", "role": "theorem", "statement": "Theorem 3"},
@@ -529,7 +529,7 @@
        "statement": "For L/K Galois with group G and class C, under DedekindERH L: |(|G|/|C|)ψ_C(x) − x| ≤ √x((log x/(2π) + 2) log d_L + ((log x)²/(8π) + 2) n_L) for x ≥ 1 (also for ψ(C;x)); |(|G|/|C|)π_C(x) − ∫_2^x du/log u| ≤ √x((1/(2π) + 3/log x) log d_L + (log x/(8π) + 1/(4π) + 6/log x) n_L) for x ≥ 2; the prime ideal theorem at L = K.",
        "hypotheses": ["L/K Galois", "DedekindERH L", "GrenieMolteniSmallCases"],
        "locator": {"source": "greniemolteni2019", "where": "Theorem 1.1, Corollary 1.2, §5 Step 7 (computation); §1 (correction of greniemolteni2016 Corollary 1.4)"},
-       "prerequisites": ["roadmap:ZerosOfLFunctions 5.6", "roadmap:ZerosOfLFunctions 7.5", "roadmap:ZerosOfLFunctions Layer 9", "roadmap:LFunctions Layer 5", "roadmap:AnalyticNumberTheoryPartI §2.42", "roadmap:ComputationalNumberTheory §4.17a", "gap:schoenfeld-psi-rh", "mathlib:IsArithFrobAt"],
+       "prerequisites": ["roadmap:ZerosOfLFunctions 5.6", "roadmap:ZerosOfLFunctions 7.5", "roadmap:ZerosOfLFunctions Layer 9", "roadmap:LFunctions Layer 5", "roadmap:AnalyticNumberTheoryPartI §2.42", "roadmap:ComputationalNumberTheory §4.17a", "mathlib:IsArithFrobAt"],
        "api": [
          {"name": "GrenieMolteniSmallCases", "role": "computation", "statement": "L = ℚ with x ≤ 59 and quadratic L with d_L < 300, x ≤ 10⁵"},
          {"name": "chebotarev_pi_grh_grenieMolteni", "role": "theorem", "statement": "Corollary 1.2"},
@@ -586,24 +586,5 @@
   "consumers": [
     {"roadmap": "EffectiveClassNumbers", "what": "Layer 5: the class-number, regulator and relative class-number bounds"}
   ],
-  "gaps": [
-    {"slug": "rademacher-general-convexity", "title": "Rademacher's convexity bound on the general record", "neededBy": ["1.1"], "detail": "For a Layer-0 record of degree m and arithmetic conductor N with Dirichlet agreement, continuation, Λ(s) = εΛ̄(1−s), |ε| = 1, gamma shifts in {0,1}, |a(k)| ≤ τ_m(k), and at most a simple pole at 1: for 0 < η ≤ 1/2, −η ≤ σ ≤ 1+η, ‖L(s)‖ ≤ P(s)(N(|1+s|/(2π))^m)^{(1+η−σ)/2} ζ(1+η)^m, P(s) = 3|(1+s)/(1−s)| with a pole, 1 without. A nonnegative majorant alone fails (10ζ at s = 1/2: 14.60 > 11.49).", "needs": "Rademacher's explicit convexity bound for every record of degree m and conductor N with gamma shifts in {0, 1}, coefficients |a(k)| ≤ τ_m(k), root number of modulus 1 and at most a simple pole at 1, with the pole factor 3|(1+s)/(1−s)|", "supplier": "ExplicitZetaBounds", "section": "target 5"},
-    {"slug": "complex-stirling-constants", "title": "Complex Stirling with constants", "neededBy": ["2.2", "2.3", "3.5", "3.6", "4.1", "4.2"], "detail": "Γ(s) = √(2π) exp((s−1/2) log s − s + ξ_s) with |ξ_s| ≤ 1/(12 sin²(δ/2)|s|) and the two-sided modulus bounds.", "needs": "the complex Stirling formula Γ(s) = √(2π) exp((s − 1/2) log s − s + ξ_s) with |ξ_s| ≤ 1/(12 sin²(δ/2)|s|) on |arg s| ≤ π − δ, and the two-sided bounds for |Γ(s)| on σ > 0", "supplier": "ExplicitZetaBounds", "section": "target 4"},
-    {"slug": "backlund-argument-lemma", "title": "Backlund's argument lemma", "neededBy": ["4.1", "4.2"], "detail": "Degree-free: f analytic on a closed disc, ‖f‖ ≤ M‖f(c)‖, the argument variation along a radius is at most π(1 + log M/log(R/r)).", "needs": "Backlund's degree-free lemma: for f analytic on a closed disc of radius R about c with f(c) ≠ 0 and ‖f‖ ≤ M‖f(c)‖ there, the argument variation of f along the segment from c to c + r, 0 < r < R, is at most π(1 + log M/log(R/r))", "supplier": "ExplicitZetaBounds", "section": "Layer 2, targets 8–9"},
-    {"slug": "iterated-perron", "title": "Landau's iterated Perron identity", "neededBy": ["2.2", "2.3", "3.6"], "detail": "For F(s) = Σ a_k k^{−s} absolutely convergent on Re s > κ_a, an integer j ≥ 1, c > max(κ_a, 0) and x > 0: (1/2πi)∫_{(c)} F(s) x^{s+j} ds/(s(s+1)⋯(s+j)) converges absolutely and equals (1/j!) Σ_{k≤x} a_k (x − k)^j, the j-fold iterated integral of Σ_{k≤y} a_k.", "needs": "the absolutely convergent iterated Perron identity (1/2πi)∫_{(c)} F(s) x^{s+j} ds/(s(s+1)⋯(s+j)) = (1/j!) Σ_{k≤x} a_k (x−k)^j for every integer j ≥ 1, c > max(κ_a, 0) and x > 0", "supplier": "ExplicitZetaBounds", "section": "Layer 3, beside target 11"},
-    {"slug": "ramare-L1-bounds", "title": "Ramaré's bounds for |L(1, χ)|", "neededBy": ["5.2", "5.6"], "detail": "(1/2) log q for even and (1/2) log q + 5/2 − log 6 for odd primitive χ of conductor q.", "needs": "Ramaré's bounds |L(1, χ)| ≤ (1/2) log q for even and ≤ (1/2) log q + 5/2 − log 6 for odd primitive Dirichlet characters χ of conductor q > 1", "supplier": "ExplicitZetaBounds", "section": "target 14"},
-    {"slug": "nonnegative-trig-polynomials", "title": "Nonnegative trigonometric polynomials as Props", "neededBy": ["4.5", "4.6", "4.8"], "detail": "Kadiri's degree-four and Mossinghoff–Trudgian's degree-sixteen polynomials with literal coefficients. Also the nonnegative even trigonometric polynomials of dglsw2025 used in 4.8.", "needs": "the predicates asserting the nonnegativity of Kadiri's degree-four polynomial, of the Mossinghoff–Trudgian degree-sixteen polynomial and of the even trigonometric polynomials of dglsw2025, with literal rational coefficients", "supplier": "ExplicitZetaBounds", "section": "Layer 8, C10"},
-    {"slug": "uniform-landau-siegel-gap", "title": "Uniform gap for real zeros of quadratic Dirichlet L-functions", "neededBy": ["4.9"], "detail": "For primitive real χ of conductor q ≥ 3 and every real zero β ∈ (0,1) of L(s, χ): (1 − β) log q > 1/100 (guo2026, preprint, no computation); for q ≥ 10¹⁰: (1 − β) log q ≥ 3.0·10⁻³ (banks2026siegel Theorem 1.1, preprint; Remark 7.1 gives 3.069·10⁻³). Implies target 18's gap β ≤ 1 − 6.035/√q for q ≥ 1.3·10⁸.", "needs": "for every primitive real Dirichlet character χ of conductor q ≥ 3 and every real zero β ∈ (0, 1) of L(s, χ), (1 − β) log q > 1/100 (Guo), and (1 − β) log q ≥ 3.0·10⁻³ for q ≥ 10¹⁰ (Banks)", "supplier": "ExplicitZetaBounds", "section": "target 18"},
-    {"slug": "burgess-moment-estimate", "title": "The Burgess moment estimate", "neededBy": ["6.3"], "detail": "Σ_x |Σ_{m<h} χ(x+m)|^{2r} ≤ ((2r)!/(2^r r!)) p h^r + (2r−1)√p h^{2r} and the r = 2 refinements.", "needs": "for χ non-principal modulo a prime p and r, h ≥ 1, Σ_{x ∈ 𝔽_p} |Σ_{m<h} χ(x+m)|^{2r} ≤ ((2r)!/(2^r r!)) p h^r + (2r − 1)√p h^{2r}, with McGown–Trudgian's refinements at r = 2", "supplier": "ExplicitCharacterSumsAndSieves", "section": "Layer 4"},
-    {"slug": "polya-vinogradov-lapkova", "title": "Lapkova's Pólya–Vinogradov form", "neededBy": ["6.5"], "detail": "For every primitive χ modulo q ≥ q₀ > 1, even or odd, and every M: |Σ_{n≤M} χ(n)| ≤ A(q₀)√q log q with A(q₀) = 1/(2π) + 0.8204/√q₀ + 1.0285/(√q₀ log q₀) (kerrmcgowntrudgian2020 Lemma 3).", "needs": "the Pólya–Vinogradov bound |Σ_{n≤M} χ(n)| ≤ A(q₀)√q log q for every primitive character χ modulo q ≥ q₀ > 1, even or odd (so for every non-principal character modulo a prime)", "supplier": "ExplicitCharacterSumsAndSieves", "section": "Layer 3"},
-    {"slug": "piltz-divisor-sums", "title": "Piltz divisor sums", "neededBy": ["5.3", "5.4"], "detail": "Bordellès' three bounds for Σ_{m≤x} τ_k(m) and the quartic bound (1/3) x log³ x for x ≥ 193.", "needs": "Bordellès' bounds Σ_{m≤x} τ_k(m) ≤ x(log x + γ + 1/x)^{k−1} for k ≥ 1 and x ≥ 1, ≤ 2x(log x)^{k−1} for x ≥ 6 under PiltzRangeVerified k, and ≤ (x/(k−1)!)(log x + k − 2)^{k−1} for k ≥ 3 and x ≥ 13 under BordellesPiltzRangeVerified, with Cully-Hugill–Trudgian's Σ_{m≤x} τ_4(m) ≤ (1/3) x log³ x for x ≥ 193 under DivisorPowerRangeVerified 7560² (6·10⁵)", "supplier": "ExplicitMultiplicativeFunctions", "section": "§7.5"},
-    {"slug": "tudzi-tau3-remainder", "title": "Tudzi's explicit remainder for the τ_3 summatory function", "neededBy": ["5.4"], "detail": "|Σ_{m≤x} τ_3(m) − x P₃(log x)| < 2.968 x^{2/3}(log x)^{1/3} for x ≥ 2, P₃(y) = y²/2 + (3γ−1)y + 3γ² − 3γ − 3γ₁ + 1 (tudzi2026, preprint). At x = 10⁶: 106030594 against 106028577.1.", "needs": "Tudzi's bound |Σ_{m≤x} τ_3(m) − x P₃(log x)| < 2.968 x^{2/3}(log x)^{1/3} for every real x ≥ 2, with x P₃(log x) the residue of ζ(s)³xˢ/s at s = 1, under PiltzRemainderRangeVerified 3 2 (1.1·10¹⁰)", "supplier": "ExplicitMultiplicativeFunctions", "section": "§7.9"},
-    {"slug": "omega-pointwise-robin", "title": "Robin's bound for ω", "neededBy": ["6.3", "6.4", "6.5"], "detail": "ω(m) ≤ 1.3841 log m/log log m for m ≥ 3.", "needs": "Robin's bound ω(m) ≤ 1.3841 log m/log log m for every natural m ≥ 3, under PrimorialTableVerified 26", "supplier": "ExplicitMultiplicativeFunctions", "section": "§9.1"},
-    {"slug": "totient-quotient-bound", "title": "The Rosser–Schoenfeld totient bound", "neededBy": ["6.5"], "detail": "m/φ(m) ≤ e^γ log log m + 2.51/log log m for m ≥ 3 (Rosser–Schoenfeld 1962, Theorem 15).", "needs": "the Rosser–Schoenfeld bound m/φ(m) < e^γ log log m + 2.50637/log log m for every natural m ≥ 3 (Theorem 15), which gives the 2.51 form 6.5 uses, under PrimorialTotientTableVerified 24284", "supplier": "ExplicitMultiplicativeFunctions", "section": "§9.4"},
-    {"slug": "schoenfeld-psi-rh", "title": "Schoenfeld's bound for ψ(x) − x under RH", "neededBy": ["3.6", "7.2"], "detail": "Under RiemannHypothesis, |ψ(x) − x| ≤ √x(log x)²/(8π) for x ≥ 73.2 (schoenfeld-1976; quoted at gglm2026 (9) and greniemolteni2019 §1).", "needs": "Schoenfeld's bound |ψ(x) − x| < √x(log x)²/(8π) for every real x > 73.2 under RiemannHypothesis (Theorem 10)", "supplier": "ExplicitPrimeCounting", "section": "§2.2"},
-    {"slug": "explicit-mertens-second", "title": "Schoenfeld's second Mertens theorem under RH", "neededBy": ["3.5", "3.6"], "detail": "Under RiemannHypothesis, for x ≥ 13.5: |Σ_{p≤x} 1/p − log log x − M| < (3 log x + 4)/(8π√x), M = mertensConstant ℚ (Schoenfeld 1976, Corollary 2, (6.21)); ExplicitPrimeCounting §4.7 states Lee–Nosal's sharper form only from x = 24.4.", "needs": "Schoenfeld's bound |Σ_{p≤x} 1/p − log log x − M| < (3 log x + 4)/(8π√x) for every real x ≥ 13.5 under RiemannHypothesis, with M the Meissel–Mertens constant (Schoenfeld 1976, Corollary 2), beside Lee–Nosal's bound that starts at x = 24.4", "supplier": "ExplicitPrimeCounting", "section": "§4.7"},
-    {"slug": "bach-grh-smoothed-sum", "title": "Bach's smoothed character sum under GRH", "neededBy": ["6.4"], "detail": "For χ non-principal mod a prime p with DirichletGRH χ and x ≥ 1, |Σ_{n<x} Λ(n)χ(n)(1 − n/x)| ≤ c(p,x)√x log p with c(p,x) = (2/3)(1 + 2/√x + 3/x^{3/2})(1 + 5/(3 log p)) + (log x + 2)/(√x log p); and |Σ_{n<x} Λ(n)(1 − n/x) − x/2| ≤ √x/20 + 3 under RiemannHypothesis.", "needs": "Bach's explicit bounds for the smoothed Chebyshev sums Σ_{n<x} Λ(n)χ(n)(1 − n/x) under DirichletGRH χ for χ non-principal modulo a prime, and for the principal sum under RiemannHypothesis", "supplier": "ExplicitPrimeCounting", "section": "§6.5"},
-    {"slug": "rh-mertens-product", "title": "Mertens' product under RH", "neededBy": ["3.6"], "detail": "Under RiemannHypothesis, ∏_{p≤x}(1 − 1/p) ≥ (e^{−γ}/log x)(1 − 3 log x/(8π√x)) for x ≥ 23.8 (leenosal2026 Corollary 1.3, quoted as gglm2026 Lemma 2.2); ExplicitPrimeCounting §4.7 assigns the product forms of that corollary to ExplicitMultiplicativeFunctions, whose §8.1 states the unconditional Mertens product.", "needs": "Lee–Nosal's lower bound ∏_{p≤x}(1 − 1/p) ≥ (e^{−γ}/log x)(1 − 3 log x/(8π√x)) for every real x ≥ 23.8 under RiemannHypothesis, beside the unconditional Mertens product of §8.1", "supplier": "ExplicitMultiplicativeFunctions", "section": "§8.1"},
-    {"slug": "artin-norm-compatibility", "title": "Norm compatibility of the global Artin map", "neededBy": ["0.4"], "detail": "For H/F abelian and K/F finite, the Artin symbol for HK/K restricted to H is the Artin symbol of the norm for H/F.", "needs": "the ideal-theoretic norm functoriality of the global Artin map under a change of base field: the Artin symbol of 𝔞 for HK/K restricts on H to the Artin symbol of N_{K/F} 𝔞 for H/F", "supplier": "ClassFieldTheory", "section": "Layer 11"}
-  ]
+  "gaps": []
 }
