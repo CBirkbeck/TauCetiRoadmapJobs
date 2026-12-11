@@ -1,0 +1,17 @@
+{
+ "review": {
+  "status": "accepted",
+  "reviewer": "independent-review-PRREVIEW-HilbertTransformAndLittlewoodPaleyTheory~2",
+  "head": "c6dce6208725d62f65a3a2f5662177ec564e709d",
+  "pr": 5338,
+  "folder": "HilbertTransformAndLittlewoodPaleyTheory",
+  "date": "2026-12-11",
+  "findings": 0,
+  "blocking": 0,
+  "corrections": 5,
+  "format_notes": 2,
+  "notes": "incremental re-review of 12 changed lines since 2b3ca2c. R01 of the previous review is repaired: the quasicommutator estimate of 4.2 is stated for bounded self-adjoint operators in the README and in Suggested.lean. Checked: the new route (telescoping identity, grid bound with fixed input, Bernstein derivative bound, limits) recomputed; Potapov-Sukochev Theorems 1 and 7 read at their locators; the two new supplier citations (VonNeumannAlgebras V2.BorelCalculus, SelfAdjointSpectralTheory B.3) and the unchanged ones of 4.2 resolved on main; dependency check 0 problems; Suggested.lean elaborates with 98 sorry warnings only; one-tactic probe and #check of the changed theorem; automatic checks all passed. Seeded sample: only 4.2 falls in the changed passages. Volume I of Analysis in Banach Spaces remains unreadable. Two new small corrections (description still names a dependency that has merged; supplier list not updated), three small corrections and two format notes carried over.",
+  "text": "d62be9ae93009f74",
+  "supplier_gaps": "add"
+ }
+}
