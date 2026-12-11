@@ -1,0 +1,29 @@
+{
+ "review": {
+  "status": "accepted",
+  "reviewer": "independent-review-PRREVIEW-AlgebraicModuliForArithmeticGeometry~29",
+  "head": "1aad0c0f4a59342d9ebdee64307f69b7f56abce0",
+  "pr": 4856,
+  "folder": "AlgebraicModuliForArithmeticGeometry",
+  "date": "2026-12-11",
+  "findings": 0,
+  "blocking": 0,
+  "corrections": 1,
+  "format_notes": 1,
+  "notes": "incremental re-review of 3 changed lines since ccdc014: the closing sentence of §7.10.4 is removed, which repairs the previous C01; the k-point clause recomputed (general argument and the folded line); SchemeAndStackFoundations §§1.3, 1.6-1.9, 1.12 resolved on main, no decent spaces there or at its open heads; title and description read against the head for this folder (one omission, C01: #5289 adds another §7.10.3); seeded sample has no target in the changed passage; automatic checks all passed, depcheck 0 problems, Suggested.lean elaborates with five sorry warnings only.",
+  "text": "8acc116d4ea75c66",
+  "supplier_gaps": "add",
+  "carried": {
+   "from": "1aad0c0f4a59342d9ebdee64307f69b7f56abce0",
+   "head": "1aad0c0f4a59342d9ebdee64307f69b7f56abce0",
+   "findings": 1,
+   "lines": 0,
+   "folders": [],
+   "corrections": true
+  },
+  "rewrote": {
+   "from": "8acc116d4ea75c66",
+   "to": "8acc116d4ea75c66"
+  }
+ }
+}
