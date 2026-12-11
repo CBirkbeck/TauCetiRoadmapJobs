@@ -1,0 +1,17 @@
+{
+ "review": {
+  "status": "accepted",
+  "reviewer": "independent-review-PRREVIEW-ArithmeticGaloisDuality~28",
+  "head": "a918dfc89b706c7b7c0b08eee021ff51848213b8",
+  "pr": 3027,
+  "folder": "ArithmeticGaloisDuality",
+  "date": "2026-12-11",
+  "findings": 0,
+  "blocking": 0,
+  "corrections": 0,
+  "format_notes": 1,
+  "notes": "review of the change against main: 91 changed lines since d2ef351. Checked the one added section D7.6a: parts (a)-(d) recomputed (finite-level duals, limits, the instance F = Q, p = 3, S = {3, inf}, T = Z_3(1)), both Checks recomputed (real local H^1 at p = 2; 3^20 = 1 mod 61), four source locators read (Milne ADT I.4.10, Lim 4.2.6 and its introduction, Kolster-Movahhedi p. 41), the supplier citation DerivedModuleAlgebra 1.M.1 resolved on main. No layer, item or Lean declaration removed; none of the seeded sample lies in the changed text. Automatic checks all passed; Suggested.lean elaborates with 12 sorry warnings only; dependency check 0 problems. Previous format note on Milne's page (p. 56 for part (a), printed p. 57) not repaired and carried over.",
+  "text": "c5ef891d6d2ef508",
+  "supplier_gaps": "add"
+ }
+}
