@@ -1,0 +1,28 @@
+{
+ "review": {
+  "status": "accepted",
+  "reviewer": "independent-review-PRREVIEW-LieHighestWeight~55",
+  "head": "56ea2166e4f7155b571c9c21936317df5072b810",
+  "pr": 5317,
+  "folder": "RepresentationTheory/LieHighestWeight",
+  "date": "2026-12-11",
+  "findings": 0,
+  "blocking": 0,
+  "corrections": 2,
+  "format_notes": 2,
+  "notes": "review of the change against main: 68 changed lines since 32c9f79. Checked the new section 9.4 (both items, the route, the three Checks) and the added downstream-consumer sentence: 14 Tau Ceti declarations elaborated at the pin, the orbit theorem proved in a probe from reductiveCentralCharacter_eq_iff and dotAction_def, gl2/sl2/abelian instances computed, the consumer AutomorphicFormsOnReductiveGroups 2.2 read on main, Etingof Theorem 14.1 and Remark 14.2 read at their pages. The seeded sample has no source locator in the changed text. Automatic checks all passed; depcheck 0 problems; Suggested.lean (unchanged) elaborates with sorry warnings only. Two small corrections (chi_lambda has two meanings between 7.1 and 9.4; the first item does not need algebraic closure) and two format notes, none blocking.",
+  "text": "23e88a4ec11a4e82",
+  "supplier_gaps": "add",
+  "carried": {
+   "from": "56ea2166e4f7155b571c9c21936317df5072b810",
+   "head": "b32c8e9e4e8852205bb412252c8699ef4c69b407",
+   "findings": 2,
+   "lines": 17,
+   "folders": [
+    "RepresentationTheory/LieHighestWeight"
+   ],
+   "corrections": true,
+   "onto": "5c5a00d0f61875ed304301c1df8f2533ba22e2c3"
+  }
+ }
+}
