@@ -1,0 +1,28 @@
+{
+ "review": {
+  "status": "accepted",
+  "reviewer": "independent-review-PRREVIEW-ModularCurves~63",
+  "head": "3460ee36534614029fc6ee7b3c79726200786437",
+  "pr": 5442,
+  "folder": "ModularCurves",
+  "date": "2026-12-11",
+  "findings": 0,
+  "blocking": 0,
+  "corrections": 1,
+  "format_notes": 1,
+  "notes": "review of the change against main: 4 changed lines since eb02585. Checked: the one moved sentence of §3.2 and the §3.2 text around it (Needs at base and head, the three Checks, Loeffler Fact 3.8.1 and Prop. 3.8.2), 12 Tau Ceti names of its Needs at the pin, the description's ModularCurves sentences, the two other open pull requests changing the folder (merge cleanly, named in the description), the dependency check (0 problems) and the elaboration of Suggested.lean (exit 0, sorry the only warning). No seeded-sample target falls in changed or affected text. The previous review's small correction (the moved sentence against the Check that uses §4.2) is not repaired and is raised again as C01; one format note on untouched text (letI in a theorem statement). Katz-Mazur could not be read.",
+  "text": "07f43b18211b2043",
+  "supplier_gaps": "add",
+  "carried": {
+   "from": "3460ee36534614029fc6ee7b3c79726200786437",
+   "head": "966a82f998305b6b6bab6c9e2f001fe2ac28fb63",
+   "findings": 1,
+   "lines": 6,
+   "folders": [
+    "ModularCurves"
+   ],
+   "corrections": true,
+   "onto": "6e2deecb7df0b96d59e1ccdc5e27005d301c28ce"
+  }
+ }
+}
