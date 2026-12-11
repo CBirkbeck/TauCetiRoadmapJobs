@@ -1,0 +1,31 @@
+{
+ "review": {
+  "status": "accepted",
+  "reviewer": "independent-review-PRREVIEW-AInfCohomology~14",
+  "head": "be66b898c0f614179a834657bc0073b91f405a4e",
+  "pr": 5304,
+  "folder": "AInfCohomology",
+  "date": "2026-12-11",
+  "findings": 0,
+  "blocking": 0,
+  "corrections": 2,
+  "format_notes": 3,
+  "notes": "incremental re-review of 11 changed lines since 1afd819: the repairs of the previous C01 and C02 (hypotheses sentence and needs line of §AI.1.8, needs line of §AI.3.4, Layer AI.3 Dependencies, AdicSpacesPartIII supplier contract) checked against DerivedDeRhamCohomology §1.18, EnhancedDerivedSheaves E1 and AdicSpacesPartIII R3.6 at this head and against Sch13 Lemma 5.6; title and description checked against the head (counts 35 = 32 + 3, 46 units in 17 suppliers, the AInfCohomology row); dependency check 0 problems; Suggested.lean elaborates with six sorry warnings only; automatic checks all passed. Two small corrections and three format notes carried on untouched text; one question for the author.",
+  "text": "8420b27f95b98dd3",
+  "supplier_gaps": "add",
+  "carried": {
+   "from": "be66b898c0f614179a834657bc0073b91f405a4e",
+   "head": "d2b4281bbe0c102e82cbed4fa9c0c45fdd0ea35f",
+   "findings": 2,
+   "lines": 40,
+   "folders": [
+    "AInfCohomology"
+   ],
+   "corrections": true
+  },
+  "rewrote": {
+   "from": "8420b27f95b98dd3",
+   "to": "8420b27f95b98dd3"
+  }
+ }
+}
