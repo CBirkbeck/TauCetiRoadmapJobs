@@ -1,0 +1,31 @@
+{
+ "review": {
+  "status": "accepted",
+  "reviewer": "independent-review-PRREVIEW-BelyiMaps~22",
+  "head": "7550235f655ed60803f1f02b643f7477c1f0931f",
+  "pr": 5319,
+  "folder": "BelyiMaps",
+  "date": "2026-12-11",
+  "findings": 0,
+  "blocking": 0,
+  "corrections": 1,
+  "format_notes": 0,
+  "notes": "incremental re-review of 17 changed lines since adeab3b. Both small corrections of the previous review are repaired (the lake-manifest claim dropped and the three count sentences now name revision 2fd255d997f4; the two section pointers now name §What Tau Ceti supplies). Each changed sentence checked against Tau Ceti at 2fd255d997f4 (numTransitiveGroups_eq_zero_of_five_lt, its Mathlib rev 1b1ccf4b088b, the 6.2 existence name) and at the pinned f98bd9c (numTransitiveGroups_six = 16, riemannHurwitz). 4 cross-roadmap citations of the changed passages resolved on main. Title and description read against the head: no correction. One small correction on untouched text (the Riemann-Hurwitz row still says 'at the pin'). Worker's automatic checks all passed; Suggested.lean elaborates with sorry as the only warning; depcheck 0 problems; no change outside the pull request's ten folders. Seeded sample: no target falls in a changed passage.",
+  "text": "2d2978d21ecec8ea",
+  "supplier_gaps": "add",
+  "carried": {
+   "from": "7550235f655ed60803f1f02b643f7477c1f0931f",
+   "head": "17848414d4f8bf35af41a8302de764e5954d8886",
+   "findings": 1,
+   "lines": 4,
+   "folders": [
+    "BelyiMaps"
+   ],
+   "corrections": true
+  },
+  "rewrote": {
+   "from": "5f6f61220b10d35d",
+   "to": "a9aa876e83022d80"
+  }
+ }
+}
