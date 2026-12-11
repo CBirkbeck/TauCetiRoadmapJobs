@@ -1,0 +1,17 @@
+{
+ "review": {
+  "status": "accepted",
+  "reviewer": "independent-review-PRREVIEW-SmoothRepresentationsOfLocalGroups~17",
+  "head": "beb795b78590da671fac336ff9612fa565f5a736",
+  "pr": 5277,
+  "folder": "SmoothRepresentationsOfLocalGroups",
+  "date": "2026-12-11",
+  "findings": 0,
+  "blocking": 0,
+  "corrections": 6,
+  "format_notes": 2,
+  "notes": "review of the change against main: 30 changed lines since 9c39f15. Checked the added SR.5.4 (inertial K-types), its two Checks, the downstream-consumers row and the [CEGGPS] reference against CEGGPS Theorem 3.7, Remark 3.8, section 1.8, section 3.6 and section 3.13 (printed pp. 13-14, 40, 41, 48-49), with computed instances (n = 1, n = 2 trivial, tame and scalar types, the dual transport from geometric to arithmetic reciprocity); the five README sections it cites; the consumer CompletedCohomologyAndLocalGlobalCompatibilityPartII sections 6.2-6.3 and contracts at this head; duplication against LocalGaloisDeformationRings 2.26.1, PadicLocalLanglandsForGL2Qp 4.4, the closest roadmaps and the pins; the previous review's remark (not repaired, untouched). None of the 15 seeded sample targets lies in or is cited by the change. Dependency check 0 problems; Suggested.lean (unchanged) elaborates with 12 sorry warnings; the one failed automatic check (TeX in SR.5.4) is a format note. Six small corrections (rec direction, out-of-date Scope sentence, description, the second SR.5.4 of #4856, two in untouched text) and two format notes, none blocking.",
+  "text": "cce64879f67f2a12",
+  "supplier_gaps": "add"
+ }
+}
