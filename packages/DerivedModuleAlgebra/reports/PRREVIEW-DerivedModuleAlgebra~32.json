@@ -1,0 +1,25 @@
+{
+ "review": {
+  "status": "accepted",
+  "reviewer": "independent-review-PRREVIEW-DerivedModuleAlgebra~32",
+  "head": "9998ec0af660a0e2bf1877030e74f5ffef129519",
+  "pr": 5319,
+  "folder": "DerivedModuleAlgebra",
+  "date": "2026-12-11",
+  "findings": 0,
+  "blocking": 0,
+  "corrections": 1,
+  "format_notes": 1,
+  "notes": "review of the change against main: 178 changed lines since 32c9f79. Recomputed every law, route and Check of the new units S.2 (homological edge morphisms and five-term sequence) and 1.10 (completion of unbounded complexes with bounded torsion), with an adversarial table of computed values; opened the cited Tau Ceti declarations at pin f98bd9c; cross-read StacksMA Lemmas 15.93.18, 15.95.6 and Example 15.95.5; read the consumers QWittVectors 9.5 and CohomologyOfGroups 6.3, 6.4, 6.7 and this roadmap at the heads of #5313 and #5331. Seeded sample: only 1.10 lies in the change and it carries no source locator; the other targets are untouched. Dependency check 0 problems; Suggested.lean elaborates with sorry warnings only; the worker's automatic checks all pass. The previous review's small correction (#5313 adds the same theorem as S.2 under 0.26, not said in the description) and format note (the layer guide omits S.2 and 1.10) are both still open; neither blocks.",
+  "text": "6ee9e3fcd0e2f59e",
+  "supplier_gaps": "add",
+  "carried": {
+   "from": "9998ec0af660a0e2bf1877030e74f5ffef129519",
+   "head": "9998ec0af660a0e2bf1877030e74f5ffef129519",
+   "findings": 1,
+   "lines": 0,
+   "folders": [],
+   "corrections": true
+  }
+ }
+}
