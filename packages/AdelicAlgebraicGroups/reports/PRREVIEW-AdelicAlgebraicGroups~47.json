@@ -1,0 +1,17 @@
+{
+ "review": {
+  "status": "accepted",
+  "reviewer": "independent-review-PRREVIEW-AdelicAlgebraicGroups~47",
+  "head": "1aad0c0f4a59342d9ebdee64307f69b7f56abce0",
+  "pr": 4856,
+  "folder": "AdelicAlgebraicGroups",
+  "date": "2026-12-11",
+  "findings": 0,
+  "blocking": 0,
+  "corrections": 0,
+  "format_notes": 1,
+  "notes": "incremental re-review of 0 changed lines since 7b11bca. Checked: the pull request's title and description against this head (new units 2.8, 3.9, 4.15; the changed clause of 3.1; three consumer rows; file and unit counts; citations in AutomorphicSpectralTheoryPartII, BorelRegulators, SelmerIwasawaCohomologyPartII, EndoscopicTransferAndUnitaryTraceComparison, AutomorphicLFunctionsAndLocalFactors; merge simulations against #3027, #4172, #4186, #4189, #4349, #4355, #4396, #4628, #4629), all in agreement; two adversarial rows recomputed (3.1 GL2 Check, 2.8 G_m Check); automatic checks all passed; dependency check 0 problems; Suggested.lean elaborates with 19 sorry warnings and no error. The seeded sample falls in no changed passage. One format note carried over (PontryaginDual missing from the Layer 4 dependencies and the Mathlib contract).",
+  "text": "8acc116d4ea75c66",
+  "supplier_gaps": "add"
+ }
+}
