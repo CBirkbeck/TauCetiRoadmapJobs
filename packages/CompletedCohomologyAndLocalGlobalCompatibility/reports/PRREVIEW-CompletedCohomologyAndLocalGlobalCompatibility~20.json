@@ -1,0 +1,17 @@
+{
+ "review": {
+  "status": "needs_changes",
+  "reviewer": "independent-review-PRREVIEW-CompletedCohomologyAndLocalGlobalCompatibility~20",
+  "head": "7659f4451096a3de8481a0aa3a93b1e487d30e2e",
+  "pr": 5337,
+  "folder": "CompletedCohomologyAndLocalGlobalCompatibility",
+  "date": "2026-12-11",
+  "findings": 1,
+  "blocking": 1,
+  "corrections": 1,
+  "format_notes": 0,
+  "notes": "review of the change against main: 16 changed lines since 45dc7df. Checked the new comparison paragraph and Needs line of 2.6 and the rewritten sentence of 4.7 against Nakamura arXiv v2 (Lemmas 2.4, 2.9-2.10, Corollaries 2.5 and 2.7, section 3.1.4), against KatoEulerSystems 2.3 at this head and the eight supplier citations of the two sections. One finding (P2): the new Needs citation of KatoEulerSystems 2.3 closes a cycle of roadmaps through AdelicImagesAndModularCurves and SerreModularityByCompatibleSystems (merge-order positions 267 -> 392 -> 391 -> 268 -> 267). One small correction (4.7 names a use in KatoEulerSystems 2.3 that it no longer makes). No sampled target lies in changed or affected text. Automatic checks all passed; dependency check 0 problems (it does not follow the roadmap-level chain); Suggested.lean unchanged and elaborates with no warning; record against the merge base intact (7 layers, none removed or retitled).",
+  "text": "564c7b555c7027f8",
+  "supplier_gaps": "add"
+ }
+}
