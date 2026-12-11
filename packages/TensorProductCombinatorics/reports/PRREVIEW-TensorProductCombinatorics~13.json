@@ -1,0 +1,28 @@
+{
+ "review": {
+  "status": "accepted",
+  "reviewer": "independent-review-PRREVIEW-TensorProductCombinatorics~13",
+  "head": "5c5a00d0f61875ed304301c1df8f2533ba22e2c3",
+  "pr": 5317,
+  "folder": "TensorProductCombinatorics",
+  "date": "2026-12-11",
+  "findings": 0,
+  "blocking": 0,
+  "corrections": 5,
+  "format_notes": 0,
+  "notes": "review of the change against main: 136 changed lines since 32c9f79. Checked: every supplier citation the change writes (SchurWeyl 7.1, 7.2, 7.5, 7.10, 7.11; ClassicalGroups Layer 6A; Tau Ceti isEmpty_lrTableau_of_card_ne) against the cited text, 16 rows; the sampled 6.5 and the 2.2 locator against Buch section 3; the adversarial table with computed values (13 rows); the record of layers (9 and 9, nothing removed); the dependency check (0 problems); the elaboration (22 sorry warnings, no error); the pull request text. The automatic checks all passed. Five small corrections, two on the change and three on untouched text; no findings.",
+  "text": "8bd749231a043e70",
+  "supplier_gaps": "add",
+  "carried": {
+   "from": "5c5a00d0f61875ed304301c1df8f2533ba22e2c3",
+   "head": "41262a774cca832e2404dcb1acfb4fa06e1733f6",
+   "findings": 2,
+   "lines": 18,
+   "folders": [
+    "TensorProductCombinatorics"
+   ],
+   "corrections": true,
+   "onto": "32262c40e2cf9fd96939c209341b8aadc2993a33"
+  }
+ }
+}
