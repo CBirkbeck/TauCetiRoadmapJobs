@@ -1,0 +1,28 @@
+{
+ "review": {
+  "status": "accepted",
+  "reviewer": "independent-review-PRREVIEW-AlgebraicModuliForArithmeticGeometry~28",
+  "head": "463f53a7f8839368bfc2b20fd7fa1efd8daceeab",
+  "pr": 5289,
+  "folder": "AlgebraicModuliForArithmeticGeometry",
+  "date": "2026-12-11",
+  "findings": 0,
+  "blocking": 0,
+  "corrections": 3,
+  "format_notes": 2,
+  "notes": "review of the change against main: 21 changed lines since e63e000. Checked the new §7.10.3 (statement, route, Checks, Needs line), the three sentences appended to the roadmap's lists and the new reference, against EHS12 Proposition 4.2 (printed pp. 31-32) and every cited section on main (SchemeAndStackFoundations §4.4, DeformationAndDerivedPatchingAlgebra §§1.10, 2.5, 3.3, AdicSpacesPartIII adic-local-flatness-criterion, own §§7.3, 7.6.1-7.6.1a, 7.9). The three findings of the previous review are repaired. None of the fifteen sampled targets lies in changed or affected text; §7.3 and §7.6.1 were read as cited. Automatic checks all passed; dependency check 28 roadmaps, 127 edges, 0 problems; Suggested.lean elaborates with five sorry warnings only. Three small corrections (quotient algebraicity uncited; quasi-separatedness for the neutral component; existence of the section) and two format notes (one on untouched text).",
+  "text": "2f7b92afc6492973",
+  "supplier_gaps": "add",
+  "carried": {
+   "from": "463f53a7f8839368bfc2b20fd7fa1efd8daceeab",
+   "head": "3935e456dde351cfb6f5c7745c33a36c1f9ff3b8",
+   "findings": 3,
+   "lines": 8,
+   "folders": [
+    "AlgebraicModuliForArithmeticGeometry"
+   ],
+   "corrections": true,
+   "onto": "fc0a1fe9bc61676cfb0dd6f0e6de22b046c7ee1c"
+  }
+ }
+}
