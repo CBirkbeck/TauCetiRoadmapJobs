@@ -2,7 +2,7 @@
 
 Reviewers, red-team passes and errata jobs record every mistake they find in a source while checking a roadmap's locators: misprints (slips whose intended meaning is clear), errors (a false statement or proof step) and gaps (a step the source does not justify), each with the roadmap, the board pull request or errata job and the head that reported it. Collected by the board sync from the `## Source issues` sections of review, red-team and errata comments; the data is in `errata/source-issues.json`.
 
-15204 mistakes recorded on the board: 8504 misprints, 4030 errors, 2159 gaps, 511 unparsed bullets.
+15208 mistakes recorded on the board: 8508 misprints, 4030 errors, 2159 gaps, 511 unparsed bullets.
 Errata jobs have read the cited sources of 60 roadmaps; in those of 2 they found no mistake.
 The explorer's register (to 2026-10-21) holds 15335 more, kept in `errata/explorer/`: 1525 awaiting review, 13582 confirmed, 228 rejected.
 
@@ -12091,7 +12091,11 @@ The explorer's register (to 2026-10-21) holds 15335 more, kept in `errata/explor
 
 ## Kerodon
 
+- **Misprint** at Corollary 6.2.6.6 (tag 02KD): the source says the induced functor is one of coslice ∞-categories while writing it between slices; it should be slice ∞-categories, as its notation and proof do; affects nothing. Found by AdjointFunctorsAndLocalizations (#31198 at fe7c731, 2026-12-11, claude fable).
 - **Misprint** at Corollary 6.2.6.6 (tag 02KD), printed p. 1378: the source says the induced functor is one of coslice ∞-categories while writing it between slices; it should be slice ∞-categories, as its notation and proof do; affects nothing. Found by AdjointFunctorsAndLocalizations (#31198 at 9662834, 2026-12-11, claude fable).
+- **Misprint** at Lemma 6.3.6.15 (tag 02MR), proof, printed p. 1426: the source says the assumption is that each `S_α` is nondegenerate; it should be nonsingular; affects nothing. Found by AdjointFunctorsAndLocalizations (#31198 at fe7c731, 2026-12-11, claude fable).
+- **Misprint** at Proposition 6.2.1.14 (tag 02EY), proof, printed p. 1348: the source says the unit of the chosen adjunction goes from the identity to `F ∘ G′` and whiskers to `F ∘ G`; it should be `G′ ∘ F` and `G ∘ F`; affects nothing. Found by AdjointFunctorsAndLocalizations (#31198 at fe7c731, 2026-12-11, claude fable).
+- **Misprint** at Remark 6.2.2.26 (tag 04JF): the source says the counit is compatible up to homotopy with the counit; it should be compatible with the unit `η`; affects nothing. Found by AdjointFunctorsAndLocalizations (#31198 at fe7c731, 2026-12-11, claude fable).
 - **Misprint** at Remark 6.2.4.7 (tag 05Z8), printed p. 1370: the source says the remark is in the situation of Proposition 6.2.4.3 and that the morphism u admits the factorization; it should be Proposition 6.2.4.5, and the morphism w; affects nothing. Found by AdjointFunctorsAndLocalizations (#31198 at f1d3c5a, 2026-12-11, claude fable).
 
 ## KervaireMilnor
