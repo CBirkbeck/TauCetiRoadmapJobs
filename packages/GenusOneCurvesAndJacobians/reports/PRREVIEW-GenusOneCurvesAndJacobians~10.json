@@ -1,0 +1,28 @@
+{
+ "review": {
+  "status": "accepted",
+  "reviewer": "independent-review-PRREVIEW-GenusOneCurvesAndJacobians~10",
+  "head": "3460ee36534614029fc6ee7b3c79726200786437",
+  "pr": 5442,
+  "folder": "GenusOneCurvesAndJacobians",
+  "date": "2026-12-11",
+  "findings": 0,
+  "blocking": 0,
+  "corrections": 2,
+  "format_notes": 1,
+  "notes": "review of the change against main: 122 changed lines since eb02585. Checked the rewritten 1.4-1.5 and the new 1.6 (uniqueness of the normal form, transitivity of SL_m over a PID, integral unprojection and projection) with computed instances; both findings and all small corrections of the previous review are repaired; 19 source locators read in [Fi], [CFS], [Fi5m], including the sampled targets 2.4, 2.6 and 7.2 that fall in the change; 7 supplier citations resolved on main; merge-base README kept as a record; dependency check 0 problems; all automatic checks passed, none set aside; Suggested.lean unchanged and elaborates with 15 sorry warnings only. Two small corrections (supplier contracts miss two newly cited items; an untouched clause of 7.2's route) and one format note, none blocking.",
+  "text": "07f43b18211b2043",
+  "supplier_gaps": "add",
+  "carried": {
+   "from": "3460ee36534614029fc6ee7b3c79726200786437",
+   "head": "b2d8913921a73a521b32f111c493a58061ca69ce",
+   "findings": 1,
+   "lines": 15,
+   "folders": [
+    "GenusOneCurvesAndJacobians"
+   ],
+   "corrections": true,
+   "onto": "966a82f998305b6b6bab6c9e2f001fe2ac28fb63"
+  }
+ }
+}
