@@ -1,0 +1,34 @@
+{
+ "review": {
+  "status": "accepted",
+  "reviewer": "independent-review-PRREVIEW-ArakelovGeometryAndAbelianHeights~22",
+  "head": "c8fbd9474e90586a7778381dafacc78ac8c8d651",
+  "pr": 4811,
+  "folder": "ArakelovGeometryAndAbelianHeights",
+  "date": "2026-12-11",
+  "findings": 0,
+  "blocking": 0,
+  "corrections": 1,
+  "format_notes": 4,
+  "notes": "incremental re-review of 2 changed lines since 2af33df: the changed sentence of the route of §5.10 (repair of the earlier C02) checked against Pazuki Definition 3.1 and Theorem 3.4(i)-(iv) and the supplier sections it cites (AbelianSchemesAndArithmeticModuli §A1.5, NeronModelsAndSemistableAbelianVarieties §3.10); the pull request's title and full description read against this head (78 in title and text, 27 table rows, §3.7 and §5.10 named, order with #3027 stated); seeded sample lies in untouched text; automatic checks all passed; depcheck 0 problems; Suggested.lean elaborates with no output; D01 stands; one small correction (a sentence in SlopesOfHermitianVectorBundles) and four format notes carried over.",
+  "deferred": [
+   {
+    "id": "D01",
+    "severity": "",
+    "title": "C01: whichever of this pull request and #3027 merges second must make §3.7 cite §1.2a (ii) and (iv) of this README for the symmetric-power metrics and their base change, and point its `Sym²` Check the",
+    "where": "#3027's §1.2a, cited from §3.7 by whichever pull request merges second",
+    "raised": "PRREVIEW-ArakelovGeometryAndAbelianHeights~15"
+   }
+  ],
+  "text": "62f97f774b4c87bd",
+  "supplier_gaps": "add",
+  "carried": {
+   "from": "c8fbd9474e90586a7778381dafacc78ac8c8d651",
+   "head": "c8fbd9474e90586a7778381dafacc78ac8c8d651",
+   "findings": 1,
+   "lines": 0,
+   "folders": [],
+   "corrections": true
+  }
+ }
+}
