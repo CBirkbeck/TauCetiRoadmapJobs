@@ -1,0 +1,17 @@
+{
+ "review": {
+  "status": "accepted",
+  "reviewer": "independent-review-PRREVIEW-LogCalabiYauPairs~6",
+  "head": "82a4d3a8fb4c5f02fa15872dfde14c2014cfe720",
+  "pr": 4246,
+  "folder": "LogCalabiYauPairs",
+  "date": "2026-12-11",
+  "findings": 0,
+  "blocking": 0,
+  "corrections": 2,
+  "format_notes": 0,
+  "notes": "incremental re-review of 54 changed lines since 78e9b88: the rewritten route of §5.3 item 4 recomputed step by step (six adversarial rows with values); 11 supplier citations resolved at this head, §§4.0 and 6.4 of NeronModelsAndSemistableAbelianVarietiesPartII read in full; the two Lüroth declarations and TauCeti.Toric.Fan.finiteFanScheme opened at the pins; previous C01 not repaired (no Suggested.lean, carried as C01), previous N01 and N02 repaired; one new small correction (supplier lists still describe the earlier route); automatic checks: one real failure (no Suggested.lean), dependency check 0 problems, embedded Lean block elaborates with sorry the only warning; pull request text agrees with the head.",
+  "text": "d29b73bdb530c688",
+  "supplier_gaps": "add"
+ }
+}
