@@ -1,0 +1,17 @@
+{
+ "review": {
+  "status": "accepted",
+  "reviewer": "independent-review-PRREVIEW-SturmianWordsAndThreeDistances~3",
+  "head": "634540ca7a34a1bd165e20998aa034f7f092803a",
+  "pr": 2959,
+  "folder": "SturmianWordsAndThreeDistances",
+  "date": "2026-12-11",
+  "findings": 0,
+  "blocking": 0,
+  "corrections": 2,
+  "format_notes": 0,
+  "notes": "Full review. Seeded sample of 7 targets (1.1, 1.2, 2.1, 3.1, 3.2, 4.1, 4.2) checked against AlessandriBerthe1998 at its locators; headline theorems recomputed (672 irrational and 12768 exact rational cases, 0 failures); proof of 4.2 read step by step; Tau Ceti and Mathlib declarations opened at the pins; supplier citations resolved on main (weyl_criterion is in section 2.4, C01); Suggested.lean elaborates with three sorry warnings; one-tactic probe closes nothing; depcheck 0 problems; automatic checks all passed; Lothaire not read.",
+  "text": "caf29fdc974fd185",
+  "supplier_gaps": "add"
+ }
+}
