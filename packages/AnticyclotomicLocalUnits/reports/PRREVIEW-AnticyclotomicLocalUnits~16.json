@@ -1,0 +1,28 @@
+{
+ "review": {
+  "status": "accepted",
+  "reviewer": "independent-review-PRREVIEW-AnticyclotomicLocalUnits~16",
+  "head": "5eb64da80915f0ef3ed15333f89cde1b69af598d",
+  "pr": 5277,
+  "folder": "AnticyclotomicLocalUnits",
+  "date": "2026-12-11",
+  "findings": 0,
+  "blocking": 0,
+  "corrections": 3,
+  "format_notes": 1,
+  "notes": "review of the change against main: 17 changed lines since 9c39f15. Checked: the added §4.6 (level-n and character formulas, twisting threshold, both Checks recomputed at p=5; consistent with §§1.2-1.4, 4.3 and BKO21 (3.4)-(3.6), read at their locators; Kato93 uncertified), its placement and numbering, the added Downstream consumers sentence against InertAnticyclotomicCMMainConjecture §2.2 at this head, the supplier citations PadicHodgeRegulators §1.4 and ClassFieldTheory Layer 7 on main, duplication by object, the merge-base record, the pull request text, a trial merge with #4811. Automatic checks all pass; dependency check 0 problems; Suggested.lean elaborates with sorry the only warning. Seeded sample falls in affected text only at §§4.2 and 4.3, both verified. Small corrections: §4.6 Needs line over-inclusive; untouched §0.2 supplier pointer; two gaps inherited from main. One format note on untouched extraction-line locators.",
+  "text": "7e53c17ac73d9c50",
+  "supplier_gaps": "add",
+  "carried": {
+   "from": "5eb64da80915f0ef3ed15333f89cde1b69af598d",
+   "head": "cb57e7f9fd01c1731cee073d24c0ee59edbc69a4",
+   "findings": 1,
+   "lines": 4,
+   "folders": [
+    "AnticyclotomicLocalUnits"
+   ],
+   "corrections": true,
+   "onto": "1069388bd60aaa80fadfa471e7433cd51adf3e14"
+  }
+ }
+}
