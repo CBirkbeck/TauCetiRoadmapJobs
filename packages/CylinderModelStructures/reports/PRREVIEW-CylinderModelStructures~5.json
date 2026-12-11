@@ -1,0 +1,28 @@
+{
+ "review": {
+  "status": "accepted",
+  "reviewer": "independent-review-PRREVIEW-CylinderModelStructures~5",
+  "head": "73d024a3d05a6fb6f363c4b8a448ba038ecfbb7b",
+  "pr": 5440,
+  "folder": "ModelCategoryTheory/CylinderModelStructures",
+  "date": "2026-12-11",
+  "findings": 0,
+  "blocking": 0,
+  "corrections": 2,
+  "format_notes": 1,
+  "notes": "Full review of an unchanged head. Sample: all nine sections 1.1-3.3 read against Nguyen (arXiv v1, 44 locators), Cisinski (author's PDF, 30 locators) and Olschok Thm 3.16; every Check recomputed. Supplier citations (13) resolved on main and in this pull request. Automatic checks all passed; dependency check 0 problems, no UPWARD or CYCLE line. Suggested.lean elaborates with sorry the only warning; one-tactic probes (rfl, simp, infer_instance, aesop) close neither theorem; the existence theorem applies on SSet.{0}. Previous C01, C02, N01 not repaired and raised again; none blocks.",
+  "text": "556204af376a514b",
+  "supplier_gaps": "add",
+  "carried": {
+   "from": "73d024a3d05a6fb6f363c4b8a448ba038ecfbb7b",
+   "head": "8bcd27b921cdc32ad0eaab0a3f14faee49955891",
+   "findings": 2,
+   "lines": 16,
+   "folders": [
+    "ModelCategoryTheory/CylinderModelStructures"
+   ],
+   "corrections": true,
+   "onto": "efc5d69564bd0e259b6c22d046c3475da65cb77e"
+  }
+ }
+}
