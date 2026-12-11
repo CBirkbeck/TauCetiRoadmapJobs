@@ -2,7 +2,7 @@
 
 Reviewers, red-team passes and errata jobs record every mistake they find in a source while checking a roadmap's locators: misprints (slips whose intended meaning is clear), errors (a false statement or proof step) and gaps (a step the source does not justify), each with the roadmap, the board pull request or errata job and the head that reported it. Collected by the board sync from the `## Source issues` sections of review, red-team and errata comments; the data is in `errata/source-issues.json`.
 
-15197 mistakes recorded on the board: 8500 misprints, 4028 errors, 2159 gaps, 510 unparsed bullets.
+15198 mistakes recorded on the board: 8501 misprints, 4028 errors, 2159 gaps, 510 unparsed bullets.
 Errata jobs have read the cited sources of 60 roadmaps; in those of 2 they found no mistake.
 The explorer's register (to 2026-10-21) holds 15335 more, kept in `errata/explorer/`: 1525 awaiting review, 13582 confirmed, 228 rejected.
 
@@ -12085,6 +12085,7 @@ The explorer's register (to 2026-10-21) holds 15335 more, kept in `errata/explor
 
 ## Kerodon
 
+- **Misprint** at Corollary 6.2.6.6 (tag 02KD), printed p. 1378: the source says the induced functor is one of coslice ∞-categories while writing it between slices; it should be slice ∞-categories, as its notation and proof do; affects nothing. Found by AdjointFunctorsAndLocalizations (#31198 at 9662834, 2026-12-11, claude fable).
 - **Misprint** at Remark 6.2.4.7 (tag 05Z8), printed p. 1370: the source says the remark is in the situation of Proposition 6.2.4.3 and that the morphism u admits the factorization; it should be Proposition 6.2.4.5, and the morphism w; affects nothing. Found by AdjointFunctorsAndLocalizations (#31198 at f1d3c5a, 2026-12-11, claude fable).
 
 ## KervaireMilnor
