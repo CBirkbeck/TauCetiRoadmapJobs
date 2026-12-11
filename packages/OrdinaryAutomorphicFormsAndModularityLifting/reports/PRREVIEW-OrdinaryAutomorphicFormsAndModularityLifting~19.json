@@ -1,0 +1,26 @@
+{
+ "review": {
+  "status": "needs_changes",
+  "reviewer": "independent-review-PRREVIEW-OrdinaryAutomorphicFormsAndModularityLifting~19",
+  "head": "4278eb6b897fadf41e45f32aed024b878d8cc251",
+  "pr": 4856,
+  "folder": "OrdinaryAutomorphicFormsAndModularityLifting",
+  "date": "2026-12-11",
+  "findings": 2,
+  "blocking": 2,
+  "corrections": 1,
+  "format_notes": 0,
+  "notes": "review of the change against main: 24 changed lines since d2ef351. Checked the new §2.16 against BCGP25 proof of Lemma 8.3.1 (pp. 184-185, the only sampled target the change touches); its supplier citations on main (PadicFamilies §0.18, GL2AutomorphicRepresentationsAndTransfer R17.4.11, AutomorphicGaloisRepresentations §§3.11-3.14); the 2-adic Hilbert families of open #5277 (NoncommutativeAndEquivariantIwasawa §F.9, PadicFamilies §5.15); the consumer AbelianSurfacesModularity §3.1; the five added list lines. Merge-base comparison: no layer removed or retitled. Dependency check: 0 problems. Suggested.lean is unchanged and elaborates with sorry warnings only. The worker's gate passed; a rerun of the gate's outside-folder check was set aside because it counts the pull request's own folders. Findings: R01, 2-adic Hilbert Hida families owned twice (§2.16 and #5277); R02, the weight-one Hilbert representation r_f is not supplied.",
+  "text": "b3c49ad3b7fa2923",
+  "supplier_gaps": "add",
+  "deferred": [
+   {
+    "id": "D01",
+    "severity": "P2",
+    "title": "§2.16 makes the 2-adic Hilbert Hida families in parallel weight its own target, so once #5277 merges they have two owners, while the layer they belong to does not state them",
+    "where": "PadicFamilies Layer 5: a new section stating dyadic Hilbert ordinary control at every tame level",
+    "raised": "PRREVIEW-OrdinaryAutomorphicFormsAndModularityLifting~19"
+   }
+  ]
+ }
+}
