@@ -1,0 +1,28 @@
+{
+ "review": {
+  "status": "accepted",
+  "reviewer": "independent-review-PRREVIEW-RefinedTraceMethods~9",
+  "head": "2c3a763040cf74b7e2c14044fa9c26b2703a7170",
+  "pr": 5304,
+  "folder": "RefinedTraceMethods",
+  "date": "2026-12-11",
+  "findings": 0,
+  "blocking": 0,
+  "corrections": 2,
+  "format_notes": 0,
+  "notes": "review of the change against main: 2 changed lines since 88b1f7a. Checked: the one changed sentence (SolidAnalyticRings supplier contract) against SolidAnalyticRings §§4.1, 4.2, 6.4 and EnhancedDerivedSheaves §E5:presentability.6 at this head, with computed instances for the interchange (spaces and spectra, with controls) and for the p-complete comparison; Wagner 2.2 and 2.10-2.11 read at their locators; none of the 15 seeded targets lies in changed or affected text. Previous review had no finding. Automatic checks passed; depcheck 0 problems; Suggested.lean (unchanged, no declarations) elaborates with no output. Two small corrections: the changed sentence no longer records that §6.4 also rests on the supplier's independent-bounds law of §4.2; untouched text attributes four AInf.Trace names to AInfCohomology, which declares none.",
+  "text": "d463ab53a7c15c7a",
+  "supplier_gaps": "add",
+  "carried": {
+   "from": "2c3a763040cf74b7e2c14044fa9c26b2703a7170",
+   "head": "7f94a709ab86463e1b65a47f89e6da0e11691bf8",
+   "findings": 1,
+   "lines": 2,
+   "folders": [
+    "RefinedTraceMethods"
+   ],
+   "corrections": true,
+   "onto": "4e1d35e12e75a7ed448648fc1348d791b16fcd2a"
+  }
+ }
+}
