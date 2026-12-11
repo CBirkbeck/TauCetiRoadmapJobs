@@ -1,0 +1,17 @@
+{
+ "review": {
+  "status": "needs_changes",
+  "reviewer": "independent-review-PRREVIEW-AsymptoticExpansions~19",
+  "head": "a918dfc89b706c7b7c0b08eee021ff51848213b8",
+  "pr": 3027,
+  "folder": "AsymptoticExpansions",
+  "date": "2026-12-11",
+  "findings": 1,
+  "blocking": 1,
+  "corrections": 0,
+  "format_notes": 0,
+  "notes": "incremental re-review of 139 changed lines since e7914b5. Checked: the three small corrections of the previous review (all repaired); the changed passages of 4.1a, 13.6a, the Layer 4 dependencies, the scope boundary sentence and the supplier contracts; the seeded sample where it falls in them (4.1a: DLMF 1.14.18-1.14.19 and 1.14.23 read; Widder not readable); Flajolet-Sedgewick Theorem IV.10 p. 258 read; 17 library declarations opened at the new pins; a scratch probe showing that the pinned Tau Ceti (Analysis/LaplaceTransform/Basic.lean) proves 4.1a in full (R01, P2); automatic checks all passed; dependency check 0 problems; Suggested.lean elaborates with 39 sorry warnings only; pull request text agrees with the head.",
+  "text": "c5ef891d6d2ef508",
+  "supplier_gaps": "add"
+ }
+}
