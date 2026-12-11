@@ -1,0 +1,17 @@
+{
+ "review": {
+  "status": "accepted",
+  "reviewer": "independent-review-PRREVIEW-ClassicalCalculusOfVariations~3",
+  "head": "288a746ad08a3b7c006b45059815616f3bbc0966",
+  "pr": 3557,
+  "folder": "ClassicalCalculusOfVariations",
+  "date": "2026-12-11",
+  "findings": 0,
+  "blocking": 0,
+  "corrections": 1,
+  "format_notes": 4,
+  "notes": "Full review of the head restated on Tau Ceti's lagrangianAction and IsPiecewiseC1On. Sample: all 12 targets (1.1-1.4, 2.1-2.5, 3.1-3.3) checked against Liberzon's preliminary copy at their locators (30 locators, printed pages agree); Loewen's notes not readable. Adversarial pass with recomputed values for every statement and Check (numerical first and second variations, degenerate intervals, conjugate-point threshold, excess and corner examples) and for the equivalence of IsPiecewiseC1On with IsC1OnPartition. 24 Mathlib and 8 Tau Ceti declarations opened at the pins. Suggested.lean elaborates with sorry as the only warning (12); one-tactic probe closes none; two downstream statements elaborated in scratch. Dependency check: 0 problems. Automatic checks all passed; none set aside. Previous review had no findings; its small correction and two format notes were not taken up and are carried over.",
+  "text": "b81afb0c6fd84013",
+  "supplier_gaps": "add"
+ }
+}
