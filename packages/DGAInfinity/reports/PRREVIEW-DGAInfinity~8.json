@@ -1,0 +1,31 @@
+{
+ "review": {
+  "status": "accepted",
+  "reviewer": "independent-review-PRREVIEW-DGAInfinity~8",
+  "head": "adeab3b5c76b7fc8a3cab3f6013809f2ebbf9928",
+  "pr": 5319,
+  "folder": "DGAInfinity",
+  "date": "2026-12-11",
+  "findings": 0,
+  "blocking": 0,
+  "corrections": 1,
+  "format_notes": 1,
+  "notes": "incremental re-review of 8 changed lines since 9998ec0. Checked: the two changed sentences of README §8.5 (the DG-category case run through the route in the matrix algebra indexed by the disjoint union; the sign translation naming the corner of dα − α²), both recomputed (n = 2 sign instance; the k⟨x⟩/(x³), n = 3 category instance); the previous review's C01 and C02 are repaired, its C03 (a Tau Ceti name not at the pin, untouched text) and N01 (a suggested Check) are carried and do not block. The consumer citation ProfiniteCohomologyPartII §0.4 resolved at this head. The pull request's title and description read against the head: no sentence about this folder contradicted, no change unstated. Automatic checks all pass; dependency check 0 problems; lake env lean on Suggested.lean gives only the three sorry warnings. The seeded sample lies in untouched text and was not re-read; the clean merge with the two other open revisions of this roadmap was not recomputed.",
+  "text": "232eea950585bbc4",
+  "supplier_gaps": "add",
+  "carried": {
+   "from": "adeab3b5c76b7fc8a3cab3f6013809f2ebbf9928",
+   "head": "e999e36a50d972847d8b7eb4f1c2ac5d7baad656",
+   "findings": 1,
+   "lines": 6,
+   "folders": [
+    "DGAInfinity"
+   ],
+   "corrections": true
+  },
+  "rewrote": {
+   "from": "38481208c74a7fbb",
+   "to": "232eea950585bbc4"
+  }
+ }
+}
