@@ -1,0 +1,17 @@
+{
+ "review": {
+  "status": "accepted",
+  "reviewer": "independent-review-PRREVIEW-AutomorphicFormsOnReductiveGroups~33",
+  "head": "a918dfc89b706c7b7c0b08eee021ff51848213b8",
+  "pr": 3027,
+  "folder": "AutomorphicFormsOnReductiveGroups",
+  "date": "2026-12-11",
+  "findings": 0,
+  "blocking": 0,
+  "corrections": 2,
+  "format_notes": 1,
+  "notes": "incremental re-review of 64 changed lines since 18a262e. Checked: the 5 changed README lines (Submodule.IsFullLattice in 5.6, its Needs line, Layer 5 Dependencies and the Mathlib contract; the module path of the isotypic projectors) against the pinned Mathlib and Tau Ceti, 9 declarations opened; PROGRESS.md and STATUS.md are main's generated files; the folder's own change against main is unchanged. No seeded-sample target lies in a changed passage. Elaboration of Suggested.lean: only the sorry warning. Automatic checks all passed; depcheck 0 problems. Previous format note carried (N01). Two small corrections: two declaration names in 5.6 absent at the pin; the two supplier gaps inherited from main.",
+  "text": "c5ef891d6d2ef508",
+  "supplier_gaps": "add"
+ }
+}
