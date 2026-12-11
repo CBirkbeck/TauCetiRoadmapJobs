@@ -1,0 +1,17 @@
+{
+ "review": {
+  "status": "accepted",
+  "reviewer": "independent-review-PRREVIEW-CapacityAndFinePotentialTheory~3",
+  "head": "90c5486ee2540d26402a96f1169aa1357ed22eb5",
+  "pr": 5420,
+  "folder": "CapacityAndFinePotentialTheory",
+  "date": "2026-12-11",
+  "findings": 0,
+  "blocking": 0,
+  "corrections": 2,
+  "format_notes": 2,
+  "notes": "review of the change against main: 8 changed lines since d2ef351. Checked: the two bullets added to Scope and ownership, clause by clause, against RieszPotentialTheory and CoulombAndRieszGases at this head and against sections 1.1, 3.1-3.3, 5.1 and 8.2 here (normalization constants recomputed; hypotheses of the minimum and domination principles cover both consumers' uses); the README as a record (12 layers, nothing removed or retitled); the dependency check (0 problems, no UPWARD or CYCLE); elaboration of the unchanged Suggested.lean (40 sorry warnings only); the description against the head. No sampled source section lies in or is affected by the change, so no locator was read. One automatic check failed, on form (pull-request numbers in untouched text). The previous review's three remarks are unrepaired, in untouched text, and are carried as remarks for a separate pull request.",
+  "text": "bb723ee5687c043b",
+  "supplier_gaps": "add"
+ }
+}
