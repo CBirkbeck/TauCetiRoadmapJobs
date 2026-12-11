@@ -1,0 +1,17 @@
+{
+ "review": {
+  "status": "needs_changes",
+  "reviewer": "independent-review-PRREVIEW-CoulombAndRieszGases~1",
+  "head": "90c5486ee2540d26402a96f1169aa1357ed22eb5",
+  "pr": 5420,
+  "folder": "CoulombAndRieszGases",
+  "date": "2026-12-11",
+  "findings": 3,
+  "blocking": 3,
+  "corrections": 9,
+  "format_notes": 1,
+  "notes": "Full review. Sample: all eleven sections 1.1-1.7 and 2.1-2.4; 72 locators read in Serfaty (arXiv:2407.21194v1), Dragnev-Orive-Saff-Wielonsky, Armstrong-Serfaty and the arXiv version of the Zurich lectures; Borodachov-Hardin-Saff, Landkof and the other printed sources not readable. Every Check and constant recomputed (adversarial table). Suggested.lean elaborates with sorry as the only warning; binders of all 80 declarations checked with #check; one-tactic probe on the 58 theorems found no padding; two scratch probes confirm R01 (a compactly supported ContDiff-top function is zero) and R02 (gammaMeasure 0 1 = 0). Dependency check: 0 problems. 26 supplier citations resolved, all found. Automatic checks: the undeclared backticked names are a format note; nothing set aside. Ownership checked against main and the open roadmap pull requests: one double owner (R03).",
+  "text": "bb723ee5687c043b",
+  "supplier_gaps": "add"
+ }
+}
