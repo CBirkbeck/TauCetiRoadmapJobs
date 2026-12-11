@@ -1,0 +1,17 @@
+{
+ "review": {
+  "status": "needs_changes",
+  "reviewer": "independent-review-PRREVIEW-Straightening~9",
+  "head": "e854e6bc7778f27d9a4a7a3a087c444cdd6db12a",
+  "pr": 5273,
+  "folder": "InfinityCategoryTheory/Straightening",
+  "date": "2026-12-11",
+  "findings": 1,
+  "blocking": 1,
+  "corrections": 5,
+  "format_notes": 1,
+  "notes": "incremental re-review of 0 changed lines since f0bcaf7. The folder is unchanged, so the previous finding R01 (size hypotheses of 4.2.5 and 5.6.1 against Part CartesianFibrations 4.1.10 and 4.3.12, re-read at this head) and the remarks C01-C05, N01 are carried over. Checked: the changes to the sibling Parts CartesianFibrations and InfinityCategoryFoundations paragraph by paragraph (no cited heading or label moved; statements of the cited sections 6.3.1, 12.4.5, 14.0.3, 14.3.4 unchanged); the seeded sample falls in no changed passage; dependency check 0 problems; Suggested.lean elaborates with 10 sorry warnings only; the one automatic check reported (TeX syntax) set aside, all 583 occurrences being inside code spans; description read against the head (C05).",
+  "text": "2f97399a8b182872",
+  "supplier_gaps": "add"
+ }
+}
