@@ -1,0 +1,25 @@
+{
+ "review": {
+  "status": "accepted",
+  "reviewer": "independent-review-PRREVIEW-LieGroups~25",
+  "head": "56ea2166e4f7155b571c9c21936317df5072b810",
+  "pr": 5317,
+  "folder": "RepresentationTheory/LieGroups",
+  "date": "2026-12-11",
+  "findings": 0,
+  "blocking": 0,
+  "corrections": 2,
+  "format_notes": 2,
+  "notes": "review of the change against main: 157 changed lines since 32c9f79. Checked the two new units §5.5 and §6.10 (statements, routes and Checks recomputed on r = 0, 1, 2, SU(2), SO(5)); all 31 cited library declarations elaborated at the pins; consumer citations resolved (YangMills §7.7 at this head, SymplecticReidemeisterTorsionModSquares §8.1 on main); seeded sample checked where it falls in the change (§5.1, Kirillov Thm. 2.5); record kept (11 layers, none removed); automatic checks all passed; depcheck 0 problems; Suggested.lean elaborates with 26 sorry warnings only. Folder unchanged since the previous review. C01: §5.5 id also added by eight open pull requests; C02: untouched text, simplyConnectedSpace_SU2 is at the pin; two format notes.",
+  "text": "23e88a4ec11a4e82",
+  "supplier_gaps": "add",
+  "carried": {
+   "from": "56ea2166e4f7155b571c9c21936317df5072b810",
+   "head": "56ea2166e4f7155b571c9c21936317df5072b810",
+   "findings": 1,
+   "lines": 0,
+   "folders": [],
+   "corrections": true
+  }
+ }
+}
