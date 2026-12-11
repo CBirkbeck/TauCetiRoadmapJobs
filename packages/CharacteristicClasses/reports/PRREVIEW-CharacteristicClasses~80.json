@@ -1,0 +1,28 @@
+{
+ "review": {
+  "status": "accepted",
+  "reviewer": "independent-review-PRREVIEW-CharacteristicClasses~80",
+  "head": "26cc846a83a4b7b0ee8072d86a599ebccdf59c97",
+  "pr": 5314,
+  "folder": "CharacteristicClasses",
+  "date": "2026-12-11",
+  "findings": 0,
+  "blocking": 0,
+  "corrections": 1,
+  "format_notes": 1,
+  "notes": "incremental re-review of 5 changed lines since d35dedd. Checked: the new scope sentence of §5a.8 against C5a's opening convention, §5a.2 and the section's Checks (recomputed over F2, F3 and Q); the earlier small correction on the coefficient field is repaired, the other earlier small correction (undeclared Thom-class name in C2.1) and the format note (supplier-table row) are in untouched text and carried, non-blocking; the pull request's title and description against the folder's change (121 insertions, 0 deletions, two units, no Lean change): they agree. Automatic checks passed; dependency check 0 problems; Suggested.lean elaborates with sorry as its only warning. No seeded sample target falls in the changed passage.",
+  "text": "6e954548902f7eb0",
+  "supplier_gaps": "add",
+  "carried": {
+   "from": "26cc846a83a4b7b0ee8072d86a599ebccdf59c97",
+   "head": "a493cbc1dc9ee7ebb1e3ba9765a75ac2429135b1",
+   "findings": 1,
+   "lines": 14,
+   "folders": [
+    "CharacteristicClasses"
+   ],
+   "corrections": true,
+   "onto": "5b9221279437bbe9f143b22c2046ad45a15eca10"
+  }
+ }
+}
