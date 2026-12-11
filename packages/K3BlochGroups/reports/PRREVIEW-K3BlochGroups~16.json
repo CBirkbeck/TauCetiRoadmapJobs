@@ -1,0 +1,25 @@
+{
+ "review": {
+  "status": "accepted",
+  "reviewer": "independent-review-PRREVIEW-K3BlochGroups~16",
+  "head": "ae7e23982a799698a9adebf24117e639b121c1f6",
+  "pr": 5313,
+  "folder": "K3BlochGroups",
+  "date": "2026-12-11",
+  "findings": 0,
+  "blocking": 0,
+  "corrections": 1,
+  "format_notes": 0,
+  "notes": "review of the change against main: 23 changed lines since 8671a3a. Checked: the new section 5.9 (statement, both branches of the route, three Checks recomputed on S3, C7:C3, SL2(F3), Q8, C4, D18), its Downstream consumers line against CohomologyOfGroups 8.4 at this head, its From Mathlib line against Sylow.conj_eq_normalizer_conj_of_mem at the pin 9a422c5; the five citations of 5.2 and 4.15; duplication on main, at the open heads and in the pinned libraries; the record (6 layers kept); elaboration of Suggested.lean (nine sorry warnings only); depcheck 0 problems; automatic checks all passed. None of the 15 sampled targets lies in changed or affected text. One small correction: the description's counts and its statement that DerivedModuleAlgebra is unchanged disagree with this head (7 units, 5 suppliers, 5 gaps closed, 8 READMEs).",
+  "text": "4c9ac140c09c510e",
+  "supplier_gaps": "add",
+  "carried": {
+   "from": "ae7e23982a799698a9adebf24117e639b121c1f6",
+   "head": "ae7e23982a799698a9adebf24117e639b121c1f6",
+   "findings": 1,
+   "lines": 0,
+   "folders": [],
+   "corrections": true
+  }
+ }
+}
