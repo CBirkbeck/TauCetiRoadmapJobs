@@ -1,0 +1,17 @@
+{
+ "review": {
+  "status": "accepted",
+  "reviewer": "independent-review-PRREVIEW-MarkovDiffusionOperators~14",
+  "head": "90c5486ee2540d26402a96f1169aa1357ed22eb5",
+  "pr": 5420,
+  "folder": "MarkovDiffusionOperators",
+  "date": "2026-12-11",
+  "findings": 0,
+  "blocking": 0,
+  "corrections": 1,
+  "format_notes": 4,
+  "notes": "review of the change against main: 29 changed lines since d2ef351. Checked: the new section 9.2 recomputed step by step (density equivalence, Ornstein-Uhlenbeck regularization, weak limit, reduction to compactly supported test functions, four Checks) against the Tau Ceti definitions at the pin; the split of Layer 9 keeps every item; 4 cross-roadmap citations resolved; Suggested.lean unchanged and elaborates (11 sorry warnings only); the three section 9.2 statements elaborate in a scratch probe; dependency check 0 problems; the one automatic check that flagged (an undeclared name) is part of C01. Seeded sample: only 9.1 and 9.2 lie in changed text; no BGL locator in the change; Caffarelli 2000 unread (paywalled).",
+  "text": "bb723ee5687c043b",
+  "supplier_gaps": "add"
+ }
+}
