@@ -1,0 +1,17 @@
+{
+ "review": {
+  "status": "accepted",
+  "reviewer": "independent-review-PRREVIEW-TensorGroupActionsAndEquivariantization~19",
+  "head": "c98b15f9ecdb899500c5366aad5cbb6f2044259d",
+  "pr": 5360,
+  "folder": "TensorGroupActionsAndEquivariantization",
+  "date": "2026-12-11",
+  "findings": 0,
+  "blocking": 0,
+  "corrections": 0,
+  "format_notes": 2,
+  "notes": "incremental re-review of 111 changed lines since f2c3a28. Checked: the previous report's two small corrections (both repaired) and two format notes; the new full-transparent-centre corollary of 3.2 against [DGNO] Proposition 4.56(i), (iii), (iv), its proof and Corollary 4.31(i), with five computed instances; the reworded Layer 4 passages (Schur hypotheses, regular algebra over k) by computation; seven supplier citations resolved on main; title and description against the head; automatic checks all passed; dependency check 0 problems; Suggested.lean elaborates with no warning; seeded sample checked where it falls in the change (3.2).",
+  "text": "da143c17506e6eb5",
+  "supplier_gaps": "add"
+ }
+}
