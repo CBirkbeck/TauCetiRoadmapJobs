@@ -1,0 +1,29 @@
+{
+ "review": {
+  "status": "accepted",
+  "reviewer": "independent-review-PRREVIEW-AutomorphicCongruences~25",
+  "head": "70e695e1fef1539c326b6ddebbdee16c6b6839f8",
+  "pr": 5289,
+  "folder": "AutomorphicCongruences",
+  "date": "2026-12-11",
+  "findings": 0,
+  "blocking": 0,
+  "corrections": 2,
+  "format_notes": 0,
+  "notes": "incremental re-review of 10 changed lines since e8a2a56. Checked: the repairs of the previous review's small corrections (the fixed-determinant statement of PadicLocalLanglandsForGL2Qp §6.12 and the splitting of §5.8(iii), the naming of M(Θ)), reading both supplier sections at this head; the supplier citations of the changed sections §§3.5 and 3.8 and of the import paragraph (12 sections resolved); the seeded sample where it falls in the change (§3.8, no locator changed); the removed anchor line before §2.15 (no roadmap links to it); the title and description against the head (file counts and the §6.12 row agree; the anchor removal is unstated; text after the cut not read). Automatic checks all passed; depcheck 28 roadmaps, 155 edges, 0 problems; lake env lean on Suggested.lean exits 0 with no message (it declares nothing). Small corrections: twenty supplier gaps inherited from main; the anchor line removed without mention.",
+  "text": "f4a474d96593b8bb",
+  "supplier_gaps": "add",
+  "carried": {
+   "from": "70e695e1fef1539c326b6ddebbdee16c6b6839f8",
+   "head": "70e695e1fef1539c326b6ddebbdee16c6b6839f8",
+   "findings": 2,
+   "lines": 0,
+   "folders": [],
+   "corrections": true
+  },
+  "rewrote": {
+   "from": "ea522eb4e23e89a9",
+   "to": "3e3033a51d97728b"
+  }
+ }
+}

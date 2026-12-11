@@ -64,7 +64,7 @@
     "5.3",
     "6.5"
    ],
-   "needs": "for a cuspidal representation π of GL₂ over a totally real field F (F = ℚ included) of parallel or general weight, a CM quadratic extension K/F in which every place above an odd prime p splits, and a Hecke character λ of K of the infinity type making the central value critical, Hsieh's anticyclotomic p-adic L-function with its interpolation formula under the local root-number hypothesis at the primes dividing the nonsplit level and squarefree nonsplit level (Hsieh2014 Theorem A, pp. 711–712; in weight two over ℚ it is the function of GrossZagierAndArithmeticHeights §9.15), the vanishing of its μ-invariant when moreover p is unramified in F, the residual representation is absolutely irreducible on G_K and p ∤ ∏ #λ(O_(K_v)^×) over the nonsplit places of the conductor of λ (Hsieh2014 Theorem B, p. 713), the nonvanishing modulo p of the twisted central values for almost all anticyclotomic characters of ℓ-power conductor (Hsieh2014 Theorem C, p. 713; Hung2017 for the toric periods of parallel-weight Hilbert newforms used by Wan-2015 Theorem 86), and Vatsal's formula for the μ-invariant of the weight-two anticyclotomic theta element attached to a definite quaternion algebra (Vatsal2003 Theorem 1.1), each with the imprimitive Euler factors at nonsplit primes retained.",
+   "needs": "for a cuspidal representation π of GL₂ over a totally real field F (F = ℚ included) of parallel or general weight, a CM quadratic extension K/F in which every place above an odd prime p splits, and a Hecke character λ of K of the infinity type making the central value critical, Hsieh's anticyclotomic p-adic L-function with its interpolation formula under the local root-number hypothesis at the primes dividing the nonsplit level and squarefree nonsplit level (Hsieh2014 Theorem A, pp. 711–712; in weight two over ℚ it is the function of GrossZagierAndArithmeticHeights §9.15), and the vanishing of its μ-invariant when moreover p is unramified in F, the residual representation is absolutely irreducible on G_K and p ∤ ∏ #λ(O_(K_v)^×) over the nonsplit places of the conductor of λ (Hsieh2014 Theorem B, p. 713), with the imprimitive Euler factors at nonsplit primes retained. It is the construction and the μ-invariant only; the mod-p nonvanishing of anticyclotomic twists is gap:anticyclotomic-nonvanishing-mod-p and Vatsal's quaternionic function is gap:vatsal-theta-mu.",
    "supplier": "PadicFamilies",
    "section": "Layer 4, p-adic L-functions in families (after §4.7)"
   },
@@ -97,7 +97,7 @@
     "0.9",
     "6.5"
    ],
-   "needs": "for an imaginary quadratic field K in which an odd prime p splits and a finite-order character of prime-to-p conductor, Rubin's two-variable and anticyclotomic main conjecture identifying the characteristic ideal of the Iwasawa module of the corresponding branch with Katz's p-adic L-function up to a unit of the unramified coefficient extension, in the normalization of gap:katz-cm-padic-l (as used in HT94 p. 91 and CGS23 Lemma 1.4.4 and Proposition 1.4.5).",
+   "needs": "for an imaginary quadratic field K in which an odd prime p splits and a finite-order character of prime-to-p conductor, Rubin's two-variable and anticyclotomic main conjecture identifying the characteristic ideal of the Iwasawa module of the corresponding branch with Katz's p-adic L-function up to a unit of the unramified coefficient extension, in the normalization of AutomorphicPadicLFunctionsPartII §8.5 fixed by gap:katz-ht93-normalization (as used in HT94 p. 91 and CGS23 Lemma 1.4.4 and Proposition 1.4.5).",
    "supplier": "EulerSystemsCyclotomicMainConjecture",
    "section": "Layer 3, imaginary-quadratic analogue"
   },
@@ -124,19 +124,6 @@
    "needs": "for an absolutely irreducible residual elliptic representation ρ̄ of G_ℚ and a real quadratic field F satisfying the field conditions of §5.13, a minimal modular lift of ρ̄ whose restriction to G_F is minimal in the sense of all six clauses of Fujiwara's Definition 6.11, with the determinant and Teichmüller types fixed and the local types preserved under the restriction of §4.1 (Wan-2015 proof of Theorem 103).",
    "supplier": "GlobalGaloisDeformations",
    "section": "§4.1 and Layer R04.6"
-  },
-  {
-   "slug": "paskunas-p3-freeness",
-   "title": "Paškūnas's freeness criterion at p = 3",
-   "neededBy": [
-    "3.1",
-    "3.5",
-    "3.7",
-    "3.8"
-   ],
-   "needs": "the application of §5.11 at p = 3 with End(ρ̄) = 𝔽 and ρ̄ not a twist of (ε ∗; 0 1): reducedness and the freeness of the patched module M(Θ) over the potentially semistable deformation ring of fixed type at its generic points, as used in Nakamura Theorem 4.7 (Paskunas2016 Proposition 2.33, generalizing the p ≥ 5 result of §6.1).",
-   "supplier": "PadicLocalLanglandsForGL2Qp",
-   "section": "§5.11"
   },
   {
    "slug": "gl2-essential-vectors",
@@ -177,6 +164,36 @@
    "supplier": "PadicFamilies",
    "section": "Layer 4, p-adic L-functions in families (after §4.9)",
    "needs": "for a p-irregular cuspidal newform f (repeated root α of its Hecke polynomial at p) of weight k+2 ≥ 2 and tame level M prime to p, its unique p-stabilization and an imaginary quadratic field K in which p splits, the Gorenstein property of the Coleman–Mazur eigencurve at the p-stabilization and of the Bianchi eigencurve at its base change, the families of overconvergent modular-symbol eigenclasses over a sufficiently small neighbourhood V, the two-variable signed p-adic L-functions over V and the three-variable Bianchi p-adic L-function of the base change over V, each specializing at classical points to the single-form functions up to nonzero p-adic periods depending only on the point, with their interpolation formulas, and the cyclotomic Artin factorization of the restricted Bianchi function at the p-stabilization into the p-adic L-functions of f and of f ⊗ χ_K (BW Theorems A–C, §§1.1–1.2, pp. 2–4); the distinct-root constructions of §4.9 do not apply at α = β."
+  },
+  {
+   "slug": "katz-ht93-normalization",
+   "supplier": "AutomorphicPadicLFunctionsPartII",
+   "section": "Layer 8, after §8.5 Critical Hecke-value interpolation over totally imaginary fields",
+   "needs": "for K imaginary quadratic and p odd and split in K, the identification of the measure of §8.5, pushed to Γ_K and to Γ_K^−, with Katz's p-adic L-function in the Hida–Tilouine normalization: the comparison of §8.5's interpolation formula (its periods Ω_p and Ω_p^∨, class sign ε(1,α−1,β), factor Local(χ,Σ) and depletion factors) with the formula of HT93 Theorem II, p. 193, as restated in Hida2010 (1.3), p. 44 (periods Ω_∞ and Ω_p, Gamma factors, powers of π and of Im δ, the root-number factor W_p(χ), the Euler factors at the conductor and at 𝔭̄), as an equality up to a unit of the unramified coefficient ring at every critical character, and the same comparison with de Shalit's normalization L_v(K), L_v̄(K) of CGS23 Theorem 1.4.2, p. 9, with its functional equation up to a unit; so that the anticyclotomic restriction carries the period, Euler-factor and class-number normalization of HT93 Theorem 7.1 with (7.3a,b) and (8.8b) used in §0.9, in which h_K·L^Katz_ξ interpolates up to a unit the self-Petersson products of the CM theta series of the branch of ξ divided by the CM period (CGS23 (1.2), p. 10). It is a comparison of normalizations of one bounded measure, not a second construction."
+  },
+  {
+   "slug": "hecke-l-values-mod-p",
+   "supplier": "PadicFamilies",
+   "section": "Layer 4, p-adic L-functions in families (after §4.9)",
+   "needs": "for an arithmetic Hecke character χ of a CM field K over a totally real F, of infinity type kΦ + κ(1−c), k > 0 and κ ≥ 0, with conductor C, a p-ordinary CM type Φ and p > 2 unramified in F, Hsieh2012's two distinct nonvanishing branches for the period-, gamma- and auxiliary-Euler-normalized L^(ℓ)(0,χν): in Theorem A, χ|_(𝔸_F^×) = τ_(K/F)|·|_F, μ_p(χ_v) = inf_x v_p(χ_v(x)−1) = 0 at every nonsplit v|C, W(χ|·|_K^(−1/2)) = +1, the ramified part of C is squarefree, ℓ ≠ p splits in K and (pℓ,D_(K/F)C) = 1; in Theorem B, the same local μ = 0 and coprimality, but χ is not residually self-dual (χ·N_(F/ℚ) is not congruent to τ_(K/F) on ideals of F prime to pC), with no squarefree or splitting condition on ℓ. Nonvanishing holds outside finitely many anticyclotomic ℓ-power twists when [F_ℓ:ℚ_ℓ] = 1, and on a Zariski-dense set in general (Hsieh2012 Theorems A–B, pp. 2–3, Corollary 6.5, p. 22); Hida2010 Theorem I is the anticyclotomic instance with C divisible only by primes split in K, p unramified in K and outside Hida's exceptional case, stated there as the vanishing of the μ-invariant of the anticyclotomic restriction of the Katz measure. Also its weakened form, with \"all but finitely many\" replaced by \"infinitely many\" ℓ-power anticyclotomic twists, for F = ℚ and χ of infinity type (k+m, −m) with k, m > 0 under the hypotheses of Theorem B, obtained by replacing the Zariski-density input of Hsieh's proof by Hida's weaker density theorem (CLW-addendum Theorem 1.0.1 and the paragraph before it, p. 1); this is the form §§2.3, 2.4 and 2.12 use, since the stronger statements rest on a nonvanishing input whose proof has a gap (CLW-addendum §1, p. 1). And Finis2006 Theorem 1.1, the valuation formula for positive-root-number self-dual characters of an imaginary quadratic K of infinity type (−k,k−1), k ≥ 1, varying at a split odd auxiliary prime ℓ ≠ p with fixed tame conductor, which gives unit nonvanishing only when the sum of its local μ-invariants is zero. Here F = ℚ throughout, the values are normalized by the CM periods and the measure of AutomorphicPadicLFunctionsPartII §8.5 in the normalization of gap:katz-ht93-normalization, and the statements are about the values, not about any p-adic L-function of π."
+  },
+  {
+   "slug": "hida-rankin-selberg-cm",
+   "supplier": "PadicFamilies",
+   "section": "Layer 4, p-adic L-functions in families (after §4.9)",
+   "needs": "the construction, denominator and interpolation formula of the CM Hida Rankin–Selberg p-adic L-function, for an imaginary quadratic K in which the odd prime p splits and a primitive ordinary form or Hida family 𝐟 against the ordinary CM Hida family g of a Hecke character of K, the trivial character included (whose CM family is the unique cuspidal family through the p-stabilized weight-one Eisenstein series Eis_(1,η_K), BDP22 Theorem A(i), as in CGS23 Theorems 1.2.1 and 1.4.1 and Lemma 1.4.4, pp. 7–10), with coefficients in I_g ⊗̂ 𝕀[[Γ_ℚ]] for I_g ⊂ Frac(Λ_g) the cuspidal congruence module of the CM branch, so that its denominator is the congruence power series H(g) of §0.9; interpolating the Rankin–Selberg values at s = 1 divided by the self-Petersson products of the CM specializations, in both orderings of the two families, with every Euler factor away from p present and the p-Euler factors and local root numbers displayed (Hid91 Lemma 5.3(vi), p. 355, for the Petersson-norm normalization). This is a self-contained construction at every odd p, including p=3 and the Eisenstein weight-one CM boundary, with its denominator and interpolation formula. It does not consume BeilinsonFlach. The comparison with the general BeilinsonFlach function on their common domain is a target of §2.16 here. The factorization of the Greenberg function of §2.10 through it is §2.11, and the integral comparison of H(g) with h_K·L^Katz is gap:cm-congruence-katz-integral."
+  },
+  {
+   "slug": "anticyclotomic-nonvanishing-mod-p",
+   "supplier": "PadicFamilies",
+   "section": "Layer 4, p-adic L-functions in families (after §4.7)",
+   "needs": "in the setting of gap:anticyclotomic-rankin-selberg, for a prime 𝔩 of F above ℓ ≠ p with (p𝔩, n·c_χ·D_(K/F)) = 1, the residual representation absolutely irreducible on G_K and p prime to the orders of the local images λ(O_(K_v)^×) at the nonsplit places of the conductor, the nonvanishing modulo p of the period-normalized twisted central values L(1/2, π_K ⊗ χφ) for almost all finite-order characters φ of the anticyclotomic pro-ℓ extension of conductor 𝔩^∞: all but finitely many when [F_𝔩:ℚ_ℓ] = 1, a Zariski-dense set otherwise (Hsieh2014 Theorem C, p. 713); its weakened \"infinitely many\" form for F = ℚ and π of any weight t with χ of infinity type (t/2+m, −t/2−m), m ≥ 0 (CLW-addendum Theorem 1.0.2, p. 1), which is the form §§2.3, 2.4 and 2.12 use; and, for the toric periods of parallel-weight Hilbert newforms in Wan-2015 Theorem 86 and §5.4, Hung2017 Theorem B (cited by its locator), each with the imprimitive Euler factors at nonsplit primes retained and with the period of the function of gap:anticyclotomic-rankin-selberg."
+  },
+  {
+   "slug": "vatsal-theta-mu",
+   "supplier": "PadicFamilies",
+   "section": "Layer 4, p-adic L-functions in families (after §4.7)",
+   "needs": "for a weight-two newform g on Γ_0(N) ordinary at p, an imaginary quadratic K of discriminant prime to N with N = N⁺N⁻, N⁺ divisible only by primes split in K and N⁻ a squarefree product of an odd number of primes inert in K, and a tame anticyclotomic character χ_t, the anticyclotomic p-adic L-function L(g, χ_t, T) ∈ O[[T]] built from the theta element on the definite quaternion algebra of discriminant N⁻ (the Gross curve of conductor N⁺), with its interpolation formula L(g, χ_t, ζ−1) = α^(−2n)·L(g,χ,1)·C_χ/Ω_g^can at the characters χ = χ_tχ_w of conductor p^n (Vatsal2003 §1, p. 3), and Vatsal's formula for its μ-invariant, μ = ord_λ(C_Eis²·C_csp) (Vatsal2003 Theorem 1.1, p. 3), with the two constants retained as defined in his §2.4, pp. 10–11: C_csp = η_0/η_B, the ratio of the congruence number of g in the Hecke algebra of Γ_0(N) to its congruence number in the quaternionic Hecke algebra, and C_Eis = λ̃^ν with ν the largest integer modulo which the quaternionic eigenfunction of g is constant; together with the criteria that C_Eis is a unit when ρ̄_g is irreducible (Vatsal2003 Lemma 2.8, p. 11: ν ≥ 1 forces a_q ≡ q+1 mod λ for every q ∤ N) and that C_csp is a unit when g has no congruence modulo λ with a form whose level omits a prime of N⁻, which holds when ρ̄_g is ramified at every prime dividing N⁻ (Vatsal2003 §1, pp. 4–5, and §4.3). These are the conditions under which SU 12.3.5 uses μ = 0 without stating them and under which §1.5(iii) applies it. The period comparison Ω = Ω_g^can·C_csp (Vatsal2003 Lemma 2.5, p. 11) and the Euler factors at nonsplit primes are retained."
   }
  ]
 }
