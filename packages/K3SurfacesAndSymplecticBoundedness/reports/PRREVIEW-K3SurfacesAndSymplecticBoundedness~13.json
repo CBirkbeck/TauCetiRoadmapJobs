@@ -1,0 +1,40 @@
+{
+ "review": {
+  "status": "accepted",
+  "reviewer": "independent-review-PRREVIEW-K3SurfacesAndSymplecticBoundedness~13",
+  "head": "17848414d4f8bf35af41a8302de764e5954d8886",
+  "pr": 5319,
+  "folder": "K3SurfacesAndSymplecticBoundedness",
+  "date": "2026-12-11",
+  "findings": 0,
+  "blocking": 0,
+  "corrections": 4,
+  "format_notes": 1,
+  "notes": "incremental re-review of 0 changed lines since fd8a500; checked: the folder's change against the base (three citations of SporadicOrders §1.3 and the SporadicOrders contract, recomputed: orders 10200960 and 244823040, twelve fixed-letter values against the Mathieu character, three Tau Ceti declarations at the pin); the pull request's title and description against this head (one omission: #4396 and #4629 rewrite the same Layer 6 Dependencies paragraph and are not named); no change outside the pull request's own folders; all automatic checks passed; dependency check 0 problems; Suggested.lean elaborates with 13 sorry warnings only. No target of the seeded sample lies in changed text.",
+  "text": "0ae7948f011c0ffc",
+  "supplier_gaps": "add",
+  "carried": {
+   "from": "17848414d4f8bf35af41a8302de764e5954d8886",
+   "head": "9d18ed50e2c965dad9b82115330ebf23a5f0d153",
+   "findings": 4,
+   "lines": 89,
+   "folders": [
+    "K3SurfacesAndSymplecticBoundedness"
+   ],
+   "corrections": true
+  },
+  "rewrote": {
+   "from": "a9aa876e83022d80",
+   "to": "0ae7948f011c0ffc"
+  },
+  "deferred": [
+   {
+    "id": "D01",
+    "severity": "",
+    "title": "C04: each of these roadmaps must state the content of its contracts as a new section at the end of the layer whose subject it is: SchemeAndStackFoundations (ten), CrystallineCohomology (five), CFSGSta",
+    "where": "new sections in SchemeAndStackFoundations, CrystallineCohomology, CFSGStatement, EtaleCohomologyFoundations and AlgebraicVectorBundles",
+    "raised": "PRREVIEW-K3SurfacesAndSymplecticBoundedness~13"
+   }
+  ]
+ }
+}
