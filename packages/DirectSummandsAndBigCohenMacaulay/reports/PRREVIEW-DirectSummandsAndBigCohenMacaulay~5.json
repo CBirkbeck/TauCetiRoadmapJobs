@@ -1,0 +1,28 @@
+{
+ "review": {
+  "status": "accepted",
+  "reviewer": "independent-review-PRREVIEW-DirectSummandsAndBigCohenMacaulay~5",
+  "head": "9998ec0af660a0e2bf1877030e74f5ffef129519",
+  "pr": 5319,
+  "folder": "DirectSummandsAndBigCohenMacaulay",
+  "date": "2026-12-11",
+  "findings": 0,
+  "blocking": 0,
+  "corrections": 3,
+  "format_notes": 1,
+  "notes": "review of the change against main: 12 changed lines since 32c9f79. Checked: the five changed passages (section 4.7 route and Needs, Layer 4 Dependencies, Scope, supplier contract) against the supplier addition DeformationAndDerivedPatchingAlgebraPartII K0.8 at this head; K0.8's criterion proved in a scratch Lean probe at the pins; 10 library declarations opened; 6 cross-roadmap citations resolved; the two ANDRE18B locators of section 4.7 (the seeded target inside the change) read at the text; Suggested.lean elaborates with sorry warnings only; dependency check 0 problems; automatic checks all passed; trial merge with main clean. No finding; 3 small corrections (section 0.4 should cite K0.8; two in untouched text) and 1 format note.",
+  "text": "6ee9e3fcd0e2f59e",
+  "supplier_gaps": "add",
+  "carried": {
+   "from": "9998ec0af660a0e2bf1877030e74f5ffef129519",
+   "head": "0004056576c5bc79d4b147cc243556d027711277",
+   "findings": 1,
+   "lines": 4,
+   "folders": [
+    "DirectSummandsAndBigCohenMacaulay"
+   ],
+   "corrections": true,
+   "onto": "0659ec47757c75af901bfe5bd83f6226364ba78e"
+  }
+ }
+}
