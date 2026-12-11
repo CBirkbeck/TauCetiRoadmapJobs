@@ -1,0 +1,17 @@
+{
+ "review": {
+  "status": "accepted",
+  "reviewer": "independent-review-PRREVIEW-CrystallineCohomology~21",
+  "head": "a1a286716c4f468bbb8c435917a870bcc79202d0",
+  "pr": 4856,
+  "folder": "CrystallineCohomology",
+  "date": "2026-12-11",
+  "findings": 0,
+  "blocking": 0,
+  "corrections": 0,
+  "format_notes": 0,
+  "notes": "incremental re-review of 16 changed lines since ccdc014: the two repairs in the proof sketch of CR.7.4 (perfectness of the de Rham complex over R by a limit over p^e and (t)^m with Stacks 09AW; the sigma^N-twisted point s∘φ^N) recomputed and found correct, previous C01 and C02 repaired; Stacks 09AW and KMPS Proposition 1.3.7 read at their locators (the one seeded sample target in the changed passages); cited units of Layer CR.3 opened; title and description checked against the folder's change (counts 94, 82 units in 23 suppliers, 48 READMEs and 6 Lean files agree); dependency check 0 problems; automatic checks passed; Suggested.lean elaborates with the two sorry warnings only.",
+  "text": "8acc116d4ea75c66",
+  "supplier_gaps": "add"
+ }
+}
