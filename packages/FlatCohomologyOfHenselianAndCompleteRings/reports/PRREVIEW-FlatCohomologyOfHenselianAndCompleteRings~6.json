@@ -1,0 +1,28 @@
+{
+ "review": {
+  "status": "accepted",
+  "reviewer": "independent-review-PRREVIEW-FlatCohomologyOfHenselianAndCompleteRings~6",
+  "head": "5797591bd2ccdb377028091f4a005feeafdfe5a7",
+  "pr": 5331,
+  "folder": "FlatCohomologyOfHenselianAndCompleteRings",
+  "date": "2026-12-11",
+  "findings": 0,
+  "blocking": 0,
+  "corrections": 2,
+  "format_notes": 0,
+  "notes": "review of the change against main: 121 changed lines since 1345a6e. Checked: all 15 sampled targets and the supplier entries against CS24, BC22, Y18 and BG80 at their locators (37 locators, pages agree); the 108 cross-roadmap citations of the 12 changed Needs lines, the 37 new ones read in the cited sections at this head; the record (3 layers, nothing removed, no gap token left); the adversarial table with computed values for every sampled statement and every changed supplier entry; the dependency check (28 roadmaps, 131 edges, 0 problems); the elaboration of the unchanged Suggested.lean (two sorry warnings only); the automatic checks (all passed); the pull request text against the head. Two small corrections (a CS24 locator covering only part of the 6.40 and 0.26 entries; untouched text: a missing reduction in the route of 3.2), one source gap (CS24 p.80), no finding.",
+  "text": "6745c0cf2d7fdabf",
+  "supplier_gaps": "add",
+  "carried": {
+   "from": "5797591bd2ccdb377028091f4a005feeafdfe5a7",
+   "head": "b19d717de800473b38875a0c44420a2b67f3476b",
+   "findings": 1,
+   "lines": 4,
+   "folders": [
+    "FlatCohomologyOfHenselianAndCompleteRings"
+   ],
+   "corrections": true,
+   "onto": "26f6eb94f0d3b8f7c7d4e58f0b3587ce4af6f34c"
+  }
+ }
+}
