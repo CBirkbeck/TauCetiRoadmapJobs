@@ -1,0 +1,25 @@
+{
+ "review": {
+  "status": "accepted",
+  "reviewer": "independent-review-PRREVIEW-CompletedCohomologyAndLocalGlobalCompatibilityPartII~12",
+  "head": "21ea728b777d378c402ac1151e77a295b772124f",
+  "pr": 5277,
+  "folder": "CompletedCohomologyAndLocalGlobalCompatibilityPartII",
+  "date": "2026-12-11",
+  "findings": 0,
+  "blocking": 0,
+  "corrections": 1,
+  "format_notes": 1,
+  "notes": "incremental re-review of 99 changed lines since 010f360. Checked: the previous finding R01 (repaired by the new section 2.3, read against Conrad Theorems 2.1.3 and 2.3.1 and de Jong 7.1.9, 7.2.4, 7.4.1 at their printed pages, and against AdicSpacesPartIII R2.9, R2.14 and AdicSpacesPartV 1.1, 1.3, 1.4 on main); the printed locators that replace extraction line numbers (12 read in the cached texts); the supplier sections changed since 010f360 against their uses here; the adversarial table with computed values for 2.3, its two Checks and its use in 5.2; the pull request text against the head. Automatic checks all passed; depcheck 0 problems; Suggested.lean elaborates with no messages. One small correction (two open adders of SR.5.4) and one format note (library line numbers), not blocking.",
+  "text": "0addb823136ba666",
+  "supplier_gaps": "add",
+  "carried": {
+   "from": "21ea728b777d378c402ac1151e77a295b772124f",
+   "head": "21ea728b777d378c402ac1151e77a295b772124f",
+   "findings": 1,
+   "lines": 0,
+   "folders": [],
+   "corrections": true
+  }
+ }
+}
