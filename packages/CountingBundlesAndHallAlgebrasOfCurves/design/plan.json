@@ -5371,6 +5371,30 @@
       "supplier": "HabiroNahmSeries",
       "section": "§5.1",
       "needs": "Extend the plethystic coefficient family and inverse Exp/Log calculus of §5.1 from ℚ(q) coefficients to augmentation-complete series over complete filtered rational special λ-algebras supplied by SchemeKTheoryOperations §§6.2.1–6.2.2, with continuous Adams operations acting on every coefficient parameter and grading variable; include coefficientwise functoriality, the finite-extension Möbius identity and agreement with HabiroCyclotomicCompletions §1.1 under Laurent-series specialization."
+    },
+    {
+      "slug": "coherent-ext-serre-duality",
+      "supplier": "SchemeAndStackFoundations",
+      "section": "§3.3",
+      "needs": "For every smooth projective geometrically connected curve and coherent U,V, provide a natural isomorphism Ext¹(U,V)* ≃ Hom(V,U⊗Ω), compatible with restriction, pushout and field extension, without requiring U locally free."
+    },
+    {
+      "slug": "reductive-character-git",
+      "supplier": "AlgebraicModuliForArithmeticGeometry",
+      "section": "§4.19",
+      "needs": "Provide character-linearized reductive GIT for products of general linear groups, the Hilbert–Mumford criterion, geometric free projective-group quotients, base change and the projective morphism from the character quotient to the affine quotient."
+    },
+    {
+      "slug": "macdonald-admissibility",
+      "supplier": "QSeriesPartitionsAndMockModularForms",
+      "section": "§3.5",
+      "needs": "On the stable ring Λ_R and Hall pairing of RepresentationTheory/SchurWeyl §7.5, provide modified Macdonald functions, the S-twisted Hall pairing `(p_λ,p_μ)_S=(p_λ,p_μ)∏_i S(q^(λ_i),t^(λ_i))` with S(q,t)=−(q−1)(t−1), equivalently (f,g)_S=(f,g[SX]) under plethystic substitution, ∇ and τ, integral HLV logarithms and Mellit’s regular symmetric Laurent sequence deformation theorem over rational λ-rings with injective localization."
+    },
+    {
+      "slug": "affine-bundle-compact-shift",
+      "supplier": "EtaleDualityAndPerverseSheaves",
+      "section": "§§0.4, 0.6–0.7",
+      "needs": "Export the Frobenius-equivariant compact-cohomology comparison for every Zariski locally trivial rank-a affine bundle, with degree shift 2a, twist −a and compatibility with base change and the localization filtration."
     }
   ],
   "sourceIssues": [
