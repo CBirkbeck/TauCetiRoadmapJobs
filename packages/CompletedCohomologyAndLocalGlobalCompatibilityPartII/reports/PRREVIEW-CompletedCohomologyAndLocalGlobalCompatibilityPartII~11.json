@@ -1,0 +1,17 @@
+{
+ "review": {
+  "status": "needs_changes",
+  "reviewer": "independent-review-PRREVIEW-CompletedCohomologyAndLocalGlobalCompatibilityPartII~11",
+  "head": "010f360b56b3fd18d7e4cc4e9dbccac5d04be32b",
+  "pr": 5277,
+  "folder": "CompletedCohomologyAndLocalGlobalCompatibilityPartII",
+  "date": "2026-12-11",
+  "findings": 1,
+  "blocking": 1,
+  "corrections": 1,
+  "format_notes": 1,
+  "notes": "incremental re-review of 84 changed lines since 069e2a6: the eight gap tokens replaced by citations were each resolved against the cited supplier section at this head (seven new sections and AdicSpacesPartIII R2.14 on main); R2.14 states points and completions but not the irreducible components that 5.2 cites it for (R01, P2); six source locators read in the cached texts; automatic checks all passed, depcheck 0 problems, Suggested.lean elaborates with no messages; title and description agree with the head.",
+  "text": "89e46b8ec75d0d73",
+  "supplier_gaps": "add"
+ }
+}
