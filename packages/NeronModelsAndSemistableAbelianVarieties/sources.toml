@@ -49,3 +49,18 @@ licence_class = "none"
 status = "uncertified"
 version_note = "paywalled; cited by its locator without the text"
 cited_for = ["2.1", "2.2"]
+
+[[source]]
+id = "KIS99"
+authors = "Mark Kisin"
+title = "Local constancy in p-adic families of Galois representations"
+year = 1999
+venue = "Mathematische Zeitschrift 230"
+doi = "10.1007/PL00004706"
+locator_scheme = "theorem"
+locator = "Theorem 5.1"
+url = "https://doi.org/10.1007/PL00004706"
+licence_class = "none"
+status = "uncertified"
+version_note = "paywalled; cited by its locator without the text"
+cited_for = ["6.15"]
