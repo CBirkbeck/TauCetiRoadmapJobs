@@ -1,0 +1,17 @@
+{
+ "review": {
+  "status": "accepted",
+  "reviewer": "independent-review-PRREVIEW-LogConcaveFunctionalInequalities~4",
+  "head": "27a7651cd1ab6d838b418b2e4d1bfd2816f0696f",
+  "pr": 5420,
+  "folder": "LogConcaveFunctionalInequalities",
+  "date": "2026-12-11",
+  "findings": 0,
+  "blocking": 0,
+  "corrections": 3,
+  "format_notes": 2,
+  "notes": "incremental re-review of 5 changed lines since 90c5486: the scope bullet on MarkovDiffusionOperators 9.2 now says 'probability measure' and 'conditioned on a convex set of positive measure' (previous C01 repaired); read against 9.2 at this head, instances recomputed (Var = (1 - 2/pi)/rho for the half-line, the unnormalised case excluded). The seeded sample's targets are untouched and the changed lines carry no locator. Dependency check 0 problems; automatic checks all passed; Suggested.lean elaborates with eight sorry warnings only; description agrees with the head for this folder. Three small corrections and two format notes carried on untouched text.",
+  "text": "2b080fa3a4723550",
+  "supplier_gaps": "add"
+ }
+}
