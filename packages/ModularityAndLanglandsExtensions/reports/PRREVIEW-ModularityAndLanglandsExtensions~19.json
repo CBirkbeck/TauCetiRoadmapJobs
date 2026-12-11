@@ -1,0 +1,28 @@
+{
+ "review": {
+  "status": "accepted",
+  "reviewer": "independent-review-PRREVIEW-ModularityAndLanglandsExtensions~19",
+  "head": "010f360b56b3fd18d7e4cc4e9dbccac5d04be32b",
+  "pr": 5277,
+  "folder": "ModularityAndLanglandsExtensions",
+  "date": "2026-12-11",
+  "findings": 0,
+  "blocking": 0,
+  "corrections": 2,
+  "format_notes": 1,
+  "notes": "review of the change against main: 24 changed lines since d2ef351. Checked the new section 2.54 against Emerton-Gee Theorem 1.2.2, Definition 6.4.2, Lemma 6.4.3 and Theorem 6.4.4 with its proof, its three Checks, its route against sections 2.1 and 2.53, PadicHodgeTheory 3.6 and LocalGaloisDeformationRings 3.4, 3.10, 6.8, the four added list lines and the description. Seeded sample: no target in changed or affected text. Automatic checks all passed; Suggested.lean elaborates with sorry the only warning; dependency check 0 problems. Previous review: its description remark is repaired; its two small corrections and format note are raised again, none blocking.",
+  "text": "0addb823136ba666",
+  "supplier_gaps": "add",
+  "carried": {
+   "from": "010f360b56b3fd18d7e4cc4e9dbccac5d04be32b",
+   "head": "5e138029cdf93ebff644384dd69e6aec911f356d",
+   "findings": 2,
+   "lines": 4,
+   "folders": [
+    "ModularityAndLanglandsExtensions"
+   ],
+   "corrections": true,
+   "onto": "a4f5b9b4d0482346770b3169619f3ac9e81ff43b"
+  }
+ }
+}
