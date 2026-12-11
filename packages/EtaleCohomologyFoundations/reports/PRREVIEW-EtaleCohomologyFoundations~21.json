@@ -1,0 +1,17 @@
+{
+ "review": {
+  "status": "accepted",
+  "reviewer": "independent-review-PRREVIEW-EtaleCohomologyFoundations~21",
+  "head": "da33f30f35c264dc539bf57499e4c7705c6e91fc",
+  "pr": 5333,
+  "folder": "EtaleCohomologyFoundations",
+  "date": "2026-12-11",
+  "findings": 0,
+  "blocking": 0,
+  "corrections": 1,
+  "format_notes": 1,
+  "notes": "review of the change against main: 106 changed lines since 3b3edc3. The change adds eight layer headings and lowers 45 section headings one level; heading sequence, ids, titles and text identical to the merge base; no Needs line cites a later layer; 8 Stacks locators of the sampled sections 0.5-0.9 read at their tags (SGA locators of 0.10-0.11 uncertified); 56 supplier section and layer ids in 13 roadmaps resolved on main; automatic checks all passed; depcheck 0 problems; Suggested.lean elaborates with six sorry warnings only; trial merge with #3027 conflicts in two hunks, order of merges not stated (C01).",
+  "text": "64d8090a8395028d",
+  "supplier_gaps": "add"
+ }
+}
