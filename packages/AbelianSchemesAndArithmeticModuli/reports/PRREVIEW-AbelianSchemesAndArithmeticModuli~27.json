@@ -1,0 +1,29 @@
+{
+ "review": {
+  "status": "accepted",
+  "reviewer": "independent-review-PRREVIEW-AbelianSchemesAndArithmeticModuli~27",
+  "head": "c8fbd9474e90586a7778381dafacc78ac8c8d651",
+  "pr": 4811,
+  "folder": "AbelianSchemesAndArithmeticModuli",
+  "date": "2026-12-11",
+  "findings": 0,
+  "blocking": 0,
+  "corrections": 1,
+  "format_notes": 2,
+  "notes": "incremental re-review of 0 changed lines since 560cf8e. Checked: the pull request's title and description against the head (the sentences on A1.2, A3.5 and A6.40 agree; title says 77 gaps, first paragraph 78: C01); the consumer's citations of A6.40 at this head; the five READMEs changed outside the folder for citations of this roadmap; automatic checks all passed; depcheck 0 problems; Suggested.lean elaborates with sorry warnings only; overlaps none in this folder. Seeded sample not re-read (untouched text). Format notes N01, N02 carried from the previous report.",
+  "text": "54df0776f71606b2",
+  "supplier_gaps": "add",
+  "carried": {
+   "from": "c8fbd9474e90586a7778381dafacc78ac8c8d651",
+   "head": "c8fbd9474e90586a7778381dafacc78ac8c8d651",
+   "findings": 1,
+   "lines": 0,
+   "folders": [],
+   "corrections": true
+  },
+  "rewrote": {
+   "from": "01f41ca874447687",
+   "to": "62f97f774b4c87bd"
+  }
+ }
+}
