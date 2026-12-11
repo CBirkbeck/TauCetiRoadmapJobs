@@ -13,3 +13,21 @@ licence_class = "author-page"
 status = "certified"
 accessed = "2026-11-13"
 cited_for = ["7.2"]
+
+[[source]]
+id = "HeutsMoerdijk"
+authors = ["Gijs Heuts", "Ieke Moerdijk"]
+title = "Left fibrations and homotopy colimits"
+year = 2013
+arxiv = "1308.0704"
+locator_scheme = "theorem"
+locator = "Theorem C"
+url = "https://arxiv.org/abs/1308.0704"
+fetched_from = "https://arxiv.org/pdf/1308.0704"
+fetched_at = "2026-12-11T13:16:40Z"
+sha256 = "0af04812aee75411305c496c0e1b025177cb7fa189df9c36d8a9813e37f1abb6"
+licence_class = "open-repository"
+status = "certified"
+accessed = "2026-12-11"
+version_note = "arXiv v5, the latest version; theorem numbering of that version"
+cited_for = ["4.3.15"]
