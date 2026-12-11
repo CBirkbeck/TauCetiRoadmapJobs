@@ -1,0 +1,32 @@
+{
+ "review": {
+  "status": "accepted",
+  "reviewer": "independent-review-PRREVIEW-QWittVectors~11",
+  "head": "17848414d4f8bf35af41a8302de764e5954d8886",
+  "pr": 5319,
+  "folder": "QWittVectors",
+  "date": "2026-12-11",
+  "findings": 0,
+  "blocking": 0,
+  "corrections": 2,
+  "format_notes": 1,
+  "notes": "incremental re-review of 0 changed lines since fd8a500; this round checked the pull request's title and description against the head: the count of 9 closed gaps (tokens removed per folder: 1+4+1+2+1), the 6 new units, the 10 README and 2 Lean files, the 3 kept tokens and the one unclosed declaration on main, the pins of the manifest, DerivedModuleAlgebra §0.26 on main and §1.10 at the head; all agree. Automatic checks pass for the folder (bare import Mathlib a note; 6 gaps inherited from main, C02); depcheck 0 problems; Suggested.lean elaborates with two sorry warnings only. C01, C02, N01 carried from the previous review, on untouched text. No seeded source locator re-read: no passage changed.",
+  "text": "a9aa876e83022d80",
+  "supplier_gaps": "add",
+  "carried": {
+   "from": "17848414d4f8bf35af41a8302de764e5954d8886",
+   "head": "6a0f7ebf5a4e23b9b307fd9047288f7d20e7bf01",
+   "findings": 2,
+   "lines": 149,
+   "folders": [
+    "QWittVectors"
+   ],
+   "corrections": true,
+   "onto": "9d18ed50e2c965dad9b82115330ebf23a5f0d153"
+  },
+  "rewrote": {
+   "from": "0ae7948f011c0ffc",
+   "to": "e241ee52fbfc4e3d"
+  }
+ }
+}
