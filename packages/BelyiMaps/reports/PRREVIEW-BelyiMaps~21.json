@@ -1,0 +1,32 @@
+{
+ "review": {
+  "status": "accepted",
+  "reviewer": "independent-review-PRREVIEW-BelyiMaps~21",
+  "head": "adeab3b5c76b7fc8a3cab3f6013809f2ebbf9928",
+  "pr": 5319,
+  "folder": "BelyiMaps",
+  "date": "2026-12-11",
+  "findings": 0,
+  "blocking": 0,
+  "corrections": 2,
+  "format_notes": 0,
+  "notes": "incremental re-review of 16 changed lines since 9998ec0. Checked: the four changed README passages against the pinned Tau Ceti f98bd9c (numTransitiveGroups_six, referenceSubgroup_six_five, the classification theorems bounded by n <= 5, the passport-label declarations generic in n); the three citations of PolynomialGaloisGroupsPartIII Layer 1.3 on main; the previous review's four small corrections (two repaired, two on untouched text carried); the title and description against the head (no correction); the automatic checks (all passed), the elaboration of Suggested.lean (sorry the only warning) and the dependency check (0 problems). No seeded target lies in a changed passage.",
+  "text": "38481208c74a7fbb",
+  "supplier_gaps": "add",
+  "carried": {
+   "from": "adeab3b5c76b7fc8a3cab3f6013809f2ebbf9928",
+   "head": "fd8a500994489c4b29967dc08f8260fd8ee0d4ac",
+   "findings": 2,
+   "lines": 17,
+   "folders": [
+    "BelyiMaps"
+   ],
+   "corrections": true,
+   "onto": "802cddb5358146d740e294b335a0d57ca09dc7a0"
+  },
+  "rewrote": {
+   "from": "232eea950585bbc4",
+   "to": "74b074bb2cd499b9"
+  }
+ }
+}
