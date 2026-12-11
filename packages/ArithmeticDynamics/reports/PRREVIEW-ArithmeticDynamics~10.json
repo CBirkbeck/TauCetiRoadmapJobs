@@ -1,0 +1,29 @@
+{
+ "review": {
+  "status": "accepted",
+  "reviewer": "independent-review-PRREVIEW-ArithmeticDynamics~10",
+  "head": "c8fbd9474e90586a7778381dafacc78ac8c8d651",
+  "pr": 4811,
+  "folder": "ArithmeticDynamics",
+  "date": "2026-12-11",
+  "findings": 0,
+  "blocking": 0,
+  "corrections": 1,
+  "format_notes": 0,
+  "notes": "incremental re-review of 24 changed lines since 34f1e05. Checked: both small corrections of the previous review repaired (PDE contract names Layer 3 §§3.2-3.4; §§3.57 and 3.77 cite EffectiveDiophantineMethods §§3.30-3.31 in place of two gap tokens, no gap left); the five supplier citations of the changed passages resolved at this head and on main (EffectiveDiophantineMethods §§3.21, 3.23, 3.26, 3.27, 3.30, 3.31; EisensteinIdealAndRationalTorsion §§8.1, 8.6; PDE §§3.2-3.4); points, reductions mod 3 and 5 and the changes of variables recomputed; morton98 p. 93 and poonen95 p. 6 read at their locators; seeded sample not in the changed lines; automatic checks all pass; depcheck 0 problems; Suggested.lean elaborates with sorry warnings only; title and description read against the head: one small correction (the description's 'Gaps that stay declared' bullet contradicts its ArithmeticDynamics paragraph on the rank datum of §§3.30-3.31).",
+  "text": "62f97f774b4c87bd",
+  "supplier_gaps": "add",
+  "carried": {
+   "from": "c8fbd9474e90586a7778381dafacc78ac8c8d651",
+   "head": "c8fbd9474e90586a7778381dafacc78ac8c8d651",
+   "findings": 1,
+   "lines": 0,
+   "folders": [],
+   "corrections": true
+  },
+  "rewrote": {
+   "from": "62f97f774b4c87bd",
+   "to": "62f97f774b4c87bd"
+  }
+ }
+}
