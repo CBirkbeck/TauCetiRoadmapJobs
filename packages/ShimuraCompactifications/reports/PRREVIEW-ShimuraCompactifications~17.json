@@ -1,0 +1,34 @@
+{
+ "review": {
+  "status": "accepted",
+  "reviewer": "independent-review-PRREVIEW-ShimuraCompactifications~17",
+  "head": "90c0e114901a0faeb70fa119da03e7b98580857e",
+  "pr": 4856,
+  "folder": "ShimuraCompactifications",
+  "date": "2026-12-11",
+  "findings": 0,
+  "blocking": 0,
+  "corrections": 1,
+  "format_notes": 0,
+  "notes": "incremental re-review of 8 changed lines since e022175. Checked: the previous R01 (three PadicHodgeTheory citations of 7.36 now name §8.5, read in full at this head), C01 (live description now says §§0.5 and 8.5), N01 (space named U_1(ℝ)(−1), matched to 1.1 and 1.6; Hilbert and Siegel instances computed); C02 carried as a small correction; D01 stands. Seeded sample: no target falls in the changed passages. Automatic checks all passed; depcheck 28 roadmaps, 140 edges, 0 problems; Suggested.lean elaborates with the one sorry warning.",
+  "deferred": [
+   {
+    "id": "D01",
+    "severity": "",
+    "title": "C03: ShimuraVarietiesPartII's README, line 1474 (unchanged at the pull request's tip `9a2c997`), should restate §7.36(c) as it stands: the bijections are over the completions `O_{F_w}` and `O_Ĕ`, with",
+    "where": "ShimuraVarietiesPartII's supplier-contract paragraph on ShimuraCompactifications §7.36",
+    "raised": "PRREVIEW-ShimuraCompactifications~14"
+   }
+  ],
+  "text": "baec04bfa7824df7",
+  "supplier_gaps": "add",
+  "carried": {
+   "from": "90c0e114901a0faeb70fa119da03e7b98580857e",
+   "head": "90c0e114901a0faeb70fa119da03e7b98580857e",
+   "findings": 1,
+   "lines": 0,
+   "folders": [],
+   "corrections": true
+  }
+ }
+}
