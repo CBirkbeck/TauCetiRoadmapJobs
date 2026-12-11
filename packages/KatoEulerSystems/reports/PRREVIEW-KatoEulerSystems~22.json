@@ -1,0 +1,17 @@
+{
+ "review": {
+  "status": "needs_changes",
+  "reviewer": "independent-review-PRREVIEW-KatoEulerSystems~22",
+  "head": "7659f4451096a3de8481a0aa3a93b1e487d30e2e",
+  "pr": 5337,
+  "folder": "KatoEulerSystems",
+  "date": "2026-12-11",
+  "findings": 1,
+  "blocking": 1,
+  "corrections": 6,
+  "format_notes": 0,
+  "notes": "review of the change against main: 565 changed lines since 45dc7df. Checked: the three findings and eight remarks of the previous review (R01, R02 repaired; R03 partly, re-stated as R01); every added or changed passage (0.0, 2.3, 3.1, Layer 3a, 4.2b, 4.4, 4.4a, 7.2, 7.3a, redirected pointers) against Kato 2004 at 9 locators and against the cited supplier sections (86 citations resolved, 8 read in full); seeded sample where it falls in changed or affected text (0.2, 0.3, 0.4, 1.1, 2.2, 2.3, 4.2b, 4.3, 4.4a, 7.2, 7.9); automatic checks all passed; depcheck 0 problems; Suggested.lean elaborates with sorry warnings only (unchanged, probe not rerun). Kato 1999 not readable.",
+  "text": "564c7b555c7027f8",
+  "supplier_gaps": "add"
+ }
+}
