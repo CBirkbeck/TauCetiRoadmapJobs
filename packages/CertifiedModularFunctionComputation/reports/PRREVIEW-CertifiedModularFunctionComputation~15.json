@@ -1,0 +1,17 @@
+{
+ "review": {
+  "status": "accepted",
+  "reviewer": "independent-review-PRREVIEW-CertifiedModularFunctionComputation~15",
+  "head": "0a41a95482cb7ce238529d083637f4405cb6022e",
+  "pr": 5005,
+  "folder": "CertifiedModularFunctionComputation",
+  "date": "2026-12-11",
+  "findings": 0,
+  "blocking": 0,
+  "corrections": 0,
+  "format_notes": 0,
+  "notes": "incremental re-review of 0 changed lines since 0a41a95; this round read the pull request's title and description as they stand now against the head: all nine paragraphs agree with the README and Suggested.lean, and the previous C01 (the description did not say the pull request adds the roadmap) is repaired. Seeded sample: no changed passage, so no locator re-read. Automatic checks rerun: all pass except two word-scanner hits on 'catalogue' set aside as false positives; dependency check 0 problems, no UPWARD or CYCLE; Suggested.lean elaborates with sorry on the two theorems as the only warning. Six adversarial rows recomputed for the statements the description summarises.",
+  "text": "8e72df10ccedc20c",
+  "supplier_gaps": "add"
+ }
+}
