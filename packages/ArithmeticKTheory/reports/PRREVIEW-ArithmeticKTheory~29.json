@@ -1,0 +1,17 @@
+{
+ "review": {
+  "status": "accepted",
+  "reviewer": "independent-review-PRREVIEW-ArithmeticKTheory~29",
+  "head": "a918dfc89b706c7b7c0b08eee021ff51848213b8",
+  "pr": 3027,
+  "folder": "ArithmeticKTheory",
+  "date": "2026-12-11",
+  "findings": 0,
+  "blocking": 0,
+  "corrections": 0,
+  "format_notes": 1,
+  "notes": "incremental re-review of 119 changed lines since e47c8ec. The change came with the merge of main: the two declared supplier gaps of §3.5 now cite GeometryOfNumbersAndQuadraticArithmetic §6.12 and StableHomotopyKTheory §7.35; both sections, and the other six supplier citations of the changed passages, were opened and state what is used (citation table in the report). Adversarial rows computed for the signature map (Q with S empty and S={2}, Q(i)) and for the homotopy-orbit spectral sequence (HZ with trivial and sign C2-action, a non-connective control). No gap token remains. Dependency check: 0 problems. Automatic checks all passed; Suggested.lean unchanged and elaborates with sorry as the only warning. The description states the folder's change (Layer 9). None of the seeded sample targets lies in the changed text. One format note carried over (N01, the Needs line of 9.1).",
+  "text": "c5ef891d6d2ef508",
+  "supplier_gaps": "add"
+ }
+}
