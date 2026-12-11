@@ -1,0 +1,17 @@
+{
+ "review": {
+  "status": "accepted",
+  "reviewer": "independent-review-PRREVIEW-EnrichedCategories~10",
+  "head": "73d024a3d05a6fb6f363c4b8a448ba038ecfbb7b",
+  "pr": 5440,
+  "folder": "EnrichedCategories",
+  "date": "2026-12-11",
+  "findings": 0,
+  "blocking": 0,
+  "corrections": 4,
+  "format_notes": 0,
+  "notes": "Full review. Seeded sample 1.1-7.2: Muro §2, (2.5), Prop. 2.6, §5 and HTT Rem. A.1.4.3, §A.1.4, §A.3.2 (proof of Prop. A.3.2.4) checked against the cached texts; Kelly, Kelly-Lack, Hovey and Dwyer-Kan unreadable (host in no licence class, paywall), their statements checked as mathematics. Adversarial table with computed values for 15 sampled sections, 4 headlines and 3 remark targets. Automatic checks all passed (one form note on import Mathlib). Dependency check: 28 roadmaps, 123 edges, 0 problems. Suggested.lean elaborates with six sorry warnings, no error; #check and one-tactic probes run. Supplier AccessibleLimits §5.2.2 on main confirmed; consumers' citations match. Overlap check over 11 closest roadmaps; GeneralizedCohomology §G2.11 simplicial case of §3.2.1/§3.3.1/§6.2.1 unrecorded (C01). Previous C01 (title) not repaired (now C04).",
+  "text": "aa9e290ff0876407",
+  "supplier_gaps": "add"
+ }
+}
