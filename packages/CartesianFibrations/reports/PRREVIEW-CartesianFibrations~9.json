@@ -1,0 +1,17 @@
+{
+ "review": {
+  "status": "accepted",
+  "reviewer": "independent-review-PRREVIEW-CartesianFibrations~9",
+  "head": "e854e6bc7778f27d9a4a7a3a087c444cdd6db12a",
+  "pr": 5273,
+  "folder": "InfinityCategoryTheory/CartesianFibrations",
+  "date": "2026-12-11",
+  "findings": 0,
+  "blocking": 0,
+  "corrections": 0,
+  "format_notes": 1,
+  "notes": "Full re-review of a repaired head. Previous findings R01 (smallness route of 6.3.1) and R02 (mapping-cylinder headlines) repaired, as are C01, C02, N01. Seeded sample of 15 sections read against Kerodon, HTT, Heuts-Moerdijk and Cisinski-Nguyen; 442 Kerodon number-tag pairs and 63 HTT number-page pairs checked; 397 cross-roadmap citations resolved; automatic checks all passed (targeted build, dependency check 0 problems); elaboration gives 31 sorry warnings only; one-tactic probe closes none of the 31 theorems. One format note. Ownership against GeneralizedCohomology 2.11 and pull request 2270 left to the human reviewers.",
+  "text": "ef25af16cf33b284",
+  "supplier_gaps": "add"
+ }
+}
