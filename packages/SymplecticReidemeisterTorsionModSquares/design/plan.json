@@ -4014,7 +4014,7 @@
       "slug": "real-chern-bockstein",
       "supplier": "KTheoryFiniteLocalFields",
       "section": "Section 1.8",
-      "needs": "Provide the real c₂₂ and c₃₁ components of the universal standard-representation étale c₂ for discrete Sp₂ᵣ(ℝ), r≥1, with c₂₂ equal to the discrete pullback of the real metaplectic double-cover class."
+      "needs": "For discrete G=Sp₂ᵣ(ℝ), r≥1, identify c₂₂ with the discrete pullback of the real metaplectic double-cover class in H²(G;𝔽₂)=Hom(H₂(G;𝔽₂),𝔽₂). Here c₂₂ and c₃₁ are the slant components of Section 1.11 of the mod-two c₂ of the standard representation on H₂(G;𝔽₂) and on H₃(G;𝔽₂), with values in H²_et(ℝ,μ₂^⊗2)=𝔽₂ and H¹_et(ℝ,μ₂^⊗2)=𝔽₂."
     },
     {
       "slug": "real-chern-bockstein-compatibility",
