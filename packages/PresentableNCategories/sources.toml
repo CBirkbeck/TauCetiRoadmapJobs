@@ -7,7 +7,7 @@ authors = "P. Scholze"
 title = "Geometry and Higher Category Theory (lecture notes, Winter 2025/26, on joint work with G. Stefanich)"
 year = 2026
 locator_scheme = "theorem"
-locator = "Definition 1.15; Definition 2.7; Remark 2.8; Theorem 2.9; Proposition 2.11; Corollary 2.12; Corollary 3.2; Proposition 3.3; Theorem 3.4; Example 3.5; Definition/Proposition 3.6; Proposition 3.8; Definition 3.9; Remark 3.10; Theorem 3.11; Example 3.12; Remark 3.16; Proposition 4.1; Definition 4.2; Remark 4.3; Proposition 4.4; Remark 4.5; Corollaries 4.6-4.7; Theorem 4.19; Definition 6.1; Proposition 6.2; Lemma 6.3"
+locator = "Fact 1.14; Definition 1.15; Remark 1.16; Definition 2.2; Theorem 2.4; Definition 2.7; Remark 2.8; Theorem 2.9 and footnote 9; Proposition 2.11; Corollary 2.12; Corollary 3.2; Proposition 3.3; Theorem 3.4; Example 3.5; Definition/Proposition 3.6; Example 3.7; Proposition 3.8; Definition 3.9; Remark 3.10; Theorem 3.11; Example 3.12; Definition 3.13; Remarks 3.14-3.16; Proposition 4.1; Definition 4.2 and footnote 10; Remark 4.3; Proposition 4.4; Remark 4.5; Corollaries 4.6-4.7; Theorem 4.19; Definition 6.1 and footnote 17; Proposition 6.2; Lemma 6.3; paragraph after Theorem 7.1"
 url = "https://people.mpim-bonn.mpg.de/scholze/Gestalten.pdf"
 fetched_from = "https://people.mpim-bonn.mpg.de/scholze/Gestalten.pdf"
 fetched_at = "2026-12-11T13:34:29Z"
@@ -16,7 +16,7 @@ licence_class = "author-page"
 status = "certified"
 accessed = "2026-12-11"
 version_note = "author page, no arXiv version; preface dated February 2026, 121 pages; printed page numbers equal PDF page numbers. The numbering agrees with the locators RationalAnalyticPrismatization cites (Definition 2.7 p. 18, Theorem 2.9 p. 19, Theorem 3.11 and Example 3.12 p. 27, Proposition 4.4 p. 31, Lemma 6.3 p. 49). The tower paragraph after Example 3.12 (p. 27) and the cardinal-change paragraph after Theorem 7.1 (p. 60) are unnumbered."
-cited_for = ["Pr^L_kappa and its size (Definition 2.7, Remark 2.8)", "Pr^L_kappa kappa-presentable and self-kappa-compactness (Theorem 2.9, Proposition 2.11, Corollary 2.12)", "limits and colimits in Pr^L_kappa (Proposition 3.3, Theorem 3.4, Example 3.5)", "tensor product and internal Hom (Definition/Proposition 3.6, Proposition 3.8)", "module categories and A -> Mod_A(C) (Definition 3.9, Remark 3.10, Theorem 3.11, Example 3.12)", "the tower nPr and nRex (Definition 1.15, p. 27 paragraph, Remark 3.16)", "adjunctions and the ambidexterity criterion (Definition 4.2, Remark 4.3, Proposition 4.4, Remark 4.5)", "dualizable objects (Corollary 4.7, Theorem 4.19, Lemma 6.3)"]
+cited_for = ["kappa-compactly generated categories and Pr^L_kappa (Definitions 2.2, 2.7, Theorem 2.4, Remark 2.8)", "Gabriel-Ulmer duality and Pr^L_kappa in itself (Theorem 2.9, Proposition 2.11, Corollary 2.12)", "limits and colimits in Pr^L_kappa (Corollary 3.2, Proposition 3.3, Theorem 3.4, Example 3.5)", "tensor product and internal Hom (Definition/Proposition 3.6, Example 3.7, Proposition 3.8)", "modules, enrichment and A -> Mod_A(C) (Definition 3.9, Remark 3.10, Theorem 3.11, Example 3.12)", "the tower and its colimit (Fact 1.14, Definition 1.15, Remarks 1.16, 3.14-3.16, Definitions 3.13, 6.1)", "adjunctions and the ambidexterity criterion (Proposition 4.1, Definition 4.2, Remark 4.3, Proposition 4.4, Remark 4.5, Corollary 4.6)", "dualizable objects (Corollary 4.7, Theorem 4.19, Proposition 6.2, Lemma 6.3)", "reading of countable as kappa-small (paragraph after Theorem 7.1)"]
 
 [[source]]
 id = "Aok25"
@@ -25,7 +25,7 @@ title = "Higher presentable categories and limits"
 year = 2025
 arxiv = "2510.13503"
 locator_scheme = "theorem"
-locator = "Definition 1.2; Conjecture 1.3; Theorems A-D; Remark 1.14; Lemmas 2.1-2.2; Proposition 2.3; Lemma 2.5; Proposition 2.7; Remarks 2.8-2.10; Lemma 2.11; Proposition 2.12; Proposition 2.15; Definition 2.17; Theorem 2.18; Propositions 3.1-3.2; Theorem 3.9; Theorem 4.14; Lemmas 4.18-4.19"
+locator = "Example 1.1; Definition 1.2; Theorems A-D; Example 1.11; Remark 1.14; Lemmas 2.1-2.2; Proposition 2.3; Lemma 2.4; Proposition 2.7; Remarks 2.9-2.10; Lemma 2.11; Proposition 2.12; Proposition 2.15; Definition 2.17; Theorem 2.18; Lemmas 2.19-2.20; Propositions 3.1-3.2; Remark 3.3; Theorem 3.4; Definition 4.1; Lemmas 4.2-4.3; Definition 4.4; Example 4.5; Lemmas 4.6-4.8; Definition 4.9; Proposition 4.10; Lemma 4.11; Example 4.13; Theorem 4.14; Definition 4.15; Proposition 4.16; Lemma 4.17; Lemma 4.19"
 url = "https://arxiv.org/abs/2510.13503"
 fetched_from = "https://arxiv.org/pdf/2510.13503"
 fetched_at = "2026-12-11T13:37:52Z"
@@ -34,7 +34,7 @@ licence_class = "open-repository"
 status = "certified"
 accessed = "2026-12-11"
 version_note = "arXiv:2510.13503v1 (15 October 2025), the version read; Gest cites it as [Aok25a]. Theorem A is proved as Theorem 2.18, Theorem B through Theorem 4.14 and Lemma 4.18, Theorem C through Lemmas 4.18-4.19, Theorem D in Section 3.4."
-cited_for = ["Pr_kappa in CAlg(Pr_kappa) for every regular kappa (Proposition 2.3)", "the kappa-tower, change of kappa and the colimit over kappa (Definition 1.2, Remarks 2.8-2.9, Proposition 2.12)", "the embeddings Mod_(-)(C) as morphisms of Pr_kappa (Remark 2.10, Lemma 2.11)", "kappa-small limits (Propositions 3.1-3.2)", "comparison with Stefanich's definition (Theorem A = Theorem 2.18)", "negative answer to Stefanich's conjecture (Theorem B, Theorem 4.14) and End(1) (Theorem C)"]
+cited_for = ["Pr_kappa in CAlg(Pr_kappa) for every regular kappa (Proposition 2.3, Lemmas 2.4, 2.7)", "modules over algebras of Pr_kappa (Lemmas 2.1-2.2, 2.11)", "the kappa-tower, change of kappa and compactness (Definition 1.2, Remarks 2.9-2.10, Proposition 2.12, Lemma 4.11, Example 4.5)", "kappa-small limits (Propositions 3.1-3.2, Remark 3.3)", "comparison with Stefanich's definition (Theorem A = Theorem 2.18, Proposition 2.15, Definition 2.17, Lemmas 2.19-2.20)", "failure of pullbacks in presentable 2-categories (Theorem B, Section 4)", "scope: Theorems C and D (Lemma 4.19, Theorem 3.4)"]
 
 [[source]]
 id = "Ste20"
@@ -43,7 +43,7 @@ title = "Presentable (infinity,n)-categories"
 year = 2020
 arxiv = "2011.03035"
 locator_scheme = "theorem"
-locator = "Definition 1.1.1; Theorem 1.1.2; Remark 1.1.3; Theorem 1.3.3; Proposition 5.1.4; Definition 5.2.2; Conjecture 5.5.1; Proposition 5.5.3; Lemma 5.5.5; Proposition 5.5.10"
+locator = "Definition 1.1.1; Theorem 1.1.2; Corollary 1.1.4; Theorem 1.3.3; Proposition 5.1.4; Definition 5.2.2; Conjecture 5.5.1; Definition 5.5.2; Proposition 5.5.3; Lemma 5.5.5; Proposition 5.5.10"
 url = "https://arxiv.org/abs/2011.03035"
 fetched_from = "https://arxiv.org/pdf/2011.03035"
 fetched_at = "2026-12-11T13:38:10Z"
@@ -52,7 +52,7 @@ licence_class = "open-repository"
 status = "certified"
 accessed = "2026-12-11"
 version_note = "arXiv:2011.03035v1 (5 November 2020), the version read and the one Aoki cites; no other version was compared."
-cited_for = ["universe-enlarging presentable (infinity,n)-categories (Definition 1.1.1, Proposition 5.1.4, Definition 5.2.2)", "Stefanich's conjecture (Conjecture 5.5.1)", "kappa-small limits in Pr^L_kappa (Lemma 5.5.5)", "linearity of right adjoints over a base generated by dualizable objects (Proposition 5.5.3)", "boundaries: realization of the underlying n-category and passage to adjoints (Theorems 1.1.2, 1.3.3, Proposition 5.5.10)"]
+cited_for = ["Stefanich's presentable n-categories (Definitions 1.1.1, 5.2.2, Proposition 5.1.4)", "Stefanich's conjecture (Conjecture 5.5.1)", "kappa-small limits in Pr^L_kappa (Lemma 5.5.5)", "right adjointable linear functors (Definition 5.5.2, Proposition 5.5.3)", "scope: realization and passage to adjoints (Theorems 1.1.2, 1.3.3, Corollary 1.1.4, Proposition 5.5.10)"]
 
 [[source]]
 id = "HA"
@@ -60,7 +60,7 @@ authors = "J. Lurie"
 title = "Higher Algebra"
 year = 2017
 locator_scheme = "theorem"
-locator = "Corollary 3.2.3.5; Definition 4.6.1.7; Lemmas 4.6.1.6 and 4.6.1.10; Proposition 4.6.1.11; Remark 4.6.1.12; Proposition 4.8.1.15; Remark 4.8.4.8; Theorem 4.8.5.11; Remark 4.8.5.12; Corollary 4.8.5.21; Notation 5.3.2.8; Lemmas 5.3.2.9, 5.3.2.11, 5.3.2.12; Remark 5.3.2.10"
+locator = "Proposition 3.2.3.1; Corollary 3.2.3.5; Proposition 3.2.4.7; Corollaries 3.4.1.7-3.4.1.8; Proposition 4.2.1.33; Corollary 4.2.3.7; Lemma 4.6.1.6; Definition 4.6.1.7; Lemma 4.6.1.10; Proposition 4.6.1.11; Remark 4.6.1.12; Proposition 4.8.1.17; Example 4.8.1.23; Proposition 4.8.2.18; Remark 4.8.4.8; Theorem 4.8.5.11; Remark 4.8.5.12; Corollary 4.8.5.21; Notation 5.3.2.8; Lemma 5.3.2.9; Remark 5.3.2.10; Lemma 5.3.2.11; Lemma 5.3.2.12; Corollary 7.3.2.7"
 url = "https://www.math.ias.edu/~lurie/papers/HA.pdf"
 fetched_from = "https://www.math.ias.edu/~lurie/papers/HA.pdf"
 fetched_at = "2026-12-11T13:39:58Z"
@@ -69,7 +69,7 @@ licence_class = "author-page"
 status = "certified"
 accessed = "2026-12-11"
 version_note = "author PDF of 18 September 2017; printed page equals PDF page (Lemma 5.3.2.9 on p. 900, Lemma 5.3.2.11 on p. 901)."
-cited_for = ["presentability of CAlg (Corollary 3.2.3.5)", "dualizable objects (Section 4.6.1)", "tensor product of presentable categories (Proposition 4.8.1.15)", "duality of module categories (Remark 4.8.4.8)", "A -> Mod_A(C) fully faithful with right adjoint End(1) (Theorem 4.8.5.11, Remark 4.8.5.12, Corollary 4.8.5.21)", "Pr^L_kappa, its duality with Cat(K) and the multiplicative form for every regular kappa (Notation 5.3.2.8, Lemmas 5.3.2.9 and 5.3.2.11, Remark 5.3.2.10)", "presentably symmetric monoidal categories lie in CAlg(Pr^L_kappa) for large kappa (Lemma 5.3.2.12)"]
+cited_for = ["commutative algebras and their colimits (Proposition 3.2.3.1, Corollary 3.2.3.5, Proposition 3.2.4.7, Corollaries 3.4.1.7-3.4.1.8)", "modules and morphism objects (Proposition 4.2.1.33, Corollary 4.2.3.7)", "dualizable objects (Section 4.6.1)", "internal Hom and spectra in PrL (Proposition 4.8.1.17, Example 4.8.1.23, Proposition 4.8.2.18)", "duality of module categories (Remark 4.8.4.8)", "A -> Mod_A(C) fully faithful with right adjoint End(1) (Theorem 4.8.5.11, Remark 4.8.5.12, Corollary 4.8.5.21)", "Pr^L_kappa, its duality with Cat(K) and its multiplicative form (Notation 5.3.2.8, Lemmas 5.3.2.9, 5.3.2.11, Remark 5.3.2.10)", "choice of kappa for a presentably symmetric monoidal category (Lemma 5.3.2.12)", "relative adjunctions (Corollary 7.3.2.7)"]
 
 [[source]]
 id = "Ara26"
@@ -78,7 +78,7 @@ title = "On the equivalence of two approaches to multiplicative homotopy theorie
 year = 2026
 arxiv = "2603.23018"
 locator_scheme = "theorem"
-locator = "Corollary B.6; Theorem B.8; Remark B.9; Corollaries B.10-B.11"
+locator = "Corollary B.6; Theorem B.8; Corollaries B.10-B.11"
 url = "https://arxiv.org/abs/2603.23018"
 fetched_from = "https://arxiv.org/pdf/2603.23018"
 fetched_at = "2026-12-11T13:40:55Z"
@@ -87,7 +87,7 @@ licence_class = "open-repository"
 status = "certified"
 accessed = "2026-12-11"
 version_note = "arXiv:2603.23018v2 (27 March 2026), the version read."
-cited_for = ["multiplicative Gabriel-Ulmer duality for uncountable kappa (Theorem B.8, Corollaries B.10-B.11) and why kappa = omega is excluded there (Remark B.9)"]
+cited_for = ["Gabriel-Ulmer duality (Corollary B.6)", "multiplicative Gabriel-Ulmer duality for uncountable kappa (Theorem B.8, Corollaries B.10-B.11)"]
 
 [[source]]
 id = "HTT"
@@ -95,7 +95,7 @@ authors = "J. Lurie"
 title = "Higher Topos Theory"
 year = 2009
 locator_scheme = "theorem"
-locator = "Corollary 5.5.3.4; Proposition 5.5.3.13; Theorem 5.5.3.18; Definition 5.5.7.1; Proposition 5.5.7.2; Definition 5.5.7.5; Proposition 5.5.7.6; Notation 5.5.7.7; Propositions 5.5.7.8, 5.5.7.10, 5.5.7.11; Remark 5.5.7.9"
+locator = "Corollary 4.2.3.11; Proposition 4.4.2.6; Corollary 4.4.5.21; Corollary 5.3.4.15; Proposition 5.3.5.15; Proposition 5.4.1.2; Lemma 5.4.2.4; Lemma 5.4.6.5; Corollary 5.5.3.4; Proposition 5.5.3.8; Theorem 5.5.3.18; Definition 5.5.7.1; Proposition 5.5.7.2; Definition 5.5.7.5; Proposition 5.5.7.6; Notation 5.5.7.7; Propositions 5.5.7.8 and 5.5.7.10; Remark 5.5.7.9; Proposition 5.5.7.11"
 url = "https://www.math.ias.edu/~lurie/papers/HTT.pdf"
 fetched_from = "https://www.math.ias.edu/~lurie/papers/HTT.pdf"
 fetched_at = "2026-12-11T13:44:20Z"
@@ -104,4 +104,4 @@ licence_class = "author-page"
 status = "certified"
 accessed = "2026-12-11"
 version_note = "author PDF of 9 April 2017 (the version EnhancedDerivedSheaves cites); printed pages run 18 behind PDF pages (Section 5.5.7 begins on printed p. 501). The author version is the one read; the printed Annals of Mathematics Studies 170 edition was not compared."
-cited_for = ["Pr^L_kappa, Pr^R_kappa and their anti-equivalence (Definitions 5.5.7.1 and 5.5.7.5, Notation 5.5.7.7, Proposition 5.5.7.2)", "Gabriel-Ulmer duality (Propositions 5.5.7.8 and 5.5.7.10, Remark 5.5.7.9)", "Rex(kappa) has kappa-filtered colimits preserved by the forgetful functor (Proposition 5.5.7.11)", "limits and colimits in Pr^L and Pr^R_kappa (Corollary 5.5.3.4, Proposition 5.5.3.13, Theorem 5.5.3.18, Proposition 5.5.7.6)"]
+cited_for = ["Pr^L_kappa, Pr^R_kappa and their anti-equivalence (Definitions 5.5.7.1, 5.5.7.5, Notation 5.5.7.7, Proposition 5.5.7.2)", "Gabriel-Ulmer duality (Propositions 5.5.7.8, 5.5.7.10, Remark 5.5.7.9, Lemma 5.4.2.4)", "Rex(kappa) and its kappa-filtered colimits (Proposition 5.5.7.11, Corollary 4.4.5.21)", "limits and colimits in PrL, PrR and Pr^R_kappa (Corollary 5.5.3.4, Theorem 5.5.3.18, Proposition 5.5.7.6, Lemma 5.4.6.5)", "compact objects and colimit shapes (Corollaries 4.2.3.11, 5.3.4.15, Propositions 4.4.2.6, 5.3.5.15, 5.4.1.2)", "Fun^L presentable (Proposition 5.5.3.8)"]
