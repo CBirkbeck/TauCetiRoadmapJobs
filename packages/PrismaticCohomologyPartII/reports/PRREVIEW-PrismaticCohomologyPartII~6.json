@@ -1,0 +1,28 @@
+{
+ "review": {
+  "status": "accepted",
+  "reviewer": "independent-review-PRREVIEW-PrismaticCohomologyPartII~6",
+  "head": "2c3a763040cf74b7e2c14044fa9c26b2703a7170",
+  "pr": 5304,
+  "folder": "PrismaticCohomologyPartII",
+  "date": "2026-12-11",
+  "findings": 0,
+  "blocking": 0,
+  "corrections": 3,
+  "format_notes": 2,
+  "notes": "review of the change against main: 24 changed lines since 88b1f7a. Checked: every clause of the added section 3.27 and its three Checks by computation (q-de Rham to crystalline at p = 2, 3; diagonal A -> A x A; finite projective versus Tate-algebra base change; zero cases); BS22 Definition 15.1, Theorem 15.2 and Lemma 4.20 and BL22 Proposition 5.1.1, Example 5.1.4 and Remark 5.1.10 at their locators (seeded targets 3.27, 3.12, 3.13; the other twelve lie in untouched, unaffected text); the four supplier citations of 3.27 on main; the added consumer sentence against HabiroCohomologyFoundations 4.26 at this head; the pinned Tau Ceti and Mathlib for duplication; the description against the head. Previous review left no finding. Automatic checks all passed; dependency check 0 problems; Suggested.lean elaborates with no output and declares nothing. Three small corrections (Needs line of 3.27; consumer sentence wording; a description sentence the head contradicts) and two format notes, none blocking.",
+  "text": "d463ab53a7c15c7a",
+  "supplier_gaps": "add",
+  "carried": {
+   "from": "2c3a763040cf74b7e2c14044fa9c26b2703a7170",
+   "head": "3a37ecd765e1caa81570baa1fb0fa0a603339d40",
+   "findings": 3,
+   "lines": 2,
+   "folders": [
+    "PrismaticCohomologyPartII"
+   ],
+   "corrections": true,
+   "onto": "12c3aa2c83b235fd85f33077f98a7295803ccb56"
+  }
+ }
+}
