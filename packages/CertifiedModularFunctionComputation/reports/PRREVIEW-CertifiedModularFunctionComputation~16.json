@@ -1,0 +1,17 @@
+{
+ "review": {
+  "status": "needs_changes",
+  "reviewer": "independent-review-PRREVIEW-CertifiedModularFunctionComputation~16",
+  "head": "2b774ce57fcf1e60a024ed6ff70b044417d04b7d",
+  "pr": 5005,
+  "folder": "CertifiedModularFunctionComputation",
+  "date": "2026-12-11",
+  "findings": 2,
+  "blocking": 2,
+  "corrections": 0,
+  "format_notes": 1,
+  "notes": "incremental re-review of 84 changed lines since 0a41a95: the added subsection of 4.2 (graded-dimension specialization) read in full and its formulas computed (Heisenberg character, gauge cancellation, radius majorants, prefix control); its 11 backticked names searched at the pinned Mathlib and Tau Ceti (none found; DirectSum.sum_support_decompose found); VertexOperatorAlgebrasAndTensorCategories on main read for ownership (sections 1.1, 4.0, 5.1-5.3); the external repository's six files read only through a fetch helper. No seeded-sample target falls in the changed passage. Dependency check 0 problems; Suggested.lean elaborates with sorry the only warning; pull request text read against the head, no contradiction; automatic checks pass except two word-scanner hits on 'catalogue', set aside as false positives. The previous report had no open remark.",
+  "text": "54318ed36ffea00e",
+  "supplier_gaps": "add"
+ }
+}
