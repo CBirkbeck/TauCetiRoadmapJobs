@@ -1,0 +1,31 @@
+{
+ "review": {
+  "status": "accepted",
+  "reviewer": "independent-review-PRREVIEW-YangMillsConnectionsAndCaloricGauge~9",
+  "head": "0ef49f31f13186be19a0bc5ccf778f33708a2e2e",
+  "pr": 5317,
+  "folder": "YangMillsConnectionsAndCaloricGauge",
+  "date": "2026-12-11",
+  "findings": 0,
+  "blocking": 0,
+  "corrections": 2,
+  "format_notes": 2,
+  "notes": "incremental re-review of 9 changed lines since 5c0b808: both small corrections on the changed lines are repaired (the LieGroups §6.10 contract entry now cites OhTataru-TopClass Lemma 6.4, read at its locator with normalisation (6.3); §7.7 Needs and Layer 7 Dependencies name LieGroups §6.6, read at this head). Adversarial rows computed on SU(2), SO(3) and a non-simple sum. Title and description checked against the head (7 new units, 6 gap tokens closed, 7 READMEs and 3 Lean files): no contradiction. Seeded sample: no target in the changed passages. Automatic checks re-run: clean apart from 5 gaps inherited from main (one non-blocking remark) and the outside-folder check, set aside because the flagged folders are the pull request's own; depcheck 0 problems; Suggested.lean elaborates with sorry warnings only. Two small corrections and two format notes carried on untouched text.",
+  "text": "b8dd8ddaf25297c3",
+  "supplier_gaps": "add",
+  "carried": {
+   "from": "0ef49f31f13186be19a0bc5ccf778f33708a2e2e",
+   "head": "3b74168b8188d48172a92b19745138d719a6bdbd",
+   "findings": 2,
+   "lines": 145,
+   "folders": [
+    "YangMillsConnectionsAndCaloricGauge"
+   ],
+   "corrections": true
+  },
+  "rewrote": {
+   "from": "05a9bbe40111e181",
+   "to": "b8dd8ddaf25297c3"
+  }
+ }
+}

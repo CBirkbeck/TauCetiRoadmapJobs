@@ -652,8 +652,6 @@
             "where": "Theorem 3.11, lines 1358–1395; Uhlenbeck-LpCurvature Theorem 1.3"
           },
           "prerequisites": [
-            "gap:lp-neumann-ball",
-            "gap:lp-divcurl-normal-ball",
             "roadmap:PDE §1.4",
             "roadmap:PDE §1.6",
             "target:2.3",
@@ -841,7 +839,6 @@
             "where": "Theorem 1.5, lines 361–375, proof lines 1562–1617; OhTataru-Threshold Theorem 2.17, lines 1069–1075"
           },
           "prerequisites": [
-            "gap:hardy-inequality",
             "target:2.2",
             "target:2.5",
             "target:3.3",
@@ -877,7 +874,6 @@
             "where": "Proposition 1.6 and Remark 1.7, lines 397–405, proof lines 1666–1686 (constants added for disconnected G)"
           },
           "prerequisites": [
-            "gap:hardy-inequality",
             "target:2.2",
             "target:2.4",
             "target:2.5",
@@ -1034,7 +1030,6 @@
             "where": "(1.4), lines 238–255, 430–445"
           },
           "prerequisites": [
-            "gap:hardy-inequality",
             "target:1.4",
             "target:3.2",
             "target:5.1"
@@ -1436,7 +1431,6 @@
             "where": "Theorem 1.32, lines 910–918, proof lines 2268–2451; OhTataru-YMHF Theorem 6.10, lines 2905–2918; OhTataru-Threshold Theorem 1.6, lines 277–283"
           },
           "prerequisites": [
-            "gap:compact-su2-subalgebra",
             "target:1.6",
             "target:7.5",
             "target:7.6"
@@ -2278,69 +2272,5 @@
       "what": "covariant flows, energy identity, energy gap"
     }
   ],
-  "gaps": [
-  {
-    "slug": "lp-neumann-ball",
-    "title": "L^p Neumann problem on the unit ball",
-    "neededBy": [
-      "4.1"
-    ],
-    "detail": "For 1 < p < ∞, d ≥ 2, f ∈ L^p(B₁) and V ∈ W^{1,p}(B₁;ℝ^d) with ∫_{B₁} f = ∫_{∂B₁} ν·V: Δu = f in B₁, ∂_νu = ν·V on ∂B₁ has a solution u ∈ W^{2,p}(B₁), unique up to constants, with ‖∇u‖_{W^{1,p}} ≤ C(d,p)(‖f‖_{L^p} + ‖V‖_{W^{1,p}}).",
-    "needs": "For 1 < p < ∞, d ≥ 2, f ∈ L^p(B₁) and V ∈ W^{1,p}(B₁;ℝ^d) with ∫_{B₁} f = ∫_{∂B₁} ν·V: Δu = f in B₁, ∂_νu = ν·V on ∂B₁ has a solution u ∈ W^{2,p}(B₁), unique up to constants, with ‖∇u‖_{W^{1,p}} ≤ C(d,p)(‖f‖_{L^p} + ‖V‖_{W^{1,p}}).",
-    "supplier": "PDE",
-    "section": "Layer 5 (a new section on the L^p Neumann problem)"
-  },
-  {
-    "slug": "lp-divcurl-normal-ball",
-    "title": "L^p div–curl estimate with vanishing normal component on the unit ball",
-    "neededBy": [
-      "4.1"
-    ],
-    "detail": "For 1 < p < ∞, d ≥ 2 and every 1-form a ∈ W^{1,p}(B₁;ℝ^d) with x^ℓa_ℓ = 0 on ∂B₁: ‖a‖_{W^{1,p}(B₁)} ≤ C(d,p)(‖da‖_{L^p} + ‖∂^ℓa_ℓ‖_{L^p}).",
-    "needs": "For 1 < p < ∞, d ≥ 2 and every 1-form a ∈ W^{1,p}(B₁;ℝ^d) with x^ℓa_ℓ = 0 on ∂B₁: ‖a‖_{W^{1,p}(B₁)} ≤ C(d,p)(‖da‖_{L^p} + ‖∂^ℓa_ℓ‖_{L^p}).",
-    "supplier": "PDE",
-    "section": "Layer 5 (the same new section, as its second theorem)"
-  },
-  {
-    "slug": "hardy-inequality",
-    "title": "Hardy's inequality on ℝ^d",
-    "neededBy": [
-      "5.2",
-      "5.3",
-      "6.1"
-    ],
-    "detail": "For d ≥ 2, 1 ≤ p < d, u ∈ C_c^∞(ℝ^d): ‖u/|x|‖_{L^p} ≤ (p/(d−p))‖∇u‖_{L^p}, extended to Ẇ^{1,p}.",
-    "needs": "For d ≥ 2 and 1 ≤ p < d, ‖u/|x|‖_{L^p(ℝ^d)} ≤ (p/(d−p))‖∇u‖_{L^p(ℝ^d)} for u ∈ C_c^∞(ℝ^d), with extension to the homogeneous Sobolev closure.",
-    "supplier": "PDE",
-    "section": "§1.4 (a new item)"
-  },
-  {
-    "slug": "compact-su2-subalgebra",
-    "title": "Longest-root rank-one subalgebras attain the compact bracket norm",
-    "neededBy": [
-      "7.7"
-    ],
-    "detail": "For every noncommutative compact real Lie algebra with a prescribed ad-invariant positive inner product, the bracket constant γ₀ equals the largest root length, and its restriction to the normalised compact su(2) subalgebra of a longest root has the same value. LieGroups Layer 6 supplies the real root planes and normalised rank-one subalgebras; the requested addition is their metric extremality (OhTataru-TopClass line 2381–2401).",
-    "needs": "For every noncommutative compact real Lie algebra with a prescribed ad-invariant positive inner product, the bracket constant γ₀ equals the largest root length, and its restriction to the normalised compact su(2) subalgebra of a longest root has the same value.",
-    "supplier": "LieGroups",
-    "section": "Layer 6, Rank-one representatives (metric extremality)"
-  },
-  {
-    "slug": "vector-valued-wkp",
-    "title": "Finite-dimensional vector-valued Sobolev classes on Euclidean open sets",
-    "neededBy": [
-      "2.1"
-    ],
-    "detail": "For a finite-dimensional real normed space V, an open Ω ⊆ ℝ^d, every integer k ≥ 0 and 1 ≤ p ≤ ∞: the space W^{k,p}(Ω; V) of u ∈ L^p(Ω; V) whose iterated weak derivatives (TauCeti.HasWeakFDerivOn) of order ≤ k exist and lie in L^p, complete for the sum of the L^p norms of u and its derivatives, with a continuous linear equivalence to the product of dim V copies of TauCeti.Wkp of order k given by the coordinates in any basis of V and commuting with every iterated weak derivative (so the class does not depend on the basis), and the local class W^{k,p}_loc(Ω; V) of the u whose restriction to every ball with closure in Ω lies in W^{k,p}. Used in §2.1 and through it in Layers 2–5 and 7; the generic bridge belongs with PDE's Euclidean Sobolev spaces rather than with any one consumer.",
-    "needs": "For a finite-dimensional real normed space V, an open Ω ⊆ ℝ^d, every integer k ≥ 0 and 1 ≤ p ≤ ∞: the space W^{k,p}(Ω; V) of u ∈ L^p(Ω; V) whose iterated weak derivatives (TauCeti.HasWeakFDerivOn) of order ≤ k exist and lie in L^p, complete for the sum of the L^p norms of u and its derivatives, with a continuous linear equivalence to the product of dim V copies of TauCeti.Wkp of order k given by the coordinates in any basis of V and commuting with every iterated weak derivative (so the class does not depend on the basis), and the local class W^{k,p}_loc(Ω; V) of the u whose restriction to every ball with closure in Ω lies in W^{k,p}.",
-    "supplier": "PDE",
-    "section": "Layer 1 (a new section on finite-dimensional vector-valued Sobolev classes)"
-  },
-  {
-    "slug": "inhomogeneous-besov-partition",
-    "needs": "For every d ≥ 1, use the consistent inhomogeneous blocks Δ_{−1} = χ(D), Δ_j = ψ(2^{−j}D) for j ≥ 0, with Σ_{j≥−1}Δ_j = I, and supply §7.2's complete Besov norms and cutoff independence for this partition.",
-    "supplier": "PDE",
-    "section": "§7.1–§7.2 (the inhomogeneous partition and its Besov norms)"
-  }
-]
+  "gaps": []
 }
