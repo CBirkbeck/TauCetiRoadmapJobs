@@ -1,0 +1,17 @@
+{
+ "review": {
+  "status": "accepted",
+  "reviewer": "independent-review-PRREVIEW-ModpRepresentationsOfGL2OverLocalFields~7",
+  "head": "463f53a7f8839368bfc2b20fd7fa1efd8daceeab",
+  "pr": 5289,
+  "folder": "ModpRepresentationsOfGL2OverLocalFields",
+  "date": "2026-12-11",
+  "findings": 0,
+  "blocking": 0,
+  "corrections": 2,
+  "format_notes": 0,
+  "notes": "review of the change against main: 60 changed lines since e63e000. Checked the new section 5.7, its four list lines and two reference entries, and the one-word change of Suggested.lean, against BHHMS23 (section 2.4, Proposition 2.4.3 and proof, proof of Lemma 4.1.2 p. 27), DL21 Proposition 2.15 p. 14, LLHL19 Corollary 2.3.5 p. 15 and PadicLocalLanglandsForGL2Qp 4.12 at this head; the three Checks and three further instances recomputed (adversarial table with values). The previous review's finding R01, corrections C01 and C02 and note N01 are repaired; its C03 and C04 lie in untouched text and are carried as two small corrections for a separate pull request (inherited supplier gaps; section 4.2 route inputs). Seeded sample: only 3.2 and 5.4 lie in affected text, both checked. Automatic checks all passed; dependency check 0 problems; elaboration gives 7 sorry warnings only.",
+  "text": "2f7b92afc6492973",
+  "supplier_gaps": "add"
+ }
+}
