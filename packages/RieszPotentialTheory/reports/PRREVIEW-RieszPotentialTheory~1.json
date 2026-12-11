@@ -1,0 +1,17 @@
+{
+ "review": {
+  "status": "needs_changes",
+  "reviewer": "independent-review-PRREVIEW-RieszPotentialTheory~1",
+  "head": "90c5486ee2540d26402a96f1169aa1357ed22eb5",
+  "pr": 5420,
+  "folder": "RieszPotentialTheory",
+  "date": "2026-12-11",
+  "findings": 1,
+  "blocking": 1,
+  "corrections": 5,
+  "format_notes": 2,
+  "notes": "Full review. Sample: all ten sections 1.1-4.2; Landkof (83 of 87 locators) could not be read (paywalled), 6 of its locators corroborated by quotations in arXiv:2104.03733, Serfaty's 2 locators checked against the text. Adversarial pass recomputed the constants A(n,a), c_{n,a}, the composition constant, sphere potentials, the ball integral and capacity (n=1 and n=3), the sweeping measure's mass and potential, and every Check; no false statement found. Suggested.lean elaborates with 24 sorry warnings only; one-tactic probe closes rieszMutualEnergy_self; the domination principle elaborates when added (R01). Dependency check: 0 problems. 10 cross-roadmap citations resolved. Automatic checks: one form check failed (undeclared code-font names): 7 names are a format note, 5 set aside as Tau Ceti library names.",
+  "text": "bb723ee5687c043b",
+  "supplier_gaps": "add"
+ }
+}
