@@ -173,9 +173,9 @@
      "id": "1.3.2",
      "kind": "theorem",
      "name": "CategoryTheory.Bicategory.isUnitOfAdjunction_of_fullyFaithful_postcomp",
-     "statement": "Prove the recognition of units with fully faithful right adjoint (Kerodon, Prop. 6.1.4.6, tag 02DK). Let `η : 𝟙 C ⟶ f ≫ g` be such that the whiskerings `f ◁ η : f ≫ 𝟙 D ⟶ f ≫ g ≫ f` (up to the unitor) and `η ▷ g : g ⟶ g ≫ f ≫ g` (up to the unitor) are isomorphisms, and such that postcomposition with `g`, `(T ⟶ D) ⥤ (T ⟶ C)`, is fully faithful for every object `T`. Then `η` is the unit of an adjunction whose counit is an isomorphism.",
+     "statement": "Prove the recognition of units with fully faithful right adjoint (Kerodon, Prop. 6.1.4.6, tag 02DK). Let `η : 𝟙 C ⟶ f ≫ g` be such that the whiskerings `η ▷ f : 𝟙 C ≫ f ⟶ (f ≫ g) ≫ f` and `g ◁ η : g ≫ 𝟙 C ⟶ g ≫ f ≫ g` are isomorphisms, and such that postcomposition with `g`, `(T ⟶ D) ⥤ (T ⟶ C)`, is fully faithful for every object `T`. Then `η` is the unit of an adjunction whose counit is an isomorphism.",
      "hypotheses": [
-      "Let `η : 𝟙 C ⟶ f ≫ g` be such that the whiskerings `f ◁ η : f ≫ 𝟙 D ⟶ f ≫ g ≫ f` (up to the unitor) and `η ▷ g : g ⟶ g ≫ f ≫ g` (up to the unitor) are isomorphisms, and such that postcomposition with `g`, `(T ⟶ D) ⥤ (T ⟶ C)`, is fully faithful for every object `T`."
+      "Let `η : 𝟙 C ⟶ f ≫ g` be such that the whiskerings `η ▷ f : 𝟙 C ≫ f ⟶ (f ≫ g) ≫ f` and `g ◁ η : g ≫ 𝟙 C ⟶ g ≫ f ≫ g` are isomorphisms, and such that postcomposition with `g`, `(T ⟶ D) ⥤ (T ⟶ C)`, is fully faithful for every object `T`."
      ],
      "locator": {
       "source": "Kerodon",
@@ -193,7 +193,7 @@
      "id": "1.3.3",
      "kind": "theorem",
      "name": "CategoryTheory.Bicategory.Adjunction.isIso_counit_tfae",
-     "statement": "Prove the characterization of invertible counits (Kerodon, Prop. 6.1.4.7, tag 02DL). For an adjunction `(η, ε)` between `f` and `g` the following are equivalent: (1) `ε` is an isomorphism; (1′) the 1-morphism `g ≫ f : D ⟶ D` is an equivalence of `ℬ`; (2) `f ◁ η` and `η ▷ g` are isomorphisms and postcomposition with `f`, `(T ⟶ C) ⥤ (T ⟶ D)`, is essentially surjective for every object `T`; (2′) `η ▷ g` is an isomorphism and the composite of postcomposition with `g` and with `f`, `(T ⟶ D) ⥤ (T ⟶ D)`, is essentially surjective for every `T`; (3) postcomposition with `g`, `(T ⟶ D) ⥤ (T ⟶ C)`, is fully faithful for every `T`; (3′) postcomposition with `g`, `(D ⟶ D) ⥤ (D ⟶ C)`, is fully faithful. Part of the target is the lemma it uses for (1′) ⇒ (1) (Kerodon, Prop. 2.1.5.23, tag 02AQ, read in the opposite monoidal category): in a monoidal category, a comonoid object whose underlying object is invertible has an invertible counit.",
+     "statement": "Prove the characterization of invertible counits (Kerodon, Prop. 6.1.4.7, tag 02DL). For an adjunction `(η, ε)` between `f` and `g` the following are equivalent: (1) `ε` is an isomorphism; (1′) the 1-morphism `g ≫ f : D ⟶ D` is an equivalence of `ℬ`; (2) `η ▷ f` and `g ◁ η` are isomorphisms and postcomposition with `f`, `(T ⟶ C) ⥤ (T ⟶ D)`, is essentially surjective for every object `T`; (2′) `g ◁ η` is an isomorphism and the composite of postcomposition with `g` and with `f`, `(T ⟶ D) ⥤ (T ⟶ D)`, is essentially surjective for every `T`; (3) postcomposition with `g`, `(T ⟶ D) ⥤ (T ⟶ C)`, is fully faithful for every `T`; (3′) postcomposition with `g`, `(D ⟶ D) ⥤ (D ⟶ C)`, is fully faithful. Part of the target is the lemma it uses for (1′) ⇒ (1) (Kerodon, Prop. 2.1.5.23, tag 02AQ, read in the opposite monoidal category): in a monoidal category, a comonoid object whose underlying object is invertible has an invertible counit.",
      "hypotheses": [
       "For an adjunction `(η, ε)` between `f` and `g` the following are equivalent: (1) `ε` is an isomorphism;"
      ],
@@ -205,6 +205,7 @@
       "target:1.1.2",
       "target:1.3.2",
       "tauceti:Bicategory.Adjunction.postcomp",
+      "tauceti:Bicategory.Adjunction.postcomp_counit_app",
       "mathlib:CategoryTheory.Adjunction.counit_isIso_of_R_fully_faithful",
       "mathlib:CategoryTheory.Adjunction.fullyFaithfulROfIsIsoCounit",
       "mathlib:CategoryTheory.Functor.FullyFaithful"
@@ -1099,22 +1100,32 @@
     {
      "id": "6.1.4",
      "kind": "theorem",
-     "name": "SSet.QCat.isRightAdjoint_coslice",
-     "statement": "Prove that adjoints pass to coslices (Kerodon, Cor. 6.2.6.6, tag 02KD). If `G : D → C` admits a left adjoint and `u : K → D` is a diagram, the induced functor `D_{u/} → C_{(G ∘ u)/}` admits a left adjoint.",
+     "name": "SSet.QCat.isRightAdjoint_slice",
+     "statement": "Prove that adjoints pass to slices (Kerodon, Cor. 6.2.6.6, tag 02KD). If `G : D → C` admits a left adjoint and `u : K → D` is a diagram, the induced functor `D_{/u} → C_{/(G ∘ u)}` admits a left adjoint. Dually, if `F : C → D` admits a right adjoint and `u : K → C` is a diagram, the induced functor `C_{u/} → D_{(F ∘ u)/}` admits a right adjoint.",
      "hypotheses": [
-      "If `G : D → C` admits a left adjoint and `u : K → D` is a diagram, the induced functor `D_{u/} → C_{(G ∘ u)/}` admits a left adjoint."
+      "If `G : D → C` admits a left adjoint and `u : K → D` is a diagram, the induced functor `D_{/u} → C_{/(G ∘ u)}` admits a left adjoint.",
+      "Dually, if `F : C → D` admits a right adjoint and `u : K → C` is a diagram, the induced functor `C_{u/} → D_{(F ∘ u)/}` admits a right adjoint."
      ],
      "locator": {
       "source": "Kerodon",
       "where": "Kerodon, Cor. 6.2.6.6, tag 02KD"
      },
      "prerequisites": [
+      "target:2.1.2",
       "target:6.1.3",
       "roadmap:InfinityCategoryFoundations §11.3.11 (tag 02HG)",
-      "tauceti:SSet.coslice"
+      "tauceti:SSet.slice",
+      "tauceti:SSet.coslice",
+      "tauceti:SSet.coslice.opSliceIso"
      ],
      "api": [],
-     "tests": []
+     "tests": [
+      {
+       "name": "6.1.4 Check 1",
+       "kind": "non-example",
+       "statement": "Right adjoints need not pass to coslices. Let `D = {⊥, d, e, x, y}` be the poset with `⊥` least and `d, e < x, y`, `d`, `e` incomparable and `x`, `y` incomparable, let `C = [1] = {0 < 1}`, and let `G` send `⊥, d ↦ 0` and `e, x, y ↦ 1`. Then `N(G)` has the left adjoint `N(F)` with `F(0) = ⊥` and `F(1) = e`, the least element of `G⁻¹(1)` (§2.2.1, Checks). At the vertex `u = d` the slice functor `{⊥, d} → {0}` has the left adjoint `0 ↦ ⊥`, as the theorem says, while the coslice functor `D_{d/} = {d, x, y} → C_{0/} = [1]` has none: by §3.1.1 on `π₀`, a left adjoint `F′` would satisfy `F′(1) ≤ z` exactly when `1 ≤ G(z)`, that is for `z ∈ {x, y}`, so `F′(1)` would be a least element of `{x, y}`. The dual form at `u = 1` holds: `C_{1/} = {1} → D_{e/} = {e, x, y}` has the right adjoint constant at `1`."
+      }
+     ]
     },
     {
      "id": "6.2.1",

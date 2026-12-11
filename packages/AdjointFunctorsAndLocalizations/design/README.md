@@ -134,9 +134,9 @@ tag 02CQ). For `η : 𝟙 C ⟶ f ≫ g` the following are equivalent: (1) for e
 lift of `𝟙 C` along `g`; (3) `η` is the unit of an adjunction. Moreover the counit `ε` of an adjunction with unit `η`
 is unique. The route: (3) ⇒ (1) is `Bicategory.Adjunction.homEquiv₂`; (1) ⇔ (2) is the definition of an absolute
 Kan lift unwound with `T` and `c` varying; (2) ⇒ (3) is `LeftLift.IsAbsKan.adjunction`, whose unit is `η`; for
-uniqueness, both counits are the right adjunct preimage of the inverse right unitor of `g` (Kerodon, Ex. 6.1.2.3,
-tag 02CS). For categories, (1) at `T` the terminal category is the bijectivity of
-`Hom_D(F X, Y) → Hom_C(X, G Y)` (Kerodon, Variant 6.1.2.11, tag 02D0).
+uniqueness, both counits are the preimage, under the right-adjunct map at `T = D`, `c = g`, `d = 𝟙 D`, of the inverse
+left unitor `(λ_ g).inv : g ⟶ 𝟙 D ≫ g` (Kerodon's `ρ_g⁻¹`, Ex. 6.1.2.3, tag 02CS). For categories, (1) at `T` the
+terminal category is the bijectivity of `Hom_D(F X, Y) → Hom_C(X, G Y)` (Kerodon, Variant 6.1.2.11, tag 02D0).
 
 *Needs:* §1.1.1; Mathlib `Bicategory.Adjunction.homEquiv₂`, `CategoryTheory.Bicategory.LeftLift`,
 `LeftLift.IsAbsKan.adjunction`, `Adjunction.isAbsoluteLeftKanLift`.
@@ -204,19 +204,20 @@ and its version in the 1-cell opposite; (3) applies (1) in `ℬ` and in its 2-ce
   asking only one of `η`, `ε` to be invertible gets wrong.
 
 **1.3.2.** Prove the recognition of units with fully faithful right adjoint (Kerodon, Prop. 6.1.4.6, tag 02DK). Let
-`η : 𝟙 C ⟶ f ≫ g` be such that the whiskerings `f ◁ η : f ≫ 𝟙 D ⟶ f ≫ g ≫ f` (up to the unitor) and
-`η ▷ g : g ⟶ g ≫ f ≫ g` (up to the unitor) are isomorphisms, and such that postcomposition with `g`,
+`η : 𝟙 C ⟶ f ≫ g` be such that the whiskerings `η ▷ f : 𝟙 C ≫ f ⟶ (f ≫ g) ≫ f` and
+`g ◁ η : g ≫ 𝟙 C ⟶ g ≫ f ≫ g` are isomorphisms, and such that postcomposition with `g`,
 `(T ⟶ D) ⥤ (T ⟶ C)`, is fully faithful for every object `T`. Then `η` is the unit of an adjunction whose counit is an
 isomorphism. The route (Kerodon's): define `ε` as the unique 2-morphism with `ε ▷ g` the composite of
-`(η ▷ g)⁻¹` with the unitors, using full faithfulness at `T = D`; verify the two triangle identities, the second by
-faithfulness; `ε` is invertible because `ε ▷ g` is and postcomposition with `g` is fully faithful, hence conservative.
+`(g ◁ η)⁻¹` with the associator and the unitors, using full faithfulness at `T = D`; verify the two triangle
+identities, the second by faithfulness; `ε` is invertible because `ε ▷ g` is and postcomposition with `g` is fully
+faithful, hence conservative.
 
 *Needs:* §1.1.1; Mathlib `CategoryTheory.Bicategory.postcomp`, `CategoryTheory.Functor.FullyFaithful`.
 
 **1.3.3.** Prove the characterization of invertible counits (Kerodon, Prop. 6.1.4.7, tag 02DL). For an adjunction
 `(η, ε)` between `f` and `g` the following are equivalent: (1) `ε` is an isomorphism; (1′) the 1-morphism
-`g ≫ f : D ⟶ D` is an equivalence of `ℬ`; (2) `f ◁ η` and `η ▷ g` are isomorphisms and postcomposition with `f`,
-`(T ⟶ C) ⥤ (T ⟶ D)`, is essentially surjective for every object `T`; (2′) `η ▷ g` is an isomorphism and the composite
+`g ≫ f : D ⟶ D` is an equivalence of `ℬ`; (2) `η ▷ f` and `g ◁ η` are isomorphisms and postcomposition with `f`,
+`(T ⟶ C) ⥤ (T ⟶ D)`, is essentially surjective for every object `T`; (2′) `g ◁ η` is an isomorphism and the composite
 of postcomposition with `g` and with `f`, `(T ⟶ D) ⥤ (T ⟶ D)`, is essentially surjective for every `T`; (3)
 postcomposition with `g`, `(T ⟶ D) ⥤ (T ⟶ C)`, is fully faithful for every `T`; (3′) postcomposition with `g`,
 `(D ⟶ D) ⥤ (D ⟶ C)`, is fully faithful. Part of the target is the lemma it uses for (1′) ⇒ (1) (Kerodon,
@@ -224,13 +225,14 @@ Prop. 2.1.5.23, tag 02AQ, read in the opposite monoidal category): in a monoidal
 underlying object is invertible has an invertible counit. The route: (1) ⇒ (1′) is immediate; (1′) ⇒ (1) because
 `g ≫ f` is a comonoid of the monoidal category `D ⟶ D` with counit `ε`; (1) ⇒ (2) ⇒ (2′) ⇒ (3) as in Kerodon, using
 §1.1.2 for (2′) ⇒ (3); (3) ⇒ (3′) is the case `T = D`; (3′) ⇒ (1) and (1) ⇒ (3) because the counit of the adjunction
-of hom-categories `postcomp f ⊣ postcomp g` (Tau Ceti `Bicategory.Adjunction.postcomp`) at `d` is `ε ▷ d` up to
-unitors, so that it is invertible exactly when postcomposition with `g` is fully faithful
+of hom-categories `postcomp f ⊣ postcomp g` (Tau Ceti `Bicategory.Adjunction.postcomp`) at `d : T ⟶ D` is `d ◁ ε`
+up to the associator and the right unitor (Tau Ceti `Bicategory.Adjunction.postcomp_counit_app`), so that it is
+invertible exactly when postcomposition with `g` is fully faithful
 (`CategoryTheory.Adjunction.counit_isIso_of_R_fully_faithful`, `CategoryTheory.Adjunction.fullyFaithfulROfIsIsoCounit`).
 
-*Needs:* §1.1.2, §1.3.2; Tau Ceti `Bicategory.Adjunction.postcomp`; Mathlib
-`CategoryTheory.Adjunction.counit_isIso_of_R_fully_faithful`, `CategoryTheory.Adjunction.fullyFaithfulROfIsIsoCounit`,
-`CategoryTheory.Functor.FullyFaithful`.
+*Needs:* §1.1.2, §1.3.2; Tau Ceti `Bicategory.Adjunction.postcomp`, `Bicategory.Adjunction.postcomp_counit_app`;
+Mathlib `CategoryTheory.Adjunction.counit_isIso_of_R_fully_faithful`,
+`CategoryTheory.Adjunction.fullyFaithfulROfIsIsoCounit`, `CategoryTheory.Functor.FullyFaithful`.
 
 ### 1.4 Duality in monoidal categories
 
@@ -701,8 +703,8 @@ fibration, and then every functor given by contravariant transport along `0 → 
 right adjoint `L′` (the `E₀`-coreflection functor), so `F` has the right adjoint `L′ ∘ ι₁` (§2.2.2 (2)), a
 contravariant transport functor (§5.1.1 (3)); a functor isomorphic to a right adjoint is one (§2.1.2), and any two
 contravariant transport functors are isomorphic (Part CartesianFibrations §3.1.9, tag 019X). Conversely, given a
-counit `ε`, the composite `G(Z) → F(G(Z)) → Z` of the cocartesian edge at `G(Z)` with `ε_Z` is `U`-cartesian, by the
-criterion of Part CartesianFibrations §1.2.3 and §3.1.1.
+counit `ε`, the composite `G(Z) → F(G(Z)) → Z` of the cocartesian edge at `G(Z)` with `ε_Z` is `U`-cartesian, by
+§3.1.1 and the criterion of Part CartesianFibrations §1.2.3.
 
 *Needs:* §2.1.2, §2.2.2, §3.1.1, §4.2.3, §5.1.1; Part CartesianFibrations §1.2.3 (tag 01TQ), §3.1.6 (tag 01VS), §3.1.9
 (tag 019X).
@@ -824,12 +826,28 @@ Straightening §4.2.1 and Part CartesianFibrations §7.3, tag 02GX); (4) ⇒ (5)
 (tag 02J8), §5.7.9 (tag 038J); Part CartesianFibrations §7.3 (tag 02GX); Part InfinityCategoryFoundations §5.6 (tag
 018K), §11.3 (tag 02HM).
 
-**6.1.4.** Prove that adjoints pass to coslices (Kerodon, Cor. 6.2.6.6, tag 02KD). If `G : D → C` admits a left adjoint
-and `u : K → D` is a diagram, the induced functor `D_{u/} → C_{(G ∘ u)/}` admits a left adjoint. The route: by
-§6.1.3 (3) it suffices that the relevant fiber products, which are slices of `D ×_C C_{X/}`, have initial objects
-(Part InfinityCategoryFoundations §11.3.11, tag 02HG).
+**6.1.4.** Prove that adjoints pass to slices (Kerodon, Cor. 6.2.6.6, tag 02KD). If `G : D → C` admits a left adjoint
+and `u : K → D` is a diagram, the induced functor `D_{/u} → C_{/(G ∘ u)}` admits a left adjoint. Dually, if
+`F : C → D` admits a right adjoint and `u : K → C` is a diagram, the induced functor `C_{u/} → D_{(F ∘ u)/}` admits a
+right adjoint. The route: by §6.1.3 (3) it suffices that for every object `X̃` of `C_{/(G ∘ u)}`, with image `X` in
+`C`, the fiber product `D_{/u} ×_{C_{/(G ∘ u)}} (C_{/(G ∘ u)})_{X̃/}` has an initial object; it is the slice
+`(D ×_C C_{X/})_{/ũ}` over the diagram `ũ : K → D ×_C C_{X/}` that `u` and `X̃` determine, and the initial object of
+`D ×_C C_{X/}` given by §6.1.3 (3) lifts to an initial object of that slice (Part InfinityCategoryFoundations
+§11.3.11, tag 02HG, its dual form). The dual statement follows by passing to opposites (§2.1.2), which exchange
+slices and coslices (Tau Ceti `SSet.coslice.opSliceIso`).
 
-*Needs:* §6.1.3; Part InfinityCategoryFoundations §11.3.11 (tag 02HG); Tau Ceti `SSet.coslice`.
+*Needs:* §2.1.2, §6.1.3; Part InfinityCategoryFoundations §11.3.11 (tag 02HG); Tau Ceti `SSet.slice`,
+`SSet.coslice`, `SSet.coslice.opSliceIso`.
+
+**Checks.**
+- Right adjoints need not pass to coslices. Let `D = {⊥, d, e, x, y}` be the poset with `⊥` least and `d, e < x, y`,
+  `d`, `e` incomparable and `x`, `y` incomparable, let `C = [1] = {0 < 1}`, and let `G` send `⊥, d ↦ 0` and
+  `e, x, y ↦ 1`. Then `N(G)` has the left adjoint `N(F)` with `F(0) = ⊥` and `F(1) = e`, the least element of
+  `G⁻¹(1)` (§2.2.1, Checks). At the vertex `u = d` the slice functor `{⊥, d} → {0}` has the left adjoint `0 ↦ ⊥`, as
+  the theorem says, while the coslice functor `D_{d/} = {d, x, y} → C_{0/} = [1]` has none: by §3.1.1 on `π₀`, a
+  left adjoint `F′` would satisfy `F′(1) ≤ z` exactly when `1 ≤ G(z)`, that is for `z ∈ {x, y}`, so `F′(1)` would be
+  a least element of `{x, y}`. The dual form at `u = 1` holds: `C_{1/} = {1} → D_{e/} = {e, x, y}` has the right
+  adjoint constant at `1`.
 
 ### 6.2 The space of adjoints
 
@@ -1485,13 +1503,14 @@ and the composite is a localization at the union by §8.1.5 (1), after checking 
 
 - For a left fibration `U : E → C` and a localization `C → C′`, the pullback of a left fibration over `C′` is a
   localization at `U⁻¹(W)` (§11.1.3).
-- The projection `C × K → C` for a weakly contractible `K` is a localization at the edges with degenerate image in
-  `C` (§11.1.2).
+- The projection `C × K → C` for a weakly contractible simplicial set `K` is a localization at the edges with
+  degenerate image in `C`: `K → Δ[0]` is a localization at all edges (§8.1.4), and §8.3.1 takes the product with `C`.
+  When `K` is an ∞-category the projection is a cocartesian fibration with fibers `K`, and §11.1.2 gives the same.
 
 ### Dependencies
 
-Layer 8 (§8.1.1–§8.1.5). Part CartesianFibrations §1.1.3, §1.3.3, §1.3.9, §1.3.12, §2.2.3, §2.3.10, §6.1.4, §6.1.6,
-§6.1.7, §6.3.1, §7.3.3. Part InfinityCategoryFoundations §5.2.3, §8.3.10.
+Layer 8 (§8.1.1–§8.1.5, §8.3.1). Part CartesianFibrations §1.1.3, §1.3.3, §1.3.9, §1.3.12, §2.2.3, §2.3.10, §6.1.4,
+§6.1.6, §6.1.7, §6.3.1, §7.3.3. Part InfinityCategoryFoundations §5.2.3, §8.3.10.
 
 ## Layer 12: Universally localizing morphisms
 
@@ -1837,15 +1856,16 @@ sections named below are kept variants, each differing as its clause says, and t
   `SSet.mappingSpace`, `SSet.Edge.isEquivalence_of_kanComplex`, `SSet.ihomObj₀Equiv`,
   `SSet.HomotopyCategory.homMk_surjective`, `SSet.HomotopyCategory.homMk_eq_homMk_iff`, `SSet.isEquivalence_ihomHoFunctor_nerve`,
   `SSet.core`, `SSet.coreHomEquiv`, `SSet.CategoricalFibration.fibration_core_map`, `SSet.slice`, `SSet.coslice`,
-  `SSet.coslice.restrictionMap`, `SSet.comma` (the comma simplicial set `A ×_B B_{b/}`), `SSet.ihomOver`,
-  `SSet.isom`.
+  `SSet.coslice.restrictionMap`, `SSet.coslice.opSliceIso` (the coslice as the opposite of the slice of the
+  opposite), `SSet.comma` (the comma simplicial set `A ×_B B_{b/}`), `SSet.ihomOver`, `SSet.isom`.
 - Fibrations: `SSet.CartesianFibration`, `SSet.CoCartesianFibration`, `SSet.CoCartesianTransport`.
 - Homotopy theory: `SSet.IsWeakHomotopyEquivalence` (bijections on `π₀ Fun(−, Z)` for Kan complexes `Z`),
   `SSet.IsWeaklyContractible`, `SSet.not_isWeaklyContractible_boundary_two`,
   `SSet.isClosedEmbedding_toTop_map_boundary_ι`, `SSet.range_toTopHomeo_comp_toTop_map_boundary_ι`,
   `TauCeti.not_contractibleSpace_sphere`.
-- Bicategories: `Bicategory.Adjunction.precomp`, `Bicategory.Adjunction.postcomp`, `Pseudofunctor.liftAdjunction`,
-  `Pseudofunctor.adjunctionEquiv`, `TauCeti.Bicategory.Co` (the 2-cell dual).
+- Bicategories: `Bicategory.Adjunction.precomp`, `Bicategory.Adjunction.postcomp` with its counit
+  `Bicategory.Adjunction.postcomp_counit_app` (at `d` it is `d ◁ ε` between the associator and the right unitor),
+  `Pseudofunctor.liftAdjunction`, `Pseudofunctor.adjunctionEquiv`, `TauCeti.Bicategory.Co` (the 2-cell dual).
 - Subdivision: `TauCeti.SSet.lastVertex`, `TauCeti.SSet.lastVertex_stdSimplex`.
 
 ### From TauCetiRoadmap.InfinityCategoryFoundations
