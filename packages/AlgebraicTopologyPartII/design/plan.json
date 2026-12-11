@@ -4015,10 +4015,82 @@
   ],
   "gaps": [
     {
-      "slug": "configuration-carrier-generality",
-      "needs": "Extend §IG.5.1 ordered/unordered configuration carriers and their embedding functoriality to every topological space, reserving Hausdorffness for the covering theorem, and represent formal monic degree-m polynomials by coefficient tuples over every ring, including the zero ring, with the S_m action exposed as the left action (σ·x)(i)=x(σ⁻¹i).",
-      "supplier": "InverseGaloisAndArithmeticFundamentalGroups",
-      "section": "IG.5.1"
+      "slug": "finite-group-borel-approximation",
+      "needs": "In §7.6b, expose the finite Borel approximation used for equivariant purity: for G=C₂ acting on a locally complete finite-atlas semialgebraic V over a real closed field and antipodally on S^s with s≥1, an invariant closed semialgebraic Z and an equivariant abelian sheaf F, descend pr_V*F to F_s on V_s=(V×S^s)/G and prove H_G,Z^i(V,F)≅H^i_(Z_s)(V_s,F_s) for i<s, where Z_s=(Z×S^s)/G, compatibly with the equatorial inclusions as s increases.",
+      "supplier": "MotivesAndAlgebraicCycles",
+      "section": "7.6b"
+    },
+    {
+      "slug": "finite-group-ext-stalk",
+      "needs": "For a finite group Γ acting trivially on a ringed space X, in the category of equivariant abelian sheaves identify each stalk of internal Ext^q from the constant equivariant ℤ with H^q(Γ,F_x), naturally in restriction, using the bar resolution with finite rank in each degree (periodic for C₂).",
+      "supplier": "SchemeAndStackFoundations",
+      "section": "2.23"
+    },
+    {
+      "slug": "real-closed-semialgebraic-geometry",
+      "needs": "Extend A4.1’s finite compatible semialgebraic triangulation and dimension comparison to every real closed field, with compatibility for finite marked families and real closed extensions; noncompact locally closed sets are unions of open simplices in finite models.",
+      "supplier": "AffineMorseLefschetz",
+      "section": "A4.1"
+    },
+    {
+      "slug": "configuration-cover-comparison",
+      "needs": "Expose §§3.5–3.7 on the ordered-root S_m torsor and its rational representation local systems, with finite-cover descent, geometric Frobenius, scalar extension, compact supports and Poincaré duality compatible in one comparison diagram with InverseGaloisAndArithmeticFundamentalGroups §§IG.0.T2–IG.0.T4.",
+      "supplier": "EtaleDualityAndPerverseSheaves",
+      "section": "3.5–3.7"
+    },
+    {
+      "slug": "semialgebraic-free-quotient-geometry",
+      "needs": "In §7.6a, construct the locally complete finite-atlas semialgebraic quotient V/G for a finite free semialgebraic action on a separated locally complete finite-atlas semialgebraic V over any real closed field, with its finite covering projection, invariant-open restrictions and real-closed-extension compatibility.",
+      "supplier": "MotivesAndAlgebraicCycles",
+      "section": "7.6a"
+    },
+    {
+      "slug": "semialgebraic-equivariant-sites",
+      "needs": "In §7.6a, expose extension by zero on invariant semialgebraic opens, the free-quotient comparison H_G(V,F)≅H(V/G,F_desc) for finite free actions and descended coefficients, and the regular induced-coefficient comparison H_G(V,F⊗ℤ[G])≅H(V,F), with their restriction and support maps.",
+      "supplier": "MotivesAndAlgebraicCycles",
+      "section": "7.6a"
+    },
+    {
+      "slug": "semialgebraic-support-dimension",
+      "needs": "In §7.6a, for a locally complete finite-atlas semialgebraic space V of dimension d over a real closed field, a closed semialgebraic Z and an abelian sheaf F, prove H_Z^i(V,F)=0 for i>d, naturally under real closed extension and the ordinary supported comparison over ℝ.",
+      "supplier": "MotivesAndAlgebraicCycles",
+      "section": "7.6a"
+    },
+    {
+      "slug": "semialgebraic-fixed-point-trace",
+      "needs": "In §7.6b, for a semialgebraically complete finitely triangulated space V over any real closed field and a continuous semialgebraic self-map h without fixed points, prove that the alternating rational cohomology trace is zero, compatibly with real closed extension and ordinary singular comparison over ℝ (BRUMFIEL, pp.163–169, uncertified locator).",
+      "supplier": "MotivesAndAlgebraicCycles",
+      "section": "7.6b"
+    },
+    {
+      "slug": "semialgebraic-duality-coefficients",
+      "needs": "Expose §7.6b on locally complete finite-atlas semialgebraic homology manifolds with arbitrary commutative noetherian coefficient rings, the bounded locally constant orientation formula, definably proper supports and trace adjunction, and two-sided perfect duality for finite-stalk local systems.",
+      "supplier": "MotivesAndAlgebraicCycles",
+      "section": "7.6b"
+    },
+    {
+      "slug": "supported-steenrod-comparison",
+      "needs": "Expose §7.6b Steenrod squares on ordinary, relative, equivariant and supported semialgebraic cohomology with instability, Adem relations, Sq¹ as reduced integral Bockstein, finite Borel and real-closed-extension compatibility, and the Thom identity.",
+      "supplier": "MotivesAndAlgebraicCycles",
+      "section": "7.6b"
+    },
+    {
+      "slug": "rational-commutative-hspace-hopf",
+      "needs": "Extend §3.37 for connected homotopy-associative, homotopy-commutative H-spaces of CW type with finite-type rational homology: rational Hurewicz extends to the Hopf algebra isomorphism from the free graded-commutative algebra on positive rational homotopy to rational homology, whose degreewise dual identifies cohomology with the free graded-commutative algebra on dual rational homotopy.",
+      "supplier": "StableHomotopyKTheory",
+      "section": "3.37"
+    },
+    {
+      "slug": "semialgebraic-ext-stalk",
+      "needs": "In §7.6a, extend the finite-group internal Ext-stalk comparison of SchemeAndStackFoundations §2.23 to the finite-cover semialgebraic site with trivial action on the base, for stalk functors at points of its topos, using the degreewise finite-rank bar resolution, compatibly with restriction and with the ordinary comparison over ℝ.",
+      "supplier": "MotivesAndAlgebraicCycles",
+      "section": "7.6a"
+    },
+    {
+      "slug": "steenrod-conjugated-real-pushforward",
+      "needs": "In §7.6b, for a proper map f:Y→X of smooth irreducible R-varieties over any real closed R and every integer degree n, with m=n+2(dim X−dim Y), prove that restriction of complex equivariant mod-two Gysin to total fixed-locus coordinates equals Sq∘f_(R,*)∘Sq⁻¹ from coordinates 0≤p≤n to 0≤p≤m, compatibly with real closed extension (BW Proposition 1.22, BW lines 1130–1148).",
+      "supplier": "MotivesAndAlgebraicCycles",
+      "section": "7.6b"
     }
   ],
   "sourceIssues": [
