@@ -1,0 +1,29 @@
+{
+ "review": {
+  "status": "accepted",
+  "reviewer": "independent-review-PRREVIEW-SmoothRepresentationsOfLocalGroupsPartII~11",
+  "head": "3b74168b8188d48172a92b19745138d719a6bdbd",
+  "pr": 5317,
+  "folder": "SmoothRepresentationsOfLocalGroupsPartII",
+  "date": "2026-12-11",
+  "findings": 0,
+  "blocking": 0,
+  "corrections": 1,
+  "format_notes": 1,
+  "notes": "incremental re-review of 0 changed lines since 5c5a00d. Checked: the pull request's title and description against this head (counts of units, gaps and files; the rows and notes about this roadmap resolved against the consumers on main; one sentence out of date since #5313 merged, C01); the previous format note (carried); the automatic checks (all passed), the dependency check (0 problems) and the elaboration of Suggested.lean (eight sorry warnings only). No passage of the folder changed, so the seeded sample falls in no changed passage and no source was re-read.",
+  "text": "b8dd8ddaf25297c3",
+  "supplier_gaps": "add",
+  "carried": {
+   "from": "3b74168b8188d48172a92b19745138d719a6bdbd",
+   "head": "3b74168b8188d48172a92b19745138d719a6bdbd",
+   "findings": 1,
+   "lines": 0,
+   "folders": [],
+   "corrections": true
+  },
+  "rewrote": {
+   "from": "a66efba24ef6d2cf",
+   "to": "a0d27b8f91845de7"
+  }
+ }
+}
