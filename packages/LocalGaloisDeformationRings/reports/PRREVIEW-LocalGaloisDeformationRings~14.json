@@ -1,0 +1,28 @@
+{
+ "review": {
+  "status": "accepted",
+  "reviewer": "independent-review-PRREVIEW-LocalGaloisDeformationRings~14",
+  "head": "010f360b56b3fd18d7e4cc4e9dbccac5d04be32b",
+  "pr": 5277,
+  "folder": "LocalGaloisDeformationRings",
+  "date": "2026-12-11",
+  "findings": 0,
+  "blocking": 0,
+  "corrections": 1,
+  "format_notes": 1,
+  "notes": "review of the change against main: 20 changed lines since d2ef351. Checked the added section 1.26 (statement, descent route, three Checks, needs and source lines) against BIP23 arXiv v2 at section 1.4, Corollaries 3.38, 4.19, 4.21, 4.22 and the proof of Lemma 6.3, and Stacks tag 033G; its internal citations 1.1, 1.12, 1.16, 1.19, 1.24; the added consumer sentence against CompletedCohomologyAndLocalGlobalCompatibilityPartII at this head. The previous review's R01, C01 and N01 are repaired. None of the seeded sample's targets lies in the changed or affected passages. Automatic checks all passed; dependency check 0 problems; Suggested.lean (unchanged) elaborates with sorry warnings only; trial merge with the other open pull request that changes this README is clean in this file. One small correction (wording of the hypothesis on E) and one format note (a shared new id in another folder of the pull request).",
+  "text": "fbba588398193140",
+  "supplier_gaps": "add",
+  "carried": {
+   "from": "010f360b56b3fd18d7e4cc4e9dbccac5d04be32b",
+   "head": "a4f5b9b4d0482346770b3169619f3ac9e81ff43b",
+   "findings": 1,
+   "lines": 2,
+   "folders": [
+    "LocalGaloisDeformationRings"
+   ],
+   "corrections": true,
+   "onto": "42697eae132a212fc8cbf09dafa4dd527c900ef2"
+  }
+ }
+}
