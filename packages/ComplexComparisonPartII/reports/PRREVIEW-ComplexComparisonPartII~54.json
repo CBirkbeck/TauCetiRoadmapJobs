@@ -1,0 +1,17 @@
+{
+ "review": {
+  "status": "accepted",
+  "reviewer": "independent-review-PRREVIEW-ComplexComparisonPartII~54",
+  "head": "a918dfc89b706c7b7c0b08eee021ff51848213b8",
+  "pr": 3027,
+  "folder": "ComplexComparisonPartII",
+  "date": "2026-12-11",
+  "findings": 0,
+  "blocking": 0,
+  "corrections": 2,
+  "format_notes": 1,
+  "notes": "review of the change against main: 1622 changed lines since d2ef351. Checked: every statement the change adds (C-1.5, C0.1a, C5.4a-C5.4j, Layer C7, nine new Lean declarations) on degenerate and normalising instances, with an adversarial table of computed values; 36 cross-roadmap citations of the changed sections resolved at this head; 58 source locators read in the cached texts of Demailly's two books, Guan-Zhou and Blocki-Kolodziej; library declarations opened at the pins (Levi form normalisation, Perron solution, valuative criterion). Seeded sample: CurrentCalculus and the neighbouring closedCurrentExtension lie in changed lines and their Demailly locators agree; the other targets lie outside the change. Previous C01 (C3.2d.3) repaired, previous N01 (C7.9) not repaired and carried. Automatic checks all passed; Suggested.lean elaborates with ten sorry warnings only; one-tactic probe closes none of the ten theorems; dependency check 0 problems; no file outside the roadmap folders changed. Two small corrections (a module path of TauCeti.leviForm that does not exist at the pin; the description omits the corrected Needs line of C3.2d.3) and one format note.",
+  "text": "c5ef891d6d2ef508",
+  "supplier_gaps": "add"
+ }
+}
