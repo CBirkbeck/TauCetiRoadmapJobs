@@ -1,0 +1,17 @@
+{
+ "review": {
+  "status": "accepted",
+  "reviewer": "independent-review-PRREVIEW-GenericQuantumGroupTensorCategories~10",
+  "head": "a78e95fc3de6478e7e7fd608e1e3bb474eed0a18",
+  "pr": 5373,
+  "folder": "GenericQuantumGroupTensorCategories",
+  "date": "2026-12-11",
+  "findings": 0,
+  "blocking": 0,
+  "corrections": 0,
+  "format_notes": 1,
+  "notes": "review of the change against main: 44 changed lines since 21a025e; the changed source paragraphs of 0.2, 1.1, 2.1 and the Jantzen reference entry read in full; the seeded sample (0.1, 0.2, 1.1, 1.2, 2.1, 2.2) checked where the change falls in it, but none of the 16 added Jantzen locators could be read (no legal copy; listed under Not verifiable); the convention claim of 1.1 recomputed in rank one (c=tau D Theta and Jantzen's composite are mutually inverse; the term-by-term identification fails to intertwine E and F); 9 supplier citations of the changed sections resolved on main and at the open head of NonsymmetricTannakaReconstruction; merge-base record intact (3 layers, no heading removed); depcheck 0 problems; automatic checks all passed; Suggested.lean unchanged, elaborates with no error or warning and declares nothing; description agrees with the head; one format note, one question for the author.",
+  "text": "6071223711e9248a",
+  "supplier_gaps": "add"
+ }
+}
