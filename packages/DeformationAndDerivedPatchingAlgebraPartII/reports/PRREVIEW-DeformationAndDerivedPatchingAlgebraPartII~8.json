@@ -1,0 +1,28 @@
+{
+ "review": {
+  "status": "accepted",
+  "reviewer": "independent-review-PRREVIEW-DeformationAndDerivedPatchingAlgebraPartII~8",
+  "head": "adeab3b5c76b7fc8a3cab3f6013809f2ebbf9928",
+  "pr": 5319,
+  "folder": "DeformationAndDerivedPatchingAlgebraPartII",
+  "date": "2026-12-11",
+  "findings": 0,
+  "blocking": 0,
+  "corrections": 1,
+  "format_notes": 0,
+  "notes": "incremental re-review of 17 changed lines since 9998ec0: both earlier small corrections repaired (consumer line without finite maps; From Tau Ceti entry for K0.8 at f98bd9c); the 7 Tau Ceti declarations of the new entry opened at the pin and compared with their descriptions; the consumer's citations of K0.8 (its 0.4 and 4.7) resolved at this head, giving one small correction (0.4 unnamed in the consumer line); title and description checked against the head for this folder; seeded sample does not fall in the changed text; automatic checks all passed, dependency check 0 problems, Suggested.lean elaborates with 9 sorry warnings only.",
+  "text": "38481208c74a7fbb",
+  "supplier_gaps": "add",
+  "carried": {
+   "from": "adeab3b5c76b7fc8a3cab3f6013809f2ebbf9928",
+   "head": "802cddb5358146d740e294b335a0d57ca09dc7a0",
+   "findings": 1,
+   "lines": 2,
+   "folders": [
+    "DeformationAndDerivedPatchingAlgebraPartII"
+   ],
+   "corrections": true,
+   "onto": "e999e36a50d972847d8b7eb4f1c2ac5d7baad656"
+  }
+ }
+}
