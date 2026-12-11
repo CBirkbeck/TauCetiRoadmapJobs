@@ -1,0 +1,38 @@
+{
+ "review": {
+  "status": "accepted",
+  "reviewer": "independent-review-PRREVIEW-ExcursionOperatorsAndSpectralActionPartII~16",
+  "head": "cd4313139536d50c8a2e8bf783e1dacca1f65064",
+  "pr": 4856,
+  "folder": "ExcursionOperatorsAndSpectralActionPartII",
+  "date": "2026-12-11",
+  "findings": 0,
+  "blocking": 0,
+  "corrections": 2,
+  "format_notes": 1,
+  "notes": "incremental re-review of 0 changed lines since 96f2c1d; this round read the pull request's title and description against the head: the sentences on this roadmap agree with it (kept contracts, lines shared with #4629 and with the merge of main, new units EndoscopicTransferAndUnitaryTraceComparison 2.17-2.21, 48 READMEs and 7 Lean files); previous C01 repaired, C02 and N01 carried; one new small correction (the description gives two opposite orders with #4629). No passage changed, so the seeded sample fell in none; suppliers changed since 96f2c1d keep every cited id; one adversarial row computed for the cited 2.17. Automatic checks all passed; dependency check 0 problems, no UPWARD or CYCLE; lake env lean: sorry the only warning.",
+  "text": "bc2aeda747582b4c",
+  "supplier_gaps": "add",
+  "carried": {
+   "from": "cd4313139536d50c8a2e8bf783e1dacca1f65064",
+   "head": "cd4313139536d50c8a2e8bf783e1dacca1f65064",
+   "findings": 2,
+   "lines": 0,
+   "folders": [],
+   "corrections": true
+  },
+  "rewrote": {
+   "from": "bc2aeda747582b4c",
+   "to": "bc2aeda747582b4c"
+  },
+  "deferred": [
+   {
+    "id": "D01",
+    "severity": "",
+    "title": "C02: Each of the eleven inherited contracts has to be stated as a new section at the end of its supplier's layer, and then this README cites that section where its `gap:` label stands: - **SmoothRepre",
+    "where": "new sections in SmoothRepresentationsOfLocalGroups, HeckeStacksAndLocalShtukas, EndoscopicTransferAndUnitaryTraceComparison and BunGAndNewtonStrata",
+    "raised": "PRREVIEW-ExcursionOperatorsAndSpectralActionPartII~16"
+   }
+  ]
+ }
+}
