@@ -1,0 +1,34 @@
+{
+ "review": {
+  "status": "accepted",
+  "reviewer": "independent-review-PRREVIEW-AutomorphicBundles~19",
+  "head": "a918dfc89b706c7b7c0b08eee021ff51848213b8",
+  "pr": 3027,
+  "folder": "AutomorphicBundles",
+  "date": "2026-12-11",
+  "findings": 0,
+  "blocking": 0,
+  "corrections": 1,
+  "format_notes": 1,
+  "notes": "review of the change against main: 149 changed lines since d2ef351. Checked the new sections 5.3a and 5.3b (now for J unitary on K_inf^1) with computed instances (X(3), GL2, dim X = 0, the reduction to G^der), 10 locators of Mumford77 and Milne90 against the texts, 16 supplier citations resolved, the sampled targets citing Milne90, the README against the merge base (no layer or item removed), the dependency check (0 problems), all automatic checks passed, Suggested.lean elaborates with sorry as its only warning. Previous C01 repaired; one small correction (the family roadmap's description of 5.3a is out of date) and one format note. The description's sentence on this roadmap could not be read.",
+  "text": "c5ef891d6d2ef508",
+  "supplier_gaps": "add",
+  "carried": {
+   "from": "a918dfc89b706c7b7c0b08eee021ff51848213b8",
+   "head": "a918dfc89b706c7b7c0b08eee021ff51848213b8",
+   "findings": 1,
+   "lines": 0,
+   "folders": [],
+   "corrections": true
+  },
+  "deferred": [
+   {
+    "id": "D01",
+    "severity": "",
+    "title": "C01: in `TauCetiRoadmap/RiemannHypothesisForDirichletLFunctions/DiscreteSeriesCoefficientsAndAutomorphicMetrics/README.md`, the overview, the `*Origin:*` and `*Corollary of:*` lines of 10.1 and 10.2, ",
+    "where": "DiscreteSeriesCoefficientsAndAutomorphicMetrics overview, §§10.1–10.2, scope and AutomorphicBundles contract",
+    "raised": "PRREVIEW-AutomorphicBundles~19"
+   }
+  ]
+ }
+}
