@@ -1,0 +1,25 @@
+{
+ "review": {
+  "status": "accepted",
+  "reviewer": "independent-review-PRREVIEW-OrdinaryAutomorphicFormsAndModularityLifting~18",
+  "head": "010f360b56b3fd18d7e4cc4e9dbccac5d04be32b",
+  "pr": 5277,
+  "folder": "OrdinaryAutomorphicFormsAndModularityLifting",
+  "date": "2026-12-11",
+  "findings": 0,
+  "blocking": 0,
+  "corrections": 1,
+  "format_notes": 4,
+  "notes": "incremental re-review of 132 changed lines since 5eb64da: all of them are main's §§2.13–2.15 and list lines brought in by merging main (the head's README is main's plus the unchanged 24 lines of §6.16); §6.16 reread against PadicFamilies §5.15 at this head; sampled §2.14 checked against Dasgupta–Kakde Theorem 4.5 and its weight-one Check recomputed; 7 supplier citations resolved; automatic checks all passed; Suggested.lean elaborates with sorry warnings only; depcheck 0 problems; one small correction (description does not state the conflict with #4856 in this README), four format notes.",
+  "text": "2d7595fe7f96c5b2",
+  "supplier_gaps": "add",
+  "carried": {
+   "from": "010f360b56b3fd18d7e4cc4e9dbccac5d04be32b",
+   "head": "010f360b56b3fd18d7e4cc4e9dbccac5d04be32b",
+   "findings": 1,
+   "lines": 0,
+   "folders": [],
+   "corrections": true
+  }
+ }
+}
