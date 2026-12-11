@@ -1,0 +1,17 @@
+{
+ "review": {
+  "status": "needs_changes",
+  "reviewer": "independent-review-PRREVIEW-ComplexComparisonPartII~52",
+  "head": "560cf8e07d339c9af3490d4698abc19eaf5041e3",
+  "pr": 4811,
+  "folder": "ComplexComparisonPartII",
+  "date": "2026-12-11",
+  "findings": 1,
+  "blocking": 1,
+  "corrections": 2,
+  "format_notes": 0,
+  "notes": "review of the change against main: 149 changed lines since 8d192db. Checked the new C5.8 and C6.7 (statements, routes, Checks computed), the added consumer, dependency, contract and reference lines, every section and supplier they cite, Batyrev-Cox, Deligne Hodge II and Hatcher at the cited locators; of the seeded sample only C6.1 lies in text the change relies on (locator verified). Previous findings R01 and R02 repaired. Automatic checks all passed; Suggested.lean elaborates with four sorry warnings only; depcheck 28 roadmaps, 130 edges, 0 problems. One finding: the group-cohomology clause of C6.7 rests on a contractible universal cover that its cited sections do not provide.",
+  "text": "5f6150d2fc2d7c30",
+  "supplier_gaps": "add"
+ }
+}
