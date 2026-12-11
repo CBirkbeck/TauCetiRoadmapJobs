@@ -1,0 +1,17 @@
+{
+ "review": {
+  "status": "accepted",
+  "reviewer": "independent-review-PRREVIEW-AdelicAlgebraicGroups~48",
+  "head": "e022175b04151ced4136541eed5bde446b903603",
+  "pr": 4856,
+  "folder": "AdelicAlgebraicGroups",
+  "date": "2026-12-11",
+  "findings": 0,
+  "blocking": 0,
+  "corrections": 0,
+  "format_notes": 1,
+  "notes": "review of the change against main: 259 changed lines since d2ef351. Checked: the new units 2.8, 3.9 and 4.15, the changed admissibility definition of 3.1 with its new target and Check, the three consumer rows and the BPCZ reference, each statement recomputed on instances (adversarial table of 15 rows); 8 source locators read at the text (Witte Morris 19.4 Ex. 1, Arthur sections 4 and 8, BPCZ 2.4, BKT Prop. 2.7); the seeded-sample targets 2.8, 3.1 and 4.15 fall in the change, 3.6 is cited by it, the others lie in untouched text; 11 internal targets and 4 cross-roadmap citations resolved; description sentences on this roadmap agree with the head, merge simulations with #3027, #4172, #4628 as described. Automatic checks all passed; depcheck 0 problems; Suggested.lean elaborates with 19 sorry warnings and no error. Previous format note N01 (PontryaginDual missing from the Layer 4 Dependencies and the Mathlib contract) not repaired, carried over.",
+  "text": "1b54dc6081dac1bc",
+  "supplier_gaps": "add"
+ }
+}
