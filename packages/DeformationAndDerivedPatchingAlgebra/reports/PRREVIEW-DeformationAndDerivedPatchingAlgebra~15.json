@@ -1,0 +1,17 @@
+{
+ "review": {
+  "status": "accepted",
+  "reviewer": "independent-review-PRREVIEW-DeformationAndDerivedPatchingAlgebra~15",
+  "head": "beb795b78590da671fac336ff9612fa565f5a736",
+  "pr": 5277,
+  "folder": "DeformationAndDerivedPatchingAlgebra",
+  "date": "2026-12-11",
+  "findings": 0,
+  "blocking": 0,
+  "corrections": 5,
+  "format_notes": 1,
+  "notes": "review of the change against main: 32 changed lines since 9c39f15. Checked the added sections 4.8 and 4.9 against Caraiani-Emerton-Gee-Geraghty-Paskunas-Shin Appendix A (Proposition A.1, Corollary A.2, pp. 82-84) and Hu-Paskunas Appendix A (Lemmas A.2-A.5, pp. 49-50), and the Boeckle-Iyengar-Paskunas proof of Lemma 6.3; computed all six Checks and a row per statement; resolved SchemeAndStackFoundations 0.17 and the consumer CompletedCohomologyAndLocalGlobalCompatibilityPartII 2.1; checked the three added list lines, the id placement and the merge-base layers (none removed). None of the 15 seeded sample targets lies in the changed text. Automatic checks all passed; depcheck 0 problems; Suggested.lean (unchanged) elaborates with 18 sorry warnings only. Small corrections: Needs line of 4.9 omits the finite power-series subring of its route; 'geometrically integral' differs from Mathlib's GeometricallyIntegral; the description omits this folder; no stated order against #5289; one untouched-text name. One untouched-text format note.",
+  "text": "cce64879f67f2a12",
+  "supplier_gaps": "add"
+ }
+}
