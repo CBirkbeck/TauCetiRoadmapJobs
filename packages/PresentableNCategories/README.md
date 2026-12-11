@@ -410,7 +410,7 @@ itself.
 
 Prove that for every regular κ the large ∞-category `Rex_κ`, equivalently `Pr^L_κ`, is κ-compactly generated,
 generated under small colimits by `F(Δ[1])` (Aok25 Proposition 2.3; Gest Theorem 2.9 and Fact 1.14, pp. 12,
-19; HA Lemma 5.3.2.9(2), p. 900). Thus `Pr^L_κ` is an object of `Pr^L_κ`.
+19; HA Lemma 5.3.2.9(2), p. 900, for presentability). Thus `Pr^L_κ` is an object of `Pr^L_κ`.
 
 *Proof route.* `Rex_κ` has small colimits by §1.4 transported along §1.2, and is locally small. It is
 generated under colimits by free objects, every object being the geometric realization of its monadic bar
@@ -679,12 +679,16 @@ is κ-compact in `CAlg(C)` (in `Alg(C)`) if and only if its underlying object is
 Proposition 4.1, p. 30: countable presentation as a commutative algebra, as an associative algebra and as a
 module agree).
 
-*Proof route.* For the last statement: the free commutative algebra `⊕_n (X^{⊗n})_{hΣ_n}` on a κ-compact X
-is a countable colimit of κ-compact objects; κ-small colimits of algebras are computed from κ-small
-coproducts, which are filtered colimits of finite tensor products, and from geometric realizations; and
-every algebra is the geometric realization of its free resolution.
+*Proof route.* For the last statement, with F the free and U the forgetful functor: the free algebra on a
+κ-compact X, `⊕_n (X^{⊗n})_{hΣ_n}` in the commutative and `⊕_n X^{⊗n}` in the associative case, is a countable
+colimit of κ-compact objects. Every algebra A is the geometric realization of its free resolution
+`F(UF)^k U A`, U being conservative and preserving the realization of this U-split simplicial object (§1.1,
+last bullet); when UA is κ-compact this is a countable colimit of κ-compact free algebras. Conversely a κ-small
+colimit of algebras `A_i` is the realization of the free algebras on the colimits in C of the `(UF)^k U A_i`, F
+preserving colimits, so its underlying object is a countable colimit of κ-compact objects when every `U A_i` is
+κ-compact. The argument does not use coproducts, which are tensor products in `CAlg(C)` only.
 
-*Needs:* §§3.1–3.2; EnhancedDerivedSheaves §E5:abstract.2 (*operadicAlgebras*, *commutativeAlgebras*,
+*Needs:* §§1.1, 3.1–3.2; EnhancedDerivedSheaves §E5:abstract.2 (*operadicAlgebras*, *commutativeAlgebras*,
 *algebraForget*).
 
 **Checks.**
@@ -694,7 +698,10 @@ every algebra is the geometric realization of its free resolution.
 - The free commutative algebra on the sphere is compact in `CAlg(Sp)`, but its underlying spectrum
   `⊕_n Σ^∞_+ BΣ_n` is not compact in `Sp` (infinitely many summands with `π_0 = ℤ`); it is ℵ₁-compact. At
   `κ = ℵ₀` κ-compactness of an algebra does not imply that of its underlying object.
-- In `CAlg(D(ℚ))`, `ℚ[t] ⊔ ℚ[t] = ℚ[t₁, t₂]`, the tensor product.
+- In `CAlg(D(ℚ))`, `ℚ[t] ⊔ ℚ[t] = ℚ[t₁, t₂]`, the tensor product; in `Alg(D(ℚ))` the coproduct is the free algebra
+  `ℚ⟨t₁, t₂⟩` on two generators, which is not commutative, so coproducts are tensor products in `CAlg` only. The
+  underlying object of `ℚ⟨t₁, t₂⟩` has countable dimension, so it is ℵ₁-compact in `D(ℚ)`, as the last statement
+  predicts.
 
 ### 3.4 Linear κ-compactly generated ∞-categories
 
@@ -836,8 +843,10 @@ Definition 1.15, p. 12, and the paragraph after Example 3.12, p. 27; Aok25 Defin
 induction that each `nPr` is a commutative algebra of `1Pr` (§§2.2, 3.2), and construct the maps
 `(n−1)Pr → nPr` of `CAlg(1Pr)`: `Ani → 1Pr` is the unit of the commutative algebra `1Pr`, sending an anima S to
 `Fun(S, Ani)`, and `nPr → (n+1)Pr` is obtained from `(n−1)Pr → nPr` by `Mod_{(−)}(1Pr)` (Gest Remark 4.3, p. 31).
-These functors are symmetric monoidal and κ-good; their right adjoints are the forgetful functors
-`(n+1)Pr → nPr`, so an object of `nPr` is also one of `kPr` for k ≤ n.
+These functors are symmetric monoidal and κ-good. For n ≥ 1 the right adjoint of `nPr → (n+1)Pr` is the
+forgetful functor `(n+1)Pr → nPr`, restriction of scalars (§3.2), so an object of `nPr` is also one of `kPr` for
+1 ≤ k ≤ n; the right adjoint of `Ani → 1Pr` is `C ↦ Map_{1Pr}(Ani, C) ≃ (C^κ)^≃` (§0.2), which is not forgetful
+(Gest Remark 4.3 does not except this map).
 
 - `nPr` is the unit object of `(n+1)Pr`, and `CAlg((n+1)Pr) ≃ CAlg(1Pr)_{nPr/}` (§3.4).
 - `CAlg(nPr)` is κ-compactly generated, by §3.3 with `C = nPr`.
@@ -845,7 +854,7 @@ These functors are symmetric monoidal and κ-good; their right adjoints are the 
   Gest Definition 6.1, p. 47).
 - For M an object of `nPr`, n ≥ 1, the internal Hom `Hom_M(X, Y)` of §3.5 is an object of `(n−1)Pr`.
 
-*Needs:* §§2.2, 3.2–3.5, 4.1.
+*Needs:* §§0.2, 2.2, 3.2–3.5, 4.1.
 
 **Checks.**
 
@@ -1121,6 +1130,11 @@ first bullet), and that they restrict to `h₂^κ` when F is κ-compact.
 
 - The identity morphism of M induces the identity pseudofunctor, and whiskering by an identity 1-cell is
   isomorphic to the identity pseudofunctor.
+- Whiskering depends on F. For `M = 2Pr` (n = 3) and `W = X = Y = 1Pr`, the unit of `2Pr`, `Hom_M(1Pr, 1Pr) ≃ 1Pr`,
+  so a 1-cell F is an object C of `1Pr`, and whiskering by it is `D ↦ C ⊗ D` on the objects of `h₂(1Pr)`. For
+  `C = Fun(S, Ani)` with S a set of two points it sends `Ani` to `Ani × Ani` and the identity 1-cell of `Ani` to
+  that of `Ani × Ani`; for `C = 0` it is constant at 0 and sends every 1-cell to the identity of 0. A construction
+  that ignores F, which passes the first Check, fails this one.
 
 ### 7.3 Adjunctions in the two bicategories
 
@@ -1301,14 +1315,18 @@ does not depend on the enlargement (Aok25 Theorem A, proved as Theorem 2.18).
 algebras of `Pr^L_κ` with colimit C in `REX_K`, the colimit of the `LMod_{C(κ)}(Pr^L_κ)` is the K-compact part of
 `LMod_C(REX_K)` (Aok25 Lemma 2.20), which reduces to the statement for `REX_K` above.
 
-*Needs:* §§0.1, 1.2, 2.1, 2.5, 3.2, 3.4, 9.1; Mathlib `Cardinal.univ`.
+*Needs:* §§0.1, 1.2, 2.1, 2.5, 3.2, 3.4, 9.1; Mathlib `Cardinal.univ`; EnhancedDerivedSheaves §E5:presentability.2
+(for the second Check only).
 
 **Checks.**
 
 - For n = 1 both sides are *PrL*.
-- The ∞-category of presentable ∞-categories of universe v is not `IND_K(PrL)`: by §2.5, applied in universe v
-  with K in the role of κ, its only K-compact object is the zero ∞-category (Aok25, remark before Proposition
-  2.15); Stefanich's definition uses `REX_K`.
+- The ∞-category of presentable ∞-categories of universe v is not `IND_K(PrL)`: by the argument of §2.5, applied
+  in universe v with K in the role of κ, its only K-compact object is the zero ∞-category (Aok25, remark before
+  Proposition 2.15); Stefanich's definition uses `REX_K`. That ∞-category is not `Pr^L_λ` for one λ, so the statement of
+  §2.5 does not apply; but in it the coproduct and the product of a v-small family are both the naive product
+  (EnhancedDerivedSheaves §E5:presentability.2, *presentable_limit*, *presentable_limit_right*), so for `|I| = K`
+  the diagonal `C → ⊕_I C` exists, and a K-compact C factors it through fewer than K summands, forcing `C = 0`.
 - Local smallness cannot be asked of the objects of `REX_K`. Let G be a free group on a set of cardinality K and
   take the constant `BG`-diagram at `Ani`. In `REX_K` its colimit is the closure of the representable under u-small
   colimits in `Fun(BG, ANI)`, with `ANI` the anima of universe v; it corepresents objects with a G-action, and the
@@ -1419,9 +1437,10 @@ comparison between them is induced by the change-of-cardinal maps, which factor 
 
 ### Dependencies
 
-Layers 0–6; EnhancedDerivedSheaves §§E0.4, E3.1; GeneralizedCohomology §2.11; Mathlib `Cardinal.univ`.
+Layers 0–6; EnhancedDerivedSheaves §§E0.4, E3.1, E5:presentability.2; GeneralizedCohomology §2.11; Mathlib
+`Cardinal.univ`.
 
-## Downstream consumers
+## Roadmaps that state cases of these results
 
 - **RationalAnalyticPrismatization**, Layer 0, states for its uncountable κ the results it uses, and the sections
   here that prove them for every regular κ are the ones it would cite: its §0.1 (the ∞-category `Pr^L_κ`,
@@ -1483,7 +1502,7 @@ Coincidences and deferrals:
   roadmap consumes the other.
 - AnalyticStacks §0.7 builds the bicategory of kernels as a Mathlib bicategory; §7.1 above follows the same
   practice for a different object and does not use it. AnalyticStacks §§7.2–7.3 state for their κ cases of
-  §§3.3–3.5, 4.1 and 7.4 (Downstream consumers).
+  §§3.3–3.5, 4.1 and 7.4 (Roadmaps that state cases of these results, above).
 - Not part of this roadmap: the (∞, n)-category realizing an object of `nPr` (Ste20 Theorem 1.1.2 and Corollary
   1.1.4), and limits, colimits and adjunctions in `nPr` as (∞, n+1)-categorical statements, including the
   passage to adjoints and the ambidexterity of limits and colimits along adjointable diagrams (Ste20 Theorem 1.3.3
