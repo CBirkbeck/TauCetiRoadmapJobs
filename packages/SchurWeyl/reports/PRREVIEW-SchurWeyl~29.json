@@ -1,0 +1,31 @@
+{
+ "review": {
+  "status": "accepted",
+  "reviewer": "independent-review-PRREVIEW-SchurWeyl~29",
+  "head": "3b74168b8188d48172a92b19745138d719a6bdbd",
+  "pr": 5317,
+  "folder": "RepresentationTheory/SchurWeyl",
+  "date": "2026-12-11",
+  "findings": 0,
+  "blocking": 0,
+  "corrections": 1,
+  "format_notes": 0,
+  "notes": "incremental re-review of 64 changed lines since 5c5a00d. Checked: §7.10 (coefficient now Nat.card of TauCeti.LRTableau; argument order, reading-word, ballot and content conventions opened at the pin; route through schurPoly_eq_rename, rename_diagramSchurPoly and the pinned finite rule; three Checks recomputed), the three relabelled items of §7.11, the new declaration stableLittlewoodRichardson (elaborates, 52 sorry warnings and no error; not closed by simp, rfl or exact?; binders compared with the README), the rewritten module docstring (every named Tau Ceti declaration opened; no evacuation at the pin), the consumer citations in TensorProductCombinatorics, and the title and description against the head (no contradiction). Previous review had no finding; four of its five small corrections are repaired, the fifth (untouched text on main) is carried as C01. Seeded targets 7.10 and 7.11 cite no source; the other seeded targets are untouched and were not re-read. Automatic checks all passed; depcheck 0 problems; the inherited-gap line set aside as a false positive.",
+  "text": "a66efba24ef6d2cf",
+  "supplier_gaps": "add",
+  "carried": {
+   "from": "3b74168b8188d48172a92b19745138d719a6bdbd",
+   "head": "eb5ddde012e8182cf8cb1d568fe8b85addff6cb3",
+   "findings": 1,
+   "lines": 99,
+   "folders": [
+    "RepresentationTheory/SchurWeyl"
+   ],
+   "corrections": true
+  },
+  "rewrote": {
+   "from": "b8dd8ddaf25297c3",
+   "to": "a66efba24ef6d2cf"
+  }
+ }
+}
