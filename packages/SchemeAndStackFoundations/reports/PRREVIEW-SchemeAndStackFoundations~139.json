@@ -1,0 +1,24 @@
+{
+ "review": {
+  "status": "accepted",
+  "reviewer": "independent-review-PRREVIEW-SchemeAndStackFoundations~139",
+  "head": "2bc86d6555026306f101379ee838c55274641ad9",
+  "pr": 2450,
+  "folder": "SchemeAndStackFoundations",
+  "date": "2026-12-11",
+  "findings": 0,
+  "blocking": 0,
+  "corrections": 1,
+  "format_notes": 1,
+  "notes": "review of the change against main: 169 changed lines since c62fffa. The folder's own change is identical line for line to the one the previous review accepted at 595adc5 (the head differs by text merged from main, which the new sections do not cite). Checked again: section 1.26 against SGA1 VIII Proposition 7.8 (printed p. 174), section 1.27's route and field case, six Checks recomputed, 14 Tau Ceti and 2 Mathlib declarations opened at the pins, 4 cross-roadmap citations resolved; the 15 seeded-sample targets lie in untouched, unaffected text. Automatic checks all passed; dependency check 0 problems, no UPWARD or CYCLE; Suggested.lean elaborates with 66 sorry warnings and no error. One small correction (the description does not say that sections 1.26-1.27 take new numbers after the WeightedBlowUps pull request, which merges first and adds its own 1.26-1.27) and one format note (Check-only references missing from two Needs lines).",
+  "text": "05d59e9283284c33",
+  "carried": {
+   "from": "2bc86d6555026306f101379ee838c55274641ad9",
+   "head": "2bc86d6555026306f101379ee838c55274641ad9",
+   "findings": 1,
+   "lines": 0,
+   "folders": [],
+   "corrections": true
+  }
+ }
+}
