@@ -1,0 +1,17 @@
+{
+ "review": {
+  "status": "accepted",
+  "reviewer": "independent-review-PRREVIEW-DufloMoore~2",
+  "head": "66b79fc5c970062c3ea6dc7b114fa37289838907",
+  "pr": 5334,
+  "folder": "RepresentationTheory/DufloMoore",
+  "date": "2026-12-11",
+  "findings": 0,
+  "blocking": 0,
+  "corrections": 2,
+  "format_notes": 3,
+  "notes": "Full review. Seeded sample 2.1, 2.2, 2.3: the README gives no locators and the one reference (Duflo-Moore 1976) is paywalled, so the three targets were verified by computation (trivial group, affine group dilation, compact group of dimension n) and against 14 pinned declarations. Adversarial table with computed values; 3 cross-roadmap citations resolved; dependency check 0 problems; Suggested.lean elaborates with sorry warnings only; one-tactic probe closes nothing. Automatic checks: the TeX-delimiter and TeX-syntax hits are real and are one format note; none set aside.",
+  "text": "ee3a90cc91007633",
+  "supplier_gaps": "add"
+ }
+}
