@@ -1,0 +1,27 @@
+{
+ "review": {
+  "status": "accepted",
+  "reviewer": "independent-review-PRREVIEW-UnboundedOperators~15",
+  "head": "46cf05cb6d1fe344169601e0c880c773b23173e0",
+  "pr": 5316,
+  "folder": "OperatorTheory/UnboundedOperators",
+  "date": "2026-12-11",
+  "findings": 0,
+  "blocking": 0,
+  "corrections": 5,
+  "format_notes": 2,
+  "notes": "review of the change against main: 87 changed lines since d0f41ab. Checked the three added sections (1.9, 3.6, 4.10) with a 20-row adversarial table of computed values, the five added list lines, the 7 SelfAdjointSpectralTheory citations on main, 18 pinned declarations by file, and Teschl Lemma 6.17 with (6.27)-(6.28) at p.145 and its proof at p.146. The folder is unchanged since the previous review's head, so its two small corrections to the changed text stand (C01, C02); three small corrections concern untouched text; two format notes. Automatic checks all pass; depcheck 0 problems; Suggested.lean elaborates with 22 sorry warnings only. The seeded sample lies in untouched text except where 3.2 and 4.7 are relied on. Two source issues recorded for Teschl's proof of Lemma 6.17.",
+  "text": "3dd07a459e7d8a69",
+  "supplier_gaps": "add",
+  "carried": {
+   "from": "46cf05cb6d1fe344169601e0c880c773b23173e0",
+   "head": "5223b835898b96880bd1d9b66ccc646ba6c4d23c",
+   "findings": 2,
+   "lines": 7,
+   "folders": [
+    "OperatorTheory/UnboundedOperators"
+   ],
+   "corrections": true
+  }
+ }
+}
