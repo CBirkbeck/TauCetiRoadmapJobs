@@ -1,0 +1,17 @@
+{
+ "review": {
+  "status": "accepted",
+  "reviewer": "independent-review-PRREVIEW-AnalyticToricGeometryPartII~13",
+  "head": "82a4d3a8fb4c5f02fa15872dfde14c2014cfe720",
+  "pr": 4246,
+  "folder": "AnalyticToricGeometryPartII",
+  "date": "2026-12-11",
+  "findings": 0,
+  "blocking": 0,
+  "corrections": 2,
+  "format_notes": 2,
+  "notes": "incremental re-review of 10 changed lines since 78e9b88: the six library declarations the change names opened at the pin (functionFieldCharacter, ord_functionFieldCharacter, characterDivisor, faceIdeal_map, isPullback_finiteFanSchemeMap and the InvariantDivisor path), seven supplier citations of the changed passages resolved on main, the previous review's four corrections and four format notes accounted for (four repaired, one partly, three carried), the description read against the head; no seeded sample target lies in the changed passages; automatic checks all pass, dependency check 0 problems, Suggested.lean elaborates with sorry as the only warning.",
+  "text": "d29b73bdb530c688",
+  "supplier_gaps": "add"
+ }
+}
