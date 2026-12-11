@@ -1,0 +1,17 @@
+{
+ "review": {
+  "status": "needs_changes",
+  "reviewer": "independent-review-PRREVIEW-LocalExplicitReciprocity~4",
+  "head": "7659f4451096a3de8481a0aa3a93b1e487d30e2e",
+  "pr": 5337,
+  "folder": "LocalExplicitReciprocity",
+  "date": "2026-12-11",
+  "findings": 1,
+  "blocking": 1,
+  "corrections": 4,
+  "format_notes": 2,
+  "notes": "Full re-review. Previous findings R01, R02, C02, C03, N01, N02 repaired; previous C01 (no Suggested.lean) partly. Seeded sample: the Check of LER.1.2 (verified against Kato 2004 10.4-10.5 and PadicHodgeRegulators 1.4) and 'Sign in the sources' (Kato 2004 Proposition 10.12 verified from the page image of p. 198; Kato 1999 Theorem 4.3.1 not readable from a legal place). 7 locators of Kato 2004 checked; 0 of 24 of Kato 1999. 10 cross-roadmap citations resolved; the Dieudonne crystal, Hodge sequence, Cartier dual and crystalline site are used without a supplier citation (R01, P2). Dependency check: 0 problems, no UPWARD or CYCLE. No Lean file in the folder, so no elaboration, #check comparison or one-tactic probe; the headline is not statable at the pins. The one failed automatic check (missing Lean file) is real and is a small correction.",
+  "text": "564c7b555c7027f8",
+  "supplier_gaps": "add"
+ }
+}
