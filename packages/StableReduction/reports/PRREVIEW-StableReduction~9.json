@@ -1,0 +1,28 @@
+{
+ "review": {
+  "status": "accepted",
+  "reviewer": "independent-review-PRREVIEW-StableReduction~9",
+  "head": "2c3a763040cf74b7e2c14044fa9c26b2703a7170",
+  "pr": 5304,
+  "folder": "StableReduction",
+  "date": "2026-12-11",
+  "findings": 0,
+  "blocking": 0,
+  "corrections": 2,
+  "format_notes": 0,
+  "notes": "review of the change against main: 30 changed lines since 88b1f7a. Checked the added §8.8 against Deligne–Mumford Theorem 1.2 (printed p. 77) and Stacks Lemmas 53.23.5, 53.23.6, 53.25.3; computed its three Checks and degenerate instances (two elliptic curves at a node, rational tail, rational bridge, nodal cubic); read the added Downstream-consumers line against StableReductionPartII §§1.2–1.3 at this head; duplication searched on main, open heads and the pins; of the seeded sample only §8.1 touches the change and its locator was read. Automatic checks all passed; depcheck 0 problems; Suggested.lean elaborates with sorry the only warning. Two small corrections (statement narrower than its sources; proof status and Needs of §8.8), none blocking.",
+  "text": "d463ab53a7c15c7a",
+  "supplier_gaps": "add",
+  "carried": {
+   "from": "2c3a763040cf74b7e2c14044fa9c26b2703a7170",
+   "head": "2d62413c73531978ab2bd8bf9057093be79b65f2",
+   "findings": 2,
+   "lines": 23,
+   "folders": [
+    "StableReduction"
+   ],
+   "corrections": true,
+   "onto": "a8a4318ae993ae25be14ea6439dcae11e12723ce"
+  }
+ }
+}
