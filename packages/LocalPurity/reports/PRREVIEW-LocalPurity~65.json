@@ -1,0 +1,28 @@
+{
+ "review": {
+  "status": "accepted",
+  "reviewer": "independent-review-PRREVIEW-LocalPurity~65",
+  "head": "840ca8d7d94f0f9432f2d6d19676397b869ad593",
+  "pr": 5304,
+  "folder": "LocalPurity",
+  "date": "2026-12-11",
+  "findings": 0,
+  "blocking": 0,
+  "corrections": 3,
+  "format_notes": 2,
+  "notes": "review of the change against main: 53 changed lines since 88b1f7a. Checked: the new §2.3 against SGA 2 XIV Corollaries 1.19 and 1.4 in the cached text, its three Checks recomputed, the seeded sample's Stacks tags (15) at their lemma numbers, the cited Mathlib and Tau Ceti declarations at the pins, a Lean probe of §2.3 (elaborates, sorry only), Suggested.lean elaboration (four sorry warnings only), the dependency check (0 problems, no UPWARD or CYCLE), EtaleHomotopyTypes §3.8a's use of §2.3 at this head, the record against the merge base (no layer or item removed). Automatic checks all passed. Three small corrections (one in untouched text) and two format notes, none blocking; one scope fact for the human reviewers.",
+  "text": "7ddd122afc67eb86",
+  "supplier_gaps": "add",
+  "carried": {
+   "from": "840ca8d7d94f0f9432f2d6d19676397b869ad593",
+   "head": "12c3aa2c83b235fd85f33077f98a7295803ccb56",
+   "findings": 2,
+   "lines": 19,
+   "folders": [
+    "LocalPurity"
+   ],
+   "corrections": true,
+   "onto": "25dc3a0c3cccd4281dabecba66793c1d1f7e9466"
+  }
+ }
+}
