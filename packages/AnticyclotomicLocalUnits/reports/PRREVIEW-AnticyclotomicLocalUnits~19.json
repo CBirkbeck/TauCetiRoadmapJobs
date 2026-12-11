@@ -1,0 +1,25 @@
+{
+ "review": {
+  "status": "accepted",
+  "reviewer": "independent-review-PRREVIEW-AnticyclotomicLocalUnits~19",
+  "head": "010f360b56b3fd18d7e4cc4e9dbccac5d04be32b",
+  "pr": 5277,
+  "folder": "AnticyclotomicLocalUnits",
+  "date": "2026-12-11",
+  "findings": 0,
+  "blocking": 0,
+  "corrections": 1,
+  "format_notes": 1,
+  "notes": "incremental re-review of 32 changed lines since 4d3c1d3. All 32 lines come from the merge of main (the two supplier gaps closed, the LocalFieldsRamification citation repointed); against main the folder still changes only by section 4.6. Checked: the six new or changed supplier citations opened on main (LocalFieldsRamification 0.2, ImaginaryQuadraticClassNumber 2.3, AbelianVarietiesOverFiniteFields 4.6, EllipticCurves Layer 3 and Layer 5 units) and TauCeti.unitFiltration_one_isProP at the pin; the class-number bound at p=53 and the trace-class counts at p=5, 7, 47 recomputed; previous C01 and C02 repaired, N01 kept; no seeded target's statement or locator changed. Automatic checks all pass; depcheck 0 problems; Suggested.lean elaborates with sorry the only warning. One small correction: the description's paragraph on other open pull requests is stale (#4811 merged; #4628 and #4629 now conflict with main in this README).",
+  "text": "c62be02e76ed50d0",
+  "supplier_gaps": "add",
+  "carried": {
+   "from": "010f360b56b3fd18d7e4cc4e9dbccac5d04be32b",
+   "head": "010f360b56b3fd18d7e4cc4e9dbccac5d04be32b",
+   "findings": 1,
+   "lines": 0,
+   "folders": [],
+   "corrections": true
+  }
+ }
+}
