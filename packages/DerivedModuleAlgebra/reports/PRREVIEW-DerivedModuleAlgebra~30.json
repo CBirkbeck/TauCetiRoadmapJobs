@@ -1,0 +1,25 @@
+{
+ "review": {
+  "status": "accepted",
+  "reviewer": "independent-review-PRREVIEW-DerivedModuleAlgebra~30",
+  "head": "75279acc2cd3994fd345ad46425c7a01dc7f2bf6",
+  "pr": 5313,
+  "folder": "DerivedModuleAlgebra",
+  "date": "2026-12-11",
+  "findings": 0,
+  "blocking": 0,
+  "corrections": 1,
+  "format_notes": 1,
+  "notes": "review of the change against main: 33 changed lines since 8671a3a. Checked the new section 0.26 (homological edge morphisms and five-term sequence) and the added consumer sentence: recomputed the route from S.1, the Check on the four-generator complex (d2[a] = [-e], sequence 0 -> R -> R -> 0 -> 0 -> 0), single-row, single-column and a non-split Z/4 instance; adversarial table with values in the report. Duplication: Tau Ceti FirstQuadrant.lean and SpectralSequencesAndConvergence 3.6 are cohomological only; open pull request 5319 adds the same statement as S.2 (small correction C01). Seeded sample: only 0.26 falls in changed text; it cites no source. Automatic checks pass (one outside-folder report of my own run set aside: the folders are this pull request's own); depcheck 0 problems; Suggested.lean elaborates with sorry warnings only (33). Previous review's description correction repaired. One format note (layer guide does not place 0.26).",
+  "text": "29eaf92494c39659",
+  "supplier_gaps": "add",
+  "carried": {
+   "from": "75279acc2cd3994fd345ad46425c7a01dc7f2bf6",
+   "head": "75279acc2cd3994fd345ad46425c7a01dc7f2bf6",
+   "findings": 1,
+   "lines": 0,
+   "folders": [],
+   "corrections": true
+  }
+ }
+}
