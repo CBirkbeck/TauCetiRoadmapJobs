@@ -1,0 +1,29 @@
+{
+ "review": {
+  "status": "accepted",
+  "reviewer": "independent-review-PRREVIEW-CohomologyComparisonsPartII~14",
+  "head": "3935e456dde351cfb6f5c7745c33a36c1f9ff3b8",
+  "pr": 5289,
+  "folder": "CohomologyComparisonsPartII",
+  "date": "2026-12-11",
+  "findings": 0,
+  "blocking": 0,
+  "corrections": 1,
+  "format_notes": 2,
+  "notes": "incremental re-review of 4 changed lines since c5d74b7: the two changed paragraphs of §4.6 checked against CN §4.7, Theorem 4.16 (p. 50), Lemma 2.37 and Proposition 3.10; previous C01, C02, C03 repaired, N01 and N02 open (format notes); the supplier citation ClassicalAdicEtaleCohomology §4.1 resolved on main and the consumer ProetaleCohomologyOfPAdicCurvesAndTowers §5.3 at this head; title and description checked against the head (one small correction: the p=2 bounded-dimension hypothesis is not mentioned); automatic checks all passed, dependency check 0 problems, Suggested.lean elaborates with no output; no change outside the folders the pull request names.",
+  "text": "2f7b92afc6492973",
+  "supplier_gaps": "add",
+  "carried": {
+   "from": "3935e456dde351cfb6f5c7745c33a36c1f9ff3b8",
+   "head": "3935e456dde351cfb6f5c7745c33a36c1f9ff3b8",
+   "findings": 1,
+   "lines": 0,
+   "folders": [],
+   "corrections": true
+  },
+  "rewrote": {
+   "from": "0f1e97ceaabb9433",
+   "to": "f4a474d96593b8bb"
+  }
+ }
+}
