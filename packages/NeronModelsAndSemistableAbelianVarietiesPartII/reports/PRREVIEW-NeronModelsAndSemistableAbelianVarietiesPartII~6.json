@@ -1,0 +1,17 @@
+{
+ "review": {
+  "status": "needs_changes",
+  "reviewer": "independent-review-PRREVIEW-NeronModelsAndSemistableAbelianVarietiesPartII~6",
+  "head": "78e9b88f11c4d0de569231c1e4a6965d3582ad83",
+  "pr": 4246,
+  "folder": "NeronModelsAndSemistableAbelianVarietiesPartII",
+  "date": "2026-12-11",
+  "findings": 2,
+  "blocking": 2,
+  "corrections": 1,
+  "format_notes": 0,
+  "notes": "review of the change against main: 78 changed lines since 52ce718. Checked the new section 6.4 (statement, proof route, Check), its three sources at their locators (Liedtke Theorem 4.4; Mumford Part I sections 1-3; Bombieri-Mumford Theorem 1, Theorem 2 and section 2), the sample target 4.1 that 6.4 uses, and all 14 cross-roadmap citations on main. R01: h1(O)=g(C) for ruled surfaces duplicates EllipticSurfacesAndUniruledness 1.3-1.4 on main. R02: properness of Pic0 of the surface and the Picard scheme of a non-integral divisor are provided by no cited section. C01: the description omits the new supplier EllipticKTheory. Automatic checks all passed; dependency check 0 problems; Suggested.lean elaborates with sorry warnings only and is unchanged; no change outside the pull request's folders.",
+  "text": "e7cab2bb91cbd246",
+  "supplier_gaps": "add"
+ }
+}
