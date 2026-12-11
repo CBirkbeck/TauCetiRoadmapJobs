@@ -1,0 +1,17 @@
+{
+ "review": {
+  "status": "needs_changes",
+  "reviewer": "independent-review-PRREVIEW-NeronModelsAndSemistableAbelianVarieties~30",
+  "head": "4278eb6b897fadf41e45f32aed024b878d8cc251",
+  "pr": 4856,
+  "folder": "NeronModelsAndSemistableAbelianVarieties",
+  "date": "2026-12-11",
+  "findings": 1,
+  "blocking": 1,
+  "corrections": 4,
+  "format_notes": 0,
+  "notes": "review of the change against main: 49 changed lines since d2ef351. Checked the supplier addition 6.15 (three items, route, three Checks, computed on Tate curves, a twisted Tate curve and ordinary elliptic deformations), its four added list lines, the citations of AbelianSchemesAndArithmeticModuli A4.9-A4.10 and of the consumer AbelianSurfacesModularity, and overlap with PotentialAutomorphyDworkMotivesPartII 9.5. One finding: the second Check of 6.15 wrongly concludes that the Weil-Deligne item fails at l = p. The seeded sample lies outside the changed text; Kisin 1999 Theorem 5.1 is paywalled and was not read. Automatic checks all passed; elaboration exits 0 with sorry warnings only; dependency check 0 problems.",
+  "text": "b3c49ad3b7fa2923",
+  "supplier_gaps": "add"
+ }
+}
