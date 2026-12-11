@@ -1,0 +1,17 @@
+{
+ "review": {
+  "status": "accepted",
+  "reviewer": "independent-review-PRREVIEW-TensorGroupActionsAndEquivariantization~18",
+  "head": "f2c3a288cd21cbf55b40ad761e76a6485bea403a",
+  "pr": 5360,
+  "folder": "TensorGroupActionsAndEquivariantization",
+  "date": "2026-12-11",
+  "findings": 0,
+  "blocking": 0,
+  "corrections": 2,
+  "format_notes": 2,
+  "notes": "review of the change against main: 186 changed lines since ef114a9. Checked: the previous review's three findings (all repaired), two corrections and three notes; the new 3.2 support clause against DGNO Proposition 4.56(i),(ii),(iv); the two new Layer 4 sections against HKL Theorem 3.2, equations (3.13)-(3.17), Remark 3.3, Theorems 3.4-3.5; the averaging, multiplicity and regular-algebra identities by computation (S3, sign character, repeated labels); seven citations of VertexOperatorAlgebrasAndTensorCategories and BraidedFusionAndModularData resolved on main; the external Lean files named, at their commit. Of the seeded sample only 3.2 lies in the change. Automatic checks all passed; depcheck 0 problems; Suggested.lean elaborates with no warning (unchanged, no declaration). Two small corrections (description out of step with the change; Nice/StronglyRational/PseudoUnitary undefined) and two format notes; one licence question for a human.",
+  "text": "2bee17f9633c715d",
+  "supplier_gaps": "add"
+ }
+}
