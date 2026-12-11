@@ -1,0 +1,17 @@
+{
+ "review": {
+  "status": "accepted",
+  "reviewer": "independent-review-PRREVIEW-NewtonianPotentialAndKelvinTransform~3",
+  "head": "90c5486ee2540d26402a96f1169aa1357ed22eb5",
+  "pr": 5420,
+  "folder": "NewtonianPotentialAndKelvinTransform",
+  "date": "2026-12-11",
+  "findings": 0,
+  "blocking": 0,
+  "corrections": 2,
+  "format_notes": 0,
+  "notes": "review of the change against main: 3 changed lines since d2ef351. Checked: the one added scope bullet (CoulombAndRieszGases as consumer of 4.1) against CoulombAndRieszGases §§1.1 and 1.5 at this head (§1.5 uses 4.1; §1.1 does not: C01), the normalisation of 4.1 against the consumer's use with computed values, README 4.1 against its Lean signature, the layers against the merge base (5 kept), the description's sentence on this folder. No seeded sample target lies in the changed passage. Automatic checks all passed; depcheck 0 problems; Suggested.lean elaborates with 11 sorry warnings only. C02 is an untouched-text remark carried from the previous review. Kellogg not readable.",
+  "text": "bb723ee5687c043b",
+  "supplier_gaps": "add"
+ }
+}
