@@ -1,0 +1,41 @@
+{
+ "review": {
+  "status": "accepted",
+  "reviewer": "independent-review-PRREVIEW-EnriquesSurfacesAndIntegralNonexistence~9",
+  "head": "70e695e1fef1539c326b6ddebbdee16c6b6839f8",
+  "pr": 5289,
+  "folder": "EnriquesSurfacesAndIntegralNonexistence",
+  "date": "2026-12-11",
+  "findings": 0,
+  "blocking": 0,
+  "corrections": 5,
+  "format_notes": 2,
+  "notes": "incremental re-review of 68 changed lines since e8a2a56, with the title and description checked against this head. Checked: the new section 8.2a and the rewritten route of 8.4 against DI21 at all 12 locators they give (Theorems 1.4, 2.5, 6.1, Propositions 2.3, 2.6, 3.3, 5.1, 5.3, Lemmas 3.1, 3.2, Corollaries 3.4, 5.4-5.5); every changed supplier citation against the cited section at this head (AlgebraicModuliForArithmeticGeometry 7.10.3 and 9.10, AlgebraicModuliForArithmeticGeometryPartII 0.3, 1.1, 1.3, 2.5, 3.7, 4.8-4.10, SmallRamificationAndAbelianVarietyBaseCasesPartII 3.2, 3.3, 4.2, SchemeAndStackFoundations 0.29, 4.4, 4.6); adversarial table with computed values for the changed statements; both previous small corrections accounted for (one repaired, one carried). No seeded-sample target lies in a changed passage. Automatic checks all passed; dependency check 0 problems; Suggested.lean elaborates with sorry warnings only; trial merge with main clean. Five small corrections and two format notes, none blocking.",
+  "text": "f4a474d96593b8bb",
+  "supplier_gaps": "add",
+  "carried": {
+   "from": "70e695e1fef1539c326b6ddebbdee16c6b6839f8",
+   "head": "8d7f2addc0d1dd1b568c34fbc9f0b9ac2b5ec113",
+   "findings": 5,
+   "lines": 12,
+   "folders": [
+    "EnriquesSurfacesAndIntegralNonexistence"
+   ],
+   "corrections": true,
+   "onto": "1a2f7ba7db8e7efaf0d93da8093f428d96ed956e"
+  },
+  "rewrote": {
+   "from": "3e3033a51d97728b",
+   "to": "950fcab8d7091d0e"
+  },
+  "deferred": [
+   {
+    "id": "D01",
+    "severity": "",
+    "title": "C03: these suppliers' paragraphs still describe contracts that this roadmap no longer declares, and they have to be reworded there.",
+    "where": "SmallRamificationAndAbelianVarietyBaseCasesPartII ll. 569, 592; AlgebraicModuliForArithmeticGeometryPartII l. 1127",
+    "raised": "PRREVIEW-EnriquesSurfacesAndIntegralNonexistence~9"
+   }
+  ]
+ }
+}
