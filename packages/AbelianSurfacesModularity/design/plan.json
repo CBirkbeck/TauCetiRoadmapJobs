@@ -3005,50 +3005,7 @@
    ]
   }
  ],
- "gaps": [
-  {
-    "slug": "surface-residual-endomorphisms",
-    "supplier": "FaltingsFinitenessAndIsogenyTheorems",
-    "section": "R28.4",
-    "needs": "Prove that geometric End is ℤ for a characteristic-zero abelian surface with symplectically identified mod-2 image containing A₅(b), by the five-point very-simple module and the Galois-stable endomorphism algebra, and for prime-to-3-polarized surfaces with surjective mod-3 image."
-  },
-  {
-    "slug": "dyadic-weight-one-change",
-    "supplier": "OrdinaryAutomorphicFormsAndModularityLifting",
-    "section": "2.11",
-    "needs": "Extend Hilbert ordinary weight change to a parallel-weight-one form unramified above 2, obtaining after solvable totally real base change an ordinary parallel-weight-two form of trivial central character with the prescribed residual representation."
-  },
-  {
-    "slug": "local-neighbourhoods",
-    "supplier": "NeronModelsAndSemistableAbelianVarieties",
-    "section": "6.10–6.13",
-    "needs": "Prove local persistence in smooth polarized families of prescribed finite-level generic torsion, prime-to-p rational Weil–Deligne data, semistable ordinarity and distinguishedness, and separately openness of the prescribed integral ordinary W/ℤ₂ isomorphism class, without claiming constancy of the full p-adic representation."
-  },
-  {
-    "slug": "ordinary-spherical-attachment",
-    "supplier": "GSp4NonregularModularityLifting",
-    "section": "NR2.5–NR2.6",
-    "needs": "For a pure general-type weight-two system realized by an abelian surface with good ordinary reduction at finitely many primes, choose a global automorphic representation with its Arthur parameter, spherical and ordinarily stabilized at those primes, preserving the other prescribed local members and the archimedean weight, and identify its ordinary Galois attachment at each chosen prime."
-  },
-  {
-    "slug": "all-place-exterior-transfers",
-    "supplier": "AutomorphicLFunctionsAndLocalFactors",
-    "section": "AL.4",
-    "needs": "Supply existence and equality of every finite local factor for the established small-rank exterior-power and tensor transfers of normalized H¹ constituents, including GL₂ + GL₂ and character decompositions."
-  },
-  {
-    "slug": "dyadic-selfdual-polarized-lift",
-    "supplier": "AbelianSchemesAndArithmeticModuli",
-    "section": "A4.13",
-    "needs": "For the ordinary finite flat group scheme W/ℤ₂ of order 16 killed by 2 in §9.3, prove that existence of a Cartier self-duality implies existence of a skew self-duality to which A4.13 applies, retaining the specified underlying W and distinguishing this from lifting an arbitrarily prescribed self-duality or asserting strong alternation."
-  },
-  {
-    "slug": "all-place-surface-comparison",
-    "supplier": "GSp4NonregularModularityLifting",
-    "section": "NR2.5–NR2.6",
-    "needs": "For a weight-two general-type GSp₄ representation attached at p to the pure H¹ of an abelian surface, prove the compatible-system comparison with its GL₄ transfer at every finite place including ramified places above p, and compare conductors and the archimedean factors in the stated motivic normalization."
-  }
-],
+ "gaps": [],
  "sourceIssues": [
   {
    "id": "AbelianSurfacesModularity/E1",

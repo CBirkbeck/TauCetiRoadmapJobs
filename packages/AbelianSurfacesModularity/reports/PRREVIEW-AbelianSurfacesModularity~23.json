@@ -1,0 +1,28 @@
+{
+ "review": {
+  "status": "accepted",
+  "reviewer": "independent-review-PRREVIEW-AbelianSurfacesModularity~23",
+  "head": "e022175b04151ced4136541eed5bde446b903603",
+  "pr": 4856,
+  "folder": "AbelianSurfacesModularity",
+  "date": "2026-12-11",
+  "findings": 0,
+  "blocking": 0,
+  "corrections": 1,
+  "format_notes": 1,
+  "notes": "incremental re-review of 77 changed lines since 088efe2. Checked: the Raynaud derivation of the level-one truncated Barsotti-Tate model in 4.13 (e = 1 < 2, isotropy of the multiplicative part, Frobenius-Verschiebung exactness on each part) and the level-three monodromy derivations of 8.1 and 9.1 (restriction to the monic quintic family, the substitution x = 1/X recomputed with a numerical instance, Weil-pairing bound, cyclotomic multiplier, Hilbert irreducibility); 11 supplier citations of the changed sections resolved on main and read (FiniteFlatGroupsAndIntegralPadicHodgeTheory R07.1.20 and R07.1.30, AbelianSchemesAndArithmeticModuli A3.7, A4.5a, A4.12, ArithmeticStatisticsPartVIII two units, InverseGaloisAndArithmeticFundamentalGroups IG.2.4-IG.2.6 and IG.5.7); the sampled 4.13 locator against BCGP25 Corollary 9.3.6 and Lemma 9.3.7; the record against the merge base (10 layers, none removed); the live description against this head (no correction). Automatic checks all pass; depcheck 28 roadmaps, 154 edges, 0 problems; Suggested.lean elaborates with exit 0 and has no declaration. Previous remarks: C01 partly repaired (nine inherited gaps now seven, written again as C01), N01 not repaired (untouched text, written again). One scope fact for the human reviewers.",
+  "text": "1b54dc6081dac1bc",
+  "supplier_gaps": "add",
+  "carried": {
+   "from": "e022175b04151ced4136541eed5bde446b903603",
+   "head": "b004664c459ccbf26b553a3ab33db5f4f880b0f2",
+   "findings": 1,
+   "lines": 132,
+   "folders": [
+    "AbelianSurfacesModularity"
+   ],
+   "corrections": true,
+   "outside": true
+  }
+ }
+}
