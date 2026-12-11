@@ -1,0 +1,37 @@
+{
+ "review": {
+  "status": "accepted",
+  "reviewer": "independent-review-PRREVIEW-PadicHodgeTheory~30",
+  "head": "e022175b04151ced4136541eed5bde446b903603",
+  "pr": 4856,
+  "folder": "PadicHodgeTheory",
+  "date": "2026-12-11",
+  "findings": 0,
+  "blocking": 0,
+  "corrections": 3,
+  "format_notes": 0,
+  "notes": "incremental re-review of 147 changed lines since a9fb820: most are main's (merged #4811 §§4.6, 8.4 and the general-residue revision); the pull request's own change is §8.5 (renumbered from §8.4) and its list lines. Previous C01 repaired (general-residue route for the (1.3.3) compatibility, checked against Scholze-Weinstein Props 14.8.1 and 14.9.3 and Bhatt-Morrow-Scholze Thm 14.6(i) at their locators; AInfCohomology §AI.5.1, FiniteFlatGroups §R07.4.19 resolved on main); previous C02 settled by the merge; D01 resolved (the README now has §8.5). Three small corrections: consumer line and ReductiveGroupsPartIII still cite §§8.3-8.4 for the tensors; two stale 'finite K' clauses in §8.5; two stale description sentences. Seeded sample: no sampled target in the pull request's own change. Automatic checks all passed; depcheck 0 problems; Suggested.lean elaborates with sorry as the only warning; adversarial table with computed values in the report.",
+  "text": "b3c49ad3b7fa2923",
+  "supplier_gaps": "add",
+  "carried": {
+   "from": "e022175b04151ced4136541eed5bde446b903603",
+   "head": "1bdbd49c9fdef9491028bc51d37ae329596c0704",
+   "findings": 3,
+   "lines": 4,
+   "folders": [
+    "PadicHodgeTheory"
+   ],
+   "corrections": true,
+   "onto": "b28c3edfc8d2c99d18191a2dd444f690ef350dfb"
+  },
+  "deferred": [
+   {
+    "id": "D01",
+    "severity": "",
+    "title": "C01: in `TauCetiRoadmap/ReductiveGroupsPartIII/README.md`, three places must cite §8.5 for the absolute Hodge tensors: - the *Needs:* of §5.11 (lines 1715–1716, \"PadicHodgeTheory §§8.3–8.4 (… and the ",
+    "where": "ReductiveGroupsPartIII §5.11 Needs, Dependencies and PadicHodgeTheory supplier contract",
+    "raised": "PRREVIEW-PadicHodgeTheory~30"
+   }
+  ]
+ }
+}
