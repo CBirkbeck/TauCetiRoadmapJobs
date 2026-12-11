@@ -1,0 +1,17 @@
+{
+ "review": {
+  "status": "accepted",
+  "reviewer": "independent-review-PRREVIEW-GlauberDynamicsOfTheIsingModel~3",
+  "head": "2e99f326fca7cb2b37c2c140b96139aaa343bddd",
+  "pr": 2979,
+  "folder": "GlauberDynamicsOfTheIsingModel",
+  "date": "2026-12-11",
+  "findings": 0,
+  "blocking": 0,
+  "corrections": 1,
+  "format_notes": 1,
+  "notes": "Full review. Seeded sample 1.1-4.3 (all eleven targets) checked: 17 of 17 LPW locators read at their place; every number in the Checks recomputed exactly (heat-bath formula on 7 graphs at 4 temperatures, coupling bound, spectral gaps and d(t) on small graphs, cycle gaps for n=3,4,5, tree mixing times, negative-beta controls). 36 Tau Ceti and 27 Mathlib declarations opened at the pins; 7 supplier citations and 12 boundary citations resolved on main; three reference DOIs checked against Crossref. Suggested.lean elaborates with sorry the only warning (18); one-tactic probes close baryDepth_le and pow_le_card_baryTree (C01); the path-coupling route of 3.1 elaborated on Hamming space. Dependency check: 0 problems. Automatic checks all passed. Previous review's C01, N01, N02 repaired. Overlap with CurieWeissModel, MarkovChainMixing, CouplingFromThePast, GibbsMeasuresAndTheIsingModel and five open roadmaps: nothing shared.",
+  "text": "dffe5fddebfcf59b",
+  "supplier_gaps": "add"
+ }
+}
