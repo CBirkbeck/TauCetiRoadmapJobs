@@ -1,0 +1,32 @@
+{
+ "review": {
+  "status": "accepted",
+  "reviewer": "independent-review-PRREVIEW-LieHighestWeight~56",
+  "head": "41262a774cca832e2404dcb1acfb4fa06e1733f6",
+  "pr": 5317,
+  "folder": "RepresentationTheory/LieHighestWeight",
+  "date": "2026-12-11",
+  "findings": 0,
+  "blocking": 0,
+  "corrections": 1,
+  "format_notes": 2,
+  "notes": "incremental re-review of 17 changed lines since 56ea216: the two repairs of §9.4 (algebraic closure moved to the orbit item; the χ_λ label clause) checked against the pinned Tau Ceti declarations of the Needs line (where IsAlgClosed enters each file) and by computed instances (gl₂ over ℚ, sl₂ weights 0, 1, −2); previous C01 and C02 repaired, N01 and N02 carried; title and description read against the head and the diff against the base (7 units, 7 READMEs, token kept, shared-folder order) with no contradiction; automatic checks all passed, dependency check 0 problems, Suggested.lean elaborates with 15 sorry warnings only; one small correction on two library names in untouched Layer 3 text that the pin lacks.",
+  "text": "05a9bbe40111e181",
+  "supplier_gaps": "add",
+  "carried": {
+   "from": "41262a774cca832e2404dcb1acfb4fa06e1733f6",
+   "head": "0ef49f31f13186be19a0bc5ccf778f33708a2e2e",
+   "findings": 1,
+   "lines": 8,
+   "folders": [
+    "RepresentationTheory/LieHighestWeight"
+   ],
+   "corrections": true,
+   "onto": "08f3e9d1b674d65425d210546334a5d8f14c34b2"
+  },
+  "rewrote": {
+   "from": "9638a1d48c7f4057",
+   "to": "05a9bbe40111e181"
+  }
+ }
+}
