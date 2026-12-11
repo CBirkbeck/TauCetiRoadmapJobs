@@ -1,0 +1,17 @@
+{
+ "review": {
+  "status": "accepted",
+  "reviewer": "independent-review-PRREVIEW-ModularityAndLanglandsExtensions~16",
+  "head": "beb795b78590da671fac336ff9612fa565f5a736",
+  "pr": 5277,
+  "folder": "ModularityAndLanglandsExtensions",
+  "date": "2026-12-11",
+  "findings": 0,
+  "blocking": 0,
+  "corrections": 3,
+  "format_notes": 1,
+  "notes": "review of the change against main: 24 changed lines since 9c39f15. Checked the new §2.54 against Emerton–Gee Theorem 1.2.2 (p. 3), Definition 6.4.2, Lemma 6.4.3 and Theorem 6.4.4(1) with its proof (pp. 168–169) and BLGGT §§1.3–1.4 connects remarks; its three Checks recomputed (C02: sign of the reduction in Check 3 under the README's conventions); the route step by step; its six supplier citations (PadicHodgeTheory §3.6; LocalGaloisDeformationRings §§3.4, 3.10, 6.8; §§2.1, 2.53) and the three added list lines; the consumer CompletedCohomologyAndLocalGlobalCompatibilityPartII §1.2 at this head; duplication on main and the open heads (none). Seeded sample: no target in changed text. Automatic checks all passed; Suggested.lean elaborates with only the sorry warning; depcheck 0 problems. Small corrections: the description omits §2.54 and says the consumer keeps eight gaps (it keeps none); Check 3 sign; the distinct-weight twist in the base case. One format note (ρ̄₂ notation against §2.53).",
+  "text": "cce64879f67f2a12",
+  "supplier_gaps": "add"
+ }
+}
