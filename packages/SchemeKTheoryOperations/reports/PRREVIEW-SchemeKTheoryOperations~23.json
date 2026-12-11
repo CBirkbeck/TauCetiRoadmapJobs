@@ -1,0 +1,28 @@
+{
+ "review": {
+  "status": "accepted",
+  "reviewer": "independent-review-PRREVIEW-SchemeKTheoryOperations~23",
+  "head": "75279acc2cd3994fd345ad46425c7a01dc7f2bf6",
+  "pr": 5313,
+  "folder": "SchemeKTheoryOperations",
+  "date": "2026-12-11",
+  "findings": 0,
+  "blocking": 0,
+  "corrections": 6,
+  "format_notes": 1,
+  "notes": "review of the change against main: 47 changed lines since 8671a3a. Checked: the two supplier additions §5.17 (against amm-perfectoid Proposition 5.1 and its proof, arXiv v1 p. 13) and §6.14 (K0/K1 signs, even-level telescope and lim1 argument, transfer and trace isomorphisms, seven Checks recomputed); 11 supplier citations resolved on main with the citation table; 9 library declarations opened at the pins; every added list line read; record comparison with the merge base (nothing removed or renumbered); pull request text against the head (agrees; the earlier remark on it is repaired); automatic checks all passed; depcheck 0 problems; Suggested.lean elaborates with three sorry warnings and no error. Seeded targets in untouched, unaffected text were not re-read. No finding; six small corrections (one on untouched text) and one format note.",
+  "text": "29eaf92494c39659",
+  "supplier_gaps": "add",
+  "carried": {
+   "from": "75279acc2cd3994fd345ad46425c7a01dc7f2bf6",
+   "head": "aa9dbe0ca37685c0eda3b3ba9d4a2a5079c3416e",
+   "findings": 5,
+   "lines": 22,
+   "folders": [
+    "SchemeKTheoryOperations"
+   ],
+   "corrections": true,
+   "onto": "fcd4ee065ac7d4ace7cbeb349fc0a98c61fefa87"
+  }
+ }
+}

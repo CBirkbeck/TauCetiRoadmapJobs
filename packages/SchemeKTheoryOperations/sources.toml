@@ -160,3 +160,20 @@ accessed = "2026-11-13"
 cited_for = ["6.12", "7.7"]
 version_note = "GDZ scan of the journal, text recognised by OCR; printed page = PDF page + 241"
 
+[[source]]
+id = "amm-perfectoid"
+authors = "Benjamin Antieau, Akhil Mathew, Matthew Morrow"
+title = "The K-theory of perfectoid rings"
+year = 2022
+arxiv = "2203.06472v1"
+locator_scheme = "theorem"
+locator = "Proposition 5.1, p. 13"
+url = "https://arxiv.org/abs/2203.06472v1"
+fetched_from = "https://arxiv.org/pdf/2203.06472v1"
+fetched_at = "2026-12-11T04:32:50Z"
+sha256 = "db5af4ea66f05b85be25ecc557637cd8635c4862762aebf5e62109e813691d2e"
+licence_class = "open-repository"
+status = "certified"
+accessed = "2026-12-11"
+version_note = "arXiv v1"
+cited_for = ["5.17"]
