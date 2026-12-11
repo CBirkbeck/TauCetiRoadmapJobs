@@ -186,11 +186,13 @@ same for a second left adjoint `f′ : C ⟶ D` of `g`: for `η′ : 𝟙 C ⟶ 
 `η′ = η ≫ β ▷ g`, and `η′` is a unit if and only if `β` is an isomorphism; dually for counits `ε′ : g ≫ f′ ⟶ 𝟙 D`. The
 route: existence and uniqueness of `β` say that `(g, η)` is initial among pairs `(g′, η′)`, which is
 `Bicategory.Adjunction.isAbsoluteLeftKan`; if `η′` is a unit, `(g′, η′)` is initial too, so `β` is an isomorphism;
-conversely transport the adjunction along `β` (§1.1.1). (3), (4) follow by passing to the 1-cell opposite
-(`Bicategory.Opposite.bicategory`).
+conversely transport the adjunction along `β` (§1.1.1). (3) is (1) in the 1-cell opposite
+(`Bicategory.Opposite.bicategory`), which exchanges `f` and `g` and keeps the unit `η`; (2) is (3) in the 2-cell dual
+(Tau Ceti `TauCeti.Bicategory.Co`), where the adjunction is one between `g` and `f` with unit `ε`; and (4) is (2) in the
+1-cell opposite.
 
 *Needs:* §1.1.1; Mathlib `Bicategory.Adjunction.isAbsoluteLeftKan`, `CategoryTheory.Bicategory.LeftExtension`,
-`Bicategory.Opposite.bicategory`.
+`Bicategory.Opposite.bicategory`; Tau Ceti `TauCeti.Bicategory.Co`.
 
 **1.2.2.** Construct the equivalence between left and right adjoints (Kerodon, Notation 6.1.3.5, tag 02D9; Notation
 6.1.3.8, tag 02DC). For objects `C`, `D` of `ℬ` let `LHom(C, D)` be the full subcategory of the hom-category `C ⟶ D` on
@@ -217,7 +219,7 @@ equivalence are both units for `f`, so they differ by an isomorphism (§1.2.1); 
 and its version in the 1-cell opposite; (3) applies (1) in `ℬ` and in its 2-cell dual.
 
 *Needs:* §1.1.1, §1.2.1; Mathlib `Bicategory.Equivalence`, `Bicategory.Equivalence.mkOfAdjointifyCounit`,
-`Bicategory.Equivalence.adj`; Tau Ceti `TauCeti.Bicategory.Co`.
+`Bicategory.Equivalence.adj`, `Bicategory.Opposite.bicategory`; Tau Ceti `TauCeti.Bicategory.Co`.
 
 **Checks.**
 - An adjunction whose unit is invertible while its counit is not (Kerodon, Warning 6.1.4.5, tag 02DJ): in `Cat`, the
@@ -378,7 +380,8 @@ the sense of Def. 1.4.4.1 is an equality of composites in the homotopy category 
 
 *Needs:* §2.1.1, §2.1.2; Part InfinityCategoryFoundations §7.9.1 (tags 02BZ, 02C0); Mathlib `SSet.QCat.bicategory`,
 `SSet.QCat.strictBicategory`, `CategoryTheory.Bicategory.Adjunction`; Tau Ceti `SSet.QCat.homEquiv_eq_mk`,
-`SSet.QCat.homotopyCategoryFunctor`, `SSet.HomotopyCategory.homMk_surjective`.
+`SSet.QCat.homotopyCategoryFunctor`, `SSet.HomotopyCategory.homMk_surjective`; Part InfinityCategoryFoundations §7.9.3
+(tag 02C2) and Tau Ceti `Pseudofunctor.adjunctionEquiv` (used by the Check only).
 
 **Checks.**
 - For categories `𝒜`, `ℬ` and functors `F`, `G` between them, natural transformations `η`, `ε` form an adjunction
@@ -436,7 +439,8 @@ InfinityCategoryFoundations §5.2).
 tag 02EX). Let `(η, ε)` be compatible up to homotopy, `C′ ⊆ C` the full subcategory on the objects `X` with `η_X`
 an isomorphism and `D′ ⊆ D` the full subcategory on the objects `Y` with `ε_Y` an isomorphism. Then `F` and `G`
 restrict to functors `C′ → D′` and `D′ → C′` which are homotopy inverse. The route (Kerodon's): (Z1) evaluated at
-`X ∈ C′` shows that `ε_{F X}` is a right inverse of the isomorphism `F(η_X)` up to homotopy, hence an isomorphism;
+`X ∈ C′` gives `[ε_{F X}] ∘ [F(η_X)] = id` in `hD`, so `ε_{F X}` is a left homotopy inverse of the isomorphism
+`F(η_X)`, hence its inverse and an isomorphism;
 the restricted `η` and `ε` are isomorphisms vertexwise, hence natural isomorphisms (Part InfinityCategoryFoundations
 §7.2, tag 01DK).
 
@@ -454,7 +458,8 @@ converse, write `η = η′ ≫ F ◁ γ` with `η′` the unit for a chosen rig
 InfinityCategoryFoundations §7.2, tag 01DK), and §1.2.1 concludes.
 
 *Needs:* §1.2.1, §2.2.1; Part InfinityCategoryFoundations §7.2 (tag 01DK), §7.9.4 (tag 01P0); Mathlib
-`SSet.hoFunctor`, `Pseudofunctor.mapAdjunction`; Tau Ceti `SSet.QCat.homotopyCategoryFunctor`.
+`SSet.hoFunctor`, `Pseudofunctor.mapAdjunction`; Tau Ceti `SSet.QCat.homotopyCategoryFunctor`; §2.2.3 (used by the
+Check only).
 
 **Checks.**
 - The hypothesis that `F` has a right adjoint cannot be dropped (Kerodon, Warning 6.2.1.16, tag 02F0): for an
@@ -892,7 +897,7 @@ right adjoint. The route: by §6.1.3 (3) it suffices that for every object `X̃`
 slices and coslices (Tau Ceti `SSet.coslice.opSliceIso`).
 
 *Needs:* §2.1.2, §6.1.3; Part InfinityCategoryFoundations §11.3.11 (tag 02HG); Tau Ceti `SSet.slice`,
-`SSet.coslice`, `SSet.coslice.opSliceIso`.
+`SSet.coslice`, `SSet.coslice.opSliceIso`; §2.2.1 and §3.1.1 (used by the Check only).
 
 **Checks.**
 - Right adjoints need not pass to coslices. Let `D = {⊥, d, e, x, y}` be the poset with `⊥` least and `d, e < x, y`,
@@ -1165,7 +1170,8 @@ complex (ModelCategoryTheory, Part KanQuillen §2.2.2, §2.2.3), using §8.1.3 (
 equivalent to a Kan complex is one (Part InfinityCategoryFoundations §7.9.8).
 
 *Needs:* §8.1.2, §8.1.3; ModelCategoryTheory, Part KanQuillen §2.2.2, §2.2.3; Part InfinityCategoryFoundations
-§7.2.13 (tag 01DA), §7.9.8; Tau Ceti `SSet.IsWeakHomotopyEquivalence`.
+§7.2.13 (tag 01DA), §7.9.8; Tau Ceti `SSet.IsWeakHomotopyEquivalence`; Part InfinityCategoryFoundations §11.3.15
+(used by the Check only).
 
 **Checks.**
 - The nerve of the poset `ℕ` localizes at all its edges to `Δ[0]` (it has an initial vertex, so it is weakly
@@ -1200,7 +1206,7 @@ pushout along a monomorphism is a categorical pushout square (Part InfinityCateg
 and §8.2.1 with `Δ[1] → Δ[0]` (Tau Ceti `SSet.stdSimplex.isLocalization_isTerminalObj₀_from`) and §8.1.3 (2).
 
 *Needs:* §8.1.3, §8.2.1; Part InfinityCategoryFoundations §8.2.31 (tags 01FF, 01FJ); Tau Ceti
-`SSet.stdSimplex.isLocalization_isTerminalObj₀_from`.
+`SSet.stdSimplex.isLocalization_isTerminalObj₀_from`; §8.1.4 (used by the Check only).
 
 **Checks.**
 - The monomorphism hypothesis is needed: collapsing the only edge of the circle `Δ[1]/∂Δ[1]` gives `Δ[0]`, but by
@@ -1300,7 +1306,7 @@ localization functor if and only if it is a localization at the collection `W_F`
 isomorphism; in Lean `W_F` is `invertedEdges F`. The route: a localization at `W′` has `W′ ⊆ W_F`, and the functors
 inverting `W_F` form a full subcategory of those inverting `W′` containing the image of precomposition.
 
-*Needs:* §8.1.1, §8.1.2.
+*Needs:* §8.1.1, §8.1.2; §8.1.4 (used by the Check only).
 
 **Checks.**
 - For a Kan complex `C`, the projection `C → Δ[0]` is a localization functor exactly when `C` is contractible (Kerodon,
@@ -1337,15 +1343,32 @@ Ceti `SSet.IsLocalization.fullyFaithfulMapHomotopyCategoryPreApp`; Mathlib `Bica
 `L` is a reflective localization and a localization at the `C′`-local equivalences. (2) Every reflective localization
 `F : C → D` is, up to the equivalence of `D` with the essential image of its right adjoint, of this form. (3) If `F` is
 a reflective localization, `G : D → E` is a reflective localization if and only if `G ∘ F` is. The route: §4.2.3 and
-§9.1.3 with §4.2.1 for (1); §4.3.1 for (2); §2.2.2 (2) and the full faithfulness of composites (Part
-InfinityCategoryFoundations §12.1) for (3).
+§9.1.3 with §4.2.1 for (1); §4.3.1 for (2); for (3), "only if" is §2.2.2 (2) with the full faithfulness of composites
+(Part InfinityCategoryFoundations §12.1). For "if", let `H` be a fully faithful right adjoint of `G ∘ F`, with unit
+`η′` and counit `ε′`. As `F` is a localization functor (§9.1.3), precomposition with `F` is fully faithful on the
+homotopy categories of functor ∞-categories (Tau Ceti `SSet.IsLocalization.fullyFaithfulMapHomotopyCategoryPreApp`),
+so `F η′ : F → F ∘ H ∘ G ∘ F` is `μ F` for some `μ : id_D → F ∘ H ∘ G`. The pair `(μ, ε′)` is compatible up to
+homotopy: (Z1) for `G` becomes, after precomposition with `F`, (Z1) for `G ∘ F` and `H`, and precomposition with `F`
+is faithful; (Z2) for `F ∘ H` is `F` applied to (Z2) for `G ∘ F` and `H`, since `μ (F ∘ H) = (μ F) H`. So `F ∘ H` is
+right adjoint to `G` with the counit `ε′`, which is invertible (§9.1.2), and `F ∘ H` is fully faithful (§4.3.1).
 
-*Needs:* §2.2.2, §4.2.1, §4.2.3, §4.3.1, §9.1.3; Part InfinityCategoryFoundations §12.1 (tag 01JH).
+*Needs:* §2.2.1, §2.2.2, §4.2.1, §4.2.3, §4.3.1, §9.1.2, §9.1.3; Part InfinityCategoryFoundations §12.1 (tag 01JH);
+Tau Ceti `SSet.IsLocalization.fullyFaithfulMapHomotopyCategoryPreApp`; §8.1.3, §8.1.5, §8.2.2, §9.1.1 and Part
+InfinityCategoryFoundations §7.6.2 (used by the Checks only).
 
 **Checks.**
 - Composites of localization functors need not be localization functors (Kerodon, Warning 6.3.3.14, tag 04JQ), while
   composites of reflective localizations are (§9.1.4 (3)): this tells (3) apart from its analogue for arbitrary
-  localization functors.
+  localization functors. Let `C` be the nerve of the poset `p < q > r < s` and `φ : C → Δ[2]` the map with `p ↦ 0`,
+  `q, r ↦ 1`, `s ↦ 2`. Collapsing `r < q` gives the spine `Λ[2, 1]` (§8.2.2), whose inclusion into `Δ[2]` is inner
+  anodyne, hence a categorical equivalence (Part InfinityCategoryFoundations §7.6.2), so `φ` is a localization at
+  `r < q` (§8.1.3 (5)). Let `L : Δ[2] → E′` be a localization at `0 → 2`. Among the nondegenerate edges of `C`,
+  `L ∘ φ` inverts only `r < q`: `L` inverts neither `0 → 1` nor `1 → 2`, since every functor to an ∞-category inverting
+  `0 → 2` factors through `L` up to isomorphism, and the nerve of the functor from `[2]` to the bicyclic monoid
+  `⟨x, y | y x = 1⟩`, a category with one object, with `0 → 1 ↦ x` and `1 → 2 ↦ y` sends `0 → 2` to `y x = 1` while
+  neither `x` nor `y` is invertible (`x y ≠ 1`). If
+  `L ∘ φ` were a localization functor, it would be a localization at `W_{L∘φ}` (§9.1.1), as `φ` is (§8.1.5 (2)), and
+  `L` would be a categorical equivalence (§8.1.3 (5)) although it inverts the non-invertible edge `0 → 2` of `Δ[2]`.
 - A localization functor can be reflective and coreflective with different essential images of its two adjoints
   (Kerodon, Warning 6.3.3.10, tag 04JS): `N([1]) → Δ[0]` has the right adjoint `1` and the left adjoint `0`.
 
@@ -1436,8 +1459,8 @@ localizing and colocalizing, the full subcategories of `W`-local and of `W`-colo
 
 ### Dependencies
 
-Layers 1–8 (§1.3.3, §2.1.2, §2.2.1, §2.2.2, §3.1.1, §4.1–§4.3, §8.1.1, §8.1.2, §8.1.4). Part InfinityCategoryFoundations
-§7.2, §10.1, §10.4, §12.1. Tau Ceti `SSet.IsLocalization.fullyFaithfulMapHomotopyCategoryPreApp`.
+Layers 1–8 (§1.3.3, §2.1.2, §2.2.1, §2.2.2, §3.1.1, §4.1–§4.3, §8.1.1–§8.1.5, §8.2.2). Part InfinityCategoryFoundations
+§7.2, §7.6.2, §10.1, §10.4, §12.1. Tau Ceti `SSet.IsLocalization.fullyFaithfulMapHomotopyCategoryPreApp`.
 
 ## Layer 10: Reflective subcategories of fibrations
 
@@ -1581,7 +1604,8 @@ through `C ×_{C′} E′`; the projection `C ×_{C′} E′ → E′` is a loca
 and the composite is a localization at the union by §8.1.5 (1), after checking that the edges `(e, f)` with `e ∈ W` and
 `f` cocartesian are, up to isomorphism in `Fun_{/C}(Δ[1], C ×_{C′} E′)`, images of edges of `W⁺`.
 
-*Needs:* §8.1.5, §11.1.1, §11.1.3; Part CartesianFibrations §1.3.3 (tag 01UF).
+*Needs:* §8.1.5, §11.1.1, §11.1.3; Part CartesianFibrations §1.3.3 (tag 01UF); §8.1.3 and Part CartesianFibrations
+§2.2.3 (used by the Check only).
 
 **Checks.**
 - With `C = C′`, `F̄ = id` and `W = ∅` the theorem is §11.1.1; with all `F_C` equivalences and `F̄` an equivalence it
@@ -1734,7 +1758,8 @@ InfinityCategoryFoundations §1.3) and `λ` is the nerve of `max : Chain[n] → 
 with a natural transformation from the identity of `Chain[n]` to the composite over `[n]`, so §12.1.4 applies.
 
 *Needs:* §12.1.4, §12.1.8, §12.1.9; Part InfinityCategoryFoundations §1.3; Mathlib `SSet.sd`, `SSet.stdSimplex.sdIso`,
-`SSet.relativeCellComplex`; Tau Ceti `TauCeti.SSet.lastVertex`, `TauCeti.SSet.lastVertex_stdSimplex`.
+`SSet.relativeCellComplex`; Tau Ceti `TauCeti.SSet.lastVertex`, `TauCeti.SSet.lastVertex_stdSimplex`; §8.2.2 (used by
+the Check only).
 
 **Checks.**
 - For `S = Δ[1]`, `Sd(Δ[1])` is the nerve of `{0} ⊂ {0, 1} ⊃ {1}` and `λ` sends `{0} ↦ 0`, `{1}, {0, 1} ↦ 1`; it is a
@@ -1791,7 +1816,7 @@ and `SSet.Finite`. The route:
 compose §13.2.3 with §13.2.2 for `S̃`, by §12.1.7; for finite `S` the resolution is finite and so is the poset of its
 simplices.
 
-*Needs:* §12.1.7, §13.2.2, §13.2.3.
+*Needs:* §12.1.7, §13.2.2, §13.2.3; §12.1.3 and §13.1.1 (used by the Checks only).
 
 **Checks.**
 - Every ∞-category `C` is a localization of the nerve of a partially ordered set: by §13.2.4 and §12.1.3, at the edges
@@ -2000,7 +2025,7 @@ Part InfinityCategoryFoundations of the family, cited by section and tag: §1.1 
 products and homotopy pullback squares, §2.1.2, §2.1.13, §2.1.19, §2.1.21), §3.3.19 (`n`-truncations), §5.2 (inner
 anodyne maps, the functorial factorizations §5.2.2, §5.2.3), §5.5 and §5.6 (joins, slices and coslices, tags 018K, 01NT,
 02LJ), §6.1 (finite simplicial sets), §6.2.3 and §6.2.10 (comparison with spaces), §7.1–§7.3 (isofibrations, cores and the
-pointwise criterion tag 01DK, equivalences tags 01DY, 01E8), §7.6 (tag 01G7), §7.7.5, §7.9 (`hQCat`, `h₂QCat` as
+pointwise criterion tag 01DK, equivalences tags 01DY, 01E8), §7.6 (tag 01G7, §7.6.2), §7.7.5, §7.9 (`hQCat`, `h₂QCat` as
 `SSet.QCat.bicategory`, nerves of categories, §7.9.1–§7.9.5, §7.9.8), §8.2 (categorical pullback and pushout squares,
 §8.2.10–§8.2.17, §8.2.31), §8.3.10 (relative exponentials), §10.1 (morphism spaces, tags 01J5, 01JA, 01JB, 01JD), §10.3
 (oriented fiber products, §10.3.1, §10.3.9), §10.4 (composition law tag 01PQ, §10.4.9, §10.4.10), §10.5, §11.2–§11.3
