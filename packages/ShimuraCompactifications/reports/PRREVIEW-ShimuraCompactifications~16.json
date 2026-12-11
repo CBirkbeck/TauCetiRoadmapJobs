@@ -1,0 +1,26 @@
+{
+ "review": {
+  "status": "needs_changes",
+  "reviewer": "independent-review-PRREVIEW-ShimuraCompactifications~16",
+  "head": "e022175b04151ced4136541eed5bde446b903603",
+  "pr": 4856,
+  "folder": "ShimuraCompactifications",
+  "date": "2026-12-11",
+  "findings": 1,
+  "blocking": 1,
+  "corrections": 2,
+  "format_notes": 1,
+  "notes": "review of the change against main: 236 changed lines since d2ef351. Checked: the added sections 7.35 and 7.36 and the 15 added list lines; every supplier citation of the two sections resolved at this head (PadicHodgeTheory 8.4/8.5 and ReductiveGroupsPartII RG2.1.1 read in full); the new MP19 locators (3.4.1 p. 57, Lemmas 3.5.7 and 3.5.9, pp. 61 and 63) against the text; the previous review's corrections (C01, C02 repaired, C04 settled by main, C03 and N01 stand); the pull request's description. Finding R01 (P2): after the merge of main, 7.36's Needs line, the Layer 7 Dependencies sentence and the supplier-contract entry cite PadicHodgeTheory 8.4, now the relative crystalline comparison, for the absolute Hodge tensors of 8.5. Automatic checks all passed; depcheck 0 problems; Suggested.lean elaborates with one sorry warning. The seeded sample lies in untouched text and was not opened. Deferred D01 stands.",
+  "deferred": [
+   {
+    "id": "D01",
+    "severity": "",
+    "title": "C03: ShimuraVarietiesPartII's README, line 1474 (unchanged at the pull request's tip `9a2c997`), should restate §7.36(c) as it stands: the bijections are over the completions `O_{F_w}` and `O_Ĕ`, with",
+    "where": "ShimuraVarietiesPartII's supplier-contract paragraph on ShimuraCompactifications §7.36",
+    "raised": "PRREVIEW-ShimuraCompactifications~14"
+   }
+  ],
+  "text": "93f3b13dfd46f8b1",
+  "supplier_gaps": "add"
+ }
+}
