@@ -1,0 +1,32 @@
+{
+ "review": {
+  "status": "accepted",
+  "reviewer": "independent-review-PRREVIEW-GeometricTopology~107",
+  "head": "a493cbc1dc9ee7ebb1e3ba9765a75ac2429135b1",
+  "pr": 5314,
+  "folder": "GeometricTopology",
+  "date": "2026-12-11",
+  "findings": 0,
+  "blocking": 0,
+  "corrections": 4,
+  "format_notes": 3,
+  "notes": "incremental re-review of 0 changed lines since 963e02f; this round read the pull request's title and description against the head: the previous C01 is repaired (both changed supplier sentences are now named), one clause on 3.12's cutoff is a new small correction; counts 19 units and 14+9+10=33 recomputed; consumer citations of 3.12 and 3.13 re-resolved after the consumer README changed; four library names checked at the pin; dependency check 0 problems; Suggested.lean elaborates with 38 sorry warnings only; automatic checks all passed; seeded sample not in any changed passage; C02-C04 and N01-N03 carried, none blocking",
+  "text": "1b88a6704b0090bc",
+  "supplier_gaps": "add",
+  "carried": {
+   "from": "a493cbc1dc9ee7ebb1e3ba9765a75ac2429135b1",
+   "head": "583ae4de7d78dfaacf72aea6615b873e68ad7884",
+   "findings": 4,
+   "lines": 21,
+   "folders": [
+    "GeometricTopology"
+   ],
+   "corrections": true,
+   "onto": "90d798777f15aa7f4bb41a3b34b57727af4a9f6e"
+  },
+  "rewrote": {
+   "from": "4c8c32ecd520babf",
+   "to": "f17d788fb24dfa7e"
+  }
+ }
+}
