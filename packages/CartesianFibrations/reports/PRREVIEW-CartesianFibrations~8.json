@@ -1,0 +1,17 @@
+{
+ "review": {
+  "status": "needs_changes",
+  "reviewer": "independent-review-PRREVIEW-CartesianFibrations~8",
+  "head": "f0bcaf72f7334c09bb932a7b837a43f541fe3228",
+  "pr": 5273,
+  "folder": "InfinityCategoryTheory/CartesianFibrations",
+  "date": "2026-12-11",
+  "findings": 2,
+  "blocking": 2,
+  "corrections": 2,
+  "format_notes": 1,
+  "notes": "Full review of an unchanged head (the previous review read the same commit): its two findings, one small correction and one format note are not repaired; its question on the smallness lemma is withdrawn, the statement holds for every infinite regular cardinal. Seeded sample of 15 sections read against Kerodon (PDF of 25 June 2026), HTT, Nguyen, Nguyen C, Cisinski-Nguyen and Cisinski: all 365 Kerodon number-and-tag pairs and all 62 HTT number-and-page pairs match, about 70 statements read. One new small correction (a supplier section cited for a rank it does not state; the pinned Mathlib has it). Automatic checks: targeted build passes, dependency check 0 problems, no change outside the pull request's own folders; 145 TeX reports set aside as code spans continuing over a line break. Lean: one-tactic probe on the 29 sorried theorems closes none; the trial statement of the mapping-cylinder headline elaborates at the pin. Ownership against GeneralizedCohomology 2.11 and the shared folders of pull request 2270 are left to the human reviewers.",
+  "text": "2f97399a8b182872",
+  "supplier_gaps": "add"
+ }
+}
