@@ -1,0 +1,17 @@
+{
+ "review": {
+  "status": "accepted",
+  "reviewer": "independent-review-PRREVIEW-ModularIwasawaMainConjectures~9",
+  "head": "1f9774c108b825d4af58b0cde67fabb81651ad4d",
+  "pr": 5337,
+  "folder": "ModularIwasawaMainConjectures",
+  "date": "2026-12-11",
+  "findings": 0,
+  "blocking": 0,
+  "corrections": 4,
+  "format_notes": 0,
+  "notes": "review of the change against main: 4 changed lines since 45dc7df. Checked the two re-pointed ownership sentences against KatoEulerSystems §§0.0, 3a.3-3a.4 and 4.0 and PadicFamilies §§4.0.1-4.0.3 at this head and against Kato Theorems 12.5 and 17.4(1); checked the seven untouched passages citing PadicFamilies §4.0 (they resolve through forwarding sections: C02) and three sentences the change leaves out of date (C01); of the seeded sample only §0.2 touches affected text, its locator is right. Two remarks on untouched text (the word 'proposed'; nine inherited supplier gaps). Automatic checks all pass; depcheck 0 problems, no UPWARD or CYCLE; Suggested.lean elaborates with three sorry warnings only; adversarial table with computed values and the supplier-citation table are in the report.",
+  "text": "66fce9d09047f169",
+  "supplier_gaps": "add"
+ }
+}
