@@ -1,0 +1,17 @@
+{
+ "review": {
+  "status": "accepted",
+  "reviewer": "independent-review-PRREVIEW-HiddenStateElimination~2",
+  "head": "9a7e1b02b016fce43c40abc4141f52ed42a9eb5c",
+  "pr": 5418,
+  "folder": "HiddenStateElimination",
+  "date": "2026-12-11",
+  "findings": 0,
+  "blocking": 0,
+  "corrections": 5,
+  "format_notes": 3,
+  "notes": "Full re-review. The four findings of the previous review are repaired; its description correction is not applied (C01). Seeded sample 1.1, 1.2, 2.1, 2.2, 3.1, 3.2 recomputed with values; all statements, Checks and both two-qubit models recomputed. None of the four cited sources could be read (publisher pages HTTP 403, Zenodo host unclassified): locators under Not verifiable. Automatic checks all passed; dependency check 0 problems; Suggested.lean elaborates with sorry the only warning; one-tactic probes run on a scratch copy; 14 library declarations opened at the pins; 6 cross-roadmap citations resolved.",
+  "text": "f5cdfc60956aeda9",
+  "supplier_gaps": "add"
+ }
+}
