@@ -1,0 +1,17 @@
+{
+ "review": {
+  "status": "accepted",
+  "reviewer": "independent-review-PRREVIEW-GaussianTailsAndOrthantProbabilities~2",
+  "head": "a3f79b901154b9cd1613d68db3909f859595445d",
+  "pr": 3194,
+  "folder": "GaussianTailsAndOrthantProbabilities",
+  "date": "2026-12-11",
+  "findings": 0,
+  "blocking": 0,
+  "corrections": 2,
+  "format_notes": 3,
+  "notes": "Full review of a repaired head. The previous review had no finding; its small correction (Gasull-Utzet 'Section 5') and two format notes are not taken up and are repeated. All ten sampled targets (1.0-1.2, 2.0-2.6) recomputed by hand and numerically (quadrature for 2.1-2.4, simulation for 2.5-2.6, including two singular correlation matrices and the non-unit-diagonal control); 15 source locators read in Duembgen v3, Gasull-Utzet (arXiv v1), Koch-Lapidoth, Meyer and DLMF 7.8; 34 library declarations opened at the pins; 3 cross-roadmap citations resolved on main; duplication searched by object in Mathlib, Tau Ceti, main and the open heads (none). Suggested.lean elaborates with sorry as the only warning; one-tactic probe closes none of the 8 theorems; dependency check 0 problems; automatic checks all passed; nothing changed outside the folder. New small correction: the scope section does not name GaussianComparisonInequalities 2.1 as the owner of Slepian's lemma.",
+  "text": "08fb28fcbac7f98a",
+  "supplier_gaps": "add"
+ }
+}
