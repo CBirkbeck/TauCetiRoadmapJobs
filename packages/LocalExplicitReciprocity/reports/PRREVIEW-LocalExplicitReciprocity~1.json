@@ -1,0 +1,17 @@
+{
+ "review": {
+  "status": "needs_changes",
+  "reviewer": "independent-review-PRREVIEW-LocalExplicitReciprocity~1",
+  "head": "1f9774c108b825d4af58b0cde67fabb81651ad4d",
+  "pr": 5337,
+  "folder": "LocalExplicitReciprocity",
+  "date": "2026-12-11",
+  "findings": 2,
+  "blocking": 2,
+  "corrections": 3,
+  "format_notes": 2,
+  "notes": "Full review. Sources: Kato 2004 sections 10.1-10.5 and Proposition 10.12 read against the README (6 places, supported); Kato 1999 (14 of 17 locators) has no legal copy and is listed as not verifiable; Brinon 2006 readable but uncited. All 8 cross-roadmap citations resolved (6 suppliers on main, 2 consumers in this pull request); K2SymbolsBrauer 6.4, 6.7-6.9 does not state what LER.2.1 uses (R02). Adversarial table computed for the rank count, the coefficient twist at h=2, the formula at h=1 and h=2 and the Checks. Dependency check: 0 problems, no UPWARD or CYCLE line. The folder has no Suggested.lean, so nothing was elaborated (C01); the automatic check reporting the missing Lean file is real, none set aside.",
+  "text": "66fce9d09047f169",
+  "supplier_gaps": "add"
+ }
+}
