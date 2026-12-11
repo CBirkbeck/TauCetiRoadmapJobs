@@ -1,0 +1,31 @@
+{
+ "review": {
+  "status": "accepted",
+  "reviewer": "independent-review-PRREVIEW-CountingBundlesAndHallAlgebrasOfCurves~18",
+  "head": "6370523fde3b9a05b5bfb32972b62cdca2a56e0d",
+  "pr": 4856,
+  "folder": "CountingBundlesAndHallAlgebrasOfCurves",
+  "date": "2026-12-11",
+  "findings": 0,
+  "blocking": 0,
+  "corrections": 2,
+  "format_notes": 1,
+  "notes": "incremental re-review of 0 changed lines since 146eab3; checked: folder identical to the reviewed head; supplier section EndoscopicTransferAndUnitaryTraceComparison 3.20 unchanged and still states what sections 7.1 and 7.3 use; title and description read in full against the head (95 = 88 + 7, 82 new units in 23 suppliers, 48 READMEs and 6 Lean files, the five changed lines of this folder, the shared-folder note on #4811) with no contradiction; MS14 Corollary 3.3 re-read; automatic checks all passed; depcheck 0 problems; Suggested.lean elaborates with only two sorry warnings; two small corrections and one format note carried over on untouched text.",
+  "text": "163140b90aef4850",
+  "supplier_gaps": "add",
+  "carried": {
+   "from": "6370523fde3b9a05b5bfb32972b62cdca2a56e0d",
+   "head": "055b6d5ef41b0afec44f441837143af491f117ff",
+   "findings": 2,
+   "lines": 32,
+   "folders": [
+    "CountingBundlesAndHallAlgebrasOfCurves"
+   ],
+   "corrections": true
+  },
+  "rewrote": {
+   "from": "554978125e8679b9",
+   "to": "163140b90aef4850"
+  }
+ }
+}
