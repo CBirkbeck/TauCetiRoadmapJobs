@@ -1,0 +1,27 @@
+{
+ "review": {
+  "status": "accepted",
+  "reviewer": "independent-review-PRREVIEW-AdelicAlgebraicGroups~50",
+  "head": "4276caa3b63751d372e57a312043b34867830da5",
+  "pr": 4856,
+  "folder": "AdelicAlgebraicGroups",
+  "date": "2026-12-11",
+  "findings": 0,
+  "blocking": 0,
+  "corrections": 1,
+  "format_notes": 1,
+  "notes": "incremental re-review of 143 changed lines since e022175: all of them are the change of main between the two merge bases (new sections 1.7 and 5.5, moved from 1.2 and 1.5, and section-sign citations), the pull request's own change to the folder being the same 258 insertions and 1 deletion. Recomputed the moved statements (1.7, the archimedean item of 1.2, 5.5 with its four Checks) and the Needs lines they change; read 5 locators in Borel, Milne and Witte Morris; resolved 14 supplier citations; the previous report had no findings, its format note N01 is carried; one small correction (4.15 Needs should list 1.7). Automatic checks all passed; depcheck 0 problems; Suggested.lean elaborates with 19 sorry warnings and no error.",
+  "text": "e86833dda833aaab",
+  "supplier_gaps": "add",
+  "carried": {
+   "from": "4276caa3b63751d372e57a312043b34867830da5",
+   "head": "3ed941d1cc273a83b12e40c7ca18360cfd5a2207",
+   "findings": 1,
+   "lines": 2,
+   "folders": [
+    "AdelicAlgebraicGroups"
+   ],
+   "corrections": true
+  }
+ }
+}
