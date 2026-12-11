@@ -1940,44 +1940,7 @@
       ]
     }
   ],
-  "gaps": [
-    {
-      "slug": "form-rayleigh-core",
-      "supplier": "UnboundedOperators",
-      "section": "UO-D06",
-      "needs": "For a densely defined closed nonnegative complex Hermitian form, provide the operator-domain form core and equality of the operator-domain, form-domain and spectral Rayleigh infima on a nonzero reducing orthogonal complement."
-    },
-    {
-      "slug": "all-level-spectral-realization",
-      "supplier": "AutomorphicSpectralTheory",
-      "section": "4.3–4.4, 4.8 and 4.14a",
-      "needs": "For GL₂ over ℚ and every principal level K(N)={k∈GL₂(ℤ̂) : k≡1 mod N}, N≥1, specialize §§4.3–4.4, 4.8 and 4.14a to the right-K(N)·SO(2)-invariant part of L²([GL₂]¹), all central characters trivial on the positive real scalars: it is the orthogonal sum of the span of the functions τ∘det for Hecke characters τ trivial on the positive real scalars and on det K(N), the cuspidal part, on which the positive Casimir operator (normalized to act as Δ on weight-zero vectors) has pure point spectrum with finite multiplicities and finitely many eigenvalues in each bounded interval, and the Eisenstein integrals, on which that operator is 1/4+t² on the fibre at t, with multiplicity on (1/4,∞) the number of cusps of the level-K(N) quotient, so that its continuous spectrum is absolutely continuous and equals [1/4,∞)."
-    },
-    {
-      "slug": "principal-level-classical-constituents",
-      "supplier": "AutomorphicFormsOnReductiveGroups",
-      "section": "3.1 and 4.5",
-      "needs": "For every N≥1, extend §4.5's `maassClassicalEquiv` from level one to the principal level K(N) through §3.1's `classicalEquiv` at J=K(N), whose components in the positive-determinant convention are indexed by (ℤ/N)ˣ with rational stabilizer Γ(N) each: an isometry, for the normalized quotient measures, from the right-K(N)·SO(2)-invariant part of L²([GL₂]¹) onto the sum over (ℤ/N)ˣ of copies of L²(Γ(N)\\ℍ, dxdy/y²), equivariant for GL₂(ℤ̂)/K(N) and the action of SL₂(ℤ)/Γ(N) on the identity component, carrying the positive Casimir operator on compactly supported smooth vectors to −y²(∂ₓ²+∂ᵧ²) and the Casimir λ-eigenspace of the ALS.F.6 cusp space on the identity component onto `MaassCuspForm(Γ(N),λ)`."
-    },
-    {
-      "slug": "all-prime-self-pair-positivity",
-      "supplier": "AutomorphicLFunctionsAndLocalFactors",
-      "section": "AL.3, Rankin–Selberg local factors and global poles",
-      "needs": "For unitary cuspidal GL_m over ℚ provide nonnegative full finite self-pair coefficients including ramified primes, coefficient one at n=1 and a positive residue of the finite self-pair L-function at s=1."
-    },
-    {
-      "slug": "self-pair-local-character-transport",
-      "supplier": "AutomorphicLFunctionsAndLocalFactors",
-      "section": "AL.3, local Rankin–Selberg functional equation",
-      "needs": "Provide unramified-character transport of every local self-pair L and epsilon factor including ramified representations, and at an unramified rank-m prime the primitive conductor-q twist formulas L=1 and epsilon=τ(χ)^(m²)q^(−m²s) in the stated positive Gauss convention."
-    },
-    {
-      "slug": "finite-rs-polynomial-strips",
-      "supplier": "AutomorphicLFunctionsAndLocalFactors",
-      "section": "AL.3, Hecke, eigensystem and Rankin–Selberg data",
-      "needs": "For unitary cuspidal π of GL_m over ℚ and each nonprincipal even character χ of prime conductor q>2 with q∤fπ, realize the twisted self-pair `rsDatum (π⊗χ) π∨` as an `LFunctions.AnalyticLFunctionData` record of TauCetiRoadmap.LFunctions Layer 0 meeting the hypotheses of ZerosOfLFunctions Layer 3, item 3: Dirichlet agreement with coefficients b(n)χ(n), empty polar divisor, finite-order entire completion, functional equation against its dual record with conductor fq^(m²) and root number τπχ(f)τ(χ)^(m²)(fq^(m²))^(−1/2), and the average coefficient bound."
-    }
-  ],
+  "gaps": [],
   "sourceIssues": [
     {
       "id": "CongruenceSpectralGap/E1",
