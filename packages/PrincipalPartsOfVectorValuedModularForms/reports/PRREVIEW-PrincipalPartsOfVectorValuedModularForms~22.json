@@ -1,0 +1,17 @@
+{
+ "review": {
+  "status": "accepted",
+  "reviewer": "independent-review-PRREVIEW-PrincipalPartsOfVectorValuedModularForms~22",
+  "head": "0ef72052b5614d77d268e0bfa66939b821d02fef",
+  "pr": 5004,
+  "folder": "PrincipalPartsOfVectorValuedModularForms",
+  "date": "2026-12-11",
+  "findings": 0,
+  "blocking": 0,
+  "corrections": 1,
+  "format_notes": 1,
+  "notes": "incremental re-review of 105 changed lines since 030f8b8. Checked: the previous report's three small corrections, two format notes and question (all corrections repaired, notes partly); the changed passages of §§1.2e, 2.1b, 2.1c, 2.1d, 2.2a, 4.2a, the two new supplier contracts and the two new references, with computed values (centred-period phase, Theorem 3.4 with t=±1, the rank-two λ=(1,−1) example); 7 locators in Candelori–Franc and 2 in Knopp–Mason read at the text; 6 supplier sections resolved on main or at the open revision of ModularCovariantDifferentialEquations; the description against the head; dependency check 0 problems; Suggested.lean (unchanged) elaborates with eight sorry warnings only; automatic checks: one wording hit set aside as a false positive.",
+  "text": "e06963ed8bc3f813",
+  "supplier_gaps": "add"
+ }
+}
