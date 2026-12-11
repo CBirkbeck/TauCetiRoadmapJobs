@@ -1,0 +1,27 @@
+{
+ "review": {
+  "status": "accepted",
+  "reviewer": "independent-review-PRREVIEW-ArithmeticLocallySymmetricSpacesPartII~7",
+  "head": "4d3c1d33aaf15431abb3a83032d63d96b862fca5",
+  "pr": 5277,
+  "folder": "ArithmeticLocallySymmetricSpacesPartII",
+  "date": "2026-12-11",
+  "findings": 0,
+  "blocking": 0,
+  "corrections": 1,
+  "format_notes": 0,
+  "notes": "incremental re-review of 2 changed lines since 329dc8e: the route sentence of §2.7 read against NoncommutativeAndEquivariantIwasawa §0.19 at this head, LocallyAnalyticDistributionsPartII §5.2 on main, aw13 §10.12, Lemma 10.13 (printed p. 77, page rendered) and proof of Theorem A (p. 78), and fu24 §1 p. 4; of the seeded sample only §2.7 falls in the change. One small correction: the added clause follows a mistaken request of the previous review (aw13 §10.12 has m ≥ 0, so the lemma applies to G itself, as §0.19 says). Pull request title and description checked against the head: no correction. Automatic checks all passed; depcheck 0 problems; Suggested.lean elaborates with two sorry warnings only.",
+  "text": "fcfb2db8e3f4be4b",
+  "supplier_gaps": "add",
+  "carried": {
+   "from": "4d3c1d33aaf15431abb3a83032d63d96b862fca5",
+   "head": "e55612bb4cc5f4474acbc0fdcb9204cf42e961a0",
+   "findings": 1,
+   "lines": 2,
+   "folders": [
+    "ArithmeticLocallySymmetricSpacesPartII"
+   ],
+   "corrections": true
+  }
+ }
+}
