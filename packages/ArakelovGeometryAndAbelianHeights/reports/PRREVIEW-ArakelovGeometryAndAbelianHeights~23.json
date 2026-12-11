@@ -1,0 +1,17 @@
+{
+ "review": {
+  "status": "accepted",
+  "reviewer": "independent-review-PRREVIEW-ArakelovGeometryAndAbelianHeights~23",
+  "head": "a918dfc89b706c7b7c0b08eee021ff51848213b8",
+  "pr": 3027,
+  "folder": "ArakelovGeometryAndAbelianHeights",
+  "date": "2026-12-11",
+  "findings": 0,
+  "blocking": 0,
+  "corrections": 0,
+  "format_notes": 3,
+  "notes": "incremental re-review of 132 changed lines since 7633b39: all of them come from the merge of main (README §3.7, §5.10, one Layer 5 Dependencies sentence, one downstream-consumers paragraph; generated PROGRESS.md and STATUS.md); the pull request's own change to the folder is unchanged. Checked: §3.7 (seeded) and §5.10 in full, with 12 adversarial rows of computed values; 6 source locators against Bost1996 (pp. 117-118, 128-130, 132-133, 149) and Pazuki arXiv v2 (Definition 3.1, Theorem 3.4); 13 supplier citations resolved on main; 3 Tau Ceti declarations opened at the pin; the description's sentences on this folder against the head. Automatic checks all passed; dependency check 0 problems, no UPWARD or CYCLE; lake env lean on Suggested.lean exit 0 with no output. Previous report had no finding; its two format notes are carried and one new format note added. Not verifiable: the displayed formulas of Bost1996 (read in Pazuki instead), Bost's Intrinsic heights 4.3.1-4.3.2, Roy-Thunder.",
+  "text": "9e02d04b4df51e1e",
+  "supplier_gaps": "add"
+ }
+}
