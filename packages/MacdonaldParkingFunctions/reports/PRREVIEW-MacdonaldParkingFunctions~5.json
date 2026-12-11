@@ -1,0 +1,17 @@
+{
+ "review": {
+  "status": "accepted",
+  "reviewer": "independent-review-PRREVIEW-MacdonaldParkingFunctions~5",
+  "head": "d1d1a5c27c3f578124e2533f2b7efc01b7b18fdb",
+  "pr": 5348,
+  "folder": "MacdonaldParkingFunctions",
+  "date": "2026-12-11",
+  "findings": 0,
+  "blocking": 0,
+  "corrections": 0,
+  "format_notes": 1,
+  "notes": "incremental re-review of 27 changed lines since d5b1661. Checked: the previous report's two small corrections, format note and question (all applied); SymmetricFunctions §§1.4, 4.5 and DAHAQuantumInvariants §1.2 opened on main and at the open revision's head; hook-factor nonvanishing and the t-only inversion recomputed for μ=(2), (1,1); Carlsson–Mellit §2.1 p. 3 read at the text; GHT (I.1), (1.8) and their printed pages not readable (under Not verifiable); the seeded sample sections are untouched by the change; automatic checks all passed; dependency check 0 problems; Suggested.lean elaborates with four sorry warnings only; pull-request text agrees with the head; no change outside the folder.",
+  "text": "754174d2668bbd7c",
+  "supplier_gaps": "add"
+ }
+}
