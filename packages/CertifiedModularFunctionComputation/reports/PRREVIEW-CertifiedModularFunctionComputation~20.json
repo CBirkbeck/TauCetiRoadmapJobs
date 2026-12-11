@@ -1,0 +1,17 @@
+{
+ "review": {
+  "status": "accepted",
+  "reviewer": "independent-review-PRREVIEW-CertifiedModularFunctionComputation~20",
+  "head": "b0ef9b494d6ddb77818db0ef893fedacec27b875",
+  "pr": 5005,
+  "folder": "CertifiedModularFunctionComputation",
+  "date": "2026-12-11",
+  "findings": 0,
+  "blocking": 0,
+  "corrections": 1,
+  "format_notes": 1,
+  "notes": "incremental re-review of 12 changed lines since 377a676: the changed dependency paragraph read against §4.2 and its Needs line, against VertexOperatorAlgebrasAndTensorCategories §1.1 and §5.1 on main and unit 5.1e at the head of its open revision; previous C01, C02, N01 all repaired; counting bound recomputed at g=1, t=1/2, n=3; dependency check 0 problems; Suggested.lean elaborates with sorry the only warnings; automatic checks: two 'catalogue' hits set aside as ordinary prose; description checked against the head (one small correction).",
+  "text": "9c76771f09281317",
+  "supplier_gaps": "add"
+ }
+}
