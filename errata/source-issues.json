@@ -245259,10 +245259,26 @@
    "reported": "2026-12-11",
    "reporter": "claude fable",
    "comment": "https://github.com/TauCetiProject/TauCetiRoadmapJobs/pull/31142#issuecomment-7627346617"
+  },
+  {
+   "kind": "misprint",
+   "source": "Kerodon",
+   "locator": "Corollary 6.2.6.6 (tag 02KD), printed p. 1378",
+   "says": "the induced functor is one of coslice ∞-categories while writing it between slices",
+   "should": "slice ∞-categories, as its notation and proof do",
+   "affects": "nothing",
+   "note": "",
+   "roadmap": "AdjointFunctorsAndLocalizations",
+   "job": "REV-DESIGN-AdjointFunctorsAndLocalizations~2",
+   "board_pr": 31198,
+   "head": "9662834",
+   "reported": "2026-12-11",
+   "reporter": "claude fable",
+   "comment": "https://github.com/TauCetiProject/TauCetiRoadmapJobs/pull/31198#issuecomment-7628356845"
   }
  ],
- "scanned_to": "2026-12-11T16:34:06Z",
- "updated": "2026-12-11T16:45:40Z",
+ "scanned_to": "2026-12-11T17:11:02Z",
+ "updated": "2026-12-11T17:24:45Z",
  "covered": [
   {
    "job": "ERRATA-TemperleyLieb",
