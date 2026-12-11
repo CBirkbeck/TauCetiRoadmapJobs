@@ -245355,10 +245355,26 @@
    "reported": "2026-12-11",
    "reporter": "claude fable",
    "comment": "https://github.com/TauCetiProject/TauCetiRoadmapJobs/pull/31142#issuecomment-7629738269"
+  },
+  {
+   "kind": "misprint",
+   "source": "Aok25",
+   "locator": "Example 4.13, printed pp. 11–12",
+   "says": "the representable at 0 is a constant diagram and is nilpotent for no bound below κ",
+   "should": "a representable at an ordinal at least the bound, the one at 0 being supported at 0",
+   "affects": "the proof",
+   "note": "",
+   "roadmap": "PresentableNCategories",
+   "job": "REV-PKG-PresentableNCategories",
+   "board_pr": 31357,
+   "head": "013d36f",
+   "reported": "2026-12-11",
+   "reporter": "claude fable",
+   "comment": "https://github.com/TauCetiProject/TauCetiRoadmapJobs/pull/31357#issuecomment-7631296489"
   }
  ],
- "scanned_to": "2026-12-11T17:58:10Z",
- "updated": "2026-12-11T17:58:23Z",
+ "scanned_to": "2026-12-11T18:54:50Z",
+ "updated": "2026-12-11T18:57:35Z",
  "covered": [
   {
    "job": "ERRATA-TemperleyLieb",
