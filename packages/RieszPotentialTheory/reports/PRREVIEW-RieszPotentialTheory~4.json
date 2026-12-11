@@ -1,0 +1,17 @@
+{
+ "review": {
+  "status": "accepted",
+  "reviewer": "independent-review-PRREVIEW-RieszPotentialTheory~4",
+  "head": "432fa4e727759489b8f4f8c479ba3f7f6434b7b2",
+  "pr": 5419,
+  "folder": "RieszPotentialTheory",
+  "date": "2026-12-11",
+  "findings": 0,
+  "blocking": 0,
+  "corrections": 3,
+  "format_notes": 0,
+  "notes": "incremental re-review of 139 changed lines since 1630cd8: the eight previous remarks checked (R01-R03, C01, C02, N01, N02 repaired; C03 partly, carried as a small correction on the title and description); the two new Lean theorems (domination principle, alpha-superharmonicity of potentials) recomputed on instances; the amended closure, null-set and capacitability passages recomputed; Serfaty Lemma 2.1 and three Landkof locators checked through arXiv:2104.03733, the other edited Landkof locators not verifiable (text paywalled); Tau Ceti Vague.lean opened at the pin and RieszCapacity.lean on Tau Ceti main; Suggested.lean elaborates with 25 sorry warnings only; automatic checks all passed; dependency check 0 problems.",
+  "text": "4fadcc323d101a1e",
+  "supplier_gaps": "add"
+ }
+}
