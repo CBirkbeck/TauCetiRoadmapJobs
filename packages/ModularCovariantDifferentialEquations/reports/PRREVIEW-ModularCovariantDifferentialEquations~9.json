@@ -1,0 +1,17 @@
+{
+ "review": {
+  "status": "needs_changes",
+  "reviewer": "independent-review-PRREVIEW-ModularCovariantDifferentialEquations~9",
+  "head": "660f85f72d55e856d61457c5141fab52a50e053e",
+  "pr": 5350,
+  "folder": "ModularCovariantDifferentialEquations",
+  "date": "2026-12-11",
+  "findings": 1,
+  "blocking": 1,
+  "corrections": 2,
+  "format_notes": 2,
+  "notes": "review of the change against main: 70 changed lines since 58d726f. Read the new section 3.6, its dependency sentence, interface row and reference entry in full; verified 6 locators in Knopp-Mason arXiv:0910.3976v1 (Theorems 3.3, 3.10, 3.11 and the hypotheses of sections 2.3, 2.5, 3.2) against the text; recomputed the weight semigroup, column weights, determinant weight and multiplier, and two instances (E4^3/Delta = j; a rank-two Wronskian Delta*E4^2*E6). Mathematics sound. One finding (P2): the frame-existence theorem of 3.6 elaborates at the pins on the file's own carriers (scratch statement in the report) and Suggested.lean neither states it nor names it as not statable. Merge-base README compared: 0 deletions, no id removed. Dependency check: 0 problems. Elaboration: six sorry warnings only. Automatic checks all passed; none set aside. Pull request text agrees with the head.",
+  "text": "10f1cedb230a49d1",
+  "supplier_gaps": "add"
+ }
+}
