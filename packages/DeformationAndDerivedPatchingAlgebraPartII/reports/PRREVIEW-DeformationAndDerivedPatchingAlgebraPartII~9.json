@@ -1,0 +1,17 @@
+{
+ "review": {
+  "status": "accepted",
+  "reviewer": "independent-review-PRREVIEW-DeformationAndDerivedPatchingAlgebraPartII~9",
+  "head": "7550235f655ed60803f1f02b643f7477c1f0931f",
+  "pr": 5319,
+  "folder": "DeformationAndDerivedPatchingAlgebraPartII",
+  "date": "2026-12-11",
+  "findings": 0,
+  "blocking": 0,
+  "corrections": 0,
+  "format_notes": 0,
+  "notes": "incremental re-review of 2 changed lines since adeab3b: the Downstream consumers line now names the consumer's §0.4 for the finite-map case of K0.8 (previous C01 repaired); checked against DirectSummandsAndBigCohenMacaulay §0.4 and §4.7 at this head, with computed instances of K0.8's finite case. Title and description checked against this head for this folder (6 new units in 6 suppliers, 10 READMEs and 2 Lean files, counts 9/3/1 of 13): agree. Seeded sample: no sampled target in the changed text. Automatic checks all passed; depcheck 0 problems; Suggested.lean elaborates with 9 sorry warnings only, no set_option.",
+  "text": "2d2978d21ecec8ea",
+  "supplier_gaps": "add"
+ }
+}
