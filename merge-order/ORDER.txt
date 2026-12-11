@@ -466,3 +466,4 @@ WeightedResolutionCharacteristicZero
 ToricWeakFactorization
 WeakFactorizationOfBirationalMaps
 PresentableNCategories
+AdjointFunctorsAndLocalizations
