@@ -1,0 +1,26 @@
+{
+ "review": {
+  "status": "needs_changes",
+  "reviewer": "independent-review-PRREVIEW-AdicSpacesPartIII~10",
+  "head": "beb795b78590da671fac336ff9612fa565f5a736",
+  "pr": 5277,
+  "folder": "AdicSpacesPartIII",
+  "date": "2026-12-11",
+  "findings": 2,
+  "blocking": 2,
+  "corrections": 3,
+  "format_notes": 0,
+  "notes": "review of the change against main: 37 changed lines since 9c39f15. Checked the added §R2.12 and the grown Downstream consumers line: de Jong Lemma 7.1.9 (p. 78) and Conrad-IC Theorem 2.3.1 read at their locators; four Checks and further instances computed (p = 2 and odd p for the formal node, non-flat and degenerate A); the consumer's §§5.2 and 6.1 citations resolved; providers of rigid irreducible components searched (only AdicSpacesPartV §§1.1, 1.4, a consumer of this roadmap); #5304's head of this folder compared (R2.12 id collision, R2.14 overlap). Seeded sample: none of its targets falls in a changed or affected passage. Automatic checks all passed; depcheck 28 roadmaps, 125 edges, 0 problems; lake env lean on Suggested.lean: 22 sorry warnings, no error. Findings: R01 clause (2) uses notions owned by AdicSpacesPartV (belongs there); R02 unit narrowed to complete local rings below both sources.",
+  "text": "cce64879f67f2a12",
+  "supplier_gaps": "add",
+  "deferred": [
+   {
+    "id": "D01",
+    "severity": "P2",
+    "title": "Clause (2) of §R2.12 is about irreducible components and normalizations of rigid spaces, which neither this roadmap nor its suppliers define; AdicSpacesPartV owns them and consumes this roadmap, so th",
+    "where": "AdicSpacesPartV, end of Layer 1; CompletedCohomologyAndLocalGlobalCompatibilityPartII §5.2 and its contracts cite it there",
+    "raised": "PRREVIEW-AdicSpacesPartIII~10"
+   }
+  ]
+ }
+}
