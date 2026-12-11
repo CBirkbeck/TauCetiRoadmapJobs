@@ -1,0 +1,17 @@
+{
+ "review": {
+  "status": "accepted",
+  "reviewer": "independent-review-PRREVIEW-OrdinaryAutomorphicFormsAndModularityLifting~16",
+  "head": "5eb64da80915f0ef3ed15333f89cde1b69af598d",
+  "pr": 5277,
+  "folder": "OrdinaryAutomorphicFormsAndModularityLifting",
+  "date": "2026-12-11",
+  "findings": 0,
+  "blocking": 0,
+  "corrections": 0,
+  "format_notes": 3,
+  "notes": "review of the change against main: 24 changed lines since 9c39f15. Checked the new section 6.16 against Dasgupta-Kakde-Ventullo Theorem 4.1 (pp. 857-858) and section 3.1 (p. 846) in the text, against PadicFamilies 5.15 and the consumer IntegralIwasawaTheoryPartII 4.1 at this head, both Checks by computation (p = 2, chi_{-7}, l = 3; reduction at a prime dividing the p-part of the conductor), and the three grown list lines (812, 818, 901). Automatic checks all passed; Suggested.lean unchanged, elaborates with four sorry warnings; depcheck 28 roadmaps, 141 edges, 0 problems. The previous review's small correction on the description is repaired; its two format notes are carried, one new format note (a hypothesis that holds automatically). Seeded sample: only 6.16's source (that of 6.15) falls in the change. Not verifiable: Wiles 1988 (paywalled). The branch has moved past this head in other folders only.",
+  "text": "fcfb2db8e3f4be4b",
+  "supplier_gaps": "add"
+ }
+}
