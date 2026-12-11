@@ -1,0 +1,28 @@
+{
+ "review": {
+  "status": "accepted",
+  "reviewer": "independent-review-PRREVIEW-InverseGaloisAndArithmeticFundamentalGroupsPartII~5",
+  "head": "348ad1d4a1c42f69b65491df15c2d77eebde556c",
+  "pr": 5314,
+  "folder": "InverseGaloisAndArithmeticFundamentalGroupsPartII",
+  "date": "2026-12-11",
+  "findings": 0,
+  "blocking": 0,
+  "corrections": 5,
+  "format_notes": 0,
+  "notes": "review of the change against main: 171 changed lines since 8671a3a. Checked: the previous finding (sphere links in the route of 2.6) is repaired, verified by computation of the starred-cone extension, the star replacement and the bad-simplex count, and against HW10 Proposition 7.2; 13 Tau Ceti declarations opened at the pin; 13 supplier citations of the changed sections resolved at this head; sample target 3.2 (EVW16 5.3) read at its locator, the other sampled targets lie in untouched, unaffected text; automatic checks all passed (4 inherited gaps reported as one untouched-text correction); elaboration exit 0 with sorry the only warning; depcheck 28 roadmaps, 124 edges, 0 problems; no change outside the pull request's own folders. 5 small corrections (2 on the change and the description, 3 on untouched text), none blocking.",
+  "text": "4badb12854ec8c22",
+  "supplier_gaps": "add",
+  "carried": {
+   "from": "348ad1d4a1c42f69b65491df15c2d77eebde556c",
+   "head": "26cc846a83a4b7b0ee8072d86a599ebccdf59c97",
+   "findings": 2,
+   "lines": 14,
+   "folders": [
+    "InverseGaloisAndArithmeticFundamentalGroupsPartII"
+   ],
+   "corrections": true,
+   "onto": "0d1e0ac9b355226cbed3af519b390cff59f70d11"
+  }
+ }
+}
