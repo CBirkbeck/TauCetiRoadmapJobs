@@ -1,0 +1,29 @@
+{
+ "review": {
+  "status": "accepted",
+  "reviewer": "independent-review-PRREVIEW-ClassFieldTheory~80",
+  "head": "e402987a4c0537a56a80cd0d88647a6cf375aa09",
+  "pr": 4811,
+  "folder": "ClassFieldTheory",
+  "date": "2026-12-11",
+  "findings": 0,
+  "blocking": 0,
+  "corrections": 1,
+  "format_notes": 2,
+  "notes": "incremental re-review of 0 changed lines since fdb3467; this round read the pull request's title and description against the head: every sentence on ClassFieldTheory checked (new-sections table, Layer 14 names at the Tau Ceti pin, the §13.3 paragraph, source locators against the README, the four consumer citations resolved at this head); one small correction (the description places the list of §§11.2, 13.2, 13.3 in the overview, which does not name them); two format notes carried over. Automatic checks all passed; depcheck 0 problems, no UPWARD or CYCLE; Suggested.lean elaborates with sorry as the only warning (10). Adversarial rows computed for §§11.2, 13.2, 13.3.",
+  "text": "c3fd644328bed82d",
+  "supplier_gaps": "add",
+  "carried": {
+   "from": "e402987a4c0537a56a80cd0d88647a6cf375aa09",
+   "head": "e402987a4c0537a56a80cd0d88647a6cf375aa09",
+   "findings": 1,
+   "lines": 0,
+   "folders": [],
+   "corrections": true
+  },
+  "rewrote": {
+   "from": "9c3c299da916a5da",
+   "to": "c3fd644328bed82d"
+  }
+ }
+}
