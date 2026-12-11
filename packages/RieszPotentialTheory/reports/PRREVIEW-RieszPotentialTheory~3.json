@@ -1,0 +1,17 @@
+{
+ "review": {
+  "status": "accepted",
+  "reviewer": "independent-review-PRREVIEW-RieszPotentialTheory~3",
+  "head": "27a7651cd1ab6d838b418b2e4d1bfd2816f0696f",
+  "pr": 5420,
+  "folder": "RieszPotentialTheory",
+  "date": "2026-12-11",
+  "findings": 0,
+  "blocking": 0,
+  "corrections": 2,
+  "format_notes": 1,
+  "notes": "incremental re-review of 139 changed lines since 90c5486. Checked: the previous finding R01 (domination principle and alpha-superharmonicity of potentials now stated in Suggested.lean) and the previous corrections C01-C05, N01-N02, all repaired; the two new Lean statements recomputed on degenerate cases (zero measure, constant f, f = 0, Dirac mass, non-tempered measure) and probed on a scratch copy (the zero function is alpha-superharmonic, so mu != 0 is unused: small correction); the changed README passages (closure properties, null sets, capacitability route, Tau Ceti pointers); 3 cross-roadmap citations of the changed passages resolved; elaboration of Suggested.lean (25 sorry warnings only); dependency check 0 problems; automatic checks all pass; no change outside the pull request's own folders; the folder is identical to the one in the open pull request adding this roadmap alone. Landkof's book could not be read: its locators, including the three moved by this change, are unverified (two corroborated by quotations in arXiv:2104.03733).",
+  "text": "2b080fa3a4723550",
+  "supplier_gaps": "add"
+ }
+}
