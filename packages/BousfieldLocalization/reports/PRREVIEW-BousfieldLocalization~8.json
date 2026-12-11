@@ -1,0 +1,28 @@
+{
+ "review": {
+  "status": "accepted",
+  "reviewer": "independent-review-PRREVIEW-BousfieldLocalization~8",
+  "head": "73d024a3d05a6fb6f363c4b8a448ba038ecfbb7b",
+  "pr": 5440,
+  "folder": "ModelCategoryTheory/BousfieldLocalization",
+  "date": "2026-12-11",
+  "findings": 0,
+  "blocking": 0,
+  "corrections": 4,
+  "format_notes": 2,
+  "notes": "Full review at an unchanged head. Every source locator of the README (the seeded sample of 1.1, 2.1, 2.2, 3.1, 3.2, 3.3 included) read against HTT A.3.7 and Dugger's two papers; 57 supplier citations resolved at this head and on main; Suggested.lean elaborated (five sorry warnings only), all 14 signatures compared with the README, one-tactic probe on the five theorems (none closes); dependency check 0 problems; the automatic checks flag only the header imports (format note). No finding; the four small corrections and two format notes of the previous review are unrepaired and raised again.",
+  "text": "556204af376a514b",
+  "supplier_gaps": "add",
+  "carried": {
+   "from": "73d024a3d05a6fb6f363c4b8a448ba038ecfbb7b",
+   "head": "efc5d69564bd0e259b6c22d046c3475da65cb77e",
+   "findings": 4,
+   "lines": 114,
+   "folders": [
+    "ModelCategoryTheory/BousfieldLocalization"
+   ],
+   "corrections": true,
+   "onto": "abd3949adc3e79085998c592b49e9cda9479b808"
+  }
+ }
+}
