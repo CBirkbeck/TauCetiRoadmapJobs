@@ -1,0 +1,34 @@
+{
+ "review": {
+  "status": "accepted",
+  "reviewer": "independent-review-PRREVIEW-ClassicalAdicEtaleCohomology~10",
+  "head": "04ccaa501f47d9995d4e27125aa057341fd5cac5",
+  "pr": 5304,
+  "folder": "ClassicalAdicEtaleCohomology",
+  "date": "2026-12-11",
+  "findings": 0,
+  "blocking": 0,
+  "corrections": 1,
+  "format_notes": 2,
+  "notes": "incremental re-review of 6 changed lines since 82c775f. Checked: the changed clause, route and Needs line of Section 1.10 against Tau Ceti's sheafPullbackConstantSheafIso and Sheaf.H.equiv₀_pullback_sheafPullback at the pin (direction of the comparison, degree-0 agreement, the universal delta-functor argument, hypotheses of the lemma) and against Section 1.1's unit; the previous small correction on 1.10 is repaired, with no new problem. The other previous points (section titles of LefschetzPencilsAndVanishingCycles at line 2482, supplier-contract lists, arXiv version) stand as one small correction and two format notes; D01 stands, deferred. Pull request title and description checked against this head (counts 35, 46 units in 17 suppliers, 37 READMEs, the row for this roadmap): nothing contradicted. Automatic checks all passed; dependency check 0 problems; Suggested.lean elaborates with four sorry warnings only. Seeded sample not redone beyond what the changed passage cites (Section 1.1). Huber (1996) remains unreadable (uncertified).",
+  "deferred": [
+   {
+    "id": "D01",
+    "severity": "",
+    "title": "C02: DeligneWeightsAndPurityPartII §3.5 should cite ClassicalAdicEtaleCohomology §1.10(c) for the arrows between adic étale topoi and keep its own statement only for the scheme–adic analytification mo",
+    "where": "DeligneWeightsAndPurityPartII §3.5 cites ClassicalAdicEtaleCohomology §1.10(c) for adic étale arrows",
+    "raised": "PRREVIEW-ClassicalAdicEtaleCohomology~9"
+   }
+  ],
+  "text": "bf2f04f2c58dde77",
+  "supplier_gaps": "add",
+  "carried": {
+   "from": "04ccaa501f47d9995d4e27125aa057341fd5cac5",
+   "head": "04ccaa501f47d9995d4e27125aa057341fd5cac5",
+   "findings": 1,
+   "lines": 0,
+   "folders": [],
+   "corrections": true
+  }
+ }
+}
