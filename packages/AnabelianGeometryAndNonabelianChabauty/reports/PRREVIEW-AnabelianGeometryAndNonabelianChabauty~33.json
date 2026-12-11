@@ -1,0 +1,17 @@
+{
+ "review": {
+  "status": "accepted",
+  "reviewer": "independent-review-PRREVIEW-AnabelianGeometryAndNonabelianChabauty~33",
+  "head": "c8fbd9474e90586a7778381dafacc78ac8c8d651",
+  "pr": 4811,
+  "folder": "AnabelianGeometryAndNonabelianChabauty",
+  "date": "2026-12-11",
+  "findings": 0,
+  "blocking": 0,
+  "corrections": 0,
+  "format_notes": 4,
+  "notes": "incremental re-review of 0 changed lines since e2faae5; checked: folder identical to e2faae5 (README, Suggested.lean, pins); the pull request's title and full description read against the folder's change against main (30 README insertions: section 2.14, a consumer sentence, a supplier-contract paragraph) with every sentence about this folder holding; the six supplier sections section 2.14 cites and the consumer re-resolved at this head; adversarial row for 2.14(b) recomputed on three instances; no seeded sample target lies in a changed passage; automatic checks all passed; dependency check 0 problems; Suggested.lean elaborates with sorry as the only warning; four format notes carried",
+  "text": "62f97f774b4c87bd",
+  "supplier_gaps": "add"
+ }
+}
