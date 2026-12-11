@@ -1,0 +1,28 @@
+{
+ "review": {
+  "status": "accepted",
+  "reviewer": "independent-review-PRREVIEW-MonoidalModelCategories~9",
+  "head": "c25c31264154a22bf0bad6bd6fc881f185bea080",
+  "pr": 5440,
+  "folder": "ModelCategoryTheory/MonoidalModelCategories",
+  "date": "2026-12-11",
+  "findings": 0,
+  "blocking": 0,
+  "corrections": 1,
+  "format_notes": 2,
+  "notes": "Full review. Previous findings R01, R02 and corrections C01, C02 all repaired. Sample: sections 1.1 to 5.2 against HTT (12 locators), Higher Algebra (9), Hovey 1998 (6), Schwede-Shipley arXiv v1 (5), Riehl (3), HKRS (1), Schwede-Shipley II (1); Hovey's 1999 book not readable. Adversarial table of 18 rows with computed values; 95 supplier citations resolved on main or at this head. Automatic checks all passed; depcheck 0 problems; Suggested.lean elaborates with sorry as the only warning (12 theorems), one-tactic probe closes none, the monoidal instance on Mod V A is Tau Ceti's Mod.monoidalCategory. One small correction (route of 4.3.3 through 4.3.1 and the unit axiom), two format notes.",
+  "text": "11075474edcec03a",
+  "supplier_gaps": "add",
+  "carried": {
+   "from": "c25c31264154a22bf0bad6bd6fc881f185bea080",
+   "head": "15de4e51fc70bd40970002fe8c36ab31279f4e9e",
+   "findings": 1,
+   "lines": 5,
+   "folders": [
+    "ModelCategoryTheory/MonoidalModelCategories"
+   ],
+   "corrections": true,
+   "onto": "b9f8a0e3db51a998073cf9558febf2814dcc5bff"
+  }
+ }
+}
