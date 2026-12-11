@@ -16,3 +16,22 @@ licence_class = "author-page"
 status = "certified"
 accessed = "2026-12-11"
 resolution = "https://github.com/TauCetiProject/TauCetiRoadmapJobs/issues/31090#issuecomment-7622618113"
+version_note = "The PDF of 25 June 2026, as the InfinityCategoryTheory family cites it: numbers and four-character tags are those of this PDF; the tag list above is the representative set, and target.md cites further chapter 6 numbers with their tags from the same PDF."
+cited_for = ["Final targets (a)", "Final targets (b)", "Final targets (c)", "Final targets (d)", "Final targets (e)", "Final targets: adjoints through morphism spaces", "Final targets: short morphisms", "Scope: boundary of export (c), Cor. 8.3.4.10"]
+
+[[source]]
+id = "HTT"
+authors = ["Jacob Lurie"]
+title = "Higher Topos Theory"
+year = 2009
+locator_scheme = "theorem"
+locator = "Definition 5.2.2.1; Remark 5.2.2.2; Proposition 5.2.2.8; Proposition 5.2.2.12; Proposition 5.2.4.2; Definition 5.2.6.1; Proposition 5.2.6.2; Definition 5.2.7.2; Proposition 5.2.7.4; Proposition 5.2.7.8; Proposition 5.2.7.12"
+version_note = "Read in the author's revised PDF (running head dated April 9, 2017); theorem numbers are cited from that version."
+url = "https://www.math.ias.edu/~lurie/papers/HTT.pdf"
+fetched_from = "https://www.math.ias.edu/~lurie/papers/HTT.pdf"
+fetched_at = "2026-12-11T13:03:28Z"
+sha256 = "58855f3a0ad6d9c470ded74a38938b9468927592e9ae1209bab6a068e67ede6e"
+licence_class = "author-page"
+status = "certified"
+accessed = "2026-12-11"
+cited_for = ["Final targets (a)", "Final targets (b)", "Final targets (c)", "Final targets (e)", "Final targets: adjoints through morphism spaces"]
