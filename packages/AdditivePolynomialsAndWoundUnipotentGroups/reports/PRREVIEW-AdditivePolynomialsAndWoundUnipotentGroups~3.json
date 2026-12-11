@@ -1,0 +1,17 @@
+{
+ "review": {
+  "status": "accepted",
+  "reviewer": "independent-review-PRREVIEW-AdditivePolynomialsAndWoundUnipotentGroups~3",
+  "head": "ca148cb5287bb49eb417cbe98b883949d24cf2c3",
+  "pr": 5442,
+  "folder": "AdditivePolynomialsAndWoundUnipotentGroups",
+  "date": "2026-12-11",
+  "findings": 0,
+  "blocking": 0,
+  "corrections": 3,
+  "format_notes": 1,
+  "notes": "review of the change against main: 7 changed lines since eb02585. Checked: the example moved from 4.1 to 5.1 (recomputed: Rosenlicht's group is smooth, connected and wound in G_a^2, so it lacks (S); Con15 Ex. 1.4 read); the repository's needs reader rooted at this roadmap (cycle 4.1 -> 5.1 -> 4.1 at the merge base, none at the head); supplier citations of 4.1 and 5.1 resolved on main (5); README at the merge base against the head (no layer, heading or item removed); the previous review's correction on 8.3 (repaired); dependency check clean (28 roadmaps, 125 edges, 0 problems); elaboration exits 0 with 11 sorry warnings and one deprecation warning for MvPolynomial.bind1 in untouched text (C02; replacement by aeval elaborates cleanly); six supplier gaps inherited from main (C03, untouched text). No sampled target falls in changed text. Set aside as a false positive: the check reading Suggested.lean as not building; it builds (exit 0, no warnings as errors), and its one non-sorry warning, the bind1 deprecation in a file and pin this pull request does not change, is C02.",
+  "text": "654ea27d9be7859e",
+  "supplier_gaps": "add"
+ }
+}
