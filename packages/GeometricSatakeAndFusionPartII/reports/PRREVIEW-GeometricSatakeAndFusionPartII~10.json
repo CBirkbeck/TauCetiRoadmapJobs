@@ -1,0 +1,17 @@
+{
+ "review": {
+  "status": "needs_changes",
+  "reviewer": "independent-review-PRREVIEW-GeometricSatakeAndFusionPartII~10",
+  "head": "cd4313139536d50c8a2e8bf783e1dacca1f65064",
+  "pr": 4856,
+  "folder": "GeometricSatakeAndFusionPartII",
+  "date": "2026-12-11",
+  "findings": 1,
+  "blocking": 1,
+  "corrections": 1,
+  "format_notes": 2,
+  "notes": "incremental re-review of 35 changed lines since 9a2c997: the three removed RootSystemsPartII contracts and the new ownership sentence checked against RootSystemsPartII's scope and against §§4.4, 4.7, 4.9; pin hashes and file line numbers gone from the Mathlib and Tau Ceti contracts; the rewritten module docstring checked against the pinned Tau Ceti (f98bd9c), where TauCeti.AlgebraicGeometry.standardChainScheme and transitionScheme exist, so the GL case of the §2.5 flatness headline is statable (the statement elaborates, sorry only) and the docstring's and README's claim that no lattice-chain incidence subscheme is at the pin is false (R01, P2). Previous C02 and C03 repaired, C01 partly, N01 and N02 carried. Automatic checks all passed; depcheck 0 problems; Suggested.lean elaborates (declares nothing). Title and description read against the head up to the cut of the quoted text: no sentence contradicted for this folder. No seeded-sample target has a changed statement.",
+  "text": "bc2aeda747582b4c",
+  "supplier_gaps": "add"
+ }
+}
