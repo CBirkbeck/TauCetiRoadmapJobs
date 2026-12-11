@@ -1,0 +1,17 @@
+{
+ "review": {
+  "status": "needs_changes",
+  "reviewer": "independent-review-PRREVIEW-InfinityCategoryFoundations~8",
+  "head": "f0bcaf72f7334c09bb932a7b837a43f541fe3228",
+  "pr": 5273,
+  "folder": "InfinityCategoryTheory/InfinityCategoryFoundations",
+  "date": "2026-12-11",
+  "findings": 2,
+  "blocking": 2,
+  "corrections": 4,
+  "format_notes": 0,
+  "notes": "Full review at an unchanged head: the previous finding (inner anodyne clause of 12.4.5) is not repaired and is raised again; one new finding (10.5.3, simplices of Phi(Delta[n]): common greatest element, not least). Seeded sample of fifteen sections (3.4, 5.5, 6.1, 6.3, 7.7, 8.1, 8.2, 9.6, 10.1, 10.2, 10.5, 11.1, 12.3, 14.1, 14.3) read against Kerodon, HTT, Cisinski and Dugger-Spivak at their locators; 1,832 Kerodon number-tag pairs and 120 HTT page locators checked mechanically. Supplier citations of the sampled sections opened at the open heads of the ModelCategoryTheory Parts and on main. Suggested.lean elaborates at the pins with sorry the only warning; one-tactic probe closes none of the 25 theorems. Dependency check: 28 roadmaps, 123 edges, 0 problems. The one failed automatic check (TeX subscripts) is set aside as a false positive: the formulas stand inside code spans continued over a line break.",
+  "text": "2f97399a8b182872",
+  "supplier_gaps": "add"
+ }
+}
