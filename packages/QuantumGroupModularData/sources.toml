@@ -1,0 +1,73 @@
+schema = "tauceti-roadmap-sources/v1"
+roadmap = "QuantumGroupModularData"
+
+[[source]]
+id = "Sawin06"
+authors = "Stephen F. Sawin"
+title = "Quantum Groups at Roots of Unity and Modularity"
+year = 2003
+arxiv = "math/0308281v2"
+locator_scheme = "theorem"
+locator = "Theorem 6"
+url = "https://arxiv.org/abs/math/0308281v2"
+fetched_from = "https://arxiv.org/pdf/math/0308281v2"
+fetched_at = "2026-12-11T16:41:06Z"
+sha256 = "c3d929cbbc920627e53dbba011dbc86bf361d4ec6401cf8143ba9fbf0b7556ab"
+licence_class = "open-repository"
+status = "certified"
+accessed = "2026-12-11"
+version_note = "arXiv v2"
+cited_for = ["2.2"]
+
+[[source]]
+id = "DGNO"
+authors = "Vladimir Drinfeld, Shlomo Gelaki, Dmitri Nikshych, Victor Ostrik"
+title = "On braided fusion categories I"
+year = 2009
+arxiv = "0906.0620v3"
+locator_scheme = "theorem"
+locator = "Proposition 4.56"
+url = "https://arxiv.org/abs/0906.0620v3"
+fetched_from = "https://arxiv.org/pdf/0906.0620v3"
+fetched_at = "2026-12-11T16:41:15Z"
+sha256 = "ac52274d8a94fcd0f346a3ac7d0cff6e97aca14eec6ec0a7c0825722c69d0587"
+licence_class = "open-repository"
+status = "certified"
+accessed = "2026-12-11"
+version_note = "arXiv v3"
+cited_for = ["3.3"]
+
+[[source]]
+id = "DLN"
+authors = "Chongying Dong, Xingjun Lin, Siu-Hung Ng"
+title = "Congruence Property In Conformal Field Theory"
+year = 2012
+venue = "Algebra & Number Theory, Vol. 9 (2015), No. 9, 2121-2166"
+doi = "10.2140/ant.2015.9.2121"
+arxiv = "1201.6644v7"
+locator_scheme = "theorem"
+locator = "Theorem II"
+url = "https://arxiv.org/abs/1201.6644v7"
+fetched_from = "https://arxiv.org/pdf/1201.6644v7"
+fetched_at = "2026-12-11T16:41:20Z"
+sha256 = "bc6fc58c19b03031003e4073c6bb16c311e38240637bdca2ce120dfe344888d3"
+licence_class = "open-repository"
+status = "certified"
+accessed = "2026-12-11"
+version_note = "arXiv v7"
+cited_for = ["4.1"]
+
+[[source]]
+id = "Bruguieres00"
+authors = "Alain Bruguières"
+title = "Catégories prémodulaires, modularisations et invariants des variétés de dimension 3"
+year = 2000
+venue = "Mathematische Annalen 316"
+doi = "10.1007/s002080050011"
+locator_scheme = "page"
+locator = "215-236"
+url = "https://doi.org/10.1007/s002080050011"
+licence_class = "none"
+status = "uncertified"
+version_note = "paywalled; cited by its locator without the text"
+cited_for = ["3.3"]
