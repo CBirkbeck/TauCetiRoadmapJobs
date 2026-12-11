@@ -1,0 +1,28 @@
+{
+ "review": {
+  "status": "accepted",
+  "reviewer": "independent-review-PRREVIEW-BelyiMaps~20",
+  "head": "9998ec0af660a0e2bf1877030e74f5ffef129519",
+  "pr": 5319,
+  "folder": "BelyiMaps",
+  "date": "2026-12-11",
+  "findings": 0,
+  "blocking": 0,
+  "corrections": 4,
+  "format_notes": 0,
+  "notes": "review of the change against main: 50 changed lines since 32c9f79. Diff read in full (15 hunks, README only; folder unchanged since the previous review, which had no finding); 10 citing passages of PolynomialGaloisGroups Layer 6 and PolynomialGaloisGroupsPartIII Layer 1.3 resolved on main; the 6T6 group computed (order 24, A4 x C2, odd, blocks kept) and compared with the pinned Tau Ceti row; counts in degrees 6, 7, 11 checked; merge-base README compared (15 layers kept, no gap token left); automatic checks all passed; depcheck 0 problems; Suggested.lean elaborates with sorry the only warning. The seeded sample falls outside the changed passages. Four small corrections (two on changed text, two on untouched text), none blocking.",
+  "text": "f2ebe3557901c598",
+  "supplier_gaps": "add",
+  "carried": {
+   "from": "9998ec0af660a0e2bf1877030e74f5ffef129519",
+   "head": "a1407b0854cf74783a94f0ca89b962f4f8cecbbd",
+   "findings": 2,
+   "lines": 16,
+   "folders": [
+    "BelyiMaps"
+   ],
+   "corrections": true,
+   "onto": "ebbb45d00099ccaf1d1c19a000bf2041ecd984df"
+  }
+ }
+}
