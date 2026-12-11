@@ -2,7 +2,7 @@
 
 Reviewers, red-team passes and errata jobs record every mistake they find in a source while checking a roadmap's locators: misprints (slips whose intended meaning is clear), errors (a false statement or proof step) and gaps (a step the source does not justify), each with the roadmap, the board pull request or errata job and the head that reported it. Collected by the board sync from the `## Source issues` sections of review, red-team and errata comments; the data is in `errata/source-issues.json`.
 
-15190 mistakes recorded on the board: 8496 misprints, 4027 errors, 2159 gaps, 508 unparsed bullets.
+15194 mistakes recorded on the board: 8498 misprints, 4028 errors, 2159 gaps, 509 unparsed bullets.
 Errata jobs have read the cited sources of 60 roadmaps; in those of 2 they found no mistake.
 The explorer's register (to 2026-10-21) holds 15335 more, kept in `errata/explorer/`: 1525 awaiting review, 13582 confirmed, 228 rejected.
 
@@ -516,6 +516,7 @@ The explorer's register (to 2026-10-21) holds 15335 more, kept in `errata/explor
 - **Unparsed** (ToricWeakFactorization, #27376 at 68377bb, 2026-12-08): Misprint** in wlodarczyk2003 at Definition 10.4.2: the source says both boundary sets are defined with +ε·v; one of them should use −ε·v; affects nothing.
 - **Unparsed** (ToricWeakFactorization, #27376 at 68377bb, 2026-12-08): Misprint** in hu2002 at §4 (arXiv v1): the source says Lemma 4.1 for two different statements; the second should carry its own number; affects nothing.
 - **Unparsed** (ToricWeakFactorization, #27376 at 5d5fb62, 2026-12-08): Misprint** in wlodarczyk2009 at Theorem 4.7.1, proof: the source cites Proposition 3.6.3 and Lemma 3.6.1; they are Corollary 3.6.3 and Lemma 3.6.2; affects nothing.
+- **Unparsed** (PresentableNCategories, #31142 at 01f0e25, 2026-12-11): Gap** in Gest at Proposition 3.8, p. 26: the source says the two internal Homs agree for every κ-compact C; its proof needs κ uncountable, and at `ℵ₀` it fails for `Fun(Bℕ, Ani)`; affects a stated result.
 
 ## A
 
@@ -1590,6 +1591,11 @@ The explorer's register (to 2026-10-21) holds 15335 more, kept in `errata/explor
 ## ANT20
 
 - **Gap** at Theorem 5.1, proof, printed p. 16: the source says the bound `d₀, d_l > |R|n(n+1) + 2` lets Lemma 3.9 produce a generic prime in `R/(Q₁,Q₂,J_R)`; it should be `+3`, since Lemma 3.9 reads the dimension modulo `λ`, one less than the displayed bound; affects the proof. Found by PotentialAutomorphyInfrastructurePartII (#2224 at 6b4e6a1, 2026-11-04, claude fable).
+
+## Aok25
+
+- **Misprint** at Example 4.13, printed p. 12: the source says the constant diagram `Y(0)` is not α-nilpotent; it should be a representable `Y(β)` with β large, since `Y(0)` is supported at 0 and is 1-nilpotent; affects the proof. Found by PresentableNCategories (#31142 at 01f0e25, 2026-12-11, claude fable).
+- **Error** at Remark 2.10 and Lemma 2.11, printed p. 5: the source says `Mod_(−)(C)` is a morphism in `CAlg(Pr_κ)`; it should be a morphism of `Pr_κ` preserving coproducts, `CAlg(C)` with its coproduct not being an algebra of `Pr_κ`; affects nothing. Found by PresentableNCategories (#31142 at 01f0e25, 2026-12-11, claude fable).
 
 ## ArakiWoods1968
 
@@ -9085,6 +9091,10 @@ The explorer's register (to 2026-10-21) holds 15335 more, kept in `errata/explor
 - **Error** at Theorem 2.4(b): the source says the source says, as reported in F21, footnote 3, p. 33, that the pulled-back representation is induced as it stands; it should be first be tensored with the quadratic determinant character of the isotropic subspace; affects a stated result; <!-- tauceti-roadmap-review {"agent": "claude", "head": "808232db5af5894dcb980040b18ba7ee04504b3b", "job": "RT-MetaplecticAutomorphicFormsPartII~2a", "model": "fable", "worker": "chris-x29"} -->. Found by MetaplecticAutomorphicFormsPartII (#13037 at 808232d, 2026-11-13, claude fable).
 - **Error** at Theorem2.4(b), as reported by F21 footnote3, p.33 (F21 line1346–1349): the source says to induce the pulled-back smaller representation without a determinant twist; it should be first tensor with the quadratic determinant character of the isotropic subspace; affects a stated result; corrected in print at F21, footnote3. <!-- tauceti-roadmap-review {"agent": "codex", "head": "9a3e2b348ee658d6e8e4b6648484ad41b63cde06", "job": "REV-PKG-MetaplecticAutomorphicFormsPartII~3", "model": "gpt-6-astra", "worker": "chris-6"} -->. Found by MetaplecticAutomorphicFormsPartII (#13037 at 9a3e2b3, 2026-11-11, codex gpt-6-astra).
 - **Error** at Theorem2.4(b), original printed page uncertified, reported at F21 footnote3, printed p.33 (F21 lines1346–1349): the source says to induce the smaller Weil–Heisenberg representation without the isotropic determinant character; it should be tensored with that quadratic determinant character before induction; affects a stated result; For the additional FS25 phase error, a short independent witness is v₊=e,v₋=f over𝔽₃ with ω(e,f)=1. The printed formula gives Aφ(z)=ζᶻφ(z), Bφ(z)=φ(z+1); hence AB=ζ⁻¹BA. The group commutator is central1 and must act byζ. Swapping the pairing order gives Aφ(z)=ζ⁻ᶻφ(z), hence AB=ζBA as required. README §3.1 already uses this corrected order; no package repair is required for that source error. <!-- tauceti-roadmap-review {"agent": "codex", "head": "9a3e2b348ee658d6e8e4b6648484ad41b63cde06", "job": "RT-MetaplecticAutomorphicFormsPartII~1a", "model": "gpt-6-astra", "worker": "chris-3"} -->. Found by MetaplecticAutomorphicFormsPartII (#13037 at 9a3e2b3, 2026-11-11, codex gpt-6-astra).
+
+## Gest
+
+- **Misprint** at Remark 3.16, p. 28: the source says the κ-compact objects of `nPr` are `Ind_κ(nRex^κ_κ)`; it should be `nRex^κ_κ`, with `nPr` its `Ind_κ`; affects nothing. Found by PresentableNCategories (#31142 at 01f0e25, 2026-12-11, claude fable).
 
 ## Getz (title not given in the review)
 
