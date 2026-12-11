@@ -1,0 +1,17 @@
+{
+ "review": {
+  "status": "needs_changes",
+  "reviewer": "independent-review-PRREVIEW-RieszPotentialTheory~2",
+  "head": "1630cd8cf47030dbaac40021a839c94e9f5772bd",
+  "pr": 5419,
+  "folder": "RieszPotentialTheory",
+  "date": "2026-12-11",
+  "findings": 3,
+  "blocking": 3,
+  "corrections": 3,
+  "format_notes": 2,
+  "notes": "Full review. All ten sampled sections and every Lean statement recomputed (constants, ball integral and capacity, sweeping measure, sphere potentials, Kelvin identities, degenerate cases); Suggested.lean elaborates with sorry as the only warning; dependency check 0 problems; nine cross-roadmap citations resolved on main; one-tactic probes run (rieszMutualEnergy_self closes by simp); the domination principle written and elaborated in scratch. Landkof is paywalled: 6 of its 83 locators confirmed through arXiv:2104.03733, the rest not verifiable; Serfaty's two locators verified. The only failed automatic check (backticked names not declared) is a format note.",
+  "text": "4fadcc323d101a1e",
+  "supplier_gaps": "add"
+ }
+}
