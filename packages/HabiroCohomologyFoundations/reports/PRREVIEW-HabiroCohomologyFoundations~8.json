@@ -1,0 +1,28 @@
+{
+ "review": {
+  "status": "accepted",
+  "reviewer": "independent-review-PRREVIEW-HabiroCohomologyFoundations~8",
+  "head": "840ca8d7d94f0f9432f2d6d19676397b869ad593",
+  "pr": 5304,
+  "folder": "HabiroCohomologyFoundations",
+  "date": "2026-12-11",
+  "findings": 0,
+  "blocking": 0,
+  "corrections": 4,
+  "format_notes": 1,
+  "notes": "review of the change against main: 4 changed lines since 88b1f7a. Checked: the two sentences appended to the contracts gap:finite-projective-nygaard and gap:finite-projective-filtered-decalage, clause by clause against PrismaticCohomologyPartII §3.27 and AInfCohomology §AI.1.8 at this head (accurate); the affected §4.26 and its QH 3.38 locator; headings at the merge base and head identical, Suggested.lean unchanged; none of the seeded sample falls in changed or affected text. Dependency check 0 problems; elaboration gives only three sorry warnings; one-tactic probes fail; automatic checks pass (outside-folder on rerun set aside: the pull request's own folders). No finding; 4 small corrections (inherited gaps and the remainder belonging here; §4.26 not citing §3.27; ambiguous §§3.15 and 3.22; description mentions a Suggested.lean docstring change the head lacks) and 1 format note on untouched text.",
+  "text": "9059beca6fc889dc",
+  "supplier_gaps": "add",
+  "carried": {
+   "from": "840ca8d7d94f0f9432f2d6d19676397b869ad593",
+   "head": "9161ec21eed41350967c3873b27856872c36d350",
+   "findings": 4,
+   "lines": 20,
+   "folders": [
+    "HabiroCohomologyFoundations"
+   ],
+   "corrections": true,
+   "onto": "505d22958c906dabad45518776cf5481975a0a5b"
+  }
+ }
+}
