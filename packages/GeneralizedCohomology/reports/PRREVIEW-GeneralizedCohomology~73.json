@@ -1,0 +1,28 @@
+{
+ "review": {
+  "status": "accepted",
+  "reviewer": "independent-review-PRREVIEW-GeneralizedCohomology~73",
+  "head": "963e02fde0c01e906933f1cbddf0222a0ebff365",
+  "pr": 5314,
+  "folder": "GeneralizedCohomology",
+  "date": "2026-12-11",
+  "findings": 0,
+  "blocking": 0,
+  "corrections": 1,
+  "format_notes": 0,
+  "notes": "review of the change against main: 145 changed lines since 8671a3a. Checked: the two added sections G2.12 and G5.8 (statements, proof routes recomputed step by step, seven Checks), the guide sentence, two Dependencies lines, the consumer lines and the AlgebraicTopology supplier entry; supplier citations AlgebraicTopology 4.5 and 4.7 and the internal sections G2.1, G2.4, G3.4, G3.7, G3.9, G5.1; six library declarations at the pins; sampled locators behind G2.4, G3.7 and G5.1 (SchwedeSymSpec, HSS2000), the rest of the sample lying in untouched text; automatic checks all pass; depcheck 0 problems; Suggested.lean elaborates with sorry as the only warning; record comparison with the merge base (nothing removed); overlap with the open KanQuillen roadmap left to the human reviewers. One small correction (supplier lists lack G2.12's library declarations), carried over from the previous review.",
+  "text": "7afa096e028eb40a",
+  "supplier_gaps": "add",
+  "carried": {
+   "from": "963e02fde0c01e906933f1cbddf0222a0ebff365",
+   "head": "c91157520d15752256efd74adbd435210559ac4c",
+   "findings": 1,
+   "lines": 15,
+   "folders": [
+    "GeneralizedCohomology"
+   ],
+   "corrections": true,
+   "onto": "786ba9d24919188b26f8a8bfbb363bc7668b7e52"
+  }
+ }
+}
