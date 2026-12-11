@@ -1,0 +1,17 @@
+{
+ "review": {
+  "status": "accepted",
+  "reviewer": "independent-review-PRREVIEW-ComputationalNumberTheory~13",
+  "head": "e402987a4c0537a56a80cd0d88647a6cf375aa09",
+  "pr": 4811,
+  "folder": "ComputationalNumberTheory",
+  "date": "2026-12-11",
+  "findings": 0,
+  "blocking": 0,
+  "corrections": 1,
+  "format_notes": 0,
+  "notes": "incremental re-review of 0 changed lines since efa4dca; this round read the pull request's title and full description against the folder's change (2 deleted lines against main: the gap header above the HeightsRationalPointsAndObstructions contract) and found no sentence contradicted; the description's counts (78 declarations, 27 suppliers, 28 consumers) recomputed from the diff. Supplier citation HeightsRationalPointsAndObstructions §1.17 resolved on main; adversarial rows computed for the contract formulas, the Rabin criterion (0.15, Shoup Exercise 20.2(a) read) and Pocklington (1.15-1.16); the other seeded targets lie in untouched text and were not reopened. Automatic checks all passed (one form note, bare import Mathlib); dependency check 0 problems, no UPWARD or CYCLE; Suggested.lean elaborates with 27 sorry warnings only. One small correction (C01, untouched scope sentence, carried from the previous review).",
+  "text": "c3fd644328bed82d",
+  "supplier_gaps": "add"
+ }
+}
