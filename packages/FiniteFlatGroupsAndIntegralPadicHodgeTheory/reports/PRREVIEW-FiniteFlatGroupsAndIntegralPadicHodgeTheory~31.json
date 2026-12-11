@@ -1,0 +1,31 @@
+{
+ "review": {
+  "status": "accepted",
+  "reviewer": "independent-review-PRREVIEW-FiniteFlatGroupsAndIntegralPadicHodgeTheory~31",
+  "head": "8d7f2addc0d1dd1b568c34fbc9f0b9ac2b5ec113",
+  "pr": 5289,
+  "folder": "FiniteFlatGroupsAndIntegralPadicHodgeTheory",
+  "date": "2026-12-11",
+  "findings": 0,
+  "blocking": 0,
+  "corrections": 1,
+  "format_notes": 2,
+  "notes": "incremental re-review of 17 changed lines since e8a2a56. Checked: the two repairs (Barthel–Livné reference entry against Paškūnas arXiv:1005.2008v3 p. 57 and bibliography; Schröer Prop. 4.2 hypothesis), both correct; previous C03, N01, N02 unrepaired in untouched text and carried as C01, N01, N02. Title and description read against the head: 34 gap tokens closed in 13 consumers, 35 units in 12 suppliers, 27 files, 11 headings added here, all as stated (description quote is cut in its last note). Seeded sample: none of the 15 targets in a changed passage. Automatic checks all passed; depcheck 0 problems; Suggested.lean elaborates with 7 sorry warnings only.",
+  "text": "e6e3eaca4507ea2a",
+  "supplier_gaps": "add",
+  "carried": {
+   "from": "8d7f2addc0d1dd1b568c34fbc9f0b9ac2b5ec113",
+   "head": "5259d21b5d68bfdb787b503d9d565444d55bed18",
+   "findings": 1,
+   "lines": 11,
+   "folders": [
+    "FiniteFlatGroupsAndIntegralPadicHodgeTheory"
+   ],
+   "corrections": true
+  },
+  "rewrote": {
+   "from": "950fcab8d7091d0e",
+   "to": "e6e3eaca4507ea2a"
+  }
+ }
+}
