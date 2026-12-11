@@ -1,0 +1,17 @@
+{
+ "review": {
+  "status": "accepted",
+  "reviewer": "independent-review-PRREVIEW-LogCalabiYauPairs~8",
+  "head": "ca148cb5287bb49eb417cbe98b883949d24cf2c3",
+  "pr": 5442,
+  "folder": "LogCalabiYauPairs",
+  "date": "2026-12-11",
+  "findings": 0,
+  "blocking": 0,
+  "corrections": 2,
+  "format_notes": 0,
+  "notes": "review of the change against main: 4 changed lines since eb02585. Checked: the rewritten clause of the Needs line of 5.3 (the supplier's 4.0 and 6.4 exist on main and state what item 4 uses; the old wording, read as this roadmap's 6.4, closed a cycle 5.3-6.4-6.2-6.1); all 12 supplier citations of 5.3 opened on main; Liedtke Theorems 4.4 and 4.6 read at p. 21; two Mathlib Luroth declarations opened at the pin; dependency check 0 problems; embedded Lean block elaborates with sorry as only warning; no layer or item removed; description matches the diff. Of the seeded sample only 5.3 lies in the changed text. One automatic check failed (no Suggested.lean): real, untouched text, small correction C01. Two small corrections, both untouched text, not blocking.",
+  "text": "07f43b18211b2043",
+  "supplier_gaps": "add"
+ }
+}
