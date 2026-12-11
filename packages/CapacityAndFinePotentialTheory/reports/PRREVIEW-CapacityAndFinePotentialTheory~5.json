@@ -1,0 +1,17 @@
+{
+ "review": {
+  "status": "accepted",
+  "reviewer": "independent-review-PRREVIEW-CapacityAndFinePotentialTheory~5",
+  "head": "27a7651cd1ab6d838b418b2e4d1bfd2816f0696f",
+  "pr": 5420,
+  "folder": "CapacityAndFinePotentialTheory",
+  "date": "2026-12-11",
+  "findings": 0,
+  "blocking": 0,
+  "corrections": 3,
+  "format_notes": 1,
+  "notes": "incremental re-review of 7 changed lines since 90c5486: the reworded Scope bullet on RieszPotentialTheory was checked clause by clause against that roadmap at this head (Conventions, Layer 4, Scope, supplier contracts, Lean signatures of its Layer 4) and holds; it repairs the earlier format note on 'Robin-case'. The previous review had no finding; its other three remarks are in untouched text and are carried as two small corrections and one format note. One new small correction on the pull request's description (it asks to review only the second of what are now four commits). Seeded source sample: no sampled section lies in or is affected by the change, no locator in the changed passage. Suggested.lean unchanged, elaborates with 40 sorry warnings only; dependency check 0 problems, no UPWARD or CYCLE; one automatic check failed, on form (pull-request numbers in untouched text). Adversarial table: 4 rows with computed values (first maximum principle fails at alpha = 3, n = 5: 3/4 < 1; equality at alpha = 2).",
+  "text": "2b080fa3a4723550",
+  "supplier_gaps": "add"
+ }
+}
