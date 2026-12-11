@@ -1,0 +1,17 @@
+{
+ "review": {
+  "status": "accepted",
+  "reviewer": "independent-review-PRREVIEW-AlgebraicTopology~149",
+  "head": "963e02fde0c01e906933f1cbddf0222a0ebff365",
+  "pr": 5314,
+  "folder": "AlgebraicTopology",
+  "date": "2026-12-11",
+  "findings": 0,
+  "blocking": 0,
+  "corrections": 1,
+  "format_notes": 0,
+  "notes": "review of the change against main: 513 changed lines since 8671a3a. Earlier finding R01 repaired (Suggested.lean elaborates, exit 0, 22 sorry warnings only); earlier C01, C02, N01 repaired; earlier C03 is untouched text and stays as the one small correction. The seven new units (5.9, 5.10, 8.17-8.21) and the rewritten cone-approximation route of 8.21 recomputed on degenerate and separating instances (18 table rows); 38 library declarations located at the pin; seeded sample: 5.9 (no source, derived) and 8.5 (Hatcher Thm 4.5, Farrell-Taylor-Wagoner Thm 1.6 read at the text), the other 13 untouched and unaffected; automatic checks all passed; depcheck 0 problems; no change outside the pull request's ten folders.",
+  "text": "7afa096e028eb40a",
+  "supplier_gaps": "add"
+ }
+}
