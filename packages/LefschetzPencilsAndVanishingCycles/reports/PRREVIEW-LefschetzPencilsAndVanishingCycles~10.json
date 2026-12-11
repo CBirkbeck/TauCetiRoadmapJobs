@@ -1,0 +1,28 @@
+{
+ "review": {
+  "status": "accepted",
+  "reviewer": "independent-review-PRREVIEW-LefschetzPencilsAndVanishingCycles~10",
+  "head": "840ca8d7d94f0f9432f2d6d19676397b869ad593",
+  "pr": 5304,
+  "folder": "LefschetzPencilsAndVanishingCycles",
+  "date": "2026-12-11",
+  "findings": 0,
+  "blocking": 0,
+  "corrections": 4,
+  "format_notes": 1,
+  "notes": "review of the change against main: 332 changed lines since 88b1f7a. Checked the six added sections (0.13, 0.16, 1.11, 1.13, 3.10, 6.7) and every added list line: all Checks and proof steps recomputed (adversarial table with values), 11 source locators read in 4 sources (ILO VIII and XV, Poonen 2004, Pappas-Zhu, Haines-Ngo), 23 supplier citations and 5 consumer sections resolved on main, 8 library declarations opened at the pins. Seeded sample: 1.13 and 3.10 fall in changed text and were checked; the other 13 targets are untouched and unaffected. Automatic checks all passed; dependency check 0 problems; Suggested.lean (unchanged) elaborates with sorry as the only warning. Folder unchanged since the previous review, whose four small corrections and one format note are repeated (one about untouched text). Illusie 2003 Theoreme 2.4 is paywalled: one question for the author on the trait hypotheses of 6.7.",
+  "text": "9059beca6fc889dc",
+  "supplier_gaps": "add",
+  "carried": {
+   "from": "840ca8d7d94f0f9432f2d6d19676397b869ad593",
+   "head": "a9c7a8bfa26293c8f0ec868d06a6ecedb994dbd7",
+   "findings": 3,
+   "lines": 6,
+   "folders": [
+    "LefschetzPencilsAndVanishingCycles"
+   ],
+   "corrections": true,
+   "onto": "61ebbaa339a51215a70c0f6e83e17697747b3222"
+  }
+ }
+}
