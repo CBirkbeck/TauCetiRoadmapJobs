@@ -1,0 +1,25 @@
+{
+ "review": {
+  "status": "accepted",
+  "reviewer": "independent-review-PRREVIEW-AlgebraicModuliForArithmeticGeometry~31",
+  "head": "4276caa3b63751d372e57a312043b34867830da5",
+  "pr": 4856,
+  "folder": "AlgebraicModuliForArithmeticGeometry",
+  "date": "2026-12-11",
+  "findings": 0,
+  "blocking": 0,
+  "corrections": 2,
+  "format_notes": 2,
+  "notes": "incremental re-review of 34 changed lines since 1aad0c0: 17 citations of SchemeAndStackFoundations repointed from §1.17 and §1.2 to §1.14a (Artin's bootstrap, fppf descent of algebraic spaces); each resolved at this head and on main and checked against the use (Stacks 04S6, 0ADV, 05XD, 0ADT read at the tag); remaining mentions of §1.2 and §1.17 read and correct; seeded sample checked where it falls in the change (§3.4, §3.5); automatic checks all passed; depcheck 0 problems; Suggested.lean elaborates with sorry warnings only; title and description read against the head (two small corrections); previous C01 and N01 carried.",
+  "text": "e86833dda833aaab",
+  "supplier_gaps": "add",
+  "carried": {
+   "from": "4276caa3b63751d372e57a312043b34867830da5",
+   "head": "4276caa3b63751d372e57a312043b34867830da5",
+   "findings": 2,
+   "lines": 0,
+   "folders": [],
+   "corrections": true
+  }
+ }
+}
