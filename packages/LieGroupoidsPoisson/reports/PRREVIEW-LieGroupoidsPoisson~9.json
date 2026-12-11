@@ -1,0 +1,17 @@
+{
+ "review": {
+  "status": "accepted",
+  "reviewer": "independent-review-PRREVIEW-LieGroupoidsPoisson~9",
+  "head": "ee83a0b1687f0c5af2baf0d323c35db733aacbe1",
+  "pr": 4352,
+  "folder": "LieGroupoidsPoisson",
+  "date": "2026-12-11",
+  "findings": 0,
+  "blocking": 0,
+  "corrections": 2,
+  "format_notes": 0,
+  "notes": "incremental re-review of 45 changed lines since 22651bd: README.md and Suggested.lean byte-identical to that head; the change is main's new PROGRESS.md section and STATUS.md snapshot plus five hand renames 'moment' to 'momentum' in those generated files (C01, not blocking); previous report had no finding, its small correction carried as C02. Checked: three Tau Ceti declarations at the unchanged pin, adversarial rows for G7.3 forward direction, the isotropy-quotient dimension and rightInvariant_bracket; dependency check 0 problems; Suggested.lean elaborates with two sorry warnings only; no change outside the pull request's own folders; title and description read against the head; overlaps read. Seeded sample (G1.3a, G4.2a, G4.6A, G4.6B) lies outside the changed passages and was not re-read. One automatic check (dropped-names scan, HamiltonianSystems) set aside as not this change's doing.",
+  "text": "3d6dc70ee1a5ede4",
+  "supplier_gaps": "add"
+ }
+}
