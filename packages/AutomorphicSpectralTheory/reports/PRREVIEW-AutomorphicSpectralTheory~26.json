@@ -1,0 +1,25 @@
+{
+ "review": {
+  "status": "accepted",
+  "reviewer": "independent-review-PRREVIEW-AutomorphicSpectralTheory~26",
+  "head": "4276caa3b63751d372e57a312043b34867830da5",
+  "pr": 4856,
+  "folder": "AutomorphicSpectralTheory",
+  "date": "2026-12-11",
+  "findings": 0,
+  "blocking": 0,
+  "corrections": 1,
+  "format_notes": 2,
+  "notes": "incremental re-review of 49 changed lines since 1aad0c0: all are main's text (sections reordered, new §7.3 holding the unitary and residual-Speh Shintani lift) merged into the branch; this pull request's own diff against main is unchanged but for the merged Layer 4 dependencies paragraph, which keeps both edits. Checked: §7.3 and §7.0b statements and Checks (ranks, k=1, k=2, α=1/2), the order 7.0a–7.0c, 7.3, 7.1, three [BH16] locators, 28 supplier citations of Layer 7, trial merges with the heads of #3027, #4186, #4189, #4349, #4355, #4396, #4628, #4629, the description against the head (one stale bullet, C01). Automatic checks all passed; depcheck 0 problems; Suggested.lean elaborates with two sorry warnings only.",
+  "text": "e86833dda833aaab",
+  "supplier_gaps": "add",
+  "carried": {
+   "from": "4276caa3b63751d372e57a312043b34867830da5",
+   "head": "4276caa3b63751d372e57a312043b34867830da5",
+   "findings": 1,
+   "lines": 0,
+   "folders": [],
+   "corrections": true
+  }
+ }
+}
