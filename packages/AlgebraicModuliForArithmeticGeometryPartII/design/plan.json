@@ -3873,22 +3873,10 @@
     "section": "§1.6"
   },
   {
-    "slug": "proper-bigness-birational-comparison",
-    "needs": "For a proper birational morphism π : V′ → V of integral proper schemes of dimension n over a field and an invertible sheaf L on V, prove h⁰(V, L^m) ≤ h⁰(V′, π*L^m) for every m ≥ 1, with difference at most C·m^(n−1) for a constant C and all m ≥ 1 when n ≥ 1.",
-    "supplier": "AlgebraicModuliForArithmeticGeometry",
-    "section": "§1.6"
-  },
-  {
     "slug": "proper-picard-nonflat-descent",
     "needs": "Provide nilpotent dévissage and nonflat relative representability for pullback of Picard sheaves along surjective maps of proper schemes over a field, by quasi-affine maps of finite type, together with the representability descent used in Kleiman Corollary 4.18.3.",
     "supplier": "AlgebraicModuliForArithmeticGeometry",
     "section": "§7.3"
-  },
-  {
-    "slug": "proper-hilbert-space-tangent",
-    "needs": "Represent the Hilbert functor of proper flat finitely presented closed subschemes of a separated finitely presented scheme by an algebraic space locally of finite presentation, with geometric tangent space Hom(I_C,O_C) at C.",
-    "supplier": "AlgebraicModuliForArithmeticGeometry",
-    "section": "§2.1"
   },
   {
     "slug": "relative-exceptional-degree-witnesses",
