@@ -1,0 +1,17 @@
+{
+ "review": {
+  "status": "accepted",
+  "reviewer": "independent-review-PRREVIEW-PrincipalPartsOfVectorValuedModularForms~21",
+  "head": "030f8b8e946dfd46fec59f2e54bfae3461adbcf5",
+  "pr": 5004,
+  "folder": "PrincipalPartsOfVectorValuedModularForms",
+  "date": "2026-12-11",
+  "findings": 0,
+  "blocking": 0,
+  "corrections": 3,
+  "format_notes": 2,
+  "notes": "Full review of the repaired head. The previous report had no finding. Seeded sample of 15 targets checked against Gannon2013 (15 locators), Candelori-Franc arXiv:1506.09192v2 (Theorem 3.7, Theorem 5.5(i), Remark 5.6) and Knopp-Mason arXiv:0910.3976v1 (Theorems 3.11, 3.13). New sections 1.2e, 2.1b, 2.1c, 2.1d, 2.2a, 4.2a recomputed by hand (six-term sequence, cutoff L_S = 2 at weight 0 and 4 at weight 12, scalar normal form, key counts). 36 library declarations confirmed at the pins; 9 supplier roadmaps resolved, one section (ModularCovariantDifferentialEquations 3.6) only at its open revision, which the description names. Dependency check: 0 problems. Suggested.lean elaborates with eight sorry warnings and no error; one-tactic probe closes none. Automatic checks: one wording hit set aside as a false positive; bare import Mathlib noted only. Three small corrections (Knopp-Mason reference, supplier contract pointers, description sentence) and two format notes.",
+  "text": "0ee7fcf9913804cc",
+  "supplier_gaps": "add"
+ }
+}
