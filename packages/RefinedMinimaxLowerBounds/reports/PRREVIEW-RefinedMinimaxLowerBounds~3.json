@@ -1,0 +1,17 @@
+{
+ "review": {
+  "status": "accepted",
+  "reviewer": "independent-review-PRREVIEW-RefinedMinimaxLowerBounds~3",
+  "head": "b4f5f251654483b3fecbc57057c8e80be8db59b5",
+  "pr": 3301,
+  "folder": "RefinedMinimaxLowerBounds",
+  "date": "2026-12-11",
+  "findings": 0,
+  "blocking": 0,
+  "corrections": 1,
+  "format_notes": 4,
+  "notes": "Full review. Seeded sample 1.1, 1.2, 1.3, 1.4, 2.1, 3.1, 3.2, 3.3: every statement, route constant and Check recomputed; Duchi-Wainwright Cor 1 and Cor 2, Guntuboyina (12) and Canonne Thm 1 read at their locators and agree; the five locators into Duchi's lecture notes were not readable from a legal copy and are listed as not verifiable. All cited Mathlib and Tau Ceti declarations opened at the pins; cross-roadmap citations (MathematicalStatisticsNonparametric 1.2 and Layer 2, MathematicalStatisticsAsymptotic 7.5) resolved on main. Automatic checks all passed; dependency check 0 problems, no UPWARD or CYCLE; Suggested.lean elaborates with sorry as the only warning; one-tactic probe closes none of the 8 theorems; the downstream statement (minimax form of global Fano) elaborates in scratch. Previous review had no finding; its small correction C01 is not repaired and is repeated.",
+  "text": "32d914f43fd7df17",
+  "supplier_gaps": "add"
+ }
+}
