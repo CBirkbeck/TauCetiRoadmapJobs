@@ -2,7 +2,7 @@
 
 Reviewers, red-team passes and errata jobs record every mistake they find in a source while checking a roadmap's locators: misprints (slips whose intended meaning is clear), errors (a false statement or proof step) and gaps (a step the source does not justify), each with the roadmap, the board pull request or errata job and the head that reported it. Collected by the board sync from the `## Source issues` sections of review, red-team and errata comments; the data is in `errata/source-issues.json`.
 
-15208 mistakes recorded on the board: 8508 misprints, 4030 errors, 2159 gaps, 511 unparsed bullets.
+15220 mistakes recorded on the board: 8514 misprints, 4034 errors, 2161 gaps, 511 unparsed bullets.
 Errata jobs have read the cited sources of 60 roadmaps; in those of 2 they found no mistake.
 The explorer's register (to 2026-10-21) holds 15335 more, kept in `errata/explorer/`: 1525 awaiting review, 13582 confirmed, 228 rejected.
 
@@ -1596,11 +1596,17 @@ The explorer's register (to 2026-10-21) holds 15335 more, kept in `errata/explor
 
 ## Aok25
 
+- **Error** at Example 4.13, p. 12: the source says the constant diagram Y(0) is α-nilpotent for no α below κ; it should be that Y(0) is the value at 0 only and 1-nilpotent, and the witness against α is Y(2^α); affects the proof. Found by PresentableNCategories (#31357 at 013d36f, 2026-12-11, claude fable).
 - **Misprint** at Example 4.13, printed p. 12: the source says the constant diagram `Y(0)` is not α-nilpotent; it should be a representable `Y(β)` with β large, since `Y(0)` is supported at 0 and is 1-nilpotent; affects the proof. Found by PresentableNCategories (#31142 at 01f0e25, 2026-12-11, claude fable).
 - **Misprint** at Example 4.13, printed p. 12: the source says the constant diagram at 0 is not nilpotent for any bound below κ; it should be a representable at an ordinal at least the bound, the one at 0 being supported at 0; affects the proof. Found by PresentableNCategories (#31142 at 50127b1, 2026-12-11, claude fable).
 - **Misprint** at Example 4.13, printed pp. 11–12: the source says the representable at 0 is a constant diagram and is nilpotent for no bound below κ; it should be a representable at an ordinal at least the bound, the one at 0 being supported at 0; affects the proof. Found by PresentableNCategories (#31357 at 013d36f, 2026-12-11, claude fable).
+- **Error** at Lemma 2.11 and Remark 2.10, p. 5: the source says the module-category functor is a morphism of CAlg(Pr_κ) and forms the colimit there; it should be a morphism of Pr_κ, the coproduct tensor on commutative algebras not preserving initial objects in each variable; affects a stated result. Found by PresentableNCategories (#31357 at 013d36f, 2026-12-11, claude fable).
 - **Error** at Remark 2.10 and Lemma 2.11, printed p. 5: the source says `Mod_(−)(C)` is a morphism in `CAlg(Pr_κ)`; it should be a morphism of `Pr_κ` preserving coproducts, `CAlg(C)` with its coproduct not being an algebra of `Pr_κ`; affects nothing. Found by PresentableNCategories (#31142 at 01f0e25, 2026-12-11, claude fable).
 - **Error** at Remark 2.10 and Lemma 2.11, printed p. 5: the source says the module-category functor is a morphism of commutative algebras of the κ-compactly generated categories; it should be a coproduct-preserving morphism there, since algebras with their coproduct are no such algebra; affects nothing. Found by PresentableNCategories (#31142 at 50127b1, 2026-12-11, claude fable).
+- **Misprint** at the proof of Lemma 2.11, p. 5: the source says Corollary 4.8.5.21 of its reference [7]; it should be reference [8], Higher Algebra; affects nothing. Found by PresentableNCategories (#31357 at 013d36f, 2026-12-11, claude fable).
+- **Misprint** at the proof of Proposition 3.2, p. 7: the source says the cofinality follows from Lemma 5.4.5.6 of Higher Topos Theory; it should be Lemma 5.4.6.5; affects nothing. Found by PresentableNCategories (#31357 at 013d36f, 2026-12-11, claude fable).
+- **Misprint** at the proof of Proposition 4.10, p. 11: the source says the partial realizations lie in the classes formed with κ-small coproducts; it should be λ-small coproducts; affects nothing. Found by PresentableNCategories (#31357 at 013d36f, 2026-12-11, claude fable).
+- **Error** at the proof of Proposition 4.16, p. 12: the source says λ + λ = λ as ordinals and treats the functor for the ordinal λ + λ as a morphism of Dom_λ; it should be an ordinal of cardinality κ closed under adding 2^{κ+ω+2}, since the generators at indices from λ on are not λ-compact; affects the proof. Found by PresentableNCategories (#31357 at 013d36f, 2026-12-11, claude fable).
 - **Misprint** at the proof of Proposition 4.16, printed p. 12: the source says as ordinal addition `λ + λ = λ`; it should be that the ordinal `λ + λ` has cardinality λ; affects nothing. Found by PresentableNCategories (#31142 at 1e468f0, 2026-12-11, claude fable).
 - **Error** at the proof of Proposition 4.16, printed p. 12: the source says the functor of Example 4.13 built on the ordinal sum of λ with itself is a morphism of λ-compactly generated categories; it should be built on an ordinal below λ, since the skyscraper at λ is not λ-compact; affects the proof. Found by PresentableNCategories (#31142 at 50127b1, 2026-12-11, claude fable).
 
@@ -9101,8 +9107,14 @@ The explorer's register (to 2026-10-21) holds 15335 more, kept in `errata/explor
 
 ## Gest
 
+- **Misprint** at Definition 4.2, p. 30: the source says the unit of the dual adjunction starts at the identity of X; it should be start at the identity of Y, as in Proposition 4.4 (ii); affects nothing. Found by PresentableNCategories (#31357 at 013d36f, 2026-12-11, claude fable).
+- **Gap** at Proposition 2.11, pp. 19–20: the source says the κ-compactness of Rex_κ for successor κ, and the colimit over smaller cardinals for limit κ, can be seen from a description of the operations; it should be give the presentation and the comparison of κ-compact objects; affects the proof. Found by PresentableNCategories (#31357 at 013d36f, 2026-12-11, claude fable).
+- **Error** at Proposition 3.8, p. 26: the source says the two internal Homs agree for every κ-compact object, for any regular κ; it should be assume κ uncountable, the free presentable category on one endomorphism being a counterexample at ℵ₀; affects a stated result. Found by PresentableNCategories (#31357 at 013d36f, 2026-12-11, claude fable).
 - **Misprint** at Remark 3.16, p. 28: the source says the κ-compact objects of `nPr` are `Ind_κ(nRex^κ_κ)`; it should be `nRex^κ_κ`, with `nPr` its `Ind_κ`; affects nothing. Found by PresentableNCategories (#31142 at 01f0e25, 2026-12-11, claude fable).
 - **Misprint** at Remark 3.16, p. 28: the source says the κ-compact objects of the n-th level are the Ind-completion of the small n-th level; it should be the small n-th level itself, the whole level being its Ind-completion; affects nothing. Found by PresentableNCategories (#31142 at 50127b1, 2026-12-11, claude fable).
+- **Misprint** at Remark 3.16, p. 28: the source says the κ-compact objects of the n-th level equal the κ-Ind-completion of the finitary model; it should be that the n-th level itself equals that completion; affects nothing. Found by PresentableNCategories (#31357 at 013d36f, 2026-12-11, claude fable).
+- **Gap** at Remark 3.16, p. 28: the source says the finitary description holds at every level; it should be first show that each level is a κ-compact object of the first, known only for the first two; affects a stated result. Found by PresentableNCategories (#31357 at 013d36f, 2026-12-11, claude fable).
+- **Misprint** at the proof of Corollary 4.7, p. 32: the source says the evaluation ends in the level over B; it should be end in the level over A; affects nothing. Found by PresentableNCategories (#31357 at 013d36f, 2026-12-11, claude fable).
 
 ## Getz (title not given in the review)
 
