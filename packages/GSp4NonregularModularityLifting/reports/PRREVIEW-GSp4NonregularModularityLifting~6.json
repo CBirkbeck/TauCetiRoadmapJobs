@@ -1,0 +1,37 @@
+{
+ "review": {
+  "status": "accepted",
+  "reviewer": "independent-review-PRREVIEW-GSp4NonregularModularityLifting~6",
+  "head": "90c0e114901a0faeb70fa119da03e7b98580857e",
+  "pr": 4856,
+  "folder": "GSp4NonregularModularityLifting",
+  "date": "2026-12-11",
+  "findings": 0,
+  "blocking": 0,
+  "corrections": 4,
+  "format_notes": 0,
+  "notes": "review of the change against main: 22 changed lines since d2ef351. Checked the added §2.9 (statement with the named twist, route, three Checks, citation line) against BCGP25 §1.8.5, §1.8.8, Definition 1.8.10, §1.8.12, Theorem 1.8.13 with (1.8.14), Remark 1.8.15, Theorem 1.8.17 and Remark 1.8.20, recomputing the twist's unit-valuedness and its agreement with (1.8.14) (the README's sign is right; the source's is a misprint); its supplier citations (PadicHodgeTheory §5.3, ModularityAndLanglandsExtensions §3.5 and (vii), SmoothRepresentationsOfLocalGroups SR.2.2 and SR.4.5) and the three grown list lines (435, 1480, 1544) at this head; the seeded sample where it falls in affected text (§2.4 against M14 Theorem 4.14 and Proposition 4.16). Earlier remarks: R01 deferred (D01 stands), C01, C02 and N01 repaired, three untouched-text remarks carried. Automatic checks all passed (19 inherited supplier contracts noted once); lake env lean on the unchanged Suggested.lean: no output; depcheck: 28 roadmaps, 147 edges, 0 problems. No finding; four small corrections (one on the normalisation of the principal series in the route of §2.9, three in untouched text).",
+  "deferred": [
+   {
+    "id": "D01",
+    "severity": "P2",
+    "title": "§2.9's proof route needs a regular-weight ordinary diagonal over F⁺ that no cited section or roadmap states",
+    "where": "AutomorphicGaloisRepresentationsPartII Layer AG2.6, a regular-weight ordinary GSp₄ unit over totally real F⁺",
+    "raised": "PRREVIEW-GSp4NonregularModularityLifting~5"
+   }
+  ],
+  "text": "baec04bfa7824df7",
+  "supplier_gaps": "add",
+  "carried": {
+   "from": "90c0e114901a0faeb70fa119da03e7b98580857e",
+   "head": "c92316012273ac6527b022055690a79df3cd817d",
+   "findings": 1,
+   "lines": 4,
+   "folders": [
+    "GSp4NonregularModularityLifting"
+   ],
+   "corrections": true,
+   "onto": "49066d82ff562b826f2411f03daee5c2d61398cc"
+  }
+ }
+}
