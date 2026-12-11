@@ -163,3 +163,36 @@ status = "certified"
 accessed = "2026-11-16"
 version_note = "arXiv v6"
 cited_for = ["Exact supplier contracts", "References"]
+
+[[source]]
+id = "Fal02"
+authors = "Gerd Faltings"
+title = "Almost étale extensions"
+year = 2002
+venue = "Astérisque 279"
+locator_scheme = "theorem"
+locator = "§5, Corollary 4, p.256; Remarks 1 and 5 after it, pp.257–259"
+url = "http://www.numdam.org/item/AST_2002__279__185_0/"
+fetched_from = "https://www.numdam.org/item/AST_2002__279__185_0.pdf"
+fetched_at = "2026-12-11T19:17:46Z"
+sha256 = "e099c8c4d0655f2e1436233bf91da07b54c52edf44fb2a6bed387ac26df03e3a"
+licence_class = "open-repository"
+status = "certified"
+accessed = "2026-12-11"
+version_note = "Astérisque 279 (2002), 185–270; journal pagination"
+cited_for = ["§0.6", "References"]
+
+[[source]]
+id = "Ogu84"
+authors = "Arthur Ogus"
+title = "F-isocrystals and de Rham cohomology II—Convergent isocrystals"
+year = 1984
+venue = "Duke Mathematical Journal 51"
+doi = "10.1215/S0012-7094-84-05136-6"
+locator_scheme = "theorem"
+locator = "Theorems 2.11, 4.1 and 4.6"
+url = "https://doi.org/10.1215/S0012-7094-84-05136-6"
+licence_class = "none"
+status = "uncertified"
+version_note = "paywalled; cited by its locator without the text"
+cited_for = ["§0.6", "References"]
