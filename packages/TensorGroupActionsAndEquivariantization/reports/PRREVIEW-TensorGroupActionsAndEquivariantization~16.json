@@ -1,0 +1,17 @@
+{
+ "review": {
+  "status": "needs_changes",
+  "reviewer": "independent-review-PRREVIEW-TensorGroupActionsAndEquivariantization~16",
+  "head": "57475c0d80a4b9a2cf34cb9010cf87ef2e59ba8e",
+  "pr": 5360,
+  "folder": "TensorGroupActionsAndEquivariantization",
+  "date": "2026-12-11",
+  "findings": 3,
+  "blocking": 3,
+  "corrections": 2,
+  "format_notes": 3,
+  "notes": "review of the change against main: 102 changed lines since ef114a9. Checked: the new support clause of 3.2 against DGNO Proposition 4.56(i),(ii),(iv) (the one seeded target in the change); the new Layer 4 section, its table and regular-algebra paragraph, computed by hand and against DGNO 4.1.4/4.2.4 and HKL Theorem 3.2; seven supplier citations resolved on main (BraidedFusionAndModularData, VertexOperatorAlgebrasAndTensorCategories); record comparison (5 layers kept, one heading added); dependency check 0 problems; Suggested.lean elaborates with no message; the one failed automatic check (a commit-pinned link) is a format note. Findings: left/right regular convention contradicts 2.2 (P2); S=S_00 H re-planned though owned by VertexOperatorAlgebrasAndTensorCategories 10.3 (P2); a table target with an undefined source object (P2). Contents of the external Lean repository not read; one licence question for the human reviewers.",
+  "text": "c16001548ff943ea",
+  "supplier_gaps": "add"
+ }
+}
