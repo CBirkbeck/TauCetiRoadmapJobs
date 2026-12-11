@@ -1,0 +1,28 @@
+{
+ "review": {
+  "status": "accepted",
+  "reviewer": "independent-review-PRREVIEW-GeneralAlgebraicKTheoryPartII~10",
+  "head": "4b6d70eae9813b55cbc4cb1df474c6612d50b478",
+  "pr": 5314,
+  "folder": "GeneralAlgebraicKTheoryPartII",
+  "date": "2026-12-11",
+  "findings": 0,
+  "blocking": 0,
+  "corrections": 2,
+  "format_notes": 1,
+  "notes": "review of the change against main: 63 changed lines since 8671a3a. Checked every rewritten line: the new route of section 6.3 and the two inputs it now owns (Lubin-Tate mapping property; uniqueness of formal group laws of exact height n over strictly henselian local rings) against lurie-ell2 Theorem 5.0.2(ii), lurie-252x-13 Theorem 11 and yuan section 4 (6 locators read), their Checks computed (n=1 multiplicative group, R=0, Galois twists over F_p, non-unit v_1 over a power series ring), the thirteen changed Needs and Dependencies lines against EllipticCohomology E2 item 6, E3 item 1, E5 items 1-3, E6 item 1 and BordismFormalGroups F1.5, F2.1, F6.4 at this head, and the Mathlib names HenselianLocalRing and IsSepClosed at the pin. The previous finding R01 is repaired. One small correction on changed text (the route's last step needs BordismFormalGroups F6.4, not cited), one on untouched text (fifteen inherited supplier gaps), one format note on untouched text (line-number locators). The seeded sample lies in untouched, unaffected text and was not reread. Automatic checks: all passed; dependency check 28 roadmaps, 135 edges, 0 problems; Suggested.lean elaborates with five sorry warnings only and is unchanged. lmmt could not be read (uncertified).",
+  "text": "7afa096e028eb40a",
+  "supplier_gaps": "add",
+  "carried": {
+   "from": "4b6d70eae9813b55cbc4cb1df474c6612d50b478",
+   "head": "0d1e0ac9b355226cbed3af519b390cff59f70d11",
+   "findings": 1,
+   "lines": 6,
+   "folders": [
+    "GeneralAlgebraicKTheoryPartII"
+   ],
+   "corrections": true,
+   "onto": "c91157520d15752256efd74adbd435210559ac4c"
+  }
+ }
+}
