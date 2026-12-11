@@ -1,0 +1,17 @@
+{
+ "review": {
+  "status": "accepted",
+  "reviewer": "independent-review-PRREVIEW-PolyaUrnsAndExchangeableSequences~3",
+  "head": "ca148cb5287bb49eb417cbe98b883949d24cf2c3",
+  "pr": 5442,
+  "folder": "PolyaUrnsAndExchangeableSequences",
+  "date": "2026-12-11",
+  "findings": 0,
+  "blocking": 0,
+  "corrections": 6,
+  "format_notes": 2,
+  "notes": "review of the change against main: 8 changed lines since eb02585. The diff splits the Sources sentences of 2.3 and 3.2 out of their Needs paragraphs; no statement, hypothesis, locator or heading changes, and Suggested.lean is unchanged. Checked: the repository's needs reader on base and head (base 2.3 -> {1.1, 4.2} closed the cycle 2.3-4.2-3.2-2.3; head 2.3 -> {1.1}; 3.2's '§4.2' was never read, C02); the seeded sample where it falls in the change (2.3, 3.2) against Pemantle2007 at §2.1 Thm 2.1, §2.2 Lemma 2.5 and the next paragraph, and §4.2 'Dirichlet distributions' (on printed p. 30, README p. 29: C01); all 23 library names of the two Needs paragraphs by #check at the pins; adversarial values for 2.3 (1155 words, 0 mismatches), 3.2 (bound, 280 cases), 3.5 (1040 cases). Automatic checks all passed; depcheck 0 problems; Suggested.lean elaborates with 16 sorry warnings only. Earlier review's C01-C03, N01, N02 not repaired: carried over as untouched-text remarks (C03-C06, N01, N02); the 3.5 injectivity lemma name is now absent from the pins (C04). Durrett not verifiable.",
+  "text": "654ea27d9be7859e",
+  "supplier_gaps": "add"
+ }
+}
