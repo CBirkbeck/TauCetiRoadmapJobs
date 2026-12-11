@@ -1,0 +1,31 @@
+{
+ "review": {
+  "status": "accepted",
+  "reviewer": "independent-review-PRREVIEW-FlatCohomologyOfHenselianAndCompleteRings~9",
+  "head": "38d58528a5f3534b9ec2089b54545e10354ed46d",
+  "pr": 5331,
+  "folder": "FlatCohomologyOfHenselianAndCompleteRings",
+  "date": "2026-12-11",
+  "findings": 0,
+  "blocking": 0,
+  "corrections": 1,
+  "format_notes": 0,
+  "notes": "incremental re-review of 4 changed lines since 5797591: the two supplier entries whose CS24 locators were moved (PrismaticCohomologyPartIII §6.40, HodgeTateAndCanonicalSubgroups §0.26) read against CS24 Example 5.1.10, §5.1.11, Proposition 5.1.12 and the proof of Theorem 5.7.2 p.80, and against the cited sections at this head; the earlier small correction on those locators is repaired, the one on the route of §3.2 is carried; title and description checked against the head (counts of requests, units and files, cited sections, state of the named open pull requests), no sentence contradicted; automatic checks all passed, dependency check 0 problems, Suggested.lean elaborates with two sorry warnings only.",
+  "text": "7ab1fd47fb9acef3",
+  "supplier_gaps": "add",
+  "carried": {
+   "from": "38d58528a5f3534b9ec2089b54545e10354ed46d",
+   "head": "8c39b4d62170654754bff8d4e8bb63e043e6e565",
+   "findings": 1,
+   "lines": 2,
+   "folders": [
+    "FlatCohomologyOfHenselianAndCompleteRings"
+   ],
+   "corrections": true
+  },
+  "rewrote": {
+   "from": "a8c8ed2846a52be6",
+   "to": "a4c12186664a21fb"
+  }
+ }
+}
