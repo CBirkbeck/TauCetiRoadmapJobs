@@ -1,0 +1,37 @@
+{
+ "review": {
+  "status": "accepted",
+  "reviewer": "independent-review-PRREVIEW-StableReductionPartII~11",
+  "head": "2c3a763040cf74b7e2c14044fa9c26b2703a7170",
+  "pr": 5304,
+  "folder": "StableReductionPartII",
+  "date": "2026-12-11",
+  "findings": 0,
+  "blocking": 0,
+  "corrections": 4,
+  "format_notes": 1,
+  "notes": "review of the change against main: 35 changed lines since 88b1f7a. Folder unchanged since the previous review (bcc3230); its R01 (citation of FaltingsFinitenessAndIsogenyTheorems R28.5.14 for Torelli uniqueness) re-examined against the supplier text and held as a small correction: the section writes the three facts out with hypotheses and the supplier's contract list records that R28.5.14 owns the uniqueness. Checked both gap closures against their suppliers (StableReduction 8.8 at this head; AbelianSchemesAndArithmeticModuliPartII B4.1 and FaltingsFinitenessAndIsogenyTheorems R28.5.14 on main), dm Theorem 1.2 p. 77 and Milne Theorem 12.1 pp. 38-39 against the texts, the adversarial table (9 rows with computed values), the dependency check (28 roadmaps, 137 edges, 0 problems), elaboration (exit 0; 5 sorry and 4 Ext deprecation warnings in untouched text), trial merges with #4172 and #4628 (both conflict in this README, small correction), the pull request text. None of the 15 seeded targets lies in changed or affected text. 25 gaps inherited from main listed once, not blocking.",
+  "text": "46e887ca89b6ac87",
+  "supplier_gaps": "add",
+  "carried": {
+   "from": "2c3a763040cf74b7e2c14044fa9c26b2703a7170",
+   "head": "be66b898c0f614179a834657bc0073b91f405a4e",
+   "findings": 4,
+   "lines": 29,
+   "folders": [
+    "StableReductionPartII"
+   ],
+   "corrections": true,
+   "onto": "448c17b36974dd1ca6a121e79a6486a250b1b00d"
+  },
+  "deferred": [
+   {
+    "id": "D01",
+    "severity": "",
+    "title": "C01: FaltingsFinitenessAndIsogenyTheorems needs a new unit at the end of Layer R28.5, after R28.5.15 and before its `### Examples`.",
+    "where": "FaltingsFinitenessAndIsogenyTheorems Layer R28.5, a new unit stating Milne Theorem 12.1(b) and its consequences",
+    "raised": "PRREVIEW-StableReductionPartII~11"
+   }
+  ]
+ }
+}
