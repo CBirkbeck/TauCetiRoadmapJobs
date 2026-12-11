@@ -1,0 +1,17 @@
+{
+ "review": {
+  "status": "accepted",
+  "reviewer": "independent-review-PRREVIEW-CapacityAndFinePotentialTheory~6",
+  "head": "432fa4e727759489b8f4f8c479ba3f7f6434b7b2",
+  "pr": 5419,
+  "folder": "CapacityAndFinePotentialTheory",
+  "date": "2026-12-11",
+  "findings": 0,
+  "blocking": 0,
+  "corrections": 2,
+  "format_notes": 1,
+  "notes": "incremental re-review of 7 changed lines since 1630cd8. Checked: the reworded Scope bullet on RieszPotentialTheory against that roadmap at this head (Layer 4 range n >= 2, 0 < alpha < 2; first and second maximum principles and domination principle in its 4.1-4.2; its citations of this roadmap are exactly 1.1, 3.1, 3.2, 3.3, 5.1, 8.2), with the failure of the maximum principle at alpha = 3, n = 5 recomputed (3/4 on the sphere, 1 at the centre). Previous report had no finding; its format note on the undefined term 'Robin-case' is repaired, its two small corrections and one format note on untouched text are carried. No sampled section lies in the change, so no source locator was read. Suggested.lean unchanged, elaborates with 40 sorry warnings only; dependency check 0 problems; nothing changed outside the pull request's two roadmap folders; one automatic check failed on form (pull-request numbers in untouched text). Description agrees with the head. The conflicting follow-up pull request states its order.",
+  "text": "4fadcc323d101a1e",
+  "supplier_gaps": "add"
+ }
+}
