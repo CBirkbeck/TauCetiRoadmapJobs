@@ -1,0 +1,28 @@
+{
+ "review": {
+  "status": "accepted",
+  "reviewer": "independent-review-PRREVIEW-CompletedCohomologyAndLocalGlobalCompatibility~16",
+  "head": "5eb64da80915f0ef3ed15333f89cde1b69af598d",
+  "pr": 5277,
+  "folder": "CompletedCohomologyAndLocalGlobalCompatibility",
+  "date": "2026-12-11",
+  "findings": 0,
+  "blocking": 0,
+  "corrections": 2,
+  "format_notes": 1,
+  "notes": "review of the change against main: 16 changed lines since 9c39f15. New section 5.13 checked clause by clause against Emerton-Paskunas section 2 (Lemmas 2.3, 2.5, 2.6, 2.8 with proof, 2.9, 2.14-2.17, printed pp. 343-347), both Checks recomputed, the added downstream-consumers sentence resolved against Part II sections 3.1, 3.3, 3.5 at this head; adversarial table with computed values; duplication search on main, the head and the pins; dependency check 0 problems; automatic checks all passed; Suggested.lean elaborates (exit 0, declares no theorem). Small corrections: justification of the fixed-character case of (3); description counts three Lean files where this head changes two. Format note: EP 2.16 is a definition.",
+  "text": "ca5c0806be5eac87",
+  "supplier_gaps": "add",
+  "carried": {
+   "from": "5eb64da80915f0ef3ed15333f89cde1b69af598d",
+   "head": "1069388bd60aaa80fadfa471e7433cd51adf3e14",
+   "findings": 2,
+   "lines": 5,
+   "folders": [
+    "CompletedCohomologyAndLocalGlobalCompatibility"
+   ],
+   "corrections": true,
+   "onto": "3fe10766ec2764b8c24d882d75bdd24365e44858"
+  }
+ }
+}
