@@ -1,0 +1,25 @@
+{
+ "review": {
+  "status": "accepted",
+  "reviewer": "independent-review-PRREVIEW-KanQuillen~13",
+  "head": "c25c31264154a22bf0bad6bd6fc881f185bea080",
+  "pr": 5440,
+  "folder": "ModelCategoryTheory/KanQuillen",
+  "date": "2026-12-11",
+  "findings": 0,
+  "blocking": 0,
+  "corrections": 1,
+  "format_notes": 0,
+  "notes": "Full review. Previous R01, C01, C02, N01 all repaired. Sample of 15 sections checked against Kerodon (24 statements, 45 number-tag pairs), Cisinski (19 statements) and HTT (4); May, Goerss-Jardine, Hirschhorn, Bousfield-Kan and Quillen not readable. Suggested.lean elaborates with 12 sorry warnings only; one-tactic probe on the three new theorems closes none; new definitions checked on degenerate cases. All cross-roadmap ids resolved; depcheck 0 problems; automatic checks all passed. One small correction: the description does not say that Part KanQuillen differs from the state approved in #4663.",
+  "text": "b06313db69ad32c3",
+  "supplier_gaps": "add",
+  "carried": {
+   "from": "c25c31264154a22bf0bad6bd6fc881f185bea080",
+   "head": "c25c31264154a22bf0bad6bd6fc881f185bea080",
+   "findings": 1,
+   "lines": 0,
+   "folders": [],
+   "corrections": true
+  }
+ }
+}
