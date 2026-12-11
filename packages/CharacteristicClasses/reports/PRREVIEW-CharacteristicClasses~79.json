@@ -1,0 +1,28 @@
+{
+ "review": {
+  "status": "accepted",
+  "reviewer": "independent-review-PRREVIEW-CharacteristicClasses~79",
+  "head": "d35dedd40239182b32c14ebf214fae26f1337bff",
+  "pr": 5314,
+  "folder": "CharacteristicClasses",
+  "date": "2026-12-11",
+  "findings": 0,
+  "blocking": 0,
+  "corrections": 2,
+  "format_notes": 1,
+  "notes": "review of the change against main: 118 changed lines since 8671a3a. Checked the two added sections (5a.8, 6.6) with a computed adversarial table (n=1,2,3; m<n excluded; characteristic 2), the six added list lines, 5 supplier citations (TopologicalKTheory T1, T3.4, T4.8; AlgebraicTopology 5.5, 8.3), the 17 Tau Ceti and 4 Mathlib declarations at the pins, the consumer BorelRegulators sections, 4 sampled hatcher-vbkt locators bearing on the change; automatic checks all passed, depcheck 0 problems, Suggested.lean elaborates with sorry as the only warning. Folder text unchanged since the previously reviewed head; no finding then or now; two small corrections (one in untouched text) and one format note, none blocking.",
+  "text": "75e3fbdb46720988",
+  "supplier_gaps": "add",
+  "carried": {
+   "from": "d35dedd40239182b32c14ebf214fae26f1337bff",
+   "head": "786ba9d24919188b26f8a8bfbb363bc7668b7e52",
+   "findings": 1,
+   "lines": 5,
+   "folders": [
+    "CharacteristicClasses"
+   ],
+   "corrections": true,
+   "onto": "348ad1d4a1c42f69b65491df15c2d77eebde556c"
+  }
+ }
+}
