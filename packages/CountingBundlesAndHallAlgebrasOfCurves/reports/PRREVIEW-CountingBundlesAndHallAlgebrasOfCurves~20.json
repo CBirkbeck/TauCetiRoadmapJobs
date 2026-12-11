@@ -1,0 +1,28 @@
+{
+ "review": {
+  "status": "accepted",
+  "reviewer": "independent-review-PRREVIEW-CountingBundlesAndHallAlgebrasOfCurves~20",
+  "head": "e022175b04151ced4136541eed5bde446b903603",
+  "pr": 4856,
+  "folder": "CountingBundlesAndHallAlgebrasOfCurves",
+  "date": "2026-12-11",
+  "findings": 0,
+  "blocking": 0,
+  "corrections": 1,
+  "format_notes": 2,
+  "notes": "incremental re-review of 90 changed lines since 6370523. Checked: the repair of the earlier C01 (section 0.2 names Tau Ceti's FixedRank.vectorBundleDegree and four lemmas, each opened at the pin; bundleDegree dropped; absIndecCount stated on the library degree, values computed on P1 and in rank 0); the HabiroNahmSeries 5.8 citations that arrived with the merge of main, against that section; EndoscopicTransferAndUnitaryTraceComparison 3.20 unchanged; title and description against the head (48 README files, 7 Lean files, 96 = 89 + 7); automatic checks all passed; depcheck 0 problems; lake env lean gives only the two sorry warnings; no seeded sample target lies in a changed statement. Carried: four supplier gaps inherited from main (C01), line-number locators (N01); new format note N02 on the Layer 0 dependency list.",
+  "text": "1b54dc6081dac1bc",
+  "supplier_gaps": "add",
+  "carried": {
+   "from": "e022175b04151ced4136541eed5bde446b903603",
+   "head": "4278eb6b897fadf41e45f32aed024b878d8cc251",
+   "findings": 1,
+   "lines": 42,
+   "folders": [
+    "CountingBundlesAndHallAlgebrasOfCurves"
+   ],
+   "corrections": true,
+   "onto": "b004664c459ccbf26b553a3ab33db5f4f880b0f2"
+  }
+ }
+}
