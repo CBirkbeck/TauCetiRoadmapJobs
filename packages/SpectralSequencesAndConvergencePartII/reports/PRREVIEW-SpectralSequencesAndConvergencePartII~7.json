@@ -1,0 +1,27 @@
+{
+ "review": {
+  "status": "accepted",
+  "reviewer": "independent-review-PRREVIEW-SpectralSequencesAndConvergencePartII~7",
+  "head": "61a854f58fcc171ce520ad0dfecaaa8ee8c7e4d9",
+  "pr": 5313,
+  "folder": "SpectralSequencesAndConvergencePartII",
+  "date": "2026-12-11",
+  "findings": 0,
+  "blocking": 0,
+  "corrections": 1,
+  "format_notes": 2,
+  "notes": "incremental re-review of 52 changed lines since 13f2ee2: the new Check of 4.3 on Tau Ceti's Künneth spectral sequence, the corrected From Tau Ceti entry and scope sentence for the Künneth short exact sequence, and the new From Tau Ceti entry, each checked against 9 declarations opened at the pinned Tau Ceti (files, page numbering, positions, hypotheses, naturality), with the instance K = Z[0], L = Z/2[0] computed on pages 2 and 3; previous C01 and C02 repaired, N01 and N02 carried; title and description checked against the head (counts of units, consumers, files and open declarations agree); 6 supplier citations of 4.3 and 4.5 resolved on main; all automatic checks passed, depcheck 0 problems, Suggested.lean elaborates with 11 sorry warnings only; the seeded sample falls in no changed passage and no source is cited by the changed text.",
+  "text": "ec4578fb262166dc",
+  "supplier_gaps": "add",
+  "carried": {
+   "from": "61a854f58fcc171ce520ad0dfecaaa8ee8c7e4d9",
+   "head": "d3d14aedd782dc44c6cad4158c894a59cf934413",
+   "findings": 1,
+   "lines": 5,
+   "folders": [
+    "SpectralSequencesAndConvergencePartII"
+   ],
+   "corrections": true
+  }
+ }
+}
