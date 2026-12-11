@@ -1,0 +1,17 @@
+{
+ "review": {
+  "status": "accepted",
+  "reviewer": "independent-review-PRREVIEW-MacdonaldParkingFunctions~4",
+  "head": "d5b166130c0f16a1567535b7704eef07b5c89dbf",
+  "pr": 5348,
+  "folder": "MacdonaldParkingFunctions",
+  "date": "2026-12-11",
+  "findings": 0,
+  "blocking": 0,
+  "corrections": 2,
+  "format_notes": 1,
+  "notes": "incremental re-review of 89 changed lines since 3abbc3d. Checked: both previous findings repaired (J cited from DAHAQuantumInvariants 1.2; brackets defined as F-algebra maps on power sums, table recomputed row by row, Htilde_(1,1) and nabla e_2 recomputed); previous small corrections and format notes applied; supplier citations of the changed sections resolved on main (SchurWeyl 7.5, SymmetricFunctions 1.4/2.1/2.2/4.5/5.1/5.3, DAHAQuantumInvariants 1.2/3.2, MacdonaldPolynomials 1.1-1.2); Carlsson-Mellit 2.1, (4.1)-(4.5), (6.2) read for the sampled sections that changed; dependency check 0 problems; Suggested.lean elaborates with four sorry warnings only; pull-request text agrees with the head. Automatic checks: one form hit (TeX braces) as a format note. GHT and Macdonald p. 362 not readable.",
+  "text": "204c309db3f3861f",
+  "supplier_gaps": "add"
+ }
+}
