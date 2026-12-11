@@ -1,0 +1,28 @@
+{
+ "review": {
+  "status": "accepted",
+  "reviewer": "independent-review-PRREVIEW-SmoothRepresentationsOfLocalGroups~20",
+  "head": "010f360b56b3fd18d7e4cc4e9dbccac5d04be32b",
+  "pr": 5277,
+  "folder": "SmoothRepresentationsOfLocalGroups",
+  "date": "2026-12-11",
+  "findings": 0,
+  "blocking": 0,
+  "corrections": 5,
+  "format_notes": 2,
+  "notes": "review of the change against main: 30 changed lines since d2ef351. Checked the added section SR.5.4, its two Checks, the added consumers row and the CEGGPS reference against CEGGPS Theorem 3.7, sections 1.8, 3.6 and 3.13 at the text; recomputed the geometric-to-arithmetic transport (n = 1 and general n), the N = 0 control for GL_2 and the rationality clause; resolved the five sections SR.5.4 cites and the consumer's citations of it; previous review's corrections checked one by one (description repaired, the rest carried). Seeded sample: no target lies in or is cited by the change. Dependency check: 0 problems, no UPWARD or CYCLE. Suggested.lean unchanged, elaborates with 12 sorry warnings and no error. One form check failed (TeX in SR.5.4), a format note. Another open pull request adds a different SR.5.4 (small correction).",
+  "text": "0addb823136ba666",
+  "supplier_gaps": "add",
+  "carried": {
+   "from": "010f360b56b3fd18d7e4cc4e9dbccac5d04be32b",
+   "head": "21ea728b777d378c402ac1151e77a295b772124f",
+   "findings": 3,
+   "lines": 14,
+   "folders": [
+    "SmoothRepresentationsOfLocalGroups"
+   ],
+   "corrections": true,
+   "onto": "5e138029cdf93ebff644384dd69e6aec911f356d"
+  }
+ }
+}
