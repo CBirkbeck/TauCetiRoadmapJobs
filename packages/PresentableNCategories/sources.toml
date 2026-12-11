@@ -33,7 +33,7 @@ sha256 = "482091628cf3f819f407823caa8ae209541624e3fcc773d7d689fe2d19bac3b3"
 licence_class = "open-repository"
 status = "certified"
 accessed = "2026-12-11"
-version_note = "arXiv:2510.13503v1 (15 October 2025), the version read; Gest cites it as [Aok25a]. Theorem A is proved as Theorem 2.18, Theorem B through Theorem 4.14 and Lemma 4.18, Theorem C through Lemmas 4.18-4.19, Theorem D in Section 3.4."
+version_note = "arXiv:2510.13503v1 (15 October 2025), the version read; Gest cites it as [Aok25a]. Theorem A is proved as Theorem 2.18, Theorem B through Theorem 4.14 and Lemma 4.18, Theorem C through Lemmas 4.18-4.19, Theorem D in Section 3.4. Correction made in the roadmap (Section 9.3): in Example 4.13 the witness called the constant diagram Y(0) is, for the covariant Yoneda embedding used there, the skyscraper X(0), which is 1-nilpotent; the argument needs a representable Y(beta) with beta >= 2^alpha (ordinal exponentiation), which is gamma-nilpotent only for gamma > beta."
 cited_for = ["Pr_kappa in CAlg(Pr_kappa) for every regular kappa (Proposition 2.3, Lemmas 2.4, 2.7)", "modules over algebras of Pr_kappa (Lemmas 2.1-2.2, 2.11)", "the kappa-tower, change of kappa and compactness (Definition 1.2, Remarks 2.9-2.10, Proposition 2.12, Lemma 4.11, Example 4.5)", "kappa-small limits (Propositions 3.1-3.2, Remark 3.3)", "comparison with Stefanich's definition (Theorem A = Theorem 2.18, Proposition 2.15, Definition 2.17, Lemmas 2.19-2.20)", "failure of pullbacks in presentable 2-categories (Theorem B, Section 4)", "scope: Theorems C and D (Lemma 4.19, Theorem 3.4)"]
 
 [[source]]
@@ -60,7 +60,7 @@ authors = "J. Lurie"
 title = "Higher Algebra"
 year = 2017
 locator_scheme = "theorem"
-locator = "Proposition 3.2.3.1; Corollary 3.2.3.5; Proposition 3.2.4.7; Corollaries 3.4.1.7-3.4.1.8; Proposition 4.2.1.33; Corollary 4.2.3.7; Lemma 4.6.1.6; Definition 4.6.1.7; Lemma 4.6.1.10; Proposition 4.6.1.11; Remark 4.6.1.12; Proposition 4.8.1.17; Example 4.8.1.23; Proposition 4.8.2.18; Remark 4.8.4.8; Theorem 4.8.5.11; Remark 4.8.5.12; Corollary 4.8.5.21; Notation 5.3.2.8; Lemma 5.3.2.9; Remark 5.3.2.10; Lemma 5.3.2.11; Lemma 5.3.2.12; Corollary 7.3.2.7"
+locator = "Proposition 3.2.3.1; Corollary 3.2.3.5; Proposition 3.2.4.7; Corollaries 3.4.1.7 and 3.4.1.9; Proposition 4.2.1.33; Corollary 4.2.3.7; Lemma 4.6.1.6; Definition 4.6.1.7; Lemma 4.6.1.10; Proposition 4.6.1.11; Remark 4.6.1.12; Proposition 4.8.1.17; Example 4.8.1.23; Proposition 4.8.2.18; Remark 4.8.4.8; Theorem 4.8.5.11; Remark 4.8.5.12; Corollary 4.8.5.21; Notation 5.3.2.8; Lemma 5.3.2.9; Remark 5.3.2.10; Lemma 5.3.2.11; Lemma 5.3.2.12; Corollary 7.3.2.7"
 url = "https://www.math.ias.edu/~lurie/papers/HA.pdf"
 fetched_from = "https://www.math.ias.edu/~lurie/papers/HA.pdf"
 fetched_at = "2026-12-11T13:39:58Z"
@@ -69,7 +69,7 @@ licence_class = "author-page"
 status = "certified"
 accessed = "2026-12-11"
 version_note = "author PDF of 18 September 2017; printed page equals PDF page (Lemma 5.3.2.9 on p. 900, Lemma 5.3.2.11 on p. 901)."
-cited_for = ["commutative algebras and their colimits (Proposition 3.2.3.1, Corollary 3.2.3.5, Proposition 3.2.4.7, Corollaries 3.4.1.7-3.4.1.8)", "modules and morphism objects (Proposition 4.2.1.33, Corollary 4.2.3.7)", "dualizable objects (Section 4.6.1)", "internal Hom and spectra in PrL (Proposition 4.8.1.17, Example 4.8.1.23, Proposition 4.8.2.18)", "duality of module categories (Remark 4.8.4.8)", "A -> Mod_A(C) fully faithful with right adjoint End(1) (Theorem 4.8.5.11, Remark 4.8.5.12, Corollary 4.8.5.21)", "Pr^L_kappa, its duality with Cat(K) and its multiplicative form (Notation 5.3.2.8, Lemmas 5.3.2.9, 5.3.2.11, Remark 5.3.2.10)", "choice of kappa for a presentably symmetric monoidal category (Lemma 5.3.2.12)", "relative adjunctions (Corollary 7.3.2.7)"]
+cited_for = ["commutative algebras and their colimits (Proposition 3.2.3.1, Corollary 3.2.3.5, Proposition 3.2.4.7, Corollaries 3.4.1.7, 3.4.1.9)", "modules and morphism objects (Proposition 4.2.1.33, Corollary 4.2.3.7)", "dualizable objects (Section 4.6.1)", "internal Hom and spectra in PrL (Proposition 4.8.1.17, Example 4.8.1.23, Proposition 4.8.2.18)", "duality of module categories (Remark 4.8.4.8)", "A -> Mod_A(C) fully faithful with right adjoint End(1) (Theorem 4.8.5.11, Remark 4.8.5.12, Corollary 4.8.5.21)", "Pr^L_kappa, its duality with Cat(K) and its multiplicative form (Notation 5.3.2.8, Lemmas 5.3.2.9, 5.3.2.11, Remark 5.3.2.10)", "choice of kappa for a presentably symmetric monoidal category (Lemma 5.3.2.12)", "relative adjunctions (Corollary 7.3.2.7)"]
 
 [[source]]
 id = "Ara26"
@@ -95,7 +95,7 @@ authors = "J. Lurie"
 title = "Higher Topos Theory"
 year = 2009
 locator_scheme = "theorem"
-locator = "Corollary 4.2.3.11; Proposition 4.4.2.6; Corollary 4.4.5.21; Corollary 5.3.4.15; Proposition 5.3.5.15; Proposition 5.4.1.2; Lemma 5.4.2.4; Lemma 5.4.6.5; Corollary 5.5.3.4; Proposition 5.5.3.8; Theorem 5.5.3.18; Definition 5.5.7.1; Proposition 5.5.7.2; Definition 5.5.7.5; Proposition 5.5.7.6; Notation 5.5.7.7; Propositions 5.5.7.8 and 5.5.7.10; Remark 5.5.7.9; Proposition 5.5.7.11"
+locator = "Corollary 4.2.3.11; Proposition 4.4.2.6; Corollary 4.4.5.15; Corollary 4.4.5.21; Corollary 5.3.4.15; Proposition 5.3.5.15; Proposition 5.4.1.2; Lemma 5.4.2.4; Lemma 5.4.6.5; Corollary 5.5.3.4; Proposition 5.5.3.8; Theorem 5.5.3.18; Definition 5.5.7.1; Proposition 5.5.7.2; Definition 5.5.7.5; Proposition 5.5.7.6; Notation 5.5.7.7; Propositions 5.5.7.8 and 5.5.7.10; Remark 5.5.7.9; Proposition 5.5.7.11"
 url = "https://www.math.ias.edu/~lurie/papers/HTT.pdf"
 fetched_from = "https://www.math.ias.edu/~lurie/papers/HTT.pdf"
 fetched_at = "2026-12-11T13:44:20Z"
@@ -104,4 +104,4 @@ licence_class = "author-page"
 status = "certified"
 accessed = "2026-12-11"
 version_note = "author PDF of 9 April 2017 (the version EnhancedDerivedSheaves cites); printed pages run 18 behind PDF pages (Section 5.5.7 begins on printed p. 501). The author version is the one read; the printed Annals of Mathematics Studies 170 edition was not compared."
-cited_for = ["Pr^L_kappa, Pr^R_kappa and their anti-equivalence (Definitions 5.5.7.1, 5.5.7.5, Notation 5.5.7.7, Proposition 5.5.7.2)", "Gabriel-Ulmer duality (Propositions 5.5.7.8, 5.5.7.10, Remark 5.5.7.9, Lemma 5.4.2.4)", "Rex(kappa) and its kappa-filtered colimits (Proposition 5.5.7.11, Corollary 4.4.5.21)", "limits and colimits in PrL, PrR and Pr^R_kappa (Corollary 5.5.3.4, Theorem 5.5.3.18, Proposition 5.5.7.6, Lemma 5.4.6.5)", "compact objects and colimit shapes (Corollaries 4.2.3.11, 5.3.4.15, Propositions 4.4.2.6, 5.3.5.15, 5.4.1.2)", "Fun^L presentable (Proposition 5.5.3.8)"]
+cited_for = ["Pr^L_kappa, Pr^R_kappa and their anti-equivalence (Definitions 5.5.7.1, 5.5.7.5, Notation 5.5.7.7, Proposition 5.5.7.2)", "Gabriel-Ulmer duality (Propositions 5.5.7.8, 5.5.7.10, Remark 5.5.7.9, Lemma 5.4.2.4)", "Rex(kappa), its kappa-filtered colimits and monadicity at aleph_0 (Proposition 5.5.7.11, Corollaries 4.4.5.15, 4.4.5.21)", "limits and colimits in PrL, PrR and Pr^R_kappa (Corollary 5.5.3.4, Theorem 5.5.3.18, Proposition 5.5.7.6, Lemma 5.4.6.5)", "compact objects and colimit shapes (Corollaries 4.2.3.11, 5.3.4.15, Propositions 4.4.2.6, 5.3.5.15, 5.4.1.2)", "Fun^L presentable (Proposition 5.5.3.8)"]

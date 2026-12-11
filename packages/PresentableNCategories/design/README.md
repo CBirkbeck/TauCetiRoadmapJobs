@@ -16,12 +16,12 @@ The headline theorems are these.
 - *Categories of categories that contain themselves.* For every regular cardinal κ, `Pr^L_κ` is
   κ-compactly generated, and with Lurie's tensor product it is a commutative algebra in itself. If κ is a
   successor cardinal, `Pr^L_κ` is moreover a κ-compact object of itself.
-- *Module categories.* If C is a symmetric monoidal κ-compactly generated ∞-category whose tensor product
-  is κ-good in each variable and whose unit is κ-compact, then `A ↦ Mod_A(C)` is a fully faithful functor
-  from commutative algebras in C to commutative algebras in C-linear κ-compactly generated ∞-categories;
-  it preserves small colimits and κ-compact objects, and its right adjoint sends D to the endomorphisms of
-  its unit. Consequently the tower `0Pr → 1Pr → 2Pr → ⋯` has fully faithful embeddings
-  `CAlg(nPr) → CAlg((n+1)Pr)`, each a κ-good functor.
+- *Module categories.* If C is a symmetric monoidal κ-compactly generated ∞-category whose tensor product preserves
+  small colimits in each variable and carries pairs of κ-compact objects to κ-compact objects, and whose unit is
+  κ-compact, then `A ↦ Mod_A(C)` is a fully faithful functor from commutative algebras in C to commutative algebras
+  in C-linear κ-compactly generated ∞-categories; it preserves small colimits and κ-compact objects, and its right
+  adjoint sends D to the endomorphisms of its unit. Consequently the tower `0Pr → 1Pr → 2Pr → ⋯` has fully faithful
+  embeddings `CAlg(nPr) → CAlg((n+1)Pr)`, each a κ-good functor.
 - *Ambidexterity.* Let n ≥ 3 and M an object of `nPr`. If a 1-morphism F of M has a right adjoint whose
   unit and counit have right adjoints in the endomorphism presentable (n−1)-categories, then that right
   adjoint is also left adjoint to F.
@@ -34,9 +34,9 @@ The roadmap builds on EnhancedDerivedSheaves, which supplies presentable ∞-cat
 the ∞-categories `PrL` and `PrR`, the tensor product of presentable ∞-categories, operadic algebras and
 modules, the adjoint functor theorem and the Barr–Beck–Lurie theorem; on GeneralizedCohomology §2.11,
 which supplies `Ind_κ`, the ∞-category `Cat∞` and relative adjunctions of operadic maps; and on Mathlib's
-bicategories and their adjunctions, in which adjoint 1-morphisms are stated. RationalAnalyticPrismatization
-(Layer 0) and AnalyticStacks (§§7.2–7.3) use the objects built here: `Mod_V(Pr^L_κ)`, `A ↦ Mod_A(V)`,
-the tower and adjoints in it.
+bicategories and their adjunctions, in which adjoint 1-morphisms are stated. RationalAnalyticPrismatization (Layer 0)
+and AnalyticStacks (§§7.2–7.3) state for their own fixed κ, uncountable in the first, the cases they need of the
+objects built here: `Mod_V(Pr^L_κ)`, `A ↦ Mod_A(V)`, the tower and adjoints in it.
 
 Layer 0 defines κ-compactly generated ∞-categories, `Pr^L_κ` and `Pr^R_κ`, and change of cardinal.
 Layer 1 proves Gabriel–Ulmer duality and computes limits and colimits in `Pr^L_κ`. Layer 2 builds the
@@ -107,8 +107,10 @@ written in diagrammatic order, `f ≫ g` meaning first f; an adjunction `f ⊣ g
 `𝟙 a ⟶ f ≫ g` and counit `g ≫ f ⟶ 𝟙 b`, so f is the left adjoint. Witness: in Mathlib's homotopy
 bicategory of quasicategories `SSet.QCat.bicategory`, for `p : Δ[1] → Δ[0]` and `t₁ : Δ[0] → Δ[1]` the
 inclusion of the vertex 1, `p ⊣ t₁` holds, its unit `𝟙 ⟶ p ≫ t₁` being the transformation from the
-identity of `Δ[1]` to the constant functor at 1 (which exists since `i ≤ 1`), while `p ⊣ t₀` fails for the
-vertex 0, since a unit would need `1 ≤ 0`.
+identity of `Δ[1]` to the constant functor at 1 (which exists since `i ≤ 1`), while `p ⊣ t₀` fails for the vertex
+0, since a unit would need `1 ≤ 0`; instead `t₀ ⊣ p` holds, its unit being the identity of `Δ[0]` and its counit
+`p ≫ t₀ ⟶ 𝟙` the transformation from the constant functor at 0 to the identity of `Δ[1]` (which exists since
+`0 ≤ i`).
 
 **Two ambidexterities.** The ambidexterity criterion of Layer 8 concerns a single 1-morphism of an object of
 `nPr`, n ≥ 3, whose unit and counit have adjoints. It is distinct from the ambidexterity of limits and
@@ -261,18 +263,18 @@ forgetful functor `G : Rex_κ → Cat∞`.
   2.3).
 - G has a left adjoint F, sending S to the κ-compact objects of `Fun(S^op, Ani)`, and G is monadic (Aok25
   Proposition 2.7; Gest proof of Theorem 2.9, p. 19).
-- `Cat∞` is compactly generated, by `Δ[1]`; the walking span `Λ²₀` and `Δ[1] × Δ[1]` are compact; a κ-small set
-  is κ-compact (Aok25 Lemma 2.4).
 
 *Proof route.* For monadicity apply the Barr–Beck–Lurie theorem: G is conservative, and a G-split simplicial
 object of `Rex_κ` has a split geometric realization in `Cat∞`, which every functor `Fun(I, −)` preserves,
-being an absolute colimit; applying this to I and `I^▷` for κ-small I gives κ-small colimits in the
-realization and their preservation.
+being an absolute colimit; applying this to I and `I^▷` for κ-small I gives κ-small colimits in the realization and
+their preservation. At `κ = ℵ₀`, where `Rex_{ℵ₀}` also asks for idempotent completeness, apply it in the same way
+to the walking idempotent `Idem` and `Idem^▷`: an ∞-category is idempotent complete exactly when every diagram
+indexed by `Idem` has a colimit (HTT Corollary 4.4.5.15, printed p. 308).
 
 *Needs:* EnhancedDerivedSheaves §E0.5 (`Cat∞`), §E5:abstract.4 (*idemCompletion*), §E5:abstract.5
 (*barrBeckLurie*), §E0.8; GeneralizedCohomology §2.11 (`Cat∞` has small colimits and is generated by
-`Δ[0]` and `Δ[1]`); gap: compactness of the simplices in `Cat∞` (Exact supplier contracts,
-GeneralizedCohomology).
+`Δ[0]` and `Δ[1]`), EnhancedDerivedSheaves §E0.9 (κ-small simplicial sets are κ-compact in `Cat∞`, which is
+compactly generated by `Δ[1]`).
 
 **Checks.**
 
@@ -379,8 +381,8 @@ agree for every κ.
 
 ### Dependencies
 
-Layer 0; EnhancedDerivedSheaves §§E0.5, E0.8, E3.1, E5:abstract.4–.5, E5:presentability.1–.2;
-GeneralizedCohomology §2.11; the gap on compact simplices in `Cat∞`.
+Layer 0; EnhancedDerivedSheaves §§E0.5, E0.8, E0.9, E3.1, E5:abstract.4–.5, E5:presentability.1–.2;
+GeneralizedCohomology §2.11.
 
 ## Layer 2: Tensor product, internal Hom, and `Pr^L_κ` inside itself
 
@@ -398,8 +400,7 @@ generated under colimits by free objects, every object being the geometric reali
 resolution (§1.1). F preserves κ-compact objects because G preserves κ-filtered colimits (§1.1,
 EnhancedDerivedSheaves §E5:presentability.3), and `Cat∞` is generated by the compact `Δ[1]`.
 
-*Needs:* §§1.1–1.2, 1.4; EnhancedDerivedSheaves §E5:presentability.3; the gap on compact simplices in
-`Cat∞`.
+*Needs:* §§1.1–1.2, 1.4; EnhancedDerivedSheaves §§E0.9, E5:presentability.3.
 
 **Checks.**
 
@@ -424,9 +425,9 @@ product, and functors preserving both (Ara26 Corollaries B.10–B.11). Conclude 
 `CAlg(Pr^L_κ)`: the free functor F of §1.1 is symmetric monoidal for the cartesian product of `Cat∞`, which
 is compactly generated by `Δ[1]` with `Δ[1] × Δ[1]` compact (Aok25 Proposition 2.3 and Lemma 2.4).
 
-*Needs:* §§2.1, 1.2; EnhancedDerivedSheaves §E5:presentability.2 (*presentableTensor*,
-*presentableTensorUniversal*), §E5:abstract.1–.2; GeneralizedCohomology §2.11 (monoidal Ind by Day
-convolution).
+*Needs:* §§2.1, 1.2; EnhancedDerivedSheaves §E0.9 (`Δ[1] × Δ[1]` compact in `Cat∞`), §E5:presentability.2
+(*presentableTensor*, *presentableTensorUniversal*), §E5:abstract.1–.2; GeneralizedCohomology §2.11 (monoidal Ind
+by Day convolution).
 
 **Checks.**
 
@@ -451,8 +452,7 @@ with A a finite poset (HTT Proposition 5.3.5.15, printed p. 410).
 internal Homs turn this colimit into a κ-small limit, which agrees in `Pr^L_κ` and *PrL* for uncountable κ
 (§1.3), and on the generators the comparison is HTT Proposition 5.3.5.15.
 
-*Needs:* §§1.2–1.3, 2.2; the gap on the internal Hom of *PrL* (Exact supplier contracts,
-EnhancedDerivedSheaves).
+*Needs:* §§1.2–1.3, 2.1–2.2; EnhancedDerivedSheaves §E5:presentability.7 (the internal Hom `Fun^L` of *PrL*).
 
 **Checks.**
 
@@ -478,15 +478,16 @@ sketch of Proposition 2.11, p. 20). The case `κ = ℵ₀` is not stated (Scope 
 pushouts and coproducts of λ objects (HTT Proposition 4.4.2.6, printed p. 296, padding smaller coproducts
 with the initial object), and a functor preserves κ-small colimits exactly when it preserves these. So
 `Rex_κ` is the ∞-category of models, in small ∞-categories, of a κ-small family of colimit shapes
-`{∅, Λ²₀, λ}`, each κ-compact in `Cat∞` (§1.1), subject to countably many coherence conditions, and `Cat∞`
-itself is κ-compact in `Pr^L_κ` (it is presented by the compact `Δ[1]` and countably many relations).
-A κ-good functor out of `Rex_κ` into `colim_i E_i`, a κ-filtered colimit in `Pr^L_κ`, is a κ-small amount
-of data in the κ-compact objects of the colimit, computed in `Cat∞` (§1.1), so it factors through a stage,
-and so do the homotopies between two such; hence `Map(Pr^L_κ, −)` preserves κ-filtered colimits. For a
-limit cardinal κ, κ-small coproducts are not generated by coproducts of a single size below κ, and the
-`Pr^L_λ` exhaust `Pr^L_κ` by §0.4 and §2.5.
+`{∅, Λ²₀, λ}`, each κ-compact in `Cat∞` (EnhancedDerivedSheaves §E0.9), subject to countably many coherence
+conditions, and `Cat∞` itself is κ-compact in `Pr^L_κ` (it is presented by the compact `Δ[1]` and countably many
+relations). A κ-good functor out of `Rex_κ` into `colim_i E_i`, a κ-filtered colimit in `Pr^L_κ`, is a κ-small
+amount of data in the κ-compact objects of the colimit, computed in `Cat∞` (§1.1), so it factors through a stage,
+and so do the homotopies between two such; hence `Map(Pr^L_κ, −)` preserves κ-filtered colimits. For a limit
+cardinal κ, κ-small coproducts are not generated by coproducts of a single size below κ, and the `Pr^L_λ` exhaust
+`Pr^L_κ` by §0.4 and §2.5.
 
-*Needs:* §§1.1–1.2, 2.1, 2.5; §0.4; HTT Proposition 4.4.2.6 as stated in this section.
+*Needs:* §§1.1–1.2, 2.1, 2.5; §0.4; EnhancedDerivedSheaves §E0.9; HTT Proposition 4.4.2.6 as stated in this
+section.
 
 **Checks.**
 
@@ -520,8 +521,8 @@ through `⊕_{I₀} C` with `|I₀| < κ`, which forces `C = 0`.
 
 ### Dependencies
 
-Layers 0–1; EnhancedDerivedSheaves §§E5:abstract.1–.2, E5:presentability.2–.3; GeneralizedCohomology
-§2.11; the gaps on compact simplices in `Cat∞` and on the internal Hom of *PrL*.
+Layers 0–1; EnhancedDerivedSheaves §§E0.9, E5:abstract.1–.2, E5:presentability.2–.3, E5:presentability.7;
+GeneralizedCohomology §2.11.
 
 ## Layer 3: Algebras and modules in κ-compactly generated symmetric monoidal ∞-categories
 
@@ -620,14 +621,14 @@ Prove that `Mod_C(Pr^L_κ)`, with the relative tensor product `⊗_C` and unit C
 `CAlg(Pr^L_κ)` (Gest Definition 3.9, p. 27; §3.2 applied to `Pr^L_κ`, an object of `CAlg(Pr^L_κ)` by §2.2,
 and its commutative algebra C). Prove that for a commutative algebra A of C, forgetting the module structure
 is an equivalence `CAlg(Mod_A(C)) ≃ CAlg(C)_{A/}`, compatibly with modules, `Mod_B(Mod_A(C)) ≃ Mod_B(C)` for
-`A → B` (HA Corollaries 3.4.1.7 and 3.4.1.8, p. 402); applied to `Pr^L_κ` this gives
+`A → B` (HA Corollaries 3.4.1.7 and 3.4.1.9, p. 402); applied to `Pr^L_κ` this gives
 `Mod_A(C) ∈ CAlg(Pr^L_κ)_{C/} ≃ CAlg(Mod_C(Pr^L_κ))` (Gest p. 26). Prove that the forgetful functor
 `Mod_C(Pr^L_κ) → Mod_C(PrL)` is faithful and symmetric monoidal for the relative tensor products, and that the
 module base change `M ⊗_C RMod_A(C) ≃ RMod_A(M)` of EnhancedDerivedSheaves §E5:presentability.2
-(*categoricalModuleBaseChange*) holds in `Mod_C(Pr^L_κ)`. Prove that `Mod_C(Pr^L_κ)` is closed, with internal
-Hom from M to N the κ-filtered completion of the C-linear functors `M^κ → N^κ` preserving κ-small colimits, and
-that for uncountable κ and M κ-compact in `Mod_C(Pr^L_κ)` it is the ∞-category of C-linear colimit-preserving
-functors, by the argument of §2.3 with the generators `C ⊗ Fun(Δ[n], Ani)` (Gest Proposition 3.8, p. 26).
+(*categoricalModuleBaseChange*) holds in `Mod_C(Pr^L_κ)`. Prove that `Mod_C(Pr^L_κ)` is closed, with internal Hom
+from M to N the κ-filtered completion of the C-linear functors `M^κ → N^κ` preserving κ-small colimits, and that
+for uncountable κ and M κ-compact in `Mod_C(Pr^L_κ)` it is the ∞-category of C-linear colimit-preserving functors,
+by the argument of §2.3 with the generators `C ⊗ Fun(Δ[n], Ani)` (Gest Proposition 3.8, p. 26).
 
 *Needs:* §§2.2, 3.2; EnhancedDerivedSheaves §E5:presentability.2 (*presentableTensor*,
 *categoricalModuleBaseChange*), §E5:abstract.2.
@@ -791,9 +792,11 @@ Prove that the sequence `CAlg(Ani) → CAlg(1Pr) → CAlg(2Pr) → ⋯` of §5.2
 in large ∞-categories along the right adjoints `End(1)` (§1.4), whose objects are the sequences
 `(A_0, A_1, …)` with `A_n ∈ CAlg(nPr)` and equivalences `A_n ≃ End_{A_{n+1}}(1)` (Gest Definition 3.13 and
 Remark 3.14, p. 28; Definition 6.1, p. 47; Aok25 Remark 2.10). Each embedding preserves small colimits and
-sends pushouts of commutative algebras to relative tensor products (§4.2), and each `CAlg(nPr)` maps to the
-colimit fully faithfully, with left adjoint `A_n ↦ (…, A_n, Mod_{A_n}(nPr), …)`. The name and further theory of
-this colimit belong to StefanichRings (Scope and ownership).
+sends pushouts of commutative algebras to relative tensor products (§4.2), and each `CAlg(nPr)` maps to the colimit
+fully faithfully, by the functor `A_n ↦ (…, A_n, Mod_{A_n}(nPr), …)`, left adjoint to the projection `A ↦ A_n`.
+This colimit is the ∞-category `StRing` of Stefanich rings of RationalAnalyticPrismatization §0.1, which owns its
+name and further theory and states it for an uncountable κ; this section gives its existence and its description by
+sequences for every regular κ (§§1.4, 5.2).
 
 *Needs:* §§1.4, 4.2, 5.2.
 
@@ -828,7 +831,7 @@ Prove for uncountable κ that if `nPr` is a κ-compact object of `1Pr`, then `((
 `(n+1)Pr ≃ Ind_κ(Mod_{nPr}((1Pr)^κ))` (§3.2). For a successor cardinal κ, `0Pr` and `1Pr` are κ-compact in
 `1Pr` (§§2.2, 2.4), so this applies for `n = 0, 1`. In the notation of Gest Remark 3.16 (p. 28), with
 `1Rex^κ_κ = Rex_κ^κ` and `(n+1)Rex^κ_κ = Mod_{nRex^κ_κ}(Rex_κ^κ)`, this is `(nPr)^κ ≃ nRex^κ_κ` and
-`nPr ≃ Ind_κ(nRex^κ_κ)` for these n; the remark's printed `(nPr^L_κ)^κ = Ind_κ(nRex^κ_κ)` is read this way.
+`nPr ≃ Ind_κ(nRex^κ_κ)` for n = 1, 2; the remark's printed `(nPr^L_κ)^κ = Ind_κ(nRex^κ_κ)` is read this way.
 Whether `nPr` is κ-compact in `1Pr` for n ≥ 2 is not asserted (Scope and ownership).
 
 *Needs:* §§1.2, 2.2, 2.4, 3.2, 5.1.
@@ -944,8 +947,8 @@ internal Hom of `Pr^L_{κ,st}`, the evaluation is its counit, and the coevaluati
 *PrL*, and the mapping anima of `Pr^L_κ` are unions of components of those of *PrL* (§0.2).
 
 *Needs:* §§0.2, 2.3, 3.2, 5.1, 6.1; EnhancedDerivedSheaves §E5:presentability.2 (*spectra*,
-*presentableTensor*), §E5:presentability.4 (*IsDualizablePresentable*); the gap on modules over `Sp`
-(Exact supplier contracts, EnhancedDerivedSheaves).
+*presentableTensor*), §E5:presentability.4 (*IsDualizablePresentable*), §E5:presentability.8 (`Sp` as an idempotent
+commutative algebra of *PrL*).
 
 **Checks.**
 
@@ -965,8 +968,7 @@ internal Hom of `Pr^L_{κ,st}`, the evaluation is its counit, and the coevaluati
 
 ### Dependencies
 
-Layers 0–5; EnhancedDerivedSheaves §§E5:abstract.1, E5:presentability.2, E5:presentability.4; the gap on
-modules over `Sp`.
+Layers 0–5; EnhancedDerivedSheaves §§E5:abstract.1, E5:presentability.2, E5:presentability.4, E5:presentability.8.
 
 ## Layer 7: Homotopy bicategories and adjoint 1-morphisms
 
@@ -993,7 +995,7 @@ composition, the composition morphisms being κ-good and `E × E′ → E ⊗ E�
 Prove that for every n ≥ 2 the 2-cells `f ⟶ g` of `h₂^κM` are exactly `π_0 Map_{Hom_M(X, Y)}(f, g)`, the mapping
 anima of an object E of `(n−1)Pr` being the cores of the κ-compact parts of its internal Homs; so `h₂^κM` is the
 homotopy bicategory of the ∞-categories `Hom_M(X, Y)^κ` of morphisms of M (Gest Definition 4.2 and footnote 10,
-p. 30; Remark 4.3, p. 31; Proposition 4.1, p. 30). Prove that the two bicategories depend on the chosen
+p. 30; Remark 4.3, p. 31; Proposition 4.1, pp. 29–30). Prove that the two bicategories depend on the chosen
 representatives of the internal Homs only up to biequivalence (Tau Ceti `TauCeti.Biequivalence`).
 
 A 1-cell F of M has a right (left) adjoint in M when it has one in `h₂M`, an adjunction being Mathlib's
@@ -1210,21 +1212,29 @@ algebras of `Pr^L_κ` with colimit C in `REX_K`, the colimit of the `LMod_{C(κ)
 
 For A an object of `Rex_κ` and a replete full subcategory S of A, let `T_κ(S)` be the full subcategory of pushouts
 of spans of κ-small coproducts of objects of S, and define `T^α_κ(S)` by transfinite recursion, taking unions at
-limit ordinals (Aok25 Definition 4.1). Prove that κ-good functors carry `T^α_κ(S)` into `T^α_κ` of the image
-(Aok25 Lemma 4.2) and that `T^κ_κ(S) = T^α_κ(S)` for α ≥ κ is the closure of S under κ-small colimits (Aok25 Lemma
-4.3). Call a morphism of *PrL* dominant when its image generates the target under colimits (Aok25 Definition 4.4).
-Prove: every morphism of *PrL* factors uniquely as a dominant morphism followed by a fully faithful one (Aok25 Lemma
-4.6); a κ-good `F : C → D` is dominant if and only if every κ-compact object of D is a retract of an object of
-`T^κ_κ(F(C^κ))` (Aok25 Lemma 4.7); a morphism of stable presentable ∞-categories is dominant if and only if its
-cofibre in *PrL* is zero (Aok25 Lemma 4.8). For uncountable κ and a κ-good F between stable κ-compactly generated
-∞-categories with zero cofibre, its complexity `c_κ(F)` is the least α with `T^α_κ(F(C^κ)) = D^κ` (Aok25 Definition
-4.9); prove `c_λ(F) ≤ c_κ(F) + ω + 2` for `ℵ₀ < κ ≤ λ` (Aok25 Proposition 4.10, with §0.1 for Aok25 Lemma 4.11).
-For a regular κ, let `F : Fun(κ^δ, Sp) → Fun(κ^op, Sp)` send the generator at α to `X(α) = cofib(colim_{β<α} Y(β) → Y(α))`,
-with κ^δ the discrete set κ and Y the Yoneda embedding of the ordinal κ; prove `c_λ(F) ≥ κ` for uncountable λ ≥ κ,
-since every object of `T^α_λ` is 2α-nilpotent while the constant diagram `Y(0)` is not α-nilpotent for any α < κ
-(Aok25 Example 4.13). Prove that for an infinite cardinal κ, an ordinal γ and α < κ, the functor
-`Fun(κ^op, Sp) ⊕ Fun(γ^op, Sp) → Fun((κ + γ)^op, Sp)` given by left Kan extension along `κ ⊆ κ + γ` and right Kan
-extension along the final segment restricts to an equivalence on α-nilpotent objects (Aok25 Lemma 4.17).
+limit ordinals (Aok25 Definition 4.1). Prove that functors preserving κ-small colimits, the morphisms of `Rex_κ`,
+carry `T^α_κ(S)` into `T^α_κ` of the essential image of S (Aok25 Lemma 4.2) and that `T^κ_κ(S) = T^α_κ(S)` for α
+≥ κ is the closure of S under κ-small colimits (Aok25 Lemma 4.3). Call a morphism of *PrL* dominant when its image
+generates the target under colimits (Aok25 Definition 4.4). Prove: every morphism of *PrL* factors uniquely as a
+dominant morphism followed by a fully faithful one (Aok25 Lemma 4.6); a κ-good `F : C → D` is dominant if and only
+if every κ-compact object of D is a retract of an object of `T^κ_κ(F(C^κ))` (Aok25 Lemma 4.7); a morphism of stable
+presentable ∞-categories is dominant if and only if its cofibre in *PrL* is zero (Aok25 Lemma 4.8). For uncountable
+κ and a κ-good F between stable κ-compactly generated ∞-categories with zero cofibre, its complexity `c_κ(F)` is
+the least α with `T^α_κ(F(C^κ)) = D^κ` (Aok25 Definition 4.9); prove `c_λ(F) ≤ c_κ(F) + ω + 2` for `ℵ₀ < κ ≤ λ`
+(Aok25 Proposition 4.10, with §0.1 for Aok25 Lemma 4.11). For ordinals μ and α, call a functor `E : μ^op → Sp`
+α-nilpotent when `E(β + α) → E(β)` is zero for every ordinal β with `β + α < μ` (Aok25 Example 4.13); 0-nilpotent
+means zero, and a γ-nilpotent E is γ′-nilpotent for every γ′ ≥ γ. For a regular κ, let `F : C → D`, with
+`C = Fun(κ^δ, Sp)` and `D = Fun(κ^op, Sp)`, send the generator at α to `X(α) = cofib(colim_{β<α} Y(β) → Y(α))`,
+with κ^δ the discrete set κ and Y the Yoneda embedding of the ordinal κ: `Y(α)` is 𝕊 at the β ≤ α, with identity
+transition maps, and 0 elsewhere, and `X(α)` is 𝕊 at α and 0 elsewhere. F has zero cofibre, each `Y(α)` being built
+from the `X(β)`, β ≤ α, by extensions and colimits. Prove `c_λ(F) ≥ κ` for uncountable λ ≥ κ: every object of
+`T^α_λ(F(C^λ))` is `2^α`-nilpotent (ordinal exponentiation; a cofibre of a map of α-nilpotent objects is
+`α·2`-nilpotent), while `Y(β)` is γ-nilpotent exactly for γ > β, so for α < κ the compact object `Y(2^α)`, where
+`2^α < κ`, is not in `T^α_λ(F(C^λ))` (Aok25 Example 4.13, whose witness, the constant diagram `Y(0)`, is the
+1-nilpotent `X(0)` and is replaced here by `Y(2^α)`). Prove that for an infinite cardinal κ, an ordinal γ and α
+< κ, the functor `Fun(κ^op, Sp) ⊕ Fun(γ^op, Sp) → Fun((κ + γ)^op, Sp)` given by left Kan extension along
+`κ ⊆ κ + γ` and right Kan extension along the final segment restricts to an equivalence on α-nilpotent objects
+(Aok25 Lemma 4.17).
 
 *Needs:* §§0.1, 1.2, 1.5, 6.4; EnhancedDerivedSheaves §E3.1 (Kan extensions), §E0.4 (stability).
 
@@ -1233,6 +1243,10 @@ extension along the final segment restricts to an equivalence on α-nilpotent ob
 - `T^0_κ(S) = S`, and for S all of A, which has κ-small colimits, `T^1_κ(S) = S`.
 - The identity of a stable C is dominant with complexity 0; the inclusion of the zero ∞-category into a nonzero
   stable C is not dominant, its cofibre being C.
+- At α = 0 the bound reads 1-nilpotent (`2^0 = 1`): `T^0_λ(F(C^λ)) = F(C^λ)` is made of diagrams with zero
+  transition maps, among them `X(0) = Y(0) ≠ 0`, so a bound `2·α`, 0-nilpotent and hence zero, would be false.
+  `Y(1)`, which is 𝕊 at 0 and 1 with identity transition, is not 1-nilpotent and so not in `T^0_λ(F(C^λ))`, while
+  `Y(0)` is 1-nilpotent and lies there: the witness is `Y(2^α)`, not `Y(0)`.
 
 ### 9.4 Presentable 2-categories without a pullback
 
@@ -1272,15 +1286,17 @@ Layers 0–6; EnhancedDerivedSheaves §§E0.4, E3.1; Mathlib `Cardinal.univ`.
 
 ## Downstream consumers
 
-- **RationalAnalyticPrismatization**, Layer 0: §0.1 (the ∞-category `Pr^L_κ`, Gabriel–Ulmer duality, the
-  symmetric monoidal structure, `A ↦ Mod_A(C)` and the tower) cites Layers 0–5; the proof route of §0.2 cites §§6.2
-  and 6.3 for the full faithfulness of Gest Lemma 6.3 and the dualizability of module categories; the adjoints of
-  §0.3 cite §7.4; the ambidexterity criterion of §0.4 cites §8.2.
-- **AnalyticStacks**, §§7.2–7.3: `Pr_{D,S} = Mod_{D(S)}(Pr^L_κ)` and `CAlg(Pr_{D,S})` cite §§3.4 and 3.3; `1Aff_V`
-  through `A ↦ Mod_A(V)` cites §4.1; the `Pr^L`-enrichment by internal Homs and "adjoint in `Pr_X`" cite §§3.5 and
-  7.4.
-- Stefanich rings, Gestalten and their n-affine, n-prim and n-proper maps build on the colimit of §5.3, on §§6.2–6.3
-  for the full faithfulness of `CAlg(A_n) → CAlg(A_{n+1})`, and on Layers 7–8 for adjoints and ambidexterity.
+- **RationalAnalyticPrismatization**, Layer 0, states for its uncountable κ the results it uses, and the sections
+  here that prove them for every regular κ are the ones it would cite: its §0.1 (the ∞-category `Pr^L_κ`,
+  Gabriel–Ulmer duality, the symmetric monoidal structure, `A ↦ Mod_A(C)`, the tower and the ∞-category `StRing`)
+  is Layers 0–5, `StRing` being the colimit of §5.3; the proof route of its §0.2 uses the full faithfulness of Gest
+  Lemma 6.3 and the dualizability of module categories, which are §§6.2 and 6.3; the adjoints of its §0.3 are those
+  of §7.4; the ambidexterity criterion of its §0.4 is §8.2. Its Stefanich rings, Gestalten and their n-affine,
+  n-prim and n-proper maps rest on the colimit of §5.3, on §§6.2–6.3 for the full faithfulness of
+  `CAlg(A_n) → CAlg(A_{n+1})`, and on Layers 7–8 for adjoints and ambidexterity.
+- **AnalyticStacks**, §§7.2–7.3, states for its fixed κ the cases it uses, and the sections here that prove them
+  are the ones it would cite: `Pr_{D,S} = Mod_{D(S)}(Pr^L_κ)` and `CAlg(Pr_{D,S})` are §§3.4 and 3.3; `1Aff_V`
+  through `A ↦ Mod_A(V)` is §4.1; the `Pr^L`-enrichment by internal Homs and "adjoint in `Pr_X`" are §§3.5 and 7.4.
 
 ## Scope and ownership
 
@@ -1325,8 +1341,8 @@ Coincidences and deferrals:
   defines dualizable objects, which that roadmap uses, and does not restate the detection in limits. Neither
   roadmap consumes the other.
 - AnalyticStacks §0.7 builds the bicategory of kernels as a Mathlib bicategory; §7.1 above follows the same
-  practice for a different object and does not use it. AnalyticStacks §§7.2–7.3 are consumers (Downstream
-  consumers).
+  practice for a different object and does not use it. AnalyticStacks §§7.2–7.3 state for their κ cases of
+  §§3.3–3.5, 4.1 and 7.4 (Downstream consumers).
 - Not part of this roadmap: the (∞, n)-category realizing an object of `nPr` (Ste20 Theorem 1.1.2 and Corollary
   1.1.4), and limits, colimits and adjunctions in `nPr` as (∞, n+1)-categorical statements, including the
   passage to adjoints and the ambidexterity of limits and colimits along adjointable diagrams (Ste20 Theorem 1.3.3
@@ -1373,14 +1389,20 @@ Coincidences and deferrals:
   *presentableTensor*, *presentableTensorUniversal*, *categoricalModuleBaseChange*), §E5:presentability.3
   (*rightAdjoint_preservesKappaFiltered_iff*), §E5:presentability.4 (*IsDualizablePresentable*),
   §E5:presentability.6 (*kappaFiltered_limit_interchange_spectra*).
-- Sections the package adds at the end of Layer E5:presentability:
-  - *The internal Hom of PrL.* For presentable C and D, `Fun^L(C, D)` is presentable and is the internal Hom of
-    *PrL*: `Fun^L(C ⊗ D, E) ≃ Fun^L(C, Fun^L(D, E))` naturally (HTT Proposition 5.5.3.8, printed p. 468; HA
-    Proposition 4.8.1.17, p. 714). Used in §2.3.
-  - *Spectra as an idempotent algebra of PrL.* For presentable C, `Sp ⊗ C ≃ Sp(C)` is stable, `Sp` is an idempotent
-    commutative algebra of *PrL*, and the forgetful functor `Mod_{Sp}(PrL) → PrL` is fully faithful with essential
-    image the stable presentable ∞-categories (HA Proposition 4.8.2.18, p. 722, and Example 4.8.1.23, p. 715). Used
-    in §6.4.
+- Sections that this roadmap adds at the end of the supplier's layers:
+  - §E0.9 (*κ-small simplicial sets are κ-compact in `Cat∞`*), at the end of Layer E0. For every regular κ, every
+    ∞-category categorically equivalent to a κ-small simplicial set (a finite one for `κ = ℵ₀`) is a κ-compact
+    object of `Cat∞`, and `Cat∞` is compactly generated by `Δ[1]` (HTT Proposition 5.4.1.2, printed p. 419, for
+    uncountable κ; for `κ = ℵ₀`, Aok25 Lemma 2.4 for the simplices, a finite simplicial set being built from
+    finitely many simplices by pushouts along boundary inclusions). It rests on §§E0.5 and E0.8 and on
+    GeneralizedCohomology §2.11 for the colimits of `Cat∞`. Used in §§1.1, 2.1, 2.2 and 2.4.
+  - §E5:presentability.7 (*The internal Hom of PrL*), at the end of Layer E5:presentability. For presentable C and
+    D, `Fun^L(C, D)` is presentable and is the internal Hom of *PrL*: `Fun^L(C ⊗ D, E) ≃ Fun^L(C, Fun^L(D, E))`
+    naturally (HTT Proposition 5.5.3.8, printed p. 468; HA Proposition 4.8.1.17, p. 714). Used in §2.3.
+  - §E5:presentability.8 (*Spectra as an idempotent algebra of PrL*), after it. For presentable C,
+    `Sp ⊗ C ≃ Sp(C)` is stable, `Sp` is an idempotent commutative algebra of *PrL*, and the forgetful functor
+    `Mod_{Sp}(PrL) → PrL` is fully faithful with essential image the stable presentable ∞-categories (HA
+    Proposition 4.8.2.18, p. 722, and Example 4.8.1.23, p. 715). Used in §6.4.
 
 ### From TauCetiRoadmap.GeneralizedCohomology
 
@@ -1388,10 +1410,6 @@ Coincidences and deferrals:
   `Ind_κ` with its universal property and the compact-representable comparison; monoidal Ind by Day convolution;
   relative adjunctions over a simplicial base, so that the right adjoint of a symmetric monoidal or linear functor
   is lax symmetric monoidal or lax linear; nested universes.
-- A section the package adds at the end of Layer 2: *κ-small simplicial sets are κ-compact in `Cat∞`.* For every
-  regular κ, every κ-small simplicial set (finite for `κ = ℵ₀`) is a κ-compact object of `Cat∞`, and `Cat∞` is
-  compactly generated by `Δ[1]` (HTT Proposition 5.4.1.2, printed p. 419, for uncountable κ; Aok25 Lemma 2.4 for
-  `κ = ℵ₀`). Used in §§1.1, 2.1 and 2.3.
 
 ## References
 
