@@ -1,0 +1,17 @@
+{
+ "review": {
+  "status": "needs_changes",
+  "reviewer": "independent-review-PRREVIEW-MacdonaldParkingFunctions~3",
+  "head": "3abbc3d9918d03fc6ebf57ca57cae0d1a513b992",
+  "pr": 5348,
+  "folder": "MacdonaldParkingFunctions",
+  "date": "2026-12-11",
+  "findings": 2,
+  "blocking": 2,
+  "corrections": 3,
+  "format_notes": 2,
+  "notes": "Full re-review. The four findings of the previous review are repaired. Seeded sample 1.1, 1.2, 2.1, 2.1a, 2.2, 2.3 read against Carlsson-Mellit (31 locators), HMZ, HHL, HHLRU; Haiman 2001/2002 and Gordon-Stafford locators located; Garsia-Haiman-Tesler and Macdonald Ch. VI not readable. Recomputed: parking sums and their X- and q,t-symmetry for n up to 6, D_alpha and C_alpha(1) for n=3 with nabla at two rational points, sum of C_alpha(1), B0/C_m commutation. Findings: J_mu duplicated against DAHAQuantumInvariants 1.2 on main; plethysm over Q(q,t) with q,t,z as line elements has no provider. Automatic checks all passed; dependency check 0 problems; Suggested.lean elaborates with four sorry warnings, one-tactic probe closes none. Twelve cross-roadmap citations resolved on main.",
+  "text": "71b9c648eb7f6b6b",
+  "supplier_gaps": "add"
+ }
+}
