@@ -1,0 +1,28 @@
+{
+ "review": {
+  "status": "accepted",
+  "reviewer": "independent-review-PRREVIEW-PadicLocalLanglandsForGL2Qp~13",
+  "head": "a20f6c9c75dccda8d009976088b4a295bfe731ce",
+  "pr": 5289,
+  "folder": "PadicLocalLanglandsForGL2Qp",
+  "date": "2026-12-11",
+  "findings": 0,
+  "blocking": 0,
+  "corrections": 5,
+  "format_notes": 0,
+  "notes": "review of the change against main: 67 changed lines since e63e000. Checked: the new section 4.12 in full (classification of tame types, the three finite models over any finite F, the geometric normalization against sections 1.7, 4.4 and 5.10, its three Checks by computation, LLHL19 Thm 2.3.1, Props 2.3.2 and 2.3.4, Cor 2.3.5 and BHHMS23 section 2.2 at their printed pages); sections 6.12-6.13 are unchanged since the previously reviewed head e8a2a56 (diff read), whose verification stands; the six added list lines against the consumers at this head; the description against the head. No seeded sample target falls in changed or affected text. Automatic checks all passed; dependency check 0 problems; Suggested.lean elaborates with two sorry warnings only. Five small corrections: the source line of 4.12 covers only unramified K and the N=0 type; the consumer sentence on 6.13 (carried); the attribution of 4.10 in 6.12 (carried); the description's file count, CohomologyComparisonsPartII row and Lean clause; untouched text in 0.2 (carried).",
+  "text": "aa7d4768eddcc8b1",
+  "supplier_gaps": "add",
+  "carried": {
+   "from": "a20f6c9c75dccda8d009976088b4a295bfe731ce",
+   "head": "c4077b551b4c7047b4c88191ea81b13b2a907d74",
+   "findings": 4,
+   "lines": 6,
+   "folders": [
+    "PadicLocalLanglandsForGL2Qp"
+   ],
+   "corrections": true,
+   "onto": "463f53a7f8839368bfc2b20fd7fa1efd8daceeab"
+  }
+ }
+}
