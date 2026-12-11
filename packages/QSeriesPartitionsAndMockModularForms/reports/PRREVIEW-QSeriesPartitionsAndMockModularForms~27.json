@@ -1,0 +1,25 @@
+{
+ "review": {
+  "status": "accepted",
+  "reviewer": "independent-review-PRREVIEW-QSeriesPartitionsAndMockModularForms~27",
+  "head": "e022175b04151ced4136541eed5bde446b903603",
+  "pr": 4856,
+  "folder": "QSeriesPartitionsAndMockModularForms",
+  "date": "2026-12-11",
+  "findings": 0,
+  "blocking": 0,
+  "corrections": 2,
+  "format_notes": 0,
+  "notes": "review of the change against main: 22 changed lines since d2ef351. Checked: the ten citations of MetaplecticAutomorphicForms §2.8a that replace gap:classical-metaplectic-model (section exists at this head and states what §§5.2, 6.1, 6.3, 8.1 use); numerics for the eta multiplier, the principal-root cocycle, the Gaussian law at the S lift and the unary theta laws; the sampled target 8.1 against BruinierFunke2003 §3; record unchanged (11 layers, no declaration changed); depcheck 0 problems; Suggested.lean elaborates with 19 sorry warnings only; automatic checks all passed. Deferred D01 resolved (line-number locators gone). Two small corrections: a stale description sentence on the pin lines; one inherited gap in untouched text.",
+  "text": "bc2aeda747582b4c",
+  "supplier_gaps": "add",
+  "carried": {
+   "from": "e022175b04151ced4136541eed5bde446b903603",
+   "head": "e022175b04151ced4136541eed5bde446b903603",
+   "findings": 1,
+   "lines": 0,
+   "folders": [],
+   "corrections": true
+  }
+ }
+}
