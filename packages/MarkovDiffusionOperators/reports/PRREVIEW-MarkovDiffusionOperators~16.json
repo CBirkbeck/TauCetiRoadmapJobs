@@ -1,0 +1,17 @@
+{
+ "review": {
+  "status": "accepted",
+  "reviewer": "independent-review-PRREVIEW-MarkovDiffusionOperators~16",
+  "head": "757fc4978932a9669a2bbe0eab051809e0c04d2a",
+  "pr": 5444,
+  "folder": "MarkovDiffusionOperators",
+  "date": "2026-12-11",
+  "findings": 0,
+  "blocking": 0,
+  "corrections": 2,
+  "format_notes": 0,
+  "notes": "review of the change against main: 23 changed lines since 1b22e9f. Checked: the pinned TauCeti.Probability.gaussianIsoperimetricProfile has the formula of the removed restatement (Bobkov, gibbs_bobkov, gibbs_isoperimetric unchanged in meaning); the Layer 10 property list against the pinned theorems; prekopa_secondOrder against the README item that now names it (Gaussian instance, d = 0, m = 0); GaussianIsoperimetryAndClusters §1.1 and Layer 8 on main; elaboration (eleven sorry warnings only); automatic checks all passed; depcheck 0 problems; trial merge with #5420 conflicts in the import header (C01). The seeded sample lies in untouched text and cites only BGL, uncertified and unread.",
+  "text": "0aa990b0714dedd2",
+  "supplier_gaps": "add"
+ }
+}
