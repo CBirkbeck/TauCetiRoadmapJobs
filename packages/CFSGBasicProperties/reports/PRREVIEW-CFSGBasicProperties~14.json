@@ -1,0 +1,25 @@
+{
+ "review": {
+  "status": "accepted",
+  "reviewer": "independent-review-PRREVIEW-CFSGBasicProperties~14",
+  "head": "e022175b04151ced4136541eed5bde446b903603",
+  "pr": 4856,
+  "folder": "CFSGBasicProperties",
+  "date": "2026-12-11",
+  "findings": 0,
+  "blocking": 0,
+  "corrections": 1,
+  "format_notes": 1,
+  "notes": "incremental re-review of 72 changed lines since 1aad0c0: the two changed README lines (§4.2 now names TauCeti.CosetTable.index_eq_iff_injective) checked against the pinned Tau Ceti declaration and its hypotheses, with index_le and finiteIndex; the previous small correction is repaired, the previous format note (Bourbaki reference entry) is repeated; the other 68 lines are generated progress and status files identical to main. The seeded sample lies in untouched text and was not reread. Title and full live description read against the head: one omission (the §4.2 name change), a small correction. Automatic checks all pass; dependency check 0 problems; Suggested.lean elaborates with 10 sorry warnings only.",
+  "text": "1b54dc6081dac1bc",
+  "supplier_gaps": "add",
+  "carried": {
+   "from": "e022175b04151ced4136541eed5bde446b903603",
+   "head": "e022175b04151ced4136541eed5bde446b903603",
+   "findings": 1,
+   "lines": 0,
+   "folders": [],
+   "corrections": true
+  }
+ }
+}
