@@ -1,0 +1,28 @@
+{
+ "review": {
+  "status": "accepted",
+  "reviewer": "independent-review-PRREVIEW-TriangulineVarietyAndItsLocalModel~7",
+  "head": "2c3a763040cf74b7e2c14044fa9c26b2703a7170",
+  "pr": 5304,
+  "folder": "TriangulineVarietyAndItsLocalModel",
+  "date": "2026-12-11",
+  "findings": 0,
+  "blocking": 0,
+  "corrections": 4,
+  "format_notes": 0,
+  "notes": "review of the change against main: 2 changed lines since 88b1f7a. The appended sentence of the RigidAnalyticGeometry contract (README line 2221) was checked against RigidAnalyticGeometry §8.5 as this pull request adds it (accurate: open normal locus and normal/Cohen–Macaulay comparison stated, Cohen–Macaulay-locus openness still requested), with computed instances (axes, plane with a line, a double line, K, the zero ring). The affected §§7.5 and 8.4 (8.4 is in the seeded sample) were read against BHS19 Cor. 3.7.10 and Prop. 4.1.4 and BHSsmooth17 Lemma 2.10; the other seeded targets lie in untouched, unaffected text. Two pinned Tau Ceti declarations opened. Automatic checks rerun: all pass except the check that nothing changes outside the folder, run by hand without the list of the pull request's own folders (set aside); the dependency check reports 0 problems, no UPWARD or CYCLE; Suggested.lean elaborates with no output and declares nothing. No finding; 4 small corrections (missing citations of §8.5 in §§7.5/8.4, twelve inherited supplier contracts, a line-number locator in the changed line, line-number locators in untouched text).",
+  "text": "d463ab53a7c15c7a",
+  "supplier_gaps": "add",
+  "carried": {
+   "from": "2c3a763040cf74b7e2c14044fa9c26b2703a7170",
+   "head": "7e2746178918ac9dd58e3c069e879cb8bf943bef",
+   "findings": 3,
+   "lines": 16,
+   "folders": [
+    "TriangulineVarietyAndItsLocalModel"
+   ],
+   "corrections": true,
+   "onto": "2d62413c73531978ab2bd8bf9057093be79b65f2"
+  }
+ }
+}
