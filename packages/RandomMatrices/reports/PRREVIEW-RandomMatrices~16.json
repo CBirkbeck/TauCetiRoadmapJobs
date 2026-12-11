@@ -1,0 +1,17 @@
+{
+ "review": {
+  "status": "accepted",
+  "reviewer": "independent-review-PRREVIEW-RandomMatrices~16",
+  "head": "ee1666bb0eb1995f0f6cadbf6ea31da063c419dc",
+  "pr": 5426,
+  "folder": "RandomMatrices",
+  "date": "2026-12-11",
+  "findings": 0,
+  "blocking": 0,
+  "corrections": 0,
+  "format_notes": 1,
+  "notes": "review of the change against main: 28 changed lines since d2ef351. Recomputed the three corrected statements (4.3 cotangent spectrum at n = 2, 3 and the count bound; 8.1 determination of the joint count law under an exponential moment; 8.3 union Fredholm determinant at m = 1, z = 1, z = 0 and rank one) and the new two-window Check; read Soshnikov 2000 Theorem 2 (1.28) and Bai 1999 proof of Theorem 2.1 at their locators (the two changed sections of the seeded sample); checked the affected passages of 8.3 and the roadmaps citing 4.3 and 8.3; automatic checks all pass, dependency check 0 problems, Suggested.lean (unchanged) elaborates with sorry warnings only. One format note (an unwrapped line).",
+  "text": "4fc30f3094bb2855",
+  "supplier_gaps": "add"
+ }
+}
