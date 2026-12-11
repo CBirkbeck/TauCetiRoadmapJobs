@@ -1,0 +1,28 @@
+{
+ "review": {
+  "status": "accepted",
+  "reviewer": "independent-review-PRREVIEW-ProfiniteCohomologyPartII~5",
+  "head": "9998ec0af660a0e2bf1877030e74f5ffef129519",
+  "pr": 5319,
+  "folder": "ProfiniteCohomologyPartII",
+  "date": "2026-12-11",
+  "findings": 0,
+  "blocking": 0,
+  "corrections": 2,
+  "format_notes": 0,
+  "notes": "review of the change against main: 18 changed lines since 32c9f79. Checked: the four changed passages (0.4 and its needs line, Layer 0 Dependencies, scope, the DGAInfinity 8.5 contract) against DGAInfinity 8.5 at this head; the gauge route by hand and the invariance by enumerating 32,768 changes of representative (0 differences); the sign and n >= 2 mismatch (C01, small correction); the inherited characteristic-p gap in untouched text (C02); the HW section 7 p. 26 locator of the sampled target 0.4 (the other 14 sampled targets are in untouched, unaffected text); Tau Ceti Massey and gauge files at the pin (no duplicate); the record (12 layers kept); the pull request text; automatic checks all pass; depcheck 0 problems; Suggested.lean elaborates with 8 sorry warnings and no error. Previous review had no finding.",
+  "text": "acf17b789152fe9c",
+  "supplier_gaps": "add",
+  "carried": {
+   "from": "9998ec0af660a0e2bf1877030e74f5ffef129519",
+   "head": "fdb548682ef5433bf96731382b839b98d649199b",
+   "findings": 1,
+   "lines": 7,
+   "folders": [
+    "ProfiniteCohomologyPartII"
+   ],
+   "corrections": true,
+   "onto": "0004056576c5bc79d4b147cc243556d027711277"
+  }
+ }
+}
