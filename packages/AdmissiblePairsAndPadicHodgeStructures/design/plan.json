@@ -5275,12 +5275,6 @@
   ],
   "gaps": [
   {
-    "slug": "tannakian-canonical-reduction",
-    "needs": "Supply canonical reduction of a tensor-generated neutral object to its reconstructed closed subgroup, compatible with all tensor constructions, quotient tensor functors and scalar extension.",
-    "supplier": "MotivesAndAlgebraicCycles",
-    "section": "§§6.1–6.3 and 6.8"
-  },
-  {
     "slug": "strict-field-serre-openness",
     "needs": "Prove Serre openness for every Hodge–Tate representation over a strict p-adic field in its connected algebraic envelope, with the hypotheses of HKI Corollary 5.5.3.",
     "supplier": "PadicHodgeTheory",
@@ -5288,7 +5282,7 @@
   },
   {
     "slug": "adjoint-kernel-and-orbit-differential",
-    "needs": "Prove ker(Ad) = Z(G) for connected characteristic-zero linear groups and the image and kernel formulas for differentials of their flag-orbit maps.",
+    "needs": "Prove that the kernel of the adjoint representation of a connected linear algebraic group over a field of characteristic zero is its centre.",
     "supplier": "ReductiveGroups",
     "section": "Layer 2"
   },
