@@ -2,7 +2,7 @@
 
 Reviewers, red-team passes and errata jobs record every mistake they find in a source while checking a roadmap's locators: misprints (slips whose intended meaning is clear), errors (a false statement or proof step) and gaps (a step the source does not justify), each with the roadmap, the board pull request or errata job and the head that reported it. Collected by the board sync from the `## Source issues` sections of review, red-team and errata comments; the data is in `errata/source-issues.json`.
 
-15203 mistakes recorded on the board: 8503 misprints, 4030 errors, 2159 gaps, 511 unparsed bullets.
+15204 mistakes recorded on the board: 8504 misprints, 4030 errors, 2159 gaps, 511 unparsed bullets.
 Errata jobs have read the cited sources of 60 roadmaps; in those of 2 they found no mistake.
 The explorer's register (to 2026-10-21) holds 15335 more, kept in `errata/explorer/`: 1525 awaiting review, 13582 confirmed, 228 rejected.
 
@@ -1598,6 +1598,7 @@ The explorer's register (to 2026-10-21) holds 15335 more, kept in `errata/explor
 
 - **Misprint** at Example 4.13, printed p. 12: the source says the constant diagram `Y(0)` is not α-nilpotent; it should be a representable `Y(β)` with β large, since `Y(0)` is supported at 0 and is 1-nilpotent; affects the proof. Found by PresentableNCategories (#31142 at 01f0e25, 2026-12-11, claude fable).
 - **Misprint** at Example 4.13, printed p. 12: the source says the constant diagram at 0 is not nilpotent for any bound below κ; it should be a representable at an ordinal at least the bound, the one at 0 being supported at 0; affects the proof. Found by PresentableNCategories (#31142 at 50127b1, 2026-12-11, claude fable).
+- **Misprint** at Example 4.13, printed pp. 11–12: the source says the representable at 0 is a constant diagram and is nilpotent for no bound below κ; it should be a representable at an ordinal at least the bound, the one at 0 being supported at 0; affects the proof. Found by PresentableNCategories (#31357 at 013d36f, 2026-12-11, claude fable).
 - **Error** at Remark 2.10 and Lemma 2.11, printed p. 5: the source says `Mod_(−)(C)` is a morphism in `CAlg(Pr_κ)`; it should be a morphism of `Pr_κ` preserving coproducts, `CAlg(C)` with its coproduct not being an algebra of `Pr_κ`; affects nothing. Found by PresentableNCategories (#31142 at 01f0e25, 2026-12-11, claude fable).
 - **Error** at Remark 2.10 and Lemma 2.11, printed p. 5: the source says the module-category functor is a morphism of commutative algebras of the κ-compactly generated categories; it should be a coproduct-preserving morphism there, since algebras with their coproduct are no such algebra; affects nothing. Found by PresentableNCategories (#31142 at 50127b1, 2026-12-11, claude fable).
 - **Misprint** at the proof of Proposition 4.16, printed p. 12: the source says as ordinal addition `λ + λ = λ`; it should be that the ordinal `λ + λ` has cardinality λ; affects nothing. Found by PresentableNCategories (#31142 at 1e468f0, 2026-12-11, claude fable).
