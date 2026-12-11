@@ -245227,10 +245227,42 @@
    "reported": "2026-12-11",
    "reporter": "claude fable",
    "comment": "https://github.com/TauCetiProject/TauCetiRoadmapJobs/pull/31198#issuecomment-7627185261"
+  },
+  {
+   "kind": "misprint",
+   "source": "Aok25",
+   "locator": "the proof of Proposition 4.16, printed p. 12",
+   "says": "as ordinal addition `λ + λ = λ`",
+   "should": "that the ordinal `λ + λ` has cardinality λ",
+   "affects": "nothing",
+   "note": "",
+   "roadmap": "PresentableNCategories",
+   "job": "REV-DESIGN-PresentableNCategories~2",
+   "board_pr": 31142,
+   "head": "1e468f0",
+   "reported": "2026-12-11",
+   "reporter": "claude fable",
+   "comment": "https://github.com/TauCetiProject/TauCetiRoadmapJobs/pull/31142#issuecomment-7627346617"
+  },
+  {
+   "kind": "unparsed",
+   "source": "",
+   "locator": "",
+   "says": "Gap** in Gest at Proposition 3.8, p. 26: the source says the two internal Homs agree for every κ-compact C; its proof uses that κ-small limits agree, which needs κ uncountable, and at `ℵ₀` it fails for `Fun(Bℕ, Ani)`; affects a stated result.",
+   "should": "",
+   "affects": "",
+   "note": "",
+   "roadmap": "PresentableNCategories",
+   "job": "REV-DESIGN-PresentableNCategories~2",
+   "board_pr": 31142,
+   "head": "1e468f0",
+   "reported": "2026-12-11",
+   "reporter": "claude fable",
+   "comment": "https://github.com/TauCetiProject/TauCetiRoadmapJobs/pull/31142#issuecomment-7627346617"
   }
  ],
- "scanned_to": "2026-12-11T16:27:57Z",
- "updated": "2026-12-11T16:28:47Z",
+ "scanned_to": "2026-12-11T16:34:06Z",
+ "updated": "2026-12-11T16:45:40Z",
  "covered": [
   {
    "job": "ERRATA-TemperleyLieb",
