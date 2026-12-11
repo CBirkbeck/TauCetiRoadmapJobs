@@ -1,0 +1,17 @@
+{
+ "review": {
+  "status": "accepted",
+  "reviewer": "independent-review-PRREVIEW-EulerSystemsAndKolyvaginSystems~28",
+  "head": "ca148cb5287bb49eb417cbe98b883949d24cf2c3",
+  "pr": 5442,
+  "folder": "EulerSystemsAndKolyvaginSystems",
+  "date": "2026-12-11",
+  "findings": 0,
+  "blocking": 0,
+  "corrections": 0,
+  "format_notes": 0,
+  "notes": "review of the change against main: 4 changed lines since eb02585. Checked: the moved sentence of §8.41 is word-identical to main and now stands outside the Needs paragraph; BeilinsonFlach §§6.1-6.2 on main need §§8.40-8.41, not the reverse; §8.41's six supplier citations resolve on main; KLZ17 §§12.3.1-12.3.5 read in the arXiv v6 text; adversarial rows on the Euler characteristic, the corrected divisibility and the exceptional set; record unchanged (9 layers, 224 headings, 0 Lean changes); no seeded target in the changed passage; 8 other open pull requests leave the line as on main; depcheck 0 problems; automatic checks all pass; Suggested.lean elaborates with two sorry warnings; description's account of this folder confirmed.",
+  "text": "654ea27d9be7859e",
+  "supplier_gaps": "add"
+ }
+}
