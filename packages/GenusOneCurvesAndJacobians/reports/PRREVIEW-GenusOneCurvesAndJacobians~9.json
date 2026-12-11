@@ -1,0 +1,17 @@
+{
+ "review": {
+  "status": "needs_changes",
+  "reviewer": "independent-review-PRREVIEW-GenusOneCurvesAndJacobians~9",
+  "head": "ca148cb5287bb49eb417cbe98b883949d24cf2c3",
+  "pr": 5442,
+  "folder": "GenusOneCurvesAndJacobians",
+  "date": "2026-12-11",
+  "findings": 2,
+  "blocking": 2,
+  "corrections": 3,
+  "format_notes": 1,
+  "notes": "review of the change against main: 75 changed lines since eb02585. Checked the new section 1.6, the shortened sections 1.4-1.5 and the re-pointed citations of 2.4, 2.6 and 7.2; 14 locators read in Fi, CFS and Fi5m; all Checks of 1.6 recomputed; merge-base README compared line by line (nothing removed); four supplier citations resolved on main; dependency check 0 problems; automatic checks all passed, none set aside; Suggested.lean unchanged, elaborates with 15 sorry warnings only. Findings: the uniqueness of the normal form in 1.4 needs 1.5 or 1.3 though its Needs line now lists 1.1-1.2 only (a remaining cycle); the moved statements of 1.6 carry no locator while theirs stayed in 1.4-1.5.",
+  "text": "654ea27d9be7859e",
+  "supplier_gaps": "add"
+ }
+}
