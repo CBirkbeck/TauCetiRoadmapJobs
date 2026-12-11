@@ -1,0 +1,17 @@
+{
+ "review": {
+  "status": "needs_changes",
+  "reviewer": "independent-review-PRREVIEW-AnalyticNumberTheoryPartI~40",
+  "head": "a918dfc89b706c7b7c0b08eee021ff51848213b8",
+  "pr": 3027,
+  "folder": "AnalyticNumberTheoryPartI",
+  "date": "2026-12-11",
+  "findings": 1,
+  "blocking": 1,
+  "corrections": 1,
+  "format_notes": 2,
+  "notes": "incremental re-review of 111 changed lines since 7633b39, all from the merge of main. Checked: the new §1.10 (statement, route, Checks, Lean binders) and its uses of §§0.6, 1.4, 1.4c, 1.4d and 1.7; the Hadamard step of §0.34c against Matrix.det_gram_le_prod_norm_sq at the pin and SuccessiveMinima §0.1; the corrected Bombieri locator of §0.6 against the text; the downstream-consumer line for GaloisSectionsPadicPeriodMaps. Finding R01 (P2): Linnik's theorem is stated twice, as the pull request's §1.7b (exists_prime_modEq_le) and main's §1.10 (linnik_least_prime), equivalent statements. C01: the description, read in full, does not name §§1.6a and 2.42a. No sample target falls in a changed passage. Automatic checks all passed; dependency check 0 problems; Suggested.lean elaborates with 65 sorry warnings only. Two format notes carried over from the previous review.",
+  "text": "f78bd14093adb7fd",
+  "supplier_gaps": "add"
+ }
+}
