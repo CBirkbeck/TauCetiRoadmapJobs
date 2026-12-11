@@ -1,0 +1,2611 @@
+{
+ "roadmap": "AdjointFunctorsAndLocalizations",
+ "title": "Adjoint functors and localizations of ∞-categories",
+ "parent": null,
+ "summary": "Part 4 of the InfinityCategoryTheory family (Kerodon chapter 6): adjunctions of ∞-categories defined by units and counits compatible up to homotopy and compared with adjunctions in SSet.QCat.bicategory; the complement of the library's bicategorical adjunction theory; adjunctions through morphism spaces, reflective subcategories, correspondences over Δ[1], the local existence criterion and the contractible space of adjoints; ∞-categories with short morphisms; localization of simplicial sets beyond Tau Ceti's SSet.IsLocalization, reflective localizations and local objects; reflective subcategories of fibrations; fiberwise and universal localization; every simplicial set is a universal localization of the nerve of a poset.",
+ "baseline": {
+  "mathlib": "9a422c5b432b4aff2bbb4f8c6a3dd49f0c778e52",
+  "tauceti": "f98bd9c3c208db35fc8f57a4d28b8c152fb83008"
+ },
+ "layers": [
+  {
+   "key": "1",
+   "title": "Adjunctions in bicategories",
+   "targets": [
+    {
+     "id": "1.1.1",
+     "kind": "definition",
+     "name": "CategoryTheory.Bicategory.IsUnitOfAdjunction",
+     "statement": "Define units and counits of adjunctions (Kerodon, Def. 6.1.2.10, tag 02CZ; Def. 6.1.2.14, tag 02D3). A 2-morphism `η : 𝟙 C ⟶ f ≫ g` is the unit of an adjunction between `f` and `g` if there is an adjunction `adj : Bicategory.Adjunction f g` with unit `η`; a 2-morphism `ε : g ≫ f ⟶ 𝟙 D` is the counit of an adjunction if there is one with counit `ε`.",
+     "hypotheses": [],
+     "locator": {
+      "source": "Kerodon",
+      "where": "Kerodon, Def. 6.1.2.10, tag 02CZ; Def. 6.1.2.14, tag 02D3"
+     },
+     "prerequisites": [
+      "mathlib:CategoryTheory.Bicategory.Adjunction",
+      "mathlib:Bicategory.IsLeftAdjoint",
+      "mathlib:CategoryTheory.Adjunction.ofCat",
+      "mathlib:CategoryTheory.Adjunction.toCat",
+      "mathlib:CategoryTheory.Bicategory.Opposite.bicategory",
+      "tauceti:TauCeti.Bicategory.Co"
+     ],
+     "api": [
+      {
+       "name": "1.1.1 API 1",
+       "role": "API",
+       "statement": "`f` is a left adjoint (`IsLeftAdjoint f`) if and only if some `η` is the unit of an adjunction between `f` and some `g`"
+      },
+      {
+       "name": "1.1.1 API 2",
+       "role": "API",
+       "statement": "invariance under isomorphism: if `η` is a unit and `β : g ≅ g′` is an isomorphism of 1-morphisms, then `η ≫ f ◁ β.hom` is a unit for `f` and `g′` (Kerodon, Rem. 6.1.1.5, tag 02CL)"
+      },
+      {
+       "name": "1.1.1 API 3",
+       "role": "API",
+       "statement": "passage to the 1-cell opposite `ℬᵒᵖ` (`CategoryTheory.Bicategory.Opposite.bicategory`) exchanges the roles of `f` and `g` and sends units to units (Kerodon, Rem. 6.1.1.4, tag 02CK); passage to the 2-cell dual (Tau Ceti `TauCeti.Bicategory.Co`) exchanges units and counits"
+      },
+      {
+       "name": "1.1.1 API 4",
+       "role": "API",
+       "statement": "for categories, `η` is the unit of an adjunction in the bicategory `Cat` if and only if it is the unit of a Mathlib `CategoryTheory.Adjunction` (`CategoryTheory.Adjunction.ofCat`, `CategoryTheory.Adjunction.toCat`; Kerodon, Ex. 6.1.1.2, tag 02CH)"
+      }
+     ],
+     "tests": []
+    },
+    {
+     "id": "1.1.2",
+     "kind": "theorem",
+     "name": "CategoryTheory.Bicategory.isUnitOfAdjunction_iff_bijective_rightAdjunct",
+     "statement": "Prove the recognition of units by right adjuncts (Kerodon, Prop. 6.1.2.9, tag 02CY; Constr. 6.1.2.1, tag 02CQ). For `η : 𝟙 C ⟶ f ≫ g` the following are equivalent: (1) for every object `T` and 1-morphisms `c : T ⟶ C`, `d : T ⟶ D`, the right-adjunct map `(c ≫ f ⟶ d) → (c ⟶ d ≫ g)`, which sends `β` to the composite of `c ◁ η` with `β ▷ g` and the coherence isomorphisms, is a bijection; (2) the pair `(f, η)` is an absolute left Kan lift of `𝟙 C` along `g`; (3) `η` is the unit of an adjunction. Moreover the counit `ε` of an adjunction with unit `η` is unique.",
+     "hypotheses": [
+      "For `η : 𝟙 C ⟶ f ≫ g` the following are equivalent: (1) for every object `T` and 1-morphisms `c : T ⟶ C`, `d : T ⟶ D`, the right-adjunct map `(c ≫ f ⟶ d) → (c ⟶ d ≫ g)`, which sends `β` to the composite of `c ◁ η` with `β ▷ g` and the coherence isomorphisms, is a bijection;"
+     ],
+     "locator": {
+      "source": "Kerodon",
+      "where": "Kerodon, Prop. 6.1.2.9, tag 02CY; Constr. 6.1.2.1, tag 02CQ"
+     },
+     "prerequisites": [
+      "target:1.1.1",
+      "mathlib:Bicategory.Adjunction.homEquiv₂",
+      "mathlib:CategoryTheory.Bicategory.LeftLift",
+      "mathlib:LeftLift.IsAbsKan.adjunction",
+      "mathlib:Adjunction.isAbsoluteLeftKanLift"
+     ],
+     "api": [],
+     "tests": []
+    },
+    {
+     "id": "1.1.3",
+     "kind": "theorem",
+     "name": "CategoryTheory.Bicategory.isCounitOfAdjunction_iff_bijective_leftAdjunct",
+     "statement": "Prove the recognition of counits (Kerodon, Prop. 6.1.2.13, tag 02D2; Variant 6.1.2.12, tag 02D1). For `ε : g ≫ f ⟶ 𝟙 D` the following are equivalent: (1) for all `T`, `c : T ⟶ C`, `d : T ⟶ D` the left-adjunct map `(c ⟶ d ≫ g) → (c ≫ f ⟶ d)` is a bijection; (2) for all `T`, `c : C ⟶ T`, `d : D ⟶ T` the map `(c ⟶ f ≫ d) → (g ≫ c ⟶ d)` sending `γ` to the composite of `g ◁ γ`, the associator and `ε ▷ d` is a bijection; (3) `ε` is the counit of an adjunction; and then the unit is unique.",
+     "hypotheses": [
+      "For `ε : g ≫ f ⟶ 𝟙 D` the following are equivalent: (1) for all `T`, `c : T ⟶ C`, `d : T ⟶ D` the left-adjunct map `(c ⟶ d ≫ g) → (c ≫ f ⟶ d)` is a bijection;"
+     ],
+     "locator": {
+      "source": "Kerodon",
+      "where": "Kerodon, Prop. 6.1.2.13, tag 02D2; Variant 6.1.2.12, tag 02D1"
+     },
+     "prerequisites": [
+      "target:1.1.1",
+      "target:1.1.2",
+      "mathlib:Bicategory.Adjunction.homEquiv₁",
+      "mathlib:LeftExtension.IsAbsKan.adjunction",
+      "tauceti:TauCeti.Bicategory.Co"
+     ],
+     "api": [],
+     "tests": []
+    },
+    {
+     "id": "1.2.1",
+     "kind": "theorem",
+     "name": "CategoryTheory.Bicategory.Adjunction.isUnitOfAdjunction_iff_isIso",
+     "statement": "Prove the characterization of the other units and counits (Kerodon, Cor. 6.1.3.3, tag 02D7; Cor. 6.1.3.7, tag 02DB; Prop. 6.1.3.1, tag 02D5; Variant 6.1.3.2, tag 02D6). Let `adj : f ⊣ g` with unit `η` and counit `ε`. (1) For every `g′ : D ⟶ C` and `η′ : 𝟙 C ⟶ f ≫ g′` there is a unique `β : g ⟶ g′` with `η′ = η ≫ f ◁ β`, and `η′` is the unit of an adjunction between `f` and `g′` if and only if `β` is an isomorphism. (2) For every `g′` and `ε′ : g′ ≫ f ⟶ 𝟙 D` there is a unique `γ : g′ ⟶ g` with `ε′ = γ ▷ f ≫ ε`, and `ε′` is a counit if and only if `γ` is an isomorphism. (3), (4) The same for a second left adjoint `f′ : C ⟶ D` of `g`: for `η′ : 𝟙 C ⟶ f′ ≫ g` there is a unique `β : f ⟶ f′` with `η′ = η ≫ β ▷ g`, and `η′` is a unit if and only if `β` is an isomorphism; dually for counits `ε′ : g ≫ f′ ⟶ 𝟙 D`.",
+     "hypotheses": [
+      "Let `adj : f ⊣ g` with unit `η` and counit `ε`."
+     ],
+     "locator": {
+      "source": "Kerodon",
+      "where": "Kerodon, Cor. 6.1.3.3, tag 02D7; Cor. 6.1.3.7, tag 02DB; Prop. 6.1.3.1, tag 02D5; Variant 6.1.3.2, tag 02D6"
+     },
+     "prerequisites": [
+      "target:1.1.1",
+      "mathlib:Adjunction.isAbsoluteLeftKan",
+      "mathlib:CategoryTheory.Bicategory.LeftExtension",
+      "mathlib:CategoryTheory.Bicategory.Opposite.bicategory"
+     ],
+     "api": [],
+     "tests": []
+    },
+    {
+     "id": "1.2.2",
+     "kind": "construction",
+     "name": "CategoryTheory.Bicategory.leftAdjointsEquivRightAdjoints",
+     "statement": "Construct the equivalence between left and right adjoints (Kerodon, Notation 6.1.3.5, tag 02D9; Notation 6.1.3.8, tag 02DC). For objects `C`, `D` of `ℬ` let `LHom(C, D)` be the full subcategory of the hom-category `C ⟶ D` on the 1-morphisms with a right adjoint and `RHom(D, C)` the full subcategory of `D ⟶ C` on the 1-morphisms with a left adjoint. Choosing an adjunction for each object, conjugation (`Bicategory.conjugateEquiv`) defines functors `LHom(C, D) ⥤ RHom(D, C)ᵒᵖ`, `f ↦ fᴿ`, and `RHom(D, C)ᵒᵖ ⥤ LHom(C, D)`, `g ↦ gᴸ`, which form an equivalence of categories; a different choice of adjunctions gives an isomorphic functor.",
+     "hypotheses": [
+      "For objects `C`, `D` of `ℬ` let `LHom(C, D)` be the full subcategory of the hom-category `C ⟶ D` on the 1-morphisms with a right adjoint and `RHom(D, C)` the full subcategory of `D ⟶ C` on the 1-morphisms with a left adjoint."
+     ],
+     "locator": {
+      "source": "Kerodon",
+      "where": "Kerodon, Notation 6.1.3.5, tag 02D9; Notation 6.1.3.8, tag 02DC"
+     },
+     "prerequisites": [
+      "target:1.2.1",
+      "mathlib:Bicategory.conjugateEquiv",
+      "mathlib:Bicategory.conjugateEquiv_comp",
+      "mathlib:Bicategory.conjugateEquiv_id",
+      "mathlib:Bicategory.conjugateIsoEquiv",
+      "mathlib:CategoryTheory.ObjectProperty.FullSubcategory"
+     ],
+     "api": [],
+     "tests": []
+    },
+    {
+     "id": "1.3.1",
+     "kind": "theorem",
+     "name": "CategoryTheory.Bicategory.isUnitOfAdjunction_iff_isIso_of_equivalence",
+     "statement": "Prove the adjunction criterion for equivalences (Kerodon, Prop. 6.1.4.1, tag 02DE; Cor. 6.1.4.2, tag 02DF; Cor. 6.1.4.4, tag 02DH). (1) If `f` or `g` is an equivalence in `ℬ`, then `η : 𝟙 C ⟶ f ≫ g` is the unit of an adjunction if and only if it is an isomorphism. (2) Every quasi-inverse of an equivalence is both a left and a right adjoint of it. (3) For an adjunction `(η, ε)` between `f` and `g` the following are equivalent: `f` is an equivalence; `g` is an equivalence; `η` and `ε` are both isomorphisms.",
+     "hypotheses": [],
+     "locator": {
+      "source": "Kerodon",
+      "where": "Kerodon, Prop. 6.1.4.1, tag 02DE; Cor. 6.1.4.2, tag 02DF; Cor. 6.1.4.4, tag 02DH"
+     },
+     "prerequisites": [
+      "target:1.1.1",
+      "target:1.2.1",
+      "mathlib:Bicategory.Equivalence",
+      "mathlib:Bicategory.Equivalence.mkOfAdjointifyCounit",
+      "mathlib:Bicategory.Equivalence.adj",
+      "tauceti:TauCeti.Bicategory.Co"
+     ],
+     "api": [],
+     "tests": [
+      {
+       "name": "1.3.1 Check 1",
+       "kind": "non-example",
+       "statement": "An adjunction whose unit is invertible while its counit is not (Kerodon, Warning 6.1.4.5, tag 02DJ): in `Cat`, the inclusion of the full subcategory `{1}` of the poset `[1] = {0 < 1}` is right adjoint to the constant functor `[1] → {1}`, with unit `0 ≤ 1` not invertible and counit the identity; dually the inclusion of `{0}` is left adjoint to the constant functor with invertible unit. Neither functor is an equivalence, which a version of (3) asking only one of `η`, `ε` to be invertible gets wrong."
+      }
+     ]
+    },
+    {
+     "id": "1.3.2",
+     "kind": "theorem",
+     "name": "CategoryTheory.Bicategory.isUnitOfAdjunction_of_fullyFaithful_postcomp",
+     "statement": "Prove the recognition of units with fully faithful right adjoint (Kerodon, Prop. 6.1.4.6, tag 02DK). Let `η : 𝟙 C ⟶ f ≫ g` be such that the whiskerings `f ◁ η : f ≫ 𝟙 D ⟶ f ≫ g ≫ f` (up to the unitor) and `η ▷ g : g ⟶ g ≫ f ≫ g` (up to the unitor) are isomorphisms, and such that postcomposition with `g`, `(T ⟶ D) ⥤ (T ⟶ C)`, is fully faithful for every object `T`. Then `η` is the unit of an adjunction whose counit is an isomorphism.",
+     "hypotheses": [
+      "Let `η : 𝟙 C ⟶ f ≫ g` be such that the whiskerings `f ◁ η : f ≫ 𝟙 D ⟶ f ≫ g ≫ f` (up to the unitor) and `η ▷ g : g ⟶ g ≫ f ≫ g` (up to the unitor) are isomorphisms, and such that postcomposition with `g`, `(T ⟶ D) ⥤ (T ⟶ C)`, is fully faithful for every object `T`."
+     ],
+     "locator": {
+      "source": "Kerodon",
+      "where": "Kerodon, Prop. 6.1.4.6, tag 02DK"
+     },
+     "prerequisites": [
+      "target:1.1.1",
+      "mathlib:CategoryTheory.Bicategory.postcomp",
+      "mathlib:CategoryTheory.Functor.FullyFaithful"
+     ],
+     "api": [],
+     "tests": []
+    },
+    {
+     "id": "1.3.3",
+     "kind": "theorem",
+     "name": "CategoryTheory.Bicategory.Adjunction.isIso_counit_tfae",
+     "statement": "Prove the characterization of invertible counits (Kerodon, Prop. 6.1.4.7, tag 02DL). For an adjunction `(η, ε)` between `f` and `g` the following are equivalent: (1) `ε` is an isomorphism; (1′) the 1-morphism `g ≫ f : D ⟶ D` is an equivalence of `ℬ`; (2) `f ◁ η` and `η ▷ g` are isomorphisms and postcomposition with `f`, `(T ⟶ C) ⥤ (T ⟶ D)`, is essentially surjective for every object `T`; (2′) `η ▷ g` is an isomorphism and the composite of postcomposition with `g` and with `f`, `(T ⟶ D) ⥤ (T ⟶ D)`, is essentially surjective for every `T`; (3) postcomposition with `g`, `(T ⟶ D) ⥤ (T ⟶ C)`, is fully faithful for every `T`; (3′) postcomposition with `g`, `(D ⟶ D) ⥤ (D ⟶ C)`, is fully faithful. Part of the target is the lemma it uses for (1′) ⇒ (1) (Kerodon, Prop. 2.1.5.23, tag 02AQ, read in the opposite monoidal category): in a monoidal category, a comonoid object whose underlying object is invertible has an invertible counit.",
+     "hypotheses": [
+      "For an adjunction `(η, ε)` between `f` and `g` the following are equivalent: (1) `ε` is an isomorphism;"
+     ],
+     "locator": {
+      "source": "Kerodon",
+      "where": "Kerodon, Prop. 6.1.4.7, tag 02DL"
+     },
+     "prerequisites": [
+      "target:1.1.2",
+      "target:1.3.2",
+      "tauceti:Bicategory.Adjunction.postcomp",
+      "mathlib:CategoryTheory.Adjunction.counit_isIso_of_R_fully_faithful",
+      "mathlib:CategoryTheory.Adjunction.fullyFaithfulROfIsIsoCounit",
+      "mathlib:CategoryTheory.Functor.FullyFaithful"
+     ],
+     "api": [],
+     "tests": []
+    },
+    {
+     "id": "1.4.1",
+     "kind": "theorem",
+     "name": "CategoryTheory.exactPairing_tfae",
+     "statement": "Prove the recognition of evaluation maps (Kerodon, Prop. 6.1.6.5, tag 02E3; Def. 6.1.6.6, tag 02E4; Variant 6.1.6.7, tag 02E5; Def. 6.1.6.8, tag 02E6; Def. 6.1.6.9, tag 02E7). Let `𝒞` be a monoidal category and `ev : X ⊗ Y ⟶ 𝟙` a morphism. The following are equivalent: (1) for all objects `A`, `B` the map `(A ⟶ Y ⊗ B) → (X ⊗ A ⟶ B)`, `φ ↦ (X ◁ φ) ≫ α⁻¹ ≫ (ev ▷ B) ≫ λ`, is bijective; (2) for all `A`, `B` the map `(A ⟶ B ⊗ X) → (A ⊗ Y ⟶ B)` built in the same way from `ev` is bijective; (3) there is `coev : 𝟙 ⟶ Y ⊗ X` with `(coev, ev)` a duality datum, that is an instance `ExactPairing Y X` with evaluation `ev`. The dual statement holds for `coev : 𝟙 ⟶ Y ⊗ X` (Variant 6.1.6.7). An object `X` is right dualizable if it has a right dual in this sense and left dualizable symmetrically (Def. 6.1.6.9); invertible objects are dualizable (Kerodon, Ex. 6.1.6.10, tag 02E8).",
+     "hypotheses": [
+      "Let `𝒞` be a monoidal category and `ev : X ⊗ Y ⟶ 𝟙` a morphism."
+     ],
+     "locator": {
+      "source": "Kerodon",
+      "where": "Kerodon, Prop. 6.1.6.5, tag 02E3; Def. 6.1.6.6, tag 02E4; Variant 6.1.6.7, tag 02E5; Def. 6.1.6.8, tag 02E6; Def. 6.1.6.9, tag 02E7"
+     },
+     "prerequisites": [
+      "target:1.1.3",
+      "mathlib:CategoryTheory.MonoidalSingleObj",
+      "mathlib:CategoryTheory.ExactPairing",
+      "mathlib:CategoryTheory.tensorLeftHomEquiv",
+      "mathlib:CategoryTheory.tensorRightHomEquiv"
+     ],
+     "api": [],
+     "tests": []
+    },
+    {
+     "id": "1.4.2",
+     "kind": "definition",
+     "name": "CategoryTheory.IsWeakRightDual",
+     "statement": "Define weak duals and compare them with duals (Kerodon, Def. 6.1.6.13, tag 02EB; Rem. 6.1.6.14, tag 02EC; Prop. 6.1.6.15, tag 02ED). A morphism `ev : X ⊗ Y ⟶ 𝟙` exhibits `Y` as a weak right dual of `X` if for every object `W` the map `(W ⟶ Y) → (X ⊗ W ⟶ 𝟙)`, `φ ↦ (X ◁ φ) ≫ ev`, is bijective; it exhibits `X` as a weak left dual of `Y` symmetrically.",
+     "hypotheses": [],
+     "locator": {
+      "source": "Kerodon",
+      "where": "Kerodon, Def. 6.1.6.13, tag 02EB; Rem. 6.1.6.14, tag 02EC; Prop. 6.1.6.15, tag 02ED"
+     },
+     "prerequisites": [
+      "target:1.4.1",
+      "mathlib:CategoryTheory.rightDualIso",
+      "mathlib:CategoryTheory.HasRightDual"
+     ],
+     "api": [
+      {
+       "name": "1.4.2 API 1",
+       "role": "API",
+       "statement": "a weak right dual is unique up to unique isomorphism compatible with `ev` (Rem. 6.1.6.14). Prove: if `ev` exhibits `Y` as a right dual of `X` (§1.4.1) it exhibits `Y` as a weak right dual, and the converse holds when `X` is right dualizable; symmetrically for left duals"
+      }
+     ],
+     "tests": [
+      {
+       "name": "1.4.2 Check 1",
+       "kind": "non-example",
+       "statement": "The witness of the Conventions: `(A → −)` with the evaluation `ev` is a duality datum exhibiting `(− × A)` as its right dual in Kerodon's sense, an `ExactPairing (− × A) (A → −)`; reading Kerodon's convention as `ExactPairing (A → −) (− × A)` fails for `A = Bool`, since a left adjoint `Bool → −` would preserve the coproduct `Unit ⊔ Unit` (four elements against two)."
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "key": "2",
+   "title": "Adjunctions of ∞-categories and the homotopy 2-category",
+   "targets": [
+    {
+     "id": "2.1.1",
+     "kind": "definition",
+     "name": "SSet.QCat.CompatibleUpToHomotopy",
+     "statement": "Define compatibility up to homotopy (Kerodon, Def. 6.2.1.1, tag 02EK; Rem. 6.2.1.5, tag 02EP). Natural transformations `η : id_C → G ∘ F` (an edge of `Fun(C, C)`) and `ε : F ∘ G → id_D` (an edge of `Fun(D, D)`) are compatible up to homotopy if (Z1) the identity of `F` is a composition, in `Fun(C, D)`, of `F η : F → F ∘ G ∘ F` with `ε F : F ∘ G ∘ F → F`, and (Z2) the identity of `G` is a composition, in `Fun(D, C)`, of `η G` with `G ε`; that is, there are 2-simplices of `Fun(C, D)` and `Fun(D, C)` with these boundaries. Here `F η` is the image of `η` under postcomposition `Fun(C, C) → Fun(C, D)` with `F`, and `η G` its image under precomposition `Fun(C, C) → Fun(D, C)` with `G`.",
+     "hypotheses": [],
+     "locator": {
+      "source": "Kerodon",
+      "where": "Kerodon, Def. 6.2.1.1, tag 02EK; Rem. 6.2.1.5, tag 02EP"
+     },
+     "prerequisites": [
+      "mathlib:CategoryTheory.MonoidalClosed.pre",
+      "mathlib:CategoryTheory.ihom",
+      "mathlib:SSet.Edge.CompStruct",
+      "tauceti:SSet.ihomObj₀Equiv",
+      "tauceti:SSet.HomotopyCategory.homMk_eq_homMk_iff"
+     ],
+     "api": [
+      {
+       "name": "2.1.1 API 1",
+       "role": "API",
+       "statement": "the condition depends only on the homotopy classes `[η]`, `[ε]` (Kerodon, Rem. 6.2.1.6, tag 02EQ), and replacing `ε` by a homotopic transformation preserves it"
+      }
+     ],
+     "tests": []
+    },
+    {
+     "id": "2.1.2",
+     "kind": "definition",
+     "name": "SSet.QCat.IsUnit",
+     "statement": "Define units, counits and adjoint functors (Kerodon, Def. 6.2.1.2, tag 02EL; Notation 6.2.1.3, tag 02EM). `η` is the unit of an adjunction between `F` and `G` if some `ε` is compatible with it up to homotopy, and `ε` is the counit of an adjunction if some `η` is; `F` is left adjoint to `G` (and `G` right adjoint to `F`) if some unit `η : id_C → G ∘ F` exists. `LFun(C, D) ⊆ Fun(C, D)` is the full subcategory (`SSet.fullEnhancedSubcategory`) on the functors admitting a right adjoint, and `RFun(D, C) ⊆ Fun(D, C)` the full subcategory on those admitting a left adjoint.",
+     "hypotheses": [],
+     "locator": {
+      "source": "Kerodon",
+      "where": "Kerodon, Def. 6.2.1.2, tag 02EL; Notation 6.2.1.3, tag 02EM"
+     },
+     "prerequisites": [
+      "target:2.1.1",
+      "tauceti:SSet.fullEnhancedSubcategory",
+      "mathlib:SSet.opFunctor"
+     ],
+     "api": [
+      {
+       "name": "2.1.2 API 1",
+       "role": "API",
+       "statement": "`F` is left adjoint to `G` if and only if some counit `ε : F ∘ G → id_D` exists"
+      },
+      {
+       "name": "2.1.2 API 2",
+       "role": "API",
+       "statement": "`LFun(C, D)` and `RFun(D, C)` are replete: a functor isomorphic in `Fun(C, D)` to a left adjoint is a left adjoint (by §2.2.1 and §1.1.1)"
+      },
+      {
+       "name": "2.1.2 API 3",
+       "role": "API",
+       "statement": "opposites (Kerodon, Rem. 6.2.1.7, tag 02ER): `η` is a unit for `F` and `G` if and only if `ηᵒᵖ : Gᵒᵖ ∘ Fᵒᵖ → id` is a counit exhibiting `Gᵒᵖ` as left adjoint to `Fᵒᵖ`, through `Fun(C, D)ᵒᵖ ≅ Fun(Cᵒᵖ, Dᵒᵖ)`"
+      }
+     ],
+     "tests": [
+      {
+       "name": "2.1.2 Check 1",
+       "kind": "non-example",
+       "statement": "The unit direction: for the nerves of `ℤ ⊆ ℝ`, `N(⌈−⌉)` is left adjoint to `N(ι)` with unit the edge `x ≤ ⌈x⌉` of `Fun(N(ℝ), N(ℝ))`, and `N(⌊−⌋)` is not left adjoint to `N(ι)`: the would-be unit `x ≤ ⌊x⌋` fails at `x = 1/2`."
+      }
+     ]
+    },
+    {
+     "id": "2.2.1",
+     "kind": "theorem",
+     "name": "SSet.QCat.compatibleUpToHomotopy_iff_adjunction",
+     "statement": "Prove the comparison with `h₂QCat` (Kerodon, Rem. 6.2.1.4, tag 02EN). For functors `F : C → D`, `G : D → C` of ∞-categories and natural transformations `η : id_C → G ∘ F`, `ε : F ∘ G → id_D`, the pair `(η, ε)` is compatible up to homotopy if and only if there is an adjunction `Bicategory.Adjunction F G` in `SSet.QCat.bicategory` with unit `[η]` and counit `[ε]`. Hence `η` is the unit of an adjunction if and only if `[η]` is the unit of an adjunction in `h₂QCat` (§1.1.1), and `F` admits a right adjoint if and only if `Bicategory.IsLeftAdjoint F`.",
+     "hypotheses": [
+      "For functors `F : C → D`, `G : D → C` of ∞-categories and natural transformations `η : id_C → G ∘ F`, `ε : F ∘ G → id_D`, the pair `(η, ε)` is compatible up to homotopy if and only if there is an adjunction `Bicategory.Adjunction F G` in `SSet.QCat.bicategory` with unit `[η]` and counit `[ε]`."
+     ],
+     "locator": {
+      "source": "Kerodon",
+      "where": "Kerodon, Rem. 6.2.1.4, tag 02EN"
+     },
+     "prerequisites": [
+      "target:2.1.1",
+      "target:2.1.2",
+      "roadmap:InfinityCategoryFoundations §7.9.1 (tags 02BZ, 02C0)",
+      "mathlib:SSet.QCat.bicategory",
+      "mathlib:SSet.QCat.strictBicategory",
+      "mathlib:CategoryTheory.Bicategory.Adjunction",
+      "tauceti:SSet.QCat.homEquiv_eq_mk",
+      "tauceti:SSet.QCat.homotopyCategoryFunctor",
+      "tauceti:SSet.HomotopyCategory.homMk_surjective"
+     ],
+     "api": [],
+     "tests": [
+      {
+       "name": "2.2.1 Check 1",
+       "kind": "computation",
+       "statement": "For categories `𝒜`, `ℬ` and functors `F`, `G` between them, natural transformations `η`, `ε` form an adjunction in Mathlib's sense (`CategoryTheory.Adjunction`) if and only if `N(η)` and `N(ε)` are compatible up to homotopy (Kerodon, Ex. 6.2.1.9, tag 02ET): the nerve is a locally fully faithful strict pseudofunctor `Cat → h₂QCat` (Part InfinityCategoryFoundations §7.9.3, tag 02C2), so `Pseudofunctor.adjunctionEquiv` applies. For `ℤ ⊆ ℝ` it gives the adjunction `N(⌈−⌉) ⊣ N(ι)` from the adjunction of posets."
+      }
+     ],
+     "headline": true
+    },
+    {
+     "id": "2.2.2",
+     "kind": "theorem",
+     "name": "SSet.QCat.IsUnit.counit_unique",
+     "statement": "Prove the formal consequences (Kerodon, Rem. 6.2.1.6, tag 02EQ; Rem. 6.2.1.8, tag 02ES; Rem. 6.2.1.19, tag 02F3). (1) If `ε` and `ε′` are both compatible with `η`, they are homotopic, and if `G` and `G′` are both right adjoint to `F` they are isomorphic in `Fun(D, C)`. (2) If `F ⊣ G` and `F′ ⊣ G′` with `F′ : D → E`, then `F′ ∘ F ⊣ G ∘ G′`, with unit and counit the contractions of Kerodon Constr. 6.1.5.1 and 6.1.5.7. (3) Choosing a right adjoint `Fᴿ` for each left adjoint gives an equivalence of homotopy categories `hLFun(C, D) ≃ hRFun(D, C)ᵒᵖ`.",
+     "hypotheses": [],
+     "locator": {
+      "source": "Kerodon",
+      "where": "Kerodon, Rem. 6.2.1.6, tag 02EQ; Rem. 6.2.1.8, tag 02ES; Rem. 6.2.1.19, tag 02F3"
+     },
+     "prerequisites": [
+      "target:1.1.2",
+      "target:1.2.2",
+      "target:2.1.2",
+      "target:2.2.1",
+      "mathlib:Bicategory.Adjunction.comp",
+      "mathlib:Bicategory.conjugateIsoEquiv"
+     ],
+     "api": [],
+     "tests": []
+    },
+    {
+     "id": "2.2.3",
+     "kind": "theorem",
+     "name": "SSet.QCat.IsUnit.homotopyEquiv",
+     "statement": "Prove the comparison with homotopy inverses (Kerodon, Rem. 6.2.1.10, tag 02EU; Ex. 6.2.1.11, tag 02EV; Rem. 6.2.1.12, tag 02EW). (1) If `F ⊣ G`, then `F` and `G` are simplicial homotopy inverses of one another in the sense of Part InfinityCategoryFoundations §1.1 (tag 00U2); in particular they are homotopy equivalences of simplicial sets. (2) If `F` is an equivalence of ∞-categories with homotopy inverse `G`, every isomorphism `η : id_C → G ∘ F` of `Fun(C, C)` is the unit of an adjunction, so `G` is both a left and a right adjoint of `F`. (3) A map of Kan complexes admits a right adjoint if and only if it is a homotopy equivalence.",
+     "hypotheses": [],
+     "locator": {
+      "source": "Kerodon",
+      "where": "Kerodon, Rem. 6.2.1.10, tag 02EU; Ex. 6.2.1.11, tag 02EV; Rem. 6.2.1.12, tag 02EW"
+     },
+     "prerequisites": [
+      "target:1.3.1",
+      "target:2.2.1",
+      "roadmap:InfinityCategoryFoundations §1.1 (tag 00U2)",
+      "roadmap:InfinityCategoryFoundations §7.9.1 (tag 01DY)",
+      "roadmap:InfinityCategoryFoundations §7.9.5 (tag 01E2)",
+      "tauceti:SSet.QCat.IsCategoricalEquivalence",
+      "tauceti:SSet.QCat.isCategoricalEquivalence_iff_exists_equivalence"
+     ],
+     "api": [],
+     "tests": []
+    },
+    {
+     "id": "2.2.4",
+     "kind": "theorem",
+     "name": "SSet.QCat.IsUnit.postcomp",
+     "statement": "Prove that functor ∞-categories carry adjunctions to adjunctions (Kerodon, Exercise 6.1.1.6, tag 02CM, applied to the strict 2-functors `Fun(K, −)` and `Fun(−, E)` of `h₂QCat`). Let `(η, ε)` be compatible up to homotopy for `F ⊣ G`. (1) For every simplicial set `K`, postcomposition gives an adjunction `F_* ⊣ G_*` between `Fun(K, C)` and `Fun(K, D)`, with unit `η_*` and counit `ε_*`. (2) For every ∞-category `E`, precomposition with `G`, `G^* : Fun(C, E) → Fun(D, E)`, is left adjoint to precomposition with `F`, `F^* : Fun(D, E) → Fun(C, E)`, with unit `H ↦ H η : H → H ∘ G ∘ F` and counit `K ↦ K ε : K ∘ F ∘ G → K`. (3) Passing to opposites exchanges (1) and (2) for left and right adjoints.",
+     "hypotheses": [
+      "Let `(η, ε)` be compatible up to homotopy for `F ⊣ G`."
+     ],
+     "locator": {
+      "source": "Kerodon",
+      "where": "Kerodon, Exercise 6.1.1.6, tag 02CM, applied to the strict 2-functors `Fun(K, −)` and `Fun(−, E)` of `h₂QCat`"
+     },
+     "prerequisites": [
+      "target:2.2.1",
+      "roadmap:InfinityCategoryFoundations §5.2",
+      "roadmap:InfinityCategoryFoundations §7.9.1 (tag 01HA)",
+      "mathlib:Pseudofunctor.mapAdjunction",
+      "mathlib:CategoryTheory.Bicategory.Opposite.bicategory",
+      "mathlib:SSet.QCat.catEnrichedOrdinaryCategory"
+     ],
+     "api": [],
+     "tests": []
+    },
+    {
+     "id": "2.3.1",
+     "kind": "theorem",
+     "name": "SSet.QCat.IsUnit.equivalenceOnInvertibleLoci",
+     "statement": "Prove that an adjunction restricts to an equivalence on its invertible loci (Kerodon, Prop. 6.2.1.13, tag 02EX). Let `(η, ε)` be compatible up to homotopy, `C′ ⊆ C` the full subcategory on the objects `X` with `η_X` an isomorphism and `D′ ⊆ D` the full subcategory on the objects `Y` with `ε_Y` an isomorphism. Then `F` and `G` restrict to functors `C′ → D′` and `D′ → C′` which are homotopy inverse.",
+     "hypotheses": [
+      "Let `(η, ε)` be compatible up to homotopy, `C′ ⊆ C` the full subcategory on the objects `X` with `η_X` an isomorphism and `D′ ⊆ D` the full subcategory on the objects `Y` with `ε_Y` an isomorphism."
+     ],
+     "locator": {
+      "source": "Kerodon",
+      "where": "Kerodon, Prop. 6.2.1.13, tag 02EX"
+     },
+     "prerequisites": [
+      "target:2.1.1",
+      "roadmap:InfinityCategoryFoundations §7.2 (tag 01DK)",
+      "roadmap:InfinityCategoryFoundations §7.3 (tag 01DY)",
+      "tauceti:SSet.fullEnhancedSubcategory"
+     ],
+     "api": [],
+     "tests": []
+    },
+    {
+     "id": "2.3.2",
+     "kind": "theorem",
+     "name": "SSet.QCat.isUnit_iff_homotopyCategory",
+     "statement": "Prove that units are detected on homotopy categories when a right adjoint exists (Kerodon, Prop. 6.2.1.14, tag 02EY; Cor. 6.2.1.15, tag 02EZ). Let `F` admit a right adjoint, `G : D → C` any functor and `η : id_C → G ∘ F`. Then `η` is the unit of an adjunction if and only if the induced natural transformation `id_{hC} → hG ∘ hF` is the unit of an adjunction of homotopy categories (Mathlib `CategoryTheory.Adjunction`). In particular, if `F ⊣ G`, then `hF ⊣ hG`.",
+     "hypotheses": [
+      "Let `F` admit a right adjoint, `G : D → C` any functor and `η : id_C → G ∘ F`."
+     ],
+     "locator": {
+      "source": "Kerodon",
+      "where": "Kerodon, Prop. 6.2.1.14, tag 02EY; Cor. 6.2.1.15, tag 02EZ"
+     },
+     "prerequisites": [
+      "target:1.2.1",
+      "target:2.2.1",
+      "roadmap:InfinityCategoryFoundations §7.2 (tag 01DK)",
+      "roadmap:InfinityCategoryFoundations §7.9.4 (tag 01P0)",
+      "mathlib:SSet.hoFunctor",
+      "mathlib:Pseudofunctor.mapAdjunction",
+      "tauceti:SSet.QCat.homotopyCategoryFunctor"
+     ],
+     "api": [],
+     "tests": [
+      {
+       "name": "2.3.2 Check 1",
+       "kind": "non-example",
+       "statement": "The hypothesis that `F` has a right adjoint cannot be dropped (Kerodon, Warning 6.2.1.16, tag 02F0): for an Eilenberg–MacLane Kan complex `X = K(ℤ, 2)` with a vertex `x`, the maps `F : Δ[0] → X` and `G : X → Δ[0]` induce equivalences of homotopy categories (`hX` is a groupoid with one isomorphism class and trivial automorphism groups, since `π₁(X, x) = 0`), so the identity is the unit of an adjunction `hF ⊣ hG`; but `F` is not left adjoint to `G`, since by §2.2.3 it would be a homotopy equivalence and `π₂(X, x) = ℤ ≠ 0`."
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "key": "3",
+   "title": "Adjunctions through morphism spaces",
+   "targets": [
+    {
+     "id": "3.1.1",
+     "kind": "theorem",
+     "name": "SSet.QCat.IsUnit.mappingSpace_homotopyEquiv",
+     "statement": "Prove that a unit induces homotopy equivalences of morphism spaces (Kerodon, Prop. 6.2.1.17, tag 02F1). Let `η : id_C → G ∘ F` be the unit of an adjunction. For all objects `X` of `C` and `Y` of `D` the composite `Hom_D(F X, Y) → Hom_C(G F X, G Y) → Hom_C(X, G Y)` of the action of `G` on morphism spaces with precomposition by `[η_X]` is an isomorphism of `hKan`. Moreover, for any `η : id_C → G ∘ F`, the induced natural transformation `id_{hC} → hG ∘ hF` is the unit of an adjunction of homotopy categories exactly when the maps of `π₀` of these composites are bijective (Kerodon, the discussion before Prop. 6.2.1.17, through Variant 6.1.2.11).",
+     "hypotheses": [
+      "Let `η : id_C → G ∘ F` be the unit of an adjunction.",
+      "For all objects `X` of `C` and `Y` of `D` the composite `Hom_D(F X, Y) → Hom_C(G F X, G Y) → Hom_C(X, G Y)` of the action of `G` on morphism spaces with precomposition by `[η_X]` is an isomorphism of `hKan`."
+     ],
+     "locator": {
+      "source": "Kerodon",
+      "where": "Kerodon, Prop. 6.2.1.17, tag 02F1"
+     },
+     "prerequisites": [
+      "target:1.1.2",
+      "target:2.2.1",
+      "roadmap:InfinityCategoryFoundations §10.1 (tags 01J5, 01JA, 01JD)",
+      "roadmap:InfinityCategoryFoundations §10.4 (tags 01PQ, 01TP)",
+      "tauceti:SSet.mappingSpace",
+      "tauceti:SSet.KanComplex"
+     ],
+     "api": [],
+     "tests": []
+    },
+    {
+     "id": "3.1.2",
+     "kind": "theorem",
+     "name": "SSet.QCat.IsUnit.isTruncated_map",
+     "statement": "Prove that right adjoints preserve truncated objects (Kerodon, Cor. 6.2.1.21, tag 06T9). If `G : D → C` admits a left adjoint, then for every integer `n` it carries `n`-truncated objects of `D` (Part InfinityCategoryFoundations §11.2, tag 05EC) to `n`-truncated objects of `C`.",
+     "hypotheses": [
+      "If `G : D → C` admits a left adjoint, then for every integer `n` it carries `n`-truncated objects of `D` (Part InfinityCategoryFoundations §11.2, tag 05EC) to `n`-truncated objects of `C`."
+     ],
+     "locator": {
+      "source": "Kerodon",
+      "where": "Kerodon, Cor. 6.2.1.21, tag 06T9"
+     },
+     "prerequisites": [
+      "target:3.1.1",
+      "roadmap:InfinityCategoryFoundations Layer 3 (truncated Kan complexes)",
+      "roadmap:InfinityCategoryFoundations §11.2 (tag 05EC)"
+     ],
+     "api": [],
+     "tests": []
+    }
+   ]
+  },
+  {
+   "key": "4",
+   "title": "Reflective subcategories",
+   "targets": [
+    {
+     "id": "4.1.1",
+     "kind": "definition",
+     "name": "SSet.IsLocalEquivalence",
+     "statement": "Define local and colocal equivalences (Kerodon, Def. 6.2.2.1, tag 05YR; Warning 6.2.2.2, tag 05YS). A morphism `u : X → Y` of `C` is a `C′`-local equivalence if for every object `Z` of `C′` precomposition with `[u]`, `Hom_C(Y, Z) → Hom_C(X, Z)`, is a homotopy equivalence; it is a `C′`-colocal equivalence if it is a `C′ᵒᵖ`-local equivalence of `Cᵒᵖ`, that is postcomposition `Hom_C(W, X) → Hom_C(W, Y)` is a homotopy equivalence for every `W` in `C′`.",
+     "hypotheses": [],
+     "locator": {
+      "source": "Kerodon",
+      "where": "Kerodon, Def. 6.2.2.1, tag 05YR; Warning 6.2.2.2, tag 05YS"
+     },
+     "prerequisites": [
+      "roadmap:InfinityCategoryFoundations §10.1 (tag 01J5)",
+      "roadmap:InfinityCategoryFoundations §10.4 (tags 01PQ, 01TP)",
+      "roadmap:InfinityCategoryFoundations §7.2 (tag 01H3)",
+      "tauceti:SSet.fullEnhancedSubcategory",
+      "tauceti:SSet.mappingSpace"
+     ],
+     "api": [
+      {
+       "name": "4.1.1 API 1",
+       "role": "API",
+       "statement": "isomorphisms are local equivalences, and a local equivalence between objects of `C′` is an isomorphism (Kerodon, Rem. 6.2.2.4, tag 05YU)"
+      },
+      {
+       "name": "4.1.1 API 2",
+       "role": "API",
+       "statement": "two-out-of-three: in a 2-simplex with edges `u`, `v`, `w = v ∘ u`, if two of them are local equivalences, so is the third (Kerodon, Rem. 6.2.2.5, tag 05YV)"
+      },
+      {
+       "name": "4.1.1 API 3",
+       "role": "API",
+       "statement": "the property depends only on the homotopy class of `u`, and is invariant under equivalences of ∞-categories carrying `C′` to a full subcategory with the same replete closure"
+      }
+     ],
+     "tests": [
+      {
+       "name": "4.1.1 Check 1",
+       "kind": "non-example",
+       "statement": "For `ℤ ⊆ ℝ`, the morphism `1/2 ≤ 1` is a `ℤ`-local equivalence (`⌈1/2⌉ = ⌈1⌉`) and not a `ℤ`-colocal equivalence (`⌊1/2⌋ = 0 ≠ 1 = ⌊1⌋`): the two notions differ, and a definition symmetric in the two variances is wrong."
+      }
+     ]
+    },
+    {
+     "id": "4.1.2",
+     "kind": "definition",
+     "name": "SSet.IsReflective",
+     "statement": "Define reflections and reflective subcategories (Kerodon, Def. 6.2.2.6, tag 02F6; Rem. 6.2.2.7, tag 02F7). A morphism `u : X → Y` exhibits `Y` as a `C′`-reflection of `X` if `Y` lies in `C′` and `u` is a `C′`-local equivalence; `u` exhibits `X` as a `C′`-coreflection of `Y` if `X` lies in `C′` and `u` is a `C′`-colocal equivalence. `C′` is reflective if every object of `C` has a `C′`-reflection, coreflective if every object has a `C′`-coreflection.",
+     "hypotheses": [],
+     "locator": {
+      "source": "Kerodon",
+      "where": "Kerodon, Def. 6.2.2.6, tag 02F6; Rem. 6.2.2.7, tag 02F7"
+     },
+     "prerequisites": [
+      "target:4.1.1",
+      "roadmap:InfinityCategoryFoundations §10.1 (tags 01JB, 01JD)",
+      "roadmap:InfinityCategoryFoundations §11.3 (tag 02HM)"
+     ],
+     "api": [
+      {
+       "name": "4.1.2 API 1",
+       "role": "API",
+       "statement": "`C′ ⊆ C` is reflective if and only if `C′ᵒᵖ ⊆ Cᵒᵖ` is coreflective (Rem. 6.2.2.7)"
+      },
+      {
+       "name": "4.1.2 API 2",
+       "role": "API",
+       "statement": "a reflection is unique up to isomorphism: if `u : X → Y` is a reflection and `w : X → Z` with `Z` in `C′`, then `w ≃ v ∘ u` for a morphism `v : Y → Z` unique up to homotopy, and `v` is an isomorphism exactly when `w` is a reflection (Kerodon, Rem. 6.2.2.8, tag 02F8)"
+      },
+      {
+       "name": "4.1.2 API 3",
+       "role": "API",
+       "statement": "for `X` in `C′`, `u : X → Y` is a reflection if and only if it is an isomorphism (Kerodon, Ex. 6.2.2.9, tag 02F9)"
+      },
+      {
+       "name": "4.1.2 API 4",
+       "role": "API",
+       "statement": "if `C` has a final object, the full subcategory of final objects is reflective and every morphism is a local equivalence for it (Kerodon, Ex. 6.2.2.10, tag 02SS)"
+      }
+     ],
+     "tests": [
+      {
+       "name": "4.1.2 Check 1",
+       "kind": "non-example",
+       "statement": "`ℚ ⊆ ℝ` is not reflective: a reflection of `√2` would be a least rational number `≥ √2`. `ℤ ⊆ ℝ` is reflective with reflection `x ≤ ⌈x⌉`, and coreflective with coreflection `⌊x⌋ ≤ x`."
+      }
+     ]
+    },
+    {
+     "id": "4.1.3",
+     "kind": "theorem",
+     "name": "SSet.isLocalEquivalence_tfae",
+     "statement": "Prove the lifting criterion for local equivalences (Kerodon, Prop. 6.2.2.15, tag 03XA). For a morphism `f : X → Y` of `C` the following are equivalent: (1) `f` is a `C′`-local equivalence; (2) for every `Z` in `C′` the restriction map `C_{f/} ×_C {Z} → C_{X/} ×_C {Z}` is a homotopy equivalence of Kan complexes; (3) the restriction map `C_{f/} ×_C C′ → C_{X/} ×_C C′` is an equivalence of ∞-categories; (4) that map is a trivial Kan fibration; (5) for `n ≥ 2` every map `Λ[n, 0] → C` carrying the initial edge to `f` and the vertices `i ≥ 2` into `C′` extends to `Δ[n]`. Here `C_{f/}` is Tau Ceti's `SSet.coslice` of `f : Δ[1] → C`.",
+     "hypotheses": [
+      "For a morphism `f : X → Y` of `C` the following are equivalent: (1) `f` is a `C′`-local equivalence;"
+     ],
+     "locator": {
+      "source": "Kerodon",
+      "where": "Kerodon, Prop. 6.2.2.15, tag 03XA"
+     },
+     "prerequisites": [
+      "target:4.1.1",
+      "roadmap:InfinityCategoryFoundations §5.6 (tag 018K)",
+      "roadmap:InfinityCategoryFoundations §7.6 (tag 01G7)",
+      "roadmap:InfinityCategoryFoundations §10.4.9 (tag 02LL)",
+      "roadmap:CartesianFibrations §2.3 (tags 0285, 028C)",
+      "tauceti:SSet.coslice",
+      "tauceti:SSet.coslice.restrictionMap"
+     ],
+     "api": [],
+     "tests": []
+    },
+    {
+     "id": "4.1.4",
+     "kind": "theorem",
+     "name": "SSet.IsReflective.slice",
+     "statement": "Prove that reflections lift to slices (Kerodon, Cor. 6.2.2.16, tag 04JD; Cor. 6.2.2.17, tag 04JE). Let `q : K → C′` be a diagram. (1) A morphism of `C_{/q}` whose image in `C` is a `C′`-local equivalence is a `C′_{/q}`-local equivalence of `C_{/q}`. (2) If `C′` is reflective in `C`, then `C′_{/q}` is reflective in `C_{/q}`.",
+     "hypotheses": [
+      "Let `q : K → C′` be a diagram."
+     ],
+     "locator": {
+      "source": "Kerodon",
+      "where": "Kerodon, Cor. 6.2.2.16, tag 04JD; Cor. 6.2.2.17, tag 04JE"
+     },
+     "prerequisites": [
+      "target:4.1.3",
+      "roadmap:InfinityCategoryFoundations §5.6 (tag 01NT)",
+      "tauceti:SSet.slice"
+     ],
+     "api": [],
+     "tests": []
+    },
+    {
+     "id": "4.2.1",
+     "kind": "definition",
+     "name": "SSet.IsReflectionFunctor",
+     "statement": "Define reflection functors (Kerodon, Def. 6.2.2.19, tag 02FB; Rem. 6.2.2.20, tag 02FC; Rem. 6.2.2.21, tag 05YW). For a functor `L : C → C` and a natural transformation `η : id_C → L`, `η` exhibits `L` as a `C′`-reflection functor if every `η_X` exhibits `L(X)` as a `C′`-reflection of `X`; dually for coreflection functors `ε : L → id_C`.",
+     "hypotheses": [
+      "For a functor `L : C → C` and a natural transformation `η : id_C → L`, `η` exhibits `L` as a `C′`-reflection functor if every `η_X` exhibits `L(X)` as a `C′`-reflection of `X`;"
+     ],
+     "locator": {
+      "source": "Kerodon",
+      "where": "Kerodon, Def. 6.2.2.19, tag 02FB; Rem. 6.2.2.20, tag 02FC; Rem. 6.2.2.21, tag 05YW"
+     },
+     "prerequisites": [
+      "target:4.1.1",
+      "target:4.1.2",
+      "roadmap:InfinityCategoryFoundations §7.2 (tag 01DK)"
+     ],
+     "api": [
+      {
+       "name": "4.2.1 API 1",
+       "role": "API",
+       "statement": "such an `L` factors through `C′`; a morphism `f` of `C` is a `C′`-local equivalence if and only if `L(f)` is an isomorphism (Rem. 6.2.2.21), by the commutative square formed by `η` on `f` and two-out-of-three (§4.1.1)"
+      }
+     ],
+     "tests": []
+    },
+    {
+     "id": "4.2.2",
+     "kind": "theorem",
+     "name": "SSet.isReflective_iff_exists_isReflectionFunctor",
+     "statement": "Prove the existence of reflection functors (Kerodon, Lemma 6.2.2.22, tag 02FD). `C′` is reflective if and only if there are a functor `L : C → C′` and `η : id_C → L` exhibiting `L` as a `C′`-reflection functor.",
+     "hypotheses": [],
+     "locator": {
+      "source": "Kerodon",
+      "where": "Kerodon, Lemma 6.2.2.22, tag 02FD"
+     },
+     "prerequisites": [
+      "target:4.2.1",
+      "roadmap:CartesianFibrations §1.2.3 (tag 01TQ)",
+      "roadmap:CartesianFibrations §1.3.1 (tag 01UA)",
+      "roadmap:CartesianFibrations §3.1.3 (tag 019N)",
+      "roadmap:CartesianFibrations §3.1.6 (tag 01VS)"
+     ],
+     "api": [],
+     "tests": []
+    },
+    {
+     "id": "4.2.3",
+     "kind": "theorem",
+     "name": "SSet.isUnit_iff_isReflectionFunctor",
+     "statement": "Prove the comparison of reflection functors with left adjoints (Kerodon, Prop. 6.2.2.23, tag 02FE; HTT, Prop. 5.2.7.4, p. 365). Let `ι : C′ → C` be the inclusion, `L : C → C′` a functor and `η : id_C → ι ∘ L`. The following are equivalent: (1) `η` is the unit of an adjunction `L ⊣ ι`; (2) `η` exhibits `L` as a `C′`-reflection functor; (3) for every `X` the morphism `L(η_X)` is an isomorphism of `C′`, and `η_X` is an isomorphism for `X` in `C′`. Moreover, if they hold, every counit `ε : L ∘ ι → id_{C′}` compatible with `η` is an isomorphism of `Fun(C′, C′)`.",
+     "hypotheses": [
+      "Let `ι : C′ → C` be the inclusion, `L : C → C′` a functor and `η : id_C → ι ∘ L`."
+     ],
+     "locator": {
+      "source": "Kerodon",
+      "where": "Kerodon, Prop. 6.2.2.23, tag 02FE; HTT, Prop. 5.2.7.4, p. 365"
+     },
+     "prerequisites": [
+      "target:1.3.2",
+      "target:2.2.1",
+      "target:3.1.1",
+      "target:4.2.1",
+      "roadmap:InfinityCategoryFoundations §7.2 (tag 01DK)",
+      "roadmap:InfinityCategoryFoundations §10.1 (tag 01JD)",
+      "roadmap:InfinityCategoryFoundations §12.1 (tag 01JH)",
+      "tauceti:SSet.IsFullyFaithful"
+     ],
+     "api": [],
+     "tests": []
+    },
+    {
+     "id": "4.2.4",
+     "kind": "theorem",
+     "name": "SSet.isReflective_iff_isRightAdjoint",
+     "statement": "Prove that the reflective subcategories are those with a left adjoint inclusion (Kerodon, Prop. 6.2.2.18, tag 02FA; HTT, Prop. 5.2.7.8, p. 367). The inclusion `ι : C′ → C` admits a left adjoint if and only if `C′` is reflective, and a right adjoint if and only if `C′` is coreflective. This is a headline of `Suggested.lean`.",
+     "hypotheses": [],
+     "locator": {
+      "source": "Kerodon",
+      "where": "Kerodon, Prop. 6.2.2.18, tag 02FA; HTT, Prop. 5.2.7.8, p. 367"
+     },
+     "prerequisites": [
+      "target:2.1.2",
+      "target:4.2.2",
+      "target:4.2.3"
+     ],
+     "api": [],
+     "tests": [],
+     "headline": true
+    },
+    {
+     "id": "4.3.1",
+     "kind": "theorem",
+     "name": "SSet.QCat.fullyFaithfulRightAdjoint_tfae",
+     "statement": "Prove the characterizations of a fully faithful right adjoint (Kerodon, Cor. 6.2.2.25, tag 02FF; Rem. 6.2.2.26, tag 04JF). For `G : D → C` the following are equivalent: (1) `G` is fully faithful and its essential image is reflective; (2) `G` is fully faithful and admits a left adjoint `F`; (3) there are `F : C → D` and a natural isomorphism `ε : F ∘ G → id_D` which is the counit of an adjunction; (4) `G` admits a left adjoint `F` with `F ∘ G` an equivalence of ∞-categories. If `η` is the unit of such an adjunction, an object `X` of `C` lies in the essential image of `G` if and only if `η_X` is an isomorphism (Rem. 6.2.2.26).",
+     "hypotheses": [
+      "For `G : D → C` the following are equivalent: (1) `G` is fully faithful and its essential image is reflective;",
+      "If `η` is the unit of such an adjunction, an object `X` of `C` lies in the essential image of `G` if and only if `η_X` is an isomorphism (Rem."
+     ],
+     "locator": {
+      "source": "Kerodon",
+      "where": "Kerodon, Cor. 6.2.2.25, tag 02FF; Rem. 6.2.2.26, tag 04JF"
+     },
+     "prerequisites": [
+      "target:1.3.3",
+      "target:2.2.1",
+      "target:2.3.1",
+      "target:4.2.3",
+      "target:4.2.4",
+      "roadmap:InfinityCategoryFoundations §12.1 (tags 01JH, 06S2)",
+      "roadmap:InfinityCategoryFoundations §12.3 (tag 01K0)"
+     ],
+     "api": [],
+     "tests": []
+    },
+    {
+     "id": "4.3.2",
+     "kind": "theorem",
+     "name": "SSet.QCat.isCategoricalEquivalence_iff_conservative_and_fullyFaithfulRightAdjoint",
+     "statement": "Prove the recognition of equivalences by conservative functors (Kerodon, Cor. 6.2.2.27, tag 03UZ). `F : C → D` is an equivalence of ∞-categories if and only if it is conservative and admits a fully faithful right adjoint.",
+     "hypotheses": [],
+     "locator": {
+      "source": "Kerodon",
+      "where": "Kerodon, Cor. 6.2.2.27, tag 03UZ"
+     },
+     "prerequisites": [
+      "target:4.3.1",
+      "roadmap:InfinityCategoryFoundations §7.2 (tag 01DK)",
+      "roadmap:InfinityCategoryFoundations §12.1.7 (tag 01JN)"
+     ],
+     "api": [],
+     "tests": []
+    },
+    {
+     "id": "4.3.3",
+     "kind": "theorem",
+     "name": "SSet.isReflectionFunctor_iff",
+     "statement": "Prove the recognition of reflection functors (Kerodon, Cor. 6.2.2.28, tag 02FG; Exercise 6.2.2.29, tag 02FH; HTT, Prop. 5.2.7.4, p. 365). For `L : C → C` and `η : id_C → L` the following are equivalent: (1) for every `X` the morphisms `L(η_X)` and `η_{L X}` are isomorphisms; (2) there is a full subcategory `C′ ⊆ C` for which `η` exhibits `L` as a `C′`-reflection functor. Then `C′` can be taken to be the replete full subcategory of objects isomorphic to some `L(X)`, and it is the only replete such subcategory.",
+     "hypotheses": [
+      "For `L : C → C` and `η : id_C → L` the following are equivalent: (1) for every `X` the morphisms `L(η_X)` and `η_{L X}` are isomorphisms;"
+     ],
+     "locator": {
+      "source": "Kerodon",
+      "where": "Kerodon, Cor. 6.2.2.28, tag 02FG; Exercise 6.2.2.29, tag 02FH; HTT, Prop. 5.2.7.4, p. 365"
+     },
+     "prerequisites": [
+      "target:4.2.3",
+      "roadmap:InfinityCategoryFoundations §7.2 (tag 01H3)"
+     ],
+     "api": [],
+     "tests": [
+      {
+       "name": "4.3.3 Check 1",
+       "kind": "non-example",
+       "statement": "For `ℝ` and `L = ⌈−⌉` with `η : x ≤ ⌈x⌉`, condition (1) holds and `C′ = ℤ`; for `L(x) = x + 1` with `η : x ≤ x + 1`, `η_{L X}` is not an isomorphism, and indeed no full subcategory has `x ↦ x + 1` as reflection functor."
+      }
+     ]
+    },
+    {
+     "id": "4.4.1",
+     "kind": "theorem",
+     "name": "SSet.spaces_isReflective_isCoreflective",
+     "statement": "Prove that `𝒮` is reflective and coreflective in `QC` (Kerodon, Ex. 6.2.2.3, tag 05YT; Ex. 6.2.2.11, tag 02ST; Ex. 6.2.2.24, tag 02SU). Regard the ∞-category of spaces `𝒮` as the full subcategory of `QC` (Part Straightening §3.1) on the Kan complexes. A functor `F : C → D` of small ∞-categories is an `𝒮`-local equivalence of `QC` if and only if it is a weak homotopy equivalence of simplicial sets, and an `𝒮`-colocal equivalence if and only if `C^≃ → D^≃` is a homotopy equivalence. Consequently `C → Ex^∞(C)` exhibits `Ex^∞(C)` as an `𝒮`-reflection of `C`, the inclusion `C^≃ ⊆ C` exhibits `C^≃` as an `𝒮`-coreflection, and the inclusion `𝒮 ⊆ QC` has both a left and a right adjoint.",
+     "hypotheses": [],
+     "locator": {
+      "source": "Kerodon",
+      "where": "Kerodon, Ex. 6.2.2.3, tag 05YT; Ex. 6.2.2.11, tag 02ST; Ex. 6.2.2.24, tag 02SU"
+     },
+     "prerequisites": [
+      "target:4.1.1",
+      "target:4.1.2",
+      "target:4.2.4",
+      "roadmap:Straightening §3.1 (tags 0209, 020D, 020F)",
+      "roadmap:InfinityCategoryFoundations §7.2 (tag 01D8)",
+      "roadmap:KanQuillen §2.2.2",
+      "roadmap:KanQuillen §2.2.3",
+      "tauceti:SSet.coreHomEquiv",
+      "tauceti:SSet.IsWeakHomotopyEquivalence",
+      "tauceti:SSet.core"
+     ],
+     "api": [],
+     "tests": []
+    },
+    {
+     "id": "4.4.2",
+     "kind": "theorem",
+     "name": "SSet.truncation_isReflection",
+     "statement": "Prove that truncations are reflections (Kerodon, Ex. 6.2.2.12, tag 05Q6; Variant 6.2.2.13, tag 05Q7). (1) For a map of Kan complexes `f : X → Y` and an integer `n`, `f` exhibits `Y` as an `n`-truncation of `X` (`Y` `n`-truncated and `f` `(n + 1)`-connective) if and only if it exhibits `Y` as an `𝒮_{≤n}`-reflection of `X` in `𝒮`, where `𝒮_{≤n}` is the full subcategory of `n`-truncated Kan complexes; so `𝒮_{≤n}` is reflective. (2) For `n ≥ −1` a functor `C → D` of small ∞-categories exhibits `D` as a local `(n − 1)`-truncation of `C` if and only if it exhibits `D` as a `QC_{≤n}`-reflection of `C` in `QC`, where `QC_{≤n}` is the full subcategory of locally `(n − 1)`-truncated ∞-categories; so `QC_{≤n}` is reflective, with reflections `C → h_{≤n}(C)`.",
+     "hypotheses": [],
+     "locator": {
+      "source": "Kerodon",
+      "where": "Kerodon, Ex. 6.2.2.12, tag 05Q6; Variant 6.2.2.13, tag 05Q7"
+     },
+     "prerequisites": [
+      "target:4.1.2",
+      "roadmap:InfinityCategoryFoundations §3.3.19 (tag 055H)",
+      "roadmap:InfinityCategoryFoundations §10.5 (tag 01LE)",
+      "roadmap:InfinityCategoryFoundations §12.3 (tag 058M)",
+      "roadmap:InfinityCategoryFoundations §13.1 (tags 058S, 059P)",
+      "roadmap:Straightening §3.1 (tags 020D, 020F)"
+     ],
+     "api": [],
+     "tests": []
+    }
+   ]
+  },
+  {
+   "key": "5",
+   "title": "Correspondences",
+   "targets": [
+    {
+     "id": "5.1.1",
+     "kind": "theorem",
+     "name": "SSet.fiber_one_isReflective_iff_coCartesianFibration",
+     "statement": "Prove that the fibers of a fibration over `Δ[1]` are reflective and coreflective (Kerodon, Lemma 6.2.5.1, tag 02FK; Cor. 6.2.5.2, tag 02FL; Rem. 6.2.5.3, tag 02FM). Let `U : E → Δ[1]` be a functor of ∞-categories with fibers `E₀`, `E₁`. (1) A morphism `f : X → Y` exhibits `X` as an `E₀`-coreflection of `Y` if and only if `X ∈ E₀` and `f` is `U`-cartesian; it exhibits `Y` as an `E₁`-reflection of `X` if and only if `Y ∈ E₁` and `f` is `U`-cocartesian. (2) `U` is a cartesian fibration if and only if `E₀ ⊆ E` is coreflective, and a cocartesian fibration if and only if `E₁ ⊆ E` is reflective. (3) If `U` is a cocartesian fibration and `η : id_E → L` exhibits `L : E → E₁` as an `E₁`-reflection functor, the restriction of `η` to `E₀` witnesses `L|_{E₀}` as given by covariant transport along `0 → 1`; dually for cartesian fibrations, coreflections and contravariant transport.",
+     "hypotheses": [
+      "Let `U : E → Δ[1]` be a functor of ∞-categories with fibers `E₀`, `E₁`."
+     ],
+     "locator": {
+      "source": "Kerodon",
+      "where": "Kerodon, Lemma 6.2.5.1, tag 02FK; Cor. 6.2.5.2, tag 02FL; Rem. 6.2.5.3, tag 02FM"
+     },
+     "prerequisites": [
+      "target:4.1.2",
+      "target:4.2.1",
+      "target:4.2.2",
+      "roadmap:CartesianFibrations §1.2.3 (tag 01TQ)",
+      "roadmap:CartesianFibrations §1.3.1 (tag 01UA)",
+      "roadmap:CartesianFibrations §3.1.3 (tag 019N)",
+      "roadmap:CartesianFibrations §3.1.8 (tag 01VN)"
+     ],
+     "api": [],
+     "tests": []
+    },
+    {
+     "id": "5.1.2",
+     "kind": "theorem",
+     "name": "SSet.coCartesianTransport_isLeftAdjoint_iff_cartesianFibration",
+     "statement": "Prove that transport along a bicartesian fibration over `Δ[1]` is adjoint (Kerodon, Prop. 6.2.5.4, tag 02FN; HTT, Prop. 5.2.2.12, p. 345). Let `U : E → Δ[1]` be a cocartesian fibration of ∞-categories and `F : E₀ → E₁` a functor given by covariant transport along `0 → 1`. Then `F` admits a right adjoint if and only if `U` is a cartesian fibration, and then every functor given by contravariant transport along `0 → 1` is a right adjoint of `F`.",
+     "hypotheses": [
+      "Let `U : E → Δ[1]` be a cocartesian fibration of ∞-categories and `F : E₀ → E₁` a functor given by covariant transport along `0 → 1`."
+     ],
+     "locator": {
+      "source": "Kerodon",
+      "where": "Kerodon, Prop. 6.2.5.4, tag 02FN; HTT, Prop. 5.2.2.12, p. 345"
+     },
+     "prerequisites": [
+      "target:2.1.2",
+      "target:2.2.2",
+      "target:3.1.1",
+      "target:4.2.3",
+      "target:5.1.1",
+      "roadmap:CartesianFibrations §1.2.3 (tag 01TQ)",
+      "roadmap:CartesianFibrations §3.1.6 (tag 01VS)",
+      "roadmap:CartesianFibrations §3.1.9 (tag 019X)"
+     ],
+     "api": [],
+     "tests": []
+    },
+    {
+     "id": "5.1.3",
+     "kind": "theorem",
+     "name": "SSet.QCat.isUnit_exists_iff_bicartesianFibration",
+     "statement": "Prove that adjunctions are bicartesian fibrations over `Δ[1]` (HTT, Def. 5.2.2.1, p. 340; Prop. 5.2.2.8, p. 343; Kerodon, Prop. 6.2.5.4, tag 02FN, with Part CartesianFibrations §3.2). For functors `F : C → D` and `G : D → C` of ∞-categories the following are equivalent: (1) `F` is left adjoint to `G`; (2) there are a cartesian and cocartesian fibration `U : M → Δ[1]`, equivalences of ∞-categories `i₀ : C → M₀` and `i₁ : D → M₁`, and maps `h : C × Δ[1] → M`, `h′ : D × Δ[1] → M` over `Δ[1]` with `h|_{C × {0}} = i₀`, `h|_{C × {1}} = i₁ ∘ F`, every edge `h|_{{c} × Δ[1]}` `U`-cocartesian, `h′|_{D × {1}} = i₁`, `h′|_{D × {0}} = i₀ ∘ G` and every edge `h′|_{{d} × Δ[1]}` `U`-cartesian. In (2) the fibration can be taken to be the relative join `C ⋆_D D` along `F` and `id_D`, with `i₀`, `i₁` the inclusions; any two such fibrations are equivalent over `Δ[1]` compatibly with `i₀` and `i₁`. This is a headline of `Suggested.lean`.",
+     "hypotheses": [
+      "For functors `F : C → D` and `G : D → C` of ∞-categories the following are equivalent: (1) `F` is left adjoint to `G`;"
+     ],
+     "locator": {
+      "source": "HTT",
+      "where": "HTT, Def. 5.2.2.1, p. 340; Prop. 5.2.2.8, p. 343; Kerodon, Prop. 6.2.5.4, tag 02FN, with Part CartesianFibrations §3.2"
+     },
+     "prerequisites": [
+      "target:2.2.2",
+      "target:2.2.3",
+      "target:5.1.2",
+      "roadmap:CartesianFibrations §3.1.6 (tag 01VS)",
+      "roadmap:CartesianFibrations §3.1.9 (tag 019X)",
+      "roadmap:CartesianFibrations §3.2.1 (tag 0242)",
+      "roadmap:CartesianFibrations §3.2.10 (tag 024J)",
+      "roadmap:CartesianFibrations §3.2.15 (tag 024P)",
+      "tauceti:SSet.CartesianFibration",
+      "tauceti:SSet.CoCartesianFibration",
+      "tauceti:SSet.CoCartesianTransport"
+     ],
+     "api": [],
+     "tests": [
+      {
+       "name": "5.1.3 Check 1",
+       "kind": "compatibility",
+       "statement": "For `⌈−⌉ ⊣ ι` between `ℝ` and `ℤ`, the relative join is the nerve of the poset `ℝ ⊔ ℤ` with `x ≤ n` for `x ∈ ℝ`, `n ∈ ℤ` exactly when `x ≤ n`; the cocartesian lift of `x` is `x ≤ ⌈x⌉` and the cartesian lift of `n` is `n ≤ n`, recovering `⌈−⌉` and `ι` as the two transports. For the functor `{1} : Δ[0] → Δ[1]`, which has no right adjoint, the relative join is `Δ[0] ⋆_{Δ[1]} Δ[1]`, the poset `{a, 0, 1}` with `a ≤ 1` only, and `0` has no cartesian lift."
+      }
+     ],
+     "headline": true
+    },
+    {
+     "id": "5.2.1",
+     "kind": "theorem",
+     "name": "SSet.Edge.isCartesian_iff_isLocallyCartesian_of_coCartesianFibration",
+     "statement": "Prove that locally cartesian edges of a cocartesian fibration are cartesian (Kerodon, Lemma 6.2.5.6, tag 05Q8). Let `U : E → C` be a cocartesian fibration of simplicial sets and `g : Y → Z` an edge of `E`. Then `g` is `U`-cartesian if and only if it is locally `U`-cartesian. This is the statement Part CartesianFibrations assigns to this Part.",
+     "hypotheses": [
+      "Let `U : E → C` be a cocartesian fibration of simplicial sets and `g : Y → Z` an edge of `E`."
+     ],
+     "locator": {
+      "source": "Kerodon",
+      "where": "Kerodon, Lemma 6.2.5.6, tag 05Q8"
+     },
+     "prerequisites": [
+      "roadmap:CartesianFibrations §1.1.4 (tag 01TE)",
+      "roadmap:CartesianFibrations §1.2.1 (tag 01TL)",
+      "roadmap:CartesianFibrations §1.2.3 (tag 01TQ)",
+      "roadmap:CartesianFibrations §1.2.7 (tag 01TX)",
+      "roadmap:CartesianFibrations §1.2.12 (tag 01U8)",
+      "roadmap:CartesianFibrations §1.3.1 (tag 01UA)"
+     ],
+     "api": [],
+     "tests": [
+      {
+       "name": "5.2.1 Check 1",
+       "kind": "non-example",
+       "statement": "The hypothesis that `U` be cocartesian cannot be dropped: for the poset `{x, y, z}` with `x < z`, `y < z` over `[2]` by `x ↦ 0`, `y ↦ 1`, `z ↦ 2`, the nerve is an inner fibration over `Δ[2]`, the edge `y → z` is locally cartesian (over `{1 < 2}` the fibers are points), and it is not cartesian: `Hom(x, y)` is empty while `Hom(x, z) ×_{Hom(0, 2)} Hom(0, 1)` is a point. This `U` is not cocartesian, `x` having no lift of `0 → 1`."
+      }
+     ]
+    },
+    {
+     "id": "5.2.2",
+     "kind": "theorem",
+     "name": "SSet.coCartesianFibration_rightAdjoints_iff_cartesianFibration_leftAdjoints",
+     "statement": "Prove that cocartesian fibrations with right adjoint transport are cartesian (Kerodon, Cor. 6.2.5.5, tag 06MB; Prop. 6.2.5.7, tag 02FP). Let `U : E → C` be an inner fibration of simplicial sets. (1) `U` is a locally cocartesian fibration whose covariant transport functors `e_! : E_C → E_{C′}` all admit right adjoints if and only if it is a locally cartesian fibration whose contravariant transport functors `e^* : E_{C′} → E_C` all admit left adjoints. (2) The same holds with \"locally\" removed on both sides. (3) In either case `e_! ⊣ e^*` for every edge `e : C → C′`.",
+     "hypotheses": [
+      "Let `U : E → C` be an inner fibration of simplicial sets."
+     ],
+     "locator": {
+      "source": "Kerodon",
+      "where": "Kerodon, Cor. 6.2.5.5, tag 06MB; Prop. 6.2.5.7, tag 02FP"
+     },
+     "prerequisites": [
+      "target:5.1.2",
+      "target:5.2.1",
+      "roadmap:CartesianFibrations §2.1.1 (tag 01UX)",
+      "roadmap:CartesianFibrations §3.1.3 (tag 019N)",
+      "roadmap:CartesianFibrations §3.1.8 (tag 01VN)"
+     ],
+     "api": [],
+     "tests": []
+    }
+   ]
+  },
+  {
+   "key": "6",
+   "title": "Local existence and the space of adjoints",
+   "targets": [
+    {
+     "id": "6.1.1",
+     "kind": "theorem",
+     "name": "SSet.QCat.isRightAdjoint_iff_pointwise",
+     "statement": "Prove the local existence criterion (Kerodon, Prop. 6.2.6.1, tag 02FV). `G : D → C` admits a left adjoint if and only if for every object `X` of `C` there are an object `Y` of `D` and `u : X → G(Y)` such that for every `Z` the composite `Hom_D(Y, Z) → Hom_C(G Y, G Z) → Hom_C(X, G Z)` is a homotopy equivalence. Dually, `F : C → D` admits a right adjoint if and only if for every object `Y` of `D` there are `X` in `C` and `v : F(X) → Y` such that every composite `Hom_C(Z, X) → Hom_D(F Z, F X) → Hom_D(F Z, Y)` is a homotopy equivalence.",
+     "hypotheses": [],
+     "locator": {
+      "source": "Kerodon",
+      "where": "Kerodon, Prop. 6.2.6.1, tag 02FV"
+     },
+     "prerequisites": [
+      "target:2.1.2",
+      "target:3.1.1",
+      "target:5.1.2",
+      "roadmap:CartesianFibrations §1.2.3 (tag 01TQ)",
+      "roadmap:CartesianFibrations §3.2.7 (tag 024F)",
+      "roadmap:CartesianFibrations §3.2.11 (tag 024K)"
+     ],
+     "api": [],
+     "tests": []
+    },
+    {
+     "id": "6.1.2",
+     "kind": "theorem",
+     "name": "SSet.QCat.isUnit_iff_mappingSpace",
+     "statement": "Prove the morphism-space characterization of units (Kerodon, Cor. 6.2.6.5, tag 02FX; HTT, Prop. 5.2.2.8, p. 343). For `F : C → D`, `G : D → C` and `η : id_C → G ∘ F` the following are equivalent: (1) `η` is the unit of an adjunction; (2) for all `X` in `C` and `Y` in `D` the composite `Hom_D(F X, Y) → Hom_C(X, G Y)` of §3.1.1 is a homotopy equivalence; (3) `F` admits a right adjoint and these composites are bijective on `π₀`.",
+     "hypotheses": [
+      "For `F : C → D`, `G : D → C` and `η : id_C → G ∘ F` the following are equivalent: (1) `η` is the unit of an adjunction;"
+     ],
+     "locator": {
+      "source": "Kerodon",
+      "where": "Kerodon, Cor. 6.2.6.5, tag 02FX; HTT, Prop. 5.2.2.8, p. 343"
+     },
+     "prerequisites": [
+      "target:1.1.2",
+      "target:2.3.2",
+      "target:3.1.1",
+      "target:6.1.1",
+      "roadmap:InfinityCategoryFoundations §10.4 (tag 01PQ)"
+     ],
+     "api": [],
+     "tests": []
+    },
+    {
+     "id": "6.1.3",
+     "kind": "theorem",
+     "name": "SSet.QCat.isRightAdjoint_tfae_initial_corepresentable",
+     "statement": "Prove the existence criteria through initial objects and corepresentability (Kerodon, Cor. 6.2.6.2, tag 02J9; Rem. 6.2.6.3, tag 038S; Cor. 6.2.6.4, tag 02FW; HTT, Prop. 5.2.4.2, p. 350, in its left fibration form). For `G : D → C` the following are equivalent: (1) `G` admits a left adjoint; (2) for every left fibration `C̃ → C` such that `C̃` has an initial object, `D ×_C C̃` has an initial object; (3) for every object `X` of `C`, `D ×_C C_{X/}` has an initial object; (4) for every corepresentable `hKan`-enriched functor `λ : hC → hKan`, the composite `λ ∘ hG` is corepresentable (Part Straightening §5.7.3); (5) for every corepresentable functor `λ : C → 𝒮`, the composite `λ ∘ G` is corepresentable (Part Straightening §5.7.1). If they hold, `F(X)` is the image in `D` of an initial object of `D ×_C C_{X/}`. For ordinary categories, (1) ⇔ the corepresentability of `Z ↦ Hom(X, G Z)` for every `X` (Cor. 6.2.6.4).",
+     "hypotheses": [
+      "For `G : D → C` the following are equivalent: (1) `G` admits a left adjoint;",
+      "If they hold, `F(X)` is the image in `D` of an initial object of `D ×_C C_{X/}`.",
+      "For ordinary categories, (1) ⇔ the corepresentability of `Z ↦ Hom(X, G Z)` for every `X` (Cor."
+     ],
+     "locator": {
+      "source": "Kerodon",
+      "where": "Kerodon, Cor. 6.2.6.2, tag 02J9; Rem. 6.2.6.3, tag 038S; Cor. 6.2.6.4, tag 02FW; HTT, Prop. 5.2.4.2, p. 350, in its left fibration form"
+     },
+     "prerequisites": [
+      "target:6.1.1",
+      "roadmap:Straightening §4.2.1 (tag 028V)",
+      "roadmap:Straightening §5.7.1 (tag 038A)",
+      "roadmap:Straightening §5.7.3 (tag 02FR)",
+      "roadmap:Straightening §5.7.4 (tag 038H)",
+      "roadmap:Straightening §5.7.8 (tag 02J8)",
+      "roadmap:Straightening §5.7.9 (tag 038J)",
+      "roadmap:CartesianFibrations §7.3 (tag 02GX)",
+      "roadmap:InfinityCategoryFoundations §5.6 (tag 018K)",
+      "roadmap:InfinityCategoryFoundations §11.3 (tag 02HM)"
+     ],
+     "api": [],
+     "tests": []
+    },
+    {
+     "id": "6.1.4",
+     "kind": "theorem",
+     "name": "SSet.QCat.isRightAdjoint_coslice",
+     "statement": "Prove that adjoints pass to coslices (Kerodon, Cor. 6.2.6.6, tag 02KD). If `G : D → C` admits a left adjoint and `u : K → D` is a diagram, the induced functor `D_{u/} → C_{(G ∘ u)/}` admits a left adjoint.",
+     "hypotheses": [
+      "If `G : D → C` admits a left adjoint and `u : K → D` is a diagram, the induced functor `D_{u/} → C_{(G ∘ u)/}` admits a left adjoint."
+     ],
+     "locator": {
+      "source": "Kerodon",
+      "where": "Kerodon, Cor. 6.2.6.6, tag 02KD"
+     },
+     "prerequisites": [
+      "target:6.1.3",
+      "roadmap:InfinityCategoryFoundations §11.3.11 (tag 02HG)",
+      "tauceti:SSet.coslice"
+     ],
+     "api": [],
+     "tests": []
+    },
+    {
+     "id": "6.2.1",
+     "kind": "theorem",
+     "name": "SSet.QCat.isInitial_iff_isUnit",
+     "statement": "Prove that units are initial objects (no numbered statement in the sources; Kerodon, Cor. 6.1.3.3, tag 02D7, is its homotopy-category shadow). (1) If `(G, η)` is an object of `A_F` with `η` the unit of an adjunction, it is an initial object of `A_F`. (2) If `F` admits a right adjoint, an object `(G, η)` of `A_F` is initial if and only if `η` is the unit of an adjunction. (3) The same two statements hold for `B_G` and units `η` exhibiting `F` as a left adjoint of `G`.",
+     "hypotheses": [],
+     "locator": {
+      "source": "Kerodon",
+      "where": "no numbered statement in the sources; Kerodon, Cor. 6.1.3.3, tag 02D7, is its homotopy-category shadow"
+     },
+     "prerequisites": [
+      "target:1.2.1",
+      "target:2.2.1",
+      "target:2.2.4",
+      "target:3.1.1",
+      "roadmap:InfinityCategoryFoundations §5.6 (tag 018K)",
+      "roadmap:InfinityCategoryFoundations §10.3.9 (tag 01KU)",
+      "roadmap:InfinityCategoryFoundations §10.4.10 (tag 02R3)",
+      "roadmap:InfinityCategoryFoundations §11.3.1 (tag 02H7)",
+      "roadmap:InfinityCategoryFoundations §11.3.9 (tag 02HN)",
+      "tauceti:SSet.comma"
+     ],
+     "api": [],
+     "tests": [
+      {
+       "name": "6.2.1 Check 1",
+       "kind": "non-example",
+       "statement": "The right-adjoint hypothesis in (2) is needed: for `F : Δ[0] → Δ[1]` the vertex `1`, `A_F` is a point, so its unique object `(const, id)` is initial, but `id` is not a unit, since a counit `F ∘ G → id_{Δ[1]}` would need an edge `1 → 0` of `Δ[1]`."
+      }
+     ]
+    },
+    {
+     "id": "6.2.2",
+     "kind": "theorem",
+     "name": "SSet.QCat.units_empty_or_contractible",
+     "statement": "Prove that the choices of a right adjoint with its unit form a contractible space (Kerodon, Warning 6.2.1.20, tag 02F4; HTT, Rem. 5.2.2.2, p. 340). For a functor `F : C → D` of ∞-categories, the full simplicial subset `A_F^{unit} ⊆ A_F` on the pairs `(G, η)` with `η` the unit of an adjunction is either empty or a contractible Kan complex; it is nonempty if and only if `F` admits a right adjoint. The same holds for the pairs `(G, ε)` with `ε` a counit, in the comma of postcomposition with `F` over `id_D` (the slice form), and dually, for `G : D → C`, for the pairs `(F, η)` in `B_G` and `(F, ε)`. This is a headline of `Suggested.lean`.",
+     "hypotheses": [
+      "For a functor `F : C → D` of ∞-categories, the full simplicial subset `A_F^{unit} ⊆ A_F` on the pairs `(G, η)` with `η` the unit of an adjunction is either empty or a contractible Kan complex;"
+     ],
+     "locator": {
+      "source": "Kerodon",
+      "where": "Kerodon, Warning 6.2.1.20, tag 02F4; HTT, Rem. 5.2.2.2, p. 340"
+     },
+     "prerequisites": [
+      "target:2.1.2",
+      "target:6.2.1",
+      "roadmap:InfinityCategoryFoundations §11.3.8 (tag 02HM)",
+      "tauceti:SSet.fullEnhancedSubcategory",
+      "tauceti:SSet.KanComplex",
+      "tauceti:SSet.IsWeaklyContractible"
+     ],
+     "api": [],
+     "tests": [
+      {
+       "name": "6.2.2 Check 1",
+       "kind": "non-example",
+       "statement": "The space of right adjoints alone is not contractible (the filed form of this statement is false). Let `G₀` be a group with nontrivial centre, for instance `ℤ/2`, and `C = D = N(BG₀)`, `F = id`. The right adjoints of `F` are the functors isomorphic to `id`, and the full subcategory of `Fun(N(BG₀), N(BG₀))^≃ ≅ N(Fun(BG₀, BG₀)^≃)` on them is the component of `id`, a groupoid with one isomorphism class whose automorphism group is the group of natural automorphisms of `id_{BG₀}`, the centre `Z(G₀) = ℤ/2`; its `π₁` is `ℤ/2 ≠ 0`. The pairs `(G, η)` form a contractible Kan complex by §6.2.2."
+      }
+     ],
+     "headline": true
+    },
+    {
+     "id": "6.2.3",
+     "kind": "theorem",
+     "name": "SSet.QCat.leftAdjointsCoreHomotopyEquivRightAdjointsCore",
+     "statement": "Prove that the cores of left and right adjoints are homotopy equivalent (HTT, Prop. 5.2.6.2, p. 360, on cores; Kerodon, Rem. 6.2.1.19, tag 02F3, on `π₀`). Let `Adj(C, D)` be the full simplicial subset of `(Fun(C, D) × Fun(D, C)) ×_{Fun(C, C)} Fun(C, C)_{id_C/}` (the pullback of the coslice along `(F, G) ↦ G ∘ F`) on the triples `(F, G, η)` with `η` a unit. The projections `Adj(C, D)^≃ → LFun(C, D)^≃` and `Adj(C, D)^≃ → RFun(D, C)^≃` are trivial Kan fibrations; hence there is a homotopy equivalence `LFun(C, D)^≃ ≃ RFun(D, C)^≃` carrying each functor to a right adjoint of it, which on `π₀` is the bijection of §2.2.2 (3). This is a headline of `Suggested.lean`.",
+     "hypotheses": [
+      "Let `Adj(C, D)` be the full simplicial subset of `(Fun(C, D) × Fun(D, C)) ×_{Fun(C, C)} Fun(C, C)_{id_C/}` (the pullback of the coslice along `(F, G) ↦ G ∘ F`) on the triples `(F, G, η)` with `η` a unit."
+     ],
+     "locator": {
+      "source": "HTT",
+      "where": "HTT, Prop. 5.2.6.2, p. 360, on cores; Kerodon, Rem. 6.2.1.19, tag 02F3, on `π₀`"
+     },
+     "prerequisites": [
+      "target:2.1.2",
+      "target:2.2.2",
+      "target:6.2.2",
+      "roadmap:InfinityCategoryFoundations §1.3.15 (tag 00ZP)",
+      "roadmap:InfinityCategoryFoundations §5.6 (tag 018K)",
+      "roadmap:InfinityCategoryFoundations §7.1 (tag 01H0)",
+      "roadmap:InfinityCategoryFoundations §7.2.20 (tag 01F4)",
+      "tauceti:SSet.core",
+      "tauceti:SSet.coslice",
+      "tauceti:SSet.CategoricalFibration.fibration_core_map"
+     ],
+     "api": [],
+     "tests": [],
+     "headline": true
+    }
+   ]
+  },
+  {
+   "key": "7",
+   "title": "∞-categories with short morphisms",
+   "targets": [
+    {
+     "id": "7.1.1",
+     "kind": "definition",
+     "name": "SSet.IsOptimalFactorization",
+     "statement": "Define optimal factorizations (Kerodon, Def. 6.2.7.1, tag 03XC; Ex. 6.2.7.2, tag 03XE; Ex. 6.2.7.3, tag 03XF). An `S`-optimal factorization of `f : X → Z` is a 2-simplex of `C` with edges `g : X → Y`, `s : Y → Z` and `f`, with `s ∈ S`, such that, writing `g̃ : X̃ → Ỹ` for the corresponding morphism of the slice `C_{/Z}`, composition with `g̃` induces homotopy equivalences `Hom_{C/Z}(Ỹ, Ỹ′) → Hom_{C/Z}(X̃, Ỹ′)` for every object `Ỹ′` of `C_{/Z}` given by a morphism `s′ : Y′ → Z` of `S`.",
+     "hypotheses": [],
+     "locator": {
+      "source": "Kerodon",
+      "where": "Kerodon, Def. 6.2.7.1, tag 03XC; Ex. 6.2.7.2, tag 03XE; Ex. 6.2.7.3, tag 03XF"
+     },
+     "prerequisites": [
+      "roadmap:InfinityCategoryFoundations §10.1 (tag 01J5)",
+      "roadmap:InfinityCategoryFoundations §10.4 (tag 01PQ)",
+      "tauceti:SSet.slice"
+     ],
+     "api": [
+      {
+       "name": "7.1.1 API 1",
+       "role": "API",
+       "statement": "for the nerve of a category, an `S`-optimal factorization is a factorization `f = s ∘ g` with `s ∈ S`, universal among such factorizations (Ex. 6.2.7.2)"
+      }
+     ],
+     "tests": []
+    },
+    {
+     "id": "7.1.2",
+     "kind": "definition",
+     "name": "SSet.IsShortMorphismClass",
+     "statement": "Define classes of short morphisms and the simplicial subset they span (Kerodon, Def. 6.2.7.4, tag 03XG; Rem. 6.2.7.5, tag 03XH; Notation 6.2.7.6, tag 03XJ; Rem. 6.2.7.7, tag 03XK; Rem. 6.2.7.8, tag 03XL; Rem. 6.2.7.9, tag 03XM). `S` is a class of short morphisms for `C` if (1) it contains every identity; (2) in a 2-simplex with edges `f″ : X → Y`, `f′ : Y → Z` and `f : X → Z`, if `f` and `f′` are in `S` then so is `f″`; (3) every morphism has an `S`-optimal factorization; (4) every morphism is a composite of morphisms in `S`. `C^short ⊆ C` is the simplicial subset of the simplices `σ` with `σ(i) → σ(j)` in `S` for all `i ≤ j`.",
+     "hypotheses": [],
+     "locator": {
+      "source": "Kerodon",
+      "where": "Kerodon, Def. 6.2.7.4, tag 03XG; Rem. 6.2.7.5, tag 03XH; Notation 6.2.7.6, tag 03XJ; Rem. 6.2.7.7, tag 03XK; Rem. 6.2.7.8, tag 03XL; Rem. 6.2.7.9, tag 03XM"
+     },
+     "prerequisites": [
+      "target:4.1.2",
+      "target:7.1.1",
+      "tauceti:SSet.slice",
+      "tauceti:SSet.fullEnhancedSubcategory"
+     ],
+     "api": [
+      {
+       "name": "7.1.2 API 1",
+       "role": "API",
+       "statement": "`S` is closed under homotopy (Rem. 6.2.7.5)"
+      },
+      {
+       "name": "7.1.2 API 2",
+       "role": "API",
+       "statement": "a simplex lies in `C^short` exactly when every `σ(i) → σ(n)` is in `S` (Rem. 6.2.7.7)"
+      },
+      {
+       "name": "7.1.2 API 3",
+       "role": "API",
+       "statement": "for every object `Z`, `C^short_{/Z}` is the full subcategory of `C_{/Z}` on the morphisms of `S`, and condition (3) is equivalent to the reflectivity of these full subcategories for all `Z` (Rem. 6.2.7.8, Rem. 6.2.7.9)"
+      }
+     ],
+     "tests": [
+      {
+       "name": "7.1.2 Check 1",
+       "kind": "non-example",
+       "statement": "`C^short` is not an ∞-category unless `S` contains every morphism (Rem. 6.2.7.8): for `C = Δ[2]` and `S` the identities with the edges `0 → 1` and `1 → 2`, `C^short` is the spine `Δ[1] ∪_{Δ[0]} Δ[1]`, in which the inner horn `Λ[2, 1]` has no filler."
+      }
+     ]
+    },
+    {
+     "id": "7.1.3",
+     "kind": "definition",
+     "name": "SSet.IsShortMorphismClass.length",
+     "statement": "Define the length of a morphism and prove its behaviour under optimal factorization (Kerodon, Notation 6.2.7.12, tag 03XQ; Lemma 6.2.7.13, tag 03XR). The `S`-length `ℓ(f)` is the least `n` such that `f` is the long edge of an `n`-simplex whose spine lies in `C^short`; `ℓ(f) = 0` exactly for identities and `ℓ(f) ≤ 1` exactly for `f ∈ S`. For a 2-simplex with edges `g`, `s ∈ S` and `f`: (a) if `ℓ(f) ≥ 1` then `ℓ(g) ≤ ℓ(f)`; (b) if `ℓ(f) ≥ 2` and the factorization is `S`-optimal then `ℓ(g) = ℓ(f) − 1`.",
+     "hypotheses": [
+      "For a 2-simplex with edges `g`, `s ∈ S` and `f`: (a) if `ℓ(f) ≥ 1` then `ℓ(g) ≤ ℓ(f)`;"
+     ],
+     "locator": {
+      "source": "Kerodon",
+      "where": "Kerodon, Notation 6.2.7.12, tag 03XQ; Lemma 6.2.7.13, tag 03XR"
+     },
+     "prerequisites": [
+      "target:7.1.2"
+     ],
+     "api": [],
+     "tests": []
+    },
+    {
+     "id": "7.1.4",
+     "kind": "definition",
+     "name": "SSet.IsShortMorphismClass.expansion",
+     "statement": "Define priorities and construct the elementary expansions (Kerodon, Notation 6.2.7.14, tag 03XT; Lemma 6.2.7.15, tag 03XU). The priority `pr(σ)` of an `n`-simplex is the least `p` with `σ(q) → σ(n)` in `S` for `p ≤ q ≤ n`; it is `0` exactly on `C^short`. There is a function `σ ↦ σ⁺` from the `n`-simplices not in `C^short` to `(n + 1)`-simplices satisfying Kerodon's conditions (1)–(4): the face formulas `d_{pr(σ)}(σ⁺) = σ` and `d_i(σ⁺) = (d_{i−1}σ)⁺` for `pr(σ) < i ≤ n`, compatibility with degeneracies, `(τ⁺)⁺ = s_p(τ⁺)` for `pr(τ) = p > 0`, and `S`-optimality of the last 2-dimensional face when `pr(σ) = n`.",
+     "hypotheses": [],
+     "locator": {
+      "source": "Kerodon",
+      "where": "Kerodon, Notation 6.2.7.14, tag 03XT; Lemma 6.2.7.15, tag 03XU"
+     },
+     "prerequisites": [
+      "target:4.1.3",
+      "target:7.1.2",
+      "target:7.1.3",
+      "roadmap:InfinityCategoryFoundations §5.6 (tag 02LJ)"
+     ],
+     "api": [],
+     "tests": []
+    },
+    {
+     "id": "7.1.5",
+     "kind": "theorem",
+     "name": "SSet.IsShortMorphismClass.innerAnodyne_short",
+     "statement": "Prove the theorem on short morphisms (Kerodon, Thm 6.2.7.10, tag 03XN). If `S` is a class of short morphisms for `C`, the inclusion `C^short ⊆ C` is inner anodyne.",
+     "hypotheses": [
+      "If `S` is a class of short morphisms for `C`, the inclusion `C^short ⊆ C` is inner anodyne."
+     ],
+     "locator": {
+      "source": "Kerodon",
+      "where": "Kerodon, Thm 6.2.7.10, tag 03XN"
+     },
+     "prerequisites": [
+      "target:7.1.3",
+      "target:7.1.4",
+      "roadmap:InfinityCategoryFoundations §1.1 (tag 03X4)",
+      "roadmap:InfinityCategoryFoundations §5.2 (tag 01BP)",
+      "roadmap:InfinityCategoryFoundations §14.0 (tag 03QV)",
+      "mathlib:SSet.innerAnodyneExtensions"
+     ],
+     "api": [],
+     "tests": [
+      {
+       "name": "7.1.5 Check 1",
+       "kind": "compatibility",
+       "statement": "Paths in a graph (Kerodon, Ex. 6.2.7.11, tag 03XP): for a directed graph `G` and `C = N(Path[G])` with `S` the identities and the indecomposable morphisms, `S` is a class of short morphisms and `C^short = G`, so §7.1.5 says that `G ⊆ N(Path[G])` is inner anodyne. For `G` a single edge, `C = Δ[1]` and `C^short = C`; for `G` the path with two edges, `C = Δ[2]` and `C^short` is the spine, and the inclusion of the spine into `Δ[2]` is the inner horn inclusion `Λ[2, 1] ⊆ Δ[2]`."
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "key": "8",
+   "title": "Localizations of simplicial sets",
+   "targets": [
+    {
+     "id": "8.1.1",
+     "kind": "theorem",
+     "name": "SSet.functorsInverting_eq_top_of_kanComplex",
+     "statement": "Prove the elementary properties of the ∞-categories of functors inverting `W` (Kerodon, Notation 6.3.1.1, tag 01MF; Ex. 6.3.1.3, tag 01MH; Ex. 6.3.1.4, tag 01MJ; Ex. 6.3.1.5, tag 01MK; Ex. 6.3.1.6, tag 01ML; Rem. 6.3.1.7, tag 01MM; Rem. 6.3.1.8, tag 01MN). For an ∞-category `E`, Kerodon's `Fun(C[W⁻¹], E)` is Tau Ceti's `SSet.functorsInverting W E`. Prove: it is replete in `Fun(C, E)`; it is all of `Fun(C, E)` when `W` consists of degenerate edges or when `E` is a Kan complex; for `C = Δ[1]` and `W` its nondegenerate edge it is `Isom(E)` (Tau Ceti `SSet.isom`); for a simplicial set `B` the isomorphism `Fun(C, Fun(B, E)) ≅ Fun(B, Fun(C, E))` restricts to `Fun(C[W⁻¹], Fun(B, E)) ≅ Fun(B, Fun(C[W⁻¹], E))`; and for an ordinary category `𝒜`, `Fun(C[W⁻¹], N(𝒜))` is isomorphic to the nerve of the category of functors `hC ⥤ 𝒜` inverting the classes `[W]`, that is to `N(Fun(W⁻¹hC, 𝒜))` for Mathlib's localization `W⁻¹hC`.",
+     "hypotheses": [
+      "For an ∞-category `E`, Kerodon's `Fun(C[W⁻¹], E)` is Tau Ceti's `SSet.functorsInverting W E`."
+     ],
+     "locator": {
+      "source": "Kerodon",
+      "where": "Kerodon, Notation 6.3.1.1, tag 01MF; Ex. 6.3.1.3, tag 01MH; Ex. 6.3.1.4, tag 01MJ; Ex. 6.3.1.5, tag 01MK; Ex. 6.3.1.6, tag 01ML; Rem. 6.3.1.7, tag 01MM; Rem. 6.3.1.8, tag 01MN"
+     },
+     "prerequisites": [
+      "roadmap:InfinityCategoryFoundations §7.2 (tags 01DK, 02BY)",
+      "roadmap:InfinityCategoryFoundations §7.9.4 (tag 01P0)",
+      "tauceti:SSet.functorsInverting",
+      "tauceti:SSet.Edge.isEquivalence_of_kanComplex",
+      "tauceti:SSet.isEquivalence_ihomHoFunctor_nerve",
+      "mathlib:CategoryTheory.MorphismProperty.Localization"
+     ],
+     "api": [],
+     "tests": []
+    },
+    {
+     "id": "8.1.2",
+     "kind": "theorem",
+     "name": "SSet.isLocalization_tfae",
+     "statement": "Prove the agreement with Kerodon's definition and its characterizations (Kerodon, Def. 6.3.1.9, tag 01MP; Rem. 6.3.1.10, tag 01MQ; Prop. 6.3.1.13, tag 01MS). The following are equivalent: (0) `SSet.IsLocalization F W`; (1) for every ∞-category `E`, precomposition `Fun(D, E) → Fun(C, E)` is fully faithful with essential image `Fun(C[W⁻¹], E)` (Kerodon's definition); (2) for every ∞-category `E`, precomposition lands in `Fun(C[W⁻¹], E)` and is an equivalence onto it; (3) for every `E`, it lands there and induces a homotopy equivalence of cores `Fun(D, E)^≃ → Fun(C[W⁻¹], E)^≃`; (4) for every `E`, it lands there and induces a bijection `π₀(Fun(D, E)^≃) → π₀(Fun(C[W⁻¹], E)^≃)`.",
+     "hypotheses": [],
+     "locator": {
+      "source": "Kerodon",
+      "where": "Kerodon, Def. 6.3.1.9, tag 01MP; Rem. 6.3.1.10, tag 01MQ; Prop. 6.3.1.13, tag 01MS"
+     },
+     "prerequisites": [
+      "target:8.1.1",
+      "roadmap:InfinityCategoryFoundations §7.3 (tags 01DY, 01E8)",
+      "roadmap:InfinityCategoryFoundations §7.9.4 (tag 01P0)",
+      "roadmap:InfinityCategoryFoundations §12.3 (tag 01K0)",
+      "tauceti:SSet.IsLocalization",
+      "tauceti:SSet.QCat.IsCategoricalEquivalence"
+     ],
+     "api": [],
+     "tests": []
+    },
+    {
+     "id": "8.1.3",
+     "kind": "theorem",
+     "name": "SSet.IsLocalization.of_degenerate_iff",
+     "statement": "Prove the formal properties of localizations (Kerodon, Ex. 6.3.1.12, tag 01MR; Rem. 6.3.1.15, tag 05ZC; Rem. 6.3.1.16, tag 038T; Rem. 6.3.1.17, tag 01MU; Rem. 6.3.1.20, tag 01MX). (1) If `W` consists of degenerate edges, `F` is a localization at `W` if and only if it is a categorical equivalence of simplicial sets. (2) A coproduct of localizations `F_i : C_i → D_i` at `W_i` is a localization at `⋃ W_i`. (3) If `F` is a localization at `W` and `U : ℰ → E` an isofibration of ∞-categories, then for every map `D → E` precomposition with `F` is fully faithful from `Fun_{/E}(D, ℰ)` to `Fun_{/E}(C, ℰ)` with essential image the maps inverting `W`. (4) A localization is a weak homotopy equivalence. (5) For `G : D → E`, any two of: `F` is a localization at `W`; `G ∘ F` is a localization at `W`; `G` is a categorical equivalence of simplicial sets; imply the third.",
+     "hypotheses": [],
+     "locator": {
+      "source": "Kerodon",
+      "where": "Kerodon, Ex. 6.3.1.12, tag 01MR; Rem. 6.3.1.15, tag 05ZC; Rem. 6.3.1.16, tag 038T; Rem. 6.3.1.17, tag 01MU; Rem. 6.3.1.20, tag 01MX"
+     },
+     "prerequisites": [
+      "target:8.1.1",
+      "target:8.1.2",
+      "roadmap:InfinityCategoryFoundations §7.7.5 (tag 01EF)",
+      "roadmap:InfinityCategoryFoundations §7.9.8",
+      "roadmap:InfinityCategoryFoundations §8.2.16 (tag 01HK)",
+      "tauceti:SSet.IsLocalization.comp_iff",
+      "tauceti:SSet.IsWeakHomotopyEquivalence"
+     ],
+     "api": [],
+     "tests": []
+    },
+    {
+     "id": "8.1.4",
+     "kind": "theorem",
+     "name": "SSet.isLocalization_all_iff_kanComplex",
+     "statement": "Prove the description of localizations at all edges (Kerodon, Prop. 6.3.1.21, tag 01MY). Let `D` be an ∞-category and `W` the set of all edges of `C`. Then `F` is a localization at `W` if and only if `D` is a Kan complex and `F` is a weak homotopy equivalence.",
+     "hypotheses": [
+      "Let `D` be an ∞-category and `W` the set of all edges of `C`."
+     ],
+     "locator": {
+      "source": "Kerodon",
+      "where": "Kerodon, Prop. 6.3.1.21, tag 01MY"
+     },
+     "prerequisites": [
+      "target:8.1.2",
+      "target:8.1.3",
+      "roadmap:KanQuillen §2.2.2",
+      "roadmap:KanQuillen §2.2.3",
+      "roadmap:InfinityCategoryFoundations §7.2.13 (tag 01DA)",
+      "roadmap:InfinityCategoryFoundations §7.9.8",
+      "tauceti:SSet.IsWeakHomotopyEquivalence"
+     ],
+     "api": [],
+     "tests": [
+      {
+       "name": "8.1.4 Check 1",
+       "kind": "non-example",
+       "statement": "The nerve of the poset `ℕ` localizes at all its edges to `Δ[0]` (it has an initial vertex, so it is weakly contractible, Part InfinityCategoryFoundations §11.3.15), while `∂Δ[2] → Δ[0]` is not a localization at all edges, `∂Δ[2]` not being weakly contractible (Tau Ceti `SSet.not_isWeaklyContractible_boundary_two`)."
+      }
+     ]
+    },
+    {
+     "id": "8.1.5",
+     "kind": "theorem",
+     "name": "SSet.IsLocalization.trans",
+     "statement": "Prove transitivity and saturation (Kerodon, Prop. 6.3.1.22, tag 02LS; Cor. 6.3.1.23, tag 02LT). (1) If `F : C → C′` is a localization at `W` and `F′ : C′ → C″` a localization at `F(W′)`, then `F′ ∘ F` is a localization at `W ∪ W′`. (2) If `F` is a localization at `W` and `F(w)` is degenerate for every `w ∈ W′`, then `F` is a localization at `W ∪ W′`.",
+     "hypotheses": [],
+     "locator": {
+      "source": "Kerodon",
+      "where": "Kerodon, Prop. 6.3.1.22, tag 02LS; Cor. 6.3.1.23, tag 02LT"
+     },
+     "prerequisites": [
+      "target:8.1.1",
+      "target:8.1.2",
+      "target:8.1.3",
+      "roadmap:InfinityCategoryFoundations §8.2.17 (tag 01HJ)"
+     ],
+     "api": [],
+     "tests": []
+    },
+    {
+     "id": "8.2.1",
+     "kind": "theorem",
+     "name": "SSet.isLocalization_iff_isCategoricalPushout",
+     "statement": "Prove the pushout criterion (Kerodon, Prop. 6.3.2.4, tag 05ZD). Given a commutative square with top map `F₀ : C₀ → D₀`, a localization at `W₀`, left map `T : C₀ → C`, bottom map `F : C → D` and right map `D₀ → D`, the square is a categorical pushout square (Part InfinityCategoryFoundations §8.2) if and only if `F` is a localization at `T(W₀)`.",
+     "hypotheses": [
+      "Given a commutative square with top map `F₀ : C₀ → D₀`, a localization at `W₀`, left map `T : C₀ → C`, bottom map `F : C → D` and right map `D₀ → D`, the square is a categorical pushout square (Part InfinityCategoryFoundations §8.2) if and only if `F` is a localization at `T(W₀)`."
+     ],
+     "locator": {
+      "source": "Kerodon",
+      "where": "Kerodon, Prop. 6.3.2.4, tag 05ZD"
+     },
+     "prerequisites": [
+      "target:8.1.1",
+      "target:8.1.2",
+      "roadmap:InfinityCategoryFoundations §8.2.10 (tag 033J)",
+      "roadmap:InfinityCategoryFoundations §8.2.12 (tag 033M)",
+      "roadmap:InfinityCategoryFoundations §8.2.14 (tags 033P, 033R)",
+      "roadmap:InfinityCategoryFoundations §8.2 (categorical pushout squares, tag 01F7)"
+     ],
+     "api": [],
+     "tests": []
+    },
+    {
+     "id": "8.2.2",
+     "kind": "theorem",
+     "name": "SSet.isLocalization_collapse",
+     "statement": "Prove that collapsing edges in general position is a localization (Kerodon, Cor. 6.3.2.5, tag 05ZG; Ex. 6.3.2.6, tag 03E4). Let `D` be the quotient of `C` collapsing every edge of `W`, the pushout of `∐_{w ∈ W} Δ[1] → C` along `∐ Δ[1] → ∐ Δ[0]`. If `∐_{w ∈ W} Δ[1] → C` is a monomorphism, the quotient map `C → D` is a localization at `W`. In particular collapsing one edge with distinct endpoints is a localization at that edge.",
+     "hypotheses": [
+      "Let `D` be the quotient of `C` collapsing every edge of `W`, the pushout of `∐_{w ∈ W} Δ[1] → C` along `∐ Δ[1] → ∐ Δ[0]`.",
+      "If `∐_{w ∈ W} Δ[1] → C` is a monomorphism, the quotient map `C → D` is a localization at `W`."
+     ],
+     "locator": {
+      "source": "Kerodon",
+      "where": "Kerodon, Cor. 6.3.2.5, tag 05ZG; Ex. 6.3.2.6, tag 03E4"
+     },
+     "prerequisites": [
+      "target:8.1.3",
+      "target:8.2.1",
+      "roadmap:InfinityCategoryFoundations §8.2.31 (tags 01FF, 01FJ)",
+      "tauceti:SSet.stdSimplex.isLocalization_isTerminalObj₀_from"
+     ],
+     "api": [],
+     "tests": [
+      {
+       "name": "8.2.2 Check 1",
+       "kind": "non-example",
+       "statement": "The monomorphism hypothesis is needed: collapsing the only edge of the circle `Δ[1]/∂Δ[1]` gives `Δ[0]`, but by §8.1.4 the localization of the circle at its edge, which is all its edges, is a Kan complex weakly equivalent to the circle, whose fundamental group is `ℤ`, so it is not `Δ[0]`."
+      }
+     ]
+    },
+    {
+     "id": "8.2.3",
+     "kind": "theorem",
+     "name": "SSet.quotientDeltaThree_isCategoricalEquivalence",
+     "statement": "Prove that the quotient `Q` of `Δ[3]` is contractible (Kerodon, Cor. 6.3.2.7, tag 05ZJ; Cor. 6.3.2.8, tag 05ZK). Let `Q` be the quotient of `Δ[3]` collapsing the edges `0 → 2` and `1 → 3`. Then `Q → Δ[0]` is a categorical equivalence, and the edge `e : Δ[1] → Q` given by `1 → 2` exhibits `Q` as a localization of `Δ[1]` at its nondegenerate edge.",
+     "hypotheses": [
+      "Let `Q` be the quotient of `Δ[3]` collapsing the edges `0 → 2` and `1 → 3`."
+     ],
+     "locator": {
+      "source": "Kerodon",
+      "where": "Kerodon, Cor. 6.3.2.7, tag 05ZJ; Cor. 6.3.2.8, tag 05ZK"
+     },
+     "prerequisites": [
+      "target:8.1.3",
+      "target:8.1.4",
+      "target:8.2.2",
+      "roadmap:Straightening §1.4.2 (tag 0051)"
+     ],
+     "api": [],
+     "tests": []
+    },
+    {
+     "id": "8.2.4",
+     "kind": "construction",
+     "name": "SSet.explicitLocalization",
+     "statement": "Construct the explicit localization (Kerodon, Cor. 6.3.2.9, tag 05ZL; Rem. 6.3.2.10, tag 05ZN). The pushout `D` of `∐_{w ∈ W} Δ[1] → C` along `∐ e : ∐ Δ[1] → ∐ Q` receives a localization `C → D` at `W`; if `C` is κ-small for an infinite cardinal κ, so is `D` (`Q` has eleven nondegenerate simplices).",
+     "hypotheses": [],
+     "locator": {
+      "source": "Kerodon",
+      "where": "Kerodon, Cor. 6.3.2.9, tag 05ZL; Rem. 6.3.2.10, tag 05ZN"
+     },
+     "prerequisites": [
+      "target:8.1.3",
+      "target:8.2.1",
+      "target:8.2.3",
+      "roadmap:InfinityCategoryFoundations §8.2.31 (tag 01FJ)",
+      "roadmap:InfinityCategoryFoundations §14.1.2 (tag 03S6)"
+     ],
+     "api": [],
+     "tests": []
+    },
+    {
+     "id": "8.2.5",
+     "kind": "theorem",
+     "name": "SSet.functorialLocalization",
+     "statement": "Prove the functorial existence of localizations (Kerodon, Prop. 6.3.2.11, tag 05ZP). There is a functor from the category of pairs `(C, W)`, with morphisms the maps carrying marked edges to marked edges, to the arrow category of `SSet.{u}`, sending `(C, W)` to a localization `C → C[W⁻¹]` at `W` with `C[W⁻¹]` an ∞-category, which preserves filtered colimits.",
+     "hypotheses": [],
+     "locator": {
+      "source": "Kerodon",
+      "where": "Kerodon, Prop. 6.3.2.11, tag 05ZP"
+     },
+     "prerequisites": [
+      "target:8.2.4",
+      "roadmap:InfinityCategoryFoundations §5.2.3 (tags 01BP, 01BQ)",
+      "tauceti:SSet.IsLocalization.comp_innerAnodyneExtensions"
+     ],
+     "api": [],
+     "tests": []
+    },
+    {
+     "id": "8.2.6",
+     "kind": "theorem",
+     "name": "SSet.IsLocalization.filteredColimit",
+     "statement": "Prove that filtered colimits of localizations are localizations (Kerodon, Cor. 6.3.2.12, tag 05ZQ). If `G : D → E` is the colimit in the arrow category of a filtered diagram of localizations `G_α : D_α → E_α` at `S_α`, with transition maps carrying `S_α` into `S_β`, then `G` is a localization at the image of `⋃ S_α`.",
+     "hypotheses": [
+      "If `G : D → E` is the colimit in the arrow category of a filtered diagram of localizations `G_α : D_α → E_α` at `S_α`, with transition maps carrying `S_α` into `S_β`, then `G` is a localization at the image of `⋃ S_α`."
+     ],
+     "locator": {
+      "source": "Kerodon",
+      "where": "Kerodon, Cor. 6.3.2.12, tag 05ZQ"
+     },
+     "prerequisites": [
+      "target:8.1.3",
+      "target:8.2.5",
+      "roadmap:InfinityCategoryFoundations §13.3.7 (tags 06T2, 01HH)"
+     ],
+     "api": [],
+     "tests": []
+    },
+    {
+     "id": "8.2.7",
+     "kind": "theorem",
+     "name": "SSet.IsLocalization.essentiallySmall",
+     "statement": "Prove that localizations of small ∞-categories are small (Kerodon, Prop. 6.3.2.13, tag 05ZR). For an uncountable cardinal κ and an essentially κ-small ∞-category `C`, every localization of `C` is essentially κ-small.",
+     "hypotheses": [
+      "For an uncountable cardinal κ and an essentially κ-small ∞-category `C`, every localization of `C` is essentially κ-small."
+     ],
+     "locator": {
+      "source": "Kerodon",
+      "where": "Kerodon, Prop. 6.3.2.13, tag 05ZR"
+     },
+     "prerequisites": [
+      "target:8.2.4",
+      "target:8.2.5",
+      "roadmap:InfinityCategoryFoundations §14.1.8 (tag 05P8)",
+      "roadmap:InfinityCategoryFoundations §14.2.2",
+      "roadmap:InfinityCategoryFoundations §14.2.4 (tag 03SN)",
+      "tauceti:SSet.IsLocalization.exists_isCategoricalEquivalence"
+     ],
+     "api": [],
+     "tests": []
+    },
+    {
+     "id": "8.3.1",
+     "kind": "theorem",
+     "name": "SSet.IsLocalization.prod",
+     "statement": "Prove that localizations are stable under products (Kerodon, Prop. 6.3.4.6, tag 02LV). If `F` is a localization at `W` and `K` a simplicial set, `K × C → K × D` is a localization at the edges `(e′, e″)` with `e′` degenerate and `e″ ∈ W`.",
+     "hypotheses": [
+      "If `F` is a localization at `W` and `K` a simplicial set, `K × C → K × D` is a localization at the edges `(e′, e″)` with `e′` degenerate and `e″ ∈ W`."
+     ],
+     "locator": {
+      "source": "Kerodon",
+      "where": "Kerodon, Prop. 6.3.4.6, tag 02LV"
+     },
+     "prerequisites": [
+      "target:8.1.1",
+      "target:8.1.2",
+      "roadmap:InfinityCategoryFoundations §7.2 (tag 01DK)"
+     ],
+     "api": [],
+     "tests": []
+    },
+    {
+     "id": "8.3.2",
+     "kind": "theorem",
+     "name": "SSet.IsLocalization.natIsoFunctorsInverting",
+     "statement": "Prove the naturality of the universal property in the target (no numbered statement in the sources; Kerodon, Prop. 6.3.1.13, tag 01MS, is its componentwise form). Let `F : C → D` be a localization at `W` with `C`, `D` in `SSet.{u}`. The assignments `E ↦ Fun(D, E)` and `E ↦ Fun(C[W⁻¹], E)` are simplicial functors from the simplicial category `QCat` of ∞-categories (Part Straightening §3.1.1) to itself, acting on the Kan complexes `Fun(E, E′)^≃` by postcomposition, and precomposition with `F` is a simplicial natural transformation between them. Its image under the homotopy coherent nerve is an isomorphism `Fun(D, −) ≅ Fun(C[W⁻¹], −)` of the ∞-category `Fun(QC, QC)`.",
+     "hypotheses": [
+      "Let `F : C → D` be a localization at `W` with `C`, `D` in `SSet.{u}`."
+     ],
+     "locator": {
+      "source": "Kerodon",
+      "where": "no numbered statement in the sources; Kerodon, Prop. 6.3.1.13, tag 01MS, is its componentwise form"
+     },
+     "prerequisites": [
+      "target:8.1.2",
+      "roadmap:Straightening §3.1.1 (tag 0209)",
+      "roadmap:Straightening §7.0.1 (tags 00L4, 00KZ)",
+      "mathlib:CategoryTheory.EnrichedFunctor"
+     ],
+     "api": [],
+     "tests": []
+    }
+   ]
+  },
+  {
+   "key": "9",
+   "title": "Reflective localizations and local objects",
+   "targets": [
+    {
+     "id": "9.1.1",
+     "kind": "definition",
+     "name": "SSet.IsLocalizationFunctor",
+     "statement": "Define localization functors (Kerodon, Def. 6.3.3.1, tag 04JG; Prop. 6.3.3.3, tag 04JH). A functor `F : C → D` is a localization functor if it is a localization at some collection of morphisms. Prove: `F` is a localization functor if and only if it is a localization at the collection `W_F` of all morphisms `w` with `F(w)` an isomorphism.",
+     "hypotheses": [],
+     "locator": {
+      "source": "Kerodon",
+      "where": "Kerodon, Def. 6.3.3.1, tag 04JG; Prop. 6.3.3.3, tag 04JH"
+     },
+     "prerequisites": [
+      "target:8.1.1",
+      "target:8.1.2"
+     ],
+     "api": [],
+     "tests": [
+      {
+       "name": "9.1.1 Check 1",
+       "kind": "non-example",
+       "statement": "For a Kan complex `C`, the projection `C → Δ[0]` is a localization functor exactly when `C` is contractible (Kerodon, Rem. 6.3.3.2, tag 06TD, through §8.1.4 and the description of `W_F` as all edges): it is one for `C = Δ[0]` and not for a Kan complex weakly equivalent to `∂Δ[2]` (Tau Ceti `SSet.not_isWeaklyContractible_boundary_two`), although both projections are essentially surjective and full on homotopy categories."
+      }
+     ]
+    },
+    {
+     "id": "9.1.2",
+     "kind": "definition",
+     "name": "SSet.IsReflectiveLocalization",
+     "statement": "Define reflective localization functors (Kerodon, Def. 6.3.3.4, tag 02G9; Rem. 6.3.3.5, tag 04JJ; Rem. 6.3.3.6, tag 04JK; HTT, Def. 5.2.7.2, p. 365). `F : C → D` is a reflective localization functor if it admits a fully faithful right adjoint.",
+     "hypotheses": [],
+     "locator": {
+      "source": "Kerodon",
+      "where": "Kerodon, Def. 6.3.3.4, tag 02G9; Rem. 6.3.3.5, tag 04JJ; Rem. 6.3.3.6, tag 04JK; HTT, Def. 5.2.7.2, p. 365"
+     },
+     "prerequisites": [
+      "target:4.3.1",
+      "tauceti:SSet.IsFullyFaithful"
+     ],
+     "api": [
+      {
+       "name": "9.1.2 API 1",
+       "role": "API",
+       "statement": "equivalently, some counit `ε : F ∘ G → id_D` is an isomorphism, or `F` has a right adjoint `G` with `F ∘ G` an equivalence (§4.3.1); the essential image of `G` is then reflective; and for a unit `η`, every `F(η_X)` is an isomorphism (Rem. 6.3.3.6)"
+      }
+     ],
+     "tests": []
+    },
+    {
+     "id": "9.1.3",
+     "kind": "theorem",
+     "name": "SSet.isReflectiveLocalization_iff",
+     "statement": "Prove that reflective localizations are the localization functors with a right adjoint (Kerodon, Prop. 6.3.3.7, tag 04JL; Rem. 6.3.3.8, tag 05ZS; Variant 6.3.3.9, tag 04JR; HTT, Prop. 5.2.7.12, p. 368). For `F : C → D` the following are equivalent: (1) `F` admits a fully faithful right adjoint; (2) `F` is a localization functor and admits a right adjoint. If they hold, `F` is a localization at `W_F`. Dually, `F` admits a fully faithful left adjoint if and only if it is a localization functor with a left adjoint. This is a headline of `Suggested.lean`.",
+     "hypotheses": [
+      "For `F : C → D` the following are equivalent: (1) `F` admits a fully faithful right adjoint;",
+      "If they hold, `F` is a localization at `W_F`."
+     ],
+     "locator": {
+      "source": "Kerodon",
+      "where": "Kerodon, Prop. 6.3.3.7, tag 04JL; Rem. 6.3.3.8, tag 05ZS; Variant 6.3.3.9, tag 04JR; HTT, Prop. 5.2.7.12, p. 368"
+     },
+     "prerequisites": [
+      "target:1.3.3",
+      "target:2.1.2",
+      "target:2.2.1",
+      "target:4.3.1",
+      "target:8.1.2",
+      "target:9.1.1",
+      "target:9.1.2",
+      "roadmap:InfinityCategoryFoundations §7.2 (tag 01DK)",
+      "tauceti:SSet.IsLocalization.fullyFaithfulMapHomotopyCategoryPreApp",
+      "mathlib:CategoryTheory.Bicategory.Opposite.bicategory"
+     ],
+     "api": [],
+     "tests": [],
+     "headline": true
+    },
+    {
+     "id": "9.1.4",
+     "kind": "theorem",
+     "name": "SSet.IsReflectionFunctor.isReflectiveLocalization",
+     "statement": "Prove that reflection functors are reflective localizations (Kerodon, Ex. 6.3.3.11, tag 04JM; Rem. 6.3.3.12, tag 04JN; Rem. 6.3.3.13, tag 04JP). (1) If `C′ ⊆ C` is reflective and `L : C → C′` a reflection functor, `L` is a reflective localization and a localization at the `C′`-local equivalences. (2) Every reflective localization `F : C → D` is, up to the equivalence of `D` with the essential image of its right adjoint, of this form. (3) If `F` is a reflective localization, `G : D → E` is a reflective localization if and only if `G ∘ F` is.",
+     "hypotheses": [],
+     "locator": {
+      "source": "Kerodon",
+      "where": "Kerodon, Ex. 6.3.3.11, tag 04JM; Rem. 6.3.3.12, tag 04JN; Rem. 6.3.3.13, tag 04JP"
+     },
+     "prerequisites": [
+      "target:2.2.2",
+      "target:4.2.1",
+      "target:4.2.3",
+      "target:4.3.1",
+      "target:9.1.3",
+      "roadmap:InfinityCategoryFoundations §12.1 (tag 01JH)"
+     ],
+     "api": [],
+     "tests": [
+      {
+       "name": "9.1.4 Check 1",
+       "kind": "non-example",
+       "statement": "Composites of localization functors need not be localization functors (Kerodon, Warning 6.3.3.14, tag 04JQ), while composites of reflective localizations are (§9.1.4 (3)): this tells (3) apart from its analogue for arbitrary localization functors."
+      },
+      {
+       "name": "9.1.4 Check 2",
+       "kind": "computation",
+       "statement": "A localization functor can be reflective and coreflective with different essential images of its two adjoints (Kerodon, Warning 6.3.3.10, tag 04JS): `N([1]) → Δ[0]` has the right adjoint `1` and the left adjoint `0`."
+      }
+     ]
+    },
+    {
+     "id": "9.2.1",
+     "kind": "definition",
+     "name": "SSet.IsLocalObject",
+     "statement": "Define local objects (Kerodon, Def. 6.2.3.1, tag 02FZ; Ex. 6.2.3.2, tag 04KH; Rem. 6.2.3.3, tag 02G1; Rem. 6.2.3.4, tag 05YX; Rem. 6.2.3.5, tag 04KJ; Rem. 6.2.3.6, tag 05YY; Rem. 6.2.3.7, tag 04KR; Rem. 6.2.3.8, tag 02G2). For a morphism `w : X → Y` of `C`, an object `Z` is `w`-local if precomposition `Hom_C(Y, Z) → Hom_C(X, Z)` with `[w]` is a homotopy equivalence, and `w`-colocal if postcomposition `Hom_C(Z, X) → Hom_C(Z, Y)` is; for a collection `W`, `W`-local means `w`-local for all `w ∈ W`.",
+     "hypotheses": [
+      "For a morphism `w : X → Y` of `C`, an object `Z` is `w`-local if precomposition `Hom_C(Y, Z) → Hom_C(X, Z)` with `[w]` is a homotopy equivalence, and `w`-colocal if postcomposition `Hom_C(Z, X) → Hom_C(Z, Y)` is;"
+     ],
+     "locator": {
+      "source": "Kerodon",
+      "where": "Kerodon, Def. 6.2.3.1, tag 02FZ; Ex. 6.2.3.2, tag 04KH; Rem. 6.2.3.3, tag 02G1; Rem. 6.2.3.4, tag 05YX; Rem. 6.2.3.5, tag 04KJ; Rem. 6.2.3.6, tag 05YY; Rem. 6.2.3.7, tag 04KR; Rem. 6.2.3.8, tag 02G2"
+     },
+     "prerequisites": [
+      "target:4.1.1",
+      "roadmap:InfinityCategoryFoundations §10.1 (tags 01J5, 01JB)",
+      "roadmap:InfinityCategoryFoundations §10.4 (tags 01PQ, 02R3)"
+     ],
+     "api": [
+      {
+       "name": "9.2.1 API 1",
+       "role": "API",
+       "statement": "every object is local for an isomorphism; `W`-local objects of `C` are the `W`-colocal objects of `Cᵒᵖ`; the `W`-local objects span a replete full subcategory; `Z` is `w`-local if and only if the morphism spaces of `C_{X/}` from `w` to the objects over `Z` are contractible (Part InfinityCategoryFoundations §10.4.10, tag 02R3); every object of `C′` is `W`-local if and only if every morphism of `W` is a `C′`-local equivalence; the morphisms for which a fixed object is local contain the isomorphisms and satisfy two-out-of-three; and a morphism of `W` between `W`-local objects is an isomorphism"
+      }
+     ],
+     "tests": []
+    },
+    {
+     "id": "9.2.2",
+     "kind": "theorem",
+     "name": "SSet.IsLocalization.essImage_rightAdjoint",
+     "statement": "Prove that the essential image of a right adjoint of a localization consists of the local objects (Kerodon, Prop. 6.2.3.9, tag 06TA; Cor. 6.2.3.10, tag 06TB). (1) If `F : C → D` is a localization at `W` with a right adjoint `G`, then `G` is fully faithful and its essential image is the full subcategory of `W`-local objects. (2) If `C′ ⊆ C` is reflective and `W` the collection of `C′`-local equivalences, the `W`-local objects are the objects isomorphic to an object of `C′`; if `C′` is replete it is the full subcategory of `W`-local objects.",
+     "hypotheses": [],
+     "locator": {
+      "source": "Kerodon",
+      "where": "Kerodon, Prop. 6.2.3.9, tag 06TA; Cor. 6.2.3.10, tag 06TB"
+     },
+     "prerequisites": [
+      "target:3.1.1",
+      "target:4.3.1",
+      "target:9.1.3",
+      "target:9.1.4",
+      "target:9.2.1"
+     ],
+     "api": [],
+     "tests": []
+    },
+    {
+     "id": "9.2.3",
+     "kind": "definition",
+     "name": "SSet.IsLocalizing",
+     "statement": "Define localizing collections (Kerodon, Def. 6.2.3.11, tag 02G0; Ex. 6.2.3.12, tag 05Z0; Rem. 6.2.3.13, tag 05ZT). A collection `W` of morphisms of `C` is localizing if (1) it contains every isomorphism; (2) it has the two-out-of-three property for 2-simplices; (3) every object `X` admits a morphism `w : X → Y` in `W` with `Y` `W`-local. It is colocalizing if (1), (2) and (3′) hold, (3′) asking for `w : Y → X` in `W` with `Y` `W`-colocal.",
+     "hypotheses": [],
+     "locator": {
+      "source": "Kerodon",
+      "where": "Kerodon, Def. 6.2.3.11, tag 02G0; Ex. 6.2.3.12, tag 05Z0; Rem. 6.2.3.13, tag 05ZT"
+     },
+     "prerequisites": [
+      "target:4.1.1",
+      "target:4.1.2",
+      "target:4.2.1",
+      "target:9.1.4",
+      "target:9.2.1"
+     ],
+     "api": [
+      {
+       "name": "9.2.3 API 1",
+       "role": "API",
+       "statement": "for a reflective `C′ ⊆ C` the `C′`-local equivalences form a localizing collection; for a reflective localization `F`, `W_F` is localizing (Rem. 6.2.3.13, through §4.2.1 and §9.1.4 (2))"
+      }
+     ],
+     "tests": [
+      {
+       "name": "9.2.3 Check 1",
+       "kind": "non-example",
+       "statement": "On the poset `ℝ`, the collection `W = {x ≤ y : ⌈x⌉ = ⌈y⌉}` is localizing, with `W`-local objects exactly `ℤ` (a non-integer `c` is not local for `c ≤ ⌈c⌉`); the collection `W′ = {x ≤ y : ⌊x⌋ = ⌊y⌋}` satisfies (1) and (2), has no `W′`-local object (a real `c` is not local for `c ≤ c + δ` with `⌊c + δ⌋ = ⌊c⌋`), so it is not localizing, and it is colocalizing with `W′`-colocal objects `ℤ`. A definition of \"localizing\" by (1) and (2) alone would accept `W′`."
+      }
+     ]
+    },
+    {
+     "id": "9.2.4",
+     "kind": "theorem",
+     "name": "SSet.isReflective_of_localEquivalences",
+     "statement": "Prove the recognition lemma for local equivalences (Kerodon, Lemma 6.2.4.1, tag 05Z1). Let `C′ ⊆ C` be a full subcategory and `W` a collection of morphisms such that (0) every morphism of `W` is a `C′`-local equivalence; (1) `W` contains the isomorphisms; (2⁻) in a 2-simplex with edges `u`, `v`, `w = v ∘ u` and `v ∈ W`, `u ∈ W` if and only if `w ∈ W`; (3) every `X` admits `u : X → Y` in `W` with `Y` in `C′`. Then `C′` is reflective in `C` and `W` is the collection of `C′`-local equivalences.",
+     "hypotheses": [
+      "Let `C′ ⊆ C` be a full subcategory and `W` a collection of morphisms such that (0) every morphism of `W` is a `C′`-local equivalence;"
+     ],
+     "locator": {
+      "source": "Kerodon",
+      "where": "Kerodon, Lemma 6.2.4.1, tag 05Z1"
+     },
+     "prerequisites": [
+      "target:4.1.1",
+      "target:4.1.2"
+     ],
+     "api": [],
+     "tests": []
+    },
+    {
+     "id": "9.2.5",
+     "kind": "theorem",
+     "name": "SSet.isLocalizing_tfae",
+     "statement": "Prove the characterization of localizing collections (Kerodon, Prop. 6.2.3.14, tag 05Z2). For a collection `W` of morphisms of `C` the following are equivalent: (a) the full subcategory `C′` of `W`-local objects is reflective and `W` is the collection of `C′`-local equivalences; (b) `W` is the collection of local equivalences of some reflective subcategory; (c) `W` is localizing; (d) `W` satisfies (1), (2⁻) and (3) of §9.2.4 with `C′` the `W`-local objects. This is a headline of `Suggested.lean`.",
+     "hypotheses": [
+      "For a collection `W` of morphisms of `C` the following are equivalent: (a) the full subcategory `C′` of `W`-local objects is reflective and `W` is the collection of `C′`-local equivalences;"
+     ],
+     "locator": {
+      "source": "Kerodon",
+      "where": "Kerodon, Prop. 6.2.3.14, tag 05Z2"
+     },
+     "prerequisites": [
+      "target:9.2.1",
+      "target:9.2.3",
+      "target:9.2.4"
+     ],
+     "api": [],
+     "tests": [],
+     "headline": true
+    },
+    {
+     "id": "9.2.6",
+     "kind": "theorem",
+     "name": "SSet.localizingEquivReflective",
+     "statement": "Prove the classification of reflective subcategories (Kerodon, Cor. 6.2.3.15, tag 02G8; Cor. 6.2.3.16, tag 06TC; Notation 6.2.3.17, tag 02G4; Warning 6.2.3.18, tag 02G6). (1) Sending a localizing collection `W` to the full subcategory of `W`-local objects is a bijection from localizing collections of morphisms of `C` to replete reflective subcategories of `C`, with inverse `C′ ↦` the `C′`-local equivalences. (2) If `W` is localizing and `C′` its local objects, `C′` is reflective, the inclusion has a left adjoint `L`, a morphism `w` is in `W` if and only if `L(w)` is an isomorphism, and `L` is a localization at `W`; the full subcategory `C′` is written `C[W⁻¹]`. (3) If `W` is both localizing and colocalizing, the full subcategories of `W`-local and of `W`-colocal objects are both equivalent to `C[W⁻¹]` through a localization `C → C[W⁻¹]`, and they need not coincide.",
+     "hypotheses": [],
+     "locator": {
+      "source": "Kerodon",
+      "where": "Kerodon, Cor. 6.2.3.15, tag 02G8; Cor. 6.2.3.16, tag 06TC; Notation 6.2.3.17, tag 02G4; Warning 6.2.3.18, tag 02G6"
+     },
+     "prerequisites": [
+      "target:4.2.1",
+      "target:4.2.4",
+      "target:9.1.3",
+      "target:9.1.4",
+      "target:9.2.2",
+      "target:9.2.5"
+     ],
+     "api": [],
+     "tests": [
+      {
+       "name": "9.2.6 Check 1",
+       "kind": "computation",
+       "statement": "For `C = N([1])` and `W` all morphisms, `W` is localizing and colocalizing; the `W`-local objects are `{1}` and the `W`-colocal objects `{0}`: two different full subcategories, both equivalent to `Δ[0]` (Warning 6.2.3.18)."
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "key": "10",
+   "title": "Reflective subcategories of fibrations",
+   "targets": [
+    {
+     "id": "10.1.1",
+     "kind": "theorem",
+     "name": "SSet.IsReflective.pullback_coCartesianFibration",
+     "statement": "Prove that reflective subcategories pull back along cocartesian fibrations (Kerodon, Prop. 6.2.4.2, tag 02SV). Let `U` be a cocartesian fibration and `C′ ⊆ C` reflective. Then `E′ = C′ ×_C E` is reflective in `E`, and a morphism `w` of `E` is an `E′`-local equivalence if and only if it is `U`-cocartesian and `U(w)` is a `C′`-local equivalence.",
+     "hypotheses": [
+      "Let `U` be a cocartesian fibration and `C′ ⊆ C` reflective."
+     ],
+     "locator": {
+      "source": "Kerodon",
+      "where": "Kerodon, Prop. 6.2.4.2, tag 02SV"
+     },
+     "prerequisites": [
+      "target:4.1.1",
+      "target:4.1.2",
+      "target:9.2.4",
+      "roadmap:CartesianFibrations §1.1.3 (tag 01TB)",
+      "roadmap:CartesianFibrations §1.2.1 (tag 01TL)",
+      "roadmap:CartesianFibrations §1.2.4 (tag 01TS)",
+      "roadmap:CartesianFibrations §1.3.1 (tag 01UA)",
+      "roadmap:InfinityCategoryFoundations §2.1.13",
+      "roadmap:InfinityCategoryFoundations §10.4.5 (tag 01PK)"
+     ],
+     "api": [],
+     "tests": []
+    },
+    {
+     "id": "10.1.2",
+     "kind": "theorem",
+     "name": "SSet.IsReflective.of_fibers_coCartesianFibration",
+     "statement": "Prove that fiberwise reflective subcategories assemble along cocartesian fibrations (Kerodon, Prop. 6.2.4.3, tag 05Z4; Rem. 6.2.4.4, tag 05Z5). Let `U` be a cocartesian fibration and `E′ ⊆ E` a full subcategory such that (a) each `E′_C` is reflective in `E_C` and (b) each covariant transport functor `f_! : E_C → E_D` carries `E′_C`-local equivalences to `E′_D`-local equivalences. Then `E′` is reflective in `E`, every `E′_C`-reflection in `E_C` is an `E′`-reflection, and a morphism `w : X → Z` with factorization `X → X′ → Z`, the first edge `U`-cocartesian and the second in `E_{U(Z)}`, is an `E′`-local equivalence if and only if `U(w)` is an isomorphism and the second edge is an `E′_{U(Z)}`-local equivalence.",
+     "hypotheses": [
+      "Let `U` be a cocartesian fibration and `E′ ⊆ E` a full subcategory such that (a) each `E′_C` is reflective in `E_C` and (b) each covariant transport functor `f_! : E_C → E_D` carries `E′_C`-local equivalences to `E′_D`-local equivalences."
+     ],
+     "locator": {
+      "source": "Kerodon",
+      "where": "Kerodon, Prop. 6.2.4.3, tag 05Z4; Rem. 6.2.4.4, tag 05Z5"
+     },
+     "prerequisites": [
+      "target:4.1.1",
+      "target:4.1.2",
+      "roadmap:CartesianFibrations §1.2.3 (tag 01TQ)",
+      "roadmap:CartesianFibrations §1.2.9 (tag 01U5)",
+      "roadmap:CartesianFibrations §3.1.6 (tag 01VS)",
+      "roadmap:InfinityCategoryFoundations §1.3.13 (tag 00ZN)",
+      "roadmap:InfinityCategoryFoundations §10.1.9",
+      "roadmap:InfinityCategoryFoundations §10.4.5 (tag 01PK)"
+     ],
+     "api": [],
+     "tests": []
+    },
+    {
+     "id": "10.1.3",
+     "kind": "theorem",
+     "name": "SSet.IsReflective.of_fibers_cartesianFibration",
+     "statement": "Prove the counterpart for cartesian fibrations (Kerodon, Prop. 6.2.4.5, tag 05Z6; Warning 6.2.4.6, tag 05Z7; Rem. 6.2.4.7, tag 05Z8). Let `U` be a cartesian fibration and `E′ ⊆ E` a full subcategory such that (a) each `E′_C` is reflective in `E_C` and (b) for each `f : C → D` some contravariant transport functor `f^* : E_D → E_C` carries `E′_D` into `E′_C` (for replete `E′` then every one does). Then `E′` is reflective in `E`, every `E′_C`-reflection is an `E′`-reflection, and a morphism `w : X → Z` with factorization `X → Y → Z`, the first edge in `E_{U(X)}` and the second `U`-cartesian, is an `E′`-local equivalence if and only if `U(w)` is an isomorphism and the first edge is an `E′_{U(X)}`-local equivalence.",
+     "hypotheses": [
+      "Let `U` be a cartesian fibration and `E′ ⊆ E` a full subcategory such that (a) each `E′_C` is reflective in `E_C` and (b) for each `f : C → D` some contravariant transport functor `f^* : E_D → E_C` carries `E′_D` into `E′_C` (for replete `E′` then every one does)."
+     ],
+     "locator": {
+      "source": "Kerodon",
+      "where": "Kerodon, Prop. 6.2.4.5, tag 05Z6; Warning 6.2.4.6, tag 05Z7; Rem. 6.2.4.7, tag 05Z8"
+     },
+     "prerequisites": [
+      "target:4.1.1",
+      "target:4.1.2",
+      "target:10.1.2",
+      "roadmap:CartesianFibrations §1.2.3 (tag 01TQ)",
+      "roadmap:CartesianFibrations §3.1.9 (tag 019X)"
+     ],
+     "api": [],
+     "tests": []
+    },
+    {
+     "id": "10.1.4",
+     "kind": "theorem",
+     "name": "SSet.homotopyFiberProduct_isReflective",
+     "statement": "Prove that homotopy fiber products are reflective in oriented fiber products (Kerodon, Cor. 6.2.4.8, tag 05Z9). Let `F₀ : C₀ → C` be a cocartesian fibration, `F₁ : C₁ → C` a functor and `E = C₀ ×⃗_C C₁` the oriented fiber product (Part InfinityCategoryFoundations §10.3.1). Then the homotopy fiber product `C₀ ×^h_C C₁` (Part InfinityCategoryFoundations §2.1.2, read as the full subcategory of `E` on the objects whose arrow is an isomorphism) is reflective in `E`, and a morphism of `E` is a local equivalence for it if and only if its image in `C₀` is `F₀`-cocartesian and its image in `C₁` is an isomorphism.",
+     "hypotheses": [
+      "Let `F₀ : C₀ → C` be a cocartesian fibration, `F₁ : C₁ → C` a functor and `E = C₀ ×⃗_C C₁` the oriented fiber product (Part InfinityCategoryFoundations §10.3.1)."
+     ],
+     "locator": {
+      "source": "Kerodon",
+      "where": "Kerodon, Cor. 6.2.4.8, tag 05Z9"
+     },
+     "prerequisites": [
+      "target:4.1.2",
+      "target:10.1.1",
+      "target:10.1.2",
+      "roadmap:CartesianFibrations §7.4.3 (tag 0478)",
+      "roadmap:InfinityCategoryFoundations §2.1.2 (tag 010B)",
+      "roadmap:InfinityCategoryFoundations §10.3.1 (tag 01KF)",
+      "roadmap:InfinityCategoryFoundations §11.3.12 (tag 02J2)"
+     ],
+     "api": [],
+     "tests": []
+    },
+    {
+     "id": "10.1.5",
+     "kind": "theorem",
+     "name": "SSet.isom_isReflective",
+     "statement": "Prove the case of left fibrations and of arrow ∞-categories (Kerodon, Cor. 6.2.4.9, tag 05ZA; Ex. 6.2.4.10, tag 05ZB). If in §10.1.4 `F₀` is a left fibration, then for a morphism `w` of `E` the following are equivalent: `w` is a local equivalence for `C₀ ×^h_C C₁`; its image in `C₁` is an isomorphism; `w` is cartesian for the projection `E → C₀`. In particular `Isom(C)` is reflective and coreflective in `Fun(Δ[1], C)`, a morphism being a local equivalence for it exactly when its image under evaluation at `1` is an isomorphism, and a colocal equivalence exactly when its image under evaluation at `0` is.",
+     "hypotheses": [
+      "If in §10.1.4 `F₀` is a left fibration, then for a morphism `w` of `E` the following are equivalent: `w` is a local equivalence for `C₀ ×^h_C C₁`;"
+     ],
+     "locator": {
+      "source": "Kerodon",
+      "where": "Kerodon, Cor. 6.2.4.9, tag 05ZA; Ex. 6.2.4.10, tag 05ZB"
+     },
+     "prerequisites": [
+      "target:10.1.4",
+      "roadmap:CartesianFibrations §1.1.1 (tag 01T7)",
+      "roadmap:CartesianFibrations §7.4.3 (tag 0478)",
+      "tauceti:SSet.isom"
+     ],
+     "api": [],
+     "tests": []
+    }
+   ]
+  },
+  {
+   "key": "11",
+   "title": "Fiberwise localization",
+   "targets": [
+    {
+     "id": "11.1.1",
+     "kind": "theorem",
+     "name": "SSet.IsLocalization.of_fibers",
+     "statement": "Prove the fiberwise criterion over a fixed base (Kerodon, Prop. 6.3.4.2, tag 02LW). Let `F : E → E′` be a map over `C` (so `C′ = C`) carrying `U`-cocartesian edges to `U′`-cocartesian edges, such that each map of fibers `F_C : E_C → E′_C` is a localization at a collection `W_C`. Then `F` is a localization at `⋃_C W_C`.",
+     "hypotheses": [
+      "Let `F : E → E′` be a map over `C` (so `C′ = C`) carrying `U`-cocartesian edges to `U′`-cocartesian edges, such that each map of fibers `F_C : E_C → E′_C` is a localization at a collection `W_C`."
+     ],
+     "locator": {
+      "source": "Kerodon",
+      "where": "Kerodon, Prop. 6.3.4.2, tag 02LW"
+     },
+     "prerequisites": [
+      "target:8.1.1",
+      "target:8.1.2",
+      "roadmap:CartesianFibrations §1.3.12 (tag 02R5)",
+      "roadmap:CartesianFibrations §2.3.10 (tag 028B)",
+      "roadmap:CartesianFibrations §6.1.6 (tag 0472)",
+      "roadmap:CartesianFibrations §6.1.7 (tag 0473)",
+      "roadmap:CartesianFibrations §7.3.3 (tag 02RR)",
+      "roadmap:InfinityCategoryFoundations §8.3.10 (tag 046N)"
+     ],
+     "api": [],
+     "tests": []
+    },
+    {
+     "id": "11.1.2",
+     "kind": "theorem",
+     "name": "SSet.IsLocalization.of_weaklyContractible_fibers",
+     "statement": "Prove that cocartesian fibrations with weakly contractible fibers are localizations (Kerodon, Cor. 6.3.4.3, tag 02LY). If every fiber `E_C` is weakly contractible, then `U` is a localization at the edges of `E` with degenerate image in `C`.",
+     "hypotheses": [
+      "If every fiber `E_C` is weakly contractible, then `U` is a localization at the edges of `E` with degenerate image in `C`."
+     ],
+     "locator": {
+      "source": "Kerodon",
+      "where": "Kerodon, Cor. 6.3.4.3, tag 02LY"
+     },
+     "prerequisites": [
+      "target:8.1.4",
+      "target:11.1.1",
+      "tauceti:SSet.IsWeaklyContractible"
+     ],
+     "api": [],
+     "tests": []
+    },
+    {
+     "id": "11.1.3",
+     "kind": "theorem",
+     "name": "SSet.IsLocalization.pullback_coCartesianFibration",
+     "statement": "Prove base change of localizations along cocartesian fibrations (Kerodon, Prop. 6.3.4.4, tag 038W; Cor. 6.3.4.5, tag 038X). Let the square with `F : E → E′` over `F̄ : C → C′` be a pullback, with `U`, `U′` cocartesian fibrations, and let `F̄` be a localization at `W`. Then `F` is a localization at the `U`-cocartesian edges lying over `W`; when `U`, `U′` are left fibrations, at `U⁻¹(W)`.",
+     "hypotheses": [
+      "Let the square with `F : E → E′` over `F̄ : C → C′` be a pullback, with `U`, `U′` cocartesian fibrations, and let `F̄` be a localization at `W`."
+     ],
+     "locator": {
+      "source": "Kerodon",
+      "where": "Kerodon, Prop. 6.3.4.4, tag 038W; Cor. 6.3.4.5, tag 038X"
+     },
+     "prerequisites": [
+      "target:8.1.3",
+      "roadmap:CartesianFibrations §1.1.3 (tag 01TB)",
+      "roadmap:CartesianFibrations §1.3.9 (tag 01UM)",
+      "roadmap:CartesianFibrations §6.1.4 (tag 025H)",
+      "roadmap:CartesianFibrations §6.1.6 (tag 0472)",
+      "roadmap:CartesianFibrations §6.3.1 (tag 029E)",
+      "roadmap:InfinityCategoryFoundations §5.2.3 (tag 01BQ)",
+      "roadmap:InfinityCategoryFoundations §8.3.10 (tag 046N)"
+     ],
+     "api": [],
+     "tests": []
+    },
+    {
+     "id": "11.1.4",
+     "kind": "theorem",
+     "name": "SSet.IsLocalization.fiberwise",
+     "statement": "Prove the fiberwise localization theorem (Kerodon, Thm 6.3.4.1, tag 038U). Let a commutative square of simplicial sets have top map `F : E → E′`, bottom map `F̄ : C → C′` and vertical maps the cocartesian fibrations `U`, `U′`, such that `F` carries `U`-cocartesian edges to `U′`-cocartesian edges, each map of fibers `F_C : E_C → E′_{F̄(C)}` is a localization at a collection `W_C` of morphisms of `E_C`, and `F̄` is a localization at a collection `W` of edges of `C`. Then `F` is a localization at `W⁻ ∪ W⁺`, where `W⁻ = ⋃_C W_C` and `W⁺` is the set of `U`-cocartesian edges `e` with `U(e) ∈ W`. This is a headline of `Suggested.lean`.",
+     "hypotheses": [
+      "Let a commutative square of simplicial sets have top map `F : E → E′`, bottom map `F̄ : C → C′` and vertical maps the cocartesian fibrations `U`, `U′`, such that `F` carries `U`-cocartesian edges to `U′`-cocartesian edges, each map of fibers `F_C : E_C → E′_{F̄(C)}` is a localization at a collection `W_C` of morphisms of `E_C`, and `F̄` is a localization at a collection `W` of edges of `C`."
+     ],
+     "locator": {
+      "source": "Kerodon",
+      "where": "Kerodon, Thm 6.3.4.1, tag 038U"
+     },
+     "prerequisites": [
+      "target:8.1.5",
+      "target:11.1.1",
+      "target:11.1.3",
+      "roadmap:CartesianFibrations §1.3.3 (tag 01UF)"
+     ],
+     "api": [],
+     "tests": [
+      {
+       "name": "11.1.4 Check 1",
+       "kind": "compatibility",
+       "statement": "With `C = C′`, `F̄ = id` and `W = ∅` the theorem is §11.1.1; with all `F_C` equivalences and `F̄` an equivalence it recovers the fiberwise equivalence theorem (Part CartesianFibrations §2.2.3), by §8.1.3 (1)."
+      }
+     ],
+     "headline": true
+    }
+   ]
+  },
+  {
+   "key": "12",
+   "title": "Universally localizing morphisms",
+   "targets": [
+    {
+     "id": "12.1.1",
+     "kind": "definition",
+     "name": "SSet.IsUniversallyLocalizing",
+     "statement": "Define universally localizing morphisms (Kerodon, Def. 6.3.5.1, tag 02M0; Ex. 6.3.5.2, tag 047T; Rem. 6.3.5.6, tag 02M3; Rem. 6.3.5.7, tag 02M4; Rem. 6.3.5.8, tag 02M5). A map `f : X → S` of simplicial sets is universally localizing if for every map `S′ → S` the projection `S′ ×_S X → S′` is a localization at some set of edges.",
+     "hypotheses": [],
+     "locator": {
+      "source": "Kerodon",
+      "where": "Kerodon, Def. 6.3.5.1, tag 02M0; Ex. 6.3.5.2, tag 047T; Rem. 6.3.5.6, tag 02M3; Rem. 6.3.5.7, tag 02M4; Rem. 6.3.5.8, tag 02M5"
+     },
+     "prerequisites": [
+      "target:8.1.3",
+      "target:8.1.4",
+      "target:8.3.1",
+      "target:11.1.2",
+      "tauceti:SSet.IsLocalization",
+      "tauceti:SSet.IsWeaklyContractible"
+     ],
+     "api": [
+      {
+       "name": "12.1.1 API 1",
+       "role": "API",
+       "statement": "universally localizing maps are stable under base change; they are weak homotopy equivalences (§8.1.3 (4)); a cocartesian fibration with weakly contractible fibers is universally localizing (§11.1.2); `X → Δ[0]` is universally localizing if and only if `X` is weakly contractible (§8.1.4 and §8.3.1)"
+      }
+     ],
+     "tests": [
+      {
+       "name": "12.1.1 Check 1",
+       "kind": "non-example",
+       "statement": "`Δ[n] → Δ[0]` is universally localizing (`Δ[n]` is weakly contractible), and `∂Δ[2] → Δ[0]` is not (Tau Ceti `SSet.not_isWeaklyContractible_boundary_two`), although it is surjective; so surjectivity (§12.1.6) is not sufficient."
+      }
+     ]
+    },
+    {
+     "id": "12.1.2",
+     "kind": "theorem",
+     "name": "SSet.isLocalization_iff_isCategoricalPushout_of_cube",
+     "statement": "Prove the gluing criterion for localizations (Kerodon, Prop. 6.3.5.3, tag 01N7). In a commutative cube whose back face, on `C₀₁ → C₀, C₁ → C`, is a categorical pushout square, and whose maps `F₀₁`, `F₀`, `F₁` to the front face `D₀₁ → D₀, D₁ → D` are localizations at `W₀₁`, `W₀ ⊇ G(W₀₁)` and `W₁ ⊇ H(W₀₁)`, the front face is a categorical pushout square if and only if `F : C → D` is a localization at the union of the images of `W₀` and `W₁`.",
+     "hypotheses": [],
+     "locator": {
+      "source": "Kerodon",
+      "where": "Kerodon, Prop. 6.3.5.3, tag 01N7"
+     },
+     "prerequisites": [
+      "target:8.1.1",
+      "target:8.1.2",
+      "roadmap:InfinityCategoryFoundations §2.1.19 (tag 0111)",
+      "roadmap:InfinityCategoryFoundations §2.1.21 (tag 01GN)",
+      "roadmap:InfinityCategoryFoundations §8.2 (tag 01F7)"
+     ],
+     "api": [],
+     "tests": []
+    },
+    {
+     "id": "12.1.3",
+     "kind": "theorem",
+     "name": "SSet.isUniversallyLocalizing_tfae",
+     "statement": "Prove the criteria for universally localizing morphisms (Kerodon, Prop. 6.3.5.4, tag 02M1; Cor. 6.3.5.5, tag 02M2). For `f : X → S` and `T → S` let `W_T` be the edges of `T ×_S X` with degenerate image in `T`. The following are equivalent: (1) for every `T → S`, `T ×_S X → T` is a localization at `W_T`; (2) `f` is universally localizing; (3) for every simplex `Δ[n] → S`, `Δ[n] ×_S X → Δ[n]` is a localization at some set of edges; (4) the same at `W_{Δ[n]}`. In particular a universally localizing `f` is a localization at the edges with degenerate image.",
+     "hypotheses": [
+      "For `f : X → S` and `T → S` let `W_T` be the edges of `T ×_S X` with degenerate image in `T`."
+     ],
+     "locator": {
+      "source": "Kerodon",
+      "where": "Kerodon, Prop. 6.3.5.4, tag 02M1; Cor. 6.3.5.5, tag 02M2"
+     },
+     "prerequisites": [
+      "target:8.1.5",
+      "target:8.2.6",
+      "target:12.1.2",
+      "roadmap:InfinityCategoryFoundations §8.2.31 (tag 01FF)",
+      "roadmap:InfinityCategoryFoundations §6.1 (finite simplicial sets)",
+      "mathlib:SSet.relativeCellComplex",
+      "mathlib:SSet.skeleton"
+     ],
+     "api": [],
+     "tests": []
+    },
+    {
+     "id": "12.1.4",
+     "kind": "theorem",
+     "name": "SSet.isUniversallyLocalizing_of_section",
+     "statement": "Prove the section criterion (Kerodon, Prop. 6.3.5.9, tag 04JT). If `f : X → S` has a section `u` and `u ∘ f` lies in the connected component of `id_X` in `Fun_{/S}(X, X)`, then `f` is universally localizing.",
+     "hypotheses": [
+      "If `f : X → S` has a section `u` and `u ∘ f` lies in the connected component of `id_X` in `Fun_{/S}(X, X)`, then `f` is universally localizing."
+     ],
+     "locator": {
+      "source": "Kerodon",
+      "where": "Kerodon, Prop. 6.3.5.9, tag 04JT"
+     },
+     "prerequisites": [
+      "target:8.1.2",
+      "target:12.1.3",
+      "tauceti:SSet.ihomOver"
+     ],
+     "api": [],
+     "tests": []
+    },
+    {
+     "id": "12.1.5",
+     "kind": "theorem",
+     "name": "SSet.not_isWeaklyContractible_boundary",
+     "statement": "Prove that boundary inclusions are not weak homotopy equivalences (no numbered statement in Kerodon; used in the proof of Kerodon, Prop. 6.3.5.10, through `H_n(Δ[n], ∂Δ[n]; ℤ) ≅ ℤ`). For every `n ≥ 0` the simplicial set `∂Δ[n]` is not weakly contractible, so `∂Δ[n] ⊆ Δ[n]` is not a weak homotopy equivalence. This statement belongs with the homotopy theory of Kan complexes of Part InfinityCategoryFoundations Layer 6, which does not state it, and is planned here.",
+     "hypotheses": [
+      "For every `n ≥ 0` the simplicial set `∂Δ[n]` is not weakly contractible, so `∂Δ[n] ⊆ Δ[n]` is not a weak homotopy equivalence."
+     ],
+     "locator": {
+      "source": "Kerodon",
+      "where": "no numbered statement in Kerodon; used in the proof of Kerodon, Prop. 6.3.5.10, through `H_n(Δ[n], ∂Δ[n]; ℤ) ≅ ℤ`"
+     },
+     "prerequisites": [
+      "roadmap:InfinityCategoryFoundations §6.2.3 (tag 0142)",
+      "roadmap:InfinityCategoryFoundations §6.2.10 (tag 012Z)",
+      "tauceti:SSet.isClosedEmbedding_toTop_map_boundary_ι",
+      "tauceti:SSet.range_toTopHomeo_comp_toTop_map_boundary_ι",
+      "tauceti:TauCeti.not_contractibleSpace_sphere",
+      "tauceti:SSet.not_isWeaklyContractible_boundary_two",
+      "tauceti:SSet.IsWeaklyContractible"
+     ],
+     "api": [],
+     "tests": []
+    },
+    {
+     "id": "12.1.6",
+     "kind": "theorem",
+     "name": "SSet.IsUniversallyLocalizing.surjective",
+     "statement": "Prove that universally localizing morphisms are surjective (Kerodon, Prop. 6.3.5.10, tag 02M6). If `f : X → S` is universally localizing, every simplex of `S` lifts to a simplex of `X`.",
+     "hypotheses": [
+      "If `f : X → S` is universally localizing, every simplex of `S` lifts to a simplex of `X`."
+     ],
+     "locator": {
+      "source": "Kerodon",
+      "where": "Kerodon, Prop. 6.3.5.10, tag 02M6"
+     },
+     "prerequisites": [
+      "target:12.1.1",
+      "target:12.1.5"
+     ],
+     "api": [],
+     "tests": []
+    },
+    {
+     "id": "12.1.7",
+     "kind": "theorem",
+     "name": "SSet.IsUniversallyLocalizing.comp",
+     "statement": "Prove that universally localizing morphisms compose (Kerodon, Prop. 6.3.5.11, tag 02M7; Cor. 6.3.5.12, tag 02M8). If `f : X → Y` and `g : Y → Z` are universally localizing, so is `g ∘ f`; and if `f : X → S` is universally localizing and `K` is weakly contractible, `X × K → X → S` is universally localizing.",
+     "hypotheses": [
+      "If `f : X → Y` and `g : Y → Z` are universally localizing, so is `g ∘ f`;"
+     ],
+     "locator": {
+      "source": "Kerodon",
+      "where": "Kerodon, Prop. 6.3.5.11, tag 02M7; Cor. 6.3.5.12, tag 02M8"
+     },
+     "prerequisites": [
+      "target:8.1.5",
+      "target:12.1.1",
+      "target:12.1.3",
+      "target:12.1.6"
+     ],
+     "api": [],
+     "tests": []
+    },
+    {
+     "id": "12.1.8",
+     "kind": "theorem",
+     "name": "SSet.IsUniversallyLocalizing.filteredColimit",
+     "statement": "Prove that universally localizing morphisms are closed under filtered colimits (Kerodon, Prop. 6.3.5.13, tag 02M9). The class of universally localizing morphisms is closed under filtered colimits in the arrow category of `SSet.{u}`.",
+     "hypotheses": [],
+     "locator": {
+      "source": "Kerodon",
+      "where": "Kerodon, Prop. 6.3.5.13, tag 02M9"
+     },
+     "prerequisites": [
+      "target:8.2.6",
+      "target:12.1.3"
+     ],
+     "api": [],
+     "tests": []
+    },
+    {
+     "id": "12.1.9",
+     "kind": "theorem",
+     "name": "SSet.IsUniversallyLocalizing.pushout",
+     "statement": "Prove that universally localizing morphisms glue along monomorphisms (Kerodon, Prop. 6.3.5.14, tag 02MA). In a commutative cube whose front and back faces are pushout squares of simplicial sets with `S₀₁ → S₀` and `X₀₁ → X₀` monomorphisms, if `f₀₁`, `f₀` and `f₁` are universally localizing, so is `f`.",
+     "hypotheses": [],
+     "locator": {
+      "source": "Kerodon",
+      "where": "Kerodon, Prop. 6.3.5.14, tag 02MA"
+     },
+     "prerequisites": [
+      "target:12.1.2",
+      "target:12.1.3",
+      "roadmap:InfinityCategoryFoundations §8.2.31 (tag 01FF)"
+     ],
+     "api": [],
+     "tests": []
+    }
+   ]
+  },
+  {
+   "key": "13",
+   "title": "Subdivision, nonsingular simplicial sets and posets",
+   "targets": [
+    {
+     "id": "13.1.1",
+     "kind": "theorem",
+     "name": "TauCeti.SSet.lastVertex_isUniversallyLocalizing",
+     "statement": "Prove that the last vertex map is universally localizing (Kerodon, Prop. 6.3.6.2, tag 02ME; Rem. 6.3.6.3, tag 02MF). For every simplicial set `S`, the last vertex map `λ_S : Sd(S) → S` (Mathlib `SSet.sd`, Tau Ceti `TauCeti.SSet.lastVertex`) is universally localizing; in particular it is a weak homotopy equivalence.",
+     "hypotheses": [
+      "For every simplicial set `S`, the last vertex map `λ_S : Sd(S) → S` (Mathlib `SSet.sd`, Tau Ceti `TauCeti.SSet.lastVertex`) is universally localizing;"
+     ],
+     "locator": {
+      "source": "Kerodon",
+      "where": "Kerodon, Prop. 6.3.6.2, tag 02ME; Rem. 6.3.6.3, tag 02MF"
+     },
+     "prerequisites": [
+      "target:12.1.4",
+      "target:12.1.8",
+      "target:12.1.9",
+      "roadmap:InfinityCategoryFoundations §1.3",
+      "mathlib:SSet.sd",
+      "mathlib:SSet.stdSimplex.sdIso",
+      "mathlib:SSet.relativeCellComplex",
+      "tauceti:TauCeti.SSet.lastVertex",
+      "tauceti:TauCeti.SSet.lastVertex_stdSimplex"
+     ],
+     "api": [],
+     "tests": [
+      {
+       "name": "13.1.1 Check 1",
+       "kind": "compatibility",
+       "statement": "For `S = Δ[1]`, `Sd(Δ[1])` is the nerve of `{0} ⊂ {0, 1} ⊃ {1}` and `λ` sends `{0} ↦ 0`, `{1}, {0, 1} ↦ 1`; it is a localization at the edge `{1} ⊂ {0, 1}`, the only nondegenerate edge with degenerate image, and indeed collapsing that edge gives `Δ[1]` (§8.2.2), while the edge `{0} ⊂ {0, 1}` maps to the nondegenerate edge of `Δ[1]`."
+      }
+     ]
+    },
+    {
+     "id": "13.1.2",
+     "kind": "theorem",
+     "name": "SSet.simplexCategoryNerve_isUniversallyLocalizing",
+     "statement": "Prove that the category of simplices maps universally to the subdivision (Kerodon, Variant 6.3.6.4, tag 04JU; Cor. 6.3.6.5, tag 04JV). For every simplicial set `S`, the comparison `ψ_S : N(Δ_S) → Sd(S)` (Part InfinityCategoryFoundations §1.3.6) and the composite `λ_S ∘ ψ_S : N(Δ_S) → S` are universally localizing.",
+     "hypotheses": [
+      "For every simplicial set `S`, the comparison `ψ_S : N(Δ_S) → Sd(S)` (Part InfinityCategoryFoundations §1.3.6) and the composite `λ_S ∘ ψ_S : N(Δ_S) → S` are universally localizing."
+     ],
+     "locator": {
+      "source": "Kerodon",
+      "where": "Kerodon, Variant 6.3.6.4, tag 04JU; Cor. 6.3.6.5, tag 04JV"
+     },
+     "prerequisites": [
+      "target:12.1.4",
+      "target:12.1.7",
+      "target:12.1.8",
+      "target:12.1.9",
+      "target:13.1.1",
+      "roadmap:InfinityCategoryFoundations §1.3.6 (tags 04HN, 04HQ)"
+     ],
+     "api": [],
+     "tests": []
+    },
+    {
+     "id": "13.2.1",
+     "kind": "theorem",
+     "name": "SSet.Nonsingular.iSup",
+     "statement": "Prove the closure properties of nonsingular simplicial sets (Kerodon, Rem. 6.3.6.10, tag 02ML; Rem. 6.3.6.11, tag 02MM; Rem. 6.3.6.12, tag 02MN; Lemma 6.3.6.15, tag 02MR). Nonsingular simplicial sets are Mathlib's `SSet.Nonsingular` (Kerodon, Def. 6.3.6.6, tag 02MG); Mathlib proves that nerves of partial orders, standard simplices and subcomplexes of nonsingular simplicial sets are nonsingular (Kerodon, Ex. 6.3.6.8, tag 02MJ; Rem. 6.3.6.9, tag 02MK). Prove: a union of nonsingular simplicial subsets is nonsingular; the join of two nonsingular simplicial sets is nonsingular, in particular the cone `S▷`; a limit of nonsingular simplicial sets is nonsingular; and for nonsingular `S`, with `A` the poset of simplicial subsets of `S` isomorphic to a standard simplex, `N(A) ≅ Sd(S)`.",
+     "hypotheses": [],
+     "locator": {
+      "source": "Kerodon",
+      "where": "Kerodon, Rem. 6.3.6.10, tag 02ML; Rem. 6.3.6.11, tag 02MM; Rem. 6.3.6.12, tag 02MN; Lemma 6.3.6.15, tag 02MR"
+     },
+     "prerequisites": [
+      "roadmap:InfinityCategoryFoundations §1.3.7 (tag 00YL)",
+      "roadmap:InfinityCategoryFoundations §5.5 (joins)",
+      "mathlib:SSet.Nonsingular",
+      "mathlib:SSet.Nonsingular.of_mono"
+     ],
+     "api": [],
+     "tests": []
+    },
+    {
+     "id": "13.2.2",
+     "kind": "theorem",
+     "name": "SSet.exists_poset_isUniversallyLocalizing_of_nonsingular",
+     "statement": "Prove the poset theorem for nonsingular simplicial sets (Kerodon, Cor. 6.3.6.13, tag 02MP). If `S` is nonsingular, there are a poset `A` and a universally localizing map `N(A) → S`.",
+     "hypotheses": [
+      "If `S` is nonsingular, there are a poset `A` and a universally localizing map `N(A) → S`."
+     ],
+     "locator": {
+      "source": "Kerodon",
+      "where": "Kerodon, Cor. 6.3.6.13, tag 02MP"
+     },
+     "prerequisites": [
+      "target:13.1.1",
+      "target:13.2.1"
+     ],
+     "api": [],
+     "tests": []
+    },
+    {
+     "id": "13.2.3",
+     "kind": "theorem",
+     "name": "SSet.exists_nonsingular_isUniversallyLocalizing",
+     "statement": "Prove the existence of nonsingular resolutions (Kerodon, Prop. 6.3.6.14, tag 02MQ; Rem. 6.3.6.16, tag 02MT). For every simplicial set `S` there is a universally localizing map `S̃ → S` with `S̃` nonsingular, and `S̃` can be taken finite when `S` is finite.",
+     "hypotheses": [
+      "For every simplicial set `S` there is a universally localizing map `S̃ → S` with `S̃` nonsingular, and `S̃` can be taken finite when `S` is finite."
+     ],
+     "locator": {
+      "source": "Kerodon",
+      "where": "Kerodon, Prop. 6.3.6.14, tag 02MQ; Rem. 6.3.6.16, tag 02MT"
+     },
+     "prerequisites": [
+      "target:12.1.7",
+      "target:12.1.8",
+      "target:12.1.9",
+      "target:13.2.1",
+      "roadmap:InfinityCategoryFoundations §11.3.15",
+      "mathlib:SSet.skeleton",
+      "mathlib:SSet.relativeCellComplex"
+     ],
+     "api": [],
+     "tests": []
+    },
+    {
+     "id": "13.2.4",
+     "kind": "theorem",
+     "name": "SSet.exists_poset_isUniversallyLocalizing",
+     "statement": "Prove that every simplicial set is a universal localization of the nerve of a poset (Kerodon, Thm 6.3.6.1, tag 02MD; Variant 6.3.6.17, tag 02MU). For every simplicial set `S` there are a partially ordered set `A` and a universally localizing map `N(A) → S`; if `S` is finite, `A` can be taken finite. This is a headline of `Suggested.lean`.",
+     "hypotheses": [
+      "For every simplicial set `S` there are a partially ordered set `A` and a universally localizing map `N(A) → S`;"
+     ],
+     "locator": {
+      "source": "Kerodon",
+      "where": "Kerodon, Thm 6.3.6.1, tag 02MD; Variant 6.3.6.17, tag 02MU"
+     },
+     "prerequisites": [
+      "target:12.1.7",
+      "target:13.2.2",
+      "target:13.2.3"
+     ],
+     "api": [],
+     "tests": [
+      {
+       "name": "13.2.4 Check 1",
+       "kind": "computation",
+       "statement": "Every ∞-category `C` is a localization of the nerve of a partially ordered set: by §13.2.4 and §12.1.3, at the edges with degenerate image in `C`."
+      },
+      {
+       "name": "13.2.4 Check 2",
+       "kind": "computation",
+       "statement": "For `S = Δ[n]`, already nonsingular, `A` can be taken to be `Chain[n]` (§13.1.1)."
+      }
+     ],
+     "headline": true
+    }
+   ]
+  }
+ ],
+ "suppliers": [
+  {
+   "roadmap": "InfinityCategoryFoundations",
+   "sections": [
+    "§1.1",
+    "§1.3",
+    "§2.1",
+    "§3.3.19",
+    "§5.2",
+    "§5.5",
+    "§5.6",
+    "§6.1",
+    "§6.2.3",
+    "§6.2.10",
+    "§7.1",
+    "§7.2",
+    "§7.3",
+    "§7.6",
+    "§7.7.5",
+    "§7.9",
+    "§8.2",
+    "§8.3.10",
+    "§10.1",
+    "§10.3",
+    "§10.4",
+    "§10.5",
+    "§11.2",
+    "§11.3",
+    "§12.1",
+    "§12.3",
+    "§13.1",
+    "§13.3.7",
+    "Layer 14"
+   ],
+   "what": "Kan complexes, subdivision, homotopy pullbacks, inner anodyne maps and factorizations, slices, isofibrations, cores, equivalences, hQCat and h2QCat = SSet.QCat.bicategory, categorical pullback and pushout squares, relative exponentials, morphism spaces and their composition law, oriented fiber products, truncated, final and initial objects, fully faithful functors, homotopy n-categories, sizes"
+  },
+  {
+   "roadmap": "CartesianFibrations",
+   "sections": [
+    "§1.1",
+    "§1.2",
+    "§1.3",
+    "§2.1.1",
+    "§2.2.3",
+    "§2.3",
+    "§3.1",
+    "§3.2",
+    "§6.1",
+    "§6.3.1",
+    "§7.3",
+    "§7.4.3"
+   ],
+   "what": "cartesian and cocartesian edges and fibrations, locally cartesian edges, equivalences over a base, covariant and contravariant transport, relative joins over Δ[1], exponentiability and relative exponentials, extension of cocartesian fibrations, enriched transport, oriented fiber products"
+  },
+  {
+   "roadmap": "Straightening",
+   "sections": [
+    "§1.4.2",
+    "§3.1",
+    "§4.2.1",
+    "§5.7",
+    "§7.0.1"
+   ],
+   "what": "two-out-of-six for isomorphisms, QCat and QC, covariant transport representations, corepresentable functors, natural transformations of homotopy coherent nerves"
+  },
+  {
+   "roadmap": "KanQuillen",
+   "sections": [
+    "§2.2.2",
+    "§2.2.3"
+   ],
+   "what": "Ex^∞ is a Kan complex and X → Ex^∞ X is a weak homotopy equivalence (ModelCategoryTheory family)"
+  }
+ ],
+ "consumers": [
+  {
+   "roadmap": "LimitsAndKanExtensions",
+   "what": "adjunctions; universally localizing maps for cofinality (Layers 2, 3, 6, 12, 13)"
+  },
+  {
+   "roadmap": "YonedaEmbedding",
+   "what": "short morphisms §7.1.5, stability §10.1.1; LFun ≃ RFunᵒᵖ on top of §2.2.2, §6.2.3"
+  },
+  {
+   "roadmap": "AccessibleAndPresentable",
+   "what": "reflective subcategories, reflective localizations, local objects (Layers 4, 9)"
+  },
+  {
+   "roadmap": "GeneralizedCohomology",
+   "what": "§2.11 coincidences (compare, not consume): §2.1.2, §6.2.2, §9.1.3"
+  },
+  {
+   "roadmap": "EnhancedDerivedSheaves",
+   "what": "§E0.3, §E3.4 use relative localization (Layer 8, Tau Ceti SSet.IsLocalization)"
+  },
+  {
+   "roadmap": "LocalizationOfDGCategories",
+   "what": "boundary on localization of ∞-categories (Layer 8, §9.1)"
+  },
+  {
+   "roadmap": "PresentableNCategories",
+   "what": "comparison with SSet.QCat.bicategory and §2.2.1"
+  }
+ ],
+ "gaps": []
+}
