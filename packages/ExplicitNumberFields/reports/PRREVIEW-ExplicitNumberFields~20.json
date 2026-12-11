@@ -1,0 +1,27 @@
+{
+ "review": {
+  "status": "accepted",
+  "reviewer": "independent-review-PRREVIEW-ExplicitNumberFields~20",
+  "head": "a918dfc89b706c7b7c0b08eee021ff51848213b8",
+  "pr": 3027,
+  "folder": "ExplicitNumberFields",
+  "date": "2026-12-11",
+  "findings": 0,
+  "blocking": 0,
+  "corrections": 1,
+  "format_notes": 1,
+  "notes": "incremental re-review of 65 changed lines since 4a2d22f: the one change to the README (the gap for the norm compatibility of the Artin map replaced by a citation of ClassFieldTheory §11.2, in 0.4, the Layer 0 dependencies and the supplier contracts) checked against that section on main, with computed instances; the previous report had no finding, its C01 is repaired in the description, its N01 stands; none of the fifteen sampled targets lies in a changed passage, and the two suppliers of 0.7 were re-opened after the merge of main; automatic checks all passed, dependency check 0 problems, Suggested.lean (unchanged) elaborates with sorry warnings only; one small correction (two contracts inherited from main still written as gaps, now stated by ExplicitPrimeCounting §§4.10 and 6.8) and one format note; ownership against the other open pull requests' heads not searched (tool failure).",
+  "text": "f78bd14093adb7fd",
+  "supplier_gaps": "add",
+  "carried": {
+   "from": "a918dfc89b706c7b7c0b08eee021ff51848213b8",
+   "head": "461f15e5fe2dd15d7d0671d653ee2b92a83f9fd6",
+   "findings": 1,
+   "lines": 118,
+   "folders": [
+    "ExplicitNumberFields"
+   ],
+   "corrections": true
+  }
+ }
+}
