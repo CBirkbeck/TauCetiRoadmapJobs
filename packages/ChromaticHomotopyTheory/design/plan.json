@@ -4519,20 +4519,7 @@
       ]
     }
   ],
-  "gaps": [
-    {
-      "slug": "p-local-finite-duality",
-      "supplier": "GeneralizedCohomology",
-      "section": "G3.9 and G5.1",
-      "needs": "For every prime p, identify compact p-local spectra with retracts of finite p-local cell spectra, present every p-local spectrum as their filtered colimit, and prove p-local Spanier–Whitehead duality with p-local targets."
-    },
-    {
-      "slug": "spectral-ringed-sites",
-      "supplier": "EnhancedDerivedSheaves",
-      "section": "E5, stable monoidal enhancements",
-      "needs": "For an algebraic stack with an étale sheaf of E∞ rings, construct quasicoherent spectral modules with affine-chart base change, étale descent, tensoring by spectra and the global-sections adjunction."
-    }
-  ],
+  "gaps": [],
   "coverage": [
     {
       "stageId": "ChromaticHomotopyTheory:CH.0",
