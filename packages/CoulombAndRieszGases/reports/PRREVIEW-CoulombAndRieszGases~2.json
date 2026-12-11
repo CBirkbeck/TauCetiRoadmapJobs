@@ -1,0 +1,17 @@
+{
+ "review": {
+  "status": "accepted",
+  "reviewer": "independent-review-PRREVIEW-CoulombAndRieszGases~2",
+  "head": "27a7651cd1ab6d838b418b2e4d1bfd2816f0696f",
+  "pr": 5420,
+  "folder": "CoulombAndRieszGases",
+  "date": "2026-12-11",
+  "findings": 0,
+  "blocking": 0,
+  "corrections": 4,
+  "format_notes": 1,
+  "notes": "Full re-review. The three findings and nine small corrections of the previous review are repaired at this head. Sample: all eleven sections; 70 source locators reread in the arXiv texts of [S] (v1), [DOSW], [AS22] and [SZ]; [BHS], [L] and the other printed sources not readable. Adversarial table with computed values for every section and for each changed Lean statement. Suggested.lean elaborates with 59 sorry warnings only; binders and a one-tactic probe checked on the changed declarations. Dependency check: 28 roadmaps, 123 edges, 0 problems. 25 cross-roadmap citations resolved on main, in this pull request and at the head of the open orthogonal-polynomials roadmap. The automatic check on code-font names not declared in Suggested.lean is real and is format note N01; the import of all of Mathlib is not raised.",
+  "text": "2b080fa3a4723550",
+  "supplier_gaps": "add"
+ }
+}
