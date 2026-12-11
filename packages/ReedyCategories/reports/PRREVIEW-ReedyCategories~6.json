@@ -1,0 +1,17 @@
+{
+ "review": {
+  "status": "needs_changes",
+  "reviewer": "independent-review-PRREVIEW-ReedyCategories~6",
+  "head": "73d024a3d05a6fb6f363c4b8a448ba038ecfbb7b",
+  "pr": 5440,
+  "folder": "ModelCategoryTheory/ReedyCategories",
+  "date": "2026-12-11",
+  "findings": 1,
+  "blocking": 1,
+  "corrections": 4,
+  "format_notes": 1,
+  "notes": "Full review. Seeded sample: all 13 subsections (1.1 to 6.2) checked against Riehl (preprint of 15 Feb 2017), Berger-Moerdijk arXiv v1, Shulman arXiv v1 and HTT (author's PDF of 9 Apr 2017); Hovey not readable. Adversarial table: 24 rows. Suggested.lean elaborates with sorry the only warning; #check of all 14 declarations matches the README; one-tactic probe closes none of the 5 theorems. Dependency check: 28 roadmaps, 123 edges, 0 problems. All 12 supplier sections on main resolve. Automatic checks: only the import-form hit (N01); two unresolved-name leads set aside as false positives. R01 (P2): the pinned Tau Ceti already has colimitWithWeight, isColimitMapCoconeColimitWithWeight and weightedPresheafIso, which README 2.1.1 and 2.1.2 restate without citing.",
+  "text": "aa9e290ff0876407",
+  "supplier_gaps": "add"
+ }
+}
