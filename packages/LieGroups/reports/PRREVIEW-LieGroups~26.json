@@ -1,0 +1,27 @@
+{
+ "review": {
+  "status": "accepted",
+  "reviewer": "independent-review-PRREVIEW-LieGroups~26",
+  "head": "41262a774cca832e2404dcb1acfb4fa06e1733f6",
+  "pr": 5317,
+  "folder": "RepresentationTheory/LieGroups",
+  "date": "2026-12-11",
+  "findings": 0,
+  "blocking": 0,
+  "corrections": 2,
+  "format_notes": 2,
+  "notes": "incremental re-review of 0 changed lines since 56ea216; this round read the pull request's title and description against the head: 14 claims checked (unit and gap counts recounted from the diff, the two scope entries, the shared §5.5 paragraph against the eight other pull requests, the consumers edited by #3027, #4856, #5313), one wrong (the list of changed files omits TensorProductCombinatorics/Suggested.lean: C01). Previous review had no finding; its C01 is repaired, C02, N01, N02 carried. Adversarial rows recomputed for §6.10 on SU(2) and the §5.5 connectedness sentence. Seeded sample not rechecked (all targets in unchanged text). Automatic checks all passed; depcheck 0 problems; Suggested.lean elaborates with 26 sorry warnings only.",
+  "text": "3c077c4e1ba9199f",
+  "supplier_gaps": "add",
+  "carried": {
+   "from": "41262a774cca832e2404dcb1acfb4fa06e1733f6",
+   "head": "08f3e9d1b674d65425d210546334a5d8f14c34b2",
+   "findings": 2,
+   "lines": 15,
+   "folders": [
+    "RepresentationTheory/LieGroups"
+   ],
+   "corrections": true
+  }
+ }
+}
