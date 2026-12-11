@@ -1,0 +1,25 @@
+{
+  "additions": [
+    {
+      "slug": "kappa-small-simplicial-sets-compact-in-catinfty",
+      "supplier": "EnhancedDerivedSheaves",
+      "layer": "Layer E0: A concrete enhancement and higher-category operations",
+      "id": "E0.9",
+      "title": "Compact objects and the complete Segal presentation of Cat∞"
+    },
+    {
+      "slug": "presentable-internal-hom",
+      "supplier": "EnhancedDerivedSheaves",
+      "layer": "Layer E5:presentability: Presentable categories, Ind-completion and their extensions",
+      "id": "E5:presentability.7",
+      "title": "The internal Hom of PrL"
+    },
+    {
+      "slug": "spectra-idempotent-in-prl",
+      "supplier": "EnhancedDerivedSheaves",
+      "layer": "Layer E5:presentability: Presentable categories, Ind-completion and their extensions",
+      "id": "E5:presentability.8",
+      "title": "Spectra as an idempotent algebra of PrL"
+    }
+  ]
+}
