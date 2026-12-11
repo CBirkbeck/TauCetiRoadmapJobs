@@ -1,0 +1,17 @@
+{
+ "review": {
+  "status": "accepted",
+  "reviewer": "independent-review-PRREVIEW-NewtonianPotentialAndKelvinTransform~4",
+  "head": "27a7651cd1ab6d838b418b2e4d1bfd2816f0696f",
+  "pr": 5420,
+  "folder": "NewtonianPotentialAndKelvinTransform",
+  "date": "2026-12-11",
+  "findings": 0,
+  "blocking": 0,
+  "corrections": 1,
+  "format_notes": 0,
+  "notes": "incremental re-review of 6 changed lines since 90c5486: the scope bullet on CoulombAndRieszGases read against that roadmap at this head (every mention of 4.1 there, the items of its section 1.5, its Needs lines for 1.1 and 1.7), the normalisation of 4.1 recomputed against TauCeti.newtonianKernel at the pin (n = 3, 4); previous C01 repaired, previous C02 (untouched line 506) carried as C01; no seeded-sample target lies in the changed passage; automatic checks all passed, dependency check 0 problems, Suggested.lean (unchanged) elaborates with 11 sorry warnings only; pull request text checked against this head; Kellogg unread as before.",
+  "text": "2b080fa3a4723550",
+  "supplier_gaps": "add"
+ }
+}
