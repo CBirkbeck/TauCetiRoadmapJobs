@@ -299,7 +299,9 @@ open-repository = ["arxiv.org", ".arxiv.org", "hal.science", ".hal.science", ".a
                    "e-periodica.ch", ".e-periodica.ch", "jmilne.org", ".jmilne.org",
                    "hexagonmath.org", ".hexagonmath.org"]   # the Hexagon Mathematics Foundation archive (CC BY 4.0)
 publisher-open = ["doi.org", "www.ams.org/journals/"]   # subscription publishers are not open by default; add a host only when its content is open
-author-page = ["jmilne.org", ".jmilne.org", "users.renyi.hu"]
+author-page = ["jmilne.org", ".jmilne.org", "users.renyi.hu",
+               "kerodon.net", "www.math.ias.edu/~lurie/",   # Kerodon and its author's books, on the author's sites
+               "people.mpim-bonn.mpg.de/scholze/"]          # lecture notes on their author's page
 # Repositories run by an institution, a funder, a library or a project for its own publications. A job
 # cannot name this class for a host that is not listed here: it asks for the text instead.
 institutional = ["users.renyi.hu",   # the Rényi Institute's archive of Erdős's papers
