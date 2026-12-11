@@ -1,0 +1,28 @@
+{
+ "review": {
+  "status": "accepted",
+  "reviewer": "independent-review-PRREVIEW-MotivesAndAlgebraicCycles~14",
+  "head": "2c3a763040cf74b7e2c14044fa9c26b2703a7170",
+  "pr": 5304,
+  "folder": "MotivesAndAlgebraicCycles",
+  "date": "2026-12-11",
+  "findings": 0,
+  "blocking": 0,
+  "corrections": 2,
+  "format_notes": 1,
+  "notes": "review of the change against main: 141 changed lines since 88b1f7a. Checked the nine added supplier sections (6.13, 6.15, 7.20-7.23, 7.25-7.27) and the three added list lines; the previous review's R01, R02, C01-C03 are all repaired at this head. Seven Benoist-Wittenberg I locators verified in the published text (pp.10-14, 31, 33, 35, 39); five Tau Ceti declarations opened at pin f98bd9c; 10 cross-roadmap citations resolved; none of the seeded sample targets lies in changed or affected text. Automatic checks all passed; depcheck 0 problems (no UPWARD or CYCLE); Suggested.lean elaborates with four sorry warnings only. Two small corrections (the unsourced dimension-vanishing step of 7.27; untouched line 1944 names commits older than the pins) and one format note on untouched 6.3. Delfs II Lemma 9.1 and Epstein 1966 not readable.",
+  "text": "d463ab53a7c15c7a",
+  "supplier_gaps": "add",
+  "carried": {
+   "from": "2c3a763040cf74b7e2c14044fa9c26b2703a7170",
+   "head": "4e1d35e12e75a7ed448648fc1348d791b16fcd2a",
+   "findings": 1,
+   "lines": 2,
+   "folders": [
+    "MotivesAndAlgebraicCycles"
+   ],
+   "corrections": true,
+   "onto": "3a37ecd765e1caa81570baa1fb0fa0a603339d40"
+  }
+ }
+}

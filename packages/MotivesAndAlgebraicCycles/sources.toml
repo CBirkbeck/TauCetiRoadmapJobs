@@ -113,3 +113,18 @@ licence_class = "author-page"
 status = "certified"
 accessed = "2026-12-10"
 cited_for = ["6.15"]
+
+[[source]]
+id = "Delfs91"
+authors = "Hans Delfs"
+title = "Homology of Locally Semialgebraic Spaces"
+year = 1991
+venue = "Lecture Notes in Mathematics 1484"
+doi = "10.1007/BFb0093939"
+locator_scheme = "theorem"
+locator = "Chapter II, Lemma 9.1; Chapter III, §9, Theorem 9.3"
+url = "https://doi.org/10.1007/BFb0093939"
+licence_class = "none"
+status = "uncertified"
+version_note = "paywalled; cited by its locator without the text"
+cited_for = ["7.6b", "7.27"]
