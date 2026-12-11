@@ -1,0 +1,17 @@
+{
+ "review": {
+  "status": "accepted",
+  "reviewer": "independent-review-PRREVIEW-IndexTheory~11",
+  "head": "963e02fde0c01e906933f1cbddf0222a0ebff365",
+  "pr": 5314,
+  "folder": "IndexTheory",
+  "date": "2026-12-11",
+  "findings": 0,
+  "blocking": 0,
+  "corrections": 1,
+  "format_notes": 2,
+  "notes": "review of the change against main: 25 changed lines since 8671a3a. Checked the five places where gap:smooth-surface-classification becomes a citation of GeometricTopology §1.7 (on main, identical at this head, states the classification and rank H1 = 2g used by §7.4); eight supplier citations resolved; adversarial table with computed values (genus 0, 1, 2, non-orientable control, annulus); dependency check 0 problems; Suggested.lean elaborates with sorry as the only warning; merge base compared layer by layer (8 layers, none removed); nothing changed outside the pull request's own folders; previous C01 on the description repaired. None of the fifteen sampled targets lies in changed or affected text, so no source locator was opened. Automatic checks all pass; one inherited gap (banach-gfinite-density) carried as an untouched-text correction, with two untouched-text format notes.",
+  "text": "7afa096e028eb40a",
+  "supplier_gaps": "add"
+ }
+}
