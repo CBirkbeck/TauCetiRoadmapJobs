@@ -340,7 +340,7 @@
      "id": "2.2.1",
      "kind": "theorem",
      "name": "SSet.QCat.compatibleUpToHomotopy_iff_adjunction",
-     "statement": "Prove the comparison with `h₂QCat` (Kerodon, Rem. 6.2.1.4, tag 02EN). For functors `F : C → D`, `G : D → C` of ∞-categories and natural transformations `η : id_C → G ∘ F`, `ε : F ∘ G → id_D`, the pair `(η, ε)` is compatible up to homotopy if and only if there is an adjunction `Bicategory.Adjunction F G` in `SSet.QCat.bicategory` with unit `[η]` and counit `[ε]`. Hence `η` is the unit of an adjunction if and only if `[η]` is the unit of an adjunction in `h₂QCat` (§1.1.1), and `F` admits a right adjoint if and only if `Bicategory.IsLeftAdjoint F`.",
+     "statement": "Prove the comparison with `h₂QCat` (Kerodon, Rem. 6.2.1.4, tag 02EN). For functors `F : C → D`, `G : D → C` of ∞-categories and natural transformations `η : id_C → G ∘ F`, `ε : F ∘ G → id_D`, the pair `(η, ε)` is compatible up to homotopy if and only if there is an adjunction `Bicategory.Adjunction F G` in `SSet.QCat.bicategory` with unit `[η]` and counit `[ε]`. Hence `η` is the unit of an adjunction if and only if `[η]` is the unit of an adjunction in `h₂QCat` (§1.1.1), and `F` admits a right adjoint if and only if `Bicategory.IsLeftAdjoint F`. This is a headline of `Suggested.lean`.",
      "hypotheses": [
       "For functors `F : C → D`, `G : D → C` of ∞-categories and natural transformations `η : id_C → G ∘ F`, `ε : F ∘ G → id_D`, the pair `(η, ε)` is compatible up to homotopy if and only if there is an adjunction `Bicategory.Adjunction F G` in `SSet.QCat.bicategory` with unit `[η]` and counit `[ε]`."
      ],
@@ -511,7 +511,7 @@
       "roadmap:InfinityCategoryFoundations §10.1 (tags 01J5, 01JA, 01JD)",
       "roadmap:InfinityCategoryFoundations §10.4 (tags 01PQ, 01TP)",
       "tauceti:SSet.mappingSpace",
-      "tauceti:SSet.KanComplex"
+      "mathlib:SSet.KanComplex"
      ],
      "api": [],
      "tests": []
@@ -911,13 +911,13 @@
      "id": "5.1.2",
      "kind": "theorem",
      "name": "SSet.coCartesianTransport_isLeftAdjoint_iff_cartesianFibration",
-     "statement": "Prove that transport along a bicartesian fibration over `Δ[1]` is adjoint (Kerodon, Prop. 6.2.5.4, tag 02FN; HTT, Prop. 5.2.2.12, p. 345). Let `U : E → Δ[1]` be a cocartesian fibration of ∞-categories and `F : E₀ → E₁` a functor given by covariant transport along `0 → 1`. Then `F` admits a right adjoint if and only if `U` is a cartesian fibration, and then every functor given by contravariant transport along `0 → 1` is a right adjoint of `F`.",
+     "statement": "Prove that transport along a bicartesian fibration over `Δ[1]` is adjoint (Kerodon, Prop. 6.2.5.4, tag 02FN; in HTT it is the definition of an adjunction, Def. 5.2.2.1, read with the correspondence associated to a functor, Rem. 5.2.1.6, p. 340). Let `U : E → Δ[1]` be a cocartesian fibration of ∞-categories and `F : E₀ → E₁` a functor given by covariant transport along `0 → 1`. Then `F` admits a right adjoint if and only if `U` is a cartesian fibration, and then every functor given by contravariant transport along `0 → 1` is a right adjoint of `F`.",
      "hypotheses": [
       "Let `U : E → Δ[1]` be a cocartesian fibration of ∞-categories and `F : E₀ → E₁` a functor given by covariant transport along `0 → 1`."
      ],
      "locator": {
       "source": "Kerodon",
-      "where": "Kerodon, Prop. 6.2.5.4, tag 02FN; HTT, Prop. 5.2.2.12, p. 345"
+      "where": "Kerodon, Prop. 6.2.5.4, tag 02FN; HTT, Def. 5.2.2.1 with Rem. 5.2.1.6, p. 340 (there the definition)"
      },
      "prerequisites": [
       "target:2.1.2",
@@ -1136,6 +1136,8 @@
       "roadmap:InfinityCategoryFoundations §10.4.10 (tag 02R3)",
       "roadmap:InfinityCategoryFoundations §11.3.1 (tag 02H7)",
       "roadmap:InfinityCategoryFoundations §11.3.9 (tag 02HN)",
+      "roadmap:InfinityCategoryFoundations §12.1.8 (tag 046S)",
+      "roadmap:InfinityCategoryFoundations §12.1.9 (tag 05P5)",
       "tauceti:SSet.comma"
      ],
      "api": [],
@@ -1164,7 +1166,7 @@
       "target:6.2.1",
       "roadmap:InfinityCategoryFoundations §11.3.8 (tag 02HM)",
       "tauceti:SSet.fullEnhancedSubcategory",
-      "tauceti:SSet.KanComplex",
+      "mathlib:SSet.KanComplex",
       "tauceti:SSet.IsWeaklyContractible"
      ],
      "api": [],
@@ -1172,7 +1174,7 @@
       {
        "name": "6.2.2 Check 1",
        "kind": "non-example",
-       "statement": "The space of right adjoints alone is not contractible (the filed form of this statement is false). Let `G₀` be a group with nontrivial centre, for instance `ℤ/2`, and `C = D = N(BG₀)`, `F = id`. The right adjoints of `F` are the functors isomorphic to `id`, and the full subcategory of `Fun(N(BG₀), N(BG₀))^≃ ≅ N(Fun(BG₀, BG₀)^≃)` on them is the component of `id`, a groupoid with one isomorphism class whose automorphism group is the group of natural automorphisms of `id_{BG₀}`, the centre `Z(G₀) = ℤ/2`; its `π₁` is `ℤ/2 ≠ 0`. The pairs `(G, η)` form a contractible Kan complex by §6.2.2."
+       "statement": "The space of right adjoints alone is not contractible. Let `G₀` be a group with nontrivial centre, for instance `ℤ/2`, and `C = D = N(BG₀)`, `F = id`. The right adjoints of `F` are the functors isomorphic to `id`, and the full subcategory of `Fun(N(BG₀), N(BG₀))^≃ ≅ N(Fun(BG₀, BG₀)^≃)` on them is the component of `id`, a groupoid with one isomorphism class whose automorphism group is the group of natural automorphisms of `id_{BG₀}`, the centre `Z(G₀) = ℤ/2`; its `π₁` is `ℤ/2 ≠ 0`. The pairs `(G, η)` form a contractible Kan complex by §6.2.2."
       }
      ],
      "headline": true
@@ -1567,7 +1569,7 @@
      },
      "prerequisites": [
       "target:8.2.4",
-      "roadmap:InfinityCategoryFoundations §5.2.3 (tags 01BP, 01BQ)",
+      "roadmap:InfinityCategoryFoundations §5.2.3 (tag 01BQ)",
       "tauceti:SSet.IsLocalization.comp_innerAnodyneExtensions"
      ],
      "api": [],
@@ -2592,7 +2594,7 @@
   },
   {
    "roadmap": "GeneralizedCohomology",
-   "what": "§2.11 coincidences (compare, not consume): §2.1.2, §6.2.2, §9.1.3"
+   "what": "§2.11 owns, in its own form, adjunctions by the mapping-space pairing with their contractible space of choices and HTT Prop. 5.2.7.12; §2.1.2, §3.1.1, §6.1.2, §6.2.2 and §9.1.3 are the variants kept here (compared, not consumed)"
   },
   {
    "roadmap": "EnhancedDerivedSheaves",

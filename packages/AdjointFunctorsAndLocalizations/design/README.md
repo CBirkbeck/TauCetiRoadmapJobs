@@ -271,9 +271,11 @@ of right duals).
 
 ### Examples
 
-- For the partially ordered sets `ℤ ⊆ ℝ` the pair `(⌈−⌉, ι)` is an adjunction in `Cat` with unit `x ≤ ⌈x⌉`; by
-  §1.2.1 any other unit `x ≤ g′(x)` for a right adjoint `g′` of `⌈−⌉` is a unit exactly when `g′ = ι`, the only
-  monotone map isomorphic to `ι` in a poset.
+- For the partially ordered sets `ℤ ⊆ ℝ` the pair `(⌈−⌉, ι)` is an adjunction in `Cat` with unit `x ≤ ⌈x⌉`. For a
+  monotone `g′ : ℤ → ℝ` with `x ≤ g′(⌈x⌉)` for every real `x`, §1.2.1 (1) gives `β : ι ≤ g′` (take `x = n`), and these
+  inequalities are the unit of an adjunction `⌈−⌉ ⊣ g′` exactly when `g′ = ι`, the only monotone map isomorphic to `ι`
+  in a poset; `g′(n) = n + 1` satisfies the inequality and is no right adjoint, since `1/2 ≤ g′(0) = 1` while
+  `⌈1/2⌉ = 1 ≰ 0`.
 - In a monoidal category with an invertible object `L` and inverse `L⁻¹`, the isomorphism `L ⊗ L⁻¹ ≅ 𝟙` is the
   evaluation of a duality datum (§1.4.1); in `Vect_k` a finite-dimensional space `V` and the pairing
   `V ⊗ V* → k` give `V*` as a right dual, and for `V` of infinite dimension the pairing exhibits `V*` as a weak right
@@ -332,11 +334,12 @@ adjoint. API:
 compatible up to homotopy if and only if there is an adjunction `Bicategory.Adjunction F G` in
 `SSet.QCat.bicategory` with unit `[η]` and counit `[ε]`. Hence `η` is the unit of an adjunction if and only if `[η]`
 is the unit of an adjunction in `h₂QCat` (§1.1.1), and `F` admits a right adjoint if and only if
-`Bicategory.IsLeftAdjoint F`. The route: the hom-categories of `SSet.QCat.bicategory` are the homotopy categories
-`hFun(C, D)` and its whiskering is the composition `Fun(D, E) × Fun(C, D) → Fun(C, E)` on homotopy classes (Part
-InfinityCategoryFoundations §7.9.1); a composition in the sense of Def. 1.4.4.1 is an equality of composites in the
-homotopy category (Mathlib `SSet.HomotopyCategory.homMk_comp_homMk` and its converse for ∞-categories, Tau Ceti `SSet.HomotopyCategory.homMk_eq_homMk_iff`), and the
-unitors and associator of the strict bicategory are identities.
+`Bicategory.IsLeftAdjoint F`. This is a headline of `Suggested.lean`. The route: the hom-categories of
+`SSet.QCat.bicategory` are the homotopy categories `hFun(C, D)` and its whiskering is the composition
+`Fun(D, E) × Fun(C, D) → Fun(C, E)` on homotopy classes (Part InfinityCategoryFoundations §7.9.1); a composition in
+the sense of Def. 1.4.4.1 is an equality of composites in the homotopy category (Mathlib
+`SSet.HomotopyCategory.homMk_comp_homMk` and its converse for ∞-categories, Tau Ceti
+`SSet.HomotopyCategory.homMk_eq_homMk_iff`), and the unitors and associator of the strict bicategory are identities.
 
 *Needs:* §2.1.1, §2.1.2; Part InfinityCategoryFoundations §7.9.1 (tags 02BZ, 02C0); Mathlib `SSet.QCat.bicategory`,
 `SSet.QCat.strictBicategory`, `CategoryTheory.Bicategory.Adjunction`; Tau Ceti `SSet.QCat.homEquiv_eq_mk`,
@@ -453,7 +456,7 @@ diagrams at `F X` and `Y`, `Fun(T, Hom_D(F X, Y)) ≅ Hom_{Fun(T, D)}(F X, Y)` (
 `c` and `d` the constant functors on `T`, a bijection by §2.2.1.
 
 *Needs:* §1.1.2, §2.2.1; Part InfinityCategoryFoundations §10.1 (tags 01J5, 01JA, 01JD), §10.4 (tags 01PQ, 01TP);
-Tau Ceti `SSet.mappingSpace`, `SSet.KanComplex`.
+Tau Ceti `SSet.mappingSpace`; Mathlib `SSet.KanComplex`.
 
 **3.1.2.** Prove that right adjoints preserve truncated objects (Kerodon, Cor. 6.2.1.21, tag 06T9). If `G : D → C`
 admits a left adjoint, then for every integer `n` it carries `n`-truncated objects of `D` (Part
@@ -690,15 +693,16 @@ empty; (2) and (3) follow with §4.2.2.
 §3.1.8 (tag 01VN).
 
 **5.1.2.** Prove that transport along a bicartesian fibration over `Δ[1]` is adjoint (Kerodon, Prop. 6.2.5.4, tag
-02FN; HTT, Prop. 5.2.2.12, p. 345). Let `U : E → Δ[1]` be a cocartesian fibration of ∞-categories and `F : E₀ → E₁` a
+02FN; in HTT it is the definition of an adjunction, Def. 5.2.2.1, read with the correspondence associated to a
+functor, Rem. 5.2.1.6, p. 340). Let `U : E → Δ[1]` be a cocartesian fibration of ∞-categories and `F : E₀ → E₁` a
 functor given by covariant transport along `0 → 1`. Then `F` admits a right adjoint if and only if `U` is a cartesian
-fibration, and then every functor given by contravariant transport along `0 → 1` is a right adjoint of `F`. The
-route (Kerodon's): if `U` is also cartesian, `F` is isomorphic to `L ∘ ι₀` with `L ⊣ ι₁` (§5.1.1, §4.2.3), and `ι₀`
-has the right adjoint `L′` (the `E₀`-coreflection functor), so `F` has the right adjoint `L′ ∘ ι₁` (§2.2.2 (2)), a
+fibration, and then every functor given by contravariant transport along `0 → 1` is a right adjoint of `F`. The route
+(Kerodon's): if `U` is also cartesian, `F` is isomorphic to `L ∘ ι₀` with `L ⊣ ι₁` (§5.1.1, §4.2.3), and `ι₀` has the
+right adjoint `L′` (the `E₀`-coreflection functor), so `F` has the right adjoint `L′ ∘ ι₁` (§2.2.2 (2)), a
 contravariant transport functor (§5.1.1 (3)); a functor isomorphic to a right adjoint is one (§2.1.2), and any two
 contravariant transport functors are isomorphic (Part CartesianFibrations §3.1.9, tag 019X). Conversely, given a
-counit `ε`, the composite `G(Z) → F(G(Z)) → Z` of the cocartesian edge at `G(Z)` with `ε_Z` is `U`-cartesian, by
-the criterion of Part CartesianFibrations §1.2.3 and §3.1.1.
+counit `ε`, the composite `G(Z) → F(G(Z)) → Z` of the cocartesian edge at `G(Z)` with `ε_Z` is `U`-cartesian, by the
+criterion of Part CartesianFibrations §1.2.3 and §3.1.1.
 
 *Needs:* §2.1.2, §2.2.2, §3.1.1, §4.2.3, §5.1.1; Part CartesianFibrations §1.2.3 (tag 01TQ), §3.1.6 (tag 01VS), §3.1.9
 (tag 019X).
@@ -842,14 +846,15 @@ an initial object of `A_F`. (2) If `F` admits a right adjoint, an object `(G, η
 adjoint of `G`. The route: the morphism space of `A_F` from `(G, η)` to `(G′, η′)` is the homotopy fiber over `η′` of the
 composite `Hom_{Fun(D, C)}(G, G′) → Hom_{Fun(C, C)}(id_C, G′ ∘ F)` (precompose with `F`, then compose with `[η]`): this
 is the coslice form of Part InfinityCategoryFoundations §10.4.10 (tag 02R3), transported along the pullback square
-defining the comma, whose vertical maps are left fibrations (Part InfinityCategoryFoundations §5.6, tag 018K). These
-composites are the morphism-space maps of §3.1.1 for the adjunction `G^* ⊣ F^*` of §2.2.4 (2) with `E = C`, hence
-homotopy equivalences; so the fibers are contractible and `(G, η)` is initial (Part InfinityCategoryFoundations
-§11.3.1, tag 02H7). For (2), two initial objects are isomorphic, and a pair isomorphic in
+defining the comma, whose vertical maps are left fibrations (Part InfinityCategoryFoundations §5.6, tag 018K), so that
+its squares of morphism spaces are homotopy pullback squares (Part InfinityCategoryFoundations §12.1.8, tag 046S, with
+§12.1.9, tag 05P5). These composites are the morphism-space maps of §3.1.1 for the adjunction `G^* ⊣ F^*` of §2.2.4 (2)
+with `E = C`, hence homotopy equivalences; so the fibers are contractible and `(G, η)` is initial (Part
+InfinityCategoryFoundations §11.3.1, tag 02H7). For (2), two initial objects are isomorphic, and a pair isomorphic in
 `A_F` to a unit is a unit (§1.2.1 through §2.2.1). For (3) use §2.2.4 (1) with `K = C`.
 
 *Needs:* §1.2.1, §2.2.1, §2.2.4, §3.1.1; Part InfinityCategoryFoundations §5.6 (tag 018K), §10.3.9 (tag 01KU), §10.4.10
-(tag 02R3), §11.3.1 (tag 02H7), §11.3.9 (tag 02HN); Tau Ceti `SSet.comma`.
+(tag 02R3), §11.3.1 (tag 02H7), §11.3.9 (tag 02HN), §12.1.8 (tag 046S), §12.1.9 (tag 05P5); Tau Ceti `SSet.comma`.
 
 **Checks.**
 - The right-adjoint hypothesis in (2) is needed: for `F : Δ[0] → Δ[1]` the vertex `1`, `A_F` is a point, so its unique
@@ -866,15 +871,14 @@ pairs `(F, η)` in `B_G` and `(F, ε)`. This is a headline of `Suggested.lean`. 
 complex (Part InfinityCategoryFoundations §11.3.8, tag 02HM); otherwise it is empty. The counit and left-adjoint forms follow by passing to opposites (§2.1.2) and from §6.2.1 (3).
 
 *Needs:* §2.1.2, §6.2.1; Part InfinityCategoryFoundations §11.3.8 (tag 02HM); Tau Ceti `SSet.fullEnhancedSubcategory`,
-`SSet.KanComplex`, `SSet.IsWeaklyContractible`.
+`SSet.IsWeaklyContractible`; Mathlib `SSet.KanComplex`.
 
 **Checks.**
-- The space of right adjoints alone is not contractible (the filed form of this statement is false). Let `G₀` be a
-  group with nontrivial centre, for instance `ℤ/2`, and `C = D = N(BG₀)`, `F = id`. The right adjoints of `F` are the
-  functors isomorphic to `id`, and the full subcategory of `Fun(N(BG₀), N(BG₀))^≃ ≅ N(Fun(BG₀, BG₀)^≃)` on them is the
-  component of `id`, a groupoid with one isomorphism class whose automorphism group is the group of natural
-  automorphisms of `id_{BG₀}`, the centre `Z(G₀) = ℤ/2`; its `π₁` is `ℤ/2 ≠ 0`. The pairs `(G, η)` form a contractible
-  Kan complex by §6.2.2.
+- The space of right adjoints alone is not contractible. Let `G₀` be a group with nontrivial centre, for instance
+  `ℤ/2`, and `C = D = N(BG₀)`, `F = id`. The right adjoints of `F` are the functors isomorphic to `id`, and the full
+  subcategory of `Fun(N(BG₀), N(BG₀))^≃ ≅ N(Fun(BG₀, BG₀)^≃)` on them is the component of `id`, a groupoid with one
+  isomorphism class whose automorphism group is the group of natural automorphisms of `id_{BG₀}`, the centre
+  `Z(G₀) = ℤ/2`; its `π₁` is `ℤ/2 ≠ 0`. The pairs `(G, η)` form a contractible Kan complex by §6.2.2.
 
 **6.2.3.** Prove that the cores of left and right adjoints are homotopy equivalent (HTT, Prop. 5.2.6.2, p. 360, on
 cores; Kerodon, Rem. 6.2.1.19, tag 02F3, on `π₀`). Let `Adj(C, D)` be the full simplicial subset of
@@ -902,8 +906,8 @@ tag 00ZP). The same with `B_G` for the second projection.
 ### Dependencies
 
 Layers 1–5 (§1.1.2, §1.2.1, §2.1.2, §2.2.1–§2.2.4, §2.3.2, §3.1.1, §5.1.2). Part InfinityCategoryFoundations §1.3.15,
-§5.6, §7.1, §7.2, §10.3, §10.4, §11.3. Part CartesianFibrations §1.2.3, §3.2.7, §3.2.11, §7.3. Part Straightening §4.2.1,
-§5.7.
+§5.6, §7.1, §7.2, §10.3, §10.4, §11.3, §12.1. Part CartesianFibrations §1.2.3, §3.2.7, §3.2.11, §7.3. Part
+Straightening §4.2.1, §5.7.
 
 ## Layer 7: ∞-categories with short morphisms
 
@@ -1129,7 +1133,7 @@ functorial replacement by an ∞-category through an inner anodyne map, which co
 InfinityCategoryFoundations §5.2.3, tag 01BQ), and use that a localization followed by an inner anodyne map is a
 localization (Tau Ceti `SSet.IsLocalization.comp_innerAnodyneExtensions`).
 
-*Needs:* §8.2.4; Part InfinityCategoryFoundations §5.2.3 (tags 01BP, 01BQ); Tau Ceti
+*Needs:* §8.2.4; Part InfinityCategoryFoundations §5.2.3 (tag 01BQ); Tau Ceti
 `SSet.IsLocalization.comp_innerAnodyneExtensions`.
 
 **8.2.6.** Prove that filtered colimits of localizations are localizations (Kerodon, Cor. 6.3.2.12, tag 05ZQ). If
@@ -1702,8 +1706,9 @@ Mathlib `SSet.sd`, `SSet.Nonsingular`, `SSet.relativeCellComplex`; Tau Ceti `Tau
 - The planned Parts RelativeCategoriesAndLocalization (Layer 8), CategoricalConstructions (Layers 1 and 2), Monads
   (Layers 2 and 5), PresentableCategories (Layers 4 and 9), MonoidalConstructions (§1.4) and DescentAndGiraud (Layer 9)
   of the family build on the layers named.
-- GeneralizedCohomology §2.11 states, among its quasicategorical foundations, adjunctions by the mapping-space pairing
-  and the localization statements listed under "Scope and ownership"; the coincidences are recorded there.
+- GeneralizedCohomology §2.11 owns, among its quasicategorical foundations and in its own form, adjunctions by the
+  mapping-space pairing and the localization statements listed under "Scope and ownership"; the variants kept here are
+  named there.
 - EnhancedDerivedSheaves §E0.3 and §E3.4 use relative localization and `SSet.QCat.bicategory` with mates; the
   localization of ∞-categories they use is Layer 8 and Tau Ceti's `SSet.IsLocalization`.
 - LocalizationOfDGCategories names the localization of ∞-categories at a collection of morphisms as a boundary; it is
@@ -1713,14 +1718,15 @@ Mathlib `SSet.sd`, `SSet.Nonsingular`, `SSet.relativeCellComplex`; Tau Ceti `Tau
 
 ## Scope and ownership
 
-This roadmap owns adjoint functors between ∞-categories and localization in Kerodon's sense, at the generality of
-Kerodon chapter 6: the complement of the library's bicategorical theory of adjunctions (Layer 1), adjunctions of
-∞-categories with their comparison with `h₂QCat` (Layers 2 and 3), reflective subcategories (Layer 4), correspondences
-(Layer 5), the local existence criterion and the space of adjoints (Layer 6), ∞-categories with short morphisms (Layer
-7), the theory of localizations of simplicial sets beyond Tau Ceti's (Layer 8), reflective localizations and local
-objects (Layer 9), reflective subcategories of fibrations (Layer 10), fiberwise localization (Layer 11), universally
-localizing morphisms (Layer 12) and the poset theorem (Layer 13). Part CartesianFibrations assigns to it the statement
-that locally cartesian edges of a cocartesian fibration are cartesian (§5.2.1; Kerodon, Lemma 6.2.5.6, tag 05Q8). The
+This roadmap owns adjoint functors between ∞-categories, defined by units and counits compatible up to homotopy (the
+form by the mapping-space pairing is GeneralizedCohomology §2.11's, below), and localization in Kerodon's sense: the
+complement of the library's bicategorical theory of adjunctions (Layer 1), adjunctions of ∞-categories with their
+comparison with `h₂QCat` (Layers 2 and 3), reflective subcategories (Layer 4), correspondences (Layer 5), the local
+existence criterion and the space of adjoints (Layer 6), ∞-categories with short morphisms (Layer 7), the theory of
+localizations of simplicial sets beyond Tau Ceti's (Layer 8), reflective localizations and local objects (Layer 9),
+reflective subcategories of fibrations (Layer 10), fiberwise localization (Layer 11), universally localizing morphisms
+(Layer 12) and the poset theorem (Layer 13). Part CartesianFibrations assigns to it the statement that locally
+cartesian edges of a cocartesian fibration are cartesian (§5.2.1; Kerodon, Lemma 6.2.5.6, tag 05Q8). The
 non-contractibility of `∂Δ[n]` (§12.1.5) belongs with the homotopy theory of Kan complexes of Part
 InfinityCategoryFoundations, which does not state it; it is planned here, where it is first used.
 
@@ -1765,16 +1771,22 @@ in `SSet.QCat.bicategory`, correspondences, reflective localizations, `C[W⁻¹]
 The two are alternative plans of one subject for two foundations; neither supplies the other.
 
 Boundary with GeneralizedCohomology §2.11. Its paragraph "Coherent model diagrams and stable enhancements" plans
-statements that coincide with targets here. This roadmap compares with them and does not consume them, since
-GeneralizedCohomology §2.11 cites the family's Parts for its quasicategorical statements:
-- "adjunctions by the representable mapping-space pairing, unit, counit, triangle comparisons and contractible space of
-  choices": the definition §2.1.2, §3.1.1, §6.1.2 and §6.2.2, stated for Kerodon's units and counits with the unit
-  direction of the Conventions;
-- "a fully faithful right adjoint exhibits localization" (HTT, Prop. 5.2.7.12, p. 368): §9.1.3, stated in both
-  directions;
+statements that coincide with targets here. GeneralizedCohomology §2.11 owns each of them in its own form; the
+sections named below are kept variants, each differing as its clause says, and this roadmap does not consume §2.11:
+- "adjunctions by the representable mapping-space pairing, unit, counit, triangle comparisons and contractible space
+  of choices" is §2.11's in that form. §2.1.2 defines adjunctions instead by units and counits compatible up to
+  homotopy, with the unit direction of the Conventions; §3.1.1 and §6.1.2 are the bridge, `η : id_C → G ∘ F` being
+  such a unit exactly when the maps `Hom_D(F X, Y) → Hom_C(X, G Y)` built from `G` and `[η_X]` are homotopy
+  equivalences; §6.2.2 is the contractibility of the pairs `(G, η)` of the comma `A_F` with `η` such a unit;
+- "a fully faithful right adjoint exhibits localization" (HTT, Prop. 5.2.7.12, p. 368) is §2.11's in its form, which
+  identifies the functors out of the target with the functors inverting the unit maps. §9.1.3 is the variant for
+  localization in Kerodon's sense (Tau Ceti `SSet.IsLocalization`) at the collection `W_F` of morphisms carried to
+  isomorphisms, which contains the unit maps, and adds the converse: a localization functor with a right adjoint has a
+  fully faithful right adjoint;
 - the relative localization `(C, W)` by the categorical homotopy pushout with its functor-space universal property:
-  Tau Ceti's `SSet.equivalenceAttachment` and `SSet.exists_isLocalization`, with the explicit models §8.2.2–§8.2.4 here;
-  its preservation of colimits of relative diagrams coincides here only for filtered colimits (§8.2.5, §8.2.6);
+  the construction and its universal property are already Tau Ceti's `SSet.equivalenceAttachment` and
+  `SSet.exists_isLocalization`, and the explicit models §8.2.2–§8.2.4 are this roadmap's; its preservation of colimits
+  of relative diagrams is §2.11's, and §8.2.5, §8.2.6 are the variant for filtered colimits only;
 - the Dwyer–Kan (hammock) localization and accessible presheaf localizations are not in this roadmap.
 
 ## Exact supplier contracts
@@ -1803,8 +1815,8 @@ GeneralizedCohomology §2.11 cites the family's Parts for its quasicategorical s
   `CategoryTheory.Functor.FullyFaithful`, `CategoryTheory.MorphismProperty.Localization`, `CategoryTheory.EnrichedFunctor`,
   `CategoryTheory.ObjectProperty.FullSubcategory`.
 - `CategoryTheory.ihom`, `CategoryTheory.MonoidalClosed.pre`, `SSet.opFunctor`, `SSet.hoFunctor`, `SSet.Edge.CompStruct`,
-  `SSet.HomotopyCategory.homMk_comp_homMk`,
-  `SSet.innerAnodyneExtensions`.
+  `SSet.HomotopyCategory.homMk_comp_homMk`, `SSet.innerAnodyneExtensions`, `SSet.KanComplex`
+  (`Mathlib/AlgebraicTopology/SimplicialSet/KanComplex.lean`).
 - `SSet.sd`, `SSet.stdSimplex.sdIso` (`Mathlib/AlgebraicTopology/SimplicialSet/Subdivision.lean`); `SSet.Nonsingular`,
   `SSet.Nonsingular.of_mono` (`Mathlib/AlgebraicTopology/SimplicialSet/Nonsingular.lean`); `SSet.skeleton`,
   `SSet.relativeCellComplex` (`Mathlib/AlgebraicTopology/SimplicialSet/Skeleton.lean`).
@@ -1828,8 +1840,8 @@ GeneralizedCohomology §2.11 cites the family's Parts for its quasicategorical s
   `SSet.coslice.restrictionMap`, `SSet.comma` (the comma simplicial set `A ×_B B_{b/}`), `SSet.ihomOver`,
   `SSet.isom`.
 - Fibrations: `SSet.CartesianFibration`, `SSet.CoCartesianFibration`, `SSet.CoCartesianTransport`.
-- Homotopy theory: `SSet.KanComplex`, `SSet.IsWeakHomotopyEquivalence` (bijections on `π₀ Fun(−, Z)` for Kan complexes
-  `Z`), `SSet.IsWeaklyContractible`, `SSet.not_isWeaklyContractible_boundary_two`,
+- Homotopy theory: `SSet.IsWeakHomotopyEquivalence` (bijections on `π₀ Fun(−, Z)` for Kan complexes `Z`),
+  `SSet.IsWeaklyContractible`, `SSet.not_isWeaklyContractible_boundary_two`,
   `SSet.isClosedEmbedding_toTop_map_boundary_ι`, `SSet.range_toTopHomeo_comp_toTop_map_boundary_ι`,
   `TauCeti.not_contractibleSpace_sphere`.
 - Bicategories: `Bicategory.Adjunction.precomp`, `Bicategory.Adjunction.postcomp`, `Pseudofunctor.liftAdjunction`,
@@ -1847,10 +1859,11 @@ pointwise criterion tag 01DK, equivalences tags 01DY, 01E8), §7.6 (tag 01G7), �
 `SSet.QCat.bicategory`, nerves of categories, §7.9.1–§7.9.5, §7.9.8), §8.2 (categorical pullback and pushout squares,
 §8.2.10–§8.2.17, §8.2.31), §8.3.10 (relative exponentials), §10.1 (morphism spaces, tags 01J5, 01JA, 01JB, 01JD), §10.3
 (oriented fiber products, §10.3.1, §10.3.9), §10.4 (composition law tag 01PQ, §10.4.9, §10.4.10), §10.5, §11.2–§11.3
-(truncated, final and initial objects, §11.3.1, §11.3.8, §11.3.9, §11.3.11, §11.3.12, §11.3.15), §12.1 and §12.3 (fully
-faithful functors, essential images, tags 01JH, 01JN, 01K0, 058M), §13.1 and §13.3.7 (homotopy `n`-categories, filtered
-colimits of categorical equivalences), Layer 14 (sizes, §14.0, §14.1.2, §14.1.8, §14.2.2, §14.2.4, §14.3.6). Assumed: the
-statements as labelled there, for ∞-categories in `SSet.{u}`.
+(truncated, final and initial objects, §11.3.1, §11.3.8, §11.3.9, §11.3.11, §11.3.12, §11.3.15), §12.1 and §12.3
+(fully faithful functors, essential images, tags 01JH, 01JN, 01K0, 058M; the homotopy fiber product criteria §12.1.8,
+§12.1.9), §13.1 and §13.3.7 (homotopy `n`-categories, filtered colimits of categorical equivalences), Layer 14 (sizes,
+§14.0, §14.1.2, §14.1.8, §14.2.2, §14.2.4, §14.3.6). Assumed: the statements as labelled there, for ∞-categories in
+`SSet.{u}`.
 
 ### From TauCetiRoadmap.CartesianFibrations
 
@@ -1880,6 +1893,6 @@ monomorphism and a weak homotopy equivalence).
   chapter 6 (§6.1–§6.3), with Def. 1.4.4.1, Prop. 2.1.5.23, Prop. 1.1.4.12, Prop. 3.3.6.7, Prop. 4.4.3.17 and
   Prop. 4.9.1.35 for inputs, and Cor. 8.3.4.10 for the boundary with Part YonedaEmbedding.
 - [HTT] J. Lurie, *Higher Topos Theory*, Annals of Mathematics Studies 170, Princeton University Press, 2009; revised
-  version of April 9, 2017 on the author's page: Def. 5.2.2.1 and Rem. 5.2.2.2 (p. 340), Prop. 5.2.2.8 (p. 343), Prop.
-  5.2.2.12 (p. 345), Prop. 5.2.4.2 (p. 350), Prop. 5.2.6.2 (p. 360), Def. 5.2.7.2 and Prop. 5.2.7.4 (p. 365), Prop.
-  5.2.7.8 (p. 367), Prop. 5.2.7.12 (p. 368).
+  version of April 9, 2017 on the author's page: Rem. 5.2.1.6, Def. 5.2.2.1 and Rem. 5.2.2.2 (p. 340), Prop. 5.2.2.8
+  (p. 343), Prop. 5.2.4.2 (p. 350), Prop. 5.2.6.2 (p. 360), Def. 5.2.7.2 and Prop. 5.2.7.4 (p. 365), Prop. 5.2.7.8 (p.
+  367), Prop. 5.2.7.12 (p. 368).
