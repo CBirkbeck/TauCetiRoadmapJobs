@@ -1,0 +1,38 @@
+{
+ "review": {
+  "status": "accepted",
+  "reviewer": "independent-review-PRREVIEW-PrismaticCohomologyPartIII~13",
+  "head": "38d58528a5f3534b9ec2089b54545e10354ed46d",
+  "pr": 5331,
+  "folder": "PrismaticCohomologyPartIII",
+  "date": "2026-12-11",
+  "findings": 0,
+  "blocking": 0,
+  "corrections": 2,
+  "format_notes": 3,
+  "notes": "incremental re-review of 2 changed lines since 5797591: the rewritten paragraph of §6.39 (derivation of the nonzero-ideal case) recomputed step by step, on J = 0, J the unit ideal and an explicit example over the integers; its 3 locators read (CS Lemma 5.3.1, Remark 5.3.2, proof of Theorem 5.6.6; Stacks 04D1); the Mathlib open-map lemma it names probed at the pin for an étale algebra. Previous C01 repaired; previous C02, N01, N02 (untouched text) carried. Title and description read against the head: one out-of-date note (C01). Suggested.lean elaborates with sorry warnings only; automatic checks all passed; depcheck 0 problems. Seeded sample checked where it falls in the change (§6.39).",
+  "text": "a8c8ed2846a52be6",
+  "supplier_gaps": "add",
+  "carried": {
+   "from": "38d58528a5f3534b9ec2089b54545e10354ed46d",
+   "head": "38d58528a5f3534b9ec2089b54545e10354ed46d",
+   "findings": 2,
+   "lines": 0,
+   "folders": [],
+   "corrections": true
+  },
+  "rewrote": {
+   "from": "7ab1fd47fb9acef3",
+   "to": "a8c8ed2846a52be6"
+  },
+  "deferred": [
+   {
+    "id": "D01",
+    "severity": "",
+    "title": "C02: to settle it, a pull request that is not a supplier addition has to add §§6.35–6.37 to the second *Needs* line of §6.0 (README line 56) and shorten the first sentences of its proof route (line 64",
+    "where": "a separate pull request revising PrismaticCohomologyPartIII §6.0's Needs line and proof route",
+    "raised": "PRREVIEW-PrismaticCohomologyPartIII~13"
+   }
+  ]
+ }
+}
