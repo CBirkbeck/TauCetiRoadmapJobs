@@ -1,0 +1,26 @@
+{
+ "review": {
+  "status": "accepted",
+  "reviewer": "independent-review-PRREVIEW-OrdinaryAutomorphicFormsAndModularityLifting~20",
+  "head": "90c0e114901a0faeb70fa119da03e7b98580857e",
+  "pr": 4856,
+  "folder": "OrdinaryAutomorphicFormsAndModularityLifting",
+  "date": "2026-12-11",
+  "findings": 0,
+  "blocking": 0,
+  "corrections": 0,
+  "format_notes": 0,
+  "notes": "review of the change against main: 25 changed lines since d2ef351. Checked the repaired §2.16 against BCGP25 proof of Lemma 8.3.1 (pp. 184-185, the only sampled target in changed text); its supplier citations on main (PadicFamilies §0.18, GL2AutomorphicRepresentationsAndTransfer R17.4.5 and R17.4.11, AutomorphicGaloisRepresentations §§3.11-3.14); the consumer AbelianSurfacesModularity §3.1; the five added list lines; the description. Previous R02 (weight-one representation unsupplied) repaired: the attachment is now a hypothesis at geometric Frobenius, recomputed with eigenvalues 1, zeta_3. Previous C01 repaired: base change cuspidal unconditionally, by R17.4.5 and the real components. Previous R01 is deferred finding D01, which stands. Merge-base comparison: no layer removed or retitled. Dependency check: 0 problems. Suggested.lean unchanged, elaborates with four sorry warnings only. The worker's automatic checks all passed; none set aside.",
+  "deferred": [
+   {
+    "id": "D01",
+    "severity": "P2",
+    "title": "§2.16 makes the 2-adic Hilbert Hida families in parallel weight its own target, so once #5277 merges they have two owners, while the layer they belong to does not state them",
+    "where": "PadicFamilies Layer 5: a new section stating dyadic Hilbert ordinary control at every tame level",
+    "raised": "PRREVIEW-OrdinaryAutomorphicFormsAndModularityLifting~19"
+   }
+  ],
+  "text": "baec04bfa7824df7",
+  "supplier_gaps": "add"
+ }
+}
