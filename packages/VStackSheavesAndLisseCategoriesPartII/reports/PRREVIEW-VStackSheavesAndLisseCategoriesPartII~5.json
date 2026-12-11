@@ -1,0 +1,28 @@
+{
+ "review": {
+  "status": "accepted",
+  "reviewer": "independent-review-PRREVIEW-VStackSheavesAndLisseCategoriesPartII~5",
+  "head": "2c3a763040cf74b7e2c14044fa9c26b2703a7170",
+  "pr": 5304,
+  "folder": "VStackSheavesAndLisseCategoriesPartII",
+  "date": "2026-12-11",
+  "findings": 0,
+  "blocking": 0,
+  "corrections": 4,
+  "format_notes": 0,
+  "notes": "review of the change against main: 25 changed lines since 88b1f7a. Checked: the two supplier citations replacing gap:vs-pii-partial-adjoints and gap:vs-pii-restricted-nerves (EnhancedDerivedSheaves §E3.5 as added by this pull request, AnalyticStacks §0.3 on main) against what VS7.4-VS7.5 use and against Liu-Zheng (Enhanced Prop. 2.2.4, Remark 2.2.5; Gluing Thm 5.4, Cor. 0.4) and GHW22 (Thm 3.14, Prop. 3.15) at their locators; the gap counts in overview, scope and contract; adversarial table with computed values; 14 cross-roadmap citations of the changed sections resolved; record comparison (6 layers, none removed or retitled); dependency check 0 problems, no UPWARD or CYCLE; automatic checks all 0 on this folder; Suggested.lean elaborates (declares nothing, unchanged); description read against the head. The seeded sample lies outside the changed and affected passages. Folder identical to the previously reviewed head; no finding; four small corrections carried (inherited gaps, three applications of the gluing theorem, right-adjoint locator, description row for gap:vs-pii-descent).",
+  "text": "46e887ca89b6ac87",
+  "supplier_gaps": "add",
+  "carried": {
+   "from": "2c3a763040cf74b7e2c14044fa9c26b2703a7170",
+   "head": "448c17b36974dd1ca6a121e79a6486a250b1b00d",
+   "findings": 4,
+   "lines": 4,
+   "folders": [
+    "VStackSheavesAndLisseCategoriesPartII"
+   ],
+   "corrections": true,
+   "onto": "7e2746178918ac9dd58e3c069e879cb8bf943bef"
+  }
+ }
+}
