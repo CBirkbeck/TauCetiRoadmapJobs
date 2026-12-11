@@ -1,0 +1,17 @@
+{
+ "review": {
+  "status": "needs_changes",
+  "reviewer": "independent-review-PRREVIEW-NonordinaryCMSpecialValues~13",
+  "head": "1f9774c108b825d4af58b0cde67fabb81651ad4d",
+  "pr": 5337,
+  "folder": "NonordinaryCMSpecialValues",
+  "date": "2026-12-11",
+  "findings": 1,
+  "blocking": 1,
+  "corrections": 1,
+  "format_notes": 1,
+  "notes": "review of the change against main: 2 changed lines since 45dc7df. Checked the one changed sentence of §2.5 (its new citation of LocalExplicitReciprocity §LER.2.2) against that section as this pull request adds it and against Kato 2004, proof of Proposition 15.9, pp. 258-259: formula, sign, power of p, factorial and coefficient class agree at h = 1, s = r - 1; the supplier's one-dimensional hypothesis excludes the étale component at a split p (R01, P2). Six supplier citations of §2.5 resolved; supplier contracts and Layer 2 Dependencies omit the new supplier (C01); index shift (N01). No seeded-sample target lies in the changed text. Automatic checks all passed, targeted build included (worker's run; Suggested.lean unchanged, not re-elaborated); dependency check 0 problems; layers and headings of the merge-base README all kept; pull request text agrees with the head for this folder. Kato 1999 not read (uncertified).",
+  "text": "66fce9d09047f169",
+  "supplier_gaps": "add"
+ }
+}
