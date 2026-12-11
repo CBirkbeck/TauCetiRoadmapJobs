@@ -1,0 +1,17 @@
+{
+ "review": {
+  "status": "accepted",
+  "reviewer": "independent-review-PRREVIEW-HalfSpaceElasticityAndHertzContact~2",
+  "head": "2d824ff3ab8e120c2d067936a84da856dbc163d5",
+  "pr": 4786,
+  "folder": "HalfSpaceElasticityAndHertzContact",
+  "date": "2026-12-11",
+  "findings": 0,
+  "blocking": 0,
+  "corrections": 1,
+  "format_notes": 4,
+  "notes": "Full re-review after the change to EllipticSystemsAndElasticity's Lame operator. Seeded sample (1.1, 1.2, 2.1-2.3, 3.1, 4.1-4.4): no locator could be checked against Love 1906 (no legal copy; listed under Not verifiable), so each target was verified by computation from the Lean definitions: Lame operator and stresses of the Kelvin, Boussinesq, Cerruti and Flamant fields by 90-digit differences for four pairs of constants, all Checks and Examples, Kelvin's displacement against the supplier's matrix, Hertz's identity on three ellipses against Carlson integrals, contact law, flat punch, impact constant. Supplier citations resolved on main (EllipticSystemsAndElasticity 4.4) and at the open head (EllipsoidalFiguresOfEquilibrium 1.1, 1.2). Automatic checks all passed; Suggested.lean elaborates with sorry as the only warning; one-tactic probe closes 0 of 9; dependency check 0 problems; 34 library names resolve at the pins. Previous review had no finding; its small correction stands as C01.",
+  "text": "ed2ab1530bd8bf86",
+  "supplier_gaps": "add"
+ }
+}
