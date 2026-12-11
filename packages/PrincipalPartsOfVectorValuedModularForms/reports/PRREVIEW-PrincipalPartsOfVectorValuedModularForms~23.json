@@ -1,0 +1,17 @@
+{
+ "review": {
+  "status": "accepted",
+  "reviewer": "independent-review-PRREVIEW-PrincipalPartsOfVectorValuedModularForms~23",
+  "head": "c15c476881b19c821503b4b9757832a3b1acb06b",
+  "pr": 5004,
+  "folder": "PrincipalPartsOfVectorValuedModularForms",
+  "date": "2026-12-11",
+  "findings": 0,
+  "blocking": 0,
+  "corrections": 0,
+  "format_notes": 0,
+  "notes": "incremental re-review of 8 changed lines since 0ef7205. Checked: the previous small correction (C01) and format note (N01), both repaired; the changed passages of sections 2.1c and 2.2a, with Candelori-Franc Definition 3.1, Proposition 3.2 (statement and proof) and Remark 5.6 read at their locators, and a rank-three instance (trivial plus standard) computed showing the added commutation condition is needed; the seeded sample is untouched by the change; the pull request's title and description against this head; the dependency check (28 roadmaps, 127 edges, 0 problems, no UPWARD or CYCLE); elaboration of Suggested.lean (eight sorry warnings, no error; file unchanged). One automatic wording check set aside as a false positive ('finite integer catalogue' is a mathematical phrase). No file outside the folder changed.",
+  "text": "89673b6ce85eac3b",
+  "supplier_gaps": "add"
+ }
+}
