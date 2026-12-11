@@ -1,0 +1,17 @@
+{
+ "review": {
+  "status": "accepted",
+  "reviewer": "independent-review-PRREVIEW-ExceptionalThetaCorrespondencesForG2~11",
+  "head": "cd4313139536d50c8a2e8bf783e1dacca1f65064",
+  "pr": 4856,
+  "folder": "ExceptionalThetaCorrespondencesForG2",
+  "date": "2026-12-11",
+  "findings": 0,
+  "blocking": 0,
+  "corrections": 0,
+  "format_notes": 3,
+  "notes": "incremental re-review of 0 changed lines since 146eab3. Checked: the pull request's title and description (as far as quoted) against this head and the folder's 8-line change against main (48 README files, 7 Lean files, 23 supplier roadmaps, 96 closed declarations recomputed from gap tokens; for this folder one gap becomes a citation of AutomorphicFormsOnReductiveGroups §2.18, nothing removed); §2.18 read at this head, unchanged since 146eab3, with C_G computed for C3, G2 and SL2; dependency check 0 problems; automatic checks all passed; Suggested.lean elaborates with no output (it declares nothing); no file changed outside the pull request's own folders; no seeded-sample target lies in a changed passage. Three format notes carried from the previous review.",
+  "text": "bc2aeda747582b4c",
+  "supplier_gaps": "add"
+ }
+}
