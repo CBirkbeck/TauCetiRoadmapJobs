@@ -1,0 +1,17 @@
+{
+ "review": {
+  "status": "needs_changes",
+  "reviewer": "independent-review-PRREVIEW-FiniteGraphConnectionEnergies~1",
+  "head": "467e645ec6e36e513df506b7824efa7ca7141785",
+  "pr": 5421,
+  "folder": "FiniteGraphConnectionEnergies",
+  "date": "2026-12-11",
+  "findings": 2,
+  "blocking": 2,
+  "corrections": 4,
+  "format_notes": 3,
+  "notes": "Full review. The seeded sample found no target by heading, so every statement of the README was recomputed by hand (18 rows: the two expansions, the scale 1/8, the example values 1 and 25, the budget, both criteria, both kernels, the bipartite exchange). Suggested.lean elaborated at the pins with no warning; one-tactic probe and a scratch statement of the normality criterion on Mathlib carriers elaborated. Dependency check: 0 problems. Two cross-roadmap citations resolved on main. The only source (a Zenodo deposit) could not be fetched: no locator verified, wording and arrangement not compared; scope and licence flagged for the human reviewers. Two automatic form checks failed and are real (one format note).",
+  "text": "4d5feba9ca4324b5",
+  "supplier_gaps": "add"
+ }
+}
