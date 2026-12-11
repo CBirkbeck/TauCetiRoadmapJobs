@@ -1,0 +1,28 @@
+{
+ "review": {
+  "status": "accepted",
+  "reviewer": "independent-review-PRREVIEW-PolyaUrnsAndExchangeableSequences~4",
+  "head": "3460ee36534614029fc6ee7b3c79726200786437",
+  "pr": 5442,
+  "folder": "PolyaUrnsAndExchangeableSequences",
+  "date": "2026-12-11",
+  "findings": 0,
+  "blocking": 0,
+  "corrections": 6,
+  "format_notes": 2,
+  "notes": "review of the change against main: 8 changed lines since eb02585. The change moves the Sources sentences of 2.3 and 3.2 out of their Needs paragraphs; no statement, hypothesis or locator changes. Checked: the 4 Pemantle locators of the changed sentences against the text (the Dirichlet passage is on p. 30, not p. 29), the needs the repository's reader takes at the merge base and at the head (the cycle 2.3 -> 4.2 -> 3.2 -> 2.3 is gone), the 23 library names of the two Needs paragraphs at the pins, exact computations for 2.3 and 3.2 (1155 words, 3402 bound cases, no mismatch), the one cross-roadmap citation, elaboration (16 sorry warnings only), the dependency check (0 problems) and the automatic checks (all passed). The earlier review had no finding; its six small corrections and two format notes are not repaired and are carried over.",
+  "text": "92afeea073c6ed50",
+  "supplier_gaps": "add",
+  "carried": {
+   "from": "3460ee36534614029fc6ee7b3c79726200786437",
+   "head": "de99247b4e4b12de7da75006df9ef60b63cfd688",
+   "findings": 2,
+   "lines": 4,
+   "folders": [
+    "PolyaUrnsAndExchangeableSequences"
+   ],
+   "corrections": true,
+   "onto": "b2d8913921a73a521b32f111c493a58061ca69ce"
+  }
+ }
+}
