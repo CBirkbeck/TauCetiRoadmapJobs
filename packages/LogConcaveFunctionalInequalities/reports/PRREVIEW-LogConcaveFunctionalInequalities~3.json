@@ -1,0 +1,17 @@
+{
+ "review": {
+  "status": "accepted",
+  "reviewer": "independent-review-PRREVIEW-LogConcaveFunctionalInequalities~3",
+  "head": "90c5486ee2540d26402a96f1169aa1357ed22eb5",
+  "pr": 5420,
+  "folder": "LogConcaveFunctionalInequalities",
+  "date": "2026-12-11",
+  "findings": 0,
+  "blocking": 0,
+  "corrections": 4,
+  "format_notes": 2,
+  "notes": "review of the change against main: 5 changed lines since d2ef351. The one added Scope bullet was read against MarkovDiffusionOperators 9.2 at this head and against the pinned Tau Ceti predicates that section uses (same normalisation, different test class); its instances were computed (Gaussian, half-line restriction, mass-2 counterexample to the unnormalised reading). Sample: the Gozlan-Leonard locators of 2.3 and 2.4 (Corollary 7.3 p. 32, Proposition 8.11 p. 41) verified in the text; the other sampled targets lie in untouched, unaffected text. Previous review had no finding; its unrepaired remarks in untouched text are carried as Untouched-text remarks where reread. Dependency check: 0 problems, no UPWARD or CYCLE. Automatic checks all passed; Suggested.lean (unchanged) elaborates with eight sorry warnings only. One small correction on the new bullet (normalisation unsaid), three on untouched text, two format notes on untouched text; none blocking. van Handel's notes not read (for the human reviewers).",
+  "text": "bb723ee5687c043b",
+  "supplier_gaps": "add"
+ }
+}
