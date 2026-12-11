@@ -1,0 +1,29 @@
+{
+ "review": {
+  "status": "accepted",
+  "reviewer": "independent-review-PRREVIEW-OrthogonalTamagawaAndLatticeMass~26",
+  "head": "41262a774cca832e2404dcb1acfb4fa06e1733f6",
+  "pr": 5317,
+  "folder": "OrthogonalTamagawaAndLatticeMass",
+  "date": "2026-12-11",
+  "findings": 0,
+  "blocking": 0,
+  "corrections": 1,
+  "format_notes": 1,
+  "notes": "incremental re-review of 0 changed lines since 56ea216. Checked: the folder's two files are unchanged since that head (Suggested.lean identical to the merge base); the pull request's title and description read against the head (counts of units, requests and closures, the row and notes on section 0.4, the notes on the sibling folders): one sentence contradicted, the file count omits the docstring change in TensorProductCombinatorics' Suggested.lean (C01). Previous review had no finding; its format note on the Needs line of 0.4 is carried (N01). Adversarial rows recomputed for 0.4 over Q(sqrt 2) and Q(i). Five Tau Ceti declarations reopened at pin f98bd9c3; consumer section 8.7 read on main. Automatic checks all passed; dependency check 0 problems; lake env lean on Suggested.lean gives eight sorry warnings only. Seeded sample falls in no changed passage; no source locator in changed text.",
+  "text": "9638a1d48c7f4057",
+  "supplier_gaps": "add",
+  "carried": {
+   "from": "41262a774cca832e2404dcb1acfb4fa06e1733f6",
+   "head": "41262a774cca832e2404dcb1acfb4fa06e1733f6",
+   "findings": 1,
+   "lines": 0,
+   "folders": [],
+   "corrections": true
+  },
+  "rewrote": {
+   "from": "3c077c4e1ba9199f",
+   "to": "9638a1d48c7f4057"
+  }
+ }
+}
