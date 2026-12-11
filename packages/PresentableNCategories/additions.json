@@ -5,7 +5,7 @@
       "supplier": "EnhancedDerivedSheaves",
       "layer": "Layer E0: A concrete enhancement and higher-category operations",
       "id": "E0.9",
-      "title": "κ-small simplicial sets are κ-compact in Cat∞"
+      "title": "Compact objects and the complete Segal presentation of Cat∞"
     },
     {
       "slug": "presentable-internal-hom",
