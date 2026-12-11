@@ -1,0 +1,17 @@
+{
+ "review": {
+  "status": "accepted",
+  "reviewer": "independent-review-PRREVIEW-CapacityAndFinePotentialTheory~4",
+  "head": "1630cd8cf47030dbaac40021a839c94e9f5772bd",
+  "pr": 5419,
+  "folder": "CapacityAndFinePotentialTheory",
+  "date": "2026-12-11",
+  "findings": 0,
+  "blocking": 0,
+  "corrections": 2,
+  "format_notes": 2,
+  "notes": "review of the change against main: 4 changed lines since d2ef351. The one added Scope bullet (RieszPotentialTheory) was checked clause by clause against RieszPotentialTheory at this head and against the Conventions and sections 1.1, 3.1-3.3, 5.1 and 8.2 here, with the normalization constants recomputed (7 rows of computed values). No sampled section lies in or is affected by the change, so no source locator was read. Suggested.lean is unchanged and elaborates with 40 sorry warnings only; the dependency check reports 0 problems; one automatic check failed, on form (pull-request numbers in untouched text, a format note). Two small corrections and two format notes, three of the four on untouched text; none blocks.",
+  "text": "4fadcc323d101a1e",
+  "supplier_gaps": "add"
+ }
+}
