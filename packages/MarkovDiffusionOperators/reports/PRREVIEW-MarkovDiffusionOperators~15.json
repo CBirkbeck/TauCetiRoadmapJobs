@@ -1,0 +1,17 @@
+{
+ "review": {
+  "status": "accepted",
+  "reviewer": "independent-review-PRREVIEW-MarkovDiffusionOperators~15",
+  "head": "27a7651cd1ab6d838b418b2e4d1bfd2816f0696f",
+  "pr": 5420,
+  "folder": "MarkovDiffusionOperators",
+  "date": "2026-12-11",
+  "findings": 0,
+  "blocking": 0,
+  "corrections": 2,
+  "format_notes": 1,
+  "notes": "incremental re-review of 45 changed lines since 90c5486. Checked: the previous small correction and four format notes (four repaired, the Caffarelli theorem number carried as a format note); the three new Suggested.lean declarations of section 9.2 against the README and Tau Ceti's definitions at the pin, with degenerate cases computed (C < 0, C = 0, Dirac mass, d = 0, h = 1, half-line); the four changed README lines; elaboration (14 sorry warnings only), #check of the new signatures, the one-tactic probe (none closes); the automatic checks (all passed) and the dependency check (0 problems); 4 cross-roadmap citations resolved; the description against the head; the conflict with the other open revision of this roadmap's Suggested.lean. Of the seeded sample only 9.2 lies in changed text; no source locator was added; BGL and Caffarelli2000 unread.",
+  "text": "2b080fa3a4723550",
+  "supplier_gaps": "add"
+ }
+}
