@@ -1,0 +1,28 @@
+{
+ "review": {
+  "status": "accepted",
+  "reviewer": "independent-review-PRREVIEW-DirectSummandsAndBigCohenMacaulay~7",
+  "head": "9699a599c80f52967f32384606fde76612935254",
+  "pr": 5319,
+  "folder": "DirectSummandsAndBigCohenMacaulay",
+  "date": "2026-12-11",
+  "findings": 0,
+  "blocking": 0,
+  "corrections": 2,
+  "format_notes": 1,
+  "notes": "incremental re-review of 61 changed lines since 9998ec0. Checked: the two changed README lines (the Needs line of 0.4 and the Layer 0 Dependencies now cite DeformationAndDerivedPatchingAlgebraPartII K0.8), which repair the previous C01; the supplier's changed consumer line and its added Tau Ceti contract lines (seven declarations opened at the pin); the 0.4 change-of-rings law on three instances; the seeded target 0.4 at ANDRE18B Def. 4.1.1 p. 84, Rem. 4.2.1 p. 86 and BMPSTWW 2.2 p. 12; PROGRESS.md and STATUS.md equal main's. Automatic checks all passed; Suggested.lean elaborates with ten sorry warnings only; depcheck 0 problems; title and description agree with the head. Two small corrections (three gaps inherited from main; Tau Ceti predicates not named) and one format note, all in untouched text.",
+  "text": "4005a74ee626d880",
+  "supplier_gaps": "add",
+  "carried": {
+   "from": "9699a599c80f52967f32384606fde76612935254",
+   "head": "7550235f655ed60803f1f02b643f7477c1f0931f",
+   "findings": 2,
+   "lines": 74,
+   "folders": [
+    "DirectSummandsAndBigCohenMacaulay"
+   ],
+   "corrections": true,
+   "onto": "3eb40c35446bf259cf2b73b3b70618fddd6bb2dc"
+  }
+ }
+}
