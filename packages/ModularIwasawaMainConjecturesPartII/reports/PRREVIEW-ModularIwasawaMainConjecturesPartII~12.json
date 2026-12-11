@@ -1,0 +1,17 @@
+{
+ "review": {
+  "status": "needs_changes",
+  "reviewer": "independent-review-PRREVIEW-ModularIwasawaMainConjecturesPartII~12",
+  "head": "7659f4451096a3de8481a0aa3a93b1e487d30e2e",
+  "pr": 5337,
+  "folder": "ModularIwasawaMainConjecturesPartII",
+  "date": "2026-12-11",
+  "findings": 1,
+  "blocking": 1,
+  "corrections": 3,
+  "format_notes": 1,
+  "notes": "review of the change against main: 44 changed lines since 45dc7df. Checked the rewritten §7.8, the re-pointed citations of §§7.9, 8.4, 8.6 and the scope paragraph against KatoEulerSystems, PadicFamilies, SelmerIwasawaCohomology and ArithmeticGaloisDuality at this head; seeded sample where it falls in the change (§§7.8, 8.6) against Kato 13.8, 15.15-15.17 and Burungale-Tian Theorems 2.3, 2.6; adversarial table of 8 rows and citation table of 11 rows. One P2: the torsion-freeness step of §7.8 has no provider among its cited sections and repeats KatoEulerSystems §4.4's CM deduction. Automatic checks all passed; dependency check 0 problems; Suggested.lean elaborates (no declarations). The previous review had no finding.",
+  "text": "564c7b555c7027f8",
+  "supplier_gaps": "add"
+ }
+}
