@@ -1,0 +1,17 @@
+{
+ "review": {
+  "status": "accepted",
+  "reviewer": "independent-review-PRREVIEW-NBodyProblemAndCentralConfigurations~4",
+  "head": "ee83a0b1687f0c5af2baf0d323c35db733aacbe1",
+  "pr": 4352,
+  "folder": "NBodyProblemAndCentralConfigurations",
+  "date": "2026-12-11",
+  "findings": 0,
+  "blocking": 0,
+  "corrections": 2,
+  "format_notes": 1,
+  "notes": "incremental re-review of 51 changed lines since 22651bd: the 51 lines are the generated STATUS.md and PROGRESS.md merged in from main (identical to main's); README.md and Suggested.lean unchanged since 22651bd, and against main the folder still differs by the one-word rename in the scope sentence. Checked: previous report had no findings (its C01, C02, N01 in untouched text carried); the statements the added text cites recomputed (Euler's identity, Lagrange-Jacobi, Sundman); scope sentence against HamiltonianSystems at its open head; LyapunovStabilityOfODEs 1.1, 1.2, 5.3 on main; pins unchanged, no NBody module at the pinned Tau Ceti; dependency check 0 problems; Suggested.lean elaborates with 21 sorry warnings only; no change outside the pull request's own folders; the retired-name hit on HamiltonianSystems set aside as a false positive; no sampled source target in changed text.",
+  "text": "3d6dc70ee1a5ede4",
+  "supplier_gaps": "add"
+ }
+}
