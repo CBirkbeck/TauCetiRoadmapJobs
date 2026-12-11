@@ -1,0 +1,17 @@
+{
+ "review": {
+  "status": "accepted",
+  "reviewer": "independent-review-PRREVIEW-GolombRulersAndPlanarGapCertificates~5",
+  "head": "9c75fc487b21b7372a29cefcf36f862a1ee22a1c",
+  "pr": 5288,
+  "folder": "GolombRulersAndPlanarGapCertificates",
+  "date": "2026-12-10",
+  "findings": 0,
+  "blocking": 0,
+  "corrections": 6,
+  "format_notes": 6,
+  "notes": "incremental re-review of 58 changed lines since 88b4bf0: the five previous findings R01-R05 verified repaired (build at main's pins, bound j <= q+1 in rankRow_of_coverBound, arbitrary staircase with CoverBound rows in largestGap_gt_of_inventory_exclusion, Check of 1.1, second premise in 4.5); changed passages of 1.1, 4.3, 4.5, worked examples, Scope and the module docstring read; seeded sample checked where it falls in them (1.1, 4.3, 4.5; no source locator there); adversarial rows computed for the two changed Lean statements (Fano, q=4 instance at caps 7, 8, 9) and the changed Checks; one-tactic probe on the two changed theorems; elaboration exit 0 with 90 sorry warnings only; dependency check 0 problems; no change outside the folder; pull request text checked against the head (one small correction); six small corrections and six format notes, mostly carried.",
+  "text": "8d8a153d6bf0e956",
+  "supplier_gaps": "add"
+ }
+}
