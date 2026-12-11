@@ -1,0 +1,17 @@
+{
+ "review": {
+  "status": "accepted",
+  "reviewer": "independent-review-PRREVIEW-K3Surfaces~23",
+  "head": "82a4d3a8fb4c5f02fa15872dfde14c2014cfe720",
+  "pr": 4246,
+  "folder": "K3Surfaces",
+  "date": "2026-12-11",
+  "findings": 0,
+  "blocking": 0,
+  "corrections": 1,
+  "format_notes": 0,
+  "notes": "incremental re-review of 12 changed lines since 78e9b88: the previous review had no findings; checked the changed case (a) of section 0.2 step 1 (ruledness, b1 = 2g(C), genus-zero curve criterion) with computed instances, the two changed supplier citations (NeronModelsAndSemistableAbelianVarietiesPartII 6.4 at this head, SchemeAndStackFoundations 3.2 on main), Liedtke Theorem 4.4 at its locator, the pull request text, the dependency check (0 problems), the automatic checks (all pass) and the elaboration of Suggested.lean (five sorry warnings only). One small correction: stale Castelnuovo-Zariski (6.1) citations in section 0.2.",
+  "text": "d29b73bdb530c688",
+  "supplier_gaps": "add"
+ }
+}
