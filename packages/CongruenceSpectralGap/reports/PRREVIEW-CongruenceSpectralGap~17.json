@@ -1,0 +1,25 @@
+{
+ "review": {
+  "status": "accepted",
+  "reviewer": "independent-review-PRREVIEW-CongruenceSpectralGap~17",
+  "head": "4276caa3b63751d372e57a312043b34867830da5",
+  "pr": 4856,
+  "folder": "CongruenceSpectralGap",
+  "date": "2026-12-11",
+  "findings": 0,
+  "blocking": 0,
+  "corrections": 2,
+  "format_notes": 2,
+  "notes": "incremental re-review of 8 changed lines since a1a2867. Checked: the rewritten route of §0.4 (spectral truncation: operator-domain membership, form-norm convergence, mean zero, computed in the adversarial table) against UnboundedOperators UO-A01–UO-A03 and UO-D06 and SelfAdjointSpectralTheory SA-E01–SA-E13 as they are at this head; teschl Theorem 4.10 and its form-domain observation at printed page 119; the §7.0b unit named in the Needs line of §2.0; 12 cross-roadmap citation rows; previous C01 repaired (no declared supplier contract left), N01 partly, N02 not. Pull request title and live description read against the head: two small corrections (stale conflict sentence after the merge of main, checked by nine trial merges; title says 105, description 111). Automatic checks all passed; dependency check 0 problems; Suggested.lean elaborates with three sorry warnings only. Sampled targets §0.4 and §2.0 fall in changed passages; the others do not. lrs95 not verifiable (paywalled).",
+  "text": "e86833dda833aaab",
+  "supplier_gaps": "add",
+  "carried": {
+   "from": "4276caa3b63751d372e57a312043b34867830da5",
+   "head": "4276caa3b63751d372e57a312043b34867830da5",
+   "findings": 2,
+   "lines": 0,
+   "folders": [],
+   "corrections": true
+  }
+ }
+}
