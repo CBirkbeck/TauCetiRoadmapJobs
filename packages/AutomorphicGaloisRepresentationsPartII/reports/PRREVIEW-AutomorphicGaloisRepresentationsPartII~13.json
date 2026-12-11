@@ -1,0 +1,25 @@
+{
+ "review": {
+  "status": "accepted",
+  "reviewer": "independent-review-PRREVIEW-AutomorphicGaloisRepresentationsPartII~13",
+  "head": "c066d5f35ddf3d6021e724a38ef3fb0f922bb045",
+  "pr": 3925,
+  "folder": "AutomorphicGaloisRepresentationsPartII",
+  "date": "2026-12-11",
+  "findings": 0,
+  "blocking": 0,
+  "corrections": 1,
+  "format_notes": 2,
+  "notes": "review of the change against main: 690 changed lines since c62fffa. Checked: every changed line classified (146 headings with unchanged titles, 192 Needs lines, 3 Dependencies lines, 6 others); all 392 section citations against the headings and, for non-obvious glosses, the statements; the four narrowed layer references against their sections and the transitive closure; no cycle in the section graph; the seeded sample (P-ordinary arithmetic block comparison, Bounded boundary comparison and degree shifting) against AHTW v1, Hevesi v2 and the ACC+ author copy, including the one changed locator (Lemma 5.4.12, pp.97-98); five rewritten supplier citations resolved on main; the description's figures recomputed. Automatic checks all pass; depcheck 0 problems; Suggested.lean unchanged, elaborates with sorry as the only warning. One small correction (another open revision, #4629, numbers 55 of the same sections differently and the description does not say so); two format notes on untouched text.",
+  "text": "28ba1e3328b62323",
+  "supplier_gaps": "add",
+  "carried": {
+   "from": "c066d5f35ddf3d6021e724a38ef3fb0f922bb045",
+   "head": "c066d5f35ddf3d6021e724a38ef3fb0f922bb045",
+   "findings": 1,
+   "lines": 0,
+   "folders": [],
+   "corrections": true
+  }
+ }
+}
