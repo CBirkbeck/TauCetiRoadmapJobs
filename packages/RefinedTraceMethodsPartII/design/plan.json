@@ -920,8 +920,7 @@
       "target:4.1",
       "roadmap:SchemeKTheoryOperations §5.2",
       "roadmap:GeneralAlgebraicKTheory §10.5",
-      "roadmap:GeneralAlgebraicKTheory §10.13",
-      "gap:perfect-homotopy-invariance"
+      "roadmap:GeneralAlgebraicKTheory §10.13"
      ],
      "api": [],
      "tests": [
@@ -1200,7 +1199,6 @@
       "target:4.4",
       "target:6.1",
       "roadmap:SchemeKTheoryOperations §5.2",
-      "gap:perfect-homotopy-invariance",
       "gap:bigwitt-ptypical-decomposition"
      ],
      "api": [],
@@ -2113,18 +2111,6 @@
    "needs": "For a prime p, a Z_(p)-algebra R and a truncation set S, the natural ring isomorphism W_S(R) = prod_{d in S prime to p} W_{s_S(d)}(R), s_S(d) = #{j >= 0 : d p^j in S}, commuting with restriction, carrying V_n and F_n for n prime to p to the reindexings up to the unit n, and carrying V_p and F_p to the p-typical V and F.",
    "supplier": "QWittVectors",
    "section": "§1.5"
-  },
-  {
-   "slug": "perfect-homotopy-invariance",
-   "title": "Homotopy invariance of K-theory of perfect F_p-algebras",
-   "neededBy": [
-    "4.3",
-    "6.2"
-   ],
-   "detail": "For every perfect F_p-algebra A, IK(A)->IK(A[T]) is an equivalence (amm-perfectoid Proposition 5.1, through cdh descent for perfect schemes).",
-   "needs": "For every perfect F_p-algebra A, the map IK(A) -> IK(A[T]) of nonconnective K-theory spectra is an equivalence (amm-perfectoid Proposition 5.1).",
-   "supplier": "SchemeKTheoryOperations",
-   "section": "§5.2"
   }
  ]
 }
