@@ -1,0 +1,18 @@
+schema = "tauceti-roadmap-sources/v1"
+roadmap = "AdjointFunctorsAndLocalizations"
+
+[[source]]
+id = "Kerodon"
+authors = "['Jacob Lurie']"
+title = "Kerodon: an online resource for homotopy-coherent mathematics (PDF of 25 June 2026)"
+year = 2026
+locator_scheme = "tag"
+locator = "02EK; 02EL; 02EN; 02F3; 02F1; 02FX; 02FV; 02J9; 02FN; 06MB; 05Q8; 02FP; 02FA; 02FF; 02FG; 02FZ; 02G0; 05Z2; 02G8; 02SV; 03XN; 01MP; 01MS; 05ZP; 05ZR; 04JH; 02G9; 04JL; 038U; 02LV; 02M0; 02M9; 02ME; 02MD; 02MU; 04B7"
+url = "https://kerodon.net/kerodon.pdf"
+fetched_from = "https://kerodon.net/kerodon.pdf"
+fetched_at = "2026-12-11T14:13:47Z"
+sha256 = "fcb5147c4ea62895bfd97b1ce9bef190d8eae03eab251dc7680d1c73b3ebcbf4"
+licence_class = "author-page"
+status = "certified"
+accessed = "2026-12-11"
+resolution = "https://github.com/TauCetiProject/TauCetiRoadmapJobs/issues/31090#issuecomment-7622618113"
