@@ -5373,22 +5373,10 @@
       "needs": "Provide character-linearized reductive GIT for products of general linear groups, the Hilbert–Mumford criterion, geometric free projective-group quotients, base change and the projective morphism from the character quotient to the affine quotient."
     },
     {
-      "slug": "fixed-source-good-lines",
-      "supplier": "EndoscopicTransferAndUnitaryTraceComparison",
-      "section": "§3.7",
-      "needs": "For every field, construct the canonical GL_r Higgs bundle stack as the locally free open substack of the coherent canonical Higgs carrier of §3.7, with its bounded Quot charts; over finite fields identify it with the GL_r Hitchin stack of §3.6 when the characteristic does not divide r!."
-    },
-    {
       "slug": "macdonald-admissibility",
       "supplier": "QSeriesPartitionsAndMockModularForms",
       "section": "§3.5",
       "needs": "On the stable ring Λ_R and Hall pairing of RepresentationTheory/SchurWeyl §7.5, provide modified Macdonald functions, the S-twisted Hall pairing `(p_λ,p_μ)_S=(p_λ,p_μ)∏_i S(q^(λ_i),t^(λ_i))` with S(q,t)=−(q−1)(t−1), equivalently (f,g)_S=(f,g[SX]) under plethystic substitution, ∇ and τ, integral HLV logarithms and Mellit’s regular symmetric Laurent sequence deformation theorem over rational λ-rings with injective localization."
-    },
-    {
-      "slug": "affine-bundle-compact-shift",
-      "supplier": "EtaleDualityAndPerverseSheaves",
-      "section": "§§0.4, 0.6–0.7",
-      "needs": "Export the Frobenius-equivariant compact-cohomology comparison for every Zariski locally trivial rank-a affine bundle, with degree shift 2a, twist −a and compatibility with base change and the localization filtration."
     }
   ],
   "sourceIssues": [
