@@ -1,0 +1,17 @@
+{
+ "review": {
+  "status": "accepted",
+  "reviewer": "independent-review-PRREVIEW-DefectOfValuedFields~4",
+  "head": "ca148cb5287bb49eb417cbe98b883949d24cf2c3",
+  "pr": 5442,
+  "folder": "DefectOfValuedFields",
+  "date": "2026-12-11",
+  "findings": 0,
+  "blocking": 0,
+  "corrections": 2,
+  "format_notes": 2,
+  "notes": "review of the change against main: 48 changed lines since eb02585; checked the three moved Checks (those of 3.3 and 5.2 into 5.6, that of 5.3 into 5.4) by computation; checked the Needs lines of 2.3, 3.3, 5.2, 5.3 and 5.6 and Layer 3's Dependencies against their routes (section cycles: 3 at the base, 0 at the head; 2.3 uses nothing of 2.2); resolved 12 supplier citations on main; verified the seeded sample where the change touches it (5.3: K10a Propositions 4.4 and 4.5, Theorem 4.6, Corollary 4.7, the opening of 4.2, KR23 Proposition 1.14(2)) and K10a Theorem 1.11; read the description against the head; automatic checks all passed, depcheck 0 problems, Suggested.lean unchanged and elaborating with 15 sorry warnings only; previous format note on 1.5 not repaired (untouched text)",
+  "text": "654ea27d9be7859e",
+  "supplier_gaps": "add"
+ }
+}
