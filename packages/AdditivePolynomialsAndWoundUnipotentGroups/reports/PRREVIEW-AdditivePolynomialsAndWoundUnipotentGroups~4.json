@@ -1,0 +1,27 @@
+{
+ "review": {
+  "status": "accepted",
+  "reviewer": "independent-review-PRREVIEW-AdditivePolynomialsAndWoundUnipotentGroups~4",
+  "head": "ca148cb5287bb49eb417cbe98b883949d24cf2c3",
+  "pr": 5442,
+  "folder": "AdditivePolynomialsAndWoundUnipotentGroups",
+  "date": "2026-12-11",
+  "findings": 0,
+  "blocking": 0,
+  "corrections": 3,
+  "format_notes": 1,
+  "notes": "review of the change against main: 7 changed lines since eb02585. Checked: the one moved bullet (4.1 to 5.1) recomputed and read against Con15 Example 1.4; the needs of 4.1, 4.3, 5.1 and Layer 3 for cycles (none at head); 5 supplier citations of 4.1 and 5.1 resolved on main and at the pins; dependency check 0 problems; Suggested.lean elaborates (11 sorry warnings plus an inherited deprecation warning, untouched text); the pull request's text against the diff; no change outside the nine named folders. None of the seeded sample falls in changed or affected text. Previous review had no finding; its 3 small corrections and 1 format note stand (head unchanged).",
+  "text": "654ea27d9be7859e",
+  "supplier_gaps": "add",
+  "carried": {
+   "from": "ca148cb5287bb49eb417cbe98b883949d24cf2c3",
+   "head": "50eade35e74eda163cb5d819b045573fcc93afd0",
+   "findings": 1,
+   "lines": 10,
+   "folders": [
+    "AdditivePolynomialsAndWoundUnipotentGroups"
+   ],
+   "corrections": true
+  }
+ }
+}
