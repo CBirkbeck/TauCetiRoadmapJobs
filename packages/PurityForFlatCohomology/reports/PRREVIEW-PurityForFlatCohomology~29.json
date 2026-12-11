@@ -1,0 +1,28 @@
+{
+ "review": {
+  "status": "accepted",
+  "reviewer": "independent-review-PRREVIEW-PurityForFlatCohomology~29",
+  "head": "5797591bd2ccdb377028091f4a005feeafdfe5a7",
+  "pr": 5331,
+  "folder": "PurityForFlatCohomology",
+  "date": "2026-12-11",
+  "findings": 0,
+  "blocking": 0,
+  "corrections": 4,
+  "format_notes": 1,
+  "notes": "review of the change against main: 137 changed lines since 1345a6e. Checked in full the two new sections (3.8 animated henselization, 3.9 convergence along towers): statements, routes and all six Checks recomputed; 7 CS24 locators read (pp. 54, 56, 59, 64, 69, 70, 74); 7 Tau Ceti declarations opened at the pin; 6 supplier citations resolved (PrismaticCohomologyPartIII 6.34, 6.35; SchemeAndStackFoundations 0.12; EnhancedDerivedSheaves E5:animation) and 3 consumer Needs lines; no layer or id removed; seeded sample has no target in the changed passages. Automatic checks all passed; depcheck 0 problems; Suggested.lean elaborates with sorry warnings only (unchanged). Same head as the previous accepted review, which had no finding; its remarks stand: 4 small corrections (a source locator of 3.8, missing Needs citations in 3.4 and 3.6, unstated invariance modulo I, three gaps inherited from main in untouched text), 1 format note, 1 question for the author.",
+  "text": "6d1c5f078fc110e5",
+  "supplier_gaps": "add",
+  "carried": {
+   "from": "5797591bd2ccdb377028091f4a005feeafdfe5a7",
+   "head": "5ab5d29c475e215c5c5e24acdcc458b365a98e26",
+   "findings": 3,
+   "lines": 25,
+   "folders": [
+    "PurityForFlatCohomology"
+   ],
+   "corrections": true,
+   "onto": "b19d717de800473b38875a0c44420a2b67f3476b"
+  }
+ }
+}
