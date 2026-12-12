@@ -1,0 +1,26 @@
+{
+ "review": {
+  "status": "needs_changes",
+  "reviewer": "independent-review-PRREVIEW-ShimuraVarietiesPartII~13",
+  "head": "4276caa3b63751d372e57a312043b34867830da5",
+  "pr": 4856,
+  "folder": "ShimuraVarietiesPartII",
+  "date": "2026-12-12",
+  "findings": 1,
+  "blocking": 1,
+  "corrections": 1,
+  "format_notes": 1,
+  "notes": "incremental re-review of 8 changed lines since 49066d8. Checked: the renumbered citation ReductiveGroupsPartII §RG2.3.8 -> §RG2.3.10 in §5.4, the Layer 5 Dependencies and the supplier contracts against the unit at this head (exists, states what is used; its two Checks recomputed); the other supplier items of the §5.4 Needs line; the previous finding R01 on §0.6 (text unchanged, no supplier states Faltings's comparison or Ogus's proper descent on main or at the open heads: not repaired, carried as R01 P2); previous C01 and N01 carried. No seeded-sample target lies in the changed passages. Automatic checks all passed; Suggested.lean elaborates (exit 0, no declarations); depcheck 37 roadmaps, 187 edges, 0 problems; description checked against the head.",
+  "text": "2fd990d30e8211bb",
+  "supplier_gaps": "add",
+  "deferred": [
+   {
+    "id": "D01",
+    "severity": "",
+    "title": "N01: AlgebraicModuliForArithmeticGeometry §7.10.3, cited in Layer 6, is correct at this head.",
+    "where": "at merge, the second of #4856 and #5289 renumbers its §7.10.3",
+    "raised": "PRREVIEW-ShimuraVarietiesPartII~13"
+   }
+  ]
+ }
+}
