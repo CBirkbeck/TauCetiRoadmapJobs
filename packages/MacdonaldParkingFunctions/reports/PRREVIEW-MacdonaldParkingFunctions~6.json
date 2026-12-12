@@ -1,0 +1,17 @@
+{
+ "review": {
+  "status": "accepted",
+  "reviewer": "independent-review-PRREVIEW-MacdonaldParkingFunctions~6",
+  "head": "3c7cd8b8b507cd7363bc749e07f6b7de75bb8fe4",
+  "pr": 5348,
+  "folder": "MacdonaldParkingFunctions",
+  "date": "2026-12-12",
+  "findings": 0,
+  "blocking": 0,
+  "corrections": 1,
+  "format_notes": 0,
+  "notes": "incremental re-review of 2 changed lines since d1d1a5c: the one changed sentence (README line 88) computed on (q p_2)[tX] and on Htilde_(2) and found true; previous N01 repaired; no section of the seeded sample (1.1, 1.2, 2.1, 2.1a, 2.2, 2.3) is touched; automatic checks all passed; dependency check 0 problems; Suggested.lean elaborates with four sorry warnings only; pull-request description read against the head (one small correction); GHT and Macdonald locators remain unreadable.",
+  "text": "379584f54d02d18e",
+  "supplier_gaps": "add"
+ }
+}
