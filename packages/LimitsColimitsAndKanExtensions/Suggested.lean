@@ -30,8 +30,9 @@ The headline theorems stated here:
   (`exists_exhibitsLimit_iff_exists_isLimit`);
 * §2.2.1, left adjoints preserve colimits and right adjoints preserve limits:
   `preservesColimitsOfSize_of_adjunction`, `preservesLimitsOfSize_of_adjunction`;
-* §4.1.1, colimits in functor ∞-categories are computed levelwise: `hasColimitsOfSize_ihom`,
-  `hasLimitsOfSize_ihom`, `isColimit_iff_forall_isColimit_evalAt`;
+* §4.1.1, colimits in functor ∞-categories are computed levelwise:
+  `isColimit_iff_forall_isColimit_evalAt`, and limits exist levelwise: `hasLimitsOfSize_ihom`
+  (the existence of colimits in (c) follows from the first in one term and is not restated);
 * §6.6.3, restriction along a diagram has a right adjoint when the pointwise limits exist
   (`isLeftAdjoint_restriction`, the right Kan extension form);
 * §6.6.5, restriction from the functors relatively right Kan extended from a full subcategory is a
@@ -48,11 +49,13 @@ Headline theorems, or parts of them, that are not statable at the pins, and what
 * §1.1.2 (a) and (b): the oriented fiber product `C ×⃗_{Fun(K, C)} {u}` and the collapse map
   `Δ[1] × K → K◁` (InfinityCategoryFoundations §10.2.1, §10.3.1), through which a cone gives a
   natural transformation from a constant diagram, are not formed at the pins.
-* §5.2.2 and §5.3.1 (final maps preserve and detect colimits; Theorem A): their own form is about
-  the final maps of InfinityCategoryFoundations §9.3.1, defined through the contravariant model
-  structure, which the pins lack. Their form with Tau Ceti's `SSet.IsFinal` is
-  EnhancedDerivedSheaves §E0.4 (its colimit characterization and Theorem A), which this file does
-  not restate.
+* §5.2.2 and §5.3.1 (final maps preserve and detect colimits; Theorem A): their form for the final
+  maps of InfinityCategoryFoundations §9.3.1, defined through the contravariant model structure,
+  has no carrier at the pins. Through Kerodon's right cofinal maps (Def. 7.2.1.1, expressible with
+  `SSet.ihomOver` and `SSet.RightFibration`) and Tau Ceti's `SSet.IsFinal` they are statable, and
+  for maps into an ∞-category they coincide with EnhancedDerivedSheaves §E0.4: its Theorem A,
+  comparing `SSet.IsFinal` with Joyal's definition through right fibrations, and its colimit
+  characterization; this file does not restate them.
 * §6.6.3, the clause that the adjoint carries each diagram to a Kan extension along an arbitrary
   diagram `δ`: Kan extensions exhibited by a natural transformation `F ∘ δ → F₀` (Kerodon,
   Def. 7.3.1.2) are not formed at the pins, which have only Tau Ceti's pointwise cones of strict
@@ -147,13 +150,6 @@ def IsRelLimitDiagram {K D E : SSet.{u}} (U : D ⟶ E) (σ : join Δ[0] K ⟶ D)
 /-- 4.1.1. Evaluation `ev_b : Fun(B, C) → C` at a vertex `b` of `B`. -/
 def evalAt {B C : SSet.{u}} (b : B _⦋0⦌) : (ihom B).obj C ⟶ C :=
   lift (SSet.const b) (𝟙 _) ≫ (ihom.ev B).app C
-
-/-- 4.1.1 (c) (Kerodon, Prop. 7.1.8.2; HTT, Cor. 5.1.2.3). If an ∞-category `C` has colimits
-indexed by the simplicial sets of the universe `w`, then so does `Fun(B, C)` for every simplicial
-set `B`. -/
-theorem hasColimitsOfSize_ihom (B C : SSet.{max w u}) [Quasicategory C]
-    [C.HasColimitsOfSize.{w, u}] : ((ihom B).obj C).HasColimitsOfSize.{w, u} := by
-  sorry
 
 /-- 4.1.1 (c), the limit form (Kerodon, Prop. 7.1.8.2, dually; HTT, Cor. 5.1.2.3). If an
 ∞-category `C` has limits indexed by the simplicial sets of the universe `w`, then so does
@@ -268,7 +264,7 @@ theorem hasColimitsOfSize_catInfty : SSet.HasColimitsOfSize.{u, u + 1} SSet.catI
 
 /-! ## Layer 12: Universality of colimits and descent -/
 
-/-- 12.1.2. A map `F : K▷ = K ⋆ Δ[0] → C` is a colimit diagram: as a cocone under its restriction
+/-- 12.4.3. A map `F : K▷ = K ⋆ Δ[0] → C` is a colimit diagram: as a cocone under its restriction
 to `K`, it is a colimit cocone. -/
 def IsColimitDiagram {K C : SSet.{u}} (F : join K Δ[0] ⟶ C) : Prop :=
   coslice.IsColimit (join.inl K Δ[0] ≫ F) (coslice.objEquiv.symm ⟨F, rfl⟩)
@@ -285,10 +281,11 @@ natural transformation `Δ[1] × X → C` restricts to its source (`i = 0`) and 
 def atVertex {X : SSet.{u}} (i : Fin 2) : X ⟶ Δ[1] ⊗ X :=
   lift (SSet.const (stdSimplex.const 1 i _)) (𝟙 X)
 
-/-- 12.4.3 (Kerodon, Thm 7.7.0.4, Thm 7.7.6.1; HTT, Lemma 6.1.3.14). Small colimits of spaces are
-strongly universal. Let `K` be a small simplicial set and `γ : G → F` a natural transformation of
-diagrams `K▷ → SSet.spaces` whose target `F` is a colimit diagram and whose restriction to `K` is
-cartesian. Then the source `G` is a colimit diagram if and only if `γ` is cartesian. -/
+/-- 12.4.3 (Kerodon, Thm 7.7.0.4, Thm 7.7.6.1; HTT, Thm 6.1.3.9 (4) with Lemma 6.1.3.14). Small
+colimits of spaces are strongly universal. Let `K` be a small simplicial set and `γ : G → F` a
+natural transformation of diagrams `K▷ → SSet.spaces` whose target `F` is a colimit diagram and
+whose restriction to `K` is cartesian. Then the source `G` is a colimit diagram if and only if `γ`
+is cartesian. -/
 theorem isColimitDiagram_iff_isCartesianTransformation_spaces {K : SSet.{u}}
     (γ : Δ[1] ⊗ join (uliftFunctor.{u + 1}.obj K) Δ[0] ⟶ spaces.{u})
     (hF : IsColimitDiagram (atVertex 1 ≫ γ))
