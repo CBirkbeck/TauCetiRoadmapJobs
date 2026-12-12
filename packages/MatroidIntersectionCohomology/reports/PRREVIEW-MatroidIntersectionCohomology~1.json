@@ -1,0 +1,17 @@
+{
+ "review": {
+  "status": "needs_changes",
+  "reviewer": "independent-review-PRREVIEW-MatroidIntersectionCohomology~1",
+  "head": "69335aef13757b8b293222adb7419e891c49b596",
+  "pr": 5479,
+  "folder": "MatroidIntersectionCohomology",
+  "date": "2026-12-12",
+  "findings": 3,
+  "blocking": 3,
+  "corrections": 2,
+  "format_notes": 2,
+  "notes": "Full review. All seven sampled targets (1.1, 1.2, 1.3, 2.1, 2.2, 3.1, 3.2) checked against BHM20 (arXiv:2002.03341v2), BHMPW (arXiv:2010.06088v2) and BV20 (arXiv:1909.09888v3) at their locators: 31 locators, all found; one source error recorded (BHM20 Prop. 2.24 at F empty). Adversarial pass with computed values at E empty, rank 1, 2, 3, U(2,3), U(3,4). Findings: Suggested.lean absent (the augmented quotient elaborates at the pins in a test file); ordinary pushforward used in 2.1 has no owner (MatroidZetaFunctions 2.2 states flip maps only); 2.2 leaves the IH-circle and ordinary statements unstated, and HL for IH-circle fails for the only class named. Six cross-roadmap citations resolved (MatroidKazhdanLusztigPolynomials 1.2 at the head of its open pull request). Dependency check: 0 problems. Automatic checks: one failure (missing Suggested.lean), real. Duplication search on main and open pull requests: none. Published EJC numbering of BV20 not compared.",
+  "text": "09afa56df435256c",
+  "supplier_gaps": "add"
+ }
+}
