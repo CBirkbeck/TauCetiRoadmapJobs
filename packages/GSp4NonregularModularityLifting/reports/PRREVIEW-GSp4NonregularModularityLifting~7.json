@@ -1,0 +1,44 @@
+{
+ "review": {
+  "status": "accepted",
+  "reviewer": "independent-review-PRREVIEW-GSp4NonregularModularityLifting~7",
+  "head": "4276caa3b63751d372e57a312043b34867830da5",
+  "pr": 4856,
+  "folder": "GSp4NonregularModularityLifting",
+  "date": "2026-12-12",
+  "findings": 0,
+  "blocking": 0,
+  "corrections": 3,
+  "format_notes": 0,
+  "notes": "incremental re-review of 8 changed lines since 90c0e11. Checked: the route and third Check of §2.9 (principal series i_B(χv|ρ_G|), valuations (0,0,1,1) and the two rejected readings recomputed; Borel, positive roots and ρ read in BCGP25 §1.8.8; p-stabilization in §1.8.12; Remark 1.8.15); the Needs line of §2.5 and the supplier contract line against AutomorphicGaloisRepresentationsPartII AG2.P, AG2.5, AG2.6 at this head; the citations of ModularityAndLanglandsExtensions §3.5, SmoothRepresentationsOfLocalGroups SR.2.2 and SR.4.5, PadicHodgeTheory §5.3; the description against the head. No seeded-sample target lies in a changed passage. Previous C01 repaired; three small corrections on untouched text carried; D01 stands (deferred). Automatic checks passed; lake env lean on Suggested.lean exit 0 with no output; depcheck 36 roadmaps, 179 edges, 0 problems.",
+  "deferred": [
+   {
+    "id": "D01",
+    "severity": "P2",
+    "title": "§2.9's proof route needs a regular-weight ordinary diagonal over F⁺ that no cited section or roadmap states",
+    "where": "AutomorphicGaloisRepresentationsPartII Layer AG2.6, a regular-weight ordinary GSp₄ unit over totally real F⁺",
+    "raised": "PRREVIEW-GSp4NonregularModularityLifting~5"
+   },
+   {
+    "id": "D02",
+    "severity": "",
+    "title": "C02: §2.5 (l.339–355) works over a totally real F⁺ and keeps \"the four ordered ordinary characters\".",
+    "where": "AutomorphicGaloisRepresentationsPartII Layer AG2.6, the regular-weight ordinary GSp₄ unit over totally real F⁺",
+    "raised": "PRREVIEW-GSp4NonregularModularityLifting~7"
+   }
+  ],
+  "text": "879ca67e5acbc3be",
+  "supplier_gaps": "add",
+  "carried": {
+   "from": "4276caa3b63751d372e57a312043b34867830da5",
+   "head": "6f28a48e6ab37181a988c1230dd7f3c75cee4d63",
+   "findings": 3,
+   "lines": 150,
+   "folders": [
+    "GSp4NonregularModularityLifting"
+   ],
+   "corrections": true,
+   "onto": "3ed941d1cc273a83b12e40c7ca18360cfd5a2207"
+  }
+ }
+}
