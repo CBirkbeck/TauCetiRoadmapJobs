@@ -1,0 +1,17 @@
+{
+ "review": {
+  "status": "accepted",
+  "reviewer": "independent-review-PRREVIEW-RieszSumsOverPrimesAndExceptionalZeros~14",
+  "head": "61d121e842e8854d3591475de975feec25b57dd5",
+  "pr": 3027,
+  "folder": "RiemannHypothesisForDirichletLFunctions/RieszSumsOverPrimesAndExceptionalZeros",
+  "date": "2026-12-12",
+  "findings": 0,
+  "blocking": 0,
+  "corrections": 0,
+  "format_notes": 1,
+  "notes": "incremental re-review of 2 changed lines since f0da4ff: the import of Suggested.lean now names TauCeti.Analysis.SpecialFunctions.LogIntegral.Basic. Checked: the module and TauCeti.Real.logIntegral at this head's Tau Ceti pin (same body as at the previous pin), the three Tau Ceti names the README cites, that the new pin proves no target, elaboration (seven sorry warnings only), the dependency check (0 problems), the automatic checks (all passed), the changes outside the folder, the pull request's text. No sampled target falls in the change. Previous format note N01 carried over.",
+  "text": "82c4847c906645ed",
+  "supplier_gaps": "add"
+ }
+}
