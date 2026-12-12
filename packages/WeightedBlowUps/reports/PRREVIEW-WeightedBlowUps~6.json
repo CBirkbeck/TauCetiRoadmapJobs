@@ -1,0 +1,16 @@
+{
+ "review": {
+  "status": "accepted",
+  "reviewer": "independent-review-PRREVIEW-WeightedBlowUps~6",
+  "head": "fd575f2e5654bda8ab743d8937e68ab84895a57b",
+  "pr": 4787,
+  "folder": "WeightedBlowUps",
+  "date": "2026-12-12",
+  "findings": 0,
+  "blocking": 0,
+  "corrections": 0,
+  "format_notes": 3,
+  "notes": "incremental re-review of 0 changed lines since 03c711f. Checked: the pull request's title and description against this head (folder diff, SchemeAndStackFoundations diff of 162 insertions and 0 deletions, section numbers on main and at the other open head, the five Lean declarations, no change outside the two folders): no sentence contradicted, no change unstated. Previous report had no finding; its three format notes are unchanged and carried. Seeded sample: no changed passage, so no locator rechecked. Automatic checks all pass; dependency check 0 problems; Suggested.lean elaborates with five sorry warnings only. Adversarial rows computed for the 4.5 affine headline (weight-2 filtration on k[x], zero filtration) and the Deligne-Mumford locus of 6.1 (weight p over F_p and Z[1/p]).",
+  "text": "38f0d8be0315477c"
+ }
+}
