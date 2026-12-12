@@ -1,0 +1,17 @@
+{
+ "review": {
+  "status": "needs_changes",
+  "reviewer": "independent-review-PRREVIEW-QuasiHopfAlgebrasAndTwists~10",
+  "head": "3e66231ebe55bff43b1e8b8fd0758a6f44bcf1c5",
+  "pr": 5372,
+  "folder": "QuasiHopfAlgebrasAndTwists",
+  "date": "2026-12-12",
+  "findings": 2,
+  "blocking": 2,
+  "corrections": 5,
+  "format_notes": 3,
+  "notes": "review of the change against main: 220 changed lines since 21a025e. Checked: the new gauge comparison of 2.2 (recomputed by hand), the changed sentence of 4.2 and the new 4.3-4.4 (cocycle, block-isomorphism, equivariance and S/T identities recomputed numerically on S3, D4, C3, C2^3); sampled targets 2.2, 4.2, 4.3, 4.4 against CGR (arXiv hep-th/0001158v2), Goff-Mason (arXiv 0912.0300v1) and Dong-Lin-Ng (arXiv 1201.6644v7); Kassel and the printed pages of Dong-Lin-Ng not readable. Eight supplier citations resolved: two unowned on main (R01 congruence theorem, R02 class-equation bound in HopfBraidingAndDoubles). Automatic checks all passed; dependency check 0 problems; Suggested.lean unchanged and elaborates with sorry the only warning; one-tactic probe closes neither theorem. Previous review had no finding; its small correction on untouched text stands.",
+  "text": "e8b1595485bd11c5",
+  "supplier_gaps": "add"
+ }
+}
