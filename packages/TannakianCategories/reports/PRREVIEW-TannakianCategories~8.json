@@ -1,0 +1,29 @@
+{
+ "review": {
+  "status": "accepted",
+  "reviewer": "independent-review-PRREVIEW-TannakianCategories~8",
+  "head": "a6cd9c29d63ed01ac63e023abae08d26b49fef9d",
+  "pr": 3922,
+  "folder": "TannakianCategories",
+  "date": "2026-12-12",
+  "findings": 0,
+  "blocking": 0,
+  "corrections": 1,
+  "format_notes": 0,
+  "notes": "incremental re-review of 45 changed lines since 1256f13: both small corrections of the previous review are repaired (the gerbe equivalence of 3.3 for every affine gerbe, checked step by step against Deligne 1990 (3.2.1), 3.4-3.6, 1.6 and Theoreme 1.12(iii) and Deligne-Milne 3.14; the nonzero-base Checks of 0.2 and 2.1 recomputed); title and description read against the head, one small correction on a summary sentence; automatic checks all passed, Suggested.lean elaborates with four sorry warnings only, dependency check 0 problems, nothing changed outside the folder.",
+  "text": "c60f30a606117712",
+  "carried": {
+   "from": "a6cd9c29d63ed01ac63e023abae08d26b49fef9d",
+   "head": "a2ef9994cacad4e026bf8fea05443fe705cb27a0",
+   "findings": 1,
+   "lines": 0,
+   "folders": [],
+   "corrections": true,
+   "outside": true
+  },
+  "rewrote": {
+   "from": "9217329a9846af67",
+   "to": "942fb42c0d9a8826"
+  }
+ }
+}
