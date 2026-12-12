@@ -1,0 +1,17 @@
+{
+ "review": {
+  "status": "needs_changes",
+  "reviewer": "independent-review-PRREVIEW-StructuralRamseyAndTopologicalDynamics~1",
+  "head": "424e4d97c92d99ac5963234367ff3957dcdaa21a",
+  "pr": 5503,
+  "folder": "StructuralRamseyAndTopologicalDynamics",
+  "date": "2026-12-12",
+  "findings": 2,
+  "blocking": 2,
+  "corrections": 3,
+  "format_notes": 3,
+  "notes": "Full review. Sample: all 15 seeded targets checked against KPT, Nguyen Van Thé, Bodirsky, Gutman–Li, Angel–Kechris–Lyons and Deka–Jackson–Kwietniak–Mance (arXiv versions); Henson 1971 and five paywalled sources not readable. Suggested.lean elaborates with 25 sorry warnings only; dependency check clean (0 problems); 6 supplier citations resolved on main; supplier-contract names resolved at the pins. Findings: KPT Prop. 5.3 equivalence false with empty structures (R01); natural extension duplicates Tau Ceti and ClassicalErgodicTheory §0.7 (R02). The automatic check on letI/haveI in statements is kept as a format note; none set aside.",
+  "text": "4d44e8f55d51c09a",
+  "supplier_gaps": "add"
+ }
+}
