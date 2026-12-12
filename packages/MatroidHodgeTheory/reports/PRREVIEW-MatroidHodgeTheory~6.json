@@ -1,0 +1,17 @@
+{
+ "review": {
+  "status": "needs_changes",
+  "reviewer": "independent-review-PRREVIEW-MatroidHodgeTheory~6",
+  "head": "88ee5bea4353206555e2843e5eec3fe385f302a9",
+  "pr": 5471,
+  "folder": "MatroidHodgeTheory",
+  "date": "2026-12-12",
+  "findings": 1,
+  "blocking": 1,
+  "corrections": 1,
+  "format_notes": 4,
+  "notes": "review of the change against main: 83 changed lines since d39b787. Checked the new section 3.3 and the changed sentence of 3.2 in full: free-coextension rank formulas, Whitney pairing, coefficient identity, Tutte comparison and endpoint cases recomputed (U_(1,2), loop plus coloop, empty ground set, rank zero, free matroid, U_(2,4)); AHK arXiv v2 Theorem 9.9(3) and its proof read at printed p. 60; Lenz's bibliographic data confirmed, its text not read; 4 supplier citations resolved on main; dependency check 0 problems; Suggested.lean elaborates with six sorry warnings; automatic checks all passed. One finding (P2): the new headline, independent-set log-concavity, is statable at the pins (scratch statement elaborated) and absent from Suggested.lean. One small correction, four format notes.",
+  "text": "3f905632dac6c287",
+  "supplier_gaps": "add"
+ }
+}
