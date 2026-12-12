@@ -1,0 +1,17 @@
+{
+ "review": {
+  "status": "accepted",
+  "reviewer": "independent-review-PRREVIEW-ReductiveGroupsPartII~21",
+  "head": "4276caa3b63751d372e57a312043b34867830da5",
+  "pr": 4856,
+  "folder": "ReductiveGroupsPartII",
+  "date": "2026-12-12",
+  "findings": 0,
+  "blocking": 0,
+  "corrections": 0,
+  "format_notes": 0,
+  "notes": "review of the change against main: 56 changed lines since c62fffa. Checked: the new section RG2.3.10 (statement, two stability criteria, comodule route, both Checks recomputed; identical to the unit the previous accepted review read except for its id), its citation of ReductiveGroups 1.1 on main, the Kisin-Zhou 4.3.5 and Milne 27.54-27.55 locators against the cached texts, the four restated Suggested.lean declarations (elaboration: 11 sorry warnings, no error; one-tactic probe closes none; elaborated signatures compared), the three added list lines, the consumer citations in ShimuraVarietiesPartII 5.4, the description against the head. None of the 15 seeded targets lies in changed or affected text. Automatic checks all passed; dependency check 0 problems.",
+  "text": "879ca67e5acbc3be",
+  "supplier_gaps": "add"
+ }
+}
