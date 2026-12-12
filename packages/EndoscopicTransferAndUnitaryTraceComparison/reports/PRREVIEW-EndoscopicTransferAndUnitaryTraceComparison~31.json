@@ -1,0 +1,25 @@
+{
+ "review": {
+  "status": "accepted",
+  "reviewer": "independent-review-PRREVIEW-EndoscopicTransferAndUnitaryTraceComparison~31",
+  "head": "61d121e842e8854d3591475de975feec25b57dd5",
+  "pr": 3027,
+  "folder": "EndoscopicTransferAndUnitaryTraceComparison",
+  "date": "2026-12-12",
+  "findings": 0,
+  "blocking": 0,
+  "corrections": 2,
+  "format_notes": 1,
+  "notes": "incremental re-review of 129 changed lines since 6f088b9. Checked: the two previous remarks (C01 and N01, both not repaired, carried as non-blocking); the changed passages (ReductiveGroups §7.1 renumbered to §7.5 and read at this head; §2.17 and the reduced §11.0a, identical to main's text; added citations of ReductiveGroups §9B.9, ReductiveGroupsPartII §RG2.4.5, AutomorphicSpectralTheory §7.3, SchemeAndStackFoundations §1.14a, each resolved); the description against the head; overlap with the other open pull request that changes this README (new C02). No seeded sample target lies in a changed passage. Automatic checks all passed; dependency check 0 problems; Suggested.lean unchanged and elaborates with no output.",
+  "text": "b673783021fcfc1c",
+  "supplier_gaps": "add",
+  "carried": {
+   "from": "61d121e842e8854d3591475de975feec25b57dd5",
+   "head": "61d121e842e8854d3591475de975feec25b57dd5",
+   "findings": 2,
+   "lines": 0,
+   "folders": [],
+   "corrections": true
+  }
+ }
+}
