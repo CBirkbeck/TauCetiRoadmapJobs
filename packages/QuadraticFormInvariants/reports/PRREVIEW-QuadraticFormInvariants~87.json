@@ -1,0 +1,29 @@
+{
+ "review": {
+  "status": "accepted",
+  "reviewer": "independent-review-PRREVIEW-QuadraticFormInvariants~87",
+  "head": "ff1fe6b89d52439796bfc8f7dfae711a4415132d",
+  "pr": 4396,
+  "folder": "QuadraticFormInvariants",
+  "date": "2026-12-12",
+  "findings": 0,
+  "blocking": 0,
+  "corrections": 3,
+  "format_notes": 2,
+  "notes": "incremental re-review of 52 changed lines since 22ad5d2. Checked: the previous review's two folder corrections are repaired (n-fold generation of I^n now in 4C after the Pfister classes; 4A needs 3A's rank; Dependencies of Layers 4, 5, 9), with no new problem; the nine changed passages read against the pinned Tau Ceti declarations (9 opened) and against EKM Lemma 14.2, Theorem 14.3 and 98.C for the sampled 5F and 5G; 3 cross-roadmap citations resolved on main; dependency check 0 problems; automatic checks all passed; Suggested.lean elaborates with no output (unchanged). Title and description read against the head: three small corrections (five Layer 9 headings and 102 sections, not four and 101; two passages of Layer 4 changed section unstated; what #4628 and #4629 carry in this folder unstated). Two format notes on untouched text carried.",
+  "text": "d8887401d98ce9f4",
+  "supplier_gaps": "add",
+  "carried": {
+   "from": "ff1fe6b89d52439796bfc8f7dfae711a4415132d",
+   "head": "ff1fe6b89d52439796bfc8f7dfae711a4415132d",
+   "findings": 3,
+   "lines": 0,
+   "folders": [],
+   "corrections": true
+  },
+  "rewrote": {
+   "from": "80a2b18efe7fbc4c",
+   "to": "d8887401d98ce9f4"
+  }
+ }
+}
