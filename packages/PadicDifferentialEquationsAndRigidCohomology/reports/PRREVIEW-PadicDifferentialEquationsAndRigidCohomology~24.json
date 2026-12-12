@@ -1,0 +1,27 @@
+{
+ "review": {
+  "status": "accepted",
+  "reviewer": "independent-review-PRREVIEW-PadicDifferentialEquationsAndRigidCohomology~24",
+  "head": "06d96a8650e5e179bcc6bedcb19d5aa2314a73b8",
+  "pr": 5289,
+  "folder": "PadicDifferentialEquationsAndRigidCohomology",
+  "date": "2026-12-12",
+  "findings": 0,
+  "blocking": 0,
+  "corrections": 3,
+  "format_notes": 1,
+  "notes": "incremental re-review of 11 changed lines since 95512ee. Checked: step 1 of the proof sketch of RD.7.23 (naturality from Berthelot-Breen-Messing 2.5.6 and 3.3.7; the attribution read in Panny-Robert-Sferlazza Appendix B, the book itself paywalled), the consumer line for KloostermanSheavesAndBesselIsocrystals sections 6.3-6.4 against that roadmap at this head, the contract line for FiniteFlatGroupsAndIntegralPadicHodgeTheory, the new reference, and the AdicSpacesPartIV section number F1.3 against main. Previous C01 and C02 repaired; previous C03, C04, N01 (untouched text) carried. Seven supplier citations of the changed sections resolved. Automatic checks all passed; dependency check 0 problems, no UPWARD or CYCLE; Suggested.lean elaborates with 14 sorry warnings and no error; nothing changed outside the pull request's own roadmap folders. Pull request description read at the live head: one small correction (the new locator-only citation is not mentioned).",
+  "text": "8c66e1257228bd08",
+  "supplier_gaps": "add",
+  "carried": {
+   "from": "06d96a8650e5e179bcc6bedcb19d5aa2314a73b8",
+   "head": "96926fa49d34937fafa661415e658fc71157d8c1",
+   "findings": 3,
+   "lines": 26,
+   "folders": [
+    "PadicDifferentialEquationsAndRigidCohomology"
+   ],
+   "corrections": true
+  }
+ }
+}
