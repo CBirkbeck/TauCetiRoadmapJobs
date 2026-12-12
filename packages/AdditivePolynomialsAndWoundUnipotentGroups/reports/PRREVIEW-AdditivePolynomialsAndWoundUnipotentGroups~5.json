@@ -1,0 +1,31 @@
+{
+ "review": {
+  "status": "accepted",
+  "reviewer": "independent-review-PRREVIEW-AdditivePolynomialsAndWoundUnipotentGroups~5",
+  "head": "de99247b4e4b12de7da75006df9ef60b63cfd688",
+  "pr": 5442,
+  "folder": "AdditivePolynomialsAndWoundUnipotentGroups",
+  "date": "2026-12-11",
+  "findings": 0,
+  "blocking": 0,
+  "corrections": 1,
+  "format_notes": 1,
+  "notes": "incremental re-review of 10 changed lines since ca148cb. Checked: the bind₁ → aeval replacement (old and new definition equal by Iff.rfl in a probe at the pin, with a positive and a negative instance computed); 5.1's needs with 3.6 (acyclic); the previous report's C01 and C02 repaired, C03 and N01 carried; the sampled target 1.1 against Con15 (Def. 1.5, Prop. 1.6, Exercise U.2); the pull request's title and description against the head (agree); automatic checks all passed; depcheck 0 problems; Suggested.lean elaborates with sorry as its only warning.",
+  "text": "b94d838a3828f3c2",
+  "supplier_gaps": "add",
+  "carried": {
+   "from": "de99247b4e4b12de7da75006df9ef60b63cfd688",
+   "head": "0668b633e4ff6fb281e2b24b22a87fe5804ff550",
+   "findings": 1,
+   "lines": 39,
+   "folders": [
+    "AdditivePolynomialsAndWoundUnipotentGroups"
+   ],
+   "corrections": true
+  },
+  "rewrote": {
+   "from": "6f69d7bf69a6a950",
+   "to": "b94d838a3828f3c2"
+  }
+ }
+}
