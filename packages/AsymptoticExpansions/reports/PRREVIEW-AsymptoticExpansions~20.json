@@ -1,0 +1,17 @@
+{
+ "review": {
+  "status": "needs_changes",
+  "reviewer": "independent-review-PRREVIEW-AsymptoticExpansions~20",
+  "head": "61d121e842e8854d3591475de975feec25b57dd5",
+  "pr": 3027,
+  "folder": "AsymptoticExpansions",
+  "date": "2026-12-12",
+  "findings": 1,
+  "blocking": 1,
+  "corrections": 0,
+  "format_notes": 0,
+  "notes": "incremental re-review of 0 changed lines since a918dfc. The previous finding R01 (the pinned Tau Ceti proves 4.1a, which the README plans as a target extending a bounded case) is not repaired: the folder and the pins are unchanged; the probe of the four declarations of TauCeti/Analysis/LaplaceTransform/Basic.lean was elaborated again (exit 0) and the sign checked on q = 1. Automatic checks all passed; dependency check 0 problems, no UPWARD or CYCLE; Suggested.lean elaborates with 39 sorry warnings only. Description checked against the head: nothing contradicted. The seeded sample falls in no changed passage.",
+  "text": "c0c9f5be6fea21d7",
+  "supplier_gaps": "add"
+ }
+}
