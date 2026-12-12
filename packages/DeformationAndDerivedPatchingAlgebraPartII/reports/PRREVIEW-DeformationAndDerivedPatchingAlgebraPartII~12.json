@@ -1,0 +1,31 @@
+{
+ "review": {
+  "status": "accepted",
+  "reviewer": "independent-review-PRREVIEW-DeformationAndDerivedPatchingAlgebraPartII~12",
+  "head": "7352636aa89130fbbd6e8f60953dae5f36f0f5ba",
+  "pr": 5319,
+  "folder": "DeformationAndDerivedPatchingAlgebraPartII",
+  "date": "2026-12-12",
+  "findings": 0,
+  "blocking": 0,
+  "corrections": 1,
+  "format_notes": 0,
+  "notes": "incremental re-review of 0 changed lines since 7352636. This round read the pull request's title and description against the folder's change (76 added lines: section K0.8 and two list entries) and the head: 7 statements about this folder, none contradicted, no change unstated. Adversarial rows computed for K0.8 (k[[t^2,t^3]] -> k[[t]]; k[[x]] -> k[[x]][y]_(x,y)). Seven Tau Ceti declarations K0.8 cites reopened at the pin f98bd9c. Automatic checks all passed; dependency check 0 problems; Suggested.lean elaborates with 9 sorry warnings only. Seeded sample lies in untouched text and was not re-read. One small correction carried over (stale pin commits in two contract headings, untouched text).",
+  "text": "283699c9bbd0d600",
+  "supplier_gaps": "add",
+  "carried": {
+   "from": "7352636aa89130fbbd6e8f60953dae5f36f0f5ba",
+   "head": "c13d719b0512f1ce2066871493b9d67f79412ba0",
+   "findings": 1,
+   "lines": 10,
+   "folders": [
+    "DeformationAndDerivedPatchingAlgebraPartII"
+   ],
+   "corrections": true
+  },
+  "rewrote": {
+   "from": "0d312028eb238652",
+   "to": "54ca315fff943bf9"
+  }
+ }
+}
