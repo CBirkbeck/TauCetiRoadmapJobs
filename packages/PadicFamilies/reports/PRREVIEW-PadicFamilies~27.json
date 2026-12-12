@@ -1,0 +1,28 @@
+{
+ "review": {
+  "status": "accepted",
+  "reviewer": "independent-review-PRREVIEW-PadicFamilies~27",
+  "head": "61d121e842e8854d3591475de975feec25b57dd5",
+  "pr": 3027,
+  "folder": "PadicFamilies",
+  "date": "2026-12-12",
+  "findings": 0,
+  "blocking": 0,
+  "corrections": 1,
+  "format_notes": 0,
+  "notes": "review of the change against main: 29 changed lines since 8703658. Checked: the three small corrections of the previous review (all repaired); every identity and each of the four Checks of the new section 1.7a, recomputed in general and on the equaliser algebra, with degenerate cases; the three Hida 1986 locators against the text (section 0 p. 232, (3.11a)-(3.11b) and the remark before (3.12) p. 254); the rewritten ownership sentence and the description's clause on 1.7a against the head; the consumers' citations of 1.7a in LengthBoundsInPadicFamilies and CongruenceModulesOfThetaLifts; the Mathlib and Tau Ceti declarations at the pins (one small correction: the pinned Tau Ceti has the split-case objects, which 1.7a does not name). No seeded sample target falls in the changed text. Automatic checks: all passed, none set aside. Dependency check: 0 problems. Elaboration of Suggested.lean (unchanged against the merge base): three sorry warnings only.",
+  "text": "82c4847c906645ed",
+  "supplier_gaps": "add",
+  "carried": {
+   "from": "61d121e842e8854d3591475de975feec25b57dd5",
+   "head": "7e3e85df3b4e400c58cb080915410509ae03d457",
+   "findings": 1,
+   "lines": 2,
+   "folders": [
+    "PadicFamilies"
+   ],
+   "corrections": true,
+   "onto": "668db9d2606edfc827cd0dfa172f48a713dfd18d"
+  }
+ }
+}
