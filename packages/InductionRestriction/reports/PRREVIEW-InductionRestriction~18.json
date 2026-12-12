@@ -1,0 +1,28 @@
+{
+ "review": {
+  "status": "accepted",
+  "reviewer": "independent-review-PRREVIEW-InductionRestriction~18",
+  "head": "61d121e842e8854d3591475de975feec25b57dd5",
+  "pr": 3027,
+  "folder": "RepresentationTheory/InductionRestriction",
+  "date": "2026-12-12",
+  "findings": 0,
+  "blocking": 0,
+  "corrections": 1,
+  "format_notes": 2,
+  "notes": "incremental re-review of 38 changed lines since 45a4865. All 38 are main's text brought in by a merge: the folder's diff against main is the same 81 README lines (section 6.2) accepted before, and Suggested.lean equals main's. Checked the merged-in passages: the section 5.2 bullet on the action of G on isotypic components (S3/A3, C4 over Q, Q8, N = G, N = 1 computed; left-coset convention and stabilizer lemma read at the pin), the renamed declaration of section 7.4, the restated cliffordObstruction_eq_native and the docstring paragraph; 19 library declarations by #check at the pins. Seeded sample: section 5.2 falls in the changed text, with no new source locator. Automatic checks: dependency check 0 problems; Suggested.lean elaborates with 13 sorry warnings and two linter warnings on one declaration (format note N02); the previous report had no findings. One small correction (the bullet asks for what the pinned Tau Ceti already has; name the declarations), two format notes (four names with a wrong TauCeti. prefix; the linter warnings). Description agrees with the head. Deligne 1973 remains unread (paywall), flagged to the human reviewers.",
+  "text": "82c4847c906645ed",
+  "supplier_gaps": "add",
+  "carried": {
+   "from": "61d121e842e8854d3591475de975feec25b57dd5",
+   "head": "96fbd6356e90286a02d05b08edd5f797d03fb62c",
+   "findings": 1,
+   "lines": 15,
+   "folders": [
+    "RepresentationTheory/InductionRestriction"
+   ],
+   "corrections": true,
+   "onto": "34e56c67a8e3f16c7c1e1057c315103dfeb8bcf2"
+  }
+ }
+}
