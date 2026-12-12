@@ -1,0 +1,17 @@
+{
+ "review": {
+  "status": "accepted",
+  "reviewer": "independent-review-PRREVIEW-DeformationAndDerivedPatchingAlgebraPartII~11",
+  "head": "7352636aa89130fbbd6e8f60953dae5f36f0f5ba",
+  "pr": 5319,
+  "folder": "DeformationAndDerivedPatchingAlgebraPartII",
+  "date": "2026-12-12",
+  "findings": 0,
+  "blocking": 0,
+  "corrections": 1,
+  "format_notes": 0,
+  "notes": "review of the change against main: 76 changed lines since d39b787. Checked: the new section K0.8 (criterion, four cases, four Checks, all computed), its two added list entries, 10 library declarations at the pins, the consumer's sections 4.7 and 0.4, duplication by object in the pinned libraries and the other roadmaps, the dependency check (0 problems), the elaboration (exit 0, 9 sorry warnings only), the pull request text for this folder. Automatic checks all passed. No sampled target lies in the changed text. One small correction on untouched text (stale pin commits in two contract headings).",
+  "text": "2ce9960d776a803f",
+  "supplier_gaps": "add"
+ }
+}
