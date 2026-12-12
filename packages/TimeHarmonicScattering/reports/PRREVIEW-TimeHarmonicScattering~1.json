@@ -1,0 +1,17 @@
+{
+ "review": {
+  "status": "needs_changes",
+  "reviewer": "independent-review-PRREVIEW-TimeHarmonicScattering~1",
+  "head": "5ebda6b7194792116ac31808bf37a7311ac3a529",
+  "pr": 5482,
+  "folder": "TimeHarmonicScattering",
+  "date": "2026-12-12",
+  "findings": 2,
+  "blocking": 2,
+  "corrections": 4,
+  "format_notes": 2,
+  "notes": "Full review. README read in full and every formula, constant and Check recomputed (35 rows); Suggested.lean read in full against the README; the 15 sampled sections covered. Sources: DLMF 10.14.4 and 10.49.6 read; the books (Colton-Kress 2019 and 1983, Monk, Nedelec, Kirsch-Hettlich) and three papers could not be read legally, listed under Not verifiable. All 45 (section, supplier) citations resolved on main or at this head; 18 copied supplier definitions compared; 14 library declarations opened at the pins. Automatic checks all passed, targeted build included; dependency check 0 problems; one-tactic probe closes 0 of 102 theorems. Findings: H(div) and the weak divergence already owned on main and declared at the pin (R01); README 3.3 omits the connected exterior (R02).",
+  "text": "3b1f0135b9ab3540",
+  "supplier_gaps": "add"
+ }
+}
