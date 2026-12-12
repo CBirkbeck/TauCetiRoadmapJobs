@@ -1,0 +1,17 @@
+{
+ "review": {
+  "status": "accepted",
+  "reviewer": "independent-review-PRREVIEW-PELModuli~15",
+  "head": "382c87f18e9e211f6e3e2f581d8d8341205fb00b",
+  "pr": 3027,
+  "folder": "PELModuli",
+  "date": "2026-12-12",
+  "findings": 0,
+  "blocking": 0,
+  "corrections": 0,
+  "format_notes": 2,
+  "notes": "incremental re-review of 6 changed lines since 61d121e: three *Needs:* lines (M0.9, M2.5, M6.5) renumber their ModularCurves citations to §0.5, §7.4, §6.5; each read in ModularCurves on main and against its table of former labels, and states what is used. Lines came with the merge of main; the folder differs from main by the M2.5 §4.3 citation only, as the description says. Automatic checks all pass; depcheck 0 problems, no UPWARD or CYCLE; Suggested.lean elaborates with sorry warnings only (lines 62, 70, 80). Seeded sample lies outside the changed passages; no source locator in the changed lines. Two format notes in untouched text; one licence fact for the human reviewers.",
+  "text": "80b82e25eca050f3",
+  "supplier_gaps": "add"
+ }
+}
