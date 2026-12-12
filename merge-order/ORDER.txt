@@ -466,6 +466,7 @@ WeightedResolutionCharacteristicZero
 ToricWeakFactorization
 WeakFactorizationOfBirationalMaps
 PresentableNCategories
+StefanichRings
 AdjointFunctorsAndLocalizations
 SingularRicciFlows
 DiffeomorphismGroupsOfThreeManifolds
