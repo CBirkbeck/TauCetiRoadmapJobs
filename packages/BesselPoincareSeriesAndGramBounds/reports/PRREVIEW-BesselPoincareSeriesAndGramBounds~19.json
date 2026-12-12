@@ -1,0 +1,28 @@
+{
+ "review": {
+  "status": "accepted",
+  "reviewer": "independent-review-PRREVIEW-BesselPoincareSeriesAndGramBounds~19",
+  "head": "61d121e842e8854d3591475de975feec25b57dd5",
+  "pr": 3027,
+  "folder": "RiemannHypothesisForDirichletLFunctions/BesselPoincareSeriesAndGramBounds",
+  "date": "2026-12-12",
+  "findings": 0,
+  "blocking": 0,
+  "corrections": 1,
+  "format_notes": 1,
+  "notes": "incremental re-review of 6 changed lines since f0da4ff: the Origin label of 5.16 (previous C01 repaired: implied constants) and the supplier contract line for FiniteReductiveGroups, which now names §5.2; the label definition was read in FiniteReductiveGroups §5.2 at this head, with §5.7 and §5.8 (a), (c); the Checks of 5.22 were recomputed (1 − 1/g and 1 + 1/g); seeded sample within the change: 5.16 and, through the contract line, 5.23; automatic checks all passed, dependency check rerun with 0 problems, Suggested.lean elaborates with no message; one small correction (the Needs lines of 5.22, 5.23 and the Dependencies paragraph do not name §5.2) and one format note carried.",
+  "text": "82c4847c906645ed",
+  "supplier_gaps": "add",
+  "carried": {
+   "from": "61d121e842e8854d3591475de975feec25b57dd5",
+   "head": "22e9c9426b097ace24adefe31c81b9c4303ce8df",
+   "findings": 1,
+   "lines": 6,
+   "folders": [
+    "RiemannHypothesisForDirichletLFunctions/BesselPoincareSeriesAndGramBounds"
+   ],
+   "corrections": true,
+   "onto": "96fbd6356e90286a02d05b08edd5f797d03fb62c"
+  }
+ }
+}
