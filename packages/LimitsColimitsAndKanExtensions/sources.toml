@@ -7,7 +7,7 @@ authors = ["Jacob Lurie"]
 title = "Kerodon: an online resource for homotopy-coherent mathematics (PDF of 25 June 2026)"
 year = 2026
 locator_scheme = "tag"
-locator = "02VZ; 02W7; 02W8; 02JM; 02JK; 02JW; 02K8; 05Q9; 02JL; 02KE; 02KG; 02KU; 05QG; 02X9; 06A2; 03EY; 02N1; 02N9; 02NA; 02NB; 02NR; 02XR; 04K3; 03E7; 02NY; 02P0; 03LR; 02Y9; 02YC; 02YQ; 02YX; 02Z3; 0300; 0301; 030R; 030S; 0309; 030D; 030B; 030C; 0312; 031M; 031N; 02ZG; 02ZM; 02ZP; 02ZQ; 06B2; 047W; 0488; 05QS; 02VD; 05QQ; 02VE; 02VF; 05RX; 02TK; 02TL; 02T8; 05S2; 02V0; 02V1; 02UU; 05R6; 05R9; 03LT; 03A0; 03A4; 03CN; 03BA; 03CT; 03AB; 03B1; 03CZ; 03BT; 03D2; 03B4; 03CG; 03CL; 03EC; 03EN; 03EP; 03FF; 03G5; 03G6; 010J; 03G2; 03GQ; 03HF; 03HH; 03J0; 03HU; 03UL; 05SE; 05SM; 05T3; 05TJ; 05TR; 05TL; 05SH; 05W0; 05W9; 05UY; 05VN; 05VR; 05VY; 05VU; 05VW; 05V1; 05VJ; 05XH; 05XK; 05WP; 05WR; 05WK; 05NG; 029C"
+locator = "Chapter 7 (§7.1–§7.7) by number and tag at each label, e.g. Def. 7.1.1.1 (02VZ), Prop. 7.1.3.1 (02W7), Cor. 7.1.4.28 (02KE), Thm 7.2.3.1 (02NY), Prop. 7.3.5.1 (0300), Cor. 7.3.6.3 (030B), Thm 7.3.6.14 (030R), Thm 7.3.7.1 (047W), Prop. 7.4.1.6 (05QS), Prop. 7.4.3.1 (02VE), Prop. 7.4.4.1 (05RX), Thm 7.4.4.6 (02T8), Prop. 7.4.5.1 (05S2), Thm 7.4.5.13 (02UU), Thm 7.4.2.4 (05R9), Prop. 7.5.1.5 (03A4), Prop. 7.5.8.1 (03CZ), Ex. 7.6.3.2 (03G5), Prop. 7.6.2.35 (04QB), Prop. 7.6.6.15 (03UL), Thm 7.7.2.8 (05TL), Thm 7.7.6.1 (05W0); Rem. 3.4.0.11 (010J); Prop. 3.3.3.17 (00YL); Prop. 8.6.8.13 (05WP); Prop. 8.6.8.16 (05WR); Rem. 8.6.8.7 (05WK) as a boundary; Ex. 6.2.2.24 (02SU)"
 url = "https://kerodon.net/kerodon.pdf"
 fetched_from = "https://kerodon.net/kerodon.pdf"
 fetched_at = "2026-12-12T00:14:02Z"
@@ -15,8 +15,8 @@ sha256 = "fcb5147c4ea62895bfd97b1ce9bef190d8eae03eab251dc7680d1c73b3ebcbf4"
 licence_class = "author-page"
 status = "certified"
 accessed = "2026-12-12"
-version_note = "The PDF of 25 June 2026, as the InfinityCategoryTheory family cites it: numbers and four-character tags are those of this PDF. Chapter 7 (§7.1–§7.7) throughout; Rem. 3.4.0.11 (tag 010J); Prop. 8.6.8.13 and 8.6.8.16 (tags 05WP, 05WR) for the cartesian forms of export (a); Rem. 8.6.8.7 (05WK) and Cor. 8.7.5.30 (05NG) as boundaries; Lemma 5.6.7.1 (029C) as proof material of a supplier. The tag list above is the representative set; target.md cites further chapter 7 numbers with their tags from the same PDF."
-cited_for = ["(l)", "(e)", "(f)", "(a)", "(b)", "(x)", "(c)", "(d)"]
+version_note = "The PDF of 25 June 2026, as the InfinityCategoryTheory family cites it: numbers and four-character tags are those of this PDF. Chapter 7 throughout, at every label of the design; Rem. 3.4.0.11 for §11.2.1; Prop. 3.3.3.17 for §1.1.6; Prop. 8.6.8.13 and 8.6.8.16 for §9.1.4; Rem. 8.6.8.7 named as a boundary in Scope and ownership. Corrections the design makes to statements of this PDF: Cor. 7.2.2.14 (tag 039B) names a final object where its proof (through a left cofinal inclusion of the object) needs an initial one, stated with an initial object in §5.2.4; Prop. 7.3.3.21 (2) (tag 02ZG) puts the hypothesis on cartesian morphisms on the base-change functor G, where its types and its proof through Prop. 7.1.7.18 require the horizontal functor H, stated with H in §6.3.3 (b); Cor. 7.6.1.25 (tag 03EU) and Cor. 7.6.5.14 (tag 03HY, first sentence) say colimits where limits are meant (see Prop. 7.6.1.23 and 7.6.5.13), stated with limits in §11.1.1 and §11.4.1 (c)."
+cited_for = ["§1.1.1", "§1.1.2", "§1.1.3", "§1.1.4", "§1.1.5", "§1.1.6", "§1.2.1", "§1.2.2", "§1.3.1", "§1.3.2", "§1.3.3", "§1.3.4", "§1.3.5", "§2.1.1", "§2.1.2", "§2.1.3", "§2.1.4", "§2.1.5", "§2.2.1", "§2.2.2", "§2.2.3", "§2.2.4", "§3.1.1", "§3.1.2", "§3.1.3", "§3.1.4", "§3.1.5", "§3.2.1", "§3.2.2", "§3.2.3", "§3.2.4", "§3.2.5", "§3.3.1", "§3.3.2", "§3.3.3", "§3.3.4", "§3.3.5", "§4.1.1", "§4.1.2", "§4.1.3", "§4.1.4", "§4.2.1", "§4.2.2", "§4.3.1", "§4.3.2", "§5.1.1", "§5.1.2", "§5.1.3", "§5.2.1", "§5.2.2", "§5.2.3", "§5.2.4", "§5.3.1", "§5.3.2", "§5.3.3", "§5.3.4", "§5.3.5", "§5.3.6", "§5.3.7", "§6.1.1", "§6.1.2", "§6.2.1", "§6.2.2", "§6.2.3", "§6.3.1", "§6.3.2", "§6.3.3", "§6.4.1", "§6.4.2", "§6.5.1", "§6.5.2", "§6.5.3", "§6.5.4", "§6.6.1", "§6.6.2", "§6.6.3", "§6.6.4", "§6.6.5", "§7.1.1", "§7.1.2", "§7.1.3", "§7.1.4", "§7.1.5", "§7.1.6", "§7.1.7", "§7.2.1", "§7.2.2", "§7.3.1", "§7.3.2", "§8.1.1", "§8.1.2", "§8.1.3", "§8.1.4", "§8.1.5", "§8.2.1", "§8.2.2", "§8.2.3", "§8.3.1", "§8.3.2", "§8.3.3", "§8.3.4", "§8.3.5", "§9.1.1", "§9.1.2", "§9.1.3", "§9.1.4", "§9.2.1", "§9.2.2", "§9.2.3", "§9.2.4", "§9.2.5", "§10.1.1", "§10.1.2", "§10.1.3", "§10.1.4", "§10.2.1", "§10.2.2", "§10.2.3", "§10.3.1", "§11.1.1", "§11.2.1", "§11.2.2", "§11.2.3", "§11.3.1", "§11.4.1", "§11.5.1", "§12.1.1", "§12.1.2", "§12.2.1", "§12.2.2", "§12.2.3", "§12.3.1", "§12.3.2", "§12.3.3", "§12.3.4", "§12.4.1", "§12.4.2", "§12.4.3", "§12.4.4", "§13.1.1", "§13.3.1", "§13.4.2"]
 
 [[source]]
 id = "HTT"
@@ -24,7 +24,7 @@ authors = ["Jacob Lurie"]
 title = "Higher Topos Theory"
 year = 2009
 locator_scheme = "theorem"
-locator = "Cor. 3.3.3.2 (p. 216); Cor. 3.3.4.3 (p. 219); Cor. 3.3.4.6 (p. 221); Prop. 4.1.1.8 (p. 226); Thm 4.1.3.1 (p. 236); Thm 4.2.4.1 (p. 257); Lemma 4.2.4.3 (p. 257); Cor. 4.2.4.8 (p. 260); Lemma 4.3.2.13 (p. 282); Prop. 4.3.2.15 (p. 284); Prop. 4.3.3.7 (p. 288); Cor. 5.1.2.3 (p. 319); Lemma 6.1.3.14 (p. 550)"
+locator = "Def. 1.2.13.4 (p. 47); Cor. 3.3.3.2 (p. 216); Cor. 3.3.4.3 (p. 219); Cor. 3.3.4.6 (p. 221); Prop. 4.1.1.8 (p. 226); Thm 4.1.3.1 (p. 236); Thm 4.2.4.1 (p. 257); Lemma 4.2.4.3 (p. 257); Def. 4.3.2.2 (p. 271); Prop. 4.3.2.8 (p. 277); Lemma 4.3.2.13 (p. 282); Prop. 4.3.2.15 (p. 284); Prop. 4.3.2.17 (p. 284); Prop. 4.3.3.7 (p. 288); Cor. 5.1.2.3 (p. 319); Prop. 5.2.3.5 (p. 349); Lemma 6.1.3.14 (p. 550)"
 url = "https://www.math.ias.edu/~lurie/papers/HTT.pdf"
 fetched_from = "https://www.math.ias.edu/~lurie/papers/HTT.pdf"
 fetched_at = "2026-12-12T00:12:58Z"
@@ -33,7 +33,7 @@ licence_class = "author-page"
 status = "certified"
 accessed = "2026-12-12"
 version_note = "Author's revised PDF (running head 9 April 2017) of the Annals of Mathematics Studies 170 book (Princeton, 2009); pages are the printed pages."
-cited_for = ["(l)", "(e)", "(f)", "(a)", "(b)", "(c)"]
+cited_for = ["§1.1.2", "§2.2.1", "§4.1.1", "§4.3.2", "§5.2.2", "§5.3.1", "§6.3.1", "§6.5.2", "§6.6.2", "§6.6.3", "§6.6.5", "§7.1.4", "§8.3.1", "§8.3.5", "§9.1.2", "§9.2.1", "§9.2.5", "§10.1.2", "§12.4.3", "§13.4.2"]
 
 [[source]]
 id = "CisinskiNguyen"
@@ -42,7 +42,7 @@ title = "The universal coCartesian fibration"
 year = 2022
 arxiv = "2210.08945v1"
 locator_scheme = "theorem"
-locator = "Prop. 7.2; Cor. 7.3; Cor. 7.4; Thm 8.13; Rem. 8.14; Thm 8.16"
+locator = "Prop. 7.2; Cor. 7.3; Cor. 7.4; Rem. 7.5; 8.15; Rem. 8.14; Thm 8.16"
 url = "https://arxiv.org/abs/2210.08945v1"
 fetched_from = "https://arxiv.org/pdf/2210.08945v1"
 fetched_at = "2026-12-12T00:11:42Z"
@@ -51,7 +51,7 @@ licence_class = "open-repository"
 status = "certified"
 accessed = "2026-12-12"
 version_note = "arXiv v1 (17 October 2022), the version whose numbering Part Straightening cites."
-cited_for = ["(d)"]
+cited_for = ["§13.1.1", "§13.1.3", "§13.4.1", "Layer 13"]
 
 [[source]]
 id = "Cisinski"
@@ -67,5 +67,5 @@ sha256 = "4ed13b761d9264c83403a464d1a3a2345b9319894a8709498aa52c731663d7fe"
 licence_class = "author-page"
 status = "certified"
 accessed = "2026-12-12"
-version_note = "Author's PDF dated 30 July 2026 of the Cambridge Studies in Advanced Mathematics 180 book (2019). The numbers above are those Cisinski–Nguyen §7–§8 cite; each was checked to be the same statement in this version."
-cited_for = ["(d) route"]
+version_note = "Author's PDF dated 30 July 2026 of the Cambridge Studies in Advanced Mathematics 180 book (2019). The numbers above are those Cisinski–Nguyen §7–§8 cite; each was checked to be the same statement in this version. Consulted to judge the route of Cisinski–Nguyen §8 (localization of model categories), which Layer 13 replaces by a route through Part Straightening; cited in the References only."
+cited_for = ["Layer 13 (route comparison)"]
