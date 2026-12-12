@@ -1,0 +1,17 @@
+{
+ "review": {
+  "status": "accepted",
+  "reviewer": "independent-review-PRREVIEW-MatroidHodgeTheory~7",
+  "head": "07eae20bbb69b5dcef6cf16096039cd5af72b27b",
+  "pr": 5471,
+  "folder": "MatroidHodgeTheory",
+  "date": "2026-12-12",
+  "findings": 0,
+  "blocking": 0,
+  "corrections": 0,
+  "format_notes": 1,
+  "notes": "incremental re-review of 46 changed lines since 88ee5be. Checked: every previous point (R01, C01, N01-N04) repaired; the new indepCount and indepCount_log_concave against README 3.3 through their elaborated types, with degenerate instances (empty ground type, rank 0 with loops, U_(2,4), k > r) and a one-tactic probe; AHK Theorem 9.9(3), printed p. 60, and the Brylawski and Lenz entries against AHK's bibliography; 5 supplier citations resolved on main; Suggested.lean elaborates with sorry the only warning; dependency check 0 problems; automatic checks all passed; nothing changed outside the folder; title and description agree with the head. Seeded sample: only 3.3 falls in changed text.",
+  "text": "4c27f45a385dfc00",
+  "supplier_gaps": "add"
+ }
+}
