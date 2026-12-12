@@ -1,0 +1,28 @@
+{
+ "review": {
+  "status": "accepted",
+  "reviewer": "independent-review-PRREVIEW-EtaleCohomologyFoundations~23",
+  "head": "61d121e842e8854d3591475de975feec25b57dd5",
+  "pr": 3027,
+  "folder": "EtaleCohomologyFoundations",
+  "date": "2026-12-12",
+  "findings": 0,
+  "blocking": 0,
+  "corrections": 2,
+  "format_notes": 1,
+  "notes": "review of the change against main: 107 changed lines since 8703658. Checked: the two new sections F.2.5a and F.10.4a (statements, routes, four Checks recomputed, degenerate cases), 8 source locators read at the text (Dudas-Michel 13.6, Illusie-Zheng 3.2, SGA 1 V 1.1, 1.8, 2.3, 2.6), 10 Tau Ceti declarations opened at the manifest pin, 2 supplier citations and 4 consumer claims resolved, the README against the merge base (nothing removed), the description's sentence on this roadmap. The seeded sample (0.5-0.11) lies outside the changed passages. Automatic checks all passed; dependency check 0 problems; Suggested.lean elaborates with six sorry warnings only. Two small corrections (the pinned Tau Ceti already has the glued quotient and the global free-action torsor; untouched text: stale pin labels) and one format note, none blocking.",
+  "text": "82c4847c906645ed",
+  "supplier_gaps": "add",
+  "carried": {
+   "from": "61d121e842e8854d3591475de975feec25b57dd5",
+   "head": "b4fbf94bf0a0950b1c8b332882f696bfb83964ba",
+   "findings": 1,
+   "lines": 54,
+   "folders": [
+    "EtaleCohomologyFoundations"
+   ],
+   "corrections": true,
+   "onto": "5c18aec64fba3ab8508c564daf0b4e25fb2c340d"
+  }
+ }
+}
