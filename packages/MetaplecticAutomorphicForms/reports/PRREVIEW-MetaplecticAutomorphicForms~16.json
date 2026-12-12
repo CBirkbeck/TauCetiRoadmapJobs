@@ -1,0 +1,41 @@
+{
+ "review": {
+  "status": "accepted",
+  "reviewer": "independent-review-PRREVIEW-MetaplecticAutomorphicForms~16",
+  "head": "61d121e842e8854d3591475de975feec25b57dd5",
+  "pr": 3027,
+  "folder": "MetaplecticAutomorphicForms",
+  "date": "2026-12-12",
+  "findings": 0,
+  "blocking": 0,
+  "corrections": 3,
+  "format_notes": 1,
+  "notes": "incremental re-review of 108 changed lines since 3bddf73: 19 README lines (supplier contracts, Dependencies of Layers 3-6, 4.1a, five Needs lines, three locators, four Tau Ceti names) plus generated PROGRESS.md and STATUS.md from main. Checked: every repointed citation (AnalyticNumberTheoryPartI 2.3a, PartII 5.3g and 5.3h, AL.0.3.1, AL.0.5, AL.0.6.1) at this head and on main; the four renamed declarations at the Tau Ceti pin; KV78 page range and the MVW87 locator through Kudla96 III.8 p. 58; Ichino07 Theorem 1.1 not readable (question for the author). Previous C01 repaired, C02 partly repaired, N01 not repaired. No seeded-sample target has a changed line. Automatic checks all pass; dependency check 0 problems; Suggested.lean unchanged and elaborates with four sorry warnings only. Description checked against the live text: it does not state this round's contract changes (C02) nor an order against #4856, which conflicts in this README (C03).",
+  "text": "82c4847c906645ed",
+  "supplier_gaps": "add",
+  "carried": {
+   "from": "61d121e842e8854d3591475de975feec25b57dd5",
+   "head": "61d121e842e8854d3591475de975feec25b57dd5",
+   "findings": 3,
+   "lines": 0,
+   "folders": [],
+   "corrections": true
+  },
+  "deferred": [
+   {
+    "id": "D01",
+    "severity": "",
+    "title": "C02: the description must say, in this folder's words, that it adds the AnalyticNumberTheoryPartI/PartII supplier rows and Dependencies and repoints 4.1a, 5.9, 5.14a and 6.20.",
+    "where": "the pull request description, whose prose is over the worker's length cap",
+    "raised": "PRREVIEW-MetaplecticAutomorphicForms~16"
+   },
+   {
+    "id": "D02",
+    "severity": "",
+    "title": "C03: the description must state that, in MetaplecticAutomorphicForms, this pull request is rebased on #4856 before either merges.",
+    "where": "the pull request description, whose prose is over the worker's length cap",
+    "raised": "PRREVIEW-MetaplecticAutomorphicForms~16"
+   }
+  ]
+ }
+}
