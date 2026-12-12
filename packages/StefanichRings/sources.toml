@@ -1,0 +1,91 @@
+schema = "tauceti-roadmap-sources/v1"
+roadmap = "StefanichRings"
+
+[[source]]
+id = "Gest"
+authors = "P. Scholze"
+title = "Geometry and Higher Category Theory (lecture notes, Winter 2025/26, on joint work with G. Stefanich)"
+year = 2026
+locator_scheme = "theorem"
+locator = "Definition 1.26; Definition 3.13; Remarks 3.14-3.15; Remark 5.6; Definition 6.1, footnotes 17-18 and the paragraph after it; Proposition 6.2; Lemma 6.3; Section 6.1 and Proposition 6.4; Section 6.2; Definition 6.5; Proposition 6.6; Warnings 6.7-6.8; Definition 6.9; Proposition 6.10 and the paragraph after it; Definition 6.12; Propositions 6.13-6.14; Lemma 6.15; Definition 6.16; Remark 6.17; Proposition 6.18; Definition 6.19; Propositions 6.20-6.21; Lemma 6.22; paragraph after Theorem 7.1; Proposition 7.5; Section 7.4; Sections 8.1-8.6; Proposition 8.1; Section 8.10 and Proposition 8.4; Corollaries 8.15-8.16; boundaries: Theorems 1.9, 4.8, 5.2, Corollaries 5.3-5.5, Theorems 7.1, 7.7, Corollary 7.8, Proposition 7.9, Section 8.8, Propositions 8.6-8.11, Corollary 8.14, Lectures IX-XIII"
+url = "https://people.mpim-bonn.mpg.de/scholze/Gestalten.pdf"
+fetched_from = "https://people.mpim-bonn.mpg.de/scholze/Gestalten.pdf"
+fetched_at = "2026-12-11T23:43:57Z"
+sha256 = "a993f882f753dc03cb9618538e26e1fcff8e43d40735c84c12255828d759532c"
+licence_class = "author-page"
+status = "certified"
+accessed = "2026-12-11"
+version_note = "author page, no arXiv version; preface dated February 2026, 121 pages; printed page numbers equal PDF page numbers (Definition 6.1 on p. 47, Proposition 6.21 on p. 58, Proposition 8.1 on p. 67). Same file (same sha256) as the Gest entry of PresentableNCategories. The numbering agrees with the locators RationalAnalyticPrismatization Layer 0 cites. Sections 8.1-8.10 are unnumbered-result subsections of Lecture VIII, distinct from Propositions 8.1-8.16."
+cited_for = ["Stefanich rings, StRing, Gestalten and O(X)_n (Definitions 1.26, 3.13, 6.1, Remark 3.14, Section 7.4)", "maps, relative algebras and Stefanich A-algebras (paragraph after Definition 6.1, Proposition 6.2, Lemma 6.3)", "shifting, levelwise limits and base change (Section 6.1, Proposition 6.4, Section 6.2, proofs of Propositions 7.5 and 7.9)", "n-affine maps and 1-affineness (Definition 6.5, Proposition 6.6, Warnings 6.7-6.8, Lemma 6.15, Proposition 8.1)", "n-prim and n-proper maps and rigidity (Definitions 6.9, 6.12, Propositions 6.10, 6.13, 6.14)", "n-suave and n-etale maps and ambidexterity (Definitions 6.16, 6.19, Remark 6.17, Propositions 6.18, 6.20, 6.21, 7.5, Lemma 6.22)", "examples and Checks (Remark 5.6, paragraph after Proposition 6.10, Sections 8.1-8.6, 8.10, Proposition 8.4)", "descendability in the stable case (Corollaries 8.15-8.16)", "reading of countable as kappa-small (paragraph after Theorem 7.1)", "boundaries with Gestalten (Theorems 4.8, 5.2, 7.1, 7.7, Corollaries 5.3-5.5, 7.8, 8.14, Propositions 7.9, 8.6-8.11, Section 8.8, Lectures IX-XIII)"]
+
+[[source]]
+id = "Ste23"
+authors = "G. Stefanich"
+title = "Tannaka duality and 1-affineness"
+year = 2023
+arxiv = "2311.04515v1"
+locator_scheme = "theorem"
+locator = "Theorems 1.0.3-1.0.5; Definition 2.1.1; Theorem 3.3.2; Corollary 3.3.5; Theorem 5.4.2; Corollary 5.4.4"
+url = "https://arxiv.org/abs/2311.04515v1"
+fetched_from = "https://arxiv.org/pdf/2311.04515v1"
+fetched_at = "2026-12-11T23:44:05Z"
+sha256 = "1c57812d9a42fa9380ff1002cf9f3179608be9a8012bc2e659544f9d768a25d0"
+licence_class = "open-repository"
+status = "certified"
+accessed = "2026-12-11"
+version_note = "arXiv:2311.04515v1 (8 November 2023), the only version on arXiv (checked 2026-12-11); no journal version. Gest cites it as [Ste23]. Printed page numbers equal PDF page numbers (Theorem 3.3.2 on p. 37)."
+cited_for = ["compare only: affineness of quasicoherent sheaves of complete Grothendieck prestable categories on quasi-compact geometric stacks with quasi-affine diagonal (Theorems 1.0.5, 3.3.2, Corollary 3.3.5) and of Grothendieck abelian categories with affine diagonal (Theorems 1.0.4, 5.4.2, Corollary 5.4.4)", "boundary: Tannaka duality (Theorem 1.0.3)"]
+
+[[source]]
+id = "RC26a"
+authors = "J. E. Rodríguez Camargo"
+title = "Cartier duality for gerbes of vector bundles"
+year = 2025
+arxiv = "2512.24967v3"
+locator_scheme = "theorem"
+locator = "Definition 2.5.1; Remark 2.5.2; Lemma 2.5.3"
+url = "https://arxiv.org/abs/2512.24967v3"
+fetched_from = "https://arxiv.org/pdf/2512.24967v3"
+fetched_at = "2026-12-11T23:44:12Z"
+sha256 = "00791e2e90fb283efcfe99fa4c7c6c25cd05d9ebb2e4bb117f29533a59eb543c"
+licence_class = "open-repository"
+status = "certified"
+accessed = "2026-12-11"
+version_note = "arXiv:2512.24967v3, the version AnalyticStacks cites under the same key RC26a; Definition 2.5.1, Remark 2.5.2 and Lemma 2.5.3 are on p. 19."
+cited_for = ["the two-level 1-suave, 1-etale, 0-suave, 0-prim, 0-etale and 0-proper maps of 1Aff_V (Definition 2.5.1)", "their compatibility with Gest Definition 6.16 for kappa-presented maps of 1-affine Gestalten over V (Remark 2.5.2 (2)-(3))", "stability properties of the two-level classes (Lemma 2.5.3)"]
+
+[[source]]
+id = "Mat16"
+authors = "A. Mathew"
+title = "The Galois group of a stable homotopy theory"
+year = 2014
+arxiv = "1404.2156v2"
+locator_scheme = "theorem"
+locator = "Definition 3.18; Proposition 3.20"
+url = "https://arxiv.org/abs/1404.2156v2"
+fetched_from = "https://arxiv.org/pdf/1404.2156v2"
+fetched_at = "2026-12-11T23:54:10Z"
+sha256 = "c5304ca64c64d549a40ac5e3f2648749262c18863bd07807169fc0e65603ea00"
+licence_class = "open-repository"
+status = "certified"
+accessed = "2026-12-11"
+version_note = "arXiv:1404.2156v2, the version AnalyticStacks cites under the same key; published in Adv. Math. 291 (2016), whose numbering was not compared; cite the arXiv numbering."
+cited_for = ["descendable commutative algebras in a stable homotopy theory, the notion Gest Corollaries 8.15-8.16 use (Definition 3.18, Proposition 3.20)"]
+
+[[source]]
+id = "Gai15"
+authors = "D. Gaitsgory"
+title = "Sheaves of categories and the notion of 1-affineness"
+year = 2015
+arxiv = "1306.4304v4"
+locator_scheme = "theorem"
+locator = "Definition 1.3.7; Theorems 2.1.1, 2.2.2, 2.2.6; Section 9.3"
+url = "https://arxiv.org/abs/1306.4304v4"
+fetched_from = "https://arxiv.org/pdf/1306.4304v4"
+fetched_at = "2026-12-11T23:54:16Z"
+sha256 = "2ead3d1b000d2cc4963e54c73dee7420292bca46eca9e5e6f43db582de622ad1"
+licence_class = "open-repository"
+status = "certified"
+accessed = "2026-12-11"
+version_note = "arXiv:1306.4304v4 (10 August 2014), the version read; published in Stacks and categories in geometry, topology, and algebra, Contemp. Math. 643 (2015), whose numbering was not compared; cite the arXiv numbering. Gest cites it as [Gai15]."
+cited_for = ["compare only: 1-affineness of prestacks at the level of 2-categories in DG categories (Definition 1.3.7), the notion Gest Warning 6.8 strengthens", "compare only: the 1-affineness theorems for algebraic spaces and stacks and the failure for the infinite-dimensional affine space (Theorems 2.1.1, 2.2.2, 2.2.6, Section 9.3)"]
