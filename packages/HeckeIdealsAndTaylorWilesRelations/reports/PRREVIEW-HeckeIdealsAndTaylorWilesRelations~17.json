@@ -1,0 +1,34 @@
+{
+ "review": {
+  "status": "accepted",
+  "reviewer": "independent-review-PRREVIEW-HeckeIdealsAndTaylorWilesRelations~17",
+  "head": "61d121e842e8854d3591475de975feec25b57dd5",
+  "pr": 3027,
+  "folder": "RiemannHypothesisForDirichletLFunctions/HeckeIdealsAndTaylorWilesRelations",
+  "date": "2026-12-12",
+  "findings": 0,
+  "blocking": 0,
+  "corrections": 1,
+  "format_notes": 1,
+  "notes": "incremental re-review of 25 changed lines since e47c8ec. Checked: the rewritten origin labels of 3.13a and 4.2a and the [WWE17] entry against Thorne (2022) arXiv v1 (Lemma 3.7, Proposition 3.8, the Taylor-Wiles datum of section 5, relation (5.1)) and Wake-Wang-Erickson Theorem 4.2.8; the citation NoncommutativeAndEquivariantIwasawa F.6.3 against that section on main and at the head; the sampled targets 3.13a and 4.2a where the change touches them; the description's sentence on 10.1. Three of the four earlier small corrections are repaired; one (9.9 (a), untouched text) and the format note are carried. Automatic checks all passed; dependency check 0 problems; Suggested.lean elaborates with no output and declares nothing.",
+  "text": "82c4847c906645ed",
+  "supplier_gaps": "add",
+  "carried": {
+   "from": "61d121e842e8854d3591475de975feec25b57dd5",
+   "head": "61d121e842e8854d3591475de975feec25b57dd5",
+   "findings": 1,
+   "lines": 0,
+   "folders": [],
+   "corrections": true
+  },
+  "deferred": [
+   {
+    "id": "D01",
+    "severity": "",
+    "title": "C01: ModularityAndLanglandsExtensions, which owns the vanishing of adjoint Bloch–Kato Selmer groups of unitary type (its §4.1, enormous image), needs a new section at the end of its Layer 4 (after §4.",
+    "where": "ModularityAndLanglandsExtensions Layer 4, a new section stating Thorne's adjoint vanishing theorem",
+    "raised": "PRREVIEW-HeckeIdealsAndTaylorWilesRelations~17"
+   }
+  ]
+ }
+}
