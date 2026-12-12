@@ -1,0 +1,17 @@
+{
+ "review": {
+  "status": "accepted",
+  "reviewer": "independent-review-PRREVIEW-ComplexKahlerGeometry~114",
+  "head": "61d121e842e8854d3591475de975feec25b57dd5",
+  "pr": 3027,
+  "folder": "ComplexKahlerGeometry",
+  "date": "2026-12-12",
+  "findings": 0,
+  "blocking": 0,
+  "corrections": 1,
+  "format_notes": 1,
+  "notes": "review of the change against main: 156 changed lines since 8703658. Checked: the two added sections 3.5a and 4.2a recomputed (signs, cut-off estimate, Laurent L2 argument, block curvature formulas, Griffiths' flat indefinite case, the three Checks), the K6.0 sentence, the sections relied on (3.3, 3.4, 3.5, 4.2, 7.2); 14 source locators read in Demailly's book, Demailly 1982, Skoda 1972 and Griffiths 1970; 3 supplier citations resolved on main; record audit (no layer or item removed); dependency check 0 problems; all automatic checks passed; Suggested.lean elaborates with 27 sorry warnings only and is unchanged by the pull request. Previous review's C01-C04 repaired, N01 repeated. One small correction in untouched text (a library name in 2.1 not at the pin), one format note.",
+  "text": "c0c9f5be6fea21d7",
+  "supplier_gaps": "add"
+ }
+}
