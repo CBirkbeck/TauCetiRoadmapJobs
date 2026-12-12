@@ -1,0 +1,29 @@
+{
+ "review": {
+  "status": "accepted",
+  "reviewer": "independent-review-PRREVIEW-PresentableNCategories~3",
+  "head": "331e8ad797bfc2513555bde74aa5fdc2c176505b",
+  "pr": 5451,
+  "folder": "PresentableNCategories",
+  "date": "2026-12-12",
+  "findings": 0,
+  "blocking": 0,
+  "corrections": 2,
+  "format_notes": 1,
+  "notes": "incremental re-review of 27 changed lines since 6da1302: the repair of the previous small correction in §6.1 (tensor product of hC through the transport from the fibre over ⟨2⟩ and an inverse Segal equivalence) checked against the Tau Ceti pin, the three newly cited declarations opened and confirmed by a #check probe; the changed supplier text of EnhancedDerivedSheaves §E0.9 and §E5:presentability.8 read against HA Proposition A.7.10, Remark A.7.11 and Corollary 1.4.4.5; the pull request's title and description read against the head and the change against the base (two small corrections); the seeded sample falls in no changed passage; automatic checks all pass on a re-run, dependency check 0 problems, Suggested.lean elaborates with exit 0 and declares nothing.",
+  "text": "4c1165fbcc64ee98",
+  "supplier_gaps": "add",
+  "carried": {
+   "from": "331e8ad797bfc2513555bde74aa5fdc2c176505b",
+   "head": "331e8ad797bfc2513555bde74aa5fdc2c176505b",
+   "findings": 2,
+   "lines": 0,
+   "folders": [],
+   "corrections": true
+  },
+  "rewrote": {
+   "from": "e92a91931d7a4519",
+   "to": "4c1165fbcc64ee98"
+  }
+ }
+}
