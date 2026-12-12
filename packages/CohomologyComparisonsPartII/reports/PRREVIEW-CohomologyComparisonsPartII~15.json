@@ -1,0 +1,17 @@
+{
+ "review": {
+  "status": "accepted",
+  "reviewer": "independent-review-PRREVIEW-CohomologyComparisonsPartII~15",
+  "head": "96926fa49d34937fafa661415e658fc71157d8c1",
+  "pr": 5289,
+  "folder": "CohomologyComparisonsPartII",
+  "date": "2026-12-12",
+  "findings": 0,
+  "blocking": 0,
+  "corrections": 0,
+  "format_notes": 2,
+  "notes": "incremental re-review of 0 changed lines since 3935e45. Checked: the folder is identical to 3935e45 (23 insertions, 0 deletions against the base; no layer or unit removed or renumbered; no gap introduced); the title and description against this head (previous C01 repaired: the description now states the p=2 bounded-dimension hypothesis of 4.6; counts 34 = 32 + 2, 35 units over 12 suppliers, 24 README files agree with the head; the sentence on locators holds, main's 4.4 already cites CN Theorems 4.14 and 4.16); CN Proposition 3.10 and Theorems 4.14, 4.16 reread at their locators; ClassicalAdicEtaleCohomology 4.1 resolved on main and the consumer ProetaleCohomologyOfPAdicCurvesAndTowers 5.3 at this head; adversarial rows with computed values for 4.6 (2^(2(d+1)) at d=1,2,3; lattice 8 at p=2, r=2). Automatic checks all passed; dependency check rerun, 0 problems, no UPWARD or CYCLE; Suggested.lean elaborates with no output (no declaration, no set_option, no sorried data); no change outside the pull request's named folders. Two format notes carried (Needs line of 4.6; extraction-line locators in untouched text).",
+  "text": "ed6bab19cb4d3f9f",
+  "supplier_gaps": "add"
+ }
+}
