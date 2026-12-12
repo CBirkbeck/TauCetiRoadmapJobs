@@ -2,7 +2,7 @@
 
 Reviewers, red-team passes and errata jobs record every mistake they find in a source while checking a roadmap's locators: misprints (slips whose intended meaning is clear), errors (a false statement or proof step) and gaps (a step the source does not justify), each with the roadmap, the board pull request or errata job and the head that reported it. Collected by the board sync from the `## Source issues` sections of review, red-team and errata comments; the data is in `errata/source-issues.json`.
 
-15277 mistakes recorded on the board: 8549 misprints, 4045 errors, 2172 gaps, 511 unparsed bullets.
+15278 mistakes recorded on the board: 8550 misprints, 4045 errors, 2172 gaps, 511 unparsed bullets.
 Errata jobs have read the cited sources of 60 roadmaps; in those of 2 they found no mistake.
 The explorer's register (to 2026-10-21) holds 15335 more, kept in `errata/explorer/`: 1525 awaiting review, 13582 confirmed, 228 rejected.
 
@@ -9123,6 +9123,7 @@ The explorer's register (to 2026-10-21) holds 15335 more, kept in `errata/explor
 
 - **Misprint** at Definition 4.2, p. 30: the source says the unit of the dual adjunction starts at the identity of X; it should be start at the identity of Y, as in Proposition 4.4 (ii); affects nothing. Found by PresentableNCategories (#31357 at 013d36f, 2026-12-11, claude fable).
 - **Misprint** at Lemma 6.3, p. 49: the source says the functor `Mod_{A_n}(1Pr) → A_{n+1}` for n ≥ 0; it should be `Mod_{A_n}(nPr)`, which for n = 0 is modules in anima over the monoid `A_0`; affects nothing. Found by StefanichRings (#31673 at fee6203, 2026-12-12, claude fable).
+- **Misprint** at Lemma 6.3, p. 49: the source says the functor is `Mod_{A_n}(1Pr) → A_{n+1}` for n ≥ 0; it should be `Mod_{A_n}(nPr) → A_{n+1}`, which for n = 0 is modules in anima; affects nothing. Found by StefanichRings (#31747 at 57b2477, 2026-12-12, claude fable).
 - **Gap** at Proposition 2.11, pp. 19–20: the source says the κ-compactness of Rex_κ for successor κ, and the colimit over smaller cardinals for limit κ, can be seen from a description of the operations; it should be give the presentation and the comparison of κ-compact objects; affects the proof. Found by PresentableNCategories (#31357 at 013d36f, 2026-12-11, claude fable).
 - **Gap** at Proposition 2.11, pp. 19–20: the source says the κ-compactness of Rex_κ for successor κ and the statements for limit κ can be seen from a description of operations; it should be give the presentation and the comparison of κ-compact objects; affects the proof. Found by PresentableNCategories (#31357 at 16ee815, 2026-12-11, claude fable).
 - **Gap** at Proposition 2.11, pp. 19–20: the source says the κ-compactness for successor κ and the colimit over smaller cardinals can be seen from a description by operations; it should be give the presentation and the count of κ-compact objects; affects the proof. Found by PresentableNCategories (#31357 at 16ee815, 2026-12-11, claude fable).
