@@ -1,0 +1,32 @@
+{
+ "review": {
+  "status": "accepted",
+  "reviewer": "independent-review-PRREVIEW-VonNeumannAlgebras~65",
+  "head": "ff1fe6b89d52439796bfc8f7dfae711a4415132d",
+  "pr": 4396,
+  "folder": "VonNeumannAlgebras",
+  "date": "2026-12-12",
+  "findings": 0,
+  "blocking": 0,
+  "corrections": 2,
+  "format_notes": 0,
+  "notes": "incremental re-review of 0 changed lines since e24b4c3; this round checked the pull request's title and description against the head: every sentence of the VonNeumannAlgebras entry holds, including the comparison with #4628 and #4629 (14 differing passages counted, no change of their own in the folder, trial merges keep this head's text). Adversarial rows computed for the statements the description names (sections 11.9, 11.14, 11.16, 11.17). The seeded sample falls in no changed passage and was not re-read. Automatic checks all passed; depcheck 0 problems; Suggested.lean elaborates with 33 sorry warnings only. Two small corrections carried on untouched text (missing locators in 11.2 and 11.12; a Tau Ceti lemma name the pin lacks).",
+  "text": "d8887401d98ce9f4",
+  "supplier_gaps": "add",
+  "carried": {
+   "from": "ff1fe6b89d52439796bfc8f7dfae711a4415132d",
+   "head": "dc96c282db529fdf07ce4aa797e481c335ddd8df",
+   "findings": 2,
+   "lines": 17,
+   "folders": [
+    "VonNeumannAlgebras"
+   ],
+   "corrections": true,
+   "onto": "1877afc6e483f203023bd17a03838b8c09a00834"
+  },
+  "rewrote": {
+   "from": "bde6d24d6b2eabc4",
+   "to": "17cbaaf91782a4b5"
+  }
+ }
+}

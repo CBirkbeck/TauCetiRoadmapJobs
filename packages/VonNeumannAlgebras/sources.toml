@@ -278,3 +278,22 @@ licence_class = "institutional"
 status = "certified"
 accessed = "2026-11-12"
 cited_for = ["V10.StandardRealSubspaces", "V10.ModularTheory", "V10.KMS", "V11"]
+
+[[source]]
+id = "kustermans-vaes-2003"
+authors = "Johan Kustermans, Stefaan Vaes"
+title = "Locally compact quantum groups in the von Neumann algebraic setting"
+year = 2000
+venue = "Mathematica Scandinavica 92 (1) (2003), 68--92."
+arxiv = "math/0005219v1"
+locator_scheme = "page"
+locator = "p. 2"
+url = "https://arxiv.org/abs/math/0005219v1"
+fetched_from = "https://arxiv.org/pdf/math/0005219v1"
+fetched_at = "2026-12-12T22:21:51Z"
+sha256 = "a198a1b02130b764129434fc6259344df71cbabc96cd8c9bbf5cda200ee3417e"
+licence_class = "open-repository"
+status = "certified"
+accessed = "2026-12-12"
+version_note = "arXiv v1; the page is that of the preprint, in its Introduction"
+cited_for = ["11.2"]
