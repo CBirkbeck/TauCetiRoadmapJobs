@@ -1,0 +1,16 @@
+{
+ "review": {
+  "status": "accepted",
+  "reviewer": "independent-review-PRREVIEW-SpidersAndWebs~9",
+  "head": "2d3fda12cec3e2d3a936da757de028dd5d78a6db",
+  "pr": 4036,
+  "folder": "SpidersAndWebs",
+  "date": "2026-12-12",
+  "findings": 0,
+  "blocking": 0,
+  "corrections": 0,
+  "format_notes": 0,
+  "notes": "incremental re-review of 2 changed lines since f69020e: the one changed README line (the Tau Ceti path of the tensor-ideal quotient in the supplier contracts) was checked against the pinned Tau Ceti, where Quotient/Basic.lean declares MonoidalIdeal, MonoidalQuotient, toMonoidalQuotient and both instances; the previous small correction C01 is repaired. The pull request's title and description were read sentence by sentence against the head and agree with it. Suggested.lean elaborates with sorry the only warning; the dependency check shows 0 problems; all automatic checks passed; no seeded-sample target falls in the changed passage; adversarial rows computed for tensorIdealSpan_hom_eq and the changed path.",
+  "text": "fdde101fae3ce6b0"
+ }
+}
