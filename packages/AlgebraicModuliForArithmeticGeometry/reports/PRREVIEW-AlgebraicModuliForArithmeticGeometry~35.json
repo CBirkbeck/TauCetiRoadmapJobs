@@ -1,0 +1,29 @@
+{
+ "review": {
+  "status": "accepted",
+  "reviewer": "independent-review-PRREVIEW-AlgebraicModuliForArithmeticGeometry~35",
+  "head": "fe8df414a8538077168b43800abb04efd4ab3dcc",
+  "pr": 4856,
+  "folder": "AlgebraicModuliForArithmeticGeometry",
+  "date": "2026-12-12",
+  "findings": 0,
+  "blocking": 0,
+  "corrections": 1,
+  "format_notes": 2,
+  "notes": "incremental re-review of 0 changed lines since 4276caa. Checked: the title and the full live description against the head and the folder's change against the merge base (66 insertions, 2 deletions, sections 7.10.3-7.10.4, no layer or Lean declaration changed); trial merges with the heads of #5289 (three conflict passages, as the description says) and #3027 (one passage, a third 7.10.3, not named in the description: C01); the previous C01 and C02 repaired, N01 and N02 carried; supplier citations of 7.10.3-7.10.4 resolved in SchemeAndStackFoundations at this head and the consumer citations in ShimuraVarietiesPartII; adversarial rows computed for 7.10.3 and 7.10.4. No seeded target falls in a changed passage. Automatic checks all passed; depcheck 35 roadmaps, 151 edges, 0 problems; Suggested.lean elaborates with five sorry warnings only.",
+  "text": "e0f9b90b464cdf0a",
+  "supplier_gaps": "add",
+  "carried": {
+   "from": "fe8df414a8538077168b43800abb04efd4ab3dcc",
+   "head": "fe8df414a8538077168b43800abb04efd4ab3dcc",
+   "findings": 1,
+   "lines": 0,
+   "folders": [],
+   "corrections": true
+  },
+  "rewrote": {
+   "from": "e0f9b90b464cdf0a",
+   "to": "e0f9b90b464cdf0a"
+  }
+ }
+}
