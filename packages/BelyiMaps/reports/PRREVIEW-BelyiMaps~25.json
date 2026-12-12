@@ -1,0 +1,29 @@
+{
+ "review": {
+  "status": "accepted",
+  "reviewer": "independent-review-PRREVIEW-BelyiMaps~25",
+  "head": "7352636aa89130fbbd6e8f60953dae5f36f0f5ba",
+  "pr": 5319,
+  "folder": "BelyiMaps",
+  "date": "2026-12-12",
+  "findings": 0,
+  "blocking": 0,
+  "corrections": 1,
+  "format_notes": 0,
+  "notes": "incremental re-review of 0 changed lines since 7352636; this round checked the pull request's title and description against the folder's change against main and against the head. The previous small correction on the description is repaired. Every sentence of the description on BelyiMaps was verified (the citations of PolynomialGaloisGroupsPartIII Layers 1.3 and 1.4 on main, the manifest pins, seven Tau Ceti declarations at the pin, the docstring line). One small correction: the description's note on conflicting open pull requests does not cover the BelyiMaps README (eight open heads merged against this one). No seeded target lies in a changed passage. Automatic checks all passed; Suggested.lean elaborates with sorry as the only warning; depcheck 0 problems; nothing changed outside the pull request's ten folders.",
+  "text": "0d312028eb238652",
+  "supplier_gaps": "add",
+  "carried": {
+   "from": "7352636aa89130fbbd6e8f60953dae5f36f0f5ba",
+   "head": "7352636aa89130fbbd6e8f60953dae5f36f0f5ba",
+   "findings": 1,
+   "lines": 0,
+   "folders": [],
+   "corrections": true
+  },
+  "rewrote": {
+   "from": "283699c9bbd0d600",
+   "to": "0d312028eb238652"
+  }
+ }
+}
