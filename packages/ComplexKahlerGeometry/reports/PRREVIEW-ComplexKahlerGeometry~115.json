@@ -1,0 +1,28 @@
+{
+ "review": {
+  "status": "accepted",
+  "reviewer": "independent-review-PRREVIEW-ComplexKahlerGeometry~115",
+  "head": "382c87f18e9e211f6e3e2f581d8d8341205fb00b",
+  "pr": 3027,
+  "folder": "ComplexKahlerGeometry",
+  "date": "2026-12-12",
+  "findings": 0,
+  "blocking": 0,
+  "corrections": 2,
+  "format_notes": 1,
+  "notes": "incremental re-review of 17 changed lines since 61d121e: eight Needs lines relabel SmoothBundlesConnections citations from B-numbers to layers (seven arrive from main through the merge, one is the Needs line of 4.2a); each of the 10 relabelled citations was resolved against SmoothBundlesConnections at this head (identical to main) and states what is used, except that 4.4's curvature and torsion sit in Layer 4 and Mathlib (small correction C02, wording from main). No statement changed; adversarial rows computed for 4.2a(b), 4.2, 2.5 and 4.4. Previous review had no finding; its C01 and N01 are carried. Seeded sample falls in the changed passages only through Needs lines without source locators. Automatic checks all passed; dependency check 0 problems; Suggested.lean elaborates with 27 sorry warnings only. Description's sentence on this roadmap agrees with the head.",
+  "text": "80b82e25eca050f3",
+  "supplier_gaps": "add",
+  "carried": {
+   "from": "382c87f18e9e211f6e3e2f581d8d8341205fb00b",
+   "head": "10afbab73115339f504a158c8cc5d6e19411548a",
+   "findings": 2,
+   "lines": 10,
+   "folders": [
+    "ComplexKahlerGeometry"
+   ],
+   "corrections": true,
+   "onto": "2799ec76bcd5977ab3ba9a6946b9bd988879cc55"
+  }
+ }
+}
