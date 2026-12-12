@@ -246411,10 +246411,42 @@
    "reported": "2026-12-12",
    "reporter": "claude fable",
    "comment": "https://github.com/TauCetiProject/TauCetiRoadmapJobs/pull/31673#issuecomment-7641544405"
+  },
+  {
+   "kind": "misprint",
+   "source": "Kerodon",
+   "locator": "Cor. 7.2.2.14 (tag 039B), printed page 1513",
+   "says": "the indexing ∞-category has a final object and concludes that a `U`-limit extension exists",
+   "should": "an initial object, as its proof (a left cofinal inclusion of the object) uses",
+   "affects": "a stated result",
+   "note": "",
+   "roadmap": "LimitsColimitsAndKanExtensions",
+   "job": "REV-DESIGN-LimitsColimitsAndKanExtensions",
+   "board_pr": 31718,
+   "head": "e86c097",
+   "reported": "2026-12-12",
+   "reporter": "claude fable",
+   "comment": "https://github.com/TauCetiProject/TauCetiRoadmapJobs/pull/31718#issuecomment-7642977383"
+  },
+  {
+   "kind": "misprint",
+   "source": "Kerodon",
+   "locator": "Prop. 7.3.3.21 (2) (tag 02ZG), printed pages 1542–1543",
+   "says": "the base-change functor `G` carries `U`-cartesian morphisms of `D` to `V`-cartesian morphisms of `E`",
+   "should": "the horizontal functor `H : D → E`, as in Prop. 7.1.7.18",
+   "affects": "a stated result",
+   "note": "",
+   "roadmap": "LimitsColimitsAndKanExtensions",
+   "job": "REV-DESIGN-LimitsColimitsAndKanExtensions",
+   "board_pr": 31718,
+   "head": "e86c097",
+   "reported": "2026-12-12",
+   "reporter": "claude fable",
+   "comment": "https://github.com/TauCetiProject/TauCetiRoadmapJobs/pull/31718#issuecomment-7642977383"
   }
  ],
- "scanned_to": "2026-12-12T02:47:55Z",
- "updated": "2026-12-12T02:48:06Z",
+ "scanned_to": "2026-12-12T03:03:03Z",
+ "updated": "2026-12-12T03:03:35Z",
  "covered": [
   {
    "job": "ERRATA-TemperleyLieb",
