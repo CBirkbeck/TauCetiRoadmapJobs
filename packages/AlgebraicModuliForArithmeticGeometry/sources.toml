@@ -184,3 +184,19 @@ status = "certified"
 accessed = "2026-12-10"
 version_note = "arXiv v1; internal manuscript version 7 dated 25 February 2018; Proposition 4.2 on printed pp. 31–32."
 cited_for = ["7.10.3"]
+
+[[source]]
+id = "stacks_quot"
+authors = ["The Stacks Project Authors"]
+title = "The Stacks Project, Quot and Hilbert Spaces"
+year = 2026
+locator_scheme = "tag"
+locator = "Proposition 99.9.4, tag 0D01; Remark 99.7.10, tag 0CZV"
+url = "https://stacks.math.columbia.edu/download/quot.pdf"
+fetched_from = "https://stacks.math.columbia.edu/download/quot.pdf"
+fetched_at = "2026-12-12T22:07:06Z"
+sha256 = "12b0c4526935a1e2cfc417063416648a15cf4d84a0976b53274ae5f644487eb0"
+licence_class = "open-repository"
+status = "certified"
+accessed = "2026-12-12"
+cited_for = ["8.4"]

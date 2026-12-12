@@ -1,0 +1,17 @@
+{
+ "review": {
+  "status": "needs_changes",
+  "reviewer": "independent-review-PRREVIEW-AlgebraicModuliForArithmeticGeometry~38",
+  "head": "382c87f18e9e211f6e3e2f581d8d8341205fb00b",
+  "pr": 3027,
+  "folder": "AlgebraicModuliForArithmeticGeometry",
+  "date": "2026-12-12",
+  "findings": 1,
+  "blocking": 1,
+  "corrections": 2,
+  "format_notes": 2,
+  "notes": "review of the change against main: 126 changed lines since 2c00ae5. Read in full: the new sections 7.10.3 (Kleiman Theorem 4.18.5), 8.4 (Stacks 0D01 and 0CZV) and 9.12 (Ein-Lazarsfeld Proposition 1.2 (ii)), the nefness sentence and corrected Needs lines of 5.1 and 9.10, the added list lines and the module docstring; 6 source locators checked against the text; every cross-roadmap citation of the changed sections resolved; 5 library declarations opened at the pin. One finding (P2): 8.4 relies on coherent finiteness on proper algebraic spaces (EnhancedDerivedSheaves E1.9) and on two inputs of Artin's criterion (7.3) that its Needs line does not cite. Two small corrections (the docstring denies nef classes that the pinned Tau Ceti has; the proof paragraph of 7.10.3 says the source records an argument it only attributes), two format notes. The seeded sample falls in no changed passage. Automatic checks all passed; dependency check 0 problems; Suggested.lean elaborates with five sorry warnings only.",
+  "text": "80b82e25eca050f3",
+  "supplier_gaps": "add"
+ }
+}
