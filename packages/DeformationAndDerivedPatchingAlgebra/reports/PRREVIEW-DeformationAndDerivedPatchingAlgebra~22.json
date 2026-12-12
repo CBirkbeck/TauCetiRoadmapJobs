@@ -1,0 +1,31 @@
+{
+ "review": {
+  "status": "accepted",
+  "reviewer": "independent-review-PRREVIEW-DeformationAndDerivedPatchingAlgebra~22",
+  "head": "cc53cfaf9f390715f5a092a48e0fbf29915307af",
+  "pr": 5289,
+  "folder": "DeformationAndDerivedPatchingAlgebra",
+  "date": "2026-12-12",
+  "findings": 0,
+  "blocking": 0,
+  "corrections": 1,
+  "format_notes": 1,
+  "notes": "incremental re-review of 10 changed lines since 3d228f4. Checked: the changed passages of 1.17 (the complete Noetherian semilocal hypothesis and the induction sentence, the new route of the second paragraph computed on F_4[[U]] and F_2[[U]] with a negative control, the second Check, the Needs line) and the added From Tau Ceti paragraph; TauCeti.residueFieldSection, TauCeti.eq_residueFieldSection and Algebra.FormallyEtale.of_isSeparable opened at the pins, and a scratch statement applying them with base ZMod p and a finite residue field elaborated without error; the earlier small corrections (three repaired in the folder, one in the description's file count by the head, two on untouched text carried as one small correction and one format note); the consumer LocalGaloisDeformationRingsPartII 6.3 at this head; the title and description against this head (36 gaps, 35 units in 12 suppliers, 24 README files and three Lean files, the row and note for 1.17, the shared-folders list); none of the 15 seeded targets lies in the changed passages; dependency check 0 problems; automatic checks all passed for this folder (a hand run reports the pull request's own other folders as changes outside this one, set aside); Suggested.lean unchanged, elaborates with 18 sorry warnings only.",
+  "text": "ad4a783eadf88cf9",
+  "supplier_gaps": "add",
+  "carried": {
+   "from": "cc53cfaf9f390715f5a092a48e0fbf29915307af",
+   "head": "79f1a64d78d3eef191f96b1f329b2dde612c1112",
+   "findings": 1,
+   "lines": 4,
+   "folders": [
+    "DeformationAndDerivedPatchingAlgebra"
+   ],
+   "corrections": true
+  },
+  "rewrote": {
+   "from": "82725930b9cfa227",
+   "to": "03f3ca0ce7821d13"
+  }
+ }
+}
