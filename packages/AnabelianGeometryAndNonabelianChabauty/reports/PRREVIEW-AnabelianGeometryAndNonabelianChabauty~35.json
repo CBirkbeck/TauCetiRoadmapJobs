@@ -1,0 +1,17 @@
+{
+ "review": {
+  "status": "accepted",
+  "reviewer": "independent-review-PRREVIEW-AnabelianGeometryAndNonabelianChabauty~35",
+  "head": "382c87f18e9e211f6e3e2f581d8d8341205fb00b",
+  "pr": 3027,
+  "folder": "AnabelianGeometryAndNonabelianChabauty",
+  "date": "2026-12-12",
+  "findings": 0,
+  "blocking": 0,
+  "corrections": 0,
+  "format_notes": 1,
+  "notes": "incremental re-review of 14 changed lines since a918dfc: seven Needs lines of sections 1.7, 1.9, 2.0 and 3.11 whose supplier ids were rewritten by the merge of main; each new id of SchemeAndStackFoundations and EtaleCohomologyFoundations resolved to its heading at this head and checked for the subject used (9 citation rows, and 18 more for the unchanged citations of the same four sections, resolved to their headings); folder diff against origin/main unchanged (35 insertions, 6 deletions, section 2.0a and repaired sentences); none of the fifteen seeded targets lies in the changed passages; automatic checks all passed; dependency check 0 problems, no UPWARD or CYCLE; Suggested.lean elaborates with sorry as the only warning; conflicts of #4628 and #4629 with this README are conflicts with main's text; description's statement about this roadmap true of the head; one format note carried over (code spans, lines 6724 and 9056).",
+  "text": "80b82e25eca050f3",
+  "supplier_gaps": "add"
+ }
+}
