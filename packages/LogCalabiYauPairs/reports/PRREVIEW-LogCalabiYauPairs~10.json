@@ -1,0 +1,27 @@
+{
+ "review": {
+  "status": "accepted",
+  "reviewer": "independent-review-PRREVIEW-LogCalabiYauPairs~10",
+  "head": "cccde23f3ba03e5c83bde3d98a0091271727708d",
+  "pr": 5442,
+  "folder": "LogCalabiYauPairs",
+  "date": "2026-12-12",
+  "findings": 0,
+  "blocking": 0,
+  "corrections": 2,
+  "format_notes": 0,
+  "notes": "incremental re-review of 0 changed lines since ca148cb; this round checked the pull request's title and description against the folder's change (one clause of the Needs line of 5.3 against main): the three sentences that bear on this folder agree with the head. Resolved the 12 supplier citations of 5.3 on main (SchemeAndStackFoundations changed there since the merge base; cited sections keep ids and subjects), reread Liedtke Theorems 4.4 and 4.6, opened the two Luroth declarations at the pin, recomputed item 4's witnesses (E x P^1, nodal cubic, triangle). Dependency check 0 problems; the one failed automatic check (no Suggested.lean) is real, in untouched text, carried as C01; the embedded Lean block elaborates with sorry as its only warning. Two small corrections carried from the previous review, none blocking.",
+  "text": "ae288dc40c7736c2",
+  "supplier_gaps": "add",
+  "carried": {
+   "from": "cccde23f3ba03e5c83bde3d98a0091271727708d",
+   "head": "801f782b31b2a8630f8e8ae093172668a60952b2",
+   "findings": 2,
+   "lines": 95,
+   "folders": [
+    "LogCalabiYauPairs"
+   ],
+   "corrections": true
+  }
+ }
+}
