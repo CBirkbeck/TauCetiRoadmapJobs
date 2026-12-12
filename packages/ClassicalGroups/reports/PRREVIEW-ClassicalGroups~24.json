@@ -1,0 +1,28 @@
+{
+ "review": {
+  "status": "accepted",
+  "reviewer": "independent-review-PRREVIEW-ClassicalGroups~24",
+  "head": "61d121e842e8854d3591475de975feec25b57dd5",
+  "pr": 3027,
+  "folder": "RepresentationTheory/ClassicalGroups",
+  "date": "2026-12-12",
+  "findings": 0,
+  "blocking": 0,
+  "corrections": 2,
+  "format_notes": 0,
+  "notes": "incremental re-review of 31 changed lines since 855180d: the changed needs of 2.1 and 2.3 and the matching Dependencies, reading-order and contract sentences (all merged from main) checked against SchurWeyl 8.1 at this head and against the three Tau Ceti declarations at the pin; commutant and decomposition dimensions computed for small (n,d); the renamed import exists; the folder against main is the two sections 6.6a-6.6b only; description checked against the head (previous C01 repaired); automatic checks all passed; depcheck 0 problems; Suggested.lean elaborates with 11 sorry warnings only. Two small corrections on text shared with main: three stale Tau Ceti names (carried) and a file path absent at the pin.",
+  "text": "82c4847c906645ed",
+  "supplier_gaps": "add",
+  "carried": {
+   "from": "61d121e842e8854d3591475de975feec25b57dd5",
+   "head": "34e56c67a8e3f16c7c1e1057c315103dfeb8bcf2",
+   "findings": 2,
+   "lines": 16,
+   "folders": [
+    "RepresentationTheory/ClassicalGroups"
+   ],
+   "corrections": true,
+   "onto": "b52f6d809df1d544f88b666d29ad6bbc254cf1d5"
+  }
+ }
+}
