@@ -1,0 +1,17 @@
+{
+ "review": {
+  "status": "accepted",
+  "reviewer": "independent-review-PRREVIEW-EndoscopicTransferAndUnitaryTraceComparison~30",
+  "head": "4276caa3b63751d372e57a312043b34867830da5",
+  "pr": 4856,
+  "folder": "EndoscopicTransferAndUnitaryTraceComparison",
+  "date": "2026-12-12",
+  "findings": 0,
+  "blocking": 0,
+  "corrections": 0,
+  "format_notes": 2,
+  "notes": "incremental re-review of 105 changed lines since 6370523: the change is a merge of main, whose new §2.17 (twisted weighted orbital terms) makes this pull request's torus-support section §2.22; its text is unchanged, every citation of it here and in ExcursionOperatorsAndSpectralActionPartII names §2.22, and the folder's diff against main is the same 213 insertions and 10 deletions as before. Checks of §2.22 recomputed (GL2 diagonal torus, SL2(Q3) conjugation), N(G) of §2.17 computed for GL2; 4 citation rows resolved; live description read and agrees with the head; dependency check 0 problems; automatic checks all pass; Suggested.lean unchanged and elaborates. The seeded sample does not fall in the changed passages. Previous report had no finding; its two format notes are carried.",
+  "text": "879ca67e5acbc3be",
+  "supplier_gaps": "add"
+ }
+}
