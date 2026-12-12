@@ -1,0 +1,32 @@
+{
+ "review": {
+  "status": "accepted",
+  "reviewer": "independent-review-PRREVIEW-PolyaUrnsAndExchangeableSequences~5",
+  "head": "cccde23f3ba03e5c83bde3d98a0091271727708d",
+  "pr": 5442,
+  "folder": "PolyaUrnsAndExchangeableSequences",
+  "date": "2026-12-12",
+  "findings": 0,
+  "blocking": 0,
+  "corrections": 4,
+  "format_notes": 2,
+  "notes": "incremental re-review of 4 changed lines since 3460ee3: the two changed page locators (Pemantle §4.2, Dirichlet distributions, now p. 30) read against the text and its running heads; the previous report's eight points accounted for (two repaired, six on untouched text carried as non-blocking); the pull request's title and description read against the head and the folder's change against main (no contradiction); values recomputed for the two statements the changed sentences cite; automatic checks all passed, dependency check 0 problems, Suggested.lean elaborates with 16 sorry warnings only; no change outside the pull request's nine folders.",
+  "text": "97c85273718f6072",
+  "supplier_gaps": "add",
+  "carried": {
+   "from": "cccde23f3ba03e5c83bde3d98a0091271727708d",
+   "head": "bd17314507e80a80264f6f999449e076fab5e6a7",
+   "findings": 4,
+   "lines": 52,
+   "folders": [
+    "PolyaUrnsAndExchangeableSequences"
+   ],
+   "corrections": true,
+   "onto": "93b25f942bcde4098a41d30e41bfe2a30aed48d1"
+  },
+  "rewrote": {
+   "from": "899a7fc6c39dea05",
+   "to": "70a722cca90d657b"
+  }
+ }
+}
