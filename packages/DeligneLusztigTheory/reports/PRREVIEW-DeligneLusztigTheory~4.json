@@ -1,0 +1,25 @@
+{
+ "review": {
+  "status": "accepted",
+  "reviewer": "independent-review-PRREVIEW-DeligneLusztigTheory~4",
+  "head": "61d121e842e8854d3591475de975feec25b57dd5",
+  "pr": 3027,
+  "folder": "DeligneLusztigTheory",
+  "date": "2026-12-12",
+  "findings": 0,
+  "blocking": 0,
+  "corrections": 1,
+  "format_notes": 1,
+  "notes": "incremental re-review of 19 changed lines since 6f088b9. Checked: the seven README lines re-pointing the centralizers of semisimple elements from ReductiveGroups §7.1 to §7.5 (the section exists at this head with parts (a)-(e) and states what the Conventions, §§1.3, 1.6, 1.7 use; sampled targets 1.3, 1.6, 1.7 fall in the change); the rewritten docstring reason for §2.5 against TauCeti.TypeAHeckeAlgebra at the pin (relation recomputed at parameter √a); previous C01 repaired, N01 carried; the description (one stale section number, C01). Automatic checks all passed; depcheck 0 problems; Suggested.lean elaborates with 19 sorry warnings only.",
+  "text": "731336cfb98abe8d",
+  "supplier_gaps": "add",
+  "carried": {
+   "from": "61d121e842e8854d3591475de975feec25b57dd5",
+   "head": "61d121e842e8854d3591475de975feec25b57dd5",
+   "findings": 1,
+   "lines": 0,
+   "folders": [],
+   "corrections": true
+  }
+ }
+}
