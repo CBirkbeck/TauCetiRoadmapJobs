@@ -1,0 +1,17 @@
+{
+ "review": {
+  "status": "needs_changes",
+  "reviewer": "independent-review-PRREVIEW-ModularDataClassificationCertificates~33",
+  "head": "2d6fa2acfb7585cf2dbafd6640aef61fcb448b62",
+  "pr": 5448,
+  "folder": "ModularDataClassificationCertificates",
+  "date": "2026-12-12",
+  "findings": 1,
+  "blocking": 1,
+  "corrections": 1,
+  "format_notes": 2,
+  "notes": "review of the change against main: 410 changed lines since fc31f4c. Checked: every passage the diff adds to 2.1 and 3.3.2 (README only; Suggested.lean identical to main); 24 new source locators read in Nobs Part I, Nobs-Wolfart Part II (both on E-Periodica, pages rendered) and Ng-Wang-Wilson v1, all agreeing except one equation number (C01); adversarial table with computed values (Gauss sums, unary norms and counts, starred-model counts, class counts and differences, relations and generation words, Weil constants); 14 Mathlib names of the new text opened at the pin; duplication audit against the pinned Tau Ceti, which already proves five suppliers the new text plans as targets (R01, P2); record comparison with the merge base (nothing removed); dependency check 0 problems; automatic checks all passed; elaboration with nine sorry warnings only. Of the seeded sample, 2.1 and 3.3 fall in changed text. Not verifiable: Ng-Rowell-Wen v2 not reread (no new locator into it), flagged to the human reviewers.",
+  "text": "2b76ffd490221802",
+  "supplier_gaps": "add"
+ }
+}
