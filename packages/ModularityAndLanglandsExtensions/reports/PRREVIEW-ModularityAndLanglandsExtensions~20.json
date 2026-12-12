@@ -1,0 +1,28 @@
+{
+ "review": {
+  "status": "accepted",
+  "reviewer": "independent-review-PRREVIEW-ModularityAndLanglandsExtensions~20",
+  "head": "4276caa3b63751d372e57a312043b34867830da5",
+  "pr": 4856,
+  "folder": "ModularityAndLanglandsExtensions",
+  "date": "2026-12-12",
+  "findings": 0,
+  "blocking": 0,
+  "corrections": 2,
+  "format_notes": 1,
+  "notes": "incremental re-review of 18 changed lines since 05cc492. Checked: the rewritten proof route of §3.34 against Mœglin–Renard §16.2 (1′)–(5′) p. 35, Proposition 17.6 and the proof of Theorem 17.5, pp. 41–42 (4 locators); the new citation of MetaplecticAutomorphicForms §3.12 and the theta-interfaces sentence; the previous report's C01 (partly repaired, carried as C01) and N01 (untouched, carried). The four other changed passages are main's text, merged in. None of the 15 sampled targets lies in changed text. Automatic checks all passed; Suggested.lean elaborates with sorry the only warning; depcheck 37 roadmaps, 204 edges, 0 problems. Pull request description read at its live state: one small correction.",
+  "text": "879ca67e5acbc3be",
+  "supplier_gaps": "add",
+  "carried": {
+   "from": "4276caa3b63751d372e57a312043b34867830da5",
+   "head": "0b3cca3b5db3cdfa692b2bd7d2635d86b2c71098",
+   "findings": 2,
+   "lines": 4,
+   "folders": [
+    "ModularityAndLanglandsExtensions"
+   ],
+   "corrections": true,
+   "onto": "6f28a48e6ab37181a988c1230dd7f3c75cee4d63"
+  }
+ }
+}
