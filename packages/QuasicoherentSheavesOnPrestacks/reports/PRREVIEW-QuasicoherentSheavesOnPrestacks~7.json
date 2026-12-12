@@ -1,0 +1,16 @@
+{
+ "review": {
+  "status": "accepted",
+  "reviewer": "independent-review-PRREVIEW-QuasicoherentSheavesOnPrestacks~7",
+  "head": "3c18bfcf78d4f1368579ace61b401deb584ea543",
+  "pr": 2450,
+  "folder": "QuasicoherentSheavesOnPrestacks",
+  "date": "2026-12-11",
+  "findings": 0,
+  "blocking": 0,
+  "corrections": 0,
+  "format_notes": 0,
+  "notes": "incremental re-review of 10 changed lines since 3a2488b: five README lines renumbering the cited SchemeAndStackFoundations sections 1.26 and 1.27 to 1.28 and 1.29. Checked: both sections at this head (titles, hypotheses, conclusion of contractedProduct_quasiProjective against the contract of 8.4, the Needs of 1.29 on 1.28), that no old number remains, that the open WeightedBlowUps revision takes 1.26 and 1.27 and nobody else 1.28 or 1.29, the description against the head, BZFN Corollary 3.22 for the sampled 8.4, two adversarial rows with computed values. Automatic checks all passed; dependency check 0 problems; Suggested.lean elaborates with sorry as the only warning. The previous report had no remark to carry.",
+  "text": "63c1989404c19730"
+ }
+}
