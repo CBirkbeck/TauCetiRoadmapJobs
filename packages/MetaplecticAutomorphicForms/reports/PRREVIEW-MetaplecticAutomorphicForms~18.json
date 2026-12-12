@@ -1,0 +1,44 @@
+{
+ "review": {
+  "status": "accepted",
+  "reviewer": "independent-review-PRREVIEW-MetaplecticAutomorphicForms~18",
+  "head": "382c87f18e9e211f6e3e2f581d8d8341205fb00b",
+  "pr": 3027,
+  "folder": "MetaplecticAutomorphicForms",
+  "date": "2026-12-12",
+  "findings": 0,
+  "blocking": 0,
+  "corrections": 1,
+  "format_notes": 1,
+  "notes": "incremental re-review of 2 changed lines since 61d121e: the *Needs:* line of 6.7 now cites Tau Ceti GlobalFormInvariants and GlobalFormInvariants.IsAdmissible (both opened at the pin f98bd9c, admissibility computed on four records over Q) in place of GlobalQuadraticForms Layer 3; the line is main's text. Its five citations resolved; seeded sample has no target in the changed line. Automatic checks all pass; depcheck 0 problems; Suggested.lean unchanged, elaborates with sorry warnings only. Previous C01 and N01 carried; previous C02 and C03 deferred (D01, D02 stand).",
+  "deferred": [
+   {
+    "id": "D01",
+    "severity": "",
+    "title": "C02: the description must say, in this folder's words, that it adds the AnalyticNumberTheoryPartI/PartII supplier rows and Dependencies and repoints 4.1a, 5.9, 5.14a and 6.20.",
+    "where": "the pull request description, whose prose is over the worker's length cap",
+    "raised": "PRREVIEW-MetaplecticAutomorphicForms~16"
+   },
+   {
+    "id": "D02",
+    "severity": "",
+    "title": "C03: the description must state that, in MetaplecticAutomorphicForms, this pull request is rebased on #4856 before either merges.",
+    "where": "the pull request description, whose prose is over the worker's length cap",
+    "raised": "PRREVIEW-MetaplecticAutomorphicForms~16"
+   }
+  ],
+  "text": "80b82e25eca050f3",
+  "supplier_gaps": "add",
+  "carried": {
+   "from": "382c87f18e9e211f6e3e2f581d8d8341205fb00b",
+   "head": "a4a420e106b65fbd05fec212fe73732edd123560",
+   "findings": 1,
+   "lines": 4,
+   "folders": [
+    "MetaplecticAutomorphicForms"
+   ],
+   "corrections": true,
+   "onto": "fec07379558e48b02c26f8fc0d7916a8567d07bb"
+  }
+ }
+}
