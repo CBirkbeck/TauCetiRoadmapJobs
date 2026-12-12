@@ -1,0 +1,20 @@
+schema = "tauceti-roadmap-sources/v1"
+roadmap = "BelyiMaps"
+
+[[source]]
+id = "koeck-belyi"
+authors = "Bernhard Köck"
+title = "Belyi's theorem revisited"
+year = 2001
+arxiv = "math/0108222v2"
+locator_scheme = "theorem"
+locator = "(2.1) Definition"
+url = "https://arxiv.org/abs/math/0108222v2"
+fetched_from = "https://arxiv.org/pdf/math/0108222v2"
+fetched_at = "2026-12-12T07:30:33Z"
+sha256 = "a3e453911ba647dce0c518a4e6340ae46aac4e3a668aa30af632e0adda2276a9"
+licence_class = "open-repository"
+status = "certified"
+accessed = "2026-12-12"
+version_note = "arXiv v2"
+cited_for = ["10.5"]
