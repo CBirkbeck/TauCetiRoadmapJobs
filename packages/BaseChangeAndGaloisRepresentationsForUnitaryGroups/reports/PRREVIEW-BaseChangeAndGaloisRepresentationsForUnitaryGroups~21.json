@@ -1,0 +1,17 @@
+{
+ "review": {
+  "status": "accepted",
+  "reviewer": "independent-review-PRREVIEW-BaseChangeAndGaloisRepresentationsForUnitaryGroups~21",
+  "head": "61d121e842e8854d3591475de975feec25b57dd5",
+  "pr": 3027,
+  "folder": "RiemannHypothesisForDirichletLFunctions/BaseChangeAndGaloisRepresentationsForUnitaryGroups",
+  "date": "2026-12-12",
+  "findings": 0,
+  "blocking": 0,
+  "corrections": 0,
+  "format_notes": 2,
+  "notes": "incremental re-review of 8 changed lines since f0da4ff. The change narrows the citation NoncommutativeAndEquivariantIwasawa §F.6 to §F.6.3 in four places (15.1 Route, Needs, Layer 15 Dependencies, supplier contracts); §F.6.3 was opened on main and at this head (identical) and states de Rham iff potentially semistable over every p-adic field. All 14 cross-roadmap citations of 15.1's Needs line resolved at this head. Of the seeded sample only 15.1 falls in the changed passages; no source locator changed. Previous report had no finding; its format notes N01 and N02 are not repaired and are carried. Dependency check: 0 problems. Suggested.lean (unchanged) elaborates with no message. Automatic checks all passed; a hand run listing the pull request's own other folders as outside the folder was set aside. Title and description read against this head: nothing contradicted; the order against the one conflicting open pull request is stated in the description.",
+  "text": "82c4847c906645ed",
+  "supplier_gaps": "add"
+ }
+}
