@@ -1,0 +1,16 @@
+{
+ "review": {
+  "status": "accepted",
+  "reviewer": "independent-review-PRREVIEW-SchemeAndStackFoundations~142",
+  "head": "fd575f2e5654bda8ab743d8937e68ab84895a57b",
+  "pr": 4787,
+  "folder": "SchemeAndStackFoundations",
+  "date": "2026-12-12",
+  "findings": 0,
+  "blocking": 0,
+  "corrections": 0,
+  "format_notes": 3,
+  "notes": "incremental re-review of 0 changed lines since fd575f2. Checked the pull request's title and description against the head: insertions only (162, README only), the statements of 1.26 and 1.27, the 1.18 line, the consumers sentence against the README and WeightedBlowUps, the other open revision's sections 1.28 and 1.29 at its head and the two conflict places by a trial merge, StackPointsAndResidualGerbes 0.3 and 0.4 on main. Previous C01 repaired; N01-N03 carried. The seeded sample lies in unchanged text. Automatic checks pass (outside-folder by hand names only the pull request's own WeightedBlowUps folder); depcheck 0 problems; Suggested.lean elaborates with 66 sorry warnings only.",
+  "text": "38f0d8be0315477c"
+ }
+}
