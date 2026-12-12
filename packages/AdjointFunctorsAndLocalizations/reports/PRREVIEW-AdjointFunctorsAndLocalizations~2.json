@@ -1,0 +1,17 @@
+{
+ "review": {
+  "status": "accepted",
+  "reviewer": "independent-review-PRREVIEW-AdjointFunctorsAndLocalizations~2",
+  "head": "bd0b9dccee31fe5170455bf65d5796e9dc5b1fef",
+  "pr": 5464,
+  "folder": "AdjointFunctorsAndLocalizations",
+  "date": "2026-12-12",
+  "findings": 0,
+  "blocking": 0,
+  "corrections": 0,
+  "format_notes": 1,
+  "notes": "Full review. Earlier R01, C01, C02, N01 all repaired. Seeded sample of 15 sections read against Kerodon (PDF of 25 June 2026) and HTT; all 232 tagged Kerodon locators match in kind, number and tag. 393 supplier-citation rows resolved at the open heads of #5273 and #5440 with their tags. Automatic checks all passed; depcheck 0 problems, no UPWARD or CYCLE; Suggested.lean elaborates with 16 sorry warnings only; one-tactic probe closes none of the 16 theorems; 40 elaborated signatures agree with the README. Adversarial table of 29 rows with computed values. One format note (title of a cited layer in 12.1.5). For the humans: the choice between the HTT-based family of #2270 and the Kerodon-based family of #5273.",
+  "text": "015ee97d7363a83a",
+  "supplier_gaps": "add"
+ }
+}
