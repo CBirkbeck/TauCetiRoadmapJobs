@@ -201,3 +201,33 @@ licence_class = "none"
 status = "uncertified"
 version_note = "paywalled (the Grothendieck Festschrift I, 1990; the DOI is of the 2007 reprint); locator as attributed in Iovita–Marmora 2015, Remark 1.1.4 (1)(a)"
 cited_for = ["4.10c", "4.10g"]
+
+[[source]]
+id = "Mazur–Rubin 2005"
+authors = "Barry Mazur, Karl Rubin"
+title = "Organizing the arithmetic of elliptic curves"
+year = 2005
+venue = "Advances in Mathematics 198"
+doi = "10.1016/j.aim.2005.05.024"
+locator_scheme = "page"
+locator = "504–546"
+url = "https://doi.org/10.1016/j.aim.2005.05.024"
+licence_class = "none"
+status = "uncertified"
+version_note = "paywalled; no arXiv version; cited as a whole, without a theorem or section locator, since no legally readable text names one"
+cited_for = ["3.22"]
+
+[[source]]
+id = "Tate 1967"
+authors = "J. T. Tate"
+title = "p-Divisible Groups"
+year = 1967
+venue = "Proceedings of a Conference on Local Fields"
+doi = "10.1007/978-3-642-87942-5_12"
+locator_scheme = "theorem"
+locator = "§3.3, Theorem 2"
+url = "https://doi.org/10.1007/978-3-642-87942-5_12"
+licence_class = "none"
+status = "uncertified"
+version_note = "paywalled; cited by its locator without the text; locator as attributed in Mochizuki, The local pro-p anabelian geometry of curves, proof of Lemma 2.2, with Stix, A course on finite flat group schemes and p-divisible groups (2012), §11.4"
+cited_for = ["4.9d"]
