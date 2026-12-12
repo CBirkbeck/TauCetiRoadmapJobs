@@ -1,0 +1,17 @@
+{
+ "review": {
+  "status": "accepted",
+  "reviewer": "independent-review-PRREVIEW-PELModuli~14",
+  "head": "61d121e842e8854d3591475de975feec25b57dd5",
+  "pr": 3027,
+  "folder": "PELModuli",
+  "date": "2026-12-12",
+  "findings": 0,
+  "blocking": 0,
+  "corrections": 0,
+  "format_notes": 1,
+  "notes": "review of the change against main: 2 changed lines since 8703658. Checked: the one changed line (M2.5 Needs, adds SchemeAndStackFoundations §4.3) against §§4.2, 4.3, 4.4, 4.6 on main and the other citations of that line; ArtinLocalAlg found in the pinned Tau Ceti, so the earlier small correction is reduced to a format note in untouched text; adversarial table with computed values; description read against the diff (live text); conflict with the open pull requests on the same line is ordered in the description; automatic checks all pass; depcheck 0 problems; Suggested.lean elaborates with sorry warnings only; seeded sample outside the changed passages; one licence fact for the human reviewers.",
+  "text": "82c4847c906645ed",
+  "supplier_gaps": "add"
+ }
+}
