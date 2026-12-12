@@ -1,0 +1,31 @@
+{
+ "review": {
+  "status": "accepted",
+  "reviewer": "independent-review-PRREVIEW-TensorProductAlgebrasAndKnotHomology~5",
+  "head": "88fce6ba488959b5a320b01d8473eca5531fc441",
+  "pr": 4041,
+  "folder": "TensorProductAlgebrasAndKnotHomology",
+  "date": "2026-12-12",
+  "findings": 0,
+  "blocking": 0,
+  "corrections": 2,
+  "format_notes": 2,
+  "notes": "incremental re-review of 0 changed lines since 88fce6b; this round read the pull request's title and description sentence by sentence against the head: two small corrections (the 'Tau Ceti does not have yet' sentence holds at the branch's pin 2fd255d but main's pin f98bd9c has the KLR definitions; the canonical-basis sentence omits the hypotheses of Layer 10). Format notes N01, N02 carried. Elaboration: eight sorry warnings only; dependency check 0 problems; automatic checks all passed; nothing changed outside the folder; no source locator rechecked (no passage changed).",
+  "text": "7b9109534ca1a502",
+  "carried": {
+   "from": "88fce6ba488959b5a320b01d8473eca5531fc441",
+   "head": "b1efe28654085b11a8e8f2316543c78057833cd3",
+   "findings": 2,
+   "lines": 5,
+   "folders": [
+    "TensorProductAlgebrasAndKnotHomology"
+   ],
+   "corrections": true,
+   "outside": true
+  },
+  "rewrote": {
+   "from": "a86dac6925fac402",
+   "to": "7b9109534ca1a502"
+  }
+ }
+}
