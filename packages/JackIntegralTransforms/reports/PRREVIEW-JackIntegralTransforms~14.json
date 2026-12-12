@@ -1,0 +1,17 @@
+{
+ "review": {
+  "status": "needs_changes",
+  "reviewer": "independent-review-PRREVIEW-JackIntegralTransforms~14",
+  "head": "28b2cd977bd3da22b1842b659cea7384f910d780",
+  "pr": 5473,
+  "folder": "JackIntegralTransforms",
+  "date": "2026-12-12",
+  "findings": 1,
+  "blocking": 1,
+  "corrections": 3,
+  "format_notes": 3,
+  "notes": "review of the change against main: 95 changed lines since d39b787. The added section 2.3 was read in full against Rösler 2020 (Theorem 3.6, Corollary 3.7, (2.2)) and Brennecken–Rösler v2 (Theorems 3.3, 3.5, 7.1, Lemma 7.2) and every formula recomputed (n=1 and n=2 instances, the c_k² normalisation, the Post–Widder sign, total mass, moments and multiplier, the finite-moment route); all correct. One finding (P2): the L¹ inversion theorem for the Dunkl transform is consumed and declared owned but is not stated, defined or sourced. Three small corrections (scope paragraph on the survey now contradicted; Mehta integral to be cited as SpecialFunctionsGamma §10.3; the nonsymmetric operator identity is not displayed) and three format notes. Seeded sample: only 2.3 falls in the change. Automatic checks all passed; dependency check 0 problems; Suggested.lean unchanged and elaborates with three sorry warnings only. Two slips in the proof of Brennecken–Rösler Theorem 7.1 recorded as source issues. de Jeu 1993 and Rösler–Voit 1998 not read.",
+  "text": "7705f000f438eb82",
+  "supplier_gaps": "add"
+ }
+}
