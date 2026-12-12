@@ -1,0 +1,17 @@
+{
+ "review": {
+  "status": "needs_changes",
+  "reviewer": "independent-review-PRREVIEW-VertexOperatorAlgebrasAndTensorCategories~39",
+  "head": "ca864fa5c672bb14ab5be698faf3a3c36ddcc9c5",
+  "pr": 5395,
+  "folder": "VertexOperatorAlgebrasAndTensorCategories",
+  "date": "2026-12-12",
+  "findings": 2,
+  "blocking": 2,
+  "corrections": 6,
+  "format_notes": 2,
+  "notes": "review of the change against main: 2972 changed lines since ff70832. Read the whole diff (66 new units, one new subsection, edits to 2.4 and 7.2). Findings: R01 (P2) about forty new units are stated against structures of an external Lean repository that no pin or roadmap provides; R02 (P2) unit 10.2b plans a theorem the pinned Tau Ceti proves (pivotalOfBalanced, sphericalCategory_pivotalOfBalanced). No false mathematics found: adversarial table of 43 rows with computed values. Sample: the two named source comparisons checked against the external repository at its cited commit (4 declarations, as described); the Acceptance lines of 4.0f, 7.3a, 10.0c; the three Checks are untouched and were recomputed against 2.1a and 4.0e. 75 source locators opened in 13 arXiv texts (two label slips); 9 library declarations opened at the pins; 19 cross-roadmap citations resolved on main. Record: 11 layers kept, nothing removed. Dependency check 0 problems; Suggested.lean unchanged and elaborates with no message; automatic checks pass except a TeX note. One source error recorded (Li, eq. 3.12 at n=2). Not verified: the remaining claims about the external repository, journal pages of Dong-Lin-Ng.",
+  "text": "6e2ea609061a81b3",
+  "supplier_gaps": "add"
+ }
+}
