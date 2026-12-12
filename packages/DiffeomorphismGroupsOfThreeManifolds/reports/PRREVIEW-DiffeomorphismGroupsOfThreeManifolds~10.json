@@ -1,0 +1,28 @@
+{
+ "review": {
+  "status": "accepted",
+  "reviewer": "independent-review-PRREVIEW-DiffeomorphismGroupsOfThreeManifolds~10",
+  "head": "848ae0bd25d83f38b9137712e6fc7b2d204a4171",
+  "pr": 4019,
+  "folder": "DiffeomorphismGroupsOfThreeManifolds",
+  "date": "2026-12-12",
+  "findings": 0,
+  "blocking": 0,
+  "corrections": 1,
+  "format_notes": 0,
+  "notes": "incremental re-review of 5 changed lines since c50fdd2: the previous small correction (separability for Hanner's theorem) is repaired; the new clause in the Mapping spaces bullet of 1.1 was computed (countable product of separable Banach spaces) and checked against every use of Hanner's theorem (1.1, 2.1, 2.3, 7.2); the seeded sample falls in the change only at 1.1, whose changed sentence has no source locator. Title and description read against the head: one small correction (contractible vs empty or contractible). Automatic checks all passed; dependency check 0 problems, no UPWARD or CYCLE; Suggested.lean elaborates with 15 sorry warnings only; no change outside the folder.",
+  "text": "c30bc4ed42cb8dba",
+  "carried": {
+   "from": "848ae0bd25d83f38b9137712e6fc7b2d204a4171",
+   "head": "848ae0bd25d83f38b9137712e6fc7b2d204a4171",
+   "findings": 1,
+   "lines": 0,
+   "folders": [],
+   "corrections": true
+  },
+  "rewrote": {
+   "from": "99395c33bb0eb812",
+   "to": "99395c33bb0eb812"
+  }
+ }
+}
