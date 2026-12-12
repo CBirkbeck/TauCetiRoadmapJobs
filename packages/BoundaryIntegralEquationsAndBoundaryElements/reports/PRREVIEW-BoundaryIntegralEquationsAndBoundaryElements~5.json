@@ -1,0 +1,17 @@
+{
+ "review": {
+  "status": "needs_changes",
+  "reviewer": "independent-review-PRREVIEW-BoundaryIntegralEquationsAndBoundaryElements~5",
+  "head": "5ebda6b7194792116ac31808bf37a7311ac3a529",
+  "pr": 5482,
+  "folder": "BoundaryIntegralEquationsAndBoundaryElements",
+  "date": "2026-12-12",
+  "findings": 1,
+  "blocking": 1,
+  "corrections": 2,
+  "format_notes": 2,
+  "notes": "review of the change against main: 274 changed lines since 37f9c0b. New sections 2.5 and 2.6 and their 11 Lean declarations recomputed (surface estimate, Green's representation, uniform jumps, Hölder theory, Calderón's identity; sphere and circle Checks and both negative controls agree); record kept (no layer or item removed); elaboration 36 sorry warnings and nothing else; dependency check 0 problems; GeometricMeasureTheory §6.2 resolved on main; no duplication in Mathlib, Tau Ceti or other roadmaps. One P2: two Hölder steps of 2.6 rest on a chapter citation with no theorem and no route, and not for the plane. Kress and Colton–Kress unreadable (paywalled), so no locator was checked against a source. No automatic check set aside; the TeX hits are a format note.",
+  "text": "3b1f0135b9ab3540",
+  "supplier_gaps": "add"
+ }
+}
