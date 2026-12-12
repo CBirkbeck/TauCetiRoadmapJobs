@@ -97,7 +97,7 @@ in the homotopy bicategory `h₂^κ(A_{m+1})` of PresentableNCategories §7.1, w
 `Δ^{(0)}f = f` and `Δ^{(k+1)}f = Δ(Δ^{(k)}f)`. In Gestalten, `Δ^{(k)}` of `Y → X` is `Y → Y^{S^{k−1}/X}`, the
 map to the cotensor with the (k − 1)-sphere over X, with `S^{−1} = ∅` (§3.3).
 
-**Statement level.** The roadmap states definitions and the notes' numbered results with their locators. The
+**Statement level.** The roadmap states definitions and theorems, each with its locator. The
 inputs of the cited proof are listed on the *Needs:* line; a proof may take another route.
 
 **Sources and locators.** Gest is Scholze's lecture notes *Geometry and higher category theory* (author copy,
@@ -137,8 +137,8 @@ Definition 1.26, p. 14; §7.4, p. 65), so that a map of Gestalten Y → X is a m
 
 **Checks.**
 
-- The tower's colimit is not the union of the `CAlg(nPr)`: the Stefanich ring of §5.5 (c) lies in the image of no
-  insertion, as the colimit of PresentableNCategories §1.4 is larger than the union there.
+- The tower's colimit is not the union of the `CAlg(nPr)`: the Stefanich ring of §5.5 (c), below, lies in the image of
+  no insertion, as the colimit of PresentableNCategories §1.4 is larger than the union there.
 
 ### 0.2 Maps of Stefanich rings and relative algebras
 
@@ -147,7 +147,8 @@ Definition 1.26, p. 14; §7.4, p. 65), so that a map of Gestalten Y → X is a m
 Each `f^*_{n−1}` preserves colimits, so it has a right adjoint `f_{n−1,*} : B_n → A_n`, which is lax symmetric
 monoidal (GeneralizedCohomology §2.11) and induces `f_{n−1,*} : CAlg(B_n) → CAlg(A_n)`. Define the relative
 algebras `(B/A)_n = f_{n,*}(1) ∈ CAlg(A_{n+1})`, n ≥ 0. Under the forgetful functor `CAlg(A_{n+1}) → CAlg(nPr)`,
-right adjoint to the structure map `nPr → A_{n+1}` (§1.1), `(B/A)_n` maps to `B_n` (Gest p. 47). For uncountable
+right adjoint to the structure map `nPr → A_{n+1}` of `A_{n+1} ∈ CAlg((n+1)Pr) ≃ CAlg(1Pr)_{nPr/}`
+(PresentableNCategories §5.1), `(B/A)_n` maps to `B_n` (Gest p. 47). For uncountable
 κ these are the maps and relative algebras of RationalAnalyticPrismatization §0.1; the statements below are added
 here.
 
@@ -158,9 +159,9 @@ here.
 - The components `f^*_{n−1}`, their right adjoints and the relative algebras are functorial in f and compatible
   with composition.
 
-*Needs:* §§0.1, 1.1 (the structure maps); GeneralizedCohomology §2.11 (the right adjoint of a symmetric monoidal
+*Needs:* §0.1; GeneralizedCohomology §2.11 (the right adjoint of a symmetric monoidal
 functor is lax symmetric monoidal); EnhancedDerivedSheaves §E5:abstract.2 (*commutativeAlgebras*);
-PresentableNCategories §§3.4, 5.1; RationalAnalyticPrismatization §0.1 (the case of uncountable κ).
+PresentableNCategories §§3.4, 5.1 (the structure maps); RationalAnalyticPrismatization §0.1 (the case of uncountable κ).
 
 **Checks.**
 
@@ -186,11 +187,12 @@ in `Pr^L_κ` of `CAlg(A_1) → CAlg(A_2) → ⋯`: this is Gest Proposition 6.2 
 §0.1 states it, cited here. Prove moreover:
 
 - `StRing_{A/}` is κ-compactly generated, and each `CAlg(A_n) → StRing_{A/}` is κ-good.
-- For A the initial Stefanich ring (§1.1), `A_n = (n−1)Pr` and this is the description of `StRing` in
-  PresentableNCategories §5.3.
+- For A the initial Stefanich ring, the image `(∗, Ani, 1Pr, 2Pr, …)` of the initial object of `CAlg(Ani)` under
+  the insertion, a left adjoint (PresentableNCategories §5.3, Checks), `A_n = (n−1)Pr` and this is the description
+  of `StRing` in PresentableNCategories §5.3.
 
-*Needs:* §§0.1–0.2, 1.1 (the initial ring); RationalAnalyticPrismatization §0.1 (Gest Proposition 6.2);
-PresentableNCategories §§1.4, 3.3, 3.4, 4.1, 5.3, 6.3.
+*Needs:* §§0.1–0.2; RationalAnalyticPrismatization §0.1 (Gest Proposition 6.2);
+PresentableNCategories §§1.4, 3.3, 3.4, 4.1, 5.3 (with its Checks: the initial ring), 6.3.
 
 **Checks.**
 
@@ -224,9 +226,10 @@ paragraph after Theorem 7.1, p. 60).
 `g^*_m (B/A)_m → (B ⊗_A C/C)_m` of `CAlg(C_{m+1})`, m ≥ 0, adjoint under `g^*_m ⊣ g_{m,*}` to the map
 `(B/A)_m → (B ⊗_A C/A)_m ≅ g_{m,*}(B ⊗_A C/C)_m` given by naturality and transitivity (§0.2). The notes
 describe `B ⊗_A C` as the universal sequence of relative algebras obtained from the levelwise sequence
-`(g^*_m (B/A)_m)_m` (Gest §6.2, p. 50). The comparison maps are equivalences for m ≥ n when B is n-affine or n-prim
-over A (§§2.2 (ii), 3.2 (iii)). For n-suave B they are the canonical maps into the internal duals of the base-changed
-coalgebras, equivalences at the levels m ≥ n at which `(B/A)^!_m` is dualizable and not in general at m = n (§4.3).
+`(g^*_m (B/A)_m)_m` (Gest §6.2, p. 50). For κ uncountable, the comparison maps are equivalences for m ≥ n when B is
+n-affine or n-prim over A (§§2.2 (ii), 3.2 (iii), below). For κ uncountable and n-suave B they are the canonical maps
+into the internal duals of the base-changed coalgebras, equivalences at the levels m ≥ n at which `(B/A)^!_m` is
+dualizable and not in general at m = n (§4.3, below).
 
 - Base change is functorial in g and compatible with composition, and `id^*` is the identity.
 
@@ -248,8 +251,8 @@ coalgebras, equivalences at the levels m ≥ n at which `(B/A)^!_m` is dualizabl
 
 ### Dependencies
 
-PresentableNCategories §§1.4, 3.3–3.4, 4.1, 5.1–5.3, 6.3; GeneralizedCohomology §2.11; EnhancedDerivedSheaves
-§E5:abstract.2; RationalAnalyticPrismatization §0.1; §1.1 (for §§0.2–0.3), which needs §0.1 only.
+PresentableNCategories §§1.4, 3.3–3.4, 4.1, 5.1–5.3, 5.5 (Checks, for the Check of §0.4), 6.3; GeneralizedCohomology
+§2.11; EnhancedDerivedSheaves §E5:abstract.2; RationalAnalyticPrismatization §0.1.
 
 ## Layer 1: Limits, shifting and lemmas on presentable 2-categories
 
@@ -271,7 +274,7 @@ RationalAnalyticPrismatization §0.1.
 
 - For C = Ani, the unit of `CAlg(1Pr)`, the ring is `(∗, Ani, 1Pr, 2Pr, …)`, so Gest(Ani) is the final Gestalt.
   For C = `1Pr` the ring is `((Ani^κ)^≃, 1Pr, 2Pr, …)`, whose 0-th term is the core of the κ-compact anima
-  (`Map_{1Pr}(Ani, Ani)`, PresentableNCategories §0.2) and not Ani; it is the shift of the initial ring (§1.6).
+  (`Map_{1Pr}(Ani, Ani)`, PresentableNCategories §0.2) and not Ani; it is the shift of the initial ring (§1.6, below).
 - For C = `D(k)`, Gest(C) is the ring of the Conventions' witness, with first term `D(k)` and 0-th term the
   multiplicative monoid of k.
 
@@ -360,11 +363,12 @@ in `Mod_C(Pr^L_κ)`), §5.1, §§7.1–7.2, §7.4; Mathlib `CategoryTheory.Pseud
   `∗ ⊔ ∗ ≠ ∗ × ∗`, so products and coproducts of two objects differ.
 - For N = `1Pr`, M = ∗ and L = `B(ℤ/2)`, the colimit and the limit of the constant diagram at Ani are both
   `Fun(B(ℤ/2), Ani)`, the transition functors being equivalences (PresentableNCategories §1.4).
-- The uncountability of κ is needed. For κ = ℵ₀ and the same N, M and L, the colimit is still `Fun(B(ℤ/2), Ani)`,
-  but the limit in `Pr^L_{ℵ₀}` has as compact objects the limit `Fun(B(ℤ/2), Ani^ω)` of the compact objects
-  (PresentableNCategories §1.3), among them the point with the trivial action, which is not compact in
-  `Fun(B(ℤ/2), Ani)`: the spheres `S^n` with the antipodal action have no homotopy fixed points (Borsuk–Ulam),
-  while their colimit `S^∞` is contractible with free action and has them. So the limit is not the functor ∞-category and `φ_* ≠ φ_!`.
+- The uncountability of κ is needed. For κ = ℵ₀, N = `1Pr`, M = ∗ and L = `S¹`, a finite anima, the colimit of the
+  constant diagram at Ani is `Fun(S¹, Ani)`, while the limit in `Pr^L_{ℵ₀}` is `Ind(Fun(S¹, Ani^ω))`, the
+  Ind-completion of the limit of the compact objects (PresentableNCategories §1.3). The universal cover of S¹, the
+  free ℤ-anima ℤ, is compact in `Fun(S¹, Ani)` and receives no map from a nonempty local system of compact anima, a
+  finite set with a permutation having no equivariant map to ℤ with translation. So the limit is not the functor
+  ∞-category and `φ_* ≠ φ_!`.
 
 ### 1.5 Full faithfulness on dualizable objects
 
@@ -393,16 +397,17 @@ RationalAnalyticPrismatization §0.1.
 - `(σB/σA)_m = (B/A)_{m+1}` for every map A → B and m ≥ 0, and σ preserves limits and pushouts.
 - A map f is (n + 1)-affine, (n + 1)-prim, (n + 1)-proper, (n + 1)-suave or (n + 1)-étale if and only if σf is
   n-affine, n-prim, n-proper, n-suave or n-étale (the reduction "by shifting, n = 0" of Gest's proofs of
-  Propositions 6.10, 6.21 and Lemma 6.15, pp. 53, 55, 58).
+  Propositions 6.10, 6.21 and Lemma 6.15, pp. 53, 55, 58), for the classes defined in §§2.1, 3.1, 3.3, 4.2 and 4.4
+  below, whose definitions use only Layer 0 and one another.
 
-*Needs:* §§0.2–0.3, 1.1; PresentableNCategories §§3.4, 5.1, 7.1–7.2; RationalAnalyticPrismatization §0.1 (the case
-of uncountable κ).
+*Needs:* §§0.2–0.3, 1.1; the definitions of §§2.1, 3.1, 3.3, 4.2 and 4.4 (second bullet only);
+PresentableNCategories §§3.4, 5.1, 7.1–7.2; RationalAnalyticPrismatization §0.1 (the case of uncountable κ).
 
 **Checks.**
 
 - For `C ∈ CAlg(1Pr)`, σ Gest(C) = Gest(`Mod_C(1Pr)`) with `Mod_C(1Pr) ∈ CAlg(2Pr) = CAlg(1Pr)_{1Pr/}`; for C = Ani this
-  is `σ𝟙 = Gest(1Pr)`. Gest(C) is 1-affine over 𝟙 (§2.1) and its shift is 0-affine over `σ𝟙`, with relative algebra
-  `(Gest(C)/𝟙)_1 = C`, as the second bullet predicts.
+  is `σ𝟙 = Gest(1Pr)`. Gest(C) is 1-affine over 𝟙 (§2.1, below) and its shift is 0-affine over `σ𝟙`, with relative
+  algebra `(Gest(C)/𝟙)_1 = C`, as the second bullet predicts.
 
 ### 1.7 Adjoints and κ-small limits and colimits in presentable 2-categories
 
@@ -441,7 +446,8 @@ the underlying ∞-category of C and adjoints taken in `h₂^κ C`. Prove:
 
 ### Dependencies
 
-§0.1 (for §§1.1, 1.2 and 1.5, which need no other section of Layer 0) and §§0.2–0.3 (for §1.6);
+§0.1 (for §§1.1, 1.2 and 1.5, which need no other section of Layer 0) and §§0.2–0.3 (for §1.6); the definitions
+of §§2.1, 3.1, 3.3, 4.2 and 4.4, which use only Layer 0 and one another (for the second bullet of §1.6);
 PresentableNCategories §§0.2, 1.3–1.5, 2.2, 3.3–3.5, 4.1, 5.1–5.3, 6.2–6.3, 7.1–7.4; EnhancedDerivedSheaves
 §E5:presentability.2; RationalAnalyticPrismatization §0.1; Mathlib `CategoryTheory.Pseudofunctor.mapAdjunction`.
 
@@ -454,14 +460,15 @@ image of `CAlg(A_{n+1}) → StRing_{A/}` (§0.3), and a map of Gestalten n-affin
 Definition 6.5, p. 50); for uncountable κ this is the n-affineness of RationalAnalyticPrismatization §0.2. For
 `R ∈ CAlg(O(X)_{n+1})` write `Gest_X(R)` for the n-affine Gestalt over X that it defines, and for Y over X call
 `Gest_X((O(Y)/O(X))_n)` the n-affine truncation of Y, with the map `Y → Gest_X((O(Y)/O(X))_n)` given by the adjunction
-of §0.3 (Gest §7.4, p. 65).
+of §0.3 (Gest §7.4, p. 65, for the notation; the term is that of the proof of Proposition 8.1, p. 67, and of
+Corollary 8.14, p. 74).
 
 - For κ uncountable, B is n-affine if and only if, for every m ≥ n, the counit from the image of
   `Mod_{(B/A)_m}(A_{m+1})` under `Mod_{A_{m+1}}(1Pr) → A_{m+2}` to `(B/A)_{m+1}` is an equivalence of
   `CAlg(A_{m+2})`: B is recovered from `(B/A)_n` by passing to module categories inside A (Gest p. 51). The
   condition is an equivalence in `A_{m+2}`, not of underlying ∞-categories.
-- Every n-affine map is (n + 1)-affine, `CAlg(A_{n+1}) → StRing_{A/}` factoring through `CAlg(A_{n+2})`; for an
-  n-affine Y over X, `Y = Gest_X((O(Y)/O(X))_n)`.
+- Every n-affine map is (n + 1)-affine, `CAlg(A_{n+1}) → StRing_{A/}` factoring through `CAlg(A_{n+2})`; for κ
+  uncountable and an n-affine Y over X, `Y = Gest_X((O(Y)/O(X))_n)`.
 
 *Needs:* §§0.3, 1.5; RationalAnalyticPrismatization §0.2 (the case of uncountable κ).
 
@@ -471,13 +478,15 @@ of §0.3 (Gest §7.4, p. 65).
 - Over Gest(D(R)), Gest(D(S)) for a commutative R-algebra S is 0-affine with relative algebra S, since
   `D(S) = Mod_S(D(R))`.
 - Over the initial ring 𝟙, Gest(C) is 1-affine with relative algebra C for every `C ∈ CAlg(1Pr)`. Gest(Sp) is not
-  0-affine: a 0-affine Stefanich ring over 𝟙 has first term `Mod_M(Ani)` for a commutative monoid M in anima, in
-  which the initial and terminal objects differ, while Sp is stable (PresentableNCategories §5.2, Checks).
+  0-affine: a 0-affine Stefanich ring over 𝟙 is the insertion of a commutative monoid M in anima, with first term
+  `Mod_M(Ani)` (PresentableNCategories §5.3), in which the initial and terminal objects differ, while Sp is stable
+  (PresentableNCategories §5.2, Checks).
 - The empty Gestalt over 𝟙 is 1-affine, being Gest of the zero algebra of `1Pr`, and not 0-affine: its relative
   algebra `(∅/𝟙)_0` is the right adjoint of `Ani → 0` applied to the unique object, the point, which is the unit of
-  `CAlg(Ani)`, so its 0-affine truncation is the final Gestalt. After base change to Gest(`Ani_∗`), pointed anima
-  with the smash product, the empty Gestalt is still the zero ring and is 0-affine, the image of the zero algebra
-  ∗ of `Ani_∗`, which is not the unit `S⁰` (Gest §8.2, p. 66).
+  `CAlg(Ani)`, so its 0-affine truncation is the final Gestalt, and over 𝟙 a 0-affine Gestalt is its 0-affine
+  truncation, the insertion of `CAlg(Ani)` being fully faithful (PresentableNCategories §5.3). After base change to
+  Gest(`Ani_∗`), pointed anima with the smash product, the empty Gestalt is still the zero ring and is 0-affine, the
+  image of the zero algebra ∗ of `Ani_∗`, which is not the unit `S⁰` (Gest §8.2, p. 66).
 
 ### 2.2 Stability of n-affine maps
 
@@ -511,7 +520,8 @@ Gestalten over a fixed base, as the laws of RationalAnalyticPrismatization §0.2
 
 ### Dependencies
 
-Layers 0–1; RationalAnalyticPrismatization §0.2; PresentableNCategories §5.2 (Checks).
+Layers 0–1; RationalAnalyticPrismatization §0.2; PresentableNCategories §5.2 (Checks) and §5.3 (for the Checks of
+§2.1).
 
 ## Layer 3: n-prim and n-proper maps
 
@@ -536,7 +546,7 @@ RationalAnalyticPrismatization §0.3 (the case of uncountable κ).
 - The identity is n-prim for every n.
 - The internal adjoint is stronger than the external one: for κ = ℵ₀, Gest(D(k[x])) over Gest(D(k)) is not 0-prim.
   The right adjoint of `− ⊗_k k[x]`, restriction, sends `k[x]` to `⊕_ℕ k`, which is not compact, so it is not
-  ℵ₀-good (PresentableNCategories §7.4, Checks); for κ uncountable the map is 0-prim (§3.2).
+  ℵ₀-good (PresentableNCategories §7.4, Checks); for κ uncountable the map is 0-prim (§3.2, below).
 
 ### 3.2 Stability of n-prim maps
 
@@ -677,9 +687,9 @@ EnhancedDerivedSheaves §§E5:abstract.2, E5:presentability.4.
 This section states a general fact about symmetric monoidal presentable n-categories that PresentableNCategories does
 not state; it belongs with that roadmap's Layers 6 and 7 (Scope and ownership).
 
-Let n ≥ 2 and `M ∈ CAlg(nPr)`. For an object X of M write `X^* = [X, 1]_M` for the internal Hom of M into the
-unit, an object of M (Conventions; PresentableNCategories §3.5 with C = D = M), and `Hom_M(X, Y)` for the object of
-`(n−1)Pr` whose objects are the 1-cells `X → Y`. Prove that `X ↦ X^*` extends to a pseudofunctor (Mathlib
+*Every regular κ.* Let n ≥ 2 and `M ∈ CAlg(nPr)`. For an object X of M write `X^* = [X, 1]_M` for the internal Hom of M
+into the unit, an object of M (Conventions; PresentableNCategories §3.5 with C = D = M), and `Hom_M(X, Y)` for the
+object of `(n−1)Pr` whose objects are the 1-cells `X → Y`. Prove that `X ↦ X^*` extends to a pseudofunctor (Mathlib
 `CategoryTheory.Pseudofunctor`) from the 1-cell opposite of `h₂^κ M` (Mathlib `Bicategory.Opposite.bicategory`) to
 `h₂^κ M`. It sends a 1-cell `F : X → Y`, a morphism of M, to the morphism `F^* : Y^* → X^*` adjoint to
 `Y^* ⊗ X → Y^* ⊗ Y → 1`, the second map being the evaluation, and acts on 2-cells through the maps of objects of
@@ -740,10 +750,11 @@ coalgebra and its dual); RationalAnalyticPrismatization §0.4 (the case of uncou
 - `G_a = Gest(D(k[x]))` over `Gest(D(k))` is not 0-suave: at m = 1 the unit is `− ⊗_k k[x] : D(k) → D(k[x])`, which
   does not preserve the product `∏_ℕ k`, as `(∏_ℕ k) ⊗_k k[x] ≠ ∏_ℕ k[x]`, so it has no left adjoint (Gest §8.6,
   p. 67).
-- `Gest(D(k × k))` over `Gest(D(k))` is 0-suave: at m = 1 the unit is the diagonal `D(k) → D(k) × D(k)`, with left adjoint
-  the sum, so `(B/A)^!_0 = k ⊕ k`, the coalgebra whose dual is the algebra `(B/A)_0 = k × k`. The map is κ-presented and 0-affine, hence 0-proper (§3.4) and 1-étale (§4.7), which
-  gives the conditions at m ≥ 2 and `(B/A)^!_1 ≅ (B/A)_1 = D(k) × D(k)`, a dualizable object; by the second bullet the
-  counit condition at m = 1 is then the existence of the sum.
+- For κ uncountable, `Gest(D(k × k))` over `Gest(D(k))` is 0-suave: at m = 1 the unit is the diagonal
+  `D(k) → D(k) × D(k)`, with left adjoint the sum, so `(B/A)^!_0 = k ⊕ k`, the coalgebra whose dual is the algebra
+  `(B/A)_0 = k × k`. The map is κ-presented and 0-affine, hence 0-proper (§3.4) and 1-étale (§4.7, below), which gives
+  the conditions at m ≥ 2 and `(B/A)^!_1 ≅ (B/A)_1 = D(k) × D(k)`, a dualizable object; by the second bullet the counit
+  condition at m = 1 is then the existence of the sum.
 
 ### 4.3 Stability of n-suave maps
 
@@ -761,8 +772,8 @@ Prove moreover, for n-suave f, any g and m ≥ n:
 - the relative algebras of the base change are the internal duals, `(B ⊗_A C/C)_m ≅ [g^*_m (B/A)^!_m, 1]_{C_{m+1}}`
   (§4.2 for the base change), and under this identification and that of §4.2 for f the comparison map of §0.5 is the
   canonical map `g^*_m [(B/A)^!_m, 1]_{A_{m+1}} → [g^*_m (B/A)^!_m, 1]_{C_{m+1}}` (Gest proof of Proposition 6.18,
-  pp. 57–58). It is an equivalence when `(B/A)^!_m` is dualizable, as for m ≥ n + 1 when Δf is n-suave too (§4.7),
-  and need not be one otherwise (Checks).
+  pp. 57–58). It is an equivalence when `(B/A)^!_m` is dualizable, as for m ≥ n + 1 when Δf is n-suave too (§4.7,
+  below), and need not be one otherwise (Checks).
 
 *Needs:* RationalAnalyticPrismatization §0.4; §§0.5, 4.2; EnhancedDerivedSheaves §E5:abstract.6
 (*commutativeCoalgebras*, *oplaxLeftAdjoint*: the coalgebra structures and their naturality).
@@ -770,9 +781,9 @@ Prove moreover, for n-suave f, any g and m ≥ n:
 **Checks.**
 
 - The comparison map need not be an equivalence at m = n. Over X = Gest(D(ℚ)), κ uncountable, the constant
-  Gestalt `ℕ_X` is 0-suave over X (§5.3 (a)), with `(ℕ_X/X)_0 = ∏_ℕ ℚ` (§1.3) and `(ℕ_X/X)^!_0 = ⊕_ℕ ℚ`, the sum
+  Gestalt `ℕ_X` is 0-suave over X (§5.3 (a), below), with `(ℕ_X/X)_0 = ∏_ℕ ℚ` (§1.3) and `(ℕ_X/X)^!_0 = ⊕_ℕ ℚ`, the sum
   being the left adjoint of the diagonal `D(ℚ) → ∏_ℕ D(ℚ)`. For g the map to `Gest(D(ℚ[x]))`, the base change is
-  the constant Gestalt ℕ over `Gest(D(ℚ[x]))` (§4.5 (ii)), with relative algebra
+  the constant Gestalt ℕ over `Gest(D(ℚ[x]))` (§4.5 (ii), below), with relative algebra
   `∏_ℕ ℚ[x] = [⊕_ℕ ℚ[x], ℚ[x]]`, while `g^*_0 (∏_ℕ ℚ) = (∏_ℕ ℚ) ⊗_ℚ ℚ[x]` consists of the sequences of
   polynomials of bounded degree, so the comparison map misses `(x^i)_i`. At m = 1 it is an equivalence:
   `(ℕ_X/X)^!_1 = ⊕_ℕ D(ℚ) = ∏_ℕ D(ℚ)` is dualizable in `Mod_{D(ℚ)}(1Pr)` (PresentableNCategories §§1.5, 6.1).
@@ -851,7 +862,7 @@ colimits in `nPr` (PresentableNCategories, Conventions).
 ### Examples
 
 - Over `Gest(D(k))`, the affine line `G_a` is 0-affine, 0-proper and 1-étale and not 0-suave; `Gest(D(k × k))` is
-  0-affine, 0-proper and 0-étale; the empty Gestalt is 0-affine and 0-étale (Gest §§8.1–8.2, 8.6, pp. 66–67).
+  0-affine, 0-proper and 0-étale; the empty Gestalt is 0-affine and 0-étale (Gest §§8.1–8.3, 8.6, pp. 66–67).
 
 ### Dependencies
 
@@ -871,8 +882,8 @@ reformulation on p. 51). The condition is asked at every level m ≥ 1. The noti
 DG categories, is a statement at the level of 2-categories alone, corresponding to m = 1 (Gest Warning 6.8, p. 51;
 Gai15 Definition 1.3.7, p. 13).
 
-- For a 1-affine B over A, `B_{m+1} ≃ Mod_{(B/A)_m}(A_{m+1})` for every m ≥ 1 (§2.2 (i)), and 1-affine maps are
-  stable under composition, base change, diagonals and limits of Gestalten over a fixed base (§2.2).
+- For κ uncountable and a 1-affine B over A, `B_{m+1} ≃ Mod_{(B/A)_m}(A_{m+1})` for every m ≥ 1 (§2.2 (i)), and
+  1-affine maps are stable under composition, base change, diagonals and limits of Gestalten over a fixed base (§2.2).
 
 *Needs:* §§2.1–2.2.
 
@@ -1215,7 +1226,8 @@ Coincidences and deferrals:
 - §E5:abstract.6 (*oppositeSymmetricMonoidal*, *commutativeCoalgebras*, *oplaxLeftAdjoint*, *internalDualLax*): for
   symmetric monoidal ∞-categories C and D, the opposite `Cᵒᵖ` is symmetric monoidal with the tensor product of C on
   objects, through the involution of `Cat∞` (HA Remark 2.4.2.7, p. 294), and the commutative coalgebras of C are
-  `CAlg(Cᵒᵖ)ᵒᵖ` (HA Remark 5.2.2.19, p. 828); if a symmetric monoidal `F : C → D` has a left adjoint L, then `Lᵒᵖ`,
+  `CAlg(Cᵒᵖ)ᵒᵖ`, the commutative analogue of the associative coalgebras `Alg(Cᵒᵖ)ᵒᵖ` of HA Remark 5.2.2.19, p. 828;
+  if a symmetric monoidal `F : C → D` has a left adjoint L, then `Lᵒᵖ`,
   the right adjoint of `Fᵒᵖ`, is lax symmetric monoidal and L carries commutative coalgebras of D to commutative
   coalgebras of C (HA Corollary 7.3.2.7, p. 1292); and if C is closed, `X ↦ [X, 1]` is a lax symmetric monoidal functor
   `Cᵒᵖ → C`, strong on dualizable objects, carrying commutative coalgebras to commutative algebras (HA Remark 5.2.2.25,
