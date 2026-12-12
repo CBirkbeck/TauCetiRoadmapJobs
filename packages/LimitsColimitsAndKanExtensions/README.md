@@ -1841,9 +1841,10 @@ universal property of §8.2.3 (precomposition with `α` is a homotopy equivalenc
 **8.2.2.** Prove that covariant transport is an equivalence of homotopy categories (Kerodon, Thm 7.4.2.4, tag 05R9;
 Rem. 7.4.2.5, tag 05RA; Ex. 7.4.2.7, tag 05RD; Ex. 7.4.2.8, tag 05RE). For a simplicial set `C`, the construction
 `F ↦ (∫_C F → C)` induces an equivalence of homotopy categories `hFun(C, 𝒮) → hLFib(C)` carrying the class of `γ` to
-the class of a compatible `Γ`. Its refinement to an equivalence of ∞-categories is §13.2.3. The route: §8.2.1 makes the
-construction a functor of homotopy categories that is fully faithful (precomposition with `α` and §8.1.3 identify
-`π₀` of both morphism spaces) and essentially surjective (Part Straightening §4.3.12).
+the class of a compatible `Γ`. Its refinement to an equivalence of ∞-categories, for a small ∞-category `C`, is
+§13.3.1. The route: §8.2.1 makes the construction a functor of homotopy categories that is fully faithful
+(precomposition with `α` and §8.1.3 identify `π₀` of both morphism spaces) and essentially surjective (Part
+Straightening §4.3.12).
 
 *Needs:* §8.2.1; Part Straightening §4.1.1, §4.3.12.
 
@@ -2237,7 +2238,7 @@ every `C ↦ Fun(K, F̄(C))^≃` is a homotopy limit diagram, if and only if thi
 of ∞-categories is a categorical pullback square (Part InfinityCategoryFoundations §8.2.2) if and only if it is a
 categorical limit diagram. This is a headline theorem; `Suggested.lean` does not state it, the pinned libraries
 having no homotopy limits of strict diagrams. The route: §10.1.2 for `𝒞` and `𝒞◁` with §8.1.4 (a) and §9.1.1; the
-core criteria by Part Straightening §3.1.2 and §8.1.5.
+core criteria by §8.1.5 and Part Straightening §3.1.2.
 
 *Needs:* §8.1.4, §8.1.5, §9.1.1, §10.1.2, §10.1.3; Part InfinityCategoryFoundations §8.2.2, §8.2.4; Part
 Straightening §3.1.2.
@@ -2616,12 +2617,27 @@ the pullback squares (§11.2.3), and `Fun^{ACart}_{/C}(K, Fun(Δ[1], C))` is equ
 `Fun(K, C)^{Cart}_{/F}` of cartesian
 transformations into `F`. For `C` with pullbacks and `K`-indexed colimits, `F̄` is a strongly universal colimit diagram
 if it is an effective descent diagram for `ev₁`; this holds if and only if a natural transformation `γ : G → F̄` is
-cartesian exactly when `γ|K` is cartesian and `G` is a colimit diagram, and depends only on `F̄|K`. The route: the slice
-diagonal equivalence (Part InfinityCategoryFoundations §10.3.9) restricted to cartesian transformations, with §12.1.1
-and §11.2.3 (a), (c).
+cartesian exactly when `γ|K` is cartesian and `G` is a colimit diagram. Being an effective descent diagram is invariant
+under isomorphism in `Fun(K▷, C)` (Kerodon, Rem. 7.7.2.6, tag 05TG), and any two colimit diagrams extending the same
+`F : K → C` are isomorphic there, so for colimit diagrams `F̄` the condition depends only on `F̄|K`: the colimit of `F`
+is strongly universal if one, equivalently every, colimit diagram extending `F` is strongly universal, and `K`-indexed
+colimits in `C` are strongly universal if the colimit of every `F : K → C` is. The route: the slice diagonal equivalence
+(Part InfinityCategoryFoundations §10.3.9) restricted to cartesian transformations, with §12.1.1 and §11.2.3 (a), (c);
+for the criterion, when restriction is fully faithful every cartesian `γ : G → F̄` satisfies the criterion of §12.2.2
+with `β = γ`, so `G` is a weak colimit diagram and, `C` having `K`-indexed colimits, a colimit diagram, and conversely
+§12.2.2 gives full faithfulness once every such `G` is a colimit diagram, the remaining comparisons of colimit diagrams
+being §3.2.5 (dually) and §1.1.5 (a); colimit diagrams extending `F` form a fiber of the trivial Kan fibration of
+§3.2.4 (dually), hence are isomorphic.
 
-*Needs:* §11.2.3, §12.1.1; Part CartesianFibrations §1.3.1, §1.3.13; Part InfinityCategoryFoundations §10.3.1,
-§10.3.9.
+*Needs:* §1.1.5, §3.2.4, §3.2.5, §11.2.3, §12.1.1, §12.2.2; Part CartesianFibrations §1.3.1, §1.3.13; Part
+InfinityCategoryFoundations §10.3.1, §10.3.9.
+
+**Checks.**
+- Independence of the extension holds only among colimit diagrams: in `𝒮` with `K = ∅`, the diagrams `F̄ = ∅` and
+  `F̄ = Δ[0]` have the same (empty) restriction to `K`, and restriction is the functor `𝒮_{/F̄(1)} → Δ[0]`, an
+  equivalence for `∅` (`𝒮_{/∅} ≃ Δ[0]`) and not for `Δ[0]` (`𝒮_{/Δ[0]} ≃ 𝒮`); so `∅` is a strongly universal colimit
+  diagram and `Δ[0]`, not a colimit of the empty diagram, is not. The criterion agrees: `id : Δ[0] → Δ[0]` is
+  cartesian and `Δ[0]` is not initial.
 
 **12.2.2.** Define weak colimit diagrams and prove their characterizations (Kerodon, Def. 7.7.2.24, tag 05U2;
 Prop. 7.7.2.26, tag 05U4; Cor. 7.7.2.28, tag 05U6; Cor. 7.7.2.30, tag 05U8). `F̄ : K▷ → C` with cone point at `C₀` is a
@@ -2635,7 +2651,7 @@ colimit diagram if and only if, for every cartesian natural transformation `G �
 §12.1.1, read `β` as a lift of `F̄′` to the oriented fiber product `C ×⃗_C {F̄(1)}` (Part InfinityCategoryFoundations
 §10.3.9), where the condition is the morphism-space criterion of §3.2.5 for that lift, and apply the first statements.
 
-*Needs:* §2.2.3, §3.2.5, §12.1.1, §12.2.1; Part InfinityCategoryFoundations §10.3.9.
+*Needs:* §2.2.3, §3.2.5, §12.1.1; Part InfinityCategoryFoundations §10.3.9.
 
 **Checks.**
 - The criterion characterizes the source of `β`, not its target: in `N(Set)` with `K = ∅` every transformation is
