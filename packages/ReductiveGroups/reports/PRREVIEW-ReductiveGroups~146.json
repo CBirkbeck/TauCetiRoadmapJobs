@@ -1,0 +1,30 @@
+{
+ "review": {
+  "status": "accepted",
+  "reviewer": "independent-review-PRREVIEW-ReductiveGroups~146",
+  "head": "3c18bfcf78d4f1368579ace61b401deb584ea543",
+  "pr": 2450,
+  "folder": "ReductiveGroups",
+  "date": "2026-12-12",
+  "findings": 0,
+  "blocking": 0,
+  "corrections": 1,
+  "format_notes": 1,
+  "notes": "incremental re-review of 0 changed lines since 2bc86d6. Checked: the pull request's title and description against the folder's change (333 lines against the merge base) and this head, sentence by sentence; the previous C02 (description, Layer 7 reordering) is repaired; C01 (untouched dangling citation of QuadraticFormsOverABase) and N01 carried. Seeded sample (1.1, 7.1-7.4, 8.1, 8.2) falls in no changed passage. Pinned declarations of 3A.2 reopened at Tau Ceti f98bd9c. Trial merges at the live heads of #4396, #4628, #4629, #4355, #3027, #5417. Dependency check: 0 problems, no UPWARD or CYCLE. Automatic checks all passed; elaboration gives 12 sorry warnings only; no set_option, no sorried data. Adversarial table with computed values for the statements the description cites.",
+  "text": "143dc762bfa677f2",
+  "carried": {
+   "from": "3c18bfcf78d4f1368579ace61b401deb584ea543",
+   "head": "b9918583b82ddb9f660e032437dc19070393037d",
+   "findings": 1,
+   "lines": 4,
+   "folders": [
+    "ReductiveGroups"
+   ],
+   "corrections": true
+  },
+  "rewrote": {
+   "from": "63c1989404c19730",
+   "to": "143dc762bfa677f2"
+  }
+ }
+}
