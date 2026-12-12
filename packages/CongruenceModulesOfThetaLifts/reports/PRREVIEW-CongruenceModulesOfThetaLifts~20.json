@@ -1,0 +1,17 @@
+{
+ "review": {
+  "status": "accepted",
+  "reviewer": "independent-review-PRREVIEW-CongruenceModulesOfThetaLifts~20",
+  "head": "61d121e842e8854d3591475de975feec25b57dd5",
+  "pr": 3027,
+  "folder": "RiemannHypothesisForDirichletLFunctions/CongruenceModulesOfThetaLifts",
+  "date": "2026-12-12",
+  "findings": 0,
+  "blocking": 0,
+  "corrections": 0,
+  "format_notes": 2,
+  "notes": "incremental re-review of 2 changed lines since f0da4ff. Checked: the changed supplier-contract line (labels and series idempotents now cited as FiniteReductiveGroups §§5.2, 5.7) against FiniteReductiveGroups at this head, where the definition of the label moved to §5.2 and the idempotents stay in §5.7; the other citations of §5.7 in this README (series idempotent only) still resolve; no seeded-sample target is changed. Automatic checks all passed; dependency check 0 problems, no UPWARD or CYCLE; Suggested.lean elaborates (exit 0, no declarations). Title and description not contradicted. Previous format notes N01, N02 not repaired and written again; two questions for the author carried.",
+  "text": "82c4847c906645ed",
+  "supplier_gaps": "add"
+ }
+}
