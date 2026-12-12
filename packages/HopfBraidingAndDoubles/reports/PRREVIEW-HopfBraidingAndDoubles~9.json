@@ -1,0 +1,17 @@
+{
+ "review": {
+  "status": "needs_changes",
+  "reviewer": "independent-review-PRREVIEW-HopfBraidingAndDoubles~9",
+  "head": "8a67ae11740bfb515b25bf65fcc9ed56f6587717",
+  "pr": 5469,
+  "folder": "HopfBraidingAndDoubles",
+  "date": "2026-12-12",
+  "findings": 2,
+  "blocking": 2,
+  "corrections": 1,
+  "format_notes": 2,
+  "notes": "review of the change against main: 227 changed lines since d39b787. Recomputed every added formula of the finite-group double (Hopf structure, R-matrix, J comparison, both monodromy tensors and Drinfeld maps, ribbon data, block isomorphism, S and T against CGR (2.12)-(2.14), the SL2(Z) pair action, trace comparison with the C3 control, fusion multiplicity, class-equation bound); read 11 locators in CGR (arXiv v2) and EGNO plus the six EGNO locators of 3.1; resolved the one cross-roadmap citation of the changed text; dependency check 0 problems; Suggested.lean unchanged and elaborates with sorry warnings only; all automatic checks passed. Findings: the enumeration subsection plans a search procedure with certificates (P2); the new sections name no suppliers for the results they rely on (P2). One small correction (a pointer to a section not on main), two format notes, two misprints in CGR Theorem 2 recorded.",
+  "text": "da326266a5c38c12",
+  "supplier_gaps": "add"
+ }
+}
