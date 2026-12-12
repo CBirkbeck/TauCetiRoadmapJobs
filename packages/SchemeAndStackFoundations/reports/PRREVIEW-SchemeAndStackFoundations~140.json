@@ -1,0 +1,24 @@
+{
+ "review": {
+  "status": "accepted",
+  "reviewer": "independent-review-PRREVIEW-SchemeAndStackFoundations~140",
+  "head": "fd575f2e5654bda8ab743d8937e68ab84895a57b",
+  "pr": 4787,
+  "folder": "SchemeAndStackFoundations",
+  "date": "2026-12-11",
+  "findings": 0,
+  "blocking": 0,
+  "corrections": 1,
+  "format_notes": 3,
+  "notes": "review of the change against main: 162 changed lines since d39b787. The pull request's own change is identical to the one read at 03c711f (the rest is main merged in). Checked: the 7 Stacks and Rydh locators of §1.26 against the texts; 31 Mathlib and Tau Ceti declarations of §§1.18, 1.26, 1.27 at the pins; the six Checks by computation; the cited §§1.13, 1.14, 1.21, 1.22, 1.23 and the WeightedBlowUps sections of the consumers sentence. The seeded sample lies in untouched, unaffected text. Automatic checks pass except the outside-folder check, set aside (the three files are the pull request's own WeightedBlowUps folder); depcheck 0 problems, no UPWARD or CYCLE; Suggested.lean elaborates with sorry as the only warning. One small correction (the description's sentence on the QuasicoherentSheavesOnPrestacks revision's section numbers is out of date: they are 1.28 and 1.29 at its head) and three format notes carried over.",
+  "text": "231c52f0a704e1cd",
+  "carried": {
+   "from": "fd575f2e5654bda8ab743d8937e68ab84895a57b",
+   "head": "fd575f2e5654bda8ab743d8937e68ab84895a57b",
+   "findings": 1,
+   "lines": 0,
+   "folders": [],
+   "corrections": true
+  }
+ }
+}
