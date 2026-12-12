@@ -1,0 +1,17 @@
+{
+ "review": {
+  "status": "accepted",
+  "reviewer": "independent-review-PRREVIEW-IntegralIwasawaTheory~28",
+  "head": "e299e1ef2f0c45806cc9bbaac51cfa493aea0140",
+  "pr": 5277,
+  "folder": "IntegralIwasawaTheory",
+  "date": "2026-12-12",
+  "findings": 0,
+  "blocking": 0,
+  "corrections": 0,
+  "format_notes": 1,
+  "notes": "incremental re-review of 46 changed lines since 7dd32de. Checked: the three added locators read in the sources (Sharifi Prop. 1.5.20 and Thm 1.5.21, printed pp. 35-36; Kolster 2009 Thm 3.3 and Cor. 3.4, printed p. 15); the four Layer 0 proofs given in Suggested.lean, which elaborates with 16 warnings, all 'declaration uses sorry', no set_option, no statement changed; previous C01 and C02 repaired, N01 carried; the title and description against this head (this folder's units, corrected sentence, consumer entries, Lean proofs, counts of files, units and roadmaps) with nothing to correct; automatic checks all passed; depcheck 35 roadmaps, 152 edges, 0 problems; no change outside the pull request's own folders. Of the seeded sample none falls in the changed passages. Brumer 1967 not readable (paywalled).",
+  "text": "78fccb983ce90e0d",
+  "supplier_gaps": "add"
+ }
+}
