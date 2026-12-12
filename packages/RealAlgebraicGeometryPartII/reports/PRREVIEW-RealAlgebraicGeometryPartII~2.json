@@ -1,0 +1,27 @@
+{
+ "review": {
+  "status": "accepted",
+  "reviewer": "independent-review-PRREVIEW-RealAlgebraicGeometryPartII~2",
+  "head": "07e513203543a88bad52735fdbbd14597641a477",
+  "pr": 5470,
+  "folder": "RealAlgebraicGeometryPartII",
+  "date": "2026-12-12",
+  "findings": 0,
+  "blocking": 0,
+  "corrections": 1,
+  "format_notes": 1,
+  "notes": "Full review. The three findings and three corrections of the previous review are repaired at this head. Sample: sections 1.1-1.4, 2.1, 2.2; source locators read at ADEK21 Definition 6 and MPP19 Theorem 5.1 and section 5.3; 22 pinned Tau Ceti declarations opened; adversarial table with computed values for every statement and headline. Automatic checks all passed, none set aside; dependency check 0 problems; Suggested.lean elaborates with sorry warnings only; one-tactic probe closes none of the 8 theorems; pull request text agrees with the head. One scope question for the human reviewers.",
+  "text": "99bad8477ba779c4",
+  "supplier_gaps": "add",
+  "carried": {
+   "from": "07e513203543a88bad52735fdbbd14597641a477",
+   "head": "4c537bbe630aa15efc4716defbe7cbc73539d784",
+   "findings": 1,
+   "lines": 3,
+   "folders": [
+    "RealAlgebraicGeometryPartII"
+   ],
+   "corrections": true
+  }
+ }
+}
