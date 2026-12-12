@@ -1,0 +1,17 @@
+{
+ "review": {
+  "status": "accepted",
+  "reviewer": "independent-review-PRREVIEW-SchurWeyl~31",
+  "head": "9a0f7e4241f7ee745ee3f1e82bf784dbcd0cbd6f",
+  "pr": 5317,
+  "folder": "RepresentationTheory/SchurWeyl",
+  "date": "2026-12-12",
+  "findings": 0,
+  "blocking": 0,
+  "corrections": 0,
+  "format_notes": 0,
+  "notes": "incremental re-review of 111 changed lines since 3b74168. Checked: the previous small correction C01 (repaired: sections 7.1-7.2 name the pinned Tau Ceti carriers and rule on In Tau Ceti lines, Suggested.lean drops its copies and diagramLittlewoodRichardson); the restated littlewoodRichardson against the pinned LRTableau and rule, with computed instances and the argument order; the seven named Tau Ceti declarations opened at the pin; the record against the merge base (no layer, heading or statement removed); elaboration (51 sorry warnings, no error) and the one-tactic probe; the dependency check (0 problems); the automatic checks (all passed; the inherited gap token set aside as a false positive); the ClassicalGroups 2.2 citations; the title and description against the head. The seeded sample falls in the change only at 7.1, whose locators (Fulton, not readable) are untouched.",
+  "text": "85787395044f78c2",
+  "supplier_gaps": "add"
+ }
+}
