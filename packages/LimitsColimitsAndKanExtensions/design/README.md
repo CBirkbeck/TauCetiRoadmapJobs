@@ -687,12 +687,12 @@ holds for `ḡ` constant at an object. The route: §3.2.3 (a) and the homotopy f
 InfinityCategoryFoundations §10.1.11); for the constant form, source and target of the map
 `C_{/f̄} → C_{/f} ×_{D_{/(U ∘ f)}} D_{/(U ∘ f̄)}` of §3.2.1 are right fibrations over `C` (Part
 InfinityCategoryFoundations §5.6.4; Tau Ceti `SSet.slice.rightFibration_restrictionMap`), so it is an equivalence
-exactly when it is one on the fibers over every object `X` (Part CartesianFibrations §2.2.3), and those fibers are
+exactly when it is one on the fibers over every object `X` (Part CartesianFibrations §2.2.6), and those fibers are
 the morphism spaces from the constant diagram at `X` (Part InfinityCategoryFoundations §10.4.3), the fiber of the
 target being a fiber product along a Kan fibration, hence a homotopy fiber product.
 
 *Needs:* §3.2.1, §3.2.3; Part InfinityCategoryFoundations §2.1, §5.6.4, §10.1.11, §10.4.3; Part CartesianFibrations
-§2.2.3; Tau Ceti `SSet.slice.rightFibration_restrictionMap`.
+§2.2.6; Tau Ceti `SSet.slice.rightFibration_restrictionMap`.
 
 ### 3.3 Colimits relative to a fibration
 
@@ -1260,7 +1260,7 @@ lifting of isomorphisms along the isofibration `Fun(C, D) → Fun(C₀, D)` (Par
 left Kan extension of `F₀` along `δ`; and `δ`-left Kan extensions of `F₀` exist exactly when such an `F` exists. For
 a cocartesian fibration `U : C → Δ[1]` with fibers `C₀`, `C₁` and covariant transport `G : C₀ → C₁` with
 `β : id → G`, a functor `F : C → D` is left Kan extended from `C₀` if and only if `F(β)` exhibits `F|C₁` as a left Kan
-extension of `F|C₀` along `G`. The route: `K ⋆_C C`, the relative join, has `C ×_{K ⋆_C C} (K ⋆_C C)_{/C} ≅ K_{/C}`
+extension of `F|C₀` along `G`. The route: `K ⋆_C C`, the relative join, has `K ×_{K ⋆_C C} (K ⋆_C C)_{/C} ≅ K_{/C}`
 over `K` (Part CartesianFibrations §3.2), so the conditions match by §6.2.1; for `U : C → Δ[1]`, the fibration is
 equivalent to the relative join of `G` (Part CartesianFibrations §3.2.11). For a general diagram `δ`, not a functor
 of ∞-categories, the relative join is not an ∞-category and only the second form is available (Kerodon, Warning
@@ -1578,15 +1578,16 @@ Prop. 7.3.8.16, tag 0316; Cor. 7.3.8.17, tag 0319; Cor. 7.3.8.18, tag 031A). If 
 ∞-categories, and a trivial Kan fibration when `U` is an inner fibration; for `U : D → Δ[0]`, `D_{F/} → D_{F₀/}` is a
 trivial Kan fibration. The route (Kerodon's): source and target are left fibrations over `D` (Part
 InfinityCategoryFoundations §5.6.4; Tau Ceti `SSet.coslice.leftFibration_restrictionMap`), so by the fiberwise
-equivalence theorem (Part CartesianFibrations §2.2.3) it suffices that the map of fibers over every object `D` be a
-homotopy equivalence; those fibers are the morphism spaces from `F`, `F₀`, `U ∘ F` and `U ∘ F₀` to the constant
-functors at `D` and `U(D)` (Part InfinityCategoryFoundations §10.4.3), so the condition is that the square of §6.6.1
-for the constant functor at `D` is a homotopy pullback square (Part InfinityCategoryFoundations §2.1). For an inner
+criterion for left fibrations (Part CartesianFibrations §2.2.6, applied to opposites) it suffices that the map of
+fibers over every object `D` be a homotopy equivalence; those fibers are the morphism spaces from `F`, `F₀`, `U ∘ F`
+and `U ∘ F₀` to the constant functors at `D` and `U(D)` (Part InfinityCategoryFoundations §10.4.3), so the condition
+is that the square of §6.6.1 for the constant functor at `D` is a homotopy pullback square (Part
+InfinityCategoryFoundations §2.1). For an inner
 fibration `U` the map is moreover a left fibration (`SSet.coslice.leftFibration_restrictionMap`), hence an
 isofibration, and an isofibration that is an equivalence of ∞-categories is a trivial Kan fibration (Part
 InfinityCategoryFoundations §7.6).
 
-*Needs:* §6.6.1; Part InfinityCategoryFoundations §2.1, §5.6.4, §7.6, §10.4.3; Part CartesianFibrations §2.2.3; Tau
+*Needs:* §6.6.1; Part InfinityCategoryFoundations §2.1, §5.6.4, §7.6, §10.4.3; Part CartesianFibrations §2.2.6; Tau
 Ceti `SSet.coslice.leftFibration_restrictionMap`.
 
 **7.1.6.** Prove the extension of Kan extended functors to larger subcategories (Kerodon, Prop. 7.3.8.22, tag 031F;
@@ -1678,9 +1679,9 @@ the last statement as §5.3.7.
 
 Layers 1–6; Part InfinityCategoryFoundations §2.1 (homotopy pullback squares), §5.6 (slices of left and right
 fibrations), §7.6 (trivial Kan fibrations), §8.3.10–§8.3.13 (relative exponentials and exponentiable morphisms),
-§10.4.3 (fibers of coslices); Part CartesianFibrations §1.2–§1.3, §2.2.3, §3.1–§3.2 (cocartesian edges and transport,
-the fiberwise equivalence theorem, relative joins); Tau Ceti's slice maps of right fibrations and coslice maps of
-inner fibrations.
+§10.4.3 (fibers of coslices); Part CartesianFibrations §1.2–§1.3, §2.2.6, §3.1–§3.2 (cocartesian edges and transport,
+the fiberwise criterion for right and left fibrations, relative joins); Tau Ceti's slice maps of right fibrations and
+coslice maps of inner fibrations.
 
 ## Layer 8: Limits and colimits of spaces
 
@@ -1719,9 +1720,10 @@ representation for `U` in the sense of Part Straightening §4.2.1; some `α` exh
 the left fibration `{Δ[0]} ×⃗_𝒮 C → C`. For a functor `F₀ : 𝒞 → Kan` of a category, the weighted nerve `N^{F₀}(𝒞)`
 (Part CartesianFibrations §4.2.11) comes with such an `α` for `N^hc(F₀)`. The route: the coslice diagonal
 `∫_C F = C ×_𝒮 𝒮_{Δ[0]/} → {Δ[0]} ×⃗_𝒮 C` is a categorical equivalence (Part InfinityCategoryFoundations §10.3.9) and
-supplies the tautological `α`; comparison of left fibrations by fibers (Part CartesianFibrations §2.2.3).
+supplies the tautological `α`; comparison of left fibrations by fibers (Part CartesianFibrations §2.2.6, applied to
+opposites).
 
-*Needs:* §1.1.1; Part Straightening §4.1.5, §4.2.1, §4.3.12; Part CartesianFibrations §2.2.3, §4.2.11, §4.2.19; Part
+*Needs:* §1.1.1; Part Straightening §4.1.5, §4.2.1, §4.3.12; Part CartesianFibrations §2.2.6, §4.2.11, §4.2.19; Part
 InfinityCategoryFoundations §10.3.1, §10.3.9.
 
 **8.1.3.** Prove that sections of a left fibration compute the limit of its transport representation (Kerodon,
@@ -1849,18 +1851,46 @@ InfinityCategoryFoundations §14.2).
 *Needs:* §8.3.1; Part CartesianFibrations §2.1.10; Part InfinityCategoryFoundations §14.1, §14.2.
 
 **8.3.3.** Prove the description of colimit diagrams of spaces by left fibrations (Kerodon, Prop. 7.4.3.13, tag 05RW;
-Cor. 7.4.3.14, tag 02VJ; Cor. 7.4.3.15, tag 05JA). (a) For an essentially `κ`-small left fibration `Ū : Ē → C▷` with
-restriction `U : E → C` and covariant transport representation `F̄ : C▷ → 𝒮_{<κ}`, the following are equivalent: `E ⊆ Ē`
-is a weak homotopy equivalence; `E ⊆ Ē` is left cofinal; `F̄` is a colimit diagram. (b) For an uncountable regular
-cardinal `κ`, a left fibration `U : E → C` of ∞-categories with `U` and `C` essentially `κ`-small, a full subcategory
-`C₀ ⊆ C` and `E₀ = E ×_C C₀`, the covariant transport representation `Tr_{E/C} : C → 𝒮_{<κ}` is left Kan extended
-from `C₀` if and only if `E₀ ⊆ E` is left cofinal. More generally, a natural transformation `β : F → X_C` is
-compatible with a map `E → X` as in Kerodon's Prop. 7.4.3.13, and exhibits a colimit exactly when that map is a weak
-homotopy equivalence. The route: (a) by §8.3.1 for `C` and `C▷`, the fiber of `Ē` over the cone point being weakly
-equivalent to `Ē` (§5.2.4), with §5.1.2 (a) and §5.1.1; (b) by (a) at each object, through §6.2.1 and the left
-fibrations `E ×_C C_{/C}`.
+Cor. 7.4.3.14, tag 02VJ; Cor. 7.4.3.15, tag 05JA). (a) Let `κ` be an uncountable regular cardinal and
+`Ū : Ē → C▷` a left fibration such that `Ū` and `C` are essentially `κ`-small, with restriction `U : E → C` and
+covariant transport representation `F̄ : C▷ → 𝒮_{<κ}`. The following are equivalent: (1) `E ⊆ Ē` is a weak homotopy
+equivalence; (2) `E ⊆ Ē` is left cofinal; (3) `F̄` is a colimit diagram. The same holds for `F̄` with values in
+`𝒮_{<λ}`, for an uncountable cardinal `λ` such that `Ū` is essentially `λ`-small and `C` is `cf(λ)`-small, and for `F̄`
+with values in `𝒮` when `C` and `Ē` are small. (b) For an uncountable regular cardinal `κ`, a left fibration
+`U : E → C` of ∞-categories with `U` and `C` essentially `κ`-small, a full subcategory `C₀ ⊆ C` and `E₀ = E ×_C C₀`,
+the covariant transport representation `Tr_{E/C} : C → 𝒮_{<κ}` is left Kan extended from `C₀` if and only if
+`E₀ ⊆ E` is left cofinal. The precise form of §8.3.2 (Kerodon, Prop. 7.4.3.13): for an
+uncountable cardinal `κ`, a left fibration `U : E → C` with `E` essentially `κ`-small, a natural transformation
+`α : Δ[0]_E → F|E` exhibiting `F : C → 𝒮_{<κ}` as a covariant transport representation for `U` (§8.1.2) and
+`β : F → X_C`, `β` exhibits `X` as a colimit of `F` in `𝒮_{<κ}` if and only if the composite
+`β|E ∘ α : Δ[0]_E → X_E`, a map `E → Hom_{𝒮_{<κ}}(Δ[0], X)`, is a weak homotopy equivalence. The route (Kerodon's):
+the precise form as §8.3.1, `α` exhibiting `F` as a left Kan extension of `Δ[0]_E` along `U` (§8.2.3), so that §7.1.7
+reduces it to the copower criterion §1.3.3. For (a), the fiber `Ē_v` over the cone point `v` is a right anodyne subcomplex
+of `Ē` (§5.3.4), so the map `Ē → Hom_{𝒮_{<κ}}(Δ[0], F̄(v))` given by the transport datum and the cocone `F̄` is a weak
+homotopy equivalence, and (1) ⇔ (3) is the precise form for `F̄|C` with §1.1.2 (b), dually; (2) ⇒ (1) by §5.1.1; for
+(1) ⇒ (2), reduce to `C` an ∞-category by extending `Ū` to a left fibration over `C′▷` for an inner anodyne
+`C ⊆ C′` (Part CartesianFibrations §6.3.1, §6.3.2), the restrictions being categorical equivalences (Part
+CartesianFibrations §6.3.4) under which left cofinality is invariant (§5.1.1), and apply Theorem A (§5.3.1): for `X`
+in `E` the oriented fiber product `E ×⃗_Ē {X}` has the final object `(X, id_X)`, and for `X` in `Ē_v` it is the fiber over
+`X` of the isofibration `E ×⃗_Ē Ē_v → Ē_v` (Part InfinityCategoryFoundations §10.3.2), a homotopy fiber since `Ē_v`
+is a Kan complex (Part InfinityCategoryFoundations §8.2.6, §8.2.14), of a map that (1) makes a weak homotopy
+equivalence, its other projection, to `E`, being a trivial Kan fibration since `Ū` is a left fibration. The variants
+of (a) follow by comparison with `𝒮_{<μ}` for a regular `μ ≥ λ` for which `Ū` and `C` are essentially `μ`-small: `E` is
+essentially `λ`-small (Part CartesianFibrations §7.5.8), so the colimit of `F̄|C` in `𝒮_{<μ}`, a Kan replacement of
+`E` (§8.3.2; Part InfinityCategoryFoundations §14.1, §14.2), lies in `𝒮_{<λ}`, and it is a colimit in `𝒮` by §8.3.1.
+(b) by (a) at each object, through §6.2.1 and the left fibrations `E ×_C C_{/C}`.
 
-*Needs:* §5.1.1, §5.1.2, §5.2.4, §6.2.1, §8.3.1.
+*Needs:* §1.1.2, §1.3.3, §5.1.1, §5.3.1, §5.3.4, §6.2.1, §7.1.7, §8.1.2, §8.2.3, §8.3.1, §8.3.2; Part
+CartesianFibrations §6.3.1, §6.3.2, §6.3.4, §7.5.8; Part InfinityCategoryFoundations §8.2.6, §8.2.14, §10.3.2, §14.1,
+§14.2.
+
+**Checks.**
+- The smallness of `C` in (a) is needed (Kerodon, Exercise 7.1.2.12, tag 05QB): for a connected acyclic Kan complex
+  `K` whose fundamental group is simple of cardinality at least `κ`, `C = K` and `Ū` the identity of `K▷` (its fibers
+  are points), `F̄` is constant at `Δ[0]` and is a colimit diagram in `𝒮_{<κ}` by that exercise, while `K ⊆ K▷` is not
+  a weak homotopy equivalence, since `K▷` is weakly contractible and `π₁(K) ≠ 1`; here `C = K` is not essentially
+  `κ`-small. In `𝒮` the colimit of the constant diagram is a Kan replacement of `K` (§8.3.1), so there `F̄` is not a
+  colimit diagram, as the form of (a) for `𝒮` says.
 
 **8.3.4.** Prove that the inclusion `𝒮 ⊆ QC` preserves small limits and colimits (Kerodon, Ex. 6.2.2.24, tag 02SU, for
 the adjoints). The inclusion of the full subcategory `𝒮` into `QC` (Part Straightening §3.1.4) preserves `K`-indexed
@@ -1893,10 +1923,11 @@ replacement of `C′ ×_C C_{X/}` (§8.3.1), whose weak contractibility for ever
 
 ### Dependencies
 
-Layers 1–7; Part InfinityCategoryFoundations §1.1 (`𝒮`), §10 (morphism spaces), §11.2 (truncated spaces), §14 (sizes);
-Part CartesianFibrations §2.1, §2.2, §4.2 (left fibrations, weighted nerves); Part Straightening §3.0.1, §3.1, §4.1–§4.3,
-§5.7 (`𝒮` and `QC`, elements, transport representations, corepresentable functors); AdjointFunctorsAndLocalizations
-§4.4.1, §9.2.1; Tau Ceti's `SSet.spaces` and sections.
+Layers 1–7; Part InfinityCategoryFoundations §1.1 (`𝒮`), §8.2 (categorical pullback squares), §10 (morphism spaces,
+oriented fiber products), §11.2 (truncated spaces), §14 (sizes); Part CartesianFibrations §2.1, §2.2, §4.2, §6.3,
+§7.5.8 (left fibrations, weighted nerves, extension along categorical equivalences, smallness of total spaces); Part
+Straightening §3.0.1, §3.1, §4.1–§4.3, §5.7 (`𝒮` and `QC`, elements, transport representations, corepresentable
+functors); AdjointFunctorsAndLocalizations §4.4.1, §9.2.1; Tau Ceti's `SSet.spaces` and sections.
 
 ## Layer 9: Limits and colimits of ∞-categories
 
@@ -2206,9 +2237,11 @@ in the sense of the dual of Part ModelCategories §3.1.1 for the Kan–Quillen (
 two model structures, model-categorical homotopy limits and colimits of diagrams of Kan complexes (of ∞-categories)
 are limits and colimits in `𝒮` (in `QC`) of the homotopy coherent nerve. The route: (a) Part ModelCategories §3.1.4 with
 the projective structure (Part ModelCategories §6.1.2) and the cofibrant replacement `F⁺ → F` of §10.2.3, with
-`colim F⁺ ≅ holim→(F)`; (b) the same replacement exhibits the model-categorical homotopy colimit for the Joyal
-structure as `colim F′` for a projectively cofibrant `F′ → F`, whose functor ∞-categories `Fun(colim F′, D)` compute the
-categorical limit of `Fun(F(C), D)`, so (b) follows from §10.2.2 (2) by testing against the cotensors `Fun(K, D)`;
+`colim F⁺ ≅ holim→(F)`; (b) for the Joyal structure the model-categorical homotopy colimit is `colim F′` for a levelwise
+categorical equivalence `F′ → F` from a projectively cofibrant `F′` (not `F⁺`, whose comparison with `F` is only a
+levelwise weak homotopy equivalence: for `𝒞 = [1]` and `F` constant at `Δ[0]`, `F⁺(1) = Δ[1]`), whose functor
+∞-categories `Fun(colim F′, D)` compute the categorical limit of `Fun(F(C), D)`, so (b) follows from §10.2.2 (2) by
+testing against the cotensors `Fun(K, D)`;
 limits dually with the injective structures (Part ModelCategories §6.1.2; Part InfinityCategoryFoundations §8.3.2) and
 the isofibrant replacement of §10.1.3.
 
@@ -2372,7 +2405,7 @@ its source is a colimit diagram (descent). This layer defines these notions for 
 universality to descent for the target fibration `ev₁ : Fun(Δ[1], C) → C` (§12.2.3), to local cartesian closedness
 and to the Mather cube theorems (§12.3), and proves that every small colimit in `𝒮` is strongly universal (§12.4.3).
 `QC` satisfies neither cube theorem, and in the category of sets colimits are universal but not strongly universal.
-Throughout, `C` is an ∞-category, `K` a simplicial set and `C▷` refers to `K▷` with cone point `1`.
+Throughout, `C` is an ∞-category, `K` a simplicial set and `K▷` has cone point `1`.
 
 ### 12.1 Cartesian transformations and universal colimits
 
@@ -2687,12 +2720,13 @@ isomorphism for `v ∘ u` is the composite of those for `u` and `v` in the homot
 coCart(𝒜))`. The route: the strict pullback of a cocartesian fibration along `u` is a categorical pullback (Part
 InfinityCategoryFoundations §8.2.14), hence a pullback in `𝒬 ≃ QC` (§10.1.4); the natural map
 `A ×_B (−)^*𝒬_• → (−)^*𝒬_•` over `u` is a morphism of cocartesian fibrations over `Fun(B, 𝒬)`, which the morphism
-classifier turns into a natural transformation `u_! ∘ Φ_A ∘ (− ∘ u) → Φ_B` over `ℬ`, adjoint to the comparison; it is
-an isomorphism pointwise, hence an isomorphism (Part InfinityCategoryFoundations §7.2); the compatibility with
-composites holds on objects by the pasting of pullbacks (§11.2.2 (a)) and is checked in the homotopy category by
-Part Straightening §6.7.3.
+classifier turns into a natural transformation `u_! ∘ Φ_A ∘ (− ∘ u) → Φ_B` over `ℬ`, adjoint to the comparison
+(postcomposition carries the adjunction on slices to one between functor ∞-categories, AdjointFunctorsAndLocalizations
+§2.2.4 (1)); it is an isomorphism pointwise, hence an isomorphism (Part InfinityCategoryFoundations §7.2); the
+compatibility with composites holds on objects by the pasting of pullbacks (§11.2.2 (a)) and is checked in the
+homotopy category by Part Straightening §6.7.3.
 
-*Needs:* §2.2.4, §10.1.4, §11.2.2, §13.1.2, §13.4.1; AdjointFunctorsAndLocalizations §2.1.2, §2.2.2, §6.1.4; Part
+*Needs:* §10.1.4, §11.2.2, §13.1.2, §13.4.1; AdjointFunctorsAndLocalizations §2.1.2, §2.2.2, §2.2.4, §6.1.4; Part
 Straightening §6.4.6, §6.7.1, §6.7.3; Part InfinityCategoryFoundations §7.2, §8.2.14, §10.3.9.
 
 **13.2.2.** Prove that base change has a left adjoint corresponding to left Kan extension (no locator; proved here
@@ -2979,6 +3013,7 @@ Statements consumed, as stated there:
 - §8.2.1: The homotopy fiber product of ∞-categories.
 - §8.2.2: Categorical pullback squares.
 - §8.2.4: A commutative square of ∞-categories is a categorical pullback square if and only if it is a homotopy cartesian square of the model category `(SSet, J)` in…
+- §8.2.6: A categorical pullback square of ∞-categories whose base is a Kan complex is a homotopy pullback square.
 - §8.2.14: The criterion for squares containing an isofibration.
 - §8.2.23: Categorical pushout squares.
 - §8.2.24: A commutative square of simplicial sets is a categorical pushout square if and only if for every ∞-category `C` the square of ∞-categories with vertices…
@@ -3047,7 +3082,7 @@ Statements consumed, as stated there:
 - §11.3.25: Monomorphisms of an ∞-category.
 - §12.1: Essential surjectivity, fullness and faithfulness.
 - §12.3.1: The main theorem.
-- §14.1: Κ-small simplicial sets and their closure properties.
+- §14.1: `κ`-small simplicial sets and their closure properties.
 - §14.2: Essential smallness of simplicial sets and Kan complexes.
 - §14.3: Local smallness and the recognition theorem.
 - §14.4: Smallness conditions on inner fibrations.
@@ -3069,7 +3104,6 @@ Statements consumed, as stated there:
 - §1.4: Exponentiation.
 - §2.1.1: Locally cartesian and locally cocartesian fibrations.
 - §2.1.10: The smallness of the total ∞-category.
-- §2.2.3: The fiberwise equivalence theorem.
 - §2.2.6: The fiberwise criterion for right fibrations of ∞-categories.
 - §3.1: Covariant and contravariant transport.
 - §3.2: The relative join and cocartesian fibrations over `Δ[1]` as mapping cylinders.
@@ -3095,8 +3129,11 @@ Statements consumed, as stated there:
 - §6.1.8: The formula for the transport representation of a relative exponential.
 - §6.2.6: The extension of equivalences.
 - §6.3.1: The extension of cocartesian fibrations along categorical equivalences.
+- §6.3.2: Every cocartesian fibration is a pullback of a cocartesian fibration of ∞-categories.
+- §6.3.4: Cartesian and cocartesian fibrations of simplicial sets are exponentiable.
 - §6.3.5: Equivalences of cocartesian fibrations are the categorical equivalences.
 - §7.4: Oriented fiber products, path fibrations and cocartesian direct images.
+- §7.5.8: The smallness of total spaces.
 
 ### From TauCetiRoadmap.Straightening
 
@@ -3151,6 +3188,7 @@ Statements consumed, as stated there:
 - §2.1.2: Units, counits and adjoint functors.
 - §2.2.2: The formal consequences.
 - §2.2.3: The comparison with homotopy inverses.
+- §2.2.4: Functor ∞-categories carry adjunctions to adjunctions.
 - §3.1.1: A unit induces homotopy equivalences of morphism spaces.
 - §4.1.2: Reflections and reflective subcategories.
 - §4.1.4: Reflections lift to slices.

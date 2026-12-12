@@ -991,7 +991,7 @@
       "roadmap:InfinityCategoryFoundations §5.6.4",
       "roadmap:InfinityCategoryFoundations §10.1.11",
       "roadmap:InfinityCategoryFoundations §10.4.3",
-      "roadmap:CartesianFibrations §2.2.3",
+      "roadmap:CartesianFibrations §2.2.6",
       "tauceti:SSet.slice.rightFibration_restrictionMap"
      ],
      "api": [],
@@ -2334,7 +2334,7 @@
       "roadmap:InfinityCategoryFoundations §5.6.4",
       "roadmap:InfinityCategoryFoundations §7.6",
       "roadmap:InfinityCategoryFoundations §10.4.3",
-      "roadmap:CartesianFibrations §2.2.3",
+      "roadmap:CartesianFibrations §2.2.6",
       "tauceti:SSet.coslice.leftFibration_restrictionMap"
      ],
      "api": [],
@@ -2520,7 +2520,7 @@
       "roadmap:Straightening §4.1.5",
       "roadmap:Straightening §4.2.1",
       "roadmap:Straightening §4.3.12",
-      "roadmap:CartesianFibrations §2.2.3",
+      "roadmap:CartesianFibrations §2.2.6",
       "roadmap:CartesianFibrations §4.2.11",
       "roadmap:CartesianFibrations §4.2.19",
       "roadmap:InfinityCategoryFoundations §10.3.1",
@@ -2741,21 +2741,42 @@
      "id": "8.3.3",
      "kind": "theorem",
      "name": "SSet.spaces.isColimit_iff_leftFibration",
-     "statement": "Prove the description of colimit diagrams of spaces by left fibrations (Kerodon, Prop. 7.4.3.13, tag 05RW; Cor. 7.4.3.14, tag 02VJ; Cor. 7.4.3.15, tag 05JA). (a) For an essentially `κ`-small left fibration `Ū : Ē → C▷` with restriction `U : E → C` and covariant transport representation `F̄ : C▷ → 𝒮_{<κ}`, the following are equivalent: `E ⊆ Ē` is a weak homotopy equivalence; `E ⊆ Ē` is left cofinal; `F̄` is a colimit diagram. (b) For an uncountable regular cardinal `κ`, a left fibration `U : E → C` of ∞-categories with `U` and `C` essentially `κ`-small, a full subcategory `C₀ ⊆ C` and `E₀ = E ×_C C₀`, the covariant transport representation `Tr_{E/C} : C → 𝒮_{<κ}` is left Kan extended from `C₀` if and only if `E₀ ⊆ E` is left cofinal. More generally, a natural transformation `β : F → X_C` is compatible with a map `E → X` as in Kerodon's Prop. 7.4.3.13, and exhibits a colimit exactly when that map is a weak homotopy equivalence.",
+     "statement": "Prove the description of colimit diagrams of spaces by left fibrations (Kerodon, Prop. 7.4.3.13, tag 05RW; Cor. 7.4.3.14, tag 02VJ; Cor. 7.4.3.15, tag 05JA). (a) Let `κ` be an uncountable regular cardinal and `Ū : Ē → C▷` a left fibration such that `Ū` and `C` are essentially `κ`-small, with restriction `U : E → C` and covariant transport representation `F̄ : C▷ → 𝒮_{<κ}`. The following are equivalent: (1) `E ⊆ Ē` is a weak homotopy equivalence; (2) `E ⊆ Ē` is left cofinal; (3) `F̄` is a colimit diagram. The same holds for `F̄` with values in `𝒮_{<λ}`, for an uncountable cardinal `λ` such that `Ū` is essentially `λ`-small and `C` is `cf(λ)`-small, and for `F̄` with values in `𝒮` when `C` and `Ē` are small. (b) For an uncountable regular cardinal `κ`, a left fibration `U : E → C` of ∞-categories with `U` and `C` essentially `κ`-small, a full subcategory `C₀ ⊆ C` and `E₀ = E ×_C C₀`, the covariant transport representation `Tr_{E/C} : C → 𝒮_{<κ}` is left Kan extended from `C₀` if and only if `E₀ ⊆ E` is left cofinal. The precise form of §8.3.2 (Kerodon, Prop. 7.4.3.13): for an uncountable cardinal `κ`, a left fibration `U : E → C` with `E` essentially `κ`-small, a natural transformation `α : Δ[0]_E → F|E` exhibiting `F : C → 𝒮_{<κ}` as a covariant transport representation for `U` (§8.1.2) and `β : F → X_C`, `β` exhibits `X` as a colimit of `F` in `𝒮_{<κ}` if and only if the composite `β|E ∘ α : Δ[0]_E → X_E`, a map `E → Hom_{𝒮_{<κ}}(Δ[0], X)`, is a weak homotopy equivalence.",
      "hypotheses": [],
      "locator": {
       "source": "Kerodon",
       "where": "Kerodon, Prop. 7.4.3.13, tag 05RW; Cor. 7.4.3.14, tag 02VJ; Cor. 7.4.3.15, tag 05JA"
      },
      "prerequisites": [
+      "target:1.1.2",
+      "target:1.3.3",
       "target:5.1.1",
-      "target:5.1.2",
-      "target:5.2.4",
+      "target:5.3.1",
+      "target:5.3.4",
       "target:6.2.1",
-      "target:8.3.1"
+      "target:7.1.7",
+      "target:8.1.2",
+      "target:8.2.3",
+      "target:8.3.1",
+      "target:8.3.2",
+      "roadmap:CartesianFibrations §6.3.1",
+      "roadmap:CartesianFibrations §6.3.2",
+      "roadmap:CartesianFibrations §6.3.4",
+      "roadmap:CartesianFibrations §7.5.8",
+      "roadmap:InfinityCategoryFoundations §8.2.6",
+      "roadmap:InfinityCategoryFoundations §8.2.14",
+      "roadmap:InfinityCategoryFoundations §10.3.2",
+      "roadmap:InfinityCategoryFoundations §14.1",
+      "roadmap:InfinityCategoryFoundations §14.2"
      ],
      "api": [],
-     "tests": []
+     "tests": [
+      {
+       "name": "8.3.3 Check 1",
+       "kind": "non-example",
+       "statement": "The smallness of `C` in (a) is needed (Kerodon, Exercise 7.1.2.12, tag 05QB): for a connected acyclic Kan complex `K` whose fundamental group is simple of cardinality at least `κ`, `C = K` and `Ū` the identity of `K▷` (its fibers are points), `F̄` is constant at `Δ[0]` and is a colimit diagram in `𝒮_{<κ}` by that exercise, while `K ⊆ K▷` is not a weak homotopy equivalence, since `K▷` is weakly contractible and `π₁(K) ≠ 1`; here `C = K` is not essentially `κ`-small. In `𝒮` the colimit of the constant diagram is a Kan replacement of `K` (§8.3.1), so there `F̄` is not a colimit diagram, as the form of (a) for `𝒮` says."
+      }
+     ]
     },
     {
      "id": "8.3.4",
@@ -3917,13 +3938,13 @@
       "where": "no locator; proved here from its *Needs:* items"
      },
      "prerequisites": [
-      "target:2.2.4",
       "target:10.1.4",
       "target:11.2.2",
       "target:13.1.2",
       "target:13.4.1",
       "roadmap:AdjointFunctorsAndLocalizations §2.1.2",
       "roadmap:AdjointFunctorsAndLocalizations §2.2.2",
+      "roadmap:AdjointFunctorsAndLocalizations §2.2.4",
       "roadmap:AdjointFunctorsAndLocalizations §6.1.4",
       "roadmap:Straightening §6.4.6",
       "roadmap:Straightening §6.7.1",
@@ -4107,9 +4128,10 @@
     "§4.1–§4.3",
     "§5.4",
     "§6.1–§6.3",
-    "§7.4"
+    "§7.4",
+    "§7.5.8"
    ],
-   "what": "cartesian and cocartesian edges and fibrations, locally cartesian fibrations, fiberwise criteria, covariant transport, relative joins, weighted nerves, holim→, scaffolds, cocartesian sections, exponentiability, base change and extension of cocartesian fibrations, path fibrations"
+   "what": "cartesian and cocartesian edges and fibrations, locally cartesian fibrations, fiberwise criteria, covariant transport, relative joins, weighted nerves, holim→, scaffolds, cocartesian sections, exponentiability, base change and extension of cocartesian fibrations, path fibrations, smallness of total spaces"
   },
   {
    "roadmap": "Straightening",
