@@ -1,0 +1,25 @@
+{
+ "review": {
+  "status": "accepted",
+  "reviewer": "independent-review-PRREVIEW-ThetaChainsOnDefiniteUnitaryGroups~16",
+  "head": "61d121e842e8854d3591475de975feec25b57dd5",
+  "pr": 3027,
+  "folder": "RiemannHypothesisForDirichletLFunctions/ThetaChainsOnDefiniteUnitaryGroups",
+  "date": "2026-12-12",
+  "findings": 0,
+  "blocking": 0,
+  "corrections": 1,
+  "format_notes": 1,
+  "notes": "incremental re-review of 11 changed lines since f89b300: the sentence added to the route of 3.1f (A ∩ B ⊂ Λ derived by hand from the first half of (S3); previous C01 repaired) and the four citations FiniteReductiveGroups §5.7 → §5.2 (the definition of the label of a character is in §5.2 at this head; no citation of §5.7 left). Seeded sample checked where it falls in the change (2.9a, 3.1f). Automatic checks all passed; depcheck 0 problems; Suggested.lean elaborates with no message and declares nothing. Description checked: one small correction (move of the label definition unstated); one format note carried.",
+  "text": "82c4847c906645ed",
+  "supplier_gaps": "add",
+  "carried": {
+   "from": "61d121e842e8854d3591475de975feec25b57dd5",
+   "head": "61d121e842e8854d3591475de975feec25b57dd5",
+   "findings": 1,
+   "lines": 0,
+   "folders": [],
+   "corrections": true
+  }
+ }
+}
