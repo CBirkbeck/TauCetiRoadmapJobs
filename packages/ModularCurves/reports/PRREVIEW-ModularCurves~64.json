@@ -1,0 +1,32 @@
+{
+ "review": {
+  "status": "accepted",
+  "reviewer": "independent-review-PRREVIEW-ModularCurves~64",
+  "head": "cccde23f3ba03e5c83bde3d98a0091271727708d",
+  "pr": 5442,
+  "folder": "ModularCurves",
+  "date": "2026-12-12",
+  "findings": 0,
+  "blocking": 0,
+  "corrections": 3,
+  "format_notes": 0,
+  "notes": "incremental re-review of 6 changed lines since 3460ee3. Checked: the two repairs (the closing paragraph of 3.2 against its Checks and the Needs of 3.2 and 4.2; the [NeZero N] binder of smoothOfRelativeDimension_one_yOne_structureMap against the pinned Tau Ceti, by #check and a probe), the title and description against the head, the overlap leads and the four unresolved-name leads. No target of the seeded sample falls in the changed text. Automatic checks all pass; Suggested.lean elaborates with sorry as the only warning (32); depcheck 0 problems. Small corrections: the restated theorem is already proved at the pin; the description's opening sentence omits that restatement; three Tau Ceti names in untouched text are absent at the pin.",
+  "text": "ae288dc40c7736c2",
+  "supplier_gaps": "add",
+  "carried": {
+   "from": "cccde23f3ba03e5c83bde3d98a0091271727708d",
+   "head": "93b25f942bcde4098a41d30e41bfe2a30aed48d1",
+   "findings": 3,
+   "lines": 67,
+   "folders": [
+    "ModularCurves"
+   ],
+   "corrections": true,
+   "onto": "801f782b31b2a8630f8e8ae093172668a60952b2"
+  },
+  "rewrote": {
+   "from": "97c85273718f6072",
+   "to": "899a7fc6c39dea05"
+  }
+ }
+}
