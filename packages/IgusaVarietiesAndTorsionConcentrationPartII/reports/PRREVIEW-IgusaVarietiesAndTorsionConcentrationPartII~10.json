@@ -1,0 +1,25 @@
+{
+ "review": {
+  "status": "accepted",
+  "reviewer": "independent-review-PRREVIEW-IgusaVarietiesAndTorsionConcentrationPartII~10",
+  "head": "4276caa3b63751d372e57a312043b34867830da5",
+  "pr": 4856,
+  "folder": "IgusaVarietiesAndTorsionConcentrationPartII",
+  "date": "2026-12-12",
+  "findings": 0,
+  "blocking": 0,
+  "corrections": 2,
+  "format_notes": 1,
+  "notes": "incremental re-review of 24 changed lines since 0383a67. Checked: the twelve AG2.2 -> AG2.3 citations of the Caraiani-Scholze discrete normalization against AutomorphicGaloisRepresentationsPartII at this head and on main (the section stands in Layer AG2.3 and states what is used); the three remaining AG2.2 citations (correctly left); the repair of the previous C01 (Scope and the Needs line of 11.9 now cite EndoscopicTransferAndUnitaryTraceComparison 6.30, whose text is identical to the one read before); the previous C02 (description now orders the conflicting heads, one sentence out of date). Seeded sample: only 11.9 has changed lines, no source locator changed. Automatic checks all passed; dependency check 0 problems, no UPWARD or CYCLE; Suggested.lean unchanged and elaborates with two sorry warnings only; no change outside the pull request's own roadmap folders. Two small corrections (description sentence out of date; three inherited supplier gaps) and one format note (extraction line numbers), none blocking.",
+  "text": "879ca67e5acbc3be",
+  "supplier_gaps": "add",
+  "carried": {
+   "from": "4276caa3b63751d372e57a312043b34867830da5",
+   "head": "4276caa3b63751d372e57a312043b34867830da5",
+   "findings": 2,
+   "lines": 0,
+   "folders": [],
+   "corrections": true
+  }
+ }
+}
