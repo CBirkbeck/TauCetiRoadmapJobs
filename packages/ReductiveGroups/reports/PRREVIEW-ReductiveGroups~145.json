@@ -1,0 +1,44 @@
+{
+ "review": {
+  "status": "accepted",
+  "reviewer": "independent-review-PRREVIEW-ReductiveGroups~145",
+  "head": "61d121e842e8854d3591475de975feec25b57dd5",
+  "pr": 3027,
+  "folder": "ReductiveGroups",
+  "date": "2026-12-12",
+  "findings": 0,
+  "blocking": 0,
+  "corrections": 4,
+  "format_notes": 1,
+  "notes": "review of the change against main: 584 changed lines since 8703658. Checked: every added or changed passage (7.5, 7C.6, 7a.1-7a.3, 7b.1, 7c.1, Layers 7h and 7i, 9D.1, the Layer 9E extension, the two new Lean theorems) recomputed on its Checks and degenerate cases; the seeded target 7.5 and 25 further locators read at the source (Steinberg 1965, Dudas-Michel, SGA 1); the other seeded targets (1.1, 7.1-7.4, 8.1, 8.2) lie in untouched text; 11 supplier citations resolved on main or at this head; 7 pinned declarations opened; the rename of the centraliser section from 7.1 to 7.5 followed through every citation; automatic checks all passed; dependency check 0 problems; Suggested.lean elaborates with sorry warnings only; one-tactic probe closes neither new theorem. Small corrections: ids 7a.1-7a.3 and 9D.1 also added by open pull request 4396 (second to merge renumbers); description still says 7.1 (a); order of the Coxeter product in the route of 7C.6; untouched text names a Tau Ceti declaration absent at the pin. One format note (SGA 1 locator) carried over.",
+  "text": "82c4847c906645ed",
+  "supplier_gaps": "add",
+  "carried": {
+   "from": "61d121e842e8854d3591475de975feec25b57dd5",
+   "head": "169115271b5609d73086cc15c1b66e7b80eb4679",
+   "findings": 3,
+   "lines": 8,
+   "folders": [
+    "ReductiveGroups"
+   ],
+   "corrections": true,
+   "onto": "4ba0539b81bfdb06df2174bb3a9ca9d30973b33f"
+  },
+  "deferred": [
+   {
+    "id": "D01",
+    "severity": "",
+    "title": "C01: the description must say that #4396 (and #4628 and #4629, which contain it) adds different sections to ReductiveGroups under the ids §§7a.1–7a.3 and §9D.1, and that this pull request, the second ",
+    "where": "the pull request description, whose prose is over the worker's length cap",
+    "raised": "PRREVIEW-ReductiveGroups~145"
+   },
+   {
+    "id": "D02",
+    "severity": "",
+    "title": "C02: in the OrbitMeasuresOnAdelicGroups paragraph, the sentence \"In ReductiveGroups the two theorems speak of the reduced subgroup of the centraliser, and the first does not state smoothness, which §7",
+    "where": "the pull request description, whose prose is over the worker's length cap",
+    "raised": "PRREVIEW-ReductiveGroups~145"
+   }
+  ]
+ }
+}
