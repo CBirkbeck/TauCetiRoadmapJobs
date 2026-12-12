@@ -1,0 +1,17 @@
+{
+ "review": {
+  "status": "needs_changes",
+  "reviewer": "independent-review-PRREVIEW-ExchangeableHypergraphs~1",
+  "head": "1be97fcff54af8e7245c4b46409554fa899db2ab",
+  "pr": 5467,
+  "folder": "ExchangeableHypergraphs",
+  "date": "2026-12-12",
+  "findings": 1,
+  "blocking": 1,
+  "corrections": 7,
+  "format_notes": 3,
+  "notes": "Full review. Sources: all 15 sampled targets checked; Austin 2008 read at 11 locators by printed page and Diaconis-Janson Theorem 5.3 read; Kallenberg 2005 paywalled (4 locators not verifiable). Adversarial table of 20 rows with computed values. 29 Tau Ceti and 11 Mathlib names opened at the pins. Dependency check clean (0 problems); no change outside the folder. Suggested.lean elaborates with five sorry warnings only; a probe statement shows the Layer 4-5 headlines are statable (R01, P2). Gate: two identifier hits set aside as false positives (Tau Ceti names sharing this roadmap's predicate name).",
+  "text": "16d72ef02bf099fd",
+  "supplier_gaps": "add"
+ }
+}
