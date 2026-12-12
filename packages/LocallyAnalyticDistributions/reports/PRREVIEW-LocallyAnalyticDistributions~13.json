@@ -1,0 +1,29 @@
+{
+ "review": {
+  "status": "accepted",
+  "reviewer": "independent-review-PRREVIEW-LocallyAnalyticDistributions~13",
+  "head": "82c8fb46b56b11a0a806f6582be6e63c2c9ea385",
+  "pr": 5289,
+  "folder": "LocallyAnalyticDistributions",
+  "date": "2026-12-12",
+  "findings": 0,
+  "blocking": 0,
+  "corrections": 1,
+  "format_notes": 1,
+  "notes": "incremental re-review of 0 changed lines since a9e64ea; checked the pull request's title and description against this head (counts 41, 35 units in 12 suppliers, 24 READMEs and 4 Lean files; the row and notes on this folder; the consumer's five uses and kept tokens; the K^(I) example recomputed), the previous C01 (repaired) and N01 (carried as a format note); one small correction: the description quotes the consumer's contract as an 'if and only if' it does not contain. Automatic checks all passed; dependency check 0 problems; Suggested.lean elaborates with four sorry warnings only. Seeded sample not re-read: no passage of the folder changed.",
+  "text": "1d345d02f91ddbc4",
+  "supplier_gaps": "add",
+  "carried": {
+   "from": "82c8fb46b56b11a0a806f6582be6e63c2c9ea385",
+   "head": "82c8fb46b56b11a0a806f6582be6e63c2c9ea385",
+   "findings": 1,
+   "lines": 0,
+   "folders": [],
+   "corrections": true
+  },
+  "rewrote": {
+   "from": "1ea97252243cb6f6",
+   "to": "1d345d02f91ddbc4"
+  }
+ }
+}
