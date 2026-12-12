@@ -1,0 +1,28 @@
+{
+ "review": {
+  "status": "accepted",
+  "reviewer": "independent-review-PRREVIEW-EnhancedDerivedSheaves~47",
+  "head": "0b329ad17094c9b51d8ff643883d57347846d095",
+  "pr": 5481,
+  "folder": "EnhancedDerivedSheaves",
+  "date": "2026-12-12",
+  "findings": 0,
+  "blocking": 0,
+  "corrections": 1,
+  "format_notes": 2,
+  "notes": "review of the change against main: 36 changed lines since d39b787. Checked the supplier addition §E5:abstract.6 and the added downstream-consumer line: both findings of the previous review are repaired (involution of Cat∞ through opposites of marked simplicial sets with supplied inputs; pairings, duality functors and the duality pairing stated as targets). 18 HA locators read in the text, all correct; 6 Checks recomputed; 8 Needs citations resolved on main (GeneralizedCohomology G2.11 through BordismFormalGroups F6.5) and at the pins (Mathlib SSet.opFunctor, Tau Ceti MarkedSSet.mapSharp). Automatic checks all passed; depcheck 0 problems; Suggested.lean elaborates with sorry warnings only. The seeded sample (0.1–0.4) lies outside the change. One small correction (the route does not identify the structure on the source of the lax duality functor with the opposite structure), two format notes (id also added by #3923; twelve HA locators stand only in the new section, verified and treated as form). For the humans: open #5273 Straightening §§7.1–7.2 also plans twisted arrows and the involution of Cat∞.",
+  "text": "4cc4ef945cc4e831",
+  "supplier_gaps": "add",
+  "carried": {
+   "from": "0b329ad17094c9b51d8ff643883d57347846d095",
+   "head": "303b33515ea52a7066bd8240f99a7e19663c31c9",
+   "findings": 1,
+   "lines": 2,
+   "folders": [
+    "EnhancedDerivedSheaves"
+   ],
+   "corrections": true,
+   "onto": "a0c7a7291e3b946550a31782a2c393be3aa79532"
+  }
+ }
+}
