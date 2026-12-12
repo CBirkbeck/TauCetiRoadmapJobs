@@ -468,5 +468,6 @@ WeakFactorizationOfBirationalMaps
 PresentableNCategories
 StefanichRings
 AdjointFunctorsAndLocalizations
+LimitsColimitsAndKanExtensions
 SingularRicciFlows
 DiffeomorphismGroupsOfThreeManifolds
