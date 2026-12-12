@@ -1,0 +1,25 @@
+{
+ "review": {
+  "status": "accepted",
+  "reviewer": "independent-review-PRREVIEW-KatoEulerSystems~24",
+  "head": "61d121e842e8854d3591475de975feec25b57dd5",
+  "pr": 3027,
+  "folder": "KatoEulerSystems",
+  "date": "2026-12-12",
+  "findings": 0,
+  "blocking": 0,
+  "corrections": 1,
+  "format_notes": 1,
+  "notes": "incremental re-review of 139 changed lines since dd70a50: all 139 are main's text brought in by a merge (0.2, 2.3, 3.3 convention paragraphs, supplier-contract paragraphs, the Galois/Basic.lean path and import, generated STATUS.md and PROGRESS.md); the pull request's own change (section 4.1a) is line for line the one accepted at dd70a50. Checked: 17 supplier citations of the changed sections resolved on main; the row convention of 0.2 and the Gauss-sum descent of 3.3 recomputed; Brown-Ghate Theorem 3.3.1 reread; the Tau Ceti file at the pin; dependency check 0 problems; Suggested.lean elaborates with two sorry warnings only; automatic checks all passed; trial merge with the open revision #5337 conflicts in one Dependencies line (small correction C01); the seeded sample meets no changed passage; previous format note carried.",
+  "text": "82c4847c906645ed",
+  "supplier_gaps": "add",
+  "carried": {
+   "from": "61d121e842e8854d3591475de975feec25b57dd5",
+   "head": "61d121e842e8854d3591475de975feec25b57dd5",
+   "findings": 1,
+   "lines": 0,
+   "folders": [],
+   "corrections": true
+  }
+ }
+}
