@@ -1,0 +1,37 @@
+{
+ "review": {
+  "status": "accepted",
+  "reviewer": "independent-review-PRREVIEW-GeometryOfNumbersAndQuadraticArithmetic~37",
+  "head": "382c87f18e9e211f6e3e2f581d8d8341205fb00b",
+  "pr": 3027,
+  "folder": "GeometryOfNumbersAndQuadraticArithmetic",
+  "date": "2026-12-12",
+  "findings": 0,
+  "blocking": 0,
+  "corrections": 3,
+  "format_notes": 1,
+  "notes": "incremental re-review of 36 changed lines since 61d121e. Checked: each of the 18 changed README lines against the previous head (AdelicAlgebraicGroups ids AA.n rewritten as Layer n, §3.4, §4.2; the Needs line of 3.3.1 names TauCeti.IntegralLattice.IsPosDef.finite_isometry; one Needs list reordered); every rewritten citation resolved in AdelicAlgebraicGroups at this head and on main, with the hypotheses of class-number-finite and strong-approximation-sufficiency compared with their use in 2.4.7; the Tau Ceti declaration opened at the pin; Suggested.lean unchanged and elaborated (23 sorry warnings, no error); automatic checks all passed; dependency check 0 problems; no change outside the pull request's own roadmap folders; the description's sentence on this roadmap agrees with the head. The seeded sample has no statement or locator in the changed lines. Previous review had no finding; its three small corrections and one format note are carried over; deferred finding D01 found resolved at this head.",
+  "text": "80b82e25eca050f3",
+  "supplier_gaps": "add",
+  "carried": {
+   "from": "382c87f18e9e211f6e3e2f581d8d8341205fb00b",
+   "head": "d42aebb26a569b1ac3072d4de790c33cec7ea3f6",
+   "findings": 3,
+   "lines": 14,
+   "folders": [
+    "GeometryOfNumbersAndQuadraticArithmetic"
+   ],
+   "corrections": true,
+   "onto": "7acc3a1dfed6c314d1a36e9d7e34cc535849b869"
+  },
+  "deferred": [
+   {
+    "id": "D01",
+    "severity": "",
+    "title": "C02: The renumbering has to happen in ReductiveGroups Layer 9D, when whichever of this pull request, #4396, #4628 and #4629 merges second is rebased: it gives its own §9D.1 the next free id.",
+    "where": "ReductiveGroups Layer 9D, renumbered by whichever adding pull request merges second",
+    "raised": "PRREVIEW-GeometryOfNumbersAndQuadraticArithmetic~37"
+   }
+  ]
+ }
+}
