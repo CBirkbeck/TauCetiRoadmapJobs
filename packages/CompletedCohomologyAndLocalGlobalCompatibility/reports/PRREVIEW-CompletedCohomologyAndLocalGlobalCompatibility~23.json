@@ -1,0 +1,17 @@
+{
+ "review": {
+  "status": "accepted",
+  "reviewer": "independent-review-PRREVIEW-CompletedCohomologyAndLocalGlobalCompatibility~23",
+  "head": "21ea728b777d378c402ac1151e77a295b772124f",
+  "pr": 5277,
+  "folder": "CompletedCohomologyAndLocalGlobalCompatibility",
+  "date": "2026-12-12",
+  "findings": 0,
+  "blocking": 0,
+  "corrections": 0,
+  "format_notes": 1,
+  "notes": "incremental re-review of 16 changed lines since 010f360: the three small corrections of the previous review are repaired (sign of the group action in three sentences of §5.1 recomputed on n=1, F=Q_5; ArithmeticGaloisDuality §D7.5 opened and found to state the local Tate duality §5.15 uses; description note covers §§5.14-5.15); title and description checked against this head (31 units in 15 suppliers, 23 README and 3 Lean files, seven corrected sentences, new supplier named); no seeded sample target lies in the changed passages; automatic checks all passed; dependency check 0 problems, no new cycle through the new supplier; Suggested.lean elaborates (exit 0, no declarations); one carried format note (EP 2.16 is a definition).",
+  "text": "0addb823136ba666",
+  "supplier_gaps": "add"
+ }
+}
