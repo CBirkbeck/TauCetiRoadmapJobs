@@ -216,8 +216,8 @@ paragraph after Theorem 7.1, p. 60).
 
 - For a field k and κ uncountable, `k[x]` over Gest(D(k)) is κ-presented, its underlying object `⊕_ℕ k` being a
   countable colimit of compact objects.
-- For `|I| ≥ κ`, `k[x_i : i ∈ I]` over Gest(D(k)) is not κ-presented: its underlying vector space has dimension
-  `|I|` and is not κ-compact in `D(k)` (PresentableNCategories §5.5, Checks).
+- For κ uncountable and `|I| ≥ κ`, `k[x_i : i ∈ I]` over Gest(D(k)) is not κ-presented: its underlying vector space
+  has dimension `|I|` and is not κ-compact in `D(k)` (PresentableNCategories §5.5, Checks).
 
 ### 0.5 Base change
 
@@ -347,12 +347,18 @@ the inverses of the transition equivalences; so it is the limit of the same diag
 in `1Pr` for κ uncountable (PresentableNCategories §1.3). The colimit functor `Fun(F, C) → C` is then left adjoint
 to the constant functor, both being κ-good. For a general N, `Fun(M, N) ≃ Fun(M, Ani) ⊗ N` (PresentableNCategories
 §2.2), and for an object x of `Fun(M, N)` the `Fun(M, 1Pr)`-linear functor `c ↦ c ⊗ x` carries the unit to x and
-the adjunctions of the case N = `1Pr` to those of x, through the pseudofunctors it induces on homotopy bicategories
-(PresentableNCategories §7.2; Mathlib `CategoryTheory.Pseudofunctor.mapAdjunction`).
+the adjunctions of the case N = `1Pr` to those of x, through a pseudofunctor `h₂^κ(Fun(M, 1Pr)) → h₂^κ(Fun(M, N))`
+(Mathlib `CategoryTheory.Pseudofunctor.mapAdjunction`). The functor `c ↦ c ⊗ x` preserves colimits and is
+`1Pr`-linear, but it is κ-good only when x is κ-compact (for N = `1Pr`, M = ∗ and x = `Fun(I, Ani)` with `|I| ≥ κ`
+it is not, PresentableNCategories §1.5, Examples), so the pseudofunctor is built here as PresentableNCategories §7.2
+builds it for morphisms of `2Pr`, from the maps of internal Homs that PresentableNCategories §3.5 (first bullet) gives
+for every linear colimit-preserving functor; these maps are morphisms of `1Pr`, hence κ-good, so they carry κ-compact
+1-cells to κ-compact 1-cells.
 
 *Needs:* PresentableNCategories §1.3 (κ-small limits in `Pr^L_κ` computed in `Cat∞`), §1.4 (colimits in `Pr^L_κ` as
 limits along right adjoints), §1.5, §2.2 (the tensor product `Fun(K, Ani) ⊗ D ≃ Fun(K, D)`), §3.4 (module base change
-in `Mod_C(Pr^L_κ)`), §5.1, §§7.1–7.2, §7.4; Mathlib `CategoryTheory.Pseudofunctor.mapAdjunction`.
+in `Mod_C(Pr^L_κ)`), §3.5 (first bullet: the maps of internal Homs induced by a linear colimit-preserving functor),
+§5.1, §§7.1–7.2, §7.4; Mathlib `CategoryTheory.Pseudofunctor.mapAdjunction`.
 
 **Checks.**
 
@@ -747,9 +753,9 @@ coalgebra and its dual); RationalAnalyticPrismatization §0.4 (the case of uncou
 **Checks.**
 
 - The identity is n-suave for every n, with `(A/A)^!_m = 1` and the counit the identity.
-- `G_a = Gest(D(k[x]))` over `Gest(D(k))` is not 0-suave: at m = 1 the unit is `− ⊗_k k[x] : D(k) → D(k[x])`, which
-  does not preserve the product `∏_ℕ k`, as `(∏_ℕ k) ⊗_k k[x] ≠ ∏_ℕ k[x]`, so it has no left adjoint (Gest §8.6,
-  p. 67).
+- `G_a = Gest(D(k[x]))` over `Gest(D(k))` (Gest §8.6, p. 67) is not 0-suave, as RationalAnalyticPrismatization
+  §0.4 (Checks) also finds: at m = 1 the unit is `− ⊗_k k[x] : D(k) → D(k[x])`, which does not preserve the product
+  `∏_ℕ k`, as `(∏_ℕ k) ⊗_k k[x] ≠ ∏_ℕ k[x]`, so it has no left adjoint.
 - For κ uncountable, `Gest(D(k × k))` over `Gest(D(k))` is 0-suave: at m = 1 the unit is the diagonal
   `D(k) → D(k) × D(k)`, with left adjoint the sum, so `(B/A)^!_0 = k ⊕ k`, the coalgebra whose dual is the algebra
   `(B/A)_0 = k × k`. The map is κ-presented and 0-affine, hence 0-proper (§3.4) and 1-étale (§4.7, below), which gives
@@ -861,8 +867,9 @@ colimits in `nPr` (PresentableNCategories, Conventions).
 
 ### Examples
 
-- Over `Gest(D(k))`, the affine line `G_a` is 0-affine, 0-proper and 1-étale and not 0-suave; `Gest(D(k × k))` is
-  0-affine, 0-proper and 0-étale; the empty Gestalt is 0-affine and 0-étale (Gest §§8.1–8.3, 8.6, pp. 66–67).
+- Over `Gest(D(k))`, the affine line `G_a` is 0-affine, 0-proper and 1-étale (Gest §8.6, p. 67) and not 0-suave
+  (§4.2, Checks); `Gest(D(k × k))` is 0-affine, 0-proper and 0-étale; the empty Gestalt is 0-affine and 0-étale (Gest
+  §§8.1–8.3, p. 66).
 
 ### Dependencies
 
@@ -961,10 +968,13 @@ limit is a finite product; over `B(G)` it is group cohomology, exact because `|G
 pullback `D(R) → Fun(B^j(G), D(R))` is an equivalence, the R-chains of `B^{j−1}(G)` being R; over the empty anima
 `Fun(∅, D(R))` is the zero ∞-category, whose object goes to the zero object; over a point the limit is the
 identity. Two facts about `D(R)` used here are proved here: for a finite group G whose order is invertible in R,
-the homotopy invariants `Fun(B(G), D(R)) → D(R)` agree with the homotopy orbits through the norm map, so they preserve
-colimits and κ-compact objects and are `D(R)`-linear; and for j ≥ 2 pullback `D(R) → Fun(B^j(G), D(R))` is an
-equivalence, local systems on the connected anima `B^j(G)` being modules over the R-chains of its loop anima
-`B^{j−1}(G)`, which are R because the reduced R-homology of `B^{j−1}(G)` vanishes when `|G|` is invertible in R.
+the homotopy invariants `Fun(B(G), D(R)) → D(R)` preserve colimits and κ-compact objects and are `D(R)`-linear,
+because the trivial module R is the summand of `R[G]` cut out by the idempotent `e = |G|⁻¹ Σ_{g ∈ G} g`, so that the
+invariants of a local system, a module over `R[G]`, are the retract cut out by e of its underlying object, naturally,
+and passing to the underlying object has these three properties, `R[G]` being finite free over R; and for j ≥ 2
+pullback `D(R) → Fun(B^j(G), D(R))` is an equivalence, local systems on the connected anima `B^j(G)` being modules
+over the R-chains of its loop anima `B^{j−1}(G)`, which are R because the reduced R-homology of `B^{j−1}(G)` vanishes
+when `|G|` is invertible in R.
 
 For (b), argue by induction on n. At n = 0, the relative algebra of `B(G)_X` is `R^{hG} = R`, so a 0-affine `B(G)_X`
 would be X, while `Fun(B(G), D(R)) ≠ D(R)`. For n ≥ 1, if `B^{n+1}(G)_X` were n-affine over X, its diagonal, which is
@@ -974,7 +984,7 @@ inclusion of a point into `ℕ_X`, which is 1-affine (§5.4, §2.2 (iii)); so if
 every summand would be `max(n, 1)`-affine, against (b) for N = `max(n, 1)`. Over the initial ring, X itself is
 1-affine (§2.1, Checks), and left cancellation (§2.2 (iii)) reduces to the case over X.
 
-*Needs:* §§1.3, 2.1–2.2, 5.2–5.4; PresentableNCategories §3.1 (Checks) and Layer 0 (Examples) (`D(R)` is a
+*Needs:* §§1.3, 2.1–2.2, 3.1, 3.3, 5.2–5.4; PresentableNCategories §3.1 (Checks) and Layer 0 (Examples) (`D(R)` is a
 commutative algebra of `1Pr`); EnhancedDerivedSheaves §E1.3 (*enhancedDerived*), §E5:abstract.4
 (*derivedTensor_symmetricMonoidal*).
 
@@ -990,7 +1000,7 @@ commutative algebra of `1Pr`); EnhancedDerivedSheaves §E1.3 (*enhancedDerived*)
 ### Examples
 
 - Over `Gest(D(k))`, the empty Gestalt, finite sets, the affine line and `Gest(D(k × k))` are 0-affine; ℕ is 1-affine
-  and not 0-affine over `Gest(D(ℚ))`; `B^{n+1}(ℤ/2)` is 0-proper and not n-affine.
+  and not 0-affine over `Gest(D(ℚ))`; `B^{n+1}(ℤ/2)` is 0-proper and not n-affine over `Gest(D(ℚ))`.
 
 ### Dependencies
 
@@ -1089,19 +1099,19 @@ Proposition 6.6 (§0.2); n-prim and n-proper maps, Propositions 6.10 and 6.13 an
 n-suave and n-étale maps and Propositions 6.18, 6.20 and 6.21 (§0.4). This roadmap consumes them for every
 uncountable κ: §§0.3, 2.2, 3.2, 3.4, 3.7, 4.3, 4.4 and 4.7 above cite these results by their parts.
 
-This roadmap owns, as kept variants of those definitions that agree with them for uncountable κ: the definitions of
-Layer 0, of the five classes (§§2.1, 3.1, 3.3, 4.2, 4.4) and the laws of §§1.1, 1.2 and 1.6 for every regular κ, and
-the limit description of Stefanich algebras over a base for every regular κ (§0.3); rigidity for every commutative
-algebra of an object of `CAlg(2Pr)` (§3.6), where RationalAnalyticPrismatization §0.3 states it for `(B/A)_1`; and the
-relative algebras of filtered colimits of n-prim algebras in `CAlg(A_{m+1})` (§3.2 (ii)), where the notes and that
-section print `CAlg(A_m)`. It owns outright: the naturality and transitivity of relative algebras (§0.2); κ-presented
-algebras (§0.4); base change and its comparison maps (§§0.5, 4.3); the relative algebras of limits and the effect of
-shifting on the five classes (§§1.2, 1.6); Gestalten of κ-small anima (§1.3); full faithfulness on dualizable objects
-for Stefanich rings (§1.5); the affine truncation (§2.1); iterated diagonals as cotensors with spheres (§3.3);
-lowering the level of affineness along a section (§3.5); the comparison of rigidity with *IsRigid* (§3.6); the
-coalgebras of suave maps and their duals (§4.2); limits of n-suave algebras (§4.5); linear adjoints preserving
-dualizable objects (§4.6); 1-affineness, diagonals, and the affineness of Gestalten of anima, sets and classifying
-anima (Layer 5); and the two bridges of Layer 6.
+This roadmap owns these forms of results of those sections: the definitions of Layer 0, of the five classes (§§2.1,
+3.1, 3.3, 4.2, 4.4) and the laws of §§1.1, 1.2 and 1.6, stated here for every regular κ and agreeing with those
+sections for uncountable κ, and the limit description of Stefanich algebras over a base for every regular κ (§0.3);
+rigidity for every commutative algebra of an object of `CAlg(2Pr)` (§3.6), where RationalAnalyticPrismatization §0.3
+states it for `(B/A)_1`; and the relative algebras of filtered colimits of n-prim algebras in `CAlg(A_{m+1})`
+(§3.2 (ii)), where the notes and that section print `CAlg(A_m)`. It owns outright: the naturality and transitivity of
+relative algebras (§0.2); κ-presented algebras (§0.4); base change and its comparison maps (§§0.5, 4.3); the relative
+algebras of limits and the effect of shifting on the five classes (§§1.2, 1.6); Gestalten of κ-small anima (§1.3);
+full faithfulness on dualizable objects for Stefanich rings (§1.5); the affine truncation (§2.1); iterated diagonals
+as cotensors with spheres (§3.3); lowering the level of affineness along a section (§3.5); the comparison of rigidity
+with *IsRigid* (§3.6); the coalgebras of suave maps and their duals (§4.2); limits of n-suave algebras (§4.5); linear
+adjoints preserving dualizable objects (§4.6); 1-affineness, diagonals, and the affineness of Gestalten of anima, sets
+and classifying anima (Layer 5); and the two bridges of Layer 6.
 
 Sections stated here at the generality of another roadmap. §§1.4, 1.7 and 4.1 state facts about presentable
 2-categories and symmetric monoidal presentable n-categories, at the generality of PresentableNCategories, which does
@@ -1117,25 +1127,25 @@ Coincidences and deferrals:
   terminal sequence. §0.1 above cites that section and does not restate it; the case n = 1 of the insertions is Gest
   Remark 3.14 (§1.1).
 - RationalAnalyticPrismatization, Layer 0, states for the uncountable cardinal it fixes the following results. The
-  sections above cite its theorems and keep its definitions as variants for every regular κ, as the last column
+  sections above cite its theorems and state its definitions again for every regular κ, as the last column
   says.
 
 | RationalAnalyticPrismatization | Gest | Here | Relation |
 | --- | --- | --- | --- |
 | Conventions, indexing of `A_n`, `O(X)_n`, "κ-presented" | Definition 6.1, p. 47; §7.4, p. 65; p. 60 | Conventions, §§0.1, 0.4 | same indexing; κ-presented algebras characterized in §0.4 |
-| §0.1, `StRing` (colimit, limit, sequences) | Definitions 3.13, 6.1, pp. 28, 47 | §0.1, citing PresentableNCategories §5.3 | kept variant: every regular κ |
-| §0.1, Gestalten, `Gest(A)`, `O(X)_n` | Definition 1.26, p. 14 | §0.1 | kept variant: every regular κ |
-| §0.1, maps, `f^*_{n−1}`, `f_{n−1,*}`, `(B/A)_n` | p. 47 | §0.2 | kept variant: every regular κ; naturality and transitivity added |
-| §0.1, Proposition 6.2 | Proposition 6.2, pp. 47–48 | §0.3 | cited; the limit description kept for every regular κ |
-| §0.1, laws: initial ring, `Gest(C)` | p. 47; Remark 3.14, p. 28 | §1.1 | kept variant: every regular κ |
-| §0.1, law: levelwise limits | §6.2, p. 50 | §1.2 | kept variant: every regular κ, with relative algebras |
-| §0.1, law: shifting | Proposition 6.4, p. 49 | §1.6 | kept variant: every regular κ, with the effect on the five classes |
+| §0.1, `StRing` (colimit, limit, sequences) | Definitions 3.13, 6.1, pp. 28, 47 | §0.1, citing PresentableNCategories §5.3 | stated here for every regular κ; agrees for uncountable κ |
+| §0.1, Gestalten, `Gest(A)`, `O(X)_n` | Definition 1.26, p. 14 | §0.1 | stated here for every regular κ; agrees for uncountable κ |
+| §0.1, maps, `f^*_{n−1}`, `f_{n−1,*}`, `(B/A)_n` | p. 47 | §0.2 | stated here for every regular κ; agrees for uncountable κ; naturality and transitivity added |
+| §0.1, Proposition 6.2 | Proposition 6.2, pp. 47–48 | §0.3 | cited; the limit description stated here for every regular κ |
+| §0.1, laws: initial ring, `Gest(C)` | p. 47; Remark 3.14, p. 28 | §1.1 | stated here for every regular κ; agrees for uncountable κ |
+| §0.1, law: levelwise limits | §6.2, p. 50 | §1.2 | stated here for every regular κ, with relative algebras; agrees for uncountable κ |
+| §0.1, law: shifting | Proposition 6.4, p. 49 | §1.6 | stated here for every regular κ, with the effect on the five classes; agrees for uncountable κ |
 | §0.1, Check on the terminal ring | §8.2, p. 66 | §1.2, Checks | same |
-| §0.2, n-affine maps and Proposition 6.6 | Definition 6.5, Proposition 6.6, pp. 50–51 | §§2.1–2.2 | definition kept for every regular κ, with its reformulation internal to `A_{m+2}`; Proposition 6.6 cited |
+| §0.2, n-affine maps and Proposition 6.6 | Definition 6.5, Proposition 6.6, pp. 50–51 | §§2.1–2.2 | definition stated here for every regular κ, with its reformulation internal to `A_{m+2}`; Proposition 6.6 cited |
 | §0.2, Checks | Warning 6.7, §8.2, Remark 5.6 | §2.1, Checks; §5.5 | the Checks on ∗ → B²G_m and on the infinite-dimensional affine space are not taken (below) |
-| §0.3, n-prim and n-proper maps, Propositions 6.10, 6.13, 6.14 | pp. 52–55 | §§3.1–3.4, 3.6–3.7 | definitions kept for every regular κ, rigidity for every object of `CAlg(2Pr)`; propositions cited, the relative algebras of 6.10 (ii) stated here in `CAlg(A_{m+1})` |
+| §0.3, n-prim and n-proper maps, Propositions 6.10, 6.13, 6.14 | pp. 52–55 | §§3.1–3.4, 3.6–3.7 | definitions stated here for every regular κ, rigidity for every object of `CAlg(2Pr)`; propositions cited, the relative algebras of 6.10 (ii) stated here in `CAlg(A_{m+1})` |
 | §0.3, Check on de Rham stacks | p. 53 | §3.7, Checks | replaced by a 1-affine Gestalt that is 0-prim and not 0-proper |
-| §0.4, n-suave and n-étale maps, Propositions 6.18, 6.20, 6.21, Lemma 6.22 | pp. 56–59 | §§4.2–4.7 | definitions kept for every regular κ; propositions cited; Lemma 6.22 stated in general (§4.6) |
+| §0.4, n-suave and n-étale maps, Propositions 6.18, 6.20, 6.21, Lemma 6.22 | pp. 56–59 | §§4.2–4.7 | definitions stated here for every regular κ; propositions cited; Lemma 6.22 stated in general (§4.6) |
 | §0.4, Checks on the identity, the affine line, the empty Gestalt | §§8.1, 8.2, 8.6, pp. 66–67 | §§4.2, 4.5, 4.7, Checks | same |
 | §0.4, Check comparing with AnalyticStacks §7.3 | RC26a Remark 2.5.2 | §6.2 | extended to the six two-level classes |
 | Layer 0 Examples, first sentence | §§8.2, 8.6 | Layer 4, Examples | without the projective line |
@@ -1206,7 +1216,8 @@ Coincidences and deferrals:
 - §3.1 (a commutative algebra of `Pr^L_κ` is one of `Pr^L_λ` for λ ≥ κ, and its Check that `D(R)` is a commutative
   algebra of `Pr^L_{ℵ₀}`), §3.2 (module ∞-categories and κ-good extension of scalars), §3.3 (for uncountable κ, an algebra is κ-compact exactly
   when its underlying object is), §3.4 (`CAlg(Mod_A(C)) ≃ CAlg(C)_{A/}`, `Mod_B(Mod_A(C)) ≃ Mod_B(C)`, the linear
-  ∞-categories `Mod_C(Pr^L_κ)`), §3.5 (internal Homs of a linear ∞-category), §4.1 (`A ↦ Mod_A(C)`, fully faithful,
+  ∞-categories `Mod_C(Pr^L_κ)`), §3.5 (internal Homs of a linear ∞-category, and the maps between them that a linear
+  colimit-preserving functor induces, compatible with composition and units), §4.1 (`A ↦ Mod_A(C)`, fully faithful,
   κ-good, with right adjoint `End(1)` and compatible with base change).
 - §5.1 (the tower `nPr`, its maps and forgetful functors, `End_{nPr}(1) = (n−1)Pr`), §5.2 (the embeddings
   `C ↦ Mod_C(nPr)`), §5.3 (the colimit `StRing`, its limit and sequence descriptions, the insertions, the Checks on the
@@ -1227,8 +1238,8 @@ Coincidences and deferrals:
   symmetric monoidal ∞-categories C and D, the opposite `Cᵒᵖ` is symmetric monoidal with the tensor product of C on
   objects, through the involution of `Cat∞` (HA Remark 2.4.2.7, p. 294), and the commutative coalgebras of C are
   `CAlg(Cᵒᵖ)ᵒᵖ`, the commutative analogue of the associative coalgebras `Alg(Cᵒᵖ)ᵒᵖ` of HA Remark 5.2.2.19, p. 828;
-  if a symmetric monoidal `F : C → D` has a left adjoint L, then `Lᵒᵖ`,
-  the right adjoint of `Fᵒᵖ`, is lax symmetric monoidal and L carries commutative coalgebras of D to commutative
+  if a symmetric monoidal `F : C → D` has a left adjoint L, then `Lᵒᵖ`, the right adjoint of `Fᵒᵖ`, is lax symmetric
+  monoidal, so that L is oplax symmetric monoidal, and L carries commutative coalgebras of D to commutative
   coalgebras of C (HA Corollary 7.3.2.7, p. 1292); and if C is closed, `X ↦ [X, 1]` is a lax symmetric monoidal functor
   `Cᵒᵖ → C`, strong on dualizable objects, carrying commutative coalgebras to commutative algebras (HA Remark 5.2.2.25,
   p. 830; Remarks 5.2.5.8 and 5.2.5.10, pp. 860–861). Used in the Conventions and §§4.2, 4.3 and 4.5.
