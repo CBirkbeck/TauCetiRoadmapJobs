@@ -96,7 +96,7 @@ authors = "J. Lurie"
 title = "Higher Algebra"
 year = 2017
 locator_scheme = "theorem"
-locator = "Remark 2.4.2.7; Remark 5.2.2.19; Remarks 5.2.5.8 and 5.2.5.10; Corollary 7.3.2.7"
+locator = "Remark 2.4.2.7; Remark 5.2.2.19; Remark 5.2.2.25; Remarks 5.2.5.8 and 5.2.5.10; Corollary 7.3.2.7"
 url = "https://www.math.ias.edu/~lurie/papers/HA.pdf"
 fetched_from = "https://www.math.ias.edu/~lurie/papers/HA.pdf"
 fetched_at = "2026-12-12T02:08:40Z"
@@ -104,5 +104,5 @@ sha256 = "112b145a95a62daefb8275851cac9ab6430004cfc8f751a33a8d981fd7ad68c3"
 licence_class = "author-page"
 status = "certified"
 accessed = "2026-12-12"
-version_note = "author version of 18 September 2017 on the author's page; printed page numbers equal PDF page numbers (Remark 2.4.2.7 on p. 294, Remark 5.2.2.19 on p. 828, Remarks 5.2.5.8 and 5.2.5.10 on pp. 860-861, Corollary 7.3.2.7 on p. 1292). Same file (same sha256) as the HA entry of AnalyticStacks. Remarks 5.2.5.8-5.2.5.10 are stated for monoidal infinity-categories; section 4.8 uses their form over the commutative operad."
-cited_for = ["the symmetric monoidal structure on the opposite infinity-category and commutative coalgebras as algebras of the opposite (Remarks 2.4.2.7, 5.2.2.19), for section 4.8 (a)", "left adjoints of symmetric monoidal functors are oplax, from relative right adjoints of operad maps (Corollary 7.3.2.7), for section 4.8 (b)", "internal duals Hom(-, 1) as a lax monoidal functor (Remarks 5.2.5.8 and 5.2.5.10), for section 4.8 (c)"]
+version_note = "author version of 18 September 2017 on the author's page; printed page numbers equal PDF page numbers (Remark 2.4.2.7 on p. 294, Remark 5.2.2.19 on p. 828, Remark 5.2.2.25 on p. 830, Remarks 5.2.5.8 and 5.2.5.10 on pp. 860-861, Corollary 7.3.2.7 on p. 1292). Same file (same sha256) as the HA entry of AnalyticStacks. Remarks 5.2.5.8-5.2.5.10 are stated for monoidal infinity-categories; Remark 5.2.2.25 is stated for E_k-monoidal pairings, with E_infinity the commutative operad (Notation 5.1.1.6), which is the form the supplier addition EnhancedDerivedSheaves E5:abstract.6 uses."
+cited_for = ["the symmetric monoidal structure on the opposite infinity-category and commutative coalgebras as algebras of the opposite (Remarks 2.4.2.7, 5.2.2.19), for the supplier addition EnhancedDerivedSheaves E5:abstract.6 (oppositeSymmetricMonoidal, commutativeCoalgebras), cited in the Conventions and sections 4.2, 4.3, 4.5", "left adjoints of symmetric monoidal functors are oplax, from relative right adjoints of operad maps (Corollary 7.3.2.7), for EnhancedDerivedSheaves E5:abstract.6 (oplaxLeftAdjoint), cited in sections 4.2, 4.3", "internal duals [-, 1] as a lax symmetric monoidal functor (Remark 5.2.2.25 for E_k-monoidal pairings with k = infinity; Remarks 5.2.5.8 and 5.2.5.10), for EnhancedDerivedSheaves E5:abstract.6 (internalDualLax), cited in section 4.2"]

@@ -1,0 +1,32 @@
+{
+  "additions": [
+    {
+      "slug": "local-systems-in-presentable-2-categories",
+      "supplier": "StefanichRings",
+      "layer": "Layer 1: Limits, shifting and lemmas on presentable 2-categories",
+      "id": "1.4",
+      "title": "Local systems over κ-small anima in presentable 2-categories"
+    },
+    {
+      "slug": "adjoints-and-colimits-in-presentable-2-categories",
+      "supplier": "StefanichRings",
+      "layer": "Layer 1: Limits, shifting and lemmas on presentable 2-categories",
+      "id": "1.7",
+      "title": "Adjoints and κ-small limits and colimits in presentable 2-categories"
+    },
+    {
+      "slug": "duals-and-adjoints-in-presentable-n-categories",
+      "supplier": "StefanichRings",
+      "layer": "Layer 4: n-suave and n-étale maps and ambidexterity",
+      "id": "4.1",
+      "title": "Duals and adjoints in symmetric monoidal presentable n-categories"
+    },
+    {
+      "slug": "opposite-monoidal-structures-and-oplax-adjoints",
+      "supplier": "EnhancedDerivedSheaves",
+      "layer": "Layer E5:abstract: The monoidal stable categorical baseline",
+      "id": "E5:abstract.6",
+      "title": "Opposite symmetric monoidal structures, oplax left adjoints and internal duals"
+    }
+  ]
+}
