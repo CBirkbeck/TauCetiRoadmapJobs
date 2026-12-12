@@ -1,0 +1,17 @@
+{
+ "review": {
+  "status": "accepted",
+  "reviewer": "independent-review-PRREVIEW-AsymptoticExpansions~22",
+  "head": "382c87f18e9e211f6e3e2f581d8d8341205fb00b",
+  "pr": 3027,
+  "folder": "AsymptoticExpansions",
+  "date": "2026-12-12",
+  "findings": 0,
+  "blocking": 0,
+  "corrections": 0,
+  "format_notes": 0,
+  "notes": "incremental re-review of 49 changed lines since 61d121e. Checked: the previous R01 is repaired (4.1a keeps its statement and says the pinned Tau Ceti proves it; Layer 4 Dependencies and the Tau Ceti contract corrected); the derivation the README gives was elaborated against the pin (HasLaplace on Re z > c, holomorphy, iterated derivatives; no error, no sorry) and the sign, conjugation and Mathlib complexMGF case were computed on instances; 5 Tau Ceti and 2 Mathlib declarations opened at the pin; the consumer citations of 4.1a (PositivityOfDirichletSeriesWithKernels 6.1) still hold; the seeded sample falls in no changed passage. Automatic checks all passed for the folder; dependency check 0 problems, no UPWARD or CYCLE; Suggested.lean elaborates with 39 sorry warnings only. Description agrees with the head. Widder 1941 could not be read (not verifiable).",
+  "text": "80b82e25eca050f3",
+  "supplier_gaps": "add"
+ }
+}
