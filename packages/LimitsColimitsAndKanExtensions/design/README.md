@@ -443,13 +443,13 @@ preserves `K`-indexed limits. (b) For an `n`-truncated object `X` of `C` and `(n
 InfinityCategoryFoundations §11.3.21) this holds for every connected `K`, and for a subterminal object (Part
 InfinityCategoryFoundations §11.3.16) for every nonempty `K`. (c) For an `n`-truncated morphism `f : X → Y` and
 `(n + 1)`-connective `K`, a diagram `K◁ → C_{/X}` is a limit diagram exactly when its composite with
-`f_! : C_{/X} → C_{/Y}` (Part InfinityCategoryFoundations §5.6.6) is. The route: (a) by §1.1.4 (4): the fibers of
-the restriction maps of slices of `E` are those of `C` up to a fibration with `n`-truncated fibers (Part
-InfinityCategoryFoundations §11.2.15, §11.2.16), and a map of Kan complexes with `n`-truncated homotopy fibers is
-an equivalence after mapping in from an `(n + 1)`-connective simplicial set; (b), (c) are (a) for the right
-fibrations `C_{/X} → C` and `f_!` (Part InfinityCategoryFoundations §11.2.8, §11.2.10).
+`f_! : C_{/X} → C_{/Y}` (Part InfinityCategoryFoundations §5.6.6) is. The route: (a) for `F₀ = F|K`, the map
+`U_{/F₀} : E_{/F₀} → C_{/(U ∘ F₀)}` is a trivial Kan fibration (Part InfinityCategoryFoundations §11.2.16), hence an
+equivalence of ∞-categories, so the vertex `F` of `E_{/F₀}` is final if and only if its image `U ∘ F` is final in
+`C_{/(U ∘ F₀)}` (Part InfinityCategoryFoundations §11.3.6), which is the assertion by §1.1.2; (b), (c) are (a) for the
+right fibrations `C_{/X} → C` and `f_!` (Part InfinityCategoryFoundations §11.2.8, §11.2.10).
 
-*Needs:* §1.1.4; Part InfinityCategoryFoundations §3.1, §5.6.6, §11.2.8, §11.2.10, §11.2.15, §11.2.16, §11.3.16,
+*Needs:* §1.1.2; Part InfinityCategoryFoundations §3.1, §5.6.6, §11.2.8, §11.2.10, §11.2.16, §11.3.6, §11.3.16,
 §11.3.21.
 
 **Checks.**
@@ -887,8 +887,11 @@ route: (a) by the lifting criterion of §3.3.1 for the restriction maps of secti
 **4.3.2.** Prove the forms for locally cartesian and locally cocartesian fibrations (Kerodon, Cor. 7.1.10.2, tag
 06AQ; Cor. 7.1.10.3, tag 06AR; Cor. 7.1.10.4, tag 06AS; Cor. 7.1.10.5, tag 06AT; Ex. 7.1.10.6, tag 06AU; Cor. 7.1.10.7,
 tag 06AV). (a) If `U` is locally cartesian and every fiber `E_{C₀}` admits `K`-indexed colimits, then
-`Fun_{/C}(C, E)` admits `K`-indexed colimits, computed fiberwise. (b) If `U` is locally cocartesian, every fiber
-admits `K`-indexed colimits and every covariant transport functor preserves them, the same conclusion holds. (c) More
+`Fun_{/C}(C, E)` admits `K`-indexed colimits, computed fiberwise. (b) If `U` is locally cocartesian and
+`q : K → Fun_{/C}(C, E)` is a diagram each of whose evaluations `q_{C₀}` has a colimit in `E_{C₀}` preserved by every
+covariant transport functor `e_! : E_{C₀} → E_{C₁}`, then `q` has a colimit, and an extension `q̄` is a colimit
+diagram if and only if every `q̄_{C₀}` is a colimit diagram in `E_{C₀}`; so if every fiber admits `K`-indexed colimits
+and every covariant transport functor preserves them, the same conclusion as in (a) holds. (c) More
 generally the conclusion holds when every fiber admits `K`-indexed colimits and every colimit diagram in a fiber is
 an edgewise `U`-colimit diagram. (d) For `U : C × B → B`, a cartesian fibration, (a) recovers §4.1.1 (c). The route:
 §4.3.1 with §3.3.4.
@@ -2006,8 +2009,10 @@ CartesianFibrations §2.1.10, §6.1.4, §6.1.8; Tau Ceti `SSet.coCartesianSectio
 component of `q : K → lim F` has a colimit preserved by the functors `F(e)`, then `q` has a colimit and an extension
 is a colimit diagram exactly when all its components are. Hence if every `F(C)` admits `K`-indexed colimits and every
 `F(e)` preserves them, `lim F` admits `K`-indexed colimits computed componentwise. The route: identify `lim F` with
-cocartesian sections (§9.1.2), a full subcategory of the ∞-category of sections closed under these colimits, and
-apply §4.3.2 (b).
+cocartesian sections of `∫_C F → C` (§9.1.2), whose covariant transport functors are the `F(e)` up to isomorphism, a
+full subcategory of the ∞-category of sections closed under these colimits, and apply the form of §4.3.2 (b) for one
+diagram; for the first statement, the components of `q̄` are carried to one another by the transport functors, which
+therefore preserve their colimits.
 
 *Needs:* §4.3.2, §9.1.2.
 
@@ -2286,29 +2291,43 @@ structures, the Kan–Quillen structure).
 
 ## Layer 11: Products, pullbacks, equalizers, towers and completeness
 
-This layer states the basic shapes of limits and colimits once each: products, pullback and pushout squares,
-equalizers and towers, and the reduction of κ-completeness to products and finite limits. Pullback and pushout
-squares are Tau Ceti's `SSet.IsPullbackSquare` and `SSet.IsPushoutSquare` (Stable.lean), which read a square
+This layer states the basic shapes of limits and colimits once each: products, pullback and pushout squares
+(with the pullback functors on slices and the target fibration `ev₁`), equalizers and towers, and the reduction of
+κ-completeness to products and finite limits. Pullback and pushout squares are Tau Ceti's `SSet.IsPullbackSquare` and
+`SSet.IsPushoutSquare` (Stable.lean), which read a square
 `Δ[1] × Δ[1] → C` as a cone over its cospan through `Δ[0] ⋆ Λ[2, 2] ≅ Δ[1] × Δ[1]`; this is Kerodon's definition (Def.
 7.6.2.1, tag 03FF), so it is compared, not repeated. Throughout, `C` is an ∞-category.
 
 ### 11.1 Products and coproducts
 
 **11.1.1.** Prove the description of products and coproducts, and compute them in `𝒮` and `QC` (Kerodon,
-Def. 7.6.1.1, tag 03EA; Def. 7.6.1.3, tag 03EC; Ex. 7.6.1.19, tag 03EN; Ex. 7.6.1.20, tag 03EP). Morphisms
+Def. 7.6.1.1, tag 03EA; Def. 7.6.1.3, tag 03EC; Ex. 7.6.1.19, tag 03EN; Ex. 7.6.1.20, tag 03EP; Prop. 7.6.1.23, tag
+03ES; Cor. 7.6.1.25, tag 03EU). Morphisms
 `q_i : Y → Y_i` exhibit `Y` as a product of `{Y_i}_{i ∈ I}` if every `Hom_C(X, Y) → ∏_i Hom_C(X, Y_i)` is a homotopy
 equivalence, equivalently if they exhibit `Y` as a limit of the diagram on the discrete simplicial set `I` (§1.1.1);
-dually coproducts. In `𝒮` the product and coproduct of Kan complexes formed in simplicial sets, with their projections
+dually coproducts. For diagrams `f_i : K_i → C` (`i ∈ I`) with limits `X_i`, an object is a limit of the diagram
+`f : K → C` they define on the coproduct `K = ⊔_i K_i` if and only if it is a product of the `X_i`; hence if `C` admits
+`I`-indexed products and `K_i`-indexed limits for every `i`, it admits `K`-indexed limits, and a functor that preserves
+`I`-indexed products and `K_i`-indexed limits for every `i` preserves `K`-indexed limits (the statement of Cor.
+7.6.1.25 in Kerodon says colimits indexed by the summands where limits are meant). In `𝒮` the product and coproduct of
+Kan complexes formed in simplicial sets, with their projections
 and inclusions, are a product and a coproduct; in `QC` the product and coproduct of ∞-categories formed in simplicial
 sets are a product and a coproduct. The route: the morphism spaces of a homotopy coherent nerve are those of the
 simplicial category up to homotopy equivalence (Part InfinityCategoryFoundations §10.5.6), which turn products of
-simplicial sets into products of morphism spaces; for `QC` also §9.1.2 and §9.2.1 over the discrete `I`.
+simplicial sets into products of morphism spaces; for `QC` also §9.1.2 and §9.2.1 over the discrete `I`. For a
+coproduct `K = ⊔_i K_i`, `Fun(K, C) ≅ ∏_i Fun(K_i, C)` and the morphism spaces of a product are the products of the
+morphism spaces (Part InfinityCategoryFoundations §10.1.1), so for every object `W` the morphism space from the constant
+diagram at `W` to `f` is `∏_i Hom_{Fun(K_i, C)}(W, f_i) ≃ ∏_i Hom_C(W, X_i)` (§1.1.1); the functor form is the same
+computation after applying the functor.
 
-*Needs:* §1.1.1, §9.1.2, §9.2.1; Part InfinityCategoryFoundations §10.4.7, §10.5.6; Part Straightening §3.1.2.
+*Needs:* §1.1.1, §9.1.2, §9.2.1; Part InfinityCategoryFoundations §10.1.1, §10.4.7, §10.5.6; Part Straightening
+§3.1.2.
 
 **Checks.**
 - In `𝒮` the product of an empty family is `Δ[0]` (final) and the coproduct the empty Kan complex (initial); in
   `N(Fin 2)` (two objects, identities only) the product of the two objects does not exist.
+- For `K = Δ[0] ⊔ Δ[1]` the limit of the diagram given by an object `X` and a morphism `Y₀ → Y₁` is `X × Y₀`, the
+  limit of `Y₀ → Y₁` being its value `Y₀` at the initial vertex (§5.2.4), not `X × Y₁`.
 
 ### 11.2 Pullback and pushout squares
 
@@ -2353,6 +2372,58 @@ initial vertex, giving its value there (§5.2.4).
 *Needs:* §3.2.1, §3.3.2, §4.2.2, §5.2.4, §6.3.1, §7.1.4; Part InfinityCategoryFoundations §6.1, §8.2.24, §8.2.31,
 §10.3.11.
 
+**11.2.3.** Prove that pullback squares are the cartesian morphisms of the target fibration, and define pullback
+functors on slices (Kerodon, Prop. 7.6.2.31, tag 05S7; Def. 7.6.2.33, tag 04Q9; Var. 7.6.2.34, tag 05S9;
+Prop. 7.6.2.35, tag 04QB; Cor. 7.6.2.37, tag 05SA). Let `ev₁ : Fun(Δ[1], C) → C` be evaluation at the vertex `1`: a
+cocartesian fibration whose fiber over an object `Y` is the oriented fiber product `C ×⃗_C {Y}` and whose covariant
+transport along a morphism `f : X → Y` corresponds, under the slice diagonal equivalences, to postcomposition
+`f_! : C_{/X} → C_{/Y}` (Part CartesianFibrations §7.4.3, §7.4.5; Part InfinityCategoryFoundations §5.6.6, §10.3.9).
+(a) Regard a square `σ : Δ[1] × Δ[1] → C` as a morphism `u` of `Fun(Δ[1], C)` from the edge `f′ : σ(0, 0) → σ(0, 1)`
+to the edge `f : σ(1, 0) → σ(1, 1)`, lying over the edge `g : σ(0, 1) → σ(1, 1)` under `ev₁`. Then `σ` is a pullback
+square (`SSet.IsPullbackSquare`) if and only if `u` is `ev₁`-cartesian, if and only if `u` is locally `ev₁`-cartesian.
+(b) For a morphism `f : X → Y`, a pullback functor along `f` is a functor `f^* : C_{/Y} → C_{/X}` right adjoint to
+`f_!`; on oriented fibers, it is a functor `C ×⃗_C {Y} → C ×⃗_C {X}` right adjoint to the covariant transport of `ev₁`
+along `f`. Each is unique up to isomorphism when it exists, and the slice diagonal equivalences carry pullback
+functors of one kind to pullback functors of the other, up to isomorphism. The following are equivalent: `f` has a
+pullback functor on slices; `f` has one on oriented fibers; the pullback `Δ[1] ×_C Fun(Δ[1], C) → Δ[1]` of `ev₁` along
+`f` is a cartesian fibration; every morphism `Y′ → Y` has a pullback along `f`. In that case every pullback functor
+along `f` sends an object `Y′ → Y` to a pullback `X ×_Y Y′ → X`. (c) The following are equivalent: `C` admits
+pullbacks; every postcomposition functor `f_!` has a right adjoint; `ev₁` is a locally cartesian fibration (Part
+CartesianFibrations §2.1.1); `ev₁` is a cartesian fibration. The route: (a) by §3.2.3 (b), `σ` is a pullback square
+exactly when it is final relative to the restriction `V : Fun(Δ[1] × Δ[1], C) → Fun(Λ[2, 2], C)` to its cospan, a
+cocartesian fibration (Part CartesianFibrations §7.4.4), hence exactly when it is final in its fiber over that cospan
+(the dual of §3.1.5 (c)); by §3.3.1 and §3.2.1 (read through the slice diagonal), `u` is `ev₁`-cartesian exactly when
+it is final relative to the functor `Fun(Δ[1], C) ×⃗_{Fun(Δ[1], C)} {f} → C ×⃗_C {σ(1, 1)}` induced by `ev₁`, which is a
+base change of `V` (Part CartesianFibrations §1.3.3), so again exactly when it is final in its fiber, and the two
+fibers agree; locally `ev₁`-cartesian morphisms are `ev₁`-cartesian because `ev₁` is a cocartesian fibration
+(AdjointFunctorsAndLocalizations §5.2.1). (b) Adjoints transport along equivalences and isomorphisms of functors and
+are unique up to isomorphism (AdjointFunctorsAndLocalizations §2.2.2, §2.2.3), which gives the comparison of the two
+kinds; the pullback of `ev₁` along `f` is a cocartesian fibration over `Δ[1]` with covariant transport that of `ev₁`
+along `f`, so this transport has a right adjoint exactly when the pullback is a cartesian fibration, a right adjoint
+being contravariant transport (AdjointFunctorsAndLocalizations §5.1.2); the pullback is a cartesian fibration exactly
+when every object `g : Y′ → Y` over `1` is the target of a morphism over `0 → 1` that is cartesian for it, that is, of
+a locally `ev₁`-cartesian morphism over `f`, and by (a) these are the pullback squares with sides `f` and `g`, whose
+source edge `X ×_Y Y′ → X` is the contravariant transport of `g`. (c) is (b) for every `f`, the locally
+`ev₁`-cartesian lifts of `f` being the cartesian lifts for the pullback of `ev₁` along `f`, with
+AdjointFunctorsAndLocalizations §5.2.1 for the passage from locally cartesian to cartesian.
+
+*Needs:* §3.1.5, §3.2.1, §3.2.3, §3.3.1; Part CartesianFibrations §1.3.3, §2.1.1, §7.4.3, §7.4.4, §7.4.5; Part
+InfinityCategoryFoundations §5.6.6, §10.3.1, §10.3.9; AdjointFunctorsAndLocalizations §2.2.2, §2.2.3, §5.1.2, §5.2.1;
+Tau Ceti `SSet.IsPullbackSquare`.
+
+**Checks.**
+- The handedness of (a) is pinned in `N(Set)` by `g : ∅ → {∗}`, `f = id_{∗}` and `f′ = id_∅`: the square is a pullback
+  square and `u : id_∅ → id_{∗}` is `ev₁`-cartesian, but `u` is not `ev₁`-cocartesian, the cocartesian morphisms of
+  `ev₁` being those whose component `ev₀(u)` is an isomorphism (Part CartesianFibrations §7.4.3), and here
+  `ev₀(u) = g`. In `N(Set)` the pullback functor along a map `f : X → Y` sends `g : Y′ → Y` to the projection
+  `X ×_Y Y′ → X`: for `X = {0}`, `Y = {0, 1}`, `f(0) = 0` and `g : {p, q} → Y` with `p ↦ 0`, `q ↦ 1`, the one-point
+  set `{(0, p)}`.
+- Pullbacks are needed: in the nerve of the partially ordered set `{a < c, b < c}` no object lies below both `a` and
+  `b`, so `a → c` has no pullback along `b → c`; there is no pullback functor along `b → c`, since `C_{/b}` is a point
+  sent by `f_!` to `b → c`, and a right adjoint would need `Hom_{C_{/c}}(b → c, a → c)` to be a point while it is
+  empty; and `ev₁`, a cocartesian fibration, is not a cartesian fibration there, the object `a → c` over `c` having no
+  lift of `b → c` at all.
+
 ### 11.3 Equalizers
 
 **11.3.1.** Prove that finite limits are finite products and equalizers (Kerodon, Def. 7.6.4.4, tag 03GQ;
@@ -2371,18 +2442,35 @@ route: compare the morphism spaces (§1.1.1) through the homotopy pullbacks of K
 ### 11.4 Towers
 
 **11.4.1.** Prove the description of sequential limits (Kerodon, Def. 7.6.5.1, tag 03HH; Var. 7.6.5.11, tag 03HU;
-Var. 7.6.5.12, tag 03HV; Prop. 7.6.5.16, tag 03J0). A tower in `C` is a functor `N(ℤ_{≥0}ᵒᵖ) → C`; `C` is sequentially
-complete if every tower has a limit. (a) For a tower of Kan fibrations of Kan complexes, the limit in simplicial sets is
+Var. 7.6.5.12, tag 03HV; Prop. 7.6.5.13, tag 03HX; Cor. 7.6.5.14, tag 03HY; Prop. 7.6.5.16, tag 03J0). A tower in
+`C` is a functor `N(ℤ_{≥0}ᵒᵖ) → C`; `C` is sequentially complete if every tower has a limit. (a) For a tower of Kan
+fibrations of Kan complexes, the limit in simplicial sets is
 a Kan complex and a limit of the tower in `𝒮`; for a tower of isofibrations of ∞-categories, the limit in simplicial
 sets is a limit in `QC`, and every tower in `QC` is equivalent to such a tower (by iterated homotopy fiber products).
 (b) If the product `P` of a tower `X` exists, there is a morphism `f : P → P`, unique up to homotopy, with
 `q_n ∘ f ≃ f_n ∘ q_{n+1}` in `hC`, and an object is a limit of `X` if and only if it is an equalizer of `id_P` and `f`.
-The route: (a) §10.1.3 (isofibrant towers, Part InfinityCategoryFoundations §8.3.7) with §10.1.2 and §8.3.4; (b) by
-§1.1.1 both conditions say that every `Hom_C(W, −)` carries the cone to a limit of the tower of Kan complexes
+(c) Let `K(0) ⊆ K(1) ⊆ ⋯` be an increasing sequence of simplicial subsets with union `K`, and `g : K → C` a diagram
+whose restrictions `g_n = g|K(n)` have limits. There is a tower `X` in `C` with `X(n)` a limit of `g_n` such that an
+object is a limit of `g` if and only if it is a limit of `X`, and a functor preserving the limits of the `g_n`
+preserves the limit of `g` if and only if it preserves that of `X`. Hence if `C` is sequentially complete and admits
+`K(n)`-indexed limits for every `n`, it admits `K`-indexed limits, and a functor preserving sequential limits and
+`K(n)`-indexed limits preserves `K`-indexed limits (Kerodon states both for an arbitrary sequence of simplicial sets,
+and the first sentence of its Cor. 7.6.5.14 says colimits indexed by `K` where limits are meant). The route: (a)
+§10.1.3 (isofibrant towers, Part InfinityCategoryFoundations §8.3.7) with §10.1.2 and §8.3.4; (b) by §1.1.1 both
+conditions say that every `Hom_C(W, −)` carries the cone to a limit of the tower of Kan complexes
 `Hom_C(W, X(n))`, and for a tower of Kan complexes the limit in `𝒮` is the homotopy equalizer of the identity and the
-shift map of the product, by (a) after replacing the tower by a tower of Kan fibrations and §11.3.1 in `𝒮`.
+shift map of the product, by (a) after replacing the tower by a tower of Kan fibrations and §11.3.1 in `𝒮`; (c) by
+rewriting the limit, as Kerodon does for colimits: `K` is a categorical colimit of the sequence (§10.2.2), since for
+every ∞-category `D` the limit `Fun(K, D)` of the tower of isofibrations `Fun(K(n), D)` (Part
+InfinityCategoryFoundations §7.7.3, §8.3.3) is a categorical limit (§10.1.3, §10.1.4), and the same holds for the
+opposite sequence; so in `Cᵒᵖ` the comparison map from the homotopy colimit of the opposite sequence to `Kᵒᵖ` is a
+localization at the horizontal edges, hence left and right cofinal (§5.1.3, §5.2.2), `X` is the opposite of the left
+Kan extension of `gᵒᵖ` composed with it along the projection of that homotopy colimit to `N(ℤ_{≥0})`, which exists
+with values the colimits of the `g_nᵒᵖ` and is preserved by a functor preserving them (§6.5.3), and its colimit is that
+of `gᵒᵖ` (§7.1.7).
 
-*Needs:* §1.1.1, §8.3.4, §10.1.2, §10.1.3, §11.3.1; Part InfinityCategoryFoundations §1.1, §8.2.1, §8.3.7.
+*Needs:* §1.1.1, §5.1.3, §5.2.2, §6.5.3, §7.1.7, §8.3.4, §10.1.2, §10.1.3, §10.1.4, §10.2.2, §11.3.1; Part
+InfinityCategoryFoundations §1.1, §7.7.3, §8.2.1, §8.3.3, §8.3.7.
 
 ### 11.5 Completeness
 
@@ -2391,11 +2479,13 @@ Def. 7.6.6.6, tag 03UD; Prop. 7.6.6.15, tag 03UL). `C` is complete (cocomplete) 
 (colimits) for every small simplicial set `K`, which is Tau Ceti's `SSet.HasLimitsOfSize.{u} C`
 (`SSet.HasColimitsOfSize.{u} C`) by §1.2.1; for an infinite cardinal `κ`, `κ`-complete if it admits `K`-indexed limits
 for every `κ`-small `K`, and a functor is `κ`-continuous if it preserves them. Then `C` is `κ`-complete if and only if it
-admits `κ`-small products and finite limits. The route: a `κ`-small simplicial set `K` is the union of its skeleta, each obtained from the previous one by a
-pushout along a `κ`-small coproduct of boundary inclusions `∂Δ[n] ⊆ Δ[n]`; such pushouts of monomorphisms are
+admits `κ`-small products and finite limits. The route: a `κ`-small simplicial set `K` is the union of its skeleta,
+each obtained from the previous one by a pushout along a `κ`-small coproduct of boundary inclusions `∂Δ[n] ⊆ Δ[n]`;
+such pushouts of monomorphisms are
 categorical pushouts (Part InfinityCategoryFoundations §8.2.31), so §11.2.2 (b) reduces to coproducts of simplices,
-whose limits are `κ`-small products of values at initial vertices (§5.2.4), and the union of the skeleta to a
-sequential limit, which §11.4.1 (b) computes from products and an equalizer.
+whose limits are `κ`-small products of values at initial vertices (§11.1.1 for coproducts of indexing simplicial
+sets, §5.2.4), and the union of the skeleta to a sequential limit (§11.4.1 (c)), which §11.4.1 (b) computes from
+products and an equalizer.
 
 *Needs:* §1.2.1, §5.2.4, §11.1.1, §11.2.2, §11.3.1, §11.4.1; Part InfinityCategoryFoundations §8.2.31, §14.1; Tau Ceti
 `SSet.HasLimitsOfSize`, `SSet.HasColimitsOfSize`.
@@ -2414,7 +2504,9 @@ sequential limit, which §11.4.1 (b) computes from products and an equalizer.
 ### Dependencies
 
 Layers 1–10; Part InfinityCategoryFoundations §2.1–§2.2 (homotopy pullback and pushout squares of Kan complexes),
-§6.1, §8.2–§8.3, §10.5, §14.1; Tau Ceti's `SSet.IsPullbackSquare`, `SSet.IsPushoutSquare`, `SSet.HasLimitsOfSize`.
+§5.6.6, §6.1, §8.2–§8.3, §10.3, §10.5, §14.1; Part CartesianFibrations §1.3.3, §2.1.1, §7.4 (the target fibration);
+AdjointFunctorsAndLocalizations §2.2, §5.1–§5.2 (adjoints of transport functors); Tau Ceti's `SSet.IsPullbackSquare`,
+`SSet.IsPushoutSquare`, `SSet.HasLimitsOfSize`.
 
 ## Layer 12: Universality of colimits and descent
 
@@ -2460,14 +2552,17 @@ Cor. 7.7.2.23, tag 05U1). For a cartesian fibration `U : E → C` (Part Cartesia
 `Fun^{ACart}_{/C}(K, E) ⊆ Fun_{/C}(K, E)` is the full subcategory of lifts carrying every edge to a `U`-cartesian edge.
 A diagram `F̄ : K▷ → C` is a descent diagram for `U` if restriction
 `Fun^{ACart}_{/C}(K▷, E) → Fun^{ACart}_{/C}(K, E)` is fully faithful, and an effective descent diagram if it is an
-equivalence. For `C` with pullbacks, `ev₁ : Fun(Δ[1], C) → C` is a cartesian fibration and
-`Fun^{ACart}_{/C}(K, Fun(Δ[1], C))` is equivalent to the ∞-category `Fun(K, C)^{Cart}_{/F}` of cartesian
+equivalence. For `C` with pullbacks, `ev₁ : Fun(Δ[1], C) → C` is a cartesian fibration whose cartesian morphisms are
+the pullback squares (§11.2.3), and `Fun^{ACart}_{/C}(K, Fun(Δ[1], C))` is equivalent to the ∞-category
+`Fun(K, C)^{Cart}_{/F}` of cartesian
 transformations into `F`. For `C` with pullbacks and `K`-indexed colimits, `F̄` is a strongly universal colimit diagram
 if it is an effective descent diagram for `ev₁`; this holds if and only if a natural transformation `γ : G → F̄` is
 cartesian exactly when `γ|K` is cartesian and `G` is a colimit diagram, and depends only on `F̄|K`. The route: the slice
-diagonal equivalence (Part InfinityCategoryFoundations §10.3.9) restricted to cartesian transformations, with §12.1.1.
+diagonal equivalence (Part InfinityCategoryFoundations §10.3.9) restricted to cartesian transformations, with §12.1.1
+and §11.2.3 (a), (c).
 
-*Needs:* §12.1.1; Part CartesianFibrations §1.3.1, §1.3.13; Part InfinityCategoryFoundations §10.3.1, §10.3.9.
+*Needs:* §11.2.3, §12.1.1; Part CartesianFibrations §1.3.1, §1.3.13; Part InfinityCategoryFoundations §10.3.1,
+§10.3.9.
 
 **12.2.2.** Define weak colimit diagrams and prove their characterizations (Kerodon, Def. 7.7.2.24, tag 05U2;
 Prop. 7.7.2.26, tag 05U4; Cor. 7.7.2.28, tag 05U6; Cor. 7.7.2.30, tag 05U8). `F̄ : K▷ → C` with cone point at `C₀` is a
@@ -2484,14 +2579,15 @@ for every cartesian `G → F` (for a given `F̄′ → F̄`). The route: §2.2.3
 Cor. 7.7.2.33, tag 05UC; Cor. 7.7.2.34, tag 05UD). Let `C` admit pullbacks. A universal colimit diagram `F̄ : K▷ → C` is a
 descent diagram for `ev₁ : Fun(Δ[1], C) → C`; the converse holds if `C` admits `K`-indexed colimits or has a final
 object. More precisely, `F̄` is a descent diagram for `ev₁` if and only if every `F̄′` with a cartesian `F̄′ → F̄` is a weak
-colimit diagram, if and only if base change along every `u : C′ → F̄(1)` carries lifts of `F̄` to `C ×⃗_C {F̄(1)}` to
-colimit diagrams; every weak colimit diagram is a descent diagram for `ev₁` exactly when every pullback functor
-`u^* : C_{/C₁} → C_{/C₂}` preserves `K`-indexed colimits; and if `C` has a final object or `K`-indexed colimits, `K`-indexed
+colimit diagram, if and only if base change along every `u : C′ → F̄(1)` (the pullback functor of §11.2.3 (b) on
+oriented fibers) carries lifts of `F̄` to `C ×⃗_C {F̄(1)}` to colimit diagrams; every weak colimit diagram is a descent
+diagram for `ev₁` exactly when every pullback functor `u^* : C_{/C₁} → C_{/C₂}` (§11.2.3 (b)) preserves `K`-indexed
+colimits; and if `C` has a final object or `K`-indexed colimits, `K`-indexed
 colimits in `C` are universal exactly when every `u^*` preserves `K`-indexed colimits. The route: §12.2.1 and
 §12.2.2, with the morphism spaces of `Fun(K, C)^{Cart}_{/F}`; the converse uses §12.2.2 to promote weak colimit
 diagrams to colimit diagrams.
 
-*Needs:* §12.2.1, §12.2.2; Part InfinityCategoryFoundations §10.3.9.
+*Needs:* §11.2.3, §12.2.1, §12.2.2; Part InfinityCategoryFoundations §10.3.9.
 
 **Checks.**
 - The converse needs `K`-indexed colimits or a final object (Kerodon, Warning 7.7.2.9): if `C` is a Kan complex,
@@ -2505,14 +2601,18 @@ diagrams to colimit diagrams.
 Cor. 7.7.3.21, tag 05V3). For `C` with finite products, `e : M × X → Y` exhibits `M` as an exponential `Y^X` if every
 `Hom_C(C₀, M) → Hom_C(C₀ × X, Y)` is a homotopy equivalence; `C` is cartesian closed if exponentials exist, and locally
 cartesian closed if every slice `C_{/Y}` is cartesian closed. For `C` with finite limits and `G : C → C_{/X}` the
-right adjoint of the forgetful functor, exponentials `Y^X` exist for all `Y` exactly when `G` has a right adjoint. `C` is
-locally cartesian closed if and only if it admits pullbacks and every pullback functor `f^* : C_{/Y} → C_{/X}` has a
-right adjoint. Then every weak colimit diagram is a descent diagram for `ev₁`, and if `C` has a final object or
+right adjoint of the forgetful functor (the pullback functor along `X → 1` of §11.2.3 (b), read through the trivial
+Kan fibration `C_{/1} → C`, Tau Ceti `SSet.isTerminalVertex_iff_rlp_monomorphisms_π`), exponentials `Y^X` exist for
+all `Y` exactly when `G` has a right adjoint. `C` is
+locally cartesian closed if and only if it admits pullbacks and every pullback functor `f^* : C_{/Y} → C_{/X}`
+(§11.2.3 (b)) has a right adjoint. Then every weak colimit diagram is a descent diagram for `ev₁`, and if `C` has a
+final object or
 `K`-indexed colimits, `K`-indexed colimits in `C` are universal. The route: adjunctions on slices
 (AdjointFunctorsAndLocalizations §6.1.1, §6.1.4); `f^*` is then a left adjoint and preserves colimits (§2.2.1), and
 §12.2.3 applies.
 
-*Needs:* §2.2.1, §11.1.1, §12.2.3; AdjointFunctorsAndLocalizations §2.1.2, §6.1.1, §6.1.4.
+*Needs:* §2.2.1, §11.1.1, §11.2.3, §12.2.3; AdjointFunctorsAndLocalizations §2.1.2, §2.2.2, §2.2.3, §6.1.1, §6.1.4;
+Tau Ceti `SSet.isTerminalVertex_iff_rlp_monomorphisms_π`.
 
 **12.3.2.** Prove the cube-theorem characterizations of universal finite colimits (Kerodon, Def. 7.7.5.1, tag 05VN;
 Rem. 7.7.5.2, tag 05VQ; Prop. 7.7.5.6, tag 05VU; Var. 7.7.5.7, tag 05VV; Prop. 7.7.5.8, tag 05VW; Cor. 7.7.5.9, tag
@@ -2732,8 +2832,9 @@ is an isomorphism of `coCart(𝒜)`; conclude by the recognition of equivalences
 **13.2.1.** Prove that the comparison functors are natural in the base up to isomorphism (no locator; proved here from
 its *Needs:* items). For a functor `u : A → B` of small ∞-categories, let `u^* : coCart(ℬ) → coCart(𝒜)` be base change,
 the restriction of a right adjoint of postcomposition with the edge `𝒜 → ℬ` of `𝒬` classifying `u` on the slices of
-`𝒬` (which exists since `𝒬` has pullbacks, §13.4.1, and is unique up to isomorphism by AdjointFunctorsAndLocalizations
-§2.2.2). Then `Φ_A ∘ (− ∘ u)` and `u^* ∘ Φ_B` are isomorphic in `Fun(Fun(B, 𝒬), coCart(𝒜))`, by an isomorphism whose
+`𝒬` (which exists by §11.2.3 (b), since `𝒬` has pullbacks, §13.4.1, and is unique up to isomorphism by
+AdjointFunctorsAndLocalizations §2.2.2). Then `Φ_A ∘ (− ∘ u)` and `u^* ∘ Φ_B` are isomorphic in
+`Fun(Fun(B, 𝒬), coCart(𝒜))`, by an isomorphism whose
 value at `f` is the canonical equivalence `(f ∘ u)^*𝒬_• ≅ A ×_B f^*𝒬_•`; for composable `u : A → B`, `v : B → C` the
 isomorphism for `v ∘ u` is the composite of those for `u` and `v` in the homotopy category of `Fun(Fun(C, 𝒬),
 coCart(𝒜))`. The route: the strict pullback of a cocartesian fibration along `u` is a categorical pullback (Part
@@ -2745,8 +2846,8 @@ classifier turns into a natural transformation `u_! ∘ Φ_A ∘ (− ∘ u) →
 compatibility with composites holds on objects by the pasting of pullbacks (§11.2.2 (a)) and is checked in the
 homotopy category by Part Straightening §6.7.3.
 
-*Needs:* §10.1.4, §11.2.2, §13.1.2, §13.4.1; AdjointFunctorsAndLocalizations §2.1.2, §2.2.2, §2.2.4, §6.1.4; Part
-Straightening §6.4.6, §6.7.1, §6.7.3; Part InfinityCategoryFoundations §7.2, §8.2.14, §10.3.9.
+*Needs:* §10.1.4, §11.2.2, §11.2.3, §13.1.2, §13.4.1; AdjointFunctorsAndLocalizations §2.1.2, §2.2.2, §2.2.4, §6.1.4;
+Part Straightening §6.4.6, §6.7.1, §6.7.3; Part InfinityCategoryFoundations §7.2, §8.2.14, §10.3.9.
 
 **13.2.2.** Prove that base change has a left adjoint corresponding to left Kan extension (no locator; proved here
 from its *Needs:* items). For `u : A → B`, base change `u^* : coCart(ℬ) → coCart(𝒜)` has a left adjoint, and under
@@ -3095,7 +3196,6 @@ Statements consumed, as stated there:
 - §11.2.7: `n`-truncated morphisms.
 - §11.2.8: Truncated morphisms are truncated objects of slices.
 - §11.2.10: Right fibrations detect truncated morphisms.
-- §11.2.15: The truncatedness of slices of right fibrations.
 - §11.2.16: Slices of sufficiently truncated right fibrations are trivial.
 - §11.3.1: The comparison of final and initial objects with the morphism-space definition.
 - §11.3.6: Invariance of initial and final objects under equivalence.
@@ -3159,6 +3259,9 @@ Statements consumed, as stated there:
 - §6.3.4: Cartesian and cocartesian fibrations of simplicial sets are exponentiable.
 - §6.3.5: Equivalences of cocartesian fibrations are the categorical equivalences.
 - §7.4: Oriented fiber products, path fibrations and cocartesian direct images.
+- §7.4.3: The projections of an oriented fiber product are fibrations; `ev₁ : Fun(Δ[1], C) → C` is a cocartesian fibration whose cocartesian morphisms are those with invertible source component.
+- §7.4.4: Restriction from a cone is a cocartesian fibration.
+- §7.4.5: Covariant transport for the path fibration is composition.
 - §7.5.8: The smallness of total spaces.
 
 ### From TauCetiRoadmap.Straightening
@@ -3220,6 +3323,8 @@ Statements consumed, as stated there:
 - §4.1.4: Reflections lift to slices.
 - §4.2.4: The reflective subcategories are those with a left adjoint inclusion.
 - §4.4.1: `𝒮` is reflective and coreflective in `QC`.
+- §5.1.2: Transport along a cocartesian fibration over `Δ[1]` has a right adjoint exactly when the fibration is cartesian, the right adjoint being contravariant transport.
+- §5.2.1: Locally cartesian edges of a cocartesian fibration are cartesian.
 - §6.1.1: The local existence criterion.
 - §6.1.2: The morphism-space characterization of units.
 - §6.1.3: The existence criteria through initial objects and corepresentability.
