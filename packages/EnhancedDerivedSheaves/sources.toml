@@ -148,3 +148,23 @@ status = "certified"
 accessed = "2026-12-10"
 version_note = "arXiv v4"
 cited_for = ["E3.4, E3.5"]
+
+[[source]]
+id = "JoyalTierney"
+authors = "Andre Joyal, Myles Tierney"
+title = "Quasi-categories vs Segal spaces"
+year = 2006
+venue = "Categories in algebra, geometry and mathematical physics, Contemp. Math. 431 (2007), 277-326"
+doi = "10.1090/conm/431/08278"
+arxiv = "math/0607820v2"
+locator_scheme = "theorem"
+locator = "Theorem 4.12; Lemma 2.11; Proposition 1.20"
+url = "https://arxiv.org/abs/math/0607820v2"
+fetched_from = "https://arxiv.org/pdf/math/0607820v2"
+fetched_at = "2026-12-12T11:08:58Z"
+sha256 = "434557286f0b45994af060a530ac6ddddc7f4b00f44a4d737278e312ed921679"
+licence_class = "open-repository"
+status = "certified"
+accessed = "2026-12-12"
+version_note = "arXiv v2"
+cited_for = ["E0.9"]
