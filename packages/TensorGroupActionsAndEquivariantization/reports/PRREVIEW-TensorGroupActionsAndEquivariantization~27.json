@@ -1,0 +1,17 @@
+{
+ "review": {
+  "status": "accepted",
+  "reviewer": "independent-review-PRREVIEW-TensorGroupActionsAndEquivariantization~27",
+  "head": "55d8f3bf2658736ee3bbddd6a5555ffc1a14a66d",
+  "pr": 5360,
+  "folder": "TensorGroupActionsAndEquivariantization",
+  "date": "2026-12-12",
+  "findings": 0,
+  "blocking": 0,
+  "corrections": 0,
+  "format_notes": 0,
+  "notes": "incremental re-review of 0 changed lines since 55d8f3b; this round checked the pull request's title and description against the head and the change from main: the two earlier small corrections on the description (three added suppliers; field conventions and new 3.2 targets) are repaired and no sentence is contradicted. Checked: diff against main (README only, 5 headings added, none removed), the 7 supplier sections on main and the cited units at the open VertexOperatorAlgebrasAndTensorCategories revision, [DGNO] Cor. 4.31(i) and Prop. 4.56 against the text, elaboration of Suggested.lean (exit 0), dependency check (0 problems), automatic checks all passed. One licence question for the human reviewers.",
+  "text": "637ef87346733daf",
+  "supplier_gaps": "add"
+ }
+}
