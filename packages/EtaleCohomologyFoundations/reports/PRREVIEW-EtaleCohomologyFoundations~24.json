@@ -1,0 +1,28 @@
+{
+ "review": {
+  "status": "accepted",
+  "reviewer": "independent-review-PRREVIEW-EtaleCohomologyFoundations~24",
+  "head": "382c87f18e9e211f6e3e2f581d8d8341205fb00b",
+  "pr": 3027,
+  "folder": "EtaleCohomologyFoundations",
+  "date": "2026-12-12",
+  "findings": 0,
+  "blocking": 0,
+  "corrections": 1,
+  "format_notes": 1,
+  "notes": "incremental re-review of 80 changed lines since 61d121e: the reworked routes of F.2.5a and F.10.4a recomputed on G_m with x -> 1/x and x -> -x; 10 Tau Ceti declarations opened at the manifest pin (Glued/Basic.lean, Glued/Fppf.lean, Affine.lean); 2 supplier citations resolved on main; previous C01 repaired, C02 partly (pin labels), N01 not; seeded sample outside the changed passages; automatic checks all passed, depcheck 0 problems, Suggested.lean elaborates with sorry warnings only; pull request text matches the head.",
+  "text": "80b82e25eca050f3",
+  "supplier_gaps": "add",
+  "carried": {
+   "from": "382c87f18e9e211f6e3e2f581d8d8341205fb00b",
+   "head": "625528c64d34f293ba5f862f9cd93c49f0ae7694",
+   "findings": 1,
+   "lines": 4,
+   "folders": [
+    "EtaleCohomologyFoundations"
+   ],
+   "corrections": true,
+   "onto": "6306120717019d783e7997905d44ba454afc0fc9"
+  }
+ }
+}
