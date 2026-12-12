@@ -115,3 +115,16 @@ licence_class = "open-repository"
 status = "certified"
 accessed = "2026-11-24"
 cited_for = ["9.13"]
+
+[[source]]
+id = "JOU83"
+authors = "Jean-Pierre Jouanolou"
+title = "Théorèmes de Bertini et applications"
+year = 1983
+venue = "Progress in Mathematics 42, Birkhäuser"
+locator_scheme = "theorem"
+locator = "Théorème I.6.10, Corollaire I.6.11"
+licence_class = "none"
+status = "uncertified"
+version_note = "print book, no legal copy found; cited by its locator without the text; the numbering agrees with the citations of it in Liedtke, arXiv:1007.0787 (Théorème I.6.10), Česnavičius, arXiv:2009.05299 (Corollaire 6.11 2), smoothness in characteristic zero) and SGA 3, Exp. XXIV, N.D.E. 18 (I 6.10)"
+cited_for = ["9.13"]
