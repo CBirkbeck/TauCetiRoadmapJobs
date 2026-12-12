@@ -1,0 +1,17 @@
+{
+ "review": {
+  "status": "accepted",
+  "reviewer": "independent-review-PRREVIEW-TensorGroupActionsAndEquivariantization~23",
+  "head": "d2ae3761f233bd36f6f298e4028effd2e0acbabf",
+  "pr": 5360,
+  "folder": "TensorGroupActionsAndEquivariantization",
+  "date": "2026-12-12",
+  "findings": 0,
+  "blocking": 0,
+  "corrections": 1,
+  "format_notes": 0,
+  "notes": "incremental re-review of 54 changed lines since b841787: the previous report's three small corrections and one format note checked as repaired; the new Conventions sentence recomputed on Rep over F_2 and Q and on Vec_C over R with conjugation (End(1)=k needed for full faithfulness); the seven Hopf supplier sections of 1.1a and the two suppliers behind the Conventions reopened on main; pull request text read against the head; automatic checks all passed; Suggested.lean elaborates (exit 0, no warning); depcheck 0 problems. One small correction: the Conventions no longer state the field of 1.2, 1.3 and 0.2-0.4.",
+  "text": "6f756b9b51d1457c",
+  "supplier_gaps": "add"
+ }
+}
