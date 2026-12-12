@@ -1,0 +1,28 @@
+{
+ "review": {
+  "status": "accepted",
+  "reviewer": "independent-review-PRREVIEW-SmoothRepresentationsOfLocalGroups~22",
+  "head": "61d121e842e8854d3591475de975feec25b57dd5",
+  "pr": 3027,
+  "folder": "SmoothRepresentationsOfLocalGroups",
+  "date": "2026-12-12",
+  "findings": 0,
+  "blocking": 0,
+  "corrections": 2,
+  "format_notes": 2,
+  "notes": "incremental re-review of 76 changed lines since 6f088b9. Checked: the one changed README line and the changed import (the renamed Tau Ceti module Character/Twist, its 8 cited declarations opened at the pin); the new docstring sentences on SR.5.2a and SR.7 against the pinned libraries by object; the previous review's C01 and C02 (both repaired) and N01, N02 (carried); the description against this head; no statement changed, so the seeded sample falls in no changed passage. Automatic checks all passed; depcheck 0 problems; Suggested.lean elaborates with 12 sorry warnings only. Two small corrections come from the newer Tau Ceti pin: a contract name absent at the pin and a docstring sentence that understates what the pin has.",
+  "text": "82c4847c906645ed",
+  "supplier_gaps": "add",
+  "carried": {
+   "from": "61d121e842e8854d3591475de975feec25b57dd5",
+   "head": "b19f5b60831f9e96680bde7d50d8f972d34e9023",
+   "findings": 2,
+   "lines": 10,
+   "folders": [
+    "SmoothRepresentationsOfLocalGroups"
+   ],
+   "corrections": true,
+   "onto": "33cd24d261f183c48e5b4886c254d1b30dfa198b"
+  }
+ }
+}
