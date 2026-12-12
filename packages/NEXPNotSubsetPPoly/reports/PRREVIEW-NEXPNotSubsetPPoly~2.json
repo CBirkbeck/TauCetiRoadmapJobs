@@ -1,0 +1,17 @@
+{
+ "review": {
+  "status": "rejected",
+  "reviewer": "independent-review-PRREVIEW-NEXPNotSubsetPPoly~2",
+  "head": "6c3f893dfe0ac530bcb72250d5e77f4753773236",
+  "pr": 5466,
+  "folder": "NEXPNotSubsetPPoly",
+  "date": "2026-12-12",
+  "findings": 2,
+  "blocking": 2,
+  "corrections": 2,
+  "format_notes": 2,
+  "notes": "Full review. The headline NEXP not in P/poly is an open problem with no source and no proof route (R01, P1); the easy-witness implication of Layer 2 is not stated precisely (R02, P2). Seeded sample was empty (no targets found by heading); none of the three cited sources could be read legally, the easy-witness statement was compared with Williams's survey arXiv:1111.1261. Supplier citation SatisfiabilityComplexity 4.1-4.3 resolved on main; dependency check 0 problems; Suggested.lean elaborates with sorry the only warning; no duplicate in Mathlib, Tau Ceti or other roadmaps. The one failed automatic check (no numbered target units) is a format note.",
+  "text": "16df1933777c5822",
+  "supplier_gaps": "add"
+ }
+}
