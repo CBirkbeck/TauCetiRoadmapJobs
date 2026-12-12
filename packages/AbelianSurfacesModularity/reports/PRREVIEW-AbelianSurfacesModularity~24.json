@@ -1,0 +1,27 @@
+{
+ "review": {
+  "status": "accepted",
+  "reviewer": "independent-review-PRREVIEW-AbelianSurfacesModularity~24",
+  "head": "fe8df414a8538077168b43800abb04efd4ab3dcc",
+  "pr": 4856,
+  "folder": "AbelianSurfacesModularity",
+  "date": "2026-12-12",
+  "findings": 0,
+  "blocking": 0,
+  "corrections": 1,
+  "format_notes": 1,
+  "notes": "incremental re-review of 132 changed lines since e022175, with the pull request's title and description read against this head (live body, no correction). Checked: the two new sections 1.6 and 2.7 recomputed (the 1+5+10 splitting of End(A[3]) under Sp4(F3) and irreducibility of both summands by exhaustive computation, the two non-subalgebra Checks, the A5(b) five-point module against ZARHIN00 Theorem 4.1 and Lemma 3.1); the exterior-power Check of 0.1; the symmetric self-duality Check of 9.3; 14 supplier citations of the changed sections resolved at this head, including the three sections this pull request adds (NeronModels 6.15, GSp4NonregularModularityLifting 2.9, OrdinaryAutomorphicForms 2.16); 9 source locators in the changed passages read in BCGP25, BCGP21 and ZARHIN00; the sampled targets falling in changed passages (0.3, 5.3, 6.2, 9.4). Previous C01 (seven inherited gaps) repaired: no gap token or must-provide contract remains; previous N01 (line-number locators) not repaired, written again. Automatic checks all pass; depcheck 0 problems; Suggested.lean elaborates with exit 0 and has no declaration. One small correction (8.1 still names the removed endomorphism adapter) and one format note; two gaps in BCGP25 recorded under source issues.",
+  "text": "e0f9b90b464cdf0a",
+  "supplier_gaps": "add",
+  "carried": {
+   "from": "fe8df414a8538077168b43800abb04efd4ab3dcc",
+   "head": "90aa369668dd00d859eb26d52e8dc5af865be18d",
+   "findings": 1,
+   "lines": 10,
+   "folders": [
+    "AbelianSurfacesModularity"
+   ],
+   "corrections": true
+  }
+ }
+}
