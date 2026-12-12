@@ -1,0 +1,26 @@
+{
+ "review": {
+  "status": "accepted",
+  "reviewer": "independent-review-PRREVIEW-TensorProductAlgebrasAndKnotHomology~6",
+  "head": "89d53f1d0be392843468196fd68be3a3d92b931f",
+  "pr": 4041,
+  "folder": "TensorProductAlgebrasAndKnotHomology",
+  "date": "2026-12-12",
+  "findings": 0,
+  "blocking": 0,
+  "corrections": 2,
+  "format_notes": 2,
+  "notes": "Full review. Previous remarks (C01, C02, N01, N02 of the review of 88fce6b) all repaired. Seeded sample (0.2, 1.1-1.4, 2.2, 4.1, 4.2, 5.1-5.3, 8.1, 8.2, 9.1, 9.4) checked against Webster's memoir (arXiv v3), Losev-Webster (v3), the Grassmannian paper (v2), Canonical bases (v5) and Brundan-Losev-Webster (v3); worked examples of Layers 0-8 and 10 recomputed. Suggested.lean compared relation by relation with Tau Ceti's quiver Hecke presentation at the pin f98bd9c; it elaborates with eight sorry warnings only; one-tactic probes close nothing. Dependency check: 37 roadmaps, 166 edges, 0 problems. Automatic checks all passed. Not read: Lusztig 27.3.1-27.3.2; Mackaay-Webster Thm 5.10 formula not compared. Two small corrections (9.4 sum of blocks; 8.1 Snyder-Tingley structure against the library and SpidersAndWebs), two format notes, two points for the human reviewers.",
+  "text": "4154f4795d12a2c0",
+  "carried": {
+   "from": "89d53f1d0be392843468196fd68be3a3d92b931f",
+   "head": "ac6bfd81a43a9ba8f10d72860f23e3d992543747",
+   "findings": 2,
+   "lines": 20,
+   "folders": [
+    "TensorProductAlgebrasAndKnotHomology"
+   ],
+   "corrections": true
+  }
+ }
+}
