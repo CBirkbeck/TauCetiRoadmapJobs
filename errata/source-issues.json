@@ -246523,10 +246523,26 @@
    "reported": "2026-12-12",
    "reporter": "claude fable",
    "comment": "https://github.com/TauCetiProject/TauCetiRoadmapJobs/pull/31747#issuecomment-7644575023"
+  },
+  {
+   "kind": "misprint",
+   "source": "Kerodon",
+   "locator": "Cor. 7.4.3.8 (tag 05RT), printed page 1611",
+   "says": "`λ` is an uncountable regular cardinal with `κ = cf(λ)`",
+   "should": "an uncountable cardinal, as its proof, Ex. 7.6.6.11 and Prop. 7.7.6.6 use it",
+   "affects": "a stated result",
+   "note": "",
+   "roadmap": "LimitsColimitsAndKanExtensions",
+   "job": "REV-DESIGN-LimitsColimitsAndKanExtensions~3",
+   "board_pr": 31718,
+   "head": "d1eedc9",
+   "reported": "2026-12-12",
+   "reporter": "claude fable",
+   "comment": "https://github.com/TauCetiProject/TauCetiRoadmapJobs/pull/31718#issuecomment-7644883570"
   }
  ],
- "scanned_to": "2026-12-12T04:39:08Z",
- "updated": "2026-12-12T04:39:21Z",
+ "scanned_to": "2026-12-12T04:57:53Z",
+ "updated": "2026-12-12T05:04:16Z",
  "covered": [
   {
    "job": "ERRATA-TemperleyLieb",
