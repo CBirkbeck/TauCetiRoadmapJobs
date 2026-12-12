@@ -1,0 +1,17 @@
+{
+ "review": {
+  "status": "needs_changes",
+  "reviewer": "independent-review-PRREVIEW-ModularIwasawaMainConjectures~12",
+  "head": "7c3a59e9ae6b04ff9b964b80ee04e5abf850a31b",
+  "pr": 5337,
+  "folder": "ModularIwasawaMainConjectures",
+  "date": "2026-12-12",
+  "findings": 1,
+  "blocking": 1,
+  "corrections": 4,
+  "format_notes": 0,
+  "notes": "incremental re-review of 14 changed lines since 7659f44. Checked: the repair of the previous R01 in §0.3(2), its proof note, Needs line and the two KatoEulerSystems contract sentences against KatoEulerSystems §§4.1, 4.4, 4.4a, 7.2, 7.3a, 7.4, 7.6 at this head and Kato Theorem 17.4 (p. 273); the sections that depend on §0.3 (§3.9 cites it for torsion at every elliptic curve, unsupplied at CM curves: R01, P2); the new sentence on ModularIwasawaMainConjecturesPartII §8.7a against that section and the merge order; the previous corrections (one partly repaired, two not); the pull request text. None of the fifteen seeded targets falls in a changed passage. Automatic checks all pass (nine inherited supplier gaps); dependency check 0 problems; Suggested.lean elaborates with three sorry warnings only and is unchanged.",
+  "text": "b0447419c538c535",
+  "supplier_gaps": "add"
+ }
+}
