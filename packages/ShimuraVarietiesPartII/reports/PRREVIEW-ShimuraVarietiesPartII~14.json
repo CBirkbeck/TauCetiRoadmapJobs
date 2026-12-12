@@ -1,0 +1,36 @@
+{
+ "review": {
+  "status": "accepted",
+  "reviewer": "independent-review-PRREVIEW-ShimuraVarietiesPartII~14",
+  "head": "37fb632cd86b923774558eef4be31a007f856244",
+  "pr": 4856,
+  "folder": "ShimuraVarietiesPartII",
+  "date": "2026-12-12",
+  "findings": 0,
+  "blocking": 0,
+  "corrections": 2,
+  "format_notes": 0,
+  "notes": "incremental re-review of 26 changed lines since 4276caa: the previous finding R01 (Faltings's comparison and Ogus's descent unstated) and small correction C01 (semi-abelian extension in the alteration step) are repaired in §0.6; the two new theorems, the two new Checks (non-split ordinary elliptic curve; y²=x³+t, discriminant −432t²) and the route were recomputed; 7 locators read in HT (Lemma A.4, Proposition A.6, Corollary A.7) and Faltings 2002 (§5 Corollary 4, Remarks 1, 3, 5, pp.256–259); Ogus 1984 not readable (uncertified, cited by locator); 14 cited supplier sections in 9 roadmaps opened and found to state what is used; no seeded-sample target lies in the changed passages; automatic checks all passed, dependency check 0 problems, Suggested.lean elaborates with no output (no declaration); D01 stands; two small corrections (a Scope sentence giving the descent theorem a second home; the description omits the new theorems).",
+  "deferred": [
+   {
+    "id": "D01",
+    "severity": "",
+    "title": "N01: AlgebraicModuliForArithmeticGeometry §7.10.3, cited in Layer 6, is correct at this head.",
+    "where": "at merge, the second of #4856 and #5289 renumbers its §7.10.3",
+    "raised": "PRREVIEW-ShimuraVarietiesPartII~13"
+   }
+  ],
+  "text": "2fd990d30e8211bb",
+  "supplier_gaps": "add",
+  "carried": {
+   "from": "37fb632cd86b923774558eef4be31a007f856244",
+   "head": "fe8df414a8538077168b43800abb04efd4ab3dcc",
+   "findings": 2,
+   "lines": 2,
+   "folders": [
+    "ShimuraVarietiesPartII"
+   ],
+   "corrections": true
+  }
+ }
+}
