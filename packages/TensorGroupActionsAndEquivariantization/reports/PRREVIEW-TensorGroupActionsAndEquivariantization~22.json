@@ -1,0 +1,17 @@
+{
+ "review": {
+  "status": "accepted",
+  "reviewer": "independent-review-PRREVIEW-TensorGroupActionsAndEquivariantization~22",
+  "head": "b841787ebf869c4a0e9a03ea548cd99b2620521e",
+  "pr": 5360,
+  "folder": "TensorGroupActionsAndEquivariantization",
+  "date": "2026-12-12",
+  "findings": 0,
+  "blocking": 0,
+  "corrections": 3,
+  "format_notes": 1,
+  "notes": "review of the change against main: 347 changed lines since ef114a9. Recomputed every formula of the new 1.1a (smash-algebra Hopf structure, equivariance orientation, module equivalence, R/ribbon invariance) and 1.1b (crossed factor identities, eta coherence, equivalence Rep(E) = Rep(N)^Q, change of section, C2 in C4 control); checked the 3.2 converse and Layer 4 identities on instances; read [EGNO] Exercise 4.15.3 (printed p. 86), [DGNO] Corollary 4.31(i) and Proposition 4.56, [HKL] (3.13)-(3.17); resolved 11 supplier citations on main; previous format notes repaired; Suggested.lean elaborates (exit 0, declares nothing); automatic checks all passed; depcheck 0 problems. Three small corrections (pull request text, unnamed new suppliers, field generality of 0.1/1.1) and one format note, none blocking; one licence question for a human.",
+  "text": "194577d835ee0b9f",
+  "supplier_gaps": "add"
+ }
+}
