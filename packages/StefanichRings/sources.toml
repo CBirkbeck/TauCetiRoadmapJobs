@@ -89,3 +89,20 @@ status = "certified"
 accessed = "2026-12-11"
 version_note = "arXiv:1306.4304v4 (10 August 2014), the version read; published in Stacks and categories in geometry, topology, and algebra, Contemp. Math. 643 (2015), whose numbering was not compared; cite the arXiv numbering. Gest cites it as [Gai15]."
 cited_for = ["compare only: 1-affineness of prestacks at the level of 2-categories in DG categories (Definition 1.3.7), the notion Gest Warning 6.8 strengthens", "compare only: the 1-affineness theorems for algebraic spaces and stacks and the failure for the infinite-dimensional affine space (Theorems 2.1.1, 2.2.2, 2.2.6, Section 9.3)"]
+
+[[source]]
+id = "HA"
+authors = "J. Lurie"
+title = "Higher Algebra"
+year = 2017
+locator_scheme = "theorem"
+locator = "Remark 2.4.2.7; Remark 5.2.2.19; Remarks 5.2.5.8 and 5.2.5.10; Corollary 7.3.2.7"
+url = "https://www.math.ias.edu/~lurie/papers/HA.pdf"
+fetched_from = "https://www.math.ias.edu/~lurie/papers/HA.pdf"
+fetched_at = "2026-12-12T02:08:40Z"
+sha256 = "112b145a95a62daefb8275851cac9ab6430004cfc8f751a33a8d981fd7ad68c3"
+licence_class = "author-page"
+status = "certified"
+accessed = "2026-12-12"
+version_note = "author version of 18 September 2017 on the author's page; printed page numbers equal PDF page numbers (Remark 2.4.2.7 on p. 294, Remark 5.2.2.19 on p. 828, Remarks 5.2.5.8 and 5.2.5.10 on pp. 860-861, Corollary 7.3.2.7 on p. 1292). Same file (same sha256) as the HA entry of AnalyticStacks. Remarks 5.2.5.8-5.2.5.10 are stated for monoidal infinity-categories; section 4.8 uses their form over the commutative operad."
+cited_for = ["the symmetric monoidal structure on the opposite infinity-category and commutative coalgebras as algebras of the opposite (Remarks 2.4.2.7, 5.2.2.19), for section 4.8 (a)", "left adjoints of symmetric monoidal functors are oplax, from relative right adjoints of operad maps (Corollary 7.3.2.7), for section 4.8 (b)", "internal duals Hom(-, 1) as a lax monoidal functor (Remarks 5.2.5.8 and 5.2.5.10), for section 4.8 (c)"]
