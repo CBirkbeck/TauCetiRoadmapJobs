@@ -1,0 +1,17 @@
+{
+ "review": {
+  "status": "accepted",
+  "reviewer": "independent-review-PRREVIEW-GlobalGaloisDeformations~16",
+  "head": "382c87f18e9e211f6e3e2f581d8d8341205fb00b",
+  "pr": 3027,
+  "folder": "GlobalGaloisDeformations",
+  "date": "2026-12-12",
+  "findings": 0,
+  "blocking": 0,
+  "corrections": 0,
+  "format_notes": 0,
+  "notes": "incremental re-review of 2 changed lines since 61d121e: the Needs line of 4.6 now cites ModularCurves Layer 0.3 (former label 0C), which resolves and states the finite locally free affine quotient; statement and three Checks of 4.6 recomputed; KW final section 2.4 and Propositions 2.5, 2.6 read at the text (seeded target 4.6, the only one in a changed passage); three supplier citations of 4.6 resolved; automatic checks all passed; dependency check 0 problems; Suggested.lean elaborates with two sorry warnings only; description and overlaps checked; previous review had no finding.",
+  "text": "80b82e25eca050f3",
+  "supplier_gaps": "add"
+ }
+}
