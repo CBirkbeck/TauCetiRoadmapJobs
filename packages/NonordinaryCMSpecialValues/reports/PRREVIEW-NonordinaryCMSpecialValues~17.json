@@ -1,0 +1,17 @@
+{
+ "review": {
+  "status": "accepted",
+  "reviewer": "independent-review-PRREVIEW-NonordinaryCMSpecialValues~17",
+  "head": "7c3a59e9ae6b04ff9b964b80ee04e5abf850a31b",
+  "pr": 5337,
+  "folder": "NonordinaryCMSpecialValues",
+  "date": "2026-12-12",
+  "findings": 0,
+  "blocking": 0,
+  "corrections": 0,
+  "format_notes": 0,
+  "notes": "incremental re-review of 4 changed lines since 7659f44: both format notes of the previous review repaired (the conjugate prime in §2.5, the supplier heading prefix); the changed sentence of §2.5 recomputed (Fil⁰ = 0 on the étale component at split p); §2.5 re-read against LocalExplicitReciprocity §LER.2.2 as changed in this pull request (sign +1 at relative height one, p^{-mr}, 1/(r-1)!); 7 supplier citations resolved; automatic checks all passed; Suggested.lean elaborates with sorry warnings only; dependency check 0 problems; pull request text agrees with the head. Of the seeded sample only §2.5 falls in the change.",
+  "text": "b0447419c538c535",
+  "supplier_gaps": "add"
+ }
+}
