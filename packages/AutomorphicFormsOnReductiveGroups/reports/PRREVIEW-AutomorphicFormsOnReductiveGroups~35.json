@@ -1,0 +1,28 @@
+{
+ "review": {
+  "status": "accepted",
+  "reviewer": "independent-review-PRREVIEW-AutomorphicFormsOnReductiveGroups~35",
+  "head": "61d121e842e8854d3591475de975feec25b57dd5",
+  "pr": 3027,
+  "folder": "AutomorphicFormsOnReductiveGroups",
+  "date": "2026-12-12",
+  "findings": 0,
+  "blocking": 0,
+  "corrections": 2,
+  "format_notes": 1,
+  "notes": "incremental re-review of 2 changed lines since a918dfc: the one changed sentence (downstream consumers, AutomorphicSpectralTheory §§7.0b and 7.3 importing §2.6) checked against AutomorphicSpectralTheory §7.0b and §7.3 at this head and on main; §2.6 recomputed on GL1(R), GL2(R), beta=1/2 and L=C; previous C01, C02, N01 not repaired and carried; none of the 15 sampled targets lies in the changed passage; automatic checks all passed; depcheck 0 problems; Suggested.lean elaborates with the single sorry warning.",
+  "text": "c0c9f5be6fea21d7",
+  "supplier_gaps": "add",
+  "carried": {
+   "from": "61d121e842e8854d3591475de975feec25b57dd5",
+   "head": "24fcb3400507f013bc10f4ca29ff862028239912",
+   "findings": 2,
+   "lines": 49,
+   "folders": [
+    "AutomorphicFormsOnReductiveGroups"
+   ],
+   "corrections": true,
+   "onto": "6fc28eff6b73d1cdd1945a476f06823f3c61650a"
+  }
+ }
+}
