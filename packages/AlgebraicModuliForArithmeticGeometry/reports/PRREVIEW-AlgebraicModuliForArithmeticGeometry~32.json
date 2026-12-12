@@ -1,0 +1,25 @@
+{
+ "review": {
+  "status": "accepted",
+  "reviewer": "independent-review-PRREVIEW-AlgebraicModuliForArithmeticGeometry~32",
+  "head": "06d96a8650e5e179bcc6bedcb19d5aa2314a73b8",
+  "pr": 5289,
+  "folder": "AlgebraicModuliForArithmeticGeometry",
+  "date": "2026-12-12",
+  "findings": 0,
+  "blocking": 0,
+  "corrections": 1,
+  "format_notes": 2,
+  "notes": "incremental re-review of 38 changed lines since 463f53a: the three small corrections of the previous review on §7.10.3 (quasi-separated Picard space, the section used by the route, algebraicity of the quotient by Artin's bootstrap) are repaired and the repairs were recomputed; the citation lines the merge of main changed (SchemeAndStackFoundations §1.14a, AdicSpacesPartIII R2.1) were resolved at this head; of the seeded sample only §7.10.3 lies in a changed passage and its locator (EHS12 Proposition 4.2, pp. 31-32) was read in the text; all automatic checks passed, the dependency check shows 0 problems with no UPWARD or CYCLE line, Suggested.lean (unchanged) elaborates with sorry as the only warning; the pull request's description was read against the head (one small correction: the new supplier DeformationAndDerivedPatchingAlgebra is unstated); two format notes carried (the second adder of §7.10.3 in #4856; a namespace cited as a declaration in untouched text).",
+  "text": "8c66e1257228bd08",
+  "supplier_gaps": "add",
+  "carried": {
+   "from": "06d96a8650e5e179bcc6bedcb19d5aa2314a73b8",
+   "head": "06d96a8650e5e179bcc6bedcb19d5aa2314a73b8",
+   "findings": 1,
+   "lines": 0,
+   "folders": [],
+   "corrections": true
+  }
+ }
+}
