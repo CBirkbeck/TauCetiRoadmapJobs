@@ -1,0 +1,17 @@
+{
+ "review": {
+  "status": "accepted",
+  "reviewer": "independent-review-PRREVIEW-IntegralIwasawaTheory~29",
+  "head": "382c87f18e9e211f6e3e2f581d8d8341205fb00b",
+  "pr": 3027,
+  "folder": "IntegralIwasawaTheory",
+  "date": "2026-12-12",
+  "findings": 0,
+  "blocking": 0,
+  "corrections": 0,
+  "format_notes": 3,
+  "notes": "incremental re-review of 50 changed lines since 61d121e. Checked: the new sentence of §10.5a extending the unit to every number field (descent from K(μ_p) recomputed, Schneider §6 Lemma 1 read at pp. 199–200, instances K=ℚ with p=3 and p=37); the four proofs replacing admitted propositions in Suggested.lean (file elaborates, exit 0, sorry the only warning, none in a definition or instance, no set_option); the four *Needs:* lines taken from main (every DerivedModuleAlgebra and EtaleCohomologyFoundations id is a heading at this head, TauCeti.ModuleTower and TauCeti.ComplexTower exist at the pin). None of the fifteen seeded targets lies in the changed passages. Previous C01 repaired; N01–N03 carried as format notes. Automatic checks pass; dependency check 0 problems, no UPWARD or CYCLE line. Description agrees with the head for this folder. One licence question (host of Kolster 2009) left to the human reviewers.",
+  "text": "80b82e25eca050f3",
+  "supplier_gaps": "add"
+ }
+}
