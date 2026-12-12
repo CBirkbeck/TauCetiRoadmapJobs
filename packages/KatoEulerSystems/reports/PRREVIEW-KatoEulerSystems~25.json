@@ -1,0 +1,17 @@
+{
+ "review": {
+  "status": "needs_changes",
+  "reviewer": "independent-review-PRREVIEW-KatoEulerSystems~25",
+  "head": "7c3a59e9ae6b04ff9b964b80ee04e5abf850a31b",
+  "pr": 5337,
+  "folder": "KatoEulerSystems",
+  "date": "2026-12-12",
+  "findings": 1,
+  "blocking": 1,
+  "corrections": 3,
+  "format_notes": 2,
+  "notes": "incremental re-review of 142 changed lines since 7659f44. Checked: the previous R01 (partly repaired: the corollary and the Tamagawa bound of 7.9 still lack the CM hypotheses) and C01-C06 (repaired); the changed passages 2.3, 4.2b, 4.4, 4.4a, 4.7, 5.1, 7.1, 7.2, 7.3, 7.3a, 7.9, the Summary, consumers, scope and supplier contracts; Kato 2004 at 13.6, 13.7, 14.5, 14.13; supplier sections CompletedCohomologyPartII 4.2, ModularSymbolsPadicLFunctions 0.2, AdelicImagesAndModularCurves 4.3, ModularIwasawaMainConjecturesPartII 7.8-8.7a; seeded sample where it falls in changed text (4.4, 5.1, 7.2, 7.9). Automatic checks all passed; dependency check 0 problems; Suggested.lean elaborates with sorry the only warning (docstrings only changed); pull request text read against the head.",
+  "text": "b0447419c538c535",
+  "supplier_gaps": "add"
+ }
+}
