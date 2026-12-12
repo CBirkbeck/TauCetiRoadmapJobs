@@ -1,0 +1,17 @@
+{
+ "review": {
+  "status": "accepted",
+  "reviewer": "independent-review-PRREVIEW-NoncommutativeIntegration~6",
+  "head": "7886790025cbbc27de83bf0da9009136d63c0474",
+  "pr": 5506,
+  "folder": "NoncommutativeIntegration",
+  "date": "2026-12-12",
+  "findings": 0,
+  "blocking": 0,
+  "corrections": 2,
+  "format_notes": 3,
+  "notes": "review of the change against main: 92 changed lines since 93b9101. Checked the new section 2.7 (strip Poisson kernel, Banach-valued Poisson formula, logarithmic and L^q boundary estimates), its seven Lean declarations and the added reference line: kernel, masses 1-u and u, the Poisson formula on f=1 and f=a^z, the equality case of the logarithmic estimate, the Jensen and L^q forms, all computed and compared with Bergh-Lofstrom section 4.3 (Lemma 4.3.2, p. 93); pinned Tau Ceti and Mathlib declarations opened; no duplicate at the pins or in other roadmaps; record intact (0 deletions); elaboration gives sorry warnings only; one-tactic probe closes nothing; dependency check 0 problems; automatic checks all passed. The seeded sample has no target in the changed text. Not verifiable: the Analysis in Banach Spaces locators (paywalled), flagged to the human reviewers. Two small corrections (link to an open library pull request in the route; an undefined term), three format notes.",
+  "text": "893b3f5ca5d756ad",
+  "supplier_gaps": "add"
+ }
+}
