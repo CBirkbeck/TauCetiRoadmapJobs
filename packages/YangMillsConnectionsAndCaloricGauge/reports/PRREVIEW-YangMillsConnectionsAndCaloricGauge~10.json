@@ -1,0 +1,31 @@
+{
+ "review": {
+  "status": "accepted",
+  "reviewer": "independent-review-PRREVIEW-YangMillsConnectionsAndCaloricGauge~10",
+  "head": "9a0f7e4241f7ee745ee3f1e82bf784dbcd0cbd6f",
+  "pr": 5317,
+  "folder": "YangMillsConnectionsAndCaloricGauge",
+  "date": "2026-12-12",
+  "findings": 0,
+  "blocking": 0,
+  "corrections": 1,
+  "format_notes": 1,
+  "notes": "incremental re-review of 145 changed lines since 0ef49f3. Checked: the previous report's C01 (five PDE gaps) and C02 (gamma_0 at the pin) repaired; the five new supplier citations (GeneralEllipticBoundaryProblems 8.2, FunctionSpacesOnDomainsAndBoundaries 3.1, HardyAndRellichInequalitiesInSeveralVariables 1.1, PDE 1.6 and 7.1-7.2) read on main and state what is used; the new unit-ball div-curl estimate of 4.3 and its inversion route computed; ten Tau Ceti declarations opened at the pin; seeded sample 1.6 and 4.1 (OhTataru-TopClass Theorem 3.11 read); automatic checks all pass; depcheck 0 problems; Suggested.lean elaborates with only the two sorry warnings; title and description agree with the head. One small correction (docstring item (b) and 1.1 do not name the pinned TauCeti.CompactMatrixStructureGroup), one format note (line-number locators).",
+  "text": "ecd4bdb33007cc2f",
+  "supplier_gaps": "add",
+  "carried": {
+   "from": "9a0f7e4241f7ee745ee3f1e82bf784dbcd0cbd6f",
+   "head": "685601bf47377e832abb0883c000796cc6ee76d9",
+   "findings": 1,
+   "lines": 24,
+   "folders": [
+    "YangMillsConnectionsAndCaloricGauge"
+   ],
+   "corrections": true
+  },
+  "rewrote": {
+   "from": "85787395044f78c2",
+   "to": "ecd4bdb33007cc2f"
+  }
+ }
+}
