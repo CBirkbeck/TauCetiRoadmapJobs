@@ -1737,7 +1737,7 @@
      "id": "6.1.2",
      "kind": "theorem",
      "name": "SSet.IsRightKanExtension.of_categoricalEquivalence",
-     "statement": "Prove the change-of-diagram and fully faithful properties (Kerodon, Prop. 7.3.1.14, tag 02YL; Cor. 7.3.1.15, tag 06ME; Prop. 7.3.1.16, tag 02YM; Cor. 7.3.1.17, tag 02YN; Prop. 7.3.1.18, tag 039N). (a) For a categorical equivalence `ε : K′ → K`, `α` exhibits a right Kan extension of `F₀` along `δ` if and only if the induced `α′` exhibits one of `F₀ ∘ ε` along `δ ∘ ε`. (b) Kan extensions along isomorphic diagrams `F₀ ≅ F₁ : K → C` correspond under composition with the isomorphism. (c) If `δ = G ∘ δ₀` with `G : C₀ → C` fully faithful and `α` exhibits `F` as a right Kan extension along `δ`, it exhibits `F ∘ G` as one along `δ₀`; if `G` is an equivalence the converse holds. (d) If `G : C₀ → C` is fully faithful and `α : F ∘ G → F₀` exhibits a right Kan extension along `G`, then `α` is an isomorphism of `Fun(C₀, D)`. (e) If `δ` exhibits `C` as a localization of `K` (Tau Ceti `SSet.IsLocalization`) and `α` is an isomorphism, `α` exhibits a right Kan extension. Dually for left Kan extensions.",
+     "statement": "Prove the change-of-diagram and fully faithful properties (Kerodon, Prop. 7.3.1.14, tag 02YL; Cor. 7.3.1.15, tag 06ME; Prop. 7.3.1.16, tag 02YM; Cor. 7.3.1.17, tag 02YN; Prop. 7.3.1.18, tag 039N). (a) For a categorical equivalence `ε : K′ → K`, `α` exhibits a right Kan extension of `F₀` along `δ` if and only if the induced `α′` exhibits one of `F₀ ∘ ε` along `δ ∘ ε`. (b) Kan extensions along isomorphic diagrams `δ ≅ δ′ : K → C` correspond under composition with the isomorphism. (c) If `δ = G ∘ δ₀` with `G : C₀ → C` fully faithful and `α` exhibits `F` as a right Kan extension along `δ`, it exhibits `F ∘ G` as one along `δ₀`; if `G` is an equivalence the converse holds. (d) If `G : C₀ → C` is fully faithful and `α : F ∘ G → F₀` exhibits a right Kan extension along `G`, then `α` is an isomorphism of `Fun(C₀, D)`. (e) If `δ` exhibits `C` as a localization of `K` (Tau Ceti `SSet.IsLocalization`) and `α` is an isomorphism, `α` exhibits a right Kan extension. Dually for left Kan extensions.",
      "hypotheses": [],
      "locator": {
       "source": "Kerodon",
@@ -2697,9 +2697,15 @@
      },
      "prerequisites": [
       "target:1.3.2",
+      "target:5.1.1",
+      "target:5.2.3",
       "target:7.1.7",
+      "target:8.1.2",
       "target:8.2.3",
       "roadmap:CartesianFibrations §4.2.11",
+      "roadmap:CartesianFibrations §6.3.2",
+      "roadmap:CartesianFibrations §6.3.4",
+      "roadmap:InfinityCategoryFoundations §7.7.3",
       "roadmap:Straightening §3.0.1",
       "tauceti:SSet.spaces",
       "tauceti:SSet.HasColimitsOfSize",
@@ -2719,18 +2725,19 @@
      "id": "8.3.2",
      "kind": "theorem",
      "name": "SSet.spacesLT.hasColimitsOfShape",
-     "statement": "Prove the bounded forms (Kerodon, Prop. 7.4.3.6, tag 05RR; Cor. 7.4.3.8, tag 05RT; Cor. 7.4.3.10, tag 05RV). For `F : C → 𝒮_{<κ}` the covariant transport representation of a left fibration `U : E → C` with `E` essentially `κ`-small, a Kan complex `X` is a colimit of `F` in `𝒮_{<κ}` exactly when there is a weak homotopy equivalence `E → X`. For an uncountable regular cardinal `λ`, `𝒮_{<λ}` admits `λ`-small colimits, preserved by the inclusions `𝒮_{<λ} ⊆ 𝒮_{<μ}` for `μ ≥ λ`.",
+     "statement": "Prove the bounded forms (Kerodon, Prop. 7.4.3.6, tag 05RR; Cor. 7.4.3.8, tag 05RT, whose statement assumes `λ` regular, which its proof does not use; Cor. 7.4.3.10, tag 05RV). For `F : C → 𝒮_{<κ}` the covariant transport representation of a left fibration `U : E → C` with `E` essentially `κ`-small, a Kan complex `X` is a colimit of `F` in `𝒮_{<κ}` exactly when there is a weak homotopy equivalence `E → X`. For an uncountable cardinal `λ`, `𝒮_{<λ}` admits `cf(λ)`-small colimits, preserved by the inclusions `𝒮_{<λ} ⊆ 𝒮_{<μ}` for `μ ≥ λ`; for `λ` regular these are the `λ`-small colimits.",
      "hypotheses": [
       "For `F : C → 𝒮_{<κ}` the covariant transport representation of a left fibration `U : E → C` with `E` essentially `κ`-small, a Kan complex `X` is a colimit of `F` in `𝒮_{<κ}` exactly when there is a weak homotopy equivalence `E → X`.",
-      "For an uncountable regular cardinal `λ`, `𝒮_{<λ}` admits `λ`-small colimits, preserved by the inclusions `𝒮_{<λ} ⊆ 𝒮_{<μ}` for `μ ≥ λ`."
+      "For an uncountable cardinal `λ`, `𝒮_{<λ}` admits `cf(λ)`-small colimits, preserved by the inclusions `𝒮_{<λ} ⊆ 𝒮_{<μ}` for `μ ≥ λ`;"
      ],
      "locator": {
       "source": "Kerodon",
       "where": "Kerodon, Prop. 7.4.3.6, tag 05RR; Cor. 7.4.3.8, tag 05RT; Cor. 7.4.3.10, tag 05RV"
      },
      "prerequisites": [
+      "target:1.3.3",
       "target:8.3.1",
-      "roadmap:CartesianFibrations §2.1.10",
+      "roadmap:CartesianFibrations §7.5.8",
       "roadmap:InfinityCategoryFoundations §14.1",
       "roadmap:InfinityCategoryFoundations §14.2"
      ],
@@ -2751,6 +2758,7 @@
       "target:1.1.2",
       "target:1.3.3",
       "target:5.1.1",
+      "target:5.2.2",
       "target:5.3.1",
       "target:5.3.4",
       "target:6.2.1",
@@ -2763,6 +2771,7 @@
       "roadmap:CartesianFibrations §6.3.2",
       "roadmap:CartesianFibrations §6.3.4",
       "roadmap:CartesianFibrations §7.5.8",
+      "roadmap:InfinityCategoryFoundations §7.3.3",
       "roadmap:InfinityCategoryFoundations §8.2.6",
       "roadmap:InfinityCategoryFoundations §8.2.14",
       "roadmap:InfinityCategoryFoundations §10.3.2",
@@ -3369,13 +3378,14 @@
      "id": "11.2.2",
      "kind": "theorem",
      "name": "SSet.IsPullbackSquare.paste",
-     "statement": "Prove the pasting law and the reduction of finite limits to pullbacks (Kerodon, Prop. 7.6.2.40, tag 03FZ; Prop. 7.6.2.41, tag 03G1; Cor. 7.6.2.42, tag 03G2). (a) For a functor `U : C → D` and a diagram `Δ[2] × Δ[1] → C` consisting of two adjacent squares, if the right square is a `U`-pullback then the left square is a `U`-pullback if and only if the outer rectangle is; dually, if the left square is a `U`-pushout then the right square is a `U`-pushout if and only if the outer rectangle is. (b) For a categorical pushout square of simplicial sets `K → K₀, K → K₁, K₀, K₁ → K₀₁` and an ∞-category with pullbacks admitting `K`-, `K₀`- and `K₁`-indexed limits, `C` admits `K₀₁`-indexed limits; a functor preserving pullbacks and these limits preserves `K₀₁`-indexed limits. (c) `C` admits finite limits if and only if it admits pullbacks and has a final object, and a functor between such ∞-categories preserves finite limits if and only if it preserves pullbacks and final objects.",
+     "statement": "Prove the pasting law and the reduction of finite limits to pullbacks (Kerodon, Prop. 7.6.2.40, tag 03FZ; Prop. 7.6.2.41, tag 03G1; Cor. 7.6.2.42, tag 03G2). (a) For a functor `U : C → D`, call a square `Δ[1] × Δ[1] ≅ Λ[2, 2]◁ → C` a `U`-pullback if it is a `U`-limit diagram (§3.2.1), and a square `Δ[1] × Δ[1] ≅ Λ[2, 0]▷ → C` a `U`-pushout if it is a `U`-colimit diagram. For a diagram `Δ[2] × Δ[1] → C` consisting of two adjacent squares, if the right square is a `U`-pullback then the left square is a `U`-pullback if and only if the outer rectangle is; dually, if the left square is a `U`-pushout then the right square is a `U`-pushout if and only if the outer rectangle is. (b) For a categorical pushout square of simplicial sets `K → K₀, K → K₁, K₀, K₁ → K₀₁` and an ∞-category with pullbacks admitting `K`-, `K₀`- and `K₁`-indexed limits, `C` admits `K₀₁`-indexed limits; a functor preserving pullbacks and these limits preserves `K₀₁`-indexed limits. (c) `C` admits finite limits if and only if it admits pullbacks and has a final object, and a functor between such ∞-categories preserves finite limits if and only if it preserves pullbacks and final objects.",
      "hypotheses": [],
      "locator": {
       "source": "Kerodon",
       "where": "Kerodon, Prop. 7.6.2.40, tag 03FZ; Prop. 7.6.2.41, tag 03G1; Cor. 7.6.2.42, tag 03G2"
      },
      "prerequisites": [
+      "target:3.2.1",
       "target:3.3.2",
       "target:4.2.2",
       "target:5.2.4",
@@ -3668,6 +3678,8 @@
      "prerequisites": [
       "target:3.2.4",
       "target:4.1.1",
+      "target:8.1.3",
+      "target:8.3.2",
       "target:12.4.3",
       "roadmap:Straightening §3.1.6"
      ],
