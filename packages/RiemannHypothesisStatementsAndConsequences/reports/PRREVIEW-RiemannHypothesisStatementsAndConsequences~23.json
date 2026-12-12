@@ -1,0 +1,28 @@
+{
+ "review": {
+  "status": "accepted",
+  "reviewer": "independent-review-PRREVIEW-RiemannHypothesisStatementsAndConsequences~23",
+  "head": "61d121e842e8854d3591475de975feec25b57dd5",
+  "pr": 3027,
+  "folder": "RiemannHypothesisForDirichletLFunctions/RiemannHypothesisStatementsAndConsequences",
+  "date": "2026-12-12",
+  "findings": 0,
+  "blocking": 0,
+  "corrections": 1,
+  "format_notes": 1,
+  "notes": "incremental re-review of 10 changed lines since f0da4ff: the Needs line of 11.1 (LFunctions named before each layer; the germ comparison cited as TauCeti.eventuallyEq_of_meromorphic_of_eqOn_halfPlane, opened at the pin) and the import of TauCeti.Analysis.SpecialFunctions.LogIntegral.Basic in Suggested.lean (module exists at the pin). Seeded sample: only 11.1 falls in the changed passages; its 7 cross-roadmap citations resolved at this head. Previous C01 (description) repaired; previous N01 carried. New small correction: ratFiniteModulus is not at the new pin (Modulus.spanNat). Automatic checks all passed; depcheck 0 problems; Suggested.lean elaborates with 13 sorry warnings only. The description's text was read as far as the copy given goes.",
+  "text": "82c4847c906645ed",
+  "supplier_gaps": "add",
+  "carried": {
+   "from": "61d121e842e8854d3591475de975feec25b57dd5",
+   "head": "ad3419f7e2b4baa69087d03d2809be3868e25177",
+   "findings": 1,
+   "lines": 10,
+   "folders": [
+    "RiemannHypothesisForDirichletLFunctions/RiemannHypothesisStatementsAndConsequences"
+   ],
+   "corrections": true,
+   "onto": "40b2b3fb07ef64ad3772a5c02d89cd5482a0955a"
+  }
+ }
+}
