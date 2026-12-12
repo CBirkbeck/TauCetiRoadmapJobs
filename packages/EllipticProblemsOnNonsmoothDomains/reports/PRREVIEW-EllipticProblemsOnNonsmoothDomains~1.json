@@ -1,0 +1,17 @@
+{
+ "review": {
+  "status": "needs_changes",
+  "reviewer": "independent-review-PRREVIEW-EllipticProblemsOnNonsmoothDomains~1",
+  "head": "328053c4f005bb5aa593885d9d558e430c3c443d",
+  "pr": 5483,
+  "folder": "EllipticProblemsOnNonsmoothDomains",
+  "date": "2026-12-12",
+  "findings": 2,
+  "blocking": 2,
+  "corrections": 1,
+  "format_notes": 0,
+  "notes": "Full review. Every statement, Check and Lean declaration recomputed (boundary identities, Cordes threshold, corner exponents and indices, Hardy constant, pencil eigenvalues, biharmonic determinants, Lame/Stokes roots, Moffatt angle 146.3085 degrees, circular-cone angle 130.71 degrees); none found false. Sample of 15 targets: 5.4, 6.1, 7.2 checked against Kondratiev 1967 (Theorems 1.1, 3.1, 3.2) and Lockhart-McOwen 1985 (Theorems 6.2, 6.3, 9.1); 1.3 against Kadlec 1964; the other sampled targets by computation only, since Grisvard, Kozlov-Maz'ya-Rossmann, Maz'ya-Rossmann, Dauge, Talenti and Maugeri-Palagachev-Softova could not be read legally. R01: no theorem or page locator anywhere, and the readable sources cover less than the statements. R02: Kadlec's bound (Frobenius norm), Miranda-Talenti on H2 and H10, Cordes' theorem and the Neumann case are statable at the pins (four scratch statements elaborated) but are weakened or absent in Suggested.lean. 88 supplier section citations in 10 roadmaps on main resolved and read; dependency check 0 problems; automatic checks all passed, none set aside; Suggested.lean elaborates with 41 sorry warnings only.",
+  "text": "35f56a46e4a71e4a",
+  "supplier_gaps": "add"
+ }
+}
