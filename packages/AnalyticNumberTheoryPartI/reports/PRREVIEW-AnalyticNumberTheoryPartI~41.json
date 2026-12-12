@@ -1,0 +1,17 @@
+{
+ "review": {
+  "status": "accepted",
+  "reviewer": "independent-review-PRREVIEW-AnalyticNumberTheoryPartI~41",
+  "head": "61d121e842e8854d3591475de975feec25b57dd5",
+  "pr": 3027,
+  "folder": "AnalyticNumberTheoryPartI",
+  "date": "2026-12-12",
+  "findings": 0,
+  "blocking": 0,
+  "corrections": 0,
+  "format_notes": 0,
+  "notes": "incremental re-review of 58 changed lines since a918dfc. Checked: R01 repaired (Linnik's theorem stated once as 1.10, 1.7b its second route; both directions of the equivalence computed; exists_prime_modEq_le removed from Suggested.lean, its docstring and the scope paragraph; consumers of 1.7b still valid); C01, N01, N02 repaired; the split 0.29c and the reordered Needs of 3.23e (from main) checked, no cycle among 0.29-0.29c; 9 supplier citations of the changed sections resolved (LFunctions 5.1, 6.1, 6.2, 6.5, 6.6, 6.12, 7.1, 7.3; GlobalNumberFields Layer 9; ZerosOfLFunctions 0.1-0.2, 5.4-5.6, 6.3-6.4, 8.2-8.8); sample target 0.18 locator checked in bennettsiksek2020; automatic checks all passed; depcheck 0 problems; Suggested.lean elaborates with 64 sorry warnings only; description read in full against the head.",
+  "text": "c0c9f5be6fea21d7",
+  "supplier_gaps": "add"
+ }
+}
