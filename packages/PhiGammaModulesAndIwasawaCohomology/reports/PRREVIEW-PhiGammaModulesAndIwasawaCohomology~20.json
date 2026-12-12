@@ -1,0 +1,28 @@
+{
+ "review": {
+  "status": "accepted",
+  "reviewer": "independent-review-PRREVIEW-PhiGammaModulesAndIwasawaCohomology~20",
+  "head": "61d121e842e8854d3591475de975feec25b57dd5",
+  "pr": 3027,
+  "folder": "PhiGammaModulesAndIwasawaCohomology",
+  "date": "2026-12-12",
+  "findings": 0,
+  "blocking": 0,
+  "corrections": 2,
+  "format_notes": 2,
+  "notes": "review of the change against main: 151 changed lines since 8703658. Checked: the new sections 6.4-6.6, the changed Needs line of 6.0 and the new reference entries at 15 locators (Berger, Limites de representations cristallines; Berger, Representations p-adiques et equations differentielles, Theoreme 3.6, Propositions 3.7 and 4.12 (5); Wach 1996, Theoreme p. 380 and Remarque a) p. 381); every Check recomputed, also at p = 2; 5 supplier citations opened on main (PadicPeriodRings); the previous review's three small corrections are repaired; the sampled section 6.1 where the change relies on it, the other sampled sections being untouched and unaffected. Automatic checks all passed; dependency check 0 problems, no UPWARD or CYCLE; Suggested.lean elaborates with sorry as the only warning and is unchanged by the pull request. Two small corrections (one on untouched text: a Tau Ceti declaration name not at the pin) and two format notes, none blocking.",
+  "text": "82c4847c906645ed",
+  "supplier_gaps": "add",
+  "carried": {
+   "from": "61d121e842e8854d3591475de975feec25b57dd5",
+   "head": "4ba0539b81bfdb06df2174bb3a9ca9d30973b33f",
+   "findings": 1,
+   "lines": 5,
+   "folders": [
+    "PhiGammaModulesAndIwasawaCohomology"
+   ],
+   "corrections": true,
+   "onto": "7e3e85df3b4e400c58cb080915410509ae03d457"
+  }
+ }
+}
