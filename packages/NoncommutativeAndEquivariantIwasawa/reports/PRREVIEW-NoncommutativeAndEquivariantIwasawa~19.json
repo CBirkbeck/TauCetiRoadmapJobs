@@ -1,0 +1,26 @@
+{
+ "review": {
+  "status": "accepted",
+  "reviewer": "independent-review-PRREVIEW-NoncommutativeAndEquivariantIwasawa~19",
+  "head": "9df42146d4c3cb08acf5ab610963eaea4a053774",
+  "pr": 5277,
+  "folder": "NoncommutativeAndEquivariantIwasawa",
+  "date": "2026-12-12",
+  "findings": 0,
+  "blocking": 0,
+  "corrections": 0,
+  "format_notes": 1,
+  "notes": "incremental re-review of 0 changed lines since 83ee72f; checked the pull request's title and full description against the head (units, consumers, skipped ids, hypotheses, counts recounted from the diff: 31 units in 15 suppliers, 34 gap tokens removed = 30 closed + 4, 23 READMEs, 3 Lean files); no sampled target falls in a changed passage; automatic checks all passed; depcheck 0 problems; Suggested.lean elaborates with 7 sorry warnings only; D04 stands; one format note carried over",
+  "deferred": [
+   {
+    "id": "D04",
+    "severity": "",
+    "title": "C02: CompletedCohomologyPartII §F.5 has to define the rank of a finitely generated `Λ_U`-module as the skew rank `rk_R` of §1.15 for `R=O[[U]]`, and keep only its own criterion and index formula.",
+    "where": "CompletedCohomologyPartII §F.5 takes the skew rank from NoncommutativeAndEquivariantIwasawa §1.15",
+    "raised": "PRREVIEW-NoncommutativeAndEquivariantIwasawa~17"
+   }
+  ],
+  "text": "42a01191b819ed9a",
+  "supplier_gaps": "add"
+ }
+}
