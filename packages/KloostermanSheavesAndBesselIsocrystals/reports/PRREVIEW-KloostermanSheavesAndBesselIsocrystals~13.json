@@ -1,0 +1,34 @@
+{
+ "review": {
+  "status": "accepted",
+  "reviewer": "independent-review-PRREVIEW-KloostermanSheavesAndBesselIsocrystals~13",
+  "head": "cc53cfaf9f390715f5a092a48e0fbf29915307af",
+  "pr": 5289,
+  "folder": "KloostermanSheavesAndBesselIsocrystals",
+  "date": "2026-12-12",
+  "findings": 0,
+  "blocking": 0,
+  "corrections": 1,
+  "format_notes": 2,
+  "notes": "incremental re-review of 2 changed lines since 8d7f2ad: the one change is the first page of the [Wan93] reference (249-293), checked against the same entry in KloostermanMomentsAndPotentialAutomorphy; previous C01 (description) and C03 repaired, C02, N01, N02 carried and not blocking. Title and description read against the head: the counts 36, 19, 24 READMEs and 3 Lean files, the nine kept declarations and the two new units cited (RD.3.54, RD.6.99) agree with the head; no change outside the pull request's own folders. Section 11.2, which cites Wan 1993, recomputed for n = 1. Automatic checks all passed; dependency check 0 problems; Suggested.lean elaborates with four sorry warnings only. Seeded sample: no target in the changed line.",
+  "text": "ad4a783eadf88cf9",
+  "supplier_gaps": "add",
+  "carried": {
+   "from": "cc53cfaf9f390715f5a092a48e0fbf29915307af",
+   "head": "cc53cfaf9f390715f5a092a48e0fbf29915307af",
+   "findings": 1,
+   "lines": 0,
+   "folders": [],
+   "corrections": true
+  },
+  "deferred": [
+   {
+    "id": "D01",
+    "severity": "",
+    "title": "C01: each of the nine contracts has to be stated as a new section at the end of the layer it names, two in GlobalShtukasAndFunctionFieldLanglands, five in PadicDifferentialEquationsAndRigidCohomology,",
+    "where": "new sections in GlobalShtukasAndFunctionFieldLanglands Layers 0–1, PadicDifferentialEquationsAndRigidCohomology RD.3/RD.5/RD.6, ReductiveGroups Layer 7, AffineLieAlgebras A7–A8",
+    "raised": "PRREVIEW-KloostermanSheavesAndBesselIsocrystals~13"
+   }
+  ]
+ }
+}
