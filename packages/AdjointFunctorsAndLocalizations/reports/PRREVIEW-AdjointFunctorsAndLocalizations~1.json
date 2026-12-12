@@ -1,0 +1,17 @@
+{
+ "review": {
+  "status": "needs_changes",
+  "reviewer": "independent-review-PRREVIEW-AdjointFunctorsAndLocalizations~1",
+  "head": "25f76ebb3f3bdf9262e272688e752abc467e86cf",
+  "pr": 5464,
+  "folder": "AdjointFunctorsAndLocalizations",
+  "date": "2026-12-12",
+  "findings": 1,
+  "blocking": 1,
+  "corrections": 2,
+  "format_notes": 1,
+  "notes": "Full review. Sample: all 15 seeded targets (1.4, 2.1, 2.2, 4.3, 5.1, 5.2, 6.1, 6.2, 8.1, 8.2, 8.3, 10.1, 11.1, 13.1, 13.2) checked against Kerodon (PDF 25 June 2026) and HTT (April 2017, printed pages); about 190 Kerodon numbered statements and all 10 HTT locators match. Adversarial table: 27 rows with computed values; no false statement found. Suggested.lean elaborates with 16 sorry warnings only; #check of all 40 declarations matches the README; one-tactic probes close nothing. Automatic checks all passed; the dependency check (27 roadmaps, 117 edges, 0 problems) does not read 'Part <Name> §n' citations, so about 490 supplier citations were resolved by hand at #5273 (InfinityCategoryFoundations, CartesianFibrations, Straightening) and #5440 (Part KanQuillen): all found with their tags. R01: double ownership with AdjunctionsAndLocalizations of #2270 (HTT 5.2.2.8, 5.2.4.2, 5.2.7.4, 5.2.7.8, 5.2.7.12, C[W^-1]). C01: description denies prerequisites outside main. C02: HTT 5.2.6.2 'on cores'. N01: leftAdjointFunctors/rightAdjointFunctors as def block instance search.",
+  "text": "7e5f2887ab8c95e9",
+  "supplier_gaps": "add"
+ }
+}
