@@ -1,0 +1,17 @@
+{
+ "review": {
+  "status": "accepted",
+  "reviewer": "independent-review-PRREVIEW-LubinTateFormalModulesAndQuasiCanonicalLifts~21",
+  "head": "61d121e842e8854d3591475de975feec25b57dd5",
+  "pr": 3027,
+  "folder": "LubinTateFormalModulesAndQuasiCanonicalLifts",
+  "date": "2026-12-12",
+  "findings": 0,
+  "blocking": 0,
+  "corrections": 0,
+  "format_notes": 0,
+  "notes": "incremental re-review of 84 changed lines since dd70a50. All 84 lines are main's text brought in by the merge of main (README and Suggested.lean differ from main only by the pull request's own 232 lines). Checked: ModularCurves §0B (=§0.2) and §0.10 on main state what §2.1, the Layer 2 Dependencies, the scope and the supplier contract use; the two moved Tau Ceti files and the declarations named in them exist at the pin; Suggested.lean elaborates with the new import (8 sorry warnings only); depcheck 0 problems; automatic checks all passed; no seeded target falls in a changed passage; the previous C01 (deferred D01) is resolved in HodgeTateLatticesAndLubinTateLogarithms at this head; the pull request's text agrees with the head. K81 remains unread (for the human reviewers).",
+  "text": "82c4847c906645ed",
+  "supplier_gaps": "add"
+ }
+}
