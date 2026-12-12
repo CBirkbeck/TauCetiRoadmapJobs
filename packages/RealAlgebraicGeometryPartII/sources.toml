@@ -1,0 +1,40 @@
+schema = "tauceti-roadmap-sources/v1"
+roadmap = "RealAlgebraicGeometryPartII"
+
+[[source]]
+id = "ADEK21"
+authors = "Erika Ábrahám, James H. Davenport, Matthew England, Gereon Kremer"
+title = "Deciding the Consistency of Non-Linear Real Arithmetic Constraints with a Conflict Driven Search Using Cylindrical Algebraic Coverings"
+year = 2020
+venue = "Journal of Logical and Algebraic Methods in Programming, 119, Article Number 100633, Elsvier, 2021"
+doi = "10.1016/j.jlamp.2020.100633"
+arxiv = "2003.05633v2"
+locator_scheme = "theorem"
+locator = "Definition 6"
+url = "https://arxiv.org/abs/2003.05633v2"
+fetched_from = "https://arxiv.org/pdf/2003.05633v2"
+fetched_at = "2026-12-12T01:28:42Z"
+sha256 = "f98c91c619b34963e7310646ac02e2fdd1ad7135818d5817b1dc4b182d559bb8"
+licence_class = "open-repository"
+status = "certified"
+accessed = "2026-12-12"
+version_note = "arXiv v2"
+cited_for = ["1.2", "1.3"]
+
+[[source]]
+id = "MPP19"
+authors = "Scott McCallum, Adam Parusinski, Laurentiu Paunescu"
+title = "Validity proof of Lazard's method for CAD construction"
+year = 2016
+arxiv = "1607.00264v2"
+locator_scheme = "theorem"
+locator = "Theorem 5.1"
+url = "https://arxiv.org/abs/1607.00264v2"
+fetched_from = "https://arxiv.org/pdf/1607.00264v2"
+fetched_at = "2026-12-12T01:20:38Z"
+sha256 = "8a32e2e9c4d7385c1392324471ca570e277409df5ee4456240b0658ce7959838"
+licence_class = "open-repository"
+status = "certified"
+accessed = "2026-12-12"
+version_note = "arXiv v2"
+cited_for = ["2.2"]
