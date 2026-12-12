@@ -1,0 +1,17 @@
+{
+ "review": {
+  "status": "needs_changes",
+  "reviewer": "independent-review-PRREVIEW-MatroidKazhdanLusztigPolynomials~2",
+  "head": "7e90b29adc555b8285caa7ac86d8af337e0a4ae5",
+  "pr": 5478,
+  "folder": "MatroidKazhdanLusztigPolynomials",
+  "date": "2026-12-12",
+  "findings": 2,
+  "blocking": 2,
+  "corrections": 4,
+  "format_notes": 3,
+  "notes": "Full review. All eight sampled targets (1.1, 1.2, 2.1, 2.2, 2.3, 3.1, 3.2, 3.3) checked against EPW arXiv:1412.7408v2 section 2 and BHMPW arXiv:2010.06088v2 p.5 and Remark 1.16 (page 5 read on the rendered page); every formula recomputed by hand on small matroids, the uniform recursion on 216 triples and the uniform generating function through u^8 for m=0..3. Findings: no Suggested.lean although the headline of 1.2 elaborates at the pins (scratch statement in the report); lattice of flats, simplification and uniform characteristic polynomial attributed to suppliers that do not state them. Dependency check: 0 problems. The one automatic check that failed (missing Lean file) is real and is R01; none set aside. Stanley EC1 and Gao-Xie not read. One source error recorded (EPW Proposition 2.19 range).",
+  "text": "9f12a49d6cfb22d5",
+  "supplier_gaps": "add"
+ }
+}
