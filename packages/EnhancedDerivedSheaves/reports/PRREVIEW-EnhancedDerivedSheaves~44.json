@@ -1,0 +1,16 @@
+{
+ "review": {
+  "status": "accepted",
+  "reviewer": "independent-review-PRREVIEW-EnhancedDerivedSheaves~44",
+  "head": "02a8f0e28a4912f1f05f67b4cde2014fbb5f18a2",
+  "pr": 3923,
+  "folder": "EnhancedDerivedSheaves",
+  "date": "2026-12-12",
+  "findings": 0,
+  "blocking": 0,
+  "corrections": 0,
+  "format_notes": 2,
+  "notes": "incremental re-review of 2 changed lines since 5cdf5ea: the rewritten flatness counterexample in the fourth Check of E5:abstract.6 was recomputed (Z[eps]/(2eps, eps^2) = Z + Z/2, unit split, not flat, Tor_1(Z/2, Z/2) = Z/2 in H^-1 of FG(N), B_0 in degree 0) and holds, repairing the previous small correction C01; the two previous format notes are carried. The pull request's title and description were read against the head and the change against the base: no sentence contradicted, nothing unstated. The consumer citation in LocalizationOfDGCategories was resolved. Automatic checks all passed; dependency check 0 problems; Suggested.lean elaborates with 10 sorry warnings only. The seeded sample (0.1-0.4) lies outside the change and was not re-verified.",
+  "text": "8c8e91189b868e75"
+ }
+}
