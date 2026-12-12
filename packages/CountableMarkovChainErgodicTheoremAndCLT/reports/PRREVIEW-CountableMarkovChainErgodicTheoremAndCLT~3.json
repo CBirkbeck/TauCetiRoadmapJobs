@@ -1,0 +1,17 @@
+{
+ "review": {
+  "status": "accepted",
+  "reviewer": "independent-review-PRREVIEW-CountableMarkovChainErgodicTheoremAndCLT~3",
+  "head": "f98019ebd9701a120de53e091d50f4ebde29bb7e",
+  "pr": 3333,
+  "folder": "CountableMarkovChainErgodicTheoremAndCLT",
+  "date": "2026-12-12",
+  "findings": 0,
+  "blocking": 0,
+  "corrections": 0,
+  "format_notes": 0,
+  "notes": "incremental re-review of 29 changed lines since a63dbf5: the four previous points (R01, C01, C02, N01) are repaired; the repaired route of 3.1 was recomputed on both sides of m_n with the two-sided Kolmogorov bound; the new partial-sum hypothesis of 3.2 was compared with the README and computed on the two-state, path and exchange chains; the Tau Ceti declaration of the changed contract line was read at the pin; Durrett Exercise 3.4.6 was read at printed page 148; Suggested.lean elaborates with eight sorry warnings only and the changed theorem closes under no one-tactic probe; dependency check 0 problems; automatic checks all passed; no change outside the folder; title and description agree with the head.",
+  "text": "c471cab0071ffa4d",
+  "supplier_gaps": "add"
+ }
+}
