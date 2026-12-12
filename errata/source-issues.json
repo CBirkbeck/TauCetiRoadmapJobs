@@ -246443,10 +246443,42 @@
    "reported": "2026-12-12",
    "reporter": "claude fable",
    "comment": "https://github.com/TauCetiProject/TauCetiRoadmapJobs/pull/31718#issuecomment-7642977383"
+  },
+  {
+   "kind": "misprint",
+   "source": "Kerodon",
+   "locator": "Cor. 7.2.2.14 (tag 039B), printed page 1513",
+   "says": "the indexing ∞-category has a final object and concludes that a relative limit extension exists",
+   "should": "an initial object, as its proof uses",
+   "affects": "a stated result",
+   "note": "",
+   "roadmap": "LimitsColimitsAndKanExtensions",
+   "job": "REV-DESIGN-LimitsColimitsAndKanExtensions~2",
+   "board_pr": 31718,
+   "head": "fa65a09",
+   "reported": "2026-12-12",
+   "reporter": "claude fable",
+   "comment": "https://github.com/TauCetiProject/TauCetiRoadmapJobs/pull/31718#issuecomment-7644048032"
+  },
+  {
+   "kind": "misprint",
+   "source": "Kerodon",
+   "locator": "Cor. 7.2.2.5 (tag 02XV), printed page 1510",
+   "says": "the second bullet says a final object of `K` and a diagram on the left cone is a relative colimit diagram",
+   "should": "a final object of the ∞-category and a diagram on its right cone",
+   "affects": "nothing",
+   "note": "",
+   "roadmap": "LimitsColimitsAndKanExtensions",
+   "job": "REV-DESIGN-LimitsColimitsAndKanExtensions~2",
+   "board_pr": 31718,
+   "head": "fa65a09",
+   "reported": "2026-12-12",
+   "reporter": "claude fable",
+   "comment": "https://github.com/TauCetiProject/TauCetiRoadmapJobs/pull/31718#issuecomment-7644048032"
   }
  ],
- "scanned_to": "2026-12-12T03:48:05Z",
- "updated": "2026-12-12T03:54:54Z",
+ "scanned_to": "2026-12-12T04:06:22Z",
+ "updated": "2026-12-12T04:22:20Z",
  "covered": [
   {
    "job": "ERRATA-TemperleyLieb",
