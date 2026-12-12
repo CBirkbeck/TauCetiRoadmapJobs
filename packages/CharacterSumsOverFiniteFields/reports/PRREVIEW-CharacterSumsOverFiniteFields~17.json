@@ -1,0 +1,25 @@
+{
+ "review": {
+  "status": "accepted",
+  "reviewer": "independent-review-PRREVIEW-CharacterSumsOverFiniteFields~17",
+  "head": "61d121e842e8854d3591475de975feec25b57dd5",
+  "pr": 3027,
+  "folder": "CharacterSumsOverFiniteFields",
+  "date": "2026-12-12",
+  "findings": 0,
+  "blocking": 0,
+  "corrections": 1,
+  "format_notes": 2,
+  "notes": "incremental re-review of 80 changed lines since c832fa9. The README change is one clause of 1.5 moved before its Needs line (from a merge of main); PROGRESS.md and STATUS.md are generated files from main; the pull request's own change to the folder against main is line for line the one the previous review read, and Suggested.lean is unchanged. Checked: the moved clause against the inputs of 1.5 (2 Mathlib and 6 Tau Ceti declarations opened at the pins), the identities of 1.5 recomputed over F_5, F_7, F_13, five ClassicalArithmeticCompletion sections and SieveMethodsAndPrimePatterns 0.10 resolved, the description against the head (new supplier still unnamed: C01). Seeded sample: none of its targets falls in the changed passage. Automatic checks all passed; dependency check 0 problems; Suggested.lean elaborates, exit 0, 35 sorry warnings only. Previous report had no finding; its C01 is partly repaired, N01 and N02 carried.",
+  "text": "c0c9f5be6fea21d7",
+  "supplier_gaps": "add",
+  "carried": {
+   "from": "61d121e842e8854d3591475de975feec25b57dd5",
+   "head": "61d121e842e8854d3591475de975feec25b57dd5",
+   "findings": 1,
+   "lines": 0,
+   "folders": [],
+   "corrections": true
+  }
+ }
+}
