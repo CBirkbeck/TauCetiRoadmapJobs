@@ -467,3 +467,4 @@ ToricWeakFactorization
 WeakFactorizationOfBirationalMaps
 PresentableNCategories
 AdjointFunctorsAndLocalizations
+SingularRicciFlows
