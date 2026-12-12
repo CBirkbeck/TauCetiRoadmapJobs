@@ -1,0 +1,34 @@
+{
+ "review": {
+  "status": "accepted",
+  "reviewer": "independent-review-PRREVIEW-GeometryOfNumbersAndQuadraticArithmetic~36",
+  "head": "61d121e842e8854d3591475de975feec25b57dd5",
+  "pr": 3027,
+  "folder": "GeometryOfNumbersAndQuadraticArithmetic",
+  "date": "2026-12-12",
+  "findings": 0,
+  "blocking": 0,
+  "corrections": 3,
+  "format_notes": 1,
+  "notes": "review of the change against main: 385 changed lines since 8703658. Checked: every statement the change adds or alters (2.2.6, 2.4.7, 2.4.8, 2.5.7, 2.7.4-2.7.7, 2.9.2, 2.9.3a, 2.12.1-2.12.4, 2a.1-2a.5, 3.2.8, 3.2.9, two Lean theorems) recomputed, with the density Checks of 3.2.8-3.2.9 recounted by enumeration; seeded sample where it falls in the change (2.2, 2.4, 2.7, 3.2): 17 Kirschmer 2016 locators and 3 Stacks Project tags read at their places; thirteen supplier citations resolved; record against the merge base kept (no layer or item removed, Layer 2a and 2.12 new); Suggested.lean elaborates with sorry as the only warning; automatic checks all passed; dependency check 0 problems. Previous review had no finding; D01 stands. Three small corrections (no stated order with seven conflicting open pull requests; ReductiveGroups 9D.1 is another section at three open heads; an inherited supplier gap in untouched text) and one format note, none blocking. Voight2026 and the paywalled sources were not read.",
+  "deferred": [
+   {
+    "id": "D01",
+    "severity": "",
+    "title": "C01: In `TauCetiRoadmap/RiemannHypothesisForDirichletLFunctions/HermitianFormsAndLattices/README.md`, two quotations of this roadmap should drop \"totally definite\": - line 2423, in §5.3's quotation of",
+    "where": "RiemannHypothesisForDirichletLFunctions/HermitianFormsAndLattices/README.md, lines 2423 and 2459",
+    "raised": "PRREVIEW-GeometryOfNumbersAndQuadraticArithmetic~24"
+   }
+  ],
+  "text": "82c4847c906645ed",
+  "supplier_gaps": "add",
+  "carried": {
+   "from": "61d121e842e8854d3591475de975feec25b57dd5",
+   "head": "61d121e842e8854d3591475de975feec25b57dd5",
+   "findings": 2,
+   "lines": 0,
+   "folders": [],
+   "corrections": true
+  }
+ }
+}
