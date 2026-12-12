@@ -1,0 +1,17 @@
+{
+ "review": {
+  "status": "accepted",
+  "reviewer": "independent-review-PRREVIEW-HeightsRationalPointsAndObstructions~19",
+  "head": "382c87f18e9e211f6e3e2f581d8d8341205fb00b",
+  "pr": 3027,
+  "folder": "HeightsRationalPointsAndObstructions",
+  "date": "2026-12-12",
+  "findings": 0,
+  "blocking": 0,
+  "corrections": 0,
+  "format_notes": 1,
+  "notes": "incremental re-review of 14 changed lines since 61d121e: the seven changed lines (supplier names written in full, one section range) are main's text; 8 supplier citations on them resolved at this head (AdelicAlgebraicGroups §§2.4, 4.1, 4.5 and Layer 3, SchemeAndStackFoundations §§0.8-0.9, ReductiveGroupsPartII RG2.1.5 and RG2.3.7, ArithmeticStatisticsPartIII §2.17); four statements recomputed; seeded sample has no target in the change; automatic checks all passed; depcheck 0 problems; Suggested.lean elaborates with sorry warnings only; description agrees with the head; previous N01 carried as a format note.",
+  "text": "80b82e25eca050f3",
+  "supplier_gaps": "add"
+ }
+}
