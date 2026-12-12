@@ -1,0 +1,17 @@
+{
+ "review": {
+  "status": "accepted",
+  "reviewer": "independent-review-PRREVIEW-ShimuraVarieties~34",
+  "head": "382c87f18e9e211f6e3e2f581d8d8341205fb00b",
+  "pr": 3027,
+  "folder": "ShimuraVarieties",
+  "date": "2026-12-12",
+  "findings": 0,
+  "blocking": 0,
+  "corrections": 0,
+  "format_notes": 3,
+  "notes": "incremental re-review of 30 changed lines since 61d121e: the change is the merge of main, which rewrites 16 citations of AdelicAlgebraicGroups from the short form AA.n to the roadmap's name and layer in 12 sections; no statement and no Lean line changed. Each rewritten citation was resolved against AdelicAlgebraicGroups at this head (Layers 1, 3, 4, 5 and section 5.2) and states what the section uses. Seeded sample: 0.3 and 2.2 fall in the changed passages and were checked (Milne SVI Proposition 3.5 p.34 and section 5 pp.57-58 read; Baily-Borel not held); the other sampled targets are untouched. The previous review had no finding; its two format notes are carried, one added (a leftover short citation in P.4). Description sentences about this roadmap match the head (folder differs from main only in the Needs line of 7.3). Automatic checks all passed; dependency check 0 problems; Suggested.lean elaborates with 27 sorry warnings and no error.",
+  "text": "80b82e25eca050f3",
+  "supplier_gaps": "add"
+ }
+}
