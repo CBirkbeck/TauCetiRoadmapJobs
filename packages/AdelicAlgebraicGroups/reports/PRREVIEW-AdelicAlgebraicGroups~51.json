@@ -1,0 +1,17 @@
+{
+ "review": {
+  "status": "accepted",
+  "reviewer": "independent-review-PRREVIEW-AdelicAlgebraicGroups~51",
+  "head": "61d121e842e8854d3591475de975feec25b57dd5",
+  "pr": 3027,
+  "folder": "AdelicAlgebraicGroups",
+  "date": "2026-12-12",
+  "findings": 0,
+  "blocking": 0,
+  "corrections": 0,
+  "format_notes": 0,
+  "notes": "incremental re-review of 143 changed lines since a918dfc: all of them come from main through a merge (new 1.7, local-congruence-levels moved from 1.5 to new 5.5, needs lines and citations following); the pull request's own 682-line change is unchanged but for one merged sentence. Checked: Borel 1.4 (2) p. 8 for 1.7 at the text; the Checks of 5.5 recomputed; every internal and consumer citation of the moved items resolved at this head; sampled sections 1.5, 1.7, 3.4 in the changed passages; previous C01 repaired in the description; dependency check 0 problems; automatic checks all passed; Suggested.lean unchanged, elaborates with sorry warnings only.",
+  "text": "c0c9f5be6fea21d7",
+  "supplier_gaps": "add"
+ }
+}
