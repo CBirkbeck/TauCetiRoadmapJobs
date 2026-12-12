@@ -1,0 +1,29 @@
+{
+ "review": {
+  "status": "accepted",
+  "reviewer": "independent-review-PRREVIEW-CylinderModelStructures~6",
+  "head": "928ca29329bcef72ad59116bf8db15274b3465ed",
+  "pr": 5440,
+  "folder": "ModelCategoryTheory/CylinderModelStructures",
+  "date": "2026-12-12",
+  "findings": 0,
+  "blocking": 0,
+  "corrections": 1,
+  "format_notes": 1,
+  "notes": "incremental re-review of 16 changed lines since 73d024a. Checked: the two previous small corrections (both repaired) and the format note (carried); the new two-sided construction of §1.2.3 recomputed and read against Cisinski Ex. 2.4.13, §2.2.5 against Rem. 2.4.20; the Mathlib names added to §1.1.2 opened at the pin; the two supplier citations of the changed sections resolved on main; citing roadmaps (KanQuillen, #5273) read; the title and description against the head (one small correction: the folder's difference from #4662 is not stated); automatic checks passed, elaboration with sorry the only warning, dependency check 0 problems.",
+  "text": "da669dbf3d5f3a73",
+  "supplier_gaps": "add",
+  "carried": {
+   "from": "928ca29329bcef72ad59116bf8db15274b3465ed",
+   "head": "928ca29329bcef72ad59116bf8db15274b3465ed",
+   "findings": 1,
+   "lines": 0,
+   "folders": [],
+   "corrections": true
+  },
+  "rewrote": {
+   "from": "d098ad2544e7b75d",
+   "to": "da669dbf3d5f3a73"
+  }
+ }
+}
