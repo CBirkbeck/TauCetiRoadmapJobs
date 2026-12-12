@@ -4862,24 +4862,6 @@
       "needs": "Every finite-type quasi-separated morphism X → S with S qcqs factors as a closed immersion X → X₀ followed by a finitely presented morphism X₀ → S; if X → S is of finite presentation over a quasi-compact open U ⊆ S, then X₀ can be chosen with X ×_S U → X₀ ×_S U an isomorphism."
     },
     {
-      "slug": "maximal-separable-p-extension",
-      "supplier": "LocalFieldsRamificationPartII",
-      "section": "GF.0/maximal-p-extension",
-      "needs": "Every separable P-extension inside a fixed separable closure is contained in a maximal separable P-extension whose top field is separably P-closed, with every finite subextension separable of P-number degree."
-    },
-    {
-      "slug": "closed-subset-log-structure",
-      "supplier": "CrystallineCohomology",
-      "section": "CR.5:log-algebra.4",
-      "needs": "(a) For a reduced locally noetherian X and a nowhere dense closed Z with complement j : U → X, the subsheaf O_X ∩ j_*O_U^× of O_X is a log structure on the étale site of X; (b) when X is regular and Z = |D| for a strict normal crossings divisor D, it equals the divisorial log structure M_D of CR.5:log-algebra.4."
-    },
-    {
-      "slug": "normalization-finite-field-identification",
-      "supplier": "SchemeAndStackFoundations",
-      "section": "0.20",
-      "needs": "For an integral scheme X and a finite field extension L/k(X), the native relative normalization Nor_L(X) is normal, and the canonical map Spec L → Nor_L(X) identifies L with its function field compatibly with the specified embedding of k(X)."
-    },
-    {
       "slug": "kummer-etale-source-descent",
       "supplier": "CrystallineCohomology",
       "section": "CR.5:log-algebra.3",
