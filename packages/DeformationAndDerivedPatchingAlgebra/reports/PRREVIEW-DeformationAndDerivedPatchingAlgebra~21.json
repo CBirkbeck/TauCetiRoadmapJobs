@@ -1,0 +1,31 @@
+{
+ "review": {
+  "status": "accepted",
+  "reviewer": "independent-review-PRREVIEW-DeformationAndDerivedPatchingAlgebra~21",
+  "head": "e299e1ef2f0c45806cc9bbaac51cfa493aea0140",
+  "pr": 5277,
+  "folder": "DeformationAndDerivedPatchingAlgebra",
+  "date": "2026-12-12",
+  "findings": 0,
+  "blocking": 0,
+  "corrections": 1,
+  "format_notes": 1,
+  "notes": "incremental re-review of 4 changed lines since 010f360. Checked: the two changed passages of §4.9 (the sentence comparing its geometric integrality with Mathlib's AlgebraicGeometry.GeometricallyIntegral, computed on O[[x,y]]/(xy−π); the extended Needs line, with §4.1's hypotheses and the two Tau Ceti declarations opened at the pin); the earlier small corrections (two repaired in the folder, one in the description, two on untouched text carried); the title and description against this head (23 README files, 3 Lean files, 31 units in 15 suppliers, the row and the note for §§4.8–4.9); the consumer's citations at this head; the dependency check (0 problems); the automatic checks (all passed); elaboration of Suggested.lean (exit 0, 18 sorry warnings only). Of the seeded sample only §4.9 lies in changed text; its source locators are unchanged.",
+  "text": "42a01191b819ed9a",
+  "supplier_gaps": "add",
+  "carried": {
+   "from": "e299e1ef2f0c45806cc9bbaac51cfa493aea0140",
+   "head": "9df42146d4c3cb08acf5ab610963eaea4a053774",
+   "findings": 1,
+   "lines": 4,
+   "folders": [
+    "DeformationAndDerivedPatchingAlgebra"
+   ],
+   "corrections": true
+  },
+  "rewrote": {
+   "from": "78fccb983ce90e0d",
+   "to": "42a01191b819ed9a"
+  }
+ }
+}
