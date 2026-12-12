@@ -1,0 +1,34 @@
+{
+ "review": {
+  "status": "accepted",
+  "reviewer": "independent-review-PRREVIEW-ReductiveGroupsPartII~24",
+  "head": "382c87f18e9e211f6e3e2f581d8d8341205fb00b",
+  "pr": 3027,
+  "folder": "ReductiveGroupsPartII",
+  "date": "2026-12-12",
+  "findings": 0,
+  "blocking": 0,
+  "corrections": 1,
+  "format_notes": 2,
+  "notes": "incremental re-review of 72 changed lines since 61d121e. Checked: the repairs of the previous C01 (Submodule.IsFullLattice at the pin) and C02 (ReductiveGroups 9D.1 cited for both fibres, any characteristic), both repaired; every renumbered citation of AdelicAlgebraicGroups, ChevalleyGroups, ModularCurves and LocalFieldsRamification resolved at this head (17 rows); the description read in full against the folder's diff with main (one small correction: four restated Lean statements unstated). Seeded sample: one target in a changed passage, only a citation label changed, locator not re-read. Automatic checks all passed; depcheck 0 problems; Suggested.lean elaborates with 11 sorry warnings only. Tits 1979 not readable legally (for the human reviewers).",
+  "text": "80b82e25eca050f3",
+  "supplier_gaps": "add",
+  "carried": {
+   "from": "382c87f18e9e211f6e3e2f581d8d8341205fb00b",
+   "head": "382c87f18e9e211f6e3e2f581d8d8341205fb00b",
+   "findings": 1,
+   "lines": 0,
+   "folders": [],
+   "corrections": true
+  },
+  "deferred": [
+   {
+    "id": "D01",
+    "severity": "",
+    "title": "C01: the point is right.",
+    "where": "the pull request description, once room is made under its 47,311-character limit",
+    "raised": "PRREVIEW-ReductiveGroupsPartII~24"
+   }
+  ]
+ }
+}
