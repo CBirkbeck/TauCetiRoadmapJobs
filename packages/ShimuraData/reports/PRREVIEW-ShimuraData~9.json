@@ -1,0 +1,28 @@
+{
+ "review": {
+  "status": "accepted",
+  "reviewer": "independent-review-PRREVIEW-ShimuraData~9",
+  "head": "49e29ba22e19e10a448d52edfdc34fb320d51282",
+  "pr": 4856,
+  "folder": "ShimuraData",
+  "date": "2026-12-12",
+  "findings": 0,
+  "blocking": 0,
+  "corrections": 2,
+  "format_notes": 2,
+  "notes": "incremental re-review of 18 changed lines since e010cdd. Checked: the new definition of the vertex set S of §4.12 recomputed in types B, C, D^R, D^H and D4 and read against Deligne 1.3.6-1.3.8 (pp.260-261), Table 2.3.8 (p.272) and Remark 2.3.11 (pp.273-274); the 12 supplier citations of the changed sections (AdelicAlgebraicGroups §§1.3, 1.4, 4.3; ReductiveGroups Layers 1, 6, 7, 10; ReductiveGroupsPartII §§RG2.0a, RG2.3; ShimuraVarieties §§P.1-P.5; LocalFieldsRamification Layer 0, whose label in §§5.19-5.21 does not match the layer: small correction C02, untouched text); previous small corrections C01-C03 repaired, C05/N01/N02 on untouched text carried; no seeded target lies in the change; automatic checks all pass; depcheck 0 problems; Suggested.lean unchanged and elaborates with sorry the only warning. The description was quoted truncated, so its later paragraphs were not re-read. The sources fetch of Deligne's article recorded an entry Deligne79 in the board package's sources.toml.",
+  "text": "3b1e3461d48f0952",
+  "supplier_gaps": "add",
+  "carried": {
+   "from": "49e29ba22e19e10a448d52edfdc34fb320d51282",
+   "head": "68443369c091938c484dbf65ee90e7a586486d58",
+   "findings": 2,
+   "lines": 23,
+   "folders": [
+    "ShimuraData"
+   ],
+   "corrections": true,
+   "onto": "be1e029fc45da5b9fef9042a754a5a34e4b8836a"
+  }
+ }
+}
