@@ -1,0 +1,17 @@
+{
+ "review": {
+  "status": "accepted",
+  "reviewer": "independent-review-PRREVIEW-ShotNoiseAndCampbellTheorem~3",
+  "head": "5aeb8266e95e43e88c6f20e6fe7a57ac9b43aa35",
+  "pr": 3204,
+  "folder": "ShotNoiseAndCampbellTheorem",
+  "date": "2026-12-12",
+  "findings": 0,
+  "blocking": 0,
+  "corrections": 0,
+  "format_notes": 1,
+  "notes": "Full review. Previous R01 repaired (1.6-1.9 for any intensity). Seeded sample of 12 sections and every other statement recomputed on degenerate and two-term instances; 8 source locators read in Last-Penrose (authors' version) and Popov arXiv:2406.03517v2; 31 library declarations opened at the pins; PaperLib credits read at commit 6fbdced1b; 3 cross-roadmap citations resolved; automatic checks all passed; dependency check 0 problems; Suggested.lean elaborates with sorry the only warning; one-tactic probe closes none of the 11 theorems.",
+  "text": "df6e80983b2bc23a",
+  "supplier_gaps": "add"
+ }
+}
