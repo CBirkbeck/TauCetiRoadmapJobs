@@ -1,0 +1,17 @@
+{
+ "review": {
+  "status": "accepted",
+  "reviewer": "independent-review-PRREVIEW-ReedyCategories~8",
+  "head": "928ca29329bcef72ad59116bf8db15274b3465ed",
+  "pr": 5440,
+  "folder": "ModelCategoryTheory/ReedyCategories",
+  "date": "2026-12-12",
+  "findings": 0,
+  "blocking": 0,
+  "corrections": 0,
+  "format_notes": 0,
+  "notes": "incremental re-review of 31 changed lines since c25c312. Checked: the four remarks of the previous review (R01, C01, C02, N01), all repaired; the changed passages §2.1.2, §3.3.3 with its new Check, and the Needs line of §4.1.5, computed and read against Riehl at Prop. 2.4 (i) p. 5, proof of Cor. 4.21 p. 19 and Rem. 8.1 pp. 31-32; Tau Ceti weightedPresheafIso opened at the pin; the pull request's description against the head; elaboration of Suggested.lean (5 sorry warnings only); dependency check (0 problems); automatic checks all passed.",
+  "text": "b6c85e53b088cc62",
+  "supplier_gaps": "add"
+ }
+}
