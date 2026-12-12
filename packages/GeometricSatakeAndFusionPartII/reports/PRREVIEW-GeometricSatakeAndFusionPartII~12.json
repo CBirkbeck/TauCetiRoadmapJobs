@@ -1,0 +1,17 @@
+{
+ "review": {
+  "status": "needs_changes",
+  "reviewer": "independent-review-PRREVIEW-GeometricSatakeAndFusionPartII~12",
+  "head": "49e29ba22e19e10a448d52edfdc34fb320d51282",
+  "pr": 4856,
+  "folder": "GeometricSatakeAndFusionPartII",
+  "date": "2026-12-12",
+  "findings": 1,
+  "blocking": 1,
+  "corrections": 3,
+  "format_notes": 4,
+  "notes": "incremental re-review of 106 changed lines since e022175. Checked: the new sections 8.5 and 8.6 against HAI14, HAI15, AGLR and PZ at their locators (17 locators), with both Checks of 8.5 and the Check of 8.6 recomputed; the generalised flatness theorem of 2.5 against GORGL and its Lean signature (elaborates, sorry the only warning); the three gap contracts replaced by citations of DiamondsAndVStacksPartII D11.21 and LefschetzPencilsAndVanishingCycles 1.11, and every supplier citation of the changed sections (20 section ids resolved on main or at this head); the seeded sample where it falls in the changed text (8.3). One finding (P2): 8.6 and the inner-form statement of 8.5 are stated over base fields wider than the cited supplier sections cover (GS4 4.17 assumes a finite extension of Q_p; the quasi-split inner form is supplied in characteristic zero). Automatic checks all passed; dependency check 0 problems; previous C02 repaired, C01 partly; the description omits the new Lean theorem; this head conflicts with #4628 in two Needs lines.",
+  "text": "3b1e3461d48f0952",
+  "supplier_gaps": "add"
+ }
+}
