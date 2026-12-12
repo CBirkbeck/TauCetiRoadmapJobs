@@ -1,0 +1,17 @@
+{
+ "review": {
+  "status": "accepted",
+  "reviewer": "independent-review-PRREVIEW-AutomorphicLFunctionsAndLocalFactors~46",
+  "head": "382c87f18e9e211f6e3e2f581d8d8341205fb00b",
+  "pr": 3027,
+  "folder": "AutomorphicLFunctionsAndLocalFactors",
+  "date": "2026-12-12",
+  "findings": 0,
+  "blocking": 0,
+  "corrections": 0,
+  "format_notes": 1,
+  "notes": "incremental re-review of 22 changed lines since 61d121e. Checked: the 11 rewritten citations of AdelicAlgebraicGroups (Layers 0, 2, 0-2, section 4.5) and EtaleCohomologyFoundations (28 ids) resolve at this head and state what is used; the lines are main's text from the merge, the folder's change against main is unchanged (121 insertions, 6 deletions, README only). Seeded sample (theta-Mellin Check, AL.3.5.1) recomputed (60 vs 30) and read in Cogdell's Columbia lectures, printed p.4. Automatic checks all passed; dependency check 0 problems; Suggested.lean elaborates with 14 sorry warnings only. Previous report had no finding; its format note on the id AL.3.9.7 added by two open pull requests is repeated.",
+  "text": "80b82e25eca050f3",
+  "supplier_gaps": "add"
+ }
+}
