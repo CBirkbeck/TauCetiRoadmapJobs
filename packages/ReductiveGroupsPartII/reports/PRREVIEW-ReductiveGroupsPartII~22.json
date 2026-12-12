@@ -1,0 +1,28 @@
+{
+ "review": {
+  "status": "accepted",
+  "reviewer": "independent-review-PRREVIEW-ReductiveGroupsPartII~22",
+  "head": "61d121e842e8854d3591475de975feec25b57dd5",
+  "pr": 3027,
+  "folder": "ReductiveGroupsPartII",
+  "date": "2026-12-12",
+  "findings": 0,
+  "blocking": 0,
+  "corrections": 2,
+  "format_notes": 2,
+  "notes": "review of the change against main: 115 changed lines since 8703658. Checked: RG2.3.5a (statement, route, Checks, citations; adversarial table with computed values on split, unramified, residue characteristic 2 and ramified instances), the scope clause and the added reference, the four restated Lean statements. The 15 sampled targets lie in untouched, unaffected text. Two Bruhat-Tits 1987 locators read against the text; [Tits] not readable legally (left to the human reviewers). Seven Mathlib declarations opened at the pin; five cross-roadmap citations resolved at this head. Automatic checks all passed; dependency check 0 problems; Suggested.lean elaborates with 11 sorry warnings only. Small corrections: Submodule.IsLattice is the non-spanning notion at the pin (IsFullLattice is meant); ReductiveGroups 9D.1 no longer has the characteristic hypothesis the README attributes to it. Format notes: a proposed name in code font; other open revisions add a ReductiveGroups 9D.1 too.",
+  "text": "82c4847c906645ed",
+  "supplier_gaps": "add",
+  "carried": {
+   "from": "61d121e842e8854d3591475de975feec25b57dd5",
+   "head": "b52f6d809df1d544f88b666d29ad6bbc254cf1d5",
+   "findings": 2,
+   "lines": 14,
+   "folders": [
+    "ReductiveGroupsPartII"
+   ],
+   "corrections": true,
+   "onto": "169115271b5609d73086cc15c1b66e7b80eb4679"
+  }
+ }
+}
