@@ -1,0 +1,31 @@
+{
+ "review": {
+  "status": "accepted",
+  "reviewer": "independent-review-PRREVIEW-ReductiveGroups~151",
+  "head": "ff1fe6b89d52439796bfc8f7dfae711a4415132d",
+  "pr": 4396,
+  "folder": "ReductiveGroups",
+  "date": "2026-12-12",
+  "findings": 0,
+  "blocking": 0,
+  "corrections": 5,
+  "format_notes": 1,
+  "notes": "incremental re-review of 0 changed lines since e24b4c3; this round read the pull request's title and description against the head and the folder's change from main. Checked: the entry for this folder clause by clause (former-numbering note, §9D.4/§9D.5 division, ModularCurves ids, the five newly stated needs); heading counts against the merge base (27 added here, 100 over the five folders; main already has §§7.1–7.4, C01); the live heads of #3027, #2450, #4628, #4629, #4186 and #5417 by trial merge and by diff of this folder (#4628 and #4629 carry an earlier text of eight passages, unstated in the entry, C02); dependency check 0 problems; outside-folder diff empty; automatic checks all passed; elaboration of Suggested.lean gives 13 sorry warnings only. Three small corrections and one format note carried from the previous review, in untouched text. No seeded-sample locator fell in a changed passage.",
+  "text": "bde6d24d6b2eabc4",
+  "supplier_gaps": "add",
+  "carried": {
+   "from": "ff1fe6b89d52439796bfc8f7dfae711a4415132d",
+   "head": "1877afc6e483f203023bd17a03838b8c09a00834",
+   "findings": 5,
+   "lines": 12,
+   "folders": [
+    "ReductiveGroups"
+   ],
+   "corrections": true
+  },
+  "rewrote": {
+   "from": "d8887401d98ce9f4",
+   "to": "bde6d24d6b2eabc4"
+  }
+ }
+}
