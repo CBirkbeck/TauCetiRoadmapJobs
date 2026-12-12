@@ -1,0 +1,28 @@
+{
+ "review": {
+  "status": "accepted",
+  "reviewer": "independent-review-PRREVIEW-EquivariantIntersectionTheory~25",
+  "head": "61d121e842e8854d3591475de975feec25b57dd5",
+  "pr": 3027,
+  "folder": "EquivariantIntersectionTheory",
+  "date": "2026-12-12",
+  "findings": 0,
+  "blocking": 0,
+  "corrections": 2,
+  "format_notes": 1,
+  "notes": "incremental re-review of 66 changed lines since cd123f8. Checked: the previous report's three small corrections and one format note (two repaired: the description's sentence on 1.5 and the Suggested.lean docstring; two carried, non-blocking); the changed passages (docstring bullet for 1.5; the SchemeAndStackFoundations 5.13 citations in 2.1, 2.2, dependencies, scope and contracts, resolved on main); the pull request's text against the head; the nine Layer 0 theorems against the pinned Tau Ceti (all now proved there: small correction); the dependency check (0 problems); the automatic checks (all pass); elaboration of Suggested.lean (nine sorry warnings, no error). The seeded sample falls outside the changed passages and no source locator changed.",
+  "text": "82c4847c906645ed",
+  "supplier_gaps": "add",
+  "carried": {
+   "from": "61d121e842e8854d3591475de975feec25b57dd5",
+   "head": "2abadf7cfbcd6cbc45a47958938b549321993d12",
+   "findings": 2,
+   "lines": 150,
+   "folders": [
+    "EquivariantIntersectionTheory"
+   ],
+   "corrections": true,
+   "onto": "c56c0fa76839dca728fe009bf975269805802b49"
+  }
+ }
+}
