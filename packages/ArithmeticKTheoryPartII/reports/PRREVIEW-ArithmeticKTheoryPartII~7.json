@@ -1,0 +1,27 @@
+{
+ "review": {
+  "status": "accepted",
+  "reviewer": "independent-review-PRREVIEW-ArithmeticKTheoryPartII~7",
+  "head": "21ea728b777d378c402ac1151e77a295b772124f",
+  "pr": 5277,
+  "folder": "ArithmeticKTheoryPartII",
+  "date": "2026-12-12",
+  "findings": 0,
+  "blocking": 0,
+  "corrections": 2,
+  "format_notes": 1,
+  "notes": "incremental re-review of 7 changed lines since 4d3c1d3. Checked: the repaired Artin formula of §5.1 and of the CM contract (inverse of the product of lift differences) on four computed instances (Q(sqrt(-23)) with either CM type, an automorphism not fixing E, complex conjugation) and against ComplexMultiplicationAndExplicitReciprocity §2.2 at this head; the new Q(sqrt(-23)) Check; the sign of §6.2 (sampled target) against FGV §7.3, equations (7.16)-(7.19); FGV Theorem 6.6 and (2.11) read at their locators; the citation table for the changed sections; the title and description against this head (the Artin note, the not-closed table, counts 31 units in 15 suppliers, 23 READMEs and 3 Lean files); automatic checks all passed, none set aside; depcheck 0 problems; Suggested.lean elaborates with four sorry warnings only. Previous C01 repaired; inherited gaps (C01) and extraction-line locators (N01) carried; C02 offers a clause for §6.3 after the sign change.",
+  "text": "0addb823136ba666",
+  "supplier_gaps": "add",
+  "carried": {
+   "from": "21ea728b777d378c402ac1151e77a295b772124f",
+   "head": "e299e1ef2f0c45806cc9bbaac51cfa493aea0140",
+   "findings": 2,
+   "lines": 2,
+   "folders": [
+    "ArithmeticKTheoryPartII"
+   ],
+   "corrections": true
+  }
+ }
+}
