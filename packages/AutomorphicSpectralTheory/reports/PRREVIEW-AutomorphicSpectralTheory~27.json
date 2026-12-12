@@ -1,0 +1,17 @@
+{
+ "review": {
+  "status": "accepted",
+  "reviewer": "independent-review-PRREVIEW-AutomorphicSpectralTheory~27",
+  "head": "61d121e842e8854d3591475de975feec25b57dd5",
+  "pr": 3027,
+  "folder": "AutomorphicSpectralTheory",
+  "date": "2026-12-12",
+  "findings": 0,
+  "blocking": 0,
+  "corrections": 0,
+  "format_notes": 3,
+  "notes": "incremental re-review of 49 changed lines since a918dfc: the change is main's reordering of Layer 7 (new section 7.3, the unitary and residual-Speh Shintani lift moved out of 7.0b) and section numbers in three dependency sentences, merged from main; the folder's own diff against main is unchanged (sections 4.5a and 6.4a). Checked: every moved sentence and Check is kept; the needs graph of Layer 7 and of sections 1.11-1.12, 4.11-4.12 is acyclic; four BH16 locators read in the text (Theorem E is on p.20, a format note); every supplier citation of the needs lines of Layer 7 resolved at this head (27 rows; one format note on the section cited for restriction of scalars); roadmaps citing 7.0b still find what they use there; previous small correction settled (the conflicting pull request merged), previous format note carried. Automatic checks all passed; depcheck 0 problems; Suggested.lean elaborates with two sorry warnings only. AC89 not held, listed as not verifiable.",
+  "text": "c0c9f5be6fea21d7",
+  "supplier_gaps": "add"
+ }
+}
