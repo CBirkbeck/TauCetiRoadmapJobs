@@ -1,0 +1,17 @@
+{
+ "review": {
+  "status": "accepted",
+  "reviewer": "independent-review-PRREVIEW-HeightsRationalPointsAndObstructions~18",
+  "head": "61d121e842e8854d3591475de975feec25b57dd5",
+  "pr": 3027,
+  "folder": "HeightsRationalPointsAndObstructions",
+  "date": "2026-12-12",
+  "findings": 0,
+  "blocking": 0,
+  "corrections": 0,
+  "format_notes": 1,
+  "notes": "review of the change against main: 256 changed lines since 8703658. The pull request's own change to the folder is word for word the text the previous review read (only range spellings on context lines from main differ). Checked: the 13 added sections and the changed scope, supplier-contract and dependency sentences, each added statement recomputed on instances (adversarial table, 19 rows); every supplier citation of the changed sections opened at this head (table, 31 rows, all found and stating what is used); 9 source locators in 5 sources, the sampled target 5.17f.1 supported by Gaudron-Remond Theoreme 3.1 and Lemme 3.2; dependency check 0 problems, no UPWARD or CYCLE; Suggested.lean unchanged and elaborating with 7 sorry warnings only; the worker's automatic checks all passed. Previous C01 repaired in the live description; N01 (proposed names in code font) kept as a format note. The pull request's branch has moved past this head since the brief was written (live head 668db9d).",
+  "text": "82c4847c906645ed",
+  "supplier_gaps": "add"
+ }
+}
