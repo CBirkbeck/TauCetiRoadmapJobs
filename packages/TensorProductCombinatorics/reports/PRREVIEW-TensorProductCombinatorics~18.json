@@ -1,0 +1,31 @@
+{
+ "review": {
+  "status": "accepted",
+  "reviewer": "independent-review-PRREVIEW-TensorProductCombinatorics~18",
+  "head": "685601bf47377e832abb0883c000796cc6ee76d9",
+  "pr": 5317,
+  "folder": "TensorProductCombinatorics",
+  "date": "2026-12-12",
+  "findings": 0,
+  "blocking": 0,
+  "corrections": 3,
+  "format_notes": 0,
+  "notes": "incremental re-review of 18 changed lines since 5c5a00d, and a check of the pull request's title and description against this head. Checked: the two repairs (§8.2 and the SchurWeyl contract entry now name the semistandard evacuation of SchurWeyl §7.2; the Suggested.lean docstring's reason for §2.7), both correct, with the Bender–Knuth composition against evacuation computed for n = 2 and for n = 3 on shape (2,1); the sampled §8.2 against SchurWeyl §§7.2, 7.11 at this head and Lenart §2.4 in the sources cache; six supplier citations resolved; the title and description against the diff to main (no contradiction, nothing unstated); no change outside the pull request's own folders; dependency check 0 problems; lake env lean on Suggested.lean gives 22 sorry warnings only; automatic checks all passed. The three small corrections are the previous review's points on untouched text (Tau Ceti proves §2.3's four statements; the 2π factor in §7.2's first Check; RootSystems Layer 5 has no sum-zero type-A model), not repaired and not blocking.",
+  "text": "d6741e5e9d68d2f4",
+  "supplier_gaps": "add",
+  "carried": {
+   "from": "685601bf47377e832abb0883c000796cc6ee76d9",
+   "head": "9e728e2141375b9cccde3c6e803cac6f76b1103e",
+   "findings": 3,
+   "lines": 105,
+   "folders": [
+    "TensorProductCombinatorics"
+   ],
+   "corrections": true
+  },
+  "rewrote": {
+   "from": "ecd4bdb33007cc2f",
+   "to": "d6741e5e9d68d2f4"
+  }
+ }
+}
