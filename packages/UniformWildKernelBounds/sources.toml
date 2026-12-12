@@ -16,3 +16,34 @@ licence_class = "open-repository"
 status = "certified"
 accessed = "2026-11-24"
 cited_for = ["1.1"]
+
+[[source]]
+id = "Tadic1986"
+authors = ["Marko Tadić"]
+title = "Classification of unitary representations in irreducible representations of general linear group (non-Archimedean case)"
+year = 1986
+locator_scheme = "theorem"
+locator = "Theorem D, pp. 338–339"
+url = "https://www.numdam.org/item/ASENS_1986_4_19_3_335_0.pdf"
+fetched_from = "https://www.numdam.org/item/ASENS_1986_4_19_3_335_0.pdf"
+fetched_at = "2026-12-12T06:58:33Z"
+sha256 = "15ab6a6dbb045332ce5bd15e9531635d2e9fe28a015b52b128917f7fdad3c40a"
+licence_class = "open-repository"
+status = "certified"
+accessed = "2026-12-12"
+cited_for = ["3.24"]
+
+[[source]]
+id = "Bernstein1984"
+authors = ["Joseph N. Bernstein"]
+title = "P-invariant distributions on GL(N) and the classification of unitary representations of GL(N) (Non-archimedean case)"
+year = 1984
+venue = "Lecture Notes in Mathematics 1041"
+doi = "10.1007/BFb0073145"
+locator_scheme = "section"
+locator = "§8.9"
+url = "https://doi.org/10.1007/BFb0073145"
+licence_class = "none"
+status = "uncertified"
+version_note = "paywalled; cited by its locator without the text; the locator is the one AutomorphicLFunctionsAndLocalFactors AL.3.3.8a gives"
+cited_for = ["3.24"]
