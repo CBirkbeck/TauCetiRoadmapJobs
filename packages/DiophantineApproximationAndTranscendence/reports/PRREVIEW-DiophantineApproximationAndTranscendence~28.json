@@ -1,0 +1,28 @@
+{
+ "review": {
+  "status": "accepted",
+  "reviewer": "independent-review-PRREVIEW-DiophantineApproximationAndTranscendence~28",
+  "head": "61d121e842e8854d3591475de975feec25b57dd5",
+  "pr": 3027,
+  "folder": "DiophantineApproximationAndTranscendence",
+  "date": "2026-12-12",
+  "findings": 0,
+  "blocking": 0,
+  "corrections": 1,
+  "format_notes": 2,
+  "notes": "review of the change against main: 140 changed lines since 8703658. Checked: the four added sections (1.3a, 2.5a, 2.5b, 2.5c) and the four added Lean declarations, each statement, route and Check recomputed on explicit and degenerate instances; 17 source locators read in Philippon 1991, Bost 2001, Roy-Thunder and Gaudron (BGS94 only as Bost quotes it); the seeded targets 1.3a and 2.5b, which fall in the change; Mathlib and Tau Ceti declarations opened at the pins; the citations of BanachSpaceTheory B7 and GlobalNumberFields resolved; Suggested.lean elaborated (exit 0, 48 sorry warnings only); one-tactic probes of the two new theorems (rfl and simp both fail); a probe showing the new adelicHeight is definitionally Tau Ceti's Matrix.adelicHeight (the one small correction); dependency check 0 problems; all automatic checks passed. Previous review's three small corrections: two repaired, one could not be read in full; its format note stands.",
+  "text": "731336cfb98abe8d",
+  "supplier_gaps": "add",
+  "carried": {
+   "from": "61d121e842e8854d3591475de975feec25b57dd5",
+   "head": "069c4eb316a0d7323cb0b6f5caa42ecd4fee756f",
+   "findings": 1,
+   "lines": 26,
+   "folders": [
+    "DiophantineApproximationAndTranscendence"
+   ],
+   "corrections": true,
+   "onto": "7dee133b5b9986ed7180511c63a611db6ff49e25"
+  }
+ }
+}
