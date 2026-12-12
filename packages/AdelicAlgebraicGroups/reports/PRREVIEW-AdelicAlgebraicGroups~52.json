@@ -1,0 +1,29 @@
+{
+ "review": {
+  "status": "accepted",
+  "reviewer": "independent-review-PRREVIEW-AdelicAlgebraicGroups~52",
+  "head": "fe8df414a8538077168b43800abb04efd4ab3dcc",
+  "pr": 4856,
+  "folder": "AdelicAlgebraicGroups",
+  "date": "2026-12-12",
+  "findings": 0,
+  "blocking": 0,
+  "corrections": 1,
+  "format_notes": 2,
+  "notes": "incremental re-review of 2 changed lines since 4276caa: the Needs line of 4.15 now cites 1.7 (previous C01 repaired, no cycle; previous N01 carried); 1.7 and 4.15 recomputed on three instances each; title and description read against the head (counts 111, 51 READMEs, seven Lean files; the sentences on this roadmap; trial merges with #3027, #4186, #4189, #4349, #4355, #4396), one stale sentence (C01); no seeded-sample target falls in the change; automatic checks all passed, dependency check 0 problems, Suggested.lean elaborates with 19 sorry warnings and no error",
+  "text": "e0f9b90b464cdf0a",
+  "supplier_gaps": "add",
+  "carried": {
+   "from": "fe8df414a8538077168b43800abb04efd4ab3dcc",
+   "head": "fe8df414a8538077168b43800abb04efd4ab3dcc",
+   "findings": 1,
+   "lines": 0,
+   "folders": [],
+   "corrections": true
+  },
+  "rewrote": {
+   "from": "e0f9b90b464cdf0a",
+   "to": "e0f9b90b464cdf0a"
+  }
+ }
+}
