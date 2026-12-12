@@ -1,0 +1,17 @@
+{
+ "review": {
+  "status": "accepted",
+  "reviewer": "independent-review-PRREVIEW-EndoscopicTransferAndUnitaryTraceComparison~34",
+  "head": "382c87f18e9e211f6e3e2f581d8d8341205fb00b",
+  "pr": 3027,
+  "folder": "EndoscopicTransferAndUnitaryTraceComparison",
+  "date": "2026-12-12",
+  "findings": 0,
+  "blocking": 0,
+  "corrections": 0,
+  "format_notes": 1,
+  "notes": "incremental re-review of 6 changed lines since 61d121e. Checked: the three changed lines (AdelicAlgebraicGroups Layer 2 in section 6.5 and the scope paragraph; EtaleCohomologyFoundations ids in the Needs line of 7.10) are main's text and all 19 ids resolve at this head and state what is used; Kottwitz's Tamagawa formula of 6.5 computed on G_m, PGL_2, a norm-one torus and the rank-one unitary similitude torus; previous C01 and C02 repaired in the description (read in full; four conflict hunks with the supplier-gap pull request confirmed by a trial merge), previous N01 carried; no seeded source target lies in a changed passage; citation table of 22 rows over the changed sections; automatic checks all passed; dependency check 0 problems; Suggested.lean unchanged, elaborates with no output and declares nothing.",
+  "text": "80b82e25eca050f3",
+  "supplier_gaps": "add"
+ }
+}
