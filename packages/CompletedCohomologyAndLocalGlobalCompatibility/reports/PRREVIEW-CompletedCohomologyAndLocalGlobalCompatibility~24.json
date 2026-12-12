@@ -1,0 +1,17 @@
+{
+ "review": {
+  "status": "accepted",
+  "reviewer": "independent-review-PRREVIEW-CompletedCohomologyAndLocalGlobalCompatibility~24",
+  "head": "7c3a59e9ae6b04ff9b964b80ee04e5abf850a31b",
+  "pr": 5337,
+  "folder": "CompletedCohomologyAndLocalGlobalCompatibility",
+  "date": "2026-12-12",
+  "findings": 0,
+  "blocking": 0,
+  "corrections": 1,
+  "format_notes": 0,
+  "notes": "incremental re-review of 22 changed lines since 7659f44: previous R01 (cycle through KatoEulerSystems) and C01 repaired; the rewritten paragraph and Needs line of 2.6 and the sentence of 4.7 read against Nakamura Lemma 2.10 and section 3.1.4, CompletedCohomologyPartII 4.2 and 6.3, ModularCurvesPartII 14.1 and 14.11, KatoEulerSystems 2.3 and AutomorphicCongruences at this head; Needs-line chains from KatoEulerSystems and PadicFamilies searched for a path back (none); depcheck 0 problems; automatic checks passed; Suggested.lean elaborates with no error; seeded sample falls outside the changed passages; one small correction (a stale consumer sentence in KatoEulerSystems).",
+  "text": "b0447419c538c535",
+  "supplier_gaps": "add"
+ }
+}
