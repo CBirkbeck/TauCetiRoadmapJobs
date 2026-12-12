@@ -1,0 +1,17 @@
+{
+ "review": {
+  "status": "accepted",
+  "reviewer": "independent-review-PRREVIEW-ConsequencesOfTheRiemannHypothesisForDirichletLFunctions~8",
+  "head": "61d121e842e8854d3591475de975feec25b57dd5",
+  "pr": 3027,
+  "folder": "ConsequencesOfTheRiemannHypothesisForDirichletLFunctions",
+  "date": "2026-12-12",
+  "findings": 0,
+  "blocking": 0,
+  "corrections": 0,
+  "format_notes": 2,
+  "notes": "incremental re-review of 29 changed lines since 4b01d78. Checked: the new citations of ExplicitZetaBounds §7.11 and §5.3 against those sections and against ExplicitPrimeCounting §§6.1, 6.3, 6.5 on main (7 citation rows, values recomputed: boundary 0.81409 at t = 3 for R0 = 4.896, l = 0.2593 at q = 3, T = 5/7); Suggested.lean elaborates under the new import list with 13 sorry warnings only, statements unchanged; dependency check 0 problems, no UPWARD or CYCLE; nothing changed outside the pull request's roadmap folders; description part 3 holds at this head. Of the seeded sample only 1.4 falls in the changed passages. Automatic checks: the supplier-gap report at line 175 set aside as a false positive (it quotes ExplicitPrimeCounting's own token and names ExplicitZetaBounds §5.2), with a format note offering a rewording; not-in-order is expected for a new roadmap. No previous finding; format note N01 carried over.",
+  "text": "731336cfb98abe8d",
+  "supplier_gaps": "add"
+ }
+}
