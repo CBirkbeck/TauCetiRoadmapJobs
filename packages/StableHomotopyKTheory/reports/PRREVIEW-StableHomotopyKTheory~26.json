@@ -1,0 +1,28 @@
+{
+ "review": {
+  "status": "accepted",
+  "reviewer": "independent-review-PRREVIEW-StableHomotopyKTheory~26",
+  "head": "61d121e842e8854d3591475de975feec25b57dd5",
+  "pr": 3027,
+  "folder": "StableHomotopyKTheory",
+  "date": "2026-12-12",
+  "findings": 0,
+  "blocking": 0,
+  "corrections": 3,
+  "format_notes": 0,
+  "notes": "incremental re-review of 116 changed lines since 45a4865. All 116 lines come from merging main (new section 7.35, a bullet moved from 6.1 to 6.2, a renamed pinned declaration in 4.27, removed citations of a nonexistent roadmap, three renamed Mathlib lemma uses in Suggested.lean); the pull request's own change to the folder (section 4.24a, 24 lines against main) is unchanged. Checked: the previous report had no finding; of its four small corrections three stand (C01-C03) and one is repaired. Section 7.35 recomputed (C2 on HZ with trivial and sign action, induced spectra, the bounded-below clause, the unbounded counterexample). Seeded sample: 6.1 falls in the changed text, its Weibel IV locators (Definition 8.3, 8.3.1, 8.5.5, pp. IV.67-69) verified; the other sampled targets are in untouched text. Eight cross-roadmap citations of changed sections resolved at this head. Automatic checks all passed; dependency check 0 problems; Suggested.lean elaborates with 11 sorry warnings only. Description checked against the head: correct for this folder. Arlettaz 2000 and 1991 not readable.",
+  "text": "82c4847c906645ed",
+  "supplier_gaps": "add",
+  "carried": {
+   "from": "61d121e842e8854d3591475de975feec25b57dd5",
+   "head": "0a73cf9a27401c8263594f3d28bc831dd8df1bd3",
+   "findings": 3,
+   "lines": 10,
+   "folders": [
+    "StableHomotopyKTheory"
+   ],
+   "corrections": true,
+   "onto": "190c5e642d554fbdd504baa17394d8d93a9b8f3f"
+  }
+ }
+}
