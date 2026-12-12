@@ -1,0 +1,34 @@
+{
+ "review": {
+  "status": "accepted",
+  "reviewer": "independent-review-PRREVIEW-ExcursionOperatorsAndSpectralActionPartII~17",
+  "head": "4276caa3b63751d372e57a312043b34867830da5",
+  "pr": 4856,
+  "folder": "ExcursionOperatorsAndSpectralActionPartII",
+  "date": "2026-12-12",
+  "findings": 0,
+  "blocking": 0,
+  "corrections": 1,
+  "format_notes": 1,
+  "notes": "incremental re-review of 10 changed lines since cd43131: the five README lines that cited EndoscopicTransferAndUnitaryTraceComparison §2.17 now cite §2.22, read against that section at this head (statement, hypotheses, Checks recomputed) and against §2.17 as main now has it; 25 supplier headings resolved; H26 §2.3 p. 10 checked at the changed contract; the seeded sample falls in no changed passage; previous C01 repaired, C02 deferred (D01 stands), N01 carried; description read from the live text, trial merge with #4629 gives eleven conflicting READMEs against the ten listed (C01); automatic checks all passed, depcheck 0 problems, Suggested.lean elaborates with sorry as the only warning.",
+  "deferred": [
+   {
+    "id": "D01",
+    "severity": "",
+    "title": "C02: Each of the eleven inherited contracts has to be stated as a new section at the end of its supplier's layer, and then this README cites that section where its `gap:` label stands: - **SmoothRepre",
+    "where": "new sections in SmoothRepresentationsOfLocalGroups, HeckeStacksAndLocalShtukas, EndoscopicTransferAndUnitaryTraceComparison and BunGAndNewtonStrata",
+    "raised": "PRREVIEW-ExcursionOperatorsAndSpectralActionPartII~16"
+   }
+  ],
+  "text": "879ca67e5acbc3be",
+  "supplier_gaps": "add",
+  "carried": {
+   "from": "4276caa3b63751d372e57a312043b34867830da5",
+   "head": "4276caa3b63751d372e57a312043b34867830da5",
+   "findings": 1,
+   "lines": 0,
+   "folders": [],
+   "corrections": true
+  }
+ }
+}
