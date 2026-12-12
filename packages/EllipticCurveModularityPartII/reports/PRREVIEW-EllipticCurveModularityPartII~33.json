@@ -1,0 +1,29 @@
+{
+ "review": {
+  "status": "accepted",
+  "reviewer": "independent-review-PRREVIEW-EllipticCurveModularityPartII~33",
+  "head": "e299e1ef2f0c45806cc9bbaac51cfa493aea0140",
+  "pr": 5277,
+  "folder": "EllipticCurveModularityPartII",
+  "date": "2026-12-12",
+  "findings": 0,
+  "blocking": 0,
+  "corrections": 1,
+  "format_notes": 2,
+  "notes": "incremental re-review of 8 changed lines since 069e2a6: the new definition of the prime-to-p Hecke operators in §6.4, its needs line, the Scope sentence and the contract line, computed on six instances; six sections of ModularCurvesPartII opened and found to state what is used; previous C01 (inherited gap) repaired, N01 carried. Title and description checked against the head (counts 31/15, 30 = 23+2+1+4, 8 consumers, 23 READMEs and 3 Lean files agree); one omission, the conflict with another open pull request in this README (C01). No seeded sample target lies in the changed passages. Automatic checks all passed; dependency check 0 problems; Suggested.lean elaborates with 17 sorry warnings only.",
+  "text": "78fccb983ce90e0d",
+  "supplier_gaps": "add",
+  "carried": {
+   "from": "e299e1ef2f0c45806cc9bbaac51cfa493aea0140",
+   "head": "e299e1ef2f0c45806cc9bbaac51cfa493aea0140",
+   "findings": 1,
+   "lines": 0,
+   "folders": [],
+   "corrections": true
+  },
+  "rewrote": {
+   "from": "78fccb983ce90e0d",
+   "to": "78fccb983ce90e0d"
+  }
+ }
+}
