@@ -1,0 +1,17 @@
+{
+ "review": {
+  "status": "accepted",
+  "reviewer": "independent-review-PRREVIEW-LieGroups~27",
+  "head": "9a0f7e4241f7ee745ee3f1e82bf784dbcd0cbd6f",
+  "pr": 5317,
+  "folder": "RepresentationTheory/LieGroups",
+  "date": "2026-12-12",
+  "findings": 0,
+  "blocking": 0,
+  "corrections": 0,
+  "format_notes": 2,
+  "notes": "incremental re-review of 49 changed lines since 41262a7: the renumbering of the symplectic section to §5.6 after main's §5.5 merged (all six references, no outside citation), the §2.4 record (Tau Ceti instance opened at the pin, sorry restatement removed), main's §5.5 with its three Kirillov locators read in the text, the cross-roadmap citations of the changed lines, the title and description against the head (previous C01 and C02 repaired; N01 and N02 carried as format notes). Automatic checks all passed; depcheck 0 problems; Suggested.lean elaborates with 25 sorry warnings only. Of the seeded sample only §2.4 and (through §5.5) §4.3 fall in changed passages.",
+  "text": "85787395044f78c2",
+  "supplier_gaps": "add"
+ }
+}
