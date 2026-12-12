@@ -1,0 +1,40 @@
+{
+ "review": {
+  "status": "accepted",
+  "reviewer": "independent-review-PRREVIEW-EllipticCurves~17",
+  "head": "b0e2a8004417f69747be045d7cf2766f296668ad",
+  "pr": 4396,
+  "folder": "EllipticCurves",
+  "date": "2026-12-12",
+  "findings": 0,
+  "blocking": 0,
+  "corrections": 3,
+  "format_notes": 3,
+  "notes": "incremental re-review of 0 changed lines since e24b4c3. Checked: the pull request's title and description against the head and against the diff from the merge base 2c00ae5 (section lists, the five kept Needs lines, the 20 new ones, the added sentence of §1.12, the moved discriminant comparison, the totals 18 layers and 101 sections); trial merges of this head with #4628, #4629 and #5417 in this folder (#4629 conflicts in one sentence of §1.3 and both #4628 and #4629 carry Layer 1 without §1.12: C01); the five carried remarks re-verified at this head; 6 cross-roadmap citations resolved on main; adversarial rows with computed values for §1.12, the Layer 4.5a comparison and the mass identity. Elaboration: four sorry warnings, no error. Dependency check: 0 problems. Worker's automatic checks all passed; the hand-run report of the pull request's four other folders as outside changes set aside. The seeded sample falls in untouched text; AEC not readable.",
+  "text": "80a2b18efe7fbc4c",
+  "supplier_gaps": "add",
+  "carried": {
+   "from": "b0e2a8004417f69747be045d7cf2766f296668ad",
+   "head": "ff1fe6b89d52439796bfc8f7dfae711a4415132d",
+   "findings": 3,
+   "lines": 12,
+   "folders": [
+    "EllipticCurves"
+   ],
+   "corrections": true
+  },
+  "rewrote": {
+   "from": "e58f362ae39f5d90",
+   "to": "80a2b18efe7fbc4c"
+  },
+  "deferred": [
+   {
+    "id": "D01",
+    "severity": "",
+    "title": "C03: ModularCurvesPartII §12.1 should take `Σ_E 1/h_E = (p − 1)/12` and the conditions for the thickness-2 and thickness-3 edges (`p ≡ 3 mod 4`, `p ≡ 2 mod 3`) from EllipticCurves Layer 3, \"Supersingu",
+    "where": "ModularCurvesPartII §12.1 should cite EllipticCurves Layer 3 for the mass identity",
+    "raised": "PRREVIEW-EllipticCurves~17"
+   }
+  ]
+ }
+}
