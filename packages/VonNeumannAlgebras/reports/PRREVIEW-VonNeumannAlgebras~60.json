@@ -1,0 +1,28 @@
+{
+ "review": {
+  "status": "accepted",
+  "reviewer": "independent-review-PRREVIEW-VonNeumannAlgebras~60",
+  "head": "61d121e842e8854d3591475de975feec25b57dd5",
+  "pr": 3027,
+  "folder": "VonNeumannAlgebras",
+  "date": "2026-12-12",
+  "findings": 0,
+  "blocking": 0,
+  "corrections": 1,
+  "format_notes": 1,
+  "notes": "incremental re-review of 86 changed lines since 6f088b9: the pull request's own change is the deletion of 'second-countable' from V9.IntegrableDiscreteSeries (previous C01 repaired; recomputed on (Z/2)^R and checked against BanachAlgebras 7.2-7.3 and RowTowerAndRallisIdentities 5.2a); the other changed lines are main's text from a merge (two library names opened at the pin). Automatic checks all passed; depcheck 0 problems; Suggested.lean elaborates with 33 sorry warnings only. Seeded sample (13.1, 13.2) lies outside the change. One small correction (group hypothesis of Layer 9's Schur orthogonality), one format note carried over; Barnes 1980 unreadable, left to the human reviewers.",
+  "text": "f5ee344c5f524727",
+  "supplier_gaps": "add",
+  "carried": {
+   "from": "61d121e842e8854d3591475de975feec25b57dd5",
+   "head": "7978d122eedfc1587b52a1fac3ff32e5a47011c9",
+   "findings": 1,
+   "lines": 1,
+   "folders": [
+    "VonNeumannAlgebras"
+   ],
+   "corrections": true,
+   "onto": "5084cc82deff7068d933674c8197ce9944319e58"
+  }
+ }
+}
