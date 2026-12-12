@@ -3873,12 +3873,6 @@
     "section": "§1.6"
   },
   {
-    "slug": "proper-picard-nonflat-descent",
-    "needs": "Provide nilpotent dévissage and nonflat relative representability for pullback of Picard sheaves along surjective maps of proper schemes over a field, by quasi-affine maps of finite type, together with the representability descent used in Kleiman Corollary 4.18.3.",
-    "supplier": "AlgebraicModuliForArithmeticGeometry",
-    "section": "§7.3"
-  },
-  {
     "slug": "relative-exceptional-degree-witnesses",
     "needs": "For a projective birational morphism from a regular variety to a normal variety over any field, provide finitely many contracted integral curves whose Cartier degrees detect every nonzero rational combination of exceptional prime divisors, with field-extension compatibility.",
     "supplier": "SchemeAndStackFoundations",
