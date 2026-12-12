@@ -1,0 +1,26 @@
+{
+ "review": {
+  "status": "needs_changes",
+  "reviewer": "independent-review-PRREVIEW-StefanichRings~2",
+  "head": "0b329ad17094c9b51d8ff643883d57347846d095",
+  "pr": 5481,
+  "folder": "StefanichRings",
+  "date": "2026-12-12",
+  "findings": 1,
+  "blocking": 1,
+  "corrections": 2,
+  "format_notes": 1,
+  "notes": "Full review. Previous findings: R01 partly repaired (new §1.8 proves the two local-system facts; the anima B^j(G) and the loop identification remain unowned, raised as R01), C01 not repaired, C02 deferred (D01 stands), C03 repaired, N01 repaired but for one place. Seeded sample of 15 targets read against Gest pp. 28, 46-63, 65-67, 74 (about 40 locators); §1.8 computed on four instances per part; adversarial table of 20 rows; supplier citations of the changed sections resolved on main and at the open head of PresentableNCategories. Automatic checks all passed, none set aside; dependency check 0 problems; Suggested.lean elaborates with no output and declares nothing (no headline statable at the pins). One scope fact for the human reviewers.",
+  "deferred": [
+   {
+    "id": "D01",
+    "severity": "",
+    "title": "C02: once one of this pull request and the open revision of EnhancedDerivedSheaves (bar and cobar resolutions at §E5:abstract.6, line 1554 at its head) reaches main, the other must renumber its §E5:ab",
+    "where": "renumbering by whichever of the two pull requests merges second",
+    "raised": "PRREVIEW-StefanichRings~1"
+   }
+  ],
+  "text": "5085676e742cf046",
+  "supplier_gaps": "add"
+ }
+}
