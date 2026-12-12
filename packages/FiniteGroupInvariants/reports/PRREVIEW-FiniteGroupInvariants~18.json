@@ -1,0 +1,28 @@
+{
+ "review": {
+  "status": "accepted",
+  "reviewer": "independent-review-PRREVIEW-FiniteGroupInvariants~18",
+  "head": "61d121e842e8854d3591475de975feec25b57dd5",
+  "pr": 3027,
+  "folder": "FiniteGroupInvariants",
+  "date": "2026-12-12",
+  "findings": 0,
+  "blocking": 0,
+  "corrections": 1,
+  "format_notes": 2,
+  "notes": "incremental re-review of 70 changed lines since 9ea672c: all 70 come from the merge of main (generated STATUS.md and PROGRESS.md, a sentence of 7.4 moved before its Needs line); the folder's change against main is unchanged (10.2a, consumer line, six Mathlib names, Serre locator). Checked: previous N01 (not repaired, carried as a format note); the moved sentence of 7.4; the consumer citation HermitianFormsAndLattices 5.2 (c), (e) at this head; the description's sentence on 10.2a; no change outside the pull request's own folders. Elaboration exits 0 with 53 sorry warnings and two deprecation warnings (Quotient.inductionOn', from the new Mathlib pin, also on main): small correction C01, fix probed in a scratch copy; the build check's failure is set aside as a false positive (no error, file identical to main). Dependency check: 0 problems, no UPWARD or CYCLE. Seeded sample: none of the fifteen sections lies in a changed passage. Adversarial table with computed values for 10.2a, 7.4, the 3.7 instance and the consumer corollary.",
+  "text": "82c4847c906645ed",
+  "supplier_gaps": "add",
+  "carried": {
+   "from": "61d121e842e8854d3591475de975feec25b57dd5",
+   "head": "5c18aec64fba3ab8508c564daf0b4e25fb2c340d",
+   "findings": 1,
+   "lines": 4,
+   "folders": [
+    "FiniteGroupInvariants"
+   ],
+   "corrections": true,
+   "onto": "332fb749136a8d0abc5820080f625a4774aa83a1"
+  }
+ }
+}
