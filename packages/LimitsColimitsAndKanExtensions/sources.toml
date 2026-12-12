@@ -1,0 +1,71 @@
+schema = "tauceti-roadmap-sources/v1"
+roadmap = "LimitsColimitsAndKanExtensions"
+
+[[source]]
+id = "Kerodon"
+authors = ["Jacob Lurie"]
+title = "Kerodon: an online resource for homotopy-coherent mathematics (PDF of 25 June 2026)"
+year = 2026
+locator_scheme = "tag"
+locator = "02VZ; 02W7; 02W8; 02JM; 02JK; 02JW; 02K8; 05Q9; 02JL; 02KE; 02KG; 02KU; 05QG; 02X9; 06A2; 03EY; 02N1; 02N9; 02NA; 02NB; 02NR; 02XR; 04K3; 03E7; 02NY; 02P0; 03LR; 02Y9; 02YC; 02YQ; 02YX; 02Z3; 0300; 0301; 030R; 030S; 0309; 030D; 030B; 030C; 0312; 031M; 031N; 02ZG; 02ZM; 02ZP; 02ZQ; 06B2; 047W; 0488; 05QS; 02VD; 05QQ; 02VE; 02VF; 05RX; 02TK; 02TL; 02T8; 05S2; 02V0; 02V1; 02UU; 05R6; 05R9; 03LT; 03A0; 03A4; 03CN; 03BA; 03CT; 03AB; 03B1; 03CZ; 03BT; 03D2; 03B4; 03CG; 03CL; 03EC; 03EN; 03EP; 03FF; 03G5; 03G6; 010J; 03G2; 03GQ; 03HF; 03HH; 03J0; 03HU; 03UL; 05SE; 05SM; 05T3; 05TJ; 05TR; 05TL; 05SH; 05W0; 05W9; 05UY; 05VN; 05VR; 05VY; 05VU; 05VW; 05V1; 05VJ; 05XH; 05XK; 05WP; 05WR; 05WK; 05NG; 029C"
+url = "https://kerodon.net/kerodon.pdf"
+fetched_from = "https://kerodon.net/kerodon.pdf"
+fetched_at = "2026-12-12T00:14:02Z"
+sha256 = "fcb5147c4ea62895bfd97b1ce9bef190d8eae03eab251dc7680d1c73b3ebcbf4"
+licence_class = "author-page"
+status = "certified"
+accessed = "2026-12-12"
+version_note = "The PDF of 25 June 2026, as the InfinityCategoryTheory family cites it: numbers and four-character tags are those of this PDF. Chapter 7 (§7.1–§7.7) throughout; Rem. 3.4.0.11 (tag 010J); Prop. 8.6.8.13 and 8.6.8.16 (tags 05WP, 05WR) for the cartesian forms of export (a); Rem. 8.6.8.7 (05WK) and Cor. 8.7.5.30 (05NG) as boundaries; Lemma 5.6.7.1 (029C) as proof material of a supplier. The tag list above is the representative set; target.md cites further chapter 7 numbers with their tags from the same PDF."
+cited_for = ["(l)", "(e)", "(f)", "(a)", "(b)", "(x)", "(c)", "(d)"]
+
+[[source]]
+id = "HTT"
+authors = ["Jacob Lurie"]
+title = "Higher Topos Theory"
+year = 2009
+locator_scheme = "theorem"
+locator = "Cor. 3.3.3.2 (p. 216); Cor. 3.3.4.3 (p. 219); Cor. 3.3.4.6 (p. 221); Prop. 4.1.1.8 (p. 226); Thm 4.1.3.1 (p. 236); Thm 4.2.4.1 (p. 257); Lemma 4.2.4.3 (p. 257); Cor. 4.2.4.8 (p. 260); Lemma 4.3.2.13 (p. 282); Prop. 4.3.2.15 (p. 284); Prop. 4.3.3.7 (p. 288); Cor. 5.1.2.3 (p. 319); Lemma 6.1.3.14 (p. 550)"
+url = "https://www.math.ias.edu/~lurie/papers/HTT.pdf"
+fetched_from = "https://www.math.ias.edu/~lurie/papers/HTT.pdf"
+fetched_at = "2026-12-12T00:12:58Z"
+sha256 = "58855f3a0ad6d9c470ded74a38938b9468927592e9ae1209bab6a068e67ede6e"
+licence_class = "author-page"
+status = "certified"
+accessed = "2026-12-12"
+version_note = "Author's revised PDF (running head 9 April 2017) of the Annals of Mathematics Studies 170 book (Princeton, 2009); pages are the printed pages."
+cited_for = ["(l)", "(e)", "(f)", "(a)", "(b)", "(c)"]
+
+[[source]]
+id = "CisinskiNguyen"
+authors = ["Denis-Charles Cisinski", "Hoang Kim Nguyen"]
+title = "The universal coCartesian fibration"
+year = 2022
+arxiv = "2210.08945v1"
+locator_scheme = "theorem"
+locator = "Prop. 7.2; Cor. 7.3; Cor. 7.4; Thm 8.13; Rem. 8.14; Thm 8.16"
+url = "https://arxiv.org/abs/2210.08945v1"
+fetched_from = "https://arxiv.org/pdf/2210.08945v1"
+fetched_at = "2026-12-12T00:11:42Z"
+sha256 = "adad1f3cbfa09a95c35986d72a89315c0175904e61ffdfc56fb7de0e95c754a0"
+licence_class = "open-repository"
+status = "certified"
+accessed = "2026-12-12"
+version_note = "arXiv v1 (17 October 2022), the version whose numbering Part Straightening cites."
+cited_for = ["(d)"]
+
+[[source]]
+id = "Cisinski"
+authors = ["Denis-Charles Cisinski"]
+title = "Higher Categories and Homotopical Algebra"
+year = 2019
+locator_scheme = "theorem"
+locator = "Thm 6.1.23; Prop. 7.3.23; Prop. 7.3.28; Thm 7.5.18; Thm 7.6.10; Cor. 7.6.13; Prop. 7.7.4; Prop. 7.10.13"
+url = "https://cisinski.app.uni-regensburg.de/CatLR.pdf"
+fetched_from = "https://cisinski.app.uni-regensburg.de/CatLR.pdf"
+fetched_at = "2026-12-12T00:14:21Z"
+sha256 = "4ed13b761d9264c83403a464d1a3a2345b9319894a8709498aa52c731663d7fe"
+licence_class = "author-page"
+status = "certified"
+accessed = "2026-12-12"
+version_note = "Author's PDF dated 30 July 2026 of the Cambridge Studies in Advanced Mathematics 180 book (2019). The numbers above are those Cisinski–Nguyen §7–§8 cite; each was checked to be the same statement in this version."
+cited_for = ["(d) route"]
