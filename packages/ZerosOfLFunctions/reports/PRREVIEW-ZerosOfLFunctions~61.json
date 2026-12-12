@@ -1,0 +1,25 @@
+{
+ "review": {
+  "status": "accepted",
+  "reviewer": "independent-review-PRREVIEW-ZerosOfLFunctions~61",
+  "head": "61d121e842e8854d3591475de975feec25b57dd5",
+  "pr": 3027,
+  "folder": "ZerosOfLFunctions",
+  "date": "2026-12-12",
+  "findings": 0,
+  "blocking": 0,
+  "corrections": 1,
+  "format_notes": 0,
+  "notes": "incremental re-review of 98 changed lines since 6f088b9. Checked: the four changed Needs lines of 1.6, 3.1, 5.6 and 6.5 (13 LFunctions names resolved to the layers now named, 2 opened at the Tau Ceti pin); the Suggested.lean docstring and import header (elaboration: 25 sorry warnings, nothing else; no set_option); the previous small correction (repaired); the description read in full against the head; trial merges with the open revisions #4396, #4628 and #4629 (one small correction: the id 9.1 is added by #4396 too and the description does not say so). Seeded sample: only 5.6 falls in a changed passage (its Needs line, no source locator). Automatic checks passed; dependency check 0 problems.",
+  "text": "f5ee344c5f524727",
+  "supplier_gaps": "add",
+  "carried": {
+   "from": "61d121e842e8854d3591475de975feec25b57dd5",
+   "head": "61d121e842e8854d3591475de975feec25b57dd5",
+   "findings": 1,
+   "lines": 0,
+   "folders": [],
+   "corrections": true
+  }
+ }
+}
