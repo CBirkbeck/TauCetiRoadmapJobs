@@ -1,0 +1,16 @@
+{
+ "review": {
+  "status": "accepted",
+  "reviewer": "independent-review-PRREVIEW-KnottedSurfaceMovies~7",
+  "head": "d5991d813dbf1954b0a4ab4b5619ab4671e0528b",
+  "pr": 3921,
+  "folder": "KnottedSurfaceMovies",
+  "date": "2026-12-12",
+  "findings": 0,
+  "blocking": 0,
+  "corrections": 3,
+  "format_notes": 2,
+  "notes": "incremental re-review of 42 changed lines since b953289. Checked: the three changed passages (Convention 5 corner smoothing of F x I; the planar-isotopy letter and homotopy relation of 4.1 with the Checks of 4.2 and 4.5), with computed values (tapered rotation has the action of the identity; two-circle stabilizer has components B_2 = Z with full twist sigma^2 != 1; the loop contracts in D^2 x I); the previous report had no finding, its C01 is repaired, C02-C04 and N01-N02 are unchanged and written again as C01-C03, N01-N02 (SurfacesInFourManifolds re-read at 0243e35, GeometricTopology 1.3 and Foams 7.1 on main); title and description read against the head, no sentence contradicted; automatic checks all passed; dependency check 0 problems; Suggested.lean elaborates with no error or warning (three definitions, no sorry); no change outside the folder. Smale 1959 Theorem B, the only locator in the changed passages, could not be read (publisher page refuses access).",
+  "text": "813295143d8d0d19"
+ }
+}
