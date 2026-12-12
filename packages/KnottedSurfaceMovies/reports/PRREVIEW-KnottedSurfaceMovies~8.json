@@ -1,0 +1,27 @@
+{
+ "review": {
+  "status": "accepted",
+  "reviewer": "independent-review-PRREVIEW-KnottedSurfaceMovies~8",
+  "head": "ea0ea688a29d30fb921f01f3f82a549d3e4580e9",
+  "pr": 3921,
+  "folder": "KnottedSurfaceMovies",
+  "date": "2026-12-12",
+  "findings": 0,
+  "blocking": 0,
+  "corrections": 2,
+  "format_notes": 0,
+  "notes": "incremental re-review of 92 changed lines since d5991d8. Checked: the five remarks of the previous report (three small corrections, two format notes), all repaired; the changed passages (Conventions 4 and 5, 1.2, 1.3, 4.4, 4.5, scope, supplier contracts) against TangentialBordism 2.1, Foams 7.1 and Layer 7, GeometricTopology 1.3, KhovanovHomology 7.3 and 7.5 on main and SurfacesInFourManifolds 1.2, 5.1, 5.2 at its open head; Bar-Natan 8.2 read at its locator; adversarial table with computed values for eight changed statements; dependency check 0 problems; automatic checks all passed; Suggested.lean elaborates with no error and no warning; title and live description read against the head. Two small corrections: the independence clause of 1.3 needs the corner collar inside the collar of the boundary; the description omits the two new suppliers. Roseman 1998 and Smale 1959 not readable, left to the human reviewers.",
+  "text": "813295143d8d0d19",
+  "carried": {
+   "from": "ea0ea688a29d30fb921f01f3f82a549d3e4580e9",
+   "head": "3c1114d6117a7cb5a26a5580a21ad32b40b0ae89",
+   "findings": 2,
+   "lines": 9,
+   "folders": [
+    "KnottedSurfaceMovies"
+   ],
+   "corrections": true,
+   "outside": true
+  }
+ }
+}
