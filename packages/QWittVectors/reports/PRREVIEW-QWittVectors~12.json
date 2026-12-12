@@ -1,0 +1,31 @@
+{
+ "review": {
+  "status": "accepted",
+  "reviewer": "independent-review-PRREVIEW-QWittVectors~12",
+  "head": "c13d719b0512f1ce2066871493b9d67f79412ba0",
+  "pr": 5319,
+  "folder": "QWittVectors",
+  "date": "2026-12-12",
+  "findings": 0,
+  "blocking": 0,
+  "corrections": 2,
+  "format_notes": 1,
+  "notes": "incremental re-review of 149 changed lines since 1784841. Checked: the three earlier remarks (C01 and C02 repaired, N01 partly); the 47 Tau Ceti names on the new In Tau Ceti lines by #check at the pin; every supplier citation that replaces a gap label (HabiroCyclotomicCompletions 4.1 and 5.2, DerivedDeRhamCohomology 2.1-2.21 and 3.4-3.6, CrystallineCohomology CR.4.6, AInfCohomology AI.1.4, DGAInfinity Layer 1) against the cited text; the two DG-algebra statements now stated here, with computed instances; the title and description against the diff with main (15 labels removed, QWittVectors notes agree). Automatic checks pass for the folder; dependency check 0 problems; Suggested.lean elaborates with one sorry warning. Seeded sample: only 1.2 lies in a changed passage and was checked against Hesselholt Lemma 1.1; the other seeded targets are untouched text read by earlier reviews. Two small corrections (the DG-algebra targets have no id and stand in the supplier contracts; two headlines statable on the pinned big Witt carrier are left unstated without a reason) and one format note (extraction line numbers), none blocking.",
+  "text": "99c19e8180b15860",
+  "supplier_gaps": "add",
+  "carried": {
+   "from": "c13d719b0512f1ce2066871493b9d67f79412ba0",
+   "head": "54e27d9fc025639dd95289868505ffc2307795cc",
+   "findings": 2,
+   "lines": 121,
+   "folders": [
+    "QWittVectors"
+   ],
+   "corrections": true
+  },
+  "rewrote": {
+   "from": "c045658768f27ad0",
+   "to": "99c19e8180b15860"
+  }
+ }
+}
