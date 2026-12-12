@@ -12,8 +12,8 @@ The headline theorems are these.
 
 - If a functor of ∞-categories has a right adjoint, it preserves every colimit that exists and its right adjoint
   preserves every limit. A map `F : C → D` of simplicial sets with `D` an ∞-category is final exactly when every fiber
-  product `C ×_D D_{X/}` is weakly contractible (Theorem A), and a map is final exactly when restriction along it
-  carries colimit diagrams to colimit diagrams, which may be tested on diagrams of spaces.
+  product `C ×_D D_{X/}` is weakly contractible (Theorem A), and a map into an ∞-category is final exactly when
+  restriction along it carries colimit diagrams to colimit diagrams, which may be tested on diagrams of spaces.
 - If an ∞-category `D` admits colimits of all diagrams indexed by the simplicial sets `K ×_C C_{/X}`, restriction
   along `δ : K → C` from `Fun(C, D)` to `Fun(K, D)` has a left adjoint carrying each diagram to its left Kan extension;
   for a full subcategory, the functors left Kan extended from it form a trivial Kan fibration over the diagrams
@@ -135,7 +135,7 @@ equivalence. API:
   Rem. 7.1.1.10, tag 02W4).
 
 *Needs:* Part InfinityCategoryFoundations §7.2, §7.3, §10.1, §10.4.6, §10.4.8, §12.1; Mathlib `SSet.Quasicategory`,
-`CategoryTheory.MonoidalClosed.ihom`, `CategoryTheory.MonoidalClosed.curry`; Tau Ceti `SSet.mappingSpace`,
+`CategoryTheory.ihom`, `CategoryTheory.MonoidalClosed.curry`; Tau Ceti `SSet.mappingSpace`,
 `SSet.mappingSpace.map`, `SSet.mappingSpace.comp`, `SSet.ihomObj₀Equiv`.
 
 **Checks.**
@@ -819,7 +819,7 @@ existence in (c), for every universe of indexing simplicial sets) and `isColimit
 with `evalAt` the evaluation functor `ev_b : Fun(B, C) → C`). The route: (b) existence by §4.1.2 for `U : C → Δ[0]`,
 `A = sk₀ B`; (a) by §4.1.3 for `F : C → Δ[0]`.
 
-*Needs:* §4.1.2, §4.1.3; Mathlib `CategoryTheory.MonoidalClosed.ihom`, `CategoryTheory.ihom.ev`, `SSet.const`; Tau
+*Needs:* §4.1.2, §4.1.3; Mathlib `CategoryTheory.ihom`, `CategoryTheory.ihom.ev`, `SSet.const`; Tau
 Ceti `SSet.coslice.IsColimit`, `SSet.coslice.map`, `SSet.HasColimitsOfSize`, `SSet.HasLimitsOfSize`.
 
 **Checks.**
@@ -1291,7 +1291,7 @@ a cocartesian fibration `U : C → Δ[1]` with fibers `C₀`, `C₁` and covaria
 `β : id → G`, a functor `F : C → D` is left Kan extended from `C₀` if and only if `F(β)` exhibits `F|C₁` as a left Kan
 extension of `F|C₀` along `G`. The route: `K ⋆_C C`, the relative join, has `K ×_{K ⋆_C C} (K ⋆_C C)_{/C} ≅ K_{/C}`
 over `K` (Part CartesianFibrations §3.2), so the conditions match by §6.2.1; for `U : C → Δ[1]`, the fibration is
-equivalent to the relative join of `G` (Part CartesianFibrations §3.2.11). For a general diagram `δ`, not a functor
+equivalent to the relative join of `G` (Part CartesianFibrations §3.2.15, with §3.2.12). For a general diagram `δ`, not a functor
 of ∞-categories, the relative join is not an ∞-category and only the second form is available (Kerodon, Warning
 7.3.2.12).
 
@@ -2309,7 +2309,8 @@ the projective structure (Part ModelCategories §6.1.2) and the cofibrant replac
 `colim F⁺ ≅ holim→(F)`; (b) for the Joyal structure the model-categorical homotopy colimit is `colim F′` for a levelwise
 categorical equivalence `F′ → F` from a projectively cofibrant `F′` (not `F⁺`, whose comparison with `F` is only a
 levelwise weak homotopy equivalence: for `𝒞 = [1]` and `F` constant at `Δ[0]`, `F⁺(1) = Δ[1]`), whose functor
-∞-categories `Fun(colim F′, D)` compute the categorical limit of `Fun(F(C), D)`, so (b) follows from §10.2.2 (2) by
+∞-categories `Fun(colim F′, D)` compute the categorical limit of `Fun(F(C), D)`, so (b) follows from the
+characterization in §10.2.2 of categorical colimit diagrams by the categorical limit diagrams `C ↦ Fun(F̄(C), D)`, by
 testing against the cotensors `Fun(K, D)`;
 limits dually with the injective structures (Part ModelCategories §6.1.2; Part InfinityCategoryFoundations §8.3.2) and
 the isofibrant replacement of §10.1.3.
@@ -2626,11 +2627,20 @@ and §11.2.3 (a), (c).
 Prop. 7.7.2.26, tag 05U4; Cor. 7.7.2.28, tag 05U6; Cor. 7.7.2.30, tag 05U8). `F̄ : K▷ → C` with cone point at `C₀` is a
 weak colimit diagram if its tautological lift to `C_{/C₀}` is a colimit diagram. Every colimit diagram is a weak
 colimit diagram, and conversely when `C` admits finite products or `K`-indexed colimits. For `C` with pullbacks, `F̄` is a
-weak colimit diagram if and only if every lift to a slice `C_{/C₁}` is a colimit diagram, if and only if some lift is,
-if and only if restriction `Hom_{Fun(K▷, C)_{/F̄}}(F̄′, G) → Hom_{Fun(K, C)_{/F}}(F̄′|K, G|K)` is a homotopy equivalence
-for every cartesian `G → F` (for a given `F̄′ → F̄`). The route: §2.2.3 (slice projections create colimits) and §3.2.5.
+weak colimit diagram if and only if every lift to a slice `C_{/C₁}` is a colimit diagram, if and only if some lift is.
+For `C` with pullbacks and a natural transformation `β : F̄′ → F̄` of diagrams `K▷ → C`, the source `F̄′` is a weak
+colimit diagram if and only if, for every cartesian natural transformation `G → F̄` of diagrams `K▷ → C`, restriction
+`Hom_{Fun(K▷, C)_{/F̄}}(F̄′, G) → Hom_{Fun(K, C)_{/F̄|K}}(F̄′|K, G|K)` is a homotopy equivalence. The route: §2.2.3
+(slice projections create colimits) and §3.2.5; for the criterion on `F̄′`, reduce to constant `F̄` and `G` by
+§12.1.1, read `β` as a lift of `F̄′` to the oriented fiber product `C ×⃗_C {F̄(1)}` (Part InfinityCategoryFoundations
+§10.3.9), where the condition is the morphism-space criterion of §3.2.5 for that lift, and apply the first statements.
 
-*Needs:* §2.2.3, §3.2.5, §12.2.1.
+*Needs:* §2.2.3, §3.2.5, §12.1.1, §12.2.1; Part InfinityCategoryFoundations §10.3.9.
+
+**Checks.**
+- The criterion characterizes the source of `β`, not its target: in `N(Set)` with `K = ∅` every transformation is
+  cartesian, and for `β : ∅ → {∗}` both morphism spaces are points for every `G → {∗}`; `∅` is a weak colimit diagram
+  (`id_∅` is initial in `Set_{/∅}`), while `{∗}` is not (`id_{∗}` is final, not initial, in `Set_{/∗} ≅ Set`).
 
 **12.2.3.** Prove that universal colimits are descent diagrams for the target fibration (Kerodon, Thm 7.7.2.8, tag
 05TL; Warning 7.7.2.9, tag 05TM; Cor. 7.7.2.12, tag 05TQ; Cor. 7.7.2.31, tag 05U9; Cor. 7.7.2.32, tag 05UA;
@@ -2641,9 +2651,10 @@ colimit diagram, if and only if base change along every `u : C′ → F̄(1)` (t
 oriented fibers) carries lifts of `F̄` to `C ×⃗_C {F̄(1)}` to colimit diagrams; every weak colimit diagram is a descent
 diagram for `ev₁` exactly when every pullback functor `u^* : C_{/C₁} → C_{/C₂}` (§11.2.3 (b)) preserves `K`-indexed
 colimits; and if `C` has a final object or `K`-indexed colimits, `K`-indexed
-colimits in `C` are universal exactly when every `u^*` preserves `K`-indexed colimits. The route: §12.2.1 and
-§12.2.2, with the morphism spaces of `Fun(K, C)^{Cart}_{/F}`; the converse uses §12.2.2 to promote weak colimit
-diagrams to colimit diagrams.
+colimits in `C` are universal exactly when every `u^*` preserves `K`-indexed colimits. The route: by §12.2.1, `F̄` is
+a descent diagram for `ev₁` exactly when restriction is a homotopy equivalence on the morphism spaces
+`Hom_{Fun(K▷, C)_{/F̄}}(F̄′, G)` for all cartesian `F̄′ → F̄` and `G → F̄`, and for a fixed `F̄′` this is the criterion of
+§12.2.2 on `F̄′`; the converse uses §12.2.2 to promote weak colimit diagrams to colimit diagrams.
 
 *Needs:* §11.2.3, §12.2.1, §12.2.2; Part InfinityCategoryFoundations §10.3.9.
 
@@ -2876,7 +2887,7 @@ The route: transports along edges of `Fun(A, 𝒬)` preserve cocartesian edges o
 defined from the universal morphism classifier.
 
 *Needs:* §13.1.1; Part Straightening §6.2.2, §6.4.6, §6.5.2, §6.5.3, §6.5.6; Part CartesianFibrations §1.2.4,
-§1.3.1, §1.3.11, §2.1.10; Mathlib `CategoryTheory.MonoidalClosed.ihom`.
+§1.3.1, §1.3.11, §2.1.10; Mathlib `CategoryTheory.ihom`.
 
 **13.1.3.** Prove that the comparison functor is an equivalence of ∞-categories (Cisinski–Nguyen, Thm 8.16, for the
 statement; Prop. 7.2, Cor. 7.3, Rem. 8.14 for its homotopy-category and morphism-space forms; the proof here uses no
@@ -3037,14 +3048,12 @@ InfinityCategoryFoundations and with Tau Ceti's `SSet.IsFinal`, and Theorem A (L
 7); limits and colimits of spaces and of ∞-categories, with the cartesian forms (Layers 8 and 9); homotopy limits and
 colimits of strict diagrams and their comparison with model-categorical homotopy limits for the Kan–Quillen and
 Joyal structures (Layer 10); products, pullbacks, equalizers, towers and completeness (Layer 11); universality of
-colimits and descent (Layer 12); and the functorial form of straightening (Layer 13). The index of the
-InfinityCategoryTheory family and its Parts InfinityCategoryFoundations, CartesianFibrations, Straightening and
-AdjointFunctorsAndLocalizations refer to this roadmap as the planned fifth Part LimitsAndKanExtensions; the roadmap of
-that name in the HTT-based family, below, is a different text. Under that name the family assigns to this roadmap the
-identification of Kerodon's right cofinal maps with final maps and Theorem A (Part InfinityCategoryFoundations, Scope
-and ownership; §5.1.1, §5.3.1), the description of homotopy pullback and pushout squares of Kan complexes as pullback
-and pushout squares of `𝒮` (Kerodon, Rem. 3.4.0.11, tag 010J; §11.2.1), Kan extensions in relative exponentials
-(Kerodon §7.3.7; §7.2.1) and the description of colimits of strict diagrams of ∞-categories by localizing `holim→`
+colimits and descent (Layer 12); and the functorial form of straightening (Layer 13). It is the InfinityCategoryTheory
+family's Part on limits and Kan extensions; the roadmap LimitsAndKanExtensions of the HTT-based family, below, is a
+different text. The family assigns to this Part the identification of Kerodon's right cofinal maps with final maps
+and Theorem A (Part InfinityCategoryFoundations, Scope and ownership; §5.1.1, §5.3.1), the description of homotopy
+pullback and pushout squares of Kan complexes as pullback and pushout squares of `𝒮` (Kerodon, Rem. 3.4.0.11, tag
+010J; §11.2.1), Kan extensions in relative exponentials (Kerodon §7.3.7; §7.2.1) and the description of colimits of strict diagrams of ∞-categories by localizing `holim→`
 (Kerodon §7.5; §10.2.2), both from Part CartesianFibrations, and the forms for `QC` and `𝒬` of the functorial
 classification of cocartesian fibrations (Part Straightening, Layer 6 and Scope and ownership; Layer 13). Kerodon's
 Prop. 8.6.8.13 and Prop. 8.6.8.16 (tags 05WP, 05WR), the cartesian forms of the limit of a diagram of ∞-categories,
@@ -3141,7 +3150,7 @@ and 9). That roadmap is not a supplier here: it rests on its own family's Parts,
 
 ### From Mathlib
 
-- `SSet.Quasicategory`, `CategoryTheory.MonoidalClosed.ihom` (functor ∞-categories), `SSet.uliftFunctor`,
+- `SSet.Quasicategory`, `CategoryTheory.ihom` (functor ∞-categories), `SSet.uliftFunctor`,
   `SSet.boundary`, `SSet.horn`, `SSet.sd`, `CategoryTheory.nerve`: the carriers of ∞-categories, diagrams and indexing
   simplicial sets.
 - `CategoryTheory.Limits.IsLimit`, `CategoryTheory.Limits.functorCategoryHasColimitsOfShape`,
@@ -3197,6 +3206,7 @@ and 9). That roadmap is not a supplier here: it rests on its own family's Parts,
 ### From TauCetiRoadmap.InfinityCategoryFoundations
 
 Statements consumed, as stated there:
+- §1.0.10: The nerve commutes with functor categories, `N(Fun(𝒞, 𝒟)) ≅ Fun(N(𝒞), N(𝒟))`.
 - §1.1: Kan fibrations, covering maps and homotopy equivalences.
 - §2.1: Homotopy fiber products and homotopy pullback squares.
 - §2.2: Homotopy pushout squares, the gluing lemma and Mather's cube theorems.
@@ -3242,6 +3252,8 @@ Statements consumed, as stated there:
 - §8.2.31: The criterion for squares containing a monomorphism.
 - §8.3.1: Levelwise properties of natural transformations and isofibrant diagrams.
 - §8.3.2: The isofibrant diagrams are the fibrant objects of the injective model structure.
+- §8.3.3: The characterization of isofibrant diagrams indexed by a well-founded partially ordered set, and of
+  isofibrant towers.
 - §8.3.4: Mapping into an isofibrant diagram is an isofibration.
 - §8.3.6: A levelwise categorical equivalence of isofibrant diagrams has a homotopy inverse.
 - §8.3.7: A sequential limit along isofibrations is a categorical pullback.
@@ -3293,6 +3305,7 @@ Statements consumed, as stated there:
 - §11.2.16: Slices of sufficiently truncated right fibrations are trivial.
 - §11.3.1: The comparison of final and initial objects with the morphism-space definition.
 - §11.3.6: Invariance of initial and final objects under equivalence.
+- §11.3.8: The final objects of a simplicial set span an empty or contractible Kan complex.
 - §11.3.9: Uniqueness of final objects up to isomorphism.
 - §11.3.14: The right anodyne criterion for final objects.
 - §11.3.15: A simplicial set with an initial or a terminal vertex is weakly contractible.
@@ -3329,6 +3342,8 @@ Statements consumed, as stated there:
 - §2.2.6: The fiberwise criterion for right fibrations of ∞-categories.
 - §3.1: Covariant and contravariant transport.
 - §3.2: The relative join and cocartesian fibrations over `Δ[1]` as mapping cylinders.
+- §3.2.12: The relative join is a model of the mapping cylinder.
+- §3.2.15: A cocartesian fibration over `Δ[1]` is the mapping cylinder of its covariant transport functor.
 - §4.1: Weak and strict transport representations.
 - §4.2.1: The homotopy colimit of a diagram of simplicial sets.
 - §4.2.3: The comparison map with the colimit.
@@ -3383,6 +3398,7 @@ Statements consumed, as stated there:
 - §5.7.9: The existence and uniqueness of corepresentable functors.
 - §5.8.1: Local smallness of `QC_{<κ}` and `𝒮_{<κ}`.
 - §5.8.3: Monomorphisms of `QC` are the fully faithful functors.
+- §6.1.1: Maps with small fibers.
 - §6.2.2: `q_univ` is a cocartesian fibration with small fibers classifying every such fibration by pullback.
 - §6.4.4: Bifibrations.
 - §6.4.6: The universal morphism classifier and the universal equivalence classifier.
@@ -3412,7 +3428,7 @@ Statements consumed, as stated there:
 Statements consumed, as stated there:
 - §2.1.2: Units, counits and adjoint functors.
 - §2.2.1: The comparison with the homotopy 2-category: adjunctions are the adjunctions of `SSet.QCat.bicategory`,
-  and a functor has a right adjoint exactly when it is a left adjoint there (`Bicategory.IsLeftAdjoint`).
+  and a functor has a right adjoint exactly when it is a left adjoint there (`CategoryTheory.Bicategory.IsLeftAdjoint`).
 - §2.2.2: The formal consequences.
 - §2.2.3: The comparison with homotopy inverses.
 - §2.2.4: Functor ∞-categories carry adjunctions to adjunctions.
@@ -3429,6 +3445,8 @@ Statements consumed, as stated there:
 - §6.1.4: Adjoints pass to slices.
 - §8.1.2: The agreement with Kerodon's definition and its characterizations.
 - §8.1.3: The formal properties of localizations.
+- §8.1.4: A functor of ∞-categories is a localization at all edges exactly when its target is a Kan complex and it
+  is a weak homotopy equivalence.
 - §8.1.5: Transitivity and saturation.
 - §8.2.7: Localizations of small ∞-categories are small.
 - §9.1.2: Reflective localization functors.
