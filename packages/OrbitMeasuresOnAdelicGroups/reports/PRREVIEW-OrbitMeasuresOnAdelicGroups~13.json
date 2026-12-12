@@ -1,0 +1,17 @@
+{
+ "review": {
+  "status": "accepted",
+  "reviewer": "independent-review-PRREVIEW-OrbitMeasuresOnAdelicGroups~13",
+  "head": "61d121e842e8854d3591475de975feec25b57dd5",
+  "pr": 3027,
+  "folder": "RiemannHypothesisForDirichletLFunctions/OrbitMeasuresOnAdelicGroups",
+  "date": "2026-12-12",
+  "findings": 0,
+  "blocking": 0,
+  "corrections": 0,
+  "format_notes": 0,
+  "notes": "incremental re-review of 42 changed lines since 7b5fe43. Checked: the repair of the previous C01 (4.1 (a) and exists_eq_aeval_of_separable_charpoly now for every n x n matrix, instances n = 0, 1 x 1 zero, diag(0,1), nilpotent and identity 2 x 2, F_2); the renumbered citation ReductiveGroups §7.5 read at this head clause by clause, and §9D.1; the sampled target 4.1 against Steinberg 1965 2.7, 2.8, 2.11; the one-tactic probe (simp, simp_all, exact, exact?) on a scratch copy; the pinned Mathlib and Tau Ceti for an existing commutant theorem (none); the description's paragraph against the head. Automatic checks all passed; depcheck 0 problems; Suggested.lean elaborates with sorry as the only warning.",
+  "text": "82c4847c906645ed",
+  "supplier_gaps": "add"
+ }
+}
