@@ -1,0 +1,17 @@
+{
+ "review": {
+  "status": "needs_changes",
+  "reviewer": "independent-review-PRREVIEW-RealAlgebraicGeometryPartII~1",
+  "head": "31eb0b6ceda7b07c0e45a70ed973060afd93d41b",
+  "pr": 5470,
+  "folder": "RealAlgebraicGeometryPartII",
+  "date": "2026-12-12",
+  "findings": 3,
+  "blocking": 3,
+  "corrections": 3,
+  "format_notes": 0,
+  "notes": "Seeded sample §§1.1-2.2: no statement-level locators in the README; each section was checked against the Tau Ceti declarations on its Needs line at the pin (24 opened) and against McCallum-Parusinski-Paunescu (arXiv v2: Def. 2.10, main claim §2, Thm 5.1, §5.3, Cor. 5.9 and §5.4) and Abraham-Davenport-England-Kremer Def. 6. Brown 2001 and Brown-Kosta 2015 are paywalled and cited at no statement. Automatic checks: one real failure (no Suggested.lean), raised as R03; none set aside. Dependency check: 0 problems. A test statement of the Layer 1 headlines elaborated with sorry warnings only; the Layer 2 modules are not built, so they were checked by reading. Findings: R01 §2.2 Lazard corollary lacks the irreducible-basis hypothesis (false without it, witness F={z^2-x}, B=empty) and the analytic-submanifold hypothesis its supplier needs; R02 §1.3 semialgebraicity of cells of an arbitrary delineation is false (X - sin x); R03 no Suggested.lean.",
+  "text": "85ba7dbaf79208e6",
+  "supplier_gaps": "add"
+ }
+}
