@@ -1,0 +1,37 @@
+{
+ "review": {
+  "status": "accepted",
+  "reviewer": "independent-review-PRREVIEW-EtaleDualityAndPerverseSheaves~17",
+  "head": "382c87f18e9e211f6e3e2f581d8d8341205fb00b",
+  "pr": 3027,
+  "folder": "EtaleDualityAndPerverseSheaves",
+  "date": "2026-12-12",
+  "findings": 0,
+  "blocking": 0,
+  "corrections": 4,
+  "format_notes": 2,
+  "notes": "review of the change against main: 288 changed lines since 2c00ae5. Checked: the previous report's points (no finding; its C01 repaired, its N01 carried); the five statements of the new section 7.6 with computed instances, their routes and Checks; 12 source locators in Dudas-Michel 2015, Serre 1977 and Illusie-Zheng 2013 (Deligne-Lusztig 1976 not readable legally); 16 supplier citations resolved in EtaleCohomologyFoundations, InverseGaloisAndArithmeticFundamentalGroups, SchemeAndStackFoundations and ReductiveGroups; the 25 names of the four In Tau Ceti lines and 6 further declarations at the pins; of the 15 seeded targets only 8.1 and 8.2 meet the change, by their In Tau Ceti lines; one-tactic probe (heart_abelian closes from the pinned Tau Ceti: small correction C01); the README's stated pins against the manifest (C02); the description against this head (C03); elaboration of Suggested.lean (5 sorry warnings, no error); dependency check 0 problems; the worker's automatic checks all passed; conflicts with two open revisions shown to be their conflicts with main, not this pull request's.",
+  "text": "80b82e25eca050f3",
+  "supplier_gaps": "add",
+  "carried": {
+   "from": "382c87f18e9e211f6e3e2f581d8d8341205fb00b",
+   "head": "7acc3a1dfed6c314d1a36e9d7e34cc535849b869",
+   "findings": 3,
+   "lines": 26,
+   "folders": [
+    "EtaleDualityAndPerverseSheaves"
+   ],
+   "corrections": true,
+   "onto": "625528c64d34f293ba5f862f9cd93c49f0ae7694"
+  },
+  "deferred": [
+   {
+    "id": "D01",
+    "severity": "",
+    "title": "C03: the point is right, and at this head it covers one more theorem.",
+    "where": "the pull request description, once room is made under its 47,311-character limit",
+    "raised": "PRREVIEW-EtaleDualityAndPerverseSheaves~17"
+   }
+  ]
+ }
+}
