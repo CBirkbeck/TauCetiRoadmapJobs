@@ -1,0 +1,28 @@
+{
+ "review": {
+  "status": "accepted",
+  "reviewer": "independent-review-PRREVIEW-BanachSpaceTheory~23",
+  "head": "61d121e842e8854d3591475de975feec25b57dd5",
+  "pr": 3027,
+  "folder": "BanachSpaceTheory",
+  "date": "2026-12-12",
+  "findings": 0,
+  "blocking": 0,
+  "corrections": 3,
+  "format_notes": 2,
+  "notes": "review of the change against main: 44 changed lines since 8703658. Checked: the new item B7.HermitianNorms (bounds, uniqueness of the least-volume inner-product norm over R and C, invariance under a conjugate-linear involution, both Checks, recomputed) against Chen-Moriwaki Theorem 1.2.54 and Gaudron 2008 sections 2 and 4; the Conventions sentence; the three new references; the two consumers in this pull request; the pinned Tau Ceti John-ellipsoid, Kadec-Snobar and Lp-duality declarations. The previous review's correction on the change is repaired. Automatic checks all passed; dependency check 0 problems; Suggested.lean elaborates with sorry warnings only. Two of the three corrections are on untouched text, for a separate pull request.",
+  "text": "c0c9f5be6fea21d7",
+  "supplier_gaps": "add",
+  "carried": {
+   "from": "61d121e842e8854d3591475de975feec25b57dd5",
+   "head": "16a4c1ea590afc1dd466a4d44913fe3d0dd6e6b8",
+   "findings": 1,
+   "lines": 7,
+   "folders": [
+    "BanachSpaceTheory"
+   ],
+   "corrections": true,
+   "onto": "24fcb3400507f013bc10f4ca29ff862028239912"
+  }
+ }
+}
