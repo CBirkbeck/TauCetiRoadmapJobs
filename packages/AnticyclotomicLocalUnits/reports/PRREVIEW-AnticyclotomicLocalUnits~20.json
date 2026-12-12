@@ -1,0 +1,29 @@
+{
+ "review": {
+  "status": "accepted",
+  "reviewer": "independent-review-PRREVIEW-AnticyclotomicLocalUnits~20",
+  "head": "21ea728b777d378c402ac1151e77a295b772124f",
+  "pr": 5277,
+  "folder": "AnticyclotomicLocalUnits",
+  "date": "2026-12-12",
+  "findings": 0,
+  "blocking": 0,
+  "corrections": 1,
+  "format_notes": 1,
+  "notes": "incremental re-review of 0 changed lines since 010f360. Checked: the folder is unchanged since 010f360 and differs from main only by §4.6 and one consumer sentence; the pull request's title and description against this head (table row for this folder, counts of units, suppliers and files; one stale sentence on #4628/#4629, C01, verified by in-memory trial merges); §4.6's Checks recomputed at p=5; its three cross-roadmap citations resolved; dependency check 0 problems; automatic checks all pass; Suggested.lean elaborates with sorry the only warning. No seeded sample target falls in a changed passage.",
+  "text": "0addb823136ba666",
+  "supplier_gaps": "add",
+  "carried": {
+   "from": "21ea728b777d378c402ac1151e77a295b772124f",
+   "head": "21ea728b777d378c402ac1151e77a295b772124f",
+   "findings": 1,
+   "lines": 0,
+   "folders": [],
+   "corrections": true
+  },
+  "rewrote": {
+   "from": "0addb823136ba666",
+   "to": "0addb823136ba666"
+  }
+ }
+}
