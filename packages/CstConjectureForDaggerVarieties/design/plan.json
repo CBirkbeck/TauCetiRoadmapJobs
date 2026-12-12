@@ -2778,42 +2778,6 @@
       "section": "§2.7 Primitive comparison and integral finiteness, analytic log resolution"
     },
     {
-      "slug": "acyclic-arithmetic-period-hom",
-      "needs": "Provide, for every acyclic arithmetic filtered (φ,N,G_K)-module (M,Fil) over a complete discretely valued K of characteristic zero with perfect countable residue field and V=V_st(M,Fil), continuous evaluation isomorphisms `Hom^sm_(G_K)`(V,B_st)≅M∨ of (φ,N,G_K)-modules over Fⁿʳ and `Hom_(G_K)`(V,B_dR)≅M_K∨ of filtered K-modules with Filʲ(M_K∨)=(Fil¹⁻ʲM_K)⊥, and, when the φ-slopes lie in [0,r], Fil⁰M_K=M_K and Filʳ⁺¹M_K=0, the same isomorphisms for the bounded kernel V_stʳ=tʳV_st with the twist {r} (CN25 Theorem 5.8 and Corollaries 5.9–5.10, lines 1730–1770).",
-      "supplier": "PadicHodgeTheory",
-      "section": "§§3.4, 3.7 and 5.2"
-    },
-    {
-      "slug": "bounded-arithmetic-subfiltration",
-      "needs": "Provide, for every acyclic arithmetic filtered (φ,N,G_K)-module over a complete discretely valued K of characteristic zero with perfect countable residue field, with φ-slopes in [0,r], Fil⁰M_K=M_K and Filʳ⁺¹M_K=0, a weakly admissible filtration Fil₁ with Filⁱ₁M_K⊆FilⁱM_K for every i and the same two filtration bounds (CN25 Lemma 5.4, line 1670).",
-      "supplier": "PadicHodgeTheory",
-      "section": "§3.4"
-    },
-    {
-      "slug": "positive-crystalline-hom",
-      "needs": "Provide, for every integer r≥0 and every finite Frobenius module M over Fⁿʳ with slopes in [0,r], with X_crisʳ(M)=`(M⊗B_cris⁺)^(φ=pʳ)`, that every λ∈M∨⊗t⁻ʳB_cris⁺ whose evaluation pairing sends the C-points X_crisʳ(M)(C) into B_cris⁺ lies in M∨⊗B_cris⁺, compatibly with extension of scalars to F̂ⁿʳ and with Frobenius (the final equality of CN25 Remark 9.9(ii), lines 2862–2865).",
-      "supplier": "PadicHodgeTheory",
-      "section": "§§0.4–0.5 and 3.7"
-    },
-    {
-      "slug": "period-lattice-gluing",
-      "needs": "Provide effective gluing of a finite projective B_e-module to a full B_dR⁺ lattice over their identified B_dR realization, compatibly with tensor, dual and cohomology, and identify the bounded simultaneous period eigenspace for every finite (φ,N)-module of slopes in [0,r] with the sections of its nonnegative-slope modification.",
-      "supplier": "VectorBundlesAndIsocrystals",
-      "section": "VB1, Bundles, annuli and derived cohomology; Untilts and completed local rings"
-    },
-    {
-      "slug": "qbc-pairs",
-      "needs": "For every torsion period Pair represented by W₁→W₂, supply the dense finite-length period-Module presentations of its model terms after completed base change to sympathetic algebras, with continuous natural transition maps, so that vanishing on the finite-length pieces tests vanishing of continuous natural maps from the Pair to B_dR or B_st. No reasonableness assumption is imposed. This is the presentation input to geometric recovery (CN25 Theorem 9.8 proof, p.57, CN25 lines 2829–2835); the TVS, Pair and qBC constructions themselves are the sections specified above.",
-      "supplier": "VectorBundlesAndIsocrystalsPartII",
-      "section": "VB3, Sympathetic algebras and the classical category; Curvature, the tilted coherent heart and HN invariants"
-    },
-    {
-      "slug": "bc-countable-inverse-limits",
-      "needs": "Provide, from the Artinian property of BC (VB3, Curvature, the tilted coherent heart and HN invariants), that R¹lim vanishes for every countable inverse system of finite BC objects with BC transition maps, in the natural VS realization and in the left heart, compatibly with the realization functors (CN25 Remark 3.15, line 764).",
-      "supplier": "VectorBundlesAndIsocrystals",
-      "section": "VB3, Curvature, the tilted coherent heart and HN invariants"
-    },
-    {
       "slug": "natural-period-hom",
       "needs": "For finite BC W with its natural TVS realization and P=B_dR or B_st, prove that forgetting topology induces Hom_TVS(W,P)≅Hom_VS(W,P), compatible with evaluation and period scalar multiplication. This includes the eigenspaces and bounded kernels of §§0.5–0.8 and the finite-length period Modules used in geometric recovery; the VS Ext vanishing and rank formula are §§6.6–6.7 (CN25 Proposition 5.20, p.38, CN25 line 1896; Theorem 9.8 proof, p.57, CN25 lines 2841–2853).",
       "supplier": "VectorBundlesAndIsocrystalsPartII",
@@ -2848,12 +2812,6 @@
       "needs": "Provide, for a smooth dagger space X over C with a countable increasing admissible exhaustion by small quasi-compact open dagger subspaces X_n, the derived-limit descent RΓ(X)≃Rlim_n RΓ(X_n) for the Hyodo–Kato, filtered B_dR⁺-de Rham, syntomic and pro-étale complexes; the vanishing R¹lim_n X_n^(r,i)=0 and R¹lim_n Fbar_n^(r,i)=0; and, for a Stein exhaustion by affinoids, the identification of the derived inverse systems of the dagger pieces with those of their rigid completions after cofinal strict shrinkings (CN25 Remark 8.9(i), line 2601; Proposition 8.12 proof, line 2664).",
       "supplier": "CohomologyComparisons",
       "section": "§4.9a Analytic Hyodo–Kato realization and §§4.10–4.11"
-    },
-    {
-      "slug": "de-rham-quotient-splitting",
-      "needs": "Provide, for a smooth quasi-compact dagger space X over C, every finite covering of X by smooth dagger affinoids and every integer q, with RΓ^q the degree-q term of the associated Čech–de Rham complex computing RΓ_dR(X/B_dR⁺) in its natural topology, E_q=RΓ^q/im(d^(q−1)), H_q=ker(d^q)/im(d^(q−1))=H^q_dR(X/B_dR⁺) and Q_q=RΓ^q/ker(d^q) with their quotient and subspace topologies, a continuous B_dR⁺-linear retraction E_q→H_q of the inclusion, for the finite-free topology on H_q, whose kernel maps homeomorphically onto Q_q (CN25 Proposition 7.15 proof, lines 2439–2444).",
-      "supplier": "CohomologyComparisons",
-      "section": "§4.9a Analytic Hyodo–Kato realization"
     },
     {
       "slug": "overconvergent-crystalline-complex",
