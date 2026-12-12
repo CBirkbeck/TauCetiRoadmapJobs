@@ -1,0 +1,17 @@
+{
+ "review": {
+  "status": "accepted",
+  "reviewer": "independent-review-PRREVIEW-ShimuraVarieties~33",
+  "head": "61d121e842e8854d3591475de975feec25b57dd5",
+  "pr": 3027,
+  "folder": "ShimuraVarieties",
+  "date": "2026-12-12",
+  "findings": 0,
+  "blocking": 0,
+  "corrections": 0,
+  "format_notes": 2,
+  "notes": "review of the change against main: 6 changed lines since 8703658. Checked the one changed line (the Needs line of 7.3, now naming 7.5) against Milne 1983 (Theorem 1.1, Remarks 1.4-1.5, Lemma 1.6), its acyclicity, the affected sections 7.4 and 7.10 against Prop. 4.3, Cor. 4.4 and Theorem 6.3 (seeded sample where it falls in the change: 7.3, 7.4, 7.10), the ReductiveGroups Layer 7 citation, the record against the merge base, the description's sentences on this roadmap; dependency check 0 problems; automatic checks all passed; Suggested.lean elaborates with 27 sorry warnings only. The previous review had no finding; its two format notes are kept.",
+  "text": "82c4847c906645ed",
+  "supplier_gaps": "add"
+ }
+}
