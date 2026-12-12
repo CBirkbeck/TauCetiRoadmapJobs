@@ -1,0 +1,17 @@
+{
+ "review": {
+  "status": "accepted",
+  "reviewer": "independent-review-PRREVIEW-CertifiedModularFunctionComputation~27",
+  "head": "bb5dd7be6f5cc1cba82d123309620bd70e30e6aa",
+  "pr": 5005,
+  "folder": "CertifiedModularFunctionComputation",
+  "date": "2026-12-12",
+  "findings": 0,
+  "blocking": 0,
+  "corrections": 1,
+  "format_notes": 2,
+  "notes": "Full review. Previous C01-C03 and N01-N03 checked passage by passage: all repaired (one sentence of the C01 repair overstates the relation to PrincipalPartsOfVectorValuedModularForms 2.1d: new C01). All 15 sampled targets and the remaining sections recomputed (adversarial table, 21 rows with values). 8 source locators read in the cached arXiv texts (BMR2022, Magnusson-Raum, Manschot-Moore, Whalen). 43 library names checked at the pins, 12 opened in full, including the five Laurent/q-expansion declarations the new text of 4.2 names. 21 cross-roadmap citation rows resolved on main or at the head of #5004. Dependency check: 0 problems. Suggested.lean elaborates with sorry as the only warning; one-tactic probe closes neither theorem. Automatic checks: two hits on the word 'catalogue' set aside as false positives.",
+  "text": "4e6a4938433072cb",
+  "supplier_gaps": "add"
+ }
+}
