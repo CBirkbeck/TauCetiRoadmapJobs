@@ -1,0 +1,27 @@
+{
+ "review": {
+  "status": "accepted",
+  "reviewer": "independent-review-PRREVIEW-AdelicAlgebraicGroups~54",
+  "head": "382c87f18e9e211f6e3e2f581d8d8341205fb00b",
+  "pr": 3027,
+  "folder": "AdelicAlgebraicGroups",
+  "date": "2026-12-12",
+  "findings": 0,
+  "blocking": 0,
+  "corrections": 1,
+  "format_notes": 0,
+  "notes": "review of the change against main: 686 changed lines since 2c00ae5. Checked: the six added sections (1.5a, 2.6, 3.4a, 4.1a, 4.2a, 4.5a), the two unimodularity items of 1.5 with a changed locator and the guide, dependency, scope and contract passages naming them, each recomputed on instances (adversarial table, 12 rows); 24 source locators read in Oesterle, Rapinchuk, Borel, Loeffler and Arthur; 14 supplier citations and 12 library declarations opened at the head and the pins; the seeded sample where it falls in changed or affected text (1.5, 4.1a, 4.2a, 4.5a; cited items of 2.1, 2.2, 2.4, 4.1, 4.5). One small correction: Submodule.IsLattice at the pin is the non-full notion, the spanning one is Submodule.IsFullLattice. Automatic checks all passed; dependency check 0 problems; Suggested.lean unchanged, elaborates with sorry warnings only. Weil, Tate, Ono, Kneser, Platonov-Rapinchuk and Gross not read (no text held).",
+  "text": "80b82e25eca050f3",
+  "supplier_gaps": "add",
+  "carried": {
+   "from": "382c87f18e9e211f6e3e2f581d8d8341205fb00b",
+   "head": "c325e26476decf5e96035cadb2fe7a6d621b703a",
+   "findings": 1,
+   "lines": 8,
+   "folders": [
+    "AdelicAlgebraicGroups"
+   ],
+   "corrections": true
+  }
+ }
+}
