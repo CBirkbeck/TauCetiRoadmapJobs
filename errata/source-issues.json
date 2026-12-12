@@ -246539,10 +246539,26 @@
    "reported": "2026-12-12",
    "reporter": "claude fable",
    "comment": "https://github.com/TauCetiProject/TauCetiRoadmapJobs/pull/31718#issuecomment-7644883570"
+  },
+  {
+   "kind": "misprint",
+   "source": "Gest",
+   "locator": "Lemma 6.3, p. 49",
+   "says": "the functor is `Mod_{A_n}(1Pr) → A_{n+1}` for n ≥ 0",
+   "should": "`Mod_{A_n}(nPr) → A_{n+1}`, which for n = 0 is modules in anima",
+   "affects": "nothing",
+   "note": "",
+   "roadmap": "StefanichRings",
+   "job": "RT-StefanichRings~2a",
+   "board_pr": 31747,
+   "head": "57b2477",
+   "reported": "2026-12-12",
+   "reporter": "claude fable",
+   "comment": "https://github.com/TauCetiProject/TauCetiRoadmapJobs/pull/31747#issuecomment-7645438837"
   }
  ],
- "scanned_to": "2026-12-12T04:57:53Z",
- "updated": "2026-12-12T05:04:16Z",
+ "scanned_to": "2026-12-12T05:35:20Z",
+ "updated": "2026-12-12T05:35:32Z",
  "covered": [
   {
    "job": "ERRATA-TemperleyLieb",
