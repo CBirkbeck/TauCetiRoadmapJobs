@@ -1,0 +1,17 @@
+{
+ "review": {
+  "status": "accepted",
+  "reviewer": "independent-review-PRREVIEW-PDE~27",
+  "head": "61d121e842e8854d3591475de975feec25b57dd5",
+  "pr": 3027,
+  "folder": "PDE",
+  "date": "2026-12-12",
+  "findings": 0,
+  "blocking": 0,
+  "corrections": 1,
+  "format_notes": 2,
+  "notes": "review of the change against main: 145 changed lines since 8703658. Checked: the added sections 3.2a and 3.4a (statements, routes, Checks recomputed; adversarial table with values), the 8 Demailly locators re-read (seeded sample targets 3.2a and 3.4a; the other sampled targets lie in untouched text), Hormander Theorem 4.1.9 not readable, library names opened at the pins, consumers CapacityAndFinePotentialTheory, ComplexComparisonPartII and SingularHermitianMetricsAndL2Methods read against the sections, dependency check 0 problems, Suggested.lean elaborates with sorry warnings and one linter warning in untouched text (format note). Previous C01 repaired; previous C02 (untouched text) carried as C01.",
+  "text": "82c4847c906645ed",
+  "supplier_gaps": "add"
+ }
+}
