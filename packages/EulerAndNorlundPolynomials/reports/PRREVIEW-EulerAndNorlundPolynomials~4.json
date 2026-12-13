@@ -1,0 +1,17 @@
+{
+ "review": {
+  "status": "accepted",
+  "reviewer": "independent-review-PRREVIEW-EulerAndNorlundPolynomials~4",
+  "head": "bdd4dadccd4e876e0383943171d03fb1c07cf623",
+  "pr": 4359,
+  "folder": "EulerAndNorlundPolynomials",
+  "date": "2026-12-13",
+  "findings": 0,
+  "blocking": 0,
+  "corrections": 1,
+  "format_notes": 1,
+  "notes": "incremental re-review of 19 changed lines since 6fa3a41: the previous report had no finding; its C01 and N01-N03 are repaired. Checked the six changed README passages and the one Lean line: 4.1 Check recomputed to 1.2e-108 at 18 points, 4.3 Needs lemmas opened at the Mathlib pin, 6.1 identity recomputed and its elaborated type read (no BinomialRing), 6.2 order 1 via 1.2, the DLMF 24.12 locator, two new link targets on main, three cross-roadmap citations resolved. Suggested.lean elaborates with 49 sorry warnings only; dependency check 0 problems; automatic checks all passed; no change outside the folder. One small correction (description stale on 50/60 digits and on BinomialRing) and one format note.",
+  "text": "2201b58f5ee6d810",
+  "supplier_gaps": "add"
+ }
+}
