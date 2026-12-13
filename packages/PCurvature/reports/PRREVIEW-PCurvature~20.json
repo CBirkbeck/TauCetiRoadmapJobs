@@ -1,0 +1,17 @@
+{
+ "review": {
+  "status": "accepted",
+  "reviewer": "independent-review-PRREVIEW-PCurvature~20",
+  "head": "b7fc82d405a92635b228779d4010e0af1f128cdb",
+  "pr": 5711,
+  "folder": "PCurvature",
+  "date": "2026-12-13",
+  "findings": 0,
+  "blocking": 0,
+  "corrections": 2,
+  "format_notes": 0,
+  "notes": "review of the change against main: 21 changed lines since 60e6463. Checked: the three changed README passages (Downstream consumers, Research context, Out of scope) against GaussManinAndKatzPCurvature at this head (its Needs lines of 1.2 and 1.3, its 4.3, 5.2, 5.3 and its PCurvature contract) and against Katz 1970 read at Numdam (Theorem 5.10, section 14, Corollary 7.5 heading); Katz 1972 is paywalled and its two locators are unverified. No seeded-sample target lies in the changed text. Consumers on main (K3Surfaces, DiophantineApproximationAndTranscendence, GroupSchemesOverABase) read. Automatic checks: all pass except the outside-folder count for the pull request's own second folder, set aside; dependency check 0 problems; Suggested.lean elaborates with 11 sorry warnings only. Two small corrections: Theorem 5.10 is handed to a roadmap that states only the constant-coefficient bound of Corollary 7.5; the consumer list drops K3Surfaces 0.2, which is on main.",
+  "text": "0ffcba6ae475d8f4",
+  "supplier_gaps": "add"
+ }
+}
