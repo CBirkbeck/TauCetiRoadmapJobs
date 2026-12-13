@@ -1,0 +1,25 @@
+{
+ "review": {
+  "status": "accepted",
+  "reviewer": "independent-review-PRREVIEW-InverseGaloisAndArithmeticFundamentalGroupsPartII~9",
+  "head": "c153c4a23d1739cbca492d87fcbcd2b38adbfde6",
+  "pr": 5314,
+  "folder": "InverseGaloisAndArithmeticFundamentalGroupsPartII",
+  "date": "2026-12-13",
+  "findings": 0,
+  "blocking": 0,
+  "corrections": 3,
+  "format_notes": 0,
+  "notes": "review of the change against main: 349 changed lines since 66d1f26. Checked: every source locator that replaces an extraction line number, against EVW16, HW10, SMA59, HAT91, WAH08 and CD95 at their printed pages; the fifteen sampled sections at their locators; the supplier sections cited by the changed units (GeometricTopology 3.12-3.13, AlgebraicTopology 5.10 and 8.21, and the others by existence); the Tau Ceti names of 2.6 at the pin; elaboration (exit 0, sorry only); dependency check (0 problems); the worker's automatic checks all passed. Previous correction on line-number locators repaired. Three small corrections: the description omits the locator rewrite; two on untouched text (four inherited gaps; stale description of ArithmeticStatisticsPartVIII 5.16).",
+  "text": "78c0f7353c0d0329",
+  "supplier_gaps": "add",
+  "carried": {
+   "from": "c153c4a23d1739cbca492d87fcbcd2b38adbfde6",
+   "head": "c153c4a23d1739cbca492d87fcbcd2b38adbfde6",
+   "findings": 1,
+   "lines": 0,
+   "folders": [],
+   "corrections": true
+  }
+ }
+}
