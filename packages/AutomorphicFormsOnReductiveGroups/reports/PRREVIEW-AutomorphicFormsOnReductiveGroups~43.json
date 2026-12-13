@@ -1,0 +1,28 @@
+{
+ "review": {
+  "status": "accepted",
+  "reviewer": "independent-review-PRREVIEW-AutomorphicFormsOnReductiveGroups~43",
+  "head": "9b33c795ab29dace60cd249e7ce0b29d42fadb91",
+  "pr": 3027,
+  "folder": "AutomorphicFormsOnReductiveGroups",
+  "date": "2026-12-13",
+  "findings": 0,
+  "blocking": 0,
+  "corrections": 2,
+  "format_notes": 2,
+  "notes": "incremental re-review of 51 changed lines since 61d121e: the two former supplier gaps are now citations of CompactGroupsPartII §2.1 and LieHighestWeight §9.2 (both read on main, both state what is used); 12 Tau Ceti declarations named by the changed text opened at the pin; ModularForms §8.2 and EtaleCohomologyFoundations F.4.0 resolved; previous C01 and C02 repaired, N01 carried. One-term probe shows the pinned ContRepresentation.dense_gFiniteSubmodule_of_locallyConvexSpace proves the single Suggested.lean theorem (small correction). None of the 15 seeded targets lies in a changed passage. Automatic checks all passed; depcheck 0 problems; Suggested.lean elaborates with the single sorry warning. The description was quoted truncated, so its text on this change could not be fully read.",
+  "text": "0e7472a12d56adf2",
+  "supplier_gaps": "add",
+  "carried": {
+   "from": "9b33c795ab29dace60cd249e7ce0b29d42fadb91",
+   "head": "87d75147c02bc310197ccde67563ea448b1dad02",
+   "findings": 2,
+   "lines": 49,
+   "folders": [
+    "AutomorphicFormsOnReductiveGroups"
+   ],
+   "corrections": true,
+   "onto": "bcd74abefef895c1bde07ba46cbd6b22150bc23a"
+  }
+ }
+}
