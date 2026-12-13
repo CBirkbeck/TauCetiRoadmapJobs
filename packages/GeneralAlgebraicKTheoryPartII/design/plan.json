@@ -4261,12 +4261,6 @@
       "section": "E5:abstract.2"
     },
     {
-      "slug": "nilpotent-kzero",
-      "needs": "Prove that quotient by any nilpotent two-sided ideal of a unital ring induces an isomorphism on projective K₀ by lifting idempotents and their stable isomorphisms.",
-      "supplier": "KTheoryLowDegrees",
-      "section": "§1.2"
-    },
-    {
       "slug": "spectral-etale-descent",
       "needs": "With D₀=Hℚ and D_n=T(n) for n≥1, for every E∞ ring R and n≥0 prove that Y↦L_D(n)K(Perf(Y)) is an étale sheaf on the spectral étale site of R (yuan line 310, Theorem 4.3, manuscript p.8).",
       "supplier": "KTheoryFiniteLocalFields",
@@ -4293,12 +4287,6 @@
     {
       "slug": "localizing-derived-blowup",
       "needs": "Prove that every localizing invariant of perfect categories carries the derived blowup square associated to a finite sequence in a commutative ring to a pullback square (Land–Tamme Lemma A.1(iii)).",
-      "supplier": "SchemeKTheoryOperations",
-      "section": "§5.7"
-    },
-    {
-      "slug": "abstract-blowup-noetherian-approximation",
-      "needs": "Prove that an abstract blowup square of qcqs schemes with finitely presented proper modification and finitely presented center is pulled back from such a square of noetherian schemes.",
       "supplier": "SchemeKTheoryOperations",
       "section": "§5.7"
     },
@@ -4333,12 +4321,6 @@
       "section": "§5.6"
     },
     {
-      "slug": "all-height-morava-realization",
-      "needs": "Extend the marked Goerss–Hopkins–Miller realization and coherent semilinear automorphism action to every finite height h≥1 over every perfect characteristic-p field, preserving the universal formal-group map and the chosen deformation identification.",
-      "supplier": "EllipticCohomology",
-      "section": "E2 items 2–3"
-    },
-    {
       "slug": "elliptic-spectral-affineness",
       "needs": "Prove the symmetric monoidal equivalence QCoh(X,Otop)≃Mod_(Γ(X,Otop)) for X=M̄_ell and M_ell, including colimit preservation of global sections and compatibility with tensoring by every spectrum.",
       "supplier": "EllipticCohomology",
@@ -4349,36 +4331,6 @@
       "needs": "Supply the faithful GL₂(𝔽₃)-Galois extension TMF[1/3]→TMF(3), with its deck action.",
       "supplier": "EllipticCohomology",
       "section": "E6"
-    },
-    {
-      "slug": "elliptic-supersingular-at-two",
-      "needs": "Supply the GL₂(𝔽₃)-equivariant equivalence L_K(2)TMF(3)≃E₂ at p=2 for the supersingular formal group over 𝔽₄, identifying L_K(2)TMF→E₂ with the localized level-three Galois extension.",
-      "supplier": "EllipticCohomology",
-      "section": "E2"
-    },
-    {
-      "slug": "elliptic-supersingular-at-three",
-      "needs": "Supply L_K(2)TMF≃E₂^hG₂₄ at p=3 for the supersingular formal group over 𝔽₉, with G₂₄ the full semilinear automorphism group over 𝔽₃.",
-      "supplier": "EllipticCohomology",
-      "section": "E2"
-    },
-    {
-      "slug": "spectral-units-and-lines",
-      "needs": "Supply GL₁R as the multiplicative unit components of Ω∞R and BGL₁R as the classifier of R-lines equivalent to R, for every E∞ ring R.",
-      "supplier": "EllipticCohomology",
-      "section": "E5"
-    },
-    {
-      "slug": "relative-thom-colimit",
-      "needs": "For f:X→BGL₁R, supply its Thom R-module as colim_X L_f of the classified R-line local system, naturally in f and commutative R.",
-      "supplier": "EllipticCohomology",
-      "section": "E5"
-    },
-    {
-      "slug": "multiplicative-thom-refinement",
-      "needs": "For n≥1 and an n-fold loop map X→BGL₁R of group-like E_n spaces, prove the Thom colimit has its natural E_n R-algebra structure.",
-      "supplier": "EllipticCohomology",
-      "section": "E5"
     }
   ],
   "restructure": [
