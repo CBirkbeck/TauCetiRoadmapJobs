@@ -2600,22 +2600,10 @@
  ],
  "gaps": [
   {
-    "slug": "proetale-finite-presentation",
-    "needs": "For every finite F/ℚ_p, finite K/F, rank-two level n≥0, a≥1 and q≥0, Hᑫ_ét(M⁽ϖ⁾_{n,K},O_L/pᵃ) is profinite with continuous G′-action and its Pontryagin dual is a smooth finitely presented O_L[G′]-module.",
-    "supplier": "ProetaleCohomologyOfPAdicCurvesAndTowers",
-    "section": "Arithmetic finite presentation (CDN23 Theorem 2.1)"
-  },
-  {
     "slug": "temkin-good-germs",
     "needs": "For a separated quasicompact analytic adic space V over a complete algebraically closed C, a maximal point whose closure is the full Riemann–Zariski space of its completed residue field has an affinoid neighbourhood containing that closure.",
     "supplier": "AdicSpacesPartII",
     "section": "R0.18"
-  },
-  {
-    "slug": "local-almost-finite-image",
-    "needs": "For a smooth affinoid V over Spa(C,O_C), C complete algebraically closed of characteristic zero, with good coordinates (an étale map to a torus factoring as finite étale maps and rational embeddings), an F_p-local system L on V and a rational subset U strictly contained in V, the image of H^i(V_ét,L⊗O⁺/p)→H^i(U_ét,L⊗O⁺/p) is almost finitely generated over O_C for every i≥0.",
-    "supplier": "AInfCohomology",
-    "section": "AI.3.1"
   },
   {
     "slug": "arithmetic-stein-hochschild-serre",
@@ -2634,12 +2622,6 @@
     "needs": "For p>2 and every finite K/ℚ_p, every continuous two-dimensional residual representation of Gal_K over a finite field of characteristic p has a potentially Barsotti–Tate lift after a finite coefficient extension.",
     "supplier": "LocalGaloisDeformationRings",
     "section": "3.4"
-  },
-  {
-    "slug": "lubin-tate-arithmetic-descent",
-    "needs": "For every finite F/ℚ_p and rank-two level n≥0, the full-height Lubin–Tate level modulo ϖ^ℤ in the centre of Dˣ descends effectively from F̆ to F by its Weil cocycle with height translation, compatibly with level maps, the Dˣ/ϖ^ℤ- and GL₂(O_F)-actions and base change to finite K/F.",
-    "supplier": "EndoscopicTransferAndUnitaryTraceComparison",
-    "section": "12.19"
   }
 ],
  "sourceIssues": [

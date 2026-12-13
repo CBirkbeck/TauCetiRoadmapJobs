@@ -1,0 +1,37 @@
+{
+ "review": {
+  "status": "accepted",
+  "reviewer": "independent-review-PRREVIEW-ScholzeFunctorAndModpCohomologyOfTheLubinTateTower~7",
+  "head": "a3c0f35179c91bcfb49fe5b2833e943d22ad1ab0",
+  "pr": 4856,
+  "folder": "ScholzeFunctorAndModpCohomologyOfTheLubinTateTower",
+  "date": "2026-12-13",
+  "findings": 0,
+  "blocking": 0,
+  "corrections": 1,
+  "format_notes": 3,
+  "notes": "incremental re-review of 18 changed lines since 0bcebc6: the repaired CDN23 locator (previous C01) read against CDN23 Chapter 4 and section 4.3.3; every supplier citation of the eight changed sections resolved in eleven suppliers (one table row each), the re-pointed ones against ModpRepresentationsOfGL2OverLocalFields sections 0.1, 0.3, 0.4, 0.6, 1.4, 1.5, 1.6, LubinTateFormalModulesAndQuasiCanonicalLifts Layer 2 and EndoscopicTransferAndUnitaryTraceComparison 12.23; seeded targets 5.4 and 6.4 checked where the change falls; dependency check rerun (0 problems); Suggested.lean elaborated, exit status 0 (sorry warnings plus three deprecation warnings: the reported build failure is set aside as a false positive and kept as a format note); pull request text checked against the head; six gaps inherited from main listed once as a small correction.",
+  "text": "6c27658d6ead8485",
+  "supplier_gaps": "add",
+  "carried": {
+   "from": "a3c0f35179c91bcfb49fe5b2833e943d22ad1ab0",
+   "head": "a55767481812f7cd21099a25146ecb96841d2c66",
+   "findings": 1,
+   "lines": 22,
+   "folders": [
+    "ScholzeFunctorAndModpCohomologyOfTheLubinTateTower"
+   ],
+   "corrections": true,
+   "onto": "fc900a80bcaad0e08ad6928fbaed5aa375c2b887"
+  },
+  "deferred": [
+   {
+    "id": "D01",
+    "severity": "",
+    "title": "C01: the four remaining gaps each need a new section, at the end of the layer whose subject it is, in a roadmap on `main` other than this one, and this round may edit only this roadmap's README and Su",
+    "where": "new sections in AdicSpacesPartII, ClassicalAdicEtaleCohomology, PerfectoidShimuraVarieties and LocalGaloisDeformationRings",
+    "raised": "PRREVIEW-ScholzeFunctorAndModpCohomologyOfTheLubinTateTower~7"
+   }
+  ]
+ }
+}
