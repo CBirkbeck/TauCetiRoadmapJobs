@@ -1,0 +1,17 @@
+{
+ "review": {
+  "status": "needs_changes",
+  "reviewer": "independent-review-PRREVIEW-SmoothRepresentationsOfLocalGroups~25",
+  "head": "a3c0f35179c91bcfb49fe5b2833e943d22ad1ab0",
+  "pr": 4856,
+  "folder": "SmoothRepresentationsOfLocalGroups",
+  "date": "2026-12-13",
+  "findings": 1,
+  "blocking": 1,
+  "corrections": 0,
+  "format_notes": 1,
+  "notes": "review of the change against main: 228 changed lines since 66d1f26. Checked: the four new sections SR.3.5, SR.4.6, SR.5.4, SR.5.5, the list sentences, the SR.6.1 sentence and the three references; all seven remarks of the previous review are repaired. One finding (P2): SR.3.5 (3) claims split E but its hypothesis, read for E = F x F, admits a reducible induction (GL_3 instance). 14 source locators read at the text (GGP09, Ber92, Cas80 from page images, Harris, Zhang14, EH); 4 of the 15 sampled targets fall in changed or affected text and were checked; 5 cross-roadmap citations resolved; automatic checks all passed; dependency check 0 problems, no UPWARD or CYCLE; Suggested.lean (unchanged) elaborates with 12 sorry warnings and no error; description agrees with the head.",
+  "text": "6c27658d6ead8485",
+  "supplier_gaps": "add"
+ }
+}
