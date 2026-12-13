@@ -1014,7 +1014,6 @@
      "prerequisites": [
       "target:4.5",
       "roadmap:PadicDifferentialEquationsAndRigidCohomology §RD.7.7",
-      "gap:endomorphism-characteristic-polynomials",
       "roadmap:PadicDifferentialEquationsAndRigidCohomology §RD.4.38"
      ],
      "api": [],
@@ -2321,17 +2320,6 @@
   }
  ],
  "gaps": [
-  {
-   "slug": "endomorphism-characteristic-polynomials",
-   "title": "Katz–Messing for all endomorphisms",
-   "neededBy": [
-    "4.6"
-   ],
-   "detail": "PadicDifferentialEquationsAndRigidCohomology §RD.7.7 compares Frobenius polynomials; §4.6 needs every endomorphism of the Jacobian of a curve over a finite field.",
-   "needs": "Every endomorphism of an abelian variety over a finite field has the same characteristic polynomial on V_ℓ and on rational crystalline H¹.",
-   "supplier": "PadicDifferentialEquationsAndRigidCohomology",
-   "section": "§RD.7.7"
-  },
   {
    "slug": "completed-semistable-ring-general-K",
    "title": "Breuil's completed semistable ring over a general discretely valued field",
