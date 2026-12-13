@@ -1,0 +1,17 @@
+{
+ "review": {
+  "status": "accepted",
+  "reviewer": "independent-review-PRREVIEW-HeightsRationalPointsAndObstructions~20",
+  "head": "9b33c795ab29dace60cd249e7ce0b29d42fadb91",
+  "pr": 3027,
+  "folder": "HeightsRationalPointsAndObstructions",
+  "date": "2026-12-13",
+  "findings": 0,
+  "blocking": 0,
+  "corrections": 0,
+  "format_notes": 1,
+  "notes": "incremental re-review of 18 changed lines since 382c87f: the nine changed lines (supplier names written out in the Needs clauses of 2.2, 2.4, 2.6, 2.11a, 3.3b, 3.8a, 3.8b, 5.7c, 5.13b) are main's text; all 10 supplier citations on them resolved at this head and state what is used; no statement, source locator, heading or Lean declaration changed; none of the seeded sample lies in the changed passages; dependency check 0 problems; Suggested.lean elaborates with 7 sorry warnings only; the worker's automatic checks all passed; pull request text agrees with the head; previous format note N01 carried.",
+  "text": "01f57f6cc7187f55",
+  "supplier_gaps": "add"
+ }
+}
