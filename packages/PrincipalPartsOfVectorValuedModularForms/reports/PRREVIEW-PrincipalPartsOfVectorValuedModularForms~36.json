@@ -1,0 +1,17 @@
+{
+ "review": {
+  "status": "accepted",
+  "reviewer": "independent-review-PRREVIEW-PrincipalPartsOfVectorValuedModularForms~36",
+  "head": "7c9dba54a4be11abe888bb9295d57252cea8b92b",
+  "pr": 5004,
+  "folder": "PrincipalPartsOfVectorValuedModularForms",
+  "date": "2026-12-13",
+  "findings": 0,
+  "blocking": 0,
+  "corrections": 0,
+  "format_notes": 0,
+  "notes": "incremental re-review of 12 changed lines since 3bbff58: the previous report had no finding, and its C01 (description) and N01 (heading count, 'optional' wording, copy-specific Röhrl sentences) are repaired; the five changed passages were recomputed (row-gauge counterexample with det u^N, six subsections counted, weight semigroup 4a+6b, apparent-pole example), the three supplier citations beside them resolved on main, the pull request's title and description read against the head; dependency check 0 problems, Suggested.lean elaborates with eight sorry warnings and no error; one wording-scanner hit ('finite integer catalogue') set aside as a false positive; no seeded-sample target lies in a changed passage; Röhrl 1957 not readable.",
+  "text": "3e125d6ea0e46758",
+  "supplier_gaps": "add"
+ }
+}
