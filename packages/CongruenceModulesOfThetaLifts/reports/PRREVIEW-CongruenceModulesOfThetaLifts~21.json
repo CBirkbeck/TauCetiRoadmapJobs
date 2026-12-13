@@ -1,0 +1,17 @@
+{
+ "review": {
+  "status": "accepted",
+  "reviewer": "independent-review-PRREVIEW-CongruenceModulesOfThetaLifts~21",
+  "head": "233ef4875ea0667275608c40974701eaa02a92e7",
+  "pr": 4629,
+  "folder": "RiemannHypothesisForDirichletLFunctions/CongruenceModulesOfThetaLifts",
+  "date": "2026-12-13",
+  "findings": 0,
+  "blocking": 0,
+  "corrections": 1,
+  "format_notes": 1,
+  "notes": "review of the change against main: 8 changed lines since 66d1f26, four citations of AutomorphicGaloisRepresentationsPartII re-pointed from layers to sections. Checked: §AG2.3.6, §AG2.5.4 and §AG2.0.4 exist on main with the cited titles and state what 7.4 and 7.5 use, with the Frobenius and reciprocity conventions recomputed in rank one and rank n; every supplier id in the Needs of 7.4 and 7.5 resolved; seeded sample: 7.4 and 7.5 are the sampled targets in the change, and their locators ([FormalProof]) were not readable; automatic checks all passed; dependency check 0 problems; Suggested.lean unchanged, elaborates cleanly and declares nothing; three-way merge with the other open pull request changing this README is clean. C01: AG2.6 and AG2.0 still cited as layers for single sections (§AG2.6.3, §AG2.0.4), contrary to the description; N01: untouched 'and on main' in the Layer 7 Dependencies.",
+  "text": "dfbd7069e7b88384",
+  "supplier_gaps": "add"
+ }
+}
