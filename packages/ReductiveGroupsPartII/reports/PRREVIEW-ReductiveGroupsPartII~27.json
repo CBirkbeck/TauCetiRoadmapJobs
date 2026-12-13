@@ -1,0 +1,26 @@
+{
+ "review": {
+  "status": "accepted",
+  "reviewer": "independent-review-PRREVIEW-ReductiveGroupsPartII~27",
+  "head": "f9436a3c53339717a6989abc126c1d64833ef8a2",
+  "pr": 3027,
+  "folder": "ReductiveGroupsPartII",
+  "date": "2026-12-13",
+  "findings": 0,
+  "blocking": 0,
+  "corrections": 0,
+  "format_notes": 1,
+  "notes": "incremental re-review of 8 changed lines since 382c87f: the four citations of ReductiveGroups §9D.1 are renumbered to §9D.10, which at this head is the section on unitary groups of Hermitian spaces and states what RG2.3.5a uses for the generic and the special fibre (values computed for U(1) over F_9/F_3 and F_4/F_2, and U(2) against the old id); 4 citation rows resolved against ReductiveGroups and AdelicAlgebraicGroups at the head; no sampled target lies in a changed passage; the description names §9D.10; previous C01 is deferred (D01, stands), N01 written again, N02 repaired; automatic checks all passed, dependency check 0 problems, Suggested.lean elaborates with 11 sorry warnings only; [Tits] not readable legally, reported to the human reviewers.",
+  "deferred": [
+   {
+    "id": "D01",
+    "severity": "",
+    "title": "C01: the point is right.",
+    "where": "the pull request description, once room is made under its 47,311-character limit",
+    "raised": "PRREVIEW-ReductiveGroupsPartII~24"
+   }
+  ],
+  "text": "0e7472a12d56adf2",
+  "supplier_gaps": "add"
+ }
+}
