@@ -1,0 +1,17 @@
+{
+ "review": {
+  "status": "accepted",
+  "reviewer": "independent-review-PRREVIEW-TameSzpiro~2",
+  "head": "c879b4ba9d17ff7dbf0dd6057555becf4bbbb73d",
+  "pr": 5539,
+  "folder": "TameSzpiro",
+  "date": "2026-12-13",
+  "findings": 0,
+  "blocking": 0,
+  "corrections": 2,
+  "format_notes": 1,
+  "notes": "Full re-review. Both findings and all corrections and notes of the previous review are repaired. Seeded sample 1.1, 1.2, 2.1, 2.2, 3.1: every table row, gcd order, local inequality, absorption exponent and Check recomputed; the local table checked against Griffin-Ono-Tsai 2.1 Cases 1-10 and Dokchitser-Dokchitser Theorem 1 and Proposition 2 at their locators. The main source [H] (Zenodo preprint), [O], [S] and [T] could not be read from an accepted place: listed as not verifiable and flagged to the human reviewers. 24 library declarations opened at the pins. Suggested.lean elaborates with sorry as the only warning; one-tactic probe closed none of the six sorried theorems; 18 signatures compared with the README. Dependency check: 0 problems. Automatic checks all passed. Two small corrections (pinned lemmas for Steps 1-2 not named; the Ogg-exponent target not stated explicitly) and one format note.",
+  "text": "f8dc925b5e910133",
+  "supplier_gaps": "add"
+ }
+}
