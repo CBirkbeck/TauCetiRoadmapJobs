@@ -1,0 +1,17 @@
+{
+ "review": {
+  "status": "needs_changes",
+  "reviewer": "independent-review-PRREVIEW-HypergeometricFunctionsOfMatrixArgument~2",
+  "head": "6a5ba7b461bfb15a8bb297245caeef420b0fccd4",
+  "pr": 5654,
+  "folder": "HypergeometricFunctionsOfMatrixArgument",
+  "date": "2026-12-13",
+  "findings": 2,
+  "blocking": 2,
+  "corrections": 2,
+  "format_notes": 2,
+  "notes": "Full re-review. The five remarks of the previous review are repaired. Two P2 findings, both false sentences outside the stated theorems: the summary's divergence outside the region (false at spectral radius 1 for p = q + 1) and the negative control of 4.4 (the unrescaled function tends to 0 at negative arguments). All 15 sampled targets and the 22 Lean theorems went through the adversarial pass with values recomputed at m <= 2 in both fields (exact rational arithmetic and series summation); quadratures, Monte Carlo means and m = 3 values were not rerun. Sources: only Koev-Edelman (arXiv) could be read, 7 locators checked; Muirhead, Gross-Richards, Faraut-Koranyi, Forrester and Constantine are not verifiable and are flagged to the human reviewers. 19 cross-roadmap citations resolved on main or at the open heads; the 29 copied definitions are verbatim. Automatic checks: targeted build passes, dependency check 0 problems, no change outside the folder; one form check (a section comment over the #check block) set aside as a false positive. A scratch copy elaborates with sorry as the only warning of the 22 theorems; the one-tactic probe closes none; a consumer's Laplace pair was written and derived from laplace_pfq.",
+  "text": "81331342cd717505",
+  "supplier_gaps": "add"
+ }
+}
