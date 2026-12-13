@@ -1,0 +1,17 @@
+{
+ "review": {
+  "status": "accepted",
+  "reviewer": "independent-review-PRREVIEW-LocalExplicitReciprocity~6",
+  "head": "1edf8c54e5c0def10abf6bb07f0bd6bb319843e4",
+  "pr": 5337,
+  "folder": "LocalExplicitReciprocity",
+  "date": "2026-12-13",
+  "findings": 0,
+  "blocking": 0,
+  "corrections": 1,
+  "format_notes": 0,
+  "notes": "incremental re-review of 24 changed lines since 7c3a59e. Checked: the previous N01 and N02 (both repaired; the previous report had no finding); the changed passages of LER.2.1 (Gille-Szamuely locator), LER.2.2 (the sign sentence), References and the docstring of Suggested.lean; the supplier citations of the changed sections and the headings of all supplier sections again after the merge of main; the seeded sample (the Check of LER.1.2 against PadicHodgeRegulators 1.4; Sign in the sources, Kato 2004 Prop. 10.12 read, Kato 1999 not readable); adversarial rows with computed values; Suggested.lean elaborates with no message and states nothing; dependency check 0 problems; one form check (no import line) set aside as a false positive; no change outside the pull request's own folders; pull request text agrees with the head. One small correction: the References entry links to a third party's copy of Gille-Szamuely. Not verifiable: Kato 1999 and Gille-Szamuely Cor. 7.5.4 and Prop. 7.5.5 (no legal copy).",
+  "text": "3455012d5bec29db",
+  "supplier_gaps": "add"
+ }
+}
