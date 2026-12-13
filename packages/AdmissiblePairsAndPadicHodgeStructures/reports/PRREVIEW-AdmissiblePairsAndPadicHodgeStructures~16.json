@@ -1,0 +1,28 @@
+{
+ "review": {
+  "status": "accepted",
+  "reviewer": "independent-review-PRREVIEW-AdmissiblePairsAndPadicHodgeStructures~16",
+  "head": "ff785d36631ada468298d0f3972451d44e246085",
+  "pr": 4629,
+  "folder": "AdmissiblePairsAndPadicHodgeStructures",
+  "date": "2026-12-13",
+  "findings": 0,
+  "blocking": 0,
+  "corrections": 2,
+  "format_notes": 1,
+  "notes": "review of the change against main: 30 changed lines since 66d1f26. Checked: the 15 re-pointed VectorBundlesAndIsocrystals citations against the supplier at this head (sections 4.1, 4.2, 6.1 hold the cited units, bodies identical to the merge base); the adversarial table with computed values; the dependency check (0 problems); elaboration of Suggested.lean (exit 0, no declarations); the automatic checks (all pass; outside-folder hits are the pull request's own folders); the description against the head (one stale sentence, C01). No seeded sample target falls in changed or affected text. Two small corrections (one on untouched text) and one format note, none blocking.",
+  "text": "b7c3fabf0fd6a864",
+  "supplier_gaps": "add",
+  "carried": {
+   "from": "ff785d36631ada468298d0f3972451d44e246085",
+   "head": "c0f54eee20b7e7fba6a2a6168718cce7dffac578",
+   "findings": 1,
+   "lines": 18,
+   "folders": [
+    "AdmissiblePairsAndPadicHodgeStructures"
+   ],
+   "corrections": true,
+   "onto": "677ec8d89e1d78fc9bfa02db64b93f0b61450ee0"
+  }
+ }
+}
