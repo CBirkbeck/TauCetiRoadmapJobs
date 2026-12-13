@@ -1,0 +1,17 @@
+{
+ "review": {
+  "status": "accepted",
+  "reviewer": "independent-review-PRREVIEW-VonNeumannAlgebras~66",
+  "head": "f9436a3c53339717a6989abc126c1d64833ef8a2",
+  "pr": 3027,
+  "folder": "VonNeumannAlgebras",
+  "date": "2026-12-13",
+  "findings": 0,
+  "blocking": 0,
+  "corrections": 1,
+  "format_notes": 1,
+  "notes": "review of the change against main: 45 changed lines since 571d722. Checked: the previous review's small correction (repaired at README line 2518) and format note (not repaired, carried); V9.IntegrableDiscreteSeries recomputed (idempotent, involution, pi(e)=projection on Cw, compression identity, sign convention on the circle, rank on S3 regular representation, SL2(R) weight 2); the two BanachAlgebras citations (7.2, 7.3 A7.IntegratedRepresentations) read on main; pinned Tau Ceti searched for the projector (IsIdempotentKernel is the abstract kernel only, no duplicate) and for the formal degree (present, so the Layer 9 line of the Suggested.lean docstring is out of date: one small correction in untouched text); record comparison (14 layers, nothing removed); dependency check 0 problems; all automatic checks passed; elaboration 33 sorry warnings only. The seeded sample (1.2, 1.3, 11.x, 13.1) lies outside the change. Barnes 1980 and Goodman-de la Harpe-Jones could not be read legally.",
+  "text": "0e7472a12d56adf2",
+  "supplier_gaps": "add"
+ }
+}
