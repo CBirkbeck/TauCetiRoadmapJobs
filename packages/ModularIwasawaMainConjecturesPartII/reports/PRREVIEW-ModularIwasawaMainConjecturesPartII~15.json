@@ -1,0 +1,17 @@
+{
+ "review": {
+  "status": "accepted",
+  "reviewer": "independent-review-PRREVIEW-ModularIwasawaMainConjecturesPartII~15",
+  "head": "233ef4875ea0667275608c40974701eaa02a92e7",
+  "pr": 4629,
+  "folder": "ModularIwasawaMainConjecturesPartII",
+  "date": "2026-12-13",
+  "findings": 0,
+  "blocking": 0,
+  "corrections": 0,
+  "format_notes": 2,
+  "notes": "review of the change against main: 2 changed lines since 66d1f26. The one changed contract sentence now cites AutomorphicGaloisRepresentationsPartII §AG2.0.4, which exists on main and states the Hecke-character Galois characters used; checked by computation on psi_E for y^2 = x^3 - x at (2+i) against NonordinaryCMSpecialValues §2.4 and the §7.2 Checks. §7.2's Kato locators (§15.10, Lemma 15.11(1)) were read. All 12 supplier ids cited in the five folders this pull request also edits resolve unchanged. Dependency check: 0 problems. Suggested.lean, unchanged with no declarations, elaborates cleanly. Automatic checks all passed. The previous review's note concerns §8.7a of another pull request and does not apply. Two format notes on untouched text.",
+  "text": "69812ba4dab92d92",
+  "supplier_gaps": "add"
+ }
+}
