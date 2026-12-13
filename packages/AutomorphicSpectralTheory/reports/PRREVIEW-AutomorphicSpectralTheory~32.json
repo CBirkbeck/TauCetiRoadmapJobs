@@ -1,0 +1,27 @@
+{
+ "review": {
+  "status": "accepted",
+  "reviewer": "independent-review-PRREVIEW-AutomorphicSpectralTheory~32",
+  "head": "f9436a3c53339717a6989abc126c1d64833ef8a2",
+  "pr": 3027,
+  "folder": "AutomorphicSpectralTheory",
+  "date": "2026-12-13",
+  "findings": 0,
+  "blocking": 0,
+  "corrections": 1,
+  "format_notes": 4,
+  "notes": "incremental re-review of 50 changed lines since 382c87f. The change is main's generated STATUS.md and PROGRESS.md, brought in by a merge; README.md, Suggested.lean and the pins are unchanged, so no statement, needs line or locator moved and no seeded-sample section is touched. Checked: the folder's diff against main is still §§4.5a and 6.4a only; their three suppliers reopened at this head; the description read in full against the head and found consistent; adversarial rows with computed values for §§0.35, 0.37, 0.38 and 4.5a. One small correction: the two special-function definitions of Suggested.lean have counterparts in the pinned Tau Ceti (Complex.legendreQ, TauCeti.UpperHalfPlane.pointPairInvariant). Automatic checks all passed; depcheck 0 problems, no UPWARD or CYCLE; Suggested.lean elaborates with two sorry warnings only. The previous review had no finding; its three format notes stand, and one more is added (stale pin hashes in the README).",
+  "text": "0e7472a12d56adf2",
+  "supplier_gaps": "add",
+  "carried": {
+   "from": "f9436a3c53339717a6989abc126c1d64833ef8a2",
+   "head": "21cb658ad13f9e9e9f5fdcfebe49fff56a4b9e41",
+   "findings": 1,
+   "lines": 31,
+   "folders": [
+    "AutomorphicSpectralTheory"
+   ],
+   "corrections": true
+  }
+ }
+}
