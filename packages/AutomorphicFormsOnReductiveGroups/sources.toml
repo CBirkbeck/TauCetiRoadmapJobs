@@ -247,3 +247,20 @@ licence_class = "none"
 status = "uncertified"
 version_note = "paywalled; cited by its locator without the text"
 cited_for = ["2.21"]
+
+[[source]]
+id = "arthur-intro-trace-formula"
+authors = "James Arthur"
+title = "An introduction to the trace formula"
+year = 2005
+venue = "Clay Mathematics Proceedings 4"
+locator_scheme = "theorem"
+locator = "Proposition 13.2(b), p.71"
+url = "https://www.claymath.org/library/cw/arthur/pdf/62.pdf"
+fetched_from = "https://www.claymath.org/library/cw/arthur/pdf/62.pdf"
+fetched_at = "2026-12-13T08:07:43Z"
+sha256 = "2b6623010ce5d854732458dfb5e61600a4e6cc7288629a72cb63d5f7530ac510"
+licence_class = "institutional"
+status = "certified"
+accessed = "2026-12-13"
+cited_for = ["4.8"]
