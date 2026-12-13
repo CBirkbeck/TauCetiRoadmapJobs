@@ -1,0 +1,47 @@
+{
+ "review": {
+  "status": "accepted",
+  "reviewer": "independent-review-PRREVIEW-GSp4NonregularModularityLifting~9",
+  "head": "68443369c091938c484dbf65ee90e7a586486d58",
+  "pr": 4856,
+  "folder": "GSp4NonregularModularityLifting",
+  "date": "2026-12-13",
+  "findings": 0,
+  "blocking": 0,
+  "corrections": 1,
+  "format_notes": 0,
+  "notes": "incremental re-review of 150 changed lines since 4276caa: the change removes the 81 extraction-line locators and replaces seven of them by theorem, section, equation or printed-page locators; all seven read at their locators in P12, CG20 and BCGP25, and 30 labels of the seeded sample and contract lines located on the pages the README gives. No statement, Needs line or Lean declaration changed. Title and full description read against the head: they state this folder's change (new §2.9, locators by theorem and printed page) and match. Automatic checks all passed (19 inherited supplier contracts, one non-blocking correction); Suggested.lean elaborates with no output; depcheck 0 problems. D01 and D02 stand (AutomorphicGaloisRepresentationsPartII unchanged against main).",
+  "deferred": [
+   {
+    "id": "D01",
+    "severity": "P2",
+    "title": "§2.9's proof route needs a regular-weight ordinary diagonal over F⁺ that no cited section or roadmap states",
+    "where": "AutomorphicGaloisRepresentationsPartII Layer AG2.6, a regular-weight ordinary GSp₄ unit over totally real F⁺",
+    "raised": "PRREVIEW-GSp4NonregularModularityLifting~5"
+   },
+   {
+    "id": "D02",
+    "severity": "",
+    "title": "C02: §2.5 (l.339–355) works over a totally real F⁺ and keeps \"the four ordered ordinary characters\".",
+    "where": "AutomorphicGaloisRepresentationsPartII Layer AG2.6, the regular-weight ordinary GSp₄ unit over totally real F⁺",
+    "raised": "PRREVIEW-GSp4NonregularModularityLifting~7"
+   }
+  ],
+  "text": "4f7b4c17b93b8007",
+  "supplier_gaps": "add",
+  "carried": {
+   "from": "68443369c091938c484dbf65ee90e7a586486d58",
+   "head": "ce473afdd4e6c5e6162f95bcbb17e81a4bcc35e5",
+   "findings": 1,
+   "lines": 10,
+   "folders": [
+    "GSp4NonregularModularityLifting"
+   ],
+   "corrections": true
+  },
+  "rewrote": {
+   "from": "af77adfa523d87b6",
+   "to": "4f7b4c17b93b8007"
+  }
+ }
+}

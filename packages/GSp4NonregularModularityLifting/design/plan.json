@@ -3720,12 +3720,6 @@
       "section": "§§6.3, 6.27"
     },
     {
-      "slug": "integral-enormity-and-oddness",
-      "needs": "Provide BCGP25 integral enormousness (Definition 7.1.1) with its exact adjoint condition, coefficient field and restriction behavior, without identifying it with CG big image or ACC enormousness.",
-      "supplier": "ArithmeticGaloisRepresentations",
-      "section": "§§7.10–7.11"
-    },
-    {
       "slug": "gsp4-cg-selmer-presentation",
       "needs": "Supply the CG fixed-full-multiplier Selmer presentation with qTW≥1 and labelled Klingen Taylor–Wiles sets of cardinality qTW at every requested depth, under CG20 Assumptions 4.1–4.3.",
       "supplier": "GlobalGaloisDeformations",
@@ -3796,18 +3790,6 @@
       "needs": "For neat prime-to-p genus-two levels X₀(Q) over ℚ, non-Eisenstein m, a≥2 and L=ω(1,3−a), prove dim_E eαβH₁(X₀(Q),L)_(m,E)≤dim_E eαβH₀(X₀(Q),L)_(m,E), under the all-weight classification of packets and multiplicity hypotheses of IC.6–IC.8 and the normalized degree-one p-action, grouping the multiplicity-counted summands by finite part with the Serre-dual transported projector.",
       "supplier": "AutomorphicBundlesPartII",
       "section": "IC.8, using IC.6–IC.7 and IC.3–IC.4"
-    },
-    {
-      "slug": "dyadic-ordinary-support",
-      "supplier": "OrdinaryAutomorphicFormsAndModularityLiftingPartII",
-      "section": "§§1.3, 2.1–2.2, 3.1–3.2, 4.7–4.8",
-      "needs": "Supply §§1.3, 2.1–2.2, 3.1–3.2 and 4.7–4.8 at p=2, including near adequacy, the arbitrary-rank definite-unitary ordinary Hecke algebra with Hida theory and arithmetic control, the ordinary global problem with its dimension bound, and the finiteness and sufficiently-deep-level reduced R=T of BCGP25 Theorem 5.7.14 under all six hypotheses."
-    },
-    {
-      "slug": "symplectic-ordinary-component-support",
-      "supplier": "OrdinaryAutomorphicFormsAndModularityLiftingPartII",
-      "section": "§§5.2, 5.4–5.6, 6.3–6.4",
-      "needs": "Supply §§5.2, 5.4–5.6 and 6.3–6.4, including GSp₄-reasonableness, the ordinary seed datum, the selected ordinary deformation problem and Hida–Hecke Galois representation, and the reduced R=T and finiteness of BCGP25 Theorem 6.3.4 on the seed-selected components under Hypothesis 6.3.1, retaining q_v≡1 modulo 9 when p=3."
     }
   ],
   "sourceIssues": [
