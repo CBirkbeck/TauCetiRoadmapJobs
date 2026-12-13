@@ -1,0 +1,26 @@
+{
+ "review": {
+  "status": "accepted",
+  "reviewer": "independent-review-PRREVIEW-ReductiveGroups~152",
+  "head": "7b342896f7c80c8069607e1f50bfb00ed08f8dfb",
+  "pr": 2450,
+  "folder": "ReductiveGroups",
+  "date": "2026-12-13",
+  "findings": 0,
+  "blocking": 0,
+  "corrections": 1,
+  "format_notes": 1,
+  "notes": "review of the change against main: 332 changed lines since 5dc81d1. Read in full: the new section 3A.8 (statement, route, six Checks, each recomputed), the reworded account of which pinned orbit theorems hold over every field, 3A.2's realising declarations, the citations of 3A.8 from sections 7.1 and 7.3 (the two sampled targets the change touches), the Kostant toral points comparison, and the removal of orbit_locallyClosed from Suggested.lean. 13 Milne locators checked against the text, all correct; 32 Tau Ceti declarations and one Mathlib declaration opened at the pins; QuasicoherentSheavesOnPrestacks 8.4 resolved at this head. Automatic checks all passed; elaboration gives 12 sorry warnings only; dependency check 0 problems; nothing changed outside the pull request's three folders. Previous review: no finding; its small correction is repaired (the dangling roadmap name is gone), its format note is carried. One small correction (an unnamed base-change step in the reduction for groups that are not geometrically reduced) and one format note, neither blocking.",
+  "text": "63c1989404c19730",
+  "carried": {
+   "from": "7b342896f7c80c8069607e1f50bfb00ed08f8dfb",
+   "head": "b9aa6f7873fba96baebe4e73eb2e9577334590ae",
+   "findings": 1,
+   "lines": 9,
+   "folders": [
+    "ReductiveGroups"
+   ],
+   "corrections": true
+  }
+ }
+}
