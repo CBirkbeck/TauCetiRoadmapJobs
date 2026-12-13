@@ -1,0 +1,17 @@
+{
+ "review": {
+  "status": "accepted",
+  "reviewer": "independent-review-PRREVIEW-IndexTheory~14",
+  "head": "c153c4a23d1739cbca492d87fcbcd2b38adbfde6",
+  "pr": 5314,
+  "folder": "IndexTheory",
+  "date": "2026-12-13",
+  "findings": 0,
+  "blocking": 0,
+  "corrections": 0,
+  "format_notes": 2,
+  "notes": "incremental re-review of 75 changed lines since d8eca89. Checked: the eight rewritten Needs lines (OperatorKTheory §4.1, HilbertModules Layer 5, ToeplitzOperators Layer 3, SpinGeometry Layers 2, 5, 6 and G6.7), each resolved in the supplier at this head and stating what is used; the refreshed PROGRESS.md and STATUS.md equal main's; no statement, layer or Lean declaration changed; the folder's change against the base is still the 49 lines of the two gap citations; the description agrees with the head. Adversarial rows computed for Atkinson's theorem (shift, zero operator, rectangular zero map) and the Toeplitz index sign. Automatic checks all pass; depcheck 0 problems; Suggested.lean elaborates with sorry as its only warning. The sampled targets carry no source locator in changed text, so no locator was opened. Two format notes carried, on untouched text.",
+  "text": "78c0f7353c0d0329",
+  "supplier_gaps": "add"
+ }
+}
