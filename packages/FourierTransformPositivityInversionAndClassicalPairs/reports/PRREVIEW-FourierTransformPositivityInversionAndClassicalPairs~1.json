@@ -1,0 +1,17 @@
+{
+ "review": {
+  "status": "needs_changes",
+  "reviewer": "independent-review-PRREVIEW-FourierTransformPositivityInversionAndClassicalPairs~1",
+  "head": "73f68e233f6f3518656b5fd65a5de4814ea0ae53",
+  "pr": 5743,
+  "folder": "FourierTransformPositivityInversionAndClassicalPairs",
+  "date": "2026-12-13",
+  "findings": 1,
+  "blocking": 1,
+  "corrections": 4,
+  "format_notes": 3,
+  "notes": "Full review. All twelve sampled sections (1.1-4.2) recomputed: every formula and every numerical Check reproduced by hand or by quadrature, except the antiderivative in the proof route of 2.4, which gives 2a instead of a (R01, P2). All 12 supplier sections cited (14 citations) resolved on main and state what is used; 25 Mathlib declarations pinned by #check elaborate and 15 Tau Ceti modules were read at the pins. Suggested.lean elaborates with 17 sorry warnings and nothing else; simp closes none of the 17; the dependency check reports 0 problems; the automatic checks all passed. None of the four cited books (Grafakos, Serov, Stein-Shakarchi, Oberhettinger) could be read legally, so no source locator and no wording or arrangement comparison was verified; this is reported to the human reviewers.",
+  "text": "667ac9da595f116f",
+  "supplier_gaps": "add"
+ }
+}
