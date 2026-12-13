@@ -1,0 +1,27 @@
+{
+ "review": {
+  "status": "accepted",
+  "reviewer": "independent-review-PRREVIEW-DirectSummandsAndBigCohenMacaulay~13",
+  "head": "b85e5fca65466670a6fdbaa783ac0b72b45003ca",
+  "pr": 5319,
+  "folder": "DirectSummandsAndBigCohenMacaulay",
+  "date": "2026-12-13",
+  "findings": 0,
+  "blocking": 0,
+  "corrections": 1,
+  "format_notes": 2,
+  "notes": "incremental re-review of 34 changed lines since 35182ab: 17 Needs lines re-labelled from PerfectoidSpacesPartII former identifiers to section numbers; all 15 distinct cited sections opened in the supplier (identical to main) and found to state what is used; seeded sample touched only through the Needs lines of 0.1, 2.3, 3.6; title and description checked against the head; automatic checks all passed; depcheck 0 problems; Suggested.lean elaborates with sorry warnings only; one small correction (Layer 6 Dependencies omits two inputs of 6.5), two format notes.",
+  "text": "d142aff58ad03f22",
+  "supplier_gaps": "add",
+  "carried": {
+   "from": "b85e5fca65466670a6fdbaa783ac0b72b45003ca",
+   "head": "6addf3068a572d3c9028489c4efc65ff77513dd1",
+   "findings": 1,
+   "lines": 2,
+   "folders": [
+    "DirectSummandsAndBigCohenMacaulay"
+   ],
+   "corrections": true
+  }
+ }
+}
