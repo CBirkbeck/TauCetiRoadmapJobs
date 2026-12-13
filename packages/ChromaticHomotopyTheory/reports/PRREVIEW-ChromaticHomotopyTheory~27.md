@@ -1,0 +1,93 @@
+# Review of ChromaticHomotopyTheory (pull request #5314 at 6874ec7)
+
+**Verdict:** accepted
+
+**Summary.** An incremental re-review: the folder has not changed since `c153c4a` (0 lines), so this round read the pull request's title and description against the head. The mathematics they report for this folder (§5.0, the closed declarations, the docstring item, the corrected §8.6 citation) agrees with the head; one sentence of the description misdescribes Layer 5's Dependencies. No finding; one small correction and six format notes (all six carried from the previous review), none blocking. One licence fact is left to the human reviewers, as before.
+
+## C01 — The description says Layer 5's Dependencies cite §5.0; they list §5.0's suppliers instead, and the description's list of those suppliers omits GeneralizedCohomology
+
+The description reads: "§5.1 and Layer 5's Dependencies cite §5.0 in place of the two tokens, … replaced by what §5.0 consumes: EllipticCohomology E1–E3 and E4.A, EnhancedDerivedSheaves E5:abstract.2 and E5:presentability.1–2, BordismFormalGroups F6.4, and GeneralAlgebraicKTheoryPartII §1.3." At the head only §5.1's *Needs:* (README line 416) cites §5.0. The Layer 5 Dependencies (line 424) do not name it: they read "EllipticCohomology E1–E3, E4.A and E6; EnhancedDerivedSheaves E5:abstract.2 and E5:presentability.1–2; BordismFormalGroups F6.4; GeneralAlgebraicKTheoryPartII §1.3; GeneralizedCohomology Layer 2 and §G3.9; ModularCurves §§3D, 4C and 5B". §5.0's own *Needs:* (line 379) and that Dependencies line also name GeneralizedCohomology Layer 2 and §G3.9, which the description's list leaves out, so a reader of the description does not learn that Layer 5 now rests on GeneralizedCohomology.
+
+Text that would be right: "§5.1 cites §5.0 in place of the two tokens, and Layer 5's Dependencies list what §5.0 consumes in their place: EllipticCohomology E1–E3 and E4.A, EnhancedDerivedSheaves E5:abstract.2 and E5:presentability.1–2, BordismFormalGroups F6.4, GeneralAlgebraicKTheoryPartII §1.3, and GeneralizedCohomology Layer 2 and §G3.9."
+
+## N01 — Untouched text: source locators given as line numbers of a text extraction
+
+For example "csy line 1597" in §4.2 and "mm line 1757, line 1764 and line 1801" in §5.1. A reader holding the arXiv or published text cannot resolve them; the theorem and page locators beside each already identify the passage.
+
+## N02 — ModularCurves is cited under two labellings
+
+§5.1's *Needs:* cites ModularCurves §4.3, §3.5 and §5.2, while the Layer 5 Dependencies, Scope and the supplier contract cite the same sections as §§3D, 4C, 5B and 7E–7F. Both resolve through ModularCurves' table of older labels; one spelling throughout would spare the reader the table.
+
+## N03 — Two phrases of §5.0's proof route
+
+"After inverting an integer that bounds the cohomological dimension of the stack": in Mathew–Meier (Lemma 4.15, p.29) the integer is a multiple of the orders of the stabilizers, and inverting it makes the cohomological dimension finite. "A height-n Morava E-theory E_n": n is any bound on the heights occurring, so n=2 for the elliptic stacks; saying so fixes the chart.
+
+## N04 — Scope could say that GeneralAlgebraicKTheoryPartII still asks EllipticCohomology for the affineness statement
+
+The Scope bullet on EllipticCohomology records this for the level-three Galois extension; the same holds for affineness, as the description says. One clause in Scope would say it in the roadmap.
+
+## N05 — EllipticCohomology is cited under two spellings
+
+The *Needs:* lines of §4.2, §5.0 and §5.1 say "Layer 2, including Layer 2 item 6", "Layer 1 … Layer 3" and "Layers 1, 3 and 6", while Conventions, the *Needs:* lines of §4.1 and §4.4, the Layer 4 and Layer 5 Dependencies, Scope and the supplier contract keep "E2", "E2.6", "E1–E3" and "E1/E6". Both resolve; one spelling throughout would be easier to follow.
+
+## N06 — Untouched text: Weierstrass preparation is attributed to BordismFormalGroups Layer 5
+
+§4.2's *Needs:* (line 299) reads "BordismFormalGroups Layers 1, 3 and 5 (p-series, regular residue cofibers and Weierstrass preparation)". Layer 5 there does not state Weierstrass preparation. The theorem is Mathlib's (`Mathlib/RingTheory/PowerSeries/WeierstrassPreparation.lean`), and the rank form §4.2 uses is Tau Ceti's `PowerSeries.finrank_quotient_eq_toNat_order_map`; naming one of them in the parenthesis would fix the pointer.
+
+## Previous findings
+
+- none — the previous report (at `c153c4a`) raised no finding (no R01) and no small correction.
+- Its N01–N06 — not repaired (the folder is unchanged since `c153c4a`); carried above under the same numbers.
+
+## Verified sound
+
+| statement | instances tried | values computed on each side | result | change |
+|---|---|---|---|---|
+| §5.0 Check on M_ell[1/6] (the section the description introduces) | weights 4, 6; degree-zero part | degree = 2·weight: \|c₄\|=8, \|c₆\|=12, Δ=(c₄³−c₆²)/1728 of weight 12, \|Δ\|=24; weight 0 part generated by j=c₄³/Δ (c₆²/Δ=j−1728) | agrees with the Check and with π_(2r)Otop=ωʳ | none |
+| §5.0 statement for M_ell[1/N], as the description gives it ("every M_ell[1/N]") | N=1, N=6 | N=1: M_ell[1/1]=M_ell, TMF[1/1]=TMF, the second clause of the theorem; N=6: sections TMF⊗S[1/6], π_*=ℤ[1/6][c₄,c₆,Δ⁻¹] | description and README agree; N≥1 on both sides | none |
+| Description: "§5.1 and Layer 5's Dependencies cite §5.0" | occurrences of "5.0" in the README at the head | §5.0 heading (355); §5.1 *Needs:* (416); Scope (432, 436, 439); supplier contracts (494, 510, 528); Layer 5 Dependencies (424): none | false for the Dependencies line | C01 |
+| Description: "ChromaticHomotopyTheory now declares no supplier gap" | count of gap tokens and "must provide" in the README | head: 0; merge base: 4 tokens (p-local-finite-duality, all-height-morava-realization, elliptic-spectral-affineness, spectral-ringed-sites), 4 contracts | true; 2 became citations (G5.8, E2 item 6), 2 became §5.0, as the description and its table say | none |
+| Description: GeneralAlgebraicKTheoryPartII "§8.8" is its §8.6 | that README's table of former numbers and §8.6 | row "§8.8 → §8.6"; "8.6 Supersingular fixed-point description", whose *Needs:* carries the level-three Galois declaration | true; Scope line 436 says §8.6 | none |
+| Description: the docstring of `Suggested.lean` adds the 0-affineness item | the file at the head | item "(§5.0): missing Deligne–Mumford stacks with sheaves of E∞ rings, their limit categories of quasicoherent modules, and the spectra Tmf and TMF"; 0 declarations | true | none |
+
+The rows for the untouched statements (§§3.1, 4.1–4.4, 5.0, 5.1 and the docstring of `Suggested.lean`) stand as in the previous review, of `c153c4a`.
+
+No section of the README changed this round. The citations the description names were resolved again at this head:
+
+| section | cites | found | states what is used? | note |
+|---|---|---|---|---|
+| Layer 0 Dependencies | GeneralizedCohomology §G5.8 | yes, "5.8 Finite p-local spectra and p-local duality (G5.8)" | yes; its consumer list names this roadmap | new unit of this pull request |
+| §4.2 | EllipticCohomology Layer 2 item 6 | yes, item 6 of Layer 2, "Extend the realization of item 2 to every finite height" | yes | new unit of this pull request |
+| §5.0 | GeneralAlgebraicKTheoryPartII §1.3 | yes, "1.3 Additive and stable Schwede–Shipley comparison" | yes | as in the previous review |
+| Scope | GeneralAlgebraicKTheoryPartII §8.6 | yes, "8.6 Supersingular fixed-point description" | yes: it is the section that asks for TMF[1/3]→TMF(3) | formerly cited as §8.8 |
+
+- Source locators checked against the text: none this round; no passage of the folder changed.
+- Library declarations opened: none; the change names none.
+- Cross-roadmap citations resolved: 4 (table above), against the folders of this pull request at this head.
+- Dependency check: `depcheck: 35 roadmaps, 151 edges, 0 problem(s)`; no UPWARD or CYCLE line.
+- Automatic checks: all passed at this head. Elaboration: `lake env lean` on `TauCetiRoadmap/ChromaticHomotopyTheory/Suggested.lean` gives no output, exit 0 (the file declares nothing, so no one-tactic probe applies).
+- Record of the roadmap: against the merge base no heading removed, one added (§5.0), 6 layers before and after; 67 lines changed in `README.md` and `Suggested.lean`.
+- Changes since `c153c4a`: none in this folder; outside it `TauCetiRoadmap/GeometricTopology/README.md` (10 lines), one of the pull request's own folders, with a review of its own. Against main nothing changes outside the pull request's ten roadmap folders.
+- The pull request's text: title and the sentences about this folder read against the head; one sentence wrong (C01), the others agree.
+
+Overlap check: read GeneralAlgebraicKTheoryPartII (this head), BordismFormalGroups and RefinedTraceMethods as in the previous review; nothing changed in this folder, so nothing new is shared. Owners unchanged: quasicoherent spectral modules and elliptic 0-affineness, this roadmap's §5.0; stable Schwede–Shipley, GeneralAlgebraicKTheoryPartII §1.3. One other open pull request changes this roadmap and merges cleanly with this one; no id cited here is dropped by an open pull request and none is defined only by an open revision.
+
+Source independence: changed passages only; 0 passages compared with 0 sources, since no passage of the folder changed; largest share csy, 25 of 79 keyed locators; arrangement not compared again, since the diff adds no layer.
+
+Research link: Layer 4 states the Carmeli–Schlank–Yanovski theorems on higher semiadditivity (csy 2018, Theorems 5.3.1, 5.3.5, 5.4.4) and the sharp bound of Land–Mathew–Meier–Tamme (lmmt 2020, Remark 2.12); Layer 5 the Mathew–Meier affineness and Galois theorems (mm 2013, Theorems 7.2, 7.6); Part II targets Burklund–Hahn–Levy–Schlank (bhls 2023). Rests on the README's summary and those sources as read.
+
+## Not verifiable
+
+- The description is longer than the text given to this review: it is cut inside its note on source locators of InverseGaloisAndArithmeticFundamentalGroupsPartII, and what follows was not read.
+- The description's statements about the nine other folders are left to those folders' reviews.
+- hs, greenlees-sadofsky, hesselholt-ku: settled as uncertified, no text to read; no changed line cites them.
+
+Automatic checks set aside as false positives: a rerun of the checks on this folder alone reports the pull request's nine other roadmap folders as changes outside the folder; they are the pull request's own folders, each with its own review, and the worker's run, which knows them, passed.
+
+## Source issues
+
+- none
+
+## For the human reviewers
+
+- Licence: the References link hs, greenlees-sadofsky and hesselholt-ku to copies in the "otherpapers" folder of Douglas Ravenel's university page; Ravenel is not an author of these, and the manifest records all three as uncertified. Untouched by this change.
