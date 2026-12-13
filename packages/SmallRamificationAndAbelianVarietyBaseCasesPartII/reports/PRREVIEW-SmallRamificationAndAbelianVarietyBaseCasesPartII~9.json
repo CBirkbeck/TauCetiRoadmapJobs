@@ -1,0 +1,31 @@
+{
+ "review": {
+  "status": "accepted",
+  "reviewer": "independent-review-PRREVIEW-SmallRamificationAndAbelianVarietyBaseCasesPartII~9",
+  "head": "59bc19d2582f32264b8b1f8f8dd9c7ba9fd120f0",
+  "pr": 5289,
+  "folder": "SmallRamificationAndAbelianVarietyBaseCasesPartII",
+  "date": "2026-12-13",
+  "findings": 0,
+  "blocking": 0,
+  "corrections": 2,
+  "format_notes": 1,
+  "notes": "incremental re-review of 2 changed lines since 95512ee. Checked: the changed scope sentence against FiniteFlatGroupsAndIntegralPadicHodgeTheory §§R07.3.4–R07.3.17, R07.3.20–R07.3.22, R07.6.2–R07.6.5 and R07.6.11 at this head (cited sections unchanged since 95512ee); the previous review's C01 and C02 repaired, C03 (two inherited gaps) and C04 (scope sentence without ArithmeticGaloisRepresentations §1.16) carried as small corrections; the title and description against the head (count 46, 19 undeclared rows, 24 READMEs and 4 Suggested.lean files, the Enriques citation of §§3.3 and 4.2); none of the seeded targets falls in the changed passage; automatic checks all passed; depcheck 0 problems; Suggested.lean elaborates with two sorry warnings only; adversarial rows recomputed for §R07.6.11 at p=7, r=3 and §R07.3.22.",
+  "text": "90d9cf63ce151a5b",
+  "supplier_gaps": "add",
+  "carried": {
+   "from": "59bc19d2582f32264b8b1f8f8dd9c7ba9fd120f0",
+   "head": "afdcf6508b05f459b30015dda9f79f937fb2edc6",
+   "findings": 2,
+   "lines": 12,
+   "folders": [
+    "SmallRamificationAndAbelianVarietyBaseCasesPartII"
+   ],
+   "corrections": true
+  },
+  "rewrote": {
+   "from": "990ac427fb48be52",
+   "to": "90d9cf63ce151a5b"
+  }
+ }
+}
