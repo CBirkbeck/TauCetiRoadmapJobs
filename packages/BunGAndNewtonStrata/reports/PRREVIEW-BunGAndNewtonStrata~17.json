@@ -1,0 +1,17 @@
+{
+ "review": {
+  "status": "accepted",
+  "reviewer": "independent-review-PRREVIEW-BunGAndNewtonStrata~17",
+  "head": "233ef4875ea0667275608c40974701eaa02a92e7",
+  "pr": 4629,
+  "folder": "BunGAndNewtonStrata",
+  "date": "2026-12-13",
+  "findings": 0,
+  "blocking": 0,
+  "corrections": 2,
+  "format_notes": 1,
+  "notes": "review of the change against main: 12 changed lines since 66d1f26. Checked: the six rewritten VectorBundlesAndIsocrystals citations (§4.2, §6.1) against that README at this head, where the cited subsections stand with the same text as on main; the statements of §§1.20, 2.8, 3.10 and 4.8 against them with computed instances; the seeded target §1.20 (FS Example III.4.4, pp. 101-102), §1.19 and FS Theorem III.2.4 in arXiv v4; every id this README cites in the other folders this PR changes; the previous review's findings (C01 repaired on main, N01 carried as an untouched-text note); the description (one sentence contradicted here: C01). Automatic checks all passed; depcheck 35 roadmaps, 157 edges, 0 problems; elaboration gives only the two sorry warnings; Suggested.lean unchanged.",
+  "text": "cf38fb8341dba008",
+  "supplier_gaps": "add"
+ }
+}
