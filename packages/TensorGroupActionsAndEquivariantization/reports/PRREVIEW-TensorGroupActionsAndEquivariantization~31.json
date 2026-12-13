@@ -1,0 +1,17 @@
+{
+ "review": {
+  "status": "accepted",
+  "reviewer": "independent-review-PRREVIEW-TensorGroupActionsAndEquivariantization~31",
+  "head": "0ea7be707494daa2446fbf1cf8be6274539881a5",
+  "pr": 5360,
+  "folder": "TensorGroupActionsAndEquivariantization",
+  "date": "2026-12-13",
+  "findings": 0,
+  "blocking": 0,
+  "corrections": 0,
+  "format_notes": 2,
+  "notes": "incremental re-review of 85 changed lines since 6dc9ef3: the previous R01, C01, N01, N02 all repaired; the new Layer 4 definitions (vertex operator superalgebra, finite-order g-twisted module, S(C), superalgebra objects, Rep_C A, braided crossed supercategory, Assumption 3.1, parity-compatible equivariantization) checked against McRae arXiv:1910.13226v2 at 20 locators with computed degenerate cases; 5 supplier citations resolved against VertexOperatorAlgebrasAndTensorCategories (main and open revision) and TannakianCategories; no other owner of the new objects on main, in open pull requests or at the pins; pull request text read against the head; automatic checks all passed; Suggested.lean elaborates with no warning; dependency check 0 problems; the seeded sample lies outside the change.",
+  "text": "3f82fca4d4bba02c",
+  "supplier_gaps": "add"
+ }
+}
