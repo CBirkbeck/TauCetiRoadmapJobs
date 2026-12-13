@@ -1,0 +1,17 @@
+{
+ "review": {
+  "status": "accepted",
+  "reviewer": "independent-review-PRREVIEW-OrdinaryAutomorphicFormsAndModularityLiftingPartII~6",
+  "head": "233ef4875ea0667275608c40974701eaa02a92e7",
+  "pr": 4629,
+  "folder": "OrdinaryAutomorphicFormsAndModularityLiftingPartII",
+  "date": "2026-12-13",
+  "findings": 0,
+  "blocking": 0,
+  "corrections": 3,
+  "format_notes": 0,
+  "notes": "review of the change against main: 8 changed lines since 66d1f26. The four citations of AutomorphicGaloisRepresentationsPartII AG2.3 now cite sections AG2.3.1 and AG2.3.13; both resolve on main and state what 2.3 and 3.3 use at l = 2, including the multiplier eps^{1-n}delta^n. Seeded targets 2.3 and 3.3 were checked against Tho17, Ger19 and BCGP25 at their locators (11 locators). Supplier citations of 2.3 and 3.3 were resolved at this head. No layer, item or declaration was removed. Depcheck: 0 problems. Suggested.lean elaborates with no output. The worker's automatic checks all passed; 9 supplier gaps are inherited from main. Small corrections: the Scope list drops AG2.3.13; the switch to section ids is incomplete although the description claims it complete; the inherited gaps are untouched text.",
+  "text": "56bc6e4f281d09cf",
+  "supplier_gaps": "add"
+ }
+}
