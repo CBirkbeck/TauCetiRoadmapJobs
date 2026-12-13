@@ -1,0 +1,17 @@
+{
+ "review": {
+  "status": "accepted",
+  "reviewer": "independent-review-PRREVIEW-ArithmeticStatisticsPartI~8",
+  "head": "233ef4875ea0667275608c40974701eaa02a92e7",
+  "pr": 4629,
+  "folder": "ArithmeticStatisticsPartI",
+  "date": "2026-12-13",
+  "findings": 0,
+  "blocking": 0,
+  "corrections": 3,
+  "format_notes": 0,
+  "notes": "review of the change against main: 6 changed lines since 66d1f26; the three repointed citations (EllipticCurves §8.1 twice, §8.2 once) resolved at this head and checked to state what is used; the changed units of §0.1 and §0.4 recomputed, and their 9 locators into Bhargava–Shankar (arXiv v3) checked at the printed pages; the seeded targets outside the changed text were not reopened; merge base and head compared heading by heading (nothing removed or renumbered); the overlap with #5417 checked (README identical to main); dependency check 0 problems; Suggested.lean elaborates with 13 sorry warnings only; automatic checks all passed; previous review had no findings; corrections C02 and C03 concern untouched text",
+  "text": "372b7d949c9c657d",
+  "supplier_gaps": "add"
+ }
+}
