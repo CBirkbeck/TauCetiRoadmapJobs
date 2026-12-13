@@ -1,0 +1,17 @@
+{
+ "review": {
+  "status": "accepted",
+  "reviewer": "independent-review-PRREVIEW-AInfCohomology~15",
+  "head": "233ef4875ea0667275608c40974701eaa02a92e7",
+  "pr": 4629,
+  "folder": "AInfCohomology",
+  "date": "2026-12-13",
+  "findings": 0,
+  "blocking": 0,
+  "corrections": 1,
+  "format_notes": 2,
+  "notes": "review of the change against main: 22 changed lines since 66d1f26. All eleven changed lines repoint EnhancedDerivedSheaves E5:spectra-comparison citations to its new sections .1 and .2; each was resolved at this head, and the objects named are in the section cited. Every supplier citation of the changed sections AI.7.2 and AI.7.3 was resolved (27 rows, twelve section-to-roadmap pairs), including TangentialBordism 4.2 and 4.4. Seeded sample: only 'Circle actions, homotopy fixed points and Tate constructions' falls in changed text; it was checked against BMS2 2.3 and Nikolaus-Scholze I.2.1, I.3.1, I.4.3 and II.4.1-II.4.2. One small correction: that block's needs line dropped .2, which its statement uses. Two format notes on untouched text carried from the earlier review (SCH18 key; Definition 3.4 locator). Record: no heading, layer or declaration removed. Automatic checks all passed. The supplier-order check (no later supplier, no cycle) read 35 roadmaps and 154 edges and found no problem. Suggested.lean (unchanged) elaborates with six sorry warnings only.",
+  "text": "372b7d949c9c657d",
+  "supplier_gaps": "add"
+ }
+}
