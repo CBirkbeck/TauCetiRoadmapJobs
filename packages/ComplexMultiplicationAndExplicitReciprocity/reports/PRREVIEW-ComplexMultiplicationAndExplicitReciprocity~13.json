@@ -1,0 +1,17 @@
+{
+ "review": {
+  "status": "accepted",
+  "reviewer": "independent-review-PRREVIEW-ComplexMultiplicationAndExplicitReciprocity~13",
+  "head": "233ef4875ea0667275608c40974701eaa02a92e7",
+  "pr": 4629,
+  "folder": "ComplexMultiplicationAndExplicitReciprocity",
+  "date": "2026-12-13",
+  "findings": 0,
+  "blocking": 0,
+  "corrections": 1,
+  "format_notes": 2,
+  "notes": "review of the change against main: 6 changed lines since 66d1f26. Checked the three re-pointed citations (4.1 line 450, Layer 4 Dependencies, scope table) against AutomorphicGaloisRepresentationsPartII §AG2.0.4 on main: section exists, states the geometric-Artin l-adic character and the three API names; the Frobenius value recomputed at the prime above 5 for y^2=x^3-x. Sample target 4.1 locators read: MilneCM Prop 7.3 p.53, Thm 9.10 and footnote 25 p.78, BT proof of Thm 1.1 p.6. Headline theorems recomputed on small discriminants. Automatic checks all passed; depcheck 0 problems; Suggested.lean unchanged, elaborates with sorry warnings only, #check types agree with README. README as record: no heading or layer removed, retitled or added. Previous review's two format notes not repaired (untouched text), carried. One small correction: lines 452 and 837 still cite AG2.0 for §AG2.0.4's objects.",
+  "text": "cf38fb8341dba008",
+  "supplier_gaps": "add"
+ }
+}
