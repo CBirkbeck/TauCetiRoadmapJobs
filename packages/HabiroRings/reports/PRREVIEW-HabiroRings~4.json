@@ -1,0 +1,28 @@
+{
+ "review": {
+  "status": "accepted",
+  "reviewer": "independent-review-PRREVIEW-HabiroRings~4",
+  "head": "1fc077c7c3e655319012b88d3dcd9f3aa7ad4aab",
+  "pr": 4629,
+  "folder": "HabiroRings",
+  "date": "2026-12-13",
+  "findings": 0,
+  "blocking": 0,
+  "corrections": 1,
+  "format_notes": 0,
+  "notes": "review of the change against main: 2 changed lines since 66d1f26. Checked the one changed line (the Needs paragraph of 2.7, now citing EnhancedDerivedSheaves E5:spectra-comparison.2): the cited section exists at this head and states what is used; the 8 supplier citations of 2.7 resolved; 2.7's locators in Q (B.1-B.5, pp.77-79) and HA (2.2.1.9 p.197, 7.1.2.13 p.1212) read against the texts; adversarial table with computed values; dependency check 0 problems; elaboration gives only 7 sorry warnings; automatic checks pass (86 outside-folder changes are the pull request's own other folders). The folder is unchanged since the previous review, whose one small correction (name E5:spectra-comparison.1 in the Needs line) is carried over; sampled targets other than 2.7 lie in untouched text and were not re-verified.",
+  "text": "1aea119d7836d76c",
+  "supplier_gaps": "add",
+  "carried": {
+   "from": "1fc077c7c3e655319012b88d3dcd9f3aa7ad4aab",
+   "head": "f7f950f44e45fb57bfc23669aa93460a71b9827d",
+   "findings": 1,
+   "lines": 2,
+   "folders": [
+    "HabiroRings"
+   ],
+   "corrections": true,
+   "onto": "d4e92d5b1d3146388af57ecf1236c4309ab0b787"
+  }
+ }
+}
