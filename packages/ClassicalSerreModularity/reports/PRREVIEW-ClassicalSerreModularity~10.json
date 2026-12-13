@@ -1,0 +1,17 @@
+{
+ "review": {
+  "status": "accepted",
+  "reviewer": "independent-review-PRREVIEW-ClassicalSerreModularity~10",
+  "head": "0c812c733b7c6942a51ee2aea19efeaa08d34a9f",
+  "pr": 4629,
+  "folder": "ClassicalSerreModularity",
+  "date": "2026-12-13",
+  "findings": 0,
+  "blocking": 0,
+  "corrections": 1,
+  "format_notes": 0,
+  "notes": "review of the change against main: 20 changed lines since 66d1f26. The folder is identical to the head the previous review read. Checked again: the five sampled targets under the new headings against [KW-I] (authors' preprint), [DP], [BLGGT] and [Pan], 12 locators exact; every supplier citation of the seven new sections on main (e744d6a) and at the head; the record (no layer or item removed or renumbered); the dependency check (0 problems); the automatic checks (all pass; the folder-boundary count of the pull request's 86 other folders set aside); elaboration of Suggested.lean (two sorry warnings only). One small correction on untouched text ([SW01] Lemma 2.2, line 337). The ten sampled targets of Layer I are outside the change and were not re-read.",
+  "text": "6f50469ad132d90b",
+  "supplier_gaps": "add"
+ }
+}
