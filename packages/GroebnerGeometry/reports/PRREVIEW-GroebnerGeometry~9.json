@@ -1,0 +1,17 @@
+{
+ "review": {
+  "status": "accepted",
+  "reviewer": "independent-review-PRREVIEW-GroebnerGeometry~9",
+  "head": "f452219720b566836553a9a55e49d30a35d103e9",
+  "pr": 5727,
+  "folder": "GroebnerGeometry",
+  "date": "2026-12-13",
+  "findings": 0,
+  "blocking": 0,
+  "corrections": 1,
+  "format_notes": 0,
+  "notes": "review of the change against main: 21 changed lines since 923ab9f. Checked: the three renamed Tau Ceti declarations of §2.3, the supplier list and the docstrings exist at the pin with the stated content (elaborated with #check); the §1.1 clause 'Set.range e' against §1.7 and the pinned elimination theorem; both remarks of the previous review are repaired. Seeded sample: only §1.1 falls in the change, its changed clause has no locator; Miller-Sturmfels and Cox-Little-O'Shea are uncertified and unread. One-tactic probe: the headline isIntegrallyClosed_addMonoidAlgebra_of_saturated is closed by the pinned isIntegrallyClosed_of_nsmulSaturation_inf_closure_eq (small correction C01, untouched text). Suggested.lean elaborates with 11 sorry warnings only; dependency check 0 problems; every automatic check passed; nothing changed outside the pull request's two folders; description agrees with the head.",
+  "text": "1324460c832763ae",
+  "supplier_gaps": "add"
+ }
+}
