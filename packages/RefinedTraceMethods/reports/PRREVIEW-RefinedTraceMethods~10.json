@@ -1,0 +1,17 @@
+{
+ "review": {
+  "status": "accepted",
+  "reviewer": "independent-review-PRREVIEW-RefinedTraceMethods~10",
+  "head": "233ef4875ea0667275608c40974701eaa02a92e7",
+  "pr": 4629,
+  "folder": "RefinedTraceMethods",
+  "date": "2026-12-13",
+  "findings": 0,
+  "blocking": 0,
+  "corrections": 1,
+  "format_notes": 1,
+  "notes": "review of the change against main: 8 changed lines since 66d1f26. Checked the four re-pointed citations (EnhancedDerivedSheaves E5:spectra-comparison.1 in the relative THH route of 2.6 and the supplier contract, .2 in 2.1 and 2.11) against the sections this pull request creates, and that each covers its use. Also checked the affected passages, the supplier-citation table, adversarial rows with computed values, the record against the merge base (no heading, item or declaration removed) and the pull request text. Seeded sample: none in changed or affected text. Automatic checks passed (bare import note only); depcheck 0 problems; Suggested.lean elaborates with no output; diff outside the pull request's own folders empty. One small correction on untouched text (AInf.Trace names) and one format note (Needs lines still cite the whole layer).",
+  "text": "56bc6e4f281d09cf",
+  "supplier_gaps": "add"
+ }
+}
