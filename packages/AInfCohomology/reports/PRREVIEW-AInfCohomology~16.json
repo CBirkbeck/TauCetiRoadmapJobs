@@ -1,0 +1,28 @@
+{
+ "review": {
+  "status": "accepted",
+  "reviewer": "independent-review-PRREVIEW-AInfCohomology~16",
+  "head": "ff785d36631ada468298d0f3972451d44e246085",
+  "pr": 4629,
+  "folder": "AInfCohomology",
+  "date": "2026-12-13",
+  "findings": 0,
+  "blocking": 0,
+  "corrections": 1,
+  "format_notes": 2,
+  "notes": "review of the change against main: 22 changed lines since 66d1f26. The eleven changed lines repoint citations of EnhancedDerivedSheaves E5:spectra-comparison to its sections .1 and .2; each was resolved against that roadmap at this head. Folder identical to the head the previous review read; its C01 (needs line of the circle-action block omits .2) stands as C01. No seeded target lies in changed or affected text; one (AI.3.4) was read against Sch13 5.6(ii) and SCH18 3.4-3.5; BMS2 2.3 and five Nikolaus-Scholze locators read for the changed block. Automatic checks all passed; depcheck 35 roadmaps, 154 edges, 0 problems; Suggested.lean elaborates with six sorry warnings only. Adversarial table with computed values and the citation table are in the report.",
+  "text": "b7c3fabf0fd6a864",
+  "supplier_gaps": "add",
+  "carried": {
+   "from": "ff785d36631ada468298d0f3972451d44e246085",
+   "head": "a1691640f25d75bcace17d9dc1dc053277b63253",
+   "findings": 1,
+   "lines": 2,
+   "folders": [
+    "AInfCohomology"
+   ],
+   "corrections": true,
+   "onto": "ceea3164085295e5dbd0dcd9bc76d0238961d0a7"
+  }
+ }
+}
