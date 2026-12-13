@@ -1,0 +1,17 @@
+{
+ "review": {
+  "status": "accepted",
+  "reviewer": "independent-review-PRREVIEW-ModularityAndLanglandsExtensionsPartII~21",
+  "head": "233ef4875ea0667275608c40974701eaa02a92e7",
+  "pr": 4629,
+  "folder": "ModularityAndLanglandsExtensionsPartII",
+  "date": "2026-12-13",
+  "findings": 0,
+  "blocking": 0,
+  "corrections": 2,
+  "format_notes": 0,
+  "notes": "review of the change against main: 8 changed lines since 66d1f26. Checked: the four narrowed citations (AutomorphicGaloisRepresentationsPartII §AG2.6.30 in §§13.3, 13.4 and the supplier contracts; §AG2.6.38 in §13.4 and the supplier contracts). Both sections exist on main and state what is used, with covering hypotheses. The seeded sample where it falls in the change: §§13.3 and 13.4, 7 nt26 locators checked against the text, all correct. Record: no layer, item or Lean declaration removed. Elaboration of Suggested.lean: sorry warnings only; #check probe of the 4 declarations unchanged. Dependency check: 0 problems. Gate: every check passes; in a separate run, the check against edits outside the roadmap's folder flagged the 86 other roadmap folders of this pull request, set aside because each has a review of its own. Supplier citations in the needs lines of §§13.3–13.4: all 18 resolved on main, every cited section present. Overlap: no open pull request drops a cited id; #5289 changes other lines of this README. Two small corrections: the inherited supplier gaps (untouched text), and one layer-level citation of coefficient conjugation left in the proof sketch of §13.3.",
+  "text": "56bc6e4f281d09cf",
+  "supplier_gaps": "add"
+ }
+}
