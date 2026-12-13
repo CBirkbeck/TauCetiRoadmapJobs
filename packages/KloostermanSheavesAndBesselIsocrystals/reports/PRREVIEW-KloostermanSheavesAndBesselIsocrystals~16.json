@@ -1,0 +1,26 @@
+{
+ "review": {
+  "status": "accepted",
+  "reviewer": "independent-review-PRREVIEW-KloostermanSheavesAndBesselIsocrystals~16",
+  "head": "b9c2d6d753383b8e0cdfff7ce0ad4cf1a59ee9de",
+  "pr": 5289,
+  "folder": "KloostermanSheavesAndBesselIsocrystals",
+  "date": "2026-12-13",
+  "findings": 0,
+  "blocking": 0,
+  "corrections": 0,
+  "format_notes": 2,
+  "notes": "incremental re-review of 0 changed lines since ad44e75. Checked the pull request's title and description against this head: the title's 52, 35 new units in 12 suppliers, 26 + 9 citations, 19 declarations left open, 29 files changed (24 READMEs, 5 Lean files), this roadmap's 9 kept declarations and its two new supplier citations (PadicDifferentialEquationsAndRigidCohomology §RD.3.54, §RD.6.99) all agree. The supplier's change since ad44e75 (§§RD.2.31–RD.2.33) leaves §RD.2.33 covering this roadmap's use. No seeded sample target lies in a changed passage. Automatic checks all passed; dependency check 0 problems; Suggested.lean elaborates with four sorry warnings only. D01 stands. Two format notes carried over.",
+  "deferred": [
+   {
+    "id": "D01",
+    "severity": "",
+    "title": "C01: each of the nine contracts has to be stated as a new section at the end of the layer it names, two in GlobalShtukasAndFunctionFieldLanglands, five in PadicDifferentialEquationsAndRigidCohomology,",
+    "where": "new sections in GlobalShtukasAndFunctionFieldLanglands Layers 0–1, PadicDifferentialEquationsAndRigidCohomology RD.3/RD.5/RD.6, ReductiveGroups Layer 7, AffineLieAlgebras A7–A8",
+    "raised": "PRREVIEW-KloostermanSheavesAndBesselIsocrystals~13"
+   }
+  ],
+  "text": "a21c151a1bc0f768",
+  "supplier_gaps": "add"
+ }
+}
