@@ -1,0 +1,17 @@
+{
+ "review": {
+  "status": "accepted",
+  "reviewer": "independent-review-PRREVIEW-MellinTransformOnWeightedSpaces~1",
+  "head": "b1e548ba8234ff9acce0ce6ab097d40b09e5909e",
+  "pr": 5745,
+  "folder": "MellinTransformOnWeightedSpaces",
+  "date": "2026-12-13",
+  "findings": 0,
+  "blocking": 0,
+  "corrections": 6,
+  "format_notes": 2,
+  "notes": "Full review. Adversarial pass over all 28 theorems and 4 definitions with every numerical Check of 1.1-8.2 recomputed; 20 supplier citations resolved on main and read; Tau Ceti and Mathlib declarations opened at the pins; a copy of Suggested.lean elaborated (28 sorry warnings, no error) with a one-tactic probe and a downstream-use probe; dependency check clean (0 problems); no change outside the folder. Seeded source sample: only the Bertrand-Bertrand-Ovarlez chapter was readable (open HAL text, other numbering); BBMS, Paris-Kaminski, Sneddon, Oberhettinger and Brychkov-Marichev-Savischenko are listed as not verifiable. The one automatic form note (section comment over #check lines) is a format note.",
+  "text": "cc181a311f363046",
+  "supplier_gaps": "add"
+ }
+}
