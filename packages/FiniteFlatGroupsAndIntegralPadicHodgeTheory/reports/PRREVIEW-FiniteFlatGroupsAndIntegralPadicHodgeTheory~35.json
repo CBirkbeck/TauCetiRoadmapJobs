@@ -1,0 +1,17 @@
+{
+ "review": {
+  "status": "accepted",
+  "reviewer": "independent-review-PRREVIEW-FiniteFlatGroupsAndIntegralPadicHodgeTheory~35",
+  "head": "4afc439a94c260ef0235f709b1a7244349711849",
+  "pr": 5289,
+  "folder": "FiniteFlatGroupsAndIntegralPadicHodgeTheory",
+  "date": "2026-12-13",
+  "findings": 0,
+  "blocking": 0,
+  "corrections": 0,
+  "format_notes": 3,
+  "notes": "incremental re-review of 50 changed lines since aa3a6a0. The change is the merge of main: 25 Needs lines cite ModularCurves by its new section ids (0B->0.2, 0C->0.3, 0D->0.4, 0E->0.5, 2B->2.2, 7E->7.1); each id was resolved in ModularCurves at this head and against its table of former labels, and the cited section states what is used; no statement, locator or Lean declaration changed. Adversarial row computed for R07.1.23 (Z/p^2, mu_p, Z/6). Automatic checks all passed; dependency check 0 problems, no UPWARD or CYCLE; Suggested.lean elaborates with 7 sorry warnings only. Pull request title and description read against the head: 54 closed gap tokens in 14 consumers, 17 not closed, 29 files, nothing outside the 24 folders. Previous report had no finding; its two format notes are carried and one is added (mixed old and new ModularCurves labels). Seeded sample: no sampled statement changed; not re-read against sources.",
+  "text": "6c451e757e492965",
+  "supplier_gaps": "add"
+ }
+}
