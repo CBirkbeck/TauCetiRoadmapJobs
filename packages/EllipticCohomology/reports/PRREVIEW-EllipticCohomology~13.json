@@ -1,0 +1,25 @@
+{
+ "review": {
+  "status": "accepted",
+  "reviewer": "independent-review-PRREVIEW-EllipticCohomology~13",
+  "head": "c153c4a23d1739cbca492d87fcbcd2b38adbfde6",
+  "pr": 5314,
+  "folder": "EllipticCohomology",
+  "date": "2026-12-13",
+  "findings": 0,
+  "blocking": 0,
+  "corrections": 1,
+  "format_notes": 0,
+  "notes": "review of the change against main: 314 changed lines since 66d1f26. Read in full the six added units (E2 item 6, E3 item 1, E5 items 1-3, E6 item 1), their Checks and the added list lines; recomputed every count and identity (adversarial table, 18 rows); read Goerss Theorem 3.6 and Lurie Theorem 5.0.2 with Remarks 5.0.6-5.0.7 at their locators, and the seeded sample E4.U against CDvN Propositions 5.4 and 5.9, Lemma 5.7, Notation 5.10 and Corollary 5.11; opened all 19 supplier citations of the added sections and the two Tau Ceti and one Mathlib declarations at the pins. Automatic checks all passed; dependency check 0 problems; Suggested.lean (unchanged) elaborates with sorry as its only warning. The previous review's small correction on the description is repaired. One small correction: the description states no order with the open pull request #4629, which also rewrites this README.",
+  "text": "78c0f7353c0d0329",
+  "supplier_gaps": "add",
+  "carried": {
+   "from": "c153c4a23d1739cbca492d87fcbcd2b38adbfde6",
+   "head": "c153c4a23d1739cbca492d87fcbcd2b38adbfde6",
+   "findings": 1,
+   "lines": 0,
+   "folders": [],
+   "corrections": true
+  }
+ }
+}
