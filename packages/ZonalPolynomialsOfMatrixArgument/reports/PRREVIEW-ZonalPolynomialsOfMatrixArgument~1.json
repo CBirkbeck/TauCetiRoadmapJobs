@@ -1,0 +1,17 @@
+{
+ "review": {
+  "status": "needs_changes",
+  "reviewer": "independent-review-PRREVIEW-ZonalPolynomialsOfMatrixArgument~1",
+  "head": "f3b1f076d17908a779365898d422c5ddb61f430a",
+  "pr": 5621,
+  "folder": "ZonalPolynomialsOfMatrixArgument",
+  "date": "2026-12-13",
+  "findings": 2,
+  "blocking": 2,
+  "corrections": 2,
+  "format_notes": 1,
+  "notes": "Full review. Findings: R01 (P2) a route sentence of 3.4 gives weight 1/4 instead of 1/2 for the off-diagonal directions of lbOp; R02 (P2) the irreducibility of P_kappa is statable with the file's definitions and absent. Seeded sample (15 targets): every statement recomputed (hand computation and exact rational arithmetic on Jack polynomials built from the README's branching coefficients: monicity, dominance, eigen-equation, C(I), trace sum, binomial coefficients, binomial partial sums); source locators verified in the text only for Koev-Edelman (arXiv version); Faraut-Koranyi, Muirhead, Gross-Richards, Forrester and Takemura could not be read legally and are listed as not verifiable. All 21 supplier citations resolved on main or at the head of the open supplier; the 19 copied definitions are identical to the supplier's. Automatic checks all passed; dependency check 0 problems; Suggested.lean elaborates with 31 sorry warnings only; one-tactic probe found no padding; two downstream-use statements written and elaborated in scratch. Pull request text agrees with the head.",
+  "text": "1f345ccfa2854751",
+  "supplier_gaps": "add"
+ }
+}
