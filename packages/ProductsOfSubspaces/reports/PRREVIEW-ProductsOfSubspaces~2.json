@@ -1,0 +1,17 @@
+{
+ "review": {
+  "status": "needs_changes",
+  "reviewer": "independent-review-PRREVIEW-ProductsOfSubspaces~2",
+  "head": "df43ac8fc4f38593c3d05544b4911af1078b8446",
+  "pr": 5536,
+  "folder": "ProductsOfSubspaces",
+  "date": "2026-12-13",
+  "findings": 2,
+  "blocking": 2,
+  "corrections": 0,
+  "format_notes": 2,
+  "notes": "Full review. All six sampled targets recomputed by hand (1.1, 1.2, 2.1, 2.2, 3.1, 3.2) with degenerate instances; EKL (arXiv:0802.4186) Theorems 1.1 and 3.1 and the proof in its Section 3 read at their locators, Bachoc-Serra-Zemor (arXiv:1510.01354) Theorems 2 and 3 read; HLX (paywalled) and the Zenodo preprint [H] could not be read. Ten Mathlib declarations of the supplier contracts opened at the pin. The README's Lean block and three headline statements elaborated in a probe copy (sorry the only warning; simp does not close the block). Dependency check: 0 problems. Automatic checks: one hit, the folder has no Suggested.lean, which is real and is finding R02.",
+  "text": "2b100253d6848dfa",
+  "supplier_gaps": "add"
+ }
+}
