@@ -1,0 +1,27 @@
+{
+ "review": {
+  "status": "accepted",
+  "reviewer": "independent-review-PRREVIEW-LogCalabiYauPairs~11",
+  "head": "8d1b96718935a70631a312e0ef981723d12b32bb",
+  "pr": 5442,
+  "folder": "LogCalabiYauPairs",
+  "date": "2026-12-13",
+  "findings": 0,
+  "blocking": 0,
+  "corrections": 1,
+  "format_notes": 1,
+  "notes": "incremental re-review of 95 changed lines since cccde23: both small corrections of the previous review are repaired (the Lean statement of the lattice conclusions of 8.3 moved unchanged into a new Suggested.lean; supplier lists of 5.3 corrected). Checked: the moved theorem against 8.3 with computed instances (n = 1, 2, 3, 8, 9; primitivity needed, unimodularity not used: C01); elaboration (sorry the only warning), elaborated type, five one-tactic probes failing; 9 supplier citation rows resolved on main; dependency check 0 problems; title and description read against the head and agree for this folder. The seeded sample falls outside the changed passages. One automatic check (changes outside the folder) set aside: the folders are the pull request's own.",
+  "text": "515554a9c7bf0da7",
+  "supplier_gaps": "add",
+  "carried": {
+   "from": "8d1b96718935a70631a312e0ef981723d12b32bb",
+   "head": "ba0a248634ca678d12ba7d9ea0145450d5ff9d9e",
+   "findings": 1,
+   "lines": 9,
+   "folders": [
+    "LogCalabiYauPairs"
+   ],
+   "corrections": true
+  }
+ }
+}
