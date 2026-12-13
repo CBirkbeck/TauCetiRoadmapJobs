@@ -1,0 +1,17 @@
+{
+ "review": {
+  "status": "needs_changes",
+  "reviewer": "independent-review-PRREVIEW-ModularityAndLanglandsExtensionsPartII~19",
+  "head": "b9c2d6d753383b8e0cdfff7ce0ad4cf1a59ee9de",
+  "pr": 5289,
+  "folder": "ModularityAndLanglandsExtensionsPartII",
+  "date": "2026-12-13",
+  "findings": 1,
+  "blocking": 1,
+  "corrections": 1,
+  "format_notes": 2,
+  "notes": "incremental re-review of 86 changed lines since 82c8fb4: the new proof sketches of 9.5, 9.6, 9.7 and 12.6 and the changed supplier contracts were computed and read against nt21b pp. 7, 8, 14, 18, 19 and against GlobalGaloisDeformations 4.11, 5.3-5.6, ArithmeticGaloisRepresentations 7.7, ArithmeticGaloisDuality R02.2.2 and DeformationAndDerivedPatchingAlgebra 5.2-5.4, 6.1 (11 citation rows). One finding (P2): in 9.6 the dyadic Taylor-Wiles primes split in K leave the scalar class of K/F undetected, so the generator count 2q+1 fails unless K lies in the Kummer tower. Seeded sample: 9.6 falls in the change; the others are untouched. Title and description read against the head: no sentence contradicted. Automatic checks all passed; dependency check 0 problems; Suggested.lean elaborates with sorry the only warning. One small correction (two gaps inherited from main) and two format notes.",
+  "text": "a21c151a1bc0f768",
+  "supplier_gaps": "add"
+ }
+}
