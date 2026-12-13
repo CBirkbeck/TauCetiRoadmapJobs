@@ -1,0 +1,40 @@
+{
+ "review": {
+  "status": "accepted",
+  "reviewer": "independent-review-PRREVIEW-AdicCoefficientsAndComparisonsPartII~10",
+  "head": "1e7b0613f25243ea84b4775c92b10668ea285c47",
+  "pr": 5289,
+  "folder": "AdicCoefficientsAndComparisonsPartII",
+  "date": "2026-12-13",
+  "findings": 0,
+  "blocking": 0,
+  "corrections": 2,
+  "format_notes": 1,
+  "notes": "incremental re-review of 80 changed lines since 26362ff: the change removes extraction line numbers from Layers PA.5, PA.6 and the Worked examples and re-cites three passages; 6 new and 10 retained locators checked against the printed pages of temkin10, temkin17, ilo14, dp23, moretbailly89, jannsen16, dejong96; 4 supplier citations of the changed route of PA.6.1 resolved on main; title and full live description checked against the head (47 = 33+2+2+5+4+1; 24 README and 5 Lean files); merge-order block omits #4629, which conflicts in this README (C02); two inherited supplier gaps (C01); automatic checks all passed; depcheck 0 problems; Suggested.lean elaborates with two sorry warnings only.",
+  "text": "a6c53ce6bc71b2a1",
+  "supplier_gaps": "add",
+  "carried": {
+   "from": "1e7b0613f25243ea84b4775c92b10668ea285c47",
+   "head": "aa3a6a04ccca2b73a8f8c41039902cf65c2561a1",
+   "findings": 2,
+   "lines": 22,
+   "folders": [
+    "AdicCoefficientsAndComparisonsPartII"
+   ],
+   "corrections": true
+  },
+  "rewrote": {
+   "from": "7fc58056e2a6e8ae",
+   "to": "d486f629bde50774"
+  },
+  "deferred": [
+   {
+    "id": "D01",
+    "severity": "",
+    "title": "C02: the observation is right.",
+    "where": "the generated merge-order block of the pull-request description",
+    "raised": "PRREVIEW-AdicCoefficientsAndComparisonsPartII~10"
+   }
+  ]
+ }
+}

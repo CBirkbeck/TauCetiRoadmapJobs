@@ -4854,20 +4854,7 @@
       "remaining": []
     }
   ],
-  "gaps": [
-    {
-      "slug": "finite-type-fp-factorization",
-      "supplier": "SchemeAndStackFoundations",
-      "section": "0.9",
-      "needs": "Every finite-type quasi-separated morphism X → S with S qcqs factors as a closed immersion X → X₀ followed by a finitely presented morphism X₀ → S; if X → S is of finite presentation over a quasi-compact open U ⊆ S, then X₀ can be chosen with X ×_S U → X₀ ×_S U an isomorphism."
-    },
-    {
-      "slug": "kummer-etale-source-descent",
-      "supplier": "CrystallineCohomology",
-      "section": "CR.5:log-algebra.3",
-      "needs": "For morphisms X′ → X → S of fs log schemes with X′ → X surjective and Kummer étale (equivalently surjective, log étale and exact) and X′ → S log smooth, the morphism X → S is log smooth (ilo14, Exposé X, Theorem 1.11, p. 148)."
-    }
-  ],
+  "gaps": [],
   "sourceIssues": [
     {
       "id": "AdicCoefficientsAndComparisonsPartII/E1",
