@@ -1,0 +1,17 @@
+{
+ "review": {
+  "status": "accepted",
+  "reviewer": "independent-review-PRREVIEW-MarkovDiffusionOperators~18",
+  "head": "e81d4091dbba326a90fadd075171101c6dacab6b",
+  "pr": 5420,
+  "folder": "MarkovDiffusionOperators",
+  "date": "2026-12-13",
+  "findings": 0,
+  "blocking": 0,
+  "corrections": 0,
+  "format_notes": 0,
+  "notes": "incremental re-review of 2 changed lines since ea59dc2: the one change adds the locator 'Theorem 11' to the [Caffarelli2000] citation in README 9.2 (previous N01, repaired; the article is paywalled, so the number is not verified against the text and is flagged to the human reviewers); previous C01 repaired (description now matches the head). Recomputed the 9.2 Poincare and log-Sobolev statements on the Gaussian and half-Gaussian against the pinned TauCeti definitions; Suggested.lean elaborates with 14 sorry warnings only; automatic checks all passed; depcheck 0 problems; no change outside the pull request's roadmap folders. Seeded sample: only 9.2 lies in changed text; BGL unread (uncertified).",
+  "text": "41859eb9c9df9937",
+  "supplier_gaps": "add"
+ }
+}
