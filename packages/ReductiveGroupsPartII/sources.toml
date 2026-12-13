@@ -13,3 +13,36 @@ licence_class = "open-repository"
 status = "certified"
 accessed = "2026-11-24"
 cited_for = ["RG2.3.5a"]
+
+[[source]]
+id = "Scharlau"
+authors = "Winfried Scharlau"
+title = "Quadratic and Hermitian Forms"
+year = 1985
+venue = "Grundlehren der mathematischen Wissenschaften"
+doi = "10.1007/978-3-642-69971-9"
+locator_scheme = "chapter"
+locator = "Chapter 7"
+url = "https://doi.org/10.1007/978-3-642-69971-9"
+licence_class = "none"
+status = "uncertified"
+version_note = "paywalled; cited by its locator without the text"
+cited_for = ["RG2.0a.4"]
+
+[[source]]
+id = "GGP"
+authors = "Wee Teck Gan, Benedict H. Gross, Dipendra Prasad"
+title = "Symplectic local root numbers, central critical L-values, and restriction problems in the representation theory of classical groups"
+year = 2009
+arxiv = "0909.2999v1"
+locator_scheme = "section"
+locator = "§2, pp. 6–7; Lemma 2.1"
+url = "https://arxiv.org/abs/0909.2999v1"
+fetched_from = "https://arxiv.org/pdf/0909.2999v1"
+fetched_at = "2026-12-13T08:40:42Z"
+sha256 = "97c28b21ece4cec640a43dc8c7136ec925001d46e9555e413df1b3f9865daae7"
+licence_class = "open-repository"
+status = "certified"
+accessed = "2026-12-13"
+version_note = "arXiv v1"
+cited_for = ["RG2.0a.4"]

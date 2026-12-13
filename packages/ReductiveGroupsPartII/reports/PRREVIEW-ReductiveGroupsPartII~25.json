@@ -1,0 +1,26 @@
+{
+ "review": {
+  "status": "needs_changes",
+  "reviewer": "independent-review-PRREVIEW-ReductiveGroupsPartII~25",
+  "head": "edc08cd345bf4e50a9882a7d857c4c55dafe42f5",
+  "pr": 4856,
+  "folder": "ReductiveGroupsPartII",
+  "date": "2026-12-13",
+  "findings": 2,
+  "blocking": 2,
+  "corrections": 1,
+  "format_notes": 0,
+  "notes": "incremental re-review of 57 changed lines since 49e29ba: the new section RG2.0a.4 and its three list lines. Checked: each clause computed on degenerate instances (split algebra, n = 0, 1, 2, both signs, real signatures); the [GGP] locator read at printed pp. 5-7; duplication by object against the roadmaps on main (HermitianFormsAndLattices sections 0.1-0.2, 1.1-1.2, 1.4, 1.7, 3.3 state every clause: R01); clause (2) false for a non-free isotropic summand over k x k (R02); the consumers' citations in GanGrossPrasadUnitaryGroups and SmoothRepresentationsOfLocalGroups; pinned Mathlib names; dependency check 0 problems; elaboration 11 sorry warnings and no error; automatic checks all passed. No target of the seeded sample lies in a changed passage. The previous review had no finding to carry.",
+  "text": "08661c0abdca4231",
+  "supplier_gaps": "add",
+  "deferred": [
+   {
+    "id": "D01",
+    "severity": "P2",
+    "title": "RG2.0a.4 states again what HermitianFormsAndLattices on `main` already owns, so Hermitian modules over a quadratic étale algebra and `U(h)` have two owners",
+    "where": "GanGrossPrasadUnitaryGroups and SmoothRepresentationsOfLocalGroups §SR.3.5 re-pointed, then RG2.0a.4 removed",
+    "raised": "PRREVIEW-ReductiveGroupsPartII~25"
+   }
+  ]
+ }
+}
