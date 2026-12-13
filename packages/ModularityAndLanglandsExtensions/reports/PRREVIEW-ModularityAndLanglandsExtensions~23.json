@@ -1,0 +1,34 @@
+{
+ "review": {
+  "status": "accepted",
+  "reviewer": "independent-review-PRREVIEW-ModularityAndLanglandsExtensions~23",
+  "head": "3d2f4bb661c72c8ddfce3c3a286afb7a84368e7a",
+  "pr": 5277,
+  "folder": "ModularityAndLanglandsExtensions",
+  "date": "2026-12-13",
+  "findings": 0,
+  "blocking": 0,
+  "corrections": 1,
+  "format_notes": 1,
+  "notes": "incremental re-review of 88 changed lines since 010f360. Checked: the two repaired passages of §2.54 (the twist by a crystalline character with trivial reduction, sign and reduction recomputed under the README's conventions and against PadicHodgeTheory §3.6; the exponent −b of the third Check); the re-pointed supplier citations merged from main, each resolved to a heading of the cited roadmap at this head (101 table rows, one per citation of each changed section; three older citations that name the wrong place are one small correction); sampled sections falling in changed lines (4.15 against Newton–Thorne Lemma 2.1, 2.24 against BCGNT Proposition 6.2.3; 0.1, 3.5, 5.4, 5.11 changed only in a supplier's name); the description against the head; no change outside the pull request's own folders. Previous report had no finding; its C01 and C02 are repaired, its N01 carried. Automatic checks all passed; Suggested.lean elaborates with sorry the only warning; depcheck 35 roadmaps, 189 edges, 0 problems.",
+  "text": "882815adec379b53",
+  "supplier_gaps": "add",
+  "carried": {
+   "from": "3d2f4bb661c72c8ddfce3c3a286afb7a84368e7a",
+   "head": "3d2f4bb661c72c8ddfce3c3a286afb7a84368e7a",
+   "findings": 1,
+   "lines": 0,
+   "folders": [],
+   "corrections": true
+  },
+  "deferred": [
+   {
+    "id": "D01",
+    "severity": "",
+    "title": "C01: a separate pull request that revises ModularityAndLanglandsExtensions should change three *Needs:* items: - §2.17 (line 783): \"GGD, symplectic induction\" → \"ArithmeticGaloisRepresentations §7.4, ",
+    "where": "a separate pull request revising ModularityAndLanglandsExtensions §§2.17, 2.23 and 3.3 Needs lines",
+    "raised": "PRREVIEW-ModularityAndLanglandsExtensions~23"
+   }
+  ]
+ }
+}
