@@ -1,0 +1,17 @@
+{
+ "review": {
+  "status": "accepted",
+  "reviewer": "independent-review-PRREVIEW-KloostermanMomentsAndPotentialAutomorphy~8",
+  "head": "233ef4875ea0667275608c40974701eaa02a92e7",
+  "pr": 4629,
+  "folder": "KloostermanMomentsAndPotentialAutomorphy",
+  "date": "2026-12-13",
+  "findings": 0,
+  "blocking": 0,
+  "corrections": 4,
+  "format_notes": 1,
+  "notes": "review of the change against main: 2 changed lines since 66d1f26. The one changed citation in the proof sketch of the coefficient-prime slope theorem of 11.2 (AutomorphicGaloisRepresentationsPartII AG2.6.27) was checked on main: it states the full WD comparison at places above l for totally real RAESDC representations with the normalisation and the premise used, and ModularityAndLanglandsExtensions 2.43 discharges that premise without a cycle. The seeded target 11.2 was checked: six locators (FSY Lemma 5.40, Remark 5.41, Corollary 5.27 and Remark 5.28; Haessig Theorems 1.1 and 4.1), with its Checks recomputed from Kloosterman sums over F_2, F_4 and F_8. Adversarial rows cover all five headline theorems. Every supplier section that 11.2 cites in ArithmeticGaloisRepresentations (2.5-2.7, 3.3, 5.3), PadicHodgeTheory (3.2, 5.3), NoncommutativeAndEquivariantIwasawa (F.6.3) and FiniteFlatGroupsAndIntegralPadicHodgeTheory (R07.3.2-R07.3.3) was read on main; all state what is used except ArithmeticGaloisRepresentations 2.7, which gives only character constants (untouched text, a correction pointing to ArtinRepresentations 2.4). Elaboration gave five sorry warnings only; dependency check 0 problems; all automatic checks passed (six inherited gaps, carried as an untouched-text correction); the previous review's C01 is repaired.",
+  "text": "69812ba4dab92d92",
+  "supplier_gaps": "add"
+ }
+}
