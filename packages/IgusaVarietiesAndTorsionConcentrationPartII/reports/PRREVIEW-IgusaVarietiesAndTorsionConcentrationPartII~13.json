@@ -1,0 +1,28 @@
+{
+ "review": {
+  "status": "accepted",
+  "reviewer": "independent-review-PRREVIEW-IgusaVarietiesAndTorsionConcentrationPartII~13",
+  "head": "e08abbd8350660d51c999513e00fbeaa5a613d01",
+  "pr": 4629,
+  "folder": "IgusaVarietiesAndTorsionConcentrationPartII",
+  "date": "2026-12-13",
+  "findings": 0,
+  "blocking": 0,
+  "corrections": 2,
+  "format_notes": 2,
+  "notes": "review of the change against main: 42 changed lines since 66d1f26. The folder is unchanged since the previously reviewed head 233ef48. All 34 rewritten citations (12 section ids of AutomorphicGaloisRepresentationsPartII, identical to main at this head) were opened and state what is used; adversarial table with computed values for each changed citation; 7 source locators in the changed passages re-read (CS17, LTXZZ, Shin-BCU), all matching; seeded sample checked where it falls in the changed lines (8.5, 8.7, 10.4, 11.5, 11.9). Automatic checks all passed; depcheck 0 problems, no UPWARD or CYCLE; Suggested.lean elaborates with two sorry warnings only; 4 signatures compared with the README. Small corrections: one contract line gives a title of AG2.5.12 the id AG2.5.3; four supplier gaps inherited from main stay declared. Format notes: four remaining layer-id citations of single sections; untouched-text extraction line numbers.",
+  "text": "1aea119d7836d76c",
+  "supplier_gaps": "add",
+  "carried": {
+   "from": "e08abbd8350660d51c999513e00fbeaa5a613d01",
+   "head": "ae9e963228e7eff98fbe836f82d5350e09d60a4b",
+   "findings": 2,
+   "lines": 2,
+   "folders": [
+    "IgusaVarietiesAndTorsionConcentrationPartII"
+   ],
+   "corrections": true,
+   "onto": "48d081baafcf18c8203097a0d879a2825f87e5c9"
+  }
+ }
+}
