@@ -1,0 +1,28 @@
+{
+ "review": {
+  "status": "accepted",
+  "reviewer": "independent-review-PRREVIEW-ErdosProgressionPowers~14",
+  "head": "1fc077c7c3e655319012b88d3dcd9f3aa7ad4aab",
+  "pr": 4629,
+  "folder": "ErdosProgressionPowers",
+  "date": "2026-12-13",
+  "findings": 0,
+  "blocking": 0,
+  "corrections": 1,
+  "format_notes": 0,
+  "notes": "review of the change against main: 6 changed lines since 66d1f26. Checked: the three citations changed from EllipticCurves Layer 8 to §8.4 (the section read at this head), all 12 supplier citations of §1.1 and the Tau Ceti contract resolved, BS20 §2 (3) and Lemmas 3.2, 3.4-3.5 read in arXiv v1, adversarial table with computed conductor exponents and the Frey discriminant; none of the 15 seeded targets lies in changed or affected text. Automatic checks all passed; depcheck 0 problems; Suggested.lean elaborates with 8 sorry warnings only; one-tactic probe closes 0 of 8. Previous review had no finding; its small correction C01 (three layer citations against the description) is not repaired and is carried over.",
+  "text": "6f50469ad132d90b",
+  "supplier_gaps": "add",
+  "carried": {
+   "from": "1fc077c7c3e655319012b88d3dcd9f3aa7ad4aab",
+   "head": "d4e92d5b1d3146388af57ecf1236c4309ab0b787",
+   "findings": 1,
+   "lines": 6,
+   "folders": [
+    "ErdosProgressionPowers"
+   ],
+   "corrections": true,
+   "onto": "e07e332ecd6d021d3a8cd2d6a4d9fd6c351c81d9"
+  }
+ }
+}
