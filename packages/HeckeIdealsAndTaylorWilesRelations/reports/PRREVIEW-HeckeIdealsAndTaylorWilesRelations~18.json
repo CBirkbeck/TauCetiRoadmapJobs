@@ -1,0 +1,17 @@
+{
+ "review": {
+  "status": "accepted",
+  "reviewer": "independent-review-PRREVIEW-HeckeIdealsAndTaylorWilesRelations~18",
+  "head": "233ef4875ea0667275608c40974701eaa02a92e7",
+  "pr": 4629,
+  "folder": "RiemannHypothesisForDirichletLFunctions/HeckeIdealsAndTaylorWilesRelations",
+  "date": "2026-12-13",
+  "findings": 0,
+  "blocking": 0,
+  "corrections": 1,
+  "format_notes": 0,
+  "notes": "review of the change against main: 4 changed lines since 66d1f26. Checked the two narrowed citations (AutomorphicGaloisRepresentationsPartII §AG2.3.1 in the route of 3.13a (f), §AG2.0.3 in 9.9 (a)) against the supplier and against NT23 Theorem A (p. 2), Theorem 5.2 (p. 40) and its definition of polarized pairs (p. 6); resolved 18 supplier citations of 3.13a and 9.9, all present. Sample: 3.13a and 9.9 checked in the changed text; 4.2a and 10.1 untouched (spot checks of Che14 Prop. 3.7 and BZ77 §2.12). Automatic checks all passed; depcheck 0 problems; Suggested.lean elaborates with no output and declares nothing. One small correction: the description's single-section citation rule is applied to two of six eligible citations in this folder.",
+  "text": "dfbd7069e7b88384",
+  "supplier_gaps": "add"
+ }
+}
