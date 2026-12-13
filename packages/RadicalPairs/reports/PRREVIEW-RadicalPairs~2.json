@@ -1,0 +1,17 @@
+{
+ "review": {
+  "status": "accepted",
+  "reviewer": "independent-review-PRREVIEW-RadicalPairs~2",
+  "head": "f6258b5b5b41ada32fd20fd7c517d17d9ad0b450",
+  "pr": 5550,
+  "folder": "RadicalPairs",
+  "date": "2026-12-13",
+  "findings": 0,
+  "blocking": 0,
+  "corrections": 3,
+  "format_notes": 1,
+  "notes": "Full re-review. Previous R01 and C01-C04, N01, N02, N04 repaired, N03 partly (licence notice left to humans). All eight sampled sections computed (adversarial table); ST and L read at their locators; H, Su, La, O, V not readable. Suggested.lean elaborates with 13 sorry warnings only; one-tactic probes run on a scratch copy; automatic checks and dependency check pass (0 problems).",
+  "text": "5c1fd58a785d0955",
+  "supplier_gaps": "add"
+ }
+}
