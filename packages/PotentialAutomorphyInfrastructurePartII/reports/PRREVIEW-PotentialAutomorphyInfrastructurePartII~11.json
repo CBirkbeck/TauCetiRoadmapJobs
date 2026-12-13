@@ -1,0 +1,17 @@
+{
+ "review": {
+  "status": "accepted",
+  "reviewer": "independent-review-PRREVIEW-PotentialAutomorphyInfrastructurePartII~11",
+  "head": "233ef4875ea0667275608c40974701eaa02a92e7",
+  "pr": 4629,
+  "folder": "PotentialAutomorphyInfrastructurePartII",
+  "date": "2026-12-13",
+  "findings": 0,
+  "blocking": 0,
+  "corrections": 5,
+  "format_notes": 1,
+  "notes": "review of the change against main: 52 changed lines since 66d1f26. Checked all 33 re-pointed AutomorphicGaloisRepresentationsPartII citations against the sections they now name (AG2.0.2-AG2.0.5, AG2.3.1, AG2.6.3, AG2.6.10, AG2.6.24, AG2.7.2, AG2.7.3, AG2.7.5) and the statements, routes and Checks that use them, with computed instances; confirmed every other supplier section in the changed sections' Needs lines exists. Seeded sample: only 9.1 lies in changed text, checked against NT23 Definition 1.1 (p. 5); BLGGT14 Lemma 1.3.2 and Section 2.1 also read. Automatic checks pass for this folder; dependency check 0 problems; Suggested.lean elaborates with no message and declares nothing. No finding; small corrections: §0.5 citation covers CM fields only (add AG2.6.27), §0.3 route misattributes the polarization (AG2.3.13), description claim vs six layer-level citations, untouched §§0.4/4.8 premise of AG2.6.10 (cite ModularityAndLanglandsExtensions §2.43), twelve inherited supplier gaps; one format note (line-numbered library citations).",
+  "text": "56bc6e4f281d09cf",
+  "supplier_gaps": "add"
+ }
+}
