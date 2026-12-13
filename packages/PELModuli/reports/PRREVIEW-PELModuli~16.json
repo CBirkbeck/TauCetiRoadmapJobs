@@ -1,0 +1,17 @@
+{
+ "review": {
+  "status": "accepted",
+  "reviewer": "independent-review-PRREVIEW-PELModuli~16",
+  "head": "9b33c795ab29dace60cd249e7ce0b29d42fadb91",
+  "pr": 3027,
+  "folder": "PELModuli",
+  "date": "2026-12-13",
+  "findings": 0,
+  "blocking": 0,
+  "corrections": 0,
+  "format_notes": 2,
+  "notes": "incremental re-review of 4 changed lines since 382c87f: the Needs lines of M1.14 and M2.4 cite NeronModelsAndSemistableAbelianVarieties Layer 1 in place of R11.1 (main's text, come in with the merge); Layer 1 sections 1.5 and 1.8 read and state what is used; 6 supplier citations of the two sections resolved; adversarial rows computed for M1.14 and M2.4; no previous finding open; automatic checks all pass; depcheck 0 problems, no UPWARD or CYCLE; Suggested.lean elaborates with sorry warnings only; seeded sample lies outside the changed passages; description exact for this folder; two format notes on untouched text, one licence fact for the human reviewers.",
+  "text": "01f57f6cc7187f55",
+  "supplier_gaps": "add"
+ }
+}
