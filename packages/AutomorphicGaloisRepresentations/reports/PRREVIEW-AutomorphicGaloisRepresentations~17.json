@@ -1,0 +1,28 @@
+{
+ "review": {
+  "status": "accepted",
+  "reviewer": "independent-review-PRREVIEW-AutomorphicGaloisRepresentations~17",
+  "head": "0c812c733b7c6942a51ee2aea19efeaa08d34a9f",
+  "pr": 4629,
+  "folder": "AutomorphicGaloisRepresentations",
+  "date": "2026-12-13",
+  "findings": 0,
+  "blocking": 0,
+  "corrections": 3,
+  "format_notes": 0,
+  "notes": "review of the change against main: 24 changed lines since 66d1f26. The folder is unchanged since the previously reviewed head. Checked again: the 12 re-pointed citations of AutomorphicGaloisRepresentationsPartII (§§AG2.P.2, AG2.P.4, AG2.P.5, AG2.0.4) against that README on main, with computed convention witnesses; every supplier citation of the changed sections; the sampled §0.4 against Skinner §2.4.2 and footnote 9 (Kisin 5.14-5.15 not readable); Skinner §§2.3.1-2.3.3 page ranges; dependency check 0 problems, no UPWARD or CYCLE; automatic checks all passed; Suggested.lean elaborates with only the sorry warning. Three small corrections, unrepaired from the previous review: incomplete re-pointing (C01), and two on untouched text (a page range in §0.6, stale pin hashes in the Lean docstring). One ownership question in untouched text for the human reviewers.",
+  "text": "b7c3fabf0fd6a864",
+  "supplier_gaps": "add",
+  "carried": {
+   "from": "0c812c733b7c6942a51ee2aea19efeaa08d34a9f",
+   "head": "aa4e5d7bf118b4849e7abd2d78e8e1d9fd095399",
+   "findings": 1,
+   "lines": 8,
+   "folders": [
+    "AutomorphicGaloisRepresentations"
+   ],
+   "corrections": true,
+   "onto": "3edf473d0dd355d0f285ecdfb88a61fa369fe719"
+  }
+ }
+}
