@@ -1,0 +1,34 @@
+{
+ "review": {
+  "status": "accepted",
+  "reviewer": "independent-review-PRREVIEW-MetaplecticAutomorphicForms~20",
+  "head": "e1c1e9f9cb6eeb4cd56593f890f000e4360a4267",
+  "pr": 4856,
+  "folder": "MetaplecticAutomorphicForms",
+  "date": "2026-12-13",
+  "findings": 0,
+  "blocking": 0,
+  "corrections": 1,
+  "format_notes": 2,
+  "notes": "incremental re-review of 24 changed lines since edc08cd. Checked: the four previous findings (R01-R04), two corrections and three notes against this head, all repaired except the carried note on 2.8a; the changed passages of 3.45, 3.46, 3.47, the Layer 3 dependencies, the supplier contract row and the Xue23 reference; Xue23 read at section 2.1, Lemmas 3.1-3.3, Proposition 3.4 and section 3.2 (the seeded target 3.46 lies in the change); recomputed the convergence exponent n'-n+2i-1, the negative control at signature (1,1), the epsilon sign sgn(kappa) and the Whittaker-datum Check; seven cross-roadmap citations resolved at this head; dependency check 0 problems; automatic checks all pass; Suggested.lean unchanged, elaborates with four sorry warnings only; pull request text read against the head. One small correction: the consumer GanGrossPrasadUnitaryGroups section 3.8 still has the conjugate character and the old wording of 3.46.",
+  "text": "b3ec378a0df8e6fb",
+  "supplier_gaps": "add",
+  "carried": {
+   "from": "e1c1e9f9cb6eeb4cd56593f890f000e4360a4267",
+   "head": "e1c1e9f9cb6eeb4cd56593f890f000e4360a4267",
+   "findings": 1,
+   "lines": 0,
+   "folders": [],
+   "corrections": true
+  },
+  "deferred": [
+   {
+    "id": "D01",
+    "severity": "",
+    "title": "C01: in `TauCetiRoadmap/GanGrossPrasadUnitaryGroups/README.md`, §3.8 (line 694) should read the equal-rank signature from `θη(e_i)=ε(φ_iχ_A⁻¹,ψ_C)η(e_i)` (drop `conj`), and the contract line for §3.46",
+    "where": "GanGrossPrasadUnitaryGroups §3.8 and its MetaplecticAutomorphicForms supplier contract",
+    "raised": "PRREVIEW-MetaplecticAutomorphicForms~20"
+   }
+  ]
+ }
+}
