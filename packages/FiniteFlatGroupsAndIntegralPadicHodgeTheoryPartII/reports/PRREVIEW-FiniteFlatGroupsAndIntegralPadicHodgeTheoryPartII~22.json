@@ -1,0 +1,28 @@
+{
+ "review": {
+  "status": "accepted",
+  "reviewer": "independent-review-PRREVIEW-FiniteFlatGroupsAndIntegralPadicHodgeTheoryPartII~22",
+  "head": "1fc077c7c3e655319012b88d3dcd9f3aa7ad4aab",
+  "pr": 4629,
+  "folder": "FiniteFlatGroupsAndIntegralPadicHodgeTheoryPartII",
+  "date": "2026-12-13",
+  "findings": 0,
+  "blocking": 0,
+  "corrections": 3,
+  "format_notes": 1,
+  "notes": "review of the change against main: 8 changed lines since 66d1f26. Four citations of VectorBundlesAndIsocrystals Layer 6 rewritten as §6.7; all resolve at this head and state what is used. 18 supplier citations of the changed sections resolved; of the seeded sample only §4.3 lies in changed text, its KP18, KZ25 and Anschuetz22 locators read and matching. Folder identical to the head of the previous review; its three small corrections (one on the change, two on untouched text), format note and question stand. Dependency check 0 problems; Suggested.lean elaborates with no message; automatic checks all passed; 12 supplier gaps inherited from main listed once (C03).",
+  "text": "1aea119d7836d76c",
+  "supplier_gaps": "add",
+  "carried": {
+   "from": "1fc077c7c3e655319012b88d3dcd9f3aa7ad4aab",
+   "head": "d9183a5cabab1c7d49206eda5ca086b3620dc373",
+   "findings": 1,
+   "lines": 4,
+   "folders": [
+    "FiniteFlatGroupsAndIntegralPadicHodgeTheoryPartII"
+   ],
+   "corrections": true,
+   "onto": "5bbbe1ae77ff88fa7b6c498e29c15db518712e24"
+  }
+ }
+}
