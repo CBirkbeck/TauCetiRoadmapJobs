@@ -1,0 +1,17 @@
+{
+ "review": {
+  "status": "accepted",
+  "reviewer": "independent-review-PRREVIEW-AutomorphicFormsOnReductiveGroups~41",
+  "head": "233ef4875ea0667275608c40974701eaa02a92e7",
+  "pr": 4629,
+  "folder": "AutomorphicFormsOnReductiveGroups",
+  "date": "2026-12-13",
+  "findings": 0,
+  "blocking": 0,
+  "corrections": 2,
+  "format_notes": 0,
+  "notes": "review of the change against main: 4 changed lines since 66d1f26; both are citation pointers (section 4.1 Needs: ReductiveGroups Layer 5 -> §5.1; consumer paragraph: AutomorphicGaloisRepresentationsPartII AG2.0 -> §AG2.0.9), each resolved and checked against what the cited section states; Milne Prop. 14.21 and 14.63 read at their locators; every supplier citation of the changed Needs line resolved; seeded sample: no target in a changed or affected passage; automatic checks all passed; depcheck 0 problems; Suggested.lean unchanged and elaborates with one sorry warning; other open PRs on this folder merge cleanly here; two small corrections (a characteristic-zero splitting step without a source, predating the change; inherited supplier gaps in untouched text)",
+  "text": "372b7d949c9c657d",
+  "supplier_gaps": "add"
+ }
+}
