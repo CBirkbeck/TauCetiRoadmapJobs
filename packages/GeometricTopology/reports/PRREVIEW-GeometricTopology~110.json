@@ -1,0 +1,31 @@
+{
+ "review": {
+  "status": "accepted",
+  "reviewer": "independent-review-PRREVIEW-GeometricTopology~110",
+  "head": "6c8f8365194a345b065d918828fb9f061a6bf6d3",
+  "pr": 5314,
+  "folder": "GeometricTopology",
+  "date": "2026-12-13",
+  "findings": 0,
+  "blocking": 0,
+  "corrections": 2,
+  "format_notes": 4,
+  "notes": "incremental re-review of 10 changed lines since c153c4a: the +t Check of 4.5.1 recomputed (1 - t^2, and the three-strand formula on two further braids), the rewritten Kirby-Siebenmann paragraph of Scope read against the open GeometricTopologyPartII and FourManifolds and against the README's other passages on Part II (C01: they still assign the TOP/PL comparison to Part II; C02: the inherited FourManifolds contract stays unowned); previous C02 repaired, previous C01 partly repaired, N01-N04 carried. Title and description read against the head as far as quoted: no sentence contradicted. Seeded sample falls in no changed passage. Automatic checks all passed; depcheck 0 problems; Suggested.lean elaborates, exit 0, 38 sorry warnings only.",
+  "text": "55fe4d6a0320baf6",
+  "supplier_gaps": "add",
+  "carried": {
+   "from": "6c8f8365194a345b065d918828fb9f061a6bf6d3",
+   "head": "28c861e51cdcaa886fa4d43b2009561222b97abf",
+   "findings": 2,
+   "lines": 57,
+   "folders": [
+    "GeometricTopology"
+   ],
+   "corrections": true
+  },
+  "rewrote": {
+   "from": "fbe522015647ccfb",
+   "to": "55fe4d6a0320baf6"
+  }
+ }
+}
