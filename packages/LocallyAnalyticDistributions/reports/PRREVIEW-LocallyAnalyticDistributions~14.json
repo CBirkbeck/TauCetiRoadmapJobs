@@ -1,0 +1,17 @@
+{
+ "review": {
+  "status": "accepted",
+  "reviewer": "independent-review-PRREVIEW-LocallyAnalyticDistributions~14",
+  "head": "b9c2d6d753383b8e0cdfff7ce0ad4cf1a59ee9de",
+  "pr": 5289,
+  "folder": "LocallyAnalyticDistributions",
+  "date": "2026-12-13",
+  "findings": 0,
+  "blocking": 0,
+  "corrections": 0,
+  "format_notes": 1,
+  "notes": "incremental re-review of 0 changed lines since 82c8fb4; checked the pull request's title and full description against this head (52 closures, 35 units in 12 suppliers, 29 files, this folder's table row, the barrelledness and compact-type notes, the five consumer uses, the first-time citation by VectorBundlesAndIsocrystals, the contract CstConjectureForDaggerVarieties keeps): all agree; previous C01 repaired, N01 carried as a format note. Seeded sample falls outside the changed passages. Automatic checks all passed; dependency check 0 problems; Suggested.lean elaborates with four sorry warnings only.",
+  "text": "a21c151a1bc0f768",
+  "supplier_gaps": "add"
+ }
+}
