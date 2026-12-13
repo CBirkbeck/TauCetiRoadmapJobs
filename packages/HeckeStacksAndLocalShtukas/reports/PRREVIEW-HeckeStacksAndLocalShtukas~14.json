@@ -1,0 +1,28 @@
+{
+ "review": {
+  "status": "accepted",
+  "reviewer": "independent-review-PRREVIEW-HeckeStacksAndLocalShtukas~14",
+  "head": "1fc077c7c3e655319012b88d3dcd9f3aa7ad4aab",
+  "pr": 4629,
+  "folder": "HeckeStacksAndLocalShtukas",
+  "date": "2026-12-13",
+  "findings": 0,
+  "blocking": 0,
+  "corrections": 2,
+  "format_notes": 0,
+  "notes": "review of the change against main: 86 changed lines since 66d1f26. The 43 rewritten lines (AG2.6 re-pointed to AutomorphicGaloisRepresentationsPartII §§AG2.6.11–AG2.6.14) were read against those four sections, identical on main and at the head; the other cited supplier headings were confirmed present at the head; the seeded sample (BunGAndNewtonStrata, VStackSheavesAndLisseCategories, the integral tensor generator, solid-dual Demazure generation, AutomorphicGaloisRepresentationsPartII) was checked where the change cites it; the HS4.2 Check was recomputed and FS IX.3.1 and the proof of IX.7.2 read. The folder is unchanged since the previous round, whose two small corrections (C01 the Downstream consumers pointer to §AG2.6.12 instead of §AG2.6.13; C02 the description's sentence on single-section citations) are not repaired and are repeated; one question on untouched text (raw excursion value 2 here against 3 in the supplier's Check). Automatic checks all pass except the count of changes outside the folder (the pull request's other roadmap folders, set aside); dependency check 0 problems; Suggested.lean elaborates with no output and declares nothing.",
+  "text": "1aea119d7836d76c",
+  "supplier_gaps": "add",
+  "carried": {
+   "from": "1fc077c7c3e655319012b88d3dcd9f3aa7ad4aab",
+   "head": "48d081baafcf18c8203097a0d879a2825f87e5c9",
+   "findings": 2,
+   "lines": 18,
+   "folders": [
+    "HeckeStacksAndLocalShtukas"
+   ],
+   "corrections": true,
+   "onto": "49cfe1b657177902fcf12d0575487b8b755313b9"
+  }
+ }
+}
