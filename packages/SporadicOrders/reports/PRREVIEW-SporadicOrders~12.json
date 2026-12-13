@@ -1,0 +1,17 @@
+{
+ "review": {
+  "status": "accepted",
+  "reviewer": "independent-review-PRREVIEW-SporadicOrders~12",
+  "head": "35182abda446d05cfddbb934df39af497668f0ad",
+  "pr": 5319,
+  "folder": "SporadicOrders",
+  "date": "2026-12-13",
+  "findings": 0,
+  "blocking": 0,
+  "corrections": 0,
+  "format_notes": 3,
+  "notes": "incremental re-review of 116 changed lines since 54e27d9. Checked: the three small corrections of the previous review (all repaired) and its format note (carried); the new In Tau Ceti lines of 1.1, 1.2 and 2.2 against the pinned Tau Ceti f98bd9c (10 carriers, 30 theorems, 10 Nontrivial instances found; the ten orders equal the README table; all 20 generators of the Suggested.lean models equal Tau Ceti's point by point); MonoidHom.range_eq_map and MonoidHom.map_closure at the pinned Mathlib; elaboration of Suggested.lean (exit 0, two sorry warnings only); the dependency check (0 problems); no change outside the pull request's ten folders; the automatic checks all pass; the title and description read against this head, with no sentence contradicted and no change left unstated. Seeded sample: 1.1, 1.2, 2.2 fall in the change; the rest is untouched.",
+  "text": "dc75695894270662",
+  "supplier_gaps": "add"
+ }
+}
