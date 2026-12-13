@@ -1,0 +1,17 @@
+{
+ "review": {
+  "status": "needs_changes",
+  "reviewer": "independent-review-PRREVIEW-TruncatedCountingAndTheAbcConjecture~1",
+  "head": "54851d3649dd43ceae3d66c7eeb7993c2229c455",
+  "pr": 5542,
+  "folder": "TruncatedCountingAndTheAbcConjecture",
+  "date": "2026-12-13",
+  "findings": 1,
+  "blocking": 1,
+  "corrections": 0,
+  "format_notes": 2,
+  "notes": "Full review. All nine sections recomputed in the adversarial pass (table with values). Sources read at their locators: Vojta (Definition 22.4, Conjectures 22.5-22.6, (22.7), Example 22.8), Billerey (Proposition 1.2, Lemme 1.6, Proposition 1.7, Lemmes 1.8-1.9, section 1.4), Langevin (sections 2 and 4, Theoreme 8); van Frankenhuysen and Elkies could not be read legally and are listed as not verifiable. 17 library declarations opened at the pins, 6 cross-roadmap citations resolved on main. Automatic checks all passed; dependency check 0 problems; Suggested.lean elaborates with sorry the only warning; one-tactic probe closes none of the 8 theorems; the Tau Ceti height comparison and a several-places form of 3.3 were elaborated as probes. One finding (P2): 3.3 keeps only the archimedean place of the cited theorem, for a library reason that does not hold. Two format notes.",
+  "text": "c6350073150d4024",
+  "supplier_gaps": "add"
+ }
+}
