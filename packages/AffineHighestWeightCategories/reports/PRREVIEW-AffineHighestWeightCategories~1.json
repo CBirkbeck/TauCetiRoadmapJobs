@@ -1,0 +1,17 @@
+{
+ "review": {
+  "status": "accepted",
+  "reviewer": "independent-review-PRREVIEW-AffineHighestWeightCategories~1",
+  "head": "c1aec3039eb0077827c5f9b6d3ae39f0a1f6fc08",
+  "pr": 5554,
+  "folder": "RepresentationTheory/AffineHighestWeightCategories",
+  "date": "2026-12-13",
+  "findings": 0,
+  "blocking": 0,
+  "corrections": 4,
+  "format_notes": 3,
+  "notes": "Full review. All 15 sampled targets and the remaining sections read against Kleshchev arXiv:1405.3328v2 and Fujita arXiv:1610.02621v2 (56 locators); examples 7.1-7.5 and the Check of 4.4 recomputed; the README's counterexample to the proof of K Theorem 8.3 confirmed. Suggested.lean elaborates with no error, warning, sorry or set_option; #check of all 19 declarations compared with the README. Dependency check: 0 problems, suppliers StratifiedAlgebras and GrothendieckEulerForms on main. One automatic check failed (import of another roadmap's module), real and about form (N01). Four small corrections (docstring on non-statable headlines, three one-step declarations, essential order on labels vs strata, Noetherianity of the central subalgebra in 6.2), three format notes. Published version of K not read.",
+  "text": "e21532617e99d38f",
+  "supplier_gaps": "add"
+ }
+}
