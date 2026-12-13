@@ -1,0 +1,27 @@
+{
+ "review": {
+  "status": "accepted",
+  "reviewer": "independent-review-PRREVIEW-CohomologyComparisonsPartII~18",
+  "head": "4afc439a94c260ef0235f709b1a7244349711849",
+  "pr": 5289,
+  "folder": "CohomologyComparisonsPartII",
+  "date": "2026-12-13",
+  "findings": 0,
+  "blocking": 0,
+  "corrections": 1,
+  "format_notes": 2,
+  "notes": "incremental re-review of 4 changed lines since 1e7b061: the Needs lines of 2.2 and 6.4 now cite AdicSpacesPartIII R3.7 (proper GAGA) in place of RigidAnalyticGeometry 8.4; the section was read on main and its absolute and relative clauses cover both uses; all seven supplier citations of the two changed lines resolved on main. Previous C01 and C02 (pull request text) are repaired: title and description count 54 closed declarations, recomputed as 54 at the head. One small correction (the Dependencies, scope and contract lists still name RigidAnalyticGeometry 8.4, which resolves through that roadmap's table of former sections) and two carried format notes. Seeded sample: only 2.2 contains a changed line, no locator changed. Automatic checks all passed; depcheck 0 problems; Suggested.lean (docstring only) elaborates with no output.",
+  "text": "6c451e757e492965",
+  "supplier_gaps": "add",
+  "carried": {
+   "from": "4afc439a94c260ef0235f709b1a7244349711849",
+   "head": "1ef27b54a7914458bb84596f5ded3b1492193e5f",
+   "findings": 1,
+   "lines": 12,
+   "folders": [
+    "CohomologyComparisonsPartII"
+   ],
+   "corrections": true
+  }
+ }
+}
