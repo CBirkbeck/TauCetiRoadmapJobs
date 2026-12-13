@@ -1,0 +1,17 @@
+{
+ "review": {
+  "status": "accepted",
+  "reviewer": "independent-review-PRREVIEW-ProfiniteCohomologyPartII~12",
+  "head": "35182abda446d05cfddbb934df39af497668f0ad",
+  "pr": 5319,
+  "folder": "ProfiniteCohomologyPartII",
+  "date": "2026-12-13",
+  "findings": 0,
+  "blocking": 0,
+  "corrections": 0,
+  "format_notes": 0,
+  "notes": "incremental re-review of 0 changed lines since 54e27d9. Checked: the pull request's title and description against this head for this folder (closed declarations, added supplier SchemeAndStackFoundations 2.11 and 2.15, DGAInfinity 8.5 with its sign and n >= 2, STATUS.md left as found): all agree. Recomputed the n = 2 and n = 1 cases of the gauge invariance on both sides; resolved 3 cross-roadmap citations at main and at this head; no gap wording in the folder. No seeded-sample target lies in changed text. Automatic checks all pass; depcheck 36 roadmaps, 150 edges, 0 problems; Suggested.lean elaborates with 8 sorry warnings only.",
+  "text": "dc75695894270662",
+  "supplier_gaps": "add"
+ }
+}
