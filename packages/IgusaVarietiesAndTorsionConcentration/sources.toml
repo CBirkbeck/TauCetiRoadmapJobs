@@ -30,3 +30,21 @@ licence_class = "author-page"
 status = "certified"
 accessed = "2026-11-19"
 cited_for = ["7.9b"]
+
+[[source]]
+id = "fs"
+authors = ["Laurent Fargues", "Peter Scholze"]
+title = "Geometrization of the local Langlands correspondence"
+year = 2021
+arxiv = "2102.13459v1"
+version_note = "arXiv v1, 26 February 2021; locators refer to its printed page numbers."
+locator_scheme = "section"
+locator = "§IX.2, p. 311; Proposition VII.5.2, p. 259"
+url = "https://arxiv.org/abs/2102.13459v1"
+fetched_from = "https://arxiv.org/pdf/2102.13459v1"
+fetched_at = "2026-12-13T13:52:23Z"
+sha256 = "49cb4e8dd857b018d8e89420e3cb7d6747f43cd02a91c16daad9f1af2d4c6414"
+licence_class = "open-repository"
+status = "certified"
+accessed = "2026-12-13"
+cited_for = ["3.0f"]

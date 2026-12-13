@@ -1,0 +1,17 @@
+{
+ "review": {
+  "status": "needs_changes",
+  "reviewer": "independent-review-PRREVIEW-IgusaVarietiesAndTorsionConcentration~9",
+  "head": "233ef4875ea0667275608c40974701eaa02a92e7",
+  "pr": 4629,
+  "folder": "IgusaVarietiesAndTorsionConcentration",
+  "date": "2026-12-13",
+  "findings": 1,
+  "blocking": 1,
+  "corrections": 1,
+  "format_notes": 1,
+  "notes": "review of the change against main: 28 changed lines since 66d1f26. Checked the 14 rewritten citations: AutomorphicGaloisRepresentationsPartII sections AG2.6.12-AG2.6.14 (identical on base, head and main) and AdicCoefficientsAndComparisons L5.3 (numbered by this PR) exist with the quoted titles and state what is used. Exception, R01 (P2): 3.0f and the contract bullet give the Hecke functor as p2-natural of p1*A tensor S_V with 3.0e's perverse kernel; FS IX.2 p.311, AG2.6.12, GS 4.25 and the roadmap's own 3.0h use D(S_V)-dual, which differs by [2d](d); computed on the GL2 minuscule fibre P1. Also checked: 21 FS and SW Berkeley locators in the changed Source lines (all correct); 43 supplier-citation items; the merge-base layer record (unchanged); depcheck 0 problems; automatic checks all pass (outside-folder lists only this PR's own folders); lake env lean on Suggested.lean clean. No seeded-sample target lies in the changed passages. Untouched-text correction: VB-1..VB4 ids absent from VectorBundlesAndIsocrystals. Format note: perfectSatakeFunctor and other GS names declared nowhere.",
+  "text": "69812ba4dab92d92",
+  "supplier_gaps": "add"
+ }
+}
