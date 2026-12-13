@@ -1,0 +1,28 @@
+{
+ "review": {
+  "status": "accepted",
+  "reviewer": "independent-review-PRREVIEW-NoncompactQuantumSymmetry~17",
+  "head": "e08abbd8350660d51c999513e00fbeaa5a613d01",
+  "pr": 4629,
+  "folder": "NoncompactQuantumSymmetry",
+  "date": "2026-12-13",
+  "findings": 0,
+  "blocking": 0,
+  "corrections": 5,
+  "format_notes": 1,
+  "notes": "review of the change against main: 45 changed lines since 66d1f26. Checked the five new sections M3.1-M3.5 of Layer 6 and their Needs paragraphs, the four re-pointed citations in Layers 7 and 9, and the passages they affect; recomputed the Galilei group law, mass cocycle, normal-subgroup conjugation, inverse dual action, generators and time reversal; resolved 7 supplier citations on main (CompactGroups, SelfAdjointSpectralTheory, UnboundedOperators, VonNeumannAlgebras); read Brennich 1970 at printed pp.138-140 and 144-146; sample targets in affected text: Momentum model, Euclidean/time-translation groups, Nonzero Bargmann input masses (Dooley p.21 not verifiable). Merge-base README compared: no layer or item removed or renumbered. Automatic checks all pass (outside-folder report set aside: the pull request's own folders); dependency check 0 problems; Suggested.lean elaborates with 5 sorry warnings only. Previous review's five small corrections and one format note stand unrepaired (folder unchanged), none blocking; one inherited supplier gap (C04).",
+  "text": "1aea119d7836d76c",
+  "supplier_gaps": "add",
+  "carried": {
+   "from": "e08abbd8350660d51c999513e00fbeaa5a613d01",
+   "head": "8725ec8ee390943043c83d81aafd9cc11681f2d8",
+   "findings": 2,
+   "lines": 11,
+   "folders": [
+    "NoncompactQuantumSymmetry"
+   ],
+   "corrections": true,
+   "onto": "ae9e963228e7eff98fbe836f82d5350e09d60a4b"
+  }
+ }
+}
