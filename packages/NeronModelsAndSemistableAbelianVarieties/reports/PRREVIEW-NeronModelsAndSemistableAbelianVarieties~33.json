@@ -1,0 +1,17 @@
+{
+ "review": {
+  "status": "accepted",
+  "reviewer": "independent-review-PRREVIEW-NeronModelsAndSemistableAbelianVarieties~33",
+  "head": "a3c0f35179c91bcfb49fe5b2833e943d22ad1ab0",
+  "pr": 4856,
+  "folder": "NeronModelsAndSemistableAbelianVarieties",
+  "date": "2026-12-13",
+  "findings": 0,
+  "blocking": 0,
+  "corrections": 0,
+  "format_notes": 0,
+  "notes": "incremental re-review of 10 changed lines since 49e29ba: the Needs lines of 3.6, 4.3, 6.11 and 6.15 now name AbelianSchemesAndArithmeticModuli before the section ids (four lines are main's wording). All 14 cross-roadmap citations of the four changed sections resolved on main and state what is used; 3.6 (sampled) recomputed on the split Tate curve, good reduction and general ranks; 6.11 and 6.15 hypotheses checked against A4.5, A4.10, A3.2, A3.7. Previous small correction C01 repaired (description; #4629 no longer changes this folder). Automatic checks all passed; Suggested.lean unchanged and elaborates with sorry warnings only; dependency check 0 problems; pull-request text agrees with this head for this folder. Sources of 3.6 and Kisin 1999 not read (listed under Not verifiable).",
+  "text": "6c27658d6ead8485",
+  "supplier_gaps": "add"
+ }
+}
