@@ -1,0 +1,17 @@
+{
+ "review": {
+  "status": "accepted",
+  "reviewer": "independent-review-PRREVIEW-NoncommutativeIntegration~7",
+  "head": "e63a8a653433c1ebbba18a51c35bf7b0788cb269",
+  "pr": 5663,
+  "folder": "NoncommutativeIntegration",
+  "date": "2026-12-13",
+  "findings": 0,
+  "blocking": 0,
+  "corrections": 1,
+  "format_notes": 1,
+  "notes": "review of the change against main: 77 changed lines since fcc6408. Checked: the rewritten §2.7 (function class, majorant route, Jensen, AM-GM and Hölder steps) by computation and against Bergh–Löfström §4.3 (Lemma 4.3.2, printed pp. 93–94); the seven library declarations its Needs line names, at the pins; the seeded sample where it falls in the change (§2.7); the five remarks of the previous review, all repaired; elaboration (11 sorry warnings only), one-tactic probe, dependency check (0 problems), automatic checks (all passed). One small correction in untouched text (a Mathlib instance name absent at the pin) and one format note. Not verifiable: Analysis in Banach Spaces I, pp. 544–545 (paywalled).",
+  "text": "635989275409c029",
+  "supplier_gaps": "add"
+ }
+}
