@@ -1546,12 +1546,6 @@
       "needs": "For a field K of characteristic zero and a finite abelian p-group U with continuous G(K)-action, kernel H and kernel field L=K̄^H: L/K is finite Galois and, for every algebraic E/K inside K̄, G(E) fixes U pointwise iff L⊆E; the kernel field of U⊕U′ is the compositum of the two kernel fields; and the kernel field of 𝔽₇(1) over ℚ is ℚ(ζ₇), of degree 6, with Galois group (ℤ/7)ˣ acting through χ₇ modulo 7.",
       "supplier": "ArithmeticGaloisRepresentations",
       "section": "§§1.1, 1.9, 2.2"
-    },
-    {
-      "slug": "completed-unramified-inertia",
-      "needs": "For each p identify the absolute Galois group of Frac W(F̄ₚ) with inertia in G_ℚₚ under the completed maximal unramified field comparison, compatibly with restriction of finite and rational étale representations.",
-      "supplier": "LocalFieldsRamification",
-      "section": "Layer 2"
     }
   ],
   "sourceIssues": [],
