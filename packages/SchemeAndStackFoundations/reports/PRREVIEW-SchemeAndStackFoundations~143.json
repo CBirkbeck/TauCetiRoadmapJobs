@@ -1,0 +1,16 @@
+{
+ "review": {
+  "status": "accepted",
+  "reviewer": "independent-review-PRREVIEW-SchemeAndStackFoundations~143",
+  "head": "7b342896f7c80c8069607e1f50bfb00ed08f8dfb",
+  "pr": 2450,
+  "folder": "SchemeAndStackFoundations",
+  "date": "2026-12-13",
+  "findings": 0,
+  "blocking": 0,
+  "corrections": 0,
+  "format_notes": 1,
+  "notes": "incremental re-review of 76 changed lines since 3c18bfc: the change is the merge of main, touching only the generated STATUS.md and PROGRESS.md (identical to main's); README.md, Suggested.lean and the pins are unchanged. Checked: previous report had no finding (its format note N01 carried); the nine library declarations of the 1.28-1.29 contracts at the pins; the citation by QuasicoherentSheavesOnPrestacks 8.4; numbering against the WeightedBlowUps head; the description against this head; no change outside the pull request's three folders; automatic checks all passed; depcheck 0 problems; elaboration 66 sorry warnings, no error. The seeded sample lies in untouched text.",
+  "text": "63c1989404c19730"
+ }
+}
