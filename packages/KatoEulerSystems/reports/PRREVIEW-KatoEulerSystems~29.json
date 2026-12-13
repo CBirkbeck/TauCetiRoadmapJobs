@@ -1,0 +1,17 @@
+{
+ "review": {
+  "status": "accepted",
+  "reviewer": "independent-review-PRREVIEW-KatoEulerSystems~29",
+  "head": "d04e01dd6da409c84bf202a5949c80e6c874672c",
+  "pr": 5337,
+  "folder": "KatoEulerSystems",
+  "date": "2026-12-13",
+  "findings": 0,
+  "blocking": 0,
+  "corrections": 2,
+  "format_notes": 1,
+  "notes": "incremental re-review of 134 changed lines since 7c3a59e. Previous R01, C01-C03, N01-N02 all repaired (7.9 corollary and katoTamagawaBound carry the CM inputs; ModularIwasawaMainConjecturesPartII 8.7a now gives the CM case of Theorem 14.5(1)-(2)). New 4.1 passage checked: Kato (12.8.2), 13.4, 13.8-13.14, 14.13, 17.13, Lemma 18.7 read at their locators; level-243 example checked against Guitart section 4 (arXiv v2), Brown-Ghate 2.5.1 and proof of 3.1.1, the LMFDB page of 243.2.a.d, and Hilbert symbols of (-3,6) at 2, 3, infinity. Seeded sample: 7.9 falls in changed text; other targets untouched. Changed supplier citations resolved on main (ModularCurves 2.1, 2.4, 2.5, 5.2; AdelicImagesAndModularCurves 4.3). Automatic checks all passed; depcheck 0 problems; Suggested.lean elaborates with sorry warnings only; pull request text agrees with the head. Two small corrections (Brown-Ghate locator; a Check of 4.1 on main replaced by an instance) and one format note.",
+  "text": "3455012d5bec29db",
+  "supplier_gaps": "add"
+ }
+}
