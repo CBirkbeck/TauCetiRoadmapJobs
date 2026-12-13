@@ -1,0 +1,17 @@
+{
+ "review": {
+  "status": "needs_changes",
+  "reviewer": "independent-review-PRREVIEW-TensorGroupActionsAndEquivariantization~30",
+  "head": "6dc9ef3c82fd7848b82808f7d7b5d98b02254af6",
+  "pr": 5360,
+  "folder": "TensorGroupActionsAndEquivariantization",
+  "date": "2026-12-13",
+  "findings": 1,
+  "blocking": 1,
+  "corrections": 1,
+  "format_notes": 2,
+  "notes": "incremental re-review of 133 changed lines since 55d8f3b: the added Layer 4 passages checked against Huang q-alg/9704008v3, McRae arXiv:1910.13226 and arXiv:1810.00747v5, KO Lemma 1.20 and HKL Theorem 3.4 at their locators (all agree); the new Needs line's supplier citations resolved against VertexOperatorAlgebrasAndTensorCategories on main and at its open revision (g-twisted modules and vertex operator superalgebras not defined there: R01) and TannakianCategories (C01); pull request text read against the head; automatic checks all passed; Suggested.lean elaborates with no warning; dependency check 0 problems; previous report had no finding.",
+  "text": "e5f7e24c3375e5bb",
+  "supplier_gaps": "add"
+ }
+}
