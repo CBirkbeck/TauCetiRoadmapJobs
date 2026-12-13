@@ -1,0 +1,17 @@
+{
+ "review": {
+  "status": "accepted",
+  "reviewer": "independent-review-PRREVIEW-BranchingRandomWalks~1",
+  "head": "a565f9d9298e51ea116744e0a6cbea80efdc74ae",
+  "pr": 5671,
+  "folder": "BranchingRandomWalks",
+  "date": "2026-12-13",
+  "findings": 0,
+  "blocking": 0,
+  "corrections": 1,
+  "format_notes": 2,
+  "notes": "Full review. All 15 sampled sections recomputed (every Check and worked value, both headline theorems, the proof routes of 1.4, 3.2, 3.4, 4.2, 5.1-5.3). Locators read at the text: Lyons (clauses (i)-(iv), equations (1)-(7), pp. 3-4, erratum), Mallein (Definition 1.26, Remark 1.27, Lemma 1.28, Theorem 2.5), Harris-Roberts Proposition 2, Alsmeyer-Iksanov (1.14). Shi's notes could not be read from a legal place (six locators not verifiable; flagged to the human reviewers). Suggested.lean elaborates with sorry as the only warning; all 22 theorem signatures compared with the README; no statement closes by a one-tactic probe. Dependency check: 0 problems; both supplier sections opened on main. Automatic checks: TeX delimiters (format note), import of another roadmap's module (small correction), one code-font name of an external repository set aside as a false positive.",
+  "text": "5a057576938c87a4",
+  "supplier_gaps": "add"
+ }
+}
