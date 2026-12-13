@@ -1,0 +1,17 @@
+{
+ "review": {
+  "status": "accepted",
+  "reviewer": "independent-review-PRREVIEW-NeronModelsAndSemistableAbelianVarietiesPartII~8",
+  "head": "233ef4875ea0667275608c40974701eaa02a92e7",
+  "pr": 4629,
+  "folder": "NeronModelsAndSemistableAbelianVarietiesPartII",
+  "date": "2026-12-13",
+  "findings": 0,
+  "blocking": 0,
+  "corrections": 1,
+  "format_notes": 2,
+  "notes": "review of the change against main: 12 changed lines since 66d1f26. Checked the six citation rewrites (EllipticCurves Layer 3 to §3.3 in §§2.17–2.21 and to §3.2 in the scope paragraph) against EllipticCurves at this head, where both sections exist and state what is used; recomputed the five F2Model curves (point counts 1–5, discriminant 1, traces 2, 1, 0, −1, −2, supersingular exactly for E1, E3, E5) and the traces 1, −1, 0 of the split node, nonsplit node and cusp over F₅; read Schröer Proposition 3.3, p. 11. No seeded target lies in the changed passages; no locator flagged unverified. Automatic checks all passed; dependency check 0 problems; Suggested.lean (unchanged) elaborates with five sorry warnings only; 7 layers kept; nothing changed outside the pull request's own folders. One small correction and two format notes, all on untouched text.",
+  "text": "56bc6e4f281d09cf",
+  "supplier_gaps": "add"
+ }
+}
