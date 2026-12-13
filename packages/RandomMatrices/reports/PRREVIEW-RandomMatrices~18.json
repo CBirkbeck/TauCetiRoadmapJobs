@@ -1,0 +1,17 @@
+{
+ "review": {
+  "status": "accepted",
+  "reviewer": "independent-review-PRREVIEW-RandomMatrices~18",
+  "head": "ea59dc2fa774138d56d4699b6f8d7f0375582a72",
+  "pr": 5420,
+  "folder": "RandomMatrices",
+  "date": "2026-12-13",
+  "findings": 0,
+  "blocking": 0,
+  "corrections": 1,
+  "format_notes": 0,
+  "notes": "incremental re-review of 73 changed lines since 27a7651. All changed lines come from the merge of main (corrections to README 4.3, 8.1, 8.3 and generated PROGRESS/STATUS); the pull request's own diff of the folder is identical to the one read before. Recomputed the cotangent eigenvalues and the count bound of 4.3 (n = 2, 3, 7, 50, 401), the analyticity argument of 8.1, the joint generating function det(I + K_W M_g) of 8.3 and its new rank-one Check; read Bai 1999 proof of Theorem 2.1, Soshnikov 2000 Theorem 2 (1.28) and AGZ Lemma 4.2.5 at their locators (sampled section 8.1 included). Automatic checks all pass; depcheck 0 problems; Suggested.lean elaborates with 19 sorry warnings only. Previous C01 (description) not repaired, carried as a small correction.",
+  "text": "2b080fa3a4723550",
+  "supplier_gaps": "add"
+ }
+}
