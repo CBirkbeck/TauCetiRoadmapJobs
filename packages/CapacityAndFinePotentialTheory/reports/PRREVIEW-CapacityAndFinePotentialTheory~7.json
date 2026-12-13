@@ -1,0 +1,17 @@
+{
+ "review": {
+  "status": "accepted",
+  "reviewer": "independent-review-PRREVIEW-CapacityAndFinePotentialTheory~7",
+  "head": "e81d4091dbba326a90fadd075171101c6dacab6b",
+  "pr": 5420,
+  "folder": "CapacityAndFinePotentialTheory",
+  "date": "2026-12-13",
+  "findings": 0,
+  "blocking": 0,
+  "corrections": 2,
+  "format_notes": 1,
+  "notes": "incremental re-review of 0 changed lines since 27a7651; this round read the pull request's title and description against the head: they describe the folder's change (4 inserted lines, one Scope bullet on CoulombAndRieszGases) correctly, and the earlier correction on the description is repaired. The bullet was checked against CoulombAndRieszGases at this head (ownership, its uses of sections 1.1 and 5.1, with computed instances). No sampled section is changed, so no source locator was reread. Automatic checks: one failed on form (pull-request numbers in untouched text, format note); dependency check 0 problems; Suggested.lean elaborates with 40 sorry warnings only; nothing changed outside the pull request's seven roadmap folders. Two small corrections and one format note carried on untouched text.",
+  "text": "41859eb9c9df9937",
+  "supplier_gaps": "add"
+ }
+}
