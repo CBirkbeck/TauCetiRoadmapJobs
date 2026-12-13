@@ -1,0 +1,29 @@
+{
+ "review": {
+  "status": "accepted",
+  "reviewer": "independent-review-PRREVIEW-ModularCurves~65",
+  "head": "8d1b96718935a70631a312e0ef981723d12b32bb",
+  "pr": 5442,
+  "folder": "ModularCurves",
+  "date": "2026-12-13",
+  "findings": 0,
+  "blocking": 0,
+  "corrections": 1,
+  "format_notes": 1,
+  "notes": "incremental re-review of 67 changed lines since cccde23; the three small corrections of the previous review checked (two repaired, the description one partly: written again as C01); the four replaced or added Tau Ceti names opened at the pin and compared with the README's use; Layer 5.1 item 6 compared with the pinned theorem; title and description read against the head; of the seeded sample only 0.9 falls in changed text (library names, no locator); automatic checks all pass, Suggested.lean elaborates with sorry as only warning, dependency check 0 problems; Katz-Mazur not readable",
+  "text": "22ae1e7354cceda6",
+  "supplier_gaps": "add",
+  "carried": {
+   "from": "8d1b96718935a70631a312e0ef981723d12b32bb",
+   "head": "8d1b96718935a70631a312e0ef981723d12b32bb",
+   "findings": 1,
+   "lines": 0,
+   "folders": [],
+   "corrections": true
+  },
+  "rewrote": {
+   "from": "515554a9c7bf0da7",
+   "to": "22ae1e7354cceda6"
+  }
+ }
+}
