@@ -1,0 +1,17 @@
+{
+ "review": {
+  "status": "needs_changes",
+  "reviewer": "independent-review-PRREVIEW-GaussManinAndKatzPCurvature~1",
+  "head": "b7fc82d405a92635b228779d4010e0af1f128cdb",
+  "pr": 5711,
+  "folder": "GaussManinAndKatzPCurvature",
+  "date": "2026-12-13",
+  "findings": 3,
+  "blocking": 3,
+  "corrections": 4,
+  "format_notes": 1,
+  "notes": "Full review. All 15 sampled targets checked against Kat72 (GDZ scan, OCR), Kat70, Ren26, LL25, Del68, Del71, Bar26, Bos01 and 9 Stacks tags (58 locators); KO68, Wed08, DI87 and Kat70Err could not be read. Recomputed: Legendre p-curvature matrix at p=5, the b=2 sign Check, the Cech commutation of the Gauss-Manin formula, Deligne's identity at p=3, the rank-one Cartier formula, the ceil(N/p) order transfer. 18 supplier citations resolved on main; dependency check 0 problems. Automatic checks: one failure (no Suggested.lean), real, raised as R03; none set aside. Findings: R01 duplicate of ComplexComparisonPartII C5.3 relativeHodgeBundles; R02 two identities already in pinned Tau Ceti and PCurvature; R03 no Suggested.lean. No Lean elaboration (no file).",
+  "text": "0ffcba6ae475d8f4",
+  "supplier_gaps": "add"
+ }
+}
