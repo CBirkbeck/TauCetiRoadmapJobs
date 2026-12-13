@@ -1,0 +1,17 @@
+{
+ "review": {
+  "status": "accepted",
+  "reviewer": "independent-review-PRREVIEW-IgusaVarietiesAndTorsionConcentration~10",
+  "head": "e08abbd8350660d51c999513e00fbeaa5a613d01",
+  "pr": 4629,
+  "folder": "IgusaVarietiesAndTorsionConcentration",
+  "date": "2026-12-13",
+  "findings": 0,
+  "blocking": 0,
+  "corrections": 1,
+  "format_notes": 1,
+  "notes": "review of the change against main: 28 changed lines since 66d1f26. The previous finding (3.0f and the contract bullet gave the Hecke functor with the perverse kernel) is repaired: both now use S'_V = D(S_V)^vee, checked against Fargues-Scholze IX.2 p.311 and VII.5.2 p.259, AutomorphicGaloisRepresentationsPartII AG2.6.12 and GeometricSatakeAndFusion 4.25, and by the GL2 computation on P^1 (RGamma(P^1)[1](1/2), as 3.0h's Check requires). 12 source locators read at their place (fs, sw-berkeley, kos21); sampled targets 3.6a and 7.10a fall in changed lines and were checked, the other 13 lie in untouched text. 23 citation rows (43 items) resolved at head and on main. Dependency check 0 problems; automatic checks pass (hand-run outside-folder list is the pull request's own 86 folders); Suggested.lean unchanged, declares nothing, elaborates with exit 0. One small correction and one format note, both on untouched text.",
+  "text": "88cfcb6806c8bd5c",
+  "supplier_gaps": "add"
+ }
+}
