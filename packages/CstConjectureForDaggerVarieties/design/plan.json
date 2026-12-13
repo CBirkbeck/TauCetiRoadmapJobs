@@ -2772,12 +2772,6 @@
       "section": "F1.11 finiteness (semistable tube invariance) and F1.16 formal tubes"
     },
     {
-      "slug": "proper-pair-resolution-over-c",
-      "needs": "Provide `properRigidLogResolution` over C, the completion of an algebraic closure of any complete discretely valued K of characteristic zero with perfect countable residue field, in particular for a smooth proper rigid X over C and the complement U of a nowhere dense closed analytic subspace Z, giving a proper surjective Y→X from a smooth proper rigid space, isomorphic over U, whose reduced inverse image of Z is a strict normal crossings divisor.",
-      "supplier": "PadicHodgeTheory",
-      "section": "§2.7 Primitive comparison and integral finiteness, analytic log resolution"
-    },
-    {
       "slug": "natural-period-hom",
       "needs": "For finite BC W with its natural TVS realization and P=B_dR or B_st, prove that forgetting topology induces Hom_TVS(W,P)≅Hom_VS(W,P), compatible with evaluation and period scalar multiplication. This includes the eigenspaces and bounded kernels of §§0.5–0.8 and the finite-length period Modules used in geometric recovery; the VS Ext vanishing and rank formula are §§6.6–6.7 (CN25 Proposition 5.20, p.38, CN25 line 1896; Theorem 9.8 proof, p.57, CN25 lines 2841–2853).",
       "supplier": "VectorBundlesAndIsocrystalsPartII",
