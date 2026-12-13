@@ -1,0 +1,91 @@
+schema = "tauceti-roadmap-sources/v1"
+roadmap = "QuasiHopfAlgebrasAndTwists"
+
+[[source]]
+id = "cgr"
+authors = "A. Coste, T. Gannon, Ph. Ruelle"
+title = "Finite Group Modular Data"
+year = 2000
+venue = "Nucl.Phys. B581 (2000) 679-717"
+doi = "10.1016/S0550-3213(00)00285-6"
+arxiv = "hep-th/0001158v2"
+locator_scheme = "section"
+locator = "see README"
+url = "https://arxiv.org/abs/hep-th/0001158v2"
+fetched_from = "https://arxiv.org/pdf/hep-th/0001158v2"
+fetched_at = "2026-12-13T01:53:29Z"
+sha256 = "7e742a8c70c525cc9271d0677c34c25a7b931f6e5d39a26839f6db06049e8533"
+licence_class = "open-repository"
+status = "certified"
+accessed = "2026-12-13"
+version_note = "arXiv v2"
+cited_for = ["4"]
+
+[[source]]
+id = "gm"
+authors = "Geoffrey Mason, Christopher Goff"
+title = "Generalized Twisted Quantum Doubles and the McKay Correspondence"
+year = 2009
+arxiv = "0912.0300v1"
+locator_scheme = "section"
+locator = "see README"
+url = "https://arxiv.org/abs/0912.0300v1"
+fetched_from = "https://arxiv.org/pdf/0912.0300v1"
+fetched_at = "2026-12-13T01:53:35Z"
+sha256 = "06718dc1c35d9620c30412f12b66d831d0c0c04a29d78fe40881a6fecc9cfcc1"
+licence_class = "open-repository"
+status = "certified"
+accessed = "2026-12-13"
+version_note = "arXiv v1"
+cited_for = ["4"]
+
+[[source]]
+id = "majid"
+authors = "S. Majid"
+title = "Quantum Double for QuasiHopf Algebras"
+year = 1997
+arxiv = "q-alg/9701002v2"
+locator_scheme = "section"
+locator = "see README"
+url = "https://arxiv.org/abs/q-alg/9701002v2"
+fetched_from = "https://arxiv.org/pdf/q-alg/9701002v2"
+fetched_at = "2026-12-13T01:53:41Z"
+sha256 = "4991fe1661d2e1391cdd95970f014845f04d491ef09c68cfeb36ac7fa289557d"
+licence_class = "open-repository"
+status = "certified"
+accessed = "2026-12-13"
+version_note = "arXiv v2"
+cited_for = ["4"]
+
+[[source]]
+id = "dln"
+authors = "Chongying Dong, Xingjun Lin, Siu-Hung Ng"
+title = "Congruence Property In Conformal Field Theory"
+year = 2012
+venue = "Algebra & Number Theory, Vol. 9 (2015), No. 9, 2121-2166"
+doi = "10.2140/ant.2015.9.2121"
+arxiv = "1201.6644v7"
+locator_scheme = "section"
+locator = "see README"
+url = "https://arxiv.org/abs/1201.6644v7"
+fetched_from = "https://arxiv.org/pdf/1201.6644v7"
+fetched_at = "2026-12-13T01:53:47Z"
+sha256 = "bc6fc58c19b03031003e4073c6bb16c311e38240637bdca2ce120dfe344888d3"
+licence_class = "open-repository"
+status = "certified"
+accessed = "2026-12-13"
+version_note = "arXiv v7"
+cited_for = ["4"]
+
+[[source]]
+id = "egno"
+locator_scheme = "theorem"
+locator = "Proposition 4.2.10"
+url = "https://math.mit.edu/~etingof/egnobookfinal.pdf"
+fetched_from = "https://math.mit.edu/~etingof/egnobookfinal.pdf"
+fetched_at = "2026-12-13T01:56:51Z"
+sha256 = "a40d076197b666d8b3b231ac59748a95f9b311d49ce57f4024c0da8308796db3"
+licence_class = "author-page"
+status = "certified"
+accessed = "2026-12-13"
+cited_for = ["1.2"]
