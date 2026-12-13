@@ -1,0 +1,28 @@
+{
+ "review": {
+  "status": "accepted",
+  "reviewer": "independent-review-PRREVIEW-EllipticCurveModularityPartIIGL2TypeAbelianVarieties~9",
+  "head": "0c812c733b7c6942a51ee2aea19efeaa08d34a9f",
+  "pr": 4629,
+  "folder": "EllipticCurveModularityPartIIGL2TypeAbelianVarieties",
+  "date": "2026-12-13",
+  "findings": 0,
+  "blocking": 0,
+  "corrections": 1,
+  "format_notes": 1,
+  "notes": "review of the change against main: 12 changed lines since 66d1f26. Checked: the six changed supplier citations opened at this head (EllipticCurveModularity R29.1.1 and R29.3.1, SerreModularityByCompatibleSystems S6.3, AutomorphicGaloisRepresentationsPartII AG2.P.4), each stating what is used; Carayol86 0.6 and Theoreme (A) read at pp. 410-411 for the seeded target 4.3; adversarial table with computed values; automatic checks all passed; depcheck 0 problems; Suggested.lean elaborates with sorry warnings only; description read against the head (one small correction), one format note.",
+  "text": "6f50469ad132d90b",
+  "supplier_gaps": "add",
+  "carried": {
+   "from": "0c812c733b7c6942a51ee2aea19efeaa08d34a9f",
+   "head": "3fb209cd1447a95dd897e5d287085a9e14091eb8",
+   "findings": 1,
+   "lines": 8,
+   "folders": [
+    "EllipticCurveModularityPartIIGL2TypeAbelianVarieties"
+   ],
+   "corrections": true,
+   "onto": "fa522ad23c22cc279844cad88ae79668e0869c60"
+  }
+ }
+}
