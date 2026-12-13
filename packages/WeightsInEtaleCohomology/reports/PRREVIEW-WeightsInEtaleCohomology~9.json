@@ -1,0 +1,17 @@
+{
+ "review": {
+  "status": "accepted",
+  "reviewer": "independent-review-PRREVIEW-WeightsInEtaleCohomology~9",
+  "head": "ff785d36631ada468298d0f3972451d44e246085",
+  "pr": 4629,
+  "folder": "WeightsInEtaleCohomology",
+  "date": "2026-12-13",
+  "findings": 0,
+  "blocking": 0,
+  "corrections": 0,
+  "format_notes": 1,
+  "notes": "review of the change against main: 6 changed lines since 66d1f26. Checked: the three citations of the Hasse theorem (section 2.3, the scope paragraph, the supplier contracts) now name EllipticCurves section 3.4, which at this head is The Hasse bound (a_q^2 <= 4q, Tau Ceti WeierstrassCurve.frobeniusTrace_sq_le_four_mul_card, opened at the pin), created by this pull request's division of that layer; trace convention agrees with sections 2.1 and 2.3 (computed on y^2 = x^3 - x over F_3 and F_5, and the F_2 edge case). Supplier citations of section 2.3 (DeligneWeightsAndPurity 1.5, 1.8) and the other citations on the changed lines resolved. This pull request's changes to AInfCohomology, EnhancedDerivedSheaves and PadicDifferentialEquationsAndRigidCohomology leave the cited sections intact. None of the fifteen sampled targets lies in a changed passage; the Checks of 2.2 and 2.4 and the headline instance were recomputed. Record: no heading, layer or Lean declaration removed. Dependency check: 0 problems. Elaboration: only the sorry warning. Automatic checks all passed. Previous review had no open remark. One format note, on untouched text: the Layer 2 Dependencies line could also cite section 3.4.",
+  "text": "dfbd7069e7b88384",
+  "supplier_gaps": "add"
+ }
+}
