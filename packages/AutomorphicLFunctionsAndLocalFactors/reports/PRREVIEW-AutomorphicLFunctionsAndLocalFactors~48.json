@@ -1,0 +1,33 @@
+{
+ "review": {
+  "status": "needs_changes",
+  "reviewer": "independent-review-PRREVIEW-AutomorphicLFunctionsAndLocalFactors~48",
+  "head": "edc08cd345bf4e50a9882a7d857c4c55dafe42f5",
+  "pr": 4856,
+  "folder": "AutomorphicLFunctionsAndLocalFactors",
+  "date": "2026-12-13",
+  "findings": 3,
+  "blocking": 3,
+  "corrections": 5,
+  "format_notes": 4,
+  "notes": "incremental re-review of 71 changed lines since 6844336: the four new units AL.4.2.5, AL.4.2.6, AL.5.1.3, AL.5.3.3, the added Downstream consumers paragraph and four reference entries. Read 11 source locators in the cached texts of Gan-Gross-Prasad, Beuzart-Plessis-Chaudouard-Zydor, Harris, Beuzart-Plessis-Liu-Zhang-Zhu and Zhang; computed the adversarial rows (sign of a conjugate-symplectic character, divergence of the adelic Whittaker norm for two constituents, Asai factors for m=1, the nontempered control); opened ArtinRepresentations 2.4, ArithmeticGaloisRepresentations 2.5, 2.7, 7.1 and the citing Needs lines of GanGrossPrasadUnitaryGroups. Three P2 findings (R01 divergent integrals in AL.5.1.3, R02 s versus s squared in AL.4.2.5, R03 higher-rank local constants owned by ArtinRepresentations 2.4). Seeded sample (AL.3.5.1 theta-Mellin Check) lies outside the diff and stands. Automatic checks all passed; depcheck 0 problems; Suggested.lean elaborates with 14 sorry warnings only; description read against the head (C01).",
+  "text": "4f7b4c17b93b8007",
+  "supplier_gaps": "add",
+  "deferred": [
+   {
+    "id": "D01",
+    "severity": "P2",
+    "title": "The epsilon identities of AL.4.2.5 rest on higher-rank local constants that ArtinRepresentations §2.4 owns, and this roadmap cannot cite that section",
+    "where": "new ArtinRepresentations Layer 2 section; GanGrossPrasadUnitaryGroups epsilon citations re-pointed",
+    "raised": "PRREVIEW-AutomorphicLFunctionsAndLocalFactors~48"
+   },
+   {
+    "id": "D02",
+    "severity": "",
+    "title": "N04: the same prefix range \"§§F.0–F.6\" also stands in four further old lines, besides the line 2107 the note names: 2050, 2111 (as \"§§F.4–F.6\"), 2645 and 2821.",
+    "where": "a separate pull request revising AutomorphicLFunctionsAndLocalFactors on main",
+    "raised": "PRREVIEW-AutomorphicLFunctionsAndLocalFactors~48"
+   }
+  ]
+ }
+}
