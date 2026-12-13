@@ -1,0 +1,17 @@
+{
+ "review": {
+  "status": "accepted",
+  "reviewer": "independent-review-PRREVIEW-CrystallineLocalGlobalCompatibilityCM~5",
+  "head": "233ef4875ea0667275608c40974701eaa02a92e7",
+  "pr": 4629,
+  "folder": "CrystallineLocalGlobalCompatibilityCM",
+  "date": "2026-12-13",
+  "findings": 0,
+  "blocking": 0,
+  "corrections": 2,
+  "format_notes": 0,
+  "notes": "review of the change against main: 12 changed lines since 66d1f26. The six retargeted citations of AutomorphicGaloisRepresentationsPartII (AG2.6.3 in the Needs lines of 4.4a and 4.5, the Layer 4 and Layer 7 Dependencies and the supplier contract; AG2.6.26 in the scope paragraph) were resolved on main and state what is used. BLGGT Theorem 2.1.1(3)-(4), pp.33-34, was checked against arXiv v4. The seeded sample lies in untouched, unaffected text. Every automatic check passed. The dependency check found 0 problems. Suggested.lean is unchanged, elaborates with only the sorry warning, and its #check types match the README. No file changes outside the pull request's own folders. Small corrections: the description overclaims the citation retargeting for this folder; an untouched SR.2 parenthetical in 4.4a's Needs line.",
+  "text": "cf38fb8341dba008",
+  "supplier_gaps": "add"
+ }
+}
