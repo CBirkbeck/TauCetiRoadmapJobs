@@ -1,0 +1,17 @@
+{
+ "review": {
+  "status": "accepted",
+  "reviewer": "independent-review-PRREVIEW-EllipticCurveModularity~12",
+  "head": "233ef4875ea0667275608c40974701eaa02a92e7",
+  "pr": 4629,
+  "folder": "EllipticCurveModularity",
+  "date": "2026-12-13",
+  "findings": 0,
+  "blocking": 0,
+  "corrections": 4,
+  "format_notes": 2,
+  "notes": "review of the change against main: 50 changed lines since 66d1f26. Checked the nine retitled headings (titles and subjects kept, six layers at base and head, no item removed or moved, no inbound anchor links), the eight new Needs lines and six repointed citations; 17 supplier citations resolved (all exist and state what is used); seeded sample read in the affected sections: Barrios Thm 2.3/Table 1 p.6, DDT 3.6 p.102, Gonzalez-Jimenez-Lario 19.1 p.93, Serre 1970 2.4 p.19-09, Brumer-Kramer (6.1) p.243, DDT Prop 2.12 p.57, EllipticCurves 3.4 (Hasse); Hauptmodul relations recomputed at all four X0(15) j-values and the R29.1.4 models recomputed; dependency check 0 problems; Suggested.lean (unchanged) elaborates with 12 sorry warnings only, signatures checked with #check; probe shows its IsNewformOf equals Tau Ceti WeierstrassCurve.IsNewformOf by Iff.rfl; automatic checks all passed. Small corrections: R29.3.3 and R29.3.4 Needs lines omit the R29.4 conductor identification and newform coefficient integrality; untouched R29.3.2 lacks its Tau Ceti declarations; untouched R29.1 Dependencies miss ModularCurvesPartII 3.9/5.6 and EllipticCurves Layer 6.",
+  "text": "cf38fb8341dba008",
+  "supplier_gaps": "add"
+ }
+}
