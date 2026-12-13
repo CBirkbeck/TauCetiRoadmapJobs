@@ -1,0 +1,17 @@
+{
+ "review": {
+  "status": "accepted",
+  "reviewer": "independent-review-PRREVIEW-QueueingTheory~5",
+  "head": "d097e0a0ebc5e1fa600b362b99a1cfd3bbb6ea86",
+  "pr": 3913,
+  "folder": "QueueingTheory",
+  "date": "2026-12-13",
+  "findings": 0,
+  "blocking": 0,
+  "corrections": 1,
+  "format_notes": 4,
+  "notes": "incremental re-review of 0 changed lines since d097e0a. Checked the pull request's title and description against the head and the change: every sentence holds (new roadmap, suppliers LindleyRecursionAndQueueRuinDuality 1.1, 2.3 and Layer 4 Examples, RuinTheory 4.2, Tau Ceti renewal library, origin of the proofs), so the previous correction on the description is repaired; the README correction on bare supplier section numbers and four format notes are carried, none blocking. Supplier citations resolved on main, renewal declarations opened at the pin, the 6.3 sojourn limit recomputed. Elaboration: 65 sorry warnings only; dependency check 0 problems; only the TeX form checks failed. Seeded sample falls in no changed passage; sources unreadable as before are listed.",
+  "text": "c35c70335906ed5b",
+  "supplier_gaps": "add"
+ }
+}
