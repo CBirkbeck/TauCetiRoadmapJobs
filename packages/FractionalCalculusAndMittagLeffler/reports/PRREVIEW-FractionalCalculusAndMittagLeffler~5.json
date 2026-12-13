@@ -1,0 +1,17 @@
+{
+ "review": {
+  "status": "accepted",
+  "reviewer": "independent-review-PRREVIEW-FractionalCalculusAndMittagLeffler~5",
+  "head": "312743591bc25dc560ac83d9db8c8d54803bd80b",
+  "pr": 3470,
+  "folder": "FractionalCalculusAndMittagLeffler",
+  "date": "2026-12-13",
+  "findings": 0,
+  "blocking": 0,
+  "corrections": 4,
+  "format_notes": 0,
+  "notes": "Full review. Previous review (c2cfbb2) had no findings. All 29 Lean statements and 3 definitions rederived by hand against the pinned Tau Ceti definitions (fractionalIntegral, HasLaplace, IsCompletelyMonotone, RepresentsLaplace); numerical Checks recomputed in double precision and agree (two that need multiprecision checked to leading order only). Every cited Tau Ceti declaration opened at the pin in the file the README names. Seeded sample of 15 sections: only DLMF 10.46.3 could be read at its locator; Diethelm, Gorenflo-Kilbas-Mainardi-Rogosin, Mathai-Haubold, Evangelista-Lenzi, Schilling-Song-Vondracek and Pollard were not readable legally (listed under Not verifiable). Automatic checks all passed; Suggested.lean elaborates with 29 sorry warnings and no error; one-tactic probe closes 0 of 29; dependency check 0 problems; nothing outside the folder. Overlap: open pull request #5884 extends and cites this roadmap, ownership consistent. Four small corrections: Layer 6 Dependencies line names Layer 5; unused C^n hypothesis in riemannLiouvilleDeriv_natCast; missing half-plane in the prose Riemann-Liouville Laplace target of 3.3; description omits #5884.",
+  "text": "3180f369d85d6b4b",
+  "supplier_gaps": "add"
+ }
+}
