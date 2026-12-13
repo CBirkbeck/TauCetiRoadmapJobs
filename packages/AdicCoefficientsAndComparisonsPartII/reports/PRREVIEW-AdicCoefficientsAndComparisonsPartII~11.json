@@ -1,0 +1,28 @@
+{
+ "review": {
+  "status": "accepted",
+  "reviewer": "independent-review-PRREVIEW-AdicCoefficientsAndComparisonsPartII~11",
+  "head": "4afc439a94c260ef0235f709b1a7244349711849",
+  "pr": 5289,
+  "folder": "AdicCoefficientsAndComparisonsPartII",
+  "date": "2026-12-13",
+  "findings": 0,
+  "blocking": 0,
+  "corrections": 1,
+  "format_notes": 1,
+  "notes": "incremental re-review of 128 changed lines since 1e7b061: the rewritten routes of PA.0.6 (checked against the proof of Stacks 081R and the hypotheses of Stacks 0815) and PA.4.6 (checked against ILO X 1.8, Remark 1.10, Theorem 1.11 and the proof of Theorem 3.1.5, with printed pages); the two deleted supplier contracts; the section-id citations taken from main (13 LocalFieldsRamificationPartII ids and 50 internal ids resolved); the sampled targets where the diff touches them (Needs ids only); the pull request text and its counts; elaboration of Suggested.lean (exit 0, two sorry warnings only); automatic checks all passed; depcheck 0 problems. D01 resolved. One small correction (stale pointer in the Layer PA.0 Dependencies), one format note carried.",
+  "text": "6c451e757e492965",
+  "supplier_gaps": "add",
+  "carried": {
+   "corrections": true,
+   "findings": 1,
+   "folders": [
+    "AdicCoefficientsAndComparisonsPartII"
+   ],
+   "from": "4afc439a94c260ef0235f709b1a7244349711849",
+   "head": "eb6e6195e90e8ab3793eb41f4c4e50fdb298a928",
+   "lines": 2,
+   "onto": "1ef27b54a7914458bb84596f5ded3b1492193e5f"
+  }
+ }
+}
