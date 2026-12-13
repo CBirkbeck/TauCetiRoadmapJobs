@@ -1,0 +1,17 @@
+{
+ "review": {
+  "status": "accepted",
+  "reviewer": "independent-review-PRREVIEW-SerreModularityByCompatibleSystems~7",
+  "head": "233ef4875ea0667275608c40974701eaa02a92e7",
+  "pr": 4629,
+  "folder": "SerreModularityByCompatibleSystems",
+  "date": "2026-12-13",
+  "findings": 0,
+  "blocking": 0,
+  "corrections": 2,
+  "format_notes": 0,
+  "notes": "review of the change against main: 130 changed lines since 66d1f26. Checked the 26 added section headings and the 26 moved and rewritten Needs paragraphs. Every slug was mapped to its new id, and each section's set of inputs equals main's; S2.3 adds S2.2, which it uses. ClassicalSerreModularity §§I.1, I.2, I.3, R27.1.1-R27.1.4, R33.1.2 and R33.1.3 were read at this head, and every other supplier id cited (97 rows) on main. The record is kept: 7 layers and 32 targets, no heading removed or retitled. The seeded sample's 15 targets had their locators checked in DP, KW-I, Kh, Se87, KiFM, HT, TuA, Pas16, TuB and Pan; all correct. The description was read against the head. The previous review's format note is not repaired and is carried as an untouched-text correction (C02). C01: the Needs of S1.2 keeps main's citation of S5/globalisation-dependency-check, which closes a bookkeeping cycle through S4; CC5's real inputs are already cited, so it does not block. The worker's automatic checks all passed; the dependency check found 0 problems; Suggested.lean is unchanged and elaborates with four sorry warnings only. The adversarial table has computed rows for the sample and the headline theorems. No finding.",
+  "text": "dfbd7069e7b88384",
+  "supplier_gaps": "add"
+ }
+}
