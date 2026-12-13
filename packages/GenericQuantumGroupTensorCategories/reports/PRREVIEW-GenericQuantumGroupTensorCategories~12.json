@@ -1,0 +1,17 @@
+{
+ "review": {
+  "status": "accepted",
+  "reviewer": "independent-review-PRREVIEW-GenericQuantumGroupTensorCategories~12",
+  "head": "560d63d9fce5e4e7be9f0932260b9e6b76ccc923",
+  "pr": 5598,
+  "folder": "GenericQuantumGroupTensorCategories",
+  "date": "2026-12-13",
+  "findings": 0,
+  "blocking": 0,
+  "corrections": 1,
+  "format_notes": 2,
+  "notes": "review of the change against main: 38 changed lines since 2285da3. Checked: the rewritten second half of 2.2 (descent of the R-form through cyclic submodules in both variables, the weight-projection formula, the convolution inverse, both leg identities and the comodule braiding as tau R), each recomputed and compared with NonsymmetricTannakaReconstruction 1.1-1.3, 2.1-2.4, 3.1-3.3 at its open head and QuantumGroupsAtRootsOfUnity 1.1, 2.1-2.2 on main; of the seeded sample only 2.2 lies in changed text, and its EGNO locators (Theorem 5.4.1, Definition 8.3.19, Example 8.3.20, Exercise 8.3.23, the correction after 8.3.20) were read; Jantzen unreadable, untouched. Automatic checks all passed; dependency check 0 problems; Suggested.lean unchanged, declares nothing, elaborates. One small correction (which module's weights the set Omega is), two format notes (0.1 missing from the Needs line of 2.2; the display formula as running text).",
+  "text": "9da7e90597d76006",
+  "supplier_gaps": "add"
+ }
+}
