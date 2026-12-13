@@ -1,0 +1,17 @@
+{
+ "review": {
+  "status": "accepted",
+  "reviewer": "independent-review-PRREVIEW-ModularIwasawaMainConjecturesPartII~16",
+  "head": "e08abbd8350660d51c999513e00fbeaa5a613d01",
+  "pr": 4629,
+  "folder": "ModularIwasawaMainConjecturesPartII",
+  "date": "2026-12-13",
+  "findings": 0,
+  "blocking": 0,
+  "corrections": 0,
+  "format_notes": 2,
+  "notes": "review of the change against main: 2 changed lines since 66d1f26. The one changed sentence (supplier contract, AutomorphicGaloisRepresentationsPartII AG2.0 -> §AG2.0.4) was resolved on main and its normalization recomputed on 32.2.a.a at p = 5 (a_5 = -2, psi(p) = -1+2i, weight 1) and on psi_E^2 at k = 3; §7.2, its consumer, was read against Kato §15.10 and Lemma 15.11 (pp. 260-261). The 12 supplier ids cited in the five folders the pull request also edits keep their headings; 101 headings and 9 layers of the merge-base README are all present. Dependency check: 29 roadmaps, 138 edges, 0 problems. Suggested.lean elaborates with no output (no declarations). Automatic checks all passed. The seeded sample lies in untouched, unaffected text. Two format notes on untouched text; nothing for a human to decide.",
+  "text": "4a0c0e7604ecdd42",
+  "supplier_gaps": "add"
+ }
+}
