@@ -1,0 +1,17 @@
+{
+ "review": {
+  "status": "needs_changes",
+  "reviewer": "independent-review-PRREVIEW-TameSzpiro~1",
+  "head": "15b9e51c0e34a30498217af0c7683276c382f211",
+  "pr": 5539,
+  "folder": "TameSzpiro",
+  "date": "2026-12-13",
+  "findings": 2,
+  "blocking": 2,
+  "corrections": 3,
+  "format_notes": 3,
+  "notes": "Full review. Sample: 1.1, 1.2, 2.1, 2.2, 3.1, all recomputed by hand (tests exhaustive and disjoint for every discriminant order, gcd orders, the radical inequality row by row, the small-prime bounds 21 and 16, the absorption exponents); no error found in the mathematics. No cited source could be read legally (Zenodo and GitHub hosts unclassified, Springer paywalled): all four locators are under Not verifiable. 17 library declarations opened at the pins, all present. Suggested.lean elaborates with no sorry; a scratch probe showed the headline statements elaborate against the pinned Szpiro module (R01). Dependency check: 0 problems. Automatic checks: only LaTeX syntax failed, raised as a format note; none set aside.",
+  "text": "cf26666f481540b9",
+  "supplier_gaps": "add"
+ }
+}
