@@ -1,0 +1,36 @@
+{
+ "review": {
+  "status": "accepted",
+  "reviewer": "independent-review-PRREVIEW-GanGrossPrasadUnitaryGroups~19",
+  "head": "68443369c091938c484dbf65ee90e7a586486d58",
+  "pr": 4856,
+  "folder": "GanGrossPrasadUnitaryGroups",
+  "date": "2026-12-13",
+  "findings": 0,
+  "blocking": 0,
+  "corrections": 1,
+  "format_notes": 1,
+  "notes": "incremental re-review of 0 changed lines since be62bee. Checked: the pull request's title and whole description against this head (eight passages on this roadmap, all agree: 34 gap contracts at the merge base, 22 at head, the twelve listed labels gone; section 2.7 closing sentence; headings 2.7a, 3.11a and one new supplier); 15 cross-roadmap citations named by the description resolved at this head; adversarial rows computed for 2.7a (split GL1 in GL2: convergence iff eta<1/2) and 3.11a (GL2 unitary principal series irreducible); worker's automatic checks all passed; lake env lean on Suggested.lean exit 0 with no diagnostic; dependency check 0 problems; previous C01 (22 inherited gaps) and N01 (215 extraction line numbers) carried over, not blocking.",
+  "text": "af77adfa523d87b6",
+  "supplier_gaps": "add",
+  "carried": {
+   "from": "68443369c091938c484dbf65ee90e7a586486d58",
+   "head": "edc08cd345bf4e50a9882a7d857c4c55dafe42f5",
+   "findings": 1,
+   "lines": 150,
+   "folders": [
+    "AdelicAlgebraicGroups",
+    "AutomorphicFormsOnReductiveGroups",
+    "AutomorphicLFunctionsAndLocalFactors",
+    "AutomorphicSpectralTheoryPartII",
+    "EndoscopicTransferAndUnitaryTraceComparison",
+    "GanGrossPrasadUnitaryGroups",
+    "MetaplecticAutomorphicForms",
+    "ReductiveGroupsPartII",
+    "SmoothRepresentationsOfLocalGroups"
+   ],
+   "corrections": true,
+   "onto": "ce473afdd4e6c5e6162f95bcbb17e81a4bcc35e5"
+  }
+ }
+}
