@@ -1,0 +1,17 @@
+{
+ "review": {
+  "status": "accepted",
+  "reviewer": "independent-review-PRREVIEW-CrystallineCohomology~24",
+  "head": "68443369c091938c484dbf65ee90e7a586486d58",
+  "pr": 4856,
+  "folder": "CrystallineCohomology",
+  "date": "2026-12-13",
+  "findings": 0,
+  "blocking": 0,
+  "corrections": 0,
+  "format_notes": 0,
+  "notes": "incremental re-review of 0 changed lines since 49e29ba. Checked: the pull request's title and full description against the folder's change (98 insertions, 2 deletions against the merge base: unit CR.7.4 and three list entries) and against this head: title count 113 = 95 + 18, table of new units 26 rows summing to 85 with the CR.7.4 row, 51 README and 7 Lean files in the diff, the sentences on ShimuraVarietiesPartII and ShimuraCompactifications citing this roadmap; no sentence contradicted and no change of this folder unstated. The previous review had no remark to account for. Adversarial rows recomputed for CR.7.4 (s = s', cocycle, n = 0). The seeded sample lies wholly in unchanged text; no locator opened. Automatic checks all passed on this folder; depcheck 36 roadmaps, 153 edges, 0 problems; Suggested.lean elaborates with the two sorry warnings only. Overlaps: no dropped or revision-only id, no conflict in this README.",
+  "text": "d2c7bf3354dac128",
+  "supplier_gaps": "add"
+ }
+}
