@@ -163,3 +163,20 @@ title = "On the modularity of elliptic curves over Q: wild 3-adic exercises"
 year = 2001
 doi = "10.1090/S0894-0347-01-00370-8"
 version_note = "Author-hosted final manuscript at Stanford, with provisional journal header. Cite Theorem A and author-version p.1; no claim about journal page offsets."
+
+[[source]]
+id = "Wiles88"
+locator_scheme = "theorem"
+locator = "Theorem 3, p.532; Theorem 1.4.1 and its proof, pp.546-551"
+url = "https://gdz.sub.uni-goettingen.de/download/pdf/PPN356556735_0094/LOG_0028.pdf"
+fetched_from = "https://gdz.sub.uni-goettingen.de/download/pdf/PPN356556735_0094/LOG_0028.pdf"
+fetched_at = "2026-12-13T05:07:34Z"
+sha256 = "a8d1e4090d4a100f6f6fb0360aaade0df0cf7f5a53f263c37940616d4b383ab2"
+licence_class = "open-repository"
+status = "certified"
+accessed = "2026-12-13"
+cited_for = ["2.4"]
+authors = "Andrew Wiles"
+title = "On ordinary λ-adic representations associated to modular forms"
+year = 1988
+version_note = "Published version, Invent. Math. 94 (1988), 529-573, digitized by GDZ (image-only scan, read through OCR). Printed pagination."

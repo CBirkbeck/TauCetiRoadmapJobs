@@ -1,0 +1,17 @@
+{
+ "review": {
+  "status": "needs_changes",
+  "reviewer": "independent-review-PRREVIEW-EllipticCurveModularityTotallyReal~14",
+  "head": "de6de702a4d22dd41a23e28da895b73f179e69f9",
+  "pr": 5277,
+  "folder": "EllipticCurveModularityTotallyReal",
+  "date": "2026-12-13",
+  "findings": 2,
+  "blocking": 2,
+  "corrections": 1,
+  "format_notes": 1,
+  "notes": "review of the change against main: 454 changed lines since d2ef351. Read every changed passage (sections 2.2, 2.4, 2.5, 4.3, scope, supplier contracts, locators) and opened each cited supplier section at this head (17 citation rows); sampled targets 2.2 and 2.5 fall in the change. 9 source locators checked (Kisin09, BLGG13II, LeHung26, FLHS15). Previous R01 and R02 partly repaired: the statements are repaired, but the route of alternative (b) of 2.2 has two inputs without a cited provider (R01) and the weight change of 2.4 cites PadicFamilies 5.10 for a family through a weight-one form that it does not state (R02). Automatic checks all passed; dependency check 0 problems; Suggested.lean unchanged and elaborates with two sorry warnings only.",
+  "text": "9462c7bad1329acf",
+  "supplier_gaps": "add"
+ }
+}
