@@ -1,0 +1,17 @@
+{
+ "review": {
+  "status": "accepted",
+  "reviewer": "independent-review-PRREVIEW-RieszDistributionsAndFractionalIntegralsOnMatrixCones~1",
+  "head": "3fdc0a0c640be3ed94cc8c32aa0f7e19e6090d83",
+  "pr": 5620,
+  "folder": "RieszDistributionsAndFractionalIntegralsOnMatrixCones",
+  "date": "2026-12-13",
+  "findings": 0,
+  "blocking": 0,
+  "corrections": 3,
+  "format_notes": 1,
+  "notes": "Full review. Sample: all 11 sections (1.1-5.2); Gindikin 1964 (Def. 3.1, Thm 3.1, Prop. 3.1, (3.23), (3.24), Prop. 3.3) and Gindikin 1975 (Thm 1 and example) read at their locators in the Russian originals; Faraut-Koranyi, Herz, Mathai 2014/2024, Mathai-Haubold and Mathai-Provost-Haubold could not be read (Not verifiable). Every statement recomputed, including m = 0 and m = 1 and the numerical Checks. Automatic checks all passed; dependency check 0 problems; Suggested.lean elaborates with 24 sorry warnings and no error; one-tactic probe closes none of the 24; the 21 copied definitions are identical to the companion roadmap's at its open head. 18 cross-roadmap citations resolved. Small corrections: StandardDistributions section number (6.5, not 6.4, for determinant moments), pointers to notes/*.py files not in the folder, two Checks of 4.1 false at m = 0. Format note: Needs lines of 1.2 and 2.2 omit the companion's 2.2.",
+  "text": "2752d40055ea3253",
+  "supplier_gaps": "add"
+ }
+}
