@@ -1,0 +1,38 @@
+{
+ "review": {
+  "status": "accepted",
+  "reviewer": "independent-review-PRREVIEW-PadicDifferentialEquationsAndRigidCohomologyPartII~9",
+  "head": "770c4ffe320b89407cd7365ed2606a3c05a7e0ff",
+  "pr": 5289,
+  "folder": "PadicDifferentialEquationsAndRigidCohomologyPartII",
+  "date": "2026-12-13",
+  "findings": 0,
+  "blocking": 0,
+  "corrections": 3,
+  "format_notes": 1,
+  "notes": "incremental re-review of 2 changed lines since e8a2a56: the changed sentence of the docile contract read against PadicDifferentialEquationsAndRigidCohomology §RD.5.119 at this head and against Abe-Esnault §1.1, Corollary 2.4, Remark 2.5 and D'Addezio Theorem 4.4.2; the previous review had no finding, its C01 and C02 are repaired, C03 (eight inherited contracts) and C04 (description omits two contracts) are written again; the pull request's title and description read against the head (two small corrections); seeded sample PBQ (TSU Theorem 3.23, p. 17) and Lefschetz condition (TSU §6.3, p. 28) confirmed; automatic checks all passed, dependency check 0 problems, Suggested.lean elaborates with no output, no change outside the pull request's own folders",
+  "text": "00768c065fecb66c",
+  "supplier_gaps": "add",
+  "carried": {
+   "from": "770c4ffe320b89407cd7365ed2606a3c05a7e0ff",
+   "head": "770c4ffe320b89407cd7365ed2606a3c05a7e0ff",
+   "findings": 3,
+   "lines": 0,
+   "folders": [],
+   "corrections": true
+  },
+  "rewrote": {
+   "from": "15344cbeae2f188c",
+   "to": "990ac427fb48be52"
+  },
+  "deferred": [
+   {
+    "id": "D01",
+    "severity": "",
+    "title": "C03: in PadicDifferentialEquationsAndRigidCohomology, six contracts each have to become a new section at the end of the layer whose subject it is, after which this README cites those sections in place",
+    "where": "PadicDifferentialEquationsAndRigidCohomology, six new sections at the ends of its Layers RD.0–RD.6",
+    "raised": "PRREVIEW-PadicDifferentialEquationsAndRigidCohomologyPartII~9"
+   }
+  ]
+ }
+}
