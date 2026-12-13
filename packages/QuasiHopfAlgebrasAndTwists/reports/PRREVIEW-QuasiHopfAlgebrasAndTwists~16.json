@@ -1,0 +1,17 @@
+{
+ "review": {
+  "status": "accepted",
+  "reviewer": "independent-review-PRREVIEW-QuasiHopfAlgebrasAndTwists~16",
+  "head": "4b401805a86f8d6988ecb4bf881754d3226141d5",
+  "pr": 5372,
+  "folder": "QuasiHopfAlgebrasAndTwists",
+  "date": "2026-12-13",
+  "findings": 0,
+  "blocking": 0,
+  "corrections": 0,
+  "format_notes": 1,
+  "notes": "incremental re-review of 65 changed lines since 82d99be. Checked: every changed passage (summary, 1.2, 4.3 character paragraph and needs line, 4.4 transport paragraph, Layer 4 dependency paragraph, supplier contracts for CohomologyOfGroups and PivotalSpherical, the Suggested.lean docstring); previous C01-C05 and N02 repaired, N01 partly (one format note); FDRep.char_orthonormal and groupCohomology.natCard_nsmul_eq_zero opened at the pins, with an elaboration probe of the universe restriction; PivotalSpherical 8.1-8.3 and the other five supplier citations of 4.3-4.4 resolved on main; pull request text read against the head; automatic checks all passed; dependency check 0 problems; Suggested.lean elaborates with sorry the only warning. No source locator changed, so no new locator was sampled; Kassel remains unreadable.",
+  "text": "0d8282b695578582",
+  "supplier_gaps": "add"
+ }
+}
