@@ -1,0 +1,17 @@
+{
+ "review": {
+  "status": "needs_changes",
+  "reviewer": "independent-review-PRREVIEW-PotentialAutomorphyInfrastructure~8",
+  "head": "233ef4875ea0667275608c40974701eaa02a92e7",
+  "pr": 4629,
+  "folder": "PotentialAutomorphyInfrastructure",
+  "date": "2026-12-13",
+  "findings": 1,
+  "blocking": 1,
+  "corrections": 2,
+  "format_notes": 2,
+  "notes": "review of the change against main: 2 changed lines since 66d1f26. Checked: the one changed supplier-contract row (AutomorphicGaloisRepresentationsPartII AG2.6 narrowed to AG2.6.35) against AG2.6.35 and AG2.6.34 on main and against ACC Lemmas 7.1.7, 7.1.9, 7.1.10 and Definition 6.2.29 in the author-hosted published text; the passages that rely on the row (2.17, 2.19, 2.23) and every other AG2.6 citation in the README (all still layer citations); the description against the head; adversarial rows with computed values for the row's three clauses, 2.19, 2.23 and the two headline lifting theorems at n=1. Finding: AG2.6.35 does not state the oddness of the weight-zero GL2 system that the row attributes to it (P2). Corrections: the row's pages (1093-1094, not 1091-1093) and Lemma 7.1.9's (DGI) hypothesis. None of the fifteen seeded targets lies in changed or affected text. Automatic checks all pass; Suggested.lean elaborates with exit 0 and no output (it declares nothing); dependency check 0 problems; no layer or item removed; the previous review's two format notes are carried over as untouched text.",
+  "text": "56bc6e4f281d09cf",
+  "supplier_gaps": "add"
+ }
+}
