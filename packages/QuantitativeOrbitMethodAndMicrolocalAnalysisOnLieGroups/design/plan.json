@@ -4723,96 +4723,12 @@
   ],
   "gaps": [
     {
-      "slug": "cotlar-stein-strong",
-      "supplier": "PseudodifferentialOperators",
-      "section": "P5. Sobolev, Lp and Hölder mapping estimates (almost-orthogonality lemma)",
-      "needs": "for a countable family of bounded operators `T_j : V₁ → V₂` between Hilbert spaces with `sup_j Σ_k ‖T_j* T_k‖^{1/2} ≤ C` and `sup_j Σ_k ‖T_j T_k*‖^{1/2} ≤ C`, the finite partial sums converge in the strong operator topology, in any enumeration, to an operator of norm at most C; norm convergence is not part of the conclusion.",
-      "neededBy": [
-        "1.9"
-      ]
-    },
-    {
-      "slug": "local-plancherel",
-      "supplier": "AutomorphicSpectralTheory",
-      "section": "Layers 0–2: local spectral extension (Plancherel formula for real and p-adic reductive groups)",
-      "needs": "for a reductive group over ℝ, ℂ or a nonarchimedean local field of characteristic zero with a fixed Haar measure, the Plancherel measure μ on the tempered dual with `f(1) = ∫ tr π(f) dμ(π)` for every smooth compactly supported f.",
-      "neededBy": [
-        "4.2",
-        "4.4",
-        "5.10"
-      ]
-    },
-    {
-      "slug": "padic-plancherel-density",
-      "supplier": "AutomorphicSpectralTheory",
-      "section": "Layers 0–2: local spectral extension (Plancherel formula for real and p-adic reductive groups)",
-      "needs": "for a reductive group over a nonarchimedean local field of characteristic zero with a fixed Haar measure, on each component of the tempered dual induced from a square-integrable datum, the Plancherel measure of gap:local-plancherel is a bounded continuous density with respect to Haar measure on the compact torus of unitary unramified twists, divided by the finite stabilizer.",
-      "neededBy": [
-        "7.7"
-      ]
-    },
-    {
-      "slug": "tempered-xi-bounds",
-      "supplier": "AutomorphicSpectralTheory",
-      "section": "Layers 0–2: local estimates extension (Ξ-function, tempered coefficient bounds)",
-      "needs": "for a reductive group over ℝ, ℂ or a nonarchimedean local field of characteristic zero, with a maximal compact subgroup K (special maximal compact in the nonarchimedean case), Harish-Chandra's function Ξ and the Cowling–Haagerup–Howe bound `|⟨π(g)u, v⟩| ≤ Ξ(g) (dim K·u)^{1/2} (dim K·v)^{1/2} ‖u‖ ‖v‖` for K-finite vectors u, v of every tempered irreducible unitary π.",
-      "neededBy": [
-        "4.1",
-        "4.3"
-      ]
-    },
-    {
-      "slug": "kernel-spectral-expansion",
-      "supplier": "AutomorphicSpectralTheory",
-      "section": "4.7 Compact quotient discrete spectral specialization",
-      "needs": "for the compact quotients of §4.7 at a fixed central quotient and fixed finite level, every smooth two-variable kernel on the quotient has an absolutely convergent spectral expansion over the irreducible constituents of the discrete spectrum, convergent with all derivatives.",
-      "neededBy": [
-        "9.2"
-      ]
-    },
-    {
-      "slug": "polynomial-eigenvalue-count",
-      "supplier": "AutomorphicSpectralTheory",
-      "section": "4.7 Compact quotient discrete spectral specialization",
-      "needs": "for the compact quotients of §4.7 at a fixed central quotient and fixed finite level, `#{π : |λ_π| ≤ x} ≪ (1 + x)^A` for the irreducible constituents π counted with multiplicity, A depending on the group and the level.",
-      "neededBy": [
-        "9.2"
-      ]
-    },
-    {
-      "slug": "orbit-restriction-sobolev",
-      "supplier": "AutomorphicSpectralTheory",
-      "section": "4.7 Compact quotient discrete spectral specialization",
-      "needs": "for the compact quotients of §4.7 and a closed subgroup H whose orbit `[H]` in the quotient is closed, the restriction of smooth automorphic functions to `[H]` is bounded from a fixed Sobolev norm on the quotient to `L²([H])`, compatibly with differentiation along H.",
-      "neededBy": [
-        "9.2"
-      ]
-    },
-    {
-      "slug": "unitary-exponent-bound",
-      "supplier": "AutomorphicFormsOnReductiveGroups",
-      "section": "2.4 Temperedness, discrete series and Langlands quotients",
-      "needs": "for a real reductive group G, a bound, depending only on G, on the real parts of the Langlands exponents of all irreducible unitary representations.",
-      "neededBy": [
-        "2.3"
-      ]
-    },
-    {
       "slug": "vogan-minimal-ktype",
       "supplier": "AutomorphicFormsOnReductiveGroups",
       "section": "2.4 Temperedness, discrete series and Langlands quotients",
       "needs": "for a real reductive group G with maximal compact K, Vogan's minimal K-type estimate: every irreducible unitary π has a K-type τ with `|τ|² ≤ C(1 + |λ_π|²)` for the Casimir norm, C depending only on G.",
       "neededBy": [
         "2.4"
-      ]
-    },
-    {
-      "slug": "orthogonal-multiplicity-one",
-      "supplier": "GanGrossPrasadUnitaryGroups",
-      "section": "Scope and ownership (orthogonal endpoints of GanGrossPrasadUnitaryGroups, Part II): counterpart of §2.6",
-      "needs": "the counterpart of §2.6: over a local field of characteristic zero, for irreducible smooth representations π of G and σ of H (Casselman–Wallach at archimedean places), `dim Hom_H(π ⊗ σ̄, ℂ) ≤ 1`.",
-      "neededBy": [
-        "9.1"
       ]
     },
     {
@@ -4847,7 +4763,7 @@
       "slug": "induced-multiplicity-one",
       "supplier": "GanGrossPrasadUnitaryGroups",
       "section": "2.6 Multiplicity one in every relevant odd codimension",
-      "needs": "for codimension-one unitary and orthogonal pairs (G, H) over a p-adic field, a tempered irreducible π of G and a square-integrable representation τ of a Levi subgroup M = M_P of H, the full normalized induction `I = Ind_P^H τ` satisfies `dim Hom_H(π ⊗ Ī, ℂ) ≤ 1`, so each fibre of the inducing-datum map contains at most one π-distinguished tempered representation.",
+      "needs": "for codimension-one unitary and orthogonal pairs (G, H) over a p-adic field, a tempered irreducible π of G and a square-integrable representation τ of a Levi subgroup M = M_P of H, the full normalized induction `I = Ind_P^H τ` satisfies `dim Hom_H(π ⊗ Ī, ℂ) ≤ 1`, so each fibre of the inducing-datum map contains at most one π-distinguished tempered representation. GanGrossPrasadUnitaryGroups §3.11a states the bound by one for unitary pairs, split and nonsplit; this contract is for the rest: the same bound for orthogonal pairs.",
       "neededBy": [
         "7.5"
       ]
@@ -4856,7 +4772,7 @@
       "slug": "distinction-upper-semicontinuity",
       "supplier": "GanGrossPrasadUnitaryGroups",
       "section": "2.6 Multiplicity one in every relevant odd codimension",
-      "needs": "for codimension-one unitary and orthogonal pairs over a p-adic field and fixed tempered π of G, `σ ↦ dim Hom_H(π ⊗ σ̄, ℂ)` is upper semicontinuous on each family of tempered representations of H normally induced from unitary unramified twists of one square-integrable datum.",
+      "needs": "for codimension-one unitary and orthogonal pairs over a p-adic field and fixed tempered π of G, `σ ↦ dim Hom_H(π ⊗ σ̄, ℂ)` is upper semicontinuous on each family of tempered representations of H normally induced from unitary unramified twists of one square-integrable datum. GanGrossPrasadUnitaryGroups §3.11a states, for unitary pairs, that the dimension of `Hom_H(π ⊗ Ī_λ, ℂ)` for the full tempered inductions `I_λ = Ind_P^H(τ ⊗ λ)` does not depend on the unitary unramified character λ; this contract is for the rest: the statement for orthogonal pairs; on irreducible constituents the multiplicity need not be upper semicontinuous at reducible points, so the statement is about the full inductions.",
       "neededBy": [
         "7.5"
       ]
@@ -4872,37 +4788,10 @@
       ]
     },
     {
-      "slug": "local-spinor-images",
-      "supplier": "OrthogonalSpinGroups",
-      "section": "Layer 2: local topology, transvections, and local spinor norms (2F, anisotropic rows extended to every finite extension of ℚ_p)",
-      "needs": "for an anisotropic nondegenerate quadratic space V over a finite extension F_v of ℚ_p (so dim V ≤ 4), the image `θ_v(SO(V)(F_v)) ⊆ F_v^×/F_v^{×2}` of the spinor norm: the image of the norm group of `F_v(√(−disc V))`, of index 2, when dim V = 2, and all square classes when dim V is 3 or 4.",
-      "neededBy": [
-        "8.7"
-      ]
-    },
-    {
-      "slug": "global-spinor-image",
-      "supplier": "OrthogonalSpinGroups",
-      "section": "Layer 3: localization and adelic points",
-      "needs": "for a nondegenerate quadratic space V of dimension at least 3 over a number field F, Kneser's theorem that `θ(SO(V)(F))` consists of the classes of `c ∈ F^×` with `c ∈ θ_v(SO(V)(F_v))` for every place v.",
-      "neededBy": [
-        "8.7"
-      ]
-    },
-    {
-      "slug": "unitary-xi-polynomial-tail",
-      "supplier": "GanGrossPrasadUnitaryGroups",
-      "section": "2.7 Adjacent tempered integrability: polynomially weighted form",
-      "needs": "over ℝ or ℂ, for a codimension-one unitary pair H = U(W) ⊂ G = U(V) (split or nonsplit), there is η > 0 depending only on the pair with `∫_H Ξ_G(h) Ξ_H(h) |h|^η dh < ∞`, `|h| = max(‖R(h)‖, ‖R(h^{−1})‖)` the algebraic norm of §5.8.",
-      "neededBy": [
-        "6.3"
-      ]
-    },
-    {
       "slug": "orthogonal-xi-polynomial-tail",
       "supplier": "GanGrossPrasadUnitaryGroups",
       "section": "Scope and ownership (orthogonal endpoints of GanGrossPrasadUnitaryGroups, Part II): counterpart of §2.7, polynomially weighted form",
-      "needs": "the counterpart of gap:unitary-xi-polynomial-tail: over ℝ or ℂ, for a codimension-one special orthogonal pair H ⊂ G, there is η > 0 depending only on the pair with `∫_H Ξ_G(h) Ξ_H(h) |h|^η dh < ∞`, `|h|` the algebraic norm of §5.8.",
+      "needs": "the counterpart of §2.7a: over ℝ or ℂ, for a codimension-one special orthogonal pair H ⊂ G, there is η > 0 depending only on the pair with `∫_H Ξ_G(h) Ξ_H(h) |h|^η dh < ∞`, `|h|` the algebraic norm of §5.8.",
       "neededBy": [
         "6.3"
       ]
