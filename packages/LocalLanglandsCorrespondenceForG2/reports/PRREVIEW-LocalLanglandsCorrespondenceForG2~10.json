@@ -1,0 +1,34 @@
+{
+ "review": {
+  "status": "accepted",
+  "reviewer": "independent-review-PRREVIEW-LocalLanglandsCorrespondenceForG2~10",
+  "head": "fc900a80bcaad0e08ad6928fbaed5aa375c2b887",
+  "pr": 4856,
+  "folder": "LocalLanglandsCorrespondenceForG2",
+  "date": "2026-12-13",
+  "findings": 0,
+  "blocking": 0,
+  "corrections": 2,
+  "format_notes": 0,
+  "notes": "incremental re-review of 67 changed lines since a3c0f35. Checked: the previous finding R01 (repaired: the Steinberg vanishing at split PGO6 in sections 2.3 and 8.1 is now derived from part (a) of the lower-tower-parameters contract and the parameter Sym^6 of section 2.0; the fixed-vector computation and the absence of a cycle through Layer 8 were verified against GS, proof of Theorem 12.3 and Lemma 12.5); the previous small corrections and format note (citations of Arthur's local classification now EndoscopicTransferAndUnitaryTraceComparison 11.0g throughout, section labels of SmoothRepresentationsOfLocalGroupsPartII unified; the 24 inherited supplier contracts remain, carried as C01); every supplier citation of the changed passages resolved at this head, with MetaplecticAutomorphicForms 3.45b and EndoscopicTransferAndUnitaryTraceComparison 11.0g read; of the seeded sample only section 1.3 lies in a changed passage (a label change); 3 GS locators read. Automatic checks all pass; dependency check 0 problems; Suggested.lean elaborates with three sorry warnings and no error. The pull request's description read against the head: one small correction (C02).",
+  "text": "dd1f8c5adde33d27",
+  "supplier_gaps": "add",
+  "carried": {
+   "from": "fc900a80bcaad0e08ad6928fbaed5aa375c2b887",
+   "head": "fc900a80bcaad0e08ad6928fbaed5aa375c2b887",
+   "findings": 2,
+   "lines": 0,
+   "folders": [],
+   "corrections": true
+  },
+  "deferred": [
+   {
+    "id": "D01",
+    "severity": "",
+    "title": "C01: each of the 24 contracts has to become a new section at the end of the layer its contract line names, in the supplier it names, and the README then cites that section in place of the contract: - ",
+    "where": "new sections at the ends of the named layers of nine supplier roadmaps",
+    "raised": "PRREVIEW-LocalLanglandsCorrespondenceForG2~10"
+   }
+  ]
+ }
+}
