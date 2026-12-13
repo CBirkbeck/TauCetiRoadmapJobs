@@ -1,0 +1,17 @@
+{
+ "review": {
+  "status": "accepted",
+  "reviewer": "independent-review-PRREVIEW-RandomWalksConditionedToStayPositive~1",
+  "head": "dab38ba73bce1e698c1c29d28f690448edeafd38",
+  "pr": 5672,
+  "folder": "RandomWalksConditionedToStayPositive",
+  "date": "2026-12-13",
+  "findings": 0,
+  "blocking": 0,
+  "corrections": 0,
+  "format_notes": 2,
+  "notes": "Full review. All 13 sampled sections recomputed (fair sign walk for both conventions, convolution identity at n = 1, 2, survival constant, Rayleigh fixed-point integral, orders of the barrier bounds, the n = 1 counterexample). 17 locators checked in Aidekon, Aidekon-Shi, Boutaud-Maillard, Caravenna, Caravenna-Chaumont; the locators into Shi's notes are not verifiable (no legal copy read). 5 supplier citations resolved on main; dependency check 0 problems. Automatic checks all passed; Suggested.lean elaborates with sorry as the only warning; simp closes none of the 35 admitted theorems. One source error recorded (Aidekon (2.10) at small n). Two questions for the human reviewers (the link to Shi's notes; the largest-share source untested).",
+  "text": "85bd555aea86193b",
+  "supplier_gaps": "add"
+ }
+}
