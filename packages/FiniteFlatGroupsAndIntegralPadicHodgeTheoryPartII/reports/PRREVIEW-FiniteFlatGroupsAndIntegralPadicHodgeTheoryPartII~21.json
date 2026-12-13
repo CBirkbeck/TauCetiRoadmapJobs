@@ -1,0 +1,17 @@
+{
+ "review": {
+  "status": "accepted",
+  "reviewer": "independent-review-PRREVIEW-FiniteFlatGroupsAndIntegralPadicHodgeTheoryPartII~21",
+  "head": "233ef4875ea0667275608c40974701eaa02a92e7",
+  "pr": 4629,
+  "folder": "FiniteFlatGroupsAndIntegralPadicHodgeTheoryPartII",
+  "date": "2026-12-13",
+  "findings": 0,
+  "blocking": 0,
+  "corrections": 3,
+  "format_notes": 1,
+  "notes": "review of the change against main: 8 changed lines since 66d1f26. Checked the four VectorBundlesAndIsocrystals Layer 6 -> §6.7 citation rewrites against that README at this head and at the merge base (the unit 'Integral group torsors and Frobenius' sits unchanged in §6.7). Resolved every supplier citation of the changed Needs lines, the Layer 4 Dependencies and the scope paragraph (18 rows). Checked two other open pull requests that revise VectorBundlesAndIsocrystals: neither gives the unit a conflicting id. Dependency check: 0 problems. Suggested.lean elaborates with no message. Automatic checks: all passed. The adversarial table has computed rows for the cited dictionary and for §§4.3 and 5.1. The seeded sample lies outside the change and was not re-checked. One correction is on the change (three citations left as layer citations); two corrections and one format note are on untouched text; one question for the author.",
+  "text": "69812ba4dab92d92",
+  "supplier_gaps": "add"
+ }
+}
