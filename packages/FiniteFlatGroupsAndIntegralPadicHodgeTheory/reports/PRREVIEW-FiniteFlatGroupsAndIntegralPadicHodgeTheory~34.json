@@ -1,0 +1,17 @@
+{
+ "review": {
+  "status": "accepted",
+  "reviewer": "independent-review-PRREVIEW-FiniteFlatGroupsAndIntegralPadicHodgeTheory~34",
+  "head": "aa3a6a04ccca2b73a8f8c41039902cf65c2561a1",
+  "pr": 5289,
+  "folder": "FiniteFlatGroupsAndIntegralPadicHodgeTheory",
+  "date": "2026-12-13",
+  "findings": 0,
+  "blocking": 0,
+  "corrections": 0,
+  "format_notes": 2,
+  "notes": "incremental re-review of 0 changed lines since ad44e75. Checked the pull request's title and description against this head: 51 gap tokens removed in 14 consumers (35 citations in 13 consumers, 26 of new units and 9 of statements on main; 2 + 4 + 5 + 4 + 1 closed in consumers), 35 new units in 12 suppliers, 19 declarations not closed, 24 READMEs and 5 Suggested.lean files, the 11 new headings of this folder and the consumer citations of each; the notes on R07.4.15 and the older pins hold at the head. Automatic checks all passed; dependency check 0 problems; Suggested.lean elaborates with 7 sorry warnings only. The seeded sample falls in no changed passage. Two format notes carried (Needs lines of Checks; pin headings).",
+  "text": "1ef349070596fdd3",
+  "supplier_gaps": "add"
+ }
+}
