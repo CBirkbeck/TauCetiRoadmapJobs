@@ -1,0 +1,17 @@
+{
+ "review": {
+  "status": "accepted",
+  "reviewer": "independent-review-PRREVIEW-UniformWildKernelBounds~27",
+  "head": "233ef4875ea0667275608c40974701eaa02a92e7",
+  "pr": 4629,
+  "folder": "RiemannHypothesisForDirichletLFunctions/UniformWildKernelBounds",
+  "date": "2026-12-13",
+  "findings": 0,
+  "blocking": 0,
+  "corrections": 1,
+  "format_notes": 0,
+  "notes": "review of the change against main: 20 changed lines since 66d1f26. Checked: the ten repointed citations against AutomorphicGaloisRepresentationsPartII on main (§§AG2.0.3, AG2.0.4, AG2.5.12, AG2.6.6, AG2.6.9, AG2.6.10, AG2.6.27) and ModularityAndLanglandsExtensions §2.43, each for existence, title and hypotheses covering the use; 61 needs-line ids of the six touched sections (3.20, 3.23, 4.2, 4.4, 4.8, 5.7) resolved; seeded sample: 3.20, 4.2, 4.4 touched, no source locator in the changed lines; record kept (8 layers, no heading removed); automatic checks all passed, depcheck 0 problems; Suggested.lean unchanged, elaborates with no messages. One small correction: five single-section citations left at layer level, against the description.",
+  "text": "dfbd7069e7b88384",
+  "supplier_gaps": "add"
+ }
+}
