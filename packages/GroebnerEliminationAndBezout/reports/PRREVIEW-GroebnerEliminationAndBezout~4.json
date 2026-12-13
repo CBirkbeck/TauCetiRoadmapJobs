@@ -1,0 +1,17 @@
+{
+ "review": {
+  "status": "accepted",
+  "reviewer": "independent-review-PRREVIEW-GroebnerEliminationAndBezout~4",
+  "head": "f0db72c083c953cadaa0e1eca3c9fc1751966a8c",
+  "pr": 4774,
+  "folder": "GroebnerEliminationAndBezout",
+  "date": "2026-12-13",
+  "findings": 0,
+  "blocking": 0,
+  "corrections": 1,
+  "format_notes": 0,
+  "notes": "Full review of the head. Previous review had no finding to repair. Seeded sample of 15 targets: 19 open-access locators checked against the text (Fulton, Eder-Faugere, Liang, Aschenbrenner, Stacks Project), all correct; Cox-Little-O'Shea (both books), Becker-Weispfenning, von zur Gathen-Gerhard and Dube are paywalled and listed as not verifiable. Every Check recomputed (Groebner bases and quotient dimensions by an exact computation over the rationals). 71 library declarations confirmed at the pins; 12 supplier citations and 9 scope citations resolved on main. Suggested.lean elaborates with 20 sorry warnings only; one-tactic probe closes none. Dependency check: 0 problems. Automatic checks all passed. One small correction: the open-access citation of 1.2 supports the remainder-zero form of the criterion.",
+  "text": "44e19e6259f19f26",
+  "supplier_gaps": "add"
+ }
+}
