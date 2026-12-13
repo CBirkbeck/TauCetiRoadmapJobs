@@ -1,0 +1,17 @@
+{
+ "review": {
+  "status": "accepted",
+  "reviewer": "independent-review-PRREVIEW-PrismaticCohomology~5",
+  "head": "233ef4875ea0667275608c40974701eaa02a92e7",
+  "pr": 4629,
+  "folder": "PrismaticCohomology",
+  "date": "2026-12-13",
+  "findings": 0,
+  "blocking": 0,
+  "corrections": 2,
+  "format_notes": 0,
+  "notes": "review of the change against main: 4 changed lines since 66d1f26 (the citation of EnhancedDerivedSheaves E5:spectra-comparison narrowed to its section .1 in the Needs line of 2.24 and in the supplier row). Checked: the cited section at this head states eilenbergMacLane and moduleSpectra_equiv_derived for every commutative ring; every other supplier citation of the changed Needs line resolves (AInfCohomology AI.7.2, EnhancedDerivedSheaves E5:presentability.2 and E5:abstract.2, DerivedModuleAlgebra 1.1-1.9, DerivedDeRhamCohomology 1.10-1.23); the locators behind 2.24 opened (BS22 Lemma 8.4; Lur11 Construction 2.2.6, Remark 2.2.7, Warnings 2.2.8 and 2.2.10); none of the seeded sample lies in the changed passages; automatic checks all passed; depcheck 0 problems; Suggested.lean elaborates with four sorry warnings only; the title and description were read against the head. Two small corrections: AInfCohomology Lean names in the changed lines are declared nowhere (as on main), and untouched 2.24 should cite Lur11 Remark 2.2.7.",
+  "text": "56bc6e4f281d09cf",
+  "supplier_gaps": "add"
+ }
+}
