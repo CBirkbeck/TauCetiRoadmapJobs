@@ -1,0 +1,17 @@
+{
+ "review": {
+  "status": "accepted",
+  "reviewer": "independent-review-PRREVIEW-OrthogonalPolynomialsOnTheUnitCircle~4",
+  "head": "c75fecf87c52267f0da4fa07de95554da8e0adf9",
+  "pr": 3502,
+  "folder": "OrthogonalPolynomialsOnTheUnitCircle",
+  "date": "2026-12-13",
+  "findings": 0,
+  "blocking": 0,
+  "corrections": 2,
+  "format_notes": 0,
+  "notes": "incremental re-review of 44 changed lines since 6519e83: the previous small correction and two format notes are repaired; the new step of the route of 4.4 and the new sentences of Beyond this roadmap were recomputed (values in the table); the two reworded Simon locators read in the text; every pinned Tau Ceti file and roadmap section the new text names opened; Suggested.lean unchanged and elaborates with 26 sorry warnings; dependency check 0 problems; nothing changed outside the folder; one automatic form check set aside as a false positive; two small corrections on rewritten sentences.",
+  "text": "5e658aa1d20be461",
+  "supplier_gaps": "add"
+ }
+}
