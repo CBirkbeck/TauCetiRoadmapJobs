@@ -1,0 +1,28 @@
+{
+ "review": {
+  "status": "accepted",
+  "reviewer": "independent-review-PRREVIEW-DiamondsAndVStacksPartII~7",
+  "head": "0c812c733b7c6942a51ee2aea19efeaa08d34a9f",
+  "pr": 4629,
+  "folder": "DiamondsAndVStacksPartII",
+  "date": "2026-12-13",
+  "findings": 0,
+  "blocking": 0,
+  "corrections": 2,
+  "format_notes": 2,
+  "notes": "review of the change against main: 2 changed lines since 66d1f26. Checked: the one changed line (D10.1's Needs now cites AdicCoefficientsAndComparisons §L1.3), resolved at this head and compared with D10.1 on Spec O, Spec k, the affine line and the hypotheses; AGLR Definition 2.10 and Lemma 2.11 at their printed pages; sampled GLE Propositions 3.19 and 4.9 (the other sampled targets lie outside the change); the README record against the merge base (no heading or declaration removed); the dependency check (0 problems); elaboration of Suggested.lean (sorry the only warning); the automatic checks (all passed). One small correction on the description, one on the seven supplier gaps inherited from main (untouched text), two format notes on untouched text.",
+  "text": "6f50469ad132d90b",
+  "supplier_gaps": "add",
+  "carried": {
+   "from": "0c812c733b7c6942a51ee2aea19efeaa08d34a9f",
+   "head": "1d177b1f0ab1bf3696ad0d47aeee247c616364c3",
+   "findings": 1,
+   "lines": 18,
+   "folders": [
+    "DiamondsAndVStacksPartII"
+   ],
+   "corrections": true,
+   "onto": "ae5fef53d4aa4504cf6b62ea430f11d5d398f54f"
+  }
+ }
+}
