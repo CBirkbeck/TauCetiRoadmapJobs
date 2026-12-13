@@ -1,0 +1,17 @@
+{
+ "review": {
+  "status": "accepted",
+  "reviewer": "independent-review-PRREVIEW-NoncompactQuantumSymmetry~16",
+  "head": "233ef4875ea0667275608c40974701eaa02a92e7",
+  "pr": 4629,
+  "folder": "NoncompactQuantumSymmetry",
+  "date": "2026-12-13",
+  "findings": 0,
+  "blocking": 0,
+  "corrections": 5,
+  "format_notes": 1,
+  "notes": "review of the change against main: 45 changed lines since 66d1f26. Checked: the merge-base README against the head (no layer or item removed, retitled or renumbered; no statement changed); every Needs item of the new sections M3.1-M3.5 against P.3-P.5, Layers 3-5 and CompactGroups, SelfAdjointSpectralTheory, UnboundedOperators and VonNeumannAlgebras V4.0.Decomposition on main; the four re-pointed citations (M3.1, M3.2, M3.3, M3.5 anchor); recomputed the Galilei cocycle, the Bargmann conjugation and dual action, the invariant 2-forms, J_j uniqueness and time reversal. Seeded sample: only 'Nonzero Bargmann input masses' falls in an affected passage (two-body decomposition recomputed); the other 14 lie in untouched text. Automatic checks pass (flags of changes outside the folder, on the pull request's own 86 folders, set aside); dependency check 0 problems; Suggested.lean unchanged and elaborates with sorry warnings only. Five small corrections (two in the new Needs lines, three in untouched text including the inherited gap, now owned by CompactGroupsPartII 2.1) and one format note.",
+  "text": "56bc6e4f281d09cf",
+  "supplier_gaps": "add"
+ }
+}
