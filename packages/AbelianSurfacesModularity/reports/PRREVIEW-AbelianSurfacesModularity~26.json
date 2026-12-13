@@ -1,0 +1,17 @@
+{
+ "review": {
+  "status": "accepted",
+  "reviewer": "independent-review-PRREVIEW-AbelianSurfacesModularity~26",
+  "head": "233ef4875ea0667275608c40974701eaa02a92e7",
+  "pr": 4629,
+  "folder": "AbelianSurfacesModularity",
+  "date": "2026-12-13",
+  "findings": 0,
+  "blocking": 0,
+  "corrections": 1,
+  "format_notes": 2,
+  "notes": "review of the change against main: 4 changed lines since 66d1f26. Checked: the two changed lines of section 7.1, which now cite AutomorphicGaloisRepresentationsPartII sections AG2.0.4 and AG2.P.2 (both on main, unchanged by this pull request, and stating what 7.1 uses); every supplier citation in 7.1's Needs line (11 rows); this README's citations into the 11 other suppliers the pull request changes (all resolve at this head); the sampled target 7.1 against BCGP25 Lemmas 10.2.3-10.2.5 and Remark 10.2.6, pp. 212-215; the record against the merge base (no layer, heading or declaration removed); depcheck 0 problems; automatic checks all pass; Suggested.lean elaborates with exit 0 and no output; overlaps (#4856 conflicts in this README, order fixed by the description's merge-order block); the pull request's title and description. The other 14 sampled targets lie in untouched, unaffected text and were not re-checked. Remarks: C01 (untouched text: ten inherited supplier gaps), N01 (mixed layer and section citations of AutomorphicGaloisRepresentationsPartII in 7.1 and the contracts), N02 (untouched text: line-number locators).",
+  "text": "372b7d949c9c657d",
+  "supplier_gaps": "add"
+ }
+}
