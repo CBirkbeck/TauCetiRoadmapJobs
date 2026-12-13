@@ -1,0 +1,17 @@
+{
+ "review": {
+  "status": "accepted",
+  "reviewer": "independent-review-PRREVIEW-SurfaceGroupCharacterVarieties~17",
+  "head": "ff785d36631ada468298d0f3972451d44e246085",
+  "pr": 4629,
+  "folder": "SurfaceGroupCharacterVarieties",
+  "date": "2026-12-13",
+  "findings": 0,
+  "blocking": 0,
+  "corrections": 1,
+  "format_notes": 0,
+  "notes": "review of the change against main: 6 changed lines since 66d1f26. Checked the three re-pointed citations (ReductiveGroups §5.1 twice in §6.3, §5.3 in §6.4) against ReductiveGroups at this head, every cross-roadmap Needs item of §6.3 and §6.4, and BateMartinRohrle2005 Cor. 3.42 at its text. Both small corrections of the previous review are repaired on main. Seeded sample outside the changed and affected text. Automatic checks all passed (bare import Mathlib note only); depcheck 0 problems; Suggested.lean elaborates with 32 sorry warnings and no error; unchanged since the merge base. One small correction: the two supplier gaps inherited from main (adjoint-kernel, borel-tits) in untouched text.",
+  "text": "cf38fb8341dba008",
+  "supplier_gaps": "add"
+ }
+}
