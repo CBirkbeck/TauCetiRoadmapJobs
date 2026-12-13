@@ -1,0 +1,17 @@
+{
+ "review": {
+  "status": "accepted",
+  "reviewer": "independent-review-PRREVIEW-CompletedCohomologyAndLocalGlobalCompatibility~29",
+  "head": "1edf8c54e5c0def10abf6bb07f0bd6bb319843e4",
+  "pr": 5337,
+  "folder": "CompletedCohomologyAndLocalGlobalCompatibility",
+  "date": "2026-12-13",
+  "findings": 0,
+  "blocking": 0,
+  "corrections": 0,
+  "format_notes": 0,
+  "notes": "incremental re-review of 14 changed lines since 7c3a59e: seven Needs lines now cite IntegralHeckeAndGaloisDeterminants as §3a.1 and Layers 0–1 (the ids its headings carry, as on main); each resolved on main and states what is used (rank-two normalisation computed at level 11, l = 5: X² − X + 5 on both sides). Previous C01 repaired (KatoEulerSystems no longer lists §2.6 as a user). Sampled §4.10 checked against Pan §3.4 (Theorems 3.4.5–3.4.6, Corollary 3.4.12, Corollary 3.5.11); other sampled targets lie outside the change. Folder against main: the 12 lines already reviewed. Automatic checks all passed; depcheck 35 roadmaps, 172 edges, 0 problems; Suggested.lean elaborates with no error or warning; no file changed outside the pull request's own folders; title and description agree with the head.",
+  "text": "3455012d5bec29db",
+  "supplier_gaps": "add"
+ }
+}
