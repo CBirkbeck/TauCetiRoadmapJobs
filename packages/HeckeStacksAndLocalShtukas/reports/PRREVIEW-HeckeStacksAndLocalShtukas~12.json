@@ -1,0 +1,17 @@
+{
+ "review": {
+  "status": "accepted",
+  "reviewer": "independent-review-PRREVIEW-HeckeStacksAndLocalShtukas~12",
+  "head": "233ef4875ea0667275608c40974701eaa02a92e7",
+  "pr": 4629,
+  "folder": "HeckeStacksAndLocalShtukas",
+  "date": "2026-12-13",
+  "findings": 0,
+  "blocking": 0,
+  "corrections": 2,
+  "format_notes": 0,
+  "notes": "review of the change against main: 86 changed lines since 66d1f26. Word diff: only AG2.6 citation tokens re-pointed to AutomorphicGaloisRepresentationsPartII sections AG2.6.11-AG2.6.14. Each of the 43 lines checked against those sections on main; all land correctly except the Downstream consumers owner pointer (AG2.6.12 for the spectral action, which is in AG2.6.13: C01). Description sentence on single-section citations contradicted by nine remaining layer citations (C02). The HS4.2 Check line was recomputed (E=Q_11, l=5: 2 and 2^-1=3; FS IX.7.2 proof p.336 degree d to d+1). 125 supplier citations of the changed Needs lines resolved at this head, including the suppliers this pull request resections (VectorBundlesAndIsocrystals, AdicCoefficientsAndComparisons, EnhancedDerivedSheaves, ReductiveGroups), which keep their titles. Seeded sample: integral tensor generator (HS1.0), solid-dual Demazure generation (HS1.1), BunGAndNewtonStrata and VStackSheavesAndLisseCategories ids present; FS VII.4.3 p.263, IX.2.1 p.322, IX.5.1 proof p.328 read. Gate rerun: all 0 except the outside-folder count of the pull request's own folders (set aside). Depcheck: 35 roadmaps, 163 edges, 0 problems. lake env lean Suggested.lean: exit 0, no output (unchanged, declares nothing). No layer, item or declaration removed.",
+  "text": "69812ba4dab92d92",
+  "supplier_gaps": "add"
+ }
+}
