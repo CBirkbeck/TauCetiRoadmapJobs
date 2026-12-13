@@ -1,0 +1,17 @@
+{
+ "review": {
+  "status": "accepted",
+  "reviewer": "independent-review-PRREVIEW-DirectSummandsAndBigCohenMacaulay~12",
+  "head": "35182abda446d05cfddbb934df39af497668f0ad",
+  "pr": 5319,
+  "folder": "DirectSummandsAndBigCohenMacaulay",
+  "date": "2026-12-13",
+  "findings": 0,
+  "blocking": 0,
+  "corrections": 0,
+  "format_notes": 1,
+  "notes": "incremental re-review of 8 changed lines since 54e27d9. Checked: the three small corrections of the previous review (all repaired: regular system of parameters in 6.5; Layer 6 and 7 Dependencies and the SchemeAndStackFoundations contract; the description naming #4628 and #4629), the format note on extraction line numbers (not repaired, raised again); the changed sentence of 6.5 against ANDRE18B Remarques 2.6.1(4); 3 cross-roadmap citations of the changed lines resolved on main; the title and description against the folder's change from the merge base (four gaps of main accounted for, K0.8 citation, three statements stated here, conflicts with #4628 and #4629 confirmed by trial merge at the true merge base); no seeded target lies in the changed passages; automatic checks all passed; dependency check 0 problems; Suggested.lean elaborates with ten sorry warnings only and is unchanged.",
+  "text": "dc75695894270662",
+  "supplier_gaps": "add"
+ }
+}
