@@ -1,0 +1,17 @@
+{
+ "review": {
+  "status": "accepted",
+  "reviewer": "independent-review-PRREVIEW-EffectiveClassNumbers~10",
+  "head": "0c812c733b7c6942a51ee2aea19efeaa08d34a9f",
+  "pr": 4629,
+  "folder": "EffectiveClassNumbers",
+  "date": "2026-12-13",
+  "findings": 0,
+  "blocking": 0,
+  "corrections": 0,
+  "format_notes": 2,
+  "notes": "review of the change against main: 2 changed lines since 66d1f26. Checked: the one changed sentence (tail bound of §2.6 now cites EllipticCurves §3.4, which exists at this head and states a_q² ≤ 4q); the tail bound recomputed at N = 5077; BGZ85 p. 479 for the coefficient bound; Tau Ceti frobeniusTrace_sq_le_four_mul_card at the pin; EllipticCurveModularity R29.3.5 and R29.6 resolved; the folder is identical to the previously reviewed head; elaboration gives only ten sorry warnings; dependency check 0 problems; the automatic checks pass except the outside-folder rule, set aside because the other 86 folders are the pull request's own; the description agrees with the head. Two format notes (citation precision), none blocking.",
+  "text": "6f50469ad132d90b",
+  "supplier_gaps": "add"
+ }
+}
