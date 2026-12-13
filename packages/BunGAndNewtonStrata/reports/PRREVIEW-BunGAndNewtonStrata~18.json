@@ -1,0 +1,25 @@
+{
+ "review": {
+  "status": "accepted",
+  "reviewer": "independent-review-PRREVIEW-BunGAndNewtonStrata~18",
+  "head": "0c812c733b7c6942a51ee2aea19efeaa08d34a9f",
+  "pr": 4629,
+  "folder": "BunGAndNewtonStrata",
+  "date": "2026-12-13",
+  "findings": 0,
+  "blocking": 0,
+  "corrections": 2,
+  "format_notes": 1,
+  "notes": "review of the change against main: 12 changed lines since 66d1f26. Checked: the six rewritten citations of VectorBundlesAndIsocrystals (§4.2, §6.1) and the nine untouched supplier citations of the four changed sections resolve at this head and state what is used; sign of §1.20 recomputed against the supplier (inv −λ, 2/3 for λ=1/3); seeded sample where it falls in the change (§2.8, and §2.7 which changed lines cite) read in Fargues–Scholze at Theorem III.2.4 and Lemma III.2.6, plus Example III.4.4, Remark III.5.4 and Example V.3.1; the record (no heading or declaration removed); automatic checks all passed; dependency check 0 problems; Suggested.lean elaborates with sorry warnings only; description read against the head (one sentence does not hold for this folder, a small correction). Two small corrections (one on untouched text) and one format note on untouched text; none blocking.",
+  "text": "589eeed449879ac5",
+  "supplier_gaps": "add",
+  "carried": {
+   "from": "0c812c733b7c6942a51ee2aea19efeaa08d34a9f",
+   "head": "0c812c733b7c6942a51ee2aea19efeaa08d34a9f",
+   "findings": 1,
+   "lines": 0,
+   "folders": [],
+   "corrections": true
+  }
+ }
+}
