@@ -1,0 +1,17 @@
+{
+ "review": {
+  "status": "needs_changes",
+  "reviewer": "independent-review-PRREVIEW-RadicalPairs~1",
+  "head": "ab40ac5f192d030a17f36158bce95fa32b007121",
+  "pr": 5550,
+  "folder": "RadicalPairs",
+  "date": "2026-12-13",
+  "findings": 1,
+  "blocking": 1,
+  "corrections": 4,
+  "format_notes": 4,
+  "notes": "Full review. All eight sampled sections (1.1-4.2) computed in the adversarial table; Shorey-Tijdeman (Theorem 9.1 and proof, sections 7 and 9) and Lebowitz-Lockard (section 1, Theorems 5 and 6) read at their locators; five other cited texts could not be read (listed under Not verifiable). Ten library declarations opened at the pins. Suggested.lean elaborates with no warning; headline statements written in scratch elaborate with sorry only, which is the one finding (headlines absent from Suggested.lean). Dependency check: 0 problems. The two failed automatic checks are TeX form (format note). Overlap check against TameSzpiro, TruncatedCountingAndTheAbcConjecture, PrimeProductIntervals: nothing shared.",
+  "text": "9793e0601f61c7fd",
+  "supplier_gaps": "add"
+ }
+}
