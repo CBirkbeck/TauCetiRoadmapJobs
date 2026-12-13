@@ -1,0 +1,28 @@
+{
+ "review": {
+  "status": "accepted",
+  "reviewer": "independent-review-PRREVIEW-CrystallineLocalGlobalCompatibilityCM~6",
+  "head": "0c812c733b7c6942a51ee2aea19efeaa08d34a9f",
+  "pr": 4629,
+  "folder": "CrystallineLocalGlobalCompatibilityCM",
+  "date": "2026-12-13",
+  "findings": 0,
+  "blocking": 0,
+  "corrections": 2,
+  "format_notes": 0,
+  "notes": "review of the change against main: 12 changed lines since 66d1f26. Checked: the six retargeted citations against AutomorphicGaloisRepresentationsPartII §AG2.6.3 and §AG2.6.26 on main (13 cross-roadmap citations of the changed sections resolved); BLGGT Theorem 2.1.1(3)-(4), pp.33-34, read in the text; the seeded sample lies in untouched, unaffected text and was not rechecked; Suggested.lean unchanged and elaborates with sorry as the only warning; automatic checks all passed; dependency check 0 problems, no UPWARD or CYCLE; no layer, item or declaration removed. Two small corrections (the description has no entry for this folder; untouched SR.2 citation in section 4.4a), no finding.",
+  "text": "6f50469ad132d90b",
+  "supplier_gaps": "add",
+  "carried": {
+   "from": "0c812c733b7c6942a51ee2aea19efeaa08d34a9f",
+   "head": "a431ca6c6df58629f061bfdad66979f0d0ea92fc",
+   "findings": 1,
+   "lines": 14,
+   "folders": [
+    "CrystallineLocalGlobalCompatibilityCM"
+   ],
+   "corrections": true,
+   "onto": "6619a840c8b9b84099e6bcddb4311b6483837188"
+  }
+ }
+}
