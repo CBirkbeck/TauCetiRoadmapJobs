@@ -1,0 +1,29 @@
+{
+ "review": {
+  "status": "accepted",
+  "reviewer": "independent-review-PRREVIEW-LocalGaloisDeformationRingsPartII~11",
+  "head": "b9c2d6d753383b8e0cdfff7ce0ad4cf1a59ee9de",
+  "pr": 5289,
+  "folder": "LocalGaloisDeformationRingsPartII",
+  "date": "2026-12-13",
+  "findings": 0,
+  "blocking": 0,
+  "corrections": 1,
+  "format_notes": 0,
+  "notes": "incremental re-review of 4 changed lines since 25bb393. Checked: the changed sentence of 4.4 (crystalline invariants of the induced lift, rank 2 over K ⊗ E, recomputed for K = Q_p, E = K_2) and the sentence added to Scope and ownership, against HilbertModularVarietiesAndShimuraCurvesPartII §0.2 on main (weights {0,6} on both sides for F(5,0), p = 17; the très ramifiée case lies outside 4.4); both small corrections of the previous report repaired. GHLS17 Lemma 2.1.12 re-read; no seeded-sample target lies in the changed passages. Title and description read whole against the head: counts 52, 35 units in 12 suppliers, 24 README files, the rows and notes for this roadmap agree; one omission (the new ownership sentence), a small correction. Automatic checks all passed; dependency check 0 problems, no UPWARD or CYCLE; Suggested.lean unchanged, elaborates with the sorry warning only.",
+  "text": "a21c151a1bc0f768",
+  "supplier_gaps": "add",
+  "carried": {
+   "from": "b9c2d6d753383b8e0cdfff7ce0ad4cf1a59ee9de",
+   "head": "b9c2d6d753383b8e0cdfff7ce0ad4cf1a59ee9de",
+   "findings": 1,
+   "lines": 0,
+   "folders": [],
+   "corrections": true
+  },
+  "rewrote": {
+   "from": "a21c151a1bc0f768",
+   "to": "a21c151a1bc0f768"
+  }
+ }
+}
