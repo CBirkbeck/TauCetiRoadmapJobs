@@ -1,0 +1,28 @@
+{
+ "review": {
+  "status": "accepted",
+  "reviewer": "independent-review-PRREVIEW-ComplexMultiplicationAndExplicitReciprocity~15",
+  "head": "0c812c733b7c6942a51ee2aea19efeaa08d34a9f",
+  "pr": 4629,
+  "folder": "ComplexMultiplicationAndExplicitReciprocity",
+  "date": "2026-12-13",
+  "findings": 0,
+  "blocking": 0,
+  "corrections": 1,
+  "format_notes": 2,
+  "notes": "review of the change against main: 6 changed lines since 66d1f26. Checked the three re-pointed citations of AutomorphicGaloisRepresentationsPartII §AG2.0.4 against that section on main (statement, geometric Artin normalisation, the three API names), recomputed the Frobenius value of §4.1 for y²=x³−x at the prime above 5, read the §4.1 locators (MilneCM Prop 7.3, Thm 9.10, footnote 25; BT proof of Thm 1.1), resolved the other supplier citations of the changed unit, compared the README with the merge base (no layer or heading changed). Sample targets outside the change not re-read. Automatic checks all passed; depcheck 0 problems; Suggested.lean elaborates with sorry warnings only. Previous C01 not repaired and carried; two format notes on untouched text.",
+  "text": "6f50469ad132d90b",
+  "supplier_gaps": "add",
+  "carried": {
+   "from": "0c812c733b7c6942a51ee2aea19efeaa08d34a9f",
+   "head": "6619a840c8b9b84099e6bcddb4311b6483837188",
+   "findings": 1,
+   "lines": 8,
+   "folders": [
+    "ComplexMultiplicationAndExplicitReciprocity"
+   ],
+   "corrections": true,
+   "onto": "945a37746afc8da9f4bd70778336fc36a6261427"
+  }
+ }
+}
