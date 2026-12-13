@@ -1,0 +1,17 @@
+{
+ "review": {
+  "status": "accepted",
+  "reviewer": "independent-review-PRREVIEW-AdelicAlgebraicGroups~57",
+  "head": "1dbdbda5a8068cfc8f401b88763dabf2bab08b80",
+  "pr": 4856,
+  "folder": "AdelicAlgebraicGroups",
+  "date": "2026-12-13",
+  "findings": 0,
+  "blocking": 0,
+  "corrections": 0,
+  "format_notes": 0,
+  "notes": "incremental re-review of 51 changed lines since edc08cd: the previous finding R01 (motive from primitive invariants), corrections C01-C04 and notes N01-N02 are all repaired; section 2.9 recomputed on G_m, GL_2, U(1), U(2), G_a and the Heisenberg group; the sampled locator [BPCZ] 2.3.2-2.3.3 read at its text; the new citations of AnalyticNumberTheoryPartII 5.3g-5.3h and of ReductiveGroupsPartII RG2.3 resolved on main; live description read against the head; automatic checks all passed, depcheck 0 problems, Suggested.lean elaborates with sorry warnings only",
+  "text": "3fbc2f26880ff143",
+  "supplier_gaps": "add"
+ }
+}
