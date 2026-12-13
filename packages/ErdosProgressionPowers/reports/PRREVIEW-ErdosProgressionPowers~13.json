@@ -1,0 +1,17 @@
+{
+ "review": {
+  "status": "accepted",
+  "reviewer": "independent-review-PRREVIEW-ErdosProgressionPowers~13",
+  "head": "233ef4875ea0667275608c40974701eaa02a92e7",
+  "pr": 4629,
+  "folder": "ErdosProgressionPowers",
+  "date": "2026-12-13",
+  "findings": 0,
+  "blocking": 0,
+  "corrections": 1,
+  "format_notes": 0,
+  "notes": "review of the change against main: 6 changed lines since 66d1f26. Checked: the three changed lines (two citations EllipticCurves Layer 8 -> §8.4, one sentence of the Tau Ceti supplier contract) against EllipticCurves at this head, where §8.4 names the semistable algorithmic-Artin comparison; every supplier citation of §1.1's Needs line (12 rows, suppliers resolved at this head or on main); BS20 §2 (3) and §3.2 Lemmas 3.4-3.5; six Tau Ceti declarations at the pin; the previous review's four corrections, repaired on main. No target of the seeded sample lies in a changed or affected passage. Automatic checks all passed; dependency check 0 problems; elaboration gives the 8 sorry warnings only; the one-tactic probe fails on all 8 theorems. One small correction: three citations still name a layer where the description says single-section citations now name the section.",
+  "text": "cf38fb8341dba008",
+  "supplier_gaps": "add"
+ }
+}
