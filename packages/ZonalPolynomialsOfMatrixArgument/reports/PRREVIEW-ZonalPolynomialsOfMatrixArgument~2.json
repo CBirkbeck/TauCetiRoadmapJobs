@@ -1,0 +1,17 @@
+{
+ "review": {
+  "status": "needs_changes",
+  "reviewer": "independent-review-PRREVIEW-ZonalPolynomialsOfMatrixArgument~2",
+  "head": "43b436f8fa48cb6504b68aeb504fb762e83df15a",
+  "pr": 5621,
+  "folder": "ZonalPolynomialsOfMatrixArgument",
+  "date": "2026-12-13",
+  "findings": 2,
+  "blocking": 2,
+  "corrections": 2,
+  "format_notes": 3,
+  "notes": "Full re-review. Both findings and both corrections of the previous review are repaired. New findings, both in the proof routes added to 6.1: the Pieri route uses interpolation Jack polynomials that nothing provides (R01); the dual Cauchy route concludes from an eigen-equation whose eigenvalue does not separate partitions, e.g. (3,1,1,1) and (2,2,2) (R02). Statements recomputed with exact rational arithmetic: branching and zonal branching 184 cases each, Pieri 592, dual Cauchy 60, C(I) 184, trace sums 92, binomial coefficients 50, finite binomial forms 10, and the numerical Checks by hand. Sources: only Koev-Edelman (arXiv) could be read, 5 locators checked; Faraut-Koranyi, Muirhead, Gross-Richards, Forrester and Takemura not readable legally, so 14 of the 15 sampled targets were checked by computation only. Automatic checks all passed; dependency check 0 problems; Suggested.lean elaborates with 35 sorry warnings only; one-tactic probe closes none of the 35; 21 supplier citations resolved; copied definitions identical to the supplier's head.",
+  "text": "a75cdccef2490db4",
+  "supplier_gaps": "add"
+ }
+}
