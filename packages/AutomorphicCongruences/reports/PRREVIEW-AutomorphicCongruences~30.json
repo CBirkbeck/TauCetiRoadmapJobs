@@ -1,0 +1,28 @@
+{
+ "review": {
+  "status": "accepted",
+  "reviewer": "independent-review-PRREVIEW-AutomorphicCongruences~30",
+  "head": "0c812c733b7c6942a51ee2aea19efeaa08d34a9f",
+  "pr": 4629,
+  "folder": "AutomorphicCongruences",
+  "date": "2026-12-13",
+  "findings": 0,
+  "blocking": 0,
+  "corrections": 3,
+  "format_notes": 1,
+  "notes": "review of the change against main: 14 changed lines since 66d1f26. Checked: the eight narrowed supplier citations (AutomorphicGaloisRepresentationsPartII §§AG2.5.4, AG2.6.3; SerreModularityByCompatibleSystems §S6.3) resolved at this head and read for what §§1.8, 2.6, 3.2 use; seeded sample target §3.2 against FW (8 locators, printed pages 9, 14, 17-20); the folder and both supplier files are unchanged since the previously reviewed head 233ef48, so the previous small corrections stand (C01 uneven narrowing vs the description, C02 §3.2 Needs line, C03 21 inherited gaps, N01 anchor line). Automatic checks: only the inherited gaps and one anchor line; depcheck 0 problems; Suggested.lean elaborates with no message; trial merge with main clean; #5289 conflicts in one hunk, covered by the description's order rule.",
+  "text": "dbf05ac4edebb2f2",
+  "supplier_gaps": "add",
+  "carried": {
+   "from": "0c812c733b7c6942a51ee2aea19efeaa08d34a9f",
+   "head": "02b69c7bd40a5fe3aabc580bdd6faef64118fda8",
+   "findings": 2,
+   "lines": 4,
+   "folders": [
+    "AutomorphicCongruences"
+   ],
+   "corrections": true,
+   "onto": "d7859e592da54b8cf895c784a602f90786723458"
+  }
+ }
+}
