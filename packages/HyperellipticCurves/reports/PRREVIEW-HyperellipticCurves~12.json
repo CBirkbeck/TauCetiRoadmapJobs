@@ -1,0 +1,17 @@
+{
+ "review": {
+  "status": "accepted",
+  "reviewer": "independent-review-PRREVIEW-HyperellipticCurves~12",
+  "head": "233ef4875ea0667275608c40974701eaa02a92e7",
+  "pr": 4629,
+  "folder": "HyperellipticCurves",
+  "date": "2026-12-13",
+  "findings": 0,
+  "blocking": 0,
+  "corrections": 0,
+  "format_notes": 0,
+  "notes": "review of the change against main: 2 changed lines since 66d1f26. Checked the one changed clause of 3.4, which now cites EllipticCurves §4.5b.2, against that section and Layers 4.5a-4.5b at this head (supplier-citation table). Computed the patching and the odd-g defect law of 3.4 on y^2 = x^3 - 5^4 x, y^2 = x^3 - 6^4 x and y^2 + y = x^5 over Z. Checked Liu arXiv:2109.07318v3, Lemma 2.3 and Remark 2.5, p. 5, at its text. Both findings of the previous review are repaired on main. Dependency check: 0 problems. Elaboration: 16 sorry warnings only, and Suggested.lean is unchanged. The worker's gate passed; my own run's outside-folder flag on the PR's 86 other folders is a false positive. Description checked. Overlap with #5417, which leaves the line as on main and merges cleanly. The seeded sample falls outside the change and was not re-read.",
+  "text": "69812ba4dab92d92",
+  "supplier_gaps": "add"
+ }
+}
