@@ -1,0 +1,28 @@
+{
+ "review": {
+  "status": "accepted",
+  "reviewer": "independent-review-PRREVIEW-PeriodsAndSpecialValues~13",
+  "head": "a3c0f35179c91bcfb49fe5b2833e943d22ad1ab0",
+  "pr": 4856,
+  "folder": "PeriodsAndSpecialValues",
+  "date": "2026-12-13",
+  "findings": 0,
+  "blocking": 0,
+  "corrections": 1,
+  "format_notes": 2,
+  "notes": "incremental re-review of 34 changed lines since 70e094a. The previous review had no finding; its C01, C02, C03 and N01 are repaired, N02 and N03 are carried as format notes. One small correction in untouched text: PS.8.4 cites IntegralLattices milestone 5H, which that roadmap assigns to a Part II that is on neither main nor an open pull request. Checked: the rewritten vanishing sentence of PS.9.24 recomputed case by case; the new DG locators read at the text (section 1.1 with (1.1.5), Definition 1.4, (1.6.11)-(1.6.12), (2.1.2), printed pages); every roadmap citation of the 13 changed Needs lines resolved on main or at this head, one row each in the table of supplier citations; the seeded sample falls in untouched text and stands as in the previous review. Automatic checks: all passed; elaboration gives 13 sorry warnings only; depcheck 35 roadmaps, 179 edges, 0 problems. Pull-request text checked against the head for this folder.",
+  "text": "b3ec378a0df8e6fb",
+  "supplier_gaps": "add",
+  "carried": {
+   "from": "a3c0f35179c91bcfb49fe5b2833e943d22ad1ab0",
+   "head": "abf1e01e274dbbee63f05b261b22e87677b0137d",
+   "findings": 1,
+   "lines": 19,
+   "folders": [
+    "PeriodsAndSpecialValues"
+   ],
+   "corrections": true,
+   "onto": "10b9ffbc7a2c72d21f404d9d84b7d1de3c566081"
+  }
+ }
+}
