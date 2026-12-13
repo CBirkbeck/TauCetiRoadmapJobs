@@ -1,0 +1,37 @@
+{
+ "review": {
+  "status": "accepted",
+  "reviewer": "independent-review-PRREVIEW-AutomorphicSpectralTheory~34",
+  "head": "9b33c795ab29dace60cd249e7ce0b29d42fadb91",
+  "pr": 3027,
+  "folder": "AutomorphicSpectralTheory",
+  "date": "2026-12-13",
+  "findings": 0,
+  "blocking": 0,
+  "corrections": 2,
+  "format_notes": 5,
+  "notes": "incremental re-review of 45 changed lines since f9436a3. Checked: the previous small correction is repaired (automorphic_green on TauCeti.UpperHalfPlane.pointPairInvariant; old and new seed proved equal in a probe); the 13 declarations of the two In Tau Ceti lines opened at the pin; the changed needs lines resolved against AutomorphicLFunctionsAndLocalFactors and AnalyticNumberTheoryPartI on main and at the head; Yu22 locators of sampled 1.10a; Suggested.lean elaborates with two sorry warnings only; automatic checks all passed; depcheck 0 problems; live description read. Two small corrections (description omits the removed Suggested.lean definitions; six stale AL.3.10.1/AL.1.5.3 citations in main's text), five format notes.",
+  "text": "0e7472a12d56adf2",
+  "supplier_gaps": "add",
+  "carried": {
+   "from": "9b33c795ab29dace60cd249e7ce0b29d42fadb91",
+   "head": "bcd74abefef895c1bde07ba46cbd6b22150bc23a",
+   "findings": 2,
+   "lines": 14,
+   "folders": [
+    "AutomorphicSpectralTheory"
+   ],
+   "corrections": true,
+   "onto": "16104e4f74316e6f795d03a77eb7d5f3f3e8e1c3"
+  },
+  "deferred": [
+   {
+    "id": "D01",
+    "severity": "",
+    "title": "C01: the description's bullet \"`Suggested.lean` of the general roadmaps changes only in these: …\" has to name this folder's Lean change, and no `description.md` can carry it.",
+    "where": "the pull request description, once room is made under its 48,490-character limit",
+    "raised": "PRREVIEW-AutomorphicSpectralTheory~34"
+   }
+  ]
+ }
+}
