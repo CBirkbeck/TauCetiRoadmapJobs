@@ -1,0 +1,17 @@
+{
+ "review": {
+  "status": "accepted",
+  "reviewer": "independent-review-PRREVIEW-CharacterSumsOverFiniteFields~18",
+  "head": "9b33c795ab29dace60cd249e7ce0b29d42fadb91",
+  "pr": 3027,
+  "folder": "CharacterSumsOverFiniteFields",
+  "date": "2026-12-13",
+  "findings": 0,
+  "blocking": 0,
+  "corrections": 0,
+  "format_notes": 2,
+  "notes": "incremental re-review of 2 changed lines since 61d121e: the *Needs:* line of 1.4 now cites ClassicalArithmeticCompletion §4.19 by name (a change that came with a merge of main); the section was opened on main and at the head and states what 1.4 uses ((iii), (iv)); the sign formula recomputed at p = 3 and p = 5 against the pinned sum_range_cexp_two_pi_I_sq_div. Previous C01 repaired (the description names SieveMethodsAndPrimePatterns §0.10 as a new supplier); N01 and N02 carried as format notes. No seeded-sample target falls in the changed passage. Automatic checks all passed; dependency check 0 problems; Suggested.lean unchanged, elaborates with exit 0 and 35 sorry warnings only. Rosen (3.1a) not readable, as before.",
+  "text": "0e7472a12d56adf2",
+  "supplier_gaps": "add"
+ }
+}
