@@ -1,0 +1,17 @@
+{
+ "review": {
+  "status": "accepted",
+  "reviewer": "independent-review-PRREVIEW-ComplexComparisonPartII~57",
+  "head": "9b33c795ab29dace60cd249e7ce0b29d42fadb91",
+  "pr": 3027,
+  "folder": "ComplexComparisonPartII",
+  "date": "2026-12-13",
+  "findings": 0,
+  "blocking": 0,
+  "corrections": 0,
+  "format_notes": 2,
+  "notes": "incremental re-review of 4 changed lines since 382c87f: the Needs lines of LogSmooth (C5.5) and RegularSingular (C5.6) now cite CrystallineCohomology §CR.5.1, main's wording brought in by the merge; the heading and its paragraph on logarithmic differentials were opened on main and state what is used; four citation rows and two adversarial rows with computed values; no statement or Lean declaration changed; Suggested.lean elaborates with ten sorry warnings only; dependency check 0 problems; automatic checks all passed; the description needs no change; no seeded-sample target falls in the changed lines; two format notes carried from the previous review",
+  "text": "0e7472a12d56adf2",
+  "supplier_gaps": "add"
+ }
+}
