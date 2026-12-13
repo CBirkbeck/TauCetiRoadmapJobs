@@ -1,0 +1,17 @@
+{
+ "review": {
+  "status": "accepted",
+  "reviewer": "independent-review-PRREVIEW-HigherHidaAndColemanTheory~4",
+  "head": "1fc077c7c3e655319012b88d3dcd9f3aa7ad4aab",
+  "pr": 4629,
+  "folder": "HigherHidaAndColemanTheory",
+  "date": "2026-12-13",
+  "findings": 0,
+  "blocking": 0,
+  "corrections": 1,
+  "format_notes": 1,
+  "notes": "review of the change against main: 4 changed lines since 66d1f26. Checked: the three re-pointed citations (AdicCoefficientsAndComparisons L2.3, L2.7, L2.8) opened at this head with statements unchanged from the merge base and covering the use in 2.2; BP-Hida Lemmas 2.1.4-2.1.6 p. 7 read at the text; no seeded sample target lies in the changed text; previous review had no finding and the folder is unchanged since; automatic text checks all 0 (outside-folder set aside: the pull request's own folders); depcheck 0 problems; Suggested.lean elaborates with no warning and declares nothing. One small correction (ten supplier gaps inherited from main) and one format note, both on untouched text.",
+  "text": "1aea119d7836d76c",
+  "supplier_gaps": "add"
+ }
+}
