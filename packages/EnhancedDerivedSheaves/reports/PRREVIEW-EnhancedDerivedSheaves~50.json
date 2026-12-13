@@ -1,0 +1,28 @@
+{
+ "review": {
+  "status": "accepted",
+  "reviewer": "independent-review-PRREVIEW-EnhancedDerivedSheaves~50",
+  "head": "1fc077c7c3e655319012b88d3dcd9f3aa7ad4aab",
+  "pr": 4629,
+  "folder": "EnhancedDerivedSheaves",
+  "date": "2026-12-13",
+  "findings": 0,
+  "blocking": 0,
+  "corrections": 2,
+  "format_notes": 0,
+  "notes": "review of the change against main: 18 changed lines since 66d1f26. Checked the split of Layer E5:spectra-comparison into sections .1 and .2, the six citations pointed at one section, the two narrowed supplier rows, 10 source locators (HA and Stacks Cohomology on Sites) against the text, 3 supplier citations on main (GeneralizedCohomology G2.1-G2.7, G3.8-G3.9; BordismFormalGroups F6.5), the record against the merge base (no layer or item lost), the pull request text. Folder identical to the head of the previous review; its two small corrections stand (Needs line of section .1 incomplete; untouched pointer to E4.2 for completeSheaf). Automatic checks all passed; depcheck 0 problems; Suggested.lean elaborates with sorry warnings only.",
+  "text": "6f50469ad132d90b",
+  "supplier_gaps": "add",
+  "carried": {
+   "from": "1fc077c7c3e655319012b88d3dcd9f3aa7ad4aab",
+   "head": "e07e332ecd6d021d3a8cd2d6a4d9fd6c351c81d9",
+   "findings": 1,
+   "lines": 4,
+   "folders": [
+    "EnhancedDerivedSheaves"
+   ],
+   "corrections": true,
+   "onto": "139ae995913757f07d8e6123e372d014f445bd0f"
+  }
+ }
+}
