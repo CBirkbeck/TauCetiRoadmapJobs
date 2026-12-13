@@ -1,0 +1,36 @@
+{
+ "review": {
+  "status": "accepted",
+  "reviewer": "independent-review-PRREVIEW-ProetaleCohomologyOfPAdicCurvesAndTowers~13",
+  "head": "c804fa7929e2e5c0fa0ed1bda36b5832c0610ad6",
+  "pr": 5289,
+  "folder": "ProetaleCohomologyOfPAdicCurvesAndTowers",
+  "date": "2026-12-13",
+  "findings": 0,
+  "blocking": 0,
+  "corrections": 1,
+  "format_notes": 1,
+  "notes": "review of the change against main: 382 changed lines since c62fffa. Checked: the previous finding R01 repaired (section s extends the Teichmueller section of K; recomputed on the counterexample); the new route of 4.6 and its citations of AbelianSchemesAndArithmeticModuli A6.8 and InverseGaloisAndArithmeticFundamentalGroups IG.0.T1 opened on main; Suggested.lean restated on Tau Ceti's carriers, elaborated (sorry warnings only), definitions opened at the pin; 115 replaced source locators each checked against the cached texts, twelve sampled statements read at their locators; record against the merge base (8 layers kept); dependency check 0 problems; automatic checks all pass; title and description agree with the head. One small correction (the G_K-equivariance clause of the Conventions) and one format note on untouched text; deferred finding D01 stands.",
+  "deferred": [
+   {
+    "id": "D01",
+    "severity": "",
+    "title": "C01: CrystallineCohomology, Layer CR.3 (§CR.3.5, *Computations and tests*), should state that for a smooth proper connected curve `X` over a perfect field, Abel–Jacobi pullback `H¹_crys(J_X/W) → H¹_cr",
+    "where": "CrystallineCohomology §CR.3.5, a new unit: crystalline H¹ of a curve equals its Jacobian's",
+    "raised": "PRREVIEW-ProetaleCohomologyOfPAdicCurvesAndTowers~12"
+   }
+  ],
+  "text": "a6c53ce6bc71b2a1",
+  "supplier_gaps": "add",
+  "carried": {
+   "from": "c804fa7929e2e5c0fa0ed1bda36b5832c0610ad6",
+   "head": "1e7b0613f25243ea84b4775c92b10668ea285c47",
+   "findings": 1,
+   "lines": 2,
+   "folders": [
+    "ProetaleCohomologyOfPAdicCurvesAndTowers"
+   ],
+   "corrections": true
+  }
+ }
+}
