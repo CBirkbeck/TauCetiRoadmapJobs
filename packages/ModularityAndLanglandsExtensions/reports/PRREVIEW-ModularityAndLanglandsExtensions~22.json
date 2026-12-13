@@ -1,0 +1,17 @@
+{
+ "review": {
+  "status": "accepted",
+  "reviewer": "independent-review-PRREVIEW-ModularityAndLanglandsExtensions~22",
+  "head": "233ef4875ea0667275608c40974701eaa02a92e7",
+  "pr": 4629,
+  "folder": "ModularityAndLanglandsExtensions",
+  "date": "2026-12-13",
+  "findings": 0,
+  "blocking": 0,
+  "corrections": 2,
+  "format_notes": 1,
+  "notes": "review of the change against main: 22 changed lines since 66d1f26. Checked: the 11 repointed citations against AutomorphicGaloisRepresentationsPartII §§AG2.6.11–AG2.6.13 and SerreModularityByCompatibleSystems §§S7.6–S7.7 at this head (each exists and states what is used); 22 other supplier ids on the changed lines in 7 further roadmaps; the affected seeded targets §§1.2–1.3 against Khare–Wintenberger Theorem 10.1(ii) (HAL copy; the README's page locators refer to another version and were not verifiable); automatic checks all passed; dependency check 0 problems; Suggested.lean elaborates with sorry the only warning; other open revisions of this README do not touch the changed lines. Two small corrections and one format note, all on untouched text from main.",
+  "text": "56bc6e4f281d09cf",
+  "supplier_gaps": "add"
+ }
+}
