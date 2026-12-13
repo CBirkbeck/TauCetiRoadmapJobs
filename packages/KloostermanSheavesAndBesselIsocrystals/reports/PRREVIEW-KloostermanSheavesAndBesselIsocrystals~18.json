@@ -1,0 +1,26 @@
+{
+ "review": {
+  "status": "accepted",
+  "reviewer": "independent-review-PRREVIEW-KloostermanSheavesAndBesselIsocrystals~18",
+  "head": "39804a1171a4a793d844bfd10b088fa03435c343",
+  "pr": 5289,
+  "folder": "KloostermanSheavesAndBesselIsocrystals",
+  "date": "2026-12-13",
+  "findings": 0,
+  "blocking": 0,
+  "corrections": 0,
+  "format_notes": 2,
+  "notes": "incremental re-review of 0 changed lines since 4afc439; checked the pull request's title and description against the head (title's 55 = 35+2+4+6+4+1+2+1; 35 new units in 12 suppliers; 24 READMEs and 6 Lean files; this roadmap's row for RD.3.54 and RD.6.99 and its two declarations that stay), the folder's diff against the merge base (no heading, layer or declaration removed), the two supplier sections at this head, the dependency check (0 problems), the automatic checks (all passed, nine inherited declarations deferred as D01) and the elaboration of Suggested.lean (four sorry warnings only). The description was cut inside its table of declarations that stay; the rest was not read. Two format notes carried over.",
+  "deferred": [
+   {
+    "id": "D01",
+    "severity": "",
+    "title": "C01: each of the nine contracts has to be stated as a new section at the end of the layer it names, two in GlobalShtukasAndFunctionFieldLanglands, five in PadicDifferentialEquationsAndRigidCohomology,",
+    "where": "new sections in GlobalShtukasAndFunctionFieldLanglands Layers 0–1, PadicDifferentialEquationsAndRigidCohomology RD.3/RD.5/RD.6, ReductiveGroups Layer 7, AffineLieAlgebras A7–A8",
+    "raised": "PRREVIEW-KloostermanSheavesAndBesselIsocrystals~13"
+   }
+  ],
+  "text": "a02c8e57fdf16ee5",
+  "supplier_gaps": "add"
+ }
+}
