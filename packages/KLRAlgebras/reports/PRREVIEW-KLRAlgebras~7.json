@@ -1,0 +1,17 @@
+{
+ "review": {
+  "status": "accepted",
+  "reviewer": "independent-review-PRREVIEW-KLRAlgebras~7",
+  "head": "233ef4875ea0667275608c40974701eaa02a92e7",
+  "pr": 4629,
+  "folder": "KLRAlgebras",
+  "date": "2026-12-13",
+  "findings": 0,
+  "blocking": 0,
+  "corrections": 0,
+  "format_notes": 1,
+  "notes": "review of the change against main: 42 changed lines since 66d1f26. Checked the four sections cut from Layer 3 and their new Needs lines, the seven citations moved from Layer 3 to a section, and the README at the merge base item by item (nothing removed or renamed). Checked 11 source locators in the sample's 3.1-3.4 and 4.3 (Khovanov-Lauda I Props. 2.13, 2.16, 2.18, 2.19, Lemma 2.20, 3.2, Thm. 3.17; Rouquier 2-KM Lemma 3.13, Prop. 4.2; Khovanov-Lauda II Prop. 6, Cor. 7). Computed the A2 Serre identities of 3.4 in the polynomial representation for general parameters. Elaboration: 17 sorry warnings only. Dependency check: 0 problems. Automatic checks: the TODO in 0.1 and five Provenance names set aside as false positives. One format note (3.2 Needs omits its pointer to 4.1).",
+  "text": "69812ba4dab92d92",
+  "supplier_gaps": "add"
+ }
+}
