@@ -1,0 +1,17 @@
+{
+ "review": {
+  "status": "accepted",
+  "reviewer": "independent-review-PRREVIEW-HigherHidaAndColemanTheory~3",
+  "head": "233ef4875ea0667275608c40974701eaa02a92e7",
+  "pr": 4629,
+  "folder": "HigherHidaAndColemanTheory",
+  "date": "2026-12-13",
+  "findings": 0,
+  "blocking": 0,
+  "corrections": 1,
+  "format_notes": 1,
+  "notes": "review of the change against main: 4 changed lines since 66d1f26. Checked the rewrite of the AdicCoefficientsAndComparisons citations in the Needs line of section 2.2 and in the Layer 2 Dependencies (slugs to ids L2.3, L2.7, L2.8): the ids exist at this head, name the same sections with unchanged statements and cover the use, checked against BP-Hida Lemmas 2.1.4-2.1.6, p. 7. All 26 section citations on the changed lines resolve. The pull request's other changes to cited suppliers (SolidAnalyticRings 7.2-7.4, AutomorphicFormsOnReductiveGroups 6.7, LieHighestWeight) leave the cited sections unchanged. The seeded sample lies outside the change and was not reopened. Automatic checks rerun: all 0. The other folders of the pull request were flagged as changes outside the folder and set aside, since each is the pull request's own. Suggested.lean elaborates with no error or warning (0 declarations). depcheck: 0 problems. Ten supplier gaps inherited from main are one non-blocking correction.",
+  "text": "69812ba4dab92d92",
+  "supplier_gaps": "add"
+ }
+}
