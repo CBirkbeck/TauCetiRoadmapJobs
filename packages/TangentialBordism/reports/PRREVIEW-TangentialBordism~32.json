@@ -1,0 +1,17 @@
+{
+ "review": {
+  "status": "accepted",
+  "reviewer": "independent-review-PRREVIEW-TangentialBordism~32",
+  "head": "ff785d36631ada468298d0f3972451d44e246085",
+  "pr": 4629,
+  "folder": "TangentialBordism",
+  "date": "2026-12-13",
+  "findings": 0,
+  "blocking": 0,
+  "corrections": 2,
+  "format_notes": 1,
+  "notes": "review of the change against main: 10 changed lines since 66d1f26. Checked the five re-pointed citations of LieHighestWeight Layer 8 (now §8.5, and §§8.4–8.5 in 9.1's Needs) against LieHighestWeight §§8.4–8.5 and StringOrientation S1.5 at this head; every supplier citation of the changed sections 9.1 and 9.2 (10 resolved) and the pinned declarations on 9.2's Needs line; the untouched passages citing the same material; the seeded-sample targets in the change (9.1 against Baez §§3.4 and 4.2, printed pp. 30 and 39; 9.2 derived from S1.5 and §8.5, its computations redone); the merge-base record (no layer, heading or item removed); the pull request's text. Gate passed (the out-of-folder hits of a hand rerun are the pull request's own folders); dependency check 35 roadmaps, 150 edges, 0 problems; Suggested.lean elaborates with twelve sorry warnings only; one-tactic padding probe fails on all twelve. Two small corrections: the LieHighestWeight supplier row names only §8.4's title; untouched docstring says the compact Albert algebra is not at the pins, but TauCeti.CompactAlbertAlgebra is, and 9.2's frame transitivity elaborates against it. One untouched format note: three backticked names resolve nowhere.",
+  "text": "dfbd7069e7b88384",
+  "supplier_gaps": "add"
+ }
+}
