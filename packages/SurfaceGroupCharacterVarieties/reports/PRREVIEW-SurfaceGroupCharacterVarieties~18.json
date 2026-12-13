@@ -1,0 +1,17 @@
+{
+ "review": {
+  "status": "accepted",
+  "reviewer": "independent-review-PRREVIEW-SurfaceGroupCharacterVarieties~18",
+  "head": "0c812c733b7c6942a51ee2aea19efeaa08d34a9f",
+  "pr": 4629,
+  "folder": "SurfaceGroupCharacterVarieties",
+  "date": "2026-12-13",
+  "findings": 0,
+  "blocking": 0,
+  "corrections": 1,
+  "format_notes": 0,
+  "notes": "review of the change against main: 6 changed lines since 66d1f26. The three changed citations (ReductiveGroups §5.1 twice, §5.3 once, in the sketches of §§6.3-6.4) were resolved at this head and each section states what is used; adversarial rows computed on SL2 and GL2 instances; the seeded sample falls outside the changed and affected text; automatic checks all passed; depcheck 0 problems; Suggested.lean elaborates with 32 sorry warnings and no error. One small correction: two supplier gaps inherited from main in untouched text.",
+  "text": "69812ba4dab92d92",
+  "supplier_gaps": "add"
+ }
+}
