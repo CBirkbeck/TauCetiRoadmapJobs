@@ -1,0 +1,17 @@
+{
+ "review": {
+  "status": "accepted",
+  "reviewer": "independent-review-PRREVIEW-SpecialFunctionsSpheroidal~3",
+  "head": "8a0e6c73fccd5e7c2fe7c4961fa6be497e154edb",
+  "pr": 3535,
+  "folder": "SpecialFunctionsSpheroidal",
+  "date": "2026-12-13",
+  "findings": 0,
+  "blocking": 0,
+  "corrections": 0,
+  "format_notes": 1,
+  "notes": "incremental re-review of 137 changed lines since b6962eb. Checked: the previous format note (Needs lines of 6.3 and 6.4) is repaired; the three Tau Ceti definitions now consumed (Complex.sphericalBesselJ, Complex.sphericalBesselY, Complex.eulerIntegral) have at the pin f98bd9c the bodies of the removed local copies and of the suppliers on main; Tau Ceti's Abel identity for Sturm-Liouville equations applies in 2.4, 3.1 and 6.3 with the p the README names (computed); 9 supplier citations of the changed sections resolved on main; the sampled sections 2.4, 6.1, 6.3, 6.4 fall in the change and were checked; Suggested.lean elaborates with 31 sorry warnings and no error, no set_option; dependency check 0 problems, no UPWARD or CYCLE; no change outside the folder; pull request text agrees with the head. One automatic form check (a section comment followed only by #check lines) set aside as a false positive. One format note: Abel's identity is cited by file, not by declaration name.",
+  "text": "0829679ca929c4a2",
+  "supplier_gaps": "add"
+ }
+}
