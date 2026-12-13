@@ -1,0 +1,17 @@
+{
+ "review": {
+  "status": "accepted",
+  "reviewer": "independent-review-PRREVIEW-OrbitMeasuresOnAdelicGroups~14",
+  "head": "f9436a3c53339717a6989abc126c1d64833ef8a2",
+  "pr": 3027,
+  "folder": "RiemannHypothesisForDirichletLFunctions/OrbitMeasuresOnAdelicGroups",
+  "date": "2026-12-13",
+  "findings": 0,
+  "blocking": 0,
+  "corrections": 0,
+  "format_notes": 0,
+  "notes": "incremental re-review of 18 changed lines since 61d121e. Checked: the nine citations renumbered from ReductiveGroups §9D.1 to §9D.10 against ReductiveGroups at this head (§9D.10 is the section on unitary groups of Hermitian spaces and states what 4.1 (b) uses; §9D.1 is now groups of multiplicative type); 4.1 (b) computed at n = 1 over Q(i)/Q against §9D.10's Check; no previous finding to account for; the seeded sample falls in the change only at the Needs line of 4.1; automatic checks all passed; dependency check 0 problems; Suggested.lean elaborates with sorry as the only warning; description agrees with the head; nothing changed outside TauCetiRoadmap/.",
+  "text": "0e7472a12d56adf2",
+  "supplier_gaps": "add"
+ }
+}
