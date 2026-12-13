@@ -1,0 +1,17 @@
+{
+ "review": {
+  "status": "accepted",
+  "reviewer": "independent-review-PRREVIEW-DiversitiesAndTheirTightSpans~1",
+  "head": "d21c516c5e9c1f79bf90edc885bb31aa96964e03",
+  "pr": 5544,
+  "folder": "DiversitiesAndTheirTightSpans",
+  "date": "2026-12-13",
+  "findings": 0,
+  "blocking": 0,
+  "corrections": 2,
+  "format_notes": 4,
+  "notes": "Full review. All 15 sampled sections recomputed on small instances (two and three points, empty type, n = 1, 2) and read against BT12 (arXiv v5), BT14 (arXiv v3) and EP (arXiv v1): 38 locators, all found. The README's three departures from the sources (extra case and real-valued radii in 3.1, hypotheses of 5.1) verified as corrections of the sources. Automatic checks all passed; dependency check 0 problems; Suggested.lean elaborates with 13 sorry warnings only; one-tactic probe closes none of the 13 theorems; two downstream statements elaborated in scratch. Six Mathlib declarations opened at the pin. Journal numbering of EP not verifiable (paywalled).",
+  "text": "71600d056611acba",
+  "supplier_gaps": "add"
+ }
+}
