@@ -1,0 +1,17 @@
+{
+ "review": {
+  "status": "accepted",
+  "reviewer": "independent-review-PRREVIEW-AdicCoefficientsAndComparisons~6",
+  "head": "0c812c733b7c6942a51ee2aea19efeaa08d34a9f",
+  "pr": 4629,
+  "folder": "AdicCoefficientsAndComparisons",
+  "date": "2026-12-13",
+  "findings": 0,
+  "blocking": 0,
+  "corrections": 3,
+  "format_notes": 2,
+  "notes": "review of the change against main: 201 changed lines since 66d1f26. Checked: the previous review's finding R01 (repaired: SchemeSupport.adic and the regular-adic sentence moved to L2.11; L3.5 and L4.2 need §L2.11; no cycle between L2.10 and L2.11) and its remarks (C01, C02, N01 repaired; three untouched-text corrections carried over); the 32 numbered headings and 32 rewritten Needs paragraphs of L0-L5 against 59 supplier-citation rows resolved on main (EnhancedDerivedSheaves at this head); 7 [ECD] locators read at the text (Definition 26.1, Propositions 26.2, 27.4, 27.5, 27.7, the openings of sections 26 and 27); 9 Tau Ceti declarations opened at the pin; adversarial table of 11 rows with computed values; the description against the head. Automatic checks: all passed in the worker's run; depcheck 0 problems; Suggested.lean elaborates with three sorry warnings only. Not reproduced: the description's check_sections.py figures (script not in the repository).",
+  "text": "b7c3fabf0fd6a864",
+  "supplier_gaps": "add"
+ }
+}
