@@ -1,0 +1,17 @@
+{
+ "review": {
+  "status": "accepted",
+  "reviewer": "independent-review-PRREVIEW-EffectiveClassNumbers~9",
+  "head": "233ef4875ea0667275608c40974701eaa02a92e7",
+  "pr": 4629,
+  "folder": "EffectiveClassNumbers",
+  "date": "2026-12-13",
+  "findings": 0,
+  "blocking": 0,
+  "corrections": 0,
+  "format_notes": 2,
+  "notes": "review of the change against main: 2 changed lines since 66d1f26. Checked the one changed sentence (§2.6 tail bound, Hasse now cited as EllipticCurves §3.4): §3.4 exists at this head and states a_q^2 <= 4q (Tau Ceti frobeniusTrace_sq_le_four_mul_card at the pin); tail-bound values computed for E5077; BGZ85 §4 (10)-(14) and Table 2 locators of §§2.5-2.6 re-read; the other sampled targets lie in untouched, unaffected text. Merge-base record kept (6 layers, 0 removed or retitled, Suggested.lean unchanged). Worker's checks pass; dependency check 0 problems; Suggested.lean elaborates with only the ten sorry warnings; nothing changed outside the pull request's named folders; the overlap with #5417 is clean. Two format notes: cite R29.3.5 for F_E, and cite R29.6's coefficient bound.",
+  "text": "cf38fb8341dba008",
+  "supplier_gaps": "add"
+ }
+}
