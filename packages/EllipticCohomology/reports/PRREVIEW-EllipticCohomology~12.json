@@ -1,0 +1,26 @@
+{
+ "review": {
+  "status": "needs_changes",
+  "reviewer": "independent-review-PRREVIEW-EllipticCohomology~12",
+  "head": "233ef4875ea0667275608c40974701eaa02a92e7",
+  "pr": 4629,
+  "folder": "EllipticCohomology",
+  "date": "2026-12-13",
+  "findings": 1,
+  "blocking": 1,
+  "corrections": 3,
+  "format_notes": 1,
+  "notes": "review of the change against main: 193 changed lines since 66d1f26. Checked the 16 new section headings, every rewritten Needs paragraph (19 with supplier citations resolved on main, one table row per section and cited roadmap), the moved analytic-comparison (1.6) and Landweber (2.6) blocks, and the description against the head. Sample: Goerss §§1.3-1.4, 3.1-3.3, 4.3, 4.5 and Theorems 1.2, 3.6, 4.13; Bauer §3; CDvN §4.1; ABGHR 4.2, 4.8, 4.9, 5.2; AHR 12.1, 12.3; Devalapurkar 3.1, 3.2, 3.5; DFHH not readable. Automatic checks all passed; depcheck 0 problems; Suggested.lean unchanged, elaborates with two sorry warnings. R01 (P2): 1.2's Z[1/6] duality needs 1.3-1.4's presentation, which needs 1.2. C01 id clash with #5314 (E2.6, E5.1-E5.3); C02 Goerss §3.1 locator; C03 description ordering sentence; N01 Checks of 5.2 test 5.1.",
+  "text": "cf38fb8341dba008",
+  "supplier_gaps": "add",
+  "deferred": [
+   {
+    "id": "D01",
+    "severity": "",
+    "title": "C01: The clash is confirmed at #5314's head: - #5314 adds Layer 2 item 6 (all-height Morava E-theory) after the local E∞ block, and Layer 5 items 1–3 (R-lines, Thom R-modules, multiplicative Thom R-mo",
+    "where": "the rebase of whichever of #4629 and #5314 merges second",
+    "raised": "PRREVIEW-EllipticCohomology~12"
+   }
+  ]
+ }
+}
