@@ -1,0 +1,17 @@
+{
+ "review": {
+  "status": "accepted",
+  "reviewer": "independent-review-PRREVIEW-SolidAnalyticRings~6",
+  "head": "ff785d36631ada468298d0f3972451d44e246085",
+  "pr": 4629,
+  "folder": "SolidAnalyticRings",
+  "date": "2026-12-13",
+  "findings": 0,
+  "blocking": 0,
+  "corrections": 1,
+  "format_notes": 2,
+  "notes": "review of the change against main: 8 changed lines since 66d1f26; the four re-pointed citations of EnhancedDerivedSheaves E5:spectra-comparison.1 and .2 checked against the supplier at this head (9 supplier citations of §6.4 and the contracts resolved); locators of the changed lines (W paragraph 2.2, Bosco Proposition A.3) and the seeded sample where it falls in affected text (§2.1, §2.3) checked at the printed pages; the other 13 sample targets are in unaffected text; depcheck 0 problems; elaboration exit 0 with sorry warnings only; automatic checks all passed (notes: bare import Mathlib; two inherited gaps, raised as an untouched-text correction); no change outside the pull request's own folders",
+  "text": "cf38fb8341dba008",
+  "supplier_gaps": "add"
+ }
+}
