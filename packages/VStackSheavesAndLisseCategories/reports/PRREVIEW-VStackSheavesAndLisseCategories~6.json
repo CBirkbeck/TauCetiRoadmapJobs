@@ -1,0 +1,17 @@
+{
+ "review": {
+  "status": "accepted",
+  "reviewer": "independent-review-PRREVIEW-VStackSheavesAndLisseCategories~6",
+  "head": "ff785d36631ada468298d0f3972451d44e246085",
+  "pr": 4629,
+  "folder": "VStackSheavesAndLisseCategories",
+  "date": "2026-12-13",
+  "findings": 0,
+  "blocking": 0,
+  "corrections": 2,
+  "format_notes": 0,
+  "notes": "review of the change against main: 16 changed lines since 66d1f26. Checked: the eight rewritten citations (VectorBundlesAndIsocrystals §3.1, §4.3, §6.1; AdicCoefficientsAndComparisons §§L0.1-L0.3) and every other cross-roadmap citation in the Needs lines of the changed sections VS1.3, VS1.5 and VS3.1-VS3.3 resolve at this head and state what is used (44 rows); no layer, heading, statement or Lean declaration changed, and Suggested.lean is identical to the merge base; 17 FS and SW locators of the targets with changed Needs lines checked against the text; the seeded sample lies outside the changed lines; dependency check 0 problems; elaboration exit 0 with three sorry warnings; automatic text checks pass; overlap check against Part II, HeckeStacksAndLocalShtukas, DiamondSixOperations and DiamondEtaleCohomology finds nothing shared. Two small corrections (Layer 2 citations left at layer level contrary to the description; an untouched FS page count) and one question (Ẑ^p against AdicCoefficientsAndComparisons coefficient pairs).",
+  "text": "dfbd7069e7b88384",
+  "supplier_gaps": "add"
+ }
+}
