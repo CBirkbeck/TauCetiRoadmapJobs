@@ -1,0 +1,28 @@
+{
+ "review": {
+  "status": "accepted",
+  "reviewer": "independent-review-PRREVIEW-ModularityAndLanglandsExtensions~24",
+  "head": "a3c0f35179c91bcfb49fe5b2833e943d22ad1ab0",
+  "pr": 4856,
+  "folder": "ModularityAndLanglandsExtensions",
+  "date": "2026-12-13",
+  "findings": 0,
+  "blocking": 0,
+  "corrections": 2,
+  "format_notes": 2,
+  "notes": "incremental re-review of 74 changed lines since 49e29ba: all are main's rewrite of needs-line citations (supplier roadmap and layer named in full) and the corrected ModularCurves citation in the body of 2.23, merged in; the folder differs from main by the same 23 lines as before. Checked: the previous C01 (repaired) and N01 (kept); every supplier citation of the needs lines of the 37 changed sections (96 rows, 84 section-roadmap pairs), each against its supplier's headings; the sampled targets 2.23, 2.24 and 4.21, changed in a citation only; the automatic checks (all passed), the dependency check (0 problems, no UPWARD or CYCLE) and the elaboration of Suggested.lean (sorry the only warning); the live description against the head. Two small corrections (the supplier contracts keep the label AS.6 for AutomorphicSpectralTheory Layer 6; two needs items, in 2.17 and 3.3, name a supplier that does not state the item) and two format notes (the contracts omit LocalGaloisDeformationRings 3.4; 2.23 cites ModularForms 10B where the genus formula is 10A), on untouched text.",
+  "text": "6acbe9434d6906cd",
+  "supplier_gaps": "add",
+  "carried": {
+   "from": "a3c0f35179c91bcfb49fe5b2833e943d22ad1ab0",
+   "head": "fc900a80bcaad0e08ad6928fbaed5aa375c2b887",
+   "findings": 2,
+   "lines": 12,
+   "folders": [
+    "ModularityAndLanglandsExtensions"
+   ],
+   "corrections": true,
+   "onto": "9f54525be1cb6dae22e773e779d70f54dc21dec8"
+  }
+ }
+}
