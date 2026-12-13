@@ -1,0 +1,28 @@
+{
+ "review": {
+  "status": "accepted",
+  "reviewer": "independent-review-PRREVIEW-CurvesOverFiniteFields~12",
+  "head": "0c812c733b7c6942a51ee2aea19efeaa08d34a9f",
+  "pr": 4629,
+  "folder": "CurvesOverFiniteFields",
+  "date": "2026-12-13",
+  "findings": 0,
+  "blocking": 0,
+  "corrections": 1,
+  "format_notes": 0,
+  "notes": "review of the change against main: 6 changed lines since 66d1f26. Checked: the three changed citations (EllipticCurves §§3.2, 3.3, 3.5) resolve at this head and state what is used, with the Tau Ceti declarations opened at the pin; adversarial rows computed for the cited statements; the previous review's small correction C01 is not repaired and is raised again as C01; automatic checks all passed, depcheck 0 problems, Suggested.lean elaborates with 22 sorry warnings only; layers and declarations unchanged; trial merge with #5417 clean. The seeded sample lies in untouched text except 4.2 and was not re-checked against sources.",
+  "text": "6f50469ad132d90b",
+  "supplier_gaps": "add",
+  "carried": {
+   "from": "0c812c733b7c6942a51ee2aea19efeaa08d34a9f",
+   "head": "ae5fef53d4aa4504cf6b62ea430f11d5d398f54f",
+   "findings": 1,
+   "lines": 6,
+   "folders": [
+    "CurvesOverFiniteFields"
+   ],
+   "corrections": true,
+   "onto": "a431ca6c6df58629f061bfdad66979f0d0ea92fc"
+  }
+ }
+}
