@@ -1,0 +1,29 @@
+{
+ "review": {
+  "status": "accepted",
+  "reviewer": "independent-review-PRREVIEW-DeformationAndDerivedPatchingAlgebra~26",
+  "head": "e12f7ae1ccdc621bb3ac4ed11e5fc45b8965c7fd",
+  "pr": 5277,
+  "folder": "DeformationAndDerivedPatchingAlgebra",
+  "date": "2026-12-13",
+  "findings": 0,
+  "blocking": 0,
+  "corrections": 1,
+  "format_notes": 1,
+  "notes": "incremental re-review of 0 changed lines since f57e67f; this round checked the title and description against the head: file, unit and gap counts (28 files, 24 READMEs, 4 Lean; 35 units in 16 suppliers; 37 closures) agree, the folder's change against main (sections 4.8, 4.9, two corrected sentences, one consumer sentence, two references) is stated; trial merges with the present heads of #3027 (clean, identical wording: the description's conflict sentence is out of date, C01) and #5289 (References list only, as stated); the Checks of 4.8 and 4.9 recomputed; new citation of sections 5.2-5.8 from GL2ModularityLifting resolved; none of the 15 seeded targets lies in changed text; automatic checks all passed, dependency check 0 problems, Suggested.lean elaborates with 18 sorry warnings only.",
+  "text": "9462c7bad1329acf",
+  "supplier_gaps": "add",
+  "carried": {
+   "from": "e12f7ae1ccdc621bb3ac4ed11e5fc45b8965c7fd",
+   "head": "e12f7ae1ccdc621bb3ac4ed11e5fc45b8965c7fd",
+   "findings": 1,
+   "lines": 0,
+   "folders": [],
+   "corrections": true
+  },
+  "rewrote": {
+   "from": "9462c7bad1329acf",
+   "to": "9462c7bad1329acf"
+  }
+ }
+}
