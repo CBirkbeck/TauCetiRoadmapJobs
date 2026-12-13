@@ -1,0 +1,31 @@
+{
+ "review": {
+  "status": "accepted",
+  "reviewer": "independent-review-PRREVIEW-PadicDifferentialEquationsAndRigidCohomology~26",
+  "head": "cc87d7251de2626a9bd14544643831a7ac5106aa",
+  "pr": 5289,
+  "folder": "PadicDifferentialEquationsAndRigidCohomology",
+  "date": "2026-12-13",
+  "findings": 0,
+  "blocking": 0,
+  "corrections": 1,
+  "format_notes": 1,
+  "notes": "incremental re-review of 26 changed lines since 06d96a8: the overview sentence, the closing sentences of RD.2.31-RD.2.33 and eight quoted headings checked against NoncommutativeAndEquivariantIwasawa F.6.1-F.6.2 on main (7 supplier citations resolved); 4 source locators read beside the changed sentences (Kedlaya-LMT Theorems 1.1, 6.12, 6.13; Kedlaya-Finiteness Theorem 5.1.2); title and description checked against the head (unit and file counts, the sentence on this folder, the notes on RD.7.23, RD.6.97 and RD.5.40); previous C01-C03 repaired, N01 carried; automatic checks all passed; elaboration of Suggested.lean: 14 sorry warnings, no error; dependency check 0 problems; adversarial table of 6 rows with computed values.",
+  "text": "00768c065fecb66c",
+  "supplier_gaps": "add",
+  "carried": {
+   "from": "cc87d7251de2626a9bd14544643831a7ac5106aa",
+   "head": "770c4ffe320b89407cd7365ed2606a3c05a7e0ff",
+   "findings": 1,
+   "lines": 14,
+   "folders": [
+    "PadicDifferentialEquationsAndRigidCohomology"
+   ],
+   "corrections": true
+  },
+  "rewrote": {
+   "from": "bd85425d75906f9d",
+   "to": "00768c065fecb66c"
+  }
+ }
+}
