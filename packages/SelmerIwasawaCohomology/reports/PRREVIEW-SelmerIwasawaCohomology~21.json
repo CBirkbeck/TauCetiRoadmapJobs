@@ -1,0 +1,28 @@
+{
+ "review": {
+  "status": "accepted",
+  "reviewer": "independent-review-PRREVIEW-SelmerIwasawaCohomology~21",
+  "head": "3d2f4bb661c72c8ddfce3c3a286afb7a84368e7a",
+  "pr": 5277,
+  "folder": "SelmerIwasawaCohomology",
+  "date": "2026-12-13",
+  "findings": 0,
+  "blocking": 0,
+  "corrections": 4,
+  "format_notes": 1,
+  "notes": "incremental re-review of 18 changed lines since 7dd32de: eight Needs lines re-pointed from DerivedModuleAlgebra §1.T.1 to seven Tau Ceti tower declarations (each opened at the pin, hypotheses compared with the uses in §§0.7, 0.8, 2.20), the §3.6 Needs item, and the §3.15 remark now pointing to §3.23. Previous review had no findings; its C01 (description, #3403) and C02 (§3.15 remark) are repaired, C03-C05 and N01 are carried, one new small correction on the supplier contracts. No seeded-sample statement changed; no source locator added. Live description read against the head. Automatic checks all passed; depcheck 35 roadmaps, 154 edges, 0 problems; Suggested.lean unchanged and elaborates with six sorry warnings only.",
+  "text": "882815adec379b53",
+  "supplier_gaps": "add",
+  "carried": {
+   "from": "3d2f4bb661c72c8ddfce3c3a286afb7a84368e7a",
+   "head": "2925046d91cd5669587cd1391b41b31b978de22e",
+   "findings": 4,
+   "lines": 16,
+   "folders": [
+    "SelmerIwasawaCohomology"
+   ],
+   "corrections": true,
+   "onto": "2868e6a0872e132875782d76e4f9fdc6abc25013"
+  }
+ }
+}
