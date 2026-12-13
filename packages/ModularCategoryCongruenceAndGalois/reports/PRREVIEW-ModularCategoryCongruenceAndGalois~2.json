@@ -1,0 +1,17 @@
+{
+ "review": {
+  "status": "needs_changes",
+  "reviewer": "independent-review-PRREVIEW-ModularCategoryCongruenceAndGalois~2",
+  "head": "54ee0cb41981977d5ffe218ebf0219e57caa5db9",
+  "pr": 5627,
+  "folder": "ModularCategoryCongruenceAndGalois",
+  "date": "2026-12-13",
+  "findings": 3,
+  "blocking": 3,
+  "corrections": 5,
+  "format_notes": 2,
+  "notes": "Full review. Seeded sample 0.1 and 0.2 and 17 further locators checked against arXiv texts of Dong-Lin-Ng (v7), Ng-Schauenburg 2010 (v3) and 2007 (v3); the published DLN pages could not be read. Lift relations, level divisibility and the Galois formula recomputed on the semion and Fibonacci categories. Nine cross-roadmap citations resolved on main; dependency check shows 0 problems. The one failed automatic check (no Suggested.lean in the folder) is real and is R01; a scratch statement of two Layer 2 theorems elaborates at the pins. R02: projective-representation class restated instead of citing RepresentationTheory/InductionRestriction 7.2. R03: general-field S-matrix/Verlinde/Gauss-sum identities have no statement and no owner.",
+  "text": "becf306359297bbb",
+  "supplier_gaps": "add"
+ }
+}
