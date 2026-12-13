@@ -1,0 +1,17 @@
+{
+ "review": {
+  "status": "accepted",
+  "reviewer": "independent-review-PRREVIEW-CompletedCohomologyAndLocalGlobalCompatibility~30",
+  "head": "3d2f4bb661c72c8ddfce3c3a286afb7a84368e7a",
+  "pr": 5277,
+  "folder": "CompletedCohomologyAndLocalGlobalCompatibility",
+  "date": "2026-12-13",
+  "findings": 0,
+  "blocking": 0,
+  "corrections": 0,
+  "format_notes": 1,
+  "notes": "incremental re-review of 14 changed lines since dee488e: seven *Needs:* lines (§§2.5, 3.1, 3.2, 3.3, 3.8, 4.10, 5.7) recite IntegralHeckeAndGaloisDeterminants as §3a.1 and Layers 0–1, identical to main's text after the merge of main; each resolved and §3a.1's rank-two normalisation computed at level 11 (l = 2, 5). Of the sample only §3.3 falls in a changed passage; its EM11 locators reread. All cross-roadmap citations of the seven lines resolved to headings. Title (47) recounted against the new merge base; description's #4628, #4629, #5337 sentences checked by trial merges. Automatic checks passed; dependency check 0 problems; Suggested.lean elaborates (exit 0). Previous report had no finding; its format note N01 is carried.",
+  "text": "882815adec379b53",
+  "supplier_gaps": "add"
+ }
+}
