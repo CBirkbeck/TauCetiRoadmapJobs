@@ -1,0 +1,17 @@
+{
+ "review": {
+  "status": "accepted",
+  "reviewer": "independent-review-PRREVIEW-AffineHighestWeightCategories~2",
+  "head": "879a0bd3fd5adfae1a86cf5a1d804330ce85e220",
+  "pr": 5554,
+  "folder": "RepresentationTheory/AffineHighestWeightCategories",
+  "date": "2026-12-13",
+  "findings": 0,
+  "blocking": 0,
+  "corrections": 0,
+  "format_notes": 0,
+  "notes": "incremental re-review of 139 changed lines since c1aec30. Checked: the four small corrections and three format notes of the previous review (all repaired, no new problem); the Noetherianity derivation of 6.2 recomputed on k[t] over k[t^2] and on Mat2(k[t]); the essential order of 5.1 on strata against the Lean definition, the one-stratum example of 7.4 and a three-strata instance; the README sentences naming Lean declarations against the definitions; the moved locator K Lemma 2.8 and Lemmas 2.2, 2.6-2.7 against the arXiv text; the journal reference of F against the DOI record; the supplier citations of StratifiedAlgebras S0.3, S4.1, S4.4 on main. Seeded sample checked where it falls in changed passages (0.2, 1.1, 1.4, 2.1, 2.2, 2.6, 4.4, 5.1, 6.2, 7.4). Automatic checks all passed and were rerun; dependency check 0 problems; Suggested.lean elaborates with no error, warning or sorry; #check of the changed declarations on a scratch copy. Title and description agree with the head.",
+  "text": "23deee1385a3607e",
+  "supplier_gaps": "add"
+ }
+}
