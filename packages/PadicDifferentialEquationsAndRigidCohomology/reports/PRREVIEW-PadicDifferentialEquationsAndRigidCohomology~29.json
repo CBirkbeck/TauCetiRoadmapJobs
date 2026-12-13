@@ -1,0 +1,17 @@
+{
+ "review": {
+  "status": "accepted",
+  "reviewer": "independent-review-PRREVIEW-PadicDifferentialEquationsAndRigidCohomology~29",
+  "head": "233ef4875ea0667275608c40974701eaa02a92e7",
+  "pr": 4629,
+  "folder": "PadicDifferentialEquationsAndRigidCohomology",
+  "date": "2026-12-13",
+  "findings": 0,
+  "blocking": 0,
+  "corrections": 2,
+  "format_notes": 1,
+  "notes": "review of the change against main: 4 changed lines since 66d1f26. Both changed lines repoint EllipticCurves Layer 3 to EllipticCurves §3.3 (proof sketch of §RD.7.11 and the supplier contract); §3.3 exists at this head, which divides that layer into sections, and states the finite-field criterion with hypotheses covering §RD.7.11; the pinned Tau Ceti proves it (WeierstrassCurve.isSupersingular_iff_dvd_frobeniusTrace). Adversarial rows computed on five curves over F_2, F_3, F_4, F_7. Record: 8 layers kept, no heading or declaration removed. Seeded sample: none falls in the changed lines (they cite no source). Automatic checks all passed; Suggested.lean elaborates with 14 sorry warnings and no error; depcheck 0 problems. Two small corrections (the scope paragraph still cites Layer 3 for the same criterion; the Needs line of §RD.7.11 omits §3.3, untouched) and one format note.",
+  "text": "56bc6e4f281d09cf",
+  "supplier_gaps": "add"
+ }
+}
