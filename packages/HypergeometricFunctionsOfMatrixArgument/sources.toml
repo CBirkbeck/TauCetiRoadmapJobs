@@ -1,0 +1,20 @@
+schema = "tauceti-roadmap-sources/v1"
+roadmap = "HypergeometricFunctionsOfMatrixArgument"
+
+[[source]]
+id = "KoevEdelman2006"
+authors = "Plamen Koev, Alan Edelman"
+title = "The Efficient Evaluation of the Hypergeometric Function of a Matrix Argument"
+year = 2005
+arxiv = "math/0505344v1"
+locator_scheme = "equation"
+locator = "Lemma 3.1, (3.5)"
+url = "https://arxiv.org/abs/math/0505344v1"
+fetched_from = "https://arxiv.org/pdf/math/0505344v1"
+fetched_at = "2026-12-13T20:08:16Z"
+sha256 = "a4a8692ed183bee610f4de57e29e558a0d292df28e35eaa32ecf11151a53b761"
+licence_class = "open-repository"
+status = "certified"
+accessed = "2026-12-13"
+version_note = "arXiv v1"
+cited_for = ["1.2"]
