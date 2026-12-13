@@ -1,0 +1,17 @@
+{
+ "review": {
+  "status": "accepted",
+  "reviewer": "independent-review-PRREVIEW-CoulombAndRieszGases~4",
+  "head": "e81d4091dbba326a90fadd075171101c6dacab6b",
+  "pr": 5420,
+  "folder": "CoulombAndRieszGases",
+  "date": "2026-12-13",
+  "findings": 0,
+  "blocking": 0,
+  "corrections": 4,
+  "format_notes": 1,
+  "notes": "incremental re-review of 10 changed lines since 7344e82. The previous review had no finding; of its five small corrections one (the description) is repaired and four are carried over with its format note and its question. Changed passages recomputed: the two-term expansion of 1.7 for m >= 3 (m = 3, n = 0 gives mu_theta - f_1 at order theta^-2; m = 2 gives only mu_theta - f_0 at order theta^-1), read against [S, (2.5.30)-(2.5.32)]; the Check of 2.2 (translation cost t^2/4, local rate beta/4 at speed N^2, limits in N before shrinking the neighbourhood), recomputed also in RandomMatrices 9.3's normalization. Six supplier citations of the changed sections resolved at this head, including after the changes to LargeDeviations, RandomMatrices and MarkovDiffusionOperators. Dependency check 0 problems; Suggested.lean unchanged and elaborates with sorry the only warning; automatic checks: only the form check on 22 proposed names in code font, kept as a format note. Title and description agree with the head.",
+  "text": "41859eb9c9df9937",
+  "supplier_gaps": "add"
+ }
+}
