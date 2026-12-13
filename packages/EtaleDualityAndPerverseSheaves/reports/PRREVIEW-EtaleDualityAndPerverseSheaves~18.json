@@ -1,0 +1,37 @@
+{
+ "review": {
+  "status": "accepted",
+  "reviewer": "independent-review-PRREVIEW-EtaleDualityAndPerverseSheaves~18",
+  "head": "f9436a3c53339717a6989abc126c1d64833ef8a2",
+  "pr": 3027,
+  "folder": "EtaleDualityAndPerverseSheaves",
+  "date": "2026-12-13",
+  "findings": 0,
+  "blocking": 0,
+  "corrections": 1,
+  "format_notes": 3,
+  "notes": "incremental re-review of 70 changed lines since 382c87f. Checked: the removal of heart_abelian from Suggested.lean and the new In-Tau-Ceti line of README 2.1 (8 declarations, each #checked at the pinned Tau Ceti f98bd9c and compared with clauses (i)-(iv) on computed instances in D(Ab)); the pins sentence of the supplier contracts against the manifest; the module docstring and summary sentence. Previous C01 and C02 repaired, C03 deferred (D01 stands), C04/N01/N02 untouched and carried as non-blocking. Seeded sample: no target falls in a changed passage. Elaboration: 4 sorry warnings, no error. Dependency check: 0 problems. Automatic checks: all passed.",
+  "deferred": [
+   {
+    "id": "D01",
+    "severity": "",
+    "title": "C03: the point is right, and at this head it covers one more theorem.",
+    "where": "the pull request description, once room is made under its 47,311-character limit",
+    "raised": "PRREVIEW-EtaleDualityAndPerverseSheaves~17"
+   }
+  ],
+  "text": "0e7472a12d56adf2",
+  "supplier_gaps": "add",
+  "carried": {
+   "from": "f9436a3c53339717a6989abc126c1d64833ef8a2",
+   "head": "c0c64a8e2db2425ad684211f4d4a2b01180beaf2",
+   "findings": 1,
+   "lines": 26,
+   "folders": [
+    "EtaleDualityAndPerverseSheaves"
+   ],
+   "corrections": true,
+   "onto": "21cb658ad13f9e9e9f5fdcfebe49fff56a4b9e41"
+  }
+ }
+}
