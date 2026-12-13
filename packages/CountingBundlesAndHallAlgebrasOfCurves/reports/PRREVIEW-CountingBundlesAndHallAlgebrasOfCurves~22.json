@@ -1,0 +1,17 @@
+{
+ "review": {
+  "status": "accepted",
+  "reviewer": "independent-review-PRREVIEW-CountingBundlesAndHallAlgebrasOfCurves~22",
+  "head": "68443369c091938c484dbf65ee90e7a586486d58",
+  "pr": 4856,
+  "folder": "CountingBundlesAndHallAlgebrasOfCurves",
+  "date": "2026-12-13",
+  "findings": 0,
+  "blocking": 0,
+  "corrections": 0,
+  "format_notes": 4,
+  "notes": "incremental re-review of 102 changed lines since 90aa369: the new sections 7.4 (character quotients for products of general linear groups) and 10.6 (generic HLV integrality and Mellit deformation), which close the last two supplier contracts, were reviewed in full with computed rows; 9 locators checked in M18 and ACK07 and three statements of M20 in its arXiv version; 11 supplier sections opened (LanglandsParameterStacks 2.2, ArithmeticGaloisRepresentations 1.11, SchemeAndStackFoundations 0.3, 1.15, 1.17, 1.21, SchurWeyl 7.5, MacdonaldParkingFunctions Conventions, SchemeKTheoryOperations 6.2.1-6.2.2, AlgebraicModuliForArithmeticGeometry 4.19, EtaleCohomologyFoundations 0.11), each stating what is used; previous C01 and C02 repaired, N01-N03 restated; title and description agree with the head (113 = 95 + 18; 51 README and 7 Lean files); automatic checks all passed, dependency check 0 problems (36 roadmaps, 167 edges), Suggested.lean unchanged and elaborating with only the two sorry warnings; of the seeded sample only 10.4 depends on a changed passage; KING94 and MFK94 cited by locator only and not read.",
+  "text": "d2c7bf3354dac128",
+  "supplier_gaps": "add"
+ }
+}
