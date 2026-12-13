@@ -1,0 +1,26 @@
+{
+ "review": {
+  "status": "accepted",
+  "reviewer": "independent-review-PRREVIEW-HeckeStacksAndLocalShtukas~13",
+  "head": "a3c0f35179c91bcfb49fe5b2833e943d22ad1ab0",
+  "pr": 4856,
+  "folder": "HeckeStacksAndLocalShtukas",
+  "date": "2026-12-13",
+  "findings": 0,
+  "blocking": 0,
+  "corrections": 0,
+  "format_notes": 1,
+  "notes": "incremental re-review of 4 changed lines since 6844336: the two changed Needs lines (HS3.9 and the Layer HS3 dependencies) now cite IgusaVarietiesAndTorsionConcentration as §0.11 and §0.27, both resolved at the head and stating what is used; all 15 citations of the two lines resolved; HS2.19-HS2.20 suppliers resolved again; D01 stands; previous report had no finding; automatic checks all passed, depcheck 0 problems, Suggested.lean elaborates with no output; one format note (three untouched places keep the IG.0.11 form); the description was read in part.",
+  "deferred": [
+   {
+    "id": "D01",
+    "severity": "",
+    "title": "C04: the étale exact sequence `1→𝒢°→𝒢→i_*π₀(𝒢)→1` of HS2.20(1) would be a new unit at the end of ReductiveGroupsPartII RG2.3 (after §RG2.3.8), and the Liu–Zhu rigidity of HS2.19(3) a new unit at the e",
+    "where": "ReductiveGroupsPartII end of RG2.3; PadicHodgeTheory end of Layer 7",
+    "raised": "PRREVIEW-HeckeStacksAndLocalShtukas~8"
+   }
+  ],
+  "text": "b3ec378a0df8e6fb",
+  "supplier_gaps": "add"
+ }
+}
