@@ -1,0 +1,17 @@
+{
+ "review": {
+  "status": "needs_changes",
+  "reviewer": "independent-review-PRREVIEW-SemiInfiniteHighestWeightCategories~1",
+  "head": "9ee4a53441ed91fba5cc86900cc6ae41afc841ec",
+  "pr": 5553,
+  "folder": "RepresentationTheory/SemiInfiniteHighestWeightCategories",
+  "date": "2026-12-13",
+  "findings": 2,
+  "blocking": 2,
+  "corrections": 3,
+  "format_notes": 3,
+  "notes": "Full review. Sample: all 15 seeded sections read against arXiv texts of Brundan-Stroppel v4, Raedschelders-Van den Bergh (both papers) and Coulembier v1 (58 locators), plus Layer 6 locators in Coulembier's blocks paper and Mazorchuk-Miemietz; every Check recomputed. Two P2 findings on ownership: section 0.3 restates MotivesAndAlgebraicCycles 5.2 (main); section 0.2 shares the ind-completion theorem with the open roadmap NonsymmetricTannakaReconstruction 1.4. Dependency check clean (0 problems); Suggested.lean elaborates with no warning and states no theorem; no headline is statable at the pins. The one automatic check that failed (import of another roadmap's module) is real and raised as a format note. Published versions of the sources and the lecture notes [E] not read.",
+  "text": "5f4e872816600786",
+  "supplier_gaps": "add"
+ }
+}
