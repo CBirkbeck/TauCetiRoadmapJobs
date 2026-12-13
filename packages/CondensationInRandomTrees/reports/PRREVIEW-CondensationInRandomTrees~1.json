@@ -1,0 +1,17 @@
+{
+ "review": {
+  "status": "accepted",
+  "reviewer": "independent-review-PRREVIEW-CondensationInRandomTrees~1",
+  "head": "25e3cf42838dd129e326e582cce1154a0b04d088",
+  "pr": 5675,
+  "folder": "CondensationInRandomTrees",
+  "date": "2026-12-13",
+  "findings": 0,
+  "blocking": 0,
+  "corrections": 1,
+  "format_notes": 3,
+  "notes": "Full review. Sample: the 15 seeded sections (1.1, 1.2, 1.3, 2.3, 3.1, 3.2, 4.2, 4.3, 5.2, 5.3, 5.4, 6.1, 6.4, 6.5, 7.2) and every other section. Read at their locators: Armendariz-Loulakis, Denisov-Dieker-Shneer, Kortchemski 2015, Kortchemski's CIRM notes, Stufler (both papers), Berger, Kortchemski-Richier; Janson's survey only in arXiv v1 (journal numbers and pages not verifiable); Foss-Korshunov-Zachary, Bingham-Goldie-Teugels and Kortchemski-Vetter not readable. Every statement and Check recomputed, including small trees and words, the laws delta_0 and delta_1, n = 0 and 1, the tvDist and stable-density conventions at the pins. Automatic checks: only the LaTeX delimiters failed (format note N01); dependency check 0 problems; Suggested.lean elaborates with 52 sorry warnings and no error; one-tactic probe closes none; 22 cross-roadmap citations resolved on main; copied definitions identical to the suppliers'. Small correction: Janson numbering against the supplier's arXiv numbering. Format notes: LaTeX, unnamed theorems of Layers 1-2 and layer titles, a bare commit hash in the docstring. One question on an equation locator. One misprint recorded in Kortchemski 2015.",
+  "text": "a00044433690d42a",
+  "supplier_gaps": "add"
+ }
+}
