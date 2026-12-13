@@ -3865,26 +3865,7 @@
    ]
   }
  ],
- "gaps": [
-  {
-    "slug": "relative-numerical-component-reduction",
-    "needs": "For every proper morphism f : X → S with S Noetherian, provide finitely many points s₁, …, s_n of S such that an invertible sheaf on X has degree zero, over the residue field, on every integral curve in every fibre of f if and only if it has degree zero on every integral curve in the fibres over s₁, …, s_n.",
-    "supplier": "AlgebraicModuliForArithmeticGeometry",
-    "section": "§1.6"
-  },
-  {
-    "slug": "relative-exceptional-degree-witnesses",
-    "needs": "For a projective birational morphism from a regular variety to a normal variety over any field, provide finitely many contracted integral curves whose Cartier degrees detect every nonzero rational combination of exceptional prime divisors, with field-extension compatibility.",
-    "supplier": "SchemeAndStackFoundations",
-    "section": "§5.9"
-  },
-  {
-    "slug": "projective-nef-big-criterion",
-    "needs": "For an integral projective scheme V of dimension n over a field and an invertible sheaf L on V of nonnegative degree on every integral curve in V, prove that (L^n·V) > 0 if and only if there are c > 0 and an integer a ≥ 1 with h⁰(V, L^m) ≥ c·m^n for every sufficiently large m divisible by a.",
-    "supplier": "SchemeAndStackFoundations",
-    "section": "§5.3"
-  }
-],
+ "gaps": [],
  "coverage": [
   {
    "stageId": "AlgebraicModuliForArithmeticGeometryPartII:NP.0",
