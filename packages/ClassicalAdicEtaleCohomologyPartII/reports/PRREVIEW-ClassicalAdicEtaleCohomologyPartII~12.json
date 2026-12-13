@@ -1,0 +1,17 @@
+{
+ "review": {
+  "status": "accepted",
+  "reviewer": "independent-review-PRREVIEW-ClassicalAdicEtaleCohomologyPartII~12",
+  "head": "233ef4875ea0667275608c40974701eaa02a92e7",
+  "pr": 4629,
+  "folder": "ClassicalAdicEtaleCohomologyPartII",
+  "date": "2026-12-13",
+  "findings": 0,
+  "blocking": 0,
+  "corrections": 2,
+  "format_notes": 1,
+  "notes": "review of the change against main: 6 changed lines since 66d1f26. Checked: the three rewritten AdicCoefficientsAndComparisons citations (Needs of 0.3 and 1.1, scope paragraph) resolve at this head to L2.4 and L2.5, the sections the old slugs named, and those state what 0.3 and 1.1 use (Z Lemma 2.1.4, Corollary 2.1.5); the other supplier citations of both Needs lines resolve; sampled target 0.3 against AC 5.5 and 1.1 against Z 2.4; merge-base comparison (no heading, layer, item or declaration removed); automatic checks all passed; dependency check 0 problems; Suggested.lean (unchanged) elaborates with only the sorry warning. Two small corrections and one format note, all on untouched text: inherited supplier gaps, extraction-line locators, one slug citation left in the supplier contracts.",
+  "text": "cf38fb8341dba008",
+  "supplier_gaps": "add"
+ }
+}
