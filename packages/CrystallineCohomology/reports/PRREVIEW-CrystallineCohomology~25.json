@@ -1,0 +1,17 @@
+{
+ "review": {
+  "status": "accepted",
+  "reviewer": "independent-review-PRREVIEW-CrystallineCohomology~25",
+  "head": "a3c0f35179c91bcfb49fe5b2833e943d22ad1ab0",
+  "pr": 4856,
+  "folder": "CrystallineCohomology",
+  "date": "2026-12-13",
+  "findings": 0,
+  "blocking": 0,
+  "corrections": 0,
+  "format_notes": 1,
+  "notes": "incremental re-review of 2 changed lines since 6844336: the one changed line (the Needs line of Proper smooth crystalline Gysin maps now names SchemeAndStackFoundations before Layer 2) was resolved against SchemeAndStackFoundations §2.18 (torIndependent_baseChange) and §2.19 (upperShriek) at this head, with hypotheses covering the use; adversarial rows computed for the Gysin base change (Koszul Tor vanishing, negative control Y'=Z, c=0). Previous review had no remark. Pull request title and description recounted against the head (139 = 121 + 18, 106 units in 27 rows, 51 READMEs and 7 Lean files). No seeded sample target lies in the changed line; no source locator changed. Automatic checks all passed; depcheck 0 problems; Suggested.lean elaborates with the two sorry warnings only. One format note (cite §§2.18-2.19 rather than the layer).",
+  "text": "b3ec378a0df8e6fb",
+  "supplier_gaps": "add"
+ }
+}
