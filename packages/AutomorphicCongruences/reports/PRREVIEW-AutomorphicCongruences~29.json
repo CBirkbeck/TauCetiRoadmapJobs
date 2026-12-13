@@ -1,0 +1,17 @@
+{
+ "review": {
+  "status": "accepted",
+  "reviewer": "independent-review-PRREVIEW-AutomorphicCongruences~29",
+  "head": "233ef4875ea0667275608c40974701eaa02a92e7",
+  "pr": 4629,
+  "folder": "AutomorphicCongruences",
+  "date": "2026-12-13",
+  "findings": 0,
+  "blocking": 0,
+  "corrections": 3,
+  "format_notes": 1,
+  "notes": "review of the change against main: 14 changed lines since 66d1f26. Checked the eight narrowed supplier citations against AutomorphicGaloisRepresentationsPartII sections AG2.5.4 and AG2.6.3 (head = main) and SerreModularityByCompatibleSystems S6.3 (added by this pull request's sectioning), with FW Assumption 2.1, Lemma 2.2 and the proof of Prop. 2.4 (pp. 16-18). All exist and state what sections 1.8, 2.6 and 3.2 use. Seeded sample: no target in a changed or affected passage. Record kept: 9 layers, no heading or declaration removed. Dependency check: 35 roadmaps, 177 edges, 0 problems. lake env lean on Suggested.lean exits 0 with no message. Nothing outside the pull request's folders changed. Trial merge with main is clean; one conflict hunk with #5289 (scope table), whose order rule the description states. Small corrections: uneven narrowing against the description's sentence (C01), section 3.2's Needs line lacks S6.3 (C02), 21 inherited gaps in untouched text (C03). Format note: orphan anchor at line 885 in untouched text.",
+  "text": "372b7d949c9c657d",
+  "supplier_gaps": "add"
+ }
+}
