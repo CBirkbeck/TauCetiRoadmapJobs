@@ -1,0 +1,17 @@
+{
+ "review": {
+  "status": "accepted",
+  "reviewer": "independent-review-PRREVIEW-AbelianSurfacesModularity~28",
+  "head": "ff785d36631ada468298d0f3972451d44e246085",
+  "pr": 4629,
+  "folder": "AbelianSurfacesModularity",
+  "date": "2026-12-13",
+  "findings": 0,
+  "blocking": 0,
+  "corrections": 1,
+  "format_notes": 2,
+  "notes": "review of the change against main: 4 changed lines since 66d1f26. Both lines are in §7.1 and replace layer citations of AutomorphicGaloisRepresentationsPartII by §AG2.0.4 and §AG2.P.2; both sections read on main and state what is used. Folder and cited suppliers unchanged since the previously reviewed head 233ef48. §7.1 read against BCGP25 Lemma 10.2.5 (pp. 213-214); the 15 seeded targets lie in untouched, unaffected text and were not checked. 11 supplier citations of §7.1 resolved; adversarial table of 6 rows with computed values. Automatic checks all pass; depcheck 35 roadmaps, 175 edges, 0 problems; Suggested.lean elaborates with no output (no declarations). Trial merge with #4856 clean in this README. One small correction (ten inherited supplier gaps, untouched text) and two format notes, none blocking.",
+  "text": "b7c3fabf0fd6a864",
+  "supplier_gaps": "add"
+ }
+}
