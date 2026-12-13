@@ -1,0 +1,17 @@
+{
+ "review": {
+  "status": "accepted",
+  "reviewer": "independent-review-PRREVIEW-ArithmeticStatisticsPartVI~8",
+  "head": "233ef4875ea0667275608c40974701eaa02a92e7",
+  "pr": 4629,
+  "folder": "ArithmeticStatisticsPartVI",
+  "date": "2026-12-13",
+  "findings": 0,
+  "blocking": 0,
+  "corrections": 1,
+  "format_notes": 0,
+  "notes": "review of the change against main: 2 changed lines since 66d1f26. Checked the one changed convention sentence (README line 35, citation EllipticCurves Layer 8 -> section 8.2) against EllipticCurves at this head (section 8.2 exists, is Layer 8's text moved, and states the height; the minimal-pair condition is section 8.1, small correction C01) and against Tau Ceti MinimalPairModel.lean at the pin. The adversarial table has seven computed rows on the family convention. All 27 cross-roadmap and 132 internal anchors resolve at head, merge base and main; every EllipticCurves layer cited exists. Depcheck: 0 problems. Gate rerun: content counters 0; the check for changes outside the folder flags only the pull request's own 86 folders (set aside); the worker's gate and targeted build passed. Elaboration: ten sorry warnings, no error. The title and description were checked against the head (87 READMEs; EllipticCurves 8 -> 7). The seeded sample lies outside the changed text and was not re-read. Previous review had no findings.",
+  "text": "372b7d949c9c657d",
+  "supplier_gaps": "add"
+ }
+}
