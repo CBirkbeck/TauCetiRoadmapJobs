@@ -1,0 +1,17 @@
+{
+ "review": {
+  "status": "accepted",
+  "reviewer": "independent-review-PRREVIEW-AdditivePolynomialsAndWoundUnipotentGroups~8",
+  "head": "7ab7deee26cb4851d7060c7f3ab1719187391cfc",
+  "pr": 5442,
+  "folder": "AdditivePolynomialsAndWoundUnipotentGroups",
+  "date": "2026-12-13",
+  "findings": 0,
+  "blocking": 0,
+  "corrections": 0,
+  "format_notes": 0,
+  "notes": "incremental re-review of 12 changed lines since cd5c015: the three remarks of the previous report (R01 on 6.9 without 'affine', C01 on the locator of the existence theorem, N01 on the self-citation in 5.1) are repaired; the two changed passages (the last bullet of 5.1, the statement of 6.9) were read with the sections that cite 6.9 (6.6, 8.3, Scope and ownership, References), Mil15 18.64-18.66 was reread at its locator, ReductiveGroups 7.1 and the Tau Ceti declaration were resolved on main and at the pin; Bor91 18.2 is cited by locator only and was not read. Automatic checks all passed; dependency check 0 problems; Suggested.lean elaborates with sorry as its only warning; the pull request's text agrees with the head.",
+  "text": "22ae1e7354cceda6",
+  "supplier_gaps": "add"
+ }
+}
