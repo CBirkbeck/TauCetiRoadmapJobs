@@ -1,0 +1,17 @@
+{
+ "review": {
+  "status": "accepted",
+  "reviewer": "independent-review-PRREVIEW-AdmissiblePairsAndPadicHodgeStructures~15",
+  "head": "233ef4875ea0667275608c40974701eaa02a92e7",
+  "pr": 4629,
+  "folder": "AdmissiblePairsAndPadicHodgeStructures",
+  "date": "2026-12-13",
+  "findings": 0,
+  "blocking": 0,
+  "corrections": 2,
+  "format_notes": 1,
+  "notes": "review of the change against main: 30 changed lines since 66d1f26. Checked: each of the 15 re-pointed VectorBundlesAndIsocrystals citations lands at this head on the section holding the cited unit (4.1, 4.2, 6.1); those unit bodies are identical at base and head; every supplier citation of the changed sections resolves and states what is used (RelativeFarguesFontaine 6.6-6.9, MotivesAndAlgebraicCycles 6.1-6.3 and 6.8); adversarial rows computed for the cited Hom/Ext, classification, slope-zero and fixed-slope statements; the previous review's remarks (C01, C03 repaired on main; gaps and extraction line numbers carried as untouched-text remarks); the description against this head (one sentence contradicted for VectorBundlesAndIsocrystals Layers 1-2, a small correction). No seeded-sample target falls in changed text. Automatic checks re-run: substance checks pass; depcheck 35 roadmaps, 165 edges, 0 problems; the outside-folder flag on the pull request's own 86 READMEs set aside; Suggested.lean elaborates with no output (no declarations).",
+  "text": "372b7d949c9c657d",
+  "supplier_gaps": "add"
+ }
+}
