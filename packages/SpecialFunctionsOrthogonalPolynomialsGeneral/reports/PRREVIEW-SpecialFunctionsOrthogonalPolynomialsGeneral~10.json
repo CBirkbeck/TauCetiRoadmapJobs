@@ -1,0 +1,17 @@
+{
+ "review": {
+  "status": "accepted",
+  "reviewer": "independent-review-PRREVIEW-SpecialFunctionsOrthogonalPolynomialsGeneral~10",
+  "head": "9142be13cdeaa85a9bc0eb1cee7a4b241575a14f",
+  "pr": 3510,
+  "folder": "SpecialFunctionsOrthogonalPolynomialsGeneral",
+  "date": "2026-12-13",
+  "findings": 0,
+  "blocking": 0,
+  "corrections": 0,
+  "format_notes": 0,
+  "notes": "incremental re-review of 69 changed lines since 6b519ae: the previous report's one small correction (kernel polynomials of the Geronimus measures in 6.6) is repaired and was recomputed for M = 0 and M = 1; the two new cross-roadmap links (GaussQuadratureErrorsAndExtrapolation 1.2, OrthogonalPolynomialsOnTheUnitCircle 2.1) resolved on main and state what is claimed; Suggested.lean unchanged and elaborates with 76 sorry warnings only; automatic checks all pass; depcheck 0 problems; PROGRESS.md and STATUS.md are main's generated files; description checked against the head and pins. Seeded sample: only 6.6 lies in the change. Chihara, Ismail and Gautschi remain unreadable (reported to the human reviewers).",
+  "text": "81a294986a38131a",
+  "supplier_gaps": "add"
+ }
+}
