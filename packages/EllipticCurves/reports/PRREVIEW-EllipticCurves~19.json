@@ -1,0 +1,17 @@
+{
+ "review": {
+  "status": "accepted",
+  "reviewer": "independent-review-PRREVIEW-EllipticCurves~19",
+  "head": "1fc077c7c3e655319012b88d3dcd9f3aa7ad4aab",
+  "pr": 4629,
+  "folder": "EllipticCurves",
+  "date": "2026-12-13",
+  "findings": 0,
+  "blocking": 0,
+  "corrections": 2,
+  "format_notes": 3,
+  "notes": "review of the change against main: 188 changed lines since 66d1f26. Checked the previous review's remarks: R01 (Needs lines of 3.4 and 3.5 now cite 1.12, no cycle), C01 (description count) and N01 (namespaced Mathlib names, opened at the pin) are repaired; the rest lie in untouched text and are carried as two small corrections and three format notes. Reread the 26 new headings, 25 new Needs lines and 16 citation rewrites against the head, main's README and the pins; seeded sample checked where readable (11 Tau Ceti declarations by file, ModularCurvesPartII 1.2 on main); AEC not readable. Automatic checks all passed; depcheck 0 problems; Suggested.lean elaborates with four sorry warnings only.",
+  "text": "6f50469ad132d90b",
+  "supplier_gaps": "add"
+ }
+}
