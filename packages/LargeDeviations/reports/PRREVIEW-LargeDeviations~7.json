@@ -1,0 +1,17 @@
+{
+ "review": {
+  "status": "accepted",
+  "reviewer": "independent-review-PRREVIEW-LargeDeviations~7",
+  "head": "ea59dc2fa774138d56d4699b6f8d7f0375582a72",
+  "pr": 5420,
+  "folder": "LargeDeviations",
+  "date": "2026-12-13",
+  "findings": 0,
+  "blocking": 0,
+  "corrections": 1,
+  "format_notes": 0,
+  "notes": "incremental re-review of 32 changed lines since 27a7651: the change is main merged into the branch (the Cramér–Chernoff limit moved from 4.2 to a new 4.5; the folder's difference from main is unchanged). Recomputed the limit and the Chernoff bound on degenerate cases (fair coin at 3/4, at the essential supremum and beyond it, a point mass, the mean, a heavy tail), checked the needs lines of Layer 4 are acyclic, the elaborated signature against 4.5, citations of 4.2/4.5 from other roadmaps (none for the limit). Elaboration: 40 sorry warnings, no error; dependency check 36 roadmaps, 147 edges, 0 problems; targeted build passes. Two scanner hits set aside as false positives (a code span over a line break; the heading of the #check lines). Sampled locator of 4.5 (Kallenberg Thm 24.3) not readable: uncertified. One small correction carried on untouched text (Layer 1 items proved in Tau Ceti carry no declaration names).",
+  "text": "2b080fa3a4723550",
+  "supplier_gaps": "add"
+ }
+}
