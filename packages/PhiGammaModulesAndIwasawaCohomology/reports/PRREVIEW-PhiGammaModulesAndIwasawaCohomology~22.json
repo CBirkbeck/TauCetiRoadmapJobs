@@ -1,0 +1,28 @@
+{
+ "review": {
+  "status": "accepted",
+  "reviewer": "independent-review-PRREVIEW-PhiGammaModulesAndIwasawaCohomology~22",
+  "head": "9b33c795ab29dace60cd249e7ce0b29d42fadb91",
+  "pr": 3027,
+  "folder": "PhiGammaModulesAndIwasawaCohomology",
+  "date": "2026-12-13",
+  "findings": 0,
+  "blocking": 0,
+  "corrections": 2,
+  "format_notes": 2,
+  "notes": "incremental re-review of 22 changed lines since 382c87f. Checked: both previous small corrections repaired (LinearMap.dualTransferEquiv, dualTransferEquiv_apply and Algebra.isPerfPair_mul_compr₂_trace opened at the pinned Tau Ceti and the equivalence elaborated in a scratch file under the README's hypotheses; AdicSpacesPartIII R3.2–R3.4 and RigidAnalyticGeometry 6.1–6.3, 8.1 and AdicSpacesPartIII R3.7 opened at the head); 7 supplier citations of the changed sections resolved; seeded sample: only §1.1a is touched, in its Needs line, no source locator changed; automatic checks all passed; depcheck 0 problems, no UPWARD or CYCLE; Suggested.lean unchanged and elaborates with sorry as the only warning; no change outside the pull request's own folders; description checked (one unstated change, a small correction).",
+  "text": "01f57f6cc7187f55",
+  "supplier_gaps": "add",
+  "carried": {
+   "from": "9b33c795ab29dace60cd249e7ce0b29d42fadb91",
+   "head": "316a40ecbfedc3e7d976fdc1b36da25536b8b8e9",
+   "findings": 2,
+   "lines": 6,
+   "folders": [
+    "PhiGammaModulesAndIwasawaCohomology"
+   ],
+   "corrections": true,
+   "onto": "87d75147c02bc310197ccde67563ea448b1dad02"
+  }
+ }
+}
