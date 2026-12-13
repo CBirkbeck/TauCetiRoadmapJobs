@@ -1,0 +1,17 @@
+{
+ "review": {
+  "status": "accepted",
+  "reviewer": "independent-review-PRREVIEW-MotivesAndAlgebraicCyclesPartII~8",
+  "head": "e08abbd8350660d51c999513e00fbeaa5a613d01",
+  "pr": 4629,
+  "folder": "MotivesAndAlgebraicCyclesPartII",
+  "date": "2026-12-13",
+  "findings": 0,
+  "blocking": 0,
+  "corrections": 1,
+  "format_notes": 0,
+  "notes": "review of the change against main: 4 changed lines since 66d1f26. Checked: the two changed lines (the Needs line of 9.1 and the supplier-contract line) now cite AdicCoefficientsAndComparisons L5.1, which exists at this head and states the smooth alteration pair used in Scholze Prop. 10.1 (read at p. 53, with Thm 1.12 at p. 6); adversarial table with computed instances (dimension 0, G_m, imperfect field); the four other citations of 9.1 resolved; 13 layers at merge base and head, nothing removed; depcheck 0 problems; Suggested.lean elaborates with no output; all automatic checks passed. None of the seeded sample falls in the changed text. One small correction on untouched text: 11 supplier gaps inherited from main, one closable by citing KTheoryFiniteLocalFields 6.15. Description agrees with the head (87 READMEs).",
+  "text": "4a0c0e7604ecdd42",
+  "supplier_gaps": "add"
+ }
+}
