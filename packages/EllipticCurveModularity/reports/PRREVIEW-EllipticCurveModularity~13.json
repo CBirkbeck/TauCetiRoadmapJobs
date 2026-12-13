@@ -1,0 +1,28 @@
+{
+ "review": {
+  "status": "accepted",
+  "reviewer": "independent-review-PRREVIEW-EllipticCurveModularity~13",
+  "head": "1fc077c7c3e655319012b88d3dcd9f3aa7ad4aab",
+  "pr": 4629,
+  "folder": "EllipticCurveModularity",
+  "date": "2026-12-13",
+  "findings": 0,
+  "blocking": 0,
+  "corrections": 4,
+  "format_notes": 2,
+  "notes": "review of the change against main: 50 changed lines since 66d1f26. Checked: the nine numbered headings, eight new Needs lines and six repointed citations, each cited supplier section opened (17 citations, on main or at this head, including EllipticCurves and EllipticCurveModularityTotallyReal as changed since the previous reviewed head); the folder itself is unchanged since that head. Seeded sample: Hauptmodul relations, the 15-isogeny boundary, Conductor specialization and Elliptic coefficient summability read against Barrios, DDT, Gonzalez-Jimenez-Lario, Serre 1970 and Brumer-Kramer (6 locators agree); the three other targets lie in untouched, unaffected text. Dependency check: 0 problems. Suggested.lean elaborates with 12 sorry warnings only. All automatic checks passed. Four small corrections (two on new Needs lines, two on untouched text) and two format notes on untouched text; none blocks.",
+  "text": "6f50469ad132d90b",
+  "supplier_gaps": "add",
+  "carried": {
+   "from": "1fc077c7c3e655319012b88d3dcd9f3aa7ad4aab",
+   "head": "139ae995913757f07d8e6123e372d014f445bd0f",
+   "findings": 2,
+   "lines": 7,
+   "folders": [
+    "EllipticCurveModularity"
+   ],
+   "corrections": true,
+   "onto": "3fb209cd1447a95dd897e5d287085a9e14091eb8"
+  }
+ }
+}
