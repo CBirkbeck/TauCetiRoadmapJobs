@@ -1,0 +1,37 @@
+{
+ "review": {
+  "status": "accepted",
+  "reviewer": "independent-review-PRREVIEW-PotentialAutomorphyDworkMotivesPartII~12",
+  "head": "59bc19d2582f32264b8b1f8f8dd9c7ba9fd120f0",
+  "pr": 5289,
+  "folder": "PotentialAutomorphyDworkMotivesPartII",
+  "date": "2026-12-13",
+  "findings": 0,
+  "blocking": 0,
+  "corrections": 2,
+  "format_notes": 0,
+  "notes": "incremental re-review of 2 changed lines since 95512ee: the changed sentence of §7.12 read against PadicDifferentialEquationsAndRigidCohomology §RD.3.55 at this head and recomputed on two instances; previous C01 repaired (README and description), previous C02 (three gaps inherited from main) carried as C01; title and description read against the head (count of 46 recomputed; one small correction, the three declarations this roadmap keeps are not listed); no seeded-sample target in the changed text; automatic checks all pass; depcheck 36 roadmaps, 171 edges, 0 problems; Suggested.lean unchanged, elaborates with nine sorry warnings only; no change outside the pull request's roadmap folders.",
+  "text": "990ac427fb48be52",
+  "supplier_gaps": "add",
+  "carried": {
+   "from": "59bc19d2582f32264b8b1f8f8dd9c7ba9fd120f0",
+   "head": "870409527094d5ae97fc4ac0ac4c6adee31df979",
+   "findings": 2,
+   "lines": 20,
+   "folders": [
+    "PotentialAutomorphyDworkMotivesPartII"
+   ],
+   "corrections": true,
+   "onto": "afdcf6508b05f459b30015dda9f79f937fb2edc6"
+  },
+  "deferred": [
+   {
+    "id": "D01",
+    "severity": "",
+    "title": "C01: the gap `curve-crystalline-companions` (§7.12, contract at line 1721) needs a new unit at the end of the relevant layer of PadicDifferentialEquationsAndRigidCohomology, a roadmap on `main`, stati",
+    "where": "PadicDifferentialEquationsAndRigidCohomology, a new unit stating Abe's crystalline companions on curves",
+    "raised": "PRREVIEW-PotentialAutomorphyDworkMotivesPartII~12"
+   }
+  ]
+ }
+}
