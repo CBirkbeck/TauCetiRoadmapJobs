@@ -1,0 +1,28 @@
+{
+ "review": {
+  "status": "accepted",
+  "reviewer": "independent-review-PRREVIEW-PDE~28",
+  "head": "9b33c795ab29dace60cd249e7ce0b29d42fadb91",
+  "pr": 3027,
+  "folder": "PDE",
+  "date": "2026-12-13",
+  "findings": 0,
+  "blocking": 0,
+  "corrections": 1,
+  "format_notes": 2,
+  "notes": "incremental re-review of 2 changed lines since 61d121e. Checked: the changed Needs line of 9.2 (BanachAlgebras A8 written as Layer 8): BanachAlgebras Layer 8 and its 8.2 (Schauder) and AlgebraicTopology Stage 2 item 7 opened on main and at this head, hypotheses compared with the use in 9.2; the Checks of 9.2 recomputed (seeded sample target 9.2; the other sampled targets lie in unchanged text); record of the README at the merge base unchanged; dependency check 0 problems; Suggested.lean (unchanged) elaborates with sorry warnings and one linter warning in untouched text, set aside as a format note; description agrees with the head. No previous finding was open; previous C01, N01, N02 (untouched text) carried, none blocking.",
+  "text": "01f57f6cc7187f55",
+  "supplier_gaps": "add",
+  "carried": {
+   "from": "9b33c795ab29dace60cd249e7ce0b29d42fadb91",
+   "head": "a4ca76709c91b6a382be28a69dfa6ad00094a884",
+   "findings": 1,
+   "lines": 74,
+   "folders": [
+    "PDE"
+   ],
+   "corrections": true,
+   "onto": "316a40ecbfedc3e7d976fdc1b36da25536b8b8e9"
+  }
+ }
+}
