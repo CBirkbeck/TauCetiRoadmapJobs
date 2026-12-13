@@ -1,0 +1,17 @@
+{
+ "review": {
+  "status": "needs_changes",
+  "reviewer": "independent-review-PRREVIEW-MultivariateSignDetermination~2",
+  "head": "4a1df4cdf464247b0e33e9a631304f3380b64167",
+  "pr": 5534,
+  "folder": "MultivariateSignDetermination",
+  "date": "2026-12-13",
+  "findings": 1,
+  "blocking": 1,
+  "corrections": 2,
+  "format_notes": 3,
+  "notes": "Full re-review. Previous findings R01-R03 and C01-C05, N01-N02 repaired. Seeded sample of all eight sections: statements recomputed (adversarial table); the four Basu-Pollack-Roy locators among them could not be read (paywalled, author page timed out); Cordwell-Tan-Platzer sections 2.3.1-2.3.4 checked against the arXiv text. 32 library names checked at the pins by #check; 5 cross-roadmap citations resolved; dependency check 0 problems; automatic checks all passed; Suggested.lean elaborates with sorry as the only warning; one-tactic probe closes nothing. R01 (P2): the adapted-row theorem of 3.2 behind the 1+2sr bound is statable on pinned fullMatrix (probe elaborates) and absent from Suggested.lean.",
+  "text": "2fa513057807ec14",
+  "supplier_gaps": "add"
+ }
+}
