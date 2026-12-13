@@ -1,0 +1,17 @@
+{
+ "review": {
+  "status": "accepted",
+  "reviewer": "independent-review-PRREVIEW-ExcursionOperatorsAndSpectralActionPartII~20",
+  "head": "233ef4875ea0667275608c40974701eaa02a92e7",
+  "pr": 4629,
+  "folder": "ExcursionOperatorsAndSpectralActionPartII",
+  "date": "2026-12-13",
+  "findings": 0,
+  "blocking": 0,
+  "corrections": 2,
+  "format_notes": 1,
+  "notes": "review of the change against main: 22 changed lines since 66d1f26. Checked: the 11 retargeted citations (AG2.6 to AutomorphicGaloisRepresentationsPartII §AG2.6.12 and §AG2.6.13), each resolved on main and checked to state what the citing passage uses; the 23 ids this README cites in suppliers the pull request also changes (none removed or retitled); the 13 FS24, H26 and HKW22 locators on the changed lines; the seeded sample where it falls in changed text (§4.3, against H26 Cor. 1.2); the description against the head (87 READMEs; the citation sentence overclaims for this README, C01); the three-way merge with the open gap-closing revision (2 conflict hunks, order rule stated). Automatic checks all passed; dependency check 34 roadmaps, 151 edges, 0 problems; lake env lean elaborates Suggested.lean with only the sorry warning. Small corrections: remaining layer-level AG2.6 citations in the supplier contract (C01); 14 supplier gaps inherited from main (C02). Format note: line-number locators in untouched text (N01).",
+  "text": "385c3495e564f69f",
+  "supplier_gaps": "add"
+ }
+}
