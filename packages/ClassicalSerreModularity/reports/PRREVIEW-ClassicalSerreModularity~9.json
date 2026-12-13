@@ -1,0 +1,17 @@
+{
+ "review": {
+  "status": "accepted",
+  "reviewer": "independent-review-PRREVIEW-ClassicalSerreModularity~9",
+  "head": "233ef4875ea0667275608c40974701eaa02a92e7",
+  "pr": 4629,
+  "folder": "ClassicalSerreModularity",
+  "date": "2026-12-13",
+  "findings": 0,
+  "blocking": 0,
+  "corrections": 1,
+  "format_notes": 0,
+  "notes": "review of the change against main: 20 changed lines since 66d1f26 (seven section headings in R27.1 and R33.1, three citations retargeted to §R27.1.3; no text moved or reworded). Checked: the previous review's C01 (repaired) and N01 (not repaired, untouched text, now C01); the README at the merge base against the head, layer by layer and item by item (nothing removed or renumbered); all 35 supplier citations of the seven new sections, on main and at this head; the seeded sample where it falls in the changed sections ([KW-I] Definition 2.1 and Lemmas 6.1-6.3 and 8.2 from HAL, [DP] Lemma 1.15, [BLGGT] section 2.1 and Theorem 5.5.2, [Pan] Lemma 7.4.15, plus [SW01] Lemma 2.2 for C01; [Ri] not readable); adversarial table with computed values; dependency check 0 problems; automatic checks all passed (by hand: folder-boundary count of the pull request's own 86 other folders set aside); Suggested.lean unchanged, elaborates with two sorry warnings only, one-tactic probe closes neither theorem; overlap with SerreModularityByCompatibleSystems, GL2ModularityLifting, PotentialModularityAndCompatibleSystems, OrdinaryAutomorphicFormsAndModularityLifting: nothing shared.",
+  "text": "cf38fb8341dba008",
+  "supplier_gaps": "add"
+ }
+}
