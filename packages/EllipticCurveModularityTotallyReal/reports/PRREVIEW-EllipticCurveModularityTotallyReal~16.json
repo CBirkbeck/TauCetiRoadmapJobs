@@ -1,0 +1,17 @@
+{
+ "review": {
+  "status": "accepted",
+  "reviewer": "independent-review-PRREVIEW-EllipticCurveModularityTotallyReal~16",
+  "head": "a873d03c2d0ba414d428a1863ee5c4b312e1048e",
+  "pr": 5277,
+  "folder": "EllipticCurveModularityTotallyReal",
+  "date": "2026-12-13",
+  "findings": 0,
+  "blocking": 0,
+  "corrections": 0,
+  "format_notes": 0,
+  "notes": "incremental re-review of 23 changed lines since 9d22877: the previous finding R01 (twist by the inverse square root in §2.2 (b)) is repaired and the determinant recomputed; the two format notes are applied (classical weight-two member in §2.4; Wiles88 §1.4 at printed pp.544-545, read in the text). Sampled targets 2.2 and 2.4 fall in the changed passages; the supplier sections cited by §§2.2 and 2.4 were resolved at this head; Kisin09's twist read at its locator. Automatic checks all passed; dependency check 0 problems; Suggested.lean elaborates with sorry as the only warning; the pull request's description still describes this head.",
+  "text": "49bc1f6ce50a61d4",
+  "supplier_gaps": "add"
+ }
+}
