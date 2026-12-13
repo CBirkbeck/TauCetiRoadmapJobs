@@ -1,0 +1,33 @@
+{
+ "review": {
+  "status": "accepted",
+  "reviewer": "independent-review-PRREVIEW-GL2ModularityLifting~16",
+  "head": "17a0a45f00fc523c0af27d370843a5ca494e173b",
+  "pr": 5277,
+  "folder": "GL2ModularityLifting",
+  "date": "2026-12-13",
+  "findings": 0,
+  "blocking": 0,
+  "corrections": 0,
+  "format_notes": 0,
+  "notes": "incremental re-review of 3 changed lines since e802326: the new paragraph and third Check of §5.20 recomputed (uniqueness of the unramified square root in every residual case, the uniformiser operator, its square, the eigenspace decomposition, freeness and coinvariants, F=Q(sqrt 3) at p=3); previous R01 and C01 repaired; D01 and D02 deferred and standing; the needs line of §5.20 resolved in 7 roadmaps, HilbertModularVarietiesAndShimuraCurves §R18.3.32 read for the normalisation; of the seeded sample only §5.22 touches the change, its KW II locators reread; dependency check 0 problems; the worker's automatic checks all pass; Suggested.lean elaborates with one sorry warning; the live description checked against the head.",
+  "deferred": [
+   {
+    "id": "D01",
+    "severity": "P2",
+    "title": "The route of §5.21 rests on Barnet-Lamb–Gee–Geraghty's ordinary lifts and on the finiteness of a global deformation ring through potential modularity, and no section this roadmap may cite states eithe",
+    "where": "EllipticCurveModularityTotallyReal states §§5.19, 5.21 with later suppliers",
+    "raised": "PRREVIEW-GL2ModularityLifting~14"
+   },
+   {
+    "id": "D02",
+    "severity": "",
+    "title": "C02: EllipticCurveModularityTotallyReal §2.2 would state, at ℓ = 5, §5.19's hypothesis (projective image of `r̄` neither `PSL₂(𝔽₅)` nor `PGL₂(𝔽₅)`) in place of \"either … not isomorphic to `PSL₂(𝔽₅)` o",
+    "where": "EllipticCurveModularityTotallyReal §2.2, five-adic hypothesis of §5.19",
+    "raised": "PRREVIEW-GL2ModularityLifting~14"
+   }
+  ],
+  "text": "9462c7bad1329acf",
+  "supplier_gaps": "add"
+ }
+}
