@@ -1,0 +1,26 @@
+{
+ "review": {
+  "status": "accepted",
+  "reviewer": "independent-review-PRREVIEW-ReductiveGroupsPartII~26",
+  "head": "5d9c31d4a91189a048489c8fbe4d5a207a6064a6",
+  "pr": 4856,
+  "folder": "ReductiveGroupsPartII",
+  "date": "2026-12-13",
+  "findings": 0,
+  "blocking": 0,
+  "corrections": 0,
+  "format_notes": 1,
+  "notes": "incremental re-review of 38 changed lines since edc08cd: the repairs of R02 (constant rank in clause (2) of RG2.0a.4, with the new non-example Check recomputed) and of C01 (three [GGP] locators read at printed pp. 6-7 and Lemma 2.1; [Scharlau] Chapter 7 uncertified, not read); R01 is the deferred finding D01 and stands. No target of the seeded sample lies in a changed passage. Automatic checks all passed; dependency check 0 problems; Suggested.lean elaborates with 11 sorry warnings and no error, unchanged since edc08cd.",
+  "deferred": [
+   {
+    "id": "D01",
+    "severity": "P2",
+    "title": "RG2.0a.4 states again what HermitianFormsAndLattices on `main` already owns, so Hermitian modules over a quadratic étale algebra and `U(h)` have two owners",
+    "where": "GanGrossPrasadUnitaryGroups and SmoothRepresentationsOfLocalGroups §SR.3.5 re-pointed, then RG2.0a.4 removed",
+    "raised": "PRREVIEW-ReductiveGroupsPartII~25"
+   }
+  ],
+  "text": "b3ec378a0df8e6fb",
+  "supplier_gaps": "add"
+ }
+}
