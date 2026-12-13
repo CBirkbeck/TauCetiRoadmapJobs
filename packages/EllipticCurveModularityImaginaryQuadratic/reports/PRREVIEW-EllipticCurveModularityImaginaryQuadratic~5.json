@@ -1,0 +1,17 @@
+{
+ "review": {
+  "status": "accepted",
+  "reviewer": "independent-review-PRREVIEW-EllipticCurveModularityImaginaryQuadratic~5",
+  "head": "233ef4875ea0667275608c40974701eaa02a92e7",
+  "pr": 4629,
+  "folder": "EllipticCurveModularityImaginaryQuadratic",
+  "date": "2026-12-13",
+  "findings": 0,
+  "blocking": 0,
+  "corrections": 0,
+  "format_notes": 0,
+  "notes": "review of the change against main: 4 changed lines since 66d1f26; checked the two narrowed citations (AutomorphicGaloisRepresentationsPartII §AG2.7.9 in the Needs of §0.3 solvable_preparation, §AG2.0.4 in the supplier row for §8.6) against main, every supplier citation of the changed Needs line, and 36 further ids cited in suppliers this pull request also changes (merge base against head, all unchanged); seeded sample checked where it falls in affected text (§8.6: openai §9.4 pp.27-28, Theorem 1.1 p.1); previous finding (TeX in §5.1) repaired; Suggested.lean elaborates with three sorry warnings only; dependency check 0 problems; automatic checks all passed; no change outside the pull request's named folders",
+  "text": "cf38fb8341dba008",
+  "supplier_gaps": "add"
+ }
+}
