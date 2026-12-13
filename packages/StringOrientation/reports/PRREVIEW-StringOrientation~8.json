@@ -1,0 +1,17 @@
+{
+ "review": {
+  "status": "accepted",
+  "reviewer": "independent-review-PRREVIEW-StringOrientation~8",
+  "head": "ff785d36631ada468298d0f3972451d44e246085",
+  "pr": 4629,
+  "folder": "StringOrientation",
+  "date": "2026-12-13",
+  "findings": 0,
+  "blocking": 0,
+  "corrections": 3,
+  "format_notes": 1,
+  "notes": "review of the change against main: 4 changed lines since 66d1f26. Checked: the two repointed citations (S2.1 to EllipticCohomology E5.1, S5.5 to E5.2) against the sections this pull request creates, plus S2.1's GeneralizedCohomology G3.8, G5.0 and G5.3 on main; the sampled targets in the change (S2.1, S5.5), with McTague Theorem 1 (p. 2) and the tmf-quotient Theorem 1 and Corollary 2 (pp. 2-3) read at their locators; record against the merge base (no layer or id removed); automatic checks: every counter 0 except two false positives, a roadmap named in Scope only as not consumed, and the pull request's other folders; dependency check 0 problems; Suggested.lean unchanged, elaborates with the sorry warning only; overlaps with #2772, #5417 (no conflict on the changed lines) and #5314 (EllipticCohomology numbering, stated in the description). Three small corrections (the description versus five remaining layer citations; untouched S5.5 Check on which kernel; untouched seminar-page link) and one format note (untouched extraction line numbers), none blocking.",
+  "text": "dfbd7069e7b88384",
+  "supplier_gaps": "add"
+ }
+}
