@@ -1,0 +1,17 @@
+{
+ "review": {
+  "status": "accepted",
+  "reviewer": "independent-review-PRREVIEW-WeilConjectures~8",
+  "head": "ff785d36631ada468298d0f3972451d44e246085",
+  "pr": 4629,
+  "folder": "WeilConjectures",
+  "date": "2026-12-13",
+  "findings": 0,
+  "blocking": 0,
+  "corrections": 0,
+  "format_notes": 0,
+  "notes": "review of the change against main: 2 changed lines since 66d1f26. The one changed sentence now cites the genus-one zeta milestone as EllipticCurves §3.5 instead of Layer 3. §3.5 exists at this head (this pull request divides EllipticCurves Layer 3 into §§3.1–3.6) and states the count identity, trace recurrence, rationality, functional equation and RH that the 11 named Tau Ceti declarations realise (opened at the pin). The four untouched citations of EllipticCurves Layer 3 stay valid as layer citations. Adversarial table: §3.5 on y²=x³−x over F5 and F3, §5.19's Checks, and the six headline theorems with computed values. Seeded sample: no target in changed or affected text; no locator flagged unverified. Automatic checks pass; the hand-run check for changes outside the folder flagged the pull request's 86 other own folders (false positive). Dependency check: 0 problems, no UPWARD or CYCLE line. Elaboration: six sorry warnings only; #check of all 8 declarations is clean. Pull request text consistent with the head. Overlap check: CurvesOverFiniteFields, WeightsInEtaleCohomology, MotivicStructuresInModuliOfCurves; nothing shared; #5417 leaves this README unchanged.",
+  "text": "dfbd7069e7b88384",
+  "supplier_gaps": "add"
+ }
+}
