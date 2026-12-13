@@ -1,0 +1,33 @@
+{
+ "review": {
+  "status": "accepted",
+  "reviewer": "independent-review-PRREVIEW-ArithmeticKTheoryPartII~12",
+  "head": "4321b8ed23b479714aad452871da1319a0fb4c35",
+  "pr": 5277,
+  "folder": "ArithmeticKTheoryPartII",
+  "date": "2026-12-13",
+  "findings": 0,
+  "blocking": 0,
+  "corrections": 0,
+  "format_notes": 1,
+  "notes": "review of the change against main: 327 changed lines since 66d1f26. Checked: the 218 lines changed since 3d2f4bb in full (the K(pi,1) step of section 0.6 against SelmerIwasawaCohomology 3.15 on main, section 8.7 without finiteness against AlgebraicTopology 5.1, the locators added to 7.9, 7.10, 8.8); every rewritten printed locator into FGV and Mirzaii-van der Kallen against the text, including the 15 seeded targets; 59 supplier citations resolved at this head; automatic checks all passed; depcheck 0 problems, no UPWARD or CYCLE; Suggested.lean elaborates with four sorry warnings only and is unchanged against main; description agrees with the head. Previous C02, C03, N01 and the question on 0.6 are repaired; D01 and D02 stand as deferred. One format note (SR.5.4 added by two open pull requests).",
+  "deferred": [
+   {
+    "id": "D01",
+    "severity": "P2",
+    "title": "The Bockstein–Künneth theorem of §8.7 is also stated, in AlgebraicTopology, by the open pull request #5314",
+    "where": "pull request #5314, whose AlgebraicTopology §5.9 restates §8.7; one owner must remain",
+    "raised": "PRREVIEW-ArithmeticKTheoryPartII~11"
+   },
+   {
+    "id": "D02",
+    "severity": "",
+    "title": "C01: §§0.7, 4.7, 7.8, 7.9, 7.10, 8.7 and 8.8 are general statements, and every supplier layer they name belongs to an active roadmap on `main`.",
+    "where": "new units at the ends of the six supplier layers the seven sections name",
+    "raised": "PRREVIEW-ArithmeticKTheoryPartII~11"
+   }
+  ],
+  "text": "baf2f1c853e93b1d",
+  "supplier_gaps": "add"
+ }
+}
