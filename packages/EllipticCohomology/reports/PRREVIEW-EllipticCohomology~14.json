@@ -1,0 +1,26 @@
+{
+ "review": {
+  "status": "accepted",
+  "reviewer": "independent-review-PRREVIEW-EllipticCohomology~14",
+  "head": "1fc077c7c3e655319012b88d3dcd9f3aa7ad4aab",
+  "pr": 4629,
+  "folder": "EllipticCohomology",
+  "date": "2026-12-13",
+  "findings": 0,
+  "blocking": 0,
+  "corrections": 0,
+  "format_notes": 0,
+  "notes": "review of the change against main: 245 changed lines since 66d1f26. Checked the sixteen new sections, every rewritten Needs paragraph, the moved blocks and the description's entry. The previous finding (duality paragraph in 1.2) is repaired: the paragraph stands at the end of 1.4 with its own Needs, and Goerss 4.6, CDvN 4.1 and SchemeAndStackFoundations 4.15 support it; the two small corrections on Goerss locators and the description, and the format note on the 5.1 Checks, are repaired; the id clash with #5314 stays deferred (D01 stands). Sample: all fifteen seeded sections, with computed values in the adversarial table; 28 supplier citations resolved. Automatic checks all passed; depcheck 0 problems; Suggested.lean unchanged, elaborates with two sorry warnings only. Two misprints in Goerss recorded; one licence question for the human reviewers (the DFHH link).",
+  "deferred": [
+   {
+    "id": "D01",
+    "severity": "",
+    "title": "C01: The clash is confirmed at #5314's head: - #5314 adds Layer 2 item 6 (all-height Morava E-theory) after the local E∞ block, and Layer 5 items 1–3 (R-lines, Thom R-modules, multiplicative Thom R-mo",
+    "where": "the rebase of whichever of #4629 and #5314 merges second",
+    "raised": "PRREVIEW-EllipticCohomology~12"
+   }
+  ],
+  "text": "6f50469ad132d90b",
+  "supplier_gaps": "add"
+ }
+}
