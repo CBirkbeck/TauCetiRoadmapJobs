@@ -1,0 +1,17 @@
+{
+ "review": {
+  "status": "accepted",
+  "reviewer": "independent-review-PRREVIEW-AdelicImagesAndModularCurves~15",
+  "head": "233ef4875ea0667275608c40974701eaa02a92e7",
+  "pr": 4629,
+  "folder": "AdelicImagesAndModularCurves",
+  "date": "2026-12-13",
+  "findings": 0,
+  "blocking": 0,
+  "corrections": 2,
+  "format_notes": 0,
+  "notes": "review of the change against main: 2 changed lines since 66d1f26. The one changed citation (Not owned here: Serre's strong form now SerreModularityByCompatibleSystems §S6.3) was resolved at this head: the section is created by this pull request's own sectioning of SMC Layer S6, and it states the strong form with hypotheses covering 3.4's reading. That reading was tested on 37.a1 at 2, 11.a2 at 3 and 11.a2 at 5 (negative control). Merge-base layers are all kept; no heading or Lean declaration was changed; Suggested.lean is unchanged and elaborates with 25 sorry warnings only. Depcheck: 0 problems. Automatic checks all passed. Nothing outside the pull request's own folders changed. No seeded sample target lies in changed or affected text. Small corrections: four layer citations of the same theorem contradict a sentence of the description; four supplier gaps inherited from main (untouched text).",
+  "text": "372b7d949c9c657d",
+  "supplier_gaps": "add"
+ }
+}
