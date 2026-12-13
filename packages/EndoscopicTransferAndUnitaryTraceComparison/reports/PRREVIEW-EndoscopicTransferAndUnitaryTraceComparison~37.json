@@ -1,0 +1,41 @@
+{
+ "review": {
+  "status": "accepted",
+  "reviewer": "independent-review-PRREVIEW-EndoscopicTransferAndUnitaryTraceComparison~37",
+  "head": "5d9c31d4a91189a048489c8fbe4d5a207a6064a6",
+  "pr": 4856,
+  "folder": "EndoscopicTransferAndUnitaryTraceComparison",
+  "date": "2026-12-13",
+  "findings": 0,
+  "blocking": 0,
+  "corrections": 1,
+  "format_notes": 0,
+  "notes": "incremental re-review of 61 changed lines since edc08cd. Checked: the four previous findings (R01 z_phi multiplicities, R02 Jacquet-Rallis group form restricted to odd residue characteristic, R03 route for (b) and (d) of 11.5, R04 Schwartz space and Asai citations), the two small corrections and four format notes, all repaired; 12 source locators read in the text (Beuzart-Plessis Theorem 1; Yun 2.1 and Proposition 2.6.1; Plancherel paper 2.4 and (5.3.2); Kaletha Lemma 3.2, Theorem 3.3, Proposition 4.4, Corollary 4.5, Theorems 4.8-4.9; KMSW Theorem 1.2.4); the n = 1 Check of 4.13 recomputed; 9 cross-roadmap citations resolved; of the seeded sample only 6.5 falls in the change and its changed sentence was checked. Automatic checks all passed; dependency check 0 problems; Suggested.lean (no declaration, unchanged) elaborates cleanly. One small correction: a consumer sentence in GanGrossPrasadUnitaryGroups still reads 4.13 as covering every residue characteristic. The description could be read only up to a cut before its table of new units.",
+  "text": "3fbc2f26880ff143",
+  "supplier_gaps": "add",
+  "carried": {
+   "from": "5d9c31d4a91189a048489c8fbe4d5a207a6064a6",
+   "head": "5d9c31d4a91189a048489c8fbe4d5a207a6064a6",
+   "findings": 1,
+   "lines": 0,
+   "folders": [],
+   "corrections": true
+  },
+  "deferred": [
+   {
+    "id": "D01",
+    "severity": "",
+    "title": "C01: in `TauCetiRoadmap/GanGrossPrasadUnitaryGroups/README.md`, line 1570, the §4.13 contract must say \"for the unit-test matching at inert unramified places of odd residue characteristic (the dyadic ",
+    "where": "GanGrossPrasadUnitaryGroups README line 1570, the §4.13 consumer contract, this pull request",
+    "raised": "PRREVIEW-EndoscopicTransferAndUnitaryTraceComparison~37"
+   },
+   {
+    "id": "D02",
+    "severity": "",
+    "title": "The licence note (unnumbered, for the human reviewers): both works are cited by this README, and the board manifest `packages/EndoscopicTransferAndUnitaryTraceComparison/sources.toml` records only Del",
+    "where": "licence class of cambridge.org copies, a human decision for the sources service",
+    "raised": "PRREVIEW-EndoscopicTransferAndUnitaryTraceComparison~37"
+   }
+  ]
+ }
+}
