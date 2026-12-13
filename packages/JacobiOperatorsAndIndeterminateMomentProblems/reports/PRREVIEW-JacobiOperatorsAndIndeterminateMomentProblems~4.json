@@ -1,0 +1,17 @@
+{
+ "review": {
+  "status": "accepted",
+  "reviewer": "independent-review-PRREVIEW-JacobiOperatorsAndIndeterminateMomentProblems~4",
+  "head": "830c91c1fd2e2974431802f0ddb740f9abc4f0f0",
+  "pr": 3487,
+  "folder": "JacobiOperatorsAndIndeterminateMomentProblems",
+  "date": "2026-12-13",
+  "findings": 0,
+  "blocking": 0,
+  "corrections": 2,
+  "format_notes": 2,
+  "notes": "Full review of the repaired head. The previous review had no finding. All 15 sampled sections and every other statement recomputed (adversarial table with values); numerical Checks of Layers 1-4 reproduced in double precision from closed-form lognormal coefficients; 22 pinned library declarations opened and compared with their use; 10 cross-roadmap citations resolved on main; dependency check 0 problems; Suggested.lean elaborates with 30 sorry warnings only; one-tactic probe closes none of the 30 theorems; a scratch statement of the 4.4 domain decomposition elaborates (C01). The four cited books are paywalled: page locators not verifiable, statements compared with Simon 1998 and Schmudgen's arXiv lectures instead. One automatic check (section comment above the #check lines) set aside as a false positive.",
+  "text": "af4c9410b7907dc4",
+  "supplier_gaps": "add"
+ }
+}
