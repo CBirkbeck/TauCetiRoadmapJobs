@@ -1,0 +1,17 @@
+{
+ "review": {
+  "status": "accepted",
+  "reviewer": "independent-review-PRREVIEW-MultivariateSignDetermination~3",
+  "head": "c9802d9502f3fee56db546766cac48fe44d29add",
+  "pr": 5534,
+  "folder": "MultivariateSignDetermination",
+  "date": "2026-12-13",
+  "findings": 0,
+  "blocking": 0,
+  "corrections": 1,
+  "format_notes": 0,
+  "notes": "incremental re-review of 105 changed lines since 4a1df4c. Checked: the six previous remarks (R01, C01, C02, N01-N03), all repaired; the two new Lean statements (exists_adapted_rows_succ, weightedQuery_eq_polynomial_tarskiQuery) recomputed on small and degenerate instances and probed with one tactic (neither closes); the Kronecker order of README 3.2 against the pinned fullMatrix_fin_succ; the five supplier citations of the changed sections at this head; the description against the head (one small correction). Elaboration: eight sorry warnings only. Automatic checks all passed; depcheck 0 problems. Seeded sample: the five locators the change adds are all in Basu-Pollack-Roy, which could not be read (paywalled DOI, author's page timed out): listed as not verifiable.",
+  "text": "2fa513057807ec14",
+  "supplier_gaps": "add"
+ }
+}
