@@ -1,0 +1,17 @@
+{
+ "review": {
+  "status": "accepted",
+  "reviewer": "independent-review-PRREVIEW-RieszDistributionsAndFractionalIntegralsOnMatrixCones~2",
+  "head": "3f2480ae36a6b43fbec7b8da68b3612a3d54b47e",
+  "pr": 5620,
+  "folder": "RieszDistributionsAndFractionalIntegralsOnMatrixCones",
+  "date": "2026-12-13",
+  "findings": 0,
+  "blocking": 0,
+  "corrections": 0,
+  "format_notes": 0,
+  "notes": "incremental re-review of 121 changed lines since 3fdc0a0. Checked: the previous C01, C02, C03 and N01 are all repaired; the changed passages recomputed (convergence of the transforms in 1.2 and 2.2 through the congruence, the Checks of 4.1 at m = 0 and m = 1, the Wishart comparison of 5.2 at m = 3, n = 4, the Capelli identity at K = 2); 12 cross-roadmap citations resolved (GammaBetaAndLaplaceIntegralsOnMatrixCones at its open head, StandardDistributions and IntegralWeylModulesOfGeneralLinearGroups on main); 4 Tau Ceti declarations opened at the pin; the seeded sample falls on no new source locator; automatic checks all passed; depcheck 0 problems; Suggested.lean elaborates with 24 sorry and no error; title and description agree with the head. Faraut-Korányi remains unreadable (for the human reviewers).",
+  "text": "eb393dde41f988df",
+  "supplier_gaps": "add"
+ }
+}
