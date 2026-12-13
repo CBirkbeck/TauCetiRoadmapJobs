@@ -1,0 +1,17 @@
+{
+ "review": {
+  "status": "accepted",
+  "reviewer": "independent-review-PRREVIEW-AlgebraicGromovWittenTheory~9",
+  "head": "f6465040f48340883b77bf0b7eb039fb26239034",
+  "pr": 1998,
+  "folder": "AlgebraicGromovWittenTheory",
+  "date": "2026-12-13",
+  "findings": 0,
+  "blocking": 0,
+  "corrections": 0,
+  "format_notes": 0,
+  "notes": "incremental re-review of 6 changed lines since bd1ac42: the changed source line of §8.1 read against Fulton–Pandharipande §10, (65)–(66), p. 47 (arXiv v2) and against the Checks of §8.1 (projective space, T^{r+1} = q); the previous small correction C01 is repaired; no cross-roadmap citation in the changed lines; automatic checks all passed, dependency check 0 problems with no UPWARD or CYCLE line, Suggested.lean elaborates with no output (no declaration); nothing changed outside the folder; title and description agree with the head.",
+  "text": "09a4b19fe104af13",
+  "supplier_gaps": "add"
+ }
+}
