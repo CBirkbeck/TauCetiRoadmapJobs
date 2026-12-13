@@ -1,0 +1,17 @@
+{
+ "review": {
+  "status": "accepted",
+  "reviewer": "independent-review-PRREVIEW-ExplicitNumberFields~21",
+  "head": "9b33c795ab29dace60cd249e7ce0b29d42fadb91",
+  "pr": 3027,
+  "folder": "ExplicitNumberFields",
+  "date": "2026-12-13",
+  "findings": 0,
+  "blocking": 0,
+  "corrections": 0,
+  "format_notes": 3,
+  "notes": "review of the change against main: 168 changed lines since 66d1f26. Checked: the new 0.7 against serre1981 Propositions 4 and 5 with every Check recomputed; the replacement of the two gaps by ExplicitPrimeCounting 4.10 and 6.8 with their finite verifications in 3.5, 3.6 and 6.4 (garcialee2022artin Lemma 3, Theorem 1, Corollary 2; mcgowntrevinotrudgian2016 Lemma 1); the two record definitions of Suggested.lean, values recomputed; 22 supplier sections resolved; the previous review's small correction is repaired. Of the seeded sample only 3.5 lies in changed text. Automatic checks all passed; dependency check 0 problems; Suggested.lean elaborates with 16 sorry warnings and no error; one-tactic probe not run (no new theorem).",
+  "text": "0e7472a12d56adf2",
+  "supplier_gaps": "add"
+ }
+}
