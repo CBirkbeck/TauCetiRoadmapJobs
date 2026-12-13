@@ -1,0 +1,17 @@
+{
+ "review": {
+  "status": "accepted",
+  "reviewer": "independent-review-PRREVIEW-FarguesFontaineDiamonds~6",
+  "head": "233ef4875ea0667275608c40974701eaa02a92e7",
+  "pr": 4629,
+  "folder": "FarguesFontaineDiamonds",
+  "date": "2026-12-13",
+  "findings": 0,
+  "blocking": 0,
+  "corrections": 0,
+  "format_notes": 2,
+  "notes": "review of the change against main: 120 changed lines since 66d1f26. Checked the 31 renamed headings against the merge base (layers F0-F5 and every subsection kept, no tags, no links to the old anchors), the 27 rewritten Needs lines (49 internal ids each mapping to the old title's section, none forward, no external input lost, 4 inputs added and resolved), the 59 supplier citations of the changed sections, VectorBundlesAndIsocrystals 4.2 and AdicCoefficientsAndComparisons L0.1-L0.3 at this head, and the two new Mathlib lemmas at the pin. Automatic checks all passed; dependency check 0 problems; Suggested.lean (unchanged, no declarations) elaborates with no warning. Seeded sample is the label API, which carries no locator. Previous review had no findings.",
+  "text": "69812ba4dab92d92",
+  "supplier_gaps": "add"
+ }
+}
