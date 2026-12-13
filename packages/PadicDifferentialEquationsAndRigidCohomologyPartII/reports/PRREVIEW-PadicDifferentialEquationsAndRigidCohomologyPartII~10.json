@@ -1,0 +1,41 @@
+{
+ "review": {
+  "status": "accepted",
+  "reviewer": "independent-review-PRREVIEW-PadicDifferentialEquationsAndRigidCohomologyPartII~10",
+  "head": "b9c2d6d753383b8e0cdfff7ce0ad4cf1a59ee9de",
+  "pr": 5289,
+  "folder": "PadicDifferentialEquationsAndRigidCohomologyPartII",
+  "date": "2026-12-13",
+  "findings": 0,
+  "blocking": 0,
+  "corrections": 1,
+  "format_notes": 1,
+  "notes": "incremental re-review of 0 changed lines since 770c4ff; the title and the full description were read against this head (counts 52 and 19, the eight kept contracts and the reason given for each, the citation of RD.5.118): no sentence contradicted, both description corrections of the previous review repaired. Seeded sample (PBQ: TSU Theorem 3.23(1), p. 17; Lefschetz condition: TSU 6.3, p. 28) rechecked. Automatic checks all passed; dependency check 0 problems; Suggested.lean elaborates with no output. The inherited contracts are deferred (D01) except two special to this roadmap, kept as one non-blocking small correction.",
+  "deferred": [
+   {
+    "id": "D01",
+    "severity": "",
+    "title": "C03: in PadicDifferentialEquationsAndRigidCohomology, six contracts each have to become a new section at the end of the layer whose subject it is, after which this README cites those sections in place",
+    "where": "PadicDifferentialEquationsAndRigidCohomology, six new sections at the ends of its Layers RD.0–RD.6",
+    "raised": "PRREVIEW-PadicDifferentialEquationsAndRigidCohomologyPartII~9"
+   }
+  ],
+  "text": "a21c151a1bc0f768",
+  "supplier_gaps": "add",
+  "carried": {
+   "from": "b9c2d6d753383b8e0cdfff7ce0ad4cf1a59ee9de",
+   "head": "e576970f930344deef59c580b094e09eacd1a1b4",
+   "findings": 1,
+   "lines": 108,
+   "folders": [
+    "PadicDifferentialEquationsAndRigidCohomologyPartII"
+   ],
+   "corrections": true,
+   "onto": "808bc2b082440c1184ab6aeb0f468a552ab951c1"
+  },
+  "rewrote": {
+   "from": "2048ddaa86b90182",
+   "to": "6c451e757e492965"
+  }
+ }
+}
