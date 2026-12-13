@@ -1,0 +1,17 @@
+{
+ "review": {
+  "status": "needs_changes",
+  "reviewer": "independent-review-PRREVIEW-AdicCoefficientsAndComparisons~5",
+  "head": "233ef4875ea0667275608c40974701eaa02a92e7",
+  "pr": 4629,
+  "folder": "AdicCoefficientsAndComparisons",
+  "date": "2026-12-13",
+  "findings": 1,
+  "blocking": 1,
+  "corrections": 5,
+  "format_notes": 1,
+  "notes": "review of the change against main: 191 changed lines since 66d1f26; checked the 32 numbered headings and 32 rewritten Needs paragraphs of L0-L5 against each section's text and every cited supplier section (DiamondEtaleCohomology, DiamondsAndVStacks, AdicSpacesPartII/III, PerfectoidSpaces, EtaleCohomologyFoundations, SchemeAndStackFoundations, ClassicalAdicEtaleCohomology, DiamondSixOperations, StableReduction on main; EnhancedDerivedSheaves at head), the newly cited library names at the pins, ECD Definition 26.1 and Propositions 27.4, 27.5, 27.7 at their locators, the merge-base README (no layer or item removed), the description; sample sections 2.1-2.9 untouched, 2.1 and 2.4 checked where the new Needs cite them; gate rerun passes (the check against changes outside the folder flags only the pull request's own 86 roadmap folders), depcheck 0 problems, elaboration 3 sorry warnings only; finding R01: L2.10, L3.5 and L4.2 use the adic/unbounded/upper-shriek proper-support functors of L2.11 without citing it.",
+  "text": "372b7d949c9c657d",
+  "supplier_gaps": "add"
+ }
+}
