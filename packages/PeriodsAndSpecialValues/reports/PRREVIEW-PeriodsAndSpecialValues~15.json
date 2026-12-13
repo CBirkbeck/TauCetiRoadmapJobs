@@ -1,0 +1,17 @@
+{
+ "review": {
+  "status": "accepted",
+  "reviewer": "independent-review-PRREVIEW-PeriodsAndSpecialValues~15",
+  "head": "e08abbd8350660d51c999513e00fbeaa5a613d01",
+  "pr": 4629,
+  "folder": "PeriodsAndSpecialValues",
+  "date": "2026-12-13",
+  "findings": 0,
+  "blocking": 0,
+  "corrections": 0,
+  "format_notes": 1,
+  "notes": "review of the change against main: 10 changed lines since 66d1f26. Checked: the five re-pointed citations of AutomorphicGaloisRepresentationsPartII §AG2.P.4 (section exists on main and at the head and states Weak and all-place Strict as used); every supplier citation of PS.1.1; the seeded sample (Park Def. 3.1, Def. 4.8, Thm 4.11, Cor. 4.12, Prop. 5.2 at their printed pages; R = diag(1,-1,2,-6)D recomputed, det 12); BCGP §2.8; the automatic checks (all passed); elaboration of Suggested.lean (exit 0, 13 sorry warnings only); the dependency check (0 problems); overlaps with open pull requests (no changed line shared). One format note on untouched text (code-font names the supplier does not declare).",
+  "text": "1aea119d7836d76c",
+  "supplier_gaps": "add"
+ }
+}
