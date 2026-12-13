@@ -1,0 +1,17 @@
+{
+ "review": {
+  "status": "accepted",
+  "reviewer": "independent-review-PRREVIEW-RelativeFarguesFontainePartII~6",
+  "head": "233ef4875ea0667275608c40974701eaa02a92e7",
+  "pr": 4629,
+  "folder": "RelativeFarguesFontainePartII",
+  "date": "2026-12-13",
+  "findings": 0,
+  "blocking": 0,
+  "corrections": 2,
+  "format_notes": 1,
+  "notes": "review of the change against main: 6 changed lines since 66d1f26. The change re-points two citations of VectorBundlesAndIsocrystals (sections 6.1 and 10.6) from Layers 3 and 4 to sections 3.2 and 4.2 as this pull request numbers that roadmap. Both sections exist at this head and state what is used; the five supplier citations of the two changed Needs lines were resolved. FF17 sections 4.1 (pp. 152-154) and 7.8 (pp. 271-273) were read against both statements, with computed checks: the eigen-relation of the norms on an explicit phi=pi eigenvector, Gamma_0 of O(1/2) as R^(phi^2=pi), degrees and the (q-1)-st power character for q=2,3. None of the seeded-sample targets falls in changed text. All automatic checks passed; Suggested.lean (unchanged) elaborates with four sorry warnings only; the dependency check reports 0 problems. The previous review's format note is not repaired (untouched text, carried as a format note). The six inherited 'must provide' supplier contracts are one non-blocking untouched-text correction. The description's claim that single-section citations were re-pointed holds for 2 of about 34 citations here: a small correction.",
+  "text": "dfbd7069e7b88384",
+  "supplier_gaps": "add"
+ }
+}
