@@ -1,0 +1,29 @@
+{
+ "review": {
+  "status": "accepted",
+  "reviewer": "independent-review-PRREVIEW-CohomologyComparisonsPartII~17",
+  "head": "1e7b0613f25243ea84b4775c92b10668ea285c47",
+  "pr": 5289,
+  "folder": "CohomologyComparisonsPartII",
+  "date": "2026-12-13",
+  "findings": 0,
+  "blocking": 0,
+  "corrections": 2,
+  "format_notes": 2,
+  "notes": "incremental re-review of 0 changed lines since 26362ff; this round read the pull request's title and description against the head. Counts recomputed from the merge base: 49 declarations closed against the 47 of the title and description (two citations of main sections in PotentialAutomorphyDworkMotivesPartII unstated: C01); one sentence about §4.6 is the consumer's, not this roadmap's (C02); the rest of what the text says of this folder agrees with the head (§4.6, 23 insertions, 35 new units, 29 files, 19 kept). No previous finding; two format notes carried. Seeded sample falls in no changed passage. Automatic checks all passed; depcheck 0 problems, no UPWARD or CYCLE; Suggested.lean elaborates with no output.",
+  "text": "7fc58056e2a6e8ae",
+  "supplier_gaps": "add",
+  "carried": {
+   "from": "1e7b0613f25243ea84b4775c92b10668ea285c47",
+   "head": "1e7b0613f25243ea84b4775c92b10668ea285c47",
+   "findings": 2,
+   "lines": 0,
+   "folders": [],
+   "corrections": true
+  },
+  "rewrote": {
+   "from": "a6c53ce6bc71b2a1",
+   "to": "7fc58056e2a6e8ae"
+  }
+ }
+}
