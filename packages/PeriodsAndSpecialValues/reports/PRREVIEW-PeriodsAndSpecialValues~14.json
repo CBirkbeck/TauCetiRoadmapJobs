@@ -1,0 +1,17 @@
+{
+ "review": {
+  "status": "accepted",
+  "reviewer": "independent-review-PRREVIEW-PeriodsAndSpecialValues~14",
+  "head": "233ef4875ea0667275608c40974701eaa02a92e7",
+  "pr": 4629,
+  "folder": "PeriodsAndSpecialValues",
+  "date": "2026-12-13",
+  "findings": 0,
+  "blocking": 0,
+  "corrections": 0,
+  "format_notes": 1,
+  "notes": "review of the change against main: 10 changed lines since 66d1f26. Five citations of AutomorphicGaloisRepresentationsPartII AG2.P re-pointed to §AG2.P.4, which exists on main and at the merge base and states the Weak and all-place Strict predicates PS.1.1 uses; the PS.1 Dependencies stay complete. Checked: every supplier citation of PS.1.1 on main; adversarial rows on the reciprocal-polynomial adapter, cyclotomic and Steinberg cases and the conductor; the seeded sample in PS.8.16 (Park Def. 3.1, Def. 4.8/Rem. 4.9, Thm 4.11, Cor. 4.12, Prop. 5.2 at printed pp. 433-449; the matrix R and det R = 12), outside the change and sound; BCGP §2.8 pp. 35-37. Automatic checks all passed; depcheck 0 problems; Suggested.lean unchanged and elaborates with only sorry warnings. Overlapping pull requests #4856 and #5417 touch other lines of this README. One format note on untouched text (code-font names attributed to PotentialModularityAndCompatibleSystems §§1.7, 1.15 that it does not declare).",
+  "text": "56bc6e4f281d09cf",
+  "supplier_gaps": "add"
+ }
+}
