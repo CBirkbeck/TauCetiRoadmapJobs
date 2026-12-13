@@ -3963,12 +3963,6 @@
     "section": "§§0.17–0.18; S₂-ification extension"
   },
   {
-    "slug": "fpqc-normality-descent",
-    "needs": "In §§0.30, 1.1 and 4.13, prove that normality descends along an fpqc covering of locally noetherian schemes, as used in §7.6.",
-    "supplier": "SchemeAndStackFoundations",
-    "section": "§§0.30, 1.1 and 4.13"
-  },
-  {
     "slug": "classical-hodge-cover-classification",
     "needs": "Give the Galois-equivariant classical minuscule representation classification constructing the prime-to-p Hodge cover in §1.5.",
     "supplier": "ReductiveGroupsPartII",
