@@ -1,0 +1,28 @@
+{
+ "review": {
+  "status": "accepted",
+  "reviewer": "independent-review-PRREVIEW-EllipticCurveModularityImaginaryQuadratic~6",
+  "head": "0c812c733b7c6942a51ee2aea19efeaa08d34a9f",
+  "pr": 4629,
+  "folder": "EllipticCurveModularityImaginaryQuadratic",
+  "date": "2026-12-13",
+  "findings": 0,
+  "blocking": 0,
+  "corrections": 1,
+  "format_notes": 0,
+  "notes": "review of the change against main: 4 changed lines since 66d1f26. Folder identical to the previously reviewed head. Both changed citations (AutomorphicGaloisRepresentationsPartII §AG2.7.9 and §AG2.0.4) resolved on main and state what is used; the 8 supplier citations of the changed sections tabulated; openai §9.4 and Theorem 1.1 read for §8.6; adversarial table with computed values (7 rows); Suggested.lean elaborates with sorry warnings only; depcheck 0 problems; automatic checks all passed. One small correction: §8.6 still cites AlgHeckeChar.galoisChar by layer AG2.0.",
+  "text": "6f50469ad132d90b",
+  "supplier_gaps": "add",
+  "carried": {
+   "from": "0c812c733b7c6942a51ee2aea19efeaa08d34a9f",
+   "head": "fa522ad23c22cc279844cad88ae79668e0869c60",
+   "findings": 1,
+   "lines": 2,
+   "folders": [
+    "EllipticCurveModularityImaginaryQuadratic"
+   ],
+   "corrections": true,
+   "onto": "1d177b1f0ab1bf3696ad0d47aeee247c616364c3"
+  }
+ }
+}
