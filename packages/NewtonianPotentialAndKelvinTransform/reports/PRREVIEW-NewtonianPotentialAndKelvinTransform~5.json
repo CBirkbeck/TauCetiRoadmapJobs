@@ -1,0 +1,17 @@
+{
+ "review": {
+  "status": "accepted",
+  "reviewer": "independent-review-PRREVIEW-NewtonianPotentialAndKelvinTransform~5",
+  "head": "e81d4091dbba326a90fadd075171101c6dacab6b",
+  "pr": 5420,
+  "folder": "NewtonianPotentialAndKelvinTransform",
+  "date": "2026-12-13",
+  "findings": 0,
+  "blocking": 0,
+  "corrections": 1,
+  "format_notes": 0,
+  "notes": "incremental re-review of 0 changed lines since 27a7651; this round read the pull request's title and description against the head: the sentence on this folder (a scope bullet for what CoulombAndRieszGases consumes) matches the 3 added lines and CoulombAndRieszGases §1.5 at this head; normalisation of 4.1 recomputed against the consumer (n = 3, 4); no seeded-sample target changed; automatic checks all passed; dependency check 0 problems; Suggested.lean elaborates with 11 sorry warnings only; nothing changed outside the pull request's own folders; one small correction carried over (scope bullet on SpecialFunctionsLegendre omits 2.2).",
+  "text": "41859eb9c9df9937",
+  "supplier_gaps": "add"
+ }
+}
