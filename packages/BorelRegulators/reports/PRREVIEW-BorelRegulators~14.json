@@ -1,0 +1,17 @@
+{
+ "review": {
+  "status": "accepted",
+  "reviewer": "independent-review-PRREVIEW-BorelRegulators~14",
+  "head": "68443369c091938c484dbf65ee90e7a586486d58",
+  "pr": 4856,
+  "folder": "BorelRegulators",
+  "date": "2026-12-13",
+  "findings": 0,
+  "blocking": 0,
+  "corrections": 0,
+  "format_notes": 5,
+  "notes": "incremental re-review of 0 changed lines since 90aa369; this round checks the pull request's title and description against the head: 113 = 95 + 18, 85 new units in 26 suppliers, 27 consumer READMEs (116 slugs lost = 113 + 3 named apart), 51 README and 7 Lean files, the sentences on gap:inner-type-a-structure, ClassicalArithmeticCompletion, #4867 and #5417 all hold. Six cross-roadmap citations resolved; the cited AdelicAlgebraicGroups §2.8 changed only its own cross-references since 90aa369. No source locator in a changed passage (seeded sample falls in none). Automatic checks all pass; depcheck 0 problems; Suggested.lean elaborates with four sorry warnings only. Five format notes carried, none blocking.",
+  "text": "d2c7bf3354dac128",
+  "supplier_gaps": "add"
+ }
+}
