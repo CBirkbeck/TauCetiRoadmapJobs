@@ -1,0 +1,17 @@
+{
+ "review": {
+  "status": "accepted",
+  "reviewer": "independent-review-PRREVIEW-TightBindingCoherenceConstant~3",
+  "head": "6682c919db3630345e8962759524bcceb1769b61",
+  "pr": 5259,
+  "folder": "TightBindingCoherenceConstant",
+  "date": "2026-12-13",
+  "findings": 0,
+  "blocking": 0,
+  "corrections": 2,
+  "format_notes": 0,
+  "notes": "incremental re-review of 0 changed lines since 6682c91; this round checked the pull request's title and description against the head: every sentence agrees except the closing paragraph, which names three roadmaps whose pull requests were closed unmerged and the wrong pull request for TightBindingAlphaModel (C01); the README's two pointers to OpenTightBindingChain are now dangling (C02). Previous C01 repaired. Values of the closed form recomputed for d = 0..7, monotonicity and bound to d = 3000, the path gap at N = 1, 2, 4; supplier declarations opened at the pin; TightBindingAlphaModel 5.3 re-resolved at its open head; Suggested.lean elaborates with 23 sorry warnings only; dependency check 0 problems; the one automatic hit (a physlib lemma name read as the roadmap's own) set aside as a false positive.",
+  "text": "f64489e9a4a954f9",
+  "supplier_gaps": "add"
+ }
+}
