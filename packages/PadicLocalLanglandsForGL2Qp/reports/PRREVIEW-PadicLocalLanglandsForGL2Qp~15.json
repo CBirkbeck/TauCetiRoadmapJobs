@@ -1,0 +1,32 @@
+{
+ "review": {
+  "status": "accepted",
+  "reviewer": "independent-review-PRREVIEW-PadicLocalLanglandsForGL2Qp~15",
+  "head": "770c4ffe320b89407cd7365ed2606a3c05a7e0ff",
+  "pr": 5289,
+  "folder": "PadicLocalLanglandsForGL2Qp",
+  "date": "2026-12-13",
+  "findings": 0,
+  "blocking": 0,
+  "corrections": 1,
+  "format_notes": 0,
+  "notes": "incremental re-review of 6 changed lines since a20f6c9: the three changed sentences (source line of §4.12, attribution of §4.10 in the route of §6.12, consumer sentence on §6.13) checked against the head and repair the previous corrections C01–C03; the sampled §4.10 read against CDNKISIN Theorem 4.1 (printed p. 14); ModpRepresentationsOfGL2OverLocalFields §1.4 confirmed to cite §6.13; title and description checked against the head (46 closures, 35 units in 12 suppliers, 24 README and 4 Lean files), no contradiction; dependency check 0 problems; Suggested.lean elaborates with two sorry warnings only; automatic checks all passed; one small correction carried in untouched text of §0.2.",
+  "text": "00768c065fecb66c",
+  "supplier_gaps": "add",
+  "carried": {
+   "from": "770c4ffe320b89407cd7365ed2606a3c05a7e0ff",
+   "head": "59bc19d2582f32264b8b1f8f8dd9c7ba9fd120f0",
+   "findings": 1,
+   "lines": 4,
+   "folders": [
+    "PadicLocalLanglandsForGL2Qp"
+   ],
+   "corrections": true,
+   "onto": "62adc84b841f739205ef5141511dd3eb270f5230"
+  },
+  "rewrote": {
+   "from": "dc7fd3bc74a4a01b",
+   "to": "15344cbeae2f188c"
+  }
+ }
+}
