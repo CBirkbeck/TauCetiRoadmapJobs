@@ -1,0 +1,17 @@
+{
+ "review": {
+  "status": "accepted",
+  "reviewer": "independent-review-PRREVIEW-DeligneLusztigTheory~5",
+  "head": "f9436a3c53339717a6989abc126c1d64833ef8a2",
+  "pr": 3027,
+  "folder": "DeligneLusztigTheory",
+  "date": "2026-12-13",
+  "findings": 0,
+  "blocking": 0,
+  "corrections": 0,
+  "format_notes": 1,
+  "notes": "incremental re-review of 44 changed lines since 61d121e. Checked: every changed line (the citations of ReductiveGroups §§7a.1–7a.3 renumbered to §§7a.4–7a.6) against ReductiveGroups Layer 7a at this head and on main, 15 citations resolved, each cited section states what is used; previous C01 (description) repaired, N01 (page of a Dudas–Michel locator) carried; seeded sample where it falls in the changed lines (§§1.1, 1.4, 2.1), Dudas–Michel Definition 14.2 reread; the description against the head; automatic checks all passed; depcheck 0 problems; Suggested.lean elaborates with 19 sorry warnings only; adversarial table with computed values for the cited statements.",
+  "text": "0e7472a12d56adf2",
+  "supplier_gaps": "add"
+ }
+}
