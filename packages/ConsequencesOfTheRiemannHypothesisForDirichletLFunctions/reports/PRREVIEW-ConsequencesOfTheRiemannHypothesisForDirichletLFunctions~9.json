@@ -1,0 +1,17 @@
+{
+ "review": {
+  "status": "accepted",
+  "reviewer": "independent-review-PRREVIEW-ConsequencesOfTheRiemannHypothesisForDirichletLFunctions~9",
+  "head": "f9436a3c53339717a6989abc126c1d64833ef8a2",
+  "pr": 3027,
+  "folder": "ConsequencesOfTheRiemannHypothesisForDirichletLFunctions",
+  "date": "2026-12-13",
+  "findings": 0,
+  "blocking": 0,
+  "corrections": 0,
+  "format_notes": 2,
+  "notes": "incremental re-review of 20 changed lines since 61d121e: every change renumbers the citation ZerosOfLFunctions §9.1 to §9.5; §9.5 was read at this head and states the equivalence 0.1 uses (its (iii) to (i)), with §6.4a, GeneralizedRiemannHypothesisFromWindowBounds §§5.1, 5.2 and RiemannHypothesisStatementsAndConsequences §9.3 resolved again; no stale §9.1 citation remains. Suggested.lean elaborates with 13 sorry warnings only; dependency check 0 problems; automatic checks pass except a gap report at line 175 set aside as a quotation of another roadmap's token (format note N02). None of the seeded sample falls in the changed passages. The pull request's text agrees with the head. Two format notes carried over; the human reviewers' decisions applied.",
+  "text": "0e7472a12d56adf2",
+  "supplier_gaps": "add"
+ }
+}
