@@ -1,0 +1,17 @@
+{
+ "review": {
+  "status": "accepted",
+  "reviewer": "independent-review-PRREVIEW-AdelicAlgebraicGroups~55",
+  "head": "68443369c091938c484dbf65ee90e7a586486d58",
+  "pr": 4856,
+  "folder": "AdelicAlgebraicGroups",
+  "date": "2026-12-13",
+  "findings": 0,
+  "blocking": 0,
+  "corrections": 0,
+  "format_notes": 1,
+  "notes": "incremental re-review of 0 changed lines since 49e29ba. Checked: the title and description against this head (every sentence naming this roadmap: the §3.1 archimedean condition, the units §2.8, §3.9, §4.15, the consumer citations, SelmerIwasawaCohomologyPartII no longer a consumer, the #3027 note, confirmed by trial merges of seven open heads); the citations of this roadmap in the six READMEs changed since 49e29ba; the Checks of §4.3 recomputed; the previous format note (PontryaginDual not in the Layer 4 Dependencies or From Mathlib) not repaired and carried as N01. Automatic checks all passed; depcheck 36 roadmaps, 152 edges, 0 problems; Suggested.lean elaborates with 19 sorry warnings and no error.",
+  "text": "d2c7bf3354dac128",
+  "supplier_gaps": "add"
+ }
+}
