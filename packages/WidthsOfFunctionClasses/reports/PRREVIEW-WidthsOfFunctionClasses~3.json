@@ -1,0 +1,17 @@
+{
+ "review": {
+  "status": "accepted",
+  "reviewer": "independent-review-PRREVIEW-WidthsOfFunctionClasses~3",
+  "head": "0df9a56634b1cb595d259dd7444cfd418a44f44d",
+  "pr": 3500,
+  "folder": "WidthsOfFunctionClasses",
+  "date": "2026-12-13",
+  "findings": 0,
+  "blocking": 0,
+  "corrections": 3,
+  "format_notes": 2,
+  "notes": "Full review of a repaired head. The four remarks of the previous review (no findings) are repaired. Seeded sample of 15 targets: the 5 with Dũng–Temlyakov–Ullrich locators (1.4, 3.4, 4.0, 4.1, 4.2) checked against the arXiv text (12 locators); the 8 with Pinkus 1985 locators and the Foucart–Rauhut 2013 locators not verifiable (paywalled), their mathematics recomputed independently; 2.0 and 3.3 carry no source locator. Adversarial table with computed values for 21 statements; 23 pinned library declarations opened; all cross-roadmap citations resolved on main (table included). Automatic checks all passed; dependency check 0 problems; Suggested.lean elaborates with 18 sorry warnings only; one-tactic probe closed 0 of 18. Three small corrections (Horn's lemma is in pinned Tau Ceti; flat vector is SNumbers SN-C20; a Check needs N ≥ 1) and two format notes.",
+  "text": "dd18016121d801ad",
+  "supplier_gaps": "add"
+ }
+}
