@@ -1,0 +1,17 @@
+{
+ "review": {
+  "status": "accepted",
+  "reviewer": "independent-review-PRREVIEW-AdelicImagesAndModularCurves~14",
+  "head": "1edf8c54e5c0def10abf6bb07f0bd6bb319843e4",
+  "pr": 5337,
+  "folder": "AdelicImagesAndModularCurves",
+  "date": "2026-12-13",
+  "findings": 0,
+  "blocking": 0,
+  "corrections": 1,
+  "format_notes": 0,
+  "notes": "review of the change against main: 4 changed lines since 66d1f26. Checked: the removed consumer sentence against KatoEulerSystems at this head (it no longer consumes 4.3; its 4.7 uses its own 4.1 and the Weil pairing); the kept consumer sentence against ModularIwasawaMainConjectures 3.6; the record (8 layers, no heading or declaration removed); the lifting-lemma witness of 2.2 computed for l = 3, 5, 7; README 4.3 against its Lean statement. No sampled source target falls in the changed passage. Automatic checks all passed; dependency check 0 problems; Suggested.lean elaborates with sorry warnings only. One small correction on untouched text (four supplier gaps inherited from main).",
+  "text": "3455012d5bec29db",
+  "supplier_gaps": "add"
+ }
+}
