@@ -1,0 +1,17 @@
+{
+ "review": {
+  "status": "accepted",
+  "reviewer": "independent-review-PRREVIEW-QuasiHopfAlgebrasAndTwists~20",
+  "head": "8ad0fc342a3cd7f20656e95062291d1ff90519dc",
+  "pr": 5372,
+  "folder": "QuasiHopfAlgebrasAndTwists",
+  "date": "2026-12-13",
+  "findings": 0,
+  "blocking": 0,
+  "corrections": 1,
+  "format_notes": 0,
+  "notes": "incremental re-review of 0 changed lines since 8ad0fc3; this round read the rewritten title and description against the head and the diff against main. Both small corrections of the previous review are applied in the description; one new small correction (the description names neither of the two suppliers the revision adds, CohomologyOfGroups and BraidedFusionAndModularData). Checked: every description paragraph; 6 pinned declarations opened (FDRep.char_orthonormal, groupCohomology.natCard_nsmul_eq_zero, sum_conjClasses_card_eq_card, three Module.Basis character declarations); 5 supplier citation rows resolved on main; 4 adversarial rows with computed values (C2, S3, trivial group); dependency check 0 problems, no UPWARD or CYCLE; live head and hosted build (success) confirmed. The worker's targeted build failed on an unreadable shared compiled Mathlib (object files of another Lean release, rebuild in progress), set aside as a false positive: once that Mathlib was rebuilt, Suggested.lean elaborated with sorry the only warning (lines 77 and 86). Kassel Chapter XV and the DLN journal pages remain not verifiable.",
+  "text": "4bd6107dd82681aa",
+  "supplier_gaps": "add"
+ }
+}
