@@ -1,0 +1,17 @@
+{
+ "review": {
+  "status": "accepted",
+  "reviewer": "independent-review-PRREVIEW-LargeDeviations~8",
+  "head": "e81d4091dbba326a90fadd075171101c6dacab6b",
+  "pr": 5420,
+  "folder": "LargeDeviations",
+  "date": "2026-12-13",
+  "findings": 0,
+  "blocking": 0,
+  "corrections": 1,
+  "format_notes": 0,
+  "notes": "incremental re-review of 0 changed lines since ea59dc2: the folder is unchanged; the pull request's title and description were read against the head and agree with it (the four statements added to 1.2, consumed by CoulombAndRieszGases §2.2, whose supplier contracts were resolved); the four statements were recomputed on degenerate cases; Suggested.lean elaborates with 40 sorry warnings and no error; dependency check 0 problems; nothing changed outside the pull request's own folders; two scanner hits set aside as false positives; the paywalled sources of the seeded sample were not readable; one small correction carried over on untouched text.",
+  "text": "41859eb9c9df9937",
+  "supplier_gaps": "add"
+ }
+}
