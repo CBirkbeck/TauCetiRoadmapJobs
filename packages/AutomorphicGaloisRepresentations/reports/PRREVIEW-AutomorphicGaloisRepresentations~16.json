@@ -1,0 +1,17 @@
+{
+ "review": {
+  "status": "accepted",
+  "reviewer": "independent-review-PRREVIEW-AutomorphicGaloisRepresentations~16",
+  "head": "233ef4875ea0667275608c40974701eaa02a92e7",
+  "pr": 4629,
+  "folder": "AutomorphicGaloisRepresentations",
+  "date": "2026-12-13",
+  "findings": 0,
+  "blocking": 0,
+  "corrections": 3,
+  "format_notes": 0,
+  "notes": "review of the change against main: 24 changed lines since 66d1f26. Checked the 12 re-pointed AutomorphicGaloisRepresentationsPartII citations against §§AG2.P.2, AG2.P.4, AG2.P.5 and AG2.0.4 on main, conventions computed on both sides; checked the other supplier ids of the changed Needs lines; checked the sampled §0.6 against Skinner §§2.3.1–2.3.3 (one page slip, untouched text). depcheck: 0 problems; automatic checks all passed; lake env lean exit 0, sorry the only warning. Three small corrections: partial re-pointing in §§4.7 and 7.1, and two remarks on untouched text.",
+  "text": "372b7d949c9c657d",
+  "supplier_gaps": "add"
+ }
+}
