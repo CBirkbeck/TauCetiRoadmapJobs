@@ -1,0 +1,17 @@
+{
+ "review": {
+  "status": "accepted",
+  "reviewer": "independent-review-PRREVIEW-AsymptoticExpansions~23",
+  "head": "8925c8a49328dc2352d0d00a3338344dd37900bb",
+  "pr": 3508,
+  "folder": "AsymptoticExpansions",
+  "date": "2026-12-13",
+  "findings": 0,
+  "blocking": 0,
+  "corrections": 1,
+  "format_notes": 1,
+  "notes": "review of the change against main: 1115 changed lines since 9af9687. Previous finding R01 (second owner of the quadratic phase and stationary phase) and small corrections C01-C03 are repaired at this head. Recomputed the added statements of 1.6 (Borel-Ritt in a complete normed space), 4.4a, 5.6-5.9 and 6.3-6.5 with values in the adversarial table; opened the cited Tau Ceti and Mathlib declarations at the pins; resolved 16 cross-roadmap citations; of the seeded sample, 5.6, 5.7, 5.8 and 6.4 fall in the change and their book locators (Hormander, Zworski, Wong, Grigis-Sjostrand) could not be read legally; DLMF 1.14(iii) was read. Elaboration: 48 sorry warnings, nothing else. Dependency check: 35 roadmaps, 148 edges, 0 problems; no section-level cycle with DispersiveHarmonicAnalysis by hand, and the mutual roadmap-level supply is flagged to the human reviewers. Automatic checks: the TeX-syntax scan's 19 hits are inside fenced code blocks and were set aside. One small correction (title omits Part C) and one format note (no locator for the Banach-valued Borel-Ritt).",
+  "text": "0b7b37c71bfc6b62",
+  "supplier_gaps": "add"
+ }
+}
