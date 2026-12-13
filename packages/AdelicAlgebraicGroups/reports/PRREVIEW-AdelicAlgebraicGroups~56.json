@@ -1,0 +1,17 @@
+{
+ "review": {
+  "status": "needs_changes",
+  "reviewer": "independent-review-PRREVIEW-AdelicAlgebraicGroups~56",
+  "head": "edc08cd345bf4e50a9882a7d857c4c55dafe42f5",
+  "pr": 4856,
+  "folder": "AdelicAlgebraicGroups",
+  "date": "2026-12-13",
+  "findings": 1,
+  "blocking": 1,
+  "corrections": 4,
+  "format_notes": 2,
+  "notes": "incremental re-review of 45 changed lines since 6844336: the new unit 2.9 (Artin-Tate convergence factors and Gross's measures) and its consumer line. Checked: every statement and Check of 2.9 by computation (G_m, GL_2, U(1), U(2) at q = 2, G_a, products); the locator [BPCZ] 2.3.2-2.3.3 against the text, with 2.3.4; the supplier citation RG2.3 of ReductiveGroupsPartII; the nine citing sections of GanGrossPrasadUnitaryGroups; placement and form of the supplier addition; duplication by object on main; the description against this head and a trial merge with #3027. One finding (P2): the definition of the motive M_H uses all invariant polynomials instead of primitive invariants. Automatic checks all zero (the outside-folder report of a hand run set aside: the pull request's own folders); dependency check 0 problems; Suggested.lean elaborates with 19 sorry warnings and no error. The seeded sample has no target in the changed passages. Previous format note N01 not repaired, carried.",
+  "text": "4f7b4c17b93b8007",
+  "supplier_gaps": "add"
+ }
+}
