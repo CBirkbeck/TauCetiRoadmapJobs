@@ -1,0 +1,17 @@
+{
+ "review": {
+  "status": "accepted",
+  "reviewer": "independent-review-PRREVIEW-NonordinaryCMSpecialValues~18",
+  "head": "1edf8c54e5c0def10abf6bb07f0bd6bb319843e4",
+  "pr": 5337,
+  "folder": "NonordinaryCMSpecialValues",
+  "date": "2026-12-13",
+  "findings": 0,
+  "blocking": 0,
+  "corrections": 0,
+  "format_notes": 0,
+  "notes": "incremental re-review of 28 changed lines since 7c3a59e: all are supplier citations following the merge of main (AutomorphicLFunctionsAndLocalFactors sections cited with the roadmap's name; DiophantineApproximationAndTranscendence subspace theorem at §2.9 instead of §2.1). The 14 changed citations were opened at this head and state what is used; the Ridout step of §6.1 was recomputed against §2.3 and ROHRLICH84 §3; 6 source locators of the sampled sections touched (§§1.1, 5.3, 6.1, 6.4) were read at the text. The previous review had no finding to account for. Automatic checks all passed; depcheck 0 problems; Suggested.lean unchanged and elaborates with sorry warnings only; pull request text agrees with the head.",
+  "text": "3455012d5bec29db",
+  "supplier_gaps": "add"
+ }
+}
