@@ -1,0 +1,29 @@
+{
+ "review": {
+  "status": "accepted",
+  "reviewer": "independent-review-PRREVIEW-AnticyclotomicLocalUnits~23",
+  "head": "a873d03c2d0ba414d428a1863ee5c4b312e1048e",
+  "pr": 5277,
+  "folder": "AnticyclotomicLocalUnits",
+  "date": "2026-12-13",
+  "findings": 0,
+  "blocking": 0,
+  "corrections": 1,
+  "format_notes": 2,
+  "notes": "incremental re-review of 0 changed lines since 17a0a45. Checked: the folder is unchanged since 17a0a45 and differs from main only by section 4.6 and one Downstream-consumers sentence; the pull request's title and description against this head (35 units in 16 suppliers, 24 README files and four Lean files, 37 declarations recounted; the two READMEs changed outside the folder since 17a0a45 read against the description, giving one small correction on the sentence about EllipticCurveModularityTotallyReal 2.4); the three cross-roadmap citations of section 4.6 resolved; adversarial rows recomputed for section 4.6 and the one Lean declaration; automatic checks all pass; dependency check 0 problems; Suggested.lean elaborates with sorry the only warning; trial merge with main clean. The seeded sample falls in no changed passage. The description after the cut of its quotation was not read.",
+  "text": "651083cdcdd627f6",
+  "supplier_gaps": "add",
+  "carried": {
+   "from": "a873d03c2d0ba414d428a1863ee5c4b312e1048e",
+   "head": "a873d03c2d0ba414d428a1863ee5c4b312e1048e",
+   "findings": 1,
+   "lines": 0,
+   "folders": [],
+   "corrections": true
+  },
+  "rewrote": {
+   "from": "49bc1f6ce50a61d4",
+   "to": "651083cdcdd627f6"
+  }
+ }
+}
