@@ -1,0 +1,20 @@
+schema = "tauceti-roadmap-sources/v1"
+roadmap = "EinsteinConstraintEquations"
+
+[[source]]
+id = "CS06"
+authors = "Justin Corvino, Richard M. Schoen"
+title = "On the Asymptotics for the Vacuum Einstein Constraint Equations"
+year = 2003
+arxiv = "gr-qc/0301071v1"
+locator_scheme = "theorem"
+locator = "Theorem 2"
+url = "https://arxiv.org/abs/gr-qc/0301071v1"
+fetched_from = "https://arxiv.org/pdf/gr-qc/0301071v1"
+fetched_at = "2026-12-13T11:55:19Z"
+sha256 = "af5e574fe617bea66997b4f971f3dc5b2256a9084e78618b7d8ca555ed5c4452"
+licence_class = "open-repository"
+status = "certified"
+accessed = "2026-12-13"
+version_note = "arXiv v1"
+cited_for = ["10.2"]
