@@ -1,0 +1,17 @@
+{
+ "review": {
+  "status": "accepted",
+  "reviewer": "independent-review-PRREVIEW-QueueingTheory~4",
+  "head": "d097e0a0ebc5e1fa600b362b99a1cfd3bbb6ea86",
+  "pr": 3913,
+  "folder": "QueueingTheory",
+  "date": "2026-12-13",
+  "findings": 0,
+  "blocking": 0,
+  "corrections": 2,
+  "format_notes": 4,
+  "notes": "incremental re-review of 78 changed lines since e919d70. Checked: each previous remark against this head (R01 set_option removed; C01, C02, C03, C05 repaired; C04 and N01, N03, N04 carried as non-blocking); every changed passage of README.md and Suggested.lean; the renamed local recursion against the supplier's definition on main; the now-proved probability instance against Mathlib at the pin; the five supplier citations of the changed passages on main (LindleyRecursionAndQueueRuinDuality 1.1, 2.3, 3.3, Layer 4 Examples; RuinTheory 4.2); the sampled sections 2.3 and 6.1 where the diff touches them (no source locator there); elaboration of Suggested.lean (65 sorry warnings, nothing else); the dependency check (0 problems, no UPWARD or CYCLE); the pull request's title and description; no change outside the folder. Automatic checks: only the TeX-form checks failed (format note). Sources of Sigman, Weiss, Little, Stidham and Lindley remain unread.",
+  "text": "61104e8f442812da",
+  "supplier_gaps": "add"
+ }
+}
