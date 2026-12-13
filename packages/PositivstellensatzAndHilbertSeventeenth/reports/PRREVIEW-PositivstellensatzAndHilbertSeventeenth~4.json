@@ -1,0 +1,17 @@
+{
+ "review": {
+  "status": "accepted",
+  "reviewer": "independent-review-PRREVIEW-PositivstellensatzAndHilbertSeventeenth~4",
+  "head": "99f6ae03ef7b110c2eed44346116280075c7f96e",
+  "pr": 4776,
+  "folder": "PositivstellensatzAndHilbertSeventeenth",
+  "date": "2026-12-13",
+  "findings": 0,
+  "blocking": 0,
+  "corrections": 2,
+  "format_notes": 1,
+  "notes": "Full review. Seeded sample of 15 targets: 12 have a locator read in the text (Schweighofer arXiv:2205.04211v1, 20 locators; Benoist, 5; Pfister-Scheiderer, 4; Prasolov by content in the Russian third edition, 4); 1.1, 4.3 and 8.1 cite only books that could not be read (Bochnak-Coste-Roy, Marshall, Prestel-Delzell); Scheiderer's preprint not readable through the sources service. Adversarial pass over every statement with computed values; 21 supplier citations resolved on main; 53 library names resolved at the pins; Suggested.lean elaborates with 26 sorry warnings and nothing else; one-tactic probe closes no admitted statement; dependency check 0 problems; automatic checks all passed; pull request text agrees with the head.",
+  "text": "d9dc1f836afaafbb",
+  "supplier_gaps": "add"
+ }
+}
