@@ -1,0 +1,17 @@
+{
+ "review": {
+  "status": "accepted",
+  "reviewer": "independent-review-PRREVIEW-EnhancedDerivedSheaves~49",
+  "head": "233ef4875ea0667275608c40974701eaa02a92e7",
+  "pr": 4629,
+  "folder": "EnhancedDerivedSheaves",
+  "date": "2026-12-13",
+  "findings": 0,
+  "blocking": 0,
+  "corrections": 2,
+  "format_notes": 0,
+  "notes": "review of the change against main: 18 changed lines since 66d1f26. Checked: the split of Layer E5:spectra-comparison into sections .1 and .2 against the merge-base README (no layer, unit or statement lost; old heading anchor linked nowhere on main or at 314 open heads); the six citations repointed to one section and the two narrowed supplier rows; section-level order (no cycle; E5:animation.4 uses .1 only); supplier citations of .2 (GeneralizedCohomology G2.1-G2.7, G3.8-G3.9, BordismFormalGroups F6.5, on main); 12 source locators in the changed passages (HA 7.1.2.13, 7.1.2.1, 7.1.1.16, 4.8.2.18, 4.1.7.4, 4.1.7.6, 7.3.2.7, 4.8.5.8, 4.7.3.16; Stacks Cohomology on Sites 21.17, 21.35, Lemmas 21.35.1-21.35.2); seeded sample: 0.3's changed paragraph checked, 0.1, 0.2, 0.4 untouched and unaffected; adversarial table of 11 rows; pull request title and description for this folder. Automatic checks all passed; depcheck 34 roadmaps, 145 edges, 0 problems; Suggested.lean unchanged, elaborates with ten sorry warnings only. Two small corrections: section .1's Needs line omits adjointFunctorTheorem, commutativeAlgebras, the relative adjunctions of E5:abstract.3 and barrBeckLurie; untouched text places completeSheaf under E4.2 instead of E4.1.",
+  "text": "cf38fb8341dba008",
+  "supplier_gaps": "add"
+ }
+}
