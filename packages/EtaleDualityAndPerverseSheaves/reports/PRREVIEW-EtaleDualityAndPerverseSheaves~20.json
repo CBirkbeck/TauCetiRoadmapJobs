@@ -1,0 +1,17 @@
+{
+ "review": {
+  "status": "accepted",
+  "reviewer": "independent-review-PRREVIEW-EtaleDualityAndPerverseSheaves~20",
+  "head": "1fc077c7c3e655319012b88d3dcd9f3aa7ad4aab",
+  "pr": 4629,
+  "folder": "EtaleDualityAndPerverseSheaves",
+  "date": "2026-12-13",
+  "findings": 0,
+  "blocking": 0,
+  "corrections": 1,
+  "format_notes": 2,
+  "notes": "review of the change against main: 2 changed lines since 66d1f26. Checked: the changed consumer bullet of §6.5 (AutomorphicGaloisRepresentationsPartII §AG2.1a.6 exists on main and at this head and applies the formula with U = X; EndoscopicTransferAndUnitaryTraceComparison §§7.10a, 8.5 resolve); Varshavsky 2007 arXiv v2 locators 2.3.1, Theorem 2.3.2, Remark 2.3.3 read at the text, exact; adversarial table with computed values (P^1, A^1, j_!, empty U, q = 2); none of the 15 seeded targets holds changed or affected text; record comparison: 0 layers or headings removed or retitled; Suggested.lean elaborates with 7 sorry warnings and no error; dependency check 0 problems; automatic checks all passed; description read against the head, nothing contradicted. One small correction on untouched text (duplicate graded definitions beside the pinned library's) and two format notes on the changed bullet; none blocking.",
+  "text": "6f50469ad132d90b",
+  "supplier_gaps": "add"
+ }
+}
