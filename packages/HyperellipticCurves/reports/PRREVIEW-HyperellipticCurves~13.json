@@ -1,0 +1,17 @@
+{
+ "review": {
+  "status": "accepted",
+  "reviewer": "independent-review-PRREVIEW-HyperellipticCurves~13",
+  "head": "1fc077c7c3e655319012b88d3dcd9f3aa7ad4aab",
+  "pr": 4629,
+  "folder": "HyperellipticCurves",
+  "date": "2026-12-13",
+  "findings": 0,
+  "blocking": 0,
+  "corrections": 0,
+  "format_notes": 0,
+  "notes": "review of the change against main: 2 changed lines since 66d1f26. Checked the one changed clause of 3.4 (EllipticCurves §4.5b.2, which exists at this head and states the patching used as the model) and the Needs line of 3.4; the patching and the defect law on four models (two over Z and k[t] in genus 1, one in genus 2, the empty case); Liu arXiv:2109.07318v3 Lemma 2.3 and Remark 2.5, p. 5, against the text; three library declarations at the pins; dependency check 0 problems; elaboration gives only the 16 sorry warnings; the worker's automatic checks all passed; description not contradicted. The seeded sample does not fall in the changed or affected text and was not read; the head of #5417 was not available.",
+  "text": "1aea119d7836d76c",
+  "supplier_gaps": "add"
+ }
+}
