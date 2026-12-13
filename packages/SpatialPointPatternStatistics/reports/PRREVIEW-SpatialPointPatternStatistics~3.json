@@ -1,0 +1,17 @@
+{
+ "review": {
+  "status": "accepted",
+  "reviewer": "independent-review-PRREVIEW-SpatialPointPatternStatistics~3",
+  "head": "699348f5fbc8c4642bd25ed5b78e288c8fe60791",
+  "pr": 3451,
+  "folder": "SpatialPointPatternStatistics",
+  "date": "2026-12-13",
+  "findings": 0,
+  "blocking": 0,
+  "corrections": 1,
+  "format_notes": 0,
+  "notes": "incremental re-review of 148 changed lines since 2f91bd5. Checked: the previous small correction, format note and question (all settled); the four definitions now imported from the pinned Tau Ceti (IsIntegerValued, intensity, IsPoissonRandomMeasure, IsSecondOrderField) against the removed local copies, read at the pin and probed against the built module; the rewritten identifiability Check of 2.5 recomputed (sigma_1 = 0.0450116, maxima 1.65e-3 and 1.66e-3); the supplier citations of the changed passages on main; the pull request text against this head. Seeded sample: of its targets only 2.5 falls in the changed passages, and its Check was recomputed; no source is readable from a legal place, so no locator was checked against a text (the new locator D p. 226 is listed as not verifiable). Automatic checks all passed; dependency check 0 problems, no UPWARD or CYCLE; Suggested.lean elaborates with 24 sorry warnings only. One small correction: the pinned Tau Ceti carriers do have the vague topology, contrary to a new sentence in the README and the module docstring.",
+  "text": "89b89dc87accf2b6",
+  "supplier_gaps": "add"
+ }
+}
