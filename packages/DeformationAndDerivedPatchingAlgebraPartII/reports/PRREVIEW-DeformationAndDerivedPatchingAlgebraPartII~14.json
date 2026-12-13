@@ -1,0 +1,17 @@
+{
+ "review": {
+  "status": "accepted",
+  "reviewer": "independent-review-PRREVIEW-DeformationAndDerivedPatchingAlgebraPartII~14",
+  "head": "b85e5fca65466670a6fdbaa783ac0b72b45003ca",
+  "pr": 5319,
+  "folder": "DeformationAndDerivedPatchingAlgebraPartII",
+  "date": "2026-12-13",
+  "findings": 0,
+  "blocking": 0,
+  "corrections": 0,
+  "format_notes": 1,
+  "notes": "incremental re-review of 4 changed lines since 35182ab: the Needs line of the K0.7 non-Cohen-Macaulay locus target now names SchemeAndStackFoundations before §2.21 and §2.7; both sections and §§0.16-0.17 read on main and state what is used (3 citation rows); one adversarial row computed (k[[x,y]]/(x^2,xy), a DVR, the zero module); previous review had no findings; pull request text checked against the head for this folder; automatic checks all passed, depcheck 0 problems, Suggested.lean elaborates with 9 sorry warnings only; seeded sample lies in untouched text and was not re-read; one format note on three bare section signs in proof sketches",
+  "text": "d142aff58ad03f22",
+  "supplier_gaps": "add"
+ }
+}
