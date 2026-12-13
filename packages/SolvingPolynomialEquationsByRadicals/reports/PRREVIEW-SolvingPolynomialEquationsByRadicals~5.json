@@ -1,0 +1,17 @@
+{
+ "review": {
+  "status": "accepted",
+  "reviewer": "independent-review-PRREVIEW-SolvingPolynomialEquationsByRadicals~5",
+  "head": "9964dcaec37fa9845e4fb3c4aabe398edaf2a9cb",
+  "pr": 4777,
+  "folder": "SolvingPolynomialEquationsByRadicals",
+  "date": "2026-12-13",
+  "findings": 0,
+  "blocking": 0,
+  "corrections": 2,
+  "format_notes": 1,
+  "notes": "Full review. Earlier C01 repaired. Sample 1.1, 1.2, 2.1, 2.2, 3.2, 3.3, 4.1, 4.2, 5.3, 5.4, 6.1, 6.2, 6.3, 6.4, 7.2 and every other statement recomputed (identities, degenerate cases, numerical Checks of 5.4, 6.4, 7.2). 19 open-access locators read and confirmed (Milne v5.10, Conrad's two notes); Stewart, Escofier, Lang, Pohst-Zassenhaus, Prasolov and the Stevenhagen-Lenstra preprint not readable legally. Library names resolved at the pins; 19 cross-roadmap citations resolved on main; elaboration gives 19 sorry warnings only; one-tactic probe closes none; dependency check 0 problems; automatic checks all passed; no change outside the folder.",
+  "text": "7674db7fe0102a70",
+  "supplier_gaps": "add"
+ }
+}
