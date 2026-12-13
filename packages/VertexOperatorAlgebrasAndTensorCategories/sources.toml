@@ -1,0 +1,39 @@
+schema = "tauceti-roadmap-sources/v1"
+roadmap = "VertexOperatorAlgebrasAndTensorCategories"
+
+[[source]]
+id = "Hua95TensorIV"
+authors = "Yi-Zhi Huang"
+title = "A theory of tensor products for module categories for a vertex operator algebra, IV"
+year = 1995
+venue = "J.Pure Appl.Algebra 100 (1995) 173-216"
+arxiv = "q-alg/9505019v1"
+locator_scheme = "theorem"
+locator = "Theorems 16.2-16.3"
+url = "https://arxiv.org/abs/q-alg/9505019v1"
+fetched_from = "https://arxiv.org/pdf/q-alg/9505019v1"
+fetched_at = "2026-12-13T02:30:48Z"
+sha256 = "1fd3e91358d6e79ccd12bf6d90b2eab69fac77adcd2974c03aef8e889493dd6b"
+licence_class = "open-repository"
+status = "certified"
+accessed = "2026-12-13"
+version_note = "arXiv v1"
+cited_for = ["0.3e"]
+
+[[source]]
+id = "Hua95"
+authors = "Yi-Zhi Huang"
+title = "Virasoro vertex operator algebras, the (nonmeromorphic) operator product expansion and the tensor product theory"
+year = 1995
+arxiv = "q-alg/9505020v1"
+locator_scheme = "theorem"
+locator = "Theorem 3.5"
+url = "https://arxiv.org/abs/q-alg/9505020v1"
+fetched_from = "https://arxiv.org/pdf/q-alg/9505020v1"
+fetched_at = "2026-12-13T02:30:53Z"
+sha256 = "032aa5dea12f0d6bcc93cecfe3b09e37afb3909105b19aae647e5476accc8095"
+licence_class = "open-repository"
+status = "certified"
+accessed = "2026-12-13"
+version_note = "arXiv v1"
+cited_for = ["0.3e"]
