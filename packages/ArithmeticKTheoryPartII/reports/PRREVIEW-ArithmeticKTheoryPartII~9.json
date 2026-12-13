@@ -1,0 +1,27 @@
+{
+ "review": {
+  "status": "accepted",
+  "reviewer": "independent-review-PRREVIEW-ArithmeticKTheoryPartII~9",
+  "head": "17a0a45f00fc523c0af27d370843a5ca494e173b",
+  "pr": 5277,
+  "folder": "ArithmeticKTheoryPartII",
+  "date": "2026-12-13",
+  "findings": 0,
+  "blocking": 0,
+  "corrections": 2,
+  "format_notes": 2,
+  "notes": "incremental re-review of 10 changed lines since d686040: the duality-transfer gap of §0.4 becomes a citation of SchemeKTheoryOperations §6.14, read on main and found to state what is used (duality involutions as spectrum maps, transfer comparison through the inverse different, principal case, coefficients); the different of ℤ[ζ_q] recomputed at q=3, 9; sampled §0.4 locator (FGV Proposition 2.15, Remark 2.16) read; title and description checked against this head (37 gaps in 8 consumers, 24 READMEs, 4 Lean files counted); automatic checks all passed, dependency check 0 problems, Suggested.lean elaborates with four sorry warnings only. Two small corrections (ten inherited gaps; 'finitely generated over A' should say as a module) and two format notes.",
+  "text": "9462c7bad1329acf",
+  "supplier_gaps": "add",
+  "carried": {
+   "from": "17a0a45f00fc523c0af27d370843a5ca494e173b",
+   "head": "e12f7ae1ccdc621bb3ac4ed11e5fc45b8965c7fd",
+   "findings": 2,
+   "lines": 2,
+   "folders": [
+    "ArithmeticKTheoryPartII"
+   ],
+   "corrections": true
+  }
+ }
+}
