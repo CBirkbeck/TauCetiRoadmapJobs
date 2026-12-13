@@ -1,0 +1,17 @@
+{
+ "review": {
+  "status": "accepted",
+  "reviewer": "independent-review-PRREVIEW-GaloisRepresentationsOfUnitaryEigenforms~30",
+  "head": "233ef4875ea0667275608c40974701eaa02a92e7",
+  "pr": 4629,
+  "folder": "ShortGRH/GaloisRepresentationsOfUnitaryEigenforms",
+  "date": "2026-12-13",
+  "findings": 0,
+  "blocking": 0,
+  "corrections": 2,
+  "format_notes": 0,
+  "notes": "review of the change against main: 40 changed lines since 66d1f26. Checked: each of the 8 new AutomorphicGaloisRepresentationsPartII section ids (AG2.0.4, AG2.0.6, AG2.0.8, AG2.3.1, AG2.5.1, AG2.5.3, AG2.5.12, AG2.6.3) against that supplier, which is the same on main and at the head (exists, carries the quoted title, states what is used); the 29 supplier sections in the Needs lines of the changed sections 10.2, 10.4 and 10.5 (all resolve; the suppliers this pull request edits change only citation ids in them); the seeded sample where it falls in the change (8.2: BLGGT LGC II Theorem 1.1, read in arXiv v1); an adversarial table with computed weights, Hecke polynomials and attachment directions; the merge-base record (no layer, heading, item or declaration changed); the dependency check (0 problems); elaboration of the unchanged Suggested.lean (exit 0, no declarations); the automatic checks (all passed); no changes outside the pull request's own folders. Two small corrections: the list of results taken from other roadmaps omits the id AG2.0.4 for a title it names; the description says single-section citations were all converted, but several layer citations remain in this folder.",
+  "text": "dfbd7069e7b88384",
+  "supplier_gaps": "add"
+ }
+}
