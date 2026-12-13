@@ -1,0 +1,40 @@
+schema = "tauceti-roadmap-sources/v1"
+roadmap = "SemiInfiniteHighestWeightCategories"
+
+[[source]]
+id = "MM"
+authors = "Volodymyr Mazorchuk, Vanessa Miemietz"
+title = "Symmetric quasi-hereditary envelopes"
+year = 2008
+arxiv = "0812.3286v1"
+locator_scheme = "section"
+locator = "§2"
+url = "https://arxiv.org/abs/0812.3286v1"
+fetched_from = "https://arxiv.org/pdf/0812.3286v1"
+fetched_at = "2026-12-13T09:09:05Z"
+sha256 = "2acc03d25784b2750a4c1d6ad7d1dfac50590f0761a86e4031e303428e42dce3"
+licence_class = "open-repository"
+status = "certified"
+accessed = "2026-12-13"
+version_note = "arXiv v1"
+cited_for = ["6.4"]
+
+[[source]]
+id = "BS"
+authors = "Jonathan Brundan, Catharina Stroppel"
+title = "Semi-infinite highest weight categories"
+year = 2018
+venue = "Mem. Amer. Math. Soc. 293 (1459): vii+152, 2024"
+doi = "10.1090/memo/1459"
+arxiv = "1808.08022v4"
+locator_scheme = "section"
+locator = "§3.1"
+url = "https://arxiv.org/abs/1808.08022v4"
+fetched_from = "https://arxiv.org/pdf/1808.08022v4"
+fetched_at = "2026-12-13T09:10:36Z"
+sha256 = "9b1a83ef986c46e60d8ead0e0c6ec203f3d9ffd1b0304d8243389811d5773e3e"
+licence_class = "open-repository"
+status = "certified"
+accessed = "2026-12-13"
+version_note = "arXiv v4"
+cited_for = ["6.4"]
