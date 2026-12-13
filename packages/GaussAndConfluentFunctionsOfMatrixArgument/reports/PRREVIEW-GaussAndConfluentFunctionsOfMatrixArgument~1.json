@@ -1,0 +1,17 @@
+{
+ "review": {
+  "status": "needs_changes",
+  "reviewer": "independent-review-PRREVIEW-GaussAndConfluentFunctionsOfMatrixArgument~1",
+  "head": "a56fecf108f07a08a767fd401e9f6d452e1e6872",
+  "pr": 5742,
+  "folder": "GaussAndConfluentFunctionsOfMatrixArgument",
+  "date": "2026-12-13",
+  "findings": 2,
+  "blocking": 2,
+  "corrections": 4,
+  "format_notes": 3,
+  "notes": "Full review. All 15 sampled targets and the 24 Lean statements recomputed (degenerate cases m = 0, 1; hand computations at m = 2; pure-Python recomputation of the complex-field series, Gauss-sum, Psi-at-0, expansion and Butler-Wood Checks). Two false commentary sentences (uniqueness route of 4.2; growth of the degree-k part in 2.1) are the P2 findings; no stated theorem was found false. All supplier citations resolved at the three open heads and on main (27 rows); the 35 copied definitions agree with the suppliers' files. Suggested.lean elaborates with 24 sorry warnings only; one-tactic probe closes none. Dependency check: 0 problems. None of the four sources (Faraut-Koranyi, Muirhead, Herz, Butler-Wood) could be read legally, so no locator was verified and wording and arrangement were not compared. Automatic checks: the heading without a declaration is a format note.",
+  "text": "66cf043b005ab04a",
+  "supplier_gaps": "add"
+ }
+}
