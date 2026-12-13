@@ -1,0 +1,22 @@
+schema = "tauceti-roadmap-sources/v1"
+roadmap = "ProductsOfSubspaces"
+
+[[source]]
+id = "BSZ"
+authors = "Christine Bachoc, Oriol Serra, Gilles Zémor"
+title = "Revisiting Kneser's Theorem for Field Extensions"
+year = 2015
+venue = "Combinatorica Vol. 39 No 4 (2018) pp. 759--777"
+doi = "10.1007/s00493-016-3529-0"
+arxiv = "1510.01354v2"
+locator_scheme = "theorem"
+locator = "Proposition 21"
+url = "https://arxiv.org/abs/1510.01354v2"
+fetched_from = "https://arxiv.org/pdf/1510.01354v2"
+fetched_at = "2026-12-13T04:22:56Z"
+sha256 = "491f2f613e8bf45f65f67bbb15dbd1b18d1927220963ded38ce73de4f74b927e"
+licence_class = "open-repository"
+status = "certified"
+accessed = "2026-12-13"
+version_note = "arXiv v2"
+cited_for = ["2.2"]
