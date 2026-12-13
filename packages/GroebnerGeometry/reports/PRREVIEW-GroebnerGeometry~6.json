@@ -1,0 +1,17 @@
+{
+ "review": {
+  "status": "needs_changes",
+  "reviewer": "independent-review-PRREVIEW-GroebnerGeometry~6",
+  "head": "5c5bd4f5c67dd16f226ac5366eabe43966f17864",
+  "pr": 5534,
+  "folder": "GroebnerGeometry",
+  "date": "2026-12-13",
+  "findings": 1,
+  "blocking": 1,
+  "corrections": 2,
+  "format_notes": 1,
+  "notes": "review of the change against main: 34 changed lines since 4bff01e. Read the one added section, 1.11, with the sections 1.1-1.2, Convention 8 and the scope sentence it touches, and the consumer that cites it; opened the five pinned Tau Ceti declarations it rests on; computed both Checks and the remainder invariant by hand. One finding: 1.11 specifies an executable procedure, which the roadmap's scope excludes, and its mathematical content is already at the pin. No seeded-sample target falls in the changed text. Automatic checks all passed, none set aside; dependency check 0 problems; Suggested.lean elaborates with 11 sorry warnings only.",
+  "text": "1e9cc2ecee9aee03",
+  "supplier_gaps": "add"
+ }
+}
