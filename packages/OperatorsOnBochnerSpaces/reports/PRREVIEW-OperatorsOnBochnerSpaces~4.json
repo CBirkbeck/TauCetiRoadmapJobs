@@ -1,0 +1,17 @@
+{
+ "review": {
+  "status": "accepted",
+  "reviewer": "independent-review-PRREVIEW-OperatorsOnBochnerSpaces~4",
+  "head": "e63a8a653433c1ebbba18a51c35bf7b0788cb269",
+  "pr": 5663,
+  "folder": "OperatorsOnBochnerSpaces",
+  "date": "2026-12-13",
+  "findings": 0,
+  "blocking": 0,
+  "corrections": 0,
+  "format_notes": 0,
+  "notes": "review of the change against main: 12 changed lines since fcc6408. Checked: the three remarks of the previous review (all repaired); the new locator Peetre 1969, Théorème 3.1 and display (3.1), p. 22, read on the rendered Numdam page, and the page anchor of its link; the rewritten Conventions sentence against the manifest and the imports of Suggested.lean; the three NoncommutativeIntegration citations of the §7.3 Needs line (§§2.3, 2.4, 2.7) at this head; of the seeded sample only §7.3 lies in changed text; adversarial table with computed values; overlap with BanachValuedMartingales, UMDSpaces, HilbertTransformAndLittlewoodPaleyTheory, BochnerSpaces: nothing shared; automatic checks all passed, dependency check 0 problems, Suggested.lean elaborates with sorry warnings only; title and description agree with the head. Not verifiable: Analysis in Banach Spaces I, C.4.1-C.4.2 (paywalled, untouched text).",
+  "text": "635989275409c029",
+  "supplier_gaps": "add"
+ }
+}
