@@ -1,0 +1,29 @@
+{
+ "review": {
+  "status": "accepted",
+  "reviewer": "independent-review-PRREVIEW-EulerSystemsAndKolyvaginSystems~33",
+  "head": "8d1b96718935a70631a312e0ef981723d12b32bb",
+  "pr": 5442,
+  "folder": "EulerSystemsAndKolyvaginSystems",
+  "date": "2026-12-12",
+  "findings": 0,
+  "blocking": 0,
+  "corrections": 1,
+  "format_notes": 0,
+  "notes": "incremental re-review of 0 changed lines since 0668b63. Checked: the folder diff against the merge base (3 insertions, 1 deletion, the consumer sentence of 8.41 set as its own paragraph, wording identical) and against 0668b63 (empty); the title and description read from the live pull request against the head (accurate for this folder; one small correction: the description leaves unstated the new Suggested.lean and the supplier-list changes of LogCalabiYauPairs); the six supplier citations of 8.41 resolved on main; BeilinsonFlach's citations of 8.40-8.41; KLZ17 Theorem 12.3.4 and Corollary 12.3.5 in the text; no seeded target lies in a changed passage; automatic checks all pass; depcheck 36 roadmaps, 152 edges, 0 problems; Suggested.lean elaborates with sorry as the only warning; overlaps: six other open pull requests merge cleanly, no dropped ids.",
+  "text": "515554a9c7bf0da7",
+  "supplier_gaps": "add",
+  "carried": {
+   "from": "8d1b96718935a70631a312e0ef981723d12b32bb",
+   "head": "8d1b96718935a70631a312e0ef981723d12b32bb",
+   "findings": 1,
+   "lines": 0,
+   "folders": [],
+   "corrections": true
+  },
+  "rewrote": {
+   "from": "eb15e957a7e64ab5",
+   "to": "515554a9c7bf0da7"
+  }
+ }
+}
