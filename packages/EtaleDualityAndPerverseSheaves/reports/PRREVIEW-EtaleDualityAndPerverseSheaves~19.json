@@ -1,0 +1,17 @@
+{
+ "review": {
+  "status": "accepted",
+  "reviewer": "independent-review-PRREVIEW-EtaleDualityAndPerverseSheaves~19",
+  "head": "233ef4875ea0667275608c40974701eaa02a92e7",
+  "pr": 4629,
+  "folder": "EtaleDualityAndPerverseSheaves",
+  "date": "2026-12-13",
+  "findings": 0,
+  "blocking": 0,
+  "corrections": 1,
+  "format_notes": 2,
+  "notes": "review of the change against main: 2 changed lines since 66d1f26. The changed consumer citation in §6.5 (AutomorphicGaloisRepresentationsPartII §AG2.1a.6) and EndoscopicTransferAndUnitaryTraceComparison §§7.10a, 8.5 were resolved on main and at the head. Seeded sample: only §6.5 falls in the change; its 9 Varshavsky-LV-2007 locators were checked against arXiv v2 and all are exact. Adversarial rows for the trace formula (P^1, A^1, j_!, empty U, q = 2). Supplier citations of §6.5: 7, all resolved. Previous remarks accounted for (C01 carried as untouched text). The automatic checks all passed; depcheck 0 problems; Suggested.lean elaborates with 7 sorry warnings and no error; no layer, heading or declaration removed.",
+  "text": "cf38fb8341dba008",
+  "supplier_gaps": "add"
+ }
+}
