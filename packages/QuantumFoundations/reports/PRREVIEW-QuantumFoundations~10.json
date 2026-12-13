@@ -1,0 +1,17 @@
+{
+ "review": {
+  "status": "accepted",
+  "reviewer": "independent-review-PRREVIEW-QuantumFoundations~10",
+  "head": "233ef4875ea0667275608c40974701eaa02a92e7",
+  "pr": 4629,
+  "folder": "QuantumFoundations",
+  "date": "2026-12-13",
+  "findings": 0,
+  "blocking": 0,
+  "corrections": 1,
+  "format_notes": 0,
+  "notes": "review of the change against main: 6 changed lines since 66d1f26. Checked: the three repointed NoncompactQuantumSymmetry citations (M3.2 in §9.1, M3.3 and P.4's Check in §9.8) against its head, where this pull request creates M3.1-M3.5; the §9.1 projection, covariance and symbol formulas and the §9.8 cocycle Check recomputed (j = 0 to 2, explicit cocycle values); nine supplier citations of §9.1 and §9.8 resolved; merge-base layers, headings and Lean declarations unchanged; dependency check 0 problems; automatic checks all 0 apart from the pull request's own 86 other folders; Suggested.lean (unchanged) elaborates with six sorry warnings. The seeded sample lies outside the change. One small correction: the covered-circle convention §9.1 compares with is fixed in M3.1, not M3.2.",
+  "text": "56bc6e4f281d09cf",
+  "supplier_gaps": "add"
+ }
+}
