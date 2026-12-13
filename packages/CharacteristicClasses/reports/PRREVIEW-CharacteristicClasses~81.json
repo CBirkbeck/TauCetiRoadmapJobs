@@ -1,0 +1,31 @@
+{
+ "review": {
+  "status": "accepted",
+  "reviewer": "independent-review-PRREVIEW-CharacteristicClasses~81",
+  "head": "081d5ca6dcaca3822fb94955e1b6a3fce78a8b1d",
+  "pr": 5314,
+  "folder": "CharacteristicClasses",
+  "date": "2026-12-13",
+  "findings": 0,
+  "blocking": 0,
+  "corrections": 1,
+  "format_notes": 1,
+  "notes": "incremental re-review of 14 changed lines since 26cc846: the three changed passages of C2.1 checked against the pinned Tau Ceti (exists_isThomClass_of_two_eq_zero opened, its hypotheses and file confirmed, a scratch example elaborated); previous C01 repaired, N01 carried; one new small correction (the pinned oriented Thom-class existence and unique gluing hold over an arbitrary base, so two Suggested.lean statements close by one exact each, confirmed by probe); title and description read against the head and agree; automatic checks all passed, dependency check 0 problems, Suggested.lean elaborates with sorry as the only warning; no sampled target falls in the changed passages; Milnor-Stasheff Thm 10.4 uncertified and not checked.",
+  "text": "ec5384a43115394f",
+  "supplier_gaps": "add",
+  "carried": {
+   "from": "081d5ca6dcaca3822fb94955e1b6a3fce78a8b1d",
+   "head": "85a65fcca543d0955309f9112f8e4b958555c683",
+   "findings": 1,
+   "lines": 74,
+   "folders": [
+    "CharacteristicClasses"
+   ],
+   "corrections": true
+  },
+  "rewrote": {
+   "from": "1c9df0a3f40498f3",
+   "to": "8898b1c56401854e"
+  }
+ }
+}
