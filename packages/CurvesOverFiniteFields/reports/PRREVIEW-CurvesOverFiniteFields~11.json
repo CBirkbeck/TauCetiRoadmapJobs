@@ -1,0 +1,17 @@
+{
+ "review": {
+  "status": "accepted",
+  "reviewer": "independent-review-PRREVIEW-CurvesOverFiniteFields~11",
+  "head": "233ef4875ea0667275608c40974701eaa02a92e7",
+  "pr": 4629,
+  "folder": "CurvesOverFiniteFields",
+  "date": "2026-12-13",
+  "findings": 0,
+  "blocking": 0,
+  "corrections": 1,
+  "format_notes": 0,
+  "notes": "review of the change against main: 6 changed lines since 66d1f26. Checked: the three rewritten citations (EllipticCurves §§3.2, 3.3, 3.5) against the sections this pull request adds to EllipticCurves and against the pinned Tau Ceti declarations (zetaFunction, isSupersingular_iff_dvd_frobeniusTrace, frobeniusTrace); the untouched EllipticCurves and WeilConjectures citations still resolve; an adversarial table with computed values for the cited statements and the nearby headlines; gate run on the head (only the outside-folder count of the PR's own 86 sibling folders, set aside); depcheck 0 problems, no UPWARD or CYCLE; Suggested.lean elaborates with 22 sorry warnings only; no layer or id removed; overlaps (#5417 merges cleanly); description read against the head (one small correction). The seeded sample lies outside the changed passages.",
+  "text": "cf38fb8341dba008",
+  "supplier_gaps": "add"
+ }
+}
