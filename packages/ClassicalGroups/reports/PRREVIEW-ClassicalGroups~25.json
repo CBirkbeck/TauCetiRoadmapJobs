@@ -1,0 +1,17 @@
+{
+ "review": {
+  "status": "accepted",
+  "reviewer": "independent-review-PRREVIEW-ClassicalGroups~25",
+  "head": "233ef4875ea0667275608c40974701eaa02a92e7",
+  "pr": 4629,
+  "folder": "RepresentationTheory/ClassicalGroups",
+  "date": "2026-12-13",
+  "findings": 0,
+  "blocking": 0,
+  "corrections": 3,
+  "format_notes": 2,
+  "notes": "review of the change against main: 35 changed lines since 66d1f26. Checked: the record (no layer, item or Check removed; the connectedness sentence moved word for word to 6A.2; Suggested.lean unchanged), the order of the new 6A.1-6A.6 Needs lines (no forward edge), five supplier citations (ReductiveGroups Layers 0-3, LieGroups Layers 0-2 and 0-4, SemisimpleAlgebras Layers 1/3), the Mathlib and Tau Ceti names in the changed lines at the pins, the adversarial table for 6A.2-6A.6 and the 6A.5 headline; no seeded sample target falls in the changed text and Layer 6A cites no source; automatic checks all passed; depcheck 0 problems; lake env lean: 11 sorry warnings only. Two untouched-text corrections are carried from the previous review.",
+  "text": "dfbd7069e7b88384",
+  "supplier_gaps": "add"
+ }
+}
