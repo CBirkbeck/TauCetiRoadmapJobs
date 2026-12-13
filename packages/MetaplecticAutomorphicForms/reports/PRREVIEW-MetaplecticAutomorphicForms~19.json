@@ -1,0 +1,17 @@
+{
+ "review": {
+  "status": "needs_changes",
+  "reviewer": "independent-review-PRREVIEW-MetaplecticAutomorphicForms~19",
+  "head": "edc08cd345bf4e50a9882a7d857c4c55dafe42f5",
+  "pr": 4856,
+  "folder": "MetaplecticAutomorphicForms",
+  "date": "2026-12-13",
+  "findings": 4,
+  "blocking": 4,
+  "corrections": 2,
+  "format_notes": 3,
+  "notes": "incremental re-review of 37 changed lines since 49e29ba: the new units 3.46 and 3.47 with the added Dependencies sentence, downstream-consumer line, supplier-contract row and reference entry. Both units read against Xue23 at their locators (sections 3.1 and 3.2, pp. 1003-1013, from the OCR extraction; three garbled displays listed as not verifiable); the overlap bound, its Gaussian sharpness, the convergence exponents, the epsilon sign for characters of C^x and the signature count computed; the five cross-roadmap citations resolved at this head; the in-roadmap sections of the new Needs lines read. Four P2 findings: 3.46 convergence false for n = n'+1 (U(1,1) x U(1) diverges) and missing the line case; 3.46 deduction without a provider for the tempered bound and Cartan integration (AutomorphicSpectralTheory 2.26); 3.47 leaves the additive character, Whittaker datum and signature of the skew-Hermitian space unfixed; 3.47 proof input cites 3.6 and 3.35 for statements they do not make. Previous report had no finding; its two format notes are carried. Automatic checks all pass; dependency check 0 problems; Suggested.lean unchanged, elaborates with four sorry warnings only. Seeded sample: none of the fifteen targets lies in the changed passages.",
+  "text": "08661c0abdca4231",
+  "supplier_gaps": "add"
+ }
+}
