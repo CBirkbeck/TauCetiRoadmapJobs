@@ -1,0 +1,27 @@
+{
+ "review": {
+  "status": "accepted",
+  "reviewer": "independent-review-PRREVIEW-EllipticCurveModularityTotallyReal~19",
+  "head": "ff785d36631ada468298d0f3972451d44e246085",
+  "pr": 4629,
+  "folder": "EllipticCurveModularityTotallyReal",
+  "date": "2026-12-13",
+  "findings": 0,
+  "blocking": 0,
+  "corrections": 2,
+  "format_notes": 1,
+  "notes": "review of the change against main: 4 changed lines since 66d1f26. Checked: the two changed citations (AutomorphicGaloisRepresentationsPartII §AG2.P.4 and §AG2.0.8) resolved at this head with the 15 supplier citations of the changed sections; §4.1 route and its two LeHung26 locators (sampled target) against the text; adversarial table with computed values (8 rows); record against main (4 layers kept, no heading or declaration changed); depcheck 0 problems; automatic checks all passed; Suggested.lean elaborates with sorry warnings only. Previous review's C01, C02, N01 stand unrepaired, none blocking (two in untouched text, one on the description).",
+  "text": "cf38fb8341dba008",
+  "supplier_gaps": "add",
+  "carried": {
+   "from": "ff785d36631ada468298d0f3972451d44e246085",
+   "head": "0c812c733b7c6942a51ee2aea19efeaa08d34a9f",
+   "findings": 1,
+   "lines": 6,
+   "folders": [
+    "EllipticCurveModularityTotallyReal"
+   ],
+   "corrections": true
+  }
+ }
+}
