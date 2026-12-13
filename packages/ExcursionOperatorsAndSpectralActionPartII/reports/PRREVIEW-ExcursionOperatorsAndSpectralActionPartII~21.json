@@ -1,0 +1,28 @@
+{
+ "review": {
+  "status": "accepted",
+  "reviewer": "independent-review-PRREVIEW-ExcursionOperatorsAndSpectralActionPartII~21",
+  "head": "1fc077c7c3e655319012b88d3dcd9f3aa7ad4aab",
+  "pr": 4629,
+  "folder": "ExcursionOperatorsAndSpectralActionPartII",
+  "date": "2026-12-13",
+  "findings": 0,
+  "blocking": 0,
+  "corrections": 2,
+  "format_notes": 1,
+  "notes": "review of the change against main: 22 changed lines since 66d1f26. The folder is identical to the head reviewed last (233ef48). Checked: the 11 retargeted citations (AG2.6 to §AG2.6.12/§AG2.6.13) and every supplier citation of the changed lines against main and this head (31 ids resolved); 13 source locators on the changed lines against FS24, H26 and HKW22; adversarial table with computed values (GL1 label direction, Chevalley involution on highest weights, two-leg test, parabolic twist for GL2, headline in A1); automatic checks all passed; dependency check 0 problems; Suggested.lean elaborates with sorry the only warning; three-way merges against the two open pull requests that change the README (2 conflict hunks with the gap-closing one, covered by the description's order rule). Two small corrections (title citations under the layer id at line 725; 14 inherited supplier gaps, untouched) and one format note (line-number locators, untouched).",
+  "text": "1aea119d7836d76c",
+  "supplier_gaps": "add",
+  "carried": {
+   "from": "1fc077c7c3e655319012b88d3dcd9f3aa7ad4aab",
+   "head": "23e93f17af5cb69fc533ae937c67317ac2036280",
+   "findings": 1,
+   "lines": 16,
+   "folders": [
+    "ExcursionOperatorsAndSpectralActionPartII"
+   ],
+   "corrections": true,
+   "onto": "f7f950f44e45fb57bfc23669aa93460a71b9827d"
+  }
+ }
+}
