@@ -1,0 +1,17 @@
+{
+ "review": {
+  "status": "needs_changes",
+  "reviewer": "independent-review-PRREVIEW-EinsteinConstraintEquations~1",
+  "head": "b2bd6d26590c69b70e5f300569996132a1c2a837",
+  "pr": 5649,
+  "folder": "EinsteinConstraintEquations",
+  "date": "2026-12-13",
+  "findings": 3,
+  "blocking": 3,
+  "corrections": 5,
+  "format_notes": 0,
+  "notes": "Full review. All 15 sampled targets and every other statement recomputed by hand (adversarial table, 21 rows). 7 cited texts read from arXiv (Bartnik-Isenberg, Corvino-Schoen, Chrusciel-Delay, Maxwell, Holst-Nagy-Tsogtgerel, Choquet-Bruhat-Isenberg-Pollack, Choquet-Bruhat-Isenberg-York); 8 not readable legally (listed under Not verifiable). 45 supplier citations resolved on main; EllipticProblemsOnNonsmoothDomains has merged, so no supplier is open. Dependency check: 0 problems. Suggested.lean elaborates with 11 sorry warnings only; one-tactic probe closes none; a probe statement of the Brill-Lindquist mass against TauCeti.normalizedCoordinateFlux elaborates. The one automatic check that failed (a pull-request number in the README) is real and is small correction C01; none set aside.",
+  "text": "ad2cd70431bba626",
+  "supplier_gaps": "add"
+ }
+}
