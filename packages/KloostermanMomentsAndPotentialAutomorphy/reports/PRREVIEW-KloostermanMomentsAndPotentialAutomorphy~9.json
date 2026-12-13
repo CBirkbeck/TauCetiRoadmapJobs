@@ -1,0 +1,28 @@
+{
+ "review": {
+  "status": "accepted",
+  "reviewer": "independent-review-PRREVIEW-KloostermanMomentsAndPotentialAutomorphy~9",
+  "head": "e08abbd8350660d51c999513e00fbeaa5a613d01",
+  "pr": 4629,
+  "folder": "KloostermanMomentsAndPotentialAutomorphy",
+  "date": "2026-12-13",
+  "findings": 0,
+  "blocking": 0,
+  "corrections": 4,
+  "format_notes": 1,
+  "notes": "review of the change against main: 2 changed lines since 66d1f26. Folder identical to the previously reviewed head 233ef48. Checked the changed citation of AutomorphicGaloisRepresentationsPartII §AG2.6.27 in §11.2 against main (statement, normalisation, premise via ModularityAndLanglandsExtensions §2.43, no cycle); recomputed the p = 2 Checks of §11.2 for k = 1, 3, 5 from Kloosterman sums over F_2, F_4, F_8; FSY Lemma 5.40 and Remark 5.41 read at their locators; no seeded target falls in the change. Automatic checks all passed (six inherited gaps, one remark); depcheck 0 problems; elaboration gives only sorry warnings. Four small corrections (one on the change, three on untouched text) and one format note, none blocking.",
+  "text": "88cfcb6806c8bd5c",
+  "supplier_gaps": "add",
+  "carried": {
+   "from": "e08abbd8350660d51c999513e00fbeaa5a613d01",
+   "head": "aad2653878954ecf6b465aec21c7559369ef6374",
+   "findings": 1,
+   "lines": 10,
+   "folders": [
+    "KloostermanMomentsAndPotentialAutomorphy"
+   ],
+   "corrections": true,
+   "onto": "ed765cad605034e495bc943ea77e48aa52ba994d"
+  }
+ }
+}
