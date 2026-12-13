@@ -1,0 +1,28 @@
+{
+ "review": {
+  "status": "accepted",
+  "reviewer": "independent-review-PRREVIEW-GL2AutomorphicRepresentationsAndTransfer~35",
+  "head": "a3c0f35179c91bcfb49fe5b2833e943d22ad1ab0",
+  "pr": 4856,
+  "folder": "GL2AutomorphicRepresentationsAndTransfer",
+  "date": "2026-12-13",
+  "findings": 0,
+  "blocking": 0,
+  "corrections": 1,
+  "format_notes": 1,
+  "notes": "incremental re-review of 34 changed lines since 6844336. The change is the re-citation main made in this README (ids of supplier sections in 17 lines of Needs and ownership text), identical to main's own diff. Checked: each of the new ids (AlgebraicModularFormsAndSerreWeights Layers 1-3, 5, 7 and sections 6.1, 6.2, 6.4; AutomorphicLFunctionsAndLocalFactors AL.3.3.8 and AL.3.7.3; AnalyticNumberTheoryPartI 2.3a; ModularForms 8.2; ArithmeticLocallySymmetricSpaces ALS.5b.4-ALS.5b.5) read in the supplier at this head and compared with what the citing unit uses; four adversarial rows with computed values; the title and the present description against the head (51 folders, 51 READMEs, 7 Lean files); the record (13 layers kept); the dependency check (0 problems, no UPWARD or CYCLE); elaboration of Suggested.lean (19 sorry warnings only); the automatic checks (all passed). Of the seeded sample, two targets lie in a unit whose Needs line changed; their text and sources are unchanged. One small correction (supplier contracts do not name AnalyticNumberTheoryPartI 2.3a) and one format note; no previous finding to carry.",
+  "text": "b3ec378a0df8e6fb",
+  "supplier_gaps": "add",
+  "carried": {
+   "from": "a3c0f35179c91bcfb49fe5b2833e943d22ad1ab0",
+   "head": "0feb0f492ed9bc5194a478908daa60dc8f0c0101",
+   "findings": 1,
+   "lines": 9,
+   "folders": [
+    "GL2AutomorphicRepresentationsAndTransfer"
+   ],
+   "corrections": true,
+   "onto": "66ebc62e1711d9b30e4327cc0d2074dbef3a6759"
+  }
+ }
+}
