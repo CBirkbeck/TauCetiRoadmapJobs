@@ -1,0 +1,29 @@
+{
+ "review": {
+  "status": "accepted",
+  "reviewer": "independent-review-PRREVIEW-CFSGBasicProperties~17",
+  "head": "68443369c091938c484dbf65ee90e7a586486d58",
+  "pr": 4856,
+  "folder": "CFSGBasicProperties",
+  "date": "2026-12-13",
+  "findings": 0,
+  "blocking": 0,
+  "corrections": 1,
+  "format_notes": 2,
+  "notes": "incremental re-review of 0 changed lines since 49e29ba; this round checked the pull request's title and description against the head: the paragraph on this roadmap (new §8.5, its reference entry, TauCeti.CosetTable.index_eq_iff_injective in §4.2) matches the diff and the pin; title count 113 consistent with a recount of gap labels (116 pairs removed in 27 roadmaps = 113 + 2 + 1); 51 READMEs and 7 Lean files confirmed; one small correction (a description sentence about #4811, merged since, is out of date); two format notes carried on untouched text. §8.5 formula and Checks recomputed; 3 citations of §8.5 by LevelOneAutomorphicFormsForClassicalGroups resolved; Suggested.lean elaborates with 10 sorry warnings only; automatic checks all pass; depcheck 0 problems. Seeded sample lies in unchanged text and was not reread.",
+  "text": "af77adfa523d87b6",
+  "supplier_gaps": "add",
+  "carried": {
+   "from": "68443369c091938c484dbf65ee90e7a586486d58",
+   "head": "68443369c091938c484dbf65ee90e7a586486d58",
+   "findings": 1,
+   "lines": 0,
+   "folders": [],
+   "corrections": true
+  },
+  "rewrote": {
+   "from": "d2c7bf3354dac128",
+   "to": "af77adfa523d87b6"
+  }
+ }
+}
