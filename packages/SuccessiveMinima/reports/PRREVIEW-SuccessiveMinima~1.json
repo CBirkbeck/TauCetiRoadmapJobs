@@ -1,0 +1,17 @@
+{
+ "review": {
+  "status": "accepted",
+  "reviewer": "independent-review-PRREVIEW-SuccessiveMinima~1",
+  "head": "ff785d36631ada468298d0f3972451d44e246085",
+  "pr": 4629,
+  "folder": "SuccessiveMinima",
+  "date": "2026-12-13",
+  "findings": 0,
+  "blocking": 0,
+  "corrections": 3,
+  "format_notes": 1,
+  "notes": "review of the change against main: 24 changed lines since 66d1f26. Checked the 11 new Layer 1 section headings and the scope citation (1.11) against the body and the merge-base README (nothing removed or renumbered); sampled locators of 1.1-1.11 against Evertse2023 (definition, Lemma 2.8, remark after Theorem 2.9) and Henk2002 (p.2, (2.1)-(2.3)); Cassels not legally readable; adversarial table for 1.1-1.11, the headline 2.1.4 and three unchanged samples; dependency check clean; Suggested.lean elaborates with sorry warnings only; overlap with the three closest roadmaps: nothing shared; the ten flagged Mathlib names set aside as false positives. Three untouched-text corrections: the pinned Tau Ceti proves Layer 1 and the headline lower half, which neither the README nor Suggested.lean records, and 3.1 cites the multiplicative translation lemma.",
+  "text": "dfbd7069e7b88384",
+  "supplier_gaps": "add"
+ }
+}
