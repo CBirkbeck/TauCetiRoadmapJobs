@@ -1,0 +1,29 @@
+{
+ "review": {
+  "status": "accepted",
+  "reviewer": "independent-review-PRREVIEW-ChromaticHomotopyTheory~27",
+  "head": "6874ec72eb0162bd4b36513a1ad4de992b40f17b",
+  "pr": 5314,
+  "folder": "ChromaticHomotopyTheory",
+  "date": "2026-12-13",
+  "findings": 0,
+  "blocking": 0,
+  "corrections": 1,
+  "format_notes": 6,
+  "notes": "incremental re-review of 0 changed lines since c153c4a; this round read the pull request's title and description against the head: the sentences about this folder agree except one (C01: Layer 5's Dependencies do not cite §5.0 and the list of §5.0's suppliers omits GeneralizedCohomology). Previous report had no finding; its N01-N06 carried. Four citations named by the description resolved again (GeneralizedCohomology G5.8, EllipticCohomology Layer 2 item 6, GeneralAlgebraicKTheoryPartII §1.3 and §8.6); §5.0's M_ell[1/6] Check recomputed. Dependency check: 0 problems, no UPWARD or CYCLE. Automatic checks passed; Suggested.lean elaborates with no output (no declarations). No source locator checked this round (no passage changed).",
+  "text": "3198a24914891880",
+  "supplier_gaps": "add",
+  "carried": {
+   "from": "6874ec72eb0162bd4b36513a1ad4de992b40f17b",
+   "head": "6874ec72eb0162bd4b36513a1ad4de992b40f17b",
+   "findings": 1,
+   "lines": 0,
+   "folders": [],
+   "corrections": true
+  },
+  "rewrote": {
+   "from": "0a4876324dfff631",
+   "to": "3198a24914891880"
+  }
+ }
+}
