@@ -1,0 +1,17 @@
+{
+ "review": {
+  "status": "accepted",
+  "reviewer": "independent-review-PRREVIEW-BaseChangeAndGaloisRepresentationsForUnitaryGroups~22",
+  "head": "233ef4875ea0667275608c40974701eaa02a92e7",
+  "pr": 4629,
+  "folder": "RiemannHypothesisForDirichletLFunctions/BaseChangeAndGaloisRepresentationsForUnitaryGroups",
+  "date": "2026-12-13",
+  "findings": 0,
+  "blocking": 0,
+  "corrections": 2,
+  "format_notes": 1,
+  "notes": "review of the change against main: 58 changed lines since 66d1f26. Checked: the ten AutomorphicGaloisRepresentationsPartII section ids the change introduces (each resolves on main with a matching title and states what the citing sentence uses); every supplier citation of the changed Needs lines (31 table rows); suppliers this pull request also changes (ModularityAndLanglandsExtensions 2.43, AutomorphicFormsOnReductiveGroups 2.4, 2.7, 4.2, 7.4-7.5, PotentialAutomorphyInfrastructurePartII 3.1, 3.6: unchanged headings); record against the merge base (no heading or layer changed); seeded sample: 10.35, 14.2, 15.1, 16.1 fall in changed passages through supplier citations only, and [CS] Corollary 5.5.5 is not verifiable in its published numbering; dependency check 0 problems; automatic checks pass except the outside-folder check, which lists the pull request's own folders; Suggested.lean unchanged, elaborates with no output. Small corrections: the description's claim that all single-section citations were rewritten (13 remain here); 16.1 Needs omits the AG2.0.8 its route uses. Format note: the 13 remaining layer labels with their ids.",
+  "text": "dfbd7069e7b88384",
+  "supplier_gaps": "add"
+ }
+}
