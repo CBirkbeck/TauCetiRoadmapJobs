@@ -1,0 +1,17 @@
+{
+ "review": {
+  "status": "needs_changes",
+  "reviewer": "independent-review-PRREVIEW-EndoscopicTransferAndUnitaryTraceComparison~36",
+  "head": "edc08cd345bf4e50a9882a7d857c4c55dafe42f5",
+  "pr": 4856,
+  "folder": "EndoscopicTransferAndUnitaryTraceComparison",
+  "date": "2026-12-13",
+  "findings": 4,
+  "blocking": 4,
+  "corrections": 2,
+  "format_notes": 4,
+  "notes": "incremental re-review of 134 changed lines since 6844336: the eight new units (4.12, 4.13, 4.15, 4.16, 6.31, 11.5, 11.6, 11.15) read against Beuzart-Plessis (arXiv 1212.0951, 1901.02653, 1812.00047), Beuzart-Plessis-Chaudouard-Zydor and KMSW at their locators (11 locators), 8 cross-roadmap citations resolved, the previous report had no finding (its 3 format notes are carried), dependency check 0 problems, automatic checks all passed, Suggested.lean unchanged and elaborates; no seeded-sample target lies in a changed passage. Findings: z_phi of 11.5 defined with dimensions instead of multiplicities (P1); group Jacquet-Rallis fundamental lemma at p = 2 not covered by the cited passage (P2); 11.5 (b), (d) without locator (P2); two Needs lines cite a section that does not state the object used (P2).",
+  "text": "3ebe9809c42bc309",
+  "supplier_gaps": "add"
+ }
+}
