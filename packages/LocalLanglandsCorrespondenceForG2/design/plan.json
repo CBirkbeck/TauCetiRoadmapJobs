@@ -4602,7 +4602,7 @@
       "slug": "so8-spinor-norm-twist",
       "supplier": "ModularityAndLanglandsExtensions",
       "section": "Layer 3, §3.15",
-      "needs": "For split SO8 over F and a quadratic character χ of F×, viewed as a homomorphism W_F → μ2 = Z(SO8(C)), the packet of Arthur's correspondence attached to χ·φ is the twist by χ ∘ SN of the packet attached to φ, SN the spinor norm (tempered packets of §3.15, extended to all parameters by the Langlands classification).",
+      "needs": "For split SO8 over F and a quadratic character χ of F×, viewed as a homomorphism W_F → μ2 = Z(SO8(C)), the packet of Arthur's correspondence attached to χ·φ is the twist by χ ∘ SN of the packet attached to φ, SN the spinor norm (tempered packets of EndoscopicTransferAndUnitaryTraceComparison §11.0g, extended to all parameters by the Langlands classification).",
       "neededBy": [
         "LocalLanglandsCorrespondenceForG2:2.5",
         "LocalLanglandsCorrespondenceForG2:10.3"
@@ -4651,7 +4651,7 @@
       "slug": "symplectic-packets-central-character",
       "supplier": "ModularityAndLanglandsExtensions",
       "section": "Layer 3, §3.15",
-      "needs": "for Sp₂ₙ over F with n ≥ 1 and a parameter φ : WD_F → SO₂ₙ₊₁(ℂ) of Sp₂ₙ that lifts through the double cover Spin₂ₙ₊₁(ℂ) → SO₂ₙ₊₁(ℂ) to a homomorphism WD_F → Spin₂ₙ₊₁(ℂ), every irreducible representation of Sp₂ₙ(F) with parameter φ (§3.15(c) on tempered representations, extended to all irreducible representations by the Langlands classification as in §2.0) is trivial on the centre Z(Sp₂ₙ)(F) = {±1}, so that it is a representation of the image of Sp₂ₙ(F) in PGSp₂ₙ(F) (GS, §7, p. 22, identifies the two conditions at n = 3, and the proofs of Proposition 6.1, p. 21, and Theorem 12.7(i), p. 39, use it); used in §§6.1 and 10.5.",
+      "needs": "for Sp₂ₙ over F with n ≥ 1 and a parameter φ : WD_F → SO₂ₙ₊₁(ℂ) of Sp₂ₙ that lifts through the double cover Spin₂ₙ₊₁(ℂ) → SO₂ₙ₊₁(ℂ) to a homomorphism WD_F → Spin₂ₙ₊₁(ℂ), every irreducible representation of Sp₂ₙ(F) with parameter φ (the tempered packets of EndoscopicTransferAndUnitaryTraceComparison §11.0g on tempered representations, extended to all irreducible representations by the Langlands classification as in §2.0) is trivial on the centre Z(Sp₂ₙ)(F) = {±1}, so that it is a representation of the image of Sp₂ₙ(F) in PGSp₂ₙ(F) (GS, §7, p. 22, identifies the two conditions at n = 3, and the proofs of Proposition 6.1, p. 21, and Theorem 12.7(i), p. 39, use it); used in §§6.1 and 10.5.",
       "neededBy": [
         "LocalLanglandsCorrespondenceForG2:6.1",
         "LocalLanglandsCorrespondenceForG2:10.5"
