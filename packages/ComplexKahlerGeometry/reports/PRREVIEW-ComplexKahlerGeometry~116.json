@@ -1,0 +1,17 @@
+{
+ "review": {
+  "status": "accepted",
+  "reviewer": "independent-review-PRREVIEW-ComplexKahlerGeometry~116",
+  "head": "f9436a3c53339717a6989abc126c1d64833ef8a2",
+  "pr": 3027,
+  "folder": "ComplexKahlerGeometry",
+  "date": "2026-12-13",
+  "findings": 0,
+  "blocking": 0,
+  "corrections": 0,
+  "format_notes": 1,
+  "notes": "incremental re-review of 65 changed lines since 382c87f: the five changed README lines (the library name in 2.1 and its Needs paragraph, the Needs line of 4.4) checked against the pinned Tau Ceti and Mathlib and against SmoothBundlesConnections B3.3 and B4.1; both small corrections of the previous review are repaired; PROGRESS.md and STATUS.md are main's generated text; automatic checks all passed, dependency check 0 problems, Suggested.lean unchanged and elaborates with 27 sorry warnings only; description read against the head; one format note carried over (Griffiths 1969 without a locator).",
+  "text": "0e7472a12d56adf2",
+  "supplier_gaps": "add"
+ }
+}
