@@ -1,0 +1,17 @@
+{
+ "review": {
+  "status": "needs_changes",
+  "reviewer": "independent-review-PRREVIEW-VectorBundlesAndIsocrystals~10",
+  "head": "ff785d36631ada468298d0f3972451d44e246085",
+  "pr": 4629,
+  "folder": "VectorBundlesAndIsocrystals",
+  "date": "2026-12-13",
+  "findings": 1,
+  "blocking": 1,
+  "corrections": 2,
+  "format_notes": 0,
+  "notes": "review of the change against main: 210 changed lines since 66d1f26. Checked the 28 id-prefixed headings, the three units moved within Layers 3 and 6, every rewritten Needs line and the 13 new section-level Needs lines (a section graph computed from them shows sections 6.1 and 4.2 in a cycle with Layer 5), the two pointer sentences, all 109 in-page links, the record (7 layers, 127 unit headings unchanged as sets), 25 supplier citations, and 76 source locators of the fifteen sampled sections (KL, FS, SW, FF, CN; CS and Kedlaya by number only). The worker's automatic checks all passed; depcheck reports 0 problems; Suggested.lean is unchanged and elaborates with only the sorry warning. The previous review (of pull request 5289) had no finding and its remarks do not apply to this head.",
+  "text": "dfbd7069e7b88384",
+  "supplier_gaps": "add"
+ }
+}
