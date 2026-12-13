@@ -1,0 +1,17 @@
+{
+ "review": {
+  "status": "accepted",
+  "reviewer": "independent-review-PRREVIEW-PolyaUrnsAndExchangeableSequences~7",
+  "head": "ba0a248634ca678d12ba7d9ea0145450d5ff9d9e",
+  "pr": 5442,
+  "folder": "PolyaUrnsAndExchangeableSequences",
+  "date": "2026-12-13",
+  "findings": 0,
+  "blocking": 0,
+  "corrections": 0,
+  "format_notes": 2,
+  "notes": "incremental re-review of 0 changed lines since 7f3a1a6. Checked: the pull request's title and description against the 85-line diff from the merge base and against this head, hunk by hunk (no discrepancy; the previous C01 is repaired in the description); the description's claims recomputed (one-colour Check at a = 0, the fallback of polyaUrnLaw, the weight-zero remark) and its 8 page locators read against Pemantle2007's running heads; the simplex injectivity name at both pins; ConjugatePriorsAndPosteriorUpdates 1.2 on main; the automatic checks (all passed), the dependency check (0 problems, no UPWARD or CYCLE) and the elaboration of Suggested.lean (16 sorry warnings only). Two format notes carried from the previous review.",
+  "text": "22ae1e7354cceda6",
+  "supplier_gaps": "add"
+ }
+}
