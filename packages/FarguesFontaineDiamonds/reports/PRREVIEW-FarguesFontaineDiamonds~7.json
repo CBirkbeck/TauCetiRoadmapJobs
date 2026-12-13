@@ -1,0 +1,28 @@
+{
+ "review": {
+  "status": "accepted",
+  "reviewer": "independent-review-PRREVIEW-FarguesFontaineDiamonds~7",
+  "head": "1fc077c7c3e655319012b88d3dcd9f3aa7ad4aab",
+  "pr": 4629,
+  "folder": "FarguesFontaineDiamonds",
+  "date": "2026-12-13",
+  "findings": 0,
+  "blocking": 0,
+  "corrections": 1,
+  "format_notes": 1,
+  "notes": "review of the change against main: 120 changed lines since 66d1f26. Checked the 31 numbered headings against the merge-base README (no layer or item removed or renumbered), the 27 rewritten Needs lines (49 internal ids, none forward, no input lost, 4 added) and the 2 rewritten supplier citations, each resolved at this head; the two new Mathlib lemmas opened at the pin; the dependency check (0 problems); elaboration of Suggested.lean (exit 0, no declarations). The seeded sample (ten 'API' labels) carries no locator. Automatic checks all passed. One small correction (nine layer citations where the description says single sections are cited by id) and one format note.",
+  "text": "1aea119d7836d76c",
+  "supplier_gaps": "add",
+  "carried": {
+   "from": "1fc077c7c3e655319012b88d3dcd9f3aa7ad4aab",
+   "head": "5bbbe1ae77ff88fa7b6c498e29c15db518712e24",
+   "findings": 1,
+   "lines": 16,
+   "folders": [
+    "FarguesFontaineDiamonds"
+   ],
+   "corrections": true,
+   "onto": "23e93f17af5cb69fc533ae937c67317ac2036280"
+  }
+ }
+}
