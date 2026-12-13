@@ -264,3 +264,21 @@ licence_class = "institutional"
 status = "certified"
 accessed = "2026-12-13"
 cited_for = ["4.8"]
+
+[[source]]
+id = "milne"
+authors = "J. S. Milne"
+title = "Algebraic Groups: The Theory of Group Schemes of Finite Type over a Field"
+year = 2017
+venue = "Cambridge Studies in Advanced Mathematics 170, Cambridge University Press"
+locator_scheme = "theorem"
+locator = "Remark 14.24(a), p. 285; 14.63, p. 299"
+url = "https://www.jmilne.org/math/Books/iAG2017.pdf"
+fetched_from = "https://www.jmilne.org/math/Books/iAG2017.pdf"
+fetched_at = "2026-12-13T18:38:55Z"
+sha256 = "503f1a7d511632af05541c52fb2bf6fc36f5a75b0323f2f9110f03dcce11fd67"
+licence_class = "open-repository"
+status = "certified"
+accessed = "2026-12-13"
+version_note = "Author's 2017 version of the Cambridge book; page locators read from its printed page numbers"
+cited_for = ["4.1"]

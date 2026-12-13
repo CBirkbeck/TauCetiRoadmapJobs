@@ -1,0 +1,28 @@
+{
+ "review": {
+  "status": "accepted",
+  "reviewer": "independent-review-PRREVIEW-AutomorphicFormsOnReductiveGroups~44",
+  "head": "0c812c733b7c6942a51ee2aea19efeaa08d34a9f",
+  "pr": 4629,
+  "folder": "AutomorphicFormsOnReductiveGroups",
+  "date": "2026-12-13",
+  "findings": 0,
+  "blocking": 0,
+  "corrections": 2,
+  "format_notes": 0,
+  "notes": "review of the change against main: 4 changed lines since 66d1f26. Both changed lines are citation pointers (ReductiveGroups §5.1; AutomorphicGaloisRepresentationsPartII §AG2.0.9); both resolved at this head and compared with the text. Folder and both cited folders unchanged since the previously reviewed head 233ef48. Sample: §4.1 only (BPCZ §2.5.10 p. 19 verified; Borel–Jacquet unreadable); Milne 14.21 and 14.63 read. Automatic checks all passed; depcheck 0 problems; Suggested.lean elaborates with the single sorry warning; merge-tree with #3027, #4856, #5417 clean in this folder. Two small corrections (characteristic-zero splitting step unsourced; inherited gaps in untouched text).",
+  "text": "dbf05ac4edebb2f2",
+  "supplier_gaps": "add",
+  "carried": {
+   "from": "0c812c733b7c6942a51ee2aea19efeaa08d34a9f",
+   "head": "d7859e592da54b8cf895c784a602f90786723458",
+   "findings": 1,
+   "lines": 3,
+   "folders": [
+    "AutomorphicFormsOnReductiveGroups"
+   ],
+   "corrections": true,
+   "onto": "aa4e5d7bf118b4849e7abd2d78e8e1d9fd095399"
+  }
+ }
+}
