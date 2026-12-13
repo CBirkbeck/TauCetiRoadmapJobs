@@ -1,0 +1,17 @@
+{
+ "review": {
+  "status": "accepted",
+  "reviewer": "independent-review-PRREVIEW-EllipticCohomology~15",
+  "head": "6874ec72eb0162bd4b36513a1ad4de992b40f17b",
+  "pr": 5314,
+  "folder": "EllipticCohomology",
+  "date": "2026-12-13",
+  "findings": 0,
+  "blocking": 0,
+  "corrections": 0,
+  "format_notes": 0,
+  "notes": "incremental re-review of 0 changed lines since c153c4a; this round checked the pull request's title and description against the head. The previous small correction (no stated order with #4629) is repaired in the description; its claims were verified by a three-way merge of the two README heads (no conflict) and by the headings and labels of both. Seeded sample E4.U: 5 CDvN locators read at the text, the Z/8 Check recomputed. Automatic checks all passed; dependency check 0 problems; Suggested.lean elaborates with sorry as its only warning (2).",
+  "text": "0a4876324dfff631",
+  "supplier_gaps": "add"
+ }
+}
