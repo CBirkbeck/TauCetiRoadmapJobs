@@ -538,3 +538,21 @@ licence_class = "author-page"
 status = "certified"
 accessed = "2026-11-03"
 cited_for = ["PS.1.6"]
+
+[[source]]
+id = "Nikulin"
+authors = "V. V. Nikulin"
+title = "Integral symmetric bilinear forms and some of their applications"
+year = 1979
+doi = "10.1070/IM1980v014n01ABEH001060"
+version_note = "Locators use the printed pages of the Russian original, Izv. Akad. Nauk SSSR Ser. Mat. 43 (1979), 111–177; the DOI is the English translation in Math. USSR-Izv. 14 (1980), 103–167"
+locator_scheme = "theorem"
+locator = "Theorem 1.14.4, p. 135"
+url = "https://www.mathnet.ru/php/getFT.phtml?jrnid=im&paperid=1677&what=fullt&option_lang=eng"
+fetched_from = "https://www.mathnet.ru/links/5b8fad42a35b06d94d4b2ec1efed455f/im1677.pdf"
+fetched_at = "2026-12-13T16:03:49Z"
+sha256 = "1f4c26ca1bbc3fd20ac4e70b30d375ea11695e6f292cbb879f0f25a6c2b3a05f"
+licence_class = "open-repository"
+status = "certified"
+accessed = "2026-12-13"
+cited_for = ["PS.8.4"]
