@@ -1,0 +1,17 @@
+{
+ "review": {
+  "status": "accepted",
+  "reviewer": "independent-review-PRREVIEW-TensorGroupActionsAndEquivariantization~32",
+  "head": "8f9eab81bfc65a65ad4f34dd1b6af14a91237a3a",
+  "pr": 5360,
+  "folder": "TensorGroupActionsAndEquivariantization",
+  "date": "2026-12-13",
+  "findings": 0,
+  "blocking": 0,
+  "corrections": 0,
+  "format_notes": 0,
+  "notes": "incremental re-review of 8 changed lines since 0ea7be7: both previous format notes repaired; the 16 locators of the extended [McRae] reference entry checked against arXiv:1910.13226v2; the new placement sentence checked against VertexOperatorAlgebrasAndTensorCategories Layers 0 and 1 on main and at its open head (single owner remains Layer 4 here); pull request text read against the head; automatic checks all passed, dependency check 0 problems, Suggested.lean elaborates with no error or warning; the seeded sample lies outside the change.",
+  "text": "d997bbcc80f54752",
+  "supplier_gaps": "add"
+ }
+}
