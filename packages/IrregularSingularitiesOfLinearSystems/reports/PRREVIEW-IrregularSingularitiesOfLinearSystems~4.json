@@ -1,0 +1,17 @@
+{
+ "review": {
+  "status": "accepted",
+  "reviewer": "independent-review-PRREVIEW-IrregularSingularitiesOfLinearSystems~4",
+  "head": "5656c4ec343123c94e7f38e4207fb139d0187164",
+  "pr": 3491,
+  "folder": "IrregularSingularitiesOfLinearSystems",
+  "date": "2026-12-13",
+  "findings": 0,
+  "blocking": 0,
+  "corrections": 3,
+  "format_notes": 0,
+  "notes": "full review of the head after 1187 changed lines; the previous review left nothing open. Seeded sample (1.1, 1.2, 1.3, 1.5, 2.1, 2.2, 2.3, 2.6, 2.8, 3.1, 3.2, 3.3, 4.1, 4.2, 5.1) checked in content against the 2014 preprint of Loday-Richaud and Sabbah (arXiv v5); the published Loday-Richaud page numbers and Wasow are not verifiable. Adversarial pass with computed values on every statement, including coefficients in a commutative ring and in the dual numbers, uniform genericity with moving anti-Stokes directions, and the gluing factorization. Suggested.lean elaborates with 24 sorry warnings only; signatures of all 46 declarations compared; one-tactic probe closes none. Dependency check 0 problems; nothing outside the folder. Supplier citations resolved on main; the Banach-valued Borel-Ritt of AsymptoticExpansions 1.6 exists only at the head of the open revision the description names (left to the humans). One automatic check (a section comment heading the #check lines) set aside as a false positive. Three small corrections: the Summary's classification sentence, the use of 2.6 in the route of 3.4, the citation of 1.3 for isotropy with values in B.",
+  "text": "931074517d1f4e36",
+  "supplier_gaps": "add"
+ }
+}
