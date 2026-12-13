@@ -1,0 +1,17 @@
+{
+ "review": {
+  "status": "accepted",
+  "reviewer": "independent-review-PRREVIEW-ArithmeticVolumesAndIntegralFormsOnUnitaryShimuraVarieties~22",
+  "head": "233ef4875ea0667275608c40974701eaa02a92e7",
+  "pr": 4629,
+  "folder": "RiemannHypothesisForDirichletLFunctions/ArithmeticVolumesAndIntegralFormsOnUnitaryShimuraVarieties",
+  "date": "2026-12-13",
+  "findings": 0,
+  "blocking": 0,
+  "corrections": 1,
+  "format_notes": 0,
+  "notes": "review of the change against main: 2 changed lines since 66d1f26. The one change (8.19b Needs: EllipticCohomology Layer 1 -> §1.4) was checked against EllipticCohomology §§1.4-1.6 at this head, on main and at the other open heads; the weight-12m deduction f = Δ^w P(j) from §1.4's ring was computed. All nine supplier citations of 8.19b were resolved. Of the seeded sample only 8.19b falls in the change; its Damerell 1970 §2 Theorem 1 p. 290 locator was read. Record against the merge base: nothing removed. Automatic checks all passed; depcheck 0 problems; Suggested.lean (unchanged) elaborates with only the sorry warning. One small correction (the supplier contract still names Layer 1), one question for the author, nothing for the human reviewers.",
+  "text": "dfbd7069e7b88384",
+  "supplier_gaps": "add"
+ }
+}
