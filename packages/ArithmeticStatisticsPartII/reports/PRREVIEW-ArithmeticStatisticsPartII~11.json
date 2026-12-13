@@ -1,0 +1,17 @@
+{
+ "review": {
+  "status": "accepted",
+  "reviewer": "independent-review-PRREVIEW-ArithmeticStatisticsPartII~11",
+  "head": "233ef4875ea0667275608c40974701eaa02a92e7",
+  "pr": 4629,
+  "folder": "ArithmeticStatisticsPartII",
+  "date": "2026-12-13",
+  "findings": 0,
+  "blocking": 0,
+  "corrections": 1,
+  "format_notes": 0,
+  "notes": "review of the change against main: 2 changed lines since 66d1f26. Checked the one changed citation (section 1.7, EllipticCurves Layer 8 -> 8.1): 8.1 exists at this head (added by this pull request) and is the minimal-pair section meant. The claim that minimality is not needed was checked on (A,B) = (-16,0) against ref-1 Lemma 3.4 and Theorem 3.5 (printed p. 23). Other supplier citations of section 1.7 resolved (EllipticCurves Layers 6-7, ArithmeticStatisticsPartI 0.3-0.4). Merge base and head compared heading by heading: nothing removed. Automatic checks all passed; dependency check 0 problems; lake env lean: nine sorry warnings only; pull-request text read against the head. One small correction on untouched text (variable-change naturality cited from EllipticCurves Layers 6-7, which do not state it).",
+  "text": "372b7d949c9c657d",
+  "supplier_gaps": "add"
+ }
+}
