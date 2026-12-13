@@ -1,0 +1,17 @@
+{
+ "review": {
+  "status": "accepted",
+  "reviewer": "independent-review-PRREVIEW-PositiveSelfSimilarMarkovProcesses~1",
+  "head": "38a0106bb6c4d4646a5b2d41395d920237090880",
+  "pr": 5684,
+  "folder": "PositiveSelfSimilarMarkovProcesses",
+  "date": "2026-12-13",
+  "findings": 0,
+  "blocking": 0,
+  "corrections": 2,
+  "format_notes": 2,
+  "notes": "Full review. All 15 sampled targets and every other section recomputed on degenerate instances (zero path, zero driver, pure drift, pure killing, finite and infinite clocks); adversarial table has 18 rows with values. Sources: 9 locators checked in 6 readable texts (BY, GH v1, BCK, BBCK, KSV, VA), all correct; L, K, V, BG, R and the journal version of GH could not be read and are listed as not verifiable. 20 library declarations opened at the pins; 14 supplier citations resolved on main (SkorokhodSpace, StochasticCalculus, LevyProcesses). Suggested.lean elaborates with sorry as the only warning; one-tactic probe closes none of the 32 theorems; a downstream scratch statement (BCK (21)) elaborated. Automatic checks: only the TeX-form checks failed (format note); dependency check 0 problems; no change outside the folder; pull request text agrees with the head. One source issue recorded (KSV trichotomy item 1).",
+  "text": "b362c34dda9cdeb6",
+  "supplier_gaps": "add"
+ }
+}
