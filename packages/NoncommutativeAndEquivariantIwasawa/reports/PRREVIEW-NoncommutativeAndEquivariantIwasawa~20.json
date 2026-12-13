@@ -1,0 +1,26 @@
+{
+ "review": {
+  "status": "accepted",
+  "reviewer": "independent-review-PRREVIEW-NoncommutativeAndEquivariantIwasawa~20",
+  "head": "3d2f4bb661c72c8ddfce3c3a286afb7a84368e7a",
+  "pr": 5277,
+  "folder": "NoncommutativeAndEquivariantIwasawa",
+  "date": "2026-12-13",
+  "findings": 0,
+  "blocking": 0,
+  "corrections": 0,
+  "format_notes": 2,
+  "notes": "incremental re-review of 10 changed lines since 9df4214: five Needs lines (F.2, F.3, F.4, 4.0, 4.3) whose citations of DerivedModuleAlgebra 1.T.1 and ImaginaryQuadraticClassNumber H3.1-H3.2 became Tau Ceti module towers and 3.1-3.2. Each changed citation resolved on main or at the pin and read for what is used; the untouched citations of the same lines re-resolved; no statement changed; the seeded sample meets the change only in the Needs line of 4.3, which has no source locator. Automatic checks all passed; depcheck 0 problems; Suggested.lean elaborates with 7 sorry warnings only. Title and live description read against the head. Deferred D04 stands. Two format notes (one carried over), one question carried over.",
+  "deferred": [
+   {
+    "id": "D04",
+    "severity": "",
+    "title": "C02: CompletedCohomologyPartII §F.5 has to define the rank of a finitely generated `Λ_U`-module as the skew rank `rk_R` of §1.15 for `R=O[[U]]`, and keep only its own criterion and index formula.",
+    "where": "CompletedCohomologyPartII §F.5 takes the skew rank from NoncommutativeAndEquivariantIwasawa §1.15",
+    "raised": "PRREVIEW-NoncommutativeAndEquivariantIwasawa~17"
+   }
+  ],
+  "text": "882815adec379b53",
+  "supplier_gaps": "add"
+ }
+}
