@@ -1,0 +1,17 @@
+{
+ "review": {
+  "status": "accepted",
+  "reviewer": "independent-review-PRREVIEW-OperatorsOnBochnerSpaces~3",
+  "head": "7886790025cbbc27de83bf0da9009136d63c0474",
+  "pr": 5506,
+  "folder": "OperatorsOnBochnerSpaces",
+  "date": "2026-12-12",
+  "findings": 0,
+  "blocking": 0,
+  "corrections": 1,
+  "format_notes": 2,
+  "notes": "review of the change against main: 63 changed lines since 93b9101. Checked the added Peetre embeddings of §7.3 (statement, both routes, the two corollaries, the scalar-couple Check), the new theorem peetre_embeddings and the restated FourierBound against Peetre 1969 Théorème 3.1 p. 22, Bergh–Löfström Theorem 4.7.1, the pinned Tau Ceti and Mathlib declarations and NoncommutativeIntegration §2.7 at this head. Of the seeded sample only §7.3 lies in the change. Automatic checks all passed; dependency check 0 problems; Suggested.lean elaborates with sorry warnings only. Analysis in Banach Spaces I C.4.1–C.4.2 not readable (not verifiable). One small correction (stale revision ids in the Conventions) and two format notes.",
+  "text": "893b3f5ca5d756ad",
+  "supplier_gaps": "add"
+ }
+}
