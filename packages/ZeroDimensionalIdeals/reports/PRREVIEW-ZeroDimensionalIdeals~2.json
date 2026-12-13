@@ -1,0 +1,17 @@
+{
+ "review": {
+  "status": "accepted",
+  "reviewer": "independent-review-PRREVIEW-ZeroDimensionalIdeals~2",
+  "head": "4a1df4cdf464247b0e33e9a631304f3380b64167",
+  "pr": 5534,
+  "folder": "ZeroDimensionalIdeals",
+  "date": "2026-12-13",
+  "findings": 0,
+  "blocking": 0,
+  "corrections": 3,
+  "format_notes": 4,
+  "notes": "review of the change against main: 59 changed lines since 4bff01e. Checked the new section 3.3 and its Lean statement on the zero algebra, R[eps]/(eps^2), R[i], R x R and a four-dimensional quotient; its route against nine pinned Mathlib and Tau Ceti declarations; the record (5 layers kept, nothing removed); ownership against five neighbouring roadmaps (one small correction on the one-variable Hermite theorem of RealRootCountingAndIsolation 4.3); the dependency check (0 problems); elaboration (sorry the only warning, 13 theorems) and the one-tactic probe on the new theorem; the description against the head. The automatic checks all passed. The seeded sample falls in the change only at 3.3; its one locator (Basu-Pollack-Roy, Theorem 4.100) could not be read and is under Not verifiable. The earlier review's two small corrections and two format notes remain in untouched text.",
+  "text": "2fa513057807ec14",
+  "supplier_gaps": "add"
+ }
+}
