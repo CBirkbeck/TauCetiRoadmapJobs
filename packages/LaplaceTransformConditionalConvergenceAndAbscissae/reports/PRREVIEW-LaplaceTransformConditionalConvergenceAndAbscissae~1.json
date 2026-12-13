@@ -1,0 +1,17 @@
+{
+ "review": {
+  "status": "needs_changes",
+  "reviewer": "independent-review-PRREVIEW-LaplaceTransformConditionalConvergenceAndAbscissae~1",
+  "head": "71d80b1c96bdf1eef154c3bd40a29673fcc230f4",
+  "pr": 5744,
+  "folder": "LaplaceTransformConditionalConvergenceAndAbscissae",
+  "date": "2026-12-13",
+  "findings": 1,
+  "blocking": 1,
+  "corrections": 3,
+  "format_notes": 2,
+  "notes": "Full review. Every statement and Check of the 15 sampled targets and of 1.3, 4.1, 4.4, 6.1 recomputed (adversarial table). The four cited books (Doetsch, Arendt-Batty-Hieber-Neubrander, Schiff, Oberhettinger-Badii) are paywalled, so no source locator was checked against its text and wording and arrangement were not compared. Pinned Tau Ceti and Mathlib declarations opened; 12 cross-roadmap citations resolved on main; closest open roadmap read. Automatic checks all passed; dependency check 0 problems; Suggested.lean elaborates with 27 sorry warnings only; one-tactic probe closes none. One P2: uniqueness, the support theorem and inversion by residues are scalar-only although the Banach-valued forms follow by functionals, and the README's stated reason (separability) is false.",
+  "text": "d71a4e0fbd4e5a88",
+  "supplier_gaps": "add"
+ }
+}
