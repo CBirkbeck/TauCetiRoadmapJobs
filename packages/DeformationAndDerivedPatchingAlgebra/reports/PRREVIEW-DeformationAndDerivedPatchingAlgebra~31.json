@@ -1,0 +1,17 @@
+{
+ "review": {
+  "status": "accepted",
+  "reviewer": "independent-review-PRREVIEW-DeformationAndDerivedPatchingAlgebra~31",
+  "head": "9b33c795ab29dace60cd249e7ce0b29d42fadb91",
+  "pr": 3027,
+  "folder": "DeformationAndDerivedPatchingAlgebra",
+  "date": "2026-12-13",
+  "findings": 0,
+  "blocking": 0,
+  "corrections": 0,
+  "format_notes": 2,
+  "notes": "incremental re-review of 6 changed lines since 382c87f. Checked: the three changed README lines (the §3.2 sentence and the PurityOfBranchLocus contract entry, now identical to the heads of #5277 and #5289, and main's relabelled Layer 5 Dependencies citation); the previous small correction C01 is repaired (three-way merges with both heads are clean); 5 pinned Tau Ceti declarations opened; 5 supplier citations resolved on main; adversarial rows computed for the three changed sentences (pd = d - e on k[[x,y]], a DVR, a field, with non-regular controls); none of the 15 seeded targets lies in a changed line; automatic checks all passed; depcheck 0 problems; Suggested.lean unchanged and elaborates with 18 sorry warnings only; nothing changed outside the pull request's own folders. Two format notes carried from the previous review.",
+  "text": "0e7472a12d56adf2",
+  "supplier_gaps": "add"
+ }
+}
