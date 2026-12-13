@@ -1,0 +1,17 @@
+{
+ "review": {
+  "status": "needs_changes",
+  "reviewer": "independent-review-PRREVIEW-RealRootCountingAndIsolation~4",
+  "head": "5c5bd4f5c67dd16f226ac5366eabe43966f17864",
+  "pr": 5534,
+  "folder": "RealRootCountingAndIsolation",
+  "date": "2026-12-13",
+  "findings": 1,
+  "blocking": 1,
+  "corrections": 1,
+  "format_notes": 2,
+  "notes": "review of the change against main: 69 changed lines since 4bff01e. Checked the new section 2.4 with its lines in the layer guide, scope, supplier contracts and references: indices and three Checks recomputed (true), the Newton recurrence compared with Matrix.mul_coeff_charpolyRev_eq_neg_sum at the pin, nine library names opened at the pins (one absent at the pin: C01), duplication searched by object in the pins and in the roadmaps on main and at open heads. Of the seeded sample only 2.4 lies in changed text; its one locator (Basu-Pollack-Roy Algorithm 8.18) could not be read (author page timed out). Automatic checks all passed; depcheck 0 problems; Suggested.lean elaborates with 41 sorry warnings and nothing else. R01 (P2): 2.4 plans an executable implementation instead of a statement.",
+  "text": "1e9cc2ecee9aee03",
+  "supplier_gaps": "add"
+ }
+}
