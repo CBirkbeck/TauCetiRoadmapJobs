@@ -1,0 +1,40 @@
+{
+ "review": {
+  "status": "accepted",
+  "reviewer": "independent-review-PRREVIEW-ModpRepresentationsOfGL2OverLocalFields~10",
+  "head": "82c8fb46b56b11a0a806f6582be6e63c2c9ea385",
+  "pr": 5289,
+  "folder": "ModpRepresentationsOfGL2OverLocalFields",
+  "date": "2026-12-12",
+  "findings": 0,
+  "blocking": 0,
+  "corrections": 3,
+  "format_notes": 0,
+  "notes": "incremental re-review of 0 changed lines since 463f53a; this round checked the pull request's title and description against the head: counts recomputed (35 units in 12 suppliers, 41 gaps, 17 not closed, 24 READMEs and 4 Lean files), the sentences on this folder verified (section 5.7, one Lean line, four tokens kept with units at FiniteFlatGroups R07.5.16-R07.5.18 and PadicLocalLanglandsForGL2Qp 6.13), states of the named pull requests read (4811 merged: one stale sentence, C01). Two small corrections on untouched text carried (inherited gaps, section 4.2 route). Section 5.7 recomputed on a new instance (p=7). Automatic checks all passed; depcheck 0 problems; Suggested.lean elaborates with 7 sorry warnings only. The seeded sample lies in unchanged text and was not re-read.",
+  "text": "1ea97252243cb6f6",
+  "supplier_gaps": "add",
+  "carried": {
+   "from": "82c8fb46b56b11a0a806f6582be6e63c2c9ea385",
+   "head": "becf0ddbb0da9a6232d550438fd2ab6cc54b5e64",
+   "findings": 3,
+   "lines": 64,
+   "folders": [
+    "ModpRepresentationsOfGL2OverLocalFields"
+   ],
+   "corrections": true
+  },
+  "rewrote": {
+   "from": "1d345d02f91ddbc4",
+   "to": "182313c07567c6e1"
+  },
+  "deferred": [
+   {
+    "id": "D01",
+    "severity": "",
+    "title": "C03: the route of §4.2 uses a grade shift along a central regular sequence and the grade formula over a polynomial ring with no provider; #5277 has to merge, since at its head `e802326` §4.2 states bo",
+    "where": "#5277, whose §4.2 already states both facts with their provider",
+    "raised": "PRREVIEW-ModpRepresentationsOfGL2OverLocalFields~10"
+   }
+  ]
+ }
+}
