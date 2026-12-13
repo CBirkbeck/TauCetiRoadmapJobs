@@ -1,0 +1,17 @@
+{
+ "review": {
+  "status": "accepted",
+  "reviewer": "independent-review-PRREVIEW-EllipticCurveModularityPartIIGL2TypeAbelianVarieties~8",
+  "head": "233ef4875ea0667275608c40974701eaa02a92e7",
+  "pr": 4629,
+  "folder": "EllipticCurveModularityPartIIGL2TypeAbelianVarieties",
+  "date": "2026-12-13",
+  "findings": 0,
+  "blocking": 0,
+  "corrections": 1,
+  "format_notes": 1,
+  "notes": "review of the change against main: 12 changed lines since 66d1f26. Checked the six refined supplier citations (EllipticCurveModularity §§R29.1.1 and R29.3.1, SerreModularityByCompatibleSystems §S6.3 twice, AutomorphicGaloisRepresentationsPartII §AG2.P.4) at this head, and the 11 Needs items of the three changed sections (§§1.4, 3.4, 4.3): all resolve and state what is used. Untouched citations of the five suppliers this pull request also changes still resolve (headings only added). Merge base against head: no heading or layer id lost. Seeded sample checked where it falls in the change (§1.4's Check). Carayol86 §0.6, p. 410, read for the changed §4.3 step. Adversarial table with computed values: 8 rows. Automatic checks all passed; depcheck 0 problems; Suggested.lean unchanged and elaborates with sorry the only warning. One small correction: three citations by title still cite the layer, against the description's claim. One format note: a pointer direction on the changed scope line.",
+  "text": "cf38fb8341dba008",
+  "supplier_gaps": "add"
+ }
+}
