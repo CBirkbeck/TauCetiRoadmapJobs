@@ -13,3 +13,41 @@ licence_class = "institutional"
 status = "certified"
 accessed = "2026-11-24"
 cited_for = ["10.26a"]
+
+[[source]]
+id = "Kaletha2013Genericity"
+authors = "Tasho Kaletha"
+title = "Genericity and contragredience in the local Langlands correspondence"
+year = 2012
+arxiv = "1204.0132v2"
+locator_scheme = "theorem"
+locator = "Lemma 3.2"
+url = "https://arxiv.org/abs/1204.0132v2"
+fetched_from = "https://arxiv.org/pdf/1204.0132v2"
+fetched_at = "2026-12-13T08:37:13Z"
+sha256 = "cc45a864f2c3dd3f9d1b9365380402f4e6a09745fafdaa344300416bffc7c07d"
+licence_class = "open-repository"
+status = "certified"
+accessed = "2026-12-13"
+version_note = "arXiv v2"
+cited_for = ["11.5"]
+
+[[source]]
+id = "Yun2011"
+authors = "Zhiwei Yun"
+title = "The fundamental lemma of Jacquet-Rallis in positive characteristics"
+year = 2009
+venue = "Duke Math. J. 156, no. 2 (2011), 167-227"
+doi = "10.1215/00127094-2010-210"
+arxiv = "0901.0900v3"
+locator_scheme = "theorem"
+locator = "Proposition 2.6.1"
+url = "https://arxiv.org/abs/0901.0900v3"
+fetched_from = "https://arxiv.org/pdf/0901.0900v3"
+fetched_at = "2026-12-13T08:37:19Z"
+sha256 = "d4490ee71c25665cd59c6b76d97eb7e65385afc9908cd2c36df89fe82d6e431d"
+licence_class = "open-repository"
+status = "certified"
+accessed = "2026-12-13"
+version_note = "arXiv v3"
+cited_for = ["4.13"]
