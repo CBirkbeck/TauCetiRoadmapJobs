@@ -1,0 +1,17 @@
+{
+ "review": {
+  "status": "accepted",
+  "reviewer": "independent-review-PRREVIEW-LocalGaloisDeformationRings~20",
+  "head": "3d2f4bb661c72c8ddfce3c3a286afb7a84368e7a",
+  "pr": 5277,
+  "folder": "LocalGaloisDeformationRings",
+  "date": "2026-12-13",
+  "findings": 0,
+  "blocking": 0,
+  "corrections": 0,
+  "format_notes": 2,
+  "notes": "incremental re-review of 16 changed lines since 9df4214: the eight changed lines respell citations of AdelicAlgebraicGroups (§3.4, §4.4), FiniteFlatGroupsAndIntegralPadicHodgeTheory (§R07.P7.3, §R07.5.10) and IntegralHeckeAndGaloisDeterminants (Layers 0-1); each resolved on main and read for what is used. Seeded sample: only 3.5 lies in a changed passage; Wang-Erickson Theorems 6.1, 6.4, 6.6 read at their locators, KisinPST not readable. Previous report had no finding; its format note on SmoothRepresentationsOfLocalGroups §SR.5.4 is carried. Pull request text read against the head. Dependency check 0 problems; automatic checks pass for this folder; Suggested.lean elaborates with sorry warnings only.",
+  "text": "882815adec379b53",
+  "supplier_gaps": "add"
+ }
+}
