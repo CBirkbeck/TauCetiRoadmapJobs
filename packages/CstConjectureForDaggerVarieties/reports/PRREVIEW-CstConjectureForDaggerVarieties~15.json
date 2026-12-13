@@ -1,0 +1,34 @@
+{
+ "review": {
+  "status": "accepted",
+  "reviewer": "independent-review-PRREVIEW-CstConjectureForDaggerVarieties~15",
+  "head": "4afc439a94c260ef0235f709b1a7244349711849",
+  "pr": 5289,
+  "folder": "CstConjectureForDaggerVarieties",
+  "date": "2026-12-13",
+  "findings": 0,
+  "blocking": 0,
+  "corrections": 1,
+  "format_notes": 2,
+  "notes": "incremental re-review of 36 changed lines since aa3a6a0. Checked: the removal of the proper-pair-resolution-over-c contract against PadicHodgeTheory §2.7 and its Conventions on main (its C covers this roadmap's; surjectivity, isomorphism over U and the SNC inverse image derived); the relabelling VB1/VB2/VB3 to Layers 2/4/5 of VectorBundlesAndIsocrystals in sixteen Needs lines, each cited unit located in the named layer at this head; the sampled §3.4 against CN25 Theorem 8.1(c), p. 51; 17 citation rows resolved; title (54) and the description's counts for this folder recomputed from the merge base; no change outside the pull request's folders; dependency check 0 problems; automatic checks all passed; Suggested.lean elaborates with no output and declares nothing. Carried: one small correction (15 inherited supplier gaps), two format notes, two questions.",
+  "text": "6c451e757e492965",
+  "supplier_gaps": "add",
+  "carried": {
+   "from": "4afc439a94c260ef0235f709b1a7244349711849",
+   "head": "4afc439a94c260ef0235f709b1a7244349711849",
+   "findings": 1,
+   "lines": 0,
+   "folders": [],
+   "corrections": true
+  },
+  "deferred": [
+   {
+    "id": "D01",
+    "severity": "",
+    "title": "C01: each of the fifteen contracts becomes a new unit at the end of the supplier layer it names (AdicSpacesPartIV F1.9, F1.11 and F1.16; VectorBundlesAndIsocrystalsPartII Layer 6; LocallyAnalyticDistr",
+    "where": "new units in AdicSpacesPartIV, VectorBundlesAndIsocrystalsPartII, LocallyAnalyticDistributions, CohomologyComparisons, ClassicalAdicEtaleCohomology",
+    "raised": "PRREVIEW-CstConjectureForDaggerVarieties~15"
+   }
+  ]
+ }
+}
