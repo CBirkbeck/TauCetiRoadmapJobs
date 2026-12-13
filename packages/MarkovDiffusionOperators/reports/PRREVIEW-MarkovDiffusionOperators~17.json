@@ -1,0 +1,17 @@
+{
+ "review": {
+  "status": "accepted",
+  "reviewer": "independent-review-PRREVIEW-MarkovDiffusionOperators~17",
+  "head": "ea59dc2fa774138d56d4699b6f8d7f0375582a72",
+  "pr": 5420,
+  "folder": "MarkovDiffusionOperators",
+  "date": "2026-12-13",
+  "findings": 0,
+  "blocking": 0,
+  "corrections": 1,
+  "format_notes": 1,
+  "notes": "incremental re-review of 23 changed lines since 27a7651: the change is the merge of main (Tau Ceti's Gaussian isoperimetric profile used instead of a restated one; prekopa_secondOrder named in Layer 11). Checked: the library definition at the pin has the removed definition's formula; Suggested.lean elaborates with fourteen sorry warnings only; one-tactic probe on the statements using the profile closes none; adversarial rows with computed values for the profile, the Bobkov and isoperimetric statements and prekopa_secondOrder; GaussianIsoperimetryAndClusters §1.1 resolved on main; automatic checks all passed; depcheck 0 problems; no change outside the pull request's own folders. Previous C01 (import-header conflict) repaired; previous C02 (description) and N01 (Caffarelli theorem number) carried. No seeded-sample target lies in changed text; BGL and Caffarelli2000 unread, left to the human reviewers.",
+  "text": "2b080fa3a4723550",
+  "supplier_gaps": "add"
+ }
+}
