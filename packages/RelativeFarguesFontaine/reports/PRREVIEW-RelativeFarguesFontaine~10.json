@@ -1,0 +1,17 @@
+{
+ "review": {
+  "status": "accepted",
+  "reviewer": "independent-review-PRREVIEW-RelativeFarguesFontaine~10",
+  "head": "233ef4875ea0667275608c40974701eaa02a92e7",
+  "pr": 4629,
+  "folder": "RelativeFarguesFontaine",
+  "date": "2026-12-13",
+  "findings": 0,
+  "blocking": 0,
+  "corrections": 2,
+  "format_notes": 0,
+  "notes": "review of the change against main: 24 changed lines since 66d1f26; checked the retargeted VectorBundlesAndIsocrystals citations (§3.1, §6.5, §6.7 hold the cited units at this head; all 130 titled citations resolve), every supplier citation of the changed sections (16, all on main), 16 source locators in the changed passages including the sampled 5.3 and 6.14 (KL I, SW, FS, CS, DM, all match), dependency check (0 problems), automatic checks (all passed), elaboration of Suggested.lean (unchanged; sorry warnings only); corrections: description overstates the retargeting, dangling backticked supplier labels on changed lines",
+  "text": "dfbd7069e7b88384",
+  "supplier_gaps": "add"
+ }
+}
