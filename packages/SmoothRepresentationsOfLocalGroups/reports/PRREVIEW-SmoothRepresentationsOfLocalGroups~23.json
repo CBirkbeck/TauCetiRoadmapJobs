@@ -1,0 +1,17 @@
+{
+ "review": {
+  "status": "needs_changes",
+  "reviewer": "independent-review-PRREVIEW-SmoothRepresentationsOfLocalGroups~23",
+  "head": "edc08cd345bf4e50a9882a7d857c4c55dafe42f5",
+  "pr": 4856,
+  "folder": "SmoothRepresentationsOfLocalGroups",
+  "date": "2026-12-13",
+  "findings": 2,
+  "blocking": 2,
+  "corrections": 4,
+  "format_notes": 1,
+  "notes": "incremental re-review of 93 changed lines since bfdff7d: the new sections SR.3.5 and SR.4.6, their Checks, Needs lines and locators, the two Dependencies sentences, the consumers sentence and the references Harris and Zhang14. Read at the text: GGP09 Theorem 15.1 and Corollary 15.2 (pp. 60-63), Harris Section 2 and 2.2, Zhang14 (3.3) and (3.26), Ber92 Lemma 35, Theorem 27, Proposition 22, Definition 18, Cas95 6.3.7, 6.3.10, 7.2.3, Cas80 Theorem 4.2. Seeded sample: the 3 targets cited by the changed sections checked; 12 in untouched text. R01: SR.3.5 (3) nonemptiness unsupported by GGP09 and Ber92. R02: SR.4.6 formula not stated and Harris 2.2 does not contain it nor cover p = 2. Previous report had no finding; its C01 is carried as C04. Cross-roadmap citations resolved (ReductiveGroupsPartII RG2.0a.4, RG2.3, RG2.4; GanGrossPrasadUnitaryGroups 2.4 and 5.3). Dependency check: 0 problems. Elaboration of Suggested.lean: 12 sorry warnings, no error. Automatic checks: one form check (TeX syntax outside code spans) real, written as N01. Pull request text checked against the head (C03).",
+  "text": "3fbc2f26880ff143",
+  "supplier_gaps": "add"
+ }
+}
