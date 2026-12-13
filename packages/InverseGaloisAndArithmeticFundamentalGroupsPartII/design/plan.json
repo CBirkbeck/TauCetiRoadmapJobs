@@ -3061,40 +3061,16 @@
       "section": "Layer 11B"
     },
     {
-      "slug": "algtop-semisimplicial-realization",
-      "needs": "For the pinned thick realization TauCeti.fatRealization of a semisimplicial space X, its skeletal filtration and the natural first-quadrant homology spectral sequence E^1_(q,p) = H_p(X_q; k) => H_(p+q)(||X||; k) with d^1 the alternating face sum, convergent since each total degree has finitely many terms.",
-      "supplier": "AlgebraicTopology",
-      "section": "Stage 4"
-    },
-    {
       "slug": "algtop-borel-construction",
       "needs": "The Borel construction EΓ ×_Γ X of a discrete group action, functorial along a homomorphism with an equivariant map, the induced-space equivalence EΓ ×_Γ (Γ/Λ × Y) ≃ EΛ ×_Λ Y, and the associated bundle with fibre the realization of a semisimplicial Γ-set.",
       "supplier": "AlgebraicTopology",
       "section": "Stage 5"
     },
     {
-      "slug": "algtop-join-connectivity",
-      "needs": "Connectivity of joins of simplicial complexes, conn(X * Y) ≥ conn X + conn Y + 2 with the empty and nonempty boundary cases, and the criterion that a complex is m-connected when every simplicial map from a triangulated k-sphere, k ≤ m, extends over a triangulated disc.",
-      "supplier": "AlgebraicTopology",
-      "section": "Stage 8"
-    },
-    {
       "slug": "geomtop-arc-isotopy-extension",
-      "needs": "For a compact surface F with boundary, a finite set Λ of interior points and a finite system of smooth arcs from points of ∂F to points of Λ, with initial vectors not tangent to ∂F, disjoint except at common endpoints, where their tangent directions are distinct: isotopy extension relative to ∂F ∪ Λ for isotopies of such systems that are constant near the endpoints, and the cut surface along the system as a compact surface to which diffeomorphisms fixing ∂F and the arcs pointwise restrict, with two arcs that each form such a system with it and share no point of Λ with it isotopic in the cut surface when they are isotopic in F relative to ∂F ∪ Λ.",
+      "needs": "For a compact surface F with boundary, a finite set Λ of interior points and a finite system of smooth arcs from points of ∂F to points of Λ, with interiors in int F ∖ Λ, initial vectors not tangent to ∂F, disjoint except at common endpoints, where their tangent directions are distinct: isotopy extension relative to ∂F ∪ Λ for isotopies of such systems that are constant near the endpoints, and the cut surface along the system as a compact surface to which diffeomorphisms fixing ∂F and the arcs pointwise restrict, with two arcs that each form such a system with it and share no point of Λ with it isotopic in the cut surface when they are isotopic in F relative to ∂F ∪ Λ.",
       "supplier": "GeometricTopology",
       "section": "§3.3"
-    },
-    {
-      "slug": "geomtop-marked-disc-diffeomorphisms",
-      "needs": "The closed subgroup Diff(D, P; ∂D) of Diff(D, ∂D) = TauCeti.DiscDiff 2 preserving a finite set P of interior points setwise.",
-      "supplier": "GeometricTopology",
-      "section": "Layer 3"
-    },
-    {
-      "slug": "geomtop-boundary-pointwise-disc-smale",
-      "needs": "Smale's disc theorem in the boundary-pointwise form: TauCeti.DiscDiff 2, the diffeomorphisms of the closed disc fixing the boundary circle pointwise, is weakly contractible.",
-      "supplier": "GeometricTopology",
-      "section": "§3.4"
     },
     {
       "slug": "dga-graded-tor-spectral-sequences",
