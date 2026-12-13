@@ -1,0 +1,17 @@
+{
+ "review": {
+  "status": "accepted",
+  "reviewer": "independent-review-PRREVIEW-ArithmeticStatisticsPartII~12",
+  "head": "ff785d36631ada468298d0f3972451d44e246085",
+  "pr": 4629,
+  "folder": "ArithmeticStatisticsPartII",
+  "date": "2026-12-13",
+  "findings": 0,
+  "blocking": 0,
+  "corrections": 1,
+  "format_notes": 0,
+  "notes": "review of the change against main: 2 changed lines since 66d1f26. Checked: the one changed sentence of §1.7 (citation of EllipticCurves §8.1, which exists at this head and states the minimal-pair condition and uniqueness); its claims recomputed on (A,B)=(-16,0) and (1,0) against [1] Lemma 3.4 and Theorem 3.5 (printed p. 23); the seeded sample where it falls in the change (§1.7); merge base and head have the same headings and declarations; automatic checks all passed (bare import Mathlib is a note only); depcheck 0 problems; Suggested.lean elaborates with nine sorry warnings only; description read against the head. One small correction on untouched text (variable-change naturality cited to EllipticCurves Layers 6-7, which do not state it).",
+  "text": "b7c3fabf0fd6a864",
+  "supplier_gaps": "add"
+ }
+}
