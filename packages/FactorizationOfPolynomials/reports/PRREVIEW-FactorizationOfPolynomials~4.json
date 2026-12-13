@@ -1,0 +1,17 @@
+{
+ "review": {
+  "status": "accepted",
+  "reviewer": "independent-review-PRREVIEW-FactorizationOfPolynomials~4",
+  "head": "f06c113254b0fb625167ece75ff3a60ce6742a7a",
+  "pr": 4773,
+  "folder": "FactorizationOfPolynomials",
+  "date": "2026-12-13",
+  "findings": 0,
+  "blocking": 0,
+  "corrections": 1,
+  "format_notes": 1,
+  "notes": "Full review. Adversarial pass over every statement of Layers 1-8 with computed instances (23 table rows: the 15 sampled targets, the 14 headline theorems, the target C01 touches); none failed. Source locators: 19 checked against the text (Shoup 9, Lenstra-Lenstra-Lovasz 7, Klueners 3), 18 agree, 1 page number off (C01); the five textbooks and Winkler's lecture notes were not readable (listed under Not verifiable and for the human reviewers). 34 library declarations opened at the pins; 13 roadmaps and 22 section ids resolved. Elaboration: 49 'declaration uses sorry', no other warning or error, no set_option, no sorry'd data. One-tactic probe (simp, rfl): none of the 49 closes. Dependency check: 0 problems, no UPWARD or CYCLE. Automatic checks: one hit ([Fintype K] in Layer 2) set aside as a false positive, forced by Tau Ceti's frobeniusFixedSubalgebra; the bare 'import Mathlib' is a note only. No overlap with open pull requests; no change outside the folder.",
+  "text": "84d76d65baffd208",
+  "supplier_gaps": "add"
+ }
+}
