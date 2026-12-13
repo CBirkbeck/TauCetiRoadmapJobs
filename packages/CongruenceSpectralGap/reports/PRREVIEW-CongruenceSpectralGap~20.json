@@ -1,0 +1,29 @@
+{
+ "review": {
+  "status": "accepted",
+  "reviewer": "independent-review-PRREVIEW-CongruenceSpectralGap~20",
+  "head": "68443369c091938c484dbf65ee90e7a586486d58",
+  "pr": 4856,
+  "folder": "CongruenceSpectralGap",
+  "date": "2026-12-13",
+  "findings": 0,
+  "blocking": 0,
+  "corrections": 1,
+  "format_notes": 2,
+  "notes": "incremental re-review of 0 changed lines since 49e29ba; this round read the title and the description against the head: the title's 113 (95 + 18), the 85 new units in 26 suppliers, the 51 README and seven Lean files and the sentences on this folder (gap:form-rayleigh-core closed by §0.4; conflicts with #4628 and #4629 in the Needs lines of §§2.0 and 2.1) hold; one small correction, on the description's sentences about which open pull requests conflict with main and in how many READMEs #4628 and #4629 conflict with this one (trial merges at 8 live heads). No sampled source target lies in a changed passage. Automatic checks all passed; dependency check 0 problems; Suggested.lean elaborates with three sorry warnings only. Two format notes carried over (extraction line numbers in 29 README lines; §0.5 could name its Tau Ceti declarations).",
+  "text": "d2c7bf3354dac128",
+  "supplier_gaps": "add",
+  "carried": {
+   "from": "68443369c091938c484dbf65ee90e7a586486d58",
+   "head": "68443369c091938c484dbf65ee90e7a586486d58",
+   "findings": 1,
+   "lines": 0,
+   "folders": [],
+   "corrections": true
+  },
+  "rewrote": {
+   "from": "d2c7bf3354dac128",
+   "to": "d2c7bf3354dac128"
+  }
+ }
+}
