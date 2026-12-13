@@ -1,0 +1,28 @@
+{
+ "review": {
+  "status": "accepted",
+  "reviewer": "independent-review-PRREVIEW-IntegralLattices~48",
+  "head": "e08abbd8350660d51c999513e00fbeaa5a613d01",
+  "pr": 4629,
+  "folder": "IntegralLattices",
+  "date": "2026-12-13",
+  "findings": 0,
+  "blocking": 0,
+  "corrections": 3,
+  "format_notes": 0,
+  "notes": "review of the change against main: 68 changed lines since 66d1f26. Checked: the eight new headings B1-B8 against the merge base (ids and titles kept, no layer removed); the six new Needs paragraphs (27 Tau Ceti names located at the pin, section ids resolved, section graph acyclic); B4 and B8 worked values recomputed; folder unchanged since the previous review at 233ef48, whose three small corrections stand. No sampled target falls in the changed text and the change adds no locator. Dependency check 0 problems; Suggested.lean elaborates with sorry warnings only (unchanged since the merge base). The automatic form check on lettered heading ids (B1-B8, N0, N1) set aside as a false positive. #5417 touches only metadata.toml, no conflict.",
+  "text": "1aea119d7836d76c",
+  "supplier_gaps": "add",
+  "carried": {
+   "from": "e08abbd8350660d51c999513e00fbeaa5a613d01",
+   "head": "bc74ad5ddd1509f33153df6a9fd2bb6086991f85",
+   "findings": 2,
+   "lines": 44,
+   "folders": [
+    "IntegralLattices"
+   ],
+   "corrections": true,
+   "onto": "8725ec8ee390943043c83d81aafd9cc11681f2d8"
+  }
+ }
+}
