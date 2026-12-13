@@ -1,0 +1,28 @@
+{
+ "review": {
+  "status": "accepted",
+  "reviewer": "independent-review-PRREVIEW-AdelicImagesAndModularCurves~16",
+  "head": "ff785d36631ada468298d0f3972451d44e246085",
+  "pr": 4629,
+  "folder": "AdelicImagesAndModularCurves",
+  "date": "2026-12-13",
+  "findings": 0,
+  "blocking": 0,
+  "corrections": 2,
+  "format_notes": 0,
+  "notes": "review of the change against main: 2 changed lines since 66d1f26. Checked: the one changed citation (SerreModularityByCompatibleSystems §S6.3) resolves at this head and states what 3.4 uses, with computed instances (37.a1 at 2, 11.a2 at 3 and 5); the five layer citations of the same theorem that remain (C01, not repaired since the previous review, non-blocking); the four inherited supplier gaps (C02, untouched text). None of the 15 seeded sample targets lies in changed or affected text, so 0 source locators were checked. Record: 8 layers kept, no heading or declaration removed. Automatic checks all passed; depcheck 0 problems; Suggested.lean elaborates with 25 sorry warnings and no error; 87 READMEs changed, all in the pull request's own folders; trial merges with main, #5337 and #5417 clean.",
+  "text": "b7c3fabf0fd6a864",
+  "supplier_gaps": "add",
+  "carried": {
+   "from": "ff785d36631ada468298d0f3972451d44e246085",
+   "head": "677ec8d89e1d78fc9bfa02db64b93f0b61450ee0",
+   "findings": 1,
+   "lines": 10,
+   "folders": [
+    "AdelicImagesAndModularCurves"
+   ],
+   "corrections": true,
+   "onto": "a1691640f25d75bcace17d9dc1dc053277b63253"
+  }
+ }
+}
