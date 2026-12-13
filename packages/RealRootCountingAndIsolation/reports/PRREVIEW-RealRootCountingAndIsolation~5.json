@@ -1,0 +1,17 @@
+{
+ "review": {
+  "status": "accepted",
+  "reviewer": "independent-review-PRREVIEW-RealRootCountingAndIsolation~5",
+  "head": "4a1df4cdf464247b0e33e9a631304f3380b64167",
+  "pr": 5534,
+  "folder": "RealRootCountingAndIsolation",
+  "date": "2026-12-13",
+  "findings": 0,
+  "blocking": 0,
+  "corrections": 0,
+  "format_notes": 1,
+  "notes": "incremental re-review of 55 changed lines since 5c5bd4f. Checked: the four previous remarks (R01, C01, N01, N02), all repaired; the rewritten third paragraph of 2.4 and its trace recurrence, recomputed on diag(2,-1,0,0), [[0,1],[1,0]] and N = 0 and compared with Matrix.mul_coeff_charpolyRev_eq_neg_sum at the pin; the new Lean statement inertia_eq_signVariations_charpoly against the README (elaborated type, five instances, one-tactic probe: not padding); the section 2.2 citation; the library names of 2.4 at the pins; the consumer's citation in MultivariateSignDetermination; the pull request's description against this head. Automatic checks all passed; depcheck 0 problems; Suggested.lean elaborates with 42 sorry warnings and nothing else. Of the seeded sample only 2.4 (changed) and 2.2 (newly cited) are affected. Not verifiable: Basu-Pollack-Roy Proposition 8.20, p. 300 and Algorithm 8.18, p. 301 (paywalled; the author's page timed out), left to the human reviewers.",
+  "text": "2fa513057807ec14",
+  "supplier_gaps": "add"
+ }
+}
