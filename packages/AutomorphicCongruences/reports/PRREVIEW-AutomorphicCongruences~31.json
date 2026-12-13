@@ -1,0 +1,31 @@
+{
+ "review": {
+  "status": "accepted",
+  "reviewer": "independent-review-PRREVIEW-AutomorphicCongruences~31",
+  "head": "faf2a9e39a3ff0b39b4af5eb13c475450382fb95",
+  "pr": 5289,
+  "folder": "AutomorphicCongruences",
+  "date": "2026-12-13",
+  "findings": 0,
+  "blocking": 0,
+  "corrections": 1,
+  "format_notes": 0,
+  "notes": "incremental re-review of 0 changed lines since 1e7b061. Checked: the pull request's title and description against this head (title count 54 = 35+2+4+6+4+1+2 = 54 gap tokens removed in fourteen READMEs since the merge base; 35 units in 12 suppliers; 29 files in 24 folders; this roadmap's row, the removed anchor line, the conflicting open revision named with its rule); PadicLocalLanglandsForGL2Qp §6.12 reread at this head; no seeded-sample target in a changed passage; automatic checks all passed; depcheck 0 problems, no UPWARD or CYCLE; lake env lean on Suggested.lean exits 0 with no message (it declares nothing); trial merge with main clean. One small correction carried: twenty supplier gaps inherited from main.",
+  "text": "f1ffe4fae30e03c6",
+  "supplier_gaps": "add",
+  "carried": {
+   "from": "faf2a9e39a3ff0b39b4af5eb13c475450382fb95",
+   "head": "39804a1171a4a793d844bfd10b088fa03435c343",
+   "findings": 1,
+   "lines": 55,
+   "folders": [
+    "AutomorphicCongruences"
+   ],
+   "corrections": true
+  },
+  "rewrote": {
+   "from": "e1c82d4dfd1c0dfc",
+   "to": "f96915f6dc872e27"
+  }
+ }
+}

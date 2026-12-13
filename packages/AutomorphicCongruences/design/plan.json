@@ -1,27 +1,6 @@
 {
  "gaps": [
   {
-   "slug": "divisorial-char-ideal",
-   "title": "Divisorial characteristic ideals over noetherian normal domains",
-   "neededBy": [
-    "0.1",
-    "0.2",
-    "0.3",
-    "0.7",
-    "1.10",
-    "5.7",
-    "5.8",
-    "5.9",
-    "5.10",
-    "5.11",
-    "7.8",
-    "7.10"
-   ],
-   "needs": "for a finitely generated torsion module M over a noetherian integrally closed domain A, the divisorial ideal Ch_A(M) = ⋂_𝔭 𝔭^(length_(A_𝔭) M_𝔭) (𝔭 of height one, symbolic powers) attached to `charDivisor`, equal to A exactly when M is pseudo-null, equal to `charIdeal` when A is factorial, multiplicative in short exact sequences up to divisorial hull, with Ch_A(M) ⊆ fA for f ≠ 0 if and only if ord_𝔭(f) ≤ length_(A_𝔭) M_𝔭 at every height-one 𝔭, and, for a finite extension O→O′ of p-adic rings of integers and A = O⟦T_1,…,T_r⟧, the base change Ch_(A⊗O′)(M⊗O′) = Ch_A(M)·(A⊗O′) whose contraction to A is Ch_A(M).",
-   "supplier": "PadicMeasuresIwasawaAlgebras",
-   "section": "§4.6 Characteristic ideals"
-  },
-  {
    "slug": "unitary-ordinary-igusa",
    "title": "Ordinary Igusa towers and p-adic forms on GU(2,2) and GU(3,1)",
    "neededBy": [
