@@ -1,0 +1,28 @@
+{
+ "review": {
+  "status": "accepted",
+  "reviewer": "independent-review-PRREVIEW-QuantitativeOrbitMethodAndMicrolocalAnalysisOnLieGroups~13",
+  "head": "a3c0f35179c91bcfb49fe5b2833e943d22ad1ab0",
+  "pr": 4856,
+  "folder": "QuantitativeOrbitMethodAndMicrolocalAnalysisOnLieGroups",
+  "date": "2026-12-13",
+  "findings": 0,
+  "blocking": 0,
+  "corrections": 2,
+  "format_notes": 1,
+  "notes": "incremental re-review of 22 changed lines since 0bcebc6: the previous review had no findings; its small corrections C01, C02 and C04 are repaired, C03 (offered) is carried. All 12 supplier citations of the changed lines opened at this head (NoncompactQuantumSymmetry Layer 3, ConvexityToric Layer 4, HamiltonianReduction R2, NilpotentOrbits 1.1, 2.1-2.3, GeometricMeasureTheory Layer 2, GanGrossPrasadUnitaryGroups 3.11a) and state what is used. Seeded sample: 2 of 15 targets fall in changed passages (2.4, 3.1), checked against nv21 arXiv v3; published nv21 text unreadable. Automatic checks all passed; dependency check 0 problems; Suggested.lean unchanged and elaborates with seven sorry warnings only; no change outside the pull request's own roadmap folders.",
+  "text": "6c27658d6ead8485",
+  "supplier_gaps": "add",
+  "carried": {
+   "from": "a3c0f35179c91bcfb49fe5b2833e943d22ad1ab0",
+   "head": "7ca2867e19114d44aa0c62e80288fc74369536e9",
+   "findings": 2,
+   "lines": 74,
+   "folders": [
+    "QuantitativeOrbitMethodAndMicrolocalAnalysisOnLieGroups"
+   ],
+   "corrections": true,
+   "onto": "2dc5853c2a5794ce34c97e670cf818c0379eb3f9"
+  }
+ }
+}
