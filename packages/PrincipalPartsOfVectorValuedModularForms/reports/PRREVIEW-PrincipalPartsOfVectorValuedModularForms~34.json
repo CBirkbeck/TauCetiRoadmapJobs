@@ -1,0 +1,17 @@
+{
+ "review": {
+  "status": "needs_changes",
+  "reviewer": "independent-review-PRREVIEW-PrincipalPartsOfVectorValuedModularForms~34",
+  "head": "3c6be32e53c40d325be4faa891233af4fa8cbb0a",
+  "pr": 5004,
+  "folder": "PrincipalPartsOfVectorValuedModularForms",
+  "date": "2026-12-13",
+  "findings": 1,
+  "blocking": 1,
+  "corrections": 2,
+  "format_notes": 2,
+  "notes": "Full review. Previous review had nothing open. Sample: all 15 seeded targets recomputed; 19 source locators read (Gannon2013, BantayGannon2007, Bolibrukh 1990 in the Russian original, Knopp-Mason 2009); Roehrl 1957 and its erratum paywalled and not read. New passages of sections 1.1, 1.2a, 1.2b, 1.2f, 2.1 recomputed, no false statement found; one finding: the weak meromorphic frame of 1.2f and the coherent finiteness of the 2.1 alternative have no provider. Supplier citations resolved on main (24 sections, 8 roadmaps); dependency check 0 problems; Suggested.lean elaborates with eight sorry warnings; one wording check set aside as a false positive, a pull-request number in the README is a format note.",
+  "text": "24ae14753d30052d",
+  "supplier_gaps": "add"
+ }
+}
