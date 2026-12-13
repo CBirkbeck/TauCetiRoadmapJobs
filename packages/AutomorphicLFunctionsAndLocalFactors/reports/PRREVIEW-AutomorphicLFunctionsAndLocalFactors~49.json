@@ -1,0 +1,33 @@
+{
+ "review": {
+  "status": "accepted",
+  "reviewer": "independent-review-PRREVIEW-AutomorphicLFunctionsAndLocalFactors~49",
+  "head": "53c2e8d860e799a248afa320600e557a63e48c14",
+  "pr": 4856,
+  "folder": "AutomorphicLFunctionsAndLocalFactors",
+  "date": "2026-12-13",
+  "findings": 0,
+  "blocking": 0,
+  "corrections": 0,
+  "format_notes": 1,
+  "notes": "incremental re-review of 50 changed lines since edc08cd. Checked: repairs of R01 (AL.5.1.3 regularized forms, recomputed for m=1 and at unramified places against bpcz 8.1.2 and 2.3.3-2.3.4) and R02 (s^2 in the sign of AL.4.2.5, recomputed on a character with restriction eta against ggp section 3); R03 is deferred (D01) and the epsilon identities are withdrawn from AL.4.2.5; C01-C05, N02, N03 repaired; N01 carried; N04 deferred (D02). Supplier citations opened on main: ArithmeticGaloisRepresentations 2.5 and 7.1, SmoothRepresentationsOfLocalGroups SR.5.2. Seeded sample (theta-Mellin Check of AL.3.5.1, untouched) recomputed: 60 against 30. Automatic checks all passed; depcheck 0 problems; Suggested.lean elaborates with 14 sorry warnings only. The description's table was not readable (truncated copy).",
+  "deferred": [
+   {
+    "id": "D01",
+    "severity": "P2",
+    "title": "The epsilon identities of AL.4.2.5 rest on higher-rank local constants that ArtinRepresentations §2.4 owns, and this roadmap cannot cite that section",
+    "where": "new ArtinRepresentations Layer 2 section; GanGrossPrasadUnitaryGroups epsilon citations re-pointed",
+    "raised": "PRREVIEW-AutomorphicLFunctionsAndLocalFactors~48"
+   },
+   {
+    "id": "D02",
+    "severity": "",
+    "title": "N04: the same prefix range \"§§F.0–F.6\" also stands in four further old lines, besides the line 2107 the note names: 2050, 2111 (as \"§§F.4–F.6\"), 2645 and 2821.",
+    "where": "a separate pull request revising AutomorphicLFunctionsAndLocalFactors on main",
+    "raised": "PRREVIEW-AutomorphicLFunctionsAndLocalFactors~48"
+   }
+  ],
+  "text": "3fbc2f26880ff143",
+  "supplier_gaps": "add"
+ }
+}
