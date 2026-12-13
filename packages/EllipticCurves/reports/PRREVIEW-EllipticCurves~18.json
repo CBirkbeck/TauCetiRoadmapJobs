@@ -1,0 +1,17 @@
+{
+ "review": {
+  "status": "needs_changes",
+  "reviewer": "independent-review-PRREVIEW-EllipticCurves~18",
+  "head": "233ef4875ea0667275608c40974701eaa02a92e7",
+  "pr": 4629,
+  "folder": "EllipticCurves",
+  "date": "2026-12-13",
+  "findings": 1,
+  "blocking": 1,
+  "corrections": 3,
+  "format_notes": 4,
+  "notes": "review of the change against main: 184 changed lines since 66d1f26. Read the 26 new section headings, 25 new Needs lines, the rewritten Needs line of 3.6 and 16 citation rewrites against their sections; computed the Needs closures of Layer 3 (3.4 and 3.5 never reach 1.12, the degree form they rest on: R01); confirmed every removed line is re-added or a correct citation rewrite. Seeded sample: Already in Tau Ceti (70 declarations found at the pin), Complex uniformisation (owner now ModularCurvesPartII 1.2, untouched: C02), No schemes, Out of scope and Pinned sources read, external links not opened. Automatic checks all passed; depcheck 0 problems; Suggested.lean unchanged and elaborates with 4 sorry warnings. Previous review's remarks: 2 repaired, 4 carried as untouched text.",
+  "text": "cf38fb8341dba008",
+  "supplier_gaps": "add"
+ }
+}
