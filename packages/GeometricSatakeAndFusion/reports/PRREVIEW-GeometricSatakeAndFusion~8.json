@@ -1,0 +1,28 @@
+{
+ "review": {
+  "status": "accepted",
+  "reviewer": "independent-review-PRREVIEW-GeometricSatakeAndFusion~8",
+  "head": "1fc077c7c3e655319012b88d3dcd9f3aa7ad4aab",
+  "pr": 4629,
+  "folder": "GeometricSatakeAndFusion",
+  "date": "2026-12-13",
+  "findings": 0,
+  "blocking": 0,
+  "corrections": 2,
+  "format_notes": 2,
+  "notes": "review of the change against main: 26 changed lines since 66d1f26. The 13 rewritten Needs lines were resolved again against AdicCoefficientsAndComparisons at this head (L0.1-L0.4, L0.6, L1.1, L3.1, L3.2, L3.5) and the other cited roadmaps; seeded targets 1.3 and 1.12 read in FS (VI.3.1-VI.3.5, VI.7.2-VI.7.4); the other 13 seeded targets lie outside the changed and affected text. Dependency check 0 problems; automatic checks all passed; Suggested.lean elaborates (unchanged, no declaration). Two small corrections (one on untouched text), two format notes (one on untouched text), one FS source error recorded, one licence question for the human reviewers.",
+  "text": "1aea119d7836d76c",
+  "supplier_gaps": "add",
+  "carried": {
+   "from": "1fc077c7c3e655319012b88d3dcd9f3aa7ad4aab",
+   "head": "49cfe1b657177902fcf12d0575487b8b755313b9",
+   "findings": 1,
+   "lines": 2,
+   "folders": [
+    "GeometricSatakeAndFusion"
+   ],
+   "corrections": true,
+   "onto": "d9183a5cabab1c7d49206eda5ca086b3620dc373"
+  }
+ }
+}
