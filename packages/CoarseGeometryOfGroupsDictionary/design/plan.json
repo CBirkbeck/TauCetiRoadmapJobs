@@ -1,0 +1,306 @@
+{
+  "roadmap": "CoarseGeometryOfGroupsDictionary",
+  "title": "Coarse geometry of groups, a dictionary",
+  "parent": null,
+  "summary": "A dictionary of the large-scale geometry that recent work on one-relator groups, cubulations, Anosov representations, strong convergence, lamplighters, subgroups of hyperbolic groups, Coxeter groups, CAT(0) rigidity, mapping class groups, positivity and divisible convex sets uses: close maps, coarse Lipschitz maps, quasi-isometries in both forms with explicit constants, continuous and discrete quasi-geodesics; word metrics of arbitrary generating families, their identification with Cayley-graph distance, bi-Lipschitz change of finite families and quasi-isometry of finitely generated groups; ends via Mathlib's ends of graphs; quotient-cocompact, cocompact, cobounded, metrically proper and geometric actions with their comparison on proper spaces; Gromov hyperbolicity in Gromov-product form with its four-point characterisation and base-point change, Rips hyperbolicity and the 3δ/4δ comparison; the sequential Gromov boundary, extended Gromov product, Gromov bordification with its topology and the visual boundary; hyperbolic groups, quasiconvex subgroups and boundaries of hyperbolic groups; convergence actions, the convergence property, limit sets, elliptic, parabolic and loxodromic elements, conical, parabolic and bounded parabolic points, geometrically finite actions; fine graphs and relatively hyperbolic groups in graph, family and dynamical forms; propagation of operators on ℓ²(X; H) and bounded geometry. Each notion comes with the elementary facts and Checks that show it is the intended one; no theorem of the papers is proved.",
+  "baseline": {"mathlib": "9a422c5b432b4aff2bbb4f8c6a3dd49f0c778e52", "tauceti": "f98bd9c3c208db35fc8f57a4d28b8c152fb83008"},
+  "layers": [
+    {"key": "1", "title": "Coarse maps, word metrics and ends",
+     "targets": [
+      {"id": "1.1", "kind": "definition", "name": "TauCeti.CloseWith",
+       "statement": "Maps f g : S → Y into a pseudometric space are C-close if dist (f s) (g s) ≤ C for every s, and close if C-close for some C.",
+       "hypotheses": ["PseudoMetricSpace Y"],
+       "locator": {"source": "DK18", "where": "Definition 8.9 (distance between maps) and Exercise 8.11(4)"},
+       "prerequisites": ["mathlib:PseudoMetricSpace"],
+       "api": [
+        {"name": "CloseWith.symm", "role": "equivalence", "statement": "C-closeness is symmetric, maps C-close and C′-close to a third map are (C + C′)-close, every map is 0-close to itself; closeness is an equivalence relation."},
+        {"name": "CloseWith.comp_right", "role": "functoriality", "statement": "If f and g are C-close then f ∘ h and g ∘ h are C-close for every h : S′ → S."}],
+       "tests": [
+        {"name": "sin_perturbation", "kind": "computation", "statement": "On ℝ, x ↦ x and x ↦ x + sin x are 1-close; x ↦ x and x ↦ 2x are not close."},
+        {"name": "bounded_image", "kind": "characterisation", "statement": "A map with bounded image is close to every constant map."},
+        {"name": "empty_domain", "kind": "degenerate", "statement": "For empty S any two maps are 0-close."}]},
+      {"id": "1.2", "kind": "definition", "name": "TauCeti.QuasiIsometryWith",
+       "statement": "For L ≥ 1, C ≥ 0: f is (L, C)-coarse Lipschitz if d(f x, f x′) ≤ L·d(x, x′) + C; an (L, C)-quasi-isometric embedding if moreover L⁻¹·d(x, x′) − C ≤ d(f x, f x′); f and f̄ are C-coarse inverse if f̄ ∘ f and f ∘ f̄ are C-close to the identities; an (L, C)-quasi-isometry is an (L, C)-coarse Lipschitz map with an (L, C)-coarse Lipschitz C-coarse inverse; X and Y are quasi-isometric if a quasi-isometry exists.",
+       "hypotheses": ["PseudoMetricSpace X", "PseudoMetricSpace Y", "1 ≤ L", "0 ≤ C"],
+       "locator": {"source": "DK18", "where": "Definitions 8.5, 8.9 and 8.10, Exercise 8.11, Examples 8.2(1)"},
+       "prerequisites": ["target:1.1", "mathlib:Isometry"],
+       "api": [
+        {"name": "QuasiIsometryWith.quasiIsometricEmbeddingWith", "role": "equivalent form", "statement": "An (L, C)-quasi-isometry is an (L, 3C)-quasi-isometric embedding with C-dense image; an (L, C)-quasi-isometric embedding with D-dense image is an (L, L(2D + C))-quasi-isometry with any coarse inverse f̄ satisfying d(f(f̄ y), y) ≤ D."},
+        {"name": "CoarseLipschitzWith.comp_closeWith", "role": "functoriality", "statement": "Postcomposing C-close maps with an (L, A)-coarse Lipschitz map gives (LC + A)-close maps (DK18 Exercise 8.11(5))."},
+        {"name": "QuasiIsometryWith.comp", "role": "composition", "statement": "Composites of coarse Lipschitz maps, quasi-isometric embeddings and quasi-isometries are of the same kind with explicit constants; coarse inverses of quasi-isometries are quasi-isometries; maps close to quasi-isometries are quasi-isometries; being quasi-isometric is an equivalence relation."},
+        {"name": "quasiIsometric_of_isBounded", "role": "constructor", "statement": "Isometric embeddings are (1, 0)-quasi-isometric embeddings; a nonempty bounded space is quasi-isometric to a point."}],
+       "tests": [
+        {"name": "int_in_real", "kind": "computation", "statement": "ℤ ⊂ ℝ is a (1, 0)-quasi-isometric embedding with ½-dense image and, with coarse inverse ⌊·⌋, a (1, 1)-quasi-isometry; no (L, C)-quasi-isometry with C < 1 exists, since an (L, C)-coarse Lipschitz map ℝ → ℤ with C < 1 is locally constant."},
+        {"name": "square_not_coarse_lipschitz", "kind": "non-example", "statement": "t ↦ t² on [0, ∞) is not coarse Lipschitz: d(f t, f(t + 1)) = 2t + 1."},
+        {"name": "empty_domain", "kind": "degenerate", "statement": "The empty map into a nonempty space is a (1, 0)-quasi-isometric embedding but not a quasi-isometry."}]},
+      {"id": "1.3", "kind": "definition", "name": "TauCeti.IsQuasiGeodesicWith",
+       "statement": "An (L, C)-quasi-geodesic segment, ray or line is an (L, C)-quasi-isometric embedding of a closed interval, a closed half-line or ℝ with the induced metric; a discrete (L, C)-quasi-geodesic is an (L, C)-quasi-isometric embedding of a set of consecutive integers.",
+       "hypotheses": ["PseudoMetricSpace X", "1 ≤ L", "0 ≤ C"],
+       "locator": {"source": "DK18", "where": "§8.1, the paragraph after Lemma 8.8"},
+       "prerequisites": ["target:1.2", "mathlib:Set.Icc", "mathlib:Set.Ici", "tauceti:TauCeti.IsGeodesicSegment"],
+       "api": [
+        {"name": "IsGeodesicSegment.isQuasiGeodesicWith_rescale", "role": "compatibility", "statement": "For TauCeti.IsGeodesicSegment γ x y with d = d(x, y) > 0, t ↦ γ(t/d) on [0, d] is a (1, 0)-quasi-geodesic segment; γ on [0, 1] scales distances by d."},
+        {"name": "IsQuasiGeodesicWith.restrict", "role": "functoriality", "statement": "Restriction to subintervals and composition with quasi-isometric embeddings preserve quasi-geodesics with the constants of 1.2."},
+        {"name": "IsQuasiGeodesicWith.floor", "role": "discrete–continuous", "statement": "Restriction to integer points gives a discrete quasi-geodesic with the same constants; the extension t ↦ γ(⌊t⌋) of a discrete (L, C)-quasi-geodesic is an (L, C + L)-quasi-geodesic."}],
+       "tests": [
+        {"name": "lattice_axis", "kind": "computation", "statement": "n ↦ (n, 0) in ℤ² with the ℓ¹ word metric of the standard basis is a discrete (1, 0)-quasi-geodesic."},
+        {"name": "unit_parametrisation", "kind": "non-example", "statement": "A geodesic segment of length 2 on [0, 1] is a (2, 0)- but not a (1, 0)-quasi-geodesic."},
+        {"name": "sine_line", "kind": "non-example", "statement": "t ↦ t + sin t is a (2, 2)-quasi-geodesic line and an (L, 0)-quasi-geodesic for no L, since f(π + h) − f(π − h) = 2h − 2 sin h is of order h³."}]},
+      {"id": "1.4", "kind": "definition", "name": "TauCeti.WordMetric",
+       "statement": "For a generating family P : Group.Generators G ι, the word metric d_P(g, h) = P.wordLength (g⁻¹ * h), carried by a type synonym of G with the metric of Group.Generators.normedGroup; finitely generated groups are quasi-isometric if their word metrics for some finite families are quasi-isometric.",
+       "hypotheses": ["Group G", "P : Group.Generators G ι (finite ι where stated)"],
+       "locator": {"source": "DK18", "where": "§7.9 (word metric as restriction of the Cayley-graph metric), Exercise 7.83, Convention 7.84"},
+       "prerequisites": ["target:1.1", "target:1.2", "mathlib:Group.Generators", "mathlib:Group.Generators.wordLength", "mathlib:Group.Generators.normedGroup", "mathlib:Group.Generators.exists_isGeodesic", "mathlib:SimpleGraph.mulCayley", "mathlib:SimpleGraph.mulCayley_adj'", "mathlib:SimpleGraph.dist", "mathlib:dist_eq_norm_inv_mul", "tauceti:TauCeti.connected_mulCayley_iff"],
+       "api": [
+        {"name": "Group.Generators.dist_mulCayley_eq_wordLength", "role": "characterisation", "statement": "For every generating family P, (SimpleGraph.mulCayley (Set.range P.val)).dist g h = P.wordLength (g⁻¹ * h): walks spell words and the prefix products of a geodesic word form a walk."},
+        {"name": "WordMetric.isometry_mul_left", "role": "invariance", "statement": "Left multiplication is an isometry; right multiplication by h is |h|_P-close to the identity."},
+        {"name": "WordMetric.finite_closedBall", "role": "finiteness", "statement": "For finite ι closed balls are finite."},
+        {"name": "WordMetric.dist_le_mul_dist", "role": "change of generators", "statement": "For finite P and Q, d_Q ≤ (max_i |P.val i|_Q)·d_P; the identity is bi-Lipschitz, so quasi-isometry of finitely generated groups does not depend on the families; homomorphisms are Lipschitz."}],
+       "tests": [
+        {"name": "two_three", "kind": "computation", "statement": "On ℤ with the family {2, 3}: |1| = 2, |2| = |3| = 1, |4| = |5| = |6| = 2, |7| = 3, and |n|/3 ≤ |n|_{2,3} ≤ 2|n|."},
+        {"name": "baumslag_solitar", "kind": "non-example", "statement": "In BS(1, 2), t^k a t^(−k) = a^(2^k) gives |a^(2^k)| ≤ 2k + 1, so n ↦ aⁿ is not a quasi-isometric embedding."},
+        {"name": "finite_group", "kind": "computation", "statement": "A finite group is quasi-isometric to the trivial group."},
+        {"name": "right_multiplication", "kind": "non-example", "statement": "In the free group on {a, b}, right multiplication by b sends 1, a (distance 1) to b, ab (distance 3)."},
+        {"name": "trivial_letter", "kind": "degenerate", "statement": "Adding the letter 1 to a family changes no word length."}]},
+      {"id": "1.5", "kind": "definition", "name": "TauCeti.Group.numEnds",
+       "statement": "For a finite generating set S of G, e_S(G) = ENat.card ((SimpleGraph.mulCayley S).end) in ℕ∞; G is one-ended if e_S(G) = 1 for some finite generating set S.",
+       "hypotheses": ["Group G", "S : Finset G with Subgroup.closure S = ⊤"],
+       "locator": {"source": "DK18", "where": "Definitions 9.3, 9.6 and 9.8; Lemma 9.5 and Corollary 9.20 (independence, cited)"},
+       "prerequisites": ["target:1.4", "mathlib:SimpleGraph.end", "mathlib:SimpleGraph.ComponentCompl", "mathlib:SimpleGraph.nonempty_ends_of_infinite", "mathlib:ENat.card", "tauceti:TauCeti.connected_mulCayley_iff", "tauceti:TauCeti.fintypeNeighborSetMulCayley"],
+       "api": [
+        {"name": "numEnds_eq_zero_iff", "role": "characterisation", "statement": "e_S(G) = 0 iff G is finite."}],
+       "tests": [
+        {"name": "finite", "kind": "degenerate", "statement": "Finite groups have 0 ends."},
+        {"name": "integers", "kind": "computation", "statement": "ℤ with {1} has 2 ends."},
+        {"name": "lattice", "kind": "computation", "statement": "ℤ² with the standard basis has 1 end."},
+        {"name": "free_group", "kind": "computation", "statement": "The free group on {a, b} has ⊤ ends: removing the ball of radius n leaves 4·3^n infinite components."}]}
+     ]},
+    {"key": "2", "title": "Cocompact and geometric actions",
+     "targets": [
+      {"id": "2.1", "kind": "definition", "name": "TauCeti.CocompactSMul",
+       "statement": "For a group acting on a topological space: quotient-cocompact if MulAction.orbitRel.Quotient G X is compact; cocompact if G · K = X for a compact K; for a pseudometric space, cobounded if G · B = X for a bounded B.",
+       "hypotheses": ["MulAction G X", "TopologicalSpace X (PseudoMetricSpace X for coboundedness)"],
+       "locator": {"source": "DK18", "where": "§5.6, Exercise 5.39 and Lemma 5.40"},
+       "prerequisites": ["mathlib:MulAction.orbitRel.Quotient", "mathlib:IsCompact", "mathlib:Bornology.IsBounded", "mathlib:ContinuousConstSMul", "mathlib:isOpenMap_quotient_mk'_mul", "mathlib:Topology.CWComplex", "mathlib:Topology.RelCWComplex.isCompact_closedCell"],
+       "api": [
+        {"name": "CocompactSMul.compactSpace_quotient", "role": "comparison", "statement": "Cocompact implies quotient-cocompact; the converse holds for actions by homeomorphisms on locally compact spaces (open quotient map)."},
+        {"name": "cocompactSMul_of_finite_orbits", "role": "constructor", "statement": "A G-invariant cover by compact sets with finitely many orbits gives cocompactness; cellular actions on CW complexes with finitely many orbits of cells are cocompact."},
+        {"name": "cocompactSMul_iff_coboundedSMul", "role": "comparison", "statement": "On proper metric spaces cocompact and cobounded agree; on nonempty spaces cobounded is G · B(x, R) = X for some R."}],
+       "tests": [
+        {"name": "translations", "kind": "computation", "statement": "ℤ on ℝ by translations is cocompact with K = [0, 1], quotient a circle."},
+        {"name": "trivial_action", "kind": "characterisation", "statement": "A trivial action is quotient-cocompact iff X is compact."},
+        {"name": "cw_line", "kind": "compatibility", "statement": "ℤ on the CW line has one orbit of vertices and one of edges."},
+        {"name": "empty_space", "kind": "degenerate", "statement": "The empty space is cobounded with B = ∅, unlike DK18's ball form."},
+        {"name": "hilbert_dense", "kind": "non-example", "statement": "A countable dense subgroup of ℓ²(ℕ) acting by translation has compact (indiscrete) quotient but is not cocompact, by Baire."},
+        {"name": "horizontal_plane", "kind": "non-example", "statement": "ℤ on ℝ² by horizontal translations is not cocompact: the quotient is (ℝ/ℤ) × ℝ."}]},
+      {"id": "2.2", "kind": "definition", "name": "TauCeti.GeometricSMul",
+       "statement": "For an isometric action (IsIsometricSMul G X): metrically proper if {g : g • B ∩ B ≠ ∅} is finite for every bounded B; geometric if X is nonempty and the action is metrically proper and cobounded.",
+       "hypotheses": ["PseudoMetricSpace X", "MulAction G X", "IsIsometricSMul G X"],
+       "locator": {"source": "DK18", "where": "§5.6 (metric properness for discrete groups), Definition 5.68, Exercise 5.41, Example 5.42; the remark before Exercise 5.41 (proper versus metrically proper on proper spaces)"},
+       "prerequisites": ["target:2.1", "mathlib:IsIsometricSMul", "mathlib:ProperlyDiscontinuousSMul", "mathlib:ProperSpace", "mathlib:properlyDiscontinuousSMul_iff_properSMul"],
+       "api": [
+        {"name": "MetricallyProperSMul.finite_stabilizer", "role": "consequence", "statement": "Metrically proper actions have finite point stabilisers."},
+        {"name": "metricallyProperSMul_iff_properlyDiscontinuousSMul", "role": "comparison", "statement": "On a proper metric space: metrically proper ⇔ ProperlyDiscontinuousSMul (DK18, the remark before Exercise 5.41) ⇔ every point has a neighbourhood meeting finitely many translates (proved here); so on a nonempty proper space geometric ⇔ properly discontinuous and cocompact."},
+        {"name": "GeometricSMul.finiteIndex", "role": "permanence", "statement": "Subgroups of finite index of a group acting geometrically act geometrically."}],
+       "tests": [
+        {"name": "lattice_translations", "kind": "computation", "statement": "ℤⁿ on ℝⁿ by translations is geometric."},
+        {"name": "point", "kind": "degenerate", "statement": "A finite group on a point is geometric; an infinite group on a point is cobounded and cocompact but not metrically proper."},
+        {"name": "word_metric", "kind": "compatibility", "statement": "G on (G, d_P) for finite P by left multiplication is geometric."},
+        {"name": "discrete_metric", "kind": "non-example", "statement": "DK18 Example 5.42: an infinite group with the {0, 1} metric acting on itself is properly discontinuous and cobounded but not metrically proper."},
+        {"name": "empty_space", "kind": "degenerate", "statement": "Every group acts metrically properly and coboundedly on the empty space; the action is not geometric, since geometric actions need a nonempty space (otherwise every group would act geometrically on one and the same space)."}]}
+     ]},
+    {"key": "3", "title": "Gromov hyperbolic spaces and their boundaries",
+     "targets": [
+      {"id": "3.1", "kind": "definition", "name": "TauCeti.IsGromovHyperbolic",
+       "statement": "X is δ-hyperbolic if (x|z)_w ≥ min((x|y)_w, (y|z)_w) − δ for all x, y, z, w with Metric.gromovProduct (base point first), and Gromov hyperbolic if δ-hyperbolic for some δ. A geodesic triangle (three TauCeti.IsGeodesicSegment sides) is δ-slim if each side lies in Metric.cthickening δ of the union of the others; X is Rips δ-hyperbolic if all geodesic triangles are δ-slim.",
+       "hypotheses": ["PseudoMetricSpace X"],
+       "locator": {"source": "DK18", "where": "Definitions 11.1, 11.2 and 11.24; Exercises 11.23, 11.25, 11.26; Example 11.7(2)"},
+       "prerequisites": ["mathlib:Metric.gromovProduct", "mathlib:Metric.cthickening", "tauceti:TauCeti.IsGeodesicSegment"],
+       "api": [
+        {"name": "isGromovHyperbolic_iff_fourPoint", "role": "equivalent form", "statement": "δ-hyperbolic iff d(x, y) + d(z, w) ≤ max(d(x, z) + d(y, w), d(x, w) + d(y, z)) + 2δ for all x, y, z, w."},
+        {"name": "IsGromovHyperbolic.of_basePoint", "role": "base change", "statement": "The inequality with constant δ at one base point p for all x, y, z implies 2δ-hyperbolicity (four-point form with 4δ at base p, by cases on the smallest of four products)."},
+        {"name": "IsGromovHyperbolic.mono", "role": "permanence", "statement": "Monotone in δ, passes to subspaces, isometry invariant, scales with the metric; nonempty δ-hyperbolic spaces have δ ≥ 0; (x|u)_p ≥ min((x|y)_p, (y|z)_p, (z|u)_p) − 2δ by Gromov's inequality applied twice (after DK18 Exercise 11.26, whose printed middle term (x|z)_p makes it immediate)."}],
+       "tests": [
+        {"name": "real_line", "kind": "degenerate", "statement": "ℝ is 0-hyperbolic and at x = y = z = w both sides vanish, so the inequality is not strict."},
+        {"name": "real_trees", "kind": "compatibility", "statement": "0-hyperbolicity is ContinuumRandomTrees 1.3's four-point condition; real trees are 0-hyperbolic."},
+        {"name": "bounded", "kind": "computation", "statement": "A bounded space is (diam X)-hyperbolic."},
+        {"name": "plane", "kind": "non-example", "statement": "ℝ² is not Gromov hyperbolic: square corners need 2√2·n ≤ 2n + 2δ."},
+        {"name": "hyperbolic_plane", "kind": "computation", "statement": "In UpperHalfPlane, 1 + 2i on the side Re z = 1 of the ideal triangle −1, 1, ∞ is at distance arsinh 1 = log(1 + √2) from both other sides (cosh d(1 + 2i, −1 + ti) = t/4 + 2/t, minimum √2); with DK18 Proposition 4.67 this is the optimal slim constant; in TauCeti.PoincareDisc it is ½·log(1 + √2)."}]},
+      {"id": "3.2", "kind": "construction", "name": "TauCeti.GromovBoundary",
+       "statement": "For Gromov hyperbolic X: sequences converging at infinity ((x_m|x_n)_p → ∞) modulo (x_n|y_n)_p → ∞ form ∂X; the extended product on X̄ = X ⊔ ∂X is the infimum over representing sequences of liminf (a_n|b_n)_p; X̄ carries the topology with neighbourhoods of x ∈ X those of X and of ξ ∈ ∂X generated by U(ξ, R) = {a : (ξ|a)_p > R}. For any X, geodesic rays modulo finite Metric.hausdorffEDist form the visual boundary ∂_∞X.",
+       "hypotheses": ["PseudoMetricSpace X", "Gromov hyperbolic (for ∂X and X̄)"],
+       "locator": {"source": "DK18", "where": "§11.12, Definition 11.97, Exercise 11.99, Lemmas 11.100 and 11.101, Exercise 11.102; Definition 3.78 and §3.11.3; §11.11"},
+       "prerequisites": ["target:3.1", "mathlib:Metric.gromovProduct", "mathlib:Metric.hausdorffEDist", "mathlib:TopologicalSpace.mkOfNhds", "mathlib:TopologicalSpace.nhds_mkOfNhds", "mathlib:IsIsometricSMul"],
+       "api": [
+        {"name": "GromovBoundary.basePoint_indep", "role": "invariance", "statement": "Convergence at infinity, equivalence and the topology do not depend on p, since |(x|y)_p − (x|y)_q| ≤ d(p, q)."},
+        {"name": "extendedGromovProduct_le", "role": "inequality", "statement": "The extended product restricts to Metric.gromovProduct on X, is symmetric, is ∞ on (ξ, ξ), is 1-Lipschitz and ≤ d(p, y) in y ∈ X, and satisfies Gromov's inequality on X̄ with the same δ."},
+        {"name": "GromovBordification.nhds", "role": "topology", "statement": "The neighbourhood filters satisfy the hypotheses of TopologicalSpace.nhds_mkOfNhds; X → X̄ is an open embedding; a sequence of X converges to ξ iff it converges at infinity and lies in ξ."},
+        {"name": "GromovBordification.isometry_homeomorph", "role": "functoriality", "statement": "Isometries of X act on ∂X and by homeomorphisms on X̄; isometric group actions induce actions by homeomorphisms."},
+        {"name": "asymptotic_iff_bddAbove_dist", "role": "equivalent form", "statement": "Rays are asymptotic iff d(ρ₁ t, ρ₂ t) is bounded, with d(ρ₁ t, ρ₂ t) ≤ 2D + d(ρ₁ 0, ρ₂ 0) when the Hausdorff distance is at most D."},
+        {"name": "VisualBoundary.toGromovBoundary", "role": "comparison", "statement": "For Gromov hyperbolic X, n ↦ ρ(n) converges at infinity and asymptotic rays give equivalent sequences, defining ∂_∞X → ∂X; bijectivity and the homeomorphism of bordifications for proper geodesic X are cited (DK18 Lemma 11.103, Theorem 11.104)."}],
+       "tests": [
+        {"name": "real_line", "kind": "computation", "statement": "∂ℝ has two points; (+∞|x)_0 = max(x, 0), so ℝ̄ is the two-point compactification."},
+        {"name": "bounded", "kind": "degenerate", "statement": "A bounded space has empty boundary."},
+        {"name": "hausdorff_junk", "kind": "non-example", "statement": "The rays t ↦ t and t ↦ −t of ℝ are not asymptotic although Metric.hausdorffDist of their images is 0."},
+        {"name": "poincare_rays", "kind": "compatibility", "statement": "Radial rays t ↦ u·tanh t of TauCeti.PoincareDisc are geodesic rays (TauCeti.PoincareDisc.isometry_radialGeodesic), pairwise non-asymptotic, so the unit circle injects into the visual boundary."}]},
+      {"id": "3.3", "kind": "theorem", "name": "TauCeti.isGromovHyperbolic_iff_isRipsHyperbolic",
+       "statement": "In a geodesic pseudometric space, Rips δ-hyperbolic implies 3δ-hyperbolic, and δ-hyperbolic implies Rips 4δ-hyperbolic; so Gromov and Rips hyperbolicity agree.",
+       "hypotheses": ["PseudoMetricSpace X", "TauCeti.IsGeodesicSpace X"],
+       "locator": {"source": "DK18", "where": "Lemmas 11.22, 11.27 and 11.28 (stated there with 2δ; its proof supports 4δ), Corollary 11.29"},
+       "prerequisites": ["target:3.1", "tauceti:TauCeti.IsGeodesicSpace", "tauceti:TauCeti.IsGeodesicSegment"],
+       "api": [
+        {"name": "gromovProduct_le_infDist_segment", "role": "inequality", "statement": "(x|y)_p ≤ d(p, [x, y]) for every geodesic segment, and d(p, [x, y]) ≤ (x|y)_p + 2δ when the triangle p, x, y is δ-slim."},
+        {"name": "near_geodesic_of_gromov", "role": "lemma", "statement": "In a δ-hyperbolic geodesic space, a point q with d(x, q) + d(q, y) ≤ d(x, y) + 2δ lies within 4δ of every geodesic from x to y."}],
+       "tests": [
+        {"name": "real_line", "kind": "degenerate", "statement": "Geodesic triangles in ℝ are 0-slim."},
+        {"name": "plane_triangle", "kind": "non-example", "statement": "In ℝ², the triangle (0, 0), (2n, 0), (n, n) has (n, 0) at distance n/√2 from the other sides."},
+        {"name": "product_vs_distance", "kind": "computation", "statement": "(1|2)_0 = 1 = d(0, [1, 2]) in ℝ; for an equilateral triangle of side 1 in ℝ², (x|y)_p = ½ < √3/2 = d(p, [x, y])."}]}
+     ]},
+    {"key": "4", "title": "Hyperbolic groups",
+     "targets": [
+      {"id": "4.1", "kind": "definition", "name": "TauCeti.Group.IsHyperbolic",
+       "statement": "A group is hyperbolic if for some finite generating set S the word metric of Group.Generators.ofSet is Gromov hyperbolic; finite groups and groups with torsion are allowed.",
+       "hypotheses": ["Group G"],
+       "locator": {"source": "DK18", "where": "Definition 11.120, Example 11.121, Corollary 11.43 and §11.14 (independence, cited)"},
+       "prerequisites": ["target:1.4", "target:3.1", "target:3.3", "mathlib:Group.Generators.ofSet", "mathlib:SimpleGraph.mulCayley", "mathlib:SimpleGraph.Walk"],
+       "api": [
+        {"name": "isGromovHyperbolic_wordMetric_iff_slim", "role": "equivalent form", "statement": "(G, d_S) is Gromov hyperbolic iff for some δ all triangles of vertex geodesics of SimpleGraph.mulCayley S are δ-slim for the vertex graph distance (3.3 along vertices, each intermediate-value step costing 1)."},
+        {"name": "realisation_remark", "role": "remark", "statement": "The vertex set is isometric and ½-dense in the metric Cayley graph, so hyperbolicity of the realisation is that of (G, d_S) with δ shifted by at most 2; not formalised, as no library builds the realisation."}],
+       "tests": [
+        {"name": "finite", "kind": "degenerate", "statement": "A finite group is hyperbolic with δ its diameter."},
+        {"name": "free_group", "kind": "computation", "statement": "The free group on {a, b} is 0-hyperbolic: (g|h)_1 is the common-prefix length."},
+        {"name": "integers", "kind": "computation", "statement": "ℤ with {1} is 0-hyperbolic."},
+        {"name": "lattice", "kind": "non-example", "statement": "ℤ² with the standard basis is not hyperbolic: n-square corners need 4n ≤ 2n + 2δ."}]},
+      {"id": "4.2", "kind": "definition", "name": "TauCeti.Subgroup.IsQuasiconvex",
+       "statement": "For finite P and H ≤ G, H is K-quasiconvex if for every h ∈ H and every geodesic word l with P.wordProd l = h, every prefix product P.wordProd (l.take k) is within d_P-distance K of H; quasiconvex if K-quasiconvex for some K.",
+       "hypotheses": ["Group G", "P : Group.Generators G ι with Finite ι", "H : Subgroup G"],
+       "locator": {"source": "DK18", "where": "Definition 11.47, Remark 11.128 (with Theorem 11.50, cited: quasiconvex subgroups of hyperbolic groups are hyperbolic); Theorem 11.40 used as in the proof of Theorem 11.49 (independence of P, cited)"},
+       "prerequisites": ["target:1.4", "mathlib:Group.Generators.IsGeodesic", "mathlib:Group.Generators.wordProd", "mathlib:Group.Generators.ofSet"],
+       "api": [
+        {"name": "IsQuasiconvex.mono", "role": "basic", "statement": "Monotone in K; G and {1} are 0-quasiconvex; finite subgroups are (max |h|)-quasiconvex."},
+        {"name": "isQuasiconvex_of_finiteIndex", "role": "constructor", "statement": "Subgroups of finite index are quasiconvex, with K the largest length of a shortest right-coset representative."},
+        {"name": "IsQuasiconvex.fg", "role": "consequence", "statement": "A K-quasiconvex subgroup H is generated by the finite set T of its elements of P-length at most 2K + 1, with |h|_T ≤ |h|_P ≤ (2K + 1)·|h|_T on H, so (H, d_T) → (G, d_P) is bi-Lipschitz (prefix products of a geodesic word lie within K of consecutive points of H at distance at most 2K + 1)."}],
+       "tests": [
+        {"name": "cyclic_free", "kind": "computation", "statement": "⟨a⟩ in the free group on {a, b} is 0-quasiconvex."},
+        {"name": "normal_closure", "kind": "non-example", "statement": "The normal closure of a in the free group on {a, b} is not quasiconvex: bⁿ on the geodesic word bⁿ a b⁻ⁿ is at distance ≥ n by b-exponent sum."},
+        {"name": "diagonal", "kind": "non-example", "statement": "The diagonal of ℤ² is not quasiconvex for {x, y} (xⁿ on xⁿyⁿ) but is 0-quasiconvex for {x, y, xy}."}]},
+      {"id": "4.3", "kind": "construction", "name": "TauCeti.Group.gromovBoundary",
+       "statement": "For finite S with (G, d_S) Gromov hyperbolic, ∂_S G = ∂(G, d_S) (3.2) with the action of G by homeomorphisms induced by left multiplication on the boundary and the bordification.",
+       "hypotheses": ["Group G", "S finite generating set with (G, d_S) Gromov hyperbolic"],
+       "locator": {"source": "DK18", "where": "§11.15 (with Theorem 11.104 for the comparison with the visual boundary of a realised Cayley graph); Theorem 11.108 and Corollary 11.133 (cited)"},
+       "prerequisites": ["target:1.4", "target:3.2", "target:4.1"],
+       "api": [
+        {"name": "Group.gromovBoundary.smul", "role": "structure", "statement": "Left multiplication induces an action by homeomorphisms on ∂_S G and its bordification; independence of S up to equivariant homeomorphism and the uniform convergence action of nonelementary groups are cited."}],
+       "tests": [
+        {"name": "integers", "kind": "computation", "statement": "∂ℤ for {1} has two points."},
+        {"name": "free_group", "kind": "computation", "statement": "For the free group on {a, b}, (aⁿ|aⁿb)_1 = n and (aⁿ|bᵐ)_1 = 0; the boundary is the set of infinite reduced words with cylinder neighbourhoods, and the set of ends of the Cayley tree (SimpleGraph.end)."},
+        {"name": "finite", "kind": "degenerate", "statement": "The boundary of a finite group is empty."}]}
+     ]},
+    {"key": "5", "title": "Convergence actions",
+     "targets": [
+      {"id": "5.1", "kind": "definition", "name": "TauCeti.ConvergenceAction",
+       "statement": "G acting by homeomorphisms on Y is a convergence action if its action on distinct triples (injective Fin 3 → Y, subspace topology) is ProperlyDiscontinuousSMul. Φ ⊆ G is collapsing for (a, b) if for compact K ⊆ Y ∖ {a}, L ⊆ Y ∖ {b} only finitely many γ ∈ Φ have γK ∩ L ≠ ∅; the convergence property: every infinite subset contains an infinite collapsing subset. The limit set: points x with AccPt x (𝓟 (MulAction.orbit G y)) for some y.",
+       "hypotheses": ["TopologicalSpace Y", "MulAction G Y", "ContinuousConstSMul G Y"],
+       "locator": {"source": "Bow99", "where": "§1 (proper discontinuity on triples, collapsing sets, convergence property), Lemma 1.2, Proposition 1.1 (cited); §2 (limit set; closed for convergence actions, cited)"},
+       "prerequisites": ["mathlib:ProperlyDiscontinuousSMul", "mathlib:ContinuousConstSMul", "mathlib:AccPt", "mathlib:MulAction.orbit"],
+       "api": [
+        {"name": "ConvergenceAction.of_convergenceProperty", "role": "comparison", "statement": "For compact Hausdorff Y, the convergence property implies a convergence action (Bow99 Lemma 1.2); the converse is cited (Bow99 Proposition 1.1)."},
+        {"name": "ConvergenceAction.subgroup", "role": "permanence", "statement": "Passes to subgroups and equivariant homeomorphisms; the limit set is G-invariant, empty for finite G on T1 spaces."},
+        {"name": "isClosed_limitSet", "role": "consequence", "statement": "For compact Hausdorff Y and G with the convergence property, the limit set is closed: it is empty if |Y| ≤ 2 and otherwise the closure of the set of attracting points of infinite collapsing subsets. With Bow99 Proposition 1.1 (cited) the limit set of a convergence action on a compact Hausdorff space is closed."}],
+       "tests": [
+        {"name": "finite_group", "kind": "degenerate", "statement": "Actions of finite groups are convergence actions."},
+        {"name": "two_points", "kind": "degenerate", "statement": "Every action on a space with at most two points is a convergence action."},
+        {"name": "trivial_three_points", "kind": "non-example", "statement": "An infinite group acting trivially on three points is not a convergence action."},
+        {"name": "irrational_rotation", "kind": "non-example", "statement": "An irrational rotation of the circle does not give a convergence action."},
+        {"name": "twisted_disc", "kind": "non-example", "statement": "ℤ acting on the closed unit disc by powers of r·e^(iθ) ↦ r·e^(i(θ + 2πr)) has limit set the points of irrational modulus, dense and not closed; the action is not a convergence action."},
+        {"name": "translations_limit_set", "kind": "compatibility", "statement": "ℤ on OnePoint ℝ by translations is a convergence action with limit set {∞}; x ↦ 2ⁿx has limit set {0, ∞}; these agree with Subgroup.limitSet_zpowers_upperRightHom and Subgroup.limitSet_zpowers_dilation."}]},
+      {"id": "5.2", "kind": "definition", "name": "TauCeti.IsConicalPoint",
+       "statement": "γ is elliptic if of finite order, parabolic if of infinite order with exactly one fixed point, loxodromic if of infinite order with exactly two fixed points. For compact metrisable Y, p is conical if there are γ_n and a ≠ b with γ_n p → a and γ_n y → b for all y ≠ p.",
+       "hypotheses": ["TopologicalSpace Y", "TopologicalSpace.MetrizableSpace Y and CompactSpace Y (conical points)", "MulAction G Y"],
+       "locator": {"source": "Bow12", "where": "§6 (conical limit point); Bow99 §2 (element classification, Lemma 2.1 cited); BV25 Definition 6.7"},
+       "prerequisites": ["target:5.1", "mathlib:orderOf", "mathlib:Function.fixedPoints", "mathlib:TopologicalSpace.MetrizableSpace"],
+       "api": [
+        {"name": "IsConicalPoint.smul", "role": "invariance", "statement": "Conical points form a G-invariant set."},
+        {"name": "not_isConicalPoint_of_finite", "role": "consequence", "statement": "For |Y| ≥ 3 and finite G no point is conical."}],
+       "tests": [
+        {"name": "dilation", "kind": "computation", "statement": "On OnePoint ℝ, x ↦ 2ⁿx (n ≠ 0) is loxodromic with fixed points 0, ∞, both conical."},
+        {"name": "translation", "kind": "non-example", "statement": "x ↦ x + 1 is parabolic and ∞ is not conical for the translation group."},
+        {"name": "two_points", "kind": "degenerate", "statement": "The trivial group on two points makes both points conical; hence the three-point hypothesis."}]},
+      {"id": "5.3", "kind": "definition", "name": "TauCeti.IsBoundedParabolicPoint",
+       "statement": "Bowditch form: Stab(p) is infinite and contains no loxodromic. BV25 form: Stab(p) is infinite and acts properly discontinuously on Y ∖ {p}. p is bounded parabolic if parabolic in BV25's form and Stab(p) acts quotient-cocompactly (equivalently cocompactly) on Y ∖ {p}.",
+       "hypotheses": ["T2Space Y (CompactSpace Y for the cocompact form)", "MulAction G Y", "ContinuousConstSMul G Y"],
+       "locator": {"source": "BV25", "where": "Definition 6.7; Bow12 §6 and Proposition 6.1 (cited); Bow99 §2 remark after Lemma 2.2 (cited)"},
+       "prerequisites": ["target:2.1", "target:5.2", "mathlib:MulAction.stabilizer", "mathlib:ProperlyDiscontinuousSMul"],
+       "api": [
+        {"name": "IsParabolicPoint.bowditch", "role": "comparison", "statement": "BV25's form implies Bowditch's: a loxodromic in Stab(p) fixes q ≠ p and its powers meet {q}; the converse for convergence actions is cited."},
+        {"name": "IsParabolicPoint.smul", "role": "invariance", "statement": "Parabolic and bounded parabolic points are G-invariant sets and Stab(gp) = g Stab(p) g⁻¹."}],
+       "tests": [
+        {"name": "translations", "kind": "computation", "statement": "For ℤ on OnePoint ℝ by translations, ∞ is bounded parabolic with K = [0, 1]."},
+        {"name": "horizontal_plane", "kind": "non-example", "statement": "For horizontal integer translations of OnePoint (ℝ²), ∞ is parabolic but not bounded."},
+        {"name": "dilation", "kind": "non-example", "statement": "For x ↦ 2ⁿx, 0 has infinite stabiliser but is parabolic in neither form."}]},
+      {"id": "5.4", "kind": "definition", "name": "TauCeti.IsGeometricallyFinite",
+       "statement": "A convergence action on a compact metrisable Y with at least three points is geometrically finite if every point is conical or bounded parabolic; its peripheral subgroups are the stabilisers of bounded parabolic points, and finitely generated peripherals is a separate predicate.",
+       "hypotheses": ["CompactSpace Y", "TopologicalSpace.MetrizableSpace Y", "3 ≤ Cardinal.mk Y", "convergence action"],
+       "locator": {"source": "Bow12", "where": "§6, the definition after Proposition 6.1; BV25 Definition 6.7 and Remark 6.8"},
+       "prerequisites": ["target:5.1", "target:5.2", "target:5.3"],
+       "api": [
+        {"name": "IsGeometricallyFinite.peripheral_conj", "role": "invariance", "statement": "Invariant under equivariant homeomorphisms; the peripheral subgroups form a conjugation-closed set; all-conical actions are geometrically finite; that they have no peripheral subgroups is cited (a conical point is not parabolic, Bow12 Proposition 6.1 via 5.3)."}],
+       "tests": [
+        {"name": "free_group_boundary", "kind": "computation", "statement": "The free group on its boundary is geometrically finite: every point is conical via γ_n = (w₁⋯w_n)⁻¹ along a subsequence (convergence action cited from DK18 Corollary 11.133); so it has no peripheral subgroups by the cited statement of 5.4."},
+        {"name": "translations", "kind": "non-example", "statement": "ℤ on OnePoint ℝ by translations is not geometrically finite."},
+        {"name": "two_points", "kind": "degenerate", "statement": "ℤ² acting trivially on two points satisfies every clause except the three-point hypothesis."}]}
+     ]},
+    {"key": "6", "title": "Relative hyperbolicity",
+     "targets": [
+      {"id": "6.1", "kind": "definition", "name": "TauCeti.SimpleGraph.IsFine",
+       "statement": "A simple graph is fine if every edge lies in only finitely many cycles (SimpleGraph.Walk.IsCycle) of each length n.",
+       "hypotheses": ["SimpleGraph V"],
+       "locator": {"source": "Bow12", "where": "§2, property (F1), the definition after Proposition 2.1, Lemma 2.2; Definition 2(1)"},
+       "prerequisites": ["mathlib:SimpleGraph.Walk.IsCycle", "mathlib:SimpleGraph.LocallyFinite"],
+       "api": [
+        {"name": "IsFine.mono", "role": "permanence", "statement": "Subgraphs of fine graphs are fine; locally finite graphs are fine; a graph is fine iff each component is (Bow12 Lemma 2.2)."}],
+       "tests": [
+        {"name": "trees", "kind": "computation", "statement": "Graphs without cycles are fine."},
+        {"name": "complete_infinite", "kind": "non-example", "statement": "The complete graph on an infinite set is not fine."},
+        {"name": "cayley", "kind": "compatibility", "statement": "Cayley graphs for finite generating sets are fine (TauCeti.fintypeNeighborSetMulCayley)."}]},
+      {"id": "6.2", "kind": "definition", "name": "TauCeti.Group.IsRelativelyHyperbolic",
+       "statement": "Graph form: G acts by automorphisms on a connected fine simple graph whose vertex set with SimpleGraph.dist is Gromov hyperbolic, with finitely many edge orbits, finite edge stabilisers, and 𝒫 the set of infinite vertex stabilisers. Family form: a family is relatively hyperbolic if the set of all conjugates of its members is. Dynamical form: a geometrically finite convergence action on a compact metrisable space with at least three points with peripheral subgroups 𝒫. Finite generation of the members of 𝒫 is a separate predicate.",
+       "hypotheses": ["Group G", "𝒫 : Set (Subgroup G)"],
+       "locator": {"source": "Bow12", "where": "Definitions 1 and 2 (§1), Theorem 7.10 (cited); BV25 Definition 6.7 (dynamical form after Yaman); DK18 Definition 11.221 (remark)"},
+       "prerequisites": ["target:3.1", "target:5.4", "target:6.1", "mathlib:SimpleGraph.dist", "mathlib:MulAction.stabilizer"],
+       "api": [
+        {"name": "IsRelativelyHyperbolic.conj", "role": "invariance", "statement": "In the graph form 𝒫 is conjugation-closed; in the family form conjugating members does not change the predicate."},
+        {"name": "IsHyperbolic.isRelativelyHyperbolic_empty", "role": "constructor", "statement": "A hyperbolic group is hyperbolic relative to ∅ via its Cayley graph (fine, ≤ |S| edge orbits, edge stabilisers of order ≤ 2, trivial vertex stabilisers)."},
+        {"name": "isRelativelyHyperbolic_self", "role": "constructor", "statement": "An infinite group is hyperbolic relative to {G} via the one-vertex graph."}],
+       "tests": [
+        {"name": "free_group", "kind": "computation", "statement": "The Cayley tree of a free group gives it hyperbolic relative to ∅."},
+        {"name": "free_product", "kind": "computation", "statement": "The Bass–Serre tree of ℤ² ∗ ℤ gives the family (ℤ², ℤ) in the family form, while the set {ℤ², ℤ} fails the graph form (not conjugation-closed)."},
+        {"name": "coned_off_not_fine", "kind": "non-example", "statement": "TauCeti.Group.conedOffCayleyGraph of ℤ² relative to ℤ × 0 satisfies every clause but fineness: H, (0, 0), (0, 1), (0, 1) + H, (n, 1), (n, 0), H is a 6-circuit for every n ≠ 0."}]}
+     ]},
+    {"key": "7", "title": "Finite propagation",
+     "targets": [
+      {"id": "7.1", "kind": "definition", "name": "TauCeti.propagation",
+       "statement": "For a bounded operator T on lp (fun _ : X => H) 2 with coefficients T_yx = (h ↦ (T (lp.single 2 x h)) y), prop T = sup {d(x, y) : T_yx ≠ 0} ∈ [0, ∞]; finite propagation if prop T < ∞. X has bounded geometry if for each R the closed R-balls have uniformly bounded cardinality.",
+       "hypotheses": ["MetricSpace X", "complex Hilbert space H"],
+       "locator": {"source": "SpW13", "where": "Definitions 1.2, 1.3 and 2.1"},
+       "prerequisites": ["mathlib:lp", "mathlib:lp.single", "mathlib:lp.instInnerProductSpace", "mathlib:ContinuousLinearMap.adjoint", "mathlib:Set.indicator"],
+       "api": [
+        {"name": "propagation_le_iff_support", "role": "equivalent form", "statement": "prop T ≤ R iff χ_B T χ_A = 0 whenever all points of A and B are more than R apart, iff T maps vectors supported in A into the closed R-neighbourhood of A."},
+        {"name": "propagation_mul_le", "role": "algebra", "statement": "prop(T*) = prop T, prop(T + S) ≤ max, prop(λT) ≤ prop T, prop(TS) ≤ prop T + prop S; multiplication operators have propagation 0; finite-propagation operators form a *-subalgebra."}],
+       "tests": [
+        {"name": "shift", "kind": "compatibility", "statement": "On ℓ²(ℤ), prop Sᵏ = |k| and multiplication operators have propagation 0; for H = ℂ this is OperatorAlgebraDynamics D2.BoundedSequenceTranslation's bandwidth."},
+        {"name": "rank_one", "kind": "non-example", "statement": "The rank-one projection onto v with v_n = 2^(−|n|) has infinite propagation."},
+        {"name": "zero_bounded", "kind": "degenerate", "statement": "prop 0 = 0; on a space of diameter D every operator has propagation ≤ D."},
+        {"name": "bounded_geometry", "kind": "characterisation", "statement": "ℤⁿ with ℓ¹ and (G, d_S) for finite S have bounded geometry; an infinite set with the {0, 1} metric does not."}]}
+     ]}
+  ],
+  "suppliers": [
+    {"roadmap": "ContinuumRandomTrees", "sections": ["§1.3"], "what": "The four-point condition with constant 0, its Gromov-product form with the base point first, and the theorem that real trees satisfy it; used in the tree Check of 3.1."},
+    {"roadmap": "GraphSymmetryAndCayleyGraphs", "sections": ["§3.1"], "what": "Connectivity of Cayley graphs, delivered in Tau Ceti as TauCeti.connected_mulCayley_iff; used in 1.4 and 1.5. Local finiteness (1.5, 6.1) is the Tau Ceti instance TauCeti.fintypeNeighborSetMulCayley, which 3.1 does not state."},
+    {"roadmap": "OperatorAlgebraDynamics", "sections": ["D2.BoundedSequenceTranslation"], "what": "Bandwidth of operators on ℓ²(ℤ, ℂ); compared with propagation in the Checks of 7.1."}
+  ],
+  "consumers": [
+    {"roadmap": "HigherTeichmullerTheoryDictionary", "sections": ["§1.4", "§2.1", "§2.2", "§3.1", "§3.2", "§4.1", "§4.3"], "what": "A planned dictionary; it would cite word length, cocompact and metrically proper actions, Gromov hyperbolic spaces, the sequential boundary, bordification and visual boundary, hyperbolic groups and their boundaries."}
+  ],
+  "gaps": []
+}

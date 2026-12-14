@@ -9,7 +9,7 @@ year = 2018
 venue = "American Mathematical Society Colloquium Publications 63"
 doi = "10.1090/coll/063"
 locator_scheme = "theorem"
-locator = "Lemma 5.40 and Definition 5.68 (§5.6); Exercise 7.83 (§7.9); Definitions 8.5, 8.9, 8.10 (§8.1); Definitions 9.3, 9.8 (§9.1); Definitions 11.2, 11.24, 11.97, 11.120, 11.131, 11.221 and Remark 11.128 (§§11.1, 11.3, 11.12, 11.14, 11.15, 11.26)"
+locator = "Definition 3.78 (§3.11.3); Proposition 4.67; Exercise 5.39, Lemma 5.40, the remark before Exercise 5.41, Exercise 5.41, Example 5.42 and Definition 5.68 (§5.6); Exercise 7.83 and Convention 7.84 (§7.9); Examples 8.2(1) and 8.6(1), Definitions 8.5, 8.9, 8.10, the paragraph after Lemma 8.8 and Exercise 8.11 (§8.1); Definitions 9.3, 9.6, 9.8, Lemma 9.5 and Corollary 9.20 (§9.1); Definitions 11.1 and 11.2, Example 11.7, Lemma 11.22, Exercises 11.23, 11.25, 11.26, Definition 11.24, Lemmas 11.27 and 11.28, Corollary 11.29 (§§11.1–11.3); Theorem 11.40 and Corollary 11.43; Definition 11.47, Theorems 11.49 and 11.50; §11.11; Definition 11.97, Exercise 11.99, Lemmas 11.100 and 11.101, Exercise 11.102, Lemma 11.103 and Theorem 11.104 (§11.12); Theorem 11.108 (§11.13); Definition 11.120, Example 11.121 and Remark 11.128 (§11.14); Definition 11.131 and Corollary 11.133 (§11.15); Definition 11.221 (§11.26)"
 url = "https://www.math.ucdavis.edu/~kapovich/EPR/ggt.pdf"
 fetched_from = "https://www.math.ucdavis.edu/~kapovich/EPR/ggt.pdf"
 fetched_at = "2026-12-14T17:41:12Z"
@@ -17,8 +17,8 @@ sha256 = "276f41abe46e92802a2c6d982f2f0f210f781734dcb3b49fd9e8d7f303a86fb6"
 licence_class = "author-page"
 status = "certified"
 accessed = "2026-12-14"
-version_note = "Read the authors' PDF on Kapovich's page (with an appendix by Bogdan Nica); numbering and printed page numbers are those of that file and were not compared with the AMS print edition."
-cited_for = ["cocompact, cobounded and geometric actions", "word metrics and their bi-Lipschitz equivalence", "coarse Lipschitz maps, quasi-isometric embeddings, coarse inverses, quasi-isometries, quasi-geodesics", "ends of a space and of a group", "Rips and Gromov hyperbolicity, Gromov boundary, hyperbolic groups, quasiconvex subgroups", "convergence groups", "relatively hyperbolic groups (metric definition)"]
+version_note = "Read the authors' PDF on Kapovich's page (with an appendix by Bogdan Nica); numbering and printed page numbers are those of that file and were not compared with the AMS print edition. Slips the README corrects: Example 8.6(1) calls the floor map (0, 1)-coarse Lipschitz (it is (1, 1)); the minimum in Exercise 11.26 prints (x, z)_p as its middle term, which makes the exercise immediate (the intended term is (y, z)_p); the proof of Lemma 11.28 treats one case of Gromov's inequality only and supports 4δ, not the stated 2δ."
+cited_for = ["cocompact, cobounded, metrically proper and geometric actions", "word metrics and their bi-Lipschitz equivalence", "close maps, coarse Lipschitz maps, quasi-isometric embeddings, coarse inverses, quasi-isometries, quasi-geodesics", "ends of a space and of a group", "Rips and Gromov hyperbolicity, base-point change and their comparison", "slimness of triangles in the hyperbolic plane", "sequential Gromov boundary, extended Gromov product, Gromov bordification and its topology, visual boundary", "hyperbolic groups, quasiconvex subgroups, boundaries of hyperbolic groups", "convergence groups", "relatively hyperbolic groups (metric definition)"]
 
 [[source]]
 id = "Bow12"
@@ -27,7 +27,7 @@ title = "Relatively hyperbolic groups"
 year = 2012
 venue = "Internat. J. Algebra Comput. 22 (2012), no. 3, 1250016"
 locator_scheme = "section"
-locator = "Definitions 1 and 2 (§1); fine graphs (§2, Proposition 2.1 and the definition after it); convergence groups, parabolic, bounded parabolic and conical limit points, geometrical finiteness (§6, Proposition 6.1); Theorem 7.10"
+locator = "Definitions 1 and 2 and the discussion after them (§1); graph conventions, property (F1), Proposition 2.1, the definition of fine graphs and Lemma 2.2 (§2); convergence groups, parabolic subgroups and points, bounded parabolic points, conical limit points, Proposition 6.1 and the definition of geometrical finiteness after it (§6); Theorem 7.10"
 url = "https://warwick.ac.uk/fac/sci/maths/people/staff/brian_bowditch/rhg.pdf"
 fetched_from = "https://warwick.ac.uk/fac/sci/maths/people/staff/brian_bowditch/rhg.pdf"
 fetched_at = "2026-12-14T17:41:17Z"
@@ -45,7 +45,7 @@ title = "Convergence groups and configuration spaces"
 year = 1999
 venue = "Geometric Group Theory Down Under (Canberra, 1996), de Gruyter, 1999, 23–54"
 locator_scheme = "section"
-locator = "§1, the definitions of proper discontinuity on triples, collapsing sets and the convergence property, and Proposition 1.1"
+locator = "§1, the definitions of proper discontinuity on triples, collapsing sets and the convergence property, Proposition 1.1 and Lemma 1.2; §2, the definitions of elliptic, parabolic and loxodromic elements, Lemmas 2.1 and 2.2 with the remark after it, and the paragraph defining the limit set and stating that it is closed"
 url = "https://warwick.ac.uk/fac/sci/maths/people/staff/brian_bowditch/bhb-convergence.pdf"
 fetched_from = "https://warwick.ac.uk/fac/sci/maths/people/staff/brian_bowditch/bhb-convergence.pdf"
 fetched_at = "2026-12-14T17:41:18Z"
@@ -54,7 +54,7 @@ licence_class = "author-page"
 status = "certified"
 accessed = "2026-12-14"
 version_note = "Read the author's preprint (first draft April 1996, revised December 1996) on his Warwick page; numbering as read, not compared with the proceedings volume."
-cited_for = ["convergence group actions: properness on triples and the collapsing-subsequence formulation"]
+cited_for = ["convergence group actions: properness on triples and the collapsing-set formulation", "classification of elements of convergence groups and limit sets"]
 
 [[source]]
 id = "SpW13"
