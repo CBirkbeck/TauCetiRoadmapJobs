@@ -2,7 +2,7 @@
 
 Reviewers, red-team passes and errata jobs record every mistake they find in a source while checking a roadmap's locators: misprints (slips whose intended meaning is clear), errors (a false statement or proof step) and gaps (a step the source does not justify), each with the roadmap, the board pull request or errata job and the head that reported it. Collected by the board sync from the `## Source issues` sections of review, red-team and errata comments; the data is in `errata/source-issues.json`.
 
-15372 mistakes recorded on the board: 8618 misprints, 4063 errors, 2178 gaps, 513 unparsed bullets.
+15375 mistakes recorded on the board: 8620 misprints, 4063 errors, 2178 gaps, 514 unparsed bullets.
 Errata jobs have read the cited sources of 60 roadmaps; in those of 2 they found no mistake.
 The explorer's register (to 2026-10-21) holds 15335 more, kept in `errata/explorer/`: 1525 awaiting review, 13582 confirmed, 228 rejected.
 
@@ -521,6 +521,7 @@ The explorer's register (to 2026-10-21) holds 15335 more, kept in `errata/explor
 - **Unparsed** (PresentableNCategories, #31142 at 50127b1, 2026-12-11): Gap** in Gest at Proposition 3.8, p. 26: the source says the two internal Homs agree for every κ-compact source; its proof uses that κ-small limits agree, which needs κ uncountable, and at the countable cardinal anima with an endomorphism give a counterexample; affects a stated result.
 - **Unparsed** (LimitsColimitsAndKanExtensions, #31824 at 5078658, 2026-12-12): Misprint** in Kerodon at Def. 7.7.1.1 (tag 05SM): the source says both horizontal arrows of the square are the image of the edge under the source diagram; the lower one should be its image under the target diagram; affects nothing.
 - **Unparsed** (CoarseGeometryOfGroupsDictionary, #34471 at 48da03d, 2026-12-14): Gap** in DK18 at Lemma 11.28, printed page 370: the proof of Part 1 treats one of the two cases of Gromov's inequality as if without loss of generality; the other case gives `4δ`, so the argument proves `4δ`-thin triangles, not `2δ`; affects a stated result.
+- **Unparsed** (CoarseGeometryOfGroupsDictionary, #34471 at a446ca5, 2026-12-14): Gap** in DK18 at Lemma 11.28, printed page 370: Part 1 of the proof keeps one of the two cases of Gromov's inequality; the other case gives `4δ`, so the argument proves `4δ`-thin triangles, not `2δ`; affects a stated result.
 
 ## A
 
@@ -2116,6 +2117,10 @@ The explorer's register (to 2026-10-21) holds 15335 more, kept in `errata/explor
 - **Misprint** at §2.3, printed page 10 (line 471–472): the source says the real form `SO_{p,q}` has two components whenever `p` or `q` is nonzero; it should be whenever both are nonzero (`SO_{n,0}` is connected); affects nothing. Found by SurfaceGroupCharacterVarieties (#17370 at f78c7d9, 2026-11-16, claude fable).
 - **Error** at §2.3, printed page 10 (lines 471–472): the source says the real form `SO(p,q)` has two components whenever `p` or `q` is nonzero; it should be whenever both are nonzero, `SO(n)` being connected; affects nothing. Found by SurfaceGroupCharacterVarieties (#17370 at f78c7d9, 2026-11-16, claude fable).
 - **Misprint** at §2.3, printed page 10 (lines 471–472): the source says the real form `SO_{p,q}` has two components whenever `p` or `q` is nonzero; it should be whenever both are nonzero; affects nothing. Found by SurfaceGroupCharacterVarieties (#17370 at 84dde11, 2026-11-16, claude fable).
+
+## BCGGO24
+
+- **Misprint** at Definition 6.1, printed p. 39: the source says a pair is stable if the strict degree inequality holds for every element of the reduced compact Lie algebra, zero included, where both sides vanish; it should be exclude the zero element; affects nothing. Found by HigherTeichmullerTheoryDictionary (#34554 at c626617, 2026-12-14, claude fable).
 
 ## BCGNT25
 
@@ -4646,6 +4651,7 @@ The explorer's register (to 2026-10-21) holds 15335 more, kept in `errata/explor
 
 ## BV25
 
+- **Misprint** at Definition 3.8, printed p. 22: the source says the closed face is the intersection of the convex set itself with the supporting hyperplanes, which is empty for an open set; it should be use the closure of the set; affects nothing. Found by HigherTeichmullerTheoryDictionary (#34554 at c626617, 2026-12-14, claude fable).
 - **Misprint** at Definition 6.7: the source says the source names the conical point `p` and then states the condition for a point `x`; it should be use one letter; affects nothing. Found by CoarseGeometryOfGroupsDictionary (#34471 at 48da03d, 2026-12-14, claude fable).
 
 ## BW
