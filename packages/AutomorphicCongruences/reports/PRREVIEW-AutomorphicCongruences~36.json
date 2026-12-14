@@ -1,0 +1,34 @@
+{
+ "review": {
+  "status": "accepted",
+  "reviewer": "independent-review-PRREVIEW-AutomorphicCongruences~36",
+  "head": "279a23c1871475cbd4dfea14b843c6c6ed0b3f86",
+  "pr": 4629,
+  "folder": "AutomorphicCongruences",
+  "date": "2026-12-14",
+  "findings": 0,
+  "blocking": 0,
+  "corrections": 2,
+  "format_notes": 1,
+  "notes": "incremental re-review of 75 changed lines since 6355df4. Checked: the two closed supplier gaps (TauCeti.Iwasawa.divisorialCharIdeal and 10 further declarations opened at the Tau Ceti pin f98bd9c; PadicLocalLanglandsForGL2Qp §§5.8, 6.12 and PadicMeasuresIwasawaAlgebras §4.6 read on main); the contraction argument of §§7.8 and 7.10; seeded targets §§0.2, 3.1, 5.11 where they fall in changed passages (FW remark after Thm 3.6 and Paskunas2016 Prop. 2.33 read); automatic checks all pass; depcheck 0 problems; Suggested.lean elaborates with no message and declares nothing; pull request text read against the head (one stale sentence, C02); 19 inherited gaps (C01).",
+  "text": "a9cc23ced2a7d928",
+  "supplier_gaps": "add",
+  "carried": {
+   "from": "279a23c1871475cbd4dfea14b843c6c6ed0b3f86",
+   "head": "279a23c1871475cbd4dfea14b843c6c6ed0b3f86",
+   "findings": 2,
+   "lines": 0,
+   "folders": [],
+   "corrections": true
+  },
+  "deferred": [
+   {
+    "id": "D01",
+    "severity": "",
+    "title": "C01: each of the nineteen contracts at README lines 2277–2353 has to become a new section at the end of the layer its contract names, in the supplier it names; this README then cites those sections in",
+    "where": "new sections in the eleven supplier roadmaps on main that the contracts name",
+    "raised": "PRREVIEW-AutomorphicCongruences~36"
+   }
+  ]
+ }
+}
