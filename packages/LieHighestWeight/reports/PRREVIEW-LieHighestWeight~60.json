@@ -1,0 +1,28 @@
+{
+ "review": {
+  "status": "accepted",
+  "reviewer": "independent-review-PRREVIEW-LieHighestWeight~60",
+  "head": "84083f481ba71502708ea04e786e2fb93fc6513c",
+  "pr": 4629,
+  "folder": "RepresentationTheory/LieHighestWeight",
+  "date": "2026-12-14",
+  "findings": 0,
+  "blocking": 0,
+  "corrections": 6,
+  "format_notes": 1,
+  "notes": "review of the change against main: 54 changed lines since 66d1f26. Checked the six new sections of Layer 8 and their Needs paragraphs, every library name they cite at the pins, the Checks of those sections by computation, 13 source locators (Baez, Schafer, Garibaldi, Landsberg-Manivel), the README at the merge base against the head (no layer or item removed), the title and description. Folder unchanged since the previous review; its five corrections and one format note are still open and were verified again; one new correction (three unconverted Layer 8 citations in section 8.5). Automatic checks all passed; Suggested.lean elaborates with sorry warnings only; dependency check 0 problems. Sampled targets outside Layer 8 lie in untouched, unaffected text.",
+  "text": "3429e1ba7fb3f94d",
+  "supplier_gaps": "add",
+  "carried": {
+   "from": "84083f481ba71502708ea04e786e2fb93fc6513c",
+   "head": "aa8255da0bf0f705abb37ee9d214e1cd6592deff",
+   "findings": 4,
+   "lines": 32,
+   "folders": [
+    "RepresentationTheory/LieHighestWeight"
+   ],
+   "corrections": true,
+   "onto": "39f201a4ce20049dd29004688c007e7e4732f263"
+  }
+ }
+}
