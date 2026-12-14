@@ -1,0 +1,17 @@
+{
+ "review": {
+  "status": "accepted",
+  "reviewer": "independent-review-PRREVIEW-HyperbolicSystemsOfConservationLaws~4",
+  "head": "8cd98efe54a2cfb44ee8482cff2d4afc449288f5",
+  "pr": 5757,
+  "folder": "HyperbolicSystemsOfConservationLaws",
+  "date": "2026-12-14",
+  "findings": 0,
+  "blocking": 0,
+  "corrections": 3,
+  "format_notes": 1,
+  "notes": "Full review of a repaired head. Previous R01 (vacuous global existence in 3.1) and R02 (Matsumura-Nishida absent) are repaired; previous C02 (locators without numbers) is carried over as C03. All 15 sampled sections recomputed (adversarial table, 31 rows); 9.2-9.3 read against Bianchini-Bressan Theorem 1 (arXiv math/0111321v1), 10.2 and 11.1 against the restatement in Bianchini-Hanouzet-Natalini (arXiv 0805.3614v1); the other sources are paywalled, books, or on hosts that returned no text. Suggested.lean elaborates with 30 sorry warnings only; none of the 30 theorems closes under one tactic; copied supplier definitions agree text for text with the suppliers on main; depcheck 28 roadmaps, 117 edges, 0 problems; the automatic checks all passed; nothing changed outside the folder. Left to the human reviewers: wording and arrangement against Dafermos 2016 (12 of 62 locators, unread) and the unpublished thesis cited in 10.3.",
+  "text": "a80fd363bfc5fff8",
+  "supplier_gaps": "add"
+ }
+}
