@@ -1,0 +1,17 @@
+{
+ "review": {
+  "status": "needs_changes",
+  "reviewer": "independent-review-PRREVIEW-GradedPosetsAndGeometricLattices~1",
+  "head": "abb8bafab39c4b7aa9a03efb2ef4d5df04db1d14",
+  "pr": 6060,
+  "folder": "GradedPosetsAndGeometricLattices",
+  "date": "2026-12-14",
+  "findings": 4,
+  "blocking": 4,
+  "corrections": 5,
+  "format_notes": 3,
+  "notes": "Full review. All 15 sampled targets and every other section computed in degenerate cases (adversarial table, 20 rows): no false statement found. 33 EC1 locators checked against the author's version of 15 July 2011 (4 need correction). 41 library declarations checked at the pins (one misnamed; Tau Ceti already has the order complex). 13 supplier sections of 8 roadmaps resolved. Dependency check: 0 problems, but it reads MobiusFunctionsOfLattices on main; at this head the two roadmaps cite each other (R01). The automatic check on sorry in definition bodies is real (R02); the checks on pull-request numbers and undeclared backticked names are format notes. A copy of Suggested.lean elaborates with sorry as the only warning; one-tactic probe closes nothing; one absent headline shown statable by a scratch statement (R04). Not read: the open Mathlib pull request, the Axiom repository, Rota 1964, Weisner 1935.",
+  "text": "fa214d01c0307c33",
+  "supplier_gaps": "add"
+ }
+}
