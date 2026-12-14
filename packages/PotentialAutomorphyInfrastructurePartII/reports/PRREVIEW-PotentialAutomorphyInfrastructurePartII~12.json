@@ -1,0 +1,28 @@
+{
+ "review": {
+  "status": "accepted",
+  "reviewer": "independent-review-PRREVIEW-PotentialAutomorphyInfrastructurePartII~12",
+  "head": "84083f481ba71502708ea04e786e2fb93fc6513c",
+  "pr": 4629,
+  "folder": "PotentialAutomorphyInfrastructurePartII",
+  "date": "2026-12-13",
+  "findings": 0,
+  "blocking": 0,
+  "corrections": 5,
+  "format_notes": 1,
+  "notes": "review of the change against main: 52 changed lines since 66d1f26. The 33 re-pointed citations of AutomorphicGaloisRepresentationsPartII were each read against the section now named (AG2.0.2-AG2.0.5, AG2.3.1, AG2.3.13, AG2.6.3, AG2.6.6, AG2.6.10, AG2.6.24, AG2.6.27, AG2.6.34, AG2.7.1-AG2.7.5) and against the statement, route or Check using it; every id exists and no stated result loses support. Seeded sample: 0.2, 0.3, 3.5 and 10.3 lie in changed text and their 14 source locators were checked in Tho15, CT14, Ger19, NT26, BLGGT14 and LTXZZ; the other eleven seeded targets are in untouched, unaffected text and were not reopened. Automatic checks all pass; dependency check 0 problems (no UPWARD, CYCLE or moved line); Suggested.lean elaborates with no message and is unchanged. Three small corrections on changed text (0.5 Needs covers CM only; two route sentences credit AG2.6.3/AG2.6.10 with facts stated elsewhere; description sentence on single-section citations), two small corrections and one format note on untouched text (irreducibility premise of AG2.6.10 in 0.4 and 4.8; twelve inherited supplier gaps; line-numbered library citations). The folder is unchanged since the previous review's head.",
+  "text": "4a0c0e7604ecdd42",
+  "supplier_gaps": "add",
+  "carried": {
+   "from": "84083f481ba71502708ea04e786e2fb93fc6513c",
+   "head": "99f26784c22dc3e205482c7749256b385d319e6d",
+   "findings": 3,
+   "lines": 6,
+   "folders": [
+    "PotentialAutomorphyInfrastructurePartII"
+   ],
+   "corrections": true,
+   "onto": "6e1206e4df7d56259340dd6a108a2b682dae7b2a"
+  }
+ }
+}
