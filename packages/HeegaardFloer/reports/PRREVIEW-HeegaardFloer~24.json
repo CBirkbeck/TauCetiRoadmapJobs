@@ -1,0 +1,17 @@
+{
+ "review": {
+  "status": "accepted",
+  "reviewer": "independent-review-PRREVIEW-HeegaardFloer~24",
+  "head": "36aec1b7930d12e17d34d5b146522217d9140afe",
+  "pr": 4352,
+  "folder": "HeegaardFloer",
+  "date": "2026-12-14",
+  "findings": 0,
+  "blocking": 0,
+  "corrections": 0,
+  "format_notes": 0,
+  "notes": "incremental re-review of 111 changed lines since ee83a0b. All 111 come from merging main: ten README Needs lines now cite PseudoholomorphicCurveAnalysis and the roadmap's own layers by name (12 cited sections resolved and read), PROGRESS.md and STATUS.md regenerated; PROGRESS.md, STATUS.md and Suggested.lean are identical to the merge base e8d110d and the README differs from it by the five renamed lines only. No layer, heading or Lean declaration removed or added. Seeded sample: no source locator altered in a changed passage, 0 checked. Elaboration with lake env lean: six sorry warnings only. Dependency check: 0 problems, no UPWARD or CYCLE. Automatic checks: the dropped-names scan flagged three mentions of HamiltonianSystems as a consumer, set aside as false positives. Pull request title and description still describe the change. No previous finding to account for. One terminology question for the human reviewers.",
+  "text": "3d6dc70ee1a5ede4",
+  "supplier_gaps": "add"
+ }
+}
