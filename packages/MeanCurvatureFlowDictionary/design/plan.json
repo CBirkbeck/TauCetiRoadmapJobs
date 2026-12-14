@@ -2,7 +2,7 @@
  "roadmap": "MeanCurvatureFlowDictionary",
  "title": "Mean curvature flow, a dictionary",
  "parent": null,
- "summary": "A dictionary of the objects research on mean curvature flow states its theorems with: smooth and Lagrangian flows, parabolic rescaling, ancient flows, the Colding–Minicozzi entropy, self-similar solutions, integral Brakke flows with their regular, singular and cylindrical points, tangent flows, Gaussian density, unit-regular and cyclic flows, weak set flows, the level set flow, outer and inner flows, fattening, mean-convex and α-Andrews domains, necks and caps, and the flows with surgery of Haslhofer–Kleiner and Daniels-Holgate, each with computed Checks. Built on Tau Ceti immersion geometry, Varifolds, GeometricMeasureTheory and RiemannianManifoldsWithConvexBoundary; one gap, the Gaussian area, on Varifolds Layer 6.",
+ "summary": "A dictionary of the objects research on mean curvature flow states its theorems with: smooth and Lagrangian flows, parabolic rescaling, ancient flows, the Colding–Minicozzi entropy, self-similar solutions, integral Brakke flows with their regular, singular and cylindrical points, tangent flows, Gaussian density, unit-regular and cyclic flows, weak set flows, the level set flow, outer and inner flows, fattening, mean-convex and α-Andrews domains, necks and caps, and the flows with surgery of Haslhofer–Kleiner and Daniels-Holgate, each with computed Checks. Built on Tau Ceti immersion geometry, Varifolds, GeometricMeasureTheory and RiemannianManifoldsWithConvexBoundary; the Gaussian area of a measure, whose subject belongs to Varifolds Layer 6, is stated in Layer 1 (1.5).",
  "baseline": {
   "mathlib": "9a422c5b432b4aff2bbb4f8c6a3dd49f0c778e52",
   "tauceti": "f98bd9c3c208db35fc8f57a4d28b8c152fb83008"
@@ -170,7 +170,7 @@
      ],
      "locator": {
       "source": "CHHW2022",
-      "where": "Definition 1.1; ADS2020 Definition 1.2 (ancient flows indexed by (−∞, T)); CDS2023 §2.5 (expanding flows)"
+      "where": "Definition 1.1; ADS2020 Definitions 1.2 and 1.3 (the notation {M_t : −∞ < t < T} for ancient flows); CDS2023 §2.5 (expanding flows)"
      },
      "prerequisites": [
       "target:1.1",
@@ -205,7 +205,7 @@
      "id": "1.4",
      "kind": "definition",
      "name": "TauCeti.cmEntropy",
-     "statement": "For a Borel measure μ on ℝ^N read in dimension n, λ(μ) = ⨆ x₀, ⨆ t₀ > 0, F_(x₀,t₀)(μ) ∈ [0, ∞], with F the Gaussian area; λ(Σ) = λ(Hⁿ⌞Σ) for embedded Σ, and λ of a family is the supremum over t. λ(S⁻¹) := 2 is a convention.",
+     "statement": "For a Borel measure μ on ℝ^N read in dimension n, λ(μ) = ⨆ x₀, ⨆ t₀ > 0, F_(x₀,t₀)(μ) ∈ [0, ∞], with F the Gaussian area of 1.5; λ(Σ) = λ(Hⁿ⌞Σ) for embedded Σ, and λ of a family is the supremum over t. λ(S⁻¹) := 2 is a convention.",
      "hypotheses": [
       "μ : Measure (EuclideanSpace ℝ (Fin N))",
       "n : ℕ"
@@ -215,7 +215,7 @@
       "where": "Definition 1.6 and the convention before Corollary 1.23; ColdingMinicozzi2012 (0.5)–(0.6); CCMS2020 (2.5)–(2.6)"
      },
      "prerequisites": [
-      "gap:gaussian-area",
+      "target:1.5",
       "roadmap:Varifolds §2.3",
       "mathlib:MeasureTheory.Measure.euclideanHausdorffMeasure"
      ],
@@ -248,6 +248,67 @@
        "statement": "F_(0,1)(Sⁿ(√(2n))) = (4π)^(−n/2)|Sⁿ|(2n)^(n/2)exp(−n/2): √(2π/e) ≈ 1.520 for n = 1, 4/e ≈ 1.472 for n = 2."
       }
      ]
+    },
+    {
+     "id": "1.5",
+     "kind": "definition",
+     "name": "TauCeti.gaussianArea",
+     "statement": "For a Borel measure μ on ℝ^N read in dimension k ≥ 0, x₀ ∈ ℝ^N and t₀ > 0: F_(x₀,t₀)(μ) = (4πt₀)^(−k/2) ∫ exp(−|x−x₀|²/(4t₀)) dμ(x) ∈ [0, ∞], the factor using k, not N; for a varifold, that of its weight; for an embedded k-submanifold Σ, that of Hᵏ⌞Σ. The subject belongs to Varifolds Layer 6, which reads 1 ≤ k ≤ N; k = 0 (factor 1) is used by 1.4.",
+     "hypotheses": [
+      "μ : Measure (EuclideanSpace ℝ (Fin N))",
+      "k : ℕ",
+      "x₀ : EuclideanSpace ℝ (Fin N)",
+      "0 < t₀"
+     ],
+     "locator": {
+      "source": "ColdingMinicozzi2012",
+      "where": "(0.5) (the Gaussian area of a hypersurface); CCMS2020 (2.1) (the backward heat kernel)"
+     },
+     "prerequisites": [
+      "roadmap:Varifolds §2.3",
+      "roadmap:Varifolds §3.2",
+      "mathlib:MeasureTheory.lintegral_eq_lintegral_meas_lt",
+      "mathlib:GaussianFourier.integral_rexp_neg_mul_sq_norm"
+     ],
+     "api": [
+      {
+       "name": "TauCeti.gaussianArea_mono",
+       "role": "monotonicity",
+       "statement": "F_(x₀,t₀) is additive and monotone in μ."
+      },
+      {
+       "name": "TauCeti.gaussianArea_eq_dilation",
+       "role": "invariance",
+       "statement": "F_(x₀,t₀)(μ) = F_(0,1)(μ_(x₀,√t₀)) with μ_(x,r)(A) = r⁻ᵏ μ(x + rA), the weight form of the dilation of Varifolds §3.2."
+      },
+      {
+       "name": "TauCeti.gaussianArea_eq_radial",
+       "role": "equivalent form",
+       "statement": "F_(x₀,t₀)(μ) = (4πt₀)^(−k/2) ∫₀^∞ μ(B_ρ(x₀)) (ρ/(2t₀)) exp(−ρ²/(4t₀)) dρ, by the layer-cake formula; no finiteness of μ assumed."
+      },
+      {
+       "name": "TauCeti.gaussianArea_le_of_ball_le",
+       "role": "bound",
+       "statement": "If μ(B_ρ(x₀)) ≤ Λρᵏ for every ρ > 0, then F_(x₀,t₀)(μ) ≤ Λ/ω_k for every t₀ > 0."
+      }
+     ],
+     "tests": [
+      {
+       "name": "plane",
+       "kind": "computation",
+       "statement": "A unit-multiplicity k-plane at distance d from x₀ has F_(x₀,t₀) = exp(−d²/(4t₀)), 1 through x₀ (equality for Λ = ω_k); normalising by the ambient dimension, as TauCeti.heatKernel does, would give (4πt₀)^((k−N)/2), varying with t₀ when k < N."
+      },
+      {
+       "name": "circle",
+       "kind": "computation",
+       "statement": "Circle C_R about 0 in ℝ², k = 1: F_(0,t₀)(H¹⌞C_R) = √π u exp(−u²/4) with u = R/√t₀; its maximum, at u = √2, is √(2π/e) ≈ 1.520."
+      },
+      {
+       "name": "dimension_zero",
+       "kind": "degenerate",
+       "statement": "k = 0, counting measure of m points: F_(x₀,t₀) is a sum of m Gaussian factors ≤ 1, at most m, the area-ratio bound with Λ = m and ω₀ = 1."
+      }
+     ]
     }
    ]
   },
@@ -266,7 +327,7 @@
      ],
      "locator": {
       "source": "CMS2023",
-      "where": "Definition 1.8; CCMS2020 (2.4); ColdingMinicozzi2012 (0.3); LSS2022 (2.1)"
+      "where": "Definition 1.8 (complete shrinkers); CCMS2021 §1.3, page 4 (properly embedded shrinkers); CCMS2020 (2.4); ColdingMinicozzi2012 (0.3); LSS2022 (2.1)"
      },
      "prerequisites": [
       "target:1.1",
@@ -287,7 +348,7 @@
       {
        "name": "TauCeti.IsSelfShrinker.orthogonal",
        "role": "invariance",
-       "statement": "O(N) preserves shrinkers; translations do not."
+       "statement": "O(N) preserves shrinkers; a translate Σ + v is a shrinker iff v is tangent to Σ at every point (hyperplanes through 0 within themselves and cylinders along their axes: yes; Sⁿ(√(2n)) + v, v ≠ 0: no)."
       }
      ],
      "tests": [
@@ -366,13 +427,13 @@
      ],
      "locator": {
       "source": "CMS2023",
-      "where": "Definition 1.8(3) and Remark 1.7; LeeZhu2024 before Definition 2.3; CCMS2021 page 5 (index range misprinted j = 1, …, k)"
+      "where": "Definition 1.8(3) and Remark 1.7; LeeZhu2024 before Definition 2.3 and footnote 3 after it; CCMS2021 page 5 (index range misprinted j = 1, …, k)"
      },
      "prerequisites": [
       "target:1.4",
       "target:2.1",
       "target:2.2",
-      "gap:gaussian-area"
+      "target:1.5"
      ],
      "api": [
       {
@@ -549,7 +610,7 @@
       {
        "name": "TauCeti.IsMeanCurvatureFlow.isIntegralBrakkeFlow",
        "role": "constructor",
-       "statement": "A smooth flow of properly embedded submanifolds gives Hⁿ⌞F_t(M)."
+       "statement": "A mean curvature flow of a manifold without boundary whose slices are proper embeddings gives Hⁿ⌞F_t(M), on an open interval or as the restriction of such a flow on a larger open interval."
       }
      ],
      "tests": [
@@ -825,7 +886,7 @@
      },
      "prerequisites": [
       "target:1.4",
-      "gap:gaussian-area",
+      "target:1.5",
       "mathlib:MeasureTheory.lintegral_eq_lintegral_meas_lt"
      ],
      "api": [
@@ -871,7 +932,7 @@
       "target:1.4",
       "target:3.1",
       "target:3.2",
-      "gap:gaussian-area"
+      "target:1.5"
      ],
      "api": [
       {
@@ -887,7 +948,7 @@
       {
        "name": "TauCeti.gaussianDensity_eq_zero_of_not_mem_support",
        "role": "support",
-       "statement": "With bounded area ratios, Θ = 0 off the support."
+       "statement": "With area ratios bounded by Λ, Θ(𝓜, (x, t)) = 0 at every point off the support with t ∈ I (radial form of 1.5); t ∈ I cannot be dropped."
       }
      ],
      "tests": [
@@ -899,7 +960,7 @@
       {
        "name": "shrinking_circle",
        "kind": "computation",
-       "statement": "∂B_(√(−2t)) at (0, 0): Θ(X, r) = (4πr²)^(−1/2)·2π√2 r·exp(−1/2) = √(2π/e) for all r."
+       "statement": "∂B_(√(−2t)) at (0, 0): Θ(X, r) = (4πr²)^(−1/2)·2π√2 r·exp(−1/2) = √(2π/e) for all r; on I = (−∞, 0) the point (0, 0) is off the support, so t ∈ I is needed in the vanishing off the support."
       },
       {
        "name": "vanishing_plane",
@@ -1198,7 +1259,7 @@
      "id": "5.5",
      "kind": "definition",
      "name": "TauCeti.LevelSetFlow.Fattens",
-     "statement": "The level set flow of closed Γ₀ ⊆ ℝⁿ⁺¹ fattens at t > 0 if F_t(Γ₀) has nonempty interior; non-fattening (TauCeti.IsNonFattening) if at no t > 0; instantly if on some (0, ε). For a compact smooth hypersurface: fattening time and discrepancy time (TauCeti.fatteningTime, TauCeti.discrepancyTime).",
+     "statement": "The level set flow of closed Γ₀ ⊆ ℝⁿ⁺¹ fattens at t > 0 if F_t(Γ₀) has nonempty interior; non-fattening (TauCeti.IsNonFattening) if F_t(Γ₀) has empty interior for every t ≥ 0; instantly if on some (0, ε). For a compact smooth hypersurface: fattening time and discrepancy time (TauCeti.fatteningTime, TauCeti.discrepancyTime).",
      "hypotheses": [
       "Γ₀ closed in ℝⁿ⁺¹"
      ],
@@ -1349,7 +1410,7 @@
      "id": "6.3",
      "kind": "definition",
      "name": "TauCeti.HasStrongNeck",
-     "statement": "Data μ ≥ 1, C_ℓ, δ′ ↓ 0, Γ ≥ 10. Standard cap (TauCeti.IsStandardCap): smooth convex domain equal to a solid round half-cylinder of radius 1 outside B(0, 10). Strong δ-neck at (p, t₀) of radius s: s⁻¹(K_(t₀+s²τ) − p), τ ∈ (−1, 0], δ-close in C^(⌊1/δ⌋) on B^U × (−1, 0] to D̄ᴺ⁻¹(√(1 − 2(N−2)τ)) × ℝ (axis through 0); curvature H_neck means s = (N − 2)/H_neck. Replacement (TauCeti.IsNeckReplacement), δ ≤ 1/(10Γ): K♯ ⊆ K⁻ agreeing outside B(p, 5Γs), |∇^ℓ A| ≤ C_ℓ s^(−1−ℓ), the λ₁/H clause, and δ′(δ)-closeness in C^(⌊1/δ′(δ)⌋) on B(0, 10Γ) to two caps at distance Γ.",
+     "statement": "Data μ ≥ 1, C_ℓ, δ′ ↓ 0, Γ ≥ 10. Standard cap (TauCeti.IsStandardCap): smooth convex domain equal to a solid round half-cylinder of radius 1 outside B(0, 10). Strong δ-neck at (p, t₀) of radius s: s⁻¹(K_(t₀+s²τ) − p), τ ∈ (−1, 0], δ-close in C^(⌊1/δ⌋) on B^U × (−1, 0] to D̄ᴺ⁻¹(√(1 − 2(N−2)τ)) × ℝ (axis through 0); curvature H_neck means s = (N − 2)/H_neck (the roadmap's reading of Haslhofer–Kleiner Definition 1.17). Replacement (TauCeti.IsNeckReplacement), δ ≤ 1/(10Γ): K♯ ⊆ K⁻ agreeing outside B(p, 5Γs), |∇^ℓ A| ≤ C_ℓ s^(−1−ℓ), the λ₁/H clause, and δ′(δ)-closeness in C^(⌊1/δ′(δ)⌋) on B(0, 10Γ) to two caps at distance Γ.",
      "hypotheses": [
       "U ⊆ ℝ^N open, N ≥ 3",
       "K regular domain of U (smooth boundary)",
@@ -1361,7 +1422,7 @@
      ],
      "locator": {
       "source": "HaslhoferKleinerSurgery",
-      "where": "Conventions 1.2 and 2.1, Definitions 2.2–2.4; DanielsHolgate2022 Definitions 2.17–2.19, 3.1, Remark 3.2, §6 page 33"
+      "where": "Conventions 1.2 and 2.1, Definitions 2.2–2.4, Definition 1.17 and the proof of Theorem 1.21 (curvature H_neck); DanielsHolgate2022 Definitions 2.17–2.19, 3.1, Remark 3.2, §6 page 33"
      },
      "prerequisites": [
       "target:1.2",
@@ -1395,6 +1456,11 @@
        "name": "capsule_not_cap",
        "kind": "non-example",
        "statement": "D̄ᴺ⁻¹ × [0, ∞) ∪ B̄(0, 1) is convex and agrees outside B(0, 10) but is only C^(1,1)."
+      },
+      {
+       "name": "trivial_replacement",
+       "kind": "non-example",
+       "statement": "On D̄ᴺ⁻¹ × ℝ (U = ℝ^N, s = 1, p on the axis), K♯ = K⁻ satisfies items 1 and 3 and fails item 4 when δ′(δ) < 1: K⁻ ∩ B(p, 10Γ) is connected, a set δ′(δ)-close to two disjoint caps meets that ball in two disjoint nonempty closed pieces."
       }
      ]
     },
@@ -1453,7 +1519,7 @@
      "id": "6.5",
      "kind": "definition",
      "name": "TauCeti.IsWeakSurgeryFlow",
-     "statement": "Data: compact M ⊂ ℝⁿ⁺¹ with |A| < γ, a unit-regular cyclic integral Brakke flow from M with only spherical and neck singular points, α, β, H_bdd, ξ, an (α, β)-neighbourhood Ω (TauCeti.IsAlphaBetaNeighbourhood) and N_j. (α, δ)-Brakke flow: unit-regular cyclic pieces on [tᵢ₋₁, tᵢ], smooth for i ≤ k, neck replacement in Ω on local interiors when δ-close to 𝓜 on N_j, dropping components in Ω, comparable radii, last piece supported on the outer flow. Weak (α, δ, H)-flow: surgeries in Ω, only when |H| = H_trig in Ω, minimal separating necks of curvature H_neck, dropped components in Ω with |H| > H_th, improvement clause.",
+     "statement": "Data: compact M ⊂ ℝⁿ⁺¹ with |A| < γ, a unit-regular cyclic integral Brakke flow from M with only spherical and neck singular points, α, β, H_bdd, ξ, an (α, β)-neighbourhood Ω (TauCeti.IsAlphaBetaNeighbourhood) and N_j. (α, δ)-Brakke flow: unit-regular cyclic pieces on [tᵢ₋₁, tᵢ], smooth for i ≤ k, neck replacement in Ω on local interiors when δ-close to 𝓜 on N_j (the roadmap's reading of \"a δ-graph over 𝓜\"), dropping components in Ω, comparable radii, last piece supported on the outer flow. Weak (α, δ, H)-flow: surgeries in Ω, only when |H| = H_trig in Ω, minimal separating necks of curvature H_neck, dropped components in Ω with |H| > H_th, improvement clause.",
      "hypotheses": [
       "M compact smoothly embedded hypersurface of ℝⁿ⁺¹",
       "α, β, γ, H_bdd, ξ > 0",
@@ -1515,10 +1581,9 @@
     "§4.1",
     "§4.2",
     "§4.3",
-    "§4.4",
-    "Layer 6"
+    "§4.4"
    ],
-   "what": "Weights, varifold convergence, integral varifolds, the varifold of a submanifold, push-forward and dilations, first variation and generalized mean curvature; the Gaussian area as a planned addition to Layer 6."
+   "what": "Weights, varifold convergence, integral varifolds, the varifold of a submanifold, push-forward and dilations (whose weight form gives the scaling law of 1.5), first variation and generalized mean curvature."
   },
   {
    "roadmap": "RiemannianGeometry",
@@ -1558,20 +1623,5 @@
   }
  ],
  "consumers": [],
- "gaps": [
-  {
-   "slug": "gaussian-area",
-   "title": "Gaussian area of a measure and of a varifold",
-   "neededBy": [
-    "1.4",
-    "2.3",
-    "4.1",
-    "4.2"
-   ],
-   "detail": "For a Borel measure μ on a finite-dimensional real inner product space read in dimension k ≥ 0, F_(x₀,t₀)(μ) = (4πt₀)^(−k/2) ∫ exp(−|x−x₀|²/(4t₀)) dμ ∈ [0, ∞] for t₀ > 0, and for varifolds through the weight; with the scaling law F_(x₀,t₀)(μ) = F_(0,1)(μ_(x₀,√t₀)) for the dilation of Varifolds §3.2, the radial form (4πt₀)^(−k/2) ∫₀^∞ μ(B_ρ(x₀)) (ρ/(2t₀)) exp(−ρ²/(4t₀)) dρ, the value exp(−d²/(4t₀)) on a unit-multiplicity k-plane at distance d, and the bound Λ/ω_k when μ(B_r(x₀)) ≤ Λr^k for all r. Not on main; it duplicates nothing there.",
-   "needs": "The Gaussian area F_(x₀,t₀) of a measure read in dimension k, with its scaling law, radial form, plane value and area-ratio bound.",
-   "supplier": "Varifolds",
-   "section": "Layer 6: monotonicity, densities and constancy"
-  }
- ]
+ "gaps": []
 }

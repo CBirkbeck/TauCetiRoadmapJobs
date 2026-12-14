@@ -19,7 +19,7 @@ licence_class = "open-repository"
 status = "certified"
 accessed = "2026-12-14"
 version_note = "arXiv v2; numbering read from this version, the published version not compared"
-cited_for = ["Target 1.1 (inward-normal sign convention, §2.8)", "Target 1.4 (entropy, (2.5)–(2.6))", "Target 2.1 (self-shrinker, (2.4))", "Target 2.2 (the round shrinker, §2.7)", "Target 3.1 (integral Brakke flow, §2.4)", "Target 3.4 (convergence of Brakke flows, §2.6)", "Target 4.2 (Gaussian density ratio and density, (2.1)–(2.3))", "Targets 4.3–4.4 (unit-regular and cyclic, §2.6)", "Targets 5.1–5.3 (classical flow, heat boundary, weak set flow, level set flow by iterated removal, §2.2–§2.3)"]
+cited_for = ["Target 1.1 (inward-normal sign convention, §2.8)", "Target 1.4 (entropy, (2.5)–(2.6))", "Target 1.5 (backward heat kernel of the Gaussian area, (2.1))", "Target 2.1 (self-shrinker, (2.4))", "Target 2.2 (the round shrinker, §2.7)", "Target 3.1 (integral Brakke flow, §2.4)", "Target 3.4 (convergence of Brakke flows, §2.6)", "Target 4.2 (Gaussian density ratio and density, (2.1)–(2.3))", "Targets 4.3–4.4 (unit-regular and cyclic, §2.6)", "Targets 5.1–5.3 (classical flow, heat boundary, weak set flow, level set flow by iterated removal, §2.2–§2.3)"]
 
 [[source]]
 id = "CCMS2021"
@@ -30,7 +30,7 @@ venue = "Duke Math. J. 173, no. 7 (2024), 1269-1290"
 doi = "10.1215/00127094-2023-0034"
 arxiv = "2102.11978v3"
 locator_scheme = "theorem"
-locator = "Definition 1.6 with the shrinker classes and the convention λ(S⁰) = 2 around it, arXiv v3 pages 4–5"
+locator = "§1.3 with Definition 1.6, the shrinker classes and the convention λ(S⁰) = 2 around it, arXiv v3 pages 4–5"
 url = "https://arxiv.org/abs/2102.11978v3"
 fetched_from = "https://arxiv.org/pdf/2102.11978v3"
 fetched_at = "2026-12-14T14:31:52Z"
@@ -39,7 +39,7 @@ licence_class = "open-repository"
 status = "certified"
 accessed = "2026-12-14"
 version_note = "arXiv v3; on page 5 the index range of the generic shrinkers is printed as j = 1, …, k, where CMS2023 Definition 1.8(3) has j = 1, …, n"
-cited_for = ["Target 2.3 (index range of the generic shrinkers, misprinted on page 5)", "Target 3.6 (generic singular points, Definition 1.6)"]
+cited_for = ["Target 2.1 (shrinker classes of properly embedded shrinkers, §1.3, page 4)", "Target 2.3 (index range of the generic shrinkers, misprinted on page 5)", "Target 3.6 (generic singular points, Definition 1.6)"]
 
 [[source]]
 id = "CMS2023"
@@ -59,7 +59,7 @@ licence_class = "open-repository"
 status = "certified"
 accessed = "2026-12-14"
 version_note = "arXiv v2; numbering read from this version"
-cited_for = ["Target 1.4 (entropy, Definition 1.6; convention λ(S⁻¹) = 2 before Corollary 1.23; Stone's values, Remark 1.9)", "Target 2.1 (shrinker classes, Definition 1.8)", "Target 2.3 (generic shrinkers, Definition 1.8(3), Remark 1.7)", "Targets 3.2–3.3 (support, regular and singular points, Definitions 1.10–1.11)", "Target 3.6 (generic singular points, Definition 1.11(3))", "Target 4.1 (bounded area ratios, after Definition 1.6)"]
+cited_for = ["Target 1.4 (entropy, Definition 1.6; convention λ(S⁻¹) = 2 before Corollary 1.23; Stone's values, Remark 1.9)", "Target 2.1 (shrinker classes of complete shrinkers, Definition 1.8)", "Target 2.3 (generic shrinkers, Definition 1.8(3), Remark 1.7)", "Targets 3.2–3.3 (support, regular and singular points, Definitions 1.10–1.11)", "Target 3.6 (generic singular points, Definition 1.11(3))", "Target 4.1 (bounded area ratios, after Definition 1.6)"]
 
 [[source]]
 id = "LeeZhu2024"
@@ -70,7 +70,7 @@ venue = "Duke Math. J. 175, no. 4 (2026), 677-716"
 doi = "10.1215/00127094-2025-0039"
 arxiv = "2405.19064v2"
 locator_scheme = "theorem"
-locator = "Definitions 2.3 and 2.5 with the generalized cylinders stated before Definition 2.3, arXiv v2 pages 5–6"
+locator = "Definitions 2.3 and 2.5 with the generalized cylinders stated before Definition 2.3 and footnote 3 after it, arXiv v2 pages 5–6"
 url = "https://arxiv.org/abs/2405.19064v2"
 fetched_from = "https://arxiv.org/pdf/2405.19064v2"
 fetched_at = "2026-12-14T14:36:40Z"
@@ -78,8 +78,8 @@ sha256 = "95a11ff22da690f9f559a2c55788d509245de1831079e551b0ed7f58c078397b"
 licence_class = "open-repository"
 status = "certified"
 accessed = "2026-12-14"
-version_note = "arXiv v2; the extracted text is partly garbled, so Definitions 2.3 and 2.5, the cylinder list before Definition 2.3 and footnote 2 were read on the rendered pages 5–6"
-cited_for = ["Target 2.3 (cylinders indexed by the number of Euclidean factors)", "Target 3.5 (limit flows and tangent flows, Definition 2.3)", "Target 3.6 (cylindrical and neck singularities, Definition 2.5)"]
+version_note = "arXiv v2; the extracted text is partly garbled, so Definitions 2.3 and 2.5, the cylinder list before Definition 2.3 and footnote 3 (on page 6, attached to the notation for the cylinders) were read on the rendered pages 5–6"
+cited_for = ["Target 2.3 (cylinders indexed by the number of Euclidean factors, before Definition 2.3; footnote 3)", "Target 3.5 (limit flows and tangent flows, Definition 2.3)", "Target 3.6 (cylindrical and neck singularities, Definition 2.5)"]
 
 [[source]]
 id = "CDS2023"
@@ -139,7 +139,7 @@ licence_class = "open-repository"
 status = "certified"
 accessed = "2026-12-14"
 version_note = "arXiv v1 (2018); numbering read from this version, the published version not compared"
-cited_for = ["Target 1.1 (outward-normal sign convention, (1.1))", "Target 1.3 (ancient flows indexed by (−∞, T), Definition 1.2)", "Target 6.1 (uniform two-convexity of ancient flows, Definition 1.3)", "Target 6.2 (α-noncollapsing, Definition 1.1)"]
+cited_for = ["Target 1.1 (outward-normal sign convention, (1.1))", "Target 1.3 (the notation {M_t : −∞ < t < T} for ancient flows, Definitions 1.2 and 1.3)", "Target 6.1 (uniform two-convexity of ancient flows, Definition 1.3)", "Target 6.2 (α-noncollapsing, Definition 1.1)"]
 
 [[source]]
 id = "HershkovitsWhite2020"
@@ -196,7 +196,7 @@ licence_class = "open-repository"
 status = "certified"
 accessed = "2026-12-14"
 version_note = "arXiv v1; numbering read from this version, the published version not compared"
-cited_for = ["Target 1.1 (outward-normal sign convention, (0.1)–(0.2))", "Target 1.4 (Gaussian area (0.5) and entropy (0.6))", "Target 2.1 (self-shrinker, (0.3))", "Target 3.5 (tangent flow, page 3)"]
+cited_for = ["Target 1.1 (outward-normal sign convention, (0.1)–(0.2))", "Target 1.4 (entropy (0.6))", "Target 1.5 (Gaussian area, (0.5))", "Target 2.1 (self-shrinker, (0.3))", "Target 3.5 (tangent flow, page 3)"]
 
 [[source]]
 id = "HaslhoferKleinerSurgery"
@@ -207,7 +207,7 @@ venue = "Duke Math. J. 166, no. 9 (2017), 1591-1626"
 doi = "10.1215/00127094-0000008X"
 arxiv = "1404.2332v1"
 locator_scheme = "theorem"
-locator = "Definitions 1.1, 1.3, 1.15, 1.17 and 2.2–2.4, Conventions 1.2 and 2.1, Remarks 1.4 and 1.18, Corollary 1.25, arXiv v1 pages 4–10"
+locator = "Definitions 1.1, 1.3, 1.15, 1.17 and 2.2–2.4, Conventions 1.2 and 2.1, Remarks 1.4 and 1.18, Corollary 1.25, arXiv v1 pages 4–10; the proof of Theorem 1.21, §4, pages 26–28"
 url = "https://arxiv.org/abs/1404.2332v1"
 fetched_from = "https://arxiv.org/pdf/1404.2332v1"
 fetched_at = "2026-12-14T14:37:36Z"
@@ -216,7 +216,7 @@ licence_class = "open-repository"
 status = "certified"
 accessed = "2026-12-14"
 version_note = "arXiv v1; numbering read from this version, the published version not compared"
-cited_for = ["Target 6.1 (β-uniform two-convexity, before Definition 1.17)", "Target 6.2 (α-Andrews flow, Definition 1.1)", "Target 6.3 (standard cap, strong δ-neck, neck replacement; Conventions 1.2 and 2.1, Definitions 2.2–2.4)", "Target 6.4 ((α, δ)-flow, controlled initial condition, (α, δ, H)-flow; Definitions 1.3, 1.15, 1.17, Remarks 1.4 and 1.18, Corollary 1.25)"]
+cited_for = ["Target 6.1 (β-uniform two-convexity, before Definition 1.17)", "Target 6.2 (α-Andrews flow, Definition 1.1)", "Target 6.3 (standard cap, strong δ-neck, neck replacement; Conventions 1.2 and 2.1, Definitions 2.2–2.4; the phrase curvature H_neck, Definition 1.17 and the proof of Theorem 1.21)", "Target 6.4 ((α, δ)-flow, controlled initial condition, (α, δ, H)-flow; Definitions 1.3, 1.15, 1.17, Remarks 1.4 and 1.18, Corollary 1.25)"]
 
 [[source]]
 id = "HaslhoferKleinerMeanConvex"
@@ -255,7 +255,7 @@ licence_class = "open-repository"
 status = "certified"
 accessed = "2026-12-14"
 version_note = "arXiv v3; numbering read from this version, the published version not compared"
-cited_for = ["Target 3.5 (tangent flow, Definition 2.7)", "Target 5.2 (Ilmanen's weak set flow, Definition 2.14)", "Target 6.1 (β-uniform two-convexity, Definition 2.16)", "Target 6.2 (α-noncollapsed, Definition 2.15; locally α-noncollapsed, Definition 3.3)", "Target 6.3 (necks, caps and replacement on local interiors, Definitions 2.17–2.19 and 3.1, Remark 3.2; neck radius 1/H_neck, §6 page 33)", "Target 6.5 (weak (α, δ, H)-flow, Definitions 3.6, 3.10, 3.11 and 3.17, Examples 3.20–3.21)"]
+cited_for = ["Target 3.5 (tangent flow, Definition 2.7)", "Target 5.2 (Ilmanen's weak set flow, Definition 2.14)", "Target 6.1 (β-uniform two-convexity, Definition 2.16)", "Target 6.2 (α-noncollapsed, Definition 2.15; locally α-noncollapsed, Definition 3.3)", "Target 6.3 (necks, caps and replacement on local interiors, Definitions 2.17–2.19 and 3.1, Remark 3.2; neck radius 1/H_neck, §6 page 33)", "Target 6.5 (weak (α, δ, H)-flow, Definitions 3.6, 3.10, 3.11 and 3.17, with the δ-graph condition of Definition 3.11(iii); Examples 3.20–3.21)"]
 
 [[source]]
 id = "Lahiri2017"
