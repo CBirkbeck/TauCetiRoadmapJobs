@@ -1,0 +1,28 @@
+{
+ "review": {
+  "status": "accepted",
+  "reviewer": "independent-review-PRREVIEW-RelativeFarguesFontaine~11",
+  "head": "84083f481ba71502708ea04e786e2fb93fc6513c",
+  "pr": 4629,
+  "folder": "RelativeFarguesFontaine",
+  "date": "2026-12-14",
+  "findings": 0,
+  "blocking": 0,
+  "corrections": 2,
+  "format_notes": 0,
+  "notes": "review of the change against main: 24 changed lines since 66d1f26. The folder is identical to the head the previous review read; its two small corrections (description overstates the retargeting; undeclared backticked supplier names on changed lines) are not repaired and stand. Checked: the twelve retargeted citations of VectorBundlesAndIsocrystals §3.1, §6.5, §6.7 and all 15 supplier citations of the changed sections at this head; 11 source locators (SW, KL, FS), the sampled 6.14a in full; the other 14 sampled targets lie in untouched text. Dependency check 0 problems; all automatic checks passed; Suggested.lean elaborates with 14 sorry warnings and no errors.",
+  "text": "ce54bbe10d5b0c1a",
+  "supplier_gaps": "add",
+  "carried": {
+   "from": "84083f481ba71502708ea04e786e2fb93fc6513c",
+   "head": "5f320cff5eca749e42440ee49053e30a9c173ab8",
+   "findings": 2,
+   "lines": 12,
+   "folders": [
+    "RelativeFarguesFontaine"
+   ],
+   "corrections": true,
+   "onto": "6cb4035990d108c6737876d7eadb40917db01e09"
+  }
+ }
+}
