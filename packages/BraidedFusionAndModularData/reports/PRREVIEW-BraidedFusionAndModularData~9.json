@@ -1,0 +1,17 @@
+{
+ "review": {
+  "status": "needs_changes",
+  "reviewer": "independent-review-PRREVIEW-BraidedFusionAndModularData~9",
+  "head": "d3fe0927b57291bd5664a78a804568304f45935d",
+  "pr": 5627,
+  "folder": "BraidedFusionAndModularData",
+  "date": "2026-12-14",
+  "findings": 1,
+  "blocking": 1,
+  "corrections": 4,
+  "format_notes": 1,
+  "notes": "review of the change against main: 61 changed lines since eafaf52. Read in full: the new section 3.3 and the changed overview sentence. Sample: the five EGNO locators of 3.3 verified in the text (Prop 8.14.2, Cor 8.14.4-8.14.5, Prop 8.15.4, Thm 8.16.1; standing hypothesis of EGNO 8.13 is algebraically closed characteristic zero); the other sampled targets lie in untouched text. Adversarial table: 8 rows with computed values (pointed C3, semion, Fibonacci, Rep(C2), Vec_k). Three supplier citations (PivotalSpherical 2.1, 6.9, 10.1) resolved on main. Finding R01 (P2): Suggested.lean states none of 3.3 although a scratch copy over a general field k, with the projective action, elaborates at the pins. Corrections: a Tau Ceti name absent at the pin (leftDim_ne_zero_of_simple; pinned leftDim_ne_zero_of_surjective), the same name in untouched 1.1, untouched 3.2 planning the SL2(Z) presentation the pin proves, the description not mentioning the revision of this roadmap. Automatic checks all passed; elaboration: sorry the only warning; depcheck 0 problems.",
+  "text": "0ed547a384ffed28",
+  "supplier_gaps": "add"
+ }
+}
