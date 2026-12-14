@@ -1,0 +1,17 @@
+{
+ "review": {
+  "status": "accepted",
+  "reviewer": "independent-review-PRREVIEW-MatroidKazhdanLusztigPolynomials~9",
+  "head": "a9e0efa3b3960a489af522b3ff9a4aa4f67183ff",
+  "pr": 5478,
+  "folder": "MatroidKazhdanLusztigPolynomials",
+  "date": "2026-12-14",
+  "findings": 0,
+  "blocking": 0,
+  "corrections": 2,
+  "format_notes": 0,
+  "notes": "incremental re-review of 0 changed lines since a9e0efa; this round checked the pull request's title and description against the head sentence by sentence (two small corrections: a self-contradiction about the head's build, and the description covering only the last revision). Recomputed charPoly_sum on two direct sums and the 2i<d example of 3.1; resolved the four supplier sections on main; dependency check 0 problems; automatic checks all pass; Suggested.lean elaborates with six sorry warnings only. No previous finding to carry.",
+  "text": "cc04b44380b9fc7d",
+  "supplier_gaps": "add"
+ }
+}
