@@ -1,0 +1,17 @@
+{
+ "review": {
+  "status": "accepted",
+  "reviewer": "independent-review-PRREVIEW-JackIntegralTransforms~19",
+  "head": "3ec5a786dedd134a56f179f27a2322470a931a17",
+  "pr": 5473,
+  "folder": "JackIntegralTransforms",
+  "date": "2026-12-14",
+  "findings": 0,
+  "blocking": 0,
+  "corrections": 0,
+  "format_notes": 1,
+  "notes": "incremental re-review of 0 changed lines since 3ec5a78; this round read the pull request's title and rewritten description against the head and the change from main: every checkable sentence agrees (new 2.3 and Normalization control, docstring 1 line removed and 3 added, no declaration changed, no supplier added); one format note (a duplicated credit paragraph). Recomputed the Gaussian reproduction from survey Proposition 2.37(2), the n=1 constants and the Post-Widder finite product; 7 locators of 2.3 reopened in the cached texts; SpecialFunctionsGamma 10.3 resolved on main; Tau Ceti Post-Widder declaration present at the pin. Automatic checks all passed; depcheck 0 problems; Suggested.lean elaborates with three sorry warnings only.",
+  "text": "bdf5126a2ad337af",
+  "supplier_gaps": "add"
+ }
+}
