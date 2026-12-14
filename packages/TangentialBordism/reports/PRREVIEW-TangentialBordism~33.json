@@ -1,0 +1,28 @@
+{
+ "review": {
+  "status": "accepted",
+  "reviewer": "independent-review-PRREVIEW-TangentialBordism~33",
+  "head": "84083f481ba71502708ea04e786e2fb93fc6513c",
+  "pr": 4629,
+  "folder": "TangentialBordism",
+  "date": "2026-12-14",
+  "findings": 0,
+  "blocking": 0,
+  "corrections": 2,
+  "format_notes": 1,
+  "notes": "review of the change against main: 10 changed lines since 66d1f26. Checked: the five re-pointed LieHighestWeight citations (to §8.5, and §§8.4-8.5 in 9.1's Needs) against LieHighestWeight §§8.4-8.5 and StringOrientation S1.5 at this head, and the other suppliers and pinned declarations on the Needs lines of 9.1 and 9.2 (9 citations resolved, all state what is used); adversarial table with computed values; layer record unchanged (10 layers); dependency check 0 problems; Suggested.lean elaborates with sorry the only warning; one-tactic probe closes none of the 12 theorems; the worker's automatic checks passed (the outside-folder check rerun without the list of owned folders set aside as a false positive). The seeded sample lies wholly in untouched, unaffected text and was not reopened. Two small corrections (supplier-contract row names only §8.4's title; untouched Suggested.lean docstring out of date about the compact Albert algebra) and one format note (three unresolved backticked names in untouched text), none blocking.",
+  "text": "dc47080aefc8a6a5",
+  "supplier_gaps": "add",
+  "carried": {
+   "from": "84083f481ba71502708ea04e786e2fb93fc6513c",
+   "head": "cca7a06e4b9499afbfdc2345c545eb3ec02d40b8",
+   "findings": 1,
+   "lines": 2,
+   "folders": [
+    "TangentialBordism"
+   ],
+   "corrections": true,
+   "onto": "8a7d84d245edaa04fd330d6511c46bc8cb445c37"
+  }
+ }
+}
