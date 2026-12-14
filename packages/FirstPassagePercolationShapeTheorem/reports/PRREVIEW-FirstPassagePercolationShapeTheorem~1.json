@@ -1,0 +1,17 @@
+{
+ "review": {
+  "status": "accepted",
+  "reviewer": "independent-review-PRREVIEW-FirstPassagePercolationShapeTheorem~1",
+  "head": "c64ad18870fb98e791786ad06f260292bd2431b6",
+  "pr": 6081,
+  "folder": "FirstPassagePercolationShapeTheorem",
+  "date": "2026-12-14",
+  "findings": 0,
+  "blocking": 0,
+  "corrections": 2,
+  "format_notes": 1,
+  "notes": "Full review. Sample: 1.1, 1.2, 2.1, 2.2, 3.1, 3.2, 3.3, 3.4, 3.5, each recomputed on degenerate cases (point masses, d = 0, d = 1, the two-point laws of the Checks) with every route followed step by step. 13 source locators read at the text (Auffinger-Damron-Hanson arXiv:1511.03262v2, Cerf-Theret arXiv:1404.4539v2); 16 Mathlib declarations opened at the pin; 10 supplier citations resolved on main (SubadditiveAndMultiplicativeErgodicTheorems 2.1, 2.4, 7.2; BernoulliPercolation 5.1, 5.2). Automatic checks all passed; dependency check 0 problems; Suggested.lean elaborates with nine sorry warnings only; one-tactic probe closes none of the nine theorems; the five copied definitions are identical to the supplier's. Not verified: four of the five outside formalisations the README credits, and the sources cited only through ADH.",
+  "text": "e113f9e8fb9b521c",
+  "supplier_gaps": "add"
+ }
+}
