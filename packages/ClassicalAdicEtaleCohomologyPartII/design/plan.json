@@ -4329,18 +4329,6 @@
       "section": "R2.2–R2.8"
     },
     {
-      "slug": "reduced-model-cofinality",
-      "needs": "For a complete rank-one valuation ring O_K with algebraically closed fraction field K, the generic-fibre functor from qcqs admissible formal O_K-schemes with reduced residue special fibre, localized at rig-isomorphisms, is an equivalence with qcqs reduced rigid K-spaces, so these models are cofinal among admissible models of each qcqs reduced rigid K-space.",
-      "supplier": "AdicSpacesPartIII",
-      "section": "R2.2–R2.8"
-    },
-    {
-      "slug": "refined-formal-algebraization",
-      "needs": "For a complete rank-one valuation ring O_K and an admissible affine formal scheme Spf B with smooth pure-d generic fibre, there is a flat finitely presented O_K-algebra A with completion B, smooth generic fibre and pure relative dimension d.",
-      "supplier": "AdicSpacesPartIII",
-      "section": "F0.8 and R2.8"
-    },
-    {
       "slug": "finite-formal-quotients",
       "needs": "For a qcqs admissible formal O_K-scheme with quasiprojective residue special fibre over a complete rank-one valuation ring and an action of a finite group G, the geometric formal quotient exists, is admissible, and its quotient map is finite, with generic fibre the geometric G-quotient.",
       "supplier": "AdicSpacesPartIII",
@@ -4348,13 +4336,13 @@
     },
     {
       "slug": "polystable-uniformization-zigzag",
-      "needs": "For a qcqs admissible formal O_C-scheme with smooth generic fibre over complete algebraically closed C, a finite zigzag of Zariski covers and rig-isomorphisms yields finite formal quotients whose generic maps are G-torsors and whose sources admit polystable rig-isomorphisms, with every model in the zigzag having reduced quasiprojective residue special fibre.",
+      "needs": "For a qcqs admissible formal O_C-scheme with smooth generic fibre over complete algebraically closed C, a finite zigzag of Zariski covers and rig-isomorphisms yields finite formal quotients whose generic maps are G-torsors and whose sources admit polystable rig-isomorphisms. The auxiliary models in this presentation, including the quotient, covering and polystable models, can all be chosen with reduced quasiprojective residue special fibre; this condition is not imposed on the original model.",
       "supplier": "AdicSpacesPartIII",
       "section": "R2.2–R2.8"
     },
     {
       "slug": "finite-branched-covers",
-      "needs": "For a normal characteristic-zero rigid space and a nowhere dense Zariski closed subset, restriction identifies finite normal branched covers étale off that subset with finite étale covers of its complement, naturally under restriction.",
+      "needs": "Let X be a normal rigid space over a complete nonarchimedean field K of characteristic zero and Z⊂X a nowhere dense Zariski closed subset. A finite normal branched cover of X étale off Z is a finite surjective map π:Y→X from a normal rigid space Y such that π is étale over X∖Z and π⁻¹(Z) is nowhere dense in Y. Restriction Y↦Y×_X(X∖Z) is an equivalence from these covers to surjective finite étale maps to X∖Z, naturally under restriction to opens of X.",
       "supplier": "AdicSpacesPartV",
       "section": "RZ.1"
     },
