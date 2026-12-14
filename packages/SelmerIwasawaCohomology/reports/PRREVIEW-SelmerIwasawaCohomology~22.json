@@ -1,0 +1,17 @@
+{
+ "review": {
+  "status": "accepted",
+  "reviewer": "independent-review-PRREVIEW-SelmerIwasawaCohomology~22",
+  "head": "6dc83a914bcb1a8ca9281cc57d3eb8e121156f83",
+  "pr": 5277,
+  "folder": "SelmerIwasawaCohomology",
+  "date": "2026-12-14",
+  "findings": 0,
+  "blocking": 0,
+  "corrections": 0,
+  "format_notes": 1,
+  "notes": "incremental re-review of 16 changed lines since 3d2f4bb. Checked: the four earlier small corrections (all repaired) and the earlier format note (carried as N01); the nine Tau Ceti declarations the changed lines cite, read at the pin with their hypotheses (completedGroupAlgebra.mapRingHom and baseChangeEquiv, seven module-tower declarations); the supplier citations of the changed Needs lines of 3.22, 3.23 and 4.30, resolved on main; the DerivedModuleAlgebra scope sentence on 1.T.1; the title and the live description against this head (they state every change of this folder). The seeded sample fell in changed passages at 3.22 and 4.30, where no source locator changed. Automatic checks of the folder all passed; depcheck 0 problems; Suggested.lean unchanged and elaborates with sorry warnings only. No #check probe: the base-change module's object file is not built on this host.",
+  "text": "2e2a2690bc8a6bb3",
+  "supplier_gaps": "add"
+ }
+}
