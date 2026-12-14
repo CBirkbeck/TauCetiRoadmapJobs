@@ -1,0 +1,17 @@
+{
+ "review": {
+  "status": "needs_changes",
+  "reviewer": "independent-review-PRREVIEW-ReverseMathematics~2",
+  "head": "455843afc4aab6b5c0a496777569342abe7b06a4",
+  "pr": 6049,
+  "folder": "ReverseMathematics",
+  "date": "2026-12-14",
+  "findings": 3,
+  "blocking": 3,
+  "corrections": 6,
+  "format_notes": 5,
+  "notes": "Full review. Sample: all 15 sections 0.1-4.2; neither cited book (Simpson; Dzhafarov-Mummert) could be read legally, so 0 source locators were checked against the text and the statements were checked by computation instead (adversarial table, 22 rows). Findings: Suggested.lean does not build (imports another roadmap's module absent at this head), a set_option, and the Jockusch-Stephan sentence of 1.4 false without X computing A (counterexample computed). 54 supplier citations resolved against SecondOrderArithmetic at its open head and ComputabilityTheory on main; 102 contract names found. Tau Ceti declarations opened at pin f98bd9c. Dependency check: 0 problems. Automatic checks: build failure, set_option and import hits confirmed real; the three choice hits are a format note. Elaboration and the #check pass not possible at this head.",
+  "text": "893f8c2115547a55",
+  "supplier_gaps": "add"
+ }
+}
