@@ -1,0 +1,28 @@
+{
+ "review": {
+  "status": "accepted",
+  "reviewer": "independent-review-PRREVIEW-UniformWildKernelBounds~28",
+  "head": "84083f481ba71502708ea04e786e2fb93fc6513c",
+  "pr": 4629,
+  "folder": "RiemannHypothesisForDirichletLFunctions/UniformWildKernelBounds",
+  "date": "2026-12-14",
+  "findings": 0,
+  "blocking": 0,
+  "corrections": 1,
+  "format_notes": 0,
+  "notes": "review of the change against main: 20 changed lines since 66d1f26. Checked: the ten repointed citations of AutomorphicGaloisRepresentationsPartII opened on main (ids, titles, hypotheses against each use); every supplier citation in the needs lines of 3.20, 3.23, 4.2, 4.4, 4.8 and 5.7 resolved; the record (8 layers, no heading or declaration removed); of the seeded sample only 5.7 holds a changed line, which cites no source; the worker's automatic checks all passed; dependency check 0 problems; Suggested.lean elaborates with no message. One small correction: five single-section citations stay layer citations with no entry in the description (carried over from the previous review, not repaired).",
+  "text": "fc70d055dab92dbc",
+  "supplier_gaps": "add",
+  "carried": {
+   "from": "84083f481ba71502708ea04e786e2fb93fc6513c",
+   "head": "635c80a4b71e11369ab6a8c8e7861f9ba745a5ce",
+   "findings": 1,
+   "lines": 10,
+   "folders": [
+    "RiemannHypothesisForDirichletLFunctions/UniformWildKernelBounds"
+   ],
+   "corrections": true,
+   "onto": "89cbc04fcf1881408d72c9953f36a2f97e681e36"
+  }
+ }
+}
