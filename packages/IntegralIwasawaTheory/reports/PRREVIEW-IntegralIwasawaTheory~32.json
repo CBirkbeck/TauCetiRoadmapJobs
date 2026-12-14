@@ -1,0 +1,17 @@
+{
+ "review": {
+  "status": "accepted",
+  "reviewer": "independent-review-PRREVIEW-IntegralIwasawaTheory~32",
+  "head": "6dc83a914bcb1a8ca9281cc57d3eb8e121156f83",
+  "pr": 5277,
+  "folder": "IntegralIwasawaTheory",
+  "date": "2026-12-14",
+  "findings": 0,
+  "blocking": 0,
+  "corrections": 0,
+  "format_notes": 1,
+  "notes": "incremental re-review of 0 changed lines since 3d2f4bb. The folder is unchanged; this round checked the pull request's title and description against the head: the counts (45 declarations = 25+2+1+17, 35 new units in 16 suppliers, 16 corrected sentences, 8 consumers, 24 README files and eight Lean files), the row for this folder (§4.6, §12.7), the Layer 4 Dependencies sentence and the four Layer 0 proofs in Suggested.lean all agree with the head; no correction. Adversarial rows computed for §12.7 (p=691,n=12; p=5,n=4), §4.6 (#G=1,2,3) and the Layer 0 proofs (n=0, empty index). Seeded sample: no target falls in a changed passage. Automatic checks all passed; Suggested.lean elaborates with 16 sorry warnings only; depcheck 0 problems. Format note N01 (the p=2 Check of §12.7) carried. Brumer 1967 not readable (paywalled), reported to the human reviewers.",
+  "text": "2e2a2690bc8a6bb3",
+  "supplier_gaps": "add"
+ }
+}
