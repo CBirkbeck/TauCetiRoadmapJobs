@@ -1,0 +1,28 @@
+{
+ "review": {
+  "status": "accepted",
+  "reviewer": "independent-review-PRREVIEW-IgusaVarietiesAndTorsionConcentration~11",
+  "head": "279a23c1871475cbd4dfea14b843c6c6ed0b3f86",
+  "pr": 4629,
+  "folder": "IgusaVarietiesAndTorsionConcentration",
+  "date": "2026-12-14",
+  "findings": 0,
+  "blocking": 0,
+  "corrections": 1,
+  "format_notes": 1,
+  "notes": "incremental re-review of 45 changed lines since e08abbd: all in the generated STATUS.md and PROGRESS.md brought in by the merge of main and identical to main's; README.md and Suggested.lean unchanged. Checked: the previous report had no finding; the 17 supplier citations of the pull request's 14 README lines resolved again at this head (six suppliers changed since e08abbd, every cited id and statement kept); adversarial rows recomputed for 0.15-0.16, 3.0f and 4.6; no seeded-sample target falls in a changed passage; automatic checks rerun (all pass; outside-folder lines are the pull request's own folders); depcheck 0 problems; Suggested.lean elaborates with no output; description entry agrees with the head. One small correction and one format note carried on untouched text.",
+  "text": "de86f72f075e74d4",
+  "supplier_gaps": "add",
+  "carried": {
+   "from": "279a23c1871475cbd4dfea14b843c6c6ed0b3f86",
+   "head": "ae29819317daa7299a05091ad8d2cc3368d70c54",
+   "findings": 1,
+   "lines": 16,
+   "folders": [
+    "IgusaVarietiesAndTorsionConcentration"
+   ],
+   "corrections": true,
+   "onto": "8e0cf2e9096222e8d8c9d56589d6f9ddbb0fc25b"
+  }
+ }
+}
