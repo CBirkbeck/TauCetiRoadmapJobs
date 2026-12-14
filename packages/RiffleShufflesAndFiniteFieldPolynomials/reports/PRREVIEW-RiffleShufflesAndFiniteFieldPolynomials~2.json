@@ -1,0 +1,17 @@
+{
+ "review": {
+  "status": "accepted",
+  "reviewer": "independent-review-PRREVIEW-RiffleShufflesAndFiniteFieldPolynomials~2",
+  "head": "ee30c80c348aa5e8088ac6118f6dca41ec4a7e53",
+  "pr": 6060,
+  "folder": "RiffleShufflesAndFiniteFieldPolynomials",
+  "date": "2026-12-14",
+  "findings": 0,
+  "blocking": 0,
+  "corrections": 3,
+  "format_notes": 2,
+  "notes": "review of the change against main: 51 changed lines since d091f12. Checked: the move of standardize and descentSet to PermutationStatistics 1.1 (section read at this head, bodies identical, no cycle); 1.1 and 1.2 recomputed exhaustively for d, q <= 3, n <= 4 with the word-level definitions, 136 pairs, no failure; Stanley2001 Theorem 2.1 and Fulman1998 Description 4 read at their locators; README at the merge base compared item by item, nothing removed; Suggested.lean elaborates with nine sorry warnings only; one-tactic probe closes neither restated theorem; dependency check 0 problems; automatic checks passed. Three small corrections (one on Needs lines the change left pointing at 1.1, two on untouched text) and two format notes.",
+  "text": "24eebfb927380038",
+  "supplier_gaps": "add"
+ }
+}
