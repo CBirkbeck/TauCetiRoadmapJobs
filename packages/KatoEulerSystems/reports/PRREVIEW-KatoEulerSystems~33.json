@@ -1,0 +1,17 @@
+{
+ "review": {
+  "status": "accepted",
+  "reviewer": "independent-review-PRREVIEW-KatoEulerSystems~33",
+  "head": "ff481428ae341779616727817b9928bc307cb3ac",
+  "pr": 3027,
+  "folder": "KatoEulerSystems",
+  "date": "2026-12-14",
+  "findings": 0,
+  "blocking": 0,
+  "corrections": 0,
+  "format_notes": 1,
+  "notes": "review of the change against main: 56 changed lines since 0d4c554. Checked: section 4.1a (the one sampled target the change meets) against Brown-Ghate Theorems 2.3.6, 2.3.8, 3.3.1 and Examples 4.3.2, 4.3.4, Ribet 1981 Theorem 6 and Ribet 1985 section 3 (8 locators read at the text); the commutant argument recomputed (dimensions t^2 and 2t, the inertia element); the three Checks recomputed, the level-38 coefficient against the LMFDB; AutomorphicGaloisRepresentations 5.1 states the ordinary filtration used; record against the merge base intact (9 layers, 4.1a the only new id); overlap and duplication searches found nothing shared; dependency check 0 problems; automatic checks all passed; Suggested.lean elaborates with two sorry warnings only. One format note on untouched text (a proposed name in code font), carried from the previous review.",
+  "text": "bb8ce337781b3479",
+  "supplier_gaps": "add"
+ }
+}
