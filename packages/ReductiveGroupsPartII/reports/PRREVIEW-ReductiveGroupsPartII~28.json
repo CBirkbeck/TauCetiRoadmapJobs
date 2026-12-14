@@ -1,0 +1,26 @@
+{
+ "review": {
+  "status": "accepted",
+  "reviewer": "independent-review-PRREVIEW-ReductiveGroupsPartII~28",
+  "head": "7a67de5b983bdef41cd98a8ffef677b2f4adbbbf",
+  "pr": 3027,
+  "folder": "ReductiveGroupsPartII",
+  "date": "2026-12-14",
+  "findings": 0,
+  "blocking": 0,
+  "corrections": 0,
+  "format_notes": 1,
+  "notes": "incremental re-review of 37 changed lines since f9436a3: the change touches only the generated STATUS.md and PROGRESS.md, which equal main's; README.md and Suggested.lean unchanged. Checked: the four citations of ReductiveGroups §9D.10 re-resolved at this head (id still free on main); the pull request's sentence on this roadmap against the head; no path changed outside the pull request's own roadmap folders; automatic checks all passed; depcheck 0 problems; Suggested.lean elaborates with 11 sorry warnings only. None of the 15 sampled targets lies in a changed passage. D01 stands; previous N01 written again. [Tits] not readable legally (for the human reviewers).",
+  "deferred": [
+   {
+    "id": "D01",
+    "severity": "",
+    "title": "C01: the point is right.",
+    "where": "the pull request description, once room is made under its 47,311-character limit",
+    "raised": "PRREVIEW-ReductiveGroupsPartII~24"
+   }
+  ],
+  "text": "00c5f314fffa843b",
+  "supplier_gaps": "add"
+ }
+}
