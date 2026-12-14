@@ -1,0 +1,17 @@
+{
+ "review": {
+  "status": "accepted",
+  "reviewer": "independent-review-PRREVIEW-IdelicReciprocityCountsAndCyclotomicClassGroups~34",
+  "head": "84083f481ba71502708ea04e786e2fb93fc6513c",
+  "pr": 4629,
+  "folder": "ShortGRH/IdelicReciprocityCountsAndCyclotomicClassGroups",
+  "date": "2026-12-14",
+  "findings": 0,
+  "blocking": 0,
+  "corrections": 0,
+  "format_notes": 1,
+  "notes": "review of the change against main: 2 changed lines since 66d1f26. The one changed sentence (9.1, comparison paragraph: Layer AG2.0 -> §AG2.0.4 of AutomorphicGaloisRepresentationsPartII) was read against that section as on main and at this head (identical); the dictionary chi_theta, a_tau = -n_tau, iota^-1 and the geometric Artin normalisation were recomputed in general and on K = Q(i), l = 3. The 8 cross-roadmap citations of 9.1 resolve. No sampled target lies in the changed passage and no locator is flagged unverified, so no source locator was read. Automatic checks all passed; depcheck 29 roadmaps, 127 edges, 0 problems; Suggested.lean (unchanged, no declarations) elaborates with exit 0 and no output. 11 layers kept. One format note on untouched text; one false positive of the signature extractor set aside; scope question ([ShortProof] is a Lean repository) left to the human reviewers, unchanged from main.",
+  "text": "dc47080aefc8a6a5",
+  "supplier_gaps": "add"
+ }
+}
