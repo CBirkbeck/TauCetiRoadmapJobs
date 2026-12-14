@@ -10,7 +10,7 @@ venue = "Invent. Math. 237 (2024), no. 1"
 doi = "10.1007/s00222-024-01258-0"
 arxiv = "2003.14344v2"
 locator_scheme = "section"
-locator = "§2.2–§2.9 with equations (2.1)–(2.6), arXiv v2 pages 10–13"
+locator = "§2.2–§2.9 with equations (2.1)–(2.6), arXiv v2 pages 10–13; the proof of Theorem G.2 (Appendix G)"
 url = "https://arxiv.org/abs/2003.14344v2"
 fetched_from = "https://arxiv.org/pdf/2003.14344v2"
 fetched_at = "2026-12-14T14:31:43Z"
@@ -19,7 +19,7 @@ licence_class = "open-repository"
 status = "certified"
 accessed = "2026-12-14"
 version_note = "arXiv v2; numbering read from this version, the published version not compared"
-cited_for = ["Target 1.1 (inward-normal sign convention, §2.8)", "Target 1.4 (entropy, (2.5)–(2.6))", "Target 1.5 (backward heat kernel of the Gaussian area, (2.1))", "Target 2.1 (self-shrinker, (2.4))", "Target 2.2 (the round shrinker, §2.7)", "Target 3.1 (integral Brakke flow, §2.4)", "Target 3.4 (convergence of Brakke flows, §2.6)", "Target 4.2 (Gaussian density ratio and density, (2.1)–(2.3))", "Targets 4.3–4.4 (unit-regular and cyclic, §2.6)", "Targets 5.1–5.3 (classical flow, heat boundary, weak set flow, level set flow by iterated removal, §2.2–§2.3)"]
+cited_for = ["Target 1.1 (inward-normal sign convention, §2.8)", "Target 1.4 (entropy, (2.5)–(2.6))", "Target 1.5 (backward heat kernel of the Gaussian area, (2.1))", "Target 2.1 (self-shrinker, (2.4))", "Target 3.1 (integral Brakke flow, §2.4; first variation without singular part, verified in the proof of Theorem G.2)", "Target 3.4 (convergence of Brakke flows, §2.6)", "Target 4.2 (Gaussian density ratio and density, (2.1)–(2.3))", "Targets 4.3–4.4 (unit-regular and cyclic, §2.6)", "Targets 5.1–5.3 (classical flow, heat boundary, weak set flow, its form on the time domain ℝ after the definition, level set flow by iterated removal, §2.2–§2.3)"]
 
 [[source]]
 id = "CCMS2021"
@@ -158,7 +158,7 @@ licence_class = "open-repository"
 status = "certified"
 accessed = "2026-12-14"
 version_note = "arXiv v3; numbering read from this version"
-cited_for = ["Target 5.4 (outer and inner flows, display (2) and the remark after it)", "Target 5.5 (fattening time and discrepancy time, Definitions 1–2)"]
+cited_for = ["Target 5.4 (outer and inner flows, display (2) and the remark after it)", "Target 5.5 (fattening time, Definition 1, stated there for compact smoothly embedded hypersurfaces; discrepancy time, Definition 2)"]
 
 [[source]]
 id = "HershkovitsWhiteAvoidance"
@@ -187,7 +187,7 @@ year = 2009
 venue = "Ann. of Math. 175 (2012), no. 2"
 arxiv = "0908.3788v1"
 locator_scheme = "equation"
-locator = "Equations (0.1)–(0.3) and (0.5)–(0.6) and the definition of a tangent flow in §0, arXiv v1 pages 2–4"
+locator = "Equations (0.1)–(0.3) and (0.5)–(0.6), the shrinking spheres before (0.3) and the definition of a tangent flow in §0, arXiv v1 pages 2–4"
 url = "https://arxiv.org/abs/0908.3788v1"
 fetched_from = "https://arxiv.org/pdf/0908.3788v1"
 fetched_at = "2026-12-14T14:37:31Z"
@@ -196,7 +196,7 @@ licence_class = "open-repository"
 status = "certified"
 accessed = "2026-12-14"
 version_note = "arXiv v1; numbering read from this version, the published version not compared"
-cited_for = ["Target 1.1 (outward-normal sign convention, (0.1)–(0.2))", "Target 1.4 (entropy (0.6))", "Target 1.5 (Gaussian area, (0.5))", "Target 2.1 (self-shrinker, (0.3))", "Target 3.5 (tangent flow, page 3)"]
+cited_for = ["Target 1.1 (outward-normal sign convention, (0.1)–(0.2))", "Target 1.4 (entropy (0.6))", "Target 1.5 (Gaussian area, (0.5))", "Target 2.1 (self-shrinker, (0.3))", "Target 2.2 (the shrinking spheres of radius √(−2nt) about the origin, §0 before (0.3))", "Target 3.5 (tangent flow, page 3)"]
 
 [[source]]
 id = "HaslhoferKleinerSurgery"
@@ -235,7 +235,7 @@ licence_class = "open-repository"
 status = "certified"
 accessed = "2026-12-14"
 version_note = "arXiv v2; numbering read from this version"
-cited_for = ["Target 6.2 (α-Andrews condition, Definition 1.1)"]
+cited_for = ["Target 6.2 (α-Andrews condition with balls of radius at least α/H, Definition 1.1)"]
 
 [[source]]
 id = "DanielsHolgate2022"
@@ -264,7 +264,7 @@ title = "Equality of the usual definitions of Brakke flow"
 year = 2017
 arxiv = "1705.08789v1"
 locator_scheme = "theorem"
-locator = "Definition of Brakke flow (B1)–(B5), Definitions 2.1 and 2.5 and the Main Result, arXiv v1 pages 2–3"
+locator = "Definition of Brakke flow (B1)–(B5), the generalised mean curvature vector in the Notation of §1, Definitions 2.1 and 2.5 and the Main Result, arXiv v1 pages 2–6"
 url = "https://arxiv.org/abs/1705.08789v1"
 fetched_from = "https://arxiv.org/pdf/1705.08789v1"
 fetched_at = "2026-12-14T14:37:58Z"
@@ -273,7 +273,7 @@ licence_class = "open-repository"
 status = "certified"
 accessed = "2026-12-14"
 version_note = "arXiv v1"
-cited_for = ["Target 3.1 (equivalent formulations of the Brakke inequality, (B1)–(B5) and the Main Result)"]
+cited_for = ["Target 3.1 (equivalent formulations of the Brakke inequality, (B1)–(B5) and the Main Result; mean curvature vector representing the whole first variation, Notation and Definition 2.5)"]
 
 [[source]]
 id = "White2009"
@@ -284,7 +284,7 @@ venue = "Duke Math. J. 148, no. 1 (2009), 41-62"
 doi = "10.1215/00127094-2009-019"
 arxiv = "0805.2003v2"
 locator_scheme = "section"
-locator = "§4.1 (Definition), §4.2 (Theorem, with the convergence (30)–(31)) and §4.5 (Corollary), arXiv v2"
+locator = "§4.1 (Definition), §4.2 (Theorem, with the convergence (30)–(31)), the proof of Lemma 4.3 and §4.5 (Corollary), arXiv v2"
 url = "https://arxiv.org/abs/0805.2003v2"
 fetched_from = "https://arxiv.org/pdf/0805.2003v2"
 fetched_at = "2026-12-14T14:38:04Z"
@@ -293,7 +293,7 @@ licence_class = "open-repository"
 status = "certified"
 accessed = "2026-12-14"
 version_note = "arXiv v2; numbering read from this version"
-cited_for = ["Target 3.4 (almost-every-time variant of convergence, §4.2 (30)–(31))", "Target 3.5 (blow-up flows, §4)", "Target 4.4 (mod-2 flat chain form of cyclicity, §4.1; odd numbers of half-planes, §4.5)"]
+cited_for = ["Target 3.1 (first variation without singular part, recalled in the proof of Lemma 4.3)", "Target 3.4 (almost-every-time variant of convergence, §4.2 (30)–(31))", "Target 3.5 (blow-up flows, §4)", "Target 4.4 (mod-2 flat chain form of cyclicity, §4.1; odd numbers of half-planes, §4.5)"]
 
 [[source]]
 id = "CHHW2022"
@@ -303,7 +303,7 @@ year = 2019
 venue = "Invent. Math. 229 (2022), no. 1"
 arxiv = "1910.00639v4"
 locator_scheme = "theorem"
-locator = "Definitions 1.1, 1.3, 1.4 and 1.16, equation (7) with footnote 3, §1.1 and §2, arXiv v4 pages 2–22"
+locator = "Definitions 1.1, 1.3, 1.4 and 1.16, equation (7) with footnote 3, §1.1 and §2, arXiv v4 pages 2–22; Corollary 4.5 and Theorem 6.5"
 url = "https://arxiv.org/abs/1910.00639v4"
 fetched_from = "https://arxiv.org/pdf/1910.00639v4"
 fetched_at = "2026-12-14T14:38:11Z"
@@ -312,7 +312,7 @@ licence_class = "open-repository"
 status = "certified"
 accessed = "2026-12-14"
 version_note = "arXiv v4; numbering read from this version"
-cited_for = ["Target 1.2 (parabolic dilation of a Brakke flow, equation (7) and footnote 3)", "Target 1.3 (ancient flow, Definition 1.1)", "Target 3.1 (Ilmanen's form of the Brakke inequality, §2 equation (33))", "Target 3.5 (tangent flow, §2 page 22; blowdown limit, Definition 1.3)", "Target 3.6 (comparison on negative times, Definition 1.4; neck singularity, Definition 1.16)", "Target 4.1 (area ratios from finite entropy, footnote 13)", "Target 4.2 (Gaussian density, (34)–(36))", "Target 4.3 (unit-regular, §2 page 22; backwardly regular form, §1.1)"]
+cited_for = ["Target 1.2 (parabolic dilation of a Brakke flow, equation (7) and footnote 3)", "Target 1.3 (ancient flow, Definition 1.1; extinction time of an ancient Brakke flow, §1.1; eternal and immortal as T_e = ∞, Corollary 4.5 and Theorem 6.5)", "Target 3.1 (Ilmanen's form of the Brakke inequality, §2 equation (33))", "Target 3.5 (tangent flow, §2 page 22; blowdown limit, Definition 1.3)", "Target 3.6 (comparison on negative times, Definition 1.4; inward and outward neck singularities of a level set flow, Definition 1.16)", "Target 4.1 (area ratios from finite entropy, footnote 13)", "Target 4.2 (Gaussian density, (34)–(36))", "Target 4.3 (unit-regular, §2 page 22; backwardly regular form, §1.1)"]
 
 [[source]]
 id = "Andrews2012"
