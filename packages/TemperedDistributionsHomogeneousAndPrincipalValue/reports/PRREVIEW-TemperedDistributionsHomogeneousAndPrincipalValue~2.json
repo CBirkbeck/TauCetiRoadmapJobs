@@ -1,0 +1,17 @@
+{
+ "review": {
+  "status": "accepted",
+  "reviewer": "independent-review-PRREVIEW-TemperedDistributionsHomogeneousAndPrincipalValue~2",
+  "head": "9018b180d86bb6899b664bbe0fbd69ab7250d8fb",
+  "pr": 5880,
+  "folder": "TemperedDistributionsHomogeneousAndPrincipalValue",
+  "date": "2026-12-14",
+  "findings": 0,
+  "blocking": 0,
+  "corrections": 1,
+  "format_notes": 0,
+  "notes": "incremental re-review of 79 changed lines since d5ba371. The previous review had no finding; its two small corrections and two format notes are all repaired. Checked: every changed passage; 9 cross-roadmap citations resolved (HilbertTransformOnTheLine 1.1 and Layers 1 and 3, ConjugateFunctionAndFiniteHilbertTransform, RadonTransform, WaveEquationsOnLorentzianManifolds, RieszDistributionsAndFractionalIntegralsOnMatrixCones at their open heads; RelativisticQuantumFieldTheory 6.7 and NoncompactQuantumSymmetry M4.Riesz on main), with the convention, the planar constant and the residues recomputed (adversarial table, 5 rows with values). No statement changed; Suggested.lean changes are docstrings only and it elaborates with 25 sorry warnings and nothing else. Dependency check: 0 problems, no UPWARD or CYCLE. No change outside the folder against the base. Source locators: none changed, none readable legally (as in the previous review, flagged to the human reviewers). One automatic form check set aside as a false positive (section comment over the #check block). One small correction: the description does not mention the new citation of HilbertTransformOnTheLine 1.1 in 3.1.",
+  "text": "2829f6d57fa5ac7d",
+  "supplier_gaps": "add"
+ }
+}
