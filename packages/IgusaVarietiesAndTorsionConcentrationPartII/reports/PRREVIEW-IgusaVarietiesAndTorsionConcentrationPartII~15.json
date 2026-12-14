@@ -1,0 +1,28 @@
+{
+ "review": {
+  "status": "accepted",
+  "reviewer": "independent-review-PRREVIEW-IgusaVarietiesAndTorsionConcentrationPartII~15",
+  "head": "bdfdddf970240ac3437fc642177777f26aa42da4",
+  "pr": 4856,
+  "folder": "IgusaVarietiesAndTorsionConcentrationPartII",
+  "date": "2026-12-14",
+  "findings": 0,
+  "blocking": 0,
+  "corrections": 2,
+  "format_notes": 2,
+  "notes": "incremental re-review of 59 changed lines since a3c0f35: the change is the merge of main, which brings the generated STATUS.md and PROGRESS.md (equal to main's); README.md and Suggested.lean are unchanged and the pins have not moved. Checked: the previous remarks (C01, N01, N02, none repaired, none blocking); the statements the status text cites (§8.8(a), §8.8(b), §8.5(1)) with computed instances and against the pinned Tau Ceti declarations, which prove §8.8 (new small correction C02); the seeded sample (no target in a changed passage); the description against the head; changes outside the folder (only the pull request's own 51 folders); the automatic checks (all passed), the dependency check (0 problems) and the elaboration of Suggested.lean (two sorry warnings only).",
+  "text": "ff1fd5f0428154ea",
+  "supplier_gaps": "add",
+  "carried": {
+   "from": "bdfdddf970240ac3437fc642177777f26aa42da4",
+   "head": "03c8f2e8047b3534c36893f73eeb8781d92590a3",
+   "findings": 2,
+   "lines": 102,
+   "folders": [
+    "IgusaVarietiesAndTorsionConcentrationPartII"
+   ],
+   "corrections": true,
+   "onto": "acaa6a1c06e52eaa076b6a323aa4695c9cba7188"
+  }
+ }
+}
