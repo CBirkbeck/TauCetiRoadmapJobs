@@ -1,0 +1,17 @@
+{
+ "review": {
+  "status": "accepted",
+  "reviewer": "independent-review-PRREVIEW-CongruenceSpectralGap~22",
+  "head": "a2703e5d0b090c8f4501796b0c132715e8ce6432",
+  "pr": 4856,
+  "folder": "CongruenceSpectralGap",
+  "date": "2026-12-14",
+  "findings": 0,
+  "blocking": 0,
+  "corrections": 0,
+  "format_notes": 2,
+  "notes": "incremental re-review of 0 changed lines since a3c0f35. This round checked the pull request's title and live description against the head: 107+21=128 and 128+21=149; 106 new units in 27 suppliers recounted row by row; 51 README and 8 Lean files against the merge base; 6 contracts that stay declared; the paragraph on this folder (gap:form-rayleigh-core closed by §0.4, 5 gap tokens at the merge base, 0 at head; four other gaps cited as AutomorphicFormsOnReductiveGroups §4.7 and AL.3.3.9, AL.3.3.10, AL.3.6.4, AL.3.9.7); the previous C01 (the sentence on #4186, #4189, #4349) is repaired in the live text. Supplier lines changed since a3c0f35 in AutomorphicSpectralTheory and SmoothRepresentationsOfLocalGroups do not touch the units cited here. Adversarial row for §0.4 computed on a multiplication operator. Dependency check: 0 problems, no UPWARD or CYCLE. Automatic checks of the folder pass; Suggested.lean elaborates with three sorry warnings only. Two format notes carried (line-number locators in 29 lines; §0.5 could name Set.clippedBottom). No seeded-sample locator re-read: no statement changed. lrs95 not verifiable (paywalled, uncertified).",
+  "text": "d77409656abac397",
+  "supplier_gaps": "add"
+ }
+}
