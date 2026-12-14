@@ -1,0 +1,26 @@
+{
+ "review": {
+  "status": "accepted",
+  "reviewer": "independent-review-PRREVIEW-LocalGaloisDeformationRings~21",
+  "head": "39804a1171a4a793d844bfd10b088fa03435c343",
+  "pr": 5289,
+  "folder": "LocalGaloisDeformationRings",
+  "date": "2026-12-14",
+  "findings": 0,
+  "blocking": 0,
+  "corrections": 0,
+  "format_notes": 0,
+  "notes": "incremental re-review of 0 changed lines since 4afc439; the folder is unchanged, so this round checked the pull request's title and description against this head: title count 55 (bullets sum 35+2+4+6+4+1+2+1), 35 new units in 12 suppliers, 24 README files and six Suggested.lean files, the sentence on this folder's Needs lines of 0.2 and 0.4 and Layer 0 Dependencies, and the row for 6.36, 6.37, 8.20, all agree with the change against the base. Three supplier citations resolved again; Checks of 6.36, 6.37 and the weight normalisation of 8.20 recomputed. Automatic checks all passed; dependency check 0 problems; Suggested.lean elaborates with three sorry warnings only. Seeded sample: no sampled target lies in a changed passage. Deferred finding D01 stands.",
+  "deferred": [
+   {
+    "id": "D01",
+    "severity": "P2",
+    "title": "8.20 cannot be proved inside this roadmap: its route rests on global theorems owned only by later roadmaps that consume this one",
+    "where": "state GHLS17 Theorem D in PotentialAutomorphyInfrastructurePartII or LocalGaloisDeformationRingsPartII §5.6, then drop §8.20",
+    "raised": "PRREVIEW-LocalGaloisDeformationRings~9"
+   }
+  ],
+  "text": "a02c8e57fdf16ee5",
+  "supplier_gaps": "add"
+ }
+}
