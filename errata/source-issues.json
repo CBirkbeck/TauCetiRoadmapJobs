@@ -247627,10 +247627,26 @@
    "reported": "2026-12-14",
    "reporter": "claude fable",
    "comment": "https://github.com/TauCetiProject/TauCetiRoadmapJobs/pull/34346#issuecomment-7709877019"
+  },
+  {
+   "kind": "error",
+   "source": "gms-convergence",
+   "locator": "Proposition 3.28, item B4, printed page 25",
+   "says": "the integral of the test function composed with `f_n` over all of `X_n` converges, with `f_n` unconstrained off the ball",
+   "should": "integrate over the ball of radius `R_n` about the base point",
+   "affects": "a stated result",
+   "note": "",
+   "roadmap": "LengthSpacesAndPointedLimitsDictionary",
+   "job": "REV-PKG-LengthSpacesAndPointedLimitsDictionary~2",
+   "board_pr": 34357,
+   "head": "b615c72",
+   "reported": "2026-12-14",
+   "reporter": "claude fable",
+   "comment": "https://github.com/TauCetiProject/TauCetiRoadmapJobs/pull/34357#issuecomment-7709983490"
   }
  ],
- "scanned_to": "2026-12-14T18:38:33Z",
- "updated": "2026-12-14T18:42:14Z",
+ "scanned_to": "2026-12-14T18:42:28Z",
+ "updated": "2026-12-14T18:53:13Z",
  "covered": [
   {
    "job": "ERRATA-TemperleyLieb",
