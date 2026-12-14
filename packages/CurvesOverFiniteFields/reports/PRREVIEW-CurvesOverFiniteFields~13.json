@@ -1,0 +1,17 @@
+{
+ "review": {
+  "status": "accepted",
+  "reviewer": "independent-review-PRREVIEW-CurvesOverFiniteFields~13",
+  "head": "279a23c1871475cbd4dfea14b843c6c6ed0b3f86",
+  "pr": 4629,
+  "folder": "CurvesOverFiniteFields",
+  "date": "2026-12-14",
+  "findings": 0,
+  "blocking": 0,
+  "corrections": 0,
+  "format_notes": 0,
+  "notes": "incremental re-review of 60 changed lines since 0c812c7. The previous review had no finding; its small correction C01 is repaired (2.4 Needs line cites EllipticCurves §3.5, 4.1 and the docstring of isSupersingular_iff_isSupersingular_weilPolynomial cite §3.3). Checked: the three changed citations against EllipticCurves §§3.3 and 3.5 at this head and the Tau Ceti declaration at the pin; computed instances for the trace recursion and the supersingularity criterion; STATUS.md and PROGRESS.md equal main's; automatic checks all passed; depcheck 0 problems; Suggested.lean elaborates with 22 sorry warnings only; description read against the head. Seeded sample lies in untouched text and was not re-checked against sources.",
+  "text": "a9cc23ced2a7d928",
+  "supplier_gaps": "add"
+ }
+}
