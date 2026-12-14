@@ -1,0 +1,17 @@
+{
+ "review": {
+  "status": "accepted",
+  "reviewer": "independent-review-PRREVIEW-SuccessiveMinima~2",
+  "head": "84083f481ba71502708ea04e786e2fb93fc6513c",
+  "pr": 4629,
+  "folder": "SuccessiveMinima",
+  "date": "2026-12-14",
+  "findings": 0,
+  "blocking": 0,
+  "corrections": 3,
+  "format_notes": 1,
+  "notes": "review of the change against main: 24 changed lines since 66d1f26. The change adds eleven section headings in Layer 1 (1.1-1.11) and repoints one scope bullet; the folder is identical to the head the previous review read, which had no finding. Checked: the sampled sections 1.1-1.11 with recomputed Checks (adversarial table), 8 source locators in Evertse2023 and Henk2002 (Cassels not readable), 24 Tau Ceti declarations at the pin, citations of Layer 1 from other roadmaps, the overlap with the other open pull request touching the folder (merges cleanly), the dependency check (0 problems, no UPWARD or CYCLE), elaboration of Suggested.lean (exit 0, only sorry warnings). Three small corrections on untouched text (items the pinned Tau Ceti proves are not named; Suggested.lean restates them; one multiplicative lemma name) and one format note; ten flagged Mathlib names set aside as false positives; one licence fact for the human reviewers.",
+  "text": "dc47080aefc8a6a5",
+  "supplier_gaps": "add"
+ }
+}
