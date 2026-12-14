@@ -1,0 +1,17 @@
+{
+ "review": {
+  "status": "accepted",
+  "reviewer": "independent-review-PRREVIEW-InstantonFloerTheory~16",
+  "head": "36aec1b7930d12e17d34d5b146522217d9140afe",
+  "pr": 4352,
+  "folder": "InstantonFloerTheory",
+  "date": "2026-12-14",
+  "findings": 0,
+  "blocking": 0,
+  "corrections": 0,
+  "format_notes": 1,
+  "notes": "incremental re-review of 54 changed lines since 22651bd; all of them arrived by merging main (the deck generator's +8 index moved from 0.4 to 3.3, five supplier citations by layer id). Checked: the index value recomputed on S1xY from the closed formula (8) and the half-period (4), the U/T grading and action arithmetic of 10.3 against dfl07032 section 7.1 and Definition 7.4, the 0.4/3.3 needs lines (no cycle), 17 supplier citations resolved at this head, 4 Mathlib declarations at the pin, 3 source locators in dfl07032; the previous review had no findings; pull request text agrees with the head; dependency check 0 problems; automatic checks all passed; Suggested.lean elaborates with no output; Donaldson's book not readable.",
+  "text": "3d6dc70ee1a5ede4",
+  "supplier_gaps": "add"
+ }
+}
