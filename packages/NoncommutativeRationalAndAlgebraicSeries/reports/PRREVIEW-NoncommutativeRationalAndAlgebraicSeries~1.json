@@ -1,0 +1,17 @@
+{
+ "review": {
+  "status": "needs_changes",
+  "reviewer": "independent-review-PRREVIEW-NoncommutativeRationalAndAlgebraicSeries~1",
+  "head": "abb8bafab39c4b7aa9a03efb2ef4d5df04db1d14",
+  "pr": 6060,
+  "folder": "NoncommutativeRationalAndAlgebraicSeries",
+  "date": "2026-12-14",
+  "findings": 2,
+  "blocking": 2,
+  "corrections": 2,
+  "format_notes": 2,
+  "notes": "Full review. R01 (P1): bijOn_bracketing_sTrees is false at n = 0, m = 1 (natural subtraction), refuted by elaboration. R02 (P2): the scope sentence that Stanley's rational and algebraic languages differ from regular and context-free languages 'over fields' fails over finite fields and has no witness for the algebraic half. Sample: all 15 sampled targets recomputed by hand (adversarial table, 24 rows); none of their EC2 locators could be checked because EC2 is not legally readable (numbers and pages agree with the Axiom docstrings at commit 21382f1). 15 cross-roadmap citations resolved at the head; Mathlib and Tau Ceti names opened at the pins. Automatic checks all passed; Suggested.lean elaborates with 50 sorry warnings and no error; the one-tactic probe closed none of the 50 theorems; dependency check 0 problems. Left to the human reviewers: EC2 untested, the arrangement by sections of EC2 Chapter 6, reuse of Axiom statements (Apache-2.0).",
+  "text": "fa214d01c0307c33",
+  "supplier_gaps": "add"
+ }
+}
