@@ -1,0 +1,28 @@
+{
+ "review": {
+  "status": "accepted",
+  "reviewer": "independent-review-PRREVIEW-ArithmeticStatisticsPartII~15",
+  "head": "279a23c1871475cbd4dfea14b843c6c6ed0b3f86",
+  "pr": 4629,
+  "folder": "ArithmeticStatisticsPartII",
+  "date": "2026-12-14",
+  "findings": 0,
+  "blocking": 0,
+  "corrections": 1,
+  "format_notes": 0,
+  "notes": "incremental re-review of 77 changed lines since 87bbd45. Checked: the new §1.6 unit on variable-change naturality of the explicit two-descent (cubic identity, transport of mu on and off the two-torsion, norm, localRes, local conditions and selmerGroup₂, both Checks recomputed) against the pinned Tau Ceti XSubT, LocalCondition, SelmerGroup and Affine/Point/VariableChange files and Mathlib IsCharNeTwoNF; its use in §1.7 with u = 1/6; the scope bullet and three contract sentences; duplication search in Tau Ceti, EllipticCurves and the open roadmaps; the previous small correction (repaired); the pull request's paragraph on this folder (matches). Automatic checks all passed; depcheck 0 problems; Suggested.lean unchanged, elaborates with nine sorry warnings only. One small correction (wording of the second Check: u^2 = ±1/2 over an algebraic closure).",
+  "text": "a9cc23ced2a7d928",
+  "supplier_gaps": "add",
+  "carried": {
+   "from": "279a23c1871475cbd4dfea14b843c6c6ed0b3f86",
+   "head": "305b6ad2a314517c07a53aae1d178a6f522bbea7",
+   "findings": 1,
+   "lines": 2,
+   "folders": [
+    "ArithmeticStatisticsPartII"
+   ],
+   "corrections": true,
+   "onto": "64330fecbefd7e5094d08597ecf4503b94395fe7"
+  }
+ }
+}
