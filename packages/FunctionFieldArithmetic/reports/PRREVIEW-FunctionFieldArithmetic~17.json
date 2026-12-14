@@ -1,0 +1,17 @@
+{
+ "review": {
+  "status": "accepted",
+  "reviewer": "independent-review-PRREVIEW-FunctionFieldArithmetic~17",
+  "head": "17bb72ade3fdd06af3e9a8d3fa5aed65fbe31c8a",
+  "pr": 6292,
+  "folder": "FunctionFieldArithmetic",
+  "date": "2026-12-14",
+  "findings": 0,
+  "blocking": 0,
+  "corrections": 5,
+  "format_notes": 2,
+  "notes": "review of the change against main: 491 changed lines since c50442c, then checked: the statements and Checks of the new sections 1.3, 4.11, 5.7a, 6.10 and 6.11, recomputed in an adversarial table; the rewired needs of 6.4 and 7.1 (no cycle) and the changed build guide, Dependencies, Scope and contracts (no layer or item removed or renumbered); all 18 supplier citations of the changed sections and the 14 comparison citations, resolved; pinned Tau Ceti and Mathlib declarations opened; the sampled targets the change touches (4.5, 6.4, 7.6) against Conrad, Morris I and Feng-Yun-Zhang; overlap with AlgebraicCurves, AutomorphicLFunctionsAndLocalFactors and GlobalFields; source independence of the changed passages. Suggested.lean unchanged, elaborates with 16 sorry warnings only; depcheck 0 problems. One TeX-syntax hit set aside (inside a fenced code block). No P1/P2 findings. Corrections: C01 no source locators in the new sections; C02 6.10 re-derives AdelicAlgebraicGroups 2.3 finite-covolume unimodularity; C03 4.11 conductor exponent is the pinned characterConductorExp for R = C; C04 the description omits ReductiveGroups as a new supplier; C05 untouched 5.1 names a nonexistent Tau Ceti lemma. Format notes: N01 J_F used for two objects; N02 Needs lines omit Check-only uses.",
+  "text": "abb98932bf7665fd",
+  "supplier_gaps": "add"
+ }
+}
