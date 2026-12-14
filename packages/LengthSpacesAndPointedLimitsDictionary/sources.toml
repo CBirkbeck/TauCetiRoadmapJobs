@@ -17,7 +17,7 @@ licence_class = "open-repository"
 status = "certified"
 accessed = "2026-12-14"
 version_note = "arXiv v1 read (same file as the OptimalTransport manifest's gms-convergence); numbering from arXiv v1"
-cited_for = ["1.1", "1.6", "2.3"]
+cited_for = ["1.1", "1.6"]
 
 [[source]]
 id = "bps-noncollapsed"
@@ -55,7 +55,7 @@ licence_class = "open-repository"
 status = "certified"
 accessed = "2026-12-14"
 version_note = "arXiv v2 (29 Dec 2022) read; numbering from arXiv v2, not checked against Acta Math. 232 (2024), no. 2"
-cited_for = ["1.2", "1.3", "1.5", "2.1", "2.2", "2.3", "2.4", "3.5", "Downstream consumers"]
+cited_for = ["1.3", "1.5", "2.2", "2.3", "2.4", "3.5", "Scope and ownership", "Downstream consumers"]
 
 [[source]]
 id = "mohsen-tangent-groupoid"
@@ -74,7 +74,7 @@ licence_class = "open-repository"
 status = "certified"
 accessed = "2026-12-14"
 version_note = "arXiv v2 (2 Sep 2024) read; numbering from arXiv v2, not checked against Duke Math. J. 173 (2024), no. 16"
-cited_for = ["1.3", "2.2", "5.1", "5.2", "5.3", "Downstream consumers"]
+cited_for = ["1.3", "2.2", "5.1", "5.2", "5.3", "Scope and ownership", "Downstream consumers"]
 
 [[source]]
 id = "szekelyhidi-kerd"
@@ -188,7 +188,7 @@ licence_class = "open-repository"
 status = "certified"
 accessed = "2026-12-14"
 version_note = "latest arXiv version on 2026-12-14 (v2, 6 Sep 2023) read through OCR; numbering not checked against Forum Math. Pi 12 (2024), e2"
-cited_for = ["4.1", "4.2", "4.3", "Downstream consumers"]
+cited_for = ["4.1", "4.3", "Downstream consumers"]
 
 [[source]]
 id = "lafont-ruffoni"
@@ -242,7 +242,7 @@ licence_class = "author-page"
 status = "certified"
 accessed = "2026-12-14"
 version_note = "authors' draft of 6 February 2019 read, from Davide Barilari's page; numbering from that draft, not checked against Cambridge Studies in Advanced Mathematics 181 (2020)"
-cited_for = ["5.1", "5.2", "5.3", "5.4", "Scope and ownership"]
+cited_for = ["5.1", "5.2", "5.3", "5.4"]
 
 [[source]]
 id = "ketterer-cones"
