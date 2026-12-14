@@ -1,0 +1,28 @@
+{
+ "review": {
+  "status": "accepted",
+  "reviewer": "independent-review-PRREVIEW-ArithmeticGaloisRepresentations~49",
+  "head": "17bb72ade3fdd06af3e9a8d3fa5aed65fbe31c8a",
+  "pr": 6292,
+  "folder": "ArithmeticGaloisRepresentations",
+  "date": "2026-12-14",
+  "findings": 0,
+  "blocking": 0,
+  "corrections": 4,
+  "format_notes": 3,
+  "notes": "review of the change against main: 359 changed lines since c50442c. Checked the six new sections (1.18, 1.19, 2.8, 2.9, 2.10, 5.13a), the addition to 7.4, pointer sentences, scope, Dependencies and supplier contracts; every new statement and Check recomputed (15 table rows); 14 supplier citations resolved on main or at this head; the previous review's finding (two-way supply with PadicHodgeTheory) is repaired. Seeded sample: 2.10 in the changed text, locators of 1.9 and 2.2 read; 4 source locators read, one source error recorded (Calegari-Geraghty 2018, 8.4). Automatic checks all passed; dependency check 0 problems; Suggested.lean (unchanged) elaborates with 20 sorry warnings only. Four small corrections (no source locators in the new sections; two description sentences; the virtual-class pointer to ArtinRepresentations 1.6) and three format notes, none blocking.",
+  "text": "65b26e37ef6ffe35",
+  "supplier_gaps": "add",
+  "carried": {
+   "from": "17bb72ade3fdd06af3e9a8d3fa5aed65fbe31c8a",
+   "head": "88ee5708bd22ec07620ed9fda3e9a9b5ec4ef3fc",
+   "findings": 4,
+   "lines": 20,
+   "folders": [
+    "ArithmeticGaloisRepresentations"
+   ],
+   "corrections": true,
+   "onto": "6e33a2d9136c35e469c99ea108b650e9ddc1dffb"
+  }
+ }
+}
