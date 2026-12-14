@@ -1,0 +1,17 @@
+{
+ "review": {
+  "status": "needs_changes",
+  "reviewer": "independent-review-PRREVIEW-StieltjesTransform~1",
+  "head": "9a7a8dccd83aec2a14dd414ca95b9a1cfd0a9ab0",
+  "pr": 6096,
+  "folder": "StieltjesTransform",
+  "date": "2026-12-14",
+  "findings": 2,
+  "blocking": 2,
+  "corrections": 6,
+  "format_notes": 1,
+  "notes": "Full review. All 15 sampled targets and every other statement recomputed by hand (values in the adversarial table); no source locator could be checked against its text, since none of Widder, Zayed, King, Debnath-Bhatta is legally readable. 9 supplier citations resolved at the open heads and on main; pinned Tau Ceti and Mathlib declarations opened; dependency check 0 problems; automatic checks all passed; elaborated types of the 31 declarations compared with the README; one-tactic probe closed 0 of 21 sorry'd theorems. Findings: the route of 1.5 fails for a point mass at 0; a Check of 1.1 is false on the cut.",
+  "text": "4277d52d97eef9b1",
+  "supplier_gaps": "add"
+ }
+}
