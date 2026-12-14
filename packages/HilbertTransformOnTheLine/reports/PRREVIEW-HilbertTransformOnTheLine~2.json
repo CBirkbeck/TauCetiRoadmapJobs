@@ -1,0 +1,17 @@
+{
+ "review": {
+  "status": "accepted",
+  "reviewer": "independent-review-PRREVIEW-HilbertTransformOnTheLine~2",
+  "head": "6b9ebd3e11049332e1221c30094317bc2055da68",
+  "pr": 5883,
+  "folder": "HilbertTransformOnTheLine",
+  "date": "2026-12-14",
+  "findings": 0,
+  "blocking": 0,
+  "corrections": 5,
+  "format_notes": 2,
+  "notes": "Full re-review. Both findings and all corrections and notes of the previous review are repaired at this head. All 14 sampled sections recomputed (adversarial table with values, 29 rows); the Bedrosian Checks recomputed numerically and in closed form (one printed value of the negative control is off in the sixth decimal: small correction). Page locators into King and Grafakos (57 in all) could not be checked: neither text is legally readable, nor are the four articles through an accepted host. 10 supplier citations resolved on main and found to state what is used; 19 library declarations opened at the pins. Dependency check clean (0 problems); all automatic checks passed. Suggested.lean elaborates with 35 sorry warnings and no other; one-tactic probe closes none. Small corrections: a wrong digit string in 5.3; the parity rules' Lp hypothesis against the power functions of 3.1; the sharpness route at p = 2; a sign in the Cayley route of 4.2; the integrability hypothesis of the Hölder-point theorem against the non-integrable eigenfunctions of 4.2.",
+  "text": "98d400b2815e84ce",
+  "supplier_gaps": "add"
+ }
+}
