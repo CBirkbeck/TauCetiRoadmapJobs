@@ -2,60 +2,77 @@
 
 **Verdict:** accepted
 
-**Summary.** Accepted: no finding. All eight theorems were recomputed on small and degenerate cases (including `n = 0`, `m = 0`, `k = 0`) and every numerical Check of the README was reproduced; the seven locators into Buhrman–de Wolf and the two into Huang were read at the text and support the statements. There are two small corrections and one format note, none blocking. One question is left to the human reviewers: five standard results are left out because an outside repository proves them.
+**Summary.** Accepted: no finding. Every statement was recomputed on its degenerate cases (`n = 0`, `k = 0`, `m = 0`, constant functions) and on small instances, each sampled locator was read in the source, the Lean file elaborates with `sorry` as its only warning, and no theorem closes under a one-tactic probe. There are two small corrections (an example that fails at `m = 0`, and a locator that does not cover `D`) and one format note, none blocking. Two points are left for the human reviewers: five classical results are left out of scope because a repository outside the pins proves them, and the outside Lean work named in the Scope was only spot-checked.
 
-## C01 — The example of Layer 3 gives `2|H| = 2^m` for the even inputs, which fails for `m = 0`
+## C01 — The example "the even inputs of the cube (`maxDegreeIn = 0`, `2|H| = 2^m`)" fails for `m = 0`
 
-In the Examples of Layer 3 (README line 223) the set of even inputs is labelled "(`maxDegreeIn = 0`, `2|H| = 2^m`)". For `m = 0` the only input is even, so `|H| = 1` and `2|H| = 2 ≠ 1 = 2^0`: the set then satisfies the hypothesis of the first statement of 3.1 instead of being excluded by it. The summary promises that statements hold for `n = 0` unless a hypothesis says otherwise, and the Check of 3.1 two paragraphs above already writes "(for `m ≥ 1`)". Adding "for `m ≥ 1`" to the label makes it true.
+The README promises that every statement holds for `n = 0` unless a hypothesis says otherwise, and 3.1 relies on the case `m = 0` (it is what forces `h(0) ≤ 0`), so a reader tests this example there. In the Examples of Layer 3 (README line 223): for `m = 0` the cube has one vertex, it is even, so `|H| = 1` and `2|H| = 2 ≠ 1 = 2^0`. For `m ≥ 1` the claim is right (`|H| = 2^(m−1)`, and no two even inputs are adjacent). Adding "for `m ≥ 1`" makes it true.
 
-## C02 — Example 2 and Example 3 of the survey, at p. 11, do not state the value of `D`
+## C02 — The locators of 4.1 and 4.2 do not cover `D`
 
-4.1 cites "Buhrman–de Wolf, Example 2, p. 11" for `s = C = k` and `deg = D = k²`, and 4.2 cites "Example 3, p. 11" for `s = D = 3^k` and `deg = 2^k`. At those places the preprint gives `deg = n` and `s = bs = C = √n` for Example 2, and `deg = 2^k` and `s = bs = C = n` for Example 3; `D(f) = n` is said of Example 2 only later (p. 16 and p. 22) and of Example 3 on p. 20. Both values of `D` are proved in the routes here (`deg ≤ D ≤ n`, and `s ≤ D ≤ n`), so nothing is unsupported; a reader who opens p. 11 for `D` does not find it. Either add the later page to each locator or say that the value of `D` is the route's.
+In 4.1 (line 236) `s = C = k` and `deg = D = k²` are cited to Buhrman–de Wolf, Example 2, p. 11, and in 4.2 (line 260) `s = D = 3^k` to Example 3, p. 11. Example 2 gives `deg = n` and `s = bs = C = √n` only; Example 3 gives `deg` and `s = bs = C = n` only. The values of `D` are stated elsewhere in the survey: for Example 2 in the remark before Open problem 2, p. 16, and after Corollary 5, p. 22; for Example 3 in the paragraph on `E₁₂` on p. 20. Either add those pages, or say that `D` is "proved here" (the routes do prove it, from `deg ≤ D ≤ n` and from `s ≤ D ≤ n`).
 
-## N01 — The copied definitions are listed twice with different lengths
+## N01 — The module docstring of `Suggested.lean` carries a list of nine declaration names of an outside repository
 
-1.1 lists fifteen definitions copied from DecisionTreeComplexity; the list in Scope and ownership has thirteen (it leaves out `DecisionTree.eval` and `DecisionTree.depth`). One list, or the same list twice, would do.
+Lines 21–32 of `Suggested.lean` repeat the `Cslib.*` names that the README's Scope already gives. None of them is a headline that is "not statable at the pins", which is what the docstring is for; one sentence pointing to the Scope section would do.
 
 ## Verified sound
 
-| Statement | Instances tried | Values computed | Result |
-|---|---|---|---|
-| 1.1 Shi–Yao, `degree_eq_iff_card_even_ne_card_odd` | all `f` on 1–4 variables; `n = 0`, `f = false` | criterion equals `deg = n` for all 4, 16, 256, 65536 functions; `n = 0`: counts 0 = 0, `deg = 0 = n` | true; `hn : 0 < n` needed and present |
-| 1.2 `degree_blockCompose` | all pairs `m, k ≤ 3`, `mk ≤ 6` (exhaustive for `mk ≤ 4`, a fifth sampled at `mk = 6`); `m = 0`; `k = 0` | pair count 278² − 256² = 11748; `deg(f∘g) = deg f · deg g` on all tried; `m = 0`: 0 = 0 | true |
-| 2.1 `sensitivity_le_degree_of_monotone` | all monotone `f`, `n ≤ 4`; `MAJ₃`; `E₁₂` | 2, 3, 6, 20, 168 monotone functions; `s ≤ deg` always; 136 of 168 strict; `MAJ₃`: 2, 3; `E₁₂`: `s = 3`, `deg = 2` | true; monotone needed |
-| 2.2 Turán, `succ_le_two_mul_sensitivity_of_symmetric` | all nonconstant weight profiles, `n ≤ 7`; `MAJ_n`; `x ↦ x₀`, `n = 3` | 30 profiles at `n = 4`; `n + 1 ≤ 2s` always; `s(MAJ_n) = 1,2,2,3,3,4,4` = `⌈(n+1)/2⌉`; dictator `s = 1 < 2` | true; both hypotheses needed |
-| 3.1 `maxDegreeIn` and Gotsman–Linial | every `H`, `m ≤ 4`; `m = 0` | `s(g) = max(maxDegreeIn H, maxDegreeIn Hᶜ)` for all `H`; `deg g = m ⇔ 2|H| ≠ 2^m` for `1 ≤ m ≤ 4`; `m = 0`: both sides force `h 0 ≤ 0` | true for every `h`; route read step by step |
-| 4.1 `measures_andOfOrs` | `k = 0, 1, 2, 3` | `(s, bs, C, deg, D)` = (0,0,0,0,0), (1,1,1,1,1), (2,2,2,4,4), (3,–,3,9,9) | true |
-| 4.2 `measures_iterE12` | `k = 0, 1, 2` | `s = D = 1, 3, 9`; `deg = 1, 2, 4`; coefficient of `X₀X₁` in `E₁₂` is −1 | true |
-| 4.3 `measures_rubinstein` | `k = 0, 1, 2`; unaligned variant | aligned: `s = 0, 2, 4`, `bs = 0, 2` (`k ≤ 1`); unaligned `k = 2`: `s = 8`; weight-3 block admits one flip only (aligned pairs disjoint) | true; alignment needed |
-| C01 even inputs, `m = 0` | `H` = the one input | `2|H| = 2`, `2^0 = 1` | label false at `m = 0` |
-| Lean signatures | `#check @name` for the 8 theorems | each elaborated type equals its README statement; no binder lost | no change |
+| statement | instances tried | values computed on each side | result | change |
+|---|---|---|---|---|
+| 1.1 Shi–Yao, `deg f = n ↔ #even ≠ #odd` | `n = 0`, `f = false`/`true`; all `f` on 1–4 variables; parity, `OR_n`, `E₁₂` | `n=0,false`: `deg=0=n`, counts `0,0` (fails without `n≥1`; hypothesis present). All 4+16+256+65536 functions: top coefficient ≠ 0 iff counts differ, 0 mismatches. `E₁₂`: 3 vs 3, deg 2 | true as stated | none |
+| 1.2 `deg(f∘g) = deg f · deg g` | `m = 0`; `k = 0`; `g` constant; `AND₂∘OR₂` | `m=0`: `0 = 0·deg g`. `k=0`: `Fin(m·0)` empty, `0 = deg f·0`. `g` const: `0 = d·0`. `AND₂∘OR₂`: Möbius degree `4 = 2·2`. Count `278² − 256² = 11748` | true | none |
+| 2.1 monotone `s ≤ deg` | all monotone on 4 variables; `MAJ₃`; `E₁₂` (non-monotone) | 168 monotone, 136 with `s < deg`, 0 with `s > deg`. `MAJ₃`: `2 ≤ 3`. `E₁₂`: `s=3 > deg=2` | true; hypothesis needed | none |
+| 2.2 Turán `n + 1 ≤ 2s` | all nonconstant symmetric, `n = 1..6`; `MAJ_n` odd/even; `x ↦ x₀`, `n=3`; `n = 0` | all `2^(n+1)−2` profiles satisfy it (30 for `n=4`). `MAJ_(2t+1)`: `s=t+1`; `MAJ_(2t)`: `s=t+1`. `x₀`: `s=1`, `4 > 2`. `n=0`: no nonconstant `f` | true | none |
+| 3.1 Gotsman–Linial, any `h` | `m = 0` both sides; dictionary `g`; `h = √`; even inputs | `m=0`: `2|H| ∈ {0,2} ≠ 1`, both sides give `h(0) ≤ 0`. `g` true on `|H∩E|` even, `2^(m−1) − |H∩O|` odd; differ iff `2|H| ≠ 2^m`. `s(g,x)` = same-side neighbours | true; monotone `h` not needed | C01 (example, `m=0`) |
+| 4.1 `AND_k∘OR_k` | `k = 0, 1, 2, 3` | `k=0`: constant true, all `0`. `k=2`: `s=2`, `deg=4`. `k=3`: `s=3`. General: one false `OR` gives `k` flips; `deg=k² ≤ D ≤ k²` | true | C02 (locator of `D`) |
+| 4.2 iterated `E₁₂` | `k = 0, 1`; coefficient of `X₀X₁` | `k=0`: `s=D=deg=1`. `k=1`: `s=3`, `deg=2`, `D=3`. Coefficient `1−1−1+0 = −1`; cast `3·3^k = 3^(k+1)` elaborates | true | C02 |
+| 4.3 Rubinstein, `s = 2k`, `bs ≥ 2k²` | `k = 0, 1, 2`; unaligned `k = 2` | `k=0`: constant false, `0=0`, `0≤0`. `k=1`: `s=2`. `k=2`: `s=4` (65536 inputs). Unaligned `k=2`: `s=8`. Weight-3 block: at most one repairing flip | true; alignment needed | none |
+| Conventions: coefficient formula, full tree | `E₁₂`, `n = 0` | Möbius sum reproduces `x+y+z−xy−yz−xz`; `n=0` tree is a leaf, depth `0` | true | none |
+| `maxDegreeIn` | empty `H`; `H` = whole cube; even inputs | `∅.sup = 0`; whole cube: `m`; even inputs (`m≥1`): `0` | determines the object | none |
+| `rubinsteinBlock` (Lean) vs README | `0011`, `0110`, `1100`, `1110` on 4 variables | true, false (`i=1` odd), true, false (weight 3) | agrees | none |
 
-- Source locators read at the text: 9 (Buhrman–de Wolf Lemma 4 p. 12, Examples 1–3 pp. 9 and 11, Propositions 2 and 4 pp. 21–22; Huang Theorem 1.3 and the Rubinstein sentence, p. 2).
-- Library declarations opened at the pin: 9 Mathlib (`Nat.sInf_le` Order/Lattice/Nat.lean:86, `Finset.le_sup` Data/Finset/Lattice/Fold.lean:119, `Finset.exists_max_image` Data/Finset/Max.lean:386, `Finset.card_compl` Data/Fintype/Card.lean:135, `Fintype.card_fun` Data/Fintype/BigOperators.lean:202, `Finset.sum_powerset_neg_one_pow_card` Data/Nat/Choose/Sum.lean:210, `finProdFinEquiv` Logic/Equiv/Fin/Basic.lean:330, `MvPolynomial.aeval` Eval.lean:572, `MvPolynomial.totalDegree` Degrees.lean:433); the pinned Tau Ceti has no decision-tree or sensitivity material.
-- Cross-roadmap citations resolved on main: DecisionTreeComplexity 1.1–1.4, 2.1, 2.2, 5.1, 5.2 and the six theorem names; the 15 copied definitions agree with its `Suggested.lean` token for token.
-- Dependency check: `depcheck: 42 roadmaps, 346 edges, 0 problem(s)`; no UPWARD or CYCLE line. No change outside the folder.
-- Elaboration: `sorry` the only warning (8). One-tactic probe (`simp`, `rfl`, `decide`, `simp` with unfolding, `aesop`, `omega`): none of the 8 closes; no padding.
-- Automatic checks: all passed.
+| section | cites | found | states what is used? | note |
+|---|---|---|---|---|
+| Conventions | DecisionTreeComplexity 2.1 | yes | yes | `existsUnique_represents`, `totalDegree_eq_degree`, with `deg ≤ n` and `deg = 0` iff constant |
+| 1.1 | DecisionTreeComplexity 1.1–1.3, 2.1 (definitions) | yes | yes | 15 definitions textually identical in the two Lean files |
+| 1.1 | DecisionTreeComplexity 2.1 | yes | yes | uniqueness of the multilinear representative |
+| 1.2 | DecisionTreeComplexity 2.1 | yes | yes | same |
+| 2.1 | DecisionTreeComplexity 2.1 | yes | yes | `Represents`, `degree` |
+| 2.2 | DecisionTreeComplexity 1.3 | yes | yes | `sensitivityAt`, `sensitivity` |
+| 3.1 | DecisionTreeComplexity 2.1; 5.1, 5.2 in a Check | yes | yes | 5.1 is stated for `2^n < 2|H|`, every `n`; 5.2 is `deg ≤ s²` |
+| 4.1 | DecisionTreeComplexity 1.4, 2.2 | yes | yes | the chain for every `f`; `deg ≤ D` |
+| 4.2 | DecisionTreeComplexity 1.4; 5.2 in a Check | yes | yes | three inequalities of the chain |
+| 4.3 | DecisionTreeComplexity 1.3 | yes | yes | sensitivity, block sensitivity |
 
-Overlap check: read DecisionTreeComplexity, ThresholdFunctionsAndMargins, CharacteristicPolynomialsAndStarComplements, CommunicationComplexity; nothing shared (Huang's theorem stays with DecisionTreeComplexity 5.1; its graph form with CharacteristicPolynomialsAndStarComplements 4.4; composition, the Gotsman–Linial equivalence and the three families occur in no other roadmap).
+- Source locators checked against the text: 9 (BuhrmanDeWolf2002 Lemma 4 p. 12 line 431; Examples 1–3 lines 320, 367, 374; Propositions 2, 4 lines 720, 750; Huang2019 Theorem 1.3 line 69 and p. 2 line 58).
+- Library declarations opened at the pin: 9 (`Nat.sInf_le`, `Finset.le_sup`, `Finset.exists_max_image`, `Finset.card_compl`, `Fintype.card_fun`, `Finset.sum_powerset_neg_one_pow_card`, `finProdFinEquiv`, in the files the README names; `Archive/Sensitivity.lean` exists). The pinned Tau Ceti has none of these measures.
+- Cross-roadmap citations resolved: 10 rows above, all to DecisionTreeComplexity on main.
+- Dependency check: `depcheck: 24 roadmaps, 100 edges, 0 problem(s)`; no UPWARD or CYCLE line.
+- Elaboration: `Suggested.lean` elaborates, 8 `sorry` warnings and nothing else; no `set_option`, no sorried data. One-tactic probe (`simp`, `rfl`, `simp` with the definitions unfolded, `decide`, `omega`): 0 of 8 close. Elaborated types compared with the README statements: all binders explicit, nothing lost.
+- Headlines: 8 in the README, 8 stated in Lean; none non-statable.
+- Downstream use: `degree_blockCompose`, 4 clauses: `f`, `g` → native functions; `blockCompose` → 1.2; `degree` → DecisionTreeComplexity 2.1 (copied); product in `ℕ` → Mathlib.
+- Downstream use: Gotsman–Linial 3.1, 5 clauses: `h : ℕ → ℝ` → native; `H`, `2|H| ≠ 2^m` → `Finset`; `maxDegreeIn` → 3.1; `degree`, `sensitivity` → DecisionTreeComplexity 2.1, 1.3; cast `ℕ → ℝ` → Mathlib.
 
-Source independence: 13 passages compared with 2 sources, none shared; largest share BuhrmanDeWolf2002, 7 of 9 locators; contents compared with BuhrmanDeWolf2002: independent (its order is measures, relations, symmetric, monotone; composition and the equivalence are not in it).
+Overlap check: read DecisionTreeComplexity, ThresholdFunctionsAndMargins, CommunicationComplexity (and searched CharacteristicPolynomialsAndStarComplements and BooleanFunctionAnalysis); the 15 measure definitions are shared with DecisionTreeComplexity, which owns them and is cited; the Shi–Yao criterion and the Gotsman–Linial equivalence appear there only inside the route of 5.2, not as targets, so this roadmap owns them; nothing else shared. Ownership against the open pull requests was checked by object search over their heads: no other owner.
 
-Research link: Layer 3 is the Gotsman–Linial (1992) equivalence through which Huang (2019) proved the Sensitivity Conjecture; Layers 1, 2 and 4 are results and separating examples of the Buhrman–de Wolf (2002) survey (Shi–Yao, Turán, Nisan–Szegedy, Rubinstein). Rests on the README's references and both texts as read.
+Source independence: 8 passages compared with 2 sources, none shared; largest share BuhrmanDeWolf2002, 7 of 9 locators; contents compared with BuhrmanDeWolf2002 (sections 2–6: polynomials, machine models, measures, relations, special classes): independent, the layers take Lemma 4 and three examples from its section 4 and two propositions from its section 6 in another order, and Layers 1.2 and 3 are not in it.
+
+Research link: The targets are the statements around Huang's 2019 proof of the sensitivity conjecture: the Gotsman–Linial equivalence (1992) it rests on, and the separating functions of Rubinstein (1995) and Nisan–Szegedy (1994) that bound what it can give, as surveyed by Buhrman–de Wolf (2002); rests on the README's sources, both read.
 
 ## Not verifiable
 
-- The statements the README attributes to `leanprover/cslib` and `cslib-community/cslib-frontier` at commit `eaa0503e8`: the files named exist in the repository's default branch and one was read, but the theorem names and the absence of `sorry` were not checked at that commit.
-- `formal-conjectures`, `StrongSensitivityConjecture.lean`: not opened.
-- The published pagination of Buhrman–de Wolf (TCS 288): only the authors' preprint was read, which is the version the README cites.
+- The claims about `cslib-frontier` other than `QueryComplexity/Monotone.lean`, about `leanprover/cslib` and about `formal-conjectures`: outside the pins; only the one file was opened.
+- The Checks "all 11748 pairs" of 1.2 and "every set `H` with `m ≤ 4`" of 3.1 were not rerun exhaustively: the count was confirmed and both statements were proved by hand.
+- The journal pagination of Buhrman–de Wolf: only the authors' preprint was read.
 
 ## Source issues
 
-- **Error** in BuhrmanDeWolf2002 at Example 1, p. 9: the source says a block is accepted when any two consecutive variables are 1 and the rest 0, and claims sensitivity √n; it should be pairs `x_{2j−1}, x_{2j}` only, since the unaligned function on 16 variables has sensitivity 8, not 4; affects a stated result.
-- **Gap** in BuhrmanDeWolf2002 at Lemma 4, p. 12: the source says full degree holds exactly when the even and odd true-counts differ, with no condition on n; it should be assumed that n ≥ 1, since the zero function on no variables has degree 0 = n; affects nothing.
+- **Error** in BuhrmanDeWolf2002 at Lemma 4, p. 12: the source says full degree is equivalent to unequal even and odd counts, for every `n`; it should be for `n ≥ 1` (for `n = 0` the constant false function has degree `0 = n` and both counts `0`); affects nothing.
+- **Error** in BuhrmanDeWolf2002 at Example 1, p. 9: the source says a block fires when any two consecutive variables are the only ones set, and gives `s(f) = √n`; it should be the aligned pairs `x_(2j−1), x_(2j)` (literally read, `n = 16` gives sensitivity `8`, not `4`); affects a stated result.
 
 ## For the human reviewers
 
-- **Scope.** README lines 332–354 leave out five standard results (Nisan's monotone theorem, `D = n` for symmetric functions, Nisan–Szegedy for approximate degree, the approximate degree of `OR`, Midrijānis) because the outside repository `cslib-community/cslib-frontier` proves them; neither Mathlib nor Tau Ceti has them.
-- **Licence.** The README says nothing is taken from `cslib-frontier` (Apache-2.0); the Lean definitions here are DecisionTreeComplexity's and were not compared with that repository's files.
+- Scope: README lines 332–354 leave out five results (Nisan's monotone theorem, `D = n` for symmetric functions, Nisan–Szegedy for approximate degree, the approximate degree of `OR`, Midrijānis's bound) because `cslib-community/cslib-frontier`, which is not a pinned library, proves them. No Tau Ceti roadmap owns them.
+- Licence: the README says nothing is taken from `cslib-frontier` (Apache-2.0) or `leanprover/cslib`. I read one file of the former (`QueryComplexity/Monotone.lean` at the named commit: the three names exist, no `sorry`); the nine new definitions were not compared with those repositories.
+- Source: the Buhrman–de Wolf locators are those of the authors' 27-page preprint on an author's page, as the References say; the journal's page numbers (21–43) differ.
