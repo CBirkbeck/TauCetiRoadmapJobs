@@ -1,0 +1,17 @@
+{
+ "review": {
+  "status": "accepted",
+  "reviewer": "independent-review-PRREVIEW-Modality~2",
+  "head": "96e522a3bae69c7a4d14f492d5656549219e405d",
+  "pr": 5800,
+  "folder": "Modality",
+  "date": "2026-12-14",
+  "findings": 0,
+  "blocking": 0,
+  "corrections": 1,
+  "format_notes": 1,
+  "notes": "Full re-review. The three findings of the previous review are repaired (sections 3.2-3.3 in every characteristic, Sumihiro's theorem as section 3.0, the library's moment map in 5.5). Seeded sample of 15 sections: 52 locators checked in P21, P18, F, GN, V, Kn, Kn93, K80, Hen, CS, GP95, S and four Stacks tags, all agree; K82, CB, dP91, dPS, G, G96 and Su Theorem 1 could not be read (listed under Not verifiable and for the human reviewers). Adversarial table of 31 rows with computed values; 58 cross-roadmap sections resolved on main; 42 library declarations opened at the pin. Automatic checks all passed; dependency check 0 problems; Suggested.lean elaborates with 31 sorry warnings only; one-tactic probe closes none of the 31. One small correction (section 3.1 narrower than its source), one format note, one question, one source issue.",
+  "text": "bfd9777927227ed3",
+  "supplier_gaps": "add"
+ }
+}
