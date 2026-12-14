@@ -1,0 +1,29 @@
+{
+ "review": {
+  "status": "accepted",
+  "reviewer": "independent-review-PRREVIEW-AnticyclotomicLocalUnits~26",
+  "head": "a7e366257586e7c6cfe2bc611a1801d3852e1550",
+  "pr": 5277,
+  "folder": "AnticyclotomicLocalUnits",
+  "date": "2026-12-14",
+  "findings": 0,
+  "blocking": 0,
+  "corrections": 1,
+  "format_notes": 2,
+  "notes": "incremental re-review of 0 changed lines since 3d2f4bb; this round checked the pull request's title and description against the head: the statements about this folder hold (one new unit §4.6, one consumer sentence, nothing removed), the counts 35 units/16 suppliers, 8 consumers, 24 READMEs and 7 Lean files hold; the title's 47 disagrees with the description's and the diff's 45 (C01). Automatic checks all pass; Suggested.lean elaborates with sorry the only warning; dependency check 0 problems; §4.6 Check recomputed at p=5; consumer citation of §4.6 resolved. No previous finding; format notes N01, N02 carried.",
+  "text": "575b7af81ce6963d",
+  "supplier_gaps": "add",
+  "carried": {
+   "from": "a7e366257586e7c6cfe2bc611a1801d3852e1550",
+   "head": "a7e366257586e7c6cfe2bc611a1801d3852e1550",
+   "findings": 1,
+   "lines": 0,
+   "folders": [],
+   "corrections": true
+  },
+  "rewrote": {
+   "from": "74377b38def297ca",
+   "to": "575b7af81ce6963d"
+  }
+ }
+}
