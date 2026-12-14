@@ -1,0 +1,17 @@
+{
+ "review": {
+  "status": "accepted",
+  "reviewer": "independent-review-PRREVIEW-JacobiOperatorsAndIndeterminateMomentProblems~5",
+  "head": "c67befe79c0af13d832130d67eaf9bd6eeb96392",
+  "pr": 3487,
+  "folder": "JacobiOperatorsAndIndeterminateMomentProblems",
+  "date": "2026-12-14",
+  "findings": 0,
+  "blocking": 0,
+  "corrections": 0,
+  "format_notes": 0,
+  "notes": "incremental re-review of 44 changed lines since 830c91c. Checked: the previous report had no finding, and its two small corrections and two format notes are all repaired (docstring on the decomposition of the maximal domain, the description's sentence on roadmaps on main, the Needs line of 3.3, the downstream consumers). The four new consumer lines were read against ChebyshevSeriesAndRationalApproximation 10.4, MultivariateMomentProblemsAndPositivstellensatze 4.1, AsymptoticsAndPotentialTheoryOfOrthogonalPolynomials and OrthogonalPolynomialsOnTheUnitCircle on main and are true; General 3.4 resolved again. No Lean statement changed; adversarial rows with computed values for 3.3, the Stieltjes form of 3.5 and the 4.4 docstring claim. Elaboration: no error, 30 sorry warnings only. Dependency check: 0 problems, no UPWARD or CYCLE. Nothing outside the folder changed. One automatic form check set aside as a false positive (the section comment above the #check lines). No source text was needed for the changed passages; the four cited books remain unreadable legally (for the human reviewers).",
+  "text": "8d170633a18e1ae2",
+  "supplier_gaps": "add"
+ }
+}
