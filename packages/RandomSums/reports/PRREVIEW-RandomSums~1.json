@@ -1,0 +1,17 @@
+{
+ "review": {
+  "status": "needs_changes",
+  "reviewer": "independent-review-PRREVIEW-RandomSums~1",
+  "head": "249e50b625e39863783786e5cc54a5f05694ff99",
+  "pr": 6309,
+  "folder": "RandomSums",
+  "date": "2026-12-14",
+  "findings": 1,
+  "blocking": 1,
+  "corrections": 3,
+  "format_notes": 1,
+  "notes": "Full review. Sample: all twelve sections 1.1-4.2; their locators into Hytonen-van Neerven-Veraar-Weis II could not be read (paywalled, errata host timed out), so they are listed as not verifiable; 8 locators checked against Latala-Oleszkiewicz 1999, Ito-Nisio 1968 and van Neerven's survey, all correct. Adversarial pass computed for 45 statements and Checks, none false. 19 supplier citations resolved on main, all state what is used. Dependency check: 0 problems. Suggested.lean elaborates (88 sorry warnings, no error); one-tactic probe closes none of the open theorems. Finding R01: real_gaussian_covariance_eq duplicates TauCeti.gaussianSecondMoment_eq_of_weakTwo_eq at the pin. Automatic checks all passed; the 17 dropped-binder leads of the signature comparison were set aside as false positives.",
+  "text": "1460a1a83c6cfa67",
+  "supplier_gaps": "add"
+ }
+}
