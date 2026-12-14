@@ -1,0 +1,28 @@
+{
+ "review": {
+  "status": "accepted",
+  "reviewer": "independent-review-PRREVIEW-CrystallineLocalGlobalCompatibilityCM~8",
+  "head": "279a23c1871475cbd4dfea14b843c6c6ed0b3f86",
+  "pr": 4629,
+  "folder": "CrystallineLocalGlobalCompatibilityCM",
+  "date": "2026-12-14",
+  "findings": 0,
+  "blocking": 0,
+  "corrections": 1,
+  "format_notes": 0,
+  "notes": "incremental re-review of 66 changed lines since 0c812c7: the 7 changed README lines retarget citations of AutomorphicGaloisRepresentationsPartII to §AG2.2.4, §AG2.3.1, §AG2.4.1, §AG2.6.3, §AG2.6.6, each read in the supplier on main and compared with the citing passage (discrete-assembly normalisation computed at n=1); PROGRESS.md and STATUS.md are main's by merge; the seeded sample lies in untouched text and was not rechecked; automatic checks all passed; dependency check 0 problems; Suggested.lean elaborates with sorry the only warning; previous C01 repaired, previous C02 (SR.2 cited for special representations) carried as C01",
+  "text": "a9cc23ced2a7d928",
+  "supplier_gaps": "add",
+  "carried": {
+   "from": "279a23c1871475cbd4dfea14b843c6c6ed0b3f86",
+   "head": "0419ff9c00cf1959c58b5891e4607a64e9cbd93a",
+   "findings": 1,
+   "lines": 4,
+   "folders": [
+    "CrystallineLocalGlobalCompatibilityCM"
+   ],
+   "corrections": true,
+   "onto": "721f4078275837260e08e0c58cbe355ac841a008"
+  }
+ }
+}
