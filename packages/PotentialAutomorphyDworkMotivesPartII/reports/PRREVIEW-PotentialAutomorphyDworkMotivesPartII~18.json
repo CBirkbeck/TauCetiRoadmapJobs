@@ -1,0 +1,25 @@
+{
+ "review": {
+  "status": "accepted",
+  "reviewer": "independent-review-PRREVIEW-PotentialAutomorphyDworkMotivesPartII~18",
+  "head": "279a23c1871475cbd4dfea14b843c6c6ed0b3f86",
+  "pr": 4629,
+  "folder": "PotentialAutomorphyDworkMotivesPartII",
+  "date": "2026-12-14",
+  "findings": 0,
+  "blocking": 0,
+  "corrections": 1,
+  "format_notes": 1,
+  "notes": "incremental re-review of 79 changed lines since e08abbd. The changed README lines are main's text brought in by the merge of main (three former must-provide contracts now cite ComplexComparisonPartII §C5.8, LefschetzPencilsAndVanishingCycles §1.13 and PadicDifferentialEquationsAndRigidCohomology §RD.3.55, with §§RD.1.32, RD.3.33); against main the folder differs by the three EllipticCurves §3.3 lines accepted before. Checked: each new supplier section exists and states what §§2.1, 7.10, 7.12 use (12 citation rows); the parameters m = N-2, d = N, q = k-1 of §2.1 and the N = 5 Jacobian dimensions 1, 101, 101, 1; d = -v(t) in §7.10; the new coefficient step of §7.12 on three instances; 8 Drinfeld-Kedlaya locators (the seeded target 7.12 is the only one in the changed passages). Previous review had no finding. Automatic checks all passed; one supplier gap inherited from main (crystalline companions) is small correction C01; dependency check 0 problems, no UPWARD or CYCLE; Suggested.lean elaborates with nine sorry warnings only. The pull request's live head has moved past 279a23c since this head was read.",
+  "text": "3b5ff87d827e0f50",
+  "supplier_gaps": "add",
+  "carried": {
+   "from": "279a23c1871475cbd4dfea14b843c6c6ed0b3f86",
+   "head": "279a23c1871475cbd4dfea14b843c6c6ed0b3f86",
+   "findings": 1,
+   "lines": 0,
+   "folders": [],
+   "corrections": true
+  }
+ }
+}
