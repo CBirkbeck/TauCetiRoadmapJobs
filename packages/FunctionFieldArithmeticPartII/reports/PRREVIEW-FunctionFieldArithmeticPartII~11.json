@@ -1,0 +1,17 @@
+{
+ "review": {
+  "status": "accepted",
+  "reviewer": "independent-review-PRREVIEW-FunctionFieldArithmeticPartII~11",
+  "head": "17bb72ade3fdd06af3e9a8d3fa5aed65fbe31c8a",
+  "pr": 6292,
+  "folder": "FunctionFieldArithmeticPartII",
+  "date": "2026-12-14",
+  "findings": 0,
+  "blocking": 0,
+  "corrections": 5,
+  "format_notes": 0,
+  "notes": "review of the change against main: 4 changed lines since c50442c. What was checked: section 10.14, which now identifies its quadratic idele character with FunctionFieldArithmetic 4.11 (added by this pull request), and its rewritten Needs line. Values were computed at the split, inert and branch places of s^2=t over F_3, on the principal idele t, and for both degree-two-point Checks. The hypotheses and normalisations of 4.11 were compared with those of 10.14. Each cross-roadmap item of the Needs line was resolved: ClassicalArithmeticCompletion 1.14, and FunctionFieldArithmetic 0.1, 2-4 and 4.11. The YZ19 locator (A.3.4, Prop. A.12) was read against the text. The merge-base layers were compared with the head: none changed. Both dependency checks report 0 problems, the automatic checks all passed, and Suggested.lean (unchanged) elaborates with sorry warnings only. No sampled target lies in the changed text. One small correction concerns the change: the supplier contract and Layer 10 Dependencies omit 4.11. Four concern untouched text: 10.17's pointer to 0.1, two nonexistent Tau Ceti names in 3.157, line-number locators, and five inherited supplier gaps.",
+  "text": "abb98932bf7665fd",
+  "supplier_gaps": "add"
+ }
+}
