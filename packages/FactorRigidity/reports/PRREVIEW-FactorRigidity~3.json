@@ -1,0 +1,17 @@
+{
+ "review": {
+  "status": "accepted",
+  "reviewer": "independent-review-PRREVIEW-FactorRigidity~3",
+  "head": "ca3a4caa7a88a7953c0615b35c83d61e78516217",
+  "pr": 6303,
+  "folder": "FactorRigidity",
+  "date": "2026-12-14",
+  "findings": 0,
+  "blocking": 0,
+  "corrections": 7,
+  "format_notes": 1,
+  "notes": "review of the change against main: 23 changed lines since c5d46a6. Checked the new citations of ClassicalErgodicTheory §0.9 (Conventions, the Needs lines of §§3.4, 6.2, 7.1, 8.3, 8.4, 9.1, the scope bullet, the contract row) against that section at the head: it exists, is on main's ClassicalErgodicTheory, states standard probability spaces with atoms and the atomless case, no cycle. Resolved every supplier citation of the six changed sections (13 rows). Checked the seeded sample where it falls in changed sections (6.2, 7.1, 9.1) against Anantharaman–Popa, Gaboriau and Popa II, and the previous review's four points (none repaired; raised as untouched-text remarks). Dependency check: 0 problems. Elaboration: three sorry warnings only. Automatic checks: all passed. Two small corrections on the change (Layer Dependencies blocks omit §0.9; 'Borel' in 6.2 on completed §0.9 spaces), five on untouched text, one format note.",
+  "text": "3d20b3272df2b2dd",
+  "supplier_gaps": "add"
+ }
+}
