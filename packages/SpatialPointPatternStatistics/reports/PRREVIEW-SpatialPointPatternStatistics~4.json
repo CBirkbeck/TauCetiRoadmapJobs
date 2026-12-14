@@ -1,0 +1,17 @@
+{
+ "review": {
+  "status": "accepted",
+  "reviewer": "independent-review-PRREVIEW-SpatialPointPatternStatistics~4",
+  "head": "5f94d03a5098cc603d3bce9dba7b19981aa907c4",
+  "pr": 3451,
+  "folder": "SpatialPointPatternStatistics",
+  "date": "2026-12-14",
+  "findings": 0,
+  "blocking": 0,
+  "corrections": 0,
+  "format_notes": 0,
+  "notes": "incremental re-review of 14 changed lines since 699348f. Checked: the previous small correction C01 (repaired in README supplier contracts and the Suggested.lean module docstring; the new sentence verified against the TopologicalSpace and MeasurableSpace instances of TauCeti.LocallyFiniteMeasure and TauCeti.PointMeasure at the pin f98bd9c, with no Borel identification found in the library); the local carriers' Borel instances against SpatialPointProcessFoundations §1.2 on main; the automatic checks (all passed), the dependency check (0 problems, no UPWARD or CYCLE), the elaboration of Suggested.lean (exit 0, 24 sorry warnings only, no set_option); no change outside the folder; the pull request text agrees with the head. No seeded-sample target lies in the changed passages; no source is readable, so locators stay with the human reviewers.",
+  "text": "89b89dc87accf2b6",
+  "supplier_gaps": "add"
+ }
+}
