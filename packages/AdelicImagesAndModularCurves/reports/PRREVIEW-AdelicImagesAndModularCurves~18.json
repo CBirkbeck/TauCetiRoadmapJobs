@@ -1,0 +1,17 @@
+{
+ "review": {
+  "status": "needs_changes",
+  "reviewer": "independent-review-PRREVIEW-AdelicImagesAndModularCurves~18",
+  "head": "279a23c1871475cbd4dfea14b843c6c6ed0b3f86",
+  "pr": 4629,
+  "folder": "AdelicImagesAndModularCurves",
+  "date": "2026-12-14",
+  "findings": 1,
+  "blocking": 1,
+  "corrections": 3,
+  "format_notes": 0,
+  "notes": "review of the change against main: 158 changed lines since 72435ad. Checked: the previous review's one small correction (four inherited supplier gaps), repaired by citations of EffectiveDiophantineMethods 3.30-3.31 and KatoEulerSystems 7.9 and by the new section 7.4; ten supplier citations of the changed text resolved and read; the route of 7.4 step by step, its tame-inertia digit claims computed for l = 5, 7, 11, 13; the two sampled targets the change touches (6.4, 7.2) with the locators Serre 1986 Theoreme 3, Dieulefait 2002 2.1 and Mazur 1977 Theorem (8); the other thirteen sampled targets lie in unaffected text. One finding (P2): the route of 7.4 applies Hermite-Minkowski and Raynaud's bound without the finite flat and unramified l-torsion of the abelian scheme, which no cited section supplies (AbelianSchemesAndArithmeticModuli A3.2 does). Three small corrections. Automatic checks all passed; depcheck 0 problems; lake env lean on Suggested.lean gives 25 sorry warnings and no error; description agrees with the head.",
+  "text": "e52012b52204e9e7",
+  "supplier_gaps": "add"
+ }
+}
