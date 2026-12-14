@@ -1,0 +1,17 @@
+{
+ "review": {
+  "status": "accepted",
+  "reviewer": "independent-review-PRREVIEW-GroebnerEliminationAndBezout~5",
+  "head": "db20106a38f79edbdf739ad98790b2c08e057281",
+  "pr": 4774,
+  "folder": "GroebnerEliminationAndBezout",
+  "date": "2026-12-14",
+  "findings": 0,
+  "blocking": 0,
+  "corrections": 0,
+  "format_notes": 0,
+  "notes": "incremental re-review of 3 changed lines since f0db72c: the previous small correction C01 (open-access citation of 1.2) is repaired; the new qualifier was checked against Eder-Faugere p. 6 (text after Definition 2.6, Theorem 2.8); 1.2 recomputed on three instances; the three library declarations of its Needs line opened at the pins; GroebnerGeometry 1.4 opened on main; dependency check 0 problems; Suggested.lean elaborates with 20 sorry warnings only; automatic checks all passed; nothing changed outside the folder against main; title and description agree with the head. Seeded sample: only 1.2 falls in the changed passage; its Becker-Weispfenning and Cox-Little-O'Shea locators are paywalled and listed as not verifiable.",
+  "text": "44e19e6259f19f26",
+  "supplier_gaps": "add"
+ }
+}
