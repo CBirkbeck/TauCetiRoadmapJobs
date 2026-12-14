@@ -1,0 +1,379 @@
+schema = "tauceti-roadmap-sources/v1"
+roadmap = "HigherTeichmullerTheoryDictionary"
+
+[[source]]
+id = "GGM09"
+authors = "Oscar Garcia-Prada, Peter B. Gothen, Ignasi Mundet i Riera"
+title = "The Hitchin-Kobayashi correspondence, Higgs pairs and surface group representations"
+year = 2009
+arxiv = "0909.4487v3"
+locator_scheme = "theorem"
+locator = "§2.1 Definition 2.1; §2.4 Lemma 2.5; §2.5; Definition 2.7; §2.6; Definitions 2.8, 2.9; Remark 2.11; §2.8 Lemma 2.12; §3.1 Definition 3.1, Remark 3.2; §3.2; Theorem 3.4; Remark 3.5"
+url = "https://arxiv.org/abs/0909.4487v3"
+fetched_from = "https://arxiv.org/pdf/0909.4487v3"
+fetched_at = "2026-12-14T18:04:49Z"
+sha256 = "60001c63c093645b7fdc340ec4fa076172c7ab2de312548818633b756092d43a"
+licence_class = "open-repository"
+status = "certified"
+accessed = "2026-12-14"
+version_note = "arXiv v3; locators are to this version"
+cited_for = ["P_s, L_s, V_s and their dictionary with cocharacter parabolics (§6.2)", "degree of a parabolic reduction via characters; Chern-Weil comparison (§7.2)", "L-twisted pairs and G-Higgs pairs (§7.1)", "alpha-semistability, stability, polystability (§8.1)", "polystable classes and moduli existence over C (§§9.1-9.2)"]
+
+[[source]]
+id = "BCGGO24"
+authors = "Steve Bradlow, Brian Collier, Oscar Garcia-Prada, Peter Gothen, André Oliveira"
+title = "A general Cayley correspondence and higher Teichmüller spaces"
+year = 2021
+arxiv = "2101.09377v2"
+doi = "10.4007/annals.2024.200.3.1"
+locator_scheme = "theorem"
+locator = "§2.3; §5.1 Definitions 5.1, 5.2, Example 5.3; §6.1 (6.1) and printed p. 40; Definition 6.1; Remarks 6.4, 6.6"
+url = "https://arxiv.org/abs/2101.09377v2"
+fetched_from = "https://arxiv.org/pdf/2101.09377v2"
+fetched_at = "2026-12-14T18:05:07Z"
+sha256 = "c981234d6e1636c1d894834c3b545c35c8448e8a934db5120fa2b538fa6beaf8"
+licence_class = "open-repository"
+status = "certified"
+accessed = "2026-12-14"
+version_note = "arXiv v2 read; published in Annals of Mathematics 200 (2024), no. 3, with different printed pages; locators (theorem numbers and printed page 40) are to arXiv v2"
+cited_for = ["isotropy representation of a real reductive group (§6.1)", "(G,V)-Higgs pairs and G_R-Higgs bundles (§7.1)", "alpha-stability and polystability (§8.1)", "moduli M_L(G_R), S-equivalence and GIT construction remark (§§9.1-9.2)"]
+
+[[source]]
+id = "DGK24"
+authors = "Jeffrey Danciger, François Guéritaud, Fanny Kassel"
+title = "Convex cocompact actions in real projective geometry"
+year = 2017
+arxiv = "1704.08711v4"
+locator_scheme = "theorem"
+locator = "§2.1; Definitions 1.1, 1.9, 1.10, 1.11; Remark 1.2; Examples 1.3, 1.12; Lemma 3.1; Corollaries 4.10(3), 4.17"
+url = "https://arxiv.org/abs/1704.08711v4"
+fetched_from = "https://arxiv.org/pdf/1704.08711v4"
+fetched_at = "2026-12-14T18:05:18Z"
+sha256 = "42650edc60dd5dbf72df061480bb4b8e57156f3150053ca89ec382a4fbb30d5d"
+licence_class = "open-repository"
+status = "certified"
+accessed = "2026-12-14"
+version_note = "arXiv v4; locators are to this version"
+cited_for = ["convex and properly convex sets in projective space (§1.2)", "hull in a properly convex domain (§2.1)", "full orbital limit set and convex core (§5.3)", "convex cocompact, naively and strongly convex cocompact actions (§5.4)"]
+
+[[source]]
+id = "BV25"
+authors = "Pierre-Louis Blayac, Gabriele Viaggi"
+title = "Divisible convex sets with properly embedded cones"
+year = 2023
+venue = "Publ. math. IHES 141, 99-189 (2025)"
+doi = "10.1007/s10240-024-00152-y"
+arxiv = "2302.07177v1"
+locator_scheme = "theorem"
+locator = "§3.1, Definitions 3.1, 3.2, 3.3, 3.4, 3.5, 3.6, 3.8, 3.9, 3.10, 3.12 (printed pp. 21-22)"
+url = "https://arxiv.org/abs/2302.07177v1"
+fetched_from = "https://arxiv.org/pdf/2302.07177v1"
+fetched_at = "2026-12-14T18:05:27Z"
+sha256 = "a1b7f60dd6585aa87879073942312873910b58db49d78dcaf2e57daf167801a4"
+licence_class = "open-repository"
+status = "certified"
+accessed = "2026-12-14"
+version_note = "arXiv v1 read; published in Publ. Math. IHES 141 (2025); locators are to arXiv v1"
+cited_for = ["properly convex sets on the sphere of rays (§1.2)", "convex hull, span, relative interior and boundary (§2.1)", "supporting hyperplanes and C1 points (§2.2)", "faces, extremal points, strict convexity (§2.3)", "automorphisms and divisible convex sets (§2.4)"]
+
+[[source]]
+id = "GW12"
+authors = "Olivier Guichard, Anna Wienhard"
+title = "Anosov representations: Domains of discontinuity and applications"
+year = 2011
+doi = "10.1007/s00222-012-0382-7"
+arxiv = "1108.0733v2"
+locator_scheme = "theorem"
+locator = "§2.1 Definitions 2.2, 2.5, 2.6, Remarks 2.3, 2.4, Proposition 2.7, footnote 1; §2.3 Theorem 2.9, Definition 2.10, Remark 2.11; Lemmas 3.1, 3.3"
+url = "https://arxiv.org/abs/1108.0733v2"
+fetched_from = "https://arxiv.org/pdf/1108.0733v2"
+fetched_at = "2026-12-14T18:05:38Z"
+sha256 = "3f2cc56f6db23686783effe9a80f3a1943d5066c0a941f1bbda2cdc64d8eb3f6"
+licence_class = "open-repository"
+status = "certified"
+accessed = "2026-12-14"
+version_note = "arXiv v2 read; published in Inventiones Math. (2012); locators are to arXiv v2"
+cited_for = ["opposite parabolics and transverse pairs (§3.1)", "flow spaces of hyperbolic groups (§3.3)", "boundary maps and their uniqueness (§4.2)", "Anosov representations, flow form, and its presentations (§4.3)"]
+
+[[source]]
+id = "BPS19"
+authors = "Jairo Bochi, Rafael Potrie, Andrés Sambarino"
+title = "Anosov representations and dominated splittings"
+year = 2016
+venue = "J. Eur. Math. Soc. 21 (2019), no. 11, pp. 3343-3414"
+doi = "10.4171/JEMS/905"
+arxiv = "1605.01742v3"
+locator_scheme = "theorem"
+locator = "§3, (3.2); Theorem 3.2; Remark 3.1; Propositions 4.5, 4.9"
+url = "https://arxiv.org/abs/1605.01742v3"
+fetched_from = "https://arxiv.org/pdf/1605.01742v3"
+fetched_at = "2026-12-14T18:05:47Z"
+sha256 = "101bc7a0cfaf13d03bcc795f0ee25f124fc52a2e9393faf5baa082bff7454dad"
+licence_class = "open-repository"
+status = "certified"
+accessed = "2026-12-14"
+version_note = "arXiv v3 read; published in JEMS (2019); locators are to arXiv v3"
+cited_for = ["singular-value gaps and p-dominated representations (§§3.2, 4.1)", "hyperbolicity of the domain group (remark, §4.1)", "equivalence of the gap and flow forms (remark, §4.3)"]
+
+[[source]]
+id = "GGKW17"
+authors = "François Guéritaud, Olivier Guichard, Fanny Kassel, Anna Wienhard"
+title = "Anosov representations and proper actions"
+year = 2015
+venue = "Geom. Topol. 21 (2017) 485-584"
+doi = "10.2140/gt.2017.21.485"
+arxiv = "1502.03811v5"
+locator_scheme = "theorem"
+locator = "Theorem 1.3; Remarks 1.4, 1.5, 1.6(a); §2.1.3; §2.2 and Definition 2.10; Definitions 2.30, 2.31, 2.33; Remarks 2.32"
+url = "https://arxiv.org/abs/1502.03811v5"
+fetched_from = "https://arxiv.org/pdf/1502.03811v5"
+fetched_at = "2026-12-14T18:05:59Z"
+sha256 = "886244968f0f89f733be05ff17700444c7a49a0291e636444516d7aad6ac5527"
+licence_class = "open-repository"
+status = "certified"
+accessed = "2026-12-14"
+version_note = "arXiv v5 read; published in Geometry & Topology 21 (2017); locators are to arXiv v5"
+cited_for = ["parabolic indexing P_Theta and transversality (§3.1)", "Cartan projection, non-archimedean remark (§3.2)", "Anosov in Cartan-projection form and equivalences (§§4.1, 4.3)", "transverse dynamics-preserving boundary maps (§4.2)"]
+
+[[source]]
+id = "KLP17"
+authors = "Michael Kapovich, Bernhard Leeb, Joan Porti"
+title = "Anosov subgroups: Dynamical and geometric characterizations"
+year = 2017
+arxiv = "1703.01647v1"
+locator_scheme = "theorem"
+locator = "Theorem 1.1"
+url = "https://arxiv.org/abs/1703.01647v1"
+fetched_from = "https://arxiv.org/pdf/1703.01647v1"
+fetched_at = "2026-12-14T18:06:10Z"
+sha256 = "ef54570c7fdaf82e3905077328b13c413fda0677bec50b130fbe670dbd822676"
+licence_class = "open-repository"
+status = "certified"
+accessed = "2026-12-14"
+version_note = "arXiv v1; locators are to this version"
+cited_for = ["equivalence of characterisations of Anosov subgroups (remark, §§4.1, 4.3)"]
+
+[[source]]
+id = "Lab06"
+authors = "Francois Labourie"
+title = "Anosov Flows, Surface Groups and Curves in Projective Space"
+year = 2004
+arxiv = "math/0401230v2"
+locator_scheme = "section"
+locator = "§2.0.7"
+url = "https://arxiv.org/abs/math/0401230v2"
+fetched_from = "https://arxiv.org/pdf/math/0401230v2"
+fetched_at = "2026-12-14T18:06:19Z"
+sha256 = "a60e81bbc1f7d3189653922750163a375cd54b79db3499083492debf8e74f288"
+licence_class = "open-repository"
+status = "certified"
+accessed = "2026-12-14"
+version_note = "arXiv v2 read; published in Inventiones Math. (2006); locators are to arXiv v2"
+cited_for = ["Labourie's original Anosov condition and its sign convention (remark, §4.3)"]
+
+[[source]]
+id = "SS26"
+authors = "Nathaniel Sagman, Peter Smillie"
+title = "Unstable minimal surfaces in symmetric spaces of non-compact type"
+year = 2022
+arxiv = "2208.04885v2"
+locator_scheme = "theorem"
+locator = "§2, Definition 2.26"
+url = "https://arxiv.org/abs/2208.04885v2"
+fetched_from = "https://arxiv.org/pdf/2208.04885v2"
+fetched_at = "2026-12-14T18:06:29Z"
+sha256 = "f26fa242d92d0b42c3e5e55742a50c28e1ea3b772ee387bad675d33c58127358"
+licence_class = "open-repository"
+status = "certified"
+accessed = "2026-12-14"
+version_note = "arXiv v2 read; published in Annals of Mathematics 204 (2026); locators are to arXiv v2"
+cited_for = ["G-Higgs bundles and degree of parabolic reductions in use (§§7.1-7.2)"]
+
+[[source]]
+id = "Tso26"
+authors = "Konstantinos Tsouvalas"
+title = "Robust quasi-isometric embeddings inapproximable by Anosov representations"
+year = 2024
+arxiv = "2402.09339v4"
+doi = "10.1215/00127094-2025-0064"
+locator_scheme = "theorem"
+locator = "§1; §2.1, Definition 2.3 (printed p. 4)"
+url = "https://arxiv.org/abs/2402.09339v4"
+fetched_from = "https://arxiv.org/pdf/2402.09339v4"
+fetched_at = "2026-12-14T18:06:37Z"
+sha256 = "56a634499690be3059b689a35d28f8f869515d6b8792b46376c704bff07caff0"
+licence_class = "open-repository"
+status = "certified"
+accessed = "2026-12-14"
+version_note = "arXiv v4 read; published in Duke Math. J. 175 (2026); locators are to arXiv v4"
+cited_for = ["k-Anosov representations via singular-value gaps (§4.1)", "closure of the Anosov locus in Hom (§4.4)"]
+
+[[source]]
+id = "LWW26"
+authors = "Christopher Lutsko, Tobias Weich, Lasse L. Wolf"
+title = "Polyhedral bounds on the joint spectrum and temperedness of locally symmetric spaces"
+year = 2024
+arxiv = "2402.02530v3"
+doi = "10.1215/00127094-2026-0003"
+locator_scheme = "section"
+locator = "§1"
+url = "https://arxiv.org/abs/2402.02530v3"
+fetched_from = "https://arxiv.org/pdf/2402.02530v3"
+fetched_at = "2026-12-14T18:06:46Z"
+sha256 = "a817962f1814da296678c5d8066146b99560738b599a7e6d9529332da915562d"
+licence_class = "open-repository"
+status = "certified"
+accessed = "2026-12-14"
+version_note = "arXiv v3 read; published in Duke Math. J. 175 (2026); locators are to arXiv v3"
+cited_for = ["Borel Anosov subgroups in use (consumer, Layer 4)"]
+
+[[source]]
+id = "Kha26"
+authors = "Osama Khalil"
+title = "Exponential Mixing Via Additive Combinatorics"
+year = 2023
+arxiv = "2305.00527v3"
+doi = "10.1090/jams/1076"
+locator_scheme = "section"
+locator = "§2.1 (printed p. 7)"
+url = "https://arxiv.org/abs/2305.00527v3"
+fetched_from = "https://arxiv.org/pdf/2305.00527v3"
+fetched_at = "2026-12-14T18:06:59Z"
+sha256 = "c422ad61cfc09c8124ea4f23e5d7d6cef6cce57ec9331da1374f23e9d82cccdc"
+licence_class = "open-repository"
+status = "certified"
+accessed = "2026-12-14"
+version_note = "arXiv v3 read; published in J. Amer. Math. Soc. 39 (2026); locators are to arXiv v3"
+cited_for = ["limit set, hull and convex cocompactness in rank one (§§5.1-5.2)"]
+
+[[source]]
+id = "KLM24"
+authors = "Jeremy Kahn, François Labourie, Shahar Mozes"
+title = "Surface groups in uniform lattices of some semi-simple groups"
+year = 2018
+arxiv = "1805.10189v4"
+doi = "10.4310/acta.2024.v232.n1.a2"
+locator_scheme = "section"
+locator = "§1"
+url = "https://arxiv.org/abs/1805.10189v4"
+fetched_from = "https://arxiv.org/pdf/1805.10189v4"
+fetched_at = "2026-12-14T18:07:10Z"
+sha256 = "27fb079166d8799e66b86effa89a9376ce6e1a890df996d84dbc4df0357e37f2"
+licence_class = "open-repository"
+status = "certified"
+accessed = "2026-12-14"
+version_note = "arXiv v4 read; published in Acta Math. 232 (2024); locators are to arXiv v4"
+cited_for = ["Anosov surface subgroups in use (consumer, Layer 4)"]
+
+[[source]]
+id = "LR24"
+authors = "Jean-François Lafont, Lorenzo Ruffoni"
+title = "Special cubulation of strict hyperbolization"
+year = 2022
+doi = "10.1007/s00222-024-01241-9"
+arxiv = "2206.03620v4"
+locator_scheme = "theorem"
+locator = "Theorems 1.1, 1.2"
+url = "https://arxiv.org/abs/2206.03620v4"
+fetched_from = "https://arxiv.org/pdf/2206.03620v4"
+fetched_at = "2026-12-14T18:07:22Z"
+sha256 = "beb5065dc261757af5e1db61d2d60e05356df7e262139054984fbde30fe7e73d"
+licence_class = "open-repository"
+status = "certified"
+accessed = "2026-12-14"
+version_note = "arXiv v4 read; published in Inventiones Math. 236 (2024); locators are to arXiv v4"
+cited_for = ["Anosov representations in use (consumer, §4.1)"]
+
+[[source]]
+id = "GLW26"
+authors = "Olivier Guichard, François Labourie, Anna Wienhard"
+title = "Positivity and representations of surface groups"
+year = 2021
+venue = "Forum of Mathematics, Pi 14 (2026) e6"
+doi = "10.1017/fmp.2025.10022"
+arxiv = "2106.14584v4"
+locator_scheme = "section"
+locator = "§1"
+url = "https://arxiv.org/abs/2106.14584v4"
+fetched_from = "https://arxiv.org/pdf/2106.14584v4"
+fetched_at = "2026-12-14T18:07:31Z"
+sha256 = "8d65179cd4fd4b1a56a62d6b8099259b22eb0d9884ad3f9500fd74d63cb78ae2"
+licence_class = "open-repository"
+status = "certified"
+accessed = "2026-12-14"
+version_note = "arXiv v4 read; published in Forum Math. Pi 14 (2026); locators are to arXiv v4"
+cited_for = ["Theta-positive Anosov representations in use (consumer, Layer 4)"]
+
+[[source]]
+id = "GWZ20"
+authors = "Michael Groechenig, Dimitri Wyss, Paul Ziegler"
+title = "Mirror symmetry for moduli spaces of Higgs bundles via p-adic integration"
+year = 2017
+arxiv = "1707.06417v3"
+doi = "10.1007/s00222-020-00957-8"
+locator_scheme = "theorem"
+locator = "§7.1, Definition 7.1; Theorem 7.6"
+url = "https://arxiv.org/abs/1707.06417v3"
+fetched_from = "https://arxiv.org/pdf/1707.06417v3"
+fetched_at = "2026-12-14T18:07:41Z"
+sha256 = "f63d8093b87ce2fd380dc86c299e2959040ef9963c58227fb6e171ce4dfd9b31"
+licence_class = "open-repository"
+status = "certified"
+accessed = "2026-12-14"
+version_note = "arXiv v3 read; published in Inventiones Math. (2020); locators are to arXiv v3"
+cited_for = ["D-twisted SL_n/PGL_n Higgs moduli over a base (§9.2)"]
+
+[[source]]
+id = "S16"
+authors = "Olivier Schiffmann"
+title = "Indecomposable vector bundles and stable Higgs bundles over smooth projective curves"
+year = 2014
+arxiv = "1406.3839v2"
+locator_scheme = "section"
+locator = "§6"
+url = "https://arxiv.org/abs/1406.3839v2"
+fetched_from = "https://arxiv.org/pdf/1406.3839v2"
+fetched_at = "2026-12-14T18:07:52Z"
+sha256 = "7e5cbf6e3bb9caf4c48959493987c4543c2244cccdf17fa0fa426593a8639bb2"
+licence_class = "open-repository"
+status = "certified"
+accessed = "2026-12-14"
+version_note = "arXiv v2 read; published in Annals of Mathematics 183 (2016); locators are to arXiv v2"
+cited_for = ["stable Higgs bundle moduli in use (consumer, §9.2)"]
+
+[[source]]
+id = "Yu23"
+authors = "Hongjie Yu"
+title = "Comptage des systèmes locaux $\\ell$-adiques sur une courbe"
+year = 2018
+arxiv = "1807.04659v5"
+locator_scheme = "section"
+locator = "§3"
+url = "https://arxiv.org/abs/1807.04659v5"
+fetched_from = "https://arxiv.org/pdf/1807.04659v5"
+fetched_at = "2026-12-14T18:08:05Z"
+sha256 = "9383bcdee14777ec647ba2658da3319d7d43864f9481b07c7d9550f1a454de1c"
+licence_class = "open-repository"
+status = "certified"
+accessed = "2026-12-14"
+version_note = "arXiv v5 read; published in Annals of Mathematics 197 (2023); locators are to arXiv v5"
+cited_for = ["Higgs bundle moduli in use (consumer, §9.2)"]
+
+[[source]]
+id = "Lan14"
+authors = "Adrian Langer"
+title = "Semistable modules over Lie algebroids in positive characteristic"
+year = 2013
+venue = "Doc. Math. 19 (2014), 509-540"
+arxiv = "1311.2794v2"
+locator_scheme = "theorem"
+locator = "Theorem 1.1"
+url = "https://arxiv.org/abs/1311.2794v2"
+fetched_from = "https://arxiv.org/pdf/1311.2794v2"
+fetched_at = "2026-12-14T18:09:02Z"
+sha256 = "010d546cb54dc59b59e4eaa3a7a2c1955284de76db61292970263a8103c92373"
+licence_class = "open-repository"
+status = "certified"
+accessed = "2026-12-14"
+version_note = "arXiv v2; locators are to this version"
+cited_for = ["existence of moduli of semistable D-twisted GL_n Higgs sheaves over any field and over bases of finite type over a universally Japanese ring (§9.2)"]
