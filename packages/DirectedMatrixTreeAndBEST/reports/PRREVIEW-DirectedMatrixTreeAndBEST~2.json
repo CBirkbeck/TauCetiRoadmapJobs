@@ -1,0 +1,17 @@
+{
+ "review": {
+  "status": "accepted",
+  "reviewer": "independent-review-PRREVIEW-DirectedMatrixTreeAndBEST~2",
+  "head": "abb8bafab39c4b7aa9a03efb2ef4d5df04db1d14",
+  "pr": 6060,
+  "folder": "DirectedMatrixTreeAndBEST",
+  "date": "2026-12-14",
+  "findings": 0,
+  "blocking": 0,
+  "corrections": 4,
+  "format_notes": 1,
+  "notes": "review of the change against main: 84 changed lines since d091f12. Checked: the three additions (2.4, the initial-block paragraph of 5.2, 5.3) by brute force (30 random and 24 balanced weight functions up to five vertices, de Bruijn counts from the Lean definition for ten (k, n), the Checks' characteristic polynomials); the sampled targets in the changed text against the cached Stanley draft (14 locators read, all correct; the five new locators into Enumerative Combinatorics vol. 2 could not be read); three Mathlib declarations opened at the pin; the four new statements elaborated in a separate copy of Suggested.lean; the merge-base README against the head (no layer or item removed); the dependency check (0 problems); the automatic checks (all passed); ownership against main, the pull request's other folders and the 26 open heads given. Four small corrections (one on untouched text) and one format note.",
+  "text": "fa214d01c0307c33",
+  "supplier_gaps": "add"
+ }
+}
