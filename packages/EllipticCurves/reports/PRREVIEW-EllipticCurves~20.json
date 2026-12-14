@@ -1,0 +1,37 @@
+{
+ "review": {
+  "status": "accepted",
+  "reviewer": "independent-review-PRREVIEW-EllipticCurves~20",
+  "head": "279a23c1871475cbd4dfea14b843c6c6ed0b3f86",
+  "pr": 4629,
+  "folder": "EllipticCurves",
+  "date": "2026-12-14",
+  "findings": 0,
+  "blocking": 0,
+  "corrections": 3,
+  "format_notes": 3,
+  "notes": "incremental re-review of 80 changed lines since 1fc077c: the change is PROGRESS.md and STATUS.md from the merge of main, identical to main's; README.md and Suggested.lean unchanged and the pins unchanged. Checked: the previous report had no finding, its two corrections and three notes are carried; section counts of the description (6, 7, 6, 7); cross-roadmap citations resolved on main; dependency check 0 problems; Suggested.lean elaborates with four sorry warnings only; one-tactic probe shows the pin proves three of the four Suggested.lean statements (new small correction C03, untouched text); values recomputed for three statements the changed text cites; automatic checks all passed; seeded targets untouched, Already in Tau Ceti reopened at the pin.",
+  "text": "c7c580311ac776fe",
+  "supplier_gaps": "add",
+  "carried": {
+   "from": "279a23c1871475cbd4dfea14b843c6c6ed0b3f86",
+   "head": "33fc6d9543ad7426fcf4e8725b6d65061aec850e",
+   "findings": 3,
+   "lines": 121,
+   "folders": [
+    "EllipticCurves"
+   ],
+   "corrections": true,
+   "onto": "4167e6e4084bafafb6c98678ac63ae952168594f"
+  },
+  "deferred": [
+   {
+    "id": "D01",
+    "severity": "",
+    "title": "C02: ModularCurvesPartII §12.1 should cite EllipticCurves' supersingular count (§3.6 (iii), in Layer 3 before this pull request merges) for `Σ_E 1/h_E = (p − 1)/12`, instead of proving `gammaZeroPrime",
+    "where": "ModularCurvesPartII §12.1, which should cite EllipticCurves §3.6 (iii) for the mass identity",
+    "raised": "PRREVIEW-EllipticCurves~20"
+   }
+  ]
+ }
+}
