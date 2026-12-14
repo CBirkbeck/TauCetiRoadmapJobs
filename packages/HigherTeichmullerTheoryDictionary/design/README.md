@@ -63,8 +63,13 @@ stability, and Layer 9 S-equivalence and moduli.
   `Projectivization ℝ V`, with the quotient topology `Projectivization.instTopologicalSpace`. The
   sphere of rays `S(V)` is Mathlib's `Module.Ray ℝ V`, with the quotient topology from `V ∖ {0}`
   defined in 1.1. The point of `ℙ(V)` given by a nonzero `v` is written `[v]`, and its ray is
-  written `[v]₊`. `π : S(V) → ℙ(V)` is the projection. Groups act on the left. `GL(V)` acts on both
-  spaces, and `PGL(V) = GL(V)/ℝ^×` acts on `ℙ(V)`. Witness: for `V = ℝ²` the four rays `[±e₁]₊`,
+  written `[v]₊`. `π : S(V) → ℙ(V)` is the projection. Groups act on the left. `GL(V)` is Mathlib's
+  `LinearMap.GeneralLinearGroup ℝ V`, with the subspace topology of the finite-dimensional real
+  vector space `End(V)`, in which it is open. It acts on both spaces. `PGL(V) = GL(V)/ℝ^×` is its
+  quotient by the central subgroup of nonzero scalars, with the quotient topology (1.1), and acts on
+  `ℙ(V)`. For `V = ℝ^d` the matrix in the standard basis identifies it, as a topological group, with
+  Mathlib's `Matrix.ProjGenLinGroup` carrying Tau Ceti's quotient topology
+  `Matrix.ProjGenLinGroup.instTopologicalSpacePGL`. Witness: for `V = ℝ²` the four rays `[±e₁]₊`,
   `[±e₂]₊` map to the two points `[e₁]`, `[e₂]`.
 - **Cones.** A subset of `ℙ(V)` or `S(V)` is described by the cone of its lifts:
   `ℙ(C) = {[v] : v ∈ C ∖ {0}}` and `S(C) = {[v]₊ : v ∈ C ∖ {0}}` for a cone `C ⊆ V`. Convex cones
@@ -147,26 +152,37 @@ stability, and Layer 9 S-equivalence and moduli.
 
 ### 1.1 Rays, affine charts and projective spans
 
-Let `V` be a real vector space of finite dimension `n ≥ 1`. Define the topology of the sphere of rays
-`S(V) = Module.Ray ℝ V` as the quotient topology along `v ↦ [v]₊` (Mathlib `rayOfNeZero`) from
+Let `V` be a real vector space of finite dimension `n ≥ 1`. Define the topology of the sphere of
+rays `S(V) = Module.Ray ℝ V` as the quotient topology along `v ↦ [v]₊` (Mathlib `rayOfNeZero`) from
 `V ∖ {0}`. Define the projection `π : S(V) → ℙ(V)`, `[v]₊ ↦ [v]`, and the antipodal map
 `[v]₊ ↦ [−v]₊` (Mathlib's negation on `Module.Ray`). Define the affine chart `A_f` and the open
-hemisphere `S_f` of a nonzero linear form `f`, as in Conventions. Define the projective span of
-`A ⊆ ℙ(V)` as `ℙ(W)`, where `W` is the linear span of the lifts of the points of `A`. The span of a
-subset of `S(V)` is `S(W)`, defined the same way. The dimension of `A` is `dim W − 1` (DGK24, §2.1,
-p. 16; BV25, §3.1, p. 21, opening paragraph and Definition 3.3).
+hemisphere `S_f` of a nonzero linear form `f`, and the group `PGL(V)` with its quotient topology, as
+in Conventions. Define the projective span of `A ⊆ ℙ(V)` as `ℙ(W)`, where `W` is the linear span of
+the lifts of the points of `A`. The span of a subset of `S(V)` is `S(W)`, defined the same way. The
+dimension of `A` is `dim W − 1` (BV25, §3.1, p. 21, opening paragraph and Definition 3.3).
 
 The construction has the following API.
 
-- `S(V)` is compact and Hausdorff. For any norm on `V`, `v ↦ [v]₊` restricted to the unit sphere is a
-  homeomorphism onto `S(V)`.
-- `π` is continuous, surjective and two-to-one, with fibres `{x, −x}`. It is a covering map, and the
-  antipodal map is a fixed-point-free involutive homeomorphism.
-- `A_f` is open in `ℙ(V)`, and `[v] ↦ v/f(v)` is a homeomorphism from `A_f` onto `{f = 1}`.
-  The projection `π` restricts to homeomorphisms from `S_f` and from `S_{−f}` onto `A_f`.
+- `S(V)` is compact and Hausdorff. For any norm on `V`, `v ↦ [v]₊` restricted to the unit sphere is
+  a homeomorphism onto `S(V)`. `ℙ(V)` is compact and Hausdorff by Tau Ceti
+  `Projectivization.instCompactSpace` and `Projectivization.instT2Space`.
+- `π` is continuous, surjective and two-to-one, with fibres `{x, −x}`. On unit vectors this is Tau
+  Ceti `Projectivization.mk_eq_mk_iff_of_norm_eq_one`: two unit vectors give the same point of
+  `ℙ(V)` exactly when they are equal or antipodal. `π` is a covering map, and the antipodal map is a
+  fixed-point-free involutive homeomorphism.
+- `A_f` is Tau Ceti's `Projectivization.linearProjectionDomain f`, which is open
+  (`Projectivization.isOpen_linearProjectionDomain`), and `[v] ↦ v/f(v)` is Tau Ceti's
+  `Projectivization.normalizedRep f`, continuous on `A_f`
+  (`Projectivization.continuousOn_normalizedRep`). It is a homeomorphism from `A_f` onto `{f = 1}`,
+  with inverse `v ↦ [v]`. The projection `π` restricts to homeomorphisms from `S_f` and from
+  `S_{−f}` onto `A_f`.
 - `GL(V)` acts on `S(V)` and on `ℙ(V)` by homeomorphisms (Mathlib's `MulAction` instances), and
   `π` is equivariant. The element `g` carries `A_f` to `A_{f∘g⁻¹}`, `S_f` to `S_{f∘g⁻¹}`, and spans
   to spans.
+- `PGL(V)` is a Hausdorff topological group, and the action map `PGL(V) × ℙ(V) → ℙ(V)` is
+  continuous. Route: `ℝ^×` is a closed central subgroup of `GL(V)`, the action map
+  `GL(V) × (V ∖ {0}) → V ∖ {0}` is continuous, and the product of the two quotient maps, both open,
+  is a quotient map.
 
 **Checks.**
 
@@ -177,7 +193,11 @@ The construction has the following API.
   `S_f` and `S_{−f}` map homeomorphically onto it.
 
 *Needs:* Mathlib `Module.Ray`, `rayOfNeZero`, `Projectivization`,
-`Projectivization.instTopologicalSpace`; Tau Ceti `Projectivization.instT2Space`.
+`Projectivization.instTopologicalSpace`, `LinearMap.GeneralLinearGroup`, `Matrix.ProjGenLinGroup`;
+Tau Ceti `Projectivization.instT2Space`, `Projectivization.instCompactSpace`,
+`Projectivization.mk_eq_mk_iff_of_norm_eq_one`, `Projectivization.linearProjectionDomain`,
+`Projectivization.isOpen_linearProjectionDomain`, `Projectivization.normalizedRep`,
+`Projectivization.continuousOn_normalizedRep`, `Matrix.ProjGenLinGroup.instTopologicalSpacePGL`.
 
 ### 1.2 Convex and properly convex sets
 
@@ -231,8 +251,10 @@ in the affine chart `x₀ = 1` of `ℙ(ℝ³)`.
 
 ### Dependencies
 
-Mathlib `Module.Ray`, `Projectivization`, `Convex`, `ConvexCone`; Tau Ceti
-`Projectivization.instT2Space`.
+Mathlib `Module.Ray`, `Projectivization`, `LinearMap.GeneralLinearGroup`, `Matrix.ProjGenLinGroup`,
+`Convex`, `ConvexCone`; Tau Ceti `Projectivization.instT2Space`,
+`Projectivization.instCompactSpace`, the affine-chart and unit-vector declarations of 1.1, and
+`Matrix.ProjGenLinGroup.instTopologicalSpacePGL`.
 
 ## Layer 2: boundary structure of properly convex sets
 
@@ -339,8 +361,7 @@ The definitions have the following API.
 - The junction point of the stadium is C¹ and not extremal, and a vertex of `Δ` is extremal and not
   C¹. The two notions are independent.
 
-*Needs:* 2.2; Mathlib `IsExposed`, `IsExtreme`, `Set.exposedPoints`, `Set.extremePoints`;
-ConvexAnalysisAndDuality §1.2.
+*Needs:* 2.2; Mathlib `IsExposed`, `IsExtreme`, `Set.exposedPoints`, `Set.extremePoints`.
 
 ### 2.4 Projective automorphisms and divisible convex sets
 
@@ -383,7 +404,7 @@ with C¹ boundary. The stadium separates extremal points from extreme points.
 
 ### Dependencies
 
-Layer 1; ConvexAnalysisAndDuality §§1.1–1.2; CoarseGeometryOfGroupsDictionary §2.1; Mathlib
+Layer 1; ConvexAnalysisAndDuality §1.1; CoarseGeometryOfGroupsDictionary §2.1; Mathlib
 `convexHull`, `intrinsicInterior`, `intrinsicFrontier`, `IsExposed`, `IsExtreme`,
 `ProperlyDiscontinuousSMul`.
 
@@ -395,7 +416,9 @@ Let `G` be as in Conventions and `Θ ⊆ Π`. Define `P_Θ = Q_{Π ∖ Θ}` (Rea
 the opposite parabolic subgroup `P_Θ⁻ = ϑ(P_Θ)`, and the flag manifolds `F_Θ = G/P_Θ` and
 `F_Θ⁻ = G/P_Θ⁻`. A pair `(x, y) ∈ F_Θ × F_Θ⁻` is transverse when it lies in the `G`-orbit of the
 base pair `(P_Θ, P_Θ⁻)` (GW12, §2.1, p. 11, with footnote 1, and Definition 2.6, p. 12; GGKW17,
-§2.2.1, Definition 2.10, p. 14).
+§2.2.1, Definition 2.10, p. 14). A pair `(gP_Θ, hP_Θ⁻)` is compatible, or in singular position, when
+`gP_Θg⁻¹ ∩ hP_Θ⁻h⁻¹` is a parabolic subgroup of `G`, that is, a conjugate of some `Q_{Π′}` (GGKW17,
+Definition 2.10, p. 14).
 
 The definitions have the following API.
 
@@ -409,21 +432,24 @@ The definitions have the following API.
 - `F_Θ` and `F_Θ⁻` are compact smooth manifolds on which `G` acts smoothly
   (SmoothBundlesConnections B1.4; RealSemisimpleLieGroups §4.4 for compactness).
 - `P_Θ⁻` is conjugate to `P_{ι(Θ)}` by a representative of `w₀` in `N_K(𝔞)`. So `F_Θ⁻` is
-  `G`-equivariantly diffeomorphic to `F_{ι(Θ)}` (GGKW17, (2.9)–(2.10), p. 17).
+  `G`-equivariantly diffeomorphic to `F_{ι(Θ)}` (GGKW17, §2.5.2, p. 23, the paragraph before Fact
+  2.34, with the opposition involution of (2.9), p. 17).
 
 **Checks.**
 
 - `SL₃(ℝ)`, `Θ = {α₁}`: `P_Θ` is the stabiliser of the line `ℝe₁`, and `P_Θ⁻ = ϑ(P_Θ)`, with
   `ϑ(g) = (gᵀ)⁻¹`, is the stabiliser of the plane `span(e₂, e₃)`. So `F_Θ` is the space of lines,
   `F_Θ⁻` the space of planes, and a line and a plane are transverse exactly when the line is not in
-  the plane. `P_Θ⁻` is conjugate to `P_{α₂}`, as `ι(α₁) = α₂`. Indexing by the roots in the Levi
-  would give the stabiliser of a plane for `Θ = {α₁}`.
+  the plane. They are compatible exactly when it is: the two stabilisers then meet in the stabiliser
+  of a full flag, a minimal parabolic subgroup, and otherwise in a copy of `S(GL₁ × GL₂)`, which is
+  reductive and not parabolic. `P_Θ⁻` is conjugate to `P_{α₂}`, as `ι(α₁) = α₂`. Indexing by the
+  roots in the Levi would give the stabiliser of a plane for `Θ = {α₁}`.
 - `SL_d(ℝ)`, `Θ = {α_k}`: `F_Θ` is the Grassmannian of `k`-planes and `F_Θ⁻` that of
   `(d − k)`-planes, and a pair is transverse exactly when the two subspaces are complementary
   (GGKW17, Example 2.13, p. 15).
 - In real rank one, `Π = {α}` and `P_Π` is the minimal parabolic subgroup. Identifying `F_Π⁻` with
-  `F_Π` through `w₀`, two points are transverse exactly when they are distinct. For `SO₀(n, 1)`,
-  `F_Π` is the sphere `S^{n−1}`.
+  `F_Π` through `w₀`, two points are transverse exactly when they are distinct, and compatible
+  exactly when they are equal (GGKW17, p. 14). For `SO₀(n, 1)`, `F_Π` is the sphere `S^{n−1}`.
 - `Θ = ∅` gives `P_∅ = G`, a one-point flag manifold, and every pair is transverse.
 
 *Needs:* RealSemisimpleLieGroups §§3.3, 4.2–4.4; LieGroups Layer 9 (`CartanInvolution`,
@@ -550,8 +576,9 @@ CoarseGeometryOfGroupsDictionary §§1.2, 2.1, 2.2, 3.1, 3.2, 4.1, 4.3; Mathlib
 Let `Γ` be a finitely generated group with a finite generating family `S` and word length `|·|_S`.
 Let `G` be as in Conventions and `Θ ⊆ Π` nonempty. A homomorphism `ρ : Γ → G` is `P_Θ`-Anosov in
 Cartan-projection form when there are `c > 0` and `C ≥ 0` with `α(μ(ρ(γ))) ≥ c|γ|_S − C` for all
-`α ∈ Θ` and `γ ∈ Γ` (GGKW17, Theorem 1.3(3), p. 4). For `1 ≤ k ≤ d − 1`, a homomorphism
-`ρ : Γ → GL_d(𝕜)` is `k`-Anosov when, for some `c > 0` and `C ≥ 0` and all `γ ∈ Γ`:
+`α ∈ Θ` and `γ ∈ Γ` (the inequality of GGKW17, Theorem 1.3(3), p. 4, without its boundary maps;
+BPS19, §8.5, p. 46, calls it θ-domination). For `1 ≤ k ≤ d − 1`, a homomorphism `ρ : Γ → GL_d(𝕜)` is
+`k`-Anosov when, for some `c > 0` and `C ≥ 0` and all `γ ∈ Γ`:
 
 - `gap_k(ρ(γ)) ≥ c|γ|_S − C`, for `𝕜 = ℝ` or `ℂ` (Tso26, Definition 2.3, p. 4; BPS19, (3.2), p. 7);
 - `ν_k(ρ(γ)) ≥ c|γ|_S − C`, for `𝕜` the fraction field of a discrete valuation ring.
@@ -567,11 +594,13 @@ The definitions have the following API.
   agree (3.2). For `𝕜 = ℂ`, `ρ` is `k`-Anosov if and only if its realification into `GL_{2d}(ℝ)` is
   `2k`-Anosov (3.2).
 - Passing to a finite-index subgroup, and to `PGL_d`, preserves the notions.
-- Cited, not proved here: if `Γ` has a `P_Θ`-Anosov representation in Cartan-projection form into a
-  real reductive group, or a `k`-Anosov representation into `GL_d(ℝ)`, then `Γ` is word hyperbolic
-  (BPS19, Theorem 3.2, pp. 7–8, Remarks 3.4–3.5, p. 8, and §8.5, p. 46, for semisimple targets;
-  KLP17, Theorem 1.1 and Remark 1.2(i), pp. 8–9). The sources read give no such statement over
-  non-archimedean fields, and none is made here.
+- Cited, not proved here: `Γ` is word hyperbolic if it has a `k`-Anosov representation into
+  `GL_d(ℝ)` (BPS19, Theorem 3.2, pp. 7–8, and Remark 3.4, p. 8, for `PGL_d(ℝ)`), or a `P_Θ`-Anosov
+  representation in Cartan-projection form into a semisimple `G` as in Conventions that is
+  real-algebraic without compact factors (BPS19, Remark 3.5, p. 8, and §8.5, Theorem 8.4, p. 46) or
+  connected with finite centre (KLP17, Theorem 1.1 and Remark 1.2(i), pp. 8–9). The sources read
+  give no such statement for other reductive targets or over non-archimedean fields, and none is
+  made here.
 
 **Checks.**
 
@@ -600,9 +629,9 @@ to it under iteration.
 
 The definitions have the following API.
 
-- Cited, not proved here (GGKW17, Remarks 2.32(a)–(c), p. 22):
+- Cited, not proved here (GGKW17, Remarks 2.32(b)–(c), p. 22):
   - continuous dynamics-preserving maps are unique when they exist, and equivariant;
-  - `ξ⁺(η)` and `ξ⁻(η)` are compatible;
+  - `ξ⁺(η)` and `ξ⁻(η)` are compatible (3.1);
   - transverse dynamics-preserving maps are injective.
 
   The first point rests on the density of attracting fixed points in `∂Γ`.
@@ -648,9 +677,16 @@ The definition has the following API.
 - The notion is invariant under conjugation by `G`, and passes to and from subgroups of finite
   index (GW12, Corollary 3.4, p. 14, cited).
 - Cited, not proved here:
-  - for hyperbolic `Γ`, `ρ` is `P_Θ`-Anosov if and only if it is `P_Θ`-Anosov in
-    Cartan-projection form (GGKW17, Theorem 1.3, p. 4; BPS19, Propositions 4.5 and 4.9,
-    pp. 20–22; KLP17, Theorem 1.1, p. 8);
+  - for hyperbolic `Γ`, every `P_Θ`-Anosov `ρ` is `P_Θ`-Anosov in Cartan-projection form (GGKW17,
+    Theorem 1.3, (1) implies (3), p. 4, where (3) also asks for the boundary maps; BPS19,
+    Proposition 4.5, p. 20, for `GL_d(ℝ)` and `Θ = {α_k}`; KLP17, Theorem 1.1 with Remark 1.2(ii),
+    pp. 8–9, for connected semisimple `G` with finite centre, where Anosov implies URU);
+  - conversely, for hyperbolic `Γ`, `P_Θ`-Anosov in Cartan-projection form implies `P_Θ`-Anosov when
+    `G` is `GL_d(ℝ)` and `Θ = {α_k}` (BPS19, Proposition 4.9, pp. 21–22), when `G` is real-algebraic
+    semisimple without compact factors (BPS19, §8.5, Theorem 8.4, p. 46), and when `G` is connected
+    semisimple with finite centre (KLP17, Remark 1.2(i)–(ii), pp. 8–9, where URU implies Morse,
+    proved in another paper of the same authors). For other reductive `G` the sources read give no
+    converse;
   - the flat-bundle section form (GW12, Definition 2.2, p. 11, and Remark 2.11, p. 13; GGKW17,
     Definition 2.30, p. 22) and the coset-distance form (GGKW17, Definition 2.33, p. 23) are
     equivalent presentations;
@@ -689,8 +725,10 @@ The definition has the following API.
   automorphisms of `Γ` (4.1).
 - For finite `Γ` it is all of `Hom(Γ, G)`. For infinite `Γ` it does not contain the trivial
   representation.
-- Cited, not proved here: for hyperbolic `Γ`, `Anosov_Θ(Γ, G)` is open (GGKW17, §2.5.3,
-  property (1), p. 23; GW12, §5, Theorem 5.13, p. 28, for the flow form).
+- Cited, not proved here: for hyperbolic `Γ`, the set of `P_Θ`-Anosov representations in the flow
+  form (4.3) is open in `Hom(Γ, G)` (GGKW17, §2.5.3, property (1), p. 23; GW12, §5, Theorem 5.13, p.
+  28). For the targets for which 4.3 gives both directions of the comparison of the two forms, this
+  set is `Anosov_Θ(Γ, G)`, which is therefore open.
 
 **Checks.**
 
@@ -760,8 +798,9 @@ subset of `X` (CATZeroSpaces §3.1, `IsGeodesicallyConvexSet`) containing the im
 line with both ends in `A`.
 
 `Γ` is convex cocompact when `Hull(Λ(Γ))` is nonempty and is contained in `Γ·C` for a compact
-`C ⊆ X` (Kha26, §2.1, p. 7). `Γ` is naively convex cocompact when some nonempty `Γ`-invariant
-geodesically convex `Y ⊆ X` is contained in `Γ·C` for a compact `C`.
+`C ⊆ X` (Kha26, §2.1, p. 7). We call `Γ` naively convex cocompact when some nonempty `Γ`-invariant
+geodesically convex `Y ⊆ X` is contained in `Γ·C` for a compact `C`. The name is taken from the
+projective notion of DGK24, Definition 1.9, p. 7 (5.4); Kha26 does not use it.
 
 The definitions have the following API.
 
@@ -785,8 +824,11 @@ The definitions have the following API.
   - convex subsets of CAT(0) spaces are CAT(0) (CATZeroSpaces §6.1), and the CN inequality is
     unchanged by scaling the metric.
 
-  Hyperbolicity is CoarseGeometryOfGroupsDictionary §3.1, Checks, and properness is Mathlib's
-  instance.
+  Properness is Mathlib's instance. Cited, not proved here: every geodesic triangle of the
+  hyperbolic plane is `log(1 + √2)`-slim (CoarseGeometryOfGroupsDictionary §3.1, Checks, which
+  computes the constant on an ideal triangle and cites slimness of all triangles). The plane is a
+  geodesic space, by the route above, so it is Gromov hyperbolic by CoarseGeometryOfGroupsDictionary
+  §3.3.
 
 **Checks.**
 
@@ -804,7 +846,7 @@ The definitions have the following API.
 - A cobounded metrically proper action has `Λ(Γ) = ∂X` (5.1), and its hull lies in `X = Γ·C`. So it
   is convex cocompact as soon as `X` contains a geodesic line, for example `ℍ²`.
 
-*Needs:* 5.1; CoarseGeometryOfGroupsDictionary §§2.1, 2.2, 3.1, 3.2; CATZeroSpaces §§3.1, 6.1,
+*Needs:* 5.1; CoarseGeometryOfGroupsDictionary §§2.1, 2.2, 3.1, 3.2, 3.3; CATZeroSpaces §§3.1, 6.1,
 6.3; Tau Ceti `TauCeti.IsCATZeroSpace`, `TauCeti.IsGeodesicSegment`, `TauCeti.instIsCATZeroSpace`;
 Mathlib `UpperHalfPlane`, `UpperHalfPlane.cosh_dist`.
 
@@ -881,8 +923,8 @@ Cyclic groups in `ℍ²` and in the ball `B`, and the diagonal lattices on `Δ`.
 
 ### Dependencies
 
-Layers 1–2; CoarseGeometryOfGroupsDictionary §§2.1, 2.2, 3.1, 3.2; CATZeroSpaces §§3.1, 6.1, 6.3;
-Tau Ceti `TauCeti.IsGeodesicSpace`, `TauCeti.IsCATZeroSpace`; Mathlib `IsIsometricSMul`,
+Layers 1–2; CoarseGeometryOfGroupsDictionary §§2.1, 2.2, 3.1, 3.2, 3.3; CATZeroSpaces §§3.1, 6.1,
+6.3; Tau Ceti `TauCeti.IsGeodesicSpace`, `TauCeti.IsCATZeroSpace`; Mathlib `IsIsometricSMul`,
 `UpperHalfPlane`.
 
 ## Layer 6: isotropy data and cocharacter filtrations
@@ -907,9 +949,19 @@ The construction has the following API.
     of `K⁰` realizes the complexification of `K⁰` (LieGroups §§7.6–7.7);
   - `H` is the union of the translates of that closure by representatives of `π₀(K)`;
   - an element of `K` in `K⁰·exp(i𝔨)` lies in `K⁰`, by uniqueness of the polar decomposition.
-- The datum does not depend on the realization up to conjugation by `G^ℝ`: the maximal compact
-  subgroups of `G^ℝ` are conjugate (RealSemisimpleLieGroups §5.4).
-- A morphism of real reductive data carrying `K` into `K′` induces a morphism of isotropy data.
+- The datum does not depend on the realization up to conjugation by `G^ℝ`. Route: the maximal
+  compact subgroups of `G^ℝ` are conjugate (RealSemisimpleLieGroups §5.4), and in a realization `K`
+  determines `𝔭`. On the derived algebra, `𝔭` is the orthogonal complement of `𝔨` for the Killing
+  form. On the centre, `𝔭` is the Lie algebra of the maximal `ℝ`-split central torus: a central
+  element is the sum of commuting central symmetric and skew-symmetric parts, and a skew-symmetric
+  matrix with real eigenvalues is zero. For a reductive, non-semisimple Lie group, `K` alone does
+  not determine `𝔭`: RealSemisimpleLieGroups §5.4, Checks, gives two Cartan involutions of `ℂˣ` with
+  fixed group `U(1)`, and only the first comes from an algebraic realization.
+- A morphism `f` of real reductive data (SurfaceGroupCharacterVarieties §5.1) that commutes with the
+  Cartan involutions `g ↦ (gᵀ)⁻¹` of the chosen realizations, equivalently that carries `K` into
+  `K′` and `𝔭` into `𝔭′`, induces a morphism of isotropy data: `f_ℂ` maps `H` into `H′`, and its
+  differential maps `𝔭^ℂ` into `𝔭′^ℂ`, `H`-equivariantly. The equivalence holds because
+  `G^ℝ = K·exp(𝔭)` (SurfaceGroupCharacterVarieties §5.3).
 
 **Checks.**
 
@@ -926,6 +978,11 @@ The construction has the following API.
   §5.1): `H ≅ H₀` and `𝔭^ℂ ≅ 𝔥₀` with the adjoint representation. So `G^ℝ`-Higgs bundles are
   `H₀`-Higgs bundles (BCGGO24, Example 5.3, p. 33).
 - `G^ℝ = U(p, q)`: `K = U(p) × U(q)`, `H = GL_p × GL_q`, and `𝔭^ℂ = Hom(ℂ^q, ℂ^p) ⊕ Hom(ℂ^p, ℂ^q)`.
+- The morphism `f(t) = g·diag(t, t⁻¹)·g⁻¹`, with `g = [[1, 1], [0, 1]]`, from the datum
+  `(𝔾_m, ℝ_{>0})` to `(SL₂, SL₂(ℝ))` carries `K = 1` into `SO(2)`, but its differential sends
+  `1 ∈ 𝔭` to `[[1, −2], [0, −1]]`, which is not symmetric. So carrying `K` into `K′` does not give a
+  morphism of isotropy data. The morphism `t ↦ diag(t, t⁻¹)` commutes with the Cartan involutions
+  and induces `(1, ℂ) → (SO₂(ℂ), 𝔭′^ℂ)`, sending `1` to `diag(1, −1)`.
 
 *Needs:* SurfaceGroupCharacterVarieties §§5.1, 5.3; LieGroups §§7.6–7.7; RealSemisimpleLieGroups
 §5.4.
@@ -1051,8 +1108,11 @@ The definitions have the following API.
 - `deg_σ` is additive in `χ`. `deg(σ, nλ) = n·deg(σ, λ)` for `n > 0`, since `P(nλ) = P(λ)` and
   `χ_{nλ} = n·χ_λ`.
 - For `h ∈ H(k)`, transporting `σ` by `h` gives a reduction to `P(hλh⁻¹)` of the same degree.
-- For `λ ∈ X_*(Z)`, `P(λ) = H`, the only reduction is `E` itself, and `deg(E, λ)` is the degree of
-  `E ×^H k_{χ_λ}`.
+- For `λ ∈ X_*(Z)`, `P(λ) = L(λ)` is the centraliser of `λ` in `H`. Proof: for `h ∈ H`,
+  `λ(z) h λ(z)⁻¹ = (λ·(hλh⁻¹)⁻¹)(z)·h`, where `hλh⁻¹` is again a cocharacter of the torus `Z`, and a
+  cocharacter of a torus has a limit at `0` only when it is trivial. So `P(λ) = H` exactly when `λ`
+  is fixed by the conjugation action of `H`. Then the only reduction is `E` itself, and `deg(E, λ)`
+  is the degree of `E ×^H k_{χ_λ}`.
 - *Dictionary.* Over `ℂ`, with `B` matched to the invariant form of GGM09 and `−dλ(1) = c·s`
   (6.2), `deg(σ, λ) = −c·deg(E)(σ, χ_s)` for GGM09's degree of Definition 2.7, p. 9. The
   Chern–Weil degree of BCGGO24, §6.1, p. 39, agrees with GGM09's (GGM09, §2.6, p. 9, cited).
@@ -1069,8 +1129,10 @@ The definitions have the following API.
   `χ_λ = det(p|_{k^n/span(e₁, …, e_r)})⁻¹`. So `deg(σ, λ) = −deg(W/F)`.
 - `H = O(2)` over `k` with `char k ≠ 2`, `T = SO(2) ≅ 𝔾_m`: `N_H(T) = O(2)` acts on `X_*(T) = ℤ` by
   `±1`. For `λ = id`, a reflection `r` has `λ(z)rλ(z)⁻¹ = λ(z²)r`, which has no limit, so
-  `P(λ) = SO(2)`. A reduction to `P(λ)` is an orientation, giving a line bundle `M` with
-  `E ≅ M ⊕ M⁻¹`, and `deg(σ, λ) = deg M`. The opposite orientation gives `M⁻¹`.
+  `P(λ) = SO(2)`. Here `λ ∈ X_*(Z)` with `Z = SO(2)`, but the reflection does not fix `λ`, so
+  `P(λ) = L(λ) ≠ H`, as the item on central cocharacters says. A reduction to `P(λ)` is an
+  orientation, giving a line bundle `M` with `E ≅ M ⊕ M⁻¹`, and `deg(σ, λ) = deg M`. The opposite
+  orientation gives `M⁻¹`.
 
 *Needs:* 6.2, 7.1; SchemeAndStackFoundations §§1.16, 3.3; Tau Ceti
 `TauCeti.AlgebraicGeometry.InvertibleSheaf.eulerDegree`, `TauCeti.AlgebraicGeometry.LineBundleClass`;
@@ -1126,7 +1188,8 @@ The definitions have the following API.
   Route: real cocharacters, the dictionary items of 6.2 and 7.2, and GGM09, Lemma 2.5, p. 7, for
   the conjugacy of every `P_s` with a standard parabolic subgroup.
 - Stable implies polystable, and polystable implies semistable. For the first, equality forces
-  `λ ∈ Z_V`, and then `P(λ) = L(λ) = H` and `V(λ)⁰ = V`.
+  `λ ∈ Z_V`. Then `P(λ) = L(λ)` (7.2), and `V(λ)⁰ = V(λ) = V` because `λ` acts trivially on `V`, so
+  `σ` itself is the required reduction to `L(λ)`.
 - The three notions are invariant under the `𝔾_m`-action of 7.1 and under isomorphism.
 
 **Checks.**
@@ -1157,7 +1220,10 @@ The definitions have the following API.
   `O ⊕ 0` has degree `0` and splits off. On `ℙ¹`, `O(1) ⊕ O(−1)` is not semistable, because
   `deg O(1) = 1 > 0`.
 - `H = O(2)`, `V = 0`: `X_*(Z)^H = 0`, so `α = 0`. A torsor with an orientation `M` is semistable
-  exactly when `n·deg M ≤ 0` for both orientations and all `n > 0`, that is when `deg M = 0`.
+  exactly when `n·deg M ≤ 0` for both orientations and all `n > 0`, that is when `deg M = 0`. Since
+  `Z_V = X_*(Z)`, which is not required to be fixed by `H`, it is then also α-stable, `M ⊕ M⁻¹` with
+  `deg M = 0` included. At `λ = id`, `P(λ) = L(λ) = SO(2)` (7.2), and the orientation is its own
+  reduction to `L(λ)`.
 
 *Needs:* 6.2, 7.1, 7.2.
 
@@ -1176,10 +1242,13 @@ Layers 6–7.
 
 Keep the setting of 8.1 with `k` algebraically closed. An isotrivial degeneration is a
 `𝔾_m`-equivariant family of pairs over `X × 𝔸¹`, that is, a morphism from `[𝔸¹/𝔾_m]` to
-`Pairs_L(H, V)`, whose fibres over `1` and `0` are α-semistable. It degenerates its fibre over `1` to
-its fibre over `0`. S-equivalence is the equivalence relation on α-semistable pairs generated by
-isomorphism and isotrivial degeneration. Define `M^α_L(H, V)` as the set of isomorphism classes of
-α-polystable pairs (BCGGO24, §6.1, p. 40; GGM09, §3.2, p. 25).
+`Pairs_L(H, V)`, whose fibres over `1` and `0` are α-semistable. It degenerates its fibre over `1`
+to its fibre over `0`. S-equivalence, in the formulation of this roadmap, is the equivalence
+relation on α-semistable pairs generated by isomorphism and isotrivial degeneration. Define
+`M^α_L(H, V)` as the set of isomorphism classes of α-polystable pairs. Over `ℂ`, for `L`-twisted
+`G^ℝ`-Higgs bundles and `α = 0`, this is the moduli set of BCGGO24, §6.1, p. 40, gauge orbits of
+polystable objects, and of GGM09, §3.2, p. 25, isomorphism classes of polystable objects of a fixed
+topological class.
 
 The definitions have the following API.
 
@@ -1191,9 +1260,20 @@ The definitions have the following API.
 - When `(E, φ)` is α-semistable and `deg(σ, λ) = ⟨α, λ⟩`, the associated graded pair has
   `deg = ⟨α, λ⟩` for `λ` itself, which is central in `L(λ)`. Its semistability is part of the
   hypothesis of the previous item, not a consequence.
-- Cited, not proved here: each S-equivalence class contains exactly one isomorphism class of
-  α-polystable pairs (BCGGO24, Remark 6.6, p. 40; Lan14, §1, p. 4, through Jordan–Hölder
-  filtrations, for `GL_n`).
+- Cited, not proved here, for `H = GL_n` with the adjoint representation: every α-semistable pair
+  `(W, φ)` has a Jordan–Hölder filtration by `φ`-invariant subbundles whose associated graded pair
+  is a direct sum of stable twisted Higgs bundles of slope `μ` (Lan14, §1, p. 4, for Gieseker
+  semistable modules over `Λ = Sym(L^∨)`; on a curve Gieseker semistability is slope semistability).
+  Such a sum is α-polystable: at a test pair with equality every subbundle of the filtration has
+  slope `μ` (8.1, Checks), and a `φ`-invariant subbundle of slope `μ` of such a sum has a
+  `φ`-invariant complement, because a nonzero map between stable twisted Higgs bundles of the same
+  slope is an isomorphism. The Rees degeneration along the Jordan–Hölder filtration has α-semistable
+  ends, so every S-equivalence class contains an α-polystable pair.
+- That each class contains exactly one isomorphism class of α-polystable pairs is not stated in the
+  sources cited and is not a target here. BCGGO24, Remark 6.6, p. 40, says that over `ℂ` the GIT
+  construction it refers to parametrises the S-equivalence classes of semistable `L`-twisted
+  `G^ℝ`-Higgs bundles, for the S-equivalence of that construction. Its agreement with the relation
+  defined here is not proved here.
 
 **Checks.**
 
@@ -1225,9 +1305,10 @@ The predicate has the following API.
 - Cited, not proved here, on existence:
   - over `ℂ`, for connected `G^ℝ` and a fixed topological class, the isomorphism classes of
     polystable `G^ℝ`-Higgs bundles form a complex analytic variety, algebraic when `G^ℝ` is
-    algebraic. Schmitt's construction behind this covers `L`-twisted pairs (GGM09, §3.2,
-    Theorem 3.4 and Remark 3.5, p. 25). Its points are the S-equivalence classes of semistable
-    objects (BCGGO24, Remark 6.6, p. 40);
+    algebraic. Schmitt's construction behind this covers `L`-twisted pairs (GGM09, §3.2, Theorem 3.4
+    and Remark 3.5, p. 25). Its points are the S-equivalence classes of semistable objects, for the
+    S-equivalence of that construction (BCGGO24, Remark 6.6, p. 40), whose agreement with that of
+    9.1 is not proved here;
   - for `H = GL_n` with the adjoint representation, `L`-twisted Higgs bundles are modules over
     `Λ = Sym(L^∨)`, and Langer constructs the moduli space of their families over a base of finite
     type over a universally Japanese ring, with uniform corepresentation (Lan14, Theorem 1.1,
@@ -1295,31 +1376,32 @@ This roadmap owns:
 - α-semistability, α-stability and α-polystability (Layer 8);
 - S-equivalence and the moduli-space predicate for semistable pairs (Layer 9).
 
-It uses without restating: the parabolic subgroups, Bruhat cells, vector-valued distance and
-maximal compact subgroups of RealSemisimpleLieGroups; the Cartan involution, Iwasawa data and KAK
+It uses without restating: the parabolic subgroups, Bruhat cells, vector-valued distance and maximal
+compact subgroups of RealSemisimpleLieGroups; the Cartan involution, Iwasawa data and KAK
 decomposition of LieGroups; real reductive data, realizations and representation spaces of
 SurfaceGroupCharacterVarieties; Gromov hyperbolic spaces, their boundaries, hyperbolic groups and
-proper and cocompact actions of CoarseGeometryOfGroupsDictionary; geodesically convex sets and
-the CAT(0) examples of CATZeroSpaces; supporting hyperplanes and the Minkowski–Carathéodory theorem of
-ConvexAnalysisAndDuality; torsors, contracted products, stacks, moduli-space predicates, degrees on
-curves and Picard stacks of SchemeAndStackFoundations; parabolic subgroup schemes of
-ReductiveGroups; homogeneous spaces of SmoothBundlesConnections. The dynamic subgroups of a
-cocharacter, the KAK and non-archimedean Cartan decompositions of `GL_n`, and line-bundle degrees
-come from Tau Ceti.
+proper and cocompact actions of CoarseGeometryOfGroupsDictionary; geodesically convex sets and the
+CAT(0) examples of CATZeroSpaces; supporting hyperplanes of ConvexAnalysisAndDuality; torsors,
+contracted products, stacks, moduli-space predicates, degrees on curves and Picard stacks of
+SchemeAndStackFoundations; parabolic subgroup schemes of ReductiveGroups; homogeneous spaces of
+SmoothBundlesConnections. The dynamic subgroups of a cocharacter, the KAK and non-archimedean Cartan
+decompositions of `GL_n`, and line-bundle degrees come from Tau Ceti.
 
 Cited and not stated as targets here:
 
-- the equivalences among the Cartan-projection, flow, section and coset-distance forms of the
-  Anosov condition (GGKW17, Theorem 1.3; BPS19, Propositions 4.5 and 4.9; KLP17, Theorem 1.1);
+- the equivalences among the Cartan-projection, flow, section and coset-distance forms of the Anosov
+  condition (GGKW17, Theorem 1.3; BPS19, Propositions 4.5 and 4.9 and Theorem 8.4; KLP17, Theorem
+  1.1 and Remark 1.2);
 - openness of Anosov loci, and hyperbolicity of groups admitting Anosov representations;
 - existence and uniqueness of flow spaces;
 - the Hilbert metric and the structure theory of divisible convex sets;
 - the Hitchin–Kobayashi correspondence and nonabelian Hodge theory;
-- existence of moduli spaces of semistable pairs, and uniqueness of polystable representatives in
-  S-equivalence classes;
+- existence of moduli spaces of semistable pairs, and Jordan–Hölder filtrations of twisted Higgs
+  bundles;
 - GAGA, and the comparison of Chern–Weil and algebraic degrees.
 
-These are proposed for a Part II.
+These are proposed for a Part II. So is the uniqueness of polystable representatives in
+S-equivalence classes, which no source cited here states for the relation of 9.1.
 
 Comparisons, not suppliers:
 
@@ -1344,7 +1426,8 @@ except those listed above as used without restating.
 ### From Mathlib
 
 - Projective space and rays: `Projectivization`, `Projectivization.instTopologicalSpace`,
-  `Module.Ray`, `rayOfNeZero`, and the `MulAction` instances of `GL(V)` on both.
+  `Module.Ray`, `rayOfNeZero`, `LinearMap.GeneralLinearGroup`, `Matrix.ProjGenLinGroup`, and the
+  `MulAction` instances of `GL(V)` on both.
 - Convexity: `Convex`, `ConvexCone`, `ConvexCone.Salient`, `ProperCone`, `convexHull`,
   `intrinsicInterior`, `intrinsicFrontier`, `IsExposed`, `IsExtreme`, `Set.exposedPoints`,
   `Set.extremePoints`.
@@ -1359,7 +1442,10 @@ except those listed above as used without restating.
   `Matrix.GeneralLinearGroup.existsUnique_pos_antitone_and_eq_unitary_mul_diagonal_mul_unitary`,
   `Matrix.GeneralLinearGroup.mem_doubleCoset_unitarySubgroup_iff_singularValues_eq`,
   `TauCeti.existsUnique_monotone_mem_doubleCoset_diagGL_zpow`.
-- Projective space: `Projectivization.instT2Space`.
+- Projective space: `Projectivization.instT2Space`, `Projectivization.instCompactSpace`,
+  `Projectivization.mk_eq_mk_iff_of_norm_eq_one`, `Projectivization.linearProjectionDomain`,
+  `Projectivization.isOpen_linearProjectionDomain`, `Projectivization.normalizedRep`,
+  `Projectivization.continuousOn_normalizedRep`, `Matrix.ProjGenLinGroup.instTopologicalSpacePGL`.
 - Metric geometry: `TauCeti.IsGeodesicSpace`, `TauCeti.IsGeodesicSegment`, `TauCeti.IsCATZeroSpace`,
   `TauCeti.instIsCATZeroSpace`.
 - Dynamic subgroups: `TauCeti.Cocharacter.parabolic`, `TauCeti.Cocharacter.levi`,
@@ -1376,10 +1462,11 @@ except those listed above as used without restating.
 ### From TauCetiRoadmap.CoarseGeometryOfGroupsDictionary
 
 §1.2 (quasi-isometric embeddings), §1.4 (word length), §2.1 (cobounded, cocompact and
-quotient-cocompact actions), §2.2 (metrically proper actions), §3.1 (Gromov hyperbolic spaces,
-and the hyperbolic plane Check), §3.2 (the sequential boundary, the extended Gromov product, the
-bordification and the action of isometries on it), §4.1 (hyperbolic groups), §4.3 (the boundary
-of a hyperbolic group).
+quotient-cocompact actions), §2.2 (metrically proper actions), §3.1 (Gromov hyperbolic spaces, and
+the hyperbolic plane Check), §3.2 (the sequential boundary, the extended Gromov product, the
+bordification and the action of isometries on it), §3.3 (Rips hyperbolicity implies Gromov
+hyperbolicity for geodesic spaces), §4.1 (hyperbolic groups), §4.3 (the boundary of a hyperbolic
+group).
 
 ### From TauCetiRoadmap.RealSemisimpleLieGroups
 
@@ -1400,8 +1487,7 @@ realizations).
 ### From TauCetiRoadmap.ConvexAnalysisAndDuality
 
 §1.1 (`exists_support_of_mem_frontier`, and
-`exists_nontrivial_support_of_notMem_intrinsicInterior` at points outside the intrinsic interior),
-§1.2 (`convexHull_extremePoints_eq`, the Minkowski–Carathéodory theorem).
+`exists_nontrivial_support_of_notMem_intrinsicInterior` at points outside the intrinsic interior).
 
 ### From TauCetiRoadmap.CATZeroSpaces
 

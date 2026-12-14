@@ -17,7 +17,7 @@ licence_class = "open-repository"
 status = "certified"
 accessed = "2026-12-14"
 version_note = "arXiv v3; locators are to this version"
-cited_for = ["P_s, L_s, V_s and their dictionary with cocharacter parabolics (§6.2)", "degree of a parabolic reduction via characters; Chern-Weil comparison (§7.2)", "L-twisted pairs and G-Higgs pairs (§7.1)", "alpha-semistability, stability, polystability (§8.1)", "polystable classes and moduli existence over C (§§9.1-9.2)"]
+cited_for = ["P_s, L_s, V_s and their dictionary with cocharacter parabolics (§6.2)", "degree of a parabolic reduction via characters; Chern-Weil comparison (§7.2)", "L-twisted pairs and G-Higgs pairs (§7.1)", "alpha-semistability, stability, polystability (§8.1)", "isomorphism classes of polystable objects (§9.1)", "moduli existence over C (§9.2)"]
 
 [[source]]
 id = "BCGGO24"
@@ -36,7 +36,7 @@ licence_class = "open-repository"
 status = "certified"
 accessed = "2026-12-14"
 version_note = "arXiv v2 read; published in Annals of Mathematics 200 (2024), no. 3, with different printed pages; locators (theorem numbers and printed page 40) are to arXiv v2"
-cited_for = ["isotropy representation of a real reductive group (§6.1)", "(G,V)-Higgs pairs and G_R-Higgs bundles (§7.1)", "alpha-stability and polystability (§8.1)", "moduli M_L(G_R), S-equivalence and GIT construction remark (§§9.1-9.2)"]
+cited_for = ["isotropy representation of a real reductive group (§6.1)", "(G,V)-Higgs pairs and G_R-Higgs bundles (§7.1)", "alpha-stability and polystability (§8.1)", "moduli set M_L(G_R) of gauge orbits of polystable objects (§9.1)", "GIT construction remark on S-equivalence classes (§§9.1-9.2)"]
 
 [[source]]
 id = "DGK24"
@@ -54,7 +54,7 @@ licence_class = "open-repository"
 status = "certified"
 accessed = "2026-12-14"
 version_note = "arXiv v4; locators are to this version"
-cited_for = ["convex and properly convex sets in projective space (§1.2)", "hull in a properly convex domain (§2.1)", "full orbital limit set and convex core (§5.3)", "convex cocompact, naively and strongly convex cocompact actions (§5.4)"]
+cited_for = ["convex and properly convex sets in projective space (§1.2)", "hull in a properly convex domain (§2.1)", "full orbital limit set and convex core (§5.3)", "convex cocompact, naively and strongly convex cocompact actions (§5.4)", "origin of the name naively convex cocompact (§5.2)"]
 
 [[source]]
 id = "BV25"
@@ -65,7 +65,7 @@ venue = "Publ. math. IHES 141, 99-189 (2025)"
 doi = "10.1007/s10240-024-00152-y"
 arxiv = "2302.07177v1"
 locator_scheme = "theorem"
-locator = "§3.1, Definitions 3.1–3.6 (printed p. 21); Definitions 3.8–3.10, 3.12 (p. 22)"
+locator = "§3.1, opening paragraph and Definitions 3.1–3.6 (printed p. 21); Definitions 3.8–3.10, 3.12 (p. 22)"
 url = "https://arxiv.org/abs/2302.07177v1"
 fetched_from = "https://arxiv.org/pdf/2302.07177v1"
 fetched_at = "2026-12-14T18:05:27Z"
@@ -74,7 +74,7 @@ licence_class = "open-repository"
 status = "certified"
 accessed = "2026-12-14"
 version_note = "arXiv v1 read; published in Publ. Math. IHES 141 (2025); locators are to arXiv v1"
-cited_for = ["properly convex sets on the sphere of rays (§1.2)", "convex hull, span, relative interior and boundary (§2.1)", "supporting hyperplanes and C1 points (§2.2)", "faces, extremal points, strict convexity (§2.3)", "automorphisms and divisible convex sets (§2.4)"]
+cited_for = ["projective span and its dimension (§1.1)", "properly convex sets on the sphere of rays (§1.2)", "convex hull, span, relative interior and boundary (§2.1)", "supporting hyperplanes and C1 points (§2.2)", "faces, extremal points, strict convexity (§2.3)", "automorphisms and divisible convex sets (§2.4)"]
 
 [[source]]
 id = "GW12"
@@ -104,7 +104,7 @@ venue = "J. Eur. Math. Soc. 21 (2019), no. 11, pp. 3343-3414"
 doi = "10.4171/JEMS/905"
 arxiv = "1605.01742v3"
 locator_scheme = "theorem"
-locator = "§3.1, (3.2) (printed p. 7); Theorem 3.2 (pp. 7–8); Remarks 3.4–3.5 (p. 8); Propositions 4.5, 4.9 (pp. 20–22); §8.5 (p. 46)"
+locator = "§3.1, (3.2) (printed p. 7); Theorem 3.2 (pp. 7–8); Remarks 3.4–3.5 (p. 8); Proposition 4.5 (p. 20), Proposition 4.9 (pp. 21–22); §8.5, Theorem 8.4 (p. 46)"
 url = "https://arxiv.org/abs/1605.01742v3"
 fetched_from = "https://arxiv.org/pdf/1605.01742v3"
 fetched_at = "2026-12-14T18:05:47Z"
@@ -113,7 +113,7 @@ licence_class = "open-repository"
 status = "certified"
 accessed = "2026-12-14"
 version_note = "arXiv v3 read; published in JEMS (2019); locators are to arXiv v3"
-cited_for = ["singular-value gaps and p-dominated representations (§§3.2, 4.1)", "hyperbolicity of the domain group (remark, §4.1)", "equivalence of the gap and flow forms (remark, §4.3)"]
+cited_for = ["singular-value gaps and p-dominated representations (§§3.2, 4.1)", "theta-domination and hyperbolicity of the domain group (§4.1)", "each direction of the comparison of the gap and flow forms (§4.3)"]
 
 [[source]]
 id = "GGKW17"
@@ -124,7 +124,7 @@ venue = "Geom. Topol. 21 (2017) 485-584"
 doi = "10.2140/gt.2017.21.485"
 arxiv = "1502.03811v5"
 locator_scheme = "theorem"
-locator = "Theorem 1.3, Remarks 1.6(a) (printed p. 4); §2.1.3 (pp. 12–13); §2.1.4 Fact 2.4 (p. 13); §2.2.1 Definition 2.10 (p. 14); Example 2.13 (p. 15); §2.2.2 (2.3)–(2.5) (pp. 15–16); §2.2.3 (2.6) (p. 16); §2.3.1, (2.9)–(2.10), Example 2.17, Fact 2.18 (pp. 16–17); Remark 2.29 (p. 21); Definitions 2.30, 2.31, Remarks 2.32 (p. 22); Definition 2.33 (p. 23); §2.5.3 property (1) (p. 23)"
+locator = "Theorem 1.3, Remarks 1.6(a) (printed p. 4); §2.1.3 (pp. 12–13); §2.1.4 Fact 2.4 (p. 13); §2.2.1 Definition 2.10 (p. 14); Example 2.13 (p. 15); §2.2.2 (2.3)–(2.5) (pp. 15–16); §2.2.3 (2.6) (p. 16); §2.3.1, (2.9), Example 2.17, Fact 2.18 (pp. 16–17); Remark 2.29 (p. 21); Definitions 2.30, 2.31, Remarks 2.32(b)–(c) (p. 22); Definition 2.33, §2.5.2 the paragraph before Fact 2.34, §2.5.3 property (1) (p. 23)"
 url = "https://arxiv.org/abs/1502.03811v5"
 fetched_from = "https://arxiv.org/pdf/1502.03811v5"
 fetched_at = "2026-12-14T18:05:59Z"
@@ -133,7 +133,7 @@ licence_class = "open-repository"
 status = "certified"
 accessed = "2026-12-14"
 version_note = "arXiv v5 read; published in Geometry & Topology 21 (2017); locators are to arXiv v5"
-cited_for = ["parabolic indexing P_Theta and transversality (§3.1)", "Cartan projection, non-archimedean remark (§3.2)", "Anosov in Cartan-projection form and equivalences (§§4.1, 4.3)", "transverse dynamics-preserving boundary maps (§4.2)"]
+cited_for = ["parabolic indexing P_Theta, transverse and compatible pairs, P_Theta^- conjugate to P_iota(Theta) (§3.1)", "Cartan projection, non-archimedean remark (§3.2)", "the Cartan-projection inequality (§4.1)", "Anosov implies the Cartan-projection form (§4.3)", "transverse dynamics-preserving boundary maps (§4.2)"]
 
 [[source]]
 id = "KLP17"
@@ -142,7 +142,7 @@ title = "Anosov subgroups: Dynamical and geometric characterizations"
 year = 2017
 arxiv = "1703.01647v1"
 locator_scheme = "theorem"
-locator = "Theorem 1.1, Remark 1.2(i) (printed pp. 8–9)"
+locator = "Theorem 1.1, Remark 1.2(i)–(ii) (printed pp. 8–9)"
 url = "https://arxiv.org/abs/1703.01647v1"
 fetched_from = "https://arxiv.org/pdf/1703.01647v1"
 fetched_at = "2026-12-14T18:06:10Z"
@@ -151,7 +151,7 @@ licence_class = "open-repository"
 status = "certified"
 accessed = "2026-12-14"
 version_note = "arXiv v1; locators are to this version"
-cited_for = ["equivalence of characterisations of Anosov subgroups (remark, §§4.1, 4.3)"]
+cited_for = ["hyperbolicity of the domain group (§4.1)", "Anosov implies URU, and URU implies Morse (§4.3)"]
 
 [[source]]
 id = "Lab06"
@@ -376,4 +376,4 @@ licence_class = "open-repository"
 status = "certified"
 accessed = "2026-12-14"
 version_note = "arXiv v2; locators are to this version"
-cited_for = ["existence of moduli of semistable D-twisted GL_n Higgs sheaves over any field and over bases of finite type over a universally Japanese ring (§9.2)"]
+cited_for = ["Jordan-Holder filtrations of twisted GL_n Higgs bundles (§9.1)", "existence of moduli of semistable D-twisted GL_n Higgs sheaves over any field and over bases of finite type over a universally Japanese ring (§9.2)"]
