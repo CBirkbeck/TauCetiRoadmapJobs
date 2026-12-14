@@ -1,0 +1,28 @@
+{
+ "review": {
+  "status": "accepted",
+  "reviewer": "independent-review-PRREVIEW-PeriodsAndSpecialValues~18",
+  "head": "bdfdddf970240ac3437fc642177777f26aa42da4",
+  "pr": 4856,
+  "folder": "PeriodsAndSpecialValues",
+  "date": "2026-12-14",
+  "findings": 0,
+  "blocking": 0,
+  "corrections": 1,
+  "format_notes": 3,
+  "notes": "incremental re-review of 67 changed lines since a3c0f35. Checked: the previous small correction (IntegralLattices 5H) is repaired by the uniqueness statement in PS.8.4, read against Nikulin Theorem 1.14.4, Proposition 1.14.1 and Theorem 1.14.2 (printed pp. 134-135) and recomputed on the K3 instance and four control instances; the five supplier citations of the changed lines resolved on main; the pull request's text against the head; the seeded sample lies in untouched text and was not reread. Automatic checks: all passed; dependency check 0 problems; Suggested.lean elaborates with 13 sorry warnings only and is unchanged.",
+  "text": "ff1fd5f0428154ea",
+  "supplier_gaps": "add",
+  "carried": {
+   "from": "bdfdddf970240ac3437fc642177777f26aa42da4",
+   "head": "1296292d53086ee1e970983b3073dc5c213a769e",
+   "findings": 1,
+   "lines": 2,
+   "folders": [
+    "PeriodsAndSpecialValues"
+   ],
+   "corrections": true,
+   "onto": "6cb4af227f43fbe22cf6d13fd185febeb5392946"
+  }
+ }
+}
