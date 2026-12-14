@@ -1,0 +1,17 @@
+{
+ "review": {
+  "status": "accepted",
+  "reviewer": "independent-review-PRREVIEW-GrowthFragmentations~1",
+  "head": "4d4e3c4cfac8c928260e4a5a40eb96fd744f32c9",
+  "pr": 5770,
+  "folder": "GrowthFragmentations",
+  "date": "2026-12-14",
+  "findings": 0,
+  "blocking": 0,
+  "corrections": 1,
+  "format_notes": 3,
+  "notes": "Full review. Sample: all 15 seeded targets plus the remaining sections; 22 source locators read in BBCK (arXiv:1605.00581v2), BCK (arXiv:1507.02265v2) and Shi (arXiv:1603.08495v2); Bertoin 2017 not readable. Adversarial table with computed values for 20 statements; 29 supplier citations resolved on main; 24 library names opened at the pins. Dependency check: 0 problems. The targeted build fails at the head only because the branch predates the two imported supplier roadmaps, now on main; with the folder added to main's tree the build succeeds with sorry as the only warning (set aside, raised as small correction C01). Signature check of all 87 declarations and one-tactic probe of the 37 theorems run on that assembly: no hypothesis lost, none closes.",
+  "text": "405c1d95a48af2c5",
+  "supplier_gaps": "add"
+ }
+}
