@@ -1,0 +1,17 @@
+{
+ "review": {
+  "status": "needs_changes",
+  "reviewer": "independent-review-PRREVIEW-ZonalPolynomialsOfMatrixArgument~3",
+  "head": "6472770ae5e2dbb9776ab537a9591b23250ee84a",
+  "pr": 5621,
+  "folder": "ZonalPolynomialsOfMatrixArgument",
+  "date": "2026-12-14",
+  "findings": 1,
+  "blocking": 1,
+  "corrections": 0,
+  "format_notes": 0,
+  "notes": "incremental re-review of 139 changed lines since 43b436f. Checked: the seven points of the previous report (R01, R02, C01, N01, N02, N03 repaired; C02 partly, its repair introduced R01: the one-box update of beta in 6.2 is false under the row hypothesis, counterexample kappa=(2,1), mu=(2,0), k=1, ratio 1+alpha against 2; exact enumeration 255 of 690 failures, 0 of 690 under the column hypothesis). New routes of 6.1 recomputed (limits of b_lambda(s), omega_alpha, Cauchy kernel) and their supplier sections opened on main (MacdonaldPolynomials 2.1, 3.1, 3.2; DoubleAffineHeckeAlgebras 3.2; JackIntegralTransforms 1.1a, 1.2); Bessel consumer line checked at its open head. Koev-Edelman Lemma 3.2 read in the arXiv version (a misprint recorded); Forrester and Faraut-Koranyi unreadable. Automatic checks all passed; dependency check 0 problems; Suggested.lean elaborates with 35 sorry warnings only; nothing changed outside the folder; title and description agree with the head.",
+  "text": "80a6af8a1433ce86",
+  "supplier_gaps": "add"
+ }
+}
