@@ -1,0 +1,17 @@
+{
+ "review": {
+  "status": "accepted",
+  "reviewer": "independent-review-PRREVIEW-CertifiedModularFunctionComputation~30",
+  "head": "5a20a6c799bf02d142679d44578c3bb5794b5edc",
+  "pr": 5768,
+  "folder": "CertifiedModularFunctionComputation",
+  "date": "2026-12-14",
+  "findings": 0,
+  "blocking": 0,
+  "corrections": 1,
+  "format_notes": 1,
+  "notes": "review of the change against main: 72 changed lines since f9456ea. Checked the three added README passages (local Taylor/Laurent alternative and scalar-series identification in 4.2, complex-prefix bridge in 4.3): the bridge recomputed on four colour sequences and stated in a scratch Lean probe that elaborates; 11 library declarations opened at the pins; 5 cross-roadmap sections resolved on main; no layer, item or declaration removed; nothing outside the folder. Of the seeded sample only 4.3 is touched and its added text cites no literature source. Dependency check 0 problems; Suggested.lean elaborates with sorry warnings only. The process-word scanner's two hits ('catalogue' in untouched text) set aside as false positives. One small correction (the new subsection splits 4.3), one format note.",
+  "text": "9dccf143d4b9779e",
+  "supplier_gaps": "add"
+ }
+}
