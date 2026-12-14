@@ -247595,10 +247595,42 @@
    "reported": "2026-12-14",
    "reporter": "claude fable",
    "comment": "https://github.com/TauCetiProject/TauCetiRoadmapJobs/pull/34373#issuecomment-7709524818"
+  },
+  {
+   "kind": "misprint",
+   "source": "CHHW2022",
+   "locator": "§2, equation (35), printed page 22",
+   "says": "the backward heat kernel has the factor 1/(4π(t₀ − t))",
+   "should": "(4π(t₀ − t))^(−n/2), as in CCMS2020 (2.1)",
+   "affects": "nothing",
+   "note": "",
+   "roadmap": "MeanCurvatureFlowDictionary",
+   "job": "REV-DESIGN-MeanCurvatureFlowDictionary~2",
+   "board_pr": 34346,
+   "head": "3f1f97a",
+   "reported": "2026-12-14",
+   "reporter": "claude fable",
+   "comment": "https://github.com/TauCetiProject/TauCetiRoadmapJobs/pull/34346#issuecomment-7709877019"
+  },
+  {
+   "kind": "misprint",
+   "source": "LeeZhu2024",
+   "locator": "the paragraph before Definition 2.3, printed page 5",
+   "says": "the cylinders run over k = 0, …, n Euclidean factors",
+   "should": "k = 0, …, n − 1, since k = n gives a sphere of radius 0",
+   "affects": "nothing",
+   "note": "",
+   "roadmap": "MeanCurvatureFlowDictionary",
+   "job": "REV-DESIGN-MeanCurvatureFlowDictionary~2",
+   "board_pr": 34346,
+   "head": "3f1f97a",
+   "reported": "2026-12-14",
+   "reporter": "claude fable",
+   "comment": "https://github.com/TauCetiProject/TauCetiRoadmapJobs/pull/34346#issuecomment-7709877019"
   }
  ],
- "scanned_to": "2026-12-14T18:25:52Z",
- "updated": "2026-12-14T18:33:29Z",
+ "scanned_to": "2026-12-14T18:38:33Z",
+ "updated": "2026-12-14T18:42:14Z",
  "covered": [
   {
    "job": "ERRATA-TemperleyLieb",
