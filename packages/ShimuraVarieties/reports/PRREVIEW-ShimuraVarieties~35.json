@@ -1,0 +1,17 @@
+{
+ "review": {
+  "status": "accepted",
+  "reviewer": "independent-review-PRREVIEW-ShimuraVarieties~35",
+  "head": "7a67de5b983bdef41cd98a8ffef677b2f4adbbbf",
+  "pr": 3027,
+  "folder": "ShimuraVarieties",
+  "date": "2026-12-14",
+  "findings": 0,
+  "blocking": 0,
+  "corrections": 0,
+  "format_notes": 3,
+  "notes": "incremental re-review of 39 changed lines since 382c87f: all in the generated PROGRESS.md and STATUS.md, identical to main after the merge of main; README.md and Suggested.lean unchanged, folder differs from main only in the Needs line of 7.3, as the description says. Checked: the folder diff against main and against 382c87f; the torus-datum and reflex-field Checks the changed text cites (computed); the Needs closure of 7.3/7.5 (no cycle); the ReductiveGroups Layer 7 citation at this head; all 143 changed files lie in the pull request's own folders; dependency check 0 problems; automatic checks all passed; Suggested.lean elaborates with 27 sorry warnings and no error. No seeded-sample target falls in a changed passage. Three format notes carried from the previous review.",
+  "text": "00c5f314fffa843b",
+  "supplier_gaps": "add"
+ }
+}
