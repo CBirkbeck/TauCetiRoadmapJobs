@@ -2,7 +2,7 @@
 
 Reviewers, red-team passes and errata jobs record every mistake they find in a source while checking a roadmap's locators: misprints (slips whose intended meaning is clear), errors (a false statement or proof step) and gaps (a step the source does not justify), each with the roadmap, the board pull request or errata job and the head that reported it. Collected by the board sync from the `## Source issues` sections of review, red-team and errata comments; the data is in `errata/source-issues.json`.
 
-15363 mistakes recorded on the board: 8612 misprints, 4063 errors, 2175 gaps, 513 unparsed bullets.
+15371 mistakes recorded on the board: 8617 misprints, 4063 errors, 2178 gaps, 513 unparsed bullets.
 Errata jobs have read the cited sources of 60 roadmaps; in those of 2 they found no mistake.
 The explorer's register (to 2026-10-21) holds 15335 more, kept in `errata/explorer/`: 1525 awaiting review, 13582 confirmed, 228 rejected.
 
@@ -4869,9 +4869,14 @@ The explorer's register (to 2026-10-21) holds 15335 more, kept in `errata/explor
 - **Misprint** at §2.2, printed p.7 (CCM23 line 329): the source says the reciprocal power in S_d(s) is indexed by d; it should be indexed by s; affects a stated result. Found by DrinfeldModulesAndTModulesPartII (#1436 at 9500295, 2026-10-25, codex gpt-6-astra).
 - **Misprint** at §2.2, printed p.7 (CCM23 line 329): the source says the power in the definition of S_d(s) is d; it should be s; affects a stated result. Found by DrinfeldModulesAndTModulesPartII (#1436 at 34d0752, 2026-10-26, codex gpt-6-astra).
 
+## CCMS2020
+
+- **Gap** at §2.4, item (1), arXiv page 11: the source says the source asks only for locally bounded first variation with a mean curvature vector; it should be also say the first variation has no singular part, as its Theorem G.2 verifies; affects a stated result. Found by MeanCurvatureFlowDictionary (#34489 at 0df5a34, 2026-12-14, claude fable).
+
 ## CCMS2021
 
 - **Misprint** at §1.3, printed page 5: the source says the generic shrinkers are indexed by j = 1, …, k; it should be j = 1, …, n, as in CMS2023 Definition 1.8(3); affects nothing. Found by MeanCurvatureFlowDictionary (#34346 at 7dc0a99, 2026-12-14, claude fable).
+- **Misprint** at §1.3, printed page 5: the source says the index range of the generic shrinkers as j = 1, …, k; it should be j = 1, …, n; affects nothing. Found by MeanCurvatureFlowDictionary (#34489 at 0df5a34, 2026-12-14, claude fable).
 
 ## CD14
 
@@ -6885,9 +6890,12 @@ The explorer's register (to 2026-10-21) holds 15335 more, kept in `errata/explor
 
 ## DanielsHolgate2022
 
+- **Misprint** at Definition 3.11(v): the source says the necks "in item (i)"; it should be item (ii), where the necks are chosen; affects nothing. Found by MeanCurvatureFlowDictionary (#34489 at 0df5a34, 2026-12-14, claude fable).
 - **Misprint** at Definition 3.11(v), printed page 14: the source says the necks of item (i) have comparable radii; it should be the necks of item (ii), since item (i) names no necks; affects nothing. Found by MeanCurvatureFlowDictionary (#34346 at 7dc0a99, 2026-12-14, claude fable).
 - **Misprint** at Definition 3.11(vi), printed page 14: the source says the last flow's support is the outer flow from the initial condition of the k-th flow; it should be of the (k+1)-st flow; affects nothing. Found by MeanCurvatureFlowDictionary (#34346 at 7dc0a99, 2026-12-14, claude fable).
+- **Misprint** at Definition 3.17(v): the source says the source refers to item (iv) of Definition 3.11, which is about dropping components; it should be item (4) of Definition 2.19, the closeness to standard caps; affects a stated result. Found by MeanCurvatureFlowDictionary (#34489 at 0df5a34, 2026-12-14, claude fable).
 - **Misprint** at Definition 3.17(v), printed page 15: the source says item (iv) of Definition 3.11 holds with the smaller neck parameter; it should be property (4) of Definition 2.19, the closeness to standard caps; affects nothing. Found by MeanCurvatureFlowDictionary (#34346 at 7dc0a99, 2026-12-14, claude fable).
+- **Misprint** at Example 3.21: the source says the source drops the shrinking sphere when its mean curvature reaches H_th; it should be H_trig, by Definition 3.17(ii) and (iv); affects nothing. Found by MeanCurvatureFlowDictionary (#34489 at 0df5a34, 2026-12-14, claude fable).
 - **Error** at Example 3.21, printed page 16: the source says the sphere that vanishes when its mean curvature reaches the thick curvature is a weak surgery flow; it should be the trigger curvature, by Definition 3.17(ii) and (iv); affects nothing. Found by MeanCurvatureFlowDictionary (#34346 at 7dc0a99, 2026-12-14, claude fable).
 
 ## danilov1978
@@ -10236,6 +10244,10 @@ The explorer's register (to 2026-10-21) holds 15335 more, kept in `errata/explor
 
 - **Error** at Corollary 1.2, printed page 2 (line 61): the source says the constant term is `9.3675`; it should be `9.4925` as recorded in `bellottiwong2025` Table 1 (line 58); affects a stated result. Found by ExplicitZetaBounds (#8434 at c9c623a, 2026-11-08, claude fable).
 
+## HaslhoferKleinerSurgery
+
+- **Gap** at Definition 1.17(2): the source says the source speaks of necks "of curvature H_neck" without defining the phrase; it should be the neck radius is (N − 2)/H_neck, as the proof of Theorem 1.21 uses; affects a stated result. Found by MeanCurvatureFlowDictionary (#34489 at 0df5a34, 2026-12-14, claude fable).
+
 ## Hatcher
 
 - **Error** at Example 2.13, p. 56 (Hatcher line 2253): the source says reduced K-classes are nilpotent for all compact manifolds and finite cell complexes; it should be require connectedness; for the two-point manifold S⁰, reduced K⁰ is Z with its usual multiplication; affects a stated result. Found by TopologicalKTheory (ERRATA-TopologicalKTheory at 7575afa, 2026-10-24, codex gpt-6-astra).
@@ -10422,6 +10434,7 @@ The explorer's register (to 2026-10-21) holds 15335 more, kept in `errata/explor
 
 ## HershkovitsWhite2020
 
+- **Gap** at §2, before display (2), page 3: the source says the level set flow of the complement of the region, an open set; it should be the closure of the complement; affects nothing. Found by MeanCurvatureFlowDictionary (#34489 at 0df5a34, 2026-12-14, claude fable).
 - **Misprint** at §2, before display (2), printed page 3: the source says U′ is the complement of U and takes its level set flow; it should be the closure of the complement, a closed set; affects nothing. Found by MeanCurvatureFlowDictionary (#34346 at 7dc0a99, 2026-12-14, claude fable).
 
 ## hesselholt-cusp-polytopes
@@ -13145,6 +13158,7 @@ The explorer's register (to 2026-10-21) holds 15335 more, kept in `errata/explor
 
 - **Misprint** at the paragraph before Definition 2.3, printed page 5: the source says the cylinders `S^(n−k)(√(2(n−k))) × ℝ^k` run over k = 0, …, n; it should be k = 0, …, n − 1, since k = n gives a sphere of radius 0; affects nothing. Found by MeanCurvatureFlowDictionary (#34346 at 7dc0a99, 2026-12-14, claude fable).
 - **Misprint** at the paragraph before Definition 2.3, printed page 5: the source says the cylinders run over k = 0, …, n Euclidean factors; it should be k = 0, …, n − 1, since k = n gives a sphere of radius 0; affects nothing. Found by MeanCurvatureFlowDictionary (#34346 at 3f1f97a, 2026-12-14, claude fable).
+- **Misprint** at the sentence before Definition 2.3, arXiv page 5: the source says the source lists the cylinders for k = 0, …, n, whose last case is a sphere of radius 0; it should be k = 0, …, n − 1; affects nothing. Found by MeanCurvatureFlowDictionary (#34489 at 0df5a34, 2026-12-14, claude fable).
 
 ## LeHung26
 
