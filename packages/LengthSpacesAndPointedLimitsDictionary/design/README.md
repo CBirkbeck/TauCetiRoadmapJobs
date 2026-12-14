@@ -26,11 +26,14 @@ The headline statements are these.
   `d((r,z),(s,w))² = r² + s² − 2rs·cos(min(π, d_Z(z,w)))` is a metric on the cone `C(Z)`, which is
   proper exactly when `Z` is compact; over the round sphere `S^(n−1)` with its angle metric and its
   surface measure, the cone with the measure `r^(n−1) dr ⊗ σ` is `ℝⁿ` with Lebesgue measure.
-- *Piecewise Riemannian complexes and Carnot–Carathéodory distances.* On a finite simplicial
-  complex every piecewise Riemannian metric gives a complete geodesic metric inducing the topology
-  of the realization, and any two such metrics are bi-Lipschitz equivalent. For every smooth
-  Euclidean bundle with a bundle map to the tangent bundle, bracket-generating or not, the
-  Carnot–Carathéodory distance is positive between distinct points.
+- *Piecewise Riemannian complexes and Carnot–Carathéodory distances.* On a connected finite
+  simplicial complex every piecewise Riemannian metric gives a compact geodesic metric inducing the
+  topology of the realization, and any two such metrics are bi-Lipschitz equivalent; on a
+  disconnected one the distance is infinite between components and makes each component such a
+  space. On a Hausdorff manifold, for every smooth Euclidean bundle with a bundle map to the tangent
+  bundle, bracket-generating or not, the Carnot–Carathéodory distance is positive between distinct
+  points; when the structure is bracket-generating and the manifold connected, the distance is
+  finite and induces the manifold topology (the Rashevskii–Chow theorem).
 
 The roadmap sits on Mathlib's Gromov–Hausdorff space, dilations, `ℓ²` products, polar
 coordinates and Riemannian distance, and on Tau Ceti's length spaces, correspondences, metric
@@ -46,7 +49,8 @@ rescaled spaces, tangent cones (also along moving base points and measured) and 
 Layer 3 builds the Euclidean cone, its cross-sections, its products with Euclidean factors, its
 measures and its flat examples. Layer 4 builds piecewise Riemannian metrics on simplicial
 complexes and their length pseudometric. Layer 5 defines bracket-generating families, sub-Riemannian
-structures and the Carnot–Carathéodory distance.
+structures and the Carnot–Carathéodory distance, and proves the Rashevskii–Chow theorem, which makes
+a sub-Riemannian manifold a metric space to which Layers 1 and 2 apply.
 
 ## Conventions
 
@@ -79,9 +83,10 @@ structures and the Carnot–Carathéodory distance.
   (`WithLp.prod_dist_eq_of_L2`). Mathlib's plain product metric is the sup metric and is never
   used for `ℝ^k × C(Z)`.
 - **Spheres.** `S^(n−1)` is the unit sphere of `ℝⁿ` with the angle metric
-  `InnerProductGeometry.angle u v = arccos⟨u, v⟩`, which is the intrinsic metric of the chordal
-  sphere. Mathlib's `Metric.sphere 0 1` carries the chordal metric `|u − v|`, and the cone over the
-  chordal sphere is not `ℝⁿ` (3.1, Checks).
+  `InnerProductGeometry.angle u v = arccos⟨u, v⟩`, which for `n ≥ 2` is the intrinsic metric of the
+  chordal sphere; for `n = 1` it makes `S⁰ = {±1}` the two-point space of diameter `π`, while the
+  intrinsic distance of `S⁰` is `∞`. Mathlib's `Metric.sphere 0 1` carries the chordal metric
+  `|u − v|`, and for `n ≥ 1` the cone over the chordal sphere is not `ℝⁿ` (3.1, Checks).
 - **Simplicial complexes** are Mathlib's `AbstractSimplicialComplex ι`, realized by Tau Ceti's
   `AbstractSimplicialComplex.Realization` in `ι →₀ ℝ` with the weak topology; closed simplices are
   `AbstractSimplicialComplex.StandardSimplex` in barycentric coordinates.
@@ -89,7 +94,8 @@ structures and the Carnot–Carathéodory distance.
   Mathlib's `VectorField.mlieBracket`, with `[X, Y]f = X(Yf) − Y(Xf)`. Witness: on `ℝ³` the
   Heisenberg fields `X₁ = ∂_x − (y/2)∂_z` and `X₂ = ∂_y + (x/2)∂_z` have `[X₁, X₂] = ∂_z`.
 - **Values.** Lengths and the distances of Layers 4 and 5 are extended: they take values in
-  `[0, ∞]` and are `∞` between points that no admissible path joins.
+  `[0, ∞]` and are `∞` between points that no admissible path joins. They are finite on a connected
+  finite complex (4.3) and on a sub-Riemannian manifold (5.4), where they are metrics.
 - **Sources.** GMS is Gigli–Mondino–Savaré, ABB is Agrachev–Barilari–Boscain, BBI is
   Burago–Burago–Ivanov, BPS is Bruè–Pigati–Semola, DSS is Deruelle–Schulze–Simon, BGM is
   Berdnikov–Guth–Manin; numbering is that of the versions named under References.
@@ -125,7 +131,8 @@ API, proved here:
 - `([−i, i], 0)` converges to `(ℝ, 0)`, while `([−i, i], i)` converges to `([0, ∞), 0)`: the base
   point decides the limit.
 - The round `n`-spheres of radius `R → ∞` in `ℝ^(n+1)`, pointed at the north pole, converge to
-  `(ℝⁿ, 0)` both with the chordal metric of Mathlib's `Metric.sphere` and with the intrinsic metric:
+  `(ℝⁿ, 0)` both with the chordal metric of Mathlib's `Metric.sphere` and, for `n ≥ 1`, with the
+  intrinsic metric (for `n = 0` the two points are at intrinsic distance `∞`):
   vertical projection to the tangent plane has distortion at most `ρ²/R` on the chordal `ρ`-ball,
   and the intrinsic metric exceeds the chordal one by `O(ρ³/R²)` there.
 - For compact spaces `X_i` and `Y` of uniformly bounded diameter, pointed convergence implies
@@ -153,14 +160,17 @@ Prove that the following are equivalent for pointed metric spaces `(X_i, p_i)` a
 
 Route, proved here: (a) gives (c) through the graph of an approximation on the ball together
 with one approximate preimage of each point of `B̄(q, R)`, with distortion at most `3ε`. (c) gives
-(b) by GromovHausdorffProkhorov 1.4 applied to the correspondence that `C` induces between its
-domain and its range, extended to `X_i ⊕ Y` by gluing with the isometric inclusions
-(`TauCeti.IsMetricCoupling.of_isometry`, `TauCeti.IsMetricCoupling.comp`). (b) gives (a) by
+(b) through the cross distances `φ(x, y) = inf over (x′, y′) ∈ C of d(x, x′) + η + d(y′, y)` with
+`η = ε/2`, the formula of GromovHausdorffProkhorov 1.4 applied to `C` itself: `φ(p_i, q) ≤ η`, and
+related points are at cross distance at most `η`. That section states the formula for
+correspondences between carriers in `Type`; here its four inequalities are verified directly, for
+any nonempty relation of distortion at most `2η` between metric spaces in any universe: the two
+that move one point are triangle inequalities, and the two that bound `d(x, x″)` or `d(y, y″)` by
+two cross distances use `|d(x′, x‴) − d(y′, y‴)| ≤ 2η` on pairs of `C`. (b) gives (a) by
 sending `x` to a point at cross distance less than `ε`: the triangle inequality in the glued space
 bounds the distortion by `2ε`, and a point of `B̄(q, R − 3ε)` is within `2ε` of the image of a
-point of `B̄(p_i, R)`. *Needs:* 1.1; GromovHausdorffProkhorov 1.4; Tau Ceti
-`TauCeti.IsMetricCoupling`, `TauCeti.IsMetricCoupling.pseudoEMetricSpace`,
-`TauCeti.IsMetricCoupling.of_isometry`, `TauCeti.IsMetricCoupling.comp`, `TauCeti.distortion`.
+point of `B̄(p_i, R)`. *Needs:* 1.1; GromovHausdorffProkhorov 1.4 (the formula); Tau Ceti
+`TauCeti.IsMetricCoupling`, `TauCeti.IsMetricCoupling.pseudoEMetricSpace`, `TauCeti.distortion`.
 
 **Checks.**
 
@@ -185,8 +195,8 @@ hence onto it (Tau Ceti `Isometry.surjective_of_compactSpace`), so `g` and likew
 
 **Checks.**
 
-- Completeness cannot be dropped: the constant sequence `(ℝ, 0)` converges both to `(ℝ, 0)` and
-  to `(ℚ, 0)` (1.1, API), and `ℚ` is not isometric to `ℝ`.
+- Properness cannot be dropped, and already completeness fails without it: the constant sequence
+  `(ℝ, 0)` converges both to `(ℝ, 0)` and to `(ℚ, 0)` (1.1, API), and `ℚ` is not isometric to `ℝ`.
 - The base points matter: `([0, 1], 0)` and `([0, 1], 1/2)` are isometric spaces but not
   pointed-isometric, so no sequence converges to both.
 
@@ -202,7 +212,8 @@ length structure, and only that of the limit. Route: a point of `Y` at distance 
 `D + δ` from `q` is within `2δ` of `B̄(q, D)`, and a point of `B̄(q, D)` is within `4δ` of
 `B̄(q, D − 3δ)`, along almost minimizing curves (`TauCeti.IsLengthSpace.exists_eVariationOn_lt`);
 the first moves images into the ball, the second keeps preimages inside `B̄(p_i, D)`.
-*Needs:* 1.1; Tau Ceti `TauCeti.IsLengthSpace`, `TauCeti.IsLengthSpace.exists_eVariationOn_lt`.
+*Needs:* 1.1; Tau Ceti `TauCeti.IsLengthSpace`, `TauCeti.IsLengthSpace.exists_eVariationOn_lt`;
+for the first Check only, the example of 2.2.
 
 **Checks.**
 
@@ -266,8 +277,10 @@ API, proved here:
 - *One sequence of maps.* Convergence holds exactly when there are `R_n → ∞`, `ε_n → 0` and Borel
   `(R_n, ε_n)`-approximations `f_n` such that `∫ φ ∘ f_n dm_n` over `B̄(p_n, R_n)` tends to
   `∫ φ dm` for every bounded continuous `φ` with bounded support (GMS, Proposition 3.28, with the
-  integral taken over the ball). The implication from the single sequence uses that only
-  countably many spheres about `q` carry `m`-mass, and the portmanteau theorem on the other radii.
+  integral taken over the ball; its item B4 as printed integrates over all of `X_n`, where `f_n` is
+  arbitrary off the ball, and the third Check below shows that form is not meant). The
+  implication from the single sequence uses that only countably many spheres about `q` carry
+  `m`-mass, and the portmanteau theorem on the other radii.
 - pmGH convergence implies pointed convergence of the underlying spaces (1.1).
 
 **Checks.**
@@ -291,8 +304,9 @@ lattices `(1/i)ℤ`; finite spaces `{0, a}`; Lebesgue measure on growing interva
 ### Dependencies
 
 1.1 uses Mathlib's balls and thickenings. 1.2 uses 1.1, Tau Ceti's metric couplings and
-distortion, and GromovHausdorffProkhorov 1.4. 1.3 uses 1.1 and Tau Ceti's ultrafilter limits and
-compact isometries. 1.4 uses 1.1 and Tau Ceti's length spaces. 1.5 uses 1.1–1.3 and Tau Ceti's
+distortion, and the formula of GromovHausdorffProkhorov 1.4. 1.3 uses 1.1 and Tau Ceti's ultrafilter
+limits and compact isometries. 1.4 uses 1.1 and Tau Ceti's length spaces, and its first Check the
+example of 2.2. 1.5 uses 1.1–1.3 and Tau Ceti's
 couplings. 1.6 uses 1.1 and Tau Ceti's metric measure spaces.
 
 ## Layer 2: Rescaled spaces, tangent cones and asymptotic cones
@@ -329,7 +343,8 @@ introduction, after Gromov; Sun–Zhang §2.1). A tangent cone along base points
 `(X, t_n⁻¹d, x_n)` (Mohsen, Theorem A). `X` has a unique tangent cone at `x` if it has one and all
 its tangent cones at `x` are pointed-isometric. A point `x` is regular of dimension `n` if `(ℝⁿ, 0)`
 is the unique tangent cone of `X` at `x`, and singular otherwise (BPS, §1, after (1.3);
-DSS, condition (1.3); Székelyhidi, Theorem 36). *Needs:* 1.1, 1.3, 2.1; Mathlib `ProperSpace`.
+DSS, condition (1.3); Székelyhidi, Theorem 36). *Needs:* 1.1, 1.3, 2.1; Mathlib `ProperSpace`;
+for the second Check only, the cones of 3.2.
 
 API, proved here:
 
@@ -414,7 +429,8 @@ cones of compact spaces, of `ℤ`, of a half-line and of `{0} ∪ {4^k}`.
 ### Dependencies
 
 2.1 uses 1.1, 1.6, Mathlib's dilations and Tau Ceti's length spaces. 2.2 uses 1.1, 1.3 and 2.1;
-its Riemannian Check uses Tau Ceti's distance comparisons and Completed/HopfRinow Layer 0. 2.3
+its Riemannian Check uses Tau Ceti's distance comparisons and Completed/HopfRinow Layer 0, and its
+second Check the cones of 3.2. 2.3
 uses 1.6, 2.1 and 2.2. 2.4 uses 1.1, 1.3 and 2.1.
 
 ## Layer 3: The Euclidean cone over a metric space
@@ -437,15 +453,18 @@ API, proved here:
 - The radius `[r, z] ↦ r` is the distance to `o`; for `c > 0` the map `[r, z] ↦ [cr, z]` is a
   surjective dilation of ratio `c` fixing `o` (Mathlib `Dilation`).
 - The unit sphere `S^(n−1)` of `ℝⁿ` with the angle metric is a metric space
-  (`InnerProductGeometry.angle_le_angle_add_angle`), its chord is `2 sin(angle/2)`, and the angle
-  metric is the intrinsic metric `TauCeti.intrinsicEDist` of the chordal sphere: chord and angle
-  give the same lengths of curves.
+  (`InnerProductGeometry.angle_le_angle_add_angle`), its chord is `2 sin(angle/2)`, and for `n ≥ 2`
+  the angle metric is the intrinsic metric `TauCeti.intrinsicEDist` of the chordal sphere: chord
+  and angle give the same lengths of curves, and an arc of a great circle has length the angle. For
+  `n = 1` the angle metric makes `S⁰ = {±1}` the two-point space of diameter `π`, which the
+  isometry below needs, while no path joins the two points and their intrinsic distance is `∞`.
 - `[r, u] ↦ r·u` is an isometry of `C(S^(n−1))` onto `ℝⁿ`, since
   `|ru − sv|² = r² + s² − 2rs⟨u, v⟩` and angles lie in `[0, π]`.
 
 **Checks.**
 
-- With the chordal metric of `Metric.sphere 0 1` the cone is not `ℝⁿ`: for antipodal `u, −u`, at
+- With the chordal metric of `Metric.sphere 0 1` the cone is not `ℝⁿ` for `n ≥ 1` (for `n = 0` the
+  sphere is empty and both cones are a point): for antipodal `u, −u`, at
   chordal distance `2 < π`, the points `[1, u]` and `[1, −u]` are at distance
   `√(2 − 2cos 2) = 2 sin 1 ≈ 1.683`, not `2`.
 - Two points at distance `π`, or at distance `4`, give the line `ℝ`; without the truncation at `π`
@@ -515,13 +534,15 @@ cone measure on `C(Z)` is the push-forward of `r^(N−1) dr ⊗ m_Z` on `(0, ∞
 the vertex is null (Ketterer, introduction and Definition 5.1 with `K = 0`, whose exponent `N` is
 this `N − 1`; the exponents `n` and `n − 1` of BPS §3.2). Prove (proved here): it is finite on
 bounded sets, so `C(Z)` with it is a metric measure space (Tau Ceti `TauCeti.MetricMeasureSpace`);
-the ball about the vertex has mass `m_Z(Z)·R^N/N`; and the dilation by `c` multiplies it by `c^N`.
+the ball about the vertex has mass `m_Z(Z)·R^N/N`; and the dilation `δ_c([r, z]) = [cr, z]` of 3.1
+multiplies the mass of every Borel set by `c^N`, `μ(δ_c(A)) = c^N μ(A)`, so that the push-forward
+of the cone measure `μ` by `δ_c` is `c^(−N) μ`.
 *Needs:* 3.1, 3.2; Tau Ceti `TauCeti.MetricMeasureSpace`; Mathlib `MeasureTheory.Measure.prod`,
 `MeasureTheory.Measure.withDensity`, `MeasureTheory.Measure.map`.
 
 **Checks.**
 
-- Over `S^(n−1)` with the measure `MeasureTheory.Measure.toSphere` of Lebesgue measure and
+- Over `S^(n−1)`, `n ≥ 1`, with the measure `MeasureTheory.Measure.toSphere` of Lebesgue measure and
   `N = n`, the isometry of 3.1 carries the cone measure to Lebesgue measure on `ℝⁿ`
   (`MeasureTheory.Measure.measurePreserving_homeomorphUnitSphereProd` and
   `homeomorphUnitSphereProd`); for `n = 1` the sphere is two points of mass `1`.
@@ -534,7 +555,8 @@ A point of a metric space is locally Euclidean of dimension `n` if it has a neig
 isometric, with the restricted metrics, to an open subset of `ℝⁿ`. A flat metric cone of dimension
 `n` is a cone `C(Z)` all of whose points other than `o` are locally Euclidean of dimension `n`
 (Sun–Zhang, Theorem 1.2 and Example 3.12; the cones with no cone points outside the apex of DSS,
-§1). *Needs:* 2.2, 3.1, 3.2; Mathlib `EuclideanSpace`, `IsOpen`.
+§1). This is the roadmap's reading of a term that those passages use without defining it.
+*Needs:* 2.2, 3.1, 3.2; Mathlib `EuclideanSpace`, `IsOpen`.
 
 API, proved here: every point other than `o` of a flat metric cone of dimension `n` is regular of
 dimension `n` (2.2), and for compact `Z` the vertex is regular exactly when `C(Z)` is isometric to
@@ -642,23 +664,34 @@ distance `d_g(x, y) ∈ [0, ∞]` is the infimum of the lengths of simplexwise `
 
 Prove, for a complex with finitely many faces (proved here):
 
-- `d_g` is a metric, at least a positive constant times the `ℓ²` distance of barycentric
-  coordinates; it induces the weak topology, which is the coordinate topology (Tau Ceti
-  `AbstractSimplicialComplex.compactSpace_realization_of_finite_faces`); and `(|K|, d_g)` is a
-  compact, hence complete, geodesic space (Tau Ceti `TauCeti.isGeodesicSpace_of_properSpace`);
-- any two piecewise Riemannian metrics `g, g′` on `K` satisfy `d_g′ ≤ C·d_g` for a constant `C`,
-  since on each compact simplex `g′_σ ≤ C²·g_σ`; so all of them are bi-Lipschitz equivalent, and
+- `d_g` is an extended metric, at least a positive constant times the `ℓ²` distance of
+  barycentric coordinates; it induces the weak topology, which is the coordinate topology (Tau Ceti
+  `AbstractSimplicialComplex.compactSpace_realization_of_finite_faces`); and `(|K|, d_g)` is
+  compact, hence complete;
+- `d_g` is finite exactly between points of the same connected component of `|K|`, the realization
+  of the faces whose vertices lie in one class of vertices joined by edge paths (4.2), and each
+  component with the restriction of `d_g` is a compact geodesic metric space (Mathlib
+  `EMetricSpace.toMetricSpace`; Tau Ceti `TauCeti.isGeodesicSpace_of_properSpace`): a component is
+  open and closed, so the almost minimizing curves of 4.2 between two of its points stay in it and
+  it is a length space. When `K` is connected, that is, any two vertices are joined by an edge
+  path, `d_g` is a metric and `(|K|, d_g)` is a compact geodesic space;
+- any two piecewise Riemannian metrics `g, g′` on `K` satisfy `d_g′ ≤ C·d_g` for a constant
+  `C > 0`, both sides being infinite for the same pairs (4.2), since on each compact simplex
+  `g′_σ ≤ C²·g_σ`; so all of them are bi-Lipschitz equivalent, and
   Lipschitz constants of maps from a finite simplicial complex, as in BGM, Theorem B, change by
   bounded factors with the metric (BGM, §3.3, the remark before Proposition 3.5 that simplexwise
   Riemannian metrics make a complex nearly Euclidean).
 
 *Needs:* 4.2; Tau Ceti `AbstractSimplicialComplex.compactSpace_realization_of_finite_faces`,
-`TauCeti.isGeodesicSpace_of_properSpace`, `TauCeti.IsGeodesicSpace`; Mathlib `CompactSpace`,
-`LipschitzWith`.
+`TauCeti.isGeodesicSpace_of_properSpace`, `TauCeti.IsGeodesicSpace`, `TauCeti.IsLengthSpace`;
+Mathlib `CompactSpace`, `connectedComponent`, `EMetricSpace.toMetricSpace`, `LipschitzWith`.
 
 **Checks.**
 
 - A finite complex is complete, while the infinite ray of 4.2 is not.
+- Connectedness is needed for a metric: on the complex of two isolated vertices `d_g` is `∞`
+  between them (4.2, Checks), so it is not a metric and no geodesic joins them, while each vertex is
+  a one-point compact geodesic component.
 - The bound `C` depends on the metrics: on the edge `[0, 1]` with lengths `1` and `L`, the best
   constants are `L` and `1/L`.
 
@@ -671,7 +704,8 @@ graphs with infinitely many short paths; rays of shrinking edges; finite complex
 
 4.1 uses Mathlib's simplicial complexes and Tau Ceti's realizations. 4.2 uses 4.1, Mathlib's
 intersections of faces, and Tau Ceti's carriers, quotient presentation and length spaces. 4.3 uses
-4.2 and Tau Ceti's compactness of finite realizations and geodesics in proper length spaces.
+4.2, Mathlib's connected components and Tau Ceti's compactness of finite realizations and geodesics
+in proper length spaces.
 
 ## Layer 5: Bracket-generating families and Carnot–Carathéodory distances
 
@@ -684,7 +718,8 @@ length at most `s`, and `Lie_q(F)` their union. `F` is bracket-generating (satis
 condition) at `q` if `Lie_q(F) = T_qM`; its step at `q` is the least such `s`; `F` is
 bracket-generating if it is so at every point, and of step at most `N` if `Lie^N_q(F) = T_qM` for
 every `q` (ABB, Definition 3.1; Mohsen, introduction, with uniform depth `N`). *Needs:* Mathlib
-`VectorField.mlieBracket`, `Submodule.span`, `ContMDiff`.
+`VectorField.mlieBracket`, `Submodule.span`, `ContMDiff`; for the Checks only, Tau Ceti
+`TauCeti.IsContMDiffDistribution`, `TauCeti.IsInvolutiveDistribution`.
 
 API, proved here: for smooth functions `a, b`,
 `[aX, bY] = ab[X, Y] + a·X(b)·Y − b·Y(a)·X`, so the family of `C^∞(M)`-combinations of `F` has the
@@ -739,15 +774,17 @@ its minimal control (ABB, Definitions 3.11 and 3.14, with Lemma 3.12). The Carno
 distance `d_CC(x, y) ∈ [0, ∞]` is the infimum of the lengths of admissible curves from `x` to `y`,
 equivalently of `∫ |u(t)| dt` over admissible pairs `(γ, u)`, and is defined for every structure,
 bracket-generating or not (ABB, Definition 3.30 and §3.2.2). *Needs:* 5.2; Mathlib `LipschitzOnWith`,
-`extChartAt`, `HasMFDerivAt`, `MeasureTheory.lintegral`, `AbsolutelyContinuousOnInterval`.
+`extChartAt`, `HasMFDerivAt`, `MeasureTheory.lintegral`, `AbsolutelyContinuousOnInterval`,
+`T2Space`.
 
 API, proved here unless cited:
 
 - `d_CC` is symmetric and satisfies the triangle inequality, by reversal and concatenation (ABB,
   §3.2.1, (3.25)).
-- `d_CC(x, y) > 0` for `x ≠ y`, without bracket generation: in a chart, an admissible curve from `x`
-  of length at most `δ_K` stays in a compact neighbourhood `K` and moves at most `C_K` times its
-  length (ABB, Lemma 3.36 and Step 3 of the proof of Theorem 3.31). So `d_CC` is an extended metric.
+- On a Hausdorff `M`, `d_CC(x, y) > 0` for `x ≠ y`, without bracket generation: in a chart, an
+  admissible curve from `x` of length at most `δ_K` stays in a compact neighbourhood `K` of `x` with
+  `y ∉ K`, which is closed because `M` is Hausdorff, and moves at most `C_K` times its length (ABB,
+  Lemma 3.36 and Step 3 of the proof of Theorem 3.31). So `d_CC` is an extended metric.
 - Absolutely continuous admissible curves with integrable controls give the same distance (ABB,
   Definition 3.69 and Proposition 3.72); in particular for a free structure `d_CC` is Mohsen's
   distance of §8, and scaling the fibre inner product by `t⁻²` gives `t⁻¹·d_CC`, the rescaling of
@@ -762,9 +799,7 @@ API, proved here unless cited:
 - On the Heisenberg structure, `d_CC((0,0,0), (a,b,c)) ≥ √(a² + b²)`, since `(x, y)` moves at the
   speed of the control; horizontal curves satisfy `z′ = (xy′ − yx′)/2`, so a horizontal lift of a
   circle of area `|c|` gives `d_CC((0,0,0), (0,0,c)) ≤ 2√(π|c|)`; `d_CC` is invariant under the left
-  translations of the Heisenberg group and `(x, y, z) ↦ (λx, λy, λ²z)` multiplies it by `λ`. With
-  the Rashevskii–Chow theorem, which this roadmap does not state, these dilations would make the
-  Heisenberg group its own tangent cone (2.2).
+  translations of the Heisenberg group and `(x, y, z) ↦ (λx, λy, λ²z)` multiplies it by `λ`.
 - For `∂_x, ∂_y` on `ℝ³`, `d_CC = ∞` between points with different `z`: `z` is constant along
   admissible curves.
 - For the structure of 5.1, Check 4 (ABB, Exercise 3.38), `d_CC` is finite, through the half-plane
@@ -776,17 +811,75 @@ API, proved here unless cited:
 - Admissibility needs the Lipschitz condition: for `∂_x, ∂_y` on `ℝ²`, the curve `(c(t), 0)` with
   `c` the Cantor function satisfies `γ̇ = 0` almost everywhere with the control `0`; accepting it
   would give `d_CC((0, 0), (1, 0)) = 0` instead of `1`.
+- Hausdorffness cannot be dropped from positivity: on the line with two origins `0₁, 0₂` and the
+  field `∂_x`, the curve that runs from `0₁` to `−δ` and back to `0₂` is admissible of length `2δ`,
+  so `d_CC(0₁, 0₂) = 0`.
+
+### 5.4 The Rashevskii–Chow theorem
+
+Prove (ABB, Theorem 3.31): let `M` be a connected, Hausdorff, boundaryless smooth manifold of finite
+dimension `n` with a bracket-generating sub-Riemannian structure `(U, f)`, that is, a sub-Riemannian
+manifold (5.2). Then `d_CC(x, y) < ∞` for all `x, y ∈ M`, and the topology of `d_CC` is the
+manifold topology. Hence `d_CC` is a metric on `M` (5.3), continuous on `M × M`, and `M` with `d_CC`
+is a metric space to which Layers 1 and 2 apply: its rescalings `(M, t⁻¹d_CC, x)` (2.1), which for a
+free structure come from the fibre inner products scaled by `t⁻²` (5.3), and its tangent cones at
+`x` (2.2), also along base points `x_n → x` in the manifold topology.
+
+Route (ABB, §3.2.1: Lemma 3.33 and Steps 1–3 of the proof of Theorem 3.31): near `q₀ ∈ M`, read
+everything in one chart. A horizontal field `X = f ∘ σ` has a local flow `e^{sX}`, jointly smooth in
+the point and the time (Tau Ceti `ODE.exists_contDiffOn_localFlow`, in the chart); its trajectories
+are admissible with the control `σ`, of length at most `|s|` times the maximum of `|σ|` near `q₀`. In
+every neighbourhood of `0 ∈ ℝⁿ` there are a point `ŝ` and horizontal fields `X_1, …, X_n`,
+repetitions allowed, such that `ψ(s) = e^{s_n X_n} ∘ ⋯ ∘ e^{s_1 X_1}(q₀)` has invertible differential
+at `ŝ` (ABB, Lemma 3.33): the fields are chosen one at a time, and if every horizontal field were
+tangent to the `k`-dimensional image of the first `k` flows near the point reached, `k < n`, their
+brackets would stay tangent to it (5.1, API), against bracket generation there. Following `ψ` by the
+reversed flows `e^{−ŝ_1 X_1} ∘ ⋯ ∘ e^{−ŝ_n X_n}` gives a local diffeomorphism from a neighbourhood
+of `ŝ` onto a neighbourhood of `q₀` (Mathlib `ContDiffAt.toOpenPartialHomeomorph`), whose points are
+joined to `q₀` by `2n` trajectories of total length at most a constant times `Σ|s_i| + Σ|ŝ_i|`; so
+`d_CC(q₀, ·)` is finite near `q₀` and small on small neighbourhoods of `q₀`. The classes of points at
+finite distance are therefore open, and `M` is connected, so there is one class; with the triangle
+inequality (ABB, Remark 3.35) `d_CC` is continuous for the manifold topology. Conversely the chart
+estimate of 5.3 (ABB, Lemma 3.36) bounds the coordinate distance from `q₀` by a constant times
+`d_CC` on a small `d_CC`-ball, so every neighbourhood of `q₀` contains a `d_CC`-ball. *Needs:* 5.1,
+5.2, 5.3; Tau Ceti `ODE.exists_contDiffOn_localFlow`; Mathlib `ContDiffAt.toOpenPartialHomeomorph`,
+`ConnectedSpace`, `T2Space`, `EMetricSpace.toMetricSpace`.
+
+API, proved here: on a Hausdorff `M`, a structure whose `d_CC` is finite, bracket-generating or not,
+makes `M` a metric space (5.3), whose topology may then be finer than the manifold topology (5.3,
+Checks).
+
+**Checks.**
+
+- The Heisenberg structure (5.1 and 5.3, Checks) is bracket-generating, so `d_CC` is a metric
+  inducing the topology of `ℝ³`. Along a horizontal curve of length `L` from the origin,
+  `|(x, y)| ≤ L` and, by `z′ = (xy′ − yx′)/2`, `|z| ≤ L²/2`; so closed balls about the origin, closed
+  in `ℝ³`, are compact, and by the left translations so is every closed ball: the Heisenberg group
+  with `d_CC` is proper. The dilations `(x, y, z) ↦ (λx, λy, λ²z)`, `λ > 0`, are surjective
+  dilations of ratio `λ` fixing the origin, so it is its own unique tangent cone at the origin
+  (2.2, Checks), and by the left translations at every point.
+- Connectedness is needed for finiteness: on two disjoint planes, each with `∂_x, ∂_y`, the
+  structure is bracket-generating and points of different planes are at distance `∞`.
+- Without bracket generation a finite `d_CC` need not induce the manifold topology: for the
+  structure of ABB, Exercise 3.38 (5.1 and 5.3, Checks), `d_CC` is finite, hence a metric, while
+  `d_CC((−1, 0), (−1, δ)) ≥ 2` for every `δ ≠ 0`. Nor is bracket generation necessary for the
+  conclusions of the theorem: for `∂_x` and `φ(x)∂_y` on `ℝ²` with `φ(x) = e^(−1/x²)` and
+  `φ(0) = 0`, it fails on `{x = 0}`, yet going out to `|x| = a` with `1/a² = ½ ln(1/δ)` joins
+  `(0, y)` to `(0, y + δ)` by a curve of length `2a + √δ`, which tends to `0`, and `d_CC` is finite
+  and induces the topology of `ℝ²`.
 
 ### Examples
 
 The Heisenberg and Grushin structures; `∂_x, x^k∂_y`; involutive distributions; the flat-function
-structure of ABB, Exercise 3.38; Riemannian structures.
+structure of ABB, Exercise 3.38; Riemannian structures; the line with two origins; the Heisenberg
+group as a proper metric space and its own tangent cone; two disjoint planes.
 
 ### Dependencies
 
 5.1 uses Mathlib's Lie brackets of vector fields and, in its Checks, Tau Ceti's distributions. 5.2
 uses 5.1 and Mathlib's fibre metrics and vector bundles. 5.3 uses 5.2, Mathlib's charts, Lipschitz
-functions and integrals, and, in its Checks, 2.2 and Completed/HopfRinow Layer 0.
+functions and integrals, and, in its Checks, 2.2 and Completed/HopfRinow Layer 0. 5.4 uses 5.1–5.3,
+Tau Ceti's local flows and Mathlib's inverse function theorem, and, in its Checks, 2.2.
 
 ## Downstream consumers
 
@@ -795,7 +888,8 @@ Székelyhidi, Theorems 4 and 36; DSS, condition (1.3) and Theorem 1.3) use Layer
 gravitational instantons and hyperkähler collapse (Sun–Zhang, Definition 2.1 and Theorem 1.2;
 Chen–Viaclovsky–Zhang, Theorem 1.13), on the stability of the positive mass theorem (Dong–Song,
 Theorem 1.3) and on Kähler–Ricci shrinkers (Li–Wang, Definition 3.7 and Theorem 1.3) use Layers 1
-and 2; sub-Riemannian geometry (Mohsen, Theorem A) uses Layers 2 and 5; quantitative homotopy
+and 2; sub-Riemannian geometry (Mohsen, Theorem A) uses Layers 2 and 5, Layer 2 applied to the
+metric space of 5.4; quantitative homotopy
 theory (BGM, Theorem B) uses Layer 4. A dictionary of polyhedral complexes cites Layer 4 for the
 length pseudometric of its simplicial case, and a CAT(κ) theory of cones would cite Layer 3; neither
 supplies anything to this roadmap.
@@ -809,29 +903,32 @@ cones (also along moving base points and measured), regular points and asymptoti
 Euclidean cone over a metric space with its cross-sections, the angle metric of the round sphere,
 cones with Euclidean factors, cone measures, locally Euclidean points and flat cones; piecewise
 Riemannian metrics on simplicial complexes and their length pseudometric; bracket-generating
-families, sub-Riemannian structures, admissible curves and the Carnot–Carathéodory distance.
+families, sub-Riemannian structures, admissible curves, the Carnot–Carathéodory distance and the
+Rashevskii–Chow theorem.
 
 Stated elsewhere and used here, not restated:
 
 - length spaces, geodesic spaces and the intrinsic distance: Tau Ceti `TauCeti.IsLengthSpace`,
-  `TauCeti.IsGeodesicSpace`, `TauCeti.intrinsicEDist` (Completed/HopfRinow Layer 4). The induced
+  `TauCeti.IsGeodesicSpace` (Completed/HopfRinow Layer 4) and `TauCeti.intrinsicEDist`. The induced
   length metric on `M ∖ Z` of Dong–Song, Theorem 1.3, is `TauCeti.intrinsicEDist` on a subtype,
   and the metric of Székelyhidi, (3), is the Riemannian distance of an open submanifold followed
   by Mathlib's completion;
 - correspondences, distortion and `ghDist = ½·inf distortion`: Tau Ceti (TopologicalDataAnalysis
   5.4); metric couplings and their gluing: Tau Ceti; the coupling of a correspondence:
-  GromovHausdorffProkhorov 1.4;
+  GromovHausdorffProkhorov 1.4, whose formula 1.2 verifies for relations between carriers in any
+  universe;
 - compact spaces up to isometry and the Gromov–Hausdorff distance: Mathlib's `GromovHausdorff`;
   compact measured spaces, their Polish class space and scaling: GromovHausdorffProkhorov, whose
   scope excludes the noncompact and pointed locally finite case owned here;
 - metric measure spaces with a reference measure finite on bounded sets: Tau Ceti
-  `TauCeti.MetricMeasureSpace` (OptimalTransport 14.1);
+  `TauCeti.MetricMeasureSpace` (OptimalTransport 3.9);
 - the Riemannian distance and its piecewise `C¹` comparison: Mathlib `Manifold.riemannianEDist`
   and Completed/HopfRinow Layer 0; the smooth warped cone metric: Tau Ceti
   `Bundle.ContMDiffRiemannianMetric.cone`, compared with in 3.2;
 - realizations of simplicial complexes: Tau Ceti, described in GeometricTopology §11.1;
 - distributions and involutivity: Tau Ceti `TauCeti.IsContMDiffDistribution`,
-  `TauCeti.IsInvolutiveDistribution` (DifferentialGeometry Layer 4).
+  `TauCeti.IsInvolutiveDistribution` (DifferentialGeometry Layer 4); local flows of smooth vector
+  fields with smooth dependence on the initial point: Tau Ceti `ODE.exists_contDiffOn_localFlow`.
 
 Compared, not consumed: the measured Gromov–Hausdorff convergence on supports of OptimalTransport
 §15.6 and GromovHausdorffProkhorov 6.3 (1.6, Checks), and the pointed measured Gromov convergence
@@ -839,15 +936,14 @@ used by OptimalTransport 14.5.
 
 Not treated here: Gromov's precompactness theorem and the compactness and connectedness of sets of
 tangent cones (Sun–Zhang, Lemmas 2.2 and 2.3); the Polish structure of pointed classes and the
-pointed Gromov–Hausdorff–Prokhorov metric of locally finite measures; uniqueness of pmGH limits;
-the Rashevskii–Chow theorem (ABB, Theorem 3.31), the ball-box theorem and the computation of
-sub-Riemannian tangent cones (Mohsen, Theorem A); "volume cone implies metric cone";
-curvature-dimension and RCD conditions (OptimalTransport Layer 14); smooth Cheeger–Gromov
-convergence; CAT(κ) theory (CATZeroSpaces); `M_κ`-polyhedral complexes, complexes of simplices
-with self-gluings and cube complexes, and the completeness theorem for `M_κ`-complexes with
-finitely many shapes (Bridson–Haefliger, Theorem I.7.50, as used by Lafont–Ruffoni §2.1.4); and
-measurable (`L^∞`) Riemannian metrics and the rectifiable Riemannian spaces of Lee–Naber–Neumayer,
-Definition 2.2.
+pointed Gromov–Hausdorff–Prokhorov metric of locally finite measures; uniqueness of pmGH limits; the
+ball-box theorem and the computation of sub-Riemannian tangent cones (Mohsen, Theorem A); "volume
+cone implies metric cone"; curvature-dimension and RCD conditions (OptimalTransport Layer 14);
+smooth Cheeger–Gromov convergence; CAT(κ) theory (CATZeroSpaces); `M_κ`-polyhedral complexes,
+complexes of simplices with self-gluings and cube complexes, and the completeness theorem for
+`M_κ`-complexes with finitely many shapes (Bridson–Haefliger, Theorem I.7.50, as used by
+Lafont–Ruffoni §2.1.4); and measurable (`L^∞`) Riemannian metrics and the rectifiable Riemannian
+spaces of Lee–Naber–Neumayer, Definition 2.2.
 
 ## Exact supplier contracts
 
@@ -880,6 +976,10 @@ Definition 2.2.
   simplex of the common face).
 - `MeasureTheory/Function/AbsolutelyContinuous.lean`: `AbsolutelyContinuousOnInterval`;
   `LipschitzOnWith`, `LipschitzWith`, `Matrix.PosDef`, `Submodule.span`.
+- `Analysis/Calculus/InverseFunctionTheorem/ContDiff.lean`: `ContDiffAt.toOpenPartialHomeomorph`
+  (the inverse function theorem for `C^r` maps); `Topology/MetricSpace/Basic.lean`:
+  `EMetricSpace.toMetricSpace` (an extended metric with finite values as a metric);
+  `connectedComponent`, `ConnectedSpace`, `T2Space`.
 
 ### From Tau Ceti
 
@@ -887,7 +987,7 @@ Definition 2.2.
   `TauCeti.distortion` (relations between pseudometric spaces, not halved),
   `TauCeti.ghDist_eq_iInf_distortion`, `TauCeti.ghDist_le_toReal_distortion_div_two`.
 - `TauCeti/Topology/EMetricSpace/MetricCoupling.lean`: `TauCeti.IsMetricCoupling`,
-  `TauCeti.IsMetricCoupling.pseudoEMetricSpace`, `TauCeti.IsMetricCoupling.of_isometry`,
+  `TauCeti.IsMetricCoupling.pseudoEMetricSpace`,
   `TauCeti.IsMetricCoupling.comp` (cross distance `⨅ y, f x y + g y z`),
   `TauCeti.IsMetricCoupling.swap`.
 - `TauCeti/Topology/MetricSpace/Isometry/CompactLimit.lean`:
@@ -914,20 +1014,24 @@ Definition 2.2.
   `Realization/Geometric.lean`: `Geometry.SimplicialComplex.realizationToAmbient`.
 - `TauCeti/Geometry/Manifold/Distribution.lean`: `TauCeti.IsContMDiffDistribution`,
   `TauCeti.IsInvolutiveDistribution`.
+- `TauCeti/Analysis/ODE/LocalFlow.lean`: `ODE.exists_contDiffOn_localFlow` (a vector field on a
+  Banach space that is `C^(n+1)` near a point has a flow jointly `C^(n+1)` in the point and the
+  time on an open neighbourhood of `(a, 0)`, solving the equation near it).
 
 ### From TauCetiRoadmap.GromovHausdorffProkhorov
 
 - 1.4: a correspondence of distortion at most `2η` gives the metric coupling
-  `x, y ↦ inf over (x′, y′) ∈ C of d(x, x′) + η + d(y′, y)`, with cross distance at most `η` on `C`.
-  Used in 1.2 on the correspondence that a relation induces between its domain and its range.
+  `x, y ↦ inf over (x′, y′) ∈ C of d(x, x′) + η + d(y′, y)`, with cross distance at most `η` on `C`,
+  for carriers in `Type`. Used in 1.2, which applies the same formula to a relation of distortion
+  at most `2η` between metric spaces in any universe and verifies its four inequalities there.
 
 ### From [HopfRinow](../../Completed/HopfRinow/README.md) (completed)
 
 - Layer 0: the piecewise `C¹` comparison (do Carmo's piecewise `C¹` infimum is
   `Manifold.riemannianEDist`) and the restriction of Riemannian distances to open submanifolds;
   used in the Checks of 2.2 and 5.3.
-- Layer 4: the metric length-space API, delivered as `TauCeti.IsLengthSpace`,
-  `TauCeti.IsGeodesicSpace` and `TauCeti.intrinsicEDist`.
+- Layer 4: the metric length-space API, delivered as `TauCeti.IsLengthSpace` and
+  `TauCeti.IsGeodesicSpace`.
 
 ## References
 
