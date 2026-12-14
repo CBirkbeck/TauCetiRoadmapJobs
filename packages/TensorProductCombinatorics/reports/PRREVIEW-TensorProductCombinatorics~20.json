@@ -1,0 +1,17 @@
+{
+ "review": {
+  "status": "accepted",
+  "reviewer": "independent-review-PRREVIEW-TensorProductCombinatorics~20",
+  "head": "36aec1b7930d12e17d34d5b146522217d9140afe",
+  "pr": 4352,
+  "folder": "TensorProductCombinatorics",
+  "date": "2026-12-14",
+  "findings": 0,
+  "blocking": 0,
+  "corrections": 2,
+  "format_notes": 0,
+  "notes": "incremental re-review of 59 changed lines since 22651bd: all arrived by merging main (two supplier citations reworded to layer headings in sections 1.5 and 7.2, regenerated PROGRESS.md and STATUS.md); the folder's change against main is still the 36-line rename. Checked: the six supplier citations of the two changed sections resolved at this head (table in the report); G2/T3 labels still defined by the cited roadmaps; title and description against the head; no seeded-sample target falls in a changed passage; elaboration of Suggested.lean (22 sorry warnings, no error); dependency check 0 problems; no change outside the pull request's own folders; conflict with one open pull request located in the first Check of 7.2, order stated in the description. Two small corrections on untouched text (inverted 2π factor in a Check of 7.2; five supplier gaps inherited from main), both already repaired by that other open pull request.",
+  "text": "3d6dc70ee1a5ede4",
+  "supplier_gaps": "add"
+ }
+}
