@@ -247707,10 +247707,26 @@
    "reported": "2026-12-14",
    "reporter": "claude fable",
    "comment": "https://github.com/TauCetiProject/TauCetiRoadmapJobs/pull/34373#issuecomment-7711051477"
+  },
+  {
+   "kind": "error",
+   "source": "kaletha-rigid",
+   "locator": "Corollary 5.4, p. 34",
+   "says": "the left kernel of the pairing on `H¹(u → W, Z → G)` is trivial for every local field",
+   "should": "trivial on `H¹_sc` only, the left kernel on `H¹` being the image of `H¹(F, G_sc)` (two classes for `SU(2)` over `ℝ`)",
+   "affects": "a stated result",
+   "note": "",
+   "roadmap": "LanglandsParametersAndPacketsDictionary",
+   "job": "RT-LanglandsParametersAndPacketsDictionary~1a",
+   "board_pr": 34373,
+   "head": "a815dee",
+   "reported": "2026-12-14",
+   "reporter": "claude fable",
+   "comment": "https://github.com/TauCetiProject/TauCetiRoadmapJobs/pull/34373#issuecomment-7711822985"
   }
  ],
- "scanned_to": "2026-12-14T19:21:04Z",
- "updated": "2026-12-14T19:29:41Z",
+ "scanned_to": "2026-12-14T19:49:36Z",
+ "updated": "2026-12-14T19:57:00Z",
  "covered": [
   {
    "job": "ERRATA-TemperleyLieb",
