@@ -1,0 +1,17 @@
+{
+ "review": {
+  "status": "accepted",
+  "reviewer": "independent-review-PRREVIEW-ReductiveGroups~155",
+  "head": "7a67de5b983bdef41cd98a8ffef677b2f4adbbbf",
+  "pr": 3027,
+  "folder": "ReductiveGroups",
+  "date": "2026-12-14",
+  "findings": 0,
+  "blocking": 0,
+  "corrections": 1,
+  "format_notes": 1,
+  "notes": "review of the change against main: 596 changed lines since 0d4c554. Checked: every added or changed passage (7.5, 7C.6, 7a.4-7a.6, 7b.1, 7c.1, Layers 7h and 7i, 9D.10, the Layer 9E extension, two new Lean theorems) recomputed on its Checks and degenerate cases; 27 source locators read (Steinberg 1965, Dudas-Michel); 7 pinned declarations opened; supplier citations resolved on main; the renumbering to 7a.4-7a.6 and 9D.10 followed through the pull request; previous C03 repaired, deferred D01 and D02 resolved; the seeded sample lies in untouched text (7.1, 7.2, 7.4 read for what the change takes from them). Automatic checks all passed; dependency check 0 problems; Suggested.lean elaborates with sorry warnings only; one-tactic probe closes neither new theorem. One small correction (untouched text: a Tau Ceti declaration name not at the pin) and one format note (SGA 1 locator); paywalled sources listed as not verifiable; the end of the description was not available.",
+  "text": "00c5f314fffa843b",
+  "supplier_gaps": "add"
+ }
+}
