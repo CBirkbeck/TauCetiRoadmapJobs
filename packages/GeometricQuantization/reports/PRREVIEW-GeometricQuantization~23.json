@@ -1,0 +1,17 @@
+{
+ "review": {
+  "status": "accepted",
+  "reviewer": "independent-review-PRREVIEW-GeometricQuantization~23",
+  "head": "36aec1b7930d12e17d34d5b146522217d9140afe",
+  "pr": 4352,
+  "folder": "GeometricQuantization",
+  "date": "2026-12-14",
+  "findings": 0,
+  "blocking": 0,
+  "corrections": 2,
+  "format_notes": 0,
+  "notes": "incremental re-review of 94 changed lines since ee83a0b. The change is a merge of main (new sections 3.5 and 6.12 moved out of 3.2 and 6.5, layer-style supplier citations) with the rename reapplied to the new lines; against main the folder's diff is still the rename only (README 98 lines, Suggested.lean 8 comment lines). Checked: the previous small correction C01 (not repaired, carried, not blocking); the new sections computed on SU(2), U(2) and the doubled-circle CP^1 example; dependency lines after the move (no cycle); 74 supplier citations (every Needs line, one per section and roadmap) resolved at this head, one of which names the wrong unit of its layer (C02, untouched text, not blocking); Meinrenken Theorem 2.1 p. 5 and equations (17)-(21) pp. 6-7 read at their locators (seeded-sample targets 3.2 and 6.5 fall in the change; Graham-Vogan not readable); rename complete (only Tau Ceti identifiers and the kept anchor retain the old word); title and description agree with the head; nothing changed outside the named folders; dependency check 0 problems; Suggested.lean elaborates with sorry as the only warning, no set_option. One automatic check (anchor line before 6.1) set aside as a false positive.",
+  "text": "3d6dc70ee1a5ede4",
+  "supplier_gaps": "add"
+ }
+}
