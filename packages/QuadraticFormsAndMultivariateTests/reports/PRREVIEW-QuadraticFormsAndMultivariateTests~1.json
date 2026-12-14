@@ -5,12 +5,13 @@
   "head": "5213fe7e1d8077a3830d87469edaba37e8dbd8c6",
   "pr": 3199,
   "folder": "QuadraticFormsAndMultivariateTests",
-  "date": "2026-11-27",
+  "date": "2026-12-14",
   "findings": 0,
   "blocking": 0,
   "corrections": 3,
-  "format_notes": 1,
-  "notes": "Full review. All ten sampled targets (1.1, 2.1-2.4, 3.1-3.3, 4.1, 4.2) re-derived and every README Check recomputed exactly; adversarial table with values in the report. Locators checked against the text for von Luxburg-Franz (arXiv:0711.0198v1) and Wilkinson's MATH3030 notes (8 locators); Ogawa-Olkin 2008 (paywalled) and Styan 1969 (host unclassified, HTTP 403) could not be read and are listed as not verifiable. 18 Tau Ceti and 12 Mathlib declarations opened at the pins; 4 cross-roadmap citations resolved on main. Dependency check: 0 problems. Suggested.lean elaborates with sorry as the only warning; one-tactic probes (simp, rfl) close none of the 10 theorems. The worker's automatic checks all passed; none set aside. Small corrections: Tau Ceti's covariance_trace_mul_wishartGramMeasure already gives the centred case of 2.4; the theorem cited for 4.1 is a neighbouring model, not a case of it; MathematicalStatisticsFoundations 5.2 owns the univariate case of 3.1/3.3 and is not named in the scope.",
-  "text": "4d680e734b343a02"
+  "format_notes": 2,
+  "notes": "Full review. All ten sampled targets (1.1, 2.1-2.4, 3.1-3.3, 4.1, 4.2) recomputed: every Check and route identity evaluated exactly (determinant controls, 314/157, -3644 and 603 against exact Gaussian moments, 25/6, 8/37 and 3/37, the five Fieller shapes). Sources: Wilkinson MATH3030 sections 7.1-7.3 (6 locators) and von Luxburg-Franz arXiv:0711.0198v1 (Definition 2, Theorem 3) read and confirmed; Ogawa-Olkin 2008 (paywalled) and Styan 1969 (host not classified) not readable, listed under Not verifiable. 17 Tau Ceti and 13 Mathlib declarations opened at the pins; 5 cross-roadmap citations resolved on main. Automatic checks all passed at this head (targeted build included), none set aside; dependency check 0 problems. One-tactic probe on a scratch copy: 10 errors, one per theorem, none closes. The pinned package directory disappeared from the checkout late in the review; Mathlib names were then read from the pinned commit of another clone. Corrections: the centred case of 2.4 is already in Tau Ceti; the source cited for 4.1 is a different model; the description's '(9.5 there)'.",
+  "text": "4d680e734b343a02",
+  "supplier_gaps": "add"
  }
 }
