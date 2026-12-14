@@ -9,7 +9,7 @@ year = 2016
 venue = "Annals of Mathematics 184 (2016), 559–632"
 arxiv = "1304.3292"
 locator_scheme = "section"
-locator = "§1 (p. 1–2: (1.1) and pure inner twists); §2 (p. 9); §3.1 Theorem 3.1 and (3.3) (pp. 10–11); §3.2 (p. 12); (3.5), Fact 3.4, Propositions 3.5–3.6, Corollary 3.8 (pp. 12–15); §3.4 (pp. 15–16: H¹_sc); §4.1 (pp. 16–18); Theorem 4.8 (p. 24); Lemmas 4.9–4.10 (pp. 25–26); Theorem 4.11 (p. 26); §5.1 and Fact 5.1 (pp. 28–29); Proposition 5.3 (p. 33); Corollary 5.4 (p. 34); §5.4 diagram (5.7) and the SL₂ remark (pp. 41–43); §5.5 Lemma 5.7 (pp. 44–45)"
+locator = "§1 (pp. 1–3: (1.1), pure inner twists and diagram (1.2)); §2 (p. 9); §3.1 Theorem 3.1 and (3.3) (pp. 10–11); §3.2 (p. 12); (3.5) (p. 13), Fact 3.4, Propositions 3.5–3.6, Corollary 3.8 and the remark after it (pp. 13–15); §3.4 (pp. 15–16: H¹_sc); §4.1 and Fact 4.1 (pp. 16–18); §§4.5–4.6 (pp. 22–25); Theorem 4.8 (p. 24); Lemmas 4.9–4.10 (pp. 25–26); Theorem 4.11 (p. 26); §5.1 and Fact 5.1 (pp. 28–29); Proposition 5.3 (p. 33); Corollary 5.4 (p. 34); §5.4 diagram (5.7) and the SL₂ remark (pp. 41–43); §5.5 Lemma 5.7 (pp. 44–45); §5.6 (pp. 45–46)"
 url = "https://arxiv.org/abs/1304.3292"
 fetched_from = "https://arxiv.org/pdf/1304.3292"
 fetched_at = "2026-12-14T11:36:46Z"
@@ -66,7 +66,7 @@ year = 2012
 venue = "Astérisque 346 (2012)"
 arxiv = "0909.2999"
 locator_scheme = "section"
-locator = "§§3–4 (pp. 7–14); §8 (p. 26); §9 (pp. 30–31); §10 (p. 32)"
+locator = "§§3–4 (pp. 7–14); §8 (p. 26); §9 (pp. 30–31; desideratum (2), p. 31); §10 (p. 32)"
 url = "https://arxiv.org/abs/0909.2999"
 fetched_from = "https://arxiv.org/pdf/0909.2999"
 fetched_at = "2026-12-14T11:39:53Z"
@@ -122,7 +122,7 @@ year = 2015
 venue = "Memoirs of the American Mathematical Society 235 (2015), no. 1108"
 arxiv = "1206.0882"
 locator_scheme = "section"
-locator = "§2.2 (p. 10); §2.3 (pp. 15–18); Definitions 2.4.3 and 2.4.5, Remark 2.4.4 (pp. 23–24); §2.5, (2.5.9) and the paragraph before Theorem 2.5.4 (pp. 35–36), Theorem 2.5.4(a) (p. 36)"
+locator = "§2.1, (2.1.6) (p. 8) and (2.1.9) (p. 9); §2.2 (p. 10); §2.3 (pp. 15–19), (2.3.6) (p. 18), localization (pp. 18–19); Definitions 2.4.3 and 2.4.5, Remark 2.4.4 (pp. 23–24); §2.5, (2.5.9) and the paragraph before Theorem 2.5.4 (pp. 35–36), Theorem 2.5.4(a) (p. 36)"
 url = "https://arxiv.org/abs/1206.0882"
 fetched_from = "https://arxiv.org/pdf/1206.0882"
 fetched_at = "2026-12-14T11:41:21Z"
@@ -131,7 +131,7 @@ licence_class = "open-repository"
 status = "certified"
 accessed = "2026-12-14"
 version_note = "arXiv v5 (22 June 2013); locators refer to this version"
-cited_for = ["6.1 local Arthur parameters", "7.1 formal global parameters", "7.2 global Arthur parameters of classical groups", "7.2 signs of conjugate self-dual cuspidal representations by Asai L-functions", "7.3 localization"]
+cited_for = ["6.1 local Arthur parameters", "7.1 formal global parameters", "7.1 Satake families and strong multiplicity one, (2.3.6)", "7.2 global Arthur parameters of classical groups", "7.2 the sign κ, the characters χ_κ and the L-embedding of unitary groups, (2.1.6) and (2.1.9)", "7.2 signs of conjugate self-dual cuspidal representations by Asai L-functions", "7.3 localization, at split and non-split places", "AutomorphicLFunctionsAndLocalFactors AL.4.1.3 (addition): factorization, nonvanishing and dichotomy of Asai L-functions"]
 
 [[source]]
 id = "fargues-scholze"
@@ -186,7 +186,7 @@ licence_class = "open-repository"
 status = "certified"
 accessed = "2026-12-14"
 version_note = "arXiv v4"
-cited_for = ["1.3 extended pure inner twists (isocrystal form)", "1.9 the character of Z(Ĝ)^Γ attached to b", "4.1 S♮ equals S for discrete parameters", "Downstream consumers"]
+cited_for = ["1.3 extended pure inner twists (isocrystal form) and decent basic b", "1.9 the character of Z(Ĝ)^Γ attached to b", "4.1 S♮ equals S for discrete parameters", "Downstream consumers"]
 
 [[source]]
 id = "lust-stevens"
@@ -235,7 +235,7 @@ year = 2013
 venue = "AMS Colloquium Publications 61 (2013)"
 doi = "10.1090/coll/061"
 locator_scheme = "section"
-locator = "outline read: §1 (pp. 2–5), §2 (pp. 6–7), §4 (p. 10); monograph: §1.4 (formal global parameters, by locator alone)"
+locator = "outline read: §1 (pp. 2–5), §2 (pp. 6–7), §4 (pp. 10–12); monograph: §1.4 (formal global parameters, by locator alone)"
 url = "https://www.math.utoronto.ca/arthur/pdf/arthur-endoscopic-tifr.pdf"
 fetched_from = "https://www.math.utoronto.ca/arthur/pdf/arthur-endoscopic-tifr.pdf"
 fetched_at = "2026-12-14T12:25:00Z"
@@ -245,7 +245,7 @@ status = "certified"
 accessed = "2026-12-14"
 version_note = "the text read is the author's 19-page outline of the monograph, with the same title, on his page; it has its own sections 1–5 and printed pages 1–19 (the outline's locators above), and quotes the monograph's theorem numbers; it does not reproduce the monograph's §1.4, which is cited by its locator alone"
 resolution = "https://github.com/TauCetiProject/TauCetiRoadmapJobs/issues/34077#issuecomment-7698541115"
-cited_for = ["4.2 bounded parameters", "6.1 local Arthur parameters, φ_ψ, Ψ⁺", "6.2 S_ψ and O(2n)-classes, the standard embedding", "7.1 formal global parameters (monograph §1.4)", "7.2 the discrete subset", "7.3 localization"]
+cited_for = ["4.2 bounded parameters", "6.1 local Arthur parameters, φ_ψ, Ψ⁺", "6.2 S_ψ and O(2n)-classes, s_ψ, the standard embedding of the L-group in GL(N, ℂ)", "7.1 formal global parameters (monograph §1.4)", "7.2 the discrete subset", "7.3 localization"]
 
 [[source]]
 id = "borel-corvallis"
@@ -279,3 +279,20 @@ status = "certified"
 accessed = "2026-12-14"
 version_note = "arXiv v2 (5 February 2015); page numbers are those of the arXiv version"
 cited_for = ["1.3 extended pure inner twists", "1.5 archimedean extended pure inner twists", "1.9 the duality of Z(Ĝ)^Γ with B(G)_basic", "4.1 the group S♮_φ", "5.3 enhancements of extended pure type"]
+
+[[source]]
+id = "flicker-twisted-tensors"
+authors = "Yuval Z. Flicker"
+title = "Twisted tensors and Euler products"
+year = 1988
+venue = "Bulletin de la Société Mathématique de France 116 (1988), 295–313"
+locator_scheme = "page"
+locator = "p. 297, the paragraph after the Theorem (the twisted tensor representation as the adjoint action for the Siegel Levi subgroup of the quasi-split unitary group; continuation and no zero on Re s = 1 of the partial function)"
+url = "http://www.numdam.org/item/BSMF_1988__116_3_295_0/"
+fetched_from = "https://www.numdam.org/item/BSMF_1988__116_3_295_0.pdf"
+fetched_at = "2026-12-14T18:42:48Z"
+sha256 = "e8625ba425b08868c7de7a5c97c79d2f6ccaf6b5a3c533b8cd2c32823d154677"
+licence_class = "open-repository"
+status = "certified"
+accessed = "2026-12-14"
+cited_for = ["AutomorphicLFunctionsAndLocalFactors AL.4.1.3 (addition) (ii): continuation and nonvanishing on Re s = 1 of the partial Asai L-functions"]
