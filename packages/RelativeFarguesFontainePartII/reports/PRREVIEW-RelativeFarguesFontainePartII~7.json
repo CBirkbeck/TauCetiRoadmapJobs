@@ -1,0 +1,25 @@
+{
+ "review": {
+  "status": "accepted",
+  "reviewer": "independent-review-PRREVIEW-RelativeFarguesFontainePartII~7",
+  "head": "84083f481ba71502708ea04e786e2fb93fc6513c",
+  "pr": 4629,
+  "folder": "RelativeFarguesFontainePartII",
+  "date": "2026-12-14",
+  "findings": 0,
+  "blocking": 0,
+  "corrections": 2,
+  "format_notes": 1,
+  "notes": "review of the change against main: 6 changed lines since 66d1f26. The change re-points two citations of VectorBundlesAndIsocrystals (in 6.1 and 10.6) to its sections 3.2 and 4.2; both resolved at this head and state what is used. FF17 locators of 6.1 and 10.6 checked; no seeded-sample target lies in changed or affected text. Adversarial table with computed values for 6.1, 10.6 and the four Suggested.lean theorems. Automatic checks all passed; depcheck 0 problems; Suggested.lean elaborates with sorry warnings only. Two small corrections (description lacks an entry for this roadmap; untouched inherited supplier gaps) and one format note on untouched text.",
+  "text": "ce54bbe10d5b0c1a",
+  "supplier_gaps": "add",
+  "carried": {
+   "from": "84083f481ba71502708ea04e786e2fb93fc6513c",
+   "head": "84083f481ba71502708ea04e786e2fb93fc6513c",
+   "findings": 1,
+   "lines": 0,
+   "folders": [],
+   "corrections": true
+  }
+ }
+}
