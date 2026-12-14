@@ -1,0 +1,28 @@
+{
+ "review": {
+  "status": "accepted",
+  "reviewer": "independent-review-PRREVIEW-VectorBundlesAndIsocrystals~13",
+  "head": "279a23c1871475cbd4dfea14b843c6c6ed0b3f86",
+  "pr": 4629,
+  "folder": "VectorBundlesAndIsocrystals",
+  "date": "2026-12-14",
+  "findings": 0,
+  "blocking": 0,
+  "corrections": 3,
+  "format_notes": 2,
+  "notes": "incremental re-review of 44 changed lines since ceea316: the merge of main (Layer 5's two new units, Countable inverse systems of BC objects and Bounded period targets of BC maps, with their Dependencies, consumer and supplier-contract sentences) and the repair of the Layer 5 Dependencies line. Both units read against Colmez-Niziol Remark 3.15 (p. 16) and Corollary 3.18 with proof (p. 18), their six Checks recomputed; LocallyAnalyticDistributions sections 0.0 and 0.2 and the Tau Ceti theorem ModuleTower.shift_surjective_of_isMittagLeffler opened; consumer citations and in-page anchors resolved. Previous small corrections: C02 repaired, C03 carried, C01 (D01) resolved in BunGAndNewtonStrata. Seeded sample: none of the 15 sections lies in a changed passage. Automatic checks all passed; depcheck 0 problems; Suggested.lean elaborates with sorry the only warning. Description checked: one small correction.",
+  "text": "81cf55686ca79764",
+  "supplier_gaps": "add",
+  "carried": {
+   "from": "279a23c1871475cbd4dfea14b843c6c6ed0b3f86",
+   "head": "d49dd220cc90366f910c434d28a394c54023d1a5",
+   "findings": 3,
+   "lines": 4,
+   "folders": [
+    "VectorBundlesAndIsocrystals"
+   ],
+   "corrections": true,
+   "onto": "3c87aec724ba63d27a5f039b36f7bdd589ff2c68"
+  }
+ }
+}
