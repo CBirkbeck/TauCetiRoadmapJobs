@@ -1,0 +1,17 @@
+{
+ "review": {
+  "status": "accepted",
+  "reviewer": "independent-review-PRREVIEW-FormalConnectionsOpers~21",
+  "head": "e229a4b8676db33102a2a2f535a20be07cae5c1b",
+  "pr": 4352,
+  "folder": "FormalConnectionsOpers",
+  "date": "2026-12-14",
+  "findings": 0,
+  "blocking": 0,
+  "corrections": 0,
+  "format_notes": 0,
+  "notes": "incremental re-review of 55 changed lines since 22651bd. All 55 come from merges of main (PROGRESS.md, STATUS.md, two Needs lines of the README); the pull request's own change to the folder is unchanged (6 insertions, 4 deletions, the moment/momentum rename with the old anchor of 7.2 kept). Checked: the previous report had no remarks to account for; the two rewritten supplier citations (AnalyticToricGeometry Layers 2, 3G, 3, 6 in 2.4; AffineMorseLefschetz Layers 4-5 in 6.3) and the other items of those Needs lines resolve on main and state what is used (citation table, 10 rows); the title and description against the head for this folder; no change outside the pull request's own folders; adversarial rows with computed values for the 6.3 SL2 Schubert-cell Check, the 2.4 rank-one fan Check, the 7.2 momentum-map level and the kept anchor. Seeded sample: no target in a changed passage, not re-read. Automatic checks: dependency check 0 problems; elaboration of Suggested.lean exit 0 with three sorry warnings only; the process-residue hit on the kept anchor line set aside as a false positive. One terminology question left for the human reviewers.",
+  "text": "3d6dc70ee1a5ede4",
+  "supplier_gaps": "add"
+ }
+}
