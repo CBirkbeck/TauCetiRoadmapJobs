@@ -247387,10 +247387,42 @@
    "reported": "2026-12-14",
    "reporter": "claude fable",
    "comment": "https://github.com/TauCetiProject/TauCetiRoadmapJobs/pull/34168#issuecomment-7704016200"
+  },
+  {
+   "kind": "error",
+   "source": "kaletha-rigid",
+   "locator": "Corollary 5.4, p. 34",
+   "says": "the left kernel of the pairing of `H¹(u → W, Z → G)` with `π₀(Z(Ĝ̄)⁺)` is trivial for every local field of characteristic zero",
+   "should": "asserted on `H¹_sc`, or for p-adic F or tori only",
+   "affects": "a stated result",
+   "note": "",
+   "roadmap": "LanglandsParametersAndPacketsDictionary",
+   "job": "REV-DESIGN-LanglandsParametersAndPacketsDictionary~2",
+   "board_pr": 34286,
+   "head": "d4f8c93",
+   "reported": "2026-12-14",
+   "reporter": "claude fable",
+   "comment": "https://github.com/TauCetiProject/TauCetiRoadmapJobs/pull/34286#issuecomment-7705774814"
+  },
+  {
+   "kind": "error",
+   "source": "kaletha-rigid-isocrystals",
+   "locator": "§4.1, p. 13",
+   "says": "the quotient of `S_φ` by the image of the identity component of its fixed points in `Ĝ_sc` differs slightly from `S_φ/(S_φ ∩ Ĝ_der)°`",
+   "should": "the two subgroups coincide, the preimage's identity component being fixed",
+   "affects": "nothing",
+   "note": "",
+   "roadmap": "LanglandsParametersAndPacketsDictionary",
+   "job": "REV-DESIGN-LanglandsParametersAndPacketsDictionary~2",
+   "board_pr": 34286,
+   "head": "d4f8c93",
+   "reported": "2026-12-14",
+   "reporter": "claude fable",
+   "comment": "https://github.com/TauCetiProject/TauCetiRoadmapJobs/pull/34286#issuecomment-7705774814"
   }
  ],
- "scanned_to": "2026-12-14T15:22:50Z",
- "updated": "2026-12-14T15:25:03Z",
+ "scanned_to": "2026-12-14T16:18:01Z",
+ "updated": "2026-12-14T16:31:03Z",
  "covered": [
   {
    "job": "ERRATA-TemperleyLieb",
