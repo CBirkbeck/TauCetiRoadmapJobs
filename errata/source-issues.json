@@ -247371,10 +247371,26 @@
    "reported": "2026-12-14",
    "reporter": "claude fable",
    "comment": "https://github.com/TauCetiProject/TauCetiRoadmapJobs/pull/34168#issuecomment-7702544912"
+  },
+  {
+   "kind": "error",
+   "source": "gms-convergence",
+   "locator": "Proposition 3.28, item B4, printed page 25",
+   "says": "the test function composed with the map is integrated over the whole approximating space, where the map is unconstrained off the ball",
+   "should": "the integral over the ball of radius `R_n`",
+   "affects": "a stated result",
+   "note": "",
+   "roadmap": "LengthSpacesAndPointedLimitsDictionary",
+   "job": "REV-DESIGN-LengthSpacesAndPointedLimitsDictionary~2",
+   "board_pr": 34168,
+   "head": "24b09e3",
+   "reported": "2026-12-14",
+   "reporter": "claude fable",
+   "comment": "https://github.com/TauCetiProject/TauCetiRoadmapJobs/pull/34168#issuecomment-7704016200"
   }
  ],
- "scanned_to": "2026-12-14T14:42:12Z",
- "updated": "2026-12-14T14:44:38Z",
+ "scanned_to": "2026-12-14T15:22:50Z",
+ "updated": "2026-12-14T15:25:03Z",
  "covered": [
   {
    "job": "ERRATA-TemperleyLieb",
