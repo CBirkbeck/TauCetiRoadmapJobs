@@ -1,0 +1,17 @@
+{
+ "review": {
+  "status": "accepted",
+  "reviewer": "independent-review-PRREVIEW-FactorizationOfPolynomials~5",
+  "head": "5dd0bebadcb8ed6f104d869cab19e112c4391c97",
+  "pr": 4773,
+  "folder": "FactorizationOfPolynomials",
+  "date": "2026-12-14",
+  "findings": 0,
+  "blocking": 0,
+  "corrections": 0,
+  "format_notes": 1,
+  "notes": "incremental re-review of 4 changed lines since f06c113: the two changed locators (Klüners, Theorem 1, now p. 3, in 5.1 and References) read against the author's version and found right, with the description's copy; the previous small correction C01 is repaired and the format note N01 is carried over; the divisor bound of 5.1 recomputed on four instances; five library declarations beside the changed sentence opened at the pins; Suggested.lean unchanged and elaborated (49 sorry warnings, no other warning or error, no set_option); dependency check 0 problems, no UPWARD or CYCLE; nothing changed outside the folder against the base; overlap report empty; one automatic check ([Fintype K] in Layer 2) set aside as a false positive; book sources and Winkler's notes remain unreadable and are left to the human reviewers.",
+  "text": "dea3b0a45709b317",
+  "supplier_gaps": "add"
+ }
+}
