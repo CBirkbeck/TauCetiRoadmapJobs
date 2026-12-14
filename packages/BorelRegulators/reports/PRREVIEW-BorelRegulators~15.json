@@ -1,0 +1,17 @@
+{
+ "review": {
+  "status": "accepted",
+  "reviewer": "independent-review-PRREVIEW-BorelRegulators~15",
+  "head": "a2703e5d0b090c8f4501796b0c132715e8ce6432",
+  "pr": 4856,
+  "folder": "BorelRegulators",
+  "date": "2026-12-14",
+  "findings": 0,
+  "blocking": 0,
+  "corrections": 0,
+  "format_notes": 5,
+  "notes": "incremental re-review of 0 changed lines since 6844336; checked the pull request's title and description (quoted part) against the head and the diff against main: 149 declarations and 28 consumers recomputed (152 contracts removed, 3 named as uncounted), 51 README and 8 Lean files; this folder's 14-line change (gap:adelic-rational-masses to AdelicAlgebraicGroups §2.8, ClassicalArithmeticCompletion §§7.26, 7.44 cited) re-resolved against suppliers at this head and main, §2.8 unchanged since 6844336; adversarial rows recomputed for the §3.5 Checks; seeded sample falls in no changed passage; automatic checks all pass; depcheck 0 problems; Suggested.lean elaborates with four sorry warnings only; five format notes carried, none blocking.",
+  "text": "d77409656abac397",
+  "supplier_gaps": "add"
+ }
+}
