@@ -1,0 +1,33 @@
+{
+ "review": {
+  "status": "accepted",
+  "reviewer": "independent-review-PRREVIEW-EndoscopicTransferAndUnitaryTraceComparison~42",
+  "head": "a2703e5d0b090c8f4501796b0c132715e8ce6432",
+  "pr": 4856,
+  "folder": "EndoscopicTransferAndUnitaryTraceComparison",
+  "date": "2026-12-14",
+  "findings": 0,
+  "blocking": 0,
+  "corrections": 0,
+  "format_notes": 1,
+  "notes": "incremental re-review of 0 changed lines since a3c0f35; this round checked the pull request's title and description against the folder's change from main (353 insertions, 17 deletions in README.md, 16 headings added, none removed) and against the head: every sentence on this roadmap agrees (corrected owners in 6.3, 7.10a, 8.2 and Scope; new 3.20; 1.6 on main; 51 README and 8 Lean files); the quoted description is cut before its table, which was not re-read. Adversarial rows computed for 3.20 and its Checks. Automatic checks all passed; depcheck 0 problems; Suggested.lean elaborates with no warning. Previous format note N01 stands; D01 and D02 stand.",
+  "deferred": [
+   {
+    "id": "D01",
+    "severity": "",
+    "title": "C01: in `TauCetiRoadmap/GanGrossPrasadUnitaryGroups/README.md`, line 1570, the §4.13 contract must say \"for the unit-test matching at inert unramified places of odd residue characteristic (the dyadic ",
+    "where": "GanGrossPrasadUnitaryGroups README line 1570, the §4.13 consumer contract, this pull request",
+    "raised": "PRREVIEW-EndoscopicTransferAndUnitaryTraceComparison~37"
+   },
+   {
+    "id": "D02",
+    "severity": "",
+    "title": "The licence note (unnumbered, for the human reviewers): both works are cited by this README, and the board manifest `packages/EndoscopicTransferAndUnitaryTraceComparison/sources.toml` records only Del",
+    "where": "licence class of cambridge.org copies, a human decision for the sources service",
+    "raised": "PRREVIEW-EndoscopicTransferAndUnitaryTraceComparison~37"
+   }
+  ],
+  "text": "d77409656abac397",
+  "supplier_gaps": "add"
+ }
+}
