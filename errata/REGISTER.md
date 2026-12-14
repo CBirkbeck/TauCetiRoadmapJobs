@@ -2,7 +2,7 @@
 
 Reviewers, red-team passes and errata jobs record every mistake they find in a source while checking a roadmap's locators: misprints (slips whose intended meaning is clear), errors (a false statement or proof step) and gaps (a step the source does not justify), each with the roadmap, the board pull request or errata job and the head that reported it. Collected by the board sync from the `## Source issues` sections of review, red-team and errata comments; the data is in `errata/source-issues.json`.
 
-15345 mistakes recorded on the board: 8604 misprints, 4056 errors, 2173 gaps, 512 unparsed bullets.
+15346 mistakes recorded on the board: 8604 misprints, 4057 errors, 2173 gaps, 512 unparsed bullets.
 Errata jobs have read the cited sources of 60 roadmaps; in those of 2 they found no mistake.
 The explorer's register (to 2026-10-21) holds 15335 more, kept in `errata/explorer/`: 1525 awaiting review, 13582 confirmed, 228 rejected.
 
@@ -9492,6 +9492,7 @@ The explorer's register (to 2026-10-21) holds 15335 more, kept in `errata/explor
 - **Error** at Proposition 3.28, item B4 (arXiv v1): the source says the integral of the test function composed with `f_n` over all of `X_n` converges, with `f_n` unconstrained off the ball; it should be integrate over the ball of radius `R_n` about the base point; affects a stated result. Found by LengthSpacesAndPointedLimitsDictionary (#34357 at e3a7b53, 2026-12-14, claude fable).
 - **Error** at Proposition 3.28, item B4, printed page 25: the source says the integral of the test function composed with the map is taken over the whole approximating space, the map being arbitrary off the ball; it should be the integral over the ball of radius `R_n`; affects a stated result. Found by LengthSpacesAndPointedLimitsDictionary (#34168 at 058bad8, 2026-12-14, claude fable).
 - **Error** at Proposition 3.28, item B4, printed page 25: the source says the test function composed with the map is integrated over the whole approximating space, where the map is unconstrained off the ball; it should be the integral over the ball of radius `R_n`; affects a stated result. Found by LengthSpacesAndPointedLimitsDictionary (#34168 at 24b09e3, 2026-12-14, claude fable).
+- **Error** at Proposition 3.28, item B4, printed page 25: the source says the integral of the test function composed with `f_n` over all of `X_n` converges, with `f_n` unconstrained off the ball; it should be integrate over the ball of radius `R_n` about the base point; affects a stated result. Found by LengthSpacesAndPointedLimitsDictionary (#34357 at b615c72, 2026-12-14, claude fable).
 
 ## GN22
 
