@@ -1,0 +1,27 @@
+{
+ "review": {
+  "status": "accepted",
+  "reviewer": "independent-review-PRREVIEW-CompletedCohomologyAndLocalGlobalCompatibility~32",
+  "head": "5a55bde36d3c4b2972a4caa348d96519c51596bd",
+  "pr": 5277,
+  "folder": "CompletedCohomologyAndLocalGlobalCompatibility",
+  "date": "2026-12-14",
+  "findings": 0,
+  "blocking": 0,
+  "corrections": 1,
+  "format_notes": 1,
+  "notes": "incremental re-review of 12 changed lines since 3d2f4bb. Checked: the paragraph added to the route of §2.6, its Needs line and the changed sentence of §4.7 (all three are main's text, brought in by the merge of main; the folder's difference from main is unchanged, 70 insertions and 5 deletions); CompletedCohomologyPartII §§4.2 and 6.3, KatoEulerSystems §2.3 and the AutomorphicCongruences citations of §4.7 read at this head; the edge-map and trace descriptions computed on the trivial and rank-one coefficient; 10 section ids resolved; none of the fifteen sampled targets lies in a changed passage and the changed passages carry no source locator; the live title and description read against this head (24 READMEs and 5 Lean files; #5337 on main). Dependency check: 0 problems. Automatic checks all passed; a rerun for this folder alone reports only the pull request's own other folders as outside changes (set aside). Suggested.lean elaborates, exit 0, no output. One small correction (a bare §4.2 in §2.6 that means CompletedCohomologyPartII §4.2) and one carried format note (EP 2.16 is a definition).",
+  "text": "3f61e2e6b7286b5c",
+  "supplier_gaps": "add",
+  "carried": {
+   "from": "5a55bde36d3c4b2972a4caa348d96519c51596bd",
+   "head": "88a4ddb01b4da4fe98e9e92378c2b9434ac450f7",
+   "findings": 1,
+   "lines": 2,
+   "folders": [
+    "CompletedCohomologyAndLocalGlobalCompatibility"
+   ],
+   "corrections": true
+  }
+ }
+}
