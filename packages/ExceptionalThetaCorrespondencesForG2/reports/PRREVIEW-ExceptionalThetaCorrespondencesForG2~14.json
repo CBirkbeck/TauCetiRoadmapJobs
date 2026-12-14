@@ -1,0 +1,17 @@
+{
+ "review": {
+  "status": "accepted",
+  "reviewer": "independent-review-PRREVIEW-ExceptionalThetaCorrespondencesForG2~14",
+  "head": "a2703e5d0b090c8f4501796b0c132715e8ce6432",
+  "pr": 4856,
+  "folder": "ExceptionalThetaCorrespondencesForG2",
+  "date": "2026-12-14",
+  "findings": 0,
+  "blocking": 0,
+  "corrections": 0,
+  "format_notes": 4,
+  "notes": "incremental re-review of 0 changed lines since 6844336. Checked the title and description against the head: 149 closed declarations (149 gap tokens dropped in 27 READMEs, less 3 named apart, plus 3 untokened contracts of GSp4NonregularModularityLifting), 106 new units in 27 suppliers, 28 consumers, 51 README and 8 Lean files, the pins; for this folder one gap becomes a citation of AutomorphicFormsOnReductiveGroups §2.18, nothing removed. Re-read §2.18, whose one changed clause (the real form of §2.10) leaves §10.7's use intact; C_G=5 recomputed for C3 and G2. Automatic checks all passed; depcheck 0 problems; Suggested.lean elaborates with no output (it declares nothing). No seeded-sample target lies in a changed passage. Three format notes carried from the previous review, one added for the twelve gaps inherited from main.",
+  "text": "d77409656abac397",
+  "supplier_gaps": "add"
+ }
+}
