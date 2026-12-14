@@ -1,0 +1,17 @@
+{
+ "review": {
+  "status": "accepted",
+  "reviewer": "independent-review-PRREVIEW-GaussManinAndKatzPCurvature~3",
+  "head": "5bfe8bdf130265c79d02a517468eb3f9b76f632a",
+  "pr": 5711,
+  "folder": "GaussManinAndKatzPCurvature",
+  "date": "2026-12-14",
+  "findings": 0,
+  "blocking": 0,
+  "corrections": 1,
+  "format_notes": 0,
+  "notes": "incremental re-review of 62 changed lines since a6cab54. Checked: all eight previous remarks (R01, C01-C06, N01) repaired; the unit form of Hochschild's identity recomputed against Derivation.pow_add_iterate_eq_of_unit at the pin (also p = 2); the eight relative-Frobenius declarations cited in 2.1 opened at the pin; PELModuli M2.10, AbelianSchemesAndArithmeticModuli A4.3, SchemeAndStackFoundations 0.29 and 2.18 read on main; the sampled sections that changed (0.4, 2.1, 3.4) reviewed, no source locator added; pull request title and description agree with the head; dependency check 0 problems (no upward or cyclic edge); Suggested.lean elaborates with no message and declares nothing (four headlines not statable, named in the docstring); automatic checks: only TeX-syntax reports, all inside multi-line code spans, set aside. One small correction (the Needs line of 0.1 carries the 2.18 citation). Three licence points for the human reviewers carried over.",
+  "text": "f948eb2056cbae41",
+  "supplier_gaps": "add"
+ }
+}
