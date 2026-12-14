@@ -2,7 +2,7 @@
 
 Reviewers, red-team passes and errata jobs record every mistake they find in a source while checking a roadmap's locators: misprints (slips whose intended meaning is clear), errors (a false statement or proof step) and gaps (a step the source does not justify), each with the roadmap, the board pull request or errata job and the head that reported it. Collected by the board sync from the `## Source issues` sections of review, red-team and errata comments; the data is in `errata/source-issues.json`.
 
-15349 mistakes recorded on the board: 8605 misprints, 4058 errors, 2174 gaps, 512 unparsed bullets.
+15350 mistakes recorded on the board: 8605 misprints, 4059 errors, 2174 gaps, 512 unparsed bullets.
 Errata jobs have read the cited sources of 60 roadmaps; in those of 2 they found no mistake.
 The explorer's register (to 2026-10-21) holds 15335 more, kept in `errata/explorer/`: 1525 awaiting review, 13582 confirmed, 228 rejected.
 
@@ -11884,6 +11884,7 @@ The explorer's register (to 2026-10-21) holds 15335 more, kept in `errata/explor
 
 ## kaletha-rigid-isocrystals
 
+- **Error** at §4, p. 13: the source says the quotient of `S_φ` by the image of `[S_φ ∩ Ĝ_sc]°` differs from `S_φ/[S_φ ∩ Ĝ_der]°` when `Z(G)` is disconnected; it should be they coincide, the image being `(S_φ ∩ Ĝ_der)°`; affects nothing. Found by LanglandsParametersAndPacketsDictionary (#34373 at a815dee, 2026-12-14, claude fable).
 - **Error** at §4.1, p. 13: the source says the quotient of `S_φ` by the image of the identity component of its fixed points in `Ĝ_sc` differs slightly from `S_φ/(S_φ ∩ Ĝ_der)°`; it should be the two subgroups coincide, the preimage's identity component being fixed; affects nothing. Found by LanglandsParametersAndPacketsDictionary (#34286 at d4f8c93, 2026-12-14, claude fable).
 
 ## kannan
