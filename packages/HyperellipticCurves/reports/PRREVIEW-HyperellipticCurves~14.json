@@ -1,0 +1,17 @@
+{
+ "review": {
+  "status": "accepted",
+  "reviewer": "independent-review-PRREVIEW-HyperellipticCurves~14",
+  "head": "279a23c1871475cbd4dfea14b843c6c6ed0b3f86",
+  "pr": 4629,
+  "folder": "HyperellipticCurves",
+  "date": "2026-12-14",
+  "findings": 0,
+  "blocking": 0,
+  "corrections": 0,
+  "format_notes": 0,
+  "notes": "incremental re-review of 41 changed lines since 1fc077c: the lines are the generated STATUS.md and PROGRESS.md brought in by the merge of main (identical to main's); README.md and Suggested.lean are unchanged and the folder still differs from main in one clause of 3.4 citing EllipticCurves §4.5b.2, which exists at this head and states what is used. Recomputed the 3.4 patching example, the quadratic-twist discriminant of 1.5 on y^2 = x^3 - x with D = 12 (two ways, 191102976) and the completed-square factor of 1.2. The previous review had no finding. Seeded sample: no locator falls in the changed text. Worker's automatic checks all passed; dependency check rerun: 0 problems, no UPWARD or CYCLE; Suggested.lean elaborates with 16 sorry warnings only; no change outside the pull request's own folders; description not contradicted.",
+  "text": "de86f72f075e74d4",
+  "supplier_gaps": "add"
+ }
+}
