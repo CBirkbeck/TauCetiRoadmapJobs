@@ -1,0 +1,17 @@
+{
+ "review": {
+  "status": "needs_changes",
+  "reviewer": "independent-review-PRREVIEW-HigherRecursionTheory~1",
+  "head": "963e84b5daf673e19b0103f798c5c2455e6ce5f1",
+  "pr": 5919,
+  "folder": "HigherRecursionTheory",
+  "date": "2026-12-14",
+  "findings": 2,
+  "blocking": 2,
+  "corrections": 5,
+  "format_notes": 2,
+  "notes": "Full review. All 15 sampled targets recomputed; 84 source locators read in Montalbán (draft of 2025-04-22), Marks (notes of 2024-08-21), Marker and Astor et al., all agreeing; Moschovakis (both texts), Sacks and Nadel could not be read and are listed as not verifiable. Over 30 library declarations opened at the pins. Suggested.lean elaborates with 30 sorry warnings only; a probe file confirmed R01 (an absent child passes the unguarded clause) and that the two absent headlines of R02 elaborate. Dependency check: 0 problems; no change outside the folder; no overlap with open or main roadmaps. One automatic check set aside as a false positive (the words 'so far' describe moves of a game).",
+  "text": "99f43fe1b3e46a0e",
+  "supplier_gaps": "add"
+ }
+}
