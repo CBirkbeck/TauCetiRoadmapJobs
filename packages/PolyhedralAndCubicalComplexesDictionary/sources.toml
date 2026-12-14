@@ -1,0 +1,273 @@
+schema = "tauceti-roadmap-sources/v1"
+roadmap = "PolyhedralAndCubicalComplexesDictionary"
+
+[[source]]
+id = "LR24"
+authors = "Jean-François Lafont, Lorenzo Ruffoni"
+title = "Special cubulation of strict hyperbolization"
+year = 2022
+venue = "Invent. Math. 236, no. 3 (2024)"
+doi = "10.1007/s00222-024-01241-9"
+arxiv = "2206.03620v4"
+locator_scheme = "section"
+locator = "§§2.1.1–2.1.4 (pp. 12–14); Lemma 2.2 (p. 14); definition of special and virtually compact special (p. 2)"
+url = "https://arxiv.org/abs/2206.03620v4"
+fetched_from = "https://arxiv.org/pdf/2206.03620v4"
+fetched_at = "2026-12-14T21:37:12Z"
+sha256 = "beb5065dc261757af5e1db61d2d60e05356df7e262139054984fbde30fe7e73d"
+licence_class = "open-repository"
+status = "certified"
+accessed = "2026-12-14"
+version_note = "arXiv v4; numbering and pages are those of v4, not compared with the Inventiones version"
+cited_for = ["1.1", "1.2", "2.1", "2.2", "3.2", "5.1", "6.3", "7.2", "9.3", "9.4"]
+
+[[source]]
+id = "Mun25"
+authors = "Zachary Munro"
+title = "Random groups are not n-cubulated"
+year = 2024
+venue = "Duke Math. J. 174, no. 18 (2025), 3615-3654"
+doi = "10.1215/00127094-2025-0031"
+arxiv = "2403.08522v2"
+locator_scheme = "section"
+locator = "§2.2 (pp. 7–8); Definition 1.1 (p. 2)"
+url = "https://arxiv.org/abs/2403.08522v2"
+fetched_from = "https://arxiv.org/pdf/2403.08522v2"
+fetched_at = "2026-12-14T21:37:22Z"
+sha256 = "6916807fbc6d9c2aa33db18bb2b2f99865fe6ccaf923a182d1b813e30d72cf60"
+licence_class = "open-repository"
+status = "certified"
+accessed = "2026-12-14"
+version_note = "arXiv v2; numbering and pages are those of v2, not compared with the Duke version"
+cited_for = ["2.1", "3.1", "3.3", "4.1", "5.2", "7.1", "7.2", "7.3", "7.4", "8.1"]
+
+[[source]]
+id = "Lin25"
+authors = "Marco Linton"
+title = "One-relator hierarchies"
+year = 2022
+venue = "Duke Math. J. 174, no. 4 (2025), 747-802"
+doi = "10.1215/00127094-2024-0040"
+arxiv = "2202.11324v3"
+locator_scheme = "section"
+locator = "§2 (p. 6, combinatorial graph maps and immersions); Definitions 2.4–2.5 (p. 7); Theorem 7.2 (stated in the introduction)"
+url = "https://arxiv.org/abs/2202.11324v3"
+fetched_from = "https://arxiv.org/pdf/2202.11324v3"
+fetched_at = "2026-12-14T21:41:06Z"
+sha256 = "53b8dd40513cdf2d43d436ba92a2262d8c78807911584967bdaa0a2d80071488"
+licence_class = "open-repository"
+status = "certified"
+accessed = "2026-12-14"
+version_note = "arXiv v3; numbering and pages are those of v3, not compared with the Duke version"
+cited_for = ["6.1", "6.2", "9.3", "9.4"]
+
+[[source]]
+id = "OS24"
+authors = "Boris Okun, Kevin Schreve"
+title = "Torsion invariants of complexes of groups"
+year = 2021
+venue = "Duke Math. J. 173, no. 2 (2024), 391-418"
+doi = "10.1215/00127094-2023-0024"
+arxiv = "2108.08892v2"
+locator_scheme = "section"
+locator = "introduction (the RAAG A_L of a flag complex L); graph-product example (p. 12)"
+url = "https://arxiv.org/abs/2108.08892v2"
+fetched_from = "https://arxiv.org/pdf/2108.08892v2"
+fetched_at = "2026-12-14T21:41:10Z"
+sha256 = "606e5f35514aa4043838a085adc6807bd5120a16e1f97429ad8e4bb574e6b3f9"
+licence_class = "open-repository"
+status = "certified"
+accessed = "2026-12-14"
+version_note = "arXiv v2; numbering and pages are those of v2, not compared with the Duke version"
+cited_for = ["9.1"]
+
+[[source]]
+id = "LW24"
+authors = "Larsen Louder, Henry Wilton"
+title = "Uniform negative immersions and the coherence of one-relator groups"
+year = 2021
+venue = "Invent. Math. 236, no. 2 (2024)"
+doi = "10.1007/s00222-024-01246-4"
+arxiv = "2107.08911v2"
+locator_scheme = "section"
+locator = "Definitions 2.3 (p. 7), 2.6 (p. 8), 2.8 (p. 9), 2.12–2.13 and Remark 2.14 (p. 10)"
+url = "https://arxiv.org/abs/2107.08911v2"
+fetched_from = "https://arxiv.org/pdf/2107.08911v2"
+fetched_at = "2026-12-14T21:42:47Z"
+sha256 = "c63b4b8ce8f80865e1246c6e1fa38032f4a7f9720fb0173e0055917db78dd347"
+licence_class = "open-repository"
+status = "certified"
+accessed = "2026-12-14"
+version_note = "arXiv v2; numbering and pages are those of v2, not compared with the Inventiones version"
+cited_for = ["6.1", "6.2"]
+
+[[source]]
+id = "JZL25"
+authors = "Andrei Jaikin-Zapirain, Marco Linton"
+title = "On the coherence of one-relator groups and their group algebras"
+year = 2023
+venue = "Ann. of Math. (2) 201, no. 3 (2025)"
+doi = "10.4007/annals.2025.201.3.4"
+arxiv = "2303.05976v4"
+locator_scheme = "section"
+locator = "§2.4 (p. 9)"
+url = "https://arxiv.org/abs/2303.05976v4"
+fetched_from = "https://arxiv.org/pdf/2303.05976v4"
+fetched_at = "2026-12-14T21:42:53Z"
+sha256 = "e109f60a40b6ab86529c29816347d92bb54e771d6439c7029bbde5dd105dc20a"
+licence_class = "open-repository"
+status = "certified"
+accessed = "2026-12-14"
+version_note = "arXiv v4; numbering and pages are those of v4, not compared with the Annals version"
+cited_for = ["6.2"]
+
+[[source]]
+id = "Zho20"
+authors = "Xin Zhou"
+title = "On the Multiplicity One Conjecture in Min-max theory"
+year = 2019
+venue = "Ann. of Math. (2) 192, no. 3 (2020)"
+doi = "10.4007/annals.2020.192.3.3"
+arxiv = "1901.01173v2"
+locator_scheme = "section"
+locator = "Appendix A (p. 37)"
+url = "https://arxiv.org/abs/1901.01173v2"
+fetched_from = "https://arxiv.org/pdf/1901.01173v2"
+fetched_at = "2026-12-14T21:42:59Z"
+sha256 = "59008e1d1eed17bf638163cc931415d8af86d28cbe71f5aee33199316bca62cf"
+licence_class = "open-repository"
+status = "certified"
+accessed = "2026-12-14"
+version_note = "arXiv v2; numbering and pages are those of v2, not compared with the Annals version"
+cited_for = ["4.2"]
+
+[[source]]
+id = "LW25"
+authors = "Yangyang Li, Zhihan Wang"
+title = "Minimal hypersurfaces for generic metrics in dimension 8"
+year = 2022
+venue = "Invent. Math. 240, no. 3 (2025)"
+doi = "10.1007/s00222-025-01333-0"
+arxiv = "2205.01047v1"
+locator_scheme = "section"
+locator = "whole paper searched: no cubical complex in arXiv v1"
+url = "https://arxiv.org/abs/2205.01047v1"
+fetched_from = "https://arxiv.org/pdf/2205.01047v1"
+fetched_at = "2026-12-14T21:43:06Z"
+sha256 = "18e0f0a8025527a9b54156d1c360a3fa363910ca5af77efd57a2f76ea04acc76"
+licence_class = "open-repository"
+status = "certified"
+accessed = "2026-12-14"
+version_note = "arXiv v1, the only arXiv version; read only to test the census claim that the paper uses cubical complexes, which v1 does not bear out; the Inventiones version is paywalled and was not read"
+cited_for = []
+
+[[source]]
+id = "HW08"
+authors = "Frédéric Haglund, Daniel T. Wise"
+title = "Special cube complexes"
+year = 2008
+venue = "Geom. Funct. Anal. 17, no. 5 (2008), 1551-1620"
+doi = "10.1007/s00039-007-0629-4"
+locator_scheme = "theorem"
+locator = "Theorem 1.1 (p. 2); Definitions 2.1–2.3 (p. 5), 2.9 and Remark 2.10 (pp. 6–7), 2.12 (pp. 7–8), 3.1 (pp. 9–10), 3.2 (p. 10); Example 3.3 (pp. 10–11); Theorem 4.2 (p. 16)"
+url = "https://www.imo.universite-paris-saclay.fr/~frederic.haglund/special(corrected).pdf"
+fetched_from = "https://www.imo.universite-paris-saclay.fr/~frederic.haglund/special(corrected).pdf"
+fetched_at = "2026-12-14T21:43:07Z"
+sha256 = "4ef9dc5c7c279a4470e5e0f5aa219ced7e2514a8762f28b966800fd3a2eb139d"
+licence_class = "author-page"
+status = "certified"
+accessed = "2026-12-14"
+version_note = "corrected preprint dated July 16, 2007, from the first author's page; numbering and pages are those of the preprint, not compared with the GAFA version"
+cited_for = ["3.3", "4.1", "5.2", "6.3", "7.1", "7.2", "8.1", "8.2", "9.1", "9.2", "9.3"]
+
+[[source]]
+id = "Cha07"
+authors = "Ruth Charney"
+title = "An introduction to right-angled Artin groups"
+year = 2006
+venue = "Geom. Dedicata 125 (2007)"
+arxiv = "math/0610668v1"
+locator_scheme = "section"
+locator = "§2.1 (p. 4); §2.4 and Theorem 2.4 (pp. 7–8); §2.6 and Theorem 2.6 (pp. 9–10)"
+url = "https://arxiv.org/abs/math/0610668v1"
+fetched_from = "https://arxiv.org/pdf/math/0610668v1"
+fetched_at = "2026-12-14T21:43:11Z"
+sha256 = "f272ac6835613e2da690bb7ea2c752bd2494a55b654dc86dadcc5182af8ea549"
+licence_class = "open-repository"
+status = "certified"
+accessed = "2026-12-14"
+version_note = "arXiv v1; numbering and pages are those of v1, not compared with the Geometriae Dedicata version"
+cited_for = ["7.1", "7.3", "9.1", "9.2"]
+
+[[source]]
+id = "Lea13"
+authors = "Ian J. Leary"
+title = "A metric Kan-Thurston theorem"
+year = 2010
+venue = "J. Topol. 6 (2013)"
+doi = "10.1112/jtopol/jts035"
+arxiv = "1009.1540v3"
+locator_scheme = "theorem"
+locator = "Theorem A.6 (p. 24); Definitions B.1–B.2 and Theorem B.8 (pp. 25–28); Theorem C.4 (p. 31); Corollary C.11"
+url = "https://arxiv.org/abs/1009.1540v3"
+fetched_from = "https://arxiv.org/pdf/1009.1540v3"
+fetched_at = "2026-12-14T21:43:18Z"
+sha256 = "191d26ad35386fbdf2ec1f418f676d99543e5c757b70a451443d9f12d66caff2"
+licence_class = "open-repository"
+status = "certified"
+accessed = "2026-12-14"
+version_note = "arXiv v3, paginated as in the journal style (Page n of 34); not compared with the published version"
+cited_for = ["2.2", "3.3", "4.1", "7.1", "7.2"]
+
+[[source]]
+id = "MN17"
+authors = "Fernando C. Marques, André Neves"
+title = "Existence of infinitely many minimal hypersurfaces in positive Ricci curvature"
+year = 2013
+venue = "Invent. Math. 209 (2017)"
+arxiv = "1311.6501v2"
+locator_scheme = "section"
+locator = "§2.1 (pp. 5–6)"
+url = "https://arxiv.org/abs/1311.6501v2"
+fetched_from = "https://arxiv.org/pdf/1311.6501v2"
+fetched_at = "2026-12-14T21:45:17Z"
+sha256 = "5a54aa731ed050ba081aa68c83736f4e19c766dc78a6292d46797d7530a2d4b9"
+licence_class = "open-repository"
+status = "certified"
+accessed = "2026-12-14"
+version_note = "arXiv v2; numbering and pages are those of v2, not compared with the Inventiones version"
+cited_for = ["4.2"]
+
+[[source]]
+id = "Hat02"
+authors = "Allen Hatcher"
+title = "Algebraic Topology"
+year = 2002
+venue = "Cambridge University Press"
+locator_scheme = "section"
+locator = "§2.1: Δ-complexes (p. 103); Exercise 23 (p. 133)"
+url = "https://pi.math.cornell.edu/~hatcher/AT/AT.pdf"
+fetched_from = "https://pi.math.cornell.edu/~hatcher/AT/AT.pdf"
+fetched_at = "2026-12-14T21:45:39Z"
+sha256 = "bebb3032bf9021b956da3bd070eb6c67dc662cf849be9cdf6679f677560e5618"
+licence_class = "author-page"
+status = "certified"
+accessed = "2026-12-14"
+version_note = "the author's free online edition; page numbers are the printed ones of that edition"
+cited_for = ["3.1", "3.2"]
+
+[[source]]
+id = "bridson-haefliger"
+authors = "Martin R. Bridson, André Haefliger"
+title = "Metric Spaces of Non-Positive Curvature"
+year = 1999
+doi = "10.1007/978-3-662-12494-9"
+venue = "Grundlehren der mathematischen Wissenschaften 319, Springer"
+url = "https://doi.org/10.1007/978-3-662-12494-9"
+locator_scheme = "theorem"
+locator = "Definition I.7.37 (M_κ-polyhedral complexes, as described by Lafont–Ruffoni §2.1.2); Theorem I.7.50 (finitely many shapes, as cited by Lafont–Ruffoni §2.1.4); Theorem II.5.20 (Gromov's link condition for cube complexes, as cited by Leary, proof of Theorem B.8)"
+licence_class = "none"
+status = "uncertified"
+accessed = "2026-12-14"
+version_note = "not read: Springer is a paywalled publisher; locators recorded only where an open source listed above cites them; every statement resting on it is a remark, not a target"
+cited_for = ["2.1", "2.2", "7.1", "7.2"]
