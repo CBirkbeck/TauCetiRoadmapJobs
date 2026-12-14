@@ -235,11 +235,11 @@ on (−∞, T_e] and call eternal, or immortal, when T_e = ∞ (CHHW §1.1, Coro
 - The static plane is eternal; the shrinking sphere on (−∞, T) is ancient and not immortal;
   restricting an eternal flow to (−∞, 0) gives an ancient flow.
 - The shrinking sphere restricted to (−1, T) is not ancient.
-- The expanding flow √t Σ of a self-expander (2.4) on (0, ∞) is immortal and not ancient.
-- On I = ℝ, the measures of the shrinking sphere of 2.2 about (a, T) for t < T, continued by 0 for
-  t ≥ T, have T_e = T: the family is ancient and neither eternal nor immortal. The zero family on ℝ
-  has T_e = −∞ and is not eternal either, while the static multiplicity-one plane on ℝ has T_e = ∞
-  and is eternal and immortal. Reading "eternal" as I = ℝ alone would make all three eternal.
+- The expanding flow √t Σ of a self-expander (2.4, below) on (0, ∞) is immortal and not ancient.
+- On I = ℝ, the measures of the shrinking sphere (2.2, below) about (a, T) for t < T, continued by
+  0 for t ≥ T, have T_e = T: the family is ancient and neither eternal nor immortal. The zero family
+  on ℝ has T_e = −∞ and is not eternal either, while the static multiplicity-one plane on ℝ has
+  T_e = ∞ and is eternal and immortal. Reading "eternal" as I = ℝ alone would make all three eternal.
 
 ### 1.4 The Colding–Minicozzi entropy
 
@@ -349,11 +349,11 @@ submanifolds of a conformally changed metric and as critical points of the Gauss
 - Σ is a self-shrinker exactly when its shrinking flow centred at (0, 0) is a mean curvature flow
   on (−∞, 0), and exactly when it is a stationary point of the rescaled flow of 1.2
   (Lotay–Schulze–Székelyhidi (2.1)).
-- Rigid motions fixing the origin carry shrinkers to shrinkers. A translate Σ + v is a
-  self-shrinker exactly when v is tangent to Σ at every point, since H⃗ is unchanged and
-  (x + v)^⊥ = x^⊥ + v^⊥: a hyperplane through 0 translated within itself, or S^j(√(2j)) × ℝⁿ⁻ʲ
-  translated along ℝⁿ⁻ʲ, stays one, and the sphere of radius √(2n) about c ≠ 0 is not one (second
-  Check).
+- Rigid motions fixing the origin carry shrinkers to shrinkers. A translate Σ + v of a
+  self-shrinker Σ is a self-shrinker exactly when v is tangent to Σ at every point, since H⃗ is
+  unchanged and (x + v)^⊥ = x^⊥ + v^⊥, so that H⃗ + (x + v)^⊥/2 = v^⊥/2 along Σ + v: a hyperplane
+  through 0 translated within itself, or S^j(√(2j)) × ℝⁿ⁻ʲ (a shrinker by 2.3, below) translated
+  along ℝⁿ⁻ʲ, stays one, and the sphere of radius √(2n) about c ≠ 0 is not one (second Check).
 
 **Checks.**
 
@@ -515,8 +515,8 @@ Result. Flows in ℂⁿ, read as ℝ²ⁿ, are included.
 
 *Needs:* Varifolds §1.3, §2.1, §2.2, §4.3 and §4.4; Tau Ceti `Euclidean.weight`,
 `Euclidean.firstVariation`, `Euclidean.HasLocallyBoundedFirstVariation`,
-`Euclidean.generalizedBoundaryMeasure` and `Euclidean.generalizedMeanCurvature`; 1.1, 1.2; Mathlib
-Radon measures and C¹ functions with compact support.
+`Euclidean.generalizedBoundaryMeasure` and `Euclidean.generalizedMeanCurvature`; 1.1, 1.2, and
+2.2 for a Check; Mathlib Radon measures and C¹ functions with compact support.
 
 - Restriction to a subinterval and to an open subset of U, and the action of parabolic
   similarities (1.2), preserve integral Brakke flows.
@@ -624,15 +624,17 @@ almost every time only (White (flat chains) §4.2, (30)–(31)).
 Let 𝓜 be an integral Brakke flow in ℝ^N on I and X₀ = (x₀, t₀) a point of its support with
 t₀ > inf I. A tangent flow at X₀ is an integral Brakke flow that is the limit (3.4, on growing
 domains) of D_(X₀,λ_j)𝓜 for some sequence λ_j → ∞ (Colding–Minicozzi §0, page 3; CHHW §2,
-page 22; Daniels-Holgate Definition 2.7; Lee–Zhu Definition 2.3(3)). A blowdown limit of an
-ancient integral Brakke flow is a limit of D_(λ_j)𝓜 for some λ_j → 0, on (−∞, 0) if the flow is
-defined on (−∞, T) with T finite and on ℝ if I = ℝ (CHHW Definition 1.3, there also
+page 22; Daniels-Holgate Definition 2.7; Lee–Zhu Definition 2.3(3)), taken on ℝ when t₀ is
+interior to I and on (−∞, 0] when t₀ = max I: these are the intervals that the rescaled intervals
+λ_j²(I − t₀) exhaust, and fixing them makes the limit unique (3.4). A blowdown limit of an
+ancient integral Brakke flow is a limit of D_(λ_j)𝓜 for some λ_j → 0, on (−∞, 0) if sup I is
+finite, whether or not I contains it, and on ℝ if I = ℝ (CHHW Definition 1.3, there also
 called the tangent flow at infinity). Limit flows and special limit flows with moving centres
 (Lee–Zhu Definition 2.3(1)–(2)) and White's blow-up flows (White (flat chains) §4) are recorded variants.
 Existence of tangent flows and their backward self-similarity follow from Huisken's monotonicity
 and Brakke compactness and are not stated here.
 
-*Needs:* 1.2, 1.3, 3.1, 3.3, 3.4.
+*Needs:* 1.2, 1.3, 3.1, 3.3, 3.4; 2.1 for a Check.
 
 - For a parabolic similarity P(x, t) = (a + λRx, b + λ²t), D_(P(X₀),μ) ∘ P = R ∘ D_(X₀,λμ), so the
   tangent flows of P·𝓜 at P(X₀) are the images under R of the tangent flows of 𝓜 at X₀.
@@ -665,7 +667,7 @@ B̄ⁿ(√(−2(n − 1)s)) × ℝ, s < 0, up to rotation. It carries an inside 
 with the necks defined here goes through such a Brakke flow. That the tangent flow at a cylindrical
 point is unique is a theorem not used here.
 
-*Needs:* 2.3, 3.3, 3.5.
+*Needs:* 2.3, 3.3, 3.5; 5.4 (below), for the comparison with CHHW Definition 1.16 only.
 
 - The type is invariant under parabolic similarities.
 
@@ -686,6 +688,7 @@ point is unique is a theorem not used here.
 ### Dependencies
 
 - Layers 1 and 2.
+- 5.4 (below), for the comparison with CHHW Definition 1.16 in 3.6 only.
 - Varifolds §1.3, §1.4, §2.1, §2.2, §4.3 and §4.4: weights, varifold convergence, integral
   varifolds, locally bounded first variation, generalized boundary measure and generalized mean
   curvature.
@@ -734,7 +737,7 @@ For an ancient flow, the density at −∞ is the limit superior of Θ(𝓜, X, 
 area ratios are not part of the definition: they make the values finite, and with them Huisken's
 monotonicity formula, a theorem not stated here, makes both limits superior into limits.
 
-*Needs:* 1.2, 1.4, 1.5, 3.1, 3.2.
+*Needs:* 1.2, 1.4, 1.5, 3.1, 3.2, 4.1.
 
 - Θ(P·𝓜, P(X), λr) = Θ(𝓜, X, r) for a parabolic similarity P of factor λ, and Θ(𝓜, X, r) ≤ λ(𝓜).
 - For a flow with area ratios bounded by Λ, Θ(𝓜, X) = 0 at every X = (x, t) off the support with
@@ -835,7 +838,7 @@ boundary is not the parabolic boundary of a spacetime cylinder, though the two a
 flat disc. That two classical flows that meet first meet at a point of a heat boundary (White's
 comparison principle, cited in CCMS2020 §2.2) is a theorem not stated here.
 
-*Needs:* 1.1.
+*Needs:* 1.1; 2.2 for a Check.
 
 - The restriction of a classical flow to [a, b′], a < b′ ≤ b, is a classical flow whose heat
   boundary is contained in that of the original.

@@ -113,8 +113,8 @@ coordinates (indices `0, …, j`) lie on the sphere of radius `r` about `0` (REA
 def generalizedCylinder (n j : ℕ) (r : ℝ) : Set (EuclideanSpace ℝ (Fin (n + 1))) :=
   {x | ∑ i ∈ Finset.univ.filter (fun i : Fin (n + 1) ↦ (i : ℕ) ≤ j), x i ^ 2 = r ^ 2}
 
-/-- **Generalized cylinders as self-shrinkers** (README 2.3, first Check, with 2.1). Let `M` be a
-nonempty `n`-manifold carrying the metric induced by a smooth map `f : M → ℝ^(n+1)` (so `f` is an
+/-- **Generalized cylinders as self-shrinkers** (README 2.3, first API bullet, with 2.1). Let `M` be
+a nonempty `n`-manifold carrying the metric induced by a smooth map `f : M → ℝ^(n+1)` (so `f` is an
 immersion) whose image lies in `S^j(r) × ℝ^(n-j)`, `1 ≤ j ≤ n`, `r > 0`. Then `f` is a
 self-shrinker exactly when `r² = 2j`: on the cylinder `H⃗ = -(j/r²) y` and `x^⊥ = y`, for `y` the
 component on the sphere factor. -/
@@ -225,11 +225,11 @@ def IsAndrewsIn (α : ℝ) (U : Set (EuclideanSpace ℝ (Fin (n + 1))))
 
 end Domains
 
-/-- **Noncollapsing constants of the round ball** (README 6.1–6.2, Checks; the summary's fourth
-statement). If a Riemannian manifold with boundary `M` of dimension `n + 1 ≥ 3` is carried onto the
-closed unit ball of `ℝ^(n+1)` by a local Riemannian isometry `j` that is a topological embedding,
-then `M` is `α`-Andrews in `ℝ^(n+1)` exactly when `α ≤ n`, and `β`-uniformly two-convex exactly when
-`β ≤ 2/n`: every principal curvature is `1` and `H = n`. -/
+/-- **Noncollapsing constants of the round ball** (README 6.2, second API bullet, with 6.1; the
+summary's fourth statement). If a Riemannian manifold with boundary `M` of dimension `n + 1 ≥ 3` is
+carried onto the closed unit ball of `ℝ^(n+1)` by a local Riemannian isometry `j` that is a
+topological embedding, then `M` is `α`-Andrews in `ℝ^(n+1)` exactly when `α ≤ n`, and `β`-uniformly
+two-convex exactly when `β ≤ 2/n`: every principal curvature is `1` and `H = n`. -/
 theorem isAndrewsIn_univ_iff_and_isUniformlyTwoConvex_iff_of_range_eq_closedBall {n : ℕ}
     (hn : 2 ≤ n) {M : Type*} [TopologicalSpace M] [ChartedSpace (EuclideanHalfSpace (n + 1)) M]
     [IsManifold (𝓡∂ (n + 1)) (∞ : ℕ∞ω) M]
@@ -242,11 +242,11 @@ theorem isAndrewsIn_univ_iff_and_isUniformlyTwoConvex_iff_of_range_eq_closedBall
     (IsAndrewsIn α univ j ↔ α ≤ n) ∧ (IsUniformlyTwoConvex (n := n) M β ↔ β ≤ 2 / n) := by
   sorry
 
-/-- **Noncollapsing constants of the solid round cylinder** (README 6.1–6.2, Checks; the summary's
-fourth statement). If `M` as above is carried onto the solid cylinder `B̄ⁿ × ℝ ⊂ ℝ^(n+1)` (the
-first `n` coordinates in the closed unit ball), `n ≥ 2`, then `M` is `α`-Andrews in `ℝ^(n+1)`
-exactly when `α ≤ n - 1`, and `β`-uniformly two-convex exactly when `β ≤ 1/(n - 1)`: the principal
-curvatures are `1` (`n - 1` times) and `0`, and `H = n - 1`. -/
+/-- **Noncollapsing constants of the solid round cylinder** (README 6.2, second API bullet, with
+6.1; the summary's fourth statement). If `M` as above is carried onto the solid cylinder
+`B̄ⁿ × ℝ ⊂ ℝ^(n+1)` (the first `n` coordinates in the closed unit ball), `n ≥ 2`, then `M` is
+`α`-Andrews in `ℝ^(n+1)` exactly when `α ≤ n - 1`, and `β`-uniformly two-convex exactly when
+`β ≤ 1/(n - 1)`: the principal curvatures are `1` (`n - 1` times) and `0`, and `H = n - 1`. -/
 theorem isAndrewsIn_univ_iff_and_isUniformlyTwoConvex_iff_of_range_eq_solidCylinder {n : ℕ}
     (hn : 2 ≤ n) {M : Type*} [TopologicalSpace M] [ChartedSpace (EuclideanHalfSpace (n + 1)) M]
     [IsManifold (𝓡∂ (n + 1)) (∞ : ℕ∞ω) M]
