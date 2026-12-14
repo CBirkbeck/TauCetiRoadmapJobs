@@ -204,13 +204,13 @@ API, proved here:
 
 - *Cayley-graph distance* (`dist_mulCayley_eq_wordLength`). For every generating family `P` and
   all `g, h`, the distance from `g` to `h` in `SimpleGraph.mulCayley (Set.range P.val)` (Mathlib
-  `SimpleGraph.dist`) equals `|g⁻¹h|_P`. This fills the gap recorded in the documentation of
-  Mathlib's word-metric file. Route: adjacent
-  vertices differ by right multiplication by a letter (`SimpleGraph.mulCayley_adj'`), so a walk of
-  length `n` from `g` to `h` spells a word of length `n` for `g⁻¹h`. Conversely, the prefix
-  products of a geodesic word (`Group.Generators.exists_isGeodesic`) form a walk. A geodesic word
-  contains no letter equal to `1`, so consecutive prefix products are distinct. The graph is
-  connected (`TauCeti.connected_mulCayley_iff`), so the distance is attained.
+  `SimpleGraph.dist`) equals `|g⁻¹h|_P`. Mathlib's word-metric file does not relate the two at
+  the pin. Route: adjacent vertices differ by right multiplication by a letter
+  (`SimpleGraph.mulCayley_adj'`), so a walk of length `n` from `g` to `h` spells a word of length
+  `n` for `g⁻¹h`. Conversely, the prefix products of a geodesic word
+  (`Group.Generators.exists_isGeodesic`) form a walk. A geodesic word contains no letter equal to
+  `1`, so consecutive prefix products are distinct. The graph is connected
+  (`TauCeti.connected_mulCayley_iff`), so the distance is attained.
 - Left multiplication is an isometry. Right multiplication by `h` is `|h|_P`-close to the identity
   (1.1), and it is not an isometry in general (Conventions).
 - For finite `P`, closed balls are finite, since there are finitely many words of each length.
@@ -254,12 +254,21 @@ is finite. Both are infinite otherwise, and `ENat.card` is then `⊤`. *Needs:* 
 
 API, proved here:
 
-- `e_S(G) = 0` if and only if `G` is finite. For finite `G` Mathlib shows that the set of ends is
-  empty. For infinite `G` the Cayley graph is connected and locally finite
+- `e_S(G) = 0` if and only if `G` is finite. For finite `G` the set of ends is empty by Mathlib's
+  instance `SimpleGraph.instIsEmptyElemForallObjOppositeFinsetComponentComplFunctorEndOfFinite`.
+  For infinite `G` the Cayley graph is connected and locally finite
   (`TauCeti.fintypeNeighborSetMulCayley`), so `SimpleGraph.nonempty_ends_of_infinite` applies.
+  Both Mathlib facts are stated for vertex types in `Type`.
 
 Cited, not proved here: `e_S(G)` does not depend on `S`, because the number of ends is a
-quasi-isometry invariant (DK18, Lemma 9.5 and Corollary 9.20, with 1.4).
+quasi-isometry invariant (DK18, Lemma 9.5 and Corollary 9.20, with 1.4). DK18's ends are those of
+the Cayley graph realised with unit edges as a locally compact space (DK18, Definitions 9.3, 9.6
+and 9.8), which neither library builds (4.1). The citation reaches `e_S(G)` through the
+identification of those ends with Mathlib's ends of the vertex graph, for a connected locally
+finite graph: the unions of the closed edges at finite sets of vertices are cofinal among the
+compact subsets of the realisation, and the complement of such a union has, apart from finitely
+many open edges, which lie in no end, one component for each component of the vertex graph with
+those vertices and their neighbours removed.
 
 **Checks.**
 
@@ -327,8 +336,9 @@ Let a group `G` act on a pseudometric space `X`. The action is *metrically prope
 (`IsMetricallyProperAction G X`) if `{g : g·B ∩ B ≠ ∅}` is finite for every bounded `B ⊆ X`. It is
 *geometric* (`IsGeometricAction G X`) if `X` is nonempty and the action is isometric (Mathlib
 `IsIsometricSMul G X`), metrically proper and cobounded (2.1) (DK18, §5.6, the definition of metric
-properness for discrete groups, Definition 5.68, Exercise 5.41 and Example 5.42). DK18's Definition 5.68 says "properly discontinuous"; Example 5.42 shows that on spaces that
-are not proper this differs from metric properness, and metric properness is what the papers use.
+properness for discrete groups, Definition 5.68, Exercise 5.41 and Example 5.42). DK18's
+Definition 5.68 says "properly discontinuous"; Example 5.42 shows that on spaces that are not
+proper this differs from metric properness, and metric properness is what the papers use.
 *Needs:* 2.1; Mathlib `IsIsometricSMul`, `ProperlyDiscontinuousSMul`, `ProperSpace`.
 
 API, proved here:
@@ -682,11 +692,14 @@ Let a group `G` act by homeomorphisms on a topological space `Y`. The space of d
 action is a *convergence action* (`IsConvergenceAction G Y`) if the induced action on the space of
 distinct triples is properly discontinuous (Mathlib `ProperlyDiscontinuousSMul`) (Bow12, §6; BV25,
 Definition 6.7; DK18, Definition 11.131; Bow99, §1, the definition of proper discontinuity on
-triples). A subset `Φ ⊆ G` is *collapsing* for a pair `(a, b)` of points (`IsCollapsing Φ a b`)
-if, for all compact `K ⊆ Y ∖ {a}` and `L ⊆ Y ∖ {b}`, only finitely many `γ ∈ Φ` have
-`γK ∩ L ≠ ∅`. `G` has the *convergence property* (`HasConvergenceProperty G Y`) if every infinite
-subset of `G` contains an infinite collapsing subset (Bow99, §1). The *limit set* `Λ`
-(`limitSet G Y`) is the set of points that are accumulation points of some orbit: `x` such that
+triples). Bow99 takes the triples unordered, as the quotient by the symmetric group on three
+letters. The two conditions agree: the quotient map by a finite group of homeomorphisms commuting
+with the action is closed with finite fibres, so images and preimages of compact sets are compact.
+A subset `Φ ⊆ G` is *collapsing* for a pair `(a, b)` of points (`IsCollapsing Φ a b`) if, for all
+compact `K ⊆ Y ∖ {a}` and `L ⊆ Y ∖ {b}`, only finitely many `γ ∈ Φ` have `γK ∩ L ≠ ∅`. `G` has
+the *convergence property* (`HasConvergenceProperty G Y`) if every infinite subset of `G` contains
+an infinite collapsing subset (Bow99, §1). The *limit set* `Λ` (`limitSet G Y`) is the set of
+points that are accumulation points of some orbit: `x` such that
 `AccPt x (𝓟 (MulAction.orbit G y))` for some `y` (Bow99, §2). *Needs:* Mathlib
 `ProperlyDiscontinuousSMul`, `ContinuousConstSMul`, `AccPt`, `MulAction.orbit`.
 
@@ -701,10 +714,11 @@ API, proved here:
 - Being a convergence action passes to subgroups and is invariant under equivariant
   homeomorphisms. The limit set is `G`-invariant. It is empty when `G` is finite and `Y` is T1.
 - *Closed limit sets* (`HasConvergenceProperty.isClosed_limitSet`). If `Y` is compact Hausdorff
-  and `G` has the convergence property, the limit set is closed. With at most two points `Y` is discrete and `Λ` is empty. Otherwise `Λ` is the
-  closure of the set `A` of points `b` for which some infinite subset of `G` is collapsing for a
-  pair `(a, b)`. Route: fix three distinct points of `Y`. If `x` lies in the closure of `A` and `U`
-  is an open neighbourhood of `x`, take `b ∈ A ∩ U` with its collapsing subset for `(a, b)`. All
+  and `G` has the convergence property, the limit set is closed. With at most two points `Y` is
+  discrete and `Λ` is empty. Otherwise `Λ` is the closure of the set `A` of points `b` for which
+  some infinite subset of `G` is collapsing for a pair `(a, b)`. Route: fix three distinct points
+  of `Y`. If `x` lies in the closure of `A` and `U` is an open neighbourhood of `x`, take
+  `b ∈ A ∩ U` with its collapsing subset for `(a, b)`. All
   but finitely many of its elements send two of the fixed points other than `a` into `U`, and at
   most one of the two images is `x`. So for every `U` one of the three orbits meets `U ∖ {x}`, and
   since the intersection of three neighbourhoods is one, a single orbit does so for every `U`:
@@ -790,10 +804,11 @@ topology; this action is `stabilizerCompl G p`. Two forms of parabolicity are us
   `Y ∖ {p}` (BV25, Definition 6.7).
 
 A point `p` is *bounded parabolic* if it is parabolic in BV25's form and `G_p` acts on `Y ∖ {p}`
-quotient-cocompactly (2.1). In the applications `Y` is compact metrisable. Since `Y ∖ {p}` is
-locally compact when `Y` is compact Hausdorff, this
-is the same as acting cocompactly (Bow12, §6, where `(Y ∖ {p})/G_p` is compact; BV25, Definition
-6.7). *Needs:* 2.1, 5.2; Mathlib `MulAction.stabilizer`, `ProperlyDiscontinuousSMul`.
+quotient-cocompactly (2.1). In the applications `Y` is compact metrisable and `G` acts by
+homeomorphisms. Then `Y ∖ {p}` is locally compact and `G_p` acts on it by homeomorphisms, so by
+the converse in 2.1 this is the same as acting cocompactly (Bow12, §6, where `(Y ∖ {p})/G_p` is
+compact; BV25, Definition 6.7). *Needs:* 2.1, 5.2; Mathlib `MulAction.stabilizer`,
+`ProperlyDiscontinuousSMul`, `ContinuousConstSMul`.
 
 API, proved here:
 
@@ -801,7 +816,9 @@ API, proved here:
   space `Y`. A loxodromic `g ∈ G_p` fixes a second point `q ≠ p`, so the infinitely many powers of
   `g`, which are distinct because `g` has infinite order, all meet the compact set `{q}` of
   `Y ∖ {p}` in itself.
-- Parabolic and bounded parabolic points form `G`-invariant sets, and `G_{gp} = g G_p g⁻¹`.
+- For every action, `G_{gp} = g G_p g⁻¹`. If `G` acts by homeomorphisms, parabolic and bounded
+  parabolic points form `G`-invariant sets: `y ↦ gy` is a homeomorphism from `Y ∖ {p}` onto
+  `Y ∖ {gp}` that intertwines the actions of `G_p` and `G_{gp}` through conjugation by `g`.
 
 Cited, not proved here: for convergence actions on compact metrisable spaces with at least three
 points, the two forms agree (Bow99, §2, the remark after Lemma 2.2; Bow12, §6, after Tukia). A
@@ -815,14 +832,24 @@ conical point is not parabolic (Bow12, Proposition 6.1).
   bounded, since the quotient `(ℝ/ℤ) × ℝ` is not compact (2.1).
 - For `x ↦ 2ⁿx` on `OnePoint ℝ`, the point `0` has infinite stabiliser, but it is parabolic in
   neither form: the stabiliser contains the loxodromic `x ↦ 2x` and fixes `∞ ∈ Y ∖ {0}`.
+- Invariance of parabolic points needs an action by homeomorphisms, even on a compact metrisable
+  space. Let `G` be free on `a, t`, acting by left multiplication on `Y = G/⟨a⟩`, and let
+  `p = ⟨a⟩`. Make `Y` the one-point compactification of the discrete set `Y ∖ {p}`, so that the
+  neighbourhoods of `p` are the cofinite sets containing it. As `⟨a⟩` is malnormal in `G`, the
+  stabiliser `G_p = ⟨a⟩` acts freely on `Y ∖ {p}`, whose compact subsets are finite: for finite
+  `K, L` at most `|K|·|L|` of its elements move `K` to meet `L`, so `p` is parabolic in BV25's
+  form. The point `tp` is isolated, so `Y ∖ {tp}` is compact, and each of the infinitely many
+  elements of its stabiliser `t⟨a⟩t⁻¹` maps this compact set to itself: `tp` is not parabolic.
+  Here `t` sends the non-isolated point `p` to an isolated point, so it is not a homeomorphism.
 
 ### 5.4 Geometrically finite convergence actions
 
 Let `Y` be compact metrisable with at least three points. A convergence action (5.1) of `G` on `Y`
-is *geometrically finite* if every point of `Y` is conical (5.2) or bounded parabolic (5.3) (Bow12,
-§6, the definition after Proposition 6.1; BV25, Definition 6.7). Its *peripheral subgroups* are the
-stabilisers of its bounded parabolic points. *Finitely generated peripherals* is the separate
-predicate that each of them is finitely generated (BV25, Definition 6.7). *Needs:* 5.1, 5.2, 5.3.
+by homeomorphisms is *geometrically finite* if every point of `Y` is conical (5.2) or bounded
+parabolic (5.3) (Bow12, §6, the definition after Proposition 6.1; BV25, Definition 6.7). Its
+*peripheral subgroups* are the stabilisers of its bounded parabolic points. *Finitely generated
+peripherals* is the separate predicate that each of them is finitely generated (BV25, Definition
+6.7). *Needs:* 5.1, 5.2, 5.3.
 
 API, proved here:
 
@@ -1139,8 +1166,11 @@ Not treated here:
   `Combinatorics/SimpleGraph/Metric.lean`: `SimpleGraph.dist`;
   `Combinatorics/SimpleGraph/Paths.lean`: `SimpleGraph.Walk.IsCycle`;
   `Combinatorics/SimpleGraph/Ends/Defs.lean`: `SimpleGraph.ComponentCompl`, `SimpleGraph.end`;
-  `Combinatorics/SimpleGraph/Ends/Properties.lean`: `SimpleGraph.nonempty_ends_of_infinite`;
-  `SimpleGraph.LocallyFinite`; `SetTheory/Cardinal/Finite.lean`: `ENat.card`.
+  `Combinatorics/SimpleGraph/Ends/Properties.lean`: `SimpleGraph.nonempty_ends_of_infinite` and
+  the instance `SimpleGraph.instIsEmptyElemForallObjOppositeFinsetComponentComplFunctorEndOfFinite`
+  (a graph on a finite vertex type has no ends), both for vertex types in `Type`;
+  `Combinatorics/SimpleGraph/Finite.lean`: `SimpleGraph.LocallyFinite`;
+  `SetTheory/Cardinal/Finite.lean`: `ENat.card`.
 - `Topology/Algebra/ConstMulAction.lean`: `ProperlyDiscontinuousSMul`, `ContinuousConstSMul`,
   `isOpenMap_quotient_mk'_mul`; `GroupTheory/GroupAction/Defs.lean`:
   `MulAction.orbitRel.Quotient`, `MulAction.orbit`, `MulAction.stabilizer`,
