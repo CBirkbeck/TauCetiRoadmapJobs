@@ -1,0 +1,17 @@
+{
+ "review": {
+  "status": "accepted",
+  "reviewer": "independent-review-PRREVIEW-IntegralIwasawaTheory~34",
+  "head": "96d16ca8494372660247d3dc3c390ba1bce884a9",
+  "pr": 3027,
+  "folder": "IntegralIwasawaTheory",
+  "date": "2026-12-14",
+  "findings": 0,
+  "blocking": 0,
+  "corrections": 0,
+  "format_notes": 3,
+  "notes": "incremental re-review of 42 changed lines since 382c87f: all in the generated STATUS.md and PROGRESS.md (main's text, from the merge of main); README.md and Suggested.lean unchanged, pins unchanged. Checked: the previous report's three format notes (carried over, no finding); the statement the changed status text reports on (README 0.2b, subfields of a Zp-extension) recomputed; supplier citations of 10.5a and 12.3a resolved again at this head; the description's sentences on this roadmap against the head; the seeded sample (no target in a changed passage); automatic checks all passed, dependency check 0 problems, Suggested.lean elaborates with 16 sorry warnings and nothing else; overlaps with #5277, #5417, #5447 merge cleanly.",
+  "text": "bb8ce337781b3479",
+  "supplier_gaps": "add"
+ }
+}
