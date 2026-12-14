@@ -1,0 +1,17 @@
+{
+ "review": {
+  "status": "accepted",
+  "reviewer": "independent-review-PRREVIEW-LieGroupoidsPoisson~11",
+  "head": "36aec1b7930d12e17d34d5b146522217d9140afe",
+  "pr": 4352,
+  "folder": "LieGroupoidsPoisson",
+  "date": "2026-12-14",
+  "findings": 0,
+  "blocking": 0,
+  "corrections": 2,
+  "format_notes": 0,
+  "notes": "incremental re-review of 104 changed lines since ee83a0b. All 104 lines come from the merge of main; against main the folder differs only by the rename (README 11 lines, PROGRESS.md 2, STATUS.md 2), Suggested.lean unchanged. Checked: the sections main added or changed (G1.7, G2.6, the renamed supplier citations of G1.6, G4.1, G4.2a, G5.3, G5.6, G6.1-G6.4, G7.1) with computed instances and each citation resolved in the cited roadmap; the seeded targets G1.3a and G4.2a where the change touches them (no source locator in the changed text; G4.6A and G4.6B untouched); the pull request's text against the head; no change outside the pull request's folders; pins unmoved. Automatic checks: dependency check 0 problems, Suggested.lean elaborates with only the two sorry warnings; the dropped-names scan (HamiltonianSystems, 20 lines of untouched text) set aside and carried as small correction C02. C01 (hand edit of the generated PROGRESS.md and STATUS.md, unstated in the description) carried, not repaired.",
+  "text": "3d6dc70ee1a5ede4",
+  "supplier_gaps": "add"
+ }
+}
