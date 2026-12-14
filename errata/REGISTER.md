@@ -2,7 +2,7 @@
 
 Reviewers, red-team passes and errata jobs record every mistake they find in a source while checking a roadmap's locators: misprints (slips whose intended meaning is clear), errors (a false statement or proof step) and gaps (a step the source does not justify), each with the roadmap, the board pull request or errata job and the head that reported it. Collected by the board sync from the `## Source issues` sections of review, red-team and errata comments; the data is in `errata/source-issues.json`.
 
-15371 mistakes recorded on the board: 8617 misprints, 4063 errors, 2178 gaps, 513 unparsed bullets.
+15372 mistakes recorded on the board: 8618 misprints, 4063 errors, 2178 gaps, 513 unparsed bullets.
 Errata jobs have read the cited sources of 60 roadmaps; in those of 2 they found no mistake.
 The explorer's register (to 2026-10-21) holds 15335 more, kept in `errata/explorer/`: 1525 awaiting review, 13582 confirmed, 228 rejected.
 
@@ -5092,6 +5092,7 @@ The explorer's register (to 2026-10-21) holds 15335 more, kept in `errata/explor
 ## CDS2023
 
 - **Misprint** at §2.3, printed page 7: the source says F′ is the complement of F and takes its level set flow; it should be the closure of the complement; affects nothing. Found by MeanCurvatureFlowDictionary (#34346 at 7dc0a99, 2026-12-14, claude fable).
+- **Misprint** at §2.4, before the definition of the density ratio, printed page 8: the source says the source bounds the scale by the square root of T₀ − t₀, which is negative; it should be t₀ − T₀; affects nothing. Found by MeanCurvatureFlowDictionary (#34489 at 6376642, 2026-12-14, claude fable).
 
 ## CDT
 
