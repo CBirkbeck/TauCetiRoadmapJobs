@@ -1,0 +1,31 @@
+{
+ "review": {
+  "status": "accepted",
+  "reviewer": "independent-review-PRREVIEW-BunGAndNewtonStrata~20",
+  "head": "cfadc92819471b983ece85d4272ca1dac7fe3f6d",
+  "pr": 4629,
+  "folder": "BunGAndNewtonStrata",
+  "date": "2026-12-14",
+  "findings": 0,
+  "blocking": 0,
+  "corrections": 2,
+  "format_notes": 1,
+  "notes": "incremental re-review of 0 changed lines since 0c812c7. Checked: the title and description against the head (the new BunGAndNewtonStrata entry holds claim by claim; 87 READMEs changed against main); all 51 titled layer citations of VectorBundlesAndIsocrystals resolved at this head and on main (one contract pointer made stale by the supplier's move of Slope-dependent cohomology vanishing to Layer 5: C01); previous C01 repaired, C02 and N01 carried; automatic checks passed; depcheck 0 problems; Suggested.lean elaborates with two sorry warnings only; seeded sample untouched, sections 2.8 and 4.8 rechecked against the changed supplier.",
+  "text": "c0042666e4a89cc8",
+  "supplier_gaps": "add",
+  "carried": {
+   "from": "cfadc92819471b983ece85d4272ca1dac7fe3f6d",
+   "head": "d096c694f8969609d24c191d5da0c286ee9414a5",
+   "findings": 2,
+   "lines": 4,
+   "folders": [
+    "BunGAndNewtonStrata"
+   ],
+   "corrections": true
+  },
+  "rewrote": {
+   "from": "485c993e180ab32e",
+   "to": "c0042666e4a89cc8"
+  }
+ }
+}
