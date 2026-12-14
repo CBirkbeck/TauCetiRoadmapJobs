@@ -1,0 +1,17 @@
+{
+ "review": {
+  "status": "accepted",
+  "reviewer": "independent-review-PRREVIEW-MinimalSurfaces~20",
+  "head": "7da0b3f1b3dc20f556d908309cb2c021cbefd15c",
+  "pr": 6212,
+  "folder": "RiemannianGeometry/MinimalSurfaces",
+  "date": "2026-12-14",
+  "findings": 0,
+  "blocking": 0,
+  "corrections": 2,
+  "format_notes": 2,
+  "notes": "review of the change against main: 358 changed lines since 5fb24ec. Checked the five new sections (2.7 ends regular at infinity, 6.3a bumpy metrics, 6.3b branched minimal immersions, 6.3c and 6.3d their second variation, index and stability), recomputing every Check and Prove item, and the existing lines changed to cite them or the parent's new R5a.4 and R5a.5 (6.3, 6.5, 12.1, scope, conventions, contracts). The sample targets in changed text (6.3a, 6.3b, 6.5) hold; 6.3a and 6.3b cite no source and 6.5's [Simons] has no legal copy. 15 cross-roadmap citations resolved (R4.3, R5a, R5a.2, R5a.4, R5a.5, R5b, HopfRinow Layer 1, PseudoholomorphicCurveAnalysis 1.2, 2.4, 3.2, 3.5, Surfaces 5.1, 6.2); 7 library declarations opened at the pins. Automatic checks all pass; depcheck 0 problems; Suggested.lean unchanged, elaborates with five sorry warnings only. Corrections: the new sections cite no source; the description understates this folder's change. Format notes: Needs lines omit sections used by Checks; untouched Hausdorff binder in Suggested.lean carried.",
+  "text": "96af1a0927e2464a",
+  "supplier_gaps": "add"
+ }
+}
