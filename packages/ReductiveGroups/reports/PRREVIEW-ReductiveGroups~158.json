@@ -1,0 +1,17 @@
+{
+ "review": {
+  "status": "accepted",
+  "reviewer": "independent-review-PRREVIEW-ReductiveGroups~158",
+  "head": "ca3a4caa7a88a7953c0615b35c83d61e78516217",
+  "pr": 6303,
+  "folder": "ReductiveGroups",
+  "date": "2026-12-14",
+  "findings": 0,
+  "blocking": 0,
+  "corrections": 4,
+  "format_notes": 0,
+  "notes": "review of the change against main: 5 changed lines since c5d46a6. Checked: Layer 7d's new citation of ArithmeticDynamics 5.36a-5.36b (both exist at this head, state bisets for arbitrary groups and the balanced product used for the pieces of U^F\\G^F/V^F, need only Mathlib), recomputed on GL2 with L = M = T and against Dudas-Michel (9.8) and Lemma 9.11; ownership of bisets (no other roadmap, Mathlib or Tau Ceti owner); dependency check 24 roadmaps, 107 edges, 0 problems (106 on main); lake env lean on Suggested.lean, unchanged, 13 sorry warnings only; automatic checks all passed; the four other open pull requests changing ReductiveGroups leave Layer 7d alone. Seeded sample: none in the changed text. Small corrections: supplier contracts lack ArithmeticDynamics (C01); three untouched-text remarks carried from the previous review (perfect-field theorems, unnamed pinned declarations, Milne 19.a vs 19.b).",
+  "text": "e97e9025542cf831",
+  "supplier_gaps": "add"
+ }
+}
