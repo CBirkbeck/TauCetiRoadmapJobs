@@ -1,0 +1,17 @@
+{
+ "review": {
+  "status": "needs_changes",
+  "reviewer": "independent-review-PRREVIEW-LocalAnabelianGeometryPartII~1",
+  "head": "7f997207365001dc265d7c1f128b883fa1a15fdb",
+  "pr": 2867,
+  "folder": "LocalAnabelianGeometryPartII",
+  "date": "2026-12-14",
+  "findings": 3,
+  "blocking": 3,
+  "corrections": 4,
+  "format_notes": 0,
+  "notes": "Full review. Sample: 0.1, 1.2, 1.4, 1.5, 2.3, 3.2, 3.3, 4.1, 6.3 verified against the journal text of Abrashkin 2010 (about 40 locators); 7.2, 7.3, 9.1, 10.2, 11.3, 11.5 checked by computation only, since Abrashkin 2000, Abrashkin 1998 (English) and Deligne 1984 could not be read. Findings: 11.2 b_K defined with the Herbrand function inverted (computed at Q_3(zeta_3)); 4.1/4.2 formal-sum module not inside the inverse limit, so special admissibility is ill-formed; 6.5 in characteristic 0 duplicates LocalAnabelianGeometry 6.4 on main. 17 supplier citations resolved on main; dependency check 0 problems; Suggested.lean elaborates with three sorry warnings; one-tactic probes leave the three headline goals open. TeX-syntax scan hits set aside as false positives (indented fenced block, code spans over line breaks).",
+  "text": "e8e8aafefbeb5100",
+  "supplier_gaps": "add"
+ }
+}
