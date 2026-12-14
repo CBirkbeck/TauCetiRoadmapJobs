@@ -1,0 +1,1672 @@
+{
+ "roadmap": "HigherTeichmullerTheoryDictionary",
+ "title": "Higher Teichmüller theory, a dictionary",
+ "parent": null,
+ "summary": "A dictionary of the definitions that research papers in higher Teichmüller theory state their theorems with, each with its basic facts and Checks. Geometric strand: properly convex subsets of ℙ(V) and of the sphere of rays, hulls, supporting hyperplanes, C¹ points, faces, extremal points, strict convexity, automorphisms and divisibility; transverse flags of a real reductive group, the Cartan projection and singular-value gaps over ℝ, ℂ and fraction fields of discrete valuation rings, flow spaces of hyperbolic groups; Anosov representations in Cartan-projection form and in flow form with boundary maps, Anosov loci; limit sets and convex cocompactness on proper CAT(0) Gromov hyperbolic spaces and in projective space. Algebraic strand: isotropy data of real reductive groups, cocharacter filtrations, twisted (H, V)-pairs on curves over any field with real-group Higgs bundles as an instance, degrees of parabolic reductions, α-semistability, α-stability and α-polystability, S-equivalence and a moduli-space predicate. No research theorem is proved; equivalences of Anosov forms, openness, Hitchin–Kobayashi and moduli existence are cited.",
+ "baseline": {
+  "mathlib": "9a422c5b432b4aff2bbb4f8c6a3dd49f0c778e52",
+  "tauceti": "f98bd9c3c208db35fc8f57a4d28b8c152fb83008"
+ },
+ "layers": [
+  {
+   "key": "1",
+   "title": "Convex sets in projective space and in the sphere of rays",
+   "targets": [
+    {
+     "id": "1.1",
+     "kind": "construction",
+     "name": "rayTopology, affineChart, openHemisphere, projectiveSpan",
+     "statement": "For a real vector space V of finite dimension n ≥ 1: the quotient topology on S(V) = Module.Ray ℝ V along v ↦ [v]₊ from V ∖ {0}; the projection π : S(V) → ℙ(V); the antipodal map; the affine chart A_f = {[v] : f(v) ≠ 0} identified with {f = 1}; the open hemisphere S_f = {[v]₊ : f(v) > 0}; PGL(V) = GL(V)/ℝ^× with the quotient topology; the projective span ℙ(W) of a subset, W the span of its lifts, and its dimension dim W − 1.",
+     "hypotheses": [
+      "V a finite-dimensional real vector space, dim V ≥ 1"
+     ],
+     "locator": {
+      "source": "BV25",
+      "where": "§3.1, opening paragraph and Definition 3.3, printed p. 21"
+     },
+     "prerequisites": [
+      "mathlib:Module.Ray",
+      "mathlib:rayOfNeZero",
+      "mathlib:Projectivization",
+      "mathlib:Projectivization.instTopologicalSpace",
+      "mathlib:LinearMap.GeneralLinearGroup",
+      "mathlib:Matrix.ProjGenLinGroup",
+      "tauceti:Projectivization.instT2Space",
+      "tauceti:Projectivization.instCompactSpace",
+      "tauceti:Projectivization.mk_eq_mk_iff_of_norm_eq_one",
+      "tauceti:Projectivization.linearProjectionDomain",
+      "tauceti:Projectivization.isOpen_linearProjectionDomain",
+      "tauceti:Projectivization.normalizedRep",
+      "tauceti:Projectivization.continuousOn_normalizedRep",
+      "tauceti:Matrix.ProjGenLinGroup.instTopologicalSpacePGL"
+     ],
+     "api": [
+      {
+       "name": "1.1 API 1",
+       "role": "API",
+       "statement": "S(V) is compact Hausdorff, and the normalisation map from the unit sphere of any norm is a homeomorphism onto S(V); ℙ(V) is compact Hausdorff (Projectivization.instCompactSpace, Projectivization.instT2Space)."
+      },
+      {
+       "name": "1.1 API 2",
+       "role": "API",
+       "statement": "π is a continuous surjective two-to-one covering map with fibres {x, −x} (on unit vectors, Projectivization.mk_eq_mk_iff_of_norm_eq_one); the antipodal map is a fixed-point-free involutive homeomorphism."
+      },
+      {
+       "name": "1.1 API 3",
+       "role": "API",
+       "statement": "A_f = Projectivization.linearProjectionDomain f is open (Projectivization.isOpen_linearProjectionDomain), and [v] ↦ v/f(v) = Projectivization.normalizedRep f, continuous on A_f (Projectivization.continuousOn_normalizedRep), is a homeomorphism A_f → {f = 1} with inverse v ↦ [v]; π maps S_f and S_{−f} homeomorphically onto A_f."
+      },
+      {
+       "name": "1.1 API 4",
+       "role": "equivariance",
+       "statement": "GL(V) acts on S(V) and ℙ(V) by homeomorphisms, π is equivariant, and g carries A_f to A_{f∘g⁻¹}, S_f to S_{f∘g⁻¹} and spans to spans."
+      },
+      {
+       "name": "1.1 API 5",
+       "role": "API",
+       "statement": "PGL(V) is a Hausdorff topological group and PGL(V) × ℙ(V) → ℙ(V) is continuous: ℝ^× is closed and central in GL(V), and the product of the two open quotient maps is a quotient map. For V = ℝ^d, PGL(V) is Matrix.ProjGenLinGroup with Matrix.ProjGenLinGroup.instTopologicalSpacePGL."
+      }
+     ],
+     "tests": [
+      {
+       "name": "1.1 Check 1",
+       "kind": "non-example",
+       "statement": "For V = ℝ² the rays [e₁]₊ and [−e₁]₊ are distinct with the same image in ℙ¹; a topology making π injective would give the projective line."
+      },
+      {
+       "name": "1.1 Check 2",
+       "kind": "computation",
+       "statement": "For V = ℝ² and f = e₁*, A_f = ℙ¹ ∖ {[e₂]} is identified with ℝ by [x : y] ↦ y/x, and S_f and S_{−f} map homeomorphically onto it."
+      }
+     ]
+    },
+    {
+     "id": "1.2",
+     "kind": "definition",
+     "name": "IsConvexProj, IsProperlyConvexProj, IsProperlyConvexDomain, IsConvexRay, IsProperlyConvexRay",
+     "statement": "Ω ⊆ ℙ(V) is convex when it lies in an affine chart A_f with convex image in {f = 1}, and properly convex when it is convex and its closure is convex; a properly convex domain is a nonempty open properly convex set. K ⊆ S(V) is convex when K = S(C) for a convex cone C, and properly convex when moreover its closure contains no antipodal pair.",
+     "hypotheses": [
+      "V a finite-dimensional real vector space"
+     ],
+     "locator": {
+      "source": "DGK24",
+      "where": "§1.1, printed p. 3, and §2.1, printed p. 16; BV25 Definition 3.1, printed p. 21"
+     },
+     "prerequisites": [
+      "target:1.1",
+      "mathlib:Convex",
+      "mathlib:ConvexCone",
+      "mathlib:ConvexCone.Salient"
+     ],
+     "api": [
+      {
+       "name": "1.2 API 1",
+       "role": "API",
+       "statement": "Chart independence: a subset of A_f ∩ A_g convex in A_f is convex in A_g."
+      },
+      {
+       "name": "1.2 API 2",
+       "role": "characterisation",
+       "statement": "Ω ⊆ ℙ(V) is properly convex iff Ω = ℙ(C) for a convex cone C with salient closure; then Ω̄ = ℙ(C̄) lies in A_f for every f positive on C̄ ∖ {0}, and such f exist."
+      },
+      {
+       "name": "1.2 API 3",
+       "role": "API",
+       "statement": "A properly convex set is bounded in an affine chart containing its closure."
+      },
+      {
+       "name": "1.2 API 4",
+       "role": "API",
+       "statement": "For nonempty properly convex Ω, π⁻¹(Ω) is the disjoint union of two properly convex subsets of S(V) exchanged by the antipodal map, each mapped homeomorphically onto Ω."
+      },
+      {
+       "name": "1.2 API 5",
+       "role": "characterisation",
+       "statement": "K ⊆ S(V) is properly convex iff it is convex and K̄ lies in an open hemisphere."
+      },
+      {
+       "name": "1.2 API 6",
+       "role": "API",
+       "statement": "Intersections preserve convexity and proper convexity in S(V); GL(V) and PGL(V) preserve all the notions."
+      }
+     ],
+     "tests": [
+      {
+       "name": "1.2 Check 1",
+       "kind": "computation",
+       "statement": "The simplex Δ = ℙ({x_i > 0}) and the ball B = ℙ({x₀² > x₁² + ⋯ + x_d²}) are properly convex domains: their closed cones are salient."
+      },
+      {
+       "name": "1.2 Check 2",
+       "kind": "non-example",
+       "statement": "An affine chart A_f with dim V ≥ 2 is convex but not properly convex; ℙ({x₀ > 0, x₁ > 0}) ⊂ ℙ(ℝ³) is convex, not properly convex, its closed cone containing ±e₂."
+      },
+      {
+       "name": "1.2 Check 3",
+       "kind": "degenerate",
+       "statement": "A projective line is not convex; a point and a closed segment are properly convex."
+      },
+      {
+       "name": "1.2 Check 4",
+       "kind": "non-example",
+       "statement": "The closed hemisphere {f ≥ 0} in S(V) is convex, not properly convex, and its image under π is ℙ(V)."
+      },
+      {
+       "name": "1.2 Check 5",
+       "kind": "non-example",
+       "statement": "The punctured open unit disc in the chart x₀ = 1 of ℙ(ℝ³) has convex closure in the chart but is not convex (the segment from (−½, 0) to (½, 0) meets the centre), so it is not properly convex; a convex closure alone would admit it and break the cone description."
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "key": "2",
+   "title": "Boundary structure of properly convex sets",
+   "targets": [
+    {
+     "id": "2.1",
+     "kind": "definition",
+     "name": "projConvexHull, hullIn, closedHull, relativeInterior, relativeBoundary",
+     "statement": "For properly convex K ⊆ ℙ(V) and A ⊆ K̄: conv(A) is the image of the convex hull of A in an affine chart containing K̄; for a properly convex open Ω and A ⊆ Ω̄ the hull of A in Ω is Ω ∩ conv(A); BV25's closed hull is the intersection of the closed convex subsets of K̄ containing A; segments are hulls of pairs; relative interior and relative boundary are interior and frontier in the projective span.",
+     "hypotheses": [
+      "K properly convex in ℙ(V)"
+     ],
+     "locator": {
+      "source": "DGK24",
+      "where": "Definition 1.1 and the following paragraph, printed p. 4; BV25 Definitions 3.2–3.4, printed p. 21"
+     },
+     "prerequisites": [
+      "target:1.2",
+      "mathlib:convexHull",
+      "mathlib:intrinsicInterior",
+      "mathlib:intrinsicFrontier"
+     ],
+     "api": [
+      {
+       "name": "2.1 API 1",
+       "role": "API",
+       "statement": "conv(A) does not depend on the chart; in the cone description it is ℙ of the cone generated by the lifts of A in the closed salient cone over K̄."
+      },
+      {
+       "name": "2.1 API 2",
+       "role": "API",
+       "statement": "conv is monotone and idempotent and PGL(V)-equivariant."
+      },
+      {
+       "name": "2.1 API 3",
+       "role": "API",
+       "statement": "The closed hull is the closure of conv(A), equal to it for compact A."
+      },
+      {
+       "name": "2.1 API 4",
+       "role": "compatibility",
+       "statement": "In a chart containing K̄, relative interior and boundary are Mathlib's intrinsicInterior and intrinsicFrontier of the chart image."
+      },
+      {
+       "name": "2.1 API 5",
+       "role": "API",
+       "statement": "A nonempty convex set has nonempty relative interior; for a properly convex domain they are Ω and ∂Ω = Ω̄ ∖ Ω."
+      }
+     ],
+     "tests": [
+      {
+       "name": "2.1 Check 1",
+       "kind": "degenerate",
+       "statement": "A point has dimension 0, relative interior itself and empty relative boundary."
+      },
+      {
+       "name": "2.1 Check 2",
+       "kind": "computation",
+       "statement": "A closed segment has dimension 1, relative interior the open segment, relative boundary its endpoints, and empty interior in ℙ(V) for dim V ≥ 3."
+      },
+      {
+       "name": "2.1 Check 3",
+       "kind": "non-example",
+       "statement": "In Δ ⊂ ℙ(ℝ³) the hull in Δ of the three vertices is Δ, while that of two vertices is empty although conv of them is an edge."
+      }
+     ]
+    },
+    {
+     "id": "2.2",
+     "kind": "definition",
+     "name": "IsSupportingHyperplane, IsC1Point, HasC1Boundary",
+     "statement": "For properly convex K ⊆ ℙ(V) with nonempty interior and ξ ∈ ∂K, a supporting hyperplane at ξ is ℙ(ker φ), φ ≠ 0, containing ξ with ℙ(ker φ) ∩ K̄ ⊆ ∂K; ξ is a C¹ point when it has exactly one, and K has C¹ boundary when every boundary point is C¹.",
+     "hypotheses": [
+      "K properly convex with nonempty interior",
+      "ξ ∈ ∂K"
+     ],
+     "locator": {
+      "source": "BV25",
+      "where": "Definitions 3.5–3.6, printed p. 21; DGK24 §1.1, printed p. 4"
+     },
+     "prerequisites": [
+      "target:2.1",
+      "roadmap:ConvexAnalysisAndDuality §1.1"
+     ],
+     "api": [
+      {
+       "name": "2.2 API 1",
+       "role": "characterisation",
+       "statement": "For ξ = [v], v in the closed salient cone C̄ over K̄, ℙ(ker φ) supports K at ξ iff φ(v) = 0 and φ has constant sign on C̄; the supporting hyperplanes at ξ form the projectivisation of a face of the dual cone."
+      },
+      {
+       "name": "2.2 API 2",
+       "role": "compatibility",
+       "statement": "In a chart containing K̄ they are the affine supporting hyperplanes, and every boundary point has one (ConvexAnalysisAndDuality §1.1)."
+      },
+      {
+       "name": "2.2 API 3",
+       "role": "equivariance",
+       "statement": "g ∈ PGL(V) carries supporting hyperplanes of K at ξ to those of gK at gξ."
+      }
+     ],
+     "tests": [
+      {
+       "name": "2.2 Check 1",
+       "kind": "computation",
+       "statement": "Every boundary point of B is C¹, the supporting hyperplane being the Lorentz-polar hyperplane."
+      },
+      {
+       "name": "2.2 Check 2",
+       "kind": "non-example",
+       "statement": "A vertex of Δ has the one-parameter family ℙ(ker(a x₁ + b x₂)), a, b ≥ 0, of supporting lines; a point of an open edge {x₂ = 0} has only ℙ(ker x₂)."
+      },
+      {
+       "name": "2.2 Check 3",
+       "kind": "computation",
+       "statement": "In the stadium, the junction point (1, 1) has the single supporting line y = 1."
+      }
+     ]
+    },
+    {
+     "id": "2.3",
+     "kind": "definition",
+     "name": "closedFace, openFace, IsExtremal, IsStrictlyConvex",
+     "statement": "For K properly convex with nonempty interior and ξ ∈ ∂K, the closed face F_K(ξ) is K̄ intersected with all supporting hyperplanes at ξ, the open face is its relative interior; ξ is extremal when F_K(ξ) = {ξ}; K is strictly convex when every boundary point is extremal. BV25 writes K for K̄ in the face.",
+     "hypotheses": [
+      "K properly convex with nonempty interior",
+      "ξ ∈ ∂K"
+     ],
+     "locator": {
+      "source": "BV25",
+      "where": "Definitions 3.8–3.9, printed p. 22; DGK24 §1.1, printed p. 3"
+     },
+     "prerequisites": [
+      "target:2.2",
+      "mathlib:IsExposed",
+      "mathlib:IsExtreme",
+      "mathlib:Set.exposedPoints",
+      "mathlib:Set.extremePoints"
+     ],
+     "api": [
+      {
+       "name": "2.3 API 1",
+       "role": "characterisation",
+       "statement": "F_K(ξ) is a closed convex subset of ∂K containing ξ, and in a chart it is the smallest exposed face of K̄ containing ξ."
+      },
+      {
+       "name": "2.3 API 2",
+       "role": "characterisation",
+       "statement": "ξ is extremal iff it is an exposed point of K̄ in a chart; extremal points are extreme points, not conversely."
+      },
+      {
+       "name": "2.3 API 3",
+       "role": "characterisation",
+       "statement": "K is strictly convex iff ∂K contains no nondegenerate segment iff every boundary point is an extreme point of K̄."
+      },
+      {
+       "name": "2.3 API 4",
+       "role": "equivariance",
+       "statement": "F_{gK}(gξ) = g·F_K(ξ)."
+      }
+     ],
+     "tests": [
+      {
+       "name": "2.3 Check 1",
+       "kind": "computation",
+       "statement": "The ball is strictly convex."
+      },
+      {
+       "name": "2.3 Check 2",
+       "kind": "computation",
+       "statement": "In Δ the face of an open-edge point is the closed edge; vertices are extremal; Δ is not strictly convex."
+      },
+      {
+       "name": "2.3 Check 3",
+       "kind": "non-example",
+       "statement": "In the stadium, the face of the junction point (1, 1) is the top side, so it is not extremal, though it is an extreme point; it is an endpoint of its face, outside its open face."
+      },
+      {
+       "name": "2.3 Check 4",
+       "kind": "characterisation",
+       "statement": "The junction point is C¹ and not extremal; a vertex of Δ is extremal and not C¹."
+      }
+     ]
+    },
+    {
+     "id": "2.4",
+     "kind": "definition",
+     "name": "projAut, rayAut, Divides, IsDivisible",
+     "statement": "Aut(Ω) = {g ∈ PGL(V) : gΩ = Ω} for a properly convex domain Ω, and Aut(K) = {A ∈ SL(V) : AK = K} for open properly convex K ⊆ S(V); Γ ⊆ Aut(Ω) divides Ω when it acts properly discontinuously and Γ·C = Ω for a compact C ⊆ Ω; Ω is divisible when some subgroup divides it. BV25 also requires freeness.",
+     "hypotheses": [
+      "Ω a properly convex domain"
+     ],
+     "locator": {
+      "source": "DGK24",
+      "where": "§2.1, printed p. 16, and Example 1.13, printed p. 8; BV25 Definitions 3.10 and 3.12, printed p. 22"
+     },
+     "prerequisites": [
+      "target:1.2",
+      "mathlib:ProperlyDiscontinuousSMul",
+      "roadmap:CoarseGeometryOfGroupsDictionary §2.1"
+     ],
+     "api": [
+      {
+       "name": "2.4 API 1",
+       "role": "API",
+       "statement": "Aut(Ω) is a closed subgroup of PGL(V)."
+      },
+      {
+       "name": "2.4 API 2",
+       "role": "compatibility",
+       "statement": "Aut(K) is the subgroup of index at most two of Aut(π(K)) whose K-preserving lifts have positive determinant."
+      },
+      {
+       "name": "2.4 API 3",
+       "role": "API",
+       "statement": "A subgroup of Aut(Ω) acting properly discontinuously on Ω is discrete."
+      },
+      {
+       "name": "2.4 API 4",
+       "role": "API",
+       "statement": "Cited: discrete subgroups of Aut(Ω) act properly discontinuously (Hilbert metric), and by Selberg's lemma the two divisibility notions agree."
+      }
+     ],
+     "tests": [
+      {
+       "name": "2.4 Check 1",
+       "kind": "computation",
+       "statement": "Γ_λ = {[diag(λ^{n₀}, λ^{n₁}, λ^{n₂})] : Σ n_i = 0} acts on Δ ≅ ℝ² by translation by log λ·(2n₁ + n₂, n₁ + 2n₂), a lattice of index 3, so it divides Δ freely."
+      },
+      {
+       "name": "2.4 Check 2",
+       "kind": "non-example",
+       "statement": "The cyclic group of [diag(λ, 1, 1)] preserves Δ but does not divide it: log(x₂/x₁) is invariant and unbounded."
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "key": "3",
+   "title": "Flags, Cartan projections and flow spaces",
+   "targets": [
+    {
+     "id": "3.1",
+     "kind": "definition",
+     "name": "oppositeParabolic, flagManifold, IsTransverse, IsCompatible",
+     "statement": "For G with a Cartan involution datum and Iwasawa data and Θ ⊆ Π: P_Θ = Q_{Π∖Θ}, P_Θ⁻ = ϑ(P_Θ), F_Θ = G/P_Θ and F_Θ⁻ = G/P_Θ⁻; a pair in F_Θ × F_Θ⁻ is transverse when it lies in the G-orbit of (P_Θ, P_Θ⁻); (gP_Θ, hP_Θ⁻) is compatible when gP_Θg⁻¹ ∩ hP_Θ⁻h⁻¹ is a parabolic subgroup.",
+     "hypotheses": [
+      "G real reductive with CartanInvolution and IwasawaData, G = M·G⁰",
+      "Θ ⊆ Π"
+     ],
+     "locator": {
+      "source": "GW12",
+      "where": "§2.1, printed p. 11, footnote 1, and Definition 2.6, printed p. 12; GGKW17 §2.2.1, Definition 2.10, printed p. 14"
+     },
+     "prerequisites": [
+      "roadmap:RealSemisimpleLieGroups §3.3",
+      "roadmap:RealSemisimpleLieGroups §4.2",
+      "roadmap:RealSemisimpleLieGroups §4.3",
+      "roadmap:RealSemisimpleLieGroups §4.4",
+      "roadmap:LieGroups Layer 9",
+      "roadmap:SmoothBundlesConnections B1.4"
+     ],
+     "api": [
+      {
+       "name": "3.1 API 1",
+       "role": "API",
+       "statement": "P_Θ ∩ P_Θ⁻ = L_{Π∖Θ}, so the transverse pairs are G/L_{Π∖Θ}."
+      },
+      {
+       "name": "3.1 API 2",
+       "role": "API",
+       "statement": "The transverse pairs are open and dense, through the big Bruhat cell."
+      },
+      {
+       "name": "3.1 API 3",
+       "role": "compatibility",
+       "statement": "Cited: transversality is reductivity of the intersection of the two parabolic subgroups (GGKW17 Definition 2.10 and (2.6))."
+      },
+      {
+       "name": "3.1 API 4",
+       "role": "API",
+       "statement": "F_Θ and F_Θ⁻ are compact smooth G-manifolds."
+      },
+      {
+       "name": "3.1 API 5",
+       "role": "API",
+       "statement": "P_Θ⁻ is conjugate to P_{ι(Θ)} by a representative of w₀, so F_Θ⁻ ≅ F_{ι(Θ)} (GGKW17 §2.5.2, p. 23, the paragraph before Fact 2.34; ι from (2.9), p. 17)."
+      }
+     ],
+     "tests": [
+      {
+       "name": "3.1 Check 1",
+       "kind": "computation",
+       "statement": "SL₃(ℝ), Θ = {α₁}: F_Θ is the space of lines and F_Θ⁻ that of planes, with base pair (ℝe₁, span(e₂, e₃)); a line and a plane are transverse iff the line is not in the plane, and compatible iff it is (the stabilisers then meet in a minimal parabolic subgroup, and otherwise in S(GL₁ × GL₂), reductive and not parabolic); indexing by the roots in the Levi would make F_Θ the planes."
+      },
+      {
+       "name": "3.1 Check 2",
+       "kind": "computation",
+       "statement": "SL_d(ℝ), Θ = {α_k}: Grassmannians of k- and (d−k)-planes, transverse iff complementary."
+      },
+      {
+       "name": "3.1 Check 3",
+       "kind": "computation",
+       "statement": "Real rank one: after identification by w₀, transverse iff distinct and compatible iff equal (GGKW17 p. 14); S^{n−1} for SO₀(n,1)."
+      },
+      {
+       "name": "3.1 Check 4",
+       "kind": "degenerate",
+       "statement": "Θ = ∅: a point."
+      }
+     ]
+    },
+    {
+     "id": "3.2",
+     "kind": "definition",
+     "name": "cartanProjection, singularValueGap, cartanExponentGap",
+     "statement": "μ(g) = d_𝔞(o, g·o) ∈ 𝔞̄⁺; for g ∈ GL_d over ℝ or ℂ, gap_k(g) = log(σ_k(g)/σ_{k+1}(g)); over the fraction field of a DVR with Cartan exponents a₀ ≤ ⋯ ≤ a_{d−1}, ν_k(g) = a_k − a_{k−1}, with gap_k = ν_k·log q for residue field of size q.",
+     "hypotheses": [
+      "G as in 3.1",
+      "1 ≤ k ≤ d − 1"
+     ],
+     "locator": {
+      "source": "GGKW17",
+      "where": "§2.3.1, printed pp. 16–17, and Remarks 1.6(a), printed p. 4; Tso26 §2.1, printed pp. 3–4; BPS19 §3.1, printed p. 7"
+     },
+     "prerequisites": [
+      "roadmap:RealSemisimpleLieGroups §5.5",
+      "roadmap:LieGroups Layer 9",
+      "mathlib:LinearMap.singularValues",
+      "mathlib:LinearMap.singularValues_antitone",
+      "tauceti:Matrix.GeneralLinearGroup.existsUnique_pos_antitone_and_eq_unitary_mul_diagonal_mul_unitary",
+      "tauceti:Matrix.GeneralLinearGroup.mem_doubleCoset_unitarySubgroup_iff_singularValues_eq",
+      "tauceti:TauCeti.existsUnique_monotone_mem_doubleCoset_diagGL_zpow"
+     ],
+     "api": [
+      {
+       "name": "3.2 API 1",
+       "role": "API",
+       "statement": "μ is K-bi-invariant, μ(g⁻¹) = ι μ(g), ‖μ(g)‖ = d(o, g·o)."
+      },
+      {
+       "name": "3.2 API 2",
+       "role": "API",
+       "statement": "Cited: ‖μ(g₁g₂) − μ(g₁)‖ ≤ ‖μ(g₂)‖ (GGKW17 Fact 2.18)."
+      },
+      {
+       "name": "3.2 API 3",
+       "role": "compatibility",
+       "statement": "For GL_d(ℝ), SL_d(ℝ): μ(g) = diag(log σ_i(g)) and α_k(μ(g)) = gap_k(g)."
+      },
+      {
+       "name": "3.2 API 4",
+       "role": "API",
+       "statement": "Gaps are nonnegative, bi-invariant under the unitary or orthogonal group and GL_d(R), and unchanged by scalars."
+      },
+      {
+       "name": "3.2 API 5",
+       "role": "compatibility",
+       "statement": "Under realification GL_d(ℂ) → GL_{2d}(ℝ), complex gap_k is real gap_{2k} and odd real gaps vanish."
+      }
+     ],
+     "tests": [
+      {
+       "name": "3.2 Check 1",
+       "kind": "computation",
+       "statement": "gap_1(diag(2, 1/2)ⁿ) = 2|n| log 2."
+      },
+      {
+       "name": "3.2 Check 2",
+       "kind": "non-example",
+       "statement": "diag(ϖ, ϖ⁻¹) has Cartan exponents (−1, 1) and ν₁ = 2; reading the unsorted exponents would give −2."
+      },
+      {
+       "name": "3.2 Check 3",
+       "kind": "computation",
+       "statement": "For u_n = [[1, n], [0, 1]], σ₁ = (n + √(n² + 4))/2 and gap₁ = 2 log n + o(1)."
+      },
+      {
+       "name": "3.2 Check 4",
+       "kind": "computation",
+       "statement": "μ(diag(e², 1, e⁻²)) = diag(2, 0, −2) with α₁ = α₂ = 2 and μ(g⁻¹) = ι μ(g)."
+      }
+     ]
+    },
+    {
+     "id": "3.3",
+     "kind": "definition",
+     "name": "FlowSpace",
+     "statement": "A flow space for a hyperbolic group Γ is a proper Gromov hyperbolic metric space Γ̂ with a continuous ℝ-flow whose orbits are uniform quasi-isometric embeddings, an isometric properly discontinuous cocompact Γ-action commuting with the flow, an isometric involution commuting with Γ and reversing the flow, and a continuous Γ-equivariant flow-invariant endpoint map τ = (τ⁺, τ⁻) to ∂Γ⁽²⁾ swapped by the involution and inducing a homeomorphism from the orbit space, with the orientation condition: t_n → ±∞ and d(γ_n·m, φ_{t_n} m) bounded imply γ_n → τ^±(m) in Γ̄.",
+     "hypotheses": [
+      "Γ a hyperbolic group"
+     ],
+     "locator": {
+      "source": "GGKW17",
+      "where": "§2.1.3, printed pp. 12–13; GW12 §2.3, Theorem 2.9, printed p. 13"
+     },
+     "prerequisites": [
+      "roadmap:CoarseGeometryOfGroupsDictionary §1.2",
+      "roadmap:CoarseGeometryOfGroupsDictionary §2.1",
+      "roadmap:CoarseGeometryOfGroupsDictionary §2.2",
+      "roadmap:CoarseGeometryOfGroupsDictionary §3.1",
+      "roadmap:CoarseGeometryOfGroupsDictionary §3.2",
+      "roadmap:CoarseGeometryOfGroupsDictionary §4.1",
+      "roadmap:CoarseGeometryOfGroupsDictionary §4.3",
+      "mathlib:ProperlyDiscontinuousSMul",
+      "mathlib:IsIsometricSMul",
+      "mathlib:ProperSpace"
+     ],
+     "api": [
+      {
+       "name": "3.3 API 1",
+       "role": "API",
+       "statement": "Sequences as in the orientation clause exist and are unique up to bounded word distance, so the clause is independent of choices."
+      },
+      {
+       "name": "3.3 API 2",
+       "role": "API",
+       "statement": "The endpoint map is determined by the flow and the Γ-action."
+      },
+      {
+       "name": "3.3 API 3",
+       "role": "API",
+       "statement": "Cited: existence, uniqueness up to equivariant quasi-isometry, passage along finite-kernel finite-index homomorphisms, and the unit tangent model for convex cocompact actions in pinched negative curvature (GGKW17 §§2.1.3–2.1.4, Fact 2.4)."
+      }
+     ],
+     "tests": [
+      {
+       "name": "3.3 Check 1",
+       "kind": "computation",
+       "statement": "Γ = ℤ: Γ̂ = ℝ × {±} with d = |s − s′| + [ε ≠ ε′], φ_t(s, ε) = (s + εt, ε), n·(s, ε) = (s + n, ε), ι̂(s, ε) = (s, −ε), τ(s, +) = (+∞, −∞)."
+      },
+      {
+       "name": "3.3 Check 2",
+       "kind": "non-example",
+       "statement": "The reversed endpoint map τ(s, +) = (−∞, +∞) violates the orientation clause at γ_n = t_n = n."
+      },
+      {
+       "name": "3.3 Check 3",
+       "kind": "degenerate",
+       "statement": "A finite group has the empty flow space."
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "key": "4",
+   "title": "Anosov representations",
+   "targets": [
+    {
+     "id": "4.1",
+     "kind": "definition",
+     "name": "IsAnosovCartan, IsKAnosov",
+     "statement": "For Γ finitely generated, Θ ⊆ Π nonempty: ρ : Γ → G is P_Θ-Anosov in Cartan-projection form when α(μ(ρ(γ))) ≥ c|γ|_S − C for all α ∈ Θ, γ ∈ Γ, some c > 0, C ≥ 0; ρ : Γ → GL_d(𝕜) is k-Anosov when gap_k(ρ(γ)) ≥ c|γ|_S − C (𝕜 = ℝ, ℂ) or ν_k(ρ(γ)) ≥ c|γ|_S − C (𝕜 a DVR fraction field, in this roadmap's formulation; GGKW17 Remarks 1.6(a) notes that the Cartan projection makes sense over non-archimedean local fields).",
+     "hypotheses": [
+      "Γ finitely generated with finite generating family S",
+      "Θ nonempty"
+     ],
+     "locator": {
+      "source": "GGKW17",
+      "where": "the inequality of Theorem 1.3(3), without its boundary maps, printed p. 4; BPS19 §8.5, printed p. 46 (θ-domination); Tso26 Definition 2.3, printed p. 4; BPS19 (3.2), printed p. 7"
+     },
+     "prerequisites": [
+      "target:3.1",
+      "target:3.2",
+      "mathlib:Group.Generators",
+      "mathlib:Group.Generators.wordLength",
+      "roadmap:CoarseGeometryOfGroupsDictionary §1.4"
+     ],
+     "api": [
+      {
+       "name": "4.1 API 1",
+       "role": "API",
+       "statement": "Independent of the finite generating family, by bi-Lipschitz equivalence of word lengths."
+      },
+      {
+       "name": "4.1 API 2",
+       "role": "equivariance",
+       "statement": "Invariant under G-conjugation (Fact 2.18 or singular-value bounds) and precomposition with automorphisms of Γ."
+      },
+      {
+       "name": "4.1 API 3",
+       "role": "compatibility",
+       "statement": "For GL_d(ℝ), SL_d(ℝ): P_{α_k}-Anosov iff k-Anosov; over ℂ, k-Anosov iff the realification is 2k-Anosov."
+      },
+      {
+       "name": "4.1 API 4",
+       "role": "API",
+       "statement": "Preserved by passing to finite-index subgroups and to PGL_d."
+      },
+      {
+       "name": "4.1 API 5",
+       "role": "API",
+       "statement": "Cited: Γ is word hyperbolic if it has a k-Anosov representation into GL_d(ℝ) (BPS19 Theorem 3.2; Remark 3.4 for PGL_d(ℝ)), or a P_Θ-Anosov one in Cartan-projection form into a semisimple G that is real-algebraic without compact factors (BPS19 Remark 3.5, Theorem 8.4) or connected with finite centre (KLP17 Theorem 1.1, Remark 1.2(i)); no statement is made for other reductive targets or over non-archimedean fields."
+      }
+     ],
+     "tests": [
+      {
+       "name": "4.1 Check 1",
+       "kind": "computation",
+       "statement": "n ↦ diag(2, 1/2)ⁿ is 1-Anosov with c = 2 log 2, C = 0."
+      },
+      {
+       "name": "4.1 Check 2",
+       "kind": "non-example",
+       "statement": "The trivial representation of an infinite group is not Anosov."
+      },
+      {
+       "name": "4.1 Check 3",
+       "kind": "degenerate",
+       "statement": "Every representation of a finite group is Anosov."
+      },
+      {
+       "name": "4.1 Check 4",
+       "kind": "non-example",
+       "statement": "The unipotent n ↦ u_n is not 1-Anosov: gap₁ = 2 log n + o(1)."
+      },
+      {
+       "name": "4.1 Check 5",
+       "kind": "computation",
+       "statement": "n ↦ diag(ϖ, ϖ⁻¹)ⁿ is 1-Anosov over a DVR fraction field with ν₁ = 2|n|; homomorphisms into GL₂(R) are not."
+      }
+     ]
+    },
+    {
+     "id": "4.2",
+     "kind": "definition",
+     "name": "BoundaryMaps, IsTransverseBoundaryMaps, IsDynamicsPreserving",
+     "statement": "For hyperbolic Γ, ρ : Γ → G and nonempty Θ: continuous ρ-equivariant ξ⁺ : ∂Γ → F_Θ and ξ⁻ : ∂Γ → F_Θ⁻; transverse when (ξ⁺(η), ξ⁻(η′)) is transverse for η ≠ η′; dynamics-preserving when, for γ with γⁿ → η_γ⁺ ∈ ∂Γ, ξ^±(η_γ⁺) are attracting fixed points of ρ(γ).",
+     "hypotheses": [
+      "Γ hyperbolic",
+      "Θ nonempty"
+     ],
+     "locator": {
+      "source": "GGKW17",
+      "where": "Definition 2.31, printed p. 22"
+     },
+     "prerequisites": [
+      "target:3.1",
+      "roadmap:CoarseGeometryOfGroupsDictionary §3.2",
+      "roadmap:CoarseGeometryOfGroupsDictionary §4.3"
+     ],
+     "api": [
+      {
+       "name": "4.2 API 1",
+       "role": "API",
+       "statement": "Cited (GGKW17 Remarks 2.32(b)–(c), p. 22): continuous dynamics-preserving maps are unique; ξ⁺(η), ξ⁻(η) are compatible (3.1); transverse dynamics-preserving maps are injective."
+      }
+     ],
+     "tests": [
+      {
+       "name": "4.2 Check 1",
+       "kind": "computation",
+       "statement": "Γ = ℤ, ρ(1) = diag(2, 1/2) in SL₂(ℝ): ρ(1) acts by y ↦ y/4 in the chart [1 : y], so ξ^±(+∞) = ℝe₁, ξ^±(−∞) = ℝe₂, transverse."
+      },
+      {
+       "name": "4.2 Check 2",
+       "kind": "characterisation",
+       "statement": "In real rank one with ξ⁻ = ξ⁺, transversality is injectivity."
+      }
+     ]
+    },
+    {
+     "id": "4.3",
+     "kind": "definition",
+     "name": "IsAnosovFlow",
+     "statement": "For hyperbolic Γ with flow space Γ̂ and nonempty Θ: ρ is P_Θ-Anosov when it has transverse boundary maps ξ^±, Γ-invariant continuous norm families on E⁺_m = T_{ξ⁺(τ⁺m)}F_Θ and E⁻_m = T_{ξ⁻(τ⁻m)}F_Θ⁻, and A, a > 0 with ‖e‖_{φ_{−t}m} ≤ A e^{−at}‖e‖_m on E⁺ and ‖e‖_{φ_t m} ≤ A e^{−at}‖e‖_m on E⁻ for t ≥ 0.",
+     "hypotheses": [
+      "Γ hyperbolic with flow space",
+      "Θ nonempty"
+     ],
+     "locator": {
+      "source": "GW12",
+      "where": "§2.3, Definition 2.10, printed p. 13"
+     },
+     "prerequisites": [
+      "target:3.1",
+      "target:3.3",
+      "target:4.2",
+      "roadmap:SmoothBundlesConnections B1.4"
+     ],
+     "api": [
+      {
+       "name": "4.3 API 1",
+       "role": "API",
+       "statement": "Any two equivariant norm families are uniformly comparable, by cocompactness, so the condition is independent of the family."
+      },
+      {
+       "name": "4.3 API 2",
+       "role": "API",
+       "statement": "Cited: the Anosov maps are dynamics-preserving and unique (GW12 Lemmas 3.1, 3.3)."
+      },
+      {
+       "name": "4.3 API 3",
+       "role": "API",
+       "statement": "Invariant under G-conjugation; passes to and from finite-index subgroups (GW12 Corollary 3.4, cited)."
+      },
+      {
+       "name": "4.3 API 4",
+       "role": "compatibility",
+       "statement": "Cited, for hyperbolic Γ: P_Θ-Anosov implies the Cartan-projection form (GGKW17 Theorem 1.3, (1) ⇒ (3); BPS19 Proposition 4.5 for GL_d(ℝ), Θ = {α_k}; KLP17 Theorem 1.1, Remark 1.2(ii)); the converse holds for GL_d(ℝ), Θ = {α_k} (BPS19 Proposition 4.9), for real-algebraic semisimple G without compact factors (BPS19 Theorem 8.4) and for connected semisimple G with finite centre (KLP17 Remark 1.2(i)–(ii)), and no converse is cited for other reductive G; section form (GW12 Definition 2.2, Remark 2.11; GGKW17 Definition 2.30) and coset-distance form (GGKW17 Definition 2.33); Labourie's sign (GW12 Remark 2.4; Lab06 §2.0.7)."
+      }
+     ],
+     "tests": [
+      {
+       "name": "4.3 Check 1",
+       "kind": "computation",
+       "statement": "Γ = ℤ, ρ(1) = diag(2, 1/2): ‖e‖_{(s,+)} = 4^s|e| on T_{ℝe₁}ℙ¹ and ‖e‖_{(s,−)} = 4^{−s}|e| on T_{ℝe₂}ℙ¹ are equivariant and contract by 4^{−t}: A = 1, a = 2 log 2."
+      },
+      {
+       "name": "4.3 Check 2",
+       "kind": "non-example",
+       "statement": "The opposite sign convention would require forward contraction of E⁺, where the norm grows by 4^t."
+      },
+      {
+       "name": "4.3 Check 3",
+       "kind": "non-example",
+       "statement": "The trivial representation of ℤ with constant transverse maps has constant norm families and fails contraction."
+      },
+      {
+       "name": "4.3 Check 4",
+       "kind": "degenerate",
+       "statement": "Finite Γ: empty flow space, every representation Anosov."
+      }
+     ]
+    },
+    {
+     "id": "4.4",
+     "kind": "definition",
+     "name": "anosovLocus",
+     "statement": "Anosov_Θ(Γ, G) ⊆ Hom(Γ, G), with the pointwise topology, is the set of P_Θ-Anosov representations in Cartan-projection form; Anosov_k(Γ, GL_d(𝕜)) the set of k-Anosov representations.",
+     "hypotheses": [
+      "Γ finitely generated",
+      "Θ nonempty"
+     ],
+     "locator": {
+      "source": "Tso26",
+      "where": "§1, printed p. 2, and Definition 2.3, printed p. 4"
+     },
+     "prerequisites": [
+      "target:4.1",
+      "roadmap:SurfaceGroupCharacterVarieties §4.2"
+     ],
+     "api": [
+      {
+       "name": "4.4 API 1",
+       "role": "equivariance",
+       "statement": "Invariant under G-conjugation and Aut(Γ)."
+      },
+      {
+       "name": "4.4 API 2",
+       "role": "API",
+       "statement": "All of Hom(Γ, G) for finite Γ; excludes the trivial representation for infinite Γ."
+      },
+      {
+       "name": "4.4 API 3",
+       "role": "API",
+       "statement": "Cited: for hyperbolic Γ the set of flow-form (4.3) P_Θ-Anosov representations is open (GGKW17 §2.5.3, property (1), p. 23; GW12 Theorem 5.13, p. 28); for the targets where 4.3 gives both directions it is Anosov_Θ(Γ, G), which is therefore open."
+      }
+     ],
+     "tests": [
+      {
+       "name": "4.4 Check 1",
+       "kind": "characterisation",
+       "statement": "Γ = ℤ, G = SL₂(ℝ): ρ is Anosov iff |tr ρ(1)| > 2."
+      },
+      {
+       "name": "4.4 Check 2",
+       "kind": "non-example",
+       "statement": "diag(e^{1/m}, e^{−1/m}) is Anosov for each m and converges to the identity: the locus is not closed."
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "key": "5",
+   "title": "Limit sets and convex cocompactness",
+   "targets": [
+    {
+     "id": "5.1",
+     "kind": "definition",
+     "name": "limitSet",
+     "statement": "For a proper geodesic Gromov hyperbolic X with an isometric Γ-action, Λ(Γ) is the intersection with ∂X of the closure in X̄ of an orbit Γ·x.",
+     "hypotheses": [
+      "X proper geodesic Gromov hyperbolic",
+      "Γ acts by isometries"
+     ],
+     "locator": {
+      "source": "Kha26",
+      "where": "§2.1, printed p. 7"
+     },
+     "prerequisites": [
+      "roadmap:CoarseGeometryOfGroupsDictionary §2.1",
+      "roadmap:CoarseGeometryOfGroupsDictionary §3.1",
+      "roadmap:CoarseGeometryOfGroupsDictionary §3.2",
+      "tauceti:TauCeti.IsGeodesicSpace",
+      "mathlib:IsIsometricSMul",
+      "mathlib:ProperSpace"
+     ],
+     "api": [
+      {
+       "name": "5.1 API 1",
+       "role": "API",
+       "statement": "Bounded perturbation: x_n → ξ and d(x_n, y_n) bounded imply y_n → ξ."
+      },
+      {
+       "name": "5.1 API 2",
+       "role": "API",
+       "statement": "Independent of x; closed and Γ-invariant; sequential description."
+      },
+      {
+       "name": "5.1 API 3",
+       "role": "equivariance",
+       "statement": "Monotone in Γ; Λ(gΓg⁻¹) = gΛ(Γ)."
+      },
+      {
+       "name": "5.1 API 4",
+       "role": "API",
+       "statement": "A bounded orbit gives Λ = ∅; a cobounded action gives Λ = ∂X."
+      }
+     ],
+     "tests": [
+      {
+       "name": "5.1 Check 1",
+       "kind": "computation",
+       "statement": "In UpperHalfPlane, ⟨z ↦ 2z⟩: (2ⁿi | 2ᵐi)_i = min(n, m) log 2 and (2ⁿi | 2^{−m}i)_i = 0, so Λ has two points."
+      },
+      {
+       "name": "5.1 Check 2",
+       "kind": "computation",
+       "statement": "⟨z ↦ z + 1⟩: cosh d(i, i + n) = 1 + n²/2 and Λ is one point."
+      },
+      {
+       "name": "5.1 Check 3",
+       "kind": "degenerate",
+       "statement": "A finite group has empty limit set."
+      }
+     ]
+    },
+    {
+     "id": "5.2",
+     "kind": "definition",
+     "name": "geodesicHull, IsConvexCocompactRankOne, IsNaivelyConvexCocompact",
+     "statement": "For X as in 5.1 and CAT(0), with a metrically proper isometric Γ-action: Hull(A) for A ⊆ ∂X is the smallest geodesically convex set containing every geodesic line with both ends in A; Γ is convex cocompact when Hull(Λ(Γ)) is nonempty and lies in Γ·C for a compact C; naively convex cocompact (a name of this roadmap, after the projective notion of DGK24 Definition 1.9) when some nonempty invariant geodesically convex Y lies in Γ·C.",
+     "hypotheses": [
+      "X proper geodesic Gromov hyperbolic CAT(0)",
+      "Γ acts isometrically and metrically properly"
+     ],
+     "locator": {
+      "source": "Kha26",
+      "where": "§2.1, printed p. 7"
+     },
+     "prerequisites": [
+      "target:5.1",
+      "roadmap:CoarseGeometryOfGroupsDictionary §2.2",
+      "roadmap:CoarseGeometryOfGroupsDictionary §3.1",
+      "roadmap:CoarseGeometryOfGroupsDictionary §3.3",
+      "roadmap:CATZeroSpaces §3.1",
+      "roadmap:CATZeroSpaces §6.1",
+      "roadmap:CATZeroSpaces §6.3",
+      "tauceti:TauCeti.IsCATZeroSpace",
+      "tauceti:TauCeti.IsGeodesicSegment",
+      "tauceti:TauCeti.instIsCATZeroSpace",
+      "mathlib:UpperHalfPlane",
+      "mathlib:UpperHalfPlane.cosh_dist"
+     ],
+     "api": [
+      {
+       "name": "5.2 API 1",
+       "role": "API",
+       "statement": "Hull(A) exists, is monotone, and is Γ-invariant for invariant A."
+      },
+      {
+       "name": "5.2 API 2",
+       "role": "API",
+       "statement": "The ends of a geodesic line are distinct: (c(n) | c(−m))_{c(0)} = 0."
+      },
+      {
+       "name": "5.2 API 3",
+       "role": "API",
+       "statement": "Convex cocompact implies naively convex cocompact."
+      },
+      {
+       "name": "5.2 API 4",
+       "role": "characterisation",
+       "statement": "Hull(Λ) ⊆ Γ·C for compact C iff Γ acts cocompactly on the closure of Hull(Λ)."
+      },
+      {
+       "name": "5.2 API 5",
+       "role": "API",
+       "statement": "UpperHalfPlane is a proper CAT(0) Gromov hyperbolic space: z ↦ (1/Im z)[[|z|², Re z], [Re z, 1]] is an equivariant √2-homothety onto a geodesically convex subset of the positive definite cone (CATZeroSpaces §§6.1, 6.3); cited, its geodesic triangles are log(1 + √2)-slim (CoarseGeometryOfGroupsDictionary §3.1, Checks), so the geodesic space is Gromov hyperbolic (CoarseGeometryOfGroupsDictionary §3.3)."
+      }
+     ],
+     "tests": [
+      {
+       "name": "5.2 Check 1",
+       "kind": "computation",
+       "statement": "⟨z ↦ 2z⟩ in ℍ²: the hull is the imaginary axis, inside Γ·{iy : 1 ≤ y ≤ 2}; convex cocompact."
+      },
+      {
+       "name": "5.2 Check 2",
+       "kind": "non-example",
+       "statement": "⟨z ↦ z + 1⟩: one limit point, empty hull, not convex cocompact, although Kha26's condition holds vacuously."
+      },
+      {
+       "name": "5.2 Check 3",
+       "kind": "computation",
+       "statement": "ℤ translating ℝ: Λ = {±∞}, hull ℝ = ℤ·[0, 1]; convex cocompact."
+      },
+      {
+       "name": "5.2 Check 4",
+       "kind": "compatibility",
+       "statement": "A cobounded metrically proper action on a space with a geodesic line is convex cocompact."
+      }
+     ]
+    },
+    {
+     "id": "5.3",
+     "kind": "definition",
+     "name": "fullOrbitalLimitSet, convexCore",
+     "statement": "For an infinite discrete Γ ⊆ PGL(V) preserving a properly convex domain Ω: Λ^orb_Ω(Γ) is the union over x ∈ Ω of the accumulation points of Γ·x, and C^cor_Ω(Γ) is the hull of Λ^orb_Ω(Γ) in Ω.",
+     "hypotheses": [
+      "Γ infinite discrete preserving the properly convex domain Ω"
+     ],
+     "locator": {
+      "source": "DGK24",
+      "where": "Definitions 1.10–1.11, printed p. 7"
+     },
+     "prerequisites": [
+      "target:2.1",
+      "target:2.4"
+     ],
+     "api": [
+      {
+       "name": "5.3 API 1",
+       "role": "API",
+       "statement": "Λ^orb ⊆ ∂Ω, both sets are Γ-invariant, and C^cor is convex."
+      },
+      {
+       "name": "5.3 API 2",
+       "role": "API",
+       "statement": "Cited: for strictly convex Ω one orbit suffices (DGK24 Lemma 3.1, p. 19); Λ^orb need not be closed (DGK24 p. 7)."
+      }
+     ],
+     "tests": [
+      {
+       "name": "5.3 Check 1",
+       "kind": "computation",
+       "statement": "A Lorentz boost on B with eigenvectors e₀ ± e₁: Λ^orb = {[e₀ + e₁], [e₀ − e₁]} and C^cor is the axis."
+      },
+      {
+       "name": "5.3 Check 2",
+       "kind": "characterisation",
+       "statement": "Γ₂ on Δ: Λ^orb = ∂Δ and C^cor = Δ, but the single orbit of [1 : 1 : 1] misses [1 : 3 : 0] (DGK24 Example 4.1)."
+      }
+     ]
+    },
+    {
+     "id": "5.4",
+     "kind": "definition",
+     "name": "IsConvexCocompactProj, IsNaivelyConvexCocompactProj, IsStronglyConvexCocompact",
+     "statement": "The action of Γ on Ω is convex cocompact when C^cor_Ω(Γ) is nonempty and the quotient is compact; Γ is naively convex cocompact when it acts cocompactly on a nonempty invariant convex subset closed in Ω; strongly convex cocompact when Ω is strictly convex with C¹ boundary and the hull of the accumulation points of one orbit is nonempty with compact quotient.",
+     "hypotheses": [
+      "Γ infinite discrete preserving the properly convex domain Ω"
+     ],
+     "locator": {
+      "source": "DGK24",
+      "where": "Definitions 1.1, 1.9, 1.11, printed pp. 4 and 7"
+     },
+     "prerequisites": [
+      "target:2.2",
+      "target:2.3",
+      "target:2.4",
+      "target:5.3",
+      "roadmap:CoarseGeometryOfGroupsDictionary §2.1"
+     ],
+     "api": [
+      {
+       "name": "5.4 API 1",
+       "role": "API",
+       "statement": "Strongly convex cocompact implies convex cocompact on the same Ω (DGK24 Example 1.12)."
+      },
+      {
+       "name": "5.4 API 2",
+       "role": "API",
+       "statement": "Cited (DGK24 Corollary 4.10(3), pp. 27–28): convex cocompact implies Λ^orb closed and naive convex cocompactness; cocompact on a closed convex set containing the core implies convex cocompact; dividing gives Λ^orb = ∂Ω and C^cor = Ω (Example 1.13)."
+      },
+      {
+       "name": "5.4 API 3",
+       "role": "compatibility",
+       "statement": "Cited: Remark 1.2 characterisation of strong convex cocompactness; Example 1.3: for p ≥ 2, discrete subgroups of PO(p, 1) convex cocompact in the usual sense (that of 5.2 for infinite groups, once ℍᵖ is a proper CAT(0) Gromov hyperbolic space) are strongly convex cocompact on B."
+      }
+     ],
+     "tests": [
+      {
+       "name": "5.4 Check 1",
+       "kind": "computation",
+       "statement": "Γ_λ on Δ is convex cocompact, not strongly."
+      },
+      {
+       "name": "5.4 Check 2",
+       "kind": "computation",
+       "statement": "The boost group on B is strongly convex cocompact with quotient a circle."
+      },
+      {
+       "name": "5.4 Check 3",
+       "kind": "non-example",
+       "statement": "A parabolic cyclic subgroup of PO(2, 1) has empty convex core, so it is not convex cocompact."
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "key": "6",
+   "title": "Isotropy data and cocharacter filtrations",
+   "targets": [
+    {
+     "id": "6.1",
+     "kind": "construction",
+     "name": "isotropyDatum",
+     "statement": "For a real reductive datum (𝐆, G^ℝ) with a Cartan-compatible realization, K = G^ℝ ∩ O(N), 𝔭 = 𝔤^ℝ ∩ Sym_N(ℝ): H is the Zariski closure of K in 𝐆_ℂ and 𝔭^ℂ = 𝔭 ⊗ ℂ with the adjoint action of H.",
+     "hypotheses": [
+      "(𝐆, G^ℝ) a real reductive datum with Cartan-compatible realization"
+     ],
+     "locator": {
+      "source": "GGM09",
+      "where": "§3.1, (3.23), printed p. 24; BCGGO24 Definition 5.2, printed p. 33"
+     },
+     "prerequisites": [
+      "roadmap:SurfaceGroupCharacterVarieties §5.1",
+      "roadmap:SurfaceGroupCharacterVarieties §5.3",
+      "roadmap:LieGroups §7.6",
+      "roadmap:LieGroups §7.7",
+      "roadmap:RealSemisimpleLieGroups §5.4"
+     ],
+     "api": [
+      {
+       "name": "6.1 API 1",
+       "role": "API",
+       "statement": "𝔭^ℂ is H-stable."
+      },
+      {
+       "name": "6.1 API 2",
+       "role": "API",
+       "statement": "H⁰ is reductive, H(ℂ) = K·exp(i𝔨) and π₀(H) = π₀(K)."
+      },
+      {
+       "name": "6.1 API 3",
+       "role": "API",
+       "statement": "Independent of the realization up to G^ℝ-conjugation: maximal compact subgroups are conjugate, and in a realization K determines 𝔭 (the Killing-orthogonal complement of 𝔨 on the derived algebra, the Lie algebra of the maximal ℝ-split central torus on the centre); K alone does not determine 𝔭 for ℂˣ (RealSemisimpleLieGroups §5.4, Checks)."
+      },
+      {
+       "name": "6.1 API 4",
+       "role": "equivariance",
+       "statement": "Functorial for morphisms of data commuting with the Cartan involutions g ↦ (gᵀ)⁻¹, equivalently carrying K into K′ and 𝔭 into 𝔭′ (G^ℝ = K·exp(𝔭)): f_ℂ maps H into H′ and its differential maps 𝔭^ℂ into 𝔭′^ℂ, H-equivariantly."
+      }
+     ],
+     "tests": [
+      {
+       "name": "6.1 Check 1",
+       "kind": "degenerate",
+       "statement": "Compact G^ℝ: 𝔭^ℂ = 0 and H = 𝐆_ℂ."
+      },
+      {
+       "name": "6.1 Check 2",
+       "kind": "computation",
+       "statement": "ℝ_{>0}: (H, 𝔭^ℂ) = (1, ℂ)."
+      },
+      {
+       "name": "6.1 Check 3",
+       "kind": "computation",
+       "statement": "GL₁(ℝ): H = μ₂, disconnected, acting trivially on ℂ."
+      },
+      {
+       "name": "6.1 Check 4",
+       "kind": "computation",
+       "statement": "SL₂(ℝ): H ≅ 𝔾_m with weights ±2 on 𝔭^ℂ; PSL₂(ℝ): weights ±1."
+      },
+      {
+       "name": "6.1 Check 5",
+       "kind": "compatibility",
+       "statement": "Res_{ℂ/ℝ} H₀: H ≅ H₀ with the adjoint representation."
+      },
+      {
+       "name": "6.1 Check 6",
+       "kind": "computation",
+       "statement": "U(p, q): H = GL_p × GL_q and 𝔭^ℂ = Hom(ℂ^q, ℂ^p) ⊕ Hom(ℂ^p, ℂ^q)."
+      },
+      {
+       "name": "6.1 Check 7",
+       "kind": "non-example",
+       "statement": "f(t) = g·diag(t, t⁻¹)·g⁻¹ with g = [[1, 1], [0, 1]], from (𝔾_m, ℝ_{>0}) to (SL₂, SL₂(ℝ)), carries K = 1 into SO(2), but its differential sends 1 ∈ 𝔭 to the non-symmetric [[1, −2], [0, −1]]; t ↦ diag(t, t⁻¹) induces (1, ℂ) → (SO₂(ℂ), 𝔭′^ℂ), 1 ↦ diag(1, −1)."
+      }
+     ]
+    },
+    {
+     "id": "6.2",
+     "kind": "definition",
+     "name": "nonnegWeightSubspace, zeroWeightSubspace",
+     "statement": "For H smooth affine over k with H⁰ reductive, a representation V and a cocharacter λ: V(λ) = ⊕_{n ≥ 0} V_n, the vectors with lim_{z→0} λ(z)·v existing, and V(λ)⁰ = V₀, alongside Tau Ceti's P(λ) and L(λ).",
+     "hypotheses": [
+      "H smooth affine with H⁰ reductive",
+      "V finite-dimensional"
+     ],
+     "locator": {
+      "source": "GGM09",
+      "where": "§2.5, printed p. 8; BCGGO24 §6.1, (6.1), printed p. 38"
+     },
+     "prerequisites": [
+      "tauceti:TauCeti.Cocharacter.parabolic",
+      "tauceti:TauCeti.Cocharacter.levi",
+      "tauceti:TauCeti.Cocharacter.parabolicDefiningHopfIdeal",
+      "tauceti:TauCeti.Cocharacter.leviDefiningHopfIdeal",
+      "tauceti:TauCeti.Cocharacter.parabolic_inf_oppositeCocharacter",
+      "tauceti:TauCeti.Cocharacter.levi_oppositeCocharacter",
+      "tauceti:BialgHom.parabolicDefiningHopfIdeal_powCocharacter",
+      "tauceti:BialgHom.leviDefiningHopfIdeal_powCocharacter",
+      "tauceti:TauCeti.HopfIdeal.IsCocharacterStable",
+      "roadmap:ReductiveGroups §6.1",
+      "roadmap:ReductiveGroups §7.3"
+     ],
+     "api": [
+      {
+       "name": "6.2 API 1",
+       "role": "API",
+       "statement": "V(λ) is P(λ)-stable and V(λ)⁰ is L(λ)-stable."
+      },
+      {
+       "name": "6.2 API 2",
+       "role": "API",
+       "statement": "P(λ) ∩ P(−λ) = L(λ) and V(λ) ∩ V(−λ) = V(λ)⁰."
+      },
+      {
+       "name": "6.2 API 3",
+       "role": "API",
+       "statement": "All four are unchanged by λ ↦ nλ, n > 0."
+      },
+      {
+       "name": "6.2 API 4",
+       "role": "equivariance",
+       "statement": "P(hλh⁻¹) = hP(λ)h⁻¹ and V(hλh⁻¹) = hV(λ)."
+      },
+      {
+       "name": "6.2 API 5",
+       "role": "compatibility",
+       "statement": "Over ℂ with −dλ(1) = c·s, c > 0: P_s = P(λ), L_s = L(λ), V_s = V(λ), V⁰_s = V(λ)⁰."
+      }
+     ],
+     "tests": [
+      {
+       "name": "6.2 Check 1",
+       "kind": "degenerate",
+       "statement": "λ = 0: P = L = H, V(λ) = V(λ)⁰ = V."
+      },
+      {
+       "name": "6.2 Check 2",
+       "kind": "computation",
+       "statement": "SL₂ on k², λ = diag(z, z⁻¹): V(λ) = ke₁, V(λ)⁰ = 0, V(−λ) = ke₂."
+      },
+      {
+       "name": "6.2 Check 3",
+       "kind": "computation",
+       "statement": "Adjoint of SL₂: V(λ) = upper Borel subalgebra, V(λ)⁰ = diagonal."
+      },
+      {
+       "name": "6.2 Check 4",
+       "kind": "computation",
+       "statement": "𝔾_m on k with weight w: V(λ) = k iff w ≥ 0, V(λ)⁰ = k iff w = 0."
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "key": "7",
+   "title": "Twisted pairs and degrees of reductions",
+   "targets": [
+    {
+     "id": "7.1",
+     "kind": "definition",
+     "name": "TwistedPair, pairsStack",
+     "statement": "For X a smooth projective geometrically connected curve over k, a line bundle L, H smooth affine with H⁰ reductive and a representation V: an L-twisted (H, V)-pair over a k-scheme T is an H-torsor E on X_T with φ ∈ H⁰(X_T, (E ×^H V) ⊗ L_T); with isomorphisms and pullback these form a category fibred in groupoids Pairs_L(H, V). G^ℝ-Higgs bundles are (H, 𝔭^ℂ)-pairs over ℂ with L = ω_X.",
+     "hypotheses": [
+      "X smooth projective geometrically connected curve over k",
+      "H smooth affine, H⁰ reductive"
+     ],
+     "locator": {
+      "source": "GGM09",
+      "where": "Definition 2.8, printed p. 9, and Definition 3.1, printed p. 24; BCGGO24 Definitions 5.1–5.2, printed p. 33"
+     },
+     "prerequisites": [
+      "target:6.1",
+      "roadmap:SchemeAndStackFoundations §1.15",
+      "roadmap:SchemeAndStackFoundations §1.16",
+      "roadmap:SchemeAndStackFoundations §1.18",
+      "roadmap:SchemeAndStackFoundations Layer 3"
+     ],
+     "api": [
+      {
+       "name": "7.1 API 1",
+       "role": "API",
+       "statement": "Pairs_L(H, V) is an fppf stack."
+      },
+      {
+       "name": "7.1 API 2",
+       "role": "API",
+       "statement": "𝔾_m acts by scaling φ."
+      },
+      {
+       "name": "7.1 API 3",
+       "role": "API",
+       "statement": "Functorial in (H, V) via pushforwardTorsor; compatible with base change."
+      },
+      {
+       "name": "7.1 API 4",
+       "role": "compatibility",
+       "statement": "Cited: over ℂ, GAGA identifies these with the holomorphic pairs of GGM09 and BCGGO24."
+      }
+     ],
+     "tests": [
+      {
+       "name": "7.1 Check 1",
+       "kind": "computation",
+       "statement": "𝔾_m with weight 1: pairs are (M, φ ∈ H⁰(M ⊗ L))."
+      },
+      {
+       "name": "7.1 Check 2",
+       "kind": "degenerate",
+       "statement": "V = 0: pairs are H-torsors, the case of compact G^ℝ."
+      },
+      {
+       "name": "7.1 Check 3",
+       "kind": "computation",
+       "statement": "GL_n adjoint: L-twisted Higgs bundles (W, φ ∈ H⁰(End W ⊗ L))."
+      },
+      {
+       "name": "7.1 Check 4",
+       "kind": "computation",
+       "statement": "SL₂(ℝ): (M, β ∈ H⁰(M²L), γ ∈ H⁰(M⁻²L)), pushed forward to M ⊕ M⁻¹ with Higgs field [[0, β], [γ, 0]]."
+      }
+     ]
+    },
+    {
+     "id": "7.2",
+     "kind": "definition",
+     "name": "reductionDegree, cocharacterDegree",
+     "statement": "Over algebraically closed k, for a reduction σ of E to P and a character χ of P, deg_σ(χ) = deg(E_σ ×^P k_χ), extended ℚ-linearly; χ_λ is the unique element of X^*(P(λ)) ⊗ ℚ restricting to B(λ, ·) on T, and deg(σ, λ) = deg_σ(χ_λ).",
+     "hypotheses": [
+      "k algebraically closed",
+      "B an N_H(T)-invariant positive definite ℚ-form on X_*(T)_ℚ"
+     ],
+     "locator": {
+      "source": "GGM09",
+      "where": "Definition 2.7 and the intrinsic form after it, printed p. 9"
+     },
+     "prerequisites": [
+      "target:6.2",
+      "target:7.1",
+      "roadmap:SchemeAndStackFoundations §1.16",
+      "roadmap:SchemeAndStackFoundations §3.3",
+      "tauceti:TauCeti.AlgebraicGeometry.InvertibleSheaf.eulerDegree",
+      "tauceti:TauCeti.AlgebraicGeometry.LineBundleClass",
+      "roadmap:ReductiveGroups §7.3"
+     ],
+     "api": [
+      {
+       "name": "7.2 API 1",
+       "role": "API",
+       "statement": "χ_λ exists and is unique: 2B(λ, β^∨) = ⟨β, λ⟩B(β^∨, β^∨), invariance under L(λ) ∩ N(T), and the induced-determinant extension from P(λ)⁰ to P(λ)."
+      },
+      {
+       "name": "7.2 API 2",
+       "role": "API",
+       "statement": "deg_σ is additive; deg(σ, nλ) = n·deg(σ, λ) for n > 0."
+      },
+      {
+       "name": "7.2 API 3",
+       "role": "equivariance",
+       "statement": "Transport by h ∈ H(k) preserves the degree."
+      },
+      {
+       "name": "7.2 API 4",
+       "role": "API",
+       "statement": "For λ ∈ X_*(Z), P(λ) = L(λ) is the centraliser of λ in H, since λ(z)hλ(z)⁻¹ = (λ·(hλh⁻¹)⁻¹)(z)·h; P(λ) = H exactly when λ is H-fixed, and then the degree is that of E ×^H k_{χ_λ}."
+      },
+      {
+       "name": "7.2 API 5",
+       "role": "compatibility",
+       "statement": "Over ℂ, deg(σ, λ) = −c·deg(E)(σ, χ_s) of GGM09 Definition 2.7 when −dλ(1) = c·s; Chern–Weil agreement cited (GGM09 §2.6)."
+      }
+     ],
+     "tests": [
+      {
+       "name": "7.2 Check 1",
+       "kind": "degenerate",
+       "statement": "λ = 0 gives degree 0."
+      },
+      {
+       "name": "7.2 Check 2",
+       "kind": "computation",
+       "statement": "𝔾_m with B(1, 1) = 1: deg(E, id) = deg M."
+      },
+      {
+       "name": "7.2 Check 3",
+       "kind": "computation",
+       "statement": "GL_n, λ = diag(z·1_r, 1): deg(σ, λ) = deg F for the subbundle F."
+      },
+      {
+       "name": "7.2 Check 4",
+       "kind": "computation",
+       "statement": "GL_n, λ = diag(1_r, z⁻¹·1_{n−r}): deg(σ, λ) = −deg(W/F)."
+      },
+      {
+       "name": "7.2 Check 5",
+       "kind": "computation",
+       "statement": "O(2), λ = id ∈ X_*(Z) with Z = SO(2): P(λ) = L(λ) = SO(2) ≠ H, since the reflection does not fix λ; a reduction is an orientation M with E ≅ M ⊕ M⁻¹, and deg = deg M."
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "key": "8",
+   "title": "Stability of twisted pairs",
+   "targets": [
+    {
+     "id": "8.1",
+     "kind": "definition",
+     "name": "IsAlphaSemistable, IsAlphaStable, IsAlphaPolystable",
+     "statement": "With α ∈ (X_*(Z) ⊗ ℝ)^H and Z_V = {λ ∈ X_*(Z) : λ acts trivially on V}, a test pair is (λ, σ) with σ a reduction of E to P(λ) and φ a section of (E_σ ×^{P(λ)} V(λ)) ⊗ L. (E, φ) is α-semistable if deg(σ, λ) ≤ ⟨α, λ⟩ for all test pairs, α-stable if moreover strict for λ ∉ Z_V, α-polystable if semistable and every equality test pair reduces further to L(λ) with φ in V(λ)⁰. Over general k: geometrically, after base change to an algebraic closure.",
+     "hypotheses": [
+      "k algebraically closed or base change to an algebraic closure",
+      "α a real central cocharacter fixed by H"
+     ],
+     "locator": {
+      "source": "GGM09",
+      "where": "Definition 2.9, printed p. 10; BCGGO24 Definition 6.1, printed p. 39"
+     },
+     "prerequisites": [
+      "target:6.2",
+      "target:7.1",
+      "target:7.2"
+     ],
+     "api": [
+      {
+       "name": "8.1 API 1",
+       "role": "API",
+       "statement": "Rescaling B by c > 0 changes none of the notions."
+      },
+      {
+       "name": "8.1 API 2",
+       "role": "characterisation",
+       "statement": "For real λ ∈ X_*(T) ⊗ ℝ, P(λ) is generated by T, the root subgroups with ⟨β, λ⟩ ≥ 0 and the elements of N_H(T) fixing λ (L(λ) likewise with = 0; V(λ), V(λ)⁰ by the signs of the weights of V), agreeing with 6.2 for integral λ; χ_λ ∈ X^*(P(λ)) ⊗ ℝ restricts to B(λ, ·). Testing real cocharacters, with Z_V ⊗ ℝ, gives the same notions as integral ones: the λ with given P(λ), V(λ), V(λ)⁰ form a set open in a rational subspace with dense rational points (a relatively open rational polyhedral cone when H is connected), on which deg(σ, λ) − ⟨α, λ⟩ is linear."
+      },
+      {
+       "name": "8.1 API 3",
+       "role": "compatibility",
+       "statement": "Over ℂ for connected H: semistability and polystability agree with GGM09 Definition 2.9 and BCGGO24 Definition 6.1; stability agrees with GGM09, which excludes s ∈ ker(ρ|_𝔷)."
+      },
+      {
+       "name": "8.1 API 4",
+       "role": "API",
+       "statement": "Stable implies polystable implies semistable: equality forces λ ∈ Z_V, so P(λ) = L(λ) (7.2) and V(λ)⁰ = V, and σ itself is the reduction."
+      },
+      {
+       "name": "8.1 API 5",
+       "role": "equivariance",
+       "statement": "Invariant under isomorphism and the 𝔾_m-action."
+      }
+     ],
+     "tests": [
+      {
+       "name": "8.1 Check 1",
+       "kind": "non-example",
+       "statement": "λ = 0 is always a test pair; BCGGO24's literal stable clause includes s = 0 and would make no pair stable."
+      },
+      {
+       "name": "8.1 Check 2",
+       "kind": "degenerate",
+       "statement": "𝔾_m with V = 0: semistable iff deg M = α, then stable and polystable."
+      },
+      {
+       "name": "8.1 Check 3",
+       "kind": "computation",
+       "statement": "Vortices (𝔾_m, weight 1): φ ≠ 0 semistable iff deg M ≤ α, stable iff deg M < α, not polystable at equality; φ = 0 semistable iff deg M = α, then polystable and not stable."
+      },
+      {
+       "name": "8.1 Check 4",
+       "kind": "characterisation",
+       "statement": "GL_n adjoint with trace form and α = μ·1: semistable iff deg W = μn and every φ-invariant subbundle has deg F ≤ μ·rk F, for every rescaling a·tr|_{𝔰𝔩} + b·tr|_{centre}."
+      },
+      {
+       "name": "8.1 Check 5",
+       "kind": "computation",
+       "statement": "GL₂, φ = 0, μ = 0: O ⊕ O polystable not stable; O(1) ⊕ O(−1) on ℙ¹ unstable."
+      },
+      {
+       "name": "8.1 Check 6",
+       "kind": "computation",
+       "statement": "O(2), V = 0: α = 0, and an oriented torsor is semistable iff deg M = 0; Z_V = X_*(Z) need not be H-fixed, so it is then α-stable, M ⊕ M⁻¹ included, and at λ = id the orientation is its own reduction to L(λ) = SO(2)."
+      },
+      {
+       "name": "8.1 Check 7",
+       "kind": "non-example",
+       "statement": "O(2), V = 0, real cocharacters: no roots or weights, yet P(0) = O(2) and P(λ) = SO(2) for λ ≠ 0; the strata are {0} and ℝ ∖ {0}, the second not convex; P(λ) = O(2) for all λ would leave χ_λ undefined, as X^*(O(2)) ⊗ ℚ = 0."
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "key": "9",
+   "title": "S-equivalence and moduli of pairs",
+   "targets": [
+    {
+     "id": "9.1",
+     "kind": "definition",
+     "name": "IsotrivialDegeneration, SEquivalent, polystableModuliSet",
+     "statement": "Over algebraically closed k: an isotrivial degeneration is a morphism [𝔸¹/𝔾_m] → Pairs_L(H, V) whose fibres over 1 and 0 are α-semistable; S-equivalence, in the formulation of this roadmap, is the equivalence relation on α-semistable pairs generated by isomorphism and isotrivial degeneration; M^α_L(H, V) is the set of isomorphism classes of α-polystable pairs, which over ℂ, for L-twisted G^ℝ-Higgs bundles and α = 0, is the moduli set of BCGGO24 §6.1 and GGM09 §3.2.",
+     "hypotheses": [
+      "k algebraically closed"
+     ],
+     "locator": {
+      "source": "BCGGO24",
+      "where": "§6.1, printed p. 40 (gauge orbits of polystable objects); GGM09 §3.2, printed p. 25 (isomorphism classes of polystable objects), for M^α_L(H, V)"
+     },
+     "prerequisites": [
+      "target:8.1",
+      "roadmap:SchemeAndStackFoundations §1.18"
+     ],
+     "api": [
+      {
+       "name": "9.1 API 1",
+       "role": "API",
+       "statement": "Rees degeneration: a test pair gives a 𝔾_m-equivariant family from (E, φ) to its associated graded pair, an isotrivial degeneration when both ends are semistable."
+      },
+      {
+       "name": "9.1 API 2",
+       "role": "API",
+       "statement": "At an equality test pair the graded pair has degree ⟨α, λ⟩ along the central λ; its semistability is a hypothesis."
+      },
+      {
+       "name": "9.1 API 3",
+       "role": "API",
+       "statement": "Cited for GL_n adjoint: Jordan–Hölder filtrations whose graded pair is a direct sum of stable twisted Higgs bundles of slope μ (Lan14 §1, p. 4); such a sum is α-polystable, so every S-equivalence class contains an α-polystable pair. Uniqueness of its isomorphism class is not stated in the sources cited and is not a target; BCGGO24 Remark 6.6 concerns the S-equivalence of its GIT construction."
+      }
+     ],
+     "tests": [
+      {
+       "name": "9.1 Check 1",
+       "kind": "computation",
+       "statement": "On a curve of genus ≥ 1 the non-split extension W of O by O is semistable, not polystable, and S-equivalent to O ⊕ O through the extensions of class t·e."
+      }
+     ]
+    },
+    {
+     "id": "9.2",
+     "kind": "definition",
+     "name": "IsModuliOfSemistablePairs",
+     "statement": "A moduli space of α-semistable pairs is an algebraic space M over k with π : Pairs^{α-ss}_L(H, V) → M that is a categorical moduli space, uniform for flat base change, and induces for every algebraically closed K ⊇ k a bijection from S-equivalence classes of α-semistable pairs on X_K onto M(K).",
+     "hypotheses": [
+      "k a field"
+     ],
+     "locator": {
+      "source": "Lan14",
+      "where": "Theorem 1.1, printed p. 4; GGM09 §3.2, Theorem 3.4 and Remark 3.5, printed p. 25; BCGGO24 Remark 6.6, printed p. 40"
+     },
+     "prerequisites": [
+      "target:9.1",
+      "roadmap:SchemeAndStackFoundations §1.23",
+      "roadmap:SchemeAndStackFoundations §3.7"
+     ],
+     "api": [
+      {
+       "name": "9.2 API 1",
+       "role": "API",
+       "statement": "Unique up to unique isomorphism."
+      },
+      {
+       "name": "9.2 API 2",
+       "role": "compatibility",
+       "statement": "When S-equivalence is isomorphism, the predicate is IsCoarseModuliSpace together with IsUniform."
+      },
+      {
+       "name": "9.2 API 3",
+       "role": "API",
+       "statement": "Cited: existence over ℂ for connected G^ℝ (GGM09 Theorem 3.4, Remark 3.5), with points the S-equivalence classes of that construction (BCGGO24 Remark 6.6), not proved to agree with 9.1; and for GL_n Higgs sheaves as Λ-modules over bases of finite type over a universally Japanese ring (Lan14 Theorem 1.1)."
+      }
+     ],
+     "tests": [
+      {
+       "name": "9.2 Check 1",
+       "kind": "computation",
+       "statement": "GL₁ adjoint: pairs (M, φ) with deg M = α are stable, S-equivalence is isomorphism, and the moduli space is Pic^α_X × H⁰(L), the stack's 𝔾_m forgotten."
+      },
+      {
+       "name": "9.2 Check 2",
+       "kind": "degenerate",
+       "statement": "Compact G^ℝ: moduli of semistable H-torsors."
+      }
+     ]
+    }
+   ]
+  }
+ ],
+ "suppliers": [
+  {
+   "roadmap": "CoarseGeometryOfGroupsDictionary",
+   "sections": [
+    "§1.2",
+    "§1.4",
+    "§2.1",
+    "§2.2",
+    "§3.1",
+    "§3.2",
+    "§3.3",
+    "§4.1",
+    "§4.3"
+   ],
+   "what": "quasi-isometric embeddings, word length, cocompact/cobounded and metrically proper actions, Gromov hyperbolic spaces, Rips hyperbolicity of geodesic spaces, the Gromov boundary and bordification, hyperbolic groups and their boundaries"
+  },
+  {
+   "roadmap": "RealSemisimpleLieGroups",
+   "sections": [
+    "Conventions",
+    "§3.3",
+    "§4.2",
+    "§4.3",
+    "§4.4",
+    "§5.4",
+    "§5.5"
+   ],
+   "what": "restricted roots, Bruhat cells, standard parabolic and Levi subgroups, flag manifolds and dynamicalParabolic, maximal compact subgroups, vector-valued distance"
+  },
+  {
+   "roadmap": "LieGroups",
+   "sections": [
+    "§7.6",
+    "§7.7",
+    "§9.2",
+    "§9.4",
+    "§9.5"
+   ],
+   "what": "complexification of compact groups, CartanInvolution, IwasawaData, kakDecomposition"
+  },
+  {
+   "roadmap": "SurfaceGroupCharacterVarieties",
+   "sections": [
+    "§4.2",
+    "§5.1",
+    "§5.3"
+   ],
+   "what": "pointwise topology on Hom(Γ, G), real reductive data, Cartan-compatible realizations"
+  },
+  {
+   "roadmap": "ConvexAnalysisAndDuality",
+   "sections": [
+    "§1.1"
+   ],
+   "what": "supporting hyperplanes in finite dimension"
+  },
+  {
+   "roadmap": "CATZeroSpaces",
+   "sections": [
+    "§3.1",
+    "§6.1",
+    "§6.3"
+   ],
+   "what": "geodesically convex sets, convex subsets of CAT(0) spaces, the positive definite cone"
+  },
+  {
+   "roadmap": "SchemeAndStackFoundations",
+   "sections": [
+    "§1.15",
+    "§1.16",
+    "§1.18",
+    "§1.23",
+    "Layer 3",
+    "§3.3",
+    "§3.7"
+   ],
+   "what": "torsors, contracted products and pushforward, stacks, categorical/coarse/uniform moduli spaces, curves, degrees, Picard stacks"
+  },
+  {
+   "roadmap": "ReductiveGroups",
+   "sections": [
+    "§6.1",
+    "§7.3"
+   ],
+   "what": "reductive groups, parabolic subgroup schemes and Levi decompositions"
+  },
+  {
+   "roadmap": "SmoothBundlesConnections",
+   "sections": [
+    "B1.4"
+   ],
+   "what": "homogeneous spaces G/H as smooth manifolds"
+  }
+ ],
+ "consumers": [
+  {
+   "roadmap": "SurfaceGroupCharacterVarieties",
+   "what": "its Downstream consumers name a nonabelian Hodge and higher Teichmüller roadmap, which these definitions serve; no roadmap on main consumes them yet"
+  }
+ ],
+ "gaps": []
+}
