@@ -1,0 +1,25 @@
+{
+ "review": {
+  "status": "accepted",
+  "reviewer": "independent-review-PRREVIEW-AutomorphicFormsOnReductiveGroups~48",
+  "head": "6355df4799fa09f28ba091c419b1de039c1ac550",
+  "pr": 4629,
+  "folder": "AutomorphicFormsOnReductiveGroups",
+  "date": "2026-12-14",
+  "findings": 0,
+  "blocking": 0,
+  "corrections": 1,
+  "format_notes": 1,
+  "notes": "incremental re-review of 3 changed lines since 0c812c7: the changed Needs paragraph of §4.1 and the new Milne reference checked against the text (Remark 14.24(a) p. 285, 14.63 p. 299, Proposition 14.21 p. 284) and against ReductiveGroups §5.1 at this head; the previous C01 is repaired, the previous C02 (two supplier gaps inherited from main) is carried as a small correction; the seeded sample has no target in a changed passage; title and description read in full against the folder's change against main and found accurate for this roadmap (one format note); 7 cross-roadmap citations resolved; trial merges with the three other open pull requests changing the folder are clean here; automatic checks all passed, dependency check 0 problems, Suggested.lean elaborates with the single sorry warning.",
+  "text": "f99172336bb29506",
+  "supplier_gaps": "add",
+  "carried": {
+   "from": "6355df4799fa09f28ba091c419b1de039c1ac550",
+   "head": "6355df4799fa09f28ba091c419b1de039c1ac550",
+   "findings": 1,
+   "lines": 0,
+   "folders": [],
+   "corrections": true
+  }
+ }
+}
