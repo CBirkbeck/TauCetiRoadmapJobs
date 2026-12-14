@@ -1,0 +1,27 @@
+{
+ "review": {
+  "status": "accepted",
+  "reviewer": "independent-review-PRREVIEW-AutomorphicGaloisRepresentations~21",
+  "head": "ff481428ae341779616727817b9928bc307cb3ac",
+  "pr": 3027,
+  "folder": "AutomorphicGaloisRepresentations",
+  "date": "2026-12-14",
+  "findings": 0,
+  "blocking": 0,
+  "corrections": 3,
+  "format_notes": 1,
+  "notes": "review of the change against main: 6 changed lines since 0d4c554. Checked: the three re-citations of PhiGammaModulesAndIwasawaCohomology §6.4a (§0.5, §5.2, Layer 5 Dependencies) against that roadmap at this head and on main, with computed instances (Z_p(-1), trivial lattice at p=2, Delta at p=2); the other supplier citations of the changed sections on main; the live description against the head; the dependency check (0 problems); the automatic checks (all passed); elaboration of Suggested.lean (sorry the only warning). The seeded sample has no target in the changed or affected text. One small correction for three untouched passages the change leaves out of date, two for unaffected untouched text, one format note.",
+  "text": "bb8ce337781b3479",
+  "supplier_gaps": "add",
+  "carried": {
+   "from": "ff481428ae341779616727817b9928bc307cb3ac",
+   "head": "70effe6c107bf060df696948854c3b2e3dd9632d",
+   "findings": 1,
+   "lines": 6,
+   "folders": [
+    "AutomorphicGaloisRepresentations"
+   ],
+   "corrections": true
+  }
+ }
+}
