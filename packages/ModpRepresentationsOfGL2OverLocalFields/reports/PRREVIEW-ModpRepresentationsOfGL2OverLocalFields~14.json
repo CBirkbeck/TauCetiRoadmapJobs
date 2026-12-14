@@ -1,0 +1,25 @@
+{
+ "review": {
+  "status": "accepted",
+  "reviewer": "independent-review-PRREVIEW-ModpRepresentationsOfGL2OverLocalFields~14",
+  "head": "3c1951c54425e9a64ebfbbf3c1593a79be6e3e4b",
+  "pr": 5277,
+  "folder": "ModpRepresentationsOfGL2OverLocalFields",
+  "date": "2026-12-14",
+  "findings": 0,
+  "blocking": 0,
+  "corrections": 1,
+  "format_notes": 0,
+  "notes": "incremental re-review of 122 changed lines since 6dc83a9. Checked: the new §5.7 against BHHMS23 Prop. 2.4.3, Lemma 4.1.2, LLHL19 Cor. 2.3.5 and DL21 Prop. 2.15, with its three Checks and a fourth example recomputed (constituents, dimensions, Brauer characters); the four gap declarations replaced by citations of FiniteFlatGroupsAndIntegralPadicHodgeTheory R07.5.16-R07.5.18 and PadicLocalLanglandsForGL2Qp §6.13, each section opened and compared with its use; PadicLocalLanglandsForGL2Qp §4.12 and the consumer line for LocalGaloisDeformationRingsPartII §0.5; the seeded target §1.1 (CDN23 Prop. 1.17), the other fourteen seeded targets lying in unchanged text; the live title and description. Automatic checks all passed; dependency check 0 problems; Suggested.lean elaborates with 7 sorry warnings only. One small correction carried over (one inherited gap declaration, ext1-finite-length-into-compact-induction).",
+  "text": "d3c089e1be2c1123",
+  "supplier_gaps": "add",
+  "carried": {
+   "from": "3c1951c54425e9a64ebfbbf3c1593a79be6e3e4b",
+   "head": "3c1951c54425e9a64ebfbbf3c1593a79be6e3e4b",
+   "findings": 1,
+   "lines": 0,
+   "folders": [],
+   "corrections": true
+  }
+ }
+}
