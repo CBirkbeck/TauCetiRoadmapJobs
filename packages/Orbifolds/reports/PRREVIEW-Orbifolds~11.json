@@ -1,0 +1,17 @@
+{
+ "review": {
+  "status": "accepted",
+  "reviewer": "independent-review-PRREVIEW-Orbifolds~11",
+  "head": "36aec1b7930d12e17d34d5b146522217d9140afe",
+  "pr": 4352,
+  "folder": "Orbifolds",
+  "date": "2026-12-14",
+  "findings": 0,
+  "blocking": 0,
+  "corrections": 0,
+  "format_notes": 0,
+  "notes": "incremental re-review of 81 changed lines since 22651bd: all 81 lines came in by merging main (new §4.10 moved out of §4.3, §4.9 and Layer 4 Dependencies sentences, SmoothBundlesConnections citation spellings in §4.1, PROGRESS.md entry, generated STATUS.md); against main the folder still differs in two words. Checked: §4.3/§4.9/§4.10 needs order (no cycle), the three SmoothBundlesConnections citations at this head, the inbound citation of §4.10, title and description against the head, overlaps. No seeded-sample target lies in a changed passage. Automatic checks all passed; depcheck 0 problems; Suggested.lean elaborates with sorry the only warning.",
+  "text": "3d6dc70ee1a5ede4",
+  "supplier_gaps": "add"
+ }
+}
