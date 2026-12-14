@@ -1,0 +1,17 @@
+{
+ "review": {
+  "status": "accepted",
+  "reviewer": "independent-review-PRREVIEW-FractionalCalculusAndMittagLeffler~6",
+  "head": "6abb045a23e4281711ed9c88e624e6f659f50477",
+  "pr": 3470,
+  "folder": "FractionalCalculusAndMittagLeffler",
+  "date": "2026-12-14",
+  "findings": 0,
+  "blocking": 0,
+  "corrections": 1,
+  "format_notes": 0,
+  "notes": "incremental re-review of 63 changed lines since 3127435. Checked: the four small corrections of the previous review (all repaired); the changed integer-order rule riemannLiouvilleDeriv_natCast without the C^n hypothesis (rederived, instances n = 0 and f = |t-1|, elaborated signature read, one-tactic probe does not close); the rewritten prose target of 3.3 for the Laplace transform of the Riemann-Liouville derivative (route rederived, two instances computed; one small correction on the wording of the hypothesis on g); TauCeti.hasLaplace_deriv_of_primitive and Mathlib iteratedDeriv_succ' opened at the pins; the consumer bullet against the open head of FractionalIntegralsAndAbelIntegralEquations; the description against the head. Automatic checks rerun: all pass; Suggested.lean elaborates with 29 sorry warnings and no error; dependency check 0 problems; nothing changed outside the folder. No source text of the changed passages is readable (Diethelm, Gorenflo-Kilbas-Mainardi-Rogosin, both uncertified).",
+  "text": "b3b0534ce1cd41bc",
+  "supplier_gaps": "add"
+ }
+}
