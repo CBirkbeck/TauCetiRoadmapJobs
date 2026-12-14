@@ -71,7 +71,9 @@ the degree of `Art(x)` is the normalized valuation of x), so `‖Art(x)‖ = |x|
 `χ ∘ Art⁻¹` of `W_F` through Tau Ceti's `TauCeti.ClassFieldTheory.localWeilArtinEquiv`
 (characteristic 0) or the norm isomorphism of `W_ℝ^ab` with `ℝˣ`. An unramified χ with
 `χ(ϖ) = z` gives value `z` at arithmetic Frobenius; the geometric normalization of Haines §4 gives
-`z⁻¹`.
+`z⁻¹`. At an infinite place of a number field the arithmetic global normalization composes the
+archimedean identification with `x ↦ x⁻¹`: it sends x to the class that `W_ℝ^ab ≅ ℝˣ` (or
+`W_ℂ = ℂˣ`) sends to `x⁻¹`, as the last Check of §0.1 computes; §7.3 uses it.
 
 **Dual group and L-group.** Ĝ is the pinned dual group of ReductiveGroupsPartII §RG2.5.1 over `ℤ`,
 taken over `ℂ`, with the pinned Galois action `μ̂_G`; `Ĝ(ℂ)` carries Tau Ceti's point topology
@@ -133,10 +135,16 @@ ClassFieldTheory Layer 9.
   `N(j) = −1`, and `‖j·2‖ = 4`.
 - Non-example: `w ↦ |Art⁻¹(w)|_F` for the arithmetic Artin map takes the value `q⁻¹` at arithmetic
   Frobenius, so it is the inverse of the norm used here.
-- At the real place the dictionary goes the other way: the norm of `W_ℝ` is `|·|_ℝ` composed with
-  `N : W_ℝ → ℝˣ`, which induces `W_ℝ^ab ≅ ℝˣ`, so `‖·‖` corresponds to `|·|_ℝ`, while at a
-  nonarchimedean place the arithmetic Artin map makes it correspond to `|·|_F⁻¹`. A uniform rule
-  `‖w‖ = |x|_F⁻¹` for w the image of x would give `‖2‖ = 1/4` on `W_ℂ ⊂ W_ℝ` instead of `4`.
+- At a real place of a number field the norm of `W_ℝ` is `|·|_ℝ` composed with `N : W_ℝ → ℝˣ`,
+  which induces `W_ℝ^ab ≅ ℝˣ`; its inverse is the real component of the geometric global reciprocity
+  map, which sends uniformizers to geometric Frobenius elements. The arithmetic one, whose
+  nonarchimedean components are the arithmetic Artin maps, sends `x ∈ ℝˣ` to
+  the class on which N takes the value `x⁻¹`, so that `‖·‖` corresponds to `|·|_v⁻¹` at every place.
+  Witness: the principal idele `2 ∈ ℚˣ` has trivial image under a reciprocity map on `𝔸_ℚˣ/ℚˣ`, and
+  the norms of the images of its components are `2` at `p = 2`, `1` at odd p and `1/2` at the real
+  place, with product 1. Pairing the arithmetic Artin maps with the class on which N takes the value
+  x would give `2` at the real place and the product 4, so that pairing is the family of components
+  of no reciprocity map (§7.3).
 
 ### 0.2 The Langlands group and the Weil–Deligne group
 
@@ -303,8 +311,9 @@ an isomorphism with `ψ⁻¹ ∘ σ(ψ) = Ad(b)`; isomorphisms are pairs `(f, g)
 - A pure inner twist gives an extended pure one: a class of `H¹(F, G)` is inflated from
   `H¹(Gal(F^nr/F), G(F^nr))` by Steinberg's theorem, and `z ↦ z(σ)` lands in the basic classes
   with Newton point 0 (Kottwitz, *B(G) for all local and global fields*, §1.3.3, p. 3).
-- If `Z(G)` is connected, every inner twist underlies an extended pure one (BunGAndNewtonStrata
-  §1.44).
+- If `Z(G)` is a torus, every inner twist underlies an extended pure one (BunGAndNewtonStrata
+  §1.44). In characteristic p a connected centre need not be a torus (`μ_p` is connected), and
+  connectedness alone does not suffice (second Check below).
 
 *Needs:* §1.1; §1.2; BunGAndNewtonStrata §0.6, §1.11, §1.12, §1.13, §1.18, §1.44;
 ReductiveGroupsPartII §RG2.1.1 (*steinberg-quasi-split*).
@@ -314,7 +323,9 @@ ReductiveGroupsPartII §RG2.1.1 (*steinberg-quasi-split*).
 - For `GL₂` and b the simple isocrystal of slope `1/2`, `J_b = D^×` (BunGAndNewtonStrata §1.13), so
   `D^×` underlies an extended pure inner twist of `GL₂` though not a pure one.
 - For `SL₂`, `B(SL₂)_basic ≅ π₁(SL₂)_Γ = 0`, so `SL₁(D)` underlies no extended pure inner twist of
-  `SL₂`: the centre of `SL₂` is not connected.
+  `SL₂`: the centre `μ₂` of `SL₂` is not a torus. Over `F = 𝔽₂((t))` this centre is connected
+  (its coordinate ring `F[x]/(x − 1)²` has one point) while `H¹(F, PGL₂)` still has two elements
+  and `B(SL₂)_basic` one, so a hypothesis "`Z(G)` connected" would make the bullet above false.
 - For `G = G_m` over `ℚ₃`, `ψ = id` and `b₁ = 1`, `b₂ = 4`: both have valuation 0, hence the same
   class in `B(G_m) = ℤ`, and Lang's theorem on `O_F̆ˣ` gives `g ∈ O_F̆ˣ` with `g σ(g)⁻¹ = 4`, so the
   two triples are isomorphic. A definition with conjugators in `G(F^nr)` would separate them: such a
@@ -390,7 +401,8 @@ pp. 10–11, and §3.2, p. 12).
   (Tate's theorem); local duality computes `H²(Γ, u_{E/F,n}) ≅ ℤ/(n, [E:F])`; for `H¹`, Shapiro's
   lemma identifies `H¹(Γ, Res_{E/F}μ_n)` with `Eˣ/Eˣⁿ`, and norm groups of large extensions lie in
   `n`-th powers by local existence.
-- `Hom(u_{E/F,n}, Z)^Γ ≅ Hom(μ_n, Z)^{N_{E/F}}` for finite multiplicative Z (Kaletha, (3.3), p. 10).
+- `Hom(u_{E/F,n}, Z)^Γ ≅ Hom(μ_n, Z)^{N_{E/F}}` for finite multiplicative Z split over E, so that
+  `Gal(E/F)` acts on `Hom(μ_n, Z)` and its norm is defined (Kaletha, (3.3), p. 10).
 
 *Needs:* ArithmeticGaloisDuality §R02.1.2 (Tate's inverse-limit theorem), §R02.1.5 (continuous
 extensions classified by `H²`, automorphisms by `Z¹`), §R02.4.2 (local terms, archimedean included);
@@ -805,9 +817,9 @@ component and component group); ReductiveGroupsPartII §RG2.5.2 (*dual-centre-an
 Define an L-parameter φ (or a continuous homomorphism of `W_F` into `ᴸG` over `W_F`) to be
 tempered if the `Ĝ(ℂ)`-coordinate of `φ(W_F)` is relatively compact, with no condition on
 `SL₂(ℂ)` (Arthur, *The endoscopic classification*, outline §1, p. 3; Borel, §10), and essentially
-tempered if its image in `Ĝ_ad(ℂ)` is relatively compact. Prove, by the route below, that φ is
-essentially tempered exactly when `a·φ` is tempered for some continuous 1-cocycle
-`a : W_F → Z(Ĝ)(ℂ)`.
+tempered if the image in `Ĝ_ad(ℂ)` of the `Ĝ(ℂ)`-coordinate of `φ(W_F)` is relatively compact.
+Prove, by the route below, that φ is essentially tempered exactly when `a·φ` is tempered for some
+continuous 1-cocycle `a : W_F → Z(Ĝ)(ℂ)`.
 
 - Proof route: the composite with `Ĝ → Ĝ/Ĝ_der`, a torus, splits as a bounded cocycle times a
   cocycle valued in the positive real points, a decomposition preserved by the finite Galois action;
@@ -1088,8 +1100,14 @@ p. 10; Arthur, *The endoscopic classification*, §1.4 of the monograph).
 
 For a place v define the localization `ψ_v = ⊕ ℓ_i (φ_{μ_{i,v}} ⊠ ν_{b_i})`, where `φ_{μ_{i,v}}` is
 the L-parameter of `μ_{i,v}` given by `rec` (SmoothRepresentationsOfLocalGroups SR.5.2) at finite
-places and `recGL` (AutomorphicFormsOnReductiveGroups §2.5) at infinite places, converted by §3.2
-(Mok, §2.3, p. 18; Arthur, outline §2, p. 6).
+places, converted by §3.2, and at infinite places the contragredient
+`recGL(μ_{i,v})^∨ = recGL(μ_{i,v}^∨)` of the parameter given by `recGL` of
+AutomorphicFormsOnReductiveGroups §2.5 (Mok, §2.3, p. 18; Arthur, outline §2, p. 6). The
+contragredient matches the normalizations: `rec` uses the arithmetic Artin map, while `recGL` pulls
+characters back along the archimedean identification of the Conventions, which belongs to the
+geometric normalization; the arithmetic one composes it with `x ↦ x⁻¹` (§0.1). Under the
+geometric normalization at every place (uniformizers to geometric Frobenius, `recGL` itself at the
+infinite places) the localization is the family `(ψ_v^∨)`.
 
 - `ψ_v ∈ Ψ⁺(GL_N)` and it is self-dual (resp. conjugate self-dual), because both correspondences
   commute with contragredients.
@@ -1102,18 +1120,28 @@ places and `recGL` (AutomorphicFormsOnReductiveGroups §2.5) at infinite places,
   constituents have the type of the constituent, which the classifications of
   EndoscopicTransferAndUnitaryTraceComparison §§11.0d–11.0e and §§11.0g–11.0h supply.
 
-*Needs:* §7.2; §6.1; §3.2; SmoothRepresentationsOfLocalGroups SR.5.2;
+*Needs:* §7.2; §6.1; §3.2; §0.1; SmoothRepresentationsOfLocalGroups SR.5.2;
 AutomorphicFormsOnReductiveGroups §2.5; EndoscopicTransferAndUnitaryTraceComparison §§11.0d–11.0e,
 §§11.0g–11.0h.
 
 **Checks.**
 
-- For `ψ = χ` a unitary Hecke character, `ψ_v` is the character `χ_v ∘ Art⁻¹` of `W_{F_v}`, the
-  Artin map sending a uniformizer to an arithmetic Frobenius as in the normalization of `rec` in
-  SmoothRepresentationsOfLocalGroups SR.5.2.
+- For `ψ = χ` a unitary Hecke character, `ψ_v` is the character `χ_v ∘ Art⁻¹` of `W_{F_v}` at a
+  finite place, the Artin map sending a uniformizer to an arithmetic Frobenius as in the
+  normalization of `rec` in SmoothRepresentationsOfLocalGroups SR.5.2, `χ_v⁻¹ ∘ N` at a real
+  place and `χ_v⁻¹` on `W_ℂ = ℂˣ` at a complex place. For `χ = |·|_𝔸^{it}` with real `t ≠ 0` this
+  is `‖·‖^{−it}` at every place. Taking `recGL(χ_v) = ‖·‖^{it}` at the real places would join the
+  finite components of χ to the infinite components of `χ^∨`, and a continuous character of
+  `𝔸_Fˣ/Fˣ` is determined by its finite components (`Fˣ·𝔸_{F,f}ˣ` is dense in `𝔸_Fˣ`).
 - Nothing in the definition bounds `ψ_v`: if a cuspidal μ on `GL₂` had at v the complementary-series
   component `Ind(|·|^β, |·|^{−β})`, `0 < β < 1/2`, then `ψ_v = ‖·‖^β ⊕ ‖·‖^{−β}`, which is not
   bounded. Localizations are therefore taken in `Ψ⁺`, which needs no Ramanujan bound.
+- The contragredient at the infinite places changes no `ψ_v` of a symplectic or orthogonal group,
+  whose constituents are self-dual or occur with their duals, but it changes those of unitary
+  groups. For E imaginary quadratic over `ℚ` and a Hecke character χ of E with `χ χ^c = 1` and
+  `χ_∞(z) = (z/z̄)^k`, `k ≠ 0`, the localization at the infinite place is `(z/z̄)^{−k}` on
+  `W_ℂ = ℂˣ`, while `recGL(χ_∞) = (z/z̄)^k`; the two differ, `ψ_v^∨ ≅ ψ_v^c` being in general
+  not `ψ_v`.
 
 ### Examples
 
@@ -1267,8 +1295,8 @@ partial Euler products), §§AL.3.6.1 and AL.3.6.3 (the simple pole of the parti
 
 §0.6 (`B(G)`), §1.11 (classification by Newton point and κ, and `B(G)_basic ≅ π₁(G)_Γ`), §1.12
 (decent representatives), §1.13 (`J_b`), §1.18 (basic classes, and the unique basic class with a
-given κ), §1.44 (connected-centre surjectivity), over nonarchimedean local fields of any
-characteristic.
+given κ), §1.44 (surjectivity onto `H¹(F, G_ad)` when `Z(G)` is a torus), over nonarchimedean
+local fields of any characteristic.
 
 ### From TauCetiRoadmap.ArithmeticGaloisDuality and TauCetiRoadmap.ClassFieldTheory
 
