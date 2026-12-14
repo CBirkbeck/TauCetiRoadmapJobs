@@ -1,0 +1,17 @@
+{
+ "review": {
+  "status": "accepted",
+  "reviewer": "independent-review-PRREVIEW-CrystallineCohomology~27",
+  "head": "bdfdddf970240ac3437fc642177777f26aa42da4",
+  "pr": 4856,
+  "folder": "CrystallineCohomology",
+  "date": "2026-12-14",
+  "findings": 0,
+  "blocking": 0,
+  "corrections": 0,
+  "format_notes": 1,
+  "notes": "incremental re-review of 52 changed lines since a2703e5: the change is the generated STATUS.md and PROGRESS.md only, identical to main's; README.md and Suggested.lean unchanged, so no statement, citation or declaration changed and no seeded sample target falls in changed text. Checked: the previous review's one format note (unchanged, carried as N01); the title and the whole description against this head (149 = 128 + 21; 51 README and 8 Lean files; the unit table's CR.7.4; the citations of CR.5.3, CR.7.1, CR.7.3, CR.7.4 by ShimuraCompactifications and ShimuraVarietiesPartII); the STATUS file's citation of DerivedDeRhamCohomology PD.6; the CR.7.4 Frobenius Check recomputed for p = 2, 3; the overlap facts (clean trial merge with the other open revision); depcheck 0 problems; the automatic checks all passed; Suggested.lean elaborates with its two sorry warnings only.",
+  "text": "ff1fd5f0428154ea",
+  "supplier_gaps": "add"
+ }
+}
