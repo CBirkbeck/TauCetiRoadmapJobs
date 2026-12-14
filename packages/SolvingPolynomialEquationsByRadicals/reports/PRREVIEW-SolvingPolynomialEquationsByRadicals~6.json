@@ -1,0 +1,17 @@
+{
+ "review": {
+  "status": "accepted",
+  "reviewer": "independent-review-PRREVIEW-SolvingPolynomialEquationsByRadicals~6",
+  "head": "4c6d6c33cfb0e729b17ceb62ca88994de766afce",
+  "pr": 4777,
+  "folder": "SolvingPolynomialEquationsByRadicals",
+  "date": "2026-12-14",
+  "findings": 0,
+  "blocking": 0,
+  "corrections": 0,
+  "format_notes": 1,
+  "notes": "incremental re-review of 30 changed lines since 9964dca. Checked: the three previous remarks (C01, C02, N01) are repaired; the inclusion statement of 3.2 without the hypothesis on B recomputed on four instances, its new negative control and its route; the Tau Ceti Kummer declarations it uses opened at the pin; Suggested.lean elaborates with 19 sorry warnings and nothing else; #check of the changed theorem agrees with the README; a one-tactic probe does not close it; dependency check 0 problems; automatic checks all passed; nothing changed outside the folder against the base; the pull request text is not made wrong by the change. The seeded sample falls in the changed passages only at 3.2 and 5.1: the qualifiers added to the Lang and Stewart locators could not be read (no legal copy); Milne's footnote 6 was read in the previous review. One format note (a 116-character docstring line).",
+  "text": "7674db7fe0102a70",
+  "supplier_gaps": "add"
+ }
+}
