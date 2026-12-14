@@ -1,0 +1,17 @@
+{
+ "review": {
+  "status": "accepted",
+  "reviewer": "independent-review-PRREVIEW-ReductiveGroups~160",
+  "head": "1664d81a7568ef0b2acf3d9a35e55e0044345871",
+  "pr": 6318,
+  "folder": "ReductiveGroups",
+  "date": "2026-12-14",
+  "findings": 0,
+  "blocking": 0,
+  "corrections": 3,
+  "format_notes": 3,
+  "notes": "review of the change against main: 65 changed lines since 7466abf. The change is one new unit, §9D.10 (inner twists over an arbitrary field), at the end of Layer 9D. It adds no list line, leaves Suggested.lean unchanged and changes nothing outside the folders the pull request names. Checked by computation: the cocycle, equivalence and composition identities, the bijection with H1(F, G_ad), both halves of the quasi-split-form route, and the four tests (GL2 over Q_p and F2((t)), tori, U(n) for n = 1 and 2, SL_2 over F2(t)^sep). Cited sections resolved on main: SchemeAndStackFoundations 1.13-1.16 and ModularCurves 0.5; the exact sequence of torsor classes the route uses is SchemeAndStackFoundations 2.3, which is not cited (C02). Ownership: EndoscopicTransferAndUnitaryTraceComparison 1.6 states the characteristic-zero case and ReductiveGroups, as its supplier, is the owner (C03). The open pull request #3027 adds a different 9D.10 (C01). Closest roadmaps read, none shared. Wording compared with conrad-rgs 7.2 (Props 7.2.2, 7.2.11, 7.2.12): independent. The seeded sample lies outside the changed text and was not re-verified. Automatic checks all passed; depcheck 26 roadmaps, 116 edges, 0 problems; lake env lean on Suggested.lean exits 0 with 13 sorry warnings only.",
+  "text": "1e3fc8c2aa89e1d3",
+  "supplier_gaps": "add"
+ }
+}
