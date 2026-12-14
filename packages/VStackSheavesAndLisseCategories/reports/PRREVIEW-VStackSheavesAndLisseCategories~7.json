@@ -1,0 +1,28 @@
+{
+ "review": {
+  "status": "accepted",
+  "reviewer": "independent-review-PRREVIEW-VStackSheavesAndLisseCategories~7",
+  "head": "84083f481ba71502708ea04e786e2fb93fc6513c",
+  "pr": 4629,
+  "folder": "VStackSheavesAndLisseCategories",
+  "date": "2026-12-14",
+  "findings": 0,
+  "blocking": 0,
+  "corrections": 3,
+  "format_notes": 0,
+  "notes": "review of the change against main: 16 changed lines since 66d1f26. Checked: the eight changed supplier citations (VectorBundlesAndIsocrystals §3.1, §4.3, §6.1; AdicCoefficientsAndComparisons §§L0.1-L0.3) resolved at this head with the statements used; 44 cross-roadmap citations of the changed sections; 7 FS locators against the text; the seeded sample lies outside the changed lines; automatic checks pass, depcheck 0 problems, Suggested.lean elaborates with sorry warnings only. Three small corrections: the branch tip 8c83ce8 moves the slope-dependent vanishing unit out of §6.1 while this folder still cites §6.1; six Layer 2 citations left at layer level; untouched FS page count. One question for the author.",
+  "text": "4994691918706cc5",
+  "supplier_gaps": "add",
+  "carried": {
+   "from": "84083f481ba71502708ea04e786e2fb93fc6513c",
+   "head": "28d0c0a513f43308404d05913df5115ada7fc33d",
+   "findings": 2,
+   "lines": 8,
+   "folders": [
+    "VStackSheavesAndLisseCategories"
+   ],
+   "corrections": true,
+   "onto": "8c83ce8757b7a354ca2aa57f429da31fd10cdcfe"
+  }
+ }
+}
