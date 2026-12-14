@@ -1,0 +1,17 @@
+{
+ "review": {
+  "status": "accepted",
+  "reviewer": "independent-review-PRREVIEW-FiniteDifferenceStabilityAndMethodOfLines~8",
+  "head": "89726ef17ae0fbb9464156e8a7a212121ae12ee8",
+  "pr": 6217,
+  "folder": "FiniteDifferenceStabilityAndMethodOfLines",
+  "date": "2026-12-14",
+  "findings": 0,
+  "blocking": 0,
+  "corrections": 0,
+  "format_notes": 1,
+  "notes": "review of the change against main: 49 changed lines since a1b4c2c; checked that the previous review's finding (deprecated alias in a #check) and its two small corrections are repaired; checked the new pseudospectrum definition (README 2.1 and Suggested.lean), the reworded zero-space Check, the two current Mathlib names in 5.1, 5.2 and the supplier contracts at the pin, the new reference, every Layer 2 statement and Check that uses the definition (adversarial table with computed values), [BöS, (1)] against the arXiv text, the supplier citations of the changed and affected sections, and the description; a Lean probe proves the parsing, emptiness for eps <= 0 and equality with the residual set in finite dimension; Suggested.lean elaborates with 48 sorry warnings and no other warning or error; dependency check 0 problems; overlap with the closest roadmaps: nothing shared; automatic checks all passed; TE, Is and GKO could not be read (locators unchanged); one format note (year of the new reference)",
+  "text": "5c743aa67e11ca05",
+  "supplier_gaps": "add"
+ }
+}
