@@ -1,0 +1,31 @@
+{
+ "review": {
+  "status": "accepted",
+  "reviewer": "independent-review-PRREVIEW-ArithmeticStatisticsPartII~14",
+  "head": "87bbd459a37d3a8558f0f0cb1080aa90adcc8772",
+  "pr": 4629,
+  "folder": "ArithmeticStatisticsPartII",
+  "date": "2026-12-14",
+  "findings": 0,
+  "blocking": 0,
+  "corrections": 1,
+  "format_notes": 0,
+  "notes": "incremental re-review of 0 changed lines since ff785d3. Checked: the folder is identical to the head previously reviewed (one line against main, §1.7 citing EllipticCurves §8.1); the pull request's title and description against this head (single-section citation sentence, EllipticCurves 8 → 7 sections, 87 READMEs, shared-folder entry with #5417), nothing contradicted or left unstated for this folder; cited sections EllipticCurves §8.1 and ArithmeticStatisticsPartI §0.4 resolved at this head; adversarial rows recomputed on (A,B) = (0,64); automatic checks all passed (note: bare import Mathlib); depcheck 0 problems; Suggested.lean elaborates with nine sorry warnings only. One small correction carried on untouched text (variable-change naturality cited to EllipticCurves Layers 6–7, which do not state it).",
+  "text": "f99172336bb29506",
+  "supplier_gaps": "add",
+  "carried": {
+   "from": "87bbd459a37d3a8558f0f0cb1080aa90adcc8772",
+   "head": "5eb5121d8dadbb424eeeb178ee3924fe37f4344a",
+   "findings": 1,
+   "lines": 26,
+   "folders": [
+    "ArithmeticStatisticsPartII"
+   ],
+   "corrections": true
+  },
+  "rewrote": {
+   "from": "9e4c220fd2c38c1d",
+   "to": "f99172336bb29506"
+  }
+ }
+}
