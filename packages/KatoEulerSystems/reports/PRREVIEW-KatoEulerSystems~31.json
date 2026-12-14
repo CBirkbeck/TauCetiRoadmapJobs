@@ -1,0 +1,17 @@
+{
+ "review": {
+  "status": "accepted",
+  "reviewer": "independent-review-PRREVIEW-KatoEulerSystems~31",
+  "head": "5a55bde36d3c4b2972a4caa348d96519c51596bd",
+  "pr": 5277,
+  "folder": "KatoEulerSystems",
+  "date": "2026-12-14",
+  "findings": 0,
+  "blocking": 0,
+  "corrections": 0,
+  "format_notes": 1,
+  "notes": "review of the change against main: 72 changed lines since 0d4c554. Checked: the new section 4.10 (statement, proof, four Checks, computed at r = k-1 with N zero and nonzero, at k = 2 for a split multiplicative curve, and the dimension count over E), its citation from 7.9, the added Dependencies, consumer, Scope and contract sentences; 13 supplier citations resolved at this head; Kato Proposition 14.12, 14.13, (14.10.1), (14.10.5) and Theorem 14.2 read at their locators (7.9 is the sampled target in an affected passage); previous format note N02 repaired, N01 carried; record comparison against the merge base (no layer or item removed); automatic checks all passed; dependency check 0 problems; Suggested.lean elaborates with sorry as the only warning; title and description read against this head.",
+  "text": "05825fe7714f9a88",
+  "supplier_gaps": "add"
+ }
+}
