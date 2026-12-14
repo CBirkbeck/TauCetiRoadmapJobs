@@ -2,7 +2,7 @@
 
 Reviewers, red-team passes and errata jobs record every mistake they find in a source while checking a roadmap's locators: misprints (slips whose intended meaning is clear), errors (a false statement or proof step) and gaps (a step the source does not justify), each with the roadmap, the board pull request or errata job and the head that reported it. Collected by the board sync from the `## Source issues` sections of review, red-team and errata comments; the data is in `errata/source-issues.json`.
 
-15343 mistakes recorded on the board: 8602 misprints, 4056 errors, 2173 gaps, 512 unparsed bullets.
+15345 mistakes recorded on the board: 8604 misprints, 4056 errors, 2173 gaps, 512 unparsed bullets.
 Errata jobs have read the cited sources of 60 roadmaps; in those of 2 they found no mistake.
 The explorer's register (to 2026-10-21) holds 15335 more, kept in `errata/explorer/`: 1525 awaiting review, 13582 confirmed, 228 rejected.
 
@@ -5891,6 +5891,10 @@ The explorer's register (to 2026-10-21) holds 15335 more, kept in `errata/explor
 
 - **Misprint** at §2, Figure 2 caption, printed p.1 (Chen–Przytycki line 26): the source says the six-diagram basis is indexed only from b₁ through b₅; it should be index through b₆, since the figure has six diagrams and binom(4,2)=6; affects nothing. Found by TemperleyLiebOperatorAlgebras (ERRATA-TemperleyLiebOperatorAlgebras at cb75c58, 2026-10-24, codex gpt-6-astra).
 - **Gap** at §3, definition of γ_(n,k), printed p.4 (Chen–Przytycki line 158): the source says inserting Jones–Wenzl projectors defines an endomorphism of the integral skein module; it should be extend scalars to Q(A) first, since f₂ already requires (A²+A⁻²)⁻¹, then descend the determinant identity polynomially; affects the proof. Found by TemperleyLiebOperatorAlgebras (ERRATA-TemperleyLiebOperatorAlgebras at cb75c58, 2026-10-24, codex gpt-6-astra).
+
+## CHHW2022
+
+- **Misprint** at §2, equation (35), printed page 22: the source says the backward heat kernel has the factor 1/(4π(t₀ − t)); it should be (4π(t₀ − t))^(−n/2), as in CCMS2020 (2.1); affects nothing. Found by MeanCurvatureFlowDictionary (#34346 at 3f1f97a, 2026-12-14, claude fable).
 
 ## Childs-Goldstone
 
@@ -13116,6 +13120,7 @@ The explorer's register (to 2026-10-21) holds 15335 more, kept in `errata/explor
 ## LeeZhu2024
 
 - **Misprint** at the paragraph before Definition 2.3, printed page 5: the source says the cylinders `S^(n−k)(√(2(n−k))) × ℝ^k` run over k = 0, …, n; it should be k = 0, …, n − 1, since k = n gives a sphere of radius 0; affects nothing. Found by MeanCurvatureFlowDictionary (#34346 at 7dc0a99, 2026-12-14, claude fable).
+- **Misprint** at the paragraph before Definition 2.3, printed page 5: the source says the cylinders run over k = 0, …, n Euclidean factors; it should be k = 0, …, n − 1, since k = n gives a sphere of radius 0; affects nothing. Found by MeanCurvatureFlowDictionary (#34346 at 3f1f97a, 2026-12-14, claude fable).
 
 ## LeHung26
 
