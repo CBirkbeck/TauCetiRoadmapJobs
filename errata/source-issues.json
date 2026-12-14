@@ -247691,10 +247691,26 @@
    "reported": "2026-12-14",
    "reporter": "claude fable",
    "comment": "https://github.com/TauCetiProject/TauCetiRoadmapJobs/pull/34357#issuecomment-7710687865"
+  },
+  {
+   "kind": "error",
+   "source": "kaletha-rigid-isocrystals",
+   "locator": "§4, p. 13",
+   "says": "the quotient of `S_φ` by the image of `[S_φ ∩ Ĝ_sc]°` differs from `S_φ/[S_φ ∩ Ĝ_der]°` when `Z(G)` is disconnected",
+   "should": "they coincide, the image being `(S_φ ∩ Ĝ_der)°`",
+   "affects": "nothing",
+   "note": "",
+   "roadmap": "LanglandsParametersAndPacketsDictionary",
+   "job": "REV-PKG-LanglandsParametersAndPacketsDictionary~2",
+   "board_pr": 34373,
+   "head": "a815dee",
+   "reported": "2026-12-14",
+   "reporter": "claude fable",
+   "comment": "https://github.com/TauCetiProject/TauCetiRoadmapJobs/pull/34373#issuecomment-7711051477"
   }
  ],
- "scanned_to": "2026-12-14T19:07:54Z",
- "updated": "2026-12-14T19:11:12Z",
+ "scanned_to": "2026-12-14T19:21:04Z",
+ "updated": "2026-12-14T19:29:41Z",
  "covered": [
   {
    "job": "ERRATA-TemperleyLieb",
