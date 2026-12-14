@@ -1,0 +1,28 @@
+{
+ "review": {
+  "status": "accepted",
+  "reviewer": "independent-review-PRREVIEW-CongruenceModulesOfThetaLifts~22",
+  "head": "84083f481ba71502708ea04e786e2fb93fc6513c",
+  "pr": 4629,
+  "folder": "RiemannHypothesisForDirichletLFunctions/CongruenceModulesOfThetaLifts",
+  "date": "2026-12-14",
+  "findings": 0,
+  "blocking": 0,
+  "corrections": 1,
+  "format_notes": 1,
+  "notes": "review of the change against main: 8 changed lines since 66d1f26. Checked: the four re-pointed citations of AutomorphicGaloisRepresentationsPartII (§§AG2.0.4, AG2.3.6, AG2.5.4, and AG2.6.3 behind the remaining layer citation) read on main and at the head, with the Frobenius, reciprocity and Hodge-Tate conventions recomputed against 7.4 (1) and 7.5 (1); the [FormalProof] declarations named in the two changed Needs blocks exist; of the seeded sample only 7.4 and 7.5 fall in the change. Automatic checks all passed; dependency check 0 problems; Suggested.lean (no declarations) elaborates with exit 0; no change outside the pull request's own folders; no conflict in this README with the other open revision. The previous review's small correction (two layer citations for a single section against the description's sentence) is not repaired and is raised again as C01; one format note on untouched text.",
+  "text": "498b41328b89e2f2",
+  "supplier_gaps": "add",
+  "carried": {
+   "from": "84083f481ba71502708ea04e786e2fb93fc6513c",
+   "head": "89cbc04fcf1881408d72c9953f36a2f97e681e36",
+   "findings": 1,
+   "lines": 6,
+   "folders": [
+    "RiemannHypothesisForDirichletLFunctions/CongruenceModulesOfThetaLifts"
+   ],
+   "corrections": true,
+   "onto": "7152a30411ce59793d59681b7f2d7a2bbda345bb"
+  }
+ }
+}
