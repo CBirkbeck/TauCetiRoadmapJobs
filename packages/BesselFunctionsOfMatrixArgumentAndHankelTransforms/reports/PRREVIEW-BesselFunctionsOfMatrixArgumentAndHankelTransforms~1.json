@@ -1,0 +1,17 @@
+{
+ "review": {
+  "status": "needs_changes",
+  "reviewer": "independent-review-PRREVIEW-BesselFunctionsOfMatrixArgumentAndHankelTransforms~1",
+  "head": "8463e73616d6f3df7c983595956f92b275ff5d2f",
+  "pr": 6102,
+  "folder": "BesselFunctionsOfMatrixArgumentAndHankelTransforms",
+  "date": "2026-12-14",
+  "findings": 2,
+  "blocking": 2,
+  "corrections": 5,
+  "format_notes": 1,
+  "notes": "Full review. All 15 sampled targets and the 17 Lean statements recomputed (scalar case m = 1 by hand; m = 2 in both fields in pure Python with exact zonal polynomials: first-kind values, Bessel-system residuals, binomial coefficients, Laguerre values, rectangles, generating function, orthogonality and Fischer norms; right sides of the Laplace, Mellin, Hankel and Fourier Checks by hand). Findings: the Schur-lemma step of the Fischer-norm route in 5.3 uses the unitary group, under which the spaces P_kappa are not irreducible (P2); Sonine's integral is named in the Summary, statable at the pins (scratch statement elaborated) and absent from Suggested.lean (P2). No stated theorem was found false. 53 supplier citations resolved at the five open supplier heads and on main; the 38 copied definitions agree with the suppliers' files. One-tactic probe closes none of the 17 theorems. Dependency check: 0 problems. Automatic checks all passed. None of the four sources (Herz, Faraut-Koranyi, Muirhead, Terras) could be read legally, so no locator was verified and wording and arrangement were not compared; the Monte Carlo and quadrature Checks at m = 2 were not rerun.",
+  "text": "56c40c5cd1d68817",
+  "supplier_gaps": "add"
+ }
+}
