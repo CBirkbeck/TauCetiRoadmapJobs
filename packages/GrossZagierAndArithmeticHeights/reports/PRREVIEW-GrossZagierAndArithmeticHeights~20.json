@@ -1,0 +1,17 @@
+{
+ "review": {
+  "status": "accepted",
+  "reviewer": "independent-review-PRREVIEW-GrossZagierAndArithmeticHeights~20",
+  "head": "17bb72ade3fdd06af3e9a8d3fa5aed65fbe31c8a",
+  "pr": 6292,
+  "folder": "GrossZagierAndArithmeticHeights",
+  "date": "2026-12-14",
+  "findings": 0,
+  "blocking": 0,
+  "corrections": 1,
+  "format_notes": 2,
+  "notes": "review of the change against main: 49 changed lines since c50442c. Checked the new sections 6.19a (Borcherds regularized integral) and 6.19b (regularized theta lift and its raised variant), the new dependence of 6.20a(e) on 6.19b, and the edited build guide, Layer 6 Dependencies, Downstream consumers, Scope, supplier contracts and References. All Checks recomputed (pi/3, -8 pi for j - 744, regulator shift, Weil-type sign, raised constant terms); Bor98 section 6 / Theorem 13.3 and BEY 1.2, 3.1, (5.1) locators read at the source; 9 library declarations opened at the pins; 30 cross-roadmap citations resolved, 21 of them in the Needs line of 6.20a (one points to Metaplectic 4.5 where 4.7 states the fact: small correction). Seeded sample lies outside the change (0.4 spot-checked). Depcheck 0 problems; Suggested.lean (unchanged) elaborates with sorry only; worker gate all passed. No other owner of the objects on main or in open pull requests.",
+  "text": "fd37f8e03c0a0ed9",
+  "supplier_gaps": "add"
+ }
+}
