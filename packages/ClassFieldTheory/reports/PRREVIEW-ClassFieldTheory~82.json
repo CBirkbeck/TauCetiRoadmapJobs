@@ -1,0 +1,28 @@
+{
+ "review": {
+  "status": "accepted",
+  "reviewer": "independent-review-PRREVIEW-ClassFieldTheory~82",
+  "head": "17bb72ade3fdd06af3e9a8d3fa5aed65fbe31c8a",
+  "pr": 6292,
+  "folder": "ClassFieldTheory",
+  "date": "2026-12-14",
+  "findings": 0,
+  "blocking": 0,
+  "corrections": 2,
+  "format_notes": 4,
+  "notes": "review of the change against main: 254 changed lines since c50442c. Checked: the two new sections §7.2 and §11.3 (every statement, Check and route recomputed; adversarial table with values), the changed Scope, Downstream and contract passages, all 38 Tau Ceti and 4 Mathlib names of their Needs lines at the pins (14 statements read), 15 cross-roadmap citations on main or at head, 5 Milne locators, the record against the merge base (nothing removed or renumbered), the pull request text, the dependency check (0 problems), the automatic checks (all passed) and the elaboration of Suggested.lean (sorry warnings only). The seeded sample falls in untouched sections apart from §§7.2, 11.3 and 13.3. No finding; 2 small corrections, 4 format notes (2 on untouched text).",
+  "text": "ffdbdb8d1325f298",
+  "supplier_gaps": "add",
+  "carried": {
+   "from": "17bb72ade3fdd06af3e9a8d3fa5aed65fbe31c8a",
+   "head": "a622120054d699932916e17800514e932a752ba9",
+   "findings": 2,
+   "lines": 11,
+   "folders": [
+    "ClassFieldTheory"
+   ],
+   "corrections": true,
+   "onto": "88ee5708bd22ec07620ed9fda3e9a9b5ec4ef3fc"
+  }
+ }
+}
