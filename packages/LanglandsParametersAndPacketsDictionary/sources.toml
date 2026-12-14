@@ -1,0 +1,31 @@
+schema = "tauceti-roadmap-sources/v1"
+roadmap = "LanglandsParametersAndPacketsDictionary"
+
+[[source]]
+id = "arthur-endoscopic-classification"
+authors = "James Arthur"
+title = "The Endoscopic Classification of Representations: Orthogonal and Symplectic Groups"
+year = 2013
+doi = "10.1090/coll/061"
+locator_scheme = "section"
+locator = "§§1.4–1.5"
+url = "https://www.math.utoronto.ca/arthur/pdf/arthur-endoscopic-tifr.pdf"
+fetched_from = "https://www.math.utoronto.ca/arthur/pdf/arthur-endoscopic-tifr.pdf"
+fetched_at = "2026-12-14T12:25:00Z"
+sha256 = "8d2e9fcb1ca6c7952e6e8e052280e72c842d53297b70945adbb3e62892db56a8"
+licence_class = "author-page"
+status = "certified"
+accessed = "2026-12-14"
+resolution = "https://github.com/TauCetiProject/TauCetiRoadmapJobs/issues/34077#issuecomment-7698541115"
+
+[[source]]
+id = "borel-corvallis"
+authors = "Armand Borel"
+title = "Automorphic L-functions"
+year = 1979
+doi = "10.1090/pspum/033.2/546608"
+locator_scheme = "section"
+locator = "§§2–3, 8, 10"
+licence_class = "none"
+status = "waived"
+resolution = "https://github.com/TauCetiProject/TauCetiRoadmapJobs/issues/34077#issuecomment-7698541115"
