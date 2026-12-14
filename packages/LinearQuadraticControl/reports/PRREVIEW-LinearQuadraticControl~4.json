@@ -1,0 +1,31 @@
+{
+ "review": {
+  "status": "accepted",
+  "reviewer": "independent-review-PRREVIEW-LinearQuadraticControl~4",
+  "head": "6ddd17619f81bb8adfcb7803fe2f88cc42a49645",
+  "pr": 6218,
+  "folder": "LinearQuadraticControl",
+  "date": "2026-12-14",
+  "findings": 0,
+  "blocking": 0,
+  "corrections": 4,
+  "format_notes": 0,
+  "notes": "incremental re-review of 0 changed lines since 6ddd176; this round checked the pull request's title and description against the head: rename table, line lists and files touched agree with the 38-line diff; the six library names were opened on Tau Ceti main (isLeast_lqrCost is now renamed there, description overtaken: C01); KalmanLQGAndSeparation's open head now reads lqrCost_noise_eq (C02); previous C01 repaired, previous C02 and C03 on untouched text carried as C03 and C04. Automatic checks all passed; dependency check 0 problems; Suggested.lean elaborates with 14 sorry warnings only; isLeast_lqrCost and lqrCost_eq_iff recomputed on two scalar instances.",
+  "text": "838e43891beb7304",
+  "supplier_gaps": "add",
+  "carried": {
+   "from": "6ddd17619f81bb8adfcb7803fe2f88cc42a49645",
+   "head": "e578b257333c1271d5b391180be117f70e6630a9",
+   "findings": 4,
+   "lines": 16,
+   "folders": [
+    "LinearQuadraticControl"
+   ],
+   "corrections": true
+  },
+  "rewrote": {
+   "from": "97167e7f75be5202",
+   "to": "838e43891beb7304"
+  }
+ }
+}
