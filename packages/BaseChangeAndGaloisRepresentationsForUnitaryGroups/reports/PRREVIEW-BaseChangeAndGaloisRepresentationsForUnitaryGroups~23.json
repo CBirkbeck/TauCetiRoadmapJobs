@@ -1,0 +1,28 @@
+{
+ "review": {
+  "status": "accepted",
+  "reviewer": "independent-review-PRREVIEW-BaseChangeAndGaloisRepresentationsForUnitaryGroups~23",
+  "head": "84083f481ba71502708ea04e786e2fb93fc6513c",
+  "pr": 4629,
+  "folder": "RiemannHypothesisForDirichletLFunctions/BaseChangeAndGaloisRepresentationsForUnitaryGroups",
+  "date": "2026-12-14",
+  "findings": 0,
+  "blocking": 0,
+  "corrections": 2,
+  "format_notes": 1,
+  "notes": "review of the change against main: 58 changed lines since 66d1f26. The folder is unchanged since the previously reviewed head. Checked: the ten section ids of AutomorphicGaloisRepresentationsPartII the change introduces, each opened at this head (identical on main) and compared with the citing sentence; the other 25 cross-roadmap citations of the changed sections resolved by heading; adversarial table with computed values for the nine statements the changed text cites; the seeded sample where it falls in the change (14.1, 15.1, 15.2: four formal-proof declarations read, one [CS] locator not readable); elaboration of Suggested.lean (clean, no declarations); dependency check 0 problems; all automatic checks pass. Two small corrections (description lacks an entry for this roadmap; Needs line of 16.1 omits AG2.0.8) and one format note (thirteen remaining layer labels), all carried over unrepaired from the previous review.",
+  "text": "498b41328b89e2f2",
+  "supplier_gaps": "add",
+  "carried": {
+   "from": "84083f481ba71502708ea04e786e2fb93fc6513c",
+   "head": "7152a30411ce59793d59681b7f2d7a2bbda345bb",
+   "findings": 2,
+   "lines": 2,
+   "folders": [
+    "RiemannHypothesisForDirichletLFunctions/BaseChangeAndGaloisRepresentationsForUnitaryGroups"
+   ],
+   "corrections": true,
+   "onto": "5ef0fd563ee293bc94814593006cfca37f23ea84"
+  }
+ }
+}
