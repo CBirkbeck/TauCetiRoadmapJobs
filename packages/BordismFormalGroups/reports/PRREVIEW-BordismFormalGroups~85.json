@@ -1,0 +1,17 @@
+{
+ "review": {
+  "status": "accepted",
+  "reviewer": "independent-review-PRREVIEW-BordismFormalGroups~85",
+  "head": "36aec1b7930d12e17d34d5b146522217d9140afe",
+  "pr": 4352,
+  "folder": "BordismFormalGroups",
+  "date": "2026-12-14",
+  "findings": 0,
+  "blocking": 0,
+  "corrections": 4,
+  "format_notes": 0,
+  "notes": "incremental re-review of 89 changed lines since 22651bd: all from the merge of main (re-labelled GeneralizedCohomology citations in the README, generated progress and status files); the folder's change against main is still six one-word renames. Checked: every re-labelled supplier citation against GeneralizedCohomology on main (table in the report), ConvexityToric T2's title, one source locator near a changed line (Lubin-Tate 1966 Prop. 2.6, p. 54), the four previous small corrections (none repaired, carried over), the pull request text, nothing changed outside the named folders. Automatic checks all passed; dependency check 0 problems; Suggested.lean elaborates with sorry the only warning.",
+  "text": "3d6dc70ee1a5ede4",
+  "supplier_gaps": "add"
+ }
+}
