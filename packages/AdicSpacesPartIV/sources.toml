@@ -1,0 +1,70 @@
+schema = "tauceti-roadmap-sources/v1"
+roadmap = "AdicSpacesPartIV"
+
+[[source]]
+id = "Scholze–Weinstein 2013"
+authors = "Peter Scholze, Jared Weinstein"
+title = "Moduli of p-divisible groups"
+year = 2012
+arxiv = "1211.6357v2"
+locator_scheme = "theorem"
+locator = "Proposition 2.2.1, p. 15; generic fibre before Proposition 2.2.2, p. 16"
+url = "https://arxiv.org/abs/1211.6357v2"
+fetched_from = "https://arxiv.org/pdf/1211.6357v2"
+fetched_at = "2026-12-14T19:30:35Z"
+sha256 = "984411ef6c3d735a713684d4c9251fbad411a40eab33cefed8ab5c8412b09f6d"
+licence_class = "open-repository"
+status = "certified"
+accessed = "2026-12-14"
+version_note = "arXiv v2"
+cited_for = ["R4.10"]
+
+[[source]]
+id = "GK05"
+authors = "Elmar Grosse-Klönne"
+title = "Frobenius and monodromy operators in rigid analysis, and Drinfel'd's symmetric space"
+year = 2014
+venue = "Journal of Algebraic Geometry 14 (2005), 391--437"
+arxiv = "1408.3346v1"
+locator_scheme = "section"
+locator = "§1.1, p. 7"
+url = "https://arxiv.org/abs/1408.3346v1"
+fetched_from = "https://arxiv.org/pdf/1408.3346v1"
+fetched_at = "2026-12-14T19:30:45Z"
+sha256 = "84d6c4b36a3e1908f989ac1a139fb28055f6e7ab51384c26a48cd517f87e0713"
+licence_class = "open-repository"
+status = "certified"
+accessed = "2026-12-14"
+version_note = "arXiv v1"
+cited_for = ["F1.17", "F1.18"]
+
+[[source]]
+id = "Heuer21"
+authors = "Ben Heuer"
+title = "Diamantine Picard functors of rigid spaces"
+year = 2021
+arxiv = "2103.16557v4"
+locator_scheme = "section"
+locator = "§1; §2.1, p. 4"
+url = "https://arxiv.org/abs/2103.16557v4"
+fetched_from = "https://arxiv.org/pdf/2103.16557v4"
+fetched_at = "2026-12-14T19:30:51Z"
+sha256 = "3c1a037d0660e3d5b9e1cf2ae849721cd85237d4cbc793845857619aef167eb2"
+licence_class = "open-repository"
+status = "certified"
+accessed = "2026-12-14"
+version_note = "arXiv v4"
+cited_for = ["R4.4a", "R4.4b"]
+
+[[source]]
+id = "Stacks"
+locator_scheme = "tag"
+locator = "Tag 00MC; Tag 00EK"
+url = "https://stacks.math.columbia.edu/tag/00MC"
+fetched_from = "https://stacks.math.columbia.edu/download/algebra.pdf#nameddest=00MC"
+fetched_at = "2026-12-14T19:31:07Z"
+sha256 = "b035a1f02104906a1820636cd332a0d7962fef3318d207a056634cb14dc86947"
+licence_class = "open-repository"
+status = "certified"
+accessed = "2026-12-14"
+cited_for = ["F1.17"]

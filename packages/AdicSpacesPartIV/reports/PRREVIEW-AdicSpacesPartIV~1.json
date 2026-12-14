@@ -1,0 +1,17 @@
+{
+ "review": {
+  "status": "needs_changes",
+  "reviewer": "independent-review-PRREVIEW-AdicSpacesPartIV~1",
+  "head": "00ef3d56c615209923a764724cca0af9eec1e30b",
+  "pr": 6292,
+  "folder": "AdicSpacesPartIV",
+  "date": "2026-12-14",
+  "findings": 1,
+  "blocking": 1,
+  "corrections": 3,
+  "format_notes": 2,
+  "notes": "review of the change against main: 295 changed lines since c5d46a6. Checked the five new sections R4.4a, R4.4b, R4.10, F1.17 and F1.18 with every definition and Check recomputed, the edited layer introductions, F1 convention, scope paragraph, dependency paragraphs and supplier tables; every supplier citation of the new Needs lines resolved at this head (AdicSpacesPartII R0.7, R0.10, R0.16, R0.17, R1.3, R1.7; AdicSpacesPartIII F0.2, F0.3, R2.2-R2.4, R3.1, R3.5; AdicEtaleGeometry A1.9, A1.16; JacobianChallenge D.1-D.2; ClassicalAdicEtaleCohomology 1.11); Mathlib Precoverage, toGrothendieck, mem_toGrothendieck_iff_of_isStableUnderComposition, Pretopology, IsCocontinuous, IsContinuous, presheafToSheaf, Etale, LocallyRingedSpace and Tau Ceti spa, rationalSubset opened at the pins. Seeded sample: R4.4b and F1.17 carry no locator, derivations checked instead; the other seeded targets lie in untouched text. Dependency check 0 problems; Suggested.lean unchanged, elaborates with sorry warnings only; automatic-check hits all in untouched Suggested.lean (two format notes). One finding: the route of F1.17(a) needs pi-torsion-free Cech terms and does not treat the pi-power torsion.",
+  "text": "72bf136fdb34a83d",
+  "supplier_gaps": "add"
+ }
+}
