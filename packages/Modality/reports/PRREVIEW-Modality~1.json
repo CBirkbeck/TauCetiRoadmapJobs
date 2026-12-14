@@ -1,0 +1,17 @@
+{
+ "review": {
+  "status": "needs_changes",
+  "reviewer": "independent-review-PRREVIEW-Modality~1",
+  "head": "fdac40e6915c9f7228e4230c7829b3ecc208b430",
+  "pr": 5800,
+  "folder": "Modality",
+  "date": "2026-12-14",
+  "findings": 3,
+  "blocking": 3,
+  "corrections": 4,
+  "format_notes": 3,
+  "notes": "Full review. Sample: all 15 seeded targets; locators read in P21, P18, F, GN, V, Akh, Kn, K80, GP95, S, CS, GS, Hen, H, CB10 (arXiv) and eight Stacks tags (56 locators, all agree); CB, K82, K83, PV, GP93, G96, Ros, Su, LW, G, dP, dP91, CB13, CB95, Gab not readable. Adversarial table of 27 rows with computed values; 40 library names opened at the pins; 51 supplier sections of 11 roadmaps resolved on main; dependency check 0 problems; Suggested.lean elaborates with 31 sorry warnings only. Automatic checks: the TeX-syntax hits are a format note; the unresolved-name lead and the dropped-binder leads were set aside as false positives.",
+  "text": "cf67ebf7eb25b2d7",
+  "supplier_gaps": "add"
+ }
+}
