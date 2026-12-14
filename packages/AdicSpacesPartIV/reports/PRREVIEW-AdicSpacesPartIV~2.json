@@ -1,0 +1,28 @@
+{
+ "review": {
+  "status": "accepted",
+  "reviewer": "independent-review-PRREVIEW-AdicSpacesPartIV~2",
+  "head": "17bb72ade3fdd06af3e9a8d3fa5aed65fbe31c8a",
+  "pr": 6292,
+  "folder": "AdicSpacesPartIV",
+  "date": "2026-12-14",
+  "findings": 0,
+  "blocking": 0,
+  "corrections": 2,
+  "format_notes": 1,
+  "notes": "review of the change against main: 584 changed lines since c50442c. Checked: the five new sections (R4.4a, R4.4b, R4.10, F1.17, F1.18), their 21 supplier citations and 7 source locators (Heuer21, Scholze-Weinstein 2013, GK05, Stacks 00MC and 00EK, BHW Cor. 3.4 from the seeded sample) read at their place; the previous review's finding (route of F1.17(a)) and remarks, all repaired; the rewritten Suggested.lean, which elaborates with exit 0 and only the 43 sorry warnings, with no theorem closed by a one-tactic probe; the dependency check (0 problems); the automatic checks all passed. Two small corrections (stale wording in two F1.14 Checks; a narrow citation in F1.18) and one format note. Seeded targets in untouched, unaffected text were not checked.",
+  "text": "ffdbdb8d1325f298",
+  "supplier_gaps": "add",
+  "carried": {
+   "from": "17bb72ade3fdd06af3e9a8d3fa5aed65fbe31c8a",
+   "head": "01f9e38e807093f5efdae8ab331276704b45f2d3",
+   "findings": 2,
+   "lines": 24,
+   "folders": [
+    "AdicSpacesPartIV"
+   ],
+   "corrections": true,
+   "onto": "a622120054d699932916e17800514e932a752ba9"
+  }
+ }
+}
