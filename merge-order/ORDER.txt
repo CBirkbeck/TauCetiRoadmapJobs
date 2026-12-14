@@ -474,3 +474,4 @@ LimitsColimitsAndKanExtensions
 SingularRicciFlows
 DiffeomorphismGroupsOfThreeManifolds
 LengthSpacesAndPointedLimitsDictionary
+CoarseGeometryOfGroupsDictionary
