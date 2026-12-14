@@ -2,13 +2,240 @@ schema = "tauceti-roadmap-sources/v1"
 roadmap = "LanglandsParametersAndPacketsDictionary"
 
 [[source]]
+id = "kaletha-rigid"
+authors = "Tasho Kaletha"
+title = "Rigid inner forms of real and p-adic groups"
+year = 2016
+venue = "Annals of Mathematics 184 (2016), 559–632"
+arxiv = "1304.3292"
+locator_scheme = "section"
+locator = "§3.1 Theorem 3.1 and the class ξ (pp. 10–11); §3.2 (p. 12); §5.1 (pp. 28–29); §5.4 diagram (5.7) (p. 41); §5.5 Lemma 5.7 (p. 44)"
+url = "https://arxiv.org/abs/1304.3292"
+fetched_from = "https://arxiv.org/pdf/1304.3292"
+fetched_at = "2026-12-14T11:36:46Z"
+sha256 = "8f88e61e4a86c69ed2e03b760d1517c6f5da167422b5ac8d637af2203bca12a4"
+licence_class = "open-repository"
+status = "certified"
+accessed = "2026-12-14"
+version_note = "arXiv v5 (9 February 2015); page numbers are those of the arXiv version, not the Annals pagination"
+cited_for = ["0.3 rigid inner twists", "2.1 refined component group", "2.2 L-packets and enhancements", "1.1 relevance"]
+
+[[source]]
+id = "haines-stable-bernstein"
+authors = "Thomas J. Haines"
+title = "The stable Bernstein center and test functions for Shimura varieties"
+year = 2014
+venue = "Automorphic Forms and Galois Representations, Vol. 2, LMS Lecture Note Series 415 (2014)"
+arxiv = "1304.6293"
+locator_scheme = "section"
+locator = "§4 (pp. 9–10): admissible homomorphisms, relevance, Φ(G/F), Conjecture 4.0.1, Remark 4.0.2"
+url = "https://arxiv.org/abs/1304.6293"
+fetched_from = "https://arxiv.org/pdf/1304.6293"
+fetched_at = "2026-12-14T11:39:03Z"
+sha256 = "c4fbccee8344b5be4aebe7b0b01923a3ded63851974d405649987468202df7a8"
+licence_class = "open-repository"
+status = "certified"
+accessed = "2026-12-14"
+version_note = "arXiv v3 (16 February 2014); locators refer to this version"
+cited_for = ["0.1 normalization of the norm on W_F", "1.1 L-parameters and relevance", "2.2 L-packets as fibres"]
+
+[[source]]
+id = "gross-reeder"
+authors = "Benedict H. Gross, Mark Reeder"
+title = "Arithmetic invariants of discrete Langlands parameters"
+year = 2010
+venue = "Duke Mathematical Journal 154 (2010)"
+doi = "10.1215/00127094-2010-043"
+locator_scheme = "section"
+locator = "§2.1 Proposition 2.2 (p. 10); §3.1 (p. 14); §3.2 (pp. 14–15)"
+url = "https://abel.math.harvard.edu/~gross/preprints/AdjointGamma5.pdf"
+fetched_from = "https://abel.math.harvard.edu/~gross/preprints/AdjointGamma5.pdf"
+fetched_at = "2026-12-14T11:39:22Z"
+sha256 = "f3a74e45c72ea6b1c59d176097055bf637dffdc0aa471c1e57dbf3ccbd739af1"
+licence_class = "author-page"
+status = "certified"
+accessed = "2026-12-14"
+version_note = "authors' preprint of 1 March 2010 on the first author's page; its numbering is used"
+cited_for = ["1.1 L-parameters", "1.2 Weil–Deligne form and the bijection with W_F × SL₂ parameters"]
+
+[[source]]
+id = "ggp"
+authors = "Wee Teck Gan, Benedict H. Gross, Dipendra Prasad"
+title = "Symplectic local root numbers, central critical L-values, and restriction problems in the representation theory of classical groups"
+year = 2012
+venue = "Astérisque 346 (2012)"
+arxiv = "0909.2999"
+locator_scheme = "section"
+locator = "§§2–4 (pp. 5–15); §8 (p. 26); §9 (p. 30); §10 (p. 32); §25 (p. 92)"
+url = "https://arxiv.org/abs/0909.2999"
+fetched_from = "https://arxiv.org/pdf/0909.2999"
+fetched_at = "2026-12-14T11:39:53Z"
+sha256 = "97c28b21ece4cec640a43dc8c7136ec925001d46e9555e413df1b3f9865daae7"
+licence_class = "open-repository"
+status = "certified"
+accessed = "2026-12-14"
+version_note = "arXiv v1 (16 September 2009); locators refer to this version"
+cited_for = ["0.3 pure inner twists", "2.2 Vogan packets and Whittaker normalization for classical groups"]
+
+[[source]]
+id = "kottwitz-bg-all-fields"
+authors = "Robert E. Kottwitz"
+title = "B(G) for all local and global fields"
+year = 2014
+arxiv = "1401.5728"
+locator_scheme = "section"
+locator = "§1.2 and §1.4 (pp. 2–5); §2.6; §10"
+url = "https://arxiv.org/abs/1401.5728"
+fetched_from = "https://arxiv.org/pdf/1401.5728"
+fetched_at = "2026-12-14T11:40:23Z"
+sha256 = "37c9980b749d315d014c5046f486ea9d8bac1acc3753fe766ae45ac7907f12a4"
+licence_class = "open-repository"
+status = "certified"
+accessed = "2026-12-14"
+version_note = "arXiv v1 (22 January 2014)"
+cited_for = ["0.3 extended pure inner twists at archimedean places"]
+
+[[source]]
+id = "dillery-rigid-function-fields"
+authors = "Peter Dillery"
+title = "Rigid inner forms over local function fields"
+year = 2023
+venue = "Advances in Mathematics 430 (2023), 109204"
+arxiv = "2008.04472"
+locator_scheme = "section"
+locator = "§3 (pp. 29–34); §7.1 (p. 67)"
+url = "https://arxiv.org/abs/2008.04472"
+fetched_from = "https://arxiv.org/pdf/2008.04472"
+fetched_at = "2026-12-14T11:40:42Z"
+sha256 = "d316491f4a11ade22d5ef6775bf7b674355b67ea419bc097d36d26df8641ba0f"
+licence_class = "open-repository"
+status = "certified"
+accessed = "2026-12-14"
+version_note = "arXiv v4 (10 July 2023)"
+cited_for = ["0.3 rigid inner twists over local function fields"]
+
+[[source]]
+id = "mok-unitary"
+authors = "Chung Pang Mok"
+title = "Endoscopic classification of representations of quasi-split unitary groups"
+year = 2015
+venue = "Memoirs of the American Mathematical Society 235 (2015), no. 1108"
+arxiv = "1206.0882"
+locator_scheme = "section"
+locator = "§2.2 (p. 10); §2.3 (pp. 15–19); Definition 2.4.3, Remark 2.4.4 and Definition 2.4.5 (pp. 23–24)"
+url = "https://arxiv.org/abs/1206.0882"
+fetched_from = "https://arxiv.org/pdf/1206.0882"
+fetched_at = "2026-12-14T11:41:21Z"
+sha256 = "48be19203a9dc55ffc6df58f68e391490c8411afb0af6d72aa7edb8c5d6136df"
+licence_class = "open-repository"
+status = "certified"
+accessed = "2026-12-14"
+version_note = "arXiv v5 (22 June 2013); locators refer to this version"
+cited_for = ["3.1 local Arthur parameters", "3.2 formal global Arthur parameters, multiplicities, localization"]
+
+[[source]]
+id = "fargues-scholze"
+authors = "Laurent Fargues, Peter Scholze"
+title = "Geometrization of the local Langlands correspondence"
+year = 2021
+arxiv = "2102.13459v4"
+locator_scheme = "section"
+locator = "Proposition I.9.1 (p. 34); Definition VIII.1.1 (p. 278); Definition VIII.3.1 (p. 286)"
+url = "https://arxiv.org/abs/2102.13459v4"
+fetched_from = "https://arxiv.org/pdf/2102.13459v4"
+fetched_at = "2026-12-14T11:42:09Z"
+sha256 = "1f8040751d3424f59ae56651d990d7b2d5030e6b7cae58bc2fc683358dfc2027"
+licence_class = "open-repository"
+status = "certified"
+accessed = "2026-12-14"
+version_note = "arXiv v4"
+cited_for = ["1.3 comparison with condensed L-parameters (owned by LanglandsParameterStacks §0.2)"]
+
+[[source]]
+id = "arthur-unipotent-conjectures"
+authors = "James Arthur"
+title = "Unipotent automorphic representations: conjectures"
+year = 1989
+venue = "Astérisque 171–172 (1989), 13–71"
+locator_scheme = "section"
+locator = "§4 (pp. 24–26); §6 (pp. 37–38)"
+url = "https://www.numdam.org/item/AST_1989__171-172__13_0/"
+fetched_from = "https://www.numdam.org/item/AST_1989__171-172__13_0.pdf"
+fetched_at = "2026-12-14T11:42:21Z"
+sha256 = "943e92e31e12edc8d75dd845f2fb13ca1bb6c08f27bf23ff84c6fef09e70f360"
+licence_class = "open-repository"
+status = "certified"
+accessed = "2026-12-14"
+version_note = "Numdam scan; page numbers are the printed Astérisque pages"
+cited_for = ["3.1 local Arthur parameters and φ_ψ"]
+
+[[source]]
+id = "hkw-kottwitz"
+authors = "David Hansen, Tasho Kaletha, Jared Weinstein"
+title = "On the Kottwitz conjecture for local shtuka spaces"
+year = 2022
+venue = "Forum of Mathematics, Pi (2022)"
+arxiv = "1709.06651v4"
+locator_scheme = "section"
+locator = "§1; §2.1 (p. 9)"
+url = "https://arxiv.org/abs/1709.06651v4"
+fetched_from = "https://arxiv.org/pdf/1709.06651v4"
+fetched_at = "2026-12-14T11:44:38Z"
+sha256 = "d37e986ef599420a8e206dc289e18965422b03ec923184737fbcead2abc0bd5c"
+licence_class = "open-repository"
+status = "certified"
+accessed = "2026-12-14"
+version_note = "arXiv v4"
+cited_for = ["census paper: L-packets over rigid inner twists in use"]
+
+[[source]]
+id = "lust-stevens"
+authors = "Jaime Lust, Shaun Stevens"
+title = "On depth zero L-packets for classical groups"
+year = 2020
+venue = "Proceedings of the London Mathematical Society 121 (2020), 1083–1120"
+doi = "10.1112/plms.12340"
+arxiv = "1611.08421v1"
+locator_scheme = "section"
+locator = "§1; §9"
+url = "https://arxiv.org/abs/1611.08421v1"
+fetched_from = "https://arxiv.org/pdf/1611.08421v1"
+fetched_at = "2026-12-14T11:44:48Z"
+sha256 = "c1c8bd2f3dce4b2934c9b2172665f3ad7bccea16d751c1301434a97011b2d489"
+licence_class = "open-repository"
+status = "certified"
+accessed = "2026-12-14"
+version_note = "arXiv v1"
+cited_for = ["census paper: L-packets and component-group characters trivial on the centre in use"]
+
+[[source]]
+id = "jiang-zhang"
+authors = "Dihua Jiang, Lei Zhang"
+title = "Arthur parameters and cuspidal automorphic modules of classical groups"
+year = 2020
+venue = "Annals of Mathematics 191 (2020), no. 3"
+arxiv = "1508.03205v4"
+locator_scheme = "section"
+locator = "§2.2 (p. 13); §3.1 (p. 23)"
+url = "https://arxiv.org/abs/1508.03205v4"
+fetched_from = "https://arxiv.org/pdf/1508.03205v4"
+fetched_at = "2026-12-14T11:47:19Z"
+sha256 = "d97bf3048aa10de52f07ae5bbbc3970c974996ae4193d9cd7f12b17890df7bb4"
+licence_class = "open-repository"
+status = "certified"
+accessed = "2026-12-14"
+version_note = "arXiv v4"
+cited_for = ["census paper: elliptic global Arthur parameters of classical groups in use"]
+
+[[source]]
 id = "arthur-endoscopic-classification"
 authors = "James Arthur"
 title = "The Endoscopic Classification of Representations: Orthogonal and Symplectic Groups"
 year = 2013
+venue = "AMS Colloquium Publications 61 (2013)"
 doi = "10.1090/coll/061"
 locator_scheme = "section"
-locator = "§§1.4–1.5"
+locator = "outline read: §1 (pp. 2–5), §2 (pp. 5–7), §4 (pp. 10–11), §5 (p. 15); monograph: §1.4 (formal global parameters, by locator alone), Theorems 1.5.1–1.5.2 (numbers as the outline quotes them)"
 url = "https://www.math.utoronto.ca/arthur/pdf/arthur-endoscopic-tifr.pdf"
 fetched_from = "https://www.math.utoronto.ca/arthur/pdf/arthur-endoscopic-tifr.pdf"
 fetched_at = "2026-12-14T12:25:00Z"
@@ -17,15 +244,19 @@ licence_class = "author-page"
 status = "certified"
 accessed = "2026-12-14"
 resolution = "https://github.com/TauCetiProject/TauCetiRoadmapJobs/issues/34077#issuecomment-7698541115"
+version_note = "the text read is the author's 19-page outline of the monograph, with the same title, on his page; it has its own sections 1–5 and printed pages 1–19 (the outline's locators above), and quotes the monograph's theorem numbers; it does not reproduce the monograph's §1.4, which is cited by its locator alone"
+cited_for = ["3.1 local Arthur parameters, φ_ψ, Ψ⁺, component groups, O(2n)-classes", "3.2 global parameters: localization into Ψ⁺, the discrete subset, Ψ̃(N) of the twisted group"]
 
 [[source]]
 id = "borel-corvallis"
 authors = "Armand Borel"
 title = "Automorphic L-functions"
 year = 1979
+venue = "Automorphic Forms, Representations and L-functions (Corvallis), Proc. Sympos. Pure Math. 33, Part 2 (1979), 27–61"
 doi = "10.1090/pspum/033.2/546608"
 locator_scheme = "section"
 locator = "§§2–3, 8, 10"
 licence_class = "none"
 status = "waived"
 resolution = "https://github.com/TauCetiProject/TauCetiRoadmapJobs/issues/34077#issuecomment-7698541115"
+cited_for = ["0.4 parabolic and Levi subgroups of the L-group and their relevance (§3)", "1.1 admissible homomorphisms and Φ(G) (§8.2)", "2.2–2.3 desiderata for L-packets, temperedness (§10)"]
