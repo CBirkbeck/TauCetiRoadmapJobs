@@ -5,12 +5,13 @@
   "head": "011fcad835dab29e1aa73b617908b54af879cfb2",
   "pr": 3209,
   "folder": "SorgenfreyLineAndClassicalCounterexamples",
-  "date": "2026-11-27",
+  "date": "2026-12-14",
   "findings": 0,
   "blocking": 0,
-  "corrections": 1,
-  "format_notes": 1,
-  "notes": "Full review. All 12 sampled targets and all 10 headline theorems recomputed (topologies, key identities, orbit bounds; the finite counts of the Checks re-enumerated for n <= 4). 18 of 18 source locators read at the text (Bowron arXiv:2210.10928v4, Chodounsky 2007, Gardner notes 30/31/41, Jones 1937, Kalemba-Plewik, Sorgenfrey 1947). 22 Mathlib names checked at the pin; Suggested.lean elaborates with sorry as the only warning; one-tactic probe closes none; dependency check 0 problems; automatic checks all passed; no overlap with main or open pull requests.",
-  "text": "97be3034c7f36c62"
+  "corrections": 0,
+  "format_notes": 3,
+  "notes": "Full review. All twelve sampled targets re-derived; finite counts of the Checks of 3.1 and 3.3 recomputed (closure operators and topologies on at most four points) and agree; 13 source locators read in Bowron, Chodounsky, Kalemba-Plewik and Gardner's notes, Sorgenfrey 1947 and Jones 1937 not readable; 19 cited Mathlib declarations elaborated at the pin; Suggested.lean elaborates with sorry only and no theorem closes by one tactic; dependency check 0 problems; automatic checks all passed; five closest open roadmaps read, nothing shared.",
+  "text": "97be3034c7f36c62",
+  "supplier_gaps": "add"
  }
 }
