@@ -186,7 +186,7 @@ licence_class = "open-repository"
 status = "certified"
 accessed = "2026-12-14"
 version_note = "arXiv v4"
-cited_for = ["1.3 extended pure inner twists (isocrystal form)", "1.9 the character of Z(Ĝ)^Γ attached to b", "4.1 S♮ equals S for discrete parameters", "Downstream consumers"]
+cited_for = ["1.3 extended pure inner twists (isocrystal form) and decent basic b", "1.9 the character of Z(Ĝ)^Γ attached to b", "4.1 S♮ equals S for discrete parameters", "Downstream consumers"]
 
 [[source]]
 id = "lust-stevens"

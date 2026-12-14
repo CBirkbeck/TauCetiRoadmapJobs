@@ -19,9 +19,9 @@ The headline theorems, for a connected reductive group G over a local field F, a
   with ρ semisimple and `Ad(ρ(w)) N = ‖w‖ N`;
 * the cohomology of Kaletha's group u (README §1.6): for F of characteristic 0, `H¹(Γ, u) = 0`
   and `H²(Γ, u)` is `ℤ̂` for F nonarchimedean, `ℤ/2` for `F = ℝ` and `0` for `F = ℂ`;
-* essential temperedness (README §4.2): a homomorphism of `W_F` into `ᴸG` over `W_F` has relatively
-  compact image in `Ĝ_ad(ℂ)` exactly when its twist by some continuous 1-cocycle of `W_F` in
-  `Z(Ĝ)(ℂ)` has relatively compact `Ĝ(ℂ)`-coordinate.
+* essential temperedness (README §4.2): a continuous homomorphism of `W_F` into `ᴸG` over `W_F`
+  has relatively compact image in `Ĝ_ad(ℂ)` exactly when its twist by some continuous 1-cocycle of
+  `W_F` in `Z(Ĝ)(ℂ)` has relatively compact `Ĝ(ℂ)`-coordinate.
 
 The pins provide the Weil groups of local fields with the degree map and the arithmetic Artin map
 (`TauCeti.ClassFieldTheory.WeilGroup`, `TauCeti.ClassFieldTheory.weilDegree`,

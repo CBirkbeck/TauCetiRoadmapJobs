@@ -16,9 +16,9 @@ Weil–Deligne parameter with its Frobenius-semisimplicity predicate. Second, if
 group u is attached to a local field F of characteristic zero, then `H¹(Γ, u) = 0` and
 `H²(Γ, u)` is `ℤ̂` for F nonarchimedean and `ℤ/2` for `F = ℝ`; this makes rigid inner twists
 canonical, and Kaletha's duality pairs their classes with the components of the preimage, in the
-centre of the dual of `G/Z`, of the Galois invariants of the centre of Ĝ. Third, a parameter of
-`W_F` into the L-group is essentially tempered exactly when a twist by a continuous cocycle with
-values in the centre of Ĝ makes it tempered.
+centre of the dual of `G/Z`, of the Galois invariants of the centre of Ĝ. Third, a continuous
+parameter of `W_F` into the L-group is essentially tempered exactly when a twist by a continuous
+cocycle with values in the centre of Ĝ makes it tempered.
 
 Its nearest neighbours are these. ReductiveGroupsPartII provides the dual group and the L-group
 over `ℤ`, and ReductiveGroups the inner twists of a connected reductive group over any field;
@@ -223,11 +223,15 @@ the three rigidifications that papers use and the characters of the dual centre 
 Inner twists of a connected reductive group over an arbitrary field, their classification by
 `H¹(F, G_ad)` and the quasi-split inner form are those of ReductiveGroups §9D.10. Prove that an
 inner twist `ψ : G → G'` over a local field induces a Γ-equivariant isomorphism of based root data
-`Ψ₀(G) ≅ Ψ₀(G')`, independent of ψ within its class, hence an identification `ᴸG = ᴸG'` over
-`W_F` canonical up to conjugation by `Ĝ(ℂ)` (Kaletha, *Rigid inner forms*, §1, p. 2).
+`Ψ₀(ψ) : Ψ₀(G) ≅ Ψ₀(G')`, unchanged when ψ is replaced by `ψ ∘ Ad(g)` with `g ∈ G_ad(F^sep)`,
+hence an identification `ᴸG = ᴸG'` over `W_F` canonical up to conjugation by `Ĝ(ℂ)`; for an
+equivalence `f : (G', ψ) → (G'', ψ')` of ReductiveGroups §9D.10, `Ψ₀(ψ') = Ψ₀(f) ∘ Ψ₀(ψ)`
+(Kaletha, *Rigid inner forms*, §1, p. 2).
 
-- An inner automorphism acts trivially on the based root datum, so equivalent inner twists induce
-  the same isomorphism.
+- An inner automorphism acts trivially on the based root datum, so ψ and `ψ ∘ Ad(g)` induce the
+  same isomorphism; an equivalence f has `ψ'⁻¹ ∘ f ∘ ψ = Ad(g)`, so `ψ' = f ∘ ψ ∘ Ad(g)⁻¹` and the
+  isomorphism of `ψ'` is that of ψ followed by `Ψ₀(f)`, which is not the identity when `G'' = G'`
+  and f is not inner.
 - The identification is compatible with composition of inner twists.
 
 *Needs:* ReductiveGroups §9D.10 (inner twists over an arbitrary field); ReductiveGroups §7.2;
@@ -241,6 +245,13 @@ ReductiveGroupsPartII §RG2.5.1 (*dual-based-root-datum*) and §RG2.5.2
 - The unitary group of a quadratic extension is not an inner twist of `GLₙ`, `n ≥ 1`: the Galois
   actions on `Ψ₀` differ (for `n = 1` the norm-one torus has Galois acting by `−1` on its
   characters), so the L-groups differ.
+- Equivalent inner twists can induce different isomorphisms: for `G = G' = G_m`, `ψ = id` and
+  `ψ' = (x ↦ x⁻¹)` are both defined over F and equivalent through `f = ψ'`, yet they induce `+1` and
+  `−1` on `X^*(G_m) = ℤ`, and `Ψ₀(f) = −1` carries one to the other. For `GL₃`, `ψ = id` and
+  `ψ' = (g ↦ ᵗg⁻¹)` the induced maps on `X^*(T) = ℤ³` are `(a, b, c) ↦ (a, b, c)` and
+  `(a, b, c) ↦ (−c, −b, −a)`, and the two identifications of `ᴸG'` with `GL₃(ℂ) × W_F` differ by
+  the outer automorphism, which sends a parameter to its dual: a reading in which the isomorphism
+  depends only on the class of ψ would identify each parameter with its dual.
 
 ### 1.2 Pure inner twists
 
@@ -308,6 +319,12 @@ ReductiveGroupsPartII §RG2.1.1 (*steinberg-quasi-split*).
   class in `B(G_m) = ℤ`, and Lang's theorem on `O_F̆ˣ` gives `g ∈ O_F̆ˣ` with `g σ(g)⁻¹ = 4`, so the
   two triples are isomorphic. A definition with conjugators in `G(F^nr)` would separate them: such a
   g lies in an unramified `F_n`, and `N_{F_n/F}` of `g σ(g)⁻¹ = 4` gives `4ⁿ = 1`, which is false.
+- A basic b need not underlie any triple. For `GL₂` over `ℚ_p` and `b = [[1,1],[0,1]]`, Lang's
+  theorem on `GL₂(O_F̆)` makes b σ-conjugate to 1, so b is basic; but ψ is defined over some
+  unramified `F_n`, so `Ad(b σ(b) ⋯ σ^{n−1}(b)) = ψ⁻¹ ∘ σⁿ(ψ)` is the identity, and here that is
+  `Ad(bⁿ)` with `bⁿ = [[1,n],[0,1]]` not central. Triples exist only for b with
+  `b σ(b) ⋯ σ^{n−1}(b)` central for some n, as for the decent basic b of Hansen–Kaletha–Weinstein,
+  §2.2, p. 9, which are the representatives the classification by `B(G)_basic` uses.
 
 ### 1.4 The Kottwitz set of an archimedean field
 
@@ -384,7 +401,10 @@ ClassFieldTheory Layers 5 and 8 (local duality, local existence); ProfiniteCohom
 
 - For F p-adic and `Z = μ₂`, `Hom(u, μ₂)^Γ = ℤ/2`: for `[E:F]` even the norm kills
   `Hom(μ_n, μ₂) = ℤ/2`.
-- For `F = ℂ`, Γ is trivial and `W = u`.
+- For `F = ℂ` the only finite Galois extension is `ℂ` itself and `u_{ℂ/ℂ,n} = μ_n/μ_n = 1`, so
+  `u = 1` and `W = Γ = 1`, in agreement with `H²(Γ, u) = 0`; hence `H¹(u → W, Z → G) = H¹(Γ, G) = 1`
+  for every `[Z → G]` of §1.7 below: over `ℂ` the only rigid inner twist is the trivial one. Without
+  the quotient by `μ_n`, u would be `lim μ_n = ℤ̂(1)`, which is not trivial.
 
 ### 1.7 Rigid inner twists
 
@@ -577,7 +597,9 @@ representations*, §6, pp. 37–38).
   simple roots (the sum over Γ of one such cocharacter of `T_{F^sep}`); then `P_J = P_{G'}(λ)`
   (ReductiveGroups §7.3), with no descent. A parabolic containing B is the `P_J` of its type
   (FlagVarieties §2.2).
-- Relevance depends only on the `Ĝ`-conjugacy class of P and on the class of ψ.
+- Relevance depends only on the `Ĝ`-conjugacy class of P and on the class of ψ: an equivalence
+  `f : (G', ψ) → (G'', ψ')` maps the parabolic F-subgroups of `G'` onto those of `G''` and their
+  types by `Ψ₀(f)`, and the identification of simple roots changes by the same `Ψ₀(f)` (§1.1).
 - If `G'` is quasi-split, every parabolic of `ᴸG'` is relevant.
 
 *Needs:* §1.1; §2.2; FlagVarieties §2.2 (subgroups containing B are the standard parabolics) and
@@ -657,16 +679,26 @@ Gross–Reeder, §3.2, pp. 14–15; Borel, §8.2).
 Let F be nonarchimedean. Define a Weil–Deligne parameter of G as a pair `(ρ, N)` with
 `ρ : W_F → ᴸG` a homomorphism over `W_F` whose `Ĝ(ℂ)`-coordinate is trivial on an open subgroup of
 inertia, with `ρ(w)` semisimple for every w, and N a nilpotent element of `Lie Ĝ` with
-`Ad(ρ(w)) N = ‖w‖ N`, up to `Ĝ(ℂ)`-conjugacy. Prove that `φ ↦ (ρ, N)` with `ρ(w) = φ(w, d(w))`
-and `N = dφ(e)` is a bijection from `Φ(G)` onto the classes of Weil–Deligne parameters, compatible
-with relevance (Gross–Reeder, §2.1, Lemma 2.1, p. 9, and Proposition 2.2, p. 10).
+`Ad(ρ(w)) N = ‖w‖ N`, up to `Ĝ(ℂ)`-conjugacy; for an inner twist `G'` of the quasi-split `G*`, call
+`(ρ, N)` `G'`-relevant when every parabolic P of `ᴸG*` with a Levi subgroup `N_P(M°)` (§2.1) such
+that `ρ(W_F) ⊂ N_P(M°)` and `N ∈ Lie M°` is `G'`-relevant (§2.3). Prove that `φ ↦ (ρ, N)` with
+`ρ(w) = φ(w, d(w))` and `N = dφ(e)` is a bijection from `Φ(G)` onto the classes of Weil–Deligne
+parameters, under which φ is `G'`-relevant exactly when `(ρ, N)` is (Gross–Reeder, §2.1,
+Lemma 2.1, p. 9, and Proposition 2.2, p. 10).
 
 - Proof route: apply Gross–Reeder's Proposition 2.2 to the complex group `ᴸG_K` with identity
   component Ĝ; its geometric Frobenius `Fr` with `|Fr| = q⁻¹` is the inverse of the arithmetic one,
   and its formula `ρ(Fr) = φ(Fr) φ(diag(q^{−1/2}, q^{1/2}))` is `ρ(w) = φ(w, d(w))`. The inverse map
   uses the refined Jacobson–Morozov theorem of Gross–Reeder's Lemma 2.1.
+- Relevance: if a Levi subgroup `N_P(M°)` contains `φ(L_F)`, it contains each `ρ(w)`, and
+  `φ(SL₂(ℂ))`, being connected, lies in `N_P(M°) ∩ Ĝ = M°`, so `N ∈ Lie M°`. Conversely, if
+  `(ρ, N)` lies in `N_P(M°)`, the bijection for the Levi subgroup of `G*` whose L-group is
+  `N_P(M°)` (ReductiveGroupsPartII §RG2.5.2, *l-group-levi-subgroup*, after conjugating P to a
+  standard parabolic, §2.2) gives `φ'` with image in `N_P(M°)` and the same `(ρ, N)`; injectivity
+  for `G*` makes `φ'` conjugate to φ, and relevance of a parabolic is invariant under conjugation.
 
-*Needs:* §3.1; §0.2; NilpotentOrbits Layer 2 (Jacobson–Morozov and conjugacy of `sl₂`-triples).
+*Needs:* §3.1; §0.2; §2.1; §2.2; §2.3; NilpotentOrbits Layer 2 (Jacobson–Morozov and conjugacy of
+`sl₂`-triples); ReductiveGroupsPartII §RG2.5.2 (*l-group-levi-subgroup*).
 
 **Checks.**
 
@@ -739,7 +771,10 @@ isocrystals*, §4, p. 13).
 - The image of the identity component of the fixed points in `Ĝ_sc` is `(S_φ ∩ Ĝ_der)°`, so
   `S♮_φ = S_φ/(S_φ ∩ Ĝ_der)°`: on the identity component of the preimage of `S_φ ∩ Ĝ_der` in
   `Ĝ_sc`, each map `x ↦ x⁻¹·Ad(φ(w))(x)` takes values in the finite kernel of `Ĝ_sc → Ĝ_der` and is
-  trivial at `x = 1`, hence trivial.
+  trivial at `x = 1`, hence trivial. This departs from the remark of Kaletha, *Rigid inner forms vs
+  isocrystals*, §4, p. 13, which calls the two quotients different when `Z(G)` is not connected: the
+  preimage of `S_φ ∩ Ĝ_der` and the fixed points have the same identity component, whose image is
+  connected and of finite index in `S_φ ∩ Ĝ_der`.
 - φ is discrete (no proper Levi of `ᴸG` contains its image) exactly when `S_φ / Z(Ĝ)^Γ` is finite
   (after Gross–Reeder, §3.2, p. 15, who assume the maximal central torus of G anisotropic and use
   the full centralizer); then `S♮_φ = S_φ`, the fixed points of `Ad ∘ φ` in `Ĝ_sc` being
@@ -767,11 +802,12 @@ component and component group); ReductiveGroupsPartII §RG2.5.2 (*dual-centre-an
 
 ### 4.2 Tempered and essentially tempered parameters
 
-Define φ (or a homomorphism of `W_F` into `ᴸG`) to be tempered if the `Ĝ(ℂ)`-coordinate of
-`φ(W_F)` is relatively compact, with no condition on `SL₂(ℂ)` (Arthur, *The endoscopic
-classification*, outline §1, p. 3; Borel, §10), and essentially tempered if its image in `Ĝ_ad(ℂ)`
-is relatively compact. Prove, by the route below, that φ is essentially tempered exactly when `a·φ`
-is tempered for some continuous 1-cocycle `a : W_F → Z(Ĝ)(ℂ)`.
+Define an L-parameter φ (or a continuous homomorphism of `W_F` into `ᴸG` over `W_F`) to be
+tempered if the `Ĝ(ℂ)`-coordinate of `φ(W_F)` is relatively compact, with no condition on
+`SL₂(ℂ)` (Arthur, *The endoscopic classification*, outline §1, p. 3; Borel, §10), and essentially
+tempered if its image in `Ĝ_ad(ℂ)` is relatively compact. Prove, by the route below, that φ is
+essentially tempered exactly when `a·φ` is tempered for some continuous 1-cocycle
+`a : W_F → Z(Ĝ)(ℂ)`.
 
 - Proof route: the composite with `Ĝ → Ĝ/Ĝ_der`, a torus, splits as a bounded cocycle times a
   cocycle valued in the positive real points, a decomposition preserved by the finite Galois action;
@@ -794,6 +830,10 @@ ReductiveGroups §4.3; Tau Ceti `TauCeti.ClassFieldTheory.IsBoundedParameter`.
   boundedness of ExceptionalThetaCorrespondencesForG2 §0.7.
 - The principal parameter of `GLₙ` is tempered: a condition on all of `φ(L_F)` would wrongly exclude
   the parameter of the Steinberg representation.
+- Continuity is needed. For `GL₁` over `ℝ` every homomorphism is essentially tempered, `Ĝ_ad` being
+  trivial; but if `|φ|` is a discontinuous homomorphism `W_ℝ → W_ℝ^ab ≅ ℝˣ → ℝ_{>0}`, no continuous
+  a makes `a·φ` tempered, because the bounded homomorphism `|a·φ|` to `ℝ_{>0}` is trivial and would
+  force `|a| = |φ|⁻¹`.
 
 ### Examples
 
@@ -913,7 +953,7 @@ Layers 1–4; SmoothRepresentationsOfLocalGroups SR.0.4, SR.2.3; AutomorphicForm
 ### 6.1 Arthur parameters and the associated L-parameter
 
 Define `Ψ⁺(G)` as the `Ĝ(ℂ)`-classes of continuous homomorphisms `ψ : L_F × SL₂(ℂ) → ᴸG` over `W_F`
-sending `W_F` to semisimple elements and algebraic on both copies of `SL₂(ℂ)`, and `Ψ(G)` as those
+sending `W_F` to semisimple elements and algebraic on each `SL₂(ℂ)` factor, and `Ψ(G)` as those
 whose `Ĝ(ℂ)`-coordinate on `W_F` is relatively compact; no relevance condition is imposed. Define
 `φ_ψ(x) = ψ(x, d(w))` for `x ∈ L_F` over `w ∈ W_F` (Arthur, *Unipotent automorphic
 representations*, §4, pp. 24–26, and §6, pp. 37–38; Arthur, *The endoscopic classification*,
@@ -977,8 +1017,7 @@ representation of `SL₂(ℂ)`, `N = mb`; `Ψ(N)` as the formal sums `⊞ ℓ_i 
 distinct simple parameters with multiplicities `ℓ_i ≥ 1` and `Σ ℓ_i m_i b_i = N`; `Ψ̃(N)` as those
 stable under `μ ↦ μ^∨` (resp. `μ ↦ (μ^c)^∨`), constituents being permuted by an involution
 `i ↦ i*` with `ℓ_i = ℓ_{i*}`; and the elliptic parameters as those with `i* = i` and `ℓ_i = 1` for
-all i (Mok, §2.3, pp. 15–17; Arthur, *The endoscopic classification*, §1.4 of the monograph, cited
-by locator alone).
+all i (Mok, §2.3, pp. 15–17; Arthur, *The endoscopic classification*, §1.4 of the monograph).
 
 - A non-self-dual constituent occurs together with its dual, with equal multiplicity.
 - A formal parameter is determined by its family of Satake classes at almost all places (of E in
@@ -1019,7 +1058,7 @@ conjugate symplectic `−1`); the parity of Ĝ is symplectic for `Sp_{2n}(ℂ)`,
 `SO_N(ℂ)`, and `(−1)^{N−1}κ` for unitary groups. The discrete parameters `Ψ₂(G)` are the elliptic ones in `Ψ(G)`
 (Mok, Definitions 2.4.3 and 2.4.5, pp. 23–24; for the sign, Mok, §2.5, (2.5.9) and the paragraph
 before Theorem 2.5.4, pp. 35–36, and Theorem 2.5.4(a), p. 36; Arthur, outline §2, p. 7, and §4,
-p. 10; Arthur, *The endoscopic classification*, §1.4 of the monograph, cited by locator alone).
+p. 10; Arthur, *The endoscopic classification*, §1.4 of the monograph).
 
 - Equivalently, the representation of Mok's group `L_ψ × SL₂(ℂ)`, built from the types instead of
   Mok's Theorem 2.4.2, preserves a nondegenerate form of the type of Ĝ (with the determinant
@@ -1261,7 +1300,8 @@ ExceptionalThetaCorrespondencesForG2 §§0.7–0.8 (comparison).
 - T. J. Haines, *The stable Bernstein center and test functions for Shimura varieties*, arXiv
   1304.6293v3.
 - B. H. Gross, M. Reeder, *Arithmetic invariants of discrete Langlands parameters*, Duke Math. J.
-  154 (2010).
+  154 (2010); the page numbers cited are those of the authors' preprint of 1 March 2010 on the
+  first author's page.
 - W. T. Gan, B. H. Gross, D. Prasad, *Symplectic local root numbers, central critical L-values, and
   restriction problems*, Astérisque 346 (2012); arXiv 0909.2999v1.
 - C. P. Mok, *Endoscopic classification of representations of quasi-split unitary groups*, Mem.
