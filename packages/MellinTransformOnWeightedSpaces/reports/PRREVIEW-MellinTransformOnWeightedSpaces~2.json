@@ -1,0 +1,17 @@
+{
+ "review": {
+  "status": "accepted",
+  "reviewer": "independent-review-PRREVIEW-MellinTransformOnWeightedSpaces~2",
+  "head": "12e2b92c5d0db5c50620904a15927b8e41c567d4",
+  "pr": 5745,
+  "folder": "MellinTransformOnWeightedSpaces",
+  "date": "2026-12-14",
+  "findings": 0,
+  "blocking": 0,
+  "corrections": 2,
+  "format_notes": 1,
+  "notes": "Full review. All eight remarks of the previous review (C01-C06, N01, N02) are repaired. Seeded sample 1.1-8.2 (15 targets) recomputed: adversarial table with values for every target; all numerical Checks agree. Sources: only the open HAL text of Bertrand-Bertrand-Ovarlez was readable (3 locators checked, edition numbering differs); BBMS, Paris-Kaminski, Sneddon, Oberhettinger, Brychkov-Marichev-Savischenko are listed as not verifiable. 22 cross-roadmap citations resolved on main, all state what is used. Automatic checks all pass; dependency check 0 problems; Suggested.lean elaborates with 29 sorry warnings and no error; one-tactic probe closes nothing; downstream-use probe (norm bound from 4.2 and 4.3) elaborates. Two small corrections (the Lean inverse on X2_c is not tied to the transform; the description of the Poularikas passage in 6.1) and one format note (the Needs line of 5.1).",
+  "text": "9f23b892c8b8e8d7",
+  "supplier_gaps": "add"
+ }
+}
