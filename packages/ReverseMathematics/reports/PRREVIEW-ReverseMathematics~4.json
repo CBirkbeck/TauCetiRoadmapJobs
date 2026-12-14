@@ -1,0 +1,17 @@
+{
+ "review": {
+  "status": "needs_changes",
+  "reviewer": "independent-review-PRREVIEW-ReverseMathematics~4",
+  "head": "9b84ae07eda814b4e5358a7afee0493f2dfffdbf",
+  "pr": 6049,
+  "folder": "ReverseMathematics",
+  "date": "2026-12-14",
+  "findings": 2,
+  "blocking": 2,
+  "corrections": 3,
+  "format_notes": 4,
+  "notes": "Full review. Previous findings: R01 (import of another roadmap's module, build fails) not repaired; R02, R03, C01-C06, N01-N05 repaired. New P2: AdmitsConeAvoidance is unrelativised (explicit counterexample). Sample: all 15 sections 0.1-4.2; no locator of [S] or [DM] could be checked (no legal copy); three statements of 1.4 compared with arXiv:1905.08427. Automatic checks: import rule and targeted build fail on line 9 (real); dependency check 0 problems. Scratch elaboration with SecondOrderArithmetic's file in front: sorry the only warning; one-tactic probe closes none of 29 theorems. 48 supplier citations resolved; 19 Tau Ceti contract names found at pin f98bd9c.",
+  "text": "01a796b46ec0f51e",
+  "supplier_gaps": "add"
+ }
+}
