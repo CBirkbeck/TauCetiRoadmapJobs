@@ -1,0 +1,17 @@
+{
+ "review": {
+  "status": "accepted",
+  "reviewer": "independent-review-PRREVIEW-ShimuraCompactifications~20",
+  "head": "17bb72ade3fdd06af3e9a8d3fa5aed65fbe31c8a",
+  "pr": 6292,
+  "folder": "ShimuraCompactifications",
+  "date": "2026-12-14",
+  "findings": 0,
+  "blocking": 0,
+  "corrections": 1,
+  "format_notes": 0,
+  "notes": "review of the change against main: 7 changed lines since c50442c. Checked the revised 7.33 against AbelianSchemesAndArithmeticModuli A1.6a (added by this pull request), Moret-Bailly Pinceaux XI 4.2-4.5 (read at printed pp. 234-236; Faltings-Chai V.2.2 not verifiable), ArakelovGeometryAndAbelianHeights 5.0b, and all 7 supplier sections in its Needs line. Of the seeded sample only 7.33 falls in the changed text. Merge-base comparison: no layer, heading or declaration removed. Automatic checks all passed; depcheck 0 problems; Suggested.lean elaborates with only the sorry warning. One small correction: A1.6a missing from Layer 7 Dependencies and the supplier contracts.",
+  "text": "65b26e37ef6ffe35",
+  "supplier_gaps": "add"
+ }
+}
