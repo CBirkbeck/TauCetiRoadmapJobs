@@ -1,0 +1,17 @@
+{
+ "review": {
+  "status": "needs_changes",
+  "reviewer": "independent-review-PRREVIEW-HoffsteinLockhart~1",
+  "head": "df0c86bfe94e83ca3caa8c93336d24f0bdabec28",
+  "pr": 6279,
+  "folder": "HoffsteinLockhart",
+  "date": "2026-12-14",
+  "findings": 3,
+  "blocking": 3,
+  "corrections": 2,
+  "format_notes": 2,
+  "notes": "Full review. All ten sampled targets (1.1-4.1) recomputed: prime equations, gamma factors of Sym^2 and Sym^4, Eisenstein limit 3/pi, residue identity (pi/2)N^2, log coefficient (2+x)^2, zero-free disc and Harnack transport all agree with the text. Findings: no Suggested.lean though the headline elaborates at the pins; Tau Ceti and Mathlib at the pins already prove the Eisenstein residue, the Rankin-Selberg unfolding and residue, the level-one Hecke coefficient formula, the local log-derivative lemma and the Phragmen-Lindelof strip lemma; ModularityAndLanglandsExtensions 4.41 on main owns L(1,Sym^2) >> 1/log T in this family. Sources read: Hoffstein-Lockhart (Cor 0.3, remark p. 164), Humphries arXiv v2 Thm 4.23; Iwaniec-Kowalski, Kim and the GHL appendix not readable. Five cross-roadmap citations resolved on main. Dependency check: 0 problems. The one failed automatic check (missing Suggested.lean) is real.",
+  "text": "74b521a038f99596",
+  "supplier_gaps": "add"
+ }
+}
