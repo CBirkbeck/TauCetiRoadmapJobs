@@ -1,0 +1,28 @@
+{
+ "review": {
+  "status": "accepted",
+  "reviewer": "independent-review-PRREVIEW-EquivariantIntersectionTheory~26",
+  "head": "7a67de5b983bdef41cd98a8ffef677b2f4adbbbf",
+  "pr": 3027,
+  "folder": "EquivariantIntersectionTheory",
+  "date": "2026-12-14",
+  "findings": 0,
+  "blocking": 0,
+  "corrections": 2,
+  "format_notes": 2,
+  "notes": "review of the change against main: 228 changed lines since 0d4c554. Checked: the new section 1.5 against Alper 2013 (Remark 4.2, Example 8.1, Theorem 10.3, with printed pages, in the published text) and against SchemeAndStackFoundations 1.17, 1.22, 1.23 on main; its two Checks recomputed; the 24 declarations on the new In Tau Ceti lines of Layer 0 elaborated at the pin; the downstream consumers list against the seven citing roadmaps; the record against the merge base (nothing removed); the previous review's remarks (two repaired, one format note carried). Seeded sample: of its targets only 0.1, 0.2, 0.4, 0.5 and 1.5 lie in changed text; Layer 0 cites no source. Automatic checks all pass; dependency check 0 problems; Suggested.lean elaborates with no error and declares nothing. Drezet-Narasimhan 1989 not read (paywalled). Two small corrections (description omits the removal of the fifteen Lean declarations; docstring names two carriers the pinned Tau Ceti now has) and two format notes.",
+  "text": "00c5f314fffa843b",
+  "supplier_gaps": "add",
+  "carried": {
+   "from": "7a67de5b983bdef41cd98a8ffef677b2f4adbbbf",
+   "head": "1e0db2cf393a61b354a45cf56b9a3862c62539ce",
+   "findings": 2,
+   "lines": 11,
+   "folders": [
+    "EquivariantIntersectionTheory"
+   ],
+   "corrections": true,
+   "onto": "89b6d51903a61750479ebddac2f7467861ffa006"
+  }
+ }
+}
