@@ -138,3 +138,61 @@ status = "certified"
 accessed = "2026-11-07"
 version_note = "arXiv v3 (7 June 2026) read; Section 2, Definition 1.2 and the numbered statements are cited at their v3 numbering. The proof of Theorem 2.32 asserts without proof that locally bounded first variation survives a chart push-forward; this roadmap cites the statement and gives its own route."
 cited_for = ["1.2", "1.3", "2.2", "3.1", "4.1", "4.3", "4.4", "4.5", "6.2", "6.3", "7.3", "9.1", "Downstream consumers"]
+
+[[source]]
+id = "ColdingMinicozzi2012"
+authors = "Tobias H. Colding, William P. Minicozzi II"
+title = "Generic mean curvature flow I; generic singularities"
+year = 2012
+venue = "Annals of Mathematics (2) 175 (2012)"
+arxiv = "0908.3788v1"
+locator_scheme = "equation"
+locator = "(0.5)"
+url = "https://arxiv.org/abs/0908.3788"
+fetched_from = "https://arxiv.org/pdf/0908.3788"
+fetched_at = "2026-12-14T14:10:45Z"
+sha256 = "072c1d3f7ac1d4a72e46aba2f81dbcd365d930f351cdf5ab7c8fff996af89186"
+licence_class = "open-repository"
+status = "certified"
+accessed = "2026-12-14"
+version_note = "arXiv v1 (26 Aug 2009) read; published in Ann. of Math. (paywalled). Equation (0.5) and the printed page 4 are cited at the arXiv v1 numbering."
+cited_for = ["6.3b"]
+
+[[source]]
+id = "Wickramasekera2014"
+authors = "Neshan Wickramasekera"
+title = "A general regularity theory for stable codimension 1 integral varifolds"
+year = 2014
+venue = "Annals of Mathematics (2) 179 (2014)"
+arxiv = "0911.4883v2"
+locator_scheme = "section"
+locator = "Section 1, Remark after Theorem 3.4 (c), Section 5"
+url = "https://arxiv.org/abs/0911.4883"
+fetched_from = "https://arxiv.org/pdf/0911.4883"
+fetched_at = "2026-12-14T14:11:42Z"
+sha256 = "892e9e16fdd645a657f6a843a41681b46396e60a48fcf681629ef5013f617980"
+licence_class = "open-repository"
+status = "certified"
+accessed = "2026-12-14"
+version_note = "arXiv v2 (10 Jan 2013) read; published in Ann. of Math. (paywalled). Sections 1 and 5, the Remark after Theorem 3.4 and the printed pages 5, 13 and 21 are cited at the arXiv v2 numbering."
+cited_for = ["9.1a", "9.1b"]
+
+[[source]]
+id = "Simon2021"
+authors = "Leon Simon"
+title = "A Liouville-type theorem for stable minimal hypersurfaces"
+year = 2021
+venue = "Ars Inveniendi Analytica (2021), Paper No. 5"
+doi = "10.15781/hk9g-zz18"
+arxiv = "2101.06404v2"
+locator_scheme = "theorem"
+locator = "1.9, Lemma 2.9"
+url = "https://arxiv.org/abs/2101.06404v2"
+fetched_from = "https://arxiv.org/pdf/2101.06404v2"
+fetched_at = "2026-12-14T14:15:01Z"
+sha256 = "bed1dfa69dade83a28e31b742a07d84f9a60aad94f8d70b17a75c9841c0ac9b7"
+licence_class = "open-repository"
+status = "certified"
+accessed = "2026-12-14"
+version_note = "arXiv v2 read, the version published open access in Ars Inveniendi Analytica; 1.9 (printed page 3) and Lemma 2.9 (printed page 6) are cited at its numbering."
+cited_for = ["6.3a", "8.3"]
