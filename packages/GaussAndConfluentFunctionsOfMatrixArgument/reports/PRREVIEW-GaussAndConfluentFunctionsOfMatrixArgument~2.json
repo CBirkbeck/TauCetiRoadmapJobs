@@ -1,0 +1,17 @@
+{
+ "review": {
+  "status": "accepted",
+  "reviewer": "independent-review-PRREVIEW-GaussAndConfluentFunctionsOfMatrixArgument~2",
+  "head": "e9123c18774616f7447653c1b62752b1918c2a9a",
+  "pr": 5742,
+  "folder": "GaussAndConfluentFunctionsOfMatrixArgument",
+  "date": "2026-12-14",
+  "findings": 0,
+  "blocking": 0,
+  "corrections": 3,
+  "format_notes": 1,
+  "notes": "Full re-review. Both earlier findings and all earlier corrections and notes are repaired. Every statement of the 15 sampled sections recomputed by hand in degenerate ranks and, for the complex field at m = 2, numerically by Schur functions (Gauss sum, Pfaff, Euler, Kummer, both radial systems with negative controls, truncation bound, Gamma quotients, Butler-Wood values). All supplier citations resolved at the open heads of the three suppliers and on main; the 35 copied definitions are verbatim. Suggested.lean elaborates with 24 sorry warnings only; one-tactic probe closes none. Automatic checks all passed; depcheck 0 problems. No source could be read legally (Faraut-Koranyi, Muirhead, Herz, Butler-Wood): 0 locators checked against a text, wording and arrangement not compared; flagged to the human reviewers.",
+  "text": "0d12e5231d375031",
+  "supplier_gaps": "add"
+ }
+}
