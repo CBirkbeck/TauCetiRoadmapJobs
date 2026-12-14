@@ -1,0 +1,28 @@
+{
+ "review": {
+  "status": "accepted",
+  "reviewer": "independent-review-PRREVIEW-PositiveMass~12",
+  "head": "93fe9e574071bc445c66f0c1b7bba9c1fc5858c1",
+  "pr": 6212,
+  "folder": "PositiveMass",
+  "date": "2026-12-14",
+  "findings": 0,
+  "blocking": 0,
+  "corrections": 2,
+  "format_notes": 1,
+  "notes": "review of the change against main: 14 changed lines since 5fb24ec. Checked: the seven narrowed GeometricCurrents range citations against that roadmap at the merge base and at this head (unit counts and needs closure), all 19 supplier citations of the changed sections, the seeded targets 3.1 and 3.3 where the change touches them (Schoen-Yau 2017 Theorems 5.1-5.3 and Proposition 5.4 read at their locators; Schoen-Yau 1979 not readable, uncertified), the README at the merge base against the head (no layer or item removed), the elaborated signatures, the automatic checks (all passed), the dependency check (0 problems) and the elaboration of Suggested.lean (sorry warnings only). The folder is unchanged since the previous review; its small correction is repeated, and a second one concerns two description sentences the head contradicts.",
+  "text": "17aba66b5c59bc00",
+  "supplier_gaps": "add",
+  "carried": {
+   "from": "93fe9e574071bc445c66f0c1b7bba9c1fc5858c1",
+   "head": "ee25a13d22d477843ffdeb2e99090e483bfa3826",
+   "findings": 2,
+   "lines": 14,
+   "folders": [
+    "PositiveMass"
+   ],
+   "corrections": true,
+   "onto": "49477feba92f0d573651d1f412934cb8809de6df"
+  }
+ }
+}
