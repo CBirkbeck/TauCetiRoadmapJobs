@@ -1,0 +1,38 @@
+{
+ "review": {
+  "status": "accepted",
+  "reviewer": "independent-review-PRREVIEW-VectorBundlesAndIsocrystals~12",
+  "head": "a5f76ee0c32034456c3606b1b2dbb3a19c9d64d0",
+  "pr": 5289,
+  "folder": "VectorBundlesAndIsocrystals",
+  "date": "2026-12-14",
+  "findings": 0,
+  "blocking": 0,
+  "corrections": 1,
+  "format_notes": 2,
+  "notes": "incremental re-review of 0 changed lines since 59bc19d; the folder is unchanged, so the check was of the pull request's title and full description against this head (count of 55 closed declarations, 24 READMEs and 6 Lean files, this roadmap's row of new units, first citation of LocallyAnalyticDistributions with no citation back), the citations of the two Layer 5 units from CstConjectureForDaggerVarieties and VectorBundlesAndIsocrystalsPartII, and a trial merge with #4629 (conflict in Layer 5 Dependencies, order stated: small correction C01). Seeded sample: 15 labels reading 'API', none identifiable. Automatic checks all passed; depcheck 0 problems; Suggested.lean elaborates with sorry the only warning. D01 stands; two format notes carried over.",
+  "deferred": [
+   {
+    "id": "D01",
+    "severity": "",
+    "title": "C01: in a separate pull request that revises VectorBundlesAndIsocrystals, append [Bounded period targets of BC maps](#bounded-period-targets-of-bc-maps) to the *Needs:* line of *VS Hom vanishing from ",
+    "where": "a separate pull request revising VectorBundlesAndIsocrystals Layer 5's VS Hom vanishing Needs line",
+    "raised": "PRREVIEW-VectorBundlesAndIsocrystals~9"
+   }
+  ],
+  "text": "ef416a22ae25c659",
+  "supplier_gaps": "add",
+  "carried": {
+   "from": "a5f76ee0c32034456c3606b1b2dbb3a19c9d64d0",
+   "head": "a5f76ee0c32034456c3606b1b2dbb3a19c9d64d0",
+   "findings": 1,
+   "lines": 0,
+   "folders": [],
+   "corrections": true
+  },
+  "rewrote": {
+   "from": "ef416a22ae25c659",
+   "to": "ef416a22ae25c659"
+  }
+ }
+}
