@@ -1,0 +1,27 @@
+{
+ "review": {
+  "status": "accepted",
+  "reviewer": "independent-review-PRREVIEW-ArithmeticStatisticsPartVI~12",
+  "head": "5eb5121d8dadbb424eeeb178ee3924fe37f4344a",
+  "pr": 4629,
+  "folder": "ArithmeticStatisticsPartVI",
+  "date": "2026-12-14",
+  "findings": 0,
+  "blocking": 0,
+  "corrections": 1,
+  "format_notes": 0,
+  "notes": "incremental re-review of 2 changed lines since ff785d3: the one changed sentence (Conventions, README line 35) now cites EllipticCurves §§8.1–8.2, which repairs the previous small correction; both sections opened at this head and the pinned Tau Ceti declarations (IsMinimalPairNF, shortEquationHeight) compared, with computed instances; title and description read against the head (one small correction: two kept layer citations for the minimal pair are not listed); automatic checks all passed, dependency check 0 problems, Suggested.lean elaborates with ten sorry warnings only; the seeded sample lies outside the changed text and was not re-read.",
+  "text": "f99172336bb29506",
+  "supplier_gaps": "add",
+  "carried": {
+   "from": "5eb5121d8dadbb424eeeb178ee3924fe37f4344a",
+   "head": "6355df4799fa09f28ba091c419b1de039c1ac550",
+   "findings": 1,
+   "lines": 4,
+   "folders": [
+    "ArithmeticStatisticsPartVI"
+   ],
+   "corrections": true
+  }
+ }
+}
