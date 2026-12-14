@@ -1,0 +1,17 @@
+{
+ "review": {
+  "status": "accepted",
+  "reviewer": "independent-review-PRREVIEW-CFSGBasicProperties~19",
+  "head": "a2703e5d0b090c8f4501796b0c132715e8ce6432",
+  "pr": 4856,
+  "folder": "CFSGBasicProperties",
+  "date": "2026-12-14",
+  "findings": 0,
+  "blocking": 0,
+  "corrections": 0,
+  "format_notes": 2,
+  "notes": "incremental re-review of 0 changed lines since a3c0f35; this round checked the pull request's title and description against the head: the title's 149 closed declarations recounted from the merge base (149 labels lost in 27 READMEs, none added), 51 README files and eight Lean files confirmed, the sentence on the new §8.5 matched to the README and to its three citations in LevelOneAutomorphicFormsForClassicalGroups; four library declarations opened at the pins; Suggested.lean elaborates with 10 sorry warnings only; automatic checks all pass; dependency check 0 problems; the seeded sample lies in unchanged text and was not reread; the description was read up to where its quote is cut; two format notes on untouched text carried over.",
+  "text": "d77409656abac397",
+  "supplier_gaps": "add"
+ }
+}
