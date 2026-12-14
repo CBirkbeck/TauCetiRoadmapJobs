@@ -1,0 +1,38 @@
+{
+ "review": {
+  "status": "accepted",
+  "reviewer": "independent-review-PRREVIEW-AbelianSurfacesModularity~30",
+  "head": "f4a0a3a366f1d503cc0c4b4f3ac1830eaf263a6f",
+  "pr": 4629,
+  "folder": "AbelianSurfacesModularity",
+  "date": "2026-12-14",
+  "findings": 0,
+  "blocking": 0,
+  "corrections": 2,
+  "format_notes": 2,
+  "notes": "incremental re-review of 0 changed lines since ff785d3. Checked: the pull request's title and description against the head (one small correction: the description's rule that citations naming a section's title now name the section does not hold for this folder's supplier contract and no entry says so); the previous report's remarks (no finding; C01, N01, N02 not repaired, none blocking); the two citations the pull request changes against main (AutomorphicGaloisRepresentationsPartII AG2.0.4 and AG2.P.2) resolved again with computed instances; the record against the merge base (10 layers, none removed or retitled); dependency check 0 problems; automatic checks all pass; Suggested.lean elaborates with no output (no declaration). The seeded source sample falls in no changed passage and was not checked again.",
+  "text": "8d9299df7bd356b1",
+  "supplier_gaps": "add",
+  "carried": {
+   "from": "f4a0a3a366f1d503cc0c4b4f3ac1830eaf263a6f",
+   "head": "f4a0a3a366f1d503cc0c4b4f3ac1830eaf263a6f",
+   "findings": 2,
+   "lines": 0,
+   "folders": [],
+   "corrections": true
+  },
+  "rewrote": {
+   "from": "4994691918706cc5",
+   "to": "8d9299df7bd356b1"
+  },
+  "deferred": [
+   {
+    "id": "D01",
+    "severity": "",
+    "title": "C02: the ten \"must provide\" contracts at lines 1081, 1083, 1085, 1118, 1124, 1152, 1154, 1160, 1174 and 1180 each have to be replaced by a citation: of a new section at the end of the supplier's layer",
+    "where": "pull request #4856, which closes the ten gap contracts of this README",
+    "raised": "PRREVIEW-AbelianSurfacesModularity~30"
+   }
+  ]
+ }
+}
