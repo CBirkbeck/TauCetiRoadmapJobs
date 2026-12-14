@@ -1,0 +1,31 @@
+{
+ "review": {
+  "status": "accepted",
+  "reviewer": "independent-review-PRREVIEW-AdmissiblePairsAndPadicHodgeStructures~18",
+  "head": "b1f845ea2d991f15ff98ac1775e23c2672c36c86",
+  "pr": 4629,
+  "folder": "AdmissiblePairsAndPadicHodgeStructures",
+  "date": "2026-12-14",
+  "findings": 0,
+  "blocking": 0,
+  "corrections": 1,
+  "format_notes": 1,
+  "notes": "incremental re-review of 18 changed lines since ff785d3: the nine re-pointed VectorBundlesAndIsocrystals citations (§1.1, §2.1, §2.2) resolved at this head with the statements used, and the unchanged §§4.1, 4.2, 6.1 citations rechecked after the supplier's change; previous C01 repaired; title and description read against the head, no sentence contradicted; no sampled target or source locator falls in the changed lines; gate re-run with every folder count 0, depcheck 0 problems, Suggested.lean elaborates with no output; carried: inherited supplier gaps (C01) and extraction line numbers (N01), both untouched text.",
+  "text": "9e4c220fd2c38c1d",
+  "supplier_gaps": "add",
+  "carried": {
+   "from": "b1f845ea2d991f15ff98ac1775e23c2672c36c86",
+   "head": "3150c4f9dbaf65d692969fb9721c75366d0f03a4",
+   "findings": 1,
+   "lines": 23,
+   "folders": [
+    "AdmissiblePairsAndPadicHodgeStructures"
+   ],
+   "corrections": true
+  },
+  "rewrote": {
+   "from": "3eccbe21fcbc8e33",
+   "to": "9e4c220fd2c38c1d"
+  }
+ }
+}
