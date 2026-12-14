@@ -1,0 +1,17 @@
+{
+ "review": {
+  "status": "accepted",
+  "reviewer": "independent-review-PRREVIEW-FractionalIntegralsAndAbelIntegralEquations~2",
+  "head": "6957ecb400dee031d958a5f2660d774680b48e29",
+  "pr": 5884,
+  "folder": "FractionalIntegralsAndAbelIntegralEquations",
+  "date": "2026-12-14",
+  "findings": 0,
+  "blocking": 0,
+  "corrections": 1,
+  "format_notes": 0,
+  "notes": "incremental re-review of 108 changed lines since 6321073. Checked: the six small corrections of the previous review (all repaired); the changed passages of 4.2, 5.1, 6.1, 7.1, Conventions, Downstream consumers, Scope and the supplier contracts, with eight adversarial rows of computed values; 7 cross-roadmap citations resolved at open heads (RadonTransform 6.1-6.2, TemperedDistributionsHomogeneousAndPrincipalValue 2.3 and 3.1, MellinTransformOnWeightedSpaces 1.1 and 4.3); Tau Ceti's Young inequality opened at the pin; 3 changed numerical Checks recomputed; the pull request's title and description against the head. Automatic checks all passed; dependency check 0 problems; Suggested.lean elaborates with 30 sorry warnings only (docstrings changed, no statement). The seeded sample falls in the changed passages only through locators already unreadable: none of the six cited books has a legal copy, so no source locator was checked against its text. One small correction: the integer-order step credited to RadonTransform lacks its range m >= 2.",
+  "text": "8696c2bb6ec30572",
+  "supplier_gaps": "add"
+ }
+}
