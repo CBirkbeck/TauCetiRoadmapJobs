@@ -1,0 +1,17 @@
+{
+ "review": {
+  "status": "accepted",
+  "reviewer": "independent-review-PRREVIEW-PDE~30",
+  "head": "96d16ca8494372660247d3dc3c390ba1bce884a9",
+  "pr": 3027,
+  "folder": "PDE",
+  "date": "2026-12-14",
+  "findings": 0,
+  "blocking": 0,
+  "corrections": 0,
+  "format_notes": 1,
+  "notes": "incremental re-review of 86 changed lines since 7a67de5: the previous small correction (pinned Hölder theorem and oscillation estimates called n ≥ 3 results) is repaired and was checked against the pinned Tau Ceti declarations (HolderContinuity.lean, Oscillation.lean: no dimension hypothesis beyond Nonempty); no seeded sample target lies in a changed passage; automatic checks all passed; dependency check 0 problems; Suggested.lean unchanged and elaborates with sorry as the only warning; description agrees with the head; one format note carried (two Mathlib line numbers one off).",
+  "text": "bb8ce337781b3479",
+  "supplier_gaps": "add"
+ }
+}
