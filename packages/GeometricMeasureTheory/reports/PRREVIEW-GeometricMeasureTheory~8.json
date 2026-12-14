@@ -1,0 +1,37 @@
+{
+ "review": {
+  "status": "accepted",
+  "reviewer": "independent-review-PRREVIEW-GeometricMeasureTheory~8",
+  "head": "93fe9e574071bc445c66f0c1b7bba9c1fc5858c1",
+  "pr": 6212,
+  "folder": "GeometricMeasureTheory",
+  "date": "2026-12-14",
+  "findings": 0,
+  "blocking": 0,
+  "corrections": 3,
+  "format_notes": 0,
+  "notes": "review of the change against main: 486 changed lines since 5fb24ec. Checked the new sections 1.2, 2.5 and Layer 7 with their added sources: 17 locators read in Hajlasz 2003, Jones 1990, Badger-Schul 2017, Bortz et al. 2023 and Ambrosio-Ghezzi-Magnani 2015, and each normalization identity of 2.5 recomputed; seeded targets 2.5 and 7.3 fall in the change. Previous remarks: C01, C02, C03, N01 repaired; R01 deferred (D01 stands); C04 is untouched text. Automatic checks all passed; dependency check 0 problems; Suggested.lean elaborates with 14 sorry warnings only. Three small corrections (description sentence on R4.9.6a, 'connected' in the attribution to Ambrosio-Ghezzi-Magnani, untouched Suggested.lean restatements).",
+  "deferred": [
+   {
+    "id": "D01",
+    "severity": "P2",
+    "title": "The chart comparison of perimeters on the round sphere now has two owners: §7.3 *Charts* states it for every Riemannian manifold, and RiemannianGeometry R4.9.6a still constructs it",
+    "where": "RiemannianGeometry R4.9.6a, its sentence constructing spherical chart comparisons",
+    "raised": "PRREVIEW-GeometricMeasureTheory~7"
+   }
+  ],
+  "text": "6234b929aefc79d5",
+  "supplier_gaps": "add",
+  "carried": {
+   "from": "93fe9e574071bc445c66f0c1b7bba9c1fc5858c1",
+   "head": "a24f38667facbfb59385a9831cdbcc2e1ec08f98",
+   "findings": 2,
+   "lines": 4,
+   "folders": [
+    "GeometricMeasureTheory"
+   ],
+   "corrections": true,
+   "onto": "f643ef02e786b9302f1919d69479950623e11053"
+  }
+ }
+}
