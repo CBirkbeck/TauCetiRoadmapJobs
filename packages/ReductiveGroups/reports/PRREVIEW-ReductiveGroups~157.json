@@ -1,0 +1,28 @@
+{
+ "review": {
+  "status": "accepted",
+  "reviewer": "independent-review-PRREVIEW-ReductiveGroups~157",
+  "head": "58b76c7802ece2c7dab5fdc3cf81316722168736",
+  "pr": 4629,
+  "folder": "ReductiveGroups",
+  "date": "2026-12-14",
+  "findings": 0,
+  "blocking": 0,
+  "corrections": 4,
+  "format_notes": 1,
+  "notes": "incremental re-review of 116 changed lines since 84083f4. Checked: the new section 3.6 (kernel of Ad is the centre for a connected group in characteristic zero), its route step by step, its three Checks recomputed (GL_n, O_2, the Frobenius-twisted semidirect product in characteristic p), the four pinned Tau Ceti declarations it names and the pinned irreducibility theorem, the consumer sentence against SurfaceGroupCharacterVarieties 6.3 and its Layer 6 Examples, duplication against the pinned Tau Ceti and the other roadmaps, the description's line on this folder. Seeded sample: only 3.6 falls in the changed passages. Previous small corrections C01-C03 (untouched text) unrepaired and carried. Automatic checks all passed; dependency check 0 problems; Suggested.lean elaborates with 13 sorry warnings only.",
+  "text": "895b736b30bcfa10",
+  "supplier_gaps": "add",
+  "carried": {
+   "from": "58b76c7802ece2c7dab5fdc3cf81316722168736",
+   "head": "58e8cbd9fba433dc9e284e34cf1d1965764ed964",
+   "findings": 4,
+   "lines": 39,
+   "folders": [
+    "ReductiveGroups"
+   ],
+   "corrections": true,
+   "onto": "79f9c98a80d6b992a10e8ed013d906dc90a9f89d"
+  }
+ }
+}
