@@ -1,0 +1,17 @@
+{
+ "review": {
+  "status": "accepted",
+  "reviewer": "independent-review-PRREVIEW-EulerianPosetsAndCdIndex~3",
+  "head": "abb8bafab39c4b7aa9a03efb2ef4d5df04db1d14",
+  "pr": 6060,
+  "folder": "EulerianPosetsAndCdIndex",
+  "date": "2026-12-14",
+  "findings": 0,
+  "blocking": 0,
+  "corrections": 1,
+  "format_notes": 1,
+  "notes": "review of the change against main: 111 changed lines since d091f12. Checked: the four new sections (1.2, 2.5, 2.6, 3.5) and the changed sentences, recomputed on small posets (adversarial table with values); 14 EC1 locators read at the text, covering the seeded sample; the two citations of PPartitionsAndBinomialPosets resolved in this pull request; layers and items of the merge-base README all kept; dependency check 0 problems; Suggested.lean elaborates with sorry warnings only; automatic checks all passed, none set aside. One small correction (stale dependency and contract lines) and one format note (3.5 without locator).",
+  "text": "fa214d01c0307c33",
+  "supplier_gaps": "add"
+ }
+}
