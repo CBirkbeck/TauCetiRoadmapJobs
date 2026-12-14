@@ -1,0 +1,17 @@
+{
+ "review": {
+  "status": "accepted",
+  "reviewer": "independent-review-PRREVIEW-IsotropicConvexBodies~3",
+  "head": "f920a59f23842e86bd23b9ff2af7475322dd7077",
+  "pr": 5737,
+  "folder": "IsotropicConvexBodies",
+  "date": "2026-12-14",
+  "findings": 0,
+  "blocking": 0,
+  "corrections": 0,
+  "format_notes": 1,
+  "notes": "incremental re-review of 7 changed lines since d8d7872: the reworded gradient clause of 5.3 (subgradients at a point of differentiability, now [Roc, Theorem 24.5]) verified by direct proof and four computed examples; the book itself could not be opened (listed as not verifiable). Previous C01 (description) repaired, previous question answered, N01 (coarse locators) carried as a format note. Pull request text read against the head. Automatic checks all pass; dependency check 0 problems; Suggested.lean elaborates with sorry the only warning (11); nothing changed outside the folder. The seeded sample does not fall in the changed passage.",
+  "text": "a65931dd07918d6f",
+  "supplier_gaps": "add"
+ }
+}
