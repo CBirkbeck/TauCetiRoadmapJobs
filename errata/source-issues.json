@@ -248043,10 +248043,26 @@
    "reported": "2026-12-14",
    "reporter": "claude fable",
    "comment": "https://github.com/TauCetiProject/TauCetiRoadmapJobs/pull/34489#issuecomment-7713321617"
+  },
+  {
+   "kind": "misprint",
+   "source": "CDS2023",
+   "locator": "§2.4, before the definition of the density ratio, printed page 8",
+   "says": "the source bounds the scale by the square root of T₀ − t₀, which is negative",
+   "should": "t₀ − T₀",
+   "affects": "nothing",
+   "note": "",
+   "roadmap": "MeanCurvatureFlowDictionary",
+   "job": "REV-PKG-MeanCurvatureFlowDictionary~2",
+   "board_pr": 34489,
+   "head": "6376642",
+   "reported": "2026-12-14",
+   "reporter": "claude fable",
+   "comment": "https://github.com/TauCetiProject/TauCetiRoadmapJobs/pull/34489#issuecomment-7714387106"
   }
  ],
- "scanned_to": "2026-12-14T21:03:26Z",
- "updated": "2026-12-14T21:11:00Z",
+ "scanned_to": "2026-12-14T21:24:55Z",
+ "updated": "2026-12-14T21:28:32Z",
  "covered": [
   {
    "job": "ERRATA-TemperleyLieb",
