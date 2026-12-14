@@ -1,0 +1,17 @@
+{
+ "review": {
+  "status": "needs_changes",
+  "reviewer": "independent-review-PRREVIEW-ExponentialStructuresAndPartitionLattice~1",
+  "head": "abb8bafab39c4b7aa9a03efb2ef4d5df04db1d14",
+  "pr": 6060,
+  "folder": "ExponentialStructuresAndPartitionLattice",
+  "date": "2026-12-14",
+  "findings": 2,
+  "blocking": 2,
+  "corrections": 6,
+  "format_notes": 3,
+  "notes": "Full review. All 15 sampled targets recomputed (adversarial table with values). EC1 Example 3.10.4 read in the author's version; no EC2 locator could be verified (no legal copy; Stanley 1978 refused by the sources service). Dependency check: 0 problems. Module built at the pins; two probe files elaborated (repairs for R01 checked, one-tactic probes, unused hypothesis of the roots-and-children identity). 13 supplier citations resolved at this head, on main, or at the open head of BellPolynomialsAndRiordanArrays. Automatic checks: the sorry-in-definition hits are R01, the hidden comment is C04, pull-request numbers and undeclared names are N01 and N02, the chosen datum is N03; none set aside.",
+  "text": "fa214d01c0307c33",
+  "supplier_gaps": "add"
+ }
+}
