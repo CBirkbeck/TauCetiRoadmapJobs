@@ -9,7 +9,7 @@ year = 2016
 venue = "Annals of Mathematics 184 (2016), 559–632"
 arxiv = "1304.3292"
 locator_scheme = "section"
-locator = "§3.1 Theorem 3.1 and the class ξ (pp. 10–11); §3.2 (p. 12); §5.1 (pp. 28–29); §5.4 diagram (5.7) (p. 41); §5.5 Lemma 5.7 (p. 44)"
+locator = "§1 (p. 1–2: (1.1) and pure inner twists); §2 (p. 9); §3.1 Theorem 3.1 and (3.3) (pp. 10–11); §3.2 (p. 12); (3.5), Fact 3.4, Propositions 3.5–3.6, Corollary 3.8 (pp. 12–15); §4.1 (pp. 16–18); Theorem 4.8 (p. 24); Lemmas 4.9–4.10 (pp. 25–26); Theorem 4.11 (p. 26); §5.1 and Fact 5.1 (pp. 28–29); Proposition 5.3 (p. 33); Corollary 5.4 (p. 34); §5.4 diagram (5.7) and the SL₂ remark (pp. 41–43); §5.5 Lemma 5.7 (pp. 44–45)"
 url = "https://arxiv.org/abs/1304.3292"
 fetched_from = "https://arxiv.org/pdf/1304.3292"
 fetched_at = "2026-12-14T11:36:46Z"
@@ -18,7 +18,7 @@ licence_class = "open-repository"
 status = "certified"
 accessed = "2026-12-14"
 version_note = "arXiv v5 (9 February 2015); page numbers are those of the arXiv version, not the Annals pagination"
-cited_for = ["0.3 rigid inner twists", "2.1 refined component group", "2.2 L-packets and enhancements", "1.1 relevance"]
+cited_for = ["0.3 the L-group", "1.1 identification of L-groups", "1.2 pure inner twists", "1.6 the group u and the class ξ", "1.7 rigid inner twists", "1.8 duality for rigid inner twists", "1.9 central characters", "2.1 standard Levi subgroups", "2.4 relevance", "4.1 component groups", "5.2 L-packets", "5.3 enhancements"]
 
 [[source]]
 id = "haines-stable-bernstein"
@@ -28,7 +28,7 @@ year = 2014
 venue = "Automorphic Forms and Galois Representations, Vol. 2, LMS Lecture Note Series 415 (2014)"
 arxiv = "1304.6293"
 locator_scheme = "section"
-locator = "§4 (pp. 9–10): admissible homomorphisms, relevance, Φ(G/F), Conjecture 4.0.1, Remark 4.0.2"
+locator = "§4 (pp. 9–10): the Weil–Deligne group and |w| = q^{val w}, admissible homomorphisms, relevance, Φ(G/F), Conjecture 4.0.1, (4.0.4), Remark 4.0.2"
 url = "https://arxiv.org/abs/1304.6293"
 fetched_from = "https://arxiv.org/pdf/1304.6293"
 fetched_at = "2026-12-14T11:39:03Z"
@@ -37,7 +37,7 @@ licence_class = "open-repository"
 status = "certified"
 accessed = "2026-12-14"
 version_note = "arXiv v3 (16 February 2014); locators refer to this version"
-cited_for = ["0.1 normalization of the norm on W_F", "1.1 L-parameters and relevance", "2.2 L-packets as fibres"]
+cited_for = ["0.1 the norm on W_F", "0.2 the Weil–Deligne group and the embedding of W_F", "2.3 relevant parabolics", "2.4 relevant homomorphisms", "5.2 L-packets as fibres"]
 
 [[source]]
 id = "gross-reeder"
@@ -47,7 +47,7 @@ year = 2010
 venue = "Duke Mathematical Journal 154 (2010)"
 doi = "10.1215/00127094-2010-043"
 locator_scheme = "section"
-locator = "§2.1 Proposition 2.2 (p. 10); §3.1 (p. 14); §3.2 (pp. 14–15)"
+locator = "§2 (p. 6: geometric Frobenius, |Fr| = q⁻¹); §2.1 Lemma 2.1 (p. 9) and Proposition 2.2 (p. 10); §3.1 (p. 14); §3.2 (pp. 14–15)"
 url = "https://abel.math.harvard.edu/~gross/preprints/AdjointGamma5.pdf"
 fetched_from = "https://abel.math.harvard.edu/~gross/preprints/AdjointGamma5.pdf"
 fetched_at = "2026-12-14T11:39:22Z"
@@ -56,7 +56,7 @@ licence_class = "author-page"
 status = "certified"
 accessed = "2026-12-14"
 version_note = "authors' preprint of 1 March 2010 on the first author's page; its numbering is used"
-cited_for = ["1.1 L-parameters", "1.2 Weil–Deligne form and the bijection with W_F × SL₂ parameters"]
+cited_for = ["0.1 the norm on W_F", "3.1 L-parameters", "3.2 the Weil–Deligne form and the bijection", "4.1 discrete parameters"]
 
 [[source]]
 id = "ggp"
@@ -66,7 +66,7 @@ year = 2012
 venue = "Astérisque 346 (2012)"
 arxiv = "0909.2999"
 locator_scheme = "section"
-locator = "§§2–4 (pp. 5–15); §8 (p. 26); §9 (p. 30); §10 (p. 32); §25 (p. 92)"
+locator = "§§3–4 (pp. 7–14); §8 (p. 26); §9 (pp. 30–31); §10 (p. 32)"
 url = "https://arxiv.org/abs/0909.2999"
 fetched_from = "https://arxiv.org/pdf/0909.2999"
 fetched_at = "2026-12-14T11:39:53Z"
@@ -75,7 +75,7 @@ licence_class = "open-repository"
 status = "certified"
 accessed = "2026-12-14"
 version_note = "arXiv v1 (16 September 2009); locators refer to this version"
-cited_for = ["0.3 pure inner twists", "2.2 Vogan packets and Whittaker normalization for classical groups"]
+cited_for = ["1.2 pure inner twists", "5.1 generic characters and Whittaker data", "5.2 Vogan packets", "5.3 Whittaker normalization", "6.2 classical parameters as self-dual representations", "7.2 forms preserved by self-dual representations"]
 
 [[source]]
 id = "kottwitz-bg-all-fields"
@@ -84,7 +84,7 @@ title = "B(G) for all local and global fields"
 year = 2014
 arxiv = "1401.5728"
 locator_scheme = "section"
-locator = "§1.2 and §1.4 (pp. 2–5); §2.6; §10"
+locator = "(1.3) (p. 2); §1.3.3 (p. 3); §§2.3–2.7 (pp. 8–9); §10.2 (p. 46); Definition 10.2 (p. 48); Proposition 10.4 (pp. 50–51); §11.5 (p. 53); §13.4 (p. 66)"
 url = "https://arxiv.org/abs/1401.5728"
 fetched_from = "https://arxiv.org/pdf/1401.5728"
 fetched_at = "2026-12-14T11:40:23Z"
@@ -93,7 +93,7 @@ licence_class = "open-repository"
 status = "certified"
 accessed = "2026-12-14"
 version_note = "arXiv v1 (22 January 2014)"
-cited_for = ["0.3 extended pure inner twists at archimedean places"]
+cited_for = ["1.3 pure inner twists as extended pure ones", "1.4 the Kottwitz set of an archimedean field", "1.5 archimedean extended pure inner twists"]
 
 [[source]]
 id = "dillery-rigid-function-fields"
@@ -103,7 +103,7 @@ year = 2023
 venue = "Advances in Mathematics 430 (2023), 109204"
 arxiv = "2008.04472"
 locator_scheme = "section"
-locator = "§3 (pp. 29–34); §7.1 (p. 67)"
+locator = "§1.1 (pp. 1–3); §3 (pp. 29–34); §7.1 (p. 67)"
 url = "https://arxiv.org/abs/2008.04472"
 fetched_from = "https://arxiv.org/pdf/2008.04472"
 fetched_at = "2026-12-14T11:40:42Z"
@@ -112,7 +112,7 @@ licence_class = "open-repository"
 status = "certified"
 accessed = "2026-12-14"
 version_note = "arXiv v4 (10 July 2023)"
-cited_for = ["0.3 rigid inner twists over local function fields"]
+cited_for = ["Scope and ownership: rigid inner twists over local function fields are outside this roadmap"]
 
 [[source]]
 id = "mok-unitary"
@@ -122,7 +122,7 @@ year = 2015
 venue = "Memoirs of the American Mathematical Society 235 (2015), no. 1108"
 arxiv = "1206.0882"
 locator_scheme = "section"
-locator = "§2.2 (p. 10); §2.3 (pp. 15–19); Definition 2.4.3, Remark 2.4.4 and Definition 2.4.5 (pp. 23–24)"
+locator = "§2.2 (p. 10); §2.3 (pp. 15–18); Definitions 2.4.3 and 2.4.5, Remark 2.4.4 (pp. 23–24)"
 url = "https://arxiv.org/abs/1206.0882"
 fetched_from = "https://arxiv.org/pdf/1206.0882"
 fetched_at = "2026-12-14T11:41:21Z"
@@ -131,7 +131,7 @@ licence_class = "open-repository"
 status = "certified"
 accessed = "2026-12-14"
 version_note = "arXiv v5 (22 June 2013); locators refer to this version"
-cited_for = ["3.1 local Arthur parameters", "3.2 formal global Arthur parameters, multiplicities, localization"]
+cited_for = ["6.1 local Arthur parameters", "7.1 formal global parameters", "7.2 global Arthur parameters of classical groups", "7.3 localization"]
 
 [[source]]
 id = "fargues-scholze"
@@ -140,7 +140,7 @@ title = "Geometrization of the local Langlands correspondence"
 year = 2021
 arxiv = "2102.13459v4"
 locator_scheme = "section"
-locator = "Proposition I.9.1 (p. 34); Definition VIII.1.1 (p. 278); Definition VIII.3.1 (p. 286)"
+locator = "Definition VIII.1.1 (p. 278)"
 url = "https://arxiv.org/abs/2102.13459v4"
 fetched_from = "https://arxiv.org/pdf/2102.13459v4"
 fetched_at = "2026-12-14T11:42:09Z"
@@ -149,7 +149,7 @@ licence_class = "open-repository"
 status = "certified"
 accessed = "2026-12-14"
 version_note = "arXiv v4"
-cited_for = ["1.3 comparison with condensed L-parameters (owned by LanglandsParameterStacks §0.2)"]
+cited_for = ["3.3 coefficient-general Weil parameters (comparison with LanglandsParameterStacks §0.2)"]
 
 [[source]]
 id = "arthur-unipotent-conjectures"
@@ -158,7 +158,7 @@ title = "Unipotent automorphic representations: conjectures"
 year = 1989
 venue = "Astérisque 171–172 (1989), 13–71"
 locator_scheme = "section"
-locator = "§4 (pp. 24–26); §6 (pp. 37–38)"
+locator = "§4 (pp. 24–26); §6 (p. 37)"
 url = "https://www.numdam.org/item/AST_1989__171-172__13_0/"
 fetched_from = "https://www.numdam.org/item/AST_1989__171-172__13_0.pdf"
 fetched_at = "2026-12-14T11:42:21Z"
@@ -167,7 +167,7 @@ licence_class = "open-repository"
 status = "certified"
 accessed = "2026-12-14"
 version_note = "Numdam scan; page numbers are the printed Astérisque pages"
-cited_for = ["3.1 local Arthur parameters and φ_ψ"]
+cited_for = ["6.1 local Arthur parameters, no relevance condition"]
 
 [[source]]
 id = "hkw-kottwitz"
@@ -177,7 +177,7 @@ year = 2022
 venue = "Forum of Mathematics, Pi (2022)"
 arxiv = "1709.06651v4"
 locator_scheme = "section"
-locator = "§1; §2.1 (p. 9)"
+locator = "§2.1–2.2 (pp. 9–10); §2.3 (p. 12)"
 url = "https://arxiv.org/abs/1709.06651v4"
 fetched_from = "https://arxiv.org/pdf/1709.06651v4"
 fetched_at = "2026-12-14T11:44:38Z"
@@ -186,7 +186,7 @@ licence_class = "open-repository"
 status = "certified"
 accessed = "2026-12-14"
 version_note = "arXiv v4"
-cited_for = ["census paper: L-packets over rigid inner twists in use"]
+cited_for = ["1.3 extended pure inner twists (isocrystal form)", "1.9 the character of Z(Ĝ)^Γ attached to b", "4.1 S♮ equals S for discrete parameters", "Downstream consumers"]
 
 [[source]]
 id = "lust-stevens"
@@ -197,7 +197,7 @@ venue = "Proceedings of the London Mathematical Society 121 (2020), 1083–1120"
 doi = "10.1112/plms.12340"
 arxiv = "1611.08421v1"
 locator_scheme = "section"
-locator = "§1; §9"
+locator = "§1"
 url = "https://arxiv.org/abs/1611.08421v1"
 fetched_from = "https://arxiv.org/pdf/1611.08421v1"
 fetched_at = "2026-12-14T11:44:48Z"
@@ -206,7 +206,7 @@ licence_class = "open-repository"
 status = "certified"
 accessed = "2026-12-14"
 version_note = "arXiv v1"
-cited_for = ["census paper: L-packets and component-group characters trivial on the centre in use"]
+cited_for = ["Downstream consumers: depth-zero L-packets of classical groups"]
 
 [[source]]
 id = "jiang-zhang"
@@ -216,7 +216,7 @@ year = 2020
 venue = "Annals of Mathematics 191 (2020), no. 3"
 arxiv = "1508.03205v4"
 locator_scheme = "section"
-locator = "§2.2 (p. 13); §3.1 (p. 23)"
+locator = "§3.1 (p. 23)"
 url = "https://arxiv.org/abs/1508.03205v4"
 fetched_from = "https://arxiv.org/pdf/1508.03205v4"
 fetched_at = "2026-12-14T11:47:19Z"
@@ -225,7 +225,7 @@ licence_class = "open-repository"
 status = "certified"
 accessed = "2026-12-14"
 version_note = "arXiv v4"
-cited_for = ["census paper: elliptic global Arthur parameters of classical groups in use"]
+cited_for = ["Downstream consumers: Arthur parameters of cuspidal automorphic modules"]
 
 [[source]]
 id = "arthur-endoscopic-classification"
@@ -235,7 +235,7 @@ year = 2013
 venue = "AMS Colloquium Publications 61 (2013)"
 doi = "10.1090/coll/061"
 locator_scheme = "section"
-locator = "outline read: §1 (pp. 2–5), §2 (pp. 5–7), §4 (pp. 10–11), §5 (p. 15); monograph: §1.4 (formal global parameters, by locator alone), Theorems 1.5.1–1.5.2 (numbers as the outline quotes them)"
+locator = "outline read: §1 (pp. 2–5), §2 (pp. 6–7), §4 (p. 10); monograph: §1.4 (formal global parameters, by locator alone)"
 url = "https://www.math.utoronto.ca/arthur/pdf/arthur-endoscopic-tifr.pdf"
 fetched_from = "https://www.math.utoronto.ca/arthur/pdf/arthur-endoscopic-tifr.pdf"
 fetched_at = "2026-12-14T12:25:00Z"
@@ -243,9 +243,9 @@ sha256 = "8d2e9fcb1ca6c7952e6e8e052280e72c842d53297b70945adbb3e62892db56a8"
 licence_class = "author-page"
 status = "certified"
 accessed = "2026-12-14"
-resolution = "https://github.com/TauCetiProject/TauCetiRoadmapJobs/issues/34077#issuecomment-7698541115"
 version_note = "the text read is the author's 19-page outline of the monograph, with the same title, on his page; it has its own sections 1–5 and printed pages 1–19 (the outline's locators above), and quotes the monograph's theorem numbers; it does not reproduce the monograph's §1.4, which is cited by its locator alone"
-cited_for = ["3.1 local Arthur parameters, φ_ψ, Ψ⁺, component groups, O(2n)-classes", "3.2 global parameters: localization into Ψ⁺, the discrete subset, Ψ̃(N) of the twisted group"]
+resolution = "https://github.com/TauCetiProject/TauCetiRoadmapJobs/issues/34077#issuecomment-7698541115"
+cited_for = ["4.2 bounded parameters", "6.1 local Arthur parameters, φ_ψ, Ψ⁺", "6.2 S_ψ and O(2n)-classes, the standard embedding", "7.1 formal global parameters (monograph §1.4)", "7.2 the discrete subset", "7.3 localization"]
 
 [[source]]
 id = "borel-corvallis"
@@ -255,8 +255,27 @@ year = 1979
 venue = "Automorphic Forms, Representations and L-functions (Corvallis), Proc. Sympos. Pure Math. 33, Part 2 (1979), 27–61"
 doi = "10.1090/pspum/033.2/546608"
 locator_scheme = "section"
-locator = "§§2–3, 8, 10"
+locator = "§3; §8; §10"
 licence_class = "none"
 status = "waived"
 resolution = "https://github.com/TauCetiProject/TauCetiRoadmapJobs/issues/34077#issuecomment-7698541115"
-cited_for = ["0.4 parabolic and Levi subgroups of the L-group and their relevance (§3)", "1.1 admissible homomorphisms and Φ(G) (§8.2)", "2.2–2.3 desiderata for L-packets, temperedness (§10)"]
+cited_for = ["0.4 semisimple elements (§8)", "2.1–2.3 parabolic and Levi subgroups of the L-group and relevance (§3)", "2.4 and 3.1 admissible homomorphisms (§8.2)", "4.2 temperedness (§10)"]
+
+[[source]]
+id = "kaletha-rigid-isocrystals"
+authors = "Tasho Kaletha"
+title = "Rigid inner forms vs isocrystals"
+year = 2018
+venue = "Journal of the European Mathematical Society (2018)"
+arxiv = "1502.00650v2"
+locator_scheme = "section"
+locator = "§3.1 (pp. 5–6); §4 (pp. 12–13)"
+url = "https://arxiv.org/abs/1502.00650v2"
+fetched_from = "https://arxiv.org/pdf/1502.00650v2"
+fetched_at = "2026-12-14T13:42:00Z"
+sha256 = "067aa7999a96980da07ebf90ab5cf7b30819a34235460c0818ad6d96dae2cfb3"
+licence_class = "open-repository"
+status = "certified"
+accessed = "2026-12-14"
+version_note = "arXiv v2 (5 February 2015); page numbers are those of the arXiv version"
+cited_for = ["1.3 extended pure inner twists", "1.5 archimedean extended pure inner twists", "1.9 the duality of Z(Ĝ)^Γ with B(G)_basic", "4.1 the group S♮_φ", "5.3 enhancements of extended pure type"]
