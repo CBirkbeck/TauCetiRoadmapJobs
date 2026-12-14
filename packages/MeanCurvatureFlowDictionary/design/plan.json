@@ -1,0 +1,1577 @@
+{
+ "roadmap": "MeanCurvatureFlowDictionary",
+ "title": "Mean curvature flow, a dictionary",
+ "parent": null,
+ "summary": "A dictionary of the objects research on mean curvature flow states its theorems with: smooth and Lagrangian flows, parabolic rescaling, ancient flows, the Colding–Minicozzi entropy, self-similar solutions, integral Brakke flows with their regular, singular and cylindrical points, tangent flows, Gaussian density, unit-regular and cyclic flows, weak set flows, the level set flow, outer and inner flows, fattening, mean-convex and α-Andrews domains, necks and caps, and the flows with surgery of Haslhofer–Kleiner and Daniels-Holgate, each with computed Checks. Built on Tau Ceti immersion geometry, Varifolds, GeometricMeasureTheory and RiemannianManifoldsWithConvexBoundary; one gap, the Gaussian area, on Varifolds Layer 6.",
+ "baseline": {
+  "mathlib": "9a422c5b432b4aff2bbb4f8c6a3dd49f0c778e52",
+  "tauceti": "f98bd9c3c208db35fc8f57a4d28b8c152fb83008"
+ },
+ "layers": [
+  {
+   "key": "1",
+   "title": "Smooth flows, rescaling and entropy",
+   "targets": [
+    {
+     "id": "1.1",
+     "kind": "definition",
+     "name": "TauCeti.IsMeanCurvatureFlow",
+     "statement": "A continuous F : M × I → Y (M an n-manifold possibly with boundary, (Y, g) Riemannian of dimension ≥ n, I an interval with nonempty interior) is a mean curvature flow if it is smooth on M° × I°, each slice F_t is an immersion of M° for t ∈ I°, and the normal part of ∂_t F equals H⃗ = tr B of F_t for the induced metric, i.e. n times TauCeti.immersionMeanCurvatureVector. A Lagrangian mean curvature flow (TauCeti.IsLagrangianMeanCurvatureFlow) is one in Y = ℂⁿ, dim M = n, all of whose slices are Lagrangian for TauCeti.imInnerSymplecticForm.",
+     "hypotheses": [
+      "M smooth n-manifold with corners model, possibly with boundary",
+      "(Y, g) Riemannian manifold, dim Y ≥ n",
+      "I : Set ℝ an interval with nonempty interior",
+      "F continuous on M × I, smooth on M° × I°"
+     ],
+     "locator": {
+      "source": "LSS2022",
+      "where": "§2.2 (Lagrangian mean curvature flow); sign conventions from ColdingMinicozzi2012 (0.1)–(0.2), ADS2020 (1.1), CCMS2020 §2.8"
+     },
+     "prerequisites": [
+      "roadmap:RiemannianGeometry R5a",
+      "roadmap:RiemannianGeometry R5a.2",
+      "tauceti:TauCeti.immersionMeanCurvatureVector",
+      "tauceti:TauCeti.immersionSecondFundamentalFormAt",
+      "tauceti:TauCeti.inducedRiemannianMetric",
+      "tauceti:TauCeti.Manifold.curveVelocity",
+      "tauceti:TauCeti.imInnerSymplecticForm",
+      "tauceti:TauCeti.SmoothTwoForm.IsNondegenerate.IsLagrangianMap",
+      "mathlib:CovariantDerivative.leviCivitaConnection"
+     ],
+     "api": [
+      {
+       "name": "TauCeti.IsMeanCurvatureFlow.comp_diffeo",
+       "role": "invariance",
+       "statement": "Composing with a smooth family of diffeomorphisms of M gives a mean curvature flow with the same track."
+      },
+      {
+       "name": "TauCeti.IsMeanCurvatureFlow.restrict",
+       "role": "restriction",
+       "statement": "Restriction to a subinterval with nonempty interior and to an open subset of M."
+      },
+      {
+       "name": "TauCeti.isMeanCurvatureFlow_iff_inner_normal",
+       "role": "equivalent form",
+       "statement": "For hypersurfaces bounding a domain, the equation is ⟨∂_t F, ν_in⟩ = H."
+      }
+     ],
+     "tests": [
+      {
+       "name": "shrinking_sphere",
+       "kind": "computation",
+       "statement": "√(R² − 2nt)·p on Sⁿ × (−∞, R²/(2n)) is a flow; for n = 2, R = 1 extinction at 1/4 (averaged vector would give 1/2)."
+      },
+      {
+       "name": "minimal_static",
+       "kind": "computation",
+       "statement": "Affine planes and the catenoid are static flows; the static unit sphere is not (H⃗ = −n x)."
+      },
+      {
+       "name": "grim_reaper",
+       "kind": "computation",
+       "statement": "y = t − log cos x: normal speed cos x equals curvature sec²x/sec³x = cos x."
+      },
+      {
+       "name": "sign_unit_sphere",
+       "kind": "compatibility",
+       "statement": "tr B = −n x on the unit n-sphere, H = n for ν_in; n = 2 is RiemannianGeometry R5a.2's tr B = −2ν."
+      },
+      {
+       "name": "curve_shortening",
+       "kind": "compatibility",
+       "statement": "Tau Ceti's curveVelocity = curveCurvatureVector hypothesis is the n = 1 case with zero tangential velocity."
+      },
+      {
+       "name": "special_lagrangian_static",
+       "kind": "compatibility",
+       "statement": "ℝⁿ ⊂ ℂⁿ is special Lagrangian (CalibratedGeometry §5.3), hence a static Lagrangian flow."
+      }
+     ]
+    },
+    {
+     "id": "1.2",
+     "kind": "definition",
+     "name": "TauCeti.ParabolicSimilarity",
+     "statement": "A parabolic similarity P(x, t) = (a + λRx, b + λ²t), λ > 0, R ∈ O(N), acts on flows by (P·F)(p, s) = a + λR F(p, (s − b)/λ²) and on measure families read in dimension n by (P·μ)_s = λⁿ (x ↦ a + λRx)_* μ_((s−b)/λ²); D_(X₀,λ) is the case R = 1, a = −λx₀, b = −λ²t₀. The rescaled flow of a flow on (−T, 0) is τ ↦ exp(τ/2) M_(−exp(−τ)) (TauCeti.rescaledFlow) and the forward rescaled flow of a flow on (0, T) is τ ↦ exp(−τ/2) M_(exp τ) (TauCeti.forwardRescaledFlow).",
+     "hypotheses": [
+      "λ > 0",
+      "R ∈ O(N)",
+      "a ∈ ℝ^N, b ∈ ℝ",
+      "μ : ℝ → Measure (EuclideanSpace ℝ (Fin N)), read in dimension n"
+     ],
+     "locator": {
+      "source": "LSS2022",
+      "where": "Definitions 2.5–2.6; CHHW2022 equation (7) and footnote 3; CDS2023 §2.7 (forward rescaling)"
+     },
+     "prerequisites": [
+      "target:1.1",
+      "roadmap:Varifolds §3.1",
+      "roadmap:Varifolds §3.2",
+      "mathlib:MeasureTheory.Measure.map",
+      "tauceti:TauCeti.Manifold.parabolicRescale"
+     ],
+     "api": [
+      {
+       "name": "TauCeti.ParabolicSimilarity.isMeanCurvatureFlow",
+       "role": "functoriality",
+       "statement": "P·F is a mean curvature flow, since H⃗_(λΣ)(λx) = λ⁻¹H⃗_Σ(x)."
+      },
+      {
+       "name": "TauCeti.parabolicDilate_mul",
+       "role": "group law",
+       "statement": "D_λ ∘ D_μ = D_(λμ) and D_λ ∘ D_(X₀,μ) = D_(X₀,λμ)."
+      },
+      {
+       "name": "TauCeti.rescaledFlow_normalVelocity",
+       "role": "equation",
+       "statement": "The rescaled flow moves by H⃗ + x^⊥/2, the forward rescaled flow by H⃗ − x^⊥/2."
+      },
+      {
+       "name": "TauCeti.parabolicDilate_hausdorff",
+       "role": "compatibility",
+       "statement": "P carries Hⁿ⌞F_t(M) to Hⁿ⌞(P·F)_s(M) for embedded slices."
+      }
+     ],
+     "tests": [
+      {
+       "name": "area_and_time_scaling",
+       "kind": "computation",
+       "statement": "D_2 multiplies n-area by 2ⁿ and time intervals by 4; D_2 of H¹⌞S¹ has mass 4π."
+      },
+      {
+       "name": "plane_fixed",
+       "kind": "computation",
+       "statement": "The static multiplicity-one plane through 0 is fixed by every D_λ."
+      },
+      {
+       "name": "parabolicRescale_agreement",
+       "kind": "compatibility",
+       "statement": "The metric induced by λ(F(·, t₀ + s/λ²) − x₀) is TauCeti.Manifold.parabolicRescale with Q = λ²."
+      },
+      {
+       "name": "varifold_dilation_agreement",
+       "kind": "compatibility",
+       "statement": "The spatial part of D_(X₀,λ) is Varifolds' η_(x₀,1/λ), with weight normalisation r⁻ⁿ‖V‖(x + rA), r = 1/λ."
+      },
+      {
+       "name": "sphere_rescaled_static",
+       "kind": "computation",
+       "statement": "The rescaled flow of √(−2nt) Sⁿ is the static sphere of radius √(2n)."
+      }
+     ]
+    },
+    {
+     "id": "1.3",
+     "kind": "definition",
+     "name": "TauCeti.IsAncientDomain",
+     "statement": "A flow or measure family indexed by an interval I is ancient if I is unbounded below (TauCeti.IsAncientDomain I), eternal if I = ℝ (TauCeti.IsEternalDomain I), immortal if I is unbounded above (TauCeti.IsImmortalDomain I).",
+     "hypotheses": [
+      "I : Set ℝ an interval"
+     ],
+     "locator": {
+      "source": "CHHW2022",
+      "where": "Definition 1.1; ADS2020 Definition 1.2 (ancient flows indexed by (−∞, T)); CDS2023 §2.5 (expanding flows)"
+     },
+     "prerequisites": [
+      "target:1.1",
+      "target:1.2"
+     ],
+     "api": [
+      {
+       "name": "TauCeti.IsAncientDomain.parabolicSimilarity",
+       "role": "invariance",
+       "statement": "Each class is preserved by parabolic similarities and by restriction to an interval of the same kind."
+      }
+     ],
+     "tests": [
+      {
+       "name": "plane_sphere",
+       "kind": "computation",
+       "statement": "The static plane is eternal; the shrinking sphere on (−∞, T) is ancient and not immortal."
+      },
+      {
+       "name": "sphere_truncated",
+       "kind": "non-example",
+       "statement": "The shrinking sphere on (−1, T) is not ancient."
+      },
+      {
+       "name": "expander_immortal",
+       "kind": "computation",
+       "statement": "√t Σ on (0, ∞) is immortal and not ancient."
+      }
+     ]
+    },
+    {
+     "id": "1.4",
+     "kind": "definition",
+     "name": "TauCeti.cmEntropy",
+     "statement": "For a Borel measure μ on ℝ^N read in dimension n, λ(μ) = ⨆ x₀, ⨆ t₀ > 0, F_(x₀,t₀)(μ) ∈ [0, ∞], with F the Gaussian area; λ(Σ) = λ(Hⁿ⌞Σ) for embedded Σ, and λ of a family is the supremum over t. λ(S⁻¹) := 2 is a convention.",
+     "hypotheses": [
+      "μ : Measure (EuclideanSpace ℝ (Fin N))",
+      "n : ℕ"
+     ],
+     "locator": {
+      "source": "CMS2023",
+      "where": "Definition 1.6 and the convention before Corollary 1.23; ColdingMinicozzi2012 (0.5)–(0.6); CCMS2020 (2.5)–(2.6)"
+     },
+     "prerequisites": [
+      "gap:gaussian-area",
+      "roadmap:Varifolds §2.3",
+      "mathlib:MeasureTheory.Measure.euclideanHausdorffMeasure"
+     ],
+     "api": [
+      {
+       "name": "TauCeti.cmEntropy_map_similarity",
+       "role": "invariance",
+       "statement": "λ is invariant under rigid motions and x ↦ cx with the n-dimensional normalisation."
+      },
+      {
+       "name": "TauCeti.cmEntropy_mono",
+       "role": "monotonicity",
+       "statement": "λ is monotone in μ and subadditive."
+      }
+     ],
+     "tests": [
+      {
+       "name": "plane",
+       "kind": "computation",
+       "statement": "A multiplicity-k plane has F = k·exp(−d²/(4t₀)), so λ = k; zero measure λ = 0; Lebesgue on ℝ^N in dimension n < N has λ = ∞."
+      },
+      {
+       "name": "two_points",
+       "kind": "computation",
+       "statement": "For ±1 ∈ ℝ (n = 0), F < 2 and → 2 as t₀ → ∞, so λ(S⁰) = 2."
+      },
+      {
+       "name": "spheres_lower_bound",
+       "kind": "computation",
+       "statement": "F_(0,1)(Sⁿ(√(2n))) = (4π)^(−n/2)|Sⁿ|(2n)^(n/2)exp(−n/2): √(2π/e) ≈ 1.520 for n = 1, 4/e ≈ 1.472 for n = 2."
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "key": "2",
+   "title": "Self-similar solutions",
+   "targets": [
+    {
+     "id": "2.1",
+     "kind": "definition",
+     "name": "TauCeti.IsSelfShrinker",
+     "statement": "An immersed n-submanifold Σ of ℝ^N is a self-shrinker if H⃗ + x^⊥/2 = 0. Its shrinking flow centred at (a, T) is t ↦ a + √(T − t)Σ, t < T. For hypersurfaces: 𝒮_n (TauCeti.shrinkerClass) = nonempty properly embedded complete smooth shrinkers in ℝⁿ⁺¹ with λ < ∞; 𝒮*_n its non-hyperplanes; 𝒮_n(Λ), 𝒮*_n(Λ) those with λ < Λ.",
+     "hypotheses": [
+      "Σ immersed n-submanifold of ℝ^N",
+      "Λ > 0 for the entropy classes"
+     ],
+     "locator": {
+      "source": "CMS2023",
+      "where": "Definition 1.8; CCMS2020 (2.4); ColdingMinicozzi2012 (0.3); LSS2022 (2.1)"
+     },
+     "prerequisites": [
+      "target:1.1",
+      "target:1.2",
+      "target:1.4"
+     ],
+     "api": [
+      {
+       "name": "TauCeti.isSelfShrinker_iff_isMeanCurvatureFlow",
+       "role": "equivalent form",
+       "statement": "Σ is a shrinker iff its shrinking flow centred at (0, 0) is a mean curvature flow on (−∞, 0)."
+      },
+      {
+       "name": "TauCeti.isSelfShrinker_iff_stationary_rescaled",
+       "role": "equivalent form",
+       "statement": "Shrinkers are the stationary points of the rescaled flow."
+      },
+      {
+       "name": "TauCeti.IsSelfShrinker.orthogonal",
+       "role": "invariance",
+       "statement": "O(N) preserves shrinkers; translations do not."
+      }
+     ],
+     "tests": [
+      {
+       "name": "hyperplanes",
+       "kind": "computation",
+       "statement": "A hyperplane is a shrinker iff it passes through 0."
+      },
+      {
+       "name": "spheres",
+       "kind": "computation",
+       "statement": "Sⁿ(r) about c is a shrinker iff c = 0 and r² = 2n."
+      },
+      {
+       "name": "lagrangian_torus",
+       "kind": "computation",
+       "statement": "S¹(√2) × S¹(√2) ⊂ ℂ² is a Lagrangian shrinker."
+      },
+      {
+       "name": "entropy_classes",
+       "kind": "degenerate",
+       "statement": "λ ≥ 1 for nonempty smooth Σ, so 𝒮_n(1) = ∅ and hyperplanes through 0 lie in 𝒮_n(Λ) iff Λ > 1."
+      }
+     ]
+    },
+    {
+     "id": "2.2",
+     "kind": "construction",
+     "name": "TauCeti.shrinkingSphere",
+     "statement": "For a ∈ ℝⁿ⁺¹ and T ∈ ℝ, the flow M_t = {x : |x − a| = √(2n(T − t))}, t < T: the shrinking flow of Sⁿ(√(2n)) centred at (a, T).",
+     "hypotheses": [
+      "a : EuclideanSpace ℝ (Fin (n+1))",
+      "T : ℝ"
+     ],
+     "locator": {
+      "source": "CCMS2020",
+      "where": "§2.7 (the round shrinker); CMS2023 Definition 1.8(3) with j = n"
+     },
+     "prerequisites": [
+      "target:1.1",
+      "target:1.3",
+      "target:2.1"
+     ],
+     "api": [
+      {
+       "name": "TauCeti.shrinkingSphere_isMeanCurvatureFlow",
+       "role": "property",
+       "statement": "It is an ancient mean curvature flow, extinct at the single point (a, T)."
+      },
+      {
+       "name": "TauCeti.parabolicDilate_shrinkingSphere",
+       "role": "invariance",
+       "statement": "D_((a,T),λ) carries it to the shrinking sphere about (0, 0)."
+      }
+     ],
+     "tests": [
+      {
+       "name": "radius_ode",
+       "kind": "computation",
+       "statement": "r(t) = √(2n(T − t)) solves r′ = −n/r."
+      },
+      {
+       "name": "circle_and_n2",
+       "kind": "computation",
+       "statement": "n = 1 gives radius √(2(T − t)); n = 2 at T − t = 2 gives radius 2√2."
+      }
+     ]
+    },
+    {
+     "id": "2.3",
+     "kind": "construction",
+     "name": "TauCeti.generalizedCylinder",
+     "statement": "For 1 ≤ j ≤ n, C_j = S^j(√(2j)) × ℝⁿ⁻ʲ ⊂ ℝⁿ⁺¹ and its O(n+1)-images; 𝒮^gen_n is the set of them. j = n: sphere; j = n − 1: neck; j ≤ n − 2: higher cylinders. Lee–Zhu's k = n − j, 0 ≤ k ≤ n − 1, is a relabelling (they print k = 0, …, n, whose last case is the degenerate S⁰ of radius 0); the hyperplane is excluded.",
+     "hypotheses": [
+      "1 ≤ j ≤ n"
+     ],
+     "locator": {
+      "source": "CMS2023",
+      "where": "Definition 1.8(3) and Remark 1.7; LeeZhu2024 before Definition 2.3; CCMS2021 page 5 (index range misprinted j = 1, …, k)"
+     },
+     "prerequisites": [
+      "target:1.4",
+      "target:2.1",
+      "target:2.2",
+      "gap:gaussian-area"
+     ],
+     "api": [
+      {
+       "name": "TauCeti.generalizedCylinder_mem_shrinkerClass",
+       "role": "property",
+       "statement": "C_j ∈ 𝒮_n."
+      },
+      {
+       "name": "TauCeti.cmEntropy_generalizedCylinder",
+       "role": "computation",
+       "statement": "λ(C_j) = λ(S^j): the Gaussian area of a product with a Euclidean factor factors, that factor contributing 1."
+      }
+     ],
+     "tests": [
+      {
+       "name": "shrinker_radius",
+       "kind": "computation",
+       "statement": "S^j(r) × ℝⁿ⁻ʲ has H⃗ = −(j/r²)y and x^⊥ = y, so it is a shrinker iff r² = 2j."
+      },
+      {
+       "name": "neck_n2",
+       "kind": "computation",
+       "statement": "n = 2: neck S¹(√2) × ℝ ⊂ ℝ³ with λ ≥ √(2π/e); sphere with λ ≥ 4/e."
+      },
+      {
+       "name": "index_relabel",
+       "kind": "degenerate",
+       "statement": "(j, k) = (2, 0), (1, 1) for n = 2; (0, 2) excluded."
+      }
+     ]
+    },
+    {
+     "id": "2.4",
+     "kind": "definition",
+     "name": "TauCeti.IsSelfExpander",
+     "statement": "An immersed n-submanifold Σ of ℝ^N is a self-expander if H⃗ = x^⊥/2. A properly embedded Σ ⊂ ℝⁿ⁺¹ is smoothly asymptotic to the smooth cone C over a nonempty smooth closed embedded hypersurface L ⊂ Sⁿ (TauCeti.IsSmoothlyAsymptoticToCone) if ρΣ → C in C^∞_loc(ℝⁿ⁺¹ ∖ {0}) as ρ ↓ 0, as normal graphs over C on compact sets.",
+     "hypotheses": [
+      "Σ immersed n-submanifold of ℝ^N",
+      "L nonempty smooth closed embedded hypersurface of Sⁿ"
+     ],
+     "locator": {
+      "source": "CDS2023",
+      "where": "§2.5 with equations (2.2)–(2.3)"
+     },
+     "prerequisites": [
+      "target:1.1",
+      "target:1.2",
+      "target:2.1"
+     ],
+     "api": [
+      {
+       "name": "TauCeti.isSelfExpander_iff_isMeanCurvatureFlow",
+       "role": "equivalent form",
+       "statement": "Σ is an expander iff t ↦ √t Σ, t > 0, is a mean curvature flow."
+      },
+      {
+       "name": "TauCeti.isSelfExpander_iff_stationary_forward",
+       "role": "equivalent form",
+       "statement": "Expanders are the stationary points of the forward rescaled flow."
+      },
+      {
+       "name": "TauCeti.IsSmoothlyAsymptoticToCone.smul",
+       "role": "invariance",
+       "statement": "cΣ is asymptotic to C for c > 0."
+      }
+     ],
+     "tests": [
+      {
+       "name": "hyperplanes",
+       "kind": "computation",
+       "statement": "A hyperplane through 0 is shrinker and expander; {x_(n+1) = 1} is neither and is asymptotic to {x_(n+1) = 0}."
+      },
+      {
+       "name": "no_sphere",
+       "kind": "non-example",
+       "statement": "No round sphere is an expander: −n/r = (r + ⟨c, ν⟩)/2 forces c = 0, then −n/r = r/2."
+      },
+      {
+       "name": "compact_not_conical",
+       "kind": "non-example",
+       "statement": "A compact hypersurface is asymptotic to no smooth cone, the link being nonempty."
+      }
+     ]
+    },
+    {
+     "id": "2.5",
+     "kind": "definition",
+     "name": "TauCeti.IsTranslator",
+     "statement": "For v ∈ ℝ^N ∖ {0}, an immersed n-submanifold Σ is a translator with velocity v if H⃗ = v^⊥; equivalently t ↦ Σ + tv is an eternal mean curvature flow. A Lagrangian translator is a Lagrangian n-submanifold of ℂⁿ that is a translator.",
+     "hypotheses": [
+      "v ≠ 0",
+      "Σ immersed n-submanifold of ℝ^N"
+     ],
+     "locator": {
+      "source": "LSS2022",
+      "where": "Definition 2.8 and Remark 2.9"
+     },
+     "prerequisites": [
+      "target:1.1",
+      "target:1.3"
+     ],
+     "api": [
+      {
+       "name": "TauCeti.IsTranslator.smul",
+       "role": "invariance",
+       "statement": "cΣ has velocity c⁻¹v; RΣ has velocity Rv."
+      },
+      {
+       "name": "TauCeti.isTranslator_iff_isMeanCurvatureFlow",
+       "role": "equivalent form",
+       "statement": "Σ is a translator iff Σ + tv is a mean curvature flow."
+      }
+     ],
+     "tests": [
+      {
+       "name": "grim_reaper",
+       "kind": "computation",
+       "statement": "y = −log cos x is a translator with v = e₂: curvature cos x = ⟨e₂, ν⟩."
+      },
+      {
+       "name": "planes",
+       "kind": "computation",
+       "statement": "An n-plane containing v is a translator; one not containing v is not."
+      },
+      {
+       "name": "planar_curves",
+       "kind": "compatibility",
+       "statement": "n = 1 in ℝ²: the planar translators of RiemannianGeometry R4.9.6 and R4.9.6b."
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "key": "3",
+   "title": "Brakke flows",
+   "targets": [
+    {
+     "id": "3.1",
+     "kind": "definition",
+     "name": "TauCeti.IsIntegralBrakkeFlow",
+     "statement": "(μ_t)_(t∈I) of Radon measures on U is an n-dimensional integral Brakke flow if: for a.e. t, μ_t is the weight of an integral n-varifold with locally bounded first variation whose generalized mean curvature H_t is a.e. orthogonal to the approximate tangent plane; t ↦ ∫_K (1 + |H_t|²) dμ_t is measurable with finite integral on compact [t₁, t₂] ⊆ I; and for f ≥ 0 in C¹_c(U × [t₁, t₂]) the integrand t ↦ ∫ (−|H_t|² f + H_t·∇f + ∂_t f) dμ_t is integrable and bounds ∫ f(·, t₂) dμ_(t₂) − ∫ f(·, t₁) dμ_(t₁).",
+     "hypotheses": [
+      "U ⊆ ℝ^N open",
+      "1 ≤ n ≤ N",
+      "I : Set ℝ an interval with nonempty interior",
+      "μ : ℝ → Measure U Radon"
+     ],
+     "locator": {
+      "source": "CCMS2020",
+      "where": "§2.4 items (1)–(3); Lahiri2017 (B1)–(B5) and Main Result; CHHW2022 §2 equation (33)"
+     },
+     "prerequisites": [
+      "roadmap:Varifolds §1.3",
+      "roadmap:Varifolds §2.1",
+      "roadmap:Varifolds §2.2",
+      "roadmap:Varifolds §4.3",
+      "roadmap:Varifolds §4.4",
+      "target:1.1",
+      "target:1.2",
+      "mathlib:MeasureTheory.IsFiniteMeasureOnCompacts"
+     ],
+     "api": [
+      {
+       "name": "TauCeti.IsIntegralBrakkeFlow.restrict",
+       "role": "restriction",
+       "statement": "Restriction to subintervals and open subsets."
+      },
+      {
+       "name": "TauCeti.IsIntegralBrakkeFlow.parabolicSimilarity",
+       "role": "invariance",
+       "statement": "Parabolic similarities preserve integral Brakke flows."
+      },
+      {
+       "name": "TauCeti.IsMeanCurvatureFlow.isIntegralBrakkeFlow",
+       "role": "constructor",
+       "statement": "A smooth flow of properly embedded submanifolds gives Hⁿ⌞F_t(M)."
+      }
+     ],
+     "tests": [
+      {
+       "name": "smooth_equality",
+       "kind": "computation",
+       "statement": "For smooth closed flows Brakke's inequality is an equality, as div_M X = −⟨X, H⃗⟩ for normal X."
+      },
+      {
+       "name": "static_circle",
+       "kind": "non-example",
+       "statement": "The static unit circle fails: 0 ≤ −2π(t₂ − t₁)."
+      },
+      {
+       "name": "plane_vanishing",
+       "kind": "computation",
+       "statement": "Plane for t < 0 and 0 after: the inequality reduces to 0 ≤ ∫_P f(·, 0)."
+      },
+      {
+       "name": "multiplicity",
+       "kind": "degenerate",
+       "statement": "Multiplicity two is integral; multiplicity 1/2 is not."
+      },
+      {
+       "name": "sphere_continued",
+       "kind": "computation",
+       "statement": "The shrinking sphere continued by 0 is a flow; |H⃗|²μ_t(ℝⁿ⁺¹) = n²|Sⁿ| r^(n−2) is integrable near T."
+      }
+     ]
+    },
+    {
+     "id": "3.2",
+     "kind": "construction",
+     "name": "TauCeti.BrakkeFlow.spacetimeSupport",
+     "statement": "The closure in U × I of ⋃_t supp μ_t × {t}.",
+     "hypotheses": [
+      "U ⊆ ℝ^N open",
+      "1 ≤ n ≤ N",
+      "I : Set ℝ an interval with nonempty interior",
+      "μ : ℝ → Measure U Radon"
+     ],
+     "locator": {
+      "source": "CMS2023",
+      "where": "Definition 1.11 (support of an integral Brakke flow)"
+     },
+     "prerequisites": [
+      "target:3.1",
+      "mathlib:MeasureTheory.Measure.support"
+     ],
+     "api": [
+      {
+       "name": "TauCeti.BrakkeFlow.support_prod_subset",
+       "role": "comparison",
+       "statement": "The support of μ_t ⊗ dt is contained in it."
+      }
+     ],
+     "tests": [
+      {
+       "name": "smooth_track",
+       "kind": "computation",
+       "statement": "For a smooth closed flow the support is the track."
+      },
+      {
+       "name": "extinction_point",
+       "kind": "computation",
+       "statement": "For the shrinking sphere continued by 0 it contains (a, T) though μ_T = 0."
+      },
+      {
+       "name": "sudden_loss",
+       "kind": "non-example",
+       "statement": "μ_0 = Hⁿ⌞(P ∪ Q), μ_t = Hⁿ⌞P for t > 0: Q × {0} is in the support but not in that of μ_t ⊗ dt."
+      }
+     ]
+    },
+    {
+     "id": "3.3",
+     "kind": "definition",
+     "name": "TauCeti.BrakkeFlow.IsRegularPoint",
+     "statement": "X = (x, t) in the support with t ∈ I° is regular if for some r > 0 with B_r(x) ⊆ U, (t − r², t + r²) ⊆ I, a smooth mean curvature flow of proper embeddings of a boundaryless n-manifold Σ into B_r(x) has μ_s⌞B_r(x) = Hⁿ⌞F_s(Σ) for all s. Singular (TauCeti.BrakkeFlow.IsSingularPoint): in the support, t ∈ I°, not regular.",
+     "hypotheses": [
+      "U ⊆ ℝ^N open",
+      "1 ≤ n ≤ N",
+      "I : Set ℝ an interval with nonempty interior",
+      "μ : ℝ → Measure U Radon"
+     ],
+     "locator": {
+      "source": "CMS2023",
+      "where": "Definitions 1.10–1.11"
+     },
+     "prerequisites": [
+      "target:1.1",
+      "target:3.1",
+      "target:3.2"
+     ],
+     "api": [
+      {
+       "name": "TauCeti.BrakkeFlow.isOpen_regular",
+       "role": "topology",
+       "statement": "Regular points are relatively open in the support."
+      }
+     ],
+     "tests": [
+      {
+       "name": "smooth_regular",
+       "kind": "computation",
+       "statement": "A smooth multiplicity-one flow on an open interval has all support points regular."
+      },
+      {
+       "name": "sphere_singular",
+       "kind": "computation",
+       "statement": "(a, T) of the shrinking sphere continued by 0 is singular."
+      },
+      {
+       "name": "double_plane",
+       "kind": "non-example",
+       "statement": "A static multiplicity-two plane has no regular point (density 2 ≠ 1)."
+      }
+     ]
+    },
+    {
+     "id": "3.4",
+     "kind": "definition",
+     "name": "TauCeti.BrakkeFlowTendsto",
+     "statement": "𝓜_i → 𝓜 on U × I if μ^i_t → μ_t vaguely for every t ∈ I and, for a.e. t, a t-dependent subsequence of V^i_t converges as varifolds to V_t; on growing domains U_i, I_i exhausting U, I the same with test functions and times eventually inside.",
+     "hypotheses": [
+      "U ⊆ ℝ^N open",
+      "1 ≤ n ≤ N",
+      "I : Set ℝ an interval with nonempty interior",
+      "μ : ℝ → Measure U Radon"
+     ],
+     "locator": {
+      "source": "CCMS2020",
+      "where": "§2.6 (convergence of Brakke flows); White2009 §4.2 (30)–(31) for the a.e.-time variant"
+     },
+     "prerequisites": [
+      "target:3.1",
+      "roadmap:Varifolds §1.4"
+     ],
+     "api": [
+      {
+       "name": "TauCeti.BrakkeFlowTendsto.unique",
+       "role": "uniqueness",
+       "statement": "Limits are unique."
+      },
+      {
+       "name": "TauCeti.BrakkeFlowTendsto.parabolicSimilarity",
+       "role": "functoriality",
+       "statement": "Parabolic similarities commute with limits."
+      }
+     ],
+     "tests": [
+      {
+       "name": "parallel_planes",
+       "kind": "computation",
+       "statement": "Static planes {x_N = 1/i} converge to {x_N = 0}."
+      },
+      {
+       "name": "vanishing_planes",
+       "kind": "computation",
+       "statement": "Plane until 1/i converges to plane for t ≤ 0, 0 for t > 0; under White's variant also to the flow vanishing from t = 0."
+      }
+     ]
+    },
+    {
+     "id": "3.5",
+     "kind": "definition",
+     "name": "TauCeti.BrakkeFlow.IsTangentFlow",
+     "statement": "At X₀ = (x₀, t₀) in the support with t₀ > inf I, a tangent flow is an integral Brakke flow that is a limit (3.4, growing domains) of D_(X₀,λ_j)𝓜 with λ_j → ∞. A blowdown limit (TauCeti.BrakkeFlow.IsBlowdownLimit) of an ancient flow is a limit of D_(λ_j)𝓜 with λ_j → 0, on (−∞, 0) or on ℝ for eternal flows.",
+     "hypotheses": [
+      "U ⊆ ℝ^N open",
+      "1 ≤ n ≤ N",
+      "I : Set ℝ an interval with nonempty interior",
+      "μ : ℝ → Measure U Radon"
+     ],
+     "locator": {
+      "source": "CHHW2022",
+      "where": "§2 page 22 and Definition 1.3; ColdingMinicozzi2012 §0 page 3; DanielsHolgate2022 Definition 2.7; LeeZhu2024 Definition 2.3"
+     },
+     "prerequisites": [
+      "target:1.2",
+      "target:1.3",
+      "target:3.1",
+      "target:3.3",
+      "target:3.4"
+     ],
+     "api": [
+      {
+       "name": "TauCeti.BrakkeFlow.isTangentFlow_parabolicSimilarity",
+       "role": "invariance",
+       "statement": "D_(P(X₀),μ) ∘ P = R ∘ D_(X₀,λμ): tangent flows of P·𝓜 at P(X₀) are R-images of those of 𝓜 at X₀."
+      }
+     ],
+     "tests": [
+      {
+       "name": "regular_point",
+       "kind": "computation",
+       "statement": "At a regular point the tangent flow is the static multiplicity-one tangent plane."
+      },
+      {
+       "name": "shrinking_sphere",
+       "kind": "computation",
+       "statement": "Every D_((a,T),λ) of the shrinking sphere continued by 0 is the one about (0, 0)."
+      },
+      {
+       "name": "self_similar",
+       "kind": "computation",
+       "statement": "√(−t)Σ continued by 0 is its own tangent flow at (0, 0) and its own blowdown."
+      }
+     ]
+    },
+    {
+     "id": "3.6",
+     "kind": "definition",
+     "name": "TauCeti.BrakkeFlow.IsCylindricalPoint",
+     "statement": "A singular point X of an n-dimensional integral Brakke flow in ℝⁿ⁺¹ is cylindrical of type j (1 ≤ j ≤ n) if some tangent flow at X has measure Hⁿ⌞(√(−s) R C_j) at every s < 0 for some R ∈ O(n+1); spherical for j = n, a neck for j = n − 1. Generic singular points are the cylindrical ones.",
+     "hypotheses": [
+      "𝓜 integral Brakke flow in ℝⁿ⁺¹",
+      "1 ≤ j ≤ n"
+     ],
+     "locator": {
+      "source": "LeeZhu2024",
+      "where": "Definition 2.5; CHHW2022 Definitions 1.4 and 1.16; CMS2023 Definition 1.11(3); CCMS2021 Definition 1.6"
+     },
+     "prerequisites": [
+      "target:2.3",
+      "target:3.3",
+      "target:3.5"
+     ],
+     "api": [
+      {
+       "name": "TauCeti.BrakkeFlow.IsCylindricalPoint.parabolicSimilarity",
+       "role": "invariance",
+       "statement": "The type is invariant under parabolic similarities."
+      }
+     ],
+     "tests": [
+      {
+       "name": "sphere_spherical",
+       "kind": "computation",
+       "statement": "The extinction point of the shrinking sphere continued by 0 is spherical."
+      },
+      {
+       "name": "non_cylindrical",
+       "kind": "non-example",
+       "statement": "Regular points and the extinction point of a multiplicity-two shrinking sphere are not cylindrical."
+      },
+      {
+       "name": "neck_point",
+       "kind": "computation",
+       "statement": "(0, 0) is a neck point of S^(n−1)(√(−2(n−1)t)) × ℝ continued by 0."
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "key": "4",
+   "title": "Gaussian density and regularity classes",
+   "targets": [
+    {
+     "id": "4.1",
+     "kind": "definition",
+     "name": "TauCeti.HasBoundedAreaRatios",
+     "statement": "(μ_t)_(t∈I) on ℝ^N read in dimension n has bounded area ratios if sup over t ∈ I, y, R > 0 of R⁻ⁿ μ_t(B_R(y)) is finite.",
+     "hypotheses": [
+      "μ : ℝ → Measure (EuclideanSpace ℝ (Fin N))",
+      "I : Set ℝ",
+      "n : ℕ"
+     ],
+     "locator": {
+      "source": "LSS2022",
+      "where": "§2.2 (bounded area ratios); CMS2023 after Definition 1.6; CHHW2022 footnote 13"
+     },
+     "prerequisites": [
+      "target:1.4",
+      "gap:gaussian-area",
+      "mathlib:MeasureTheory.lintegral_eq_lintegral_meas_lt"
+     ],
+     "api": [
+      {
+       "name": "TauCeti.cmEntropy_lt_top_iff_hasBoundedAreaRatios",
+       "role": "equivalence",
+       "statement": "λ(μ) < ∞ iff bounded area ratios; λ(μ) ≤ Λ/ω_n and R⁻ⁿμ(B_R(y)) ≤ (4π)^(n/2) exp(1/4) λ(μ)."
+      }
+     ],
+     "tests": [
+      {
+       "name": "plane",
+       "kind": "computation",
+       "statement": "Multiplicity-k plane: area ratios ≤ kω_n, entropy k."
+      },
+      {
+       "name": "sphere",
+       "kind": "computation",
+       "statement": "Convex boundaries have area ≤ |Sⁿ|Rⁿ in B_R(y); for n = 1 the bound gives λ(S¹) ≤ π."
+      },
+      {
+       "name": "lebesgue",
+       "kind": "non-example",
+       "statement": "Lebesgue on ℝ^N read in dimension n < N has unbounded ratios."
+      }
+     ]
+    },
+    {
+     "id": "4.2",
+     "kind": "construction",
+     "name": "TauCeti.gaussianDensityRatio",
+     "statement": "For an integral Brakke flow 𝓜 in ℝ^N, X = (x, t), r > 0 with t − r² ∈ I: Θ(𝓜, X, r) = F_(x,r²)(μ_(t−r²)) ∈ [0, ∞]. Θ(𝓜, X) (TauCeti.gaussianDensity) = limsup as r ↓ 0; the density at −∞ of an ancient flow is limsup as r → ∞. No area-ratio hypothesis.",
+     "hypotheses": [
+      "𝓜 integral Brakke flow in ℝ^N on I",
+      "t − r² ∈ I"
+     ],
+     "locator": {
+      "source": "CCMS2020",
+      "where": "(2.1)–(2.3); CDS2023 §2.4; CHHW2022 (34)–(36)"
+     },
+     "prerequisites": [
+      "target:1.2",
+      "target:1.4",
+      "target:3.1",
+      "target:3.2",
+      "gap:gaussian-area"
+     ],
+     "api": [
+      {
+       "name": "TauCeti.gaussianDensityRatio_parabolicSimilarity",
+       "role": "invariance",
+       "statement": "Θ(P·𝓜, P(X), λr) = Θ(𝓜, X, r)."
+      },
+      {
+       "name": "TauCeti.gaussianDensityRatio_le_cmEntropy",
+       "role": "bound",
+       "statement": "Θ(𝓜, X, r) ≤ λ(𝓜)."
+      },
+      {
+       "name": "TauCeti.gaussianDensity_eq_zero_of_not_mem_support",
+       "role": "support",
+       "statement": "With bounded area ratios, Θ = 0 off the support."
+      }
+     ],
+     "tests": [
+      {
+       "name": "plane",
+       "kind": "computation",
+       "statement": "Multiplicity-k plane: Θ(X, r) = k exp(−d²/(4r²)), so Θ = k on it, 0 off it."
+      },
+      {
+       "name": "shrinking_circle",
+       "kind": "computation",
+       "statement": "∂B_(√(−2t)) at (0, 0): Θ(X, r) = (4πr²)^(−1/2)·2π√2 r·exp(−1/2) = √(2π/e) for all r."
+      },
+      {
+       "name": "vanishing_plane",
+       "kind": "computation",
+       "statement": "Plane vanishing at 0: Θ((x, 0)) = 1 on P, Θ = 0 at t > 0."
+      }
+     ]
+    },
+    {
+     "id": "4.3",
+     "kind": "definition",
+     "name": "TauCeti.BrakkeFlow.IsUnitRegular",
+     "statement": "An integral Brakke flow is unit-regular if every support point with time in I° and Gaussian density 1 is regular.",
+     "hypotheses": [
+      "𝓜 integral Brakke flow in ℝ^N on I"
+     ],
+     "locator": {
+      "source": "CCMS2020",
+      "where": "§2.6 (unit-regular); CDS2023 §2.4; CHHW2022 §2 page 22 and §1.1 (backwardly regular form)"
+     },
+     "prerequisites": [
+      "target:3.3",
+      "target:4.2"
+     ],
+     "api": [
+      {
+       "name": "TauCeti.BrakkeFlow.IsUnitRegular.parabolicSimilarity",
+       "role": "invariance",
+       "statement": "Preserved by parabolic similarities and restrictions."
+      }
+     ],
+     "tests": [
+      {
+       "name": "smooth",
+       "kind": "computation",
+       "statement": "Smooth multiplicity-one flows on open intervals are unit-regular."
+      },
+      {
+       "name": "vanishing_plane",
+       "kind": "non-example",
+       "statement": "The plane vanishing at 0 is not: density 1 at (x, 0) without a smooth two-sided neighbourhood."
+      },
+      {
+       "name": "double_plane",
+       "kind": "degenerate",
+       "statement": "A static multiplicity-two plane is unit-regular vacuously."
+      },
+      {
+       "name": "sphere_density",
+       "kind": "computation",
+       "statement": "Shrinking sphere continued by 0: density at (a, T) is v_n = 2√π(n/(2e))^(n/2)/Γ((n+1)/2) ≥ √2 exp(−1/(6n)) > 1 by Wendel and Stirling."
+      }
+     ]
+    },
+    {
+     "id": "4.4",
+     "kind": "definition",
+     "name": "TauCeti.BrakkeFlow.IsCyclic",
+     "statement": "An n-dimensional integral Brakke flow in open U ⊆ ℝⁿ⁺¹, V_t = v(Γ_t, θ_t), is cyclic if for a.e. t each x ∈ U has a ball B ⊆ U and E of locally finite perimeter in B whose reduced boundary agrees with {θ_t odd} ∩ B up to an Hⁿ-null set.",
+     "hypotheses": [
+      "U ⊆ ℝⁿ⁺¹ open",
+      "𝓜 integral Brakke flow in U"
+     ],
+     "locator": {
+      "source": "White2009",
+      "where": "§4.1 (mod-2 flat chain form, recorded) and §4.5; CCMS2020 §2.6"
+     },
+     "prerequisites": [
+      "target:3.1",
+      "roadmap:Varifolds §2.2",
+      "roadmap:GeometricMeasureTheory §5.3",
+      "tauceti:TauCeti.perimeter",
+      "tauceti:TauCeti.reducedBoundary"
+     ],
+     "api": [
+      {
+       "name": "TauCeti.BrakkeFlow.IsCyclic.parabolicSimilarity",
+       "role": "invariance",
+       "statement": "Cyclicity is local and preserved by parabolic similarities."
+      }
+     ],
+     "tests": [
+      {
+       "name": "smooth_closed",
+       "kind": "computation",
+       "statement": "Smooth closed embedded flows are cyclic: slices are reduced boundaries."
+      },
+      {
+       "name": "double_plane",
+       "kind": "degenerate",
+       "statement": "A multiplicity-two plane is cyclic: odd set empty."
+      },
+      {
+       "name": "triple_junction",
+       "kind": "non-example",
+       "statement": "The static triple junction is a Brakke flow (zero first variation) but not cyclic: three sign changes around a point."
+      },
+      {
+       "name": "sphere",
+       "kind": "computation",
+       "statement": "The shrinking sphere continued by 0 is cyclic."
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "key": "5",
+   "title": "Set-theoretic weak flows",
+   "targets": [
+    {
+     "id": "5.1",
+     "kind": "definition",
+     "name": "TauCeti.ClassicalFlow",
+     "statement": "A continuous f : M × [a, b] → Y (M compact n-manifold possibly with boundary, Y Riemannian of dimension n + 1), smooth on M° × (a, b], injective on slices, a mean curvature flow on M°. Track {(f(p, t), t)}; heat boundary f(M, a) × {a} ∪ {(f(p, t), t) : p ∈ ∂M}.",
+     "hypotheses": [
+      "M compact n-manifold possibly with boundary",
+      "a < b",
+      "(Y, g) Riemannian (n+1)-manifold without boundary"
+     ],
+     "locator": {
+      "source": "CCMS2020",
+      "where": "§2.2; CDS2023 §2.1"
+     },
+     "prerequisites": [
+      "target:1.1"
+     ],
+     "api": [
+      {
+       "name": "TauCeti.ClassicalFlow.restrict",
+       "role": "restriction",
+       "statement": "Restriction to [a, b′] is classical with smaller heat boundary."
+      },
+      {
+       "name": "TauCeti.ClassicalFlow.parabolicSimilarity",
+       "role": "invariance",
+       "statement": "Rigid motions and parabolic similarities of ℝⁿ⁺¹ act."
+      }
+     ],
+     "tests": [
+      {
+       "name": "closed",
+       "kind": "degenerate",
+       "statement": "For ∂M = ∅ the heat boundary is the initial slice."
+      },
+      {
+       "name": "flat_disc",
+       "kind": "computation",
+       "statement": "A static flat disc D has heat boundary D × {a} ∪ ∂D × [a, b]."
+      },
+      {
+       "name": "sphere",
+       "kind": "computation",
+       "statement": "The shrinking sphere on [a, b], b < T, is classical; on [a, T] it is not."
+      }
+     ]
+    },
+    {
+     "id": "5.2",
+     "kind": "definition",
+     "name": "TauCeti.IsWeakSetFlow",
+     "statement": "For closed Γ ⊆ Y × [0, ∞), a closed 𝒦 ⊆ Y × [0, ∞) is a weak set flow generated by Γ if 𝒦(0) = Γ(0) and every classical flow whose track misses Γ and whose heat boundary misses 𝒦 has track disjoint from 𝒦; over ℝ drop the first clause.",
+     "hypotheses": [
+      "Γ closed in Y × [0, ∞)",
+      "𝒦 closed"
+     ],
+     "locator": {
+      "source": "CCMS2020",
+      "where": "§2.3 items (1)–(2); CDS2023 §2.1; HershkovitsWhiteAvoidance Definitions 1–2 and Theorem 17 (recorded); IlmanenLectures Lecture 2 printed page 17"
+     },
+     "prerequisites": [
+      "target:1.2",
+      "target:5.1"
+     ],
+     "api": [
+      {
+       "name": "TauCeti.isWeakSetFlow_initial",
+       "role": "constructor",
+       "statement": "Γ(0) × {0} is a weak set flow generated by Γ."
+      },
+      {
+       "name": "TauCeti.IsWeakSetFlow.truncate",
+       "role": "restriction",
+       "statement": "𝒦 ∩ (Y × [0, a]) is a weak set flow."
+      },
+      {
+       "name": "TauCeti.IsWeakSetFlow.parabolicDilation",
+       "role": "invariance",
+       "statement": "Rigid motions and (x, t) ↦ (λx, λ²t) preserve weak set flows in ℝⁿ⁺¹."
+      }
+     ],
+     "tests": [
+      {
+       "name": "static_sphere",
+       "kind": "non-example",
+       "statement": "Sⁿ × [0, ∞) is not one: the sphere of radius √(1.21 − 2nt) meets it at t = 0.21/(2n)."
+      },
+      {
+       "name": "smooth_track",
+       "kind": "compatibility",
+       "statement": "That smooth tracks are weak set flows is the comparison principle, outside this roadmap."
+      }
+     ]
+    },
+    {
+     "id": "5.3",
+     "kind": "construction",
+     "name": "TauCeti.levelSetFlow",
+     "statement": "The closure of the union of all weak set flows generated by closed Γ ⊆ Y × [0, ∞); F_t(Γ₀) is its slice at t for Γ = Γ₀ × {0}.",
+     "hypotheses": [
+      "Γ closed in Y × [0, ∞)"
+     ],
+     "locator": {
+      "source": "IlmanenLectures",
+      "where": "Lecture 2, printed page 17; HershkovitsWhiteAvoidance proof of Theorem 19, Definition 20; CCMS2020 §2.3 (iterated removal, recorded)"
+     },
+     "prerequisites": [
+      "target:5.2"
+     ],
+     "api": [
+      {
+       "name": "TauCeti.le_levelSetFlow",
+       "role": "maximality",
+       "statement": "Every weak set flow generated by Γ is contained in it; F_0(Γ₀) ⊇ Γ₀."
+      },
+      {
+       "name": "TauCeti.not_mem_levelSetFlow_of_classicalFlow",
+       "role": "exclusion",
+       "statement": "Points with a neighbourhood swept by classical flows of closed manifolds starting at 0 off Γ₀ are outside."
+      },
+      {
+       "name": "TauCeti.levelSetFlow_smul",
+       "role": "invariance",
+       "statement": "F_(λ²t)(λΓ₀) = λF_t(Γ₀) and rigid motions."
+      }
+     ],
+     "tests": [
+      {
+       "name": "point",
+       "kind": "computation",
+       "statement": "F_0({p}) = {p}, F_t = ∅ for t > 0, via spheres through (q, t) whose initial slice misses p."
+      },
+      {
+       "name": "sphere_inclusion",
+       "kind": "computation",
+       "statement": "F_t(Sⁿ(R)) ⊆ Sⁿ(√(R² − 2nt)) for t < R²/(2n), F_T ⊆ {0}, ∅ after (centred and off-centre spheres)."
+      },
+      {
+       "name": "hyperplane",
+       "kind": "computation",
+       "statement": "F_t(P) ⊆ P: spheres about q + sν of initial radius √(s² + 2nt) miss P for large s."
+      }
+     ]
+    },
+    {
+     "id": "5.4",
+     "kind": "construction",
+     "name": "TauCeti.outerFlow",
+     "statement": "For closed F ⊆ ℝⁿ⁺¹ equal to the closure of its interior, F′ the closure of its complement and 𝓕, 𝓕′ their level set flows, M(t) = {x : (x, t) ∈ ∂𝓕} and M′(t) = {x : (x, t) ∈ ∂𝓕′} (TauCeti.innerFlow), boundaries relative to ℝⁿ⁺¹ × [0, ∞).",
+     "hypotheses": [
+      "F closed, F = closure (interior F)"
+     ],
+     "locator": {
+      "source": "HershkovitsWhite2020",
+      "where": "§2 display (2) and the remark after it; CDS2023 §2.3; IlmanenLectures printed page 18 (recorded)"
+     },
+     "prerequisites": [
+      "target:5.3"
+     ],
+     "api": [
+      {
+       "name": "TauCeti.frontier_slice_subset_outerFlow",
+       "role": "comparison",
+       "statement": "The boundary of the slice 𝓕(t) is contained in M(t)."
+      }
+     ],
+     "tests": [
+      {
+       "name": "exchange",
+       "kind": "computation",
+       "statement": "F″ = F, so F ↔ F′ exchanges outer and inner flows."
+      },
+      {
+       "name": "ball",
+       "kind": "computation",
+       "statement": "Unit ball: M(t) ⊆ B̄_(r(t)), M′(t) ∩ B_(r(t)) = ∅ for t < 1/(2n), M(t) = ∅ after."
+      },
+      {
+       "name": "half_space",
+       "kind": "computation",
+       "statement": "Half-space: M(t) ⊆ {x_(n+1) ≤ 0}, M′(t) ⊆ {x_(n+1) ≥ 0}."
+      }
+     ]
+    },
+    {
+     "id": "5.5",
+     "kind": "definition",
+     "name": "TauCeti.LevelSetFlow.Fattens",
+     "statement": "The level set flow of closed Γ₀ ⊆ ℝⁿ⁺¹ fattens at t > 0 if F_t(Γ₀) has nonempty interior; non-fattening (TauCeti.IsNonFattening) if at no t > 0; instantly if on some (0, ε). For a compact smooth hypersurface: fattening time and discrepancy time (TauCeti.fatteningTime, TauCeti.discrepancyTime).",
+     "hypotheses": [
+      "Γ₀ closed in ℝⁿ⁺¹"
+     ],
+     "locator": {
+      "source": "CDS2023",
+      "where": "§2.1 (non-fattening); HershkovitsWhite2020 Definitions 1–2"
+     },
+     "prerequisites": [
+      "target:5.3",
+      "target:5.4"
+     ],
+     "api": [
+      {
+       "name": "TauCeti.LevelSetFlow.Fattens.smul",
+       "role": "invariance",
+       "statement": "Invariant under rigid motions and dilations with time scaled by λ²."
+      }
+     ],
+     "tests": [
+      {
+       "name": "sphere_point",
+       "kind": "computation",
+       "statement": "Spheres and points are non-fattening; fattening time +∞."
+      },
+      {
+       "name": "hyperplane",
+       "kind": "computation",
+       "statement": "Hyperplanes are non-fattening."
+      },
+      {
+       "name": "cone",
+       "kind": "computation",
+       "statement": "For a dilation-invariant cone C, F_t(C) = √t F_1(C): instant fattening iff fattening at t = 1."
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "key": "6",
+   "title": "Noncollapsed flows and surgery",
+   "targets": [
+    {
+     "id": "6.1",
+     "kind": "definition",
+     "name": "TauCeti.IsMeanConvexDomain",
+     "statement": "With inward principal curvatures λ₁ ≤ … ≤ λₙ and H = Σλ_i: mean convex if H > 0 on ∂K (weakly: H ≥ 0); two-convex (TauCeti.IsTwoConvex) if λ₁ + λ₂ > 0; β-uniformly two-convex (TauCeti.IsUniformlyTwoConvex) if mean convex and λ₁ + λ₂ ≥ βH. Flows: every slice, one β.",
+     "hypotheses": [
+      "U ⊆ ℝ^N open, N ≥ 3",
+      "K regular domain of U (smooth boundary)",
+      "β > 0"
+     ],
+     "locator": {
+      "source": "HaslhoferKleinerSurgery",
+      "where": "paragraph before Definition 1.17; DanielsHolgate2022 Definition 2.16 (strict); ADS2020 Definition 1.3 (recorded)"
+     },
+     "prerequisites": [
+      "target:1.1",
+      "roadmap:RiemannianManifoldsWithConvexBoundary §1.5",
+      "roadmap:RiemannianManifoldsWithConvexBoundary §2.1",
+      "roadmap:RiemannianManifoldsWithConvexBoundary §3.1",
+      "tauceti:TauCeti.immersionPrincipalCurvatures",
+      "tauceti:TauCeti.IsRegularValue"
+     ],
+     "api": [
+      {
+       "name": "TauCeti.IsTwoConvex.isMeanConvex",
+       "role": "implication",
+       "statement": "Two-convex implies mean convex."
+      },
+      {
+       "name": "TauCeti.IsUniformlyTwoConvex.mono",
+       "role": "monotonicity",
+       "statement": "Monotone in β; invariant under rigid motions and dilations."
+      }
+     ],
+     "tests": [
+      {
+       "name": "ball",
+       "kind": "computation",
+       "statement": "Unit ball: λ_i = 1, H = n, β-uniformly two-convex iff β ≤ 2/n."
+      },
+      {
+       "name": "cylinders",
+       "kind": "computation",
+       "statement": "B̄ⁿ × ℝ: iff β ≤ 1/(n − 1); B̄^(n−1) × ℝ² mean convex, not two-convex."
+      },
+      {
+       "name": "averaged",
+       "kind": "compatibility",
+       "statement": "RiemannianManifoldsWithConvexBoundary's H/n: mean convexity unchanged, β becomes nβ."
+      },
+      {
+       "name": "strictly_convex",
+       "kind": "compatibility",
+       "statement": "Strictly convex boundary (§2.1 there) implies mean convex and two-convex."
+      }
+     ]
+    },
+    {
+     "id": "6.2",
+     "kind": "definition",
+     "name": "TauCeti.IsAndrewsDomain",
+     "statement": "A mean-convex K ⊆ U is α-Andrews in U if at every p ∈ ∂K the closed balls of radius α/H(p) tangent at p inside and outside satisfy B̄_int ∩ U ⊆ K and B̄_ext ∩ U ⊆ U ∖ int K; a smooth α-Andrews flow has every slice α-Andrews. Locally α-noncollapsed in B(y, r) (TauCeti.IsLocallyNoncollapsed): H > 1/r on M ∩ B(y, r), tangent balls of radius α/H in B(y, 2r) meeting M ∩ B(y, 2r) only at x.",
+     "hypotheses": [
+      "U ⊆ ℝ^N open, N ≥ 3",
+      "K regular domain of U (smooth boundary)",
+      "α > 0"
+     ],
+     "locator": {
+      "source": "HaslhoferKleinerSurgery",
+      "where": "Definition 1.1; HaslhoferKleinerMeanConvex Definition 1.1; ADS2020 Definition 1.1; DanielsHolgate2022 Definitions 2.15 and 3.3; Andrews2012 Definition 1 (recorded)"
+     },
+     "prerequisites": [
+      "target:6.1"
+     ],
+     "api": [
+      {
+       "name": "TauCeti.IsAndrewsDomain.mono",
+       "role": "monotonicity",
+       "statement": "Passes to smaller α and smaller U; invariant under rigid motions and dilations."
+      },
+      {
+       "name": "TauCeti.isAndrewsDomain_iff_radius_ge",
+       "role": "equivalent form",
+       "statement": "Equivalent to the 'radius at least α/H' form."
+      }
+     ],
+     "tests": [
+      {
+       "name": "ball",
+       "kind": "computation",
+       "statement": "Ball of radius R: α-Andrews iff α ≤ n (inner radius αR/n ≤ R)."
+      },
+      {
+       "name": "cylinder",
+       "kind": "computation",
+       "statement": "B̄ⁿ(R) × ℝ: iff α ≤ n − 1."
+      },
+      {
+       "name": "averaged",
+       "kind": "compatibility",
+       "statement": "Radius α/(n·H_avg) with RiemannianManifoldsWithConvexBoundary's averaged H."
+      }
+     ]
+    },
+    {
+     "id": "6.3",
+     "kind": "definition",
+     "name": "TauCeti.HasStrongNeck",
+     "statement": "Data μ ≥ 1, C_ℓ, δ′ ↓ 0, Γ ≥ 10. Standard cap (TauCeti.IsStandardCap): smooth convex domain equal to a solid round half-cylinder of radius 1 outside B(0, 10). Strong δ-neck at (p, t₀) of radius s: s⁻¹(K_(t₀+s²τ) − p), τ ∈ (−1, 0], δ-close in C^(⌊1/δ⌋) on B^U × (−1, 0] to D̄ᴺ⁻¹(√(1 − 2(N−2)τ)) × ℝ (axis through 0); curvature H_neck means s = (N − 2)/H_neck. Replacement (TauCeti.IsNeckReplacement), δ ≤ 1/(10Γ): K♯ ⊆ K⁻ agreeing outside B(p, 5Γs), |∇^ℓ A| ≤ C_ℓ s^(−1−ℓ), the λ₁/H clause, and δ′(δ)-closeness in C^(⌊1/δ′(δ)⌋) on B(0, 10Γ) to two caps at distance Γ.",
+     "hypotheses": [
+      "U ⊆ ℝ^N open, N ≥ 3",
+      "K regular domain of U (smooth boundary)",
+      "μ ≥ 1",
+      "C : ℕ → ℝ",
+      "δ′ decreasing to 0",
+      "Γ ≥ 10",
+      "δ > 0"
+     ],
+     "locator": {
+      "source": "HaslhoferKleinerSurgery",
+      "where": "Conventions 1.2 and 2.1, Definitions 2.2–2.4; DanielsHolgate2022 Definitions 2.17–2.19, 3.1, Remark 3.2, §6 page 33"
+     },
+     "prerequisites": [
+      "target:1.2",
+      "target:6.1",
+      "target:6.2"
+     ],
+     "api": [
+      {
+       "name": "TauCeti.HasStrongNeck.parabolicSimilarity",
+       "role": "invariance",
+       "statement": "Invariant under parabolic similarities with s scaled."
+      },
+      {
+       "name": "TauCeti.HasStrongNeck.mono",
+       "role": "monotonicity",
+       "statement": "A strong δ-neck is a strong δ̂-neck for δ̂ ≥ δ."
+      },
+      {
+       "name": "TauCeti.IsNeckReplacement.subset",
+       "role": "inclusion",
+       "statement": "K♯ ⊆ K⁻."
+      }
+     ],
+     "tests": [
+      {
+       "name": "cylinder_neck",
+       "kind": "computation",
+       "statement": "The shrinking solid cylinder has a strong δ-neck of radius 1 at each axis point at time 0, every δ."
+      },
+      {
+       "name": "capsule_not_cap",
+       "kind": "non-example",
+       "statement": "D̄ᴺ⁻¹ × [0, ∞) ∪ B̄(0, 1) is convex and agrees outside B(0, 10) but is only C^(1,1)."
+      }
+     ]
+    },
+    {
+     "id": "6.4",
+     "kind": "definition",
+     "name": "TauCeti.IsSurgeryFlow",
+     "statement": "α-controlled initial condition (TauCeti.IsControlledInitialCondition), α ∈ (0, N−2) × (0, 1/(N−2)) × (0, ∞). (α, δ)-flow (TauCeti.IsAlphaDeltaFlow): finitely many smooth α-Andrews flows on [tᵢ₋₁, tᵢ], neck replacement (disjoint final slices) and discarding at each tᵢ, radii in [μ^(−1/2)s♯, μ^(1/2)s♯]. (α, δ, H)-flow, 1 < H_th < H_neck < H_trig: from a controlled initial condition, λ₁ + λ₂ ≥ βH, H ≤ H_trig with surgery exactly when H = H_trig, minimal separating necks of curvature H_neck, discard exactly components with H > H_th everywhere, improvement clause.",
+     "hypotheses": [
+      "U ⊆ ℝ^N open, N ≥ 3",
+      "K regular domain of U (smooth boundary)",
+      "α = (α, β, γ)",
+      "δ > 0",
+      "H = (H_th, H_neck, H_trig)"
+     ],
+     "locator": {
+      "source": "HaslhoferKleinerSurgery",
+      "where": "Definitions 1.3, 1.15, 1.17; Remarks 1.4, 1.18; Corollary 1.25 (theorem, not part of the definition)"
+     },
+     "prerequisites": [
+      "target:6.1",
+      "target:6.2",
+      "target:6.3"
+     ],
+     "api": [
+      {
+       "name": "TauCeti.IsAlphaDeltaFlow.subset_chain",
+       "role": "inclusion",
+       "statement": "K⁺ ⊆ K♯ ⊆ K⁻ at every surgery time."
+      },
+      {
+       "name": "TauCeti.IsAlphaDeltaFlow.restrict",
+       "role": "restriction",
+       "statement": "Restriction to an open subset of U."
+      }
+     ],
+     "tests": [
+      {
+       "name": "smooth_flow",
+       "kind": "degenerate",
+       "statement": "A smooth α-Andrews flow is an (α, δ)-flow with k = 1."
+      },
+      {
+       "name": "ranges",
+       "kind": "computation",
+       "statement": "D̄ᴺ⁻¹ × ℝ has optimal α = N − 2, β = 1/(N − 2); the ball of radius R is controlled iff (N − 1)/R ≤ γ."
+      },
+      {
+       "name": "ball_discarded",
+       "kind": "computation",
+       "statement": "The ball shrinks until H = H_trig and is discarded (empty neck collection, H_trig > H_th)."
+      }
+     ]
+    },
+    {
+     "id": "6.5",
+     "kind": "definition",
+     "name": "TauCeti.IsWeakSurgeryFlow",
+     "statement": "Data: compact M ⊂ ℝⁿ⁺¹ with |A| < γ, a unit-regular cyclic integral Brakke flow from M with only spherical and neck singular points, α, β, H_bdd, ξ, an (α, β)-neighbourhood Ω (TauCeti.IsAlphaBetaNeighbourhood) and N_j. (α, δ)-Brakke flow: unit-regular cyclic pieces on [tᵢ₋₁, tᵢ], smooth for i ≤ k, neck replacement in Ω on local interiors when δ-close to 𝓜 on N_j, dropping components in Ω, comparable radii, last piece supported on the outer flow. Weak (α, δ, H)-flow: surgeries in Ω, only when |H| = H_trig in Ω, minimal separating necks of curvature H_neck, dropped components in Ω with |H| > H_th, improvement clause.",
+     "hypotheses": [
+      "M compact smoothly embedded hypersurface of ℝⁿ⁺¹",
+      "α, β, γ, H_bdd, ξ > 0",
+      "δ > 0",
+      "H_th < H_neck < H_trig"
+     ],
+     "locator": {
+      "source": "DanielsHolgate2022",
+      "where": "Definitions 3.6, 3.10, 3.11, 3.17; Remark 3.2; Examples 3.20–3.21"
+     },
+     "prerequisites": [
+      "target:3.6",
+      "target:4.3",
+      "target:4.4",
+      "target:5.4",
+      "target:6.2",
+      "target:6.3",
+      "target:6.4"
+     ],
+     "api": [
+      {
+       "name": "TauCeti.IsWeakSurgeryFlow.smooth_pieces",
+       "role": "structure",
+       "statement": "Pieces before the last are smooth closed flows; K⁺ ⊆ K♯ ⊆ K⁻ for local interiors."
+      }
+     ],
+     "tests": [
+      {
+       "name": "sphere_dropped_at_trig",
+       "kind": "computation",
+       "statement": "The shrinking sphere dropped when |H| = H_trig > H_bdd, with zero flow after, is a weak flow with k = 1."
+      },
+      {
+       "name": "example_3_21_slip",
+       "kind": "non-example",
+       "statement": "Dropping when |H| first equals H_th violates items 2 and 4 (H_th < H_trig, strict |H| > H_th)."
+      },
+      {
+       "name": "concentric_spheres",
+       "kind": "computation",
+       "statement": "Dropping the inner of S(1) ∪ S(2) shrinks its local interior to ∅ but enlarges the enclosed region from annulus to B̄₂."
+      }
+     ]
+    }
+   ]
+  }
+ ],
+ "suppliers": [
+  {
+   "roadmap": "Varifolds",
+   "sections": [
+    "§1.3",
+    "§1.4",
+    "§2.1",
+    "§2.2",
+    "§2.3",
+    "§3.1",
+    "§3.2",
+    "§4.1",
+    "§4.2",
+    "§4.3",
+    "§4.4",
+    "Layer 6"
+   ],
+   "what": "Weights, varifold convergence, integral varifolds, the varifold of a submanifold, push-forward and dilations, first variation and generalized mean curvature; the Gaussian area as a planned addition to Layer 6."
+  },
+  {
+   "roadmap": "RiemannianGeometry",
+   "sections": [
+    "R5a",
+    "R5a.2",
+    "R4.9.6",
+    "R4.9.6b"
+   ],
+   "what": "Immersion geometry and the averaged mean curvature (conventions, 1.1); curve-shortening flow and planar translators for Checks of 1.1 and 2.5."
+  },
+  {
+   "roadmap": "GeometricMeasureTheory",
+   "sections": [
+    "Conventions",
+    "§5.3"
+   ],
+   "what": "Perimeter, reduced boundary and De Giorgi's structure theorem, for cyclic Brakke flows (4.4)."
+  },
+  {
+   "roadmap": "RiemannianManifoldsWithConvexBoundary",
+   "sections": [
+    "§1.4",
+    "§1.5",
+    "§2.1",
+    "§3.1",
+    "§3.6"
+   ],
+   "what": "Regular domains, second fundamental form and Weingarten map for the inward normal, convexity predicates (Layer 6)."
+  },
+  {
+   "roadmap": "CalibratedGeometry",
+   "sections": [
+    "§5.3"
+   ],
+   "what": "Special Lagrangians are minimal: the static Lagrangian flow Check of 1.1."
+  }
+ ],
+ "consumers": [],
+ "gaps": [
+  {
+   "slug": "gaussian-area",
+   "title": "Gaussian area of a measure and of a varifold",
+   "neededBy": [
+    "1.4",
+    "2.3",
+    "4.1",
+    "4.2"
+   ],
+   "detail": "For a Borel measure μ on a finite-dimensional real inner product space read in dimension k ≥ 0, F_(x₀,t₀)(μ) = (4πt₀)^(−k/2) ∫ exp(−|x−x₀|²/(4t₀)) dμ ∈ [0, ∞] for t₀ > 0, and for varifolds through the weight; with the scaling law F_(x₀,t₀)(μ) = F_(0,1)(μ_(x₀,√t₀)) for the dilation of Varifolds §3.2, the radial form (4πt₀)^(−k/2) ∫₀^∞ μ(B_ρ(x₀)) (ρ/(2t₀)) exp(−ρ²/(4t₀)) dρ, the value exp(−d²/(4t₀)) on a unit-multiplicity k-plane at distance d, and the bound Λ/ω_k when μ(B_r(x₀)) ≤ Λr^k for all r. Not on main; it duplicates nothing there.",
+   "needs": "The Gaussian area F_(x₀,t₀) of a measure read in dimension k, with its scaling law, radial form, plane value and area-ratio bound.",
+   "supplier": "Varifolds",
+   "section": "Layer 6: monotonicity, densities and constancy"
+  }
+ ]
+}
