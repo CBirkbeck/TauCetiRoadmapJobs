@@ -1,0 +1,28 @@
+{
+ "review": {
+  "status": "accepted",
+  "reviewer": "independent-review-PRREVIEW-AnalyticNumberTheoryPartI~46",
+  "head": "17bb72ade3fdd06af3e9a8d3fa5aed65fbe31c8a",
+  "pr": 6292,
+  "folder": "AnalyticNumberTheoryPartI",
+  "date": "2026-12-14",
+  "findings": 0,
+  "blocking": 0,
+  "corrections": 1,
+  "format_notes": 2,
+  "notes": "review of the change against main: 4 changed lines since c50442c. Checked: the sentence added to §2.7 and its new needs entry against ClassFieldTheory §11.3 at this head (exists, states what is used), with §§11.1, 13.1 and GlobalNumberFields Layer 9; the sections that need §2.7; of the seeded sample, §2.7 (Neukirch not readable), §2.30 (values recomputed, source not opened) and §2.48 (Lemma 4.3 read in the arXiv text); the other seeded targets lie outside the change and were not checked. Automatic checks all passed; dependency check 0 problems; Suggested.lean elaborates with sorry warnings only (63). The previous review's small correction and two format notes are not repaired and are carried over; none blocks.",
+  "text": "65b26e37ef6ffe35",
+  "supplier_gaps": "add",
+  "carried": {
+   "from": "17bb72ade3fdd06af3e9a8d3fa5aed65fbe31c8a",
+   "head": "1218b8b67d9bbbe339a84abd1385af01496e79cc",
+   "findings": 1,
+   "lines": 2,
+   "folders": [
+    "AnalyticNumberTheoryPartI"
+   ],
+   "corrections": true,
+   "onto": "068d1806b01efdb2ff5828b38a74ad4dcb85d276"
+  }
+ }
+}
