@@ -1,0 +1,28 @@
+{
+ "review": {
+  "status": "accepted",
+  "reviewer": "independent-review-PRREVIEW-GeometricSatakeAndFusionPartII~16",
+  "head": "bdfdddf970240ac3437fc642177777f26aa42da4",
+  "pr": 4856,
+  "folder": "GeometricSatakeAndFusionPartII",
+  "date": "2026-12-14",
+  "findings": 0,
+  "blocking": 0,
+  "corrections": 1,
+  "format_notes": 1,
+  "notes": "incremental re-review of 41 changed lines since a3c0f35: one README line (the Layer 7 dependencies now cite DiamondsAndVStacksPartII Layers D11a-D11c, repairing the previous C02; the three layers resolved on main and the paragraph compared with the Needs lines of Layer 7), the rest generated STATUS.md and PROGRESS.md identical to main. Seeded sample: no target falls in a changed passage and the changed line cites no source. Adversarial rows computed for section 7.1 (zero bound, GL2 smooth point and Iwahori node, wrong-degree control), the dependencies paragraph, the one Lean theorem and the gap count (43 at base, 31 at head). Automatic checks all passed; dependency check 0 problems; Suggested.lean elaborates with sorry the only warning; pins unchanged. The full live description was read and agrees with the head for this folder; the title's total of 149 was not recounted. Carried: the inherited supplier gaps (small correction) and line-number locators (format note).",
+  "text": "ff1fd5f0428154ea",
+  "supplier_gaps": "add",
+  "carried": {
+   "from": "bdfdddf970240ac3437fc642177777f26aa42da4",
+   "head": "acaa6a1c06e52eaa076b6a323aa4695c9cba7188",
+   "findings": 1,
+   "lines": 22,
+   "folders": [
+    "GeometricSatakeAndFusionPartII"
+   ],
+   "corrections": true,
+   "onto": "79057b1cdb00f8ef7a72042cdc8255bca4a4d749"
+  }
+ }
+}
