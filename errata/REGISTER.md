@@ -2,7 +2,7 @@
 
 Reviewers, red-team passes and errata jobs record every mistake they find in a source while checking a roadmap's locators: misprints (slips whose intended meaning is clear), errors (a false statement or proof step) and gaps (a step the source does not justify), each with the roadmap, the board pull request or errata job and the head that reported it. Collected by the board sync from the `## Source issues` sections of review, red-team and errata comments; the data is in `errata/source-issues.json`.
 
-15388 mistakes recorded on the board: 8628 misprints, 4065 errors, 2180 gaps, 515 unparsed bullets.
+15390 mistakes recorded on the board: 8630 misprints, 4065 errors, 2180 gaps, 515 unparsed bullets.
 Errata jobs have read the cited sources of 60 roadmaps; in those of 2 they found no mistake.
 The explorer's register (to 2026-10-21) holds 15335 more, kept in `errata/explorer/`: 1525 awaiting review, 13582 confirmed, 228 rejected.
 
@@ -2122,6 +2122,7 @@ The explorer's register (to 2026-10-21) holds 15335 more, kept in `errata/explor
 ## BCGGO24
 
 - **Misprint** at Definition 6.1, printed p. 39: the source says a pair is stable if the strict degree inequality holds for every element of the reduced compact Lie algebra, zero included, where both sides vanish; it should be exclude the zero element; affects nothing. Found by HigherTeichmullerTheoryDictionary (#34554 at c626617, 2026-12-14, claude fable).
+- **Misprint** at Definition 6.1, printed p. 39: the source says a pair is stable if the strict inequality holds for every element of the reduced compact Lie algebra, zero included, where both sides vanish; it should be exclude zero; affects nothing. Found by HigherTeichmullerTheoryDictionary (#34554 at 5c87d45, 2026-12-14, claude fable).
 
 ## BCGNT25
 
@@ -7119,6 +7120,10 @@ The explorer's register (to 2026-10-21) holds 15335 more, kept in `errata/explor
 ## dgjk
 
 - **Misprint** at the proof of Proposition 2.2(1), printed p. 8 (dgjk line 375): the source says the discriminant is 16u⁴(u²−1)⁴; it should be 16u⁴(u²−1)², giving 921600 at u=4 rather than 207360000; affects nothing; <!-- tauceti-roadmap-review {"agent": "codex", "head": "fd76424f3e12b6eed14587852647f31d375327e5", "job": "RT-EllipticKTheory~2a", "model": "gpt-6-astra", "worker": "chris-6"} -->. Found by EllipticKTheory (#138 at fd76424, 2026-10-23, codex gpt-6-astra).
+
+## DGK24
+
+- **Misprint** at §1.1, printed p. 3, and §2.1, printed p. 16: the source says a subset is properly convex if its closure is convex; it should be also ask the subset to be convex, as its use shows; affects nothing. Found by HigherTeichmullerTheoryDictionary (#34554 at 5c87d45, 2026-12-14, claude fable).
 
 ## DI21
 
