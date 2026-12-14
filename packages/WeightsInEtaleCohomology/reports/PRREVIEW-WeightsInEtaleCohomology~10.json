@@ -1,0 +1,17 @@
+{
+ "review": {
+  "status": "accepted",
+  "reviewer": "independent-review-PRREVIEW-WeightsInEtaleCohomology~10",
+  "head": "84083f481ba71502708ea04e786e2fb93fc6513c",
+  "pr": 4629,
+  "folder": "WeightsInEtaleCohomology",
+  "date": "2026-12-14",
+  "findings": 0,
+  "blocking": 0,
+  "corrections": 0,
+  "format_notes": 1,
+  "notes": "review of the change against main: 6 changed lines since 66d1f26. The folder is unchanged since the head last reviewed; the three citations of EllipticCurves §3.4 (README lines 268, 812, 834) were resolved again at this head, where §3.4 states a_q² ≤ 4q with a_q = q + 1 − #E(F_q) and its Needs gained §1.12, and against the pinned WeierstrassCurve.frobeniusTrace_sq_le_four_mul_card; instances recomputed over F_2, F_3, F_5, F_25 and for Δ at p = 2. None of the 15 sampled targets lies in changed or affected text; no locator changed. Dependency check: 0 problems. Suggested.lean elaborates with sorry as its only warning; automatic checks all passed. One format note on untouched text (Layer 2 Dependencies still cites EllipticCurves Layer 3).",
+  "text": "4994691918706cc5",
+  "supplier_gaps": "add"
+ }
+}
