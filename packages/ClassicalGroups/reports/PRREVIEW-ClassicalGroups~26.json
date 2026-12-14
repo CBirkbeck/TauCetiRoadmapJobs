@@ -1,0 +1,28 @@
+{
+ "review": {
+  "status": "accepted",
+  "reviewer": "independent-review-PRREVIEW-ClassicalGroups~26",
+  "head": "84083f481ba71502708ea04e786e2fb93fc6513c",
+  "pr": 4629,
+  "folder": "RepresentationTheory/ClassicalGroups",
+  "date": "2026-12-14",
+  "findings": 0,
+  "blocking": 0,
+  "corrections": 3,
+  "format_notes": 2,
+  "notes": "review of the change against main: 35 changed lines since 66d1f26. Checked: the six new sections of Layer 6A and their Needs lines (adversarial table with computed values at n = 0, 1, 2), 5 supplier citations resolved, 8 library declarations opened at the pins, the README against the merge base (nothing removed, no id changed), the pull request text, the dependency check (0 problems), all automatic checks passed, Suggested.lean unchanged and elaborating with sorry warnings only. The seeded sample does not fall in the changed passages. Folder unchanged since the previous review's head; its remarks stand (one small correction on a changed Needs line, two on untouched text, two format notes).",
+  "text": "3429e1ba7fb3f94d",
+  "supplier_gaps": "add",
+  "carried": {
+   "from": "84083f481ba71502708ea04e786e2fb93fc6513c",
+   "head": "39f201a4ce20049dd29004688c007e7e4732f263",
+   "findings": 1,
+   "lines": 3,
+   "folders": [
+    "RepresentationTheory/ClassicalGroups"
+   ],
+   "corrections": true,
+   "onto": "5f320cff5eca749e42440ee49053e30a9c173ab8"
+  }
+ }
+}
