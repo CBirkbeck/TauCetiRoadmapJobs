@@ -1,0 +1,17 @@
+{
+ "review": {
+  "status": "accepted",
+  "reviewer": "independent-review-PRREVIEW-DeformationAndDerivedPatchingAlgebra~37",
+  "head": "96d16ca8494372660247d3dc3c390ba1bce884a9",
+  "pr": 3027,
+  "folder": "DeformationAndDerivedPatchingAlgebra",
+  "date": "2026-12-14",
+  "findings": 0,
+  "blocking": 0,
+  "corrections": 0,
+  "format_notes": 2,
+  "notes": "incremental re-review of 22 changed lines since 7a67de5: the previous small correction C01 is repaired (pinned commit, module and theorem names opened at Tau Ceti f98bd9c); the other 20 lines are main's new section 1.17 with its contract, consumer and reference lines, checked against Hamann 1975 (Theorems 4, 5, 8 at their printed pages) and by computed instances (adversarial table, 5 rows); consumer citation LocalGaloisDeformationRingsPartII 6.3 resolved on main; none of the seeded sample falls in a changed line; automatic checks all passed, dependency check 0 problems, Suggested.lean elaborates with 18 sorry warnings only; merges with the heads of #5277 and #5417 are clean in this folder; pull request text agrees with the head; two carried format notes.",
+  "text": "bb8ce337781b3479",
+  "supplier_gaps": "add"
+ }
+}
