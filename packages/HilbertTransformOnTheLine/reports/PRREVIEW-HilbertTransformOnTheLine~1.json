@@ -1,0 +1,17 @@
+{
+ "review": {
+  "status": "needs_changes",
+  "reviewer": "independent-review-PRREVIEW-HilbertTransformOnTheLine~1",
+  "head": "a6a8a4bb1c2028377a5c4c45a292db573d1cb7a2",
+  "pr": 5883,
+  "folder": "HilbertTransformOnTheLine",
+  "date": "2026-12-14",
+  "findings": 2,
+  "blocking": 2,
+  "corrections": 4,
+  "format_notes": 3,
+  "notes": "Full review. All 14 sampled sections recomputed (adversarial table with values, 27 rows); the Bedrosian Checks recomputed numerically. Page locators into King (31) and Grafakos (27) could not be checked: neither text is legally readable; Pichorides' constant checked against a proxy. 8 supplier citations resolved on main and found to state what is used; 15 library declarations opened at the pins. Dependency check clean (0 problems); all automatic checks passed. Suggested.lean elaborates with 33 sorry warnings and no other; one-tactic probe closes none. Findings: the approximate-identity theorem of 2.1 is attributed to Mathlib but owned by BochnerSpaces 5.2 and OperatorsOnBochnerSpaces 5.1; the convolution theorem of 2.1 and 5.3 is Mathlib's only for integrable functions and has no owner.",
+  "text": "81457a7c41686ab2",
+  "supplier_gaps": "add"
+ }
+}
