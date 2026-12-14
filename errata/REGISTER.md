@@ -2,7 +2,7 @@
 
 Reviewers, red-team passes and errata jobs record every mistake they find in a source while checking a roadmap's locators: misprints (slips whose intended meaning is clear), errors (a false statement or proof step) and gaps (a step the source does not justify), each with the roadmap, the board pull request or errata job and the head that reported it. Collected by the board sync from the `## Source issues` sections of review, red-team and errata comments; the data is in `errata/source-issues.json`.
 
-15341 mistakes recorded on the board: 8602 misprints, 4055 errors, 2172 gaps, 512 unparsed bullets.
+15343 mistakes recorded on the board: 8602 misprints, 4056 errors, 2173 gaps, 512 unparsed bullets.
 Errata jobs have read the cited sources of 60 roadmaps; in those of 2 they found no mistake.
 The explorer's register (to 2026-10-21) holds 15335 more, kept in `errata/explorer/`: 1525 awaiting review, 13582 confirmed, 228 rejected.
 
@@ -11872,6 +11872,7 @@ The explorer's register (to 2026-10-21) holds 15335 more, kept in `errata/explor
 
 - **Error** at Corollary 5.4, p. 34: the source says the left kernel of the pairing of `H¹(u → W, Z → G)` with `π₀(Z(Ĝ̄)⁺)` is trivial for all local fields of characteristic zero; it should be asserted on `H¹_sc`, or for p-adic F or tori only (over `ℝ`, `SU(2)` with `Z = 1` has two classes and a trivial dual group); affects a stated result. Found by LanglandsParametersAndPacketsDictionary (#34286 at 973f70b, 2026-12-14, claude fable).
 - **Error** at Corollary 5.4, p. 34: the source says the left kernel of the pairing of `H¹(u → W, Z → G)` with `π₀(Z(Ĝ̄)⁺)` is trivial for every local field of characteristic zero; it should be asserted on `H¹_sc`, or for p-adic F or tori only; affects a stated result. Found by LanglandsParametersAndPacketsDictionary (#34286 at d4f8c93, 2026-12-14, claude fable).
+- **Error** at Corollary 5.4, p. 34: the source says the pairing of `H¹(u → W, Z → G)` with `π₀(Z(Ĝ̄)⁺)` has trivial left kernel for every local field; it should be trivial on `H¹_sc`, or for p-adic F or tori, since for `SU(2)` over `ℝ` both classes pair trivially; affects a stated result. Found by LanglandsParametersAndPacketsDictionary (#34373 at a6d98e7, 2026-12-14, claude fable).
 
 ## kaletha-rigid-isocrystals
 
@@ -14357,6 +14358,10 @@ The explorer's register (to 2026-10-21) holds 15335 more, kept in `errata/explor
 - **Error** at §1, printed p.2, MODELS lines 63–67: the source says twisted U-coinvariants carry an action of all R without normality or character-invariance assumptions; it should be an action of the stabilizer of the pair (U,ψ) in R; affects a stated result. Found by AutomorphicLFunctionsAndLocalFactorsPartII (#1023 at 389ebdc, 2026-10-26, codex gpt-6-astra).
 - **Misprint** at §3.2 before (3.4), printed p.7, MODELS line 314: the source says the lower-left block has kl rows and k(c−l) columns; it should be k(c−l) rows and kl columns; affects nothing. Found by AutomorphicLFunctionsAndLocalFactorsPartII (#1023 at 40f55c8, 2026-10-27, codex gpt-6-astra).
 - **Misprint** at §3.2, before (3.4), printed p.7, MODELS line 314: the source says the lower-left block has kl rows and k(c−l) columns; it should be k(c−l) rows and kl columns; affects nothing. Found by AutomorphicLFunctionsAndLocalFactorsPartII (#1023 at 389ebdc, 2026-10-26, codex gpt-6-astra).
+
+## mok-unitary
+
+- **Gap** at §2.5, p. 36: the source says both Asai functions are nonzero at `s = 1` by a theorem of Shahidi, without locator or statement of which partial or completed function is meant; it should be give the theorem and its hypotheses; affects the proof. Found by LanglandsParametersAndPacketsDictionary (#34373 at a6d98e7, 2026-12-14, claude fable).
 
 ## Mok2012
 
