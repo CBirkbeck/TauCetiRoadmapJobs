@@ -1,0 +1,17 @@
+{
+ "review": {
+  "status": "accepted",
+  "reviewer": "independent-review-PRREVIEW-RadonTransform~1",
+  "head": "1b603e47937a705240831370ae54bf776be7ee3b",
+  "pr": 6098,
+  "folder": "RadonTransform",
+  "date": "2026-12-14",
+  "findings": 0,
+  "blocking": 0,
+  "corrections": 5,
+  "format_notes": 1,
+  "notes": "Full review. All 15 sampled targets and 6.1 recomputed by hand (constants, degenerate dimensions n = 1 and 2, every numerical Check spot-checked); values in the adversarial table. 10 supplier citations in Needs lines resolved on main or at the open heads and found to state what is used. Dependency check: 0 problems. Suggested.lean elaborates with 32 sorry warnings only; one-tactic probe closes none of the 32 theorems; two prose targets written in scratch elaborate. No source locator was checked against its text: none of the four cited books (Helgason, Natterer, Rubin, Deans) could be read from a legal copy; listed under Not verifiable and flagged to the human reviewers. Automatic checks all passed.",
+  "text": "4e8cd37b3d4b7ed2",
+  "supplier_gaps": "add"
+ }
+}
