@@ -15,3 +15,41 @@ licence_class = "none"
 status = "uncertified"
 version_note = "paywalled; cited by its locator without the text"
 cited_for = ["R07.4.18"]
+
+[[source]]
+id = "Kim2013RZHodge"
+authors = "Wansu Kim"
+title = "Rapoport-Zink spaces of Hodge type"
+year = 2013
+arxiv = "1308.5537v6"
+locator_scheme = "theorem"
+locator = "Definition 2.3.1"
+url = "https://arxiv.org/abs/1308.5537v6"
+fetched_from = "https://arxiv.org/pdf/1308.5537v6"
+fetched_at = "2026-12-14T21:41:24Z"
+sha256 = "e5f8d7d9e096345a5b1ff71eef28b93cbbff46676f2922d0946c074bf23399d0"
+licence_class = "open-repository"
+status = "certified"
+accessed = "2026-12-14"
+version_note = "arXiv v6; the README cites its numbering and printed pages"
+cited_for = ["R07.1.42"]
+
+[[source]]
+id = "Hamacher2016AlmostProduct"
+authors = "Paul Hamacher"
+title = "The almost product structure of Newton strata in the Deformation space of a Barsotti-Tate group with crystalline Tate tensors"
+year = 2016
+venue = "Mathematische Zeitschrift, 287 (2017), Issue 3-4, pp 1255-1277"
+doi = "10.1007/s00209-017-1867-2"
+arxiv = "1601.03131v3"
+locator_scheme = "theorem"
+locator = "Definitions 2.8 and 2.10, Remarks 2.9 and 2.11"
+url = "https://arxiv.org/abs/1601.03131v3"
+fetched_from = "https://arxiv.org/pdf/1601.03131v3"
+fetched_at = "2026-12-14T21:41:32Z"
+sha256 = "99d284f9aa1bbd361ab150bb647d8f9d69097d1198792565c0c0aff2e3e3a102"
+licence_class = "open-repository"
+status = "certified"
+accessed = "2026-12-14"
+version_note = "arXiv v3; the README cites its numbering and printed pages"
+cited_for = ["R07.2.30"]
