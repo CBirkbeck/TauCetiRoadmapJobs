@@ -1,0 +1,17 @@
+{
+ "review": {
+  "status": "accepted",
+  "reviewer": "independent-review-PRREVIEW-IndexTheory~16",
+  "head": "28c861e51cdcaa886fa4d43b2009561222b97abf",
+  "pr": 5314,
+  "folder": "IndexTheory",
+  "date": "2026-12-14",
+  "findings": 0,
+  "blocking": 0,
+  "corrections": 0,
+  "format_notes": 2,
+  "notes": "incremental re-review of 0 changed lines since c153c4a; this round checked the pull request's title and description against the head: the counts (19 gaps, 19 new units, 10 READMEs) and every sentence on IndexTheory agree with it; GeometricTopology §1.7 (at this head) and CompactGroupsPartII §2.1 (on main) resolved and state what is used, with computed instances; no gap token remains; seeded sample not opened since no passage changed; automatic checks all pass, depcheck 0 problems, Suggested.lean elaborates with sorry as the only warning; two format notes carried, untouched",
+  "text": "55fe4d6a0320baf6",
+  "supplier_gaps": "add"
+ }
+}
