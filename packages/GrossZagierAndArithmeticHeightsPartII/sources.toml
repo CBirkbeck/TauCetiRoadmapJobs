@@ -497,3 +497,21 @@ status = "certified"
 accessed = "2026-11-16"
 version_note = "arXiv v4; K cites the published version, whose theorem numbering may differ; locators use arXiv v4"
 cited_for = ["7.5a", "7.7", "8.5", "8.7"]
+
+[[source]]
+id = "ZZ"
+authors = "Zhiyu Zhang"
+title = "Maximal parahoric arithmetic transfers, resolutions and modularity"
+year = 2021
+venue = "Duke Math. J. 174, no. 1 (2025), 1-129"
+doi = "10.1215/00127094-2024-0023"
+arxiv = "2112.11994v3"
+locator_scheme = "theorem"
+locator = "Definition 5.4; Proposition 5.7(1); Remark 5.6; Remark 11.5"
+url = "https://doi.org/10.1215/00127094-2024-0023"
+fetched_at = "2026-12-14T23:03:44Z"
+sha256 = "3c242d0b79c457b0d63c5fab12db9cc5f53f1f1239d585e264f4925ed77c1cd5"
+licence_class = "operator-local"
+status = "certified"
+accessed = "2026-12-14"
+cited_for = ["4.1", "10.1"]

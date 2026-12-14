@@ -1,0 +1,17 @@
+{
+ "review": {
+  "status": "needs_changes",
+  "reviewer": "independent-review-PRREVIEW-GrossZagierAndArithmeticHeightsPartII~6",
+  "head": "17bb72ade3fdd06af3e9a8d3fa5aed65fbe31c8a",
+  "pr": 6292,
+  "folder": "GrossZagierAndArithmeticHeightsPartII",
+  "date": "2026-12-14",
+  "findings": 1,
+  "blocking": 1,
+  "corrections": 2,
+  "format_notes": 1,
+  "notes": "review of the change against main: 85 changed lines since c50442c. Checked every changed passage (§§0.2, 4.1, 5.1, 7.1, 10.1, 12.1, 12.1a, 12.4, 12.5, source corrections, Scope, contracts, References) against BHKRY, LZ, ZZ, Liu11a and K (28 locators) and the 55 supplier sections cited by the changed sections' Needs lines; seeded sample checked where the change affects it (§13.3 via §10.1; the other sampled sections are outside the change). Dependency check: 0 problems; Suggested.lean unchanged and elaborates cleanly; no file changed outside the pull request's folders. One P2 finding: a new supplier gap (gap:ramified-unitary-toroidal-compactification) assigned to ShimuraCompactifications, which cannot cite PELModuliPartII; repair by a PELModuliPartII §7.11 addition or a section here.",
+  "text": "65b26e37ef6ffe35",
+  "supplier_gaps": "add"
+ }
+}
