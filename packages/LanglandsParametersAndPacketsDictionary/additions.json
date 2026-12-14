@@ -1,0 +1,19 @@
+{
+  "additions": [
+    {
+      "slug": "inner-twists-over-any-field",
+      "supplier": "ReductiveGroups",
+      "layer": "Layer 9D: classification, relative groups and forms",
+      "id": "9D.10",
+      "title": "Inner twists over an arbitrary field"
+    },
+    {
+      "slug": "conjugate-self-dual-cuspidal-sign",
+      "supplier": "AutomorphicLFunctionsAndLocalFactors",
+      "layer": "Layer AL.4: Parameters and local determinant comparisons",
+      "group": "AL.4.1 Satake factors and convergence",
+      "id": "AL.4.1.3",
+      "title": "Signs of conjugate self-dual cuspidal representations"
+    }
+  ]
+}
