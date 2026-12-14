@@ -1,0 +1,33 @@
+{
+ "review": {
+  "status": "accepted",
+  "reviewer": "independent-review-PRREVIEW-GL2ModularityLifting~20",
+  "head": "6dc83a914bcb1a8ca9281cc57d3eb8e121156f83",
+  "pr": 5277,
+  "folder": "GL2ModularityLifting",
+  "date": "2026-12-14",
+  "findings": 0,
+  "blocking": 0,
+  "corrections": 0,
+  "format_notes": 1,
+  "notes": "incremental re-review of 36 changed lines since 5a55bde: the previous C01 is repaired (README §0.1 names the two pinned Tau Ceti theorems of OddInvolution.lean, opened at the pin and compared with the statement; odd_involution_descent left Suggested.lean, docstring says why); N01 carried (needs lines of §§7.1, 7.2). Title and description checked against the head (the sentences on this folder, file counts 24 READMEs and 8 Lean files); description read up to the cut of the quoted text. Seeded sample: no target in a changed passage, no locator changed. Automatic checks all pass; lake env lean on Suggested.lean gives no error or warning; depcheck 0 problems; 3 supplier citations of §0.1 resolved; D01 and D02 stand.",
+  "deferred": [
+   {
+    "id": "D01",
+    "severity": "P2",
+    "title": "The route of §5.21 rests on Barnet-Lamb–Gee–Geraghty's ordinary lifts and on the finiteness of a global deformation ring through potential modularity, and no section this roadmap may cite states eithe",
+    "where": "EllipticCurveModularityTotallyReal states §§5.19, 5.21 with later suppliers",
+    "raised": "PRREVIEW-GL2ModularityLifting~14"
+   },
+   {
+    "id": "D02",
+    "severity": "",
+    "title": "C02: EllipticCurveModularityTotallyReal §2.2 would state, at ℓ = 5, §5.19's hypothesis (projective image of `r̄` neither `PSL₂(𝔽₅)` nor `PGL₂(𝔽₅)`) in place of \"either … not isomorphic to `PSL₂(𝔽₅)` o",
+    "where": "EllipticCurveModularityTotallyReal §2.2, five-adic hypothesis of §5.19",
+    "raised": "PRREVIEW-GL2ModularityLifting~14"
+   }
+  ],
+  "text": "2e2a2690bc8a6bb3",
+  "supplier_gaps": "add"
+ }
+}
