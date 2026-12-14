@@ -1,0 +1,17 @@
+{
+ "review": {
+  "status": "accepted",
+  "reviewer": "independent-review-PRREVIEW-NeronModelsAndSemistableAbelianVarieties~35",
+  "head": "17bb72ade3fdd06af3e9a8d3fa5aed65fbe31c8a",
+  "pr": 6292,
+  "folder": "NeronModelsAndSemistableAbelianVarieties",
+  "date": "2026-12-14",
+  "findings": 0,
+  "blocking": 0,
+  "corrections": 1,
+  "format_notes": 0,
+  "notes": "review of the change against main: 2 changed lines since c50442c. Checked the narrowed Needs line of section 1.8 against AbelianSchemesAndArithmeticModuli at the merge base and head (A0.1-A0.3, A1.1-A1.2 equal the old range's sections; A1.8 states the mapping property used); scanned the README's other range citations of the twelve changed suppliers (the range A0.1-A1 now takes in A0.4: one small correction, with the description's claim); adversarial rows computed for 1.8, its Tate-curve Check, A1.8(2) and HasGoodModel; the PR description against the head; dependency check 0 problems; Suggested.lean elaborates with sorry warnings only; the worker's automatic checks all passed; other open PRs touching the folder (#4856, #5417) leave 1.8 alone; the seeded sample lies outside the changed text and was not checked.",
+  "text": "65b26e37ef6ffe35",
+  "supplier_gaps": "add"
+ }
+}
