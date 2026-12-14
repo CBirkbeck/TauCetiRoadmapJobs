@@ -1,0 +1,17 @@
+{
+ "review": {
+  "status": "accepted",
+  "reviewer": "independent-review-PRREVIEW-PadicFamilies~34",
+  "head": "ff481428ae341779616727817b9928bc307cb3ac",
+  "pr": 3027,
+  "folder": "PadicFamilies",
+  "date": "2026-12-14",
+  "findings": 0,
+  "blocking": 0,
+  "corrections": 0,
+  "format_notes": 1,
+  "notes": "incremental re-review of 65 changed lines since 9b33c79. All 65 are main's text taken in by the merge of main (the reduction of 4.0 to citations of KatoEulerSystems, three rewritten supplier citations); against the merge base the folder still changes by 29 lines (1.7a and a scope clause). Checked: the 9 supplier citations of the changed passages (22 section ids in KatoEulerSystems, AlgebraicModularFormsAndSerreWeights, EulerSystemsAndKolyvaginSystems, SelmerIwasawaCohomology, PadicHodgeRegulators), each opened and read; the Checks of 4.0.3 and 4.6 computed; internal references to 4.0.1-4.0.3; the description against the head. The seeded sample does not fall in the changed passages. Dependency check: 0 problems. Elaboration: three sorry warnings only. One automatic form check (the kept anchor of the retitled 4.0 heading) set aside as a false positive. The previous format note on the two labels of ModularForms 8.2 is carried over.",
+  "text": "bb8ce337781b3479",
+  "supplier_gaps": "add"
+ }
+}
