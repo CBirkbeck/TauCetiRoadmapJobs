@@ -1,0 +1,17 @@
+{
+ "review": {
+  "status": "needs_changes",
+  "reviewer": "independent-review-PRREVIEW-AbelianAndTauberianTheoremsForLaplaceIntegrals~1",
+  "head": "2a09875db48d71b7afe46ebceb5aa837be6e2994",
+  "pr": 5881,
+  "folder": "AbelianAndTauberianTheoremsForLaplaceIntegrals",
+  "date": "2026-12-14",
+  "findings": 1,
+  "blocking": 1,
+  "corrections": 4,
+  "format_notes": 1,
+  "notes": "Full review. Every statement and Check recomputed by hand (adversarial table, 19 rows); one false Check formula in 2.1 (R01, P2). All 15 sampled targets examined mathematically, but no locator could be checked against the text: Doetsch 1974 and Arendt-Batty-Hieber-Neubrander 2011 are paywalled and no legal copy of Widder 1946 was found (listed under Not verifiable). 26 supplier citations resolved (open supplier LaplaceTransformConditionalConvergenceAndAbscissae at its head, the others on main); Tau Ceti and Mathlib declarations opened at the pins. Suggested.lean elaborates with sorry as the only warning; one-tactic probe closes none of the 18 theorems; dependency check 0 problems; automatic checks all passed.",
+  "text": "993b6982f2790220",
+  "supplier_gaps": "add"
+ }
+}
