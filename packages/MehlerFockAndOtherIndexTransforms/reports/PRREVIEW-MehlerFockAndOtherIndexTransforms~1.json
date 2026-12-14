@@ -1,0 +1,17 @@
+{
+ "review": {
+  "status": "needs_changes",
+  "reviewer": "independent-review-PRREVIEW-MehlerFockAndOtherIndexTransforms~1",
+  "head": "8776424f06a797a3c0ca863867ba842d304c4e9d",
+  "pr": 6148,
+  "folder": "MehlerFockAndOtherIndexTransforms",
+  "date": "2026-12-14",
+  "findings": 1,
+  "blocking": 1,
+  "corrections": 4,
+  "format_notes": 1,
+  "notes": "Full review. Sample: all eleven sections 1.1-6.1; every stated identity, pair and inversion formula recomputed numerically or by hand (values in the report's table). DLMF locators 14.20.6, 14.20.11-14.20.14, 14.12.4, 10.43.26 read at the text; Lebedev, Sneddon, Yakubovich, Yakubovich-Luchko unreadable (Not verifiable). 34 supplier citations resolved on main and at the open heads, 33 state what is used (Hypergeometric 4.1 mis-cited for Euler's transformation, C01). Dependency check: 0 problems. Suggested.lean elaborates with 18 sorry warnings; one-tactic probe closes none. One automatic check set aside as a false positive (section comment followed by #check lines). R01 (P2): the Summary claims Mehler's integral at every complex order; it holds for Re mu > -1/2.",
+  "text": "88159dc49f420c6d",
+  "supplier_gaps": "add"
+ }
+}
