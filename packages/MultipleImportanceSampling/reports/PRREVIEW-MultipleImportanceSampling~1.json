@@ -1,0 +1,17 @@
+{
+ "review": {
+  "status": "accepted",
+  "reviewer": "independent-review-PRREVIEW-MultipleImportanceSampling~1",
+  "head": "845c555bd9da9cd1ea2f4984bc5c44e31ba4448b",
+  "pr": 6263,
+  "folder": "MultipleImportanceSampling",
+  "date": "2026-12-14",
+  "findings": 0,
+  "blocking": 0,
+  "corrections": 4,
+  "format_notes": 2,
+  "notes": "Full review. Sample: all 15 targets (1.1-4.3) recomputed; 22 locators read in Veach, Owen and He-Owen, all agree; the 5 locators into Kondapaneni et al. could not be read (not verifiable). Numerical Checks recomputed in exact arithmetic. Suggested.lean elaborates with 15 sorry warnings only; one-tactic probes close nothing; 12 Mathlib and 4 Tau Ceti declarations opened at the pins. Dependency check: 0 problems. Automatic checks all passed; none set aside. Five source issues recorded (Veach Thms 9.2, 9.3, 9.5; Owen Thm 9.8; He-Owen (12)).",
+  "text": "164d936d8eb02137",
+  "supplier_gaps": "add"
+ }
+}
