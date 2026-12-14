@@ -2,7 +2,7 @@
 
 Reviewers, red-team passes and errata jobs record every mistake they find in a source while checking a roadmap's locators: misprints (slips whose intended meaning is clear), errors (a false statement or proof step) and gaps (a step the source does not justify), each with the roadmap, the board pull request or errata job and the head that reported it. Collected by the board sync from the `## Source issues` sections of review, red-team and errata comments; the data is in `errata/source-issues.json`.
 
-15390 mistakes recorded on the board: 8630 misprints, 4065 errors, 2180 gaps, 515 unparsed bullets.
+15398 mistakes recorded on the board: 8636 misprints, 4066 errors, 2181 gaps, 515 unparsed bullets.
 Errata jobs have read the cited sources of 60 roadmaps; in those of 2 they found no mistake.
 The explorer's register (to 2026-10-21) holds 15335 more, kept in `errata/explorer/`: 1525 awaiting review, 13582 confirmed, 228 rejected.
 
@@ -4888,6 +4888,7 @@ The explorer's register (to 2026-10-21) holds 15335 more, kept in `errata/explor
 - **Misprint** at §1.3, printed page 5: the source says the generic shrinkers are indexed by j = 1, …, k; it should be j = 1, …, n, as in CMS2023 Definition 1.8(3); affects nothing. Found by MeanCurvatureFlowDictionary (#34346 at 7dc0a99, 2026-12-14, claude fable).
 - **Misprint** at §1.3, printed page 5: the source says the index range of the generic shrinkers as j = 1, …, k; it should be j = 1, …, n; affects nothing. Found by MeanCurvatureFlowDictionary (#34489 at 0df5a34, 2026-12-14, claude fable).
 - **Misprint** at §1.3, printed page 5, the display defining the generic shrinkers: the source says the index runs over j = 1, …, k; it should be j = 1, …, n, as the sequel CMS2023 writes in Definition 1.8(3); affects nothing. Found by MeanCurvatureFlowDictionary (#34489 at 6376642, 2026-12-14, claude fable).
+- **Misprint** at §1.3, printed page 5, the display defining the generic shrinkers: the source says the cylinder index runs over j = 1, …, k; it should be j = 1, …, n, as CMS2023 Definition 1.8(3) writes; affects nothing. Found by MeanCurvatureFlowDictionary (#34489 at 8ae4fa6, 2026-12-14, claude fable).
 
 ## CD14
 
@@ -5102,7 +5103,10 @@ The explorer's register (to 2026-10-21) holds 15335 more, kept in `errata/explor
 
 ## CDS2023
 
+- **Gap** at §2.2, item (1), printed page 6: the source says the varifolds have locally bounded first variation and normal mean curvature; it should be also say the first variation has no singular part, without which a static disc qualifies; affects nothing. Found by MeanCurvatureFlowDictionary (#34489 at 8ae4fa6, 2026-12-14, claude fable).
+- **Misprint** at §2.3, after Proposition 2.1, printed page 7: the source says F′ is the complement of F; it should be the closure of the complement; affects nothing. Found by MeanCurvatureFlowDictionary (#34489 at 8ae4fa6, 2026-12-14, claude fable).
 - **Misprint** at §2.3, printed page 7: the source says F′ is the complement of F and takes its level set flow; it should be the closure of the complement; affects nothing. Found by MeanCurvatureFlowDictionary (#34346 at 7dc0a99, 2026-12-14, claude fable).
+- **Misprint** at §2.3, the displays after Proposition 2.1, printed page 7: the source says M(t) is the set of pairs (x, t) in ℝⁿ⁺¹ with x in the boundary of the flow; it should be the set of x with (x, t) in that boundary; affects nothing. Found by MeanCurvatureFlowDictionary (#34489 at 8ae4fa6, 2026-12-14, claude fable).
 - **Misprint** at §2.4, before the definition of the density ratio, printed page 8: the source says the source bounds the scale by the square root of T₀ − t₀, which is negative; it should be t₀ − T₀; affects nothing. Found by MeanCurvatureFlowDictionary (#34489 at 6376642, 2026-12-14, claude fable).
 
 ## CDT
@@ -5916,6 +5920,8 @@ The explorer's register (to 2026-10-21) holds 15335 more, kept in `errata/explor
 
 ## CHHW2022
 
+- **Misprint** at the introduction, the paragraph before Definition 1.16: the source says K′ is the complement of the compact domain K; it should be the closure of the complement, since level set flows start from closed sets; affects nothing. Found by MeanCurvatureFlowDictionary (#34489 at 8ae4fa6, 2026-12-14, claude fable).
+- **Misprint** at §1.6, the paragraph before display (20), printed page 15: the source says K′ is the complement of the compact domain K; it should be the closure of the complement, since a level set flow starts from a closed set; affects nothing. Found by MeanCurvatureFlowDictionary (#34489 at 8ae4fa6, 2026-12-14, claude fable).
 - **Misprint** at §2, equation (35), printed page 22: the source says the backward heat kernel has the factor 1/(4π(t₀ − t)); it should be (4π(t₀ − t))^(−n/2), as in CCMS2020 (2.1); affects nothing. Found by MeanCurvatureFlowDictionary (#34346 at 3f1f97a, 2026-12-14, claude fable).
 
 ## Childs-Goldstone
@@ -6914,6 +6920,7 @@ The explorer's register (to 2026-10-21) holds 15335 more, kept in `errata/explor
 - **Misprint** at Example 3.21: the source says the source drops the shrinking sphere when its mean curvature reaches H_th; it should be H_trig, by Definition 3.17(ii) and (iv); affects nothing. Found by MeanCurvatureFlowDictionary (#34489 at 0df5a34, 2026-12-14, claude fable).
 - **Error** at Example 3.21: the source says the sphere vanishing once its mean curvature reaches H_th is a weak surgery flow; it should be vanish at H_trig, since Definition 3.17(ii) and (iv) require H_trig and |H| > H_th; affects nothing. Found by MeanCurvatureFlowDictionary (#34489 at 6376642, 2026-12-14, claude fable).
 - **Error** at Example 3.21: the source says the shrinking sphere dropped when its mean curvature reaches H_th is a weak surgery flow; it should be dropped at H_trig, as items (ii) and (iv) of Definition 3.17 require; affects a stated result. Found by MeanCurvatureFlowDictionary (#34489 at 6376642, 2026-12-14, claude fable).
+- **Error** at Example 3.21: the source says the sphere that vanishes once its mean curvature reaches H_th is a weak surgery flow; it should be vanish at H_trig, as its Definition 3.17 requires; affects nothing. Found by MeanCurvatureFlowDictionary (#34489 at 8ae4fa6, 2026-12-14, claude fable).
 - **Error** at Example 3.21, printed page 16: the source says the sphere that vanishes when its mean curvature reaches the thick curvature is a weak surgery flow; it should be the trigger curvature, by Definition 3.17(ii) and (iv); affects nothing. Found by MeanCurvatureFlowDictionary (#34346 at 7dc0a99, 2026-12-14, claude fable).
 
 ## danilov1978
@@ -10460,6 +10467,7 @@ The explorer's register (to 2026-10-21) holds 15335 more, kept in `errata/explor
 - **Misprint** at §2, before display (2): the source says U′ is the complement of U; it should be the closure of the complement, since the level set flow starts from closed sets; affects nothing. Found by MeanCurvatureFlowDictionary (#34489 at 6376642, 2026-12-14, claude fable).
 - **Gap** at §2, before display (2), page 3: the source says the level set flow of the complement of the region, an open set; it should be the closure of the complement; affects nothing. Found by MeanCurvatureFlowDictionary (#34489 at 0df5a34, 2026-12-14, claude fable).
 - **Misprint** at §2, before display (2), printed page 3: the source says U′ is the complement of U and takes its level set flow; it should be the closure of the complement, a closed set; affects nothing. Found by MeanCurvatureFlowDictionary (#34346 at 7dc0a99, 2026-12-14, claude fable).
+- **Misprint** at §2, the paragraph before display (2): the source says U′ is the complement of U; it should be the closure of the complement, for the same reason; affects nothing. Found by MeanCurvatureFlowDictionary (#34489 at 8ae4fa6, 2026-12-14, claude fable).
 
 ## hesselholt-cusp-polytopes
 
