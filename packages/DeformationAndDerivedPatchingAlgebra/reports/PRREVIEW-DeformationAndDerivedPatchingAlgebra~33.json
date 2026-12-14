@@ -1,0 +1,27 @@
+{
+ "review": {
+  "status": "accepted",
+  "reviewer": "independent-review-PRREVIEW-DeformationAndDerivedPatchingAlgebra~33",
+  "head": "7a67de5b983bdef41cd98a8ffef677b2f4adbbbf",
+  "pr": 3027,
+  "folder": "DeformationAndDerivedPatchingAlgebra",
+  "date": "2026-12-14",
+  "findings": 0,
+  "blocking": 0,
+  "corrections": 1,
+  "format_notes": 2,
+  "notes": "incremental re-review of 49 changed lines since 9b33c79: the change is the merge of main (generated PROGRESS.md and STATUS.md, identical to main's); README.md and Suggested.lean unchanged, pins unchanged. Checked: previous report had no finding (two format notes carried); the README statements the changed pages cite (3.1 regular-element reduction and associated-prime bound, 7.3 uniqueness) recomputed on instances; 5 pinned declarations opened; resolver leads checked (one renamed Tau Ceti name, small correction C01); none of the 15 seeded targets lies in a changed line; three-way merges with #5277, #5289, #5417 clean in this README; outside-folder changes all in the pull request's own folders; depcheck 0 problems; all automatic checks passed; Suggested.lean elaborates with 18 sorry warnings only; description's sentence on this folder agrees with the head.",
+  "text": "1bbe4050747edad1",
+  "supplier_gaps": "add",
+  "carried": {
+   "from": "7a67de5b983bdef41cd98a8ffef677b2f4adbbbf",
+   "head": "89b6d51903a61750479ebddac2f7467861ffa006",
+   "findings": 1,
+   "lines": 4,
+   "folders": [
+    "DeformationAndDerivedPatchingAlgebra"
+   ],
+   "corrections": true
+  }
+ }
+}
