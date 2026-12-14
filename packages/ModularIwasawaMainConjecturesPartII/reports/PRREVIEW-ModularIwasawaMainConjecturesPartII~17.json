@@ -1,0 +1,28 @@
+{
+ "review": {
+  "status": "accepted",
+  "reviewer": "independent-review-PRREVIEW-ModularIwasawaMainConjecturesPartII~17",
+  "head": "279a23c1871475cbd4dfea14b843c6c6ed0b3f86",
+  "pr": 4629,
+  "folder": "ModularIwasawaMainConjecturesPartII",
+  "date": "2026-12-14",
+  "findings": 0,
+  "blocking": 0,
+  "corrections": 1,
+  "format_notes": 2,
+  "notes": "incremental re-review of 96 changed lines since e08abbd. All 96 lines come from the merge of main into the branch; against main the folder still differs in one contract sentence. Checked: the reworked route of §7.8 (recomputed over a DVR, against Kato 15.15), the new §8.7a against Kato 14.2-14.5, 14.13 and 17.13, the repointed citations (KatoEulerSystems §§0.0, 4.2, 4.4, 5.1, 5.3, 7.2, 7.3a, 7.9; ModularIwasawaMainConjectures §§0.3, 3.9; EllipticCurveModularityPartII §6.0e; NonordinaryCMSpecialValues §2.6), all found and stating what is used. Of the seeded sample only §2.1 lies in a changed passage (its Needs line). Automatic checks all passed; dependency check 0 problems; Suggested.lean elaborates with no output (no declarations). The previous review had no finding; its two format notes are carried. One small correction on untouched text: §8.7a and KatoEulerSystems §§7.3 and 7.9 rest on each other in order, with no logical circle.",
+  "text": "3b5ff87d827e0f50",
+  "supplier_gaps": "add",
+  "carried": {
+   "from": "279a23c1871475cbd4dfea14b843c6c6ed0b3f86",
+   "head": "edd681081a0249c45c99fddd391263310e547fe8",
+   "findings": 1,
+   "lines": 10,
+   "folders": [
+    "ModularIwasawaMainConjecturesPartII"
+   ],
+   "corrections": true,
+   "onto": "e97f508f8953f8ab455f22ee22a5c04d54b661f1"
+  }
+ }
+}
