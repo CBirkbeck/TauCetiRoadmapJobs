@@ -2,7 +2,7 @@
 
 Reviewers, red-team passes and errata jobs record every mistake they find in a source while checking a roadmap's locators: misprints (slips whose intended meaning is clear), errors (a false statement or proof step) and gaps (a step the source does not justify), each with the roadmap, the board pull request or errata job and the head that reported it. Collected by the board sync from the `## Source issues` sections of review, red-team and errata comments; the data is in `errata/source-issues.json`.
 
-15405 mistakes recorded on the board: 8641 misprints, 4067 errors, 2181 gaps, 516 unparsed bullets.
+15406 mistakes recorded on the board: 8642 misprints, 4067 errors, 2181 gaps, 516 unparsed bullets.
 Errata jobs have read the cited sources of 60 roadmaps; in those of 2 they found no mistake.
 The explorer's register (to 2026-10-21) holds 15335 more, kept in `errata/explorer/`: 1525 awaiting review, 13582 confirmed, 228 rejected.
 
@@ -12339,6 +12339,10 @@ The explorer's register (to 2026-10-21) holds 15335 more, kept in `errata/explor
 - **Misprint** at Lemma 8.2 proof, p. 533 (KervaireMilnor line 1089): the source says the obstruction groups use the undefined pair (H,L); it should be amended to use the domain pair (K,L); affects the proof. Found by HomotopySpheres (ERRATA-HomotopySpheres at fb7c47e, 2026-10-23, codex gpt-6-astra).
 - **Misprint** at Lemma 8.2 proof, p. 533 (KervaireMilnor line 1091): the source says the pulled-back cross term adds the two degree-k classes; it should be amended to take their cup product, a degree-2k class; affects the proof. Found by HomotopySpheres (ERRATA-HomotopySpheres at fb7c47e, 2026-10-23, codex gpt-6-astra).
 - **Misprint** at Theorem 5.1 proof, p. 518 (KervaireMilnor line 567): the source says the reduction to torsion middle homology is attributed to 5.6; it should be amended to cite Lemma 5.7, which performs the free-rank reduction; affects the proof. Found by HomotopySpheres (ERRATA-HomotopySpheres at fb7c47e, 2026-10-23, codex gpt-6-astra).
+
+## Kha26
+
+- **Misprint** at §2.1, printed p. 7: the source says a quotient is convex cocompact if the closed unit neighbourhood of its convex core is compact, which an empty core satisfies; it should be ask the core to be nonempty; affects nothing. Found by HigherTeichmullerTheoryDictionary (#34554 at 0b4a961, 2026-12-14, claude fable).
 
 ## Khare–Thorne (cited as KT; arXiv manuscript, title not given in the reports)
 
