@@ -1,0 +1,17 @@
+{
+ "review": {
+  "status": "needs_changes",
+  "reviewer": "independent-review-PRREVIEW-ComprehensiveGroebnerSystemsAndCovers~1",
+  "head": "51d19a13968bffbd86f960502e51c5e72a163d87",
+  "pr": 6142,
+  "folder": "ComprehensiveGroebnerSystemsAndCovers",
+  "date": "2026-12-14",
+  "findings": 1,
+  "blocking": 1,
+  "corrections": 3,
+  "format_notes": 3,
+  "notes": "Full review. All ten sampled sections recomputed (adversarial table with values); Wibmer arXiv:math/0608019v1 and Montes-Wibmer 2010 read at their locators, Weispfenning 1992 paywalled and not read; 17 library declarations opened at the pins; GroebnerGeometry 1.11-1.12 resolved at this head; dependency check 0 problems; Suggested.lean elaborates with sorry warnings only; one-tactic probe closes none of the three theorems. Finding: Layer 4 plans an executable checker (implementation). Automatic check on pull-request numbers in the reference list kept as a format note.",
+  "text": "3b3fc03ee014554d",
+  "supplier_gaps": "add"
+ }
+}
