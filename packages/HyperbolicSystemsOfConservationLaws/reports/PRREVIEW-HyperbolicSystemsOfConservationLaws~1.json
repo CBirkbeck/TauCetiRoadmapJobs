@@ -1,0 +1,17 @@
+{
+ "review": {
+  "status": "needs_changes",
+  "reviewer": "independent-review-PRREVIEW-HyperbolicSystemsOfConservationLaws~1",
+  "head": "5f7414a8b7e68b24c3b45d4c039077f40dd92eba",
+  "pr": 5757,
+  "folder": "HyperbolicSystemsOfConservationLaws",
+  "date": "2026-12-14",
+  "findings": 4,
+  "blocking": 4,
+  "corrections": 7,
+  "format_notes": 1,
+  "notes": "Full review. Every statement recomputed (adversarial table, 28 rows); all 27 Lean theorems read against the README, elaborated (27 sorry warnings only) and probed with one tactic (none closes). Supplier citations resolved on main (27 rows): FiniteVolumeSchemesAndHyperbolicSystems 9.4 and CompressibleEulerEquations 7.1 do not cover two uses (R01, R02); the 14 copied definitions are verbatim. Seeded sample of 15 sections: only 9.2 could be read against its source (Bianchini-Bressan, arXiv v1, Theorem 1); the others are paywalled or blocked and are listed under Not verifiable. Automatic checks all passed; dependency check 0 problems; two citation leads and three binder leads set aside as false positives.",
+  "text": "8a5cc4fdf7680993",
+  "supplier_gaps": "add"
+ }
+}
