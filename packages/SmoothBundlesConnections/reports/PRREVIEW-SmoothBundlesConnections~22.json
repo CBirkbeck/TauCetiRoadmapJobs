@@ -1,0 +1,17 @@
+{
+ "review": {
+  "status": "accepted",
+  "reviewer": "independent-review-PRREVIEW-SmoothBundlesConnections~22",
+  "head": "36aec1b7930d12e17d34d5b146522217d9140afe",
+  "pr": 4352,
+  "folder": "SmoothBundlesConnections",
+  "date": "2026-12-14",
+  "findings": 0,
+  "blocking": 0,
+  "corrections": 1,
+  "format_notes": 0,
+  "notes": "incremental re-review of 70 changed lines since 22651bd: a merge of main brought one changed citation (B2.4 Needs: DifferentialGeometry 5.5a) and the generated PROGRESS.md and STATUS.md; the citation was resolved against DifferentialGeometry 5.5a and 12.4 and the pinned riemannianVolume; folder differs from main by one word (moment -> momentum), title and description still true; no change outside the pull request's own folders. Seeded sample falls in no changed passage. Automatic checks all passed; Suggested.lean elaborates with 7 sorry warnings and no error; dependency check 0 problems. Previous small correction C01 (stale Tau Ceti file pointers, text shared with main) carried, not blocking.",
+  "text": "3d6dc70ee1a5ede4",
+  "supplier_gaps": "add"
+ }
+}
