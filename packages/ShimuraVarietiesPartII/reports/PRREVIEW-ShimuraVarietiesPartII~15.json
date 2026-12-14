@@ -1,0 +1,17 @@
+{
+ "review": {
+  "status": "accepted",
+  "reviewer": "independent-review-PRREVIEW-ShimuraVarietiesPartII~15",
+  "head": "bdfdddf970240ac3437fc642177777f26aa42da4",
+  "pr": 4856,
+  "folder": "ShimuraVarietiesPartII",
+  "date": "2026-12-14",
+  "findings": 0,
+  "blocking": 0,
+  "corrections": 0,
+  "format_notes": 0,
+  "notes": "incremental re-review of 8 changed lines since 37fb632. Checked: the three citations re-pointed from AlgebraicModuliForArithmeticGeometry §7.10.3 to §7.10.5 against that unit at this head (it states what §6.3 uses; D01 resolved); the removal of the closing sentence of Scope and ownership (previous C01 repaired); the description against the head (previous C02 repaired). Seeded sample: only §6.3 falls in the changed passages; KZ Proposition 5.2.3, Corollary 5.2.7 and the proof of Proposition 5.3.5 read at their locators. Automatic checks all passed; dependency check 0 problems; Suggested.lean elaborates with no output and declares nothing.",
+  "text": "b67b94702e071ef1",
+  "supplier_gaps": "add"
+ }
+}
