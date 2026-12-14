@@ -1,0 +1,32 @@
+{
+ "review": {
+  "status": "accepted",
+  "reviewer": "independent-review-PRREVIEW-AdicCoefficientsAndComparisons~7",
+  "head": "f4a0a3a366f1d503cc0c4b4f3ac1830eaf263a6f",
+  "pr": 4629,
+  "folder": "AdicCoefficientsAndComparisons",
+  "date": "2026-12-14",
+  "findings": 0,
+  "blocking": 0,
+  "corrections": 3,
+  "format_notes": 2,
+  "notes": "incremental re-review of 0 changed lines since 0c812c7. Checked: the title and the description's entry for this roadmap against the folder's change and the head (section counts L0-L5, the move of SchemeSupport.adic to L2.11, the Needs lines of L2.10, L3.5 and L4.2, 87 READMEs changed, no file outside the roadmap folders); the previous review's three small corrections and two format notes, all still standing and non-blocking; the merge base against the head (no layer or declaration removed); the pinned Tau Ceti declarations of C03; EtaleCohomologyFoundations 0.8 on main. Seeded sample (2.1-2.9): no changed passage falls in it. Automatic checks all passed; dependency check 0 problems; Suggested.lean elaborates with three sorry warnings only. Not reproduced: the description's check_sections.py figures.",
+  "text": "8d9299df7bd356b1",
+  "supplier_gaps": "add",
+  "carried": {
+   "from": "f4a0a3a366f1d503cc0c4b4f3ac1830eaf263a6f",
+   "head": "b1f845ea2d991f15ff98ac1775e23c2672c36c86",
+   "findings": 3,
+   "lines": 115,
+   "folders": [
+    "AdicCoefficientsAndComparisons"
+   ],
+   "corrections": true,
+   "onto": "fb2ff4d4ba835bf153c904c471695d660c7cf99e"
+  },
+  "rewrote": {
+   "from": "b2ed1f290d6fdcae",
+   "to": "3eccbe21fcbc8e33"
+  }
+ }
+}
