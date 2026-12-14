@@ -133,7 +133,7 @@ licence_class = "open-repository"
 status = "certified"
 accessed = "2026-12-14"
 version_note = "arXiv v5 read; published in Geometry & Topology 21 (2017); locators are to arXiv v5"
-cited_for = ["parabolic indexing P_Theta, transverse and compatible pairs, P_Theta^- conjugate to P_iota(Theta) (§3.1)", "Cartan projection, non-archimedean remark (§3.2)", "the Cartan-projection inequality (§4.1)", "Anosov implies the Cartan-projection form (§4.3)", "transverse dynamics-preserving boundary maps (§4.2)"]
+cited_for = ["parabolic indexing P_Theta, transverse and compatible pairs, P_Theta^- conjugate to P_iota(Theta) (§3.1)", "Cartan projection, non-archimedean remark (§3.2)", "the Cartan-projection inequality, and Remarks 1.6(a) for the non-archimedean clause (§4.1)", "Anosov implies the Cartan-projection form (§4.3)", "transverse dynamics-preserving boundary maps (§4.2)"]
 
 [[source]]
 id = "KLP17"
