@@ -2,7 +2,7 @@
 
 Reviewers, red-team passes and errata jobs record every mistake they find in a source while checking a roadmap's locators: misprints (slips whose intended meaning is clear), errors (a false statement or proof step) and gaps (a step the source does not justify), each with the roadmap, the board pull request or errata job and the head that reported it. Collected by the board sync from the `## Source issues` sections of review, red-team and errata comments; the data is in `errata/source-issues.json`.
 
-15330 mistakes recorded on the board: 8595 misprints, 4051 errors, 2172 gaps, 512 unparsed bullets.
+15332 mistakes recorded on the board: 8595 misprints, 4053 errors, 2172 gaps, 512 unparsed bullets.
 Errata jobs have read the cited sources of 60 roadmaps; in those of 2 they found no mistake.
 The explorer's register (to 2026-10-21) holds 15335 more, kept in `errata/explorer/`: 1525 awaiting review, 13582 confirmed, 228 rejected.
 
@@ -11851,6 +11851,11 @@ The explorer's register (to 2026-10-21) holds 15335 more, kept in `errata/explor
 ## kaletha-rigid
 
 - **Error** at Corollary 5.4, p. 34: the source says the left kernel of the pairing of `H¹(u → W, Z → G)` with `π₀(Z(Ĝ̄)⁺)` is trivial for all local fields of characteristic zero; it should be asserted on `H¹_sc`, or for p-adic F or tori only (over `ℝ`, `SU(2)` with `Z = 1` has two classes and a trivial dual group); affects a stated result. Found by LanglandsParametersAndPacketsDictionary (#34286 at 973f70b, 2026-12-14, claude fable).
+- **Error** at Corollary 5.4, p. 34: the source says the left kernel of the pairing of `H¹(u → W, Z → G)` with `π₀(Z(Ĝ̄)⁺)` is trivial for every local field of characteristic zero; it should be asserted on `H¹_sc`, or for p-adic F or tori only; affects a stated result. Found by LanglandsParametersAndPacketsDictionary (#34286 at d4f8c93, 2026-12-14, claude fable).
+
+## kaletha-rigid-isocrystals
+
+- **Error** at §4.1, p. 13: the source says the quotient of `S_φ` by the image of the identity component of its fixed points in `Ĝ_sc` differs slightly from `S_φ/(S_φ ∩ Ĝ_der)°`; it should be the two subgroups coincide, the preimage's identity component being fixed; affects nothing. Found by LanglandsParametersAndPacketsDictionary (#34286 at d4f8c93, 2026-12-14, claude fable).
 
 ## kannan
 
