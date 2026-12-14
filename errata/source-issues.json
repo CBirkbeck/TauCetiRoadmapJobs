@@ -247723,10 +247723,42 @@
    "reported": "2026-12-14",
    "reporter": "claude fable",
    "comment": "https://github.com/TauCetiProject/TauCetiRoadmapJobs/pull/34373#issuecomment-7711822985"
+  },
+  {
+   "kind": "error",
+   "source": "kaletha-rigid",
+   "locator": "Corollary 5.4, p. 34",
+   "says": "the pairing of `H¹(u → W, Z → G)` with `π₀(Z(Ĝ̄)⁺)` has trivial left kernel for every F",
+   "should": "trivial on `H¹_sc`, the left kernel on `H¹` being the image of `H¹(F, G_sc)`, nontrivial for `SU(2)` over ℝ",
+   "affects": "a stated result",
+   "note": "",
+   "roadmap": "LanglandsParametersAndPacketsDictionary",
+   "job": "RT-LanglandsParametersAndPacketsDictionary~1b",
+   "board_pr": 34373,
+   "head": "a815dee",
+   "reported": "2026-12-14",
+   "reporter": "claude fable",
+   "comment": "https://github.com/TauCetiProject/TauCetiRoadmapJobs/pull/34373#issuecomment-7712339141"
+  },
+  {
+   "kind": "error",
+   "source": "kaletha-rigid-isocrystals",
+   "locator": "§4, p. 13",
+   "says": "the quotient of `S_φ` by the image of `[S_φ ∩ Ĝ_sc]°` differs slightly from `S_φ/[S_φ ∩ Ĝ_der]°` when `Z(G)` is disconnected",
+   "should": "they coincide, the preimage of `S_φ ∩ Ĝ_der` and the fixed points having the same identity component",
+   "affects": "nothing",
+   "note": "",
+   "roadmap": "LanglandsParametersAndPacketsDictionary",
+   "job": "RT-LanglandsParametersAndPacketsDictionary~1b",
+   "board_pr": 34373,
+   "head": "a815dee",
+   "reported": "2026-12-14",
+   "reporter": "claude fable",
+   "comment": "https://github.com/TauCetiProject/TauCetiRoadmapJobs/pull/34373#issuecomment-7712339141"
   }
  ],
- "scanned_to": "2026-12-14T19:49:36Z",
- "updated": "2026-12-14T19:57:00Z",
+ "scanned_to": "2026-12-14T20:08:43Z",
+ "updated": "2026-12-14T20:14:50Z",
  "covered": [
   {
    "job": "ERRATA-TemperleyLieb",
