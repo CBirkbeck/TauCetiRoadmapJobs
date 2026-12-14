@@ -87,3 +87,102 @@ licence_class = "open-repository"
 status = "certified"
 accessed = "2026-11-18"
 cited_for = ["G7"]
+
+[[source]]
+id = "White1999"
+authors = "Brian White"
+title = "Rectifiability of flat chains"
+year = 1999
+venue = "Ann. of Math. (2) 150 (1999), no. 1, 165-184"
+arxiv = "math/9907209v1"
+locator_scheme = "section"
+locator = "§1.1, p. 168"
+url = "https://arxiv.org/abs/math/9907209v1"
+fetched_from = "https://arxiv.org/pdf/math/9907209v1"
+fetched_at = "2026-12-14T21:05:58Z"
+sha256 = "84164025d03f2635e18d6c56667d370845dfbb24744d275b7251ca08e2af0930"
+licence_class = "open-repository"
+status = "certified"
+accessed = "2026-12-14"
+version_note = "arXiv v1, which carries the Annals pagination; §1.1 is on printed page 168"
+cited_for = ["G4d"]
+
+[[source]]
+id = "MarcheseStuvard2018"
+authors = "Andrea Marchese, Salvatore Stuvard"
+title = "On the structure of flat chains modulo p"
+year = 2016
+venue = "Adv. Calc. Var. 11 (2018), no. 3, 309-323"
+doi = "10.1515/acv-2016-0040"
+arxiv = "1607.05138v2"
+locator_scheme = "equation"
+locator = "§2.3, (2.2)-(2.3); §§3.1-3.3, (3.1)-(3.7)"
+url = "https://arxiv.org/abs/1607.05138v2"
+fetched_from = "https://arxiv.org/pdf/1607.05138v2"
+fetched_at = "2026-12-14T21:05:04Z"
+sha256 = "9ae49ea843de09193be753fc9ecbe0d5aa3404153a5f99339cdce695bc7fc646"
+licence_class = "open-repository"
+status = "certified"
+accessed = "2026-12-14"
+version_note = "arXiv v2; sections and equations are cited at its numbering"
+cited_for = ["G4c", "G4e", "G4f", "G4g"]
+
+[[source]]
+id = "DeLellisHirschMarcheseStuvard2020"
+authors = "Camillo De Lellis, Jonas Hirsch, Andrea Marchese, Salvatore Stuvard"
+title = "Regularity of area minimizing currents mod p"
+year = 2019
+venue = "Geom. Funct. Anal. 30(5), 1224-1336 (2020)"
+doi = "10.1007/s00039-020-00546-0"
+arxiv = "1909.05172v3"
+locator_scheme = "theorem"
+locator = "Definitions 1.3 and 7.2, Conjecture 1.5, Corollary 7.3, §3, (4.1)"
+url = "https://arxiv.org/abs/1909.05172v3"
+fetched_from = "https://arxiv.org/pdf/1909.05172v3"
+fetched_at = "2026-12-14T21:04:05Z"
+sha256 = "5f2ac95d05a3497638e517856aad5b9c7ac222dadf2f1c26f3d2ec67218a900e"
+licence_class = "open-repository"
+status = "certified"
+accessed = "2026-12-14"
+version_note = "arXiv v3; definitions, corollaries and equations are cited at its numbering"
+cited_for = ["G4i", "G4k", "G6.7"]
+
+[[source]]
+id = "MarquesNeves2017"
+authors = "Fernando C. Marques, André Neves"
+title = "Existence of infinitely many minimal hypersurfaces in positive Ricci curvature"
+year = 2013
+venue = "Invent. Math. 209 (2017), no. 2, 577-616"
+doi = "10.1007/s00222-017-0716-6"
+arxiv = "1311.6501v2"
+locator_scheme = "section"
+locator = "§2.1"
+url = "https://arxiv.org/abs/1311.6501v2"
+fetched_from = "https://arxiv.org/pdf/1311.6501v2"
+fetched_at = "2026-12-14T21:06:12Z"
+sha256 = "5a54aa731ed050ba081aa68c83736f4e19c766dc78a6292d46797d7530a2d4b9"
+licence_class = "open-repository"
+status = "certified"
+accessed = "2026-12-14"
+version_note = "arXiv v2; §2.1 is cited at its numbering"
+cited_for = ["G4h"]
+
+[[source]]
+id = "Simon2021"
+authors = "Leon Simon"
+title = "A Liouville-type theorem for stable minimal hypersurfaces"
+year = 2021
+venue = "Ars Inveniendi Analytica (2021), Paper No. 5"
+doi = "10.15781/hk9g-zz18"
+arxiv = "2101.06404v2"
+locator_scheme = "theorem"
+locator = "1.9, 1.12, Lemma 2.9"
+url = "https://arxiv.org/abs/2101.06404v2"
+fetched_from = "https://arxiv.org/pdf/2101.06404v2"
+fetched_at = "2026-12-14T21:10:01Z"
+sha256 = "bed1dfa69dade83a28e31b742a07d84f9a60aad94f8d70b17a75c9841c0ac9b7"
+licence_class = "open-repository"
+status = "certified"
+accessed = "2026-12-14"
+version_note = "arXiv v2, the version published open access in Ars Inveniendi Analytica; 1.9 (printed page 3), 1.12 (page 4) and Lemma 2.9 (page 6) are cited at its numbering"
+cited_for = ["G4j", "G6.5a"]
