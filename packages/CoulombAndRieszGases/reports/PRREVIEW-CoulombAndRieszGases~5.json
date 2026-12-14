@@ -1,0 +1,17 @@
+{
+ "review": {
+  "status": "accepted",
+  "reviewer": "independent-review-PRREVIEW-CoulombAndRieszGases~5",
+  "head": "e2d4d1146b5d82f753717b49a29a80609007f1d9",
+  "pr": 5420,
+  "folder": "CoulombAndRieszGases",
+  "date": "2026-12-14",
+  "findings": 0,
+  "blocking": 0,
+  "corrections": 3,
+  "format_notes": 1,
+  "notes": "incremental re-review of 30 changed lines since e81d409: the one changed passage (README §1.7, constants C_m, c_m of the interior expansion) checked against [AS22, Proposition 6.1, (6.4), (6.11)] and [S, (2.5.30)-(2.5.31)] in the sources cache, with five computed rows; previous C01 repaired, C02-C04 and N01 carried over unrepaired (non-blocking), one question repeated; PDE sections 3.2, 5.3, 5.4 resolved on main; dependency check 0 problems; Suggested.lean unchanged, elaborates with sorry the only warning (60); automatic checks: only the form check on proposed names in code font; no change outside the pull request's own folders; title and description agree with the head.",
+  "text": "41859eb9c9df9937",
+  "supplier_gaps": "add"
+ }
+}
