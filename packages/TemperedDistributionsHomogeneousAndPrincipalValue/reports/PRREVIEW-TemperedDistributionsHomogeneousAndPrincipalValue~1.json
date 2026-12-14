@@ -1,0 +1,17 @@
+{
+ "review": {
+  "status": "accepted",
+  "reviewer": "independent-review-PRREVIEW-TemperedDistributionsHomogeneousAndPrincipalValue~1",
+  "head": "d5ba371e342d37889cc6becbc03f7a8859546417",
+  "pr": 5880,
+  "folder": "TemperedDistributionsHomogeneousAndPrincipalValue",
+  "date": "2026-12-14",
+  "findings": 0,
+  "blocking": 0,
+  "corrections": 2,
+  "format_notes": 2,
+  "notes": "Full review. All 14 sampled targets and every headline recomputed (adversarial table, 21 rows; all numerical Checks reproduced by quadrature). Source locators: 0 of 40 checked, Grafakos, Serov, Zayed and Bracewell are all unreadable legally (listed under Not verifiable and flagged to the human reviewers; wording and arrangement not compared). 19 library declarations opened at the pins; no duplication of the pinned Mathlib or Tau Ceti. 4 consumed supplier sections resolved (RieszPotentialTheory 1.2, AutomorphicSpectralTheory 1.6, ThetaSeries 1.1 on main; FourierTransformPositivityInversionAndClassicalPairs 3.3 at its open head) and 7 scope citations. Dependency check: 0 problems. Suggested.lean elaborates with 25 sorry warnings only; one-tactic probe closes none of the 25. One automatic form check set aside as a false positive (section comment over the #check block).",
+  "text": "62d7d2ead150fe05",
+  "supplier_gaps": "add"
+ }
+}
