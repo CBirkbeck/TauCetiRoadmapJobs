@@ -1,0 +1,17 @@
+{
+ "review": {
+  "status": "needs_changes",
+  "reviewer": "independent-review-PRREVIEW-SymmetricFunctions~5",
+  "head": "abb8bafab39c4b7aa9a03efb2ef4d5df04db1d14",
+  "pr": 6060,
+  "folder": "SymmetricFunctions",
+  "date": "2026-12-14",
+  "findings": 2,
+  "blocking": 2,
+  "corrections": 2,
+  "format_notes": 1,
+  "notes": "review of the change against main: 893 changed lines since d091f12. Read and computed every added or changed passage (README 1.6, 1.7, 2.2, 2.5, 3.5, 3.6, 4.8, 5.6, Layer 6, scope and supplier contracts) and the 36 added Lean declarations; adversarial table with computed values for each. Two P2 findings: the Lean statement of MacMahon's box formula now sums over a Fintype instance that is sorry in the PlanePartitions module it imports; section 1.7 names SymmetricPolynomialsAndBinaryForms as a supplier although that roadmap on main consumes SymmetricFunctions 1.4. Sampled targets 2.5, 3.6, 4.8, 6.1, 6.3 lie in the change and were checked; the other ten are untouched. Stanley EC2 has no legal copy: its locators were compared only with the labels of the Axiom formalisation. Elaboration: 29 sorry warnings only; one-tactic probe closed nothing; dependency check 0 problems (it does not see the mutual citation). The failed automatic check on imports is real and is part of the first finding; none set aside.",
+  "text": "fa214d01c0307c33",
+  "supplier_gaps": "add"
+ }
+}
