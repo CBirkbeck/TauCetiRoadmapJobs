@@ -1,0 +1,26 @@
+{
+ "review": {
+  "status": "needs_changes",
+  "reviewer": "independent-review-PRREVIEW-SubadditiveAndMultiplicativeErgodicTheorems~7",
+  "head": "ca3a4caa7a88a7953c0615b35c83d61e78516217",
+  "pr": 6303,
+  "folder": "SubadditiveAndMultiplicativeErgodicTheorems",
+  "date": "2026-12-14",
+  "findings": 2,
+  "blocking": 2,
+  "corrections": 5,
+  "format_notes": 0,
+  "notes": "review of the change against main: 778 changed lines since c5d46a6 (747 added, 31 removed). Checked the 11 new sections (4.4-4.6a, 5.4-5.7, 6.2a, 6.2b) and the changed 4.1, Conventions, Scope and supplier contracts; adversarial pass of 41 statements with computed instances; 4.5a and 4.6a against Avila arXiv:0905.3902v1 (formula (6), Theorem 5, Definition 2, Remark 3, Theorem 6, section 1.4); suppliers HyperbolicDynamicsAndThermodynamicFormalism sections 6.9, 7.8, 7.12, 8.9 (this pull request), EigenvalueAndSingularValueInequalities 5.2 and ProbabilisticAndMetricNumberTheory 4.1 (main); dependency check 24 roadmaps, 102 edges, 0 problems; elaboration 33 sorry warnings, no error; a monoid-cocycle variant of Suggested.lean elaborates; Tau Ceti pin swept for duplicates (cocycle, wedgeNorm, volume-growth subadditivity). Findings: R01 cocycle generality README vs Lean, Tau Ceti has TauCeti.cocycle; R02 5.6 restates the exponential stable set of HyperbolicDynamicsAndThermodynamicFormalism 6.9. One automatic check (pull-request numbers in Prior formalization) and three resolver misses set aside as false positives.",
+  "text": "e97e9025542cf831",
+  "supplier_gaps": "add",
+  "deferred": [
+   {
+    "id": "D01",
+    "severity": "P2",
+    "title": "5.6 defines a second exponential stable set beside HyperbolicDynamicsAndThermodynamicFormalism §6.9",
+    "where": "HyperbolicDynamicsAndThermodynamicFormalism README, Downstream consumers entry (line 1182)",
+    "raised": "PRREVIEW-SubadditiveAndMultiplicativeErgodicTheorems~7"
+   }
+  ]
+ }
+}
