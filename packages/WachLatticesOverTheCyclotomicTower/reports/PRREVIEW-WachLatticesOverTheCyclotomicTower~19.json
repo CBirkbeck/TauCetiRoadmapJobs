@@ -1,0 +1,28 @@
+{
+ "review": {
+  "status": "accepted",
+  "reviewer": "independent-review-PRREVIEW-WachLatticesOverTheCyclotomicTower~19",
+  "head": "ff481428ae341779616727817b9928bc307cb3ac",
+  "pr": 3027,
+  "folder": "RiemannHypothesisForDirichletLFunctions/WachLatticesOverTheCyclotomicTower",
+  "date": "2026-12-14",
+  "findings": 0,
+  "blocking": 0,
+  "corrections": 1,
+  "format_notes": 2,
+  "notes": "incremental re-review of 18 changed lines since 61d121e. Checked: every repointed citation of the filtered comparison against PhiGammaModulesAndIwasawaCohomology §6.0 and §6.4a at this head (9 rows), the remaining §6.0 citations, the filtration formula on Q_p(-1) and on the n = 2 labelling Check, Berger-Wach-2004 Théorème III.4.4 and Corollaire III.4.5 in the source, the pull request's description against the head. Automatic checks all passed; dependency check 0 problems; Suggested.lean (unchanged, no declarations) elaborates with no output. One small correction (a stale pointer to §6.0 in a Check of 6.4), two format notes.",
+  "text": "bb8ce337781b3479",
+  "supplier_gaps": "add",
+  "carried": {
+   "from": "ff481428ae341779616727817b9928bc307cb3ac",
+   "head": "a51df65981e09fdcf04d65a32ad982d78686fe90",
+   "findings": 1,
+   "lines": 2,
+   "folders": [
+    "RiemannHypothesisForDirichletLFunctions/WachLatticesOverTheCyclotomicTower"
+   ],
+   "corrections": true,
+   "onto": "70effe6c107bf060df696948854c3b2e3dd9632d"
+  }
+ }
+}
