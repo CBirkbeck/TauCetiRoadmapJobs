@@ -1,0 +1,28 @@
+{
+ "review": {
+  "status": "accepted",
+  "reviewer": "independent-review-PRREVIEW-PrismaticCohomology~6",
+  "head": "84083f481ba71502708ea04e786e2fb93fc6513c",
+  "pr": 4629,
+  "folder": "PrismaticCohomology",
+  "date": "2026-12-14",
+  "findings": 0,
+  "blocking": 0,
+  "corrections": 2,
+  "format_notes": 0,
+  "notes": "review of the change against main: 4 changed lines since 66d1f26. Checked: the two changed citations (EnhancedDerivedSheaves §E5:spectra-comparison.1 in the Needs line of §2.24 and its supplier row) resolved at this head and state what §2.24 uses; all 7 cross-roadmap citations of the changed lines resolved; BS22 Lemma 8.4 and Lur11 2.2.6–2.2.10 opened; adversarial table with computed values for §2.24; README at the merge base kept layer by layer; the seeded sample does not fall in the changed lines; automatic checks all passed; depcheck 0 problems; Suggested.lean elaborates with sorry warnings only. Two small corrections carried over from the previous review, unrepaired: undeclared AInf.Trace names in the changed lines; untouched-text locator (Lur11 Remark 2.2.7, BS22 pp. 63–64).",
+  "text": "ce54bbe10d5b0c1a",
+  "supplier_gaps": "add",
+  "carried": {
+   "from": "84083f481ba71502708ea04e786e2fb93fc6513c",
+   "head": "0d3b85fe61806c7efd484103476023647307ed7a",
+   "findings": 1,
+   "lines": 4,
+   "folders": [
+    "PrismaticCohomology"
+   ],
+   "corrections": true,
+   "onto": "99f26784c22dc3e205482c7749256b385d319e6d"
+  }
+ }
+}
