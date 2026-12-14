@@ -1,0 +1,17 @@
+{
+ "review": {
+  "status": "accepted",
+  "reviewer": "independent-review-PRREVIEW-UniformWildKernelBounds~29",
+  "head": "8c8e887f47c5d9d10dd94ea141efd14b875f5056",
+  "pr": 3292,
+  "folder": "RiemannHypothesisForDirichletLFunctions/UniformWildKernelBounds",
+  "date": "2026-12-14",
+  "findings": 0,
+  "blocking": 0,
+  "corrections": 2,
+  "format_notes": 0,
+  "notes": "review of the change against main: 100 changed lines since 6f33103. Checked: the class forms (GWcl), (LCcl), (UCcl) against (GW), (LC), (UC) by substitution; both checks of (GWcl) and the failing instance at l = 3 (81 vs 27; 81 = 81 with 17 ramified) recomputed; Sel1 meet B1 = Bd1; 8 supplier citations opened on main (ProfiniteCohomology Conventions and 2.1, ArithmeticGaloisDuality Conventions, R02.4.2, R02.4.4, R02.5.1 with its cocycle form, ClassFieldTheory Layers 5 and 7, HeckeIdealsAndTaylorWilesRelations 4.2a); 7 FormalProof declarations opened. No seeded sample target lies in changed or affected text. Automatic checks all passed; depcheck 0 problems; Suggested.lean elaborates with no message and is unchanged. Two small corrections: the tame-inertia clause of SelZ at v0, and the needs line of 3.15 lacking ProfiniteCohomology.",
+  "text": "5bcbeb5725dd652b",
+  "supplier_gaps": "add"
+ }
+}
