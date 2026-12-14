@@ -1,0 +1,17 @@
+{
+ "review": {
+  "status": "needs_changes",
+  "reviewer": "independent-review-PRREVIEW-QuasipolynomialsAndEhrhartTheory~1",
+  "head": "abb8bafab39c4b7aa9a03efb2ef4d5df04db1d14",
+  "pr": 6060,
+  "folder": "QuasipolynomialsAndEhrhartTheory",
+  "date": "2026-12-14",
+  "findings": 4,
+  "blocking": 4,
+  "corrections": 4,
+  "format_notes": 4,
+  "notes": "Full review. All 15 sampled targets and every page locator of Layers 1-8 (31 locators) checked against EC1 (author's version of 15 July 2011); the unverified page numbers agree with it. Adversarial pass computed on every section (25 table rows). 20 cross-roadmap citations resolved (IntegerHullsAndChvatalGomoryCuts at its open head); 46 library declarations opened at the pins. Dependency check: 0 problems. Suggested.lean elaborates with sorry the only warning; one-tactic probe closes nothing; three missing headline clauses shown statable by elaborated scratch statements. Automatic checks: the choice hits set aside (independence is stated), the letI hit kept as a format note. Findings: GradeBoundedOrder carrier impossible and declined by its supplier; Prop 4.4.1 false over a field where Q does not split under the K-root reading; Lemma 4.5.1 owned by ConeComplexesAndSubdivisions 8.1; two headlines weakened in Suggested.lean. Not opened: Ehrhart 1962, Macdonald 1971, Stanley 1974, Beck-Robins; the printed 2012 edition; 13 of the 14 Axiom file paths.",
+  "text": "fa214d01c0307c33",
+  "supplier_gaps": "add"
+ }
+}
