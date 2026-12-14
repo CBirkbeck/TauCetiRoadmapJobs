@@ -5,12 +5,13 @@
   "head": "d250d9fae973fd13a71a38199ef5c208b725a470",
   "pr": 3336,
   "folder": "TotalCurvatureAndFaryMilnor",
-  "date": "2026-11-30",
+  "date": "2026-12-14",
   "findings": 0,
   "blocking": 0,
   "corrections": 3,
   "format_notes": 3,
-  "notes": "Full review. All 12 sampled targets (1.1-4.4) read against Sullivan (arXiv:math/0606007v2), Petrunin-Zamora Barrera (arXiv:2012.11814v7) and Petrunin-Stadler (arXiv:2203.15137v2) at their locators: 22 of 22 layer locators confirmed, one page slip. Adversarial table with computed values for every target and definition; no false statement found. 26 library declarations opened at the pins. Automatic checks all passed, none set aside; dependency check 0 problems; Suggested.lean elaborates with sorry the only warning; one-tactic probe closes none of the 12 theorems. Primary 1929-1950 papers and the external Lean repositories named in the README were not read. One source gap recorded (Petrunin-Zamora Barrera, proof of Theorem 4.9). The sources service recorded the three fetched texts in the package's sources.toml, which did not exist before.",
-  "text": "0811415bf667db44"
+  "notes": "Full review. All 12 targets and 6 definitions recomputed on degenerate instances with values in the adversarial table; all routes re-derived. Sample: all 12 seeded targets, 22 of 22 source locators read in Sullivan, Petrunin-Zamora Barrera and Petrunin-Stadler (arXiv versions). 13 Mathlib and 17 Tau Ceti declarations opened at the pins. Suggested.lean elaborates with only sorry warnings; simp and rfl probes close none of the 12 theorems; #check of all 18 declarations agrees with the README. Automatic checks all passed; dependency check 0 problems. No overlap with roadmaps on main or open heads. Not verified: the atlas-lean file and other external repositories of the prior-formalization paragraph; the primary papers (cited through secondary sources). One source error recorded (Petrunin-Zamora Barrera, proof of Theorem 4.9).",
+  "text": "0811415bf667db44",
+  "supplier_gaps": "add"
  }
 }
