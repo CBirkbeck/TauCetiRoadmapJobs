@@ -1,0 +1,28 @@
+{
+ "review": {
+  "status": "accepted",
+  "reviewer": "independent-review-PRREVIEW-GaloisRepresentationsOfUnitaryEigenforms~31",
+  "head": "84083f481ba71502708ea04e786e2fb93fc6513c",
+  "pr": 4629,
+  "folder": "ShortGRH/GaloisRepresentationsOfUnitaryEigenforms",
+  "date": "2026-12-14",
+  "findings": 0,
+  "blocking": 0,
+  "corrections": 2,
+  "format_notes": 0,
+  "notes": "review of the change against main: 40 changed lines since 66d1f26. The 20 changed lines repoint layer citations of AutomorphicGaloisRepresentationsPartII to section ids; all 8 new ids and 3 further cited sections were read in the supplier (identical on main and at this head) and state what is used; 27 further supplier headings resolved. Adversarial table with computed values (Hodge-Tate multisets for n=2, the norm character, rank-one Frobenius polynomial). Sampled targets 6.4 and 7.3 contain changed lines (roadmap citations only); the other sampled targets lie in untouched, unaffected text. Automatic checks all passed; depcheck 0 problems; Suggested.lean (no declarations, unchanged) elaborates with no output. Two small corrections carried over unrepaired from the previous review (a missing id AG2.0.4 in the list of results taken; the description's claim that single-section citations are all converted). No record change against the merge base.",
+  "text": "dc47080aefc8a6a5",
+  "supplier_gaps": "add",
+  "carried": {
+   "from": "84083f481ba71502708ea04e786e2fb93fc6513c",
+   "head": "8a7d84d245edaa04fd330d6511c46bc8cb445c37",
+   "findings": 2,
+   "lines": 34,
+   "folders": [
+    "ShortGRH/GaloisRepresentationsOfUnitaryEigenforms"
+   ],
+   "corrections": true,
+   "onto": "daf2b5fa22a06324897ca54100eea41178bb9517"
+  }
+ }
+}
