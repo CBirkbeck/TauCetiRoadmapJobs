@@ -275,8 +275,7 @@ variable {E : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E] {H : Type*} [Top
   {I : ModelWithCorners ℝ E H} {M : Type*} [TopologicalSpace M] [ChartedSpace H M]
   {F : Type*} [NormedAddCommGroup F] [NormedSpace ℝ F]
   {U : M → Type*} [TopologicalSpace (TotalSpace F U)] [∀ x, TopologicalSpace (U x)]
-  [∀ x, AddCommGroup (U x)] [∀ x, Module ℝ (U x)] [∀ x, IsTopologicalAddGroup (U x)]
-  [∀ x, ContinuousConstSMul ℝ (U x)] [FiberBundle F U] [VectorBundle ℝ F U]
+  [∀ x, AddCommGroup (U x)] [∀ x, Module ℝ (U x)] [FiberBundle F U] [VectorBundle ℝ F U]
 
 /-- 5.1: the iterated brackets of a family `𝒳` of vector fields: `iteratedBrackets 𝒳 j` is the set
 of brackets of length `j + 1`, those of length `1` being the fields of `𝒳` and those of length

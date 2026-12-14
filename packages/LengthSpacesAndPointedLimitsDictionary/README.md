@@ -122,8 +122,9 @@ and `Y` are arbitrary metric spaces. *Needs:* Mathlib `Metric.closedBall`, `Metr
 
 API, proved here:
 
-- An `(R, ε)`-approximation restricts to an `(R′, 3ε)`-approximation for every `R′ ≤ R`: a point of
-  `B̄(q, R′ − 3ε)` within `ε` of `f(x)` forces `d(x, p) ≤ R′`.
+- An `(R, ε)`-approximation restricts to an `(R′, 3ε)`-approximation for every `R′ ≤ R`: every
+  point of `B̄(q, R′ − 3ε)` is within `2ε` of some `f(x)` with `x ∈ B̄(p, R)` (within `2ε`, not `ε`,
+  because the closed thickening is an infimum), and this forces `d(x, p) ≤ R′`.
 - Dong–Song's `ε`-pointed approximations take `R = 1/ε` and ask that the whole ball `B(q, 1/ε)`
   lie within `ε` of the image of `B(p, 1/ε)` (Dong–Song, §2.3). Convergence in their sense implies
   convergence in the sense of 1.1, and the converse holds when `Y` is a length space: a point of
@@ -169,15 +170,24 @@ Prove that the following are equivalent for pointed metric spaces `(X_i, p_i)` a
   with `TauCeti.distortion C < ε`, relating every point of `B̄(p_i, R)` to a point of `Y` and every
   point of `B̄(q, R)` to a point of `X_i`.
 
-Route, proved here: (a) gives (c) through the graph of an approximation on the ball together
-with one approximate preimage of each point of `B̄(q, R)`, with distortion at most `3ε`. (c) gives
-(b) through the cross distances `φ(x, y) = inf over (x′, y′) ∈ C of d(x, x′) + η + d(y′, y)` with
-`η = ε/2`, the formula of GromovHausdorffProkhorov 1.4 applied to `C` itself: `φ(p_i, q) ≤ η`, and
-related points are at cross distance at most `η`. That section states the formula for
-correspondences between carriers in `Type`; here its four inequalities are verified directly, for
-any nonempty relation of distortion at most `2η` between metric spaces in any universe: the two
-that move one point are triangle inequalities, and the two that bound `d(x, x″)` or `d(y, y″)` by
-two cross distances use `|d(x′, x‴) − d(y′, y‴)| ≤ 2η` on pairs of `C`. (b) gives (a) by
+**The coupling of a relation** (proved here). Let `X` and `Y` be metric spaces in any universes,
+`η ≥ 0`, and `C ⊆ X × Y` a relation with `|d(x′, x‴) − d(y′, y‴)| ≤ 2η` for all pairs `(x′, y′)` and
+`(x‴, y‴)` of `C`, that is, `TauCeti.distortion C ≤ 2η`. Then the cross distances
+`φ(x, y) = inf over (x′, y′) ∈ C of d(x, x′) + η + d(y′, y)`, with values in `[0, ∞]`, form a metric
+coupling of `X` with `Y` (`TauCeti.IsMetricCoupling`), and `φ(x′, y′) ≤ η` for every `(x′, y′) ∈ C`.
+The two inequalities that move one point are triangle inequalities inside the infimum; the two that
+bound `d(x, x″)` or `d(y, y″)` by two cross distances use the distortion bound on pairs of `C`. For
+the empty relation `φ` is `∞` everywhere. GromovHausdorffProkhorov 1.4 is the case of a
+correspondence between carriers in `Type`.
+
+Route, proved here: (a) gives (c) through the graph of an `(R + ε, ε)`-approximation `f` on its
+ball together with one approximate preimage `x_y` of each point `y` of `B̄(q, R)`, chosen with
+`d(f(x_y), y) ≤ 2ε` (preimages within `ε` need not exist, because the closed thickening is an
+infimum: 1.1, third Check). The relation has distortion at most `5ε`: at most `ε` between two
+pairs of the graph, `3ε` between a pair of the graph and a pair `(x_y, y)`, and `5ε` between two
+pairs `(x_y, y)`, `(x_y′, y′)`; taking `ε/6` in place of `ε` gives the bound `< ε` of (c). (c)
+gives (b) through the coupling of a relation (above), applied to `C` with `η = ε/2`:
+`φ(p_i, q) ≤ η`, and related points are at cross distance at most `η`. (b) gives (a) by
 sending `x` to a point at cross distance less than `ε`: the triangle inequality in the glued space
 bounds the distortion by `2ε`, and a point of `B̄(q, R − 3ε)` is within `2ε` of the image of a
 point of `B̄(p_i, R)`. *Needs:* 1.1; GromovHausdorffProkhorov 1.4 (the formula); Tau Ceti
@@ -196,12 +206,23 @@ Prove (`PointedGHConverges.exists_isometryEquiv`): if `l` is a nontrivial filter
 converges along `l` both to `(Y, q)` and to
 `(Y′, q′)`, with `Y` and `Y′` proper, then there is an isometry `e : Y ≃ Y′` with `e(q) = q′`
 (proved here; Sun–Zhang §2.1 and Mohsen's introduction use it to speak of the tangent cone). Route:
-composing approximations gives, for every `R` and `ε`, maps from `B̄(q, R)` to `Y′` fixing the base
-points with distortion at most `3ε`. Their values lie in compact balls of `Y′`; a limit along an
-ultrafilter (Tau Ceti `TauCeti.exists_isometric_ultrafilter_limit`, on the product of these
-compact balls) is an isometric embedding `f : Y → Y′` with `f(q) = q′`, and symmetrically
-`g : Y′ → Y`. The composite `g ∘ f` maps each compact ball `B̄(q, R)` isometrically into itself,
-hence onto it (Tau Ceti `Isometry.surjective_of_compactSpace`), so `g` and likewise `f` are onto.
+because `l` is nontrivial, for each `n ≥ 1` some index `i_n` has `(n, 1/n)`-approximations `f_n` to
+`(Y, q)` and `f′_n` to `(Y′, q′)`. Sending `y ∈ B̄(q, n − 1/n)` to a point `x_y ∈ B̄(p_(i_n), n)`
+with `d(f_n(x_y), y) ≤ 2/n` (with `x_q = p_(i_n)`; the factor `2` as in the third Check of 1.1) and
+then applying `f′_n` gives maps `h_n` fixing the base points, of distortion at most `6/n` on
+`B̄(q, n − 1/n)` (`5/n` for the first step, `1/n` for the second). On `B̄(q, R)` their values lie,
+for large `n`, in the compact ball `B̄(q′, R + 1)`. Tau Ceti
+`TauCeti.exists_isometric_ultrafilter_limit` takes maps from one pseudometric space into one compact
+metric space whose distances converge along a nontrivial filter, and returns an ultrafilter finer
+than that filter along which the maps converge pointwise to an isometric embedding. Apply it to the
+`h_n` from `A = B̄(q, k)` to `B = B̄(q′, k + 1)` (the constant map `q′` for the finitely many `n` at
+which `h_n` is not defined on `A` or does not map it into `B`), for `k = 1, 2, …`, the first time
+along `atTop` and each later time along the ultrafilter of the previous step: an ultrafilter has no
+strictly finer nontrivial filter, so the ultrafilter stays the same and the limits agree on the
+smaller balls. Together they form an isometric embedding `f : Y → Y′` with `f(q) = q′`, and
+symmetrically `g : Y′ → Y`. The composite `g ∘ f` maps each compact ball `B̄(q, R)` isometrically
+into itself, hence onto it (Tau Ceti `Isometry.surjective_of_compactSpace`), so `g` and likewise `f`
+are onto.
 *Needs:* 1.1; Tau Ceti `TauCeti.exists_isometric_ultrafilter_limit`,
 `Isometry.surjective_of_compactSpace`; Mathlib `ProperSpace`, `IsometryEquiv`.
 
@@ -639,12 +660,14 @@ combinations supported on `σ`, whose direction `T_σ` consists of the finitely 
 on `σ` with sum `0`. A piecewise Riemannian metric is a family `g = (g_σ)` of Riemannian metrics on
 the closed simplices, each `g_σ` a positive definite inner product on `T_σ` at every point of `Δ_σ`
 that is the restriction of a smooth family on an open neighbourhood of `Δ_σ` in its affine span,
-such that for faces `τ ⊆ σ` and points of `Δ_τ` the restriction of `g_σ` to `T_τ` is `g_τ` (BGM,
-§3.3: simplexwise Riemannian metrics on simplicial complexes). The metric is flat when every `g_σ`
-is constant; a flat metric is the piecewise Euclidean structure given by the edge lengths, through
-`⟨e_u − e_w, e_v − e_w⟩ = (ℓ_uw² + ℓ_vw² − ℓ_uv²)/2`. *Needs:* Mathlib `AbstractSimplicialComplex`,
-`ContDiffOn`, `Matrix.PosDef`; Tau Ceti `AbstractSimplicialComplex.Realization`,
-`AbstractSimplicialComplex.StandardSimplex`, `AbstractSimplicialComplex.faceInclusion`.
+such that for faces `τ ⊆ σ` and points of `Δ_τ` the restriction of `g_σ` to `T_τ` is `g_τ`. These
+are the simplexwise Riemannian metrics of BGM, §3.3, which names them in the remark before
+Proposition 3.5 without a definition; this is the roadmap's reading of that term. The metric is flat
+when every `g_σ` is constant; a flat metric is the piecewise Euclidean structure given by the edge
+lengths, through `⟨e_u − e_w, e_v − e_w⟩ = (ℓ_uw² + ℓ_vw² − ℓ_uv²)/2`. *Needs:* Mathlib
+`AbstractSimplicialComplex`, `ContDiffOn`, `Matrix.PosDef`; Tau Ceti
+`AbstractSimplicialComplex.Realization`, `AbstractSimplicialComplex.StandardSimplex`,
+`AbstractSimplicialComplex.faceInclusion`.
 
 **Checks.**
 
@@ -766,14 +789,18 @@ same `Lie^s_q` as `F` for every `s` and `q`; fields tangent to an embedded subma
 
 - The Heisenberg fields on `ℝ³` have `[X₁, X₂] = ∂_z` (Conventions) and step `2` everywhere.
 - `∂_x` and `x^k ∂_y` on `ℝ²` have step `k + 1` on `{x = 0}`, through the bracket of `k` copies of
-  `∂_x` with `x^k ∂_y`, which is `k!·∂_y`, and step `1` elsewhere; the step need not be bounded on
-  `M` (ABB, remark after Definition 3.1).
+  `∂_x` with `x^k ∂_y`, which is `k!·∂_y`, and step `1` elsewhere.
 - A family of smooth fields tangent to a distribution of rank `k < dim M` that is involutive (Tau
   Ceti `TauCeti.IsInvolutiveDistribution`, `TauCeti.IsContMDiffDistribution`) is not
   bracket-generating: all its brackets stay tangent to the distribution.
 - `∂_x` and `φ(x)∂_y`, with `φ = 0` on `x ≤ 0` and `φ(x) = e^(−1/x)` for `x > 0`, are not
   bracket-generating at the points with `x ≤ 0`, where every derivative of `φ` vanishes (ABB,
   Exercise 3.38).
+- The step of a bracket-generating family need not be bounded on `M` (ABB, remark after
+  Definition 3.1): take `∂_x` and `ψ(x)∂_y` on `ℝ²` with `ψ` smooth, vanishing exactly at the
+  integers `m ≥ 1`, to order exactly `m` at `m` (glue `±(x − m)^m` near each `m` by a partition of
+  unity, with signs making `ψ` nonzero in between). Every bracket of length `j + 1 ≥ 2` is `0` or
+  `±ψ^(j)∂_y`, so the step is `m + 1` on `{x = m}` and `1` elsewhere.
 
 ### 5.2 Sub-Riemannian structures
 
@@ -918,9 +945,10 @@ Checks).
 
 ### Examples
 
-The Heisenberg and Grushin structures; `∂_x, x^k∂_y`; involutive distributions; the flat-function
-structure of ABB, Exercise 3.38; Riemannian structures; the line with two origins; the Heisenberg
-group as a proper metric space and its own tangent cone; two disjoint planes.
+The Heisenberg and Grushin structures; `∂_x, x^k∂_y`; `∂_x, ψ(x)∂_y`, of unbounded step; involutive
+distributions; the flat-function structure of ABB, Exercise 3.38; Riemannian structures; the line
+with two origins; the Heisenberg group as a proper metric space and its own tangent cone; two
+disjoint planes.
 
 ### Dependencies
 
