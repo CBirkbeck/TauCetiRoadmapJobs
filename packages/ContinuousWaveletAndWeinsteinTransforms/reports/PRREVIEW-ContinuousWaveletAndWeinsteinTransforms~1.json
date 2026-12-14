@@ -1,0 +1,17 @@
+{
+ "review": {
+  "status": "needs_changes",
+  "reviewer": "independent-review-PRREVIEW-ContinuousWaveletAndWeinsteinTransforms~1",
+  "head": "69726bafa00c878139ca150aea1518735f685f0a",
+  "pr": 6136,
+  "folder": "ContinuousWaveletAndWeinsteinTransforms",
+  "date": "2026-12-14",
+  "findings": 2,
+  "blocking": 2,
+  "corrections": 2,
+  "format_notes": 1,
+  "notes": "Full review. All 15 sampled sections recomputed (closed forms by hand, Layers 2-4 Checks by plain-Python quadrature); every stated theorem and Check holds. Two P2 findings in proof routes: the Volterra kernel bound of 3.3 is false for nu > 1/2, and the Haar route of 1.4 applies Frullani.integral_Ioi_eq to the cosine, whose hypotheses fail. None of the five cited books is legally readable (trial fetches: one paywalled DOI, four not found), so 0 locators were checked against a text. 11 supplier citations resolved on main or at the open head of FourierCosineSineAndHankelTransforms; dependency check 0 problems; Suggested.lean elaborates with 30 sorry warnings only. One automatic check (a section header over #check pins) set aside as a false positive.",
+  "text": "43ac3bd194737696",
+  "supplier_gaps": "add"
+ }
+}
