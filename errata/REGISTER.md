@@ -2,7 +2,7 @@
 
 Reviewers, red-team passes and errata jobs record every mistake they find in a source while checking a roadmap's locators: misprints (slips whose intended meaning is clear), errors (a false statement or proof step) and gaps (a step the source does not justify), each with the roadmap, the board pull request or errata job and the head that reported it. Collected by the board sync from the `## Source issues` sections of review, red-team and errata comments; the data is in `errata/source-issues.json`.
 
-15356 mistakes recorded on the board: 8606 misprints, 4063 errors, 2175 gaps, 512 unparsed bullets.
+15363 mistakes recorded on the board: 8612 misprints, 4063 errors, 2175 gaps, 513 unparsed bullets.
 Errata jobs have read the cited sources of 60 roadmaps; in those of 2 they found no mistake.
 The explorer's register (to 2026-10-21) holds 15335 more, kept in `errata/explorer/`: 1525 awaiting review, 13582 confirmed, 228 rejected.
 
@@ -520,6 +520,7 @@ The explorer's register (to 2026-10-21) holds 15335 more, kept in `errata/explor
 - **Unparsed** (PresentableNCategories, #31142 at 1e468f0, 2026-12-11): Gap** in Gest at Proposition 3.8, p. 26: the source says the two internal Homs agree for every κ-compact C; its proof uses that κ-small limits agree, which needs κ uncountable, and at `ℵ₀` it fails for `Fun(Bℕ, Ani)`; affects a stated result.
 - **Unparsed** (PresentableNCategories, #31142 at 50127b1, 2026-12-11): Gap** in Gest at Proposition 3.8, p. 26: the source says the two internal Homs agree for every κ-compact source; its proof uses that κ-small limits agree, which needs κ uncountable, and at the countable cardinal anima with an endomorphism give a counterexample; affects a stated result.
 - **Unparsed** (LimitsColimitsAndKanExtensions, #31824 at 5078658, 2026-12-12): Misprint** in Kerodon at Def. 7.7.1.1 (tag 05SM): the source says both horizontal arrows of the square are the image of the edge under the source diagram; the lower one should be its image under the target diagram; affects nothing.
+- **Unparsed** (CoarseGeometryOfGroupsDictionary, #34471 at 48da03d, 2026-12-14): Gap** in DK18 at Lemma 11.28, printed page 370: the proof of Part 1 treats one of the two cases of Gromov's inequality as if without loss of generality; the other case gives `4δ`, so the argument proves `4δ`-thin triangles, not `2δ`; affects a stated result.
 
 ## A
 
@@ -4643,6 +4644,10 @@ The explorer's register (to 2026-10-21) holds 15335 more, kept in `errata/explor
 
 - **Gap** at Lemma 2.8 proof, printed p. 12 (BV15 line 551 through line 559): the source says an unspecified coordinate change permits counting in the unchanged height box; it should be a height-controlled projection argument or original-coordinate slicing to retain coefficient-uniform constants; affects the proof; <!-- tauceti-roadmap-review {"agent": "codex", "head": "56072561a6bcdce57c40f78cbac033788c909934", "job": "RT-ExponentialSumsAndCircleMethodPartII~1a", "model": "gpt-6-astra", "worker": "chris-31"} -->. Found by ExponentialSumsAndCircleMethodPartII (#1266 at 5607256, 2026-10-26, codex gpt-6-astra).
 
+## BV25
+
+- **Misprint** at Definition 6.7: the source says the source names the conical point `p` and then states the condition for a point `x`; it should be use one letter; affects nothing. Found by CoarseGeometryOfGroupsDictionary (#34471 at 48da03d, 2026-12-14, claude fable).
+
 ## BW
 
 - **Error** at equation (1.16), internal printed p.12 (BW lines 450–455): the source says finite exponent suffices for two-sided perfect algebraic duality; it should be finite stalks for that duality, excluding an infinite direct sum of 𝔽₂ at a point; affects a stated result. Found by AlgebraicTopologyPartII (#1073 at a8a4623, 2026-10-25, codex gpt-6-astra).
@@ -7390,6 +7395,14 @@ The explorer's register (to 2026-10-21) holds 15335 more, kept in `errata/explor
 - **Gap** at proof of Lemma 5.3, p. 17: the source says the intersection lies in the geometric normalization "as above"; it should be show that each pole-detecting divisor is refined by a flag with a terminal place keeping `T` integral; affects the proof. Found by LogicAndDefinabilityInNumberTheoryPartII (#13165 at 3cfd078, 2026-11-15, claude fable).
 - **Misprint** at proof of Proposition 5.1, p. 16: the source says the source indexes the composite valuations by the rank-one set of geometric prime divisors containing `T`; it should be the set of geometric prime `e`-divisors; affects nothing. Found by LogicAndDefinabilityInNumberTheoryPartII (#13165 at d5abbd4, 2026-11-16, claude fable).
 - **Misprint** at the proof of Proposition 5.1, printed p. 16 (definition of the family of composite valuations): the source says the first valuation ranges over the rank-one set of divisors containing the basis; it should be the geometric prime `e`-divisors; affects nothing. Found by LogicAndDefinabilityInNumberTheoryPartII (#13165 at d5abbd4, 2026-11-16, claude fable).
+
+## DK18
+
+- **Misprint** at Definition 8.9, equation (8.3), printed page 255: the source says the source compares `f ∘ f̄` with the distance function of `Y`; it should be the identity map of `Y`; affects nothing. Found by CoarseGeometryOfGroupsDictionary (#34471 at 48da03d, 2026-12-14, claude fable).
+- **Misprint** at Example 8.6(1), printed page 254: the source says the floor function is `(0, 1)`-coarse Lipschitz; it should be `(1, 1)`-coarse Lipschitz, since no map with unbounded image is `(0, C)`; affects nothing. Found by CoarseGeometryOfGroupsDictionary (#34471 at 48da03d, 2026-12-14, claude fable).
+- **Misprint** at Exercise 11.26, printed page 370: the source says the source's minimum has `(x, z)_p` as middle term, which makes the claim immediate; it should be presumably be `(y, z)_p`; affects nothing. Found by CoarseGeometryOfGroupsDictionary (#34471 at 48da03d, 2026-12-14, claude fable).
+- **Misprint** at Lemma 11.100, printed page 399: the source says the extended inequality with `+ δ`; it should be `− δ`, as its use in Lemma 11.101 shows; affects nothing. Found by CoarseGeometryOfGroupsDictionary (#34471 at 48da03d, 2026-12-14, claude fable).
+- **Misprint** at Lemma 11.27, printed page 370: the source says the proof quotes Lemma 11.22 with `− 2δ` and concludes with `− 3δ` on the wrong side; it should be `dist(p, xy) ≤ (x, y)_p + 2δ` and `(y, z)_p ≤ (x, y)_p + 3δ`; affects nothing. Found by CoarseGeometryOfGroupsDictionary (#34471 at 48da03d, 2026-12-14, claude fable).
 
 ## DKV16
 
