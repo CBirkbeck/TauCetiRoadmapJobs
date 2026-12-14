@@ -1,0 +1,17 @@
+{
+ "review": {
+  "status": "accepted",
+  "reviewer": "independent-review-PRREVIEW-GaugeQuiltFieldTheory~16",
+  "head": "36aec1b7930d12e17d34d5b146522217d9140afe",
+  "pr": 4352,
+  "folder": "GaugeQuiltFieldTheory",
+  "date": "2026-12-14",
+  "findings": 0,
+  "blocking": 0,
+  "corrections": 1,
+  "format_notes": 0,
+  "notes": "incremental re-review of 78 changed lines since 22651bd: the changes come from merging main (eleven Needs lines re-spelt as supplier 'Layer n' citations, generated PROGRESS.md and STATUS.md); the folder's own change against main is still the four-sentence rename. Resolved all 11 changed supplier citations (SmoothBundlesConnections Layers 1-5 at this head, SpinGeometry Layer 4 on main, HamiltonianReduction R5 at this head); recomputed the Checks of 1.2, 1.5 and 2.3 that the changed lines sit under; checked 8 Wehrheim-Woodward locators of the changed lines in the text; read title and description against the head (one small correction: the conflict example for this folder is out of date). Automatic checks passed on this folder; dependency check 0 problems; Suggested.lean elaborates with three sorry warnings only; no change outside the pull request's own folders.",
+  "text": "3d6dc70ee1a5ede4",
+  "supplier_gaps": "add"
+ }
+}
