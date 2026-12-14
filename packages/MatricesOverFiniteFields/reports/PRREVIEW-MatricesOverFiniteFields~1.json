@@ -1,0 +1,17 @@
+{
+ "review": {
+  "status": "needs_changes",
+  "reviewer": "independent-review-PRREVIEW-MatricesOverFiniteFields~1",
+  "head": "abb8bafab39c4b7aa9a03efb2ef4d5df04db1d14",
+  "pr": 6060,
+  "folder": "MatricesOverFiniteFields",
+  "date": "2026-12-14",
+  "findings": 2,
+  "blocking": 2,
+  "corrections": 5,
+  "format_notes": 2,
+  "notes": "Full review. Sample: all 14 sections (1.1-1.5, 2.1-2.3, 3.1-3.6) checked against Stanley EC1 (author's version of 15 July 2011) at 22 locators; every count and identity recomputed in small cases (adversarial table in the report). R01: the proof route of the injective-map count in 3.1 uses the wrong order of summands (formula correct). R02: the successive-Durfee identity of 3.2 is already stated at q = 1/p in ArithmeticStatisticsPartIV 3.3 on main. Suggested.lean elaborates with sorry as the only warning; one-tactic probes run on a copy; the cited Tau Ceti names resolved at the pin; 11 cross-roadmap sections resolved; dependency check 0 problems. Automatic checks: the Fintype-beside-Field hits are real and reported as a format note; none set aside. Not verifiable: Kung 1981, Hall 1938 (paywalled), Macdonald (no legal copy); the Axiom formalization was not compared with Suggested.lean.",
+  "text": "fa214d01c0307c33",
+  "supplier_gaps": "add"
+ }
+}
