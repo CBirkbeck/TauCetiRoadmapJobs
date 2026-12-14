@@ -1,0 +1,17 @@
+{
+ "review": {
+  "status": "accepted",
+  "reviewer": "independent-review-PRREVIEW-FormalLaurentPuiseux~10",
+  "head": "abb8bafab39c4b7aa9a03efb2ef4d5df04db1d14",
+  "pr": 6060,
+  "folder": "FormalLaurentPuiseux",
+  "date": "2026-12-14",
+  "findings": 0,
+  "blocking": 0,
+  "corrections": 3,
+  "format_notes": 3,
+  "notes": "review of the change against main: 71 changed lines since d091f12. Checked: the new sections 5.5 and 6.7, every statement and all seven Checks recomputed on instances (adversarial table with values, including a characteristic-p control and the degenerate degrees); the cited pinned declarations opened (Tau Ceti card_filter_roots_map_le_realAddVal and IsFiniteFace, Mathlib Polynomial.discr, resultant_deriv, Polynomial.aroots); the README at the merge base against the head (7 layers kept, nothing removed, two sections appended); no cross-roadmap citation in the changed sections; ownership against NewtonPolygons, AffineLieAlgebras, FormalLagrangeInversion and the two sibling folders of the pull request; dependency check 0 problems; automatic checks all passed; Suggested.lean unchanged, elaborates with no error or warning. None of the seeded sample's targets lies in the changed or affected passages. Not verifiable: the four locators into Stanley EC2 (no legal copy readable; compared only with a third party's formalisation labels). Small corrections: no References entry for Stanley EC2; the description omits section 5.5; untouched text, four In Tau Ceti names absent at the pin. Three format notes.",
+  "text": "fa214d01c0307c33",
+  "supplier_gaps": "add"
+ }
+}
