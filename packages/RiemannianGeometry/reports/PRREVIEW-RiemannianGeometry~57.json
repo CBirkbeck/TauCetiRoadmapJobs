@@ -1,0 +1,17 @@
+{
+ "review": {
+  "status": "needs_changes",
+  "reviewer": "independent-review-PRREVIEW-RiemannianGeometry~57",
+  "head": "7da0b3f1b3dc20f556d908309cb2c021cbefd15c",
+  "pr": 6212,
+  "folder": "RiemannianGeometry",
+  "date": "2026-12-14",
+  "findings": 2,
+  "blocking": 2,
+  "corrections": 3,
+  "format_notes": 1,
+  "notes": "review of the change against main: 949 changed lines since 5fb24ec. Read the 591 changed lines of this README in full (new R4.10, R5a.4, R5a.5, R5d, R5e; edits to R4.9.6a/b, R5b, R7.9, dependencies, scope, contracts); MinimalSurfaces (358 lines) has its own review. Recomputed 28 statements and Checks; opened 31 Tau Ceti and 3 Mathlib declarations at the pins; resolved 16 supplier citations (HopfRinow L0/L1/L3, SmoothBundlesConnections B2.1/B3.3/B5.0, DifferentialGeometry 2.1/2.2/12.5, GeometricTopology 1.5, PDE A6, GeometricMeasureTheory 7.1-7.3, Varifolds 6.3b, MinimalSurfaces 6.3c-d/7.3). Findings: R5a.4 restates two-sidedness theorems proved in Tau Ceti Immersion/TwoSided.lean; R4.9.6a and GeometricMeasureTheory 7.3 both own the chart comparison of Riemannian perimeter. Seeded sample 1.1-2.3 lies outside the changed passages, which add no source locator. Automatic checks all passed; depcheck 24 roadmaps, 104 edges, 0 problems; Suggested.lean unchanged, elaborates with 30 sorry warnings only.",
+  "text": "96af1a0927e2464a",
+  "supplier_gaps": "add"
+ }
+}
