@@ -1,0 +1,17 @@
+{
+ "review": {
+  "status": "accepted",
+  "reviewer": "independent-review-PRREVIEW-ConjugateFunctionAndFiniteHilbertTransform~1",
+  "head": "5bb1496b82f46bdc17c431e0b620a655daeef33e",
+  "pr": 6095,
+  "folder": "ConjugateFunctionAndFiniteHilbertTransform",
+  "date": "2026-12-14",
+  "findings": 0,
+  "blocking": 0,
+  "corrections": 3,
+  "format_notes": 1,
+  "notes": "Full review. All nine sampled sections (1.1-4.2) recomputed: every identity, Check value and Lean signature re-derived or evaluated numerically (adversarial table, 30 rows). 27 supplier section citations resolved (HilbertTransformOnTheLine at its open head; HilbertTransformAndLittlewoodPaleyTheory, SpecialFunctionsLegendre, SpecialFunctionsEiLiErfIncompleteGamma on main); 8 copied definitions identical; 12 library declarations opened at the pins. Suggested.lean elaborates with 26 sorry warnings only; one-tactic probe closes none; dependency check 0 problems. No source (King, Grafakos, Pichorides) could be read legally: no locator checked against text, wording and arrangement not compared; flagged to the human reviewers. Automatic checks: one form check (a section comment over #check lines) became a format note.",
+  "text": "29e85f0709e72c9a",
+  "supplier_gaps": "add"
+ }
+}
