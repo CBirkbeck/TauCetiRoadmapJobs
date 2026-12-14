@@ -1,0 +1,17 @@
+{
+ "review": {
+  "status": "accepted",
+  "reviewer": "independent-review-PRREVIEW-ConvexityToric~33",
+  "head": "36aec1b7930d12e17d34d5b146522217d9140afe",
+  "pr": 4352,
+  "folder": "SymplecticGeometry/ConvexityToric",
+  "date": "2026-12-14",
+  "findings": 0,
+  "blocking": 0,
+  "corrections": 0,
+  "format_notes": 0,
+  "notes": "incremental re-review of 8 changed lines since 22651bd: four *Needs:* lines (4.1 twice, 4.2, 5.2) now cite DifferentialGeometry 5.5a and Orbifolds 4.1, 4.8, 4.9-4.9c, Layer 5 and Layers 1-5 by their present numbers; the lines equal main's (arrived by merging main). Every citation of the changed lines was opened at this head and states what is used (citation table in the report); three Checks of the changed sections recomputed (Liouville mass 1 and 2, weighted circle 2*pi*c/k and 2*pi*c/k^2, area variation +2*pi*delta). Suggested.lean elaborates with five sorry warnings only; dependency check 0 problems; no change outside the pull request's own folders; previous review had no remarks. Seeded source sample falls in no changed passage, no source opened. Automatic checks: only the three kept anchor lines flagged, set aside as false positives.",
+  "text": "3d6dc70ee1a5ede4",
+  "supplier_gaps": "add"
+ }
+}
