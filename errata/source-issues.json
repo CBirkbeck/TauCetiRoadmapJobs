@@ -247563,10 +247563,42 @@
    "reported": "2026-12-14",
    "reporter": "claude fable",
    "comment": "https://github.com/TauCetiProject/TauCetiRoadmapJobs/pull/34357#issuecomment-7708001513"
+  },
+  {
+   "kind": "error",
+   "source": "kaletha-rigid",
+   "locator": "Corollary 5.4, p. 34",
+   "says": "the pairing of `H¹(u → W, Z → G)` with `π₀(Z(Ĝ̄)⁺)` has trivial left kernel for every local field",
+   "should": "trivial on `H¹_sc`, or for p-adic F or tori, since for `SU(2)` over `ℝ` both classes pair trivially",
+   "affects": "a stated result",
+   "note": "",
+   "roadmap": "LanglandsParametersAndPacketsDictionary",
+   "job": "REV-PKG-LanglandsParametersAndPacketsDictionary",
+   "board_pr": 34373,
+   "head": "a6d98e7",
+   "reported": "2026-12-14",
+   "reporter": "claude fable",
+   "comment": "https://github.com/TauCetiProject/TauCetiRoadmapJobs/pull/34373#issuecomment-7709524818"
+  },
+  {
+   "kind": "gap",
+   "source": "mok-unitary",
+   "locator": "§2.5, p. 36",
+   "says": "both Asai functions are nonzero at `s = 1` by a theorem of Shahidi, without locator or statement of which partial or completed function is meant",
+   "should": "give the theorem and its hypotheses",
+   "affects": "the proof",
+   "note": "",
+   "roadmap": "LanglandsParametersAndPacketsDictionary",
+   "job": "REV-PKG-LanglandsParametersAndPacketsDictionary",
+   "board_pr": 34373,
+   "head": "a6d98e7",
+   "reported": "2026-12-14",
+   "reporter": "claude fable",
+   "comment": "https://github.com/TauCetiProject/TauCetiRoadmapJobs/pull/34373#issuecomment-7709524818"
   }
  ],
- "scanned_to": "2026-12-14T17:32:34Z",
- "updated": "2026-12-14T17:38:58Z",
+ "scanned_to": "2026-12-14T18:25:52Z",
+ "updated": "2026-12-14T18:33:29Z",
  "covered": [
   {
    "job": "ERRATA-TemperleyLieb",
