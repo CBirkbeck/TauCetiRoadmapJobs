@@ -1,0 +1,17 @@
+{
+ "review": {
+  "status": "accepted",
+  "reviewer": "independent-review-PRREVIEW-TurningPointsAndUniformAiryExpansions~5",
+  "head": "e64929a7b0abdb40ee25bc415daebd2705b77d5f",
+  "pr": 3471,
+  "folder": "TurningPointsAndUniformAiryExpansions",
+  "date": "2026-12-14",
+  "findings": 0,
+  "blocking": 0,
+  "corrections": 1,
+  "format_notes": 1,
+  "notes": "incremental re-review of 87 changed lines since 40cef5a. Previous R01 (Liouville-Green theorems cited on the side where f < 0) and N01 repaired. The new route of 6.1-6.2 was recomputed step by step (right end via the three pinned Liouville-Green declarations, opened at the pin with their f > 0 and xi -> infinity hypotheses; left end via the Airy Wronskian coefficients, identities checked algebraically and numerically; bounds on alpha, delta, eta). Four cross-roadmap citations of the changed passages resolved on main. Automatic checks all passed; dependency check 0 problems; Suggested.lean elaborates with 24 sorry warnings and no error; nothing changed outside the folder; pull request text agrees with the head. Seeded sample: 6.1 and 6.2 fall in the change and were recomputed; Olver, Wong and Hall remain unreadable (listed under Not verifiable). One small correction (xi -> infinity missing from one clause of a supplier contract), one format note.",
+  "text": "30e2b6b9a8496e18",
+  "supplier_gaps": "add"
+ }
+}
