@@ -51,8 +51,8 @@ results.
 
 **Layer guide.**
 
-- Layer 1 defines smooth mean curvature flow, its parabolic rescalings, the time-domain classes,
-  the entropy and the Gaussian area it is built from.
+- Layer 1 defines smooth mean curvature flow, its parabolic rescalings, the ancient, eternal and
+  immortal flows, the entropy and the Gaussian area it is built from.
 - Layer 2 defines the self-similar solutions and computes the round models.
 - Layer 3 defines integral Brakke flows and the points and limits used to describe their
   singularities.
@@ -89,7 +89,8 @@ results.
   `TauCeti.boundaryPrincipalCurvatures` lists the principal curvatures for the inward normal
   `TauCeti.inwardUnitNormal` in decreasing order, and `TauCeti.boundaryMeanCurvature` is their
   average H/n: the unit sphere bounding the closed unit ball has all principal curvatures 1 and
-  averaged mean curvature 1, so H = n.
+  averaged mean curvature 1, so H = n (`TauCeti.boundaryPrincipalCurvatures_closedBall` and
+  `TauCeti.boundaryMeanCurvature_closedBall`, for `Metric.closedBall 0 1` with the Euclidean metric).
 - **Parabolic dilations.** For X₀ = (x₀, t₀) ∈ ℝ^N × ℝ and λ > 0, D_(X₀,λ)(x, t) =
   (λ(x − x₀), λ²(t − t₀)), and D_λ = D_((0,0),λ). A family (μ_t)_(t∈I) of measures read in
   dimension n is carried to (D_(X₀,λ)μ)_s = λⁿ · (x ↦ λ(x − x₀))_* μ_(t₀+s/λ²) for
@@ -209,17 +210,25 @@ rescaling of metric families.
 
 ### 1.3 Ancient, eternal and immortal flows
 
-A mean curvature flow, or a family of Radon measures, indexed by an interval I is ancient if I is
-unbounded below, so that I ⊇ (−∞, T) for some T; eternal if I = ℝ; and immortal if I is unbounded
-above (CHHW Definition 1.1; Angenent–Daskalopoulos–Sesum index an ancient flow by (−∞, T), in
-the notation {M_t : −∞ < t < T} of their Definitions 1.2 and 1.3; the expanding flows of
-Chodosh–Daniels-Holgate–Schulze §2.5). No curvature, maximality or noncollapsing condition is part
-of these definitions.
+A mean curvature flow indexed by an interval I is ancient if I is unbounded below, so that
+I ⊇ (−∞, T) for some T; eternal if I = ℝ; and immortal if I is unbounded above (CHHW Definition
+1.1; Angenent–Daskalopoulos–Sesum index an ancient flow by (−∞, T), in the notation
+{M_t : −∞ < t < T} of their Definitions 1.2 and 1.3; the expanding flows of
+Chodosh–Daniels-Holgate–Schulze §2.5). A family (μ_t)_(t∈I) of Radon measures can vanish while I
+goes on, so it is classified with its extinction time T_e = sup{t ∈ I : μ_t ≠ 0} ∈ [−∞, ∞]
+(sup ∅ = −∞): it is ancient if I is unbounded below, eternal if I = ℝ and T_e = ∞, and immortal
+if I is unbounded above and T_e = ∞. These are CHHW's notions for Brakke flows, which they write
+on (−∞, T_e] and call eternal, or immortal, when T_e = ∞ (CHHW §1.1, Corollary 4.5 and Theorem
+6.5). No curvature, maximality or noncollapsing condition is part of these definitions.
 
 *Needs:* 1.1, 1.2.
 
 - Each class is preserved by parabolic similarities, and by restriction to an interval of the same
-  kind.
+  kind; on families of measures, a similarity P(x, t) = (a + λRx, b + λ²t) carries T_e to
+  b + λ²T_e.
+- For a mean curvature flow F of a nonempty manifold M whose measures Hⁿ⌞F_t(M) are Radon (for
+  instance when every slice is a proper embedding), these measures are nonzero at every t ∈ I°, so
+  their T_e is sup I and they lie in the same classes as the flow.
 
 **Checks.**
 
@@ -227,6 +236,10 @@ of these definitions.
   restricting an eternal flow to (−∞, 0) gives an ancient flow.
 - The shrinking sphere restricted to (−1, T) is not ancient.
 - The expanding flow √t Σ of a self-expander (2.4) on (0, ∞) is immortal and not ancient.
+- On I = ℝ, the measures of the shrinking sphere of 2.2 about (a, T) for t < T, continued by 0 for
+  t ≥ T, have T_e = T: the family is ancient and neither eternal nor immortal. The zero family on ℝ
+  has T_e = −∞ and is not eternal either, while the static multiplicity-one plane on ℝ has T_e = ∞
+  and is eternal and immortal. Reading "eternal" as I = ℝ alone would make all three eternal.
 
 ### 1.4 The Colding–Minicozzi entropy
 
@@ -382,9 +395,10 @@ the round neck Sⁿ⁻¹(√(2(n − 1))) × ℝ; the cases j ≤ n − 2 are hi
 but not necks. Lee–Zhu index the same cylinders by the number k = n − j of Euclidean factors
 and print the range k = 0, …, n (Lee–Zhu, before Definition 2.3); their last case is S⁰ of
 radius 0, degenerate, so the matching range is 0 ≤ k ≤ n − 1. Their footnote 3, on their
-notation for these cylinders after Definition 2.3, gives their reason for counting the Euclidean
-factors. The hyperplane is not a generalized cylinder. CCMS2021 prints the index range as
-j = 1, …, k on page 5; the range is j = 1, …, n.
+notation for these cylinders after Definition 2.3, gives the reason for counting the Euclidean
+factors: for the structure of the singular set, the Euclidean factors count for more. The hyperplane
+is not a generalized cylinder. CCMS2021 prints the index range as j = 1, …, k on page 5; the range
+is j = 1, …, n.
 
 *Needs:* 1.4, 1.5, 2.1, 2.2; Mathlib `MeasureTheory.Measure.euclideanHausdorffMeasure`.
 
@@ -612,7 +626,7 @@ t₀ > inf I. A tangent flow at X₀ is an integral Brakke flow that is the limi
 domains) of D_(X₀,λ_j)𝓜 for some sequence λ_j → ∞ (Colding–Minicozzi §0, page 3; CHHW §2,
 page 22; Daniels-Holgate Definition 2.7; Lee–Zhu Definition 2.3(3)). A blowdown limit of an
 ancient integral Brakke flow is a limit of D_(λ_j)𝓜 for some λ_j → 0, on (−∞, 0) if the flow is
-defined on (−∞, T) with T finite and on ℝ if it is eternal (CHHW Definition 1.3, there also
+defined on (−∞, T) with T finite and on ℝ if I = ℝ (CHHW Definition 1.3, there also
 called the tangent flow at infinity). Limit flows and special limit flows with moving centres
 (Lee–Zhu Definition 2.3(1)–(2)) and White's blow-up flows (White (flat chains) §4) are recorded variants.
 Existence of tangent flows and their backward self-similarity follow from Huisken's monotonicity
@@ -638,11 +652,18 @@ of type j, for 1 ≤ j ≤ n, if some tangent flow at X has, at every time s < 0
 Hⁿ⌞(√(−s) R C_j) of the multiplicity-one shrinking flow of a rotation R C_j of the generalized
 cylinder of 2.3; times s ≥ 0 are not compared, as in the blowdown comparison of CHHW Definition
 1.4, which also compares only times t < 0. It is a neck for j = n − 1, the neck singularities of
-Lee–Zhu Definition 2.5 and CHHW Definition 1.16, and this roadmap calls it spherical for j = n.
+Lee–Zhu Definition 2.5, and this roadmap calls it spherical for j = n.
 The generic singular points of CMS2023 Definition 1.11(3) and CCMS2021 Definition 1.6 are the
 cylindrical ones. A statement about a cylindrical singular point of a level set flow names the
 Brakke flow it uses, whose support is the level set flow; a level set flow carries no canonical
-one. That the tangent flow at a cylindrical point is unique is a theorem not used here.
+one. CHHW Definition 1.16 is the level-set counterpart of a neck, stated without a tangent flow: the
+evolution of a closed embedded hypersurface bounding a compact region has an inward (outward) neck
+singularity at X if, with 𝓕 and 𝓕′ the level set flows of the region and of the closure of its
+complement (5.4, below), the parabolic rescalings of 𝓕 (of 𝓕′) about X by factors tending to ∞
+converge locally smoothly with multiplicity one to the shrinking solid cylinder
+B̄ⁿ(√(−2(n − 1)s)) × ℝ, s < 0, up to rotation. It carries an inside and an outside and no Brakke flow, so its comparison
+with the necks defined here goes through such a Brakke flow. That the tangent flow at a cylindrical
+point is unique is a theorem not used here.
 
 *Needs:* 2.3, 3.3, 3.5.
 
@@ -834,12 +855,15 @@ comparison principle, cited in CCMS2020 §2.2) is a theorem not stated here.
 Let Γ ⊆ Y × [0, ∞) be closed. A closed set 𝒦 ⊆ Y × [0, ∞) is a weak set flow generated by Γ if
 𝒦(0) = Γ(0), and every classical flow whose track is disjoint from Γ and whose heat boundary is
 disjoint from 𝒦 has its track disjoint from 𝒦 (CCMS2020 §2.3; Chodosh–Daniels-Holgate–Schulze
-§2.1). For a closed set 𝒦 ⊆ Y × ℝ the same condition without the first clause defines a weak set
-flow on the time domain ℝ. A closed set Γ₀ ⊆ Y generates through Γ = Γ₀ × {0}. Two other forms
-are recorded: Hershkovits–White's barrier form (Hershkovits–White (avoidance) Definitions 1–2, with a
-starting time) and Ilmanen's set-theoretic subsolutions (Ilmanen's lectures, Lecture 2, printed page
-17); Hershkovits–White (avoidance) Theorem 17 relates them, and their agreement with the heat-boundary
-form is a theorem not stated here. Daniels-Holgate Definition 2.14 is Ilmanen's form.
+§2.1). For closed sets Γ, 𝒦 ⊆ Y × ℝ the same condition without the first clause defines a weak set
+flow generated by Γ on the time domain ℝ (CCMS2020 §2.3, after the definition); with Γ = ∅ it asks
+only that every classical flow whose heat boundary misses 𝒦 has its track disjoint from 𝒦, and 𝒦 is
+then a weak set flow on ℝ with no generating set. A closed set Γ₀ ⊆ Y generates through
+Γ = Γ₀ × {0}. Two other forms are recorded: Hershkovits–White's barrier form (Hershkovits–White (avoidance)
+Definitions 1–2, with a starting time) and Ilmanen's set-theoretic subsolutions (Ilmanen's lectures,
+Lecture 2, printed page 17); Hershkovits–White (avoidance) Theorem 17 relates them, and their
+agreement with the heat-boundary form is a theorem not stated here. Daniels-Holgate Definition 2.14
+is Ilmanen's form.
 
 *Needs:* 1.2, 5.1.
 
@@ -923,11 +947,11 @@ theorems not stated here.
 The level set flow of a closed Γ₀ ⊆ ℝⁿ⁺¹ fattens at time t > 0 if F_t(Γ₀) has nonempty
 interior, and is non-fattening if F_t(Γ₀) has empty interior for every t ≥ 0, the time 0 included
 (Chodosh–Daniels-Holgate–Schulze §2.1). It fattens instantly if it fattens at every time in some
-interval (0, ε). For a compact smoothly embedded hypersurface M, the fattening time is the infimum
-of the times t > 0 at which F_t(M) has nonempty interior (Hershkovits–White (non-fattening)
-Definition 1), and the discrepancy time is the infimum of the times t > 0 at which M(t), M′(t) and
-F_t(M) are not all equal, with M bounding the compact region F of 5.4 (Hershkovits–White
-(non-fattening) Definition 2).
+interval (0, ε). The fattening time of a closed Γ₀ is the infimum of the times t > 0 at which
+F_t(Γ₀) has nonempty interior (Hershkovits–White (non-fattening) Definition 1, stated there for a
+compact smoothly embedded hypersurface). For a compact smoothly embedded hypersurface M the
+discrepancy time is the infimum of the times t > 0 at which M(t), M′(t) and F_t(M) are not all
+equal, with M bounding the compact region F of 5.4 (Hershkovits–White (non-fattening) Definition 2).
 
 *Needs:* 5.3, 5.4.
 
@@ -1010,15 +1034,16 @@ from inside and from outside, satisfy B̄_int ∩ U ⊆ K and B̄_ext ∩ U ⊆ 
 `TauCeti.inwardUnitNormal` at q. The predicate reads every real α: for α ≤ 0 the two balls are the
 point p or empty, and the condition holds for every mean-convex domain. A smooth α-Andrews
 flow is a smooth mean curvature flow of mean-convex domains in U all of whose slices are
-α-Andrews in U (Haslhofer–Kleiner (surgery) Definition 1.1; Haslhofer–Kleiner (mean convex) Definition
-1.1). With U = ℝ^N this is the α-noncollapsing of Angenent–Daskalopoulos–Sesum Definition 1.1 and
-Daniels-Holgate Definition 2.15, which ask for balls of radius at least α/H; the two forms agree,
-since a larger tangent ball contains the smaller one at the same point. Angenent–Daskalopoulos–Sesum
-also admit H ≡ 0, the half-space, which the mean-convexity requirement here excludes. A hypersurface M bounding a
-region, mean convex in B(y, 2r), is locally α-noncollapsed in B(y, r) if H > 1/r on M ∩ B(y, r) and
-for x ∈ M ∩ B(y, r) the two tangent balls of radius α/H(x) lie in B(y, 2r) and do not meet
-M ∩ B(y, 2r) except at x (Daniels-Holgate Definition 3.3). Andrews' noncollapsing with interior
-balls only (Andrews Definition 1) is recorded.
+α-Andrews in U (Haslhofer–Kleiner (surgery) Definition 1.1). With U = ℝ^N this is the α-Andrews
+flow of Haslhofer–Kleiner (mean convex) Definition 1.1, which has no open set U, and the
+α-noncollapsing of Angenent–Daskalopoulos–Sesum Definition 1.1 and Daniels-Holgate Definition
+2.15, all of which ask for balls of radius at least α/H; the two forms agree, since a larger
+tangent ball contains the smaller one at the same point. Angenent–Daskalopoulos–Sesum and
+Haslhofer–Kleiner (mean convex) also admit H ≡ 0, the half-space, which the mean-convexity
+requirement here excludes. A hypersurface M bounding a region, mean convex in B(y, 2r), is locally
+α-noncollapsed in B(y, r) if H > 1/r on M ∩ B(y, r) and for x ∈ M ∩ B(y, r) the two tangent balls of
+radius α/H(x) lie in B(y, 2r) and do not meet M ∩ B(y, 2r) except at x (Daniels-Holgate Definition
+3.3). Andrews' noncollapsing with interior balls only (Andrews Definition 1) is recorded.
 
 *Needs:* 6.1; Tau Ceti `TauCeti.inwardUnitNormal` and `TauCeti.IsLocalRiemannianIsometry`;
 Mathlib `Topology.IsEmbedding`.
@@ -1232,7 +1257,8 @@ Daniels-Holgate's condition that 𝓜ⁱ can be written as a δ-graph over 𝓜 
 - Tau Ceti `TauCeti.immersionPrincipalCurvatures`, `TauCeti.IsRegularValue`,
   `TauCeti.scalarRegularSublevelMetric`, `TauCeti.boundaryMeanCurvature`,
   `TauCeti.boundaryPrincipalCurvatures`, `TauCeti.inwardUnitNormal` and
-  `TauCeti.IsLocalRiemannianIsometry`.
+  `TauCeti.IsLocalRiemannianIsometry`; for the ball, `TauCeti.boundaryPrincipalCurvatures_closedBall`
+  and `TauCeti.boundaryMeanCurvature_closedBall`.
 - Mathlib `Topology.IsEmbedding`.
 
 ## Downstream consumers
@@ -1358,6 +1384,10 @@ attribution only.
   `TauCeti.boundaryMeanCurvature`, `TauCeti.IsLocalRiemannianIsometry`: the boundary geometry of a
   domain (6.1, 6.2). The principal curvatures are listed in decreasing order and the mean curvature
   is their average; both are positive for the ball.
+- `TauCeti.boundaryPrincipalCurvatures_closedBall`, `TauCeti.boundaryMeanCurvature_closedBall`: on
+  the boundary of the closed unit ball of a Euclidean space of dimension n + 1 every principal
+  curvature is 1 and, for n ≥ 1, the averaged mean curvature is 1 (conventions); transported to M
+  along j, they are the curvature input of the ball theorem of 6.2.
 
 ### From TauCetiRoadmap.RiemannianGeometry
 
