@@ -1,0 +1,17 @@
+{
+ "review": {
+  "status": "accepted",
+  "reviewer": "independent-review-PRREVIEW-AsymptoticExpansions~24",
+  "head": "e2b381d90fc450fa71a9c39d5d8fa0f35ec5f744",
+  "pr": 3508,
+  "folder": "AsymptoticExpansions",
+  "date": "2026-12-14",
+  "findings": 0,
+  "blocking": 0,
+  "corrections": 0,
+  "format_notes": 0,
+  "notes": "incremental re-review of 8 changed lines since 8925c8a: the previous report had no finding; its C01 (title, 'Both parts' heading) and N01 (no locator for Borel-Ritt in a complete normed space) are repaired. Checked the changed sentence of 1.6 and the new References entry, recomputed the term bound and the parameter case the locator sentence describes, resolved the one cross-roadmap citation beside it (IrregularSingularitiesOfLinearSystems §2.3 at its open head), read the title and description against the head. Seeded sample: only 1.6 falls in the change. Wasow 1985, Theorem 3.1-1, is paywalled and listed as not verifiable. Automatic checks: dependency check 0 problems; elaboration 48 sorry warnings and nothing else; the TeX scan's 19 hits set aside as false positives (indented fenced blocks); nothing changed outside the folder against main.",
+  "text": "14093e080f4a4ea8",
+  "supplier_gaps": "add"
+ }
+}
