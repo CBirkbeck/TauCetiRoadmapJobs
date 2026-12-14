@@ -230,11 +230,11 @@ API, proved here:
 For a group `G` and a finite generating set `S`, the number of ends is
 `e_S(G) = ENat.card ((SimpleGraph.mulCayley S).end)` in `ℕ∞`. Here `SimpleGraph.end` is Mathlib's
 set of ends: compatible choices of a component of the complement of every finite set of vertices.
-`G` is one-ended if `e_S(G) = 1` (DK18, Definitions 9.3, 9.6 and 9.8). DK18's number of ends `η`
-and its set of ends `ϵ` have the same cardinality when either is finite. Both are infinite
-otherwise, and `ENat.card` is then `⊤`. *Needs:* 1.4; Mathlib `SimpleGraph.end`,
-`SimpleGraph.ComponentCompl`, `ENat.card`; Tau Ceti `TauCeti.connected_mulCayley_iff`,
-`TauCeti.fintypeNeighborSetMulCayley`.
+`G` is one-ended if `e_S(G) = 1` for some finite generating set `S` (DK18, Definitions 9.3, 9.6
+and 9.8). DK18's number of ends `η` and its set of ends `ϵ` have the same cardinality when either
+is finite. Both are infinite otherwise, and `ENat.card` is then `⊤`. *Needs:* 1.4; Mathlib
+`SimpleGraph.end`, `SimpleGraph.ComponentCompl`, `ENat.card`; Tau Ceti
+`TauCeti.connected_mulCayley_iff`, `TauCeti.fintypeNeighborSetMulCayley`.
 
 API, proved here:
 
@@ -263,7 +263,8 @@ family `{2, 3}`; the Baumslag–Solitar group `BS(1, 2)`; the free group on two 
 1.1 uses Mathlib's pseudometric spaces. 1.2 uses 1.1. 1.3 uses 1.2 and Tau Ceti's geodesic
 segments. 1.4 uses 1.1, 1.2, Mathlib's generating families, word length, Cayley graphs and graph
 distance, and Tau Ceti's connectivity of Cayley graphs (GraphSymmetryAndCayleyGraphs 3.1). 1.5
-uses 1.4, Mathlib's ends and Tau Ceti's local finiteness of Cayley graphs.
+uses 1.4, Mathlib's ends and Tau Ceti's local finiteness instance for Cayley graphs
+(`TauCeti.fintypeNeighborSetMulCayley`).
 
 ## Layer 2: Cocompact and geometric actions
 
@@ -307,26 +308,26 @@ API, proved here:
 
 Let a group `G` act by isometries on a pseudometric space `X` (Mathlib `IsIsometricSMul G X`). The
 action is *metrically proper* if `{g : g·B ∩ B ≠ ∅}` is finite for every bounded `B ⊆ X`. It is
-*geometric* if it is metrically proper and cobounded (2.1) (DK18, §5.6, the definition of metric
-properness for discrete groups, Definition 5.68, Exercise 5.41 and Example 5.42). DK18's
-Definition 5.68 says "properly discontinuous"; Example 5.42 shows that on spaces that are not proper
-this differs from metric properness, and metric properness is what the papers use. *Needs:* 2.1;
-Mathlib `IsIsometricSMul`, `ProperlyDiscontinuousSMul`, `ProperSpace`.
+*geometric* if `X` is nonempty and the action is metrically proper and cobounded (2.1) (DK18, §5.6,
+the definition of metric properness for discrete groups, Definition 5.68, Exercise 5.41 and Example
+5.42). DK18's Definition 5.68 says "properly discontinuous"; Example 5.42 shows that on spaces that
+are not proper this differs from metric properness, and metric properness is what the papers use.
+*Needs:* 2.1; Mathlib `IsIsometricSMul`, `ProperlyDiscontinuousSMul`, `ProperSpace`.
 
 API, proved here:
 
 - Metrically proper actions have finite point stabilisers.
-- On a proper metric space, the following are equivalent for an isometric action (DK18, Exercise
-  5.41):
+- On a proper metric space, the following are equivalent for an isometric action (for the first
+  two, DK18, the remark before Exercise 5.41; the third, and the route below, are proved here):
   - the action is metrically proper;
   - it is properly discontinuous (Mathlib `ProperlyDiscontinuousSMul G X`);
   - every point has a neighbourhood `U` such that `{g : gU ∩ U ≠ ∅}` is finite.
 
   For the last implication, suppose infinitely many distinct `g_n` move points `k_n` of a compact
   `K` back into `K`. A subsequence gives `k_n → k` and `g_n k → k′`, and then `g_m⁻¹ g_n` moves
-  `k` within any neighbourhood of `k` for infinitely many `n`. Hence on a proper metric space an
-  isometric action is geometric if and only if it is properly discontinuous and cocompact. With the
-  discrete topology on `G` this is also Mathlib's `ProperSMul`
+  `k` within any neighbourhood of `k` for infinitely many `n`. Hence on a nonempty proper metric
+  space an isometric action is geometric if and only if it is properly discontinuous and cocompact.
+  With the discrete topology on `G` this is also Mathlib's `ProperSMul`
   (`properlyDiscontinuousSMul_iff_properSMul`).
 - A subgroup of finite index of a group acting geometrically acts geometrically.
 
@@ -341,6 +342,10 @@ API, proved here:
   itself by left multiplication. The action is properly discontinuous, since compact sets are
   finite, and cobounded, but it is not metrically proper (take `B = G`). This metric is the word
   metric of the family of all elements of `G`.
+- Every group acts on the empty space metrically properly, since its only subset is empty, and
+  coboundedly, with `B = ∅` (2.1). The action is not geometric, because the space is empty: without
+  that clause every group, finite or infinite, would act geometrically on one and the same space.
+  DK18's ball form of coboundedness already excludes the empty space.
 
 ### Examples
 
@@ -380,7 +385,8 @@ API, proved here:
 - `δ`-hyperbolicity is monotone in `δ`, passes to subspaces and is invariant under isometries.
   Multiplying the metric by `a > 0` turns `δ` into `aδ`. A nonempty `δ`-hyperbolic space has
   `δ ≥ 0`. A `δ`-hyperbolic space satisfies
-  `(x|u)_p ≥ min((x|y)_p, (y|z)_p, (z|u)_p) − 2δ` (DK18, Exercise 11.26).
+  `(x|u)_p ≥ min((x|y)_p, (y|z)_p, (z|u)_p) − 2δ`, by Gromov's inequality applied twice (after DK18,
+  Exercise 11.26, whose minimum prints `(x|z)_p` as its middle term, which makes it immediate).
 
 **Checks.**
 
@@ -555,7 +561,8 @@ Let `P` be a finite generating family of `G`, `H ≤ G` a subgroup and `K ≥ 0`
 invariance, the same then holds for geodesic words between any two points of `H`. `H` is
 *quasiconvex* if it is `K`-quasiconvex for some `K` (DK18, Definition 11.47 for subsets of geodesic
 spaces and Remark 11.128 for subgroups, through the vertices of geodesics in a Cayley graph).
-*Needs:* 1.4; Mathlib `Group.Generators.IsGeodesic`, `Group.Generators.wordProd`.
+*Needs:* 1.4; Mathlib `Group.Generators.IsGeodesic`, `Group.Generators.wordProd`,
+`Group.Generators.ofSet`.
 
 API, proved here:
 
@@ -563,10 +570,18 @@ API, proved here:
   `(max_{h ∈ H} |h|_P)`-quasiconvex.
 - A subgroup of finite index is quasiconvex. Every element of `G` is within `K` of `H`, where `K`
   is the largest length of a shortest representative of a right coset `Hr`.
+- *Finite generation.* A `K`-quasiconvex subgroup `H` is generated by the finite set `T` of its
+  elements of `P`-length at most `2K + 1`, and `|h|_T ≤ |h|_P ≤ (2K + 1)·|h|_T` for `h ∈ H`. So
+  the inclusion of `(H, d_T)` into `(G, d_P)` is bi-Lipschitz. Route: the prefix products of a
+  geodesic word of length `n` for `h` lie within `K` of points `h_0 = 1, h_1, …, h_n = h` of `H`,
+  consecutive ones at distance at most `2K + 1`, so `h` is the product of the `n` elements
+  `h_(k−1)⁻¹ h_k` of `T`.
 
-Cited, not proved here: in a hyperbolic group, quasiconvexity does not depend on `P`. A
-quasiconvex subgroup is finitely generated and quasi-isometrically embedded, hence hyperbolic
-(DK18, Remark 11.128 with Theorem 11.50).
+Cited, not proved here: a quasiconvex subgroup of a hyperbolic group is hyperbolic (DK18, Remark
+11.128 with Theorem 11.50, through the quasi-isometric embedding above). In a hyperbolic group,
+quasiconvexity does not depend on `P`. DK18 does not state this; it is the standard consequence of
+the Morse lemma (DK18, Theorem 11.40), applied as in the proof of DK18, Theorem 11.49 to the
+identity of `G`, which is a quasi-isometry from `d_P` to `d_Q` (1.4).
 
 **Checks.**
 
@@ -584,10 +599,14 @@ quasiconvex subgroup is finitely generated and quasi-isometrically embedded, hen
 
 For a group `G` and a finite generating set `S` such that `(G, d_S)` is Gromov hyperbolic, the
 boundary is `∂_S G = ∂(G, d_S)` (3.2). `G` acts on it and on the bordification by
-homeomorphisms, induced by left multiplication (1.4, 3.2) (DK18, §11.15). *Needs:* 3.2, 4.1, 1.4.
+homeomorphisms, induced by left multiplication (1.4, 3.2) (DK18, §11.15). DK18 defines the boundary
+of `G` as the visual boundary of a Cayley graph, realised with unit edges. That boundary agrees with
+`∂_S G`: the vertex set is isometrically embedded and `½`-dense in the realised graph, so the two
+sequential boundaries agree, and sequential and visual boundaries agree for proper geodesic
+hyperbolic spaces (DK18, Theorem 11.104, cited in 3.2). *Needs:* 3.2, 4.1, 1.4.
 
 Cited, not proved here: for two such generating sets, the identity of `G` extends to a
-`G`-equivariant homeomorphism of boundaries (DK18, §11.13 and §11.15). For a nonelementary
+`G`-equivariant homeomorphism of boundaries (DK18, Theorem 11.108 and §11.15). For a nonelementary
 hyperbolic group, the action on the boundary is a uniform convergence action (DK18, Definition
 11.131 and Corollary 11.133).
 
@@ -633,11 +652,27 @@ API, proved here:
   `(a, b)`. Two coordinates of the limit triple avoid `a`, so their images converge to `b`, and the
   limit of the image triples is not a triple of distinct points.
 - Being a convergence action passes to subgroups and is invariant under equivariant
-  homeomorphisms. The limit set is closed and `G`-invariant. It is empty when `G` is finite and
-  `Y` is T1.
+  homeomorphisms. The limit set is `G`-invariant. It is empty when `G` is finite and `Y` is T1.
+- *Closed limit sets.* If `Y` is compact Hausdorff and `G` has the convergence property, the limit
+  set is closed. With at most two points `Y` is discrete and `Λ` is empty. Otherwise `Λ` is the
+  closure of the set `A` of points `b` for which some infinite subset of `G` is collapsing for a
+  pair `(a, b)`. Route: fix three distinct points of `Y`. If `x` lies in the closure of `A` and `U`
+  is an open neighbourhood of `x`, take `b ∈ A ∩ U` with its collapsing subset for `(a, b)`. All
+  but finitely many of its elements send two of the fixed points other than `a` into `U`, and at
+  most one of the two images is `x`. So for every `U` one of the three orbits meets `U ∖ {x}`, and
+  since the intersection of three neighbourhoods is one, a single orbit does so for every `U`:
+  `x ∈ Λ`.
+  Conversely, let `x` be an accumulation point of `G·y`, `U` an open neighbourhood of `x` and `V`
+  one whose closure lies in `U` (`Y` is regular). The set of `γ` with `γy ∈ V` is infinite, since
+  `Y` is T1, and contains an infinite subset collapsing for some `(a, b)`. If `y ≠ a`, then `b`
+  lies in the closure of `V`, hence in `U`. If `y = a`, then `a ∈ A`, because the inverses collapse
+  for `(b, a)`, and `A` is `G`-invariant, so `γy ∈ A ∩ V`. So `A` meets every `U`, and `x` lies in
+  the closure of `A`.
 
 Cited, not proved here: for compact Hausdorff `Y` with at least three points, convergence actions
-have the convergence property (Bow99, Proposition 1.1).
+have the convergence property (Bow99, Proposition 1.1). With the closedness of limit sets above,
+the limit set of a convergence action on a compact Hausdorff space is therefore closed (Bow99, §2,
+the paragraph defining the limit set).
 
 **Checks.**
 
@@ -648,6 +683,12 @@ have the convergence property (Bow99, Proposition 1.1).
 - An irrational rotation of the circle generates a `ℤ`-action that is not a convergence action:
   rotations by `n_k` tending to the identity move a compact neighbourhood of a triple back onto
   itself.
+- Closedness of the limit set needs the convergence hypothesis. Let `ℤ` act on the closed unit disc
+  by powers of the homeomorphism `r·e^(iθ) ↦ r·e^(i(θ + 2πr))`, which turns the circle of radius `r`
+  by the angle `2πr`. Orbits on circles of irrational radius are infinite and dense in their circle;
+  orbits on circles of rational radius are finite. So the limit set is the set of points of
+  irrational modulus, which is dense in the disc and not closed. As in the previous Check, the
+  action is not a convergence action.
 - `ℤ` acting on `OnePoint ℝ` by `x ↦ x + n` has the convergence property, collapsing to `∞` with
   repelling point `∞`, so it is a convergence action. Its limit set is `{∞}`. For `x ↦ 2ⁿx` the
   limit set is `{0, ∞}`. These agree with Tau Ceti's `Subgroup.limitSet_zpowers_upperRightHom` and
@@ -730,20 +771,23 @@ API, proved here:
 
 - Geometric finiteness is invariant under equivariant homeomorphisms. The peripheral subgroups
   form a set closed under conjugation. An action in which every point is conical is geometrically
-  finite with no peripheral subgroups (BV25, Remark 6.8, calls it uniform).
+  finite (BV25, Remark 6.8, calls it uniform).
 
 Cited, not proved here: for a geometrically finite action, the peripheral subgroups are exactly
-the maximal parabolic subgroups (Bow12, §6, with Proposition 6.1).
+the maximal parabolic subgroups (Bow12, §6, with Proposition 6.1). An action in which every point
+is conical has no peripheral subgroups, because a conical point is not parabolic (5.3, from Bow12,
+Proposition 6.1).
 
 **Checks.**
 
-- The free group on `{a, b}` acting on its boundary (4.3) is geometrically finite with no
-  peripheral subgroups. For `ξ = w₁w₂⋯`, take `γ_n = (w₁⋯w_n)⁻¹` along a subsequence on which the
-  letters `w_n` and `w_(n+1)` are constant and both `w_(n+1)w_(n+2)⋯` and `w_n⁻¹w_(n−1)⁻¹⋯w₁⁻¹`
-  converge in the cylinder topology. Then `γ_n ξ` tends to a word `a` starting with `w_(n+1)`. Every
-  other point `η = w₁⋯w_k η′` is sent to the reduced word `w_n⁻¹⋯w_(k+1)⁻¹η′`, which tends to a word
-  `b` starting with `w_n⁻¹ ≠ w_(n+1)`. So `ξ` is conical. That the action is a convergence action is
-  cited from DK18, Corollary 11.133.
+- The free group on `{a, b}` acting on its boundary (4.3) is geometrically finite, every point
+  being conical, so it has no peripheral subgroups (the cited statement above). For `ξ = w₁w₂⋯`,
+  take `γ_n = (w₁⋯w_n)⁻¹` along a subsequence on which the letters `w_n` and `w_(n+1)` are constant
+  and both `w_(n+1)w_(n+2)⋯` and `w_n⁻¹w_(n−1)⁻¹⋯w₁⁻¹` converge in the cylinder topology. Then
+  `γ_n ξ` tends to a word `a` starting with `w_(n+1)`. Every other point `η = w₁⋯w_k η′` is sent
+  to the reduced word `w_n⁻¹⋯w_(k+1)⁻¹η′`, which tends to a word `b` starting with
+  `w_n⁻¹ ≠ w_(n+1)`. So `ξ` is conical. That the action is a convergence action is cited from
+  DK18, Corollary 11.133.
 - `ℤ` acting on `OnePoint ℝ` by translations is not geometrically finite: real points are neither
   conical nor parabolic.
 - `ℤ²` acting trivially on two points would satisfy every clause but the three-point hypothesis
@@ -768,8 +812,9 @@ free-group Check uses 4.3.
 A simple graph is *fine* if every edge lies in only finitely many cycles (Mathlib
 `SimpleGraph.Walk.IsCycle`) of each length `n` (Bow12, §2, property (F1) and the definition after
 Proposition 2.1; Definition 2(1)). Bowditch's graphs have no loops or multiple edges, and his
-circuits are cycles up to rotation and reversal, which does not affect finiteness. *Needs:* Mathlib
-`SimpleGraph.Walk.IsCycle`, `SimpleGraph.LocallyFinite`.
+circuits are cycles up to cyclic permutation of their vertices (he also treats them as subgraphs),
+which does not affect finiteness. *Needs:* Mathlib `SimpleGraph.Walk.IsCycle`,
+`SimpleGraph.LocallyFinite`.
 
 API, proved here:
 
@@ -891,7 +936,7 @@ D2.BoundedSequenceTranslation and 1.4.
 
 ## Downstream consumers
 
-A dictionary of higher Teichmüller theory cites:
+A dictionary of higher Teichmüller theory, planned as a roadmap of its own, would cite:
 
 - 1.4 for word length;
 - 2.1 for cocompact actions;
@@ -902,9 +947,9 @@ A dictionary of higher Teichmüller theory cites:
 - 4.1 for hyperbolic groups;
 - 4.3 for their boundaries.
 
-Its own limit sets of metrically proper actions on proper geodesic hyperbolic spaces are built on
-3.1, 3.2 and 2.2. A dictionary of polyhedral and cubical complexes may cite 2.2 for geometric
-actions on cube complexes. Research roadmaps would use the following:
+Its own limit sets of metrically proper actions on proper geodesic hyperbolic spaces would be
+built on 3.1, 3.2 and 2.2. A planned dictionary of polyhedral and cubical complexes could cite 2.2
+for geometric actions on cube complexes. Research roadmaps would use the following:
 
 | Work | Locators | Sections used here |
 |---|---|---|
@@ -936,8 +981,8 @@ This roadmap owns the following:
   groups;
 - the number of ends of a finitely generated group;
 - quotient-cocompact, cocompact, cobounded, metrically proper and geometric actions;
-- Gromov hyperbolicity in its Gromov-product and four-point forms, Rips hyperbolicity and their
-  comparison;
+- Gromov hyperbolicity in its Gromov-product form, its characterisation by the four-point
+  inequality, Rips hyperbolicity and their comparison;
 - the sequential Gromov boundary, the extended Gromov product, the Gromov bordification with its
   topology, and the visual boundary;
 - hyperbolic groups, quasiconvex subgroups and the boundary of a hyperbolic group;
@@ -946,9 +991,11 @@ This roadmap owns the following:
 - fine graphs and relatively hyperbolic groups in their graph, family and dynamical forms;
 - propagation of operators on `ℓ²(X; H)` and bounded geometry.
 
-The four-point condition with an arbitrary constant belongs here (3.1). A roadmap on injective
-metric spaces and tight spans that writes it with constant `δ′` should cite 3.1, where it reads
-`2δ` for `δ′`.
+InjectiveMetricSpacesAndTightSpans states the four-point condition with a constant `δ′` as a
+predicate of its own (its Conventions and 4.5, in Lang's normalisation). This roadmap defines no
+four-point predicate: it owns `δ`-hyperbolicity in the Gromov-product form, and 3.1 proves that a
+space is `δ`-hyperbolic exactly when it satisfies that four-point condition with `δ′ = 2δ`.
+Neither roadmap supplies the other.
 
 Stated elsewhere and used here, not restated:
 
@@ -957,7 +1004,9 @@ Stated elsewhere and used here, not restated:
   `Group.Generators.wordLength`, `Group.Generators.IsGeodesic`;
 - Cayley graphs, graph distance, cycles and ends: Mathlib `SimpleGraph.mulCayley`,
   `SimpleGraph.dist`, `SimpleGraph.Walk.IsCycle`, `SimpleGraph.end`;
-- connectivity and local finiteness of Cayley graphs: Tau Ceti (GraphSymmetryAndCayleyGraphs 3.1);
+- connectivity of Cayley graphs: Tau Ceti `TauCeti.connected_mulCayley_iff`
+  (GraphSymmetryAndCayleyGraphs 3.1); their local finiteness: Tau Ceti
+  `TauCeti.fintypeNeighborSetMulCayley`;
 - properly discontinuous, proper and isometric actions: Mathlib `ProperlyDiscontinuousSMul`,
   `ProperSMul`, `IsIsometricSMul`;
 - geodesic segments and spaces: Tau Ceti `TauCeti.IsGeodesicSegment`, `TauCeti.IsGeodesicSpace`;
@@ -990,11 +1039,11 @@ Not treated here:
   Yaman's theorem, and the equivalence of Bowditch's definitions of relative hyperbolicity;
 - combination theorems and classifications;
 - acylindrical hyperbolicity and contracting elements;
-- Anosov representations and convex cocompactness, which belong to the higher Teichmüller
-  dictionary;
+- Anosov representations and convex cocompactness, which are outside this roadmap and are the
+  subject of a planned dictionary of higher Teichmüller theory;
 - the CAT(0) metric theory (CATZeroSpaces);
-- cube complexes and the metric realisation of infinite graphs, which belong to the polyhedral
-  dictionary;
+- cube complexes and the metric realisation of infinite graphs, which are outside this roadmap
+  and are the subject of a planned dictionary of polyhedral and cubical complexes;
 - Cayley graphs themselves (Mathlib, GraphSymmetryAndCayleyGraphs);
 - the cyclic order on the boundary of a surface group.
 
@@ -1043,8 +1092,9 @@ Not treated here:
 - `TauCeti/Topology/MetricSpace/Length.lean`: `TauCeti.IsGeodesicSegment` (parametrised on
   `[0, 1]`, distances scaled by `d(x, y)`), `TauCeti.IsGeodesicSpace`.
 - `TauCeti/Combinatorics/SimpleGraph/Cayley/Basic.lean`: `TauCeti.connected_mulCayley_iff`,
-  `TauCeti.mulCayley_reachable_iff`, `TauCeti.fintypeNeighborSetMulCayley`
-  (GraphSymmetryAndCayleyGraphs 3.1).
+  `TauCeti.mulCayley_reachable_iff` (connectivity, GraphSymmetryAndCayleyGraphs 3.1), and the
+  local finiteness instance `TauCeti.fintypeNeighborSetMulCayley` for the Cayley graph of a finite
+  set.
 - `TauCeti/GroupTheory/ConedOffCayleyGraph.lean`: `TauCeti.Group.conedOffCayleyGraph`.
 - `TauCeti/Analysis/Complex/Conformal/Poincare/MetricSpace.lean`: `TauCeti.PoincareDisc`;
   `Poincare/Geodesic.lean`: `TauCeti.PoincareDisc.radialGeodesic`,
