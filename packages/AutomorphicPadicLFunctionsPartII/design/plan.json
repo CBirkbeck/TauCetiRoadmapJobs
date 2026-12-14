@@ -3156,14 +3156,7 @@
       ]
     }
   ],
-  "gaps": [
-    {
-      "slug": "hecke-motive-periods",
-      "needs": "Supply rank-one Hecke motives, realizations, period lines and tensor, norm-pullback, restriction-of-scalars, finite-order and Tate-twist comparisons in the ideal infinity-type convention β−α.",
-      "supplier": "PeriodsAndSpecialValues",
-      "section": "PS.0"
-    }
-  ],
+  "gaps": [],
   "coverage": [
     {
       "stageId": "AutomorphicPadicLFunctionsPartII:KV.0",
