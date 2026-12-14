@@ -1,0 +1,28 @@
+{
+ "review": {
+  "status": "accepted",
+  "reviewer": "independent-review-PRREVIEW-BernoulliBoundsForClassGroupEigenspaces~19",
+  "head": "7a67de5b983bdef41cd98a8ffef677b2f4adbbbf",
+  "pr": 3027,
+  "folder": "RiemannHypothesisForDirichletLFunctions/BernoulliBoundsForClassGroupEigenspaces",
+  "date": "2026-12-14",
+  "findings": 0,
+  "blocking": 0,
+  "corrections": 2,
+  "format_notes": 1,
+  "notes": "incremental re-review of 17 changed lines since f0da4ff: the hypotheses for forms with complex multiplication added to 14.1, the overview, the supplier contract and the module docstring were checked clause by clause against KatoEulerSystems 7.9, 4.4 and 7.2 at this head and on main, and against the downstream use in UniformWildKernelBounds 4.3; the seeded sample falls in the change only at 14.1, whose source (Kato 2004) is not in the cache; Suggested.lean elaborates with sorry as the only warning; dependency check 0 problems; every automatic check passed; previous small correction on the description and the format note carried",
+  "text": "00c5f314fffa843b",
+  "supplier_gaps": "add",
+  "carried": {
+   "from": "7a67de5b983bdef41cd98a8ffef677b2f4adbbbf",
+   "head": "b87a361bfd53ced50ff01ca6e4faa526264ca6f2",
+   "findings": 2,
+   "lines": 6,
+   "folders": [
+    "RiemannHypothesisForDirichletLFunctions/BernoulliBoundsForClassGroupEigenspaces"
+   ],
+   "corrections": true,
+   "onto": "aa4685690b72cd0e829bb2d7341cc082f119c491"
+  }
+ }
+}
