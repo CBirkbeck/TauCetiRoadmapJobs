@@ -1,0 +1,17 @@
+{
+ "review": {
+  "status": "accepted",
+  "reviewer": "independent-review-PRREVIEW-ExchangeablePartitions~1",
+  "head": "3e5603e9fa865d6b37677af414c4a03a3bd15ed1",
+  "pr": 6201,
+  "folder": "ExchangeablePartitions",
+  "date": "2026-12-14",
+  "findings": 0,
+  "blocking": 0,
+  "corrections": 3,
+  "format_notes": 4,
+  "notes": "Full review. All 15 sampled sections recomputed (adversarial table with values); HMPW read in full for Layer 5 (4 of 4 locators, two source issues recorded); Pitman's content verified in the author-page preprint (published numbering and pages not checkable); Bertoin's book unreadable (6 locators under Not verifiable). Supplier sections of MarkovBranchingTrees, PolyaUrnsAndExchangeableSequences (main) and BellPolynomialsAndRiordanArrays (open) resolved; dependency check 0 problems; Suggested.lean elaborates with sorry as the only warning; 37 library names checked at the pins (one absent, C02); one-tactic probe found one padding statement (C03). Automatic checks: TeX in the README and the import of another roadmap's module are real and of form (N01, N02).",
+  "text": "562525c42311208b",
+  "supplier_gaps": "add"
+ }
+}
