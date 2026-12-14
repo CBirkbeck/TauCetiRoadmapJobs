@@ -1,0 +1,17 @@
+{
+ "review": {
+  "status": "accepted",
+  "reviewer": "independent-review-PRREVIEW-HeegaardFloer~25",
+  "head": "7da0b3f1b3dc20f556d908309cb2c021cbefd15c",
+  "pr": 6212,
+  "folder": "HeegaardFloer",
+  "date": "2026-12-14",
+  "findings": 0,
+  "blocking": 0,
+  "corrections": 1,
+  "format_notes": 0,
+  "notes": "review of the change against main: 6 changed lines since 5fb24ec. Checked the three rewritten GeometricCurrents citations (README 506, 563, 1445) against the supplier at the merge base and at this head: they name the same six sections as the old range, and G3, G3a, G4 and G4a are unchanged while G1 and G2 gain only pointer sentences; every supplier citation of 1.4 and of Layer 1's Dependencies resolves. One small correction: GeometricCurrents itself uses a bare 'G4' for the whole layer, so 'G4 and G4a' is ambiguous. Seeded sample: no target lies in changed or affected text. Suggested.lean unchanged; it elaborates with six sorry warnings only. Dependency check: 0 problems. Overlaps: the two other open pull requests on this folder merge cleanly. Scanner hits on HamiltonianSystems (consumer mentions in untouched text) set aside as false positives.",
+  "text": "96af1a0927e2464a",
+  "supplier_gaps": "add"
+ }
+}
