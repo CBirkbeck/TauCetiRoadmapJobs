@@ -2,15 +2,16 @@
  "review": {
   "status": "needs_changes",
   "reviewer": "independent-review-PRREVIEW-PolynomialOrbitsAndCubeGroups~1",
-  "head": "3b8584f18e18aac8e93399b9e6292acad77ec7c5",
+  "head": "edbd8735edd6ca4eb278ba7df05b7332fbee8914",
   "pr": 3271,
   "folder": "PolynomialOrbitsAndCubeGroups",
-  "date": "2026-11-30",
-  "findings": 4,
-  "blocking": 4,
-  "corrections": 5,
-  "format_notes": 3,
-  "notes": "Full review. All 15 sampled targets computed; source locators read in Green-Tao arithmetic regularity (arXiv:1002.2028v3), Linear equations in primes (arXiv:math/0606088v2) and polynomial orbits (arXiv:0709.3562v6); Leibman 2005 (two papers), Bergelson 1987 and Bergelson-Leibman 1996 not readable. Suppliers resolved at the open heads of NilmanifoldsAndNilsequences, ProbabilisticAndMetricNumberTheory and AmenableGroups; dependency check 0 problems; Suggested.lean elaborates with sorry warnings only; the automatic hit on a sorry inside weightedFiltration is real (R04); no check set aside. One-tactic probes run on a scratch copy. The sources service, run as the brief gives it, created packages/PolynomialOrbitsAndCubeGroups/sources.toml with three entries (GT-AR, GT-LEP, GT-PO).",
-  "text": "42b7ced33a0c4236"
+  "date": "2026-12-14",
+  "findings": 2,
+  "blocking": 2,
+  "corrections": 3,
+  "format_notes": 1,
+  "notes": "Full review. All 15 sampled targets and every Lean theorem recomputed on degenerate cases (adversarial table, 21 rows). 21 source locators read in Green-Tao arithmetic regularity (arXiv:1002.2028v3), Linear equations in primes, polynomial orbits, Leibman 1994 and Leibman 2005 (two papers, author's preprints); Bergelson 1987 and Bergelson-Leibman 1996 carry no locator and were not opened. Suppliers resolved on main (ProbabilisticAndMetricNumberTheory, AmenableGroups, NilpotentLieHeightsAndFiltrations) and at the open head of NilmanifoldsAndNilsequences; dependency check 0 problems; no change outside the folder; every automatic check passed and none was set aside. Suggested.lean elaborated with 15 sorry warnings only. During the review the pinned package directory of the worktree disappeared (its link dangles), so the one-tactic probes and the scratch statement of the downstream-use check were decided by reading, and library declarations were read at the pinned revisions through git in the worker's other library cache; that cache is a partial clone, so those reads fetched some objects into it (its HEAD and files are unchanged). Report files of an earlier job series existed at this path (heads 3b8584f to edbd873, dated 2026-11-30, the last an acceptance at this head); copies of them were kept before this report replaced the first of them. This review was done independently of them and differs from the earlier acceptance in two findings (R01, R02).",
+  "text": "4d2b00284441c7e0",
+  "supplier_gaps": "add"
  }
 }
