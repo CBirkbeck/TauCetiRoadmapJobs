@@ -1,0 +1,17 @@
+{
+ "review": {
+  "status": "accepted",
+  "reviewer": "independent-review-PRREVIEW-AbelianAndTauberianTheoremsForLaplaceIntegrals~2",
+  "head": "3880b07c8d2bb13a9d07bfd71b04234445fa7e58",
+  "pr": 5881,
+  "folder": "AbelianAndTauberianTheoremsForLaplaceIntegrals",
+  "date": "2026-12-14",
+  "findings": 0,
+  "blocking": 0,
+  "corrections": 1,
+  "format_notes": 0,
+  "notes": "incremental re-review of 97 changed lines since 2a09875. Checked: R01 and the previous C01-C04, N01 are repaired; the changed passages (Conventions, the Check of 2.1, 3.1 conjunct, 4.1 with psi < pi, 5.1 uniqueness, the renamed first-passage kernel in 6.1-6.3) recomputed, with the kernel values at a=1, t=2 and TauCeti.heatKernel opened at the pin; supplier section 4.2 read at the head of its open pull request (now E-valued); 8 supplier citations of the changed sections resolved; Suggested.lean elaborates with 18 sorry warnings only; one-tactic probe closes none of 18; dependency check 0 problems; automatic checks all passed; pull request text agrees with the head. Seeded sample: the sampled sections that changed (3.1, 4.1, 5.1, 6.1, 6.3) cite Doetsch, ABHN and Widder, none readable legally, listed under Not verifiable. One small correction (half-plane in the uniqueness step of 5.1).",
+  "text": "745c982ccb4a40be",
+  "supplier_gaps": "add"
+ }
+}
