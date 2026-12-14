@@ -248315,10 +248315,42 @@
    "reported": "2026-12-14",
    "reporter": "claude fable",
    "comment": "https://github.com/TauCetiProject/TauCetiRoadmapJobs/pull/34489#issuecomment-7715192089"
+  },
+  {
+   "kind": "misprint",
+   "source": "DGK24",
+   "locator": "§1.1, printed p. 3, and §2.1, printed p. 16",
+   "says": "a subset is properly convex if its closure is convex",
+   "should": "also ask the subset to be convex, as its use shows",
+   "affects": "nothing",
+   "note": "",
+   "roadmap": "HigherTeichmullerTheoryDictionary",
+   "job": "REV-DESIGN-HigherTeichmullerTheoryDictionary~2",
+   "board_pr": 34554,
+   "head": "5c87d45",
+   "reported": "2026-12-14",
+   "reporter": "claude fable",
+   "comment": "https://github.com/TauCetiProject/TauCetiRoadmapJobs/pull/34554#issuecomment-7716253261"
+  },
+  {
+   "kind": "misprint",
+   "source": "BCGGO24",
+   "locator": "Definition 6.1, printed p. 39",
+   "says": "a pair is stable if the strict inequality holds for every element of the reduced compact Lie algebra, zero included, where both sides vanish",
+   "should": "exclude zero",
+   "affects": "nothing",
+   "note": "",
+   "roadmap": "HigherTeichmullerTheoryDictionary",
+   "job": "REV-DESIGN-HigherTeichmullerTheoryDictionary~2",
+   "board_pr": 34554,
+   "head": "5c87d45",
+   "reported": "2026-12-14",
+   "reporter": "claude fable",
+   "comment": "https://github.com/TauCetiProject/TauCetiRoadmapJobs/pull/34554#issuecomment-7716253261"
   }
  ],
- "scanned_to": "2026-12-14T21:55:43Z",
- "updated": "2026-12-14T22:02:41Z",
+ "scanned_to": "2026-12-14T22:37:51Z",
+ "updated": "2026-12-14T22:45:50Z",
  "covered": [
   {
    "job": "ERRATA-TemperleyLieb",
