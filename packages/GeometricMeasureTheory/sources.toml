@@ -81,3 +81,94 @@ url = "https://doi.org/10.1007/978-3-642-62010-2"
 licence_class = "none"
 status = "uncertified"
 cited_for = ["5.4"]
+
+[[source]]
+id = "Hajlasz2003"
+authors = "Piotr Hajłasz"
+title = "Sobolev spaces on metric-measure spaces (Contemp. Math. 338, 173-218)"
+year = 2003
+version_note = "The author's copy of the published article, with its page numbers."
+locator_scheme = "theorem"
+locator = "Definition 3.11"
+url = "https://sites.pitt.edu/~hajlasz/OriginalPublications/Hajlasz-SobolevSpaces-ContempMath-338-2003-173-218.pdf"
+fetched_from = "https://sites.pitt.edu/~hajlasz/OriginalPublications/Hajlasz-SobolevSpaces-ContempMath-338-2003-173-218.pdf"
+fetched_at = "2026-12-14T13:38:19Z"
+sha256 = "228c277c4ea7ddee263103f1ffe89950032ce905a90641861010f69eddefbb7e"
+licence_class = "author-page"
+status = "certified"
+accessed = "2026-12-14"
+cited_for = ["1.2"]
+
+[[source]]
+id = "Jones1990"
+authors = "Peter W. Jones"
+title = "Rectifiable sets and the Traveling Salesman Problem (Invent. Math. 102, 1-15)"
+year = 1990
+doi = "10.1007/BF01233418"
+version_note = "The published article as digitized by the GDZ (image-only scan, read by OCR)."
+locator_scheme = "section"
+locator = "1"
+url = "https://gdz.sub.uni-goettingen.de/download/pdf/PPN356556735_0102/LOG_0007.pdf"
+fetched_from = "https://gdz.sub.uni-goettingen.de/download/pdf/PPN356556735_0102/LOG_0007.pdf"
+fetched_at = "2026-12-14T13:39:30Z"
+sha256 = "c9dcb3683e1972dbac25651db9f438bb89e9abbfccf9de3712f10ba54dfd6944"
+licence_class = "open-repository"
+status = "certified"
+accessed = "2026-12-14"
+cited_for = ["2.5"]
+
+[[source]]
+id = "BadgerSchul2017"
+authors = "Matthew Badger, Raanan Schul"
+title = "Multiscale analysis of 1-rectifiable measures II: characterizations"
+year = 2017
+venue = "Anal. Geom. Metr. Spaces 5 (2017), no. 1, 1--39"
+arxiv = "1602.03823v3"
+locator_scheme = "equation"
+locator = "(1.6)"
+url = "https://arxiv.org/abs/1602.03823v3"
+fetched_from = "https://arxiv.org/pdf/1602.03823v3"
+fetched_at = "2026-12-14T13:39:34Z"
+sha256 = "9ed5090904538f9f17e1536ed7ad096ce70ce4f55d21f9a63f289928923040b0"
+licence_class = "open-repository"
+status = "certified"
+accessed = "2026-12-14"
+version_note = "arXiv v3, whose equation, definition and theorem numbers are the ones cited."
+cited_for = ["2.5"]
+
+[[source]]
+id = "BortzEtAl2023"
+authors = "Simon Bortz, John Hoffman, Steve Hofmann, José Luis Luna-Garcia, Kaj Nyström"
+title = "Corona Decompositions for Parabolic Uniformly Rectifiable Sets"
+year = 2023
+venue = "J. Geom. Anal. 33 (2023), no. 3, 96"
+doi = "10.1007/s12220-022-01176-8"
+arxiv = "2103.12497v3"
+locator_scheme = "theorem"
+locator = "Definition 2.9"
+url = "https://arxiv.org/abs/2103.12497v3"
+fetched_from = "https://arxiv.org/pdf/2103.12497v3"
+fetched_at = "2026-12-14T13:39:41Z"
+sha256 = "eacf1189ba1f86f19f2a301fa49a8e286d8571ff3a36bfce2d240546eefc65c8"
+licence_class = "open-repository"
+status = "certified"
+accessed = "2026-12-14"
+version_note = "arXiv v3 (2021-2023), whose definition and equation numbers are the ones cited."
+cited_for = ["2.5"]
+
+[[source]]
+id = "AmbrosioGhezziMagnani2015"
+authors = "Luigi Ambrosio, Roberta Ghezzi, Valentino Magnani"
+title = "BV functions and sets of finite perimeter in sub-Riemannian manifolds (Ann. Inst. H. Poincare Anal. Non Lineaire 32, 489-517)"
+year = 2015
+doi = "10.1016/j.anihpc.2014.01.005"
+locator_scheme = "theorem"
+locator = "Theorem 3.3"
+url = "https://www.numdam.org/item/AIHPC_2015__32_3_489_0"
+fetched_from = "https://www.numdam.org/item/AIHPC_2015__32_3_489_0.pdf"
+fetched_at = "2026-12-14T13:39:42Z"
+sha256 = "be7626cabebf1560abe0ffde351c45765ac9446fbe23ec979e3c0a2354bdd75b"
+licence_class = "open-repository"
+status = "certified"
+accessed = "2026-12-14"
+cited_for = ["7.1", "7.3"]

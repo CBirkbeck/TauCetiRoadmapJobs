@@ -1,0 +1,26 @@
+{
+ "review": {
+  "status": "needs_changes",
+  "reviewer": "independent-review-PRREVIEW-GeometricMeasureTheory~7",
+  "head": "7da0b3f1b3dc20f556d908309cb2c021cbefd15c",
+  "pr": 6212,
+  "folder": "GeometricMeasureTheory",
+  "date": "2026-12-14",
+  "findings": 1,
+  "blocking": 1,
+  "corrections": 4,
+  "format_notes": 1,
+  "notes": "review of the change against main: 432 changed lines since 5fb24ec. Checked the new 1.2, 2.5 and Layer 7 (7.1-7.3) and the rewritten overview, conventions, layer introductions, dependencies, scope and supplier contracts; every Check recomputed; seeded targets 2.5 and 7.1-7.3 carry no locator, Simon 1983 14.3 and 6.1 (relied on by 7.3) verified; about 40 pinned declarations opened; record against the merge base kept (6 layers, ids and items, 1 layer added); dependency check 0 problems; Suggested.lean (unchanged) elaborates with 14 sorry warnings only; automatic checks all passed. Finding: chart comparison of spherical perimeter owned by both 7.3 and RiemannianGeometry R4.9.6a.",
+  "text": "96af1a0927e2464a",
+  "supplier_gaps": "add",
+  "deferred": [
+   {
+    "id": "D01",
+    "severity": "P2",
+    "title": "The chart comparison of perimeters on the round sphere now has two owners: §7.3 *Charts* states it for every Riemannian manifold, and RiemannianGeometry R4.9.6a still constructs it",
+    "where": "RiemannianGeometry R4.9.6a, its sentence constructing spherical chart comparisons",
+    "raised": "PRREVIEW-GeometricMeasureTheory~7"
+   }
+  ]
+ }
+}
