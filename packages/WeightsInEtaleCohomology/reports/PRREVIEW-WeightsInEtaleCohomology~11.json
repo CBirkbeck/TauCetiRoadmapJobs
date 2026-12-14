@@ -1,0 +1,17 @@
+{
+ "review": {
+  "status": "accepted",
+  "reviewer": "independent-review-PRREVIEW-WeightsInEtaleCohomology~11",
+  "head": "279a23c1871475cbd4dfea14b843c6c6ed0b3f86",
+  "pr": 4629,
+  "folder": "WeightsInEtaleCohomology",
+  "date": "2026-12-14",
+  "findings": 0,
+  "blocking": 0,
+  "corrections": 0,
+  "format_notes": 1,
+  "notes": "incremental re-review of 37 changed lines since 84083f4. The change is the generated STATUS.md and PROGRESS.md only, equal to main's copies; README.md and Suggested.lean are unchanged since 84083f4 and the pins are unchanged. Checked: the previous report (no finding; its format note carried); EllipticCurves §3.4 and the other cited suppliers' READMEs unchanged since 84083f4; the §1.6 quartic example, the genus-one Hasse comparison and the Ramanujan headline recomputed; dependency check 0 problems; Suggested.lean elaborates with sorry as the only warning; the automatic checks all passed; files changed outside the folder all lie in folders the pull request owns; the pull request's text read against this head.",
+  "text": "81cf55686ca79764",
+  "supplier_gaps": "add"
+ }
+}
