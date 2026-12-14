@@ -5311,12 +5311,6 @@
     "section": "§§7.1 and 7.4"
   },
   {
-    "slug": "ordinary-katz-igusa-monodromy",
-    "needs": "Compare the supplied ordinary elliptic Igusa tower and its full unit monodromy with the integral frame reduction of the rational crystalline-frame torsor, preserving the unit-root crystalline trivialization, Tate normalization and special/generic-fibre transition.",
-    "supplier": "IgusaVarietiesAndTorsionConcentration",
-    "section": "Layer IG.1"
-  },
-  {
     "slug": "localized-period-module-descent",
     "needs": "For an affine perfectoid untilt with degree-one divisor, identify v-locally finite free B_D-sheaves with finite projective B_D(S)-modules, including effective descent and compatibility with B_D+ restriction and tensor operations.",
     "supplier": "RelativeFarguesFontaine",
