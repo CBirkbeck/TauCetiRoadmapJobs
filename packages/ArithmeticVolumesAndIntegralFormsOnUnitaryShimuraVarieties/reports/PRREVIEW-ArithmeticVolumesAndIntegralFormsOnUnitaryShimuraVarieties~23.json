@@ -1,0 +1,28 @@
+{
+ "review": {
+  "status": "accepted",
+  "reviewer": "independent-review-PRREVIEW-ArithmeticVolumesAndIntegralFormsOnUnitaryShimuraVarieties~23",
+  "head": "84083f481ba71502708ea04e786e2fb93fc6513c",
+  "pr": 4629,
+  "folder": "RiemannHypothesisForDirichletLFunctions/ArithmeticVolumesAndIntegralFormsOnUnitaryShimuraVarieties",
+  "date": "2026-12-14",
+  "findings": 0,
+  "blocking": 0,
+  "corrections": 1,
+  "format_notes": 0,
+  "notes": "review of the change against main: 2 changed lines since 66d1f26. Checked the one changed Needs item of 8.19b (EllipticCohomology Layer 1 -> §1.4): §1.4 exists at this head and states the ring Z[c4,c6,Delta]/(c4^3-c6^2-1728 Delta); weights 12, 24, 12m computed. Folder unchanged since the previous review (no finding; its C01 on the supplier contract carried over, one question). Seeded sample: only 8.19b falls in the change; Damerell 1970 Theorem 1 p. 290 read. Automatic checks all passed; depcheck 0 problems; Suggested.lean elaborates with only the sorry warning; README at the merge base compared: nothing removed or renumbered.",
+  "text": "3429e1ba7fb3f94d",
+  "supplier_gaps": "add",
+  "carried": {
+   "from": "84083f481ba71502708ea04e786e2fb93fc6513c",
+   "head": "5ef0fd563ee293bc94814593006cfca37f23ea84",
+   "findings": 1,
+   "lines": 2,
+   "folders": [
+    "RiemannHypothesisForDirichletLFunctions/ArithmeticVolumesAndIntegralFormsOnUnitaryShimuraVarieties"
+   ],
+   "corrections": true,
+   "onto": "aa8255da0bf0f705abb37ee9d214e1cd6592deff"
+  }
+ }
+}
