@@ -1,0 +1,17 @@
+{
+ "review": {
+  "status": "accepted",
+  "reviewer": "independent-review-PRREVIEW-HypergeometricFunctionsOfMatrixArgument~3",
+  "head": "54619157412dcd6c9370345ef143affc84aad8eb",
+  "pr": 5654,
+  "folder": "HypergeometricFunctionsOfMatrixArgument",
+  "date": "2026-12-14",
+  "findings": 0,
+  "blocking": 0,
+  "corrections": 0,
+  "format_notes": 0,
+  "notes": "incremental re-review of 93 changed lines since 6a5ba7b: the six remarks of the previous review (R01, R02, C01, C02, N01, N02) are all repaired; the new boundary example of 2.1 and all fourteen values of the rewritten negative control of 4.4 were recomputed from the series at m = 2 over both fields; the citations of the changed sections were resolved at the open heads of ZonalPolynomialsOfMatrixArgument and BesselFunctionsOfMatrixArgumentAndHankelTransforms and on main; the automatic checks were rerun (one form hit set aside as a false positive), the dependency check shows 0 problems, Suggested.lean elaborates with sorry as the only warning (22), no change outside the folder; the pull request text agrees with the head; only Koev-Edelman could be read, the other five sources are flagged to the human reviewers",
+  "text": "f36730ea3c8b94ac",
+  "supplier_gaps": "add"
+ }
+}
