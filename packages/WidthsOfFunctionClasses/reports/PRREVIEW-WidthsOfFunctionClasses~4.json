@@ -1,0 +1,17 @@
+{
+ "review": {
+  "status": "accepted",
+  "reviewer": "independent-review-PRREVIEW-WidthsOfFunctionClasses~4",
+  "head": "145d65d322f047afb9f5e591701e23611358af31",
+  "pr": 3500,
+  "folder": "WidthsOfFunctionClasses",
+  "date": "2026-12-14",
+  "findings": 0,
+  "blocking": 0,
+  "corrections": 0,
+  "format_notes": 0,
+  "notes": "incremental re-review of 64 changed lines since 0df9a56. The previous review had no finding; its C01-C03 and N01-N02 are all repaired. Checked: the flat vector of SNumbers SN-C20 (on main) against the new route and Needs line of 2.1; the Tau Ceti Schur-Horn declaration at the pin against the new route of 2.2, with the majorization recomputed; the Check #Γ₁(N) for N = 0..3; the added contract entries; the description against the head. Of the seeded sample, 2.1 and 4.0 fall in the changed passages; Pinkus 1985 and Foucart-Rauhut 2013 are paywalled and not verifiable. Dependency check: 0 problems, no UPWARD or CYCLE. Automatic checks passed; Suggested.lean elaborates with 18 sorry warnings only; no Lean statement changed.",
+  "text": "dc5090c29ee431a6",
+  "supplier_gaps": "add"
+ }
+}
