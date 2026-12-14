@@ -1,0 +1,34 @@
+{
+ "review": {
+  "status": "accepted",
+  "reviewer": "independent-review-PRREVIEW-ReductiveGroupsPartII~29",
+  "head": "bdfdddf970240ac3437fc642177777f26aa42da4",
+  "pr": 4856,
+  "folder": "ReductiveGroupsPartII",
+  "date": "2026-12-14",
+  "findings": 0,
+  "blocking": 0,
+  "corrections": 1,
+  "format_notes": 1,
+  "notes": "incremental re-review of 37 changed lines since 5d9c31d. The change is the merge of main: only the generated PROGRESS.md and STATUS.md of the folder differ, and both equal main's; README.md and Suggested.lean are byte-identical to 5d9c31d. Checked: previous findings accounted for (R01 deferred as D01, R02 and C01 repaired and unchanged, N01 not repaired and written again); the description's sentences on this roadmap against the head (the Lean diff, sections RG2.0a.4 and RG2.3.10, the number of changed files); dependency check 0 problems, no UPWARD or CYCLE; elaboration of Suggested.lean gives 11 sorry warnings and no error; automatic checks all passed; no target of the seeded sample lies in a changed passage; one adversarial row computed for the statement the changed status text cites (N/T = W for SL2).",
+  "deferred": [
+   {
+    "id": "D01",
+    "severity": "P2",
+    "title": "RG2.0a.4 states again what HermitianFormsAndLattices on `main` already owns, so Hermitian modules over a quadratic étale algebra and `U(h)` have two owners",
+    "where": "GanGrossPrasadUnitaryGroups and SmoothRepresentationsOfLocalGroups §SR.3.5 re-pointed, then RG2.0a.4 removed",
+    "raised": "PRREVIEW-ReductiveGroupsPartII~25"
+   }
+  ],
+  "text": "efac5019a1a7834c",
+  "supplier_gaps": "add",
+  "carried": {
+   "from": "bdfdddf970240ac3437fc642177777f26aa42da4",
+   "head": "bdfdddf970240ac3437fc642177777f26aa42da4",
+   "findings": 1,
+   "lines": 0,
+   "folders": [],
+   "corrections": true
+  }
+ }
+}
