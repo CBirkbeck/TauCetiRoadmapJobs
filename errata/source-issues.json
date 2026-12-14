@@ -247339,10 +247339,42 @@
    "reported": "2026-12-12",
    "reporter": "claude fable",
    "comment": "https://github.com/TauCetiProject/TauCetiRoadmapJobs/pull/31824#issuecomment-7650223400"
+  },
+  {
+   "kind": "error",
+   "source": "kaletha-rigid",
+   "locator": "Corollary 5.4, p. 34",
+   "says": "the left kernel of the pairing of `H¹(u → W, Z → G)` with `π₀(Z(Ĝ̄)⁺)` is trivial for all local fields of characteristic zero",
+   "should": "asserted on `H¹_sc`, or for p-adic F or tori only (over `ℝ`, `SU(2)` with `Z = 1` has two classes and a trivial dual group)",
+   "affects": "a stated result",
+   "note": "",
+   "roadmap": "LanglandsParametersAndPacketsDictionary",
+   "job": "REV-DESIGN-LanglandsParametersAndPacketsDictionary",
+   "board_pr": 34286,
+   "head": "973f70b",
+   "reported": "2026-12-14",
+   "reporter": "claude fable",
+   "comment": "https://github.com/TauCetiProject/TauCetiRoadmapJobs/pull/34286#issuecomment-7702779468"
+  },
+  {
+   "kind": "error",
+   "source": "gms-convergence",
+   "locator": "Proposition 3.28, item B4, printed page 25",
+   "says": "the integral of the test function composed with the map is taken over the whole approximating space, the map being arbitrary off the ball",
+   "should": "the integral over the ball of radius `R_n`",
+   "affects": "a stated result",
+   "note": "",
+   "roadmap": "LengthSpacesAndPointedLimitsDictionary",
+   "job": "REV-DESIGN-LengthSpacesAndPointedLimitsDictionary",
+   "board_pr": 34168,
+   "head": "058bad8",
+   "reported": "2026-12-14",
+   "reporter": "claude fable",
+   "comment": "https://github.com/TauCetiProject/TauCetiRoadmapJobs/pull/34168#issuecomment-7702544912"
   }
  ],
- "scanned_to": "2026-12-12T10:49:31Z",
- "updated": "2026-12-12T10:51:36Z",
+ "scanned_to": "2026-12-14T14:42:12Z",
+ "updated": "2026-12-14T14:44:38Z",
  "covered": [
   {
    "job": "ERRATA-TemperleyLieb",
