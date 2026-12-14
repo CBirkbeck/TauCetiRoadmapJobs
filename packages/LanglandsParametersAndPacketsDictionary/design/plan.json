@@ -79,19 +79,21 @@
         {"name": "pure_pgl2", "kind": "computation", "statement": "For PGL₂ over a p-adic field both inner forms are pure."},
         {"name": "pure_u1_real", "kind": "computation", "statement": "H¹(ℝ, U(1)) = ℤ/2: two pure inner twists with the same group."}]},
       {"id": "1.3", "kind": "definition", "name": "ExtendedPureInnerTwist",
-       "statement": "For nonarchimedean F: a triple (G', ψ, b) with b ∈ G(F^nr) basic and ψ : G_{F^nr} → G'_{F^nr} with ψ⁻¹∘σ(ψ) = Ad(b), σ the arithmetic Frobenius; isomorphisms (f, g), g ∈ G(F^nr), b₂ = g b₁ σ(g)⁻¹, f∘ψ₁ = ψ₂∘Ad(g).",
+       "statement": "For nonarchimedean F, with F̆ the completion of F^nr: a triple (G', ψ, b) with b ∈ G(F^nr) basic and ψ : G_{F^nr} → G'_{F^nr} with ψ⁻¹∘σ(ψ) = Ad(b), σ the arithmetic Frobenius; isomorphisms (f, g), g ∈ G(F̆), b₂ = g b₁ σ(g)⁻¹, f∘ψ₁ = ψ₂∘Ad(g) over F̆, f an F-isomorphism.",
        "hypotheses": ["F nonarchimedean of any characteristic", "G connected reductive over F"],
        "locator": {"source": "hkw-kottwitz", "where": "§2.1–2.2, pp. 9–10"},
        "prerequisites": ["target:1.1", "target:1.2", "roadmap:BunGAndNewtonStrata §0.6", "roadmap:BunGAndNewtonStrata §1.11", "roadmap:BunGAndNewtonStrata §1.12", "roadmap:BunGAndNewtonStrata §1.13", "roadmap:BunGAndNewtonStrata §1.18", "roadmap:BunGAndNewtonStrata §1.44", "roadmap:ReductiveGroupsPartII §RG2.1.1"],
        "api": [
         {"name": "extPure_jb", "role": "structure", "statement": "ψ extends to an inner twist over F^sep and G' ≅ J_b."},
+        {"name": "extPure_iso_descent", "role": "structure", "statement": "For g ∈ G(F̆) with b₂ = g b₁ σ(g)⁻¹, ψ₂∘Ad(g)∘ψ₁⁻¹ is fixed by σ, hence defined over F (F̆^σ = F): each such g is part of exactly one isomorphism."},
         {"name": "extPure_aut", "role": "structure", "statement": "Every automorphism (f, g) has g ∈ J_b(F) and f = Ad(ψ(g)) with ψ(g) ∈ G'(F)."},
         {"name": "extPure_classes", "role": "classification", "statement": "Isomorphism classes are in bijection with B(G)_basic."},
         {"name": "pure_to_extPure", "role": "functoriality", "statement": "Pure inner twists give extended pure ones: classes of H¹(F, G) are inflated from Gal(F^nr/F) by Steinberg's theorem and z ↦ z(σ) lands in the basic classes with Newton point 0."},
         {"name": "extPure_surj_connected_centre", "role": "theorem", "statement": "If Z(G) is connected every inner twist underlies an extended pure one."}],
        "tests": [
         {"name": "extPure_dx", "kind": "computation", "statement": "For GL₂ and b of slope 1/2, J_b = D^×: D^× underlies an extended pure inner twist of GL₂ though not a pure one."},
-        {"name": "extPure_sl1d_not", "kind": "non-example", "statement": "B(SL₂)_basic ≅ π₁(SL₂)_Γ = 0, so SL₁(D) underlies no extended pure inner twist of SL₂."}]},
+        {"name": "extPure_sl1d_not", "kind": "non-example", "statement": "B(SL₂)_basic ≅ π₁(SL₂)_Γ = 0, so SL₁(D) underlies no extended pure inner twist of SL₂."},
+        {"name": "extPure_gm_completion", "kind": "non-example", "statement": "For G_m over ℚ₃, b₁ = 1 and b₂ = 4 have the same class in B(G_m) = ℤ and are isomorphic through g ∈ O_F̆ˣ with g σ(g)⁻¹ = 4 (Lang); with conjugators in G(F^nr) they would not be, since N_{F_n/F} of g σ(g)⁻¹ = 4 gives 4ⁿ = 1."}]},
       {"id": "1.4", "kind": "construction", "name": "archimedeanKottwitzSet",
        "statement": "For F = ℝ or ℂ and G linear algebraic over F: algebraic 1-cocycles (ν, x) of W_F in G(ℂ) (ν a cocharacter over ℂ, x a cocycle through W_F → Γ with x(z) = ν(z) on ℂˣ and Ad(x(w))∘σ(ν) = ν), B(F, G) their G(ℂ)-classes, the Newton map, the basic subset (ν central), the inner form J_b, and for connected reductive G the map κ_G : B(F, G)_basic → π₁(G)_Γ.",
        "hypotheses": ["F archimedean", "G linear algebraic (connected reductive for κ_G)"],
@@ -142,14 +144,18 @@
         {"name": "rigid_Z_trivial", "kind": "degenerate", "statement": "For Z = 1, H¹(u → W, 1 → G) = H¹(Γ, G)."},
         {"name": "rigid_sl2_real", "kind": "non-example", "statement": "For SL₂ over ℝ and Z = μ₂ the fibre over SU(2) has two elements: the p-adic split bijectivity fails over ℝ."}]},
       {"id": "1.8", "kind": "theorem", "name": "rigidDuality",
-       "statement": "Kaletha's functor Ȳ_{+,tor} on [Z → G] admits a unique isomorphism to H¹_sc(u → W) extending the Tate–Nakayama isomorphism of tori and lifting the map to Hom(u, Z)^Γ; it gives a pairing H¹(u → W, Z → G) × π₀(Z(Ĝ̄)⁺) → ℚ/ℤ with trivial left kernel, perfect for F p-adic or G a torus, equal to Kottwitz's pairing for Z = 1.",
+       "statement": "H¹_sc(u → W, Z → G) is H¹(u → W, Z → G) modulo the image, after twisting, of Z¹(Γ, G_{1,sc}); Kaletha's functor Ȳ_{+,tor} on [Z → G] admits a unique isomorphism to H¹_sc(u → W) extending the Tate–Nakayama isomorphism of tori and lifting the map to Hom(u, Z)^Γ; the pairing H¹(u → W, Z → G) × π₀(Z(Ĝ̄)⁺) → ℚ/ℤ through H¹ → H¹_sc ≅ Ȳ_{+,tor} ↪ π₀(Z(Ĝ̄)⁺)^D has left kernel the image of H¹(F, G_sc), is perfect for F p-adic or G a torus, and is Kottwitz's pairing for Z = 1.",
        "hypotheses": ["F local of characteristic 0", "G connected reductive", "Z ⊂ G finite central", "Ĝ̄ the dual of G/Z, Z(Ĝ̄)⁺ the preimage of Z(Ĝ)^Γ"],
-       "locator": {"source": "kaletha-rigid", "where": "§4.1, pp. 16–18; Theorem 4.8, p. 24; Theorem 4.11, p. 26; Proposition 5.3, p. 33; Corollary 5.4, p. 34"},
+       "locator": {"source": "kaletha-rigid", "where": "§3.4, pp. 15–16; §4.1, pp. 16–18; Theorem 4.8, p. 24; Theorem 4.11, p. 26; Proposition 5.3, p. 33; Corollary 5.4, p. 34"},
        "prerequisites": ["target:1.7", "roadmap:EndoscopicTransferAndUnitaryTraceComparison §1.2", "roadmap:EndoscopicTransferAndUnitaryTraceComparison §1.9", "roadmap:EndoscopicTransferAndUnitaryTraceComparison §1.11", "roadmap:ArithmeticGaloisDuality §R02.1.5", "roadmap:ReductiveGroupsPartII §RG2.5.2"],
-       "api": [],
+       "api": [
+        {"name": "rigidDuality_sc_quotient", "role": "structure", "statement": "H¹ → H¹_sc is surjective, bijective for F p-adic (Kneser) or G a torus, with fibre over the base point the image of H¹(F, G_sc)."},
+        {"name": "rigidDuality_image", "role": "characterisation", "statement": "H¹_sc → π₀(Z(Ĝ̄)⁺)^D is injective, bijective for F p-adic or G a torus; for F = ℝ its image is the characters killing the image of N_{ℂ/ℝ} on Z(Ĝ̄)."}],
        "tests": [
         {"name": "rigidDuality_sl2", "kind": "computation", "statement": "For SL₂ over a p-adic field with Z = μ₂, π₀(Z(Ĝ̄)⁺) = μ₂ ⊂ SL₂(ℂ), and the pairing matches the two rigid inner twists with the two characters of μ₂."},
-        {"name": "rigidDuality_torus", "kind": "compatibility", "statement": "For a torus and Z = 1 the isomorphism is Tate–Nakayama X_*(S)_{Γ,tor} ≅ H¹(F, S)."}]},
+        {"name": "rigidDuality_torus", "kind": "compatibility", "statement": "For a torus and Z = 1 the isomorphism is Tate–Nakayama X_*(S)_{Γ,tor} ≅ H¹(F, S)."},
+        {"name": "rigidDuality_su2", "kind": "non-example", "statement": "Over ℝ, for SU(2) and Z = 1, H¹(ℝ, SU(2)) has two elements and Ĝ = PGL₂(ℂ) has trivial centre, so the left kernel on H¹ is the image of H¹(ℝ, SU(2)), not trivial; for SL₂ and Z = μ₂ the three rigid classes go onto the two characters of μ₂."},
+        {"name": "rigidDuality_u1", "kind": "computation", "statement": "For U(1) of ℂ/ℝ and Z = 1, Z(Ĝ̄) = ℂˣ is connected while Z(Ĝ̄)⁺ = {±1} has two components, paired perfectly with H¹(ℝ, U(1)) = ℤ/2."}]},
       {"id": "1.9", "kind": "definition", "name": "rigidificationCentralCharacter",
        "statement": "The central character of a rigidified inner twist: for pure, the character of π₀(Z(Ĝ)^Γ) given by Kottwitz's map of [z]; for extended pure, λ_b ∈ X^*(Z(Ĝ)^Γ) = π₁(G)_Γ given by κ([b]); for rigid realized by Z, the character of π₀(Z(Ĝ̄)⁺) given by 1.8.",
        "hypotheses": ["G connected reductive over the local field F (characteristic 0 for the rigid case)"],
@@ -174,17 +180,19 @@
        "statement": "Every parabolic of ᴸG is Ĝ(ℂ)-conjugate to exactly one standard P_J, J Galois-stable, and every Levi of P_J is P̂_J-conjugate to ᴸM_J.",
        "hypotheses": ["G connected reductive over F"],
        "locator": {"source": "borel-corvallis", "where": "§3"},
-       "prerequisites": ["target:2.1", "roadmap:ReductiveGroups §7.3", "roadmap:ReductiveGroupsPartII §RG2.5.1"],
+       "prerequisites": ["target:2.1", "roadmap:ReductiveGroups §7.3", "roadmap:ReductiveGroupsPartII §RG2.5.1", "roadmap:FlagVarieties §3.1", "roadmap:FlagVarieties §3.2"],
        "api": [],
        "tests": [
         {"name": "lparabolic_gl2", "kind": "computation", "statement": "For GL₂ the standard parabolics are B̂ × W_F and ᴸG."},
         {"name": "lparabolic_u3", "kind": "non-example", "statement": "For quasi-split U(3), P̂_{α₁} is not normalized by (1, γ), so P̂_{α₁} ⋊ W_F is not a subgroup; the standard parabolics are B̂ ⋊ W_F and ᴸG."}]},
       {"id": "2.3", "kind": "definition", "name": "IsRelevantLParabolic",
-       "statement": "For an inner twist ψ : G* → G' with G* quasi-split, a parabolic P of ᴸG* is G'-relevant if its standard representative P_J has J equal to the type of an F-parabolic of G'.",
+       "statement": "For an inner twist ψ : G* → G' with G* quasi-split, a parabolic P of ᴸG* is G'-relevant if its standard representative P_J has J equal to the type t(Q) of a parabolic F-subgroup Q of G', the type of a parabolic of G'_{F̄} being its FlagVarieties §3.1 type read in the simple roots of Ψ₀(G'), independent of the Borel pair.",
        "hypotheses": ["G* quasi-split, ψ an inner twist"],
        "locator": {"source": "haines-stable-bernstein", "where": "§4, p. 9"},
-       "prerequisites": ["target:1.1", "target:2.2", "gap:parabolic-types-over-a-field"],
+       "prerequisites": ["target:1.1", "target:2.2", "roadmap:FlagVarieties §2.2", "roadmap:FlagVarieties §3.1", "roadmap:ReductiveGroups §7.1", "roadmap:ReductiveGroups §7.2", "roadmap:ReductiveGroups §7.3", "roadmap:ModularCurves §0.5"],
        "api": [
+        {"name": "parabolicType_galois", "role": "structure", "statement": "For σ ∈ Γ, t(σQ) = μ_{G'}(σ)(t(Q)); parabolic F-subgroups of G' have Galois-stable types."},
+        {"name": "parabolicType_quasisplit", "role": "classification", "statement": "For quasi-split G' with an F-Borel B, each Galois-stable J is the type of exactly one parabolic F-subgroup of G' containing B."},
         {"name": "relevant_invariant", "role": "invariance", "statement": "Relevance depends only on the Ĝ-class of P and the class of ψ."},
         {"name": "relevant_quasisplit", "role": "characterisation", "statement": "If G' is quasi-split every parabolic is relevant."}],
        "tests": [
@@ -209,7 +217,7 @@
        "locator": {"source": "gross-reeder", "where": "§3.2, pp. 14–15"},
        "prerequisites": ["target:0.2", "target:0.3", "target:0.4", "target:2.4", "roadmap:LanglandsParameterStacks §0.1", "tauceti:TauCeti.SpecialLinear.coordinateHopfAlgebra", "tauceti:TauCeti.SpecialLinear.pointsMulEquiv", "mathlib:ContinuousMonoidHom"],
        "api": [
-        {"name": "lParameter_inertia_finite", "role": "structure", "statement": "φ(I_F) is finite for nonarchimedean F."},
+        {"name": "lParameter_inertia_finite", "role": "structure", "statement": "For nonarchimedean F the Ĝ(ℂ)-coordinate of φ is trivial on an open subgroup of I_F, so it takes finitely many values on I_F."},
         {"name": "lParameter_commute", "role": "structure", "statement": "The restrictions to W_F and SL₂(ℂ) commute."},
         {"name": "lParameter_cocycle", "role": "equivalence", "statement": "L-parameters are equivalently continuous 1-cocycles of L_F in Ĝ(ℂ) with the same conditions."}],
        "tests": [
@@ -218,7 +226,7 @@
         {"name": "lParameter_etg2", "kind": "compatibility", "statement": "For split G over a p-adic field of characteristic 0, Φ(G) is the set of complex parameters of ExceptionalThetaCorrespondencesForG2 §0.7."},
         {"name": "lParameter_unipotent", "kind": "non-example", "statement": "Dropping semisimplicity admits the unramified GL₂ homomorphism with φ(Fr) = [[1,1],[0,1]]; over ℝ, WeilGroupReal.logNormUnipotent is excluded."}]},
       {"id": "3.2", "kind": "theorem", "name": "weilDeligneEquiv",
-       "statement": "For nonarchimedean F, Weil–Deligne parameters (ρ, N) (ρ over W_F trivial on an open subgroup of inertia with ρ(w) semisimple, N ∈ Lie Ĝ nilpotent, Ad(ρ(w))N = ‖w‖N, up to Ĝ(ℂ)-conjugacy) correspond bijectively to Φ(G) by ρ(w) = φ(w, d(w)), N = dφ(e), compatibly with relevance.",
+       "statement": "For nonarchimedean F, Weil–Deligne parameters (ρ, N) (ρ over W_F with Ĝ(ℂ)-coordinate trivial on an open subgroup of inertia with ρ(w) semisimple, N ∈ Lie Ĝ nilpotent, Ad(ρ(w))N = ‖w‖N, up to Ĝ(ℂ)-conjugacy) correspond bijectively to Φ(G) by ρ(w) = φ(w, d(w)), N = dφ(e), compatibly with relevance.",
        "hypotheses": ["F nonarchimedean", "G connected reductive over F"],
        "locator": {"source": "gross-reeder", "where": "§2.1, Lemma 2.1, p. 9, and Proposition 2.2, p. 10"},
        "prerequisites": ["target:3.1", "target:0.2", "roadmap:NilpotentOrbits Layer 2"],
@@ -237,8 +245,8 @@
         {"name": "contParam_cocycle", "role": "equivalence", "statement": "Equivalently continuous 1-cocycles in Ĝ(Λ)."},
         {"name": "contParam_mapCoeff", "role": "functoriality", "statement": "A continuous ring map Λ → Λ' induces a map on parameters compatible with conjugation."}],
        "tests": [
-        {"name": "contParam_complex", "kind": "characterisation", "statement": "For Λ = ℂ the restriction to inertia has finite image."},
-        {"name": "contParam_qell", "kind": "computation", "statement": "For Λ = ℚ_ℓ, ℓ ≠ p, the unipotent tame GL₂ example of LanglandsParameterStacks §0.2 is a Weil parameter with infinite inertia image."},
+        {"name": "contParam_complex", "kind": "characterisation", "statement": "For Λ = ℂ the Ĝ(ℂ)-coordinate of a Weil parameter takes finitely many values on inertia."},
+        {"name": "contParam_qell", "kind": "computation", "statement": "For Λ = ℚ_ℓ, ℓ ≠ p, the unipotent tame GL₂ example of LanglandsParameterStacks §0.2 is a Weil parameter whose Ĝ(ℚ_ℓ)-coordinate takes infinitely many values on inertia."},
         {"name": "contParam_lps", "kind": "compatibility", "statement": "For Λ a finite extension of ℚ_ℓ, Weil parameters over Λ are the L-parameters of LanglandsParameterStacks §0.2."}]}
      ]},
     {"key": "4", "title": "Centralizers, component groups and temperedness",
@@ -251,10 +259,10 @@
        "api": [
         {"name": "componentGroup_quotient", "role": "structure", "statement": "π₀(S_φ/Z(Ĝ)^Γ) is π₀(S_φ) modulo the image of π₀(Z(Ĝ)^Γ), which need not inject."},
         {"name": "componentGroup_conj", "role": "invariance", "statement": "Each group depends on φ up to the isomorphism induced by conjugation."},
-        {"name": "discrete_iff_finite", "role": "characterisation", "statement": "φ is discrete iff S_φ/Z(Ĝ)^Γ is finite; then S♮_φ = S_φ."}],
+        {"name": "discrete_iff_finite", "role": "characterisation", "statement": "φ is discrete iff S_φ/Z(Ĝ)^Γ is finite (after Gross–Reeder, who assume the maximal central torus anisotropic and use the full centralizer); then S♮_φ = S_φ."}],
        "tests": [
         {"name": "component_sl2_klein", "kind": "computation", "statement": "For SL₂, p odd, Klein-four image in SO₃(ℂ): S̄_φ = (ℤ/2)², and for Z = μ₂, S⁺_φ is the quaternion group of order 8 with four characters trivial on its centre μ₂ and one two-dimensional representation nontrivial on it."},
-        {"name": "component_gl", "kind": "degenerate", "statement": "For GLₙ every centralizer is a product of general linear groups, so the component groups are trivial."},
+        {"name": "component_gl", "kind": "computation", "statement": "For GLₙ every centralizer is a product of general linear groups: (a) and (b) are trivial and S♮_φ is connected, while π₀(S⁺_φ) is a quotient of π₀(Z(Ĝ̄)⁺); for GL₂, Z = μ₂ and φ irreducible, Ĝ̄ = SL₂(ℂ) × ℂˣ → GL₂(ℂ), (g, t) ↦ gt, S⁺_φ = μ₂ × ℂˣ and π₀(S⁺_φ) = μ₂."},
         {"name": "component_sl3_principal", "kind": "compatibility", "statement": "For G = PGL₃ (Ĝ = SL₃(ℂ)) and its principal parameter, S_φ = μ₃, so π₀(S_φ) = μ₃ and S̄_φ = 1 (both trivial for G = SL₃): the raw and fixed-split groups of ExceptionalThetaCorrespondencesForG2 §0.8; for quasi-split classical groups S̄_φ is S_ϱ of ModularityAndLanglandsExtensions §3.13."}]},
       {"id": "4.2", "kind": "definition", "name": "IsTemperedLParameter",
        "statement": "φ is tempered if the Ĝ(ℂ)-coordinate of φ(W_F) is relatively compact and essentially tempered if its image in Ĝ_ad(ℂ) is; φ is essentially tempered iff a·φ is tempered for some continuous 1-cocycle a : W_F → Z(Ĝ)(ℂ).",
@@ -288,14 +296,14 @@
        "locator": {"source": "haines-stable-bernstein", "where": "§4, Conjecture 4.0.1, p. 9"},
        "prerequisites": ["target:3.1", "target:2.4", "target:1.2", "target:1.3", "target:1.5", "target:1.7", "roadmap:SmoothRepresentationsOfLocalGroups SR.0.4", "roadmap:AutomorphicFormsOnReductiveGroups §2.4"],
        "api": [
-        {"name": "lPacket_partition", "role": "theorem", "statement": "Packets of distinct parameters are disjoint and exhaust each Irr(G_t(F))."},
+        {"name": "lPacket_partition", "role": "remark", "statement": "Being the fibres of LL(t, ·), the packets Π_φ(t) partition Irr(G_t(F))."},
         {"name": "lPacket_irrelevant_empty", "role": "theorem", "statement": "Π_φ(t) is empty if φ is not G_t-relevant."},
         {"name": "lPacket_class", "role": "well-definedness", "statement": "For pure, extended pure and rigid 𝒯, Π_φ(t) depends only on the class of t."}],
        "tests": [
         {"name": "lPacket_gl", "kind": "computation", "statement": "For GLₙ with a bijective assignment every packet is a singleton."},
         {"name": "lPacket_dx_empty", "kind": "non-example", "statement": "For a class containing D^×, packets of D^× over parameters through the diagonal torus are empty; without the relevance axiom an assignment could land there."}]},
       {"id": "5.3", "kind": "definition", "name": "LanglandsEnhancement",
-       "statement": "An injective map ι from Π_φ to (a) Irr(S̄_φ), (b) Irr(π₀(S_φ)) with central character the pure character of t, (c) irreducible algebraic representations of S♮_φ that are λ_b-isotypic on Z(Ĝ)^Γ, or (d) Irr(π₀(S⁺_φ)) with central character given by 1.8; Whittaker-normalized for 𝔴 if for tempered φ the 𝔴-generic member of Π_φ(G*) goes to the trivial representation.",
+       "statement": "An injective map ι from Π_φ to (a) Irr(S̄_φ), (b) Irr(π₀(S_φ)) with central character the pure character of t, (c) irreducible algebraic representations of S♮_φ that are λ_b-isotypic on Z(Ĝ)^Γ, or (d) Irr(π₀(S⁺_φ)) with central character given by 1.9; Whittaker-normalized for 𝔴 if for tempered φ the packet Π_φ(G*) contains exactly one 𝔴-generic member and ι sends it to the trivial representation.",
        "hypotheses": ["an assignment as in 5.2 of the matching class", "a Whittaker datum 𝔴 of G*"],
        "locator": {"source": "kaletha-rigid", "where": "(1.1), p. 1; diagram (5.7), p. 41"},
        "prerequisites": ["target:4.1", "target:5.1", "target:5.2", "target:1.9"],
@@ -303,7 +311,7 @@
         {"name": "enhancement_bijective_nonarch", "role": "remark", "statement": "For nonarchimedean F the expected maps are bijections; over ℝ only injections."}],
        "tests": [
         {"name": "enhancement_sl2_klein", "kind": "computation", "statement": "For the SL₂ Klein-four parameter with Z = μ₂, a bijective enhancement sends four members on SL₂(F) to the four characters trivial on the centre of the quaternion group and the member on SL₁(D) to the two-dimensional representation."},
-        {"name": "enhancement_gl", "kind": "degenerate", "statement": "For GLₙ every enhancement is the trivial labelling."},
+        {"name": "enhancement_gl", "kind": "computation", "statement": "For GLₙ types (a) and (b) are the trivial labelling and types (c) and (d) are determined by the character of 1.9; for φ irreducible of GL₂ the member on D^× goes to the identity character of S♮_φ = ℂˣ (type (c)) and, for Z = μ₂, to the nontrivial character of π₀(S⁺_φ) = μ₂ (type (d))."},
         {"name": "enhancement_male", "kind": "compatibility", "statement": "For quasi-split p-adic classical groups type (a) is (ϱ, χ_ϱ) of ModularityAndLanglandsExtensions §3.13; for split G it agrees with ExceptionalThetaCorrespondencesForG2 §0.8."},
         {"name": "enhancement_type_a_inner", "kind": "non-example", "statement": "Type (a) characters are trivial on the image of Z(Ĝ)^Γ, so type (a) cannot label SL₁(D)."}]}
      ]},
@@ -312,7 +320,7 @@
       {"id": "6.1", "kind": "definition", "name": "ArthurParameter",
        "statement": "Ψ⁺(G): Ĝ(ℂ)-classes of continuous ψ : L_F × SL₂(ℂ) → ᴸG over W_F, semisimple on W_F, algebraic on both SL₂(ℂ); Ψ(G): those with relatively compact Ĝ-coordinate on W_F; no relevance condition; φ_ψ(x) = ψ(x, d(w)).",
        "hypotheses": ["G connected reductive over the local field F"],
-       "locator": {"source": "arthur-unipotent-conjectures", "where": "§4, pp. 24–26; §6, p. 37"},
+       "locator": {"source": "arthur-unipotent-conjectures", "where": "§4, pp. 24–26; §6, pp. 37–38"},
        "prerequisites": ["target:3.1", "target:4.2", "target:0.2"],
        "api": [
         {"name": "phiPsi_lParameter", "role": "construction", "statement": "φ_ψ is an L-parameter and ψ ↦ φ_ψ respects conjugation."},
@@ -341,12 +349,12 @@
        "api": [
         {"name": "nonselfdual_paired", "role": "structure", "statement": "A non-self-dual constituent occurs with its dual with equal multiplicity."}],
        "tests": [
-        {"name": "formal_N1", "kind": "degenerate", "statement": "Ψ(1) is the unitary Hecke characters and Ψ̃(1) the quadratic ones."},
+        {"name": "formal_N1", "kind": "degenerate", "statement": "Ψ(1) is the unitary Hecke characters; Ψ̃(1) is the quadratic ones in the self-dual case and the characters χ of 𝔸_Eˣ/Eˣ with χχ^c = 1, not necessarily quadratic, in the unitary case."},
         {"name": "formal_nonelliptic", "kind": "computation", "statement": "μ ⊞ μ^∨ ⊞ 1 with μ non-self-dual on GLₙ lies in Ψ̃(2n+1) and is not elliptic."}]},
       {"id": "7.2", "kind": "definition", "name": "globalArthurParameters",
        "statement": "For G split SO_{2n+1}, Sp_{2n}, quasi-split SO_{2n} (character η) or U_{E/F}(N) with an L-embedding of sign κ: Ψ(G) ⊂ Ψ̃(N) the parameters whose self-dual constituents of parity opposite to Ĝ have even multiplicity, with ∏ ω_{μ_i}^{ℓ_i b_i} = 1 (Sp_{2n}), = η (SO_{2n}); parity of μ ⊠ ν_b = type of μ times (−1)^{b−1}; parity of Ĝ symplectic, orthogonal, or (−1)^{N−1}κ; Ψ₂(G) the elliptic ones.",
        "hypotheses": ["F a number field", "types from ModularityAndLanglandsExtensions §3.4; signs of conjugate self-dual cuspidal representations for unitary groups"],
-       "locator": {"source": "mok-unitary", "where": "Definitions 2.4.3 and 2.4.5, pp. 23–24"},
+       "locator": {"source": "mok-unitary", "where": "Definitions 2.4.3 and 2.4.5, pp. 23–24; §2.5, (2.5.9) and Theorem 2.5.4(a), pp. 35–36"},
        "prerequisites": ["target:7.1", "roadmap:ModularityAndLanglandsExtensions §3.4", "gap:conjugate-self-dual-cuspidal-sign"],
        "api": [
         {"name": "globalArthur_form_criterion", "role": "characterisation", "statement": "Equivalently Mok's representation of L_ψ × SL₂(ℂ), built from the types, preserves a nondegenerate form of Ĝ's type: a self-dual representation preserves a form of a given sign iff its self-dual constituents of opposite sign have even multiplicity (GGP §§3–4, pp. 7–14)."}],
@@ -354,7 +362,8 @@
         {"name": "globalArthur_so_odd", "kind": "computation", "statement": "For split SO_{2n+1}, 1 ⊠ ν_{2n} ∈ Ψ(G) and (1 ⊠ ν_{2n−1}) ⊞ 1 ∉ Ψ(G)."},
         {"name": "globalArthur_sp_nondiscrete", "kind": "computation", "statement": "For Sp_{2n}, μ ⊞ μ^∨ ⊞ 1 with μ non-self-dual lies in Ψ(G) and is not discrete."},
         {"name": "globalArthur_so3", "kind": "non-example", "statement": "For SO₃ ≅ PGL₂, 2·(χ ⊠ ν₁) with χ quadratic lies in Ψ(G) but not Ψ₂(G), and (χ ⊠ ν₁) ⊞ (χ' ⊠ ν₁) with distinct quadratic χ, χ' does not lie in Ψ(G)."},
-        {"name": "globalArthur_discrete_agree", "kind": "compatibility", "statement": "The multiplicity-free self-dual parameters with the determinant condition are those of ModularityAndLanglandsExtensions §3.8; for unitary groups those of EndoscopicTransferAndUnitaryTraceComparison §11.0e."}]},
+        {"name": "globalArthur_discrete_agree", "kind": "compatibility", "statement": "The multiplicity-free self-dual parameters with the determinant condition are those of ModularityAndLanglandsExtensions §3.8; for unitary groups those of EndoscopicTransferAndUnitaryTraceComparison §11.0e."},
+        {"name": "globalArthur_unitary_m1", "kind": "computation", "statement": "For m = 1, a Hecke character χ of 𝔸_Eˣ/Eˣ with χχ^c = 1 restricts to 𝔸_Fˣ as 1 or ω_{E/F}; its partial Asai L-functions are the partial Hecke L-functions of χ|_{𝔸_Fˣ} and χ|_{𝔸_Fˣ}ω_{E/F}, so χ is conjugate orthogonal exactly when χ|_{𝔸_Fˣ} = 1."}]},
       {"id": "7.3", "kind": "construction", "name": "arthurLocalization",
        "statement": "ψ_v = ⊕ ℓ_i(φ_{μ_{i,v}} ⊠ ν_{b_i}) with φ_{μ_{i,v}} from rec (finite v) or recGL (infinite v), converted by 3.2; ψ_v ∈ Ψ⁺(GL_N) is self-dual (resp. conjugate self-dual), and for ψ ∈ Ψ(G) it factors through ᴸG_v given the type compatibility of the classifications.",
        "hypotheses": ["ψ ∈ Ψ̃(N) (resp. Ψ(G))", "v a place of F"],
@@ -362,15 +371,17 @@
        "prerequisites": ["target:7.2", "target:6.1", "target:3.2", "roadmap:SmoothRepresentationsOfLocalGroups SR.5.2", "roadmap:AutomorphicFormsOnReductiveGroups §2.5", "roadmap:EndoscopicTransferAndUnitaryTraceComparison §11.0d", "roadmap:EndoscopicTransferAndUnitaryTraceComparison §11.0e", "roadmap:EndoscopicTransferAndUnitaryTraceComparison §11.0g", "roadmap:EndoscopicTransferAndUnitaryTraceComparison §11.0h"],
        "api": [],
        "tests": [
-        {"name": "localization_character", "kind": "degenerate", "statement": "For ψ = χ a unitary Hecke character, ψ_v is χ_v ∘ Art⁻¹."},
+        {"name": "localization_character", "kind": "degenerate", "statement": "For ψ = χ a unitary Hecke character, ψ_v is χ_v ∘ Art⁻¹, the Artin map sending a uniformizer to an arithmetic Frobenius as in the normalization of rec in SmoothRepresentationsOfLocalGroups SR.5.2."},
         {"name": "localization_unbounded", "kind": "non-example", "statement": "If a cuspidal μ on GL₂ had a complementary-series component at v, ψ_v = ‖·‖^β ⊕ ‖·‖^{−β}, 0 < β < 1/2, would be unbounded; Ramanujan being open, localizations are taken in Ψ⁺."}]}
      ]}
   ],
   "suppliers": [
     {"roadmap": "ReductiveGroupsPartII", "sections": ["§RG2.1.1", "§RG2.1.2", "§RG2.1.5", "§RG2.5.1", "§RG2.5.2"], "what": "dual group, pinned Galois action, L-group in all forms, dual centre, Levi subgroups, isogenies; Steinberg's theorem; root subgroups; π₁(G)"},
-    {"roadmap": "ReductiveGroups", "sections": ["§3.1", "§3.3", "§3.5", "§4.1", "§4.3", "§7.2", "§7.3", "§9B.6", "§9D.1", "§9D.8"], "what": "closed subgroups, quotients, component groups, Jordan decomposition, tori, root datum, parabolics, orthogonal groups, multiplicative groups, forms; plus the two sections this roadmap adds"},
+    {"roadmap": "ReductiveGroups", "sections": ["§3.1", "§3.3", "§3.5", "§4.1", "§4.3", "§7.1", "§7.2", "§7.3", "§9B.6", "§9D.1", "§9D.8", "§9D.10"], "what": "closed subgroups, quotients, component groups, Jordan decomposition, tori, Borel subgroups, root datum, parabolics and Levi complements, orthogonal groups, multiplicative groups, forms, inner twists over an arbitrary field"},
+    {"roadmap": "FlagVarieties", "sections": ["§2.2", "§3.1", "§3.2"], "what": "standard parabolics over an algebraically closed field, the type of a parabolic, pointwise self-normalization"},
+    {"roadmap": "ModularCurves", "sections": ["§0.5"], "what": "descent of closed subschemes"},
     {"roadmap": "ClassFieldTheory", "sections": ["Layer 5", "Layer 8", "Layer 9"], "what": "local duality and Brauer invariant, local existence, local Weil group"},
-    {"roadmap": "EndoscopicTransferAndUnitaryTraceComparison", "sections": ["§1.1", "§1.2", "§1.6", "§1.9", "§1.11", "§11.0d", "§11.0e", "§11.0g", "§11.0h"], "what": "nonabelian H¹, Tate–Nakayama for tori, inner twists in characteristic 0, fundamental tori, Kottwitz's map, classifications; plus the section this roadmap adds"},
+    {"roadmap": "EndoscopicTransferAndUnitaryTraceComparison", "sections": ["§1.1", "§1.2", "§1.6", "§1.9", "§1.11", "§11.0d", "§11.0e", "§11.0g", "§11.0h"], "what": "nonabelian H¹, Tate–Nakayama for tori, inner twists in characteristic 0, fundamental tori, Kottwitz's map, classifications"},
     {"roadmap": "BunGAndNewtonStrata", "sections": ["§0.6", "§1.11", "§1.12", "§1.13", "§1.18", "§1.44"], "what": "B(G), classification, decent representatives, J_b, basic classes, connected-centre surjectivity"},
     {"roadmap": "ArithmeticGaloisDuality", "sections": ["§R02.1.2", "§R02.1.5", "§R02.4.2"], "what": "inverse limits, continuous extensions and H², unbalanced cochain products, local terms"},
     {"roadmap": "ProfiniteCohomology", "sections": ["Layer 7"], "what": "Shapiro's lemma"},
@@ -378,7 +389,7 @@
     {"roadmap": "AutomorphicFormsOnReductiveGroups", "sections": ["§2.4", "§2.5", "§2.6", "§2.7", "§3.2", "§4.2"], "what": "IrrAdmissible, recGL, HasWhittakerModel, globalization, automorphic and cuspidal representations"},
     {"roadmap": "LanglandsParameterStacks", "sections": ["§0.1", "§0.2", "§1.13"], "what": "section equivalence; comparison objects"},
     {"roadmap": "NilpotentOrbits", "sections": ["Layer 2"], "what": "Jacobson–Morozov"},
-    {"roadmap": "AutomorphicLFunctionsAndLocalFactors", "sections": ["Layer AL.3"], "what": "strong multiplicity one"},
+    {"roadmap": "AutomorphicLFunctionsAndLocalFactors", "sections": ["Layer AL.3", "§AL.4.1.3"], "what": "strong multiplicity one; signs of conjugate self-dual cuspidal representations (signed Asai L-functions)"},
     {"roadmap": "ModularityAndLanglandsExtensions", "sections": ["§3.4", "§3.8", "§3.13"], "what": "types of self-dual cuspidal representations; comparison objects"},
     {"roadmap": "ExceptionalThetaCorrespondencesForG2", "sections": ["§0.7", "§0.8"], "what": "comparison objects"}
   ],
@@ -389,14 +400,10 @@
     {"slug": "inner-twists-over-any-field", "title": "Inner twists of a connected reductive group over an arbitrary field", "neededBy": ["1.1", "1.2", "1.7"],
      "detail": "EndoscopicTransferAndUnitaryTraceComparison §1.6 states inner twists and their classification only over fields of characteristic 0; local fields of positive characteristic need them. The general statement uses F^sep, Layer 9D's automorphism sheaf with its inner/outer interface, and EndoscopicTransferAndUnitaryTraceComparison §1.1 for nonabelian H¹.",
      "needs": "Inner twists of a connected reductive group over any field via F^sep, their equivalence, the bijection with H¹(F, G_ad), the existence and uniqueness of the quasi-split inner form, and composition of inner twists.",
-     "supplier": "ReductiveGroups", "section": "Layer 9D: classification, relative groups and forms"},
-    {"slug": "parabolic-types-over-a-field", "title": "Types of parabolic subgroups over a field", "neededBy": ["2.3"],
-     "detail": "Relevance compares a Galois-stable set of simple roots with the parabolics of an inner form defined over F. ReductiveGroups §7.3 has parabolic subgroup schemes, conjugacy over an algebraically closed field and parabolics as P_G(λ), but not the type map with its Galois equivariance.",
-     "needs": "The type of a parabolic subgroup of G over the algebraic closure as a subset of the simple roots of the canonical based root datum, its Galois equivariance t(σP) = μ_G(σ)t(P), and for quasi-split G with an F-Borel B, for each Galois-stable J exactly one F-parabolic containing B of type J.",
-     "supplier": "ReductiveGroups", "section": "Layer 7: structure theory"},
+     "supplier": "ReductiveGroups", "section": "§9D.10 (new, at the end of Layer 9D: classification, relative groups and forms)"},
     {"slug": "conjugate-self-dual-cuspidal-sign", "title": "Signs of conjugate self-dual cuspidal representations", "neededBy": ["7.2"],
-     "detail": "ModularityAndLanglandsExtensions §3.4 gives the symplectic or orthogonal type of a self-dual cuspidal representation by a pole of a partial L-function; the unitary analogue, used by EndoscopicTransferAndUnitaryTraceComparison §11.0e as 'the prescribed sign', is stated nowhere.",
-     "needs": "For a unitary conjugate self-dual cuspidal representation of GL_m(𝔸_E), exactly one of the two partial Asai L-functions has a pole at s = 1, defining its sign independently of the finite set of excluded places.",
-     "supplier": "EndoscopicTransferAndUnitaryTraceComparison", "section": "Layer 11: local unitary packets and global classification"}
+     "detail": "ModularityAndLanglandsExtensions §3.4 gives the symplectic or orthogonal type of a self-dual cuspidal representation by a pole of a partial L-function; the unitary analogue, used by EndoscopicTransferAndUnitaryTraceComparison §11.0e as 'the prescribed sign', is stated nowhere. It is a statement about L-functions of GL_m(𝔸_E): AutomorphicLFunctionsAndLocalFactors already owns the unramified factors and partial Euler products of any representation of the L-group (§§AL.4.1.1–AL.4.1.2), the simple pole of L^S(s, μ × μ^∨) at s = 1 (§AL.3.6.1) and the Jacquet–Shalika bound (§AL.3.3.8), and TwistedAutomorphicDescents (gap type-poles-and-cross-factor) already asks it for the signed Asai dichotomy. Mok §2.5, (2.5.9) and pp. 35–36: L^S(μ × μ^c) = L^S(As⁺)L^S(As⁻); for μ^c ≅ μ^∨ the left side has a simple pole at s = 1, and both Asai factors are nonzero there (Shahidi), so exactly one has a pole. An open head of AutomorphicLFunctionsAndLocalFactors defines the local signed Asai factors (AL.4.2.5), whose products over the places are these functions, and takes the pole sign as a hypothesis (AL.5.1.3, AL.5.3.3); no roadmap, on main or at an open head, states the dichotomy or the continuation.",
+     "needs": "For E/F a quadratic extension of number fields and μ a unitary cuspidal representation of GL_m(𝔸_E): the partial Asai L-functions L^S(s, μ, As^±) defined by their unramified factors (at a split place v = ww̄, det(1 − A_w ⊗ A_w̄ q_v^{−s})⁻¹ for both signs; at an inert place with Satake parameters α_i, ∏_i (1 ∓ α_i q_v^{−s})⁻¹ ∏_{i<j} (1 − α_iα_j q_v^{−2s})⁻¹); the factorization L^S(s, μ × μ^c) = L^S(s, μ, As⁺)L^S(s, μ, As⁻); meromorphic continuation of both factors and their nonvanishing at s = 1; and, for μ^c ≅ μ^∨, that exactly one of them has a pole at s = 1, which one not depending on S.",
+     "supplier": "AutomorphicLFunctionsAndLocalFactors", "section": "§AL.4.1.3 (new, after §AL.4.1.2 in AL.4.1 Satake factors and convergence, Layer AL.4: Parameters and local determinant comparisons)"}
   ]
 }

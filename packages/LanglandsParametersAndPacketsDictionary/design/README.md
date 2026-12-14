@@ -15,9 +15,10 @@ algebraic on `SL₂(ℂ)` give the same set of Ĝ-conjugacy classes; for `GLₙ`
 Weil–Deligne parameter with its Frobenius-semisimplicity predicate. Second, if Kaletha's profinite
 group u is attached to a local field F of characteristic zero, then `H¹(Γ, u) = 0` and
 `H²(Γ, u)` is `ℤ̂` for F nonarchimedean and `ℤ/2` for `F = ℝ`; this makes rigid inner twists
-canonical, and Kaletha's duality pairs their classes with the components of the centre of the
-dual of `G/Z`. Third, a parameter of `W_F` into the L-group is essentially tempered exactly when a
-twist by a continuous cocycle with values in the centre of Ĝ makes it tempered.
+canonical, and Kaletha's duality pairs their classes with the components of the preimage, in the
+centre of the dual of `G/Z`, of the Galois invariants of the centre of Ĝ. Third, a parameter of
+`W_F` into the L-group is essentially tempered exactly when a twist by a continuous cocycle with
+values in the centre of Ĝ makes it tempered.
 
 The roadmap sits on four suppliers. ReductiveGroupsPartII provides the dual group and the L-group
 over `ℤ`; ClassFieldTheory and Tau Ceti provide the Weil groups of all local fields with the
@@ -41,7 +42,7 @@ and its proof route use. Layers 0, 2, 3 and 4 hold over every local field. In La
 extended pure inner twists hold over every local field and the rigid ones over local fields of
 characteristic zero, which is Kaletha's setting. Layer 5 inherits the hypotheses of the
 rigidification it uses. Layer 7 is global, over number fields. The proposed names of definitions
-are written in prose; `Suggested.lean` will declare the few that the pinned libraries can state.
+are written in prose; those the pinned libraries can state are declared in `Suggested.lean`.
 
 ## Conventions
 
@@ -211,9 +212,8 @@ the three rigidifications that papers use and the characters of the dual centre 
 ### 1.1 Inner twists and the identification of L-groups
 
 Inner twists of a connected reductive group over an arbitrary field, their classification by
-`H¹(F, G_ad)` and the quasi-split inner form are the section on inner twists over an arbitrary field
-that this roadmap adds to ReductiveGroups Layer 9D (Exact supplier contracts). Prove that an inner
-twist `ψ : G → G'` over a local field induces a Γ-equivariant isomorphism of based root data
+`H¹(F, G_ad)` and the quasi-split inner form are those of ReductiveGroups §9D.10. Prove that an
+inner twist `ψ : G → G'` over a local field induces a Γ-equivariant isomorphism of based root data
 `Ψ₀(G) ≅ Ψ₀(G')`, independent of ψ within its class, hence an identification `ᴸG = ᴸG'` over
 `W_F` canonical up to conjugation by `Ĝ(ℂ)` (Kaletha, *Rigid inner forms*, §1, p. 2).
 
@@ -221,8 +221,8 @@ twist `ψ : G → G'` over a local field induces a Γ-equivariant isomorphism of
   the same isomorphism.
 - The identification is compatible with composition of inner twists.
 
-*Needs:* ReductiveGroups Layer 9D (inner twists over an arbitrary field, added by this roadmap);
-ReductiveGroups §7.2; ReductiveGroupsPartII §RG2.5.1 (*dual-based-root-datum*) and §RG2.5.2
+*Needs:* ReductiveGroups §9D.10 (inner twists over an arbitrary field); ReductiveGroups §7.2;
+ReductiveGroupsPartII §RG2.5.1 (*dual-based-root-datum*) and §RG2.5.2
 (*l-group-change-of-pinning*).
 
 **Checks.**
@@ -246,7 +246,7 @@ p. 28; Gan–Gross–Prasad, §9, p. 30).
 - The forgetful map to inner twists is `H¹(F, G) → H¹(F, G_ad)`.
 
 *Needs:* §1.1; EndoscopicTransferAndUnitaryTraceComparison §1.1 (nonabelian `H¹` and twisting);
-ReductiveGroups Layer 9D (inner twists over an arbitrary field, added by this roadmap).
+ReductiveGroups §9D.10 (inner twists over an arbitrary field).
 
 **Checks.**
 
@@ -258,15 +258,19 @@ ReductiveGroups Layer 9D (inner twists over an arbitrary field, added by this ro
 
 ### 1.3 Extended pure inner twists over a nonarchimedean field
 
-Let F be nonarchimedean, `F^nr` its maximal unramified extension and σ the arithmetic Frobenius.
-Define an extended pure inner twist of G as a triple `(G', ψ, b)` with `b ∈ G(F^nr)` basic in the
-sense of BunGAndNewtonStrata §1.18 and `ψ : G_{F^nr} → G'_{F^nr}` an isomorphism with
-`ψ⁻¹ ∘ σ(ψ) = Ad(b)`; isomorphisms are pairs `(f, g)` with `g ∈ G(F^nr)`, `b₂ = g b₁ σ(g)⁻¹` and
-`f ∘ ψ₁ = ψ₂ ∘ Ad(g)` (Hansen–Kaletha–Weinstein, §2.1–2.2, pp. 9–10; Kaletha, *Rigid inner forms vs
-isocrystals*, §4, p. 12).
+Let F be nonarchimedean, `F^nr` its maximal unramified extension, `F̆` the completion of `F^nr`
+and σ the arithmetic Frobenius. Define an extended pure inner twist of G as a triple `(G', ψ, b)`
+with `b ∈ G(F^nr)` basic in the sense of BunGAndNewtonStrata §1.18 and `ψ : G_{F^nr} → G'_{F^nr}`
+an isomorphism with `ψ⁻¹ ∘ σ(ψ) = Ad(b)`; isomorphisms are pairs `(f, g)` with `g ∈ G(F̆)`,
+`b₂ = g b₁ σ(g)⁻¹` and `f ∘ ψ₁ = ψ₂ ∘ Ad(g)` over `F̆`, f an F-isomorphism `G'₁ → G'₂`
+(Hansen–Kaletha–Weinstein, §2.1–2.2, pp. 9–10; Kaletha, *Rigid inner forms vs isocrystals*,
+§3.1, p. 5, and §4, p. 12). The conjugator ranges over `G(F̆)`, as in the σ-conjugacy defining
+`B(G)` in BunGAndNewtonStrata §0.6.
 
 - ψ extends to an inner twist over `F^sep`; `G'` is isomorphic to the σ-centralizer `J_b` of
   BunGAndNewtonStrata §1.13.
+- For `g ∈ G(F̆)` with `b₂ = g b₁ σ(g)⁻¹`, the `F̆`-isomorphism `ψ₂ ∘ Ad(g) ∘ ψ₁⁻¹` is fixed by σ,
+  hence defined over F because `F̆^σ = F`: every such g is part of exactly one isomorphism.
 - Every automorphism `(f, g)` of an extended pure inner twist has `g ∈ J_b(F)` and f equal to
   conjugation by `ψ(g) ∈ G'(F)`.
 - Isomorphism classes of extended pure inner twists are in bijection with `B(G)_basic`, the inverse
@@ -286,6 +290,10 @@ ReductiveGroupsPartII §RG2.1.1 (*steinberg-quasi-split*).
   `D^×` underlies an extended pure inner twist of `GL₂` though not a pure one.
 - For `SL₂`, `B(SL₂)_basic ≅ π₁(SL₂)_Γ = 0`, so `SL₁(D)` underlies no extended pure inner twist of
   `SL₂`: the centre of `SL₂` is not connected.
+- For `G = G_m` over `ℚ₃`, `ψ = id` and `b₁ = 1`, `b₂ = 4`: both have valuation 0, hence the same
+  class in `B(G_m) = ℤ`, and Lang's theorem on `O_F̆ˣ` gives `g ∈ O_F̆ˣ` with `g σ(g)⁻¹ = 4`, so the
+  two triples are isomorphic. A definition with conjugators in `G(F^nr)` would separate them: such a
+  g lies in an unramified `F_n`, and `N_{F_n/F}` of `g σ(g)⁻¹ = 4` gives `4ⁿ = 1`, which is false.
 
 ### 1.4 The Kottwitz set of an archimedean field
 
@@ -388,8 +396,7 @@ restriction to u is an algebraic homomorphism `u → Z`, `H¹(u → W, Z → G)`
   (Kaletha, §5.1, pp. 28–29).
 
 *Needs:* §1.1; §1.2; §1.6; EndoscopicTransferAndUnitaryTraceComparison §1.1, §1.9 (surjectivity from
-a fundamental torus) and §1.11; ReductiveGroups Layer 9D (inner twists over an arbitrary field,
-added by this roadmap).
+a fundamental torus) and §1.11; ReductiveGroups §9D.10 (inner twists over an arbitrary field).
 
 **Checks.**
 
@@ -403,15 +410,26 @@ added by this roadmap).
 
 ### 1.8 Duality for rigid inner twists
 
-For `[Z → G]` with G connected reductive over F of characteristic 0, define Kaletha's functor
+For `[Z → G]` with G connected reductive over F of characteristic 0, define
+`H¹_sc(u → W, Z → G)` as the quotient of `H¹(u → W, Z → G)` by the relation in which `z₁` and `z₂`
+are equivalent when `z₂ z₁⁻¹`, a cocycle with values in the twist `G₁` of G by the image of `z₁` in
+`Z¹(Γ, G_ad)`, lies in the image of `Z¹(Γ, G_{1,sc})`, `G_{1,sc}` the simply connected cover of the
+derived group of `G₁` (Kaletha, *Rigid inner forms*, §3.4, pp. 15–16). Define Kaletha's functor
 `Ȳ_{+,tor}` (from `X_*(S/Z)` modulo the augmentation of `X_*(S)` for maximal tori S, glued along
 conjugation), prove that there is a unique isomorphism `Ȳ_{+,tor} → H¹_sc(u → W)` extending the
 Tate–Nakayama isomorphism of tori and lifting the map to `Hom(u, Z)^Γ`, and define the pairing
 `H¹(u → W, Z → G) × π₀(Z(Ĝ̄)⁺) → ℚ/ℤ`, where `Ĝ̄` is the dual of `G/Z` and `Z(Ĝ̄)⁺` the preimage of
-`Z(Ĝ)^Γ` (Kaletha, *Rigid inner forms*, §4.1, pp. 16–18, Theorem 4.8, p. 24, Theorem 4.11, p. 26,
-Proposition 5.3, p. 33, Corollary 5.4, p. 34).
+`Z(Ĝ)^Γ`, through `H¹ → H¹_sc ≅ Ȳ_{+,tor}` and the embedding `Ȳ_{+,tor} → π₀(Z(Ĝ̄)⁺)^D` into the
+Pontryagin dual (Kaletha, *Rigid inner forms*, §4.1, pp. 16–18, Theorem 4.8, p. 24, Theorem 4.11,
+p. 26, Proposition 5.3, p. 33, Corollary 5.4, p. 34).
 
-- The left kernel of the pairing is trivial; it is perfect when F is p-adic or G a torus.
+- `H¹ → H¹_sc` is surjective, and bijective when F is p-adic (Kneser's theorem) or G is a torus
+  (`G_sc = 1`); its fibre over the base point is the image of `H¹(F, G_sc)`.
+- The map `H¹_sc(u → W, Z → G) → π₀(Z(Ĝ̄)⁺)^D` is injective; it is bijective when F is p-adic or G a
+  torus, and for `F = ℝ` its image is the set of characters killing the image of the norm
+  `N_{ℂ/ℝ}` on `Z(Ĝ̄)` (Kaletha, Proposition 5.3, p. 33). Hence on `H¹(u → W, Z → G)` the left
+  kernel of the pairing is the image of `H¹(F, G_sc)`: trivial, and the pairing perfect, when F is
+  p-adic or G a torus.
 - For `Z = 1` it is Kottwitz's pairing of EndoscopicTransferAndUnitaryTraceComparison §1.11.
 - Proof route: the explicit cocycles of Kaletha §4.5–§4.6 use the unbalanced cup products of
   ArithmeticGaloisDuality §R02.1.5; the extension to reductive groups uses a fundamental maximal
@@ -426,6 +444,14 @@ ArithmeticGaloisDuality §R02.1.5 (unbalanced cochain products); ReductiveGroups
 - For `SL₂` over a p-adic field with `Z = μ₂`, `Ĝ̄ = SL₂(ℂ)` and `π₀(Z(Ĝ̄)⁺) = μ₂`; the pairing
   identifies the two rigid inner twists of §1.7 with the two characters of `μ₂`.
 - For a torus and `Z = 1` the isomorphism is the Tate–Nakayama isomorphism `X_*(S)_{Γ,tor} ≅ H¹(F, S)`.
+- Non-example over `ℝ`: for `SU(2)` and `Z = 1`, `H¹(ℝ, SU(2))` has two elements while
+  `Ĝ = PGL₂(ℂ)` has trivial centre, so both classes pair trivially and `H¹_sc` is a point: the left
+  kernel on `H¹` is the image of `H¹(ℝ, SU(2))`, not trivial. For `SL₂` and `Z = μ₂` the three
+  classes of §1.7 go onto the two characters of `π₀(Z(Ĝ̄)⁺) = μ₂`, the two classes over `SU(2)`
+  becoming equal in `H¹_sc`.
+- For `U(1)` of `ℂ/ℝ` and `Z = 1`, `Z(Ĝ̄) = ℂˣ` is connected while `Z(Ĝ̄)⁺ = Z(Ĝ)^Γ = {±1}` has two
+  components, paired perfectly with `H¹(ℝ, U(1)) = ℤ/2`: reading `π₀(Z(Ĝ̄))` in place of
+  `π₀(Z(Ĝ̄)⁺)` would lose the nontrivial class.
 
 ### 1.9 The characters of the dual centre attached to a rigidification
 
@@ -459,10 +485,10 @@ only), `PGL₂` (all pure) and `GL₂` over `ℝ` with `ℍˣ`.
 
 ### Dependencies
 
-ReductiveGroups Layer 9D (with the section this roadmap adds); EndoscopicTransferAndUnitaryTraceComparison
-§§1.1, 1.2, 1.9, 1.11; BunGAndNewtonStrata §§0.6, 1.11–1.13, 1.18, 1.44; ArithmeticGaloisDuality
-§§R02.1.2, R02.1.5, R02.4.2; ClassFieldTheory Layers 5 and 8; ProfiniteCohomology Layer 7;
-ReductiveGroupsPartII §§RG2.1.1, RG2.1.5, RG2.5.
+ReductiveGroups §§9D.1, 9D.10; EndoscopicTransferAndUnitaryTraceComparison §§1.1, 1.2, 1.9, 1.11;
+BunGAndNewtonStrata §§0.6, 1.11–1.13, 1.18, 1.44; ArithmeticGaloisDuality §§R02.1.2, R02.1.5,
+R02.4.2; ClassFieldTheory Layers 5 and 8; ProfiniteCohomology Layer 7; ReductiveGroupsPartII
+§§RG2.1.1, RG2.1.5, RG2.5.
 
 ## Layer 2: parabolic subgroups of the L-group and relevance
 
@@ -489,10 +515,12 @@ Prove that every parabolic subgroup of `ᴸG` is `Ĝ(ℂ)`-conjugate to exactly 
 
 - Proof route: conjugate `P°` to a standard `P̂_J`; an element `(g, w)` of P normalizes `P̂_J`, so
   `μ̂_G(w)` fixes the type J and `(1, w)` normalizes `P̂_J`; self-normalization of parabolics of Ĝ
-  gives `P = P̂_J ⋊ W_F`; uniqueness of J is uniqueness of the type over `ℂ`.
+  (FlagVarieties §3.2) gives `P = P̂_J ⋊ W_F`; uniqueness of J is uniqueness of the type of a
+  parabolic of Ĝ over `ℂ` (FlagVarieties §3.1).
 
-*Needs:* §2.1; ReductiveGroups §7.3 (conjugacy of parabolics over an algebraically closed field,
-Levi complements); ReductiveGroupsPartII §RG2.5.1 (*galois-action-on-dual-group*).
+*Needs:* §2.1; FlagVarieties §3.1 (the type of a parabolic over an algebraically closed field, its
+conjugacy invariance and uniqueness) and §3.2 (pointwise self-normalization); ReductiveGroups §7.3
+(Levi complements); ReductiveGroupsPartII §RG2.5.1 (*galois-action-on-dual-group*).
 
 **Checks.**
 
@@ -506,14 +534,29 @@ Levi complements); ReductiveGroupsPartII §RG2.5.1 (*galois-action-on-dual-group
 Let `ψ : G* → G'` be an inner twist with `G*` quasi-split, identifying `ᴸG' = ᴸG*` (§1.1). Define a
 parabolic P of `ᴸG*` to be `G'`-relevant if its standard representative `P_J` has J equal, under
 the identification of simple roots of §1.1 and the duality of ReductiveGroupsPartII §RG2.5.1, to the
-type of a parabolic subgroup of `G'` defined over F; types of parabolics are those of the section on
-types of parabolic subgroups that this roadmap adds to ReductiveGroups Layer 7 (Borel, §3;
-Haines, §4, p. 9; Arthur, *Unipotent automorphic representations*, §6, p. 37).
+type of a parabolic subgroup of `G'` defined over F. The type `t(Q)` of a parabolic subgroup Q of
+`G'_{F̄}` is its type in the sense of FlagVarieties §3.1 with respect to a Borel pair `(B, T)` of
+`G'_{F̄}`, read in the simple roots of the canonical based root datum `Ψ₀(G')`; it does not depend
+on `(B, T)`, two Borel pairs being conjugate by an element unique up to `T(F̄)`, which acts
+trivially on the based root datum (Borel, §3; Haines, §4, p. 9; Arthur, *Unipotent automorphic
+representations*, §6, pp. 37–38).
 
+- For `σ ∈ Γ`, acting on `G'_{F̄}` through its unique extension to `F̄`,
+  `t(σQ) = μ_{G'}(σ)(t(Q))`, so a parabolic F-subgroup of `G'` has a Galois-stable type; if `G'`
+  is quasi-split with an F-Borel subgroup B, every Galois-stable J is the type of exactly one
+  parabolic F-subgroup of `G'` containing B (Borel, §3). Proof route: σ carries a Borel pair
+  `(B, T)` with `B ⊂ Q` to `(σB, σT)` with `σB ⊂ σQ`, inducing `μ_{G'}(σ)` on the simple roots of
+  the canonical datum (ReductiveGroups §7.2); for quasi-split `G'` take a maximal F-torus `T ⊂ B`,
+  so that σ sends the standard parabolic `P_J` of `(B, T)` to `P_{μ_{G'}(σ)J}`, the defining ideal
+  of `P_J` is Galois-stable when J is, and `P_J` descends to F, while a parabolic containing B is
+  the `P_J` of its type (FlagVarieties §2.2).
 - Relevance depends only on the `Ĝ`-conjugacy class of P and on the class of ψ.
 - If `G'` is quasi-split, every parabolic of `ᴸG'` is relevant.
 
-*Needs:* §1.1; §2.2; ReductiveGroups Layer 7 (types of parabolic subgroups, added by this roadmap).
+*Needs:* §1.1; §2.2; FlagVarieties §2.2 (subgroups containing B are the standard parabolics) and
+§3.1 (the type of a parabolic over an algebraically closed field); ReductiveGroups §7.1 (conjugacy
+of Borel pairs), §7.2 (absolute root datum with Galois action) and §7.3 (parabolic F-subgroups);
+ModularCurves §0.5 (descent of closed subschemes).
 
 **Checks.**
 
@@ -544,7 +587,7 @@ to be `G'`-relevant if every parabolic P of `ᴸG*` having a Levi subgroup that 
 
 ### Dependencies
 
-Layer 0; §1.1; ReductiveGroups §7.3 and Layer 7 (with the section this roadmap adds);
+Layer 0; §1.1; ReductiveGroups §§7.1–7.3; FlagVarieties §§2.2, 3.1–3.2; ModularCurves §0.5;
 ReductiveGroupsPartII §§RG2.5.1–RG2.5.2.
 
 ## Layer 3: Langlands parameters
@@ -558,7 +601,8 @@ and whose restriction to `SL₂(ℂ)` is algebraic, that is induced by a morphis
 of `G*` the subset `Φ(G') ⊂ Φ(G*)` consists of the `G'`-relevant classes (§2.4) (Haines, §4, p. 9;
 Gross–Reeder, §3.2, pp. 14–15; Borel, §8.2).
 
-- `φ(I_F)` is finite for nonarchimedean F, because `Ĝ(ℂ)` has no small subgroups and inertia is
+- For nonarchimedean F the `Ĝ(ℂ)`-coordinate of φ is trivial on an open subgroup of `I_F`, so it
+  takes finitely many values on `I_F`, because `Ĝ(ℂ)` has no small subgroups and inertia is
   profinite.
 - The restrictions of φ to `W_F` and to `SL₂(ℂ)` commute.
 - In cocycle form, an L-parameter is a continuous 1-cocycle of `L_F` in `Ĝ(ℂ)` with the same
@@ -584,11 +628,11 @@ Gross–Reeder, §3.2, pp. 14–15; Borel, §8.2).
 ### 3.2 The Weil–Deligne form
 
 Let F be nonarchimedean. Define a Weil–Deligne parameter of G as a pair `(ρ, N)` with
-`ρ : W_F → ᴸG` a homomorphism over `W_F`, trivial on an open subgroup of inertia, with `ρ(w)`
-semisimple for every w, and N a nilpotent element of `Lie Ĝ` with `Ad(ρ(w)) N = ‖w‖ N`, up to
-`Ĝ(ℂ)`-conjugacy. Prove that `φ ↦ (ρ, N)` with `ρ(w) = φ(w, d(w))` and `N = dφ(e)` is a bijection
-from `Φ(G)` onto the classes of Weil–Deligne parameters, compatible with relevance (Gross–Reeder,
-§2.1, Lemma 2.1, p. 9, and Proposition 2.2, p. 10).
+`ρ : W_F → ᴸG` a homomorphism over `W_F` whose `Ĝ(ℂ)`-coordinate is trivial on an open subgroup of
+inertia, with `ρ(w)` semisimple for every w, and N a nilpotent element of `Lie Ĝ` with
+`Ad(ρ(w)) N = ‖w‖ N`, up to `Ĝ(ℂ)`-conjugacy. Prove that `φ ↦ (ρ, N)` with `ρ(w) = φ(w, d(w))`
+and `N = dφ(e)` is a bijection from `Φ(G)` onto the classes of Weil–Deligne parameters, compatible
+with relevance (Gross–Reeder, §2.1, Lemma 2.1, p. 9, and Proposition 2.2, p. 10).
 
 - Proof route: apply Gross–Reeder's Proposition 2.2 to the complex group `ᴸG_K` with identity
   component Ĝ; its geometric Frobenius `Fr` with `|Fr| = q⁻¹` is the inverse of the arithmetic one,
@@ -628,10 +672,10 @@ LanglandsParameterStacks §0.1; Tau Ceti `TauCeti.PointTopology.isTopologicalGro
 
 **Checks.**
 
-- For `Λ = ℂ` with its usual topology, the restriction to inertia of a Weil parameter has finite
-  image.
+- For `Λ = ℂ` with its usual topology, the `Ĝ(ℂ)`-coordinate of a Weil parameter takes finitely
+  many values on inertia.
 - For `Λ = ℚ_ℓ`, `ℓ ≠ p`, the unipotent tame `GL₂` example of LanglandsParameterStacks §0.2 is a Weil
-  parameter with infinite inertia image.
+  parameter whose `Ĝ(ℚ_ℓ)`-coordinate takes infinitely many values on inertia.
 - For Λ a finite extension of `ℚ_ℓ`, a map from a profinite set to Λ is continuous exactly when it
   lies in, and is continuous for, a finitely generated `ℤ_ℓ`-submodule, so Weil parameters over Λ
   are the L-parameters of LanglandsParameterStacks §0.2.
@@ -666,7 +710,8 @@ isocrystals*, §4, p. 13).
   inject.
 - Each group depends on φ only up to the isomorphism induced by conjugation.
 - φ is discrete (no proper Levi of `ᴸG` contains its image) exactly when `S_φ / Z(Ĝ)^Γ` is finite
-  (Gross–Reeder, §3.2, p. 15); then `S♮_φ = S_φ`, the fixed points of `Ad ∘ φ` in `Ĝ_sc` being
+  (after Gross–Reeder, §3.2, p. 15, who assume the maximal central torus of G anisotropic and use
+  the full centralizer); then `S♮_φ = S_φ`, the fixed points of `Ad ∘ φ` in `Ĝ_sc` being
   finite (Hansen–Kaletha–Weinstein, §2.3, p. 12).
 
 *Needs:* §3.1; §1.9; ReductiveGroups §§3.1, 3.3, 3.5 (closed subgroups, quotients, identity
@@ -679,8 +724,11 @@ component and component group); ReductiveGroupsPartII §RG2.5.2 (*dual-centre-an
   `S̄_φ = (ℤ/2)²`; for `Z = μ₂`, `S⁺_φ` is the quaternion group of order 8 in `SL₂(ℂ)`, with four
   characters trivial on its centre `π₀(Z(Ĝ̄)⁺) = μ₂` and one two-dimensional representation
   nontrivial on it (Kaletha, *Rigid inner forms*, remark in §5.4, p. 43).
-- For `GLₙ` every centralizer is a product of general linear groups, so all four groups are
-  trivial or connected.
+- For `GLₙ` every centralizer `S_φ` is a product of general linear groups, hence connected: the
+  groups (a) and (b) are trivial and `S♮_φ`, a quotient of `S_φ`, is connected. The group (d) need
+  not be: `π₀(S⁺_φ)` is a quotient of `π₀(Z(Ĝ̄)⁺)`, and for `GL₂`, `Z = μ₂` and φ irreducible,
+  `G/Z ≅ PGL₂ × G_m`, `Ĝ̄ = SL₂(ℂ) × ℂˣ` maps to `GL₂(ℂ)` by `(g, t) ↦ gt` with kernel `±(1, 1)`,
+  `S_φ = ℂˣ` and `S⁺_φ = μ₂ × ℂˣ`, so `π₀(S⁺_φ) = μ₂`, whose two characters label `GL₂` and `D^×`.
 - For `G = PGL₃` (Ĝ = `SL₃(ℂ)`) and its principal parameter, `S_φ = Z(Ĝ) = μ₃`, so `π₀(S_φ) = μ₃`
   and `S̄_φ = 1`; for `G = SL₃` (Ĝ = `PGL₃(ℂ)`) both are trivial. For split G these are the raw
   and fixed-split groups of ExceptionalThetaCorrespondencesForG2 §0.8, and for quasi-split classical
@@ -758,8 +806,8 @@ on pairs `(t, π)` with t an object of 𝒯 and `π ∈ Irr(G_t(F))`, with value
 under isomorphisms `(t₁, π) ↦ (t₂, π ∘ f⁻¹)` and such that `LL(t, π)` is `G_t`-relevant. The L-packet
 `Π_φ(t)` is the fibre over φ, and `Π_φ` the union over the classes of 𝒯 (Haines, §4,
 Conjecture 4.0.1, p. 9; Kaletha, *Rigid inner forms*, §5.4, pp. 41–42; Gan–Gross–Prasad, §9, p. 30).
+Being the fibres of `LL(t, ·)`, the packets `Π_φ(t)` partition `Irr(G_t(F))`.
 
-- Packets of distinct parameters are disjoint and the packets exhaust each `Irr(G_t(F))`.
 - `Π_φ(t)` is empty when φ is not `G_t`-relevant.
 - For pure, extended pure and rigid 𝒯 every automorphism of t is conjugation by `G_t(F)` (§§1.2,
   1.3, 1.5, 1.7), so `Π_φ(t)` depends only on the class of t; for bare inner twists the outer
@@ -782,9 +830,10 @@ G alone; (b) `Irr(π₀(S_φ))` for pure 𝒯, the restriction to `π₀(Z(Ĝ)^�
 character of §1.9 of t; (c) the irreducible algebraic representations of `S♮_φ` for extended pure 𝒯,
 whose restriction to `Z(Ĝ)^Γ` is `λ_b`-isotypic; (d) `Irr(π₀(S⁺_φ))` for rigid 𝒯 realized by Z, with
 central character on `π₀(Z(Ĝ̄)⁺)` given by §1.9. It is Whittaker-normalized for a Whittaker datum 𝔴
-if for tempered φ the unique 𝔴-generic member of `Π_φ(G*, trivial rigidification)` goes to the
-trivial representation (Kaletha, *Rigid inner forms*, (1.1), p. 1, and diagram (5.7), p. 41;
-Kaletha, *Rigid inner forms vs isocrystals*, §4, p. 13; Gan–Gross–Prasad, §§9–10, pp. 30–33).
+if for tempered φ the packet `Π_φ(G*, trivial rigidification)` contains exactly one 𝔴-generic member
+and ι sends it to the trivial representation (Kaletha, *Rigid inner forms*, (1.1), p. 1, and
+diagram (5.7), p. 41; Kaletha, *Rigid inner forms vs isocrystals*, §4, p. 13; Gan–Gross–Prasad,
+§§9–10, pp. 30–33).
 
 - For nonarchimedean F the expected maps are bijections; over `ℝ` they are injective only
   (Kaletha, *Rigid inner forms*, (1.1), p. 1).
@@ -796,7 +845,12 @@ Kaletha, *Rigid inner forms vs isocrystals*, §4, p. 13; Gan–Gross–Prasad, �
 - For the `SL₂` Klein-four parameter with `Z = μ₂`, a bijective enhancement sends the four members
   on `SL₂(F)` to the four characters of the quaternion group trivial on its centre and the member on
   `SL₁(D)` to the two-dimensional representation: packet sizes 4 and 1.
-- For `GLₙ` every enhancement is the trivial labelling.
+- For `GLₙ` an enhancement of type (a) or (b) is the trivial labelling, and one of type (c) or (d)
+  is determined by the character of §1.9 alone, because `Z(Ĝ)^Γ → S♮_φ` and
+  `π₀(Z(Ĝ̄)⁺) → π₀(S⁺_φ)` are surjective. For φ irreducible of `GL₂` the member on `D^×` goes to the
+  identity character of `S♮_φ = ℂˣ` (type (c), `λ_b` of the slope-`1/2` class of §1.9) and, for
+  `Z = μ₂`, to the nontrivial character of `π₀(S⁺_φ) = μ₂` (type (d)): reading every `GLₙ`
+  enhancement as trivial would reject both.
 - For quasi-split classical groups over p-adic fields an enhancement of type (a) is a pair
   `(ϱ, χ_ϱ)` of ModularityAndLanglandsExtensions §3.13; for split G, type (a) agrees with the
   enhancements of ExceptionalThetaCorrespondencesForG2 §0.8.
@@ -820,8 +874,8 @@ Define `Ψ⁺(G)` as the `Ĝ(ℂ)`-classes of continuous homomorphisms `ψ : L_F
 sending `W_F` to semisimple elements and algebraic on both copies of `SL₂(ℂ)`, and `Ψ(G)` as those
 whose `Ĝ(ℂ)`-coordinate on `W_F` is relatively compact; no relevance condition is imposed. Define
 `φ_ψ(x) = ψ(x, d(w))` for `x ∈ L_F` over `w ∈ W_F` (Arthur, *Unipotent automorphic
-representations*, §4, pp. 24–26, and §6, p. 37; Arthur, *The endoscopic classification*, outline §1,
-pp. 3–5; Mok, §2.2, p. 10).
+representations*, §4, pp. 24–26, and §6, pp. 37–38; Arthur, *The endoscopic classification*,
+outline §1, pp. 3–5; Mok, §2.2, p. 10).
 
 - `φ_ψ` is an L-parameter and `ψ ↦ φ_ψ` respects conjugation.
 - `φ ↦ (φ, trivial on the second SL₂)` identifies tempered L-parameters with the elements of `Ψ(G)`
@@ -889,7 +943,9 @@ AutomorphicLFunctionsAndLocalFactors Layer AL.3 (strong multiplicity one).
 
 **Checks.**
 
-- For `N = 1`, `Ψ(1)` is the set of unitary Hecke characters and `Ψ̃(1)` its quadratic ones.
+- For `N = 1`, `Ψ(1)` is the set of unitary Hecke characters; in the self-dual case `Ψ̃(1)` is the
+  set of its quadratic ones, and in the unitary case the set of characters χ of `𝔸_Eˣ/Eˣ` with
+  `χ χ^c = 1`, which need not be quadratic.
 - `μ ⊞ μ^∨ ⊞ 1` with μ a non-self-dual cuspidal representation of `GLₙ` lies in `Ψ̃(2n+1)` and is not
   elliptic.
 
@@ -901,11 +957,13 @@ For G one of split `SO_{2n+1}` (Ĝ = `Sp_{2n}`), `Sp_{2n}` (Ĝ = `SO_{2n+1}`), q
 self-dual constituent `μ_i ⊠ ν_{b_i}` whose parity differs from that of Ĝ has even multiplicity, and,
 for `Sp_{2n}` and `SO_{2n}`, `∏ ω_{μ_i}^{ℓ_i b_i}` equals 1, resp. η. The parity of `μ ⊠ ν_b` is
 the type of μ (symplectic or orthogonal, ModularityAndLanglandsExtensions §3.4; for unitary groups
-the conjugate-symplectic or conjugate-orthogonal sign of the section on signs of conjugate self-dual
-cuspidal representations that this roadmap adds to EndoscopicTransferAndUnitaryTraceComparison
-Layer 11) multiplied by `(−1)^{b−1}`; the parity of Ĝ is symplectic for `Sp_{2n}(ℂ)`, orthogonal for
-`SO_N(ℂ)`, and `(−1)^{N−1}κ` for unitary groups. The discrete parameters `Ψ₂(G)` are the elliptic
-ones in `Ψ(G)` (Mok, Definitions 2.4.3 and 2.4.5, pp. 23–24; Arthur, outline §2, p. 7, and §4,
+the sign of AutomorphicLFunctionsAndLocalFactors §AL.4.1.3: exactly one of the two partial Asai
+L-functions `L^S(s, μ, As^±)` of a unitary conjugate self-dual cuspidal μ has a pole at `s = 1`, and
+μ is conjugate orthogonal when it is `As⁺`, conjugate symplectic when it is `As⁻`) multiplied by
+`(−1)^{b−1}`; the parity of Ĝ is symplectic for `Sp_{2n}(ℂ)`, orthogonal for `SO_N(ℂ)`, and
+`(−1)^{N−1}κ` for unitary groups. The discrete parameters `Ψ₂(G)` are the elliptic ones in `Ψ(G)`
+(Mok, Definitions 2.4.3 and 2.4.5, pp. 23–24; for the sign, Mok, §2.5, (2.5.9) and the paragraph
+before Theorem 2.5.4, pp. 35–36, and Theorem 2.5.4(a), p. 36; Arthur, outline §2, p. 7, and §4,
 p. 10; Arthur, *The endoscopic classification*, §1.4).
 
 - Equivalently, the representation of Mok's group `L_ψ × SL₂(ℂ)`, built from the types instead of
@@ -914,8 +972,8 @@ p. 10; Arthur, *The endoscopic classification*, §1.4).
   irreducible self-dual constituents of the opposite sign have even multiplicity
   (Gan–Gross–Prasad, §§3–4, pp. 7–14).
 
-*Needs:* §7.1; ModularityAndLanglandsExtensions §3.4; EndoscopicTransferAndUnitaryTraceComparison
-Layer 11 (signs of conjugate self-dual cuspidal representations, added by this roadmap).
+*Needs:* §7.1; ModularityAndLanglandsExtensions §3.4; AutomorphicLFunctionsAndLocalFactors
+§AL.4.1.3 (signed Asai L-functions and the sign of a conjugate self-dual cuspidal representation).
 
 **Checks.**
 
@@ -927,6 +985,10 @@ Layer 11 (signs of conjugate self-dual cuspidal representations, added by this r
 - The multiplicity-free self-dual parameters with the determinant condition are the discrete
   parameters of ModularityAndLanglandsExtensions §3.8; for unitary groups they are those of
   EndoscopicTransferAndUnitaryTraceComparison §11.0e.
+- For `m = 1` a Hecke character χ of `𝔸_Eˣ/Eˣ` with `χ χ^c = 1` restricts to `𝔸_Fˣ` as 1 or as the
+  quadratic character `ω_{E/F}` of `E/F`, and its partial Asai L-functions are the partial Hecke
+  L-functions of `χ|_{𝔸_Fˣ}` and `χ|_{𝔸_Fˣ} ω_{E/F}`: χ is conjugate orthogonal exactly when
+  `χ|_{𝔸_Fˣ} = 1`. Taking the sign from `As⁻` instead would reverse every unitary parity.
 
 ### 7.3 Localization
 
@@ -947,7 +1009,9 @@ AutomorphicFormsOnReductiveGroups §2.5; EndoscopicTransferAndUnitaryTraceCompar
 
 **Checks.**
 
-- For `ψ = χ` a unitary Hecke character, `ψ_v` is the character `χ_v ∘ Art⁻¹` of `W_{F_v}`.
+- For `ψ = χ` a unitary Hecke character, `ψ_v` is the character `χ_v ∘ Art⁻¹` of `W_{F_v}`, the
+  Artin map sending a uniformizer to an arithmetic Frobenius as in the normalization of `rec` in
+  SmoothRepresentationsOfLocalGroups SR.5.2.
 - Nothing in the definition bounds `ψ_v`: if a cuspidal μ on `GL₂` had at v the complementary-series
   component `Ind(|·|^β, |·|^{−β})`, `0 < β < 1/2`, then `ψ_v = ‖·‖^β ⊕ ‖·‖^{−β}`, which is not
   bounded; since the Ramanujan conjecture is open, localizations are taken in `Ψ⁺`.
@@ -959,7 +1023,8 @@ The `SO_{2n+1}` parity examples and the non-discrete `μ ⊞ μ^∨ ⊞ 1` for `
 ### Dependencies
 
 Layer 6; AutomorphicFormsOnReductiveGroups §§2.5, 3.2, 4.2; AutomorphicLFunctionsAndLocalFactors
-Layer AL.3; ModularityAndLanglandsExtensions §3.4; EndoscopicTransferAndUnitaryTraceComparison Layer 11;
+Layer AL.3 and §AL.4.1.3; ModularityAndLanglandsExtensions §3.4;
+EndoscopicTransferAndUnitaryTraceComparison §§11.0d–11.0e, 11.0g–11.0h;
 SmoothRepresentationsOfLocalGroups SR.5.2.
 
 ## Downstream consumers
@@ -983,9 +1048,12 @@ global Arthur parameters of quasi-split classical groups with their localization
 It leaves to named roadmaps:
 
 - the dual group, the L-group and their functoriality: ReductiveGroupsPartII §RG2.5;
-- inner twists over an arbitrary field and types of parabolic subgroups: ReductiveGroups Layers 9D
-  and 7, in the sections this roadmap adds; inner twists in characteristic 0 are stated by
-  EndoscopicTransferAndUnitaryTraceComparison §1.6, a special case;
+- inner twists over an arbitrary field: ReductiveGroups §9D.10; inner twists in characteristic 0
+  are stated by EndoscopicTransferAndUnitaryTraceComparison §1.6, a special case;
+- standard parabolic subgroups and the type of a parabolic subgroup over an algebraically closed
+  field: FlagVarieties §§2.2, 3.1, 3.2. FlagVarieties works over algebraically closed fields and is
+  built on ReductiveGroups Layer 7, so the Galois action on types and the rational parabolics of a
+  quasi-split group, which use both, are stated here in §2.3;
 - nonabelian Galois cohomology, Tate–Nakayama for tori and Kottwitz's map:
   EndoscopicTransferAndUnitaryTraceComparison §§1.1, 1.2, 1.11;
 - `B(G)`, basic classes and `J_b` over nonarchimedean fields: BunGAndNewtonStrata;
@@ -997,8 +1065,7 @@ It leaves to named roadmaps:
 - the `GLₙ` correspondences: SmoothRepresentationsOfLocalGroups SR.5.2 (`rec`) and
   AutomorphicFormsOnReductiveGroups §2.5 (`recGL`);
 - the type of a self-dual cuspidal representation: ModularityAndLanglandsExtensions §3.4, and the
-  sign of a conjugate self-dual one: EndoscopicTransferAndUnitaryTraceComparison Layer 11, in the
-  section this roadmap adds.
+  sign of a conjugate self-dual one: AutomorphicLFunctionsAndLocalFactors §AL.4.1.3.
 
 Narrower forms on main, recorded as agreement Checks: ExceptionalThetaCorrespondencesForG2 §§0.7–0.8
 (split groups, p-adic fields of characteristic 0; §§3.1, 3.2, 4.1, 4.2, 5.3);
@@ -1050,35 +1117,52 @@ applied here over every local field and number field.
 ### From TauCetiRoadmap.ReductiveGroups
 
 §4.1 (Jordan decomposition), §4.3 (tori), §§3.1, 3.3, 3.5 (closed subgroups, quotients, component
-groups), §7.2 (root datum), §7.3 (parabolic subgroup schemes, conjugacy over `ℂ`, parabolics as
-`P_G(λ)`), §9B.6 (orthogonal groups), §9D.1 (groups of multiplicative type), §9D.8 (forms). The
-package adds two sections:
+groups), §7.1 (Borel subgroups over a field and over `F̄`), §7.2 (root datum), §7.3 (parabolic
+subgroup schemes over a field, conjugacy over `ℂ`, Levi complements, parabolics as `P_G(λ)`), §9B.6
+(orthogonal groups), §9D.1 (groups of multiplicative type), §9D.8 (forms), and §9D.10 (*inner
+twists over an arbitrary field*): inner twists of a connected reductive group over any field
+via `F^sep`, their equivalence, the bijection with `H¹(F, G_ad)`, the existence and uniqueness of
+the quasi-split inner form, and composition of inner twists.
 
-- at the end of Layer 7, *types of parabolic subgroups over a field*: for G connected reductive over
-  a field F, the type of a parabolic subgroup of `G_{F̄}` as a subset of the simple roots of the
-  canonical based root datum, its independence of the Borel, `t(σP) = μ_G(σ) t(P)` so that rational
-  parabolics have Galois-stable types, and, for G quasi-split with an F-Borel B, existence for every
-  Galois-stable J of exactly one F-parabolic containing B of type J (Borel–Tits);
-- at the end of Layer 9D, *inner twists over an arbitrary field*: inner twists of a connected
-  reductive group over any field via `F^sep`, their equivalence, the bijection with
-  `H¹(F, G_ad)`, the existence and uniqueness of the quasi-split inner form, and composition of
-  inner twists.
+### From TauCetiRoadmap.FlagVarieties
+
+§2.2 (over an algebraically closed field, the smooth closed subgroups containing a Borel subgroup B
+are the standard parabolics `P_J`, `J ⊆ S`), §3.1 (every parabolic is conjugate to exactly one
+`P_J`; its type J, invariant under conjugation, with equal types giving conjugate parabolics), §3.2
+(a point normalizing `P_J` lies in `P_J`). They are applied to `G'_{F̄}` in §2.3 and to Ĝ over `ℂ`
+in §2.2.
+
+### From TauCetiRoadmap.ModularCurves
+
+§0.5 (descent of closed subschemes along an affine, flat and surjective morphism), used in §2.3 to
+descend the standard parabolic of a Galois-stable type from `F^sep` to F.
 
 ### From TauCetiRoadmap.EndoscopicTransferAndUnitaryTraceComparison
 
 §1.1 (nonabelian `H¹` of a profinite group with twisting), §1.2 (Tate–Nakayama for tori over local
 fields of characteristic 0), §1.6 (inner twists in characteristic 0), §1.9 (abelianization, and
 surjectivity from a fundamental torus), §1.11 (Kottwitz's map), §§11.0d–11.0e and §§11.0g–11.0h
-(classifications used in §7.3). The package adds, at the end of Layer 11, *signs of conjugate
-self-dual cuspidal representations*: for a unitary conjugate self-dual cuspidal representation of
-`GL_m(𝔸_E)`, exactly one of the two partial Asai L-functions has a pole at `s = 1`, which defines its
-sign, independent of the finite set of excluded places.
+(classifications used in §7.3).
+
+### From TauCetiRoadmap.AutomorphicLFunctionsAndLocalFactors
+
+Layer AL.3 (strong multiplicity one, in §7.1) and §AL.4.1.3 (*signs of conjugate self-dual cuspidal
+representations*): for a quadratic extension `E/F` of number fields and a unitary cuspidal
+representation μ of `GL_m(𝔸_E)` with `μ^c ≅ μ^∨`, the partial Asai L-functions `L^S(s, μ, As^±)`,
+defined by their unramified factors, satisfy `L^S(s, μ × μ^c) = L^S(s, μ, As⁺) L^S(s, μ, As⁻)`,
+continue meromorphically and do not vanish at `s = 1`, and exactly one of them has a pole at
+`s = 1`; which one does not depend on S. Besides the continuation of the Asai factors and their
+nonvanishing at `s = 1`, which are Shahidi's (Mok, §2.5, pp. 35–36), its proof uses §§AL.4.1.1,
+AL.4.1.2 (unramified factors of a representation of the L-group, here the Asai representations, and
+partial Euler products), §AL.3.6.1 (the simple pole of `L^S(s, μ × μ^∨)` at `s = 1`) and §AL.3.3.8
+(the Jacquet–Shalika bound, for the independence of S).
 
 ### From TauCetiRoadmap.BunGAndNewtonStrata
 
-§0.6 (`B(G)`), §1.11 (classification by Newton point and κ), §1.12 (decent representatives), §1.13
-(`J_b`), §1.18 (basic classes and `B(G)_basic ≅ π₁(G)_Γ`), §1.44 (connected-centre surjectivity),
-over nonarchimedean local fields of any characteristic.
+§0.6 (`B(G)`), §1.11 (classification by Newton point and κ, and `B(G)_basic ≅ π₁(G)_Γ`), §1.12
+(decent representatives), §1.13 (`J_b`), §1.18 (basic classes, and the unique basic class with a
+given κ), §1.44 (connected-centre surjectivity), over nonarchimedean local fields of any
+characteristic.
 
 ### From TauCetiRoadmap.ArithmeticGaloisDuality and TauCetiRoadmap.ClassFieldTheory
 
@@ -1098,7 +1182,6 @@ globalization), §§3.2, 4.2 (automorphic and cuspidal representations).
 
 LanglandsParameterStacks §0.1 (section equivalence), §0.2 and §1.13 (comparison);
 NilpotentOrbits Layer 2 (Jacobson–Morozov); ProfiniteCohomology Layer 7 (Shapiro's lemma);
-AutomorphicLFunctionsAndLocalFactors Layer AL.3 (strong multiplicity one);
 ModularityAndLanglandsExtensions §3.4 (types), §3.8 and §3.13 (comparison);
 ExceptionalThetaCorrespondencesForG2 §§0.7–0.8 (comparison).
 

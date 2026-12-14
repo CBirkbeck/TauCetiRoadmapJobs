@@ -9,7 +9,7 @@ year = 2016
 venue = "Annals of Mathematics 184 (2016), 559–632"
 arxiv = "1304.3292"
 locator_scheme = "section"
-locator = "§1 (p. 1–2: (1.1) and pure inner twists); §2 (p. 9); §3.1 Theorem 3.1 and (3.3) (pp. 10–11); §3.2 (p. 12); (3.5), Fact 3.4, Propositions 3.5–3.6, Corollary 3.8 (pp. 12–15); §4.1 (pp. 16–18); Theorem 4.8 (p. 24); Lemmas 4.9–4.10 (pp. 25–26); Theorem 4.11 (p. 26); §5.1 and Fact 5.1 (pp. 28–29); Proposition 5.3 (p. 33); Corollary 5.4 (p. 34); §5.4 diagram (5.7) and the SL₂ remark (pp. 41–43); §5.5 Lemma 5.7 (pp. 44–45)"
+locator = "§1 (p. 1–2: (1.1) and pure inner twists); §2 (p. 9); §3.1 Theorem 3.1 and (3.3) (pp. 10–11); §3.2 (p. 12); (3.5), Fact 3.4, Propositions 3.5–3.6, Corollary 3.8 (pp. 12–15); §3.4 (pp. 15–16: H¹_sc); §4.1 (pp. 16–18); Theorem 4.8 (p. 24); Lemmas 4.9–4.10 (pp. 25–26); Theorem 4.11 (p. 26); §5.1 and Fact 5.1 (pp. 28–29); Proposition 5.3 (p. 33); Corollary 5.4 (p. 34); §5.4 diagram (5.7) and the SL₂ remark (pp. 41–43); §5.5 Lemma 5.7 (pp. 44–45)"
 url = "https://arxiv.org/abs/1304.3292"
 fetched_from = "https://arxiv.org/pdf/1304.3292"
 fetched_at = "2026-12-14T11:36:46Z"
@@ -122,7 +122,7 @@ year = 2015
 venue = "Memoirs of the American Mathematical Society 235 (2015), no. 1108"
 arxiv = "1206.0882"
 locator_scheme = "section"
-locator = "§2.2 (p. 10); §2.3 (pp. 15–18); Definitions 2.4.3 and 2.4.5, Remark 2.4.4 (pp. 23–24)"
+locator = "§2.2 (p. 10); §2.3 (pp. 15–18); Definitions 2.4.3 and 2.4.5, Remark 2.4.4 (pp. 23–24); §2.5, (2.5.9) and the paragraph before Theorem 2.5.4 (pp. 35–36), Theorem 2.5.4(a) (p. 36)"
 url = "https://arxiv.org/abs/1206.0882"
 fetched_from = "https://arxiv.org/pdf/1206.0882"
 fetched_at = "2026-12-14T11:41:21Z"
@@ -131,7 +131,7 @@ licence_class = "open-repository"
 status = "certified"
 accessed = "2026-12-14"
 version_note = "arXiv v5 (22 June 2013); locators refer to this version"
-cited_for = ["6.1 local Arthur parameters", "7.1 formal global parameters", "7.2 global Arthur parameters of classical groups", "7.3 localization"]
+cited_for = ["6.1 local Arthur parameters", "7.1 formal global parameters", "7.2 global Arthur parameters of classical groups", "7.2 signs of conjugate self-dual cuspidal representations by Asai L-functions", "7.3 localization"]
 
 [[source]]
 id = "fargues-scholze"
@@ -158,7 +158,7 @@ title = "Unipotent automorphic representations: conjectures"
 year = 1989
 venue = "Astérisque 171–172 (1989), 13–71"
 locator_scheme = "section"
-locator = "§4 (pp. 24–26); §6 (p. 37)"
+locator = "§4 (pp. 24–26); §6 (pp. 37–38)"
 url = "https://www.numdam.org/item/AST_1989__171-172__13_0/"
 fetched_from = "https://www.numdam.org/item/AST_1989__171-172__13_0.pdf"
 fetched_at = "2026-12-14T11:42:21Z"
@@ -167,7 +167,7 @@ licence_class = "open-repository"
 status = "certified"
 accessed = "2026-12-14"
 version_note = "Numdam scan; page numbers are the printed Astérisque pages"
-cited_for = ["6.1 local Arthur parameters, no relevance condition"]
+cited_for = ["2.3 relevance of parabolics", "6.1 local Arthur parameters, no relevance condition"]
 
 [[source]]
 id = "hkw-kottwitz"
