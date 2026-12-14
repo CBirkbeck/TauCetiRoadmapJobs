@@ -1,0 +1,17 @@
+{
+ "review": {
+  "status": "needs_changes",
+  "reviewer": "independent-review-PRREVIEW-PrimeOrbitTheoremForSuspensionFlows~1",
+  "head": "84b4e93ab78556ab8973b46f2bdf656efcd8ce3e",
+  "pr": 6254,
+  "folder": "PrimeOrbitTheoremForSuspensionFlows",
+  "date": "2026-12-14",
+  "findings": 1,
+  "blocking": 1,
+  "corrections": 1,
+  "format_notes": 1,
+  "notes": "Full review. Seeded sample of 15 targets plus 5.3 recomputed (enumeration and exact arithmetic for the golden mean, the full 2-shift with roofs (1,2) and (1,sqrt 2), the two-symbol cycle, reducible and empty cases); 24 source locators read in Parry-Pollicott (Numdam) and Pollicott's notes (author's page); 40 library declarations opened at the pins; ArithmeticDirichletSeriesPartII 3.2 resolved on main; Suggested.lean elaborates with sorry as the only warning; one-tactic probe closes none of the 15 theorems; dependency check 0 problems; automatic checks all passed. One P2: the weak-mixing remark of 0.4 is false for reducible relations. One small correction (uniqueness of h claimed but not stated), one format note.",
+  "text": "8d0cdb373359b917",
+  "supplier_gaps": "add"
+ }
+}
