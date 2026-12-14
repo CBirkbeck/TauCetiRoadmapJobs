@@ -1,0 +1,28 @@
+{
+ "review": {
+  "status": "accepted",
+  "reviewer": "independent-review-PRREVIEW-AdicCoefficientsAndComparisons~8",
+  "head": "279a23c1871475cbd4dfea14b843c6c6ed0b3f86",
+  "pr": 4629,
+  "folder": "AdicCoefficientsAndComparisons",
+  "date": "2026-12-14",
+  "findings": 0,
+  "blocking": 0,
+  "corrections": 1,
+  "format_notes": 3,
+  "notes": "review of the change against main: 304 changed lines since 72435ad. Checked: every changed passage (numbered sections and Needs lines of L0-L5, the rewritten L2.10, the In Tau Ceti lines of L2.1-L2.7, the supplier contract row, the pins, Suggested.lean); the previous review's C01-C03 are repaired; 118 cross-roadmap citations resolved at this head, EtaleCohomologyFoundations 0.8, F.2.1, F.2.4, F.2.7, G.2 read in full; 22 Tau Ceti declarations opened at the pin; ECD Proposition 27.4 read (arXiv v3); the seeded sample lies in untouched text; automatic checks all passed; depcheck 0 problems; lake env lean on Suggested.lean gives two sorry warnings only; description entry agrees with the head. One small correction (L2.11 lags the rewritten L2.10) and three format notes, none blocking.",
+  "text": "a9cc23ced2a7d928",
+  "supplier_gaps": "add",
+  "carried": {
+   "from": "279a23c1871475cbd4dfea14b843c6c6ed0b3f86",
+   "head": "721f4078275837260e08e0c58cbe355ac841a008",
+   "findings": 1,
+   "lines": 10,
+   "folders": [
+    "AdicCoefficientsAndComparisons"
+   ],
+   "corrections": true,
+   "onto": "305b6ad2a314517c07a53aae1d178a6f522bbea7"
+  }
+ }
+}
