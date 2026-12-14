@@ -1,0 +1,29 @@
+{
+ "review": {
+  "status": "accepted",
+  "reviewer": "independent-review-PRREVIEW-AdicCoefficientsAndComparisons~9",
+  "head": "58e8cbd9fba433dc9e284e34cf1d1965764ed964",
+  "pr": 4629,
+  "folder": "AdicCoefficientsAndComparisons",
+  "date": "2026-12-14",
+  "findings": 0,
+  "blocking": 0,
+  "corrections": 1,
+  "format_notes": 3,
+  "notes": "incremental re-review of 10 changed lines since 279a23c: both changed sentences of L2.11 read against EtaleCohomologyFoundations §§0.8, F.2.4, F.5 and the supplier contract row (previous C01 repaired); L2.11's supplier citations resolved at this head; title and description checked against the head (one small correction: the L2.11 rewording is not stated); the seeded sample lies in untouched text; automatic checks all passed, depcheck 0 problems, Suggested.lean elaborates with sorry warnings only; three format notes carried over.",
+  "text": "b7a1f1992de15497",
+  "supplier_gaps": "add",
+  "carried": {
+   "from": "58e8cbd9fba433dc9e284e34cf1d1965764ed964",
+   "head": "58e8cbd9fba433dc9e284e34cf1d1965764ed964",
+   "findings": 1,
+   "lines": 0,
+   "folders": [],
+   "corrections": true
+  },
+  "rewrote": {
+   "from": "ea79404c3bf877f4",
+   "to": "b7a1f1992de15497"
+  }
+ }
+}
