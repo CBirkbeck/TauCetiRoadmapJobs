@@ -1,0 +1,17 @@
+{
+ "review": {
+  "status": "needs_changes",
+  "reviewer": "independent-review-PRREVIEW-LengthSpacesAndPointedLimitsDictionary~1",
+  "head": "32024bda01ee4ae39db087375420a84260e90152",
+  "pr": 6314,
+  "folder": "LengthSpacesAndPointedLimitsDictionary",
+  "date": "2026-12-14",
+  "findings": 1,
+  "blocking": 1,
+  "corrections": 2,
+  "format_notes": 1,
+  "notes": "Sample: about 60 locators opened in the 14 certified sources (GMS, Sun-Zhang, Mohsen, Dong-Song, BPS, DSS, Szekelyhidi, Ketterer, BGM, CVZ, Li-Wang, Lafont-Ruffoni, LNN, and ABB Chapter 3 in depth); BBI and Bridson-Haefliger uncertified, not verifiable. Adversarial pass: every numeric Check and witness recomputed (28-row table); all agree except 5.2's definition, refuted by the README's own line-with-two-origins Check (R01, P2). Lean: Suggested.lean elaborates against the pins with sorry as the only warning (27 declarations, 10 sorried theorems, no sorried data); #check @ of all theorems compared with the README; one-tactic probe closed none of five; downstream probe for BPS Theorem 1.4 (ii) elaborates. All Mathlib and Tau Ceti supplier names found at the pins; all cross-roadmap citations resolve on main; no duplication in either library; overlap search found no shared owner. Automatic checks rerun: all clean; depcheck 24 roadmaps, 100 edges, 0 problems; no outside-folder change. Set aside as false positives: the four 'dropped instance' signature leads (instances present in elaborated types) and the five 'name found nowhere' citation leads (declared in this Suggested.lean). Source issue recorded: GMS Proposition 3.28 B4 integrates over all of X_n (README already handles it). Corrections C01-C02 concern the pull-request description; N01 is an ambiguous Needs reference in 5.3.",
+  "text": "a4ccd80189b30781",
+  "supplier_gaps": "add"
+ }
+}
