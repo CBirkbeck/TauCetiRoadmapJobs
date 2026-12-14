@@ -1,0 +1,29 @@
+{
+ "review": {
+  "status": "accepted",
+  "reviewer": "independent-review-PRREVIEW-MinimalSurfaces~21",
+  "head": "93fe9e574071bc445c66f0c1b7bba9c1fc5858c1",
+  "pr": 6212,
+  "folder": "RiemannianGeometry/MinimalSurfaces",
+  "date": "2026-12-14",
+  "findings": 0,
+  "blocking": 0,
+  "corrections": 2,
+  "format_notes": 2,
+  "notes": "review of the change against main: 358 changed lines since 5fb24ec. Checked: the five new sections (2.7, 6.3a-6.3d) with every Check and Prove item recomputed (30 table rows); the changed citations in 6.3, 6.5, 12.1, scope, conventions and supplier contracts (17 cross-roadmap citations resolved, 6 library declarations opened at the pins); of the seeded sample, 2.7, 6.3c, 6.3d and 12.1 fall in the change, the other eleven are in untouched text and were not reopened. The new sections cite no source; one candidate (Ejiri-Micallef, arXiv:0708.2188) was read and agrees with 6.3c's formula. Folder unchanged since the previous review's head; its two small corrections and two format notes stand (the description one partly repaired). Automatic checks all pass; dependency check 0 problems; Suggested.lean elaborates with five sorry warnings only.",
+  "text": "17aba66b5c59bc00",
+  "supplier_gaps": "add",
+  "carried": {
+   "from": "93fe9e574071bc445c66f0c1b7bba9c1fc5858c1",
+   "head": "d311ad49566d6dcc395dda9de1746d47c2320d79",
+   "findings": 2,
+   "lines": 27,
+   "folders": [
+    "RiemannianGeometry",
+    "RiemannianGeometry/MinimalSurfaces"
+   ],
+   "corrections": true,
+   "onto": "ee25a13d22d477843ffdeb2e99090e483bfa3826"
+  }
+ }
+}

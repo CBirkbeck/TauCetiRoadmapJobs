@@ -1,0 +1,82 @@
+schema = "tauceti-roadmap-sources/v1"
+roadmap = "MinimalSurfaces"
+
+[[source]]
+id = "ChodoshLi"
+authors = "Otis Chodosh, Chao Li"
+title = "Stable minimal hypersurfaces in ℝ⁴"
+year = 2021
+arxiv = "2108.11462v3"
+doi = "10.4310/ACTA.2024.v233.n1.a1"
+venue = "Acta Math. 233 (2024), no. 1, 1-31"
+locator_scheme = "theorem"
+locator = "Definition 6, p. 2"
+url = "https://arxiv.org/abs/2108.11462v3"
+fetched_from = "https://arxiv.org/pdf/2108.11462v3"
+fetched_at = "2026-12-14T21:34:58Z"
+sha256 = "7f1ab5bb67699f850703e71f40d5523014ae18f0745dab614fadd30510d87fb5"
+licence_class = "open-repository"
+status = "certified"
+accessed = "2026-12-14"
+version_note = "arXiv v3; locators are to the arXiv numbering"
+cited_for = ["2.7"]
+
+[[source]]
+id = "HK"
+authors = "David Hoffman, Hermann Karcher"
+title = "Complete embedded minimal surfaces of finite total curvature"
+year = 1995
+arxiv = "math/9508213v1"
+doi = "10.1007/978-3-662-03484-2_2"
+venue = "Geometry V, Encyclopaedia of Mathematical Sciences, Springer, 1997, 5-93"
+locator_scheme = "theorem"
+locator = "Proposition 2.1 and (2.20), p. 20"
+url = "https://arxiv.org/abs/math/9508213v1"
+fetched_from = "https://arxiv.org/pdf/math/9508213v1"
+fetched_at = "2026-12-14T21:35:05Z"
+sha256 = "72813aba45acd1aa3a648366738d6288c047c72d795dbb9d687caefd5ee832cd"
+licence_class = "open-repository"
+status = "certified"
+accessed = "2026-12-14"
+version_note = "arXiv v1; locators are to the arXiv numbering"
+cited_for = ["2.7"]
+
+[[source]]
+id = "WhiteBumpy"
+authors = "Brian White"
+title = "On the Bumpy Metrics Theorem for Minimal Submanifolds"
+year = 2015
+doi = "10.1353/ajm.2017.0029"
+venue = "Amer. J. Math. 139 (2017), no. 4, 1149-1155"
+arxiv = "1503.01803v1"
+locator_scheme = "theorem"
+locator = "Theorem 2.1, p. 2; Definition 2.5, p. 3"
+url = "https://arxiv.org/abs/1503.01803v1"
+fetched_from = "https://arxiv.org/pdf/1503.01803v1"
+fetched_at = "2026-12-14T21:35:09Z"
+sha256 = "970336998e25bcedaccda043c8075acdc85a8a0a932799ddbd19a4eb1c8f6910"
+licence_class = "open-repository"
+status = "certified"
+accessed = "2026-12-14"
+version_note = "arXiv v1; locators are to the arXiv numbering"
+cited_for = ["6.3a"]
+
+[[source]]
+id = "EM"
+authors = "Norio Ejiri, Mario Micallef"
+title = "Comparison between Second Variation of Area and Second Variation of Energy of a Minimal Surface"
+year = 2007
+arxiv = "0708.2188v1"
+doi = "10.1515/acv.2008.009"
+venue = "Adv. Calc. Var. 1 (2008), no. 3, 223-239"
+locator_scheme = "equation"
+locator = "(2.27), p. 7"
+url = "https://arxiv.org/abs/0708.2188v1"
+fetched_from = "https://arxiv.org/pdf/0708.2188v1"
+fetched_at = "2026-12-14T21:35:16Z"
+sha256 = "b9d55b917504a5dfe3e79009da04abfad46e1696aae27b56c69ef525eb3a71e7"
+licence_class = "open-repository"
+status = "certified"
+accessed = "2026-12-14"
+version_note = "arXiv v1; locators are to the arXiv numbering"
+cited_for = ["6.3b", "6.3c", "6.3d"]
