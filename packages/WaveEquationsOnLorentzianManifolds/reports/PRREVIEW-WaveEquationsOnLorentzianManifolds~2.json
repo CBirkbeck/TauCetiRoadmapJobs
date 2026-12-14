@@ -1,0 +1,17 @@
+{
+ "review": {
+  "status": "needs_changes",
+  "reviewer": "independent-review-PRREVIEW-WaveEquationsOnLorentzianManifolds~2",
+  "head": "0149797643a7f9ef4ef880470ce0deeb5046e259",
+  "pr": 5808,
+  "folder": "WaveEquationsOnLorentzianManifolds",
+  "date": "2026-12-14",
+  "findings": 1,
+  "blocking": 1,
+  "corrections": 1,
+  "format_notes": 1,
+  "notes": "incremental re-review of 133 changed lines since f6b079c. Checked each of the 4 findings, 9 small corrections and 1 format note of the previous review against this head: R01-R03 repaired and recomputed (symplectic formula with d + i theta dt, tangential estimate, support bound for spacelike compact sources); R04 partly repaired (wrong attributions removed; chapter citations and the 'not checked' sentences remain) and raised again; C08 and N01 not applied. Six locators of Bar-Ginoux-Pfaffle re-read for the changed passages; supplier citations of the changed sections resolved on main; Suggested.lean elaborates with 20 sorry warnings only; dependency check 0 problems; one automatic form check set aside as a false positive; description read against the head.",
+  "text": "983d0f3ea8351c83",
+  "supplier_gaps": "add"
+ }
+}
