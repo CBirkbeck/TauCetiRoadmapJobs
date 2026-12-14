@@ -29,8 +29,7 @@ Headline theorems stated here:
   the area ratios are bounded; and a nonempty `n`-plane of multiplicity one has entropy `1`.
 * *Generalized cylinders* (README 2.3, on 2.1 and 1.4): an immersion of a nonempty `n`-manifold,
   with the induced metric, whose image lies in `S^j(r) × ℝ^(n-j) ⊂ ℝ^(n+1)` is a self-shrinker
-  exactly when `r² = 2j`; the entropy of the cylinder equals that of the round `j`-sphere; and
-  `λ(S¹) ≥ √(2π/e)`, `λ(S²) ≥ 4/e`.
+  exactly when `r² = 2j`; and the entropy of the cylinder equals that of the round `j`-sphere.
 * *Noncollapsing constants* (README 6.1–6.2): a Riemannian manifold with boundary embedded
   isometrically onto the closed unit ball of `ℝ^(n+1)` is `α`-Andrews exactly when `α ≤ n` and
   `β`-uniformly two-convex exactly when `β ≤ 2/n`; onto the solid cylinder `B̄ⁿ × ℝ`, exactly when
@@ -41,9 +40,10 @@ Headline theorem not statable at the pins:
 * *Singular points of the shrinking sphere* (README 3.1, 3.3, 3.6, 4.3, 4.4): the round sphere
   shrinking to a point, continued by the zero measure, is an integral Brakke flow whose only
   singular point is spherical, and the flow is unit-regular and cyclic. An integral Brakke flow is
-  a family of weights of integral varifolds (Varifolds §2.2). The pinned Tau Ceti has Euclidean
-  varifolds, their weights, first variation and generalized mean curvature
-  (`Euclidean.weight`, `Euclidean.HasLocallyBoundedFirstVariation`,
+  a family of weights of integral varifolds (Varifolds §2.2) whose first variation has no singular
+  part. The pinned Tau Ceti has Euclidean varifolds, their weights, first variation, generalized
+  boundary measure and generalized mean curvature (`Euclidean.weight`,
+  `Euclidean.HasLocallyBoundedFirstVariation`, `Euclidean.generalizedBoundaryMeasure`,
   `Euclidean.generalizedMeanCurvature`) and countably rectifiable sets with approximate tangent
   planes, but no integral (integer-multiplicity rectifiable) varifold. That predicate is the
   Varifolds roadmap's §2.2 and is not a simple definition of this roadmap; the regular points,
@@ -141,18 +141,6 @@ theorem entropy_generalizedCylinder {n j : ℕ} (hj : 1 ≤ j) (hjn : j ≤ n) {
         (generalizedCylinder n j r)) =
       entropy j ((μHE[j] : Measure (EuclideanSpace ℝ (Fin (j + 1)))).restrict
         (sphere (0 : EuclideanSpace ℝ (Fin (j + 1))) r)) := by
-  sorry
-
-/-- **Lower bounds for the entropy of the round circle and two-sphere** (README 2.3 and 1.4):
-evaluating the Gaussian area of the shrinker `S^k(√(2k))` at its own scale, `x₀ = 0`, `t₀ = 1`,
-gives `λ(S¹) ≥ √(2π/e)` and `λ(S²) ≥ 4/e`; the entropy does not depend on the radius. -/
-theorem entropy_sphere_lower_bounds :
-    ENNReal.ofReal √(2 * π / Real.exp 1) ≤
-        entropy 1 ((μHE[1] : Measure (EuclideanSpace ℝ (Fin 2))).restrict
-          (sphere (0 : EuclideanSpace ℝ (Fin 2)) 1)) ∧
-      ENNReal.ofReal (4 / Real.exp 1) ≤
-        entropy 2 ((μHE[2] : Measure (EuclideanSpace ℝ (Fin 3))).restrict
-          (sphere (0 : EuclideanSpace ℝ (Fin 3)) 1)) := by
   sorry
 
 /-! ## Layer 4: Gaussian density and regularity classes -/

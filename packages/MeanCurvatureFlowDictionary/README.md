@@ -28,8 +28,6 @@ Four statements show what the definitions say.
 2. **Generalized cylinders.** For 1 ≤ j ≤ n and r > 0, S^j(r) × ℝⁿ⁻ʲ ⊂ ℝⁿ⁺¹ is a self-shrinker
    exactly when r² = 2j: an immersion of a nonempty n-manifold, with the induced metric, whose
    image lies in it is a self-shrinker exactly then. Its entropy equals that of the round j-sphere.
-   Evaluating the Gaussian area at the shrinker's own scale gives λ(S¹) ≥ √(2π/e) and
-   λ(S²) ≥ 4/e.
 3. **Singular points of the shrinking sphere.** The round n-sphere in ℝⁿ⁺¹ that shrinks to the
    point a at time T, continued by the zero measure after T, is an integral Brakke flow. Its only
    singular point is (a, T), which is a spherical singular point, and the flow is unit-regular and
@@ -359,7 +357,8 @@ submanifolds of a conformally changed metric and as critical points of the Gauss
 ### 2.2 The shrinking sphere
 
 For a ∈ ℝⁿ⁺¹ and T ∈ ℝ, the shrinking sphere is the flow M_t = {x : |x − a| = √(2n(T − t))},
-t < T, the shrinking flow of the self-shrinker Sⁿ(√(2n)) centred at (a, T).
+t < T, the shrinking flow of the self-shrinker Sⁿ(√(2n)) centred at (a, T) (Colding–Minicozzi §0,
+the spheres of radius √(−2nt) about the origin, before (0.3)).
 
 *Needs:* 1.1, 1.3, 2.1.
 
@@ -397,9 +396,8 @@ j = 1, …, k on page 5; the range is j = 1, …, n.
   dimension n, has the entropy of Hʲ⌞S^j(r), S^j(r) ⊂ ℝʲ⁺¹ read in dimension j
   (`entropy_generalizedCylinder`). The Gaussian area of a product with a Euclidean factor factors,
   and the Euclidean factor contributes 1 at every centre (CMS2023 Remark 1.7).
-- λ(S¹) ≥ √(2π/e) and λ(S²) ≥ 4/e (`entropy_sphere_lower_bounds`): the last Check of 1.4
-  evaluates the Gaussian area of S^k(√(2k)) at x₀ = 0, t₀ = 1, and λ does not depend on the
-  radius (1.4).
+- λ(S¹) ≥ √(2π/e) and λ(S²) ≥ 4/e: the last Check of 1.4 evaluates the Gaussian area of
+  S^k(√(2k)) at x₀ = 0, t₀ = 1, and λ does not depend on the radius (1.4).
 
 **Checks.**
 
@@ -477,9 +475,12 @@ integral Brakke flow in U is a family (μ_t)_(t∈I) of Radon measures on U with
 1. For almost every t ∈ I, μ_t is the weight (Varifolds §1.3; for a varifold on an open set of a
    Euclidean space, Tau Ceti `Euclidean.weight`) of an integral n-varifold V_t on U (Varifolds
    §2.2) with locally bounded first variation (Varifolds §4.3;
-   `Euclidean.HasLocallyBoundedFirstVariation`), whose generalized mean curvature H_t (Varifolds
-   §4.4; `Euclidean.generalizedMeanCurvature`) is orthogonal to the approximate tangent plane at
-   μ_t-almost every point.
+   `Euclidean.HasLocallyBoundedFirstVariation`) that has no singular part: the generalized
+   boundary measure of V_t vanishes, σ_(V_t) = 0 (Varifolds §4.4;
+   `Euclidean.generalizedBoundaryMeasure`), so that δV_t(X) = −∫ ⟨H_t, X⟩ dμ_t for every C¹ vector
+   field X with compact support in U, where H_t is the generalized mean curvature of V_t (Varifolds
+   §4.4; `Euclidean.generalizedMeanCurvature`); and H_t is orthogonal to the approximate tangent
+   plane at μ_t-almost every point.
 2. For every compact interval [t₁, t₂] ⊆ I and compact K ⊆ U, the function t ↦ ∫_K (1 + |H_t|²) dμ_t
    is measurable with finite integral over [t₁, t₂].
 3. (Brakke's inequality.) For every [t₁, t₂] ⊆ I and every f ≥ 0 in C¹_c(U × [t₁, t₂]), the
@@ -488,27 +489,33 @@ integral Brakke flow in U is a family (μ_t)_(t∈I) of Radon measures on U with
 
 The measurability and integrability clauses are stated because the time integral must make sense;
 the sources leave them implicit (Lahiri states them in (B4)). An integral varifold is determined
-by its weight (Varifolds §2.1–§2.2), so V_t and H_t are functions of μ_t. Three other forms are
-recorded and not used: Ilmanen's upper-derivative form with time-independent test functions and
-the right side read as −∞ where it is undefined (CHHW §2, equation (33), after Ilmanen's memoir
-§6); the form in which δV_t has no singular part; and Lahiri's five formulations (B1)–(B5), whose
-equivalence is his Main Result. Flows in ℂⁿ, read as ℝ²ⁿ, are included.
+by its weight (Varifolds §2.1–§2.2), so V_t and H_t are functions of μ_t. The condition
+σ_(V_t) = 0 is part of the sources' notion although CCMS2020 §2.4 does not write it out: Lahiri's
+mean curvature vector (his Notation, used in his Definition 2.5) represents the whole first
+variation, White (flat chains) recalls it in the proof of Lemma 4.3, and the proof of CCMS2020
+Theorem G.2 verifies it. Without it a static disc with boundary would qualify (last Check). Two
+other forms are recorded and not used: Ilmanen's upper-derivative form with time-independent test
+functions and the right side read as −∞ where it is undefined (CHHW §2, equation (33), after
+Ilmanen's memoir §6); and Lahiri's five formulations (B1)–(B5), whose equivalence is his Main
+Result. Flows in ℂⁿ, read as ℝ²ⁿ, are included.
 
 *Needs:* Varifolds §1.3, §2.1, §2.2, §4.3 and §4.4; Tau Ceti `Euclidean.weight`,
-`Euclidean.firstVariation`, `Euclidean.HasLocallyBoundedFirstVariation` and
-`Euclidean.generalizedMeanCurvature`; 1.1, 1.2; Mathlib Radon measures and C¹ functions with
-compact support.
+`Euclidean.firstVariation`, `Euclidean.HasLocallyBoundedFirstVariation`,
+`Euclidean.generalizedBoundaryMeasure` and `Euclidean.generalizedMeanCurvature`; 1.1, 1.2; Mathlib
+Radon measures and C¹ functions with compact support.
 
 - Restriction to a subinterval and to an open subset of U, and the action of parabolic
   similarities (1.2), preserve integral Brakke flows.
 - Let F : M × I → U be a mean curvature flow of an n-manifold M without boundary that is smooth on
   all of M × I (with one-sided time derivatives at an endpoint that I contains), whose slices are
   embeddings, and for which the map (p, t) ↦ (F(p, t), t) is proper from M × I to U × I. Then
-  μ_t = Hⁿ⌞F_t(M) is an integral Brakke flow: Brakke's inequality holds with equality (first
-  Check), since the properness makes the pull-back to M × [t₁, t₂] of a test function compactly
-  supported, and t ↦ ∫ f dμ_t is continuous up to the endpoints. Properness holds when M is compact
-  and every slice lies in U; it makes every slice a proper embedding and the track closed in U × I.
-  This covers open intervals and the pieces on closed intervals [tᵢ₋₁, tᵢ] of Layer 6.
+  μ_t = Hⁿ⌞F_t(M) is an integral Brakke flow: each slice is closed in U and has no boundary, so its
+  first variation is −∫ ⟨H⃗, X⟩ dμ_t with no singular part, and Brakke's inequality holds with
+  equality (first Check), since the properness makes the pull-back to M × [t₁, t₂] of a test
+  function compactly supported, and t ↦ ∫ f dμ_t is continuous up to the endpoints. Properness
+  holds when M is compact and every slice lies in U; it makes every slice a proper embedding and
+  the track closed in U × I. This covers open intervals and the pieces on closed intervals
+  [tᵢ₋₁, tᵢ] of Layer 6.
 
 **Checks.**
 
@@ -523,6 +530,13 @@ compact support.
 - The shrinking sphere of 2.2 continued by 0 for t ≥ T is a Brakke flow: for t₁ < T ≤ t₂ both
   sides equal −∫ f(·, t₁) dμ_(t₁), since the area tends to 0; and ∫∫|H⃗|² dμ dt is finite near T
   because |H⃗|² μ_t(ℝⁿ⁺¹) = n² |Sⁿ| r(t)ⁿ⁻² with r(t)² = 2n(T − t), integrable for n ≥ 1.
+- The static closed unit disc D ⊂ ℝ² × {0} ⊂ ℝ³ (n = 2), μ_t = H²⌞D for all t, is not an
+  integral Brakke flow. By the divergence theorem on D, δV(X) = ∫ over ∂D of ⟨X, x⟩ dH¹, so H = 0
+  and σ_V = H¹⌞∂D ≠ 0 with outward co-normal x, and property 1 fails; properties 2 and 3 hold, the
+  inequality with equality since H = 0. Without the condition σ_(V_t) = 0 it would qualify, and
+  D × [0, ∞) is not a weak set flow generated by D × {0} (5.2): the centred sphere of radius
+  √(R² − 4t), R > 1, misses D at time 0 and meets ∂D at t = (R² − 1)/4. The static half-line in ℝ²
+  (σ_V the unit mass at its endpoint) fails the same way.
 
 ### 3.2 Spacetime support
 
@@ -614,8 +628,8 @@ and Brakke compactness and are not stated here.
 - At a regular point the tangent flow is the static multiplicity-one tangent plane through 0.
 - Every D_((a,T),λ) of the shrinking sphere continued by 0 is the shrinking sphere about (0, 0)
   continued by 0, so that flow is its tangent flow at (a, T).
-- The shrinking flow √(−t)Σ, t < 0, of a self-shrinker, continued by 0, is fixed by every D_λ,
-  so it is its own tangent flow at (0, 0) and its own blowdown limit.
+- The shrinking flow √(−t)Σ, t < 0, of a shrinker Σ ∈ 𝒮_n (2.1), continued by 0, is fixed by
+  every D_λ, so it is its own tangent flow at (0, 0) and its own blowdown limit.
 
 ### 3.6 Cylindrical singular points
 
@@ -652,10 +666,12 @@ one. That the tangent flow at a cylindrical point is unique is a theorem not use
 
 - Layers 1 and 2.
 - Varifolds §1.3, §1.4, §2.1, §2.2, §4.3 and §4.4: weights, varifold convergence, integral
-  varifolds, locally bounded first variation, generalized mean curvature.
+  varifolds, locally bounded first variation, generalized boundary measure and generalized mean
+  curvature.
 - Tau Ceti, for varifolds on open sets of a Euclidean space: `Euclidean.weight`,
   `Euclidean.firstVariation`, `Euclidean.HasLocallyBoundedFirstVariation`,
-  `Euclidean.generalizedMeanCurvature`, `TauCeti.VarifoldTendsto`.
+  `Euclidean.generalizedBoundaryMeasure`, `Euclidean.generalizedMeanCurvature`,
+  `TauCeti.VarifoldTendsto`.
 - Mathlib: `MeasureTheory.Measure.support`, `MeasureTheory.IsFiniteMeasureOnCompacts`.
 
 ## Layer 4: Gaussian density and regularity classes
@@ -701,8 +717,9 @@ monotonicity formula, a theorem not stated here, makes both limits superior into
 
 - Θ(P·𝓜, P(X), λr) = Θ(𝓜, X, r) for a parabolic similarity P of factor λ, and Θ(𝓜, X, r) ≤ λ(𝓜).
 - For a flow with area ratios bounded by Λ, Θ(𝓜, X) = 0 at every X = (x, t) off the support with
-  t ∈ I. The support is closed in ℝ^N × I, so some ball B_ε(x) carries no mass of μ_s for
-  s ∈ (t − ε², t] ∩ I, and for r < ε the radial form of 1.5 gives
+  t ∈ I and t > inf I, the times at which the density is defined. The support is closed in
+  ℝ^N × I, so some ball B_ε(x) carries no mass of μ_s for s ∈ (t − ε², t] ∩ I, and for r < ε the
+  radial form of 1.5 gives
   Θ(𝓜, X, r) ≤ Λ π^(−n/2) ∫ over (ε²/(4r²), ∞) of u^(n/2) e^(−u) du, which tends to 0 as r ↓ 0.
   The condition t ∈ I cannot be dropped (second Check).
 
@@ -1037,7 +1054,7 @@ decreasing to 0 as δ ↓ 0, and a constant Γ ≥ 10 (Haslhofer–Kleiner (surg
 round half-cylinder of radius 1 (Definition 2.2 there). A family {K_t ⊆ U}_(t∈I) has a strong
 δ-neck with centre p and radius s at time t₀ if (t₀ − s², t₀] ⊆ I and the rescaled family
 {s⁻¹(K_(t₀+s²τ) − p)}_(τ∈(−1,0]) is δ-close in C^(⌊1/δ⌋) (conventions) on B^U × (−1, 0] to the
-shrinking solid cylinder D̄ᴺ⁻¹(√(1 − 2(N − 2)τ)) × ℝ, rotated so that its axis passes through 0,
+shrinking solid cylinder D̄ᴺ⁻¹(√(1 − 2(N − 2)τ)) × ℝ, up to a rotation about 0,
 where B^U = s⁻¹((B(p, s/δ) ∩ U) − p) (Definition 2.3 there). A strong δ-neck has curvature H_neck if
 s = (N − 2)/H_neck, the radius at which the model cylinder has mean curvature H_neck. This is the
 roadmap's reading: Haslhofer–Kleiner use the phrase in Definition 1.17 without defining it, and the
@@ -1258,10 +1275,10 @@ boundaries but no mean-convex, two-convex or noncollapsed predicate.
 - Varifolds, weight, convergence, integral varifolds, push-forward, dilations, first variation and
   generalized mean curvature: Varifolds Layers 1–4. For varifolds on open sets of a Euclidean
   space, Tau Ceti has the weight, the first variation, locally bounded first variation, the
-  generalized mean curvature and varifold convergence (`Euclidean.weight`,
-  `Euclidean.firstVariation`, `Euclidean.HasLocallyBoundedFirstVariation`,
-  `Euclidean.generalizedMeanCurvature`, `TauCeti.VarifoldTendsto`); integral varifolds are
-  Varifolds §2.2.
+  generalized boundary measure, the generalized mean curvature and varifold convergence
+  (`Euclidean.weight`, `Euclidean.firstVariation`, `Euclidean.HasLocallyBoundedFirstVariation`,
+  `Euclidean.generalizedBoundaryMeasure`, `Euclidean.generalizedMeanCurvature`,
+  `TauCeti.VarifoldTendsto`); integral varifolds are Varifolds §2.2.
 - Sets of finite perimeter and reduced boundaries: GeometricMeasureTheory.
 - Regular domains, their second fundamental form and Weingarten map, and convexity predicates:
   RiemannianManifoldsWithConvexBoundary. Tau Ceti has the boundary geometry of a Riemannian
@@ -1329,10 +1346,12 @@ attribution only.
 - `TauCeti.orthogonalNormalSpace`: the normal space of an immersion, onto which x^⊥ projects
   (2.1).
 - `Euclidean.weight`, `Euclidean.firstVariation`, `Euclidean.HasLocallyBoundedFirstVariation`,
-  `Euclidean.generalizedMeanCurvature`, `TauCeti.VarifoldTendsto`: varifolds on open sets of a
-  Euclidean space, for integral Brakke flows (3.1) and their convergence (3.4). A varifold is a
-  measure on the product of the open set with `Euclidean.grassmannian`, finite on compact sets; the
-  generalized mean curvature is the trace one, k times the averaged vector, as the flow uses.
+  `Euclidean.generalizedBoundaryMeasure`, `Euclidean.generalizedMeanCurvature`,
+  `TauCeti.VarifoldTendsto`: varifolds on open sets of a Euclidean space, for integral Brakke
+  flows (3.1) and their convergence (3.4). A varifold is a measure on the product of the open set
+  with `Euclidean.grassmannian`, finite on compact sets; the generalized mean curvature is the
+  trace one, k times the averaged vector, as the flow uses; the generalized boundary measure is the
+  singular part of the first variation, which 3.1 asks to vanish.
 - `TauCeti.IsRegularValue`, `TauCeti.scalarRegularSublevelMetric`: regular domains and their
   induced metric (conventions, Layer 6).
 - `TauCeti.inwardUnitNormal`, `TauCeti.boundaryPrincipalCurvatures`,
@@ -1352,8 +1371,8 @@ attribution only.
 - §1.3 (weight), §1.4 (varifold convergence), §2.1–§2.2 (approximate tangent planes, rectifiable
   and integral varifolds), §2.3 (the varifold of a submanifold, with weight Hⁿ⌞Σ), §3.1
   (push-forward), §3.2 (dilations, whose weight form gives the scaling law of 1.5), §4.1–§4.4
-  (first variation, locally bounded first variation, Riesz decomposition and generalized mean
-  curvature).
+  (first variation, locally bounded first variation, Riesz decomposition, generalized boundary
+  measure and generalized mean curvature).
 
 ### From TauCetiRoadmap.GeometricMeasureTheory
 
