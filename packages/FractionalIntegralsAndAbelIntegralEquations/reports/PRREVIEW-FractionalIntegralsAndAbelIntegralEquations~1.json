@@ -1,0 +1,17 @@
+{
+ "review": {
+  "status": "accepted",
+  "reviewer": "independent-review-PRREVIEW-FractionalIntegralsAndAbelIntegralEquations~1",
+  "head": "6321073db84631c018ffd8474db36563d37a6546",
+  "pr": 5884,
+  "folder": "FractionalIntegralsAndAbelIntegralEquations",
+  "date": "2026-12-14",
+  "findings": 0,
+  "blocking": 0,
+  "corrections": 6,
+  "format_notes": 0,
+  "notes": "Full review. All 30 Lean statements and the prose targets recomputed by hand (degenerate orders, poles of Gamma, empty intervals, both directions of the solvability criterion); 18 closed-form Checks recomputed numerically; 16 library declarations opened at Tau Ceti f98bd9c and Mathlib 9a422c5; 16 cross-roadmap citations resolved (9 at open heads, 7 on main); one-tactic probe on a copy of Suggested.lean closed no theorem; two downstream statements elaborated. Automatic checks all passed; dependency check 0 problems. Seeded sample (1.1-7.2): none of the six cited books could be read legally, so no source locator was checked against its text (listed under Not verifiable and for the human reviewers).",
+  "text": "dbc020781990e068",
+  "supplier_gaps": "add"
+ }
+}
