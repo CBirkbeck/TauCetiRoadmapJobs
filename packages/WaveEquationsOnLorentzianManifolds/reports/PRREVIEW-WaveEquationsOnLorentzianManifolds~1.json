@@ -1,0 +1,17 @@
+{
+ "review": {
+  "status": "needs_changes",
+  "reviewer": "independent-review-PRREVIEW-WaveEquationsOnLorentzianManifolds~1",
+  "head": "f6b079cfbcd8aaabb3690e42774cccbd101e3a94",
+  "pr": 5808,
+  "folder": "WaveEquationsOnLorentzianManifolds",
+  "date": "2026-12-14",
+  "findings": 4,
+  "blocking": 4,
+  "corrections": 9,
+  "format_notes": 1,
+  "notes": "Full review. All twelve layers recomputed by hand (adversarial table, 29 rows). Seeded sample of 15 targets: 44 locators checked in 5 sources read from arXiv (Baer-Ginoux-Pfaeffle 0806.1036, Baer 1310.0738, Sbierski 1311.2477, Pfenning 0902.4887, Sanders-Dappiaggi-Hack 1211.6420); 11 cited works unreadable and listed as not verifiable. 59 cross-roadmap citations resolved on main, all found. Dependency check: 0 problems. Suggested.lean elaborates with sorry as the only warning; elaborated types compared with the README; one-tactic probes run on a copy; the local dualForm shown equal to the pinned Tau Ceti LinearMap.BilinForm.dualForm. One automatic check (section comment over the #check lines) set aside as a false positive.",
+  "text": "6abdc730a095714f",
+  "supplier_gaps": "add"
+ }
+}
