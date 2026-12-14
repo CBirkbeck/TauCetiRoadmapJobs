@@ -1,0 +1,17 @@
+{
+ "review": {
+  "status": "needs_changes",
+  "reviewer": "independent-review-PRREVIEW-QuasilinearHyperbolicSystems~1",
+  "head": "4cbd4da63139e53423a90462a7514192fe49e347",
+  "pr": 5906,
+  "folder": "QuasilinearHyperbolicSystems",
+  "date": "2026-12-14",
+  "findings": 3,
+  "blocking": 3,
+  "corrections": 3,
+  "format_notes": 1,
+  "notes": "Full review. Every statement and Check recomputed by hand (adversarial table, 23 rows); the 15 sampled targets checked mathematically, none against its source: 0 of 17 sources could be read legally (paywalled or no legal copy). 32 distinct supplier sections resolved in 9 roadmaps (HyperbolicSystemsOfConservationLaws at its open head). Automatic checks all passed; dependency check 0 problems; one-tactic probe closed no theorem; a scratch statement of section 5.2 elaborates. Findings: no source locators (R01), statable headlines absent from Suggested.lean (R02), three Checks false as written (R03).",
+  "text": "0a7fa87b4ba64bfc",
+  "supplier_gaps": "add"
+ }
+}
