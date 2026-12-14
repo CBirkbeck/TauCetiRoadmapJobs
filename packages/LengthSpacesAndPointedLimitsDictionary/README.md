@@ -68,7 +68,9 @@ which Layers 1 and 2 apply.
   `TauCeti.ghDist_eq_iInf_distortion`).
 - **Limits along filters.** Convergence of a family of pointed spaces is along a filter on its
   index type: sequences use `atTop`, and the limit of rescalings as `t → 0⁺` uses the filter of
-  right neighbourhoods of `0`. The approximating spaces are arbitrary metric spaces.
+  right neighbourhoods of `0`; for rescalings indexed by the scale factor `c = t⁻¹` (next bullet)
+  this is the same limit, along the filter of `c → ∞` on the positive reals. The approximating
+  spaces are arbitrary metric spaces.
 - **Rescaling.** For `c > 0`, `(X, c·d)` is the rescaled space (2.1), indexed by the scale factor
   `c`. Tangent cones use `c = t⁻¹` with `t → 0⁺`, that is `c → ∞`, which blows up: the rescalings
   of `[0, 1]` at `0` by `t = 1/n` are `[0, n]`. Asymptotic cones use `t → ∞`, that is `c → 0⁺`.
@@ -228,8 +230,9 @@ are onto.
 
 **Checks.**
 
-- Properness cannot be dropped, and already completeness fails without it: the constant sequence
-  `(ℝ, 0)` converges both to `(ℝ, 0)` and to `(ℚ, 0)` (1.1, API), and `ℚ` is not isometric to `ℝ`.
+- Properness cannot be dropped: without it a limit need not even be complete, since the constant
+  sequence `(ℝ, 0)` converges both to `(ℝ, 0)` and to `(ℚ, 0)` (1.1, API), and `ℚ` is not isometric
+  to `ℝ`.
 - The base points matter: `([0, 1], 0)` and `([0, 1], 1/2)` are isometric spaces but not
   pointed-isometric, so no sequence converges to both.
 
@@ -546,9 +549,11 @@ Prove (proved here unless cited):
   smooth Riemannian manifold whose distance is its Riemannian distance, then the Riemannian
   distance of Tau Ceti's warped metric `Bundle.ContMDiffRiemannianMetric.cone` on
   `TauCeti.Manifold.Cone.radiusDomain × Z` equals the cone distance between `[r, z]` and `[s, w]`.
-  Route: a curve `(r(t), z(t))` has cone speed `√(r′² + r²|z′|²)`, which bounds the cone distance
-  from below; for `d_Z(z, w) < π` almost minimizing curves of `Z` developed into the plane give the
-  upper bound, and for `d_Z(z, w) ≥ π` curves through small radii approach `r + s`.
+  Route: a curve `(r(t), z(t))` has speed `√(r′² + r²|z′|²)` for the warped metric, which is also
+  its metric speed in `C(Z)`, so its length is at least the cone distance of its endpoints and the
+  Riemannian distance is at least the cone distance; for `d_Z(z, w) < π` almost minimizing curves of
+  `Z` developed into the plane give the upper bound, and for `d_Z(z, w) ≥ π` curves through small
+  radii approach `r + s`.
 
 *Needs:* 2.2, 2.4, 3.1; Tau Ceti `Bundle.ContMDiffRiemannianMetric.cone`,
 `TauCeti.Manifold.Cone.radiusDomain`, `TauCeti.IsLengthSpace`; Mathlib `ProperSpace`,
@@ -768,22 +773,22 @@ in proper length spaces.
 
 ### 5.1 Bracket-generating families
 
-Let `M` be a smooth manifold and `F` a family of smooth vector fields. The brackets of length `1`
-are the fields of `F`, and those of length `j + 1` are `[X, Y]` with `X ∈ F` and `Y` of length `j`
+Let `M` be a smooth manifold and `𝒳` a family of smooth vector fields. The brackets of length `1`
+are the fields of `𝒳`, and those of length `j + 1` are `[X, Y]` with `X ∈ 𝒳` and `Y` of length `j`
 (Mathlib `VectorField.mlieBracket`); the brackets of length `j + 1` form the set
-`iteratedBrackets I F j`. `Lie^s_q(F)` is the span of the values at `q` of the brackets of
-length at most `s`, and `Lie_q(F)` their union. `F` is bracket-generating (satisfies Hörmander's
-condition) at `q` if `Lie_q(F) = T_qM`; its step at `q` is the least such `s`; `F` is
-bracket-generating (`IsBracketGenerating I F`) if it is so at every point, and of step at most `N`
-if `Lie^N_q(F) = T_qM` for
+`iteratedBrackets I 𝒳 j`. `Lie^s_q(𝒳)` is the span of the values at `q` of the brackets of
+length at most `s`, and `Lie_q(𝒳)` their union. `𝒳` is bracket-generating (satisfies Hörmander's
+condition) at `q` if `Lie_q(𝒳) = T_qM`; its step at `q` is the least such `s`; `𝒳` is
+bracket-generating (`IsBracketGenerating I 𝒳`) if it is so at every point, and of step at most `N`
+if `Lie^N_q(𝒳) = T_qM` for
 every `q` (ABB, Definition 3.1; Mohsen, introduction, with uniform depth `N`). *Needs:* Mathlib
 `VectorField.mlieBracket`, `Submodule.span`, `ContMDiff`; for the Checks only, Tau Ceti
 `TauCeti.IsContMDiffDistribution`, `TauCeti.IsInvolutiveDistribution`.
 
 API, proved here: for smooth functions `a, b`,
-`[aX, bY] = ab[X, Y] + a·X(b)·Y − b·Y(a)·X`, so the family of `C^∞(M)`-combinations of `F` has the
-same `Lie^s_q` as `F` for every `s` and `q`; fields tangent to an embedded submanifold `N` have
-`Lie_q(F) ⊆ T_qN` at points of `N` (ABB, Lemma 3.32).
+`[aX, bY] = ab[X, Y] + a·X(b)·Y − b·Y(a)·X`, so the family of `C^∞(M)`-combinations of `𝒳` has the
+same `Lie^s_q` as `𝒳` for every `s` and `q`; fields tangent to an embedded submanifold `N` have
+`Lie_q(𝒳) ⊆ T_qN` at points of `N` (ABB, Lemma 3.32).
 
 **Checks.**
 
