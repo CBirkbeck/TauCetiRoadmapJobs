@@ -1,0 +1,22 @@
+schema = "tauceti-roadmap-sources/v1"
+roadmap = "EuclideanJordanAlgebras"
+
+[[source]]
+id = "WWvdW2019"
+authors = "Abraham Westerbaan, Bas Westerbaan, John van de Wetering"
+title = "Pure Maps between Euclidean Jordan Algebras"
+year = 2018
+venue = "EPTCS 287, 2019, pp. 345-364"
+doi = "10.4204/EPTCS.287.19"
+arxiv = "1805.11496v2"
+locator_scheme = "theorem"
+locator = "Proposition 36"
+url = "https://arxiv.org/abs/1805.11496v2"
+fetched_from = "https://arxiv.org/pdf/1805.11496v2"
+fetched_at = "2026-12-14T15:49:45Z"
+sha256 = "ea561c02948c512e8f0bbf0687b73e00e35ec62e0b0dd4732dfb5721e36a54b8"
+licence_class = "open-repository"
+status = "certified"
+accessed = "2026-12-14"
+version_note = "arXiv v2"
+cited_for = ["4.3"]
