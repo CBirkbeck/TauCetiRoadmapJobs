@@ -1,0 +1,17 @@
+{
+ "review": {
+  "status": "accepted",
+  "reviewer": "independent-review-PRREVIEW-ComplexMultiplicationAndExplicitReciprocityPartII~15",
+  "head": "00ef3d56c615209923a764724cca0af9eec1e30b",
+  "pr": 6292,
+  "folder": "ComplexMultiplicationAndExplicitReciprocityPartII",
+  "date": "2026-12-14",
+  "findings": 0,
+  "blocking": 0,
+  "corrections": 3,
+  "format_notes": 5,
+  "notes": "review of the change against main: 4 changed lines since c5d46a6. Checked the new clause of §4.2 and its Needs entry against GrossZagierAndArithmeticHeightsPartII §12.13 and against [A] §4.7 and Bruinier-Yang 2009 (2.4), (2.9), (3.1), (4.7)-(4.8): same truncated domain, unrescaled regulator v^(-s) and constant coefficient at s=0, so the clause is true. Also checked the affected §§4.2a and 4.3 (sample) at [A] Theorem 4.8.1 and Proposition 9.5.1, all 7 supplier citations of §4.2, the pull request's edits to supplier sections this README cites, and the README record (no layer or item removed). Dependency check: 0 problems. Worker's automatic checks all passed; a hand run's outside-folder flags on the 25 other folders this pull request owns were set aside. Suggested.lean unchanged; elaborates with two sorry warnings. Corrections: the new supplier is missing from the Layer 4 Dependencies and the contracts; 5 inherited gaps; untouched §4.2 class H vs H+. Format notes: extraction-line locators (changed line and untouched), drifted library line numbers, §2.6 In Tau Ceti line, optional identification of Phi(f) with §12.12.",
+  "text": "6a170293280d8a49",
+  "supplier_gaps": "add"
+ }
+}
