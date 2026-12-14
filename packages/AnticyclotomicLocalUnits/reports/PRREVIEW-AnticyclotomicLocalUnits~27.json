@@ -1,0 +1,27 @@
+{
+ "review": {
+  "status": "accepted",
+  "reviewer": "independent-review-PRREVIEW-AnticyclotomicLocalUnits~27",
+  "head": "3c1951c54425e9a64ebfbbf3c1593a79be6e3e4b",
+  "pr": 5277,
+  "folder": "AnticyclotomicLocalUnits",
+  "date": "2026-12-14",
+  "findings": 0,
+  "blocking": 0,
+  "corrections": 2,
+  "format_notes": 2,
+  "notes": "incremental re-review of 47 changed lines since a7e3662: the change is the generated STATUS.md and PROGRESS.md from the merge of main; README.md and Suggested.lean unchanged, pins unchanged. Checked: previous C01 (title count) repaired; title and description against the head (eight Lean files stated, seven changed: C02); citations of section 4.6 resolved again; dependency check 0 problems; automatic checks all pass; Suggested.lean elaborates with sorry the only warning; one-tactic probe closes the one declaration with the pinned TauCeti.NumberField.exists_auxiliaryQuadraticField (C01); adversarial rows computed for 0.1 and 4.1. No source passage changed, so the seeded sample falls in no changed passage.",
+  "text": "2e2a2690bc8a6bb3",
+  "supplier_gaps": "add",
+  "carried": {
+   "from": "3c1951c54425e9a64ebfbbf3c1593a79be6e3e4b",
+   "head": "e68a414e1134e2e476c6e466dd0027469f5fd115",
+   "findings": 2,
+   "lines": 29,
+   "folders": [
+    "AnticyclotomicLocalUnits"
+   ],
+   "corrections": true
+  }
+ }
+}
