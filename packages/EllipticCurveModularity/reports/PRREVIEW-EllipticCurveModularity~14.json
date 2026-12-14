@@ -1,0 +1,28 @@
+{
+ "review": {
+  "status": "accepted",
+  "reviewer": "independent-review-PRREVIEW-EllipticCurveModularity~14",
+  "head": "279a23c1871475cbd4dfea14b843c6c6ed0b3f86",
+  "pr": 4629,
+  "folder": "EllipticCurveModularity",
+  "date": "2026-12-14",
+  "findings": 0,
+  "blocking": 0,
+  "corrections": 3,
+  "format_notes": 2,
+  "notes": "incremental re-review of 46 changed lines since 1fc077c: the two repaired Needs lines of R29.3.3 and R29.3.4 (previous C01 and C02 repaired; C03, C04, N01, N02 carried on untouched text; one new small correction, the layer Dependencies not following the repair). Checked: R29.4 Conductor specialization uses nothing of R29.3; NeronModelsAndSemistableAbelianVarieties 5.3a on main; the two Tau Ceti declarations at the pin; PROGRESS.md and STATUS.md equal main's; layers unchanged against the merge base; pull request text against the head; depcheck 0 problems; Suggested.lean elaborates with 12 sorry warnings only; all automatic checks passed. Of the seeded sample only Conductor specialization is touched by the change; its locators were read in the previous review.",
+  "text": "34b1b962ec06b1a8",
+  "supplier_gaps": "add",
+  "carried": {
+   "from": "279a23c1871475cbd4dfea14b843c6c6ed0b3f86",
+   "head": "05f072010d26d2aff8c4c4bddb45f4c596e4c305",
+   "findings": 3,
+   "lines": 18,
+   "folders": [
+    "EllipticCurveModularity"
+   ],
+   "corrections": true,
+   "onto": "6b1a2a8dce6dcea6de85b88ac9ec32f71daf3314"
+  }
+ }
+}
