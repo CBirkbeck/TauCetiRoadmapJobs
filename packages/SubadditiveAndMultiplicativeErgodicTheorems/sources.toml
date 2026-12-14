@@ -30,3 +30,55 @@ licence_class = "none"
 status = "uncertified"
 version_note = "paywalled; cited by its locator without the text"
 cited_for = ["2.3"]
+
+[[source]]
+id = "Avila2015"
+authors = "Artur Avila"
+title = "Global theory of one-frequency Schrodinger operators I: stratified analyticity of the Lyapunov exponent and the boundary of nonuniform hyperbolicity"
+year = 2009
+arxiv = "0905.3902v1"
+locator_scheme = "theorem"
+locator = "Theorem 6"
+url = "https://arxiv.org/abs/0905.3902v1"
+fetched_at = "2026-12-14T21:33:39Z"
+sha256 = "14fc405026122f807b7e8a20b20a64b455b4957814e8bb19658899ddbba6ade1"
+licence_class = "operator-local"
+status = "certified"
+accessed = "2026-12-14"
+version_note = "arXiv v1 (2009); published as Global theory of one-frequency Schrödinger operators, Acta Math. 215 (2015); cited by the numbering and printed pages of arXiv v1"
+cited_for = ["4.5", "4.5a", "4.6", "4.6a"]
+
+[[source]]
+id = "SpatzierVinhage2019"
+authors = "Ralf Spatzier, Kurt Vinhage"
+title = "Cartan Actions of Higher Rank Abelian Groups and their Classification"
+year = 2019
+arxiv = "1901.06559v5"
+locator_scheme = "section"
+locator = "§4.2"
+url = "https://arxiv.org/abs/1901.06559v5"
+fetched_at = "2026-12-14T21:34:35Z"
+sha256 = "56c379b399cc46c565e249950a60483d68e057f63f78eec6a049b2cd77fe523c"
+licence_class = "operator-local"
+status = "certified"
+accessed = "2026-12-14"
+version_note = "arXiv v5 (3 Jul 2023); cited by the numbering and printed pages of that version"
+cited_for = ["5.4", "5.5", "5.6", "5.7"]
+
+[[source]]
+id = "Zhang2019"
+authors = "Zhenghe Zhang"
+title = "Uniform hyperbolicity and its relation with spectral analysis of 1D discrete Schrödinger Operators"
+year = 2013
+arxiv = "1305.4226v4"
+locator_scheme = "theorem"
+locator = "Theorem 4"
+url = "https://arxiv.org/abs/1305.4226v4"
+fetched_from = "https://arxiv.org/pdf/1305.4226v4"
+fetched_at = "2026-12-14T21:42:23Z"
+sha256 = "ede6b67ed6bcad0f54298b4aa8342467d7c7f6e976a9d94d2fcb0ddd0d538a7e"
+licence_class = "open-repository"
+status = "certified"
+accessed = "2026-12-14"
+version_note = "arXiv v4 (14 Feb 2019); cited by the numbering and printed pages of that version"
+cited_for = ["4.6a"]
