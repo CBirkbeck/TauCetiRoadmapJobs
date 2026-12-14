@@ -1,0 +1,17 @@
+{
+ "review": {
+  "status": "accepted",
+  "reviewer": "independent-review-PRREVIEW-SolitaryWavesAndBlowUp~3",
+  "head": "ca3a4caa7a88a7953c0615b35c83d61e78516217",
+  "pr": 6303,
+  "folder": "SolitaryWavesAndBlowUp",
+  "date": "2026-12-14",
+  "findings": 0,
+  "blocking": 0,
+  "corrections": 3,
+  "format_notes": 2,
+  "notes": "review of the change against main: 158 changed lines since c5d46a6. Checked: every statement and the five Checks of the new §6.4, recomputed; the new identification sentences of §6.2 (against Ohta arXiv:1010.1511 §2, Definition p. 4 and (2.4)) and §9.3 (against SemilinearWaveEquations §2.1); the identifications with §§6.1, 6.3 and LyapunovStabilityOfODEs §1.2; the added Mathlib (9a422c5) and Tau Ceti (f98bd9c) names and lines; 8 cross-roadmap citations on main; the record of the merge-base README (no layer or item lost); overlap with 8 roadmaps. The seeded sample lies outside the changed text. Automatic checks all passed, nothing set aside; dependency check 0 problems; Suggested.lean unchanged and elaborates with sorry warnings only. Three small corrections (one on untouched text) and two format notes, none blocking.",
+  "text": "e97e9025542cf831",
+  "supplier_gaps": "add"
+ }
+}
