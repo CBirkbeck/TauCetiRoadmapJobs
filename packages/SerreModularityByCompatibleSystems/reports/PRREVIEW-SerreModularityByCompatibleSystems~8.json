@@ -1,0 +1,28 @@
+{
+ "review": {
+  "status": "accepted",
+  "reviewer": "independent-review-PRREVIEW-SerreModularityByCompatibleSystems~8",
+  "head": "84083f481ba71502708ea04e786e2fb93fc6513c",
+  "pr": 4629,
+  "folder": "SerreModularityByCompatibleSystems",
+  "date": "2026-12-14",
+  "findings": 0,
+  "blocking": 0,
+  "corrections": 2,
+  "format_notes": 0,
+  "notes": "review of the change against main: 130 changed lines since 66d1f26. Checked: the 26 added section headings and 26 rewritten Needs paragraphs, each slug mapped to its section id; 97 supplier citations resolved (ClassicalSerreModularity at this head, the others on main and at this head); the seeded sample's locators in DP, KW-I, Kh and Se87 and its computed values; the record (7 layers, 32 targets kept); the description's counts. Automatic checks all passed; dependency check 0 problems, no UPWARD or CYCLE; Suggested.lean unchanged, elaborates with four sorry warnings only. Two small corrections carried from the previous review (forward citation in the Needs of S1.2; untouched-text pointer 'Definition 2.1' at line 170), neither blocking.",
+  "text": "dc47080aefc8a6a5",
+  "supplier_gaps": "add",
+  "carried": {
+   "from": "84083f481ba71502708ea04e786e2fb93fc6513c",
+   "head": "daf2b5fa22a06324897ca54100eea41178bb9517",
+   "findings": 1,
+   "lines": 2,
+   "folders": [
+    "SerreModularityByCompatibleSystems"
+   ],
+   "corrections": true,
+   "onto": "635c80a4b71e11369ab6a8c8e7861f9ba745a5ce"
+  }
+ }
+}
