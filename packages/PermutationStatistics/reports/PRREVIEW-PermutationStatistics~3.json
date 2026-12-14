@@ -1,0 +1,17 @@
+{
+ "review": {
+  "status": "needs_changes",
+  "reviewer": "independent-review-PRREVIEW-PermutationStatistics~3",
+  "head": "abb8bafab39c4b7aa9a03efb2ef4d5df04db1d14",
+  "pr": 6060,
+  "folder": "PermutationStatistics",
+  "date": "2026-12-14",
+  "findings": 3,
+  "blocking": 3,
+  "corrections": 4,
+  "format_notes": 4,
+  "notes": "incremental re-review of 0 changed lines since ee30c80. The folder is unchanged, so the three findings of the previous review stand; each was checked again at this head: the two Tau Ceti statements of 1.2 and the two unfolding statements close by one tactic on a copy of Suggested.lean, Multiset.card_Iic is the submultiset count of 0.2, and the missing headline (1.59) elaborates when appended (39 sorry warnings on the copy, no error). Suggested.lean elaborates with 42 sorry warnings only. The earlier correction on three owner roadmaps that existed nowhere is settled by the folders this pull request now adds (SieveMethodsAndRookTheory 1.4, MatricesOverFiniteFields, PPartitionsAndBinomialPosets), whose cited sections were read; citations of suppliers revised in this pull request resolved at this head. Dependency check: 0 problems. Automatic checks: a pull-request number in the README and a letI in a signature, both format notes. No source locator re-read (no passage changed). Title and description checked against the head for this folder: nothing to correct.",
+  "text": "fa214d01c0307c33",
+  "supplier_gaps": "add"
+ }
+}
