@@ -1,0 +1,17 @@
+{
+ "review": {
+  "status": "needs_changes",
+  "reviewer": "independent-review-PRREVIEW-FiniteDifferenceStabilityAndMethodOfLines~7",
+  "head": "bd569cdf76c0af98773f07fe9ff0122ac3c847d7",
+  "pr": 6217,
+  "folder": "FiniteDifferenceStabilityAndMethodOfLines",
+  "date": "2026-12-14",
+  "findings": 1,
+  "blocking": 1,
+  "corrections": 2,
+  "format_notes": 0,
+  "notes": "review of the change against main: 26 changed lines since a1b4c2c; checked the new pseudospectrum definition (README 2.1 and Suggested.lean), the reworded zero-space Check, the new reference, every Layer 2 statement and Check that uses the definition (adversarial table with computed values), [BöS, (1)] against the arXiv text, and the description; a Lean probe confirms the parsing, emptiness for eps <= 0 and equality with the residual set in finite dimension; Suggested.lean elaborates with 48 sorry warnings and one deprecation warning, no error; the deprecation warning (a #check of a deprecated Mathlib alias, already on main) means the build is not clean, and a build failure blocks wherever it lies: raised as finding R01 (P2); dependency check 0 problems; overlap with the closest roadmaps: nothing shared; sampled locators of untouched sections not re-checked (TE and the other books not readable); automatic checks: one real failure (the build check, R01)",
+  "text": "ccee868d96f8f045",
+  "supplier_gaps": "add"
+ }
+}
