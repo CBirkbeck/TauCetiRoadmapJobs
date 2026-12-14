@@ -1,0 +1,17 @@
+{
+ "review": {
+  "status": "accepted",
+  "reviewer": "independent-review-PRREVIEW-MarkovBranchingTrees~1",
+  "head": "6debf8d7713dfe49196159d15df021ea404f93ef",
+  "pr": 5772,
+  "folder": "MarkovBranchingTrees",
+  "date": "2026-12-14",
+  "findings": 0,
+  "blocking": 0,
+  "corrections": 2,
+  "format_notes": 3,
+  "notes": "Full review. All 18 sections read; the 15 sampled sections and every headline theorem recomputed on small instances (adversarial table, 18 rows). 24 source locators checked against the arXiv texts of P, HM, H, HMPW and F; one gap recorded in P. 8 supplier citations resolved on main, all state what is used; dependency check: 0 problems, no UPWARD or CYCLE. Suggested.lean elaborates with 44 sorry warnings only; one-tactic probe closes none; no binder lost. Automatic checks: the only failure is LaTeX delimiters in the README (format note N01). Corrections: CondensationInRandomTrees 6.1 owns the plane law conditioned on leaves and is not named (C01); unused hypothesis in isHierarchy_iff (C02). Human reviewers: link to the author's external Lean repository; one arXiv-only source (Ford).",
+  "text": "de59dc401a857abc",
+  "supplier_gaps": "add"
+ }
+}
