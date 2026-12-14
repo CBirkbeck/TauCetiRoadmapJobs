@@ -1,0 +1,26 @@
+{
+ "review": {
+  "status": "accepted",
+  "reviewer": "independent-review-PRREVIEW-Poincare3D~9",
+  "head": "93fe9e574071bc445c66f0c1b7bba9c1fc5858c1",
+  "pr": 6212,
+  "folder": "Poincare3D",
+  "date": "2026-12-14",
+  "findings": 0,
+  "blocking": 0,
+  "corrections": 1,
+  "format_notes": 1,
+  "notes": "review of the change against main: 39 changed lines since 5fb24ec. Checked: the surface-target clause of 9.5 and its citation of MinimalSurfaces 6.3b (previous R01 repaired; instances S2, RP2, S2xS1 computed); the three renamed endpoint theorems and the explicit-atlas form of 14.1 against the README and Mathlib's wanted statements; sources Morgan-Tian Cor. 0.2(a), Lemmas 18.10-18.11 and Hatcher Prop. 3.29 at their locators; elaboration (sorry warnings only), #check of changed declarations, one-tactic probes; dependency check 0 problems; automatic checks all passed; record against the merge base intact; description agrees with the head. D01 stands. One small correction in untouched text, one format note.",
+  "deferred": [
+   {
+    "id": "D01",
+    "severity": "",
+    "title": "C01: In `TauCetiRoadmap/RiemannianGeometry/MinimalSurfaces/README.md`, the Downstream consumers paragraph (line 2711 at the head; this pull request leaves it unchanged from main) still opens \"No roadm",
+    "where": "the Downstream consumers paragraph of the MinimalSurfaces README",
+    "raised": "PRREVIEW-Poincare3D~8"
+   }
+  ],
+  "text": "6234b929aefc79d5",
+  "supplier_gaps": "add"
+ }
+}
