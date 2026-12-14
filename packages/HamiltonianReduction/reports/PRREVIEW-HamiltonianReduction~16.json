@@ -1,0 +1,17 @@
+{
+ "review": {
+  "status": "accepted",
+  "reviewer": "independent-review-PRREVIEW-HamiltonianReduction~16",
+  "head": "36aec1b7930d12e17d34d5b146522217d9140afe",
+  "pr": 4352,
+  "folder": "SymplecticGeometry/HamiltonianReduction",
+  "date": "2026-12-14",
+  "findings": 0,
+  "blocking": 0,
+  "corrections": 0,
+  "format_notes": 2,
+  "notes": "incremental re-review of 4 changed lines since 22651bd: the two changed Needs lines (R3.0e, R3.2) now cite Orbifolds as §1.4, Layer 2, §4.2; the change comes from the merge of main and all three places exist in Orbifolds and state what is used (citation table of 8 rows, with the unchanged SmoothBundlesConnections and LieGroupoidsPoisson citations of those lines). Folder against the merge base recomputed as a pure moment-to-momentum rename with four kept anchors; Suggested.lean unchanged and elaborates with two sorry warnings only; dependency check 0 problems; no change outside the pull request's own folders; title and description agree with the head. The seeded sample does not fall in the changed lines. The anchor-tag scan's four hits set aside as kept anchors of renamed headings. Previous report had no finding; its format note N01 is carried, and N02 (two numberings for Orbifolds) is new.",
+  "text": "3d6dc70ee1a5ede4",
+  "supplier_gaps": "add"
+ }
+}
