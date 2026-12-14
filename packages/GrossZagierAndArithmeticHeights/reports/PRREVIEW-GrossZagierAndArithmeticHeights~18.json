@@ -1,0 +1,28 @@
+{
+ "review": {
+  "status": "accepted",
+  "reviewer": "independent-review-PRREVIEW-GrossZagierAndArithmeticHeights~18",
+  "head": "279a23c1871475cbd4dfea14b843c6c6ed0b3f86",
+  "pr": 4629,
+  "folder": "GrossZagierAndArithmeticHeights",
+  "date": "2026-12-14",
+  "findings": 0,
+  "blocking": 0,
+  "corrections": 1,
+  "format_notes": 1,
+  "notes": "incremental re-review of 45 changed lines since 1fc077c: all in the generated STATUS.md and PROGRESS.md merged from main; README and Suggested.lean unchanged. Checked: the folder's 4-line change against main (EllipticCurves §3.4 and AutomorphicGaloisRepresentations §4.2 resolved at this head), the statement STATUS.md cites against the Tau Ceti pin (proved there: small correction C01), the dependency check (0 problems), the elaboration (sorry the only warning), the automatic checks (all pass), overlaps and the pull request text. No seeded-sample target lies in a changed passage. One format note carried on untouched text.",
+  "text": "a1c852af49e4db99",
+  "supplier_gaps": "add",
+  "carried": {
+   "from": "279a23c1871475cbd4dfea14b843c6c6ed0b3f86",
+   "head": "8e0cf2e9096222e8d8c9d56589d6f9ddbb0fc25b",
+   "findings": 1,
+   "lines": 29,
+   "folders": [
+    "GrossZagierAndArithmeticHeights"
+   ],
+   "corrections": true,
+   "onto": "3bde0ac80fe51dc4f2dabcbbfca3b00c3517fd2b"
+  }
+ }
+}
