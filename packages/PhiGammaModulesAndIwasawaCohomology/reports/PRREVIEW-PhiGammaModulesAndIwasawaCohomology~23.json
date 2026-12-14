@@ -1,0 +1,25 @@
+{
+ "review": {
+  "status": "accepted",
+  "reviewer": "independent-review-PRREVIEW-PhiGammaModulesAndIwasawaCohomology~23",
+  "head": "ff481428ae341779616727817b9928bc307cb3ac",
+  "pr": 3027,
+  "folder": "PhiGammaModulesAndIwasawaCohomology",
+  "date": "2026-12-14",
+  "findings": 0,
+  "blocking": 0,
+  "corrections": 1,
+  "format_notes": 3,
+  "notes": "incremental re-review of 113 changed lines since 9b33c79. Checked: the split of 6.0 into 6.0, 6.4a and 6.4b against the removed lines (no statement, API bullet or Check lost); the wider base F = W(k)[1/p], k perfect, of 6.4 against the texts of Berger's two papers (standing hypotheses, the inclusion, the elementary divisors); the Needs lines of Layer 6 (acyclic); the Checks of 6.4 and 6.4a recomputed for Q_p(-1); the citers of 6.0 across the tree; the two Needs lines of 7.7 against AdicSpacesPartIII R3.2-R3.4 and RigidAnalyticGeometry 6.1-6.3; the description against the head. Of the seeded sample only 6.4 lies in the change. Both small corrections of the previous review are repaired. Automatic checks passed for the folder; dependency check 0 problems; Suggested.lean unchanged and elaborates with sorry as the only warning.",
+  "text": "bb8ce337781b3479",
+  "supplier_gaps": "add",
+  "carried": {
+   "from": "ff481428ae341779616727817b9928bc307cb3ac",
+   "head": "ff481428ae341779616727817b9928bc307cb3ac",
+   "findings": 1,
+   "lines": 0,
+   "folders": [],
+   "corrections": true
+  }
+ }
+}
