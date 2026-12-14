@@ -1,0 +1,17 @@
+{
+ "review": {
+  "status": "needs_changes",
+  "reviewer": "independent-review-PRREVIEW-MobiusFunctionsOfLattices~3",
+  "head": "abb8bafab39c4b7aa9a03efb2ef4d5df04db1d14",
+  "pr": 6060,
+  "folder": "MobiusFunctionsOfLattices",
+  "date": "2026-12-14",
+  "findings": 1,
+  "blocking": 1,
+  "corrections": 2,
+  "format_notes": 1,
+  "notes": "review of the change against main: 95 changed lines since d091f12. Checked: every changed cross-roadmap citation at this head (8, all found and stating what is used), the renamed Tau Ceti Weisner theorem at the pin with its hypotheses, the changed routes of 4.1 and 6.3 on computed instances, 6 EC1 locators in or beside the changed passages (sample targets 2.2, 4.1, 6.3 fall in the change), the record against the merge base (no layer or item removed), elaboration of Suggested.lean (sorry the only warning), the dependency check (0 problems) and the automatic checks (all passed). One P2: the roadmap and GradedPosetsAndGeometricLattices now cite each other as suppliers (directly in 6.3, through ExponentialStructuresAndPartitionLattice in 4.1). Two small corrections (the description; untouched mu_sign hypothesis) and one format note.",
+  "text": "fa214d01c0307c33",
+  "supplier_gaps": "add"
+ }
+}
