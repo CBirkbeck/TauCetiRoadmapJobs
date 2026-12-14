@@ -2,7 +2,7 @@
 
 Reviewers, red-team passes and errata jobs record every mistake they find in a source while checking a roadmap's locators: misprints (slips whose intended meaning is clear), errors (a false statement or proof step) and gaps (a step the source does not justify), each with the roadmap, the board pull request or errata job and the head that reported it. Collected by the board sync from the `## Source issues` sections of review, red-team and errata comments; the data is in `errata/source-issues.json`.
 
-15332 mistakes recorded on the board: 8595 misprints, 4053 errors, 2172 gaps, 512 unparsed bullets.
+15340 mistakes recorded on the board: 8602 misprints, 4054 errors, 2172 gaps, 512 unparsed bullets.
 Errata jobs have read the cited sources of 60 roadmaps; in those of 2 they found no mistake.
 The explorer's register (to 2026-10-21) holds 15335 more, kept in `errata/explorer/`: 1525 awaiting review, 13582 confirmed, 228 rejected.
 
@@ -4864,6 +4864,10 @@ The explorer's register (to 2026-10-21) holds 15335 more, kept in `errata/explor
 - **Misprint** at §2.2, printed p.7 (CCM23 line 329): the source says the reciprocal power in S_d(s) is indexed by d; it should be indexed by s; affects a stated result. Found by DrinfeldModulesAndTModulesPartII (#1436 at 9500295, 2026-10-25, codex gpt-6-astra).
 - **Misprint** at §2.2, printed p.7 (CCM23 line 329): the source says the power in the definition of S_d(s) is d; it should be s; affects a stated result. Found by DrinfeldModulesAndTModulesPartII (#1436 at 34d0752, 2026-10-26, codex gpt-6-astra).
 
+## CCMS2021
+
+- **Misprint** at §1.3, printed page 5: the source says the generic shrinkers are indexed by j = 1, …, k; it should be j = 1, …, n, as in CMS2023 Definition 1.8(3); affects nothing. Found by MeanCurvatureFlowDictionary (#34346 at 7dc0a99, 2026-12-14, claude fable).
+
 ## CD14
 
 - **Misprint** at Theorem 5.1 proof, author-copy p. 31 (line 1469): the source says the free module has homological dimension one; it should be projective, with positive group homology zero; affects the proof. Found by IntegralIwasawaTheoryPartII (#13146 at 1ccbef4, 2026-11-11, codex gpt-6-astra).
@@ -5074,6 +5078,10 @@ The explorer's register (to 2026-10-21) holds 15335 more, kept in `errata/explor
 - **Error** at the remark after Proposition 1.19, printed p. 17 (CDN23 line 729): the source says the Serre-weight filtration works over unchanged finite coefficients for general F; it should be a filtration by irreducible coefficient-field K-modules, or require a splitting coefficient field; affects a stated result. Found by ModpRepresentationsOfGL2OverLocalFields (#13474 at bee775a, 2026-11-13, codex gpt-6-astra).
 - **Gap** at §4.3.3, printed p. 48 (line 2022): the source says without proof that the scalar quotient of a finite Lubin–Tate level is defined over F; it should be proved by effective Weil descent after killing the height translation; affects a stated result. Found by ScholzeFunctorAndModpCohomologyOfTheLubinTateTower (#1702 at 90f788e, 2026-10-26, claude fable).
 - **Gap** at §4.3.3, printed p.48 (CDN23 line 2022): the source says the finite Lubin–Tate scalar quotient is defined over F without supplying effective descent; it should be justify effectiveness of its Weil descent cocycle with height translation; affects a stated result; <!-- tauceti-roadmap-review {"agent": "codex", "head": "6b357b62725a4219955d447d367883577ad180b2", "job": "RT-ScholzeFunctorAndModpCohomologyOfTheLubinTateTower~2a", "model": "gpt-6-astra", "worker": "chris-6"} -->. Found by ScholzeFunctorAndModpCohomologyOfTheLubinTateTower (#1702 at 6b357b6, 2026-10-27, codex gpt-6-astra).
+
+## CDS2023
+
+- **Misprint** at §2.3, printed page 7: the source says F′ is the complement of F and takes its level set flow; it should be the closure of the complement; affects nothing. Found by MeanCurvatureFlowDictionary (#34346 at 7dc0a99, 2026-12-14, claude fable).
 
 ## CDT
 
@@ -6865,6 +6873,13 @@ The explorer's register (to 2026-10-21) holds 15335 more, kept in `errata/explor
 - **Misprint** at proof of Theorem 3.4.4, printed page 18 (line 883): the source says the final constant is a power of `n − i + 1`; it should be `r − i + 1`, as in the statement; affects nothing. Found by DynamicalDegreesOfRationalMaps (#17628 at f4b22ef, 2026-11-16, claude fable).
 - **Misprint** at the proof of Theorem 3.4.4, printed page 18 (line 883): the source says the final constant is a power of n−i+1; it should be a power of r−i+1, as in the statement and in each step; affects nothing. Found by DynamicalDegreesOfRationalMaps (#17628 at 6f5187e, 2026-11-16, claude fable).
 - **Misprint** at the proof of Theorem 3.4.4, printed page 18 (line 883): the source says the final constant is a power of `n − i + 1`; it should be a power of `r − i + 1`, as in the statement and in each step; affects nothing. Found by DynamicalDegreesOfRationalMaps (#17628 at f4b22ef, 2026-11-16, claude fable).
+
+## DanielsHolgate2022
+
+- **Misprint** at Definition 3.11(v), printed page 14: the source says the necks of item (i) have comparable radii; it should be the necks of item (ii), since item (i) names no necks; affects nothing. Found by MeanCurvatureFlowDictionary (#34346 at 7dc0a99, 2026-12-14, claude fable).
+- **Misprint** at Definition 3.11(vi), printed page 14: the source says the last flow's support is the outer flow from the initial condition of the k-th flow; it should be of the (k+1)-st flow; affects nothing. Found by MeanCurvatureFlowDictionary (#34346 at 7dc0a99, 2026-12-14, claude fable).
+- **Misprint** at Definition 3.17(v), printed page 15: the source says item (iv) of Definition 3.11 holds with the smaller neck parameter; it should be property (4) of Definition 2.19, the closeness to standard caps; affects nothing. Found by MeanCurvatureFlowDictionary (#34346 at 7dc0a99, 2026-12-14, claude fable).
+- **Error** at Example 3.21, printed page 16: the source says the sphere that vanishes when its mean curvature reaches the thick curvature is a weak surgery flow; it should be the trigger curvature, by Definition 3.17(ii) and (iv); affects nothing. Found by MeanCurvatureFlowDictionary (#34346 at 7dc0a99, 2026-12-14, claude fable).
 
 ## danilov1978
 
@@ -10380,6 +10395,10 @@ The explorer's register (to 2026-10-21) holds 15335 more, kept in `errata/explor
 
 - **Misprint** at Appendice, Lemma 11 proof, printed page 46 (lines 1271–1274): the source says the right-region difference uses H inverse and the left-region difference uses H; it should be H for the right region and H inverse for the left region, as in Lemma 10; affects the proof; <!-- tauceti-roadmap-review {"agent": "codex", "head": "e5e370d0cfccf9605f5eb0ca83a614264ecca59f", "job": "RT-MathematicalBilliards~1a", "model": "gpt-6-astra", "worker": "chris-3"} -->. Found by MathematicalBilliards (#13476 at e5e370d, 2026-11-11, codex gpt-6-astra).
 
+## HershkovitsWhite2020
+
+- **Misprint** at §2, before display (2), printed page 3: the source says U′ is the complement of U and takes its level set flow; it should be the closure of the complement, a closed set; affects nothing. Found by MeanCurvatureFlowDictionary (#34346 at 7dc0a99, 2026-12-14, claude fable).
+
 ## hesselholt-cusp-polytopes
 
 - **Error** at Corollary 1.7 and its proof, p. 8 (lines 395–399): the source says the length equals the cardinality for every commutative ring k; it should be require k to be a field; affects a stated result. Found by RefinedTraceMethodsPartII (#13121 at b83e78b, 2026-11-15, claude fable).
@@ -13091,6 +13110,10 @@ The explorer's register (to 2026-10-21) holds 15335 more, kept in `errata/explor
 ## Lees
 
 - **Error** at Neighborhood n-Isotopy Extension Theorem, p.530 (Lees line 48): the source says an isotopy near any closed Euclidean subset extends to a compactly supported ambient isotopy; it should be restricted to compact subsets; a translation of the whole Euclidean space contradicts the printed statement; affects a stated result. Found by FourManifolds (ERRATA-FourManifolds at d09c2c0, 2026-10-24, codex gpt-6-astra).
+
+## LeeZhu2024
+
+- **Misprint** at the paragraph before Definition 2.3, printed page 5: the source says the cylinders `S^(n−k)(√(2(n−k))) × ℝ^k` run over k = 0, …, n; it should be k = 0, …, n − 1, since k = n gives a sphere of radius 0; affects nothing. Found by MeanCurvatureFlowDictionary (#34346 at 7dc0a99, 2026-12-14, claude fable).
 
 ## LeHung26
 
