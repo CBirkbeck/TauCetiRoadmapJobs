@@ -1,0 +1,17 @@
+{
+ "review": {
+  "status": "accepted",
+  "reviewer": "independent-review-PRREVIEW-ClassicalGroups~27",
+  "head": "abb8bafab39c4b7aa9a03efb2ef4d5df04db1d14",
+  "pr": 6060,
+  "folder": "RepresentationTheory/ClassicalGroups",
+  "date": "2026-12-14",
+  "findings": 0,
+  "blocking": 0,
+  "corrections": 7,
+  "format_notes": 3,
+  "notes": "review of the change against main: 408 changed lines since d091f12. Checked the new sections 3.6 and 4.4-4.8 (statements, Checks, Needs lines, the two SymmetricFunctions citations), the 21 new Suggested.lean declarations (elaboration: 26 sorry warnings only; one-tactic probe closes none; signatures compared), the record against the merge base (nothing removed), the dependency check (0 problems), the overlap with the other open pull request on this README (one conflicting hunk) and the description. Of the seeded sample only 3.6 and 4.7 lie in changed text; their source, Stanley EC2 Appendix 2, has no legal copy and is listed as not verifiable (second-hand agreement with the Axiom files' headers at 21382f1). Automatic checks all passed; none set aside.",
+  "text": "fa214d01c0307c33",
+  "supplier_gaps": "add"
+ }
+}
