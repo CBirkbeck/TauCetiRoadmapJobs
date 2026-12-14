@@ -1,0 +1,25 @@
+{
+ "review": {
+  "status": "accepted",
+  "reviewer": "independent-review-PRREVIEW-AlgebraicModuliForArithmeticGeometry~47",
+  "head": "96d16ca8494372660247d3dc3c390ba1bce884a9",
+  "pr": 3027,
+  "folder": "AlgebraicModuliForArithmeticGeometry",
+  "date": "2026-12-14",
+  "findings": 0,
+  "blocking": 0,
+  "corrections": 1,
+  "format_notes": 2,
+  "notes": "incremental re-review of 25 changed lines since f9436a3: the merge of main (its section 7.10.3 on flatness of the Picard space, kept line for line) and the renumbering of this pull request's relative-representability section to 7.10.6 with its citations in this README, in Part II and in the description (read in full). Checked: every occurrence of 7.10.3/7.10.6 at the head; the seven supplier citations of 7.10.3 resolved at the head; Ekedahl-Hyland-Shepherd-Barron Proposition 4.2 read at its locator; the three Checks of 7.10.3 recomputed. None of the seeded sample falls in a changed passage. Automatic checks all passed; dependency check 0 problems; Suggested.lean (unchanged) elaborates with five sorry warnings only. Previous report had no findings; its three format notes are accounted for (one now a small correction on the unstated order against #4856).",
+  "text": "bb8ce337781b3479",
+  "supplier_gaps": "add",
+  "carried": {
+   "from": "96d16ca8494372660247d3dc3c390ba1bce884a9",
+   "head": "96d16ca8494372660247d3dc3c390ba1bce884a9",
+   "findings": 1,
+   "lines": 0,
+   "folders": [],
+   "corrections": true
+  }
+ }
+}
