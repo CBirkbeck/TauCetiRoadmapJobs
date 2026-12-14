@@ -1,0 +1,17 @@
+{
+ "review": {
+  "status": "accepted",
+  "reviewer": "independent-review-PRREVIEW-PCurvature~21",
+  "head": "5bfe8bdf130265c79d02a517468eb3f9b76f632a",
+  "pr": 5711,
+  "folder": "PCurvature",
+  "date": "2026-12-14",
+  "findings": 0,
+  "blocking": 0,
+  "corrections": 1,
+  "format_notes": 0,
+  "notes": "incremental re-review of 2 changed lines since b7fc82d: the changed Out of scope locator read against Katz 1970 Corollary 7.5 and against GaussManinAndKatzPCurvature §4.3 at this head; previous C01 repaired, previous C02 (K3Surfaces §0.2 missing from Downstream consumers) carried as a small correction; no seeded-sample target in the changed passage; automatic checks all passed, depcheck 0 problems, Suggested.lean elaborates with 11 sorry warnings only; Katz 1972 not readable.",
+  "text": "f948eb2056cbae41",
+  "supplier_gaps": "add"
+ }
+}
