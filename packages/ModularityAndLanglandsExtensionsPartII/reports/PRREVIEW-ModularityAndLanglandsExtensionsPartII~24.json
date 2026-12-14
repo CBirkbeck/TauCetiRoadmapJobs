@@ -1,0 +1,28 @@
+{
+ "review": {
+  "status": "accepted",
+  "reviewer": "independent-review-PRREVIEW-ModularityAndLanglandsExtensionsPartII~24",
+  "head": "279a23c1871475cbd4dfea14b843c6c6ed0b3f86",
+  "pr": 4629,
+  "folder": "ModularityAndLanglandsExtensionsPartII",
+  "date": "2026-12-14",
+  "findings": 0,
+  "blocking": 0,
+  "corrections": 2,
+  "format_notes": 0,
+  "notes": "review of the change against main: 10 changed lines since 72435ad. Checked: the five changed citations against AutomorphicGaloisRepresentationsPartII §§AG2.6.30 and AG2.6.38 (present on main and at this head, state what §§13.3-13.4 use); the sampled target 13.4 and the changed 13.3 against nt26 (7 locators, pp. 38-44) and their Checks recomputed; the 13 other supplier citations of the two Needs lines resolved; previous C02 repaired, previous C01 (now two gaps inherited from main, untouched text) carried; three layer citations of AG2.5 by the title of §AG2.5.3 against the description's rule are a small correction; Suggested.lean unchanged, elaborates with sorry warnings only; dependency check 0 problems; automatic checks all pass.",
+  "text": "3b5ff87d827e0f50",
+  "supplier_gaps": "add",
+  "carried": {
+   "from": "279a23c1871475cbd4dfea14b843c6c6ed0b3f86",
+   "head": "e97f508f8953f8ab455f22ee22a5c04d54b661f1",
+   "findings": 1,
+   "lines": 8,
+   "folders": [
+    "ModularityAndLanglandsExtensionsPartII"
+   ],
+   "corrections": true,
+   "onto": "ae29819317daa7299a05091ad8d2cc3368d70c54"
+  }
+ }
+}
