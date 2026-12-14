@@ -1,0 +1,316 @@
+schema = "tauceti-roadmap-sources/v1"
+roadmap = "CoarseGeometryOfGroupsDictionary"
+
+[[source]]
+id = "DK18"
+authors = "Cornelia Druţu, Michael Kapovich"
+title = "Geometric Group Theory"
+year = 2018
+venue = "American Mathematical Society Colloquium Publications 63"
+doi = "10.1090/coll/063"
+locator_scheme = "theorem"
+locator = "Lemma 5.40 and Definition 5.68 (§5.6); Exercise 7.83 (§7.9); Definitions 8.5, 8.9, 8.10 (§8.1); Definitions 9.3, 9.8 (§9.1); Definitions 11.2, 11.24, 11.97, 11.120, 11.131, 11.221 and Remark 11.128 (§§11.1, 11.3, 11.12, 11.14, 11.15, 11.26)"
+url = "https://www.math.ucdavis.edu/~kapovich/EPR/ggt.pdf"
+fetched_from = "https://www.math.ucdavis.edu/~kapovich/EPR/ggt.pdf"
+fetched_at = "2026-12-14T17:41:12Z"
+sha256 = "276f41abe46e92802a2c6d982f2f0f210f781734dcb3b49fd9e8d7f303a86fb6"
+licence_class = "author-page"
+status = "certified"
+accessed = "2026-12-14"
+version_note = "Read the authors' PDF on Kapovich's page (with an appendix by Bogdan Nica); numbering and printed page numbers are those of that file and were not compared with the AMS print edition."
+cited_for = ["cocompact, cobounded and geometric actions", "word metrics and their bi-Lipschitz equivalence", "coarse Lipschitz maps, quasi-isometric embeddings, coarse inverses, quasi-isometries, quasi-geodesics", "ends of a space and of a group", "Rips and Gromov hyperbolicity, Gromov boundary, hyperbolic groups, quasiconvex subgroups", "convergence groups", "relatively hyperbolic groups (metric definition)"]
+
+[[source]]
+id = "Bow12"
+authors = "Brian H. Bowditch"
+title = "Relatively hyperbolic groups"
+year = 2012
+venue = "Internat. J. Algebra Comput. 22 (2012), no. 3, 1250016"
+locator_scheme = "section"
+locator = "Definitions 1 and 2 (§1); fine graphs (§2, Proposition 2.1 and the definition after it); convergence groups, parabolic, bounded parabolic and conical limit points, geometrical finiteness (§6, Proposition 6.1); Theorem 7.10"
+url = "https://warwick.ac.uk/fac/sci/maths/people/staff/brian_bowditch/rhg.pdf"
+fetched_from = "https://warwick.ac.uk/fac/sci/maths/people/staff/brian_bowditch/rhg.pdf"
+fetched_at = "2026-12-14T17:41:17Z"
+sha256 = "c0fdfaeace953294ba51f70215b471bf08a32d382e8d14d2f1a2596f716d14d1"
+licence_class = "author-page"
+status = "certified"
+accessed = "2026-12-14"
+version_note = "Read the author's preprint on his Warwick page (75 pages, running heads of the preprint); section and theorem numbers as read, not compared with the IJAC pagination."
+cited_for = ["relatively hyperbolic groups: geometrically finite and fine-graph definitions", "fine graphs", "parabolic, bounded parabolic and conical limit points; geometrically finite convergence actions"]
+
+[[source]]
+id = "Bow99"
+authors = "Brian H. Bowditch"
+title = "Convergence groups and configuration spaces"
+year = 1999
+venue = "Geometric Group Theory Down Under (Canberra, 1996), de Gruyter, 1999, 23–54"
+locator_scheme = "section"
+locator = "§1, the definitions of proper discontinuity on triples, collapsing sets and the convergence property, and Proposition 1.1"
+url = "https://warwick.ac.uk/fac/sci/maths/people/staff/brian_bowditch/bhb-convergence.pdf"
+fetched_from = "https://warwick.ac.uk/fac/sci/maths/people/staff/brian_bowditch/bhb-convergence.pdf"
+fetched_at = "2026-12-14T17:41:18Z"
+sha256 = "27355d94841b99afac8ce33926ac0c42cbd80edc41e20f112c2529826589dee1"
+licence_class = "author-page"
+status = "certified"
+accessed = "2026-12-14"
+version_note = "Read the author's preprint (first draft April 1996, revised December 1996) on his Warwick page; numbering as read, not compared with the proceedings volume."
+cited_for = ["convergence group actions: properness on triples and the collapsing-subsequence formulation"]
+
+[[source]]
+id = "SpW13"
+authors = "Ján Špakula, Rufus Willett"
+title = "On rigidity of Roe algebras"
+year = 2013
+venue = "Adv. Math. 249 (2013), 289–310"
+arxiv = "1110.1532v2"
+locator_scheme = "theorem"
+locator = "Definitions 1.2, 1.3 and 2.1"
+url = "https://arxiv.org/abs/1110.1532v2"
+fetched_from = "https://arxiv.org/pdf/1110.1532v2"
+fetched_at = "2026-12-14T17:41:53Z"
+sha256 = "96e45509699e05f2b85757b95cb084b3163be9ace76b9df49cde97405d3ab0a2"
+licence_class = "open-repository"
+status = "certified"
+accessed = "2026-12-14"
+version_note = "arXiv v2 (September 2013) read; numbering not compared with the published version."
+cited_for = ["propagation of operators on ℓ²(X; H) and bounded geometry"]
+
+[[source]]
+id = "BV25"
+authors = "Pierre-Louis Blayac, Gabriele Viaggi"
+title = "Divisible convex sets with properly embedded cones"
+year = 2025
+venue = "Publ. math. IHES 141, 99-189 (2025)"
+doi = "10.1007/s10240-024-00152-y"
+arxiv = "2302.07177v1"
+locator_scheme = "theorem"
+locator = "Definition 6.7 and Remark 6.8 (§6.2)"
+url = "https://arxiv.org/abs/2302.07177v1"
+fetched_from = "https://arxiv.org/pdf/2302.07177v1"
+fetched_at = "2026-12-14T17:42:02Z"
+sha256 = "a1b7f60dd6585aa87879073942312873910b58db49d78dcaf2e57daf167801a4"
+licence_class = "open-repository"
+status = "certified"
+accessed = "2026-12-14"
+version_note = "arXiv v1 read; numbering not compared with the published version."
+cited_for = ["convergence actions, conical, parabolic and bounded parabolic points, geometrically finite actions, relative hyperbolicity (Yaman's form)"]
+
+[[source]]
+id = "Lin25"
+authors = "Marco Linton"
+title = "One-relator hierarchies"
+year = 2025
+venue = "Duke Math. J. 174, no. 4 (2025), 747-802"
+doi = "10.1215/00127094-2024-0040"
+arxiv = "2202.11324v3"
+locator_scheme = "section"
+locator = "§1 (statements of the main results)"
+url = "https://arxiv.org/abs/2202.11324v3"
+fetched_from = "https://arxiv.org/pdf/2202.11324v3"
+fetched_at = "2026-12-14T17:46:18Z"
+sha256 = "53b8dd40513cdf2d43d436ba92a2262d8c78807911584967bdaa0a2d80071488"
+licence_class = "open-repository"
+status = "certified"
+accessed = "2026-12-14"
+version_note = "arXiv v3 read (largely recognised by OCR); numbering not compared with the published version."
+cited_for = ["use of hyperbolic groups, quasi-isometric embeddings and quasiconvex subgroups"]
+
+[[source]]
+id = "LR24"
+authors = "Jean-François Lafont, Lorenzo Ruffoni"
+title = "Special cubulation of strict hyperbolization"
+year = 2024
+venue = "Invent. Math. 236 (2024), no. 3, 925–997"
+doi = "10.1007/s00222-024-01241-9"
+arxiv = "2206.03620v4"
+locator_scheme = "theorem"
+locator = "Theorems 1.1 and 1.2 (§1)"
+url = "https://arxiv.org/abs/2206.03620v4"
+fetched_from = "https://arxiv.org/pdf/2206.03620v4"
+fetched_at = "2026-12-14T17:46:23Z"
+sha256 = "beb5065dc261757af5e1db61d2d60e05356df7e262139054984fbde30fe7e73d"
+licence_class = "open-repository"
+status = "certified"
+accessed = "2026-12-14"
+version_note = "arXiv v4 read; numbering not compared with the published version."
+cited_for = ["use of hyperbolic groups and quasiconvex subgroups"]
+
+[[source]]
+id = "Tso26"
+authors = "Konstantinos Tsouvalas"
+title = "Robust quasi-isometric embeddings inapproximable by Anosov representations"
+year = 2026
+venue = "Duke Math. J. 175, no. 11 (2026)"
+doi = "10.1215/00127094-2025-0064"
+arxiv = "2402.09339v4"
+locator_scheme = "theorem"
+locator = "§2.1 (hyperbolic groups and quasi-isometric embeddings) and Theorem 1.2"
+url = "https://arxiv.org/abs/2402.09339v4"
+fetched_from = "https://arxiv.org/pdf/2402.09339v4"
+fetched_at = "2026-12-14T17:46:29Z"
+sha256 = "56a634499690be3059b689a35d28f8f869515d6b8792b46376c704bff07caff0"
+licence_class = "open-repository"
+status = "certified"
+accessed = "2026-12-14"
+version_note = "arXiv v4 read; numbering not compared with the published version."
+cited_for = ["hyperbolic groups via Cayley graphs, quasi-isometric embeddings"]
+
+[[source]]
+id = "MT26"
+authors = "Michael Magee, Joe Thomas"
+title = "Strongly convergent unitary representations of right-angled Artin groups"
+year = 2026
+venue = "Duke Math. J. 175, no. 7 (2026), 1305-1343"
+doi = "10.1215/00127094-2025-0048"
+arxiv = "2308.00863v2"
+locator_scheme = "theorem"
+locator = "Corollary 1.2 (§1)"
+url = "https://arxiv.org/abs/2308.00863v2"
+fetched_from = "https://arxiv.org/pdf/2308.00863v2"
+fetched_at = "2026-12-14T17:46:39Z"
+sha256 = "cd87ff2ff174585734fa8a39e5a02e1571a9eb5220743820ceb12f96fb236c95"
+licence_class = "open-repository"
+status = "certified"
+accessed = "2026-12-14"
+version_note = "arXiv v2 read; numbering not compared with the published version."
+cited_for = ["use of hyperbolic groups acting properly and cocompactly"]
+
+[[source]]
+id = "GT24"
+authors = "Anthony Genevois, Romain Tessera"
+title = "Asymptotic geometry of lamplighters over one-ended groups"
+year = 2024
+venue = "Invent. Math. 238 (2024), no. 1"
+doi = "10.1007/s00222-024-01278-w"
+arxiv = "2105.04878v2"
+locator_scheme = "theorem"
+locator = "Theorem 1.4 and Corollary 1.5 (§1)"
+url = "https://arxiv.org/abs/2105.04878v2"
+fetched_from = "https://arxiv.org/pdf/2105.04878v2"
+fetched_at = "2026-12-14T17:46:46Z"
+sha256 = "d5fac7679bae4dd0cd12018e5aa20276a63d58cc4a466b3a02ee5b3b15287618"
+licence_class = "open-repository"
+status = "certified"
+accessed = "2026-12-14"
+version_note = "arXiv v2 read; numbering not compared with the published version."
+cited_for = ["use of one-ended groups, coarse maps at bounded distance, quasi-isometries"]
+
+[[source]]
+id = "LIP24"
+authors = "Claudio Llosa Isenrich, Pierre Py"
+title = "Subgroups of hyperbolic groups, finiteness properties and complex hyperbolic lattices"
+year = 2024
+venue = "Invent. Math. 235, no. 1 (2024), 233--254"
+doi = "10.1007/s00222-023-01223-3"
+arxiv = "2204.05788v1"
+locator_scheme = "theorem"
+locator = "Theorem 1 and Corollary 3 (§1)"
+url = "https://arxiv.org/abs/2204.05788v1"
+fetched_from = "https://arxiv.org/pdf/2204.05788v1"
+fetched_at = "2026-12-14T17:46:50Z"
+sha256 = "0afc5e6fff4814b5bbedd13a967e39ab014de23b86bca0d8c08cdd5b98298703"
+licence_class = "open-repository"
+status = "certified"
+accessed = "2026-12-14"
+version_note = "arXiv v1 read; numbering not compared with the published version."
+cited_for = ["hyperbolic groups via a δ-hyperbolic Cayley graph for some finite generating set"]
+
+[[source]]
+id = "OP25"
+authors = "Damian Osajda, Piotr Przytycki"
+title = "Coxeter groups are biautomatic"
+year = 2025
+venue = "Invent. Math. 242 (2025), no. 3"
+doi = "10.1007/s00222-025-01365-6"
+arxiv = "2206.07804v2"
+locator_scheme = "theorem"
+locator = "Main Theorem and Main Corollary (§1)"
+url = "https://arxiv.org/abs/2206.07804v2"
+fetched_from = "https://arxiv.org/pdf/2206.07804v2"
+fetched_at = "2026-12-14T17:46:56Z"
+sha256 = "e33792de98a229e6662508c73f4a0dbdb4e4819036c95e72bbbd1baf3e656602"
+licence_class = "open-repository"
+status = "certified"
+accessed = "2026-12-14"
+version_note = "arXiv v2 read; numbering not compared with the published version."
+cited_for = ["use of proper cocompact (geometric) actions on buildings"]
+
+[[source]]
+id = "Sta24"
+authors = "Stephan Stadler"
+title = "CAT(0) spaces of higher rank II"
+year = 2024
+venue = "Invent. Math. 235 (2024), no. 3"
+doi = "10.1007/s00222-023-01230-4"
+arxiv = "2212.07092v1"
+locator_scheme = "section"
+locator = "§1 (Main Theorem)"
+url = "https://arxiv.org/abs/2212.07092v1"
+fetched_from = "https://arxiv.org/pdf/2212.07092v1"
+fetched_at = "2026-12-14T17:47:03Z"
+sha256 = "27d89e0220588e7dc56f6167df5af76afa58de45e8ece319621bf08e54ebfe87"
+licence_class = "open-repository"
+status = "certified"
+accessed = "2026-12-14"
+version_note = "arXiv v1 read; numbering not compared with the published version."
+cited_for = ["use of cocompact and geometric actions on locally compact CAT(0) spaces"]
+
+[[source]]
+id = "Choi25"
+authors = "Inhyeok Choi"
+title = "Counting pseudo-Anosovs as weakly contracting isometries"
+year = 2025
+venue = "Invent. math. Vol. 242, pp. 337-386. (2025)"
+doi = "10.1007/s00222-025-01358-5"
+arxiv = "2408.00603v3"
+locator_scheme = "theorem"
+locator = "Theorems A and B (§1)"
+url = "https://arxiv.org/abs/2408.00603v3"
+fetched_from = "https://arxiv.org/pdf/2408.00603v3"
+fetched_at = "2026-12-14T17:47:10Z"
+sha256 = "b082728164798fb170035eadbb4d34761f65221aba9e559b91648d10adf64ff5"
+licence_class = "open-repository"
+status = "certified"
+accessed = "2026-12-14"
+version_note = "arXiv v3 read; numbering not compared with the published version."
+cited_for = ["use of geometric actions (rank-one CAT(0) groups) and quasi-isometry invariance"]
+
+[[source]]
+id = "GLW26"
+authors = "Olivier Guichard, François Labourie, Anna Wienhard"
+title = "Positivity and representations of surface groups"
+year = 2026
+venue = "Forum of Mathematics, Pi 14 (2026) e6"
+doi = "10.1017/fmp.2025.10022"
+arxiv = "2106.14584v4"
+locator_scheme = "theorem"
+locator = "Theorem A and Corollary B (§1)"
+url = "https://arxiv.org/abs/2106.14584v4"
+fetched_from = "https://arxiv.org/pdf/2106.14584v4"
+fetched_at = "2026-12-14T17:47:16Z"
+sha256 = "8d65179cd4fd4b1a56a62d6b8099259b22eb0d9884ad3f9500fd74d63cb78ae2"
+licence_class = "open-repository"
+status = "certified"
+accessed = "2026-12-14"
+version_note = "arXiv v4 read; numbering not compared with the published version."
+cited_for = ["boundary at infinity of a surface group and its cyclic order; quasi-isometric embeddings"]
+
+[[source]]
+id = "OS24"
+authors = "Boris Okun, Kevin Schreve"
+title = "Torsion invariants of complexes of groups"
+year = 2024
+venue = "Duke Math. J. 173, no. 2 (2024), 391-418"
+doi = "10.1215/00127094-2023-0024"
+arxiv = "2108.08892v2"
+locator_scheme = "theorem"
+locator = "Theorem 1.1 (§1)"
+url = "https://arxiv.org/abs/2108.08892v2"
+fetched_from = "https://arxiv.org/pdf/2108.08892v2"
+fetched_at = "2026-12-14T17:47:21Z"
+sha256 = "606e5f35514aa4043838a085adc6807bd5120a16e1f97429ad8e4bb574e6b3f9"
+licence_class = "open-repository"
+status = "certified"
+accessed = "2026-12-14"
+version_note = "arXiv v2 read; numbering not compared with the published version."
+cited_for = ["use of cocompact actions on complexes"]
