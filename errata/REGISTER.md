@@ -2,7 +2,7 @@
 
 Reviewers, red-team passes and errata jobs record every mistake they find in a source while checking a roadmap's locators: misprints (slips whose intended meaning is clear), errors (a false statement or proof step) and gaps (a step the source does not justify), each with the roadmap, the board pull request or errata job and the head that reported it. Collected by the board sync from the `## Source issues` sections of review, red-team and errata comments; the data is in `errata/source-issues.json`.
 
-15327 mistakes recorded on the board: 8595 misprints, 4048 errors, 2172 gaps, 512 unparsed bullets.
+15329 mistakes recorded on the board: 8595 misprints, 4050 errors, 2172 gaps, 512 unparsed bullets.
 Errata jobs have read the cited sources of 60 roadmaps; in those of 2 they found no mistake.
 The explorer's register (to 2026-10-21) holds 15335 more, kept in `errata/explorer/`: 1525 awaiting review, 13582 confirmed, 228 rejected.
 
@@ -9468,6 +9468,10 @@ The explorer's register (to 2026-10-21) holds 15335 more, kept in `errata/explor
 
 - **Misprint** at (5.1), p.46 (arXiv line 2043): the source says the single-branch bound holds for indices `1 ≤ i ≤ n − 3`; it should be `1 ≤ i ≤ n − 2`, as the published display and Lemma 48, Case III, need; affects nothing; corrected in print at Annals (5.1), p.801. Found by ProbabilisticAndMetricNumberTheoryPartII (#2200 at 1824ee6, 2026-11-04, claude fable).
 
+## gms-convergence
+
+- **Error** at Proposition 3.28, item B4, printed page 25: the source says the integral of the test function composed with the map is taken over the whole approximating space, the map being arbitrary off the ball; it should be the integral over the ball of radius `R_n`; affects a stated result. Found by LengthSpacesAndPointedLimitsDictionary (#34168 at 058bad8, 2026-12-14, claude fable).
+
 ## GN22
 
 - **Misprint** at Lemma A.11 proof, printed page 45 (GN22 line 2073): the source says the totalized tensor double complex has terms P_i tensor P_j; it should be P_i tensor Q_j; affects the proof. Found by HilbertModularVarietiesAndShimuraCurvesPartII (#1119 at 3cacbea, 2026-10-27, codex gpt-6-astra).
@@ -11842,6 +11846,10 @@ The explorer's register (to 2026-10-21) holds 15335 more, kept in `errata/explor
 
 - **Error** at Lemma 118, p.87: the source says |H̃|·|⟨h₀⟩|/|P| = |H̃|·i_P, false for P=⟨(a,b^p)⟩ in C_{p²}×C_{p²}; it should be (|H̃|/|P′|)·|⟨h⟩|·i_P², still divisible by p·i_P²; affects the proof; (the bound survives). Found by  (? at , 2026-10-23, backfill from earlier reviews (claude opus)).
 - **Misprint** at §3 (character decompositions of Λ(G) and its K-groups): the source says the components are indexed by all absolute irreducible characters, which overcounts conjugate characters (e.g. Z₅[C₃]); it should be index by Galois-orbit representatives, as the paper's own §5.1 does; affects the proof. Found by  (? at , 2026-10-23, backfill from earlier reviews (claude opus)).
+
+## kaletha-rigid
+
+- **Error** at Corollary 5.4, p. 34: the source says the left kernel of the pairing of `H¹(u → W, Z → G)` with `π₀(Z(Ĝ̄)⁺)` is trivial for all local fields of characteristic zero; it should be asserted on `H¹_sc`, or for p-adic F or tori only (over `ℝ`, `SU(2)` with `Z = 1` has two classes and a trivial dual group); affects a stated result. Found by LanglandsParametersAndPacketsDictionary (#34286 at 973f70b, 2026-12-14, claude fable).
 
 ## kannan
 
