@@ -1,0 +1,25 @@
+{
+ "review": {
+  "status": "accepted",
+  "reviewer": "independent-review-PRREVIEW-AbelianSchemesAndArithmeticModuli~30",
+  "head": "17bb72ade3fdd06af3e9a8d3fa5aed65fbe31c8a",
+  "pr": 6292,
+  "folder": "AbelianSchemesAndArithmeticModuli",
+  "date": "2026-12-14",
+  "findings": 0,
+  "blocking": 0,
+  "corrections": 2,
+  "format_notes": 3,
+  "notes": "review of the change against main: 629 changed lines since c50442c. Checked: the previous review's finding (A4.12 and A4.CR.7.2 needing FiniteFlatGroupsAndIntegralPadicHodgeTheory) and its correction and two format notes are repaired; the new definitions of principal quasi-polarizations (A4.12) and of omega_G and Lie(G^dual) (A4.CR.7.2) were recomputed and agree with FiniteFlat R07.1.43-R07.1.44; the five new sections, A6.25's isotriviality criterion and A4.5's locally constant height were recomputed (adversarial table with values); the two seeded-sample targets in changed text (Grothendieck-Messing, isotriviality over normal bases) were checked against Illusie and de Jong 1995 at their locators, the other thirteen lie in untouched text; 17 cross-roadmap citations resolved, 8 library declarations opened at the pins; automatic checks all passed, dependency check 0 problems with no UPWARD or CYCLE line, Suggested.lean elaborates with sorry warnings only and is unchanged. Two small corrections (a description sentence about FiniteFlat R07.1.44; a wrong paper title in untouched text) and three format notes, none blocking.",
+  "text": "65b26e37ef6ffe35",
+  "supplier_gaps": "add",
+  "carried": {
+   "from": "17bb72ade3fdd06af3e9a8d3fa5aed65fbe31c8a",
+   "head": "17bb72ade3fdd06af3e9a8d3fa5aed65fbe31c8a",
+   "findings": 1,
+   "lines": 0,
+   "folders": [],
+   "corrections": true
+  }
+ }
+}
