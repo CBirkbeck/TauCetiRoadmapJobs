@@ -1,0 +1,17 @@
+{
+ "review": {
+  "status": "accepted",
+  "reviewer": "independent-review-PRREVIEW-RenewalTheoryInInfiniteMean~1",
+  "head": "7f873f2663ad2f4980b6170b5d4a4b574a74f12a",
+  "pr": 6073,
+  "folder": "RenewalTheoryInInfiniteMean",
+  "date": "2026-12-14",
+  "findings": 0,
+  "blocking": 0,
+  "corrections": 3,
+  "format_notes": 2,
+  "notes": "Full review. Sample: all 11 targets (1.1-4.3) recomputed, with the Sibuya Checks reproduced numerically; 17 source locators read in Caravenna-Doney (arXiv:1612.07635v3), Chi (arXiv:1505.07622v1) and Basrak (arXiv:1504.03897v1); 12 supplier citations resolved on main; 27 library declarations opened at the pins. Automatic checks all passed; dependency check 0 problems; Suggested.lean elaborates with sorry the only warning; one-tactic probe closes nothing.",
+  "text": "2d93d87d5977c0ae",
+  "supplier_gaps": "add"
+ }
+}
