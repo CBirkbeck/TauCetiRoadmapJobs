@@ -1,0 +1,28 @@
+{
+ "review": {
+  "status": "accepted",
+  "reviewer": "independent-review-PRREVIEW-StringOrientation~9",
+  "head": "84083f481ba71502708ea04e786e2fb93fc6513c",
+  "pr": 4629,
+  "folder": "StringOrientation",
+  "date": "2026-12-14",
+  "findings": 0,
+  "blocking": 0,
+  "corrections": 3,
+  "format_notes": 1,
+  "notes": "review of the change against main: 4 changed lines since 66d1f26. The folder is unchanged since the last reviewed head; EllipticCohomology changed, so the two changed citations (E5.1 in S2.1, E5.2 in S5.5) were resolved again at this head and state what is used. Seeded sample where it falls in the change: S5.5, 3 McTague locators verified against the texts. Adversarial table of 14 rows with computed values; supplier-citation table of 7 rows. Suggested.lean elaborates with only the sorry warning; dependency check 0 problems; automatic checks all 0 except two set aside as false positives (a non-consumed roadmap named in the scope section; the pull request's own other folders). Three small corrections (description vs. five remaining layer citations; two on untouched text) and one format note on untouched text; nothing for a human to decide.",
+  "text": "dc47080aefc8a6a5",
+  "supplier_gaps": "add",
+  "carried": {
+   "from": "84083f481ba71502708ea04e786e2fb93fc6513c",
+   "head": "8c83ce8757b7a354ca2aa57f429da31fd10cdcfe",
+   "findings": 1,
+   "lines": 18,
+   "folders": [
+    "StringOrientation"
+   ],
+   "corrections": true,
+   "onto": "cca7a06e4b9499afbfdc2345c545eb3ec02d40b8"
+  }
+ }
+}
