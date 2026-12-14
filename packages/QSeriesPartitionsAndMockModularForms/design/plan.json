@@ -1745,8 +1745,7 @@
           },
           "prerequisites": [
             "target:5.1",
-            "mathlib:ModularForm.eta_ne_zero",
-            "gap:classical-metaplectic-model"
+            "mathlib:ModularForm.eta_ne_zero"
           ],
           "api": [
             {
@@ -2117,7 +2116,6 @@
           "prerequisites": [
             "target:5.1",
             "target:5.3",
-            "gap:classical-metaplectic-model",
             "roadmap:ThetaSeries Layer 1"
           ],
           "api": [
@@ -2234,8 +2232,7 @@
           "prerequisites": [
             "target:5.7",
             "target:6.1",
-            "target:6.2",
-            "gap:classical-metaplectic-model"
+            "target:6.2"
           ],
           "api": [
             {
@@ -2604,7 +2601,6 @@
             "where": "§3, pp. 8–10, lines 366–374 and 461–470; Zagier2009 §5, lines 640–677; BruinierFunke2003 line 366"
           },
           "prerequisites": [
-            "gap:classical-metaplectic-model",
             "roadmap:ModularForms Layer 0",
             "roadmap:MetaplecticAutomorphicForms §§4.7, 7.1, 7.49"
           ],
@@ -2734,8 +2730,7 @@
           },
           "prerequisites": [
             "target:8.1",
-            "target:8.2",
-            "gap:analytic-elliptic-regularity"
+            "target:8.2"
           ],
           "api": [
             {
@@ -2996,8 +2991,7 @@
           },
           "prerequisites": [
             "target:8.5",
-            "roadmap:ModularForms Layer 10B",
-            "gap:vector-bundle-dolbeault"
+            "roadmap:ModularForms Layer 10B"
           ],
           "api": [
             {
@@ -4192,42 +4186,5 @@
       "what": "CB.1/nilpotent-matrix-count, in its design README, explicitly requests the q-binomial/Heine input. Target 2.4 supplies the binomial/Euler series identities at q=Q⁻¹ for a finite-field cardinality Q. The consumer owns the Jordan-centralizer mass reduction and its source-closure gap G2; the old QM.0 placeholder is not treated as a supplied target identifier."
     }
   ],
-  "gaps": [
-    {
-      "slug": "classical-metaplectic-model",
-      "title": "Square-root realization of the imported cover",
-      "neededBy": [
-        "5.2",
-        "6.1",
-        "6.3",
-        "8.1"
-      ],
-      "detail": "Compare the existing real rank-one cover with pairs (g,φ), φ²=cτ+d, product (g₁g₂,(φ₁∘g₂)φ₂), and identify the integral preimage, chosen S,T lifts, the principal-root cocycle and positive-T Weil convention. MP §§2.4b–2.6 build the cover and generators, but do not state this classical pair-model equivalence.",
-      "needs": "Provide a root-preserving equivalence to the classical square-root cover and its integral lifts.",
-      "supplier": "MetaplecticAutomorphicForms",
-      "section": "§§2.4b–2.6, classical rank-one comparison (Part II proposal)"
-    },
-    {
-      "slug": "analytic-elliptic-regularity",
-      "title": "Analytic regularity for harmonic Maass functions",
-      "neededBy": [
-        "8.3"
-      ],
-      "detail": "On a real coordinate ball, an elliptic operator with real-analytic coefficients annihilating a C² function has a real-analytic solution. Apply locally away from y=0 to Δ_k. PDE Lane E supplies smooth/Schauder regularity, which does not imply this analytic theorem.",
-      "needs": "Supply analytic elliptic regularity with its actual analyticity and interior ellipticity hypotheses.",
-      "supplier": "PDE",
-      "section": "Lane E, analytic-coefficient extension (Part II proposal)"
-    },
-    {
-      "slug": "vector-bundle-dolbeault",
-      "title": "Vector-bundle Dolbeault and cusp-controlled primitives",
-      "neededBy": [
-        "8.6"
-      ],
-      "detail": "Extend ModularForms 10B’s O_D and line-bundle Serre duality to every finite-rank holomorphic vector bundle E on a compact Riemann surface, with Dolbeault resolution, H¹(E(nD))=0 for n≫0 and nonzero effective cusp divisor D. Construct local primitives of y^(−k)conj(g) at cusps using 8.4, subtract cutoff primitives, solve the remaining compactly supported forcing, and retain the original cusp growth after descent through a finite quotient. This is a vector-bundle extension in the base roadmap’s direction.",
-      "needs": "Supply vector-bundle duality, high-divisor vanishing and the growth-preserving global dbar solution used by Bruinier–Funke.",
-      "supplier": "ModularForms",
-      "section": "Layer 10B, vector-bundle extension (Part II proposal)"
-    }
-  ]
+  "gaps": []
 }
