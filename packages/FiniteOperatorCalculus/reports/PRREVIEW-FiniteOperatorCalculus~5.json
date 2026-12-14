@@ -1,0 +1,17 @@
+{
+ "review": {
+  "status": "accepted",
+  "reviewer": "independent-review-PRREVIEW-FiniteOperatorCalculus~5",
+  "head": "2633145ca51f5550a493adc8c29b1d7eddf3da0e",
+  "pr": 4385,
+  "folder": "FiniteOperatorCalculus",
+  "date": "2026-12-14",
+  "findings": 0,
+  "blocking": 0,
+  "corrections": 0,
+  "format_notes": 0,
+  "notes": "incremental re-review of 6 changed lines since 69a40be: the definition paragraph of 4.2 (the previous N01, repaired). The new sentence and its counterexample over F_2 were recomputed by hand (s_3 = x^3 + x^2 is Appell, the binomial form gives x^3) and generalised to every characteristic p; IsAppell and isAppell_iff in Suggested.lean were read against it; the supplier citation of 4.2 (SpecialFunctionsOrthogonalPolynomialsGeneral 10.3) was read again on main and the other cited headings resolved on main or at the open head of BellPolynomialsAndRiordanArrays. Suggested.lean elaborates with 32 sorry warnings and nothing else; the dependency check reports 0 problems; the automatic checks all passed; nothing is changed outside the folder. The pull request's text agrees with the head. Seeded sample: only 4.2 falls in the change, and its locator (Roman, Section 2.5) could not be read from a legal place; no source text was readable.",
+  "text": "ab3d5fc32e7c90f0",
+  "supplier_gaps": "add"
+ }
+}
