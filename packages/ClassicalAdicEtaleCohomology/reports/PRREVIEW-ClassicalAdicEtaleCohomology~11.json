@@ -1,0 +1,17 @@
+{
+ "review": {
+  "status": "accepted",
+  "reviewer": "independent-review-PRREVIEW-ClassicalAdicEtaleCohomology~11",
+  "head": "00ef3d56c615209923a764724cca0af9eec1e30b",
+  "pr": 6292,
+  "folder": "ClassicalAdicEtaleCohomology",
+  "date": "2026-12-14",
+  "findings": 0,
+  "blocking": 0,
+  "corrections": 3,
+  "format_notes": 3,
+  "notes": "review of the change against main: 54 changed lines since c5d46a6. Checked the new Section 1.11 in full: every definition, supporting statement and Check recomputed, the Jannsen 1988 and Kedlaya-Liu section 8.2 locators read, and 18 cross-roadmap citations resolved (AdicEtaleGeometry A1.2, A1.9 and A1.16 labels; EnhancedDerivedSheaves 0.3; AdicSpacesPartIV R4.3, R4.4, R4.8 and R4.10; GaloisActionOnEtaleCohomology 3.1; ProetaleCohomologyOfPAdicCurvesAndTowers 1.1; EtaleCohomologyFoundations F.4.2), plus 52 untouched supplier citations in the Needs lines of the changed sections 1.1, 1.2, 1.3 and 4.5, each label found under its cited section on main and at this head. Checked that the six re-pointed R4 Needs entries name the sections holding their labels; one non-example still uses R4.8 (C01). Seeded sample in changed text: the 4.5 Needs entry. Previous review's three untouched-text remarks carried over. Automatic checks all passed; depcheck 24 roadmaps, 108 edges, 0 problems; Suggested.lean unchanged, elaborates with four sorry warnings only.",
+  "text": "6a170293280d8a49",
+  "supplier_gaps": "add"
+ }
+}
