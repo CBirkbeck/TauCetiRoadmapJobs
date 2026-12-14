@@ -1,0 +1,17 @@
+{
+ "review": {
+  "status": "accepted",
+  "reviewer": "independent-review-PRREVIEW-FiniteGroupInvariants~19",
+  "head": "abb8bafab39c4b7aa9a03efb2ef4d5df04db1d14",
+  "pr": 6060,
+  "folder": "FiniteGroupInvariants",
+  "date": "2026-12-14",
+  "findings": 0,
+  "blocking": 0,
+  "corrections": 1,
+  "format_notes": 1,
+  "notes": "review of the change against main: 10 changed lines since d091f12. Checked: the new Needs citation of 5.1 and the new contracts entry against GradedPosetsAndGeometricLattices 5.2 at this head (exists, states the interval form used) and against Stanley EC1 Cor. 3.9.4-3.9.5; the crosscut formula recomputed on A4, S3, C2xC2, C6, Q8, C4 and degenerate intervals; Mathlib names at the pin; no duplicate owner; depcheck 0 problems, no UPWARD or CYCLE; Suggested.lean (unchanged) elaborates with 53 sorry warnings and two deprecation warnings (untouched text, small correction); 11 layers kept; seeded sample falls outside the changed passage; description clause agrees. One merge-order point for the human reviewers.",
+  "text": "fa214d01c0307c33",
+  "supplier_gaps": "add"
+ }
+}
