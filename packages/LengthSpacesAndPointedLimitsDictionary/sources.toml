@@ -8,7 +8,7 @@ title = "Convergence of pointed non-compact metric measure spaces and stability 
 year = 2015
 arxiv = "1311.4907"
 locator_scheme = "theorem"
-locator = "standing assumptions (3.1a,b); Definition 3.24; Remark 3.27; Proposition 3.28; Remark 3.29"
+locator = "Section 2.1, (2.1) (weak convergence in M_loc against bounded continuous functions with bounded support); standing assumptions (3.1a,b); Definition 3.24; Remarks 3.25 and 3.27; Proposition 3.28"
 url = "https://arxiv.org/abs/1311.4907"
 fetched_from = "https://arxiv.org/pdf/1311.4907"
 fetched_at = "2026-12-14T12:07:28Z"
@@ -17,7 +17,7 @@ licence_class = "open-repository"
 status = "certified"
 accessed = "2026-12-14"
 version_note = "arXiv v1 read (same file as the OptimalTransport manifest's gms-convergence); numbering from arXiv v1"
-cited_for = ["Final targets", "Scope"]
+cited_for = ["1.1", "1.6", "2.3"]
 
 [[source]]
 id = "bps-noncollapsed"
@@ -27,7 +27,7 @@ year = 2026
 doi = "10.1215/00127094-2025-0078"
 arxiv = "2405.03839"
 locator_scheme = "theorem"
-locator = "Theorems 1.1, 1.4 and 1.6; equation (1.3); Section 2 (notation C(Z))"
+locator = "equation (1.3) and the regular set after it (Section 1); Theorems 1.1, 1.4 and 1.6; Lemma 12.16 (k-symmetric tangent cones); Section 3.2 (metric measure cones, exponents n and n − 1)"
 url = "https://arxiv.org/abs/2405.03839"
 fetched_from = "https://arxiv.org/pdf/2405.03839"
 fetched_at = "2026-12-14T12:08:40Z"
@@ -36,7 +36,7 @@ licence_class = "open-repository"
 status = "certified"
 accessed = "2026-12-14"
 version_note = "arXiv v1 (6 May 2024) read; theorem numbers from arXiv v1, not checked against Duke Math. J. 175 (2026), no. 15"
-cited_for = ["Final targets"]
+cited_for = ["2.2", "3.1", "3.3", "3.4", "Downstream consumers"]
 
 [[source]]
 id = "sun-zhang-collapsing"
@@ -46,7 +46,7 @@ year = 2024
 doi = "10.4310/acta.2024.v232.n2.a2"
 arxiv = "2108.12991"
 locator_scheme = "theorem"
-locator = "Definition 2.1; Section 2.1 (tangent cones, asymptotic cones, Lemmas 2.2 and 2.3); Theorem 1.2; Example 3.12"
+locator = "Definition 2.1; Section 2.1 (rescaled spaces, tangent cones, asymptotic cones, base-point independence, Lemma 2.3); Section 2.2 (renormalized measures); Theorem 1.2; Example 3.12"
 url = "https://arxiv.org/abs/2108.12991"
 fetched_from = "https://arxiv.org/pdf/2108.12991"
 fetched_at = "2026-12-14T12:08:50Z"
@@ -55,7 +55,7 @@ licence_class = "open-repository"
 status = "certified"
 accessed = "2026-12-14"
 version_note = "arXiv v2 (29 Dec 2022) read; numbering from arXiv v2, not checked against Acta Math. 232 (2024), no. 2"
-cited_for = ["Final targets"]
+cited_for = ["1.2", "1.3", "1.5", "2.1", "2.2", "2.3", "2.4", "3.5", "Downstream consumers"]
 
 [[source]]
 id = "mohsen-tangent-groupoid"
@@ -65,7 +65,7 @@ year = 2024
 doi = "10.1215/00127094-2024-0013"
 arxiv = "2212.01652"
 locator_scheme = "theorem"
-locator = "Introduction (tangent cone after Gromov; Theorem A); Section 8 (quotient norms, length_t, d_t; Theorem 8.1)"
+locator = "Introduction (tangent cone after Gromov; Hörmander's condition of depth N); Theorem A; Section 8 (quotient norms, the distances d_t and equation (32))"
 url = "https://arxiv.org/abs/2212.01652"
 fetched_from = "https://arxiv.org/pdf/2212.01652"
 fetched_at = "2026-12-14T12:08:59Z"
@@ -74,7 +74,7 @@ licence_class = "open-repository"
 status = "certified"
 accessed = "2026-12-14"
 version_note = "arXiv v2 (2 Sep 2024) read; numbering from arXiv v2, not checked against Duke Math. J. 173 (2024), no. 16"
-cited_for = ["Final targets"]
+cited_for = ["1.3", "2.2", "5.1", "5.2", "5.3", "Downstream consumers"]
 
 [[source]]
 id = "szekelyhidi-kerd"
@@ -84,7 +84,7 @@ year = 2025
 doi = "10.1017/fmp.2025.10015"
 arxiv = "2408.10747"
 locator_scheme = "theorem"
-locator = "equation (3) (length metric on the regular locus and its completion); Theorem 4; Theorem 36"
+locator = "equation (3) (length metric on the regular locus and its completion); Theorems 4 and 36 (singular points of tangent cones)"
 url = "https://arxiv.org/abs/2408.10747"
 fetched_from = "https://arxiv.org/pdf/2408.10747"
 fetched_at = "2026-12-14T12:09:08Z"
@@ -93,7 +93,7 @@ licence_class = "open-repository"
 status = "certified"
 accessed = "2026-12-14"
 version_note = "arXiv v2 (11 Dec 2024) read; numbering from arXiv v2, not checked against Forum Math. Pi 13 (2025)"
-cited_for = ["Final targets", "Scope"]
+cited_for = ["2.2", "Scope and ownership", "Downstream consumers"]
 
 [[source]]
 id = "dss-ricci-pinched"
@@ -103,7 +103,7 @@ year = 2025
 doi = "10.1215/00127094-2025-0018"
 arxiv = "2203.15313"
 locator_scheme = "theorem"
-locator = "condition (1.3) (every tangent cone is Euclidean); Theorems 1.2 and 1.3"
+locator = "condition (1.3) (every tangent cone is Euclidean); Section 1 (initial metric cones with no cone points outside the apex); Theorem 1.3"
 url = "https://arxiv.org/abs/2203.15313"
 fetched_from = "https://arxiv.org/pdf/2203.15313"
 fetched_at = "2026-12-14T12:09:31Z"
@@ -112,7 +112,7 @@ licence_class = "open-repository"
 status = "certified"
 accessed = "2026-12-14"
 version_note = "arXiv v2 (17 Mar 2025) read; numbering from arXiv v2, not checked against Duke Math. J. 174 (2025), no. 17"
-cited_for = ["Final targets", "Scope"]
+cited_for = ["2.2", "3.5", "Downstream consumers"]
 
 [[source]]
 id = "cvz-torelli"
@@ -131,7 +131,7 @@ licence_class = "open-repository"
 status = "certified"
 accessed = "2026-12-14"
 version_note = "arXiv v2 (16 Aug 2022) read; numbering from arXiv v2, not checked against Duke Math. J. 173 (2024), no. 2"
-cited_for = ["Final targets"]
+cited_for = ["Downstream consumers"]
 
 [[source]]
 id = "dong-song-pmt"
@@ -141,7 +141,7 @@ year = 2025
 doi = "10.1007/s00222-024-01302-z"
 arxiv = "2302.07414"
 locator_scheme = "theorem"
-locator = "Theorem 1.3; Section 2.3 (pointed Gromov-Hausdorff approximations and pmGH convergence)"
+locator = "Theorem 1.3 (induced length metric on the complement of Z_i); Section 2.3 (epsilon-pointed Gromov-Hausdorff approximations, the ball criterion for length spaces, pmGH convergence)"
 url = "https://arxiv.org/abs/2302.07414"
 fetched_from = "https://arxiv.org/pdf/2302.07414"
 fetched_at = "2026-12-14T12:10:37Z"
@@ -150,7 +150,7 @@ licence_class = "open-repository"
 status = "certified"
 accessed = "2026-12-14"
 version_note = "latest arXiv version on 2026-12-14 read (the PDF carries no version stamp); numbering not checked against Invent. Math. 239 (2025), no. 1"
-cited_for = ["Final targets", "Scope"]
+cited_for = ["1.1", "1.4", "Scope and ownership", "Downstream consumers"]
 
 [[source]]
 id = "li-wang-shrinkers"
@@ -160,7 +160,7 @@ year = 2026
 doi = "10.4310/acta.2026.v236.n1.a1"
 arxiv = "2301.09784"
 locator_scheme = "theorem"
-locator = "Theorem 1.3 (pointed closeness); Introduction (asymptotic metric cones)"
+locator = "Definition 3.7 (epsilon-close in the pointed Gromov-Hausdorff sense); Theorem 1.3"
 url = "https://arxiv.org/abs/2301.09784"
 fetched_from = "https://arxiv.org/pdf/2301.09784"
 fetched_at = "2026-12-14T12:11:21Z"
@@ -169,7 +169,7 @@ licence_class = "open-repository"
 status = "certified"
 accessed = "2026-12-14"
 version_note = "latest arXiv version on 2026-12-14 read (the PDF carries no version stamp); numbering not checked against Acta Math. 236 (2026), no. 1"
-cited_for = ["Final targets"]
+cited_for = ["Downstream consumers"]
 
 [[source]]
 id = "bgm-degrees"
@@ -179,7 +179,7 @@ year = 2024
 doi = "10.1017/fmp.2023.33"
 arxiv = "2207.12347"
 locator_scheme = "theorem"
-locator = "Theorem B; Section 3.3 (definition of nearly Euclidean CW complex, simplexwise Riemannian metrics, Proposition 3.5)"
+locator = "Theorem B; Section 3.3 (nearly Euclidean CW complexes and the remark, before Proposition 3.5, that simplexwise Riemannian metrics on simplicial complexes give examples)"
 url = "https://arxiv.org/abs/2207.12347"
 fetched_from = "https://arxiv.org/pdf/2207.12347"
 fetched_at = "2026-12-14T12:16:28Z"
@@ -188,7 +188,7 @@ licence_class = "open-repository"
 status = "certified"
 accessed = "2026-12-14"
 version_note = "latest arXiv version on 2026-12-14 (v2, 6 Sep 2023) read through OCR; numbering not checked against Forum Math. Pi 12 (2024), e2"
-cited_for = ["Final targets"]
+cited_for = ["4.1", "4.2", "4.3", "Downstream consumers"]
 
 [[source]]
 id = "lafont-ruffoni"
@@ -207,7 +207,7 @@ licence_class = "open-repository"
 status = "certified"
 accessed = "2026-12-14"
 version_note = "latest arXiv version on 2026-12-14 read (the PDF carries no version stamp); numbering not checked against Invent. Math. 236 (2024), no. 3"
-cited_for = ["Final targets", "Scope"]
+cited_for = ["Scope and ownership"]
 
 [[source]]
 id = "lnn-dp-convergence"
@@ -216,7 +216,7 @@ title = "d_p convergence and epsilon-regularity theorems for entropy and scalar 
 year = 2023
 arxiv = "2010.15663"
 locator_scheme = "theorem"
-locator = "Definition 2.2 (rectifiable Riemannian space); Examples 2.9 and 2.10"
+locator = "Definition 2.2 (rectifiable Riemannian space)"
 url = "https://arxiv.org/abs/2010.15663"
 fetched_from = "https://arxiv.org/pdf/2010.15663"
 fetched_at = "2026-12-14T12:18:53Z"
@@ -225,7 +225,7 @@ licence_class = "open-repository"
 status = "certified"
 accessed = "2026-12-14"
 version_note = "arXiv v2 (11 Jan 2021) read; numbering from arXiv v2; published in Geom. Topol. (2023), not checked"
-cited_for = ["Scope"]
+cited_for = ["Scope and ownership"]
 
 [[source]]
 id = "abb-subriemannian"
@@ -233,7 +233,7 @@ authors = "Andrei Agrachev, Davide Barilari, Ugo Boscain"
 title = "A Comprehensive Introduction to Sub-Riemannian Geometry"
 year = 2020
 locator_scheme = "theorem"
-locator = "Definitions 3.1, 3.2, 3.3, 3.4, 3.8, 3.14 and 3.30; Theorem 3.31; Section 3.2.2 and Exercise 3.38; Section 3.6 (Definition 3.69, Lemmas 3.70 and 3.71)"
+locator = "Definitions 3.1, 3.2, 3.3, 3.4, 3.8, 3.11, 3.14, 3.30 and 3.69; equations (3.4) and (3.25); Remark 3.6; Exercise 3.9; Lemmas 3.12, 3.32, 3.33 and 3.36; Remark 3.35; Section 3.1.3 (Examples 1 and 4); Theorem 3.31 and Steps 1–3 of its proof (Section 3.2.1); Section 3.2.2 and Exercise 3.38; Proposition 3.72"
 url = "https://www.math.unipd.it/~barilari/ABB-v2.pdf"
 fetched_from = "https://www.math.unipd.it/~barilari/ABB-v2.pdf"
 fetched_at = "2026-12-14T12:21:16Z"
@@ -242,7 +242,7 @@ licence_class = "author-page"
 status = "certified"
 accessed = "2026-12-14"
 version_note = "authors' draft of 6 February 2019 read, from Davide Barilari's page; numbering from that draft, not checked against Cambridge Studies in Advanced Mathematics 181 (2020)"
-cited_for = ["Final targets"]
+cited_for = ["5.1", "5.2", "5.3", "5.4", "Scope and ownership"]
 
 [[source]]
 id = "ketterer-cones"
@@ -251,7 +251,7 @@ title = "Cones over metric measure spaces and the maximal diameter theorem"
 year = 2015
 arxiv = "1311.1307"
 locator_scheme = "theorem"
-locator = "Introduction (the cone pseudometric with the truncation at π and the measure r^N dr ⊗ m_F); Definition 5.1; Remark 5.2"
+locator = "Introduction (the cone pseudometric with the truncation at π and the measure r^N dr ⊗ m_F); Definition 5.1 with K = 0; Remark 5.2"
 url = "https://arxiv.org/abs/1311.1307"
 fetched_from = "https://arxiv.org/pdf/1311.1307"
 fetched_at = "2026-12-14T12:21:43Z"
@@ -260,7 +260,7 @@ licence_class = "open-repository"
 status = "certified"
 accessed = "2026-12-14"
 version_note = "arXiv v3 (8 Oct 2014) read; numbering from arXiv v3; published in J. Math. Pures Appl. (2015), not checked"
-cited_for = ["Final targets"]
+cited_for = ["Conventions", "3.1", "3.2", "3.4"]
 
 [[source]]
 id = "bbi-metric-geometry"
@@ -276,7 +276,7 @@ licence_class = "none"
 status = "uncertified"
 accessed = "2026-12-14"
 version_note = "AMS Graduate Studies in Mathematics 33; not read: www.ams.org answered HTTP 403 to the sources service; locators recorded only where an open source quoted above cites them"
-cited_for = ["Final targets"]
+cited_for = ["1.1", "3.1", "3.2"]
 
 [[source]]
 id = "bridson-haefliger"
@@ -292,4 +292,4 @@ licence_class = "none"
 status = "uncertified"
 accessed = "2026-12-14"
 version_note = "Grundlehren der mathematischen Wissenschaften 319; not read: Springer is a paywalled publisher; locators recorded only where an open source quoted above cites them"
-cited_for = ["Scope", "Final targets"]
+cited_for = ["Scope and ownership"]

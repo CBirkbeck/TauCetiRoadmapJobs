@@ -1,0 +1,292 @@
+{
+  "roadmap": "LengthSpacesAndPointedLimitsDictionary",
+  "title": "Length spaces and pointed limits, a dictionary",
+  "parent": null,
+  "summary": "A dictionary of the metric-geometric notions that recent work on Ricci limit spaces, gravitational instantons, scalar curvature, Kähler–Ricci shrinkers, sub-Riemannian geometry and quantitative topology uses: pointed Gromov–Hausdorff convergence of arbitrary metric spaces with its common-space and correspondence forms, uniqueness of proper limits, the ball criterion for length limits, the capped pointed distance of Sun–Zhang and pointed measured convergence; rescaled spaces, tangent cones (also along moving base points and measured), regular points and asymptotic cones; the Euclidean cone over a metric space with cross-sections, properness, length structure, comparison with the smooth warped cone, Euclidean factors, cone measures and flat cones; piecewise Riemannian metrics on simplicial complexes with their length pseudometric; bracket-generating families, sub-Riemannian structures, the Carnot–Carathéodory distance and the Rashevskii–Chow theorem. Each notion comes with the elementary facts and Checks that show it is the intended one; no theorem of the papers is proved.",
+  "baseline": {"mathlib": "9a422c5b432b4aff2bbb4f8c6a3dd49f0c778e52", "tauceti": "f98bd9c3c208db35fc8f57a4d28b8c152fb83008"},
+  "layers": [
+    {"key": "1", "title": "Pointed Gromov–Hausdorff convergence",
+     "targets": [
+      {"id": "1.1", "kind": "definition", "name": "TauCeti.TendstoPointedGH",
+       "statement": "An (R, ε)-approximation from (X, p) to (Y, q) is a map f : X → Y with f p = q, distortion at most ε on closedBall p R, and closedBall q (R − ε) contained in the closed ε-thickening of f '' closedBall p R. A family (X i, p i) converges to (Y, q) along a filter l if for all R > 0 and ε > 0, l-eventually there is an (R, ε)-approximation from (X i, p i) to (Y, q).",
+       "hypotheses": ["MetricSpace (X i) for every i", "MetricSpace Y", "l : Filter ι"],
+       "locator": {"source": "gms-convergence", "where": "Definition 3.24 (metric clauses), adapted there from Burago–Burago–Ivanov Definition 8.1.1"},
+       "prerequisites": ["mathlib:Metric.closedBall", "mathlib:Metric.cthickening", "mathlib:Filter.Eventually"],
+       "api": [
+        {"name": "IsPointedGHApprox.mono", "role": "restriction", "statement": "An (R, ε)-approximation restricts to an (R′, 3ε)-approximation for every R′ ≤ R."},
+        {"name": "tendstoPointedGH_iff_dongSong", "role": "equivalent form", "statement": "Convergence is the convergence of Dong–Song's ε-pointed approximations with R = 1/ε (Dong–Song §2.3)."},
+        {"name": "TendstoPointedGH.mono_left", "role": "functoriality", "statement": "Convergence along l implies convergence along every finer filter, in particular along subsequences."},
+        {"name": "tendstoPointedGH_const", "role": "constructor", "statement": "A constant family converges to itself; convergence is invariant under pointed isometries of the limit and of each X i."},
+        {"name": "TendstoPointedGH.of_dense", "role": "non-uniqueness", "statement": "Convergence to (Y, q) implies convergence to (A, q) for every dense A ∋ q and to the completion of Y."}],
+       "tests": [
+        {"name": "interval_center_vs_end", "kind": "computation", "statement": "([−i, i], 0) converges to (ℝ, 0) while ([−i, i], i) converges to ([0, ∞), 0)."},
+        {"name": "spheres_to_euclidean", "kind": "compatibility", "statement": "Round n-spheres of radius R → ∞ pointed at a pole converge to (ℝⁿ, 0) with the chordal and, for n ≥ 1, with the intrinsic metric (for n = 0 the intrinsic distance of the two points is ∞); vertical projection has distortion at most ρ²/R on the chordal ρ-ball."},
+        {"name": "compact_to_GHSpace", "kind": "compatibility", "statement": "For compact spaces of uniformly bounded diameter, pointed convergence implies convergence in Mathlib's GromovHausdorff.GHSpace."},
+        {"name": "far_point_needs_diameter_bound", "kind": "non-example", "statement": "([0, 1] ∪ {i}, 0) converges pointed to ([0, 1], 0) but its Gromov–Hausdorff distance to [0, 1] is at least (i − 1)/2."},
+        {"name": "GH_does_not_give_pointed", "kind": "non-example", "statement": "The constant sequence ([0, 1], 1/2) converges in GHSpace to [0, 1] but not pointed to ([0, 1], 0)."}]},
+      {"id": "1.2", "kind": "theorem", "name": "TauCeti.tendstoPointedGH_iff_exists_isMetricCoupling",
+       "statement": "For pointed metric spaces the following are equivalent: (a) convergence in the sense of 1.1; (b) for all R, ε > 0, eventually a metric coupling φ of X i with Y with φ (p i) q < ε, every point of closedBall (p i) R at cross distance < ε from Y and every point of closedBall q R at cross distance < ε from X i; (c) for all R, ε > 0, eventually a relation C ⊆ X i × Y containing (p i, q) with TauCeti.distortion C < ε relating every point of closedBall (p i) R and every point of closedBall q R.",
+       "hypotheses": ["MetricSpace (X i)", "MetricSpace Y"],
+       "locator": {"source": "sun-zhang-collapsing", "where": "Definition 2.1 (common-space form with R = 1/ε); equivalence proved here"},
+       "prerequisites": ["target:1.1", "roadmap:GromovHausdorffProkhorov §1.4", "tauceti:TauCeti.IsMetricCoupling", "tauceti:TauCeti.IsMetricCoupling.pseudoEMetricSpace", "tauceti:TauCeti.distortion"],
+       "api": [
+        {"name": "tendstoPointedGH_iff_exists_distortion_lt", "role": "equivalent form", "statement": "The relation form (c); (c) gives (b) through φ x y = inf over (x′, y′) ∈ C of d(x, x′) + η + d(y′, y) with η = ε/2, the formula of GromovHausdorffProkhorov 1.4 (stated there for carriers in Type), whose four metric-coupling inequalities are verified here for any nonempty relation of distortion at most 2η between metric spaces in any universe."}],
+       "tests": [
+        {"name": "compact_relation_is_correspondence", "kind": "compatibility", "statement": "For compact spaces and R above the diameters, the relation of (c) is a TauCeti.IsCorrespondence pairing the base points."},
+        {"name": "one_pair_relation", "kind": "non-example", "statement": "The relation {(p i, q)} has distortion 0, so the covering clauses of (c) cannot be dropped."}]},
+      {"id": "1.3", "kind": "theorem", "name": "TauCeti.TendstoPointedGH.exists_isometryEquiv",
+       "statement": "If l is a nontrivial filter and (X i, p i) converges along l to (Y, q) and to (Y′, q′) with Y and Y′ proper, there is an isometry e : Y ≃ᵢ Y′ with e q = q′.",
+       "hypotheses": ["l.NeBot", "ProperSpace Y", "ProperSpace Y′"],
+       "locator": {"source": "sun-zhang-collapsing", "where": "§2.1 (tangent cones as isometry classes); proved here"},
+       "prerequisites": ["target:1.1", "tauceti:TauCeti.exists_isometric_ultrafilter_limit", "tauceti:Isometry.surjective_of_compactSpace", "mathlib:ProperSpace", "mathlib:IsometryEquiv"],
+       "api": [],
+       "tests": [
+        {"name": "rationals_vs_reals", "kind": "non-example", "statement": "The constant sequence (ℝ, 0) converges to (ℝ, 0) and to (ℚ, 0); properness cannot be dropped, and already completeness fails without it."},
+        {"name": "base_points_matter", "kind": "non-example", "statement": "([0, 1], 0) and ([0, 1], 1/2) are isometric but not pointed-isometric, so no sequence converges to both."}]},
+      {"id": "1.4", "kind": "theorem", "name": "TauCeti.tendstoPointedGH_iff_closedBall",
+       "statement": "If Y is a length space, (X i, p i) converges to (Y, q) iff for every D > 0 the closed balls (closedBall (p i) D, p i) with restricted metrics converge to (closedBall q D, q) in the sense of 1.1. The implication from balls holds for arbitrary Y.",
+       "hypotheses": ["TauCeti.IsLengthSpace Y (for the forward implication)"],
+       "locator": {"source": "dong-song-pmt", "where": "§2.3 (stated there for length spaces X i)"},
+       "prerequisites": ["target:1.1", "tauceti:TauCeti.IsLengthSpace", "tauceti:TauCeti.IsLengthSpace.exists_eVariationOn_lt"],
+       "api": [],
+       "tests": [
+        {"name": "length_needed", "kind": "non-example", "statement": "The rescalings of {0} ∪ {2^(−2^j)} (2.2) converge to {0, 1} while their closed unit balls converge to {0}."},
+        {"name": "approximants_need_not_be_length", "kind": "computation", "statement": "((1/i)ℤ, 0) converges to (ℝ, 0), and so do its closed balls."}]},
+      {"id": "1.5", "kind": "definition", "name": "TauCeti.pointedGHDist",
+       "statement": "ε ∈ (0, 1/2) is admissible for (X, p), (Y, q) if some metric coupling φ has φ p q ≤ ε and puts every point within 1/ε of p (resp. q) at cross distance < ε from Y (resp. X); the pointed distance is min(1/2, inf of admissible ε).",
+       "hypotheses": ["MetricSpace X", "MetricSpace Y"],
+       "locator": {"source": "sun-zhang-collapsing", "where": "Definition 2.1"},
+       "prerequisites": ["target:1.1", "target:1.2", "target:1.3", "tauceti:TauCeti.IsMetricCoupling", "tauceti:TauCeti.IsMetricCoupling.comp", "tauceti:TauCeti.IsMetricCoupling.swap"],
+       "api": [
+        {"name": "pointedGHDist_le_half", "role": "bounds", "statement": "Values in [0, 1/2]; symmetric; zero between pointed-isometric spaces."},
+        {"name": "pointedGHDist_triangle", "role": "triangle inequality", "statement": "Admissible ε₁, ε₂ with ε₁ + ε₂ < 1/2 make ε₁ + ε₂ admissible for the glued coupling, since ε₂(ε₁ + ε₂) ≤ 1/2 gives 1/(ε₁ + ε₂) + 2ε₁ ≤ 1/ε₂."},
+        {"name": "tendstoPointedGH_iff_tendsto_pointedGHDist", "role": "characterisation", "statement": "Convergence in the sense of 1.1 iff the pointed distance tends to 0."},
+        {"name": "pointedGHDist_eq_zero_iff", "role": "separation", "statement": "Between proper pointed spaces the distance is 0 iff they are pointed-isometric."}],
+       "tests": [
+        {"name": "two_points_vs_point", "kind": "computation", "statement": "The distance between ({0, a}, 0) and a point is min(1/2, a/2, 1/a); for a = 4 it is 1/4."},
+        {"name": "point_vs_line_is_cap", "kind": "computation", "statement": "The distance between a point and (ℝ, 0) is 1/2."}]},
+      {"id": "1.6", "kind": "definition", "name": "TauCeti.TendstoPointedMeasuredGH",
+       "statement": "Pointed metric measure spaces are TauCeti.MetricMeasureSpace with nonzero reference measure and base point in the support. (X n, m n, p n) → (Y, m, q) pmGH if for every ε > 0 and almost every R > 0 there are, for large n, Borel (R, ε)-approximations f n with (f n)_* (m n restricted to closedBall (p n) R) converging weakly, against bounded continuous functions with bounded support, to m restricted to closedBall q R.",
+       "hypotheses": ["CompleteSpace, SecondCountableTopology, BorelSpace on X n and Y", "reference measures nonzero", "base points in the supports"],
+       "locator": {"source": "gms-convergence", "where": "(3.1a,b); §2.1 (2.1); Definition 3.24; Remarks 3.25 and 3.27"},
+       "prerequisites": ["target:1.1", "tauceti:TauCeti.MetricMeasureSpace", "tauceti:TauCeti.MetricMeasureSpace.support", "mathlib:MeasureTheory.Measure.map", "mathlib:MeasureTheory.Measure.restrict", "mathlib:BorelSpace"],
+       "api": [
+        {"name": "tendstoPointedMeasuredGH_iff_seq", "role": "equivalent form", "statement": "Equivalent to: R n → ∞, ε n → 0 and Borel (R n, ε n)-approximations f n with the integral of φ ∘ f n over closedBall (p n) (R n) tending to ∫ φ dm for bounded continuous φ with bounded support (GMS Proposition 3.28 with the integral over the ball; its item B4 as printed integrates over all of X n, which the test integral_over_ball refutes)."},
+        {"name": "TendstoPointedMeasuredGH.tendstoPointedGH", "role": "forgetful", "statement": "pmGH convergence implies pointed convergence of the spaces."}],
+       "tests": [
+        {"name": "lebesgue_intervals", "kind": "computation", "statement": "([−i, i], Leb, 0) → (ℝ, Leb, 0); testing on all bounded continuous functions is meaningless since φ = 1 has infinite integral."},
+        {"name": "whole_carrier", "kind": "characterisation", "statement": "On [0, 1], Leb/i + (1 − 1/i)δ₀ converges to ([0, 1], δ₀, 0), not to the one-point space, which is its Gromov–Prokhorov limit (OptimalTransport §15.6)."},
+        {"name": "integral_over_ball", "kind": "non-example", "statement": "[0, 1] ∪ {n} with Leb + δ_n converges to ([0, 1], Leb, 0), yet the integral of 1 ∘ f n over all of X n is 2 for every Borel f n into [0, 1]."}]}
+     ]},
+    {"key": "2", "title": "Rescaled spaces, tangent cones and asymptotic cones",
+     "targets": [
+      {"id": "2.1", "kind": "definition", "name": "TauCeti.Rescaled",
+       "statement": "For c > 0 the rescaled space of a metric space X is a type synonym carrying c·dist, with the same topology, uniformity and Borel sets; a measure is rescaled by a positive factor.",
+       "hypotheses": ["0 < c"],
+       "locator": {"source": "sun-zhang-collapsing", "where": "§2.1 (the rescaled spaces (X∞, λd∞, p∞))"},
+       "prerequisites": ["target:1.1", "target:1.6", "mathlib:Dilation", "mathlib:ProperSpace", "mathlib:CompleteSpace", "tauceti:TauCeti.IsLengthSpace"],
+       "api": [
+        {"name": "Rescaled.dilation", "role": "structure", "statement": "The identity is a dilation of ratio c; rescaling by c then c′ is rescaling by cc′."},
+        {"name": "Rescaled.properSpace_iff", "role": "permanence", "statement": "Proper, complete and length space exactly when X is."},
+        {"name": "TendstoPointedGH.rescaled", "role": "functoriality", "statement": "Rescaling commutes with pointed and with pmGH convergence (measures scaled by a n → a > 0)."}],
+       "tests": [
+        {"name": "rescale_two_points", "kind": "computation", "statement": "The rescaling of ℝ by c is isometric to ℝ; the rescaling of {0, 1} by 2 is {0, 2}, not isometric to {0, 1}."}]},
+      {"id": "2.2", "kind": "definition", "name": "TauCeti.IsTangentConeAt",
+       "statement": "A tangent cone of X at x is a proper pointed (Y, y) with (Rescaled (t n)⁻¹ X, x) → (Y, y) for some t n → 0⁺; along base points x n → x it uses (Rescaled (t n)⁻¹ X, x n). X has a unique tangent cone at x if it has one and all are pointed-isometric; x is regular of dimension n if (ℝⁿ, 0) is the unique tangent cone.",
+       "hypotheses": ["MetricSpace X", "ProperSpace Y"],
+       "locator": {"source": "mohsen-tangent-groupoid", "where": "Introduction (tangent cone after Gromov) and Theorem A; Sun–Zhang §2.1; regular points: BPS §1 after (1.3), DSS (1.3), Székelyhidi Theorem 36"},
+       "prerequisites": ["target:1.1", "target:1.3", "target:2.1", "mathlib:ProperSpace"],
+       "api": [
+        {"name": "isTangentConeAt_of_tendsto_nhdsWithin", "role": "uniqueness", "statement": "If the rescalings converge as t → 0⁺ to a proper (Y, y), it is the unique tangent cone; convergence as t → 0⁺ iff along every sequence."},
+        {"name": "IsTangentConeAt.rescaled", "role": "invariance", "statement": "The set of tangent cones is invariant under rescaling."},
+        {"name": "isTangentConeAt_nhds", "role": "locality", "statement": "An open neighbourhood with the restricted metric has the same tangent cones; a point with a neighbourhood isometric to an open subset of ℝⁿ is regular of dimension n."}],
+       "tests": [
+        {"name": "interval_tangent_cones", "kind": "computation", "statement": "In [0, 1]: (ℝ, 0) at interior points, ([0, ∞), 0) at 0."},
+        {"name": "self_similar", "kind": "characterisation", "statement": "A proper (Y, y) with surjective dilations of every ratio fixing y is its own unique tangent cone."},
+        {"name": "non_unique", "kind": "non-example", "statement": "{0} ∪ {4^(−k)} has the non-isometric tangent cones ({0} ∪ 4^ℤ, 0) and ({0} ∪ 2·4^ℤ, 0) at 0."},
+        {"name": "margins", "kind": "non-example", "statement": "{0} ∪ {2^(−2^j)} with t_j = 2^(−2^j)/(1 + 1/j) has tangent cone {0, 1}, while the closed unit balls converge to {0}."},
+        {"name": "riemannian", "kind": "compatibility", "statement": "A connected finite-dimensional boundaryless Riemannian manifold with IsRiemannianManifold has the unique tangent cone (T_xM, g_x) ≅ ℝⁿ at every point."},
+        {"name": "moving_base_points", "kind": "computation", "statement": "In [0, 1] at 0, base points x n = t n give ([0, ∞), 1), x n = √t n give (ℝ, 0)."}]},
+      {"id": "2.3", "kind": "definition", "name": "TauCeti.IsMeasuredTangentConeAt",
+       "statement": "A measured tangent cone of (X, m, x) is a proper pointed metric measure space (Y, m_Y, y) with (Rescaled (t n)⁻¹ X, m(closedBall x (t n))⁻¹ m, x) → (Y, m_Y, y) pmGH for some t n → 0⁺.",
+       "hypotheses": ["x ∈ support of m", "ProperSpace Y"],
+       "locator": {"source": "sun-zhang-collapsing", "where": "§2.2 (renormalized measures, applied to rescalings); GMS Definition 3.24"},
+       "prerequisites": ["target:1.6", "target:2.1", "target:2.2", "tauceti:TauCeti.MetricMeasureSpace"],
+       "api": [
+        {"name": "IsMeasuredTangentConeAt.density", "role": "convention conversion", "statement": "If m(closedBall x t)/t^N → θ ∈ (0, ∞), the t^(−N)-normalized rescalings converge to (Y, θ·m_Y, y)."}],
+       "tests": [
+        {"name": "lebesgue", "kind": "computation", "statement": "(ℝⁿ, Leb) has measured tangent cone (ℝⁿ, Leb/ω_n, 0), and (ℝⁿ, Leb, 0) with the t^(−n) normalization."},
+        {"name": "half_line", "kind": "computation", "statement": "([0, ∞), Leb) at 0 has measured tangent cone ([0, ∞), Leb, 0)."}]},
+      {"id": "2.4", "kind": "definition", "name": "TauCeti.IsAsymptoticCone",
+       "statement": "An asymptotic cone of X is a proper pointed (Y, y) with (Rescaled (t n)⁻¹ X, p) → (Y, y) for some base point p and t n → ∞.",
+       "hypotheses": ["MetricSpace X", "ProperSpace Y"],
+       "locator": {"source": "sun-zhang-collapsing", "where": "§2.1 and Lemma 2.3"},
+       "prerequisites": ["target:1.1", "target:1.3", "target:2.1"],
+       "api": [
+        {"name": "IsAsymptoticCone.basepoint", "role": "invariance", "statement": "Convergence does not depend on the base point p, with the same limit base point."},
+        {"name": "IsAsymptoticCone.rescaled", "role": "invariance", "statement": "The set of asymptotic cones is invariant under rescaling."}],
+       "tests": [
+        {"name": "compact", "kind": "degenerate", "statement": "A nonempty compact space has the one-point asymptotic cone."},
+        {"name": "integers", "kind": "computation", "statement": "ℤ ⊂ ℝ has the unique asymptotic cone (ℝ, 0) at every base point."},
+        {"name": "half_line_base_point", "kind": "computation", "statement": "[0, ∞) with base point 5 has asymptotic cone ([0, ∞), 0)."},
+        {"name": "non_unique", "kind": "non-example", "statement": "{0} ∪ {4^k} has the asymptotic cones ({0} ∪ 4^ℤ, 0) and ({0} ∪ 2·4^ℤ, 0)."}]}
+     ]},
+    {"key": "3", "title": "The Euclidean cone over a metric space",
+     "targets": [
+      {"id": "3.1", "kind": "construction", "name": "TauCeti.EuclideanCone",
+       "statement": "For a metric space Z, C(Z) is the vertex o together with (0, ∞) × Z, with d([r,z],[s,w])² = r² + s² − 2rs·cos(min(π, d_Z(z,w))) and d(o, [r,z]) = r; this is a metric.",
+       "hypotheses": ["MetricSpace Z"],
+       "locator": {"source": "ketterer-cones", "where": "Introduction and Definition 5.1 with K = 0; Burago–Burago–Ivanov Chapter 3 as used in BPS §3.2"},
+       "prerequisites": ["mathlib:Real.cos", "mathlib:InnerProductGeometry.angle_le_angle_add_angle", "mathlib:Dilation"],
+       "api": [
+        {"name": "EuclideanCone.dist_vertex", "role": "evaluation", "statement": "The radius is the distance to o; [r, z] ↦ [cr, z] is a surjective dilation of ratio c fixing o."},
+        {"name": "AngleSphere", "role": "auxiliary carrier", "statement": "The unit sphere of a real inner product space with the angle metric is a metric space, with chord 2 sin(angle/2); in dimension at least 2 it is the intrinsic metric TauCeti.intrinsicEDist of the chordal sphere; in dimension 1 it is the two-point space of diameter π, whose intrinsic distance is ∞."},
+        {"name": "EuclideanCone.isometryEquivEuclidean", "role": "compatibility", "statement": "[r, u] ↦ r·u is an isometry of C(S^(n−1)) onto ℝⁿ."}],
+       "tests": [
+        {"name": "chordal_sphere_wrong", "kind": "non-example", "statement": "For n ≥ 1, over the chordal sphere, [1, u] and [1, −u] are at distance 2 sin 1 ≈ 1.683, not 2; for n = 0 both cones are a point."},
+        {"name": "truncation", "kind": "computation", "statement": "Two points at distance π or 4 give the line; without truncation the second gives 2|sin 2| ≈ 1.819 instead of 2."},
+        {"name": "point_and_empty", "kind": "degenerate", "statement": "C(point) = [0, ∞) and C(∅) = {o}."},
+        {"name": "orbifold_cone", "kind": "computation", "statement": "For β = 1/k the cone over a circle of length 2πβ is ℝ²/(ℤ/k) with the quotient metric."}]},
+      {"id": "3.2", "kind": "theorem", "name": "TauCeti.EuclideanCone.properSpace_iff",
+       "statement": "The unit sphere about o is Z with 2 sin(min(π, d_Z)/2); C(Z) is complete iff Z is, separable iff Z is, proper iff Z is compact; for compact Z it is its own unique tangent cone at o and asymptotic cone; C(Z) is a length space iff Z is at distances < π; for a connected boundaryless Riemannian manifold Z with its Riemannian distance, the Riemannian distance of Bundle.ContMDiffRiemannianMetric.cone equals the cone distance.",
+       "hypotheses": ["MetricSpace Z", "for the smooth comparison: Z connected, finite-dimensional, boundaryless, IsRiemannianManifold"],
+       "locator": {"source": "ketterer-cones", "where": "Remark 5.2 (Burago–Burago–Ivanov Theorem 3.6.17); the rest proved here"},
+       "prerequisites": ["target:2.2", "target:2.4", "target:3.1", "tauceti:Bundle.ContMDiffRiemannianMetric.cone", "tauceti:TauCeti.Manifold.Cone.radiusDomain", "tauceti:TauCeti.IsLengthSpace", "mathlib:ProperSpace", "mathlib:CompleteSpace", "mathlib:Manifold.riemannianEDist", "mathlib:IsRiemannianManifold"],
+       "api": [
+        {"name": "EuclideanCone.isLengthSpace_iff", "role": "characterisation", "statement": "C(Z) is a length space iff points of Z at distance < π are at distance equal to the infimum of lengths of joining curves."},
+        {"name": "EuclideanCone.riemannianEDist_cone", "role": "compatibility", "statement": "Agreement with the smooth warped cone metric off the vertex for connected Riemannian Z."}],
+       "tests": [
+        {"name": "two_rays_not_length", "kind": "non-example", "statement": "Z = {a, b} at distance 1: [1, a], [1, b] at distance 2 sin(1/2) ≈ 0.959, every curve between them has length ≥ 2."},
+        {"name": "disconnected_smooth", "kind": "non-example", "statement": "Z two circles at distance π: cone distance 2 between radius-1 points over different circles, infinite Riemannian distance in the smooth cone."}]},
+      {"id": "3.3", "kind": "definition", "name": "TauCeti.IsSymmetricCone",
+       "statement": "A pointed metric space is k-symmetric if it is pointed-isometric to WithLp 2 (EuclideanSpace ℝ (Fin k) × C(Z)) with base point (0, o) for some metric space Z.",
+       "hypotheses": ["0 ≤ k"],
+       "locator": {"source": "bps-noncollapsed", "where": "Theorem 1.4 (ii) and Lemma 12.16"},
+       "prerequisites": ["target:2.2", "target:3.1", "target:3.2", "mathlib:WithLp", "mathlib:WithLp.prod_dist_eq_of_L2", "mathlib:EuclideanSpace"],
+       "api": [
+        {"name": "IsSymmetricCone.properSpace_iff", "role": "permanence", "statement": "ℝ^k × C(Z) is proper iff Z is compact, and then its own unique tangent cone at (0, o)."}],
+       "tests": [
+        {"name": "euclidean_space", "kind": "computation", "statement": "ℝⁿ is k-symmetric for 0 ≤ k ≤ n with Z = S^(n−k−1); k = n uses C(∅) = {o}."},
+        {"name": "sup_product_wrong", "kind": "non-example", "statement": "With the plain product metric ℝ × C(S⁰) is the sup-metric plane: (0,0) and (1,1) at distance 1, not √2."}]},
+      {"id": "3.4", "kind": "construction", "name": "TauCeti.EuclideanCone.coneMeasure",
+       "statement": "For Z complete separable with finite Borel m_Z and real N > 0, the cone measure is the push-forward of r^(N−1) dr ⊗ m_Z by (r, z) ↦ [r, z]; it makes C(Z) a TauCeti.MetricMeasureSpace, the ball of radius R about o has mass m_Z(Z)·R^N/N, and the dilation δ_c [r, z] = [cr, z] satisfies μ(δ_c A) = c^N μ(A) for Borel A, so (δ_c)_* μ = c^(−N) μ.",
+       "hypotheses": ["CompleteSpace Z", "SecondCountableTopology Z", "IsFiniteMeasure m_Z", "0 < N"],
+       "locator": {"source": "ketterer-cones", "where": "Introduction and Definition 5.1 with K = 0 (exponent N there is N − 1 here); BPS §3.2 exponents"},
+       "prerequisites": ["target:3.1", "target:3.2", "tauceti:TauCeti.MetricMeasureSpace", "mathlib:MeasureTheory.Measure.prod", "mathlib:MeasureTheory.Measure.withDensity", "mathlib:MeasureTheory.Measure.map"],
+       "api": [],
+       "tests": [
+        {"name": "sphere_gives_lebesgue", "kind": "compatibility", "statement": "Over S^(n−1), n ≥ 1, with MeasureTheory.Measure.toSphere and N = n the cone measure is Lebesgue measure (MeasureTheory.Measure.measurePreserving_homeomorphUnitSphereProd); for n = 1 the sphere is two points of mass 1."},
+        {"name": "exponent_witness", "kind": "computation", "statement": "Over a circle of length 2π with N = 2 the unit ball has mass π; Ketterer's exponent read as N gives 2π/3."}]},
+      {"id": "3.5", "kind": "definition", "name": "TauCeti.IsFlatCone",
+       "statement": "A point is locally Euclidean of dimension n if a neighbourhood is isometric (restricted metrics) to an open subset of ℝⁿ; C(Z) is a flat metric cone of dimension n if every point other than o is.",
+       "hypotheses": ["MetricSpace Z"],
+       "locator": {"source": "sun-zhang-collapsing", "where": "Theorem 1.2 and Example 3.12; DSS §1 (no cone points outside the apex); the definition is this roadmap's reading of a term these passages use without defining it"},
+       "prerequisites": ["target:2.2", "target:3.1", "target:3.2", "mathlib:EuclideanSpace", "mathlib:IsOpen"],
+       "api": [
+        {"name": "IsFlatCone.isRegular", "role": "compatibility", "statement": "Points other than o are regular of dimension n; for compact Z the vertex is regular iff C(Z) ≅ ℝⁿ."}],
+       "tests": [
+        {"name": "cone_angle", "kind": "computation", "statement": "C_β is flat of dimension 2; its vertex is locally Euclidean iff β = 1 (sphere diameter 2ε sin(πβ/2) for β < 1, six points for β > 1)."},
+        {"name": "quotients", "kind": "computation", "statement": "ℝⁿ/Γ, Γ ⊂ O(n) finite acting freely on S^(n−1), is a flat cone with singular vertex iff Γ ≠ 1."},
+        {"name": "half_plane", "kind": "non-example", "statement": "The half-plane is a cone, locally Euclidean off its boundary, but not a flat cone."},
+        {"name": "dimension_one", "kind": "degenerate", "statement": "The half-line and the tripod are flat of dimension 1 with non-Euclidean vertex."}]}
+     ]},
+    {"key": "4", "title": "Piecewise Riemannian metrics on simplicial complexes",
+     "targets": [
+      {"id": "4.1", "kind": "definition", "name": "TauCeti.PiecewiseRiemannianMetric",
+       "statement": "For an abstract simplicial complex K, a piecewise Riemannian metric is a family of Riemannian metrics g σ on the closed standard simplices, each the restriction of a smooth family on an open neighbourhood in its affine span, with g σ restricted to T τ equal to g τ on Δ τ for faces τ ⊆ σ. Flat metrics are given by edge lengths.",
+       "hypotheses": ["K : AbstractSimplicialComplex ι (no finiteness)"],
+       "locator": {"source": "bgm-degrees", "where": "§3.3 (simplexwise Riemannian metrics, before Proposition 3.5)"},
+       "prerequisites": ["mathlib:AbstractSimplicialComplex", "mathlib:ContDiffOn", "mathlib:Matrix.PosDef", "tauceti:AbstractSimplicialComplex.Realization", "tauceti:AbstractSimplicialComplex.StandardSimplex", "tauceti:AbstractSimplicialComplex.faceInclusion"],
+       "api": [
+        {"name": "PiecewiseRiemannianMetric.ofEdgeLengths", "role": "constructor", "statement": "Flat metrics from edge lengths through ⟨e_u − e_w, e_v − e_w⟩ = (ℓ_uw² + ℓ_vw² − ℓ_uv²)/2 when positive definite."}],
+       "tests": [
+        {"name": "triangle_inequality_edge_lengths", "kind": "characterisation", "statement": "Edge lengths 3, 4, 5 give a flat metric with a right angle; 1, 1, 3 give Gram determinant 1 − 49/4 < 0."},
+        {"name": "compatibility_needed", "kind": "non-example", "statement": "Two triangles giving their shared edge lengths 1 and 2 do not define lengths of paths along it."}]},
+      {"id": "4.2", "kind": "construction", "name": "TauCeti.PiecewiseRiemannianMetric.edist",
+       "statement": "The length of a simplexwise C¹ path is the sum of the g σ-lengths of its pieces; d_g(x, y) ∈ [0, ∞] is the infimum over such paths. d_g is an extended pseudometric making |K| a length space, finite exactly between points whose carriers are joined by edge paths, and the identity from the weak topology is continuous.",
+       "hypotheses": ["g : PiecewiseRiemannianMetric K"],
+       "locator": {"source": "bgm-degrees", "where": "§3.3 (quotient metric of a nearly Euclidean CW complex)"},
+       "prerequisites": ["target:4.1", "tauceti:AbstractSimplicialComplex.standardGeometricComplex", "tauceti:AbstractSimplicialComplex.carrier", "tauceti:AbstractSimplicialComplex.isQuotientMap_sigma_faceInclusion", "tauceti:TauCeti.IsLengthSpace", "mathlib:Geometry.SimplicialComplex.convexHull_inter_convexHull"],
+       "api": [
+        {"name": "PiecewiseRiemannianMetric.edist_lt_top_iff", "role": "characterisation", "statement": "Finite iff carriers are joined by an edge path."},
+        {"name": "PiecewiseRiemannianMetric.continuous_id", "role": "topology", "statement": "The identity from the weak topology to the d_g topology is continuous."}],
+       "tests": [
+        {"name": "square_boundary", "kind": "computation", "statement": "Opposite corners of the boundary of the unit square are at distance 2, not √2."},
+        {"name": "convex_polygon", "kind": "compatibility", "statement": "A finite Euclidean triangulation of a convex polygon recovers its Euclidean distance (Geometry.SimplicialComplex.realizationToAmbient)."},
+        {"name": "isolated_vertices", "kind": "degenerate", "statement": "Two isolated vertices are at distance ∞."},
+        {"name": "pseudometric_only", "kind": "non-example", "statement": "Vertices a, b joined by paths a – m_n – b of edges of length 1/n are distinct at distance 0."},
+        {"name": "incomplete_ray", "kind": "non-example", "statement": "A ray of edges of lengths 2^(−n) is not complete."}]},
+      {"id": "4.3", "kind": "theorem", "name": "TauCeti.PiecewiseRiemannianMetric.finite",
+       "statement": "For K with finitely many faces, d_g is an extended metric bounded below by a positive multiple of the ℓ² distance of barycentric coordinates, induces the weak topology, and (|K|, d_g) is compact; d_g is finite exactly between points of the same connected component of |K| (the realization of one class of vertices joined by edge paths), and each component with the restricted distance is a compact geodesic metric space; when K is connected, d_g is a metric and (|K|, d_g) is a compact geodesic space. Any two piecewise Riemannian metrics satisfy d_g′ ≤ C·d_g for some C > 0, so their distances are bi-Lipschitz equivalent.",
+       "hypotheses": ["K.faces.Finite", "for the metric and geodesic statements on all of |K|: any two vertices of K joined by an edge path"],
+       "locator": {"source": "bgm-degrees", "where": "Theorem B and §3.3 (simplexwise Riemannian metrics make a complex nearly Euclidean); proved here"},
+       "prerequisites": ["target:4.2", "tauceti:AbstractSimplicialComplex.compactSpace_realization_of_finite_faces", "tauceti:TauCeti.isGeodesicSpace_of_properSpace", "tauceti:TauCeti.IsGeodesicSpace", "tauceti:TauCeti.IsLengthSpace", "mathlib:CompactSpace", "mathlib:connectedComponent", "mathlib:EMetricSpace.toMetricSpace", "mathlib:LipschitzWith"],
+       "api": [],
+       "tests": [
+        {"name": "finite_complete", "kind": "compatibility", "statement": "A finite complex is complete while the infinite ray of 4.2 is not."},
+        {"name": "connectedness_needed", "kind": "non-example", "statement": "On two isolated vertices d_g = ∞ between them, so it is not a metric and no geodesic joins them; each vertex is a one-point compact geodesic component."},
+        {"name": "lipschitz_constants", "kind": "computation", "statement": "On [0, 1] with lengths 1 and L the best constants are L and 1/L."}]}
+     ]},
+    {"key": "5", "title": "Bracket-generating families and Carnot–Carathéodory distances",
+     "targets": [
+      {"id": "5.1", "kind": "definition", "name": "TauCeti.IsBracketGeneratingAt",
+       "statement": "For a family F of smooth vector fields, brackets of length j + 1 are [X, Y] with X ∈ F and Y of length j (VectorField.mlieBracket); Lie^s_q F spans their values at q; F is bracket-generating at q if some Lie^s_q F = T_qM, its step being the least such s; bracket-generating everywhere, and of step at most N.",
+       "hypotheses": ["smooth manifold M", "every X ∈ F smooth"],
+       "locator": {"source": "abb-subriemannian", "where": "Definition 3.1 and the remark after it; Mohsen, introduction (depth N)"},
+       "prerequisites": ["mathlib:VectorField.mlieBracket", "mathlib:Submodule.span", "mathlib:ContMDiff"],
+       "api": [
+        {"name": "bracketSpan_span_smul", "role": "module invariance", "statement": "The C^∞(M)-combinations of F have the same Lie^s_q as F, by [aX, bY] = ab[X, Y] + a·X(b)·Y − b·Y(a)·X."},
+        {"name": "bracketSpan_le_tangent_submanifold", "role": "obstruction", "statement": "Fields tangent to an embedded submanifold N have Lie_q F ⊆ T_qN on N (ABB Lemma 3.32)."}],
+       "tests": [
+        {"name": "heisenberg", "kind": "computation", "statement": "[X₁, X₂] = ∂_z with Mathlib's sign convention; step 2."},
+        {"name": "unbounded_step", "kind": "computation", "statement": "∂_x, x^k∂_y have step k + 1 on {x = 0} and 1 elsewhere."},
+        {"name": "involutive", "kind": "non-example", "statement": "Fields tangent to an involutive distribution of rank < dim M (TauCeti.IsInvolutiveDistribution) are not bracket-generating."},
+        {"name": "flat_function", "kind": "non-example", "statement": "∂_x, φ∂_y with φ flat at 0 and zero on x ≤ 0 are not bracket-generating there (ABB Exercise 3.38)."}]},
+      {"id": "5.2", "kind": "definition", "name": "TauCeti.SubRiemannianStructure",
+       "statement": "A pair (U, f) of a smooth vector bundle with a smooth fibre inner product (Bundle.ContMDiffRiemannianMetric) and a smooth fibrewise linear bundle morphism f : U → TM over the identity; horizontal fields f ∘ σ; bracket-generating when they are; distribution D_q = f(U_q) of varying rank; norm of v ∈ D_q the least |u| with f(q, u) = v; free when U = M × ℝ^d.",
+       "hypotheses": ["smooth finite-dimensional manifold M", "U of finite rank"],
+       "locator": {"source": "abb-subriemannian", "where": "Definitions 3.2, 3.3 and 3.8, (3.4), Exercise 3.9, §3.1.3 Examples 1 and 4; Mohsen §8 (quotient norm)"},
+       "prerequisites": ["target:5.1", "mathlib:Bundle.ContMDiffRiemannianMetric", "mathlib:VectorBundle", "mathlib:ContMDiffVectorBundle"],
+       "api": [
+        {"name": "SubRiemannianStructure.free_isBracketGenerating_iff", "role": "compatibility", "statement": "A free structure is bracket-generating iff X₁, …, X_d are, with the same step."},
+        {"name": "SubRiemannianStructure.norm_scale", "role": "scaling", "statement": "Scaling the fibre inner product by t⁻² divides every norm by t."}],
+       "tests": [
+        {"name": "riemannian_structure", "kind": "compatibility", "statement": "TM with a Riemannian metric and f = id has the Riemannian norm."},
+        {"name": "grushin", "kind": "computation", "statement": "∂_x, x∂_y: rank 1 on {x = 0}, 2 elsewhere; the norm of ∂_y is 1/|x| for x ≠ 0."}]},
+      {"id": "5.3", "kind": "definition", "name": "TauCeti.SubRiemannianStructure.ccEDist",
+       "statement": "A curve is admissible if Lipschitz in charts with a measurable essentially bounded control u(t) ∈ U_γ(t) and γ̇ = f(γ, u) a.e.; its length is ∫ ‖γ̇‖; d_CC(x, y) ∈ [0, ∞] is the infimum of lengths of admissible curves, equivalently of ∫ |u| over admissible pairs, for every structure. d_CC is symmetric, satisfies the triangle inequality, and is positive off the diagonal on a Hausdorff M without bracket generation.",
+       "hypotheses": ["S : SubRiemannianStructure M", "T2Space M (for positivity)"],
+       "locator": {"source": "abb-subriemannian", "where": "Definitions 3.4, 3.11, 3.14, 3.30, Lemma 3.12, §3.2.1 (3.25), Lemma 3.36 and Step 3 of the proof of Theorem 3.31, §3.2.2, Definition 3.69 and Proposition 3.72"},
+       "prerequisites": ["target:5.2", "mathlib:LipschitzOnWith", "mathlib:extChartAt", "mathlib:HasMFDerivAt", "mathlib:MeasureTheory.lintegral", "mathlib:AbsolutelyContinuousOnInterval", "mathlib:T2Space"],
+       "api": [
+        {"name": "ccEDist_triangle", "role": "metric laws", "statement": "Symmetric and triangle inequality by reversal and concatenation."},
+        {"name": "ccEDist_pos", "role": "separation", "statement": "On a Hausdorff M, positive between distinct points, by the chart estimate of ABB Lemma 3.36."},
+        {"name": "ccEDist_eq_ac", "role": "equivalent form", "statement": "Absolutely continuous admissible curves give the same distance (ABB Proposition 3.72); for free structures this is Mohsen's distance of §8, and scaling the fibre metric by t⁻² gives t⁻¹·d_CC (Mohsen (32))."}],
+       "tests": [
+        {"name": "riemannian", "kind": "compatibility", "statement": "For U = TM and f = id, d_CC is Manifold.riemannianEDist."},
+        {"name": "heisenberg_bounds", "kind": "computation", "statement": "d_CC(0, (a,b,c)) ≥ √(a² + b²); d_CC(0, (0,0,c)) ≤ 2√(π|c|); left invariance and d_CC(δ_λ p, δ_λ q) = λ d_CC(p, q)."},
+        {"name": "infinite_distance", "kind": "degenerate", "statement": "∂_x, ∂_y on ℝ³: d_CC = ∞ between points with different z."},
+        {"name": "finite_not_continuous", "kind": "non-example", "statement": "For ABB Exercise 3.38, d_CC is finite but d_CC((−1,0),(−1,δ)) ≥ 2 for δ ≠ 0."},
+        {"name": "bounded_control_needed", "kind": "non-example", "statement": "For (u₁, x²u₂), the curve (t, t²) has velocity in D but unbounded control 2/t (ABB Remark 3.6)."},
+        {"name": "lipschitz_needed", "kind": "non-example", "statement": "The Cantor curve (c(t), 0) satisfies γ̇ = 0 a.e.; accepting it would give d_CC((0,0),(1,0)) = 0 instead of 1."},
+        {"name": "hausdorff_needed", "kind": "non-example", "statement": "On the line with two origins with ∂_x, the curve from 0₁ to −δ and back to 0₂ has length 2δ, so d_CC(0₁, 0₂) = 0."}]},
+      {"id": "5.4", "kind": "theorem", "name": "TauCeti.SubRiemannianStructure.rashevskiiChow",
+       "statement": "On a connected, Hausdorff, boundaryless smooth manifold M of finite dimension with a bracket-generating sub-Riemannian structure, d_CC(x, y) < ∞ for all x, y and the topology of d_CC is the manifold topology; hence d_CC is a metric, continuous on M × M, and (M, d_CC) is a metric space to which the rescalings of 2.1 and the tangent cones of 2.2 apply.",
+       "hypotheses": ["ConnectedSpace M", "T2Space M", "boundaryless finite-dimensional model", "S bracket-generating at every point"],
+       "locator": {"source": "abb-subriemannian", "where": "Theorem 3.31, with Lemma 3.33, Remark 3.35, Lemma 3.36 and Steps 1–3 of its proof (§3.2.1)"},
+       "prerequisites": ["target:5.1", "target:5.2", "target:5.3", "tauceti:ODE.exists_contDiffOn_localFlow", "mathlib:ContDiffAt.toOpenPartialHomeomorph", "mathlib:ConnectedSpace", "mathlib:T2Space", "mathlib:EMetricSpace.toMetricSpace"],
+       "api": [
+        {"name": "SubRiemannianStructure.metricSpace_of_finite", "role": "metric structure", "statement": "On a Hausdorff M, a structure whose d_CC is finite, bracket-generating or not, makes M a metric space, whose topology may be finer than the manifold topology."}],
+       "tests": [
+        {"name": "heisenberg_tangent_cone", "kind": "computation", "statement": "The Heisenberg group with d_CC is proper (|(x, y)| ≤ L and |z| ≤ L²/2 along horizontal curves of length L from 0) and, by its dilations and left translations, its own unique tangent cone at every point."},
+        {"name": "connectedness_needed", "kind": "non-example", "statement": "Two disjoint planes with ∂_x, ∂_y: bracket-generating, but points of different planes are at distance ∞."},
+        {"name": "topology_without_bracket_generation", "kind": "non-example", "statement": "For ABB Exercise 3.38, d_CC is finite but d_CC((−1, 0), (−1, δ)) ≥ 2; for ∂_x, e^(−1/x²)∂_y, bracket generation fails on x = 0, yet curves of length 2a + √δ with 1/a² = ½ ln(1/δ) join (0, y) to (0, y + δ), and d_CC is finite and induces the topology."}]}
+     ]}
+  ],
+  "suppliers": [
+    {"roadmap": "GromovHausdorffProkhorov", "sections": ["§1.4"], "what": "The metric coupling of a correspondence of distortion at most 2η, with cross distance at most η on the correspondence; stated for carriers in Type; 1.2 applies the same formula to a relation between metric spaces in any universe and verifies its four inequalities there."},
+    {"roadmap": "HopfRinow", "sections": ["Layer 0", "Layer 4"], "what": "Layer 0: the piecewise C¹ comparison and restriction to open submanifolds (Checks of 2.2 and 5.3); Layer 4: the length-space API delivered as TauCeti.IsLengthSpace and TauCeti.IsGeodesicSpace."}
+  ],
+  "consumers": [],
+  "gaps": []
+}
