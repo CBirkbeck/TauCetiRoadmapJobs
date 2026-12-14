@@ -1,0 +1,25 @@
+{
+ "review": {
+  "status": "accepted",
+  "reviewer": "independent-review-PRREVIEW-LocalGaloisDeformationRings~23",
+  "head": "3c1951c54425e9a64ebfbbf3c1593a79be6e3e4b",
+  "pr": 5277,
+  "folder": "LocalGaloisDeformationRings",
+  "date": "2026-12-14",
+  "findings": 0,
+  "blocking": 0,
+  "corrections": 1,
+  "format_notes": 2,
+  "notes": "incremental re-review of 61 changed lines since 6dc83a9. All 61 lines come from the merge of main (sections 6.36, 6.37, 8.20, two Needs lines of Layer 0, dependency lines, a consumer paragraph, four references); the folder differs from main only by section 1.26 and its consumer sentence. Checked: the three merged statements against GHLS17, LLHLM23, BHHMS23 and LLHLM18 at their locators (13 locators), their Checks recomputed, every supplier citation of the changed sections resolved (PadicPeriodRings, NoncommutativeAndEquivariantIwasawa F.6.1 and F.6.4, FiniteFlatGroupsAndIntegralPadicHodgeTheory R07.4.x), no seeded sample target in a changed passage, the live description against the head (one stale sentence on the Lean file count, C01), dependency check 0 problems, automatic checks all passed, Suggested.lean elaborates with sorry warnings only. Two format notes carried from the previous review.",
+  "text": "d3c089e1be2c1123",
+  "supplier_gaps": "add",
+  "carried": {
+   "from": "3c1951c54425e9a64ebfbbf3c1593a79be6e3e4b",
+   "head": "3c1951c54425e9a64ebfbbf3c1593a79be6e3e4b",
+   "findings": 1,
+   "lines": 0,
+   "folders": [],
+   "corrections": true
+  }
+ }
+}
