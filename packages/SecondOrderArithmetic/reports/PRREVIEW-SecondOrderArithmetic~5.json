@@ -1,0 +1,17 @@
+{
+ "review": {
+  "status": "needs_changes",
+  "reviewer": "independent-review-PRREVIEW-SecondOrderArithmetic~5",
+  "head": "0e13dee1ab03c7752ddb290bd0320103e8199d06",
+  "pr": 6048,
+  "folder": "SecondOrderArithmetic",
+  "date": "2026-12-14",
+  "findings": 2,
+  "blocking": 2,
+  "corrections": 7,
+  "format_notes": 2,
+  "notes": "Full review of a repaired head. Previous findings R01, R02, R04 repaired, R03 repaired except primitive recursion. Seeded sample of 15 targets: no source locator could be checked, since neither Simpson nor Dzhafarov-Mummert is readable from a legal place (listed under Not verifiable and for the human reviewers). Adversarial pass computed on every section, with degenerate cases decided in Lean on a scratch copy. Suggested.lean elaborates with 35 sorry warnings only; one-tactic probe on all 35 closes none; scratch statements for primitive recursion, the pathSet comparison, Mathlib's Descriptive.tree and a downstream monotone-convergence statement elaborate. Supplier citations of ComputabilityTheory resolved on main and at the pin; dependency check 0 problems. Two automatic checks set aside as false positives (a Mathlib name read as the roadmap's own; 35 binder leads).",
+  "text": "5759b04efadb2faf",
+  "supplier_gaps": "add"
+ }
+}
