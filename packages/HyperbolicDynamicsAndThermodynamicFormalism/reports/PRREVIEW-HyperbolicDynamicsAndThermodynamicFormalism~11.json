@@ -1,0 +1,17 @@
+{
+ "review": {
+  "status": "accepted",
+  "reviewer": "independent-review-PRREVIEW-HyperbolicDynamicsAndThermodynamicFormalism~11",
+  "head": "ca3a4caa7a88a7953c0615b35c83d61e78516217",
+  "pr": 6303,
+  "folder": "HyperbolicDynamicsAndThermodynamicFormalism",
+  "date": "2026-12-14",
+  "findings": 0,
+  "blocking": 0,
+  "corrections": 5,
+  "format_notes": 0,
+  "notes": "review of the change against main: 308 changed lines since c5d46a6, then: every statement and Check of the 16 new sections (6.9, 7.8-7.12, 8.8-8.15) and the rewritten sentences of 6.3, 7.1, 7.2, 10.1 recomputed, all hold; supplier citations resolved (PoincareBendixson 2.7 and 2.9, ArithmeticDynamics 2.23a, ComplexManifolds 1.1-1.2, consumer SubadditiveAndMultiplicativeErgodicTheorems 5.7); 11 library declarations opened at the pins; the 2 locators in changed lines checked against the text (the change adds none); automatic checks pass; depcheck 24 roadmaps, 104 edges, 0 problems; Suggested.lean unchanged, elaborates with 16 sorry warnings and no error; five small corrections (two on the description, one Needs line, missing locators of new theorem sections, one on untouched text), none blocking",
+  "text": "1388edc2f2ffc1bd",
+  "supplier_gaps": "add"
+ }
+}
