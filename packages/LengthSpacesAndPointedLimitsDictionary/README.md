@@ -24,9 +24,8 @@ The headline statements are these.
   convergence is pointed Gromov–Hausdorff convergence.
 - *Euclidean cones.* For every metric space `Z` the formula
   `d((r,z),(s,w))² = r² + s² − 2rs·cos(min(π, d_Z(z,w)))` is a metric on the cone `C(Z)`, which is
-  proper exactly when `Z` is compact. For `n ≥ 1`, over the round sphere `S^(n−1)` with its angle
-  metric and its surface measure, the cone with the measure `r^(n−1) dr ⊗ σ` is `ℝⁿ` with Lebesgue
-  measure.
+  proper exactly when `Z` is compact. Over the unit sphere `S^(n−1)` of `ℝⁿ` with its angle
+  metric, the map `[r, u] ↦ r·u` is an isometry of the cone onto `ℝⁿ`.
 - *Piecewise Riemannian complexes and Carnot–Carathéodory distances.* On a connected finite
   simplicial complex every piecewise Riemannian metric gives a compact geodesic metric inducing the
   topology of the realization, and any two such metrics are bi-Lipschitz equivalent; on a
@@ -49,10 +48,12 @@ Layer 1 defines pointed Gromov–Hausdorff convergence, its equivalent forms, th
 proper limits, the ball criterion, the capped distance and the measured version. Layer 2 defines
 rescaled spaces, tangent cones (also along moving base points and measured) and asymptotic cones.
 Layer 3 builds the Euclidean cone, its cross-sections, its products with Euclidean factors, its
-measures and its flat examples. Layer 4 builds piecewise Riemannian metrics on simplicial
-complexes and their length pseudometric. Layer 5 defines bracket-generating families, sub-Riemannian
-structures and the Carnot–Carathéodory distance, and proves the Rashevskii–Chow theorem, which makes
-a sub-Riemannian manifold a metric space to which Layers 1 and 2 apply.
+measures (over the round sphere `S^(n−1)`, `n ≥ 1`, with its surface measure `σ`, the isometry onto
+`ℝⁿ` carries the cone measure `r^(n−1) dr ⊗ σ` to Lebesgue measure) and its flat examples. Layer 4
+builds piecewise Riemannian metrics on simplicial complexes and their length pseudometric. Layer 5
+defines bracket-generating families, sub-Riemannian structures and the Carnot–Carathéodory distance,
+and proves the Rashevskii–Chow theorem, which makes a sub-Riemannian manifold a metric space to
+which Layers 1 and 2 apply.
 
 ## Conventions
 
@@ -116,14 +117,18 @@ filter `l` in the pointed Gromov–Hausdorff sense, `PointedGHConverges l X p Y 
 `l`-eventually every `i`, there is an `(R, ε)`-approximation from `(X_i, p_i)` to `(Y, q)` (GMS,
 Definition 3.24, without its measure clause, adapted there from BBI, Definition 8.1.1). The `X_i`
 and `Y` are arbitrary metric spaces. *Needs:* Mathlib `Metric.closedBall`, `Metric.cthickening`,
-`Filter.Eventually`.
+`Filter.Eventually`; for the comparison with Dong–Song below, Tau Ceti `TauCeti.IsLengthSpace`,
+`TauCeti.IsLengthSpace.exists_eVariationOn_lt`.
 
 API, proved here:
 
 - An `(R, ε)`-approximation restricts to an `(R′, 3ε)`-approximation for every `R′ ≤ R`: a point of
   `B̄(q, R′ − 3ε)` within `ε` of `f(x)` forces `d(x, p) ≤ R′`.
-- Convergence is the convergence of Dong–Song's `ε`-pointed approximations, which take `R = 1/ε`
-  (Dong–Song, §2.3); it passes to finer filters, in particular to subsequences.
+- Dong–Song's `ε`-pointed approximations take `R = 1/ε` and ask that the whole ball `B(q, 1/ε)`
+  lie within `ε` of the image of `B(p, 1/ε)` (Dong–Song, §2.3). Convergence in their sense implies
+  convergence in the sense of 1.1, and the converse holds when `Y` is a length space: a point of
+  `B(q, 1/ε)` near its boundary is first moved inward along an almost minimizing curve from `q`.
+  Convergence passes to finer filters, in particular to subsequences.
 - A constant family converges to itself; convergence is invariant under pointed isometries of the
   limit and of each `X_i`.
 - If `(X_i, p_i)` converges to `(Y, q)`, it converges to `(A, q)` for every dense subset `A ∋ q`
@@ -314,7 +319,8 @@ lattices `(1/i)ℤ`; finite spaces `{0, a}`; Lebesgue measure on growing interva
 
 ### Dependencies
 
-1.1 uses Mathlib's balls and thickenings. 1.2 uses 1.1, Tau Ceti's metric couplings and
+1.1 uses Mathlib's balls and thickenings and, for the comparison with Dong–Song, Tau Ceti's length
+spaces. 1.2 uses 1.1, Tau Ceti's metric couplings and
 distortion, and the formula of GromovHausdorffProkhorov 1.4. 1.3 uses 1.1 and Tau Ceti's ultrafilter
 limits and compact isometries. 1.4 uses 1.1 and Tau Ceti's length spaces, and its first Check the
 example of 2.2. 1.5 uses 1.1–1.3 and Tau Ceti's
@@ -461,28 +467,38 @@ and `s·e^{iθ}` of the plane with `θ = min(π, d_Z(z,w))`;
 the triangle inequality follows by placing three points in the plane with angles
 `θ₁₂, θ₂₃` and comparing with `θ₁₃ ≤ θ₁₂ + θ₂₃`, and, when `θ₁₂ + θ₂₃ ≥ π`, from
 `d(1,2) + d(2,3) ≥ r₁ + r₃ ≥ d(1,3)`. *Needs:* Mathlib `Real.cos`, `MetricSpace`; for the API
-below, Mathlib `Dilation`, `InnerProductGeometry.angle_le_angle_add_angle` and Tau Ceti
-`TauCeti.intrinsicEDist`.
+below, Mathlib `Dilation`, `EuclideanSpace`, `Metric.sphere`, `InnerProductGeometry.angle`,
+`InnerProductGeometry.eq_of_angle_eq_zero_of_norm_eq`,
+`InnerProductGeometry.angle_le_angle_add_angle` and Tau Ceti `TauCeti.intrinsicEDist`; for the first
+Check only, the length criterion of 3.2.
 
 API, proved here:
 
 - The radius `[r, z] ↦ r` is the distance to `o`; for `c > 0` the map `[r, z] ↦ [cr, z]` is a
   surjective dilation of ratio `c` fixing `o` (Mathlib `Dilation`).
-- The unit sphere `S^(n−1)` of `ℝⁿ` with the angle metric is a metric space
-  (`InnerProductGeometry.angle_le_angle_add_angle`), its chord is `2 sin(angle/2)`, and for `n ≥ 2`
-  the angle metric is the intrinsic metric `TauCeti.intrinsicEDist` of the chordal sphere: chord
-  and angle give the same lengths of curves, and an arc of a great circle has length the angle. For
-  `n = 1` the angle metric makes `S⁰ = {±1}` the two-point space of diameter `π`, which the
-  isometry below needs, while no path joins the two points and their intrinsic distance is `∞`.
-- `[r, u] ↦ r·u` is an isometry of `C(S^(n−1))` onto `ℝⁿ`, since
-  `|ru − sv|² = r² + s² − 2rs⟨u, v⟩` and angles lie in `[0, π]`.
+- The unit sphere `S^(n−1)` of `ℝⁿ` with the angle metric is a metric space (`AngleSphere n`, with
+  the instance `AngleSphere.instMetricSpace`: the triangle inequality is
+  `InnerProductGeometry.angle_le_angle_add_angle`, and two unit vectors at angle `0` are equal by
+  `InnerProductGeometry.eq_of_angle_eq_zero_of_norm_eq`), its chord is `2 sin(angle/2)`, and for
+  `n ≥ 2` the angle metric is the intrinsic metric `TauCeti.intrinsicEDist` of the chordal sphere:
+  chord and angle give the same lengths of curves, and an arc of a great circle has length the
+  angle. For `n = 1` the angle metric makes `S⁰ = {±1}` the two-point space of diameter `π`, which
+  the isometry below needs, while no path joins the two points and their intrinsic distance is `∞`.
+- For every `n ≥ 0`, the map sending `o` to `0` and `[r, u]` to `r·u` is a bijection of
+  `C(S^(n−1))` onto `ℝⁿ` that carries `coneDist` to the Euclidean distance
+  (`exists_equiv_euclideanCone_angleSphere`): an isometry, since
+  `|ru − sv|² = r² + s² − 2rs⟨u, v⟩` and angles lie in `[0, π]`, and onto, since every `x ≠ 0` is
+  `‖x‖·(x/‖x‖)`. For `n = 0` both spaces are a point.
 
 **Checks.**
 
 - With the chordal metric of `Metric.sphere 0 1` the cone is not `ℝⁿ` for `n ≥ 1` (for `n = 0` the
-  sphere is empty and both cones are a point): for antipodal `u, −u`, at
-  chordal distance `2 < π`, the points `[1, u]` and `[1, −u]` are at distance
-  `√(2 − 2cos 2) = 2 sin 1 ≈ 1.683`, not `2`.
+  sphere is empty and both cones are a point). The map `[r, u] ↦ r·u` is not an isometry: for
+  antipodal `u, −u`, at chordal distance `2 < π`, the points `[1, u]` and `[1, −u]` are at distance
+  `√(2 − 2cos 2) = 2 sin 1 ≈ 1.683`, not `2`. Nor is any other map: every curve joining two
+  distinct points of the chordal sphere is longer than their chord, which is less than `π` (for
+  `n = 1` no curve joins them), so by the length criterion of 3.2 the cone is not a length space,
+  while `ℝⁿ` is.
 - Two points at distance `π`, or at distance `4`, give the line `ℝ`; without the truncation at `π`
   the second would put `[1, a]` and `[1, b]` at distance `2|sin 2| ≈ 1.819` instead of `2`.
 - The cone over a point is `[0, ∞)`, and the cone over the empty space is the vertex alone.
@@ -576,8 +592,8 @@ isometric, with the restricted metrics, to an open subset of `ℝⁿ`. A flat me
 *Needs:* 2.2, 3.1, 3.2; Mathlib `EuclideanSpace`, `IsOpen`.
 
 API, proved here: every point other than `o` of a flat metric cone of dimension `n` is regular of
-dimension `n` (2.2), and for compact `Z` the vertex is regular exactly when `C(Z)` is isometric to
-`ℝⁿ`.
+dimension `n` (2.2), and for compact `Z` the vertex is regular of dimension `n` exactly when `C(Z)`
+is isometric to `ℝⁿ`.
 
 **Checks.**
 
@@ -605,7 +621,8 @@ cones `C_β`, `ℝⁿ/Γ` and the half-line.
 
 ### Dependencies
 
-3.1 uses Mathlib's angles and dilations, and Tau Ceti's intrinsic distance. 3.2 uses 2.2, 2.4,
+3.1 uses Mathlib's angles, Euclidean spaces and dilations, and Tau Ceti's intrinsic distance, and
+its first Check the length criterion of 3.2. 3.2 uses 2.2, 2.4,
 3.1, Tau Ceti's smooth cone metric and Mathlib's Riemannian distance. 3.3 uses 2.2, 3.1, 3.2 and
 Mathlib's `WithLp` products. 3.4 uses 3.1, 3.2, Tau Ceti's metric measure spaces and Mathlib's
 polar decomposition. 3.5 uses 2.2, 3.1 and 3.2.
@@ -915,14 +932,14 @@ functions and integrals, 2.1, and, in its Checks, 2.2 and Completed/HopfRinow La
 ## Downstream consumers
 
 Roadmaps on noncollapsed Ricci limit spaces and RCD spaces (BPS, Theorems 1.1, 1.4, 1.6;
-Székelyhidi, Theorems 4 and 36; DSS, condition (1.3) and Theorem 1.3) use Layers 1–3; roadmaps on
-gravitational instantons and hyperkähler collapse (Sun–Zhang, Definition 2.1 and Theorem 1.2;
-Chen–Viaclovsky–Zhang, Theorem 1.13), on the stability of the positive mass theorem (Dong–Song,
-Theorem 1.3) and on Kähler–Ricci shrinkers (Li–Wang, Definition 3.7 and Theorem 1.3) use Layers 1
-and 2; sub-Riemannian geometry (Mohsen, Theorem A) uses Layers 2 and 5, Layer 2 applied to the
-metric space of 5.4; quantitative homotopy
-theory (BGM, Theorem B) uses Layer 4. A dictionary of polyhedral complexes cites Layer 4 for the
-length pseudometric of its simplicial case, and a CAT(κ) theory of cones would cite Layer 3; neither
+Székelyhidi, Theorems 4 and 36; DSS, condition (1.3) and Theorem 1.3) would use Layers 1–3;
+roadmaps on gravitational instantons and hyperkähler collapse (Sun–Zhang, Definition 2.1 and
+Theorem 1.2; Chen–Viaclovsky–Zhang, Theorem 1.13), on the stability of the positive mass theorem
+(Dong–Song, Theorem 1.3) and on Kähler–Ricci shrinkers (Li–Wang, Definition 3.7 and Theorem 1.3)
+would use Layers 1 and 2; sub-Riemannian geometry (Mohsen, Theorem A) would use Layers 2 and 5,
+Layer 2 applied to the metric space of 5.4; quantitative homotopy theory (BGM, Theorem B) would use
+Layer 4. A dictionary of polyhedral complexes would cite Layer 4 for the length pseudometric of its
+simplicial case, and a CAT(κ) theory of cones would cite Layer 3; neither
 supplies anything to this roadmap.
 
 ## Scope and ownership
@@ -988,7 +1005,9 @@ spaces of Lee–Naber–Neumayer, Definition 2.2.
 - `Analysis/Normed/Lp/ProdLp.lean`: `WithLp`, `WithLp.prod_dist_eq_of_L2` (the `ℓ²` product
   metric); `EuclideanSpace`.
 - `Geometry/Euclidean/Angle/Unoriented/TriangleInequality.lean`:
-  `InnerProductGeometry.angle_le_angle_add_angle`; `InnerProductGeometry.angle`.
+  `InnerProductGeometry.angle_le_angle_add_angle`; `Geometry/Euclidean/Angle/Unoriented/Basic.lean`:
+  `InnerProductGeometry.angle`, `InnerProductGeometry.eq_of_angle_eq_zero_of_norm_eq` (unit vectors
+  at angle `0` are equal).
 - `Analysis/Normed/Module/Ball/RadialEquiv.lean`: `homeomorphUnitSphereProd`;
   `MeasureTheory/Constructions/HaarToSphere.lean`: `MeasureTheory.Measure.toSphere`,
   `MeasureTheory.Measure.volumeIoiPow`,

@@ -1,7 +1,9 @@
 module
 
+import Mathlib.Analysis.InnerProductSpace.PiL2
 import Mathlib.Analysis.Real.Sqrt
 import Mathlib.Analysis.SpecialFunctions.Trigonometric.Basic
+import Mathlib.Geometry.Euclidean.Angle.Unoriented.TriangleInequality
 import Mathlib.Geometry.Manifold.MFDeriv.Defs
 import Mathlib.Geometry.Manifold.VectorBundle.Hom
 import Mathlib.Geometry.Manifold.VectorBundle.Riemannian
@@ -32,7 +34,8 @@ Headline theorems stated here:
 * the capped pointed distance satisfies the triangle inequality and its convergence to `0` is
   pointed Gromov–Hausdorff convergence (README 1.5);
 * the cone formula is a metric on the Euclidean cone `C(Z)` of every metric space `Z`, proper
-  exactly when `Z` is compact (README 3.1–3.2);
+  exactly when `Z` is compact (README 3.1–3.2), and the cone over the unit sphere `S^(n−1)` of
+  `ℝⁿ` with its angle metric is `ℝⁿ`, through `[r, u] ↦ r·u` (README 3.1);
 * the Carnot–Carathéodory distance of a sub-Riemannian structure on a Hausdorff finite-dimensional
   manifold is positive between distinct points, bracket-generating or not (README 5.3), and the
   Rashevskii–Chow theorem (README 5.4).
@@ -51,9 +54,14 @@ Headline theorem not statable at the pins:
 Conventions. Pointed convergence is along a filter on the index type; the approximating spaces and
 the limits are metric spaces in arbitrary universes. Rescalings are indexed by the scale factor
 `c = t⁻¹ > 0`, so the tangent cones of README 2.2, taken as `t → 0⁺`, are limits as `c → ∞`. The
-Euclidean cone is carried by the vertex (`none`) together with `(0, ∞) × Z`. Admissible curves of
-a sub-Riemannian structure are parametrised by `[0, 1]`; an affine reparametrisation changes
-neither admissibility nor length, so the infimum is that of README 5.3.
+Euclidean cone is carried by the vertex (`none`) together with `(0, ∞) × Z`. It carries no
+`MetricSpace` instance: that the cone formula is a metric is the theorem
+`exists_metricSpace_euclideanCone`, so a statement about `C(Z)` as a metric space quantifies over a
+metric structure on `EuclideanCone Z` whose distance is `coneDist`, as
+`properSpace_euclideanCone_iff` does, or is stated with `coneDist` itself, as
+`exists_equiv_euclideanCone_angleSphere` is. Admissible curves of a sub-Riemannian structure are
+parametrised by `[0, 1]`; an affine reparametrisation changes neither admissibility nor length, so
+the infimum is that of README 5.3.
 -/
 
 noncomputable section
@@ -212,6 +220,41 @@ def coneDist {Z : Type u} [MetricSpace Z] : EuclideanCone Z → EuclideanCone Z 
 structure on `EuclideanCone Z` has `coneDist` as its distance. -/
 theorem exists_metricSpace_euclideanCone (Z : Type u) [MetricSpace Z] :
     ∃ m : MetricSpace (EuclideanCone Z), ∀ a b : EuclideanCone Z, m.dist a b = coneDist a b := by
+  sorry
+
+/-- 3.1: the unit sphere `S^(n−1)` of `ℝⁿ` with its angle metric: a copy of
+`Metric.sphere (0 : EuclideanSpace ℝ (Fin n)) 1`, whose point `⟨u⟩` stands for the unit vector
+`u`. -/
+structure AngleSphere (n : ℕ) where
+  /-- The unit vector that a point of the angle sphere stands for. -/
+  val : sphere (0 : EuclideanSpace ℝ (Fin n)) 1
+
+/-- 3.1: the angle metric `d(u, v) = InnerProductGeometry.angle u v = arccos ⟨u, v⟩` on the unit
+sphere, not the chordal metric `‖u − v‖` of `Metric.sphere`; two unit vectors at angle `0` are
+equal. -/
+instance AngleSphere.instMetricSpace (n : ℕ) : MetricSpace (AngleSphere n) where
+  dist a b := InnerProductGeometry.angle (a.val : EuclideanSpace ℝ (Fin n)) b.val
+  dist_self a := InnerProductGeometry.angle_self (ne_zero_of_mem_unit_sphere a.val)
+  dist_comm a b := InnerProductGeometry.angle_comm _ _
+  dist_triangle a b c := InnerProductGeometry.angle_le_angle_add_angle _ _ _
+  eq_of_dist_eq_zero {a b} h := by
+    obtain ⟨⟨u, hu⟩⟩ := a
+    obtain ⟨⟨v, hv⟩⟩ := b
+    have huv : u = v := InnerProductGeometry.eq_of_angle_eq_zero_of_norm_eq h <| by
+      rw [mem_sphere_zero_iff_norm.1 hu, mem_sphere_zero_iff_norm.1 hv]
+    subst huv
+    rfl
+
+/-- 3.1: the cone over the angle sphere `S^(n−1)` is `ℝⁿ`, for every `n` (for `n = 0` both are a
+point): the map sending the vertex to `0` and `[r, u]` to `r·u` is a bijection onto `ℝⁿ` that
+carries the cone distance to the Euclidean distance, since `‖r·u − s·v‖² = r² + s² − 2rs⟨u, v⟩`
+and angles lie in `[0, π]`. -/
+theorem exists_equiv_euclideanCone_angleSphere (n : ℕ) :
+    ∃ e : EuclideanCone (AngleSphere n) ≃ EuclideanSpace ℝ (Fin n),
+      e none = 0 ∧
+        (∀ (r : {r : ℝ // 0 < r}) (u : AngleSphere n),
+          e (some (r, u)) = (r : ℝ) • (u.val : EuclideanSpace ℝ (Fin n))) ∧
+        ∀ a b, dist (e a) (e b) = coneDist a b := by
   sorry
 
 /-- 3.2: `C(Z)` with the cone distance is proper exactly when `Z` is compact. The statement holds
