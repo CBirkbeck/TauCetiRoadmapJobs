@@ -1,0 +1,17 @@
+{
+ "review": {
+  "status": "accepted",
+  "reviewer": "independent-review-PRREVIEW-RefinedTraceMethods~11",
+  "head": "84083f481ba71502708ea04e786e2fb93fc6513c",
+  "pr": 4629,
+  "folder": "RefinedTraceMethods",
+  "date": "2026-12-14",
+  "findings": 0,
+  "blocking": 0,
+  "corrections": 2,
+  "format_notes": 1,
+  "notes": "review of the change against main: 8 changed lines since 66d1f26. Checked the four re-pointed citations (2.1, 2.6 relative THH, 2.11, the EnhancedDerivedSheaves contract) against EnhancedDerivedSheaves E5:spectra-comparison.1 and .2 at this head, with computed instances; 3 source locators (ns II.2.1, bms Lemma 2.5, ha 7.1.2.13); automatic checks all passed; depcheck 0 problems; Suggested.lean elaborates with no output (no declarations). No seeded sample target lies in changed or affected text. Every cross-roadmap citation of 2.6 and 2.11 resolved in the cited roadmaps (table in the report). Two small corrections on untouched text (AInf.Trace names; 2.11 cites BordismFormalGroups F6.5 for a G-CW space it does not state) and one format note (layer-level Needs lines).",
+  "text": "ce54bbe10d5b0c1a",
+  "supplier_gaps": "add"
+ }
+}
