@@ -1,0 +1,31 @@
+{
+ "review": {
+  "status": "accepted",
+  "reviewer": "independent-review-PRREVIEW-AdelicImagesAndModularCurves~17",
+  "head": "f4a0a3a366f1d503cc0c4b4f3ac1830eaf263a6f",
+  "pr": 4629,
+  "folder": "AdelicImagesAndModularCurves",
+  "date": "2026-12-14",
+  "findings": 0,
+  "blocking": 0,
+  "corrections": 1,
+  "format_notes": 0,
+  "notes": "incremental re-review of 10 changed lines since ff785d3: the five citations of the strong form of Serre's conjecture now name SerreModularityByCompatibleSystems §S6.3, resolved at this head with its hypotheses (previous C01 repaired; previous C02, four inherited supplier gaps in untouched text, repeated as C01). Title and description read against the head and the folder's change: nothing contradicted or unstated for this folder. Sample: target 3.4 falls in the changed text, its three locators (Serre 1972 §4.5, Lozano-Robledo Theorems 1.2(4), 1.4) checked against the texts; the other fourteen targets lie outside the change. Adversarial rows computed (11.a2 at l = 11, 7, 5). Automatic checks all passed; depcheck 0 problems; Suggested.lean elaborates with 25 sorry warnings only.",
+  "text": "4994691918706cc5",
+  "supplier_gaps": "add",
+  "carried": {
+   "from": "f4a0a3a366f1d503cc0c4b4f3ac1830eaf263a6f",
+   "head": "fb2ff4d4ba835bf153c904c471695d660c7cf99e",
+   "findings": 1,
+   "lines": 146,
+   "folders": [
+    "AdelicImagesAndModularCurves"
+   ],
+   "corrections": true
+  },
+  "rewrote": {
+   "from": "8d9299df7bd356b1",
+   "to": "b2ed1f290d6fdcae"
+  }
+ }
+}
