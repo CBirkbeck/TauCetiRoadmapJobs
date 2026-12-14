@@ -1,0 +1,28 @@
+{
+ "review": {
+  "status": "accepted",
+  "reviewer": "independent-review-PRREVIEW-VStackSheavesAndLisseCategoriesPartII~7",
+  "head": "84083f481ba71502708ea04e786e2fb93fc6513c",
+  "pr": 4629,
+  "folder": "VStackSheavesAndLisseCategoriesPartII",
+  "date": "2026-12-14",
+  "findings": 0,
+  "blocking": 0,
+  "corrections": 3,
+  "format_notes": 0,
+  "notes": "review of the change against main: 6 changed lines since 66d1f26. Checked: the six AdicCoefficientsAndComparisons ids the changed lines of 9.7 and 9.8 cite, each resolved at this head against the unit it replaces and against what 9.7-9.8 use (12 supplier citations tabled); Sch17 Propositions 27.1-27.4 and HKW22 section 5.3 and Proposition 5.3.2 at their locators; adversarial table with computed values; record unchanged (6 layers, no heading or declaration changed); dependency check 0 problems; automatic checks rerun, all 0 for this folder apart from the pull request's own other folders; Suggested.lean elaborates with no output. No seeded target lies in the changed or affected passages. Small corrections: four supplier gaps inherited from main; the description's sentence on single-section citations holds here only for the Needs lines; untouched text calls Scholze's Propositions 27.1-27.4 Theorems. The folder is unchanged since the previous review's head.",
+  "text": "4994691918706cc5",
+  "supplier_gaps": "add",
+  "carried": {
+   "from": "84083f481ba71502708ea04e786e2fb93fc6513c",
+   "head": "52426965a9a73b3358013719c4daa5e19d936b89",
+   "findings": 2,
+   "lines": 4,
+   "folders": [
+    "VStackSheavesAndLisseCategoriesPartII"
+   ],
+   "corrections": true,
+   "onto": "28d0c0a513f43308404d05913df5115ada7fc33d"
+  }
+ }
+}
