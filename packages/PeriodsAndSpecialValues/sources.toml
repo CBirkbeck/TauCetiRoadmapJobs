@@ -556,3 +556,21 @@ licence_class = "open-repository"
 status = "certified"
 accessed = "2026-12-13"
 cited_for = ["PS.8.4"]
+
+[[source]]
+id = "Kufner"
+authors = "Han-Ung Kufner"
+title = "Deligne's conjecture on the critical values of Hecke L-functions"
+year = 2024
+arxiv = "2406.06148v1"
+locator_scheme = "theorem"
+locator = "Remark 1.2, p. 7; §3.1, pp. 11–12; Definition 3.2 and Theorem 3.3, p. 14 (arXiv v1)"
+url = "https://arxiv.org/abs/2406.06148"
+fetched_from = "https://arxiv.org/pdf/2406.06148"
+fetched_at = "2026-12-14T12:09:02Z"
+sha256 = "f22ce0870a9814f828782f6ae355df0eeb273059b3a0f409f9c14dc390a8fa2e"
+licence_class = "open-repository"
+status = "certified"
+accessed = "2026-12-14"
+version_note = "arXiv v1 (10 June 2024), the latest version when accessed"
+cited_for = ["PS.1.9"]
