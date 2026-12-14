@@ -1506,46 +1506,10 @@
   ],
   "gaps": [
     {
-      "slug": "witt-proper-smooth-comparison",
-      "needs": "For every perfect characteristic-p field k and proper smooth W(k)-scheme, supply rational crystalline comparison for its generic fibre, compatible with completion and the proper smooth de Rham/Hodge–Tate comparison, including k=F̄ₚ.",
-      "supplier": "PadicHodgeTheory",
-      "section": "§8.1"
-    },
-    {
       "slug": "fl-acris-truncation",
       "needs": "For prime p, perfect characteristic-p k, K=Frac W(k) and 0<r<p−1, supply the killed-p A_cris realization: the explicit divided-power presentation of A_cris/p over O(K̄)/p with its filtration and divided Frobenius maps φᵢ for 0≤i≤r (Fontaine93 §3.1), and its identification with the existing contravariant torsion functor Uₛ on the objects of MFₜₒᵣ[0,r] killed by p.",
       "supplier": "FiniteFlatGroupsAndIntegralPadicHodgeTheory",
       "section": "§§R07.3.6–R07.3.7, R07.3.15"
-    },
-    {
-      "slug": "fl-weight-zero-unramified",
-      "needs": "For prime p, perfect characteristic-p k and K=Frac W(k), inertia in G(K) acts trivially on Uₛ(M) for every M∈MFₜₒᵣ[0,0] of arbitrary finite p-power length.",
-      "supplier": "FiniteFlatGroupsAndIntegralPadicHodgeTheory",
-      "section": "§§R07.3.4–R07.3.12"
-    },
-    {
-      "slug": "fl-rank-one-inertia",
-      "needs": "For prime p, perfect characteristic-p k, K=Frac W(k), n≥1 and integers 0≤i≤r<p−1, the inertia character of Uₛ(M) is χₚⁱ modulo pⁿ for every rank-one W(k)/pⁿ object M∈MFₜₒᵣ[0,r] with unique filtration weight i; its full G(K) character may have an unramified twist.",
-      "supplier": "FiniteFlatGroupsAndIntegralPadicHodgeTheory",
-      "section": "§§R07.3.4–R07.3.12"
-    },
-    {
-      "slug": "fl-oriented-mod-p-splitting",
-      "needs": "For prime p, perfect characteristic-p k, K=Frac W(k) and integers 0≤j<i≤r<p−1, every exact sequence 0→𝔽ₚ(j)→U→𝔽ₚ(i)→0 with pU=0 and U in the local Fontaine–Laffaille essential image on [0,r] splits as a G(K)-module sequence.",
-      "supplier": "FiniteFlatGroupsAndIntegralPadicHodgeTheory",
-      "section": "§§R07.3.4–R07.3.12"
-    },
-    {
-      "slug": "pm-remove-inverse-e",
-      "needs": "For every finite Galois L/K over a complete mixed-characteristic discretely valued field K with perfect residue field of characteristic p, and every real c≥1 with (p−1)c∈ℤ, Pₘ(L/K) for all real m>c implies Fontaine’s shifted upper break u(L/K)≤c. The route is the integrality step of §R07.6.4(c) at this c: §R07.6.3(ii) gives u(L/K)≤c+1/e(L/K); an unramified L/K has u=0 and a tamely ramified one has u=1≤c; when p divides e(L/K), the integer e(L/K)·u(L/K) is the sum of the orders of Serre’s lower ramification groups G_j over 0≤j<i_G, with i_G the largest lower index, so e(L/K)(p−1)u(L/K) and e(L/K)(p−1)c are both multiples of p, and the first exceeds the second by at most p−1.",
-      "supplier": "FiniteFlatGroupsAndIntegralPadicHodgeTheory",
-      "section": "§R07.6.3"
-    },
-    {
-      "slug": "finite-torsion-kernel-dictionary",
-      "needs": "For a field K of characteristic zero and a finite abelian p-group U with continuous G(K)-action, kernel H and kernel field L=K̄^H: L/K is finite Galois and, for every algebraic E/K inside K̄, G(E) fixes U pointwise iff L⊆E; the kernel field of U⊕U′ is the compositum of the two kernel fields; and the kernel field of 𝔽₇(1) over ℚ is ℚ(ζ₇), of degree 6, with Galois group (ℤ/7)ˣ acting through χ₇ modulo 7.",
-      "supplier": "ArithmeticGaloisRepresentations",
-      "section": "§§1.1, 1.9, 2.2"
     }
   ],
   "sourceIssues": [],
