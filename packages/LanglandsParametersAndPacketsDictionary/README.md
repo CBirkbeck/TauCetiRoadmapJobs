@@ -61,7 +61,7 @@ quotient by `ℂˣ` for `ℝ`, and `TauCeti.ClassFieldTheory.WeilGroupComplex = 
 
 **The norm on `W_F`.** `‖w‖ = q^{deg w}` for nonarchimedean F; `‖w‖ = |N(w)|` on `W_ℝ`, where
 `N : W_ℝ → ℝˣ` is the norm (`z ↦ |z|²`, `j ↦ −1`); `‖z‖ = |z|²` on `W_ℂ`. Thus
-`‖Fr_arith‖ = q` and a geometric Frobenius has norm `q⁻¹`, as in Deligne, Gross–Reeder and Haines.
+`‖Fr_arith‖ = q` and a geometric Frobenius has norm `q⁻¹`, as in Gross–Reeder and Haines.
 Tau Ceti's Artin map is arithmetic (`TauCeti.ClassFieldTheory.weilDegreeAbelianization_weilArtinMap`:
 the degree of `Art(x)` is the normalized valuation of x), so `‖Art(x)‖ = |x|_F⁻¹`. Witness: for
 `F = ℚ₃` and a uniformizer `ϖ = 3`, `‖Art(3)‖ = 3` while `|3|_F = 1/3`; the plausible wrong norm
@@ -399,7 +399,7 @@ restriction to u is an algebraic homomorphism `u → Z`, `H¹(u → W, Z → G)`
   functorial in `[Z → G]`; for `Z ⊂ Z'` the transition map is injective.
 - The inflation–restriction sequence
   `1 → H¹(Γ, G) → H¹(u → W, Z → G) → Hom(u, Z)^Γ → H²(Γ, G)` is exact, the last term taken only for
-  commutative G (Kaletha, (3.5), p. 12, and Proposition 3.6, pp. 13–14).
+  commutative G (Kaletha, (3.5), p. 13, and Proposition 3.6, pp. 13–14).
 - `H¹(u → W, Z → G)` is finite (Kaletha, Fact 3.4, p. 13); for a split torus S it is trivial
   (Proposition 3.5, p. 13).
 - For `Z = Z(G_der)` the maps `H¹(u → W, Z → G) → H¹(Γ, G/Z) → H¹(Γ, G_ad)` are surjective, and
@@ -429,9 +429,14 @@ For `[Z → G]` with G connected reductive over F of characteristic 0, define
 are equivalent when `z₂ z₁⁻¹`, a cocycle with values in the twist `G₁` of G by the image of `z₁` in
 `Z¹(Γ, G_ad)`, lies in the image of `Z¹(Γ, G_{1,sc})`, `G_{1,sc}` the simply connected cover of the
 derived group of `G₁` (Kaletha, *Rigid inner forms*, §3.4, pp. 15–16). Define Kaletha's functor
-`Ȳ_{+,tor}` (from `X_*(S/Z)` modulo the augmentation of `X_*(S)` for maximal tori S, glued along
-conjugation), prove that there is a unique isomorphism `Ȳ_{+,tor} → H¹_sc(u → W)` extending the
-Tate–Nakayama isomorphism of tori and lifting the map to `Hom(u, Z)^Γ`, and define the pairing
+`Ȳ_{+,tor}` on pairs `[Z → G]`: for a torus S split by a finite Galois `E/F`, with I the augmentation
+ideal of `ℤ[Gal(E/F)]`, it is the torsion subgroup of `X_*(S/Z)/I·X_*(S)`, equivalently the kernel of
+the norm on `X_*(S/Z)` modulo `I·X_*(S)` (Kaletha, Fact 4.1, p. 17); for reductive G it is the limit
+over the maximal tori S of G, along the conjugation isomorphisms of Kaletha's Lemma 4.2, of the
+colimit over E of the kernel of the norm on `X_*(S/Z)/X_*(S_sc)` modulo `I·(X_*(S)/X_*(S_sc))`,
+`S_sc` the preimage of S in `G_sc` (Kaletha, §4.1, pp. 16–18). Prove that there is a unique
+isomorphism `Ȳ_{+,tor} → H¹_sc(u → W)` extending the Tate–Nakayama isomorphism of tori and
+lifting the map to `Hom(u, Z)^Γ`, and define the pairing
 `H¹(u → W, Z → G) × π₀(Z(Ĝ̄)⁺) → ℚ/ℤ`, where `Ĝ̄` is the dual of `G/Z` and `Z(Ĝ̄)⁺` the preimage of
 `Z(Ĝ)^Γ`, through `H¹ → H¹_sc ≅ Ȳ_{+,tor}` and the embedding `Ȳ_{+,tor} → π₀(Z(Ĝ̄)⁺)^D` into the
 Pontryagin dual (Kaletha, *Rigid inner forms*, §4.1, pp. 16–18, Theorem 4.8, p. 24, Theorem 4.11,
@@ -443,7 +448,9 @@ p. 26, Proposition 5.3, p. 33, Corollary 5.4, p. 34).
   torus, and for `F = ℝ` its image is the set of characters killing the image of the norm
   `N_{ℂ/ℝ}` on `Z(Ĝ̄)` (Kaletha, Proposition 5.3, p. 33). Hence on `H¹(u → W, Z → G)` the left
   kernel of the pairing is the image of `H¹(F, G_sc)`: trivial, and the pairing perfect, when F is
-  p-adic or G a torus.
+  p-adic or G a torus. This departs from the wording of Kaletha's Corollary 5.4, p. 34, which calls
+  the left kernel trivial for every F: over `ℝ` that holds on `H¹_sc`, not on `H¹` (the `SU(2)` Check
+  below).
 - For `Z = 1` it is Kottwitz's pairing of EndoscopicTransferAndUnitaryTraceComparison §1.11.
 - Proof route: the explicit cocycles of Kaletha §4.5–§4.6 use the unbalanced cup products of
   ArithmeticGaloisDuality §R02.1.5; the extension to reductive groups uses a fundamental maximal
@@ -761,10 +768,10 @@ component and component group); ReductiveGroupsPartII §RG2.5.2 (*dual-centre-an
 ### 4.2 Tempered and essentially tempered parameters
 
 Define φ (or a homomorphism of `W_F` into `ᴸG`) to be tempered if the `Ĝ(ℂ)`-coordinate of
-`φ(W_F)` is relatively compact, with no condition on `SL₂(ℂ)`, and essentially tempered if its image
-in `Ĝ_ad(ℂ)` is relatively compact. Prove that φ is essentially tempered exactly when `a·φ` is
-tempered for some continuous 1-cocycle `a : W_F → Z(Ĝ)(ℂ)` (Arthur, *The endoscopic
-classification*, outline §1, p. 3; Borel, §10).
+`φ(W_F)` is relatively compact, with no condition on `SL₂(ℂ)` (Arthur, *The endoscopic
+classification*, outline §1, p. 3; Borel, §10), and essentially tempered if its image in `Ĝ_ad(ℂ)`
+is relatively compact. Prove, by the route below, that φ is essentially tempered exactly when `a·φ`
+is tempered for some continuous 1-cocycle `a : W_F → Z(Ĝ)(ℂ)`.
 
 - Proof route: the composite with `Ĝ → Ĝ/Ĝ_der`, a torus, splits as a bounded cocycle times a
   cocycle valued in the positive real points, a decomposition preserved by the finite Galois action;
@@ -852,19 +859,24 @@ AutomorphicFormsOnReductiveGroups §2.4.
 
 ### 5.3 Enhancements and Whittaker normalization
 
-Define an enhancement of an assignment at φ as an injective map ι from `Π_φ` to: (a) `Irr(S̄_φ)` for
-G alone; (b) `Irr(π₀(S_φ))` for pure 𝒯, the image of `π₀(Z(Ĝ)^Γ)` acting on `ι(t, π)` through the
-character of §1.9 of t; (c) the irreducible algebraic representations of `S♮_φ` for extended pure 𝒯,
-whose restriction to `Z(Ĝ)^Γ` is `λ_b`-isotypic; (d) `Irr(π₀(S⁺_φ))` for rigid 𝒯 realized by Z, with
+Define an enhancement of an assignment at φ as an injective map ι: (a) for G alone, from the packet
+`Π_φ(G*)` of the quasi-split group to `Irr(S̄_φ)`; and from `Π_φ` to: (b) `Irr(π₀(S_φ))` for pure
+𝒯, the image of `π₀(Z(Ĝ)^Γ)` acting on `ι(t, π)` through the character of §1.9 of t; (c) the
+irreducible algebraic representations of `S♮_φ` for extended pure 𝒯, whose restriction to
+`Z(Ĝ)^Γ` is `λ_b`-isotypic; (d) `Irr(π₀(S⁺_φ))` for rigid 𝒯 realized by Z, with
 central character on `π₀(Z(Ĝ̄)⁺)` given by §1.9. It is Whittaker-normalized for a Whittaker datum 𝔴
 if for tempered φ the packet `Π_φ(G*, trivial rigidification)` contains exactly one 𝔴-generic member
 and ι sends it to the trivial representation (Kaletha, *Rigid inner forms*, (1.1), p. 1, and
 diagram (5.7), p. 41; Kaletha, *Rigid inner forms vs isocrystals*, §4, p. 13; Gan–Gross–Prasad,
 §§9–10, pp. 30–33).
 
-- An enhancement is bijective when ι is. The refined local Langlands conjecture asks for bijective
-  enhancements over nonarchimedean F and for injective ones, which need not be surjective, over
-  `ℝ` (Kaletha, *Rigid inner forms*, (1.1), p. 1, for rigid inner twists).
+- An enhancement is bijective when ι is. For tempered φ the refined local Langlands conjecture asks
+  for a bijective enhancement of type (b) over `ℝ` and over p-adic F (Kaletha, *Rigid inner forms*,
+  diagram (1.2), p. 3; Gan–Gross–Prasad, §9, desideratum (2), p. 31), of type (d) over every local
+  field of characteristic 0 (Kaletha, *Rigid inner forms*, diagram (5.7), p. 41, established for
+  `F = ℝ` in §5.6, pp. 45–46), and of type (c) over p-adic F (Kaletha, *Rigid inner forms vs
+  isocrystals*, §4, p. 13); of type (a) it asks for a bijection over p-adic F and for an injection,
+  which need not be surjective, over `ℝ` (Kaletha, *Rigid inner forms*, (1.1), p. 1).
 
 *Needs:* §4.1; §5.1; §5.2; §1.9.
 
@@ -965,7 +977,8 @@ representation of `SL₂(ℂ)`, `N = mb`; `Ψ(N)` as the formal sums `⊞ ℓ_i 
 distinct simple parameters with multiplicities `ℓ_i ≥ 1` and `Σ ℓ_i m_i b_i = N`; `Ψ̃(N)` as those
 stable under `μ ↦ μ^∨` (resp. `μ ↦ (μ^c)^∨`), constituents being permuted by an involution
 `i ↦ i*` with `ℓ_i = ℓ_{i*}`; and the elliptic parameters as those with `i* = i` and `ℓ_i = 1` for
-all i (Mok, §2.3, pp. 15–17; Arthur, *The endoscopic classification*, §1.4).
+all i (Mok, §2.3, pp. 15–17; Arthur, *The endoscopic classification*, §1.4 of the monograph, cited
+by locator alone).
 
 - A non-self-dual constituent occurs together with its dual, with equal multiplicity.
 - A formal parameter is determined by its family of Satake classes at almost all places (of E in
@@ -1001,11 +1014,12 @@ the type of μ (symplectic or orthogonal, ModularityAndLanglandsExtensions §3.4
 the sign of AutomorphicLFunctionsAndLocalFactors §AL.4.1.3: exactly one of the two partial Asai
 L-functions `L^S(s, μ, As^±)` of a unitary conjugate self-dual cuspidal μ has a pole at `s = 1`, and
 μ is conjugate orthogonal when it is `As⁺`, conjugate symplectic when it is `As⁻`) multiplied by
-`(−1)^{b−1}`; the parity of Ĝ is symplectic for `Sp_{2n}(ℂ)`, orthogonal for `SO_N(ℂ)`, and
-`(−1)^{N−1}κ` for unitary groups. The discrete parameters `Ψ₂(G)` are the elliptic ones in `Ψ(G)`
+`(−1)^{b−1}`, a type being read as a sign (orthogonal and conjugate orthogonal `+1`, symplectic and
+conjugate symplectic `−1`); the parity of Ĝ is symplectic for `Sp_{2n}(ℂ)`, orthogonal for
+`SO_N(ℂ)`, and `(−1)^{N−1}κ` for unitary groups. The discrete parameters `Ψ₂(G)` are the elliptic ones in `Ψ(G)`
 (Mok, Definitions 2.4.3 and 2.4.5, pp. 23–24; for the sign, Mok, §2.5, (2.5.9) and the paragraph
 before Theorem 2.5.4, pp. 35–36, and Theorem 2.5.4(a), p. 36; Arthur, outline §2, p. 7, and §4,
-p. 10; Arthur, *The endoscopic classification*, §1.4).
+p. 10; Arthur, *The endoscopic classification*, §1.4 of the monograph, cited by locator alone).
 
 - Equivalently, the representation of Mok's group `L_ψ × SL₂(ℂ)`, built from the types instead of
   Mok's Theorem 2.4.2, preserves a nondegenerate form of the type of Ĝ (with the determinant
@@ -1196,9 +1210,15 @@ surjectivity from a fundamental torus), §1.11 (Kottwitz's map), §§11.0d–11.
 §AL.4.1.3 (*signs of conjugate self-dual cuspidal representations*): for a quadratic extension `E/F` of number fields and a unitary cuspidal
 representation μ of `GL_m(𝔸_E)` with `μ^c ≅ μ^∨`, the partial Asai L-functions `L^S(s, μ, As^±)`,
 defined by their unramified factors, satisfy `L^S(s, μ × μ^c) = L^S(s, μ, As⁺) L^S(s, μ, As⁻)`,
-continue meromorphically and do not vanish at `s = 1`, and exactly one of them has a pole at
-`s = 1`; which one does not depend on S. Besides the continuation of the Asai factors and their
-nonvanishing at `s = 1`, which are Shahidi's (Mok, §2.5, pp. 35–36), its proof uses §§AL.4.1.1,
+continue meromorphically and do not vanish on `Re(s) = 1`, and exactly one of them has a pole at
+`s = 1`; which one does not depend on S. The continuation of the Asai functions and their
+nonvanishing on `Re(s) = 1` are taken from the Langlands–Shahidi theory of the Siegel parabolic
+subgroup of the quasi-split unitary group in `2m` variables, whose Levi subgroup is
+`Res_{E/F} GL_m` and whose L-group acts on the Lie algebra of the dual unipotent radical by an Asai
+representation (Flicker, *Twisted tensors and Euler products*, the paragraph after the Theorem on
+p. 297; Mok, §2.5, pp. 35–36), the other sign
+following by a twist by a character χ of `𝔸_Eˣ/Eˣ` with `χ|_{𝔸_Fˣ} = ω_{E/F}`; the rest of its
+proof uses §§AL.4.1.1,
 AL.4.1.2 (unramified factors of a representation of the L-group, here the Asai representations, and
 partial Euler products), §§AL.3.6.1 and AL.3.6.3 (the simple pole of the partial
 `L^S(s, μ × μ^∨)` at `s = 1`) and §AL.3.3.8
@@ -1246,9 +1266,12 @@ ExceptionalThetaCorrespondencesForG2 §§0.7–0.8 (comparison).
   restriction problems*, Astérisque 346 (2012); arXiv 0909.2999v1.
 - C. P. Mok, *Endoscopic classification of representations of quasi-split unitary groups*, Mem.
   AMS 235 (2015); arXiv 1206.0882v5.
+- Y. Z. Flicker, *Twisted tensors and Euler products*, Bull. Soc. Math. France 116 (1988),
+  295–313.
 - J. Arthur, *Unipotent automorphic representations: conjectures*, Astérisque 171–172 (1989).
 - J. Arthur, *The endoscopic classification of representations: orthogonal and symplectic groups*,
-  AMS Colloquium Publications 61 (2013), read in the author's outline of the same title.
+  AMS Colloquium Publications 61 (2013); §1.4 of the monograph is cited by locator alone, and the
+  other locators are those of the author's outline of the same title.
 - A. Borel, *Automorphic L-functions*, Proc. Sympos. Pure Math. 33, Part 2 (1979), cited by section.
 - L. Fargues, P. Scholze, *Geometrization of the local Langlands correspondence*, arXiv 2102.13459v4.
 - D. Hansen, T. Kaletha, J. Weinstein, *On the Kottwitz conjecture for local shtuka spaces*, Forum
