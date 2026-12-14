@@ -1,0 +1,17 @@
+{
+ "review": {
+  "status": "needs_changes",
+  "reviewer": "independent-review-PRREVIEW-MellinBarnesIntegralsMeijerGAndFoxH~1",
+  "head": "2b0df0f11521d6ea4a555c69e74a65e74ab2ef2e",
+  "pr": 5882,
+  "folder": "MellinBarnesIntegralsMeijerGAndFoxH",
+  "date": "2026-12-14",
+  "findings": 2,
+  "blocking": 2,
+  "corrections": 3,
+  "format_notes": 2,
+  "notes": "Full review. All 12 sampled targets (1.1-4.1) and the 16 Lean headlines recomputed numerically and by hand; every stated theorem found true. Findings: a false value in the negative control of 3.2 (R01) and an overclaim that 4.1 supplies the harmonic-sum input of Meinardus' theorem, which needs complex argument in a sector (R02). Sources: DLMF 16.17.2, 16.19.1-2 verified; Paris-Kaminski, Prudnikov-Brychkov-Marichev, Yakubovich-Luchko, Brychkov-Marichev-Savischenko and the 3rd edition of Poularikas not readable legally (Not verifiable; flagged to the human reviewers). 13 supplier citations resolved on main or at the open head of MellinTransformOnWeightedSpaces; pinned Tau Ceti and Mathlib declarations opened. Dependency check: 0 problems. Suggested.lean elaborates with 16 sorry warnings only; one-tactic probe closes none; two prose headlines written and elaborated in scratch. Automatic checks: the one hit (a section comment heading only #check lines) is a format note; none set aside.",
+  "text": "3c2049e123216f7c",
+  "supplier_gaps": "add"
+ }
+}
