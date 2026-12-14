@@ -1,0 +1,17 @@
+{
+ "review": {
+  "status": "accepted",
+  "reviewer": "independent-review-PRREVIEW-CrystallineCohomology~26",
+  "head": "a2703e5d0b090c8f4501796b0c132715e8ce6432",
+  "pr": 4856,
+  "folder": "CrystallineCohomology",
+  "date": "2026-12-14",
+  "findings": 0,
+  "blocking": 0,
+  "corrections": 0,
+  "format_notes": 1,
+  "notes": "incremental re-review of 0 changed lines since a3c0f35. Checked the pull request's title and the quoted part of its description against the folder's change (98 insertions, 2 deletions against the merge base: §CR.7.4 and three list entries) and this head: 149 = 128 + 21, 51 README files and eight Lean files confirmed from the diff, the sentence on ShimuraVarietiesPartII §0.6 and the general claims about supplier additions hold for this folder; the description's text after the cut (the table of new units) was outside the check. Previous review had no finding; its format note on the SchemeAndStackFoundations Layer 2 citation is carried over. Adversarial rows computed for §CR.7.4 (radius p^(-1/(p(p-1))) of exp(-t^(p^2)/p), Frobenius radii, constant family). Dependency check: 0 problems. Automatic checks all passed. Suggested.lean elaborates with the two sorry warnings only. Seeded sample lies in unchanged text; no source reopened.",
+  "text": "d77409656abac397",
+  "supplier_gaps": "add"
+ }
+}
