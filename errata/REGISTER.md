@@ -2,7 +2,7 @@
 
 Reviewers, red-team passes and errata jobs record every mistake they find in a source while checking a roadmap's locators: misprints (slips whose intended meaning is clear), errors (a false statement or proof step) and gaps (a step the source does not justify), each with the roadmap, the board pull request or errata job and the head that reported it. Collected by the board sync from the `## Source issues` sections of review, red-team and errata comments; the data is in `errata/source-issues.json`.
 
-15375 mistakes recorded on the board: 8620 misprints, 4063 errors, 2178 gaps, 514 unparsed bullets.
+15380 mistakes recorded on the board: 8622 misprints, 4064 errors, 2179 gaps, 515 unparsed bullets.
 Errata jobs have read the cited sources of 60 roadmaps; in those of 2 they found no mistake.
 The explorer's register (to 2026-10-21) holds 15335 more, kept in `errata/explorer/`: 1525 awaiting review, 13582 confirmed, 228 rejected.
 
@@ -522,6 +522,7 @@ The explorer's register (to 2026-10-21) holds 15335 more, kept in `errata/explor
 - **Unparsed** (LimitsColimitsAndKanExtensions, #31824 at 5078658, 2026-12-12): Misprint** in Kerodon at Def. 7.7.1.1 (tag 05SM): the source says both horizontal arrows of the square are the image of the edge under the source diagram; the lower one should be its image under the target diagram; affects nothing.
 - **Unparsed** (CoarseGeometryOfGroupsDictionary, #34471 at 48da03d, 2026-12-14): Gap** in DK18 at Lemma 11.28, printed page 370: the proof of Part 1 treats one of the two cases of Gromov's inequality as if without loss of generality; the other case gives `4δ`, so the argument proves `4δ`-thin triangles, not `2δ`; affects a stated result.
 - **Unparsed** (CoarseGeometryOfGroupsDictionary, #34471 at a446ca5, 2026-12-14): Gap** in DK18 at Lemma 11.28, printed page 370: Part 1 of the proof keeps one of the two cases of Gromov's inequality; the other case gives `4δ`, so the argument proves `4δ`-thin triangles, not `2δ`; affects a stated result.
+- **Unparsed** (MeanCurvatureFlowDictionary, #34489 at 6376642, 2026-12-14): Gap** in LeeZhu2024 at the sentence before Definition 2.3: the source says generalized cylinders are indexed by k = 0, …, n; for k = n the sphere factor has radius 0, so the range should stop at n − 1 or the plane be named; affects nothing.
 
 ## A
 
@@ -4883,6 +4884,7 @@ The explorer's register (to 2026-10-21) holds 15335 more, kept in `errata/explor
 
 - **Misprint** at §1.3, printed page 5: the source says the generic shrinkers are indexed by j = 1, …, k; it should be j = 1, …, n, as in CMS2023 Definition 1.8(3); affects nothing. Found by MeanCurvatureFlowDictionary (#34346 at 7dc0a99, 2026-12-14, claude fable).
 - **Misprint** at §1.3, printed page 5: the source says the index range of the generic shrinkers as j = 1, …, k; it should be j = 1, …, n; affects nothing. Found by MeanCurvatureFlowDictionary (#34489 at 0df5a34, 2026-12-14, claude fable).
+- **Misprint** at §1.3, printed page 5, the display defining the generic shrinkers: the source says the index runs over j = 1, …, k; it should be j = 1, …, n, as the sequel CMS2023 writes in Definition 1.8(3); affects nothing. Found by MeanCurvatureFlowDictionary (#34489 at 6376642, 2026-12-14, claude fable).
 
 ## CD14
 
@@ -6901,8 +6903,10 @@ The explorer's register (to 2026-10-21) holds 15335 more, kept in `errata/explor
 - **Misprint** at Definition 3.11(v), printed page 14: the source says the necks of item (i) have comparable radii; it should be the necks of item (ii), since item (i) names no necks; affects nothing. Found by MeanCurvatureFlowDictionary (#34346 at 7dc0a99, 2026-12-14, claude fable).
 - **Misprint** at Definition 3.11(vi), printed page 14: the source says the last flow's support is the outer flow from the initial condition of the k-th flow; it should be of the (k+1)-st flow; affects nothing. Found by MeanCurvatureFlowDictionary (#34346 at 7dc0a99, 2026-12-14, claude fable).
 - **Misprint** at Definition 3.17(v): the source says the source refers to item (iv) of Definition 3.11, which is about dropping components; it should be item (4) of Definition 2.19, the closeness to standard caps; affects a stated result. Found by MeanCurvatureFlowDictionary (#34489 at 0df5a34, 2026-12-14, claude fable).
+- **Misprint** at Definition 3.17(v): the source says item (iv) of Definition 3.11 holds with the smaller neck parameter; it should be refer to property (4) of Definition 2.19, the closeness to standard caps; affects a stated result. Found by MeanCurvatureFlowDictionary (#34489 at 6376642, 2026-12-14, claude fable).
 - **Misprint** at Definition 3.17(v), printed page 15: the source says item (iv) of Definition 3.11 holds with the smaller neck parameter; it should be property (4) of Definition 2.19, the closeness to standard caps; affects nothing. Found by MeanCurvatureFlowDictionary (#34346 at 7dc0a99, 2026-12-14, claude fable).
 - **Misprint** at Example 3.21: the source says the source drops the shrinking sphere when its mean curvature reaches H_th; it should be H_trig, by Definition 3.17(ii) and (iv); affects nothing. Found by MeanCurvatureFlowDictionary (#34489 at 0df5a34, 2026-12-14, claude fable).
+- **Error** at Example 3.21: the source says the sphere vanishing once its mean curvature reaches H_th is a weak surgery flow; it should be vanish at H_trig, since Definition 3.17(ii) and (iv) require H_trig and |H| > H_th; affects nothing. Found by MeanCurvatureFlowDictionary (#34489 at 6376642, 2026-12-14, claude fable).
 - **Error** at Example 3.21, printed page 16: the source says the sphere that vanishes when its mean curvature reaches the thick curvature is a weak surgery flow; it should be the trigger curvature, by Definition 3.17(ii) and (iv); affects nothing. Found by MeanCurvatureFlowDictionary (#34346 at 7dc0a99, 2026-12-14, claude fable).
 
 ## danilov1978
@@ -10254,6 +10258,7 @@ The explorer's register (to 2026-10-21) holds 15335 more, kept in `errata/explor
 ## HaslhoferKleinerSurgery
 
 - **Gap** at Definition 1.17(2): the source says the source speaks of necks "of curvature H_neck" without defining the phrase; it should be the neck radius is (N − 2)/H_neck, as the proof of Theorem 1.21 uses; affects a stated result. Found by MeanCurvatureFlowDictionary (#34489 at 0df5a34, 2026-12-14, claude fable).
+- **Gap** at Definition 1.17(2): the source says necks "of curvature H_neck" without defining the phrase; it should be that the neck radius is (N − 2)/H_neck up to the neck tolerance; affects a stated result. Found by MeanCurvatureFlowDictionary (#34489 at 6376642, 2026-12-14, claude fable).
 
 ## Hatcher
 
