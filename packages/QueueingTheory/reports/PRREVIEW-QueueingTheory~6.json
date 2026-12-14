@@ -1,0 +1,17 @@
+{
+ "review": {
+  "status": "accepted",
+  "reviewer": "independent-review-PRREVIEW-QueueingTheory~6",
+  "head": "2cee9d6fbe38a16f2050b5b11ab7cef316b693dd",
+  "pr": 3913,
+  "folder": "QueueingTheory",
+  "date": "2026-12-14",
+  "findings": 0,
+  "blocking": 0,
+  "corrections": 3,
+  "format_notes": 3,
+  "notes": "incremental re-review of 130 changed lines since d097e0a: the previous small correction and four format notes accounted for (one repaired, four partly); the changed README passages (new needs lines of 0.1-4.2, the Unicode rewrites of 5.1-6.3, the nonexplosion sentences, the scope paragraph) read against the Lean signatures with computed instances for 5.2, 5.3, 6.2, 6.3; the Lean diff is docstrings only; 5 cross-roadmap citations resolved on main; title and description hold; dependency check 0 problems; the automatic checks fail only on one TeX subscript (format note); elaboration rests on the module's build record at this head (65 sorry warnings only), a rerun was not possible because the package directory of the branch pins was unavailable; sources other than Adan-Resing unreadable as before.",
+  "text": "39a0f770daf2da18",
+  "supplier_gaps": "add"
+ }
+}
