@@ -1,0 +1,17 @@
+{
+ "review": {
+  "status": "accepted",
+  "reviewer": "independent-review-PRREVIEW-AInfCohomology~19",
+  "head": "58e8cbd9fba433dc9e284e34cf1d1965764ed964",
+  "pr": 4629,
+  "folder": "AInfCohomology",
+  "date": "2026-12-14",
+  "findings": 0,
+  "blocking": 0,
+  "corrections": 0,
+  "format_notes": 2,
+  "notes": "incremental re-review of 0 changed lines since 279a23c. Checked: the pull request's title and quoted description against the folder's 22-line change against main and the head (nothing contradicted or unstated); the cited sections of EnhancedDerivedSheaves (E5:spectra-comparison.1 and .2 exist and state what is used; that roadmap changed elsewhere only); the unit titles of AI.2.3 and AI.7.2 that RelativeFarguesFontaine and RefinedTraceMethods now cite (all present); files outside the folder (96 files, all in the pull request's own 87 folders); automatic checks all passed; dependency check 26 roadmaps, 117 edges, 0 problems; Suggested.lean elaborates with six sorry warnings only. Adversarial rows computed for the AI.7.2 Tate unit at X = HZ and the supplier's Tor check. No seeded target lies in changed text. Two format notes carried over from the previous review.",
+  "text": "ea79404c3bf877f4",
+  "supplier_gaps": "add"
+ }
+}
