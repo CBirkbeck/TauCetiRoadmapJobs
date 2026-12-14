@@ -1,0 +1,34 @@
+{
+ "review": {
+  "status": "accepted",
+  "reviewer": "independent-review-PRREVIEW-AutomorphicSpectralTheory~35",
+  "head": "7a67de5b983bdef41cd98a8ffef677b2f4adbbbf",
+  "pr": 3027,
+  "folder": "AutomorphicSpectralTheory",
+  "date": "2026-12-13",
+  "findings": 0,
+  "blocking": 0,
+  "corrections": 1,
+  "format_notes": 8,
+  "notes": "incremental re-review of 58 changed lines since 9b33c79. Checked: the seven replaced citations (AL.3.10.1 to AutomorphicLFunctionsAndLocalFactors AL.0.6.1; AL.1.5.3 to AnalyticNumberTheoryPartI 2.3a) resolved on main and at this head, with 11 supplier citations of the changed passages opened; the Checks of 1.15c recomputed against 2.3a (conductor-4 character W=1, norm-character and algebraic twists); the volume q^(g-1) on the projective line; previous C02 repaired, previous C01 deferred (D01 stands), five format notes carried. None of the seeded sample falls in the changed passages. Automatic checks all passed; dependency check 0 problems; Suggested.lean elaborates with two sorry warnings only. PROGRESS.md and STATUS.md are main's. Live description read: one small correction.",
+  "deferred": [
+   {
+    "id": "D01",
+    "severity": "",
+    "title": "C01: the description's bullet \"`Suggested.lean` of the general roadmaps changes only in these: …\" has to name this folder's Lean change, and no `description.md` can carry it.",
+    "where": "the pull request description, once room is made under its 48,490-character limit",
+    "raised": "PRREVIEW-AutomorphicSpectralTheory~34"
+   }
+  ],
+  "text": "1bbe4050747edad1",
+  "supplier_gaps": "add",
+  "carried": {
+   "from": "7a67de5b983bdef41cd98a8ffef677b2f4adbbbf",
+   "head": "7a67de5b983bdef41cd98a8ffef677b2f4adbbbf",
+   "findings": 1,
+   "lines": 0,
+   "folders": [],
+   "corrections": true
+  }
+ }
+}
