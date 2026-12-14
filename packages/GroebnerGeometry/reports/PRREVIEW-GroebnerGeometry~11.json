@@ -1,0 +1,17 @@
+{
+ "review": {
+  "status": "accepted",
+  "reviewer": "independent-review-PRREVIEW-GroebnerGeometry~11",
+  "head": "51d19a13968bffbd86f960502e51c5e72a163d87",
+  "pr": 6142,
+  "folder": "GroebnerGeometry",
+  "date": "2026-12-14",
+  "findings": 0,
+  "blocking": 0,
+  "corrections": 0,
+  "format_notes": 2,
+  "notes": "review of the change against main: 23 changed lines since 3e2502f. Checked the new section 1.12 (monic base change) by hand with computed instances (Z to F_2, the zero ring, a non-monic control), its proof route, its Check, and its two library inputs at the pin; the pinned Tau Ceti proves it only for injective maps, so no duplication. The scope line's consumer citation resolved at this head. Seeded sample targets all lie in untouched, unaffected text; section 1.12 cites no source. Dependency check 0 problems; Suggested.lean (unchanged) elaborates with 11 sorry warnings only; every automatic check passed, none set aside. Pull request text agrees with the head. Two format notes.",
+  "text": "3b3fc03ee014554d",
+  "supplier_gaps": "add"
+ }
+}
