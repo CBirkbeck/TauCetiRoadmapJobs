@@ -1,0 +1,17 @@
+{
+ "review": {
+  "status": "needs_changes",
+  "reviewer": "independent-review-PRREVIEW-PadicHodgeTheory~37",
+  "head": "cd24a3c9625f57bd1f6afcabb0fc9efc43360b42",
+  "pr": 4629,
+  "folder": "PadicHodgeTheory",
+  "date": "2026-12-15",
+  "findings": 2,
+  "blocking": 2,
+  "corrections": 4,
+  "format_notes": 0,
+  "notes": "review of the change against main: 16 changed lines since 72435ad. Checked the added §4.7 (statement, route, three Checks) and the three added list lines (lines 936, 1539, 1621) against §§4.4 and 4.6, ReductiveGroups Layers 2–5, AdmissiblePairsAndPadicHodgeStructures §3.3 and its Conventions, Serre 1979 §§1.1–1.3 (Théorème 1, p. 158) and the pinned Tau Ceti derived-group, commutative-unipotent and Jordan-factor modules. Findings: the route's step Lie(DG) = [𝔤,𝔤] is credited to ReductiveGroups Layers 2–5, which do not state it (R01); its p-adic Lie group inputs and Sen's Lie-algebra theorem are cited nowhere, though AdelicAlgebraicGroups §4.2, NoncommutativeAndEquivariantIwasawa §0.13a and ReductiveGroupsPartII §RG2.0.2 state the former (R02). The seeded sample outside the change was not checked (review of the change). Automatic checks all passed; dependency check 27 roadmaps, 135 edges, 0 problems; Suggested.lean elaborates with one sorry warning; no layer or item of the merge-base README removed.",
+  "text": "33f7ad8001a4dae3",
+  "supplier_gaps": "add"
+ }
+}

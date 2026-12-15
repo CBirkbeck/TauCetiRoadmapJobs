@@ -53,3 +53,70 @@ licence_class = "open-repository"
 status = "certified"
 accessed = "2026-12-10"
 cited_for = ["8.4"]
+
+[[source]]
+id = "Serre79"
+authors = ["Jean-Pierre Serre"]
+title = "Groupes algébriques associés aux modules de Hodge–Tate"
+year = 1979
+venue = "Astérisque 65 (1979), 155–188"
+locator_scheme = "theorem"
+locator = "§1.1, p. 156; §1.3, Théorème 1, p. 158"
+url = "https://www.numdam.org/item/AST_1979__65__155_0.pdf"
+fetched_from = "https://www.numdam.org/item/AST_1979__65__155_0.pdf"
+fetched_at = "2026-12-15T02:35:30Z"
+sha256 = "51ee4c28314e68d4456900cba2f463f9d7c2404a6d7b2595d16ff9738626401b"
+licence_class = "open-repository"
+status = "certified"
+accessed = "2026-12-15"
+cited_for = ["4.7"]
+
+[[source]]
+id = "Fontaine04"
+authors = ["Jean-Marc Fontaine"]
+title = "Arithmétique des représentations galoisiennes p-adiques"
+year = 2004
+venue = "Astérisque 295 (2004), 1–115"
+locator_scheme = "section"
+locator = "§4.4, remark after Lemma 4.4, p. 78"
+url = "https://www.numdam.org/item/AST_2004__295__1_0.pdf"
+fetched_from = "https://www.numdam.org/item/AST_2004__295__1_0.pdf"
+fetched_at = "2026-12-15T02:35:34Z"
+sha256 = "a9dd9aeecf4fb0cb6f53d925096b4f30935806acdbccc54e00ae6422a408b68b"
+licence_class = "open-repository"
+status = "certified"
+accessed = "2026-12-15"
+cited_for = ["4.4", "4.7"]
+
+[[source]]
+id = "milne"
+authors = ["J. S. Milne"]
+title = "Algebraic Groups: The Theory of Group Schemes of Finite Type over a Field"
+year = 2017
+locator_scheme = "theorem"
+locator = "Corollary 16.15, p. 329; Proposition 3.50, p. 80"
+url = "https://www.jmilne.org/math/Books/iAG2017.pdf"
+fetched_from = "https://www.jmilne.org/math/Books/iAG2017.pdf"
+fetched_at = "2026-12-15T02:35:55Z"
+sha256 = "503f1a7d511632af05541c52fb2bf6fc36f5a75b0323f2f9110f03dcce11fd67"
+licence_class = "open-repository"
+status = "certified"
+accessed = "2026-12-15"
+cited_for = ["4.7", "Exact supplier contracts"]
+
+[[source]]
+id = "MilneLAG"
+authors = ["J. S. Milne"]
+title = "Lie Algebras, Algebraic Groups, and Lie Groups"
+year = 2013
+version_note = "Version 2.00 (2013) of the course notes; page numbers are those printed in it."
+locator_scheme = "theorem"
+locator = "Chapter II, Corollary 3.35, p. 130 (version 2.00)"
+url = "https://www.jmilne.org/math/CourseNotes/LAG.pdf"
+fetched_from = "https://www.jmilne.org/math/CourseNotes/LAG.pdf"
+fetched_at = "2026-12-15T02:35:59Z"
+sha256 = "05c64b4c07d419fb67094d446167be4ec98f1e1bdccd9f066c7903d991d2815a"
+licence_class = "open-repository"
+status = "certified"
+accessed = "2026-12-15"
+cited_for = ["4.7"]
