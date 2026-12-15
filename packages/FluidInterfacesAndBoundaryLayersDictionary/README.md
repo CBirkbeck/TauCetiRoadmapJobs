@@ -15,8 +15,8 @@ singularity formation and boundary-layer justification are for the roadmaps that
 
 Its headline theorems are these.
 
-1. **Solenoidal fields on Lipschitz domains.** If Ω ⊆ ℝ^d is a bounded connected Lipschitz domain
-   and 1 < p < ∞, the closure of the smooth compactly supported divergence-free fields in Lᵖ(Ω) is
+1. **Solenoidal fields on Lipschitz domains.** If Ω ⊆ ℝ^d is a bounded Lipschitz domain and
+   1 < p < ∞, the closure of the smooth compactly supported divergence-free fields in Lᵖ(Ω) is
    the space of fields u ∈ Lᵖ(Ω)^d with ∫_Ω u·∇φ = 0 for every test function φ on ℝ^d. On a slit
    disc the two spaces differ.
 2. **The Stokes operator on an open set.** For every open Ω ⊆ ℝ^d, let V(Ω) be the closure of the
@@ -24,7 +24,7 @@ Its headline theorems are these.
    u ∈ V(Ω) and ∫ ∇u : ∇v = −∫ f·v for every v ∈ V(Ω) is self-adjoint and nonpositive, and every
    λ > 0 lies in its resolvent set. No regularity of Ω is assumed. On Ω = ℝ^d, A is the Laplacian
    on H²_σ, the generator of the whole-space Stokes semigroup at unit viscosity.
-3. **The generalized SQG kernel.** For 0 < α < 1/2 and a real Schwartz function θ on ℝ², the
+3. **The generalized SQG kernel.** For 0 ≤ α < 1/2 and a real Schwartz function θ on ℝ², the
    velocity u = −∇^⊥(−Δ)^(−1+α)θ defined by its Fourier symbol is
    C_α ∫ (x − y)^⊥ |x − y|^(−2−2α) θ(y) dy with C_α = 4^α Γ(1 + α)/(2π Γ(1 − α)), and
    C₀ = C_(1/2) = 1/(2π).
@@ -203,10 +203,15 @@ GeometricMeasureTheory §6.2; EllipticSystemsAndElasticity §2.3 and §3.1; §1.
   W^(1,p); div φ_k is a mean-zero test function tending to 0 in Lᵖ, and with Bogovskiĭ's operator
   B of EllipticSystemsAndElasticity §2.3, φ_k − B div φ_k ∈ C^∞_(c,σ)(Ω) and
   ‖B div φ_k‖_(W^(1,p)) ≤ C‖div φ_k‖_p → 0.
-- **Headline** (`solenoidalClosure_eq_solenoidalLp_of_isLipschitzDomain`). On a bounded connected
+- **Headline** (`solenoidalClosure_eq_solenoidalLp_of_isLipschitzDomain`). On a bounded
   Lipschitz domain Ω (PDE §1.6, `Set.IsLipschitzDomain`) and for 1 < p < ∞, L^p_σ(Ω) is the
   no-penetration subspace of Lᵖ(Ω)^d: `solenoidalClosure` for the restriction of Lebesgue measure to
-  Ω equals `TauCeti.solenoidalLp` for that measure. Route: a w ∈ L^(p′)(Ω)^d annihilating
+  Ω equals `TauCeti.solenoidalLp` for that measure. Route: Ω has finitely many connected
+  components, with pairwise disjoint closures, each a Lipschitz domain with the charts of Ω, since
+  in a chart cylinder shrunk until the graph stays inside it Ω is the connected region above the
+  graph; a cutoff equal to 1 near one closure and 0 near the others shows that a field satisfies
+  the condition exactly when its restriction to each component does, so both spaces are the direct
+  sums over the components and Ω may be taken connected. Then a w ∈ L^(p′)(Ω)^d annihilating
   C^∞_(c,σ)(Ω) annihilates the divergence-free part of W^(1,p)_0(Ω)^d by the density above, so de
   Rham's theorem of EllipticSystemsAndElasticity §3.1 gives w = ∇q with q ∈ W^(1,p′)(Ω); PDE §1.6's
   extension operator and mollification approximate q in W^(1,p′)(Ω) by restrictions of C_c^∞(ℝ^d)
@@ -312,7 +317,7 @@ Let U ⊆ ℝ_t × ℝ^d_x be open and f ∈ L¹_loc(U)^d a force.
   no-penetration condition of §1.2 for almost every t (DEJ24, (3.1)–(3.2), p. 18). The walls
   enter only through this condition, since the test fields of the two forms have compact support
   in U.
-- A stationary solution is one with v and p independent of t on U = ℝ × Ω; equivalently the
+- A stationary solution is one with v, p and f independent of t on U = ℝ × Ω; equivalently the
   identities hold on Ω with spatial test fields.
 
 The sign of the momentum term is fixed by integrating ∂_t v + div(v ⊗ v) + ∇p = f against φ.
@@ -320,8 +325,10 @@ The sign of the momentum term is fixed by integrating ∂_t v + div(v ⊗ v) + �
 *Needs:* IncompressibleFluids Conventions and §1.1; §1.2; §2.2 and §3.2, used by a Check only.
 
 - Restriction to an open subset of U, translation in space and time, and rotation of space map
-  solutions on U to solutions on the image of U; for Ω in a periodic slab the isometries of the slab
-  (§1.1) take the place of translations and rotations of space.
+  solutions on U to solutions on the image of U, with the force moved in the same way as the
+  velocity (a rotation R sends v, p and f to R v(t, R⁻¹x), p(t, R⁻¹x) and R f(t, R⁻¹x)); for Ω in a
+  periodic slab the isometries of the slab (§1.1) take the place of translations and rotations of
+  space.
 
 **Checks.**
 
@@ -331,8 +338,12 @@ The sign of the momentum term is fixed by integrating ∂_t v + div(v ⊗ v) + �
 - A velocity–pressure solution is a pressure-free solution: divergence-free test fields
   annihilate the pressure term.
 - Galilean invariance on U = ℝ × ℝ^d: for c ∈ ℝ^d, (v(t, x − ct) + c, p(t, x − ct)) is again a
-  solution.
-- Stationary shears (§2.2) and flat vortex sheets (§3.2) are solutions with constant pressure.
+  solution, with the force f(t, x − ct). For a force kept fixed it need not be: v = (t x₂², 0) and
+  p = 0 solve the equations with f = x₂²e₁, the image for c = e₂ solves them with (x₂ − t)²e₁, and
+  the two forces differ by t(t − 2x₂)e₁, whose curl 2t is not zero for t ≠ 0, so no choice of
+  pressure makes the image a solution with force f.
+- Stationary shears (§2.2) and flat vortex sheets (§3.2) are solutions with f = 0 and constant
+  pressure.
   The flat sheet lies in no Lᵖ(ℝ^d), p < ∞, which is why the class is L²_loc.
 
 ### 2.2 Shear flows
@@ -427,7 +438,9 @@ PDE §3.1 (Weyl's lemma and Liouville's theorem), for the first Check; Tau Ceti
 `TauCeti.WeaklyHarmonicOn.exists_harmonicOnNhd_ae_eq`; Mathlib
 `InnerProductSpace.bounded_harmonic_on_complex_plane_is_constant`.
 
-- On ℝ², K₂ ⋆ w is a velocity of w, with no data.
+- On ℝ², K₂ ⋆ w is a velocity of w, with no data. IncompressibleFluids §6.2 makes it bounded and
+  solenoidal with vorticity w, and it tends to 0 at infinity: for 0 < r < R,
+  |K₂ ⋆ w(x)| ≤ r‖w‖_∞ + (2πr)⁻¹∫_(B_R(x)) |w| + ‖w‖₁/(2πR), and ∫_(B_R(x)) |w| → 0 as |x| → ∞.
 - On the half-plane {x₂ > 0}, the restriction of K₂ ⋆ w̃, with w̃ the odd reflection of w across
   {x₂ = 0}, is a velocity of w (Zla26, (1.2), p. 1).
 - On a bounded Ω, ∇^⊥ψ with ψ ∈ W^(1,2)_0(Ω) the weak solution of Δψ = w of PDE §4.2 is a velocity
@@ -514,7 +527,7 @@ every ball B, u bounded, p ∈ L²_loc, and p(x) → β as |x| → ∞ for some 
 *The Stokes operator in X on a bounded open set.* For bounded Ω and X one of L^p_σ(Ω) with
 2 ≤ p < ∞, L^∞_σ(Ω), C_(0,σ)(Ω), the Stokes operator A_X is the part of A in X: its domain is
 {u ∈ D(A) ∩ X : Au ∈ X}. For L^∞_σ(Ω) the domain lies in L^∞_σ(Ω) ∩ L²_σ(Ω), which on bounded
-connected Lipschitz domains is L^∞_σ(Ω) by §1.2.
+Lipschitz domains is L^∞_σ(Ω) by §1.2.
 
 *Remarks, cited and not stated.* GS26 proves the L^∞ resolvent estimate in every sector
 |arg λ| < π − θ for bounded C¹ domains with d ≥ 3 and bounded Lipschitz domains with d = 2
@@ -755,7 +768,8 @@ p. 25).
 
 *Needs:* IncompressibleFluids §6.1 and §6.2; RieszPotentialTheory §1.2; §2.3; Mathlib
 `AddCircle.fourierCoeff`, `UnitAddTorus.mFourierCoeff`, `UnitAddTorus`, `SchwartzMap`, `Real.Gamma`,
-`Orientation.rightAngleRotation` and the Fourier transform `𝓕` with its inverse `𝓕⁻`.
+`Orientation.rightAngleRotation`, the Fourier transform `𝓕` with its inverse `𝓕⁻`, and
+`MeasureTheory.tendsto_integral_filter_of_dominated_convergence` for the case α = 0.
 
 - Each law is linear in θ and divergence-free. The plane laws commute with translations and
   rotations (u of θ ∘ R⁻¹ is R u ∘ R⁻¹), the torus law with translations and with the rotations R
@@ -764,10 +778,14 @@ p. 25).
   of the reflected disc, of speed (π/4)/(2π · 2h) = 1/(16h), which changes under vertical
   translation.
 - **Headline** (`inner_gsqgKernelVelocity_eq_fourierInv`). On real Schwartz θ and for
-  0 < α < 1/2 the Fourier law equals the kernel law: for every x and w, ⟨u(x), w⟩ for the kernel
-  law is the inverse Fourier transform at x of −2πi ⟨Jξ, w⟩ (2π|ξ|)^(−2+2α) θ̂(ξ). Route: by
-  RieszPotentialTheory §1.2 with n = 2 and s = 2 − 2α, (−Δ)^(−1+α) has kernel c|x|^(−2α) with
-  c = Γ(α)/(π 4^(1−α) Γ(1 − α)), and −J∇(c|x|^(−2α)) = 2αc x^⊥ |x|^(−2−2α), so C_α = 2αc.
+  0 ≤ α < 1/2 the Fourier law equals the kernel law: for every x and w, ⟨u(x), w⟩ for the kernel
+  law is the inverse Fourier transform at x of −2πi ⟨Jξ, w⟩ (2π|ξ|)^(−2+2α) θ̂(ξ). Route: for
+  α > 0, by RieszPotentialTheory §1.2 with n = 2 and s = 2 − 2α, (−Δ)^(−1+α) has kernel
+  c|x|^(−2α) with c = Γ(α)/(π 4^(1−α) Γ(1 − α)), and −J∇(c|x|^(−2α)) = 2αc x^⊥ |x|^(−2−2α), so
+  C_α = 2αc. At α = 0, which that section excludes (s = n), let α → 0⁺ on both sides: for
+  α ≤ 1/4 the kernel integrand is at most a constant times |θ(y)|(1 + |x − y|^(−3/2)) and the
+  Fourier integrand at most a constant times (1 + |ξ|^(−1))|θ̂(ξ)|, both integrable, so dominated
+  convergence applies, and C_α → C₀.
 - The kernel law maps L¹ ∩ L^∞ into bounded continuous fields.
 
 **Checks.**
@@ -969,7 +987,7 @@ an assumption (WW24, (2.3a), p. 5).
 **Checks.**
 
 - Constant vorticity: ψ = −cY − ω₀Y²/2 has velocity (−c − ω₀Y, 0), −Δψ = ω₀ and γ ≡ ω₀.
-- For a shear (U(Y), 0) with U continuous and nowhere zero, ψ is strictly monotone in Y, and
+- For a shear (U(Y), 0) with U of class C¹ and nowhere zero, ψ is strictly monotone in Y, and
   γ = −U′ ∘ Y(ψ) on the range of ψ is a vorticity function.
 - With Γ′ = γ, (u, p) with p = −|∇ψ|²/2 − Γ(ψ) + const solves the steady Euler equations, since
   (u·∇)u = ∇(|u|²/2) + γ(ψ)∇ψ for u = (ψ_Y, −ψ_X).
@@ -994,9 +1012,9 @@ asymptotic surface (Conventions).
 
 - The laminar flow ψ = c(Y − h) under the flat surface Y = h has |∇ψ|² = c² and satisfies the
   condition with Q = c²/2 + gh, which is Q′ = c²/2 in WW24's form (WW24, p. 8).
-- For a flow with a vorticity function, p + |∇ψ|²/2 + gY + Γ(ψ) is constant on D (§6.1 with
-  gravity); on S, where ψ is constant, the pressure equals a constant atmospheric pressure
-  exactly when the condition holds with σ = 0.
+- For a flow with a vorticity function on a connected D, p + |∇ψ|²/2 + gY + Γ(ψ) is constant on
+  D (§6.1 with gravity); on S, where ψ is constant, the pressure equals a constant atmospheric
+  pressure exactly when the condition holds with σ = 0.
 - Adding a constant s to ψ (with γ replaced by γ(· − s)) leaves Q unchanged; translating the flow
   vertically by a changes Q by ga.
 
@@ -1045,8 +1063,8 @@ vorticity ω, in DdPMW26's coordinates (surface at height 0, bed at −d),
 
 **Checks.**
 
-- The laminar flow with flat surface is a solitary wave: −Ψ_S″ = ω, and Ψ_S(0) = 0 makes the
-  surface a streamline.
+- The laminar flow with flat surface is a solitary wave. For constant vorticity ω, in DdPMW26's
+  coordinates, −Ψ_S″ = ω, and Ψ_S(0) = 0 makes the surface a streamline.
 - In DdPMW26's normalisation c = d = 1 the Bernoulli condition at the flat surface at infinity
   gives Q = |∇Ψ_S(0)|²/2 = 1/2 in their coordinates, and the bed value is
   Ψ_S(−1) = 1 − ω/2, which is DdPMW26's β, so m = ω/2 − 1.
@@ -1282,7 +1300,8 @@ Boundaries with other roadmaps:
 - `AddCircle`, `UnitAddTorus`, `IsZLattice` (§1.1, §4.1).
 - `AddCircle.fourierCoeff`, `UnitAddTorus.mFourierCoeff`, `SchwartzMap`, the Fourier transform
   `FourierTransform.fourier` (written `𝓕`) and its inverse `FourierTransformInv.fourierInv`
-  (written `𝓕⁻`), and `Real.Gamma` (§4.1). Mathlib's Fourier multipliers need a
+  (written `𝓕⁻`), `Real.Gamma` and `MeasureTheory.tendsto_integral_filter_of_dominated_convergence`
+  (§4.1). Mathlib's Fourier multipliers need a
   symbol of temperate growth, which |ξ|^(−2+2α) is not at 0, so the plane law is stated through
   the inverse transform of an integrable function.
 - `Metric.hausdorffDist` (§4.2, §6.4); `Metric.infEDist` (§5.3); `iteratedDeriv` and

@@ -29,16 +29,16 @@ The roadmap is a dictionary: most of its sections define the objects in which re
 incompressible flow at walls and interfaces states its theorems, and it states no theorem of the
 papers it cites. Its headline theorems are the four results below, each statable at the pins.
 
-* Layer 1 (§1.2): on a bounded connected Lipschitz domain and for `1 < p < ∞`, the closure of the
+* Layer 1 (§1.2): on a bounded Lipschitz domain and for `1 < p < ∞`, the closure of the
   solenoidal test fields in `Lᵖ(Ω)` is the subspace of fields satisfying the no-penetration
   condition.
 * Layer 2 (§2.4): on every open set the L² Stokes operator with no-slip condition, the operator of
   the Dirichlet form on the closure of the solenoidal test fields in `W^(1,2)`, is self-adjoint and
   nonpositive with every positive real in its resolvent set; on the whole space it is the generator
   of Tau Ceti's Stokes semigroup at unit viscosity.
-* Layer 4 (§4.1): for `0 < α < 1/2` and a real Schwartz function on an oriented Euclidean plane, the
+* Layer 4 (§4.1): for `0 ≤ α < 1/2` and a real Schwartz function on an oriented Euclidean plane, the
   generalized SQG velocity given by its Fourier symbol is the kernel integral with the constant
-  `C_α = 4^α Γ(1 + α) / (2π Γ(1 − α))`.
+  `C_α = 4^α Γ(1 + α) / (2π Γ(1 − α))`; at `α = 0` this is the Biot–Savart law.
 * Layer 7 (§7.3): the Blasius similarity field of a `C³` function is divergence-free and solves
   the stationary Prandtl equations with constant pressure exactly when `f‴ + f f″/2 = 0` on
   `(0, ∞)`.
@@ -79,16 +79,17 @@ noncomputable abbrev solenoidalClosure (ν : Measure E) [IsFiniteMeasureOnCompac
   ((TestFunction.solenoidalSubmodule Ω).map
     (TestFunction.ambientToLp ℝ p ν : 𝓓(Ω, E) →L[ℝ] Lp E p ν).toLinearMap).topologicalClosure
 
-/-- **Solenoidal fields on a Lipschitz domain.** On a bounded connected Lipschitz domain `Ω` and
-for `1 < p < ∞`, the closure of the solenoidal test fields in `Lᵖ(Ω)` is the space of `Lᵖ` fields
-on `Ω` satisfying the no-penetration condition `∫_Ω u · ∇φ = 0` for every test function `φ` on the
-whole space. The route is the density of solenoidal test fields in the divergence-free part of
-`W^(1,p)_0(Ω)` by Bogovskiĭ's operator, then de Rham's theorem and the extension operator of a
-Lipschitz domain. -/
+/-- **Solenoidal fields on a Lipschitz domain.** On a bounded Lipschitz domain `Ω` and for
+`1 < p < ∞`, the closure of the solenoidal test fields in `Lᵖ(Ω)` is the space of `Lᵖ` fields on
+`Ω` satisfying the no-penetration condition `∫_Ω u · ∇φ = 0` for every test function `φ` on the
+whole space. Both spaces split over the finitely many connected components of `Ω`, whose closures
+are disjoint, so the route treats a connected `Ω`: the density of solenoidal test fields in the
+divergence-free part of `W^(1,p)_0(Ω)` by Bogovskiĭ's operator, then de Rham's theorem and the
+extension operator of a Lipschitz domain. -/
 theorem solenoidalClosure_eq_solenoidalLp_of_isLipschitzDomain
     {E' : Type*} [NormedAddCommGroup E'] [NormedSpace ℝ E'] {p : ℝ≥0∞} [Fact (1 ≤ p)]
     (hp₁ : 1 < p) (hp : p ≠ ∞) {Ω : Opens E} (hbdd : Bornology.IsBounded (Ω : Set E))
-    (hconn : IsConnected (Ω : Set E)) (hLip : (Ω : Set E).IsLipschitzDomain E') :
+    (hLip : (Ω : Set E).IsLipschitzDomain E') :
     solenoidalClosure (volume.restrict (Ω : Set E)) p Ω =
       (TauCeti.solenoidalLp E p (volume.restrict (Ω : Set E))).toSubmodule := by
   sorry
@@ -173,14 +174,15 @@ noncomputable def gsqgKernelVelocity (o : Orientation ℝ F (Fin 2)) (α : ℝ) 
     F :=
   gsqgConstant α • ∫ y, (θ y * ‖x - y‖ ^ (-2 - 2 * α)) • o.rightAngleRotation (x - y)
 
-/-- **The generalized SQG kernel.** For `0 < α < 1/2` and a real Schwartz function `θ` on an
+/-- **The generalized SQG kernel.** For `0 ≤ α < 1/2` and a real Schwartz function `θ` on an
 oriented Euclidean plane, the velocity `u = −∇^⊥(−Δ)^(−1+α) θ`, defined by its Fourier symbol
 `ξ ↦ −2πi Jξ (2π|ξ|)^(−2+2α)` with `J` the rotation by a right angle, is the kernel law with the
 constant `C_α`: each component `⟪u(x), w⟫` is the inverse Fourier transform of the symbol's `w`
-component times `θ̂`. The route is the Fourier transform of the Riesz kernel `|x|^(−2α)`
-(Zlatoš 2023, (1.3), drops the constant). -/
+component times `θ̂`. For `α > 0` the route is the Fourier transform of the Riesz kernel
+`|x|^(−2α)` (Zlatoš 2023, (1.3), drops the constant); the case `α = 0`, the Biot–Savart law, follows
+by letting `α → 0⁺` on both sides with dominated convergence. -/
 theorem inner_gsqgKernelVelocity_eq_fourierInv (o : Orientation ℝ F (Fin 2)) {α : ℝ}
-    (hα₀ : 0 < α) (hα₁ : α < 1 / 2) (θ : 𝓢(F, ℝ)) (x w : F) :
+    (hα₀ : 0 ≤ α) (hα₁ : α < 1 / 2) (θ : 𝓢(F, ℝ)) (x w : F) :
     ((⟪gsqgKernelVelocity o α θ x, w⟫_ℝ : ℝ) : ℂ) =
       𝓕⁻ (fun ξ : F => ((-2 * π * ⟪o.rightAngleRotation ξ, w⟫_ℝ *
           (2 * π * ‖ξ‖) ^ (-2 + 2 * α) : ℝ) : ℂ) * Complex.I *
