@@ -1,0 +1,17 @@
+{
+ "review": {
+  "status": "needs_changes",
+  "reviewer": "independent-review-PRREVIEW-HigherRecursionTheory~2",
+  "head": "d84410cd827a0302dc9a6fb70b7b5ac67b76e1dd",
+  "pr": 5919,
+  "folder": "HigherRecursionTheory",
+  "date": "2026-12-15",
+  "findings": 1,
+  "blocking": 1,
+  "corrections": 1,
+  "format_notes": 1,
+  "notes": "Full re-review. All findings and corrections of the previous review are repaired. One finding (P2): the join of reals of section 0.1 is already owned by TypeTwoComputability section 0.1 on main and is not cited. Seeded sample of 15 targets and 78 source locators checked against Montalban, Marks, Marker and both Moschovakis texts; Sacks and Nadel not readable. Suggested.lean elaborates with 33 sorry warnings only; one-tactic probe closes none; dependency check 0 problems; one automatic check (the words 'so far' in section 6.3) set aside as a false positive.",
+  "text": "fcf4eea19448dda2",
+  "supplier_gaps": "add"
+ }
+}
