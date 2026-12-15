@@ -1,0 +1,27 @@
+{
+ "review": {
+  "status": "accepted",
+  "reviewer": "independent-review-PRREVIEW-EffectiveClassNumbers~12",
+  "head": "161049f40e2854650e93cc773ccc3011e5e21c54",
+  "pr": 4629,
+  "folder": "EffectiveClassNumbers",
+  "date": "2026-12-15",
+  "findings": 0,
+  "blocking": 0,
+  "corrections": 1,
+  "format_notes": 2,
+  "notes": "incremental re-review of 0 changed lines since 279a23c; this round checks the pull request's title and description against the head. Folder unchanged; against main one citation (2.6 tail bound, EllipticCurves 3.4). Checked: the description's sentences bearing on this folder (88 READMEs, EllipticCurves 3 -> 6, EllipticCurveModularity R29.1 -> 4 and R29.3 -> 5, the general sentence on single-section citations, which lines 649 and 1173 contradict: C01); EllipticCurves 3.4, EllipticCurveModularity R29.3.5 and R29.6 resolved at the head; the Hasse inequality opened at the Tau Ceti pin; the tail bound's inputs recomputed (a_p of E37 at 15 primes, tau(n) <= 2 sqrt n to 5000, the majorant at N = 5077, r = 3, B = 50); dependency check 0 problems; Suggested.lean elaborates with ten sorry warnings only; automatic checks pass except the outside-folder rule on the pull request's own other folders, set aside. No seeded sample target lies in a changed passage. One small correction and two format notes, none blocking.",
+  "text": "4c842a802795243f",
+  "supplier_gaps": "add",
+  "carried": {
+   "from": "161049f40e2854650e93cc773ccc3011e5e21c54",
+   "head": "d838378c6aa3b77fe507c9bf14afe28cab3eebdb",
+   "findings": 1,
+   "lines": 4,
+   "folders": [
+    "EffectiveClassNumbers"
+   ],
+   "corrections": true
+  }
+ }
+}
