@@ -7332,36 +7332,6 @@
  ],
  "gaps": [
   {
-   "slug": "barrelled-banach-steinhaus",
-   "supplier": "LocallyAnalyticDistributions",
-   "section": "§0.0",
-   "needs": "For nonarchimedean locally convex E-spaces, the comparison of barrelledness in the lattice sense (every closed O_E-lattice is open) with Mathlib's BarrelledSpace over E and of lattice-sense pointwise boundedness and equicontinuity with the hypothesis and conclusion of PolynormableSpace.banach_steinhaus, together with the barrelledness of compact-type spaces and of locally convex inductive limits of barrelled spaces; Banach and Fréchet barrelledness and Banach–Steinhaus itself are Mathlib's."
-  },
-  {
-   "slug": "compact-type-tensor",
-   "supplier": "LocallyAnalyticDistributions",
-   "section": "§0.0",
-   "needs": "For spaces of compact type over a finite extension of ℚ_p, the completed tensor product of §0.0's compact-type tensor comparison is functorial in each variable and exact in each variable on strict short exact sequences of spaces of compact type, equivalently completed projective tensor product with a nuclear Fréchet space is exact on strict short exact sequences of nuclear Fréchet spaces."
-  },
-  {
-   "slug": "generic-principal-series-finite-coefficients",
-   "supplier": "SmoothRepresentationsOfLocalGroups",
-   "section": "SR.3.1",
-   "needs": "Over a field E of characteristic zero, for GL_n(L) and smooth φ with φ_iφ_j⁻¹ ∉ {1, |·|_L}, the unnormalised induction from B⁻ of φη is absolutely irreducible with End = E and isomorphic to the induction of w(φ)η for every w by E-rational intertwining isomorphisms."
-  },
-  {
-   "slug": "principal-series-jacquet-finite-coefficients",
-   "supplier": "SmoothRepresentationsOfLocalGroups",
-   "section": "SR.2.2",
-   "needs": "Over a field E of characteristic zero and for generic φ, the unnormalised N⁻-Jacquet module of (Ind_{B⁻} φη)^∞ is ⊕_{w∈S_n} w(φ)η with pairwise distinct characters, and the upper N-Jacquet module is ⊕_w w(φ)ηδ_B."
-  },
-  {
-   "slug": "finite-length-finite-coefficients",
-   "supplier": "SmoothRepresentationsOfLocalGroups",
-   "section": "SR.3.1",
-   "needs": "Over a finite extension E of ℚ_p, smooth parabolic induction of an admissible finite-length representation of a Levi has finite length, compatibly with extension of scalars to ℂ along an embedding E ↪ ℂ."
-  },
-  {
    "slug": "ordered-character-map",
    "supplier": "SmoothRepresentationsOfLocalGroups",
    "section": "SR.3.2",

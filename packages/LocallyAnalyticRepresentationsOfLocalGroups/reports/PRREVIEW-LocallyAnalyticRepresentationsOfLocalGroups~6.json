@@ -1,0 +1,31 @@
+{
+ "review": {
+  "status": "accepted",
+  "reviewer": "independent-review-PRREVIEW-LocallyAnalyticRepresentationsOfLocalGroups~6",
+  "head": "63d529e31b44cc0e3cf1baf42354bfa49a0857ab",
+  "pr": 4856,
+  "folder": "LocallyAnalyticRepresentationsOfLocalGroups",
+  "date": "2026-12-15",
+  "findings": 0,
+  "blocking": 0,
+  "corrections": 2,
+  "format_notes": 0,
+  "notes": "incremental re-review of 2 changed lines since 0383a67. Checked: the changed scope bullet against ArithmeticLocallySymmetricSpaces ALS.4.5 and ALS.4.14 at this head (hypotheses read, GL_2 and SL_2 values recomputed); the previous small correction is repaired. The pull request's title and full live description read against the folder's change and the head (51 README and 12 Lean files counted): nothing contradicted, but the prose never names this roadmap or the gap it closes (C01). Six supplier gaps inherited from main stay declared (C02, not blocking). Automatic checks passed for the folder; depcheck 0 problems, no UPWARD or CYCLE; lake env lean on Suggested.lean exits 0 with no output (no declarations). The seeded sample lies in untouched text.",
+  "text": "50d4a38de3c70917",
+  "supplier_gaps": "add",
+  "carried": {
+   "from": "63d529e31b44cc0e3cf1baf42354bfa49a0857ab",
+   "head": "3c041af5586554a2a07c8d6c1ca503e60448fa28",
+   "findings": 2,
+   "lines": 66,
+   "folders": [
+    "LocallyAnalyticRepresentationsOfLocalGroups"
+   ],
+   "corrections": true
+  },
+  "rewrote": {
+   "from": "70fd0398e46e7fcc",
+   "to": "ee162f99663d6d88"
+  }
+ }
+}
