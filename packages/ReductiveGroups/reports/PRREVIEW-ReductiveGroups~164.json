@@ -1,0 +1,34 @@
+{
+ "review": {
+  "status": "accepted",
+  "reviewer": "independent-review-PRREVIEW-ReductiveGroups~164",
+  "head": "ca49325b73059a4cf725761ff5ff2d4d12943604",
+  "pr": 6318,
+  "folder": "ReductiveGroups",
+  "date": "2026-12-15",
+  "findings": 0,
+  "blocking": 0,
+  "corrections": 1,
+  "format_notes": 3,
+  "notes": "incremental re-review of 6 changed lines since 1664d81: the repair of the previous C02 (the Needs line of §9D.10 and the contract From SchemeAndStackFoundations now cite §2.3) checked against SchemeAndStackFoundations §2.3 on main, which states the connecting map and the exact sequence of pointed sets the route uses; exactness recomputed on GL2 and U(1,1) over R and on a division algebra of invariant 1/3. Title and description read against the head: nothing to correct for this folder. C01 (two adders of §9D.10, with #3027) carried; N01-N03 carried; D01 stands. Seeded sample not in the changed passages. Automatic checks passed; depcheck 0 problems; Suggested.lean elaborates with 13 sorry warnings only.",
+  "deferred": [
+   {
+    "id": "D01",
+    "severity": "",
+    "title": "C03: EndoscopicTransferAndUnitaryTraceComparison §1.6 should cite ReductiveGroups §9D.10 for the definition of an inner twist, the bijection with `H¹(F, G_ad)`, the composition cocycle and the quasi-s",
+    "where": "EndoscopicTransferAndUnitaryTraceComparison §1.6 should cite ReductiveGroups §9D.10",
+    "raised": "PRREVIEW-ReductiveGroups~161"
+   }
+  ],
+  "text": "633e1d318632f40d",
+  "supplier_gaps": "add",
+  "carried": {
+   "from": "ca49325b73059a4cf725761ff5ff2d4d12943604",
+   "head": "ca49325b73059a4cf725761ff5ff2d4d12943604",
+   "findings": 1,
+   "lines": 0,
+   "folders": [],
+   "corrections": true
+  }
+ }
+}
