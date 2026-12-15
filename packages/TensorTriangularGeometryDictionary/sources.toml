@@ -18,7 +18,7 @@ licence_class = "open-repository"
 status = "certified"
 accessed = "2026-12-15"
 version_note = "arXiv v2"
-cited_for = ["1.1", "1.3", "2.1", "4.1", "4.2"]
+cited_for = ["1.1", "1.3", "2.1", "4.1"]
 
 [[source]]
 id = "Balmer2010"
@@ -73,7 +73,7 @@ licence_class = "author-page"
 status = "certified"
 accessed = "2026-12-15"
 version_note = "author's version from the author's web page"
-cited_for = ["1.2", "2.1", "4.2", "5.2", "6.1", "6.2", "6.3", "6.4", "7.1"]
+cited_for = ["1.2", "2.1", "4.2", "5.1", "5.2", "6.1", "6.2", "6.3", "6.4", "7.1"]
 
 [[source]]
 id = "BarthelHeardSanders2023Strat"
@@ -92,7 +92,7 @@ licence_class = "open-repository"
 status = "certified"
 accessed = "2026-12-15"
 version_note = "arXiv v2"
-cited_for = ["1.1", "1.4", "6.1", "6.2", "6.3", "6.4", "7.1", "7.2", "8.1", "8.3"]
+cited_for = ["1.1", "1.4", "6.1", "6.3", "6.4", "7.1", "7.2", "8.1", "8.3"]
 
 [[source]]
 id = "BarthelHeardSanders2023Comp"
@@ -150,7 +150,7 @@ licence_class = "open-repository"
 status = "certified"
 accessed = "2026-12-15"
 version_note = "arXiv v2"
-cited_for = ["1.4", "8.1", "8.2", "8.3"]
+cited_for = ["1.4", "3.1", "8.1", "8.2", "8.3"]
 
 [[source]]
 id = "BensonIyengarKrause2012"
@@ -198,7 +198,7 @@ venue = "Invent. Math. 239 (2025), 219-285"
 doi = "10.1007/s00222-024-01301-0"
 arxiv = "2301.02212v2"
 locator_scheme = "theorem"
-locator = "Remark 2.6, Def 2.7, Def 2.9, Prop 2.10, Remark 2.18, Remark 2.20, Def 2.21, Example 2.22"
+locator = "Remark 2.6, Def 2.7, Def 2.9, Prop 2.10, Remark 2.18(a), Remark 2.20, Def 2.21, Example 2.22"
 url = "https://arxiv.org/abs/2301.02212v2"
 fetched_from = "https://arxiv.org/pdf/2301.02212v2"
 fetched_at = "2026-12-15T14:51:43Z"
@@ -246,7 +246,7 @@ licence_class = "author-page"
 status = "certified"
 accessed = "2026-12-15"
 version_note = "author's version from the author's web page (the arXiv deposit 2210.08311 is withdrawn)"
-cited_for = ["1.1", "3.1", "3.2", "4.1"]
+cited_for = ["3.1", "3.2", "4.1"]
 
 [[source]]
 id = "Vishik2024"
@@ -296,12 +296,12 @@ year = 1997
 venue = "Mem. Amer. Math. Soc. 128 (1997), no. 610"
 doi = "10.1090/memo/0610"
 locator_scheme = "theorem"
-locator = "Thm 2.1.3(d), Thm 3.3.3, Appendix A.2"
+locator = "Thm 2.1.3(d), Thm 3.3.3, Appendix A"
 url = "https://doi.org/10.1090/memo/0610"
 licence_class = "none"
 status = "uncertified"
 version_note = "no legal copy reached (publisher page refused); cited by its locator without the text, locators as cited by BalmerFavi2011 and BarthelHeardSanders2023Strat; text requested"
-cited_for = ["1.1", "1.2", "6.3"]
+cited_for = ["1.1", "6.1", "6.3"]
 
 [[source]]
 id = "Neeman1992"
