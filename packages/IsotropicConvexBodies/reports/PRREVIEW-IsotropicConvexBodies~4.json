@@ -1,0 +1,17 @@
+{
+ "review": {
+  "status": "accepted",
+  "reviewer": "independent-review-PRREVIEW-IsotropicConvexBodies~4",
+  "head": "46f7f4715430e16647dd41c213d342de56aeda6e",
+  "pr": 5737,
+  "folder": "IsotropicConvexBodies",
+  "date": "2026-12-15",
+  "findings": 0,
+  "blocking": 0,
+  "corrections": 1,
+  "format_notes": 1,
+  "notes": "incremental re-review of 79 changed lines since f920a59. Checked: the six Tau Ceti declarations the change cites, opened at the pin (convexPolar, kolmogorovDist, the maximal-volume ellipsoid existence and sqrt(n) bound, sphere concentration), each against the passage that uses it; the restated Bourgain-Milman and CLT theorems against 7.3, 8.4, 8.5 with computed instances; the John route of 2.4; the one cross-roadmap citation of the changed sections; the related-Lean-work paragraph against two files of the linked repository; the pull request's text (one small correction: two dropped suppliers still listed). Suggested.lean elaborates with sorry as the only warning; all automatic checks pass; depcheck 0 problems. The seeded sample does not fall in the changed passages.",
+  "text": "a65931dd07918d6f",
+  "supplier_gaps": "add"
+ }
+}
