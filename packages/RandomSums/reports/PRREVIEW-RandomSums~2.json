@@ -1,0 +1,17 @@
+{
+ "review": {
+  "status": "accepted",
+  "reviewer": "independent-review-PRREVIEW-RandomSums~2",
+  "head": "60dc79183fc741e18e3699ab1932c1e84392cafe",
+  "pr": 6309,
+  "folder": "RandomSums",
+  "date": "2026-12-15",
+  "findings": 0,
+  "blocking": 0,
+  "corrections": 1,
+  "format_notes": 0,
+  "notes": "incremental re-review of 50 changed lines since 249e50b. Previous R01, C01-C03 and N01 all repaired. Recomputed the reworded polar_law of 1.1, the new Checks of 1.2 and 2.4, the new target lawNorm_rademacherMeasure and the Paley-Zygmund derivation of 3.1; opened the six Tau Ceti declarations the change names at the pin and the two new external links; one-tactic probe on the new target does not close. Automatic checks all passed; dependency check 0 problems; Suggested.lean elaborates with 89 sorry warnings and no error. One small correction (unnamed 'revised manuscript' in 3.1). The book's Corollary 6.2.9 and the authors' errata could not be read.",
+  "text": "1460a1a83c6cfa67",
+  "supplier_gaps": "add"
+ }
+}
