@@ -1,0 +1,28 @@
+{
+ "review": {
+  "status": "accepted",
+  "reviewer": "independent-review-PRREVIEW-GrossZagierAndArithmeticHeightsPartII~9",
+  "head": "de41e7e2c418fe401a0e7dfba663cf4ed1f77a36",
+  "pr": 6292,
+  "folder": "GrossZagierAndArithmeticHeightsPartII",
+  "date": "2026-12-15",
+  "findings": 0,
+  "blocking": 0,
+  "corrections": 1,
+  "format_notes": 0,
+  "notes": "incremental re-review of 11 changed lines since c7f9a4f: previous R01 repaired (the §12.5 route now cites the new GrossZagierAndArithmeticHeights §6.79, checked against Kud16 Corollary 2.3 and BHKRY §§6.2-6.5, with the metric normalization and 2I = mult_Φ(f) recomputed), N01 repaired, C01 (eight gaps inherited from main, untouched text) carried as a small correction; 12 source locators checked; the seeded sample has no target in the changed passages beyond §12.7's citation of §12.5; automatic checks all passed, depcheck 0 problems, Suggested.lean elaborates with exit 0; pull request text agrees with the head.",
+  "text": "55393c513c7d38c5",
+  "supplier_gaps": "add",
+  "carried": {
+   "from": "de41e7e2c418fe401a0e7dfba663cf4ed1f77a36",
+   "head": "7656c6350eb95dc1f3fa62a47de58b5077f4b648",
+   "findings": 1,
+   "lines": 37,
+   "folders": [
+    "GrossZagierAndArithmeticHeightsPartII"
+   ],
+   "corrections": true,
+   "onto": "58452dcc020228eb46c966faf15e057b2df7cf4c"
+  }
+ }
+}
