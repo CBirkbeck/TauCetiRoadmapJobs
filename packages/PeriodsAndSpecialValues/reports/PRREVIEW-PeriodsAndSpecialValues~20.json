@@ -1,0 +1,28 @@
+{
+ "review": {
+  "status": "accepted",
+  "reviewer": "independent-review-PRREVIEW-PeriodsAndSpecialValues~20",
+  "head": "2461105aff967fa7359e610346e0c36821b904a6",
+  "pr": 6510,
+  "folder": "PeriodsAndSpecialValues",
+  "date": "2026-12-15",
+  "findings": 0,
+  "blocking": 0,
+  "corrections": 1,
+  "format_notes": 1,
+  "notes": "review of the change against main: 30 changed lines since d31cf75. Checked: the 15 substitutions MC.2 -> MotivesAndAlgebraicCycles 2.1-2.8 against that supplier at this head (2.1-2.8 read in full; unchanged since the previous review's head), 37 supplier citations of the changed lines resolved on main, the seeded sample (fixed-fibre projective map; residue coordinates and the small prime) against Park Def. 3.1, Thm 4.11, Cor. 4.12, Prop. 5.2 with computed values, the record (10 layers kept, Suggested.lean unchanged), the automatic checks (all passed), the dependency check (0 problems), elaboration (13 sorry warnings only), and the description. Previous review: no finding; its C02 repaired in the description, its C01 and N01 stand as C01 and N01.",
+  "text": "c2d543e19af6a995",
+  "supplier_gaps": "add",
+  "carried": {
+   "from": "2461105aff967fa7359e610346e0c36821b904a6",
+   "head": "417cb27a6a691ad8de5e4401498d49abcb431902",
+   "findings": 1,
+   "lines": 6,
+   "folders": [
+    "PeriodsAndSpecialValues"
+   ],
+   "corrections": true,
+   "onto": "34f63d0223932cac02e3975b7c7d411a55e5307d"
+  }
+ }
+}
