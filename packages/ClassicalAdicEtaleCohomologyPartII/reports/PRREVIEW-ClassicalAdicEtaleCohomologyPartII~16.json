@@ -1,0 +1,28 @@
+{
+ "review": {
+  "status": "accepted",
+  "reviewer": "independent-review-PRREVIEW-ClassicalAdicEtaleCohomologyPartII~16",
+  "head": "17bb72ade3fdd06af3e9a8d3fa5aed65fbe31c8a",
+  "pr": 6292,
+  "folder": "ClassicalAdicEtaleCohomologyPartII",
+  "date": "2026-12-14",
+  "findings": 0,
+  "blocking": 0,
+  "corrections": 3,
+  "format_notes": 0,
+  "notes": "review of the change against main: 4 changed lines since c50442c. Checked the two changed lines of §7.7 (statement and Needs) against AdicSpacesPartIV §R4.4a at this head and against ClassicalAdicEtaleCohomology §§1.1–1.4; adversarial rows with computed values for §7.7 and the cited supplier; ownership search on main and the open heads; dependency check 0 problems; automatic checks all passed; Suggested.lean unchanged and elaborates with sorry as the only warning. No seeded-sample target lies in changed or affected text. Previous review's C01 (supplier missing from the contracts) not repaired, kept as a small correction; two remarks on untouched text carried over. H Proposition 2.18 not verifiable (uncertified).",
+  "text": "ffdbdb8d1325f298",
+  "supplier_gaps": "add",
+  "carried": {
+   "from": "17bb72ade3fdd06af3e9a8d3fa5aed65fbe31c8a",
+   "head": "53218fef33e4aca25bc69b94897643a5bd6f9bd6",
+   "findings": 1,
+   "lines": 6,
+   "folders": [
+    "ClassicalAdicEtaleCohomologyPartII"
+   ],
+   "corrections": true,
+   "onto": "e13bbdecaa867e25c5c2a8d4942915e8fc54e5c2"
+  }
+ }
+}
