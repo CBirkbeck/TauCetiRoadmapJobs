@@ -1,0 +1,17 @@
+{
+ "review": {
+  "status": "accepted",
+  "reviewer": "independent-review-PRREVIEW-BellPolynomialsAndRiordanArrays~4",
+  "head": "2c40563b76548f607bfafbdec36bdd4a816aadef",
+  "pr": 4358,
+  "folder": "BellPolynomialsAndRiordanArrays",
+  "date": "2026-12-15",
+  "findings": 0,
+  "blocking": 0,
+  "corrections": 1,
+  "format_notes": 1,
+  "notes": "incremental re-review of 22 changed lines since b52ae71; the previous review had no remark to account for. Checked: the four changed README passages recomputed (Check of 1.1, two Checks of 4.3 with B_{5,2}(1,...) = 15, the Sheffer bullet against SpecialFunctionsOrthogonalPolynomialsGeneral 10.3 and its IsSheffer on main, the generalized-array formula against 1.1 and 6.1); no Lean statement changed; Suggested.lean elaborates at the pins with 29 sorry warnings and no error; dependency check 0 problems; nothing changed outside the folder; automatic checks pass except two Mathlib names with a prime read as own declarations (false positive). The description's Sheffer sentence lacks the nontriviality hypothesis (C01); 'nonzero' for 'invertible' constants (N01). Seeded sample: only 4.3 falls in the changed passages; no source text could be read, so no locator was verified.",
+  "text": "efe4bbf06fbb3743",
+  "supplier_gaps": "add"
+ }
+}
