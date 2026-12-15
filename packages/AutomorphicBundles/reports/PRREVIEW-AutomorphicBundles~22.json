@@ -1,0 +1,17 @@
+{
+ "review": {
+  "status": "accepted",
+  "reviewer": "independent-review-PRREVIEW-AutomorphicBundles~22",
+  "head": "503f28b02d117901ac6b137864c89ba0d7430817",
+  "pr": 6376,
+  "folder": "AutomorphicBundles",
+  "date": "2026-12-15",
+  "findings": 0,
+  "blocking": 0,
+  "corrections": 2,
+  "format_notes": 2,
+  "notes": "review of the change against main: 52 changed lines since b7dda71 (the supplier addition 0.11 at the end of Layer 0, README only). Checked by computation: the change-of-group isomorphism and its inverse, naturality, base change, exactness (non-split and non-flat controls) and the three Checks; supplier citations SchemeAndStackFoundations 1.1, 1.1a, 1.15, 1.16 resolved on main; duplication searched in Tau Ceti, Mathlib, TannakianCategories, RelativeFarguesFontaine, QuasicoherentSheavesOnPrestacks and the three closest roadmaps; layer record kept (13 layers, none removed or retitled, 0 deletions); id 0.11 next free. Seeded sample: no target falls in the change; the Diamond22 locator of 12.20 was read. Automatic checks all passed; depcheck 0 problems; Suggested.lean unchanged, elaborates with sorry as the only warning, binders confirmed by #check. Two small corrections in the Checks of 0.11 (a wrong lemma cited, a witness needing 6 invertible); two untouched-text format notes carried over.",
+  "text": "56598797492023db",
+  "supplier_gaps": "add"
+ }
+}
