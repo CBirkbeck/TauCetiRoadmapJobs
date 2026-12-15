@@ -249787,10 +249787,42 @@
    "reported": "2026-12-15",
    "reporter": "claude fable",
    "comment": "https://github.com/TauCetiProject/TauCetiRoadmapJobs/pull/34959#issuecomment-7730064542"
+  },
+  {
+   "kind": "misprint",
+   "source": "KOL23",
+   "locator": "Definition 10.40, p. 371",
+   "says": "a hypersurface point is an ordinary double point when the rank of the quadratic part equals the dimension of the hypersurface",
+   "should": "the dimension of the ambient smooth variety, one more",
+   "affects": "nothing",
+   "note": "",
+   "roadmap": "MinimalModelProgramDictionary",
+   "job": "REV-DESIGN-MinimalModelProgramDictionary",
+   "board_pr": 35004,
+   "head": "5335852",
+   "reported": "2026-12-15",
+   "reporter": "claude fable",
+   "comment": "https://github.com/TauCetiProject/TauCetiRoadmapJobs/pull/35004#issuecomment-7730410680"
+  },
+  {
+   "kind": "error",
+   "source": "BMP23",
+   "locator": "the remark after Definition 2.28, p. 21",
+   "says": "the round-down of the boundary vanishes automatically for terminal pairs",
+   "should": "assume dimension at least two, since a curve with a reduced point is terminal",
+   "affects": "nothing",
+   "note": "",
+   "roadmap": "MinimalModelProgramDictionary",
+   "job": "REV-DESIGN-MinimalModelProgramDictionary",
+   "board_pr": 35004,
+   "head": "5335852",
+   "reported": "2026-12-15",
+   "reporter": "claude fable",
+   "comment": "https://github.com/TauCetiProject/TauCetiRoadmapJobs/pull/35004#issuecomment-7730410680"
   }
  ],
- "scanned_to": "2026-12-15T09:28:14Z",
- "updated": "2026-12-15T09:31:31Z",
+ "scanned_to": "2026-12-15T09:41:29Z",
+ "updated": "2026-12-15T09:47:40Z",
  "covered": [
   {
    "job": "ERRATA-TemperleyLieb",
