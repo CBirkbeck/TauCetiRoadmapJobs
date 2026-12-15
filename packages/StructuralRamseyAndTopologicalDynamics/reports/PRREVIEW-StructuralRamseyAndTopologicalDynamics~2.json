@@ -1,0 +1,17 @@
+{
+ "review": {
+  "status": "needs_changes",
+  "reviewer": "independent-review-PRREVIEW-StructuralRamseyAndTopologicalDynamics~2",
+  "head": "b7a3036668d84f382842e56584f1a1bed8e2f68e",
+  "pr": 5503,
+  "folder": "StructuralRamseyAndTopologicalDynamics",
+  "date": "2026-12-15",
+  "findings": 1,
+  "blocking": 1,
+  "corrections": 2,
+  "format_notes": 1,
+  "notes": "Full re-review. Previous findings: R02, C01-C03, N01-N03 repaired; R01 repaired in its statements, but the proof route added for strong AP => AP of K*LO is the converse's argument (new R01, P2; witness A={a}, B={b<a}, C={c<a}). Seeded sample of 15 targets checked: 37 locators read in KPT, Nguyen Van The, Bodirsky, Angel-Kechris-Lyons and Deka-Jackson-Kwietniak-Mance (arXiv versions); Henson 1971 not readable. 9 cross-roadmap citations resolved on main. Automatic checks all passed; depcheck 0 problems; Suggested.lean elaborates with 24 sorry warnings only; one-tactic probe closes none of the 24 admitted theorems.",
+  "text": "2754167d5f695a59",
+  "supplier_gaps": "add"
+ }
+}
