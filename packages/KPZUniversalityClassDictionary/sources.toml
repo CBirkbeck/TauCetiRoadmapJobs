@@ -1,0 +1,272 @@
+schema = "tauceti-roadmap-sources/v1"
+roadmap = "KPZUniversalityClassDictionary"
+
+[[source]]
+id = "DDV2024"
+authors = "Sayan Das, Duncan Dauvergne, Bálint Virág"
+title = "Upper tail large deviations of the directed landscape"
+year = 2024
+venue = "Duke Mathematical Journal 175 (2026), no. 13"
+doi = "10.1215/00127094-2025-0071"
+arxiv = "2405.14924v1"
+locator_scheme = "theorem"
+locator = "Definitions 3.1, 3.2; (1.1)-(1.2); §10.1"
+url = "https://arxiv.org/abs/2405.14924v1"
+fetched_from = "https://arxiv.org/pdf/2405.14924v1"
+fetched_at = "2026-12-15T01:30:12Z"
+sha256 = "095cf5ba9346e646af15e5b05ced3d9163c93abdcea73c53c32558755ca6a432"
+licence_class = "open-repository"
+status = "certified"
+accessed = "2026-12-15"
+version_note = "arXiv v1"
+cited_for = ["3.1", "4.2", "2.2"]
+
+[[source]]
+id = "AH2021"
+authors = "Amol Aggarwal, Jiaoyang Huang"
+title = "Edge Statistics for Lozenge Tilings of Polygons, II: Airy Line Ensemble"
+year = 2021
+venue = "Forum of Mathematics, Pi 13 (2025) e2"
+doi = "10.1017/fmp.2024.16"
+arxiv = "2108.12874v3"
+locator_scheme = "theorem"
+locator = "Definitions 2.6, 2.7"
+url = "https://arxiv.org/abs/2108.12874v3"
+fetched_from = "https://arxiv.org/pdf/2108.12874v3"
+fetched_at = "2026-12-15T01:38:03Z"
+sha256 = "91121f2db40598826a5a607cebb825f6ee65a07882b71326d0030c4b33d343cc"
+licence_class = "open-repository"
+status = "certified"
+accessed = "2026-12-15"
+version_note = "arXiv v3"
+cited_for = ["1.2"]
+
+[[source]]
+id = "Dau2023"
+authors = "Duncan Dauvergne"
+title = "The 27 geodesic networks in the directed landscape"
+year = 2023
+venue = "Inventiones mathematicae 242 (2025), no. 1"
+doi = "10.1007/s00222-025-01355-8"
+arxiv = "2302.07802v2"
+locator_scheme = "equation"
+locator = "(1), (2), (10), (13); Definitions 2.1, 2.11; Lemma 2.8; definition of the geodesic network and network graph in §1"
+url = "https://arxiv.org/abs/2302.07802v2"
+fetched_from = "https://arxiv.org/pdf/2302.07802v2"
+fetched_at = "2026-12-15T01:38:14Z"
+sha256 = "152cb39e120c79a633a634f14f8534805535de1101b7e545cb768cdca64d8d20"
+licence_class = "open-repository"
+status = "certified"
+accessed = "2026-12-15"
+version_note = "arXiv v2"
+cited_for = ["2.2", "3.2", "4.1", "4.2", "4.3"]
+
+[[source]]
+id = "QRV2022"
+authors = "Jeremy Quastel, Alejandro Ramirez, Balint Virag"
+title = "KPZ fluctuations in the planar stochastic heat equation"
+year = 2022
+venue = "Duke Math. J. 174 (7), 1261-1340. (2025)"
+doi = "10.1215/00127094-2024-0058"
+arxiv = "2210.13607v3"
+locator_scheme = "theorem"
+locator = "Definitions 1, 8, 10, 11, 34; §2.1; Theorems 2-6; (12)-(14), (18)"
+url = "https://arxiv.org/abs/2210.13607v3"
+fetched_from = "https://arxiv.org/pdf/2210.13607v3"
+fetched_at = "2026-12-15T01:51:46Z"
+sha256 = "a87616fc88129b2e0f4749d54d4035d1cabaae9d1835de1a77b89c91d18bb826"
+licence_class = "open-repository"
+status = "certified"
+accessed = "2026-12-15"
+version_note = "arXiv v3"
+cited_for = ["5.1", "5.3", "7.1", "7.2", "8.1", "8.2", "9.1"]
+
+[[source]]
+id = "BCY2023"
+authors = "Guillaume Barraquand, Ivan Corwin, Zongrui Yang"
+title = "Stationary measures for integrable polymers on a strip"
+year = 2023
+venue = "Inventiones mathematicae 237 (2024), no. 3"
+doi = "10.1007/s00222-024-01277-x"
+arxiv = "2306.05983v2"
+locator_scheme = "theorem"
+locator = "§1.4; Definition 1.7, (8)-(10); Theorem 1.8; Definition 4.1, (100)-(101); Conjecture 4.2"
+url = "https://arxiv.org/abs/2306.05983v2"
+fetched_from = "https://arxiv.org/pdf/2306.05983v2"
+fetched_at = "2026-12-15T01:51:52Z"
+sha256 = "9a9d05dffee23ee1759bd6e75b1d9b1b7a4c8c0aebc25600c149effe05758b14"
+licence_class = "open-repository"
+status = "certified"
+accessed = "2026-12-15"
+version_note = "arXiv v2"
+cited_for = ["6.1", "7.1", "8.1", "8.3"]
+
+[[source]]
+id = "DOV2022"
+authors = "Duncan Dauvergne, Janosch Ortmann, Balint Virag"
+title = "The directed landscape"
+year = 2018
+venue = "Acta Mathematica, 229, 201-285, 2022"
+doi = "10.4310/ACTA.2022.v229.n2.a1"
+arxiv = "1812.00309v7"
+locator_scheme = "theorem"
+locator = "(1); Definitions 1.2, 1.4, 8.1, 10.1; Remark 8.1; Theorem 1.3; Lemma 10.2; §12"
+url = "https://arxiv.org/abs/1812.00309v7"
+fetched_from = "https://arxiv.org/pdf/1812.00309v7"
+fetched_at = "2026-12-15T01:52:04Z"
+sha256 = "bfb65431bae50d45a7dbd0e6a764083249e53d2f25269d97221bd527c5b30369"
+licence_class = "open-repository"
+status = "certified"
+accessed = "2026-12-15"
+version_note = "arXiv v7"
+cited_for = ["1.2", "3.2", "4.1", "4.2", "4.3"]
+
+[[source]]
+id = "CH2014"
+authors = "Ivan Corwin, Alan Hammond"
+title = "Brownian Gibbs property for Airy line ensembles"
+year = 2011
+arxiv = "1108.2291v2"
+locator_scheme = "theorem"
+locator = "Definitions 2.1, 2.2, 2.3; Theorem 3.1"
+url = "https://arxiv.org/abs/1108.2291v2"
+fetched_from = "https://arxiv.org/pdf/1108.2291v2"
+fetched_at = "2026-12-15T01:52:16Z"
+sha256 = "6c428acac5fb33c309295c0fbadad6e60b69ba4a9c16ce482ae1c5dc5e372247"
+licence_class = "open-repository"
+status = "certified"
+accessed = "2026-12-15"
+version_note = "arXiv v2"
+cited_for = ["1.1", "1.2", "2.1", "2.2"]
+
+[[source]]
+id = "ACQ2011"
+authors = "Gideon Amir, Ivan Corwin, Jeremy Quastel"
+title = "Probability Distribution of the Free Energy of the Continuum Directed Random Polymer in 1+1 dimensions"
+year = 2010
+venue = "Comm. Pure Appl. Math, 64: 466-537, 2011"
+doi = "10.1002/cpa.20347"
+arxiv = "1003.0443v4"
+locator_scheme = "equation"
+locator = "(1.1)-(1.13)"
+url = "https://arxiv.org/abs/1003.0443v4"
+fetched_from = "https://arxiv.org/pdf/1003.0443v4"
+fetched_at = "2026-12-15T01:52:01Z"
+sha256 = "a64c8c9ad92239358769da425d4f0269e03c4b4adcf1920cef4b9d5fceda21d9"
+licence_class = "open-repository"
+status = "certified"
+accessed = "2026-12-15"
+version_note = "arXiv v4"
+cited_for = ["8.1", "8.2"]
+
+[[source]]
+id = "AKQ2014"
+authors = "Tom Alberts, Konstantin Khanin, Jeremy Quastel"
+title = "The Continuum Directed Random Polymer"
+year = 2012
+doi = "10.1007/s10955-013-0872-z"
+arxiv = "1202.4403v1"
+locator_scheme = "theorem"
+locator = "(14)-(15); Theorem 3.1; Definition 4.1; Lemma 4.2; §§5.1-5.2"
+url = "https://arxiv.org/abs/1202.4403v1"
+fetched_from = "https://arxiv.org/pdf/1202.4403v1"
+fetched_at = "2026-12-15T01:52:12Z"
+sha256 = "70336e4040b3058da8936bea6f1c91f6e865066189c9d58d2dc617ca3d9fb9d3"
+licence_class = "open-repository"
+status = "certified"
+accessed = "2026-12-15"
+version_note = "arXiv v1"
+cited_for = ["7.1", "8.2", "9.1"]
+
+[[source]]
+id = "DQS2011"
+authors = "Robert C. Dalang, Lluis Quer-Sardanyons"
+title = "Stochastic integrals for spde's: a comparison"
+year = 2010
+arxiv = "1001.0856v1"
+locator_scheme = "theorem"
+locator = "Definition 2.1; (2.1); (2.5); Propositions 2.5, 2.6"
+url = "https://arxiv.org/abs/1001.0856v1"
+fetched_from = "https://arxiv.org/pdf/1001.0856v1"
+fetched_at = "2026-12-15T01:52:21Z"
+sha256 = "37cb4be756881d7d18fdabe232954053403e30a1bae109b34a604c5f82d58f7c"
+licence_class = "open-repository"
+status = "certified"
+accessed = "2026-12-15"
+version_note = "arXiv v1"
+cited_for = ["5.1", "5.2"]
+
+[[source]]
+id = "CS2018"
+authors = "Ivan Corwin, Hao Shen"
+title = "Open ASEP in the Weakly Asymmetric Regime"
+year = 2016
+arxiv = "1610.04931v2"
+locator_scheme = "theorem"
+locator = "Definition 2.5; Remark 2.6; Proposition 2.7"
+url = "https://arxiv.org/abs/1610.04931v2"
+fetched_from = "https://arxiv.org/pdf/1610.04931v2"
+fetched_at = "2026-12-15T01:52:28Z"
+sha256 = "617539a65d98e5084a0ad2538d3fbe93a3658140bebb6df077cc1351064703cf"
+licence_class = "open-repository"
+status = "certified"
+accessed = "2026-12-15"
+version_note = "arXiv v2"
+cited_for = ["6.1", "7.1", "8.1"]
+
+[[source]]
+id = "DV2021"
+authors = "Duncan Dauvergne, Bálint Virág"
+title = "The scaling limit of the longest increasing subsequence"
+year = 2021
+arxiv = "2104.08210v4"
+locator_scheme = "section"
+locator = "§1.3; Example 1.6; (1.2); Definition 1.22"
+url = "https://arxiv.org/abs/2104.08210v4"
+fetched_from = "https://arxiv.org/pdf/2104.08210v4"
+fetched_at = "2026-12-15T01:52:35Z"
+sha256 = "4ea6240261fcd67df9ec90ef9981dd9cde96a17d3eea04fe71b42a2c076f2583"
+licence_class = "open-repository"
+status = "certified"
+accessed = "2026-12-15"
+version_note = "arXiv v4"
+cited_for = ["3.1", "3.2", "4.1"]
+
+[[source]]
+id = "PS2002"
+authors = "Michael Praehofer, Herbert Spohn"
+title = "Scale Invariance of the PNG Droplet and the Airy Process"
+year = 2001
+venue = "J. Stat. Phys. 108 (5-6): 1071-1106 (2002)"
+arxiv = "math/0105240v3"
+locator_scheme = "equation"
+locator = "(4.8)-(4.10)"
+url = "https://arxiv.org/abs/math/0105240v3"
+fetched_from = "https://arxiv.org/pdf/math/0105240v3"
+fetched_at = "2026-12-15T01:52:40Z"
+sha256 = "7b53b293f821aa77dfcfadf3b8417ddfba4f0a98ec00aa0d7fc830e2b7f0aa57"
+licence_class = "open-repository"
+status = "certified"
+accessed = "2026-12-15"
+version_note = "arXiv v3"
+cited_for = ["1.2"]
+
+[[source]]
+id = "AH2023"
+authors = "Amol Aggarwal, Jiaoyang Huang"
+title = "Strong Characterization for the Airy Line Ensemble"
+year = 2023
+venue = "Inventiones mathematicae 243 (2026), no. 2"
+doi = "10.1007/s00222-025-01381-6"
+arxiv = "2308.11908v2"
+locator_scheme = "theorem"
+locator = "Definitions 2.1-2.4; Lemma 2.5; Lemma 21.1"
+url = "https://arxiv.org/abs/2308.11908v2"
+fetched_from = "https://arxiv.org/pdf/2308.11908v2"
+fetched_at = "2026-12-15T02:27:26Z"
+sha256 = "c5a78895b4e686d1014fb3c2cc79a6eda800d41598f68c803866f16685ebf7e7"
+licence_class = "open-repository"
+status = "certified"
+accessed = "2026-12-15"
+version_note = "arXiv v2"
+cited_for = ["1.2", "2.1", "2.2"]
