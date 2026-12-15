@@ -1,0 +1,28 @@
+{
+ "review": {
+  "status": "accepted",
+  "reviewer": "independent-review-PRREVIEW-CstConjectureForDaggerVarieties~18",
+  "head": "17bb72ade3fdd06af3e9a8d3fa5aed65fbe31c8a",
+  "pr": 6292,
+  "folder": "CstConjectureForDaggerVarieties",
+  "date": "2026-12-15",
+  "findings": 0,
+  "blocking": 0,
+  "corrections": 3,
+  "format_notes": 2,
+  "notes": "review of the change against main: 2 changed lines since c50442c. The changed line (the needs line of 3.6) adds AdicSpacesPartIV F1.17-F1.18; both sections were read again at this head (they were revised since the previous review) and state what 3.6 uses. Sample target 3.4 and the locators of 3.6-3.7 read against CN25 (Theorem 8.1, Propositions 8.3, 8.4) and GK04 (Proposition 3.7, Corollary 3.8). Adversarial table with computed values for 3.6 and the headline statements. Dependency check: 27 roadmaps, 121 edges, 0 problems. Automatic checks all passed; Suggested.lean elaborates with no output and declares nothing. No change outside the pull request's own folders. Folder unchanged since the previous review: its three small corrections and two format notes are carried (three of them in untouched text), none blocking.",
+  "text": "c3875b4b0009a0da",
+  "supplier_gaps": "add",
+  "carried": {
+   "from": "17bb72ade3fdd06af3e9a8d3fa5aed65fbe31c8a",
+   "head": "e5f0cefa557bb4245a9ba0c70f4d2924f75ae10f",
+   "findings": 2,
+   "lines": 10,
+   "folders": [
+    "CstConjectureForDaggerVarieties"
+   ],
+   "corrections": true,
+   "onto": "c26c8f06135fbff0e4c84f08548009c518c3f95b"
+  }
+ }
+}
