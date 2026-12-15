@@ -1,0 +1,28 @@
+{
+ "review": {
+  "status": "accepted",
+  "reviewer": "independent-review-PRREVIEW-GrossZagierAndArithmeticHeights~21",
+  "head": "068d1806b01efdb2ff5828b38a74ad4dcb85d276",
+  "pr": 6292,
+  "folder": "GrossZagierAndArithmeticHeights",
+  "date": "2026-12-15",
+  "findings": 0,
+  "blocking": 0,
+  "corrections": 1,
+  "format_notes": 2,
+  "notes": "review of the change against main: 49 changed lines since c50442c. Checked the new sections 6.19a and 6.19b, the new dependence of 6.20a(e) on 6.19b, and the edited guide, Dependencies, consumers, scope, contracts and references; every formula and Check recomputed (pi/3, -8pi, constant terms of the lift and the raised lift); 9 library declarations opened at the pins; 30 cross-roadmap citations resolved; Bor98 and BEY locators read in the sources; sampled target 6.19a checked in full, the other 14 sampled targets lie in untouched text; automatic checks all passed, dependency check 0 problems, Suggested.lean elaborates with sorry the only warning. The folder is unchanged since the previous accepted review; its one small correction and two format notes are repeated.",
+  "text": "a64b0661171dff85",
+  "supplier_gaps": "add",
+  "carried": {
+   "from": "068d1806b01efdb2ff5828b38a74ad4dcb85d276",
+   "head": "de7aba275474d08118b83cdaccbdd04d8ba9eec0",
+   "findings": 1,
+   "lines": 8,
+   "folders": [
+    "GrossZagierAndArithmeticHeights"
+   ],
+   "corrections": true,
+   "onto": "c7f9a4f42010cc49cbb03e7dbe3b4cf1a8eab887"
+  }
+ }
+}
