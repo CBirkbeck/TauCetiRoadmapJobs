@@ -1,0 +1,17 @@
+{
+ "review": {
+  "status": "accepted",
+  "reviewer": "independent-review-PRREVIEW-SemimartingaleIntegration~4",
+  "head": "c0b30984fe52bb0af74f17af7383543206eb2fa5",
+  "pr": 6410,
+  "folder": "SemimartingaleIntegration",
+  "date": "2026-12-15",
+  "findings": 0,
+  "blocking": 0,
+  "corrections": 3,
+  "format_notes": 3,
+  "notes": "Full re-review after a 237-line repair. Previous R01 (absent Tau Ceti module in 2.2) repaired; C01-C03 and N01-N02 repaired, C04 partly. Sample: 1.1, 1.2, 2.1, 2.2, 2.5, 3.1, 3.2, 4.3, 4.5, 4.6, 6.2, 6.7, 7.4, 8.4, 9.4, plus every passage changed since 579fa0f and all Checks; 13 source locators read (Beiglboeck-Siorpaes, Lenglart, Jacod, Emery 1979 and 1980, Chou-Meyer-Stricker); Metivier's book (77 locators) and the other books unreadable. Suggested.lean elaborates (exit 0, 198 sorry warnings only); one-tactic probe on 183 theorems closes none; #check on 25 declarations found one README/Lean generality difference (C01). Dependency check: 0 problems; 200 supplier citations resolved. Automatic checks: sorry-in-definition, choice-in-definition, TeX and undeclared-name reports set aside as false positives; import of the sibling roadmap's Suggested module kept as a format note.",
+  "text": "88c98e999c3bcae6",
+  "supplier_gaps": "add"
+ }
+}
