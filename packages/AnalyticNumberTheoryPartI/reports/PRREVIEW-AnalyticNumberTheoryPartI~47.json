@@ -1,0 +1,29 @@
+{
+ "review": {
+  "status": "accepted",
+  "reviewer": "independent-review-PRREVIEW-AnalyticNumberTheoryPartI~47",
+  "head": "a7e15cf3d0422e6264b94e84f07d749145375ff2",
+  "pr": 6292,
+  "folder": "AnalyticNumberTheoryPartI",
+  "date": "2026-12-15",
+  "findings": 0,
+  "blocking": 0,
+  "corrections": 1,
+  "format_notes": 2,
+  "notes": "incremental re-review of 2 changed lines since 17bb72a: the needs line of §2.17a (README line 1569), which repairs the previous small correction; ClassFieldTheory §§11.1 and 11.3 and LFunctions Layer 5 opened at this head and state what §2.17a uses; residue quotient recomputed for Q(i), Q(sqrt 5), Q(sqrt -3); dependants §2.17, §2.22, B4 read. Title and description checked against the head: section counts recomputed (57 in 17 roadmaps), one small correction (the citation list omits §2.17a). No seeded target lies in the changed line; no source locator checked. Automatic checks all passed; depcheck 0 problems; Suggested.lean elaborates with 63 sorry warnings only. Two format notes carried over.",
+  "text": "d9ba3803fdfdb2c7",
+  "supplier_gaps": "add",
+  "carried": {
+   "from": "a7e15cf3d0422e6264b94e84f07d749145375ff2",
+   "head": "a7e15cf3d0422e6264b94e84f07d749145375ff2",
+   "findings": 1,
+   "lines": 0,
+   "folders": [],
+   "corrections": true
+  },
+  "rewrote": {
+   "from": "830c413fab09c237",
+   "to": "d9ba3803fdfdb2c7"
+  }
+ }
+}
