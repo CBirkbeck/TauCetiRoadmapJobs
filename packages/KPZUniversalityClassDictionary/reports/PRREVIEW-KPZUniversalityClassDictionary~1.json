@@ -1,0 +1,17 @@
+{
+ "review": {
+  "status": "accepted",
+  "reviewer": "independent-review-PRREVIEW-KPZUniversalityClassDictionary~1",
+  "head": "2f4ea7abf7194c503032a636e1eda8d77069855c",
+  "pr": 6444,
+  "folder": "KPZUniversalityClassDictionary",
+  "date": "2026-12-15",
+  "findings": 0,
+  "blocking": 0,
+  "corrections": 2,
+  "format_notes": 1,
+  "notes": "Checked: the seeded source sample (1.1, 2.1, 2.2, 3.1, 3.2, 4.1, 4.2, 4.3, 5.1, 5.3, 6.1, 7.1, 7.2, 8.1, 9.1) against CH14, AH21 (rendered page for the kernel sign), AH23, PS02, DOV, DDV, Dau23, DV21, QRV, DQS, BCY, CS18, ACQ and AKQ; all six headline statements and the Checks recomputed by hand. Suggested.lean elaborates with 12 sorry warnings and no errors; a one-tactic probe closes none of the 12 theorems; every Tau Ceti and Mathlib name resolves at the pins. Supplier citations into StochasticCalculus, WienerChaosAndMalliavinCalculus, DeterminantalPointProcesses, SpatialPointProcessFoundations, SpecialFunctionsAiry and RandomMatrices resolve on main. The StochasticCalculus 8.4 addition: route, numeric Check and Lean statement checked, and the file elaborates. Overlap with main and the open pull requests: none (#6410 keeps the cited StochasticCalculus sections). depcheck reports 0 problems. Corrections: QRV Theorem 3 should be Theorem 4 with (15) for the 1D polymer; the DV21 semidiscrete metric is Example 1.5, not (1.2).",
+  "text": "352bc7b7229c0cec",
+  "supplier_gaps": "add"
+ }
+}
