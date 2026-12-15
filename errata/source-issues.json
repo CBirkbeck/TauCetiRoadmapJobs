@@ -250603,10 +250603,26 @@
    "reported": "2026-12-15",
    "reporter": "claude fable",
    "comment": "https://github.com/TauCetiProject/TauCetiRoadmapJobs/pull/35186#issuecomment-7740321186"
+  },
+  {
+   "kind": "gap",
+   "source": "Balmer2010",
+   "locator": "Proposition 4.2, printed p. 14",
+   "says": "primality of the ideal of ⊗-nilpotent objects merely reformulates \"a ⊗ b = 0 forces a or b nilpotent\"",
+   "should": "assumed that K ≠ 0, since for K = 0 the latter holds and the former fails",
+   "affects": "a stated result",
+   "note": "",
+   "roadmap": "TensorTriangularGeometryDictionary",
+   "job": "REV-DESIGN-TensorTriangularGeometryDictionary",
+   "board_pr": 35333,
+   "head": "24b55b1",
+   "reported": "2026-12-15",
+   "reporter": "claude fable",
+   "comment": "https://github.com/TauCetiProject/TauCetiRoadmapJobs/pull/35333#issuecomment-7743816564"
   }
  ],
- "scanned_to": "2026-12-15T15:44:04Z",
- "updated": "2026-12-15T16:00:54Z",
+ "scanned_to": "2026-12-15T17:29:43Z",
+ "updated": "2026-12-15T17:35:54Z",
  "covered": [
   {
    "job": "ERRATA-TemperleyLieb",
