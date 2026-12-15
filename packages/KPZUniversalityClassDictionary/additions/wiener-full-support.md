@@ -29,6 +29,10 @@ the standard Brownian bridge law has full support in that closed set of paths as
   hypothesis that the open set meets the paths starting at 0 cannot be dropped.
 - With ε = 1, T = 1 and δ = 1/16, `P(B_δ ≥ ε/4) = P(N ≥ 1)` for N standard normal, about 0.159,
   so `4P(B_δ ≥ ε/4) ≈ 0.635 < 1` and the bound is (½ · 0.365)^16 > 0.
+- The standard Brownian bridge law on C([0, 1], ℝ) gives the tube {sup over [0, 1] of |X| < ε}
+  around the zero path positive measure for every ε > 0, since |ω(t) − tω(1)| < ε whenever
+  sup over [0, 1] of |ω| < ε/2; but the open set {X(1) > 0} has measure 0. So its support is the
+  closed set of paths vanishing at both ends, not all of C([0, 1], ℝ).
 
 *Needs:* §1.2 (Wiener space), §1.4 (the bridge map), §6.1 (restart at deterministic times),
 §6.2 (reflection), §8.2 and §8.3 (the Cameron–Martin density and polygonal interpolation).

@@ -36,7 +36,8 @@ directed metric of negative sign on ℝ² whose geodesics are exactly the straig
 L > 0 and all real u, v, the Hariya–Yor weight (∫₀^L e^(−(B₁ − B₂)))^(−(u+v)) e^(−v(B₁(L) − B₂(L)))
 has finite positive mean under independent standard Brownian motions B₁, B₂.
 
-**How it sits in Tau Ceti.** RandomMatrices supplies F₂ and the Airy point process at one time.
+**How it sits in Tau Ceti.** RandomMatrices supplies F₂ and the joint count laws of the Airy
+kernel at one time.
 StochasticCalculus supplies Wiener measure, Brownian bridges, reflection, the Cameron–Martin
 theory and the full support of Wiener measure, which makes avoiding laws well defined.
 WienerChaosAndMalliavinCalculus supplies isonormal processes, cylinder functionals and the
@@ -50,7 +51,8 @@ metrics and last passage values, and Layer 4 the Airy sheet, the directed landsc
 and geodesic networks. Layer 5 defines space-time white noise and the Walsh and Skorokhod
 integrals, Layer 6 the heat kernels, Layer 7 mild solutions of the stochastic heat equation,
 Layer 8 the KPZ equation, its one-point laws and the Hariya–Yor law, and Layer 9 the continuum
-directed random polymer. The order is forced within each strand and free between the strands.
+directed random polymer. The order is forced within each strand and free between the strands,
+except that Checks of Layer 9 borrow the bridge map of Layer 2.
 
 ## Conventions
 
@@ -81,10 +83,10 @@ directed random polymer. The order is forced within each strand and free between
   ℝ⁴↑ = {(x, s; y, t) ∈ ℝ⁴ : s < t} is the set of time-increasing pairs. Metric values lie in the
   extended reals, Mathlib `EReal`.
 - **Heat kernels.** g_t(x) = (2πt)^(−1/2) exp(−x²/(2t)) is the kernel of ∂_t = ½∂²_x; it is
-  `ProbabilityTheory.gaussianPDFReal 0 t x`, and `TauCeti.heatKernel (t/2) x`, because Tau Ceti's
-  `TauCeti.heatKernel` and `TauCeti.gaussWeierstrass` are written for ∂_t = Δ. With diffusivity
-  κ > 0 the kernel of ∂_t = (κ/2)∂²_x is g_(κt). Witness: g₁(0) = (2π)^(−1/2) ≈ 0.399, while
-  `TauCeti.heatKernel 1 0` = (4π)^(−1/2) ≈ 0.282.
+  `ProbabilityTheory.gaussianPDFReal 0 t.toNNReal x`, and `TauCeti.heatKernel (t/2) x`, because
+  Tau Ceti's `TauCeti.heatKernel` and `TauCeti.gaussWeierstrass` are written for ∂_t = Δ. With
+  diffusivity κ > 0 the kernel of ∂_t = (κ/2)∂²_x is g_(κt). Witness: g₁(0) = (2π)^(−1/2) ≈ 0.399,
+  while `TauCeti.heatKernel 1 0` = (4π)^(−1/2) ≈ 0.282.
 - **Robin data.** On [0, L] the boundary conditions are u′(0) = μu(0) and u′(L) = νu(L). For the
   open KPZ equation with boundary parameters u, v, BCY Definition 4.1 takes μ = u − ½ and
   ν = ½ − v; CS18 Definition 2.5 writes ∂_x Z(0) = AZ(0) and ∂_x Z(1) = −BZ(1), so μ = A and
@@ -175,8 +177,9 @@ CH14 Theorem 3.1 constructs the ensemble. The parabolic Airy line ensemble is
 R_i(t) = A_i(t) − t² (DOV §1), the rate-one ensemble is ℒ_i = 2^(−1/2) R_i (CH14 Theorem 3.1), the
 Airy₂ process is A₁, and the parabolic Airy₂ process is R₁.
 
-*Needs:* 1.1; SpecialFunctionsAiry §1.1, §3.4, §3.6, §8.5; DeterminantalPointProcesses §1.1, §2.1;
-SpatialPointProcessFoundations §1.1; RandomMatrices §8.4.
+*Needs:* 1.1; SpecialFunctionsAiry §1.1, §3.4, §3.6, §8.5; DeterminantalPointProcesses §1.1, §2.1,
+§2.4; SpatialPointProcessFoundations §1.1; RandomMatrices §8.4, and §8.3 for a Check; Tau Ceti
+`Real.airyAi`, `TauCeti.IsDeterminantal`, `TauCeti.PointMeasure`.
 
 - The kernel is jointly measurable, and continuous on {s ≥ t} and on {s < t}. It is unbounded
   near equal times from the side s < t: K(s, x; t, x) behaves like −(4π(t − s))^(−1/2) as t ↓ s,
@@ -185,19 +188,23 @@ SpatialPointProcessFoundations §1.1; RandomMatrices §8.4.
   and s. Route:
   - at one time, K(t, x; t, y) = K_Ai(x, y), and K_Ai is positive semidefinite, being a Gram
     kernel: Σ cᵢcⱼ K_Ai(xᵢ, xⱼ) = ∫₀^∞ (Σ cᵢ Ai(xᵢ + u))² du ≥ 0;
-  - by Hadamard's inequality (DeterminantalPointProcesses §1.1) the k-th factorial moment of
-    N(s, R] is at most (∫_s^∞ K_Ai(x, x) dx)ᵏ, which is finite (RandomMatrices §8.4), so the
-    inclusion–exclusion series for P(N(s, R] = 0) converges and equals the Fredholm series of K_Ai
-    on (s, R];
-  - letting R → ∞ by dominated convergence gives P(N(s, ∞) = 0) = F₂(s), and by the ordering
-    {N(s, ∞) = 0} = {A₁(t) ≤ s}.
+  - so the void probability series of DeterminantalPointProcesses §2.4 (a positive semidefinite
+    kernel with continuous, hence locally integrable, diagonal) applies to the one-time process
+    (m = 1) on the bounded window {0} × (s, R]: P(N(s, R] = 0) is the Fredholm series of K_Ai on
+    (s, R];
+  - by Hadamard's inequality (DeterminantalPointProcesses §1.1) the k-th term of that series is
+    at most (∫_s^∞ K_Ai(x, x) dx)ᵏ/k!, which is finite (RandomMatrices §8.4), so letting R → ∞,
+    by continuity of P along the decreasing events and dominated convergence in the series, gives
+    P(N(s, ∞) = 0) = F₂(s), and by the ordering {N(s, ∞) = 0} = {A₁(t) ≤ s}.
 - The parabolic and rate-one ensembles are line ensembles, almost surely strictly ordered, and R₁
   and ℒ₁ have one-point laws F₂(s + t²) and F₂(√2 s + t²) at time t.
 
 **Checks.**
 
 - At s = t the kernel is the Airy kernel ∫₀^∞ Ai(x + u) Ai(y + u) du of SpecialFunctionsAiry §8.5,
-  and each one-time slice of A is the Airy point process of RandomMatrices §8.4.
+  and the counts of each one-time slice of A on disjoint bounded windows have the joint count laws
+  of the Airy kernel (RandomMatrices §§8.3–8.4): both generating functions expand in the same
+  factorial moments ∫ det[K_Ai(xᵢ, xⱼ)], absolutely by Hadamard's inequality.
 - K depends on the times only through s − t, so a common shift of all times leaves the defining
   property unchanged, and t ↦ A(· + c) is again a stationary Airy line ensemble.
 - *Negative control: K is not Hermitian.* For s > t, K(s, x; t, x) = ∫₀^∞ e^(−u(s−t)) Ai(x + u)² du
@@ -225,8 +232,8 @@ SpatialPointProcessFoundations §1.1; RandomMatrices §8.4.
 
 - Mathlib: `ContinuousMap.measurableSpace`, `ContinuousMap.borel_eq_iSup_comap_eval`.
 - Tau Ceti: `Real.airyAi`, `TauCeti.IsDeterminantal`, `TauCeti.PointMeasure`.
-- SpecialFunctionsAiry §1.1, §3.4, §3.6, §8.5; DeterminantalPointProcesses §1.1, §2.1;
-  SpatialPointProcessFoundations §1.1; RandomMatrices §8.4.
+- SpecialFunctionsAiry §1.1, §3.4, §3.6, §8.5; DeterminantalPointProcesses §1.1, §2.1, §2.4;
+  SpatialPointProcessFoundations §1.1; RandomMatrices §8.3 (for a Check), §8.4.
 
 ## Layer 2: avoiding bridges and the Brownian Gibbs property
 
@@ -260,7 +267,7 @@ exists.
 
 *Needs:* 1.1; StochasticCalculus §1.4, §6.2, Layer 8 and §8.4 (full support of Wiener measure);
 Tau Ceti `TauCeti.standardBrownianBridgeMeasure`, `TauCeti.wienerMeasure`; Mathlib
-`ProbabilityTheory.cond`.
+`ProbabilityTheory.cond`, `MeasureTheory.Measure.pi`.
 
 - NC is open in the uniform topology, since the continuous functions f − B₁, Bᵢ − Bᵢ₊₁ and B_k − g
   attain positive minima on [a, b] (as extended reals); so NC is Borel.
@@ -350,19 +357,20 @@ Definition 2.2 is the same with rate σ.
 - StochasticCalculus §1.4 (bridge law and covariance), §6.2 (reflection), Layer 8
   (Cameron–Martin) and §8.4 (full support of Wiener measure).
 - Tau Ceti: `TauCeti.standardBrownianBridgeMeasure`, `TauCeti.wienerMeasure`.
-- Mathlib: `ProbabilityTheory.cond`, conditional expectation.
+- Mathlib: `ProbabilityTheory.cond`, `MeasureTheory.Measure.pi`, conditional expectation.
 
 ## Layer 3: directed metrics and last passage
 
 ### 3.1 Directed metrics
 
-A directed metric of positive sign on a set X is a function e : X × X → (−∞, +∞] with e(x, x) = 0
-and e(x, z) ≤ e(x, y) + e(y, z) for all x, y, z; neither symmetry nor nonnegativity is asked. A
-function e is a directed metric of negative sign if −e is one of positive sign: it takes values in
-[−∞, +∞) and satisfies the reverse triangle inequality e(x, z) ≥ e(x, y) + e(y, z) (DDV
-Definition 3.1; DV21 §1.3). `IsNegativeDirectedMetric` states the negative sign. Values lie in
-Mathlib's `EReal`; excluding ⊥ (positive sign) or ⊤ (negative sign) keeps every sum in the
-triangle inequality away from ⊤ + ⊥.
+Let X be a set. A function e : X × X → (−∞, +∞] that vanishes on the diagonal, e(x, x) = 0, and
+satisfies the triangle inequality e(x, z) ≤ e(x, y) + e(y, z) for all x, y, z is called a directed
+metric of positive sign on X; neither symmetry nor nonnegativity is asked. Reversing the sign
+gives the negative notion: e is a directed metric of negative sign when −e is of positive sign,
+that is, when e takes values in [−∞, +∞), vanishes on the diagonal and satisfies the reverse
+triangle inequality e(x, z) ≥ e(x, y) + e(y, z) (DDV Definition 3.1; DV21 §1.3).
+`IsNegativeDirectedMetric` states the negative sign. Values lie in Mathlib's `EReal`; excluding ⊥
+(positive sign) or ⊤ (negative sign) keeps every sum in the triangle inequality away from ⊤ + ⊥.
 
 **Space-time extension.** A function e on ℝ⁴↑ with the reverse triangle inequality on chains
 s < r < t extends to a directed metric of negative sign on ℝ² by setting e(p; p) = 0 and
@@ -514,8 +522,9 @@ Definition 3.2 asks independence only for disjoint closed intervals, a weaker co
 **Rescalings.** For ε > 0, L_ε(x, s; y, t) = εL(ε^(−1/2)x, s; ε^(−1/2)y, t) (DDV (1.2)); for
 q > 0 the 1:2:3 transform is qL(q^(−2)x, q^(−3)s; q^(−2)y, q^(−3)t) (DOV Lemma 10.2, item 5;
 Dau23 Lemma 2.2, item 5). That the directed landscape is invariant in law under the 1:2:3
-transform and the skew transformations, and that L_ε → d as ε → 0, are theorems (DOV Lemma 10.2 and
-Corollary 10.7) and stay outside.
+transform and the skew transformations (DOV Lemma 10.2), and that L_ε → d uniformly on bounded
+sets as ε → 0 (DDV §1, after (1.2); it follows from the bound of DOV Corollary 10.7), are theorems
+and stay outside.
 
 *Needs:* 3.1, 4.1; Mathlib independence of σ-algebras and continuous maps on ℝ⁴↑.
 
@@ -710,9 +719,9 @@ needs. QRV work on the canonical space of the noise, where σ(W)-measurability o
 On a general probability space it is part of the definition: without it, S + Y with Y centred,
 integrable and independent of W would satisfy the same identities.
 
-*Needs:* 5.1; WienerChaosAndMalliavinCalculus §1.1, §§4.1–4.3, §5.1; Tau Ceti
-`TauCeti.isonormalSigma`, `TauCeti.gaussianL2`, `TauCeti.cylinderGrad`; Mathlib conditional
-expectation and Lévy's upward theorem.
+*Needs:* 5.1, and 5.2 for the Walsh Check; WienerChaosAndMalliavinCalculus §1.1, §§4.1–4.3, §5.1;
+Tau Ceti `TauCeti.isonormalSigma`, `TauCeti.gaussianL2`, `TauCeti.cylinderGrad`; Mathlib
+`HilbertBasis`, conditional expectation and Lévy's upward theorem.
 
 - **Uniqueness** (QRV Proposition 12, item 1; `IsSkorokhodIntegral.ae_eq`). Two integrals S, S′
   of the same G agree almost surely. The difference is σ(W)-measurable, integrable and orthogonal
@@ -772,7 +781,8 @@ expectation and Lévy's upward theorem.
   `TauCeti.gaussianL2`, `TauCeti.cylinderGrad`, `TauCeti.Probability.IsFilteredPreBrownianReal`,
   `TauCeti.Probability.IsItoIntegral`, `TauCeti.BrownianIntegrable.exists_isItoIntegral`,
   `TauCeti.Probability.isItoIntegral_unique`.
-- Mathlib: `MeasureTheory.Lp`, `MeasureTheory.Filtration.predictable`, `MeasureTheory.condExp`.
+- Mathlib: `MeasureTheory.Lp`, `MeasureTheory.Filtration.predictable`, `MeasureTheory.condExp`,
+  `HilbertBasis`.
 
 ## Layer 6: heat kernels
 
@@ -965,7 +975,8 @@ u(x, t) = ∫ q_t(x − y) dς(y) + β S(x, t) almost surely, S(x, t) being its 
 Definition 1 is the case α = β = 1.
 
 **One-dimensional space-time equation** (QRV Definition 34). The same with W a space-time white
-noise on (0, ∞) × ℝ, a finite Borel measure ς on ℝ, the kernel g_(t−s)(x − y), and
+noise on ℝ × ℝ (5.1 with D = ℝ; no filtration is involved, and only its values on functions
+vanishing outside (0, T] × ℝ enter), a finite Borel measure ς on ℝ, the kernel g_(t−s)(x − y), and
 K_(x,t)u(y, s) = 1(s < t) g_(t−s)(x − y) u(y, s), a random function of (y, s). That its solution
 is the Itô–Walsh solution of 7.1 is QRV Theorem 4 and stays outside; the agreement with the Walsh
 integral in 5.3 is its one-step case.
@@ -1172,7 +1183,8 @@ The consistency of these densities rests on positivity and the Chapman–Kolmogo
 the polymer is a predicate on a random measure and its existence stays outside, as does its
 description as a Gaussian multiplicative chaos over Brownian bridges (QRV Theorem 3).
 
-*Needs:* 7.1; StochasticCalculus §1.4; Tau Ceti `TauCeti.standardBrownianBridgeMeasure`.
+*Needs:* 7.1, and 2.1 and 5.1 for the Checks; StochasticCalculus §1.4; Tau Ceti
+`TauCeti.standardBrownianBridgeMeasure`; Mathlib `ContinuousMap.borel_eq_iSup_comap_eval`.
 
 - A random measure with these finite-dimensional densities is unique when it exists: the Borel
   σ-algebra of C([s, t], ℝ) is generated by evaluations.
@@ -1196,14 +1208,15 @@ description as a Gaussian multiplicative chaos over Brownian bridges (QRV Theore
 
 ### Dependencies
 
-- Layer 7.
+- Layer 7; 2.1 and 5.1 for the Checks.
 - StochasticCalculus §1.4; Tau Ceti `TauCeti.standardBrownianBridgeMeasure`.
+- Mathlib: `ContinuousMap.borel_eq_iSup_comap_eval`.
 
 ## Downstream consumers
 
 No roadmap on main consumes these definitions. DysonBrownianMotion names the Airy line ensembles
-as outside its scope, and RandomMatrices stops at the one-time Airy point process. Roadmaps on the
-following results would state their theorems in this vocabulary:
+as outside its scope, and RandomMatrices stops at the joint count laws of the Airy kernel at one
+time. Roadmaps on the following results would state their theorems in this vocabulary:
 
 - geodesic networks of the directed landscape use 3.1, 4.2 and 4.3 (Dau23);
 - upper-tail large deviations of the directed landscape use 3.1 and 4.2 with the space E (DDV);
@@ -1229,8 +1242,8 @@ the open KPZ equation and its stationarity notion, the KPZ one-point laws and th
 **Cited, not redefined.**
 
 - The Airy function and the Airy kernel: SpecialFunctionsAiry and Tau Ceti `Real.airyAi`; F₂ and
-  the one-time Airy point process: RandomMatrices §8.4. `Suggested.lean` writes F₂ as its Fredholm
-  series only to state the one-point law against the pinned libraries.
+  the joint count laws of the Airy kernel at one time: RandomMatrices §§8.3–8.4. `Suggested.lean`
+  writes F₂ as its Fredholm series only to state the one-point law against the pinned libraries.
 - Determinantal point processes in count form and point measures: DeterminantalPointProcesses §2.1,
   SpatialPointProcessFoundations §1.1, Tau Ceti.
 - Wiener measure, Brownian bridges, filtered Brownian motion, the Itô integral, reflection,
@@ -1308,8 +1321,8 @@ construction, and Gaussian multiplicative chaos over path measures.
 ### From TauCetiRoadmap.StochasticCalculus
 
 - §1.1 (continuous modifications): the cylindrical Wiener process (5.1).
-- §1.2 (Wiener space) and §1.3 (filtered Brownian motion): Brownian last passage, the noise
-  filtration and the Hariya–Yor law (3.2, 5.1, 8.3).
+- §1.2 (Wiener space) and §1.3 (filtered Brownian motion): the noise filtration and the
+  Hariya–Yor law (5.1, 8.3).
 - §1.4 (bridge law, covariance and endpoint kernel): avoiding bridges and the polymer at β = 0
   (2.1, 9.1).
 - §§3.1–3.2 (predictable measure and Brownian integral): the series form of the Walsh integral
@@ -1334,6 +1347,9 @@ construction, and Gaussian multiplicative chaos over path measures.
 - §1.1 (Hadamard's inequality) and §2.1 (the count form of the definition; that roadmap's scope
   section excludes the theory of non-Hermitian kernels, none of which is used here): the Airy line
   ensemble and its one-point law (1.2).
+- §2.4 (the void probability series on a bounded window, for a positive semidefinite kernel with
+  locally integrable diagonal), applied at one time, where the kernel is K_Ai: the one-point law
+  (1.2).
 
 ### From TauCetiRoadmap.SpatialPointProcessFoundations
 
@@ -1347,8 +1363,10 @@ construction, and Gaussian multiplicative chaos over path measures.
 
 ### From TauCetiRoadmap.RandomMatrices
 
-- §8.4 (the Airy kernel process, F₂ = det(I − K_Ai) on L²(s, ∞) and the trace bound
-  ∫_s^∞ K_Ai(x, x) dx < ∞): the one-point law of the Airy line ensemble (1.2).
+- §8.4 (F₂ = det(I − K_Ai) on L²(s, ∞) and the trace bound ∫_s^∞ K_Ai(x, x) dx < ∞): the
+  one-point law of the Airy line ensemble (1.2).
+- §8.3 (joint count laws of continuous kernels) with the Airy kernel limits of §8.4: a Check of
+  1.2.
 
 ## References
 

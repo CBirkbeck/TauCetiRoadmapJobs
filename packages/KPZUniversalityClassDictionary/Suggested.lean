@@ -143,7 +143,7 @@ theorem avoidingAcceptance_pos {k : ℕ} {a b θ : ℝ} (hab : a < b) (hθ : 0 <
 
 /-! ## Layer 3: directed metrics and last passage -/
 
-/-- A directed metric of negative sign on `X` (DDV Definition 3.1 with the sign reversed): a
+/-- A directed metric of negative sign on `X` (DDV Definition 3.1): a
 function into `[−∞, +∞)` that vanishes on the diagonal and satisfies the reverse triangle
 inequality `e(x, y) + e(y, z) ≤ e(x, z)`. -/
 def IsNegativeDirectedMetric {X : Type*} (e : X → X → EReal) : Prop :=
