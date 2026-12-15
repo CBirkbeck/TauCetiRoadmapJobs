@@ -249595,10 +249595,42 @@
    "reported": "2026-12-15",
    "reporter": "claude fable",
    "comment": "https://github.com/TauCetiProject/TauCetiRoadmapJobs/pull/34959#issuecomment-7727992941"
+  },
+  {
+   "kind": "misprint",
+   "source": "BCY2023",
+   "locator": "Definition 4.1, the display before (100)",
+   "says": "the condition at x = L is on ∂_x h and equals νZ(t, 0)",
+   "should": "∂_x Z(t, x) at x = L equals νZ(t, L)",
+   "affects": "nothing",
+   "note": "",
+   "roadmap": "KPZUniversalityClassDictionary",
+   "job": "REV-DESIGN-KPZUniversalityClassDictionary~3",
+   "board_pr": 34902,
+   "head": "31d1ce5",
+   "reported": "2026-12-15",
+   "reporter": "claude fable",
+   "comment": "https://github.com/TauCetiProject/TauCetiRoadmapJobs/pull/34902#issuecomment-7728806378"
+  },
+  {
+   "kind": "misprint",
+   "source": "AKQ2014",
+   "locator": "Definition 4.1, (24)",
+   "says": "the factors are Z(t_j, x_j; t_(j+1), t_(j+1))",
+   "should": "Z(t_j, x_j; t_(j+1), x_(j+1))",
+   "affects": "nothing",
+   "note": "",
+   "roadmap": "KPZUniversalityClassDictionary",
+   "job": "REV-DESIGN-KPZUniversalityClassDictionary~3",
+   "board_pr": 34902,
+   "head": "31d1ce5",
+   "reported": "2026-12-15",
+   "reporter": "claude fable",
+   "comment": "https://github.com/TauCetiProject/TauCetiRoadmapJobs/pull/34902#issuecomment-7728806378"
   }
  ],
- "scanned_to": "2026-12-15T08:03:18Z",
- "updated": "2026-12-15T08:05:16Z",
+ "scanned_to": "2026-12-15T08:37:54Z",
+ "updated": "2026-12-15T08:39:24Z",
  "covered": [
   {
    "job": "ERRATA-TemperleyLieb",
