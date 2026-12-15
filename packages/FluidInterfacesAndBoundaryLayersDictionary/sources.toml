@@ -1,0 +1,295 @@
+schema = "tauceti-roadmap-sources/v1"
+roadmap = "FluidInterfacesAndBoundaryLayersDictionary"
+
+[[source]]
+id = "CEG26"
+authors = "Diego Córdoba, Alberto Enciso, Nastasia Grubic"
+title = "Finite-time singularity formation for angled-crested water waves"
+year = 2023
+venue = "Duke Math. J. 175 (2026), no. 12"
+doi = "10.1215/00127094-2025-0063"
+arxiv = "2303.00027v4"
+locator_scheme = "theorem"
+locator = "(1.1a)-(1.1d) and (1.2) (p. 1); (1.3) (p. 2); (2.1)-(2.3) (p. 4); (2.4) and Remark 2.1 (p. 5); the corner assumption (pp. 5-6); the definition of σ after (2.15) (p. 7); (2.21) and the corner form of the sign condition (p. 8); (4.5) (p. 25)"
+cited_for = ["periodic plane of the periodic water waves (§1.1)", "kinematic condition in parametric form, Lagrangian parametrizations, corners (§3.1)", "water-wave equations, bounded and periodic variants, removal of gravity (§5.1)", "Taylor coefficient and its boundary formula, cited (§5.2)", "Rayleigh-Taylor sign condition, classical and degenerate at a corner (§5.3)"]
+version_note = "arXiv v4 read (arXiv title says angled-crested, the published one angle-crested); published in Duke Math. J. 175 (2026), no. 12 (doi from the filed target); locators are to the arXiv version read; printed page = PDF page; the published numbering was not checked"
+url = "https://arxiv.org/abs/2303.00027v4"
+fetched_from = "https://arxiv.org/pdf/2303.00027v4"
+fetched_at = "2026-12-15T12:18:21Z"
+sha256 = "eb742d35e37de908396559dde0da9a592d28ff4afc899dcbace58d0244f302a0"
+licence_class = "open-repository"
+status = "certified"
+accessed = "2026-12-15"
+
+[[source]]
+id = "WW24"
+authors = "Erik Wahlén, Jörg Weber"
+title = "Large-amplitude steady gravity water waves with general vorticity and critical layers"
+year = 2022
+venue = "Duke Math. J. 173, no. 11 (2024), 2197-2257"
+doi = "10.1215/00127094-2023-0054"
+arxiv = "2204.10071v4"
+locator_scheme = "theorem"
+locator = "(2.3a)-(2.3d) (p. 5); the hypothesis on γ, the moving frame and the hydraulic head (p. 6); Lemma 2.1 (p. 6); (2.7)-(2.8b) (p. 7); (2.9)-(2.11) and the laminar flows with Q = λ²/2 (p. 8)"
+cited_for = ["vorticity functions and their regularity class (§6.1)", "Bernoulli condition and its normalisation (§6.2)", "steady water waves with vorticity, strip-like domains, laminar flows, symmetric waves (§6.3)", "overhanging surfaces allowed by (2.8a) (§6.5)"]
+version_note = "arXiv v4 read; published in Duke Math. J. 173 (2024), no. 11; locators are to the arXiv version read; printed page = PDF page; the published numbering was not checked"
+url = "https://arxiv.org/abs/2204.10071v4"
+fetched_from = "https://arxiv.org/pdf/2204.10071v4"
+fetched_at = "2026-12-15T12:18:38Z"
+sha256 = "5204d8bfd2cd5131daf0e5b456db8d758936dfcead2ae5d7bedc3713eac6788e"
+licence_class = "open-repository"
+status = "certified"
+accessed = "2026-12-15"
+
+[[source]]
+id = "IM26"
+authors = "Sameer Iyer, Nader Masmoudi"
+title = "Global-in-$x$ Stability of Steady Prandtl Expansions for 2D Navier-Stokes Flows"
+year = 2020
+venue = "Forum Math. Pi 14 (2026)"
+doi = "10.1017/fmp.2026.10027"
+arxiv = "2008.12347v2"
+locator_scheme = "theorem"
+locator = "(1.1)-(1.5) (p. 2); (1.6)-(1.13) (pp. 2-3); (1.21)-(1.24) (p. 6)"
+cited_for = ["no-slip condition (§1.3)", "stationary Prandtl equations with inflow data at x = 0 (§7.1)", "Prandtl scaling of stationary Navier-Stokes on the quadrant (§7.2)", "Blasius profile with the shift x0 = 1, and its normalisation slip in (1.21)-(1.23) (§7.3)"]
+version_note = "arXiv v2 read, titled 'Global-in-x stability of steady Prandtl expansions for 2D Navier-Stokes flows'; the filed target gives the Forum Math. Pi 14 (2026) title 'Global inviscid limit of 2D, stationary Navier-Stokes and stability of Prandtl expansions' and doi; matched by authors and content, the published text was not read; locators are to the arXiv version; printed page = PDF page"
+url = "https://arxiv.org/abs/2008.12347v2"
+fetched_from = "https://arxiv.org/pdf/2008.12347v2"
+fetched_at = "2026-12-15T12:18:54Z"
+sha256 = "cfdee5939a8e2d8ad5786d198900246e0d8a779dbe50ae023cdc380ddae05aae"
+licence_class = "open-repository"
+status = "certified"
+accessed = "2026-12-15"
+
+[[source]]
+id = "DdPMW26"
+authors = "Juan Dávila, Manuel del Pino, Monica Musso, Miles H. Wheeler"
+title = "Overhanging solitary water waves"
+year = 2024
+venue = "Invent. Math. 244 (2026), no. 2"
+doi = "10.1007/s00222-026-01404-w"
+arxiv = "2409.01182v1"
+locator_scheme = "theorem"
+locator = "(1.1) (p. 1); (1.2)-(1.9) and the definition of overhanging after (1.9) (p. 2); Theorem 1.1 (p. 5)"
+cited_for = ["water-wave equations over a flat bottom (§5.1)", "constant vorticity function (§6.1)", "Bernoulli condition measured from the asymptotic surface (§6.2)", "solitary waves, the laminar limit Ψ_S, β = 1 - ω/2 (§6.4)", "overhanging waves (§6.5)"]
+version_note = "arXiv v1 read (OCR extraction; displays used were read on rendered pages 1, 2 and 5); published in Invent. Math. 244 (2026), no. 2; locators are to the arXiv version; printed page = PDF page; the published numbering was not checked"
+url = "https://arxiv.org/abs/2409.01182v1"
+fetched_from = "https://arxiv.org/pdf/2409.01182v1"
+fetched_at = "2026-12-15T12:33:52Z"
+sha256 = "c2fa51b81c3beab51afd4c221023de90cf742dee8a09b050102f6c24b0a19c8b"
+licence_class = "open-repository"
+status = "certified"
+accessed = "2026-12-15"
+
+[[source]]
+id = "IM26b"
+authors = "Sameer Iyer, Nader Masmoudi"
+title = "Reversal in the Stationary Prandtl Equations"
+year = 2022
+venue = "Publ. Math. Inst. Hautes Études Sci. 144 (2026)"
+doi = "10.5802/pmihes.31"
+arxiv = "2203.02845v4"
+locator_scheme = "theorem"
+locator = "(1.1)-(1.3) (p. 3); (1.4)-(1.6) (p. 6); Lemma 1.1 (p. 7); (1.21)-(1.24) (pp. 12-13); Theorems 1.7-1.8 (p. 17)"
+cited_for = ["no-slip condition (§1.3)", "stationary Prandtl equations on (1, 1+L), mixed forward-backward data under reversal (§7.1)", "Falkner-Skan profiles, the reversed branch, and the similarity-variable slip in (1.5)-(1.6) (§7.4)"]
+version_note = "arXiv v4 read; published in Publ. Math. IHÉS 144 (2026); locators are to the arXiv version read; printed page = PDF page; the published numbering was not checked"
+url = "https://arxiv.org/abs/2203.02845v4"
+fetched_from = "https://arxiv.org/pdf/2203.02845v4"
+fetched_at = "2026-12-15T12:34:02Z"
+sha256 = "2b82d1c460b68b83f5ae0bcf5bf441dfb2bc2b6b8d3b3ef936c1796792ba8709"
+licence_class = "open-repository"
+status = "certified"
+accessed = "2026-12-15"
+
+[[source]]
+id = "Zla26"
+authors = "Andrej Zlatoš"
+title = "Maximal Double-Exponential Growth for the Euler Equation on the Half-Plane"
+year = 2025
+venue = "Invent. Math. 243 (2026), no. 1"
+doi = "10.1007/s00222-025-01374-5"
+arxiv = "2507.04198v2"
+locator_scheme = "theorem"
+locator = "(1.1)-(1.2) and Theorem 1.1 (p. 1); the no-flow condition (pp. 1-2)"
+cited_for = ["no-penetration condition (§1.2)", "Yudovich solutions on the half-plane, odd reflection, sign convention (§2.3)"]
+version_note = "arXiv v2 read (OCR extraction); published in Invent. Math. 243 (2026), no. 1; locators are to the arXiv version; printed page = PDF page; the published numbering was not checked"
+url = "https://arxiv.org/abs/2507.04198v2"
+fetched_from = "https://arxiv.org/pdf/2507.04198v2"
+fetched_at = "2026-12-15T12:35:51Z"
+sha256 = "ca979e8995b5a61c304541678d80312d96a2a6f15231d68990393cd45e900d29"
+licence_class = "open-repository"
+status = "certified"
+accessed = "2026-12-15"
+
+[[source]]
+id = "Zla25"
+authors = "Andrej Zlatoš"
+title = "Local regularity and finite time singularity for the generalized SQG equation on the half-plane"
+year = 2023
+venue = "Duke Math. J. 174, no. 17 (2025), 3493-3533"
+doi = "10.1215/00127094-2025-0024"
+arxiv = "2305.02427v2"
+locator_scheme = "theorem"
+locator = "(1.1)-(1.2) (p. 1); (1.3) and the patch remarks (p. 2); Theorem 1.1 (p. 4); Theorem 1.3 (p. 5)"
+cited_for = ["generalized SQG velocity laws, stream-function convention, half-plane kernel (§4.1)", "patch solutions on the half-plane touching the boundary (§4.2)"]
+version_note = "arXiv v2 read; published in Duke Math. J. 174 (2025), no. 17; locators are to the arXiv version read; printed page = PDF page; the published numbering was not checked"
+url = "https://arxiv.org/abs/2305.02427v2"
+fetched_from = "https://arxiv.org/pdf/2305.02427v2"
+fetched_at = "2026-12-15T12:18:41Z"
+sha256 = "b23939c874c5ce7f29018cd940a7ecd753e0f1a30881dee4f13c732b78a38736"
+licence_class = "open-repository"
+status = "certified"
+accessed = "2026-12-15"
+
+[[source]]
+id = "DEJ24"
+authors = "Theodore D. Drivas, Tarek M. Elgindi, In-Jee Jeong"
+title = "Twisting in Hamiltonian Flows and Perfect Fluids"
+year = 2023
+venue = "Invent. Math. 238 (2024), no. 1"
+doi = "10.1007/s00222-024-01285-x"
+arxiv = "2305.09582v3"
+locator_scheme = "theorem"
+locator = "Theorem 1.1 (p. 3); Theorem 2.10 (p. 15); Remark 2.12 (p. 16); (3.1)-(3.2) (p. 18); (3.3)-(3.4) and the Biot-Savart law on the channel (p. 19); (3.10)-(3.11) (p. 24); Lemma 3.9 and Theorem 3.10 (p. 25); §3.4 (p. 26)"
+cited_for = ["periodic channel (§1.1)", "no-penetration condition (§1.2)", "Euler on the channel (§2.1)", "shear flows on the channel and the torus (§2.2)", "Yudovich solutions on the channel (§2.3)", "torus gSQG law, its parameter α_DEJ24 = 1 - α and the sign of (3.11) (§4.1)", "vortex patches as weak solutions (§4.2)"]
+version_note = "arXiv v3 read (OCR extraction; pp. 24-25 read on rendered pages); published in Invent. Math. 238 (2024), no. 1; locators are to the arXiv version; printed page = PDF page; the published numbering was not checked"
+url = "https://arxiv.org/abs/2305.09582v3"
+fetched_from = "https://arxiv.org/pdf/2305.09582v3"
+fetched_at = "2026-12-15T12:30:33Z"
+sha256 = "f5862e8e2473f2ee1081a5547d8ae4e450b3d5a24a762d749153000e5409e2f6"
+licence_class = "open-repository"
+status = "certified"
+accessed = "2026-12-15"
+
+[[source]]
+id = "MZ24"
+authors = "Nader Masmoudi, Weiren Zhao"
+title = "Nonlinear inviscid damping for a class of monotone shear flows in finite channel"
+year = 2020
+venue = "Ann. of Math. (2) 199 (2024), no. 3"
+doi = "10.4007/annals.2024.199.3.3"
+arxiv = "2001.08564v1"
+locator_scheme = "theorem"
+locator = "(1.1) (p. 1); Theorem 1.1 with its hypotheses 1-4 (p. 2)"
+cited_for = ["periodic channel (§1.1)", "monotone shear flows, flat near the walls (§2.2)"]
+version_note = "arXiv v1 read; published in Ann. of Math. 199 (2024), no. 3; locators are to the arXiv version read; printed page = PDF page; the published numbering was not checked"
+url = "https://arxiv.org/abs/2001.08564v1"
+fetched_from = "https://arxiv.org/pdf/2001.08564v1"
+fetched_at = "2026-12-15T12:30:39Z"
+sha256 = "7725a9ea2b28fc129ff59f5de863813d75a5eb73c72be4b023a51fa52be94621"
+licence_class = "open-repository"
+status = "certified"
+accessed = "2026-12-15"
+
+[[source]]
+id = "GS26"
+authors = "Jun Geng, Zhongwei Shen"
+title = "Resolvent Estimates in $L^\\infty$ for the Stokes Operator in Nonsmooth Domains"
+year = 2024
+venue = "Invent. Math. 243 (2026), no. 2"
+doi = "10.1007/s00222-025-01383-4"
+arxiv = "2408.03844v2"
+locator_scheme = "theorem"
+locator = "(1.1)-(1.3) (p. 1); (1.9), Theorem 1.1 and Remark 1.2 (p. 3); the definition of C_(0,σ), the pseudo-resolvent and the Stokes operator, and Corollary 1.5 (p. 4); Remark 3.10 (p. 18); Remark 9.6 (p. 34)"
+cited_for = ["solenoidal spaces L^∞_σ and C_(0,σ) (§1.2)", "no-slip condition (§1.3)", "Stokes operator on a domain, its sign, sectoriality and the analytic semigroup cited as remarks, exterior domains (§2.4)"]
+version_note = "arXiv v2 read (OCR extraction; displays checked against the surrounding text); published in Invent. Math. 243 (2026), no. 2; locators are to the arXiv version; printed page = PDF page; the published numbering was not checked"
+url = "https://arxiv.org/abs/2408.03844v2"
+fetched_from = "https://arxiv.org/pdf/2408.03844v2"
+fetched_at = "2026-12-15T12:26:15Z"
+sha256 = "6279e3d3d50654cde3367111d99d17f2bccb3f195b76368fd0f2e51f4b1ee148"
+licence_class = "open-repository"
+status = "certified"
+accessed = "2026-12-15"
+
+[[source]]
+id = "EPP25"
+authors = "Alberto Enciso, Javier Peñafiel-Tomás, Daniel Peralta-Salas"
+title = "An extension theorem for weak solutions of the 3d incompressible Euler equations and applications to singular flows"
+year = 2024
+venue = "Forum of Mathematics, Pi 13 (2025) e21"
+doi = "10.1017/fmp.2025.10012"
+arxiv = "2404.08115v3"
+locator_scheme = "theorem"
+locator = "the definition of weak solution (p. 3); the flat periodic vortex sheet (p. 4); Theorem 1.4 (p. 5)"
+cited_for = ["distributional Euler solutions, pressure-free form (§2.1)", "vortex sheets and the flat periodic sheet (§3.2)"]
+version_note = "arXiv v3 read (OCR extraction; pp. 3-4 read on rendered pages); published in Forum Math. Pi 13 (2025), e21; locators are to the arXiv version; printed page = PDF page; the published numbering was not checked"
+url = "https://arxiv.org/abs/2404.08115v3"
+fetched_from = "https://arxiv.org/pdf/2404.08115v3"
+fetched_at = "2026-12-15T12:38:24Z"
+sha256 = "f52d883ae138db2513d761eeb60cc8de44cb57df66bf635b7129be9f3bfa7e83"
+licence_class = "open-repository"
+status = "certified"
+accessed = "2026-12-15"
+
+[[source]]
+id = "HHM25"
+authors = "Zineb Hassainia, Taoufik Hmidi, Nader Masmoudi"
+title = "Rigorous derivation of the leapfrogging motion for planar Euler equations"
+year = 2023
+venue = "Invent. Math. 242 (2025), no. 3"
+doi = "10.1007/s00222-025-01368-3"
+arxiv = "2311.15765v2"
+locator_scheme = "theorem"
+locator = "(1.1) (p. 2); (1.5)-(1.6) and Theorem 1.1 (p. 4); (3.6) (p. 17)"
+cited_for = ["kinematic condition in contour form (§3.1)", "four-patch configuration and contour dynamics (§4.2)"]
+version_note = "arXiv v2 read; published in Invent. Math. 242 (2025), no. 3; locators are to the arXiv version read; printed page = PDF page; the published numbering was not checked"
+url = "https://arxiv.org/abs/2311.15765v2"
+fetched_from = "https://arxiv.org/pdf/2311.15765v2"
+fetched_at = "2026-12-15T12:38:29Z"
+sha256 = "5c3ecff79051ab5bff9baebe2a634c00b5cd46f6045adf65337911aca9ad0afe"
+licence_class = "open-repository"
+status = "certified"
+accessed = "2026-12-15"
+
+[[source]]
+id = "KYZ17"
+authors = "Alexander Kiselev, Yao Yao, Andrej Zlatoš"
+title = "Local regularity for the modified SQG patch equation"
+year = 2015
+venue = "Comm. Pure Appl. Math. 70 (2017)"
+arxiv = "1508.07611v1"
+locator_scheme = "theorem"
+locator = "(1.1) (p. 2); (1.2) and Definition 1.1 (p. 4); Definition 1.2 with (1.6), Remarks 2-3 (p. 5); Remark 4 and the note on nested patches after it (p. 6)"
+cited_for = ["half-plane gSQG law and its sign convention (§4.1)", "patch solutions, Hausdorff-sense motion, regularity classes, nested patches (§4.2)", "kinematic condition for patch boundaries (§3.1)"]
+version_note = "arXiv v1 read; published in Comm. Pure Appl. Math. 70 (2017) (doi not recorded: not confirmed); locators are to the arXiv version read; printed page = PDF page; added in triage, not in the filed list"
+url = "https://arxiv.org/abs/1508.07611v1"
+fetched_from = "https://arxiv.org/pdf/1508.07611v1"
+fetched_at = "2026-12-15T12:22:21Z"
+sha256 = "cb6d14e6c9e5cc5c9a913961676ab5d468e9e43dd3b189653a14032af0204fbe"
+licence_class = "open-repository"
+status = "certified"
+accessed = "2026-12-15"
+
+[[source]]
+id = "DLSz09"
+authors = "Camillo De Lellis, László Székelyhidi"
+title = "The Euler equations as a differential inclusion"
+year = 2007
+venue = "Ann. of Math. (2) 170 (2009), no. 3, 1417-1436"
+arxiv = "math/0702079v3"
+locator_scheme = "theorem"
+locator = "(1)-(2) (p. 1)"
+cited_for = ["distributional Euler solutions in velocity-pressure and pressure-free form (§2.1)"]
+version_note = "arXiv v3 read; published in Ann. of Math. (2) 170 (2009), no. 3, 1417-1436 (doi not recorded: not confirmed); locators are to the arXiv version read; added in triage, not in the filed list"
+url = "https://arxiv.org/abs/math/0702079v3"
+fetched_from = "https://arxiv.org/pdf/math/0702079v3"
+fetched_at = "2026-12-15T12:22:26Z"
+sha256 = "d2506d0e1a2522172f0bbfc6194dbbffb4bc99db7e1c5d7bc033e7378e9e6ffb"
+licence_class = "open-repository"
+status = "certified"
+accessed = "2026-12-15"
+
+[[source]]
+id = "AG13"
+authors = "Ken Abe, Yoshikazu Giga"
+title = "Analyticity of the Stokes semigroup in spaces of bounded functions"
+year = 2013
+venue = "Acta Mathematica 211"
+doi = "10.1007/s11511-013-0098-6"
+locator_scheme = "theorem"
+locator = "Lemma 6.3"
+cited_for = ["description of C_(0,σ) on bounded Lipschitz domains, as cited by GS26 p. 4 (§1.2 remark)"]
+version_note = "attribution only: cited through GS26 p. 4; the text was not read; recorded uncertified"
+url = "https://doi.org/10.1007/s11511-013-0098-6"
+licence_class = "none"
+status = "uncertified"
