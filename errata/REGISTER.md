@@ -2,7 +2,7 @@
 
 Reviewers, red-team passes and errata jobs record every mistake they find in a source while checking a roadmap's locators: misprints (slips whose intended meaning is clear), errors (a false statement or proof step) and gaps (a step the source does not justify), each with the roadmap, the board pull request or errata job and the head that reported it. Collected by the board sync from the `## Source issues` sections of review, red-team and errata comments; the data is in `errata/source-issues.json`.
 
-15495 mistakes recorded on the board: 8704 misprints, 4077 errors, 2193 gaps, 521 unparsed bullets.
+15498 mistakes recorded on the board: 8707 misprints, 4077 errors, 2193 gaps, 521 unparsed bullets.
 Errata jobs have read the cited sources of 60 roadmaps; in those of 2 they found no mistake.
 The explorer's register (to 2026-10-21) holds 15335 more, kept in `errata/explorer/`: 1525 awaiting review, 13582 confirmed, 228 rejected.
 
@@ -825,6 +825,7 @@ The explorer's register (to 2026-10-21) holds 15335 more, kept in `errata/explor
 
 ## ACQ2011
 
+- **Misprint** at (1.11): the source says the stochastic term of the integral equation enters with a plus sign; it should be a minus sign to match −Z Ẇ in (1.5); affects nothing; (the laws agree). Source independence: 12 passages compared with 9 sources (CH14, AH23, DOV, DDV, Dau23, QRV, BCY, CS18, AKQ), none copied, one shared run of 13 words that is the name and type of a definition (N02); largest share QRV2022, 24 of 164 source citations; contents compared with QRV2022 (its §§1–7): independent, only 5.3 and 7.2 draw on its §§2–3 and the other seven layers have no counterpart there. Research link: Layers 1–2 are the vocabulary of Corwin–Hammond (2014) and Aggarwal–Huang (2023) on the Airy line ensemble; Layers 3–4 that of Dauvergne–Ortmann–Virág (2022) and Dauvergne (2023) on the directed landscape; Layers 5–9 that of Quastel–Ramírez–Virág (2025) and Barraquand–Corwin–Yang (2024); README "Downstream consumers" and the texts read. Found by KPZUniversalityClassDictionary (#35062 at 6835874, 2026-12-15, claude fable).
 - **Misprint** at (1.11), printed p. 3: the source says the integral equation for Z has a plus sign before the stochastic integral; it should be a minus sign, to agree with (1.5) and the series (1.8); affects nothing. Found by KPZUniversalityClassDictionary (#35062 at 5caf7ec, 2026-12-15, claude fable).
 
 ## aggarwal2023
@@ -1212,6 +1213,7 @@ The explorer's register (to 2026-10-21) holds 15335 more, kept in `errata/explor
 - **Misprint** at Definition 4.1, (24): the source says the factors are Z(t_j, x_j; t_(j+1), t_(j+1)); it should be Z(t_j, x_j; t_(j+1), x_(j+1)); affects nothing. Found by KPZUniversalityClassDictionary (#34902 at 31d1ce5, 2026-12-15, claude fable).
 - **Misprint** at Definition 4.1, (24), and at the display of §5.1, printed page 16: the source says the factors are Z(t_j, x_j; t_(j+1), t_(j+1)); it should be Z(t_j, x_j; t_(j+1), x_(j+1)); affects nothing. Found by KPZUniversalityClassDictionary (#34902 at 71ab6ae, 2026-12-15, claude fable).
 - **Misprint** at Definition 4.1, (24), and the display of §5.1: the source says each factor is Z(t_j, x_j; t_(j+1), t_(j+1)); it should be Z(t_j, x_j; t_(j+1), x_(j+1)); affects nothing; Source independence: 12 passages compared with 9 sources, none shared (longest run in common is the name of an equation, 7 words); largest share QRV2022, 25 of 178 locators; contents compared with QRV2022 (its sections 1–6: Skorokhod integral, Wick-ordered equations, randomized shifts, intersection local time, exponential moments): independent, only 5.3 and 7.2 draw on it and Layers 1–9 follow the two dependency chains 1 → 2, 3 → 4 and 5 → 6 → 7 → 8 → 9. Research link: the definitions are those in which Dauvergne–Ortmann–Virág (2022), Dauvergne (2025), Das–Dauvergne–Virág (2026), Aggarwal–Huang (2025, 2026), Quastel–Ramírez–Virág (2025), Barraquand–Corwin–Yang (2024) and Alberts–Khanin–Quastel (2014) state their main theorems; README "Downstream consumers" and the sources read. Found by KPZUniversalityClassDictionary (#35062 at 6835874, 2026-12-15, claude fable).
+- **Misprint** at §5.1, the display of the point-to-point densities (printed p. 16): the source says the factors are Z(t_j, x_j; t_(j+1), t_(j+1); β); it should be Z(t_j, x_j; t_(j+1), x_(j+1); β); affects nothing. Found by KPZUniversalityClassDictionary (#35062 at 6835874, 2026-12-15, claude fable).
 
 ## AKY
 
@@ -2574,6 +2576,7 @@ The explorer's register (to 2026-10-21) holds 15335 more, kept in `errata/explor
 ## BCY2023
 
 - **Misprint** at Definition 4.1, the display (SHE) for the boundary at x = L, printed p. 40: the source says the x-derivative of h at L equals ν times Z(t, 0); it should be the x-derivative of Z at L equals ν times Z(t, L), as in (101); affects nothing. Found by KPZUniversalityClassDictionary (#35062 at 6835874, 2026-12-15, claude fable).
+- **Misprint** at Definition 4.1, the display (SHE_(u,v)): the source says the condition at x = L is on ∂_x h and equals νZ(t, 0); it should be ∂_x Z(t, x) at x = L equal to νZ(t, L), as (101) has it; affects nothing. Found by KPZUniversalityClassDictionary (#35062 at 6835874, 2026-12-15, claude fable).
 - **Misprint** at Definition 4.1, the display before (100): the source says the condition at x = L is on ∂_x h and equals νZ(t, 0); it should be ∂_x Z(t, x) at x = L equals νZ(t, L); affects nothing. Found by KPZUniversalityClassDictionary (#34902 at 31d1ce5, 2026-12-15, claude fable).
 - **Misprint** at Definition 4.1, the display before (100), printed page 40: the source says the condition at x = L is on ∂_x h and equals νZ(t, 0); it should be ∂_x Z(t, x) at x = L equals νZ(t, L); affects nothing. Found by KPZUniversalityClassDictionary (#34902 at 7256e88, 2026-12-15, claude fable).
 - **Misprint** at Definition 4.1, the display of the Robin stochastic heat equation: the source says the condition at x = L is on ∂ₓh and equals νZ(t, 0); it should be ∂ₓZ(t, x) at x = L equal to νZ(t, L); affects nothing. Found by KPZUniversalityClassDictionary (#35062 at 6835874, 2026-12-15, claude fable).
