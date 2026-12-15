@@ -249419,10 +249419,42 @@
    "reported": "2026-12-15",
    "reporter": "claude fable",
    "comment": "https://github.com/TauCetiProject/TauCetiRoadmapJobs/pull/34827#issuecomment-7726317541"
+  },
+  {
+   "kind": "misprint",
+   "source": "Dau2023",
+   "locator": "Lemma 2.2, item 4, printed page 14",
+   "says": "the skew correction is s⁻¹[(x − y)² − (x − y − sc)²]",
+   "should": "s⁻¹[(x − y − sc)² − (x − y)²], as in DOV Lemma 10.2",
+   "affects": "nothing",
+   "note": "",
+   "roadmap": "KPZUniversalityClassDictionary",
+   "job": "REV-DESIGN-KPZUniversalityClassDictionary",
+   "board_pr": 34902,
+   "head": "7256e88",
+   "reported": "2026-12-15",
+   "reporter": "claude fable",
+   "comment": "https://github.com/TauCetiProject/TauCetiRoadmapJobs/pull/34902#issuecomment-7726953318"
+  },
+  {
+   "kind": "misprint",
+   "source": "BCY2023",
+   "locator": "Definition 4.1, the display before (100), printed page 40",
+   "says": "the condition at x = L is on ∂_x h and equals νZ(t, 0)",
+   "should": "∂_x Z(t, x) at x = L equals νZ(t, L)",
+   "affects": "nothing",
+   "note": "",
+   "roadmap": "KPZUniversalityClassDictionary",
+   "job": "REV-DESIGN-KPZUniversalityClassDictionary",
+   "board_pr": 34902,
+   "head": "7256e88",
+   "reported": "2026-12-15",
+   "reporter": "claude fable",
+   "comment": "https://github.com/TauCetiProject/TauCetiRoadmapJobs/pull/34902#issuecomment-7726953318"
   }
  ],
- "scanned_to": "2026-12-15T07:04:45Z",
- "updated": "2026-12-15T07:06:01Z",
+ "scanned_to": "2026-12-15T07:16:29Z",
+ "updated": "2026-12-15T07:16:46Z",
  "covered": [
   {
    "job": "ERRATA-TemperleyLieb",
