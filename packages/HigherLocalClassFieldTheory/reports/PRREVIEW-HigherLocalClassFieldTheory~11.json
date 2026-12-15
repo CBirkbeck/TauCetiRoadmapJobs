@@ -1,0 +1,17 @@
+{
+ "review": {
+  "status": "needs_changes",
+  "reviewer": "independent-review-PRREVIEW-HigherLocalClassFieldTheory~11",
+  "head": "f68161a762d1cd1f26e784f6ab870991313560e7",
+  "pr": 1813,
+  "folder": "HigherLocalClassFieldTheory",
+  "date": "2026-12-15",
+  "findings": 1,
+  "blocking": 1,
+  "corrections": 1,
+  "format_notes": 0,
+  "notes": "incremental re-review of 58 changed lines since 549417c. Previous R01 (p = 2 for n >= 2 in mixed characteristic excluded from 2.7 on, no owner) is not repaired and is carried as the one finding; previous C01, N01, N02 are repaired. Checked: the new n = 1 passages of 2.7 and 2.9 (Moore's theorem in degree two, unique divisibility in degree >= 3, the Check at Q_2) by computation; Fesenko-Vostokov I (6.4) and (6.5) Corollary (1)-(2) against the text; KTheoryFiniteLocalFields 3.5 and 6.10 on main and at its two open revisions; the description against the head (one small correction). Automatic checks all passed; dependency check 0 problems; Suggested.lean elaborates with three sorry warnings only.",
+  "text": "df4dca6282bf33c6",
+  "supplier_gaps": "add"
+ }
+}
