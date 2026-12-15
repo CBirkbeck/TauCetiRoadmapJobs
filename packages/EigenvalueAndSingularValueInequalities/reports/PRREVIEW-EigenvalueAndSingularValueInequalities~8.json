@@ -1,0 +1,31 @@
+{
+ "review": {
+  "status": "accepted",
+  "reviewer": "independent-review-PRREVIEW-EigenvalueAndSingularValueInequalities~8",
+  "head": "642a7b0fa4d38ffb79e63b1ea85e64325cbcd99a",
+  "pr": 6303,
+  "folder": "EigenvalueAndSingularValueInequalities",
+  "date": "2026-12-15",
+  "findings": 0,
+  "blocking": 0,
+  "corrections": 2,
+  "format_notes": 0,
+  "notes": "incremental re-review of 0 changed lines since 68d783c; this round read the pull request's title and full live description against the head: the sentence about this folder (consumer note gains 5.2 for SubadditiveAndMultiplicativeErgodicTheorems 4.5) agrees with the 7-line diff against the merge base and with 4.5 and its supplier contract at this head; Horn's product inequality recomputed on complex examples; dependency check 0 problems; Suggested.lean elaborates (exit 0, 34 sorry warnings, one deprecation warning = C01); no change outside the pull request's own folders; previous C01 and C02 (untouched text) not repaired and carried, non-blocking; seeded sample lies in untouched text whose books cannot be read",
+  "text": "5a3bbf1802f182e8",
+  "supplier_gaps": "add",
+  "carried": {
+   "from": "642a7b0fa4d38ffb79e63b1ea85e64325cbcd99a",
+   "head": "6be1d5062fdaf2297b1b28b87c4d2551e03487b6",
+   "findings": 2,
+   "lines": 42,
+   "folders": [
+    "EigenvalueAndSingularValueInequalities"
+   ],
+   "corrections": true
+  },
+  "rewrote": {
+   "from": "f2a90bf1e68518c2",
+   "to": "5a3bbf1802f182e8"
+  }
+ }
+}
