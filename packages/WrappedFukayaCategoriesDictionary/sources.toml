@@ -10,7 +10,7 @@ venue = "Publ. Math. Inst. Hautes Études Sci. 131 (2020), 73-200"
 doi = "10.1007/s10240-019-00112-x"
 arxiv = "1706.03152v3"
 locator_scheme = "theorem"
-locator = "§§2.2-2.4, 2.7; Examples 2.2-2.3, 2.7, 2.15, 2.27; Definitions 2.4, 2.10, 2.14, 2.17, 2.26, 2.33, 2.42, 2.45; Lemmas 2.5, 2.11, 2.21, 2.31-2.32; Propositions 2.25, 2.28; Remarks 2.8, 2.12, 2.16, 2.29-2.30; (2.1), (2.10), (2.16)-(2.17); §§3.2, 3.4-3.6; Definitions 3.10, 3.17, 3.22, 3.25, 3.34-3.36; (3.29); Propositions 3.19, 3.23, 3.39; Lemmas 3.26-3.27, 3.37"
+locator = "§§2.2-2.4, 2.7; Examples 2.2-2.3, 2.7, 2.15, 2.27; Definitions 2.4, 2.10, 2.14, 2.17, 2.26, 2.33, 2.42; Lemmas 2.5, 2.11, 2.21, 2.31-2.32, 2.43-2.44; Propositions 2.25, 2.28; Remarks 2.8, 2.12, 2.16, 2.29-2.30; (2.1), (2.10), (2.16)-(2.17); §§3.2, 3.4-3.6; Definitions 3.10, 3.17, 3.22, 3.25, 3.34-3.36; (3.29); Propositions 3.19, 3.23, 3.39, 3.43; Lemmas 3.26-3.27, 3.37, 3.42; §3.8"
 url = "https://arxiv.org/abs/1706.03152v3"
 fetched_from = "https://arxiv.org/pdf/1706.03152v3"
 fetched_at = "2026-12-15T06:43:47Z"
@@ -18,8 +18,8 @@ sha256 = "dadb40bf77b0ba8579a8f0f86292450ce284f725d1c411bafb74471801baef3d"
 licence_class = "open-repository"
 status = "certified"
 accessed = "2026-12-15"
-version_note = "arXiv v3 read; published in Publ. Math. IHÉS 131 (2020); the design checks the numbering against the published version"
-cited_for = ["Liouville manifolds, the examples C^n and T*Q, conventions (Conventions items 1-5; §1.1)", "functions alpha-linear at infinity and contact vector fields (§1.3)", "positive isotopies (§1.4)", "sutured domains, the normal form near a binding, Legendrian codisc hypersurfaces (§2.3)", "Liouville sectors, alpha-defining functions, symplectic boundary, open sectors, boundary normal form (§3.1)", "inclusions of sectors (§3.2)", "smoothing corners (§3.3)", "products of sectors (§3.4)", "convex completion and the wrong-weight non-example (§3.5)", "Sylvan stops; relative skeleton of sutured domains (§§4.1-4.2)", "Spin-type gradings (§5.2)", "Floer data, continuation elements, wrapping categories, localization, pushforward (§§6.2-6.7)", "catches: T*[0,inf) is not a sector; the sign of the defining function on T*[0,1]; pulled-back defining functions are not linear"]
+version_note = "arXiv v3 read; published in Publ. Math. IHÉS 131 (2020); locators follow the arXiv text read, and the published numbering was not compared"
+cited_for = ["Liouville manifolds, the examples C^n and T*Q, conventions (Conventions items 1-5; §1.1)", "functions alpha-linear at infinity and contact vector fields (§1.3)", "positive isotopies (§1.4)", "sutured domains, the normal form near a binding, Legendrian codisc hypersurfaces (§2.3)", "Liouville sectors, alpha-defining functions, symplectic boundary, open sectors, boundary normal form (§3.1)", "inclusions of sectors (§3.2)", "smoothing corners (§3.3)", "products of sectors (§3.4)", "convex completion and the wrong-weight non-example (§3.5)", "Sylvan stops; relative skeleton of sutured domains (§§4.1-4.2)", "Spin-type gradings (§5.2)", "Floer data, continuation elements, wrapping categories, localization, pushforward (§§6.2-6.7)", "wrapped categories of open Liouville sectors by decorated posets, and their agreement with §6.5 (§6.8)", "catches: T*[0,inf) is not a sector; the sign of the defining function on T*[0,1]; pulled-back defining functions are not linear"]
 
 [[source]]
 id = "GPS24a"
@@ -30,7 +30,7 @@ venue = "J. Amer. Math. Soc. 37 (2024), no. 2"
 doi = "10.1090/jams/1035"
 arxiv = "1809.03427v4"
 locator_scheme = "theorem"
-locator = "§§1.1-1.3; Definition 1.7, Example 1.9; (1.2)-(1.3), (1.5), (1.8)-(1.9); Theorems 1.5, 1.10, 1.13, 1.20, 1.35; Corollaries 1.17, 1.27; Example 1.23; footnotes 1, 4, 5; §§2.1-2.2, 2.4-2.5; Definitions 2.8, 2.10-2.11, 2.15, 2.25, 2.31, 2.34, 2.36, 2.38, 2.41; Lemma 2.16; Lemma-Definition 2.28; Corollary 3.9; §§5.2-5.3, (5.4)-(5.5), Figures 8-9; §§7.1-7.2, Lemma 7.2; §§8.1-8.4, 8.6, (8.12); Definition 8.19; Proposition 8.20; §12.3; Lemmas 12.1, 12.4, 12.12; Definitions 12.2, 12.14; Remarks 12.3, 12.13, 12.15; Example 12.16"
+locator = "§§1.1-1.3; Definition 1.7, Example 1.9; (1.2)-(1.3), (1.5), (1.8)-(1.9); Theorems 1.5, 1.10, 1.13, 1.20, 1.35; Corollaries 1.17, 1.27; Example 1.23; footnotes 1, 4, 5; §§2.1-2.2, 2.4-2.5; Remark 2.33; Definitions 2.9, 2.11, 2.15, 2.25, 2.31, 2.34, 2.36, 2.38, 2.41; Lemma 2.16; Lemma-Definition 2.28; Corollary 3.9; §§5.2-5.3, (5.4)-(5.5), Figures 8-9; §§7.1-7.2, Lemma 7.2; §§8.1-8.4, 8.6, (8.12); Definition 8.19; Proposition 8.20; §12.3; Lemmas 12.1, 12.4, 12.12; Definitions 12.2, 12.14; Remarks 12.3, 12.13, 12.15; Example 12.16"
 url = "https://arxiv.org/abs/1809.03427v4"
 fetched_from = "https://arxiv.org/pdf/1809.03427v4"
 fetched_at = "2026-12-15T06:43:54Z"
@@ -38,8 +38,8 @@ sha256 = "c2fff65998dbd0115c4ee94cde3869bb01b8604028064c9ac2973fcabcc46c79"
 licence_class = "open-repository"
 status = "certified"
 accessed = "2026-12-15"
-version_note = "arXiv v4 read; published in J. Amer. Math. Soc. 37 (2024), no. 2 (doi from the filed target); the design checks the numbering against the published version"
-cited_for = ["mostly Legendrian and mostly Lagrangian subsets (§1.5)", "subcritical Weinstein manifolds; the core is mostly Lagrangian when critical cocores are properly embedded (§§2.1-2.2)", "standard and coupled Weinstein handles (§2.2)", "Liouville hypersurfaces and pairs (§2.3)", "sectorial hypersurfaces, sectors with corners, straightening, products, stabilization, completion with corners (§§3.3-3.5)", "stops, inclusions of stopped sectors, relative skeleton, product stops (§§4.1-4.3)", "A-infinity input order (Conventions item 5)", "branes, abstract Floer setups, continuation elements, wrapping, W(X, f), pushforward (§§6.1-6.5, 6.7)", "linking disks (§6.6)", "A-infinity-functors with two entries, cylindrization and the Künneth functor (§7.1)", "Lefschetz fibrations as handle attachments, Fukaya-Seidel categories (§§8.1-8.2)", "cited remarks: Künneth embedding, wrapping exact triangle, generation, stop removal, sectorial descent (Scope and ownership; Downstream consumers)"]
+version_note = "arXiv v4 read; published in J. Amer. Math. Soc. 37 (2024), no. 2 (doi from the filed target); locators follow the arXiv text read, and the published numbering was not compared"
+cited_for = ["mostly Legendrian and mostly Lagrangian subsets (§1.5)", "subcritical Weinstein manifolds; the core is mostly Lagrangian when critical cocores are properly embedded (§§2.1-2.2)", "standard and coupled Weinstein handles (§2.2)", "Liouville hypersurfaces and pairs (§2.3)", "sectorial hypersurfaces, sectors with corners, straightening, products, stabilization, completion with corners (§§3.3-3.5)", "stops, inclusions of stopped sectors, relative skeleton, product stops (§§4.1-4.3)", "A-infinity input order (Conventions item 5)", "branes, abstract Floer setups, continuation elements, wrapping, W(X, f), pushforward (§§6.1-6.5, 6.7)", "stopped open sectors; the wrapped category of the interior of a sector with corners (§§3.3, 6.8)", "linking disks (§6.6)", "A-infinity-functors with two entries, cylindrization and the Künneth functor (§7.1)", "Lefschetz fibrations as handle attachments, Fukaya-Seidel categories (§§8.1-8.2)", "cited remarks: Künneth embedding, wrapping exact triangle, generation, stop removal, sectorial descent (Scope and ownership; Downstream consumers)"]
 
 [[source]]
 id = "GPS24b"
@@ -50,7 +50,7 @@ venue = "Ann. of Math. 199 (2024), no. 3"
 doi = "10.4007/annals.2024.199.3.1"
 arxiv = "1809.08807v3"
 locator_scheme = "theorem"
-locator = "Theorem 1.1; §4.1; §4.3 and footnote 8; §4.4, (4.9), Lemma 4.9, Proposition 4.10; §5.3, Remark 5.2, (5.4)-(5.6)"
+locator = "Theorem 1.1; §4.1; §4.3 and footnote 8; §5.2; §4.4, (4.9), Lemma 4.9, Proposition 4.10; §5.3, Remark 5.2, (5.4)-(5.6)"
 url = "https://arxiv.org/abs/1809.08807v3"
 fetched_from = "https://arxiv.org/pdf/1809.08807v3"
 fetched_at = "2026-12-15T06:43:44Z"
@@ -58,8 +58,8 @@ sha256 = "c69aff05eeffa206207308efd563409d2b79c914e0bd134382c4bf62b96f0122"
 licence_class = "open-repository"
 status = "certified"
 accessed = "2026-12-15"
-version_note = "arXiv v3 read; published in Ann. of Math. 199 (2024), no. 3 (doi from the filed target); the design checks the numbering against the published version"
-cited_for = ["sheaves of dg modules (Conventions item 6)", "microsupport with smooth test functions and unbounded complexes (§§9.2-9.3)", "the microstalk shift and the kernel of microstalks (§9.5)", "grading/orientation data and stable polarizations (§§5.2-5.3)", "Pic of the derived category of Z and Maslov data (§10.2)", "the comparison Perf W(T*M, Lambda)^op = Sh_Lambda(M)^c, cited (Summary; Downstream consumers)"]
+version_note = "arXiv v3 read; published in Ann. of Math. 199 (2024), no. 3 (doi from the filed target); locators follow the arXiv text read, and the published numbering was not compared"
+cited_for = ["sheaves of dg modules (Conventions item 6)", "microsupport with smooth test functions and unbounded complexes (§§9.2-9.3)", "the microstalk shift and the kernel of microstalks (§9.5)", "grading/orientation data and stable polarizations (§§5.2-5.3)", "Pic of the derived category of Z and Maslov data (§10.2)", "W(T*M, Lambda) for possibly non-compact M through the exhaustion by the T*M_p (§6.8; Downstream consumers)", "the comparison Perf W(T*M, Lambda)^op = Sh_Lambda(M)^c, cited (Summary; Downstream consumers)"]
 
 [[source]]
 id = "Gui23"
@@ -94,8 +94,8 @@ sha256 = "7959d581a182b67f499cdd09a3c65c798aa1d9afb2509db05deef84c2d9a36e7"
 licence_class = "open-repository"
 status = "certified"
 accessed = "2026-12-15"
-version_note = "arXiv v4 read"
-cited_for = ["mu-sh as the sheafified quotient, sheafification in Cat (§10.1)", "closure of Sh_Lambda(M) under limits and colimits (§9.3)", "stable normal polarizations (§5.3)", "microsheaves on polarized contact manifolds and Maslov data (§10.2)", "sheaf quantization, cited (Scope and ownership; Downstream consumers)"]
+version_note = "arXiv v4 read; §9.1 asserts contact embeddings into R^(2N+1) for any contact manifold, but a contact embedding pulls the standard contact form back to a defining form, so only co-orientable manifolds embed; the README states §§5.3 and 10.2 for co-oriented U, as Lemma 9.1 is stated"
+cited_for = ["mu-sh as the sheafified quotient, sheafification in Cat, stalks detecting equivalences on manifolds (§10.1; the EnhancedDerivedSheaves E2.10 contract)", "closure of Sh_Lambda(M) under limits and colimits (§9.3)", "stable normal polarizations (§5.3)", "microsheaves on polarized contact manifolds and Maslov data (§10.2)", "sheaf quantization, cited (Scope and ownership; Downstream consumers)"]
 
 [[source]]
 id = "CKNS"
@@ -185,7 +185,7 @@ venue = "Geom. Topol. 21 (2017) 963-997"
 doi = "10.2140/gt.2017.21.963"
 arxiv = "1411.6176v3"
 locator_scheme = "theorem"
-locator = "Definitions 1.8-1.9, 6.3-6.4; §6.2"
+locator = "Definitions 1.4, 1.8-1.9, 6.3; Proposition 6.2 and the paragraph after it"
 url = "https://arxiv.org/abs/1411.6176v3"
 fetched_from = "https://arxiv.org/pdf/1411.6176v3"
 fetched_at = "2026-12-15T06:44:52Z"
@@ -194,7 +194,7 @@ licence_class = "open-repository"
 status = "certified"
 accessed = "2026-12-15"
 version_note = "arXiv v3 read"
-cited_for = ["Weinstein domains, gradient-like, with no inequality displayed (§2.1)", "abstract Weinstein Lefschetz fibrations and the handle model (§8.1)", "comparison of the two models, cited (§8.1)"]
+cited_for = ["Weinstein domains, gradient-like, with no inequality displayed (§2.1)", "abstract Weinstein Lefschetz fibrations and the handle model (§8.1)", "Stein Lefschetz fibrations and their comparison with the handle model, cited (§8.1)"]
 
 [[source]]
 id = "Sei00"

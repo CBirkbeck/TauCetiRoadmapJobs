@@ -30,8 +30,9 @@ categories carry the sheaves.
 
 Layers 1–8 are the Floer strand: Liouville geometry at infinity (1), Weinstein structures (2),
 Liouville sectors with corners, products and convex completion (3), stops and relative skeleta
-(4), gradings and stable polarizations (5), the partially wrapped Fukaya category `W(X, 𝔣)` as the
-localization of a directed category of wrapped branes at continuation elements (6), products and
+(4), gradings and stable polarizations (5), the partially wrapped Fukaya category `W(X, 𝔣)` of a
+sector or an open sector as the localization of a directed category of wrapped branes at
+continuation elements (6), products and
 the Künneth functor (7), and Lefschetz fibrations with Fukaya–Seidel
 categories (8). Layers 9–10 are the sheaf strand: microsupport, the inertia index and microstalks
 (9), then the Kashiwara–Schapira stack `μsh` as a sheaf of stable ∞-categories, microsheaves on
@@ -119,9 +120,12 @@ forward flow-out of `∂X₀`. It is the finite-type notion of GPS20 §2.2 and H
   the zero section (GPS20 Example 2.3).
 - `T*ℝ` is not a Liouville manifold. Its zero section is fixed by the flow and not compact, so no
   compact `X₀` is entered by every point.
-- The symplectization `(ℝ × Y, e^s α)` of a closed contact manifold has `Z = ∂_s` and empty
-  skeleton, but it is not a Liouville manifold. A point with `s` below the minimum of `s` on a
-  compact `X₀` never enters `X₀`.
+- The symplectization `(ℝ × Y, e^s α)` of a nonempty closed contact manifold has `Z = ∂_s` and
+  empty skeleton, but it is not a Liouville manifold. No nonempty compact `X₀ ⊂ ℝ × Y` is a
+  Liouville domain for it: at a point of `X₀` where `s` is smallest, a boundary point, `Z = ∂_s`
+  does not point outward, since for small `t > 0` the backward flow `φ_(−t)` would carry that point
+  into `X₀` with smaller `s`; and no point enters `X₀ = ∅`. It is the outward condition that fails,
+  not the entering one: every point enters `[0, 1] × Y`, `(−5, y)` at time `5.5`.
 
 *Needs:* Tau Ceti `TauCeti.IsLiouvilleDomain`, `TauCeti.IsLiouvilleCompletion`,
 `TauCeti.IsLiouvilleCompletion.existsUnique_flowOf_eq`, `TauCeti.IsLiouvilleVectorField`,
@@ -298,9 +302,11 @@ away from the zeros of `Z`), and this allows degenerate `φ`; that is not the no
 
 ### 2.2 Weinstein handles, cores and cocores
 
-A **Weinstein `k`-handle** of dimension `2n` (`0 ≤ k ≤ n`) is the germ of a Liouville cobordism
-near a zero `p` of `Z`, near which `Z` is gradient-like for a function with a Morse critical point
-of index `k` at `p`. The standard handle is `ℝ^(2k) × ℝ^(2(n−k))` with
+Let `p` be a zero of the Liouville field `Z` of a Liouville cobordism of dimension `2n`. If some
+function `φ` defined near `p`, Morse at `p` of index `k`, has `Z` as a gradient-like field there
+(§2.1), the germ of the cobordism at `p` is called a **Weinstein `k`-handle**. The stable manifold
+of `p` is then isotropic of dimension `k`, which forces `0 ≤ k ≤ n` (GPS24a §5.2). The standard
+handle is `ℝ^(2k) × ℝ^(2(n−k))` with
 `Z_k = Σ_(i≤k) ½(−x_i ∂_(x_i) + 3 y_i ∂_(y_i)) + Σ_j ½(x′_j ∂_(x′_j) + y′_j ∂_(y′_j))` (GPS24a §5.2,
 (5.4)). The **core** is the stable manifold of `p`, an isotropic `k`-disc. The **cocore** is the
 unstable manifold, a coisotropic `(2n − k)`-disc. For `k = n` both are Lagrangian, and when the
@@ -379,8 +385,14 @@ convention the condition says that `X_I` points outward; in this roadmap's conve
 `X_(−I)` does. The **symplectic boundary** `F` is the Liouville manifold with `∂X ≅ ℝ × F`, whose
 leaves are the characteristic lines; the boundary is exact when `λ|_(∂X)` is pulled back from `λ_F`
 up to `d` of a compactly supported function (GPS20 Definition 2.10). An **open Liouville sector** is
-a pair `(X, ∂∞X)` with a germ at infinity of an embedding of the symplectization of `∂∞X` that is
-exhausted by Liouville sectors (GPS20 Remark 2.8).
+a pair `(X, ∂∞X)` of an exact symplectic manifold and a contact manifold, both without boundary,
+with a germ at infinity of an embedding of the symplectization of `∂∞X` into `X` respecting the
+Liouville forms, that is exhausted by Liouville sectors: every subset of `X` that, outside a compact
+set, is the cone over a compact subset of `∂∞X` lies in a Liouville sector `X₀ ⊆ X` with
+`∂∞X₀ ⊆ ∂∞X` (GPS20 Remark 2.8). Examples: `T*M` for every manifold `M` without boundary, exhausted
+by the `T*M₀` for compact codimension-`0` submanifolds-with-boundary `M₀ ⊆ M`; the interior of a
+Liouville sector (GPS20 Remark 2.8); and a Liouville manifold, which is itself a sector containing
+every such subset.
 
 Cited facts, not targets: the boundary normal form `X ≅ F × ℂ_(Re≥0)` near `∂X`, with
 `λ = λ_F + λ^α_ℂ + df` (GPS20 Proposition 2.25, with `λ^α_ℂ` from (2.10)); and the deformation of a
@@ -446,7 +458,8 @@ functions `I_i` on `Z`-invariant neighbourhoods of `H_i`, `α`-linear near infin
 are allowed, with the indices running over local branches (GPS24a Definition 12.2). A **Liouville
 sector with corners** is a Liouville manifold-with-corners whose boundary, as an immersed
 hypersurface, is sectorial (GPS24a Definition 12.14). For `α = 1` its wrapped category is defined as
-that of its smoothing, or of its interior (GPS24a §12.3). Cited facts: sectorial hypersurfaces are
+that of its smoothing, or as the wrapped category (§6.8 below) of its interior, an open Liouville
+sector (GPS24a §12.3). Cited facts: sectorial hypersurfaces are
 mutually transverse with coisotropic intersections (GPS24a Lemmas 12.1, 12.4, whose proofs use only
 `dI_i(C_i) ≠ 0`, `dI_i(C_j) = 0` and the `ω`-orthogonality of the `C_i`, so that they hold for every
 `α`); for `α = 1`, a sector with sectorial corners is a sector with naive corners, and smoothing
@@ -659,11 +672,14 @@ below). GPS20 §3.2 (3.29) uses Spin-type lifts with `ℤ/2` gradings. Prove:
 
 A **polarization** of `X` is a section of `𝓛(X)`; a **stable polarization** is a section of
 `𝓛(TX ⊕ ℂ^k)` for some `k`. Each induces grading/orientation data, and a Lagrangian tangent to the
-polarization gets canonical data (GPS24b §5.3). A **stable normal polarization** of a contact
-manifold `U` is a section of the Lagrangian Grassmannian of the stable symplectic normal bundle of
-`U` in some `ℝ^(2N+1)`; it is equivalent to a stable polarization of the contact distribution
-(NS20 §9.1, Lemma 9.1). Tau Ceti's `TauCeti.SmoothTwoForm.IsNondegenerate.IsRealPolarization` asks
-for an involutive distribution, the geometric-quantization notion, which is narrower. Prove:
+polarization gets canonical data (GPS24b §5.3). A **stable normal polarization** of a co-oriented
+contact manifold `U` is a section of the Lagrangian Grassmannian of the stable symplectic normal
+bundle of `U` in some `ℝ^(2N+1)`; it is equivalent to a stable polarization of the contact
+distribution (NS20 §9.1, Lemma 9.1, stated there for co-oriented `U`). Co-orientation costs nothing
+here: a contact embedding into the standard `ℝ^(2N+1)` pulls its contact form back to a form
+defining the contact structure of `U`, so only co-orientable `U` embed. Tau Ceti's
+`TauCeti.SmoothTwoForm.IsNondegenerate.IsRealPolarization` asks for an involutive distribution, the
+geometric-quantization notion, which is narrower. Prove:
 - A stable polarization makes `TX ⊕ ℂ^k` the complexification of a real bundle, so `2c₁(X) = 0`.
 - An involutive Lagrangian distribution satisfying `IsRealPolarization` is a polarization.
 
@@ -672,6 +688,10 @@ for an involutive distribution, the geometric-quantization notion, which is narr
   are tangent to it.
 - On `ℂ` the constant line field `ℝ` is a polarization tangent to every horizontal line.
 - `S²` with an area form has no stable polarization, since `2c₁ = 4 ≠ 0`.
+- The space of contact elements `ℝ² × ℝP¹` of the plane, with contact structure
+  `ker(cos θ dx + sin θ dy)` for `θ ∈ ℝ/πℤ`, is not co-orientable: a defining form
+  `g · (cos θ dx + sin θ dy)` with `g` nowhere zero would need `g(θ + π) = −g(θ)`, which a function
+  of constant sign on the line cannot satisfy. So it has no contact embedding into any `ℝ^(2N+1)`.
 
 *Needs:* §§5.1–5.2; ContactGeometry §5.1; Tau Ceti
 `TauCeti.SmoothTwoForm.IsNondegenerate.IsRealPolarization`.
@@ -721,7 +741,7 @@ and FukayaTheory compact branes; this section states the general notion. Prove:
 
 An **abstract Floer setup** is a set of Lagrangians, a notion of composable tuple, graded modules
 `CF(L, K)` for composable pairs, and Floer data on which `A∞`-operations are counted (GPS24a
-Definitions 2.8, 2.10). For a stopped sector `(X, 𝔣)` (GPS24a Definition 2.25):
+Definition 2.9). For a stopped sector `(X, 𝔣)` (GPS24a Definition 2.25):
 - the Lagrangians are the branes of §6.1, and a tuple is composable when it is mutually transverse
   with empty triple intersections;
 - `CF(L, K)` is free on `L ∩ K`, generated by the orientation lines of the grading/orientation data;
@@ -730,9 +750,9 @@ Definitions 2.8, 2.10). For a stopped sector `(X, 𝔣)` (GPS24a Definition 2.25
   `∂X` to `ℂ_(Re≥0)` holomorphic, compatible with gluing.
 
 The dissipative variant replaces cylindricity by the conditions of GPS24a Definitions 2.34, 2.36,
-2.38 and 2.41, with bounded geometry in the sense of GPS20 Definitions 2.42 and 2.45. Almost complex
-structures are those of HeegaardFloer §4.1, and perturbation data those of HamiltonianFloerOperations
-§2.2.
+2.38 and 2.41, with bounded geometry in the sense of GPS20 Definition 2.42, with Lemmas 2.43–2.44.
+Almost complex structures are those of HeegaardFloer §4.1, and perturbation data those of
+HamiltonianFloerOperations §2.2.
 
 **Checks.**
 - For `X` without boundary and `𝔣 = ∅` the holomorphic-projection condition is empty, and the data
@@ -816,9 +836,11 @@ Proposition 3.39).
 Let `p ∈ 𝔣` be a point near which `𝔣` is a Legendrian `Λ`. In a contact Darboux chart in which `Λ`
 is flat, the **Legendrian linking sphere** `S_p` is the small Legendrian `(n−1)`-sphere linking `Λ`
 once (GPS24a §5.3, Figure 8). The **linking disk** `D_p` is the cylindrical exact Lagrangian disc in
-the symplectization that fills `S_p` (GPS24a Figure 9). Equivalently, it is the Lagrangian through
-the index-`ℓ` zero of a cancelling pair of coupled `(ℓ, ℓ)` and `(ℓ + 1, ℓ + 1)` handles attached to
-`(Y, Λ)` near `p`, transverse to `Λ` (GPS24a §5.3, after Figure 9). It is a brane of `(X, 𝔣)`. Cited
+the symplectization that fills `S_p` (GPS24a Figure 9). Equivalently, for any `0 ≤ ℓ < n`, attach to
+`(Y, Λ)` near `p` a cancelling pair of coupled `(ℓ, ℓ)` and `(ℓ + 1, ℓ + 1)` handles (§2.2); at
+either handle, the Lagrangian through its zero that is transverse to `Λ` and on which the function
+has a critical point of index `0` is a properly embedded `ℝⁿ` in the symplectization, and it is
+`D_p` (GPS24a §5.3, after Figure 9). It is a brane of `(X, 𝔣)`. Cited
 facts, not targets: independence of choices up to isotopy (GPS24a §5.3); the wrapping exact
 triangle (GPS24a Theorem 1.10); stop removal as localization at linking disks (GPS24a Theorem 1.20);
 generation by cocores and linking disks (GPS24a Theorem 1.13).
@@ -849,10 +871,51 @@ wrappings allowed in `(X, 𝔣)` stay allowed in `(X′, 𝔣′)`: a wrapping a
 
 *Needs:* §§3.2, 4.1, 6.5; DGAInfinity §§2.3, 7.3; Tau Ceti `TauCeti.AInfinityFunctor`.
 
+### 6.8 Wrapped categories of open Liouville sectors
+
+Let `(X, ∂∞X)` be an open Liouville sector (§3.1) with grading/orientation data (§5.2), and
+`𝔣 ⊆ ∂∞X` a closed subset. A **decorated poset** over `(X, 𝔣)` is a poset `P` with, for each
+`p ∈ P`, a Liouville sector `X_p ⊆ X` with `∂∞X_p ⊆ ∂∞X`, increasing in `p`, and a brane `L_p` of
+`(X_p, 𝔣 ∩ (∂∞X_p)°)` (§6.1, with the data of `X` restricted to `X_p`), such that the branes of each
+chain `p₀ > ⋯ > p_k` are mutually transverse, together with Floer data for `X_(p₀)` (§6.2) for each
+chain, compatible with gluing and cutting out the moduli spaces of discs transversely. Its directed
+category `O_P` has objects `P`, `O_P(p, p′) = CF(L_p, L_(p′))` for `p > p′`, the ground ring for
+`p = p′` and `0` otherwise, with operations counted as in §6.5. Let `C_P` be the continuation
+elements in `HF⁰(L_(p′), L_p)`, `p < p′`, of positive isotopies `L_p ⇝ L_(p′)` inside `X_(p′)` that
+avoid `𝔣` (§6.3), and `W_P = O_P[C_P⁻¹]` the localization, formed as in §6.5. The decorated posets
+that are cofinite (each `P_(≤p)` is finite) and without duplicates (the decorated posets `P_(≤p)`
+are pairwise non-isomorphic), with downward closed inclusions as morphisms, have a final object
+`P_X` (GPS20 Lemma 3.42). The **wrapped category of the stopped open sector** is
+`W(X, 𝔣) := W_(P_X)` (GPS20 §3.8; GPS24a §2.4 and Remark 2.33; GPS24b §5.2). For `X = T*M` and a
+closed `Λ ⊆ S*M` this is the category `W(T*M, Λ)` of GPS24b §5.2, whose sectors `X_p` are the
+`T*M_p` for compact codimension-`0` submanifolds-with-boundary `M_p ⊆ M`. Cited facts, not
+targets: for a Liouville sector `X` the same construction is quasi-equivalent to `W(X, 𝔣)` of §6.5
+(GPS20 Proposition 3.43; GPS24a §2.4); an inclusion of stopped open sectors induces a functor, and
+these functors compose strictly (GPS20 §3.8, after Lemma 3.42; GPS24b §5.2). Prove that every brane
+`L` of `(X₀, 𝔣 ∩ (∂∞X₀)°)`, for a Liouville sector `X₀ ⊆ X` with `∂∞X₀ ⊆ ∂∞X`, is an object of
+`W(X, 𝔣)`: the one-element decorated poset on `(X₀, L)` is cofinite and without duplicates, so it
+maps to `P_X`, and the image of its element is a `p` with `(X_p, L_p) = (X₀, L)`.
+
+**Checks.**
+- `T*ℝ` is an open Liouville sector, exhausted by the sectors `T*[−k, k]` (§3.1, second Check): a
+  subset that is, outside a compact set, the cone over a compact subset of `S*ℝ` lies in `T*[−k, k]`
+  for large `k`. So `W(T*ℝ)` is defined, and the cotangent fibre `T*_q ℝ`, a brane of `T*[−k, k]`
+  for `|q| < k`, is an object of it. The zero section is not: it consists of zeros of `Z` and is
+  not compact, while outside a compact set a Liouville sector is the positive half of a
+  symplectization, where `Z` has no zeros, so the zero section lies in no sector `X_p ⊆ T*ℝ`.
+- For a Liouville manifold `X`, an open Liouville sector exhausted by `X` itself (§3.1), and in
+  particular for `T*M` with `M` closed, the construction is a model of `W(X, 𝔣)` of §6.5 (GPS20
+  Proposition 3.43, cited).
+- For a Liouville sector with corners and `α = 1` (§3.3), in particular a Liouville sector, the
+  wrapped category of its interior, an open Liouville sector, is quasi-equivalent to that of its
+  smoothing (GPS24a §12.3, cited).
+
+*Needs:* §§3.1, 5.2, 6.1–6.3, 6.5; DGAInfinity §§2.3, 7.3.
+
 ### Examples
 
 Cotangent fibres and the zero section of `T*Q`; the plane with two stops, its brane `iℝ` and its
-linking disks.
+linking disks; `T*ℝ` as an open sector with its cotangent fibres.
 
 ### Dependencies
 
@@ -881,8 +944,9 @@ stabilization `L ↦ L ×̃ iℝ` of GPS24a (1.8)–(1.9). Cited fact, not a tar
 **Checks.**
 - For `Y` a point, the functor is the identity of `W(X, 𝔣)`.
 - Swapping the factors intertwines the functors for `(X, Y)` and `(Y, X)`.
-- The cotangent fibres of `T*ℝ` at `q₁` and `q₂` are conic, and their product is the cotangent
-  fibre of `T*ℝ²` at `(q₁, q₂)`, with no perturbation.
+- The cotangent fibres of `T*[0, 1]` at interior points `q₁` and `q₂` are conic, and their product
+  is the cotangent fibre of the sector with corners `T*([0, 1]²)` at `(q₁, q₂)`, with no
+  perturbation.
 - `L × K` for two conic branes is conic, since `Z_X + Z_Y` is tangent to it. A cylindrical but
   non-conic factor makes `L × K` non-cylindrical over (compact part of `L`) × (end of `K`), as in
   §3.4.
@@ -891,7 +955,7 @@ stabilization `L ↦ L ×̃ iℝ` of GPS24a (1.8)–(1.9). Cited fact, not a tar
 
 ### Examples
 
-The Künneth functor for cotangent fibres of `T*ℝ`, and stabilization by `(ℂ, {±∞})`.
+The Künneth functor for cotangent fibres of `T*[0, 1]`, and stabilization by `(ℂ, {±∞})`.
 
 ### Dependencies
 
@@ -908,14 +972,20 @@ horizontal boundary, with finitely many critical points, at most one in each fib
 nondegenerate second derivative. Parallel transport along a vanishing path gives the **vanishing
 cycle**, a framed exact Lagrangian sphere in a fibre; the **thimble** is the disc it sweeps out.
 
-*Handle model* (GPS24a footnote 5; GiP17 Definitions 1.9, 6.3). Given a Liouville manifold `F`, Weinstein
-in GiP17, and exact
-Lagrangian spheres `V₁, …, V_m ⊆ F`, the total space is obtained from `F × D²`, or `F × ℂ_(Re≥0)`,
-by attaching critical Weinstein handles (§2.2) along Legendrian lifts of the `V_j` placed at
-successive angles. The cocores of the handles are the thimbles. Cited fact: the two models agree up
-to deformation (GiP17 §6.2, Definition 6.4). Prove that in the handle model, for a point at
-infinity of the base away from the attaching angles, the fibre skeleton `𝔠_F × {pt}` is a stop
-disjoint from the attaching Legendrians.
+*Handle model* (GPS24a footnote 5; GiP17 Definitions 1.9, 6.3). Given a Liouville manifold `F`,
+Weinstein in GiP17, and exact Lagrangian spheres `V₁, …, V_m ⊆ F`, the total space is obtained from
+`F × D²`, or `F × ℂ_(Re≥0)`, by attaching critical Weinstein handles (§2.2) along Legendrian lifts
+of the `V_j` placed at successive angles. The cocores of the handles are the thimbles. Cited fact:
+for a Stein Lefschetz fibration `π : V → D²` (GiP17 Definition 1.4: a holomorphic map on a compact
+complex manifold with corners, with finitely many nondegenerate critical points in the interior and
+distinct critical values, and a `J`-convex function having the horizontal boundary as a regular
+level set), the Weinstein domain of the smoothed total space is deformation equivalent to the handle
+model on the Weinstein domain of a regular fibre `π⁻¹(p)`, with the vanishing cycles of a system of
+disjoint paths from the critical values to `p` (GiP17 Proposition 6.2 and the paragraph after it).
+GiP17 compares only Stein Lefschetz fibrations with the handle model; the exact Morse fibrations
+above, holomorphic only near their critical points, are not among them. Prove that in the handle
+model, for a point at infinity of the base away from the attaching angles, the fibre skeleton
+`𝔠_F × {pt}` is a stop disjoint from the attaching Legendrians.
 
 **Checks.**
 - `π(z) = z²` on `ℂ` has fibre `{±√w}` and, over the path from `1` to `0`, vanishing cycle
@@ -1177,16 +1247,19 @@ their sheafification); GeneralizedCohomology §2.11; Tau Ceti `SSet.catInfty`.
 
 ### 10.2 Microsheaves on contact manifolds and Maslov data
 
-Let `U` be a contact manifold with a stable normal polarization `σ` (§5.3). Embed `U` in the
-standard contact `ℝ^(2N+1)`, an open contact subset of a cosphere bundle, and thicken along `σ` to
-`U^σ`. Then `μsh_(U;σ) = μsh_(U^σ)|_U`, and `μsh_(Λ,σ) ⊆ μsh_(U;σ)` is the subsheaf on objects
+Let `U` be a co-oriented contact manifold with a stable normal polarization `σ` (§5.3). Embed `U` in
+the standard contact `ℝ^(2N+1)`, an open contact subset of a cosphere bundle, and thicken along `σ`
+to `U^σ`. Then `μsh_(U;σ) = μsh_(U^σ)|_U`, and `μsh_(Λ,σ) ⊆ μsh_(U;σ)` is the subsheaf on objects
 microsupported in `Λ` (NS20 §9.1, Definitions 9.2 and 9.4). For a coefficient category `C`, a
 **`C`-Maslov datum** on `U` is a null-homotopy of `U → BU → B(U/O) → B²Pic(C)` (NS20 Definition
 10.16; CKNS Definition 4.23). The microsheaf category `μsh_(U,η)` of a datum `η` is NS20 Definition
 10.18 and CKNS Definition 4.24, which rest on NS20 Theorem 10.17 and CKNS Theorem 4.22 (cited).
-Cited facts: independence of the embedding and of the homotopy class of `σ` (NS20 §9.1, after
-Remark 9.3; CKNS Corollary 4.25). Prove that a stable polarization determines a Maslov datum, by
-composing its null-homotopy of `U → B(U/O)` with `B(U/O) → B²Pic(C)`.
+Cited facts: independence of the embedding and of the homotopy class of `σ` (NS20 §9.1, after Remark
+9.3); and, for contractible `U`, two `C`-Maslov data that induce the same `C`-grading (a
+null-homotopy of the composite to `B²π₀Pic(C)`, CKNS Definition 4.23) give equivalent microsheaf
+categories, the equivalence canonical up to non-canonical natural transformation (CKNS Corollary
+4.25). Prove that a stable polarization determines a Maslov datum, by composing its null-homotopy of
+`U → B(U/O)` with `B(U/O) → B²Pic(C)`.
 
 **Checks.**
 - For `U = S*M` with the polarization by cosphere fibres, `μsh_(S*M, fibres)` agrees with §10.1's
@@ -1278,9 +1351,9 @@ AlgebraicTopology §8.8; EtaleDualityAndPerverseSheaves §2.1.
 The research theorems that this vocabulary serves belong to roadmaps that consume it:
 - a roadmap on the microlocal Morse theory of wrapped Fukaya categories (GPS24b Theorem 1.1, the
   equivalence `Perf W(T*M, Λ)^op ≃ Sh_Λ(M)^c` for a real-analytic `M` and a subanalytic closed
-  isotropic `Λ ⊆ S*M`) consumes Layers 1–6 and 9–10, with DGAInfinity §5.5 for `Perf` and
-  EnhancedDerivedSheaves E0.8 for compact objects; its hypothesis that `Λ` be subanalytic lies
-  outside this roadmap (Scope and ownership, below);
+  isotropic `Λ ⊆ S*M`) consumes Layers 1–6 and 9–10, with §6.8 for `W(T*M, Λ)` when `M` is not
+  compact, DGAInfinity §5.5 for `Perf` and EnhancedDerivedSheaves E0.8 for compact objects; its
+  hypothesis that `Λ` be subanalytic lies outside this roadmap (Scope and ownership, below);
 - a roadmap on sectorial descent (GPS24a Theorems 1.5, 1.10, 1.13, 1.20 and 1.35) consumes
   Layers 1–8;
 - a roadmap on deformation quantization and perverse sheaves consumes §§10.1–10.4: GS26 §1 and
@@ -1352,7 +1425,8 @@ RealAnalyticGeometry treats semianalytic sets and leaves subanalytic ones out of
 roadmap that states that theorem owns them.
 
 Cited remarks, never targets: the existence of the Floer operations (GPS20 Proposition 3.19;
-GPS24a §2.5); independence of `W(X, 𝔣)` from its choices (GPS20 Proposition 3.39); the Künneth
+GPS24a §2.5); independence of `W(X, 𝔣)` from its choices (GPS20 Proposition 3.39), and agreement of
+the open-sector construction with it for sectors (GPS20 Proposition 3.43; GPS24a §12.3); the Künneth
 embedding (GPS24a Theorem 1.5); the wrapping exact triangle (GPS24a Theorem 1.10); generation by
 cocores and linking disks (GPS24a Theorem 1.13, Corollaries 1.17 and 1.27); stop removal as a
 localization (GPS24a Theorem 1.20); sectorial descent (GPS24a Theorem 1.35); the independence of the
@@ -1477,7 +1551,8 @@ entries, below), §5.2 (twisted complexes, in which the cones of §6.5 live) and
   out of Tau Ceti's `TauCeti.tensorEnrichedCategory` of two dg categories gives one, with
   `F^(1,0)(f) = G(f ⊗ id)`, `F^(0,1)(g) = G(id ⊗ g)` and all other components zero, the `k = l = 1`
   equation holding strictly by the interchange law with its Koszul sign; for `k + l = 1` the
-  components have degree `0`. §7.1 uses it for the Künneth functor.
+  components have degree `0`. §7.1 uses it for the Künneth functor. *Needs:* Conventions, item 8;
+  §§0.2, 2.3; Tau Ceti `TauCeti.tensorEnrichedCategory`.
 
 ### From TauCetiRoadmap.MorseTheory
 
@@ -1510,10 +1585,15 @@ objects of GPS24b Theorem 1.1.
   site, a `Cat∞`-valued presheaf is a sheaf when its value on each covering sieve is the limit of
   its values over the sieve. Such sheaves form a full subcategory of `Cat∞`-valued presheaves
   with a left adjoint, sheafification. On the site of open sets of a topological space the unit of
-  sheafification induces equivalences on stalks, and when the space is paracompact of finite
-  covering dimension, such as a manifold, a morphism of `Cat∞`-valued sheaves is an equivalence
-  exactly when it is one on all stalks. This is the `Cat∞`-valued companion of E2.7's sheaves of
-  spaces. §10.1 uses it for `μsh`.
+  sheafification induces equivalences on stalks. When every sheaf of spaces on the space is
+  hypercomplete (E2.7), a morphism of `Cat∞`-valued sheaves is an equivalence exactly when it is
+  one on all stalks: for `n ≥ 0` the functor `core Fun(Δⁿ, −)` from `Cat∞` to `Spaces` preserves
+  limits, and filtered colimits since `Δⁿ` is compact in `Cat∞`, and together these functors detect
+  equivalences, so the claim reduces to sheaves of spaces, where an `∞`-connective morphism of
+  hypercomplete sheaves is an equivalence and homotopy sheaves are detected on stalks. On a
+  manifold, stalks detect equivalences of `Cat∞`-valued sheaves (NS20 Remark 6.1). This is the
+  `Cat∞`-valued companion of E2.7's sheaves of spaces. §10.1 uses it for `μsh`. *Needs:* E0.3,
+  E0.5, E0.8, E2.7.
 
 ### From TauCetiRoadmap.TopologicalSheafCohomology
 
