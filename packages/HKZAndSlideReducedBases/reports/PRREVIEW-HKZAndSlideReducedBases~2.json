@@ -1,0 +1,17 @@
+{
+ "review": {
+  "status": "accepted",
+  "reviewer": "independent-review-PRREVIEW-HKZAndSlideReducedBases~2",
+  "head": "038a58187b1ce2180d6a09fb6ebce4e758771284",
+  "pr": 3381,
+  "folder": "HKZAndSlideReducedBases",
+  "date": "2026-12-15",
+  "findings": 0,
+  "blocking": 0,
+  "corrections": 1,
+  "format_notes": 4,
+  "notes": "Full review of the repaired head. Sample: all 15 sections 1.0-3.5 checked against Nguyen (16 locators), HS07 (4) and ALNS20 (2) in the fetched texts; GPV08 Lemma 2.2 (1.3) could not be read and is listed as not verifiable with a question for the author. Every statement, Check and example recomputed (adversarial table). Suggested.lean elaborates with sorry as the only warning; one-tactic probe closes none of the 12 theorems; a scratch corollary from 2.1, 3.5 and 3.4 elaborates. Cited Tau Ceti and Mathlib declarations opened at the pins; 10 cross-roadmap citations resolved on main. Automatic checks all passed; dependency check 0 problems; no change outside the folder. One small correction (Tau Ceti's ZLattice.dual is not named) and four format notes.",
+  "text": "f2e71e8ed096c886",
+  "supplier_gaps": "add"
+ }
+}
