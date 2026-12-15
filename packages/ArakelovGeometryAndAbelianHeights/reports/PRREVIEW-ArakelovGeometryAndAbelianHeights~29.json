@@ -1,0 +1,29 @@
+{
+ "review": {
+  "status": "accepted",
+  "reviewer": "independent-review-PRREVIEW-ArakelovGeometryAndAbelianHeights~29",
+  "head": "711d69a3f50b0e66b371e3aa2ad1a2362ec09af4",
+  "pr": 6292,
+  "folder": "ArakelovGeometryAndAbelianHeights",
+  "date": "2026-12-15",
+  "findings": 0,
+  "blocking": 0,
+  "corrections": 1,
+  "format_notes": 2,
+  "notes": "incremental re-review of 8 changed lines since 17bb72a: both previous small corrections repaired (A1.6a named in Layer 5 Dependencies and the contracts; pullbackToModulesBraided opened at the Tau Ceti pin); A1.6a re-read at this head and the Hodge-degree criterion recomputed on a constant family, an etale twist and the Hesse pencil; 9 supplier citations resolved; title and description read against the head (one omission, C01); of the seeded sample only 5.0b lies in changed text and its Faltings-Chai locators are paywalled (not verifiable); automatic checks all passed; depcheck 0 problems; Suggested.lean elaborates with no output; #3027 conflicts in Layer 5 Dependencies, order stated in the description.",
+  "text": "429a8b44cb13c4a3",
+  "supplier_gaps": "add",
+  "carried": {
+   "from": "711d69a3f50b0e66b371e3aa2ad1a2362ec09af4",
+   "head": "711d69a3f50b0e66b371e3aa2ad1a2362ec09af4",
+   "findings": 1,
+   "lines": 0,
+   "folders": [],
+   "corrections": true
+  },
+  "rewrote": {
+   "from": "d9ba3803fdfdb2c7",
+   "to": "429a8b44cb13c4a3"
+  }
+ }
+}
