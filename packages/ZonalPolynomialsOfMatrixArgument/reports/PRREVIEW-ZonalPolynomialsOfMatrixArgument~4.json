@@ -1,0 +1,17 @@
+{
+ "review": {
+  "status": "accepted",
+  "reviewer": "independent-review-PRREVIEW-ZonalPolynomialsOfMatrixArgument~4",
+  "head": "5e03e45ada191fa03d35411a52d4f6d034b5e957",
+  "pr": 5621,
+  "folder": "ZonalPolynomialsOfMatrixArgument",
+  "date": "2026-12-15",
+  "findings": 0,
+  "blocking": 0,
+  "corrections": 1,
+  "format_notes": 1,
+  "notes": "incremental re-review of 32 changed lines since 6472770. Checked: the previous R01 (repaired); the restated one-box update of 6.2 recomputed exactly from (3.9) (920 of 920 cases under the column hypothesis, the worked value 5/2, both negative controls) and compared with Koev-Edelman (3.10) and Lemma 3.2 in the arXiv text; the rewritten consumer line against MatrixVariateDistributionsAndLatentRoots at its open head (it cites 3.3, 4.2, 5.4, 5.5, not 5.1: one small correction); the pull request's text against the head; the automatic checks (all pass), the dependency check (0 problems) and the elaboration of Suggested.lean (35 sorry warnings only). Of the seeded sample only 6.2 falls in the changed passages; the other sources remain unreadable.",
+  "text": "064faa5d24eb9ea0",
+  "supplier_gaps": "add"
+ }
+}
