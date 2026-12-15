@@ -229,10 +229,12 @@ relative interiors; the dimension of K is the supremum in ℕ∞ of the dimensio
 of the C_λ, 0 for the empty complex; a *subcomplex* is a set of cells closed under taking faces,
 itself a complex indexed by the faces whose images it contains; the *k-skeleton* is the subcomplex
 of cells of dimension at most k. K is *finite* if Λ is, and *locally finite* if every cell is the
-image of a face of C_λ for finitely many λ. The *shapes* of K are the isometry classes of the
-C_λ. K is *regular* if p is injective on every C_λ, and *strict* if it is regular and any two
-cells p(C_λ), p(C_μ) are disjoint or meet in the image of a face of each. *Needs:* 1.2; Mathlib
-`Setoid`, `Quotient`, `Isometry`, `ENat`.
+image of a face of C_λ for finitely many λ; both notions depend on the index family, not only on
+the space and its cells (one segment indexed by infinitely many copies of itself, all identified,
+is neither). The *shapes* of K are the isometry classes of the C_λ. K is *regular* if p is
+injective on every C_λ, and *strict* if it is regular and any two cells p(C_λ), p(C_μ) are disjoint
+or meet in the image of a face of each. *Needs:* 1.2; Mathlib `Setoid`, `Quotient`, `Isometry`,
+`ENat`.
 
 API, proved here:
 
@@ -776,8 +778,9 @@ vertex links (`TauCeti.PolygonalComplex.vertexLink`). Then f is:
 - a *weak immersion* if its map of 1-skeleta is an immersion (6.1) and every d_φ = 1 (Lin25,
   Definition 2.5, p. 7, where it is called an immersion).
 
-The degree of f is the sum of the d_φ (LW24, Definition 2.13). A *combinatorial 2-complex* is a
-polygonal complex whose face boundary paths (`TauCeti.PolygonalComplex.facePath`) are cyclically
+When X has finitely many faces, the degree of f is the natural number Σ_φ d_φ (LW24, Definition
+2.13); with infinitely many faces it is not defined. A *combinatorial 2-complex* is a polygonal
+complex whose face boundary paths (`TauCeti.PolygonalComplex.facePath`) are cyclically
 reduced (`TauCeti.SerreGraph.Path.IsCyclicallyReduced`) (Lin25, Definition 2.4, p. 7; LW24,
 Definition 2.6, p. 8; JZL25, §2.4, p. 9). *Needs:* 6.1; Tau Ceti `TauCeti.SerreGraph.Hom`,
 `TauCeti.PolygonalComplex`, `TauCeti.PolygonalComplex.Corner`, `TauCeti.PolygonalComplex.cornerEnds`,
@@ -1154,10 +1157,11 @@ API, proved here:
 - *Fundamental group.* The 2-skeleton of S_Γ is homeomorphic to the two-cell attachment
   `TauCeti.TwoCellAttachment γ` of the wedge of circles indexed by V along the boundary loops of its
   squares: the loop of s is matched with the s-th circle by t ↦ exp(2πit) (`Circle.expLoop`), and
-  the square of the edge {s, t}, s < t, is matched with the cell of the attachment, `I × I` with
-  three sides collapsed to the base point, a closed disc whose fourth side is attached along the
-  boundary loop γ_(s,t) of the square read counterclockwise from `(0,0)`. The class of γ_(s,t) is
-  t⁻¹ s⁻¹ t s (`TauCeti.WedgeSum.circleFundamentalGroupMulEquiv_expLoop`, and
+  the square of the edge {s, t}, s < t for a linear order on V chosen as in 9.1, is matched with
+  the cell of the attachment, `I × I` with three sides collapsed to the base point, a closed disc
+  whose fourth side is attached along the boundary loop γ_(s,t) of the square read counterclockwise
+  from `(0,0)`. The class of γ_(s,t) is t⁻¹ s⁻¹ t s
+  (`TauCeti.WedgeSum.circleFundamentalGroupMulEquiv_expLoop`, and
   `FundamentalGroup.mul_def` for the order, Conventions), a conjugate of ⁅s, t⁆⁻¹, so these
   classes have the normal closure of the relators of 9.1. The fundamental group of a wedge of
   circles with 2-cells attached along arbitrary loops at the wedge point is the group presented by
