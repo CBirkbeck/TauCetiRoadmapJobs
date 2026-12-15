@@ -1,0 +1,32 @@
+{
+ "review": {
+  "status": "accepted",
+  "reviewer": "independent-review-PRREVIEW-EllipticCurveModularity~15",
+  "head": "161049f40e2854650e93cc773ccc3011e5e21c54",
+  "pr": 4629,
+  "folder": "EllipticCurveModularity",
+  "date": "2026-12-15",
+  "findings": 0,
+  "blocking": 0,
+  "corrections": 1,
+  "format_notes": 2,
+  "notes": "incremental re-review of 18 changed lines since 279a23c. Checked: the three previous small corrections (all repaired) and two format notes (carried); the four changed README passages (Dependencies of R29.1 and R29.3, the Needs line and the new In Tau Ceti line of R29.3.2) with their 12 cross-roadmap citations resolved on main or at this head; the five Tau Ceti declarations opened at pin f98bd9c; the seeded sample where it falls in changed lines (15-isogeny boundary, Conductor specialization; text unchanged); the title and description against the head (agree); depcheck 0 problems; Suggested.lean elaborates with 12 sorry warnings only; all automatic checks passed. One new small correction: Suggested.lean keeps its own IsNewformOf, equal by Iff.rfl to the pinned WeierstrassCurve.IsNewformOf.",
+  "text": "4a678bc8b865ad77",
+  "supplier_gaps": "add",
+  "carried": {
+   "from": "161049f40e2854650e93cc773ccc3011e5e21c54",
+   "head": "f835c72f488a4c6eb9bd95a7da040f7de98a1676",
+   "findings": 1,
+   "lines": 22,
+   "folders": [
+    "EllipticCurveModularity"
+   ],
+   "corrections": true,
+   "onto": "d838378c6aa3b77fe507c9bf14afe28cab3eebdb"
+  },
+  "rewrote": {
+   "from": "4c842a802795243f",
+   "to": "4a678bc8b865ad77"
+  }
+ }
+}
