@@ -2,7 +2,7 @@
 
 Reviewers, red-team passes and errata jobs record every mistake they find in a source while checking a roadmap's locators: misprints (slips whose intended meaning is clear), errors (a false statement or proof step) and gaps (a step the source does not justify), each with the roadmap, the board pull request or errata job and the head that reported it. Collected by the board sync from the `## Source issues` sections of review, red-team and errata comments; the data is in `errata/source-issues.json`.
 
-15468 mistakes recorded on the board: 8682 misprints, 4073 errors, 2192 gaps, 521 unparsed bullets.
+15470 mistakes recorded on the board: 8684 misprints, 4073 errors, 2192 gaps, 521 unparsed bullets.
 Errata jobs have read the cited sources of 60 roadmaps; in those of 2 they found no mistake.
 The explorer's register (to 2026-10-21) holds 15335 more, kept in `errata/explorer/`: 1525 awaiting review, 13582 confirmed, 228 rejected.
 
@@ -1205,6 +1205,7 @@ The explorer's register (to 2026-10-21) holds 15335 more, kept in `errata/explor
 
 ## AKQ2014
 
+- **Misprint** at Definition 4.1, (24): the source says the factors are Z(t_j, x_j; t_(j+1), t_(j+1)); it should be Z(t_j, x_j; t_(j+1), x_(j+1)); affects nothing. Found by KPZUniversalityClassDictionary (#34902 at 31d1ce5, 2026-12-15, claude fable).
 - **Misprint** at Definition 4.1, (24), and at the display of §5.1, printed page 16: the source says the factors are Z(t_j, x_j; t_(j+1), t_(j+1)); it should be Z(t_j, x_j; t_(j+1), x_(j+1)); affects nothing. Found by KPZUniversalityClassDictionary (#34902 at 71ab6ae, 2026-12-15, claude fable).
 
 ## AKY
@@ -2567,6 +2568,7 @@ The explorer's register (to 2026-10-21) holds 15335 more, kept in `errata/explor
 
 ## BCY2023
 
+- **Misprint** at Definition 4.1, the display before (100): the source says the condition at x = L is on ∂_x h and equals νZ(t, 0); it should be ∂_x Z(t, x) at x = L equals νZ(t, L); affects nothing. Found by KPZUniversalityClassDictionary (#34902 at 31d1ce5, 2026-12-15, claude fable).
 - **Misprint** at Definition 4.1, the display before (100), printed page 40: the source says the condition at x = L is on ∂_x h and equals νZ(t, 0); it should be ∂_x Z(t, x) at x = L equals νZ(t, L); affects nothing. Found by KPZUniversalityClassDictionary (#34902 at 7256e88, 2026-12-15, claude fable).
 
 ## BdFFU
