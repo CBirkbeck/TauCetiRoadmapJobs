@@ -1,0 +1,17 @@
+{
+ "review": {
+  "status": "accepted",
+  "reviewer": "independent-review-PRREVIEW-MinimalModelProgramDictionary~1",
+  "head": "a34d2ff00978bfefbaa3a0ef159f9675304689c9",
+  "pr": 6482,
+  "folder": "MinimalModelProgramDictionary",
+  "date": "2026-12-15",
+  "findings": 0,
+  "blocking": 0,
+  "corrections": 3,
+  "format_notes": 2,
+  "notes": "Seeded sample 0.1, 0.2, 0.4, 0.5, 0.6, 1.2, 1.4, 2.2, 2.3, 3.1, 3.2, 5.3, 7.4, 8.1, 9.1 and the four headlines (0.3, 2.4, 4.2, 5.1) checked at their locators against BMP23, KOL97, KOL23, LM22, BCHM, BIR12, HW23, HK00, OHT22, AAB25, KS25, HP10, BW25, DW16, VDB04, ADHL and five Stacks tags; every Check in the sample recomputed and true (lambda0 = 1, lambda1 = 3/4; F.l = -1; Cox failure over R). Suggested.lean elaborates with sorry only in its 3 theorems; one-tactic probes close none; no sorry'd data. depcheck: 32 roadmaps, 127 edges, 0 problems; outside-folder diff empty; all supplier sections exist and state what is used; repo needs reader run in memory shows the 'for the Checks only, 2.4' needs unread and 1.1/2.1/2.3 cyclic with 2.4 (C01). Overlap read against LogCalabiYauPairs, MultiplierIdeals, JetSchemes, AMAG PartII, AlgebraicFoliations, BridgelandStability. 8-gram overlap scan: longest non-title run 15 words. KM98, REI83, HL10 uncertified and unchecked.",
+  "text": "5d924e088e31fdc5",
+  "supplier_gaps": "add"
+ }
+}
