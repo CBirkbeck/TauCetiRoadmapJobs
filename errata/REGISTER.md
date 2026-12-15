@@ -2,7 +2,7 @@
 
 Reviewers, red-team passes and errata jobs record every mistake they find in a source while checking a roadmap's locators: misprints (slips whose intended meaning is clear), errors (a false statement or proof step) and gaps (a step the source does not justify), each with the roadmap, the board pull request or errata job and the head that reported it. Collected by the board sync from the `## Source issues` sections of review, red-team and errata comments; the data is in `errata/source-issues.json`.
 
-15513 mistakes recorded on the board: 8717 misprints, 4081 errors, 2194 gaps, 521 unparsed bullets.
+15519 mistakes recorded on the board: 8721 misprints, 4083 errors, 2194 gaps, 521 unparsed bullets.
 Errata jobs have read the cited sources of 60 roadmaps; in those of 2 they found no mistake.
 The explorer's register (to 2026-10-21) holds 15335 more, kept in `errata/explorer/`: 1525 awaiting review, 13582 confirmed, 228 rejected.
 
@@ -3689,8 +3689,10 @@ The explorer's register (to 2026-10-21) holds 15335 more, kept in `errata/explor
 
 ## BMP23
 
+- **Error** at the paragraph after Definition 2.28, p. 21: the source says the round-down of the boundary vanishes automatically for terminal pairs; it should be assume dimension at least two, since a curve with a reduced point is terminal; affects nothing. Found by MinimalModelProgramDictionary (#35186 at 3b92220, 2026-12-15, claude fable).
 - **Gap** at the paragraph after Definition 2.28, printed page 21: the source says the boundary of a terminal pair automatically has zero round-down; it should be assume dimension at least 2, since on a curve no divisor is exceptional and a point with coefficient 1 is terminal; affects nothing. Found by MinimalModelProgramDictionary (#35186 at 3b92220, 2026-12-15, claude fable).
 - **Error** at the remark after Definition 2.28, p. 21: the source says the round-down of the boundary vanishes automatically for terminal pairs; it should be assume dimension at least two, since a curve with a reduced point is terminal; affects nothing. Found by MinimalModelProgramDictionary (#35004 at 5335852, 2026-12-15, claude fable).
+- **Error** at the remark after Definition 2.28, p. 21: the source says the vanishing of the round-down of the boundary is automatic for terminal pairs; it should be assume dimension at least 2, since the affine line with a point of coefficient 1 is terminal; affects nothing. Found by MinimalModelProgramDictionary (#35186 at 3b92220, 2026-12-15, claude fable).
 
 ## BMPSTWW
 
@@ -12743,7 +12745,11 @@ The explorer's register (to 2026-10-21) holds 15335 more, kept in `errata/explor
 
 - **Misprint** at Definition 10.40, p. 371: the source says a hypersurface point is an ordinary double point when the rank of the quadratic part equals the dimension of the hypersurface; it should be the dimension of the ambient smooth variety, one more; affects nothing. Found by MinimalModelProgramDictionary (#35004 at 5335852, 2026-12-15, claude fable).
 - **Misprint** at Definition 10.40, p. 371: the source says an ordinary double point has quadratic part of rank equal to the dimension of the hypersurface; it should be the dimension of the ambient smooth variety; affects nothing. Found by MinimalModelProgramDictionary (#35004 at 043f80b, 2026-12-15, claude fable).
+- **Misprint** at Definition 10.40, p. 371: the source says a point is an ordinary double point when the rank of the quadratic part equals the dimension of the hypersurface X at p; it should be the dimension of the ambient smooth variety Y at p, as for the curve node xy = 0; affects a stated result. Found by MinimalModelProgramDictionary (#35186 at 3b92220, 2026-12-15, claude fable).
+- **Misprint** at Definition 10.40, p. 371: the source says a point of a hypersurface X in a smooth Y is an ordinary double point when the rank of the quadratic part equals the dimension of X; it should be the dimension of Y, one more, as the node xy = 0 shows; affects a stated result. Found by MinimalModelProgramDictionary (#35186 at 3b92220, 2026-12-15, claude fable).
 - **Misprint** at Definition 10.40, printed page 371: the source says a hypersurface point is an ordinary double point when the rank of the quadratic part equals the dimension of the hypersurface; it should be the dimension of the ambient smooth variety, one more (the plane node has rank 2); affects nothing. Found by MinimalModelProgramDictionary (#35186 at 3b92220, 2026-12-15, claude fable).
+- **Misprint** at Definition 2.1, item (2.1.1), p. 68: the source says a locally stable pair has X proper, and then lists properness again as an extra condition for stable pairs; it should be omit properness from (2.1.1); affects a stated result. Found by MinimalModelProgramDictionary (#35186 at 3b92220, 2026-12-15, claude fable).
+- **Misprint** at Definition 2.1, item (2.1.1), p. 68: the source says a locally stable pair has a proper underlying scheme, and lists properness again as an extra condition for stable pairs; it should be ask finite type only in the first place; affects a stated result. Found by MinimalModelProgramDictionary (#35186 at 3b92220, 2026-12-15, claude fable).
 - **Misprint** at Definition 2.1, p. 68: the source says the draft asks properness of X both for locally stable pairs (2.1.1) and again as the extra condition for stable ones (2.1.4); it should be ask it in (2.1.4) only; affects nothing. Found by MinimalModelProgramDictionary (#35004 at 043f80b, 2026-12-15, claude fable).
 - **Misprint** at Definition 2.1, printed page 68: the source says the scheme of a locally stable pair is proper in (2.1.1) and then adds properness again in (2.1.4) for stable pairs; it should be omit properness from (2.1.1), since locally stable pairs are fibres of families that need not be proper; affects a stated result. Found by MinimalModelProgramDictionary (#35186 at 3b92220, 2026-12-15, claude fable).
 
