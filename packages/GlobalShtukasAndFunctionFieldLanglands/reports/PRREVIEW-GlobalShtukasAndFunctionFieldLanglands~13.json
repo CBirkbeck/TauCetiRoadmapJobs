@@ -1,0 +1,17 @@
+{
+ "review": {
+  "status": "accepted",
+  "reviewer": "independent-review-PRREVIEW-GlobalShtukasAndFunctionFieldLanglands~13",
+  "head": "068d1806b01efdb2ff5828b38a74ad4dcb85d276",
+  "pr": 6292,
+  "folder": "GlobalShtukasAndFunctionFieldLanglands",
+  "date": "2026-12-15",
+  "findings": 0,
+  "blocking": 0,
+  "corrections": 0,
+  "format_notes": 0,
+  "notes": "review of the change against main: 184 changed lines since c50442c. Checked: the previous review's finding (3.2a now cites Mathlib's Ideal.primaryComponent and Tau Ceti's degree-zero local cohomology comparison), small correction and format note, all repaired; twelve library declarations elaborated at the pins with a rfl probe of the definition; the Checks of 1.23, 1.24, 1.25, 2.4a and 3.2a recomputed; 2.5 and 5.7; the sampled 2.11 (three VL locators) and the YZ-I, YZ locators of 3.2a; 14 supplier citations resolved on main and at the head; dependency check 0 problems; Suggested.lean elaborates; automatic checks pass except the outside-folder check, set aside (the other folders are the pull request's own). The other sampled targets lie in untouched, unaffected text and were not re-checked.",
+  "text": "a64b0661171dff85",
+  "supplier_gaps": "add"
+ }
+}
