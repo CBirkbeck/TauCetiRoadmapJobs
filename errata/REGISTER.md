@@ -2,7 +2,7 @@
 
 Reviewers, red-team passes and errata jobs record every mistake they find in a source while checking a roadmap's locators: misprints (slips whose intended meaning is clear), errors (a false statement or proof step) and gaps (a step the source does not justify), each with the roadmap, the board pull request or errata job and the head that reported it. Collected by the board sync from the `## Source issues` sections of review, red-team and errata comments; the data is in `errata/source-issues.json`.
 
-15464 mistakes recorded on the board: 8681 misprints, 4073 errors, 2192 gaps, 518 unparsed bullets.
+15468 mistakes recorded on the board: 8682 misprints, 4073 errors, 2192 gaps, 521 unparsed bullets.
 Errata jobs have read the cited sources of 60 roadmaps; in those of 2 they found no mistake.
 The explorer's register (to 2026-10-21) holds 15335 more, kept in `errata/explorer/`: 1525 awaiting review, 13582 confirmed, 228 rejected.
 
@@ -526,6 +526,9 @@ The explorer's register (to 2026-10-21) holds 15335 more, kept in `errata/explor
 - **Unparsed** (CoarseGeometryOfGroupsDictionary, #34652 at d3ba2d2, 2026-12-14): Gap** in DK18 at Lemma 11.28, printed pages 370–371: the source states 2δ-thin triangles, treating one of the two cases of Gromov's inequality without loss of generality; the other case gives only 4δ, so the proof supports 4δ; affects a stated result.
 - **Unparsed** (CoarseGeometryOfGroupsDictionary, #34652 at 602456b, 2026-12-15): Gap** in DK18 at Lemma 11.28, printed pages 370–371: the source states 2δ-thin triangles after treating one case of Gromov's inequality as if without loss of generality; the other case gives only 4δ; affects a stated result.
 - **Unparsed** (EmbeddedContactHomologyDictionary, #34827 at 8290d84, 2026-12-15): Error** in Hut02 at §2.1 with (7) and (11): the source says it uses the trivialization-difference convention later fixed in Hut09 (2.1); its formulas use the opposite one; affects a stated result; corrected in print at Hut09, footnote 5.
+- **Unparsed** (EmbeddedContactHomologyDictionary, #34959 at ba36270, 2026-12-15): Misprint** in CGH1 at §3.1, first paragraph: the source says the `t`-derivative of `β_t` equals minus the fibre differential of `f_t`; from its own formula for `dα` it should be plus that differential; affects nothing.
+- **Unparsed** (EmbeddedContactHomologyDictionary, #34959 at ba36270, 2026-12-15): Misprint** in CGH0 at Remark 4.3.2: the source says the perturbation parameter tends to one; by (P4) of its §4.1 it should tend to zero; affects nothing.
+- **Unparsed** (EmbeddedContactHomologyDictionary, #34959 at ba36270, 2026-12-15): Error** in Hut02 at §2.1 with (7) and (11): the source says it uses the convention that Hut09 (2.1) later fixes; its formulas use the opposite one, consistently; affects nothing; corrected in print at Hut09, footnote 5.
 
 ## A
 
@@ -11287,6 +11290,7 @@ The explorer's register (to 2026-10-21) holds 15335 more, kept in `errata/explor
 
 - **Misprint** at §3.8, definition of `K_η`: the source says pairs range over the moduli space times all of `Y`; it should be the moduli space times the path `η`; affects nothing. Found by EmbeddedContactHomologyDictionary (#34827 at 8290d84, 2026-12-15, claude fable).
 - **Misprint** at §3.8, definition of `K_η`: the source says the pairs range over the index-one moduli space times all of `Y`; it should be the moduli space times the path `η`; affects nothing. Found by EmbeddedContactHomologyDictionary (#34827 at 67b7de2, 2026-12-15, claude fable).
+- **Misprint** at §3.8, definition of `K_η` (before (3.15)): the source says the count runs over pairs of an index-one current and a point of the whole three-manifold; it should be a point of the path `η`; affects nothing. Found by EmbeddedContactHomologyDictionary (#34959 at ba36270, 2026-12-15, claude fable).
 
 ## Huybrechts, Lectures on K3 surfaces (author draft)
 
