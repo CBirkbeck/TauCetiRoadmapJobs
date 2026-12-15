@@ -1,0 +1,17 @@
+{
+ "review": {
+  "status": "accepted",
+  "reviewer": "independent-review-PRREVIEW-ShimuraCompactifications~23",
+  "head": "87e22a882b013608439b83c30ce4d62e3d260e20",
+  "pr": 6292,
+  "folder": "ShimuraCompactifications",
+  "date": "2026-12-15",
+  "findings": 0,
+  "blocking": 0,
+  "corrections": 0,
+  "format_notes": 1,
+  "notes": "review of the change against main: 249 changed lines since c50442c. Checked: Layer 9 (9.1, 9.2) in full with its Checks recomputed; the rewritten 6.1, 6.3, 6.4 against AbelianSchemesAndArithmeticModuli A7.1-A7.3 and 0.21 (signs agree); 7.33 and 8.53; 33 supplier citations resolved at the head; previous review's remarks (C01, C03 repaired, C02 and C04 no longer apply here, N01 repeated); layer record against the merge base (nothing removed); automatic checks all passed, depcheck 33 roadmaps, 142 edges, 0 problems; Suggested.lean elaborates with sorry the only warning. Seeded sample: 6.4 and 9.2 fall in the change; [Lan] could not be read; 9.2 (2)-(4) have no source (for the human reviewers).",
+  "text": "03a58469fff2db7c",
+  "supplier_gaps": "add"
+ }
+}
