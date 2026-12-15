@@ -1,0 +1,17 @@
+{
+ "review": {
+  "status": "accepted",
+  "reviewer": "independent-review-PRREVIEW-FirstPassagePercolationShapeTheorem~2",
+  "head": "024021b12c5253aacc67366869f61281799727a8",
+  "pr": 6081,
+  "folder": "FirstPassagePercolationShapeTheorem",
+  "date": "2026-12-15",
+  "findings": 0,
+  "blocking": 0,
+  "corrections": 0,
+  "format_notes": 1,
+  "notes": "Full review of the repaired head. The previous review's two small corrections and one format note are repaired (new target 1.3; lattice graph and edge bijection in 2.2; commits for the outside formalisations). All ten sampled targets 1.1-3.5 recomputed on degenerate cases (point masses, d = 0 and 1, the two-point laws of the Checks) and every route followed; 15 locators into Auffinger-Damron-Hanson and Cerf-Theret read at the text in the arXiv versions, pages agree. 17 Mathlib and 2 Tau Ceti declarations opened at the pins; 11 supplier citations resolved on main. Automatic checks all passed; dependency check 0 problems; Suggested.lean elaborates with ten sorry warnings only; one-tactic probe closes none of the ten theorems. Not verified: the descriptions of the five outside formalisations and one numerical value in the pull request's description. One licence point for the human reviewers.",
+  "text": "ea26d5d7ab7830fc",
+  "supplier_gaps": "add"
+ }
+}
