@@ -1,0 +1,33 @@
+{
+ "review": {
+  "status": "accepted",
+  "reviewer": "independent-review-PRREVIEW-EndoscopicTransferAndUnitaryTraceComparison~43",
+  "head": "05a36275320d02c4edc2277eaad4f0cc5fe361e6",
+  "pr": 4856,
+  "folder": "EndoscopicTransferAndUnitaryTraceComparison",
+  "date": "2026-12-15",
+  "findings": 0,
+  "blocking": 0,
+  "corrections": 0,
+  "format_notes": 1,
+  "notes": "incremental re-review of 0 changed lines since a2703e5; this round checked the pull request's title and description, read in full as they stand, against the folder's change from main (353 insertions, 17 deletions in README.md, 16 headings added, none removed) and against the head: every sentence on this roadmap agrees (154 = 129 + 25; corrected owners in 6.3, 7.10a, 8.2, Scope and contracts; new units 2.18-2.22, 3.20, 4.12, 4.13, 4.15, 4.16, 6.30, 6.31, 11.5, 11.6, 11.15, 12.23 all listed; 51 README and twelve Lean files). Adversarial rows computed for 6.30, the character extension of 6.3/6.30 and 3.20. Seeded sample: no sampled target changed, none re-read. Automatic checks all passed; depcheck 0 problems; Suggested.lean elaborates with no warning. Previous format note N01 stands; D01 and D02 stand.",
+  "deferred": [
+   {
+    "id": "D01",
+    "severity": "",
+    "title": "C01: in `TauCetiRoadmap/GanGrossPrasadUnitaryGroups/README.md`, line 1570, the §4.13 contract must say \"for the unit-test matching at inert unramified places of odd residue characteristic (the dyadic ",
+    "where": "GanGrossPrasadUnitaryGroups README line 1570, the §4.13 consumer contract, this pull request",
+    "raised": "PRREVIEW-EndoscopicTransferAndUnitaryTraceComparison~37"
+   },
+   {
+    "id": "D02",
+    "severity": "",
+    "title": "The licence note (unnumbered, for the human reviewers): both works are cited by this README, and the board manifest `packages/EndoscopicTransferAndUnitaryTraceComparison/sources.toml` records only Del",
+    "where": "licence class of cambridge.org copies, a human decision for the sources service",
+    "raised": "PRREVIEW-EndoscopicTransferAndUnitaryTraceComparison~37"
+   }
+  ],
+  "text": "18e46d1cb2387afe",
+  "supplier_gaps": "add"
+ }
+}
