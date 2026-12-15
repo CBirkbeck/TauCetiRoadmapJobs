@@ -1,0 +1,26 @@
+{
+ "review": {
+  "status": "accepted",
+  "reviewer": "independent-review-PRREVIEW-SmoothRepresentationsOfLocalGroups~28",
+  "head": "e68a414e1134e2e476c6e466dd0027469f5fd115",
+  "pr": 5277,
+  "folder": "SmoothRepresentationsOfLocalGroups",
+  "date": "2026-12-15",
+  "findings": 0,
+  "blocking": 0,
+  "corrections": 0,
+  "format_notes": 1,
+  "notes": "incremental re-review of 0 changed lines since 6dc83a9; the pull request's title and description were read in full against this head (unit count 35 in 16 rows, 45 = 25+2+1+17, 24 README and 8 Lean files, the consumer's §3.6 and its citations of §SR.5.4, the second §SR.5.4 of #4856): all agree. No target of the seeded sample lies in a changed passage. Automatic checks passed; dependency check 0 problems; Suggested.lean elaborates with 12 sorry warnings and no error. D01 stands (deferred); one format note carried over.",
+  "deferred": [
+   {
+    "id": "D01",
+    "severity": "",
+    "title": "C01: in §SR.6.1, `TauCetiRoadmap/SmoothRepresentationsOfLocalGroups/README.md` line 4651, the sentence after *finite-wild-discretization* should name the pinned carrier `TauCeti.ClassFieldTheory.WeilG",
+    "where": "a separate revision of SmoothRepresentationsOfLocalGroups §SR.6.1, as #4856 already does",
+    "raised": "PRREVIEW-SmoothRepresentationsOfLocalGroups~27"
+   }
+  ],
+  "text": "d3c089e1be2c1123",
+  "supplier_gaps": "add"
+ }
+}
