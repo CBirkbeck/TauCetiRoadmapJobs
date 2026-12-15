@@ -1,0 +1,17 @@
+{
+ "review": {
+  "status": "accepted",
+  "reviewer": "independent-review-PRREVIEW-GeneralTheoryOfProcesses~4",
+  "head": "c0b30984fe52bb0af74f17af7383543206eb2fa5",
+  "pr": 6410,
+  "folder": "GeneralTheoryOfProcesses",
+  "date": "2026-12-15",
+  "findings": 0,
+  "blocking": 0,
+  "corrections": 4,
+  "format_notes": 3,
+  "notes": "Full review of the repaired head. Previous R01 (sorry'd Stieltjes measure) and R02 (announcing sequences on a dense index) are repaired; C01-C03 repaired or partly repaired. Sample: sections 0.2, 0.4, 1.4, 1.6, 1.8, 2.1, 2.3, 2.6, 2.7, 3.4, 4.1, 4.3, 4.4, 4.5, 4.9 plus every headline (1.5, 1.9-1.12, 3.2, 3.3, 4.6-4.8), each recomputed on degenerate instances (27 table rows). Source locators: 2 verified in the text (Beiglboeck-Schachermayer-Veliyev Theorem 1.1 and Lemma 2.1); Metivier, He-Wang-Yan and the other books could not be read legally. About 60 library declarations opened at the pins, all found. Suggested.lean elaborates with 144 sorry warnings and one unused-section-variable warning (small correction C02); no sorry in any definition; one-tactic probe on all 144 sorried theorems closes none; elaborated types printed and compared, no lost binder. Dependency check: 32 roadmaps, 121 edges, 0 problems. No change outside the pull request's four folders. Automatic checks set aside: a mathematical 'so far', and definitions by choice. Five points left to the human reviewers (ownership against StochasticCalculus on main, replacement of Tau Ceti and Mathlib declarations, two licence points on brownian-motion code, unread main sources).",
+  "text": "88c98e999c3bcae6",
+  "supplier_gaps": "add"
+ }
+}
