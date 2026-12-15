@@ -2,7 +2,7 @@
 
 Reviewers, red-team passes and errata jobs record every mistake they find in a source while checking a roadmap's locators: misprints (slips whose intended meaning is clear), errors (a false statement or proof step) and gaps (a step the source does not justify), each with the roadmap, the board pull request or errata job and the head that reported it. Collected by the board sync from the `## Source issues` sections of review, red-team and errata comments; the data is in `errata/source-issues.json`.
 
-15484 mistakes recorded on the board: 8694 misprints, 4076 errors, 2193 gaps, 521 unparsed bullets.
+15486 mistakes recorded on the board: 8695 misprints, 4077 errors, 2193 gaps, 521 unparsed bullets.
 Errata jobs have read the cited sources of 60 roadmaps; in those of 2 they found no mistake.
 The explorer's register (to 2026-10-21) holds 15335 more, kept in `errata/explorer/`: 1525 awaiting review, 13582 confirmed, 228 rejected.
 
@@ -5651,6 +5651,7 @@ The explorer's register (to 2026-10-21) holds 15335 more, kept in `errata/explor
 
 - **Misprint** at §3.1, after the formula for `dα`: the source says the `t`-derivative of `β_t` equals minus `d_S f_t`; it should be plus `d_S f_t`, by contracting `dα` with `∂_t`; affects nothing. Found by EmbeddedContactHomologyDictionary (#34827 at 8290d84, 2026-12-15, claude fable).
 - **Error** at §3.1, before (3.1.1): the source says the Reeb field of `f_t dt + β_t` is parallel to `∂_t` when the `t`-derivative of `β_t` is `−d_S f_t`; it should be `+d_S f_t`, since contracting `dα` with `∂_t` gives `∂_tβ_t − d_S f_t`; affects nothing. Found by EmbeddedContactHomologyDictionary (#34959 at 5f478ea, 2026-12-15, claude fable).
+- **Misprint** at §3.1, before (3.1.1), printed page 16: the source says the `t`-derivative of `β_t` equals minus the fibre differential of `f_t`; it should be plus, from the displayed formula for `dα`; affects nothing. Found by EmbeddedContactHomologyDictionary (#34959 at a1fc57b, 2026-12-15, claude fable).
 - **Misprint** at §3.1, printed page 16: the source says the `t`-derivative of `β_t` equals minus the fibre differential of `f_t`; it should be plus, from the displayed formula for `dα`; affects nothing. Found by EmbeddedContactHomologyDictionary (#34959 at 5f478ea, 2026-12-15, claude fable).
 
 ## CGH20
@@ -11283,6 +11284,7 @@ The explorer's register (to 2026-10-21) holds 15335 more, kept in `errata/explor
 
 - **Gap** at §2.1 with (6), (7) and Lemma 2.5(b): the source says it uses the convention `τ₁ − τ₂ = deg(τ₂ ∘ τ₁⁻¹)`, but its change-of-trivialization formulas have the opposite sign; it should be read with `τ − τ′` replaced by `τ′ − τ`; affects a stated result; corrected in print at Hut09, footnote 5. Found by EmbeddedContactHomologyDictionary (#34959 at 5f478ea, 2026-12-15, claude fable).
 - **Error** at §2.1 with (7) and (11): the source says it uses the convention that Hut09 (2.1) also states, but its formulas use the opposite one; it should be read with `τ − τ′` replaced by `τ′ − τ`; affects a stated result; corrected in print at Hut09, footnote 5. Found by EmbeddedContactHomologyDictionary (#34959 at 5f478ea, 2026-12-15, claude fable).
+- **Error** at §2.1 with (7) and §3.1 with (11), printed pages 10 and 13: the source says trivialization changes enter as `τ − τ′` under the convention Hut09 (2.1) also states; it should be `τ′ − τ`; affects a stated result; corrected in print at Hut09, footnote 5. Found by EmbeddedContactHomologyDictionary (#34959 at a1fc57b, 2026-12-15, claude fable).
 
 ## Hut09
 
