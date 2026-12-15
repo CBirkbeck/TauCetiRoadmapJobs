@@ -1,0 +1,38 @@
+{
+ "review": {
+  "status": "accepted",
+  "reviewer": "independent-review-PRREVIEW-LocalLanglandsCorrespondenceForG2~12",
+  "head": "63d529e31b44cc0e3cf1baf42354bfa49a0857ab",
+  "pr": 4856,
+  "folder": "LocalLanglandsCorrespondenceForG2",
+  "date": "2026-12-15",
+  "findings": 0,
+  "blocking": 0,
+  "corrections": 1,
+  "format_notes": 0,
+  "notes": "incremental re-review of 0 changed lines since bdfdddf; this round read the pull request's title and whole description against the head and the folder's word-level diff against the merge base: no sentence contradicted, one small correction (the description does not name the five contracts of this roadmap that become citations, nor that 24 stay declared). Five supplier sections the description names were opened at this head and state what is used; cited supplier folders unchanged since bdfdddf. Automatic checks all pass; depcheck 0 problems; Suggested.lean elaborates with three sorry warnings only. No seeded-sample target lies in a changed passage. D01 stands.",
+  "deferred": [
+   {
+    "id": "D01",
+    "severity": "",
+    "title": "C01: each of the 24 contracts has to become a new section at the end of the layer its contract line names, in the supplier it names, and the README then cites that section in place of the contract: - ",
+    "where": "new sections at the ends of the named layers of nine supplier roadmaps",
+    "raised": "PRREVIEW-LocalLanglandsCorrespondenceForG2~10"
+   }
+  ],
+  "text": "70fd0398e46e7fcc",
+  "supplier_gaps": "add",
+  "carried": {
+   "from": "63d529e31b44cc0e3cf1baf42354bfa49a0857ab",
+   "head": "63d529e31b44cc0e3cf1baf42354bfa49a0857ab",
+   "findings": 1,
+   "lines": 0,
+   "folders": [],
+   "corrections": true
+  },
+  "rewrote": {
+   "from": "50d4a38de3c70917",
+   "to": "70fd0398e46e7fcc"
+  }
+ }
+}
