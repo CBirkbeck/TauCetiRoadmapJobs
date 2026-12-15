@@ -6553,19 +6553,6 @@
   ],
   "gaps": [
     {
-      "slug": "ramified-hermitian-densities",
-      "supplier": "GeometryOfNumbersAndQuadraticArithmetic",
-      "section": "§3.2",
-      "needs": "§3.2 extended to ramified quadratic F/F₀ of odd residue characteristic, namely the local density Den(M,L), its vanishing whenever L ⊗ F admits no isometric embedding into M ⊗ F (in particular for nondegenerate M and L of equal rank with χ(M) ≠ χ(L); for rank(M) > rank(L) different signs do not force vanishing), its interpolation polynomials in X = q^(−s) for the trace-dual hyperbolic lattices of the exotic setting and in X = q^(−2k) for the hermitian-sharp hyperbolic plane of the Krämer setting, and their finite overlattice expansions.",
-      "neededBy": [
-        "6.1",
-        "6.3",
-        "8.1",
-        "8.2",
-        "8.6"
-      ]
-    },
-    {
       "slug": "nonaffine-formal-filtration-product",
       "supplier": "SchemeKTheoryOperationsPartII",
       "section": "§2.4",
@@ -6576,15 +6563,6 @@
         "6.2",
         "7.6",
         "8.6"
-      ]
-    },
-    {
-      "slug": "arithmetic-chow-star-products",
-      "supplier": "ArakelovGeometryAndAbelianHeights",
-      "section": "§§1.8–1.10",
-      "needs": "§§1.8–1.10 extended to Gillet–Soulé arithmetic Chow groups ĈH^p of proper regular arithmetic varieties in every codimension, with Green currents of logarithmic type, the star product for properly intersecting divisors, the arithmetic intersection product and the arithmetic degree normalized by one half of the sum over complex embeddings.",
-      "neededBy": [
-        "13.6"
       ]
     },
     {
