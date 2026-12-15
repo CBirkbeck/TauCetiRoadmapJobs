@@ -356,8 +356,10 @@ API, proved here:
   `k` within any neighbourhood of `k` for infinitely many `n`.
 - *Geometric actions on proper spaces* (`isGeometricAction_iff`). On a nonempty proper pseudometric
   space, an isometric action is geometric if and only if it is properly discontinuous and
-  cocompact, by the equivalence above and 2.1. With the discrete topology on `G` this is also
-  Mathlib's `ProperSMul` (`properlyDiscontinuousSMul_iff_properSMul`).
+  cocompact, by the equivalence above and 2.1. If `X` is moreover Hausdorff (a metric space),
+  then with the discrete topology on `G` proper discontinuity is also Mathlib's `ProperSMul`
+  (`properlyDiscontinuousSMul_iff_properSMul`, which asks for a Hausdorff `X` with `X × X`
+  compactly coherent; here `X × X` is metrisable, hence compactly coherent).
 - A subgroup of finite index of a group acting geometrically acts geometrically.
 
 **Checks.**
@@ -377,12 +379,16 @@ API, proved here:
   DK18's ball form of coboundedness already excludes the empty space. The action on the empty space
   is also properly discontinuous and cocompact, with `K = ∅`, so the characterisation of geometric
   actions on proper spaces needs the space to be nonempty.
+- The comparison with `ProperSMul` needs `X` Hausdorff. The trivial group acting on a space of two
+  points at distance `0` is geometric and properly discontinuous. But `(g, x) ↦ (g·x, x)` has the
+  diagonal as image, which is not closed in the indiscrete square `X × X`; a proper map is closed,
+  so this action is not `ProperSMul`.
 
 ### Examples
 
 Translations of `ℝ`, `ℝ²` and `ℝⁿ`; trivial actions; the CW line; translations of a countable dense
 subgroup of `ℓ²(ℕ)`; groups acting on their word metrics; an infinite group with the discrete
-`{0, 1}` metric.
+`{0, 1}` metric; two points at distance `0`.
 
 ### Dependencies
 
@@ -796,7 +802,8 @@ attracting and repelling (Bow99, §2).
 
 Let `G` act on a topological space `Y` and let `p ∈ Y`, with stabiliser `G_p` (Mathlib
 `MulAction.stabilizer`). The stabiliser acts on the complement `Y ∖ {p}`, with the subspace
-topology; this action is `stabilizerCompl G p`. Two forms of parabolicity are used:
+topology; this action is Mathlib's `SubMulAction.ofStabilizer G p`. Two forms of parabolicity
+are used:
 
 - Bowditch's form: `G_p` is infinite and contains no loxodromic element (5.2). Bowditch calls
   `p` the fixed point of the parabolic subgroup `G_p` (Bow12, §6).
@@ -808,7 +815,7 @@ quotient-cocompactly (2.1). In the applications `Y` is compact metrisable and `G
 homeomorphisms. Then `Y ∖ {p}` is locally compact and `G_p` acts on it by homeomorphisms, so by
 the converse in 2.1 this is the same as acting cocompactly (Bow12, §6, where `(Y ∖ {p})/G_p` is
 compact; BV25, Definition 6.7). *Needs:* 2.1, 5.2; Mathlib `MulAction.stabilizer`,
-`ProperlyDiscontinuousSMul`, `ContinuousConstSMul`.
+`SubMulAction.ofStabilizer`, `ProperlyDiscontinuousSMul`, `ContinuousConstSMul`.
 
 API, proved here:
 
@@ -818,7 +825,8 @@ API, proved here:
   `Y ∖ {p}` in itself.
 - For every action, `G_{gp} = g G_p g⁻¹`. If `G` acts by homeomorphisms, parabolic and bounded
   parabolic points form `G`-invariant sets: `y ↦ gy` is a homeomorphism from `Y ∖ {p}` onto
-  `Y ∖ {gp}` that intertwines the actions of `G_p` and `G_{gp}` through conjugation by `g`.
+  `Y ∖ {gp}` that intertwines the actions of `G_p` and `G_{gp}` through conjugation by `g`. As an
+  equivariant bijection this map is Mathlib's `SubMulAction.ofStabilizer.conjMap`.
 
 Cited, not proved here: for convergence actions on compact metrisable spaces with at least three
 points, the two forms agree (Bow99, §2, the remark after Lemma 2.2; Bow12, §6, after Tukia). A
@@ -886,7 +894,8 @@ boundary.
 ### Dependencies
 
 5.1 uses Mathlib's properly discontinuous actions and accumulation points; its limit-set Check uses
-Tau Ceti's Fuchsian limit sets. 5.2 uses 5.1. 5.3 uses 2.1 and 5.2. 5.4 uses 5.1–5.3; its
+Tau Ceti's Fuchsian limit sets. 5.2 uses 5.1. 5.3 uses 2.1, 5.2 and Mathlib's action of a
+stabiliser on the complement of its point. 5.4 uses 5.1–5.3; its
 free-group Check uses 4.3.
 
 ## Layer 6: Relative hyperbolicity
@@ -1106,6 +1115,8 @@ Stated elsewhere and used here, not restated:
   `TauCeti.fintypeNeighborSetMulCayley`;
 - properly discontinuous, proper and isometric actions: Mathlib `ProperlyDiscontinuousSMul`,
   `ProperSMul`, `IsIsometricSMul`;
+- the stabiliser of a point acting on the complement of the point: Mathlib
+  `SubMulAction.ofStabilizer`;
 - geodesic segments and spaces: Tau Ceti `TauCeti.IsGeodesicSegment`, `TauCeti.IsGeodesicSpace`;
 - real trees and the four-point condition with constant `0`: ContinuumRandomTrees 1.3;
 - the hyperbolic plane: Mathlib `UpperHalfPlane` and Tau Ceti `TauCeti.PoincareDisc`;
@@ -1176,7 +1187,11 @@ Not treated here:
   `MulAction.orbitRel.Quotient`, `MulAction.orbit`, `MulAction.stabilizer`,
   `MulAction.mem_stabilizer_iff`, `MulAction.fixedBy`;
   `GroupTheory/GroupAction/SubMulAction.lean`: `SubMulAction` (a set preserved by an action, with
-  the induced action on its type); `GroupTheory/OrderOfElement.lean`: `orderOf` (`0` exactly for
+  the induced action on its type);
+  `GroupTheory/GroupAction/SubMulAction/OfStabilizer.lean`: `SubMulAction.ofStabilizer` (the
+  stabiliser of a point acting on the complement of the point), `SubMulAction.ofStabilizer.conjMap`
+  (the equivariant bijection `y ↦ gy` between the complements of `p` and `gp`);
+  `GroupTheory/OrderOfElement.lean`: `orderOf` (`0` exactly for
   elements of infinite order);
   `Topology/Algebra/ProperAction/Basic.lean`: `ProperSMul`;
   `Topology/Algebra/ProperAction/CompactlyGenerated.lean`:

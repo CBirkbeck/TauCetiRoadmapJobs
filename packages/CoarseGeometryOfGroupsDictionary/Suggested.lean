@@ -4,6 +4,7 @@ public import Mathlib.Combinatorics.SimpleGraph.Cayley
 public import Mathlib.Combinatorics.SimpleGraph.Metric
 public import Mathlib.Geometry.Group.WordMetric
 public import Mathlib.GroupTheory.GroupAction.SubMulAction
+public import Mathlib.GroupTheory.GroupAction.SubMulAction.OfStabilizer
 public import Mathlib.GroupTheory.OrderOfElement
 public import Mathlib.Topology.Algebra.ConstMulAction
 public import Mathlib.Topology.MetricSpace.GromovProduct
@@ -44,9 +45,10 @@ The definitions are the predicates these statements mention: cocompact, cobounde
 proper and geometric actions (README 2.1, 2.2); Gromov and Rips hyperbolicity (README 3.1);
 quasiconvexity of a subgroup for a generating family (README 4.2); the space of distinct triples,
 convergence actions, collapsing sets, the convergence property and the limit set (README 5.1);
-loxodromic elements (README 5.2); the complement of a point as a set acted on by its stabiliser,
-and parabolic points in the form of Blayac and Viaggi (README 5.3). Groups carry no topology, so
-the properly discontinuous actions of `ProperlyDiscontinuousSMul` are those of discrete groups.
+loxodromic elements (README 5.2); and parabolic points in the form of Blayac and Viaggi, through
+Mathlib's action of a stabiliser on the complement of its point (README 5.3). Groups carry no
+topology, so the properly discontinuous actions of `ProperlyDiscontinuousSMul` are those of
+discrete groups.
 -/
 
 @[expose] public section
@@ -205,19 +207,13 @@ two fixed points (Bow99, §2). -/
 def IsLoxodromic {G : Type*} (Y : Type*) [Group G] [MulAction G Y] (g : G) : Prop :=
   orderOf g = 0 ∧ ∃ a b : Y, a ≠ b ∧ MulAction.fixedBy Y g = {a, b}
 
-/-- 5.3 The complement `Y ∖ {p}` of a point, as a set acted on by the stabiliser of `p`. -/
-def stabilizerCompl (G : Type*) {Y : Type*} [Group G] [MulAction G Y] (p : Y) :
-    SubMulAction (MulAction.stabilizer G p) Y where
-  carrier := {p}ᶜ
-  smul_mem' g y hy hgy := hy <| MulAction.injective (g : G) <|
-    (show (g : G) • y = p from hgy).trans (MulAction.mem_stabilizer_iff.mp g.2).symm
-
 /-- 5.3 A point `p` is *parabolic* in the form of Blayac and Viaggi if its stabiliser `G_p` is
-infinite and acts properly discontinuously on `Y ∖ {p}` (BV25, Definition 6.7). -/
+infinite and acts properly discontinuously on `Y ∖ {p}`, Mathlib's `SubMulAction.ofStabilizer`
+with the subspace topology (BV25, Definition 6.7). -/
 def IsParabolicPoint (G : Type*) {Y : Type*} [Group G] [MulAction G Y] [TopologicalSpace Y]
     (p : Y) : Prop :=
   (MulAction.stabilizer G p : Set G).Infinite ∧
-    ProperlyDiscontinuousSMul (MulAction.stabilizer G p) (stabilizerCompl G p)
+    ProperlyDiscontinuousSMul (MulAction.stabilizer G p) (SubMulAction.ofStabilizer G p)
 
 /-- 5.3 A parabolic point in the form of Blayac and Viaggi is parabolic in Bowditch's form: its
 stabiliser contains no loxodromic element. -/
