@@ -248763,10 +248763,26 @@
    "reported": "2026-12-15",
    "reporter": "claude fable",
    "comment": "https://github.com/TauCetiProject/TauCetiRoadmapJobs/pull/34652#issuecomment-7719209210"
+  },
+  {
+   "kind": "misprint",
+   "source": "BCGGO24",
+   "locator": "Definition 6.1, printed p. 39 (arXiv v2)",
+   "says": "a pair is α-stable when the strict inequality holds for every `s` in the reduced compact subalgebra, which includes `s = 0`, where it reads `0 > 0`",
+   "should": "every nonzero such `s` (as in GGM09, Definition 2.9, which excludes the kernel)",
+   "affects": "a stated result",
+   "note": "",
+   "roadmap": "HigherTeichmullerTheoryDictionary",
+   "job": "REV-PKG-HigherTeichmullerTheoryDictionary",
+   "board_pr": 34715,
+   "head": "a1b6be3",
+   "reported": "2026-12-15",
+   "reporter": "claude fable",
+   "comment": "https://github.com/TauCetiProject/TauCetiRoadmapJobs/pull/34715#issuecomment-7719609911"
   }
  ],
- "scanned_to": "2026-12-15T00:51:45Z",
- "updated": "2026-12-15T01:00:43Z",
+ "scanned_to": "2026-12-15T01:11:12Z",
+ "updated": "2026-12-15T01:16:24Z",
  "covered": [
   {
    "job": "ERRATA-TemperleyLieb",
