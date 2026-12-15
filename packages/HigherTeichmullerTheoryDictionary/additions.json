@@ -1,0 +1,11 @@
+{
+  "additions": [
+    {
+      "slug": "associated-coefficient-change-of-group",
+      "supplier": "AutomorphicBundles",
+      "layer": "Layer 0: coefficients, associated bundles and descent",
+      "id": "0.11",
+      "title": "Change of structure group and exactness of associated coefficients"
+    }
+  ]
+}

@@ -1668,5 +1668,20 @@
    "what": "its Downstream consumers name a nonabelian Hodge and higher Teichmüller roadmap, which these definitions serve; no roadmap on main consumes them yet"
   }
  ],
- "gaps": []
+ "gaps": [
+  {
+   "slug": "associated-coefficient-change-of-group",
+   "title": "Change of structure group and exactness of associated coefficients",
+   "neededBy": [
+    "7.1",
+    "7.2",
+    "8.1",
+    "9.1"
+   ],
+   "detail": "AutomorphicBundles §0.4 constructs the finite locally free sheaf P ×^G V of a torsor under a flat affine group and a representation, with pullback, maps, tensor products, base change and rank, but states neither its compatibility with extension of structure group nor exactness in V. The twisted pairs of 7.1 push forward along f : H → H′, the degree of 7.2 reads E_σ ×^P k_χ through the 𝔾_m-torsor pushforwardTorsor χ E_σ, and the test pairs of 8.1 need E_σ ×^{P(λ)} V(λ) as a subbundle of E ×^H V.",
+   "needs": "For a homomorphism f : G → G′ of flat affine group schemes, a right G-torsor P and a representation V′ of G′ on a finite locally free module, a natural isomorphism P ×^G f^*V′ ≅ (P ×^G G′) ×^{G′} V′, compatible with maps of representations and with base change; exactness of V ↦ P ×^G V on sequences of finite locally free representations.",
+   "supplier": "AutomorphicBundles",
+   "section": "§0.11 (new, at the end of Layer 0: coefficients, associated bundles and descent)"
+  }
+ ]
 }
