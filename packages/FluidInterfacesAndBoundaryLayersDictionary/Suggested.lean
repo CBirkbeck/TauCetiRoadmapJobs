@@ -39,9 +39,9 @@ papers it cites. Its headline theorems are the four results below, each statable
 * Layer 4 (§4.1): for `0 < α < 1/2` and a real Schwartz function on an oriented Euclidean plane, the
   generalized SQG velocity given by its Fourier symbol is the kernel integral with the constant
   `C_α = 4^α Γ(1 + α) / (2π Γ(1 − α))`.
-* Layer 7 (§7.3): the Blasius similarity field of a `C³` function is divergence-free, solves the
-  stationary Prandtl equations with constant pressure exactly when `f‴ + f f″/2 = 0` on `(0, ∞)`,
-  and satisfies the no-slip condition exactly when `f(0) = f′(0) = 0`.
+* Layer 7 (§7.3): the Blasius similarity field of a `C³` function is divergence-free and solves
+  the stationary Prandtl equations with constant pressure exactly when `f‴ + f f″/2 = 0` on
+  `(0, ∞)`.
 
 Layers 3, 5 and 6 (interfaces, free boundaries, steady free-surface flows) define their objects
 and test them by Checks; the computed normalisations there (the Taylor coefficient of still water,
@@ -72,7 +72,8 @@ variable {E : Type*} [NormedAddCommGroup E] [InnerProductSpace ℝ E] [FiniteDim
 /-- The closure of the solenoidal test fields of an open set `Ω` in `Lᵖ(ν; E)`, for a measure `ν`
 on `E` finite on compact sets and `1 ≤ p ≤ ∞`. For `ν` the restriction of Lebesgue measure to `Ω`
 and `p < ∞` this is the space `L^p_σ(Ω)`, and for `p = ∞` the space `C_(0,σ)(Ω)`; for `ν` Lebesgue
-measure on `E` it is the image of `L^p_σ(Ω)` under extension by zero. -/
+measure on `E` it is the image under extension by zero of `L^p_σ(Ω)` for `p < ∞` and of
+`C_(0,σ)(Ω)` for `p = ∞`. -/
 noncomputable abbrev solenoidalClosure (ν : Measure E) [IsFiniteMeasureOnCompacts ν]
     (p : ℝ≥0∞) [Fact (1 ≤ p)] (Ω : Opens E) : Submodule ℝ (Lp E p ν) :=
   ((TestFunction.solenoidalSubmodule Ω).map
@@ -221,19 +222,17 @@ noncomputable def blasiusProfile (Uinf ν x₀ : ℝ) (f : ℝ → ℝ) (z : ℝ
         f (blasiusVariable Uinf ν x₀ z)))
 
 /-- **The Blasius profile.** Let `U∞, ν > 0`, `x₀ ∈ ℝ` and `f` of class `C³`. On
-`{x > −x₀, y > 0}` the Blasius similarity field of `f` is divergence-free; it is a classical
+`{x > −x₀, y > 0}` the Blasius similarity field of `f` is divergence-free, and it is a classical
 solution of the stationary Prandtl equations with constant pressure exactly when
-`f‴ + f f″/2 = 0` on `(0, ∞)`; and it vanishes on the wall `y = 0` exactly when
-`f(0) = f′(0) = 0`. Iyer–Masmoudi (2020), (1.21)–(1.23), print the variable `y/√(x + x₀)` with the
-equation `f‴ + f f″ = 0`, a combination that is not divergence-free. -/
+`f‴ + f f″/2 = 0` on `(0, ∞)`. Iyer–Masmoudi (2020), (1.21)–(1.23), print the variable
+`z = y/√(x + x₀)` with `V = (z f′ − f)/√(x + x₀)`, a combination that is not divergence-free. -/
 theorem blasiusProfile_spec {Uinf ν x₀ : ℝ} (hU : 0 < Uinf) (hν : 0 < ν) {f : ℝ → ℝ}
     (hf : ContDiff ℝ 3 f) :
     (∀ z : ℝ × ℝ, -x₀ < z.1 → 0 < z.2 →
       deriv (fun x => (blasiusProfile Uinf ν x₀ f (x, z.2)).1) z.1 +
         deriv (fun y => (blasiusProfile Uinf ν x₀ f (z.1, y)).2) z.2 = 0) ∧
     (IsStationaryPrandtlSolution ν 0 {z | -x₀ < z.1 ∧ 0 < z.2} (blasiusProfile Uinf ν x₀ f) ↔
-      ∀ η, 0 < η → iteratedDeriv 3 f η + f η * iteratedDeriv 2 f η / 2 = 0) ∧
-    ((∀ x, -x₀ < x → blasiusProfile Uinf ν x₀ f (x, 0) = 0) ↔ f 0 = 0 ∧ deriv f 0 = 0) := by
+      ∀ η, 0 < η → iteratedDeriv 3 f η + f η * iteratedDeriv 2 f η / 2 = 0) := by
   sorry
 
 end Prandtl

@@ -31,12 +31,12 @@ Its headline theorems are these.
 4. **The Blasius profile.** For U_∞, ν > 0, x₀ ∈ ℝ and f ∈ C³(ℝ), the field U = U_∞ f′(z),
    V = ½√(νU_∞/(x + x₀)) (z f′(z) − f(z)), z = y√(U_∞/(ν(x + x₀))), is divergence-free on
    {x > −x₀, y > 0}. It solves the stationary Prandtl equations with constant pressure exactly
-   when f‴ + f f″/2 = 0 on (0, ∞), and it vanishes on the wall y = 0 exactly when
-   f(0) = f′(0) = 0.
+   when f‴ + f f″/2 = 0 on (0, ∞).
 
 **How it sits in Tau Ceti.** IncompressibleFluids owns the whole-space objects this roadmap widens:
 weak divergence, the solenoidal spaces of ℝ^d, the Biot–Savart law, the planar Yudovich solution
-and the Stokes semigroup, all Tau Ceti declarations, each with a Check here recovering it. PDE
+and the Stokes semigroup, all Tau Ceti declarations, each recovered here on the whole space, the
+Stokes semigroup by a theorem. PDE
 supplies Sobolev spaces on open sets, Lipschitz domains, trace, extension and the weak Dirichlet
 problem. EllipticSystemsAndElasticity supplies Bogovskiĭ's operator, de Rham's theorem and the
 stationary Stokes system, the route of the first headline and the test of the second.
@@ -98,7 +98,7 @@ resolvent.
   | --- | --- | --- |
   | Zla26 (1.1)–(1.2), Zla25 (1.2)–(1.3) | ∇^⊥ = (∂₂, −∂₁); kernel with y^⊥ = (y₂, −y₁) | their ω or θ is −θ |
   | KYZ17 (1.2) | kernel with v^⊥ = (v₂, −v₁), constant dropped; their operator form u = ∇^⊥(−Δ)^(−1+α)ω of p. 2, with ∇^⊥ = (∂₂, −∂₁), has the opposite sign | their ω in (1.2) is −θ |
-  | DEJ24 (3.11) | u = ∇^⊥(−Δ)^(−a)ω on (ℝ/2πℤ)², a ∈ [1/2, ∞) | a = 1 − α, their ω is −θ |
+  | DEJ24 (3.11) | u = ∇^⊥(−Δ)^(−a)ω on (ℝ/2πℤ)², a ∈ [1/2, ∞), with their exponent α written a here | a = 1 − α, their ω is −θ |
   | DEJ24 (3.3)–(3.4), HHM25 (1.1), MZ24 (1.1) | u = ∇^⊥Δ⁻¹ω, ∇^⊥ = (−∂₂, ∂₁) | the convention here |
   | WW24 (2.3a), DdPMW26 p. 1 | velocity (ψ_Y, −ψ_X), which DdPMW26 write ∇^⊥Ψ | the steady convention here |
   | GS26 (1.1) | −Δu + ∇p + λu = F with R(λ) = (λ − A)⁻¹ | A = PΔ ≤ 0 as here |
@@ -152,8 +152,9 @@ the periodic water waves of CEG26 (Remark 2.1, p. 5).
 **Checks.**
 
 - The boundary of the channel is the disjoint union of the two circles y = a and y = b.
-- Restriction to [0, L) × J is a bijection between continuous functions on the channel and
-  continuous L-periodic functions on ℝ × J.
+- Composition with the quotient map ℝ × [a, b] → (ℝ/Lℤ) × [a, b] is a bijection from the
+  continuous functions on the channel onto the continuous L-periodic functions on ℝ × [a, b], and
+  such a function is determined by its restriction to [0, L) × [a, b].
 - y ↦ a + b − y exchanges the two walls of the channel; the periodic half-plane
   (ℝ/Lℤ) × [0, ∞) has one boundary circle and the periodic plane (ℝ/Lℤ) × ℝ has none.
 
@@ -182,15 +183,16 @@ The spaces, over ℝ, and over ℂ componentwise:
 Define `solenoidalClosure ν p Ω`, for a measure ν on ℝ^d finite on compact sets and 1 ≤ p ≤ ∞, as
 the closure in Lᵖ(ν)^d of the classes of the solenoidal test fields of Ω (Tau Ceti
 `TestFunction.ambientToLp`). With ν the restriction of Lebesgue measure to Ω it is L^p_σ(Ω) for
-p < ∞ and C_(0,σ)(Ω) for p = ∞; with ν Lebesgue measure on ℝ^d it is the image of L^p_σ(Ω) under
-extension by zero, the form in which §2.4 uses L²_σ(Ω).
+p < ∞ and C_(0,σ)(Ω) for p = ∞; with ν Lebesgue measure on ℝ^d it is the image under extension by
+zero of L^p_σ(Ω) for p < ∞ and of C_(0,σ)(Ω) for p = ∞, the form in which §2.4 uses L²_σ(Ω).
 
 *Needs:* IncompressibleFluids §1.1; Tau Ceti `TauCeti.IsSolenoidalOn`,
 `TestFunction.solenoidalSubmodule`, `TestFunction.ambientToLp`, `TauCeti.solenoidalLp`,
 `TauCeti.topologicalClosure_map_solenoidalSubmodule`, `Set.IsLipschitzDomain`; PDE §1.6;
 GeometricMeasureTheory §6.2; EllipticSystemsAndElasticity §2.3 and §3.1; §1.1.
 
-- All four spaces are closed; L^p_σ(Ω) lies in the no-penetration subspace of Lᵖ, since
+- The last three spaces of the list are closed, L^p_σ(Ω) and the no-penetration subspace in
+  Lᵖ(Ω)^d and C_(0,σ)(Ω) in L^∞(Ω)^d; L^p_σ(Ω) lies in the no-penetration subspace of Lᵖ, since
   ∫ v·∇φ = −∫ φ div v = 0 for v ∈ C^∞_(c,σ)(Ω); C_(0,σ)(Ω) ⊆ L^∞_σ(Ω).
 - If Ω ⊆ Ω′, extension by zero maps each space of Ω into the same space of Ω′. On a bounded Ω,
   L^q_σ(Ω) ⊆ L^p_σ(Ω) for p ≤ q < ∞ and C_(0,σ)(Ω) ⊆ L^p_σ(Ω) for every p < ∞.
@@ -216,9 +218,9 @@ GeometricMeasureTheory §6.2; EllipticSystemsAndElasticity §2.3 and §3.1; §1.
 
 **Checks.**
 
-- For u ∈ C¹ of the closure of a bounded Lipschitz domain, the condition holds exactly when
-  div u = 0 in Ω and u·n = 0 on ∂Ω: the divergence theorem of GeometricMeasureTheory §6.2
-  applied to φu gives ∫_Ω (u·∇φ + φ div u) = ∫_∂Ω φ u·n.
+- For u the restriction to the closure of a bounded Lipschitz domain of a C¹ field on ℝ^d, the
+  condition holds exactly when div u = 0 in Ω and u·n = 0 on ∂Ω: the divergence theorem of
+  GeometricMeasureTheory §6.2 applied to φu gives ∫_Ω (u·∇φ + φ div u) = ∫_∂Ω φ u·n.
 - On the unit disc the rotation x^⊥ satisfies the condition. The uniform flow (1, 0) does not,
   since u·n = cos θ on the circle, although it is divergence-free in the disc.
 - Every shear (U(x₂), 0) with U ∈ L¹(a, b) satisfies the condition on the strip ℝ × (a, b):
@@ -227,9 +229,10 @@ GeometricMeasureTheory §6.2; EllipticSystemsAndElasticity §2.3 and §3.1; §1.
   normal component there is (1 − 1/r²) cos θ = 0 at r = 1; by the first Check on the region
   between the circle and a large ball it satisfies the condition. It is the potential flow past a
   disc.
-- In the plane, for u = ∇^⊥ψ with ψ ∈ C² of the closure of a bounded C¹ domain, u is C¹ of the
-  closure and divergence-free, and u·n is the tangential derivative of ψ up to sign, so by the first
-  Check the condition holds exactly when ψ is constant on each connected component of ∂Ω.
+- In the plane, for u = ∇^⊥ψ with ψ the restriction to the closure of a bounded C¹ domain of a C²
+  function on ℝ², u is the restriction of a C¹ field and divergence-free, and u·n is the tangential
+  derivative of ψ up to sign, so by the first Check the condition holds exactly when ψ is constant
+  on each connected component of ∂Ω.
 - L^∞_σ(Ω) ≠ C_(0,σ)(Ω): on the unit disc, u = 1_(|x|<1/2) x^⊥ is ∇^⊥ of the Lipschitz radial
   function with derivative r·1_(r<1/2), so its extension by zero is divergence-free on ℝ² and
   u ∈ L^∞_σ; its jump of size 1/2 across r = 1/2 puts it at L^∞ distance at least 1/4 from every
@@ -342,7 +345,7 @@ gives a counterexample to the bounds of its Theorems 1.1 and 2.5 (Theorem A.1, p
 them by Theorem A.3, p. 38, which asks in addition that a vorticity transported by the flow stay
 L²-close to a profile f(x₂) with |f′| bounded below; that theorem is the one a consumer states. On
 the rectangular torus (ℝ/Lℤ) × (ℝ/L′ℤ) the horizontal shears have L′-periodic profiles U, and the
-vertical shears (0, V(x₁)) have L-periodic profiles V (DEJ24, Lemma 3.9, p. 25). Derivatives of
+vertical shears (0, V(x₁)) have L-periodic profiles V. Derivatives of
 profiles are weak derivatives. The following properties are separate predicates on a profile:
 
 - strictly monotone on an interval I;
@@ -410,15 +413,18 @@ IncompressibleFluids §6.5 for Ω = ℝ²).
 
 On ℝ² (first Check below), in the channel and on bounded connected Lipschitz domains, the conditions
 determine u from w and the data. This is a classical theorem, not used here: by no-penetration the
-extension by zero of the difference of two velocities is ∇^⊥Ψ with Ψ harmonic in Ω and constant on
-each component of the complement (equal constants on the two walls of the channel, because the mean
-vanishes), and Green's formula with zero data gives ∫_Ω |∇Ψ|² = 0. On a slit domain it fails
-(last Check below). The definition does not use it, which is why the velocity is part of the pair.
+extension by zero of the difference of two velocities is ∇^⊥Ψ with Ψ harmonic in Ω (Weyl's lemma,
+PDE §3.1) and constant on each component of the complement (equal constants on the two walls of the
+channel, because the mean vanishes), and Green's formula with zero data gives ∫_Ω |∇Ψ|² = 0. On a
+slit domain it fails (last Check below). The definition does not use it, which is why the velocity
+is part of the pair.
 
 *Needs:* §1.1, §1.2; §2.2, for a Check; IncompressibleFluids §6.1, §6.2 and §6.5; PDE §1.6 and §4.2;
-Tau Ceti `Orientation.IsYudovichSolution`, `Orientation.biotSavartKernel`,
+PDE §3.1 (Weyl's lemma and Liouville's theorem), for the first Check; Tau Ceti
+`Orientation.IsYudovichSolution`, `Orientation.biotSavartKernel`,
 `Orientation.isSolenoidalOn_convolution_biotSavartKernel`,
-`TauCeti.PDE.existsUnique_isWeakSolutionDirichlet`; Mathlib
+`TauCeti.PDE.existsUnique_isWeakSolutionDirichlet`,
+`TauCeti.WeaklyHarmonicOn.exists_harmonicOnNhd_ae_eq`; Mathlib
 `InnerProductSpace.bounded_harmonic_on_complex_plane_is_constant`.
 
 - On ℝ², K₂ ⋆ w is a velocity of w, with no data.
@@ -434,8 +440,11 @@ Tau Ceti `Orientation.IsYudovichSolution`, `Orientation.biotSavartKernel`,
 
 - For Ω = ℝ² there are no data, and a pair (ω, u) is a Yudovich solution exactly when ω is
   IncompressibleFluids §6.5's Yudovich solution `Orientation.IsYudovichSolution` and u(t) =
-  ω(t) ⋆ K₂: the difference of two velocities has harmonic bounded components tending to zero, so
-  it vanishes by Liouville's theorem.
+  ω(t) ⋆ K₂. The difference v of two velocities is divergence-free and curl-free in 𝒟′(ℝ²), so its
+  components are weakly harmonic (Δv₁ = ∂₁ div v − ∂₂ curl v and Δv₂ = ∂₂ div v + ∂₁ curl v);
+  by Weyl's lemma (PDE §3.1) v agrees almost everywhere with a harmonic field h. Being continuous,
+  h is bounded on every ball and, like v, outside some ball, with its supremum outside B_R tending
+  to 0 as R → ∞; so h is constant by Liouville's theorem, and the constant is 0.
 - On the unit disc a radial ω₀ gives the stationary solution ω(t) = ω₀: the stream function is
   radial, so u is tangent to circles, and ωu = ∇^⊥F(|x|) with F′ = ωψ′ is divergence-free.
 - For a classical solution continuous up to a C¹ boundary, the weak identity with test functions
@@ -527,7 +536,8 @@ generation of a C₀ semigroup on L^∞_σ.
 `ContinuousLinearMap.hilbertSchmidtInner`, `ContinuousLinearMap.closedFormOperator`,
 `ContinuousLinearMap.mem_graph_closedFormOperator_iff`,
 `ContinuousLinearMap.isSelfAdjoint_closedFormOperator`,
-`ContinuousLinearMap.isResolventAt_closedFormOperator_neg_ofReal`, `LinearPMap.resolventSet`,
+`ContinuousLinearMap.isResolventAt_closedFormOperator_neg_ofReal`,
+`ContinuousLinearMap.closedFormOperator_comp_continuousLinearEquiv`, `LinearPMap.resolventSet`,
 `TauCeti.Semigroups.IsMDissipative.yosidaLimitSemigroup`, `TauCeti.stokesSemigroup`,
 `TauCeti.mem_graph_generator_stokesSemigroup_iff`,
 `TauCeti.mem_domain_stokesSemigroup_iff_forall_memSobolev`,
@@ -538,9 +548,13 @@ generation of a C₀ semigroup on L^∞_σ.
   and nonpositive, (Au, u) = −q(w, w) = −‖∇w‖²₂ for u = jw, and every real λ > 0 lies in its
   resolvent set. Route: the operator of the closed form q along j and Tau Ceti's lemmas on it
   (`ContinuousLinearMap.isSelfAdjoint_closedFormOperator`,
-  `ContinuousLinearMap.isResolventAt_closedFormOperator_neg_ofReal`), with the coercivity of q
-  shifted by 1, the injectivity of j (`TauCeti.SolenoidalW1p.toLpL_injective`) and its dense range,
-  which holds because L²_σ(Ω) is the closure of the same test fields.
+  `ContinuousLinearMap.isResolventAt_closedFormOperator_neg_ofReal`), which ask for a Hilbert form
+  domain: V(Ω) with the W^(1,2) inner product (ju, jv) + q(u, v) is one, its norm being equivalent
+  to that of `stokesFormSpace Ω`, and the operator along j is unchanged by this continuous linear
+  equivalence (`ContinuousLinearMap.closedFormOperator_comp_continuousLinearEquiv`);
+  with the coercivity of q shifted by 1, the injectivity of j
+  (`TauCeti.SolenoidalW1p.toLpL_injective`) and its dense range, which holds because L²_σ(Ω) is the
+  closure of the same test fields.
 - A is densely defined; for λ > 0, (λ − A)⁻¹F is the field of the unique w ∈ V(Ω) with
   λ(jw, jv) + q(w, v) = (F, jv) for all v ∈ V(Ω), and ‖(λ − A)⁻¹‖ ≤ 1/λ.
 - **The whole space** (`isStokesPair_top_iff_mem_graph_generator_stokesSemigroup`). On Ω = ℝ^d,
@@ -601,7 +615,9 @@ generation of a C₀ semigroup on L^∞_σ.
   `Orientation.IsYudovichSolution`, `Orientation.biotSavartKernel`,
   `Orientation.isSolenoidalOn_convolution_biotSavartKernel`, `Orientation.scalarVorticity`,
   `TauCeti.stokesSemigroup` and its generator lemmas.
-- PDE §1.2, §1.6 (traces, for the uniqueness remark and a Check of §2.3) and §4.2
+- PDE §1.2, §1.6 (traces, for the uniqueness remark and a Check of §2.3), §3.1 (Weyl's lemma and
+  Liouville's theorem, for the first Check of §2.3, through Tau Ceti
+  `TauCeti.WeaklyHarmonicOn.exists_harmonicOnNhd_ae_eq`) and §4.2
   (`TauCeti.PDE.existsUnique_isWeakSolutionDirichlet`).
 - EllipticSystemsAndElasticity §3.1 and §10.1.
 - Tau Ceti closed forms (`ContinuousLinearMap.closedFormOperator` and its lemmas),
@@ -732,9 +748,10 @@ The active scalar equation is ∂_tθ + u·∇θ = 0, in the weak form of §2.3 
 on the plane and the half-plane for θ ∈ L^∞(0, T; L¹ ∩ L^∞) and 0 ≤ α < 1/2, and on the torus for
 θ ∈ L^∞(0, T; L^∞) with zero mean and α ≤ 1/2, where the symbol is bounded at infinity and
 u(t) ∈ L².
-The usual family is 0 ≤ α < 1 (α = 0 Euler, α = 1/2 SQG); DEJ24 (3.11) writes u = ∇^⊥(−Δ)^(−a)ω
-on (ℝ/2πℤ)² with a ∈ [1/2, ∞), which is a = 1 − α here, the range α ≤ 1/2 (DEJ24, (3.10)–(3.11),
-p. 24, and Theorem 3.10, p. 25).
+The usual family is 0 ≤ α < 1 (α = 0 Euler, α = 1/2 SQG); DEJ24 (3.11) has u = ∇^⊥(−Δ)^(−a)ω
+on (ℝ/2πℤ)² with a ∈ [1/2, ∞) (their exponent, which they call α, is written a here); in this
+section's parameter a = 1 − α, the range α ≤ 1/2 (DEJ24, (3.10)–(3.11), p. 24, and Theorem 3.10,
+p. 25).
 
 *Needs:* IncompressibleFluids §6.1 and §6.2; RieszPotentialTheory §1.2; §2.3; Mathlib
 `AddCircle.fourierCoeff`, `UnitAddTorus.mFourierCoeff`, `UnitAddTorus`, `SchwartzMap`, `Real.Gamma`,
@@ -796,7 +813,7 @@ subinterval of I, not only finite at each time (KYZ17, Definition 1.2, p. 5). Fo
 parametrizations w_k the contour form ∂_t w_k·n_k = u(w_k)·n_k is HHM25's (3.6), p. 17. Its
 equivalence with the Hausdorff form (KYZ17, Remark 2, p. 5), the weak form (Remark 3, pp. 5–6), and
 the fact that Yudovich solutions of patch form are patch solutions (Remark 4, p. 6) are theorems,
-cited as remarks (also Zla25, Theorem 1.3, p. 5).
+cited as remarks.
 
 *Needs:* §4.1, §3.1, §2.3; Tau Ceti `TauCeti.IsJordanCurve`; Mathlib `Metric.hausdorffDist`,
 `AddCircle.fourierCoeff`, `iteratedDeriv` and `HolderWith`.
@@ -898,8 +915,10 @@ A solution of §5.1 with σ = 0 satisfies on I:
 - the classical condition if there is c > 0 with a ≥ c on S(t) for all t ∈ I (CEG26, (1.2),
   p. 1);
 - the degenerate condition at corners if, with Z(t) the finite set of corners of S(t), there is
-  c > 0 with a(z) ≥ c min{1, dist(z, Z(t))} at all regular points (CEG26, (4.5), p. 25, with one
-  corner z_*);
+  c > 0 with a(z) ≥ c min{1, dist(z, Z(t))} at all regular points (CEG26, (4.5), p. 25, asks
+  a(z) ≥ c|z − z_*| for a closed interface with one corner z_*; the truncation by 1, which makes the
+  condition without corners the classical one, is this roadmap's, and the third Check below compares
+  the two);
 - the two-sided corner condition if moreover a(z) ≤ C dist(z, Z(t)) (CEG26, p. 8).
 
 *Needs:* §5.1, §5.2; Mathlib `Metric.infEDist`.
@@ -1022,7 +1041,7 @@ p. 2). DdPMW26 leave the mode of convergence implicit; this is the mode here. Fo
 vorticity ω, in DdPMW26's coordinates (surface at height 0, bed at −d),
 Ψ_S(x₂) = −c x₂ − ω x₂²/2 (DdPMW26, (1.7), p. 2).
 
-*Needs:* §6.3, §6.1, §6.2, §2.2.
+*Needs:* §6.3, §6.1, §6.2, §2.2; Mathlib `Metric.hausdorffDist`.
 
 **Checks.**
 
@@ -1059,7 +1078,8 @@ after (1.9); WW24, (2.8a), p. 7).
 
 ### Dependencies
 
-- §1.1, §2.2 and §3.1 of this roadmap; IncompressibleFluids §6.1.
+- §1.1, §2.2 and §3.1 of this roadmap; IncompressibleFluids §6.1; Mathlib `Metric.hausdorffDist`
+  (§6.4).
 
 ## Layer 7: boundary layers
 
@@ -1134,9 +1154,9 @@ the one above, or z = y/√(2(x + x₀)) and V = (zf′ − f)/√(2(x + x₀)) 
 *Needs:* §7.1; §7.4, used by a Check only; Mathlib `deriv`, `iteratedDeriv` and `ContDiff`.
 
 - **Headline** (`blasiusProfile_spec`). For U_∞, ν > 0, x₀ ∈ ℝ and f ∈ C³(ℝ), the similarity field
-  of f is divergence-free on {x > −x₀, y > 0}; it satisfies `IsStationaryPrandtlSolution` there
-  with constant pressure (dpE = 0) exactly when f‴ + ff″/2 = 0 on (0, ∞); and it vanishes at every
-  wall point (x, 0), x > −x₀, exactly when f(0) = f′(0) = 0. Route: with s = x + x₀,
+  of f is divergence-free on {x > −x₀, y > 0}, and it satisfies `IsStationaryPrandtlSolution`
+  there with constant pressure (dpE = 0) exactly when f‴ + ff″/2 = 0 on (0, ∞). Its values on the
+  wall are the second Check below. Route: with s = x + x₀,
   z_x = −z/(2s) and z_y = √(U_∞/(νs)), so U_x = −U_∞zf″/(2s) = −V_y,
   UU_x + VU_y = −U_∞²ff″/(2s) and νU_yy = U_∞²f‴/s; for fixed x, y ↦ z is a bijection of (0, ∞).
 
@@ -1231,8 +1251,9 @@ Boundaries with other roadmaps:
 
 - IncompressibleFluids owns the whole-space theory: weak divergence and solenoidal fields, the
   Leray projection, the solenoidal Sobolev spaces, the whole-space Stokes operator and semigroup,
-  vorticity, the Biot–Savart law and the planar Yudovich solution. Each widening here (§1.2 on
-  ℝ^d, §2.3 on ℝ², §2.4 on ℝ^d) has a Check recovering it.
+  vorticity, the Biot–Savart law and the planar Yudovich solution. Each widening here is recovered
+  on the whole space: §1.2 by its statement on ℝ^d, §2.3 by a Check on ℝ², §2.4 by its theorem on
+  ℝ^d.
 - PDE owns Sobolev spaces on open sets, Lipschitz domains, trace and extension, and the weak
   Dirichlet problem; its statements are scalar and it plans no Stokes operator.
 - EllipticSystemsAndElasticity owns Bogovskiĭ's operator, de Rham's theorem and the stationary
@@ -1290,12 +1311,15 @@ Boundaries with other roadmaps:
   `TauCeti.mem_domain_stokesSemigroup_iff_forall_memSobolev` (§2.4).
 - Sobolev spaces and domains: `TauCeti.W1p0`, `Set.IsLipschitzDomain`,
   `TauCeti.PDE.existsUnique_isWeakSolutionDirichlet` (§1.2, §1.3, §2.3);
+  `TauCeti.WeaklyHarmonicOn.exists_harmonicOnNhd_ae_eq` (Weyl's lemma, for the first Check of §2.3);
   `TauCeti.exists_isLipschitzDomainWith_of_isBounded_of_contDiff` (bounded C¹ domains are
   Lipschitz domains, Conventions).
 - Closed forms and semigroups: `ContinuousLinearMap.closedFormOperator`,
   `ContinuousLinearMap.mem_graph_closedFormOperator_iff`,
   `ContinuousLinearMap.isSelfAdjoint_closedFormOperator`,
-  `ContinuousLinearMap.isResolventAt_closedFormOperator_neg_ofReal`, `LinearPMap.resolventSet`,
+  `ContinuousLinearMap.isResolventAt_closedFormOperator_neg_ofReal`,
+  `ContinuousLinearMap.closedFormOperator_comp_continuousLinearEquiv` (the form operator is unchanged
+  by a continuous linear equivalence of form domains), `LinearPMap.resolventSet`,
   `TauCeti.Semigroups.IsMDissipative.yosidaLimitSemigroup` (§2.4).
 - Curves: `TauCeti.IsJordanCurve` (§4.2).
 
@@ -1303,7 +1327,8 @@ Boundaries with other roadmaps:
 
 - Conventions (index conventions, classical solutions) for §2.1, §3.1, §5.1, §7.1–§7.2.
 - §1.1 (weak divergence, solenoidal fields) for §1.2 and §3.2.
-- §1.4 and §2.2 (the whole-space Stokes operator −ℙΔ and the Stokes semigroup) for §2.4's Check.
+- §1.4 and §2.2 (the whole-space Stokes operator −ℙΔ and the Stokes semigroup) for §2.4's
+  whole-space theorem.
 - §6.1 (vorticity tensor, planar identification, shear Check) for §2.2, §3.2 and §6.1.
 - §6.2 (Biot–Savart law) for §2.3 and §4.1.
 - §6.5 (Yudovich solutions on ℝ²) for §2.3's Check.
@@ -1315,6 +1340,8 @@ Boundaries with other roadmaps:
   operator) for §1.2 and §1.3, and the trace for the uniqueness remark and a Check of §2.3; the
   surface measure of a Lipschitz graph over an open set for §3.2; its local-graph description,
   with C¹ graph functions, for the C¹ domains of the Conventions.
+- §3.1 (Weyl's lemma and Liouville's theorem) for the first Check of §2.3 and the uniqueness
+  remark there.
 - §4.2 (the weak Dirichlet problem) for the stream function of §2.3.
 
 ### From TauCetiRoadmap.EllipticSystemsAndElasticity
@@ -1370,5 +1397,5 @@ Boundaries with other roadmaps:
 - [AG13] K. Abe, Y. Giga, *Analyticity of the Stokes semigroup in spaces of bounded functions*,
   Acta Math. 211 (2013); cited through GS26, p. 4, for Lemma 6.3.
 
-Locators are to the arXiv versions listed in `sources.toml`, whose printed page numbers equal the
-PDF page numbers.
+Locators are to the arXiv versions listed above, whose printed page numbers equal the PDF page
+numbers.
