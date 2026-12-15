@@ -1,0 +1,31 @@
+{
+ "review": {
+  "status": "accepted",
+  "reviewer": "independent-review-PRREVIEW-Varifolds~6",
+  "head": "6ec905968749f28ccbff5a0382c752fe4fc92cab",
+  "pr": 6212,
+  "folder": "Varifolds",
+  "date": "2026-12-15",
+  "findings": 0,
+  "blocking": 0,
+  "corrections": 2,
+  "format_notes": 2,
+  "notes": "incremental re-review of 118 changed lines since 7da0b3f: the previous report's four small corrections and three format notes accounted for (three repaired, four on untouched text carried over); the ten new source locators read in Scharrer2022, Simon2021, ColdingMinicozzi2012, Wickramasekera2014, Simon1983 and EdelenSpolaor2023 (sampled targets 6.3b and 9.1b among them); four cross-roadmap citations of the changed sections resolved; title and description checked against the head; automatic checks all passed, dependency check 0 problems, Suggested.lean elaborates with 15 sorry warnings only.",
+  "text": "461ab60c75ff24ac",
+  "supplier_gaps": "add",
+  "carried": {
+   "from": "6ec905968749f28ccbff5a0382c752fe4fc92cab",
+   "head": "dc994a3959b8e44a480a6a2a9d742a3467a944cb",
+   "findings": 2,
+   "lines": 32,
+   "folders": [
+    "Varifolds"
+   ],
+   "corrections": true
+  },
+  "rewrote": {
+   "from": "63c0f3183cec0490",
+   "to": "461ab60c75ff24ac"
+  }
+ }
+}
