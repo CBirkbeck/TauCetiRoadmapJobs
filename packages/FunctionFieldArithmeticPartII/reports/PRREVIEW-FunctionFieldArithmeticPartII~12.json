@@ -1,0 +1,28 @@
+{
+ "review": {
+  "status": "accepted",
+  "reviewer": "independent-review-PRREVIEW-FunctionFieldArithmeticPartII~12",
+  "head": "996d153b99b3ef3df5a1385af8f7bfc51486a2c5",
+  "pr": 6292,
+  "folder": "FunctionFieldArithmeticPartII",
+  "date": "2026-12-15",
+  "findings": 0,
+  "blocking": 0,
+  "corrections": 5,
+  "format_notes": 0,
+  "notes": "review of the change against main: 4 changed lines since c50442c. Checked: the changed paragraph and Needs line of 10.14 against FunctionFieldArithmetic 4.11 at this head, ClassicalArithmeticCompletion 1.14 on main and YZ19 A.3.4 / Proposition A.12; values recomputed for s^2 = t over F_3 at split, inert, branch and degree-two points and on a principal idele. Dependency check 0 problems; automatic checks all passed; Suggested.lean (unchanged) elaborates with sorry warnings only. No finding; the previous review's five small corrections are still open (one on the change: supplier contract and Layer 10 Dependencies do not name 4.11; four on untouched text). The seeded sample lies outside the changed and affected passages and was not read against sources.",
+  "text": "57472111669d943a",
+  "supplier_gaps": "add",
+  "carried": {
+   "from": "996d153b99b3ef3df5a1385af8f7bfc51486a2c5",
+   "head": "a9156fce60f4283dba62729491cddf0172acea30",
+   "findings": 1,
+   "lines": 4,
+   "folders": [
+    "FunctionFieldArithmeticPartII"
+   ],
+   "corrections": true,
+   "onto": "e5f0cefa557bb4245a9ba0c70f4d2924f75ae10f"
+  }
+ }
+}
