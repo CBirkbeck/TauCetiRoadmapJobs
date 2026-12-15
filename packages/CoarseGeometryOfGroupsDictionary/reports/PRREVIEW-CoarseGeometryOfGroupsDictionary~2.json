@@ -1,0 +1,27 @@
+{
+ "review": {
+  "status": "accepted",
+  "reviewer": "independent-review-PRREVIEW-CoarseGeometryOfGroupsDictionary~2",
+  "head": "f975c4aa8bc4346a4481dc985347e1175080c86f",
+  "pr": 6372,
+  "folder": "CoarseGeometryOfGroupsDictionary",
+  "date": "2026-12-15",
+  "findings": 0,
+  "blocking": 0,
+  "corrections": 2,
+  "format_notes": 1,
+  "notes": "Full review of an unchanged head. Seeded sample of 15 sections verified against DK18, Bow99, Bow12, BV25, SpW13, Sta24, LIP24, Tso26 at their locators; every statement, route and Check recomputed (adversarial table, 25 rows); 56 cited library names resolved at the pins; Suggested.lean elaborates with sorry as the only warning; one-tactic probe closes none of the 10 theorems; downstream-use statements elaborated in scratch; dependency check 0 problems; no change outside the folder; automatic checks all passed. Two small corrections (citation of DK18 Corollary 11.133; 'finite' missing in a cited statement of 4.2) and one format note.",
+  "text": "076719c7d86b788a",
+  "supplier_gaps": "add",
+  "carried": {
+   "from": "f975c4aa8bc4346a4481dc985347e1175080c86f",
+   "head": "97757d45b196898c1d51b51367d7431421695f78",
+   "findings": 2,
+   "lines": 12,
+   "folders": [
+    "CoarseGeometryOfGroupsDictionary"
+   ],
+   "corrections": true
+  }
+ }
+}
