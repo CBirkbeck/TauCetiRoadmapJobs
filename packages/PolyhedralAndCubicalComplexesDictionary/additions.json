@@ -1,1 +1,11 @@
-{"additions": []}
+{
+  "additions": [
+    {
+      "slug": "two-cell-attachments",
+      "supplier": "AlgebraicTopology",
+      "layer": "Layer 1: van Kampen through the fundamental groupoid",
+      "id": "1.7",
+      "title": "Attaching 2-cells along loops"
+    }
+  ]
+}
