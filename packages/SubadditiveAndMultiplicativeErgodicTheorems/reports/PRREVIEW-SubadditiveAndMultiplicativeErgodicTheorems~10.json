@@ -1,0 +1,31 @@
+{
+ "review": {
+  "status": "accepted",
+  "reviewer": "independent-review-PRREVIEW-SubadditiveAndMultiplicativeErgodicTheorems~10",
+  "head": "37e91ac7c3e953cc61238846a5bc3dc0d9c93460",
+  "pr": 6303,
+  "folder": "SubadditiveAndMultiplicativeErgodicTheorems",
+  "date": "2026-12-15",
+  "findings": 0,
+  "blocking": 0,
+  "corrections": 1,
+  "format_notes": 0,
+  "notes": "incremental re-review of 38 changed lines since 1b63863. Checked: the four changed passages (4.4 Aoun-Sert p. 2 and Theorem 1.5(ii); 4.6a Zhang Definition 2 and Corollary 1; 5.7 the case dim M > l with the volume argument and the case dim M = l; 6.2a/6.2b Benoist-Quint section 2.4, read in the authors' draft) against their sources and on instances; the previous report's corrections C01-C03 repaired, C04 (untouched text) carried as C01; the four supplier citations of the changed sections resolved; the title and the quoted description against the head (no contradiction; the text after the cut not checked); automatic checks all passed; depcheck 33 roadmaps, 129 edges, 0 problems; Suggested.lean elaborates with 32 sorry warnings and no error.",
+  "text": "7974359507f67567",
+  "supplier_gaps": "add",
+  "carried": {
+   "from": "37e91ac7c3e953cc61238846a5bc3dc0d9c93460",
+   "head": "2dcc18f44b93c1467cd4ddfbb61aedcf000f5e41",
+   "findings": 1,
+   "lines": 98,
+   "folders": [
+    "SubadditiveAndMultiplicativeErgodicTheorems"
+   ],
+   "corrections": true
+  },
+  "rewrote": {
+   "from": "6c6d7300add1ace3",
+   "to": "7974359507f67567"
+  }
+ }
+}
