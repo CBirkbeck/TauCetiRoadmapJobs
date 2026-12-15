@@ -237,7 +237,7 @@ year = 2025
 venue = "Invent. Math. 241 (2025), no. 3"
 doi = "10.1007/s00222-025-01350-z"
 locator_scheme = "theorem"
-locator = "Def 12.3, Remark 12.8, Def 12.16, Prop 13.4, Construction 14.12"
+locator = "Def 12.3, Remark 12.8, Def 12.16, Prop 13.4, Def 14.9, Construction 14.12"
 url = "https://www.math.ucla.edu/~balmer/Pubfile/TT-Perm.pdf"
 fetched_from = "https://www.math.ucla.edu/~balmer/Pubfile/TT-Perm.pdf"
 fetched_at = "2026-12-15T14:51:16Z"
@@ -246,7 +246,7 @@ licence_class = "author-page"
 status = "certified"
 accessed = "2026-12-15"
 version_note = "author's version from the author's web page (the arXiv deposit 2210.08311 is withdrawn)"
-cited_for = ["3.1", "3.2", "4.1"]
+cited_for = ["3.1", "3.2", "4.1", "4.2"]
 
 [[source]]
 id = "Vishik2024"

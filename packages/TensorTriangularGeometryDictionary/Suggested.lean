@@ -46,10 +46,14 @@ Not statable at the pins:
   monoid-graded `ε`-commutative ring (README §0.1), no graded ring structure on
   `⨁ₘ Hom(𝟙, φ(m))` (Mathlib's `ShiftedHom` composes but forms no graded ring), and no graded
   commutative 2-rings (README §0.2).
-* Central localization and restriction to quasi-compact opens (README §§4.1–4.2): the spectrum of
-  a Verdier quotient needs its tensor-triangulated structure. Mathlib has the pretriangulation of
-  the localization and the monoidal structure `LocalizedMonoidal` on a type synonym, but no shift
-  commutation of the localized tensor product.
+* Central localization and restriction to quasi-compact opens (README §§4.1–4.2). `Spc` asks one
+  type to carry a pretriangulation and a monoidal structure. At the pins the pretriangulation of a
+  Verdier quotient lives on the localized category `MorphismProperty.Localization` and the
+  localized monoidal structure on the type synonym `LocalizedMonoidal`, which carries no shift and
+  no pretriangulation; no single type carries both, and Mathlib has no `MorphismProperty.IsMonoidal`
+  instance for `ObjectProperty.trW` of a ⊗-ideal. The clause "as tensor-triangulated categories"
+  needs in addition a shift commutation of the localized tensor product
+  (`Functor.CommShift₂Int`), which the pins lack.
 * Everything stated on the spectrum of the compact objects of a big category: the smashing and
   finite localizations of README §6.3, the Balmer–Favi support formula of README §7.1(iv),
   stratification (README §7.2), cohomological stratification (README §8.3) and cosupport (README
