@@ -1,0 +1,17 @@
+{
+ "review": {
+  "status": "needs_changes",
+  "reviewer": "independent-review-PRREVIEW-TiltingTheory~6",
+  "head": "520e3566859ba600016eadd58f29d9274689722b",
+  "pr": 6445,
+  "folder": "RepresentationTheory/TiltingTheory",
+  "date": "2026-12-15",
+  "findings": 1,
+  "blocking": 1,
+  "corrections": 2,
+  "format_notes": 2,
+  "notes": "review of the change against main: 857 changed lines since 5cf7fbd. Checked: every added or changed section (T0.0a-T0.0d, T2.1, T3.0-T3.0e, T3.3-T3.7, the worked examples, the contracts) by computation, with an adversarial table of 23 rows; the eight sampled targets (six Checks, Miyashita's theorem against MPT Proposition 1.3, Hoshino-Kato-Miyachi against HKM Theorem 4.4) and 31 further locators in AI, K21, CY, Ch, HXZ, JZ, Ke06, Ke94, KeT; 21 library declarations at the pins; every supplier citation of the changed sections on main (20 rows); the record against the README at the merge base (no layer or item lost); elaboration (19 sorry warnings only), the elaborated signatures and a one-tactic probe; the dependency check (0 problems); the automatic checks all passed. One finding (P2): the K-flat tensor criterion used by T3.0c is stated by no supplier for one-sided DG modules. Two small corrections (the description; unused Artin hypotheses in brennerButler_torsion), two format notes. Not verifiable: AH, Ri, Ri91, Miy86, BB, HRS; KeT and Ke94 read through OCR only.",
+  "text": "f67cae5bc5d6f412",
+  "supplier_gaps": "add"
+ }
+}
