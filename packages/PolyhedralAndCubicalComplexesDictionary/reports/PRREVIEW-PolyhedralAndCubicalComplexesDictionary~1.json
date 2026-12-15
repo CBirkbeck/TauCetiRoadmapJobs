@@ -1,0 +1,17 @@
+{
+ "review": {
+  "status": "accepted",
+  "reviewer": "independent-review-PRREVIEW-PolyhedralAndCubicalComplexesDictionary~1",
+  "head": "7cbd2466ca0c885499aeb337aedc2220bccc4225",
+  "pr": 6414,
+  "folder": "PolyhedralAndCubicalComplexesDictionary",
+  "date": "2026-12-15",
+  "findings": 0,
+  "blocking": 0,
+  "corrections": 1,
+  "format_notes": 0,
+  "notes": "Read the whole README, Suggested.lean, metadata.toml and the supplier addition AlgebraicTopology §1.7. Checked about 60 source locators in the 12 openable sources (LR24, Mun25, HW08, Lin25, LW24, JZL25, OS24, MN17, Zho20, Cha07, Lea13, Hat02) and #checked 80 Mathlib and Tau Ceti names at the pins, reading hypotheses where they are used. Recomputed about 50 Checks and all five headlines (26 in the adversarial table, including the commutator convention under FundamentalGroup.mul_def, the Klein-bottle square and its two-sheeted cover, and the cubical metric bounds). Every cross-roadmap citation was confirmed against the cited section: LengthSpacesAndPointedLimitsDictionary 2.1, 3.1, 4.1 and 4.2 in #6314, SpecialFunctionsRankOneSymmetricSpaces 2.1, and AlgebraicTopology §1.7 with §§1.3–1.5. §1.7 is new, general, correct (route and both Checks verified) and stated nowhere else. Suggested.lean elaborates with no warning and declares nothing, for reasons that hold. Depcheck: 0 problems. Ownership was read against LengthSpaces, CoarseGeometryOfGroups, FreeGroupsAndLimitGroups, GraphsOfSpaces and TeichmullerGeometry, with no duplication. Wording is independent of the sources. One small correction: the PR description misdescribes the empty Suggested.lean. Two Zho20 misprints were recorded.",
+  "text": "77f87a80234b00e4",
+  "supplier_gaps": "add"
+ }
+}
