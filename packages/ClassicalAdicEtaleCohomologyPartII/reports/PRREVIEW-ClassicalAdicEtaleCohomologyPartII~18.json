@@ -1,0 +1,32 @@
+{
+ "review": {
+  "status": "accepted",
+  "reviewer": "independent-review-PRREVIEW-ClassicalAdicEtaleCohomologyPartII~18",
+  "head": "711d69a3f50b0e66b371e3aa2ad1a2362ec09af4",
+  "pr": 6292,
+  "folder": "ClassicalAdicEtaleCohomologyPartII",
+  "date": "2026-12-15",
+  "findings": 0,
+  "blocking": 0,
+  "corrections": 2,
+  "format_notes": 0,
+  "notes": "incremental re-review of 6 changed lines since 17bb72a: the new supplier contract for AdicSpacesPartIV and the Layer 7 Dependencies read clause by clause against AdicSpacesPartIV §R4.4a at this head (previous C01 repaired); title and description checked against the head; dependency check 0 problems; automatic checks all passed; Suggested.lean elaborates with sorry as the only warning; seeded sample not in the changed text; two corrections on untouched text carried (11 inherited supplier gaps, 145 extraction line numbers).",
+  "text": "a9d91fee5969fd7f",
+  "supplier_gaps": "add",
+  "carried": {
+   "from": "711d69a3f50b0e66b371e3aa2ad1a2362ec09af4",
+   "head": "56eb3d04818991d143f71e07bf271f3473549d1b",
+   "findings": 2,
+   "lines": 146,
+   "folders": [
+    "ClassicalAdicEtaleCohomologyPartII"
+   ],
+   "corrections": true,
+   "onto": "262d1986533cfc4105a9186e4e3ebf6e4948ed50"
+  },
+  "rewrote": {
+   "from": "4d5d80686bf14149",
+   "to": "4d5d80686bf14149"
+  }
+ }
+}
