@@ -2,7 +2,7 @@
 
 Reviewers, red-team passes and errata jobs record every mistake they find in a source while checking a roadmap's locators: misprints (slips whose intended meaning is clear), errors (a false statement or proof step) and gaps (a step the source does not justify), each with the roadmap, the board pull request or errata job and the head that reported it. Collected by the board sync from the `## Source issues` sections of review, red-team and errata comments; the data is in `errata/source-issues.json`.
 
-15531 mistakes recorded on the board: 8730 misprints, 4086 errors, 2194 gaps, 521 unparsed bullets.
+15532 mistakes recorded on the board: 8730 misprints, 4086 errors, 2195 gaps, 521 unparsed bullets.
 Errata jobs have read the cited sources of 60 roadmaps; in those of 2 they found no mistake.
 The explorer's register (to 2026-10-21) holds 15335 more, kept in `errata/explorer/`: 1525 awaiting review, 13582 confirmed, 228 rejected.
 
@@ -2041,6 +2041,10 @@ The explorer's register (to 2026-10-21) holds 15335 more, kept in `errata/explor
 - **Error** at §3.2, printed p. 12, lines 500–502: the source says the stabiliser of a subspace is a product of PU(1,m) and a compact group; it should be an extension with compact kernel; affects a stated result. Found by BallQuotientsAndComplexHyperbolicLattices (#14748 at f019614, 2026-11-13, claude fable).
 - **Misprint** at §3.2, printed p.12, line 501: the source says m is the rank of W_C in PU(1,m); it should be use dim_C(W_C)−1; affects a stated result. Found by BallQuotientsAndComplexHyperbolicLattices (#14748 at f8d35e3, 2026-11-13, codex gpt-6-astra).
 - **Error** at §3.2, printed p.12, lines 500–502: the source says the subspace stabilizer is a product of PU(1,m) and a compact group; it should be a compact-kernel extension; affects a stated result. Found by BallQuotientsAndComplexHyperbolicLattices (#14748 at f8d35e3, 2026-11-13, codex gpt-6-astra).
+
+## Balmer2010
+
+- **Gap** at Proposition 4.2, printed p. 14: the source says primality of the ideal of ⊗-nilpotent objects merely reformulates "a ⊗ b = 0 forces a or b nilpotent"; it should be assumed that K ≠ 0, since for K = 0 the latter holds and the former fails; affects a stated result. Found by TensorTriangularGeometryDictionary (#35333 at 24b55b1, 2026-12-15, claude fable).
 
 ## Ban02
 
