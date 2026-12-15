@@ -366,6 +366,7 @@ AnalyticStacks
 StableHomotopyKTheoryPartII
 HabiroCohomologyFoundationsPartII
 GeneralAlgebraicKTheoryPartII
+TensorTriangularGeometryDictionary
 DGFloerPartII
 ChromaticHomotopyTheory
 HabiroNahmSeries
