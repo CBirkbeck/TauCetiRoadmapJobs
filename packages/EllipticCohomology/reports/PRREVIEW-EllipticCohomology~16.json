@@ -1,0 +1,17 @@
+{
+ "review": {
+  "status": "accepted",
+  "reviewer": "independent-review-PRREVIEW-EllipticCohomology~16",
+  "head": "c7f9a4f42010cc49cbb03e7dbe3b4cf1a8eab887",
+  "pr": 6292,
+  "folder": "EllipticCohomology",
+  "date": "2026-12-15",
+  "findings": 0,
+  "blocking": 0,
+  "corrections": 0,
+  "format_notes": 0,
+  "notes": "review of the change against main: 5 changed lines since c50442c. Checked the one sentence added to Downstream consumers against ModularCurvesPartII §18.2 at this head, against Layer 1's Δ and its weight law, and numerically: (2π)^12·η^24 equals the discriminant of the curve of ℤτ+ℤ in the frame dz at τ=i and τ=0.31+1.17i. Also checked: the Tau Ceti and Mathlib declarations it rests on, at the pins; ownership of Δ; three-way merges with #4629, #5314 and #5417; the description's sentence on this folder; and the seeded E4.U sample against CDvN Propositions 5.4 and 5.9, Lemma 5.7, Notation 5.10 and Corollary 5.11. All automatic checks passed; depcheck: 0 problems; Suggested.lean elaborates with two sorry warnings only. The previous review had no finding.",
+  "text": "84e49894d8e48a22",
+  "supplier_gaps": "add"
+ }
+}
