@@ -1,0 +1,17 @@
+{
+ "review": {
+  "status": "accepted",
+  "reviewer": "independent-review-PRREVIEW-RadonTransform~2",
+  "head": "500b8abbfc04262695fc55d07197dbed6f044582",
+  "pr": 6098,
+  "folder": "RadonTransform",
+  "date": "2026-12-15",
+  "findings": 0,
+  "blocking": 0,
+  "corrections": 1,
+  "format_notes": 0,
+  "notes": "incremental re-review of 141 changed lines since 1b603e4. Checked: the five small corrections and the format note of the previous report (all repaired; the description's supplier list is again out of date, C01); the changed statements recomputed by hand (C2 derivative rules of 1.3 with the cubic bump on R^3, tail bound of 4.3, even radial inversion of 6.2 with the Gaussian at n = 2, planar coincidence of 7.1, Funk symmetry of 7.2 on S^2); 7 supplier citations of the changed sections resolved on main; automatic checks all passed; dependency check 0 problems; Suggested.lean elaborates with 36 sorry warnings only; one-tactic probe on the four new theorems closes none. Seeded sample: no cited book readable from a legal copy, so no locator was checked against its text.",
+  "text": "53a5ef624738289b",
+  "supplier_gaps": "add"
+ }
+}
