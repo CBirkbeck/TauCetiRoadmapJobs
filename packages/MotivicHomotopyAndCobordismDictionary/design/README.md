@@ -1,0 +1,1833 @@
+# Roadmap: motivic homotopy theory and algebraic cobordism, a dictionary
+
+**Summary.** This roadmap is a dictionary of the notions that recent papers on algebraic cobordism
+and motivic homotopy theory share. On the algebraic side these are oriented cohomology theories and
+their formal group laws, algebraic cobordism, free theories, Brown–Peterson theories, algebraic
+Morava K-theory and the numerical quotient. On the homotopical side they are motivic spaces and
+spectra, spheres, Thom spaces and Grassmannians, A¹-homotopy sheaves, bigraded homotopy groups, η, ν
+and σ, Λ-localisation, orientations, MGL, KGL and KQ, the motive functor and motivic cohomology, the
+homotopy t-structure, slices, very effective spectra and kq. Each notion is defined at the
+generality the papers use, with Checks showing that the definition is the intended one. No
+representability, universality or computation theorem is proved, and the ring structures of MGL, KGL
+and KQ are cited rather than constructed.
+
+There are two strands. Layers 0–2 work over an arbitrary field and use no homotopy theory. Layers
+3–12 work over a Noetherian base scheme of finite Krull dimension and are ∞-categorical, built on
+the presentable ∞-categories of EnhancedDerivedSheaves. The strands meet in a Check of 8.2: an
+oriented ring spectrum restricts to an oriented cohomology theory.
+
+The headline statements are these.
+
+- *Formal group law of an oriented theory.* For every oriented cohomology theory A on smooth
+  quasi-projective k-schemes, c₁(L ⊗ M) = F_A(c₁L, c₁M) for a commutative formal group law F_A over
+  A*(k), classified by a graded ring map from the Lazard ring that sends a₁₁ to −[ℙ¹]_A. Chow groups
+  have the additive law; K₀[β, β⁻¹] has x + y − βxy and [ℙ¹] = β.
+- *Brown–Peterson quotients.* For every prime p and 0 ≤ m ≤ ∞, the ideal I(m) of BP_* is the height
+  ideal of the universal p-typical law, (v₀, …, v_(m−1)) in Araki's generators. P(m)* = BP*/I(m)
+  satisfies P(0) = BP and P(1) = BP/p, and the maps BP → P(m) → P{m} → K(p, m) are natural.
+- *Stable motivic homotopy category.* SH(S) = H•(S)[T⁻¹] is equivalent to the ∞-category of motivic
+  Ω-T-spectra. It is stable and presentably symmetric monoidal, Σ^(p,q) is invertible for all
+  integers p and q, and the Σ^(p,q)Σ^∞X₊ for X smooth over S form a set of compact generators.
+- *Hopf element.* η ∈ π_(1,1)(𝟙) is the stable class of the projection 𝔸² ∖ 0 → ℙ¹. On real points
+  this projection is a self-map of the circle of degree ±2.
+- *KGL and KQ.* Over a regular Noetherian separated base of finite Krull dimension, K-theory of
+  vector bundles with the Bott class forms an Ω-T-spectrum KGL with KGL^(2n,n)(X) = K₀(X). With 1/2
+  on the base, the shifted Grothendieck–Witt spaces form an Ω-T-spectrum KQ with KQ^(p,q)(X) =
+  GW^[q]_(2q−p)(X) for 2q ≥ p.
+- *Very effective covers.* The very effective spectra are closed under ∧, Σ^(1,0) and Σ^(2,1) and
+  lie in the connective part of the homotopy t-structure. kq → KQ is the very effective cover, and
+  π_(0,0)kq = GW(k) over a field of characteristic not 2.
+
+## How to read the build
+
+The layers, in build order:
+
+- Layer 0: oriented cohomology theories, the first Chern class and the formal group law, Chow groups
+  and K₀[β, β⁻¹], theories with localisation, and the degree pairing.
+- Layer 1: algebraic cobordism and the free theories.
+- Layer 2: Brown–Peterson coefficients and the theories BP, P(m), P{m} and K(p, m).
+- Layer 3: the smooth Nisnevich site, motivic spaces, and pointed motivic spaces with the smash
+  product.
+- Layer 4: motivic spheres, Thom spaces and infinite Grassmannians.
+- Layer 5: A¹-homotopy sheaves, A¹-connected and A¹-rigid schemes.
+- Layer 6: T-prespectra, Ω-spectra and stable equivalences, and the stable motivic homotopy
+  category.
+- Layer 7: bigraded homotopy groups and sheaves, the Hopf elements, and Λ-localisation.
+- Layer 8: motivic ring spectra and orientations.
+- Layer 9: the K-theory and Grothendieck–Witt presheaves of schemes.
+- Layer 10: MGL, KGL and KQ.
+- Layer 11: big Voevodsky motives, the motive functor and motivic Eilenberg–MacLane spectra.
+- Layer 12: the homotopy t-structure, the slice filtration, very effective spectra and kq.
+
+Related roadmaps: EnhancedDerivedSheaves supplies the ∞-categorical foundations, including spectra
+and the formal inversion of an object. SchemeAndStackFoundations supplies Nisnevich sites and
+intersection theory. SchemeKTheoryOperations supplies K-theory of schemes and the narrower
+regular-base forms of H•(S) and ℤ × Gr. MotivesAndAlgebraicCycles supplies Voevodsky motives.
+BordismFormalGroups supplies the Lazard ring, p-typical laws and invariant ideals.
+GeometryOfNumbersAndQuadraticArithmetic supplies Grothendieck–Witt spectra of dg categories with
+duality.
+
+## Conventions
+
+- **Bases.** In Layers 0–2, k is any field and Sm_k is the category of smooth quasi-projective
+  k-schemes (Lev02 §1, p. 57). Characteristic 0 enters only in Checks that cite Levine–Morel's
+  theorems. In Layers 3–8 and 12, S is a Noetherian scheme of finite Krull dimension and Sm_S is the
+  category of smooth separated S-schemes of finite type. In Layers 9–10 and 12.4, S is moreover
+  regular and separated, and the Grothendieck–Witt statements add 1/2 ∈ Γ(S, O_S). Layer 11 works
+  over a perfect field k.
+- **Universes and small models.** Sm_S is essentially small, since its objects are of finite type
+  over a Noetherian scheme. Presheaf categories are formed on a fixed small skeleton, and the
+  resulting ∞-categories are presentable in the next universe, with the explicit change-of-universe
+  comparisons of EnhancedDerivedSheaves §E0.8.
+- **∞-categories.** ∞-categories are quasicategories, Mathlib's `SSet.Quasicategory`. Spaces,
+  presheaves of spaces, accessible localizations, presentability, Sp(C), the tensor product of
+  presentable categories and the formal inversion of an object are those of EnhancedDerivedSheaves
+  §§E0.5, E0.8, E3.2 and E5:presentability.2. A *presentably symmetric monoidal* ∞-category is a
+  commutative algebra in PrL for that tensor product: a presentable symmetric monoidal ∞-category
+  whose tensor product preserves colimits in each variable.
+- **Lazard grading.** Tau Ceti's `TauCeti.LazardRing.grading` puts a_ij in degree 2(i + j − 1).
+  Levine–Morel put a_ij in cohomological degree 1 − i − j and write 𝕃_m = 𝕃^(−m) (Lev02 Remark 2.5,
+  p. 59). So Tau Ceti degree 2m is 𝕃^(−m), and the classifying map of an oriented theory sends it to
+  A^(−m)(k). Witness: [ℙ¹] = −a₁₁ lies in 𝕃^(−1), Tau Ceti degree 2; for K₀[β, β⁻¹] the law x + y −
+  βxy has a₁₁ = −β in degree −1.
+- **Projective bundles.** ℙ(E) = Proj Sym E parametrizes rank-one quotients of E, as Tau Ceti's
+  `TauCeti.AlgebraicGeometry.ProjectiveBundles.projectiveBundle`. O(1) is the tautological quotient
+  of the pullback of E, and ξ = c₁(O(1)). Lev02 (PB) on p. 58 and Vis19 (PB) on p. 5 use this
+  convention. Witness: ℙ(O^(n+1)) = ℙⁿ, and ξ is the class of a hyperplane.
+- **Tautological bundles.** Gr(n, N) parametrizes rank-n quotients of O^N, as Tau Ceti's
+  Grassmannians do, and γ_n is the universal quotient. Identify O^N with its dual through the
+  standard basis. Then Gr(n, N) is the Grassmannian of rank-n subbundles of O^N, and γ_n^∨ is the
+  tautological subbundle used by Voevodsky and PPR08 to build MGL. Witness: on ℙ^∞ = Gr(1, ∞), γ₁ =
+  O(1) and γ₁^∨ = O(−1). So MGL's first space is Th(O(−1)), and an orientation is a first Chern
+  class of O(1).
+- **Bigrading.** S^(p,q) = (S¹)^∧(p−q) ∧ 𝔾_m^∧q, with p the degree and q the weight (Hoy15 §2, p.
+  3). T ≃ S^(2,1), E^(p,q)(X) = [Σ^∞X₊, Σ^(p,q)E] and π_(p,q)(E) = [Σ^(p,q)𝟙, E] (Hoy15,
+  Conventions, p. 4). Witness: the Hopf map 𝔸² ∖ 0 → ℙ¹ goes from S^(3,2) to S^(2,1), so η lies in
+  π_(1,1)(𝟙); motivic cohomology H^(2q,q) is CH^q.
+- **Sphere identifications.** The equivalences (ℙ¹, ∞) ≃ T ≃ S^(2,1) and 𝔸ⁿ ∖ 0 ≃ S^(2n−1,n) of 4.1
+  are fixed once, through Zariski excision, the cofibre sequence of 𝔾_m ⊂ 𝔸¹ and the join
+  decomposition, as in DI13 Remark 2.8 and Example 2.12. Signs of Hopf elements and of orientations
+  are taken with respect to these choices. Witness: composing with the swap [x : y] ↦ [y : x] of ℙ¹
+  reverses the orientation of ℝℙ¹, so it negates the real degree of the Hopf map in 7.2.
+- **Orientation sign.** An orientation restricts on ℙ¹ ≃ S^(2,1) to the suspension of the unit, as
+  in NSO09 §6.2. PPR08 Definition 1.2.1 asks for the negative of the suspended unit, so c is an
+  orientation here exactly when −c is one there. The two formal group laws are related by F(x, y) ↦
+  −F(−x, −y). Witness: this conjugation sends x + y − βxy to x + y + βxy, flipping the sign of a₁₁.
+- **Lean names.** Lean names in this README are library names at the pins: Mathlib and Tau Ceti.
+  Notions this roadmap introduces are named in words.
+
+## Layer 0: Oriented cohomology theories and their formal group laws
+
+### 0.1 Oriented cohomology theories
+
+Fix a field k. A projective morphism f: Y → X in Sm_k has *virtual relative codimension* d, the
+locally constant function dim X − dim Y on Y. Two morphisms f: X → Z and g: Y → Z in Sm_k are
+*transverse* when W = X ×_Z Y is smooth over k and dim W = dim X + dim Y − dim Z at every point of
+W.
+
+An *oriented cohomology theory* A on Sm_k (Vis19 Definition 2.1, p. 5; Lev02 §1, pp. 57–58; LM07
+Definition 1.1.2) consists of:
+
+- (D1) a functor A*: Sm_kᵒᵖ → commutative ℤ-graded rings, written g ↦ g*, that is additive: A*(∅) =
+  0 and A*(X ⊔ Y) → A*(X) × A*(Y) is an isomorphism;
+- (D2) for every projective f: Y → X of virtual relative codimension d, a push-forward f_*: A*(Y) →
+  A^(*+d)(X), a homomorphism of graded A*(X)-modules, A*(Y) being a module through f*. This contains
+  the projection formula (Vis19 Remark 2.2).
+
+These satisfy:
+
+- (A1) (id_X)_* = id and (f ∘ g)_* = f_* ∘ g_*;
+- (A2) for a cartesian square with f: X → Z projective, g: Y → Z transverse to f and projections f′:
+  W → Y, g′: W → X, g* f_* = f′_* g′*;
+- (PB) for E → X locally free of rank n, with O(1) the tautological quotient on ℙ(E), s the zero
+  section of O(1) and ξ = s* s_*(1), the A*(X)-module A*(ℙ(E)) is free on 1, ξ, …, ξ^(n−1);
+- (EH) for a vector bundle E → X and an E-torsor p: V → X, p* is an isomorphism.
+
+A *morphism of oriented cohomology theories* is a natural transformation of ring-valued functors
+that commutes with every push-forward. For L → X a line bundle with zero section s, the *first Chern
+class* is c₁(L) = s* s_*(1) ∈ A¹(X) (Lev02 §1, p. 57). The class [X]_A of a smooth projective X with
+structure map π is π_*(1) ∈ A^(−dim X)(k).
+
+*Needs:* Mathlib `AlgebraicGeometry.Smooth`, `AlgebraicGeometry.IsSeparated`,
+`AlgebraicGeometry.LocallyOfFiniteType`, `GradedRing`; Tau Ceti
+`TauCeti.AlgebraicGeometry.IsProjective`,
+`TauCeti.AlgebraicGeometry.ProjectiveBundles.projectiveBundle`,
+`TauCeti.AlgebraicGeometry.InvertibleSheaf`; AlgebraicVectorBundles §4.2 for vector bundles as
+relative Spec.
+
+**Checks.**
+
+- The rank-one case of (PB) is the identity A*(ℙ(L)) = A*(X): ℙ(L) → X is an isomorphism and n − 1 =
+  0.
+- Every additive theory has A*(∅) = 0, so the push-forward along ∅ → X is zero.
+- The zero functor, with all push-forwards zero, satisfies every axiom. So no axiom forces A*(k) ≠
+  0, and the formal group law of 0.2 lives over the zero ring there.
+
+### 0.2 The first Chern class and the formal group law
+
+Let A be an oriented cohomology theory. Prove:
+
+- (i) If a section σ of L is transverse to the zero section with zero scheme i: D → X, then c₁(L) =
+  i_*(1). The two sections are inverse to the same isomorphism p* of (EH), so σ* = s*, and (A2)
+  applies to σ and s. In particular c₁(O_X) = 0, using the section 1 with empty zero scheme.
+- (ii) A*(ℙⁿ) = A*(k)[ξ]/(ξ^(n+1)) for ξ = c₁(O(1)). By (i), ξ^(n+1) is the push-forward of 1 from
+  an intersection of n + 1 hyperplanes in general position, which is empty.
+- (iii) (Lev02 §2, pp. 58–59.) The ring maps A*(k)[[u, v]] → lim_(n,m) A*(ℙⁿ × ℙᵐ) sending u, v to
+  the Chern classes of the two pulled-back O(1) are isomorphisms. The image of c₁(O(1, 1)) is a
+  power series F_A(u, v), and F_A is a commutative formal group law over A*(k), a Mathlib
+  `FormalGroup` with `FormalGroup.IsComm`.
+- (iv) For globally generated L and M on X ∈ Sm_k, c₁(L ⊗ M) = F_A(c₁L, c₁M) and c₁(L) is nilpotent:
+  such bundles are pulled back from products of projective spaces. The same holds for all line
+  bundles (Lev02 §2, p. 59). Write L = L′ ⊗ L″^∨ with L′ and L″ globally generated, using Serre's
+  theorem for an ample line bundle (Tau Ceti
+  `AlgebraicGeometry.Scheme.Modules.exists_generatingSections_tensor_of_isAmple`). Pull back along
+  the torsor X ×_(ℙ^N) J → X, where J ⊂ ℙ^N × ℙ^N is the affine complement of the incidence divisor.
+  On J the pullbacks of O(1, 0) and O(0, −1) agree, so L″^∨ becomes globally generated there, and
+  (EH) makes the pullback injective.
+- (v) φ_A := `TauCeti.LazardRing.lift` applied to F_A is the unique ring map from Tau Ceti's
+  `TauCeti.LazardRing` carrying its universal law `TauCeti.LazardRing.formalGroup` to F_A. It sends
+  Tau Ceti degree 2m into A^(−m)(k) (Conventions; Lev02 Remark 2.5, p. 59). A morphism of theories θ
+  satisfies θ ∘ φ_A = φ_B.
+- (vi) (Mishchenko's formula, Vis19 §7, p. 50.) For the invariant differential ω = (∂F_A/∂y(x, 0))⁻¹
+  dx, the coefficient of x^r dx is [ℙ^r]_A. In particular [ℙ¹]_A = −a₁₁(F_A), so φ_A sends −a₁₁ to
+  [ℙ¹]_A.
+
+*Needs:* 0.1; Mathlib `FormalGroup`, `FormalGroup.IsComm`, `FormalGroup.map`, `PowerSeries`; Tau
+Ceti `TauCeti.LazardRing`, `TauCeti.LazardRing.formalGroup`, `TauCeti.LazardRing.lift`,
+`TauCeti.LazardRing.grading`, `TauCeti.AlgebraicGeometry.InvertibleSheaf.IsGloballyGenerated`;
+BordismFormalGroups §1.2 (the Lazard ring and its universality) and §1.3 (the invariant
+differential).
+
+**Checks.**
+
+- For ordinary theories, those with F_A = u + v, c₁ is a homomorphism from Pic(X) (Lev02 Remark 2.3,
+  p. 59). The theory K₀[β, β⁻¹] of 0.3 has F = u + v − βuv, so it is not ordinary: c₁(O(1, 1)) on ℙ¹
+  × ℙ¹ differs from c₁(O(1, 0)) + c₁(O(0, 1)) by −β·c₁(O(1, 0))c₁(O(0, 1)) = −β·[O_pt]β⁻², which is
+  nonzero.
+- By (ii), CH*(ℙ¹) = ℤ[h]/(h²) with h = c₁(O(1)) the class of a point.
+- [ℙ¹]_A = −a₁₁ gives 0 for CH* and β for K₀[β, β⁻¹], since χ(O_ℙ¹) = 1.
+- For the zero theory of 0.1 every statement holds over the zero ring.
+
+### 0.3 Chow groups and K₀[β, β⁻¹]
+
+Prove that the following are oriented cohomology theories over any field.
+
+- CH*: CH^i(X) := CH_(n−i)(X) on X of pure dimension n, Tau Ceti's
+  `TauCeti.AlgebraicGeometry.Chow.ChowGroup` regraded, with the intersection product as
+  multiplication, flat and Gysin pullbacks, and proper push-forward. Its first Chern class is the
+  divisor class of a section and F_CH = u + v.
+- K₀[β, β⁻¹]: K₀(X)[β, β⁻¹] with β of degree −1, pullback of vector bundles, and push-forward f_*(x
+  βⁱ) = f_*(x) β^(i−d) for f of virtual relative codimension d, where f_* on K₀ = G₀ is the
+  alternating sum of higher direct images. Its first Chern class is (1 − [L^∨])β⁻¹ and F = u + v −
+  βuv (Lev02 Examples 1.1 and 2.4, pp. 58–59).
+
+*Needs:* 0.2; SchemeAndStackFoundations §5.1 (Chow groups), §5.2 (proper push-forward, flat pullback
+and the localisation sequence), §5.3 (the first Chern class), §5.4 (projective bundles and Chern
+classes), §5.5 (refined Gysin maps), §5.6 (intersection products), §5.7 (K₀, G₀ and the K-theoretic
+push-forward) and §5.13 (homotopy invariance for vector bundles); SchemeKTheoryOperations §5.5 (the
+projective bundle equivalence) and §5.2 (regular K-theory); Tau Ceti
+`TauCeti.AlgebraicGeometry.Chow.ChowGroup`, `TauCeti.AlgebraicGeometry.Chow.ChowGroup.degree`.
+
+**Checks.**
+
+- c₁^K(L ⊗ M) = c₁^K(L) + c₁^K(M) − β c₁^K(L)c₁^K(M), since 1 − L^∨M^∨ = (1 − L^∨) + (1 − M^∨) − (1
+  − L^∨)(1 − M^∨).
+- On ℙ¹ with π: ℙ¹ → Spec k, π_*(c₁^K(O(1))) = (χ(O) − χ(O(−1)))β⁻¹β = 1 − 0 = 1, and π_* of the
+  class of a point in CH*(ℙ¹) is 1.
+- CH⁰(Spec k) = ℤ through `TauCeti.AlgebraicGeometry.Chow.ChowGroup.equivIntOfUnique`, and K₀(k)[β,
+  β⁻¹] = ℤ[β, β⁻¹].
+
+### 0.4 Theories with localisation
+
+Let A be an oriented cohomology theory and write A_*(Y) = A^(dim Y − *)(Y) for Y in Sm_k of pure
+dimension. For a quasi-projective k-scheme Z, define A_*(Z) as the colimit of A_*(V) over the
+category of projective morphisms V → Z with V in Sm_k, with push-forwards as transition maps (Vis19
+Definition 2.4, p. 7; a small skeleton of this category suffices). A *theory with localisation* is
+an oriented cohomology theory satisfying (Vis19 (EXCI), p. 6):
+
+- (EXCI) for X in Sm_k, a closed subscheme i: Z → X and its open complement j: U → X, the sequence
+  A_*(Z) → A_*(X) → A_*(U) → 0 given by i_* and j* is exact.
+
+This is a named strengthening of 0.1, not part of it. The definition makes sense over any field;
+Vishik works in characteristic 0 throughout.
+
+Prove:
+
+- (i) For smooth Z the identity of Z is final in the indexing category, so A_*(Z) is the value of A
+  on Z. A_*(Z) = A_*(Z_red).
+- (ii) Free theories inherit (EXCI): if A has localisation and R is an A*(k)-algebra, then A
+  ⊗_(A*(k)) R has localisation, since − ⊗ R is right exact. This form is used in 1.2.
+
+*Needs:* 0.1; Tau Ceti `TauCeti.AlgebraicGeometry.Chow.ChowGroup.exact_pushforward_restrict` and
+`TauCeti.AlgebraicGeometry.Chow.ChowGroup.restrict_surjective`.
+
+**Checks.**
+
+- For A = CH* and Z smooth, (EXCI) is Tau Ceti's
+  `TauCeti.AlgebraicGeometry.Chow.ChowGroup.exact_pushforward_restrict` together with
+  `TauCeti.AlgebraicGeometry.Chow.ChowGroup.restrict_surjective`.
+- Vishik states that Ω*, CH* and K₀ satisfy (EXCI) in characteristic 0, while the completed theories
+  coming from MGL, motivic cohomology and higher K-theory do not (Vis19 §2.1, p. 5). This is a cited
+  Check.
+- For Z = ∅, (EXCI) says that j* is an isomorphism, which holds since j is the identity.
+
+### 0.5 The degree pairing and the numerical quotient
+
+Let A be an oriented cohomology theory and X smooth projective with structure map π. The *degree
+pairing* is ⟨x, y⟩_X = π_*(x · y) ∈ A*(k) (Vis24 Observation 2.2 and §2, pp. 4–5). A class x is
+*numerically trivial* when ⟨x, y⟩_X = 0 for every y ∈ A*(X). The numerically trivial classes form an
+ideal, and A*_Num(X) is the quotient by it.
+
+Prove:
+
+- (i) The pairing is A*(k)-bilinear and symmetric.
+- (ii) For f: Y → X a morphism of smooth projective varieties, ⟨y, f* x⟩_Y = ⟨f_* y, x⟩_X (Vis24 §2,
+  p. 5), so f* and f_* descend to A_Num.
+- (iii) A morphism of theories θ with θ_X surjective sends numerically trivial classes to
+  numerically trivial classes, since ⟨θx, θy⟩ = θ⟨x, y⟩.
+
+*Needs:* 0.1, 0.3.
+
+**Checks.**
+
+- For CH* on ℙⁿ, ⟨hⁱ, h^(n−i)⟩ = 1 for 0 ≤ i ≤ n.
+- ⟨1, [x]⟩_X = 1 for a rational point x, by (A1) applied to Spec k → X → Spec k.
+- ⟨1, 1⟩_X = [X]_A; for algebraic cobordism this is the class [X] ∈ Ω^(−dim X)(k).
+- For CH*, numerical triviality is MotivesAndAlgebraicCycles §0.5's numerical equivalence; that
+  section is the narrower owner for Chow groups.
+
+### Examples
+
+- CH* with the additive law, and K₀[β, β⁻¹] with the multiplicative law x + y − βxy.
+- The zero theory, the degenerate case of every axiom.
+- Projective spaces ℙⁿ with A*(ℙⁿ) = A*(k)[ξ]/(ξ^(n+1)), and ℙ¹ × ℙ¹ as the witness that c₁ is not
+  additive in general.
+
+### Dependencies
+
+- 0.1 uses Mathlib smooth morphisms and graded rings, Tau Ceti projective morphisms, projective
+  bundles and line bundles, and AlgebraicVectorBundles §4.2.
+- 0.2 uses 0.1, Mathlib formal group laws, Tau Ceti's Lazard ring, and BordismFormalGroups
+  §§1.2–1.3.
+- 0.3 uses 0.2, SchemeAndStackFoundations §§5.1–5.7 and 5.13, SchemeKTheoryOperations §§5.2 and 5.5,
+  and Tau Ceti Chow groups.
+- 0.4 uses 0.1 and Tau Ceti's localisation sequence for Chow groups.
+- 0.5 uses 0.1 and 0.3.
+
+## Layer 1: Algebraic cobordism and free theories
+
+### 1.1 Algebraic cobordism
+
+Let k be any field and Sch_k the category of separated k-schemes of finite type (Lev02 §1, p. 57).
+For X in Sch_k, Ω_*(X) is built in four steps (Lev02 §3, pp. 59–60; LM07 Chapter 2):
+
+1. Z_*(X) is the free abelian group on isomorphism classes of *cobordism cycles* (f: Y → X, L₁, …,
+   L_r): f is projective, Y is in Sm_k and irreducible, and the L_j are line bundles on Y. Two
+   cycles are identified under an isomorphism of the sources together with a permutation of the
+   bundles. The degree is dim Y − r.
+2. Z̲_*(X) is the quotient by the subgroup generated by cycles (f, π*M₁, …, π*M_r, N₁, …, N_s) with
+   π: Y → W smooth, W in Sm_k, the M_j on W and r > dim W.
+3. Ω̲_*(X) is the further quotient identifying (f, L₁, …, L_r, L) with (f ∘ i, i*L₁, …, i*L_r)
+   whenever L has a section transverse to the zero section with zero scheme i: D → Y.
+4. Ω_*(X) is the quotient of 𝕃_* ⊗ Ω̲_*(X), with 𝕃_m = 𝕃^(−m), by the relations (id ⊗ f_*) ∘
+   F_𝕃(c̃₁(L), c̃₁(M)) = id ⊗ (f_* ∘ c̃₁(L ⊗ M)) for f: Y → X projective and L, M on Y.
+
+Here c̃₁(L) appends f*L to a cycle. Prove:
+
+- (i) Push-forward along projective maps, pullback along smooth quasi-projective maps, the operators
+  c̃₁(L) and external products are defined on each stage and descend through the relations.
+- (ii) After step 2, c̃₁(L)^(dim Y + 1) kills the cycle (f: Y → X, …), taking W = Y and π = id. So
+  the series in step 4 is a finite sum on each element.
+- (iii) c̃₁(O_X) = 0 on Ω_*(X), from step 3 applied to the nowhere-vanishing section 1.
+- (iv) For X in Sm_k of pure dimension, Ω^n(X) := Ω_(dim X − n)(X).
+- (v) There is a natural map ϑ: Ω_*(X) ⊗_𝕃 ℤ → CH_*(X) for the additive law, sending (f, L₁, …, L_r)
+  to f_*(c₁(L₁) ⋯ c₁(L_r) ∩ [Y]). The relations of steps 2–4 hold in CH_*: CH_(dim W − r)(W) = 0 for
+  r > dim W, the divisor of a transverse section represents c₁, and F is additive.
+
+The definition makes sense over any field. That Ω* is the universal oriented cohomology theory, with
+φ_Ω an isomorphism and localisation, is a theorem in characteristic 0 (Lev02 Theorem 3.6, p. 59) and
+is cited, not proved.
+
+*Needs:* 0.2, 0.3; Tau Ceti `TauCeti.AlgebraicGeometry.Chow.ChowGroup`, `TauCeti.LazardRing`;
+SchemeAndStackFoundations §§5.2–5.3.
+
+**Checks.**
+
+- [ℙ¹ → Spec k] lies in Ω₁(k) = Ω^(−1)(k), and ϑ sends it to 0 ∈ CH₁(Spec k) = 0.
+- c̃₁ of a trivial line bundle acts by 0, by (iii).
+- Ω_*(∅) = 0, since ∅ has no cobordism cycles.
+- In characteristic 0, ϑ is an isomorphism Ω* ⊗_𝕃 ℤ ≅ CH*, and Ω* ⊗_𝕃 ℤ[β, β⁻¹] ≅ K₀[β, β⁻¹] for the
+  multiplicative law (Lev02 Theorem 5.13, p. 63). These are cited Checks. Levine and Pandharipande's
+  double point cobordism is an equivalent presentation in characteristic 0 (LP09 Theorem 1),
+  recorded and not a second definition.
+
+### 1.2 Free theories
+
+Let R be a commutative graded ring with a graded ring map ψ: 𝕃 → R. The *free theory* of (R, ψ) is
+A_*(X) := Ω_*(X) ⊗_𝕃 R, with A* on Sm_k obtained by regrading as in 1.1 (iv) and all operations of
+1.1 tensored with R (Lev02 §5, p. 63; Vis24 §3.1).
+
+Prove:
+
+- (i) If Ω* is an oriented cohomology theory with localisation, as it is in characteristic 0 by
+  Lev02 Theorem 3.6, then so is A*, with F_A = ψ(F_𝕃) and φ_A = ψ composed with R → A*(k).
+  Push-forwards, pullbacks and (A1)–(A2) are tensored; (PB) holds because − ⊗_𝕃 R preserves free
+  modules; (EH) is tensored; (EXCI) uses 0.4 (ii).
+- (ii) A map of graded 𝕃-algebras R → R′ induces a natural transformation of free theories.
+- (iii) The free theory of the identity of 𝕃 is Ω*.
+
+*Needs:* 0.4, 1.1.
+
+**Checks.**
+
+- For ψ the additive law 𝕃 → ℤ, A = Ω ⊗_𝕃 ℤ maps to CH* by 1.1 (v); in characteristic 0 this is an
+  isomorphism (Lev02 Theorem 5.13), a cited Check.
+- For ψ the zero map to the zero ring, A = 0.
+- [ℙ¹]_A = −ψ(a₁₁), from 0.2 (vi) in characteristic 0.
+
+### Examples
+
+- Ω* ⊗_𝕃 ℤ for the additive law and Ω* ⊗_𝕃 ℤ[β, β⁻¹] for the multiplicative law.
+- The class [ℙ¹] ∈ Ω₁(k) and its image 0 in Chow groups.
+
+### Dependencies
+
+- 1.1 uses 0.2–0.3, Tau Ceti's Lazard ring and Chow groups, and SchemeAndStackFoundations §§5.2–5.3.
+- 1.2 uses 0.4 and 1.1.
+
+## Layer 2: Brown–Peterson theories
+
+### 2.1 Brown–Peterson coefficients and invariant ideals
+
+Fix a prime p. Let BP_* = ℤ_(p)[v₁, v₂, …] carry BordismFormalGroups §1.5's universal p-typical
+formal group law F_BP, presented with Araki's generators, so that the p-series is the formal sum of
+v_i x^(pⁱ) over i ≥ 0 with v₀ = p. The generator v_i has Tau Ceti degree 2(pⁱ − 1), cohomological
+degree 1 − pⁱ. Define ψ_BP := `TauCeti.LazardRing.lift` applied to F_BP, the graded map 𝕃 → BP_*
+classifying F_BP. For 0 ≤ m ≤ ∞ define I(m) ⊆ BP_* as Tau Ceti's height ideal
+`FormalGroup.heightIdeal` of F_BP at height m, with I(∞) the union of the I(m). Define K(p, m)_* =
+𝔽_p[v_m, v_m⁻¹] for 1 ≤ m < ∞, with BP_* → K(p, m)_* killing p and every v_i with i ≠ m.
+
+Prove:
+
+- (i) F_BP is p-typical, Tau Ceti's `FormalGroup.IsPTypical`.
+- (ii) I(m) = (v₀, …, v_(m−1)) for finite m, and I(∞) = (p, v₁, v₂, …), so BP_*/I(∞) = 𝔽_p. These
+  are the invariant prime ideals of BordismFormalGroups §5.1.
+- (iii) I(m) ⊆ I(m′) for m ≤ m′.
+- (iv) The image of F_BP over K(p, m)_* has p-series v_m x^(p^m), so it has height exactly m.
+- (v) The image of F_BP over BP_*/I(∞) = 𝔽_p is the additive law.
+
+*Needs:* 0.2; Tau Ceti `FormalGroup.heightIdeal`, `FormalGroup.heightIdeal_zero`,
+`FormalGroup.IsPTypical`, `TauCeti.LazardRing.lift`, `TauCeti.LazardRing.isPrime_heightIdeal`;
+BordismFormalGroups §1.5 (height, p-typical laws and Araki's generators) and §5.1 (invariant prime
+ideals).
+
+**Checks.**
+
+- I(0) = 0 by Tau Ceti's `FormalGroup.heightIdeal_zero`, and I(1) = (p), since the coefficient of x
+  in every p-series is p.
+- Killing all v_i with i ≥ 1 in ℤ_(p) gives the additive law. The logarithm coefficients ℓ_n satisfy
+  p ℓ_n = p^(pⁿ) ℓ_n, so ℓ_n = 0 for n ≥ 1.
+- The ideal (p, v₁ − 1) is not homogeneous, so it is not of the form I(m); the I(m) are homogeneous
+  by definition.
+
+### 2.2 BP, P(m), P{m} and Morava K-theory
+
+Over a field k, define the free theories of 1.2 (Vis24 §3.2, pp. 6–7):
+
+- BP* := Ω* ⊗_𝕃 BP_* along ψ_BP;
+- P(m)* := BP* ⊗_(BP_*) BP_*/I(m) for 0 ≤ m ≤ ∞;
+- P{m}* := P(m)*[v_m⁻¹] for 1 ≤ m < ∞;
+- K(p, m)* := BP* ⊗_(BP_*) K(p, m)_* for 1 ≤ m < ∞.
+
+The quotient and localisation maps BP_* → BP_*/I(m) → (BP_*/I(m))[v_m⁻¹] → K(p, m)_* induce natural
+transformations BP* → P(m)* → P{m}* → K(p, m)*. For m ≤ m′, 2.1 (iii) gives P(m)* → P(m′)*. In
+characteristic 0, BP* is the image of Quillen's idempotent on Ω*_(p) (Vis19 Proposition 4.9(2),
+cited in Vis24 §3.2); this is a recorded comparison, not the definition.
+
+*Needs:* 1.2, 2.1.
+
+**Checks.**
+
+- P(0)* = BP*, since I(0) = 0, and P(1)* = BP*/p, since I(1) = (p).
+- The formal group law of BP* is the image of F_BP, which is p-typical by 2.1 (i).
+- In characteristic 0, BP*(ℙⁿ) = BP*(k)[h]/(h^(n+1)) by 0.2 (ii) and 1.2 (i).
+- P(∞)* is the free theory of the additive law over 𝔽_p by 2.1 (v). In characteristic 0 it is CH*/p
+  (Lev02 Theorem 5.13), a cited Check.
+- In characteristic 0, P(m)*(k) = 𝔽_p[v_m, v_(m+1), …] for 1 ≤ m < ∞, since φ_Ω is an isomorphism
+  (Lev02 Theorem 3.6). This is a cited Check.
+
+### Examples
+
+- m = 0, 1, ∞: BP, BP/p and the additive theory modulo p.
+- Morava K-theory K(p, 1)*, with p-series v₁ x^p.
+
+### Dependencies
+
+- 2.1 uses 0.2, Tau Ceti height ideals and p-typical laws, and BordismFormalGroups §§1.5 and 5.1.
+- 2.2 uses 1.2 and 2.1.
+
+## Layer 3: Motivic spaces
+
+### 3.1 The smooth Nisnevich site
+
+Let S be a Noetherian scheme of finite Krull dimension. Sm_S is the full subcategory of schemes over
+S on the smooth, separated, quasi-compact S-schemes locally of finite type, through a fixed small
+skeleton. Its *Nisnevich topology* is the topology induced from Tau Ceti's
+`TauCeti.AlgebraicGeometry.Scheme.nisnevichTopology` along the inclusion, Mathlib's
+`CategoryTheory.Functor.inducedTopology`. An *elementary distinguished square* in Sm_S is
+SchemeAndStackFoundations §2.13's square with all four corners in Sm_S.
+
+Prove:
+
+- (i) A sieve on X in Sm_S covers exactly when it contains a Nisnevich covering family of objects of
+  Sm_S, and every such family has a finite subfamily that still covers. Representable presheaves are
+  sheaves, by `TauCeti.AlgebraicGeometry.Scheme.nisnevichTopology_subcanonical`.
+- (ii) *Descent criterion.* A presheaf of spaces F on Sm_S is a Nisnevich sheaf, in the sense of
+  EnhancedDerivedSheaves §E2.7, exactly when F(∅) is contractible and F sends every elementary
+  distinguished square to a pullback square (BH21 Appendix A, Proposition A.2 and the paragraph
+  after it, p. 104; MV99 §3.1 Proposition 1.4 for sheaves of sets). The proof is Voevodsky's
+  criterion for the complete, regular and bounded cd-structure of elementary distinguished squares.
+  It is the argument SchemeKTheoryOperations §4.12 gives for presheaves of spectra, run for
+  presheaves of spaces.
+- (iii) Nisnevich sheaves of spaces are closed under filtered colimits in presheaves, since the
+  conditions in (ii) are finite limits.
+
+*Needs:* SchemeAndStackFoundations §2.12 (Nisnevich coverings) and §2.13 (elementary distinguished
+squares and the sheaf criterion); Tau Ceti `TauCeti.AlgebraicGeometry.Scheme.nisnevichTopology`,
+`TauCeti.AlgebraicGeometry.Scheme.IsNisnevichCovering`,
+`TauCeti.AlgebraicGeometry.Scheme.nisnevichTopology_subcanonical`; Mathlib
+`CategoryTheory.Functor.inducedTopology`, `AlgebraicGeometry.Smooth`,
+`AlgebraicGeometry.IsSeparated`; EnhancedDerivedSheaves §E2.7 (*spaceSheaves*).
+
+**Checks.**
+
+- For an open cover X = U ∪ V, the square that SchemeAndStackFoundations §2.13 builds from the cover
+  is elementary distinguished, so a Nisnevich sheaf satisfies Zariski Mayer–Vietoris.
+- Over S = Spec ℚ, take X = 𝔸¹, U = 𝔸¹ ∖ {0} and V = 𝔸¹ ∖ {−1, −2} with p(s) = s² + 2s. This is an
+  elementary distinguished square in Sm_ℚ: p is étale on V and p⁻¹(0) ∩ V = {0} with residue field
+  ℚ.
+- The constant presheaf with value two points sends every square to a pullback but has F(∅) ≠ ∗. So
+  it is not a sheaf: the empty family covers ∅.
+
+### 3.2 Motivic spaces
+
+Let P(Sm_S) be the ∞-category of presheaves of spaces on Sm_S. A presheaf F is *A¹-invariant* when
+F(X) → F(X × 𝔸¹) is an equivalence for every X. The ∞-category of *motivic spaces* is the full
+subcategory H(S) ⊂ P(Sm_S) of A¹-invariant Nisnevich sheaves (BH21 §2.2, p. 13; MV99 §3.2 Definition
+2.1, p. 106 for the model-categorical form). L_mot is the left adjoint of the inclusion, the
+accessible localization at the finitely generated Nisnevich covering sieves and the projections X ×
+𝔸¹ → X. A *motivic equivalence* is a map inverted by L_mot. A smooth S-scheme X also denotes its
+motivic space L_mot of the representable presheaf.
+
+For f: S′ → S, base change X ↦ X ×_S S′ preserves elementary distinguished squares and projections
+from 𝔸¹. So restriction along it gives f_*: H(S′) → H(S), with left adjoint f*. For f smooth, f* is
+restriction along Sm_(S′) → Sm_S and has a left adjoint f_♯ (BH21 §2.2, p. 13).
+
+Prove:
+
+- (i) H(S) is presentable and L_mot exists. L_mot preserves finite products (BH21 §2.2, p. 13), so
+  H(S) is cartesian closed and presentably symmetric monoidal under the product.
+- (ii) H(S) is closed under filtered colimits in P(Sm_S), by 3.1 (iii) and because A¹-invariance is
+  a condition on each X. So motivic spaces of smooth S-schemes are compact in H(S), and they
+  generate it under colimits.
+- (iii) The adjunctions f* ⊣ f_* and, for smooth f, f_♯ ⊣ f*. Also f* preserves finite products and
+  sends X to X ×_S S′, and (f ∘ g)* ≃ g* ∘ f*.
+- (iv) X × 𝔸¹ → X is a motivic equivalence. An elementary distinguished square of smooth schemes
+  becomes a pushout square in H(S), by 3.1 (ii).
+
+*Needs:* 3.1; EnhancedDerivedSheaves §E0.3 (localizations), §E0.8 (*presheaf_isPresentable*,
+*isPresentable_iff_accessibleLocalization*), §E2.7 (*spaceSheaves*), §E3.2
+(*accessibleLocalization*, *adjointFunctorTheorem*), §E5:abstract.3 (monoidal localizations) and
+§E5:presentability.1 (*compactObjects*).
+
+**Checks.**
+
+- H(∅) is equivalent to Δ[0]: Sm_∅ has the single object ∅, and every sheaf takes the value ∗ there.
+- 𝔸ⁿ_S → S is a motivic equivalence, so the motivic space of 𝔸ⁿ is terminal.
+- On a regular separated base, the homotopy category of 3.3's H•(S) is the category that
+  SchemeKTheoryOperations §6.9 constructs. This is a cited comparison of models;
+  SchemeKTheoryOperations §6.9 is the narrower owner.
+
+### 3.3 Pointed motivic spaces and the smash product
+
+H•(S) is the ∞-category of pointed objects of H(S), the coslice under the terminal object. X₊ = X ⊔
+∗, and S⁰ = S₊. For a map U → X, X/U is the cofibre in H•(S) of U₊ → X₊. The *smash product* ∧ makes
+H•(S) presentably symmetric monoidal with unit S⁰, with (−)₊: H(S) → H•(S) symmetric monoidal; this
+is gap pointed-smash-product. For a pointed A, Ω_A is the right adjoint of A ∧ − (MV99 §3.2, Lemma
+2.13, p. 110; Rob15 Corollary 5.4 and Remark 5.5, p. 99).
+
+Prove:
+
+- (i) (X × Y)₊ ≃ X₊ ∧ Y₊ and S⁰ ∧ A ≃ A.
+- (ii) A ∧ − preserves colimits, so Ω_A exists by the adjoint functor theorem.
+- (iii) f*, f_* and f_♯ extend to pointed objects, and f* is symmetric monoidal for ∧.
+
+*Needs:* 3.2; gap pointed-smash-product; EnhancedDerivedSheaves §E5:presentability.2
+(*presentableTensor*) and §E3.2 (*adjointFunctorTheorem*); Tau Ceti `SSet.coslice`, as in
+EnhancedDerivedSheaves' pointed spaces.
+
+**Checks.**
+
+- S⁰ is the unit and ∗ ∧ A ≃ ∗.
+- (𝔸¹)₊ ∧ X₊ ≃ (𝔸¹ × X)₊ ≃ X₊.
+- H•(∅) ≃ Δ[0].
+
+### Examples
+
+- The square of 3.1's second Check, and Zariski squares.
+- 𝔸ⁿ_S, contractible in H(S), and the motivic spaces of smooth S-schemes, which generate H(S).
+
+### Dependencies
+
+- 3.1 uses SchemeAndStackFoundations §§2.12–2.13, Tau Ceti's Nisnevich topology, Mathlib induced
+  topologies and EnhancedDerivedSheaves §E2.7.
+- 3.2 uses 3.1 and EnhancedDerivedSheaves §§E0.3, E0.8, E2.7, E3.2, E5:abstract.3 and
+  E5:presentability.1.
+- 3.3 uses 3.2, gap pointed-smash-product and EnhancedDerivedSheaves §§E3.2 and E5:presentability.2.
+
+## Layer 4: Spheres, Thom spaces and Grassmannians
+
+### 4.1 Motivic spheres
+
+In H•(S), S¹ is the constant presheaf on the pointed simplicial circle, and S^(1,1) is 𝔾_m pointed
+by 1, Tau Ceti's `TauCeti.GroupScheme.Gm`. For p ≥ q ≥ 0, S^(p,q) = (S¹)^∧(p−q) ∧ 𝔾_m^∧q. T = 𝔸¹/(𝔸¹
+∖ 0), and (ℙ¹, ∞) is ℙ¹ pointed at ∞ (MV99 §3.2, pp. 110–112).
+
+Prove (MV99 §3.2, Lemma 2.15, Corollary 2.18 and Example 2.20, pp. 110–112):
+
+- (i) (ℙ¹, ∞) ≃ ℙ¹/(ℙ¹ ∖ 0) ≃ 𝔸¹/(𝔸¹ ∖ 0) = T, since ℙ¹ ∖ 0 ≃ 𝔸¹ is contractible and by Zariski
+  excision. Also T ≃ S¹ ∧ 𝔾_m = S^(2,1), from the cofibre sequence of 𝔾_m ⊂ 𝔸¹.
+- (ii) 𝔸ⁿ ∖ 0 ≃ S^(2n−1,n), by induction from the Zariski cover by {xₙ ≠ 0} and {(x₁, …, x_(n−1)) ≠
+  0}. This exhibits 𝔸ⁿ ∖ 0 as the join of 𝔸^(n−1) ∖ 0 and 𝔾_m (DI13 Example 2.12).
+- (iii) 𝔸ⁿ/(𝔸ⁿ ∖ 0) ≃ T^∧n ≃ S^(2n,n).
+- (iv) The cyclic permutation of T^∧3 = 𝔸³/(𝔸³ ∖ 0) is A¹-homotopic to the identity (Rob15 Remark
+  4.17, p. 88). It is induced by a permutation matrix of determinant 1, a product of elementary
+  matrices, and t ↦ (elementary matrix with entry t) is an A¹-homotopy to the identity.
+
+The identifications in (i)–(iii) are fixed once (Conventions).
+
+*Needs:* 3.3; Tau Ceti `TauCeti.GroupScheme.Gm`; Mathlib `AlgebraicGeometry.AffineSpace`;
+SchemeAndStackFoundations §2.13 (Zariski squares).
+
+**Checks.**
+
+- S^(0,0) = S⁰, S¹ ∧ S^(p,q) = S^(p+1,q) and S^(p,q) ∧ S^(p′,q′) ≃ S^(p+p′, q+q′).
+- n = 1 in (ii) is 𝔸¹ ∖ 0 = 𝔾_m = S^(1,1).
+- The real points of 𝔸ⁿ ∖ 0 are ℝⁿ ∖ 0 ≃ S^(n−1), and n − 1 = (2n − 1) − n is the difference p − q.
+  This is an unstable sanity check on points, using no realisation functor.
+- Over S = ∅ every sphere is the zero object.
+
+### 4.2 Thom spaces
+
+For X in Sm_S and a vector bundle V → X, the *Thom space* is Th_X(V) = V/(V ∖ 0), the cofibre in
+H•(S) of the complement of the zero section in V (MV99 §3.2 Definition 2.16, p. 111). A vector
+bundle is the relative Spec of the symmetric algebra of the dual of a finite locally free module, as
+in AlgebraicVectorBundles §4.2.
+
+Prove (MV99 §3.2 Proposition 2.17, pp. 111–112):
+
+- (i) The Thom space of the zero bundle is X₊.
+- (ii) Th_(X×Y)(V ⊞ W) ≃ Th_X(V) ∧ Th_Y(W), and Th_X(O^n) ≃ T^∧n ∧ X₊.
+- (iii) A map f: Y → X and the cartesian square of f*V → V induce Th_Y(f*V) → Th_X(V), functorially.
+  Isomorphic bundles have equivalent Thom spaces.
+- (iv) Th_X(V) is equivalent to the projective completion of V modulo its hyperplane at infinity:
+  the space of lines in V ⊕ O modulo the space of lines in V (MV99 §3.2 Proposition 2.17; BH21 §4.1,
+  p. 19).
+
+*Needs:* 3.3, 4.1; AlgebraicVectorBundles §4.2 (relative Spec as a right adjoint).
+
+**Checks.**
+
+- Th_S(O) = T, and Th of the zero bundle on X is X₊.
+- Th_∅(V) = ∗.
+- Th_X(O^n) ≃ S^(2n,n) ∧ X₊.
+
+### 4.3 Infinite Grassmannians and tautological Thom spaces
+
+Gr(n, N) is Tau Ceti's `Module.Grassmannian.scheme` of rank-n quotients of O^N, over Spec ℤ,
+base-changed to S. γ_(n,N) is its universal rank-n quotient bundle. The map i_N: Gr(n, N) → Gr(n, N
++ 1) sends a quotient of O^N to its composite with the projection O^(N+1) → O^N, and i_N* γ_(n,N+1)
+= γ_(n,N). Define in H(S) and H•(S):
+
+- Gr(n, ∞) = colim_N Gr(n, N), and ℙ^∞ = Gr(1, ∞);
+- Th(γ_n^∨) = colim_N Th(γ_(n,N)^∨), the Thom spaces of the dual bundles;
+- the direct-sum maps Gr(n, N) × Gr(m, M) → Gr(n + m, N + M) and Th(γ_n^∨) ∧ Th(γ_m^∨) →
+  Th(γ_(n+m)^∨), from the sum of quotients through the block decomposition O^(N+M) = O^N ⊕ O^M;
+- the stabilisation maps Gr(n, N) → Gr(n + 1, N + 1), Q ↦ Q ⊕ O, and T ∧ Th(γ_n^∨) ≃ Th(γ_n^∨ ⊕ O) →
+  Th(γ_(n+1)^∨).
+
+Prove:
+
+- (i) Gr(1, N) = ℙ^(N−1), the projective bundle of O^N; Gr(0, N) = S and Th(γ₀^∨) = S⁰.
+- (ii) The direct-sum and stabilisation maps are compatible with the transitions in N and pass to
+  the colimits. They are associative and unital, coherently, because they come from strictly
+  commuting diagrams of schemes.
+- (iii) The pullback of γ_(n+1) along the stabilisation map is γ_n ⊕ O, and the pullback of γ_(n+m)
+  along the direct-sum map is γ_n ⊞ γ_m; dually for γ^∨.
+
+This is the general form of SchemeKTheoryOperations §6.9's infinite Grassmannian, which is built
+only over a regular base. No ind-scheme theory is needed.
+
+*Needs:* 3.2–3.3, 4.2; Tau Ceti `Module.Grassmannian.scheme`,
+`AlgebraicGeometry.Scheme.Modules.grassmannian`,
+`TauCeti.AlgebraicGeometry.ProjectiveBundles.projectiveBundle`; SchemeAndStackFoundations §4.14
+(Grassmannians through Quot schemes).
+
+**Checks.**
+
+- Gr(1, N) = ℙ^(N−1), Gr(N, N) = S and Gr(n, N) = ∅ for N < n.
+- Th(γ₀^∨) = S⁰, and γ_(n,N+1) restricts along i_N to γ_(n,N).
+- MV99 §4 Proposition 3.7 (p. 138) identifies Gr(n, ∞) with the classifying space of GL_n and ℙ^∞
+  with that of 𝔾_m; Proposition 3.8 gives [U, ℙ^∞] = Pic(U) over a regular base. These are cited
+  Checks.
+- Over a regular separated base, Gr(n, ∞) agrees with SchemeKTheoryOperations §6.9's infinite
+  Grassmannian.
+
+### Examples
+
+- (ℙ¹, ∞) ≃ T ≃ S^(2,1), 𝔾_m = S^(1,1) and 𝔸² ∖ 0 ≃ S^(3,2), the source and target of the Hopf map.
+- Th(γ₁^∨) and ℙ^∞, the first space of MGL and the carrier of orientations.
+
+### Dependencies
+
+- 4.1 uses 3.3, Tau Ceti's 𝔾_m and Mathlib affine spaces.
+- 4.2 uses 3.3, 4.1 and AlgebraicVectorBundles §4.2.
+- 4.3 uses 3.2–3.3, 4.2, Tau Ceti Grassmannians and projective bundles, and
+  SchemeAndStackFoundations §4.14.
+
+## Layer 5: A¹-homotopy sheaves and A¹-connectedness
+
+### 5.1 A¹-homotopy sheaves
+
+For (Y, y) in H•(S) and i ≥ 0, π_i^(A¹)(Y, y) is the Nisnevich sheafification of U ↦ [S^i ∧ U₊, Y]
+in H•(S), which is U ↦ π_i(Y(U), y) (MV99 §3.2, p. 110). It is a sheaf of pointed sets for i = 0, of
+groups for i ≥ 1 and of abelian groups for i ≥ 2. For unpointed Y, π₀^(A¹)(Y) is the sheafification
+of U ↦ π₀(Y(U)) (AM11 Definition 2.1.2, p. 10). For a ≥ b ≥ 0, π_(a,b)^(A¹)(Y, y) is the
+sheafification of U ↦ [S^(a,b) ∧ U₊, Y]. Fas25 (Introduction) uses these sheaves for 𝔸^d ∖ 0.
+
+Prove:
+
+- (i) An equivalence in H•(S) induces isomorphisms of all π_i^(A¹) and π_(a,b)^(A¹).
+- (ii) π_i^(A¹)(Y × Y′) = π_i^(A¹)(Y) × π_i^(A¹)(Y′), since sheafification and sections preserve
+  finite products.
+- (iii) If F is an A¹-invariant Nisnevich sheaf of sets, viewed as a discrete motivic space, then
+  π₀^(A¹)(F) = F and π_i^(A¹)(F, x) is trivial for i ≥ 1.
+
+*Needs:* 3.2–3.3, 4.1; EnhancedDerivedSheaves §E2.7 (truncations of sheaves of spaces); Mathlib
+`CategoryTheory.presheafToSheaf`.
+
+**Checks.**
+
+- π_i^(A¹)(𝔸ⁿ) is trivial for every i, since 𝔸ⁿ ≃ ∗.
+- A discrete A¹-invariant sheaf has π₀ equal to itself and trivial higher sheaves, by (iii).
+- π_(a,0)^(A¹) = π_a^(A¹), since S^(a,0) = S^a.
+
+### 5.2 A¹-connected and A¹-rigid schemes
+
+Let S = Spec k for a field k, and X in Sm_k.
+
+- X is *A¹-connected* when π₀^(A¹)(X) → π₀^(A¹)(Spec k) = ∗ is an isomorphism (AM11 Definition
+  2.1.4, p. 10).
+- X is *A¹-rigid* when X(U) → X(U × 𝔸¹) is bijective for every U in Sm_k (AM11 Definition 2.1.8, p.
+  11).
+
+Prove:
+
+- (i) (AM11 Lemma 2.1.9, p. 11.) If X is A¹-rigid, its representable presheaf already lies in H(k):
+  it is a Nisnevich sheaf by subcanonicity and A¹-invariant by rigidity. So π₀^(A¹)(X) = X and the
+  higher A¹-homotopy sheaves vanish.
+- (ii) Products of A¹-connected schemes are A¹-connected, by 5.1 (ii), and products of A¹-rigid
+  schemes are A¹-rigid.
+- (iii) 𝔾_m is A¹-rigid: for reduced U, the units of O(U)[t] are the units of O(U).
+
+AM11 Lemma 2.1.11 (p. 11) reduces A¹-rigidity to finitely generated separable field extensions L/k.
+Asok and Morel's comparison of A¹-connected components with R-equivalence classes (AM11 Theorem
+2.4.3, Corollary 2.4.4) is recorded, not definitional.
+
+*Needs:* 5.1; Tau Ceti `TauCeti.AlgebraicGeometry.Scheme.nisnevichTopology_subcanonical`,
+`TauCeti.GroupScheme.Gm`.
+
+**Checks.**
+
+- 𝔸ⁿ is A¹-connected, and Spec k is A¹-connected and A¹-rigid.
+- For a finite extension L ≠ k, Spec L is A¹-rigid but not A¹-connected: by (i) its π₀^(A¹) is Spec
+  L, which has no k-point.
+- A smooth projective curve of genus at least 1 is A¹-rigid (AM11 §2.1, p. 12, cited), so by (i)
+  π₀^(A¹)(C) = C and C is not A¹-connected. Abelian varieties are A¹-rigid (AM11 Example 2.1.10).
+- 𝔾_m is A¹-rigid by (iii), so π₀^(A¹)(𝔾_m) = 𝔾_m and 𝔾_m is not A¹-connected, although 𝔾_m is the
+  sphere S^(1,1).
+- An A¹-connected smooth scheme has a k-point (AM11 Corollary 2.1.5 and Example 2.1.6, cited). So
+  the conic x² + y² + z² = 0 over ℝ, which has no real point, is not A¹-connected.
+
+### Examples
+
+- 𝔸ⁿ (A¹-connected), 𝔾_m and curves of positive genus (A¹-rigid), and Spec L for a field extension
+  (rigid, not connected).
+
+### Dependencies
+
+- 5.1 uses 3.2–3.3, 4.1, EnhancedDerivedSheaves §E2.7 and Mathlib sheafification.
+- 5.2 uses 5.1 and Tau Ceti's subcanonical Nisnevich topology.
+
+## Layer 6: Motivic spectra
+
+### 6.1 T-prespectra
+
+Let C be a presentable pointed ∞-category and A a pointed object with Ω_A right adjoint to A ∧ −.
+The ∞-category of *A-prespectra* Sp_A(C) is the pullback of ∏_ℕ Fun(Δ¹, C) → ∏_ℕ (C × C) ← ∏_ℕ C.
+The left map takes (source, target) in each factor. The right map sends (E_n) to (E_n, Ω_A E_(n+1))
+in factor n. An object is a sequence of levels E_n with adjoint bonding maps E_n → Ω_A E_(n+1),
+equivalently bonding maps A ∧ E_n → E_(n+1) (Hov01 Definition 1.1; PPR09K Definition A.25). ev_n is
+the projection to level n. *T-prespectra* are the case C = H•(S) and A = T.
+
+Prove:
+
+- (i) Sp_A(C) is presentable, the projections are accessible right adjoints and limits are
+  levelwise. Every functor in the diagram is an accessible right adjoint, so EnhancedDerivedSheaves'
+  *presentable_limit_right* applies; (source, target): Fun(Δ¹, C) → C × C has left adjoint (X, Y) ↦
+  (X → X ⊔ Y).
+- (ii) ev_n has a left adjoint F_n. Level m of F_n X is A^∧(m−n) ∧ X for m ≥ n and ∗ for m < n, with
+  identity bonding maps. Σ^∞_A = F₀.
+- (iii) A map of prespectra is an equivalence exactly when it is a levelwise equivalence.
+
+*Needs:* 3.3, 4.1; EnhancedDerivedSheaves §E5:presentability.2 (*presentable_limit_right*), §E3.2
+(*adjointFunctorTheorem*) and §E0.3 (functor quasicategories).
+
+**Checks.**
+
+- Level n of Σ^∞_T X is T^∧n ∧ X.
+- The zero object of C gives the zero prespectrum, and Sp_A(Δ[0]) = Δ[0].
+- For A = S⁰, Ω_A is the identity and a prespectrum is a sequence E₀ → E₁ → ⋯.
+
+### 6.2 Ω-spectra and stable equivalences
+
+An A-prespectrum is an *Ω-spectrum* when every adjoint bonding map E_n → Ω_A E_(n+1) is an
+equivalence (Hov01 Definition 3.1; PPR09K Definition A.28). In the ∞-categorical setting level
+fibrancy is automatic. A map f of prespectra is a *stable equivalence* when Map(f, E) is an
+equivalence for every Ω-spectrum E (Hov01 §3). PPR09K Definition A.29 describes them through the
+colimit of iterated Ω_A, an equivalent form recorded through PPR09K Theorem A.30.
+
+Prove:
+
+- (i) The full subcategory of Ω-spectra is the limit of the tower ⋯ → C → C with transitions Ω_A, as
+  in EnhancedDerivedSheaves' *spectra*.
+- (ii) Let G be a small set of objects generating C under colimits. The Ω-spectra are exactly the
+  objects local for the small set of maps F_(n+1)(A ∧ X) → F_n(X), for n ∈ ℕ and X ∈ G. So the
+  Ω-spectra form an accessible localization of Sp_A(C), whose localization functor is
+  *spectrification*. The stable equivalences are exactly the maps it inverts.
+- (iii) Levelwise equivalences are stable equivalences.
+
+*Needs:* 6.1; EnhancedDerivedSheaves §E3.2 (*accessibleLocalization*, *localization_mapEquiv*) and
+§E5:presentability.2 (*spectra*, *presentable_limit_right*).
+
+**Checks.**
+
+- Levelwise equivalences are stable, by (iii).
+- For X ≠ ∗ and m ≥ 1, let the truncated suspension prespectrum have levels ∗ below m and A^∧n ∧ X
+  from level m on. Its inclusion into Σ^∞_A X is a stable equivalence: both have mapping space
+  Map(X, E₀) into every Ω-spectrum E. It is not a levelwise equivalence, since level 0 is ∗ against
+  X.
+- (∗, ∗, …) is an Ω-spectrum, and every prespectrum stably equivalent to it has Map into each
+  Ω-spectrum contractible.
+
+### 6.3 The stable motivic homotopy category
+
+SH(S) is H•(S)[T⁻¹], EnhancedDerivedSheaves' *tensorInversion* of T in the presentably symmetric
+monoidal H•(S), with Σ^∞_T: H•(S) → SH(S) its universal functor (Rob15 Definition 5.10, p. 101, and
+Corollary 5.11, p. 102; BH21 §4.1, p. 19). For p, q ∈ ℤ, Σ^(p,q) is smashing with (S¹)^∧(p−2q) ∧
+T^∧q, which makes sense once S¹ and T are invertible. For f: S′ → S, f*: SH(S) → SH(S′) is the
+colimit-preserving symmetric monoidal functor induced by 3.3's f*, since f* T = T. Its right adjoint
+is f_*, and for smooth f there is a left adjoint f_♯.
+
+Prove:
+
+- (i) SH(S) is presentably symmetric monoidal and stable. T ≃ S¹ ∧ 𝔾_m is invertible, so S¹ ∧ − is
+  an equivalence; a pointed presentable ∞-category on which suspension is an equivalence is stable
+  (Rob15 Corollary 5.11).
+- (ii) Σ^(p,q) ∘ Σ^(p′,q′) ≃ Σ^(p+p′, q+q′) and Σ^(0,0) = id; Σ^(1,0) is the suspension and Σ^(2,1)
+  is T ∧ −.
+- (iii) f*Σ^∞X₊ ≃ Σ^∞(X ×_S S′)₊, (f ∘ g)* ≃ g* ∘ f*, and f* ⊣ f_*, with f_♯ ⊣ f* for smooth f.
+- (iv) Σ^∞(X × 𝔸¹)₊ ≃ Σ^∞X₊.
+
+*Needs:* 3.3, 4.1; EnhancedDerivedSheaves §E5:presentability.2 (*tensorInversion*,
+*tensorInversionUniversal*, *presentableTensor*) and §E0.4 (stability).
+
+**Checks.**
+
+- SH(∅) ≃ 0, since H•(∅) ≃ Δ[0].
+- (ℙ¹, ∞) ≃ S¹ ∧ 𝔾_m by 4.1 (i), so Σ^(2,1) and Σ^(1,1) are invertible.
+- f* of a suspension spectrum is the suspension spectrum of the base change, by (iii).
+- Σ^∞(X × 𝔸¹)₊ ≃ Σ^∞X₊, by (iv).
+
+### 6.4 SH(S) as motivic Ω-spectra
+
+Prove:
+
+- (i) SH(S) is equivalent to the ∞-category of Ω-T-spectra in H•(S). The cyclic permutation of T^∧3
+  is homotopic to the identity (4.1 (iv)), so EnhancedDerivedSheaves' *tensorInversion* computes
+  SH(S) as the colimit in PrL of the telescope H•(S) → H•(S) → ⋯ with transitions T ∧ −. Passing to
+  right adjoints, this is the limit in PrR of the tower of Ω_T, which is the ∞-category of Ω-spectra
+  by 6.2 (i) (BH21 §4.1, p. 19).
+- (ii) Under (i), Σ^∞_T corresponds to spectrification composed with F₀. On homotopy categories, the
+  composite of spectrification with (i) is a localization at the stable equivalences, Mathlib's
+  `CategoryTheory.Functor.IsLocalization`; PPR09K Theorem A.30 is the model-categorical form.
+- (iii) T is compact, so Ω_T preserves filtered colimits, and the Σ^(p,q)Σ^∞X₊ for X in Sm_S and p,
+  q ∈ ℤ form a set of compact generators. In particular E ≃ 0 exactly when [Σ^(p,q)Σ^∞X₊, E] = 0 for
+  all p, q and X (Hoy15, Conventions, p. 4).
+- (iv) The homotopy category of SH(S) is triangulated, with shift Σ^(1,0), and carries the induced
+  symmetric monoidal structure (EnhancedDerivedSheaves *stableMonoidal_homotopyCategory*). An object
+  E is compact exactly when Hom(E, −) on the homotopy category preserves coproducts, by
+  EnhancedDerivedSheaves *exact_preservesColimits_iff_coproducts* applied to the mapping spectrum of
+  E.
+
+*Needs:* 4.1, 6.2, 6.3; EnhancedDerivedSheaves §E5:presentability.2 (*tensorInversion*,
+*presentable_limit_right*, *spectra*), §E5:presentability.1 (*compactObjects*,
+*IsCompactlyGenerated*), §E3.3 (stable colimits and compact generation) and §E5:abstract.4
+(*stableMonoidal_homotopyCategory*); Mathlib `CategoryTheory.Functor.IsLocalization`.
+
+**Checks.**
+
+- For S = ∅ both sides of (i) are zero.
+- The Ω-spectrum (∗, ∗, …) corresponds to the zero object.
+- The model-categorical SH(S) of PPR09K Appendix A has an equivalent homotopy category (Rob15
+  Corollary 5.9, p. 101). This comparison is cited, not proved.
+
+### Examples
+
+- Σ^∞_T X₊ for X in Sm_S, and its truncated forms.
+- SH(∅) = 0, the degenerate base.
+
+### Dependencies
+
+- 6.1 uses 3.3, 4.1 and EnhancedDerivedSheaves §§E0.3, E3.2 and E5:presentability.2.
+- 6.2 uses 6.1 and EnhancedDerivedSheaves §§E3.2 and E5:presentability.2.
+- 6.3 uses 3.3, 4.1 and EnhancedDerivedSheaves §§E0.4 and E5:presentability.2.
+- 6.4 uses 4.1, 6.2–6.3, EnhancedDerivedSheaves §§E3.3, E5:abstract.4 and E5:presentability.1–2, and
+  Mathlib localizations.
+
+## Layer 7: Stable homotopy groups, Hopf elements and Λ-localisation
+
+### 7.1 Bigraded homotopy groups and sheaves
+
+The *motivic sphere spectrum* is 𝟙_S = Σ^∞S⁰, the unit of ∧. For E in SH(S), X in Sm_S and a pointed
+motivic space A, define E^(p,q)(X) = [Σ^∞X₊, Σ^(p,q)E] and Ẽ^(p,q)(A) = [Σ^∞A, Σ^(p,q)E]. The
+*bigraded homotopy groups* are π_(p,q)(E) = [Σ^(p,q)𝟙, E]. The *homotopy sheaf* π_(p,q)(E)_* is the
+Nisnevich sheafification on Sm_S of U ↦ [Σ^(p,q)Σ^∞U₊, E] (Hoy15, Conventions, p. 4). For k ∈ ℤ, the
+*k-th line* of E is the ℤ-graded group ⊕_q π_(k+q, q)(E).
+
+Prove:
+
+- (i) π_(p,q)(Σ^(a,b)E) = π_(p−a, q−b)(E), and E^(p,q)(X) = Ẽ^(p+a, q+b)(S^(a,b) ∧ X₊) for a ≥ b ≥
+  0.
+- (ii) π_(p,q) and the homotopy sheaves send finite sums to sums and cofibre sequences to long exact
+  sequences.
+- (iii) 𝟙 ∧ E ≃ E, f*𝟙_S = 𝟙_(S′), and [𝟙, Σ^(p,q)E] = E^(p,q)(S) = π_(−p,−q)(E).
+
+*Needs:* 6.3–6.4; Mathlib `CategoryTheory.presheafToSheaf`.
+
+**Checks.**
+
+- π_(p,q)(Σ^(a,b)E) = π_(p−a, q−b)(E), by (i).
+- Every group of the zero spectrum vanishes, and over S = ∅ every group vanishes.
+- E^(p,q)(S) = π_(−p,−q)(E), by (iii).
+
+### 7.2 Hopf elements
+
+Work first over Spec ℤ and let Σ̃^∞X be the fibre of Σ^∞X₊ → 𝟙 for X with its structure map; for a
+rational point x it is Σ^∞(X, x). Define:
+
+- η ∈ π_(1,1)(𝟙) as the desuspension by Σ^(2,1) of the composite Σ^(3,2)𝟙 ≃ Σ̃^∞(𝔸² ∖ 0) → Σ̃^∞ℙ¹ ≃
+  Σ^(2,1)𝟙. The middle map is induced by the projection h: 𝔸² ∖ 0 → ℙ¹, (x, y) ↦ [x : y], and the
+  outer equivalences are 4.1's fixed identifications. Using Σ̃^∞ removes any choice of base points.
+- ν ∈ π_(3,2)(𝟙) and σ ∈ π_(7,4)(𝟙) as the stable classes of the Hopf constructions on the unit-norm
+  spheres of the split quaternions and split octonions (DI13 Definition 4.7, p. 20). The unit-norm
+  sphere of a split composition algebra of dimension 2m is an affine quadric equivalent to 𝔸^m ∖ 0 ≃
+  S^(2m−1,m), and the Hopf construction on its multiplication lands in π_(2m−1, m). Over ℤ, DI13
+  Remark 4.3 replaces the split complex numbers by ℤ × ℤ, so no 1/2 is needed.
+
+Over any S, η, ν and σ are the images under f* for f: S → Spec ℤ.
+
+Prove:
+
+- (i) η, ν and σ are well defined given the fixed identifications, lie in the stated bidegrees and
+  are compatible with base change.
+- (ii) η equals the stable class of the Hopf construction on the unit-norm sphere of the split
+  complex numbers (DI13 Proposition 4.10, p. 21).
+
+*Needs:* 4.1, 6.3, 7.1; Mathlib `AlgebraicGeometry.AffineSpace`; Tau Ceti
+`TauCeti.AlgebraicGeometry.ProjectiveBundles.projectiveBundle`.
+
+**Checks.**
+
+- The bidegree of η is (3, 2) − (2, 1) = (1, 1).
+- On real points, h restricted to the unit circle is θ ↦ [cos θ : sin θ], the double cover of ℝℙ¹ ≅
+  S¹, of degree ±2. This is an unstable computation on points and uses no realisation functor.
+  Composing with the swap [x : y] ↦ [y : x] changes the sign (Conventions).
+- Over S = ∅ all three classes are zero.
+
+### 7.3 Λ-localisation
+
+Let M ⊆ ℤ_(>0) be a multiplicative set and Λ = ℤ[M⁻¹] ⊆ ℚ. A spectrum E is *Λ-local* when
+multiplication by m is an equivalence of E for every m ∈ M. SH(S)_Λ is the full subcategory of
+Λ-local spectra. It is the subcategory of local objects for the small set of maps m: Σ^(p,q)Σ^∞X₊ →
+Σ^(p,q)Σ^∞X₊, so it is an accessible localization with localization functor L_Λ. Write 𝟙_Λ = L_Λ𝟙
+and E_Λ = L_Λ E (RSO24 §1, where Λ = ℤ[1/c]). For n ≥ 1, the *mod-n Moore spectrum* is E/n =
+cofib(n: E → E).
+
+Prove:
+
+- (i) L_Λ E ≃ E ∧ 𝟙_Λ, and 𝟙_Λ is the sequential colimit of 𝟙 along multiplication by m₁, m₂, … for
+  any sequence (m_i) in M such that every m ∈ M divides m_i m_(i+1) ⋯ m_j for every i and some j ≥
+  i, for example m_i = μ₁ ⋯ μ_i for an enumeration (μ_i) of M.
+- (ii) π_(p,q)(E_Λ) = π_(p,q)(E) ⊗ Λ, and similarly for [Σ^(p,q)Σ^∞X₊, −], since these objects are
+  compact (6.4 (iii)).
+- (iii) (E_Λ)_(Λ′) = E_(ΛΛ′), where ΛΛ′ ⊆ ℚ is the subring generated by Λ and Λ′.
+- (iv) L_Λ commutes with f* and with ∧.
+
+*Needs:* 6.4, 7.1; EnhancedDerivedSheaves §E3.2 (*accessibleLocalization*).
+
+**Checks.**
+
+- π_(p,q)(𝟙_Λ) = π_(p,q)(𝟙) ⊗ Λ.
+- Λ = ℤ gives the identity, and successive localisations compose, by (iii).
+- (𝟙/m)_Λ = 0 for m ∈ M, since m is invertible on 𝟙_Λ.
+
+### Examples
+
+- η, ν and σ over Spec ℤ and their base changes.
+- 𝟙_ℚ, the rationalised sphere, and 𝟙[1/2].
+
+### Dependencies
+
+- 7.1 uses 6.3–6.4 and Mathlib sheafification.
+- 7.2 uses 4.1, 6.3 and 7.1.
+- 7.3 uses 6.4, 7.1 and EnhancedDerivedSheaves §E3.2.
+
+## Layer 8: Ring spectra and orientations
+
+### 8.1 Motivic ring spectra
+
+A *homotopy ring spectrum* over S is a monoid (E, μ: E ∧ E → E, e: 𝟙 → E) in the symmetric monoidal
+homotopy category of SH(S), and it is *commutative* when μ ∘ τ = μ for the symmetry τ (PPR08 §1.1,
+p. 3). An *E_∞-ring spectrum* is a commutative algebra in SH(S), EnhancedDerivedSheaves'
+*commutativeAlgebras*, and an *E₁-ring spectrum* is an associative algebra. A map of homotopy ring
+spectra commutes with μ and e.
+
+Prove:
+
+- (i) For a homotopy ring spectrum E and X in Sm_S, the diagonal of X makes E^(∗,∗)(X) a bigraded
+  ring, and f* is a ring map for every map f of smooth S-schemes. A map of ring spectra induces ring
+  maps.
+- (ii) 𝟙 is a commutative ring spectrum, with unit and multiplication the unit isomorphisms. The
+  underlying homotopy ring spectrum of an E_∞-ring spectrum is commutative.
+- (iii) Base change f* preserves homotopy ring spectra and E_∞-ring spectra.
+
+*Needs:* 6.4, 7.1; EnhancedDerivedSheaves §E5:abstract.2 (*operadicAlgebras*, *commutativeAlgebras*)
+and §E5:abstract.4 (*stableMonoidal_homotopyCategory*).
+
+**Checks.**
+
+- 𝟙 is a commutative ring spectrum, and 𝟙^(∗,∗)(X) is a bigraded ring with ring-map pullbacks.
+- The zero spectrum is a ring spectrum, and its bigraded rings are zero.
+- MR is a commutative algebra, by 11.2. MGL, KGL and KQ are commutative ring spectra by the theorems
+  cited in 10.1–10.3.
+
+### 8.2 Orientations
+
+Let E be a commutative homotopy ring spectrum. Through (ℙ¹, ∞) ≃ S^(2,1), the suspension isomorphism
+identifies Ẽ^(2,1)(ℙ¹, ∞) with E^(0,0)(S); write Σ(1) for the image of the unit. ℙ^∞ is pointed by
+ℙ⁰ and contains ℙ¹ = Gr(1, 2). An *orientation* of E is a class c ∈ Ẽ^(2,1)(ℙ^∞) whose restriction
+to ℙ¹ is Σ(1) (NSO09 §6.2, pp. 16–17). A map of oriented ring spectra is a map of ring spectra
+sending the orientation to the orientation. PPR08 Definition 1.2.1 asks for −Σ(1) instead, and also
+records the equivalent Thom-class form of an orientation (Conventions).
+
+Prove:
+
+- (i) The image of an orientation under a map of commutative homotopy ring spectra is an
+  orientation.
+- (ii) For oriented E and X in Sm_S, every globally generated line bundle L on X is pulled back from
+  O(1) = γ₁ by a map to some ℙ^(N−1) ⊂ ℙ^∞, and c₁^E(L) := (pullback of c) does not depend on the
+  map (PPR08 §2, p. 4): two such maps become A¹-homotopic after linear inclusions into a larger
+  projective space.
+- (iii) If c is an orientation here, then −c is one in PPR08's convention, and the formal group laws
+  are related by F(x, y) ↦ −F(−x, −y).
+
+*Needs:* 4.1, 4.3, 8.1; Tau Ceti `TauCeti.AlgebraicGeometry.InvertibleSheaf.IsGloballyGenerated`.
+
+**Checks.**
+
+- The zero ring spectrum has exactly one orientation, since Σ(1) = 0 there.
+- An oriented E restricts to an oriented cohomology theory E^(2∗,∗) on Sm_k in the sense of 0.1
+  (PPR08 §2, p. 4); for MGL, Levine's comparison sends Ωⁿ(X) to MGL^(2n,n)(X) (Lev02 §6, p. 64).
+  These are cited Checks and the meeting point of the two strands.
+- c_MGL and c_KGL restrict to Σ(1) (10.1 (iii), 10.2 (iii)), and MR is oriented by c_MR (11.2 (iv)).
+  With PPR09K's ring structure, KGL's formal group law is u + v − βuv, matching K₀[β, β⁻¹] of 0.3
+  (cited).
+
+### Examples
+
+- 𝟙 and MR as ring spectra, and MGL, KGL and KQ with their cited ring structures. MGL, KGL and MR as
+  oriented ones.
+
+### Dependencies
+
+- 8.1 uses 6.4, 7.1 and EnhancedDerivedSheaves §§E5:abstract.2 and E5:abstract.4.
+- 8.2 uses 4.1, 4.3, 8.1 and Tau Ceti's globally generated line bundles.
+
+## Layer 9: K-theory and Grothendieck–Witt presheaves
+
+In this layer S is regular, Noetherian and separated of finite Krull dimension, and 9.2 adds 1/2 ∈
+Γ(S, O_S).
+
+### 9.1 The K-theory presheaf
+
+For X in Sm_S, VB_X is PW18 §5's category of big vector bundles on X (pp. 14–15). Its objects are
+vector bundles given on every smooth X-scheme with compatible pullback isomorphisms, so that
+restriction along maps of smooth S-schemes is a strict functor Sm_Sᵒᵖ → categories. K(X) is the
+K-theory space of the exact category VB_X, equivalently of bounded complexes in it with
+quasi-isomorphisms. X ↦ K(X) is a presheaf of spaces, pointed by 0, through EnhancedDerivedSheaves
+§E0.5's coherent nerve. On ℙ¹ = Proj ℤ[x, y], let x be the section of O(1) vanishing exactly at 0 =
+[0 : 1]. The *Bott class* b is the class [O] − [O(−1)] of the Koszul complex O(−1) → O given by x.
+Its restriction to ∞ = [1 : 0] is acyclic.
+
+Prove:
+
+- (i) K(X) is the K-theory space of SchemeKTheoryOperations §2.1's K(X). X is regular, separated and
+  Noetherian, so it has the resolution property, and bounded complexes of vector bundles model
+  perfect complexes (SchemeKTheoryOperations §1.6).
+- (ii) K is a Nisnevich sheaf, since the nonconnective spectrum has Nisnevich descent
+  (SchemeKTheoryOperations §4.12) and Ω^∞ preserves limits. K is A¹-invariant on regular schemes
+  (SchemeKTheoryOperations §5.2). So K lies in H•(S).
+- (iii) Exterior product with the Koszul complex, with the canonical null-homotopy of its acyclic
+  restriction to ∞, is a map b: K → Ω_(ℙ¹,∞)K, where Ω_(ℙ¹,∞)K(X) is the fibre of K(X × ℙ¹) → K(X ×
+  ∞). It is an equivalence by the projective bundle equivalence K(X × ℙ¹) ≃ K(X) ⊕ K(X) on 1 and
+  [O(−1)] (SchemeKTheoryOperations §5.5).
+
+*Needs:* 3.2–3.3, 4.1; SchemeKTheoryOperations §1.6 (global vector-bundle representatives), §2.1
+(connective, nonconnective and coherent theories), §4.12 (distinguished squares and Čech descent),
+§5.2 (regular K-theory and Laurent extension) and §5.5 (the projective bundle equivalence);
+EnhancedDerivedSheaves §E0.5 (coherent nerves and Spaces).
+
+**Checks.**
+
+- K(∅) = ∗, and π₀K(Spec F) = ℤ by rank for a field F.
+- b maps to the class of the point 0 in K₀(ℙ¹), which has Euler characteristic 1, so b ≠ 0.
+- Over a regular base, K ≃ ℤ × Gr(∞, ∞) in H•(S) (SchemeKTheoryOperations §6.9; PPR09K Definition
+  2.1). This is a cited Check.
+
+### 9.2 Grothendieck–Witt presheaves
+
+For X in Sm_S and n ∈ ℤ, GW^[n](X) is the Grothendieck–Witt spectrum of
+GeometryOfNumbersAndQuadraticArithmetic §6.8a and §6.10.1, Schlichting's dg spectrum, applied to
+bounded complexes of big vector bundles with quasi-isomorphisms and the n-shifted duality Hom(−,
+O_X)[n] (Sch17 Definition 9.1, pp. 77–78; PW18 §5). Its negative homotopy groups are triangular Witt
+groups. KO^[n](X) is its infinite loop space, a presheaf of spaces pointed by 0. Let β ∈
+GW^[1]_0(ℙ¹) be Schlichting's class of the symmetric form on the cone of x: O(−1) → O (Sch17 §9, p.
+85).
+
+Prove (owned here):
+
+- (i) *Nisnevich descent.* GW^[n] sends elementary distinguished squares in Sm_S to pullback squares
+  (Sch17 Theorems 9.6 and 9.7, p. 81). The route is localization for Grothendieck–Witt spectra of dg
+  categories (GeometryOfNumbersAndQuadraticArithmetic §6.8a) and Thomason's excision for perfect
+  complexes with support (SchemeKTheoryOperations §4.2).
+- (ii) *Homotopy invariance.* GW^[n](X) → GW^[n](X × 𝔸¹) is an equivalence (Sch17 Theorem 9.8, p.
+  82). The route is Schlichting's: the statement for K-theory (SchemeKTheoryOperations §5.2) and for
+  the triangular Witt groups of regular schemes, combined by Karoubi's fundamental theorem
+  (GeometryOfNumbersAndQuadraticArithmetic §6.10.2).
+- (iii) *Projective line.* (x, y) ↦ p*x + β ∪ p*y is an equivalence GW^[n](X) ⊕ GW^[n−1](X) ≃
+  GW^[n](X × ℙ¹) (Sch17 Theorem 9.10, p. 85). β restricts to zero on the chart containing ∞ through
+  the contractibility of its complex (Sch17 Lemma 9.12, p. 85).
+- (iv) The Bott sequence GW^[n](X) → K(X) → GW^[n+1](X), with forgetful and hyperbolic maps, is a
+  cofibre sequence, and GW^[n+4] ≃ GW^[n]. These specialise GeometryOfNumbersAndQuadraticArithmetic
+  §§6.10.1–6.10.2.
+
+Consequently KO^[n] lies in H•(S), and β ∪ − is an equivalence KO^[n] → Ω_(ℙ¹,∞)KO^[n+1].
+
+*Needs:* 9.1; GeometryOfNumbersAndQuadraticArithmetic §6.4 (Grothendieck–Witt and Witt groups in
+degree zero), §6.8a (derived duality and Poincaré spectra) and §6.10 (periodicity);
+SchemeKTheoryOperations §1.6, §4.2 (the Nisnevich site and excision), §5.2 and §5.5;
+HermitianKTheoryOfPoincareCategories §0.2 and §0.5 for affine X.
+
+**Checks.**
+
+- For a field k of characteristic not 2, GW^[0]_0(k) is the Grothendieck–Witt ring of k, Tau Ceti's
+  `TauCeti.WittGrothendieckRing` (QuadraticFormInvariants §4A).
+- Forgetful after hyperbolic acts on K₀(k) = ℤ by 1 + duality = 2. Hyperbolic after forgetful sends
+  ⟨a⟩ to ⟨1, −1⟩, multiplication by ⟨1⟩ + ⟨−1⟩ on GW(k).
+- GW^[2]_0(k) is the symplectic Grothendieck–Witt group, ℤ through half the rank: every
+  nondegenerate alternating form over k is hyperbolic.
+- On affine X = Spec A, GW^[n](X) agrees with HermitianKTheoryOfPoincareCategories §0.5's shifted
+  genuine Grothendieck–Witt spectrum in nonnegative degrees, through §0.2's flavours.
+- For X = ∅ every spectrum is zero.
+
+### Examples
+
+- K and KO^[n] of fields: K₀ = ℤ, GW^[0]_0 = GW(k), GW^[2]_0 = ℤ.
+- The Bott classes b ∈ K₀(ℙ¹) and β ∈ GW^[1]_0(ℙ¹).
+
+### Dependencies
+
+- 9.1 uses 3.2–3.3, 4.1, SchemeKTheoryOperations §§1.6, 2.1, 4.12, 5.2 and 5.5, and
+  EnhancedDerivedSheaves §E0.5.
+- 9.2 uses 9.1, GeometryOfNumbersAndQuadraticArithmetic §§6.4, 6.8a and 6.10,
+  SchemeKTheoryOperations §§1.6, 4.2, 5.2 and 5.5, HermitianKTheoryOfPoincareCategories §§0.2 and
+  0.5, and QuadraticFormInvariants §4A.
+
+## Layer 10: Algebraic cobordism, K-theory and hermitian K-theory spectra
+
+In 10.2 S is regular, Noetherian and separated of finite Krull dimension, and 10.3 adds 1/2 ∈ Γ(S,
+O_S). For a T-prespectrum E in H•(S), its *image in SH(S)* is its spectrification, read through 6.4
+(i).
+
+### 10.1 The algebraic cobordism spectrum
+
+For n ≥ 0 let γ_n^∨ be the dual of the universal quotient bundle on Gr(n, ∞) (4.3), the tautological
+subbundle of Voevodsky and PPR08 (Conventions). The *Thom prespectrum* has level n equal to
+Th(γ_n^∨) and bonding maps T ∧ Th(γ_n^∨) ≃ Th(γ_n^∨ ⊕ O) → Th(γ_(n+1)^∨), from 4.2 (ii)–(iii) and
+the stabilisation maps of 4.3. MGL is its image in SH(S) (PPR08 §2.1, p. 10). The *unit* e: 𝟙 → MGL
+is the level-0 map, since Th(γ₀^∨) = S⁰. The *Thom class* th_MGL, in the reduced group
+Ẽ^(2,1)(Th(γ₁^∨)) for E = MGL, is the level-1 map Σ^(−2,−1)Σ^∞Th(γ₁^∨) → MGL (PPR08 Example 1.2.3,
+p. 4). z: ℙ^∞ → Th(γ₁^∨) is the zero section.
+
+Prove:
+
+- (i) The image in SH(S) of a T-prespectrum E is the sequential colimit of the Σ^(−2n,−n)Σ^∞E_n
+  along the maps induced by the bonding maps. The route: E is the colimit of the F_n E_n in
+  prespectra (6.1 (ii)), spectrification preserves colimits, and the spectrification of F_n X is
+  Σ^(−2n,−n)Σ^∞X by 6.2 (ii) and 6.4 (ii). So MGL ≃ colim_n Σ^(−2n,−n)Σ^∞Th(γ_n^∨).
+- (ii) th_MGL restricts, along the inclusion T = Th(O) → Th(γ₁^∨) of the fibre over the base point
+  ℙ⁰ = Gr(1, 1), to the T-suspension of the unit. ℙ⁰ is the image of Gr(0, ∞) = S under
+  stabilisation, and at level 0 the bonding map is exactly that fibre inclusion.
+- (iii) z*(th_MGL) lies in the reduced group, since the zero section of a trivial line bundle over a
+  point is null-homotopic. Its restriction to ℙ¹ is −Σ(1) under 4.1's identification (ℙ¹, ∞) ≃ T,
+  which is the identification of PPR08 (Definition 1.2.1 and Example 1.2.3, pp. 3–4). So c_MGL :=
+  −z*(th_MGL) restricts to Σ(1), which is the orientation condition of 8.2.
+
+*Needs:* 4.1–4.3, 6.1–6.4, 7.1, 8.2.
+
+**Checks.**
+
+- Th(γ₀^∨) = S⁰. The direct-sum map Th(γ₀^∨) ∧ Th(γ_n^∨) → Th(γ_n^∨) is the unit isomorphism, which
+  is unit multiplication at the level of Thom spaces (4.3 (ii)).
+- Over the image of Gr(0, ∞) = S under n-fold stabilisation, the n-th Thom space restricts to
+  Th(O^n) = T^∧n, and the composite 𝟙 ≃ Σ^(−2n,−n)Σ^∞T^∧n → MGL is e.
+- On ordinary cohomology, z*(th) of a line bundle L is c₁(L), and c₁(O(−1)) on ℙ¹ is minus the class
+  of a point. This is the sign in (iii).
+- Over S = ∅, MGL = 0.
+- MGL is a commutative ring spectrum. It is the image of PPR08 Definition 2.1.1's commutative
+  symmetric ring spectrum under the comparison of Rob15 Corollary 5.9. It is an E_∞-ring spectrum as
+  the Thom spectrum of the motivic J-homomorphism (BH21 §16.2 and Theorem 16.13). It is very
+  effective (SO12 Theorem 5.7, p. 22). These are cited Checks; the multiplicative structure is not
+  built here.
+
+### 10.2 The algebraic K-theory spectrum
+
+KGL is the T-prespectrum whose every level is the K-theory presheaf K of 9.1. Its adjoint bonding
+maps K → Ω_T K are the Bott map b of 9.1 (iii), read through (ℙ¹, ∞) ≃ T. By 9.1 (iii) it is an
+Ω-spectrum, so by 6.4 (i) it is an object of SH(S) (PPR09K Definition 2.1 and Remark 2.2, p. 5). The
+unit e: 𝟙 → KGL is adjoint to the map S⁰ → K at level 0 that picks [O].
+
+Prove:
+
+- (i) For n ∈ ℤ, i ≥ 0 and X in Sm_S, KGL^(2n−i,n)(X) ≅ K_i(X), naturally in X. For n ≥ 0 this holds
+  because KGL is an Ω-spectrum and K lies in H•(S), so [Σ^∞X₊, Σ^(2n−i,n)KGL] = [S^i ∧ X₊, K] = π_i
+  K(X). For n < 0 use (ii).
+- (ii) Σ^(2,1)KGL ≃ KGL, since shifting the levels of (K, K, …) gives the same Ω-spectrum.
+- (iii) Under (i), the T-suspension of the unit corresponds to b ∈ K₀(ℙ¹). The classes [O] − [O(−1)]
+  = [O] − [γ₁^∨] on the ℙ^N define one class c_KGL in the reduced group Ẽ^(2,1)(ℙ^∞) for E = KGL,
+  which restricts to b = Σ(1) on ℙ¹. The restrictions K_i(ℙ^(N+1)) → K_i(ℙ^N) are surjective by the
+  projective bundle equivalence (SchemeKTheoryOperations §5.5), so no lim¹ term arises.
+
+*Needs:* 6.4, 7.1, 8.2, 9.1; SchemeKTheoryOperations §5.5 (the projective bundle equivalence).
+
+**Checks.**
+
+- KGL^(2n,n)(X) = K₀(X) for every n ∈ ℤ, by (i)–(ii).
+- The unit sends 1 to [O_S] ∈ K₀(S), which is nonzero when S ≠ ∅.
+- PPR09K uses the class [O(−1)] − [O], which is −b. The level maps (−1)ⁿ give an equivalence from
+  (K, K, …) with bonding b to (K, K, …) with bonding −b, since (−1)^(n+1)b = (−b)(−1)ⁿ.
+- Over a regular base, KGL has levels equivalent to ℤ × Gr(∞, ∞) (PPR09K Remark 2.2;
+  SchemeKTheoryOperations §6.9). Its formation commutes with pullback to regular bases (PPR09K
+  Remark 2.5, p. 6), and Σ^∞ℙ^∞₊[β⁻¹] ≃ KGL (BH21 Remark 15.24, p. 90). These are cited Checks.
+- KGL is a commutative ring spectrum, with multiplication inducing the tensor product on K₀ (PPR09K
+  Theorem 3.6 and Corollary 3.8). With this structure c_KGL is an orientation with formal group law
+  u + v − βuv, which matches K₀[β, β⁻¹] of 0.3. These are cited Checks.
+
+### 10.3 The hermitian K-theory spectrum
+
+KQ is the T-prespectrum (KO^[0], KO^[1], KO^[2], …) of 9.2. Its adjoint bonding maps KO^[n] → Ω_T
+KO^[n+1] are β ∪ −, read through (ℙ¹, ∞) ≃ T. By 9.2 it is an Ω-spectrum, so it is an object of
+SH(S). This is PW18's BO (Definition 7.1 and Theorem 7.2, p. 21), whose bonding maps are defined on
+T directly. The unit e: 𝟙 → KQ is adjoint to the map S⁰ → KO^[0] that picks the unit form ⟨1⟩ on O.
+The *forgetful* map F: KQ → KGL and the *hyperbolic* map H: KGL → KQ are levelwise the maps of 9.2
+(iv).
+
+Prove:
+
+- (i) For integers p ≤ 2q and X in Sm_S, KQ^(p,q)(X) ≅ GW^[q]_(2q−p)(X), naturally in X (PW18 §7, p.
+  21). For q < 0, GW^[q] means GW^[q+4m] for any m with q + 4m ≥ 0. For q ≥ 0 this follows from the
+  Ω-spectrum property, as in 10.2 (i), and for q < 0 from (ii).
+- (ii) Σ^(8,4)KQ ≃ KQ. The 4-periodicity GW^[n+4] ≃ GW^[n] of 9.2 (iv) commutes with β ∪ − (PW18
+  Theorem 7.5, p. 21).
+- (iii) F and H are maps of spectra. The underlying complex of β is the Koszul complex defining b,
+  so F(β) = b and F commutes with the bonding maps. H commutes with them by the projection formula
+  H(F(y) ∪ x) = y ∪ H(x), applied with y = β.
+
+*Needs:* 6.4, 7.1, 9.1–9.2, 10.2; GeometryOfNumbersAndQuadraticArithmetic §6.10 (periodicity);
+QuadraticFormInvariants §4A.
+
+**Checks.**
+
+- For a field k of characteristic not 2, π_(0,0)KQ = KQ^(0,0)(k) = GW^[0]_0(k), which is the
+  Grothendieck–Witt ring, Tau Ceti's `TauCeti.WittGrothendieckRing` (QuadraticFormInvariants §4A).
+- The unit sends 1 to ⟨1⟩, and F(e_KQ) = e_KGL, since the underlying bundle of ⟨1⟩ is O.
+- Over such a field, F ∘ H acts on π_(0,0)KGL = K₀(k) = ℤ as multiplication by 2, and H ∘ F acts on
+  GW(k) as multiplication by ⟨1⟩ + ⟨−1⟩ (9.2 Checks).
+- Over S = ∅, KQ = 0.
+- KQ is a commutative ring spectrum with unit ⟨1⟩, inducing the products on Grothendieck–Witt groups
+  (PW18 Theorem 1.5, p. 4). This is a cited Check.
+
+### Examples
+
+- MGL over any Noetherian base of finite Krull dimension, with its Thom class and c_MGL.
+- KGL and KQ over Spec ℤ[1/2], and over fields of characteristic not 2.
+
+### Dependencies
+
+- 10.1 uses 4.1–4.3, 6.1–6.4, 7.1 and 8.2.
+- 10.2 uses 6.4, 7.1, 8.2, 9.1 and SchemeKTheoryOperations §5.5.
+- 10.3 uses 6.4, 7.1, 9.1–9.2, 10.2, GeometryOfNumbersAndQuadraticArithmetic §6.10 and
+  QuadraticFormInvariants §4A.
+
+## Layer 11: Big motives, the motive functor and motivic cohomology
+
+In this layer k is a perfect field and R is a commutative ring. The gap big-DM-enhancement supplies
+the following data for MotivesAndAlgebraicCycles Layer 4:
+
+- an ∞-categorical DM_eff^∞(k, R), presentably symmetric monoidal, whose homotopy category is §4.6's
+  unbounded DM_eff(k, R);
+- a colimit-preserving symmetric monoidal functor M^eff: H•(k) → DM_eff^∞(k, R) with X₊ ↦ M(X), the
+  image of R_tr(X);
+- change of coefficients along ring maps R → R′, compatible with M^eff.
+
+### 11.1 Big Voevodsky motives and the motive functor
+
+DM(k, R) is the *tensorInversion* of R(1)[2] = M^eff(T) in DM_eff^∞(k, R) (CD19 §11.1). The cyclic
+permutation of R(1)[2]^⊗3 is the identity, by MotivesAndAlgebraicCycles §4.11. The *motive functor*
+M: SH(k) → DM(k, R) is the colimit-preserving symmetric monoidal functor induced by
+*tensorInversionUniversal* from H•(k) → DM_eff^∞(k, R) → DM(k, R), since M^eff(T) becomes
+invertible. Its right adjoint is γ^* (CD19 §11.2.c).
+
+Prove:
+
+- (i) M(Σ^∞X₊) ≃ M(X), M(T) ≃ R(1)[2], M(𝔾_m) ≃ R(1)[1] for the pointed 𝔾_m, and M(Σ^(p,q)E) ≃
+  M(E)(q)[p].
+- (ii) DM_eff^∞(k, R) → DM(k, R) is fully faithful. Tensoring with R(1)[2] is fully faithful
+  (MotivesAndAlgebraicCycles §4.9), so the telescope formula of *tensorInversion* applies. The
+  compact objects of DM(k, R) have as homotopy category §4.11's DM_gm(k, R), compatibly with M(X)
+  and with twists.
+- (iii) γ^* is lax symmetric monoidal (EnhancedDerivedSheaves §E5:abstract.3, relative adjunctions).
+
+*Needs:* 6.3–6.4, 7.1; gap big-DM-enhancement; MotivesAndAlgebraicCycles §4.6, §4.9, §4.11 and
+§4.12; EnhancedDerivedSheaves §E5:presentability.2 (*tensorInversion*, *tensorInversionUniversal*),
+§E5:presentability.1 (*compactObjects*) and §E5:abstract.3 (relative adjunctions).
+
+**Checks.**
+
+- M(Σ^∞X₊) = M(X), M(𝟙) = R and M(T) = R(1)[2].
+- M(Σ^∞𝔾_m) ≃ R ⊕ R(1)[1] (MotivesAndAlgebraicCycles §4.12).
+- For R = 0, DM(k, R) = 0.
+
+### 11.2 Motivic Eilenberg–MacLane spectra
+
+MR := γ^*(R(0)), where R(0) = R is the unit of DM(k, R) (CD19 §11.2.c). *Motivic cohomology* is
+H^(p,q)(X; R) := MR^(p,q)(X).
+
+Prove:
+
+- (i) MR is a commutative algebra in SH(k). It is the image of the unit, a commutative algebra,
+  under the lax symmetric monoidal γ^*.
+- (ii) H^(p,q)(X; R) ≅ Hom_DM(M(X), R(q)[p]), naturally in X, by adjunction and 11.1 (i). For q ≥ 0
+  this is §4.6's Hom_(DM_eff)(M(X), R(q)[p]), by 11.1 (ii).
+- (iii) A ring map R → R′ induces a map of commutative algebras MR → MR′, through change of
+  coefficients and its right adjoint.
+- (iv) H̃^(2,1)(ℙ^∞; R) → H̃^(2,1)(ℙ¹; R) ≅ R is bijective. The reduced motive of ℙ^N is ⊕_(1≤i≤N)
+  R(i)[2i] (MotivesAndAlgebraicCycles §4.12), and Hom(R(i)[2i], R(1)[2+s]) = 0 for i ≥ 2 and every
+  s, by cancellation and the vanishing of the reduced Nisnevich cohomology of 𝔾_m^∧j, for j ≥ 1,
+  with constant coefficients. So the restrictions are eventually bijective and no lim¹ term arises.
+  c_MR, the preimage of Σ(1), is an orientation of MR.
+
+*Needs:* 8.1–8.2, 11.1; MotivesAndAlgebraicCycles §4.4 (effective Tate complexes), §4.6 (Nisnevich
+hypercohomology of local complexes), §4.9 (cancellation) and §4.12 (projective space);
+EnhancedDerivedSheaves §E5:abstract.2 (*commutativeAlgebras*).
+
+**Checks.**
+
+- H^(2q,q)(X; ℤ) ≅ CH^q(X) for X smooth over k and q ≥ 0 (MotivesAndAlgebraicCycles §4.18: CH^b(X) ⊗
+  R ≃ Hom(M(X), R(b)[2b])).
+- H^(p,0)(Spec k; R) is R for p = 0 and zero otherwise, since R(0) ≃ R (§4.4) and Nisnevich
+  cohomology of a field point vanishes in nonzero degrees (§4.6).
+- ℤ → ℤ/ℓ induces Mℤ → Mℤ/ℓ, and for R = 0, MR = 0.
+- c_MR restricts on each ℙ^N to the class of a hyperplane in CH¹(ℙ^N) ⊗ R. MR with c_MR has the
+  additive formal group law (NSO09 §10, p. 38, cited).
+- Voevodsky's level model of MR, with levels R_tr((ℙ¹)^∧n), is recorded through CD19 §11.2.c and is
+  not used.
+
+### Examples
+
+- Mℤ, Mℤ/ℓ and Mℚ over a perfect field.
+- M(Σ^∞ℙ^n₊) ≃ ⊕_(0≤i≤n) R(i)[2i].
+
+### Dependencies
+
+- 11.1 uses 6.3–6.4, 7.1, the gap big-DM-enhancement, MotivesAndAlgebraicCycles §§4.6, 4.9, 4.11 and
+  4.12, and EnhancedDerivedSheaves §§E5:abstract.3 and E5:presentability.1–2.
+- 11.2 uses 8.1–8.2, 11.1, MotivesAndAlgebraicCycles §§4.4, 4.6, 4.9 and 4.12, and
+  EnhancedDerivedSheaves §E5:abstract.2.
+
+## Layer 12: The homotopy t-structure, slices and very effective spectra
+
+In 12.1–12.3, S is a Noetherian scheme of finite Krull dimension. In 12.4 it is moreover regular and
+separated, with 1/2 ∈ Γ(S, O_S). "Generated" means generated under colimits and extensions. The gap
+generated-t-structure supplies the following for a small set G in a presentable stable ∞-category C:
+the full subcategory C⟨G⟩ generated by G is presentable, its inclusion has a right adjoint, and C⟨G⟩
+is the connective part of a t-structure. Hoy15 §2.1 (p. 4) derives this for SH(S) from Lurie's
+Higher Algebra, Proposition 1.4.4.11. When G is closed under desuspension, C⟨G⟩ is the localizing
+subcategory generated by G.
+
+### 12.1 The homotopy t-structure
+
+SH(S)_(≥0) is the full subcategory generated by the Σ^(p,q)Σ^∞X₊ with X in Sm_S and p − q ≥ 0 (Hoy15
+§2.1, p. 4). SH(S)_(≥n) = Σ^(n,0)SH(S)_(≥0), and SH(S)_(≤n) is the right orthogonal of SH(S)_(≥n+1).
+τ_(≥n) and τ_(≤n) are the truncations, and E is *connective* when E ∈ SH(S)_(≥0).
+
+Prove:
+
+- (i) (SH(S)_(≥0), SH(S)_(≤0)) is a t-structure, and on the homotopy category it is Mathlib's
+  `CategoryTheory.Triangulated.TStructure`.
+- (ii) E ∈ SH(S)_(≤−1) exactly when [Σ^(a,b)Σ^∞X₊, E] = 0 for all X in Sm_S and all a, b with a − b
+  ≥ 0.
+- (iii) SH(S)_(≥0) is closed under ∧ and under Σ^(p,q) for p − q ≥ 0, of either sign of q.
+  SH(S)_(≤−1) is closed under filtered colimits, since the generators are compact (6.4 (iii)), so
+  τ_(≥0) and τ_(≤0) commute with filtered colimits (Hoy15 Lemma 2.1, p. 4).
+- (iv) For f: S′ → S, f* preserves connective spectra. For smooth f, f* is t-exact, since its left
+  adjoint f_♯ preserves the generators (Hoy15 Lemma 2.2, pp. 4–5).
+
+*Needs:* 6.3–6.4, 7.1; gap generated-t-structure; Mathlib `CategoryTheory.Triangulated.TStructure`.
+
+**Checks.**
+
+- 𝟙 and Σ^∞X₊ are connective, and τ_(≥0)E → E is an equivalence for connective E.
+- Σ^(1,1)𝟙 = Σ^∞𝔾_m is connective, and so is Σ^(−1,−1)𝟙.
+- Over S = ∅ both halves are zero.
+- Over a field, E is connective exactly when π_(s,w)(E)_* = 0 for s − w < 0, and the heart is the
+  category of homotopy modules (Hoy15 Theorem 2.3 and Corollary 2.4). These are cited Checks, not
+  definitions.
+
+### 12.2 Effective spectra and the slice filtration
+
+SH(S)^eff is the full subcategory generated by the Σ^(p,0)Σ^∞X₊ with X in Sm_S and p ∈ ℤ, the
+localizing subcategory these generate (Voe02 §2, p. 373). For q ∈ ℤ, the inclusion of
+Σ^(2q,q)SH(S)^eff has a right adjoint. The *q-th effective cover* f_q E → E is its counit. Then
+f_(q+1)E → f_q E is the induced map, and the *q-th slice* is s_q E := cofib(f_(q+1)E → f_q E) (Voe02
+§1, p. 371; SO12 §5).
+
+Prove:
+
+- (i) Σ^(2,1)SH(S)^eff ⊆ SH(S)^eff. Indeed Σ^(2,1)Σ^∞X₊ = Σ^(1,0)Σ^∞(𝔾_m ∧ X₊), and Σ^∞(𝔾_m × X)₊ ≃
+  Σ^∞X₊ ⊕ Σ^∞(𝔾_m ∧ X₊), split by the unit section of 𝔾_m. So the subcategories Σ^(2q,q)SH(S)^eff
+  decrease in q, and the maps f_(q+1)E → f_q E exist.
+- (ii) f_q(Σ^(2,1)E) ≃ Σ^(2,1)f_(q−1)E and s_q(Σ^(2,1)E) ≃ Σ^(2,1)s_(q−1)E, since Σ^(2,1) carries
+  Σ^(2q−2,q−1)SH(S)^eff onto Σ^(2q,q)SH(S)^eff.
+- (iii) f_q E ≃ E for E in Σ^(2q,q)SH(S)^eff. f_q and s_q are exact and preserve colimits, because
+  the generators are compact.
+
+*Needs:* 6.3–6.4, 7.1, 12.1; gap generated-t-structure; EnhancedDerivedSheaves §E5:presentability.1
+(*compactObjects*, *IsCompactlyGenerated*).
+
+**Checks.**
+
+- f₀Σ^∞X₊ = Σ^∞X₊.
+- f_q(Σ^(2,1)E) = Σ^(2,1)f_(q−1)E.
+- An effective E has f_q E = E for q ≤ 0, by (i) and (iii).
+- s_q(0) = 0, and s_q E = 0 for E in Σ^(2q+2,q+1)SH(S)^eff.
+- Over a perfect field, SH(k)^eff carries an effective homotopy t-structure (Bac17 §3, Proposition
+  4). This is a cited Check.
+
+### 12.3 Very effective spectra
+
+SH(S)^veff is the full subcategory generated by the Σ^∞X₊ with X in Sm_S (SO12 Definition 5.5, p.
+21). The *very effective cover* f̃₀E → E is the counit of the right adjoint of its inclusion.
+
+Prove:
+
+- (i) SH(S)^veff is closed under Σ^(1,0), Σ^(2,1) and ∧ (SO12 Lemma 5.6, p. 22). It contains 𝟙 and
+  lies in SH(S)^eff ∩ SH(S)_(≥0).
+- (ii) Map(A, f̃₀E) → Map(A, E) is an equivalence for very effective A. f̃₀E ≃ E for very effective
+  E, and f̃₀ commutes with filtered colimits, since the generators are compact.
+- (iii) If E is a homotopy ring spectrum, f̃₀E carries a unique homotopy ring structure for which
+  f̃₀E → E is a map of ring spectra. Indeed f̃₀E ∧ f̃₀E and 𝟙 are very effective, so the
+  multiplication and unit factor uniquely through f̃₀E by (ii).
+
+*Needs:* 8.1, 12.1–12.2; gap generated-t-structure.
+
+**Checks.**
+
+- 𝟙 is very effective, and so is Σ^(2,1)E for very effective E.
+- SH(S)^veff ⊆ SH(S)_(≥0), from the generators.
+- f̃₀E = E for very effective E.
+- Over a field k, Σ^(−1,0)𝟙 is not very effective. π_(−1,0)(Σ^(−1,0)𝟙) = π_(0,0)(𝟙) is nonzero,
+  because the unit 𝟙 → KGL sends 1 to [O] ≠ 0 in K₀(k) (10.2). Connective spectra over a field have
+  π_(s,w) = 0 for s − w < 0 (Hoy15 Theorem 2.3). This is a cited-theorem Check, and it shows that
+  SH(S)^veff is not triangulated.
+- Over a perfect field, SH(k)^veff = SH(k)^eff ∩ SH(k)_(≥0) and f̃₀E ≃ f₀(τ_(≥0)E) (Bac17
+  Proposition 4; ARO20 Remark 2.2, p. 4). MGL is very effective (SO12 Theorem 5.7). These are cited
+  Checks.
+
+### 12.4 Very effective hermitian K-theory
+
+kq := f̃₀KQ, with its cover map kq → KQ (ARO20 Definition 2.1, p. 3). For a multiplicative set M ⊆
+ℤ_(>0) and Λ = ℤ[M⁻¹], kq_Λ := kq ∧ 𝟙_Λ (7.3).
+
+Prove:
+
+- (i) [A, kq] → [A, KQ] is bijective for very effective A, by 12.3 (ii). In particular [𝟙, kq] = [𝟙,
+  KQ].
+- (ii) With the ring structure of KQ cited in 10.3, kq is a homotopy ring spectrum and kq → KQ is a
+  ring map, by 12.3 (iii).
+- (iii) kq_Λ is very effective and kq_Λ ≃ f̃₀(KQ_Λ). 𝟙_Λ is a sequential colimit of copies of 𝟙 (7.3
+  (i)), and f̃₀ commutes with filtered colimits (12.3 (ii)).
+
+*Needs:* 7.3, 10.3, 12.3.
+
+**Checks.**
+
+- Hom(𝟙, kq) ≅ Hom(𝟙, KQ).
+- π_(0,0)kq = GW(k) for a field k of characteristic not 2, by (i) and 10.3.
+- Hom(E, kq) → Hom(E, KQ) is bijective for every very effective E.
+- ARO20's hypothesis (1.6), that S is essentially smooth over a Dedekind domain, is imposed only for
+  ARO20's theorems, not for the definition (ARO20 p. 3).
+- Over S = ∅, kq = 0.
+
+### Examples
+
+- kq and kq[1/2] over Spec ℤ[1/2] and over fields of characteristic not 2.
+- The slice tower of 𝟙, and the slices of Σ^(2q,q)Σ^∞X₊.
+
+### Dependencies
+
+- 12.1 uses 6.3–6.4, 7.1, the gap generated-t-structure and Mathlib t-structures.
+- 12.2 uses 6.3–6.4, 7.1, 12.1, the gap generated-t-structure and EnhancedDerivedSheaves
+  §E5:presentability.1.
+- 12.3 uses 8.1, 12.1–12.2 and the gap generated-t-structure.
+- 12.4 uses 7.3, 10.3 and 12.3.
+
+## Downstream consumers
+
+- The second stable homotopy groups of motivic spheres (RSO24 §§1–3) use bigraded homotopy groups,
+  η, Λ-localisation, the homotopy t-structure, slices, very effective spectra and kq (7.1–7.3,
+  12.1–12.4), with Λ = ℤ[1/c].
+- Isotropic and numerical equivalence for Morava K-theories (Vis24 §§2–3) uses oriented theories
+  with localisation, free theories, BP, P(m), K(p, m) and the numerical quotient (0.1–2.2).
+- The Balmer spectrum of SH(k) (DV25 §2 and Theorem 1.1) uses oriented theories, SH(k) and MGL (0.1,
+  6.3, 10.1).
+- Suslin's cancellation conjecture in the smooth case (Fas25, Introduction) and the rationality
+  problem for low-degree hypersurfaces (LS25, Introduction and Theorem 1.1) use A¹-homotopy sheaves
+  and A¹-connected varieties (5.1–5.2).
+- The Conner–Floyd isomorphism for algebraic K-theory (AHI25 §§6–7) works in non-A¹-invariant
+  motivic spectra. Its A¹-invariant shadow is MGL, KGL and their orientations (8.2, 10.1–10.2).
+- Future roadmaps on isotropic motives, motivic stable stems, the A¹-algebraic topology of vector
+  bundles and the motivic Hopkins–Morel theorem would cite Layers 3–12.
+
+## Scope and ownership
+
+**Owned here.** Every notion of Layers 0–12 at the generality stated. In particular:
+
+- oriented cohomology theories on Sm_k over any field, their formal group laws, theories with
+  localisation and the degree pairing;
+- algebraic cobordism by generators and relations, free theories, BP, P(m), P{m} and K(p, m);
+- motivic spaces and pointed motivic spaces over a Noetherian base of finite Krull dimension, with
+  the space-valued Nisnevich descent criterion;
+- spheres, Thom spaces and infinite Grassmannians over any such base;
+- A¹-homotopy sheaves, A¹-connected and A¹-rigid schemes;
+- T-prespectra, Ω-spectra, stable equivalences and SH(S), with Σ^(p,q), base change and compact
+  generation;
+- bigraded homotopy groups and sheaves, η, ν, σ and Λ-localisation;
+- homotopy ring spectra and orientations, in the sign convention of 8.2;
+- the K-theory and Grothendieck–Witt presheaves of big vector bundles, with Nisnevich descent,
+  homotopy invariance and the projective-line theorem for Grothendieck–Witt spectra of schemes;
+- MGL with its Thom class, KGL and KQ as Ω-spectra, and the maps F and H;
+- the motive functor SH(k) → DM(k, R) and MR;
+- the homotopy t-structure, effective covers, slices, very effective covers and kq.
+
+**Narrower or neighbouring forms elsewhere.**
+
+- SchemeKTheoryOperations §6.9 builds H•(S) and ℤ × Gr over a regular base. 3.2 and 4.3 are the
+  general forms, and agree with §6.9 in Checks.
+- SchemeKTheoryOperations §4.12 proves Čech descent for presheaves of spectra on distinguished
+  squares. 3.1 (ii) owns the criterion for presheaves of spaces.
+- MotivesAndAlgebraicCycles §0.5 treats numerical equivalence for Chow groups. 0.5 is the version
+  for any oriented theory and agrees with §0.5 for CH* in a Check.
+- MotivesAndAlgebraicCycles Layer 4 owns finite correspondences, DM_eff(k, R) as a triangulated
+  category, cancellation and DM_gm(k, R). Layer 11 consumes them.
+- GeometryOfNumbersAndQuadraticArithmetic §§6.8a and 6.10 own Grothendieck–Witt spectra of dg
+  categories with duality. HermitianKTheoryOfPoincareCategories §§0.2 and 0.5 own the affine forms.
+  9.2 specialises them to schemes and owns the geometric theorems.
+- BordismFormalGroups owns the Lazard ring, p-typical laws and invariant ideals. Layers 0 and 2 use
+  them through Tau Ceti's formal group laws.
+
+**Not stated.** None of these is stated here:
+
+- the multiplicative structures of MGL, KGL and KQ: commutative ring spectra, E_∞ refinements and
+  normed structures. They are cited in 10.1–10.3, and a Part II owns them;
+- universality of Ω* and of MGL, the Hopkins–Morel theorem, Levine's comparison Ω* ≅ MGL^(2∗,∗),
+  representability of K-theory by ℤ × Gr, and Morel's description of the homotopy t-structure over a
+  field;
+- symmetric T-spectra, model-categorical motivic homotopy theory and the comparison theorems between
+  the two settings;
+- complex and real realisation functors;
+- motivic spectra without A¹-invariance, and isotropic motivic categories.
+
+These are cited where the text uses them.
+
+## Exact supplier contracts
+
+### From Mathlib
+
+- `FormalGroup` (`Mathlib/RingTheory/FormalGroup/Basic.lean:57`), `FormalGroup.IsComm`
+  (`Mathlib/RingTheory/FormalGroup/Basic.lean:75`) and `FormalGroup.map`
+  (`Mathlib/RingTheory/FormalGroup/Basic.lean:185`): formal group laws, commutativity and base
+  change (0.2, 2.1).
+- `PowerSeries` (`Mathlib/RingTheory/PowerSeries/Basic.lean:56`): power series for the formal group
+  law (0.2).
+- `GradedRing` (`Mathlib/RingTheory/GradedAlgebra/Basic.lean:65`): graded coefficient rings (0.1).
+- `AlgebraicGeometry.Smooth` (`Mathlib/AlgebraicGeometry/Morphisms/Smooth.lean:58`),
+  `AlgebraicGeometry.IsSeparated` (`Mathlib/AlgebraicGeometry/Morphisms/Separated.lean:44`) and
+  `AlgebraicGeometry.LocallyOfFiniteType`
+  (`Mathlib/AlgebraicGeometry/Morphisms/FiniteType.lean:45`): the objects of Sm_k and Sm_S (0.1,
+  3.1).
+- `AlgebraicGeometry.AffineSpace` (`Mathlib/AlgebraicGeometry/AffineSpace.lean:42`): 𝔸ⁿ (4.1, 7.2).
+- `CategoryTheory.Functor.inducedTopology` (`Mathlib/CategoryTheory/Sites/InducedTopology.lean:50`):
+  the topology on Sm_S induced from the big Nisnevich site (3.1).
+- `CategoryTheory.presheafToSheaf` (`Mathlib/CategoryTheory/Sites/Sheafification.lean:76`):
+  sheafification of homotopy presheaves (5.1, 7.1).
+- `SSet.Quasicategory` (`Mathlib/AlgebraicTopology/Quasicategory/Basic.lean:40`): ∞-categories
+  (Conventions).
+- `CategoryTheory.Functor.IsLocalization` (`Mathlib/CategoryTheory/Localization/Predicate.lean:53`):
+  the homotopy category of SH(S) as a localization at stable equivalences (6.4).
+- `CategoryTheory.Triangulated.TStructure`
+  (`Mathlib/CategoryTheory/Triangulated/TStructure/Basic.lean:54`): the homotopy t-structure on the
+  homotopy category (12.1).
+
+### From Tau Ceti
+
+- `TauCeti.LazardRing` (`TauCeti/RingTheory/FormalGroup/LazardRing/Basic.lean:212`),
+  `TauCeti.LazardRing.formalGroup` (`TauCeti/RingTheory/FormalGroup/LazardRing/Basic.lean:233`),
+  `TauCeti.LazardRing.lift` (`TauCeti/RingTheory/FormalGroup/LazardRing/Basic.lean:291`) and
+  `TauCeti.LazardRing.grading` (`TauCeti/RingTheory/FormalGroup/LazardRing/Basic.lean:375`): the
+  Lazard ring, its universal law, its classifying bijection and its grading (0.2, 1.1, 2.1).
+- `TauCeti.LazardRing.isPrime_heightIdeal`
+  (`TauCeti/RingTheory/FormalGroup/LazardRing/HeightIdeal.lean:474`), `FormalGroup.heightIdeal`
+  (`TauCeti/RingTheory/FormalGroup/Height/Ideal.lean:114`), `FormalGroup.heightIdeal_zero`
+  (`TauCeti/RingTheory/FormalGroup/Height/Ideal.lean:148`) and `FormalGroup.IsPTypical`
+  (`TauCeti/RingTheory/FormalGroup/Typical.lean:101`): height ideals and p-typical laws (2.1).
+- `TauCeti.AlgebraicGeometry.Chow.ChowGroup` (`TauCeti/AlgebraicGeometry/Chow/Basic.lean:367`),
+  `TauCeti.AlgebraicGeometry.Chow.ChowGroup.equivIntOfUnique`
+  (`TauCeti/AlgebraicGeometry/Chow/Basic.lean:441`),
+  `TauCeti.AlgebraicGeometry.Chow.ChowGroup.degree`
+  (`TauCeti/AlgebraicGeometry/Chow/Degree.lean:91`),
+  `TauCeti.AlgebraicGeometry.Chow.ChowGroup.restrict_surjective`
+  (`TauCeti/AlgebraicGeometry/Chow/Localization.lean:258`) and
+  `TauCeti.AlgebraicGeometry.Chow.ChowGroup.exact_pushforward_restrict`
+  (`TauCeti/AlgebraicGeometry/Chow/Localization.lean:272`): Chow groups, degree and the localisation
+  sequence (0.3–0.4, 1.1).
+- `TauCeti.AlgebraicGeometry.ProjectiveBundles.projectiveBundle`
+  (`TauCeti/AlgebraicGeometry/ProjectiveBundle/Basic.lean:76`): projective bundles in the quotient
+  convention (0.1, 4.3, 7.2).
+- `TauCeti.AlgebraicGeometry.IsProjective`
+  (`TauCeti/AlgebraicGeometry/Morphisms/Projective.lean:37`): projective morphisms (0.1).
+- `TauCeti.AlgebraicGeometry.InvertibleSheaf`
+  (`TauCeti/AlgebraicGeometry/LineBundle/Basic.lean:170`) and
+  `TauCeti.AlgebraicGeometry.InvertibleSheaf.IsGloballyGenerated`
+  (`TauCeti/AlgebraicGeometry/LineBundle/GlobalGeneration/Basic.lean:192`): line bundles and global
+  generation (0.1–0.2, 8.2).
+- `AlgebraicGeometry.Scheme.Modules.exists_generatingSections_tensor_of_isAmple`
+  (`TauCeti/AlgebraicGeometry/LineBundle/GlobalGeneration/Ample.lean:185`): Serre's theorem for an
+  ample line bundle (0.2).
+- `TauCeti.AlgebraicGeometry.Scheme.nisnevichTopology`
+  (`TauCeti/AlgebraicGeometry/Sites/Nisnevich/Basic.lean:230`),
+  `TauCeti.AlgebraicGeometry.Scheme.IsNisnevichCovering`
+  (`TauCeti/AlgebraicGeometry/Sites/Nisnevich/Basic.lean:76`) and
+  `TauCeti.AlgebraicGeometry.Scheme.nisnevichTopology_subcanonical`
+  (`TauCeti/AlgebraicGeometry/Sites/Nisnevich/Basic.lean:251`): the Nisnevich topology (3.1, 5.2).
+- `TauCeti.GroupScheme.Gm` (`TauCeti/AlgebraicGeometry/GroupScheme/MultiplicativeGroup.lean:53`):
+  𝔾_m (4.1, 5.2).
+- `Module.Grassmannian.scheme` (`TauCeti/AlgebraicGeometry/Grassmannian/Basic.lean:165`) and
+  `AlgebraicGeometry.Scheme.Modules.grassmannian`
+  (`TauCeti/AlgebraicGeometry/Grassmannian/Relative/Basic.lean:263`): Grassmannians of quotients
+  (4.3).
+- `SSet.coslice` (`TauCeti/AlgebraicTopology/SimplicialSet/Coslice.lean:134`): pointed objects as
+  objects under the point (3.3).
+- `TauCeti.WittGrothendieckRing` (`TauCeti/LinearAlgebra/QuadraticForm/Witt/Ring.lean:112`): GW(k)
+  (9.2, 10.3, 12.4).
+
+### From TauCetiRoadmap.EnhancedDerivedSheaves
+
+- §E0.3 (functor quasicategories, full subcategories, cores and localizations): functor categories
+  and localizations (3.2, 6.1).
+- §E0.4 (limits, colimits and stability): stability of SH(S) (6.3).
+- §E0.5 (coherent nerves, Cat∞ and Spaces): Spaces and the coherent nerve of the K-theory presheaf
+  (3.2, 9.1).
+- §E0.8 (filtered diagrams, accessibility and presentability): *presheaf_isPresentable*,
+  *isPresentable_iff_accessibleLocalization* and the change of universe (Conventions, 3.2).
+- §E2.7 (sheaves of spaces): *spaceSheaves* and truncations (3.1–3.2, 5.1).
+- §E3.2 (representability, adjoints and localizations): *accessibleLocalization*,
+  *localization_mapEquiv* and *adjointFunctorTheorem* (3.2–3.3, 6.1–6.2, 7.3).
+- §E3.3 (stable colimits and compact generation): *exact_preservesColimits_iff_coproducts* (6.4).
+- §E5:abstract.2 (algebras, modules and the monoidal envelope): *operadicAlgebras* and
+  *commutativeAlgebras* (8.1, 11.2).
+- §E5:abstract.3 (monoidal localizations and coCartesian families): monoidal localizations and lax
+  monoidal right adjoints (3.2, 11.1).
+- §E5:abstract.4 (stable monoidal structures): *stableMonoidal_homotopyCategory* (6.4, 8.1).
+- §E5:presentability.1 (compact generation and Ind-completion): *compactObjects* and
+  *IsCompactlyGenerated* (3.2, 6.4, 11.1, 12.2).
+- §E5:presentability.2 (presentable categories, their limits and spectra): *PrL*, *PrR*,
+  *presentable_limit_right*, *spectra*, *presentableTensor*, *tensorInversion* and
+  *tensorInversionUniversal* (3.3, 6.1–6.4, 11.1).
+
+### From TauCetiRoadmap.SchemeAndStackFoundations
+
+- §2.12 (Nisnevich coverings and the Nisnevich topology) and §2.13 (elementary distinguished
+  squares, Mayer–Vietoris and the sheaf criterion): the site and its squares (3.1–3.2, 4.1).
+- §4.14 (Hilbert and Quot schemes): Grassmannians as Quot schemes (4.3).
+- §§5.1–5.7 and §5.13 (Chow groups, proper push-forward and flat pullback, the first Chern class,
+  projective bundles, refined Gysin maps, intersection products, K₀ and G₀, homotopy invariance for
+  vector bundles): the oriented theories CH* and K₀[β, β⁻¹] (0.3, 1.1).
+
+### From TauCetiRoadmap.AlgebraicVectorBundles
+
+- §4.2 (relative Spec as a right adjoint): vector bundles as linear schemes (0.1, 4.2).
+
+### From TauCetiRoadmap.BordismFormalGroups
+
+- §1.2 (Lazard ring, cocycle lemma and Hopf algebroid) and §1.3 (invariant differential, logarithm
+  and exponential): universality of the Lazard ring and Mishchenko's series (0.2, 1.1).
+- §1.5 (height and Lazard's classification): the universal p-typical law and Araki's generators
+  (2.1).
+- §5.1 (invariant prime ideals): I_n and I_∞ (2.1).
+
+### From TauCetiRoadmap.SchemeKTheoryOperations
+
+- §1.6 (global vector-bundle representatives): the resolution property and complexes of vector
+  bundles (9.1–9.2).
+- §2.1 (connective, nonconnective and coherent theories): K(X) (9.1).
+- §4.2 (the Nisnevich site and excision): excision for perfect complexes with support (9.2).
+- §4.12 (distinguished squares and Čech descent): Nisnevich descent of K-theory (9.1). 3.1 (ii) runs
+  the same argument for presheaves of spaces and does not consume it.
+- §5.2 (regular K-theory and Laurent extension): A¹-invariance of K on regular schemes (0.3,
+  9.1–9.2).
+- §5.5 (the projective bundle equivalence): the Bott map, the projective-line theorem and
+  surjectivity of restrictions (0.3, 9.1–9.2, 10.2).
+- §6.9 (scheme and finite-coefficient weight decompositions): the regular-base H•(S) and ℤ × Gr, for
+  comparison Checks (3.2, 4.3, 9.1, 10.2).
+
+### From TauCetiRoadmap.GeometryOfNumbersAndQuadraticArithmetic
+
+- §6.4 (Grothendieck–Witt and Witt groups in degree zero): GW in degree zero (9.2).
+- §6.8a (derived duality and Poincaré spectra): Grothendieck–Witt spectra of dg categories with
+  duality and localization (9.2).
+- §6.10 (periodicity and finite-field comparisons): the Bott sequence and 4-periodicity (9.2, 10.3).
+
+### From TauCetiRoadmap.HermitianKTheoryOfPoincareCategories
+
+- §0.2 (flavoured Grothendieck–Witt and L-spectra of a ring) and §0.5 (shifted genuine
+  Grothendieck–Witt spectra and symplectic forms): the affine comparison (9.2).
+
+### From TauCetiRoadmap.QuadraticFormInvariants
+
+- §4A (the Witt–Grothendieck ring and the Witt ring): GW(k) (9.2, 10.3, 12.4).
+
+### From TauCetiRoadmap.MotivesAndAlgebraicCycles
+
+- §0.5 (adequate and numerical relations): numerical equivalence for CH* (0.5).
+- §4.4 (Suslin complexes and effective Tate complexes): R(0) ≃ R and the Tate objects (11.2).
+- §4.6 (effective localization, derived tensor and the ambient category): DM_eff(k, R) and Nisnevich
+  hypercohomology of local complexes (11.1–11.2).
+- §4.9 (integral cancellation and its derived form): full faithfulness of − ⊗ R(1) (11.1–11.2).
+- §4.11 (the geometric subcategory and stabilization): DM_gm(k, R) and the cyclic condition for the
+  Tate object (11.1).
+- §4.12 (homotopy, projective space, and projective bundles): motives of 𝔾_m, ℙⁿ and projective
+  bundles (11.1–11.2).
+- §4.18 (representability, Borel–Moore homology, and the Chow bridge): CH^b(X) ⊗ R ≃ Hom(M(X),
+  R(b)[2b]) (11.2).
+
+## References
+
+Pages are the printed pages of the versions named. Where a version has no printed page numbers, the
+page of the file is given.
+
+- [Lev02] M. Levine, *Algebraic cobordism*, Proceedings of the ICM 2002, Vol. III,
+  arXiv:math/0304206v1: §1 and Remarks 1.2 (pp. 57–58); §2, Examples 1.1 and 2.4, Remarks 2.3 and
+  2.5 (pp. 58–59); §3 and Theorem 3.6 (pp. 59–60); §5, Theorem 5.13 (p. 63); §6 (p. 64).
+- [Vis19] A. Vishik, *Stable and unstable operations in algebraic cobordism*, arXiv:1209.5793v7:
+  Definition 2.1 and Remark 2.2 (p. 5); Definition 2.4 (p. 7); Proposition 4.9; §7 (p. 50).
+- [Vis24] A. Vishik, *Isotropic and numerical equivalence for Chow groups and Morava K-theories*,
+  Invent. Math. 237 (2024), arXiv:2307.15148v2: §2, Observation 2.2; §§3.1–3.2.
+- [LP09] M. Levine, R. Pandharipande, *Algebraic cobordism revisited*, Invent. Math. 176 (2009),
+  arXiv:math/0605196: Theorem 1.
+- [LM07] M. Levine, F. Morel, *Algebraic cobordism*, Springer Monographs in Mathematics, 2007:
+  Definition 1.1.2; Chapter 2. Not read; cited by locator through Lev02, Vis19 and Vis24.
+- [MV99] F. Morel, V. Voevodsky, *A¹-homotopy theory of schemes*, Publ. Math. IHÉS 90 (1999): §3.1,
+  Proposition 1.4; §3.2, Definitions 2.1 and 2.16, Lemma 2.15, Proposition 2.17, Corollary 2.18 and
+  Example 2.20 (pp. 106–113); §4, Propositions 3.7–3.8 (p. 138).
+- [PPR09K] I. Panin, K. Pimenov, O. Röndigs, *On Voevodsky's algebraic K-theory spectrum*, Abel
+  Symposia 4 (2009), arXiv:0709.3905: Definition 2.1 and Remark 2.2 (p. 5); Remark 2.5 (p. 6);
+  Theorem 3.6 and Corollary 3.8; Definitions A.25, A.28, A.29 and Theorem A.30.
+- [Hov01] M. Hovey, *Spectra and symmetric spectra in general model categories*, J. Pure Appl.
+  Algebra 165 (2001), arXiv:math/0004051: Definition 1.1; §3, Definition 3.1.
+- [Rob15] M. Robalo, *Noncommutative motives I*, arXiv:1206.3645v3: Remark 4.17 (p. 88); Corollary
+  5.4 and Remark 5.5; Corollary 5.9 (p. 101); Definition 5.10 (p. 101); Corollary 5.11 (p. 102).
+- [BH21] T. Bachmann, M. Hoyois, *Norms in motivic homotopy theory*, Astérisque 425 (2021),
+  arXiv:1711.03061: §2.2 (p. 13); §4.1 (p. 19); Remark 15.24 (p. 90); §16.2 and Theorem 16.13 (from
+  p. 95); Appendix A, Proposition A.2 (p. 104).
+- [Hoy15] M. Hoyois, *From algebraic cobordism to motivic cohomology*, J. reine angew. Math. 702
+  (2015), arXiv:1210.7182v5: §2 and Conventions (pp. 3–4); §2.1, Lemmas 2.1–2.2 (pp. 4–5); Theorem
+  2.3 and Corollary 2.4.
+- [AM11] A. Asok, F. Morel, *Smooth varieties up to A¹-homotopy and algebraic h-cobordisms*,
+  arXiv:0810.0324v5: §2.1, Definitions 2.1.2, 2.1.4 and 2.1.8, Corollary 2.1.5, Examples 2.1.6 and
+  2.1.10, Lemmas 2.1.9 and 2.1.11 (pp. 11–12); Theorem 2.4.3.
+- [DI13] D. Dugger, D. C. Isaksen, *Motivic Hopf elements and relations*, New York J. Math. 19
+  (2013), arXiv:1307.6596: Remark 2.8 and Example 2.12; Remark 4.3; Definition 4.7 (p. 20);
+  Proposition 4.10 (p. 21).
+- [PPR08] I. Panin, K. Pimenov, O. Röndigs, *A universality theorem for Voevodsky's algebraic
+  cobordism spectrum*, Homology Homotopy Appl. 10 (2008), arXiv:0709.4116: §1.1 (p. 3); Definition
+  1.2.1 and Example 1.2.3 (pp. 3–4); §2 (p. 4); §2.1 and Definition 2.1.1 (pp. 9–10).
+- [NSO09] N. Naumann, M. Spitzweck, P. A. Østvær, *Motivic Landweber exactness*, arXiv:0806.0274v3:
+  §6.2 (pp. 16–17); §10 (p. 38).
+- [CD19] D.-C. Cisinski, F. Déglise, *Triangulated categories of mixed motives*, Springer, 2019,
+  arXiv:0912.2110v4: §11.1; §11.2.c.
+- [Sch17] M. Schlichting, *Hermitian K-theory, derived equivalences and Karoubi's fundamental
+  theorem*, J. Pure Appl. Algebra (2017), arXiv:1209.0848v3: Definition 9.1 (pp. 77–78); Theorems
+  9.6–9.7 (p. 81); Theorem 9.8 (p. 82); Theorem 9.10 and Lemma 9.12 (p. 85).
+- [PW18] I. Panin, C. Walter, *On the motivic commutative ring spectrum BO*, St. Petersburg Math. J.
+  30 (2019), arXiv:1011.0650: Theorem 1.5 (p. 4); §5 (pp. 14–15); §7, Definition 7.1 and Theorems
+  7.2 and 7.5 (p. 21).
+- [Voe02] V. Voevodsky, *A possible new approach to the motivic spectral sequence for algebraic
+  K-theory*, Contemp. Math. 293 (2002): §1 (p. 371); §2 (p. 373).
+- [SO12] M. Spitzweck, P. A. Østvær, *Motivic twisted K-theory*, arXiv:1008.4915v1: §5; Definition
+  5.5 (p. 21); Lemma 5.6 and Theorem 5.7 (p. 22).
+- [Bac17] T. Bachmann, *The generalized slices of hermitian K-theory*, J. Topology 10 (2017),
+  arXiv:1610.01346: §3, Proposition 4.
+- [ARO20] A. Ananyevskiy, O. Röndigs, P. A. Østvær, *On very effective hermitian K-theory*,
+  arXiv:1712.01349v1: hypothesis (1.6) and Definition 2.1 (p. 3); Remark 2.2 (p. 4).
+- [RSO24] O. Röndigs, M. Spitzweck, P. A. Østvær, *The second stable homotopy groups of motivic
+  spheres*, Duke Math. J. 173 (2024), arXiv:2103.17116: §§1–3.
+- [DV25] P. Du, A. Vishik, *On the Balmer spectrum of the Morel–Voevodsky category*, Duke Math. J.
+  174 (2025), arXiv:2309.09077: §2; Theorem 1.1.
+- [Fas25] J. Fasel, *Suslin's cancellation conjecture in the smooth case*, Duke Math. J. 174 (2025),
+  arXiv:2111.13088: Introduction.
+- [LS25] J. Lange, S. Schreieder, *On the rationality problem for low degree hypersurfaces*, Forum
+  Math. Pi 13 (2025), arXiv:2409.12834: Introduction; Theorem 1.1.
+- [AHI25] T. Annala, M. Hoyois, R. Iwasa, *Algebraic cobordism and a Conner–Floyd isomorphism for
+  algebraic K-theory*, J. Amer. Math. Soc. 38 (2025), arXiv:2303.02051v2: §§6–7.

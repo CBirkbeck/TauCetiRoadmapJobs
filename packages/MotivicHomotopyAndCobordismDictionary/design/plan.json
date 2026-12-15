@@ -1,0 +1,2373 @@
+{
+  "roadmap": "MotivicHomotopyAndCobordismDictionary",
+  "title": "motivic homotopy theory and algebraic cobordism, a dictionary",
+  "parent": null,
+  "summary": "A dictionary of the notions shared by recent papers on algebraic cobordism and motivic homotopy theory: oriented cohomology theories on smooth quasi-projective varieties over any field with their formal group laws, theories with localisation and the degree pairing; algebraic cobordism by generators and relations, free theories, BP, P(m), P{m} and K(p, m); over a Noetherian base of finite Krull dimension, motivic spaces with the space-valued Nisnevich descent criterion, pointed motivic spaces, spheres, Thom spaces and Grassmannians, A¹-homotopy sheaves and A¹-connected schemes; T-prespectra, Ω-spectra and SH(S) as a tensor inversion; bigraded homotopy groups, η, ν, σ and Λ-localisation; ring spectra and orientations; K-theory and Grothendieck–Witt presheaves of big vector bundles with their geometric theorems; MGL, KGL and KQ (ring structures cited); the motive functor to big DM(k, R) and MR; the homotopy t-structure, slices, very effective spectra and kq. Foundations come from EnhancedDerivedSheaves, with three gaps: pointed smash products and generated t-structures (EnhancedDerivedSheaves) and an ∞-categorical big DM (MotivesAndAlgebraicCycles).",
+  "baseline": {
+    "mathlib": "9a422c5b432b4aff2bbb4f8c6a3dd49f0c778e52",
+    "tauceti": "f98bd9c3c208db35fc8f57a4d28b8c152fb83008"
+  },
+  "layers": [
+    {
+      "key": "0",
+      "title": "Oriented cohomology theories and their formal group laws",
+      "targets": [
+        {
+          "id": "0.1",
+          "kind": "definition",
+          "name": "TauCeti.Motivic.OrientedCohomologyTheory",
+          "statement": "An oriented cohomology theory on the category Sm_k of smooth quasi-projective k-schemes is an additive functor A* from Sm_k^op to commutative ℤ-graded rings with push-forwards f_*: A*(Y) → A^(*+d)(X) along projective morphisms of virtual relative codimension d, A*(X)-linear (projection formula), satisfying functoriality of push-forward (A1), transverse base change (A2), the projective bundle formula (PB: A*(ℙ(E)) is free over A*(X) on 1, ξ, …, ξ^(n−1) with ξ = s*s_*(1) for the tautological quotient O(1)) and extended homotopy invariance (EH: pullback along a vector-bundle torsor is an isomorphism). Morphisms are natural ring maps commuting with push-forwards. c₁(L) := s*s_*(1) and [X]_A := π_*(1).",
+          "hypotheses": [
+            "k a field"
+          ],
+          "locator": {
+            "source": "Vis19",
+            "where": "Definition 2.1 and Remark 2.2 (p. 5); Lev02 §1 (pp. 57–58)"
+          },
+          "prerequisites": [
+            "mathlib:AlgebraicGeometry.Smooth",
+            "mathlib:AlgebraicGeometry.IsSeparated",
+            "mathlib:AlgebraicGeometry.LocallyOfFiniteType",
+            "mathlib:GradedRing",
+            "tauceti:TauCeti.AlgebraicGeometry.IsProjective",
+            "tauceti:TauCeti.AlgebraicGeometry.ProjectiveBundles.projectiveBundle",
+            "tauceti:TauCeti.AlgebraicGeometry.InvertibleSheaf",
+            "roadmap:AlgebraicVectorBundles §4.2"
+          ],
+          "api": [
+            {
+              "name": "firstChernClass",
+              "role": "structure",
+              "statement": "c₁(L) = s*s_*(1) ∈ A¹(X) for a line bundle L with zero section s."
+            },
+            {
+              "name": "fundamentalClass",
+              "role": "structure",
+              "statement": "[X]_A = π_*(1) ∈ A^(−dim X)(k) for smooth projective X."
+            },
+            {
+              "name": "Hom",
+              "role": "structure",
+              "statement": "Morphisms of oriented cohomology theories: natural ring maps commuting with all push-forwards."
+            }
+          ],
+          "tests": [
+            {
+              "name": "rank_one_PB",
+              "kind": "computation",
+              "statement": "For a line bundle L, (PB) says A*(ℙ(L)) = A*(X), with ℙ(L) → X an isomorphism."
+            },
+            {
+              "name": "empty_additive",
+              "kind": "degenerate",
+              "statement": "A*(∅) = 0, so push-forward from ∅ is zero."
+            },
+            {
+              "name": "zero_theory",
+              "kind": "degenerate",
+              "statement": "The zero functor with zero push-forwards satisfies every axiom."
+            }
+          ]
+        },
+        {
+          "id": "0.2",
+          "kind": "theorem",
+          "name": "TauCeti.Motivic.OrientedCohomologyTheory.formalGroup",
+          "statement": "For an oriented cohomology theory A: (i) c₁(L) = i_*(1) for a section transverse to zero with zero scheme i: D → X, so c₁(O_X) = 0; (ii) A*(ℙⁿ) = A*(k)[ξ]/(ξ^(n+1)); (iii) A*(k)[[u, v]] ≅ lim A*(ℙⁿ × ℙᵐ), and c₁(O(1,1)) is a commutative formal group law F_A over A*(k); (iv) c₁(L ⊗ M) = F_A(c₁L, c₁M) and c₁(L) is nilpotent for all line bundles on X in Sm_k (globally generated case through products of projective spaces; general case through Serre's theorem and the Jouanolou torsor over the complement of the incidence divisor in ℙ^N × ℙ^N); (v) the classifying map φ_A = LazardRing.lift(F_A) sends Tau Ceti degree 2m to A^(−m)(k) and is natural in A; (vi) the invariant differential has coefficients [ℙ^r]_A (Mishchenko), so φ_A(−a₁₁) = [ℙ¹]_A.",
+          "hypotheses": [
+            "k a field"
+          ],
+          "locator": {
+            "source": "Lev02",
+            "where": "§2, Remarks 2.3 and 2.5 (pp. 58–59); Vis19 §7 (p. 50)"
+          },
+          "prerequisites": [
+            "target:0.1",
+            "mathlib:FormalGroup",
+            "mathlib:FormalGroup.IsComm",
+            "mathlib:FormalGroup.map",
+            "mathlib:PowerSeries",
+            "tauceti:TauCeti.LazardRing",
+            "tauceti:TauCeti.LazardRing.formalGroup",
+            "tauceti:TauCeti.LazardRing.lift",
+            "tauceti:TauCeti.LazardRing.grading",
+            "tauceti:TauCeti.AlgebraicGeometry.InvertibleSheaf.IsGloballyGenerated",
+            "tauceti:AlgebraicGeometry.Scheme.Modules.exists_generatingSections_tensor_of_isAmple",
+            "roadmap:BordismFormalGroups §1.2",
+            "roadmap:BordismFormalGroups §1.3"
+          ],
+          "api": [
+            {
+              "name": "firstChernClass_eq_pushforward",
+              "role": "characterisation",
+              "statement": "c₁(L) = i_*(1) for a section transverse to the zero section."
+            },
+            {
+              "name": "projectiveSpace",
+              "role": "computation",
+              "statement": "A*(ℙⁿ) = A*(k)[ξ]/(ξ^(n+1))."
+            },
+            {
+              "name": "firstChernClass_tensor",
+              "role": "structure",
+              "statement": "c₁(L ⊗ M) = F_A(c₁L, c₁M) for all line bundles on smooth quasi-projective X."
+            },
+            {
+              "name": "classifyingMap",
+              "role": "comparison",
+              "statement": "φ_A := LazardRing.lift F_A, natural in morphisms of theories, degree 2m ↦ A^(−m)(k)."
+            },
+            {
+              "name": "mishchenko",
+              "role": "computation",
+              "statement": "The invariant differential is Σ [ℙ^r]_A x^r dx; [ℙ¹]_A = −a₁₁(F_A)."
+            }
+          ],
+          "tests": [
+            {
+              "name": "K_not_ordinary",
+              "kind": "non-example",
+              "statement": "For K₀[β, β⁻¹] on ℙ¹ × ℙ¹, c₁(O(1,1)) − c₁(O(1,0)) − c₁(O(0,1)) = −β c₁(O(1,0))c₁(O(0,1)) ≠ 0."
+            },
+            {
+              "name": "chow_P1",
+              "kind": "computation",
+              "statement": "CH*(ℙ¹) = ℤ[h]/(h²) with h the class of a point."
+            },
+            {
+              "name": "P1_class",
+              "kind": "computation",
+              "statement": "[ℙ¹] = −a₁₁ is 0 for CH* and β for K₀[β, β⁻¹]."
+            },
+            {
+              "name": "zero_ring",
+              "kind": "degenerate",
+              "statement": "For the zero theory every statement holds over the zero ring."
+            }
+          ]
+        },
+        {
+          "id": "0.3",
+          "kind": "construction",
+          "name": "TauCeti.Motivic.OrientedCohomologyTheory.chow",
+          "statement": "CH* (Chow groups regraded by codimension, intersection product, flat and Gysin pullbacks, proper push-forward) is an oriented cohomology theory over any field with F = u + v, and K₀[β, β⁻¹] (β of degree −1, pullback of vector bundles, push-forward f_*(xβⁱ) = f_*(x)β^(i−d) with f_* the alternating sum of higher direct images on K₀ = G₀) is one with c₁(L) = (1 − [L^∨])β⁻¹ and F = u + v − βuv.",
+          "hypotheses": [
+            "k a field"
+          ],
+          "locator": {
+            "source": "Lev02",
+            "where": "Examples 1.1 and 2.4 (pp. 58–59)"
+          },
+          "prerequisites": [
+            "target:0.2",
+            "roadmap:SchemeAndStackFoundations §5.1",
+            "roadmap:SchemeAndStackFoundations §5.2",
+            "roadmap:SchemeAndStackFoundations §5.3",
+            "roadmap:SchemeAndStackFoundations §5.4",
+            "roadmap:SchemeAndStackFoundations §5.5",
+            "roadmap:SchemeAndStackFoundations §5.6",
+            "roadmap:SchemeAndStackFoundations §5.7",
+            "roadmap:SchemeAndStackFoundations §5.13",
+            "roadmap:SchemeKTheoryOperations §5.2",
+            "roadmap:SchemeKTheoryOperations §5.5",
+            "tauceti:TauCeti.AlgebraicGeometry.Chow.ChowGroup",
+            "tauceti:TauCeti.AlgebraicGeometry.Chow.ChowGroup.degree"
+          ],
+          "api": [
+            {
+              "name": "chow",
+              "role": "structure",
+              "statement": "CH* as an oriented cohomology theory with additive formal group law."
+            },
+            {
+              "name": "bottPeriodicK0",
+              "role": "structure",
+              "statement": "K₀[β, β⁻¹] as an oriented cohomology theory with law u + v − βuv."
+            }
+          ],
+          "tests": [
+            {
+              "name": "K_tensor",
+              "kind": "computation",
+              "statement": "1 − L^∨M^∨ = (1 − L^∨) + (1 − M^∨) − (1 − L^∨)(1 − M^∨) gives the multiplicative law."
+            },
+            {
+              "name": "P1_degree",
+              "kind": "computation",
+              "statement": "π_*(c₁^K(O(1))) = 1 on ℙ¹, and π_* of a point class in CH*(ℙ¹) is 1."
+            },
+            {
+              "name": "point",
+              "kind": "computation",
+              "statement": "CH⁰(Spec k) = ℤ via ChowGroup.equivIntOfUnique, and K₀(k)[β, β⁻¹] = ℤ[β, β⁻¹]."
+            }
+          ]
+        },
+        {
+          "id": "0.4",
+          "kind": "definition",
+          "name": "TauCeti.Motivic.OrientedCohomologyTheory.HasLocalisation",
+          "statement": "For an oriented theory A, extend A_* to quasi-projective Z by the colimit of A_*(V) over projective V → Z with V smooth, along push-forwards. A has localisation when A_*(Z) → A_*(X) → A_*(U) → 0 is exact for every closed Z ⊂ X in Sm_k with complement U (EXCI). Identity of smooth Z is final, A_*(Z) = A_*(Z_red), and A ⊗_(A*(k)) R has localisation when A does.",
+          "hypotheses": [
+            "k a field"
+          ],
+          "locator": {
+            "source": "Vis19",
+            "where": "(EXCI) (p. 6) and Definition 2.4 (p. 7)"
+          },
+          "prerequisites": [
+            "target:0.1",
+            "tauceti:TauCeti.AlgebraicGeometry.Chow.ChowGroup.exact_pushforward_restrict",
+            "tauceti:TauCeti.AlgebraicGeometry.Chow.ChowGroup.restrict_surjective"
+          ],
+          "api": [
+            {
+              "name": "extendedHomology",
+              "role": "structure",
+              "statement": "A_*(Z) as a colimit over projective maps from smooth schemes."
+            },
+            {
+              "name": "smooth_eq",
+              "role": "characterisation",
+              "statement": "For smooth Z, A_*(Z) is the value of A on Z; A_*(Z) = A_*(Z_red)."
+            },
+            {
+              "name": "tensor",
+              "role": "functoriality",
+              "statement": "If A has localisation then so does A ⊗_(A*(k)) R, by right exactness."
+            }
+          ],
+          "tests": [
+            {
+              "name": "chow_EXCI",
+              "kind": "compatibility",
+              "statement": "For CH* and smooth Z, (EXCI) is ChowGroup.exact_pushforward_restrict with restrict_surjective."
+            },
+            {
+              "name": "empty_Z",
+              "kind": "degenerate",
+              "statement": "For Z = ∅, (EXCI) says j* is an isomorphism."
+            },
+            {
+              "name": "vishik_list",
+              "kind": "compatibility",
+              "statement": "Ω*, CH* and K₀ satisfy (EXCI) in characteristic 0 (Vis19 §2.1, cited)."
+            }
+          ]
+        },
+        {
+          "id": "0.5",
+          "kind": "definition",
+          "name": "TauCeti.Motivic.OrientedCohomologyTheory.numerical",
+          "statement": "For smooth projective X with structure map π, ⟨x, y⟩_X = π_*(xy) ∈ A*(k); numerically trivial classes form an ideal and A*_Num(X) is the quotient. The pairing is A*(k)-bilinear and symmetric; ⟨y, f*x⟩ = ⟨f_*y, x⟩, so f*, f_* descend; a morphism θ with θ_X surjective preserves numerical triviality.",
+          "hypotheses": [
+            "k a field"
+          ],
+          "locator": {
+            "source": "Vis24",
+            "where": "Observation 2.2 and §2 (pp. 4–5)"
+          },
+          "prerequisites": [
+            "target:0.1",
+            "target:0.3"
+          ],
+          "api": [
+            {
+              "name": "degreePairing",
+              "role": "structure",
+              "statement": "⟨x, y⟩_X = π_*(xy), bilinear and symmetric."
+            },
+            {
+              "name": "projection",
+              "role": "functoriality",
+              "statement": "⟨y, f*x⟩_Y = ⟨f_*y, x⟩_X; f* and f_* descend to A_Num."
+            },
+            {
+              "name": "morphism",
+              "role": "functoriality",
+              "statement": "A morphism θ with θ_X surjective preserves numerically trivial classes."
+            }
+          ],
+          "tests": [
+            {
+              "name": "Pn",
+              "kind": "computation",
+              "statement": "For CH* on ℙⁿ, ⟨hⁱ, h^(n−i)⟩ = 1."
+            },
+            {
+              "name": "point",
+              "kind": "computation",
+              "statement": "⟨1, [x]⟩_X = 1 for a rational point x."
+            },
+            {
+              "name": "chow_numerical",
+              "kind": "compatibility",
+              "statement": "For CH*, numerical triviality is MotivesAndAlgebraicCycles §0.5's numerical equivalence."
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "key": "1",
+      "title": "Algebraic cobordism and free theories",
+      "targets": [
+        {
+          "id": "1.1",
+          "kind": "construction",
+          "name": "TauCeti.Motivic.AlgebraicCobordism",
+          "statement": "For X separated of finite type over a field, Ω_*(X) is the quotient of 𝕃_* ⊗ Z̲Ω̲ built in four steps from cobordism cycles (f: Y → X projective, Y smooth irreducible, line bundles L₁, …, L_r): the dimension axiom killing cycles with more than dim W bundles pulled back from a smooth W, the section axiom identifying (f, …, L) with (f ∘ i, …) for a transverse section with zero scheme i, and the formal group law relation for c̃₁(L ⊗ M). Push-forward, smooth pullback, c̃₁ and external products descend; c̃₁^(dim Y+1) kills (f: Y → X, …); c̃₁(O_X) = 0; Ω^n(X) := Ω_(dim X − n)(X) for smooth X; and there is a natural map ϑ: Ω_* ⊗_𝕃 ℤ → CH_*.",
+          "hypotheses": [
+            "k a field"
+          ],
+          "locator": {
+            "source": "Lev02",
+            "where": "§3 (pp. 59–60); LM07 Chapter 2"
+          },
+          "prerequisites": [
+            "target:0.2",
+            "target:0.3",
+            "tauceti:TauCeti.AlgebraicGeometry.Chow.ChowGroup",
+            "tauceti:TauCeti.LazardRing",
+            "roadmap:SchemeAndStackFoundations §5.2",
+            "roadmap:SchemeAndStackFoundations §5.3"
+          ],
+          "api": [
+            {
+              "name": "pushforward",
+              "role": "functoriality",
+              "statement": "Projective push-forward, smooth pullback, c̃₁ and external products on Ω_*."
+            },
+            {
+              "name": "nilpotence",
+              "role": "structure",
+              "statement": "c̃₁(L)^(dim Y+1) kills the cycle (f: Y → X, …)."
+            },
+            {
+              "name": "toChow",
+              "role": "comparison",
+              "statement": "ϑ: Ω_* ⊗_𝕃 ℤ → CH_*, (f, L₁, …, L_r) ↦ f_*(c₁(L₁)⋯c₁(L_r) ∩ [Y])."
+            }
+          ],
+          "tests": [
+            {
+              "name": "P1",
+              "kind": "computation",
+              "statement": "[ℙ¹ → Spec k] lies in Ω₁(k) and ϑ sends it to 0."
+            },
+            {
+              "name": "trivial_bundle",
+              "kind": "computation",
+              "statement": "c̃₁ of a trivial line bundle acts by 0."
+            },
+            {
+              "name": "empty",
+              "kind": "degenerate",
+              "statement": "Ω_*(∅) = 0."
+            },
+            {
+              "name": "char0",
+              "kind": "compatibility",
+              "statement": "In characteristic 0, ϑ is an isomorphism and the multiplicative free theory is K₀[β, β⁻¹] (Lev02 Theorem 5.13, cited); LP09 Theorem 1 recorded."
+            }
+          ]
+        },
+        {
+          "id": "1.2",
+          "kind": "construction",
+          "name": "TauCeti.Motivic.FreeTheory",
+          "statement": "For a graded ring map ψ: 𝕃 → R, the free theory is Ω_* ⊗_𝕃 R with all operations tensored. If Ω* is an oriented theory with localisation (Lev02 Theorem 3.6 in characteristic 0), so is the free theory, with F_A = ψ(F_𝕃); maps R → R′ of 𝕃-algebras induce natural transformations; ψ = id gives Ω*.",
+          "hypotheses": [
+            "k a field"
+          ],
+          "locator": {
+            "source": "Lev02",
+            "where": "§5 (p. 63); Vis24 §3.1"
+          },
+          "prerequisites": [
+            "target:0.4",
+            "target:1.1"
+          ],
+          "api": [
+            {
+              "name": "isOriented",
+              "role": "structure",
+              "statement": "Conditional on Ω* being oriented with localisation, the free theory is too, with F_A = ψ(F_𝕃)."
+            },
+            {
+              "name": "map",
+              "role": "functoriality",
+              "statement": "R → R′ induces a natural transformation of free theories."
+            }
+          ],
+          "tests": [
+            {
+              "name": "additive",
+              "kind": "compatibility",
+              "statement": "ψ additive gives Ω ⊗_𝕃 ℤ, which maps to CH* by 1.1."
+            },
+            {
+              "name": "zero",
+              "kind": "degenerate",
+              "statement": "ψ to the zero ring gives the zero theory."
+            },
+            {
+              "name": "P1",
+              "kind": "computation",
+              "statement": "[ℙ¹]_A = −ψ(a₁₁)."
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "key": "2",
+      "title": "Brown–Peterson theories",
+      "targets": [
+        {
+          "id": "2.1",
+          "kind": "definition",
+          "name": "TauCeti.Motivic.BrownPeterson.coefficients",
+          "statement": "For a prime p, BP_* = ℤ_(p)[v₁, v₂, …] with the universal p-typical law F_BP in Araki's generators ([p](x) = Σ^F v_i x^(pⁱ), v₀ = p); ψ_BP = LazardRing.lift F_BP; I(m) := heightIdeal F_BP p m for 0 ≤ m < ∞ and I(∞) their union; K(p, m)_* = 𝔽_p[v_m^±]. Then F_BP is p-typical, I(m) = (v₀, …, v_(m−1)), I(∞) = (p, v₁, …), the I(m) increase, the law over K(p, m)_* has p-series v_m x^(p^m), and over BP_*/I(∞) = 𝔽_p it is additive.",
+          "hypotheses": [
+            "p a prime",
+            "0 ≤ m ≤ ∞"
+          ],
+          "locator": {
+            "source": "Vis24",
+            "where": "§3.2 (pp. 6–7)"
+          },
+          "prerequisites": [
+            "target:0.2",
+            "tauceti:FormalGroup.heightIdeal",
+            "tauceti:FormalGroup.heightIdeal_zero",
+            "tauceti:FormalGroup.IsPTypical",
+            "tauceti:TauCeti.LazardRing.lift",
+            "tauceti:TauCeti.LazardRing.isPrime_heightIdeal",
+            "roadmap:BordismFormalGroups §1.5",
+            "roadmap:BordismFormalGroups §5.1"
+          ],
+          "api": [
+            {
+              "name": "invariantIdeal",
+              "role": "characterisation",
+              "statement": "I(m) = (v₀, …, v_(m−1)) and I(∞) = (p, v₁, …)."
+            },
+            {
+              "name": "isPTypical",
+              "role": "structure",
+              "statement": "F_BP is p-typical."
+            },
+            {
+              "name": "moravaPSeries",
+              "role": "computation",
+              "statement": "Over K(p, m)_*, [p](x) = v_m x^(p^m)."
+            }
+          ],
+          "tests": [
+            {
+              "name": "I0_I1",
+              "kind": "computation",
+              "statement": "I(0) = 0 (heightIdeal_zero) and I(1) = (p)."
+            },
+            {
+              "name": "additive_quotient",
+              "kind": "computation",
+              "statement": "Killing all v_i, i ≥ 1, gives the additive law: pℓ_n = p^(pⁿ)ℓ_n forces ℓ_n = 0."
+            },
+            {
+              "name": "not_homogeneous",
+              "kind": "non-example",
+              "statement": "(p, v₁ − 1) is not homogeneous, so it is not any I(m)."
+            }
+          ]
+        },
+        {
+          "id": "2.2",
+          "kind": "construction",
+          "name": "TauCeti.Motivic.BrownPeterson",
+          "statement": "Over a field, BP* = Ω* ⊗_𝕃 BP_* along ψ_BP, P(m)* = BP* ⊗ BP_*/I(m) for 0 ≤ m ≤ ∞, P{m}* = P(m)*[v_m⁻¹] and K(p, m)* = BP* ⊗ K(p, m)_* for 1 ≤ m < ∞, with natural transformations BP* → P(m)* → P{m}* → K(p, m)* and P(m)* → P(m′)* for m ≤ m′.",
+          "hypotheses": [
+            "k a field",
+            "p a prime"
+          ],
+          "locator": {
+            "source": "Vis24",
+            "where": "§3.2 (pp. 6–7)"
+          },
+          "prerequisites": [
+            "target:1.2",
+            "target:2.1"
+          ],
+          "api": [
+            {
+              "name": "P",
+              "role": "structure",
+              "statement": "P(m)* as a free theory."
+            },
+            {
+              "name": "maps",
+              "role": "functoriality",
+              "statement": "BP* → P(m)* → P{m}* → K(p, m)* and P(m)* → P(m′)*."
+            }
+          ],
+          "tests": [
+            {
+              "name": "P0_P1",
+              "kind": "computation",
+              "statement": "P(0)* = BP* and P(1)* = BP*/p."
+            },
+            {
+              "name": "ptypical",
+              "kind": "compatibility",
+              "statement": "The law of BP* is p-typical."
+            },
+            {
+              "name": "Pinfty",
+              "kind": "computation",
+              "statement": "P(∞)* is the additive free theory over 𝔽_p; CH*/p in characteristic 0 (cited)."
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "key": "3",
+      "title": "Motivic spaces",
+      "targets": [
+        {
+          "id": "3.1",
+          "kind": "definition",
+          "name": "TauCeti.Motivic.smoothNisnevichSite",
+          "statement": "Sm_S (smooth separated finite-type S-schemes, small skeleton) carries the topology induced from Tau Ceti's Nisnevich topology; coverings are Nisnevich covering families with finite subcovers, and representables are sheaves. Descent criterion: a presheaf of spaces F on Sm_S is a Nisnevich sheaf exactly when F(∅) ≃ ∗ and F sends elementary distinguished squares to pullbacks. Sheaves of spaces are closed under filtered colimits.",
+          "hypotheses": [
+            "S a Noetherian scheme of finite Krull dimension"
+          ],
+          "locator": {
+            "source": "BH21",
+            "where": "Appendix A, Proposition A.2 and the paragraph after it (p. 104); MV99 §3.1 Proposition 1.4"
+          },
+          "prerequisites": [
+            "tauceti:TauCeti.AlgebraicGeometry.Scheme.nisnevichTopology",
+            "tauceti:TauCeti.AlgebraicGeometry.Scheme.IsNisnevichCovering",
+            "tauceti:TauCeti.AlgebraicGeometry.Scheme.nisnevichTopology_subcanonical",
+            "mathlib:CategoryTheory.Functor.inducedTopology",
+            "mathlib:AlgebraicGeometry.Smooth",
+            "mathlib:AlgebraicGeometry.IsSeparated",
+            "roadmap:SchemeAndStackFoundations §2.12",
+            "roadmap:SchemeAndStackFoundations §2.13",
+            "roadmap:EnhancedDerivedSheaves §E2.7"
+          ],
+          "api": [
+            {
+              "name": "covering_iff",
+              "role": "characterisation",
+              "statement": "Covering sieves contain finite Nisnevich covering families of objects of Sm_S."
+            },
+            {
+              "name": "isSheaf_iff_square",
+              "role": "characterisation",
+              "statement": "Space-valued sheaf iff F(∅) ≃ ∗ and elementary distinguished squares go to pullbacks."
+            },
+            {
+              "name": "filteredColimit",
+              "role": "structure",
+              "statement": "Sheaves of spaces are closed under filtered colimits."
+            }
+          ],
+          "tests": [
+            {
+              "name": "zariski",
+              "kind": "compatibility",
+              "statement": "Zariski covers give elementary distinguished squares (Mayer–Vietoris)."
+            },
+            {
+              "name": "rational_square",
+              "kind": "computation",
+              "statement": "Over ℚ: X = 𝔸¹, U = 𝔸¹ ∖ 0, V = 𝔸¹ ∖ {−1, −2}, p(s) = s² + 2s is elementary distinguished."
+            },
+            {
+              "name": "two_points",
+              "kind": "non-example",
+              "statement": "The constant two-point presheaf preserves squares but fails F(∅) ≃ ∗."
+            }
+          ]
+        },
+        {
+          "id": "3.2",
+          "kind": "definition",
+          "name": "TauCeti.Motivic.MotivicSpace",
+          "statement": "H(S) is the full subcategory of A¹-invariant Nisnevich sheaves in presheaves of spaces on Sm_S, an accessible localization with reflector L_mot; f* ⊣ f_* for any f: S′ → S and f_♯ ⊣ f* for smooth f. H(S) is presentable and cartesian closed, closed under filtered colimits, compactly generated by smooth schemes; X × 𝔸¹ → X is a motivic equivalence and elementary distinguished squares become pushouts.",
+          "hypotheses": [
+            "S a Noetherian scheme of finite Krull dimension"
+          ],
+          "locator": {
+            "source": "BH21",
+            "where": "§2.2 (p. 13); MV99 §3.2 Definition 2.1 (p. 106)"
+          },
+          "prerequisites": [
+            "target:3.1",
+            "roadmap:EnhancedDerivedSheaves §E0.3",
+            "roadmap:EnhancedDerivedSheaves §E0.8",
+            "roadmap:EnhancedDerivedSheaves §E2.7",
+            "roadmap:EnhancedDerivedSheaves §E3.2",
+            "roadmap:EnhancedDerivedSheaves §E5:abstract.3",
+            "roadmap:EnhancedDerivedSheaves §E5:presentability.1"
+          ],
+          "api": [
+            {
+              "name": "Lmot",
+              "role": "structure",
+              "statement": "L_mot, left adjoint to the inclusion, preserving finite products."
+            },
+            {
+              "name": "compactGenerators",
+              "role": "structure",
+              "statement": "Smooth S-schemes are compact and generate H(S)."
+            },
+            {
+              "name": "baseChange",
+              "role": "functoriality",
+              "statement": "f* ⊣ f_*, and f_♯ ⊣ f* for smooth f; (f ∘ g)* ≃ g* ∘ f*."
+            }
+          ],
+          "tests": [
+            {
+              "name": "empty_base",
+              "kind": "degenerate",
+              "statement": "H(∅) ≃ Δ[0]."
+            },
+            {
+              "name": "affine_contractible",
+              "kind": "computation",
+              "statement": "𝔸ⁿ_S → S is a motivic equivalence."
+            },
+            {
+              "name": "regular_comparison",
+              "kind": "compatibility",
+              "statement": "Over a regular separated base, the homotopy category agrees with SchemeKTheoryOperations §6.9 (cited)."
+            }
+          ]
+        },
+        {
+          "id": "3.3",
+          "kind": "construction",
+          "name": "TauCeti.Motivic.PointedMotivicSpace",
+          "statement": "H•(S), the pointed objects of H(S), is presentably symmetric monoidal under the smash product with unit S⁰ and (−)₊ symmetric monoidal (gap pointed-smash-product); X/U is the cofibre of U₊ → X₊; Ω_A is right adjoint to A ∧ −; (X × Y)₊ ≃ X₊ ∧ Y₊; f*, f_*, f_♯ extend and f* is symmetric monoidal.",
+          "hypotheses": [
+            "S a Noetherian scheme of finite Krull dimension"
+          ],
+          "locator": {
+            "source": "MV99",
+            "where": "§3.2, Lemma 2.13 (p. 110); Rob15 Corollary 5.4 and Remark 5.5"
+          },
+          "prerequisites": [
+            "target:3.2",
+            "gap:pointed-smash-product",
+            "roadmap:EnhancedDerivedSheaves §E5:presentability.2",
+            "roadmap:EnhancedDerivedSheaves §E3.2",
+            "tauceti:SSet.coslice"
+          ],
+          "api": [
+            {
+              "name": "smash",
+              "role": "structure",
+              "statement": "∧ on H•(S), presentably symmetric monoidal with unit S⁰."
+            },
+            {
+              "name": "loops",
+              "role": "structure",
+              "statement": "Ω_A right adjoint to A ∧ −."
+            },
+            {
+              "name": "plus_monoidal",
+              "role": "structure",
+              "statement": "(X × Y)₊ ≃ X₊ ∧ Y₊."
+            }
+          ],
+          "tests": [
+            {
+              "name": "unit",
+              "kind": "computation",
+              "statement": "S⁰ ∧ A ≃ A and ∗ ∧ A ≃ ∗."
+            },
+            {
+              "name": "A1",
+              "kind": "computation",
+              "statement": "(𝔸¹)₊ ∧ X₊ ≃ X₊."
+            },
+            {
+              "name": "empty_base",
+              "kind": "degenerate",
+              "statement": "H•(∅) ≃ Δ[0]."
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "key": "4",
+      "title": "Spheres, Thom spaces and Grassmannians",
+      "targets": [
+        {
+          "id": "4.1",
+          "kind": "definition",
+          "name": "TauCeti.Motivic.sphere",
+          "statement": "S^(p,q) = (S¹)^∧(p−q) ∧ 𝔾_m^∧q for p ≥ q ≥ 0 and T = 𝔸¹/(𝔸¹ ∖ 0). Fixed identifications: (ℙ¹, ∞) ≃ ℙ¹/(ℙ¹ ∖ 0) ≃ T ≃ S^(2,1); 𝔸ⁿ ∖ 0 ≃ S^(2n−1,n) (join decomposition); 𝔸ⁿ/(𝔸ⁿ ∖ 0) ≃ T^∧n ≃ S^(2n,n); the cyclic permutation of T^∧3 is A¹-homotopic to the identity (determinant-one permutation matrix, product of elementary matrices).",
+          "hypotheses": [
+            "S a Noetherian scheme of finite Krull dimension"
+          ],
+          "locator": {
+            "source": "MV99",
+            "where": "§3.2, Lemma 2.15, Corollary 2.18 and Example 2.20 (pp. 110–112); DI13 Remark 2.8 and Example 2.12; Rob15 Remark 4.17 (p. 88)"
+          },
+          "prerequisites": [
+            "target:3.3",
+            "tauceti:TauCeti.GroupScheme.Gm",
+            "mathlib:AlgebraicGeometry.AffineSpace",
+            "roadmap:SchemeAndStackFoundations §2.13"
+          ],
+          "api": [
+            {
+              "name": "P1_equiv_T",
+              "role": "characterisation",
+              "statement": "(ℙ¹, ∞) ≃ T ≃ S^(2,1)."
+            },
+            {
+              "name": "punctured_affine",
+              "role": "characterisation",
+              "statement": "𝔸ⁿ ∖ 0 ≃ S^(2n−1,n)."
+            },
+            {
+              "name": "cyclic_T3",
+              "role": "structure",
+              "statement": "The cyclic permutation of T^∧3 is A¹-homotopic to the identity."
+            }
+          ],
+          "tests": [
+            {
+              "name": "bigrading",
+              "kind": "computation",
+              "statement": "S^(0,0) = S⁰ and S^(p,q) ∧ S^(p′,q′) ≃ S^(p+p′, q+q′)."
+            },
+            {
+              "name": "Gm",
+              "kind": "computation",
+              "statement": "n = 1: 𝔸¹ ∖ 0 = 𝔾_m = S^(1,1)."
+            },
+            {
+              "name": "real_points",
+              "kind": "compatibility",
+              "statement": "Real points of 𝔸ⁿ ∖ 0 are ℝⁿ ∖ 0 ≃ S^(n−1), and n − 1 = p − q."
+            },
+            {
+              "name": "empty_base",
+              "kind": "degenerate",
+              "statement": "Over S = ∅ every sphere is zero."
+            }
+          ]
+        },
+        {
+          "id": "4.2",
+          "kind": "construction",
+          "name": "TauCeti.Motivic.thomSpace",
+          "statement": "For a vector bundle V → X with X in Sm_S, Th_X(V) = V/(V ∖ 0). The zero bundle gives X₊; Th_(X×Y)(V ⊞ W) ≃ Th_X(V) ∧ Th_Y(W); Th_X(O^n) ≃ T^∧n ∧ X₊; maps of bundles induce maps of Thom spaces functorially; Th_X(V) ≃ ℙ(V ⊕ O)/ℙ(V).",
+          "hypotheses": [
+            "S a Noetherian scheme of finite Krull dimension"
+          ],
+          "locator": {
+            "source": "MV99",
+            "where": "§3.2, Definition 2.16 and Proposition 2.17 (pp. 111–112); BH21 §4.1 (p. 19)"
+          },
+          "prerequisites": [
+            "target:3.3",
+            "target:4.1",
+            "roadmap:AlgebraicVectorBundles §4.2"
+          ],
+          "api": [
+            {
+              "name": "product",
+              "role": "structure",
+              "statement": "Th(V ⊞ W) ≃ Th(V) ∧ Th(W)."
+            },
+            {
+              "name": "pullback",
+              "role": "functoriality",
+              "statement": "Th_Y(f*V) → Th_X(V), functorial."
+            },
+            {
+              "name": "projectiveCompletion",
+              "role": "characterisation",
+              "statement": "Th_X(V) ≃ ℙ(V ⊕ O)/ℙ(V)."
+            }
+          ],
+          "tests": [
+            {
+              "name": "trivial",
+              "kind": "computation",
+              "statement": "Th_S(O) = T and Th_X(O^n) ≃ S^(2n,n) ∧ X₊."
+            },
+            {
+              "name": "zero",
+              "kind": "degenerate",
+              "statement": "The zero bundle gives X₊, and Th_∅(V) = ∗."
+            }
+          ]
+        },
+        {
+          "id": "4.3",
+          "kind": "construction",
+          "name": "TauCeti.Motivic.infiniteGrassmannian",
+          "statement": "Gr(n, N) is Tau Ceti's Grassmannian of rank-n quotients of O^N with universal quotient γ_(n,N); Gr(n, ∞) = colim_N Gr(n, N), ℙ^∞ = Gr(1, ∞), Th(γ_n^∨) = colim_N Th(γ_(n,N)^∨). Direct-sum maps (block sums) and stabilisation maps (Q ↦ Q ⊕ O, T ∧ Th(γ_n^∨) → Th(γ_(n+1)^∨)) pass to colimits, are associative and unital, and pull γ back to γ_n ⊕ O and γ_n ⊞ γ_m. Gr(1, N) = ℙ^(N−1) and Th(γ₀^∨) = S⁰.",
+          "hypotheses": [
+            "S a Noetherian scheme of finite Krull dimension"
+          ],
+          "locator": {
+            "source": "MV99",
+            "where": "§4, Propositions 3.7–3.8 (p. 138)"
+          },
+          "prerequisites": [
+            "target:3.2",
+            "target:3.3",
+            "target:4.2",
+            "tauceti:Module.Grassmannian.scheme",
+            "tauceti:AlgebraicGeometry.Scheme.Modules.grassmannian",
+            "tauceti:TauCeti.AlgebraicGeometry.ProjectiveBundles.projectiveBundle",
+            "roadmap:SchemeAndStackFoundations §4.14"
+          ],
+          "api": [
+            {
+              "name": "directSum",
+              "role": "structure",
+              "statement": "Direct-sum maps on Gr(n, ∞) and on Th(γ^∨), associative and unital."
+            },
+            {
+              "name": "stabilisation",
+              "role": "structure",
+              "statement": "Stabilisation maps Gr(n, ∞) → Gr(n+1, ∞) and T ∧ Th(γ_n^∨) → Th(γ_(n+1)^∨)."
+            },
+            {
+              "name": "tautological_pullback",
+              "role": "characterisation",
+              "statement": "Pullbacks of γ along stabilisation and direct sum."
+            }
+          ],
+          "tests": [
+            {
+              "name": "small_cases",
+              "kind": "computation",
+              "statement": "Gr(1, N) = ℙ^(N−1), Gr(N, N) = S and Gr(n, N) = ∅ for N < n."
+            },
+            {
+              "name": "Th0",
+              "kind": "computation",
+              "statement": "Th(γ₀^∨) = S⁰."
+            },
+            {
+              "name": "BGL",
+              "kind": "compatibility",
+              "statement": "Gr(n, ∞) ≃ BGL_n and [U, ℙ^∞] = Pic(U) over a regular base (MV99 §4, cited)."
+            },
+            {
+              "name": "regular_comparison",
+              "kind": "compatibility",
+              "statement": "Over a regular separated base, Gr(n, ∞) agrees with SchemeKTheoryOperations §6.9."
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "key": "5",
+      "title": "A¹-homotopy sheaves and A¹-connectedness",
+      "targets": [
+        {
+          "id": "5.1",
+          "kind": "definition",
+          "name": "TauCeti.Motivic.homotopySheaf",
+          "statement": "π_i^(A¹)(Y, y) is the Nisnevich sheafification of U ↦ [S^i ∧ U₊, Y] = π_i(Y(U), y); π₀^(A¹) for unpointed Y; π_(a,b)^(A¹) for a ≥ b ≥ 0. They are invariant under equivalence, preserve finite products, and for a discrete A¹-invariant sheaf F, π₀^(A¹)(F) = F with trivial higher sheaves.",
+          "hypotheses": [
+            "S a Noetherian scheme of finite Krull dimension"
+          ],
+          "locator": {
+            "source": "MV99",
+            "where": "§3.2 (p. 110); AM11 Definition 2.1.2 (p. 10)"
+          },
+          "prerequisites": [
+            "target:3.2",
+            "target:3.3",
+            "target:4.1",
+            "roadmap:EnhancedDerivedSheaves §E2.7",
+            "mathlib:CategoryTheory.presheafToSheaf"
+          ],
+          "api": [
+            {
+              "name": "invariance",
+              "role": "functoriality",
+              "statement": "Equivalences induce isomorphisms of all homotopy sheaves."
+            },
+            {
+              "name": "product",
+              "role": "structure",
+              "statement": "π_i^(A¹)(Y × Y′) = π_i^(A¹)(Y) × π_i^(A¹)(Y′)."
+            },
+            {
+              "name": "discrete",
+              "role": "characterisation",
+              "statement": "For discrete A¹-invariant F, π₀^(A¹)(F) = F."
+            }
+          ],
+          "tests": [
+            {
+              "name": "affine",
+              "kind": "computation",
+              "statement": "π_i^(A¹)(𝔸ⁿ) is trivial."
+            },
+            {
+              "name": "weight_zero",
+              "kind": "computation",
+              "statement": "π_(a,0)^(A¹) = π_a^(A¹)."
+            }
+          ]
+        },
+        {
+          "id": "5.2",
+          "kind": "definition",
+          "name": "TauCeti.Motivic.IsAOneConnected",
+          "statement": "Over a field k, X in Sm_k is A¹-connected when π₀^(A¹)(X) ≅ ∗ and A¹-rigid when X(U) → X(U × 𝔸¹) is bijective for all U. A¹-rigid X lie in H(k) with π₀^(A¹)(X) = X; both notions are closed under products; 𝔾_m is A¹-rigid.",
+          "hypotheses": [
+            "k a field"
+          ],
+          "locator": {
+            "source": "AM11",
+            "where": "Definitions 2.1.4 and 2.1.8, Lemma 2.1.9 (pp. 10–11)"
+          },
+          "prerequisites": [
+            "target:5.1",
+            "tauceti:TauCeti.AlgebraicGeometry.Scheme.nisnevichTopology_subcanonical",
+            "tauceti:TauCeti.GroupScheme.Gm"
+          ],
+          "api": [
+            {
+              "name": "rigid_pi0",
+              "role": "characterisation",
+              "statement": "A¹-rigid X: π₀^(A¹)(X) = X, higher sheaves vanish."
+            },
+            {
+              "name": "product",
+              "role": "structure",
+              "statement": "Products of A¹-connected (A¹-rigid) schemes are A¹-connected (A¹-rigid)."
+            },
+            {
+              "name": "Gm_rigid",
+              "role": "computation",
+              "statement": "𝔾_m is A¹-rigid."
+            }
+          ],
+          "tests": [
+            {
+              "name": "affine",
+              "kind": "computation",
+              "statement": "𝔸ⁿ is A¹-connected."
+            },
+            {
+              "name": "field_extension",
+              "kind": "non-example",
+              "statement": "Spec L for finite L ≠ k is A¹-rigid and not A¹-connected."
+            },
+            {
+              "name": "curves",
+              "kind": "non-example",
+              "statement": "Curves of genus ≥ 1 are A¹-rigid, hence not A¹-connected (AM11 §2.1, cited)."
+            },
+            {
+              "name": "real_conic",
+              "kind": "non-example",
+              "statement": "x² + y² + z² = 0 over ℝ has no real point, so it is not A¹-connected (AM11 Corollary 2.1.5, cited)."
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "key": "6",
+      "title": "Motivic spectra",
+      "targets": [
+        {
+          "id": "6.1",
+          "kind": "construction",
+          "name": "TauCeti.Motivic.Prespectrum",
+          "statement": "For presentable pointed C and pointed A, Sp_A(C) is the pullback of ∏ Fun(Δ¹, C) → ∏ C × C ← ∏ C (source/target against (E_n, Ω_A E_(n+1))); it is presentable with accessible right-adjoint projections ev_n, limits levelwise, left adjoints F_n with (F_n X)_m = A^∧(m−n) ∧ X, and Σ^∞_A = F₀. T-prespectra: C = H•(S), A = T.",
+          "hypotheses": [
+            "S a Noetherian scheme of finite Krull dimension"
+          ],
+          "locator": {
+            "source": "Hov01",
+            "where": "Definition 1.1; PPR09K Definition A.25"
+          },
+          "prerequisites": [
+            "target:3.3",
+            "target:4.1",
+            "roadmap:EnhancedDerivedSheaves §E5:presentability.2",
+            "roadmap:EnhancedDerivedSheaves §E3.2",
+            "roadmap:EnhancedDerivedSheaves §E0.3"
+          ],
+          "api": [
+            {
+              "name": "presentable",
+              "role": "structure",
+              "statement": "Sp_A(C) is presentable and ev_n are accessible right adjoints."
+            },
+            {
+              "name": "freeSpectrum",
+              "role": "structure",
+              "statement": "F_n left adjoint to ev_n."
+            },
+            {
+              "name": "levelwise",
+              "role": "characterisation",
+              "statement": "Equivalences are levelwise equivalences."
+            }
+          ],
+          "tests": [
+            {
+              "name": "suspension_levels",
+              "kind": "computation",
+              "statement": "Level n of Σ^∞_T X is T^∧n ∧ X."
+            },
+            {
+              "name": "zero",
+              "kind": "degenerate",
+              "statement": "Sp_A(Δ[0]) = Δ[0]."
+            },
+            {
+              "name": "A_unit",
+              "kind": "computation",
+              "statement": "For A = S⁰ a prespectrum is a sequence E₀ → E₁ → ⋯."
+            }
+          ]
+        },
+        {
+          "id": "6.2",
+          "kind": "definition",
+          "name": "TauCeti.Motivic.Prespectrum.IsOmegaSpectrum",
+          "statement": "An A-prespectrum is an Ω-spectrum when E_n → Ω_A E_(n+1) are equivalences; a map is a stable equivalence when Map(−, E) inverts it for every Ω-spectrum E. Ω-spectra are the limit of the Ω_A tower and the local objects for F_(n+1)(A ∧ X) → F_n X with X in a small generating set, so they form an accessible localization (spectrification) inverting exactly the stable equivalences.",
+          "hypotheses": [
+            "S a Noetherian scheme of finite Krull dimension"
+          ],
+          "locator": {
+            "source": "Hov01",
+            "where": "Definition 3.1 and §3; PPR09K Definitions A.28–A.29 and Theorem A.30"
+          },
+          "prerequisites": [
+            "target:6.1",
+            "roadmap:EnhancedDerivedSheaves §E3.2",
+            "roadmap:EnhancedDerivedSheaves §E5:presentability.2"
+          ],
+          "api": [
+            {
+              "name": "spectrification",
+              "role": "structure",
+              "statement": "Accessible localization onto Ω-spectra."
+            },
+            {
+              "name": "stableEquivalence_iff",
+              "role": "characterisation",
+              "statement": "Stable equivalences are the maps spectrification inverts."
+            },
+            {
+              "name": "tower",
+              "role": "characterisation",
+              "statement": "Ω-spectra = limit of the Ω_A tower."
+            }
+          ],
+          "tests": [
+            {
+              "name": "levelwise_stable",
+              "kind": "computation",
+              "statement": "Levelwise equivalences are stable equivalences."
+            },
+            {
+              "name": "truncated_suspension",
+              "kind": "non-example",
+              "statement": "Truncating Σ^∞X below level m ≥ 1 is a stable but not levelwise equivalence for X ≠ ∗."
+            },
+            {
+              "name": "zero",
+              "kind": "degenerate",
+              "statement": "(∗, ∗, …) is an Ω-spectrum."
+            }
+          ]
+        },
+        {
+          "id": "6.3",
+          "kind": "construction",
+          "name": "TauCeti.Motivic.SH",
+          "statement": "SH(S) = H•(S)[T⁻¹] by tensorInversion, with universal Σ^∞_T; Σ^(p,q) = (S¹)^∧(p−2q) ∧ T^∧q; f* symmetric monoidal with f* ⊣ f_* and f_♯ ⊣ f* for smooth f. SH(S) is stable and presentably symmetric monoidal; Σ^(p,q)Σ^(p′,q′) ≃ Σ^(p+p′,q+q′); f*Σ^∞X₊ = Σ^∞(X_S′)₊; Σ^∞(X × 𝔸¹)₊ ≃ Σ^∞X₊.",
+          "hypotheses": [
+            "S a Noetherian scheme of finite Krull dimension"
+          ],
+          "locator": {
+            "source": "Rob15",
+            "where": "Definition 5.10 (p. 101) and Corollary 5.11 (p. 102); BH21 §4.1 (p. 19)"
+          },
+          "prerequisites": [
+            "target:3.3",
+            "target:4.1",
+            "roadmap:EnhancedDerivedSheaves §E5:presentability.2",
+            "roadmap:EnhancedDerivedSheaves §E0.4"
+          ],
+          "api": [
+            {
+              "name": "stable",
+              "role": "structure",
+              "statement": "SH(S) is stable and presentably symmetric monoidal."
+            },
+            {
+              "name": "bigradedSuspension",
+              "role": "structure",
+              "statement": "Σ^(p,q) for p, q ∈ ℤ with additivity."
+            },
+            {
+              "name": "baseChange",
+              "role": "functoriality",
+              "statement": "f*, f_*, f_♯ on SH."
+            }
+          ],
+          "tests": [
+            {
+              "name": "empty",
+              "kind": "degenerate",
+              "statement": "SH(∅) ≃ 0."
+            },
+            {
+              "name": "invertible",
+              "kind": "computation",
+              "statement": "Σ^(2,1) and Σ^(1,1) are invertible."
+            },
+            {
+              "name": "homotopy_invariance",
+              "kind": "computation",
+              "statement": "Σ^∞(X × 𝔸¹)₊ ≃ Σ^∞X₊."
+            }
+          ]
+        },
+        {
+          "id": "6.4",
+          "kind": "theorem",
+          "name": "TauCeti.Motivic.SH.equivOmegaSpectra",
+          "statement": "SH(S) ≃ Ω-T-spectra in H•(S) (telescope formula, valid by the cyclic condition of 4.1); Σ^∞_T corresponds to spectrification ∘ F₀, a localization at stable equivalences on homotopy categories; the Σ^(p,q)Σ^∞X₊ form a set of compact generators; the homotopy category is triangulated with shift Σ^(1,0) and symmetric monoidal, and compactness is tested by coproducts.",
+          "hypotheses": [
+            "S a Noetherian scheme of finite Krull dimension"
+          ],
+          "locator": {
+            "source": "BH21",
+            "where": "§4.1 (p. 19); Rob15 Corollary 5.9 (p. 101); Hoy15 Conventions (p. 4)"
+          },
+          "prerequisites": [
+            "target:4.1",
+            "target:6.2",
+            "target:6.3",
+            "roadmap:EnhancedDerivedSheaves §E5:presentability.2",
+            "roadmap:EnhancedDerivedSheaves §E5:presentability.1",
+            "roadmap:EnhancedDerivedSheaves §E3.3",
+            "roadmap:EnhancedDerivedSheaves §E5:abstract.4",
+            "mathlib:CategoryTheory.Functor.IsLocalization"
+          ],
+          "api": [
+            {
+              "name": "equivOmegaSpectra",
+              "role": "comparison",
+              "statement": "SH(S) ≃ Ω-T-spectra."
+            },
+            {
+              "name": "isLocalization",
+              "role": "comparison",
+              "statement": "Spectrification is a localization at stable equivalences."
+            },
+            {
+              "name": "compactGenerators",
+              "role": "structure",
+              "statement": "Σ^(p,q)Σ^∞X₊ compact generators; E ≃ 0 iff all [Σ^(p,q)Σ^∞X₊, E] vanish."
+            }
+          ],
+          "tests": [
+            {
+              "name": "empty",
+              "kind": "degenerate",
+              "statement": "Both sides are zero for S = ∅."
+            },
+            {
+              "name": "zero_spectrum",
+              "kind": "computation",
+              "statement": "(∗, ∗, …) corresponds to the zero object."
+            },
+            {
+              "name": "model_comparison",
+              "kind": "compatibility",
+              "statement": "The model-categorical SH(S) has an equivalent homotopy category (Rob15 Corollary 5.9, cited)."
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "key": "7",
+      "title": "Stable homotopy groups, Hopf elements and Λ-localisation",
+      "targets": [
+        {
+          "id": "7.1",
+          "kind": "definition",
+          "name": "TauCeti.Motivic.bigradedHomotopy",
+          "statement": "E^(p,q)(X) = [Σ^∞X₊, Σ^(p,q)E], Ẽ^(p,q)(A) = [Σ^∞A, Σ^(p,q)E], π_(p,q)(E) = [Σ^(p,q)𝟙, E], and the homotopy sheaves π_(p,q)(E)_* (Nisnevich sheafification of U ↦ [Σ^(p,q)Σ^∞U₊, E]); shifts, finite sums, long exact sequences, 𝟙 ∧ E ≃ E, f*𝟙 = 𝟙 and E^(p,q)(S) = π_(−p,−q)(E).",
+          "hypotheses": [
+            "S a Noetherian scheme of finite Krull dimension"
+          ],
+          "locator": {
+            "source": "Hoy15",
+            "where": "Conventions (p. 4)"
+          },
+          "prerequisites": [
+            "target:6.3",
+            "target:6.4",
+            "mathlib:CategoryTheory.presheafToSheaf"
+          ],
+          "api": [
+            {
+              "name": "shift",
+              "role": "structure",
+              "statement": "π_(p,q)(Σ^(a,b)E) = π_(p−a,q−b)(E)."
+            },
+            {
+              "name": "exact",
+              "role": "structure",
+              "statement": "Cofibre sequences give long exact sequences."
+            },
+            {
+              "name": "unit",
+              "role": "computation",
+              "statement": "E^(p,q)(S) = π_(−p,−q)(E)."
+            }
+          ],
+          "tests": [
+            {
+              "name": "shift",
+              "kind": "computation",
+              "statement": "π_(p,q)(Σ^(a,b)E) = π_(p−a, q−b)(E)."
+            },
+            {
+              "name": "zero",
+              "kind": "degenerate",
+              "statement": "All groups of the zero spectrum vanish, and all groups vanish over S = ∅."
+            }
+          ]
+        },
+        {
+          "id": "7.2",
+          "kind": "construction",
+          "name": "TauCeti.Motivic.hopfEta",
+          "statement": "Over Spec ℤ, η ∈ π_(1,1)(𝟙) is the Σ^(2,1)-desuspension of Σ̃^∞(𝔸² ∖ 0) → Σ̃^∞ℙ¹ induced by (x, y) ↦ [x : y] under the fixed sphere identifications; ν ∈ π_(3,2)(𝟙) and σ ∈ π_(7,4)(𝟙) are the stable Hopf constructions on the unit-norm spheres of the split quaternions and split octonions; over any S they are pulled back. η equals the Hopf construction on the split complex numbers.",
+          "hypotheses": [
+            "S a Noetherian scheme of finite Krull dimension (classes defined over Spec ℤ and pulled back)"
+          ],
+          "locator": {
+            "source": "DI13",
+            "where": "Definition 4.7 (p. 20), Remark 4.3 and Proposition 4.10 (p. 21)"
+          },
+          "prerequisites": [
+            "target:4.1",
+            "target:6.3",
+            "target:7.1",
+            "mathlib:AlgebraicGeometry.AffineSpace",
+            "tauceti:TauCeti.AlgebraicGeometry.ProjectiveBundles.projectiveBundle"
+          ],
+          "api": [
+            {
+              "name": "eta",
+              "role": "structure",
+              "statement": "η ∈ π_(1,1)(𝟙)."
+            },
+            {
+              "name": "nu_sigma",
+              "role": "structure",
+              "statement": "ν ∈ π_(3,2)(𝟙), σ ∈ π_(7,4)(𝟙)."
+            },
+            {
+              "name": "eta_hopfConstruction",
+              "role": "comparison",
+              "statement": "η is the Hopf construction on the split complex numbers."
+            }
+          ],
+          "tests": [
+            {
+              "name": "bidegree",
+              "kind": "computation",
+              "statement": "(3, 2) − (2, 1) = (1, 1)."
+            },
+            {
+              "name": "real_degree",
+              "kind": "computation",
+              "statement": "On real points the unit circle maps to ℝℙ¹ by θ ↦ [cos θ : sin θ], degree ±2; the swap of ℙ¹ changes the sign."
+            },
+            {
+              "name": "empty",
+              "kind": "degenerate",
+              "statement": "Over S = ∅ all three classes are zero."
+            }
+          ]
+        },
+        {
+          "id": "7.3",
+          "kind": "construction",
+          "name": "TauCeti.Motivic.SH.localization",
+          "statement": "For a multiplicative M ⊆ ℤ_(>0) and Λ = ℤ[M⁻¹], SH(S)_Λ is the full subcategory of spectra on which every m ∈ M acts invertibly, an accessible localization L_Λ (local objects for the maps m on the compact generators); 𝟙_Λ = L_Λ𝟙 and E/n = cofib(n). L_Λ E ≃ E ∧ 𝟙_Λ with 𝟙_Λ a sequential colimit along multiplication maps; π_(p,q)(E_Λ) = π_(p,q)(E) ⊗ Λ; localisations compose; L_Λ commutes with f* and ∧.",
+          "hypotheses": [
+            "S a Noetherian scheme of finite Krull dimension",
+            "M ⊆ ℤ_(>0) multiplicative",
+            "Λ = ℤ[M⁻¹]"
+          ],
+          "locator": {
+            "source": "RSO24",
+            "where": "§1 (Λ = ℤ[1/c])"
+          },
+          "prerequisites": [
+            "target:6.4",
+            "target:7.1",
+            "roadmap:EnhancedDerivedSheaves §E3.2"
+          ],
+          "api": [
+            {
+              "name": "smashing",
+              "role": "characterisation",
+              "statement": "L_Λ E ≃ E ∧ 𝟙_Λ, with 𝟙_Λ a telescope."
+            },
+            {
+              "name": "homotopy",
+              "role": "computation",
+              "statement": "π_(p,q)(E_Λ) = π_(p,q)(E) ⊗ Λ."
+            },
+            {
+              "name": "compose",
+              "role": "structure",
+              "statement": "(E_Λ)_(Λ′) = E_(ΛΛ′); L_Λ commutes with f* and ∧."
+            }
+          ],
+          "tests": [
+            {
+              "name": "sphere",
+              "kind": "computation",
+              "statement": "π_(p,q)(𝟙_Λ) = π_(p,q)(𝟙) ⊗ Λ."
+            },
+            {
+              "name": "trivial",
+              "kind": "degenerate",
+              "statement": "Λ = ℤ gives the identity."
+            },
+            {
+              "name": "moore",
+              "kind": "computation",
+              "statement": "(𝟙/m)_Λ = 0 for m ∈ M."
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "key": "8",
+      "title": "Ring spectra and orientations",
+      "targets": [
+        {
+          "id": "8.1",
+          "kind": "definition",
+          "name": "TauCeti.Motivic.HomotopyRingSpectrum",
+          "statement": "A homotopy ring spectrum is a monoid (E, μ, e) in the homotopy category of SH(S), commutative when μτ = μ; E_∞ and E₁ ring spectra are commutative and associative algebras in SH(S). E^(∗,∗)(X) is a bigraded ring with ring-map pullbacks; 𝟙 is a commutative ring spectrum; E_∞ rings have commutative underlying homotopy rings; f* preserves both notions.",
+          "hypotheses": [
+            "S a Noetherian scheme of finite Krull dimension"
+          ],
+          "locator": {
+            "source": "PPR08",
+            "where": "§1.1 (p. 3); BH21 §4.1"
+          },
+          "prerequisites": [
+            "target:6.4",
+            "target:7.1",
+            "roadmap:EnhancedDerivedSheaves §E5:abstract.2",
+            "roadmap:EnhancedDerivedSheaves §E5:abstract.4"
+          ],
+          "api": [
+            {
+              "name": "cohomologyRing",
+              "role": "structure",
+              "statement": "E^(∗,∗)(X) is a bigraded ring; pullbacks are ring maps."
+            },
+            {
+              "name": "ofCommAlg",
+              "role": "comparison",
+              "statement": "An E_∞-ring has a commutative underlying homotopy ring spectrum."
+            },
+            {
+              "name": "baseChange",
+              "role": "functoriality",
+              "statement": "f* preserves ring spectra."
+            }
+          ],
+          "tests": [
+            {
+              "name": "sphere",
+              "kind": "computation",
+              "statement": "𝟙 is a commutative ring spectrum."
+            },
+            {
+              "name": "zero",
+              "kind": "degenerate",
+              "statement": "The zero spectrum is a ring spectrum with zero rings."
+            },
+            {
+              "name": "MR_MGL",
+              "kind": "compatibility",
+              "statement": "MR is a commutative algebra (11.2); MGL, KGL, KQ ring structures are cited (10.1–10.3)."
+            }
+          ]
+        },
+        {
+          "id": "8.2",
+          "kind": "definition",
+          "name": "TauCeti.Motivic.Orientation",
+          "statement": "For a commutative homotopy ring spectrum E, an orientation is c ∈ Ẽ^(2,1)(ℙ^∞) restricting on ℙ¹ ≃ S^(2,1) to the suspended unit Σ(1); maps of oriented ring spectra preserve it. Orientations push forward along ring maps; c₁^E(L) for globally generated L is the pullback of c along a classifying map, independent of the map; −c is an orientation in PPR08's convention, with law −F(−x, −y).",
+          "hypotheses": [
+            "S a Noetherian scheme of finite Krull dimension"
+          ],
+          "locator": {
+            "source": "NSO09",
+            "where": "§6.2 (pp. 16–17); PPR08 Definition 1.2.1 (pp. 3–4) and §2 (p. 4)"
+          },
+          "prerequisites": [
+            "target:4.1",
+            "target:4.3",
+            "target:8.1",
+            "tauceti:TauCeti.AlgebraicGeometry.InvertibleSheaf.IsGloballyGenerated"
+          ],
+          "api": [
+            {
+              "name": "map",
+              "role": "functoriality",
+              "statement": "Images of orientations under ring maps are orientations."
+            },
+            {
+              "name": "firstChernClass",
+              "role": "structure",
+              "statement": "c₁^E(L) for globally generated L, independent of the classifying map."
+            },
+            {
+              "name": "signConvention",
+              "role": "comparison",
+              "statement": "c ↦ −c compares with PPR08, F(x, y) ↦ −F(−x, −y)."
+            }
+          ],
+          "tests": [
+            {
+              "name": "zero",
+              "kind": "degenerate",
+              "statement": "The zero ring spectrum has exactly one orientation."
+            },
+            {
+              "name": "restriction",
+              "kind": "compatibility",
+              "statement": "An oriented E restricts to an oriented theory E^(2∗,∗) on Sm_k (PPR08 §2, cited); Levine's comparison Lev02 §6 recorded."
+            },
+            {
+              "name": "examples",
+              "kind": "computation",
+              "statement": "c_MGL and c_KGL restrict to Σ(1); MR is oriented by c_MR."
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "key": "9",
+      "title": "K-theory and Grothendieck–Witt presheaves",
+      "targets": [
+        {
+          "id": "9.1",
+          "kind": "construction",
+          "name": "TauCeti.Motivic.kTheoryPresheaf",
+          "statement": "K(X) is the K-theory space of PW18's exact category of big vector bundles on X, a strict presheaf of spaces pointed by 0; it is SchemeKTheoryOperations' K(X), a Nisnevich sheaf, A¹-invariant on regular schemes, so K ∈ H•(S). The Bott class b = [O] − [O(−1)] (Koszul complex of x vanishing at 0, acyclic at ∞) gives b: K → Ω_(ℙ¹,∞)K, an equivalence by the projective bundle equivalence.",
+          "hypotheses": [
+            "S a regular, Noetherian, separated scheme of finite Krull dimension"
+          ],
+          "locator": {
+            "source": "PW18",
+            "where": "§5 (pp. 14–15); PPR09K Definition 2.1 (p. 5)"
+          },
+          "prerequisites": [
+            "target:3.2",
+            "target:3.3",
+            "target:4.1",
+            "roadmap:SchemeKTheoryOperations §1.6",
+            "roadmap:SchemeKTheoryOperations §2.1",
+            "roadmap:SchemeKTheoryOperations §4.12",
+            "roadmap:SchemeKTheoryOperations §5.2",
+            "roadmap:SchemeKTheoryOperations §5.5",
+            "roadmap:EnhancedDerivedSheaves §E0.5"
+          ],
+          "api": [
+            {
+              "name": "isMotivic",
+              "role": "structure",
+              "statement": "K is a Nisnevich sheaf and A¹-invariant: K ∈ H•(S)."
+            },
+            {
+              "name": "bott",
+              "role": "structure",
+              "statement": "b: K → Ω_(ℙ¹,∞)K is an equivalence."
+            },
+            {
+              "name": "comparison",
+              "role": "comparison",
+              "statement": "K(X) is SchemeKTheoryOperations §2.1's K-theory."
+            }
+          ],
+          "tests": [
+            {
+              "name": "field",
+              "kind": "computation",
+              "statement": "K(∅) = ∗ and π₀K(Spec F) = ℤ."
+            },
+            {
+              "name": "bott_nonzero",
+              "kind": "computation",
+              "statement": "b is the class of the point 0, of Euler characteristic 1."
+            },
+            {
+              "name": "ZxGr",
+              "kind": "compatibility",
+              "statement": "K ≃ ℤ × Gr(∞, ∞) over a regular base (SchemeKTheoryOperations §6.9, cited)."
+            }
+          ]
+        },
+        {
+          "id": "9.2",
+          "kind": "construction",
+          "name": "TauCeti.Motivic.grothendieckWittPresheaf",
+          "statement": "GW^[n](X) is Schlichting's Grothendieck–Witt spectrum of bounded complexes of big vector bundles with duality Hom(−, O)[n], KO^[n] its infinite loop space; β ∈ GW^[1]_0(ℙ¹) is the cone form of x: O(−1) → O. Owned theorems: Nisnevich descent (elementary distinguished squares to pullbacks); homotopy invariance; the projective line equivalence GW^[n](X) ⊕ GW^[n−1](X) ≃ GW^[n](X × ℙ¹) via β ∪ −; the Bott sequence GW^[n] → K → GW^[n+1] and GW^[n+4] ≃ GW^[n]. Hence KO^[n] ∈ H•(S) and β ∪ −: KO^[n] ≃ Ω_(ℙ¹,∞)KO^[n+1].",
+          "hypotheses": [
+            "S a regular, Noetherian, separated scheme of finite Krull dimension",
+            "1/2 ∈ Γ(S, O_S)"
+          ],
+          "locator": {
+            "source": "Sch17",
+            "where": "Definition 9.1 (pp. 77–78), Theorems 9.6–9.7 (p. 81), Theorem 9.8 (p. 82), Theorem 9.10 and Lemma 9.12 (p. 85)"
+          },
+          "prerequisites": [
+            "target:9.1",
+            "roadmap:GeometryOfNumbersAndQuadraticArithmetic §6.4",
+            "roadmap:GeometryOfNumbersAndQuadraticArithmetic §6.8a",
+            "roadmap:GeometryOfNumbersAndQuadraticArithmetic §6.10",
+            "roadmap:SchemeKTheoryOperations §1.6",
+            "roadmap:SchemeKTheoryOperations §4.2",
+            "roadmap:SchemeKTheoryOperations §5.2",
+            "roadmap:SchemeKTheoryOperations §5.5",
+            "roadmap:HermitianKTheoryOfPoincareCategories §0.2",
+            "roadmap:HermitianKTheoryOfPoincareCategories §0.5",
+            "roadmap:QuadraticFormInvariants §4A",
+            "tauceti:TauCeti.WittGrothendieckRing"
+          ],
+          "api": [
+            {
+              "name": "nisnevichDescent",
+              "role": "structure",
+              "statement": "GW^[n] sends elementary distinguished squares to pullbacks."
+            },
+            {
+              "name": "homotopyInvariance",
+              "role": "structure",
+              "statement": "GW^[n](X) ≃ GW^[n](X × 𝔸¹)."
+            },
+            {
+              "name": "projectiveLine",
+              "role": "characterisation",
+              "statement": "GW^[n](X) ⊕ GW^[n−1](X) ≃ GW^[n](X × ℙ¹) via β ∪ −."
+            },
+            {
+              "name": "bottSequence",
+              "role": "structure",
+              "statement": "GW^[n] → K → GW^[n+1] cofibre sequence; GW^[n+4] ≃ GW^[n]."
+            }
+          ],
+          "tests": [
+            {
+              "name": "field_GW",
+              "kind": "computation",
+              "statement": "GW^[0]_0(k) = TauCeti.WittGrothendieckRing for char k ≠ 2."
+            },
+            {
+              "name": "forget_hyperbolic",
+              "kind": "computation",
+              "statement": "Forgetful ∘ hyperbolic is 2 on K₀(k); hyperbolic ∘ forgetful is multiplication by ⟨1⟩ + ⟨−1⟩."
+            },
+            {
+              "name": "symplectic",
+              "kind": "computation",
+              "statement": "GW^[2]_0(k) = ℤ via half the rank."
+            },
+            {
+              "name": "affine",
+              "kind": "compatibility",
+              "statement": "On affine X, agrees with HermitianKTheoryOfPoincareCategories §0.5 in nonnegative degrees."
+            },
+            {
+              "name": "empty",
+              "kind": "degenerate",
+              "statement": "For X = ∅ every spectrum is zero."
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "key": "10",
+      "title": "Algebraic cobordism, K-theory and hermitian K-theory spectra",
+      "targets": [
+        {
+          "id": "10.1",
+          "kind": "construction",
+          "name": "TauCeti.Motivic.MGL",
+          "statement": "MGL is the image in SH(S) of the T-prespectrum (Th(γ_n^∨))_n with stabilisation bonding maps; MGL ≃ colim Σ^(−2n,−n)Σ^∞Th(γ_n^∨). The unit is the level-0 map; the Thom class th_MGL ∈ Ẽ^(2,1)(Th(γ₁^∨)) is the level-1 map, restricting on the fibre T to the suspended unit; z*(th_MGL) restricts to −Σ(1) on ℙ¹, so c_MGL := −z*(th_MGL) satisfies the orientation condition. The multiplicative structure is cited (PPR08 Definition 2.1.1, BH21 §16.2), not constructed.",
+          "hypotheses": [
+            "S a Noetherian scheme of finite Krull dimension"
+          ],
+          "locator": {
+            "source": "PPR08",
+            "where": "§2.1 (p. 10), Definition 1.2.1 and Example 1.2.3 (pp. 3–4)"
+          },
+          "prerequisites": [
+            "target:4.1",
+            "target:4.2",
+            "target:4.3",
+            "target:6.1",
+            "target:6.2",
+            "target:6.3",
+            "target:6.4",
+            "target:7.1",
+            "target:8.2"
+          ],
+          "api": [
+            {
+              "name": "colimit",
+              "role": "characterisation",
+              "statement": "Image of a prespectrum = colim Σ^(−2n,−n)Σ^∞E_n; MGL ≃ colim Σ^(−2n,−n)Σ^∞Th(γ_n^∨)."
+            },
+            {
+              "name": "thomClass",
+              "role": "structure",
+              "statement": "th_MGL restricts to the suspended unit on the fibre."
+            },
+            {
+              "name": "orientationClass",
+              "role": "structure",
+              "statement": "c_MGL = −z*(th_MGL) restricts to Σ(1)."
+            }
+          ],
+          "tests": [
+            {
+              "name": "unit_level",
+              "kind": "computation",
+              "statement": "Th(γ₀^∨) = S⁰; the direct sum with Th(γ₀^∨) is the unit isomorphism."
+            },
+            {
+              "name": "trivial_bundle",
+              "kind": "computation",
+              "statement": "Over the base point the n-th Thom space is T^∧n, giving e."
+            },
+            {
+              "name": "sign",
+              "kind": "compatibility",
+              "statement": "On ordinary cohomology z*(th(O(−1))) = −[pt] on ℙ¹."
+            },
+            {
+              "name": "empty",
+              "kind": "degenerate",
+              "statement": "MGL = 0 over S = ∅."
+            },
+            {
+              "name": "cited_ring",
+              "kind": "compatibility",
+              "statement": "Commutative ring (PPR08 Definition 2.1.1 with Rob15 Corollary 5.9), E_∞ (BH21 §16.2, Theorem 16.13), very effective (SO12 Theorem 5.7): cited."
+            }
+          ]
+        },
+        {
+          "id": "10.2",
+          "kind": "construction",
+          "name": "TauCeti.Motivic.KGL",
+          "statement": "KGL is the Ω-T-spectrum (K, K, …) with adjoint bonding maps the Bott map b; the unit picks [O]. KGL^(2n−i,n)(X) ≅ K_i(X) for i ≥ 0 and n ∈ ℤ; Σ^(2,1)KGL ≃ KGL; the classes [O] − [O(−1)] on ℙ^N define c_KGL restricting to b = Σ(1), with no lim¹ term by surjectivity of restrictions.",
+          "hypotheses": [
+            "S a regular, Noetherian, separated scheme of finite Krull dimension"
+          ],
+          "locator": {
+            "source": "PPR09K",
+            "where": "Definition 2.1 and Remark 2.2 (p. 5)"
+          },
+          "prerequisites": [
+            "target:6.4",
+            "target:7.1",
+            "target:8.2",
+            "target:9.1",
+            "roadmap:SchemeKTheoryOperations §5.5"
+          ],
+          "api": [
+            {
+              "name": "representability",
+              "role": "characterisation",
+              "statement": "KGL^(2n−i,n)(X) ≅ K_i(X)."
+            },
+            {
+              "name": "periodicity",
+              "role": "structure",
+              "statement": "Σ^(2,1)KGL ≃ KGL."
+            },
+            {
+              "name": "orientationClass",
+              "role": "structure",
+              "statement": "c_KGL = [O] − [γ₁^∨] restricts to Σ(1)."
+            }
+          ],
+          "tests": [
+            {
+              "name": "K0",
+              "kind": "computation",
+              "statement": "KGL^(2n,n)(X) = K₀(X) for all n."
+            },
+            {
+              "name": "unit",
+              "kind": "computation",
+              "statement": "The unit sends 1 to [O_S] ≠ 0 for S ≠ ∅."
+            },
+            {
+              "name": "sign_convention",
+              "kind": "compatibility",
+              "statement": "Bonding −b (PPR09K) gives an equivalent spectrum via (−1)ⁿ."
+            },
+            {
+              "name": "cited",
+              "kind": "compatibility",
+              "statement": "ℤ × Gr levels, regular base change (PPR09K Remark 2.5), Snaith (BH21 Remark 15.24), ring structure (PPR09K Theorem 3.6, Corollary 3.8): cited."
+            }
+          ]
+        },
+        {
+          "id": "10.3",
+          "kind": "construction",
+          "name": "TauCeti.Motivic.KQ",
+          "statement": "KQ is the Ω-T-spectrum (KO^[0], KO^[1], …) with adjoint bonding maps β ∪ −; the unit picks ⟨1⟩; F: KQ → KGL and H: KGL → KQ are levelwise forgetful and hyperbolic. KQ^(p,q)(X) ≅ GW^[q]_(2q−p)(X) for p ≤ 2q; Σ^(8,4)KQ ≃ KQ; F and H are maps of spectra (F(β) = b and the projection formula).",
+          "hypotheses": [
+            "S a regular, Noetherian, separated scheme of finite Krull dimension",
+            "1/2 ∈ Γ(S, O_S)"
+          ],
+          "locator": {
+            "source": "PW18",
+            "where": "§7, Definition 7.1 and Theorems 7.2 and 7.5 (p. 21)"
+          },
+          "prerequisites": [
+            "target:6.4",
+            "target:7.1",
+            "target:9.1",
+            "target:9.2",
+            "target:10.2",
+            "roadmap:GeometryOfNumbersAndQuadraticArithmetic §6.10",
+            "roadmap:QuadraticFormInvariants §4A"
+          ],
+          "api": [
+            {
+              "name": "representability",
+              "role": "characterisation",
+              "statement": "KQ^(p,q)(X) ≅ GW^[q]_(2q−p)(X) for p ≤ 2q."
+            },
+            {
+              "name": "periodicity",
+              "role": "structure",
+              "statement": "Σ^(8,4)KQ ≃ KQ."
+            },
+            {
+              "name": "forgetfulHyperbolic",
+              "role": "structure",
+              "statement": "F: KQ → KGL and H: KGL → KQ are maps of spectra."
+            }
+          ],
+          "tests": [
+            {
+              "name": "GW",
+              "kind": "computation",
+              "statement": "π_(0,0)KQ = GW(k) for char k ≠ 2."
+            },
+            {
+              "name": "unit",
+              "kind": "computation",
+              "statement": "The unit is ⟨1⟩ and F(e_KQ) = e_KGL."
+            },
+            {
+              "name": "FH",
+              "kind": "computation",
+              "statement": "Over a field F ∘ H = 2 on K₀(k) and H ∘ F = ⟨1⟩ + ⟨−1⟩ on GW(k)."
+            },
+            {
+              "name": "empty",
+              "kind": "degenerate",
+              "statement": "KQ = 0 over S = ∅."
+            },
+            {
+              "name": "cited_ring",
+              "kind": "compatibility",
+              "statement": "Commutative ring structure with unit ⟨1⟩ (PW18 Theorem 1.5, cited)."
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "key": "11",
+      "title": "Big motives, the motive functor and motivic cohomology",
+      "targets": [
+        {
+          "id": "11.1",
+          "kind": "construction",
+          "name": "TauCeti.Motivic.motiveFunctor",
+          "statement": "DM(k, R) is the tensorInversion of R(1)[2] in the presentably symmetric monoidal enhancement DM_eff^∞(k, R) (gap big-DM-enhancement); M: SH(k) → DM(k, R) is the colimit-preserving symmetric monoidal functor induced by tensorInversionUniversal from M^eff, with right adjoint γ^*. M(Σ^∞X₊) = M(X), M(T) = R(1)[2], M(Σ^(p,q)E) = M(E)(q)[p]; DM_eff^∞ → DM is fully faithful (cancellation); compact objects give DM_gm(k, R); γ^* is lax symmetric monoidal.",
+          "hypotheses": [
+            "k a perfect field",
+            "R a commutative ring"
+          ],
+          "locator": {
+            "source": "CD19",
+            "where": "§11.1 and §11.2.c"
+          },
+          "prerequisites": [
+            "target:6.3",
+            "target:6.4",
+            "target:7.1",
+            "gap:big-DM-enhancement",
+            "roadmap:MotivesAndAlgebraicCycles §4.6",
+            "roadmap:MotivesAndAlgebraicCycles §4.9",
+            "roadmap:MotivesAndAlgebraicCycles §4.11",
+            "roadmap:MotivesAndAlgebraicCycles §4.12",
+            "roadmap:EnhancedDerivedSheaves §E5:presentability.2",
+            "roadmap:EnhancedDerivedSheaves §E5:presentability.1",
+            "roadmap:EnhancedDerivedSheaves §E5:abstract.3"
+          ],
+          "api": [
+            {
+              "name": "motive",
+              "role": "structure",
+              "statement": "M(Σ^∞X₊) = M(X), M(T) = R(1)[2], twists and shifts."
+            },
+            {
+              "name": "fullyFaithful",
+              "role": "comparison",
+              "statement": "DM_eff^∞(k, R) → DM(k, R) is fully faithful."
+            },
+            {
+              "name": "compact",
+              "role": "comparison",
+              "statement": "Compact objects of DM(k, R) ↔ DM_gm(k, R)."
+            },
+            {
+              "name": "laxRightAdjoint",
+              "role": "structure",
+              "statement": "γ^* is lax symmetric monoidal."
+            }
+          ],
+          "tests": [
+            {
+              "name": "unit",
+              "kind": "computation",
+              "statement": "M(𝟙) = R and M(T) = R(1)[2]."
+            },
+            {
+              "name": "Gm",
+              "kind": "computation",
+              "statement": "M(Σ^∞𝔾_m) ≃ R ⊕ R(1)[1]."
+            },
+            {
+              "name": "zero",
+              "kind": "degenerate",
+              "statement": "R = 0 gives DM(k, R) = 0."
+            }
+          ]
+        },
+        {
+          "id": "11.2",
+          "kind": "construction",
+          "name": "TauCeti.Motivic.MR",
+          "statement": "MR := γ^*(R(0)) is a commutative algebra in SH(k); H^(p,q)(X; R) := MR^(p,q)(X) ≅ Hom_DM(M(X), R(q)[p]), agreeing with MotivesAndAlgebraicCycles §4.6 for q ≥ 0; R → R′ induces MR → MR′; H̃^(2,1)(ℙ^∞; R) → H̃^(2,1)(ℙ¹; R) ≅ R is bijective, and the preimage c_MR of Σ(1) orients MR.",
+          "hypotheses": [
+            "k a perfect field",
+            "R a commutative ring"
+          ],
+          "locator": {
+            "source": "CD19",
+            "where": "§11.2.c; NSO09 §10 (p. 38)"
+          },
+          "prerequisites": [
+            "target:8.1",
+            "target:8.2",
+            "target:11.1",
+            "roadmap:MotivesAndAlgebraicCycles §4.4",
+            "roadmap:MotivesAndAlgebraicCycles §4.6",
+            "roadmap:MotivesAndAlgebraicCycles §4.9",
+            "roadmap:MotivesAndAlgebraicCycles §4.12",
+            "roadmap:EnhancedDerivedSheaves §E5:abstract.2"
+          ],
+          "api": [
+            {
+              "name": "commAlg",
+              "role": "structure",
+              "statement": "MR is a commutative algebra in SH(k)."
+            },
+            {
+              "name": "motivicCohomology",
+              "role": "characterisation",
+              "statement": "H^(p,q)(X; R) ≅ Hom_DM(M(X), R(q)[p])."
+            },
+            {
+              "name": "coefficientChange",
+              "role": "functoriality",
+              "statement": "R → R′ induces MR → MR′."
+            },
+            {
+              "name": "orientation",
+              "role": "structure",
+              "statement": "c_MR orients MR."
+            }
+          ],
+          "tests": [
+            {
+              "name": "chow",
+              "kind": "compatibility",
+              "statement": "H^(2q,q)(X; ℤ) ≅ CH^q(X) (MotivesAndAlgebraicCycles §4.18)."
+            },
+            {
+              "name": "weight_zero",
+              "kind": "computation",
+              "statement": "H^(p,0)(Spec k; R) is R for p = 0 and zero otherwise."
+            },
+            {
+              "name": "zero",
+              "kind": "degenerate",
+              "statement": "R = 0 gives MR = 0."
+            },
+            {
+              "name": "hyperplane",
+              "kind": "computation",
+              "statement": "c_MR restricts on ℙ^N to the hyperplane class; the formal group law is additive (NSO09 §10, cited)."
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "key": "12",
+      "title": "The homotopy t-structure, slices and very effective spectra",
+      "targets": [
+        {
+          "id": "12.1",
+          "kind": "construction",
+          "name": "TauCeti.Motivic.SH.homotopyTStructure",
+          "statement": "SH(S)_(≥0) is generated under colimits and extensions by Σ^(p,q)Σ^∞X₊ with p − q ≥ 0, and is the connective part of a t-structure (gap generated-t-structure), a Mathlib TStructure on the homotopy category. E ∈ SH(S)_(≤−1) iff [Σ^(a,b)Σ^∞X₊, E] = 0 for a − b ≥ 0; SH(S)_(≥0) is closed under ∧ and Σ^(p,q) for p − q ≥ 0; truncations commute with filtered colimits; f* preserves connectivity and is t-exact for smooth f.",
+          "hypotheses": [
+            "S a Noetherian scheme of finite Krull dimension"
+          ],
+          "locator": {
+            "source": "Hoy15",
+            "where": "§2.1, Lemmas 2.1–2.2 (pp. 4–5)"
+          },
+          "prerequisites": [
+            "target:6.3",
+            "target:6.4",
+            "target:7.1",
+            "gap:generated-t-structure",
+            "mathlib:CategoryTheory.Triangulated.TStructure"
+          ],
+          "api": [
+            {
+              "name": "tStructure",
+              "role": "structure",
+              "statement": "The homotopy t-structure on SH(S)."
+            },
+            {
+              "name": "coconnective_iff",
+              "role": "characterisation",
+              "statement": "E ∈ SH(S)_(≤−1) iff maps from generators with a − b ≥ 0 vanish."
+            },
+            {
+              "name": "closure",
+              "role": "structure",
+              "statement": "Closed under ∧ and Σ^(p,q), p − q ≥ 0; truncations commute with filtered colimits."
+            },
+            {
+              "name": "baseChange",
+              "role": "functoriality",
+              "statement": "f* right t-exact; t-exact for smooth f."
+            }
+          ],
+          "tests": [
+            {
+              "name": "connective",
+              "kind": "computation",
+              "statement": "𝟙 and Σ^∞X₊ are connective; τ_(≥0)E ≃ E for connective E."
+            },
+            {
+              "name": "Gm",
+              "kind": "computation",
+              "statement": "Σ^(1,1)𝟙 and Σ^(−1,−1)𝟙 are connective."
+            },
+            {
+              "name": "empty",
+              "kind": "degenerate",
+              "statement": "Both halves vanish over S = ∅."
+            },
+            {
+              "name": "morel",
+              "kind": "compatibility",
+              "statement": "Over a field, connectivity via homotopy sheaves and the heart (Hoy15 Theorem 2.3, Corollary 2.4, cited)."
+            }
+          ]
+        },
+        {
+          "id": "12.2",
+          "kind": "construction",
+          "name": "TauCeti.Motivic.SH.effectiveCover",
+          "statement": "SH(S)^eff is the localizing subcategory generated by Σ^(p,0)Σ^∞X₊; f_q E → E is the counit of the right adjoint to the inclusion of Σ^(2q,q)SH(S)^eff, and s_q E = cofib(f_(q+1)E → f_q E). Σ^(2,1)SH^eff ⊆ SH^eff; f_q(Σ^(2,1)E) ≃ Σ^(2,1)f_(q−1)E and likewise s_q; f_q E ≃ E on Σ^(2q,q)SH^eff; f_q and s_q are exact and preserve colimits.",
+          "hypotheses": [
+            "S a Noetherian scheme of finite Krull dimension"
+          ],
+          "locator": {
+            "source": "Voe02",
+            "where": "§1 (p. 371) and §2 (p. 373); SO12 §5"
+          },
+          "prerequisites": [
+            "target:6.3",
+            "target:6.4",
+            "target:7.1",
+            "target:12.1",
+            "gap:generated-t-structure",
+            "roadmap:EnhancedDerivedSheaves §E5:presentability.1"
+          ],
+          "api": [
+            {
+              "name": "effectiveCover",
+              "role": "structure",
+              "statement": "f_q as the coreflector onto Σ^(2q,q)SH^eff."
+            },
+            {
+              "name": "slice",
+              "role": "structure",
+              "statement": "s_q E = cofib(f_(q+1)E → f_q E)."
+            },
+            {
+              "name": "shift",
+              "role": "characterisation",
+              "statement": "f_q Σ^(2,1) ≃ Σ^(2,1) f_(q−1) and s_q Σ^(2,1) ≃ Σ^(2,1) s_(q−1)."
+            },
+            {
+              "name": "colimits",
+              "role": "structure",
+              "statement": "f_q and s_q are exact and preserve colimits."
+            }
+          ],
+          "tests": [
+            {
+              "name": "suspension",
+              "kind": "computation",
+              "statement": "f₀Σ^∞X₊ = Σ^∞X₊."
+            },
+            {
+              "name": "shift",
+              "kind": "computation",
+              "statement": "f_q(Σ^(2,1)E) = Σ^(2,1)f_(q−1)E."
+            },
+            {
+              "name": "effective",
+              "kind": "computation",
+              "statement": "Effective E has f_q E = E for q ≤ 0."
+            },
+            {
+              "name": "zero",
+              "kind": "degenerate",
+              "statement": "s_q(0) = 0 and s_q E = 0 for E in Σ^(2q+2,q+1)SH^eff."
+            },
+            {
+              "name": "bachmann",
+              "kind": "compatibility",
+              "statement": "Effective homotopy t-structure over a perfect field (Bac17 §3, Proposition 4, cited)."
+            }
+          ]
+        },
+        {
+          "id": "12.3",
+          "kind": "definition",
+          "name": "TauCeti.Motivic.SH.veryEffective",
+          "statement": "SH(S)^veff is generated under colimits and extensions by the Σ^∞X₊; f̃₀E → E is the counit of the right adjoint of its inclusion. It is closed under Σ^(1,0), Σ^(2,1) and ∧, contains 𝟙, lies in SH^eff ∩ SH_(≥0); f̃₀ is a coreflector commuting with filtered colimits; ring structures on E lift uniquely to f̃₀E.",
+          "hypotheses": [
+            "S a Noetherian scheme of finite Krull dimension"
+          ],
+          "locator": {
+            "source": "SO12",
+            "where": "Definition 5.5 (p. 21) and Lemma 5.6 (p. 22)"
+          },
+          "prerequisites": [
+            "target:8.1",
+            "target:12.1",
+            "target:12.2",
+            "gap:generated-t-structure"
+          ],
+          "api": [
+            {
+              "name": "closure",
+              "role": "structure",
+              "statement": "Closed under Σ^(1,0), Σ^(2,1), ∧; contained in SH^eff ∩ SH_(≥0)."
+            },
+            {
+              "name": "cover",
+              "role": "characterisation",
+              "statement": "Map(A, f̃₀E) ≃ Map(A, E) for very effective A."
+            },
+            {
+              "name": "ring",
+              "role": "structure",
+              "statement": "f̃₀ of a homotopy ring spectrum is a ring spectrum, uniquely."
+            }
+          ],
+          "tests": [
+            {
+              "name": "unit",
+              "kind": "computation",
+              "statement": "𝟙 and Σ^(2,1)E (E very effective) are very effective."
+            },
+            {
+              "name": "connective",
+              "kind": "computation",
+              "statement": "SH^veff ⊆ SH_(≥0)."
+            },
+            {
+              "name": "desuspension",
+              "kind": "non-example",
+              "statement": "Over a field, Σ^(−1,0)𝟙 is not very effective: π_(0,0)𝟙 ≠ 0 via KGL, with Hoy15 Theorem 2.3 (cited)."
+            },
+            {
+              "name": "comparisons",
+              "kind": "compatibility",
+              "statement": "SH(k)^veff = SH(k)^eff ∩ SH(k)_(≥0), f̃₀ = f₀τ_(≥0) (Bac17, ARO20 Remark 2.2); MGL very effective (SO12 Theorem 5.7): cited."
+            }
+          ]
+        },
+        {
+          "id": "12.4",
+          "kind": "construction",
+          "name": "TauCeti.Motivic.kq",
+          "statement": "kq := f̃₀KQ with its cover map kq → KQ, and kq_Λ := kq ∧ 𝟙_Λ. [A, kq] → [A, KQ] is bijective for very effective A; with KQ's cited ring structure, kq is a ring spectrum and kq → KQ a ring map; kq_Λ is very effective and ≃ f̃₀(KQ_Λ).",
+          "hypotheses": [
+            "S a regular, Noetherian, separated scheme of finite Krull dimension",
+            "1/2 ∈ Γ(S, O_S)"
+          ],
+          "locator": {
+            "source": "ARO20",
+            "where": "Definition 2.1 and hypothesis (1.6) (p. 3)"
+          },
+          "prerequisites": [
+            "target:7.3",
+            "target:10.3",
+            "target:12.3"
+          ],
+          "api": [
+            {
+              "name": "cover",
+              "role": "characterisation",
+              "statement": "[A, kq] ≅ [A, KQ] for very effective A."
+            },
+            {
+              "name": "ring",
+              "role": "structure",
+              "statement": "kq is a ring spectrum and kq → KQ a ring map (given KQ's cited ring structure)."
+            },
+            {
+              "name": "localization",
+              "role": "comparison",
+              "statement": "kq_Λ ≃ f̃₀(KQ_Λ)."
+            }
+          ],
+          "tests": [
+            {
+              "name": "unit_maps",
+              "kind": "computation",
+              "statement": "Hom(𝟙, kq) ≅ Hom(𝟙, KQ)."
+            },
+            {
+              "name": "GW",
+              "kind": "computation",
+              "statement": "π_(0,0)kq = GW(k) for char k ≠ 2."
+            },
+            {
+              "name": "very_effective",
+              "kind": "characterisation",
+              "statement": "Hom(E, kq) ≅ Hom(E, KQ) for very effective E."
+            },
+            {
+              "name": "hypothesis",
+              "kind": "compatibility",
+              "statement": "ARO20 (1.6) is needed only for ARO20's theorems."
+            },
+            {
+              "name": "empty",
+              "kind": "degenerate",
+              "statement": "kq = 0 over S = ∅."
+            }
+          ]
+        }
+      ]
+    }
+  ],
+  "suppliers": [
+    {
+      "roadmap": "EnhancedDerivedSheaves",
+      "sections": [
+        "§E0.3",
+        "§E0.4",
+        "§E0.5",
+        "§E0.8",
+        "§E2.7",
+        "§E3.2",
+        "§E3.3",
+        "§E5:abstract.2",
+        "§E5:abstract.3",
+        "§E5:abstract.4",
+        "§E5:presentability.1",
+        "§E5:presentability.2"
+      ],
+      "what": "Quasicategorical foundations: Spaces, sheaves of spaces, presentability, accessible localizations, adjoint functor theorem, compact generation, algebras, lax monoidal right adjoints, stable monoidal homotopy categories, PrL/PrR limits, spectra, the tensor product of presentable categories and tensorInversion."
+    },
+    {
+      "roadmap": "SchemeAndStackFoundations",
+      "sections": [
+        "§2.12",
+        "§2.13",
+        "§4.14",
+        "§5.1",
+        "§5.2",
+        "§5.3",
+        "§5.4",
+        "§5.5",
+        "§5.6",
+        "§5.7",
+        "§5.13"
+      ],
+      "what": "Nisnevich coverings and elementary distinguished squares; Quot-scheme Grassmannians; Chow groups, Chern classes, Gysin maps, intersection products, K₀/G₀ push-forward and homotopy invariance."
+    },
+    {
+      "roadmap": "AlgebraicVectorBundles",
+      "sections": [
+        "§4.2"
+      ],
+      "what": "Vector bundles as relative Spec of symmetric algebras."
+    },
+    {
+      "roadmap": "BordismFormalGroups",
+      "sections": [
+        "§1.2",
+        "§1.3",
+        "§1.5",
+        "§5.1"
+      ],
+      "what": "Universality of the Lazard ring, the invariant differential, the universal p-typical law with Araki's generators, invariant prime ideals."
+    },
+    {
+      "roadmap": "SchemeKTheoryOperations",
+      "sections": [
+        "§1.6",
+        "§2.1",
+        "§4.2",
+        "§4.12",
+        "§5.2",
+        "§5.5",
+        "§6.9"
+      ],
+      "what": "K-theory of schemes: vector-bundle representatives, nonconnective K-theory, Nisnevich excision and descent, regular A¹-invariance, the projective bundle equivalence, and the regular-base H•(S) and ℤ × Gr for comparison."
+    },
+    {
+      "roadmap": "GeometryOfNumbersAndQuadraticArithmetic",
+      "sections": [
+        "§6.4",
+        "§6.8a",
+        "§6.10"
+      ],
+      "what": "Grothendieck–Witt spectra of dg categories with duality, localization, the Bott sequence and 4-periodicity."
+    },
+    {
+      "roadmap": "HermitianKTheoryOfPoincareCategories",
+      "sections": [
+        "§0.2",
+        "§0.5"
+      ],
+      "what": "Shifted genuine Grothendieck–Witt spectra of rings, for the affine comparison."
+    },
+    {
+      "roadmap": "QuadraticFormInvariants",
+      "sections": [
+        "§4A"
+      ],
+      "what": "The Grothendieck–Witt ring GW(k)."
+    },
+    {
+      "roadmap": "MotivesAndAlgebraicCycles",
+      "sections": [
+        "§0.5",
+        "§4.4",
+        "§4.6",
+        "§4.9",
+        "§4.11",
+        "§4.12",
+        "§4.18"
+      ],
+      "what": "Numerical equivalence; Tate complexes, DM_eff(k, R), cancellation, DM_gm(k, R) and its cyclic condition, projective-space motives and the Chow bridge."
+    }
+  ],
+  "consumers": [],
+  "gaps": [
+    {
+      "slug": "pointed-smash-product",
+      "title": "Pointed objects of a presentably symmetric monoidal ∞-category",
+      "neededBy": [
+        "3.3"
+      ],
+      "detail": "For a presentable ∞-category C with finite products preserved by the reflection from presheaves (cartesian closed), the pointed objects C_* = C ⊗ Spaces_* carry a presentably symmetric monoidal smash product with unit the pointed terminal object, and X ↦ X₊ is symmetric monoidal and left adjoint to the forgetful functor. Robalo's Corollary 5.4 and Remark 5.5 (arXiv v3) prove this through Lurie's Higher Algebra Proposition 4.8.2.11. EnhancedDerivedSheaves has presentableTensor and pointed spaces through SSet.coslice but does not state the smash product on C_*.",
+      "needs": "A presentably symmetric monoidal smash product on the pointed objects of a cartesian closed presentable ∞-category, with (−)₊ symmetric monoidal.",
+      "supplier": "EnhancedDerivedSheaves",
+      "section": "Layer E5:presentability: Presentable categories, Ind-completion and their extensions"
+    },
+    {
+      "slug": "generated-t-structure",
+      "title": "t-structures generated by a small set in a presentable stable ∞-category",
+      "neededBy": [
+        "12.1",
+        "12.2",
+        "12.3"
+      ],
+      "detail": "In a presentable stable ∞-category C and a small set G of objects, the full subcategory generated by G under colimits and extensions is presentable, its inclusion has a right adjoint, and it is the connective part of a t-structure on C (Lurie, Higher Algebra, Proposition 1.4.4.11, as Hoy15 §2.1 uses it). When G is closed under desuspension this is the localizing subcategory generated by G. EnhancedDerivedSheaves owns compact generation and accessible localizations but not generated t-structures or coreflective localizing subcategories.",
+      "needs": "The connective part of a t-structure and a right adjoint for the subcategory generated by a small set under colimits and extensions in a presentable stable ∞-category.",
+      "supplier": "EnhancedDerivedSheaves",
+      "section": "Layer E5:presentability: Presentable categories, Ind-completion and their extensions"
+    },
+    {
+      "slug": "big-DM-enhancement",
+      "title": "An ∞-categorical big DM(k, R) with the motive functor",
+      "neededBy": [
+        "11.1",
+        "11.2"
+      ],
+      "detail": "Over a perfect field k and a commutative ring R: a presentably symmetric monoidal ∞-category DM_eff^∞(k, R) whose homotopy category is §4.6's unbounded DM_eff(k, R) with ⊗tr; a colimit-preserving symmetric monoidal functor M^eff from pointed motivic spaces over k sending X₊ to the motive of R_tr(X); change of coefficients along ring maps R → R′, compatible with M^eff; DM(k, R) := tensor inversion of R(1)[2] through EnhancedDerivedSheaves' tensorInversion, whose compact objects have §4.11's DM_gm(k, R) as homotopy category. MotivesAndAlgebraicCycles Layer 4 builds DM_eff(k, R) as a triangulated category and DM_gm(k, R) by its own InvertTensor, without an ∞-enhancement.",
+      "needs": "A presentably symmetric monoidal ∞-enhancement of DM_eff(k, R) with a symmetric monoidal motive functor from pointed motivic spaces and its stabilisation DM(k, R).",
+      "supplier": "MotivesAndAlgebraicCycles",
+      "section": "Layer 4: transfer foundations, geometric motives, and compact support"
+    }
+  ]
+}
