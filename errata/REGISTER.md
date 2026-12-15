@@ -2,7 +2,7 @@
 
 Reviewers, red-team passes and errata jobs record every mistake they find in a source while checking a roadmap's locators: misprints (slips whose intended meaning is clear), errors (a false statement or proof step) and gaps (a step the source does not justify), each with the roadmap, the board pull request or errata job and the head that reported it. Collected by the board sync from the `## Source issues` sections of review, red-team and errata comments; the data is in `errata/source-issues.json`.
 
-15457 mistakes recorded on the board: 8677 misprints, 4073 errors, 2189 gaps, 518 unparsed bullets.
+15459 mistakes recorded on the board: 8679 misprints, 4073 errors, 2189 gaps, 518 unparsed bullets.
 Errata jobs have read the cited sources of 60 roadmaps; in those of 2 they found no mistake.
 The explorer's register (to 2026-10-21) holds 15335 more, kept in `errata/explorer/`: 1525 awaiting review, 13582 confirmed, 228 rejected.
 
@@ -2557,6 +2557,10 @@ The explorer's register (to 2026-10-21) holds 15335 more, kept in `errata/explor
 ## BCS (arXiv v2)
 
 - **Misprint** at proof of Proposition 5.2.1, p. 10: the source says the proof invokes "Proposition 4.1.3" twice; it should be Theorem 4.1.3; affects nothing. Found by AutomorphicCongruences (#129 at bfa3205, 2026-10-26, claude fable).
+
+## BCY2023
+
+- **Misprint** at Definition 4.1, the display before (100), printed page 40: the source says the condition at x = L is on ∂_x h and equals νZ(t, 0); it should be ∂_x Z(t, x) at x = L equals νZ(t, L); affects nothing. Found by KPZUniversalityClassDictionary (#34902 at 7256e88, 2026-12-15, claude fable).
 
 ## BdFFU
 
@@ -7003,6 +7007,10 @@ The explorer's register (to 2026-10-21) holds 15335 more, kept in `errata/explor
 ## Datskovsky–Wright (scanned paper; title not given in the report)
 
 - **Error** at p. 69, the transform of the integral-lattice indicator, against the pairing on p. 37 and the Fourier definition on p. 38: the source says the transform is the mass factor times δ(x1, 3x2, 3x3, x4); it should be δ(x1, x2/3, x3/3, x4) with the same mass factor, the annihilator of their own pairing (witness x = (0, 1/3, 0, 0) over ℚ₃); affects a stated result. Found by  (? at , 2026-10-23, backfill from earlier reviews (claude opus)).
+
+## Dau2023
+
+- **Misprint** at Lemma 2.2, item 4, printed page 14: the source says the skew correction is s⁻¹[(x − y)² − (x − y − sc)²]; it should be s⁻¹[(x − y − sc)² − (x − y)²], as in DOV Lemma 10.2; affects nothing. Found by KPZUniversalityClassDictionary (#34902 at 7256e88, 2026-12-15, claude fable).
 
 ## david-philippon-2002
 
