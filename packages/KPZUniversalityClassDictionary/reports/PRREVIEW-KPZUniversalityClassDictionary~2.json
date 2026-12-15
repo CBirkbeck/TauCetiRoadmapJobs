@@ -1,0 +1,36 @@
+{
+ "review": {
+  "status": "accepted",
+  "reviewer": "independent-review-PRREVIEW-KPZUniversalityClassDictionary~2",
+  "head": "2f4ea7abf7194c503032a636e1eda8d77069855c",
+  "pr": 6444,
+  "folder": "KPZUniversalityClassDictionary",
+  "date": "2026-12-15",
+  "findings": 0,
+  "blocking": 0,
+  "corrections": 4,
+  "format_notes": 1,
+  "notes": "Full review of an unchanged head: the previous review had no finding; its two corrections and one note are not repaired and are carried. Checked: the 15 sampled sections and four more against all 14 sources (two wrong locators, one attribution); every headline and Check recomputed (adversarial table, 37 rows); 12 supplier citations resolved on main and the StochasticCalculus 8.4 addition reviewed; 27 Tau Ceti and 5 Mathlib declarations opened at the pin; Suggested.lean and the supplier file elaborate with sorry as the only warning; one-tactic probe closes 0 of 12 theorems; dependency check 0 problems; the automatic checks all passed, four citation leads set aside as this roadmap's own Lean names.",
+  "text": "352bc7b7229c0cec",
+  "supplier_gaps": "add",
+  "carried": {
+   "from": "2f4ea7abf7194c503032a636e1eda8d77069855c",
+   "head": "f668eebd27da4fccde2e98436e6c4bc88e0a2866",
+   "findings": 4,
+   "lines": 15,
+   "folders": [
+    "KPZUniversalityClassDictionary"
+   ],
+   "corrections": true
+  },
+  "deferred": [
+   {
+    "id": "D01",
+    "severity": "",
+    "title": "C04: the merge-order block lists #6410 (StochasticCalculus) as a prerequisite.",
+    "where": "generated merge-order block of the pull-request description",
+    "raised": "PRREVIEW-KPZUniversalityClassDictionary~2"
+   }
+  ]
+ }
+}
