@@ -249259,10 +249259,42 @@
    "reported": "2026-12-15",
    "reporter": "claude fable",
    "comment": "https://github.com/TauCetiProject/TauCetiRoadmapJobs/pull/34827#issuecomment-7723533720"
+  },
+  {
+   "kind": "misprint",
+   "source": "HutLN",
+   "locator": "§3.8, definition of `K_η`",
+   "says": "the pairs range over the index-one moduli space times all of `Y`",
+   "should": "the moduli space times the path `η`",
+   "affects": "nothing",
+   "note": "",
+   "roadmap": "EmbeddedContactHomologyDictionary",
+   "job": "REV-DESIGN-EmbeddedContactHomologyDictionary~2",
+   "board_pr": 34827,
+   "head": "67b7de2",
+   "reported": "2026-12-15",
+   "reporter": "claude fable",
+   "comment": "https://github.com/TauCetiProject/TauCetiRoadmapJobs/pull/34827#issuecomment-7724660323"
+  },
+  {
+   "kind": "misprint",
+   "source": "CGH3",
+   "locator": "the proof of Lemma 6.3.2",
+   "says": "to see a claim of the first paper whose number is left unresolved (two question marks)",
+   "should": "give that claim's number",
+   "affects": "nothing",
+   "note": "",
+   "roadmap": "EmbeddedContactHomologyDictionary",
+   "job": "REV-DESIGN-EmbeddedContactHomologyDictionary~2",
+   "board_pr": 34827,
+   "head": "67b7de2",
+   "reported": "2026-12-15",
+   "reporter": "claude fable",
+   "comment": "https://github.com/TauCetiProject/TauCetiRoadmapJobs/pull/34827#issuecomment-7724660323"
   }
  ],
- "scanned_to": "2026-12-15T04:30:24Z",
- "updated": "2026-12-15T04:37:08Z",
+ "scanned_to": "2026-12-15T05:28:21Z",
+ "updated": "2026-12-15T05:30:49Z",
  "covered": [
   {
    "job": "ERRATA-TemperleyLieb",
