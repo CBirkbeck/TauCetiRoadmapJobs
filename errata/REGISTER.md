@@ -2,7 +2,7 @@
 
 Reviewers, red-team passes and errata jobs record every mistake they find in a source while checking a roadmap's locators: misprints (slips whose intended meaning is clear), errors (a false statement or proof step) and gaps (a step the source does not justify), each with the roadmap, the board pull request or errata job and the head that reported it. Collected by the board sync from the `## Source issues` sections of review, red-team and errata comments; the data is in `errata/source-issues.json`.
 
-15578 mistakes recorded on the board: 8760 misprints, 4100 errors, 2197 gaps, 521 unparsed bullets.
+15579 mistakes recorded on the board: 8761 misprints, 4100 errors, 2197 gaps, 521 unparsed bullets.
 Errata jobs have read the cited sources of 60 roadmaps; in those of 2 they found no mistake.
 The explorer's register (to 2026-10-21) holds 15335 more, kept in `errata/explorer/`: 1525 awaiting review, 13582 confirmed, 228 rejected.
 
@@ -1655,6 +1655,10 @@ The explorer's register (to 2026-10-21) holds 15335 more, kept in `errata/explor
 ## ariasdereyna2024
 
 - **Gap** at Lemma 6, display (4) (p. 5, lines 227 and 285–299): the source says the real-part term is bounded by multiplying the factor `Y + H` by `2Y`, which needs the real part nonnegative; it should be carry `(Y + H)` or the absolute value, as the proof of Theorem 7 does at line 408; affects the proof. Found by ExplicitCharacterSumsAndSieves (#8420 at b9a1276, 2026-11-07, claude fable).
+
+## ARO20
+
+- **Misprint** at Remark 2.2, p. 4: the source says the very effective cover with index q of E is the effective cover f₀ of the connective cover; it should be the cover with index 0, as Definition 2.1 uses; affects nothing. Found by MotivicHomotopyAndCobordismDictionary (#35446 at 5ad79ba, 2026-12-15, claude fable).
 
 ## Arthur (Art80, 1980)
 
