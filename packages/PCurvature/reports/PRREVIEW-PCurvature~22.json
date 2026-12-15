@@ -1,0 +1,17 @@
+{
+ "review": {
+  "status": "accepted",
+  "reviewer": "independent-review-PRREVIEW-PCurvature~22",
+  "head": "5bfe8bdf130265c79d02a517468eb3f9b76f632a",
+  "pr": 5711,
+  "folder": "PCurvature",
+  "date": "2026-12-15",
+  "findings": 0,
+  "blocking": 0,
+  "corrections": 2,
+  "format_notes": 0,
+  "notes": "incremental re-review of 0 changed lines since 5bfe8bd; this round checked the pull request's title and description (read in full from the live pull request) against the folder's 21-line change and the head: one sentence wrong about Research context (C01), one omission, the removed K3Surfaces consumer sentence (C02, carried). No seeded-sample target lies in a changed passage. Automatic checks all passed; depcheck 27 roadmaps, 116 edges, 0 problems; Suggested.lean elaborates with 11 sorry warnings only. Katz 1972 not readable (paywalled).",
+  "text": "762f789e4a80fb39",
+  "supplier_gaps": "add"
+ }
+}
