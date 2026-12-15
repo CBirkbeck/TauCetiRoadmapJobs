@@ -15,3 +15,20 @@ licence_class = "none"
 status = "uncertified"
 version_note = "paywalled; cited by its locator without the text"
 cited_for = ["8.3"]
+
+[[source]]
+id = "Jannsen1988"
+authors = "Uwe Jannsen"
+title = "Continuous étale cohomology"
+year = 1988
+venue = "Mathematische Annalen 280 (1988), 207–245"
+locator_scheme = "theorem"
+locator = "§3, definition and (3.1), p. 216; Theorem 3.2, pp. 216–217; Theorem 2.2, p. 215"
+url = "https://gdz.sub.uni-goettingen.de/download/pdf/PPN235181684_0280/LOG_0022.pdf"
+fetched_from = "https://gdz.sub.uni-goettingen.de/download/pdf/PPN235181684_0280/LOG_0022.pdf"
+fetched_at = "2026-12-14T23:57:37Z"
+sha256 = "1123432fd3fb8dff8296949ebcb86dcac884374bc4507c368a7a6074be84bad1"
+licence_class = "open-repository"
+status = "certified"
+accessed = "2026-12-14"
+cited_for = ["1.11"]
