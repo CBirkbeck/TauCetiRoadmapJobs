@@ -1,0 +1,29 @@
+{
+ "review": {
+  "status": "accepted",
+  "reviewer": "independent-review-PRREVIEW-ArithmeticGaloisRepresentations~50",
+  "head": "711d69a3f50b0e66b371e3aa2ad1a2362ec09af4",
+  "pr": 6292,
+  "folder": "ArithmeticGaloisRepresentations",
+  "date": "2026-12-15",
+  "findings": 0,
+  "blocking": 0,
+  "corrections": 1,
+  "format_notes": 4,
+  "notes": "incremental re-review of 20 changed lines since 17bb72a; checked the three added source locators against the texts (Deligne 1973 1.1 p. 507 and 2.3 p. 523; Khare-Wintenberger 2009 (I) 5.1 p. 7), the identification of R_C(G_F) with ArtinRepresentations 1.6, the reworded build-guide and Scope sentences against 2.10 and PadicHodgeTheory 3.8 at this head, and the title and full live description against the head (one small correction: the description names 4.1, which the change does not touch). Previous C01-C04 repaired; N01-N03 carried. Automatic checks all passed; depcheck 0 problems; Suggested.lean elaborates with 20 sorry warnings only.",
+  "text": "d9ba3803fdfdb2c7",
+  "supplier_gaps": "add",
+  "carried": {
+   "from": "711d69a3f50b0e66b371e3aa2ad1a2362ec09af4",
+   "head": "711d69a3f50b0e66b371e3aa2ad1a2362ec09af4",
+   "findings": 1,
+   "lines": 0,
+   "folders": [],
+   "corrections": true
+  },
+  "rewrote": {
+   "from": "429a8b44cb13c4a3",
+   "to": "429a8b44cb13c4a3"
+  }
+ }
+}
