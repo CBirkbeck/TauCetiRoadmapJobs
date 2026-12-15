@@ -1,0 +1,17 @@
+{
+ "review": {
+  "status": "accepted",
+  "reviewer": "independent-review-PRREVIEW-DecisionTreeComplexityPartII~2",
+  "head": "cc68c559eed7324c065247f701a2640a041f6aae",
+  "pr": 3330,
+  "folder": "DecisionTreeComplexityPartII",
+  "date": "2026-12-15",
+  "findings": 0,
+  "blocking": 0,
+  "corrections": 1,
+  "format_notes": 1,
+  "notes": "Full re-review. Previous C01 and C02 repaired, N01 kept. Sample: all 8 targets (1.1, 1.2, 2.1, 2.2, 3.1, 4.1, 4.2, 4.3), 9 locators read in BuhrmanDeWolf2002 and Huang2019. Exhaustive recomputation: 1.1 on n<=4, 1.2 on 11748 pairs, 2.1 on 168 monotone functions, 2.2 for n<=8, 3.1 on every H with m<=4, families for small k. 28 library declarations opened at the pin; Tau Ceti states none of the targets. Automatic checks all passed; depcheck 0 problems; Suggested.lean elaborates with 8 sorry warnings only; one-tactic probe closes 0 of 8. One small correction (two Checks fail at n = 0), one format note. Outside Lean repositories named in the Scope were not opened.",
+  "text": "91af6dae929f8575",
+  "supplier_gaps": "add"
+ }
+}
