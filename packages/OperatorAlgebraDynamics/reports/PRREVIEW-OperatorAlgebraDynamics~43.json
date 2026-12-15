@@ -1,0 +1,28 @@
+{
+ "review": {
+  "status": "accepted",
+  "reviewer": "independent-review-PRREVIEW-OperatorAlgebraDynamics~43",
+  "head": "98088af9131e53f0627d61f64b0f158107fa49ad",
+  "pr": 6303,
+  "folder": "OperatorAlgebraDynamics",
+  "date": "2026-12-15",
+  "findings": 0,
+  "blocking": 0,
+  "corrections": 3,
+  "format_notes": 0,
+  "notes": "review of the change against main: 329 changed lines since c5d46a6. Checked: every statement, route and Check of the D6 étale paragraph, §D6.FullGroups and §D6.AmenableActions recomputed (21-row adversarial table); the seeded sample (saddle flow and D5.Fields against Williams Example 3.32 pp. 96-97 and Theorem E.17 p. 405; Cuntz families by computation, Cuntz 1977 unreadable); 4 supplier citations resolved on main; 11 library declarations opened at the pins; dependency check 0 problems; automatic checks all passed; Suggested.lean unchanged, elaborates with 18 sorry warnings only. The folder is unchanged since the earlier review, whose three small corrections stand (no sources on the new text, an ambiguous Scope sentence, the description's open points omit this folder's targets).",
+  "text": "2b2536cce285cc6c",
+  "supplier_gaps": "add",
+  "carried": {
+   "from": "98088af9131e53f0627d61f64b0f158107fa49ad",
+   "head": "aaaed187976acaf281905f4edd50bd6dea2eb350",
+   "findings": 3,
+   "lines": 57,
+   "folders": [
+    "OperatorAlgebraDynamics"
+   ],
+   "corrections": true,
+   "onto": "fe500527ab9b46849273d352e4e6af404b336f7b"
+  }
+ }
+}
