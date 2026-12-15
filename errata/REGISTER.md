@@ -2,7 +2,7 @@
 
 Reviewers, red-team passes and errata jobs record every mistake they find in a source while checking a roadmap's locators: misprints (slips whose intended meaning is clear), errors (a false statement or proof step) and gaps (a step the source does not justify), each with the roadmap, the board pull request or errata job and the head that reported it. Collected by the board sync from the `## Source issues` sections of review, red-team and errata comments; the data is in `errata/source-issues.json`.
 
-15503 mistakes recorded on the board: 8711 misprints, 4078 errors, 2193 gaps, 521 unparsed bullets.
+15507 mistakes recorded on the board: 8713 misprints, 4080 errors, 2193 gaps, 521 unparsed bullets.
 Errata jobs have read the cited sources of 60 roadmaps; in those of 2 they found no mistake.
 The explorer's register (to 2026-10-21) holds 15335 more, kept in `errata/explorer/`: 1525 awaiting review, 13582 confirmed, 228 rejected.
 
@@ -8043,6 +8043,10 @@ The explorer's register (to 2026-10-21) holds 15335 more, kept in `errata/explor
 - **Gap** at proof of Theorem 97.2, printed p. 385: the source says for n > 0 and d > 1 a normic form exists by Lemma 97.1; it should be first treat algebraically closed fields for every n, since they are C_n and have no normic form; affects the proof. Found by RealSurfacePeriodIndex (#13094 at dc9e153, 2026-11-16, claude fable).
 - **Gap** at proof of Theorem 97.2, printed page 385: the source says after the cases n = 0 and d = 1 a normic form exists; it should be also treat an algebraically closed field regarded as C_n with n > 0, where none exists and the first case applies; affects the proof. Found by RealSurfacePeriodIndex (#13094 at a2b9a07, 2026-11-16, claude fable).
 
+## Eli18
+
+- **Misprint** at §1, condition (L1): the source says the derivative of the Lyapunov function along the Liouville field is strictly larger than a multiple of the squared norm of the field; it should be at least that multiple, since both vanish at zeros; affects nothing. Found by WrappedFukayaCategoriesDictionary (#35114 at bcba7ce, 2026-12-15, claude fable).
+
 ## Elkies
 
 - **Misprint** at the paragraph after equation (153), author p. 55, Elkies line 2505: the source says the upper double-cover curve has seven finite rational points; it should be the lower elliptic quotient `X₀⁺⁺(75)`; affects nothing. Found by EllipticCurveModularityWild3Adic (#135 at b3316c7, 2026-10-23, codex gpt-6-astra).
@@ -11156,6 +11160,7 @@ The explorer's register (to 2026-10-21) holds 15335 more, kept in `errata/explor
 ## HS26
 
 - **Error** at §2.3, the paragraph after the definition of a Weinstein manifold: the source says the ideal boundary of a Weinstein manifold is connected, with no condition on the dimension; it should be for dimension at least four, since the cotangent bundle of the circle has two boundary circles; affects nothing. Found by WrappedFukayaCategoriesDictionary (#35114 at 12e556b, 2026-12-15, claude fable).
+- **Error** at §2.3, the paragraph after the definition of a Weinstein manifold: the source says the boundary of a Weinstein manifold is connected, with no condition on the dimension; it should be for dimension at least four, since the cotangent bundle of the circle has two boundary circles; affects nothing. Found by WrappedFukayaCategoriesDictionary (#35114 at bcba7ce, 2026-12-15, claude fable).
 
 ## Hsieh2012
 
@@ -14970,6 +14975,7 @@ The explorer's register (to 2026-10-21) holds 15335 more, kept in `errata/explor
 
 ## NS20
 
+- **Misprint** at §6, the definition of the presheaf: the source says the kernel of the quotient as sheaves microsupported in the complement of the open set inside the base manifold; it should be the complement inside the cotangent bundle; affects nothing. Found by WrappedFukayaCategoriesDictionary (#35114 at bcba7ce, 2026-12-15, claude fable).
 - **Misprint** at §6, the definition of the presheaf and Remark 6.1: the source says the kernel of the quotient as sheaves microsupported in the complement of the open set inside the base manifold; it should be the complement inside the cotangent bundle; affects nothing. Found by WrappedFukayaCategoriesDictionary (#35114 at 12e556b, 2026-12-15, claude fable).
 
 ## NT20
@@ -16892,6 +16898,10 @@ The explorer's register (to 2026-10-21) holds 15335 more, kept in `errata/explor
 - **Error** at §4, footnote 1, p. 144 (Segal line 632): the source says every compact group with a dense cyclic subgroup is a torus times a finite cyclic group; it should be restrict that characterization to compact Lie groups; the additive p-adic integers are a counterexample without this restriction; affects a stated result. Found by TopologicalKTheory (ERRATA-TopologicalKTheory at 7575afa, 2026-10-24, codex gpt-6-astra).
 - **Gap** at §5, deduction after Proposition 5.1, p. 146 (Segal line 700): the source says localizing the infinite product of orbit representation rings gives zero when each factor localizes to zero; it should be obtain finitely many local annihilators using continuity and compactness, multiply them, and apply Proposition 5.1; localization need not commute with infinite products; affects the proof. Found by TopologicalKTheory (ERRATA-TopologicalKTheory at 7575afa, 2026-10-24, codex gpt-6-astra).
 - **Error** at §5, definition before Proposition 5.4, p. 147 (Segal line 732): the source says local equivariant contractibility at points is equivalent to local equivariant deformation retraction onto orbits for compact G; it should be require G Lie for this equivalence; translation on G=(S¹)^ℕ satisfies the orbit condition but the underlying space is not locally contractible; affects a stated result. Found by TopologicalKTheory (ERRATA-TopologicalKTheory at 7575afa, 2026-10-24, codex gpt-6-astra).
+
+## Sei00
+
+- **Error** at Example 2.7: the source says the two-fold Maslov covering of a line bundle is given by orientations of the Lagrangian tensored with the line; it should be its determinant tensored with the line, since for even dimension the tensor product ignores the line; affects nothing. Found by WrappedFukayaCategoriesDictionary (#35114 at bcba7ce, 2026-12-15, claude fable).
 
 ## SERIES05
 
