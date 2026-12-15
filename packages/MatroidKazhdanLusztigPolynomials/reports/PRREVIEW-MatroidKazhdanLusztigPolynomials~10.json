@@ -1,0 +1,17 @@
+{
+ "review": {
+  "status": "accepted",
+  "reviewer": "independent-review-PRREVIEW-MatroidKazhdanLusztigPolynomials~10",
+  "head": "a9e0efa3b3960a489af522b3ff9a4aa4f67183ff",
+  "pr": 5478,
+  "folder": "MatroidKazhdanLusztigPolynomials",
+  "date": "2026-12-15",
+  "findings": 0,
+  "blocking": 0,
+  "corrections": 1,
+  "format_notes": 0,
+  "notes": "incremental re-review of 0 changed lines since a9e0efa; this round read the rewritten title and description against the head: both small corrections of the previous review (C01 contradictory build sentences, C02 whole-change statement) are repaired; one small correction remains (the word 'original' for six theorems, one of which was added later). Recomputed charPoly_sum on U(1,1)+U(1,1) and loop+U(1,1), the IsKL reflection identity on U(1,1), and the 2i<d counterexample m=d=i=1. Suggested.lean elaborates with six sorry warnings only; automatic checks all passed; dependency check 0 problems; cited supplier sections present on main; nothing changed outside the folder. No seeded source locator rechecked (no passage changed); Stanley EC1 and Gao-Xie not readable; the hosted build link was not opened.",
+  "text": "8a0c0dc21748b568",
+  "supplier_gaps": "add"
+ }
+}
