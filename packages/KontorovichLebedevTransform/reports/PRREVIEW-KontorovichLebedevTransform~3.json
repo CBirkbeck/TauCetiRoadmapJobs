@@ -1,0 +1,17 @@
+{
+ "review": {
+  "status": "accepted",
+  "reviewer": "independent-review-PRREVIEW-KontorovichLebedevTransform~3",
+  "head": "846c03596c68e187219792e26064831262c05365",
+  "pr": 6135,
+  "folder": "KontorovichLebedevTransform",
+  "date": "2026-12-15",
+  "findings": 0,
+  "blocking": 0,
+  "corrections": 0,
+  "format_notes": 0,
+  "notes": "incremental re-review of 17 changed lines since e48f169: the previous small correction C01 (range of failure at nu = 0) is applied in the README, the Lean docstring and the description; the new Check at nu = 0, p = 2 was recomputed (0.28417, 0.13584, 0.09694) and the p = 1 and nu = 1/4 controls again; the two supplier headings turned into links resolve to roadmaps on main, sections 2.4 and 4.2 read; dependency check 0 problems (not in the merge order yet); Suggested.lean elaborates with 22 sorry warnings only; no change outside the folder; one automatic check (section comment over the #check lines) set aside as a false positive. The sampled locator of 8.1 (Yakubovich p. 178) is not readable.",
+  "text": "751e18afce91d453",
+  "supplier_gaps": "add"
+ }
+}
