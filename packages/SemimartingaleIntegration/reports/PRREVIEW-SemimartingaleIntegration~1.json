@@ -1,0 +1,17 @@
+{
+ "review": {
+  "status": "needs_changes",
+  "reviewer": "independent-review-PRREVIEW-SemimartingaleIntegration~1",
+  "head": "579fa0f842f02f6744b43589700da7641564a24d",
+  "pr": 6410,
+  "folder": "SemimartingaleIntegration",
+  "date": "2026-12-15",
+  "findings": 1,
+  "blocking": 1,
+  "corrections": 4,
+  "format_notes": 3,
+  "notes": "Full review. Seeded sample of 15 sections read and their Checks recomputed; 11 source locators checked against the text of 5 open sources (Beiglböck–Siorpaes, Jacod 1980, Émery 1979 and 1980, Lenglart 1977); the books (Métivier, He–Wang–Yan, Jacod–Shiryaev, Protter) and the paywalled papers could not be read. 200 supplier citations resolved against GeneralTheoryOfProcesses at this head, all found. Library citations checked at the pins: one Tau Ceti module and one declaration cited in §2.2 do not exist (R01). Dependency check: 0 problems. Suggested.lean elaborates, sorry the only warning; 10 headline signatures compared with the README; 2 one-tactic probes. Automatic checks on sorry in definitions and on choice in definitions set aside as false positives.",
+  "text": "4bb6275e54db8e6a",
+  "supplier_gaps": "add"
+ }
+}
