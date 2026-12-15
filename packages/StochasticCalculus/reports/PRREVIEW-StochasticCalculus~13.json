@@ -1,0 +1,17 @@
+{
+ "review": {
+  "status": "accepted",
+  "reviewer": "independent-review-PRREVIEW-StochasticCalculus~13",
+  "head": "c0b30984fe52bb0af74f17af7383543206eb2fa5",
+  "pr": 6410,
+  "folder": "StochasticCalculus",
+  "date": "2026-12-15",
+  "findings": 0,
+  "blocking": 0,
+  "corrections": 1,
+  "format_notes": 1,
+  "notes": "incremental re-review of 125 changed lines since 579fa0f. Checked: both previous findings (R01 jump exhaustion of 2.5 against GeneralTheoryOfProcesses 1.11 target 6; R02 strongly adapted local martingale of class DL in 2.2) repaired, the three small corrections and N01 repaired, N02 partly (one format note remains); the changed passages of 0.5, 2.1, 2.2, 2.5, 3.2 recomputed (graph at time 0, mean 2/sqrt(pi) of the right-endpoint Check) with 15 supplier citations opened at this head; no seeded-sample source locator falls in the changed passages; Suggested.lean elaborates with 40 sorry warnings only and its Indistinguishable is now Mathlib's; automatic checks all passed; dependency check 0 problems; pull request text read against the head (one omission, 5.3).",
+  "text": "88c98e999c3bcae6",
+  "supplier_gaps": "add"
+ }
+}
