@@ -1,8 +1,11 @@
 module
 
 public import Mathlib.AlgebraicGeometry.Morphisms.Smooth
+public import TauCeti.AlgebraicGeometry.Blowup.EffectiveCartier
 public import TauCeti.AlgebraicGeometry.Blowup.IdealSheaf
+public import TauCeti.AlgebraicGeometry.IntersectionNumber.Basic
 public import TauCeti.AlgebraicGeometry.Morphisms.IsoLocus
+public import TauCeti.AlgebraicGeometry.ProjectiveSpectrum.ProjectiveLine.Basic
 public import TauCeti.AlgebraicGeometry.WeilDivisor.Scheme.Cartier.Inverse
 
 /-!
@@ -10,11 +13,15 @@ public import TauCeti.AlgebraicGeometry.WeilDivisor.Scheme.Cartier.Inverse
 
 The roadmap is `README.md`; this file is not the roadmap. It states the roadmap's headline
 theorems that are statable against the pinned Mathlib and Tau Ceti, each with `sorry`, together with
-the two notions they need: `ℚ`-factoriality (README 0.1) and small morphisms (README 1.1).
+the definitions they need: `ℚ`-factoriality (README 0.1), small morphisms (README 1.1), and the
+threefold node with its planes and its vertex (README 2.4).
 
 Stated here, from the headline on the Atiyah flop (README 2.4): the two blow-ups of the threefold
 node along its planes are smooth over the field and small over the node
-(`smooth_and_isSmall_blowup_plane`), and the node is not `ℚ`-factorial (`not_isQFactorial_node`).
+(`smooth_and_isSmall_blowup_plane`); the fibre of each over the vertex, its exceptional curve, is a
+projective line over the field, on which the exceptional divisor of the blow-up, the strict
+transform of the plane, has degree `−1` (`exists_vertex_fiber_iso_projectiveLine`); and the node is
+not `ℚ`-factorial (`not_isQFactorial_node`).
 
 Not statable at the pins:
 
@@ -22,10 +29,8 @@ Not statable at the pins:
   canonical sheaf of a normal scheme, so neither `K_X` nor `K_Y` nor the log pullback can be
   formed.
 * *The rest of the Atiyah flop* (README 2.4): crepancy needs the canonical divisor of the singular
-  node, which the pins lack. The degree `F·ℓ = −1` needs the fibre over the vertex as a scheme over
-  the field together with the class of the exceptional ideal on it, which would be an ad hoc
-  encoding of one example rather than the README's notion. The flop relation needs `D`-flips, that
-  is relative ampleness of `ℝ`-Cartier strict transforms, which the pins lack.
+  node, which the pins lack. The flop relation needs `D`-flips, that is relative ampleness of
+  `ℝ`-Cartier strict transforms, which the pins lack.
 * *A run with scaling* (README 4.2): the pins have no extremal contractions of a pair, no runs of
   the program and no Mori fibre spaces.
 * *Cox sheaves* (README 5.1): the pins have no sheaf of algebras graded by the class group and no
@@ -80,6 +85,30 @@ theorem smooth_and_isSmall_blowup_plane (k : Type u) [Field k] (j : Fin 4)
     Smooth ((planeIdealSheaf k j).blowupToBase ≫
         Spec.map (CommRingCat.ofHom (algebraMap k (nodeRing k)))) ∧
       IsSmall (planeIdealSheaf k j).blowupToBase := by
+  sorry
+
+/-- The vertex of the threefold node `Z = V(xy − zw)`: the `k`-point at the origin, given by
+evaluating `x, y, z, w` at `0` (README 2.4). -/
+def nodeVertex (k : Type u) [Field k] : nodeRing k →+* k :=
+  Ideal.Quotient.lift _ (MvPolynomial.eval 0) fun a ha => by
+    obtain ⟨c, rfl⟩ := Ideal.mem_span_singleton'.mp ha
+    simp
+
+/-- **The Atiyah flop, its exceptional curves** (README 2.4 (i) and (ii)). Over any field `k`, the
+fibre of each of the blow-ups `X = Bl_(x,z) Z` and `X⁺ = Bl_(x,w) Z` over the vertex of the
+threefold node `Z = V(xy − zw)` is isomorphic over `k` to the projective line `ℓ = ℙ¹_k`, and the
+exceptional divisor `F` of the blow-up, whose ideal is the inverse image of the ideal of the plane
+and which is the strict transform of the plane, has degree `F·ℓ = −1` on it. -/
+theorem exists_vertex_fiber_iso_projectiveLine (k : Type u) [Field k] (j : Fin 4)
+    (hj : j = 2 ∨ j = 3) :
+    ∃ e : Limits.pullback (planeIdealSheaf k j).blowupToBase
+        (Spec.map (CommRingCat.ofHom (nodeVertex k))) ≅
+        TauCeti.AlgebraicGeometry.projectiveLine k,
+      e.hom ≫ TauCeti.SymmetricAlgebra.projToSpec k (Fin 2 → k) = Limits.pullback.snd _ _ ∧
+        TauCeti.AlgebraicGeometry.LineBundleClass.intersectionNumber k
+          (e.inv ≫ Limits.pullback.fst _ _)
+          (TauCeti.AlgebraicGeometry.LineBundleClass.mk
+            (planeIdealSheaf k j).isEffectiveCartier_comap_blowupToBase.toInvertibleSheaf)⁻¹ = -1 := by
   sorry
 
 /-- **The threefold node is not `ℚ`-factorial** (README 0.1 and 2.4 (v)). For a field `k`, some

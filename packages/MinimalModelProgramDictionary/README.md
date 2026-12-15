@@ -33,8 +33,8 @@ The headline statements are these.
   plane x = z = 0 has degree −1 on the exceptional curve of X, X⁺ → Z is the F-flop of X → Z, and
   Z is not ℚ-factorial.
 - *A run with scaling.* On the blow-up of ℙ²_k at a rational point, with A = 4H − E, the only run of
-  the program with scaling of A that stops has λ₀ = 1, contracts E, has λ₁ = 3/4 on ℙ², and stops
-  at the Mori fibre space ℙ² → Spec k.
+  the program with scaling of A that stops, up to isomorphism, has λ₀ = 1, contracts E, has
+  λ₁ = 3/4 on ℙ², and stops at the Mori fibre space ℙ² → Spec k.
 - *Cox sheaves.* Let X be a normal integral Noetherian scheme over an algebraically closed field k,
   with finitely generated class group and with k^× as its group of invertible functions. Any two
   choices of data give Cox sheaves that are isomorphic as class-group-graded O_X-algebras. Over ℝ
@@ -74,7 +74,8 @@ The layers below are ordered by what the later notions need.
 
 Layers 0–4 form a chain. Layers 5–9 do not use one another, except that Layer 9 uses Layer 8:
 Layer 5 rests on Layers 0–1 (its Checks also use the Atiyah flop of 2.4), Layer 6 on Layers 0–2,
-Layers 7 and 8 on Layer 0 alone, and Layer 9 on Layers 0 and 8.
+Layers 7 and 8 on Layer 0 alone (a Check of 8.1 also uses a cone of 2.4), and Layer 9 on Layers 0
+and 8.
 
 ## Conventions
 
@@ -361,9 +362,28 @@ Prove:
   its generic point in the snc locus are covered by (iv).
 - (ii) Δ ≥ 0 with coefficients ≤ 1. So (X, Δ) is klt exactly when a(E, X, Δ) > −1 for every divisor
   E over X, and lc exactly when totaldiscrep(X, Δ) ≥ −1.
-- (iii) If a log resolution exists, the conditions other than terminal and plt may be tested on its
-  divisors (BMP23, p. 21, citing Kollár's Singularities of the MMP, §2.10). This is a cited lemma.
-  The Checks that use it say so.
+- (iii) **Testing on a log resolution.** A *log resolution* of (X, Δ) is a proper birational
+  f : Y → X with Y regular such that f⁻¹(Supp Δ), together with the exceptional set Y ∖ f⁻¹(V) for
+  V the iso locus of f (0.1), is a strict normal crossings support
+  (`AlgebraicGeometry.Scheme.IsSNCSupport`) (KOL97, 1.1.3, p. 4). Let Δ_Y be the log pullback (0.3).
+  Then (X, Δ) is lc exactly when every coefficient of Δ_Y is at most 1, and klt exactly when every
+  coefficient of Δ_Y is less than 1. For Δ = 0, X is canonical exactly when a(E, X, 0) ≥ 0 for every
+  prime divisor E of Y exceptional over X (KOL97, Corollary 3.13, p. 19, for varieties). Route:
+  - The prime divisors in Supp Δ_Y are the strict transforms of the components of Δ, with their
+    coefficients in Δ, and prime divisors exceptional over X, so Supp Δ_Y is snc. A divisor E over
+    X that is not a prime divisor of Y is exceptional over Y, and a(E, X, Δ) = a(E, Y, Δ_Y)
+    (0.3 (iii)).
+  - Removing the negative part of Δ_Y lowers a(E, Y, Δ_Y) (0.3 (v)). So (iv) for Y with the
+    positive part of Δ_Y, whose snc locus is Y, gives a(E, X, Δ) ≥ −1 when the coefficients are at
+    most 1, and a(E, X, Δ) > −1 when they are less than 1.
+  - For Δ = 0 with a(E′, X, 0) ≥ 0 on the exceptional prime divisors E′ of Y, Δ_Y ≤ 0, so
+    a(E, X, 0) ≥ a(E, Y, 0). That is an integer, since K_Y is Cartier on the regular Y, and it is
+    > −1 by (iv), so it is ≥ 0.
+
+  The klt and lc tests are the general form of MultiplierIdealsOfPairsAndPointSeparation §9.10a
+  (b), stated there for varieties in characteristic zero. The test on the exceptional divisors of
+  one log resolution fails for terminal, canonical, plt and dlt pairs with a nonzero boundary
+  (Checks). BMP23 (p. 21) excepts only the terminal and plt conditions.
 - (iv) **The local estimate on the snc locus.** Let E be a divisor over X whose centre has its
   generic point ξ in the snc locus, and c := dim O_(X,ξ). Then a(E, X, Δ) ≥ −1, with equality only
   if exactly c components of Supp Δ pass through ξ, each with coefficient 1. This is the local
@@ -382,8 +402,8 @@ Prove:
 
 *Needs:* 0.3; SchemeAndStackFoundations §4.17; Tau Ceti `AlgebraicGeometry.Scheme.IsSNCSupport`,
 `AlgebraicGeometry.Scheme.IdealSheafData.IsStrictNormalCrossings`; LogCalabiYauPairs §2.3 for the
-route of (iv) and the agreement; for the Checks only, MultiplierIdealsOfPairsAndPointSeparation
-§9.10a.
+route of (iv) and the agreement; for the comparison in (iii) and the Checks only,
+MultiplierIdealsOfPairsAndPointSeparation §9.10a.
 
 **Checks.**
 
@@ -405,6 +425,19 @@ route of (iv) and the agreement; for the Checks only, MultiplierIdealsOfPairsAnd
 - (𝔸¹_k, [0]) is terminal, canonical, plt, dlt and lc, since a curve has no exceptional divisors.
   It is not klt because ⌊Δ⌋ = [0]. So BMP23's remark after Definition 2.28 (p. 21), that ⌊Δ⌋ = 0
   is automatic for terminal pairs, needs dimension ≥ 2.
+- **Canonical is not tested on a log resolution when Δ ≠ 0.** On 𝔸²_k with coordinate axes L₁, L₂
+  and Δ = ⅔L₁ + ⅔L₂, the identity is a log resolution with no exceptional divisor, and the pair is
+  klt by (iii). The blow-up of the origin has f^*Δ = ⅔L̃₁ + ⅔L̃₂ + (4/3)E and K_Y = f^*K + E, so
+  a(E, 𝔸², Δ) = 1 − 4/3 = −1/3: the pair is neither canonical nor terminal. Asking instead that
+  every coefficient of Δ_Y be ≤ 0 would wrongly exclude (𝔸², ½L₁), which is canonical.
+- **dlt is not tested on a log resolution.** On X = 𝔸³_k let Δ = S₁ + S₂ with S₁ = V(z) and
+  S₂ = V(z − xy). They are tangent at the origin and cross transversally elsewhere along V(z, xy),
+  so the snc locus is X minus the origin. The blow-up f of the x-axis is a log resolution: in the
+  chart z = yz′ the strict transforms are V(z′), V(z′ − x) and E = V(y), and in the chart y = zy′
+  only E = V(z) and V(1 − xy′) appear, crossing transversally. Δ_Y = S₁′ + S₂′ + E, so the pair is
+  lc by (iii), and the centre of E, the x-axis, has its generic point in the snc locus. But S₁′, S₂′
+  and E meet at a point over the origin, whose blow-up has a = 2 − 3 = −1 with centre the origin.
+  So (X, Δ) is not dlt.
 
 ### 0.5 Du Val points
 
@@ -796,13 +829,19 @@ Prove the Atiyah flop. Let k be any field and Z = V(xy − zw) ⊂ 𝔸⁴_k, th
 ideals of k[x, y, z, w]/(xy − zw) by Mathlib's `AlgebraicGeometry.Scheme.IdealSheafData.ofIdealTop`.
 
 - (i) X is covered by two charts. One is 𝔸³ with coordinates (x, u, w), where z = xu and y = uw.
-  The other is 𝔸³ with coordinates (z, v, y), where x = zv and w = vy. Over the vertex the fibre
-  is the line ℓ ≅ ℙ¹ glued by u = 1/v. X → Z is an isomorphism elsewhere: at a point of the plane
-  V(x, z) other than the vertex, y or w is a unit, and the ideal (x, z) is generated by z or by x
-  respectively. So X is smooth over k and small over Z, and likewise X⁺, with z and w exchanged
-  (`smooth_and_isSmall_blowup_plane`). X → Z is crepant, since K_Z = 0 is Cartier.
+  The other is 𝔸³ with coordinates (z, v, y), where x = zv and w = vy. The vertex is the k-point
+  given by `nodeVertex` k, the evaluation of x, y, z and w at 0. Over it the ideal (x, y, z, w)
+  becomes (x, w) in the first chart and (z, y) in the second, so the fibre is the reduced line
+  ℓ ≅ ℙ¹_k glued by u = 1/v: it is isomorphic over k to Tau Ceti's
+  `TauCeti.AlgebraicGeometry.projectiveLine` k (`exists_vertex_fiber_iso_projectiveLine`). X → Z is an isomorphism elsewhere: at a point of
+  the plane V(x, z) other than the vertex, y or w is a unit, and the ideal (x, z) is generated by z
+  or by x respectively. So X is smooth over k and small over Z, and likewise X⁺, with z and w
+  exchanged (`smooth_and_isSmall_blowup_plane`). X → Z is crepant, since K_Z = 0 is Cartier.
 - (ii) (x, z)·O_X = O_X(−F), where F is the strict transform of the plane P = V(x, z). This ideal
-  is the relative O(1) of the blow-up, so −F is ample over Z and F·ℓ = −1.
+  is the relative O(1) of the blow-up, so −F is ample over Z and F·ℓ = −1: on ℓ its generators x
+  and z satisfy x = v·z, so it restricts to O(1). In Tau Ceti's terms, the intersection number
+  `TauCeti.AlgebraicGeometry.LineBundleClass.intersectionNumber` with ℓ of the inverse of the class
+  of the exceptional ideal is −1, and likewise on X⁺ (`exists_vertex_fiber_iso_projectiveLine`).
 - (iii) div(x) = P + P′ on Z, with P′ = V(x, w), each with multiplicity one. So on X⁺ the strict
   transform F⁺ of P is linearly equivalent to −F′, where F′ is the strict transform of P′. By
   (ii) for X⁺, F⁺ is ample over Z.
@@ -814,7 +853,10 @@ ideals of k[x, y, z, w]/(xy − zw) by Mathlib's `AlgebraicGeometry.Scheme.Ideal
   it makes Z integral, so that its Weil divisors are defined.
 
 *Needs:* 0.1 (ℚ-factoriality), 0.2, 1.1 (small morphisms), 2.1, 2.3; Tau Ceti
-`AlgebraicGeometry.Scheme.IdealSheafData.blowup`, `AlgebraicGeometry.Scheme.Hom.isoLocus`; Mathlib
+`AlgebraicGeometry.Scheme.IdealSheafData.blowup`, `AlgebraicGeometry.Scheme.Hom.isoLocus`,
+`TauCeti.AlgebraicGeometry.projectiveLine`,
+`TauCeti.AlgebraicGeometry.LineBundleClass.intersectionNumber`,
+`AlgebraicGeometry.Scheme.IdealSheafData.isEffectiveCartier_comap_blowupToBase`; Mathlib
 `AlgebraicGeometry.Scheme.IdealSheafData.ofIdealTop`, `AlgebraicGeometry.Smooth`, `MvPolynomial`;
 SchemeAndStackFoundations §0.3 (relative O(1)); AlgebraicVectorBundles §4.1 for the total space in the
 Checks.
@@ -963,9 +1005,10 @@ Prove:
 (i) and (ii) follow by unfolding the definitions, since sense (a) is sense (b) with the clause that
 φ⁻¹ contracts no divisor added. They are sanity checks that the conventions are nested as intended.
 
-That a log minimal model in sense (a) of an lc pair is a log terminal model in sense (c) is BCHM
-Lemma 3.6.3 (pp. 32–33), which rests on the negativity lemma (BCHM, Lemma 3.6.2, p. 32). No roadmap
-supplies the negativity lemma, so this is a cited remark.
+That a log minimal model in sense (a) of an lc pair is a log terminal model in sense (c) follows
+from BCHM Lemma 3.6.3 (pp. 32–33) applied to D = K_X + Δ, with the strict inequality of sense (a).
+That lemma rests on the negativity lemma (BCHM, Lemma 3.6.2, p. 32). No roadmap supplies the
+negativity lemma, so this is a cited remark.
 
 *Needs:* 0.3, 0.4, 1.1, 1.2, 2.5; AlgebraicModuliForArithmeticGeometryPartII §1.5, §3.3.
 
@@ -1144,10 +1187,11 @@ Prove:
     Bl_p ℙ² → ℙ², with A₁ = 4H.
   - On ℙ², K + tA₁ = (4t − 3)H, so λ₁ = 3/4. The one ray of NE(ℙ²) has
     (K + (3/4)A₁)·line = 0, and its contraction ℙ² → Spec k is a Mori fibre space structure.
-  - This is the only run with scaling of A that stops. At X₀ the ray must be ℝ_(≥0)·[E], and no
-    step follows ℙ², whose one contraction is not birational.
+  - Up to isomorphism of the models, this is the only run with scaling of A that stops. At X₀ the
+    ray must be ℝ_(≥0)·[E], whose contraction is unique up to isomorphism under X (1.4 (ii)), and
+    no step follows ℙ², whose one contraction is not birational.
 
-*Needs:* 0.4, 4.1; AlgebraicModuliForArithmeticGeometryPartII §1.4, §1.5.
+*Needs:* 0.4, 1.4, 4.1; AlgebraicModuliForArithmeticGeometryPartII §1.4, §1.5.
 
 **Checks.**
 
@@ -1169,7 +1213,7 @@ Prove:
 ### Dependencies
 
 - 4.1 uses Layers 1–2.
-- 4.2 uses 0.4, 4.1 and AlgebraicModuliForArithmeticGeometryPartII §§1.4–1.5.
+- 4.2 uses 0.4, 1.4, 4.1 and AlgebraicModuliForArithmeticGeometryPartII §§1.4–1.5.
 
 ## Layer 5: Cox rings, Mori dream spaces and Mori fans
 
@@ -1373,7 +1417,8 @@ recalled in BW25 §1.5. It is a cited remark.
   For char k ≠ 2 it is cA, with rank 4.
 - For char k ≠ 2, x² + y² + z² + t^m with m ≥ 3 is cDV (section t, an A₁ point) and cA with rank
   3, and it is not an ordinary double point (0.6). In characteristic 2 the section is
-  (x + y + z)², and the threefold is singular along the surface x + y + z = t = 0.
+  (x + y + z)². For odd m the threefold is singular along the surface x + y + z = t = 0; for even
+  m = 2j the equation is the square (x + y + z + t^j)², and the threefold is not reduced.
 - A smooth point is cDV, with g a regular parameter.
 - In characteristic zero, the vertex of the cone over a smooth cubic surface in ℙ³ is not cDV. Every
   section through it has multiplicity ≥ 3, while Du Val points are double points (KOL23, 2.18).
@@ -1434,8 +1479,9 @@ be projective with Rf_*O_U = O_(Spec R) and fibres of dimension ≤ 1, and let t
 have C_red ≅ ℙ¹_k (VDB04, §3.4, p. 11). The construction:
 
 - **The bundles.** Choose a line bundle L on U of degree one on C_red; Pic(U) ≅ ℤ by degree is
-  VDB04 Lemma 3.4.3, cited. Let M be the extension 0 → O_U^(r−1) → M → L → 0 given by a minimal
-  set of generators of the R-module H¹(U, L⁻¹) (VDB04, (3.10), p. 14). Put N := M^∨ (VDB04, (3.11),
+  VDB04 Lemma 3.4.3, cited. Let r − 1 be the minimal number of generators of the R-module
+  H¹(U, L⁻¹), and M the extension 0 → O_U^(r−1) → M → L → 0 given by such a minimal set of
+  generators (VDB04, (3.10), p. 14), a vector bundle of rank r. Put N := M^∨ (VDB04, (3.11),
   p. 15) and N_R := H⁰(U, N).
 - **The ideal [R].** In the endomorphism ring E := Module.End_R(R ⊕ N_R) (Mathlib `Module.End`),
   [R] is the set of endomorphisms that factor through a finite free R-module.
@@ -1677,10 +1723,13 @@ and ω_(U/S) the relative dualizing module of the flat Cohen–Macaulay morphism
 invertible (SchemeAndStackFoundations §2.20).
 
 - **Reflexive powers.** ω^([m])_(X/S) := j_*(ω_(U/S)^(⊗m)) for m ∈ ℤ (HP10, Remark 2.2, p. 3).
-- **Kollár's condition.** f is *ℚ-Gorenstein* when, for every m ∈ ℤ and every morphism g : T → S from
-  a locally Noetherian scheme, the natural map g_X^*ω^([m])_(X/S) → ω^([m])_(X_T/T) is an isomorphism
-  (HP10, Remark 2.2). Here X_T has the open U_T := g_X⁻¹(U), whose fibres are field extensions of
-  fibres of U.
+- **Kollár's condition.** f satisfies *Kollár's condition* when, for every m ∈ ℤ and every morphism
+  g : T → S from a locally Noetherian scheme, the natural map g_X^*ω^([m])_(X/S) → ω^([m])_(X_T/T)
+  is an isomorphism (HP10, Remark 2.2). Here X_T has the open U_T := g_X⁻¹(U), whose fibres are
+  field extensions of fibres of U.
+- **ℚ-Gorenstein families.** f is *ℚ-Gorenstein* when it satisfies Kollár's condition and every
+  point of X has an open neighbourhood on which ω^([N])_(X/S) is invertible for some integer N ≥ 1
+  (HP10, Remarks 2.2 and 2.3, pp. 3–4).
 - **Smoothings.** Let X₀ be a scheme of finite type over a field k and P ∈ X₀ a closed point. A
   *ℚ-Gorenstein smoothing* of P ∈ X₀ is a ℚ-Gorenstein family 𝒳 → T, where T is the spectrum of the
   local ring of a smooth k-curve at a k-point, with an isomorphism from the closed fibre to an open
@@ -1692,15 +1741,18 @@ Prove:
   the pushforward of its restriction to U′. U ∖ U′ meets every fibre in codimension ≥ 2, the fibres
   are (S₂), and f is flat, so the sheaf has depth ≥ 2 along U ∖ U′ (SchemeAndStackFoundations §0.6,
   §0.17).
-- (ii) A base change of a ℚ-Gorenstein family is ℚ-Gorenstein, by composing the natural maps.
+- (ii) A base change of a ℚ-Gorenstein family is ℚ-Gorenstein. Kollár's condition is kept by
+  composing the natural maps, and under it ω^([N])_(X_T/T) is the pullback of ω^([N])_(X/S), so it
+  is invertible wherever that is.
 - (iii) If every fibre is Gorenstein, then U = X, ω^([m])_(X/S) = ω_(X/S)^(⊗m), and f is ℚ-Gorenstein
-  by base change for relative dualizing modules (SchemeAndStackFoundations §2.20).
+  with N = 1, by base change for relative dualizing modules (SchemeAndStackFoundations §2.20).
 
 The following are cited remarks.
 
-- For normal surfaces, HP10 (Definition 2.1, p. 3) defines ℚ-Gorenstein deformations by equivariant
-  deformations of canonical covers. HP10 Remark 2.2 states that this is Kollár's condition, and that
-  then every ω^([m])_(X/S) is flat over S.
+- For normal surfaces whose canonical class is ℚ-Cartier, HP10 (Definition 2.1, p. 3) defines
+  ℚ-Gorenstein deformations by equivariant deformations of canonical covers. HP10 Remark 2.2 states
+  that this is Kollár's condition, and that then every ω^([m])_(X/S) is flat over S. By Remark 2.3
+  some ω^([N])_(X/S) is then invertible, so in HP10's setting the definition above is HP10's.
 - Over a smooth curve with fibres that have only quotient singularities, invertibility of one
   ω^([N])_(X/S) suffices (HP10, Remark 2.3, pp. 3–4). In general, invertibility of one reflexive
   power is weaker than Kollár's condition.
@@ -1708,7 +1760,8 @@ The following are cited remarks.
   the sense of KOL23 3.26 (pp. 132–133), which is KOL23's condition (3.40.2). Flatness comes from
   KOL23's equivalence (3.26.4) ⇔ (3.26.5).
 
-*Needs:* 0.2; SchemeAndStackFoundations §0.6, §0.17, §2.6, §2.19, §2.20.
+*Needs:* 0.2; SchemeAndStackFoundations §0.6, §0.17, §2.6, §2.19, §2.20; for the Checks only,
+2.4.
 
 **Checks.**
 
@@ -1716,9 +1769,15 @@ The following are cited remarks.
   it is ℚ-Gorenstein with ω^([1]) invertible. For char k ≠ 2 it is a ℚ-Gorenstein smoothing of the
   A₁ point at t = 0. In characteristic 2 the partial derivatives are (y, x, 0), so the fibre over
   t = c is singular where x = y = 0 and z² = c, and the generic fibre is not smooth.
-- For X₀ normal over k and S a k-scheme, the product X₀ × S → S is ℚ-Gorenstein. Its reflexive powers
-  are pullbacks of those of X₀, and j_* commutes with flat base change (SchemeAndStackFoundations
-  §2.6).
+- For X₀ normal over k and S a k-scheme, the product X₀ × S → S satisfies Kollár's condition. Its
+  reflexive powers are pullbacks of those of X₀, and j_* commutes with flat base change
+  (SchemeAndStackFoundations §2.6). When K_(X₀) is ℚ-Cartier it is ℚ-Gorenstein, since ω^([N]) of
+  X₀ is the sheaf of N·K_(X₀), invertible once N·K_(X₀) is Cartier.
+- **Kollár's condition alone is not enough.** The cone X₀ over (C₁, A) of the last Check of 2.4 is
+  a normal surface over ℂ whose canonical class is not ℚ-Cartier. By the previous Check X₀ → Spec ℂ
+  satisfies Kollár's condition, but no ω^([N])_(X₀), N ≥ 1, is invertible at the vertex. So it is
+  not ℚ-Gorenstein; a definition by Kollár's condition alone would call it ℚ-Gorenstein, against
+  HP10 Remark 2.3.
 
 ### 8.2 Cyclic quotient singularities and T-singularities
 
@@ -1757,7 +1816,8 @@ Prove:
     there and the generic fibre of 𝒱/μ₂ is smooth.
   - The relative canonical form σ is the residue of dx ∧ dy ∧ dz/(xy − z² − t), and −1 acts on it by
     (−1)³ = −1. So ω^([m]) of 𝒱/μ₂ is the (−1)^m-isotypic part of O_𝒱 times σ^m. Isotypic parts
-    commute with base change in characteristic ≠ 2, so the family is ℚ-Gorenstein.
+    commute with base change in characteristic ≠ 2, which is Kollár's condition, and ω^([2]) is free
+    on the invariant σ². So the family is ℚ-Gorenstein with N = 2.
 - **1/3(1, 1) has no class-T presentation of the same order.** dn² = 3 forces n = 1 and d = 3,
   which gives 1/3(1, 3a − 1) = 1/3(1, 2) = A₂. Its invariants u³, v³ and uv give embedding
   dimension 3. The invariants of 1/3(1, 1) are minimally generated by u³, u²v, uv² and v³, all of the
@@ -1774,7 +1834,8 @@ Prove:
 
 ### Dependencies
 
-- 8.1 uses 0.2 and SchemeAndStackFoundations §§0.6, 0.17, 2.6, 2.19–2.20.
+- 8.1 uses 0.2 and SchemeAndStackFoundations §§0.6, 0.17, 2.6, 2.19–2.20, with a cone of 2.4 in its
+  Checks.
 - 8.2 uses 0.5 and 8.1.
 
 ## Layer 9: slc pairs, stable pairs and their families
@@ -1840,7 +1901,8 @@ of 9.3).
   - X is demi-normal and Δ is an effective Mumford ℝ-divisor;
   - K_X + Δ is ℝ-Cartier;
   - for every connected component X̄_i of X̄, with ω•_(X̄) = π^!ω•_X, the pair
-    (X̄_i, (D̄ + Δ̄)|_(X̄_i)) is lc (0.4).
+    (X̄_i, (D̄ + Δ̄)|_(X̄_i)) is lc (0.4). This includes the hypothesis of 0.4 that its log canonical
+    divisor K_(X̄_i) + (D̄ + Δ̄)|_(X̄_i) be ℝ-Cartier (KOL23, the remark after Definition 11.11).
 
 Prove:
 
@@ -2003,8 +2065,12 @@ SchemeAndStackFoundations §4.15.
   g : W → S, the map g_X^*F → (j_W)_*(g_X^*F|_(U_W)) is an isomorphism (KOL23, 3.26.4, p. 133).
   - **(c1) Without boundary** (KOL23, Definition 3.40, p. 138). f is *locally stable* when every
     geometric fibre is slc and ω^([m])_(X/S) commutes with base change for every m ∈ ℤ, so that f is
-    ℚ-Gorenstein (8.1). f is *stable* when moreover ω^([M])_(X/S) is an f-ample invertible sheaf for
-    some M > 0.
+    ℚ-Gorenstein (8.1). For the invertibility of 8.1: the canonical divisor of an slc fibre is
+    ℝ-Cartier with integer coefficients, hence ℚ-Cartier (as in 0.1 (ii)), so some ω^([N]) of the
+    fibre is invertible near a given point. ω^([N])_(X/S) is flat over S and restricts to that sheaf
+    on the geometric fibre, so it is invertible there (descent from κ(s̄) to κ(s), then Nakayama's
+    lemma). f is *stable* when moreover
+    ω^([M])_(X/S) is an f-ample invertible sheaf for some M > 0.
   - **(c2) Standard and major coefficients** (KOL23, 6.19–6.21, pp. 229–230, and 6.25–6.26, p. 231).
     The coefficient sets are the *standard* set {1 − 1/j : j ≥ 3} ∪ {1} and the *major* set
     (1/2, 1] ∩ ℚ. This standard set is KOL23's (6.20.2). BMP23 (Definition 2.27, p. 20) and HW23
@@ -2082,8 +2148,10 @@ Let k be a field of characteristic 0. Fix n ≥ 1, a coefficient set 𝒜 (stand
 boundary of (c1)), and a rational v > 0.
 
 - **Volume.** For a KSB-stable family (9.3 (c)) and M as in (c2), L := ω^([M])_(X/S)(MΔ) is
-  invertible. The volume of a fibre is vol(X_s, Δ_s) := M^(−n)·(L_s^n·X_s), with the intersection
-  number of AlgebraicModuliForArithmeticGeometryPartII §1.7.
+  invertible. The volume of a fibre is vol(X_s, Δ_s) := M^(−n)·(L_s^n·X_s). Here X_s is reduced
+  and of pure dimension n, and (L_s^n·X_s) is the sum of the intersection numbers (L_s^n·V) of
+  AlgebraicModuliForArithmeticGeometryPartII §1.7 over its irreducible components V, each an
+  integral closed subscheme of dimension n: the degree of c₁(L_s)^n ∩ [X_s].
 - **The pseudo-functor.** For a locally Noetherian k-scheme S, 𝓜_(n,𝒜,v)(S) is the groupoid whose
   objects are the KSB-stable families over S, with coefficients in 𝒜, of relative dimension n and with
   volume v at every geometric point. Its morphisms are isomorphisms of S-schemes carrying each D_i to
@@ -2240,6 +2308,8 @@ These are cited where the text uses them.
   `AlgebraicGeometry.Scheme.IdealSheafData.ofIdealTop`
   (`Mathlib/AlgebraicGeometry/IdealSheaf/Basic.lean`): the coordinate ring of the threefold node and
   the ideal sheaves of its planes (2.4).
+- `CategoryTheory.Limits.pullback` (`Mathlib/CategoryTheory/Limits/Shapes/Pullback/HasPullback.lean`):
+  the fibre of a blow-up of the threefold node over its vertex (2.4).
 - `Order.coheight` (`Mathlib/Order/KrullDimension.lean`): the codimension of a point of a scheme,
   for the specialization order (1.1).
 - `PointedCone` (`Mathlib/Geometry/Convex/Cone/Pointed.lean`): the cones of 1.3, 1.4 and 5.3.
@@ -2316,6 +2386,22 @@ These are cited where the text uses them.
   `AlgebraicGeometry.Scheme.IdealSheafData.blowupToBase`
   (`TauCeti/AlgebraicGeometry/Blowup/IdealSheaf.lean`): the blow-up along an ideal sheaf and its
   structure morphism, for the Atiyah flop (2.4).
+- `TauCeti.AlgebraicGeometry.projectiveLine`
+  (`TauCeti/AlgebraicGeometry/ProjectiveSpectrum/ProjectiveLine/Basic.lean`) and
+  `TauCeti.SymmetricAlgebra.projToSpec`
+  (`TauCeti/AlgebraicGeometry/ProjectiveSpectrum/SymmetricAlgebra.lean`): the projective line over
+  a ring, Proj of the symmetric algebra of R², with its structure morphism, for the exceptional
+  curve of the Atiyah flop (2.4).
+- `AlgebraicGeometry.Scheme.IdealSheafData.isEffectiveCartier_comap_blowupToBase`
+  (`TauCeti/AlgebraicGeometry/Blowup/EffectiveCartier.lean`),
+  `AlgebraicGeometry.Scheme.IdealSheafData.IsEffectiveCartier.toInvertibleSheaf`
+  (`TauCeti/AlgebraicGeometry/EffectiveCartierDivisor/Invertible.lean`),
+  `TauCeti.AlgebraicGeometry.LineBundleClass.mk` (`TauCeti/AlgebraicGeometry/LineBundle/Class.lean`)
+  and `TauCeti.AlgebraicGeometry.LineBundleClass.intersectionNumber`
+  (`TauCeti/AlgebraicGeometry/IntersectionNumber/Basic.lean`): the inverse image of the centre on a
+  blow-up is an effective Cartier divisor, its ideal as an invertible sheaf and its class, and the
+  intersection number of a line-bundle class with a curve over a field, the Euler-characteristic
+  degree of its pullback, for F·ℓ = −1 on the Atiyah flop (2.4).
 - `AlgebraicGeometry.Scheme.IdealSheafData.IsStrictNormalCrossings`
   (`TauCeti/AlgebraicGeometry/NormalCrossings/Strict.lean`) and
   `AlgebraicGeometry.Scheme.IsSNCSupport` (`TauCeti/AlgebraicGeometry/NormalCrossings/Support.lean`):
