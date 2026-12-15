@@ -1,0 +1,34 @@
+{
+ "review": {
+  "status": "accepted",
+  "reviewer": "independent-review-PRREVIEW-AlgebraicTopology~157",
+  "head": "f742325c6b47d7260af10cfdd0196ea7b8d4c48e",
+  "pr": 6414,
+  "folder": "AlgebraicTopology",
+  "date": "2026-12-15",
+  "findings": 0,
+  "blocking": 0,
+  "corrections": 1,
+  "format_notes": 2,
+  "notes": "incremental re-review of 11 changed lines since 7cbd246: the reworded route sentence of §1.7 (two-open step recomputed on a point with two cells and on a non-path-connected X) and the rename continuous_subtype_val → continuous_subtypeVal in Suggested.lean (pinned name opened in Mathlib; elaborated signature unchanged). Previous C01 and N03 repaired; previous C02, N01, N02 carried (untouched text or optional). Seeded sample: only 1.7 falls in the changed passages, its two Hatcher locators re-read; the other fourteen targets not opened. Title and description checked sentence by sentence against the head: nothing contradicted or left unstated for this folder. Automatic checks all passed; elaboration exits 0 with 22 sorry warnings only; depcheck 0 problems, no UPWARD or CYCLE.",
+  "text": "7ff7cc52c50ea18e",
+  "supplier_gaps": "add",
+  "carried": {
+   "from": "f742325c6b47d7260af10cfdd0196ea7b8d4c48e",
+   "head": "f742325c6b47d7260af10cfdd0196ea7b8d4c48e",
+   "findings": 1,
+   "lines": 0,
+   "folders": [],
+   "corrections": true
+  },
+  "deferred": [
+   {
+    "id": "D01",
+    "severity": "",
+    "title": "C01: the three names have to be replaced in `TauCetiRoadmap/AlgebraicTopology/README.md` at §5.0 (lines 1675, 1679), §8.8 (line 3553) and the Tau Ceti supplier contracts (lines 5227, 5506, 5511), toge",
+    "where": "the open revision #5314 of AlgebraicTopology §5.0, §8.8, contracts, which already corrects them",
+    "raised": "PRREVIEW-AlgebraicTopology~157"
+   }
+  ]
+ }
+}
