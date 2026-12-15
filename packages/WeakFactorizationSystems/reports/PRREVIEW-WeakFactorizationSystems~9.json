@@ -1,0 +1,17 @@
+{
+ "review": {
+  "status": "needs_changes",
+  "reviewer": "independent-review-PRREVIEW-WeakFactorizationSystems~9",
+  "head": "73953c0c3db4e41879d58bf4d7193e451b958f81",
+  "pr": 6357,
+  "folder": "ModelCategoryTheory/WeakFactorizationSystems",
+  "date": "2026-12-15",
+  "findings": 1,
+  "blocking": 1,
+  "corrections": 2,
+  "format_notes": 1,
+  "notes": "review of the change against main: 79 changed lines since 5f26154. Checked: the seven Layer 5 items now citing AlgebraicWeakFactorizationSystems, each against the cited section at this head and against main's statement (all exist and state what is used); GKR locators of Layer 5 read at the text (9); Suggested.lean elaborates with five sorry warnings only; automatic checks pass; depcheck 0 problems but lists neither roadmap. One finding (P2): the two roadmaps cite each other as suppliers. Two small corrections, one format note.",
+  "text": "4a82b65ce7781f27",
+  "supplier_gaps": "add"
+ }
+}
