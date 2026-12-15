@@ -1,0 +1,17 @@
+{
+ "review": {
+  "status": "accepted",
+  "reviewer": "independent-review-PRREVIEW-EchoStatesAndRandomFeatures~2",
+  "head": "27f28e53c854b933e998197edf4fc758219fdd8f",
+  "pr": 2990,
+  "folder": "EchoStatesAndRandomFeatures",
+  "date": "2026-12-15",
+  "findings": 0,
+  "blocking": 0,
+  "corrections": 1,
+  "format_notes": 1,
+  "notes": "Full re-review. Previous C01 answered by naming the copy (not checkable; kept as a question), N01 and N02 repaired. All 14 sampled targets recomputed (adversarial table with values); Miller-Hardt 2019 (arXiv v4), Grigoryeva-Ortega 2018 and Rahimi-Recht 2008 (author's-page copy) read at their locators; Jaeger 2001 and the papers.nips.cc copy not readable. 35 Mathlib and 13 Tau Ceti declarations opened at the pins; outside-repository credits read at the named commits. Automatic checks all passed; Suggested.lean elaborates with sorry as the only warning; one-tactic probe closes none of 14; depcheck 0 problems; nothing changed outside the folder.",
+  "text": "861bd6fb08efa8b8",
+  "supplier_gaps": "add"
+ }
+}
