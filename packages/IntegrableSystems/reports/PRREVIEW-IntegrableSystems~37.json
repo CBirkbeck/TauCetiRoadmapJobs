@@ -1,0 +1,32 @@
+{
+ "review": {
+  "status": "accepted",
+  "reviewer": "independent-review-PRREVIEW-IntegrableSystems~37",
+  "head": "e6477c10bb61b8e9660200b281a8e483c1b53f8a",
+  "pr": 6303,
+  "folder": "SymplecticGeometry/IntegrableSystems",
+  "date": "2026-12-15",
+  "findings": 0,
+  "blocking": 0,
+  "corrections": 1,
+  "format_notes": 2,
+  "notes": "incremental re-review of 10 changed lines since 98088af: Convention 4 and the contract 'From Tau Ceti' now name the pinned theorem IsNondegenerate.isFirstIntegral_iff_forall_isMIntegralCurveOn (opened at the pin; hypotheses equal the sentence's with Convention 1) and drop the citations of DGFloer 6.0 and MathematicalBilliards 5.7; previous C01-C04 repaired, C05, N01, N02 (untouched text) carried. No seeded-sample target lies in the changed lines; no external locator changed. Title and description checked against the head: the sentence on this folder is accurate. Automatic checks all passed; depcheck 0 problems; Suggested.lean (unchanged) elaborates with four sorry warnings only.",
+  "text": "566e9f8f48c70147",
+  "supplier_gaps": "add",
+  "carried": {
+   "from": "e6477c10bb61b8e9660200b281a8e483c1b53f8a",
+   "head": "37e91ac7c3e953cc61238846a5bc3dc0d9c93460",
+   "findings": 1,
+   "lines": 12,
+   "folders": [
+    "SymplecticGeometry/IntegrableSystems"
+   ],
+   "corrections": true,
+   "onto": "c73e9a1846637b383490710d26c713da1abeb5d5"
+  },
+  "rewrote": {
+   "from": "8636eedf0581039f",
+   "to": "6c6d7300add1ace3"
+  }
+ }
+}
