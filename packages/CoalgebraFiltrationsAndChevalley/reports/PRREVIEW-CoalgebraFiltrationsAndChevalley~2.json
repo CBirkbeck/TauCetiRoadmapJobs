@@ -1,0 +1,17 @@
+{
+ "review": {
+  "status": "needs_changes",
+  "reviewer": "independent-review-PRREVIEW-CoalgebraFiltrationsAndChevalley~2",
+  "head": "44006b4df641bdf82b7d42921c92f0dbe37e3316",
+  "pr": 6418,
+  "folder": "CoalgebraFiltrationsAndChevalley",
+  "date": "2026-12-15",
+  "findings": 2,
+  "blocking": 2,
+  "corrections": 8,
+  "format_notes": 2,
+  "notes": "incremental re-review of 0 changed lines since 5f1fd72: the folder is unchanged, so every previous point (R01, R02, C01-C08, N01, N02) was checked against this head and none is repaired. Rechecked: no Suggested.lean in the folder (the one automatic check that failed, real); the two probe statements of R01 (2.3, 3.3) elaborate at the pins with sorry only; no Yetter-Drinfeld declaration at the pins and NonsymmetricTannakaReconstruction 5.4 on main owns YD(K) (R02); dependency check clean (32 roadmaps, 121 edges, 0 problems); pull request text read against the head (59 sections, no Lean added: both hold). No source passage changed, so no new locator was checked.",
+  "text": "5b23b0af80caa6c5",
+  "supplier_gaps": "add"
+ }
+}
