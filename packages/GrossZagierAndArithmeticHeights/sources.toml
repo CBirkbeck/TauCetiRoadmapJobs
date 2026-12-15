@@ -698,3 +698,37 @@ licence_class = "institutional"
 status = "certified"
 accessed = "2026-11-18"
 cited_for = ["6.20a"]
+
+[[source]]
+id = "Kud16"
+authors = "Stephen Kudla"
+title = "Another product for a Borcherds form"
+year = 2014
+arxiv = "1402.0443v2"
+locator_scheme = "theorem"
+locator = "Theorem 2.1; Corollary 2.3; (4.22)–(4.24)"
+url = "https://arxiv.org/abs/1402.0443v2"
+fetched_from = "https://arxiv.org/pdf/1402.0443v2"
+fetched_at = "2026-12-15T08:03:09Z"
+sha256 = "8c490b79b89fd9710b30f4d49589324c842a53ba06f93ee55bfdd67c463222ca"
+licence_class = "open-repository"
+status = "certified"
+accessed = "2026-12-15"
+version_note = "arXiv v2"
+cited_for = ["6.79"]
+
+[[source]]
+id = "BEY"
+authors = "Jan Hendrik Bruinier, Stephan Ehlen, Tonghai Yang"
+title = "CM values of higher automorphic Green functions for orthogonal groups"
+year = 2019
+arxiv = "1912.12084v2"
+locator_scheme = "section"
+locator = "§1.2; §3.1; (5.1)"
+url = "https://arxiv.org/abs/1912.12084v2"
+fetched_at = "2026-12-15T08:07:30Z"
+sha256 = "9270640ef8510e9f309a6ce1a488e55bffff2efbacf4cc99b7b71eb38473c2c7"
+licence_class = "operator-local"
+status = "certified"
+accessed = "2026-12-15"
+cited_for = ["6.19b"]
