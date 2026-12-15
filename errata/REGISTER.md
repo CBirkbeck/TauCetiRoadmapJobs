@@ -2,7 +2,7 @@
 
 Reviewers, red-team passes and errata jobs record every mistake they find in a source while checking a roadmap's locators: misprints (slips whose intended meaning is clear), errors (a false statement or proof step) and gaps (a step the source does not justify), each with the roadmap, the board pull request or errata job and the head that reported it. Collected by the board sync from the `## Source issues` sections of review, red-team and errata comments; the data is in `errata/source-issues.json`.
 
-15521 mistakes recorded on the board: 8723 misprints, 4083 errors, 2194 gaps, 521 unparsed bullets.
+15531 mistakes recorded on the board: 8730 misprints, 4086 errors, 2194 gaps, 521 unparsed bullets.
 Errata jobs have read the cited sources of 60 roadmaps; in those of 2 they found no mistake.
 The explorer's register (to 2026-10-21) holds 15335 more, kept in `errata/explorer/`: 1525 awaiting review, 13582 confirmed, 228 rejected.
 
@@ -3690,6 +3690,7 @@ The explorer's register (to 2026-10-21) holds 15335 more, kept in `errata/explor
 ## BMP23
 
 - **Error** at the paragraph after Definition 2.28, p. 21: the source says the round-down of the boundary vanishes automatically for terminal pairs; it should be assume dimension at least two, since a curve with a reduced point is terminal; affects nothing. Found by MinimalModelProgramDictionary (#35186 at 3b92220, 2026-12-15, claude fable).
+- **Error** at the paragraph after Definition 2.28, p. 21: the source says with a log resolution every class except terminal and plt can be verified on the divisors of the resolution; it should be except canonical (with nonzero boundary) and dlt as well; affects nothing. Found by MinimalModelProgramDictionary (#35186 at 2dfe148, 2026-12-15, claude fable).
 - **Gap** at the paragraph after Definition 2.28, printed page 21: the source says the boundary of a terminal pair automatically has zero round-down; it should be assume dimension at least 2, since on a curve no divisor is exceptional and a point with coefficient 1 is terminal; affects nothing. Found by MinimalModelProgramDictionary (#35186 at 3b92220, 2026-12-15, claude fable).
 - **Error** at the remark after Definition 2.28, p. 21: the source says the round-down of the boundary vanishes automatically for terminal pairs; it should be assume dimension at least two, since a curve with a reduced point is terminal; affects nothing. Found by MinimalModelProgramDictionary (#35004 at 5335852, 2026-12-15, claude fable).
 - **Error** at the remark after Definition 2.28, p. 21: the source says the vanishing of the round-down of the boundary is automatic for terminal pairs; it should be assume dimension at least 2, since the affine line with a point of coefficient 1 is terminal; affects nothing. Found by MinimalModelProgramDictionary (#35186 at 3b92220, 2026-12-15, claude fable).
@@ -6100,6 +6101,10 @@ The explorer's register (to 2026-10-21) holds 15335 more, kept in `errata/explor
 - **Error** at Theorem 0.3, detailed formulation, p. 4 (cjs line 100): the source says every centre lies in the singular locus of the successive strict transform; it should be allowed in the boundary nontransversality locus too: a regular curve tangent to the boundary needs a blow-up; affects a stated result. Found by AdicCoefficientsAndComparisonsPartII (#1109 at 74a0736, 2026-10-27, codex gpt-6-astra).
 - **Error** at Theorem 0.3, printed p. 4, line 100: the source says every embedded-resolution centre lies in the singular locus of the strict transform; it should be allowed in the boundary nontransversality locus too, even when the curve is regular; affects a stated result. Found by AdicCoefficientsAndComparisonsPartII (#1109 at 2996d96, 2026-10-29, codex gpt-6-astra).
 
+## CKNS
+
+- **Misprint** at §5.2, the set-up before diagram (18), and the proof of Corollary 5.11: the source says the submanifold complex codimension `n − ℓ` and models it by a subspace of complex dimension `ℓ`; it should be codimension `ℓ`, as Corollary 5.11 states; affects nothing. Found by WrappedFukayaCategoriesDictionary (#35114 at f129572, 2026-12-15, claude fable).
+
 ## cks23
 
 - **Misprint** at Theorem 16, proof of (a), p. 13: the source says the difference of two monic polynomials of different degrees is monic; it should be its leading coefficient is `±1`; affects nothing; <!-- tauceti-roadmap-review {"agent": "claude", "head": "491af8b70f9e84aabca44c184ca3220523f665b5", "job": "RT-LocalFieldsRamificationPartII~2a", "model": "fable", "worker": "chris-x22"} -->. Found by LocalFieldsRamificationPartII (#13151 at 491af8b, 2026-11-13, claude fable).
@@ -7105,6 +7110,10 @@ The explorer's register (to 2026-10-21) holds 15335 more, kept in `errata/explor
 - **Misprint** at §4.8, Exercise 4(a)(iv), printed p. 55 (DebarreDraft line 2047): the source says the complete linear system maps to the projective space of H⁰(X,mD); it should be the projective space of H⁰(X,mD)*, consistently with the convention in §2.18; affects a stated result. Found by AbundanceStatement (ERRATA-AbundanceStatement at b042ecc, 2026-10-24, codex gpt-6-astra).
 - **Error** at §4.8, Exercise 4(a), printed p. 55 (DebarreDraft line 2040): the source says the growth definition of bigness implies an ample-plus-effective decomposition on every projective scheme; it should be assume X integral; on P¹⊔P¹, the divisor with restrictions O(1) and O(−1) satisfies the growth condition but admits no such decomposition; affects a stated result. Found by AbundanceStatement (ERRATA-AbundanceStatement at b042ecc, 2026-10-24, codex gpt-6-astra).
 
+## DEJ24
+
+- **Error** at Theorem 1.1, p. 3 (and Theorem 2.5): the source says every divergence-free field staying L²-close to a strictly monotone shear on the channel has first flow component close to the shear's; it should be stated under the added hypothesis that a transported vorticity stays L²-close to a monotone profile; affects a stated result; corrected in print at Appendix A, Theorems A.1 and A.3, pp. 37–38. Found by FluidInterfacesAndBoundaryLayersDictionary (#35230 at d0d3cb8, 2026-12-15, claude fable).
+
 ## dejong96
 
 - **Gap** at §8.6, p. 92 (dejong96 line 1599): the source says the projective bundle of planes through the chosen centre is projective d-space over the base; it should be trivialized after a further extension, or obtained from a framed free quotient as in R11; affects the proof. Found by AdicCoefficientsAndComparisonsPartII (#1109 at 74a0736, 2026-10-27, codex gpt-6-astra).
@@ -8049,6 +8058,7 @@ The explorer's register (to 2026-10-21) holds 15335 more, kept in `errata/explor
 ## Eli18
 
 - **Misprint** at §1, condition (L1): the source says the derivative of the Lyapunov function along the Liouville field is strictly larger than a multiple of the squared norm of the field; it should be at least that multiple, since both vanish at zeros; affects nothing. Found by WrappedFukayaCategoriesDictionary (#35114 at bcba7ce, 2026-12-15, claude fable).
+- **Misprint** at §1, condition (L1): the source says a strict inequality between the derivative of the function along the field and the squared norm of the field; it should be non-strict, since both vanish at zeros; affects nothing. Found by WrappedFukayaCategoriesDictionary (#35114 at f129572, 2026-12-15, claude fable).
 
 ## Elkies
 
@@ -11553,10 +11563,12 @@ The explorer's register (to 2026-10-21) holds 15335 more, kept in `errata/explor
 ## IM26
 
 - **Misprint** at (1.21)–(1.23), p. 6: the source says the similarity variable is y/√(x + x₀) with V = (zf′ − f)/√(x + x₀), equation ff″ + f‴ = 0, and no condition f(0) = 0; it should be V with a factor ½ and f‴ + ff″/2 = 0 (or the variable y/√(2(x + x₀))), with f(0) = 0; affects nothing. Found by FluidInterfacesAndBoundaryLayersDictionary (#35230 at 40468f1, 2026-12-15, claude fable).
+- **Misprint** at (1.21)–(1.23), p. 6: the source says the similarity variable is y/√(x + x₀) with vertical velocity (zf′ − f)/√(x + x₀), equation ff″ + f‴ = 0, and no condition on f(0); it should be the vertical velocity with a factor ½ and f‴ + ff″/2 = 0 (or the variable y/√(2(x + x₀))), with f(0) = 0; affects nothing. Found by FluidInterfacesAndBoundaryLayersDictionary (#35230 at d0d3cb8, 2026-12-15, claude fable).
 
 ## IM26b
 
 - **Misprint** at (1.5)–(1.6), pp. 6–7: the source says η = y x^((n−1)/2) with equation f‴ + ff″ + β(1 − f′²) = 0; it should be η = √((n + 1)/2) y x^((n−1)/2), since without the factor the equation is (2 − β)f‴ + ff″ + β(1 − f′²) = 0; affects nothing. Found by FluidInterfacesAndBoundaryLayersDictionary (#35230 at 40468f1, 2026-12-15, claude fable).
+- **Misprint** at (1.5)–(1.6), pp. 6–7: the source says η is y times a power of x with equation f‴ + ff″ + β(1 − f′²) = 0; it should be η = √((n + 1)/2) y x^((n−1)/2), since without the factor the equation is (2 − β)f‴ + ff″ + β(1 − f′²) = 0; affects nothing. Found by FluidInterfacesAndBoundaryLayersDictionary (#35230 at d0d3cb8, 2026-12-15, claude fable).
 
 ## Iohara–Lehrer–Zhang
 
@@ -12755,9 +12767,12 @@ The explorer's register (to 2026-10-21) holds 15335 more, kept in `errata/explor
 - **Misprint** at Definition 10.40, p. 371: the source says an ordinary double point has quadratic part of rank equal to the dimension of the hypersurface; it should be the dimension of the ambient smooth variety; affects nothing. Found by MinimalModelProgramDictionary (#35004 at 043f80b, 2026-12-15, claude fable).
 - **Misprint** at Definition 10.40, p. 371: the source says a point is an ordinary double point when the rank of the quadratic part equals the dimension of the hypersurface X at p; it should be the dimension of the ambient smooth variety Y at p, as for the curve node xy = 0; affects a stated result. Found by MinimalModelProgramDictionary (#35186 at 3b92220, 2026-12-15, claude fable).
 - **Misprint** at Definition 10.40, p. 371: the source says a point of a hypersurface X in a smooth Y is an ordinary double point when the rank of the quadratic part equals the dimension of X; it should be the dimension of Y, one more, as the node xy = 0 shows; affects a stated result. Found by MinimalModelProgramDictionary (#35186 at 3b92220, 2026-12-15, claude fable).
+- **Misprint** at Definition 10.40, p. 371: the source says a point is an ordinary double point when the rank of the quadratic part equals the dimension of the hypersurface at the point; it should be the dimension of the ambient smooth variety there; affects a stated result. Found by MinimalModelProgramDictionary (#35186 at 2dfe148, 2026-12-15, claude fable).
+- **Misprint** at Definition 10.40, p. 371: the source says a point is an ordinary double point when the rank of the quadratic part equals the dimension of the hypersurface; it should be the dimension of the ambient smooth variety; affects a stated result. Found by MinimalModelProgramDictionary (#35186 at 2dfe148, 2026-12-15, claude fable).
 - **Misprint** at Definition 10.40, printed page 371: the source says a hypersurface point is an ordinary double point when the rank of the quadratic part equals the dimension of the hypersurface; it should be the dimension of the ambient smooth variety, one more (the plane node has rank 2); affects nothing. Found by MinimalModelProgramDictionary (#35186 at 3b92220, 2026-12-15, claude fable).
 - **Misprint** at Definition 2.1, item (2.1.1), p. 68: the source says a locally stable pair has X proper, and then lists properness again as an extra condition for stable pairs; it should be omit properness from (2.1.1); affects a stated result. Found by MinimalModelProgramDictionary (#35186 at 3b92220, 2026-12-15, claude fable).
 - **Misprint** at Definition 2.1, item (2.1.1), p. 68: the source says a locally stable pair has a proper underlying scheme, and lists properness again as an extra condition for stable pairs; it should be ask finite type only in the first place; affects a stated result. Found by MinimalModelProgramDictionary (#35186 at 3b92220, 2026-12-15, claude fable).
+- **Misprint** at Definition 2.1, item (2.1.1), p. 68: the source says a locally stable pair has X proper, and lists properness again for stable pairs; it should be omit properness from (2.1.1); affects a stated result. Found by MinimalModelProgramDictionary (#35186 at 2dfe148, 2026-12-15, claude fable).
 - **Misprint** at Definition 2.1, p. 68: the source says the draft asks properness of X both for locally stable pairs (2.1.1) and again as the extra condition for stable ones (2.1.4); it should be ask it in (2.1.4) only; affects nothing. Found by MinimalModelProgramDictionary (#35004 at 043f80b, 2026-12-15, claude fable).
 - **Misprint** at Definition 2.1, printed page 68: the source says the scheme of a locally stable pair is proper in (2.1.1) and then adds properness again in (2.1.4) for stable pairs; it should be omit properness from (2.1.1), since locally stable pairs are fibres of families that need not be proper; affects a stated result. Found by MinimalModelProgramDictionary (#35186 at 3b92220, 2026-12-15, claude fable).
 
@@ -16922,6 +16937,7 @@ The explorer's register (to 2026-10-21) holds 15335 more, kept in `errata/explor
 ## Sei00
 
 - **Error** at Example 2.7: the source says the two-fold Maslov covering of a line bundle is given by orientations of the Lagrangian tensored with the line; it should be its determinant tensored with the line, since for even dimension the tensor product ignores the line; affects nothing. Found by WrappedFukayaCategoriesDictionary (#35114 at bcba7ce, 2026-12-15, claude fable).
+- **Error** at Example 2.7: the source says the source describes the two-fold covering by orientations of the tensor product of the Lagrangian subspace with a line; it should be of its determinant line tensored with that line, since in even dimension the tensor product forgets the line; affects nothing. Found by WrappedFukayaCategoriesDictionary (#35114 at f129572, 2026-12-15, claude fable).
 
 ## SERIES05
 
