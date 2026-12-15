@@ -30,8 +30,9 @@ The roadmap builds on Tau Ceti's stable Hamiltonian structures, linearized retur
 mapping tori, closed orbits of flows, pseudoholomorphic maps, Novikov series, and its intrinsic
 Conley–Zehnder index, which has the ECH sign. It takes relative homology, the Wang sequence and
 Poincaré duality from AlgebraicTopology, Euler classes from CharacteristicClasses, crossing signs
-from GeometricTopology, positivity of intersections from HeegaardFloer, Novikov completion from
-MorseNovikov, and the Reeb field and symplectization from ContactGeometry.
+from GeometricTopology, local intersection multiplicities of holomorphic branches from
+HeegaardFloer, Novikov completion from MorseNovikov, and the Reeb field and symplectization from
+ContactGeometry.
 
 Layer 1 treats stable Hamiltonian structures, Reeb orbits, orbit sets, relative classes and
 cobordisms. Layer 2 treats trivializations, Conley–Zehnder indices and braids. Layer 3 treats the
@@ -79,8 +80,9 @@ filtrations and spectral invariants.
   torus in 7.1 would change sign.
 
   The degree of a 1-cycle is its intersection number with a fibre.
-- **Trivializations.** `T(γ)` is the set of homotopy classes of symplectic trivializations of
-  `γ*ξ`. It is a torsor over `ℤ`, with Hut09's convention (2.1): `τ₁ − τ₂ = deg(τ₂ ∘ τ₁⁻¹)`.
+- **Trivializations.** For a Reeb orbit `γ`, or an embedded loop `γ` positively transverse to `ξ`
+  (1.4), `T(γ)` is the set of homotopy classes of symplectic trivializations of `γ*ξ`. It is a
+  torsor over `ℤ`, with Hut09's convention (2.1): `τ₁ − τ₂ = deg(τ₂ ∘ τ₁⁻¹)`.
 
   Witness. Let `ρ` be the loop of counterclockwise rotations, of degree `1`, and put
   `τ′ = ρ⁻¹ ∘ τ`. Then `τ′ − τ = deg(τ ∘ τ′⁻¹) = 1`. The changes are
@@ -96,9 +98,10 @@ filtrations and spectral invariants.
   `1` on the path `exp(εt J₀)` for small `ε > 0`, the rotation in the positive direction of the
   symplectic form. So no sign adapter is needed.
 
-  HeegaardFloer §3.4 (F1.4) normalizes `CZ = −μ_RS`. SymplecticFieldTheory §1.1 and DGFloer use
-  the same normalization, which gives `−1` on that path. Tau Ceti's matrix index
-  `TauCeti.GLSymplectic.conleyZehnderIndex` uses the form of Mathlib's `Matrix.J`, for which
+  HeegaardFloer §3.4 (F1.4) normalizes `CZ = −μ_RS`. SymplecticFieldTheory §1.1 and DGFloer use the
+  same normalization, which gives `−1` on that path. DGFloer grades its Layer 7.C by `μ = −CZ_HF`
+  (its Conventions, Floer grading), which is `+1` on that path, the ECH sign. Tau Ceti's matrix
+  index `TauCeti.GLSymplectic.conleyZehnderIndex` uses the form of Mathlib's `Matrix.J`, for which
   `ω(e₁, e₂) = −1`. Applied to the matrices of the path in a basis with `ω(e₁, e₂) = +1`, it also
   gives `−1`. Hence `CZ_ECH = −CZ_{F1.4}`.
 
@@ -126,10 +129,11 @@ filtrations and spectral invariants.
 
   Witness. In `S¹ × S²` oriented by `dt ∧ σ`, `[S²] · [S¹ × pt] = +1`. The frame `(e₁, e₂, ∂_t)` is
   an even permutation of `(∂_t, e₁, e₂)`.
-- **Monotonicity.** A class is monotone when `[ω_φ] = ρ (c₁(ξ) + 2 PD(Γ))` in `H²(Y_φ; ℝ)` for
-  some real `ρ` (HS05, (8), where the factor is called `λ`). HS05 allows `ρ = 0`. LT12
-  (Definition 1.1, and (6.4) with (6.6)) writes `[w_f] = −κ c_Γ` with `κ ≠ 0`, so `κ = −ρ`, and
-  LT12 calls a class positive monotone when `κ > 0`.
+- **Monotonicity.** A class is monotone when `[ω_φ] = ρ (c₁(ξ) + 2 PD(Γ))` in `H²(Y_φ; ℝ)` for some
+  real `ρ` (HS05, (8), where the factor is called `λ`). HS05 allows `ρ = 0`. LT12, Definition 1.1,
+  writes `[w_f] = −λ c_Γ` with a real number `λ`, notes that `λ ≠ 0`, and calls the class positive
+  monotone when `λ > 0`; its (6.4) with (6.6) writes the same condition with the letter `κ`. So
+  LT12's factor is `−ρ`.
 
   Witness. On `S²` with area `A` and degree `d ≥ 0`, `ρ = A/(2 + 2d) > 0`, so the class is
   negative monotone in LT12's terms.
@@ -291,11 +295,16 @@ Prove the following.
 ### 1.4 Relative classes between orbit sets
 
 A weighted link is a finite formal sum of disjoint embedded oriented circles with positive integer
-weights. Orbit sets are weighted links, and so is a multiple `d·γ₀` of a transverse loop. For
-weighted links `α` and `β` with support `|α| ∪ |β|`, define `H₂(Y, α, β)` as the set of classes
-`Z ∈ H₂(Y, |α| ∪ |β|; ℤ)` whose boundary in `H₁(|α| ∪ |β|; ℤ)` is `Σ mᵢ[αᵢ] − Σ nⱼ[βⱼ]`. This is
-the chain-level set of Hut09, Definition 2.5: 2-chains with boundary `Σ mᵢ αᵢ − Σ nⱼ βⱼ` modulo
-boundaries of 3-chains. It also agrees with HutLN §3.1. Prove the following.
+weights. An embedded oriented loop `K` is positively transverse to `ξ` when `λ(K̇) > 0` at every
+point. Then `ξ|K` is a complement of `TK`, and the orientations of `K` and of `ξ` give that of `Y`,
+so `ξ|K` is the oriented normal bundle of `K` (Hut09 §3.3 treats such transversal links in the
+contact case). A weighted link is positively transverse when its components are. Reeb orbits are
+positively transverse, because `λ(R) = 1`, so orbit sets are positively transverse weighted links.
+So is a multiple `d·γ₀` of a loop with `dt(γ̇₀) > 0` on a mapping torus (5.3), which need not be a
+Reeb orbit. For weighted links `α` and `β` with support `|α| ∪ |β|`, define `H₂(Y, α, β)` as the set
+of classes `Z ∈ H₂(Y, |α| ∪ |β|; ℤ)` whose boundary in `H₁(|α| ∪ |β|; ℤ)` is `Σ mᵢ[αᵢ] − Σ nⱼ[βⱼ]`.
+This is the chain-level set of Hut09, Definition 2.5: 2-chains with boundary `Σ mᵢ αᵢ − Σ nⱼ βⱼ`
+modulo boundaries of 3-chains. It also agrees with HutLN §3.1. Prove the following.
 
 - The chain-level set of Hut09 maps bijectively onto `H₂(Y, α, β)`. The fundamental chain of a
   parametrized circle is unique up to boundaries in the circle, because `H₂(S¹) = 0`.
@@ -312,8 +321,9 @@ boundaries of 3-chains. It also agrees with HutLN §3.1. Prove the following.
 - On `S¹ × S²` with `α = β = γ₊` of degree `1`, `H₂(Y, γ₊, γ₊) = {k[S²]}` is a copy of `ℤ`.
 - On `S¹ × S²`, `H₂(Y, γ₊, ∅)` is empty, because `[γ₊] · [S²] = 1 ≠ 0`.
 
-*Needs:* 1.3; AlgebraicTopology §2.1 (relative singular homology of pairs), §6.4 (Poincaré duality)
-and §6.5 (intersection pairing); Mathlib `AlgebraicTopology.singularHomologyFunctor`.
+*Needs:* 1.3; AlgebraicTopology §2.1 (relative singular homology of pairs) and §6.4 (Poincaré
+duality, which defines the pairing `A · Γ = ⟨PD(Γ), A⟩` of the Conventions); Mathlib
+`AlgebraicTopology.singularHomologyFunctor`.
 
 ### 1.5 Symplectic cobordisms and admissible almost complex structures
 
@@ -373,19 +383,21 @@ rotations of `S²`; `S¹ × S²` and `T³` with `(dt, σ)`; the interpolation `�
 1.1 uses Tau Ceti's stable Hamiltonian structures, contact forms and smooth mapping tori, and
 ContactGeometry Layer 2. 1.2 uses 1.1, Tau Ceti's flows, closed orbits and linearized return maps,
 and SurfaceBundlesAndMappingClassGroupsOfSpheres §5.3. 1.3 uses 1.2. 1.4 uses 1.3 and
-AlgebraicTopology §§2.1, 6.4, 6.5. 1.5 uses 1.1, Tau Ceti's almost complex structures and
+AlgebraicTopology §§2.1, 6.4. 1.5 uses 1.1, Tau Ceti's almost complex structures and
 HeegaardFloer §4.1.
 
 ## Layer 2: Trivializations, Conley–Zehnder indices and braids
 
 ### 2.1 Trivializations along orbits and the Conley–Zehnder index
 
-For a Reeb orbit `γ : ℝ/Tℤ → Y`, `T(γ)` is the set of homotopy classes of symplectic
-trivializations `τ : γ*ξ → (ℝ/Tℤ) × (ℝ², ω₀)`. It is a `ℤ`-torsor with the convention of the
-Conventions. With respect to `τ`, the linearized flow gives a path `ψ_τ(t)` of symplectic matrices
-from `1` to `P_γ`. `CZ_τ(γ^k)` is Tau Ceti's `TauCeti.SymplecticForm.conleyZehnderIndex` for `ω₀`
-of `ψ_τ` on `[0, kT]` (Hut09 §2.3). For an orbit set, `μ_τ(α) = Σᵢ Σ_{k≤mᵢ} CZ_τ(αᵢ^k)` (Hut09,
-Notation 2.13). Prove the following.
+For a Reeb orbit `γ : ℝ/Tℤ → Y`, `T(γ)` is the set of homotopy classes of symplectic trivializations
+`τ : γ*ξ → (ℝ/Tℤ) × (ℝ², ω₀)`. It is a `ℤ`-torsor with the convention of the Conventions. For an
+embedded loop `K` positively transverse to `ξ` (1.4), `T(K)` is defined in the same way and is a
+`ℤ`-torsor with the same convention (Hut09 §3.3 calls such a class a framing). No Conley–Zehnder
+index is attached to `K` unless it is a Reeb orbit. With respect to `τ`, the linearized flow gives a
+path `ψ_τ(t)` of symplectic matrices from `1` to `P_γ`. `CZ_τ(γ^k)` is Tau Ceti's
+`TauCeti.SymplecticForm.conleyZehnderIndex` for `ω₀` of `ψ_τ` on `[0, kT]` (Hut09 §2.3). For an
+orbit set, `μ_τ(α) = Σᵢ Σ_{k≤mᵢ} CZ_τ(αᵢ^k)` (Hut09, Notation 2.13). Prove the following.
 
 - `CZ_τ(γ^k)` is an integer when `γ^k` is nondegenerate, and it depends only on the class of `τ`.
 - *Hyperbolic orbits.* There is an integer `n` with `CZ_τ(γ^k) = kn`, and `n` is even exactly when
@@ -419,11 +431,12 @@ Mathlib `Matrix.J`.
 
 ### 2.2 Braids around an orbit: writhe and linking
 
-A braid around an embedded orbit `γ` with `m` strands is an oriented link `ζ` in a tubular
-neighbourhood `N` of `γ` such that the projection `ζ → γ` is an orientation-preserving submersion
-of degree `m` (Hut09, Definition 2.7). A trivialization `τ` identifies `N` with `S¹ × D²`, and
-Hut09's embedding `φ_τ` carries it into `ℝ³`. Define the following, with the sign convention of the
-Conventions.
+Let `γ` be an embedded Reeb orbit or, more generally, an embedded loop positively transverse to
+`ξ` (1.4). A braid around `γ` with `m` strands is an oriented link `ζ` in a tubular neighbourhood
+`N` of `γ` such that the projection `ζ → γ` is an orientation-preserving submersion of degree `m`
+(Hut09, Definition 2.7, for orbits). Since `ξ|γ` is the oriented normal bundle of `γ`, a
+trivialization `τ ∈ T(γ)` identifies `N` with `S¹ × D²`, and Hut09's embedding `φ_τ` carries it
+into `ℝ³`. Define the following, with the sign convention of the Conventions.
 
 - The writhe `w_τ(ζ)` is the writhe of `φ_τ(ζ)` (Hut09, Definition 2.8).
 - The linking number `ℓ_τ(ζ₁, ζ₂)` of disjoint braids is half the signed count of crossings
@@ -439,6 +452,9 @@ Prove the following.
 - A one-strand braid has writhe `0`.
 - `w_τ` and `ℓ_τ` are the writhe and linking number of GeometricTopology's Conventions, applied to
   `φ_τ(ζ)`.
+
+Hut09 states (2.7)–(2.9) for orbits. Their proofs use only the identification of `N` with
+`S¹ × D²` given by `τ`, so they hold for transverse loops as well.
 
 **Checks.**
 
@@ -457,8 +473,10 @@ Prove the following.
 
 ### 2.3 Admissible representatives
 
-Let `Z ∈ H₂(Y, α, β)`. An admissible representative of `Z` is a smooth map `f : S → [−1, 1] × Y`
-on a compact oriented surface with boundary, with three properties (Hut09, Definition 2.11).
+Let `α, β` be positively transverse weighted links (1.4), for instance orbit sets, and let
+`Z ∈ H₂(Y, α, β)`. An admissible representative of `Z` is a smooth map `f : S → [−1, 1] × Y` on a
+compact oriented surface with boundary, with three properties (Hut09, Definition 2.11, for orbit
+sets).
 
 - The boundary goes to the two ends. Over `{1} × αᵢ` it is a union of covers of total degree `mᵢ`,
   oriented like `αᵢ`. Over `{−1} × βⱼ` it is a union of covers of total degree `nⱼ`, oriented
@@ -501,15 +519,22 @@ Conventions and §4.2. 2.3 uses 1.4 and 2.2.
 
 ### 3.1 The relative first Chern number
 
-Let `Z ∈ H₂(Y, α, β)` and let `τ` be trivializations over the orbits of `α` and `β`. The relative
+Let `α, β` be positively transverse weighted links (1.4), for instance orbit sets, let
+`Z ∈ H₂(Y, α, β)`, and let `τ` be trivializations over the components of `α` and `β`. The relative
 first Chern number `c_τ(Z) ∈ ℤ` is the signed count of zeros of a generic section `ψ` of `f*ξ`,
 where `f : S → Y` represents `Z`. On `∂S` the section must be nonvanishing with winding number zero
-relative to `τ` (Hut09, Definition 2.6). Prove the following.
+relative to `τ` (Hut09, Definition 2.6, for orbit sets). Prove the following.
 
 - `c_τ(Z)` is well defined.
 - `c_τ(Z) − c_τ(Z′) = ⟨c₁(ξ), Z − Z′⟩`, where `c₁(ξ)` is the Euler class of the oriented plane
   field `ξ` (Hut09 (2.5)).
 - `c_τ(Z) − c_{τ′}(Z) = Σ mᵢ(τᵢ⁺ − τᵢ⁺′) − Σ nⱼ(τⱼ⁻ − τⱼ⁻′)` (Hut09 (2.6)).
+- *Additivity.* If `W ∈ H₂(Y, β, γ)` and the trivializations over the components of `β` agree,
+  then `c_τ(Z + W) = c_τ(Z) + c_τ(W)` (Hut02 §3.3, proof of Proposition 1.6(b)). With
+  `c_τ(0) = 0` this gives `c_τ(−Z) = −c_τ(Z)` for the reversed class `−Z ∈ H₂(Y, β, α)`.
+
+Hut09 states these for orbit sets. The proofs use the ends only through the trivializations `τ`,
+so they hold for positively transverse weighted links.
 
 **Checks.**
 
@@ -523,8 +548,10 @@ sections and local indices).
 
 ### 3.2 The relative intersection pairing
 
-Let `Z ∈ H₂(Y, α, β)` and `Z′ ∈ H₂(Y, α′, β′)`. Choose admissible representatives `S, S′` whose
-interiors are transverse and disjoint near the boundary. The linking term is
+Let `α, β, α′, β′` be positively transverse weighted links (1.4), for instance orbit sets, with
+trivializations `τ` over all their components, and let `Z ∈ H₂(Y, α, β)` and
+`Z′ ∈ H₂(Y, α′, β′)`. Choose admissible representatives `S, S′` whose interiors are transverse and
+disjoint near the boundary. The linking term is
 `ℓ_τ(S, S′) = Σ ℓ_τ(ζᵢ⁺, ζᵢ⁺′) − Σ ℓ_τ(ζⱼ⁻, ζⱼ⁻′)`, and the relative intersection pairing is
 `Q_τ(Z, Z′) = #(Ṡ ∩ Ṡ′) − ℓ_τ(S, S′)` (Hut09, Definition 2.12). Here `#` is the signed count of
 transverse intersection points. Put `Q_τ(Z) = Q_τ(Z, Z)`. Prove the following.
@@ -535,6 +562,12 @@ transverse intersection points. Put `Q_τ(Z) = Q_τ(Z, Z)`. Prove the following.
 - `Q_τ(Z, Z′) − Q_{τ′}(Z, Z′) = Σ mᵢm′ᵢ(τᵢ⁺ − τᵢ⁺′) − Σ nⱼn′ⱼ(τⱼ⁻ − τⱼ⁻′)` (Hut09 (2.11)).
 - *Representative formula.* For every admissible representative `S` of `Z`, with normal bundle
   `N`, `c₁(N, τ) = w_τ(S) + Q_τ(Z)` (Hut02, Proposition 3.1(b), (13)).
+- *Additivity.* If `W ∈ H₂(Y, β, γ)` and the trivializations over the components of `β` agree,
+  then `Q_τ(Z + W) = Q_τ(Z) + Q_τ(W)`, by gluing `τ`-representatives along their common end
+  (Hut02 §3.3, proof of Proposition 1.6(b)). With `Q_τ(0) = 0` this gives `Q_τ(−Z) = −Q_τ(Z)`.
+
+Hut09 and Hut02 state these for orbit sets. The proofs use the end braids only through the
+identification of 2.2 given by `τ`, so they hold for positively transverse weighted links.
 
 **Checks.**
 
@@ -545,7 +578,7 @@ transverse intersection points. Put `Q_τ(Z) = Q_τ(Z, Z)`. Prove the following.
 - On `S¹ × S²`, `Q_τ(Z + [S²]) − Q_τ(Z) = 2[S²] · Γ = 2d`.
 - With `τ′ = ρ⁻¹ ∘ τ` on `γ₁` and `m₁ = 1`, `Q_{τ′}(γ₁) = 0 + 1 = 1`.
 
-*Needs:* 2.2, 2.3, 3.1; AlgebraicTopology §§6.4–6.5.
+*Needs:* 2.2, 2.3, 3.1; AlgebraicTopology §6.4.
 
 ### 3.3 The ECH index and its gradings
 
@@ -564,9 +597,15 @@ Prove the following.
   degree `0`. For every `Γ`, the parity of the number of positive hyperbolic orbits is a canonical
   `ℤ/2` grading (HutLN, Remarks 3.9).
 - *Twisted grading.* Fix a reference cycle `ρ`: a weighted link with `[ρ] = Γ`, positively
-  transverse to `ξ`, with a trivialization `τ₀` of `ξ` over it. For `Z ∈ H₂(Y, α, ρ)` put
-  `I(α, Z) = c_τ(Z) + Q_τ(Z) + μ_τ(α)` (CGHS (22)). If `Z, Z′` are classes for `α, β`, then
-  `I(α, Z) − I(β, Z′) = I(α, β, Z − Z′)` (CGHS §3.3).
+  transverse to `ξ` (1.4), with a trivialization `τ₀` of `ξ` over each of its components. For
+  `Z ∈ H₂(Y, α, ρ)` put `I(α, Z) = c_τ(Z) + Q_τ(Z) + μ_τ(α)` (CGHS (22)), where `c_τ` and `Q_τ` are
+  those of 3.1 and 3.2 for the positively transverse weighted links `α` and `ρ`, with `τ₀` over
+  `ρ`. By the computation for independence of `τ`, `I(α, Z)` does not depend on the
+  trivializations over `α`; it depends on `ρ` and `τ₀` (CGHS §3.3). If `Z, Z′` are classes for
+  `α, β`, then `I(α, Z) − I(β, Z′) = I(α, β, Z − Z′)` (CGHS §3.3, from Hut02, Proposition 1.6).
+  Indeed `Z − Z′` is `Z + (−Z′)` with `−Z′ ∈ H₂(Y, ρ, β)`, so the additivity and reversal of
+  `c_τ` and `Q_τ` across the common end `ρ` (3.1, 3.2) give `c_τ(Z − Z′) = c_τ(Z) − c_τ(Z′)` and
+  `Q_τ(Z − Z′) = Q_τ(Z) − Q_τ(Z′)`.
 - *Ellipsoid.* On `∂E(a, b)` with `a/b` irrational and the standard trivialization,
   `I(γ₁^{m₁}γ₂^{m₂}, ∅) = 2((m₁ + 1)(m₂ + 1) − 1 + Σ_{k≤m₁} ⌊ka/b⌋ + Σ_{k≤m₂} ⌊kb/a⌋)` (HutLN
   (3.12)). This index is a bijection from orbit sets onto `2ℕ` (HutLN, Exercise 3.11 and (3.13)).
@@ -585,6 +624,20 @@ Prove the following.
   `ℤ`.
 - On the ellipsoid every generator is elliptic, so `ε = 1` and all indices are even, as parity
   requires.
+- *Reference cycle off the orbits.* Let `φ` rotate `S²` by `2πθ` about the axis through the poles
+  `N` and `S`, with `0 < θ < 1` irrational, so that `dφ` turns `T_N S²` by `+2πθ` and `T_S S²` by
+  `−2πθ` for the orientation `σ`. The map `[t, x] ↦ (t, R_{tθ} x)`, with `R_s` the rotation by
+  `2πs`, identifies `Y_φ` with `S¹ × S²`, and `γ₊ = S¹ × {N}`, `γ₋ = S¹ × {S}`. Take `d = 1`,
+  `γ₀ = S¹ × {q}` with `q` not a pole, which is positively transverse but not a Reeb orbit, and take
+  over `γ₊`, `γ₋` and `γ₀` the constant frames of `T_N S²`, `T_S S²` and `T_q S²` in these
+  coordinates. Then `CZ_τ(γ₊) = 2⌊θ⌋ + 1 = 1` and `CZ_τ(γ₋) = 2⌊−θ⌋ + 1 = −1`. The annulus `S¹ × a`
+  over an embedded arc `a` from `q` to `N` represents `Z ∈ H₂(Y_φ, γ₊, γ₀)`. It has `c_τ(Z) = 0`,
+  from the section `S¹ × a′` with `a′` the velocity of `a`, and `Q_τ(Z) = 0`, because two such
+  annuli in `[−1, 1] × Y_φ`, over arcs with disjoint interiors, have disjoint interiors and unlinked
+  constant end strands. So `I(γ₊, Z) = 1`, and likewise `I(γ₋, Z′) = −1` for the annulus `Z′` over
+  an arc from `q` to `S`. The difference `2` equals `I(γ₊, γ₋, Z − Z′) = 0 + 0 + 1 − (−1)`, computed
+  on the annulus over the arc from `S` through `q` to `N`. Both values are odd, as CGHS (24)
+  requires for `d = 1`.
 
 *Needs:* 2.1, 3.1, 3.2.
 
@@ -604,8 +657,9 @@ index is `I(Z) = c_τ(Z) + Q_τ(Z) + μ_τ(α₊) − μ_τ(α₋)` (Hut09, Defi
 
 **Checks.**
 
-- In `ℂP²`, a line has `⟨c₁, L⟩ = 3` and `L · L = 1`, so `I = 4`. An exceptional sphere has
-  `⟨c₁, E⟩ = 1` and `E · E = −1`, so `I = 0`.
+- In `ℂP²`, a line has `⟨c₁, L⟩ = 3` and `L · L = 1`, so `I = 4`. In the blow-up of `ℂP²` at a
+  point, the exceptional sphere has `⟨c₁, E⟩ = 1` and `E · E = −1`, so `I = 0`. No class of `ℂP²`
+  itself has square `−1`, since its intersection form is `(1)`.
 - The closed adjunction formula `⟨c₁, C⟩ = χ(C) + C · C − 2δ` (Hut09, Example 4.10, (4.2)) holds
   for both embedded spheres:
   `3 = 2 + 1` and `1 = 2 − 1`.
@@ -614,13 +668,14 @@ index is `I(Z) = c_τ(Z) + Q_τ(Z) + μ_τ(α₊) − μ_τ(α₋)` (Hut09, Defi
 
 ### Examples
 
-The ellipsoid indices; the fibre values `χ(Σ) + 2d`; the line and the exceptional sphere in
-`ℂP²`.
+The ellipsoid indices; the fibre values `χ(Σ) + 2d`; the twisted grading of the rotation of `S²`
+with a reference loop off the orbits; the line in `ℂP²` and the exceptional sphere in its blow-up
+at a point.
 
 ### Dependencies
 
 3.1 uses 1.4, 2.1 and CharacteristicClasses §§2.2–2.3. 3.2 uses 2.2, 2.3, 3.1 and
-AlgebraicTopology §§6.4–6.5. 3.3 uses 2.1, 3.1 and 3.2. 3.4 uses 1.5 and 3.3.
+AlgebraicTopology §6.4. 3.3 uses 2.1, 3.1 and 3.2. 3.4 uses 1.5 and 3.3.
 
 ## Layer 4: Holomorphic curves and currents
 
@@ -665,9 +720,11 @@ punctured maps. Here they are proved for the curves of this section, from the co
 ends and the positivity above.
 
 The relative adjunction formula `c_τ(C) = χ(C) + Q_τ(C) + w_τ(C) − 2δ(C)` for simple curves (Hut09,
-Proposition 4.9; HutLN (3.3)) rests on the asymptotic description of the ends. It is cited, not
-proved here. The index inequality `ind(C) ≤ I(C) − 2δ(C)` (Hut09, Theorem 4.15; HutLN (3.8)) is
-also cited.
+Proposition 4.9; HutLN (3.3)) rests on the asymptotic description of the ends. Here `δ(C) ≥ 0`
+counts the singular points of `C`, each weighted by the number of double points of a local
+perturbation of `C` to an immersion, the local intersection multiplicity of HeegaardFloer §4.6e. It
+is cited, not proved here. The index inequality `ind(C) ≤ I(C) − 2δ(C)` (Hut09, Theorem 4.15;
+HutLN (3.8)) is also cited.
 
 **Checks.**
 
@@ -679,8 +736,10 @@ also cited.
 - On `S¹ × S²` with `(dt, σ)`, each fibre `{(s, t)} × S²` is a closed `J`-curve, since its tangent
   planes are `ξ`. So the constancy of closed curves needs the contact condition.
 
-*Needs:* 1.5, 3.4; Tau Ceti `TauCeti.IsPseudoholomorphic`; HeegaardFloer §4.6b (F2.6b, simple maps)
-and §4.6e (F2.6e, four-dimensional curves and positivity of intersections).
+*Needs:* 1.5, 3.4; Tau Ceti `TauCeti.IsPseudoholomorphic`; HeegaardFloer §4.6b (F2.6b), for the
+local notion of a somewhere injective point, and §4.6e (F2.6e), for the positive local intersection
+multiplicities of distinct simple `J`-branches that weight `δ(C)`. Their statements about closed
+curves are not used.
 
 ### 4.2 Holomorphic currents and moduli spaces
 
@@ -743,10 +802,10 @@ hold for all admissible `α, β` of class `Γ`.
 `ECC(Y, λ, Γ, J)` is the `𝔽₂`-vector space with basis the admissible orbit sets of class `Γ`. Its
 differential is `∂α = Σ_β #(M₁(α, β)/ℝ) β` (HutLN §3.5).
 
-Twisted complexes use a reference cycle `ρ` of class `Γ` and a subgroup `G ⊂ H₂(Y)`. Generators are
-pairs `(α, [Z])` with `Z ∈ H₂(Y, α, ρ)/G`, and `∂(α, [Z]) = Σ_C (β, [Z − [C]])` over
-`C ∈ M₁(α, β)/ℝ`. This is a module over `𝔽₂[H₂(Y)/G]` (HS06, Definitions 11.8–11.9; CGH1 §2.4;
-CGHS (23)). HS06 records the class from `ρ` to `α`, which is `−Z`.
+Twisted complexes use a reference cycle `ρ`, a weighted link of class `Γ` (1.4), and a subgroup
+`G ⊂ H₂(Y)`. Generators are pairs `(α, [Z])` with `Z ∈ H₂(Y, α, ρ)/G`, and
+`∂(α, [Z]) = Σ_C (β, [Z − [C]])` over `C ∈ M₁(α, β)/ℝ`. This is a module over `𝔽₂[H₂(Y)/G]` (HS06,
+Definitions 11.8–11.9; CGH1 §2.4; CGHS (23)). HS06 records the class from `ρ` to `α`, which is `−Z`.
 
 Prove the following.
 
@@ -823,14 +882,22 @@ The following are defined here.
   (HS05 §2, "The chain complex"; CGHS (19)).
 - *Twisted PFC.* Fix a reference cycle `d·γ₀`, where `π|γ₀` is an orientation-preserving
   diffeomorphism onto `S¹`, and a trivialization `τ₀` over `γ₀`. Generators are `(α, Z)` with
-  `Z ∈ H₂(Y_φ, α, d·γ₀)`, graded by `I(α, Z)` (CGHS §3.3, (22)–(23)).
+  `Z ∈ H₂(Y_φ, α, d·γ₀)`, graded by `I(α, Z)` (CGHS §3.3, (22)–(23)). Since `dt(γ̇₀) > 0`, `γ₀` is
+  positively transverse to `ξ = V`, and this is the twisted grading of 3.3 with `ρ = d·γ₀`;
+  `γ₀` need not be a Reeb orbit.
 - *Non-monotone case.* The twisted complex is completed with coefficients
   `Nov(𝔽₂, H₂(Y_φ), −⟨[ω_φ], ·⟩)` (MorseNovikov §1.1). This allows infinitely many terms of
   decreasing action (LT12 §6.2, (6.6), with `Π = H₂`, `s = c_Γ`, `e = [w_f]`).
 
 The following are cited:
 
-- generic `J` is regular under monotonicity (HS05 §2; LT12 §1.1);
+- regular `J` exist under monotonicity. LT12 §1.1 gives a residual set of PFH-regular `J`,
+  defined in its §2.2, in its class of invariant `J` with `J∂_s = ∂_t`, tamed by `ds ∧ dt + ω_φ`
+  and preserving `V` along the orbits; it remarks that an admissible `J` need not lie in that
+  set. HS05 §2 takes `J` generic with `(φ, J)` `d`-regular, which adds local linearity of `φ` near
+  the orbits of period at most `d` and asks `J` to be close to preserving `V`. CGHS §3.2
+  (footnote 14) notes that local linearity can be dropped, and uses generic admissible `J` for
+  `Σ = S²`;
 - `∂² = 0` (HT07, Theorem 7.20, carried over by LT12 §1.1 and CGHS §3.2);
 - PFH of a monotone class depends only on the orientation of `Σ`, the Hamiltonian isotopy class of
   `φ` and `Γ` (LT12, Corollary 1.3, which CGHS cites as Corollary 1.1). LT12, Corollary 6.7 is the
@@ -1074,7 +1141,8 @@ on `G`. Prove the following.
 - *Under monotonicity.* In each grading the action takes finitely many values. For fixed `α`, the
   classes of a given index differ by elements of `ker c(Γ)`, on which `[ω_φ]` vanishes, and there
   are finitely many `α`.
-- The value `c_σ` of a homogeneous `σ` is the action of a generator (CGHS §3.3, observations 1–2).
+- For a monotone `(φ, Γ)`, the value `c_σ` of a homogeneous `σ` is the action of a generator
+  (CGHS §3.3, observations 1–2, for `Σ = S²`, where every class is monotone).
 - Changing every reference class by `A ∈ H₂(Y_φ)` shifts all actions by `∫_A ω_φ` and all gradings
   by `⟨c(Γ), A⟩`.
 
@@ -1125,7 +1193,7 @@ Two research roadmaps, planned separately, would cite this dictionary.
   - 8.2 for PFH spectral invariants and their action values.
 
 Later work on ECH capacities (HutLN §1.5) would cite 5.2 and 8.1, and work on PFH closing lemmas
-would cite 8.2. No roadmap on main or in an open pull request consumes these sections.
+would cite 8.2. No other roadmap consumes these sections.
 
 ## Scope and ownership
 
@@ -1138,10 +1206,11 @@ This roadmap owns the following:
 - relative classes `H₂(Y, α, β)` between weighted links;
 - symplectic cobordisms between stable Hamiltonian structures and their admissible almost complex
   structures;
-- trivializations along orbits with Hut09's convention, the ECH Conley–Zehnder index, braids, their
-  writhe and linking numbers, and admissible representatives;
-- the relative first Chern number, the relative intersection pairing, and the ECH index with its
-  relative, absolute, parity and twisted gradings, in symplectizations and cobordisms;
+- trivializations along orbits and positively transverse loops with Hut09's convention, the ECH
+  Conley–Zehnder index, braids, their writhe and linking numbers, and admissible representatives;
+- the relative first Chern number and the relative intersection pairing between positively
+  transverse weighted links, and the ECH index with its relative, absolute, parity and twisted
+  gradings, in symplectizations and cobordisms;
 - holomorphic curves with ends at Reeb orbits, their Fredholm index, and holomorphic currents;
 - the ECH chain complex (untwisted, twisted, filtered), the `U` map, and periodic Floer homology
   (monotone, twisted, Novikov-completed);
@@ -1155,12 +1224,12 @@ Stated elsewhere and used here, not restated:
   maps, closed orbits of flows, smooth mapping tori and suspension flows, and the intrinsic and
   matrix Conley–Zehnder indices (Tau Ceti);
 - the Reeb field of a contact form and the symplectization (ContactGeometry Layer 2 and §4.1);
-- relative singular homology, the Wang sequence, Poincaré duality and the intersection pairing
-  (AlgebraicTopology §§2.1, 5.2, 6.4–6.5);
+- relative singular homology, the Wang sequence and Poincaré duality, from which the
+  intersection pairing of the Conventions is defined (AlgebraicTopology §§2.1, 5.2, 6.4);
 - Euler classes and transverse sections (CharacteristicClasses §§2.2–2.3);
 - crossing signs, linking numbers and braid closures (GeometricTopology Conventions and §4.2);
-- almost complex foundations, simple maps and positivity of intersections in dimension four
-  (HeegaardFloer §§4.1, 4.6b, 4.6e);
+- almost complex foundations, somewhere injectivity and local intersection multiplicities of
+  holomorphic branches in dimension four (HeegaardFloer §§4.1, 4.6b, 4.6e);
 - Novikov completion (MorseNovikov §1.1);
 - the monodromy of mapping tori (SurfaceBundlesAndMappingClassGroupsOfSpheres §5.3).
 
@@ -1252,8 +1321,9 @@ Not treated here:
   `ConleyZehnder/Parity.lean`: `TauCeti.GLSymplectic.sign_det_one_sub_eq_negOnePow`.
 - `TauCeti/Geometry/Contact/Symplectization/Basic.lean`: `TauCeti.SmoothForm.symplectization`.
 - `TauCeti/Geometry/Symplectic/Manifold/AlmostComplex/Basic.lean`:
-  `TauCeti.SmoothAlmostComplexStructure`; `TwoForm.lean`: `TauCeti.SmoothTwoForm.Tames`;
-  `JHolomorphic.lean`: `TauCeti.IsPseudoholomorphic`.
+  `TauCeti.SmoothAlmostComplexStructure`; `TauCeti/Geometry/Symplectic/Manifold/TwoForm.lean`:
+  `TauCeti.SmoothTwoForm.Tames`; `TauCeti/Geometry/Symplectic/Manifold/JHolomorphic.lean`:
+  `TauCeti.IsPseudoholomorphic`.
 - `TauCeti/Geometry/Manifold/Orientation/Basic.lean`: `TauCeti.Manifold.Orientation`.
 - `TauCeti/AlgebraicTopology/Homotopy/Hurewicz/One/Basic.lean`: `TauCeti.HurewiczOne.loopClass`.
 - `TauCeti/RingTheory/NovikovSeries/Basic.lean`: `TauCeti.NovikovSeries`.
@@ -1266,7 +1336,8 @@ Not treated here:
 ### From TauCetiRoadmap.AlgebraicTopology
 
 - §2.1: relative singular chains and homology of pairs (1.4). §5.2: the Wang sequence of a mapping
-  torus (7.2). §6.4: Poincaré duality, and §6.5: the intersection pairing and degree (1.4, 3.2).
+  torus (7.2). §6.4: Poincaré duality, which defines the intersection pairing
+  `A · Γ = ⟨PD(Γ), A⟩` of the Conventions (1.4, 3.2).
 
 ### From TauCetiRoadmap.CharacteristicClasses
 
@@ -1281,9 +1352,10 @@ Not treated here:
 
 ### From TauCetiRoadmap.HeegaardFloer
 
-- §4.1 (F2.1): almost complex foundations (1.5). §4.6b (F2.6b): simple maps (4.1). §4.6e (F2.6e):
-  four-dimensional curves and positivity of intersections (4.1, 4.2). §3.4 (F1.4) is compared in
-  the Conventions, not consumed.
+- §4.1 (F2.1): almost complex foundations (1.5). §4.6b (F2.6b): the local notion of a somewhere
+  injective point (4.1). §4.6e (F2.6e): positive local intersection multiplicities of distinct
+  simple `J`-branches, which weight the singularity count `δ(C)` (4.1). Their statements about
+  closed curves are not used. §3.4 (F1.4) is compared in the Conventions, not consumed.
 
 ### From TauCetiRoadmap.MorseNovikov
 

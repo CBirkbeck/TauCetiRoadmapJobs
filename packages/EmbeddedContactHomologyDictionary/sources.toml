@@ -70,7 +70,7 @@ venue = "Ann. of Math. (2) 199 (2024) 181-257"
 doi = "10.4007/annals.2024.199.1.3"
 arxiv = "2001.01792v2"
 locator_scheme = "theorem"
-locator = "§3.1, Examples 3.1-3.2, (15), Lemma 3.3; §3.1.1, observations 1-4; §3.2, (19); §3.3, (22)-(25), observations 1-2; Remark 3.10; Theorems 1.10-1.11"
+locator = "§3.1, Examples 3.1-3.2, (15), Lemma 3.3; §3.1.1, observations 1-4; §3.2, (19), footnote 14; §3.3, (22)-(25), observations 1-2; Remark 3.10; Theorems 1.10-1.11"
 url = "https://arxiv.org/abs/2001.01792v2"
 fetched_from = "https://arxiv.org/pdf/2001.01792v2"
 fetched_at = "2026-12-15T01:07:58Z"
@@ -79,7 +79,7 @@ licence_class = "open-repository"
 status = "certified"
 accessed = "2026-12-15"
 version_note = "arXiv v2 read; locators (section, definition, theorem and equation numbers) are to this version"
-cited_for = ["stable Hamiltonian structures and convexity (§1.1)", "admissible and weakly admissible J (§1.5)", "twisted grading (§3.3)", "nonnegativity of omega on curves, also for weakly admissible J (§4.1)", "twisted currents (§4.2)", "twisted PFH and the sphere-rotation computation (§5.3)", "spectral invariants of classes (§8.1); PFH action filtration and spectral invariants (§8.2)", "consumer: simplicity conjecture (Downstream consumers)"]
+cited_for = ["stable Hamiltonian structures and convexity (§1.1)", "admissible and weakly admissible J (§1.5)", "twisted grading (§3.3)", "nonnegativity of omega on curves, also for weakly admissible J (§4.1)", "twisted currents (§4.2)", "twisted PFH and the sphere-rotation computation (§5.3)", "generic admissible J on S^2 and dropping local linearity (§5.3)", "spectral invariants of classes (§8.1); PFH action filtration and spectral invariants (§8.2)", "consumer: simplicity conjecture (Downstream consumers)"]
 
 [[source]]
 id = "HutLN"
@@ -108,7 +108,7 @@ year = 2001
 venue = "J. Eur. Math. Soc. 4 (2002) 313-361"
 arxiv = "math/0112165v1"
 locator_scheme = "theorem"
-locator = "§1.2, Definition 1.1; Proposition 1.6(c)-(d); §2.1; §2.3, (7); §2.4, Definitions 2.2-2.3, Lemma 2.5; §3.1, (11); Proposition 3.1(b), (13)"
+locator = "§1.2, Definition 1.1; Proposition 1.6(b)-(d); §2.1; §2.3, (7); §2.4, Definitions 2.2-2.3, Lemma 2.5; §3.1, (11); Proposition 3.1(b), (13); §3.3, proof of Proposition 1.6(b)"
 url = "https://arxiv.org/abs/math/0112165v1"
 fetched_from = "https://arxiv.org/pdf/math/0112165v1"
 fetched_at = "2026-12-15T01:08:24Z"
@@ -117,7 +117,7 @@ licence_class = "open-repository"
 status = "certified"
 accessed = "2026-12-15"
 version_note = "arXiv v1 read; locators (section, definition, theorem and equation numbers) are to this version; its trivialization-difference convention is opposite to Hut09's (Hut09 footnote 5)"
-cited_for = ["Lefschetz sign and degree (§§1.2-1.3)", "trivialization and writhe conventions (Conventions)", "tau-representatives and asymptotic writhe (§2.3)", "Q_tau and the representative formula (§3.2)", "index parity and the index ambiguity class (§§3.3, 5.3)"]
+cited_for = ["Lefschetz sign and degree (§§1.2-1.3)", "trivialization and writhe conventions (Conventions)", "tau-representatives and asymptotic writhe (§2.3)", "Q_tau and the representative formula (§3.2)", "additivity of c_tau and Q_tau across a common end (§§3.1-3.3)", "index parity and the index ambiguity class (§§3.3, 5.3)"]
 
 [[source]]
 id = "Hut09"
@@ -127,7 +127,7 @@ year = 2008
 venue = "New perspectives and challenges in symplectic field theory, CRM Proc. Lecture Notes 49 (2009) 263-297"
 arxiv = "0805.1240v3"
 locator_scheme = "theorem"
-locator = "(1.2); §2.1, Definition 2.1, footnote 3, Examples 2.2-2.3; §2.2; §2.3, (2.1)-(2.4), footnote 5; Definitions 2.4-2.15, (2.5)-(2.12), Notation 2.13, Remark 2.16; §4.1, Definitions 4.1-4.2; §4.2, Definition 4.3; §4.3, Definitions 4.4-4.6, Example 4.8; Proposition 4.9; Example 4.10, (4.2); Notation 4.11, Definition 4.12; Theorem 4.15"
+locator = "(1.2); §2.1, Definition 2.1, footnote 3, Examples 2.2-2.3; §2.2; §2.3, (2.1)-(2.4), footnote 5; §3.3; Definitions 2.4-2.15, (2.5)-(2.12), Notation 2.13, Remark 2.16; §4.1, Definitions 4.1-4.2; §4.2, Definition 4.3; §4.3, Definitions 4.4-4.6, Example 4.8; Proposition 4.9; Example 4.10, (4.2); Notation 4.11, Definition 4.12; Theorem 4.15"
 url = "https://arxiv.org/abs/0805.1240v3"
 fetched_from = "https://arxiv.org/pdf/0805.1240v3"
 fetched_at = "2026-12-15T01:08:40Z"
@@ -136,7 +136,7 @@ licence_class = "open-repository"
 status = "certified"
 accessed = "2026-12-15"
 version_note = "arXiv v3 read; locators (section, definition, theorem and equation numbers) are to this version"
-cited_for = ["stable Hamiltonian structures (§1.1)", "Reeb orbits and their types (§1.2)", "orbit sets (§1.3)", "relative classes (§1.4)", "cobordisms and admissible J (§1.5)", "trivializations and Conley-Zehnder indices (§2.1)", "braids, writhe, linking (§2.2)", "admissible representatives (§2.3)", "relative first Chern number, Q_tau, ECH index (§§3.1-3.3)", "cobordism index (§3.4)", "holomorphic curves, Fredholm index, adjunction, index inequality (§§4.1-4.2)"]
+cited_for = ["stable Hamiltonian structures (§1.1)", "transversal links and their framings (§§1.4, 2.1)", "Reeb orbits and their types (§1.2)", "orbit sets (§1.3)", "relative classes (§1.4)", "cobordisms and admissible J (§1.5)", "trivializations and Conley-Zehnder indices (§2.1)", "braids, writhe, linking (§2.2)", "admissible representatives (§2.3)", "relative first Chern number, Q_tau, ECH index (§§3.1-3.3)", "cobordism index (§3.4)", "holomorphic curves, Fredholm index, adjunction, index inequality (§§4.1-4.2)"]
 
 [[source]]
 id = "HS05"
@@ -156,7 +156,7 @@ licence_class = "open-repository"
 status = "certified"
 accessed = "2026-12-15"
 version_note = "arXiv v2 read; locators (section, definition, theorem and equation numbers) are to this version (published layout; printed page = page marker + 300)"
-cited_for = ["monotonicity with a real factor, zero allowed (Conventions, §5.3)", "equal area for equal index (§5.3)", "untwisted PFH chain complex (§5.3)", "admissible J without J xi = xi, compared (§1.5)"]
+cited_for = ["monotonicity with a real factor, zero allowed (Conventions, §5.3)", "equal area for equal index (§5.3)", "untwisted PFH chain complex and d-regularity (§5.3)", "admissible J without J xi = xi, compared (§1.5)"]
 
 [[source]]
 id = "HS06"
@@ -205,7 +205,7 @@ year = 2009
 venue = "J. Symplectic Geom. 10 (2012) 81-164"
 arxiv = "0906.0383v3"
 locator_scheme = "theorem"
-locator = "§1.1, Definition 1.1, Corollary 1.3; §6.2, (6.4), (6.6); Corollary 6.7"
+locator = "§1.1, (1.6), Definition 1.1, Corollary 1.3; §2.2; §6.2, (6.4), (6.6); Corollary 6.7"
 url = "https://arxiv.org/abs/0906.0383v3"
 fetched_from = "https://arxiv.org/pdf/0906.0383v3"
 fetched_at = "2026-12-15T01:09:19Z"
@@ -214,7 +214,7 @@ licence_class = "open-repository"
 status = "certified"
 accessed = "2026-12-15"
 version_note = "arXiv v3 read; locators (section, definition, theorem and equation numbers) are to this version"
-cited_for = ["monotone classes with the opposite sign (Conventions)", "Novikov-completed PFH (§5.3)", "cited theorem: invariance of PFH (§5.3)"]
+cited_for = ["monotone classes with the opposite sign (Conventions)", "Novikov-completed PFH (§5.3)", "cited theorem: invariance of PFH (§5.3)", "residual set of regular J (§5.3)"]
 
 [[source]]
 id = "CGH0"

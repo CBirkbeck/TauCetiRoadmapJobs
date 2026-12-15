@@ -218,20 +218,19 @@
      "id": "1.4",
      "kind": "construction",
      "name": "TauCeti.ECH.RelativeClass",
-     "statement": "For weighted links α, β in Y, H₂(Y, α, β) is the set of Z ∈ H₂(Y, |α| ∪ |β|; ℤ) whose boundary in H₁(|α| ∪ |β|) is Σ mᵢ[αᵢ] − Σ nⱼ[βⱼ]. It is nonempty iff [α] = [β] in H₁(Y), and then an H₂(Y)-torsor; classes concatenate and reverse.",
+     "statement": "An embedded oriented loop K is positively transverse to ξ when λ(K̇) > 0; then ξ|K is its oriented normal bundle. Reeb orbits are positively transverse, so orbit sets are positively transverse weighted links, and so is d·γ₀ for a loop with dt(γ̇₀) > 0 on a mapping torus. For weighted links α, β in Y, H₂(Y, α, β) is the set of Z ∈ H₂(Y, |α| ∪ |β|; ℤ) whose boundary in H₁(|α| ∪ |β|) is Σ mᵢ[αᵢ] − Σ nⱼ[βⱼ]. It is nonempty iff [α] = [β] in H₁(Y), and then an H₂(Y)-torsor; classes concatenate and reverse.",
      "hypotheses": [
       "Y a closed oriented three-manifold",
-      "α, β weighted links (orbit sets or multiples of transverse loops)"
+      "α, β weighted links (orbit sets, or multiples d·γ₀ of positively transverse loops)"
      ],
      "locator": {
       "source": "Hut09",
-      "where": "Definition 2.5; HutLN §3.1"
+      "where": "Definition 2.5, §3.3; HutLN §3.1"
      },
      "prerequisites": [
       "target:1.3",
       "roadmap:AlgebraicTopology §2.1",
       "roadmap:AlgebraicTopology §6.4",
-      "roadmap:AlgebraicTopology §6.5",
       "mathlib:AlgebraicTopology.singularHomologyFunctor"
      ],
      "api": [
@@ -339,13 +338,13 @@
      "id": "2.1",
      "kind": "definition",
      "name": "TauCeti.ECH.conleyZehnder",
-     "statement": "For a trivialization τ of γ*ξ (classes form a ℤ-torsor with τ₁ − τ₂ = deg(τ₂ ∘ τ₁⁻¹)), CZ_τ(γ^k) is Tau Ceti's intrinsic Conley–Zehnder index of the linearized flow on [0, kT] read in τ; μ_τ(α) = Σᵢ Σ_{k≤mᵢ} CZ_τ(αᵢ^k). This is the ECH sign: a small positive rotation has index +1.",
+     "statement": "For a trivialization τ of γ*ξ (classes form a ℤ-torsor with τ₁ − τ₂ = deg(τ₂ ∘ τ₁⁻¹)), CZ_τ(γ^k) is Tau Ceti's intrinsic Conley–Zehnder index of the linearized flow on [0, kT] read in τ; μ_τ(α) = Σᵢ Σ_{k≤mᵢ} CZ_τ(αᵢ^k). For an embedded loop K positively transverse to ξ, T(K) is the same ℤ-torsor of trivializations of ξ|K (a framing, Hut09 §3.3), with no Conley–Zehnder index unless K is a Reeb orbit. This is the ECH sign: a small positive rotation has index +1.",
      "hypotheses": [
       "γ a Reeb orbit with γ^k nondegenerate"
      ],
      "locator": {
       "source": "Hut09",
-      "where": "§2.3, (2.1)-(2.4), Notation 2.13, (2.12); HutLN (3.2)"
+      "where": "§2.3, §3.3, (2.1)-(2.4), Notation 2.13, (2.12); HutLN (3.2)"
      },
      "prerequisites": [
       "target:1.2",
@@ -406,14 +405,14 @@
      "id": "2.2",
      "kind": "definition",
      "name": "TauCeti.ECH.braidWrithe",
-     "statement": "For a braid ζ around γ (a link in a tubular neighbourhood projecting to γ as an orientation-preserving degree-m submersion), w_τ(ζ) is the writhe of its image under Hut09's orientation-preserving embedding φ_τ of S¹ × D² into ℝ³, counting crossings of the projection to ℝ² × {0} with right-handed crossings +1; ℓ_τ is half the mixed crossing count and η_τ(ζ) = ℓ_τ(ζ, γ).",
+     "statement": "For a braid ζ around γ, an embedded Reeb orbit or an embedded loop positively transverse to ξ (a link in a tubular neighbourhood projecting to γ as an orientation-preserving degree-m submersion), w_τ(ζ) is the writhe of its image under Hut09's orientation-preserving embedding φ_τ of S¹ × D² into ℝ³, counting crossings of the projection to ℝ² × {0} with right-handed crossings +1; ℓ_τ is half the mixed crossing count and η_τ(ζ) = ℓ_τ(ζ, γ).",
      "hypotheses": [
-      "γ an embedded Reeb orbit",
+      "γ an embedded Reeb orbit or an embedded loop positively transverse to ξ",
       "τ ∈ T(γ)"
      ],
      "locator": {
       "source": "Hut09",
-      "where": "§2.6, Definitions 2.7-2.10, (2.7)-(2.9)"
+      "where": "§2.6, Definitions 2.7-2.10, (2.7)-(2.9), for orbits; §3.3"
      },
      "prerequisites": [
       "target:2.1",
@@ -460,8 +459,9 @@
      "name": "TauCeti.ECH.IsAdmissibleRepresentative",
      "statement": "An admissible representative of Z ∈ H₂(Y, α, β) is a map f : S → [−1, 1] × Y from a compact oriented surface whose boundary covers {1} × αᵢ positively with total degree mᵢ and {−1} × βⱼ negatively with total degree nⱼ, which represents Z after projection, embeds the interior and is transverse to {±1} × Y. Its end braids define the asymptotic writhe w_τ(S); a τ-representative has τ-trivial end braids in distinct rays.",
      "hypotheses": [
+      "α, β positively transverse weighted links (orbit sets included)",
       "Z ∈ H₂(Y, α, β)",
-      "τ trivializations over the orbits of α and β"
+      "τ trivializations over the components of α and β"
      ],
      "locator": {
       "source": "Hut09",
@@ -513,12 +513,13 @@
      "name": "TauCeti.ECH.relativeChern",
      "statement": "c_τ(Z) ∈ ℤ is the signed zero count of a generic section of f*ξ over a representative f : S → Y of Z that is nonvanishing on ∂S with winding number zero relative to τ.",
      "hypotheses": [
+      "α, β positively transverse weighted links (orbit sets included)",
       "Z ∈ H₂(Y, α, β)",
-      "τ over the orbits of α and β"
+      "τ over the components of α and β"
      ],
      "locator": {
       "source": "Hut09",
-      "where": "Definition 2.6, (2.5)-(2.6)"
+      "where": "Definition 2.6, (2.5)-(2.6); Hut02 §3.3, proof of Proposition 1.6(b)"
      },
      "prerequisites": [
       "target:1.4",
@@ -536,6 +537,11 @@
        "name": "TauCeti.ECH.relativeChern_sub_trivialization",
        "role": "change of trivialization",
        "statement": "c_τ − c_{τ′} = Σ mᵢ(τᵢ⁺ − τᵢ⁺′) − Σ nⱼ(τⱼ⁻ − τⱼ⁻′)."
+      },
+      {
+       "name": "TauCeti.ECH.relativeChern_add",
+       "role": "additivity",
+       "statement": "For W ∈ H₂(Y, β, γ) and trivializations agreeing over β, c_τ(Z + W) = c_τ(Z) + c_τ(W); hence c_τ(−Z) = −c_τ(Z)."
       }
      ],
      "tests": [
@@ -562,19 +568,19 @@
      "name": "TauCeti.ECH.relativeIntersection",
      "statement": "Q_τ(Z, Z′) = #(Ṡ ∩ Ṡ′) − ℓ_τ(S, S′) for admissible representatives with transverse interiors disjoint near the boundary, where ℓ_τ(S, S′) sums the linking numbers of the positive end braids minus those of the negative ones.",
      "hypotheses": [
+      "α, β, α′, β′ positively transverse weighted links (orbit sets included)",
       "Z ∈ H₂(Y, α, β), Z′ ∈ H₂(Y, α′, β′)",
-      "τ over all orbits involved"
+      "τ over all their components"
      ],
      "locator": {
       "source": "Hut09",
-      "where": "Definition 2.12, (2.10)-(2.11); Hut02 Lemma 2.5, Proposition 3.1(b), (13)"
+      "where": "Definition 2.12, (2.10)-(2.11); Hut02 Lemma 2.5, Proposition 3.1(b), (13), §3.3 proof of Proposition 1.6(b)"
      },
      "prerequisites": [
       "target:2.2",
       "target:2.3",
       "target:3.1",
-      "roadmap:AlgebraicTopology §6.4",
-      "roadmap:AlgebraicTopology §6.5"
+      "roadmap:AlgebraicTopology §6.4"
      ],
      "api": [
       {
@@ -596,6 +602,11 @@
        "name": "TauCeti.ECH.normalChern_eq",
        "role": "representative formula",
        "statement": "c₁(N, τ) = w_τ(S) + Q_τ(Z) for every admissible representative S."
+      },
+      {
+       "name": "TauCeti.ECH.relativeIntersection_add",
+       "role": "additivity",
+       "statement": "For W ∈ H₂(Y, β, γ) and trivializations agreeing over β, Q_τ(Z + W) = Q_τ(Z) + Q_τ(W) by gluing τ-representatives; hence Q_τ(−Z) = −Q_τ(Z)."
       }
      ],
      "tests": [
@@ -620,13 +631,13 @@
      "id": "3.3",
      "kind": "definition",
      "name": "TauCeti.ECH.echIndex",
-     "statement": "For orbit sets α, β with [α] = [β] = Γ and Z ∈ H₂(Y, α, β), I(α, β, Z) = c_τ(Z) + Q_τ(Z) + μ_τ(α) − μ_τ(β); with a reference cycle ρ transverse to ξ and Z ∈ H₂(Y, α, ρ), the twisted grading is I(α, Z) = c_τ(Z) + Q_τ(Z) + μ_τ(α).",
+     "statement": "For orbit sets α, β with [α] = [β] = Γ and Z ∈ H₂(Y, α, β), I(α, β, Z) = c_τ(Z) + Q_τ(Z) + μ_τ(α) − μ_τ(β); with a reference cycle ρ, a positively transverse weighted link of class Γ with trivializations τ₀ over its components, and Z ∈ H₂(Y, α, ρ), the twisted grading is I(α, Z) = c_τ(Z) + Q_τ(Z) + μ_τ(α), with c_τ and Q_τ of 3.1-3.2 at the end ρ.",
      "hypotheses": [
       "α, β orbit sets of class Γ with nondegenerate orbits"
      ],
      "locator": {
       "source": "Hut09",
-      "where": "Definition 2.14, Remark 2.16, Definition 2.15; HutLN Definition 3.5, (3.6), (3.7), Remarks 3.9, (3.12)-(3.13), Exercises 3.10-3.11; CGHS (22)"
+      "where": "Definition 2.14, Remark 2.16, Definition 2.15; HutLN Definition 3.5, (3.6), (3.7), Remarks 3.9, (3.12)-(3.13), Exercises 3.10-3.11; CGHS (22), §3.3; Hut02 Proposition 1.6"
      },
      "prerequisites": [
       "target:2.1",
@@ -662,7 +673,7 @@
       {
        "name": "TauCeti.ECH.twistedIndex_sub",
        "role": "compatibility",
-       "statement": "I(α, Z) − I(β, Z′) = I(α, β, Z − Z′)."
+       "statement": "I(α, Z) − I(β, Z′) = I(α, β, Z − Z′), from additivity and reversal of c_τ and Q_τ across ρ; I(α, Z) depends on ρ and τ₀, not on the trivializations over α."
       }
      ],
      "tests": [
@@ -685,6 +696,11 @@
        "name": "fibre_values",
        "kind": "computation",
        "statement": "Mapping torus of closed Σ: ⟨c₁(ξ) + 2 PD(Γ), [Σ]⟩ = χ(Σ) + 2d: 2 + 2d (S²), 2d (T²), 0 (genus 2, d = 1, ℤ-grading for φ = id, Γ = [S¹ × pt])."
+      },
+      {
+       "name": "reference_off_orbits",
+       "kind": "computation",
+       "statement": "Rotation of S² by 2πθ, 0 < θ < 1 irrational, d = 1, γ₀ = S¹ × {q} (q not a pole, not a Reeb orbit), constant frames: annuli over arcs give c_τ = Q_τ = 0, I(γ₊, Z) = 1, I(γ₋, Z′) = −1, and I(γ₊, γ₋, Z − Z′) = 2; both odd, as CGHS (24) requires."
       }
      ]
     },
@@ -725,7 +741,7 @@
       {
        "name": "exceptional",
        "kind": "computation",
-       "statement": "Exceptional sphere: 1 − 1 = 0; adjunction 1 = 2 − 1."
+       "statement": "Exceptional sphere in the blow-up of ℂP² at a point: 1 − 1 = 0; adjunction 1 = 2 − 1 (ℂP² itself has form (1), no class of square −1)."
       }
      ]
     }
@@ -745,7 +761,7 @@
      ],
      "locator": {
       "source": "Hut09",
-      "where": "§4.3, Definitions 4.4-4.6, Notation 4.11, Definition 4.12; HutLN §3.1, (3.1); HT07 §1.1; CGHS Lemma 3.3"
+      "where": "§4.3, Definitions 4.4-4.6, Notation 4.11, Definition 4.12; HutLN §3.1, (3.1); HT07 §1.1; CGHS Lemma 3.3; Hut09 Proposition 4.9 (δ(C), cited)"
      },
      "prerequisites": [
       "target:1.5",
@@ -961,7 +977,7 @@
      "id": "5.3",
      "kind": "construction",
      "name": "TauCeti.ECH.periodicFloerComplex",
-     "statement": "For φ a d-nondegenerate symplectomorphism of a closed surface and Γ of degree d ≥ 1, c(Γ) = c₁(V) + 2 PD(Γ); the untwisted PFC (monotone case) on admissible orbit sets of class Γ, the twisted PFC on pairs (α, Z), Z ∈ H₂(Y_φ, α, d·γ₀), graded by I(α, Z), and its completion with Novikov coefficients Nov(𝔽₂, H₂(Y_φ), −⟨[ω_φ], ·⟩).",
+     "statement": "For φ a d-nondegenerate symplectomorphism of a closed surface and Γ of degree d ≥ 1, c(Γ) = c₁(V) + 2 PD(Γ); the untwisted PFC (monotone case) on admissible orbit sets of class Γ, the twisted PFC on pairs (α, Z), Z ∈ H₂(Y_φ, α, d·γ₀) (γ₀ positively transverse to V, not necessarily a Reeb orbit), graded by the twisted grading I(α, Z) of 3.3, and its completion with Novikov coefficients Nov(𝔽₂, H₂(Y_φ), −⟨[ω_φ], ·⟩).",
      "hypotheses": [
       "Σ closed connected with area form",
       "φ d-nondegenerate",
@@ -969,7 +985,7 @@
      ],
      "locator": {
       "source": "HS05",
-      "where": "§2, (5)-(8) and 'The chain complex'; Hut02 Proposition 1.6(d); CGHS §3.2-3.3, (19), (22)-(24); LT12 Definition 1.1, Corollary 1.3, §6.2 (6.6)"
+      "where": "§2, (5)-(8) and 'The chain complex'; Hut02 Proposition 1.6(d); CGHS §3.2-3.3 (footnote 14), (19), (22)-(24); LT12 Definition 1.1, §1.1 and §2.2 (regular J), Corollary 1.3, §6.2 (6.4), (6.6)"
      },
      "prerequisites": [
       "target:1.1",
@@ -1350,7 +1366,7 @@
       {
        "name": "TauCeti.ECH.pfhSpectralInvariant_mem",
        "role": "attainment",
-       "statement": "c_σ of homogeneous σ is the action of a generator."
+       "statement": "For a monotone (φ, Γ), c_σ of homogeneous σ is the action of a generator."
       },
       {
        "name": "TauCeti.ECH.pfhSpectralInvariant_shift",
@@ -1398,10 +1414,9 @@
    "sections": [
     "§2.1",
     "§5.2",
-    "§6.4",
-    "§6.5"
+    "§6.4"
    ],
-   "what": "Relative singular homology of pairs (1.4), the Wang sequence of a mapping torus (7.2), Poincaré duality and the intersection pairing (1.4, 3.2)."
+   "what": "Relative singular homology of pairs (1.4), the Wang sequence of a mapping torus (7.2), Poincaré duality, which defines the intersection pairing A · Γ = ⟨PD(Γ), A⟩ (1.4, 3.2)."
   },
   {
    "roadmap": "CharacteristicClasses",
@@ -1425,7 +1440,7 @@
     "§4.6b",
     "§4.6e"
    ],
-   "what": "Almost complex foundations (1.5), simple maps (4.1), four-dimensional curves and positivity of intersections (4.1, 4.2). §3.4 (F1.4, CZ = −μ_RS) is compared in the Conventions, not consumed."
+   "what": "Almost complex foundations (1.5); the local notion of a somewhere injective point (§4.6b) and positive local intersection multiplicities of distinct simple J-branches, which weight δ(C) (§4.6e), in 4.1; their statements about closed curves are not used. §3.4 (F1.4, CZ = −μ_RS) is compared in the Conventions, not consumed."
   },
   {
    "roadmap": "MorseNovikov",
