@@ -1,0 +1,17 @@
+{
+ "review": {
+  "status": "needs_changes",
+  "reviewer": "independent-review-PRREVIEW-GroupTheoreticMatrixMultiplication~2",
+  "head": "9ef17f31d0dbf206c1e573a8ef23ed9110daa69d",
+  "pr": 3129,
+  "folder": "GroupTheoreticMatrixMultiplication",
+  "date": "2026-12-15",
+  "findings": 1,
+  "blocking": 1,
+  "corrections": 3,
+  "format_notes": 3,
+  "notes": "Full re-review. The five remarks of the previous review are repaired. Sample: all nine sections 1.1-3.2; 19 locators into Cohn-Umans (arXiv:math/0307321v2) and Cohn-Kleinberg-Szegedy-Umans (arXiv:math/0511460v1) read at the text and correct; 10 locators into Blaser's survey not readable through the sources service (not verifiable). Adversarial pass computed: S3 exhaustive counts (10648 triples, 6301 with the property, laws hold), right/left quotient Check, triangle construction n<=3 with negative control, CKSU sets n<=4 with negative control, coordinate identity of the embedding on 9666 triples of S3 including rectangular ones, arithmetic of 3.2 and its remark, degenerate parameters (n=0, empty sets, zero blocks, q=0). Transport of AsymptoticSpectra's tensor definitions to Tau Ceti's checked by rfl; 25 library names opened at the pins; AsymptoticSpectra 3.1/3.3 and BilinearComplexityAndBorderRank 1.1/2.4 resolved on main; dependency check 0 problems; Suggested.lean elaborates with 7 sorry warnings only; one-tactic probe closes none; automatic checks all passed. One finding (P2): 2.2 is stated for square realizations only, below Cohn-Umans Theorem 2.3, though mmRect is on main in BilinearComplexityAndBorderRank 1.1; the rectangular statement elaborates. Three small corrections (scope does not name BilinearComplexityAndBorderRank; zero blocks in the abelian Check of 2.4; Summary headline versus not-a-target in Layer 3), three format notes. One source error recorded (proof of Cohn-Umans Lemma 3.1). For humans: Blaser unread; unpublished preprint named in the scope section.",
+  "text": "577b8c6e664693aa",
+  "supplier_gaps": "add"
+ }
+}
