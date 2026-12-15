@@ -429,7 +429,6 @@ theorems; all stay outside.
 
 *Needs:* 1.2, 3.2; Mathlib laws on C(ℝ × ℝ, ℝ).
 
-- The set of Airy sheet laws is invariant under the maps of condition 1.
 - S_σ is a continuous random function, and (S_σ)_τ = S_(στ).
 - **One-point law.** S(x, y) + (y − x)² has the law F₂, for every x, y: by condition 1,
   S(x, y) has the law of S(0, y − x) = R₁(y − x) = A₁(y − x) − (y − x)², and A₁ has the one-point
@@ -812,9 +811,20 @@ random data such as the Hariya–Yor law of 8.3.
 s < t, x, y ∈ D, such that for every (x, s) the field (y, t) ↦ Z(x, s; y, t) is, for every horizon,
 a mild solution from the initial datum δ_x at time s, relative to the natural filtration of W after
 s. A jointly continuous and positive version, and the Chapman–Kolmogorov identity
-∫ Z(x, s; z, r)Z(z, r; y, t) dz = Z(x, s; y, t), are AKQ Theorem 3.1 and stay outside, together
-with existence and uniqueness of mild solutions (Walsh; CS18 Proposition 2.7 for A, B ≥ 0, that
-is μ ≥ 0 ≥ ν; for all real Robin data, the results quoted in BCY §4.1 after (101)).
+∫ Z(x, s; z, r)Z(z, r; y, t) dz = Z(x, s; y, t), are AKQ Theorem 3.1 on the line, for the field
+whose sections lie in the class of AKQ (19) below, and stay outside.
+
+**Second-moment classes.** Existence of mild solutions, and their uniqueness for a given noise and
+datum, stay outside, and the sources prove uniqueness only among solutions with a second-moment
+bound. For continuous data on [0, L] the class is sup over r ≤ T and x of E Z(r, x)² < ∞: CS18
+Proposition 2.7 gives existence and uniqueness in it (its class (2.11)) on [0, 1], for data with
+sup over x of E Z₀(x)^p < ∞ for every p > 0 and for A, B ≥ 0, that is μ ≥ 0 ≥ ν; for all real
+Robin data on [0, L], BCY §4.1 after (101) quotes existence and uniqueness subject to a finite
+second-moment condition. From δ_x on the line no solution has bounded second moments: they would
+give it the mean g_(κr)(0) at x (the mean bullet below), so E Z(r, x)² ≥ (2πκr)^(−1), unbounded
+as r → 0. There the class is the heat-kernel-weighted second-moment bound AKQ (19), which
+E Z(r, y)² ≤ C g_(κr)(y − x)² for r ≤ T implies (AKQ (18), there with κ = T = 1), and AKQ quote
+uniqueness in it.
 
 *Needs:* 5.1, 5.2, 6.1; Tau Ceti `TauCeti.gaussWeierstrass`.
 
@@ -886,7 +896,9 @@ Let κ > 0, λ ≠ 0 and σ ∈ ℝ, and let D, t₀, T, W and Z₀ be as in 7.1
 ∂_t h = (κ/2)h_xx + (λ/2)(h_x)² + σξ with initial datum Z₀ if Z = exp(λh/κ) is a mild solution
 (7.1) with diffusivity κ, coupling β = λσ/κ and initial datum Z₀ (BCY §1.4 and Definition 4.1;
 ACQ (1.1)–(1.6); CS18 (2.5)–(2.6); QRV (12)–(13)). Positivity of Z is built in, since h is
-real-valued; that a positive solution exists is Mueller's theorem and stays outside.
+real-valued; that a positive solution exists is a theorem (from δ data on the line, Mueller's
+positivity as AKQ Theorem 3.1(iv) records it; on [0, 1], CS18 Proposition 2.7; for all real Robin
+data, BCY §4.1 after (101)) and stays outside.
 
 - *Initial data.* An initial profile h₀, a continuous random function measurable at time t₀,
   gives Z₀ = exp(λh₀/κ) dy. The narrow wedge at x₀ is Z₀ = δ_(x₀); then h is defined only after t₀.
@@ -894,21 +906,32 @@ real-valued; that a positive solution exists is Mueller's theorem and stays outs
   ∂_x h(t, L) = −v), with the canonical constants κ = λ = σ = 1 and Robin data μ = u − ½ and
   ν = ½ − v (BCY Definition 4.1). CS18 Remark 2.6 identifies the Robin parameters with the slopes
   without the half shift at a formal level; BCY's shift is the one used here.
-- *Stationarity.* A law ρ of continuous functions h₀ on [0, L] with h₀(0) = 0 is stationary for
-  the open KPZ equation with parameters u, v if, for every Hopf–Cole solution h of it on every
-  horizon with initial profile h₀ of law ρ measurable at time t₀, the law of x ↦ h(t, x) − h(t, 0)
-  is ρ for every t (BCY §1.4). The definition quantifies over solutions; that a solution exists and
-  is unique is CS18 Proposition 2.7 for A, B ≥ 0, that is u, v ≥ ½, and for all real u, v is
-  quoted in BCY §4.1 after (101); it stays outside.
+- *Stationarity.* Let ρ be a law of continuous functions h₀ on [0, L] with h₀(0) = 0 and
+  sup over x of E e^(p h₀(x)) < ∞ for every p > 0, the data condition of CS18 Proposition 2.7.
+  It is stationary for the open KPZ equation with parameters u, v if, for every horizon T and every
+  Hopf–Cole solution h of it on (t₀, t₀ + T] with initial profile h₀ of law ρ measurable at time
+  t₀ and with Z = e^h in the second-moment class of 7.1, sup over t₀ < t ≤ t₀ + T and x of
+  E e^(2h(t, x)) < ∞, the finite-dimensional laws of x ↦ h(t, x) − h(t, 0) are those of ρ for
+  every t (BCY §1.4). In that class a solution exists and is unique for a given noise and datum
+  (on [0, 1] for u, v ≥ ½, that is A, B ≥ 0, by CS18 Proposition 2.7 with its class (2.11); for all
+  real u, v as quoted in BCY §4.1 after (101)), so "for every" is BCY's "the solution"; these
+  theorems stay outside.
 
-*Needs:* 7.1; Mathlib `Real.log` and derivatives.
+*Needs:* 7.1; 5.2 (linearity of the Walsh integral, for the bullet on h + (κ/λ) log c); Mathlib
+`Real.log` and derivatives.
 
 - h ↦ exp(λh/κ) is a bijection from Hopf–Cole solutions with constants (κ, λ, σ) to positive
   mild solutions with β = λσ/κ.
 - h is a Hopf–Cole solution with constants (κ, λ, σ) if and only if −h is one with (κ, −λ, −σ),
   and if and only if h is one with (κ, λ, −σ) for the noise −W.
-- h + (κ/λ) log c is a Hopf–Cole solution with datum cZ₀, for c > 0.
-- Stationarity depends only on the law of h₀ − h₀(0).
+- h + (κ/λ) log c is a Hopf–Cole solution with datum cZ₀, for a constant c > 0 and, more
+  generally, for a positive random variable c measurable at time t₀: cZ is predictable, and c times
+  the Walsh integral is the Walsh integral of c times the integrand (5.2, on the events {c ≤ n}).
+- *Recentring.* Let h₀ be a profile on [0, L] measurable at time t₀ whose recentred profile
+  h₀ − h₀(0) has a stationary law ρ, and h a Hopf–Cole solution of the open KPZ equation from h₀
+  with e^(h − h₀(0)) in the second-moment class of 7.1. Then x ↦ h(t, x) − h(t, 0) has the
+  finite-dimensional laws of ρ for every t: by the previous bullet with c = e^(−h₀(0)), h − h₀(0)
+  is a solution from h₀ − h₀(0), and recentring removes the constant.
 
 **Checks.**
 
@@ -922,6 +945,11 @@ real-valued; that a positive solution exists is Mueller's theorem and stays outs
 - *The half shift is a noise effect.* With σ = 0, μ = ν = c and h₀(x) = cx on [0, L], the
   solution is h(t, x) = cx + c²t/2 (7.1), whose slope at 0 is c = u − ½, not the formal u: the
   Robin data of BCY match the formal slopes only after the renormalisation the noise brings.
+- *The data condition is needed.* Take L > ¼ and h₀(x) = xN² with N standard normal, so that
+  E e^(2h₀(x)) = E e^(2xN²) = ∞ for x ≥ ¼. For a solution in the class, the Walsh integral is
+  centred given time t₀, so E Z(r, x)² ≥ E(∫ p_r(x, y) e^(h₀(y)) dy)², and Fatou's lemma as r → 0
+  bounds the liminf below by E e^(2h₀(x)) = ∞ at every interior x ≥ ¼. So no solution lies in the
+  class, and without the data condition this law would be stationary by default.
 
 ### 8.2 KPZ one-point laws
 
@@ -935,8 +963,8 @@ Hopf–Cole solution with the canonical constants and narrow-wedge datum. Then:
 
 ACQ write F_T at a general position X; that it does not depend on X is a theorem (ACQ
 Proposition 1.4), so it is defined here at X = 0. Both laws are defined as functions of a given
-solution z; that all narrow-wedge solutions have the same law is a uniqueness theorem and stays
-outside.
+solution z; that all narrow-wedge solutions in the second-moment class of AKQ (19) (7.1) have the
+same law rests on their uniqueness in that class and stays outside.
 
 *Needs:* 7.1, 8.1.
 
@@ -980,6 +1008,10 @@ Mathlib `MeasureTheory.Measure.withDensity`, `MeasureTheory.Measure.tilted`.
   (∫₀^L e^(−(B₁ − B₂)))^(−(u+v)) with respect to the law of independent Brownian motions with drifts
   −v and v. The Cameron–Martin densities of the drifts are e^(−vB₁(L) − v²L/2) and
   e^(vB₂(L) − v²L/2), so the two normalising constants differ by the factor e^(v²L).
+- **Moments.** The Hariya–Yor law meets the data condition of the stationarity notion of 8.1: for
+  p > 0 and x ∈ [0, L], Cauchy–Schwarz gives E[e^(pB₁(x)) 𝒲] ≤ e^(p²x)(E[𝒲²])^(1/2), and 𝒲² is the
+  weight of the parameters (2u, 2v), of finite mean by the integrability bullet; so the exponential
+  moments of B₁(x) under P^(u,v)_KPZ are at most e^(p²L)(E[𝒲²])^(1/2)/E[𝒲].
 
 **Checks.**
 
@@ -999,7 +1031,7 @@ Mathlib `MeasureTheory.Measure.withDensity`, `MeasureTheory.Measure.tilted`.
 
 ### Dependencies
 
-- Layer 7.
+- Layer 7; 5.2 (for 8.1).
 - StochasticCalculus §1.2 and Layer 8.
 - Tau Ceti: `TauCeti.wienerMeasure`,
   `TauCeti.Probability.IsFilteredPreBrownianReal.isBrownianReal_sub_mul_min_tilted_mul_eval`.
@@ -1026,9 +1058,9 @@ the origin; §5.2 for general length) has, at times 0 < s₁ < ⋯ < s_k < 1 and
 Z(x, s; t, ∗) = ∫ Z(x, s; y, t) dy.
 
 The consistency of these densities rests on positivity and the Chapman–Kolmogorov identity of Z
-(AKQ Theorem 3.1), so the polymer is a predicate on a random measure and its existence stays
-outside, as does its description as a Gaussian multiplicative chaos over Brownian bridges (QRV
-Theorem 3).
+(AKQ Theorem 3.1, for the field in the class of AKQ (19), 7.1), so the polymer is a predicate on
+a random measure and its existence stays outside, as does its description as a Gaussian
+multiplicative chaos over Brownian bridges (QRV Theorem 3).
 
 *Needs:* 7.1; StochasticCalculus §1.4; Tau Ceti `TauCeti.standardBrownianBridgeMeasure`.
 
@@ -1106,18 +1138,18 @@ GaussianMarkovRandomFieldsAndTheSPDELink (white noise as an isonormal process, w
 space-time integral).
 
 **Outside this roadmap.** The theorems of the field: existence and uniqueness of the Airy line
-ensemble, the Airy sheet, the directed landscape, mild solutions of the stochastic heat equation,
-the four-parameter field and the polymer; positivity, continuity and the Chapman–Kolmogorov
-identity of the four-parameter field; the Brownian Gibbs property of the Airy line ensemble; the
-existence of weakly ordered avoiding laws (AH23 Lemma 21.1); the symmetries of the directed
-landscape and the limit L_ε → d; finiteness of geodesic networks; uniqueness of the Robin kernel
-as the solution of its boundary value problem and its positivity; agreement of Wick-ordered and
-Itô solutions (QRV Theorem 4); basis independence of Wick-ordered solutions (QRV Theorem 2); the
-randomized-shift description of the polymer (QRV Theorem 3); independence of the crossover law
-from the position; stationarity of the Hariya–Yor law (BCY Theorem 1.8); and all fluctuation,
-scaling-limit and large-deviation results. Also outside: the half-line open KPZ equation, whose
-Robin heat kernel on [0, ∞) needs its own construction, and Gaussian multiplicative chaos over
-path measures.
+ensemble, the Airy sheet, the directed landscape, mild solutions of the stochastic heat equation
+(uniqueness in the second-moment classes of 7.1), the four-parameter field and the polymer;
+positivity, continuity and the Chapman–Kolmogorov identity of the four-parameter field; the
+Brownian Gibbs property of the Airy line ensemble; the existence of weakly ordered avoiding laws
+(AH23 Lemma 21.1); the symmetries of the directed landscape and the limit L_ε → d; finiteness of
+geodesic networks; uniqueness of the Robin kernel as the solution of its boundary value problem
+and its positivity; agreement of Wick-ordered and Itô solutions (QRV Theorem 4); basis
+independence of Wick-ordered solutions (QRV Theorem 2); the randomized-shift description of the
+polymer (QRV Theorem 3); independence of the crossover law from the position; stationarity of the
+Hariya–Yor law (BCY Theorem 1.8); and all fluctuation, scaling-limit and large-deviation results.
+Also outside: the half-line open KPZ equation, whose Robin heat kernel on [0, ∞) needs its own
+construction, and Gaussian multiplicative chaos over path measures.
 
 ## Exact supplier contracts
 
@@ -1170,9 +1202,9 @@ path measures.
   (5.2).
 - §6.2 (reflection): the acceptance probability in a Check of 2.1.
 - Layer 8 (Cameron–Martin and Wiener translations): the drift form of the Hariya–Yor law (8.3).
-- §8.4 (*full support of Wiener measure*), a section this roadmap adds at the end of Layer 8. The
-  topological support of Wiener measure on C(ℝ≥0, ℝ), with the compact-open topology, is the set
-  of paths starting at 0: every open set containing such a path has positive measure. Route: for
+- §8.4 (*full support of Wiener measure*), the last section of Layer 8. The topological support
+  of Wiener measure on C(ℝ≥0, ℝ), with the compact-open topology, is the set of paths starting at
+  0: every open set containing such a path has positive measure. Route: for
   ε, T > 0 and δ > 0, the restart of §6.1 at the times jδ makes the increment path on
   [jδ, (j + 1)δ] a Brownian motion independent of the past; by reflection (§6.2) it stays within
   ε/4 of its start with probability at least 1 − 4P(B_δ ≥ ε/4), positive for small δ, and by
@@ -1240,6 +1272,3 @@ path measures.
   Invent. Math. 237 (2024); arXiv:2306.05983v2 (BCY).
 - I. Corwin, H. Shen, *Open ASEP in the weakly asymmetric regime*, Comm. Pure Appl. Math. 71
   (2018); arXiv:1610.04931v2 (CS18).
-- J. B. Walsh, *An introduction to stochastic partial differential equations*, École d'Été de
-  Probabilités de Saint-Flour XIV, Lecture Notes in Math. 1180 (1986), as presented by DQS; and
-  Y. Hariya, M. Yor (2004) and C. Mueller (1991), cited through BCY and AKQ for attribution.

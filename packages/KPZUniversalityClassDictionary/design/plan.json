@@ -878,7 +878,7 @@
      "id": "7.1",
      "kind": "definition",
      "name": "TauCeti.IsMildSHESolution",
-     "statement": "Data: D = ℝ with p^κ_t(x, y) = g_(κt)(x − y), or D = [0, L] with Robin (μ, ν) and p_(κt) of 6.1; κ > 0, β ∈ ℝ, t₀, T > 0; W space-time white noise relative to 𝓕 after t₀; Z₀ a random locally finite Borel measure on D, 𝓕 0-measurable, with ∫ e^(−cy²) Z₀(dy) < ∞ a.s. for every c > 0 when D = ℝ. Z(r, x), r ∈ (0, T], predictable ⊗ Borel, is a mild solution if for all r, x: ∫₀^r ∫ p^κ_(r−s)(x, y)² Z(s, y)² < ∞ a.s., and Z(r, x) = ∫ p^κ_r(x, y) Z₀(dy) + β I(r, x) a.s. with I(r, x) a Walsh integral of 1(s < r) p^κ_(r−s)(x, y) Z(s, y). Four-parameter field (TauCeti.IsSHEFourParameterField): jointly measurable Z(x, s; y, t), s < t, each slice a mild solution from δ_x at s relative to the natural filtration after s.",
+     "statement": "Data: D = ℝ with p^κ_t(x, y) = g_(κt)(x − y), or D = [0, L] with Robin (μ, ν) and p_(κt) of 6.1; κ > 0, β ∈ ℝ, t₀, T > 0; W space-time white noise relative to 𝓕 after t₀; Z₀ a random locally finite Borel measure on D, 𝓕 0-measurable, with ∫ e^(−cy²) Z₀(dy) < ∞ a.s. for every c > 0 when D = ℝ. Z(r, x), r ∈ (0, T], predictable ⊗ Borel, is a mild solution if for all r, x: ∫₀^r ∫ p^κ_(r−s)(x, y)² Z(s, y)² < ∞ a.s., and Z(r, x) = ∫ p^κ_r(x, y) Z₀(dy) + β I(r, x) a.s. with I(r, x) a Walsh integral of 1(s < r) p^κ_(r−s)(x, y) Z(s, y). Four-parameter field (TauCeti.IsSHEFourParameterField): jointly measurable Z(x, s; y, t), s < t, each slice a mild solution from δ_x at s relative to the natural filtration after s. Second-moment classes (existence and uniqueness stay outside): for continuous data on [0, L], sup over r ≤ T and x of E Z(r, x)² < ∞, in which CS18 Proposition 2.7 (class (2.11)) gives existence and uniqueness on [0, 1] for data with sup_x E Z₀(x)^p < ∞ for all p > 0 and A, B ≥ 0, and BCY §4.1 after (101) quotes them for all real Robin data; from δ_x on the line, where no solution has bounded second moments, the heat-kernel-weighted class AKQ (19), implied by E Z(r, y)² ≤ C g_(κr)(y − x)² (AKQ (18)). AKQ Theorem 3.1 (version, positivity, Chapman–Kolmogorov) concerns the four-parameter field in the class of AKQ (19).",
      "hypotheses": [
       "κ > 0, β ∈ ℝ, T > 0",
       "W space-time white noise relative to 𝓕 after t₀",
@@ -886,7 +886,7 @@
      ],
      "locator": {
       "source": "BCY2023",
-      "where": "Definition 4.1 and (100); CS2018 Definition 2.5; ACQ2011 (1.5); AKQ2014 (14)–(15) and Theorem 3.1; QRV2022 (18) and Theorem 6"
+      "where": "Definition 4.1 and (100), §4.1 after (101); CS2018 Definition 2.5, Proposition 2.7 and its class (2.11); ACQ2011 (1.5); AKQ2014 (14)–(15), (18)–(19) and Theorem 3.1; QRV2022 (18) and Theorem 6"
      },
      "prerequisites": [
       "target:5.1",
@@ -993,17 +993,19 @@
      "id": "8.1",
      "kind": "definition",
      "name": "TauCeti.IsHopfColeSolution",
-     "statement": "For κ > 0, λ ≠ 0, σ ∈ ℝ and data as in 7.1, a real random field h is a Hopf–Cole solution of ∂_t h = (κ/2)h_xx + (λ/2)(h_x)² + σξ with datum Z₀ if exp(λh/κ) is a mild solution with diffusivity κ, coupling λσ/κ and datum Z₀. Profile h₀ gives Z₀ = exp(λh₀/κ) dy; narrow wedge Z₀ = δ_(x₀). Open KPZ on [0, L] with parameters u, v: canonical constants and Robin μ = u − ½, ν = ½ − v. A law ρ of continuous h₀ with h₀(0) = 0 is stationary (TauCeti.IsOpenKPZStationary) if for every Hopf–Cole solution started from h₀ of law ρ, 𝓕 0-measurable, x ↦ h(t, x) − h(t, 0) has law ρ for every t.",
+     "statement": "For κ > 0, λ ≠ 0, σ ∈ ℝ and data as in 7.1, a real random field h is a Hopf–Cole solution of ∂_t h = (κ/2)h_xx + (λ/2)(h_x)² + σξ with datum Z₀ if exp(λh/κ) is a mild solution with diffusivity κ, coupling λσ/κ and datum Z₀. Profile h₀ gives Z₀ = exp(λh₀/κ) dy; narrow wedge Z₀ = δ_(x₀). Open KPZ on [0, L] with parameters u, v: canonical constants and Robin μ = u − ½, ν = ½ − v. A law ρ of continuous h₀ on [0, L] with h₀(0) = 0 and sup_x E e^(p h₀(x)) < ∞ for every p > 0 (the data condition of CS18 Proposition 2.7) is stationary (TauCeti.IsOpenKPZStationary) if for every horizon T and every Hopf–Cole solution started from h₀ of law ρ, 𝓕 0-measurable, with e^h in the second-moment class of 7.1 (sup over t ≤ t₀ + T and x of E e^(2h(t, x)) < ∞), x ↦ h(t, x) − h(t, 0) has the finite-dimensional laws of ρ for every t. In that class the solution exists and is unique (CS18 Proposition 2.7 for u, v ≥ ½; BCY §4.1 for all real u, v), theorems that stay outside.",
      "hypotheses": [
       "κ > 0, λ ≠ 0, σ ∈ ℝ",
-      "data as in 7.1"
+      "data as in 7.1",
+      "stationarity: sup_x E e^(p h₀(x)) < ∞ for every p > 0 under ρ"
      ],
      "locator": {
       "source": "BCY2023",
-      "where": "§1.4 and Definition 4.1; ACQ2011 (1.1)–(1.6); CS2018 (2.5)–(2.6) and Remark 2.6; QRV2022 (12)–(13)"
+      "where": "§1.4, Definition 4.1 and §4.1 after (101); ACQ2011 (1.1)–(1.6); CS2018 (2.5)–(2.6), Remark 2.6, Proposition 2.7 and (2.11); AKQ2014 Theorem 3.1(iv) (positivity); QRV2022 (12)–(13)"
      },
      "prerequisites": [
       "target:7.1",
+      "target:5.2",
       "mathlib:Real.log"
      ],
      "api": [
@@ -1020,12 +1022,12 @@
       {
        "name": "TauCeti.IsHopfColeSolution.add_log",
        "role": "constants",
-       "statement": "h + (κ/λ) log c solves with datum cZ₀, c > 0."
+       "statement": "h + (κ/λ) log c solves with datum cZ₀, for a constant c > 0 and for a positive c measurable at time t₀ (Walsh integral linearity of 5.2 on the events {c ≤ n})."
       },
       {
-       "name": "TauCeti.isOpenKPZStationary_iff",
+       "name": "TauCeti.IsOpenKPZStationary.recentre",
        "role": "reduction",
-       "statement": "Stationarity depends only on the law of h₀ − h₀(0)."
+       "statement": "If h₀ is measurable at time t₀ and h₀ − h₀(0) has a stationary law ρ, then for every Hopf–Cole solution h from h₀ with e^(h − h₀(0)) in the second-moment class, x ↦ h(t, x) − h(t, 0) has the finite-dimensional laws of ρ (add_log with c = e^(−h₀(0)))."
       }
      ],
      "tests": [
@@ -1048,6 +1050,11 @@
        "name": "half_shift",
        "kind": "convention",
        "statement": "σ = 0, μ = ν = c, h₀ = cx: h = cx + c²t/2 has slope c = u − ½ at 0, not the formal slope u."
+      },
+      {
+       "name": "data_condition_needed",
+       "kind": "negative",
+       "statement": "L > ¼, h₀(x) = xN² with N standard normal: E e^(2xN²) = ∞ for x ≥ ¼, so by E Z(r, x)² ≥ E(∫ p_r(x, y)e^(h₀(y)) dy)² and Fatou as r → 0 no solution lies in the class, and without the data condition the law would be stationary by default."
       }
      ]
     },
@@ -1055,14 +1062,14 @@
      "id": "8.2",
      "kind": "definition",
      "name": "TauCeti.kpzCrossover",
-     "statement": "For z a positive mild solution on ℝ with κ = 1, β = 1, t₀ = 0, Z₀ = δ₀: F_KPZ(t, a) = P(z(t, 0) ≤ a), and the crossover distribution F_T(s) = P(log(z(T, 0)/p(T, 0)) + T/24 ≤ s) with p(T, X) = g_T(X); scaled form F_T(T^(1/3)s). Both are functions of the given solution z.",
+     "statement": "For z a positive mild solution on ℝ with κ = 1, β = 1, t₀ = 0, Z₀ = δ₀: F_KPZ(t, a) = P(z(t, 0) ≤ a), and the crossover distribution F_T(s) = P(log(z(T, 0)/p(T, 0)) + T/24 ≤ s) with p(T, X) = g_T(X); scaled form F_T(T^(1/3)s). Both are functions of the given solution z; that all narrow-wedge solutions in the second-moment class of AKQ (19) have the same law rests on their uniqueness there and stays outside.",
      "hypotheses": [
       "z positive mild solution with narrow-wedge datum",
       "T > 0"
      ],
      "locator": {
       "source": "QRV2022",
-      "where": "Theorem 5 (F_KPZ); ACQ2011 (1.9)–(1.13) and Corollary 1.3 (F_T and its scaled form); ACQ2011 Proposition 1.4 (independence of the position)"
+      "where": "Theorem 5 (F_KPZ); ACQ2011 (1.9)–(1.13) and Corollary 1.3 (F_T and its scaled form); ACQ2011 Proposition 1.4 (independence of the position); AKQ2014 (18)–(19) (the uniqueness class)"
      },
      "prerequisites": [
       "target:7.1",
@@ -1130,6 +1137,11 @@
        "name": "TauCeti.hariyaYor_drift_form",
        "role": "drift form",
        "statement": "With respect to Brownian motions with drifts −v and v the density is proportional to (∫ e^(−(B₁ − B₂)))^(−(u+v)); the normalisers differ by e^(v²L) (BCY (9))."
+      },
+      {
+       "name": "TauCeti.hariyaYorLaw_expMoment",
+       "role": "moments",
+       "statement": "For p > 0 and x ∈ [0, L], E[e^(pB₁(x))] under P^(u,v)_KPZ ≤ e^(p²L)(E𝒲²)^(1/2)/E𝒲 < ∞ (Cauchy–Schwarz; 𝒲² is the weight of (2u, 2v)), so the Hariya–Yor law meets the data condition of 8.1."
       }
      ],
      "tests": [
@@ -1220,7 +1232,7 @@
     "§6.2",
     "Layer 8"
    ],
-   "what": "Continuous modifications, Wiener space, filtered Brownian motion, bridge law and covariance, predictable measure and Brownian integral, reflection, Cameron–Martin; full support of Wiener measure, §8.4, a section this roadmap adds at the end of Layer 8."
+   "what": "Continuous modifications, Wiener space, filtered Brownian motion, bridge law and covariance, predictable measure and Brownian integral, reflection, Cameron–Martin; full support of Wiener measure, §8.4, the last section of Layer 8."
   },
   {
    "roadmap": "WienerChaosAndMalliavinCalculus",

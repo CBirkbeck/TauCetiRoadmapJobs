@@ -167,7 +167,7 @@ year = 2012
 doi = "10.1007/s10955-013-0872-z"
 arxiv = "1202.4403v1"
 locator_scheme = "theorem"
-locator = "(14)-(15); Theorem 3.1; Definition 4.1; Lemma 4.2; §§5.1-5.2"
+locator = "(14)-(15); (18)-(19); Theorem 3.1, including (iv); Definition 4.1; Lemma 4.2; §§5.1-5.2"
 url = "https://arxiv.org/abs/1202.4403v1"
 fetched_from = "https://arxiv.org/pdf/1202.4403v1"
 fetched_at = "2026-12-15T01:52:12Z"
@@ -176,7 +176,7 @@ licence_class = "open-repository"
 status = "certified"
 accessed = "2026-12-15"
 version_note = "arXiv v1"
-cited_for = ["7.1", "9.1"]
+cited_for = ["7.1", "8.1", "8.2", "9.1"]
 
 [[source]]
 id = "DQS2011"
@@ -203,7 +203,7 @@ title = "Open ASEP in the Weakly Asymmetric Regime"
 year = 2016
 arxiv = "1610.04931v2"
 locator_scheme = "theorem"
-locator = "Definition 2.5; Remark 2.6; Proposition 2.7 (for A, B ≥ 0)"
+locator = "Definition 2.5; Remark 2.6; Proposition 2.7 (for A, B ≥ 0) with its uniqueness class (2.11)"
 url = "https://arxiv.org/abs/1610.04931v2"
 fetched_from = "https://arxiv.org/pdf/1610.04931v2"
 fetched_at = "2026-12-15T01:52:28Z"
