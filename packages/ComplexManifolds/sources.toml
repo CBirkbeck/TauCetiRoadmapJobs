@@ -33,3 +33,21 @@ licence_class = "open-repository"
 status = "certified"
 accessed = "2026-11-19"
 cited_for = ["4.1"]
+
+[[source]]
+id = "curry-lebl-scv"
+authors = "Sean N. Curry, Jiří Lebl, Mathieu Giroux, Holmfridur S. Hannesdottir, Sebastian Mizera, Celina Pasiecznik"
+title = "Records from the S-Matrix Marathon: Tasty Bits of Several Complex Variables"
+year = 2024
+arxiv = "2411.01056v1"
+locator_scheme = "theorem"
+locator = "Theorem 1.9 (§1.5, p. 12), arXiv:2411.01056v1"
+url = "https://arxiv.org/abs/2411.01056v1"
+fetched_from = "https://arxiv.org/pdf/2411.01056v1"
+fetched_at = "2026-12-15T06:29:52Z"
+sha256 = "d4ff62ee545d8ef128970c05a609b194241f4ea87b57f17e0d596fc058485737"
+licence_class = "open-repository"
+status = "certified"
+accessed = "2026-12-15"
+version_note = "arXiv v1"
+cited_for = ["1.6"]
