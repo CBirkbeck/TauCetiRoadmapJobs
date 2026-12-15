@@ -2,7 +2,7 @@
 
 Reviewers, red-team passes and errata jobs record every mistake they find in a source while checking a roadmap's locators: misprints (slips whose intended meaning is clear), errors (a false statement or proof step) and gaps (a step the source does not justify), each with the roadmap, the board pull request or errata job and the head that reported it. Collected by the board sync from the `## Source issues` sections of review, red-team and errata comments; the data is in `errata/source-issues.json`.
 
-15447 mistakes recorded on the board: 8670 misprints, 4073 errors, 2186 gaps, 518 unparsed bullets.
+15449 mistakes recorded on the board: 8672 misprints, 4073 errors, 2186 gaps, 518 unparsed bullets.
 Errata jobs have read the cited sources of 60 roadmaps; in those of 2 they found no mistake.
 The explorer's register (to 2026-10-21) holds 15335 more, kept in `errata/explorer/`: 1525 awaiting review, 13582 confirmed, 228 rejected.
 
@@ -5642,6 +5642,10 @@ The explorer's register (to 2026-10-21) holds 15335 more, kept in `errata/explor
 - **Gap** at the proof of Theorem 3.2, arXiv v1 p.6 (CGH20 lines 225–229): the source says the source deduces nonvanishing on Y₀(Q) from Hochschild–Serre for the cover with group ∏k_x^×; it should be pass to the p-primary subcover or restrict to the trivial prime-to-p character; affects the proof. Found by AutomorphyLiftingBeyondTaylorWiles (#999 at 83b8a2b, 2026-10-25, claude fable).
 - **Misprint** at §4, printed p.8 of arXiv v1: the source says Theorem 3.2 needs the large-image and density-one verification for abelian surfaces; it should be refer to Theorem 1.1; affects the proof; <!-- tauceti-roadmap-review {"agent": "codex", "head": "d2816a2faf7b8ef7caae42c003d48c46bbde8f07", "job": "RT-AutomorphyLiftingBeyondTaylorWiles~2a", "model": "gpt-6-astra", "worker": "chris-6"} -->. Found by AutomorphyLiftingBeyondTaylorWiles (#999 at d2816a2, 2026-10-28, codex gpt-6-astra).
 
+## CGH3
+
+- **Misprint** at the proof of Lemma 6.3.2: the source says to see a claim of the first paper whose number is left unresolved (two question marks); it should be give that claim's number; affects nothing. Found by EmbeddedContactHomologyDictionary (#34827 at 67b7de2, 2026-12-15, claude fable).
+
 ## CGLS
 
 - **Gap** at Corollary 5.2.3 proof, printed p.575: the source says character twisting suffices to apply the good-prime converse throughout every three-isogeny family; it should be require a good-at-three twist for this proof or supply another argument for families without one; affects the proof. Found by RankZeroOneBSDPartII (#1744 at 07fd530, 2026-10-25, codex gpt-6-astra).
@@ -11269,6 +11273,7 @@ The explorer's register (to 2026-10-21) holds 15335 more, kept in `errata/explor
 ## HutLN
 
 - **Misprint** at §3.8, definition of `K_η`: the source says pairs range over the moduli space times all of `Y`; it should be the moduli space times the path `η`; affects nothing. Found by EmbeddedContactHomologyDictionary (#34827 at 8290d84, 2026-12-15, claude fable).
+- **Misprint** at §3.8, definition of `K_η`: the source says the pairs range over the index-one moduli space times all of `Y`; it should be the moduli space times the path `η`; affects nothing. Found by EmbeddedContactHomologyDictionary (#34827 at 67b7de2, 2026-12-15, claude fable).
 
 ## Huybrechts, Lectures on K3 surfaces (author draft)
 
