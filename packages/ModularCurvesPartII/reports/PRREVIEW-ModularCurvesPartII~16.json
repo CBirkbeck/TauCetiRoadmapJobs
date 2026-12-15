@@ -1,0 +1,17 @@
+{
+ "review": {
+  "status": "accepted",
+  "reviewer": "independent-review-PRREVIEW-ModularCurvesPartII~16",
+  "head": "c7f9a4f42010cc49cbb03e7dbe3b4cf1a8eab887",
+  "pr": 6292,
+  "folder": "ModularCurvesPartII",
+  "date": "2026-12-15",
+  "findings": 0,
+  "blocking": 0,
+  "corrections": 2,
+  "format_notes": 2,
+  "notes": "review of the change against main: 108 changed lines since c50442c. Layer 18 (§§18.1-18.3, Examples, Dependencies) and the four extended old lines checked: the six BHKRY locators (Def 5.1.1, Prop 5.1.2, §5.1 p71, Prop 5.1.4, Lemma 5.1.5, proof of Prop 5.4.1) read in the text, including the seeded target 18.3 (the only one of the fifteen in changed text); 13 supplier citations (ModularCurves §§1.3, 1.5, 2.2, 2.4, 4.1, 4.2, 9.2-9.5; AbelianSchemesAndArithmeticModuli §A5.3; EllipticCohomology Layer 1) resolved on main; 24 Tau Ceti and Mathlib declarations opened at the pins; all identities and Checks recomputed, the analytic ones numerically. Merge-base README kept (no layer or item removed). Depcheck: 27 roadmaps, 129 edges, 0 problems. Suggested.lean unchanged, elaborates with 7 sorry warnings only. Automatic checks all passed. Earlier review: C01 repaired on main; N01, N02 carried as untouched-text format notes. One BHKRY misprint recorded.",
+  "text": "84e49894d8e48a22",
+  "supplier_gaps": "add"
+ }
+}
