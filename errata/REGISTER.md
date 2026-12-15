@@ -2,7 +2,7 @@
 
 Reviewers, red-team passes and errata jobs record every mistake they find in a source while checking a roadmap's locators: misprints (slips whose intended meaning is clear), errors (a false statement or proof step) and gaps (a step the source does not justify), each with the roadmap, the board pull request or errata job and the head that reported it. Collected by the board sync from the `## Source issues` sections of review, red-team and errata comments; the data is in `errata/source-issues.json`.
 
-15498 mistakes recorded on the board: 8707 misprints, 4077 errors, 2193 gaps, 521 unparsed bullets.
+15500 mistakes recorded on the board: 8708 misprints, 4078 errors, 2193 gaps, 521 unparsed bullets.
 Errata jobs have read the cited sources of 60 roadmaps; in those of 2 they found no mistake.
 The explorer's register (to 2026-10-21) holds 15335 more, kept in `errata/explorer/`: 1525 awaiting review, 13582 confirmed, 228 rejected.
 
@@ -11150,6 +11150,10 @@ The explorer's register (to 2026-10-21) holds 15335 more, kept in `errata/explor
 - **Misprint** at the proof of Theorem 6.6.7, printed p. 133: the source says the first reduction is made when the residual transcendence degree exceeds one; it should be when it is positive; affects the proof. Found by LocalUniformization (#27355 at b767668, 2026-12-08, claude fable).
 - **Misprint** at the proof of Theorem 6.6.7, printed p. 133: the source says the reduction by a transcendental residue is made when the residual transcendence degree exceeds one; it should be when it is positive; affects the proof. Found by LocalUniformization (#27355 at 16b3f51, 2026-12-08, claude fable).
 
+## HS26
+
+- **Error** at §2.3, the paragraph after the definition of a Weinstein manifold: the source says the ideal boundary of a Weinstein manifold is connected, with no condition on the dimension; it should be for dimension at least four, since the cotangent bundle of the circle has two boundary circles; affects nothing. Found by WrappedFukayaCategoriesDictionary (#35114 at 12e556b, 2026-12-15, claude fable).
+
 ## Hsieh2012
 
 - **Gap** at Theorem B and Corollary 6.5, pp.3 and 22, Hsieh2012 lines 104–108 and 1339–1342: the source says nonvanishing holds outside finitely many auxiliary twists over Q; it should be distinguish this stronger assertion from the corrected argument, which currently gives infinitely many twists as explained in CLW-addendum lines 15–26; affects the proof. Found by AutomorphicCongruences (#129 at bfa3205, 2026-10-27, codex gpt-6-astra).
@@ -14960,6 +14964,10 @@ The explorer's register (to 2026-10-21) holds 15335 more, kept in `errata/explor
 - **Misprint** at the displays before and in Theorem IV.1.15, printed pp.332–333 (ns18 lines 5120,5126,5136,5140): the source says odd-primary suspensions use i(p−1) and i(p−1)+1; it should be 2i(p−1) and 2i(p−1)+1; affects nothing. Found by StableHomotopyKTheoryPartII (#1597 at e5cae53, 2026-10-26, codex gpt-6-astra).
 - **Error** at the paragraph after Theorem IV.1.21, printed p.340 (ns18 line 5405): the source says the pre-Tate power is a graded-ring map; it should be multiplicative with an additive transfer defect, removed by the appropriate quotient or Tate comparison; affects a stated result. Found by StableHomotopyKTheoryPartII (#1597 at e5cae53, 2026-10-25, codex gpt-6-astra).
 - **Error** at the paragraph following Theorem IV.1.21, printed p.340 (ns18 line 5405): the source says the pre-Tate all-degree power is a graded-ring map; it should be multiplicative with an additive transfer defect, becoming additive after the appropriate transfer quotient or Tate comparison; affects a stated result; <!-- tauceti-roadmap-review {"agent": "codex", "head": "4a10c9753db1edc8911ec6e719c6428f461ec083", "job": "REV-PKG-StableHomotopyKTheoryPartII", "model": "gpt-6-astra", "worker": "chris-8"} -->. Found by StableHomotopyKTheoryPartII (#1597 at 4a10c97, 2026-10-25, codex gpt-6-astra).
+
+## NS20
+
+- **Misprint** at §6, the definition of the presheaf and Remark 6.1: the source says the kernel of the quotient as sheaves microsupported in the complement of the open set inside the base manifold; it should be the complement inside the cotangent bundle; affects nothing. Found by WrappedFukayaCategoriesDictionary (#35114 at 12e556b, 2026-12-15, claude fable).
 
 ## NT20
 
