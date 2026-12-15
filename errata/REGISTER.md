@@ -2,7 +2,7 @@
 
 Reviewers, red-team passes and errata jobs record every mistake they find in a source while checking a roadmap's locators: misprints (slips whose intended meaning is clear), errors (a false statement or proof step) and gaps (a step the source does not justify), each with the roadmap, the board pull request or errata job and the head that reported it. Collected by the board sync from the `## Source issues` sections of review, red-team and errata comments; the data is in `errata/source-issues.json`.
 
-15432 mistakes recorded on the board: 8662 misprints, 4070 errors, 2183 gaps, 517 unparsed bullets.
+15436 mistakes recorded on the board: 8663 misprints, 4072 errors, 2184 gaps, 517 unparsed bullets.
 Errata jobs have read the cited sources of 60 roadmaps; in those of 2 they found no mistake.
 The explorer's register (to 2026-10-21) holds 15335 more, kept in `errata/explorer/`: 1525 awaiting review, 13582 confirmed, 228 rejected.
 
@@ -2123,6 +2123,8 @@ The explorer's register (to 2026-10-21) holds 15335 more, kept in `errata/explor
 
 ## BCGGO24
 
+- **Error** at Definition 6.1, p. 39: the source says a pair is α-stable when the strict degree inequality holds for every element of the reduced subalgebra, zero included; it should be exclude zero (or the kernel directions), since at zero the inequality reads `0 > 0`; affects a stated result. Found by HigherTeichmullerTheoryDictionary (#34715 at 3bae067, 2026-12-15, claude fable).
+- **Misprint** at Definition 6.1, p. 39: the source says a pair is stable when the strict degree inequality holds for every element of the subspace it names, zero included; it should be every nonzero element, since at zero both sides vanish; affects a stated result. Found by HigherTeichmullerTheoryDictionary (#34715 at 3bae067, 2026-12-15, claude fable).
 - **Misprint** at Definition 6.1, printed p. 39: the source says a pair is stable if the strict degree inequality holds for every element of the reduced compact Lie algebra, zero included, where both sides vanish; it should be exclude the zero element; affects nothing. Found by HigherTeichmullerTheoryDictionary (#34554 at c626617, 2026-12-14, claude fable).
 - **Misprint** at Definition 6.1, printed p. 39: the source says a pair is stable if the strict inequality holds for every element of the reduced compact Lie algebra, zero included, where both sides vanish; it should be exclude zero; affects nothing. Found by HigherTeichmullerTheoryDictionary (#34554 at 5c87d45, 2026-12-14, claude fable).
 - **Misprint** at Definition 6.1, printed p. 39 (arXiv v2): the source says a pair is α-stable when the strict inequality holds for every `s` in the reduced compact subalgebra, which includes `s = 0`, where it reads `0 > 0`; it should be every nonzero such `s` (as in GGM09, Definition 2.9, which excludes the kernel); affects a stated result. Found by HigherTeichmullerTheoryDictionary (#34715 at a1b6be3, 2026-12-15, claude fable).
@@ -12365,6 +12367,7 @@ The explorer's register (to 2026-10-21) holds 15335 more, kept in `errata/explor
 
 ## Kha26
 
+- **Gap** at §2.1, p. 7: the source says a quotient is convex cocompact when the closed unit neighbourhood of its convex core is compact; it should be also require the hull of the limit set to be nonempty, or a parabolic cyclic group qualifies; affects nothing. Found by HigherTeichmullerTheoryDictionary (#34715 at 3bae067, 2026-12-15, claude fable).
 - **Misprint** at §2.1, printed p. 7: the source says a quotient is convex cocompact if the closed unit neighbourhood of its convex core is compact, which an empty core satisfies; it should be ask the core to be nonempty; affects nothing. Found by HigherTeichmullerTheoryDictionary (#34554 at 0b4a961, 2026-12-14, claude fable).
 
 ## Khare–Thorne (cited as KT; arXiv manuscript, title not given in the reports)
@@ -13164,6 +13167,10 @@ The explorer's register (to 2026-10-21) holds 15335 more, kept in `errata/explor
 ## Lan, PEL-type thesis (original version)
 
 - **Error** at the enlargement of the finite set □ of primes (original errata p. 16; revised thesis Lemma 1.4.4.2 and Proposition 1.4.4.3, pp. 105–106): the source says the finite-□ comparison in a form the errata flag as defective; it should be an open-and-closed immersion in general, an equivalence only under self-dual-lattice uniqueness, as revised; affects a stated result. Found by  (? at , 2026-10-23, backfill from earlier reviews (claude opus)).
+
+## Lan14
+
+- **Error** at Theorem 1.1, p. 4: the source says the map from classes of families, taken up to twisting by a line bundle of the base, to points is a bijection at every geometric point; it should be a bijection on S-equivalence classes, as strictly semistable modules show; affects a stated result. Found by HigherTeichmullerTheoryDictionary (#34715 at 3bae067, 2026-12-15, claude fable).
 
 ## Lan17
 
