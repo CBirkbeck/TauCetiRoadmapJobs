@@ -1,0 +1,17 @@
+{
+ "review": {
+  "status": "needs_changes",
+  "reviewer": "independent-review-PRREVIEW-BraidedFusionWittAndCores~2",
+  "head": "44006b4df641bdf82b7d42921c92f0dbe37e3316",
+  "pr": 6418,
+  "folder": "BraidedFusionWittAndCores",
+  "date": "2026-12-15",
+  "findings": 5,
+  "blocking": 5,
+  "corrections": 5,
+  "format_notes": 2,
+  "notes": "Full review. All ten sampled sections checked against DMNO (arXiv:1009.2117v2), DGNO (arXiv:0906.0620v3), EGNO (author's copy, sections 8.8, 8.27.1, 8.27.3) and DNO (arXiv:1109.5558v1): 31 locators read. Findings: missing nondegeneracy hypotheses in 1.2, 2.1, 2.2 (counterexample Rep(Z/2)); 0.2 classification unstated and absent from both cited sources (it is DNO Theorem 3.6); EGNO 8.27.1 survey paragraph and topic-only DMNO citations in Layers 0-3; 3.2 rebuilds finite quadratic-module theory present in the pinned Tau Ceti and recorded by IntegralLattices 1G-1H; no Suggested.lean in the folder (the one automatic check that failed, real). 17 cross-roadmap citations resolved, all sections exist. Dependency check: 0 problems. No elaboration: no Lean file.",
+  "text": "5b23b0af80caa6c5",
+  "supplier_gaps": "add"
+ }
+}
