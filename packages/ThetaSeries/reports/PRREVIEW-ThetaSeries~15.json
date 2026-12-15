@@ -1,0 +1,17 @@
+{
+ "review": {
+  "status": "accepted",
+  "reviewer": "independent-review-PRREVIEW-ThetaSeries~15",
+  "head": "13933510a9c375045c0f3ea40168763e3bb5a972",
+  "pr": 6292,
+  "folder": "ThetaSeries",
+  "date": "2026-12-15",
+  "findings": 0,
+  "blocking": 0,
+  "corrections": 3,
+  "format_notes": 1,
+  "notes": "review of the change against main: 5 changed lines since c50442c. Checked the one changed passage (Downstream consumers, LatticePackingsAndPerfectForms entry) against LatticePackingsAndPerfectForms 5.8-5.10 at this head: its 20 sections equal the union of their Needs lines; recomputed the cited statements (1.1, 3.1, 4.1-4.3, 6.3, 6.5, 7.1, 7.3, 7.5) numerically on A2, Z^2 and sqrt2 Z^2; 8 of the 15 sampled targets are cited by the entry, the rest lie in unaffected untouched text; no source text read (paywalled books, none cited by the change). Automatic checks all passed; depcheck 0 problems; Suggested.lean elaborates with 10 sorry warnings only. Three small corrections and one format note on untouched text.",
+  "text": "55393c513c7d38c5",
+  "supplier_gaps": "add"
+ }
+}
