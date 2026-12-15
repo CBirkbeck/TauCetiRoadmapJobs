@@ -1,0 +1,17 @@
+{
+ "review": {
+  "status": "accepted",
+  "reviewer": "independent-review-PRREVIEW-CrystallineCohomology~30",
+  "head": "05a36275320d02c4edc2277eaad4f0cc5fe361e6",
+  "pr": 4856,
+  "folder": "CrystallineCohomology",
+  "date": "2026-12-15",
+  "findings": 0,
+  "blocking": 0,
+  "corrections": 0,
+  "format_notes": 1,
+  "notes": "incremental re-review of 0 changed lines since bdfdddf. Checked: the folder is byte-identical to the one the previous review accepted; the pull request's title and description read in full against the head (154 = 129 + 25; 106 new units in 27 roadmaps, CrystallineCohomology §CR.7.4 among them; 51 README and twelve Lean files; the citations of §§CR.5.3, CR.7.1, CR.7.3 and CR.7.4 by ShimuraVarietiesPartII and ShimuraCompactifications resolved; no supplier new to this roadmap), nothing contradicted or left unstated for this folder; adversarial rows recomputed for the CR.7.4 Check (radius p^(-1/(p(p-1))), p = 2, 3) and the Frobenius radii; dependency check 0 problems; automatic checks all passed (bare import Mathlib is a note); Suggested.lean elaborates with the two sorry warnings only; trial merge with the other open revision leaves this folder without conflict; no seeded sample target falls in changed text; the previous review's format note carried as N01.",
+  "text": "18e46d1cb2387afe",
+  "supplier_gaps": "add"
+ }
+}
