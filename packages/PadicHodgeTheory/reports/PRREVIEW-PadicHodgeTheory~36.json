@@ -1,0 +1,28 @@
+{
+ "review": {
+  "status": "accepted",
+  "reviewer": "independent-review-PRREVIEW-PadicHodgeTheory~36",
+  "head": "1218b8b67d9bbbe339a84abd1385af01496e79cc",
+  "pr": 6292,
+  "folder": "PadicHodgeTheory",
+  "date": "2026-12-15",
+  "findings": 0,
+  "blocking": 0,
+  "corrections": 3,
+  "format_notes": 0,
+  "notes": "review of the change against main: 20 changed lines since c50442c. Checked the new section 3.8 statement by statement and its three Checks with computed instances, its five supplier citations (ArithmeticGaloisRepresentations 1.5, 2.2, 2.10, 5.13a; ReductiveGroups Layer 1) at this head, Milne Theorem 4.14 p. 88 against the text, the merge-base layer comparison (10 layers, none removed), the description at its live body, the dependency check (0 problems, no UPWARD or CYCLE) and the elaboration (one sorry warning, exit 0). Automatic checks all passed; no seeded-sample target lies in the changed text. Three small corrections carried over from the previous review, none blocking.",
+  "text": "84e49894d8e48a22",
+  "supplier_gaps": "add",
+  "carried": {
+   "from": "1218b8b67d9bbbe339a84abd1385af01496e79cc",
+   "head": "ce6a3bfdb88ee24b0a07fed2f20889fb84659841",
+   "findings": 3,
+   "lines": 6,
+   "folders": [
+    "PadicHodgeTheory"
+   ],
+   "corrections": true,
+   "onto": "a2ba4382a28eb42a3f1216c1895c6f714251b346"
+  }
+ }
+}
