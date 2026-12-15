@@ -24,9 +24,9 @@ Stated here:
   skeleton (`liouvilleSkeleton`, README §1.1) is the union of the stable sets of the zeros of the
   Liouville field (`IsWeinstein.skeleton_eq`); for a continuous metric each stable set is the image
   of an injective immersion of a Euclidean space of dimension the Morse index with isotropic
-  tangent images (`IsWeinstein.exists_isotropic_immersion`), and when the cocores of the zeros of
-  index `n` are properly embedded the union of the stable sets of lower index is closed
-  (`IsWeinstein.isClosed_subcritical`).
+  tangent images (`IsWeinstein.exists_isotropic_immersion`); and, for every metric, when the
+  cocores of the zeros of index `n` are properly embedded the union of the stable sets of lower
+  index is closed (`IsWeinstein.isClosed_subcritical`).
 * Layer 9, the inertia index of three Lagrangian subspaces (README §9.4, `inertiaIndex`): it is
   the signature of the Leray form when the first and third are transverse
   (`inertiaIndex_eq_signature_lerayForm`), and it is congruent mod `2` to `n` plus the dimensions
@@ -145,12 +145,12 @@ theorem IsWeinstein.exists_isotropic_immersion [T2Space M] [I.Boundaryless]
   sorry
 
 /-- **The subcritical part of the skeleton is closed when the critical cocores are properly
-embedded** (README §2.1; GPS24a §1.3): for a continuous metric, if the unstable set of every zero
-of `Z` of index `n` (`dim M = 2n`) is the image of a proper smooth embedding of `ℝⁿ`, then the
-union of the stable sets of the zeros of index `< n` is closed. -/
+embedded** (README §2.1; GPS24a §1.3): if the unstable set of every zero of `Z` of index `n`
+(`dim M = 2n`) is the image of a proper smooth embedding of `ℝⁿ`, then the union of the stable sets
+of the zeros of index `< n` is closed. No continuity of the metric is needed: every zero has index
+at most `n` for every metric. -/
 theorem IsWeinstein.isClosed_subcritical [T2Space M] [I.Boundaryless]
     [RiemannianBundle (fun x : M ↦ TangentSpace I x)]
-    [IsContinuousRiemannianBundle E (fun x : M ↦ TangentSpace I x)]
     {σ : SmoothTwoForm I M} {α : SmoothForm I M ℝ 1} {Z : (x : M) → TangentSpace I x}
     {φ : M → ℝ} (h : IsWeinstein σ α Z φ) {n : ℕ} (hn : finrank ℝ E = 2 * n)
     (hcocore : ∀ q : M, Z q = 0 → manifoldMorseIndex I φ q = n →

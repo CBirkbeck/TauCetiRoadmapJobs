@@ -288,9 +288,10 @@ inequality above holds for some `δ > 0`. The skeleton is `liouvilleSkeleton Z` 
 Mathlib's Riemannian metrics are families of inner products with no continuity condition. For a
 family chosen point by point the inequality says little: wherever `dφ(Z) > 0`, the inner product for
 which `Z` is the gradient of `φ` gives `|Z|² = |dφ|² = dφ(Z)`, so `δ = ½` works (fourth Check
-below). The first three statements below hold for every metric; the last two use that
-the zeros of `Z` are hyperbolic, which follows from the inequality for a continuous metric, and so
-assume one (Mathlib's `IsContinuousRiemannianBundle`). A smooth metric, HS26's, is continuous.
+below). The first three statements below and the closedness in the fifth hold for every metric;
+the fourth uses that the zeros of `Z` are hyperbolic, which follows from the inequality for a
+continuous metric, and so assumes one (Mathlib's `IsContinuousRiemannianBundle`), as does the
+conclusion of the fifth that rests on the fourth. A smooth metric, HS26's, is continuous.
 
 Prove, for a Hausdorff Weinstein manifold `X` without boundary, modelled on a finite-dimensional `E`
 of dimension `2n`:
@@ -306,16 +307,36 @@ of dimension `2n`:
   `ℝ^k`, `k` the Morse index of `φ` at `p`, whose tangent images are isotropic; hence `k ≤ n`
   (`IsWeinstein.exists_isotropic_immersion`). Route: the inequality makes the linearization of
   `Z` at `p` hyperbolic with stable subspace of dimension `k`; the stable manifold theorem
-  (HeegaardFloer §1.0a) gives the immersed `ℝ^k`; the time-`t` Liouville flow satisfies
+  (HeegaardFloer §1.0a) gives the local stable disc, and its images under the backward flow
+  exhaust the stable set, an injectively immersed `ℝ^k`; the time-`t` Liouville flow satisfies
   `ψ_t^* σ = e^t σ`, so `σ(v, w) = e^(−t) σ(dψ_t v, dψ_t w) → 0` for `v`, `w` tangent to it.
-- For a continuous metric, if the unstable set of every zero of index `n` is the image of a proper
-  smooth embedding of `ℝⁿ` (a properly embedded cocore, a generic condition), then the union of the
-  stable sets of the zeros of index `< n` is closed (`IsWeinstein.isClosed_subcritical`). With the
-  previous item the skeleton is then mostly Lagrangian (§1.5; GPS24a §1.3). Route: a limit of points
-  of the stable set of `p` lies in the stable set of a zero joined to `p` by a chain of flow lines;
-  a properly embedded cocore carries no flow line to another zero, so that zero has index `< n`.
-  Without the condition a flow line from an index-`n` zero to another zero can make the
-  lower-dimensional part accumulate on a Lagrangian core.
+- If the unstable set of every zero of index `n` is the image of a proper smooth embedding of `ℝⁿ`
+  (a properly embedded cocore, a generic condition), then the union of the stable sets of the zeros
+  of index `< n` is closed (`IsWeinstein.isClosed_subcritical`). For a continuous metric, with the
+  previous item, the skeleton is then mostly Lagrangian (§1.5; GPS24a §1.3). Route: first, every
+  zero `p` has index `≤ n`, for every metric. In a chart, with `H` the Hessian of `φ` and `A` the
+  linearization of `Z` at `p`, `dφ(Z) ≥ 0` makes `HA + AᵀH` positive semidefinite, so `yᵀHy` does
+  not increase along `y = e^(−tA)x`. For `x` in the sum `V₊` of the generalized eigenspaces of `A`
+  of positive real part it tends to `0`, so `H ≥ 0` on `V₊`; and `dim V₊ ≥ n`, since `L_Z ω = ω`
+  makes `A − ½` infinitesimally symplectic. So the index of `H` is at most `2n − dim V₊ ≤ n`. Next,
+  let `x` be a limit of points `x_j` of the stable set of a zero `p` of index `< n`; it lies in the
+  stable set of a zero `q` (third item), since `φ ≤ φ(p)` along its forward trajectory and `φ` is
+  proper. Suppose `q` has index `n`, so `q ≠ p`. The trajectories of the `x_j` pass near `q` and
+  leave a small closed ball around it; their first exit points accumulate at a point `y ≠ q` whose
+  backward trajectory stays in the ball and so converges to `q`. Thus `y` lies on the cocore of `q`
+  and `φ(y) > φ(q)`, while `φ ≤ φ(p)` along the forward trajectory of `y`, which therefore converges
+  to a zero `q′` with `φ(q′) > φ(q)`. The cocore is invariant and closed, so it contains `q′`; but
+  no zero other than `q` lies on it. Hence `q` has index `< n`. For "mostly Lagrangian" an injective
+  immersion is not enough: each stable set of index `n` must be embedded and closed off the
+  subcritical part. For a continuous metric, if points of the stable set of `p` converge to a point
+  of it but not in its own topology, their trajectories, after entering a small ball around `p`,
+  leave it, since the points whose forward trajectories stay in it form the local stable disc
+  (HeegaardFloer §1.0a); their exit points, where `φ < φ(p)`, accumulate at a point `y ≠ p` of the
+  unstable set of `p`, where `φ(y) > φ(p)`, which is absurd. With the argument above for a limit in
+  the stable set of another zero of index `n`, the union of the stable sets of index `n` is a closed
+  embedded Lagrangian submanifold of the complement of the subcritical part. Without the condition a
+  flow line from an index-`n` zero to another zero can make the lower-dimensional part accumulate on
+  a Lagrangian core.
 
 The two-sided inequality is HS26's. GiP17 Definition 1.8 says gradient-like without displaying an
 inequality, and this roadmap reads it in HS26's sense. Eli18 (L1) asks only that `φ` be a Lyapunov
@@ -392,8 +413,12 @@ hypersurface in `∂∞X̄`. A Weinstein hypersurface is one whose Liouville dom
 §2). A **sutured Liouville domain** is a Liouville domain with a Liouville hypersurface in its
 boundary (GPS20 Definition 2.14). An **open book** on a closed manifold `M` is a codimension-`2`
 binding `B` with trivial normal bundle and a fibration `θ : M ∖ B → S¹` that is the angular
-coordinate near `B`. A contact form `α` is supported by it when `α|_B` is contact and `dα` is
-symplectic on each page (HS26 §2.4). GPS20 Definition 2.17 also fixes the form near the binding:
+coordinate near `B`. Let `M` have dimension `2m + 1`, `m ≥ 1`, and let `α` be a contact form on
+`M`. Orient `M` by `α ∧ (dα)^m`, each page so that a positive basis of the page followed by a vector
+on which `dθ` is positive is a positive basis of `M`, and `B` as the boundary of a page. Then `α` is
+supported by the open book when `(dα)^m` is positive on each page and `α ∧ (dα)^(m−1)` is positive
+on `B` (HS26 §2.4). Without the orientations the mirror open book, `θ` replaced by `−θ`, would be
+supported too (third Check). GPS20 Definition 2.17 also fixes the form near the binding:
 `α = (1 + ½r²)^(−1)(α|_B + ½r² dθ)` on `B × D²`. This roadmap records that normal form as a
 choice, not as part of the notion.
 
@@ -404,6 +429,13 @@ choice, not as part of the notion.
   hypersurface in `∂∞ℂ²`, a disc.
 - The cotangent codisc bundle of a Legendrian `Λ`, placed in a standard neighbourhood, is a
   Liouville hypersurface with skeleton `Λ` (GPS20 Example 2.15).
+- Orientations, on the open book of the first Check with `α = ½ Σ (x_j dy_j − y_j dx_j)` (`m = 1`).
+  At `(0, 1)`, `α = ½ dy₂`, `dα = dx₁ ∧ dy₁` on `T S³` and `α ∧ dα = ½ dx₁ ∧ dy₁ ∧ dy₂`; since
+  `d(arg z₂) = dy₂` there, the page is oriented by `(∂_(x₁), ∂_(y₁))` and `dα` is positive on it. At
+  `(1, 0)` the page is oriented by `(∂_(y₁), ∂_(x₂))`, the outward normal is `−∂_(x₂)`, so `B` is
+  oriented by `∂_(y₁)`, on which `α = ½ dy₁` is positive: `α` is supported. The mirror open book
+  with `θ = −arg z₂` has the same binding and pages, with both orientations reversed; `dα` is
+  negative on its pages, so `α` is not supported by it.
 
 *Needs:* §§1.1–1.2, 2.1; ContactGeometry Layer 2, §5.4.
 
@@ -958,7 +990,7 @@ cited). **Wrapped Floer cohomology** is `HW(L, K) = colim_(L^w) HF(L^w, K)` over
 category, with the continuation maps of §6.3 as transition maps (GPS24a Definition 2.11 (iii) and
 the formula after Lemma-Definition 2.28). Rival model, cited: for Liouville domains AS10 §3 builds a
 chain-level telescope `CW*(L; H)`, whose cohomology `HW` is the direct limit, over the slopes, of
-Floer cohomology of Hamiltonians linear at infinity (AS10 Lemma 3.12, (3.40), Remark 3.13).
+Floer cohomology of Hamiltonians linear at infinity (AS10 Lemma 3.12, (3.39), Remark 3.13).
 
 **Checks.**
 - For compact `L` every isotopy is positive at infinity vacuously, and the continuation maps are
@@ -971,7 +1003,7 @@ Floer cohomology of Hamiltonians linear at infinity (AS10 Lemma 3.12, (3.40), Re
 ### 6.5 The partially wrapped Fukaya category
 
 `W(X, 𝔣)` is defined in three steps (GPS20 §3.5, Definitions 3.34–3.36; GPS24a Definitions 2.15,
-2.31):
+2.20, 2.31):
 - choose for each brane a cofinal sequence of positive wrappings, and form the directed
   `A∞`-category `O` of generic wrapped copies, with `O(L, K) = CF(L, K)` when `L` is more wrapped,
   the ground ring when `L = K`, and `0` otherwise;
@@ -1003,9 +1035,10 @@ the symplectization that fills `S_p` (GPS24a Figure 9). Equivalently (GPS24a §5
 `D_p` is the Lagrangian copy of `ℝⁿ`, properly embedded in the symplectization, that a cancelling
 pair of handles produces near `p`. Fix `0 ≤ ℓ < n` and introduce on `(Y, Λ)` near `p` coupled
 handles of indices `(ℓ, ℓ)` and `(ℓ + 1, ℓ + 1)` (§2.2) that cancel each other. At the zero of
-either handle, take a Lagrangian transverse to `Λ` to which the handle's Morse function restricts
-with a nondegenerate local minimum there. Neither `ℓ` nor the choice of handle matters. `D_p` is a
-brane of `(X, 𝔣)`. Cited
+either handle, take a germ of `Z`-invariant Lagrangian through the zero, transverse to `Λ`, to which
+the handle's Morse function restricts with a nondegenerate local minimum there (GPS24a §§5.2–5.3);
+its flow-out under `Z` is `D_p`. Neither `ℓ` nor the choice of handle matters. `D_p` is a brane of
+`(X, 𝔣)`. Cited
 facts, not targets: independence of choices up to isotopy (GPS24a §5.3); the wrapping exact
 triangle (GPS24a Theorem 1.10); stop removal as localization at linking disks (GPS24a Theorem 1.20);
 generation by cocores and linking disks (GPS24a Theorem 1.13).
@@ -1730,8 +1763,9 @@ groupoid-valued prestacks only.
 
 Subanalytic geometry is outside this roadmap. GPS24b Theorem 1.1 asks for a real-analytic `M` and a
 subanalytic `Λ`, and no roadmap states subanalytic subsets of a real-analytic manifold:
-RealAnalyticGeometry treats semianalytic sets and leaves subanalytic ones out of its scope. The
-roadmap that states that theorem would own them.
+RealAnalyticGeometry treats semianalytic sets and leaves subanalytic ones out of its scope, and
+LogicAndDefinabilityInNumberTheory §6.3 states only the globally subanalytic subsets of `ℝⁿ`, as
+the `ℝ_an`-definable sets. The roadmap that states that theorem would own them.
 
 Cited remarks, never targets: the existence of the Floer operations (GPS20 Proposition 3.19;
 GPS24a §2.5); independence of `W(X, 𝔣)` from its choices (GPS20 Proposition 3.39), and agreement of
