@@ -1,0 +1,29 @@
+{
+ "review": {
+  "status": "accepted",
+  "reviewer": "independent-review-PRREVIEW-LevelOneAutomorphicFormsForClassicalGroups~20",
+  "head": "63d529e31b44cc0e3cf1baf42354bfa49a0857ab",
+  "pr": 4856,
+  "folder": "LevelOneAutomorphicFormsForClassicalGroups",
+  "date": "2026-12-15",
+  "findings": 0,
+  "blocking": 0,
+  "corrections": 2,
+  "format_notes": 4,
+  "notes": "incremental re-review of 23 changed lines since a3c0f35: the Layer 3 Dependencies, one scope bullet and the supplier contracts now cite EndoscopicTransferAndUnitaryTraceComparison §11.0g in place of ModularityAndLanglandsExtensions §3.15 (previous C01 repaired); §11.0g and ModularityAndLanglandsExtensions §3.17 read in full at this head and found to state what is used; three adversarial rows with computed values; none of the seeded sample falls in a changed passage; automatic checks all passed, dependency check 0 problems, Suggested.lean (unchanged) elaborates with sorry the only warning; the pull request's title and full description read against this head: two small corrections (the description omits the §11.0g repair; title says 154, description 156); four format notes carried over.",
+  "text": "b8c0d8573088db4c",
+  "supplier_gaps": "add",
+  "carried": {
+   "from": "63d529e31b44cc0e3cf1baf42354bfa49a0857ab",
+   "head": "63d529e31b44cc0e3cf1baf42354bfa49a0857ab",
+   "findings": 2,
+   "lines": 0,
+   "folders": [],
+   "corrections": true
+  },
+  "rewrote": {
+   "from": "50d4a38de3c70917",
+   "to": "50d4a38de3c70917"
+  }
+ }
+}
