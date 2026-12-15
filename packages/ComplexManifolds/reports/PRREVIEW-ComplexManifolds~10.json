@@ -1,0 +1,28 @@
+{
+ "review": {
+  "status": "accepted",
+  "reviewer": "independent-review-PRREVIEW-ComplexManifolds~10",
+  "head": "08ac3b532a7517ea2065e519ce613b5b0ff3e48e",
+  "pr": 6292,
+  "folder": "ComplexManifolds",
+  "date": "2026-12-15",
+  "findings": 0,
+  "blocking": 0,
+  "corrections": 4,
+  "format_notes": 0,
+  "notes": "review of the change against main: 93 changed lines since c50442c. Checked: the new section 1.6 (statement, each step of the route, three Checks) on explicit maps; 13 library declarations opened at the pins; PELModuliPartII 10.2(i) read at this head; the record (7 milestones kept); dependency check 0 problems; all automatic checks passed; Suggested.lean elaborates. The folder is unchanged since the previous review's head, so its four small corrections stand (uncited Tau Ceti declaration for the last step, no source for 1.6, one description sentence, the Suggested.lean docstring). The seeded sample lies in untouched, unaffected text. One citation-resolver lead set aside as a false positive.",
+  "text": "2b7ae1d8de708899",
+  "supplier_gaps": "add",
+  "carried": {
+   "from": "08ac3b532a7517ea2065e519ce613b5b0ff3e48e",
+   "head": "0da16f0981ec630f3cff0b9d1e3712cdc0e6d7c5",
+   "findings": 4,
+   "lines": 62,
+   "folders": [
+    "ComplexManifolds"
+   ],
+   "corrections": true,
+   "onto": "ce2f61af3dfcac7d1227d58b270b2a8d320dc0ea"
+  }
+ }
+}
