@@ -1,0 +1,37 @@
+{
+ "review": {
+  "status": "accepted",
+  "reviewer": "independent-review-PRREVIEW-ReductiveGroups~161",
+  "head": "1664d81a7568ef0b2acf3d9a35e55e0044345871",
+  "pr": 6318,
+  "folder": "ReductiveGroups",
+  "date": "2026-12-15",
+  "findings": 0,
+  "blocking": 0,
+  "corrections": 3,
+  "format_notes": 3,
+  "notes": "review of the change against main: 65 changed lines since 7466abf. Checked the new section 9D.10 (inner twists over an arbitrary field) by computation: cocycle, equivalence, composition, the bijection with H1(F, G_ad), both halves of the quasi-split route, the four tests; resolved its six supplier citations on main (SchemeAndStackFoundations 1.13-1.16 and 2.3, ModularCurves 0.5) and Layer 7.3 for Borel pairs; ownership against EndoscopicTransferAndUnitaryTraceComparison 1.6 and the 9D.10 of #3027; the previous review had no finding; automatic checks all passed; depcheck 0 problems; Suggested.lean elaborates with 13 sorry warnings only; seeded sample untouched by the change and not re-verified.",
+  "text": "034848e3f8e7aa6d",
+  "supplier_gaps": "add",
+  "carried": {
+   "from": "1664d81a7568ef0b2acf3d9a35e55e0044345871",
+   "head": "1d8a5d91369fcef9eaf7e5146768fd8e20df97bc",
+   "findings": 3,
+   "lines": 6,
+   "folders": [
+    "ReductiveGroups"
+   ],
+   "corrections": true,
+   "onto": "f671f5a65e4cc0e86d138f9c473881732ec1637b"
+  },
+  "deferred": [
+   {
+    "id": "D01",
+    "severity": "",
+    "title": "C03: EndoscopicTransferAndUnitaryTraceComparison §1.6 should cite ReductiveGroups §9D.10 for the definition of an inner twist, the bijection with `H¹(F, G_ad)`, the composition cocycle and the quasi-s",
+    "where": "EndoscopicTransferAndUnitaryTraceComparison §1.6 should cite ReductiveGroups §9D.10",
+    "raised": "PRREVIEW-ReductiveGroups~161"
+   }
+  ]
+ }
+}
