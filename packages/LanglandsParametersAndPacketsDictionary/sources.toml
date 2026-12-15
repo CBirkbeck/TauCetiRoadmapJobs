@@ -296,3 +296,21 @@ licence_class = "open-repository"
 status = "certified"
 accessed = "2026-12-14"
 cited_for = ["AutomorphicLFunctionsAndLocalFactors AL.4.1.3 (addition) (ii): continuation and nonvanishing on Re s = 1 of the partial Asai L-functions"]
+
+[[source]]
+id = "shahidi-certain-l-functions"
+authors = "Freydoon Shahidi"
+title = "On certain L-functions"
+year = 1981
+venue = "American Journal of Mathematics 103 (1981), no. 2, 297–355"
+locator_scheme = "theorem"
+locator = "Theorem 5.1 and its proof, pp. 351–352; Theorem 4.1, p. 344; Propositions 3.1 and 3.2, pp. 332–333"
+url = "https://www.math.purdue.edu/~fshahidi/articles/Shahidi%20%5b1981,%2059pp%5d---On%20certain%20L-functions.pdf"
+fetched_from = "https://www.math.purdue.edu/~fshahidi/articles/Shahidi%20%5b1981,%2059pp%5d---On%20certain%20L-functions.pdf"
+fetched_at = "2026-12-15T01:25:36Z"
+sha256 = "0468564b40971109a7593fab87e1b101fa43803ebd8e6d3586b3711507b33256"
+licence_class = "author-page"
+status = "certified"
+accessed = "2026-12-15"
+version_note = "scan of the published article on the author's page; the pages cited are the printed journal pages; §§4–5 assume the group split"
+cited_for = ["7.2 route for (i): no zero of the partial Asai L-functions on Re(s) = 1 (Theorem 5.1, with Theorem 4.1 as Flicker cites it), and the holomorphy and nonvanishing of the local Jacquet integrals at the places of S (Propositions 3.1 and 3.2)"]
