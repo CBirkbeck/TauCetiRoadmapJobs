@@ -1,0 +1,27 @@
+{
+ "review": {
+  "status": "accepted",
+  "reviewer": "independent-review-PRREVIEW-AbelianSchemesAndArithmeticModuli~31",
+  "head": "a7e15cf3d0422e6264b94e84f07d749145375ff2",
+  "pr": 6292,
+  "folder": "AbelianSchemesAndArithmeticModuli",
+  "date": "2026-12-15",
+  "findings": 0,
+  "blocking": 0,
+  "corrections": 1,
+  "format_notes": 3,
+  "notes": "incremental re-review of 0 changed lines since 17bb72a. Checked the pull request's title and description against this head: the counts (57 sections, seventeen roadmaps, 38 in twelve and 19 in seven) and twelve sentences on this roadmap, none contradicted; the previous report's correction on FiniteFlatGroupsAndIntegralPadicHodgeTheory R07.1.44 is repaired in that folder. The previous report had no finding; its remaining correction and three format notes on untouched text are carried. Adversarial rows with computed values for the omega_G level independence, the unbounded height Check, the A4.12 sign and the title's counts. Automatic checks all passed; dependency check 0 problems; Suggested.lean elaborates with sorry warnings only. The seeded sample lies in unchanged text and was not re-read.",
+  "text": "830c413fab09c237",
+  "supplier_gaps": "add",
+  "carried": {
+   "from": "a7e15cf3d0422e6264b94e84f07d749145375ff2",
+   "head": "711d69a3f50b0e66b371e3aa2ad1a2362ec09af4",
+   "findings": 1,
+   "lines": 4,
+   "folders": [
+    "AbelianSchemesAndArithmeticModuli"
+   ],
+   "corrections": true
+  }
+ }
+}
