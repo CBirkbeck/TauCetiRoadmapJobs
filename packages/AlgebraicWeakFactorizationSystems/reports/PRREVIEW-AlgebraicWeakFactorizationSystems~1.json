@@ -1,0 +1,17 @@
+{
+ "review": {
+  "status": "needs_changes",
+  "reviewer": "independent-review-PRREVIEW-AlgebraicWeakFactorizationSystems~1",
+  "head": "73953c0c3db4e41879d58bf4d7193e451b958f81",
+  "pr": 6357,
+  "folder": "AlgebraicWeakFactorizationSystems",
+  "date": "2026-12-15",
+  "findings": 5,
+  "blocking": 5,
+  "corrections": 6,
+  "format_notes": 2,
+  "notes": "Full review. All 15 sampled sections checked against Bourke-Garner (arXiv v3, read in full; the figure of Prop 19 rendered), with GKR, HKRS, Garner and Riehl (arXiv:0910.2733v3) at their locators; Grandis-Tholen, Mac Lane, Johnstone, Street, Kelly and Gabriel-Ulmer not readable. 25 library declarations opened at the pins, 11 supplier sections resolved in AccessibleLimits and WeakFactorizationSystems. Dependency check: 0 problems reported, but the mutual supply with WeakFactorizationSystems is raised (R04). Automatic checks: the one hit (no Suggested.lean) is real (R05); no elaboration possible. Findings: definition of double category over Sq(C) (P1), section 7.2.3 over a cocomplete base, section 5.3.3 hypothesis, mutual supply and duplicate AlgebraicWFS, missing Suggested.lean.",
+  "text": "4a82b65ce7781f27",
+  "supplier_gaps": "add"
+ }
+}
