@@ -2,7 +2,7 @@
 
 Reviewers, red-team passes and errata jobs record every mistake they find in a source while checking a roadmap's locators: misprints (slips whose intended meaning is clear), errors (a false statement or proof step) and gaps (a step the source does not justify), each with the roadmap, the board pull request or errata job and the head that reported it. Collected by the board sync from the `## Source issues` sections of review, red-team and errata comments; the data is in `errata/source-issues.json`.
 
-15492 mistakes recorded on the board: 8701 misprints, 4077 errors, 2193 gaps, 521 unparsed bullets.
+15495 mistakes recorded on the board: 8704 misprints, 4077 errors, 2193 gaps, 521 unparsed bullets.
 Errata jobs have read the cited sources of 60 roadmaps; in those of 2 they found no mistake.
 The explorer's register (to 2026-10-21) holds 15335 more, kept in `errata/explorer/`: 1525 awaiting review, 13582 confirmed, 228 rejected.
 
@@ -1211,6 +1211,7 @@ The explorer's register (to 2026-10-21) holds 15335 more, kept in `errata/explor
 
 - **Misprint** at Definition 4.1, (24): the source says the factors are Z(t_j, x_j; t_(j+1), t_(j+1)); it should be Z(t_j, x_j; t_(j+1), x_(j+1)); affects nothing. Found by KPZUniversalityClassDictionary (#34902 at 31d1ce5, 2026-12-15, claude fable).
 - **Misprint** at Definition 4.1, (24), and at the display of §5.1, printed page 16: the source says the factors are Z(t_j, x_j; t_(j+1), t_(j+1)); it should be Z(t_j, x_j; t_(j+1), x_(j+1)); affects nothing. Found by KPZUniversalityClassDictionary (#34902 at 71ab6ae, 2026-12-15, claude fable).
+- **Misprint** at Definition 4.1, (24), and the display of §5.1: the source says each factor is Z(t_j, x_j; t_(j+1), t_(j+1)); it should be Z(t_j, x_j; t_(j+1), x_(j+1)); affects nothing; Source independence: 12 passages compared with 9 sources, none shared (longest run in common is the name of an equation, 7 words); largest share QRV2022, 25 of 178 locators; contents compared with QRV2022 (its sections 1–6: Skorokhod integral, Wick-ordered equations, randomized shifts, intersection local time, exponential moments): independent, only 5.3 and 7.2 draw on it and Layers 1–9 follow the two dependency chains 1 → 2, 3 → 4 and 5 → 6 → 7 → 8 → 9. Research link: the definitions are those in which Dauvergne–Ortmann–Virág (2022), Dauvergne (2025), Das–Dauvergne–Virág (2026), Aggarwal–Huang (2025, 2026), Quastel–Ramírez–Virág (2025), Barraquand–Corwin–Yang (2024) and Alberts–Khanin–Quastel (2014) state their main theorems; README "Downstream consumers" and the sources read. Found by KPZUniversalityClassDictionary (#35062 at 6835874, 2026-12-15, claude fable).
 
 ## AKY
 
@@ -2575,6 +2576,7 @@ The explorer's register (to 2026-10-21) holds 15335 more, kept in `errata/explor
 - **Misprint** at Definition 4.1, the display (SHE) for the boundary at x = L, printed p. 40: the source says the x-derivative of h at L equals ν times Z(t, 0); it should be the x-derivative of Z at L equals ν times Z(t, L), as in (101); affects nothing. Found by KPZUniversalityClassDictionary (#35062 at 6835874, 2026-12-15, claude fable).
 - **Misprint** at Definition 4.1, the display before (100): the source says the condition at x = L is on ∂_x h and equals νZ(t, 0); it should be ∂_x Z(t, x) at x = L equals νZ(t, L); affects nothing. Found by KPZUniversalityClassDictionary (#34902 at 31d1ce5, 2026-12-15, claude fable).
 - **Misprint** at Definition 4.1, the display before (100), printed page 40: the source says the condition at x = L is on ∂_x h and equals νZ(t, 0); it should be ∂_x Z(t, x) at x = L equals νZ(t, L); affects nothing. Found by KPZUniversalityClassDictionary (#34902 at 7256e88, 2026-12-15, claude fable).
+- **Misprint** at Definition 4.1, the display of the Robin stochastic heat equation: the source says the condition at x = L is on ∂ₓh and equals νZ(t, 0); it should be ∂ₓZ(t, x) at x = L equal to νZ(t, L); affects nothing. Found by KPZUniversalityClassDictionary (#35062 at 6835874, 2026-12-15, claude fable).
 
 ## BdFFU
 
@@ -7039,6 +7041,7 @@ The explorer's register (to 2026-10-21) holds 15335 more, kept in `errata/explor
 
 ## Dau2023
 
+- **Misprint** at Lemma 2.2, item 4 (printed p. 14): the source says the skew correction is s⁻¹[(x − y)² − (x − y − sc)²]; it should be s⁻¹[(x − y − sc)² − (x − y)²], as in DOV Lemma 10.2 item 4 and as the one-point law requires; affects nothing. Found by KPZUniversalityClassDictionary (#35062 at 6835874, 2026-12-15, claude fable).
 - **Misprint** at Lemma 2.2, item 4, printed p. 14: the source says the skew correction is s⁻¹ times (x − y)² minus (x − y − sc)²; it should be the opposite difference, as in DOV Lemma 10.2 item 4, so that one-point laws match; affects a stated result. Found by KPZUniversalityClassDictionary (#35062 at 5caf7ec, 2026-12-15, claude fable).
 - **Misprint** at Lemma 2.2, item 4, printed page 14: the source says the skew correction is s⁻¹[(x − y)² − (x − y − sc)²]; it should be s⁻¹[(x − y − sc)² − (x − y)²], as in DOV Lemma 10.2; affects nothing. Found by KPZUniversalityClassDictionary (#34902 at 7256e88, 2026-12-15, claude fable).
 
