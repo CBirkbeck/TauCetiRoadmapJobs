@@ -124,7 +124,7 @@ forward flow-out of `∂X₀`. It is the finite-type notion of GPS20 §2.2 and H
 **Checks.**
 - `ℂⁿ` with `λ = ½ Σ (x_j dy_j − y_j dx_j)` has `φ_t(z) = e^(t/2) z`, `X₀` the closed unit ball and
   skeleton `{0}` (GPS20 Example 2.2). This uses Tau Ceti's
-  `TauCeti.isLiouvilleCompletion_closedBall`.
+  `TauCeti.SymplecticForm.isLiouvilleCompletion_closedBall`.
 - For `Q` closed, `T*Q` with `p dq` has `φ_t(q, p) = (q, e^t p)`, `X₀` a codisc bundle and skeleton
   the zero section (GPS20 Example 2.3).
 - `T*ℝ` is not a Liouville manifold. Its zero section is fixed by the flow and not compact, so no
@@ -138,7 +138,7 @@ forward flow-out of `∂X₀`. It is the finite-type notion of GPS20 §2.2 and H
 
 *Needs:* Tau Ceti `TauCeti.IsLiouvilleDomain`, `TauCeti.IsLiouvilleCompletion`,
 `TauCeti.IsLiouvilleCompletion.existsUnique_flowOf_eq`, `TauCeti.IsLiouvilleVectorField`,
-`TauCeti.isLiouvilleCompletion_closedBall`, `TauCeti.flowOf`; DGFloer §6.2.
+`TauCeti.SymplecticForm.isLiouvilleCompletion_closedBall`, `TauCeti.flowOf`; DGFloer §6.2.
 
 ### 1.2 The ideal contact boundary and cylindrical objects
 
@@ -190,7 +190,8 @@ This section states the general notion and the comparison. Prove:
 - `Z I = α I` outside a compact set implies `I ∘ φ_t = e^(αt) I` there, by solving the linear
   equation along each trajectory.
 
-*Needs:* §§1.1–1.2; DGFloer §6.0; ContactGeometry §2.2; Tau Ceti `TauCeti.IsLinearAtInfinity`,
+*Needs:* §§1.1–1.2, and §3.1 only for the sectors named in the first sentence; DGFloer §6.0;
+ContactGeometry §2.2; Tau Ceti `TauCeti.IsLinearAtInfinity`,
 `TauCeti.liouvilleRadialCoordinate`, `TauCeti.SmoothTwoForm.hamiltonianVectorField`.
 
 ### 1.4 Positive isotopies at infinity
@@ -287,7 +288,7 @@ inequality above holds for some `δ > 0`. The skeleton is `liouvilleSkeleton Z` 
 Mathlib's Riemannian metrics are families of inner products with no continuity condition. For a
 family chosen point by point the inequality says little: wherever `dφ(Z) > 0`, the inner product for
 which `Z` is the gradient of `φ` gives `|Z|² = |dφ|² = dφ(Z)`, so `δ = ½` works (fourth Check
-below). The first statement below holds for every metric; the second and third use that
+below). The first three statements below hold for every metric; the last two use that
 the zeros of `Z` are hyperbolic, which follows from the inequality for a continuous metric, and so
 assume one (Mathlib's `IsContinuousRiemannianBundle`). A smooth metric, HS26's, is continuous.
 
@@ -436,12 +437,13 @@ convention the condition says that `X_I` points outward; in this roadmap's conve
 leaves are the characteristic lines: the symplectic reduction `(∂X)/C` of GPS20 Definition 2.10,
 named the symplectic boundary in GPS24a §1.1 and §12.3 (after Example 12.16). The boundary is exact
 when `λ|_(∂X)` is pulled back from `λ_F` up to `d` of a compactly supported function (GPS20
-Definition 2.10). An **open Liouville sector** is
-a pair `(X, ∂∞X)` of an exact symplectic manifold and a contact manifold, both without boundary,
-with a germ at infinity of an embedding of the symplectization of `∂∞X` into `X` respecting the
-Liouville forms, that is exhausted by Liouville sectors: every subset of `X` that, outside a compact
-set, is the cone over a compact subset of `∂∞X` lies in a Liouville sector `X₀ ⊆ X` with
-`∂∞X₀ ⊆ ∂∞X` (GPS20 Remark 2.8). Examples: `T*M` for every manifold `M` without boundary, exhausted
+Definition 2.10). **Open Liouville sectors** (GPS20 Remark 2.8) are
+the boundaryless spaces that Liouville sectors fill out. The data are an exact symplectic manifold
+`X` and a contact manifold `∂∞X`, neither with boundary, and an identification near infinity, kept
+only as a germ there and matching the Liouville forms, of the positive end of the symplectization
+of `∂∞X` with an open subset of `X`. The condition is: whenever `A ⊆ X` agrees, off some compact
+set, with the conical set swept out by a compact `K ⊆ ∂∞X`, some Liouville sector `X₀ ⊆ X` with
+`∂∞X₀ ⊆ ∂∞X` contains `A`. Examples: `T*M` for every manifold `M` without boundary, exhausted
 by the `T*M₀` for compact codimension-`0` submanifolds-with-boundary `M₀ ⊆ M`; the interior of a
 Liouville sector (GPS20 Remark 2.8); and a Liouville manifold, which is itself a sector containing
 every such subset.
@@ -464,7 +466,8 @@ Prove:
   `T*[0, 1]`, with `ω = dp ∧ dq`, the inward normal is `∂_q`, and `ω(∂_q, −∂_p) = 1` orients `C` by
   `−∂_p`. The lift `p` of the inward field `∂_q` has `d p(−∂_p) = −1`, so it is not a defining
   function; the lift `−p` of the outward field is a `1`-defining function, since `Z(−p) = −p`.
-  "The lift of a vector field transverse to `∂Q`" fixes `I` only up to sign.
+  "The lift of a vector field transverse to `∂Q`" fixes `I` only up to a sign on each component of
+  `∂Q`: the lift of `∂_q` is `p`, a defining function near `q = 1` but not near `q = 0`.
 - `T*[0, ∞)` is not a Liouville manifold-with-boundary: its zero section is fixed by `Z` and not
   compact, as in §1.1 (GPS20 Example 2.3).
 - A sector whose Liouville field is not complete. On `ℂ_(Re≥0)` take `λ = ½(x dy − y dx) + dg`, with
@@ -518,15 +521,26 @@ mutually transverse with coisotropic intersections (GPS24a Lemmas 12.1, 12.4, wh
 gives a sector (GPS24a Remark 12.15, GPS20 Remark 2.12). GPS24a Definition 12.2 asks for `α = 1`
 ("linear near infinity"). The common exponent `α` is this roadmap's extension, which the first Check
 below uses, since `y_j` is `½`-linear. Prove:
-- For one hypersurface, the condition is that of §3.1 up to the sign of `I₁`.
+- For one hypersurface `H₁ = ∂X`, the condition is that of §3.1 up to a locally constant sign: if
+  `I₁` is as above, then `dI₁(C)` has constant sign on each connected component of `∂X`, with `C`
+  oriented as in §3.1, and `εI₁|_(∂X)` is an `α`-defining function, where `ε = ±1` records that
+  sign on each component. So `∂X` is sectorial exactly when `X` is a Liouville sector (GPS24a
+  Example 12.5).
 
 **Checks.**
+- The sign is local, not global, when `∂X` is disconnected. On `T*[0, 1]` with `ω = dp ∧ dq` and
+  `Z = p ∂_p` (§3.1, second Check), take `H₁ = ∂X` and `I₁ = p`, so `Z I₁ = I₁`. Near `q = 0`,
+  `C = −∂_p` and `dI₁(C) = −1`. Near `q = 1` the inward normal is `−∂_q`, and
+  `(dp ∧ dq)(−∂_q, ∂_p) = 1` orients `C` by `+∂_p`, so `dI₁(C) = +1`. Neither `p` nor `−p` is a
+  defining function; `ε = −1` near `q = 0` and `ε = +1` near `q = 1` give `εp`, the lift of the
+  outward field.
 - `ℂ_(Re≥0) × ℂ_(Re≥0)` with radial forms: `C₁ = ∂_(y₁)` and `C₂ = ∂_(y₂)` are `ω`-orthogonal,
   `I_j = y_j` are `½`-linear, `dI₁(C₂) = 0`, and `{y₁, y₂} = 0`. So it is a sector with corners.
 - Remark 12.3 is a scope warning: the space of tuples `(I_i)` is not known to be connected, so
   a construction must record its choice of tuple.
 
-*Needs:* §3.1; Mathlib manifolds with corners (`ModelWithCorners`).
+*Needs:* §3.1, and §6.8 only for the remark on the wrapped category of a sector with corners;
+Mathlib manifolds with corners (`ModelWithCorners`).
 
 ### 3.4 Products of Liouville sectors and stabilization
 
@@ -788,7 +802,7 @@ Prove:
 - `π₁(U/O) = ℤ`, detected by `det² : U(n)/O(n) → U(1)`, whose degree on a loop of Lagrangian
   subspaces is its Maslov index (§5.1), and `π₂(U/O) = ℤ/2`. So `det²` identifies `τ_(≤1)(U/O)`
   with `K(ℤ, 1)`, and `τ_(≤2)(U/O)` is an extension of `K(ℤ, 1)` by `K(ℤ/2, 2)` (CKNS §3, before
-  Definition 3.5, and the proof of Lemma 3.9).
+  and after Definition 3.5, and the proof of Lemma 3.9; Lemma A.1, which displays the extension).
 - For a fibre sequence `P → Q → R`, a null-homotopy of a composite `X → Q → R` is the same as a lift
   of `X → Q` to `P` (CKNS §3, before Example 3.3). Hence, for `E` of complex rank `n` classified by
   `X → BU`, a null-homotopy of `X → BU → B(U/O)` is a lift of that map to `BO` over `BU`. A stable
@@ -985,11 +999,13 @@ Proposition 3.39).
 Let `p ∈ 𝔣` be a point near which `𝔣` is a Legendrian `Λ`. In a contact Darboux chart in which `Λ`
 is flat, the **Legendrian linking sphere** `S_p` is the small Legendrian `(n−1)`-sphere linking `Λ`
 once (GPS24a §5.3, Figure 8). The **linking disk** `D_p` is the cylindrical exact Lagrangian disc in
-the symplectization that fills `S_p` (GPS24a Figure 9). Equivalently, for any `0 ≤ ℓ < n`, attach to
-`(Y, Λ)` near `p` a cancelling pair of coupled `(ℓ, ℓ)` and `(ℓ + 1, ℓ + 1)` handles (§2.2); at
-either handle, the Lagrangian through its zero that is transverse to `Λ` and on which the function
-has a critical point of index `0` is a properly embedded `ℝⁿ` in the symplectization, and it is
-`D_p` (GPS24a §5.3, after Figure 9). It is a brane of `(X, 𝔣)`. Cited
+the symplectization that fills `S_p` (GPS24a Figure 9). Equivalently (GPS24a §5.3, after Figure 9),
+`D_p` is the Lagrangian copy of `ℝⁿ`, properly embedded in the symplectization, that a cancelling
+pair of handles produces near `p`. Fix `0 ≤ ℓ < n` and introduce on `(Y, Λ)` near `p` coupled
+handles of indices `(ℓ, ℓ)` and `(ℓ + 1, ℓ + 1)` (§2.2) that cancel each other. At the zero of
+either handle, take a Lagrangian transverse to `Λ` to which the handle's Morse function restricts
+with a nondegenerate local minimum there. Neither `ℓ` nor the choice of handle matters. `D_p` is a
+brane of `(X, 𝔣)`. Cited
 facts, not targets: independence of choices up to isotopy (GPS24a §5.3); the wrapping exact
 triangle (GPS24a Theorem 1.10); stop removal as localization at linking disks (GPS24a Theorem 1.20);
 generation by cocores and linking disks (GPS24a Theorem 1.13).
@@ -1463,10 +1479,11 @@ The 1-categorical stack of Gui23 Definition 10.1.1 is the homotopy-category shad
 - If `SS(F) ∩ Ω = ∅`, the image of `F` in `μsh^pre(Ω)` is zero.
 - For `Ω` a small conic neighbourhood of `p`, the stalk `Sh(M)/{F : p ∉ SS(F)}` has
   `H⁰ Hom(F, G) = H⁰ μhom(F, G)_p` (Gui23 Theorem 1.3.8; KS90 Theorem 6.1.2, uncertified; cited).
-- Stalks in `Pr^L` do not detect equivalences, which is why the sheafification is taken in `Cat∞`.
-  For the sheaf `U ↦ Sh(U)` on `M`, the `Pr^L` stalk at `x` consists of skyscrapers at `x`. The
-  morphism to `U ↦ Sh(U^δ)`, where `U^δ` is `U` with the discrete topology, induced by pullback
-  along `M^δ → M`, is therefore an isomorphism on `Pr^L` stalks. On global sections it is the
+- Stalks in `Pr^L` do not detect equivalences, the reason NS20 Remark 6.1 gives for sheafifying in
+  `Cat∞` rather than in `Pr^L`. For the sheaf `U ↦ Sh(U)` on `M`, the `Pr^L` stalk at `x` consists
+  of skyscrapers at `x`. The morphism to `U ↦ Sh(U^δ)`, where `U^δ` is `U` with the discrete
+  topology, induced by pullback along `M^δ → M`, is therefore an isomorphism on `Pr^L` stalks. On
+  global sections it is the
   functor `Sh(M) → ∏_(x∈M) Sh(pt)` taking all stalks, which is not an equivalence for `M = ℝ`
   (NS20 Remark 6.1).
 
@@ -1627,22 +1644,24 @@ EtaleDualityAndPerverseSheaves §2.1.
 
 ## Downstream consumers
 
-The research theorems that this vocabulary serves belong to roadmaps that consume it:
+The research theorems that this vocabulary serves belong to research roadmaps that would consume
+it; no roadmap of the repository states them:
 - a roadmap on the microlocal Morse theory of wrapped Fukaya categories (GPS24b Theorem 1.1, the
   equivalence `Perf W(T*M, Λ)^op ≃ Sh_Λ(M)^c` for a real-analytic `M` and a subanalytic closed
-  isotropic `Λ ⊆ S*M`) consumes Layers 1–6 and 9–10, with §6.8 for `W(T*M, Λ)` when `M` is not
+  isotropic `Λ ⊆ S*M`) would consume Layers 1–6 and 9–10, with §6.8 for `W(T*M, Λ)` when `M` is not
   compact, DGAInfinity §5.5 for `Perf` and EnhancedDerivedSheaves E0.8 for compact objects; its
   hypothesis that `Λ` be subanalytic lies outside this roadmap (Scope and ownership, below);
-- a roadmap on sectorial descent (GPS24a Theorems 1.5, 1.10, 1.13, 1.20 and 1.35) consumes
+- a roadmap on sectorial descent (GPS24a Theorems 1.5, 1.10, 1.13, 1.20 and 1.35) would consume
   Layers 1–8;
-- a roadmap on deformation quantization and perverse sheaves consumes §§10.1–10.4: GS26 §1 and
+- a roadmap on deformation quantization and perverse sheaves would consume §§10.1–10.4: GS26 §1 and
   §8.3 use the microsheaves of the complex symplectization and the perverse microsheaves of a
   complex contact manifold, as a sheaf of abelian categories, in the sense of this roadmap;
-- a roadmap on the contact Hofer norm consumes §§1.1–1.2, 2.1, 2.3, 3.4 and 4.3, for Weinstein
+- a roadmap on the contact Hofer norm would consume §§1.1–1.2, 2.1, 2.3, 3.4 and 4.3, for Weinstein
   manifolds, open books and stabilizations `W × ℂ` (HS26 §§1, 2.3–2.4);
-- a roadmap on sheaf quantization of Weinstein manifolds (NS20 Theorem 1.3) consumes §§10.1–10.2.
+- a roadmap on sheaf quantization of Weinstein manifolds (NS20 Theorem 1.3) would consume
+  §§10.1–10.2.
 
-No other roadmap consumes these sections.
+No roadmap of the repository consumes these sections.
 
 ## Scope and ownership
 
@@ -1712,7 +1731,7 @@ groupoid-valued prestacks only.
 Subanalytic geometry is outside this roadmap. GPS24b Theorem 1.1 asks for a real-analytic `M` and a
 subanalytic `Λ`, and no roadmap states subanalytic subsets of a real-analytic manifold:
 RealAnalyticGeometry treats semianalytic sets and leaves subanalytic ones out of its scope. The
-roadmap that states that theorem owns them.
+roadmap that states that theorem would own them.
 
 Cited remarks, never targets: the existence of the Floer operations (GPS20 Proposition 3.19;
 GPS24a §2.5); independence of `W(X, 𝔣)` from its choices (GPS20 Proposition 3.39), and agreement of
@@ -1723,7 +1742,7 @@ localization (GPS24a Theorem 1.20); sectorial descent (GPS24a Theorem 1.35); the
 microstalk from the test function (KS90 Proposition 7.5.3; Gui23 Proposition 1.4.1); the comparison
 of the two strands (GPS24b Theorem 1.1); sheaf quantization (NS20 Theorems 1.1 and 1.3); and the
 perverse t-structure and its local identification (CKNS Theorems 6.11, 6.13 and 6.17). Each belongs
-to a consuming research roadmap.
+to one of the research roadmaps named under Downstream consumers, above.
 
 ## Exact supplier contracts
 
@@ -1759,8 +1778,9 @@ to a consuming research roadmap.
 - `TauCeti.IsLiouvilleCompletion`, `TauCeti.IsLiouvilleCompletion.existsUnique_flowOf_eq`
   (`Liouville/Completion.lean`): a complete Liouville field every trajectory of which enters the
   domain, and the cylindrical-end decomposition (§1.1).
-- `TauCeti.isLiouvilleCompletion_closedBall` (`Liouville/Ball.lean`): `ℂⁿ` is the completion of
-  the closed ball (§1.1).
+- `TauCeti.SymplecticForm.isLiouvilleCompletion_closedBall` (`Liouville/Ball.lean`): for a
+  symplectic form on a real vector space and a positive radius, the space is the completion of the
+  closed ball, so `ℂⁿ` is the completion of its closed unit ball (§1.1).
 - `TauCeti.IsLiouvilleVectorField` (`Liouville/VectorField/Basic.lean`) and
   `TauCeti.IsContactType` (`Liouville/ContactType.lean`) (§§1.1–1.2).
 - `TauCeti.IsLinearAtInfinity`, `TauCeti.liouvilleRadialCoordinate`
@@ -1901,13 +1921,16 @@ pushforward) and E2.10 (sheaves of ∞-categories and their sheafification). Use
 §§9.1, 10.1. Downstream consumers, above, also names E0.8 (`κ`-compact objects, with `κ = ω`) for
 the compact objects of GPS24b Theorem 1.1.
 
-Assumed of E2.10, the section at the end of EnhancedDerivedSheaves Layer E2: on a small site,
-`Cat∞`-valued sheaves (the value on an object is the limit of the values over each covering sieve)
-form a full subcategory of `Cat∞`-valued presheaves whose inclusion has a left adjoint,
-sheafification; on the open sets of a topological space the unit induces equivalences on stalks,
-and when sheaves of spaces are hypercomplete, in particular on a manifold, stalks detect
-equivalences of `Cat∞`-valued sheaves (NS20 Remark 6.1). §10.1 sheafifies `μsh^pre` on the open
-sets of `T*M` with it.
+Assumed of E2.10, the section at the end of EnhancedDerivedSheaves Layer E2: `Cat∞` is presentable,
+by HTT Proposition A.3.7.6 (printed p. 911) applied to the marked categorical model of
+GeneralizedCohomology §2.11, and so is `Fun(Cᵒᵖ, Cat∞)` for a small C (HTT Proposition 5.5.3.6,
+printed p. 467); on a small site, `Cat∞`-valued sheaves (the value on an object is the limit of the
+values over each covering sieve) form a full subcategory of `Cat∞`-valued presheaves whose inclusion
+has a left adjoint, sheafification; on the open sets of a topological space the stalk at a point is
+left adjoint to the skyscraper functor, skyscrapers are sheaves, and the unit of sheafification
+induces equivalences on stalks. §10.1 sheafifies `μsh^pre` on the open sets of `T*M` with it, and
+§10.3 takes stalks of `μsh`. No target here uses a criterion by which stalks detect equivalences of
+`Cat∞`-valued sheaves.
 
 ### From TauCetiRoadmap.TopologicalSheafCohomology
 
@@ -1967,3 +1990,5 @@ and `U(r)`, with zeroth spaces compared with `ℤ × BO` and `ℤ × BU`). Used 
   arXiv:1205.6072.
 - [KS90] M. Kashiwara, P. Schapira, *Sheaves on manifolds*, Grundlehren Math. Wiss. 292, Springer
   (1990).
+- [HTT] J. Lurie, *Higher Topos Theory*, Ann. of Math. Stud. 170, Princeton University Press
+  (2009); author PDF of 9 April 2017, <https://www.math.ias.edu/~lurie/papers/HTT.pdf>.

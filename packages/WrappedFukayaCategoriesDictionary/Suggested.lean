@@ -37,9 +37,13 @@ Not statable at the pins:
 
 * The conclusion of README §2.1 that the skeleton is mostly Lagrangian, as a predicate (README
   §1.5): the predicate quantifies over an auxiliary second-countable manifold of dimension `< n`
-  and over a Lagrangian submanifold of an open complement, each with its own manifold structure,
-  and Mathlib has no bundled type of manifolds over which to quantify. Its substantive part, the
-  closedness of the subcritical union and the isotropic parametrizations, is stated.
+  with a smooth map into the ambient manifold, and over a Lagrangian submanifold of an open
+  complement. The pins do not give a subset its induced manifold structure (their submanifold
+  notions are embeddings of a separate manifold, or subset predicates without an induced
+  structure), so the predicate would be an existential over a type with its charted-space and
+  manifold instances, a model of smaller dimension, and a second such structure with an embedding
+  into the complement: a long ad hoc encoding, which this file does not write. Its substantive
+  part, the closedness of the subcritical union and the isotropic parametrizations, is stated.
 * The microstalk statements of README §9.5 (the microstalk of a sheaf at a point of the zero section,
   computed with a positive definite quadratic test function, is its stalk) and everything built on
   microsupport (README §§9.1–9.3, Layer 10): they need the unbounded derived category of sheaves of
