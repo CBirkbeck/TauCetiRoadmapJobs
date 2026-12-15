@@ -1,0 +1,28 @@
+{
+ "review": {
+  "status": "accepted",
+  "reviewer": "independent-review-PRREVIEW-ShimuraCompactifications~22",
+  "head": "c7f9a4f42010cc49cbb03e7dbe3b4cf1a8eab887",
+  "pr": 6292,
+  "folder": "ShimuraCompactifications",
+  "date": "2026-12-15",
+  "findings": 0,
+  "blocking": 0,
+  "corrections": 4,
+  "format_notes": 1,
+  "notes": "review of the change against main: 550 changed lines since c50442c. Checked the new Layer 9 (9.1-9.6) in full: every Check recomputed (Kummer 1-motive, elliptic curve with a point, rank-two torus, Tate curve, sign conventions against AbelianSchemesAndArithmeticModuli A5.2-A5.3 and Tau Ceti's IsPolarization), 12 [Deligne] locators read at their printed pages, 13 Tau Ceti declarations opened at the pin, 34 supplier section citations resolved; the changed 7.33 and 8.53; of the seeded sample, 9.5 and 8.53 fall in the change. Layer record kept (9 layers at the merge base, Layer 9 new). Automatic checks all passed; depcheck 29 roadmaps, 133 edges, 0 problems; Suggested.lean unchanged, sorry the only warning. The previous review's small correction (A1.6a in Layer 7's Dependencies and the contracts) is not repaired and is C01. 9.6 (b2)-(b4) have no source locator and were not compared with a published text (flagged to the human reviewers).",
+  "text": "2b7ae1d8de708899",
+  "supplier_gaps": "add",
+  "carried": {
+   "from": "c7f9a4f42010cc49cbb03e7dbe3b4cf1a8eab887",
+   "head": "ce2f61af3dfcac7d1227d58b270b2a8d320dc0ea",
+   "findings": 4,
+   "lines": 21,
+   "folders": [
+    "ShimuraCompactifications"
+   ],
+   "corrections": true,
+   "onto": "de41e7e2c418fe401a0e7dfba663cf4ed1f77a36"
+  }
+ }
+}
