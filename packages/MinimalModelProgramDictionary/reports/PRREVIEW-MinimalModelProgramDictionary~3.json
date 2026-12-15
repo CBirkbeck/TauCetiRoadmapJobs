@@ -1,0 +1,17 @@
+{
+ "review": {
+  "status": "accepted",
+  "reviewer": "independent-review-PRREVIEW-MinimalModelProgramDictionary~3",
+  "head": "4bd8ed627a9df54262cf7dad8d9339a97de47955",
+  "pr": 6482,
+  "folder": "MinimalModelProgramDictionary",
+  "date": "2026-12-15",
+  "findings": 0,
+  "blocking": 0,
+  "corrections": 0,
+  "format_notes": 0,
+  "notes": "incremental re-review of 71 changed lines since a34d2ff. Checked: R01 (9.3 (c1) properness) repaired against KOL23 Definition 3.40, 6.11, 6.15, 6.21; C01-C05, N01, N02 repaired (Needs of 0.1, 1.1, 2.1, 2.3; AAB25 Remark 3.34 and Proposition 3.36 read; 8.1 Check; 3.2 crepant dlt modification; 6.3 locator; description). Seeded sample checked where it falls in the changed passages (2.1, 8.1, 9.3). Cross-roadmap citations of the changed sections resolved on main and at the open head of AlgebraicFoliations. Automatic checks all passed; depcheck 0 problems; Suggested.lean (unchanged) elaborates with sorry the only warning. Title and description agree with the head. Two ownership questions left for the human reviewers.",
+  "text": "493776243f4abd98",
+  "supplier_gaps": "add"
+ }
+}
