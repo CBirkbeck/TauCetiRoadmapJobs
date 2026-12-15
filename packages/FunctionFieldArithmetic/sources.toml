@@ -453,3 +453,21 @@ locator = "§4.3.3, pp. 25–28; equation (4), p. 22; §8.1 (Witt's algebraic pr
 licence_class = "none"
 status = "waived"
 resolution = "https://github.com/TauCetiProject/TauCetiRoadmapJobs/issues/215#issuecomment-6326740318"
+
+[[source]]
+id = "bcpw"
+authors = "W. Dale Brownawell, Chieh-Yu Chang, Matthew A. Papanikolas, Fu-Tsun Wei"
+title = "Function Field Analogue of Shimura's Conjecture on Period Symbols"
+year = 2022
+arxiv = "2203.09131v2"
+locator_scheme = "theorem"
+locator = "Definition 3.1.1; Remark 3.1.2 (1); Definition 3.3.2"
+url = "https://arxiv.org/abs/2203.09131v2"
+fetched_from = "https://arxiv.org/pdf/2203.09131v2"
+fetched_at = "2026-12-15T02:23:46Z"
+sha256 = "9cfb17f188bbc5006e59e55f39cc08e3d0a898906c6b935c54989fe3167c49da"
+licence_class = "open-repository"
+status = "certified"
+accessed = "2026-12-15"
+version_note = "arXiv v2"
+cited_for = ["1.3"]
