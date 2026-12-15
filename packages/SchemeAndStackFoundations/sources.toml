@@ -565,3 +565,21 @@ status = "certified"
 accessed = "2026-12-10"
 version_note = "arXiv v2, the retyped edition; printed page = PDF page minus 16 (Proposition 7.8 is on printed page 174)."
 cited_for = ["1.26"]
+
+[[source]]
+id = "aglr"
+authors = "Johannes Anschütz, Ian Gleason, João Lourenço, Timo Richarz"
+title = "On the $p$-adic theory of local models"
+year = 2022
+arxiv = "2201.01234v2"
+locator_scheme = "theorem"
+locator = "Definition 2.12"
+url = "https://arxiv.org/abs/2201.01234v2"
+fetched_from = "https://arxiv.org/pdf/2201.01234v2"
+fetched_at = "2026-12-15T22:40:31Z"
+sha256 = "4fa96d9e2c774f1d943b3dcdcc548db5562ec9f56a6a2b746efadaa16ee5461e"
+licence_class = "open-repository"
+status = "certified"
+accessed = "2026-12-15"
+version_note = "arXiv v2"
+cited_for = ["0.34"]
