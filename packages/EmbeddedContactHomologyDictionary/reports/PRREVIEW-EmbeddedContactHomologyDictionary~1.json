@@ -1,0 +1,33 @@
+{
+ "review": {
+  "status": "needs_changes",
+  "reviewer": "independent-review-PRREVIEW-EmbeddedContactHomologyDictionary~1",
+  "head": "f236594d3697089495fba35e0fcfc551991cd150",
+  "pr": 6433,
+  "folder": "EmbeddedContactHomologyDictionary",
+  "date": "2026-12-15",
+  "findings": 2,
+  "blocking": 2,
+  "corrections": 1,
+  "format_notes": 1,
+  "notes": "Sample: the 15 seeded targets (1.1, 1.2, 1.4, 1.5, 2.1, 2.2, 3.1, 4.1, 5.1, 5.2, 5.3, 7.1, 7.2, 8.1, 8.2), the Suggested.lean headline, and the supplier addition SurfacesInFourManifolds 5.4. About 130 source locators were checked in 12 sources (Hut09, HutLN, Hut02, HS05, HS06, HT07, LT12, CGHS, CGH0-CGH3), and the sign and index witnesses were recomputed. All 94 library names resolve at the pins. 23 supplier citations resolve on main or in this pull request. Suggested.lean elaborates with a single sorry warning and exit status 0. The dependency check reports 0 problems over 30 roadmaps and 120 edges. No other roadmap owns ECH or PFH objects. The PR text matches the head. The copyright overlap scan found only bibliography titles. Blocking: R01, a false Check in the new SurfacesInFourManifolds 5.4 (disjoint Hopf discs); R02, the weights of delta(C) misattributed to the HeegaardFloer 4.6e branch intersection multiplicities in 4.1 and the supplier contract.",
+  "text": "0477b5b3b8073fd8",
+  "supplier_gaps": "add",
+  "deferred": [
+   {
+    "id": "D01",
+    "severity": "P2",
+    "title": "The new Check \"Orientation of products\" in SurfacesInFourManifolds §5.4 asks for disjoint discs that must intersect",
+    "where": "TauCetiRoadmap/SurfacesInFourManifolds/README.md, §5.4 Check \"Orientation of products\"",
+    "raised": "PRREVIEW-EmbeddedContactHomologyDictionary~1"
+   },
+   {
+    "id": "D02",
+    "severity": "",
+    "title": "N01: In SurfacesInFourManifolds, the Layer 5 `### Dependencies` should also name CharacteristicClasses 2.4 and AlgebraicTopology 6.4, which the *Needs:* line of the new §5.4 names.",
+    "where": "TauCetiRoadmap/SurfacesInFourManifolds/README.md, Layer 5 Dependencies and Downstream consumers",
+    "raised": "PRREVIEW-EmbeddedContactHomologyDictionary~1"
+   }
+  ]
+ }
+}
