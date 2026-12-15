@@ -288,9 +288,9 @@ family `{2, 3}`; the Baumslag–Solitar group `BS(1, 2)`; the free group on two 
 
 1.1 uses Mathlib's pseudometric spaces. 1.2 uses 1.1. 1.3 uses 1.2 and Tau Ceti's geodesic
 segments. 1.4 uses 1.1, 1.2, Mathlib's generating families, word length, Cayley graphs and graph
-distance, and Tau Ceti's connectivity of Cayley graphs (GraphSymmetryAndCayleyGraphs 3.1). 1.5
-uses 1.4, Mathlib's ends and Tau Ceti's local finiteness instance for Cayley graphs
-(`TauCeti.fintypeNeighborSetMulCayley`).
+distance, and Tau Ceti's connectivity of Cayley graphs (GraphSymmetryAndCayleyGraphs 3.1); its
+Baumslag–Solitar Check uses 1.3. 1.5 uses 1.4, Mathlib's ends and Tau Ceti's local finiteness
+instance for Cayley graphs (`TauCeti.fintypeNeighborSetMulCayley`).
 
 ## Layer 2: Cocompact and geometric actions
 
@@ -946,7 +946,7 @@ Let `G` be a group and `𝒫` a set of subgroups.
   peripheral subgroups form `𝒫`.
 
 Bow12's clause (4), finite generation of the members of `𝒫`, is a separate predicate in each form.
-*Needs:* 3.1, 5.4, 6.1; Mathlib `SimpleGraph.dist`, `MulAction.stabilizer`.
+*Needs:* 1.4, 3.1, 4.1, 5.4, 6.1; Mathlib `SimpleGraph.dist`, `MulAction.stabilizer`.
 
 API, proved here:
 
@@ -998,8 +998,8 @@ coned-off Cayley graph of `ℤ²` relative to a line.
 
 ### Dependencies
 
-6.1 uses Mathlib's cycles. 6.2 uses 3.1, 5.4 and 6.1; its API and Checks use 1.4, 4.1 and Tau
-Ceti's coned-off Cayley graphs.
+6.1 uses Mathlib's cycles. 6.2 uses 1.4, 3.1, 4.1, 5.4 and 6.1; its Checks use Tau Ceti's
+coned-off Cayley graphs.
 
 ## Layer 7: Finite propagation
 
