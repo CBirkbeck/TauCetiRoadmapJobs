@@ -1,0 +1,17 @@
+{
+ "review": {
+  "status": "needs_changes",
+  "reviewer": "independent-review-PRREVIEW-CrystallineCohomologyPartII~5",
+  "head": "39a3c854459f5c512f9a14e8522c4a37ec900cbf",
+  "pr": 6510,
+  "folder": "CrystallineCohomologyPartII",
+  "date": "2026-12-15",
+  "findings": 1,
+  "blocking": 1,
+  "corrections": 3,
+  "format_notes": 1,
+  "notes": "review of the change against main: 56 changed lines since d31cf75. Checked the new §4.7 against Gro85 at all 25 locators (three pages rendered), its nine supplier citations (MotivesAndAlgebraicCycles §§2.4, 2.9; CrystallineCohomology §§CR.3.2, CR.3.3, CR.3.6, CR.4.7, CR.4.8; SchemeAndStackFoundations §§5.4, 5.7) and the changed bookkeeping lines. One P2 finding: the multiplicativity of the map from logarithmic Hodge–Witt to crystalline cohomology, and with it the comparison of Chern and cycle classes, depends on a sign convention for the product that §4.7 does not fix (checked against Stacks (20.25.3.2) and §50.9). The seeded sample lies in untouched text. Automatic checks: one form check (brace syntax in §4.7, a format note) and four inherited supplier gaps (an untouched-text correction); dependency check 0 problems; lake env lean on Suggested.lean gives five sorry warnings only.",
+  "text": "8d2d725ccc318f70",
+  "supplier_gaps": "add"
+ }
+}
