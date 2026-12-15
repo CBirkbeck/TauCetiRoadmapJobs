@@ -19,7 +19,7 @@ licence_class = "open-repository"
 status = "certified"
 accessed = "2026-12-15"
 version_note = "arXiv v3 read; published in Publ. Math. IHÉS 131 (2020); locators follow the arXiv text read, and the published numbering was not compared"
-cited_for = ["Liouville manifolds, the examples C^n and T*Q, conventions (Conventions items 1-5; §1.1)", "functions alpha-linear at infinity and contact vector fields (§1.3)", "positive isotopies (§1.4)", "sutured domains, the normal form near a binding, Legendrian codisc hypersurfaces (§2.3)", "Liouville sectors, alpha-defining functions, symplectic boundary, open sectors, boundary normal form (§3.1)", "inclusions of sectors (§3.2)", "smoothing corners (§3.3)", "products of sectors (§3.4)", "convex completion and the wrong-weight non-example (§3.5)", "Sylvan stops; relative skeleton of sutured domains (§§4.1-4.2)", "Spin-type gradings (§5.2)", "Floer data, continuation elements, wrapping categories, localization, pushforward and the boundary condition on the inclusions it uses (§§6.2-6.7)", "wrapped categories of open Liouville sectors by decorated posets, and their agreement with §6.5 (§6.8)", "catches: T*[0,inf) is not a sector; the sign of the defining function on T*[0,1]; pulled-back defining functions are not linear"]
+cited_for = ["Liouville manifolds, the examples C^n and T*Q, conventions (Conventions items 1-5; §1.1)", "functions alpha-linear at infinity and contact vector fields (§1.3)", "positive isotopies (§1.4)", "sutured domains, the normal form near a binding, Legendrian codisc hypersurfaces (§2.3)", "Liouville sectors, alpha-defining functions, the symplectic reduction of Definition 2.10, open sectors, boundary normal form (§3.1)", "inclusions of sectors (§3.2)", "smoothing corners (§3.3)", "products of sectors (§3.4)", "convex completion and the wrong-weight non-example (§3.5)", "Sylvan stops; relative skeleton of sutured domains (§§4.1-4.2)", "Spin-type gradings (§5.2)", "Floer data, continuation elements, wrapping categories, localization, pushforward and the boundary condition on the inclusions it uses (§§6.2-6.7)", "wrapped categories of open Liouville sectors by decorated posets, and their agreement with §6.5 (§6.8)", "catches: T*[0,inf) is not a sector; the sign of the defining function on T*[0,1]; pulled-back defining functions are not linear"]
 
 [[source]]
 id = "GPS24a"
@@ -39,7 +39,7 @@ licence_class = "open-repository"
 status = "certified"
 accessed = "2026-12-15"
 version_note = "arXiv v4 read; published in J. Amer. Math. Soc. 37 (2024), no. 2 (doi from the filed target); locators follow the arXiv text read, and the published numbering was not compared"
-cited_for = ["mostly Legendrian and mostly Lagrangian subsets (§1.5)", "subcritical Weinstein manifolds; the core is mostly Lagrangian when critical cocores are properly embedded (§§2.1-2.2)", "standard and coupled Weinstein handles (§2.2)", "Liouville hypersurfaces and pairs (§2.3)", "sectorial hypersurfaces, sectors with corners, straightening, products, stabilization, completion with corners (§§3.3-3.5)", "stops, inclusions of stopped sectors, relative skeleton, product stops (§§4.1-4.3)", "A-infinity input order (Conventions item 5)", "branes, abstract Floer setups, continuation elements, wrapping, W(X, f), pushforward (§§6.1-6.5, 6.7)", "stopped open sectors; the wrapped category of the interior of a sector with corners (§§3.3, 6.8)", "linking disks (§6.6)", "A-infinity-functors with two entries, cylindrization and the Künneth functor (§7.1)", "Lefschetz fibrations as handle attachments, Fukaya-Seidel categories (§§8.1-8.2)", "cited remarks: Künneth embedding, wrapping exact triangle, generation, stop removal, sectorial descent (Scope and ownership; Downstream consumers)"]
+cited_for = ["mostly Legendrian and mostly Lagrangian subsets (§1.5)", "the name symplectic boundary for the symplectic reduction of a sector boundary (§3.1)", "subcritical Weinstein manifolds; the core is mostly Lagrangian when critical cocores are properly embedded (§§2.1-2.2)", "standard and coupled Weinstein handles (§2.2)", "Liouville hypersurfaces and pairs (§2.3)", "sectorial hypersurfaces, sectors with corners, straightening, products, stabilization, completion with corners (§§3.3-3.5)", "stops, inclusions of stopped sectors, relative skeleton, product stops (§§4.1-4.3)", "A-infinity input order (Conventions item 5)", "branes, abstract Floer setups, continuation elements, wrapping, W(X, f), pushforward (§§6.1-6.5, 6.7)", "stopped open sectors; the wrapped category of the interior of a sector with corners (§§3.3, 6.8)", "linking disks (§6.6)", "A-infinity-functors with two entries, cylindrization and the Künneth functor (§7.1)", "Lefschetz fibrations as handle attachments, Fukaya-Seidel categories (§§8.1-8.2)", "cited remarks: Künneth embedding, wrapping exact triangle, generation, stop removal, sectorial descent (Scope and ownership; Downstream consumers)"]
 
 [[source]]
 id = "GPS24b"
@@ -223,7 +223,7 @@ year = 2000
 venue = "European Congress of Mathematics, Vol. II (Barcelona, 2000), Progr. Math. 202, Birkhäuser (2001)"
 arxiv = "math/0007115v3"
 locator_scheme = "section"
-locator = "§(2a)-(2b); §(5b); §(6a)"
+locator = "§(2a)-(2b); §(3a); §(5b); §(6a)"
 url = "https://arxiv.org/abs/math/0007115v3"
 fetched_from = "https://arxiv.org/pdf/math/0007115v3"
 fetched_at = "2026-12-15T06:44:48Z"
@@ -232,7 +232,7 @@ licence_class = "open-repository"
 status = "certified"
 accessed = "2026-12-15"
 version_note = "arXiv v3 read; the published venue is not recorded by the sources service and was not checked"
-cited_for = ["exact Morse (Lefschetz) fibrations, vanishing cycles and thimbles (§8.1)", "directed A-infinity-categories, and the directed category of a distinguished basis of vanishing cycles over Z/2 (§8.2)"]
+cited_for = ["exact Morse (Lefschetz) fibrations, vanishing cycles and thimbles (§8.1)", "relative invariants over a compact surface with boundary, and gluing at marked boundary points, which removes them from the base (§8.1)", "directed A-infinity-categories, and the directed category of a distinguished basis of vanishing cycles over Z/2 (§8.2)"]
 
 [[source]]
 id = "Syl19"
