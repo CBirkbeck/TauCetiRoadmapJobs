@@ -250107,10 +250107,26 @@
    "reported": "2026-12-15",
    "reporter": "claude fable",
    "comment": "https://github.com/TauCetiProject/TauCetiRoadmapJobs/pull/35114#issuecomment-7734373221"
+  },
+  {
+   "kind": "misprint",
+   "source": "AKQ2014",
+   "locator": "Definition 4.1, (24), and the display of §5.1 (printed p. 16)",
+   "says": "each factor is Z(t_j, x_j; t_(j+1), t_(j+1))",
+   "should": "Z(t_j, x_j; t_(j+1), x_(j+1))",
+   "affects": "nothing",
+   "note": "Source independence: 12 passages compared with 8 sources (DDV, DOV, QRV, BCY, AH23, AKQ, ACQ, CS18), none copied, longest shared run ten words (N03); largest share QRV2022, 24 of 164 locators; contents compared with QRV2022 (its sections 1–7: introduction, Skorokhod integral, Wick-ordered equations, randomized shifts, intersection local time, exponential moments, proofs): independent, only 5.3 and 7.2 draw on its sections 2–3, and the layer order is forced by 1 → 2, 3 → 4 and 5 → 6 → 7 → 8 → 9. Research link: the definitions are those in which Corwin–Hammond (2014), Aggarwal–Huang (2025, 2026), Dauvergne–Ortmann–Virág (2022), Dauvergne (2025), Das–Dauvergne–Virág (2026), Quastel–Ramírez–Virág (2025), Barraquand–Corwin–Yang (2024) and Alberts–Khanin–Quastel (2014) state their main theorems; README \"Downstream consumers\" and the texts read",
+   "roadmap": "KPZUniversalityClassDictionary",
+   "job": "RT-KPZUniversalityClassDictionary~2a",
+   "board_pr": 35062,
+   "head": "80a3448",
+   "reported": "2026-12-15",
+   "reporter": "claude fable",
+   "comment": "https://github.com/TauCetiProject/TauCetiRoadmapJobs/pull/35062#issuecomment-7735120044"
   }
  ],
- "scanned_to": "2026-12-15T12:08:21Z",
- "updated": "2026-12-15T12:11:09Z",
+ "scanned_to": "2026-12-15T12:35:52Z",
+ "updated": "2026-12-15T12:36:37Z",
  "covered": [
   {
    "job": "ERRATA-TemperleyLieb",
