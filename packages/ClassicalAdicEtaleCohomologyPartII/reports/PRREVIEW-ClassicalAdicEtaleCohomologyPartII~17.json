@@ -1,0 +1,32 @@
+{
+ "review": {
+  "status": "accepted",
+  "reviewer": "independent-review-PRREVIEW-ClassicalAdicEtaleCohomologyPartII~17",
+  "head": "c60dbbb4226b6e6393b061b16e736719bb8aaf02",
+  "pr": 4629,
+  "folder": "ClassicalAdicEtaleCohomologyPartII",
+  "date": "2026-12-15",
+  "findings": 0,
+  "blocking": 0,
+  "corrections": 3,
+  "format_notes": 0,
+  "notes": "incremental re-review of 0 changed lines since cfadc92. Checked: the folder diff since cfadc92 (empty) and against the merge base (3 citation lines); the title and the whole description against the head (88 READMEs confirmed; no entry for this roadmap, C03); the 7 supplier citations of the changed Needs lines re-resolved at this head (AdicCoefficientsAndComparisons L2.4, L2.5 statements unchanged; two adversarial rows computed); suppliers changed since cfadc92 read at their diffs; automatic checks all passed; depcheck 0 problems; Suggested.lean elaborates with sorry as the only warning. The seeded sample lies wholly in untouched text and was not re-read. No previous R finding; C01-C03 carried.",
+  "text": "b179eea2d32a4072",
+  "supplier_gaps": "add",
+  "carried": {
+   "from": "c60dbbb4226b6e6393b061b16e736719bb8aaf02",
+   "head": "6448d12413ba0f522b1588d48d708144f60e78fc",
+   "findings": 3,
+   "lines": 140,
+   "folders": [
+    "ClassicalAdicEtaleCohomologyPartII"
+   ],
+   "corrections": true,
+   "onto": "5388ce72059587daf7503a6e17b9b0ce9dace0e2"
+  },
+  "rewrote": {
+   "from": "69ed7a429cce50d2",
+   "to": "4c842a802795243f"
+  }
+ }
+}
