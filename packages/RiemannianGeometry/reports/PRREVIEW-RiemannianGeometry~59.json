@@ -1,0 +1,25 @@
+{
+ "review": {
+  "status": "accepted",
+  "reviewer": "independent-review-PRREVIEW-RiemannianGeometry~59",
+  "head": "d311ad49566d6dcc395dda9de1746d47c2320d79",
+  "pr": 6212,
+  "folder": "RiemannianGeometry",
+  "date": "2026-12-15",
+  "findings": 0,
+  "blocking": 0,
+  "corrections": 2,
+  "format_notes": 1,
+  "notes": "review of the change against main: 1053 changed lines since 5fb24ec. Read every added or changed line of this folder's README (R4.10, R5a.4, R5a.5, R5d, R5e; edits to R4.9, R4.9.6a, R4.9.6b, R5b, R7.9, scope, contracts, references); both findings of the previous review are repaired (R5a.4 and R7.9 cite the Tau Ceti two-sidedness declarations, R4.9.6a consumes GeometricMeasureTheory 7.3 Charts). Adversarial table of 28 rows with computed values; 17 supplier citations resolved; 44 library names on added lines resolved at the pins, the nine TwoSided.lean statements read; 6 locators of girouard-polterovich-steklov checked against the text; the seeded sample (1.1-2.3) lies outside the changed passages. Automatic checks all passed; depcheck 0 problems; Suggested.lean (unchanged) elaborates with 30 sorry warnings only. Two small corrections (five stale Tau Ceti names in untouched text; the description omits R5e's new source) and one format note (four new sections without a locator).",
+  "text": "0ce2d4eac1ae2352",
+  "supplier_gaps": "add",
+  "carried": {
+   "from": "d311ad49566d6dcc395dda9de1746d47c2320d79",
+   "head": "d311ad49566d6dcc395dda9de1746d47c2320d79",
+   "findings": 1,
+   "lines": 0,
+   "folders": [],
+   "corrections": true
+  }
+ }
+}
