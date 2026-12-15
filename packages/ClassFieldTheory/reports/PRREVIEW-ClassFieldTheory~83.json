@@ -1,0 +1,29 @@
+{
+ "review": {
+  "status": "accepted",
+  "reviewer": "independent-review-PRREVIEW-ClassFieldTheory~83",
+  "head": "711d69a3f50b0e66b371e3aa2ad1a2362ec09af4",
+  "pr": 6292,
+  "folder": "ClassFieldTheory",
+  "date": "2026-12-15",
+  "findings": 0,
+  "blocking": 0,
+  "corrections": 1,
+  "format_notes": 5,
+  "notes": "incremental re-review of 11 changed lines since 17bb72a: the two Source lines of 7.2 and 11.3 (six Milne locators read against the text, pages from the running heads) and the ZMod 2 clause of 7.2 (lemma opened at the pin); previous C01 and C02 repaired, N01-N04 carried. Title and live description read in full against the head: counts 57/17/38/19 and the ClassFieldTheory row and citations bullet hold; one stale count (18 against 19) and a duplicated bullet noted. Automatic checks all passed; depcheck 0 problems, no UPWARD or CYCLE; Suggested.lean elaborates with sorry warnings only.",
+  "text": "429a8b44cb13c4a3",
+  "supplier_gaps": "add",
+  "carried": {
+   "from": "711d69a3f50b0e66b371e3aa2ad1a2362ec09af4",
+   "head": "711d69a3f50b0e66b371e3aa2ad1a2362ec09af4",
+   "findings": 1,
+   "lines": 0,
+   "folders": [],
+   "corrections": true
+  },
+  "rewrote": {
+   "from": "a9d91fee5969fd7f",
+   "to": "a9d91fee5969fd7f"
+  }
+ }
+}
