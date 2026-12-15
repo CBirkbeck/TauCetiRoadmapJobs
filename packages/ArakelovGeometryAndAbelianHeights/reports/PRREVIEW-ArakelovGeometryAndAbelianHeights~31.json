@@ -1,0 +1,17 @@
+{
+ "review": {
+  "status": "accepted",
+  "reviewer": "independent-review-PRREVIEW-ArakelovGeometryAndAbelianHeights~31",
+  "head": "559db080a614aad44b0a03cf766637a4d06ef1d0",
+  "pr": 6292,
+  "folder": "ArakelovGeometryAndAbelianHeights",
+  "date": "2026-12-15",
+  "findings": 0,
+  "blocking": 0,
+  "corrections": 0,
+  "format_notes": 2,
+  "notes": "incremental re-review of 2 changed lines since 87e22a8: the one changed line (Layer 2 Dependencies now names AbelianSchemesAndArithmeticModuli §A7.1) repairs the previous C01; §A7.1 read at this head and compared with §2.0 on four instances; the change outside the folder (AbelianSchemesAndArithmeticModuli A7.2, A7.8 and build guide) touches no section this roadmap cites; no seeded sample target lies in the changed passage; title and description checked against this head, no sentence contradicted; automatic checks all passed, depcheck 0 problems, Suggested.lean elaborates with exit 0; two format notes carried on untouched text; Faltings-Chai not readable (paywalled).",
+  "text": "7e4b08a52f7a9d5f",
+  "supplier_gaps": "add"
+ }
+}
