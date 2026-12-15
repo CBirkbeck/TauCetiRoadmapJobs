@@ -19,7 +19,7 @@ licence_class = "open-repository"
 status = "certified"
 accessed = "2026-12-14"
 version_note = "arXiv v4; numbering and pages are those of v4, not compared with the Inventiones version"
-cited_for = ["1.1", "1.2", "2.1", "2.2", "3.2", "5.1", "6.3", "7.2", "9.3", "9.4"]
+cited_for = ["1.1", "1.2", "2.1", "2.2", "3.2", "5.1", "6.3", "7.1", "9.3", "9.4"]
 
 [[source]]
 id = "Mun25"
@@ -30,7 +30,7 @@ venue = "Duke Math. J. 174, no. 18 (2025), 3615-3654"
 doi = "10.1215/00127094-2025-0031"
 arxiv = "2403.08522v2"
 locator_scheme = "section"
-locator = "§2.2 (pp. 7–8); Definition 1.1 (p. 2)"
+locator = "§2.2 (pp. 7–9); Theorem 2.1 (p. 8); Definition 1.1 (p. 2)"
 url = "https://arxiv.org/abs/2403.08522v2"
 fetched_from = "https://arxiv.org/pdf/2403.08522v2"
 fetched_at = "2026-12-14T21:37:22Z"
@@ -39,7 +39,7 @@ licence_class = "open-repository"
 status = "certified"
 accessed = "2026-12-14"
 version_note = "arXiv v2; numbering and pages are those of v2, not compared with the Duke version"
-cited_for = ["2.1", "3.1", "3.3", "4.1", "5.2", "7.1", "7.2", "7.3", "7.4", "8.1"]
+cited_for = ["2.1", "3.1", "3.4", "4.1", "5.2", "7.1", "7.2", "7.3", "7.4", "8.1"]
 
 [[source]]
 id = "Lin25"
@@ -50,7 +50,7 @@ venue = "Duke Math. J. 174, no. 4 (2025), 747-802"
 doi = "10.1215/00127094-2024-0040"
 arxiv = "2202.11324v3"
 locator_scheme = "section"
-locator = "§2 (p. 6, combinatorial graph maps and immersions); Definitions 2.4–2.5 (p. 7); Theorem 7.2 (stated in the introduction)"
+locator = "§2 (p. 5, combinatorial graph maps and immersions); Definitions 2.4–2.5 (p. 7); Theorem 7.2 (stated in the introduction, p. 2)"
 url = "https://arxiv.org/abs/2202.11324v3"
 fetched_from = "https://arxiv.org/pdf/2202.11324v3"
 fetched_at = "2026-12-14T21:41:06Z"
@@ -59,7 +59,7 @@ licence_class = "open-repository"
 status = "certified"
 accessed = "2026-12-14"
 version_note = "arXiv v3; numbering and pages are those of v3, not compared with the Duke version"
-cited_for = ["6.1", "6.2", "9.3", "9.4"]
+cited_for = ["6.1", "6.2", "9.4"]
 
 [[source]]
 id = "OS24"
@@ -90,7 +90,7 @@ venue = "Invent. Math. 236, no. 2 (2024)"
 doi = "10.1007/s00222-024-01246-4"
 arxiv = "2107.08911v2"
 locator_scheme = "section"
-locator = "Definitions 2.3 (p. 7), 2.6 (p. 8), 2.8 (p. 9), 2.12–2.13 and Remark 2.14 (p. 10)"
+locator = "Definition 2.3 (p. 7); Definition 2.6 (p. 8); Definitions 2.8 and 2.10 (p. 9); Definitions 2.12–2.13 and Remark 2.14 (p. 10)"
 url = "https://arxiv.org/abs/2107.08911v2"
 fetched_from = "https://arxiv.org/pdf/2107.08911v2"
 fetched_at = "2026-12-14T21:42:47Z"
@@ -139,7 +139,7 @@ licence_class = "open-repository"
 status = "certified"
 accessed = "2026-12-14"
 version_note = "arXiv v2; numbering and pages are those of v2, not compared with the Annals version"
-cited_for = ["4.2"]
+cited_for = ["4.2", "7.3"]
 
 [[source]]
 id = "LW25"
@@ -158,7 +158,7 @@ sha256 = "18e0f0a8025527a9b54156d1c360a3fa363910ca5af77efd57a2f76ea04acc76"
 licence_class = "open-repository"
 status = "certified"
 accessed = "2026-12-14"
-version_note = "arXiv v1, the only arXiv version; read only to test the census claim that the paper uses cubical complexes, which v1 does not bear out; the Inventiones version is paywalled and was not read"
+version_note = "arXiv v1, the only arXiv version; not cited by the README: read only to check whether this paper states results about cubical complexes, which v1 does not (so it is not among the consumers listed in the README), and recorded so that the check is not repeated; the Inventiones version is paywalled and was not read"
 cited_for = []
 
 [[source]]
@@ -169,7 +169,7 @@ year = 2008
 venue = "Geom. Funct. Anal. 17, no. 5 (2008), 1551-1620"
 doi = "10.1007/s00039-007-0629-4"
 locator_scheme = "theorem"
-locator = "Theorem 1.1 (p. 2); Definitions 2.1–2.3 (p. 5), 2.9 and Remark 2.10 (pp. 6–7), 2.12 (pp. 7–8), 3.1 (pp. 9–10), 3.2 (p. 10); Example 3.3 (pp. 10–11); Theorem 4.2 (p. 16)"
+locator = "Theorem 1.1 (p. 2); Definition 2.1 (p. 4); Definitions 2.2–2.3 (p. 5); Definition 2.9 (p. 6) and Remark 2.10 (p. 7); Definition 2.12 (pp. 7–8); Definition 3.1 (pp. 9–10); Definition 3.2 (p. 10); Example 3.3 (pp. 10–11); Remark 3.4 (p. 11); Theorem 4.2 (p. 16)"
 url = "https://www.imo.universite-paris-saclay.fr/~frederic.haglund/special(corrected).pdf"
 fetched_from = "https://www.imo.universite-paris-saclay.fr/~frederic.haglund/special(corrected).pdf"
 fetched_at = "2026-12-14T21:43:07Z"
@@ -178,7 +178,7 @@ licence_class = "author-page"
 status = "certified"
 accessed = "2026-12-14"
 version_note = "corrected preprint dated July 16, 2007, from the first author's page; numbering and pages are those of the preprint, not compared with the GAFA version"
-cited_for = ["3.3", "4.1", "5.2", "6.3", "7.1", "7.2", "8.1", "8.2", "9.1", "9.2", "9.3"]
+cited_for = ["3.3", "3.4", "4.1", "5.2", "6.3", "7.1", "7.2", "8.1", "8.2", "9.1", "9.2", "9.3"]
 
 [[source]]
 id = "Cha07"
@@ -188,7 +188,7 @@ year = 2006
 venue = "Geom. Dedicata 125 (2007)"
 arxiv = "math/0610668v1"
 locator_scheme = "section"
-locator = "§2.1 (p. 4); §2.4 and Theorem 2.4 (pp. 7–8); §2.6 and Theorem 2.6 (pp. 9–10)"
+locator = "§2.1 (p. 4); §2.4 (pp. 7–8); §2.6 and its footnote (p. 9); Theorem 2.6 (p. 10)"
 url = "https://arxiv.org/abs/math/0610668v1"
 fetched_from = "https://arxiv.org/pdf/math/0610668v1"
 fetched_at = "2026-12-14T21:43:11Z"
@@ -208,7 +208,7 @@ venue = "J. Topol. 6 (2013)"
 doi = "10.1112/jtopol/jts035"
 arxiv = "1009.1540v3"
 locator_scheme = "theorem"
-locator = "Theorem A.6 (p. 24); Definitions B.1–B.2 and Theorem B.8 (pp. 25–28); Theorem C.4 (p. 31); Corollary C.11"
+locator = "Appendix A (p. 23: the string metric of connected simplicial and cubical complexes in the sense of Bridson–Haefliger I.7.40, with unit cubes and all-right simplices); Theorem A.6 (p. 24); Appendix C (p. 29: cube versus cubical complexes); Definitions B.1–B.2 (p. 25); Theorem B.8 (p. 28); Theorem B.11 (p. 29); Theorem C.4 (p. 31); Proposition C.6 (p. 31); Theorem C.9 (p. 33); Corollary C.11 (p. 33)"
 url = "https://arxiv.org/abs/1009.1540v3"
 fetched_from = "https://arxiv.org/pdf/1009.1540v3"
 fetched_at = "2026-12-14T21:43:18Z"
@@ -217,7 +217,7 @@ licence_class = "open-repository"
 status = "certified"
 accessed = "2026-12-14"
 version_note = "arXiv v3, paginated as in the journal style (Page n of 34); not compared with the published version"
-cited_for = ["2.2", "3.3", "4.1", "7.1", "7.2"]
+cited_for = ["2.2", "3.4", "4.1", "7.1", "7.2", "7.4"]
 
 [[source]]
 id = "MN17"
@@ -245,7 +245,7 @@ title = "Algebraic Topology"
 year = 2002
 venue = "Cambridge University Press"
 locator_scheme = "section"
-locator = "§2.1: Δ-complexes (p. 103); Exercise 23 (p. 133)"
+locator = "§1.2: Proposition 1.26 (a) (p. 50) and Corollary 1.28 (p. 52); §2.1: Δ-complexes (pp. 103–104); Exercise 23 (p. 133)"
 url = "https://pi.math.cornell.edu/~hatcher/AT/AT.pdf"
 fetched_from = "https://pi.math.cornell.edu/~hatcher/AT/AT.pdf"
 fetched_at = "2026-12-14T21:45:39Z"
@@ -254,7 +254,7 @@ licence_class = "author-page"
 status = "certified"
 accessed = "2026-12-14"
 version_note = "the author's free online edition; page numbers are the printed ones of that edition"
-cited_for = ["3.1", "3.2"]
+cited_for = ["3.1", "3.2", "3.3", "9.2"]
 
 [[source]]
 id = "bridson-haefliger"
@@ -265,9 +265,9 @@ doi = "10.1007/978-3-662-12494-9"
 venue = "Grundlehren der mathematischen Wissenschaften 319, Springer"
 url = "https://doi.org/10.1007/978-3-662-12494-9"
 locator_scheme = "theorem"
-locator = "Definition I.7.37 (M_κ-polyhedral complexes, as described by Lafont–Ruffoni §2.1.2); Theorem I.7.50 (finitely many shapes, as cited by Lafont–Ruffoni §2.1.4); Theorem II.5.20 (Gromov's link condition for cube complexes, as cited by Leary, proof of Theorem B.8)"
+locator = "Definition I.7.37 (M_κ-polyhedral complexes, as described by Lafont–Ruffoni §2.1.2); Example I.7.40 (simplicial, cubical and cube complexes, as cited by Leary, Appendices A and C); Theorem I.7.50 (finitely many shapes, as cited by Lafont–Ruffoni §2.1.4); Theorem II.5.20 (Gromov's link condition for cube complexes, as cited by Leary, proof of Theorem B.8 and Remark C.10)"
 licence_class = "none"
 status = "uncertified"
 accessed = "2026-12-14"
 version_note = "not read: Springer is a paywalled publisher; locators recorded only where an open source listed above cites them; every statement resting on it is a remark, not a target"
-cited_for = ["2.1", "2.2", "7.1", "7.2"]
+cited_for = ["2.1", "2.2", "4.1", "7.1", "7.2"]
