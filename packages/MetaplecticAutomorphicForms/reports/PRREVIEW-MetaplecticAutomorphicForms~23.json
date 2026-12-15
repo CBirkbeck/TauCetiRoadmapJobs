@@ -1,0 +1,38 @@
+{
+ "review": {
+  "status": "accepted",
+  "reviewer": "independent-review-PRREVIEW-MetaplecticAutomorphicForms~23",
+  "head": "63d529e31b44cc0e3cf1baf42354bfa49a0857ab",
+  "pr": 4856,
+  "folder": "MetaplecticAutomorphicForms",
+  "date": "2026-12-15",
+  "findings": 0,
+  "blocking": 0,
+  "corrections": 1,
+  "format_notes": 2,
+  "notes": "incremental re-review of 0 changed lines since bdfdddf. This round read the pull request's title and full description against the head: the eleven sentences and list lines about this roadmap were checked against the README, the citing roadmaps (ModularityAndLanglandsExtensions, LocalLanglandsCorrespondenceForG2, QSeriesPartitionsAndMockModularForms, GanGrossPrasadUnitaryGroups, HodgeClassesForJacquetLanglands) and the head of #3027; one page range (pp. 1012-1017 for Xue, where the README has pp. 1010-1017) is a small correction. No supplier is new to the roadmap. Supplier citations of the six added units resolved again at this head (7 rows); two adversarial rows computed (3.45a multiplier, 3.47 epsilon sign). Dependency check 0 problems; all automatic checks pass; Suggested.lean elaborates with four sorry warnings only. Seeded sample lies in untouched text and was not rechecked. D01 stands. Two format notes and one question carried.",
+  "deferred": [
+   {
+    "id": "D01",
+    "severity": "",
+    "title": "C01: in `TauCetiRoadmap/GanGrossPrasadUnitaryGroups/README.md`, §3.8 (line 694) should read the equal-rank signature from `θη(e_i)=ε(φ_iχ_A⁻¹,ψ_C)η(e_i)` (drop `conj`), and the contract line for §3.46",
+    "where": "GanGrossPrasadUnitaryGroups §3.8 and its MetaplecticAutomorphicForms supplier contract",
+    "raised": "PRREVIEW-MetaplecticAutomorphicForms~20"
+   }
+  ],
+  "text": "70fd0398e46e7fcc",
+  "supplier_gaps": "add",
+  "carried": {
+   "from": "63d529e31b44cc0e3cf1baf42354bfa49a0857ab",
+   "head": "63d529e31b44cc0e3cf1baf42354bfa49a0857ab",
+   "findings": 1,
+   "lines": 0,
+   "folders": [],
+   "corrections": true
+  },
+  "rewrote": {
+   "from": "70fd0398e46e7fcc",
+   "to": "70fd0398e46e7fcc"
+  }
+ }
+}
