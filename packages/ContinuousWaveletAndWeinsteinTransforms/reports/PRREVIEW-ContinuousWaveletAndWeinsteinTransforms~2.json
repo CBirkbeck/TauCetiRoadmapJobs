@@ -1,0 +1,17 @@
+{
+ "review": {
+  "status": "accepted",
+  "reviewer": "independent-review-PRREVIEW-ContinuousWaveletAndWeinsteinTransforms~2",
+  "head": "d68230bebd70007fcea81b6ec218f43deb3a5ff8",
+  "pr": 6136,
+  "folder": "ContinuousWaveletAndWeinsteinTransforms",
+  "date": "2026-12-15",
+  "findings": 0,
+  "blocking": 0,
+  "corrections": 0,
+  "format_notes": 0,
+  "notes": "incremental re-review of 143 changed lines since 69726ba. Checked: the repairs of R01 (Volterra kernel bounds of 3.3, recomputed for five orders), R02 (Haar route of 1.4 against the hypotheses of Frullani.integral_Ioi_eq at the pin, with quadrature), C01, C02 and N01; the new Parseval statement of 2.1 and its two Checks recomputed and compared with its elaborated Lean type; the 8 supplier citations of the changed sections resolved on main and at the open head of FourierCosineSineAndHankelTransforms (sections 5.1-5.3); the title and description against the head. Seeded sample: no source text is legally readable, so no locator was checked; the change adds none. Automatic checks: all pass except a section header over #check lines, set aside as a false positive; dependency check 0 problems; Suggested.lean elaborates with 31 sorry warnings and nothing else.",
+  "text": "957724f798503a60",
+  "supplier_gaps": "add"
+ }
+}
