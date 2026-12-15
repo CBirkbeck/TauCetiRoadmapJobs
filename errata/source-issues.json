@@ -249323,10 +249323,26 @@
    "reported": "2026-12-15",
    "reporter": "claude fable",
    "comment": "https://github.com/TauCetiProject/TauCetiRoadmapJobs/pull/34871#issuecomment-7724967121"
+  },
+  {
+   "kind": "misprint",
+   "source": "HW08",
+   "locator": "Definition 3.1, p. 10",
+   "says": "the source asks that the first oriented edge and the reverse of the second be not consecutive in some square",
+   "should": "ask that the two edges be consecutive in no square at v",
+   "affects": "nothing",
+   "note": "",
+   "roadmap": "PolyhedralAndCubicalComplexesDictionary",
+   "job": "REV-PKG-PolyhedralAndCubicalComplexesDictionary~2",
+   "board_pr": 34871,
+   "head": "f538bf5",
+   "reported": "2026-12-15",
+   "reporter": "claude fable",
+   "comment": "https://github.com/TauCetiProject/TauCetiRoadmapJobs/pull/34871#issuecomment-7726083665"
   }
  ],
- "scanned_to": "2026-12-15T05:44:36Z",
- "updated": "2026-12-15T05:48:17Z",
+ "scanned_to": "2026-12-15T06:35:37Z",
+ "updated": "2026-12-15T06:42:32Z",
  "covered": [
   {
    "job": "ERRATA-TemperleyLieb",
