@@ -1,0 +1,1493 @@
+{
+ "roadmap": "EmbeddedContactHomologyDictionary",
+ "title": "Embedded contact homology and periodic Floer homology, a dictionary",
+ "parent": null,
+ "summary": "A dictionary of the vocabulary of embedded contact homology and periodic Floer homology: positive stable Hamiltonian structures on oriented three-manifolds and the stable Hamiltonian structure of a mapping torus in any dimension; Reeb orbits, their types, Lefschetz signs and linearized return maps; orbit sets, admissibility, action and degree; relative classes between weighted links; cobordisms and admissible almost complex structures; trivializations with Hut09's convention, the ECH-sign Conley–Zehnder index (Tau Ceti's intrinsic index), braids, writhe and linking with right-handed crossings positive; the relative first Chern number, the relative intersection pairing and the ECH index with τ-independence, additivity, index ambiguity, parity, absolute and twisted gradings and the ellipsoid formula; holomorphic curves with ends, the Fredholm index and holomorphic currents; the ECH chain complex (untwisted, twisted, filtered), the U map, periodic Floer homology (monotone, twisted, Novikov); the contact class and hat ECH as a mapping cone; Morse–Bott tori with their sign and the page-counting complexes of a mapping torus with a negative boundary torus, with flux; the ECH spectrum and PFH spectral invariants. Holomorphic-curve analysis (compactness, transversality, ∂² = 0, invariance) is cited.",
+ "baseline": {
+  "mathlib": "9a422c5b432b4aff2bbb4f8c6a3dd49f0c778e52",
+  "tauceti": "f98bd9c3c208db35fc8f57a4d28b8c152fb83008"
+ },
+ "layers": [
+  {
+   "key": "L1",
+   "title": "Stable Hamiltonian structures, orbits and relative classes",
+   "targets": [
+    {
+     "id": "1.1",
+     "kind": "definition",
+     "name": "TauCeti.SmoothForm.IsPositiveStableHamiltonian",
+     "statement": "On an oriented three-manifold Y, a stable Hamiltonian structure is a pair (λ, ω) of a 1-form and a closed 2-form with λ ∧ ω > 0 and Ker ω ⊂ Ker dλ: Tau Ceti's IsStableHamiltonian together with positivity of λ ∧ ω for the orientation of Y. Its Reeb field R (ω(R, ·) = 0, λ(R) = 1) is the characteristic field, and ξ = Ker λ is oriented by ω|ξ.",
+     "hypotheses": [
+      "Y a smooth manifold of dimension 3 with an orientation"
+     ],
+     "locator": {
+      "source": "Hut09",
+      "where": "§2.1, Definition 2.1, Examples 2.2-2.3; CGHS §3.1, Examples 3.1-3.2, §3.1.1 observations 1-2; CGH1 §3.1, (3.1.1)"
+     },
+     "prerequisites": [
+      "tauceti:TauCeti.SmoothForm.IsStableHamiltonian",
+      "tauceti:TauCeti.SmoothForm.characteristicVectorField",
+      "tauceti:TauCeti.SmoothForm.IsContactForm.isStableHamiltonian",
+      "tauceti:TauCeti.SmoothForm.isStableHamiltonian_of_isClosed",
+      "tauceti:TauCeti.SmoothMappingTorus",
+      "tauceti:TauCeti.SmoothMappingTorus.timeForm",
+      "tauceti:TauCeti.SmoothMappingTorus.fiberForm",
+      "tauceti:TauCeti.SmoothMappingTorus.isClosed_fiberForm_iff",
+      "tauceti:TauCeti.SmoothMappingTorus.flow",
+      "tauceti:TauCeti.Manifold.Orientation",
+      "roadmap:ContactGeometry §2.1"
+     ],
+     "api": [
+      {
+       "name": "TauCeti.SmoothForm.IsPositiveStableHamiltonian.wedge_apply_reeb",
+       "role": "orientation",
+       "statement": "For u, v ∈ ξ, (λ ∧ ω)(R, u, v) = ω(u, v); so R followed by an ω-positive basis of ξ is a positive basis of TY."
+      },
+      {
+       "name": "TauCeti.SmoothForm.IsPositiveStableHamiltonian.lieDeriv_eq_zero",
+       "role": "invariance",
+       "statement": "L_R λ = 0 and L_R ω = 0, so the flow of R preserves (λ, ω); R is transverse to ξ and ω|ξ is nondegenerate."
+      },
+      {
+       "name": "TauCeti.SmoothForm.IsContactForm.isPositiveStableHamiltonian",
+       "role": "example",
+       "statement": "A contact form with λ ∧ dλ > 0 gives the positive stable Hamiltonian structure (λ, dλ) whose Reeb field is the Reeb field of λ."
+      },
+      {
+       "name": "TauCeti.SmoothMappingTorus.isStableHamiltonian_timeForm_fiberForm",
+       "role": "headline",
+       "statement": "For a symplectomorphism φ of a symplectic manifold (M, σ) of any dimension, (timeForm φ, fiberForm φ σ) is a stable Hamiltonian structure on the mapping torus whose characteristic field generates the suspension flow; for a surface it is positive for the orientation dt ∧ σ."
+      },
+      {
+       "name": "TauCeti.SmoothForm.IsPositiveStableHamiltonian.convexComb",
+       "role": "interpolation",
+       "statement": "If (α₀, ω) and (α₁, ω) are positive stable Hamiltonian structures for the same orientation, then R₀ = ηR₁ with η > 0 and ((1 − t)α₀ + tα₁, ω) is a positive stable Hamiltonian structure for t ∈ [0, 1]."
+      }
+     ],
+     "tests": [
+      {
+       "name": "dt_zero_not_SHS",
+       "kind": "non-example",
+       "statement": "(dt, 0) on S¹ × S² is closed with Ker ω = TY ⊂ Ker dλ, but λ ∧ ω = 0, so it is not a stable Hamiltonian structure."
+      },
+      {
+       "name": "orientation_matters",
+       "kind": "non-example",
+       "statement": "On S¹ × S² oriented by dt ∧ σ, (dt, σ) and (dt, −σ) satisfy the unoriented condition with the same characteristic field ∂_t; only (dt, σ) is positive."
+      },
+      {
+       "name": "CGH1_sign",
+       "kind": "computation",
+       "statement": "For α_ς = C dt + ς(f_t dt + β_t) and ω = d_S β_t, ι_{∂_t} d(f_t dt + β_t) = −d_S f_t + ∂_t β_t, so R ∥ ∂_t iff ∂_t β_t = +d_S f_t (CGH1 §3.1 prints −); then dα₁ = ω. With β_t = β − t d_S f the contraction is −2 d_S f ≠ 0."
+      },
+      {
+       "name": "round_sphere",
+       "kind": "computation",
+       "statement": "On S³ with λ₀ = ½ Σ(x_j dy_j − y_j dx_j), R = 2 Σ(x_j ∂_{y_j} − y_j ∂_{x_j}), λ₀(R) = 1, and every orbit has period π."
+      }
+     ]
+    },
+    {
+     "id": "1.2",
+     "kind": "definition",
+     "name": "TauCeti.SmoothForm.IsStableHamiltonian.OrbitType",
+     "statement": "A Reeb orbit is a closed orbit of the flow of R (Flow.ClosedOrbit of the global flow), not necessarily embedded; its action is ∫_γ λ, equal to its period. Its linearized return map P_γ is the restriction of the time-T linearized flow to (ξ, ω). γ is nondegenerate if 1 is not an eigenvalue of P_γ, and is positive hyperbolic, negative hyperbolic or elliptic when the eigenvalues are real positive, real negative or on the unit circle. The Lefschetz sign is ε(γ) = sign det(1 − P_γ).",
+     "hypotheses": [
+      "(λ, ω) a stable Hamiltonian structure on a closed three-manifold"
+     ],
+     "locator": {
+      "source": "Hut09",
+      "where": "§2.2; HT07 §1.1; Hut02 §1.2, Definition 1.1"
+     },
+     "prerequisites": [
+      "target:1.1",
+      "mathlib:Flow",
+      "tauceti:Flow.ClosedOrbit",
+      "tauceti:TauCeti.globalFlow",
+      "tauceti:TauCeti.isCompleteVectorField_of_compactSpace",
+      "tauceti:TauCeti.SmoothForm.IsStableHamiltonian.linearizedReturn",
+      "tauceti:TauCeti.SmoothForm.IsStableHamiltonian.isSymplectomorphism_linearizedReturnEquiv",
+      "tauceti:TauCeti.SmoothForm.IsStableHamiltonian.linearizedReturn_natCast_mul",
+      "tauceti:TauCeti.SmoothForm.IsStableHamiltonian.charpoly_linearizedReturn_eq_of_flowOf",
+      "tauceti:TauCeti.SmoothForm.IsContactForm.IsNondegenerateOrbit",
+      "tauceti:TauCeti.SmoothForm.IsContactForm.finite_setOf_closedOrbit_isPrimitive_and_period_le",
+      "tauceti:TauCeti.SmoothMappingTorus.closedOrbit",
+      "tauceti:TauCeti.IsNondegenerateUpToPeriod",
+      "tauceti:TauCeti.IsNondegenerateUpToPeriod.finite_setOf_range_closedOrbit",
+      "roadmap:SurfaceBundlesAndMappingClassGroupsOfSpheres §5.3"
+     ],
+     "api": [
+      {
+       "name": "TauCeti.SmoothForm.IsStableHamiltonian.lefschetzSign_eq_neg_one_iff",
+       "role": "characterisation",
+       "statement": "det(1 − P) = 2 − tr P on Sp(2, ℝ); a nondegenerate γ has ε(γ) = −1 exactly when it is positive hyperbolic, i.e. tr P_γ > 2."
+      },
+      {
+       "name": "TauCeti.SmoothForm.IsStableHamiltonian.orbitType_iterate",
+       "role": "iterates",
+       "statement": "P_{γ^k} = P_γ^k; even iterates of negative hyperbolic orbits are positive hyperbolic; the characteristic polynomial does not depend on the base point."
+      },
+      {
+       "name": "TauCeti.SmoothForm.IsStableHamiltonian.isNondegenerate_iff_contact",
+       "role": "compatibility",
+       "statement": "For (λ, dλ), nondegeneracy agrees with Tau Ceti's IsContactForm.IsNondegenerateOrbit."
+      },
+      {
+       "name": "TauCeti.SmoothMappingTorus.orbitType_closedOrbit",
+       "role": "compatibility",
+       "statement": "Degree-p orbits of the suspension flow are the period-p orbits of φ, with P_γ conjugate to dφ^p; d-nondegenerate φ has finitely many orbits of degree ≤ d."
+      }
+     ],
+     "tests": [
+      {
+       "name": "hyperbolic_trace",
+       "kind": "computation",
+       "statement": "diag(2, 1/2): det(1 − P) = −1/2 = 2 − 5/2, ε = −1; diag(−2, −1/2): det(1 − P) = 9/2, ε = +1."
+      },
+      {
+       "name": "minus_identity",
+       "kind": "degenerate",
+       "statement": "P = −1 is nondegenerate but P² = 1 is not, so nondegeneracy of all iterates excludes the only case where Hut09's and Hut02's elliptic/hyperbolic split differ."
+      },
+      {
+       "name": "ellipsoid_orbits",
+       "kind": "computation",
+       "statement": "∂E(a, b), a/b irrational, has exactly two embedded orbits γ₁, γ₂ of actions a, b, both elliptic."
+      },
+      {
+       "name": "round_sphere_degenerate",
+       "kind": "non-example",
+       "statement": "For a = b every orbit has period a and P = 1, so the form is degenerate."
+      }
+     ]
+    },
+    {
+     "id": "1.3",
+     "kind": "definition",
+     "name": "TauCeti.ECH.OrbitSet",
+     "statement": "An orbit set is a finitely supported function from embedded Reeb orbits to ℕ, written {(αᵢ, mᵢ)} with mᵢ > 0. It is admissible if mᵢ = 1 whenever αᵢ is hyperbolic. Its homology class is Σ mᵢ[αᵢ] ∈ H₁(Y; ℤ), its action Σ mᵢ A(αᵢ), its Lefschetz sign ε(α) = (−1)^{#positive hyperbolic αᵢ}, and on a mapping torus its degree Σ mᵢ pᵢ.",
+     "hypotheses": [
+      "(λ, ω) a stable Hamiltonian structure on a closed three-manifold"
+     ],
+     "locator": {
+      "source": "Hut09",
+      "where": "Definition 2.4; HS06 Definition 11.6; HutLN §1.4 item 3; Hut02 Definition 1.1"
+     },
+     "prerequisites": [
+      "target:1.2",
+      "mathlib:Finsupp",
+      "tauceti:TauCeti.HurewiczOne.loopClass",
+      "tauceti:TauCeti.SmoothMappingTorus.timePeriodHom"
+     ],
+     "api": [
+      {
+       "name": "TauCeti.ECH.OrbitSet.homologyClass_add",
+       "role": "additivity",
+       "statement": "[αβ] = [α] + [β], A(αβ) = A(α) + A(β), d(αβ) = d(α) + d(β), and ε(αβ) = ε(α)ε(β) when αβ is admissible."
+      },
+      {
+       "name": "TauCeti.ECH.OrbitSet.finite_action_lt",
+       "role": "finiteness",
+       "statement": "For a nondegenerate contact form, admissible orbit sets of action < L are finite; for d-nondegenerate φ, orbit sets of degree d are finite."
+      }
+     ],
+     "tests": [
+      {
+       "name": "ellipsoid_low_action",
+       "kind": "computation",
+       "statement": "On ∂E(1, √2), the orbit sets of action < 3 are ∅, γ₁, γ₂, γ₁², γ₁γ₂, γ₂² (actions 0, 1, 1.414, 2, 2.414, 2.828)."
+      },
+      {
+       "name": "hyperbolic_square",
+       "kind": "non-example",
+       "statement": "{(h, 2)} for positive hyperbolic h is an orbit set but not admissible."
+      },
+      {
+       "name": "rotation_sphere",
+       "kind": "computation",
+       "statement": "For an irrational rotation of S², the orbit sets of degree d are γ₊^m γ₋^{d−m}, d + 1 of them."
+      },
+      {
+       "name": "empty",
+       "kind": "degenerate",
+       "statement": "∅ has class 0, action 0, ε = 1 and degree 0."
+      }
+     ]
+    },
+    {
+     "id": "1.4",
+     "kind": "construction",
+     "name": "TauCeti.ECH.RelativeClass",
+     "statement": "An embedded oriented loop K is positively transverse to ξ when λ(K̇) > 0; then ξ|K is its oriented normal bundle. Reeb orbits are positively transverse, so orbit sets are positively transverse weighted links, and so is d·γ₀ for a loop with dt(γ̇₀) > 0 on a mapping torus. For weighted links α, β in Y, H₂(Y, α, β) is the set of Z ∈ H₂(Y, |α| ∪ |β|; ℤ) whose boundary in H₁(|α| ∪ |β|) is Σ mᵢ[αᵢ] − Σ nⱼ[βⱼ]. It is nonempty iff [α] = [β] in H₁(Y), and then an H₂(Y)-torsor; classes concatenate and reverse.",
+     "hypotheses": [
+      "Y a closed oriented three-manifold",
+      "α, β weighted links (orbit sets, or multiples d·γ₀ of positively transverse loops)"
+     ],
+     "locator": {
+      "source": "Hut09",
+      "where": "Definition 2.5, §3.3; HutLN §3.1"
+     },
+     "prerequisites": [
+      "target:1.3",
+      "roadmap:AlgebraicTopology §2.1",
+      "roadmap:AlgebraicTopology §6.4",
+      "mathlib:AlgebraicTopology.singularHomologyFunctor"
+     ],
+     "api": [
+      {
+       "name": "TauCeti.ECH.RelativeClass.equivChains",
+       "role": "compatibility",
+       "statement": "Hut09's set of 2-chains with boundary Σ mᵢαᵢ − Σ nⱼβⱼ modulo boundaries maps bijectively onto H₂(Y, α, β), because H₂(S¹) = 0."
+      },
+      {
+       "name": "TauCeti.ECH.RelativeClass.addTorsor",
+       "role": "torsor",
+       "statement": "H₂(Y) acts freely and transitively when [α] = [β]; the set is empty otherwise."
+      },
+      {
+       "name": "TauCeti.ECH.RelativeClass.concat",
+       "role": "groupoid",
+       "statement": "Concatenation H₂(Y, α, β) × H₂(Y, β, γ) → H₂(Y, α, γ) is associative and equivariant; reversal Z ↦ −Z."
+      },
+      {
+       "name": "TauCeti.ECH.RelativeClass.pairing_sub",
+       "role": "pairing",
+       "statement": "For Z, Z′ in one set, ⟨c, Z − Z′⟩ and (Z − Z′) · Γ are defined."
+      }
+     ],
+     "tests": [
+      {
+       "name": "sphere",
+       "kind": "degenerate",
+       "statement": "H₂(S³) = 0, so H₂(S³, α, ∅) is a single class."
+      },
+      {
+       "name": "product",
+       "kind": "computation",
+       "statement": "On S¹ × S², H₂(Y, γ₊, γ₊) = {k[S²]} ≅ ℤ."
+      },
+      {
+       "name": "empty_set",
+       "kind": "non-example",
+       "statement": "On S¹ × S², H₂(Y, γ₊, ∅) is empty since [γ₊] · [S²] = 1."
+      }
+     ]
+    },
+    {
+     "id": "1.5",
+     "kind": "definition",
+     "name": "TauCeti.ECH.IsAdmissibleAlmostComplex",
+     "statement": "A symplectic cobordism from (Y₊, λ₊, ω₊) to (Y₋, λ₋, ω₋) is X = E₋ ∪ X̄ ∪ E₊ with cylindrical ends; an almost complex structure on X is admissible if on the ends it is s-invariant and at each point a cylindrical complex structure for (λ±, ω±) (Tau Ceti Module.Dual.IsCylindricalComplexStructure: J∂_s = R±, J ξ± = ξ± compatibly with ω±), and on X̄ it is tamed by ω. On ℝ × Y the conditions of HutLN, HT07, CGHS and CGH1 coincide and imply HS05's weaker one (no J ξ = ξ). On a mapping torus, J is weakly admissible when it is admissible for some stable Hamiltonian structure (α, ω_φ) with the orientation of (dt, ω_φ).",
+     "hypotheses": [
+      "(Y±, λ±, ω±) positive stable Hamiltonian structures"
+     ],
+     "locator": {
+      "source": "Hut09",
+      "where": "§4.1, Definitions 4.1-4.2; HT07 Definition 1.1; CGHS §3.1, §3.1.1; CGH1 Definition 3.2.1; HS05 §2"
+     },
+     "prerequisites": [
+      "target:1.1",
+      "tauceti:TauCeti.SmoothAlmostComplexStructure",
+      "tauceti:TauCeti.SmoothTwoForm.Tames",
+      "tauceti:TauCeti.SmoothForm.symplectization",
+      "tauceti:Module.Dual.IsContact",
+      "tauceti:Module.Dual.IsCylindricalComplexStructure",
+      "tauceti:Module.Dual.IsCylindricalComplexStructure.symplectizationForm_apply_eq",
+      "tauceti:Module.Dual.IsCylindricalComplexStructure.compatible",
+      "roadmap:HeegaardFloer §4.1",
+      "roadmap:ContactGeometry §4.1"
+     ],
+     "api": [
+      {
+       "name": "TauCeti.ECH.IsAdmissibleAlmostComplex.tames_iff",
+       "role": "characterisation",
+       "statement": "For J with J∂_s = R and J ξ = ξ, tameness by ds ∧ λ + ω is equivalent to ω(w, Jw) > 0 on ξ; the direction from positivity uses Tau Ceti's identity (ds ∧ λ + ω)(v, Jv) = a² + b² + ω(w, Jw) for v = a∂_s + bR + w and the compatibility of a cylindrical J (Module.Dual.IsCylindricalComplexStructure.symplectizationForm_apply_eq, .compatible); the converse restricts to v = w ∈ ξ."
+      },
+      {
+       "name": "TauCeti.ECH.IsAdmissibleAlmostComplex.compatible_iff_pos",
+       "role": "characterisation",
+       "statement": "On rank-two ξ, J² = −1 forces det J = 1, so compatibility equals positivity and the invariance condition of the cylindrical predicate follows; HT07's ≥ 0 equals > 0 for v ≠ 0."
+      }
+     ],
+     "tests": [
+      {
+       "name": "quarter_turn",
+       "kind": "non-example",
+       "statement": "J₀ on (ℝ², dx ∧ dy) has ω(e₁, J₀e₁) = 1; −J₀ gives −1 and is excluded."
+      },
+      {
+       "name": "energy_kernel",
+       "kind": "characterisation",
+       "statement": "ω(v, Jv) vanishes exactly on span(∂_s, R), while (ds ∧ λ + ω)(v, Jv) vanishes only at v = 0."
+      },
+      {
+       "name": "hs05_weaker",
+       "kind": "non-example",
+       "statement": "J∂_s = R, Je₁ = e₂ + εR, Je₂ = −e₁ + ε∂_s: J² = −1, tamed by ds ∧ λ + ω for |ε| < 1, satisfies HS05's conditions but J ξ ≠ ξ."
+      },
+      {
+       "name": "weakly_admissible",
+       "kind": "non-example",
+       "statement": "(2 dt, ω_φ) has Reeb field ∂_t/2; a J admissible for it has J∂_s = ∂_t/2, so it is weakly admissible but not admissible for (dt, ω_φ)."
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "key": "L2",
+   "title": "Trivializations, Conley–Zehnder indices and braids",
+   "targets": [
+    {
+     "id": "2.1",
+     "kind": "definition",
+     "name": "TauCeti.ECH.conleyZehnder",
+     "statement": "For a trivialization τ of γ*ξ (classes form a ℤ-torsor with τ₁ − τ₂ = deg(τ₂ ∘ τ₁⁻¹)), CZ_τ(γ^k) is Tau Ceti's intrinsic Conley–Zehnder index of the linearized flow on [0, kT] read in τ; μ_τ(α) = Σᵢ Σ_{k≤mᵢ} CZ_τ(αᵢ^k). For an embedded loop K positively transverse to ξ, T(K) is the same ℤ-torsor of trivializations of ξ|K (a framing, Hut09 §3.3), with no Conley–Zehnder index unless K is a Reeb orbit. This is the ECH sign: a small positive rotation has index +1.",
+     "hypotheses": [
+      "γ a Reeb orbit with γ^k nondegenerate"
+     ],
+     "locator": {
+      "source": "Hut09",
+      "where": "§2.3, §3.3, (2.1)-(2.4), Notation 2.13, (2.12); HutLN (3.2)"
+     },
+     "prerequisites": [
+      "target:1.2",
+      "tauceti:TauCeti.SymplecticForm.conleyZehnderIndex",
+      "tauceti:TauCeti.SymplecticForm.conleyZehnderIndex_eq_sigNeg_sub",
+      "tauceti:TauCeti.GLSymplectic.conleyZehnderIndex",
+      "tauceti:TauCeti.GLSymplectic.conleyZehnderIndex_map_ofUnitary_diagonalExpPath",
+      "tauceti:TauCeti.GLSymplectic.sign_det_one_sub_eq_negOnePow",
+      "tauceti:TauCeti.SmoothForm.kerSymplecticForm",
+      "mathlib:Matrix.J"
+     ],
+     "api": [
+      {
+       "name": "TauCeti.ECH.conleyZehnder_hyperbolic",
+       "role": "computation",
+       "statement": "Hyperbolic γ: CZ_τ(γ^k) = kn, n even iff positive hyperbolic."
+      },
+      {
+       "name": "TauCeti.ECH.conleyZehnder_elliptic",
+       "role": "computation",
+       "statement": "Elliptic γ with monodromy angle θ ∉ ℚ: CZ_τ(γ^k) = 2⌊kθ⌋ + 1; θ_{τ′} = θ_τ − (τ′ − τ)."
+      },
+      {
+       "name": "TauCeti.ECH.conleyZehnder_sub",
+       "role": "change of trivialization",
+       "statement": "CZ_τ(γ^k) − CZ_{τ′}(γ^k) = 2k(τ′ − τ) and μ_τ(α) − μ_{τ′}(α) = Σ(mᵢ² + mᵢ)(τ′ᵢ − τᵢ)."
+      },
+      {
+       "name": "TauCeti.ECH.negOnePow_conleyZehnder",
+       "role": "parity",
+       "statement": "(−1)^{CZ_τ(γ)+1} = ε(γ)."
+      }
+     ],
+     "tests": [
+      {
+       "name": "positive_rotation",
+       "kind": "computation",
+       "statement": "exp(εtJ₀), ε > 0 small, has index 1; the F1.4 convention of HeegaardFloer §3.4 gives −1."
+      },
+      {
+       "name": "iterates",
+       "kind": "computation",
+       "statement": "θ = 1/√2: CZ of γ, γ², γ³, γ⁴ is 1, 3, 5, 5."
+      },
+      {
+       "name": "shifted",
+       "kind": "computation",
+       "statement": "τ′ = ρ⁻¹ ∘ τ: CZ_{τ′}(γ) = −1; μ for m = 2 changes from 4 to −2, difference 6 = m² + m."
+      },
+      {
+       "name": "hyperbolic_parity",
+       "kind": "characterisation",
+       "statement": "Positive hyperbolic with n = 0: every index 0, ε = −1; negative hyperbolic n = 1: CZ(γ) = 1, CZ(γ²) = 2."
+      }
+     ]
+    },
+    {
+     "id": "2.2",
+     "kind": "definition",
+     "name": "TauCeti.ECH.braidWrithe",
+     "statement": "For a braid ζ around γ, an embedded Reeb orbit or an embedded loop positively transverse to ξ (a link in a tubular neighbourhood projecting to γ as an orientation-preserving degree-m submersion), w_τ(ζ) is the writhe of its image under Hut09's orientation-preserving embedding φ_τ of S¹ × D² into ℝ³, counting crossings of the projection to ℝ² × {0} with right-handed crossings +1; ℓ_τ is half the mixed crossing count and η_τ(ζ) = ℓ_τ(ζ, γ).",
+     "hypotheses": [
+      "γ an embedded Reeb orbit or an embedded loop positively transverse to ξ",
+      "τ ∈ T(γ)"
+     ],
+     "locator": {
+      "source": "Hut09",
+      "where": "§2.6, Definitions 2.7-2.10, (2.7)-(2.9), for orbits; §3.3"
+     },
+     "prerequisites": [
+      "target:2.1",
+      "roadmap:GeometricTopology §4.2"
+     ],
+     "api": [
+      {
+       "name": "TauCeti.ECH.braidWrithe_sub",
+       "role": "change of trivialization",
+       "statement": "w_τ − w_{τ′} = m(m − 1)(τ′ − τ); ℓ_τ − ℓ_{τ′} = m₁m₂(τ′ − τ)."
+      },
+      {
+       "name": "TauCeti.ECH.braidWrithe_union",
+       "role": "additivity",
+       "statement": "w_τ(ζ₁ ∪ ζ₂) = w_τ(ζ₁) + w_τ(ζ₂) + 2ℓ_τ(ζ₁, ζ₂); one-strand braids have writhe 0."
+      },
+      {
+       "name": "TauCeti.ECH.braidWrithe_eq_writhe",
+       "role": "compatibility",
+       "statement": "w_τ and ℓ_τ are GeometricTopology's writhe and linking number of φ_τ(ζ)."
+      }
+     ],
+     "tests": [
+      {
+       "name": "half_twist",
+       "kind": "computation",
+       "statement": "Strands ±r(cos(θ/2), sin(θ/2)): one crossing at θ = π, over-strand direction (r/4, 1), under (−r/4, 1) in (∂_R, ∂_θ); cross product r/2 > 0, writhe 1."
+      },
+      {
+       "name": "full_twist",
+       "kind": "computation",
+       "statement": "Full ccw twist of two strands: w = 2, ℓ = 1, the positive Hopf link; after τ′ = ρ⁻¹ ∘ τ, w = 0."
+      },
+      {
+       "name": "reversed_embedding",
+       "kind": "non-example",
+       "statement": "(θ, x, y) ↦ ((1 + x)cos θ, (1 + x)sin θ, y) has Jacobian −1 and would give writhe −1 for the half twist."
+      }
+     ]
+    },
+    {
+     "id": "2.3",
+     "kind": "definition",
+     "name": "TauCeti.ECH.IsAdmissibleRepresentative",
+     "statement": "An admissible representative of Z ∈ H₂(Y, α, β) is a map f : S → [−1, 1] × Y from a compact oriented surface whose boundary covers {1} × αᵢ positively with total degree mᵢ and {−1} × βⱼ negatively with total degree nⱼ, which represents Z after projection, embeds the interior and is transverse to {±1} × Y. Its end braids define the asymptotic writhe w_τ(S); a τ-representative has τ-trivial end braids in distinct rays.",
+     "hypotheses": [
+      "α, β positively transverse weighted links (orbit sets included)",
+      "Z ∈ H₂(Y, α, β)",
+      "τ trivializations over the components of α and β"
+     ],
+     "locator": {
+      "source": "Hut09",
+      "where": "Definition 2.11; Hut02 §2.4, Definitions 2.2-2.3, §3.1"
+     },
+     "prerequisites": [
+      "target:1.4",
+      "target:2.2"
+     ],
+     "api": [
+      {
+       "name": "TauCeti.ECH.exists_isAdmissibleRepresentative",
+       "role": "existence",
+       "statement": "Every class has an admissible representative and a τ-representative."
+      },
+      {
+       "name": "TauCeti.ECH.IsAdmissibleRepresentative.endBraid_isotopic",
+       "role": "well-definedness",
+       "statement": "End braids are well defined up to isotopy."
+      }
+     ],
+     "tests": [
+      {
+       "name": "trivial_cylinder",
+       "kind": "non-example",
+       "statement": "[−1, 1] × γ is admissible for 0 ∈ H₂(Y, γ, γ) but not a τ-representative (projection of rank one)."
+      },
+      {
+       "name": "band",
+       "kind": "computation",
+       "statement": "Bands {(s, γ(t) + ε(1 − s²)v(t))} in two directions are τ-representatives meeting only on the boundary: Q_τ(0) = 0."
+      },
+      {
+       "name": "doubled_cylinder",
+       "kind": "non-example",
+       "statement": "2([−1, 1] × γ) is not embedded on the interior, so not admissible."
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "key": "L3",
+   "title": "The ECH index",
+   "targets": [
+    {
+     "id": "3.1",
+     "kind": "definition",
+     "name": "TauCeti.ECH.relativeChern",
+     "statement": "c_τ(Z) ∈ ℤ is the signed zero count of a generic section of f*ξ over a representative f : S → Y of Z that is nonvanishing on ∂S with winding number zero relative to τ.",
+     "hypotheses": [
+      "α, β positively transverse weighted links (orbit sets included)",
+      "Z ∈ H₂(Y, α, β)",
+      "τ over the components of α and β"
+     ],
+     "locator": {
+      "source": "Hut09",
+      "where": "Definition 2.6, (2.5)-(2.6); Hut02 §3.3, proof of Proposition 1.6(b)"
+     },
+     "prerequisites": [
+      "target:1.4",
+      "target:2.1",
+      "roadmap:CharacteristicClasses §2.2",
+      "roadmap:CharacteristicClasses §2.3"
+     ],
+     "api": [
+      {
+       "name": "TauCeti.ECH.relativeChern_sub_relativeChern",
+       "role": "ambiguity",
+       "statement": "c_τ(Z) − c_τ(Z′) = ⟨c₁(ξ), Z − Z′⟩, c₁(ξ) the Euler class of ξ."
+      },
+      {
+       "name": "TauCeti.ECH.relativeChern_sub_trivialization",
+       "role": "change of trivialization",
+       "statement": "c_τ − c_{τ′} = Σ mᵢ(τᵢ⁺ − τᵢ⁺′) − Σ nⱼ(τⱼ⁻ − τⱼ⁻′)."
+      },
+      {
+       "name": "TauCeti.ECH.relativeChern_add",
+       "role": "additivity",
+       "statement": "For W ∈ H₂(Y, β, γ) and trivializations agreeing over β, c_τ(Z + W) = c_τ(Z) + c_τ(W); hence c_τ(−Z) = −c_τ(Z)."
+      }
+     ],
+     "tests": [
+      {
+       "name": "zero_class",
+       "kind": "degenerate",
+       "statement": "c_τ(0) = 0 in H₂(Y, α, α)."
+      },
+      {
+       "name": "ellipsoid",
+       "kind": "computation",
+       "statement": "∂E(a, b): c_τ(γ₁^{m₁}γ₂^{m₂}) = m₁ + m₂; with τ′ = ρ⁻¹ ∘ τ on γ₁, c_{τ′}(γ₁) = 2."
+      },
+      {
+       "name": "sphere_class",
+       "kind": "computation",
+       "statement": "On S¹ × S², c_τ(Z + [S²]) − c_τ(Z) = χ(S²) = 2."
+      }
+     ]
+    },
+    {
+     "id": "3.2",
+     "kind": "definition",
+     "name": "TauCeti.ECH.relativeIntersection",
+     "statement": "Q_τ(Z, Z′) = #(Ṡ ∩ Ṡ′) − ℓ_τ(S, S′) for admissible representatives with transverse interiors disjoint near the boundary, where ℓ_τ(S, S′) sums the linking numbers of the positive end braids minus those of the negative ones.",
+     "hypotheses": [
+      "α, β, α′, β′ positively transverse weighted links (orbit sets included)",
+      "Z ∈ H₂(Y, α, β), Z′ ∈ H₂(Y, α′, β′)",
+      "τ over all their components"
+     ],
+     "locator": {
+      "source": "Hut09",
+      "where": "Definition 2.12, (2.10)-(2.11); Hut02 Lemma 2.5, Proposition 3.1(b), (13), §3.3 proof of Proposition 1.6(b)"
+     },
+     "prerequisites": [
+      "target:2.2",
+      "target:2.3",
+      "target:3.1",
+      "roadmap:AlgebraicTopology §6.4"
+     ],
+     "api": [
+      {
+       "name": "TauCeti.ECH.relativeIntersection_comm",
+       "role": "symmetry",
+       "statement": "Q_τ is well defined and symmetric."
+      },
+      {
+       "name": "TauCeti.ECH.relativeIntersection_sub",
+       "role": "ambiguity",
+       "statement": "Q_τ(Z₁, Z′) − Q_τ(Z₂, Z′) = (Z₁ − Z₂) · [α′]; hence Q_τ(Z + A) = Q_τ(Z) + 2A · Γ."
+      },
+      {
+       "name": "TauCeti.ECH.relativeIntersection_sub_trivialization",
+       "role": "change of trivialization",
+       "statement": "Q_τ − Q_{τ′} = Σ mᵢm′ᵢ(τᵢ⁺ − τᵢ⁺′) − Σ nⱼn′ⱼ(τⱼ⁻ − τⱼ⁻′)."
+      },
+      {
+       "name": "TauCeti.ECH.normalChern_eq",
+       "role": "representative formula",
+       "statement": "c₁(N, τ) = w_τ(S) + Q_τ(Z) for every admissible representative S."
+      },
+      {
+       "name": "TauCeti.ECH.relativeIntersection_add",
+       "role": "additivity",
+       "statement": "For W ∈ H₂(Y, β, γ) and trivializations agreeing over β, Q_τ(Z + W) = Q_τ(Z) + Q_τ(W) by gluing τ-representatives; hence Q_τ(−Z) = −Q_τ(Z)."
+      }
+     ],
+     "tests": [
+      {
+       "name": "zero_class",
+       "kind": "degenerate",
+       "statement": "Q_τ(0) = 0 in H₂(Y, α, α)."
+      },
+      {
+       "name": "ellipsoid",
+       "kind": "computation",
+       "statement": "Q_τ(γ₁^{m₁}γ₂^{m₂}) = 2m₁m₂; Q_τ(γ₁γ₂) = 2 = 2 lk(γ₁, γ₂); with τ′ on γ₁, Q_{τ′}(γ₁) = 1."
+      },
+      {
+       "name": "sphere_class",
+       "kind": "computation",
+       "statement": "On S¹ × S², Q_τ(Z + [S²]) − Q_τ(Z) = 2d."
+      }
+     ]
+    },
+    {
+     "id": "3.3",
+     "kind": "definition",
+     "name": "TauCeti.ECH.echIndex",
+     "statement": "For orbit sets α, β with [α] = [β] = Γ and Z ∈ H₂(Y, α, β), I(α, β, Z) = c_τ(Z) + Q_τ(Z) + μ_τ(α) − μ_τ(β); with a reference cycle ρ, a positively transverse weighted link of class Γ with trivializations τ₀ over its components, and Z ∈ H₂(Y, α, ρ), the twisted grading is I(α, Z) = c_τ(Z) + Q_τ(Z) + μ_τ(α), with c_τ and Q_τ of 3.1-3.2 at the end ρ.",
+     "hypotheses": [
+      "α, β orbit sets of class Γ with nondegenerate orbits"
+     ],
+     "locator": {
+      "source": "Hut09",
+      "where": "Definition 2.14, Remark 2.16, Definition 2.15; HutLN Definition 3.5, (3.6), (3.7), Remarks 3.9, (3.12)-(3.13), Exercises 3.10-3.11; CGHS (22), §3.3; Hut02 Proposition 1.6"
+     },
+     "prerequisites": [
+      "target:2.1",
+      "target:3.1",
+      "target:3.2"
+     ],
+     "api": [
+      {
+       "name": "TauCeti.ECH.echIndex_indep",
+       "role": "headline",
+       "statement": "I does not depend on τ: one unit at an end of multiplicity m changes the terms by m, m², −(m² + m)."
+      },
+      {
+       "name": "TauCeti.ECH.echIndex_add",
+       "role": "additivity",
+       "statement": "I(α, β, Z) + I(β, γ, W) = I(α, γ, Z + W)."
+      },
+      {
+       "name": "TauCeti.ECH.echIndex_sub",
+       "role": "ambiguity",
+       "statement": "I(Z) − I(Z′) = ⟨c₁(ξ) + 2 PD(Γ), Z − Z′⟩; relative index in ℤ/d(Γ)."
+      },
+      {
+       "name": "TauCeti.ECH.negOnePow_echIndex",
+       "role": "parity",
+       "statement": "For admissible α, β, (−1)^I = ε(α)ε(β)."
+      },
+      {
+       "name": "TauCeti.ECH.echIndex_ellipsoid",
+       "role": "headline",
+       "statement": "On ∂E(a, b), a/b ∉ ℚ, I(γ₁^{m₁}γ₂^{m₂}, ∅) = 2((m₁+1)(m₂+1) − 1 + Σ_{k≤m₁}⌊ka/b⌋ + Σ_{k≤m₂}⌊kb/a⌋), a bijection onto 2ℕ."
+      },
+      {
+       "name": "TauCeti.ECH.twistedIndex_sub",
+       "role": "compatibility",
+       "statement": "I(α, Z) − I(β, Z′) = I(α, β, Z − Z′), from additivity and reversal of c_τ and Q_τ across ρ; I(α, Z) depends on ρ and τ₀, not on the trivializations over α."
+      }
+     ],
+     "tests": [
+      {
+       "name": "ellipsoid_values",
+       "kind": "computation",
+       "statement": "∂E(1, √2): γ₁, γ₂, γ₁², γ₁γ₂, γ₂², γ₁³ have I = 2, 4, 6, 8, 10, 12."
+      },
+      {
+       "name": "wrong_sign",
+       "kind": "non-example",
+       "statement": "With the F1.4 sign, I(γ₁, ∅) = 0 = I(∅, ∅) and the bijection fails."
+      },
+      {
+       "name": "shifted",
+       "kind": "compatibility",
+       "statement": "In τ′ on γ₁: c = 2, Q = 1, μ = −1, I = 2."
+      },
+      {
+       "name": "fibre_values",
+       "kind": "computation",
+       "statement": "Mapping torus of closed Σ: ⟨c₁(ξ) + 2 PD(Γ), [Σ]⟩ = χ(Σ) + 2d: 2 + 2d (S²), 2d (T²), 0 (genus 2, d = 1, ℤ-grading for φ = id, Γ = [S¹ × pt])."
+      },
+      {
+       "name": "reference_off_orbits",
+       "kind": "computation",
+       "statement": "Rotation of S² by 2πθ, 0 < θ < 1 irrational, d = 1, γ₀ = S¹ × {q} (q not a pole, not a Reeb orbit), constant frames: annuli over arcs give c_τ = Q_τ = 0, I(γ₊, Z) = 1, I(γ₋, Z′) = −1, and I(γ₊, γ₋, Z − Z′) = 2; both odd, as CGHS (24) requires."
+      }
+     ]
+    },
+    {
+     "id": "3.4",
+     "kind": "definition",
+     "name": "TauCeti.ECH.cobordismIndex",
+     "statement": "In a cobordism X with Z ∈ H₂(X, α₊, α₋), I(Z) = c_τ(Z) + Q_τ(Z) + μ_τ(α₊) − μ_τ(α₋), where c_τ is the relative first Chern number of the determinant line of TX with the trivialization induced by τ on ξ± and by ∂_s on the complementary line.",
+     "hypotheses": [
+      "X a symplectic cobordism between positive stable Hamiltonian structures"
+     ],
+     "locator": {
+      "source": "Hut09",
+      "where": "§4.2, Definition 4.3, Example 4.8, Example 4.10"
+     },
+     "prerequisites": [
+      "target:1.5",
+      "target:3.3"
+     ],
+     "api": [
+      {
+       "name": "TauCeti.ECH.cobordismIndex_symplectization",
+       "role": "compatibility",
+       "statement": "On ℝ × Y the definitions agree with 3.1-3.3."
+      },
+      {
+       "name": "TauCeti.ECH.cobordismIndex_closed",
+       "role": "computation",
+       "statement": "For closed C ∈ H₂(X), I(C) = ⟨c₁(TX), C⟩ + C · C."
+      }
+     ],
+     "tests": [
+      {
+       "name": "line",
+       "kind": "computation",
+       "statement": "ℂP² line: 3 + 1 = 4; adjunction 3 = 2 + 1."
+      },
+      {
+       "name": "exceptional",
+       "kind": "computation",
+       "statement": "Exceptional sphere in the blow-up of ℂP² at a point: 1 − 1 = 0; adjunction 1 = 2 − 1 (ℂP² itself has form (1), no class of square −1)."
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "key": "L4",
+   "title": "Holomorphic curves and currents",
+   "targets": [
+    {
+     "id": "4.1",
+     "kind": "definition",
+     "name": "TauCeti.ECH.HolomorphicCurve",
+     "statement": "A holomorphic curve in X with admissible J is a J-holomorphic map from a punctured compact Riemann surface, nonconstant on each component, modulo biholomorphism, each puncture a positive or negative end asymptotic to a cylinder over an iterate of a Reeb orbit. M(α₊, α₋) has total end multiplicities given by α±; [u] ∈ H₂(X, α₊, α₋); simple and irreducible curves; ind(C) = −χ(C) + 2c_τ(C) + μ⁰_τ(C).",
+     "hypotheses": [
+      "X a symplectic cobordism with admissible J"
+     ],
+     "locator": {
+      "source": "Hut09",
+      "where": "§4.3, Definitions 4.4-4.6, Notation 4.11, Definition 4.12; HutLN §3.1, (3.1); HT07 §1.1; CGHS Lemma 3.3; Hut09 Proposition 4.9 (δ(C), cited)"
+     },
+     "prerequisites": [
+      "target:1.5",
+      "target:3.4",
+      "tauceti:TauCeti.IsPseudoholomorphic",
+      "tauceti:Module.Dual.IsCylindricalComplexStructure.apply_apply_snd_eq",
+      "tauceti:Module.Dual.IsCylindricalComplexStructure.apply_apply_snd_nonneg",
+      "tauceti:TauCeti.SmoothForm.omegaEnergyDensity_nonneg",
+      "tauceti:TauCeti.SmoothForm.omegaEnergy_trivialCylinder",
+      "roadmap:HeegaardFloer §4.6b",
+      "roadmap:HeegaardFloer §4.6e"
+     ],
+     "api": [
+      {
+       "name": "TauCeti.ECH.fredholmIndex_indep",
+       "role": "well-definedness",
+       "statement": "ind(C) does not depend on τ: 2c_τ − 2c_{τ′} = 2q(τ − τ′), μ⁰_τ − μ⁰_{τ′} = 2q(τ′ − τ)."
+      },
+      {
+       "name": "TauCeti.ECH.omega_nonneg",
+       "role": "positivity",
+       "statement": "In a symplectization ω(v, Jv) = ω(w, Jw) ≥ 0 (pointwise Tau Ceti's Module.Dual.IsCylindricalComplexStructure.apply_apply_snd_eq and .apply_apply_snd_nonneg; for holomorphic maps TauCeti.SmoothForm.omegaEnergyDensity_nonneg); to prove: equality exactly on span(∂_s, R)."
+      },
+      {
+       "name": "TauCeti.ECH.integral_dlambda",
+       "role": "Stokes",
+       "statement": "In the contact case ∫_C dλ = A(α₊) − A(α₋) ≥ 0."
+      },
+      {
+       "name": "TauCeti.ECH.closed_curve_const",
+       "role": "rigidity",
+       "statement": "A closed J-curve in a contact symplectization is constant."
+      }
+     ],
+     "tests": [
+      {
+       "name": "trivial_cylinder",
+       "kind": "degenerate",
+       "statement": "ℝ × γ: χ = 0, c_τ = 0, μ⁰ = 0, ind = 0, ω-energy 0; same for unbranched covers."
+      },
+      {
+       "name": "ellipsoid_plane",
+       "kind": "computation",
+       "statement": "Plane over γ₁ in ℝ × ∂E(1, √2): ind = −1 + 2 + 1 = 2 = I; adjunction 1 = 1 + 0 + 0 − 0."
+      },
+      {
+       "name": "fibre_sphere",
+       "kind": "non-example",
+       "statement": "For (dt, σ) on S¹ × S², fibres {(s, t)} × S² are closed nonconstant J-curves."
+      }
+     ]
+    },
+    {
+     "id": "4.2",
+     "kind": "definition",
+     "name": "TauCeti.ECH.HolomorphicCurrent",
+     "statement": "A J-holomorphic current from α to β in ℝ × Y is a finite set {(C_k, d_k)} of distinct irreducible somewhere injective curves with positive multiplicities whose weighted ends have total multiplicities mᵢ at +∞ and nⱼ at −∞; [C] = Σ d_k[C_k], I(C) = I(α, β, [C]), M_k(α, β) = {I = k}, with somewhere injective, embedded, connector and twisted-current (Z′ + [C] = Z) notions.",
+     "hypotheses": [
+      "J admissible on ℝ × Y"
+     ],
+     "locator": {
+      "source": "HutLN",
+      "where": "§3.1; CGH1 §3.2; CGHS (23)"
+     },
+     "prerequisites": [
+      "target:3.3",
+      "target:4.1"
+     ],
+     "api": [
+      {
+       "name": "TauCeti.ECH.HolomorphicCurrent.translate",
+       "role": "invariance",
+       "statement": "ℝ-translation preserves [C] and I."
+      },
+      {
+       "name": "TauCeti.ECH.HolomorphicCurrent.isTrivial_iff",
+       "role": "characterisation",
+       "statement": "A current is ℝ-invariant iff it is a union of trivial cylinders with multiplicities."
+      },
+      {
+       "name": "TauCeti.ECH.twistedIndex_current",
+       "role": "compatibility",
+       "statement": "If Z′ + [C] = Z then I(α, Z) − I(β, Z′) = I(C)."
+      }
+     ],
+     "tests": [
+      {
+       "name": "double_trivial",
+       "kind": "non-example",
+       "statement": "{(ℝ × γ, 2)} has I = 0 and is not somewhere injective."
+      },
+      {
+       "name": "union_not_additive",
+       "kind": "computation",
+       "statement": "Plane over γ₁ ∪ ℝ × γ₂ in ℝ × ∂E(1, √2): I = 8 − 4 = 4 ≠ 2 + 0; excess 2 lk(γ₁, γ₂)."
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "key": "L5",
+   "title": "Chain complexes",
+   "targets": [
+    {
+     "id": "5.1",
+     "kind": "construction",
+     "name": "TauCeti.ECH.chainComplex",
+     "statement": "For a nondegenerate stable Hamiltonian structure, Γ ∈ H₁(Y) and ECH-regular J, ECC(Y, λ, Γ, J) is the 𝔽₂-space on admissible orbit sets of class Γ with ∂α = Σ_β #(M₁(α, β)/ℝ)β; the twisted complex on pairs (α, [Z]), Z ∈ H₂(Y, α, ρ)/G, has ∂(α, [Z]) = Σ_C (β, [Z − [C]]) over 𝔽₂[H₂(Y)/G]. ∂² = 0 is cited (HT07 Theorem 7.20).",
+     "hypotheses": [
+      "J ECH-regular for Γ: M₁(α, β)/ℝ finite and finitely many β for each α"
+     ],
+     "locator": {
+      "source": "HutLN",
+      "where": "§3.5, Lemma 5.10, (1.15); HS06 Definitions 11.8-11.9; CGH1 §2.4; HT07 Theorem 7.20"
+     },
+     "prerequisites": [
+      "target:1.3",
+      "target:3.3",
+      "target:4.2",
+      "mathlib:ZMod",
+      "mathlib:HomologicalComplex"
+     ],
+     "api": [
+      {
+       "name": "TauCeti.ECH.chainComplex_twisted_top",
+       "role": "compatibility",
+       "statement": "The twisted complex with G = H₂(Y) is the untwisted complex."
+      },
+      {
+       "name": "TauCeti.ECH.differential_grading",
+       "role": "grading",
+       "statement": "⟨∂α, β⟩ ≠ 0 implies I(α, β) = 1 in ℤ/d(Γ) and ε(β) = −ε(α)."
+      },
+      {
+       "name": "TauCeti.ECH.differential_action",
+       "role": "filtration",
+       "statement": "Contact case: ⟨∂α, β⟩ ≠ 0 implies A(α) ≥ A(β), so ECC^L is a subcomplex."
+      }
+     ],
+     "tests": [
+      {
+       "name": "ellipsoid",
+       "kind": "computation",
+       "statement": "∂E(a, b): all indices even, ∂ = 0, one generator in each even degree."
+      },
+      {
+       "name": "elliptic_sets",
+       "kind": "characterisation",
+       "statement": "∂ never joins two orbit sets made of elliptic orbits."
+      },
+      {
+       "name": "sphere_twisted",
+       "kind": "degenerate",
+       "statement": "H₂(S³) = 0: fully twisted and untwisted complexes coincide."
+      }
+     ]
+    },
+    {
+     "id": "5.2",
+     "kind": "construction",
+     "name": "TauCeti.ECH.uMap",
+     "statement": "For connected Y, z on no Reeb orbit and suitable J, U_z α = Σ_β #{C ∈ M₂(α, β) : (0, z) ∈ C}β; for a path η from z to z′ avoiding orbits, K_η α = Σ_β #{(C, y) ∈ M₁(α, β) × η : (0, y) ∈ C}β. U_z is a chain map and ∂K_η + K_η∂ = U_z − U_{z′} (cited).",
+     "hypotheses": [
+      "Y connected",
+      "z not on any Reeb orbit",
+      "J generic"
+     ],
+     "locator": {
+      "source": "HutLN",
+      "where": "§3.8, (3.14)-(3.15); §1.4 item 1"
+     },
+     "prerequisites": [
+      "target:5.1"
+     ],
+     "api": [
+      {
+       "name": "TauCeti.ECH.uMap_grading",
+       "role": "grading",
+       "statement": "⟨U_z α, β⟩ ≠ 0 implies I(α, β) = 2 and ε(α) = ε(β)."
+      },
+      {
+       "name": "TauCeti.ECH.uMap_action",
+       "role": "filtration",
+       "statement": "Contact case: U_z preserves ECC^L."
+      },
+      {
+       "name": "TauCeti.ECH.uMap_empty",
+       "role": "degenerate",
+       "statement": "Contact case: U_z ∅ = 0."
+      },
+      {
+       "name": "TauCeti.ECH.uMap_components",
+       "role": "compatibility",
+       "statement": "For disconnected Y there is one U map per component."
+      }
+     ],
+     "tests": [
+      {
+       "name": "empty_current",
+       "kind": "computation",
+       "statement": "A current from ∅ has 0 ≤ ∫dλ = −A(β): β = ∅ and the current is empty."
+      },
+      {
+       "name": "ellipsoid_steps",
+       "kind": "computation",
+       "statement": "∂E(1, √2): index-2 steps γ₁→∅, γ₂→γ₁, γ₁²→γ₂, γ₁γ₂→γ₁², γ₂²→γ₁γ₂ all lower action."
+      },
+      {
+       "name": "path_not_Y",
+       "kind": "non-example",
+       "statement": "With y ∈ Y instead of y ∈ η (HutLN §3.8 as printed) the counted set is two-dimensional, not finite."
+      }
+     ]
+    },
+    {
+     "id": "5.3",
+     "kind": "construction",
+     "name": "TauCeti.ECH.periodicFloerComplex",
+     "statement": "For φ a d-nondegenerate symplectomorphism of a closed surface and Γ of degree d ≥ 1, c(Γ) = c₁(V) + 2 PD(Γ); the untwisted PFC (monotone case) on admissible orbit sets of class Γ, the twisted PFC on pairs (α, Z), Z ∈ H₂(Y_φ, α, ρ), for a reference cycle ρ of 3.3 (a weighted link of class Γ positively transverse to V, with trivializations τ₀; CGHS's d·γ₀ is one exactly when Γ = d[γ₀], as always on S²), graded by the twisted grading I(α, Z) of 3.3, and its completion with Novikov coefficients Nov(𝔽₂, H₂(Y_φ), −⟨[ω_φ], ·⟩).",
+     "hypotheses": [
+      "Σ closed connected with area form",
+      "φ d-nondegenerate",
+      "J admissible and PFH-regular"
+     ],
+     "locator": {
+      "source": "HS05",
+      "where": "§2, (5)-(8) and 'The chain complex'; Hut02 Proposition 1.6(d); CGHS §3.2-3.3 (footnote 14), (19), (22)-(24); HS06 Definition 11.8, (107); LT12 Definition 1.1, §1.1 and §2.2 (regular J), Corollary 1.3, §6.2 (6.4), (6.6)"
+     },
+     "prerequisites": [
+      "target:1.1",
+      "target:1.3",
+      "target:1.4",
+      "target:3.3",
+      "target:4.2",
+      "target:5.1",
+      "roadmap:MorseNovikov §1.1",
+      "roadmap:AlgebraicTopology §5.2",
+      "tauceti:TauCeti.NovikovSeries",
+      "tauceti:TauCeti.IsNondegenerateUpToPeriod"
+     ],
+     "api": [
+      {
+       "name": "TauCeti.ECH.pairing_fibre",
+       "role": "headline",
+       "statement": "⟨c(Γ), [Σ]⟩ = χ(Σ) + 2d."
+      },
+      {
+       "name": "TauCeti.ECH.area_eq_of_echIndex_eq",
+       "role": "headline",
+       "statement": "If [ω_φ] = ν c(Γ) and I(Z) = I(Z′) then ∫_Z ω_φ = ∫_{Z′} ω_φ."
+      },
+      {
+       "name": "TauCeti.ECH.exists_referenceCycle",
+       "role": "existence",
+       "statement": "Every class Γ of degree d ≥ 1 is the class of d disjoint embedded loops t ↦ [t, x(t)] of degree one, positively transverse to V (Wang sequence: the kernel of the degree is the image of H₁(Σ))."
+      }
+     ],
+     "tests": [
+      {
+       "name": "sphere_monotone",
+       "kind": "computation",
+       "statement": "S², any φ, d ≥ 1: monotone with ν = A/(2 + 2d) > 0."
+      },
+      {
+       "name": "torus_monotone",
+       "kind": "computation",
+       "statement": "T², φ = id, Γ = d[S¹ × pt]: monotone with ν = A/(2d)."
+      },
+      {
+       "name": "genus_two",
+       "kind": "non-example",
+       "statement": "Genus 2, d = 1: ⟨c(Γ), [Σ]⟩ = 0 but area A > 0, not monotone."
+      },
+      {
+       "name": "not_section_multiple",
+       "kind": "non-example",
+       "statement": "T², φ(x, y) = (x + f(y), y), f(y₀) = 0, f(y₁) = 1: [γ_{y₁}] − [γ_{y₀}] = ±(1, 0) in H₁(T²) ⊂ H₁(Y_φ), so Γ = [γ_{y₀}] + [γ_{y₁}] of degree 2 is not 2[γ] for any degree-one γ and H₂(Y_φ, α, 2γ) = ∅ for every α of class Γ; ρ = γ_{y₀} + γ_{y₁} is a reference cycle for Γ."
+      },
+      {
+       "name": "rotation",
+       "kind": "compatibility",
+       "statement": "Irrational rotation of S²: all generators elliptic, ∂ = 0, consistent with CGHS (24)."
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "key": "L6",
+   "title": "The contact class and hat ECH",
+   "targets": [
+    {
+     "id": "6.1",
+     "kind": "theorem",
+     "name": "TauCeti.ECH.differential_empty",
+     "statement": "For a nondegenerate contact form and ECH-regular J, the empty orbit set is a cycle: ∂∅ = 0. The ECH contact class c(ξ) = [∅] ∈ ECH(Y, λ, 0, J); its independence of λ and J is cited.",
+     "hypotheses": [
+      "λ nondegenerate contact form",
+      "J ECH-regular for Γ = 0"
+     ],
+     "locator": {
+      "source": "HutLN",
+      "where": "§1.4 item 2"
+     },
+     "prerequisites": [
+      "target:4.1",
+      "target:5.1"
+     ],
+     "api": [
+      {
+       "name": "TauCeti.ECH.currents_from_empty",
+       "role": "rigidity",
+       "statement": "Every current from ∅ is empty: ∫dλ forces β = ∅, closed curves are constant."
+      }
+     ],
+     "tests": [
+      {
+       "name": "ellipsoid",
+       "kind": "computation",
+       "statement": "On ∂E(a, b), [∅] is the nonzero class in degree 0."
+      },
+      {
+       "name": "overtwisted",
+       "kind": "non-example",
+       "statement": "Overtwisted ξ: ∂γ = ∅ for the shortest orbit, so the cycle ∅ is a boundary and c(ξ) = 0."
+      }
+     ]
+    },
+    {
+     "id": "6.2",
+     "kind": "construction",
+     "name": "TauCeti.ECH.hatComplex",
+     "statement": "For connected Y, the hat complex is the mapping cone of U_z: ECC ⊕ ECC with D(a, b) = (∂a, U_z a + ∂b), graded ECC_n ⊕ ECC_{n−1}; for Γ = 0 the hat contact class ĉ(ξ) is the class of the cycle (∅, 0).",
+     "hypotheses": [
+      "Y connected",
+      "λ nondegenerate contact form",
+      "∂² = 0 and ∂U_z = U_z∂"
+     ],
+     "locator": {
+      "source": "CGH3",
+      "where": "§6.1, Lemmas 6.1.2-6.1.3 and 6.1.6; CGH1 §1.1"
+     },
+     "prerequisites": [
+      "target:5.1",
+      "target:5.2",
+      "target:6.1",
+      "mathlib:HomologicalComplex.homotopyCofiber",
+      "mathlib:ComplexShape.down",
+      "mathlib:CategoryTheory.ShortComplex.ShortExact.δ",
+      "mathlib:CategoryTheory.ShortComplex.ShortExact.homology_exact₂",
+      "mathlib:CategoryTheory.ShortComplex.ShortExact.homology_exact₃"
+     ],
+     "api": [
+      {
+       "name": "TauCeti.ECH.hatComplex_eq_homotopyCofiber",
+       "role": "well-definedness",
+       "statement": "Regraded by F_k = ECC_{k+1}, G_k = ECC_{k−1} (shape ComplexShape.down on ℤ/d(Γ)), U_z : F → G is a morphism and ECĈ is Mathlib's HomologicalComplex.homotopyCofiber of it, with differential (−∂a, U_z a + ∂b) = D over 𝔽₂; in particular D² = 0."
+      },
+      {
+       "name": "TauCeti.ECH.hatComplex_delta",
+       "role": "exact sequence",
+       "statement": "0 → ECC → ECĈ → ECC → 0 has connecting map U_z."
+      },
+      {
+       "name": "TauCeti.ECH.hatComplex_basepoint",
+       "role": "invariance",
+       "statement": "If ∂K + K∂ = U_z − U_{z′}, (a, b) ↦ (a, b + Ka) is an isomorphism of cones."
+      },
+      {
+       "name": "TauCeti.ECH.ker_quasiIso_cone",
+       "role": "comparison",
+       "statement": "If U is surjective, ker U → Cone(U), a ↦ (a, 0), is a quasi-isomorphism (CGH3 Lemma 6.1.6)."
+      },
+      {
+       "name": "TauCeti.ECH.hatContactClass_proj",
+       "role": "comparison",
+       "statement": "(∅, 0) is a cycle since ∂∅ = 0 and U_z∅ = 0; its class maps to c(ξ) under the projection to the first summand."
+      }
+     ],
+     "tests": [
+      {
+       "name": "model",
+       "kind": "computation",
+       "statement": "ζ_k in degree 2k, ∂ = 0, Uζ_k = ζ_{k−1}: cone homology 𝔽₂ in degree 0 spanned by (ζ₀, 0)."
+      },
+      {
+       "name": "basepoint_iff",
+       "kind": "characterisation",
+       "statement": "(a, b) ↦ (a, b + Ka) is a chain map iff ∂K + K∂ = U_z − U_{z′}."
+      },
+      {
+       "name": "hat_class_not_inclusion",
+       "kind": "non-example",
+       "statement": "In the model with ζ₀ = ∅, (0, ∅) = D(ζ₁, 0) is a boundary while (∅, 0) spans the cone homology."
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "key": "L7",
+   "title": "Morse–Bott tori and boundary tori",
+   "targets": [
+    {
+     "id": "7.1",
+     "kind": "definition",
+     "name": "TauCeti.ECH.IsMorseBottTorus",
+     "statement": "A Morse–Bott torus is an embedded torus T foliated by an S¹-family of embedded Reeb orbits of equal period, nondegenerate normally; in an oriented basis (v₁ transverse, v₂ tangent) of ξ_p the return map is [[1, 0], [a, 1]], a ≠ 0, and T is positive if a > 0, negative if a < 0. Perturbed orbits: CZ(e^k) = ±1, CZ(h) = 0.",
+     "hypotheses": [
+      "(λ, ω) a stable Hamiltonian structure, possibly on a manifold with boundary"
+     ],
+     "locator": {
+      "source": "CGH0",
+      "where": "§4.1, Definition 4.1.1, Proposition 4.1.2(3), Definition 4.3.1"
+     },
+     "prerequisites": [
+      "target:1.2",
+      "target:2.1"
+     ],
+     "api": [
+      {
+       "name": "TauCeti.ECH.IsMorseBottTorus.sign_indep",
+       "role": "well-definedness",
+       "statement": "sign a is independent of p and of the oriented basis: a′ = ca/f with cf > 0."
+      },
+      {
+       "name": "TauCeti.ECH.IsMorseBottTorus.isPositive_iff",
+       "role": "characterisation",
+       "statement": "T is positive iff ω(v, Pv) > 0 for v ∈ ξ_p not tangent to T."
+      }
+     ],
+     "tests": [
+      {
+       "name": "boundary_shear",
+       "kind": "computation",
+       "statement": "CGH1 Lemma 2.1.2 shear (y, θ) ↦ (y, θ − y): in the oriented basis (∂_y, f∂_θ − g∂_t) (dα = dy ∧ dθ at y = 0) the return map is [[1, 0], [−1/f, 1]], negative; (y, θ) ↦ (y, θ + y) gives a positive torus."
+      },
+      {
+       "name": "omega_test",
+       "kind": "computation",
+       "statement": "P = [[1, 0], [−1, 1]]: ω(v₁, Pv₁) = −ω(v₁, v₂) < 0."
+      },
+      {
+       "name": "limit_typo",
+       "kind": "compatibility",
+       "statement": "CGH0 Remark 4.3.2 prints ε → 1; (P4) gives the limit ε → 0."
+      },
+      {
+       "name": "identity_degenerate",
+       "kind": "degenerate",
+       "statement": "h = id near ∂S: the return map along ∂N is the identity, a = 0, the eigenvalue 1 has all of ξ as eigenspace; not Morse–Bott."
+      }
+     ]
+    },
+    {
+     "id": "7.2",
+     "kind": "construction",
+     "name": "TauCeti.ECH.pageComplex",
+     "statement": "For S with connected boundary and h equal to the shear (y, θ) ↦ (y, θ − y) near ∂S, on N = N(S, h): ECC♭_j and ECC_j generated by orbit sets from P ∪ {e} or P ∪ {e, h} meeting the page j times, inclusions I_j(γ) = eγ, direct limits ECH(N, ∂N) and ECĤ(N, ∂N); the flux F_h on ker(h_* − 1); the perturbed structure (α₀, ω + λ df ∧ α₀) on N⁺. Differentials count Morse–Bott buildings and are data.",
+     "hypotheses": [
+      "S compact oriented with connected boundary",
+      "h ∈ Diff(S, ∂S) the shear near ∂S"
+     ],
+     "locator": {
+      "source": "CGH1",
+      "where": "§§2.1-2.3, Lemma 2.1.2, (2.2.1); §§3.1-3.3, 3.7; CGH0 §§4.2, 7.3, Lemma 7.3.1"
+     },
+     "prerequisites": [
+      "target:1.1",
+      "target:1.3",
+      "target:5.1",
+      "target:5.3",
+      "target:7.1",
+      "roadmap:AlgebraicTopology §5.2"
+     ],
+     "api": [
+      {
+       "name": "TauCeti.ECH.pageInclusion_class",
+       "role": "compatibility",
+       "statement": "I_j preserves the class in H₁(N, ∂N) ([e] = 0) and raises page intersection by one."
+      },
+      {
+       "name": "TauCeti.ECH.flux_wellDefined",
+       "role": "well-definedness",
+       "statement": "F_h is well defined since H₂(S) = 0 and depends only on [ζ]."
+      },
+      {
+       "name": "TauCeti.ECH.flux_eq_pairing",
+       "role": "Wang",
+       "statement": "H₂(N) ≅ ker(h_* − 1); ω integrates over the torus (ζ × [0, 1]) ∪ B to F_h(ζ)."
+      },
+      {
+       "name": "TauCeti.ECH.flux_eq_zero_of_exact",
+       "role": "vanishing",
+       "statement": "If ω = dα on N the flux vanishes and ω-area on H₂(N, γ, γ′) depends only on γ, γ′."
+      },
+      {
+       "name": "TauCeti.ECH.isStableHamiltonian_perturb",
+       "role": "perturbation",
+       "statement": "If dα₀ = 0, (α₀, ω + λ df ∧ α₀) is stable Hamiltonian with R′ = R₀ + λX."
+      }
+     ],
+     "tests": [
+      {
+       "name": "stage_j",
+       "kind": "computation",
+       "statement": "I_j(∅) = e; the image of ∅ at stage j is e^j."
+      },
+      {
+       "name": "closed_torus",
+       "kind": "non-example",
+       "statement": "Translation of T² by v, loop class w: flux det(w, v) only modulo the area 1."
+      },
+      {
+       "name": "perturbed_reeb",
+       "kind": "computation",
+       "statement": "(ω + λ df ∧ α₀)(R₀ + λX, ·) = λ² df(X) α₀ = 0 since df(X) = ω(X, X) = 0."
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "key": "L8",
+   "title": "Actions and spectral invariants",
+   "targets": [
+    {
+     "id": "8.1",
+     "kind": "definition",
+     "name": "TauCeti.ECH.spectrum",
+     "statement": "For a nondegenerate contact form, ECH^L is the homology of ECC^L = span{A < L}; for connected Y with c(ξ) ≠ 0, c_k(Y, λ) = inf{L : ∃ η ∈ ECH^L(Y, λ, 0), U^k η = [∅] in ECH^L} (∞ if none); for disconnected Y the condition is U₁^{k₁} ⋯ U_n^{k_n} η = [∅] for all k₁ + ⋯ + k_n = k. For a nonzero class σ ∈ ECH(Y, λ, Γ), c_σ(Y, λ) = inf{L : σ ∈ im ι_L}.",
+     "hypotheses": [
+      "λ nondegenerate contact form",
+      "c(ξ) ≠ 0"
+     ],
+     "locator": {
+      "source": "HutLN",
+      "where": "§1.4 item 3; §1.5, Example 1.11, (1.19)-(1.20), Lemma 1.14, (1.23)-(1.24); Proposition 4.1"
+     },
+     "prerequisites": [
+      "target:5.1",
+      "target:5.2",
+      "target:6.1"
+     ],
+     "api": [
+      {
+       "name": "TauCeti.ECH.spectrum_zero",
+       "role": "normalisation",
+       "statement": "c₀ = 0."
+      },
+      {
+       "name": "TauCeti.ECH.spectrum_mono",
+       "role": "monotonicity",
+       "statement": "c_k ≤ c_{k+1}."
+      },
+      {
+       "name": "TauCeti.ECH.spectrum_lt_top_iff",
+       "role": "characterisation",
+       "statement": "c_k < ∞ iff c(ξ) ∈ im U^k."
+      },
+      {
+       "name": "TauCeti.ECH.spectrum_mem_actions",
+       "role": "attainment",
+       "statement": "Finite c_k and every c_σ are actions of orbit sets: ECC^L changes only at action values, finitely many below any L."
+      }
+     ],
+     "tests": [
+      {
+       "name": "ellipsoid",
+       "kind": "computation",
+       "statement": "∂E(1, √2): c₁, …, c₆ = 1, √2, 2, 1 + √2, 2√2, 3, the sequence N(1, √2)."
+      },
+      {
+       "name": "strict_vs_nonstrict",
+       "kind": "compatibility",
+       "statement": "{L : ζ₁ ∈ ECC^{<L}} = (1, ∞) and the non-strict set [1, ∞) have the same infimum."
+      },
+      {
+       "name": "class_invariants",
+       "kind": "computation",
+       "statement": "∂E(1, √2): ∂ = 0, so [ζ_k] ∈ im ι_L iff L > A(ζ_k); c_{[ζ_k]} = A(ζ_k) = c_k, e.g. 0, 1, √2 for k = 0, 1, 2."
+      }
+     ]
+    },
+    {
+     "id": "8.2",
+     "kind": "definition",
+     "name": "TauCeti.ECH.pfhSpectralInvariant",
+     "statement": "On the twisted complex of any stable Hamiltonian structure A(α, Z) = ∫_Z ω (for a contact form ∫_Z dλ = A(α) − A(ρ)); on twisted PFC, A(α, Z) = ∫_Z ω_φ and PFC~^L = span{A ≤ L}; for σ ≠ 0 in twisted PFH, c_σ(φ) = inf{L : σ ∈ im(PFH~^L → PFH~)}.",
+     "hypotheses": [
+      "φ d-nondegenerate",
+      "(φ, Γ) monotone for attainment"
+     ],
+     "locator": {
+      "source": "CGHS",
+      "where": "§3.3, (25) and observations 1-2; Remark 3.10"
+     },
+     "prerequisites": [
+      "target:4.1",
+      "target:5.1",
+      "target:5.3"
+     ],
+     "api": [
+      {
+       "name": "TauCeti.ECH.pfcFiltration_subcomplex",
+       "role": "filtration",
+       "statement": "If Z′ + [C] = Z then A(β, Z′) = A(α, Z) − ∫_C ω ≤ A(α, Z), by positivity (4.1)."
+      },
+      {
+       "name": "TauCeti.ECH.twistedAction_contact",
+       "role": "computation",
+       "statement": "For ω = dλ, ∫_Z dλ = A(α) − A(ρ) by Stokes, independent of Z."
+      },
+      {
+       "name": "TauCeti.ECH.finite_actions_of_monotone",
+       "role": "finiteness",
+       "statement": "Under monotonicity the action takes finitely many values in each grading."
+      },
+      {
+       "name": "TauCeti.ECH.pfhSpectralInvariant_mem",
+       "role": "attainment",
+       "statement": "For a monotone (φ, Γ), c_σ of homogeneous σ is the action of a generator."
+      },
+      {
+       "name": "TauCeti.ECH.pfhSpectralInvariant_shift",
+       "role": "reference",
+       "statement": "Shifting reference classes by A shifts actions by ∫_A ω_φ and gradings by ⟨c(Γ), A⟩."
+      }
+     ],
+     "tests": [
+      {
+       "name": "rotation_shift",
+       "kind": "computation",
+       "statement": "Irrational rotation of S², d = 1: Z ↦ Z + [S²] raises action by A and grading by 4."
+      },
+      {
+       "name": "cone_shift",
+       "kind": "compatibility",
+       "statement": "The chain isomorphism (α, Z) ↦ (α, Z + [S²]) carries σ to σ′ with c_{σ′} = c_σ + A."
+      },
+      {
+       "name": "differential_action",
+       "kind": "characterisation",
+       "statement": "⟨∂(α, Z), (β, Z′)⟩ ≠ 0 forces A(β, Z′) ≤ A(α, Z)."
+      },
+      {
+       "name": "exact_vs_mapping_torus",
+       "kind": "non-example",
+       "statement": "Contact form on S¹ × S²: ∫_{[S²]} dλ = 0, so Z ↦ Z + [S²] keeps the action; for (dt, ω_φ) on the mapping torus of S² it adds the area A."
+      }
+     ]
+    }
+   ]
+  }
+ ],
+ "suppliers": [
+  {
+   "roadmap": "ContactGeometry",
+   "sections": [
+    "§2.1",
+    "§4.1"
+   ],
+   "what": "Layer 2: the Reeb field of a contact form (Tau Ceti reebVectorField, λ(R) = 1, ι_R dλ = 0); §4.1: the symplectization, whose form −dλ′ with λ′ = −e^s λ is d(e^s λ). Used in the Conventions, 1.1 and 1.5."
+  },
+  {
+   "roadmap": "AlgebraicTopology",
+   "sections": [
+    "§2.1",
+    "§5.2",
+    "§6.4"
+   ],
+   "what": "Relative singular homology of pairs (1.4), the Wang sequence of a mapping torus (5.3, 7.2), Poincaré duality, which defines the intersection pairing A · Γ = ⟨PD(Γ), A⟩ (1.4, 3.2)."
+  },
+  {
+   "roadmap": "CharacteristicClasses",
+   "sections": [
+    "§2.2",
+    "§2.3"
+   ],
+   "what": "Euler classes of oriented plane bundles and signed zero counts of transverse sections (3.1)."
+  },
+  {
+   "roadmap": "GeometricTopology",
+   "sections": [
+    "§4.2"
+   ],
+   "what": "Conventions (right-handed crossing +1, linking number half the mixed crossings, positive Hopf link +1) and §4.2 diagrams and braid closures (2.2)."
+  },
+  {
+   "roadmap": "HeegaardFloer",
+   "sections": [
+    "§4.1",
+    "§4.6b",
+    "§4.6e"
+   ],
+   "what": "Almost complex foundations (1.5); the local notion of a somewhere injective point (§4.6b) and positive local intersection multiplicities of distinct simple J-branches, which weight δ(C) (§4.6e), in 4.1; their statements about closed curves are not used. §3.4 (F1.4, CZ = −μ_RS) is compared in the Conventions, not consumed."
+  },
+  {
+   "roadmap": "MorseNovikov",
+   "sections": [
+    "§1.1"
+   ],
+   "what": "Novikov completion Nov(R, H, N) (Tau Ceti NovikovSeries), used in 5.3 with H = H₂(Y_φ), N = −⟨[ω_φ], ·⟩."
+  },
+  {
+   "roadmap": "SurfaceBundlesAndMappingClassGroupsOfSpheres",
+   "sections": [
+    "§5.3"
+   ],
+   "what": "The monodromy of the smooth mapping torus (flow at time 1 is φ on the fibre), used in the Conventions and 1.2."
+  }
+ ],
+ "consumers": [
+  {
+   "roadmap": "HeegaardFloerEqualsEmbeddedContactHomology",
+   "what": "A planned research roadmap for CGH1 Theorem 1.2.1, CGH2 Theorems 1.0.1-1.0.2 and CGH3 Theorem 1.0.1; it would cite 1.1-1.5, 2.1-2.3, 3.3, 4.2, 5.1-5.3, 6.1-6.2 and 7.1-7.2, and owns open books, the isomorphism H₁(M) ≅ H₁(N, ∂N) and the HF-curve index of CGH1 §4.5."
+  },
+  {
+   "roadmap": "SimplicityConjecture",
+   "what": "A planned research roadmap for CGHS Theorems 1.10-1.11; it would cite 1.1-1.5, 3.3, 5.3 and 8.2."
+  }
+ ],
+ "gaps": []
+}
