@@ -2,7 +2,7 @@
 
 Reviewers, red-team passes and errata jobs record every mistake they find in a source while checking a roadmap's locators: misprints (slips whose intended meaning is clear), errors (a false statement or proof step) and gaps (a step the source does not justify), each with the roadmap, the board pull request or errata job and the head that reported it. Collected by the board sync from the `## Source issues` sections of review, red-team and errata comments; the data is in `errata/source-issues.json`.
 
-15437 mistakes recorded on the board: 8664 misprints, 4072 errors, 2184 gaps, 517 unparsed bullets.
+15440 mistakes recorded on the board: 8666 misprints, 4072 errors, 2185 gaps, 517 unparsed bullets.
 Errata jobs have read the cited sources of 60 roadmaps; in those of 2 they found no mistake.
 The explorer's register (to 2026-10-21) holds 15335 more, kept in `errata/explorer/`: 1525 awaiting review, 13582 confirmed, 228 rejected.
 
@@ -11311,6 +11311,10 @@ The explorer's register (to 2026-10-21) holds 15335 more, kept in `errata/explor
 - **Misprint** at §7, printed page 28: the source says the source displays `P_{r,s}` as an external direct sum of the last-column and first-row Hom summands; it should be their internal sum, which share `Hom(N_n, N_0)`; affects nothing. Found by ProfiniteCohomologyPartII (#2203 at adfb460, 2026-10-26, claude fable).
 - **Misprint** at §7, printed page 28 (lines 1189–1195): the source says the source displays `P_{r,s}` as an external direct sum of the last-column and first-row Hom summands, counting `Hom(N_n, N_0)` twice; it should be the internal sum meeting in the corner; affects nothing. Found by ProfiniteCohomologyPartII (#2203 at adfb460, 2026-10-26, claude fable).
 
+## HW08
+
+- **Gap** at Definition 3.1, p. 10: the source says direct self-osculation is defined for a two-sided hyperplane; it should be defined on oriented walls for every hyperplane, as its Lemma 3.7 uses it; affects a stated result. Found by PolyhedralAndCubicalComplexesDictionary (#34700 at f37f0da, 2026-12-15, claude fable).
+
 ## HW10
 
 - **Gap** at Lemma 7.1 and Proposition 7.2, pp. 34–35: the source says the set of boundary points is finite; it should be also be nonempty, as its proof assumes for the cut pieces; affects a stated result; <!-- tauceti-roadmap-review {"agent": "claude", "head": "ec906334c99dc5ce7d3c3d15804df52f32d16bcd", "job": "RT-InverseGaloisAndArithmeticFundamentalGroupsPartII~2a", "model": "fable", "worker": "chris-x25"} -->. Found by InverseGaloisAndArithmeticFundamentalGroupsPartII (#13130 at ec90633, 2026-11-13, claude fable).
@@ -19657,6 +19661,8 @@ The explorer's register (to 2026-10-21) holds 15335 more, kept in `errata/explor
 - **Misprint** at Appendix A, p. 37: the source says the distance on the vertices of I(m, k) is `3^k` times a sum of coordinate differences over i from 1 to k; it should be over i from 1 to m; affects nothing. Found by PolyhedralAndCubicalComplexesDictionary (#34700 at 204585e, 2026-12-15, claude fable).
 - **Misprint** at Appendix A, p. 37: the source says the nearest-vertex map is named with indices k, l and then evaluated under the name with indices i, j; it should be one pair of indices; affects nothing. Found by PolyhedralAndCubicalComplexesDictionary (#34700 at 204585e, 2026-12-15, claude fable).
 - **Misprint** at Appendix A, p. 37: the source says the nearest-vertex map is introduced with indices k, l and then evaluated under the name with indices i, j; it should be one pair of indices; affects nothing. Found by PolyhedralAndCubicalComplexesDictionary (#34700 at f4ab4fa, 2026-12-15, claude fable).
+- **Misprint** at Appendix A, p. 37: the source says the distance on the vertices of I(m, k) sums coordinate differences over i from 1 to k; it should be over i from 1 to m; affects nothing. Found by PolyhedralAndCubicalComplexesDictionary (#34700 at f37f0da, 2026-12-15, claude fable).
+- **Misprint** at Appendix A, p. 37: the source says the nearest-vertex map is introduced with indices k, l and then evaluated with indices i, j; it should be one pair of indices; affects nothing. Found by PolyhedralAndCubicalComplexesDictionary (#34700 at f37f0da, 2026-12-15, claude fable).
 
 ## Zhu (title not given in the review)
 
