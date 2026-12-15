@@ -1,0 +1,17 @@
+{
+ "review": {
+  "status": "accepted",
+  "reviewer": "independent-review-PRREVIEW-FiniteGraphConnectionEnergies~2",
+  "head": "5e76a4ef7518dfef79c0501d8396a0cf241ce1be",
+  "pr": 5421,
+  "folder": "FiniteGraphConnectionEnergies",
+  "date": "2026-12-15",
+  "findings": 0,
+  "blocking": 0,
+  "corrections": 3,
+  "format_notes": 2,
+  "notes": "Full re-review. Previous R01, R02 repaired; C04 partly (now C01). All seven sampled sections (1.1-1.4, 2.1-2.3) and all eight Lean theorems recomputed by hand with degenerate cases; adversarial table in the report. Sources: Bandeira-Singer-Spielman locator verified in arXiv v2; the Beasley deposit and Lean companion could not be read legally (not verifiable; scope and licence left to humans). GraphSpectra 1.1 resolved on main. Suggested.lean elaborates with sorry the only warning; one-tactic probe closes nothing; dependency check 0 problems; automatic checks all passed.",
+  "text": "aa3f37763c2fb5b9",
+  "supplier_gaps": "add"
+ }
+}
