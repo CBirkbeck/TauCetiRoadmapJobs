@@ -1,0 +1,28 @@
+{
+ "review": {
+  "status": "accepted",
+  "reviewer": "independent-review-PRREVIEW-PoincareBendixson~6",
+  "head": "98088af9131e53f0627d61f64b0f158107fa49ad",
+  "pr": 6303,
+  "folder": "PoincareBendixson",
+  "date": "2026-12-15",
+  "findings": 0,
+  "blocking": 0,
+  "corrections": 2,
+  "format_notes": 2,
+  "notes": "review of the change against main: 468 changed lines since c5d46a6. The folder is unchanged since the previous review's head. Recomputed every statement, route and Check of the new sections 2.4-2.10 (adversarial table with values); the seeded targets in the change are 2.5 and 2.10, which carry no source locator; the gloss of 2.6 on 2.3 and 6.3 checked. Resolved the four cross-roadmap citations of 2.8 and 2.10 (ArithmeticDynamics 2.18 and 2.28b, SolitaryWavesAndBlowUp 6.4, LyapunovStabilityOfODEs 1.2) and opened 16 Mathlib declarations at the pin. Automatic checks all passed; dependency check 0 problems; Suggested.lean (unchanged) elaborates with 43 sorry warnings only. No layer or item of the README on main removed. Previous small corrections C01, C02 and format notes N01, N02 not repaired and carried over; none blocks. Two arXiv texts read for the wording comparison.",
+  "text": "7f51a4c128e48c72",
+  "supplier_gaps": "add",
+  "carried": {
+   "from": "98088af9131e53f0627d61f64b0f158107fa49ad",
+   "head": "50935364eccb67f2246d7c67657de624e0974ab3",
+   "findings": 2,
+   "lines": 8,
+   "folders": [
+    "PoincareBendixson"
+   ],
+   "corrections": true,
+   "onto": "44cb848441fa92109f24eccfb74380a39a80f9df"
+  }
+ }
+}
