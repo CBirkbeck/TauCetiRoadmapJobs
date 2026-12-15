@@ -226,6 +226,7 @@ CompactQuantumMetricSpaces
 QuantumFoundations
 SchrodingerOperatorsAndSpectralTypes
 StochasticCalculus
+KPZUniversalityClassDictionary
 RelativisticQuantumFieldTheory
 ConstructiveFieldTheoryPhi4
 RicciFlow
