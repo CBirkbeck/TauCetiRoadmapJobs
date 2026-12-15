@@ -1,0 +1,17 @@
+{
+ "review": {
+  "status": "accepted",
+  "reviewer": "independent-review-PRREVIEW-PeriodsAndSpecialValues~19",
+  "head": "39a3c854459f5c512f9a14e8522c4a37ec900cbf",
+  "pr": 6510,
+  "folder": "PeriodsAndSpecialValues",
+  "date": "2026-12-15",
+  "findings": 0,
+  "blocking": 0,
+  "corrections": 2,
+  "format_notes": 1,
+  "notes": "review of the change against main: 30 changed lines since d31cf75. Checked: the 15 substitutions MC.2 -> MotivesAndAlgebraicCycles §§2.1-2.8 against that roadmap at the merge base (Layer 2 = §§2.1-2.8) and at this head (§2.9 added, §2.7 extended); 37 supplier citations of the 10 changed Needs lines and 5 Dependencies paragraphs resolved on main; the record (10 layers kept, no heading or Lean declaration removed); the seeded sample (fixed-fibre projective map, residue coordinates) against Park Definition 3.1, Corollary 4.12, Proposition 5.2 and 7 further locators, with R recomputed; the conflicting open revisions #4629 and #4856; the pull-request text. Automatic checks all passed; depcheck 0 problems; Suggested.lean unchanged, elaborates with 13 sorry warnings only. Two small corrections (supplier contract still names all of MC.2; no stated order against two conflicting revisions) and one format note (PS.3.3a Needs omits BorelRegulators §1.1).",
+  "text": "8d2d725ccc318f70",
+  "supplier_gaps": "add"
+ }
+}
