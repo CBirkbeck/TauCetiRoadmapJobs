@@ -1,0 +1,29 @@
+{
+ "review": {
+  "status": "accepted",
+  "reviewer": "independent-review-PRREVIEW-PoincareBendixson~7",
+  "head": "6be1d5062fdaf2297b1b28b87c4d2551e03487b6",
+  "pr": 6303,
+  "folder": "PoincareBendixson",
+  "date": "2026-12-15",
+  "findings": 0,
+  "blocking": 0,
+  "corrections": 1,
+  "format_notes": 2,
+  "notes": "incremental re-review of 8 changed lines since 98088af: the comparison paragraph of 2.8 (Fatou set of ArithmeticDynamics 2.18 forward stable by the bullet on uniform equicontinuity; comparisons declared remarks) recomputed and its three cross-roadmap citations resolved at this head and on main; previous C01 repaired, previous C02, N01, N02 carried (none blocking); title and description read against the head (61 sections, eight roadmaps, Layer 2 title, Scope sentence), one omission carried as C01; seeded sample falls in the change only at 2.8, which has no source locator; automatic checks all passed; dependency check 0 problems; Suggested.lean elaborates with 43 sorry warnings only, no set_option.",
+  "text": "10d8d1d35eb77444",
+  "supplier_gaps": "add",
+  "carried": {
+   "from": "6be1d5062fdaf2297b1b28b87c4d2551e03487b6",
+   "head": "6be1d5062fdaf2297b1b28b87c4d2551e03487b6",
+   "findings": 1,
+   "lines": 0,
+   "folders": [],
+   "corrections": true
+  },
+  "rewrote": {
+   "from": "5a3bbf1802f182e8",
+   "to": "10d8d1d35eb77444"
+  }
+ }
+}
