@@ -1,0 +1,17 @@
+{
+ "review": {
+  "status": "accepted",
+  "reviewer": "independent-review-PRREVIEW-MinimalSurfaces~24",
+  "head": "f3703378898d73f916f272ca19c2eec3855f9944",
+  "pr": 6212,
+  "folder": "RiemannianGeometry/MinimalSurfaces",
+  "date": "2026-12-15",
+  "findings": 0,
+  "blocking": 0,
+  "corrections": 0,
+  "format_notes": 2,
+  "notes": "incremental re-review of 5 changed lines since dc994a3: the source line of 2.7 read against HK Proposition 2.1, (2.20) and the opening of its proof (repairs the previous C01); the 2.7 expansion, catenoid Check and change-of-centre rule recomputed; the pull request's title and description compared with the folder's diff against the merge base and with this head, nothing contradicted or unstated; no seeded-sample target lies in the changed passage; automatic checks all pass, depcheck 0 problems, Suggested.lean elaborates with five sorry warnings only; two format notes carried.",
+  "text": "9f28c24f3fde505f",
+  "supplier_gaps": "add"
+ }
+}
