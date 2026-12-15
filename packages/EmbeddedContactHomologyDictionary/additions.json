@@ -1,0 +1,11 @@
+{
+  "additions": [
+    {
+      "slug": "neat-surface-intersection-numbers",
+      "supplier": "SurfacesInFourManifolds",
+      "layer": "Layer 5: isotopy",
+      "id": "5.4",
+      "title": "Intersection numbers of neat surfaces with disjoint boundaries"
+    }
+  ]
+}

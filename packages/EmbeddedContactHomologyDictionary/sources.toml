@@ -19,7 +19,7 @@ licence_class = "open-repository"
 status = "certified"
 accessed = "2026-12-15"
 version_note = "arXiv v2 (2017) read; published in Publ. IHÉS 139 (2024); locators are to the arXiv version read; the published numbering was not checked"
-cited_for = ["stable Hamiltonian interpolation and its sign (§1.1)", "adapted almost complex structures (§1.5)", "connectors (§4.2)", "ECH with twisted coefficients (§5.1)", "hat ECH as the cone of U (§6.2)", "contact class as e^{2g} in the page complex (§6.1)", "negative Morse-Bott boundary torus (§7.1)", "page complexes, direct limits, flux and the perturbed structure (§7.2)", "consumer: HF = ECH, open books and the HF-curve index (Downstream consumers)"]
+cited_for = ["stable Hamiltonian interpolation and its sign (§1.1)", "adapted almost complex structures, tamed by ds ∧ dt + ω, compared (§1.5)", "connectors (§4.2)", "ECH with twisted coefficients (§5.1)", "hat ECH as the cone of U (§6.2)", "contact class as e^{2g} in the page complex (§6.1)", "negative Morse-Bott boundary torus (§7.1)", "page complexes, direct limits, flux and the perturbed structure (§7.2)", "consumer: HF = ECH, open books and the HF-curve index (Downstream consumers)"]
 
 [[source]]
 id = "CGH2"
@@ -98,7 +98,7 @@ licence_class = "open-repository"
 status = "certified"
 accessed = "2026-12-15"
 version_note = "arXiv v2 read; locators (section, definition, theorem and equation numbers) are to this version"
-cited_for = ["Reeb orbits of the ellipsoid (§1.2)", "action of orbit sets (§1.3)", "relative classes (§1.4)", "ECH Conley-Zehnder normalization (§2.1)", "ECH index, gradings and the ellipsoid formula (§3.3)", "holomorphic currents (§4.2)", "ECH chain complex (§5.1)", "U map and K_eta (§5.2)", "contact class (§6.1)", "U on the ellipsoid (§§6.2, 8.1)", "filtered ECH and the ECH spectrum (§8.1)"]
+cited_for = ["Reeb orbits of the ellipsoid (§1.2)", "action of orbit sets (§1.3)", "relative classes (§1.4)", "ECH Conley-Zehnder normalization (§2.1)", "ECH index, gradings and the ellipsoid formula (§3.3)", "index inequality for somewhere-injective curves (§4.1)", "holomorphic currents (§4.2)", "ECH chain complex (§5.1)", "U map and K_eta (§5.2)", "contact class (§6.1)", "U on the ellipsoid (§§6.2, 8.1)", "filtered ECH and the ECH spectrum (§8.1)"]
 
 [[source]]
 id = "Hut02"
@@ -117,7 +117,7 @@ licence_class = "open-repository"
 status = "certified"
 accessed = "2026-12-15"
 version_note = "arXiv v1 read; locators (section, definition, theorem and equation numbers) are to this version; its trivialization-difference convention is opposite to Hut09's (Hut09 footnote 5)"
-cited_for = ["Lefschetz sign and degree (§§1.2-1.3)", "trivialization and writhe conventions (Conventions)", "tau-representatives and asymptotic writhe (§2.3)", "Q_tau and the representative formula (§3.2)", "additivity of c_tau and Q_tau across a common end (§§3.1-3.3)", "index parity and the index ambiguity class (§§3.3, 5.3)"]
+cited_for = ["Lefschetz sign and degree (§§1.2-1.3)", "mapping-torus identification (Conventions)", "trivialization and writhe conventions (Conventions)", "tau-representatives and asymptotic writhe (§2.3)", "Q_tau and the representative formula (§3.2)", "additivity of c_tau and Q_tau across a common end (§§3.1-3.3)", "index parity and the index ambiguity class (§§3.3, 5.3)"]
 
 [[source]]
 id = "Hut09"
