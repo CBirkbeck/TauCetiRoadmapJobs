@@ -2,7 +2,7 @@
 
 Reviewers, red-team passes and errata jobs record every mistake they find in a source while checking a roadmap's locators: misprints (slips whose intended meaning is clear), errors (a false statement or proof step) and gaps (a step the source does not justify), each with the roadmap, the board pull request or errata job and the head that reported it. Collected by the board sync from the `## Source issues` sections of review, red-team and errata comments; the data is in `errata/source-issues.json`.
 
-15482 mistakes recorded on the board: 8692 misprints, 4076 errors, 2193 gaps, 521 unparsed bullets.
+15484 mistakes recorded on the board: 8694 misprints, 4076 errors, 2193 gaps, 521 unparsed bullets.
 Errata jobs have read the cited sources of 60 roadmaps; in those of 2 they found no mistake.
 The explorer's register (to 2026-10-21) holds 15335 more, kept in `errata/explorer/`: 1525 awaiting review, 13582 confirmed, 228 rejected.
 
@@ -822,6 +822,10 @@ The explorer's register (to 2026-10-21) holds 15335 more, kept in `errata/explor
 - **Gap** at §2.6, the definition before Proposition 2.6.2, printed p. 775: the source says a diagram is reduced under three conditions; it should be also ask that arrows with one image differ by a self-map, without which part 2 fails; affects a stated result. Found by ConeComplexesAndSubdivisions (#26783 at 98e2968, 2026-12-07, claude fable).
 - **Gap** at §2.6, the definition of a reduced diagram before Proposition 2.6.2: the source says reduced means faces present, isomorphisms are self-maps, composites included; it should be also require arrows with one image to differ by a self-map; affects a stated result. Found by ConeComplexesAndSubdivisions (#26685 at 8c350c5, 2026-12-07, claude fable).
 - **Gap** at §2.6, the definition of a reduced diagram before Proposition 2.6.2, printed p. 775: the source says a reduced diagram contains all faces, has only self-maps as isomorphisms and is closed under composition; it should be also require that two arrows with one image have one source and differ by a self-map; affects a stated result. Found by ConeComplexesAndSubdivisions (#26783 at 98e2968, 2026-12-07, claude fable).
+
+## ACQ2011
+
+- **Misprint** at (1.11), printed p. 3: the source says the integral equation for Z has a plus sign before the stochastic integral; it should be a minus sign, to agree with (1.5) and the series (1.8); affects nothing. Found by KPZUniversalityClassDictionary (#35062 at 5caf7ec, 2026-12-15, claude fable).
 
 ## aggarwal2023
 
@@ -7031,6 +7035,7 @@ The explorer's register (to 2026-10-21) holds 15335 more, kept in `errata/explor
 
 ## Dau2023
 
+- **Misprint** at Lemma 2.2, item 4, printed p. 14: the source says the skew correction is s⁻¹ times (x − y)² minus (x − y − sc)²; it should be the opposite difference, as in DOV Lemma 10.2 item 4, so that one-point laws match; affects a stated result. Found by KPZUniversalityClassDictionary (#35062 at 5caf7ec, 2026-12-15, claude fable).
 - **Misprint** at Lemma 2.2, item 4, printed page 14: the source says the skew correction is s⁻¹[(x − y)² − (x − y − sc)²]; it should be s⁻¹[(x − y − sc)² − (x − y)²], as in DOV Lemma 10.2; affects nothing. Found by KPZUniversalityClassDictionary (#34902 at 7256e88, 2026-12-15, claude fable).
 
 ## david-philippon-2002
