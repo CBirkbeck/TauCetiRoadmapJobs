@@ -1,0 +1,25 @@
+{
+ "review": {
+  "status": "accepted",
+  "reviewer": "independent-review-PRREVIEW-ReductiveGroups~162",
+  "head": "cd24a3c9625f57bd1f6afcabb0fc9efc43360b42",
+  "pr": 4629,
+  "folder": "ReductiveGroups",
+  "date": "2026-12-15",
+  "findings": 0,
+  "blocking": 0,
+  "corrections": 1,
+  "format_notes": 1,
+  "notes": "incremental re-review of 80 changed lines since 58b76c7: the new 3A.8 (vector stabilizers and quasi-affine homogeneous spaces) recomputed with its route and four Checks; the four small corrections of the previous review repaired (perfect-field hypotheses, In Tau Ceti lines of 5.2, 5.3, 9D.9, Milne 19.b, irreducibility pointer of 3.6); 18 pinned Tau Ceti declarations opened; SchemeAndStackFoundations 1.13-1.15 and the consumer AdmissiblePairsAndPadicHodgeStructures 1.1, 5.2 resolved; seeded sample checked where it falls in the change (3.6, 5.2, 5.3); automatic checks passed, dependency check 0 problems, Suggested.lean elaborates with 13 sorry warnings only; description agrees with the head",
+  "text": "29f13982bad05806",
+  "supplier_gaps": "add",
+  "carried": {
+   "from": "cd24a3c9625f57bd1f6afcabb0fc9efc43360b42",
+   "head": "cd24a3c9625f57bd1f6afcabb0fc9efc43360b42",
+   "findings": 1,
+   "lines": 0,
+   "folders": [],
+   "corrections": true
+  }
+ }
+}
