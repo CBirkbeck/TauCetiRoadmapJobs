@@ -65,7 +65,8 @@ degrees, Layer 8 stability, and Layer 9 S-equivalence and moduli.
   `ℙ(C) = {[v] : v ∈ C ∖ {0}}` and `S(C) = {[v]₊ : v ∈ C ∖ {0}}` for a cone `C ⊆ V`. Convex cones
   are Mathlib's `ConvexCone ℝ V`, and salient means `ConvexCone.Salient` (no nonzero `v` with `v` and
   `−v` both in the cone). Mathlib's `ProperCone` is a closed pointed cone and need not be salient:
-  the closed half-plane `{x₀ ≥ 0}` in `ℝ²` is a `ProperCone` and contains `±e₁`.
+  the closed half-plane `{x₁ ≥ 0}` of `ℝ²`, in the coordinates `x₁, x₂` of the basis `e₁, e₂`, is a
+  `ProperCone` and contains `±e₂`.
 - **Affine charts.** For a nonzero linear form `f`, the affine chart is `A_f = {[v] : f(v) ≠ 0}`,
   identified with the affine hyperplane `{f = 1}` by `[v] ↦ v/f(v)`. The open hemisphere is
   `S_f = {[v]₊ : f(v) > 0}`.
@@ -111,11 +112,17 @@ degrees, Layer 8 stability, and Layer 9 S-equivalence and moduli.
   p. 13). Witness: for `Γ = ℤ`, `ρ(1) = diag(2, 1/2)` and the flow space of 3.3, the equivariant
   norm on the first family is `4^s` times a fixed norm at the point `s` of the forward sheet. It
   decreases by the factor `4^{−t}` along the backward flow (4.3).
-- **Associated bundles.** For a torsor `E` under a group `P` and a `P`-space `M`, `E ×^P M` is the
-  contracted product of SchemeAndStackFoundations §1.16, the quotient of `E × M` by
-  `(e·p, m) ∼ (e, p·m)`. Witness: for the frame bundle `E` of a vector bundle `W` of rank `n`,
-  reduced to the stabiliser `P` of `span(e₁, …, e_r)` along a subbundle `F` of rank `r`, the
-  character `p ↦ det(p|_{span(e₁, …, e_r)})` gives `E_σ ×^P k = det F`.
+- **Associated bundles.** Torsors carry a right action: for a torsor of SchemeAndStackFoundations
+  §1.15 under `P`, whose action is on the left, `e·p` is `p⁻¹` acting on `e`. For a `P`-torsor `E`
+  and a `P`-space `M`, `E ×^P M` is the contracted product of SchemeAndStackFoundations §1.16, the
+  quotient of `E × M` by `(e·p, m) ∼ (e, p·m)`. When `P` is affine, `E` is a scheme affine over its
+  base (SchemeAndStackFoundations §1.1a). For a representation `V` of an affine `P` on a
+  finite-dimensional vector space, `E ×^P V` is the vector bundle of AutomorphicBundles §0.4
+  (`associatedCoefficient`): the finite locally free sheaf of rank `dim V` obtained by descending
+  `O_E ⊗ V` along `E` to the base, whose total space is the contracted product of `E` with the total
+  space of `V`. Witness: for the frame bundle `E` of a vector bundle `W` of rank `n`, reduced to the
+  stabiliser `P` of `span(e₁, …, e_r)` along a subbundle `F` of rank `r`, the character
+  `p ↦ det(p|_{span(e₁, …, e_r)})` gives `E_σ ×^P k = det F`, by `[η, c] ↦ c·η(e₁) ∧ ⋯ ∧ η(e_r)`.
 - **Cocharacter sign.** For a cocharacter `λ : 𝔾_m → H`, `P(λ)` is the set of points `h` for which
   `lim_{z→0} λ(z) h λ(z)⁻¹` exists. This is Tau Ceti's dynamic parabolic subgroup. Likewise `V(λ)` is
   the set of vectors with `lim_{z→0} λ(z)·v` existing. The Higgs-bundle literature uses
@@ -387,6 +394,13 @@ for the image of a point `x` of `A_f` in `{f = 1}`.
   the open face of `ξ` does not contain `ξ`.
 - The junction point of the stadium is C¹ and not extremal, and a vertex of `Δ` is extremal and not
   C¹. The two notions are independent.
+- Mathlib's `StrictConvex ℝ` asks the open segment between two distinct points to lie in the
+  interior taken in the ambient space. The chart image of `K̄` lies in the affine hyperplane
+  `{f = 1}`, whose interior in `V` is empty, so as a subset of `V` it is never `StrictConvex ℝ` once
+  it has two points, even for the ball. Strict convexity here is `StrictConvex ℝ` of the chart image
+  of `K̄` inside the hyperplane `{f = 1}`, with its own topology: for `B ⊂ ℙ(ℝ³)` in the chart
+  `x₀ = 1` this is the closed unit disc of `ℝ²`, which is strictly convex, while the image of `Δ̄` in
+  the chart `x₀ + x₁ + x₂ = 1` is a closed triangle, which is not.
 
 *Needs:* 2.2; Mathlib `IsExposed`, `IsExtreme`, `Set.exposedPoints`, `Set.extremePoints`,
 `segment`; Tau Ceti `Projectivization.normalizedRep`.
@@ -511,8 +525,8 @@ pp. 3–4; BPS19, §3.1, p. 7). For other `k` the formula gives `0`: for `k ≥ 
 `σ_{d+1} = 0` and Mathlib divides by zero and takes `Real.log 0` as `0`, and for `k = 0` because
 natural subtraction makes it `log(σ_1/σ_1)`.
 
-Over the fraction field `F` of a discrete valuation ring `R`, let `π ∈ F^×` be the image of a
-uniformiser. For `g ∈ GL_d(F)`, `IsCartanExponents R π g a` says that `a` is the vector of Cartan
+Over the fraction field `F` of a discrete valuation ring `R`, let `ϖ ∈ F^×` be the image of a
+uniformiser. For `g ∈ GL_d(F)`, `IsCartanExponents R ϖ g a` says that `a` is the vector of Cartan
 exponents `a_0 ≤ ⋯ ≤ a_{d−1}` of `g` (Conventions). Every `g` has exactly one such vector (Tau Ceti
 `TauCeti.existsUnique_monotone_mem_doubleCoset_diagGL_zpow`), and it does not depend on the
 uniformiser, since two uniformisers differ by a unit of `R`. The integral `k`-th gap of `g` is
@@ -525,7 +539,9 @@ The definitions have the following API.
 
 - `μ` is `K`-bi-invariant, `μ(g⁻¹) = ι(μ(g))`, and the norm of `μ(g)` for the inner product of
   RealSemisimpleLieGroups' Conventions is `d(o, g·o)` (RealSemisimpleLieGroups §5.5).
-- Cited, not proved here: `‖μ(g₁g₂) − μ(g₁)‖ ≤ ‖μ(g₂)‖` (GGKW17, Fact 2.18, p. 17).
+- Cited, not proved here: `‖μ(g₁g₂) − μ(g₁)‖ ≤ ‖μ(g₂)‖` for `G` in the class of GGKW17, a finite
+  union of connected components of the real points of an algebraic group whose adjoint action is
+  by inner automorphisms (GGKW17, §2.2, p. 14, and Fact 2.18, p. 17).
 - For `GL_d(ℝ)` and `SL_d(ℝ)` with the standard data of Conventions,
   `μ(g) = diag(log σ_1(g), …, log σ_d(g))`, and `α_k(μ(g)) = gap_k(g)`. This is LieGroups §9.5's
   identification of KAK with the singular value decomposition, with Tau Ceti
@@ -635,7 +651,7 @@ BPS19, §8.5, p. 46, calls it θ-domination). For `1 ≤ k ≤ d − 1`, a homom
 - `gap_k(ρ(γ)) ≥ c|γ|_S − C`, for `𝕜 = ℝ` or `ℂ` (`IsKAnosov S k ρ`; Tso26, Definition 2.3, p. 4;
   BPS19, (3.2), p. 7);
 - `ν_k(ρ(γ)) ≥ c|γ|_S − C`, for `𝕜` the fraction field of a discrete valuation ring `R`
-  (`IsIntegralKAnosov R π S k ρ`, with `π` the image of a uniformiser), in the formulation of this
+  (`IsIntegralKAnosov R ϖ S k ρ`, with `ϖ` the image of a uniformiser), in the formulation of this
   roadmap. GGKW17, Remarks 1.6(a), p. 4, observes only that the Cartan projection, and with it a
   notion of Anosov representation of hyperbolic groups, makes sense over a non-archimedean local
   field.
@@ -655,7 +671,8 @@ The definitions have the following API.
   `a_0 + ⋯ + a_i` of the `i + 1` smallest Cartan exponents is the least valuation of an
   `(i + 1)`-minor; by the Cauchy–Binet formula it is superadditive under products, so it moves by
   a bound depending on `h` only, and so does each `ν_k`. For `P_Θ`-Anosov representations in
-  Cartan-projection form, conjugation by `G` is GGKW17, Fact 2.18, p. 17.
+  Cartan-projection form and `G` in the class of GGKW17 (3.2), conjugation by `G` preserves the
+  notion by GGKW17, Fact 2.18, p. 17.
 - *Automorphisms.* All three notions are invariant under precomposing `ρ` with an automorphism `φ`
   of `Γ`, since `|φ^{±1}(γ)|_S ≤ m·|γ|_S` with `m = max_{s ∈ S} max(|φ(s)|_S, |φ⁻¹(s)|_S)`.
 - *Comparison.* For `GL_d(ℝ)` and `SL_d(ℝ)` with the standard data, `P_{α_k}`-Anosov and `k`-Anosov
@@ -666,9 +683,12 @@ The definitions have the following API.
   `GL_d(ℝ)` (BPS19, Theorem 3.2, pp. 7–8, and Remark 3.4, p. 8, for `PGL_d(ℝ)`), or a `P_Θ`-Anosov
   representation in Cartan-projection form into a semisimple `G` as in Conventions that is
   real-algebraic without compact factors (BPS19, Remark 3.5, p. 8, and §8.5, Theorem 8.4, p. 46) or
-  connected with finite centre (KLP17, Theorem 1.1 and Remark 1.2(i), pp. 8–9). The sources read
-  give no such statement for other reductive targets or over non-archimedean fields, and none is
-  made here.
+  connected with finite centre (KLP17, Theorem 1.1 and Remark 1.2(i), pp. 8–9). KLP17 states its
+  results for subgroups `Γ < G`. They apply to `ρ` because the inequality makes the kernel of `ρ`
+  finite and makes `ρ(Γ)` a discrete subgroup that is uniformly regular and undistorted for the face
+  of the model chamber given by `Θ` (URU in KLP17), and hyperbolicity passes from `ρ(Γ)` to `Γ`,
+  which is quasi-isometric to it. No such statement is made here for other reductive targets or
+  over non-archimedean fields.
 
 **Checks.**
 
@@ -730,8 +750,9 @@ An equivariant norm family on `E⁺` is a continuous function on the total space
 `{(m, e) : e ∈ E⁺_m} ⊆ Γ̂ × T F_Θ` that restricts to a norm on each fibre and is invariant under
 `Γ`. Equivariant norm families on `E⁻` are defined the same way.
 
-`ρ` is `P_Θ`-Anosov when it has transverse boundary maps `ξ^±`, equivariant norm families `‖·‖` on
-`E⁺` and `E⁻`, and constants `A, a > 0` such that, for all `t ≥ 0` and `m ∈ Γ̂`:
+`ρ` is `P_Θ`-Anosov when, for some flow space `Γ̂` of `Γ`, it has transverse boundary maps `ξ^±`,
+equivariant norm families `‖·‖` on `E⁺` and `E⁻` over that `Γ̂`, and constants `A, a > 0` such that,
+for all `t ≥ 0` and `m ∈ Γ̂`:
 
 - `‖e‖_{φ_{−t} m} ≤ A e^{−at} ‖e‖_m` for `e ∈ E⁺_m`;
 - `‖e‖_{φ_t m} ≤ A e^{−at} ‖e‖_m` for `e ∈ E⁻_m`.
@@ -744,21 +765,32 @@ The definition has the following API.
   factor of each other. Proof: their ratio is a positive `Γ`-invariant continuous function on the
   unit sphere bundle, and over a compact `C` with `Γ·C = Γ̂` that bundle is compact. So the
   condition does not depend on the families.
-- The Anosov maps are dynamics-preserving and unique (GW12, Lemmas 3.1 and 3.3, p. 14, cited).
-  `ρ(γ)` contracts `T_{ξ⁺(η_γ⁺)} F_Θ` for every `γ` of infinite order.
-- The notion is invariant under conjugation by `G`, and passes to and from subgroups of finite
-  index (GW12, Corollary 3.4, p. 14, cited).
+- For semisimple `G` (GW12, §2.1, p. 11), the Anosov maps are dynamics-preserving and unique (GW12,
+  Lemmas 3.1 and 3.3, p. 14, cited), and `ρ(γ)` contracts `T_{ξ⁺(η_γ⁺)} F_Θ` for every `γ` of
+  infinite order.
+- The notion is invariant under conjugation by `G`: for `g ∈ G`, `gρg⁻¹` has the boundary maps
+  `g·ξ^±` and the norm families transported by the derivative of `g`, with the same `A` and `a`.
+  For semisimple `G` it passes to and from subgroups of finite index (GW12, Corollary 3.4, p. 14,
+  cited).
 - Cited, not proved here:
-  - for hyperbolic `Γ`, every `P_Θ`-Anosov `ρ` is `P_Θ`-Anosov in Cartan-projection form (GGKW17,
-    Theorem 1.3, (1) implies (3), p. 4, where (3) also asks for the boundary maps; BPS19,
-    Proposition 4.5, p. 20, for `GL_d(ℝ)` and `Θ = {α_k}`; KLP17, Theorem 1.1 with Remark 1.2(ii),
-    pp. 8–9, for connected semisimple `G` with finite centre, where Anosov implies URU);
+  - for `G` in the class of GGKW17 (3.2), whether `ρ` is `P_Θ`-Anosov does not depend on the flow
+    space: GGKW17 works with any space having the properties of its §2.1.3, pp. 12–13, which the
+    flow spaces of 3.3 have, without using their uniqueness (p. 13), and its Theorem 1.3, (1) if
+    and only if (3), p. 4, makes the property equivalent to a condition that mentions no flow
+    space;
+  - for hyperbolic `Γ`, every `P_Θ`-Anosov `ρ` is `P_Θ`-Anosov in Cartan-projection form for `G` in
+    the class of GGKW17 (GGKW17, Theorem 1.3, (1) implies (3), p. 4, where (3) also asks for the
+    boundary maps), for `GL_d(ℝ)` and `Θ = {α_k}` (BPS19, Proposition 4.5, p. 20), and for connected
+    semisimple `G` with finite centre (KLP17, Theorem 1.1 with Remark 1.2(ii), pp. 8–9, where
+    Anosov implies URU). KLP17 is applied to the subgroup `ρ(Γ)`, as in 4.1: an Anosov `ρ` is a
+    quasi-isometric embedding (GW12, Theorem 5.3, p. 26), so its kernel is finite and its image
+    discrete;
   - conversely, for hyperbolic `Γ`, `P_Θ`-Anosov in Cartan-projection form implies `P_Θ`-Anosov when
     `G` is `GL_d(ℝ)` and `Θ = {α_k}` (BPS19, Proposition 4.9, pp. 21–22), when `G` is real-algebraic
     semisimple without compact factors (BPS19, §8.5, Theorem 8.4, p. 46), and when `G` is connected
     semisimple with finite centre (KLP17, Remark 1.2(i)–(ii), pp. 8–9, where URU implies Morse,
-    proved in another paper of the same authors). For other reductive `G` the sources read give no
-    converse;
+    proved in another paper of the same authors, applied to `ρ(Γ)` as in 4.1). For other reductive
+    `G` no converse is stated here;
   - the flat-bundle section form (GW12, Definition 2.2, p. 11, and Remark 2.11, p. 13; GGKW17,
     Definition 2.30, p. 22) and the coset-distance form (GGKW17, Definition 2.33, p. 23) are
     equivalent presentations;
@@ -797,10 +829,13 @@ The definition has the following API.
   automorphisms of `Γ` (4.1).
 - For finite `Γ` it is all of `Hom(Γ, G)`. For infinite `Γ` it does not contain the trivial
   representation.
-- Cited, not proved here: for hyperbolic `Γ`, the set of `P_Θ`-Anosov representations in the flow
-  form (4.3) is open in `Hom(Γ, G)` (GGKW17, §2.5.3, property (1), p. 23; GW12, §5, Theorem 5.13, p.
-  28). For the targets for which 4.3 gives both directions of the comparison of the two forms, this
-  set is `Anosov_Θ(Γ, G)`, which is therefore open.
+- Cited, not proved here: for hyperbolic `Γ`, and `G` in the class of GGKW17 (3.2) or semisimple,
+  the set of `P_Θ`-Anosov representations in the flow form (4.3) is open in `Hom(Γ, G)` (GGKW17,
+  §2.5.3, property (1), p. 23; GW12, §5.3, Theorem 5.13, p. 28, for semisimple `G`). For `GL_d(ℝ)`
+  it is the preimage of the corresponding open set for the semisimple group `PGL_d(ℝ)`: both groups
+  act on the same flag manifolds through `PGL_d(ℝ)`, so the flow forms agree. For the targets for
+  which 4.3 gives both directions of the comparison of the two forms, this set is
+  `Anosov_Θ(Γ, G)`, which is therefore open.
 
 **Checks.**
 
@@ -1133,8 +1168,10 @@ representation of `H`. For a `k`-scheme `T`, an `L`-twisted `(H, V)`-pair over `
 
 - `E` is an `H`-torsor over `X_T = X ×_k T`, in the sense of SchemeAndStackFoundations §1.15
   (`IsTorsor`);
-- `φ` is a global section of `(E ×^H V) ⊗ L_T`, where `E ×^H V` is the vector bundle given by the
-  contracted product of SchemeAndStackFoundations §1.16.
+- `φ` is a global section of `(E ×^H V) ⊗ L_T`, where `E ×^H V` is the vector bundle of rank `dim V`
+  associated with `E` and `V` (Conventions; AutomorphicBundles §0.4, `associatedCoefficient`, which
+  applies because `E` is affine over `X_T`), whose total space is the contracted product of
+  SchemeAndStackFoundations §1.16.
 
 An isomorphism of pairs is an isomorphism of torsors carrying one section to the other. With
 pullback along `T′ → T`, this defines a category `Pairs_L(H, V)` fibred in groupoids over
@@ -1146,36 +1183,53 @@ p. 33). For a real reductive datum with isotropy datum `(H, 𝔭^ℂ)` (6.1), an
 The definitions have the following API.
 
 - `Pairs_L(H, V)` is a stack for the fppf topology (SchemeAndStackFoundations §1.18). Route:
-  `H`-torsors form a stack, and sections of a vector bundle satisfy fppf descent.
+  `H`-torsors form a stack; the formation of `E ×^H V` commutes with pullback along `T′ → T`
+  (AutomorphicBundles §0.4, `associatedCoefficient_baseChange`); and sections of quasi-coherent
+  modules satisfy fppf descent (SchemeAndStackFoundations §1.1, `qcoh_fpqc_descent`).
 - `c ∈ 𝔾_m(T)` acts by `(E, φ) ↦ (E, cφ)`. This is an action of `𝔾_m` on the stack.
-- *Functoriality.* A homomorphism `f : H → H′` with an `H`-linear map `V → V′` sends pairs to
-  pairs by `E ↦ E ×^H H′` (SchemeAndStackFoundations §1.16, `pushforwardTorsor`).
-- *Base change.* Pairs pull back along field extensions `k ⊆ k′`, and along `T′ → T`.
+- *Functoriality.* A homomorphism `f : H → H′` of affine `k`-groups of finite type with an
+  `H`-linear map `u : V → V′` sends an `H`-torsor `E` with a section `φ` of `(E ×^H V) ⊗ L_T` to
+  `(E ×^H H′, φ′)` (SchemeAndStackFoundations §1.16, `pushforwardTorsor`), where `φ′` is the image of
+  `φ` under the map `E ×^H u` of AutomorphicBundles §0.4 (`associatedCoefficient_map`) followed by
+  the isomorphism `E ×^H V′ ≅ (E ×^H H′) ×^{H′} V′` of AutomorphicBundles §0.11. When `H` and `H′`
+  are smooth with reductive identity components, it sends pairs to pairs; 9.1 applies it to a
+  reduction to `P(λ)`.
+- *Base change.* Pairs pull back along field extensions `k ⊆ k′`, and along `T′ → T`
+  (AutomorphicBundles §0.4, `associatedCoefficient_baseChange`).
 - Cited, not proved here: over `ℂ`, GAGA identifies these pairs with the holomorphic pairs of
   GGM09 and BCGGO24.
 
 **Checks.**
 
-- `H = 𝔾_m` acting on `V = k` with weight `1`: `E ×^H V` is the line bundle `M` of `E`, so a pair is
-  `(M, φ)` with `φ ∈ H⁰(M ⊗ L)`.
+- `H = 𝔾_m` acting on `V = k` with weight `1`: `E ×^H V` is the line bundle `M` of `E`, of class
+  `picEquiv [E]` (SchemeAndStackFoundations §1.15): `E` is the frame torsor of `M`, and the frame
+  torsor with the weight-one character gives back `M` (AutomorphicBundles §0.4, Checks). So a pair
+  is `(M, φ)` with `φ ∈ H⁰(M ⊗ L)`.
 - `V = 0`: a pair is an `H`-torsor. This is the case of compact `G^ℝ` (GGM09, Remark 3.2, p. 25).
 - `H = GL_n` with the adjoint representation: a pair is a rank `n` vector bundle `W` with
-  `φ ∈ H⁰(End(W) ⊗ L)`, an `L`-twisted Higgs bundle.
+  `φ ∈ H⁰(End(W) ⊗ L)`, an `L`-twisted Higgs bundle. Here `W = E ×^H kⁿ` for the standard
+  representation, and `E ×^H 𝔤𝔩_n ≅ W ⊗ W^∨ = End(W)` because `𝔤𝔩_n ≅ kⁿ ⊗ (kⁿ)^∨` and the
+  associated bundle preserves tensor products and duals (AutomorphicBundles §0.4).
 - `SL₂(ℝ)`, with the isotropy datum of 6.1: `E` is a line bundle `M`, and `φ = (β, γ)` with
   `β ∈ H⁰(M² ⊗ L)` and `γ ∈ H⁰(M⁻² ⊗ L)`. Pushed forward along `SO₂ → SL₂`, it becomes the Higgs
   bundle `M ⊕ M⁻¹` with Higgs field `[[0, β], [γ, 0]]`.
 
-*Needs:* SchemeAndStackFoundations §§1.15, 1.16, 1.18 and Layer 3; 6.1.
+*Needs:* SchemeAndStackFoundations §§1.1, 1.1a, 1.15, 1.16, 1.18 and Layer 3; AutomorphicBundles
+§§0.4, 0.11; 6.1.
 
 ### 7.2 Degrees of parabolic reductions
 
 Keep the setting of 7.1 with `k` algebraically closed, a maximal torus `T ⊆ H⁰` and a form `B` as in
 Conventions. Let `P ⊆ H` be a closed subgroup. A reduction `σ` of a pair's torsor `E` to `P` is a
-`P`-torsor `E_σ` with an isomorphism `E_σ ×^P H ≅ E`. For a character `χ` of `P`, define
-`deg_σ(χ) = deg(E_σ ×^P k_χ)`, the degree of a line bundle (Conventions), and extend it `ℚ`-linearly
-to `X^*(P) ⊗ ℚ` (GGM09, Definition 2.7, p. 9, intrinsic form). The degree depends only on the
-isomorphism class of the line bundle (Tau Ceti `TauCeti.AlgebraicGeometry.LineBundleClass.eulerDegree`),
-so `deg_σ` depends only on the isomorphism class of the reduction.
+`P`-torsor `E_σ` with an isomorphism `E_σ ×^P H ≅ E`. For a character `χ` of `P`, `E_σ ×^P k_χ` is
+a line bundle on `X` (AutomorphicBundles §0.4, rank one). Its isomorphism class is `picEquiv` of the
+`𝔾_m`-torsor `pushforwardTorsor χ E_σ` (SchemeAndStackFoundations §§1.15–1.16): by
+AutomorphicBundles §0.11, applied to `χ : P → 𝔾_m` and the weight-one character of `𝔾_m`, it is the
+line bundle of that torsor and that character, which is the line bundle of class `picEquiv` of the
+torsor, as in the first Check of 7.1. Define `deg_σ(χ) = deg(E_σ ×^P k_χ)`, the degree of this class
+(Tau Ceti `TauCeti.AlgebraicGeometry.LineBundleClass.eulerDegree`; Conventions), and extend it
+`ℚ`-linearly to `X^*(P) ⊗ ℚ` (GGM09, Definition 2.7, p. 9, intrinsic form). So `deg_σ` depends only
+on the isomorphism class of the reduction.
 
 For a cocharacter `λ` of `T`, let `χ_λ ∈ X^*(P(λ)) ⊗ ℚ` be the unique element whose restriction to
 `T` is the form `μ ↦ B(λ, μ)`. For a reduction `σ` of `E` to `P(λ)`, define
@@ -1219,8 +1273,8 @@ The definitions have the following API.
   orientation, giving a line bundle `M` with `E ≅ M ⊕ M⁻¹`, and `deg(σ, λ) = deg M`. The opposite
   orientation gives `M⁻¹`.
 
-*Needs:* 6.2, 7.1; SchemeAndStackFoundations §§1.16, 3.3; Tau Ceti
-`TauCeti.AlgebraicGeometry.InvertibleSheaf.eulerDegree`,
+*Needs:* 6.2, 7.1; SchemeAndStackFoundations §§1.15, 1.16, 3.3; AutomorphicBundles §§0.4, 0.11;
+Tau Ceti `TauCeti.AlgebraicGeometry.InvertibleSheaf.eulerDegree`,
 `TauCeti.AlgebraicGeometry.LineBundleClass.eulerDegree`;
 ReductiveGroups §§6.1, 7.3.
 
@@ -1231,8 +1285,8 @@ rank two, with their degrees.
 
 ### Dependencies
 
-Layer 6; SchemeAndStackFoundations §§1.15, 1.16, 1.18, 3.3 and Layer 3; ReductiveGroups §§6.1, 7.3;
-Tau Ceti degrees of line bundles.
+Layer 6; SchemeAndStackFoundations §§1.1, 1.1a, 1.15, 1.16, 1.18, 3.3 and Layer 3; AutomorphicBundles
+§§0.4, 0.11; ReductiveGroups §§6.1, 7.3; Tau Ceti degrees of line bundles.
 
 ## Layer 8: stability of twisted pairs
 
@@ -1241,13 +1295,18 @@ Tau Ceti degrees of line bundles.
 Keep the setting of 7.2. Let `α` be a real central cocharacter (Conventions), and let
 `Z_V = {λ ∈ X_*(Z) : λ acts trivially on V}`. Let `(E, φ)` be an `L`-twisted `(H, V)`-pair over
 `X`. A test pair is a cocharacter `λ` of `H⁰` with a reduction `σ` of `E` to `P(λ)` such that `φ`
-lies in the subspace of sections of `(E_σ ×^{P(λ)} V(λ)) ⊗ L`. The pair `(E, φ)` is:
+lies in the subspace of sections of `(E_σ ×^{P(λ)} V(λ)) ⊗ L`. Here `(E_σ ×^{P(λ)} V(λ)) ⊗ L` is a
+subbundle of `(E ×^H V) ⊗ L` through the inclusion `V(λ) ⊆ V` and the isomorphism
+`E_σ ×^{P(λ)} V ≅ (E_σ ×^{P(λ)} H) ×^H V ≅ E ×^H V` given by `σ` (AutomorphicBundles §0.11, whose
+exactness statement makes the image of a subrepresentation a subbundle), so its sections form a
+subspace of `H⁰((E ×^H V) ⊗ L)`. The pair `(E, φ)` is:
 
 - *α-semistable* when `deg(σ, λ) ≤ ⟨α, λ⟩` for every test pair;
 - *α-stable* when it is α-semistable and `deg(σ, λ) < ⟨α, λ⟩` for every test pair with `λ ∉ Z_V`;
 - *α-polystable* when it is α-semistable and, for every test pair with `deg(σ, λ) = ⟨α, λ⟩`,
   `E_σ` has a reduction `σ_L` to `L(λ)` with `φ` in the sections of
-  `(E_{σ_L} ×^{L(λ)} V(λ)⁰) ⊗ L`.
+  `(E_{σ_L} ×^{L(λ)} V(λ)⁰) ⊗ L`, a subbundle of `(E_σ ×^{P(λ)} V(λ)) ⊗ L` in the same way, through
+  `V(λ)⁰ ⊆ V(λ)` and `σ_L`.
 
 Over an arbitrary field `k`, a pair is geometrically α-(semi, poly)stable when its base change to an
 algebraic closure is (GGM09, Definition 2.9, p. 10; BCGGO24, Definition 6.1, p. 39).
@@ -1334,7 +1393,7 @@ The definitions have the following API.
   `deg(σ, λ) = λ·deg M` is linear on `ℝ`. Taking `P(λ) = O(2)` for all `λ` would leave `χ_λ`
   undefined for `λ ≠ 0`, since `X^*(O(2)) ⊗ ℚ = 0` while `B(λ, ·) ≠ 0` on `T`.
 
-*Needs:* 6.2, 7.1, 7.2.
+*Needs:* 6.2, 7.1, 7.2; AutomorphicBundles §0.11.
 
 ### Examples
 
@@ -1343,7 +1402,7 @@ against the general definition.
 
 ### Dependencies
 
-Layers 6–7.
+Layers 6–7; AutomorphicBundles §0.11.
 
 ## Layer 9: S-equivalence and moduli of pairs
 
@@ -1363,8 +1422,9 @@ The definitions have the following API.
 
 - *Rees degeneration.* For a test pair `(λ, σ)`, the family over `𝔸¹` whose fibre over `t ≠ 0` is
   `(E, φ)` and whose fibre over `0` is the associated graded pair is `𝔾_m`-equivariant. The graded
-  pair is obtained by pushing `E_σ` along the limit map `P(λ) → L(λ)` and `φ` along
-  `V(λ) → V(λ)⁰`. Route: twist the constant family by `λ(t)`. It is an isotrivial degeneration when
+  pair is obtained by pushing `E_σ` along the limit map `P(λ) → L(λ)` and `φ` along the projection
+  `V(λ) → V(λ)⁰`, `v ↦ lim_{z→0} λ(z)·v`, which is equivariant along the limit map (7.1,
+  functoriality). Route: twist the constant family by `λ(t)`. It is an isotrivial degeneration when
   both of its ends are α-semistable.
 - When `(E, φ)` is α-semistable and `deg(σ, λ) = ⟨α, λ⟩`, the associated graded pair has
   `deg = ⟨α, λ⟩` for `λ` itself, which is central in `L(λ)`. Its semistability is part of the
@@ -1393,17 +1453,17 @@ The definitions have the following API.
   `t ∈ 𝔸¹`, form the Rees family, isomorphic to `W` for `t ≠ 0` and to `O ⊕ O` at `t = 0`. So `W` is
   S-equivalent to the polystable `O ⊕ O`.
 
-*Needs:* 8.1; SchemeAndStackFoundations §1.18.
+*Needs:* 7.1, 8.1; SchemeAndStackFoundations §1.18.
 
 ### 9.2 The moduli-space predicate
 
 Let `k` be a field and `Pairs^{α-ss}_L(H, V) ⊆ Pairs_L(H, V)` the substack of families whose
 geometric fibres are geometrically α-semistable. A moduli space of α-semistable pairs is an
-algebraic space `M` over `k` with a morphism `π : Pairs^{α-ss}_L(H, V) → M` such that:
+algebraic space `M` over `k` with a morphism `ψ : Pairs^{α-ss}_L(H, V) → M` such that:
 
-- `π` is a categorical moduli space, universally for flat base change
+- `ψ` is a categorical moduli space, universally for flat base change
   (SchemeAndStackFoundations §1.23, `IsCategoricalModuliSpace` and `IsUniform`);
-- for every algebraically closed field `K ⊇ k`, `π` induces a bijection from the S-equivalence
+- for every algebraically closed field `K ⊇ k`, `ψ` induces a bijection from the S-equivalence
   classes of α-semistable pairs on `X_K` onto `M(K)`.
 
 The predicate has the following API.
@@ -1430,7 +1490,7 @@ The predicate has the following API.
   every pair `(M, φ)` with `deg M = α` is stable, with `φ ∈ H⁰(L)` arbitrary. S-equivalence is
   isomorphism: automorphisms of `M` fix `φ`, so a `𝔾_m`-equivariant family has constant `φ`, and
   line bundles on `X × 𝔸¹` come from `X`. The stack is the product of the degree-`α` Picard stack
-  with the affine space `H⁰(L)`, and `π` to `Pic^α_X × H⁰(L)` forgets the `𝔾_m` of automorphisms
+  with the affine space `H⁰(L)`, and `ψ` to `Pic^α_X × H⁰(L)` forgets the `𝔾_m` of automorphisms
   (SchemeAndStackFoundations §3.7). So it is a moduli space in the coarse sense.
 - Compact `G^ℝ`: pairs are `H`-torsors, and the predicate is that of moduli of semistable
   `H`-torsors.
@@ -1493,9 +1553,10 @@ SurfaceGroupCharacterVarieties; Gromov hyperbolic spaces, their boundaries, hype
 proper and cocompact actions of CoarseGeometryOfGroupsDictionary; geodesically convex sets and the
 CAT(0) examples of CATZeroSpaces; supporting hyperplanes of ConvexAnalysisAndDuality; torsors,
 contracted products, stacks, moduli-space predicates, degrees on curves and Picard stacks of
-SchemeAndStackFoundations; parabolic subgroup schemes of ReductiveGroups; homogeneous spaces of
-SmoothBundlesConnections. The dynamic subgroups of a cocharacter, the KAK and non-archimedean Cartan
-decompositions of `GL_n`, and line-bundle degrees come from Tau Ceti.
+SchemeAndStackFoundations; the vector bundle associated with a torsor and a representation, and its
+change of structure group, of AutomorphicBundles; parabolic subgroup schemes of ReductiveGroups;
+homogeneous spaces of SmoothBundlesConnections. The dynamic subgroups of a cocharacter, the KAK and
+non-archimedean Cartan decompositions of `GL_n`, and line-bundle degrees come from Tau Ceti.
 
 Cited and not stated as targets here:
 
@@ -1510,8 +1571,11 @@ Cited and not stated as targets here:
   bundles;
 - GAGA, and the comparison of Chern–Weil and algebraic degrees.
 
-They belong to a Part II of this roadmap, together with the uniqueness of polystable
-representatives in S-equivalence classes, which no source cited here states for the relation of 9.1.
+They are outside this roadmap, and so is the uniqueness of polystable representatives in
+S-equivalence classes, which no source cited here states for the relation of 9.1 and no roadmap
+owns. The Hilbert metric `d_Ω` of a properly convex domain `Ω = ℙ(C)` (DGK24, §2.1, (2.1), p. 16)
+is half the Hilbert distance of ProbabilisticAndMetricNumberTheoryPartII §3.3 on the closed cone
+`C̄` of 1.2, evaluated on lifts.
 
 Comparisons, not suppliers:
 
@@ -1636,9 +1700,20 @@ realizations).
 
 ### From TauCetiRoadmap.SchemeAndStackFoundations
 
-§1.15 (`IsTorsor`), §1.16 (contracted products and `pushforwardTorsor`), §1.18 (stacks), §1.23
+§1.1 (`qcoh_fpqc_descent`), §1.1a (effective descent of affine morphisms), §1.15 (`IsTorsor`,
+`picEquiv`), §1.16 (contracted products and `pushforwardTorsor`), §1.18 (stacks), §1.23
 (`IsCategoricalModuliSpace`, `IsCoarseModuliSpace`, `IsUniform`), Layer 3 (curves), §3.3 (degrees
 on curves), §3.7 (Picard stacks).
+
+### From TauCetiRoadmap.AutomorphicBundles
+
+§0.4 (`associatedCoefficient`: for a right torsor `P → S` under a flat affine group `G` and a
+representation `V` of `G` on a finite locally free module, the finite locally free sheaf `P ×^G V`
+of rank `rk V`, with `associatedCoefficient_pullback`, `associatedCoefficient_map`,
+`associatedCoefficient_tensor`, `associatedCoefficient_baseChange`, `associatedCoefficient_rank`,
+the identification of its total space with the contracted product, and its Check on the frame
+torsor of a line bundle), §0.11 (change of structure group and exactness of associated
+coefficients).
 
 ### From TauCetiRoadmap.ReductiveGroups
 

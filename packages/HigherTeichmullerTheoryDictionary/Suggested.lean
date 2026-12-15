@@ -43,7 +43,8 @@ Two headline theorems of the README are not statable at the pins.
   curve, tested on integral or on real cocharacters, and their agreement with slope semistability
   of twisted Higgs bundles for `GL_n`. Tau Ceti has torsors under group schemes and their
   contracted products with schemes affine over the base, but not the locally free sheaf of sections
-  of the contracted product `E ×^H V` with a linear representation (where the field `φ` lives), the
+  of the contracted product `E ×^H V` with a linear representation (where the field `φ` lives;
+  AutomorphicBundles §0.4 constructs it), the
   line bundle `E_σ ×^P k_χ` of a reduction and a character as an invertible sheaf with its degree,
   or the rational characters of the dynamic parabolic subgroup `P(λ)`.
 
@@ -160,14 +161,14 @@ def singularValueGap {𝕜 : Type*} [RCLike 𝕜] {d : ℕ} (k : ℕ) (g : GL (F
     (Matrix.toEuclideanLin (g : Matrix (Fin d) (Fin d) 𝕜)).singularValues k)
 
 /-- 3.2 `a` is the vector of Cartan exponents `a_0 ≤ ⋯ ≤ a_{d-1}` of `g ∈ GL_d(K)`, for `K` an
-`R`-algebra and `π ∈ Kˣ`: `a` is monotone and
-`g ∈ GL_d(R) · diag(π^{a_0}, …, π^{a_{d-1}}) · GL_d(R)`. When `R` is a discrete valuation ring with
-fraction field `K` and `π` is the image of a uniformiser, every `g` has exactly one such vector
+`R`-algebra and `ϖ ∈ Kˣ`: `a` is monotone and
+`g ∈ GL_d(R) · diag(ϖ^{a_0}, …, ϖ^{a_{d-1}}) · GL_d(R)`. When `R` is a discrete valuation ring with
+fraction field `K` and `ϖ` is the image of a uniformiser, every `g` has exactly one such vector
 (Tau Ceti `TauCeti.existsUnique_monotone_mem_doubleCoset_diagGL_zpow`), and it does not depend on
 the uniformiser. -/
-def IsCartanExponents (R : Type*) [CommRing R] {K : Type*} [Field K] [Algebra R K] (π : Kˣ)
+def IsCartanExponents (R : Type*) [CommRing R] {K : Type*} [Field K] [Algebra R K] (ϖ : Kˣ)
     {d : ℕ} (g : GL (Fin d) K) (a : Fin d → ℤ) : Prop :=
-  Monotone a ∧ g ∈ DoubleCoset.doubleCoset (TauCeti.diagGL fun i ↦ π ^ a i)
+  Monotone a ∧ g ∈ DoubleCoset.doubleCoset (TauCeti.diagGL fun i ↦ ϖ ^ a i)
     (Matrix.GeneralLinearGroup.map (n := Fin d) (algebraMap R K)).range
     (Matrix.GeneralLinearGroup.map (n := Fin d) (algebraMap R K)).range
 
@@ -188,13 +189,13 @@ def IsKAnosov {Γ ι 𝕜 : Type*} [Group Γ] [RCLike 𝕜] {d : ℕ} (S : Group
     ∀ γ : Γ, c * (S.wordLength γ : ℝ) - C ≤ singularValueGap k (ρ γ)
 
 /-- 4.1 A homomorphism `ρ : Γ → GL_d(K)`, `K` the fraction field of a discrete valuation ring `R`
-and `π` the image of a uniformiser, is `k`-*Anosov* for the generating family `S` when
+and `ϖ` the image of a uniformiser, is `k`-*Anosov* for the generating family `S` when
 `ν_k(ρ γ) ≥ c |γ|_S - C` for all `γ`, for some `c > 0` and `C ≥ 0`, where `ν_k(ρ γ)` is the
 integral gap of the Cartan exponents of `ρ γ`. -/
 def IsIntegralKAnosov {Γ ι : Type*} [Group Γ] (R : Type*) [CommRing R] {K : Type*} [Field K]
-    [Algebra R K] (π : Kˣ) {d : ℕ} (S : Group.Generators Γ ι) (k : ℕ)
+    [Algebra R K] (ϖ : Kˣ) {d : ℕ} (S : Group.Generators Γ ι) (k : ℕ)
     (ρ : Γ →* GL (Fin d) K) : Prop :=
-  ∃ c : ℝ, 0 < c ∧ ∃ C : ℝ, 0 ≤ C ∧ ∀ (γ : Γ) (a : Fin d → ℤ), IsCartanExponents R π (ρ γ) a →
+  ∃ c : ℝ, 0 < c ∧ ∃ C : ℝ, 0 ≤ C ∧ ∀ (γ : Γ) (a : Fin d → ℤ), IsCartanExponents R ϖ (ρ γ) a →
     c * (S.wordLength γ : ℝ) - C ≤ (exponentGap a k : ℝ)
 
 /-- 4.1 Over `ℝ` or `ℂ`, being `k`-Anosov does not depend on the finite generating family. -/
@@ -209,24 +210,24 @@ theorem isKAnosov_conj_iff {Γ ι 𝕜 : Type*} [Group Γ] [RCLike 𝕜] {d : �
     (S : Group.Generators Γ ι) (k : ℕ) (ρ : Γ →* GL (Fin d) 𝕜) (h : GL (Fin d) 𝕜) :
     IsKAnosov S k ((MulAut.conj h).toMonoidHom.comp ρ) ↔ IsKAnosov S k ρ := sorry
 
-/-- 4.1 Over the fraction field `K` of a discrete valuation ring `R`, with `π` the image of a
-uniformiser `ϖ`, being `k`-Anosov does not depend on the finite generating family. -/
+/-- 4.1 Over the fraction field `K` of a discrete valuation ring `R`, with `ϖ` the image of a
+uniformiser `ϖ₀` of `R`, being `k`-Anosov does not depend on the finite generating family. -/
 theorem isIntegralKAnosov_iff_of_generators {Γ ι κ : Type*} [Group Γ] [Finite ι] [Finite κ]
     (R : Type*) [CommRing R] [IsDomain R] [IsDiscreteValuationRing R] {K : Type*} [Field K]
-    [Algebra R K] [IsFractionRing R K] {ϖ : R} (hϖ : Irreducible ϖ) {π : Kˣ}
-    (hπ : algebraMap R K ϖ = π) {d : ℕ} (S : Group.Generators Γ ι) (S' : Group.Generators Γ κ)
+    [Algebra R K] [IsFractionRing R K] {ϖ₀ : R} (hϖ₀ : Irreducible ϖ₀) {ϖ : Kˣ}
+    (hϖ : algebraMap R K ϖ₀ = ϖ) {d : ℕ} (S : Group.Generators Γ ι) (S' : Group.Generators Γ κ)
     (k : ℕ) (ρ : Γ →* GL (Fin d) K) :
-    IsIntegralKAnosov R π S k ρ ↔ IsIntegralKAnosov R π S' k ρ := sorry
+    IsIntegralKAnosov R ϖ S k ρ ↔ IsIntegralKAnosov R ϖ S' k ρ := sorry
 
-/-- 4.1 Over the fraction field `K` of a discrete valuation ring `R`, with `π` the image of a
-uniformiser `ϖ`, being `k`-Anosov is invariant under conjugation by `h ∈ GL_d(K)`, for every
+/-- 4.1 Over the fraction field `K` of a discrete valuation ring `R`, with `ϖ` the image of a
+uniformiser `ϖ₀` of `R`, being `k`-Anosov is invariant under conjugation by `h ∈ GL_d(K)`, for every
 generating family. -/
 theorem isIntegralKAnosov_conj_iff {Γ ι : Type*} [Group Γ] (R : Type*) [CommRing R]
     [IsDomain R] [IsDiscreteValuationRing R] {K : Type*} [Field K] [Algebra R K]
-    [IsFractionRing R K] {ϖ : R} (hϖ : Irreducible ϖ) {π : Kˣ} (hπ : algebraMap R K ϖ = π)
+    [IsFractionRing R K] {ϖ₀ : R} (hϖ₀ : Irreducible ϖ₀) {ϖ : Kˣ} (hϖ : algebraMap R K ϖ₀ = ϖ)
     {d : ℕ} (S : Group.Generators Γ ι) (k : ℕ) (ρ : Γ →* GL (Fin d) K) (h : GL (Fin d) K) :
-    IsIntegralKAnosov R π S k ((MulAut.conj h).toMonoidHom.comp ρ) ↔
-      IsIntegralKAnosov R π S k ρ := sorry
+    IsIntegralKAnosov R ϖ S k ((MulAut.conj h).toMonoidHom.comp ρ) ↔
+      IsIntegralKAnosov R ϖ S k ρ := sorry
 
 end
 
