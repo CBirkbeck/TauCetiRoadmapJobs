@@ -1,0 +1,28 @@
+{
+ "review": {
+  "status": "accepted",
+  "reviewer": "independent-review-PRREVIEW-CrystallineCohomology~29",
+  "head": "17bb72ade3fdd06af3e9a8d3fa5aed65fbe31c8a",
+  "pr": 6292,
+  "folder": "CrystallineCohomology",
+  "date": "2026-12-15",
+  "findings": 0,
+  "blocking": 0,
+  "corrections": 2,
+  "format_notes": 1,
+  "notes": "review of the change against main: 10 changed lines since c50442c. Checked: the two changed Needs lines of Layer CR.6 against AdicSpacesPartIV F1.17-F1.18 at this head and against Grosse-Klonne arXiv:1408.3346v1 sections 1.1 and 5.1-5.2; 13 cross-roadmap citations of the two changed units resolved; adversarial table of 9 rows with computed values; the folder is identical to the one the previous review read, whose two small corrections and one format note stand; no seeded sample target falls in the changed text; dependency check 0 problems; automatic checks all passed; Suggested.lean elaborates with the two sorry warnings only; trial merges with the two other open revisions of this folder leave it without conflict.",
+  "text": "308a3c7a720f306d",
+  "supplier_gaps": "add",
+  "carried": {
+   "from": "17bb72ade3fdd06af3e9a8d3fa5aed65fbe31c8a",
+   "head": "c26c8f06135fbff0e4c84f08548009c518c3f95b",
+   "findings": 2,
+   "lines": 61,
+   "folders": [
+    "CrystallineCohomology"
+   ],
+   "corrections": true,
+   "onto": "c1d4315b9e35848905d169a16246e0ba25dbfea0"
+  }
+ }
+}
