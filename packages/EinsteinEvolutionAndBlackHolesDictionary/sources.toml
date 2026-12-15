@@ -1,0 +1,396 @@
+schema = "tauceti-roadmap-sources/v1"
+roadmap = "EinsteinEvolutionAndBlackHolesDictionary"
+
+[[source]]
+id = "AKU26"
+authors = "Yannis Angelopoulos, Christoph Kehle, Ryan Unger"
+title = "Nonlinear stability of extremal Reissner-Nordström black holes in spherical symmetry"
+year = 2024
+venue = "Forum of Mathematics, Pi 14 (2026)"
+doi = "10.1017/fmp.2025.10017"
+arxiv = "2410.16234v2"
+locator_scheme = "section"
+locator = "§2.1.1-§2.3 (Definition 2.1, (2.2)-(2.19), (2.26), Lemma 2.2, Definition 2.4, Propositions 2.5-2.6); Theorem I part 2 (p. 28)"
+url = "https://arxiv.org/abs/2410.16234v2"
+fetched_from = "https://arxiv.org/pdf/2410.16234v2"
+fetched_at = "2026-12-15T22:28:01Z"
+sha256 = "94df3f7767e6f11472d4f855a8e2cacbb72467095a877beb85968d38670fc88a"
+licence_class = "open-repository"
+status = "certified"
+accessed = "2026-12-15"
+version_note = "arXiv v2"
+cited_for = ["1.2", "2.1", "2.2", "3.4", "3.5", "4.3", "5.2", "5.3", "5.4"]
+
+[[source]]
+id = "CK26"
+authors = "Xuantao Chen, Sergiu Klainerman"
+title = "Regularity of the Future Event Horizon in Perturbations of Kerr"
+year = 2024
+venue = "Duke Mathematical Journal 175 (2026), no. 10"
+doi = "10.1215/00127094-2025-0052"
+arxiv = "2409.05700v1"
+locator_scheme = "theorem"
+locator = "Definitions 3.9-3.10; §2.3.1-§2.3.2, (2.10)"
+url = "https://arxiv.org/abs/2409.05700v1"
+fetched_from = "https://arxiv.org/pdf/2409.05700v1"
+fetched_at = "2026-12-15T22:28:06Z"
+sha256 = "0478603a87d06754c6a7c000dccfced16d934caf8e1459b8dcde3a8344d72622"
+licence_class = "open-repository"
+status = "certified"
+accessed = "2026-12-15"
+version_note = "arXiv v1"
+cited_for = ["3.1", "3.2", "5.3"]
+
+[[source]]
+id = "Hin26"
+authors = "Peter Hintz"
+title = "Horizons of some asymptotically stationary spacetimes"
+year = 2024
+venue = "Duke Math. J. 175, no. 7 (2026), 1345-1361"
+doi = "10.1215/00127094-2025-0058"
+arxiv = "2411.12568v1"
+locator_scheme = "section"
+locator = "§3 (Kerr-Newman-(A)dS metric, Kerr-star coordinates, (3.1)-(3.2)); Theorem 3.4 and the paragraph after it"
+url = "https://arxiv.org/abs/2411.12568v1"
+fetched_from = "https://arxiv.org/pdf/2411.12568v1"
+fetched_at = "2026-12-15T22:29:02Z"
+sha256 = "569aa16aa660be1204fef9e460b1d437f43373320643685b4898692c15a6fafe"
+licence_class = "open-repository"
+status = "certified"
+accessed = "2026-12-15"
+version_note = "arXiv v1"
+cited_for = ["3.1", "3.2", "5.1", "5.3"]
+
+[[source]]
+id = "SRVdM26"
+authors = "Yakov Shlapentokh-Rothman, Maxime Van de Moortel"
+title = "Polynomial time decay for solutions of the Klein--Gordon equation on a subextremal Reissner--Nordström black hole"
+year = 2023
+venue = "Duke Math. J. 175, no. 1 (2026), 1-134"
+doi = "10.1215/00127094-2025-0020"
+arxiv = "2401.00048v1"
+locator_scheme = "equation"
+locator = "(1.1), (1.4)"
+url = "https://arxiv.org/abs/2401.00048v1"
+fetched_from = "https://arxiv.org/pdf/2401.00048v1"
+fetched_at = "2026-12-15T22:28:08Z"
+sha256 = "20a6097cff0ac353afa8b7cb63ac5c8d9b4bc152c507eb721bed52f02483a04b"
+licence_class = "open-repository"
+status = "certified"
+accessed = "2026-12-15"
+version_note = "arXiv v1"
+cited_for = ["3.5"]
+
+[[source]]
+id = "An25"
+authors = "Xinliang An"
+title = "Naked Singularity Censoring with Anisotropic Apparent Horizon"
+year = 2024
+venue = "Annals of Mathematics 201 (2025), no. 3, 775-908"
+doi = "10.4007/annals.2025.201.3.3"
+arxiv = "2401.02003v1"
+locator_scheme = "section"
+locator = "§1 ((1.1), Theorem 1.1), §2.2, §2.3"
+url = "https://arxiv.org/abs/2401.02003v1"
+fetched_from = "https://arxiv.org/pdf/2401.02003v1"
+fetched_at = "2026-12-15T22:28:20Z"
+sha256 = "3f27eb5f566f804046c997e903bfe6d7bca61ab8a50716e87bf805032f8e8286"
+licence_class = "open-repository"
+status = "certified"
+accessed = "2026-12-15"
+version_note = "arXiv v1"
+cited_for = ["1.1", "2.2", "4.3", "6.1"]
+
+[[source]]
+id = "DL25"
+authors = "Mihalis Dafermos, Jonathan Luk"
+title = "The interior of dynamical vacuum black holes I: The $C^0$-stability of the Kerr Cauchy horizon"
+year = 2017
+venue = "Ann. of Math. (2) 202(2): 309-630 (September 2025)"
+doi = "10.4007/annals.2025.202.2.1"
+arxiv = "1710.01722v1"
+locator_scheme = "theorem"
+locator = "Theorem 4.2, Remark 4.5; §2.4"
+url = "https://arxiv.org/abs/1710.01722v1"
+fetched_from = "https://arxiv.org/pdf/1710.01722v1"
+fetched_at = "2026-12-15T22:22:57Z"
+sha256 = "e3d35d61cee99bc0dcd6f0574ccce09497be89f163feb5a0584791da15591eef"
+licence_class = "open-repository"
+status = "certified"
+accessed = "2026-12-15"
+version_note = "arXiv v1"
+cited_for = ["3.3", "4.2"]
+
+[[source]]
+id = "Sbi26"
+authors = "Jan Sbierski"
+title = "Lipschitz inextendibility of weak null singularities from curvature blow-up"
+year = 2024
+venue = "Inventiones mathematicae 243 (2026), no. 3"
+doi = "10.1007/s00222-025-01387-0"
+arxiv = "2409.18838v2"
+locator_scheme = "theorem"
+locator = "Definitions 1.1-1.2; §2.1.2 (p. 6)"
+url = "https://arxiv.org/abs/2409.18838v2"
+fetched_from = "https://arxiv.org/pdf/2409.18838v2"
+fetched_at = "2026-12-15T22:29:59Z"
+sha256 = "fbbe65435968375aa4fcd32f3cc1cd9ebcc671e2eff58e0d8c5788a62af70168"
+licence_class = "open-repository"
+status = "certified"
+accessed = "2026-12-15"
+version_note = "arXiv v2"
+cited_for = ["6.2"]
+
+[[source]]
+id = "RSR23"
+authors = "Igor Rodnianski, Yakov Shlapentokh-Rothman"
+title = "Naked Singularities for the Einstein Vacuum Equations: The Exterior Solution"
+year = 2019
+venue = "Annals of Mathematics 198 (2023), no. 1"
+doi = "10.4007/annals.2023.198.1.3"
+arxiv = "1912.08478v2"
+locator_scheme = "theorem"
+locator = "Definition 1.1"
+url = "https://arxiv.org/abs/1912.08478v2"
+fetched_from = "https://arxiv.org/pdf/1912.08478v2"
+fetched_at = "2026-12-15T22:23:19Z"
+sha256 = "56f9dc771582bdc6790d1aee8aac7072a3a61d758d9b92cb8477ba3a67e2697a"
+licence_class = "open-repository"
+status = "certified"
+accessed = "2026-12-15"
+version_note = "arXiv v2"
+cited_for = ["5.2", "6.1"]
+
+[[source]]
+id = "ACR25"
+authors = "Stefanos Aretakis, Stefan Czimek, Igor Rodnianski"
+title = "The characteristic gluing problem for the Einstein equations and applications"
+year = 2021
+venue = "Duke Math. J. 174, no. 2 (2025), 355-403"
+doi = "10.1215/00127094-2024-0030"
+arxiv = "2107.02441v1"
+locator_scheme = "theorem"
+locator = "Corollary 1.5; §4.2"
+url = "https://arxiv.org/abs/2107.02441v1"
+fetched_from = "https://arxiv.org/pdf/2107.02441v1"
+fetched_at = "2026-12-15T22:23:39Z"
+sha256 = "95d0ef74c4689aca2db1f649333a88aada24a8e7c26be39e410639a5e3275666"
+licence_class = "open-repository"
+status = "certified"
+accessed = "2026-12-15"
+version_note = "arXiv v1"
+cited_for = ["3.3"]
+
+[[source]]
+id = "DR08"
+authors = "Mihalis Dafermos, Igor Rodnianski"
+title = "Lectures on black holes and linear waves"
+year = 2008
+venue = "Clay Mathematics Proceedings, Vol. 17, Amer. Math. Soc., Providence, RI, 2013, pp. 97-205"
+arxiv = "0811.0354v1"
+locator_scheme = "section"
+locator = "§2.5.1-§2.5.4; §5.1; Appendix F.2"
+url = "https://arxiv.org/abs/0811.0354v1"
+fetched_from = "https://arxiv.org/pdf/0811.0354v1"
+fetched_at = "2026-12-15T22:22:57Z"
+sha256 = "46ce78caae7a50f10f123aa718ae5c17a6e117944b9985c9baa443184fc6b966"
+licence_class = "open-repository"
+status = "certified"
+accessed = "2026-12-15"
+version_note = "arXiv v1"
+cited_for = ["3.1", "3.2", "3.4", "5.1", "5.2", "5.3"]
+
+[[source]]
+id = "Kom13"
+authors = "Jonathan Kommemi"
+title = "The global structure of spherically symmetric charged scalar field spacetimes"
+year = 2011
+venue = "Comm. Math. Phys. 323 (2013), 35-106"
+arxiv = "1107.0949v2"
+locator_scheme = "section"
+locator = "§1 (pp. 7-8); §2.1-§2.2 (Definition 4, Proposition 2.1, (14), (18)-(27))"
+url = "https://arxiv.org/abs/1107.0949v2"
+fetched_from = "https://arxiv.org/pdf/1107.0949v2"
+fetched_at = "2026-12-15T22:23:20Z"
+sha256 = "8ec86cd8f4c24ff82fc82341e4cd8878fbc017263bc94dd8ca7259c1ade90876"
+licence_class = "open-repository"
+status = "certified"
+accessed = "2026-12-15"
+version_note = "arXiv v2"
+cited_for = ["2.1", "2.2", "4.3", "5.2", "5.3", "6.1"]
+
+[[source]]
+id = "Daf05"
+authors = "Mihalis Dafermos"
+title = "Spherically symmetric spacetimes with a trapped surface"
+year = 2004
+venue = "Class.Quant.Grav. 22 (2005) 2221-2232"
+doi = "10.1088/0264-9381/22/11/019"
+arxiv = "gr-qc/0403032v2"
+locator_scheme = "section"
+locator = "§1.1-§1.2; §3; §5, §5.4"
+url = "https://arxiv.org/abs/gr-qc/0403032v2"
+fetched_from = "https://arxiv.org/pdf/gr-qc/0403032v2"
+fetched_at = "2026-12-15T22:23:39Z"
+sha256 = "d5e8b868818ea40f17dd8501d8cc97daa98c9a132551eae05dd8b8296513180d"
+licence_class = "open-repository"
+status = "certified"
+accessed = "2026-12-15"
+version_note = "arXiv v2"
+cited_for = ["2.1", "5.1", "5.2"]
+
+[[source]]
+id = "Sbi16"
+authors = "Jan Sbierski"
+title = "On the Existence of a Maximal Cauchy Development for the Einstein Equations - a Dezornification"
+year = 2013
+venue = "Ann. Henri Poincaré 17 (2016), 301-329"
+doi = "10.1007/s00023-015-0401-5"
+arxiv = "1309.7591v3"
+locator_scheme = "theorem"
+locator = "Definitions 2.1-2.2, Theorem 2.8, Lemma 3.1, Corollary 3.2"
+url = "https://arxiv.org/abs/1309.7591v3"
+fetched_from = "https://arxiv.org/pdf/1309.7591v3"
+fetched_at = "2026-12-15T22:22:57Z"
+sha256 = "43e03ecafa05cb95b3818ac35efa6d09d710b2555ffb41e66b5673c975afbda6"
+licence_class = "open-repository"
+status = "certified"
+accessed = "2026-12-15"
+version_note = "arXiv v3"
+cited_for = ["4.2"]
+
+[[source]]
+id = "CCH12"
+authors = "Piotr T. Chruściel, João Lopes Costa, Markus Heusler"
+title = "Stationary Black Holes: Uniqueness and Beyond"
+year = 2012
+venue = "Living Rev. Relativity 15, (2012), 7"
+doi = "10.12942/lrr-2012-7"
+arxiv = "1205.6112v1"
+locator_scheme = "equation"
+locator = "§2.4, (2.11)"
+url = "https://arxiv.org/abs/1205.6112v1"
+fetched_from = "https://arxiv.org/pdf/1205.6112v1"
+fetched_at = "2026-12-15T22:23:23Z"
+sha256 = "eda6b2d71efc14ed57bacb4d633195519a5ff42b15f715fafa5a102cd6c7b730"
+licence_class = "open-repository"
+status = "certified"
+accessed = "2026-12-15"
+version_note = "arXiv v1"
+cited_for = ["5.3"]
+
+[[source]]
+id = "Luk18"
+authors = "Jonathan Luk"
+title = "Weak null singularities in general relativity"
+year = 2013
+venue = "J. Amer. Math. Soc. 31 (2018), 1-63"
+arxiv = "1311.4970v3"
+locator_scheme = "page"
+locator = "p. 2 (§1)"
+url = "https://arxiv.org/abs/1311.4970v3"
+fetched_from = "https://arxiv.org/pdf/1311.4970v3"
+fetched_at = "2026-12-15T22:23:43Z"
+sha256 = "2ff5a87954595ecca8e2138a62226d8a9cbe936fe66668fc71674f6786b8bc4e"
+licence_class = "open-repository"
+status = "certified"
+accessed = "2026-12-15"
+version_note = "arXiv v3"
+cited_for = ["6.2"]
+
+[[source]]
+id = "Hin18"
+authors = "Peter Hintz"
+title = "Non-linear stability of the Kerr-Newman-de Sitter family of charged black holes"
+year = 2016
+venue = "Annals of PDE, 4(1):11, Apr 2018"
+doi = "10.1007/s40818-018-0047-y"
+arxiv = "1612.04489v2"
+locator_scheme = "section"
+locator = "§3.1 ((3.2)-(3.4), Definition 3.1, Proposition 3.2); §3.2 ((3.19) and the t*, φ* corrections after it)"
+url = "https://arxiv.org/abs/1612.04489v2"
+fetched_from = "https://arxiv.org/pdf/1612.04489v2"
+fetched_at = "2026-12-15T22:23:02Z"
+sha256 = "df7abe5b8667029d2c10df88052e7a624851fbc47add2b79162dfd68311a08fc"
+licence_class = "open-repository"
+status = "certified"
+accessed = "2026-12-15"
+version_note = "arXiv v2"
+cited_for = ["3.1", "3.2", "3.5"]
+
+[[source]]
+id = "HV18"
+authors = "Peter Hintz, András Vasy"
+title = "The global non-linear stability of the Kerr-de Sitter family of black holes"
+year = 2016
+venue = "Acta Mathematica, 220:1-206, 2018"
+doi = "10.4310/acta.2018.v220.n1.a1"
+arxiv = "1606.04014v2"
+locator_scheme = "equation"
+locator = "(3.1), (3.6); §3.2"
+url = "https://arxiv.org/abs/1606.04014v2"
+fetched_from = "https://arxiv.org/pdf/1606.04014v2"
+fetched_at = "2026-12-15T22:23:28Z"
+sha256 = "48b94fefaf2f185cdddf2efd06f504f0bea4373667ab49a0d7706e35474c1903"
+licence_class = "open-repository"
+status = "certified"
+accessed = "2026-12-15"
+version_note = "arXiv v2"
+cited_for = ["3.2", "3.3"]
+
+[[source]]
+id = "Luk12"
+authors = "Jonathan Luk"
+title = "On the Local Existence for the Characteristic Initial Value Problem in General Relativity"
+year = 2011
+venue = "Int. Math. Res. Not. IMRN 2012, no. 20, 4625-4678"
+arxiv = "1107.0898v1"
+locator_scheme = "theorem"
+locator = "Definitions 1-2; §2.3, (8)-(11)"
+url = "https://arxiv.org/abs/1107.0898v1"
+fetched_from = "https://arxiv.org/pdf/1107.0898v1"
+fetched_at = "2026-12-15T22:29:40Z"
+sha256 = "bc1749056fead8698b759e0b692678b8e415ece640d3f02ce27e34d65417e3a3"
+licence_class = "open-repository"
+status = "certified"
+accessed = "2026-12-15"
+version_note = "arXiv v1"
+cited_for = ["4.3"]
+
+[[source]]
+id = "CD03"
+authors = "Piotr T. Chrusciel, Erwann Delay"
+title = "On mapping properties of the general relativistic constraints operator in weighted function spaces, with applications"
+year = 2003
+venue = "Mem.Soc.Math.France 94 (2003) 1-103"
+arxiv = "gr-qc/0301073v2"
+locator_scheme = "section"
+locator = "Appendix F, (F.1)-(F.6)"
+url = "https://arxiv.org/abs/gr-qc/0301073v2"
+fetched_from = "https://arxiv.org/pdf/gr-qc/0301073v2"
+fetched_at = "2026-12-15T22:31:00Z"
+sha256 = "953f003fe179d5f686284b5755fcd4df381d3bbd3e9897bc11605650f3832dbb"
+licence_class = "open-repository"
+status = "certified"
+accessed = "2026-12-15"
+version_note = "arXiv v2"
+cited_for = ["3.3"]
+
+[[source]]
+id = "Vis07"
+authors = "Matt Visser"
+title = "The Kerr spacetime: A brief introduction"
+year = 2007
+venue = "in: The Kerr spacetime: rotating black holes in general relativity, Cambridge Univ. Press, 2009"
+arxiv = "0706.0622v3"
+locator_scheme = "section"
+locator = "§4, (32)-(44)"
+url = "https://arxiv.org/abs/0706.0622v3"
+fetched_from = "https://arxiv.org/pdf/0706.0622v3"
+fetched_at = "2026-12-15T22:30:56Z"
+sha256 = "a94696442e658c58d04651ae4b4eb0537150c479a8f8ace91901632461169854"
+licence_class = "open-repository"
+status = "certified"
+accessed = "2026-12-15"
+version_note = "arXiv v3"
+cited_for = ["3.3"]
