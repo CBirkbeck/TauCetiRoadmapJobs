@@ -1,0 +1,17 @@
+{
+ "review": {
+  "status": "accepted",
+  "reviewer": "independent-review-PRREVIEW-CoarseGeometryOfGroupsDictionary~1",
+  "head": "f975c4aa8bc4346a4481dc985347e1175080c86f",
+  "pr": 6372,
+  "folder": "CoarseGeometryOfGroupsDictionary",
+  "date": "2026-12-15",
+  "findings": 0,
+  "blocking": 0,
+  "corrections": 1,
+  "format_notes": 1,
+  "notes": "Seeded sample of 15 sections (1.1, 1.2, 1.3, 1.5, 2.1, 2.2, 3.1, 3.2, 3.3, 4.2, 5.1, 5.4, 6.1, 6.2, 7.1) read against DK18, Bow99, Bow12, BV25, SpW13 and Sta24 at their locators (about 70 locators), plus six research-table locators; adversarial pass on all 10 headline theorems and the sampled definitions with computed instances; Suggested.lean elaborates with only sorry warnings; one-tactic probe (simp, aesop, exact?, grind) closes nothing; 56 cited library names checked at the pins, no duplicates; dependency check 27 roadmaps, 113 edges, 0 problems, nothing outside the folder; 16 cross-roadmap citations resolved; overlap with the four closest roadmaps read, no double ownership; wording and arrangement compared with DK18, independent; three downstream statements written clause by clause, all provided. Seven source issues recorded (DK18 Example 8.6, Exercise 11.26, Lemmas 11.27, 11.28, 11.100; Bow99 section 2; BV25 Definition 6.7).",
+  "text": "076719c7d86b788a",
+  "supplier_gaps": "add"
+ }
+}
