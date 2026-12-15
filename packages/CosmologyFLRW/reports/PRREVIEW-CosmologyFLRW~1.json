@@ -1,0 +1,17 @@
+{
+ "review": {
+  "status": "needs_changes",
+  "reviewer": "independent-review-PRREVIEW-CosmologyFLRW~1",
+  "head": "6f2fb3b09b13fa1d689246cc1f3763969084aa4b",
+  "pr": 6394,
+  "folder": "CosmologyFLRW",
+  "date": "2026-12-15",
+  "findings": 8,
+  "blocking": 8,
+  "corrections": 7,
+  "format_notes": 3,
+  "notes": "Full review. Sample: 13 of 15 sampled targets read against 9 Physlib files; sections 3.2 and 3.3 not verifiable (nrs3-de-sitter not found). Adversarial table with computed values; four scratch probes elaborated (rfl padding, one-lemma padding, zero scale factor as a Friedmann solution, counterexample to the section 2.2 equivalence). Suggested.lean elaborates with sorry as the only warning. Dependency check: 0 problems. Automatic checks: two lemma keywords and seven undeclared backticked names, both real and reported as format notes. Owners read: LorentzianGeometry 2.2 (main), HorizonThermodynamicsAndUnruh and TightBindingAlphaModel (open).",
+  "text": "00141b3b9a529568",
+  "supplier_gaps": "add"
+ }
+}
