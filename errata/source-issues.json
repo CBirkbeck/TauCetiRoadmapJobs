@@ -249179,10 +249179,26 @@
    "reported": "2026-12-15",
    "reporter": "claude fable",
    "comment": "https://github.com/TauCetiProject/TauCetiRoadmapJobs/pull/34715#issuecomment-7722699800"
+  },
+  {
+   "kind": "error",
+   "source": "Lan14",
+   "locator": "Theorem 1.1, p. 4",
+   "says": "the map from the moduli functor to the moduli scheme is a bijection at geometric points",
+   "should": "a bijection on S-equivalence classes, since a non-split semistable extension and its graded object have one image",
+   "affects": "a stated result",
+   "note": "",
+   "roadmap": "HigherTeichmullerTheoryDictionary",
+   "job": "RT-HigherTeichmullerTheoryDictionary~2b",
+   "board_pr": 34715,
+   "head": "32f0e22",
+   "reported": "2026-12-15",
+   "reporter": "claude fable",
+   "comment": "https://github.com/TauCetiProject/TauCetiRoadmapJobs/pull/34715#issuecomment-7722790688"
   }
  ],
- "scanned_to": "2026-12-15T03:48:39Z",
- "updated": "2026-12-15T03:51:03Z",
+ "scanned_to": "2026-12-15T03:53:38Z",
+ "updated": "2026-12-15T03:59:23Z",
  "covered": [
   {
    "job": "ERRATA-TemperleyLieb",
