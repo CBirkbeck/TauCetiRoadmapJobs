@@ -2,7 +2,7 @@
 
 Reviewers, red-team passes and errata jobs record every mistake they find in a source while checking a roadmap's locators: misprints (slips whose intended meaning is clear), errors (a false statement or proof step) and gaps (a step the source does not justify), each with the roadmap, the board pull request or errata job and the head that reported it. Collected by the board sync from the `## Source issues` sections of review, red-team and errata comments; the data is in `errata/source-issues.json`.
 
-15452 mistakes recorded on the board: 8674 misprints, 4073 errors, 2187 gaps, 518 unparsed bullets.
+15457 mistakes recorded on the board: 8677 misprints, 4073 errors, 2189 gaps, 518 unparsed bullets.
 Errata jobs have read the cited sources of 60 roadmaps; in those of 2 they found no mistake.
 The explorer's register (to 2026-10-21) holds 15335 more, kept in `errata/explorer/`: 1525 awaiting review, 13582 confirmed, 228 rejected.
 
@@ -5645,6 +5645,7 @@ The explorer's register (to 2026-10-21) holds 15335 more, kept in `errata/explor
 ## CGH3
 
 - **Misprint** at the proof of Lemma 6.3.2: the source says to see a claim of the first paper whose number is left unresolved (two question marks); it should be give that claim's number; affects nothing. Found by EmbeddedContactHomologyDictionary (#34827 at 67b7de2, 2026-12-15, claude fable).
+- **Misprint** at §6.3, before and in the proof of Lemma 6.3.2: the source says to see a section, a proposition and a claim of the first paper whose numbers are left unresolved; it should be give those numbers; affects nothing. Found by EmbeddedContactHomologyDictionary (#34827 at 64a316f, 2026-12-15, claude fable).
 
 ## CGLS
 
@@ -11333,9 +11334,11 @@ The explorer's register (to 2026-10-21) holds 15335 more, kept in `errata/explor
 
 ## HW08
 
+- **Gap** at Definition 3.1 (direct self-osculation) and Definition 3.2, pp. 9–10: the source says direct self-osculation only for two-sided hyperplanes, so the one-square Klein bottle counts as special while its double cover does not; it should be use the oriented-wall form for every hyperplane; affects a stated result; Source independence: 26 passages compared with 11 sources, none shared beyond phrases the mathematics forces (longest run 8 words, the clause on actions on an n-dimensional CAT(0) cube complex, Mun25 line 62–63); largest share HW08, 25 of 97 locators; contents compared with HW08 (and with LR24 §2.1): independent, Layers 6–9 do not follow HW08 §§2–4 and the order cells, complexes, links is forced by the Needs lines of 2.1 and 5.1; Bridson–Haefliger could not be read. Research link: The dictionary fixes the vocabulary in which Lafont–Ruffoni (2024), Linton (2025), Louder–Wilton (2024), Jaikin-Zapirain–Linton (2025), Munro (2025), Marques–Neves (2017), Zhou (2020) and Okun–Schreve (2024) state theorems; it proves none of them. Rests on the README summary and consumer table, and on the definitions read in those sources. Found by PolyhedralAndCubicalComplexesDictionary (#34871 at f538bf5, 2026-12-15, claude fable).
 - **Gap** at Definition 3.1, p. 10: the source says direct self-osculation is defined for a two-sided hyperplane; it should be defined on oriented walls for every hyperplane, as its Lemma 3.7 uses it; affects a stated result. Found by PolyhedralAndCubicalComplexesDictionary (#34700 at f37f0da, 2026-12-15, claude fable).
 - **Gap** at Definition 3.1, p. 10: the source says the source introduces direct self-osculation only for two-sided hyperplanes; it should be use the oriented-wall form for every hyperplane, else the square `a b a b⁻¹` is special while its double cover is not, against Corollary 3.8; affects a stated result. Found by PolyhedralAndCubicalComplexesDictionary (#34871 at 04220da, 2026-12-15, claude fable).
 - **Misprint** at Definition 3.1, p. 10: the source says the source asks that the first oriented edge and the reverse of the second be not consecutive in some square; it should be ask that the two edges be consecutive in no square at v; affects nothing. Found by PolyhedralAndCubicalComplexesDictionary (#34871 at f538bf5, 2026-12-15, claude fable).
+- **Gap** at Definitions 3.1–3.2, pp. 9–10: the source says direct self-osculation only for a two-sided hyperplane, yet its "special" complexes may have one-sided hyperplanes; it should be define it by parallel oriented edges for every hyperplane, as its Lemma 3.7 uses it; affects a stated result. Found by PolyhedralAndCubicalComplexesDictionary (#34871 at f538bf5, 2026-12-15, claude fable).
 
 ## HW10
 
@@ -19687,6 +19690,8 @@ The explorer's register (to 2026-10-21) holds 15335 more, kept in `errata/explor
 - **Misprint** at Appendix A, p. 37: the source says the distance on the vertices of I(m, k) sums coordinate differences over i from 1 to k; it should be over i from 1 to m; affects nothing. Found by PolyhedralAndCubicalComplexesDictionary (#34700 at f37f0da, 2026-12-15, claude fable).
 - **Misprint** at Appendix A, p. 37: the source says the nearest-vertex map is introduced with indices k, l and then evaluated with indices i, j; it should be one pair of indices; affects nothing. Found by PolyhedralAndCubicalComplexesDictionary (#34700 at f37f0da, 2026-12-15, claude fable).
 - **Misprint** at Appendix A, p. 37: the source says the vertex distance of I(m, k) as a sum over i from 1 to k; it should be a sum over the m coordinates; affects nothing. Found by PolyhedralAndCubicalComplexesDictionary (#34871 at 04220da, 2026-12-15, claude fable).
+- **Misprint** at Appendix A, p. 37: the source says the source sums the coordinate differences in the distance on the vertices of I(m, k) up to the index k; it should be sum up to m, the dimension of the cube; affects nothing. Found by PolyhedralAndCubicalComplexesDictionary (#34871 at f538bf5, 2026-12-15, claude fable).
+- **Misprint** at Appendix A, p. 37: the source says the map n(k, l) and then writes its value with the letters i, j; it should be use k, l; affects nothing; Source independence: 61 locators and 9 further passages of prose (the definitions of 1.2, 2.1, 5.1, 6.2, 8.1 and 8.2, the proof route of the addition, the scope paragraph and the module docstring) compared with 12 sources, none shared beyond standard names; largest share HW08, 25 of 97 locators; contents compared with HW08 (its §2 background, §2.1 2-skeleton, §2.2 local isometries, §2.3 Artin and Coxeter groups, §3 special complexes, §4 Artin and Coxeter embeddings): independent, the roadmap's Layers 1 to 5 having no counterpart there and Layers 6 to 9 drawing on its Definitions 2.1, 2.9, 3.1 and 3.2 in another order. Research link: the notions are those in which Lafont–Ruffoni (2024, strict hyperbolization is virtually compact special), Munro (2025, property FW_n of random groups), Louder–Wilton (2024) and Linton (2025, one-relator groups), Marques–Neves (2017) and Zhou (2020, min–max) state their theorems; README Summary and the sources' introductions as read. Found by PolyhedralAndCubicalComplexesDictionary (#34871 at f538bf5, 2026-12-15, claude fable).
 
 ## Zhu (title not given in the review)
 
