@@ -2,7 +2,7 @@
 
 Reviewers, red-team passes and errata jobs record every mistake they find in a source while checking a roadmap's locators: misprints (slips whose intended meaning is clear), errors (a false statement or proof step) and gaps (a step the source does not justify), each with the roadmap, the board pull request or errata job and the head that reported it. Collected by the board sync from the `## Source issues` sections of review, red-team and errata comments; the data is in `errata/source-issues.json`.
 
-15543 mistakes recorded on the board: 8738 misprints, 4089 errors, 2195 gaps, 521 unparsed bullets.
+15546 mistakes recorded on the board: 8740 misprints, 4090 errors, 2195 gaps, 521 unparsed bullets.
 Errata jobs have read the cited sources of 60 roadmaps; in those of 2 they found no mistake.
 The explorer's register (to 2026-10-21) holds 15335 more, kept in `errata/explorer/`: 1525 awaiting review, 13582 confirmed, 228 rejected.
 
@@ -8064,6 +8064,7 @@ The explorer's register (to 2026-10-21) holds 15335 more, kept in `errata/explor
 
 ## Eli18
 
+- **Misprint** at condition (L1), §1: the source says the Lyapunov inequality is strict at every point; it should be non-strict, since both sides vanish at the zeros of the Liouville field; affects nothing. Found by WrappedFukayaCategoriesDictionary (#35349 at 84a1a5b, 2026-12-15, claude fable).
 - **Misprint** at §1, condition (L1): the source says the derivative of the Lyapunov function along the Liouville field is strictly larger than a multiple of the squared norm of the field; it should be at least that multiple, since both vanish at zeros; affects nothing. Found by WrappedFukayaCategoriesDictionary (#35114 at bcba7ce, 2026-12-15, claude fable).
 - **Misprint** at §1, condition (L1): the source says a strict inequality between the derivative of the function along the field and the squared norm of the field; it should be non-strict, since both vanish at zeros; affects nothing. Found by WrappedFukayaCategoriesDictionary (#35114 at f129572, 2026-12-15, claude fable).
 - **Misprint** at §1, condition (L1): the source says the Lyapunov inequality between `dφ(Z)` and `c‖Z‖²` is strict; it should be non-strict, since both sides vanish at the zeros of `Z`; affects nothing. Found by WrappedFukayaCategoriesDictionary (#35349 at 6dbaa95, 2026-12-15, claude fable).
@@ -9792,6 +9793,7 @@ The explorer's register (to 2026-10-21) holds 15335 more, kept in `errata/explor
 ## GPS24b
 
 - **Error** at Remark 5.2, printed pages 37–38: the source says the splitting of `Pic ℤ` as `ℤ × B(ℤ/2)` is one of infinite loop spaces and maps to a product in (5.6); it should be a splitting of spaces only, the twice-delooped target having nonzero k-invariant; affects a stated result. Found by WrappedFukayaCategoriesDictionary (#35349 at 5e2ae09, 2026-12-15, claude fable).
+- **Error** at Remark 5.2, printed pages 37–38: the source says `ℤ × B(ℤ/2) ≃ Pic ℤ` is an isomorphism of infinite loop spaces and deloops it to a product in (5.6); it should be an equivalence of spaces only, the delooped target having a nonzero k-invariant; affects a stated result. Found by WrappedFukayaCategoriesDictionary (#35349 at 84a1a5b, 2026-12-15, claude fable).
 
 ## gpt2023
 
@@ -15028,6 +15030,7 @@ The explorer's register (to 2026-10-21) holds 15335 more, kept in `errata/explor
 
 - **Misprint** at Remark 6.1, the discrete-topology example: the source says the morphism of sheaves of categories from the discrete version to the usual one; it should be go the other way, being pullback along the identity map; affects nothing. Found by WrappedFukayaCategoriesDictionary (#35114 at 8f080f3, 2026-12-15, claude fable).
 - **Misprint** at §6, printed page 26: the source says the restriction maps of the presheaf go from the smaller open set to the larger and writes the kernel with `M ∖ U`; it should be from larger to smaller, with kernel the sheaves microsupported in `T*M ∖ U`; affects nothing. Found by WrappedFukayaCategoriesDictionary (#35349 at 6dbaa95, 2026-12-15, claude fable).
+- **Misprint** at §6, printed page 26: the source says the kernel consists of sheaves microsupported in the base minus the open set, with restriction maps from the smaller open set to the larger; it should be the cotangent bundle minus the open set, with maps from the larger to the smaller; affects nothing. Found by WrappedFukayaCategoriesDictionary (#35349 at 84a1a5b, 2026-12-15, claude fable).
 - **Misprint** at §6, the definition of the presheaf: the source says the kernel of the quotient as sheaves microsupported in the complement of the open set inside the base manifold; it should be the complement inside the cotangent bundle; affects nothing. Found by WrappedFukayaCategoriesDictionary (#35114 at bcba7ce, 2026-12-15, claude fable).
 - **Misprint** at §6, the definition of the presheaf and Remark 6.1: the source says the kernel of the quotient as sheaves microsupported in the complement of the open set inside the base manifold; it should be the complement inside the cotangent bundle; affects nothing. Found by WrappedFukayaCategoriesDictionary (#35114 at 12e556b, 2026-12-15, claude fable).
 - **Misprint** at §6, the sentence defining the restriction maps of the presheaf: the source says a smaller open set restricts to a larger one; it should be from the larger to the smaller, as its own inclusion of kernels shows; affects nothing. Found by WrappedFukayaCategoriesDictionary (#35114 at 8f080f3, 2026-12-15, claude fable).
