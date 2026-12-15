@@ -1,0 +1,38 @@
+{
+ "review": {
+  "status": "accepted",
+  "reviewer": "independent-review-PRREVIEW-Poincare3D~12",
+  "head": "f3703378898d73f916f272ca19c2eec3855f9944",
+  "pr": 6212,
+  "folder": "Poincare3D",
+  "date": "2026-12-15",
+  "findings": 0,
+  "blocking": 0,
+  "corrections": 1,
+  "format_notes": 1,
+  "notes": "incremental re-review of 2 changed lines since d311ad4: the Needs line of 9.5 (PDE §§1.4 and 1.6 in place of 'PDE harmonic-map compactness') resolved against the PDE README on main, both sections exist and state what is used; previous C01 repaired, previous N01 carried; title and description read against the head (one unstated change, a small correction); of the seeded sample only 9.5 lies in the changed passage, its source locator untouched and not reopened; Suggested.lean elaborates with four sorry warnings only; dependency check 0 problems; automatic checks all passed; deferred D01 stands.",
+  "deferred": [
+   {
+    "id": "D01",
+    "severity": "",
+    "title": "C01: In `TauCetiRoadmap/RiemannianGeometry/MinimalSurfaces/README.md`, the Downstream consumers paragraph (line 2711 at the head; this pull request leaves it unchanged from main) still opens \"No roadm",
+    "where": "the Downstream consumers paragraph of the MinimalSurfaces README",
+    "raised": "PRREVIEW-Poincare3D~8"
+   }
+  ],
+  "text": "9f28c24f3fde505f",
+  "supplier_gaps": "add",
+  "carried": {
+   "from": "f3703378898d73f916f272ca19c2eec3855f9944",
+   "head": "f3703378898d73f916f272ca19c2eec3855f9944",
+   "findings": 1,
+   "lines": 0,
+   "folders": [],
+   "corrections": true
+  },
+  "rewrote": {
+   "from": "30f3d3932300f19a",
+   "to": "9f28c24f3fde505f"
+  }
+ }
+}
