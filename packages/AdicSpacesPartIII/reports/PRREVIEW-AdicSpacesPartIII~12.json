@@ -1,0 +1,17 @@
+{
+ "review": {
+  "status": "needs_changes",
+  "reviewer": "independent-review-PRREVIEW-AdicSpacesPartIII~12",
+  "head": "ce4bb71973b77bef8a7bd7988e12f406bb15e88b",
+  "pr": 4629,
+  "folder": "AdicSpacesPartIII",
+  "date": "2026-12-15",
+  "findings": 2,
+  "blocking": 2,
+  "corrections": 1,
+  "format_notes": 1,
+  "notes": "review of the change against main: 38 changed lines since 72435ad. Checked the new R2.15 (statement, derivation, Needs line, three Checks recomputed) and its two reference lines against GLE Convention 1 and Proposition 4.16 (p. 30, footnotes 3 and 6) and SW13 Definition 2.1.5 and Proposition 2.2.1 (pp. 13-15); Tau Ceti PreAdicSpace, its Hom, GlobalSections, Gluing and GlueMorphisms modules at the pin; AdicEtaleGeometry A1.16 and DiamondsAndVStacks D6.6 on main; the consumer DiamondsAndVStacksPartII D9.7 and D11.4 at this head. Findings: R2.15 attributes full faithfulness into TauCeti.PreAdicSpace (Wedhorn's presheaf-based category) to sources that prove it into SW13's sheaf-theoretic category (AdicEtaleGeometry's Yoneda-adic spaces); R2.15 is narrowed to Z_p while SW13 and Layer R2 work over O_K. Record intact (no layer or item removed or renumbered). Dependency check 0 problems; Suggested.lean elaborates with 22 sorry warnings only; automatic checks all passed. Seeded sample lies outside the change; R2.14 (deJ Lemma 7.1.9, p. 78) opened and agrees.",
+  "text": "4a678bc8b865ad77",
+  "supplier_gaps": "add"
+ }
+}

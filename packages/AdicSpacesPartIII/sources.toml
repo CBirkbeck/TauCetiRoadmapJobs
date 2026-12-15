@@ -101,3 +101,21 @@ status = "certified"
 accessed = "2026-12-10"
 version_note = "arXiv v3"
 cited_for = ["R2.12", "R2.13"]
+
+[[source]]
+id = "SW13"
+authors = "Peter Scholze, Jared Weinstein"
+title = "Moduli of p-divisible groups"
+year = 2012
+arxiv = "1211.6357v2"
+locator_scheme = "theorem"
+locator = "Proposition 2.2.1"
+url = "https://arxiv.org/abs/1211.6357v2"
+fetched_from = "https://arxiv.org/pdf/1211.6357v2"
+fetched_at = "2026-12-15T22:31:38Z"
+sha256 = "984411ef6c3d735a713684d4c9251fbad411a40eab33cefed8ab5c8412b09f6d"
+licence_class = "open-repository"
+status = "certified"
+accessed = "2026-12-15"
+version_note = "arXiv v2"
+cited_for = ["R2.15"]
