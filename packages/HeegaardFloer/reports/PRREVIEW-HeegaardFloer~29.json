@@ -1,0 +1,17 @@
+{
+ "review": {
+  "status": "accepted",
+  "reviewer": "independent-review-PRREVIEW-HeegaardFloer~29",
+  "head": "f3703378898d73f916f272ca19c2eec3855f9944",
+  "pr": 6212,
+  "folder": "HeegaardFloer",
+  "date": "2026-12-15",
+  "findings": 0,
+  "blocking": 0,
+  "corrections": 0,
+  "format_notes": 0,
+  "notes": "incremental re-review of 0 changed lines since d311ad4. Checked: the pull request's title and description against the folder's 14-line change against main and against this head (three GeometricCurrents range citations, three HamiltonianSystems removals; no sentence contradicted, nothing unstated); the five cited GeometricCurrents sections at this head, which gained only sentences naming Tau Ceti declarations; no seeded-sample target lies in a changed passage; automatic checks all passed; lake env lean on Suggested.lean gives six sorry warnings only; depcheck 33 roadmaps, 129 edges, 0 problems; adversarial table with four computed rows.",
+  "text": "30f3d3932300f19a",
+  "supplier_gaps": "add"
+ }
+}
