@@ -1,0 +1,17 @@
+{
+ "review": {
+  "status": "needs_changes",
+  "reviewer": "independent-review-PRREVIEW-MeanCurvatureFlowDictionary~1",
+  "head": "1db36b6a29bc5e990739287f337ceea4f6fe3ce6",
+  "pr": 6329,
+  "folder": "MeanCurvatureFlowDictionary",
+  "date": "2026-12-15",
+  "findings": 1,
+  "blocking": 1,
+  "corrections": 1,
+  "format_notes": 0,
+  "notes": "Seeded sample of 15 sections verified against the cached texts (about 75 locators in 17 texts, all correct; 8 source issues recorded). Adversarial pass computed for every sampled section and the four headline statements; all hold except a 1.1 Check (R01, missing regularity). Lean: lake env lean gives sorry warnings only; one-tactic probe closes none of 8 theorems; #check confirms binders. Supplier citations resolved on main (25). Dependency check: 0 problems. Worker's automatic checks all passed; none set aside. Gaussian-area overlap with Varifolds 6.3b in open revision #6212 was settled as not actionable in an earlier repair report with a correct reason; not re-raised, reported to the human reviewers.",
+  "text": "ef088be36b6da63f",
+  "supplier_gaps": "add"
+ }
+}
