@@ -1,0 +1,17 @@
+{
+ "review": {
+  "status": "accepted",
+  "reviewer": "independent-review-PRREVIEW-AdelicImagesAndModularCurves~20",
+  "head": "37ab8307fed65147489f64f8bac53a1992203f34",
+  "pr": 4629,
+  "folder": "AdelicImagesAndModularCurves",
+  "date": "2026-12-15",
+  "findings": 0,
+  "blocking": 0,
+  "corrections": 0,
+  "format_notes": 0,
+  "notes": "incremental re-review of 0 changed lines since 721f407. Checked: the pull request's title and the description's paragraph on this folder, clause by clause, against the folder's diff from the merge base (no layer divided; four gaps replaced by ED 3.30-3.31, KatoEulerSystems 7.9 and the new 7.4; gaps subsection and scope exclusion removed; four new suppliers; two docstrings) - all agree; eleven cited section ids resolved on main or at this head; adversarial row for 6.4 at N = 25 (even characters of conductor dividing 25: dimensions 4 + 8 = genus 12). Automatic checks pass (import Mathlib note only); depcheck 29 roadmaps, 125 edges, 0 problems; Suggested.lean elaborates with 25 sorry warnings and nothing else. The seeded sample falls in no changed passage.",
+  "text": "e0b1cc329ca1fc81",
+  "supplier_gaps": "add"
+ }
+}
