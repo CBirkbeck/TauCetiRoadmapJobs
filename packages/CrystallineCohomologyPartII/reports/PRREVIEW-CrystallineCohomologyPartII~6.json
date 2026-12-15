@@ -1,0 +1,17 @@
+{
+ "review": {
+  "status": "accepted",
+  "reviewer": "independent-review-PRREVIEW-CrystallineCohomologyPartII~6",
+  "head": "2461105aff967fa7359e610346e0c36821b904a6",
+  "pr": 6510,
+  "folder": "CrystallineCohomologyPartII",
+  "date": "2026-12-15",
+  "findings": 0,
+  "blocking": 0,
+  "corrections": 1,
+  "format_notes": 1,
+  "notes": "review of the change against main: 59 changed lines since d31cf75. Checked the repair of the previous review's R01 (product convention on logarithmic Hodge-Witt cohomology, recomputed signs and the P2 Check; Stacks Sections 50.5 and 50.9 read), C01 (Gysin from the pushforward of 4.2), C02 (quasi-projectivity) and N01 (code spans): all repaired; C03 (four inherited supplier gaps, untouched text) carried as C01. Nine supplier citations of 4.7 resolved at this head and on main. Seeded sample: only 4.3 is cited by the changed text, checked at Gro85 II Definition 4.1.7; the other fourteen targets lie in untouched, unaffected text. Automatic checks all passed; depcheck 0 problems; Suggested.lean unchanged, elaborates with five sorry warnings only. Pull-request text matches the head.",
+  "text": "e95d76e622dc219c",
+  "supplier_gaps": "add"
+ }
+}
