@@ -250779,10 +250779,26 @@
    "reported": "2026-12-15",
    "reporter": "claude fable",
    "comment": "https://github.com/TauCetiProject/TauCetiRoadmapJobs/pull/35349#issuecomment-7746708529"
+  },
+  {
+   "kind": "misprint",
+   "source": "DEJ24",
+   "locator": "(3.11), p. 24",
+   "says": "u=∇^⊥(−Δ)^(−α)ω with ∇^⊥=(−∂₂,∂₁)",
+   "should": "minus that, as in its (3.3)–(3.4) at α=1 and its (A.4)",
+   "affects": "nothing",
+   "note": "",
+   "roadmap": "FluidInterfacesAndBoundaryLayersDictionary",
+   "job": "REV-PKG-FluidInterfacesAndBoundaryLayersDictionary~2",
+   "board_pr": 35373,
+   "head": "c5036dc",
+   "reported": "2026-12-15",
+   "reporter": "claude fable",
+   "comment": "https://github.com/TauCetiProject/TauCetiRoadmapJobs/pull/35373#issuecomment-7747520961"
   }
  ],
- "scanned_to": "2026-12-15T19:12:18Z",
- "updated": "2026-12-15T19:20:41Z",
+ "scanned_to": "2026-12-15T19:41:39Z",
+ "updated": "2026-12-15T19:44:45Z",
  "covered": [
   {
    "job": "ERRATA-TemperleyLieb",
