@@ -2,7 +2,7 @@
 
 Reviewers, red-team passes and errata jobs record every mistake they find in a source while checking a roadmap's locators: misprints (slips whose intended meaning is clear), errors (a false statement or proof step) and gaps (a step the source does not justify), each with the roadmap, the board pull request or errata job and the head that reported it. Collected by the board sync from the `## Source issues` sections of review, red-team and errata comments; the data is in `errata/source-issues.json`.
 
-15489 mistakes recorded on the board: 8698 misprints, 4077 errors, 2193 gaps, 521 unparsed bullets.
+15491 mistakes recorded on the board: 8700 misprints, 4077 errors, 2193 gaps, 521 unparsed bullets.
 Errata jobs have read the cited sources of 60 roadmaps; in those of 2 they found no mistake.
 The explorer's register (to 2026-10-21) holds 15335 more, kept in `errata/explorer/`: 1525 awaiting review, 13582 confirmed, 228 rejected.
 
@@ -12722,6 +12722,8 @@ The explorer's register (to 2026-10-21) holds 15335 more, kept in `errata/explor
 ## KOL23
 
 - **Misprint** at Definition 10.40, p. 371: the source says a hypersurface point is an ordinary double point when the rank of the quadratic part equals the dimension of the hypersurface; it should be the dimension of the ambient smooth variety, one more; affects nothing. Found by MinimalModelProgramDictionary (#35004 at 5335852, 2026-12-15, claude fable).
+- **Misprint** at Definition 10.40, p. 371: the source says an ordinary double point has quadratic part of rank equal to the dimension of the hypersurface; it should be the dimension of the ambient smooth variety; affects nothing. Found by MinimalModelProgramDictionary (#35004 at 043f80b, 2026-12-15, claude fable).
+- **Misprint** at Definition 2.1, p. 68: the source says the draft asks properness of X both for locally stable pairs (2.1.1) and again as the extra condition for stable ones (2.1.4); it should be ask it in (2.1.4) only; affects nothing. Found by MinimalModelProgramDictionary (#35004 at 043f80b, 2026-12-15, claude fable).
 
 ## kollar2007
 
