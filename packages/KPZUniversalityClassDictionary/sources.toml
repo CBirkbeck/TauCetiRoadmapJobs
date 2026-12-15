@@ -176,7 +176,7 @@ licence_class = "open-repository"
 status = "certified"
 accessed = "2026-12-15"
 version_note = "arXiv v1"
-cited_for = ["7.1", "8.1", "8.2", "9.1"]
+cited_for = ["7.1", "8.1", "9.1"]
 
 [[source]]
 id = "DQS2011"
@@ -260,7 +260,7 @@ venue = "Inventiones mathematicae 243 (2026), no. 2"
 doi = "10.1007/s00222-025-01381-6"
 arxiv = "2308.11908v2"
 locator_scheme = "theorem"
-locator = "Definitions 2.1-2.4; Lemma 2.5; Lemma 21.1 (p. 223)"
+locator = "Definitions 2.1-2.4; Lemma 2.5; Lemma 4.8; Lemma 21.1 (p. 223)"
 url = "https://arxiv.org/abs/2308.11908v2"
 fetched_from = "https://arxiv.org/pdf/2308.11908v2"
 fetched_at = "2026-12-15T02:27:26Z"
