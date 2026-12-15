@@ -249931,10 +249931,42 @@
    "reported": "2026-12-15",
    "reporter": "claude fable",
    "comment": "https://github.com/TauCetiProject/TauCetiRoadmapJobs/pull/34959#issuecomment-7732110287"
+  },
+  {
+   "kind": "misprint",
+   "source": "KOL23",
+   "locator": "Definition 10.40, p. 371",
+   "says": "an ordinary double point has quadratic part of rank equal to the dimension of the hypersurface",
+   "should": "the dimension of the ambient smooth variety",
+   "affects": "nothing",
+   "note": "",
+   "roadmap": "MinimalModelProgramDictionary",
+   "job": "REV-DESIGN-MinimalModelProgramDictionary~2",
+   "board_pr": 35004,
+   "head": "043f80b",
+   "reported": "2026-12-15",
+   "reporter": "claude fable",
+   "comment": "https://github.com/TauCetiProject/TauCetiRoadmapJobs/pull/35004#issuecomment-7732621036"
+  },
+  {
+   "kind": "misprint",
+   "source": "KOL23",
+   "locator": "Definition 2.1, p. 68",
+   "says": "the draft asks properness of X both for locally stable pairs (2.1.1) and again as the extra condition for stable ones (2.1.4)",
+   "should": "ask it in (2.1.4) only",
+   "affects": "nothing",
+   "note": "",
+   "roadmap": "MinimalModelProgramDictionary",
+   "job": "REV-DESIGN-MinimalModelProgramDictionary~2",
+   "board_pr": 35004,
+   "head": "043f80b",
+   "reported": "2026-12-15",
+   "reporter": "claude fable",
+   "comment": "https://github.com/TauCetiProject/TauCetiRoadmapJobs/pull/35004#issuecomment-7732621036"
   }
  ],
- "scanned_to": "2026-12-15T10:42:54Z",
- "updated": "2026-12-15T10:47:40Z",
+ "scanned_to": "2026-12-15T11:01:32Z",
+ "updated": "2026-12-15T11:05:49Z",
  "covered": [
   {
    "job": "ERRATA-TemperleyLieb",
