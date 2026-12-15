@@ -1,0 +1,41 @@
+{
+ "review": {
+  "status": "accepted",
+  "reviewer": "independent-review-PRREVIEW-GSp4NonregularModularityLifting~12",
+  "head": "05a36275320d02c4edc2277eaad4f0cc5fe361e6",
+  "pr": 4856,
+  "folder": "GSp4NonregularModularityLifting",
+  "date": "2026-12-15",
+  "findings": 0,
+  "blocking": 0,
+  "corrections": 1,
+  "format_notes": 0,
+  "notes": "incremental re-review of 0 changed lines since a3c0f35. Checked: the folder is identical to the head the previous review accepted; the pull request's title and full description against the folder's diff from main and against this head (every -/+ pair classified: section 2.9 and its three list entries, three contracts turned into citations, 16 contracts still declared, line-number locators replaced by theorem and printed-page locators; nothing contradicted, nothing unstated); the cited supplier headings re-resolved; two Checks of section 2.9 recomputed. Automatic checks all passed; Suggested.lean elaborates with no output; dependency check 0 problems. The seeded sample falls in no changed passage. C01 (16 contracts inherited from main) carried, not blocking; D01 and D02 stand.",
+  "deferred": [
+   {
+    "id": "D01",
+    "severity": "P2",
+    "title": "§2.9's proof route needs a regular-weight ordinary diagonal over F⁺ that no cited section or roadmap states",
+    "where": "AutomorphicGaloisRepresentationsPartII Layer AG2.6, a regular-weight ordinary GSp₄ unit over totally real F⁺",
+    "raised": "PRREVIEW-GSp4NonregularModularityLifting~5"
+   },
+   {
+    "id": "D02",
+    "severity": "",
+    "title": "C02: §2.5 (l.339–355) works over a totally real F⁺ and keeps \"the four ordered ordinary characters\".",
+    "where": "AutomorphicGaloisRepresentationsPartII Layer AG2.6, the regular-weight ordinary GSp₄ unit over totally real F⁺",
+    "raised": "PRREVIEW-GSp4NonregularModularityLifting~7"
+   }
+  ],
+  "text": "18e46d1cb2387afe",
+  "supplier_gaps": "add",
+  "carried": {
+   "from": "05a36275320d02c4edc2277eaad4f0cc5fe361e6",
+   "head": "05a36275320d02c4edc2277eaad4f0cc5fe361e6",
+   "findings": 1,
+   "lines": 0,
+   "folders": [],
+   "corrections": true
+  }
+ }
+}
