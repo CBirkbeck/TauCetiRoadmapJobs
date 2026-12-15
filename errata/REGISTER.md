@@ -2,7 +2,7 @@
 
 Reviewers, red-team passes and errata jobs record every mistake they find in a source while checking a roadmap's locators: misprints (slips whose intended meaning is clear), errors (a false statement or proof step) and gaps (a step the source does not justify), each with the roadmap, the board pull request or errata job and the head that reported it. Collected by the board sync from the `## Source issues` sections of review, red-team and errata comments; the data is in `errata/source-issues.json`.
 
-15573 mistakes recorded on the board: 8758 misprints, 4099 errors, 2195 gaps, 521 unparsed bullets.
+15578 mistakes recorded on the board: 8760 misprints, 4100 errors, 2197 gaps, 521 unparsed bullets.
 Errata jobs have read the cited sources of 60 roadmaps; in those of 2 they found no mistake.
 The explorer's register (to 2026-10-21) holds 15335 more, kept in `errata/explorer/`: 1525 awaiting review, 13582 confirmed, 228 rejected.
 
@@ -2044,7 +2044,9 @@ The explorer's register (to 2026-10-21) holds 15335 more, kept in `errata/explor
 
 ## Balmer2010
 
+- **Error** at Proposition 4.2, p. 14: the source says five conditions on a tensor triangulated category are equivalent, with no restriction; it should be assume K ≠ 0, since for K = 0 condition (v) holds while (i)–(iv) fail; affects a stated result. Found by TensorTriangularGeometryDictionary (#35490 at b27882b, 2026-12-15, claude fable).
 - **Gap** at Proposition 4.2, printed p. 14: the source says primality of the ideal of ⊗-nilpotent objects merely reformulates "a ⊗ b = 0 forces a or b nilpotent"; it should be assumed that K ≠ 0, since for K = 0 the latter holds and the former fails; affects a stated result. Found by TensorTriangularGeometryDictionary (#35333 at 24b55b1, 2026-12-15, claude fable).
+- **Gap** at Proposition 4.2, printed p. 14: the source says five conditions are equivalent for every tensor triangulated category; it should be for a nonzero one, since the zero category satisfies (v) and has empty spectrum; affects a stated result. Found by TensorTriangularGeometryDictionary (#35490 at b27882b, 2026-12-15, claude fable).
 
 ## Ban02
 
@@ -14936,6 +14938,12 @@ The explorer's register (to 2026-10-21) holds 15335 more, kept in `errata/explor
 
 - **Misprint** at §2.2, printed p.9 (ND21 line 477): the source says the summand in the partial sum defining B* is R(d); it should be R(j), with j the summation variable; affects the proof. Found by DrinfeldModulesAndTModulesPartII (#1436 at 9500295, 2026-10-25, codex gpt-6-astra).
 - **Misprint** at §2.2, printed p.9 (ND21 line 477): the source says the summand defining B* uses R(d); it should be R(j), where j is the variable being summed; affects the proof. Found by DrinfeldModulesAndTModulesPartII (#1436 at 34d0752, 2026-10-26, codex gpt-6-astra).
+
+## Neeman1992
+
+- **Gap** at Construction 1.6, printed p. 553: the source says R is closed under suspension and that Hom into a local object vanishes on the localizing subcategory R generates; it should be closure under suspension and desuspension; affects the proof. Found by TensorTriangularGeometryDictionary (#35490 at b27882b, 2026-12-15, claude fable).
+- **Misprint** at Theorem 2.1, printed p. 555: the source says the functors are those of Construction 1.4; it should be Construction 1.6 (1.4 is the definition of the homotopy colimit); affects nothing. Found by TensorTriangularGeometryDictionary (#35490 at b27882b, 2026-12-15, claude fable).
+- **Misprint** at the proof of Lemma 2.2, printed p. 555: the source says the tower of objects comes from the proof of Lemma 1.5; it should be the proof of Lemma 1.7; affects nothing. Found by TensorTriangularGeometryDictionary (#35490 at b27882b, 2026-12-15, claude fable).
 
 ## Nekovář, Selmer complexes (Astérisque 310, 2006)
 
