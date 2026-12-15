@@ -1,0 +1,17 @@
+{
+ "review": {
+  "status": "accepted",
+  "reviewer": "independent-review-PRREVIEW-ReverseMathematics~7",
+  "head": "aae2978bb373fcfa902373bde9a0fa0ba8bc9c2c",
+  "pr": 6049,
+  "folder": "ReverseMathematics",
+  "date": "2026-12-15",
+  "findings": 0,
+  "blocking": 0,
+  "corrections": 0,
+  "format_notes": 1,
+  "notes": "incremental re-review of 9 changed lines since 82755bc. Checked: previous R01 (build now succeeds with SecondOrderArithmetic on main; the roadmap-module import remains as a format note and a question for the human reviewers), C01 and C02 (both repaired); the changed 1.4 bullet against models_BSigma02_of_modelsSRT2 and the route through RT^1 and Hirst's theorem; the scope bullet against the four other places; the new docstring claim against the pinned Tau Ceti; 5 supplier citations of 1.4 on main; the gate (only the import rule fails), the dependency check (0 problems) and the targeted build (29 sorry, no other warning); title and description against the head. Seeded sample: [S] and [DM] unreadable, all locators unchecked (Not verifiable).",
+  "text": "2ccc024ad568f37f",
+  "supplier_gaps": "add"
+ }
+}
