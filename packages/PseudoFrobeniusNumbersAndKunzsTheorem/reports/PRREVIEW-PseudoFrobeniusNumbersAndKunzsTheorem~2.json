@@ -1,0 +1,17 @@
+{
+ "review": {
+  "status": "accepted",
+  "reviewer": "independent-review-PRREVIEW-PseudoFrobeniusNumbersAndKunzsTheorem~2",
+  "head": "75a38b61f9b60a46bc50d395fcc81fed7063ecb1",
+  "pr": 3354,
+  "folder": "PseudoFrobeniusNumbersAndKunzsTheorem",
+  "date": "2026-12-15",
+  "findings": 0,
+  "blocking": 0,
+  "corrections": 3,
+  "format_notes": 2,
+  "notes": "Full review. All 12 sampled sections (1.1-4.3) read against Assi-Garcia-Sanchez arXiv:1411.6093v1, Nari arXiv:1111.6211v1, Suer-Yesil arXiv:2011.08540v1 and Stacks tags 00OK, 0DW7, 0AWX, 0HB2, 0BJJ; every locator found. Layers 1-3 recomputed with Lean semantics on all 277 numerical semigroups with F <= 13 (N included) and on 2N; all README examples recomputed; routes of 4.1-4.3 checked by hand. All cited Tau Ceti and Mathlib declarations opened at the pin. Suggested.lean elaborates (6 sorry warnings only; the 7 proved theorems use no sorryAx); no target closes with one tactic. Automatic checks all passed; dependency check 0 problems. Earlier review: C01 and N01 repaired, N02 optional and not taken up. Not verified: the outside repositories under Prior formalization; Kunz 1970, Barucci-Froberg, Rosales-Garcia-Sanchez (no locators).",
+  "text": "f1e7755199e93032",
+  "supplier_gaps": "add"
+ }
+}
