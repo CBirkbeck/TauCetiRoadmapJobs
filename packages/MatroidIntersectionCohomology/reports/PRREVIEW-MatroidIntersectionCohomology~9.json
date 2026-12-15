@@ -1,0 +1,17 @@
+{
+ "review": {
+  "status": "accepted",
+  "reviewer": "independent-review-PRREVIEW-MatroidIntersectionCohomology~9",
+  "head": "86f2ba98b646dc562d409a863a37e9f8b6dc585d",
+  "pr": 5479,
+  "folder": "MatroidIntersectionCohomology",
+  "date": "2026-12-15",
+  "findings": 0,
+  "blocking": 0,
+  "corrections": 2,
+  "format_notes": 0,
+  "notes": "incremental re-review of 0 changed lines since 86f2ba9. Checked: the pull request's title and description against the head (two small corrections: an unclear sentence on the BV20 journal comparison, and 'textbooks' where four papers are cited); the previous report's C01 is repaired; adversarial rows computed on U_(1,2) for the augmented Chow presentation, the K-L recursion and the Z-polynomial; cross-roadmap section citations resolved on main and at the open supplier's head; dependency check 0 problems, no UPWARD or CYCLE; Suggested.lean elaborates with sorry the only warning on five theorems; the scanners' four TeX hits set aside as set braces; nothing changed outside the folder.",
+  "text": "a718a1d62e96b296",
+  "supplier_gaps": "add"
+ }
+}
