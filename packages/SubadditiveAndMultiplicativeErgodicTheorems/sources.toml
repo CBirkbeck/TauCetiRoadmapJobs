@@ -82,3 +82,20 @@ status = "certified"
 accessed = "2026-12-14"
 version_note = "arXiv v4 (14 Feb 2019); cited by the numbering and printed pages of that version"
 cited_for = ["4.6a"]
+
+[[source]]
+id = "AounSert2023"
+authors = "Richard Aoun, Cagri Sert"
+title = "Stationary probability measures on projective spaces 2: the critical case"
+year = 2023
+arxiv = "2305.02879v2"
+locator_scheme = "theorem"
+locator = "Theorem 1.5"
+url = "https://arxiv.org/abs/2305.02879v2"
+fetched_at = "2026-12-15T02:51:22Z"
+sha256 = "6bdf46e7e12c37d36478afdac18243efd1871dbb8e98abbc4052e6474879740b"
+licence_class = "operator-local"
+status = "certified"
+accessed = "2026-12-15"
+version_note = "arXiv v2 (15 May 2023); cited by the numbering and printed pages of that version"
+cited_for = ["4.4"]
