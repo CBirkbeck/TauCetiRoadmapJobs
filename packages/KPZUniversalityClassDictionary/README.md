@@ -81,7 +81,11 @@ except that Checks of Layer 9 borrow the bridge map of Layer 2.
   a kernel leaves every determinant det[K(pᵢ, pⱼ)] unchanged, so both define the same processes.
 - **Space-time.** A point of space-time is p = (x, s) with x the space and s the time coordinate.
   ℝ⁴↑ = {(x, s; y, t) ∈ ℝ⁴ : s < t} is the set of time-increasing pairs. Metric values lie in the
-  extended reals, Mathlib `EReal`.
+  extended reals, Mathlib `EReal`. Domains of a space-time noise and of the equations of 7.1 and
+  8.1 are written time first, ℝ × D and (t₀, t₀ + T] × D, and so are the arguments of integrands
+  g(r, y) on them, of the extended Airy kernel K(s, x; t, y) and of the fields Z(r, x) and
+  h(t, x), as in the sources; the Wick-ordered solutions u(x, t) of 7.2 are written space first,
+  as in QRV.
 - **Heat kernels.** g_t(x) = (2πt)^(−1/2) exp(−x²/(2t)) is the kernel of ∂_t = ½∂²_x; it is
   `ProbabilityTheory.gaussianPDFReal 0 t.toNNReal x`, and `TauCeti.heatKernel (t/2) x`, because
   Tau Ceti's `TauCeti.heatKernel` and `TauCeti.gaussWeierstrass` are written for ∂_t = Δ. With
@@ -265,7 +269,7 @@ always exists is AH23 Lemma 21.1 (p. 223), whose proof needs the monotone coupli
 Lemma 4.8; it stays outside, and the weakly ordered law is defined on the hypothesis that the limit
 exists.
 
-*Needs:* 1.1; StochasticCalculus §1.4, §6.2, Layer 8 and §8.4 (full support of Wiener measure);
+*Needs:* 1.1; StochasticCalculus §1.4, §6.2 and §8.4 (full support of Wiener measure);
 Tau Ceti `TauCeti.standardBrownianBridgeMeasure`, `TauCeti.wienerMeasure`; Mathlib
 `ProbabilityTheory.cond`, `MeasureTheory.Measure.pi`.
 
@@ -354,8 +358,8 @@ Definition 2.2 is the same with rate σ.
 ### Dependencies
 
 - Layer 1.
-- StochasticCalculus §1.4 (bridge law and covariance), §6.2 (reflection), Layer 8
-  (Cameron–Martin) and §8.4 (full support of Wiener measure).
+- StochasticCalculus §1.4 (bridge law and covariance), §6.2 (reflection) and §8.4
+  (full support of Wiener measure).
 - Tau Ceti: `TauCeti.standardBrownianBridgeMeasure`, `TauCeti.wienerMeasure`.
 - Mathlib: `ProbabilityTheory.cond`, `MeasureTheory.Measure.pi`, conditional expectation.
 
@@ -478,8 +482,8 @@ A probability law on C(ℝ × ℝ, ℝ) is an Airy sheet law if a random S with 
 the following (DOV Definition 1.2).
 
 1. S(· + c, · + c) has the law of S for every c ∈ ℝ.
-2. S can be coupled with a parabolic Airy line ensemble R (1.2) so that S(0, ·) = R₁, and for every
-   (x, y, z) ∈ ℚ>0 × ℚ² there is almost surely a random K with
+2. There is a coupling of S with a parabolic Airy line ensemble R (1.2) in which S(0, ·) = R₁ and,
+   for every (x, y, z) ∈ ℚ>0 × ℚ², almost surely there is a random K with
    R[(−√(k/(2x)), k) → (z, 1)] − R[(−√(k/(2x)), k) → (y, 1)] = S(x, z) − S(x, y) for all k ≥ K,
    the last passage values of 3.2 across the curves of R.
 
@@ -659,9 +663,11 @@ variable I is a Walsh integral of g over (t₀, t₀ + T] × D if there are elem
 
     g_n(r, y) = Σ_j a_(n,j) 1(r_(n,j) < r ≤ r′_(n,j)) 1(y ∈ A_(n,j)),
 
-finite sums with 0 ≤ r_(n,j) ≤ r′_(n,j) ≤ T, a_(n,j) bounded and 𝓕_(r_(n,j))-measurable and
-A_(n,j) ⊆ D Borel of finite measure, such that ∫₀^T ∫_D |g_n − g|² dy dr → 0 in probability and
-Σ_j a_(n,j)(M_(r′_(n,j))(A_(n,j)) − M_(r_(n,j))(A_(n,j))) → I in probability. This is the
+finite sums with 0 ≤ r_(n,j) ≤ r′_(n,j) ≤ T, a_(n,j) 𝓕_(r_(n,j))-measurable and A_(n,j) ⊆ D
+Borel of finite measure, such that ∫₀^T ∫_D |g_n − g|² dy dr → 0 in probability and
+Σ_j a_(n,j)(M_(r′_(n,j))(A_(n,j)) − M_(r_(n,j))(A_(n,j))) → I in probability. The heights need
+not be bounded: clipping them at ±m, with m large, changes g_n and its sum only on an event of
+small probability, so bounded heights, as in DQS §2, give the same integrals. This is the
 space-time form of Tau Ceti's `TauCeti.Probability.IsItoIntegral`, and Walsh's martingale-measure
 integral as presented by DQS §2 (DQS Proposition 2.6(a) gives the agreement with the series form
 below).
@@ -1171,8 +1177,8 @@ s < s₁ < ⋯ < s_k < t the law of (π(s₁), …, π(s_k)) under P_W has densi
 
     ∏_(i=1)^(k+1) Z(x_(i−1), s_(i−1); x_i, s_i) / Z(x, s; y, t),
 
-with (x₀, s₀) = (x, s) and (x_(k+1), s_(k+1)) = (y, t) (AKQ §5.1, stated there from (0, 0) to
-(1, x)). The point-to-line polymer on [0, 1] from (x, 0) (AKQ Definition 4.1, stated there from
+with (x₀, s₀) = (x, s) and (x_(k+1), s_(k+1)) = (y, t) (AKQ §5.1, stated there from the origin
+to (x, 1)). The point-to-line polymer on [0, 1] from (x, 0) (AKQ Definition 4.1, stated there from
 the origin; §5.2 for general length) has, at times 0 < s₁ < ⋯ < s_k < 1 and with
 (x₀, s₀) = (x, 0), the densities
 ∏_(i=1)^k Z(x_(i−1), s_(i−1); x_i, s_i) · Z(x_k, s_k; 1, ∗)/Z(x, 0; 1, ∗), where
