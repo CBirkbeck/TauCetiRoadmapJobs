@@ -2,7 +2,7 @@
 
 Reviewers, red-team passes and errata jobs record every mistake they find in a source while checking a roadmap's locators: misprints (slips whose intended meaning is clear), errors (a false statement or proof step) and gaps (a step the source does not justify), each with the roadmap, the board pull request or errata job and the head that reported it. Collected by the board sync from the `## Source issues` sections of review, red-team and errata comments; the data is in `errata/source-issues.json`.
 
-15436 mistakes recorded on the board: 8663 misprints, 4072 errors, 2184 gaps, 517 unparsed bullets.
+15437 mistakes recorded on the board: 8664 misprints, 4072 errors, 2184 gaps, 517 unparsed bullets.
 Errata jobs have read the cited sources of 60 roadmaps; in those of 2 they found no mistake.
 The explorer's register (to 2026-10-21) holds 15335 more, kept in `errata/explorer/`: 1525 awaiting review, 13582 confirmed, 228 rejected.
 
@@ -7473,6 +7473,7 @@ The explorer's register (to 2026-10-21) holds 15335 more, kept in `errata/explor
 - **Misprint** at Lemma 11.27, proof, printed page 370: the source says the distance to the side is at most the Gromov product minus twice the constant, and then minus three times; it should be plus in both places; affects nothing. Found by CoarseGeometryOfGroupsDictionary (#34652 at f4c24d3, 2026-12-15, claude fable).
 - **Gap** at Lemma 11.28, printed pages 370–371: the source says 2δ-thin triangles, treating one case of the minimum in Gromov's inequality as no loss of generality; it should be treat both cases, which gives 4δ; affects a stated result. Found by CoarseGeometryOfGroupsDictionary (#34652 at f4c24d3, 2026-12-15, claude fable).
 - **Gap** at Lemma 11.28, proof, Part 1, printed page 370: the source says one of the two cases of Gromov's inequality may be assumed and concludes with twice the constant; it should be treat the other case, which gives four times the constant; affects a stated result. Found by CoarseGeometryOfGroupsDictionary (#34652 at f4c24d3, 2026-12-15, claude fable).
+- **Misprint** at the paragraph after Theorem 11.49, printed page 380: the source says the source refers to the quasi-isometry invariance of hyperbolicity as a theorem numbered 11.43; it should be Corollary 11.43; affects nothing. Found by CoarseGeometryOfGroupsDictionary (#34652 at dbc961b, 2026-12-15, claude fable).
 - **Misprint** at the proof of Lemma 11.27, printed page 370: the source says the distance to the geodesic is at most the Gromov product minus 2δ, and concludes with minus 3δ; it should be plus 2δ and plus 3δ; affects nothing. Found by CoarseGeometryOfGroupsDictionary (#34652 at d3ba2d2, 2026-12-14, claude fable).
 - **Misprint** at the proof of Lemma 11.27, printed page 370: the source says the source bounds the distance to the geodesic by the Gromov product minus 2δ and concludes with minus 3δ; it should be plus 2δ and plus 3δ; affects nothing. Found by CoarseGeometryOfGroupsDictionary (#34652 at 602456b, 2026-12-15, claude fable).
 
