@@ -190,8 +190,9 @@ positivity for the orientation of `Y`. Prove the following.
   `σ_v` is nondegenerate on `Ker dt`, and `TauCeti.SmoothForm.isStableHamiltonian_of_isClosed`
   applies. At each point the characteristic field is the Reeb vector of `dt` for `σ_v`
   (`TauCeti.SmoothForm.characteristicVectorField_def`). As `dt(T) = 1` and `ι_T σ_v = 0`
-  (`TauCeti.SmoothMappingTorus.eval₂_fiberForm_timeVectorField_left`), that Reeb vector also has
-  these two properties (`Module.Dual.reebVector_spec_of_exists`). Two vectors with them differ by a
+  (`TauCeti.SmoothMappingTorus.eval₂_fiberForm_timeVectorField_left`), `T` takes the value `1`
+  under `dt` and is `σ_v`-orthogonal to `Ker dt`, and so the Reeb vector is such a vector too
+  (`Module.Dual.reebVector_spec_of_exists`). Two vectors with these two properties differ by a
   vector of `Ker dt` that is `σ_v`-orthogonal to `Ker dt`, which is zero because the alternating
   form `σ_v` is nondegenerate on `Ker dt` (`Module.Dual.isContact_iff_of_isRefl`). So `R = T`, whose
   integral curves are the flow lines (`TauCeti.SmoothMappingTorus.isMIntegralCurve_flow`). No
@@ -589,9 +590,11 @@ For small `ε`, the slices `S ∩ ({±(1 − ε)} × Y)` are braids `ζᵢ⁺` a
 `Y` is an immersion near `∂S` and whose end braids are `τ`-trivial parallel strands in distinct
 rays (Hut02, Definition 2.3).
 
-The product `[a, b] × Y` carries the smooth structure of SurfacesInFourManifolds §1.1 and is
+The product `[a, b] × Y` carries the smooth structure of SurfacesInFourManifolds §1.1, which
+builds the product as `Y × [a, b]`; the two are identified by exchanging the factors. It is
 oriented by `ds` followed by the orientation of `Y`, as the symplectization is (Conventions); this
-is the interval-first orientation of that roadmap's Conventions. The part `S_ε` of `S` in
+is the interval-first orientation of that roadmap's Conventions, which the exchange of factors
+preserves. The part `S_ε` of `S` in
 `[−1 + ε, 1 − ε] × Y` is a compact oriented neat surface (SurfacesInFourManifolds §1.2). Its
 boundary, oriented outward normal first, is the union of the braids `ζᵢ⁺`, oriented like the `αᵢ`,
 and of the braids `ζⱼ⁻`, oriented against the `βⱼ`. Prove the following.
@@ -616,9 +619,9 @@ and of the braids `ζⱼ⁻`, oriented against the `βⱼ`. Prove the following.
 - A positive end whose braid is the counterclockwise half twist contributes `+1` to `w_τ(S)`, and a
   negative end with the same braid contributes `−1`. A `τ`-representative has `w_τ(S) = 0`.
 
-*Needs:* 1.4, 2.2; SurfacesInFourManifolds §1.1 (the products `[a, b] × Y`, their interval-first
-orientation and product collars), §1.2 (neat embeddings) and §6.1 (surfaces bounded by a link and
-the representability of relative classes).
+*Needs:* 1.4, 2.2; SurfacesInFourManifolds §1.1 (the products `Y × [a, b]`, written `[a, b] × Y`
+here, their interval-first orientation and product collars), §1.2 (neat embeddings) and §6.1
+(surfaces bounded by a link and the representability of relative classes).
 
 ### Examples
 
@@ -679,10 +682,10 @@ of that roadmap's Conventions over the intersection points, for the orientation 
 `Q_τ(Z) = Q_τ(Z, Z)`. Prove the following.
 
 - `Q_τ` is well defined (Hut02, Lemma 2.5(a)) and symmetric (Hut09, after Definition 2.12;
-  Hut02 §2.4). By SurfacesInFourManifolds §5.4, `#(Ṡ ∩ Ṡ′)` depends only on the relative classes of
-  `S_ε` and `S′_ε`, and does not change when the end braids of `S` move by an isotopy that keeps
-  them disjoint from those of `S′`; the linking term accounts for the other changes of the end
-  braids (Hut02, Lemma 2.5(a)).
+  Hut02 §2.4). By SurfacesInFourManifolds §5.4, `#(Ṡ ∩ Ṡ′)` depends only on the classes of `S_ε`
+  in `H₂(W_ε, ∂S_ε)` and of `S′_ε` in `H₂(W_ε, ∂S′_ε)`, for `W_ε = [−1 + ε, 1 − ε] × Y`, and does
+  not change when the end braids of `S` move by an isotopy that keeps them disjoint from those of
+  `S′`; the linking term accounts for the other changes of the end braids (Hut02, Lemma 2.5(a)).
 - `Q_τ(Z₁, Z′) − Q_τ(Z₂, Z′) = (Z₁ − Z₂) · [α′]` (Hut09 (2.10)), hence
   `Q_τ(Z + A) = Q_τ(Z) + 2A · Γ` for `A ∈ H₂(Y)`.
 - `Q_τ(Z, Z′) − Q_{τ′}(Z, Z′) = Σ mᵢm′ᵢ(τᵢ⁺ − τᵢ⁺′) − Σ nⱼn′ⱼ(τⱼ⁻ − τⱼ⁻′)` (Hut09 (2.11)).
@@ -1244,7 +1247,11 @@ Definition 4.1.1). Prove the following.
 - `T` is positive exactly when `ω(v, P v) > 0` for a vector `v ∈ ξ_p` not tangent to `T`.
 
 The Conley–Zehnder conventions for the perturbed orbits `e` and `h` in the trivialization given by
-`N` are these (CGH0, Proposition 4.1.2(3) and Definition 4.3.1):
+`N` are these. For every `L > 0` the perturbation can be chosen so that the iterates of `e` and
+`h` of action less than `L` have these indices (CGH0, Proposition 4.1.2(3)); for a fixed
+perturbation `e` is elliptic with a small rotation angle `θ`, and the value `2⌊kθ⌋ + 1` of 2.1
+leaves `±1` once `k|θ| > 1`. The Morse–Bott ECH index uses these values for every `k`, as a
+convention (CGH0, Definition 4.3.1).
 
 - `CZ(e^k) = 1` on positive tori and `−1` on negative tori;
 - `CZ(h) = 0` on both.
@@ -1694,20 +1701,21 @@ Not treated here:
 
 ### From TauCetiRoadmap.SurfacesInFourManifolds
 
-- §1.1: the product `[a, b] × Y` of a closed oriented three-manifold with an interval, its smooth
-  structure, product collar and stacking, oriented interval first, which is `ds` followed by `Y`.
-  §1.2: neat embeddings. Used in 2.3 and 3.2.
+- §1.1: the product `Y × [a, b]` of a closed oriented three-manifold with an interval, written
+  `[a, b] × Y` here after exchanging the factors, its smooth structure, product collar and
+  stacking, oriented interval first, which is `ds` followed by `Y`. §1.2: neat embeddings. Used in
+  2.3 and 3.2.
 - §6.1: surfaces bounded by a link in the boundary of a compact oriented four-manifold, and the
   representability of every relative class whose boundary is the fundamental class of the link.
   Used in 2.3.
 - §§3.1–3.2: the normal Euler number, and the relative normal Euler number of a neat surface for a
   nowhere-zero boundary section, depending only on its homotopy class. §3.3: signs of transverse
   intersections, and linking numbers as intersections in `D⁴`. §4.1: push-offs along sections,
-  meeting the surface at the zeros with their signs. §5.4: for compact oriented neat surfaces with
-  disjoint boundary links in a compact oriented four-manifold, the intersection number is
-  symmetric, depends only on their relative classes, and is unchanged by a boundary-moving isotopy
-  keeping the boundaries disjoint. §6.3: gluing pairs along their boundaries, with relative normal
-  Euler numbers adding. Used in 3.2.
+  meeting the surface at the zeros with their signs. §5.4: for compact oriented neat surfaces `F`,
+  `G` with disjoint boundary links in a compact oriented four-manifold `W`, the intersection number
+  is symmetric, depends only on their classes in `H₂(W, ∂F)` and `H₂(W, ∂G)`, and is unchanged by
+  a boundary-moving isotopy keeping the boundaries disjoint. §6.3: gluing pairs along their
+  boundaries, with relative normal Euler numbers adding. Used in 3.2.
 
 ### From TauCetiRoadmap.SymplecticFieldTheory
 
