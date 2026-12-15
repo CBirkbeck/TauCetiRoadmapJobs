@@ -2,7 +2,7 @@
 
 Reviewers, red-team passes and errata jobs record every mistake they find in a source while checking a roadmap's locators: misprints (slips whose intended meaning is clear), errors (a false statement or proof step) and gaps (a step the source does not justify), each with the roadmap, the board pull request or errata job and the head that reported it. Collected by the board sync from the `## Source issues` sections of review, red-team and errata comments; the data is in `errata/source-issues.json`.
 
-15540 mistakes recorded on the board: 8736 misprints, 4088 errors, 2195 gaps, 521 unparsed bullets.
+15542 mistakes recorded on the board: 8737 misprints, 4089 errors, 2195 gaps, 521 unparsed bullets.
 Errata jobs have read the cited sources of 60 roadmaps; in those of 2 they found no mistake.
 The explorer's register (to 2026-10-21) holds 15335 more, kept in `errata/explorer/`: 1525 awaiting review, 13582 confirmed, 228 rejected.
 
@@ -6107,6 +6107,7 @@ The explorer's register (to 2026-10-21) holds 15335 more, kept in `errata/explor
 
 ## CKNS
 
+- **Misprint** at Remark 3.6, printed page 8: the source says the fibre sequence has `τ_(≤1)(U/O)` over base `ℤ` and deloops it twice; it should be the 1-truncation of the loop space of `U/O`, since `U/O` is connected; affects nothing; corrected in print at Lemma A.1. Found by WrappedFukayaCategoriesDictionary (#35349 at 5e2ae09, 2026-12-15, claude fable).
 - **Misprint** at §5.2, the set-up before diagram (18), and the proof of Corollary 5.11: the source says the submanifold complex codimension `n − ℓ` and models it by a subspace of complex dimension `ℓ`; it should be codimension `ℓ`, as Corollary 5.11 states; affects nothing. Found by WrappedFukayaCategoriesDictionary (#35114 at f129572, 2026-12-15, claude fable).
 
 ## cks23
@@ -9786,6 +9787,10 @@ The explorer's register (to 2026-10-21) holds 15335 more, kept in `errata/explor
 ## GORSP
 
 - **Misprint** at §2, p. 4 (GORSP line 115): the source says Λ_i* equals πΛ_(2r−1) for every indicated i; it should be πΛ_(2r−i); affects a stated result. Found by GeometricSatakeAndFusionPartII (#1177 at 60448fc, 2026-10-27, codex gpt-6-astra).
+
+## GPS24b
+
+- **Error** at Remark 5.2, printed pages 37–38: the source says the splitting of `Pic ℤ` as `ℤ × B(ℤ/2)` is one of infinite loop spaces and maps to a product in (5.6); it should be a splitting of spaces only, the twice-delooped target having nonzero k-invariant; affects a stated result. Found by WrappedFukayaCategoriesDictionary (#35349 at 5e2ae09, 2026-12-15, claude fable).
 
 ## gpt2023
 
