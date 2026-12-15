@@ -2,7 +2,7 @@
 
 Reviewers, red-team passes and errata jobs record every mistake they find in a source while checking a roadmap's locators: misprints (slips whose intended meaning is clear), errors (a false statement or proof step) and gaps (a step the source does not justify), each with the roadmap, the board pull request or errata job and the head that reported it. Collected by the board sync from the `## Source issues` sections of review, red-team and errata comments; the data is in `errata/source-issues.json`.
 
-15451 mistakes recorded on the board: 8673 misprints, 4073 errors, 2187 gaps, 518 unparsed bullets.
+15452 mistakes recorded on the board: 8674 misprints, 4073 errors, 2187 gaps, 518 unparsed bullets.
 Errata jobs have read the cited sources of 60 roadmaps; in those of 2 they found no mistake.
 The explorer's register (to 2026-10-21) holds 15335 more, kept in `errata/explorer/`: 1525 awaiting review, 13582 confirmed, 228 rejected.
 
@@ -11335,6 +11335,7 @@ The explorer's register (to 2026-10-21) holds 15335 more, kept in `errata/explor
 
 - **Gap** at Definition 3.1, p. 10: the source says direct self-osculation is defined for a two-sided hyperplane; it should be defined on oriented walls for every hyperplane, as its Lemma 3.7 uses it; affects a stated result. Found by PolyhedralAndCubicalComplexesDictionary (#34700 at f37f0da, 2026-12-15, claude fable).
 - **Gap** at Definition 3.1, p. 10: the source says the source introduces direct self-osculation only for two-sided hyperplanes; it should be use the oriented-wall form for every hyperplane, else the square `a b a b⁻¹` is special while its double cover is not, against Corollary 3.8; affects a stated result. Found by PolyhedralAndCubicalComplexesDictionary (#34871 at 04220da, 2026-12-15, claude fable).
+- **Misprint** at Definition 3.1, p. 10: the source says the source asks that the first oriented edge and the reverse of the second be not consecutive in some square; it should be ask that the two edges be consecutive in no square at v; affects nothing. Found by PolyhedralAndCubicalComplexesDictionary (#34871 at f538bf5, 2026-12-15, claude fable).
 
 ## HW10
 
