@@ -123,20 +123,21 @@
      "name": "TauCeti.IsMostlyLegendrian",
      "statement": "A closed subset 𝔣 of a contact manifold of dimension 2n − 1 is mostly Legendrian when 𝔣 = 𝔣^crit ∪ 𝔣^subcrit with 𝔣^crit a (not necessarily closed) Legendrian submanifold of Y ∖ 𝔣^subcrit and 𝔣^subcrit closed and contained in the image of a smooth map from a second-countable manifold of dimension < n − 1. A closed subset of a symplectic manifold of dimension 2n is mostly Lagrangian when it is the union of a Lagrangian submanifold and a closed set contained in the smooth image of a second-countable manifold of dimension < n.",
      "hypotheses": ["Y a contact manifold of dimension 2n − 1, or (M, ω) symplectic of dimension 2n", "n ≥ 1"],
-     "locator": {"source": "GPS24a", "where": "Definition 1.7 and the sentence after it"},
+     "locator": {"source": "GPS24a", "where": "Definition 1.7 and the sentence after it; Example 1.9"},
      "prerequisites": [
       "roadmap:CotangentLagrangian §2.3",
       "tauceti:TauCeti.SmoothTwoForm.IsNondegenerate.IsLagrangianEmbedding",
       "tauceti:TauCeti.IsLegendrianEmbedding"
      ],
      "api": [
-      {"name": "TauCeti.IsMostlyLegendrian.of_isotropicStratification", "role": "construction", "statement": "A closed subset stratified by finitely many isotropic submanifolds is mostly Legendrian (mostly Lagrangian)."},
+      {"name": "TauCeti.IsMostlyLegendrian.of_isotropicStratification", "role": "construction", "statement": "A closed subset stratified by isotropic submanifolds (a finite disjoint union of isotropic submanifolds in which the closure of each stratum meets the other strata only in strata of strictly smaller dimension) is mostly Lagrangian, and mostly Legendrian in the contact case: the strata of dimension < n (< n − 1) form a closed set, the image of those strata times Euclidean spaces, and the top-dimensional strata form a Lagrangian (Legendrian) submanifold of its complement."},
       {"name": "TauCeti.IsMostlyLagrangian.of_lagrangian", "role": "construction", "statement": "A closed Lagrangian (Legendrian) submanifold is mostly Lagrangian (Legendrian), with empty lower-dimensional part."}
      ],
      "tests": [
       {"name": "dim_one_discrete", "kind": "degenerate", "statement": "For n = 1 the lower-dimensional part is empty, so a mostly Legendrian subset of a contact 1-manifold is closed and discrete; {0} ∪ {1/k : k ≥ 1} is closed but not mostly Legendrian."},
       {"name": "axes_mostly_lagrangian", "kind": "computation", "statement": "In ℂ the union of the two axes is mostly Lagrangian: a Lagrangian submanifold off the origin, and the origin the image of a point."},
-      {"name": "disc_not_mostly_lagrangian", "kind": "non-example", "statement": "A closed disc in ℂ is not mostly Lagrangian: its interior is 2-dimensional."}
+      {"name": "disc_not_mostly_lagrangian", "kind": "non-example", "statement": "A closed disc in ℂ is not mostly Lagrangian: its interior is 2-dimensional."},
+      {"name": "frontier_condition_needed", "kind": "non-example", "statement": "A Legendrian 𝔣 together with a Legendrian in Y ∖ 𝔣 accumulating at every point of 𝔣 is closed and a disjoint union of two Legendrian submanifolds, but not mostly Legendrian: 𝔣 would lie in the lower-dimensional part, which cannot contain an (n − 1)-dimensional submanifold; the closure of the second stratum meets 𝔣, of the same dimension (GPS24a Example 1.9)."}
      ]
     }
    ]
@@ -171,7 +172,7 @@
      "tests": [
       {"name": "complexSpace_weinstein", "kind": "computation", "statement": "On ℂⁿ, φ = |z|² with radial Z gives dφ(Z) = |z|², |Z|² = ¼|z|², |dφ|² = 4|z|², so δ = 4/17 works; the only critical point has index 0, so ℂⁿ is subcritical."},
       {"name": "cotangent_circle_weinstein", "kind": "computation", "statement": "On T*S¹ with ω = dp ∧ dθ, Z = ε sinθ ∂_θ + p(1 − ε cosθ)∂_p (0 < ε < 1) is Liouville with λ = p dθ − ε d(p sinθ), gradient-like for φ = ½p² − c cosθ; zeros (0,0) of index 0 and (π,0) of index 1; skeleton the zero section; ideal boundary two circles, so connectedness of the ideal boundary needs n ≥ 2; the unstable manifold of (π, 0) is the fibre {θ = π}, properly embedded, and the subcritical part {(0, 0)} is closed."},
-      {"name": "lyapunov_not_weinstein", "kind": "non-example", "statement": "φ = |z|⁴ on ℂ is a Lyapunov function for radial Z but not Morse, and dφ(Z) = 2|z|⁴ is not bounded below by δ|z|²/4 near 0."}
+      {"name": "quartic_not_weinstein", "kind": "non-example", "statement": "φ = |z|⁴ on ℂ increases along every nonconstant trajectory of radial Z but is not Morse, and dφ(Z) = 2|z|⁴ is not bounded below by δ|Z|² = δ|z|²/4 near 0, so it satisfies neither the inequality of 2.1 nor Eli18's (L1)."}
      ]
     },
     {
@@ -229,7 +230,7 @@
      "id": "3.1",
      "kind": "definition",
      "name": "TauCeti.IsLiouvilleSector",
-     "statement": "A Liouville manifold-with-boundary (X, λ) has complete Liouville field, tangent to ∂X outside a compact set, with a neighbourhood of infinity the positive half of the symplectization of a compact contact manifold-with-boundary ∂∞X. It is a Liouville sector when there are α > 0 and an α-defining function I : ∂X → ℝ, α-linear at infinity (1.3), with dI(C) > 0 on the characteristic foliation C of ∂X oriented by ω(N, C) > 0 for N inward. The symplectic boundary F is the Liouville manifold with ∂X ≅ ℝ × F; an open Liouville sector is a pair (X, ∂∞X) exhausted by sectors.",
+     "statement": "A Liouville manifold-with-boundary is an exact symplectic manifold-with-boundary (X, λ) whose Liouville field is tangent to ∂X outside a compact set, with a neighbourhood of infinity the positive half of the symplectization of a compact contact manifold-with-boundary ∂∞X; the forward flow is defined for all time on that neighbourhood, and over a compact set the field may be transverse to ∂X and then is not complete. It is a Liouville sector when there are α > 0 and an α-defining function I : ∂X → ℝ, α-linear at infinity (1.3), with dI(C) > 0 on the characteristic foliation C of ∂X oriented by ω(N, C) > 0 for N inward. The symplectic boundary F is the Liouville manifold with ∂X ≅ ℝ × F; an open Liouville sector is a pair (X, ∂∞X) exhausted by sectors.",
      "hypotheses": ["X a manifold with boundary (ModelWithCorners.boundary)", "λ a 1-form with dλ symplectic", "α > 0"],
      "locator": {"source": "GPS20", "where": "Definition 2.4 and the paragraph after it; Lemma 2.5; Definition 2.26"},
      "prerequisites": [
@@ -248,7 +249,8 @@
      "tests": [
       {"name": "half_plane_sector", "kind": "computation", "statement": "ℂ_(Re≥0) with ω = dx ∧ dy and radial Z: N = ∂_x, C spanned by ∂_y (ω(∂_x, ∂_y) = 1), I = y has dI(∂_y) = 1 and Z I = ½I, a ½-defining function; X_y = ∂_x points inward, X_(−y) outward."},
       {"name": "cotangent_interval_sign", "kind": "computation", "statement": "Near q = 0 in T*[0, 1] with ω = dp ∧ dq, C is oriented by −∂_p; the lift p of the inward field has dp(−∂_p) = −1 and is not defining, while −p, the lift of the outward field, is a 1-defining function."},
-      {"name": "cotangent_halfline_not_sector", "kind": "non-example", "statement": "T*[0, ∞) is not a Liouville manifold-with-boundary: its zero section is fixed by Z and not compact."}
+      {"name": "cotangent_halfline_not_sector", "kind": "non-example", "statement": "T*[0, ∞) is not a Liouville manifold-with-boundary: its zero section is fixed by Z and not compact."},
+      {"name": "incomplete_field_sector", "kind": "computation", "statement": "On ℂ_(Re≥0), λ = ½(x dy − y dx) + dg with g compactly supported and equal to y near 0 has Liouville field Z + ∂_x near 0 (ι_(∂_x)(dx ∧ dy) = dy), pointing inward at boundary points near 0, so backward trajectories leave X; I = y is still a ½-defining function, so a sector of GPS20 Definition 2.4 need not have a complete Liouville field."}
      ]
     },
     {
@@ -266,7 +268,7 @@
      ],
      "api": [
       {"name": "TauCeti.IsLiouvilleSectorInclusion.comp", "role": "composition", "statement": "Inclusions compose, with primitive f + f′ ∘ ι, compactly supported since ι is proper."},
-      {"name": "TauCeti.IsLiouvilleSectorInclusion.isExactLiouvilleEmbedding", "role": "library comparison", "statement": "Restricted to a Liouville domain whose completion is X, an inclusion satisfies TauCeti.IsExactLiouvilleEmbedding with primitive f."}
+      {"name": "TauCeti.IsLiouvilleSectorInclusion.isExactLiouvilleEmbedding", "role": "library comparison", "statement": "For Liouville manifolds X, X′ (sectors with empty boundary), an inclusion ι : X ↪ X′, a domain X₀ with completion X and a domain X′₀ with completion X′ whose interior contains ι(X₀), ι satisfies TauCeti.IsExactLiouvilleEmbedding from X₀ to X′₀ with primitive f; such an X′₀ exists, since the interiors of the forward flow images of any domain of X′ exhaust X′ and ι(X₀) is compact."}
      ],
      "tests": [
       {"name": "id_inclusion", "kind": "degenerate", "statement": "The identity is an inclusion, matching TauCeti.isExactLiouvilleEmbedding_id."},
@@ -277,7 +279,7 @@
      "id": "3.3",
      "kind": "definition",
      "name": "TauCeti.IsSectorialCollection",
-     "statement": "Cylindrical hypersurfaces H₁, …, H_m of a Liouville manifold-with-boundary are sectorial when their characteristic foliations C_i are ω-orthogonal over intersections and there are functions I_i on Z-invariant neighbourhoods of H_i, α-linear near infinity for a common α, with dI_i(C_i) ≠ 0, dI_i(C_j) = 0 for i ≠ j and {I_i, I_j} = 0; immersed hypersurfaces are allowed with indices over local branches. A Liouville sector with corners is a Liouville manifold-with-corners whose boundary is sectorial.",
+     "statement": "Cylindrical hypersurfaces H₁, …, H_m of a Liouville manifold-with-boundary are sectorial when their characteristic foliations C_i are ω-orthogonal over intersections and there are functions I_i on Z-invariant neighbourhoods of H_i, α-linear near infinity for a common α, with dI_i(C_i) ≠ 0, dI_i(C_j) = 0 for i ≠ j and {I_i, I_j} = 0; immersed hypersurfaces are allowed with indices over local branches. A Liouville sector with corners is a Liouville manifold-with-corners whose boundary is sectorial. GPS24a Definition 12.2 takes α = 1; the common α is this roadmap's extension. Mutual transversality and coisotropic intersections are cited for every α (GPS24a Lemmas 12.1, 12.4); for α = 1 the wrapped category is that of the smoothing (GPS24a Remark 12.15, §12.3).",
      "hypotheses": ["X a Liouville manifold-with-corners (ModelWithCorners)", "α > 0 common to all I_i"],
      "locator": {"source": "GPS24a", "where": "Definitions 12.2 and 12.14"},
      "prerequisites": ["target:3.1", "mathlib:ModelWithCorners"],
@@ -292,7 +294,7 @@
      "id": "3.4",
      "kind": "construction",
      "name": "TauCeti.IsLiouvilleSector.prod",
-     "statement": "For Liouville sectors X and Y, the product sector is obtained by deforming X and Y so that Z is tangent to the boundary (GPS20 Proposition 2.28, Lemma 2.11), giving X × Y the form λ_X + λ_Y, a sector with corners (3.3), and smoothing the corners. The k-stabilization of X is X × ℂ^k with the radial form on ℂ^k; stabilization by T*[0, 1] is the product with that sector.",
+     "statement": "For Liouville sectors X and Y, the product sector is obtained by straightening X and Y, that is deforming them so that Z is tangent to the boundary and a defining function satisfies Z I = I on all of its domain, a Z-invariant neighbourhood of the boundary (GPS24a Lemma 12.12, Remark 12.13; GPS20 Proposition 2.28, Lemma 2.11), giving X × Y the form λ_X + λ_Y, a sector with corners (3.3) whose pulled-back defining functions I_X ∘ pr₁, I_Y ∘ pr₂ are 1-linear and form a sectorial pair (GPS24a Remark 12.13, Example 12.16, cited), and smoothing the corners (GPS20 Remark 2.12). The k-stabilization of X is X × ℂ^k with the radial form on ℂ^k; stabilization by T*[0, 1] is the product with that sector.",
      "hypotheses": ["X, Y Liouville sectors (3.1)"],
      "locator": {"source": "GPS20", "where": "Lemma 2.21 and its proof"},
      "prerequisites": ["target:1.1", "target:1.2", "target:1.3", "target:3.1", "target:3.3"],
@@ -301,7 +303,7 @@
       {"name": "TauCeti.IsLiouvilleManifold.prod_skeleton", "role": "manifold case", "statement": "For Liouville manifolds no step is needed, and the skeleton of X × Y is 𝔠_X × 𝔠_Y."}
      ],
      "tests": [
-      {"name": "pullback_defining_not_linear", "kind": "non-example", "statement": "Without the first step, I ∘ pr₁ need not be linear at infinity on X × Y: for X = ℂ_(Re≥0), I = y + g with g a small bump on ∂X and Y = ℂ, Z(I ∘ pr₁) − ½ I ∘ pr₁ = (Z_X g − ½ g)(x₀) ≠ 0 at points reaching infinity."},
+      {"name": "pullback_defining_not_linear", "kind": "non-example", "statement": "When Z is tangent to the boundary but I is linear only at infinity, I ∘ pr₁ need not be linear at infinity on X × Y, which is why straightening asks for Z I = I on all of the domain: for X = ℂ_(Re≥0), I = y + g with g a small bump on ∂X and Y = ℂ, Z(I ∘ pr₁) − ½ I ∘ pr₁ = (Z_X g − ½ g)(x₀) ≠ 0 at points reaching infinity."},
       {"name": "stabilization_skeleton", "kind": "computation", "statement": "The skeleton of W × ℂ is 𝔠_W × {0}."}
      ]
     },
@@ -420,7 +422,7 @@
       {"name": "TauCeti.GradingOrientationData.relativeSpin", "role": "library comparison", "statement": "For oriented L and data induced by b ∈ H²(X; ℤ/2), lifts of the ℤ/2-component are relative spin structures in the sense of FukayaTheory FK1.1."}
      ],
      "tests": [
-      {"name": "integer_graded_orientable", "kind": "characterisation", "statement": "A ℤ-graded Lagrangian is orientable: the mod-2 Maslov class is w₁(TL) and a ℤ-grading kills the Maslov class."},
+      {"name": "integer_graded_klein_bottle", "kind": "non-example", "statement": "A ℤ-graded Lagrangian need not be orientable: reducing a Maslov covering mod 2 gives the orientations of det Λ ⊗ ξ_x for a real line bundle ξ (Sei00 Example 2.7 writes Λ ⊗ ξ_x, whose orientations for even n are those of Λ), so a grading orients det TL ⊗ ξ|_L, with obstruction w₁(TL) + w₁(ξ|_L); for the vertical polarization of T*Q, ξ is det T*Q on the zero section and the obstruction is 2w₁(TQ) = 0, so the zero section of the cotangent bundle of a Klein bottle is ℤ-graded (Sei00 Example 2.10) and not orientable."},
       {"name": "circle_torsor", "kind": "computation", "statement": "On L = S¹ the choices form a torsor under ℤ ⊕ ℤ/2."}
      ]
     },
@@ -518,12 +520,12 @@
      "id": "6.5",
      "kind": "construction",
      "name": "TauCeti.partiallyWrappedFukayaCategory",
-     "statement": "W(X, 𝔣) is the localization O[C⁻¹] (the A∞-quotient of DGAInfinity §7.3 by the cones of C) of the directed A∞-category O of generic wrapped copies along chosen cofinal sequences of positive wrappings, with O(L, K) = CF(L, K) when L is more wrapped, the ground ring when L = K and 0 otherwise, operations counted with the data of 6.2, and C the continuation elements. It is a ℤ-linear cohomologically unital A∞-category (TauCeti.AInfinityCategory), ℤ-graded with 5.2's data; 𝔣 = ∅ gives W(X).",
+     "statement": "W(X, 𝔣) is the localization O[C⁻¹] (the A∞-quotient of DGAInfinity §7.3 by the cones of C, which are twisted complexes over O, DGAInfinity §5.2) of the directed A∞-category O of generic wrapped copies along chosen cofinal sequences of positive wrappings, with O(L, K) = CF(L, K) when L is more wrapped, the ground ring when L = K and 0 otherwise, operations counted with the data of 6.2, and C the continuation elements. It is a ℤ-linear cohomologically unital A∞-category (TauCeti.AInfinityCategory), ℤ-graded with 5.2's data; 𝔣 = ∅ gives W(X).",
      "hypotheses": ["(X, 𝔣) a stopped Liouville sector with grading/orientation data", "the Floer operations exist (GPS20 Proposition 3.19, cited)"],
      "locator": {"source": "GPS20", "where": "Definitions 3.34–3.36"},
-     "prerequisites": ["target:6.1", "target:6.2", "target:6.3", "target:6.4", "roadmap:DGAInfinity §2.3", "roadmap:DGAInfinity §7.3", "roadmap:FukayaTheory Layer 9", "tauceti:TauCeti.AInfinityCategory"],
+     "prerequisites": ["target:6.1", "target:6.2", "target:6.3", "target:6.4", "roadmap:DGAInfinity §2.3", "roadmap:DGAInfinity §5.2", "roadmap:DGAInfinity §7.3", "roadmap:FukayaTheory Layer 9", "tauceti:TauCeti.AInfinityCategory"],
      "api": [
-      {"name": "TauCeti.partiallyWrappedFukayaCategory.homology_eq_HW", "role": "cited", "statement": "Morphism cohomology is HW of 6.4 (GPS24a Lemma 2.16, cited); independence of choices up to quasi-equivalence (GPS20 Proposition 3.39, cited)."}
+      {"name": "TauCeti.partiallyWrappedFukayaCategory.homology_eq_HW", "role": "cited", "statement": "Morphism cohomology is HW of 6.4 (GPS20 Lemma 3.37; GPS24a Lemma 2.16; both cited); independence of choices up to quasi-equivalence (GPS20 Proposition 3.39, cited)."}
      ],
      "tests": [
       {"name": "compact_branes_fukaya", "kind": "compatibility", "statement": "With only compact branes, W is the exact compact Fukaya category of FukayaTheory."},
@@ -572,10 +574,10 @@
      "id": "7.1",
      "kind": "construction",
      "name": "TauCeti.kunnethFunctor",
-     "statement": "For branes L ⊆ X and K ⊆ Y, the cylindrization L ×̃ K is a compactly supported perturbation of L × K that is cylindrical for λ_X + λ_Y, unique up to contractible choice. The Künneth functor is the A∞-functor with two entries (planned addition to DGAInfinity Layer 2) W(X, 𝔣), W(Y, 𝔤) → W((X, 𝔣) × (Y, 𝔤)) sending (L, K) to L ×̃ K, built from product Floer data and the Künneth trimodule shown representable.",
+     "statement": "For branes L ⊆ X and K ⊆ Y, the cylindrization L ×̃ K is a compactly supported perturbation of L × K that is cylindrical for λ_X + λ_Y, unique up to contractible choice. The Künneth functor is the A∞-functor with two entries (DGAInfinity §2.5) W(X, 𝔣), W(Y, 𝔤) → W((X, 𝔣) × (Y, 𝔤)) sending (L, K) to L ×̃ K, built from product Floer data and the Künneth trimodule shown representable.",
      "hypotheses": ["(X, 𝔣), (Y, 𝔤) stopped Liouville sectors with grading/orientation data"],
      "locator": {"source": "GPS24a", "where": "§§8.1–8.3; Lemma 7.2"},
-     "prerequisites": ["target:3.4", "target:4.3", "target:6.5", "roadmap:DGAInfinity §2.3", "roadmap:DGAInfinity §2.4", "roadmap:DGAInfinity §4.1", "gap:ainfinity-two-entry-functors"],
+     "prerequisites": ["target:3.4", "target:4.3", "target:6.5", "roadmap:DGAInfinity §2.3", "roadmap:DGAInfinity §2.4", "gap:ainfinity-two-entry-functors"],
      "api": [
       {"name": "TauCeti.kunnethFunctor.stabilization", "role": "one entry", "statement": "Fixing K gives a one-entry functor, such as stabilization L ↦ L ×̃ iℝ (GPS24a (1.8)–(1.9)); full faithfulness is cited (GPS24a Theorem 1.5)."}
      ],
@@ -617,7 +619,7 @@
      "locator": {"source": "GPS24a", "where": "footnote 4, Example 1.23, §8.6, Definition 8.19"},
      "prerequisites": ["target:4.1", "target:6.5", "target:8.1", "roadmap:DGAInfinity §2.3", "roadmap:FukayaTheory Layer 9"],
      "api": [
-      {"name": "TauCeti.fukayaSeidelCategory.directed", "role": "rival model", "statement": "The directed category of a distinguished basis (Sei01 §(5b)); generation by thimbles is cited (GPS24a Corollaries 1.17, 1.27)."}
+      {"name": "TauCeti.fukayaSeidelCategory.directed", "role": "rival model", "statement": "The directed category of a distinguished basis (Sei01 §(5b) for directed A∞-categories, §(6a) for that of a configuration of vanishing cycles, there over the field ℤ/2); generation by thimbles is cited (GPS24a Corollaries 1.17, 1.27)."}
      ],
      "tests": [
       {"name": "square_one_thimble", "kind": "computation", "statement": "For z² on ℂ there is one thimble, with endomorphisms the ground ring in degree 0."},
@@ -693,8 +695,11 @@
      "prerequisites": ["mathlib:sigPos", "mathlib:sigNeg", "mathlib:QuadraticForm.sigPos_add_sigNeg_add_radical", "tauceti:TauCeti.SymplecticForm", "tauceti:TauCeti.SymplecticForm.IsLagrangian", "tauceti:LinearMap.BilinForm.lerayForm"],
      "api": [
       {"name": "TauCeti.inertiaIndex_symplecticEquiv", "role": "invariance", "statement": "τ is invariant under linear symplectic isomorphisms, additive under direct sums, and changes sign with σ."},
+      {"name": "TauCeti.inertiaIndex_alternating", "role": "symmetry", "statement": "τ is alternating: exchanging two entries and relabelling the summands turns q into −q, and a cyclic permutation of the entries leaves q unchanged."},
       {"name": "TauCeti.inertiaIndex_eq_zero_of_eq", "role": "degenerate", "statement": "τ vanishes when two entries agree; for λ₁ = λ₃ = λ, q = σ(x₁ − x₃, x₂) has signature 0."},
-      {"name": "TauCeti.inertiaIndex_eq_lerayForm", "role": "library comparison", "statement": "For λ₁, λ₃ transverse, τ(λ₁, λ₂, λ₃) is the signature of LinearMap.BilinForm.lerayForm of the triple, y ↦ ½σ(y, Ty) on λ₂ with Ty = −(projection of y to λ₁ along λ₃)."}
+      {"name": "TauCeti.inertiaIndex_eq_lerayForm", "role": "library comparison", "statement": "For λ₁, λ₃ transverse, τ(λ₁, λ₂, λ₃) is the signature of LinearMap.BilinForm.lerayForm of the triple, y ↦ ½σ(y, Ty) on λ₂ with Ty = −(projection of y to λ₁ along λ₃)."},
+      {"name": "TauCeti.inertiaIndex_parity", "role": "parity", "statement": "For dim E = 2n, τ(λ₁, λ₂, λ₃) ≡ n + dim(λ₁ ∩ λ₂) + dim(λ₂ ∩ λ₃) + dim(λ₃ ∩ λ₁) mod 2: (a, b, c) ↦ (b + c, a + c, a + b) maps (λ₂ ∩ λ₃) ⊕ (λ₃ ∩ λ₁) ⊕ (λ₁ ∩ λ₂) isomorphically onto the radical of q, with inverse x ↦ ½(x₂ + x₃ − x₁, x₃ + x₁ − x₂, x₁ + x₂ − x₃), and a signature is congruent mod 2 to the rank, 3n minus the dimension of the radical (QuadraticForm.sigPos_add_sigNeg_add_radical)."},
+      {"name": "TauCeti.inertiaIndex_cocycle", "role": "cited", "statement": "The cocycle identity τ(λ₁, λ₂, λ₃) − τ(λ₂, λ₃, λ₄) + τ(λ₃, λ₄, λ₁) − τ(λ₄, λ₁, λ₂) = 0 (KS90 Theorem A.3.2, uncertified; restated in Gui23 §10.6, in the proof of Lemma 10.6.1), cited."}
      ],
      "tests": [
       {"name": "graph_neg_quadratic", "kind": "computation", "statement": "With σ = dξ ∧ dx on T*ℝ, λ₀ = ℝ∂_ξ, λ_h = ℝ∂_x and λ_φ the tangent ℝ(∂_x − ∂_ξ) of the graph of d(−x²/2): q = ab + bc − ca, eigenvalues ½, ½, −1, so τ = +1."},
@@ -706,14 +711,14 @@
      "id": "9.5",
      "kind": "definition",
      "name": "TauCeti.microstalk",
-     "statement": "Let Λ ⊆ T*M be closed conic, p = (x, ξ) ∈ Λ a point near which Λ is a smooth Lagrangian, F ∈ Sh(M) with SS(F) ⊆ Λ near p, φ a smooth test function with dφ(x) = ξ and graph Λ_φ transverse to Λ at p, λ₀(p) = T_p(T*_x M), d_p = dim(λ₀(p) ∩ T_pΛ) and τ_φ = τ(λ₀(p), T_pΛ, T_pΛ_φ). The microstalk is μ_p(F) = (RΓ_({φ ≥ φ(x)}) F)_x [½(τ_φ + n − d_p)].",
+     "statement": "Let Λ ⊆ T*M be closed conic, p = (x, ξ) ∈ Λ a point near which Λ is a smooth Lagrangian, F ∈ Sh(M) with SS(F) ⊆ Λ near p, φ a smooth test function with dφ(x) = ξ and graph Λ_φ transverse to Λ at p, λ₀(p) = T_p(T*_x M), d_p = dim(λ₀(p) ∩ T_pΛ) and τ_φ = τ(λ₀(p), T_pΛ, T_pΛ_φ). The microstalk computed with φ is μ_p(F) = (RΓ_({φ ≥ φ(x)}) F)_x [½(τ_φ + n − d_p)]; up to isomorphism it does not depend on the test function (KS90 Proposition 7.5.3, uncertified; Gui23 Proposition 1.4.1 and the opening of Gui23 §10.5; cited).",
      "hypotheses": ["M of dimension n without boundary", "Λ smooth Lagrangian near p", "SS(F) ⊆ Λ near p", "φ a test function at p"],
-     "locator": {"source": "Gui23", "where": "(1.4.1)–(1.4.4), Proposition 1.4.1"},
-     "prerequisites": ["target:9.1", "target:9.2", "target:9.3", "target:9.4", "roadmap:CotangentLagrangian §1.2"],
+     "locator": {"source": "Gui23", "where": "(1.4.1)–(1.4.4), Proposition 1.4.1; the opening of §10.5"},
+     "prerequisites": ["target:1.5", "target:9.1", "target:9.2", "target:9.3", "target:9.4", "roadmap:CotangentLagrangian §1.2"],
      "api": [
-      {"name": "TauCeti.microstalk_shift_integer", "role": "well-definedness", "statement": "τ_φ ≡ n + d_p mod 2, so the shift is an integer."},
-      {"name": "TauCeti.microstalk_independent", "role": "independence", "statement": "μ_p(F) does not depend on φ up to isomorphism, by Gui23 Proposition 1.4.1 (cited) and the shift arithmetic."},
-      {"name": "TauCeti.microstalk_zeroSection", "role": "normalisation", "statement": "At a point of the zero section where Λ = 0_M nearby, μ_p(F) = F_x (φ = Σx_i²/2, τ_φ = −n, d_p = 0)."},
+      {"name": "TauCeti.microstalk_shift_integer", "role": "well-definedness", "statement": "τ_φ ≡ n + d_p mod 2 by the parity formula of 9.4, Λ_φ being transverse to λ₀(p) and to T_pΛ, so the shift is an integer."},
+      {"name": "TauCeti.microstalk_iso_of_shift", "role": "compatibility", "statement": "For test functions φ₀, φ₁ with (RΓ_(φ₁) F)_x ≃ (RΓ_(φ₀) F)_x [½(τ_(φ₀) − τ_(φ₁))], the isomorphism of Gui23 Proposition 1.4.1 (cited), the microstalks computed with φ₀ and with φ₁ are isomorphic, since the shifts of the definition differ by ½(τ_(φ₁) − τ_(φ₀))."},
+      {"name": "TauCeti.microstalk_zeroSection", "role": "normalisation", "statement": "At a point of the zero section where Λ = 0_M nearby, the microstalk computed with φ = Σx_i²/2, in a chart centred at x, is F_x (τ_φ = −n, d_p = 0)."},
       {"name": "TauCeti.microstalk_pure", "role": "purity", "statement": "If F is pure at p with (RΓ_φ F)_x ≃ L[d] and Gui23's shift s = d + ½n + ½τ_φ, then μ_p(F) ≃ L[s − ½d_p]."}
      ],
      "tests": [
@@ -769,9 +774,9 @@
      "id": "10.3",
      "kind": "definition",
      "name": "TauCeti.ComplexContactManifold",
-     "statement": "An exact complex symplectic manifold is a complex manifold W with a holomorphic 1-form λ such that dλ is holomorphic symplectic; its real structure is Re λ. A complex contact manifold is a complex manifold V of complex dimension 2n − 1 with a maximally non-integrable holomorphic hyperplane field H; its complex symplectization is Ṽ = (TV/H)^∨ ∖ 0. The complex microstalk ω_p^(−1) at a point where the support is a conic complex Lagrangian is defined for μsh with the canonical Maslov datum of a stable quaternionic bundle, up to non-canonical isomorphism.",
+     "statement": "An exact complex symplectic manifold is a complex manifold W with a holomorphic 1-form λ such that dλ is holomorphic symplectic; its real structure is Re λ. A complex contact manifold is a complex manifold V of complex dimension 2n − 1 with a maximally non-integrable holomorphic hyperplane field H; its complex symplectization is Ṽ = (TV/H)^∨ ∖ 0. The canonical grading/orientation datum of a stable quaternionic bundle S → BSp is the null-homotopy of S → BSp → BU → B(U/O) → B(τ_(≤2)(U/O)) induced by the canonical factorisation of Sp → U → U/O → τ_(≤2)(U/O) through τ_(≤2)(Sp) = 0 (CKNS Lemma 3.7, Definition 3.8). At a point p near which the support L is a conic complex Lagrangian, the complex microstalk of μsh with the canonical Maslov datum is a functor ω_p^(−1) : (μsh_L)_p → C from the stalk at p to the coefficient category that is an equivalence, well defined up to non-canonical invertible natural transformation (CKNS Corollary 1.3).",
      "hypotheses": ["V a complex manifold of complex dimension 2n − 1 (CKNS Definition 6.12 indexing)"],
-     "locator": {"source": "CKNS", "where": "Definitions 2.1, 2.3, 3.8; Corollary 1.3"},
+     "locator": {"source": "CKNS", "where": "Definitions 2.1, 2.3, 3.8; Lemma 3.7; Corollary 1.3"},
      "prerequisites": ["target:9.5", "target:10.2", "mathlib:ModelWithCorners", "roadmap:ContactGeometry §1.2"],
      "api": [
       {"name": "TauCeti.complexMicrostalk_eq_microstalk", "role": "normalisation", "statement": "At a point where the support is the conormal of a complex submanifold N of complex codimension c, ω_p^(−1)(F) ≅ μ_p(F)[c] = μ_p(F)[½d_p], forced by the perversity of k_N[dim_ℂ N] and CKNS Proposition 6.9 (cited)."}
@@ -808,13 +813,13 @@
   {"roadmap": "HeegaardFloer", "sections": ["§1.0a", "§4.1", "§5.1", "§5.2"], "what": "Stable manifolds of hyperbolic zeros, almost complex structures, the cylindrical Liouville setting and the strip complex."},
   {"roadmap": "FukayaTheory", "sections": ["Conventions", "FK1.1", "FK2.1", "FK2.1a", "Layer 9"], "what": "A∞ input order and Hamiltonian sign, compact branes with relative spin structures, domains and Floer data, continuation and derived Fukaya categories."},
   {"roadmap": "HamiltonianFloerOperations", "sections": ["§2.2"], "what": "Perturbation data and almost complex structures."},
-  {"roadmap": "DGAInfinity", "sections": ["§2.3", "§2.4", "§4.1", "§7.3", "Layer 2"], "what": "A∞-categories and functors, modules and bimodules, the bar construction, A∞-quotients; A∞-functors with two entries as a planned addition to Layer 2."},
+  {"roadmap": "DGAInfinity", "sections": ["§2.3", "§2.4", "§2.5", "§5.2", "§5.5", "§7.3", "Layer 2"], "what": "A∞-categories and functors, modules and bimodules, twisted complexes (the cones of 6.5), perfect modules and compact objects (for the Perf of GPS24b Theorem 1.1, a consumer), A∞-quotients; A∞-functors with two entries as §2.5 at the end of Layer 2 (gap ainfinity-two-entry-functors)."},
   {"roadmap": "MorseTheory", "sections": ["§1.2", "§3.2"], "what": "Critical Hessians and exhaustions."},
   {"roadmap": "CerfTheory", "sections": ["§3.1", "§3.2"], "what": "Gradient-like vector fields, attaching and belt spheres."},
   {"roadmap": "GeometricTopology", "sections": ["§1.3"], "what": "Gluing and handle attachment."},
   {"roadmap": "CharacteristicClasses", "sections": ["§3.2"], "what": "Stiefel–Whitney and Chern classes."},
   {"roadmap": "AlgebraicTopology", "sections": ["§8.8", "§8.8c"], "what": "Classifying spaces and Eilenberg–MacLane models."},
-  {"roadmap": "EnhancedDerivedSheaves", "sections": ["E0.5", "E1.3", "E1.4", "Layer E2"], "what": "Cat∞, the enhanced derived category of a ringed site, pullback and pushforward; Cat∞-valued sheaves and sheafification as a planned addition to Layer E2."},
+  {"roadmap": "EnhancedDerivedSheaves", "sections": ["E0.5", "E0.8", "E1.3", "E1.4", "E2.10", "Layer E2"], "what": "Cat∞, κ-compact objects with κ = ω (for the compact objects of GPS24b Theorem 1.1, a consumer), the enhanced derived category of a ringed site, pullback and pushforward; Cat∞-valued sheaves and sheafification as E2.10 at the end of Layer E2 (gap cat-valued-sheafification)."},
   {"roadmap": "TopologicalSheafCohomology", "sections": ["§0.1"], "what": "Sheaves of k-modules as modules over the constant ring sheaf."},
   {"roadmap": "GeneralizedCohomology", "sections": ["§2.11"], "what": "The stable quotient of a small stable category by a full stable subcategory."},
   {"roadmap": "Hyperfunctions", "sections": ["§0.1"], "what": "Supported cohomology for bounded-below complexes, for comparison with 9.1."},
@@ -829,16 +834,16 @@
    "detail": "For a small site, a Cat∞-valued presheaf (values in Tau Ceti's SSet.catInfty, EnhancedDerivedSheaves E0.5) is a sheaf when its value on each covering sieve is the limit of its values over the sieve. Such sheaves form a full subcategory with a left adjoint, sheafification. On the site of open sets of a topological space the unit induces equivalences on stalks, and on a paracompact space of finite covering dimension stalks detect equivalences of Cat∞-valued sheaves. This is the Cat∞-valued companion of E2.7's sheaves of spaces. NS20 Remark 6.1 explains why μsh is sheafified in Cat and not in Pr^L or Pr^R. EnhancedDerivedSheaves owns Cat∞ (E0.5), presentability (E0.8), accessible localization (E3.2) and sheaves of spaces (E2.7), but no roadmap on main states Cat∞-valued sheaves.",
    "needs": "Cat∞-valued sheaves on a small site and their sheafification, with stalks detecting equivalences on paracompact spaces of finite covering dimension.",
    "supplier": "EnhancedDerivedSheaves",
-   "section": "Layer E2: Repleteness, inverse limits, Postnikov convergence and descent"
+   "section": "E2.10, at the end of Layer E2: Repleteness, inverse limits, Postnikov convergence and descent"
   },
   {
    "slug": "ainfinity-two-entry-functors",
    "title": "A∞-functors with two entries",
    "neededBy": ["7.1"],
-   "detail": "For A∞-categories A, B, C, an A∞-functor with two entries F : A, B → C is a map Ob A × Ob B → Ob C with multilinear components F^(k,l), k + l ≥ 1, from composable chains a₀ → ⋯ → a_k in A and b₀ → ⋯ → b_l in B to C(F(a₀, b₀), F(a_k, b_l)), of degree 1 − k − l, whose equations say that the induced map from the external tensor product of the bar constructions (DGAInfinity §4.1) to the bar construction of C is a map of dg coalgebras (Lyu15 §0.2, §0.25 and (0.10), §2.6). Fixing b gives an A∞-functor F(−, b) : A → C (DGAInfinity §2.3), and symmetrically; the k = l = 1 equation makes H(F) a functor in each variable whose two composites agree up to the Koszul sign. Checks: one-object categories give Lyu15's A∞-morphism with two arguments; a dg functor G out of Tau Ceti's TauCeti.tensorEnrichedCategory of two dg categories gives one with F^(1,0)(f) = G(f ⊗ id), F^(0,1)(g) = G(id ⊗ g) and all other components zero. DGAInfinity owns A∞-functors with one entry (§2.3) and A∞-bimodules with components of two indices (§2.4), but states no functor with two entries. The Künneth functor (GPS24a §§8.1–8.3, footnote 1) is such a functor; no tensor product of A∞-categories is formed.",
-   "needs": "A∞-functors with two entries between A∞-categories, with components F^(k,l) of degree 1 − k − l, their equations as a dg coalgebra map out of the external tensor product of bar constructions, and their restrictions to one-entry functors.",
+   "detail": "For A∞-categories A, B, C, an A∞-functor with two entries F : A, B → C is a map Ob A × Ob B → Ob C with multilinear components F^(k,l), k + l ≥ 1, from composable chains a₀ → ⋯ → a_k in A and b₀ → ⋯ → b_l in B to C(F(a₀, b₀), F(a_k, b_l)), of degree 1 − k − l, whose equations say that the induced map Tᶜ(sA) ⊠ Tᶜ(sB) → Tᶜ(sC), from the external tensor product of the coaugmented tensor coalgebras of composable strings (DGAInfinity Conventions, item 8, and §0.2) to that of C, is a coalgebra map intertwining the coderivations b ⊗ 1 + 1 ⊗ b and b (Lyu15 §0.2, §0.25 and (0.10), §2.6). Fixing b gives an A∞-functor F(−, b) : A → C (DGAInfinity §2.3), and symmetrically; the k = l = 1 equation makes H(F) a functor in each variable whose two composites agree up to the Koszul sign. Checks: one-object categories give Lyu15's A∞-morphism with two arguments; a dg functor G out of Tau Ceti's TauCeti.tensorEnrichedCategory of two dg categories gives one with F^(1,0)(f) = G(f ⊗ id), F^(0,1)(g) = G(id ⊗ g) and all other components zero. DGAInfinity owns A∞-functors with one entry (§2.3) and A∞-bimodules with components of two indices (§2.4), but states no functor with two entries. The Künneth functor (GPS24a §§8.1–8.3, footnote 1) is such a functor; no tensor product of A∞-categories is formed.",
+   "needs": "A∞-functors with two entries between A∞-categories, with components F^(k,l) of degree 1 − k − l, their equations as a coalgebra map Tᶜ(sA) ⊠ Tᶜ(sB) → Tᶜ(sC) intertwining the coderivations, and their restrictions to one-entry functors.",
    "supplier": "DGAInfinity",
-   "section": "Layer 2: `A∞` algebras, categories, morphisms, functors, modules, and bimodules"
+   "section": "§2.5, at the end of Layer 2: `A∞` algebras, categories, morphisms, functors, modules, and bimodules"
   }
  ]
 }
