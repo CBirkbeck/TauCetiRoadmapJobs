@@ -182,7 +182,9 @@ def exponentGap {d : ℕ} (a : Fin d → ℤ) (k : ℕ) : ℤ :=
 
 /-- 4.1 A homomorphism `ρ : Γ → GL_d(𝕜)`, `𝕜 = ℝ` or `ℂ`, is `k`-*Anosov* for the generating
 family `S` when `gap_k(ρ γ) ≥ c |γ|_S - C` for all `γ`, for some `c > 0` and `C ≥ 0` (Tso26,
-Definition 2.3; BPS19, (3.2)). Anosov representations use a finite generating family. -/
+Definition 2.3; BPS19, (3.2)). Anosov representations use a finite generating family. For `k`
+outside `1 ≤ k ≤ d - 1` the gap is the junk value `0`, and the condition says only that the word
+length is bounded on `Γ`: for a finite generating family, that `Γ` is finite. -/
 def IsKAnosov {Γ ι 𝕜 : Type*} [Group Γ] [RCLike 𝕜] {d : ℕ} (S : Group.Generators Γ ι)
     (k : ℕ) (ρ : Γ →* GL (Fin d) 𝕜) : Prop :=
   ∃ c : ℝ, 0 < c ∧ ∃ C : ℝ, 0 ≤ C ∧
@@ -191,7 +193,9 @@ def IsKAnosov {Γ ι 𝕜 : Type*} [Group Γ] [RCLike 𝕜] {d : ℕ} (S : Group
 /-- 4.1 A homomorphism `ρ : Γ → GL_d(K)`, `K` the fraction field of a discrete valuation ring `R`
 and `ϖ` the image of a uniformiser, is `k`-*Anosov* for the generating family `S` when
 `ν_k(ρ γ) ≥ c |γ|_S - C` for all `γ`, for some `c > 0` and `C ≥ 0`, where `ν_k(ρ γ)` is the
-integral gap of the Cartan exponents of `ρ γ`. -/
+integral gap of the Cartan exponents of `ρ γ`. For `k` outside `1 ≤ k ≤ d - 1` the integral gap
+is `0`, and since every element then has Cartan exponents, the condition says only that the word
+length is bounded on `Γ`: for a finite generating family, that `Γ` is finite. -/
 def IsIntegralKAnosov {Γ ι : Type*} [Group Γ] (R : Type*) [CommRing R] {K : Type*} [Field K]
     [Algebra R K] (ϖ : Kˣ) {d : ℕ} (S : Group.Generators Γ ι) (k : ℕ)
     (ρ : Γ →* GL (Fin d) K) : Prop :=

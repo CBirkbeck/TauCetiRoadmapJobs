@@ -177,17 +177,21 @@ The construction has the following API.
   `π` is equivariant. The element `g` carries `A_f` to `A_{f∘g⁻¹}`, `S_f` to `S_{f∘g⁻¹}`, and spans
   to spans.
 - `PGL(V)` is a Hausdorff topological group, and the action map `PGL(V) × ℙ(V) → ℙ(V)` is
-  continuous. For `V = ℝ^d` the library has most of this. `Matrix.ProjGenLinGroup` with Tau Ceti's
-  quotient topology is a topological group (`Matrix.ProjGenLinGroup.instIsTopologicalGroup_tauCeti`)
-  and a `T3Space` over a Hausdorff ring (`Matrix.ProjGenLinGroup.instT3SpaceOfT2Space_tauCeti`). The
-  quotient map from `GL_d(ℝ)` is open (`Matrix.ProjGenLinGroup.isOpenQuotientMap_mk`). A group
-  acting linearly and jointly continuously on `V` acts jointly continuously on `ℙ(V)`
+  continuous. For `V = ℝ^d` the library has most of this. Mathlib's `MulAction` instance of
+  `Matrix.ProjGenLinGroup` on the projective space of `ι → K`, in the file
+  `Mathlib/LinearAlgebra/Projectivization/Action.lean`, is the action of `GL_d` descended through
+  the scalars by `Matrix.ProjGenLinGroup.mulActionOfGL` (`Projectivization.PGL.mk_smul_mk`).
+  `Matrix.ProjGenLinGroup` with Tau Ceti's quotient topology is a topological group, and a
+  `T3Space` over a Hausdorff ring: the `IsTopologicalGroup` and `T3Space` instances of the Tau Ceti
+  file `TauCeti/Topology/Algebra/Matrix/GeneralLinearGroup/ProjGenLinGroup.lean`. The quotient map
+  from `GL_d(ℝ)` is open (`Matrix.ProjGenLinGroup.isOpenQuotientMap_mk`). A group acting linearly
+  and jointly continuously on `V` acts jointly continuously on `ℙ(V)`
   (`Projectivization.instContinuousSMul`), and `PSL_d` does
-  (`Projectivization.instContinuousSMulPSL`). What remains here is the action of `PGL(V)` itself,
-  and the transport from `ℝ^d` to `V` along a basis. Route: the action of `GL(V)` on `ℙ(V)` is
-  trivial on the scalars, so it descends to `PGL(V)`. The product of the open quotient map
-  `GL(V) → PGL(V)` with the identity of `ℙ(V)` is a quotient map, and the action map of `GL(V)` is
-  continuous.
+  (`Projectivization.instContinuousSMulPSL`). What remains here is the joint continuity of the
+  action of `PGL_d(ℝ)`, and the transport from `ℝ^d` to `V` along a basis. Route: the action of
+  `GL(V)` on `ℙ(V)` is trivial on the scalars, so it descends to `PGL(V)`; for `ℝ^d` this is
+  Mathlib's instance. The product of the open quotient map `GL(V) → PGL(V)` with the identity of
+  `ℙ(V)` is a quotient map, and the action map of `GL(V)` is continuous.
 
 **Checks.**
 
@@ -198,14 +202,16 @@ The construction has the following API.
   `S_f` and `S_{−f}` map homeomorphically onto it.
 
 *Needs:* Mathlib `Module.Ray`, `rayOfNeZero`, `Projectivization`,
-`Projectivization.instTopologicalSpace`, `LinearMap.GeneralLinearGroup`, `Matrix.ProjGenLinGroup`;
+`Projectivization.instTopologicalSpace`, `LinearMap.GeneralLinearGroup`, `Matrix.ProjGenLinGroup`,
+`Matrix.ProjGenLinGroup.mulActionOfGL`, `Projectivization.PGL.mk_smul_mk` and the `MulAction`
+instance of `Matrix.ProjGenLinGroup` on projective space;
 Tau Ceti `Projectivization.instT2Space`, `Projectivization.instCompactSpace`,
 `Projectivization.mk_eq_mk_iff_of_norm_eq_one`, `Projectivization.linearProjectionDomain`,
 `Projectivization.isOpen_linearProjectionDomain`, `Projectivization.normalizedRep`,
 `Projectivization.continuousOn_normalizedRep`, `Matrix.ProjGenLinGroup.instTopologicalSpacePGL`,
-`Matrix.ProjGenLinGroup.instIsTopologicalGroup_tauCeti`,
-`Matrix.ProjGenLinGroup.instT3SpaceOfT2Space_tauCeti`, `Matrix.ProjGenLinGroup.isOpenQuotientMap_mk`,
-`Projectivization.instContinuousSMul`, `Projectivization.instContinuousSMulPSL`.
+the `IsTopologicalGroup` and `T3Space` instances on `Matrix.ProjGenLinGroup`,
+`Matrix.ProjGenLinGroup.isOpenQuotientMap_mk`, `Projectivization.instContinuousSMul`,
+`Projectivization.instContinuousSMulPSL`.
 
 ### 1.2 Convex and properly convex sets
 
@@ -255,8 +261,10 @@ The definitions have the following API.
 - A projective line `ℙ(W)` with `dim W = 2` is not convex, because every hyperplane meets it. A
   point, and a closed segment (one of the two closed arcs between two distinct points of a
   projective line), are properly convex.
-- The closed hemisphere `{[v]₊ : f(v) ≥ 0}` is convex in `S(V)` but not properly convex, because
-  it contains `[v]₊` and `[−v]₊` for `v ∈ ker f ∖ {0}`. Its image under `π` is all of `ℙ(V)`.
+- For `dim V ≥ 2`, the closed hemisphere `{[v]₊ : f(v) ≥ 0}` is convex in `S(V)` but not properly
+  convex, because it contains `[v]₊` and `[−v]₊` for `v ∈ ker f ∖ {0}`. For `dim V = 1`, `ker f = 0`
+  and it is the single ray on which `f > 0`, which is properly convex. In every dimension its image
+  under `π` is all of `ℙ(V)`.
 - In the chart `x₀ = 1` of `ℙ(ℝ³)`, the open unit disc minus its centre has the closed disc as
   closure, which lies in the chart and is convex. The set itself is not convex: the segment from
   `(−½, 0)` to `(½, 0)` passes through the centre. So it is not properly convex. Asking only for a
@@ -277,8 +285,8 @@ in the affine chart `x₀ = 1` of `ℙ(ℝ³)`.
 
 ### Dependencies
 
-Mathlib `Module.Ray`, `Projectivization`, `LinearMap.GeneralLinearGroup`, `Matrix.ProjGenLinGroup`,
-`Convex`, `ConvexCone`; Tau Ceti `Projectivization.instT2Space`,
+Mathlib `Module.Ray`, `Projectivization`, `LinearMap.GeneralLinearGroup`, `Matrix.ProjGenLinGroup`
+and its action on projective space, `Convex`, `ConvexCone`; Tau Ceti `Projectivization.instT2Space`,
 `Projectivization.instCompactSpace`, the affine-chart, unit-vector and action declarations of 1.1,
 and the topology of `Matrix.ProjGenLinGroup` with the declarations of 1.1 about it.
 
@@ -657,7 +665,10 @@ BPS19, §8.5, p. 46, calls it θ-domination). For `1 ≤ k ≤ d − 1`, a homom
   field.
 
 The two inequalities make sense for any generating family `S`. Anosov representations use a finite
-one; the conjugation invariance below holds for every `S`.
+one; the conjugation invariance below holds for every `S`. They also make sense for every `k`: for
+`k` outside `1 ≤ k ≤ d − 1` the gap is the junk value `0` (3.2), and the condition says only that
+`|·|_S` is bounded on `Γ`. For a finite `S` this means that `Γ` is finite; for the family of all
+elements of `Γ` it always holds.
 
 The definitions have the following API.
 
@@ -705,6 +716,12 @@ The definitions have the following API.
   (3.2).
 - Over a discrete valuation ring with uniformiser `ϖ`, `n ↦ diag(ϖ, ϖ⁻¹)ⁿ` is `1`-Anosov with
   `ν_1 = 2|n|`. Every homomorphism `ℤ → GL_2(R)` has `ν_1 = 0` and is not.
+- Conjugation moves the integral gap by a bounded amount, not by zero. For `g = diag(ϖ, ϖ⁻¹)` and
+  `h = [[1, ϖ⁻¹], [0, 1]]`, `hgh⁻¹ = [[ϖ, ϖ⁻² − 1], [0, ϖ⁻¹]]` has least entry valuation `−2` and
+  determinant `1`, so Cartan exponents `(−2, 2)` and `ν_1 = 4`, against `ν_1(g) = 2`. Here `h` and
+  `h⁻¹` have Cartan exponents `(−1, 1)`, so superadditivity of the least entry valuation moves
+  `a_0` by at most `2`, and `ν_1`, which is the valuation of the determinant minus `2a_0`, by at
+  most `4`.
 
 *Needs:* 3.1, 3.2; Mathlib `Group.Generators`, `Group.Generators.wordLength`;
 CoarseGeometryOfGroupsDictionary §1.4.
@@ -825,8 +842,8 @@ p. 2, and Definition 2.3, p. 4, for `𝕜 = ℝ` or `ℂ`).
 
 The definition has the following API.
 
-- `Anosov_Θ(Γ, G)` is invariant under conjugation by `G` and under precomposition with
-  automorphisms of `Γ` (4.1).
+- `Anosov_Θ(Γ, G)` is invariant under precomposition with automorphisms of `Γ`, and, for `G` in the
+  class of GGKW17 (3.2), under conjugation by `G` (4.1).
 - For finite `Γ` it is all of `Hom(Γ, G)`. For infinite `Γ` it does not contain the trivial
   representation.
 - Cited, not proved here: for hyperbolic `Γ`, and `G` in the class of GGKW17 (3.2) or semisimple,
@@ -1266,9 +1283,9 @@ The definitions have the following API.
   `χ_λ = det(p|_{span(e₁, …, e_r)})`, and `deg(σ, λ) = deg F` (Conventions witness).
 - `H = GL_n`, `λ = diag(1_r, z⁻¹·1_{n−r})`: `P(λ)` is the same stabiliser, but
   `χ_λ = det(p|_{k^n/span(e₁, …, e_r)})⁻¹`. So `deg(σ, λ) = −deg(W/F)`.
-- `H = O(2)` over `k` with `char k ≠ 2`, `T = SO(2) ≅ 𝔾_m`: `N_H(T) = O(2)` acts on `X_*(T) = ℤ` by
-  `±1`. For `λ = id`, a reflection `r` has `λ(z)rλ(z)⁻¹ = λ(z²)r`, which has no limit, so
-  `P(λ) = SO(2)`. Here `λ ∈ X_*(Z)` with `Z = SO(2)`, but the reflection does not fix `λ`, so
+- `H = O(2)` over `k` with `char k ≠ 2`, `T = SO(2) ≅ 𝔾_m` and `B(1, 1) = 1`: `N_H(T) = O(2)`
+  acts on `X_*(T) = ℤ` by `±1`. For `λ = id`, a reflection `r` has `λ(z)rλ(z)⁻¹ = λ(z²)r`, which
+  has no limit, so `P(λ) = SO(2)`. Here `λ ∈ X_*(Z)` with `Z = SO(2)`, but the reflection does not fix `λ`, so
   `P(λ) = L(λ) ≠ H`, as the item on central cocharacters says. A reduction to `P(λ)` is an
   orientation, giving a line bundle `M` with `E ≅ M ⊕ M⁻¹`, and `deg(σ, λ) = deg M`. The opposite
   orientation gives `M⁻¹`.
@@ -1516,9 +1533,9 @@ definitions. The research roadmaps that would cite this one, by the papers they 
 - Divisible convex sets with properly embedded cones (BV25, §3.1, pp. 21–22) use Layers 1–2.
 - Robust quasi-isometric embeddings that are not limits of Anosov representations (Tso26, §1,
   p. 2, and Definition 2.3, p. 4) use §§3.2 and 4.1–4.4.
-- Temperedness for Borel Anosov subgroups (LWW26, §1, p. 9), Anosov surface subgroups of
-  lattices (KLM24, abstract, p. 1) and Anosov representations of strict hyperbolizations (LR24,
-  §1, p. 3) use Layer 4 with `Θ = Π`.
+- Temperedness for Borel Anosov subgroups (LWW26, §1, p. 5) uses Layer 4 with `Θ = Π`. Anosov
+  surface subgroups of lattices (KLM24, abstract, p. 1) and Anosov representations of strict
+  hyperbolizations (LR24, §1, p. 3) use Layer 4.
 - Exponential mixing for geometrically finite and convex cocompact groups in rank one (Kha26,
   §2.1, pp. 6–7) uses §§5.1–5.2.
 - Unstable minimal surfaces in symmetric spaces (SS26, §2.4.3, Definition 2.26, p. 17) use §7.1.
@@ -1624,7 +1641,9 @@ except those listed above as used without restating.
 
 - Projective space and rays: `Projectivization`, `Projectivization.instTopologicalSpace`,
   `Module.Ray`, `rayOfNeZero`, `LinearMap.GeneralLinearGroup`, `Matrix.ProjGenLinGroup`, and the
-  `MulAction` instances of `GL(V)` on both.
+  `MulAction` instances of `GL(V)` on both; the `MulAction` instance of `Matrix.ProjGenLinGroup` on
+  the projective space of `ι → K` (file `Mathlib/LinearAlgebra/Projectivization/Action.lean`), with
+  `Matrix.ProjGenLinGroup.mulActionOfGL` and `Projectivization.PGL.mk_smul_mk`.
 - Convexity: `Convex`, `ConvexCone`, `ConvexCone.Salient`, `ConvexCone.closure`, `ProperCone`,
   `convexHull`, `segment`, `intrinsicInterior`, `intrinsicFrontier`, `IsExposed`, `IsExtreme`,
   `Set.exposedPoints`, `Set.extremePoints`.
@@ -1648,8 +1667,10 @@ except those listed above as used without restating.
   `Projectivization.isOpen_linearProjectionDomain`, `Projectivization.normalizedRep`,
   `Projectivization.continuousOn_normalizedRep`, `Projectivization.instContinuousSMul`,
   `Projectivization.instContinuousSMulPSL`; for `PGL_d`, `Matrix.ProjGenLinGroup.instTopologicalSpacePGL`,
-  `Matrix.ProjGenLinGroup.instIsTopologicalGroup_tauCeti`,
-  `Matrix.ProjGenLinGroup.instT3SpaceOfT2Space_tauCeti`, `Matrix.ProjGenLinGroup.isOpenQuotientMap_mk`.
+  the `IsTopologicalGroup` instance and, over a Hausdorff ring, the `T3Space` instance on
+  `Matrix.ProjGenLinGroup` (file
+  `TauCeti/Topology/Algebra/Matrix/GeneralLinearGroup/ProjGenLinGroup.lean`),
+  `Matrix.ProjGenLinGroup.isOpenQuotientMap_mk`.
 - Metric geometry: `TauCeti.IsGeodesicSpace`, `TauCeti.IsGeodesicSegment`, `TauCeti.IsCATZeroSpace`,
   `TauCeti.instIsCATZeroSpace`.
 - Dynamic subgroups: `TauCeti.Cocharacter.parabolic`, `TauCeti.Cocharacter.levi`,
