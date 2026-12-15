@@ -1,0 +1,17 @@
+{
+ "review": {
+  "status": "accepted",
+  "reviewer": "independent-review-PRREVIEW-SelmerIwasawaCohomology~23",
+  "head": "e68a414e1134e2e476c6e466dd0027469f5fd115",
+  "pr": 5277,
+  "folder": "SelmerIwasawaCohomology",
+  "date": "2026-12-15",
+  "findings": 0,
+  "blocking": 0,
+  "corrections": 0,
+  "format_notes": 1,
+  "notes": "incremental re-review of 0 changed lines since 6dc83a9; the title and the live description were read against this head and agree with it (six new sections, six corrected sentences, seven kept tokens, RankZeroOneBSDPartII's citations on main, five named library declarations opened at the pins, the order against #3403); 20 supplier citations of the new and corrected sections resolved again after the merge of main; one adversarial row computed for §2.26; no seeded-sample target lies in a changed passage; automatic checks pass, dependency check 0 problems, Suggested.lean elaborates with sorry warnings only; one format note carried over.",
+  "text": "d3c089e1be2c1123",
+  "supplier_gaps": "add"
+ }
+}
