@@ -1,0 +1,38 @@
+{
+ "review": {
+  "status": "accepted",
+  "reviewer": "independent-review-PRREVIEW-PadicHodgeTheory~39",
+  "head": "3c041af5586554a2a07c8d6c1ca503e60448fa28",
+  "pr": 4856,
+  "folder": "PadicHodgeTheory",
+  "date": "2026-12-15",
+  "findings": 0,
+  "blocking": 0,
+  "corrections": 2,
+  "format_notes": 0,
+  "notes": "incremental re-review of 0 changed lines since a3c0f35. Checked the pull request's title and description, read in full as they stand, against this head: the sentences on this folder (the new §8.5, its citations in ShimuraVarietiesPartII §§0.5, 1.1, 1.4, 1.7, the 51 README and twelve Lean files, the 27 supplier roadmaps, the renumbering after #4811, the shared-folder order) agree with the head; two omissions are small corrections (ShimuraVarieties as a new supplier of this roadmap; the Scholze–Weinstein and Kisin–Madapusi Pera–Shin (1.3.3) locators missing from the Sources sentence). Previous report had no finding; D01 stands. Automatic checks all passed; depcheck 34 roadmaps, 150 edges, 0 problems; Suggested.lean elaborates with sorry the only warning. The seeded sample lies in unchanged text and was not read again.",
+  "deferred": [
+   {
+    "id": "D01",
+    "severity": "",
+    "title": "C01: in `TauCetiRoadmap/ReductiveGroupsPartIII/README.md`, three places must cite §8.5 for the absolute Hodge tensors: - the *Needs:* of §5.11 (lines 1715–1716, \"PadicHodgeTheory §§8.3–8.4 (… and the ",
+    "where": "ReductiveGroupsPartIII §5.11 Needs, Dependencies and PadicHodgeTheory supplier contract",
+    "raised": "PRREVIEW-PadicHodgeTheory~30"
+   }
+  ],
+  "text": "ee162f99663d6d88",
+  "supplier_gaps": "add",
+  "carried": {
+   "from": "3c041af5586554a2a07c8d6c1ca503e60448fa28",
+   "head": "3c041af5586554a2a07c8d6c1ca503e60448fa28",
+   "findings": 2,
+   "lines": 0,
+   "folders": [],
+   "corrections": true
+  },
+  "rewrote": {
+   "from": "d0a95a5fea2aea07",
+   "to": "d0a95a5fea2aea07"
+  }
+ }
+}
