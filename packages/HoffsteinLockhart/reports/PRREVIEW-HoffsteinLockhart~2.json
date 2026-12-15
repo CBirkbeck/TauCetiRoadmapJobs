@@ -1,0 +1,17 @@
+{
+ "review": {
+  "status": "needs_changes",
+  "reviewer": "independent-review-PRREVIEW-HoffsteinLockhart~2",
+  "head": "1792790e589a7865b91d474d75a430c008141d98",
+  "pr": 6279,
+  "folder": "HoffsteinLockhart",
+  "date": "2026-12-15",
+  "findings": 2,
+  "blocking": 2,
+  "corrections": 2,
+  "format_notes": 1,
+  "notes": "Full review of the repaired head. Previous findings R01-R03 repaired. All nine sampled targets (1.1-4.1) recomputed; 5 of 7 source locators read (Newton-Thorne Theorem A, Holowinsky-Soundararajan (2.1)-(2.2) in arXiv v1, Marshall (77) arXiv v2, Hoffstein-Lockhart Cor. 0.3 and remark p. 164); the Goldfeld-Hoffstein-Lieman appendix and the printed page of Holowinsky-Soundararajan could not be read. 11 of 11 cross-roadmap citations resolved on main; 22 library declarations opened at the pin. Dependency check: 0 problems. Suggested.lean elaborates (sorry only); a probe of the sqrt(log 3k) headline elaborates too (R02). Automatic checks: one failure (TeX syntax in prose, line 92), real, format note N01.",
+  "text": "0f9acf81a990e3b4",
+  "supplier_gaps": "add"
+ }
+}
