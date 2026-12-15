@@ -1,0 +1,28 @@
+{
+ "review": {
+  "status": "accepted",
+  "reviewer": "independent-review-PRREVIEW-MinimalSurfaces~23",
+  "head": "dc994a3959b8e44a480a6a2a9d742a3467a944cb",
+  "pr": 6212,
+  "folder": "RiemannianGeometry/MinimalSurfaces",
+  "date": "2026-12-15",
+  "findings": 0,
+  "blocking": 0,
+  "corrections": 1,
+  "format_notes": 2,
+  "notes": "incremental re-review of 27 changed lines since 93fe9e5: the five new Sources lines and four References entries. All 9 new locators read in the texts (ChodoshLi, HK, WhiteBumpy, EM in the cache; Chodosh's notes of 15 September 2025 from the author's page); the EM (2.27) comparison of 6.3c recomputed; previous C01 and C02 repaired, N01 and N02 carried; title and description compared with the diff against the merge base and found accurate; automatic checks all pass, depcheck 0 problems, Suggested.lean elaborates with five sorry warnings only. One small correction (HK proves Proposition 2.1 in one case only).",
+  "text": "461ab60c75ff24ac",
+  "supplier_gaps": "add",
+  "carried": {
+   "from": "dc994a3959b8e44a480a6a2a9d742a3467a944cb",
+   "head": "3e8b708b43f92c27c73d8b0beb8691af87a41e6c",
+   "findings": 1,
+   "lines": 5,
+   "folders": [
+    "RiemannianGeometry",
+    "RiemannianGeometry/MinimalSurfaces"
+   ],
+   "corrections": true
+  }
+ }
+}
