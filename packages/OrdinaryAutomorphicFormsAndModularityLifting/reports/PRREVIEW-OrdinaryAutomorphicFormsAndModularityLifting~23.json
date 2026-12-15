@@ -1,0 +1,26 @@
+{
+ "review": {
+  "status": "accepted",
+  "reviewer": "independent-review-PRREVIEW-OrdinaryAutomorphicFormsAndModularityLifting~23",
+  "head": "3c041af5586554a2a07c8d6c1ca503e60448fa28",
+  "pr": 4856,
+  "folder": "OrdinaryAutomorphicFormsAndModularityLifting",
+  "date": "2026-12-15",
+  "findings": 0,
+  "blocking": 0,
+  "corrections": 0,
+  "format_notes": 0,
+  "notes": "incremental re-review of 0 changed lines since 90c0e11; the title and the whole live description were read against this head: every sentence on this roadmap holds (the new unit 2.16 and its BCGP25 source, its consumer AbelianSurfacesModularity 3.1, the conflict with #5277 in two list lines confirmed by a three-way merge, PadicFamilies 5.15 only at #5277's head), and the counts were recomputed (164 gap slugs removed and none added, 106 new units in 27 suppliers, 51 README files and 12 Lean files, nothing outside the roadmap folders). The seeded sample falls in untouched text and was not reread; two Checks of 2.16 recomputed and its five citations re-resolved. Automatic checks all passed; depcheck 0 problems; Suggested.lean elaborates with four sorry warnings only. Deferred D01 stands.",
+  "deferred": [
+   {
+    "id": "D01",
+    "severity": "P2",
+    "title": "§2.16 makes the 2-adic Hilbert Hida families in parallel weight its own target, so once #5277 merges they have two owners, while the layer they belong to does not state them",
+    "where": "PadicFamilies Layer 5: a new section stating dyadic Hilbert ordinary control at every tame level",
+    "raised": "PRREVIEW-OrdinaryAutomorphicFormsAndModularityLifting~19"
+   }
+  ],
+  "text": "ee162f99663d6d88",
+  "supplier_gaps": "add"
+ }
+}
