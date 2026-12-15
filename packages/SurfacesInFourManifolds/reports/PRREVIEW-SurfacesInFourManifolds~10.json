@@ -1,0 +1,17 @@
+{
+ "review": {
+  "status": "needs_changes",
+  "reviewer": "independent-review-PRREVIEW-SurfacesInFourManifolds~10",
+  "head": "f236594d3697089495fba35e0fcfc551991cd150",
+  "pr": 6433,
+  "folder": "SurfacesInFourManifolds",
+  "date": "2026-12-15",
+  "findings": 1,
+  "blocking": 1,
+  "corrections": 3,
+  "format_notes": 1,
+  "notes": "review of the change against main: 53 changed lines since d1f6954. Checked: the supplier addition §5.4 (statements, both routes and both Checks), with instances computed in D⁴, ℂP² and S² × D²; its citations of CharacteristicClasses C2.4 and AlgebraicTopology 6.3–6.4 on main; TauCeti.SmoothIsotopy.exists_diffeotopy_apply_eq_of_forall_notMem at the pin; the consumer's use in EmbeddedContactHomologyDictionary 3.2; ownership against main and the open neighbours; the pull-request text. The seeded sample falls in the change only at §5.4, which cites no source. Automatic checks all pass; depcheck 0 problems; lake env lean gives five sorry warnings only. One P2 finding: a Check of §5.4 calls two discs disjoint although their intersection number is +1.",
+  "text": "0477b5b3b8073fd8",
+  "supplier_gaps": "add"
+ }
+}
