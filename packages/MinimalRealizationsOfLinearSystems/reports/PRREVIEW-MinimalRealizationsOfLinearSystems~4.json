@@ -1,0 +1,17 @@
+{
+ "review": {
+  "status": "accepted",
+  "reviewer": "independent-review-PRREVIEW-MinimalRealizationsOfLinearSystems~4",
+  "head": "51712dad74bcdbba2e63cda713334a9861f05edb",
+  "pr": 3365,
+  "folder": "MinimalRealizationsOfLinearSystems",
+  "date": "2026-12-15",
+  "findings": 0,
+  "blocking": 0,
+  "corrections": 2,
+  "format_notes": 1,
+  "notes": "Full review of the head that builds on Tau Ceti's controllability and observability. Sample: all ten sections 1.1-3.4; 22 Sontag locators and 2 De Schutter locators read at the text; 45 Mathlib and 16 Tau Ceti names resolved at the pins; LinearSystemsAndControl 1.6 opened on main. Exact recomputation over F2, F3, F5 of 2.1, 2.2, 2.3, 3.1, 3.2, 3.3, 3.4 with zero violations. Elaboration: sorry the only warning (8 targets, 2 theorems proved); one-tactic probe closes none. Dependency check: 0 problems. Automatic checks all passed. Outside Lean repositories of the prior-formalization paragraph not opened (left to the human reviewers).",
+  "text": "2eaad27ad2d4b3cc",
+  "supplier_gaps": "add"
+ }
+}
