@@ -1,0 +1,17 @@
+{
+ "review": {
+  "status": "accepted",
+  "reviewer": "independent-review-PRREVIEW-ZeroSumStochasticGames~4",
+  "head": "f214e57ce4449eee116d157af10d33cb83ec6b46",
+  "pr": 3424,
+  "folder": "ZeroSumStochasticGames",
+  "date": "2026-12-15",
+  "findings": 0,
+  "blocking": 0,
+  "corrections": 2,
+  "format_notes": 1,
+  "notes": "Full review of a repaired head. Sample: 1.1, 1.2, 2.1, 2.2, 3.1, 3.2, 4.1, 4.2, 5.1, 6.1, each recomputed in degenerate cases; Big Match bound checked exactly against fixed and adaptive opponents for M <= 5, T <= 12. Source locators: 11 of 11 into Renault 2019 and 6 of 6 into Szepesvari-Littman (read for the first time, on an author's page, in the revision dated November 1997). 31 library declarations checked at the pins; 5 supplier citations resolved on main (RegretMinimizationAndEquilibria 2.1, MarkovDecisionProcesses 6.2 and 6.3). Automatic checks all passed; dependency check 0 problems; elaboration gives five sorry warnings only; one-tactic probe closes none. Two small corrections (3.2 re-derives the supplier's minimax theorem; 'not a target' wording of 2.1, 2.2, 4.2), one format note.",
+  "text": "f70c993201c84984",
+  "supplier_gaps": "add"
+ }
+}
