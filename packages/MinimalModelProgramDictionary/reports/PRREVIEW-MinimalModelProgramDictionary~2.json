@@ -1,0 +1,17 @@
+{
+ "review": {
+  "status": "needs_changes",
+  "reviewer": "independent-review-PRREVIEW-MinimalModelProgramDictionary~2",
+  "head": "a34d2ff00978bfefbaa3a0ef159f9675304689c9",
+  "pr": 6482,
+  "folder": "MinimalModelProgramDictionary",
+  "date": "2026-12-15",
+  "findings": 1,
+  "blocking": 1,
+  "corrections": 5,
+  "format_notes": 2,
+  "notes": "Full review at the head the earlier review read (no change since). Whole README read and recomputed; the 15 sampled sections and the 4 headlines checked against 14 source texts at 43 locators; 47 supplier section ids in 12 roadmaps resolved (16 bodies read); Suggested.lean elaborated (3 sorry warnings, no other), one-tactic probes close nothing, 7 library declarations opened at the pin; dependency check 0 problems; automatic checks all passed; no change outside the folder. One finding (P2): 9.3 (c1) leaves properness open against KOL23 Definition 3.40. KM98, REI83 and HL10 not verifiable.",
+  "text": "5d924e088e31fdc5",
+  "supplier_gaps": "add"
+ }
+}
