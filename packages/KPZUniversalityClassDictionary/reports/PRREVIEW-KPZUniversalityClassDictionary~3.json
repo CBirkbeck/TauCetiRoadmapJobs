@@ -1,0 +1,29 @@
+{
+ "review": {
+  "status": "accepted",
+  "reviewer": "independent-review-PRREVIEW-KPZUniversalityClassDictionary~3",
+  "head": "f287879f213815a022080695053db6e991e67278",
+  "pr": 6444,
+  "folder": "KPZUniversalityClassDictionary",
+  "date": "2026-12-15",
+  "findings": 0,
+  "blocking": 0,
+  "corrections": 1,
+  "format_notes": 1,
+  "notes": "incremental re-review of 15 changed lines since 2f4ea7a: the three locator repairs (Dau23 (13) against DOV (1) in 3.2, DV21 Example 1.5, QRV Theorem 4 with (15)) read against the sources and recomputed on two last-passage instances; the supplier citations of the changed sections resolved (StochasticCalculus 1.4 and 8.4, two Tau Ceti declarations at the pin); title and description checked against the head (one small correction: the validation line says no path changes outside the folder); automatic checks all pass, dependency check 0 problems, Suggested.lean elaborates with 12 sorry warnings and no error; deferred D01 resolved in the description.",
+  "text": "212e99b7c6f36287",
+  "supplier_gaps": "add",
+  "carried": {
+   "from": "f287879f213815a022080695053db6e991e67278",
+   "head": "f287879f213815a022080695053db6e991e67278",
+   "findings": 1,
+   "lines": 0,
+   "folders": [],
+   "corrections": true
+  },
+  "rewrote": {
+   "from": "25fd889eb4c56d1b",
+   "to": "212e99b7c6f36287"
+  }
+ }
+}
