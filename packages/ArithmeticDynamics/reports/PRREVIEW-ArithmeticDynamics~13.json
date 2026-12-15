@@ -1,0 +1,28 @@
+{
+ "review": {
+  "status": "accepted",
+  "reviewer": "independent-review-PRREVIEW-ArithmeticDynamics~13",
+  "head": "1b6386334cc377dbf95ead04ab8b7692b67e3c34",
+  "pr": 6303,
+  "folder": "ArithmeticDynamics",
+  "date": "2026-12-15",
+  "findings": 0,
+  "blocking": 0,
+  "corrections": 1,
+  "format_notes": 0,
+  "notes": "review of the change against main: 281 changed lines since c5d46a6. Folder unchanged since the previous review; the six new sections (2.23a, 2.28a, 2.28b, 5.36a-c), the 29 rewritten Layer 4 Needs lines, the Layer 4 Dependencies and the four new needs on 2.23a were recomputed (adversarial table with values); 15 new source locators read at the text; library names and TauCeti.WreathProduct opened at the pin; cross-roadmap citations resolved on main and at this head; depcheck 0 problems; automatic checks all pass; Suggested.lean elaborates with sorry warnings only. No seeded-sample target lies in changed or affected text. One small correction (previous C01, Schleicher Definition 2.1 normalises at the critical value) remains unrepaired; no findings.",
+  "text": "5e41b14e4fbcc1d8",
+  "supplier_gaps": "add",
+  "carried": {
+   "from": "1b6386334cc377dbf95ead04ab8b7692b67e3c34",
+   "head": "f38aa107b6bce40a3851b3fe27bcc5863ee28ae0",
+   "findings": 1,
+   "lines": 2,
+   "folders": [
+    "ArithmeticDynamics"
+   ],
+   "corrections": true,
+   "onto": "baa145d2eb512c94127bed48b08a0ce8db922b54"
+  }
+ }
+}
