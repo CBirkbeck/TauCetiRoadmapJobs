@@ -1,0 +1,27 @@
+{
+ "review": {
+  "status": "accepted",
+  "reviewer": "independent-review-PRREVIEW-ArakelovGeometryAndAbelianHeights~30",
+  "head": "87e22a882b013608439b83c30ce4d62e3d260e20",
+  "pr": 6292,
+  "folder": "ArakelovGeometryAndAbelianHeights",
+  "date": "2026-12-15",
+  "findings": 0,
+  "blocking": 0,
+  "corrections": 1,
+  "format_notes": 2,
+  "notes": "incremental re-review of 6 changed lines since 711d69a: the three changed lines (2.0 statement, 2.0 Needs, supplier contracts) read against AbelianSchemesAndArithmeticModuli A7.1 and NeronModelsAndSemistableAbelianVarieties 3.1/3.3 at this head, the two predicates compared on five instances; previous C01 repaired (description names the corrected instance), N01 and N02 carried; none of the 15 seeded targets lies in a changed passage and Faltings-Chai is paywalled; automatic checks all passed, depcheck 0 problems, Suggested.lean elaborates with no output; title and live description checked against the head (62 sections, 17 roadmaps).",
+  "text": "03a58469fff2db7c",
+  "supplier_gaps": "add",
+  "carried": {
+   "from": "87e22a882b013608439b83c30ce4d62e3d260e20",
+   "head": "ac3193e14b0a5d216b7ad21bde4f0ecb5f5b54c5",
+   "findings": 1,
+   "lines": 2,
+   "folders": [
+    "ArakelovGeometryAndAbelianHeights"
+   ],
+   "corrections": true
+  }
+ }
+}
