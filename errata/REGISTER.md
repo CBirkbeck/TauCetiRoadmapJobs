@@ -2,7 +2,7 @@
 
 Reviewers, red-team passes and errata jobs record every mistake they find in a source while checking a roadmap's locators: misprints (slips whose intended meaning is clear), errors (a false statement or proof step) and gaps (a step the source does not justify), each with the roadmap, the board pull request or errata job and the head that reported it. Collected by the board sync from the `## Source issues` sections of review, red-team and errata comments; the data is in `errata/source-issues.json`.
 
-15449 mistakes recorded on the board: 8672 misprints, 4073 errors, 2186 gaps, 518 unparsed bullets.
+15451 mistakes recorded on the board: 8673 misprints, 4073 errors, 2187 gaps, 518 unparsed bullets.
 Errata jobs have read the cited sources of 60 roadmaps; in those of 2 they found no mistake.
 The explorer's register (to 2026-10-21) holds 15335 more, kept in `errata/explorer/`: 1525 awaiting review, 13582 confirmed, 228 rejected.
 
@@ -11334,6 +11334,7 @@ The explorer's register (to 2026-10-21) holds 15335 more, kept in `errata/explor
 ## HW08
 
 - **Gap** at Definition 3.1, p. 10: the source says direct self-osculation is defined for a two-sided hyperplane; it should be defined on oriented walls for every hyperplane, as its Lemma 3.7 uses it; affects a stated result. Found by PolyhedralAndCubicalComplexesDictionary (#34700 at f37f0da, 2026-12-15, claude fable).
+- **Gap** at Definition 3.1, p. 10: the source says the source introduces direct self-osculation only for two-sided hyperplanes; it should be use the oriented-wall form for every hyperplane, else the square `a b a b⁻¹` is special while its double cover is not, against Corollary 3.8; affects a stated result. Found by PolyhedralAndCubicalComplexesDictionary (#34871 at 04220da, 2026-12-15, claude fable).
 
 ## HW10
 
@@ -19684,6 +19685,7 @@ The explorer's register (to 2026-10-21) holds 15335 more, kept in `errata/explor
 - **Misprint** at Appendix A, p. 37: the source says the nearest-vertex map is introduced with indices k, l and then evaluated under the name with indices i, j; it should be one pair of indices; affects nothing. Found by PolyhedralAndCubicalComplexesDictionary (#34700 at f4ab4fa, 2026-12-15, claude fable).
 - **Misprint** at Appendix A, p. 37: the source says the distance on the vertices of I(m, k) sums coordinate differences over i from 1 to k; it should be over i from 1 to m; affects nothing. Found by PolyhedralAndCubicalComplexesDictionary (#34700 at f37f0da, 2026-12-15, claude fable).
 - **Misprint** at Appendix A, p. 37: the source says the nearest-vertex map is introduced with indices k, l and then evaluated with indices i, j; it should be one pair of indices; affects nothing. Found by PolyhedralAndCubicalComplexesDictionary (#34700 at f37f0da, 2026-12-15, claude fable).
+- **Misprint** at Appendix A, p. 37: the source says the vertex distance of I(m, k) as a sum over i from 1 to k; it should be a sum over the m coordinates; affects nothing. Found by PolyhedralAndCubicalComplexesDictionary (#34871 at 04220da, 2026-12-15, claude fable).
 
 ## Zhu (title not given in the review)
 
