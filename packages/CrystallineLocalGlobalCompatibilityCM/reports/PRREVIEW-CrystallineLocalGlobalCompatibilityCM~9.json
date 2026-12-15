@@ -1,0 +1,28 @@
+{
+ "review": {
+  "status": "accepted",
+  "reviewer": "independent-review-PRREVIEW-CrystallineLocalGlobalCompatibilityCM~9",
+  "head": "c60dbbb4226b6e6393b061b16e736719bb8aaf02",
+  "pr": 4629,
+  "folder": "CrystallineLocalGlobalCompatibilityCM",
+  "date": "2026-12-15",
+  "findings": 0,
+  "blocking": 0,
+  "corrections": 1,
+  "format_notes": 0,
+  "notes": "incremental re-review of 4 changed lines since 279a23c: the two changed README lines (the Needs line of 4.4a and the Layer 4 Dependencies) checked against SmoothRepresentationsOfLocalGroups SR.2, SR.3.4 and SR.5.2 on main, which repair the previous small correction; one new small correction (the supplier contracts list neither SR.3.4 nor SR.5.2). Title and description read against the head: they hold for this folder; the description is cut and its tail was not read. Automatic checks all passed; dependency check 0 problems; Suggested.lean elaborates with sorry as the only warning. The seeded sample lies in untouched text and was not rechecked.",
+  "text": "b179eea2d32a4072",
+  "supplier_gaps": "add",
+  "carried": {
+   "from": "c60dbbb4226b6e6393b061b16e736719bb8aaf02",
+   "head": "161049f40e2854650e93cc773ccc3011e5e21c54",
+   "findings": 1,
+   "lines": 2,
+   "folders": [
+    "CrystallineLocalGlobalCompatibilityCM"
+   ],
+   "corrections": true,
+   "onto": "6448d12413ba0f522b1588d48d708144f60e78fc"
+  }
+ }
+}
