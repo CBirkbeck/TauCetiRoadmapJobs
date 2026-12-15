@@ -63,11 +63,15 @@ resolvent.
 - **Space and measure.** ℝ^d is a d-dimensional real inner product space with its Lebesgue measure
   (Mathlib's `MeasureTheory.volume`), for instance Mathlib's `EuclideanSpace ℝ (Fin d)`; every
   statement is invariant under linear isometries, so the choice does not matter. A domain is an open
-  set, not necessarily bounded or connected. A function on Ω is identified with its extension by
-  zero whenever a statement needs a function on ℝ^d. The dimension is d ≥ 2 unless stated; the
-  statements of §1.2 and §2.4 hold for every d ≥ 1, trivially for d = 1, where the solenoidal test
-  fields vanish. Density is one, gravity is −g e_d with g ≥ 0, and n is the outward unit normal of
-  the fluid region.
+  set, not necessarily bounded or connected. A C¹ domain, or a domain with C¹ boundary, is one whose
+  frontier has at every point the local-graph description of PDE §1.6 (after a translation and a
+  linear isometry, the domain near the point is the region above a graph) with a C¹ graph function;
+  a bounded C¹ domain is a Lipschitz domain (Tau Ceti
+  `TauCeti.exists_isLipschitzDomainWith_of_isBounded_of_contDiff`). A function on Ω is identified
+  with its extension by zero whenever a statement needs a function on ℝ^d. The dimension is d ≥ 2
+  unless stated; the statements of §1.2 and §2.4 hold for every d ≥ 1, trivially for d = 1, where
+  the solenoidal test fields vanish. Density is one, gravity is −g e_d with g ≥ 0, and n is the
+  outward unit normal of the fluid region.
 - **Tensors.** IncompressibleFluids' index conventions: (∇u)_jk = ∂_k u_j, (u ⊗ v)_jk = u_j v_k,
   (div F)_j = Σ_k ∂_k F_jk, A : B = Σ_jk A_jk B_jk (the Hilbert–Schmidt inner product, Tau Ceti
   `ContinuousLinearMap.hilbertSchmidtInner`), and the vorticity tensor is ∇u − (∇u)ᵀ. On a domain
@@ -93,7 +97,7 @@ resolvent.
   | Source | As written | Here |
   | --- | --- | --- |
   | Zla26 (1.1)–(1.2), Zla25 (1.2)–(1.3) | ∇^⊥ = (∂₂, −∂₁); kernel with y^⊥ = (y₂, −y₁) | their ω or θ is −θ |
-  | KYZ17 (1.2) | u = ∇^⊥(−Δ)^(−1+α)ω; kernel with v^⊥ = (v₂, −v₁), constant dropped | their ω is −θ |
+  | KYZ17 (1.2) | kernel with v^⊥ = (v₂, −v₁), constant dropped; their operator form u = ∇^⊥(−Δ)^(−1+α)ω of p. 2, with ∇^⊥ = (∂₂, −∂₁), has the opposite sign | their ω in (1.2) is −θ |
   | DEJ24 (3.11) | u = ∇^⊥(−Δ)^(−a)ω on (ℝ/2πℤ)², a ∈ [1/2, ∞) | a = 1 − α, their ω is −θ |
   | DEJ24 (3.3)–(3.4), HHM25 (1.1), MZ24 (1.1) | u = ∇^⊥Δ⁻¹ω, ∇^⊥ = (−∂₂, ∂₁) | the convention here |
   | WW24 (2.3a), DdPMW26 p. 1 | velocity (ψ_Y, −ψ_X), which DdPMW26 write ∇^⊥Ψ | the steady convention here |
@@ -250,8 +254,10 @@ IM26b (1.2), p. 3.
 
 *Needs:* PDE §1.2 and §1.6; Tau Ceti `TauCeti.W1p0`; §1.2.
 
-- The condition is local: it holds on Ω exactly when it holds for χu with every χ, and it is
-  preserved by multiplication by smooth functions and by sums.
+- The condition is local: if every point of the closure of Ω has a neighbourhood W such that
+  χu ∈ W^(1,1)_0(Ω)^d for every χ ∈ C_c^∞(W), then u satisfies the condition (cover the support of
+  a given χ by finitely many such W and the complement of the closure, and split χ with a smooth
+  partition of unity). It is preserved by multiplication by smooth functions on ℝ^d and by sums.
 
 **Checks.**
 
@@ -374,8 +380,8 @@ The spectral and Gevrey hypotheses 3–4 of MZ24 belong to its theorem, not to t
 ### 2.3 Yudovich solutions on planar domains
 
 The setting is a connected open Ω ⊆ ℝ² whose complement has finitely many connected components
-(ℝ², the half-plane, the disc, annuli and exterior domains among them), or the interior of the
-periodic channel of §1.1. The flat torus is not a setting here.
+(ℝ², the half-plane, the disc, annuli and the exterior of finitely many disjoint closed discs among
+them), or the interior of the periodic channel of §1.1. The flat torus is not a setting here.
 
 *Velocity of a vorticity.* For w ∈ L¹ ∩ L^∞(Ω), a field u on Ω, square integrable on Ω ∩ K for
 every compact K, is a velocity of w if:
@@ -448,7 +454,7 @@ Tau Ceti `Orientation.IsYudovichSolution`, `Orientation.biotSavartKernel`,
   have mean zero.
 - ω solves Zla26's (1.1) exactly when −ω solves this section's equation on the half-plane, since
   Zla26's ∇^⊥ is −J∇.
-- Uniqueness needs more than finitely many complementary components. On the slit disc Ω of §1.2,
+- Finitely many complementary components do not suffice for uniqueness. On the slit disc Ω of §1.2,
   whose complement is connected, so that there are no data, let Φ ∈ W^(1,2)_0(D) on the unit disc D
   satisfy ∫_D ∇Φ·∇φ = ∫_(1/4)^(3/4) φ(s, 0) ds for every φ ∈ W^(1,2)_0(D); the right side is bounded
   on W^(1,2)_0(D) by PDE §1.6's trace on the upper half-disc, so Φ exists by Lax–Milgram for right
@@ -504,15 +510,16 @@ connected Lipschitz domains is L^∞_σ(Ω) by §1.2.
 *Remarks, cited and not stated.* GS26 proves the L^∞ resolvent estimate in every sector
 |arg λ| < π − θ for bounded C¹ domains with d ≥ 3 and bounded Lipschitz domains with d = 2
 (Theorem 1.1, p. 3); it fails on general Lipschitz domains with d ≥ 3 (Remark 1.2, p. 3); for
-d = 2 it gives every 1 < q < ∞ on Lipschitz domains (Remark 1.3, p. 3); on those domains
-(λ − A)⁻¹ maps C_(0,σ)(Ω) into itself and defines the Stokes operator in C_(0,σ)(Ω) as the
-operator with that pseudo-resolvent, and similarly in L^∞_σ(Ω) (p. 4); A generates a bounded
-analytic semigroup of angle π/2 on L^∞_σ(Ω) (Corollary 1.5, p. 4). On exterior domains the
-resolvent problem is uniquely solvable in the class above for large |λ| in a sector (Theorem 1.6,
-p. 7), with analytic semigroups on C_(0,σ)(Ω) and L^∞_σ(Ω) (Corollary 1.7, p. 7). Because the
-domain lies in C_(0,σ)(Ω) on those domains (p. 4), A in L^∞_σ(Ω) is not densely defined and its
-semigroup is not strongly continuous at t = 0; nothing here asserts generation of a C₀
-semigroup on L^∞_σ.
+d = 2 it gives every 1 < q < ∞ on Lipschitz domains (Remark 1.3, p. 3); on the bounded domains
+of Theorem 1.1, (λ − A)⁻¹ maps C_(0,σ)(Ω) into itself and defines the Stokes operator in
+C_(0,σ)(Ω) as the operator with that pseudo-resolvent, and similarly in L^∞_σ(Ω) (p. 4), and A
+generates a bounded analytic semigroup of angle π/2 on L^∞_σ(Ω) (Corollary 1.5, p. 4). On
+exterior domains that are C¹ domains (Conventions) with d ≥ 3, or Lipschitz domains with d = 2,
+the resolvent problem is uniquely solvable in the class above for large |λ| in a sector (Theorem
+1.6, p. 7), with analytic semigroups on C_(0,σ)(Ω) and L^∞_σ(Ω) (Corollary 1.7, p. 7). Because
+the domain lies in C_(0,σ)(Ω) on the bounded domains of Theorem 1.1 (p. 4), A in L^∞_σ(Ω) is not
+densely defined there and its semigroup is not strongly continuous at t = 0; nothing here asserts
+generation of a C₀ semigroup on L^∞_σ.
 
 *Needs:* §1.2, §1.3; IncompressibleFluids §1.4 and §2.2; EllipticSystemsAndElasticity §3.1 and
 §10.1; PDE §1.2; Tau Ceti `TauCeti.SolenoidalW1p`, `TauCeti.SolenoidalW1p.IsTestField`,
@@ -650,9 +657,10 @@ continuous on Σ, and div v = 0 in 𝒟′(U). Its strength is [v] = v⁺ − v�
 tensor ∇v − (∇v)ᵀ is the pointwise one on U ∖ Σ, an L¹_loc function, plus the measure
 ([v] ⊗ ν − ν ⊗ [v]) 𝓗^(d−1)⌞Σ; in the plane its scalar vorticity has singular part ([v]·Jν) 𝓗¹⌞Σ.
 A vortex-sheet solution on a space–time open set is a distributional Euler solution (§2.1) whose
-time slices are vortex sheets on (U, Σ(t)). EPP25's flat periodic sheet, e₁ for
-x₃ ∈ [0, 1/4] ∪ [3/4, 1] and −e₁ otherwise, extended periodically, is a stationary one on the torus
-(EPP25, p. 4, and Theorem 1.4, p. 5).
+time slices are vortex sheets on (U, Σ(t)). EPP25's flat periodic sheet (EPP25, p. 4), e₁ for
+x₃ ∈ [0, 1/4] ∪ [3/4, 1] and −e₁ otherwise, extended periodically, is a stationary one on the torus,
+since v ⊗ v = e₁ ⊗ e₁ again (first Check below); it is also the initial datum from which EPP25's
+Theorem 1.4, p. 5, starts infinitely many admissible weak solutions.
 
 *Needs:* §2.1, §2.2; IncompressibleFluids §1.1 and §6.1; GeometricMeasureTheory §6.2; PDE §1.6
 (the surface measure of a Lipschitz graph); Mathlib
@@ -894,9 +902,11 @@ A solution of §5.1 with σ = 0 satisfies on I:
   corner z_*);
 - the two-sided corner condition if moreover a(z) ≤ C dist(z, Z(t)) (CEG26, p. 8).
 
-*Needs:* §5.1, §5.2.
+*Needs:* §5.1, §5.2; Mathlib `Metric.infEDist`.
 
-- With Z(t) empty, dist(z, Z(t)) = +∞ and the degenerate condition is the classical one.
+- With Z(t) empty, dist(z, Z(t)) = +∞ and the degenerate condition is the classical one. Here dist
+  is the extended distance to a set, Mathlib's `Metric.infEDist`, which is +∞ at the empty set;
+  the real-valued `Metric.infDist` is 0 there.
 
 **Checks.**
 
@@ -917,7 +927,8 @@ A solution of §5.1 with σ = 0 satisfies on I:
 
 ### Dependencies
 
-- §1.1, §1.2 and §3.1 of this roadmap; IncompressibleFluids Conventions.
+- §1.1, §1.2 and §3.1 of this roadmap; IncompressibleFluids Conventions; Mathlib `Metric.infEDist`
+  (§5.3).
 
 ## Layer 6: steady free-surface flows
 
@@ -1182,12 +1193,15 @@ Blasius slip of §7.3 again.
 ## Downstream consumers
 
 These definitions are written for roadmaps on the results of the cited papers: water waves with
-corners and the Rayleigh–Taylor condition; large-amplitude, solitary and overhanging steady waves;
-the stationary Prandtl equations, separation and reversal, and the inviscid limit of stationary
-Navier–Stokes flows; generalized SQG equations and patches on the half-plane; gradient growth and
-twisting for two-dimensional Euler flows on domains; inviscid damping near monotone shears; weak
-solutions of three-dimensional Euler flows with vortex-sheet data; and the Stokes semigroup on L^∞_σ
-of nonsmooth domains.
+corners and the Rayleigh–Taylor condition (CEG26, Theorems 1.1–1.2); large-amplitude, solitary and
+overhanging steady waves (WW24, Theorems 5.1 and 5.6; DdPMW26, Theorem 1.1); the stationary Prandtl
+equations, separation and reversal (IM26b, Theorems 1.7–1.8), and the inviscid limit of stationary
+Navier–Stokes flows (IM26, Theorem 1.2); generalized SQG equations and patches on the half-plane
+(Zla25, Theorems 1.1 and 1.3); gradient growth and twisting for two-dimensional Euler flows on
+domains (Zla26, Theorem 1.1; DEJ24, Theorem A.3); inviscid damping near monotone shears (MZ24,
+Theorem 1.1); weak solutions of three-dimensional Euler flows with vortex-sheet data (EPP25,
+Theorem 1.4); and the Stokes semigroup on L^∞_σ of nonsmooth domains (GS26, Theorem 1.1 and
+Corollaries 1.5 and 1.7).
 
 ## Scope and ownership
 
@@ -1250,8 +1264,8 @@ Boundaries with other roadmaps:
   (written `𝓕⁻`), and `Real.Gamma` (§4.1). Mathlib's Fourier multipliers need a
   symbol of temperate growth, which |ξ|^(−2+2α) is not at 0, so the plane law is stated through
   the inverse transform of an integrable function.
-- `Metric.hausdorffDist` (§4.2, §6.4); `iteratedDeriv` and `HolderWith`, with
-  `AddCircle.fourierCoeff`, for the boundary norms of §4.2.
+- `Metric.hausdorffDist` (§4.2, §6.4); `Metric.infEDist` (§5.3); `iteratedDeriv` and
+  `HolderWith`, with `AddCircle.fourierCoeff`, for the boundary norms of §4.2.
 - `deriv`, `iteratedDeriv`, `ContDiff`, `ContDiffOn`, `Real.sqrt` (§7.1, §7.3).
 - `integral_mul_fderiv_eq_neg_fderiv_mul_of_integrable` (integration by parts, for the jump formulas
   of §3.2).
@@ -1275,7 +1289,9 @@ Boundaries with other roadmaps:
   `TauCeti.mem_graph_generator_stokesSemigroup_iff`,
   `TauCeti.mem_domain_stokesSemigroup_iff_forall_memSobolev` (§2.4).
 - Sobolev spaces and domains: `TauCeti.W1p0`, `Set.IsLipschitzDomain`,
-  `TauCeti.PDE.existsUnique_isWeakSolutionDirichlet` (§1.2, §1.3, §2.3).
+  `TauCeti.PDE.existsUnique_isWeakSolutionDirichlet` (§1.2, §1.3, §2.3);
+  `TauCeti.exists_isLipschitzDomainWith_of_isBounded_of_contDiff` (bounded C¹ domains are
+  Lipschitz domains, Conventions).
 - Closed forms and semigroups: `ContinuousLinearMap.closedFormOperator`,
   `ContinuousLinearMap.mem_graph_closedFormOperator_iff`,
   `ContinuousLinearMap.isSelfAdjoint_closedFormOperator`,
@@ -1297,7 +1313,8 @@ Boundaries with other roadmaps:
 - §1.2 (W^(1,p)_0 as the closure of test functions) for §1.3 and §2.4.
 - §1.6 (Lipschitz domains, the trace agreeing with restriction with kernel W^(1,p)_0, the extension
   operator) for §1.2 and §1.3, and the trace for the uniqueness remark and a Check of §2.3; the
-  surface measure of a Lipschitz graph over an open set for §3.2.
+  surface measure of a Lipschitz graph over an open set for §3.2; its local-graph description,
+  with C¹ graph functions, for the C¹ domains of the Conventions.
 - §4.2 (the weak Dirichlet problem) for the stream function of §2.3.
 
 ### From TauCetiRoadmap.EllipticSystemsAndElasticity
