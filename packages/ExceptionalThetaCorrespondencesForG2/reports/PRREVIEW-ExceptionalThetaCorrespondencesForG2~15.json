@@ -1,0 +1,17 @@
+{
+ "review": {
+  "status": "accepted",
+  "reviewer": "independent-review-PRREVIEW-ExceptionalThetaCorrespondencesForG2~15",
+  "head": "05a36275320d02c4edc2277eaad4f0cc5fe361e6",
+  "pr": 4856,
+  "folder": "ExceptionalThetaCorrespondencesForG2",
+  "date": "2026-12-15",
+  "findings": 0,
+  "blocking": 0,
+  "corrections": 0,
+  "format_notes": 4,
+  "notes": "incremental re-review of 0 changed lines since a2703e5; checked the pull request's title and description against this head (154 gap tokens dropped in 27 READMEs plus one untokened consumer, 51 README and 12 Lean files, pins, supplier units unchanged but one renumbering the description follows), the cited AutomorphicFormsOnReductiveGroups §2.18 (unchanged since a2703e5), the dependency check (0 problems), the automatic checks (all passed) and the elaboration of Suggested.lean (clean). No seeded-sample target lies in a changed passage. Four format notes carried.",
+  "text": "18e46d1cb2387afe",
+  "supplier_gaps": "add"
+ }
+}
