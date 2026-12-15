@@ -298,7 +298,7 @@ title = "Families of varieties of general type"
 year = 2023
 venue = "Cambridge Tracts in Mathematics 231, Cambridge University Press (2023)"
 locator_scheme = "theorem"
-locator = "1.38, p. 30; Definition 1.41, pp. 31-32; Definitions 2.1-2.3, p. 68; 2.18, p. 75; Definition 2.44, p. 92; Definition 3.1, p. 123; 3.26, pp. 132-133; Definition 3.40, p. 138; 4.20, p. 151; Definition-Lemma 4.24, p. 154; Definition 4.29, p. 156; Definition 4.78, p. 178; 6.10, pp. 226-227; 6.11 and 6.11.5, p. 227; Definition 6.19, p. 229; 6.20-6.21, pp. 229-230; 6.25-6.26 and Conjecture 6.27, p. 231; Definition 10.40, p. 371; Definitions 11.9-11.10, p. 404; Definition 11.11, p. 405"
+locator = "1.38, p. 30; Definition 1.41, pp. 31-32; Definitions 2.1-2.3, p. 68; 2.18, p. 75; Definition 2.44, p. 92; Definition 3.1, p. 123; 3.26, pp. 132-133; Definition 3.40, p. 138; 4.20, p. 151; Definition-Lemma 4.24, p. 154; Definition 4.29, p. 156; Definition 4.78, p. 178; 6.10, pp. 226-227; 6.11 and 6.11.5, p. 227; Definition 6.19, p. 229; 6.20-6.21, pp. 229-230; 6.25-6.26 and Conjecture 6.27, p. 231; Definition 10.40, p. 371; Definitions 11.9-11.10, p. 404; Definition 11.11, p. 405; 11.34, p. 411"
 url = "https://web.math.princeton.edu/~kollar/FromMyHomePage/modbook.pdf"
 fetched_from = "https://web.math.princeton.edu/~kollar/FromMyHomePage/modbook.pdf"
 fetched_at = "2026-12-15T06:13:25Z"
@@ -307,7 +307,7 @@ licence_class = "author-page"
 status = "certified"
 accessed = "2026-12-15"
 version_note = "author-page draft dated 30 August 2021; numbering and pages of the draft, which may differ from the 2023 book; Definition 2.1 lists properness both for locally stable pairs (2.1.1) and among the extra conditions for stable pairs (2.1.4), and the design asks it of stable pairs only (9.2)"
-cited_for = ["demi-normal schemes and slc pairs", "Mumford divisors", "divisorial subschemes, relative Cartier, relative generically Cartier and relative Mumford divisors", "stable pairs and locally stable and stable families over regular curves, reduced bases and arbitrary bases", "Kollár's condition on reflexive powers and KSB-stable families", "flat families of divisorial sheaves", "standard and major coefficient sets", "properties of a good moduli theory", "nodes", "Du Val surface singularities as canonical surface singularities", "moduli pseudo-functors of stable pairs with fixed volume"]
+cited_for = ["demi-normal schemes and slc pairs", "Mumford divisors", "divisorial subschemes, relative Cartier, relative generically Cartier and relative Mumford divisors", "stable pairs and locally stable and stable families over regular curves, reduced bases and arbitrary bases", "Kollár's condition on reflexive powers and KSB-stable families", "flat families of divisorial sheaves", "standard and major coefficient sets", "properties of a good moduli theory", "nodes", "Du Val surface singularities as canonical surface singularities", "moduli pseudo-functors of stable pairs with fixed volume", "R-Cartier Mumford divisors on reduced (S2) schemes"]
 
 [[source]]
 id = "LM22"
