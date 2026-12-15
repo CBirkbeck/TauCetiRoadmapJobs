@@ -1,0 +1,31 @@
+{
+ "review": {
+  "status": "accepted",
+  "reviewer": "independent-review-PRREVIEW-ClassicalSerreModularity~12",
+  "head": "c60dbbb4226b6e6393b061b16e736719bb8aaf02",
+  "pr": 4629,
+  "folder": "ClassicalSerreModularity",
+  "date": "2026-12-15",
+  "findings": 0,
+  "blocking": 0,
+  "corrections": 2,
+  "format_notes": 0,
+  "notes": "incremental re-review of 0 changed lines since 0c812c7. Checked: the pull request's title and description against the head and the folder's change against the merge base 72435ad (entry R27.1 -> 4, R33.1 -> 3 true; the general sentence on single-section citations does not hold for eight layer citations in Scope and ownership: C01); the carried small correction on [SW01] Lemma 2.2 (C02, untouched text); Lemma 8.2 Checks recomputed (409 mod 8, 3, 5); supplier section headings of R33.1.1 and R33.1.3 resolved on main at 05d124a; automatic checks all pass; depcheck 0 problems; Suggested.lean elaborates with two sorry warnings only.",
+  "text": "69ed7a429cce50d2",
+  "supplier_gaps": "add",
+  "carried": {
+   "from": "c60dbbb4226b6e6393b061b16e736719bb8aaf02",
+   "head": "5388ce72059587daf7503a6e17b9b0ce9dace0e2",
+   "findings": 2,
+   "lines": 2,
+   "folders": [
+    "ClassicalSerreModularity"
+   ],
+   "corrections": true
+  },
+  "rewrote": {
+   "from": "b179eea2d32a4072",
+   "to": "69ed7a429cce50d2"
+  }
+ }
+}
