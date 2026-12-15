@@ -1,0 +1,17 @@
+{
+ "review": {
+  "status": "accepted",
+  "reviewer": "independent-review-PRREVIEW-KontorovichLebedevTransform~2",
+  "head": "e48f1690316f72944af92b18bccdc13b629c806b",
+  "pr": 6135,
+  "folder": "KontorovichLebedevTransform",
+  "date": "2026-12-15",
+  "findings": 0,
+  "blocking": 0,
+  "corrections": 1,
+  "format_notes": 0,
+  "notes": "incremental re-review of 68 changed lines since 307fe63. R01 repaired (8.1 inversion now 0 < nu < 1/2 in README and Lean), N01 and N02 repaired. Recomputed the two new Checks of 8.1 (closed form at x = 1e-2, 1e-3, 1e-4; L_{1/4,1} norms at four eps) and the route's kernel bound and masses; found that at nu = 0 the norm limit fails for p = 1 only (C01, wording). Opened TauCeti.lintegral_Lp_lintegral_le and MaximalFunction.lean at the pin, SpecialFunctionsBessel 2.2 on main, MehlerFockAndOtherIndexTransforms at its open head. Dependency check 0 problems; Suggested.lean elaborates with 22 sorry warnings only; automatic checks: one form hit set aside as a false positive. Sample locators in changed passages: Yakubovich p. 178 not readable (under Not verifiable).",
+  "text": "a36760980212a4bd",
+  "supplier_gaps": "add"
+ }
+}
