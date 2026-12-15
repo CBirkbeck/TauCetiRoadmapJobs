@@ -1,0 +1,17 @@
+{
+ "review": {
+  "status": "needs_changes",
+  "reviewer": "independent-review-PRREVIEW-StochasticCalculus~9",
+  "head": "579fa0f842f02f6744b43589700da7641564a24d",
+  "pr": 6410,
+  "folder": "StochasticCalculus",
+  "date": "2026-12-15",
+  "findings": 2,
+  "blocking": 2,
+  "corrections": 3,
+  "format_notes": 2,
+  "notes": "review of the change against main: 1448 changed lines since a253abd. Checked: every added or changed passage of README.md against the cited targets of GeneralTheoryOfProcesses and SemimartingaleIntegration at this head (76 citation rows), the pinned Mathlib and Tau Ceti declarations and modules the change names, the record against the merge base (no layer or section id removed or retitled), the pull request's text, the dependency check (0 problems, no UPWARD or CYCLE), elaboration of Suggested.lean (40 sorry warnings only) and a one-tactic probe (none of 40 closes). Findings: R01 (P2) the exhaustion of jumps in 2.5 is misstated (accessible, not predictable, times; refuted by the two-outcome example of 0.5); R02 (P2) the new target of 2.2 'a local martingale of class DL is a martingale' lacks adaptedness (null-set instance). Sampled targets 3.3 and 4.1-4.4 fall in changed text and were checked through their supplier citations; their printed sources (Karatzas-Shreve, Revuz-Yor, Protter) are uncertified and not verifiable. Automatic checks: one identifier hit and two citation leads set aside as false positives.",
+  "text": "4bb6275e54db8e6a",
+  "supplier_gaps": "add"
+ }
+}
