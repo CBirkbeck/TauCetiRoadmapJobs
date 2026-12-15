@@ -1,0 +1,17 @@
+{
+ "review": {
+  "status": "needs_changes",
+  "reviewer": "independent-review-PRREVIEW-DistinguishedObjectsAndQuasiHopfIntegrals~2",
+  "head": "44006b4df641bdf82b7d42921c92f0dbe37e3316",
+  "pr": 6418,
+  "folder": "DistinguishedObjectsAndQuasiHopfIntegrals",
+  "date": "2026-12-15",
+  "findings": 2,
+  "blocking": 2,
+  "corrections": 6,
+  "format_notes": 3,
+  "notes": "incremental re-review of 0 changed lines since 5f1fd72. Both previous findings checked against this head and not repaired: no Suggested.lean in the folder (R01), projective-unit semisimplicity step still unowned (R02). The two statements of R01 re-elaborated at the pins (sorry the only warning); FiniteTensorAndExactModuleCategories §0.2 reread at this head; adversarial rows recomputed for §§2.3, 4.1, 4.2 (k[C_2], Sweedler H4); dependency check 0 problems; automatic checks: one failure, the missing Suggested.lean; files changed outside the folder are the pull request's own folders; title and description read against the head. Seeded sample: no passage changed, locators stand as in the previous review.",
+  "text": "5b23b0af80caa6c5",
+  "supplier_gaps": "add"
+ }
+}
