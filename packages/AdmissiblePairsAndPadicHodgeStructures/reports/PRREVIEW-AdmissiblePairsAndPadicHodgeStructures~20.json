@@ -1,0 +1,27 @@
+{
+ "review": {
+  "status": "accepted",
+  "reviewer": "independent-review-PRREVIEW-AdmissiblePairsAndPadicHodgeStructures~20",
+  "head": "37ab8307fed65147489f64f8bac53a1992203f34",
+  "pr": 4629,
+  "folder": "AdmissiblePairsAndPadicHodgeStructures",
+  "date": "2026-12-15",
+  "findings": 0,
+  "blocking": 0,
+  "corrections": 1,
+  "format_notes": 2,
+  "notes": "incremental re-review of 88 changed lines since 58e8cbd: the seven closed supplier gaps checked one by one (ReductiveGroups 3.6 and 3A.8, PadicHodgeTheory 4.7, AInfCohomology AI.2.1-AI.2.3 and VectorBundlesAndIsocrystals 4.2 opened and compared with their uses; the new statement and route of 2.7, the narrowed B_dR claim of 4.2 and the two hypotheses computed on instances); sampled targets 1.1, 2.7 and 6.4 checked against HKI, HKII and Liu-Zhu; title and full description read against the head; automatic checks all passed, dependency check 0 problems, Suggested.lean elaborates with no output",
+  "text": "e0b1cc329ca1fc81",
+  "supplier_gaps": "add",
+  "carried": {
+   "from": "37ab8307fed65147489f64f8bac53a1992203f34",
+   "head": "b02b7ee56db708c9e1be9f701c98cb8bc01afd92",
+   "findings": 1,
+   "lines": 2,
+   "folders": [
+    "AdmissiblePairsAndPadicHodgeStructures"
+   ],
+   "corrections": true
+  }
+ }
+}
