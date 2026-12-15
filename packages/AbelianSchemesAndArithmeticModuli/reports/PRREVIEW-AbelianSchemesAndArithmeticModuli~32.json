@@ -1,0 +1,28 @@
+{
+ "review": {
+  "status": "accepted",
+  "reviewer": "independent-review-PRREVIEW-AbelianSchemesAndArithmeticModuli~32",
+  "head": "87e22a882b013608439b83c30ce4d62e3d260e20",
+  "pr": 6292,
+  "folder": "AbelianSchemesAndArithmeticModuli",
+  "date": "2026-12-15",
+  "findings": 0,
+  "blocking": 0,
+  "corrections": 2,
+  "format_notes": 3,
+  "notes": "review of the change against main: 1209 changed lines since c50442c. Layer A7 (A7.1-A7.9) read in full: every Check recomputed, sign conventions traced through A5.2, A5.3 and the pinned Tau Ceti positivity convention, 14 Deligne and Lan locators read in the sources, 12 Tau Ceti declarations opened at the pin, 16 supplier citations resolved on main. Earlier additions (A0.4, A1.6a, A4.5, A4.12, A4.CR.7.2, A6.25, A6.41-A6.43) read against the head; sample targets in changed text checked (A4.CR.7.2, isotriviality over normal bases). Previous C01 repaired; N01-N03 carried. Automatic checks all passed; depcheck 33 roadmaps, 132 edges, 0 problems, and no section-level cycle through the new supplier GroupSchemesOverABase by hand; Suggested.lean elaborates with sorry warnings only. Two small corrections (unused locally Noetherian hypothesis in A7.2 and A7.8; description does not name the new supplier) and three format notes, none blocking.",
+  "text": "03a58469fff2db7c",
+  "supplier_gaps": "add",
+  "carried": {
+   "from": "87e22a882b013608439b83c30ce4d62e3d260e20",
+   "head": "559db080a614aad44b0a03cf766637a4d06ef1d0",
+   "findings": 2,
+   "lines": 6,
+   "folders": [
+    "AbelianSchemesAndArithmeticModuli"
+   ],
+   "corrections": true,
+   "onto": "ac3193e14b0a5d216b7ad21bde4f0ecb5f5b54c5"
+  }
+ }
+}
