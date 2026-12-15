@@ -1,0 +1,17 @@
+{
+ "review": {
+  "status": "accepted",
+  "reviewer": "independent-review-PRREVIEW-TimeFrequencyAnalysis~3",
+  "head": "0d27b7e2027db1ecb92998e0eaef8b2708cd7251",
+  "pr": 6428,
+  "folder": "TimeFrequencyAnalysis",
+  "date": "2026-12-15",
+  "findings": 0,
+  "blocking": 0,
+  "corrections": 3,
+  "format_notes": 2,
+  "notes": "review of the change against main: 998 changed lines since fd1d552. Checked: every statement of Layers 2-5 and the rewritten Suggested.lean recomputed (signs, normalisations, degenerate cases) with an adversarial table of values; the merge-base README compared with the head (Layer 1 and its four sections kept); 36 source locators of the seeded sample and the changed sections read in five arXiv texts (Groechenig 2001 paywalled, untouched text); 13 library declarations opened at the pin; 5 cross-roadmap citations resolved; dependency check 0 problems; Suggested.lean elaborates with sorry as the only warning; one-tactic probe closes none of the 22 theorems; automatic checks all passed. Three small corrections (description omits the removed Lean declarations; metadata.toml conflict with another open pull request; an unused hypothesis in window_bounds) and two format notes.",
+  "text": "268a843462a6a57d",
+  "supplier_gaps": "add"
+ }
+}
