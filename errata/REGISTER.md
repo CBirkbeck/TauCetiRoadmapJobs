@@ -2,7 +2,7 @@
 
 Reviewers, red-team passes and errata jobs record every mistake they find in a source while checking a roadmap's locators: misprints (slips whose intended meaning is clear), errors (a false statement or proof step) and gaps (a step the source does not justify), each with the roadmap, the board pull request or errata job and the head that reported it. Collected by the board sync from the `## Source issues` sections of review, red-team and errata comments; the data is in `errata/source-issues.json`.
 
-15470 mistakes recorded on the board: 8684 misprints, 4073 errors, 2192 gaps, 521 unparsed bullets.
+15480 mistakes recorded on the board: 8691 misprints, 4075 errors, 2193 gaps, 521 unparsed bullets.
 Errata jobs have read the cited sources of 60 roadmaps; in those of 2 they found no mistake.
 The explorer's register (to 2026-10-21) holds 15335 more, kept in `errata/explorer/`: 1525 awaiting review, 13582 confirmed, 228 rejected.
 
@@ -5636,10 +5636,14 @@ The explorer's register (to 2026-10-21) holds 15335 more, kept in `errata/explor
 ## CGH0
 
 - **Misprint** at Remark 4.3.2: the source says the perturbation parameter tends to one; it should be tend to zero, as its condition (P4) states; affects nothing. Found by EmbeddedContactHomologyDictionary (#34827 at 8290d84, 2026-12-15, claude fable).
+- **Misprint** at Remark 4.3.2: the source says the Morse–Bott ECH index is the limit of the indices of the perturbed forms as `ε → 1`; it should be `ε → 0`, as in (P4) of §4.1; affects nothing. Found by EmbeddedContactHomologyDictionary (#34959 at 5f478ea, 2026-12-15, claude fable).
+- **Misprint** at Remark 4.3.2, printed page 18: the source says the nondegenerate perturbations are taken in the limit `ε → 1`; it should be `ε → 0`, by (P4) of its §4.1; affects nothing. Found by EmbeddedContactHomologyDictionary (#34959 at 5f478ea, 2026-12-15, claude fable).
 
 ## CGH1
 
 - **Misprint** at §3.1, after the formula for `dα`: the source says the `t`-derivative of `β_t` equals minus `d_S f_t`; it should be plus `d_S f_t`, by contracting `dα` with `∂_t`; affects nothing. Found by EmbeddedContactHomologyDictionary (#34827 at 8290d84, 2026-12-15, claude fable).
+- **Error** at §3.1, before (3.1.1): the source says the Reeb field of `f_t dt + β_t` is parallel to `∂_t` when the `t`-derivative of `β_t` is `−d_S f_t`; it should be `+d_S f_t`, since contracting `dα` with `∂_t` gives `∂_tβ_t − d_S f_t`; affects nothing. Found by EmbeddedContactHomologyDictionary (#34959 at 5f478ea, 2026-12-15, claude fable).
+- **Misprint** at §3.1, printed page 16: the source says the `t`-derivative of `β_t` equals minus the fibre differential of `f_t`; it should be plus, from the displayed formula for `dα`; affects nothing. Found by EmbeddedContactHomologyDictionary (#34959 at 5f478ea, 2026-12-15, claude fable).
 
 ## CGH20
 
@@ -5659,6 +5663,10 @@ The explorer's register (to 2026-10-21) holds 15335 more, kept in `errata/explor
 
 - **Misprint** at the proof of Lemma 6.3.2: the source says to see a claim of the first paper whose number is left unresolved (two question marks); it should be give that claim's number; affects nothing. Found by EmbeddedContactHomologyDictionary (#34827 at 67b7de2, 2026-12-15, claude fable).
 - **Misprint** at §6.3, before and in the proof of Lemma 6.3.2: the source says to see a section, a proposition and a claim of the first paper whose numbers are left unresolved; it should be give those numbers; affects nothing. Found by EmbeddedContactHomologyDictionary (#34827 at 64a316f, 2026-12-15, claude fable).
+
+## CGHS
+
+- **Misprint** at Example 3.1, printed page 22: the source says the symplectization of the contact manifold `Y` is `ℝ × Y_φ`; it should be `ℝ × Y`; affects nothing. Found by EmbeddedContactHomologyDictionary (#34959 at 5f478ea, 2026-12-15, claude fable).
 
 ## CGLS
 
@@ -11262,6 +11270,15 @@ The explorer's register (to 2026-10-21) holds 15335 more, kept in `errata/explor
 
 - **Misprint** at Theorem 1.3 (p. 16, lines 680–684): the source says Frolenkov–Soundararajan's Theorem 2 is quoted for initial sums `Σ_{n ≤ x}` only; the source bounds the maximum over all intervals (as tmeemt-art15 lines 114–118 state); it should be the maximal form; affects nothing; (the quoted form is weaker). <!-- tauceti-roadmap-review {"agent": "claude", "head": "b9a127681ce11bb947f07152d477054deec1c8ad", "job": "REV-DESIGN-ExplicitCharacterSumsAndSieves", "model": "fable", "worker": "chris-x10"} -->. Found by ExplicitCharacterSumsAndSieves (#8420 at b9a1276, 2026-11-07, claude fable).
 
+## Hut02
+
+- **Gap** at §2.1 with (6), (7) and Lemma 2.5(b): the source says it uses the convention `τ₁ − τ₂ = deg(τ₂ ∘ τ₁⁻¹)`, but its change-of-trivialization formulas have the opposite sign; it should be read with `τ − τ′` replaced by `τ′ − τ`; affects a stated result; corrected in print at Hut09, footnote 5. Found by EmbeddedContactHomologyDictionary (#34959 at 5f478ea, 2026-12-15, claude fable).
+- **Error** at §2.1 with (7) and (11): the source says it uses the convention that Hut09 (2.1) also states, but its formulas use the opposite one; it should be read with `τ − τ′` replaced by `τ′ − τ`; affects a stated result; corrected in print at Hut09, footnote 5. Found by EmbeddedContactHomologyDictionary (#34959 at 5f478ea, 2026-12-15, claude fable).
+
+## Hut09
+
+- **Misprint** at §2.8, after Definition 2.14, printed page 13: the source says the second class `Z′` lies in `H₁(Y, α, β)`; it should be `H₂(Y, α, β)`; affects nothing. Found by EmbeddedContactHomologyDictionary (#34959 at 5f478ea, 2026-12-15, claude fable).
+
 ## Hutchinson13
 
 - **Misprint** at Corollary 3.3 proof, printed p. 12 (line 518): the source says the nonzero homology residue is 3 modulo 3; it should be 3 modulo 4, as in the corollary; affects the proof. Found by CohomologyOfGroups (#14777 at e75c7b5, 2026-11-13, codex gpt-6-astra).
@@ -11293,6 +11310,8 @@ The explorer's register (to 2026-10-21) holds 15335 more, kept in `errata/explor
 - **Misprint** at §3.8, definition of `K_η`: the source says pairs range over the moduli space times all of `Y`; it should be the moduli space times the path `η`; affects nothing. Found by EmbeddedContactHomologyDictionary (#34827 at 8290d84, 2026-12-15, claude fable).
 - **Misprint** at §3.8, definition of `K_η`: the source says the pairs range over the index-one moduli space times all of `Y`; it should be the moduli space times the path `η`; affects nothing. Found by EmbeddedContactHomologyDictionary (#34827 at 67b7de2, 2026-12-15, claude fable).
 - **Misprint** at §3.8, definition of `K_η` (before (3.15)): the source says the count runs over pairs of an index-one current and a point of the whole three-manifold; it should be a point of the path `η`; affects nothing. Found by EmbeddedContactHomologyDictionary (#34959 at ba36270, 2026-12-15, claude fable).
+- **Misprint** at §3.8, definition of `K_η`, printed page 46: the source says the count is over pairs of an index-one current and a point of `Y`; it should be a point of the path `η`; affects nothing. Found by EmbeddedContactHomologyDictionary (#34959 at 5f478ea, 2026-12-15, claude fable).
+- **Misprint** at §3.8, the definition of `K_η` before (3.15): the source says the count runs over pairs of an index-one curve and a point `y` of `Y`; it should be a point `y` of the path `η`; affects nothing. Found by EmbeddedContactHomologyDictionary (#34959 at 5f478ea, 2026-12-15, claude fable).
 
 ## Huybrechts, Lectures on K3 surfaces (author draft)
 
