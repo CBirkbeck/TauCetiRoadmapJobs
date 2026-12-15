@@ -1,0 +1,17 @@
+{
+ "review": {
+  "status": "accepted",
+  "reviewer": "independent-review-PRREVIEW-ClassicalErgodicTheory~13",
+  "head": "642a7b0fa4d38ffb79e63b1ea85e64325cbcd99a",
+  "pr": 6303,
+  "folder": "ClassicalErgodicTheory",
+  "date": "2026-12-15",
+  "findings": 0,
+  "blocking": 0,
+  "corrections": 0,
+  "format_notes": 0,
+  "notes": "incremental re-review of 36 changed lines since 98088af; the pull request's title and description checked against this head. Checked: the previous small correction C01 (repaired); the six new source locators against the texts (BeiglbockBergelsonFish2010 equations (1)-(4) and Remark 1.1, Bergelson2006 Definition 5.4, printed pages read from the texts); the new sentences of sections 8.7-8.9 by computation; three library declarations at the pins; four cross-roadmap citations of the changed sections; of the seeded sample, 2.5a lies in the change, the other targets are untouched. Automatic checks all pass; depcheck 0 problems; Suggested.lean elaborates with 39 sorry warnings and nothing else. Title and description agree with the head for this folder.",
+  "text": "f2a90bf1e68518c2",
+  "supplier_gaps": "add"
+ }
+}
