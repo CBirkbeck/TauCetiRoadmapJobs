@@ -1,0 +1,28 @@
+{
+ "review": {
+  "status": "accepted",
+  "reviewer": "independent-review-PRREVIEW-SubadditiveAndMultiplicativeErgodicTheorems~8",
+  "head": "1b6386334cc377dbf95ead04ab8b7692b67e3c34",
+  "pr": 6303,
+  "folder": "SubadditiveAndMultiplicativeErgodicTheorems",
+  "date": "2026-12-15",
+  "findings": 0,
+  "blocking": 0,
+  "corrections": 4,
+  "format_notes": 0,
+  "notes": "review of the change against main: 889 changed lines since c5d46a6. Checked: the previous review's findings (R01 repaired, R02 deferred as D01 and settled in this folder, C01 partly, C02 and C04 repaired, C05 untouched text); the 11 new sections, the changed 4.1 and Conventions, the new supplier contracts and the Suggested.lean switch to TauCeti.cocycle, with 34 rows of computed instances; 19 source locators read in Avila, Zhang and Spatzier-Vinhage; 8 supplier citations of changed sections, all found and stating what is used; library names at the pins; the pull request text. Sampled sections whose locators go to Viana, Barreira, Durrett, Kallenberg and Benoist-Quint are untouched and not verifiable. Automatic checks all passed; elaboration 32 sorry warnings and no error; depcheck 27 roadmaps, 115 edges, 0 problems. Four small corrections (one on untouched text), no format note.",
+  "text": "d76e4f8470d8c14e",
+  "supplier_gaps": "add",
+  "carried": {
+   "from": "1b6386334cc377dbf95ead04ab8b7692b67e3c34",
+   "head": "baa145d2eb512c94127bed48b08a0ce8db922b54",
+   "findings": 3,
+   "lines": 38,
+   "folders": [
+    "SubadditiveAndMultiplicativeErgodicTheorems"
+   ],
+   "corrections": true,
+   "onto": "7c7e5212bec42b66844071159167c286081e5268"
+  }
+ }
+}
