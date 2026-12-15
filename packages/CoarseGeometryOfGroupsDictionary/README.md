@@ -255,8 +255,9 @@ is finite. Both are infinite otherwise, and `ENat.card` is then `⊤`. *Needs:* 
 API, proved here:
 
 - `e_S(G) = 0` if and only if `G` is finite. For finite `G` the set of ends is empty by Mathlib's
-  instance `SimpleGraph.instIsEmptyElemForallObjOppositeFinsetComponentComplFunctorEndOfFinite`.
-  For infinite `G` the Cayley graph is connected and locally finite
+  unnamed instance `[Finite V] : IsEmpty G.end` in
+  `Combinatorics/SimpleGraph/Ends/Properties.lean`. For infinite `G` the Cayley graph is connected
+  and locally finite
   (`TauCeti.fintypeNeighborSetMulCayley`), so `SimpleGraph.nonempty_ends_of_infinite` applies.
   Both Mathlib facts are stated for vertex types in `Type`.
 
@@ -337,9 +338,12 @@ Let a group `G` act on a pseudometric space `X`. The action is *metrically prope
 *geometric* (`IsGeometricAction G X`) if `X` is nonempty and the action is isometric (Mathlib
 `IsIsometricSMul G X`), metrically proper and cobounded (2.1) (DK18, §5.6, the definition of metric
 properness for discrete groups, Definition 5.68, Exercise 5.41 and Example 5.42). DK18's
-Definition 5.68 says "properly discontinuous"; Example 5.42 shows that on spaces that are not
-proper this differs from metric properness, and metric properness is what the papers use.
-*Needs:* 2.1; Mathlib `IsIsometricSMul`, `ProperlyDiscontinuousSMul`, `ProperSpace`.
+Definition 5.68 says "properly discontinuous", and so does Sta24, §1, on locally compact CAT(0)
+spaces, which are complete by its §2.3 and geodesic, hence proper by the Hopf–Rinow theorem. On
+proper spaces the two notions agree (below). On spaces that are not proper they differ (DK18,
+Example 5.42), and this roadmap takes metric properness, under which no infinite group acts
+geometrically on a bounded space. *Needs:* 2.1; Mathlib `IsIsometricSMul`,
+`ProperlyDiscontinuousSMul`, `ProperSpace`.
 
 API, proved here:
 
@@ -422,8 +426,9 @@ API, proved here:
   11.23). If the inequality holds with constant `δ` for one base point `p` and all `x, y, z`, then
   `X` is `2δ`-hyperbolic. Route: the four-point form at
   base `p` reads `(x|y)_p + (z|w)_p ≥ min((x|z)_p + (y|w)_p, (y|z)_p + (x|w)_p) − 2δ`. Bound
-  `(x|y)_p` and `(z|w)_p` from below by the inequality at `p` through `z` and through `w`, and split
-  into cases according to which of `(x|z)_p, (y|w)_p, (y|z)_p, (x|w)_p` is smallest.
+  `(x|y)_p` from below by the inequality at `p` through `z` or `w`, and `(z|w)_p` through `x` or
+  `y`, according to which of `(x|z)_p, (y|w)_p, (y|z)_p, (x|w)_p` is largest. If `(x|z)_p` is,
+  then `(x|y)_p ≥ (y|z)_p − δ` and `(z|w)_p ≥ (x|w)_p − δ`; the other three cases are symmetric.
 - `δ`-hyperbolicity is monotone in `δ`, passes to subspaces and is invariant under isometries.
   Multiplying the metric by `a > 0` turns `δ` into `aδ`. A nonempty `δ`-hyperbolic space has
   `δ ≥ 0`. A `δ`-hyperbolic space satisfies
@@ -443,8 +448,8 @@ API, proved here:
 - In Mathlib's `UpperHalfPlane`, the ideal triangle with vertices `−1`, `1`, `∞` has the point
   `1 + 2i` of its side `Re z = 1` at distance `arsinh 1 = log(1 + √2)` from both other sides. From
   `UpperHalfPlane.cosh_dist`, `cosh d(1 + 2i, −1 + ti) = t/4 + 2/t`, with minimum `√2` at
-  `t = 2√2`. Along that side, the larger of `arsinh(2/y)` (to `Re z = −1`) and `arsinh(y/2)` (to
-  the unit semicircle) is smallest at `y = 2`. DK18, Proposition 4.67, shows that every geodesic
+  `t = 2√2`. Along that side, the smaller of `arsinh(2/y)` (to `Re z = −1`) and `arsinh(y/2)` (to
+  the unit semicircle) is largest at `y = 2`. DK18, Proposition 4.67, shows that every geodesic
   triangle of the hyperbolic plane is `arccosh √2 = log(1 + √2)`-slim, so that constant is the best
   one. In `TauCeti.PoincareDisc` the constant is `½·log(1 + √2)`.
 
@@ -668,7 +673,9 @@ hyperbolic spaces (DK18, Theorem 11.104, cited in 3.2). *Needs:* 3.2, 4.1, 1.4.
 Cited, not proved here: for two such generating sets, the identity of `G` extends to a
 `G`-equivariant homeomorphism of boundaries (DK18, Theorem 11.108 and §11.15). For a nonelementary
 hyperbolic group, the action on the boundary is a uniform convergence action (DK18, Definition
-11.131 and Corollary 11.133).
+11.131 and Corollary 11.133). Uniform is meant in DK18's sense: the quotient of the space of
+distinct triples by `G` is compact. BV25's "uniform", recorded in 5.4, means that every point is
+conical.
 
 **Checks.**
 
@@ -713,10 +720,11 @@ API, proved here:
 
 - *Convergence property* (`HasConvergenceProperty.isConvergenceAction`). For compact Hausdorff
   `Y`, the convergence property implies that the action is a convergence action (Bow99, Lemma
-  1.2). Take nets of triples in a compact set of distinct triples whose images
-  under distinct group elements stay in another such set. Pass to a collapsing subset for a pair
-  `(a, b)`. Two coordinates of the limit triple avoid `a`, so their images converge to `b`, and the
-  limit of the image triples is not a triple of distinct points.
+  1.2). This holds for every action of `G` on `Y`, by homeomorphisms or not: the route uses only
+  that `Y` is compact Hausdorff, hence regular. Take nets of triples in a compact set of distinct
+  triples whose images under distinct group elements stay in another such set. Pass to a
+  collapsing subset for a pair `(a, b)`. Two coordinates of the limit triple avoid `a`, so their
+  images converge to `b`, and the limit of the image triples is not a triple of distinct points.
 - Being a convergence action passes to subgroups and is invariant under equivariant
   homeomorphisms. The limit set is `G`-invariant. It is empty when `G` is finite and `Y` is T1.
 - *Closed limit sets* (`HasConvergenceProperty.isClosed_limitSet`). If `Y` is compact Hausdorff
@@ -1178,8 +1186,8 @@ Not treated here:
   `Combinatorics/SimpleGraph/Paths.lean`: `SimpleGraph.Walk.IsCycle`;
   `Combinatorics/SimpleGraph/Ends/Defs.lean`: `SimpleGraph.ComponentCompl`, `SimpleGraph.end`;
   `Combinatorics/SimpleGraph/Ends/Properties.lean`: `SimpleGraph.nonempty_ends_of_infinite` and
-  the instance `SimpleGraph.instIsEmptyElemForallObjOppositeFinsetComponentComplFunctorEndOfFinite`
-  (a graph on a finite vertex type has no ends), both for vertex types in `Type`;
+  the unnamed instance `[Finite V] : IsEmpty G.end` (a graph on a finite vertex type has no ends),
+  both for vertex types in `Type`;
   `Combinatorics/SimpleGraph/Finite.lean`: `SimpleGraph.LocallyFinite`;
   `SetTheory/Cardinal/Finite.lean`: `ENat.card`.
 - `Topology/Algebra/ConstMulAction.lean`: `ProperlyDiscontinuousSMul`, `ContinuousConstSMul`,

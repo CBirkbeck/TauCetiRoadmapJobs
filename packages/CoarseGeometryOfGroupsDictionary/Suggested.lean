@@ -35,7 +35,8 @@ The headline theorems stated here are:
 * README 4.2: in a `K`-quasiconvex subgroup `H`, every `h` is a product of at most `|h|_P`
   elements of `H` of `P`-length at most `2K + 1`;
 * README 5.1: on a compact Hausdorff space, Bowditch's convergence property implies that the
-  action on distinct triples is properly discontinuous, and that the limit set is closed;
+  action on distinct triples is properly discontinuous, and, for an action by homeomorphisms,
+  that the limit set is closed;
 * README 5.3: if the stabiliser of a point is infinite and acts properly discontinuously on the
   complement of the point, it contains no loxodromic element.
 
@@ -94,7 +95,8 @@ def IsMetricallyProperAction (G X : Type*) [SMul G X] [PseudoMetricSpace X] : Pr
 
 /-- 2.2 An action of `G` on a pseudometric space `X` is *geometric* if `X` is nonempty and the
 action is isometric, metrically proper and cobounded (DK18, Definition 5.68, with metric
-properness in place of proper discontinuity, as its Example 5.42 requires). -/
+properness in place of proper discontinuity; the two differ on spaces that are not proper, by its
+Example 5.42). -/
 def IsGeometricAction (G X : Type*) [SMul G X] [PseudoMetricSpace X] : Prop :=
   Nonempty X ∧ IsIsometricSMul G X ∧ IsMetricallyProperAction G X ∧ IsCoboundedAction G X
 
@@ -189,15 +191,17 @@ def HasConvergenceProperty (G Y : Type*) [Group G] [MulAction G Y] [TopologicalS
 def limitSet (G Y : Type*) [Group G] [MulAction G Y] [TopologicalSpace Y] : Set Y :=
   {x | ∃ y : Y, AccPt x (𝓟 (MulAction.orbit G y))}
 
-/-- 5.1 On a compact Hausdorff space, the convergence property makes an action by homeomorphisms
-a convergence action (Bow99, Lemma 1.2). -/
+/-- 5.1 On a compact Hausdorff space, the convergence property makes an action a convergence
+action (Bow99, Lemma 1.2, for actions by homeomorphisms). The maps `y ↦ γ • y` need not be
+continuous: the proof uses only that `Y` is compact Hausdorff, hence regular. -/
 theorem HasConvergenceProperty.isConvergenceAction {G Y : Type*} [Group G] [TopologicalSpace Y]
-    [CompactSpace Y] [T2Space Y] [MulAction G Y] [ContinuousConstSMul G Y]
+    [CompactSpace Y] [T2Space Y] [MulAction G Y]
     (h : HasConvergenceProperty G Y) : IsConvergenceAction G Y := sorry
 
 /-- 5.1 On a compact Hausdorff space, the limit set of an action by homeomorphisms with the
-convergence property is closed: it is the closure of the set of points `b` for which some
-infinite subset of `G` is collapsing for a pair `(a, b)`. -/
+convergence property is closed. When `Y` has at least three points, it is the closure of the set
+of points `b` for which some infinite subset of `G` is collapsing for a pair `(a, b)`; with at most
+two points `Y` is discrete and the limit set is empty. -/
 theorem HasConvergenceProperty.isClosed_limitSet {G Y : Type*} [Group G] [TopologicalSpace Y]
     [CompactSpace Y] [T2Space Y] [MulAction G Y] [ContinuousConstSMul G Y]
     (h : HasConvergenceProperty G Y) : IsClosed (limitSet G Y) := sorry
