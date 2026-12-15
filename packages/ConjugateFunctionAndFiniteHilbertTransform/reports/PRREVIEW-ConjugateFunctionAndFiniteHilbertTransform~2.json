@@ -1,0 +1,17 @@
+{
+ "review": {
+  "status": "accepted",
+  "reviewer": "independent-review-PRREVIEW-ConjugateFunctionAndFiniteHilbertTransform~2",
+  "head": "3a928782c8a883758af8c6ea5c62daf0345623ff",
+  "pr": 6095,
+  "folder": "ConjugateFunctionAndFiniteHilbertTransform",
+  "date": "2026-12-15",
+  "findings": 0,
+  "blocking": 0,
+  "corrections": 1,
+  "format_notes": 1,
+  "notes": "incremental re-review of 99 changed lines since 5bb1496: the four earlier remarks (C01-C03, N01) are repaired; the three theorems promoted to Suggested.lean (sharpness on the circle, inversion, Lp convergence of symmetric partial sums) were computed on instances and compared with the README; the five supplier citations of section 1.3 were resolved on main; Suggested.lean elaborates with 29 sorry warnings only; one-tactic probe closes none of the new theorems; automatic checks all pass; dependency check 0 problems; description read against the head (one stale paragraph, C01). Sample: the sample falls in 1.3 only among changed passages; no source (King, Grafakos, Pichorides) is legally readable, so no locator was checked.",
+  "text": "9318f8347110e049",
+  "supplier_gaps": "add"
+ }
+}
