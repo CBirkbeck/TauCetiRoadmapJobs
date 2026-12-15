@@ -551,8 +551,11 @@ of stopped sectors** `(X, 𝔣) ↪ (X′, 𝔣′)` is an inclusion `X ↪ X′
 theorems need this, and the definition of `W(X, 𝔣)` does not (GPS24a §1.1, Definition 1.7). A
 Liouville hypersurface `F₀ ⊂ ∂∞X̄` (§2.3), or its skeleton, is a stop. Cited facts: the sector
 `X̄ ∖ Nbd F₀`, `(X̄, F₀)` and `(X̄, 𝔠_F)` have equivalent wrapped categories (GPS24a (1.2)–(1.3),
-Corollary 3.9); Sylvan's stops (Syl19 Definitions 2.3, 2.5; GPS20 Definition 2.33) are Liouville
-hypersurfaces. Prove:
+Corollary 3.9); a stop in Sylvan's sense is a proper codimension-`0` embedding
+`σ : F × ℂ_(Re≤ε) → X`, `F` a Liouville manifold, with `σ*λ_X = λ_F + λ_ℂ + df` for a compactly
+supported `f` (GPS20 Definition 2.33; Syl19 Definitions 2.3, 2.5, which write the half-plane as
+`Re z ≥ −ρ`), and removing `σ(F × ℂ_(Re<0))` leaves a sector (GPS20 §2.8), so it gives a Liouville
+pair (§§2.3, 3.5). Prove:
 - The identity `(X, 𝔣) → (X, 𝔣′)` is an inclusion exactly when `𝔣′ ⊆ 𝔣`. This is stop removal.
 - Inclusions of stopped sectors compose.
 
@@ -856,7 +859,9 @@ generation by cocores and linking disks (GPS24a Theorem 1.13).
 
 ### 6.7 Pushforward functors
 
-For an inclusion of stopped sectors `(X, 𝔣) ↪ (X′, 𝔣′)` (§4.1), the **pushforward**
+For an inclusion of stopped sectors `(X, 𝔣) ↪ (X′, 𝔣′)` (§4.1) whose image either misses `∂X′` or
+is all of `X′`, with the projections of §6.2 near the boundary then agreeing, so that Floer data on
+`X` extend to `X′` (GPS20 Convention 3.1; GPS24a §2.4), the **pushforward**
 `W(X, 𝔣) → W(X′, 𝔣′)` sends a brane to its image (GPS20 §3.6; GPS24a §1.1, §2.4). It is first
 defined on the directed categories, with cofinal sequences and Floer data on `X′` extending those
 on `X`, as a strict `A∞`-functor (`TauCeti.AInfinityFunctor`), and then descends through the
@@ -875,12 +880,15 @@ wrappings allowed in `(X, 𝔣)` stay allowed in `(X′, 𝔣′)`: a wrapping a
 
 Let `(X, ∂∞X)` be an open Liouville sector (§3.1) with grading/orientation data (§5.2), and
 `𝔣 ⊆ ∂∞X` a closed subset. A **decorated poset** over `(X, 𝔣)` is a poset `P` with, for each
-`p ∈ P`, a Liouville sector `X_p ⊆ X` with `∂∞X_p ⊆ ∂∞X`, increasing in `p`, and a brane `L_p` of
-`(X_p, 𝔣 ∩ (∂∞X_p)°)` (§6.1, with the data of `X` restricted to `X_p`), such that the branes of each
-chain `p₀ > ⋯ > p_k` are mutually transverse, together with Floer data for `X_(p₀)` (§6.2) for each
-chain, compatible with gluing and cutting out the moduli spaces of discs transversely. Its directed
-category `O_P` has objects `P`, `O_P(p, p′) = CF(L_p, L_(p′))` for `p > p′`, the ground ring for
-`p = p′` and `0` otherwise, with operations counted as in §6.5. Let `C_P` be the continuation
+`p ∈ P`, a Liouville sector `X_p ⊆ X` with `∂∞X_p ⊆ ∂∞X` and a projection `π_p` of a
+`Z`-invariant neighbourhood of `∂X_p` to `ℂ_(Re≥0)` as in §6.2, increasing in `p`, such that for
+`p ≤ p′` either `X_p` misses `∂X_(p′)` or `X_p = X_(p′)` and `π_p = π_(p′)` (GPS20 §3.8 with its
+Convention 3.1), and a brane `L_p` of `(X_p, 𝔣 ∩ (∂∞X_p)°)` (§6.1, with the data of `X` restricted
+to `X_p`), such that the branes of each chain `p₀ > ⋯ > p_k` are mutually transverse, together with
+Floer data for `X_(p₀)` (§6.2), making `π_(p₀)` holomorphic, for each chain, compatible with gluing
+and cutting out the moduli spaces of discs transversely. Its directed category `O_P` has objects
+`P`, `O_P(p, p′) = CF(L_p, L_(p′))` for `p > p′`, the ground ring for `p = p′` and `0` otherwise,
+with operations counted as in §6.5. Let `C_P` be the continuation
 elements in `HF⁰(L_(p′), L_p)`, `p < p′`, of positive isotopies `L_p ⇝ L_(p′)` inside `X_(p′)` that
 avoid `𝔣` (§6.3), and `W_P = O_P[C_P⁻¹]` the localization, formed as in §6.5. The decorated posets
 that are cofinite (each `P_(≤p)` is finite) and without duplicates (the decorated posets `P_(≤p)`
@@ -889,12 +897,14 @@ are pairwise non-isomorphic), with downward closed inclusions as morphisms, have
 `W(X, 𝔣) := W_(P_X)` (GPS20 §3.8; GPS24a §2.4 and Remark 2.33; GPS24b §5.2). For `X = T*M` and a
 closed `Λ ⊆ S*M` this is the category `W(T*M, Λ)` of GPS24b §5.2, whose sectors `X_p` are the
 `T*M_p` for compact codimension-`0` submanifolds-with-boundary `M_p ⊆ M`. Cited facts, not
-targets: for a Liouville sector `X` the same construction is quasi-equivalent to `W(X, 𝔣)` of §6.5
-(GPS20 Proposition 3.43; GPS24a §2.4); an inclusion of stopped open sectors induces a functor, and
-these functors compose strictly (GPS20 §3.8, after Lemma 3.42; GPS24b §5.2). Prove that every brane
-`L` of `(X₀, 𝔣 ∩ (∂∞X₀)°)`, for a Liouville sector `X₀ ⊆ X` with `∂∞X₀ ⊆ ∂∞X`, is an object of
-`W(X, 𝔣)`: the one-element decorated poset on `(X₀, L)` is cofinite and without duplicates, so it
-maps to `P_X`, and the image of its element is a `p` with `(X_p, L_p) = (X₀, L)`.
+targets: for a Liouville sector `X`, each `X_p ⊆ X` subject to the same condition, the same
+construction is quasi-equivalent to `W(X, 𝔣)` of §6.5 (GPS20 Proposition 3.43; GPS24a §2.4); an
+inclusion of stopped open sectors induces a functor, and these functors compose strictly (GPS20
+§3.8, after Lemma 3.42; GPS24b §5.2). Prove that every brane `L` of `(X₀, 𝔣 ∩ (∂∞X₀)°)`, for a
+Liouville sector `X₀ ⊆ X` with `∂∞X₀ ⊆ ∂∞X`, is an object of `W(X, 𝔣)`: the one-element decorated
+poset on `(X₀, L)`, with the projection near `∂X₀` given by the boundary normal form of §3.1, is
+cofinite and without duplicates, so it maps to `P_X`, and the image of its element is a `p` with
+`(X_p, L_p) = (X₀, L)`.
 
 **Checks.**
 - `T*ℝ` is an open Liouville sector, exhausted by the sectors `T*[−k, k]` (§3.1, second Check): a
@@ -927,19 +937,32 @@ ContactGeometry §§3.2, 5.3; Tau Ceti's `A∞`-categories and functors.
 
 ### 7.1 Cylindrization of products and the Künneth functor
 
-For branes `L ⊆ X` and `K ⊆ Y`, the product `L × K` need not be cylindrical for `λ_X + λ_Y`. Its
-**cylindrization** `L ×̃ K` is a compactly supported perturbation that is cylindrical, unique up to
-contractible choice (GPS24a §7.2, Lemma 7.2, §8.3). If the primitives of `λ_X|_L` and `λ_Y|_K` have
-compact support, no perturbation is needed outside a compact set. The **Künneth functor** is the
-`A∞`-functor with two entries `W(X, 𝔣), W(Y, 𝔤) → W((X, 𝔣) × (Y, 𝔤))` sending `(L, K)` to `L ×̃ K`.
-Functors with two entries are DGAInfinity §2.5 (Exact supplier contracts, below): components
-`F^(k,l)`, `k + l ≥ 1`, of degree `1 − k − l`, on pairs of composable chains (Lyu15 §0.25). The
-Künneth functor is built from product Floer data and the Künneth **trimodule**, a functor with two
-entries with values in modules (GPS24a §8.2, (8.12)), shown to be representable (GPS24a §§8.1–8.3).
-GPS24a footnote 1 explains that its `W(X) ⊗ W(Y) → W(X × Y)` denotes such a functor, and no tensor
+For branes `L ⊆ X` and `K ⊆ Y`, the product `L × K` need not be cylindrical for `λ_X + λ_Y`. Let the
+primitives `f_L` of `λ_X|_L` and `f_K` of `λ_Y|_K` have compact support, which every brane achieves
+after a compactly supported isotopy through branes (§6.1; GPS24a Lemma 7.2). The **cylindrization**
+`L ×̃ K` is the image of `L × K` under an exact symplectic isotopy of `(X × Y, λ_X + λ_Y)` supported
+near infinity, in an arbitrarily small neighbourhood of the subset `(∂∞L × 𝔠_Y) ⊔ (𝔠_X × ∂∞K)` of
+`∂∞(X × Y)`. It is cylindrical, equal to `L × K` over any given compact set, and well defined up to
+contractible choice (GPS24a §7.2, (7.7)–(7.9), and §8.3). Route: extend `f_L`, `f_K` to functions
+supported in Liouville domains `X₀ ⊆ X`, `Y₀ ⊆ Y` with completions `X`, `Y`, and take cut-offs
+`φ_L`, `φ_K` equal to `1` near `∂∞L`, `∂∞K` and `0` over `X₀`, `Y₀`. The form
+`λ_X + λ_Y − d(f_L φ_K + φ_L f_K)` restricts to `d` of a compactly supported function on `L × K`,
+and stays convex outside `X₀ × Y₀` once the cut-offs are pushed far out by the Liouville flow; the
+exact symplectomorphism that is the identity over `X₀ × Y₀` and carries its Liouville field to
+`Z_X + Z_Y` maps `L × K` to `L ×̃ K`. The isotopy is not compactly supported in general (fifth
+Check). If `λ_X|_L ≡ 0` and `λ_Y|_K ≡ 0`, that is, if both branes are conic (`Z_X` is tangent to
+`L` and `Z_Y` to `K` everywhere), then `L × K` is already cylindrical and no perturbation is
+needed (GPS24a §1.2, after Theorem 1.5; §7.2). The **Künneth functor** is the `A∞`-functor with two
+entries `W(X, 𝔣), W(Y, 𝔤) → W((X, 𝔣) × (Y, 𝔤))` sending `(L, K)` to `L ×̃ K`. Functors with two
+entries are DGAInfinity §2.5 (Exact supplier contracts, below): components `F^(k,l)`,
+`k + l ≥ 1`, of degree `1 − k − l`, on pairs of composable chains (Lyu15 §0.25). The Künneth functor
+is built from product Floer data and the Künneth **trimodule**, a functor with two entries with
+values in modules (GPS24a §8.2, (8.12)), shown to be representable (GPS24a §§8.1–8.3). GPS24a
+footnote 1 explains that its `W(X) ⊗ W(Y) → W(X × Y)` denotes such a functor, and no tensor
 product of `A∞`-categories is formed. Fixing `K` gives a one-entry functor, such as the
-stabilization `L ↦ L ×̃ iℝ` of GPS24a (1.8)–(1.9). Cited fact, not a target: full faithfulness
-(GPS24a Theorem 1.5).
+stabilizations `L ↦ L ×̃ T*_q[0, 1]`, for a sector `X` and an interior point `q`, of GPS24a (1.8),
+and `L ↦ L ×̃ iℝ` into `(X, 𝔣) × (ℂ, {±∞})`, for a stopped Liouville manifold, of GPS24a (1.9).
+Cited fact, not a target: full faithfulness (GPS24a Theorem 1.5).
 
 **Checks.**
 - For `Y` a point, the functor is the identity of `W(X, 𝔣)`.
@@ -950,8 +973,15 @@ stabilization `L ↦ L ×̃ iℝ` of GPS24a (1.8)–(1.9). Cited fact, not a tar
 - `L × K` for two conic branes is conic, since `Z_X + Z_Y` is tangent to it. A cylindrical but
   non-conic factor makes `L × K` non-cylindrical over (compact part of `L`) × (end of `K`), as in
   §3.4.
+- Compact support of the primitives does not make `L × K` cylindrical. In `T*S¹ × T*S¹` let `L` be
+  the graph `{p = −sin q}` of `d(cos q)`, a compact exact brane with primitive `cos q`, and `K` the
+  cotangent fibre over `q = 0`, on which `λ` vanishes. At `((π/2, −1), (0, s))` the tangent space
+  of `L × K` is spanned by `∂_(q₁)` and `∂_(p₂)`, while `Z_X + Z_Y = −∂_(p₁) + s ∂_(p₂)`, for every
+  `s`; these points leave every compact set. For `s > 0`, rescaled by the Liouville flow to
+  `p₂ = 1`, they are `((π/2, −1/s), (0, 1))`, so their classes in `∂∞(X × Y)` tend to a point of
+  `𝔠_X × ∂∞K`, where the cylindrizing isotopy is supported.
 
-*Needs:* §§3.4, 4.3, 6.5; DGAInfinity §§2.3–2.5.
+*Needs:* §§3.4, 4.3, 6.1, 6.5; DGAInfinity §§2.3–2.5.
 
 ### Examples
 
@@ -1298,9 +1328,12 @@ Corollary 1.3).
   `p₁ dq₁ + p₂ dq₂` for `(q, p) = (x₁, x₂, y₁, −y₂)`. So the factor is `1`, with a conjugation in
   the second fibre coordinate.
 - Normalization: at a point where the support is the conormal of a complex submanifold `N` of
-  complex codimension `c`, `ω_p^(−1)(F) ≅ μ_p(F)[c] = μ_p(F)[½ d_p]`. Indeed `k_N[dim_ℂ N]` is
-  perverse, CKNS Proposition 6.9 (cited) makes the conditions of Definitions 6.7 and 6.8 agree,
-  so `ω_p^(−1)(k_N[dim_ℂ N])[−dim_ℂ X]` lies in the heart, while §9.5 gives
+  complex codimension `c`, `ω_p^(−1)(F) ≅ μ_p(F)[c] = μ_p(F)[½ d_p]` for every `F` in the stalk.
+  CKNS Corollary 5.11 (cited) gives `ω_p^(−1)(A_N) ≅ A[c]` for every `A ∈ C`; since `ω_p^(−1)` is
+  an equivalence, every object of the stalk is isomorphic to some `A_N`; and §9.5 gives
+  `μ_p(A_N) = A`, real codimension `2c` making `d_p = 2c`. The shift agrees with perversity:
+  `k_N[dim_ℂ N]` is perverse, CKNS Proposition 6.9 (cited) makes the conditions of Definitions 6.7
+  and 6.8 agree, so `ω_p^(−1)(k_N[dim_ℂ N])[−dim_ℂ X]` lies in the heart, while §9.5 gives
   `μ_p(k_N[dim_ℂ N]) = k[dim_ℂ N]`.
 
 *Needs:* §§9.5, 10.2; Mathlib complex manifolds (`ModelWithCorners` over `ℂ`); ContactGeometry

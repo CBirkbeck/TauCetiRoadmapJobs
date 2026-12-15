@@ -553,9 +553,9 @@
      "id": "6.7",
      "kind": "construction",
      "name": "TauCeti.partiallyWrappedFukayaCategory.pushforward",
-     "statement": "For an inclusion of stopped sectors (X, 𝔣) ↪ (X′, 𝔣′) (4.1), the pushforward W(X, 𝔣) → W(X′, 𝔣′) sends a brane to its image: a strict A∞-functor (TauCeti.AInfinityFunctor) on the directed categories, with cofinal sequences and Floer data on X′ extending those on X, descending through the localizations since continuation elements go to continuation elements.",
-     "hypotheses": ["(X, 𝔣) ↪ (X′, 𝔣′) an inclusion of stopped sectors"],
-     "locator": {"source": "GPS20", "where": "§3.6"},
+     "statement": "For an inclusion of stopped sectors (X, 𝔣) ↪ (X′, 𝔣′) (4.1) whose image either misses ∂X′ or is all of X′ with equal projections near the boundary (GPS20 Convention 3.1; GPS24a §2.4), the pushforward W(X, 𝔣) → W(X′, 𝔣′) sends a brane to its image: a strict A∞-functor (TauCeti.AInfinityFunctor) on the directed categories, with cofinal sequences and Floer data on X′ extending those on X, descending through the localizations since continuation elements go to continuation elements.",
+     "hypotheses": ["(X, 𝔣) ↪ (X′, 𝔣′) an inclusion of stopped sectors", "the image misses ∂X′, or is X′ and the projections near the boundary agree (GPS20 Convention 3.1)"],
+     "locator": {"source": "GPS20", "where": "§3.6; Convention 3.1"},
      "prerequisites": ["target:3.2", "target:4.1", "target:6.5", "roadmap:DGAInfinity §2.3", "roadmap:DGAInfinity §7.3", "tauceti:TauCeti.AInfinityFunctor"],
      "api": [
       {"name": "TauCeti.partiallyWrappedFukayaCategory.pushforward_allowed", "role": "well-definedness", "statement": "A wrapping avoiding 𝔣 has ends in (∂∞X)° ∖ 𝔣, which misses 𝔣′ by the inclusion condition."}
@@ -569,13 +569,13 @@
      "id": "6.8",
      "kind": "construction",
      "name": "TauCeti.openSectorWrappedFukayaCategory",
-     "statement": "For an open Liouville sector (X, ∂∞X) (3.1) with grading/orientation data and a closed 𝔣 ⊆ ∂∞X, a decorated poset is a poset P with Liouville sectors X_p ⊆ X, ∂∞X_p ⊆ ∂∞X, increasing in p, branes L_p of (X_p, 𝔣 ∩ (∂∞X_p)°) mutually transverse along chains, and Floer data for X_(p₀) on each chain p₀ > ⋯ > p_k, compatible with gluing and transversely cutting out the disc moduli spaces. Its directed category O_P has O_P(p, p′) = CF(L_p, L_(p′)) for p > p′, the ground ring for p = p′ and 0 otherwise; W_P is its localization at the continuation elements in HF⁰(L_(p′), L_p), p < p′, of positive isotopies L_p ⇝ L_(p′) inside X_(p′) avoiding 𝔣. Cofinite decorated posets without duplicates, with downward closed inclusions, have a final object P_X (GPS20 Lemma 3.42), and W(X, 𝔣) := W_(P_X). For X = T*M and closed Λ ⊆ S*M this is W(T*M, Λ) of GPS24b §5.2.",
+     "statement": "For an open Liouville sector (X, ∂∞X) (3.1) with grading/orientation data and a closed 𝔣 ⊆ ∂∞X, a decorated poset is a poset P with Liouville sectors X_p ⊆ X, ∂∞X_p ⊆ ∂∞X, with projections π_p of Z-invariant neighbourhoods of ∂X_p to ℂ_(Re≥0) (6.2), increasing in p, such that for p ≤ p′ either X_p misses ∂X_(p′) or X_p = X_(p′) and π_p = π_(p′) (GPS20 §3.8, Convention 3.1), branes L_p of (X_p, 𝔣 ∩ (∂∞X_p)°) mutually transverse along chains, and Floer data for X_(p₀), making π_(p₀) holomorphic, on each chain p₀ > ⋯ > p_k, compatible with gluing and transversely cutting out the disc moduli spaces. Its directed category O_P has O_P(p, p′) = CF(L_p, L_(p′)) for p > p′, the ground ring for p = p′ and 0 otherwise; W_P is its localization at the continuation elements in HF⁰(L_(p′), L_p), p < p′, of positive isotopies L_p ⇝ L_(p′) inside X_(p′) avoiding 𝔣. Cofinite decorated posets without duplicates, with downward closed inclusions, have a final object P_X (GPS20 Lemma 3.42), and W(X, 𝔣) := W_(P_X). For X = T*M and closed Λ ⊆ S*M this is W(T*M, Λ) of GPS24b §5.2.",
      "hypotheses": ["(X, ∂∞X) an open Liouville sector with grading/orientation data", "𝔣 ⊆ ∂∞X closed", "the Floer operations exist (GPS20 Proposition 3.19, cited)"],
      "locator": {"source": "GPS20", "where": "§3.8, Lemma 3.42, Proposition 3.43; GPS24a §2.4 and Remark 2.33; GPS24b §5.2"},
      "prerequisites": ["target:3.1", "target:5.2", "target:6.1", "target:6.2", "target:6.3", "target:6.5", "roadmap:DGAInfinity §2.3", "roadmap:DGAInfinity §7.3"],
      "api": [
-      {"name": "TauCeti.openSectorWrappedFukayaCategory.mem_of_brane", "role": "objects", "statement": "Every brane L of (X₀, 𝔣 ∩ (∂∞X₀)°), for a Liouville sector X₀ ⊆ X with ∂∞X₀ ⊆ ∂∞X, is an object: the one-element decorated poset on (X₀, L) is cofinite and without duplicates, so it maps to P_X, and its element goes to some p with (X_p, L_p) = (X₀, L)."},
-      {"name": "TauCeti.openSectorWrappedFukayaCategory.equiv_sector", "role": "cited", "statement": "For a Liouville sector X the construction is quasi-equivalent to W(X, 𝔣) of 6.5 (GPS20 Proposition 3.43; GPS24a §2.4, cited); inclusions of stopped open sectors induce strictly composing functors (GPS20 §3.8; GPS24b §5.2, cited)."}
+      {"name": "TauCeti.openSectorWrappedFukayaCategory.mem_of_brane", "role": "objects", "statement": "Every brane L of (X₀, 𝔣 ∩ (∂∞X₀)°), for a Liouville sector X₀ ⊆ X with ∂∞X₀ ⊆ ∂∞X, is an object: the one-element decorated poset on (X₀, L), with the projection near ∂X₀ from the boundary normal form (3.1), is cofinite and without duplicates, so it maps to P_X, and its element goes to some p with (X_p, L_p) = (X₀, L)."},
+      {"name": "TauCeti.openSectorWrappedFukayaCategory.equiv_sector", "role": "cited", "statement": "For a Liouville sector X, each X_p ⊆ X subject to the same condition, the construction is quasi-equivalent to W(X, 𝔣) of 6.5 (GPS20 Proposition 3.43; GPS24a §2.4, cited); inclusions of stopped open sectors induce strictly composing functors (GPS20 §3.8; GPS24b §5.2, cited)."}
      ],
      "tests": [
       {"name": "cotangent_line_open_sector", "kind": "computation", "statement": "T*ℝ is an open Liouville sector exhausted by the sectors T*[−k, k]; W(T*ℝ) is defined and the cotangent fibre T*_q ℝ, a brane of T*[−k, k] for |q| < k, is an object, while the zero section, a non-compact set of zeros of Z, lies in no sector X_p ⊆ T*ℝ and is not."},
@@ -593,17 +593,18 @@
      "id": "7.1",
      "kind": "construction",
      "name": "TauCeti.kunnethFunctor",
-     "statement": "For branes L ⊆ X and K ⊆ Y, the cylindrization L ×̃ K is a compactly supported perturbation of L × K that is cylindrical for λ_X + λ_Y, unique up to contractible choice. The Künneth functor is the A∞-functor with two entries (DGAInfinity §2.5) W(X, 𝔣), W(Y, 𝔤) → W((X, 𝔣) × (Y, 𝔤)) sending (L, K) to L ×̃ K, built from product Floer data and the Künneth trimodule shown representable.",
+     "statement": "For branes L ⊆ X and K ⊆ Y whose primitives f_L of λ_X|_L and f_K of λ_Y|_K have compact support (every brane achieves this after a compactly supported isotopy, 6.1, GPS24a Lemma 7.2), the cylindrization L ×̃ K is the image of L × K under an exact symplectic isotopy of (X × Y, λ_X + λ_Y) supported near infinity, in an arbitrarily small neighbourhood of (∂∞L × 𝔠_Y) ⊔ (𝔠_X × ∂∞K) ⊆ ∂∞(X × Y); it is cylindrical, equal to L × K over any given compact set, and well defined up to contractible choice (GPS24a §7.2, (7.7)–(7.9), §8.3). If λ_X|_L ≡ 0 and λ_Y|_K ≡ 0 (both branes conic), L × K is already cylindrical and no perturbation is needed (GPS24a §1.2, after Theorem 1.5). The Künneth functor is the A∞-functor with two entries (DGAInfinity §2.5) W(X, 𝔣), W(Y, 𝔤) → W((X, 𝔣) × (Y, 𝔤)) sending (L, K) to L ×̃ K, built from product Floer data and the Künneth trimodule shown representable.",
      "hypotheses": ["(X, 𝔣), (Y, 𝔤) stopped Liouville sectors with grading/orientation data"],
-     "locator": {"source": "GPS24a", "where": "§§8.1–8.3; Lemma 7.2"},
-     "prerequisites": ["target:3.4", "target:4.3", "target:6.5", "roadmap:DGAInfinity §2.3", "roadmap:DGAInfinity §2.4", "gap:ainfinity-two-entry-functors"],
+     "locator": {"source": "GPS24a", "where": "§7.2, (7.7)–(7.9); §§8.1–8.3; Lemma 7.2"},
+     "prerequisites": ["target:3.4", "target:4.3", "target:6.1", "target:6.5", "roadmap:DGAInfinity §2.3", "roadmap:DGAInfinity §2.4", "gap:ainfinity-two-entry-functors"],
      "api": [
-      {"name": "TauCeti.kunnethFunctor.stabilization", "role": "one entry", "statement": "Fixing K gives a one-entry functor, such as stabilization L ↦ L ×̃ iℝ (GPS24a (1.8)–(1.9)); full faithfulness is cited (GPS24a Theorem 1.5)."}
+      {"name": "TauCeti.kunnethFunctor.stabilization", "role": "one entry", "statement": "Fixing K gives a one-entry functor, such as the stabilizations L ↦ L ×̃ T*_q[0, 1] for a sector X and an interior point q (GPS24a (1.8)) and L ↦ L ×̃ iℝ into (X, 𝔣) × (ℂ, {±∞}) for a stopped Liouville manifold (GPS24a (1.9)); full faithfulness is cited (GPS24a Theorem 1.5)."}
      ],
      "tests": [
       {"name": "kunneth_point", "kind": "degenerate", "statement": "For Y a point the functor is the identity of W(X, 𝔣)."},
       {"name": "kunneth_cotangent_fibres", "kind": "computation", "statement": "The cotangent fibres of T*[0, 1] at interior points q₁ and q₂ are conic, and their product is the cotangent fibre of the sector with corners T*([0, 1]²) at (q₁, q₂), with no perturbation."},
-      {"name": "non_conic_factor", "kind": "non-example", "statement": "A cylindrical but non-conic factor makes L × K non-cylindrical over (compact part of L) × (end of K), as in 3.4."}
+      {"name": "non_conic_factor", "kind": "non-example", "statement": "A cylindrical but non-conic factor makes L × K non-cylindrical over (compact part of L) × (end of K), as in 3.4."},
+      {"name": "compact_primitives_not_cylindrical", "kind": "non-example", "statement": "In T*S¹ × T*S¹, L = {p = −sin q} (primitive cos q, compact support) and K the fibre over q = 0: at ((π/2, −1), (0, s)), T(L × K) = ⟨∂_(q₁), ∂_(p₂)⟩ and Z_X + Z_Y = −∂_(p₁) + s∂_(p₂) is not tangent, for every s; rescaled to |p₂| = 1 these points tend to 𝔠_X × ∂∞K, where the cylindrizing isotopy is supported."}
      ]
     }
    ]
@@ -795,10 +796,10 @@
      "name": "TauCeti.ComplexContactManifold",
      "statement": "An exact complex symplectic manifold is a complex manifold W with a holomorphic 1-form λ such that dλ is holomorphic symplectic; its real structure is Re λ. A complex contact manifold is a complex manifold V of complex dimension 2n − 1 with a maximally non-integrable holomorphic hyperplane field H; its complex symplectization is Ṽ = (TV/H)^∨ ∖ 0. The canonical grading/orientation datum of a stable quaternionic bundle S → BSp is the null-homotopy of S → BSp → BU → B(U/O) → B(τ_(≤2)(U/O)) induced by the canonical factorisation of Sp → U → U/O → τ_(≤2)(U/O) through τ_(≤2)(Sp) = 0 (CKNS Lemma 3.7, Definition 3.8). At a point p near which the support L is a conic complex Lagrangian, the complex microstalk of μsh with the canonical Maslov datum is a functor ω_p^(−1) : (μsh_L)_p → C from the stalk at p to the coefficient category that is an equivalence, well defined up to non-canonical invertible natural transformation (CKNS Corollary 1.3).",
      "hypotheses": ["V a complex manifold of complex dimension 2n − 1 (CKNS Definition 6.12 indexing)"],
-     "locator": {"source": "CKNS", "where": "Definitions 2.1, 2.3, 3.8; Lemma 3.7; Corollary 1.3"},
+     "locator": {"source": "CKNS", "where": "Definitions 2.1, 2.3, 3.8; Lemma 3.7; Corollaries 1.3, 5.11"},
      "prerequisites": ["target:9.5", "target:10.2", "mathlib:ModelWithCorners", "roadmap:ContactGeometry §1.2"],
      "api": [
-      {"name": "TauCeti.complexMicrostalk_eq_microstalk", "role": "normalisation", "statement": "At a point where the support is the conormal of a complex submanifold N of complex codimension c, ω_p^(−1)(F) ≅ μ_p(F)[c] = μ_p(F)[½d_p], forced by the perversity of k_N[dim_ℂ N] and CKNS Proposition 6.9 (cited)."}
+      {"name": "TauCeti.complexMicrostalk_eq_microstalk", "role": "normalisation", "statement": "At a point where the support is the conormal of a complex submanifold N of complex codimension c, ω_p^(−1)(F) ≅ μ_p(F)[c] = μ_p(F)[½d_p] for every F in the stalk: CKNS Corollary 5.11 (cited) gives ω_p^(−1)(A_N) ≅ A[c] for every A ∈ C, every object of the stalk is some A_N since ω_p^(−1) is an equivalence, and μ_p(A_N) = A (9.5); the shift agrees with the perversity of k_N[dim_ℂ N] and CKNS Proposition 6.9 (cited)."}
      ],
      "tests": [
       {"name": "projective_cotangent_line", "kind": "computation", "statement": "P*ℂ ≅ ℂ has complex dimension 1 = 2n − 1 with n = 1 = dim_ℂ ℂ; its symplectization is the complement of the zero section in the holomorphic cotangent bundle."},
