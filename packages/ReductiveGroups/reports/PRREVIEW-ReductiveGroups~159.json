@@ -1,0 +1,28 @@
+{
+ "review": {
+  "status": "accepted",
+  "reviewer": "independent-review-PRREVIEW-ReductiveGroups~159",
+  "head": "98088af9131e53f0627d61f64b0f158107fa49ad",
+  "pr": 6303,
+  "folder": "ReductiveGroups",
+  "date": "2026-12-15",
+  "findings": 0,
+  "blocking": 0,
+  "corrections": 4,
+  "format_notes": 0,
+  "notes": "review of the change against main: 5 changed lines since c5d46a6. Checked: Layer 7d's new citations of ArithmeticDynamics §§5.36a-5.36b (sections read at this head, they state what is used and need only Mathlib); the GL2 piece count 2(q-1)^2 recomputed with the balanced product; Dudas-Michel Theorem 9.6, (9.8), Lemma 9.11 read; depcheck 0 problems; Suggested.lean elaborates with 13 sorry warnings only; automatic checks all passed; none of the 15 seeded sample sections lies in the changed text. Four small corrections: supplier contracts lack the new supplier; three on untouched text (perfect-field statements, pinned declarations not named, Milne §19.b locator).",
+  "text": "88cea8d826b1afe8",
+  "supplier_gaps": "add",
+  "carried": {
+   "from": "98088af9131e53f0627d61f64b0f158107fa49ad",
+   "head": "fe500527ab9b46849273d352e4e6af404b336f7b",
+   "findings": 1,
+   "lines": 12,
+   "folders": [
+    "ReductiveGroups"
+   ],
+   "corrections": true,
+   "onto": "53466a56d74d2596f715c0c98be649ae0192066e"
+  }
+ }
+}
