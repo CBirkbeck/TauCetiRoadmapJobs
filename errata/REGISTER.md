@@ -2,7 +2,7 @@
 
 Reviewers, red-team passes and errata jobs record every mistake they find in a source while checking a roadmap's locators: misprints (slips whose intended meaning is clear), errors (a false statement or proof step) and gaps (a step the source does not justify), each with the roadmap, the board pull request or errata job and the head that reported it. Collected by the board sync from the `## Source issues` sections of review, red-team and errata comments; the data is in `errata/source-issues.json`.
 
-15519 mistakes recorded on the board: 8721 misprints, 4083 errors, 2194 gaps, 521 unparsed bullets.
+15521 mistakes recorded on the board: 8723 misprints, 4083 errors, 2194 gaps, 521 unparsed bullets.
 Errata jobs have read the cited sources of 60 roadmaps; in those of 2 they found no mistake.
 The explorer's register (to 2026-10-21) holds 15335 more, kept in `errata/explorer/`: 1525 awaiting review, 13582 confirmed, 228 rejected.
 
@@ -11549,6 +11549,14 @@ The explorer's register (to 2026-10-21) holds 15335 more, kept in `errata/explor
 - **Misprint** at XVII Théorème 0.9, second item, printed p. 257: the source says exceptional pullback for a flat morphism with geometrically regular fibres, which need not be of finite type; it should be ordinary pullback, as in XVII 4.1.1; affects nothing. Found by EtaleDualityAndPerverseSheavesPartII (#1338 at b61ddc0, 2026-10-25, claude opus).
 - **Error** at XVIII-A Lemma 2.2 proof, p.333 (ILO14 line 16277): the source says the coniveau support filtration terminates above codim(Y); it should be terminate above dim(X), allowing closed points when Y=X; affects nothing. Found by EtaleDualityAndPerverseSheavesPartII (#1338 at 9665b07, 2026-10-26, codex gpt-6-astra).
 - **Misprint** at proof of Exposé XVIII-A Lemma 2.2, printed page 333 (ILO14 line 16277): the source says supports of codimension at least p disappear above codim(Y); it should be above dim(X), with only empty support remaining; affects the proof. Found by PurityForFlatCohomology (#2153 at 84e8f65, 2026-10-27, codex gpt-6-astra).
+
+## IM26
+
+- **Misprint** at (1.21)–(1.23), p. 6: the source says the similarity variable is y/√(x + x₀) with V = (zf′ − f)/√(x + x₀), equation ff″ + f‴ = 0, and no condition f(0) = 0; it should be V with a factor ½ and f‴ + ff″/2 = 0 (or the variable y/√(2(x + x₀))), with f(0) = 0; affects nothing. Found by FluidInterfacesAndBoundaryLayersDictionary (#35230 at 40468f1, 2026-12-15, claude fable).
+
+## IM26b
+
+- **Misprint** at (1.5)–(1.6), pp. 6–7: the source says η = y x^((n−1)/2) with equation f‴ + ff″ + β(1 − f′²) = 0; it should be η = √((n + 1)/2) y x^((n−1)/2), since without the factor the equation is (2 − β)f‴ + ff″ + β(1 − f′²) = 0; affects nothing. Found by FluidInterfacesAndBoundaryLayersDictionary (#35230 at 40468f1, 2026-12-15, claude fable).
 
 ## Iohara–Lehrer–Zhang
 
