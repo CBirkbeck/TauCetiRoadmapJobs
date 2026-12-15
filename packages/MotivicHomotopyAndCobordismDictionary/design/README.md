@@ -508,7 +508,7 @@ Prove:
 - (ii) *Descent criterion.* A presheaf of spaces F on Sm_S is a Nisnevich sheaf, in the sense of
   EnhancedDerivedSheaves §E2.7, exactly when F(∅) is contractible and F sends every elementary
   distinguished square to a pullback square (BH21 Appendix A, Proposition A.2 and the paragraph
-  after it, p. 104; MV99 §3.1 Proposition 1.4 for sheaves of sets). The proof is Voevodsky's
+  after it, pp. 103–104; MV99 §3.1 Proposition 1.4 for sheaves of sets). The proof is Voevodsky's
   criterion for the complete, regular and bounded cd-structure of elementary distinguished squares.
   It is the argument SchemeKTheoryOperations §4.12 gives for presheaves of spectra, run for
   presheaves of spaces.
@@ -624,7 +624,8 @@ Prove:
 
 In H•(S), S¹ is the constant presheaf on the pointed simplicial circle, and S^(1,1) is 𝔾_m pointed
 by 1, Tau Ceti's `TauCeti.GroupScheme.Gm`. For p ≥ q ≥ 0, S^(p,q) = (S¹)^∧(p−q) ∧ 𝔾_m^∧q. T = 𝔸¹/(𝔸¹
-∖ 0), and (ℙ¹, ∞) is ℙ¹ pointed at ∞ (MV99 §3.2, pp. 110–113).
+∖ 0), and (ℙ¹, ∞) is ℙ¹ = Proj ℤ[x, y] pointed at ∞ = [1 : 0], with 0 = [0 : 1] (MV99 §3.2, pp.
+110–113).
 
 Prove (MV99 §3.2, Lemma 2.15 and Corollary 2.18, pp. 111–112, and Example 2.20, p. 113):
 
@@ -680,22 +681,33 @@ Prove (MV99 §3.2 Proposition 2.17, p. 112):
 Gr(n, N) is Tau Ceti's `Module.Grassmannian.scheme` of rank-n quotients of O^N, over Spec ℤ,
 base-changed to S. γ_(n,N) is its universal rank-n quotient bundle. The map
 i_N: Gr(n, N) → Gr(n, N + 1) sends a quotient of O^N to its composite with the projection
-O^(N+1) → O^N, and i_N* γ_(n,N+1) = γ_(n,N). Define in H(S) and H•(S):
+O^(N+1) → O^N that forgets the last coordinate, and i_N* γ_(n,N+1) = γ_(n,N). Define in H(S) and
+H•(S):
 
 - Gr(n, ∞) = colim_N Gr(n, N), and ℙ^∞ = Gr(1, ∞);
 - Th(γ_n^∨) = colim_N Th(γ_(n,N)^∨), the Thom spaces of the dual bundles;
-- the direct-sum maps Gr(n, N) × Gr(m, M) → Gr(n + m, N + M) and Th(γ_n^∨) ∧ Th(γ_m^∨) →
-  Th(γ_(n+m)^∨), from the sum of quotients through the block decomposition O^(N+M) = O^N ⊕ O^M;
-- the stabilisation maps Gr(n, N) → Gr(n + 1, N + 1), Q ↦ Q ⊕ O, and T ∧ Th(γ_n^∨) ≃ Th(γ_n^∨ ⊕ O) →
-  Th(γ_(n+1)^∨).
+- the direct-sum maps Gr(n, rn) × Gr(m, rm) → Gr(n + m, r(n + m)) for r ≥ 1 and Th(γ_n^∨) ∧
+  Th(γ_m^∨) → Th(γ_(n+m)^∨), from the sum of quotients through the identification O^(r(n+m)) =
+  O^(rn) ⊕ O^(rm) that cuts the three free modules into r consecutive runs, of n + m, n and m
+  coordinates, and sends the j-th run of n + m to the j-th run of n followed by the j-th run of m.
+  Dually these are PPR08's Grassmannians of n-planes in the product of n copies of 𝔸^r, the j-th
+  coordinates of the n copies forming the j-th run (PPR08 §2.1, pp. 8–9);
+- the stabilisation maps Gr(n, N) → Gr(n + 1, 1 + N), Q ↦ O ⊕ Q on O^(1+N) = O ⊕ O^N, with the new
+  coordinate first, and T ∧ Th(γ_n^∨) ≃ Th(O ⊕ γ_n^∨) → Th(γ_(n+1)^∨).
 
 Prove:
 
 - (i) Gr(1, N) = ℙ^(N−1), the projective bundle of O^N; Gr(0, N) = S and Th(γ₀^∨) = S⁰.
-- (ii) The direct-sum and stabilisation maps are compatible with the transitions in N and pass to
-  the colimits. They are associative and unital, coherently, because they come from strictly
-  commuting diagrams of schemes.
-- (iii) The pullback of γ_(n+1) along the stabilisation map is γ_n ⊕ O, and the pullback of γ_(n+m)
+- (ii) The stabilisation maps commute with the transitions: both composites Gr(n, N) → Gr(n + 1,
+  2 + N) send a quotient q of O^N to the quotient (a, v, b) ↦ (a, q(v)) of O ⊕ O^N ⊕ O. The
+  direct-sum maps commute with the transitions from r to r + 1, which forget the last run of each
+  side. For n ≥ 1 each of these transitions is n of the i_N, so the Gr(n, rn) form a cofinal
+  subsequence of the Gr(n, N), and for n = 0 every term is S. Finite products commute with filtered
+  colimits in H(S), where both are computed in presheaves (3.2 (i)–(ii)), and ∧ preserves colimits in
+  each variable (3.3 (ii)). So both kinds of map pass to the colimits. The direct-sum maps are
+  strictly associative and unital at each r, with unit Gr(0, 0) = S, so their colimits are
+  associative and unital, coherently, because they come from strictly commuting diagrams of schemes.
+- (iii) The pullback of γ_(n+1) along the stabilisation map is O ⊕ γ_n, and the pullback of γ_(n+m)
   along the direct-sum map is γ_n ⊞ γ_m; dually for γ^∨.
 
 This is the general form of SchemeKTheoryOperations §6.9's infinite Grassmannian, which is built
@@ -710,6 +722,15 @@ only over a regular base. No ind-scheme theory is needed.
 
 - Gr(1, N) = ℙ^(N−1), Gr(N, N) = S and Gr(n, N) = ∅ for N < n.
 - Th(γ₀^∨) = S⁰, and γ_(n,N+1) restricts along i_N to γ_(n,N).
+- The conventions are forced. With the new coordinate last (Q ↦ Q ⊕ O), the composites Gr(0, 0) →
+  Gr(1, 2) = ℙ¹ through Gr(1, 1) and through Gr(0, 1) are the quotients of O² killing e₂ and e₁, two
+  different points; with it first both kill e₂. The block decomposition O^(N+M) = O^N ⊕ O^M does
+  not commute with the transitions of the first factor: for n = m = N = M = 1 the two composites
+  Gr(1, 1) × Gr(1, 1) → Gr(2, 3) have kernels ⟨e₃⟩ and ⟨e₂⟩. With runs (r = 1 to 2), both
+  composites into Gr(2, 4) kill e₃ and e₄.
+- The base point ℙ⁰ = Gr(1, 1) of ℙ^∞, the image of Gr(0, ∞) = S under stabilisation, is in ℙ¹ =
+  Gr(1, 2) = Proj ℤ[x, y] the quotient e₁ ↦ 1, e₂ ↦ 0 of O², the point ∞ = [1 : 0] at which 4.1
+  points ℙ¹. A projection forgetting the first coordinate would give 0 = [0 : 1] instead.
 - MV99 §4 Proposition 3.7 (p. 138) identifies Gr(n, ∞) with the classifying space of GL_n and ℙ^∞
   with that of 𝔾_m; Proposition 3.8 gives [U, ℙ^∞] = Pic(U) over a regular base. These are cited
   Checks.
@@ -1222,7 +1243,7 @@ O_S). For a T-prespectrum E in H•(S), its *image in SH(S)* is its spectrificat
 
 For n ≥ 0 let γ_n^∨ be the dual of the universal quotient bundle on Gr(n, ∞) (4.3), the tautological
 subbundle of Voevodsky and PPR08 (Conventions). The *Thom prespectrum* has level n equal to
-Th(γ_n^∨) and bonding maps T ∧ Th(γ_n^∨) ≃ Th(γ_n^∨ ⊕ O) → Th(γ_(n+1)^∨), from 4.2 (ii)–(iii) and
+Th(γ_n^∨) and bonding maps T ∧ Th(γ_n^∨) ≃ Th(O ⊕ γ_n^∨) → Th(γ_(n+1)^∨), from 4.2 (ii)–(iii) and
 the stabilisation maps of 4.3. MGL is its image in SH(S) (PPR08 §2.1, p. 10). The *unit* e: 𝟙 → MGL
 is the level-0 map, since Th(γ₀^∨) = S⁰. The *Thom class* th_MGL, in the reduced group
 Ẽ^(2,1)(Th(γ₁^∨)) for E = MGL, is the level-1 map Σ^(−2,−1)Σ^∞Th(γ₁^∨) → MGL (PPR08 Example 1.2.3,
@@ -1245,8 +1266,10 @@ Prove:
   stabilisation, and at level 0 the bonding map is exactly that fibre inclusion.
 - (iii) z*(th_MGL) lies in the reduced group, since the zero section of a trivial line bundle over a
   point is null-homotopic. Its restriction to ℙ¹ is −Σ(1) under 4.1's identification (ℙ¹, ∞) ≃ T,
-  which is the identification of PPR08 (Definition 1.2.1 and Example 1.2.3, pp. 3–4). So c_MGL :=
-  −z*(th_MGL) restricts to Σ(1), which is the orientation condition of 8.2.
+  which is the identification of PPR08 (Definition 1.2.1 and Example 1.2.3, pp. 3–4): both are the
+  zigzag ℙ¹ → ℙ¹/(ℙ¹ ∖ 0) ← 𝔸¹/(𝔸¹ ∖ 0) of the standard covering of ℙ¹ (PPR08 §1.2, p. 3), and
+  both point ℙ¹ ⊂ ℙ^∞ at ℙ⁰ = ∞ (4.3's Checks). So c_MGL := −z*(th_MGL) restricts to Σ(1), which is
+  the orientation condition of 8.2.
 
 *Needs:* 4.1–4.3, 6.1–6.4, 7.1, 8.2.
 
@@ -1349,8 +1372,8 @@ QuadraticFormInvariants §4A.
 
 ## Layer 11: Big motives, the motive functor and motivic cohomology
 
-In this layer k is a perfect field and R is a commutative ring. MotivesAndAlgebraicCycles §4.21, a
-section this roadmap adds at the end of that roadmap's Layer 4, supplies:
+In this layer k is a perfect field and R is a commutative ring. MotivesAndAlgebraicCycles §4.21, at
+the end of that roadmap's Layer 4, supplies:
 
 - an ∞-categorical enhancement DM_eff^∞(k, R) of §4.6's unbounded DM_eff(k, R): a presentably
   symmetric monoidal stable ∞-category whose homotopy category is DM_eff(k, R) with its derived
@@ -1360,8 +1383,8 @@ section this roadmap adds at the end of that roadmap's Layer 4, supplies:
   cocartesian squares and the projections X × 𝔸¹ → X to equivalences;
 - change of coefficients along ring maps R → R′, by colimit-preserving symmetric monoidal functors
   compatible with M;
-- full faithfulness of − ⊗ R(1) on all of DM_eff^∞(k, R), from §4.9 on compact objects and the
-  compact generation of §4.6.
+- full faithfulness of − ⊗ R(1) on all of DM_eff^∞(k, R), from §4.9 on compact objects, the
+  compact generation of §4.6 and the motive of 𝔾_m of §4.12.
 
 ### 11.1 Big Voevodsky motives and the motive functor
 
@@ -1467,8 +1490,8 @@ of coefficients); EnhancedDerivedSheaves §E5:abstract.2 (*commutativeAlgebras*)
 
 In 12.1–12.3, S is a Noetherian scheme of finite Krull dimension. In 12.4 it is moreover regular and
 separated, with 1/2 ∈ Γ(S, O_S). "Generated" means generated under colimits and extensions.
-EnhancedDerivedSheaves §E5:presentability.8, a section this roadmap adds at the end of that layer,
-supplies the following for a small set G in a presentable stable ∞-category C: the smallest full
+EnhancedDerivedSheaves §E5:presentability.8, at the end of its Layer E5:presentability, supplies the
+following for a small set G in a presentable stable ∞-category C: the smallest full
 subcategory C⟨G⟩ containing G and closed under small colimits and extensions is presentable, its
 inclusion has a right adjoint, and C⟨G⟩ is the connective part of a t-structure whose coconnective
 part C_(≤−1) consists of the E with [Σⁿg, E] = 0 for all g ∈ G and n ≥ 0 (HA Proposition 1.4.4.11,
@@ -1515,7 +1538,7 @@ Prove:
 ### 12.2 Effective spectra and the slice filtration
 
 SH(S)^eff is the full subcategory generated by the Σ^(p,0)Σ^∞X₊ with X in Sm_S and p ∈ ℤ, the
-localizing subcategory these generate (Voe02 §2, p. 373). For q ∈ ℤ, the inclusion of
+localizing subcategory these generate (Voe02 §2, p. 372). For q ∈ ℤ, the inclusion of
 Σ^(2q,q)SH(S)^eff has a right adjoint. The *q-th effective cover* f_q E → E is its counit. Then
 f_(q+1)E → f_q E is the induced map, and the *q-th slice* is s_q E := cofib(f_(q+1)E → f_q E) (Voe02
 §1, p. 371; SO12 §5).
@@ -1658,12 +1681,12 @@ Prove:
 - MotivesAndAlgebraicCycles §0.5 treats numerical equivalence for Chow groups. 0.5 is the version
   for any oriented theory and agrees with §0.5 for CH* in a Check.
 - MotivesAndAlgebraicCycles Layer 4 owns finite correspondences, DM_eff(k, R) as a triangulated
-  category, cancellation and DM_gm(k, R), and, in the section §4.21 that this roadmap adds there,
-  the ∞-categorical DM_eff(k, R) with the functor M and change of coefficients. Layer 11 consumes
-  them and owns the effective motive functor on H•(k), which names this roadmap's motivic spaces.
+  category, cancellation and DM_gm(k, R), and, in §4.21, the ∞-categorical DM_eff(k, R) with the
+  functor M and change of coefficients. Layer 11 consumes them and owns the effective motive functor
+  on H•(k), which names this roadmap's motivic spaces.
 - EnhancedDerivedSheaves owns presentable ∞-categories. The pointed objects with their smash product
-  and the t-structure generated by a small set are the sections §§E5:presentability.7–.8 that this
-  roadmap adds there; 3.3 and Layer 12 apply them to H(S) and SH(S).
+  and the t-structure generated by a small set are its §§E5:presentability.7–.8; 3.3 and Layer 12
+  apply them to H(S) and SH(S).
 - GeneralizedCohomology §2.11 owns Day convolution on presheaves of spaces with its universal
   property. 3.2 (i) identifies it, for the cartesian product of Sm_S, with the product of
   presheaves, and 11.1 extends the motive functor through it.
@@ -1796,7 +1819,7 @@ These are cited where the text uses them.
 - §E5:presentability.2 (presentable categories, their limits and spectra): *PrL*, *PrR*,
   *presentable_limit_right*, *spectra*, *presentableTensor*, *tensorInversion* and
   *tensorInversionUniversal* (3.3, 6.1–6.4, 11.1).
-- Sections that this roadmap adds at the end of Layer E5:presentability:
+- At the end of Layer E5:presentability:
   - §E5:presentability.7 (*pointed objects and the smash product*). For a presentably symmetric
     monoidal ∞-category C, the ∞-category C_∗ of objects under a terminal object (as with Tau Ceti
     `SSet.coslice`) is presentable and equivalent to C ⊗ Spaces_∗. It carries a presentably
@@ -1893,31 +1916,32 @@ These are cited where the text uses them.
   bundles (11.1–11.2).
 - §4.18 (representability, Borel–Moore homology, and the Chow bridge): CH^b(X) ⊗ R ≃ Hom(M(X),
   R(b)[2b]) (11.2).
-- A section that this roadmap adds at the end of Layer 4: §4.21 (*the ∞-categorical enhancement of
-  DM_eff(k, R)*). For a field k and a commutative ring R, let DM_eff^∞(k, R) be the accessible
-  localization of the enhanced derived ∞-category of the Nisnevich sheaves with transfers of §4.3
-  (EnhancedDerivedSheaves §E1.3) at the maps R_tr(X × 𝔸¹)[n] → R_tr(X)[n] for X in Sm_k and n ∈ ℤ,
-  so that its kernel is the localizing subcategory generated by the cones of R_tr(X × 𝔸¹) → R_tr(X),
-  as in §4.6. It is a presentably symmetric monoidal stable ∞-category whose homotopy category is
-  §4.6's unbounded DM_eff(k, R) with its derived tensor product. The symmetric monoidal structure is
-  obtained by EnhancedDerivedSheaves §E5:abstract.3 in two steps: on the enhanced derived
-  ∞-category, from the cofibrant complexes of the symmetric monoidal Nisnevich-descent model
-  structure on complexes of Nisnevich sheaves with transfers, whose cofibrations are generated by
-  the boundary inclusions of the disc complexes on the R_tr(X), with the tensor product ⊗_tr of §4.2
-  sheafified as in §4.3 (CD19 Proposition 5.1.12, p. 171); then on the localization, since §4.6's 𝔸¹
-  kernel is a tensor ideal (CD19 Definition 5.2.16, p. 190). On the cofibrant complexes, which are
-  built from the R_tr(X), ⊗_tr computes §4.6's derived tensor product, and R_tr(X) ⊗_tr R_tr(Y) =
-  R_tr(X × Y). X ↦ M(X) is a symmetric monoidal functor from the nerve of Sm_k with the cartesian
-  product to DM_eff^∞(k, R) that sends ∅ to 0, elementary distinguished squares to cocartesian
-  squares and the projections X × 𝔸¹ → X to equivalences. A ring map R → R′ induces a
-  colimit-preserving symmetric monoidal functor DM_eff^∞(k, R) → DM_eff^∞(k, R′) sending the motive
-  of X with coefficients R to that with coefficients R′, which on homotopy categories is §4.6's
-  derived coefficient change. For perfect k, − ⊗ R(1) is fully faithful on all of DM_eff^∞(k, R):
-  §4.9 gives it on compact objects, and since R(1) is compact, the objects at which the unit of − ⊗
-  R(1) and its right adjoint is an equivalence form a localizing subcategory containing the compact
-  generators of §4.6. It rests on §§4.2, 4.3, 4.6, 4.9 and 4.12 and on EnhancedDerivedSheaves
-  §§E1.3, E3.2, E5:abstract.3 and E5:presentability.1, with the Cisinski–Déglise locators of §4.6
-  and those above. Used in 11.1–11.2.
+- At the end of Layer 4, §4.21 (*the ∞-categorical enhancement of DM_eff(k, R)*). For a field k and a
+  commutative ring R, let DM_eff^∞(k, R) be the accessible localization of the enhanced derived
+  ∞-category of the Nisnevich sheaves with transfers of §4.3 (EnhancedDerivedSheaves §E1.3) at the
+  maps R_tr(X × 𝔸¹)[n] → R_tr(X)[n] for X in Sm_k and n ∈ ℤ, so that its kernel is the localizing
+  subcategory generated by the cones of R_tr(X × 𝔸¹) → R_tr(X), as in §4.6. It is a presentably
+  symmetric monoidal stable ∞-category whose homotopy category is §4.6's unbounded DM_eff(k, R) with
+  its derived tensor product. The symmetric monoidal structure is obtained by EnhancedDerivedSheaves
+  §E5:abstract.3 in two steps: on the enhanced derived ∞-category, from the cofibrant complexes of
+  the symmetric monoidal Nisnevich-descent model structure on complexes of Nisnevich sheaves with
+  transfers, whose cofibrations are generated by the boundary inclusions of the disc complexes on the
+  R_tr(X), with the tensor product ⊗_tr of §4.2 sheafified as in §4.3 (CD19 Proposition 5.1.12, p.
+  171); then on the 𝔸¹-localization of CD19 Definition 5.2.16 (p. 190), since §4.6's 𝔸¹ kernel is a
+  tensor ideal. On the cofibrant complexes, which are built from the R_tr(X), ⊗_tr computes §4.6's
+  derived tensor product, and R_tr(X) ⊗_tr R_tr(Y) = R_tr(X × Y). X ↦ M(X) is a symmetric monoidal
+  functor from the nerve of Sm_k with the cartesian product to DM_eff^∞(k, R) that sends ∅ to 0,
+  elementary distinguished squares to cocartesian squares and the projections X × 𝔸¹ → X to
+  equivalences. A ring map R → R′ induces a colimit-preserving symmetric monoidal functor
+  DM_eff^∞(k, R) → DM_eff^∞(k, R′) sending the motive of X with coefficients R to that with
+  coefficients R′, which on homotopy categories is §4.6's derived coefficient change. For perfect k,
+  − ⊗ R(1) is fully faithful on all of DM_eff^∞(k, R): §4.9 gives it on compact objects. − ⊗ R(1)
+  sends each compact generator M(X) of §4.6 to a compact object, a direct summand of M(X × 𝔾_m)[−1]
+  by §4.12 and M(X) ⊗ M(Y) ≃ M(X × Y) (§4.6), so its right adjoint preserves colimits, and the
+  objects at which the unit of the adjunction is an equivalence form a localizing subcategory
+  containing those generators. It rests on §§4.2, 4.3, 4.6, 4.9 and 4.12 and on
+  EnhancedDerivedSheaves §§E1.3, E3.2, E5:abstract.3 and E5:presentability.1, with the
+  Cisinski–Déglise locators of §4.6 and those above. Used in 11.1–11.2.
 
 ## References
 
@@ -1952,7 +1976,7 @@ page of the file is given.
   4.8.1.21 (p. 715); Proposition 4.8.2.11 (p. 720).
 - [BH21] T. Bachmann, M. Hoyois, *Norms in motivic homotopy theory*, Astérisque 425 (2021),
   arXiv:1711.03061: §2.2 (p. 13); §4.1 (p. 19); Remark 15.24 (p. 90); §16.2 and Theorem 16.13 (from
-  p. 95); Appendix A, Proposition A.2 (p. 104).
+  p. 95); Appendix A, Proposition A.2 (pp. 103–104).
 - [Hoy15] M. Hoyois, *From algebraic cobordism to motivic cohomology*, J. reine angew. Math. 702
   (2015), arXiv:1210.7182v5: §2 (pp. 3–4); §2.1, Lemmas 2.1–2.2 (pp. 4–5); Theorem 2.3 and
   Corollary 2.4.
@@ -1963,8 +1987,9 @@ page of the file is given.
   (2013), arXiv:1307.6596: Remark 2.8 and Example 2.12; Remark 4.3; Definition 4.7 (p. 20);
   Proposition 4.10 (p. 21).
 - [PPR08] I. Panin, K. Pimenov, O. Röndigs, *A universality theorem for Voevodsky's algebraic
-  cobordism spectrum*, Homology Homotopy Appl. 10 (2008), arXiv:0709.4116: §1.1 (p. 3); Definition
-  1.2.1 and Example 1.2.3 (pp. 3–4); §2 (p. 4); §2.1 (p. 8) and Definition 2.1.1 (p. 10).
+  cobordism spectrum*, Homology Homotopy Appl. 10 (2008), arXiv:0709.4116: §1.1 (p. 3); §1.2,
+  Definition 1.2.1 and Example 1.2.3 (pp. 3–4); §2 (p. 4); §2.1 (pp. 8–9) and Definition 2.1.1 (p.
+  10).
 - [NSO09] N. Naumann, M. Spitzweck, P. A. Østvær, *Motivic Landweber exactness*, arXiv:0806.0274v3:
   §6.2 (pp. 16–17); §10 (p. 38).
 - [CD19] D.-C. Cisinski, F. Déglise, *Triangulated categories of mixed motives*, Springer, 2019,
@@ -1977,7 +2002,7 @@ page of the file is given.
   30 (2019), arXiv:1011.0650: Theorem 1.5 (p. 4); §5 (pp. 14–15); §7, (7.1) (p. 20), Definition 7.1
   and Theorems 7.2 and 7.5 (p. 21).
 - [Voe02] V. Voevodsky, *A possible new approach to the motivic spectral sequence for algebraic
-  K-theory*, Contemp. Math. 293 (2002): §1 (p. 371); §2 (p. 373).
+  K-theory*, Contemp. Math. 293 (2002): §1 (p. 371); §2 (p. 372).
 - [SO12] M. Spitzweck, P. A. Østvær, *Motivic twisted K-theory*, arXiv:1008.4915v1: §5; Definition
   5.5 (p. 21); Lemma 5.6 and Theorem 5.7 (p. 22).
 - [Bac17] T. Bachmann, *The generalized slices of hermitian K-theory*, J. Topology 10 (2017),
