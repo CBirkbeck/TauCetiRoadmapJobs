@@ -1,0 +1,17 @@
+{
+ "review": {
+  "status": "accepted",
+  "reviewer": "independent-review-PRREVIEW-ComplexManifolds~9",
+  "head": "c7f9a4f42010cc49cbb03e7dbe3b4cf1a8eab887",
+  "pr": 6292,
+  "folder": "ComplexManifolds",
+  "date": "2026-12-15",
+  "findings": 0,
+  "blocking": 0,
+  "corrections": 4,
+  "format_notes": 0,
+  "notes": "review of the change against main: 93 changed lines since c50442c. Checked the new §1.6 (injective holomorphic maps): its statement, every step of its route on computed instances, and its three Checks; the 12 library declarations it cites, at the pins (10 by #check, 2 read at source); PELModuliPartII §10.2(i)'s use of it; ownership on main and at the open heads; the record (7 of 7 milestones kept, one item added); the description, read in full. The seeded sample lies in untouched text that the change does not affect. Automatic checks all passed; depcheck 0 problems; Suggested.lean elaborates (exit 0). Four small corrections, none blocking: Tau Ceti's IsLocalDiffeomorph.diffeomorphOfInjective provides the route's last step; §1.6 has no source; the description says 'from Mathlib declarations'; Suggested.lean says nothing about the statable §1.6.",
+  "text": "84e49894d8e48a22",
+  "supplier_gaps": "add"
+ }
+}
