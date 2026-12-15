@@ -1,0 +1,29 @@
+{
+ "review": {
+  "status": "accepted",
+  "reviewer": "independent-review-PRREVIEW-CrystallineCohomology~31",
+  "head": "711d69a3f50b0e66b371e3aa2ad1a2362ec09af4",
+  "pr": 6292,
+  "folder": "CrystallineCohomology",
+  "date": "2026-12-15",
+  "findings": 0,
+  "blocking": 0,
+  "corrections": 1,
+  "format_notes": 1,
+  "notes": "incremental re-review of 61 changed lines since 17bb72a: the new definitions in CR.6.4-CR.6.5 (levelwise smooth and flat morphisms of weak formal schemes, fibre products, differentials, weak completions of finitely generated algebras, blow-ups, Zariski log structures) and the two new Checks recomputed; supplier citations of AdicSpacesPartIV F1.5, F1.8-F1.10, F1.17-F1.18 resolved at this head; Grosse-Klonne sections 5.1-5.2 read; previous C01 and C02 repaired, N01 carried; title and description read at the live head (one duplicated bullet, C01); no seeded sample target in the changed text; automatic checks passed, depcheck 0 problems, Suggested.lean elaborates with sorry warnings only.",
+  "text": "a9d91fee5969fd7f",
+  "supplier_gaps": "add",
+  "carried": {
+   "from": "711d69a3f50b0e66b371e3aa2ad1a2362ec09af4",
+   "head": "711d69a3f50b0e66b371e3aa2ad1a2362ec09af4",
+   "findings": 1,
+   "lines": 0,
+   "folders": [],
+   "corrections": true
+  },
+  "rewrote": {
+   "from": "4d5d80686bf14149",
+   "to": "4d5d80686bf14149"
+  }
+ }
+}
