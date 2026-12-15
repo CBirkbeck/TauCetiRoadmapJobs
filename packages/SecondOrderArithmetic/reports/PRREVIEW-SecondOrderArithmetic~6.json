@@ -1,0 +1,17 @@
+{
+ "review": {
+  "status": "accepted",
+  "reviewer": "independent-review-PRREVIEW-SecondOrderArithmetic~6",
+  "head": "fb525532009ae18ea2661b951134eb55823f8de8",
+  "pr": 6048,
+  "folder": "SecondOrderArithmetic",
+  "date": "2026-12-15",
+  "findings": 0,
+  "blocking": 0,
+  "corrections": 1,
+  "format_notes": 1,
+  "notes": "incremental re-review of 123 changed lines since 0e13dee. Checked: every previous remark (R01, R02 repaired; C01, C02, C04-C07, N01 repaired; C03, N02 partly, C03 carried as one small correction); the changed passages of 1.2, 2.3, 2.4, 2.5, 2.6, 3.1, 3.2, 3.4, 4.3, 4.4 and the Lean statements touched (exists_primrec, IsTree), with computed rows; Suggested.lean elaborates with 35 sorry warnings and nothing else; one-tactic probe on exists_primrec closes nothing; IsTree proved equal to prefix closure on a scratch copy; dependency check 0 problems; ComputabilityTheory sections 1.2 and 5.1 resolved on main; automatic checks: one hit set aside as a false positive (a Mathlib name read as the roadmap's own). No source locator could be checked: neither Simpson nor Dzhafarov-Mummert is readable from a legal place (left to the human reviewers).",
+  "text": "817b9a9aeedd29b6",
+  "supplier_gaps": "add"
+ }
+}
