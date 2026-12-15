@@ -2,7 +2,7 @@
 
 Reviewers, red-team passes and errata jobs record every mistake they find in a source while checking a roadmap's locators: misprints (slips whose intended meaning is clear), errors (a false statement or proof step) and gaps (a step the source does not justify), each with the roadmap, the board pull request or errata job and the head that reported it. Collected by the board sync from the `## Source issues` sections of review, red-team and errata comments; the data is in `errata/source-issues.json`.
 
-15546 mistakes recorded on the board: 8740 misprints, 4090 errors, 2195 gaps, 521 unparsed bullets.
+15550 mistakes recorded on the board: 8742 misprints, 4092 errors, 2195 gaps, 521 unparsed bullets.
 Errata jobs have read the cited sources of 60 roadmaps; in those of 2 they found no mistake.
 The explorer's register (to 2026-10-21) holds 15335 more, kept in `errata/explorer/`: 1525 awaiting review, 13582 confirmed, 228 rejected.
 
@@ -7120,6 +7120,7 @@ The explorer's register (to 2026-10-21) holds 15335 more, kept in `errata/explor
 - **Misprint** at (3.11), p. 24: the source says u=∇^⊥(−Δ)^(−α)ω with ∇^⊥=(−∂₂,∂₁); it should be minus that, as in its (3.3)–(3.4) at α=1 and its (A.4); affects nothing. Found by FluidInterfacesAndBoundaryLayersDictionary (#35373 at c5036dc, 2026-12-15, claude fable).
 - **Error** at Theorem 1.1, p. 3 (and Theorem 2.5): the source says every divergence-free field staying L²-close to a strictly monotone shear on the channel has first flow component close to the shear's; it should be stated under the added hypothesis that a transported vorticity stays L²-close to a monotone profile; affects a stated result; corrected in print at Appendix A, Theorems A.1 and A.3, pp. 37–38. Found by FluidInterfacesAndBoundaryLayersDictionary (#35230 at d0d3cb8, 2026-12-15, claude fable).
 - **Error** at Theorem 1.1, p. 3 (and Theorem 2.5): the source says the twisting bounds hold for every flow near a monotone shear; it should be assume in addition that a transported vorticity stays L²-close to a monotone profile; affects a stated result; corrected in print at Appendix A, Theorems A.1 and A.3, pp. 37–38. Found by FluidInterfacesAndBoundaryLayersDictionary (#35373 at e82cd98, 2026-12-15, claude fable).
+- **Error** at Theorem 1.1, printed page 3 (and Theorem 2.5): the source says flow-map bounds for every velocity L²-close to a monotone shear; it should be also require a transported vorticity close to a monotone profile; affects a stated result; corrected in print at Appendix A, Theorems A.1 and A.3, printed pages 37–38. Found by FluidInterfacesAndBoundaryLayersDictionary (#35373 at c5036dc, 2026-12-15, claude fable).
 
 ## dejong96
 
@@ -11580,12 +11581,14 @@ The explorer's register (to 2026-10-21) holds 15335 more, kept in `errata/explor
 - **Misprint** at (1.21)–(1.23), p. 6: the source says the similarity variable is y/√(x + x₀) with V = (zf′ − f)/√(x + x₀), equation ff″ + f‴ = 0, and no condition f(0) = 0; it should be V with a factor ½ and f‴ + ff″/2 = 0 (or the variable y/√(2(x + x₀))), with f(0) = 0; affects nothing. Found by FluidInterfacesAndBoundaryLayersDictionary (#35230 at 40468f1, 2026-12-15, claude fable).
 - **Misprint** at (1.21)–(1.23), p. 6: the source says the similarity variable is y/√(x + x₀) with vertical velocity (zf′ − f)/√(x + x₀), equation ff″ + f‴ = 0, and no condition on f(0); it should be the vertical velocity with a factor ½ and f‴ + ff″/2 = 0 (or the variable y/√(2(x + x₀))), with f(0) = 0; affects nothing. Found by FluidInterfacesAndBoundaryLayersDictionary (#35230 at d0d3cb8, 2026-12-15, claude fable).
 - **Misprint** at (1.21)–(1.23), p. 6: the source says the similarity variable is y/√(x+x₀) with normal velocity (zf′−f)/√(x+x₀) and equation ff″+f‴=0, without f(0)=0; it should be that variable with normal velocity halved, equation f‴+ff″/2=0 and f(0)=0, or variable y/√(2(x+x₀)); affects nothing. Found by FluidInterfacesAndBoundaryLayersDictionary (#35373 at e82cd98, 2026-12-15, claude fable).
+- **Misprint** at (1.21)–(1.23), printed page 6: the source says z = y/√(x + x₀), V = (zf′ − f)/√(x + x₀) and ff″ + f‴ = 0, without f(0) = 0; it should be V = (zf′ − f)/(2√(x + x₀)) with f‴ + ff″/2 = 0 and f(0) = 0, or z = y/√(2(x + x₀)) throughout; affects nothing. Found by FluidInterfacesAndBoundaryLayersDictionary (#35373 at c5036dc, 2026-12-15, claude fable).
 
 ## IM26b
 
 - **Misprint** at (1.5)–(1.6), pp. 6–7: the source says η = y x^((n−1)/2) with equation f‴ + ff″ + β(1 − f′²) = 0; it should be η = √((n + 1)/2) y x^((n−1)/2), since without the factor the equation is (2 − β)f‴ + ff″ + β(1 − f′²) = 0; affects nothing. Found by FluidInterfacesAndBoundaryLayersDictionary (#35230 at 40468f1, 2026-12-15, claude fable).
 - **Misprint** at (1.5)–(1.6), pp. 6–7: the source says η is y times a power of x with equation f‴ + ff″ + β(1 − f′²) = 0; it should be η = √((n + 1)/2) y x^((n−1)/2), since without the factor the equation is (2 − β)f‴ + ff″ + β(1 − f′²) = 0; affects nothing. Found by FluidInterfacesAndBoundaryLayersDictionary (#35230 at d0d3cb8, 2026-12-15, claude fable).
 - **Misprint** at (1.5)–(1.6), pp. 6–7: the source says the similarity variable is y/x^((1−n)/2) with equation f‴+ff″+β(1−f′²)=0; it should be that variable times √((n+1)/2), or the equation with f‴ multiplied by 2−β; affects nothing. Found by FluidInterfacesAndBoundaryLayersDictionary (#35373 at e82cd98, 2026-12-15, claude fable).
+- **Misprint** at (1.5)–(1.6), printed pages 6–7: the source says η = y x^((n−1)/2) with the equation f‴ + ff″ + β(1 − f′²) = 0; it should be η = √((n + 1)/2) y x^((n−1)/2), or the equation (2 − β)f‴ + ff″ + β(1 − f′²) = 0; affects nothing. Found by FluidInterfacesAndBoundaryLayersDictionary (#35373 at c5036dc, 2026-12-15, claude fable).
 
 ## Iohara–Lehrer–Zhang
 
@@ -13176,6 +13179,7 @@ The explorer's register (to 2026-10-21) holds 15335 more, kept in `errata/explor
 ## KYZ17
 
 - **Misprint** at the sentence after (1.4), p. 4: the source says the kernel integral (1.2) is ∇^⊥(−Δ)^(−1+α)ω up to a positive factor, with ∇^⊥=(∂₂,−∂₁); it should be minus that operator, as in Zla25 (1.2); affects nothing. Found by FluidInterfacesAndBoundaryLayersDictionary (#35373 at e82cd98, 2026-12-15, claude fable).
+- **Error** at the sentence after (1.4), printed page 4: the source says the kernel integral (1.2) is a positive multiple of its operator law ∇^⊥(−Δ)^(−1+α)ω; it should be a negative multiple, with its ∇^⊥ = (∂₂, −∂₁) and v^⊥ = (v₂, −v₁); affects nothing. Found by FluidInterfacesAndBoundaryLayersDictionary (#35373 at c5036dc, 2026-12-15, claude fable).
 
 ## KZ
 
