@@ -1,0 +1,28 @@
+{
+ "review": {
+  "status": "accepted",
+  "reviewer": "independent-review-PRREVIEW-FunctionFieldArithmetic~18",
+  "head": "996d153b99b3ef3df5a1385af8f7bfc51486a2c5",
+  "pr": 6292,
+  "folder": "FunctionFieldArithmetic",
+  "date": "2026-12-15",
+  "findings": 0,
+  "blocking": 0,
+  "corrections": 5,
+  "format_notes": 2,
+  "notes": "review of the change against main: 491 changed lines since c50442c. The folder is identical to the one the previous review read (no finding then; its five small corrections and two format notes are not taken up and are restated). Recomputed the statements, routes and Checks of the new sections 1.3, 4.11, 5.7a, 6.10 and 6.11 (adversarial table with values), resolved their 21 supplier citations at this head, and checked the new needs of 6.4 and 7.1 for cycles. Sample: 1.3 and 6.10 are new and cite no source; 6.4 (Morris I 3.7, 4.1-4.7) and 7.6 (Feng-Yun-Zhang 2.6, Theorem 2.8) checked against the text; the other sampled targets lie in untouched, unaffected text. Automatic checks: dependency check 0 problems; elaboration of Suggested.lean exit 0 with 16 sorry warnings only; the one TeX-syntax hit is inside a fenced block and set aside. No layer or item of the README on main removed or renumbered; no change outside the pull request's own folders.",
+  "text": "57472111669d943a",
+  "supplier_gaps": "add",
+  "carried": {
+   "from": "996d153b99b3ef3df5a1385af8f7bfc51486a2c5",
+   "head": "239ed7e3455b42cde4a081838649431fbb1d4004",
+   "findings": 4,
+   "lines": 67,
+   "folders": [
+    "FunctionFieldArithmetic"
+   ],
+   "corrections": true,
+   "onto": "a9156fce60f4283dba62729491cddf0172acea30"
+  }
+ }
+}
