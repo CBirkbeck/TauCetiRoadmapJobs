@@ -1,0 +1,17 @@
+{
+ "review": {
+  "status": "accepted",
+  "reviewer": "independent-review-PRREVIEW-AdelicUnitaryGroupsAndAlgebraicModularForms~25",
+  "head": "4c2c0cac8dc0b0c7d25510c1e28673b3b056701b",
+  "pr": 6490,
+  "folder": "ShortGRH/AdelicUnitaryGroupsAndAlgebraicModularForms",
+  "date": "2026-12-15",
+  "findings": 0,
+  "blocking": 0,
+  "corrections": 0,
+  "format_notes": 0,
+  "notes": "incremental re-review of 2 changed lines since eef8401: the Origin paragraph of 3.3 (stray article removed; previous N01 repaired, nothing new introduced); the two HermitianFormsAndLattices citations of that paragraph resolved on main (3.1, 3.5 (a)); 3.3 (a) recomputed over Q(i); none of the 15 sampled targets lies in the change; pull request title and description checked against the head; automatic checks all pass; depcheck 0 problems; Suggested.lean elaborates with sorry as the only warning; nothing changed outside the folder",
+  "text": "082a0f81e0115c04",
+  "supplier_gaps": "add"
+ }
+}
