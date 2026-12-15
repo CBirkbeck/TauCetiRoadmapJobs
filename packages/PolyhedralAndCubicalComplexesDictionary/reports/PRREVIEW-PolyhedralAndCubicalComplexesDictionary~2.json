@@ -1,0 +1,25 @@
+{
+ "review": {
+  "status": "accepted",
+  "reviewer": "independent-review-PRREVIEW-PolyhedralAndCubicalComplexesDictionary~2",
+  "head": "7cbd2466ca0c885499aeb337aedc2220bccc4225",
+  "pr": 6414,
+  "folder": "PolyhedralAndCubicalComplexesDictionary",
+  "date": "2026-12-15",
+  "findings": 0,
+  "blocking": 0,
+  "corrections": 1,
+  "format_notes": 2,
+  "notes": "Full review of an unchanged head. Sample: all locators of 2.1, 2.2, 3.1, 3.2, 3.4, 5.1, 5.2, 6.1, 7.1, 7.2, 7.3, 7.4, 8.2, 9.3, 9.4 read in LR24, Mun25, HW08, Lea13, Hat02, Cha07, Lin25, LW24, MN17, Zho20 (about 55 distinct locators); the Checks of the sampled sections and of 1.1, 1.2, 4.1, 4.2, 9.1, 9.2 recomputed; about 50 library declarations opened at the pins; 10 supplier citations resolved (LengthSpacesAndPointedLimitsDictionary at its open head, SpecialFunctionsRankOneSymmetricSpaces and AlgebraicTopology); the kernel statement of the added AlgebraicTopology section 1.7 elaborated in a scratch probe. Automatic checks all passed; Suggested.lean elaborates with no warning and declares nothing; dependency check 0 problems. The previous review's description correction is not repaired and is raised again. Bridson-Haefliger not readable (remarks only).",
+  "text": "77f87a80234b00e4",
+  "supplier_gaps": "add",
+  "carried": {
+   "from": "7cbd2466ca0c885499aeb337aedc2220bccc4225",
+   "head": "7cbd2466ca0c885499aeb337aedc2220bccc4225",
+   "findings": 1,
+   "lines": 0,
+   "folders": [],
+   "corrections": true
+  }
+ }
+}
