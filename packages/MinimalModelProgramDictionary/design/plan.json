@@ -92,7 +92,7 @@
           "id": "0.2",
           "kind": "definition",
           "name": "TauCeti.MMP.canonicalSheaf",
-          "statement": "For a normal integral Noetherian scheme with a dualizing complex ω•, dimension function δ and generic point η, the canonical sheaf is ω_X = H^(−δ(η))(ω•); canonical divisors are Weil divisors K_X with O_X(K_X) ≅ ω_X, one linear equivalence class; the fixed choices are π^!ω•_S for schemes of finite type over a base and f^!ω•_X for proper birational f, giving f_*K_Y = K_X.",
+          "statement": "For a normal integral Noetherian scheme with a dualizing complex ω•, dimension function δ (δ(x) the shift normalising ω•_(X,x), so δ(η) − δ(x) = dim O_(X,x)) and generic point η, the canonical sheaf is ω_X = H^(−δ(η))(ω•), whose stalks are (S₂) since the lowest cohomology K_A = H^(−d) of a normalised dualizing complex of a local ring of dimension d is (S₂); canonical divisors are Weil divisors K_X with O_X(K_X) ≅ ω_X, one linear equivalence class; the fixed choices are π^!ω•_S for schemes of finite type over a base and f^!ω•_X for proper birational f, giving f_*K_Y = K_X.",
           "hypotheses": [
             "X normal integral Noetherian with a dualizing complex"
           ],
@@ -103,11 +103,16 @@
           "prerequisites": [
             "target:0.1",
             "roadmap:SchemeAndStackFoundations §0.6",
+            "roadmap:SchemeAndStackFoundations §2.5",
+            "roadmap:SchemeAndStackFoundations §2.7",
             "roadmap:SchemeAndStackFoundations §2.19",
             "roadmap:SchemeAndStackFoundations §2.20",
             "roadmap:SchemeAndStackFoundations §2.21",
+            "roadmap:DeformationAndDerivedPatchingAlgebra §3.9",
+            "roadmap:DeformationAndDerivedPatchingAlgebraPartII §K0.7",
             "tauceti:TauCeti.AlgebraicGeometry.SchemeWeilDivisor.sheaf",
-            "tauceti:TauCeti.AlgebraicGeometry.SchemeWeilDivisor.nonempty_iso_sheaf_of_linearlyEquivalent"
+            "tauceti:TauCeti.AlgebraicGeometry.SchemeWeilDivisor.nonempty_iso_sheaf_of_linearlyEquivalent",
+            "tauceti:TauCeti.AlgebraicGeometry.canonicalDivisorOfSeparating"
           ],
           "api": [
             {
@@ -124,6 +129,11 @@
               "name": "canonicalClass_twist",
               "role": "compatibility",
               "statement": "Replacing ω• by ω• ⊗ L[n] changes the canonical class by the class of L."
+            },
+            {
+              "name": "canonicalModule_S2",
+              "role": "structure",
+              "statement": "For a Noetherian local ring A of dimension d with a normalised dualizing complex ω•, H^i(ω•) = 0 for i < −d and K_A = H^(−d)(ω•) satisfies depth (K_A)_𝔭 ≥ min(2, dim A_𝔭) at every prime 𝔭 (Stacks, Lemma 48.22.3, Tag 0AWK)."
             }
           ],
           "tests": [
@@ -175,7 +185,9 @@
             "roadmap:SchemeAndStackFoundations §2.21",
             "roadmap:SchemeAndStackFoundations §4.11",
             "tauceti:TauCeti.AlgebraicGeometry.IsModification",
-            "mathlib:AlgebraicGeometry.Scheme.ord"
+            "mathlib:AlgebraicGeometry.Scheme.ord",
+            "roadmap:LogCalabiYauPairs §2.2",
+            "roadmap:MultiplierIdealsOfPairsAndPointSeparation §9.10a"
           ],
           "api": [
             {
@@ -246,13 +258,19 @@
             "roadmap:SchemeAndStackFoundations §4.17",
             "tauceti:AlgebraicGeometry.Scheme.IsSNCSupport",
             "tauceti:AlgebraicGeometry.Scheme.IdealSheafData.IsStrictNormalCrossings",
-            "roadmap:LogCalabiYauPairs §2.3"
+            "roadmap:LogCalabiYauPairs §2.3",
+            "roadmap:MultiplierIdealsOfPairsAndPointSeparation §9.10a"
           ],
           "api": [
             {
               "name": "klt_plt_dlt_lc",
               "role": "implication",
-              "statement": "klt ⇒ plt ⇒ dlt ⇒ lc and terminal ⇒ canonical."
+              "statement": "klt ⇒ plt ⇒ dlt ⇒ lc and terminal ⇒ canonical; for dlt ⇒ lc the divisors with centre in the snc locus are covered by the local estimate."
+            },
+            {
+              "name": "snc_local_estimate",
+              "role": "estimate",
+              "statement": "If the generic point ξ of the centre of E lies in the snc locus, then a(E, X, Δ) ≥ −1, with equality only if exactly dim O_(X,ξ) components of coefficient 1 pass through ξ; proved for regular excellent local schemes by raising coefficients, blowing up centres and termination."
             },
             {
               "name": "klt_iff_total",
@@ -472,7 +490,7 @@
           "id": "1.3",
           "kind": "definition",
           "name": "TauCeti.MMP.relativeCones",
-          "statement": "For π : X → S projective with X normal integral: π-big ℝ-Cartier divisors, and inside N¹(X/S) the effective, pseudo-effective, movable, nef and ample cones.",
+          "statement": "For π : X → S projective with X normal integral: π-big ℝ-Cartier divisors, and inside N¹(X/S) the effective, pseudo-effective, movable, nef and ample cones; π-ample ℝ-Cartier divisors are those with class in Amp(X/S).",
           "hypotheses": [
             "π : X → S projective",
             "X normal integral"
@@ -487,8 +505,10 @@
             "roadmap:AlgebraicModuliForArithmeticGeometryPartII §1.6",
             "roadmap:AlgebraicModuliForArithmeticGeometryPartII §1.7",
             "roadmap:AlgebraicModuliForArithmeticGeometryPartII §3.3",
+            "roadmap:AlgebraicModuliForArithmeticGeometry §1.2",
             "target:0.1",
-            "mathlib:PointedCone"
+            "mathlib:PointedCone",
+            "tauceti:TauCeti.AlgebraicGeometry.Scheme.CartierDivisor.toLineBundleClass_surjective"
           ],
           "api": [
             {
@@ -499,7 +519,12 @@
             {
               "name": "movable_le_pseff",
               "role": "inclusion",
-              "statement": "Mov(X/S) lies in the closure of Eff(X/S)."
+              "statement": "When S carries an ample invertible sheaf, Mov(X/S) lies in the closure of Eff(X/S)."
+            },
+            {
+              "name": "realAmple_iff_mem_amp",
+              "role": "characterisation",
+              "statement": "When X carries a π-ample invertible sheaf, an ℝ-Cartier divisor is π-ample (a positive combination of Cartier divisors with π-ample sheaves) iff its class lies in Amp(X/S)."
             }
           ],
           "tests": [
@@ -543,14 +568,9 @@
           ],
           "api": [
             {
-              "name": "contraction_iso_iff",
-              "role": "characterisation",
-              "statement": "A contraction of F is an isomorphism iff F contains no class of a π-contracted curve."
-            },
-            {
-              "name": "ray_spanned",
+              "name": "contracted_cone",
               "role": "structure",
-              "statement": "A non-isomorphic contraction of a ray R has R = ℝ_(≥0)[C] for every contracted C."
+              "statement": "For a contraction φ of F, the closed cone NE(φ) spanned by φ-contracted curves lies in F, vanishes iff φ is an isomorphism, and equals F when F is a ray and φ is not an isomorphism."
             },
             {
               "name": "contraction_unique",
@@ -595,7 +615,8 @@
             "target:0.2",
             "roadmap:AlgebraicModuliForArithmeticGeometryPartII §3.3",
             "tauceti:TauCeti.AlgebraicGeometry.SchemeWeilDivisor.sheaf",
-            "tauceti:TauCeti.AlgebraicGeometry.SchemeWeilDivisor.sheafMul",
+            "tauceti:TauCeti.AlgebraicGeometry.SchemeWeilDivisor.sectionsMul",
+            "tauceti:TauCeti.AlgebraicGeometry.SchemeWeilDivisor.tensorPresheafHom",
             "mathlib:GradedAlgebra"
           ],
           "api": [
@@ -975,7 +996,8 @@
           "prerequisites": [
             "target:0.1",
             "target:0.3",
-            "target:0.4"
+            "target:0.4",
+            "target:2.4"
           ],
           "api": [],
           "tests": [
@@ -1016,7 +1038,8 @@
             "roadmap:SchemeAndStackFoundations §0.3",
             "tauceti:CategoryTheory.CommMon.relativeProj",
             "roadmap:AlgebraicModuliForArithmeticGeometryPartII §1.7",
-            "roadmap:AlgebraicModuliForArithmeticGeometryPartII §3.3"
+            "roadmap:AlgebraicModuliForArithmeticGeometryPartII §3.3",
+            "roadmap:CanonicalModelsAndGonality §3.3"
           ],
           "api": [
             {
@@ -1171,6 +1194,8 @@
             "target:0.1",
             "roadmap:SchemeAndStackFoundations §3.4",
             "tauceti:TauCeti.AlgebraicGeometry.SchemeWeilDivisor.sheaf",
+            "tauceti:TauCeti.AlgebraicGeometry.SchemeWeilDivisor.sectionsMul",
+            "tauceti:TauCeti.AlgebraicGeometry.SchemeWeilDivisor.tensorPresheafHom",
             "tauceti:TauCeti.AlgebraicGeometry.SchemeWeilDivisor.sheafMul",
             "roadmap:AnalyticToricGeometryPartII §0.6",
             "mathlib:GradedAlgebra"
@@ -1189,7 +1214,7 @@
             {
               "name": "cox_unique_alg_closed",
               "role": "uniqueness",
-              "statement": "Over algebraically closed k with Γ(O^×) = k^×, any two choice data give isomorphic graded Cox sheaves."
+              "statement": "Over algebraically closed k of any characteristic with Γ(O^×) = k^×, any two choice data give isomorphic graded Cox sheaves: for one K by divisibility of k^×, and for K and K′ by extending the characters to (K + K′)⁰."
             }
           ],
           "tests": [
@@ -1234,7 +1259,8 @@
             "roadmap:SchemeAndStackFoundations §4.7",
             "roadmap:SchemeAndStackFoundations §4.8",
             "roadmap:SchemeAndStackFoundations §4.10",
-            "mathlib:IsAdicComplete"
+            "mathlib:IsAdicComplete",
+            "target:2.4"
           ],
           "api": [
             {
@@ -1275,14 +1301,16 @@
             "X a Mori dream space in sense (a) or (b)"
           ],
           "locator": {
-            "source": "HK00",
-            "where": "Proposition 1.11, p. 5; AAB25 Section 3.6, pp. 35-36"
+            "source": "AAB25",
+            "where": "Section 3.6, pp. 35-36; HK00 Proposition 1.11 (2), p. 5, for the chambers over a field"
           },
           "prerequisites": [
             "target:1.1",
             "target:1.3",
             "target:5.2",
-            "mathlib:PointedCone"
+            "mathlib:PointedCone",
+            "target:0.1",
+            "target:2.4"
           ],
           "api": [
             {
@@ -1335,8 +1363,8 @@
             "dim O_(X,p) = 3, κ(p) = k"
           ],
           "locator": {
-            "source": "BW25",
-            "where": "Section 1.5, p. 6; KOL23 Definition 10.40, p. 371; REI83 §0; KM98 Chapter 5"
+            "source": "KM98",
+            "where": "Chapter 5; REI83 §0; the form with smooth sections is the roadmap's; BW25 Section 1.5, p. 6, for its use; KOL23 Definition 10.40, p. 371"
           },
           "prerequisites": [
             "target:0.5",
@@ -1349,12 +1377,12 @@
             {
               "name": "node_cDV_cA",
               "kind": "computation",
-              "statement": "xy = zw is cDV (section an A₁ point) and cA of rank 4."
+              "statement": "xy = zw is cDV (section an A₁ point), and for char k ≠ 2 cA of rank 4."
             },
             {
               "name": "cA_rank3",
               "kind": "computation",
-              "statement": "x² + y² + z² + t^m is cDV and cA of rank 3, not an ordinary double point."
+              "statement": "For char k ≠ 2, x² + y² + z² + t^m is cDV and cA of rank 3, not an ordinary double point; in characteristic 2 it is singular along a surface."
             },
             {
               "name": "smooth_point",
@@ -1444,7 +1472,8 @@
           "prerequisites": [
             "target:1.1",
             "target:2.3",
-            "target:6.1"
+            "target:6.1",
+            "roadmap:McKaySkewGroup §7.3"
           ],
           "api": [],
           "tests": [
@@ -1489,7 +1518,8 @@
             "mathlib:Module.End",
             "mathlib:TwoSidedIdeal",
             "mathlib:IsLocalRing",
-            "mathlib:IsAdicComplete"
+            "mathlib:IsAdicComplete",
+            "target:2.4"
           ],
           "api": [
             {
@@ -1590,9 +1620,10 @@
           "id": "7.2",
           "kind": "definition",
           "name": "TauCeti.MMP.IsPrimeFanoThreefold",
-          "statement": "Over an algebraically closed field: nodal Fano threefolds; del Pezzo threefolds (index 2, degree H³) and KS25's subclass Pic = ℤH; prime Fano threefolds Pic = ℤ(−K) with genus ½(−K)³ + 1; and families over S by geometric fibres.",
+          "statement": "Over an algebraically closed field of characteristic ≠ 2: nodal Fano threefolds; del Pezzo threefolds (index 2, degree H³) and KS25's subclass Pic = ℤH; prime Fano threefolds Pic = ℤ(−K) with genus ½(−K)³ + 1; and families over S by geometric fibres.",
           "hypotheses": [
-            "k algebraically closed"
+            "k algebraically closed",
+            "char k ≠ 2"
           ],
           "locator": {
             "source": "KS25",
@@ -1979,7 +2010,7 @@
           "id": "9.3",
           "kind": "definition",
           "name": "TauCeti.MMP.IsKSBStableFamily",
-          "statement": "Locally stable and stable families over regular one-dimensional bases, over reduced bases by the valuative test without boundary, and over arbitrary characteristic-0 bases: without boundary (ℚ-Gorenstein with slc fibres) and with standard or major coefficients in KOL23's basic set-up with reflexive pluricanonical sheaves commuting with base change and ω^([M])(MΔ) f-ample.",
+          "statement": "Locally stable and stable families over regular one-dimensional bases, over reduced bases by the valuative test without boundary, and over arbitrary characteristic-0 bases: without boundary (ℚ-Gorenstein with slc fibres) and with standard or major coefficients in KOL23's basic set-up (divisorial subschemes, relative effective Cartier divisors, relative generically Cartier and relative Mumford divisors) with reflexive pluricanonical sheaves commuting with base change and ω^([M])(MΔ) f-ample.",
           "hypotheses": [
             "(a) C regular one-dimensional",
             "(b) S reduced",
@@ -1987,18 +2018,23 @@
           ],
           "locator": {
             "source": "KOL23",
-            "where": "Definitions 2.2-2.3, p. 68; 2.44, p. 92; 3.1, p. 123; 3.40, p. 138; 4.78, p. 178; 6.11, p. 227; 6.19-6.21, pp. 229-230; 6.25-6.26, p. 231"
+            "where": "Definitions 2.2-2.3, p. 68; 2.44, p. 92; 3.1, p. 123; 3.40, p. 138; 4.20, p. 151; 4.24, p. 154; 4.29, p. 156; 4.78, p. 178; 6.11, p. 227; 6.19-6.21, pp. 229-230; 6.25-6.26, p. 231"
           },
           "prerequisites": [
             "target:0.3",
             "target:8.1",
             "target:9.1",
             "target:9.2",
+            "roadmap:SchemeAndStackFoundations §0.17",
             "roadmap:SchemeAndStackFoundations §2.19",
             "roadmap:SchemeAndStackFoundations §2.20",
             "roadmap:AlgebraicModuliForArithmeticGeometryPartII §1.7",
+            "tauceti:AlgebraicGeometry.Scheme.IdealSheafData.IsRelativeEffectiveCartier",
+            "tauceti:AlgebraicGeometry.Scheme.IdealSheafData.IsRelativeEffectiveCartier.comap",
             "mathlib:AlgebraicGeometry.IsProper",
-            "mathlib:IsDiscreteValuationRing"
+            "mathlib:IsDiscreteValuationRing",
+            "roadmap:SchemeAndStackFoundations §2.6",
+            "roadmap:SchemeAndStackFoundations §4.15"
           ],
           "api": [
             {
@@ -2027,6 +2063,16 @@
               "name": "product_family",
               "kind": "degenerate",
               "statement": "Products of a stable pair with standard coefficients with S are KSB-stable."
+            },
+            {
+              "name": "relative_cartier_not_mumford",
+              "kind": "non-example",
+              "statement": "On V(xy − t) → 𝔸¹, the bisection V(x − y) is a relative effective Cartier divisor but not a relative Mumford divisor: it meets the fibre over 0 only at the node, where that fibre is not smooth."
+            },
+            {
+              "name": "embedded_points",
+              "kind": "non-example",
+              "statement": "V(x², xy) ⊂ 𝔸² has an embedded point at the origin and is not a divisorial subscheme; V(x) is."
             }
           ]
         },
@@ -2048,7 +2094,8 @@
             "target:9.3",
             "roadmap:SchemeAndStackFoundations §1.18",
             "roadmap:SchemeAndStackFoundations §5.3",
-            "roadmap:AlgebraicModuliForArithmeticGeometryPartII §1.7"
+            "roadmap:AlgebraicModuliForArithmeticGeometryPartII §1.7",
+            "roadmap:SchemeAndStackFoundations §4.15"
           ],
           "api": [
             {
@@ -2108,8 +2155,11 @@
         "§0.6",
         "§0.17",
         "§0.20",
+        "§0.21",
         "§1.18",
+        "§2.5",
         "§2.6",
+        "§2.7",
         "§2.19",
         "§2.20",
         "§2.21",
@@ -2124,7 +2174,21 @@
         "§5.2",
         "§5.3"
       ],
-      "what": "Relative Proj, reflexive hulls, Serre's conditions, finite normalization, pseudo-functors to groupoids, coherent cohomology, upper shriek, relative dualizing modules, dualizing complexes, class groups, formal schemes and algebraization, modifications, stable pointed curves, snc divisors, Chow groups and c₁."
+      "what": "Relative Proj, reflexive hulls, Serre's conditions, finite normalization, excellent schemes, pseudo-functors to groupoids, Grothendieck vanishing, coherent cohomology, local cohomology and depth, upper shriek, relative dualizing modules, dualizing complexes, class groups, formal schemes and algebraization, modifications, stable pointed curves, snc divisors, Chow groups and c₁."
+    },
+    {
+      "roadmap": "DeformationAndDerivedPatchingAlgebra",
+      "sections": [
+        "§3.9"
+      ],
+      "what": "The canonical module of a local ring with a normalised dualizing complex, for 0.2."
+    },
+    {
+      "roadmap": "DeformationAndDerivedPatchingAlgebraPartII",
+      "sections": [
+        "§K0.7"
+      ],
+      "what": "Normalised local duality and the dimension function of a dualizing complex, for 0.2."
     },
     {
       "roadmap": "LogCalabiYauPairs",
@@ -2132,7 +2196,7 @@
         "§2.2",
         "§2.3"
       ],
-      "what": "Discrepancies, lc and dlt over fields, for agreement Checks in 0.3 and 0.4."
+      "what": "Discrepancies, lc and dlt over fields, for agreement Checks in 0.3 and 0.4; the computation of the local estimate is the route of 0.4 (iv)."
     },
     {
       "roadmap": "MultiplierIdealsOfPairsAndPointSeparation",
@@ -2174,9 +2238,10 @@
     {
       "roadmap": "AlgebraicModuliForArithmeticGeometry",
       "sections": [
+        "§1.2",
         "§1.3"
       ],
-      "what": "Grassmannians and the Plücker embedding, for the Check of 7.4."
+      "what": "Global generation of coherent sheaves twisted by an ample sheaf, for 1.3 (ii); Grassmannians and the Plücker embedding, for the Check of 7.4."
     },
     {
       "roadmap": "CanonicalModelsAndGonality",
@@ -2201,7 +2266,7 @@
         "§7.2",
         "§7.4"
       ],
-      "what": "Crepant morphisms, del Pezzo and prime Fano threefolds and Mukai bundles for Kuznetsov components and crepant categorical resolutions."
+      "what": "A planned roadmap that would use crepant morphisms, del Pezzo and prime Fano threefolds and Mukai bundles for Kuznetsov components and crepant categorical resolutions; exceptional objects and semiorthogonal decompositions are not stated here."
     },
     {
       "roadmap": "DonaldsonThomasTheoryDictionary",
@@ -2210,7 +2275,7 @@
         "§6.2",
         "§6.4"
       ],
-      "what": "Flops, the resolved conifold and contraction algebras."
+      "what": "A planned roadmap that would use flops, the resolved conifold and contraction algebras."
     }
   ],
   "gaps": []
