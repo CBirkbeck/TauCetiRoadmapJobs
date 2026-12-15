@@ -1,0 +1,17 @@
+{
+ "review": {
+  "status": "accepted",
+  "reviewer": "independent-review-PRREVIEW-GenericQuantumGroupTensorCategories~16",
+  "head": "76426f861052711d421f518bd912434de7700f23",
+  "pr": 5598,
+  "folder": "GenericQuantumGroupTensorCategories",
+  "date": "2026-12-15",
+  "findings": 0,
+  "blocking": 0,
+  "corrections": 0,
+  "format_notes": 0,
+  "notes": "incremental re-review of 16 changed lines since d666b16: both earlier remarks (C01, N01) repaired; the changed paragraph of 0.2 recomputed against Tanisaki arXiv:1506.00826v3 pp. 3-5 (t_i, q_i, relations (2.5)-(2.6), root and weight spaces) and against QuantumEnvelopingAlgebras 1.1 and 1.3a on main (q^(2d_i^2) against q^(2d_i), differing iff d_i != 1); sampled target 0.2 checked at its 2 changed locators, the other sampled targets untouched; automatic checks all passed, dependency check 0 problems, Suggested.lean elaborates with no error or warning and declares nothing; pull request text agrees with the head; Jantzen and Lusztig not readable.",
+  "text": "7ba5a1b64d582a5f",
+  "supplier_gaps": "add"
+ }
+}
