@@ -1,0 +1,38 @@
+{
+ "review": {
+  "status": "accepted",
+  "reviewer": "independent-review-PRREVIEW-ExcursionOperatorsAndSpectralActionPartII~23",
+  "head": "05a36275320d02c4edc2277eaad4f0cc5fe361e6",
+  "pr": 4856,
+  "folder": "ExcursionOperatorsAndSpectralActionPartII",
+  "date": "2026-12-15",
+  "findings": 0,
+  "blocking": 0,
+  "corrections": 1,
+  "format_notes": 1,
+  "notes": "incremental re-review of 0 changed lines since a2703e5. Checked the pull request's title and description (live text, 65,004 characters) against the head: 129 + 25 = 154, 106 new units in 27 suppliers counted from its list, 51 READMEs and 12 Lean files, six kept contracts, the sentences on #4629, #5059, #4172 and SmoothRepresentationsOfLocalGroupsPartII; one small correction (#4629 shares nine READMEs, not eight: PadicHodgeTheory is missing from the list). Supplier sections EndoscopicTransferAndUnitaryTraceComparison §§2.18-2.22 and SmoothRepresentationsOfLocalGroups §SR.3a.1 resolved at the head. Automatic checks all passed; dependency check 0 problems; Suggested.lean elaborates with sorry the only warning. Seeded sample falls in no changed passage. D01 stands. One format note carried (line-number locators).",
+  "deferred": [
+   {
+    "id": "D01",
+    "severity": "",
+    "title": "C02: Each of the eleven inherited contracts has to be stated as a new section at the end of its supplier's layer, and then this README cites that section where its `gap:` label stands: - **SmoothRepre",
+    "where": "new sections in SmoothRepresentationsOfLocalGroups, HeckeStacksAndLocalShtukas, EndoscopicTransferAndUnitaryTraceComparison and BunGAndNewtonStrata",
+    "raised": "PRREVIEW-ExcursionOperatorsAndSpectralActionPartII~16"
+   }
+  ],
+  "text": "18e46d1cb2387afe",
+  "supplier_gaps": "add",
+  "carried": {
+   "from": "05a36275320d02c4edc2277eaad4f0cc5fe361e6",
+   "head": "05a36275320d02c4edc2277eaad4f0cc5fe361e6",
+   "findings": 1,
+   "lines": 0,
+   "folders": [],
+   "corrections": true
+  },
+  "rewrote": {
+   "from": "18e46d1cb2387afe",
+   "to": "18e46d1cb2387afe"
+  }
+ }
+}
