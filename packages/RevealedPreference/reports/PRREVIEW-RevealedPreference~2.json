@@ -1,0 +1,17 @@
+{
+ "review": {
+  "status": "accepted",
+  "reviewer": "independent-review-PRREVIEW-RevealedPreference~2",
+  "head": "d88f7ce2240fdd86b3ab405bd86ad6eda4c67dc8",
+  "pr": 2926,
+  "folder": "RevealedPreference",
+  "date": "2026-12-15",
+  "findings": 0,
+  "blocking": 0,
+  "corrections": 1,
+  "format_notes": 2,
+  "notes": "Full re-review after a 454-line change. Previous C01 and N01 both repaired. Sample: 1.1, 1.2, 1.3, 2.1, 2.2, 3.1, 3.2; 26 source locators read in Border's two notes and Varian, about 12 in Fostel-Scarf-Todd not verifiable (paywalled). All Checks recomputed by hand; routes of Afriat and Samuelson rechecked including empty index type, zero goods, non-differentiable demand. Six Tau Ceti declarations and 27 Mathlib names opened at the pin. Suggested.lean elaborates with sorry on the two targets only; one-tactic probe closes neither. Dependency check: 0 problems. Automatic checks all passed; none set aside. Ownership checked against ConsumerTheoryDuality (main), GeneralEquilibriumTheory, UtilityRepresentationTheorems, SocialChoice (open).",
+  "text": "12b7533ab67da975",
+  "supplier_gaps": "add"
+ }
+}
