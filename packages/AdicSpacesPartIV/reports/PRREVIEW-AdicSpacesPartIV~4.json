@@ -1,0 +1,29 @@
+{
+ "review": {
+  "status": "accepted",
+  "reviewer": "independent-review-PRREVIEW-AdicSpacesPartIV~4",
+  "head": "711d69a3f50b0e66b371e3aa2ad1a2362ec09af4",
+  "pr": 6292,
+  "folder": "AdicSpacesPartIV",
+  "date": "2026-12-15",
+  "findings": 0,
+  "blocking": 0,
+  "corrections": 1,
+  "format_notes": 1,
+  "notes": "incremental re-review of 24 changed lines since 17bb72a. Checked: the repaired F1.14 Checks and the rewritten F1.18 completion argument (recomputed for arbitrary J and degenerate J; Mathlib AdicCompletion.ofTensorProduct_bijective_of_finite_of_isNoetherian opened at the pin; internal labels and the AdicSpacesPartIII R2.3-R2.4 citations resolved); the previous report's remarks (no finding; C01 and C02 repaired, N01 carried as a format note); the title and description against the folder's change from main (one small correction: three removed Suggested.lean declarations are not named). Suggested.lean elaborates, 43 sorry warnings only; dependency check 0 problems; the worker's automatic checks all passed. The seeded sample lies outside the changed passages and was not rechecked.",
+  "text": "a9d91fee5969fd7f",
+  "supplier_gaps": "add",
+  "carried": {
+   "from": "711d69a3f50b0e66b371e3aa2ad1a2362ec09af4",
+   "head": "711d69a3f50b0e66b371e3aa2ad1a2362ec09af4",
+   "findings": 1,
+   "lines": 0,
+   "folders": [],
+   "corrections": true
+  },
+  "rewrote": {
+   "from": "429a8b44cb13c4a3",
+   "to": "a9d91fee5969fd7f"
+  }
+ }
+}
