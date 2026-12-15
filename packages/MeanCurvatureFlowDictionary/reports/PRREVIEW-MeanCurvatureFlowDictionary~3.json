@@ -1,0 +1,17 @@
+{
+ "review": {
+  "status": "accepted",
+  "reviewer": "independent-review-PRREVIEW-MeanCurvatureFlowDictionary~3",
+  "head": "41616f920ac7dc43be066a688a70733afd732a87",
+  "pr": 6329,
+  "folder": "MeanCurvatureFlowDictionary",
+  "date": "2026-12-15",
+  "findings": 0,
+  "blocking": 0,
+  "corrections": 0,
+  "format_notes": 0,
+  "notes": "incremental re-review of 6 changed lines since f2b6b71. Checked: both small corrections of the previous review repaired (6.4 round-ball Check with strict H_trig, recomputed with the extinction time and against Haslhofer-Kleiner (surgery) Definition 1.17 and Remark 1.18; scope sentence now cites Varifolds Layer 6, read on main and in the open Varifolds revision); the previous review had no findings. Title and description read sentence by sentence against the head and the folder's change: no contradiction, nothing unstated. Automatic checks rerun: all pass; depcheck 0 problems, no UPWARD or CYCLE; Suggested.lean elaborates with eight sorry warnings only; nothing changed outside the folder. Of the seeded sample only 6.4 falls in the changed passages.",
+  "text": "5a062a55488a9a79",
+  "supplier_gaps": "add"
+ }
+}
