@@ -2,7 +2,7 @@
 
 Reviewers, red-team passes and errata jobs record every mistake they find in a source while checking a roadmap's locators: misprints (slips whose intended meaning is clear), errors (a false statement or proof step) and gaps (a step the source does not justify), each with the roadmap, the board pull request or errata job and the head that reported it. Collected by the board sync from the `## Source issues` sections of review, red-team and errata comments; the data is in `errata/source-issues.json`.
 
-15413 mistakes recorded on the board: 8647 misprints, 4068 errors, 2181 gaps, 517 unparsed bullets.
+15415 mistakes recorded on the board: 8649 misprints, 4068 errors, 2181 gaps, 517 unparsed bullets.
 Errata jobs have read the cited sources of 60 roadmaps; in those of 2 they found no mistake.
 The explorer's register (to 2026-10-21) holds 15335 more, kept in `errata/explorer/`: 1525 awaiting review, 13582 confirmed, 228 rejected.
 
@@ -19627,6 +19627,11 @@ The explorer's register (to 2026-10-21) holds 15335 more, kept in `errata/explor
 - **Gap** at Appendix B.1, printed p. 972 (ZHANG21 lines 4540–4544): the source says regular pure-dimensional formal schemes have the displayed strict-complex/coherent comparison; it should be justified with global finite locally-free resolutions or a comparison from a separately constructed perfect model; affects the proof. Found by SchemeKTheoryOperationsPartII (#1694 at 8e576bf, 2026-10-27, codex gpt-6-astra).
 - **Misprint** at Appendix B.1, printed page 971, line 4520: the source says the affine support criterion uses the sheaf associated with the ideal J; it should be the sheaf associated with the module M; affects nothing. Found by SchemeKTheoryOperationsPartII (#1694 at 8e576bf, 2026-10-29, claude fable).
 - **Gap** at Lemma B.2(ii) and its proof, printed pages 974–975, lines 4655–4657: the source says part (ii) follows "similarly" from part (i) with Lemma B.1; it should be localise at primes of the stalks O_{Z₂,z} lying on Y but not on Y′, since points of |Y| ∖ |Y′| may not exist (V(s,t) and V(s,t−p) in Spf ℤ_p⟦s,t⟧ share their point); affects the proof. Found by SchemeKTheoryOperationsPartII (#1694 at 8e576bf, 2026-10-29, claude fable).
+
+## Zho20
+
+- **Misprint** at Appendix A, p. 37: the source says the distance on the vertices of I(m, k) is `3^k` times a sum of coordinate differences over i from 1 to k; it should be over i from 1 to m; affects nothing. Found by PolyhedralAndCubicalComplexesDictionary (#34700 at 204585e, 2026-12-15, claude fable).
+- **Misprint** at Appendix A, p. 37: the source says the nearest-vertex map is named with indices k, l and then evaluated under the name with indices i, j; it should be one pair of indices; affects nothing. Found by PolyhedralAndCubicalComplexesDictionary (#34700 at 204585e, 2026-12-15, claude fable).
 
 ## Zhu (title not given in the review)
 
