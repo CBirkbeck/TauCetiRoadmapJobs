@@ -1,0 +1,36 @@
+{
+ "review": {
+  "status": "accepted",
+  "reviewer": "independent-review-PRREVIEW-LanglandsParametersAndPacketsDictionary~4",
+  "head": "1d8a5d91369fcef9eaf7e5146768fd8e20df97bc",
+  "pr": 6318,
+  "folder": "LanglandsParametersAndPacketsDictionary",
+  "date": "2026-12-15",
+  "findings": 0,
+  "blocking": 0,
+  "corrections": 1,
+  "format_notes": 0,
+  "notes": "incremental re-review of 14 changed lines since cf3b7d7. Checked: the two small corrections of the previous review (both repaired); the new Shahidi locators of the route for (i) in section 7.2 (Theorems 4.1 and 5.1, Propositions 3.1 and 3.2, printed pages, the split-group hypothesis) read in the text, and Flicker p. 297 for what it refers to; the nonvanishing step recomputed; every supplier citation of section 7.2 and of the needs lines changed in the two supplier additions (AL.3.2.3, AL.3.3.8, SchemeAndStackFoundations 2.3) resolved on main; the pull request's title and description against the head, including the sections of #3027 and #4856 it names; the automatic checks rerun (all pass), the dependency check (28 roadmaps, 118 edges, 0 problems), Suggested.lean elaborated with no error or warning (it declares nothing). The seeded sample does not fall in the changed passages. One small correction (the 'fine' hypothesis of Shahidi's Proposition 3.2, satisfied here, is not named). Deferred finding D01 stands.",
+  "deferred": [
+   {
+    "id": "D01",
+    "severity": "",
+    "title": "C01: both pull requests give their new ReductiveGroups section the next free id after §9D.9, as the supplier-addition rule requires, so neither can take another number now.",
+    "where": "ReductiveGroups §9D.10, renumbered by whichever of #3027, #6318 merges second",
+    "raised": "PRREVIEW-LanglandsParametersAndPacketsDictionary~2"
+   }
+  ],
+  "text": "633e1d318632f40d",
+  "supplier_gaps": "add",
+  "carried": {
+   "from": "1d8a5d91369fcef9eaf7e5146768fd8e20df97bc",
+   "head": "ca49325b73059a4cf725761ff5ff2d4d12943604",
+   "findings": 1,
+   "lines": 5,
+   "folders": [
+    "LanglandsParametersAndPacketsDictionary"
+   ],
+   "corrections": true
+  }
+ }
+}
