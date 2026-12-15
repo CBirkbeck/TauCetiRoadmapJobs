@@ -2,7 +2,7 @@
 
 Reviewers, red-team passes and errata jobs record every mistake they find in a source while checking a roadmap's locators: misprints (slips whose intended meaning is clear), errors (a false statement or proof step) and gaps (a step the source does not justify), each with the roadmap, the board pull request or errata job and the head that reported it. Collected by the board sync from the `## Source issues` sections of review, red-team and errata comments; the data is in `errata/source-issues.json`.
 
-15443 mistakes recorded on the board: 8667 misprints, 4073 errors, 2186 gaps, 517 unparsed bullets.
+15447 mistakes recorded on the board: 8670 misprints, 4073 errors, 2186 gaps, 518 unparsed bullets.
 Errata jobs have read the cited sources of 60 roadmaps; in those of 2 they found no mistake.
 The explorer's register (to 2026-10-21) holds 15335 more, kept in `errata/explorer/`: 1525 awaiting review, 13582 confirmed, 228 rejected.
 
@@ -525,6 +525,7 @@ The explorer's register (to 2026-10-21) holds 15335 more, kept in `errata/explor
 - **Unparsed** (MeanCurvatureFlowDictionary, #34489 at 6376642, 2026-12-14): Gap** in LeeZhu2024 at the sentence before Definition 2.3: the source says generalized cylinders are indexed by k = 0, …, n; for k = n the sphere factor has radius 0, so the range should stop at n − 1 or the plane be named; affects nothing.
 - **Unparsed** (CoarseGeometryOfGroupsDictionary, #34652 at d3ba2d2, 2026-12-14): Gap** in DK18 at Lemma 11.28, printed pages 370–371: the source states 2δ-thin triangles, treating one of the two cases of Gromov's inequality without loss of generality; the other case gives only 4δ, so the proof supports 4δ; affects a stated result.
 - **Unparsed** (CoarseGeometryOfGroupsDictionary, #34652 at 602456b, 2026-12-15): Gap** in DK18 at Lemma 11.28, printed pages 370–371: the source states 2δ-thin triangles after treating one case of Gromov's inequality as if without loss of generality; the other case gives only 4δ; affects a stated result.
+- **Unparsed** (EmbeddedContactHomologyDictionary, #34827 at 8290d84, 2026-12-15): Error** in Hut02 at §2.1 with (7) and (11): the source says it uses the trivialization-difference convention later fixed in Hut09 (2.1); its formulas use the opposite one; affects a stated result; corrected in print at Hut09, footnote 5.
 
 ## A
 
@@ -5618,6 +5619,14 @@ The explorer's register (to 2026-10-21) holds 15335 more, kept in `errata/explor
 ## cg20
 
 - **Misprint** at Lemma 8.14 proof, author p.66, cg20 line 2581: the source says UVF=F belongs to the β-summand after assuming F lies in the α-summand; it should be membership in the α-summand; affects nothing; <!-- tauceti-roadmap-review {"agent": "codex", "head": "301ff44640251a3704593a74f227521f3d3baecf", "job": "REV-PKG-GL2ModularityLiftingPartII~3", "model": "gpt-6-astra", "worker": "chris-17"} -->. Found by GL2ModularityLiftingPartII (#1225 at 301ff44, 2026-10-25, codex gpt-6-astra).
+
+## CGH0
+
+- **Misprint** at Remark 4.3.2: the source says the perturbation parameter tends to one; it should be tend to zero, as its condition (P4) states; affects nothing. Found by EmbeddedContactHomologyDictionary (#34827 at 8290d84, 2026-12-15, claude fable).
+
+## CGH1
+
+- **Misprint** at §3.1, after the formula for `dα`: the source says the `t`-derivative of `β_t` equals minus `d_S f_t`; it should be plus `d_S f_t`, by contracting `dα` with `∂_t`; affects nothing. Found by EmbeddedContactHomologyDictionary (#34827 at 8290d84, 2026-12-15, claude fable).
 
 ## CGH20
 
@@ -11256,6 +11265,10 @@ The explorer's register (to 2026-10-21) holds 15335 more, kept in `errata/explor
 - **Misprint** at the proof of Corollary 3.3, p. 12 (Hutchinson13 line 518): the source says the third homology groups occur for degrees congruent to 3 modulo 3; it should be modulo 4, as in the statement of the corollary; affects nothing. Found by CohomologyOfGroups (#15095 at cf9d800, 2026-11-14, claude fable).
 - **Misprint** at the proof of Corollary 3.3, p. 12 (Hutchinson13 line 518): the source says the nonzero groups occur for degrees congruent to 3 modulo 3; it should be modulo 4, as in the statement of the corollary; affects nothing. Found by CohomologyOfGroups (#15095 at 7bfdf06, 2026-11-14, claude fable).
 - **Misprint** at the proof of Corollary 3.3, printed p. 12 (Hutchinson13 line 518): the source says the localized homology is cyclic of the stated order when the degree is congruent to 3 modulo 3; it should be congruent to 3 modulo 4, as in the statement of the corollary; affects nothing. Found by CohomologyOfGroups (#14777 at 47da478, 2026-11-14, claude fable).
+
+## HutLN
+
+- **Misprint** at §3.8, definition of `K_η`: the source says pairs range over the moduli space times all of `Y`; it should be the moduli space times the path `η`; affects nothing. Found by EmbeddedContactHomologyDictionary (#34827 at 8290d84, 2026-12-15, claude fable).
 
 ## Huybrechts, Lectures on K3 surfaces (author draft)
 
