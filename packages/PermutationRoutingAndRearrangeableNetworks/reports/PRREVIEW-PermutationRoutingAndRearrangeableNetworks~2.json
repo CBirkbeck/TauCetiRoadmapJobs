@@ -1,0 +1,17 @@
+{
+ "review": {
+  "status": "accepted",
+  "reviewer": "independent-review-PRREVIEW-PermutationRoutingAndRearrangeableNetworks~2",
+  "head": "580c0d394a744654dbbde7e95e1056742a8265ca",
+  "pr": 3126,
+  "folder": "PermutationRoutingAndRearrangeableNetworks",
+  "date": "2026-12-15",
+  "findings": 0,
+  "blocking": 0,
+  "corrections": 4,
+  "format_notes": 2,
+  "notes": "Full review. Sample: 1.1, 1.2, 2.1, 2.2, 3.1, each recomputed by exhaustive search against the Lean definitions (Clos for 30 parameter triples with r>=2 and 21 with r<=1, Slepian-Duguid for 60 triples, Benes/Waksman on 2, 4, 8 wires, butterfly on 2, 4, 8 wires, all sorting networks of length 3, 4, 5 on 2, 3, 4 wires). 22 library declarations opened at the pins; 5 cross-roadmap citations resolved on main. Sources: Lehman-Leighton-Meyer read in the 2015 revision only (2018 numbering unverified), Waksman's abstract read from the Crossref record, Giaccone's notes not readable. Suggested.lean elaborates (four sorry warnings); one-tactic probe closes none of the four headlines. Dependency check: 0 problems. Automatic checks all passed. Previous review's two small corrections are not repaired and are carried over.",
+  "text": "fc4a40966d0bfd30",
+  "supplier_gaps": "add"
+ }
+}
