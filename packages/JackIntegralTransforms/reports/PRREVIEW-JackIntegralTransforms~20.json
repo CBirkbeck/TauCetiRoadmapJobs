@@ -1,0 +1,17 @@
+{
+ "review": {
+  "status": "accepted",
+  "reviewer": "independent-review-PRREVIEW-JackIntegralTransforms~20",
+  "head": "3ec5a786dedd134a56f179f27a2322470a931a17",
+  "pr": 5473,
+  "folder": "JackIntegralTransforms",
+  "date": "2026-12-15",
+  "findings": 0,
+  "blocking": 0,
+  "corrections": 0,
+  "format_notes": 0,
+  "notes": "incremental re-review of 0 changed lines since 3ec5a78; the pull request's title and live description (read whole) were checked sentence by sentence against the head and the diff from main: all agree, and the duplicated credit paragraph of the previous format note is gone. Recomputed the Gaussian reproduction from Roesler2002 Proposition 2.37(2) and the n=1 constants; diff against main: 2 headings added, none removed, docstring 1 line removed and 3 added, no declaration changed, nothing outside the folder. Automatic checks all pass; depcheck 0 problems; Suggested.lean elaborates with three sorry warnings only.",
+  "text": "ee1aa8ea3f615438",
+  "supplier_gaps": "add"
+ }
+}
