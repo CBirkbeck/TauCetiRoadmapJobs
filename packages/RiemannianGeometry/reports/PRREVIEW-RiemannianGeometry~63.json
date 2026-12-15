@@ -1,0 +1,17 @@
+{
+ "review": {
+  "status": "accepted",
+  "reviewer": "independent-review-PRREVIEW-RiemannianGeometry~63",
+  "head": "f3703378898d73f916f272ca19c2eec3855f9944",
+  "pr": 6212,
+  "folder": "RiemannianGeometry",
+  "date": "2026-12-15",
+  "findings": 0,
+  "blocking": 0,
+  "corrections": 0,
+  "format_notes": 1,
+  "notes": "incremental re-review of 25 changed lines since 3e8b708: the five renamed Tau Ceti declarations opened at the pin (all present; former names gone from the folder), the reworded contract for isProperMap_norm_sq_sub_comp_iff compared with the pinned statement and tested on three instances, the six-term identity recomputed on one form; previous C01 and C02 repaired, N01 carried. Title and description checked against the head and the folder's change: no sentence contradicted, no change left unstated. Automatic checks all passed; depcheck 0 problems; Suggested.lean elaborates with 30 sorry warnings only. Seeded sample falls outside the changed passages except a library name in 1.1.",
+  "text": "9f28c24f3fde505f",
+  "supplier_gaps": "add"
+ }
+}
