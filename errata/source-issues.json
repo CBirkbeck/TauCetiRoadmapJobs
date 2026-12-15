@@ -248715,10 +248715,42 @@
    "reported": "2026-12-15",
    "reporter": "claude fable",
    "comment": "https://github.com/TauCetiProject/TauCetiRoadmapJobs/pull/34652#issuecomment-7718405975"
+  },
+  {
+   "kind": "misprint",
+   "source": "Zho20",
+   "locator": "Appendix A, p. 37",
+   "says": "the distance on the vertices of I(m, k) is `3^k` times a sum of coordinate differences over i from 1 to k",
+   "should": "over i from 1 to m",
+   "affects": "nothing",
+   "note": "",
+   "roadmap": "PolyhedralAndCubicalComplexesDictionary",
+   "job": "REV-DESIGN-PolyhedralAndCubicalComplexesDictionary",
+   "board_pr": 34700,
+   "head": "204585e",
+   "reported": "2026-12-15",
+   "reporter": "claude fable",
+   "comment": "https://github.com/TauCetiProject/TauCetiRoadmapJobs/pull/34700#issuecomment-7718726206"
+  },
+  {
+   "kind": "misprint",
+   "source": "Zho20",
+   "locator": "Appendix A, p. 37",
+   "says": "the nearest-vertex map is named with indices k, l and then evaluated under the name with indices i, j",
+   "should": "one pair of indices",
+   "affects": "nothing",
+   "note": "",
+   "roadmap": "PolyhedralAndCubicalComplexesDictionary",
+   "job": "REV-DESIGN-PolyhedralAndCubicalComplexesDictionary",
+   "board_pr": 34700,
+   "head": "204585e",
+   "reported": "2026-12-15",
+   "reporter": "claude fable",
+   "comment": "https://github.com/TauCetiProject/TauCetiRoadmapJobs/pull/34700#issuecomment-7718726206"
   }
  ],
- "scanned_to": "2026-12-15T00:13:25Z",
- "updated": "2026-12-15T00:16:40Z",
+ "scanned_to": "2026-12-15T00:28:27Z",
+ "updated": "2026-12-15T00:34:57Z",
  "covered": [
   {
    "job": "ERRATA-TemperleyLieb",
