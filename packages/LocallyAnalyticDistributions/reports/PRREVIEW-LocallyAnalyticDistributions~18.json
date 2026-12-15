@@ -1,0 +1,28 @@
+{
+ "review": {
+  "status": "accepted",
+  "reviewer": "independent-review-PRREVIEW-LocallyAnalyticDistributions~18",
+  "head": "068d1806b01efdb2ff5828b38a74ad4dcb85d276",
+  "pr": 6292,
+  "folder": "LocallyAnalyticDistributions",
+  "date": "2026-12-15",
+  "findings": 0,
+  "blocking": 0,
+  "corrections": 2,
+  "format_notes": 0,
+  "notes": "review of the change against main: 8 changed lines since c50442c. Checked: the two changed Needs lines of §0.CR.6.6 against AdicSpacesPartIV F1.17-F1.18 at this head (read in full; exist, any complete DVR, state what is used); the previous review's C01 (not repaired, folder unchanged; kept as a small correction); one remark on untouched text (separated weak formal scheme undefined). Seeded sample lies outside the changed text and was not re-checked. Dependency check 0 problems; Suggested.lean elaborates with sorry warnings only; automatic checks all passed; no layer or id removed.",
+  "text": "84e49894d8e48a22",
+  "supplier_gaps": "add",
+  "carried": {
+   "from": "068d1806b01efdb2ff5828b38a74ad4dcb85d276",
+   "head": "08ac3b532a7517ea2065e519ce613b5b0ff3e48e",
+   "findings": 1,
+   "lines": 4,
+   "folders": [
+    "LocallyAnalyticDistributions"
+   ],
+   "corrections": true,
+   "onto": "de7aba275474d08118b83cdaccbdd04d8ba9eec0"
+  }
+ }
+}
