@@ -250123,10 +250123,42 @@
    "reported": "2026-12-15",
    "reporter": "claude fable",
    "comment": "https://github.com/TauCetiProject/TauCetiRoadmapJobs/pull/35062#issuecomment-7735120044"
+  },
+  {
+   "kind": "misprint",
+   "source": "Dau2023",
+   "locator": "Lemma 2.2, item 4",
+   "says": "the skew correction is s⁻¹[(x − y)² − (x − y − sc)²]",
+   "should": "s⁻¹[(x − y − sc)² − (x − y)²], as DOV Lemma 10.2, item 4, has it",
+   "affects": "nothing",
+   "note": "",
+   "roadmap": "KPZUniversalityClassDictionary",
+   "job": "RT-KPZUniversalityClassDictionary~2b",
+   "board_pr": 35062,
+   "head": "80a3448",
+   "reported": "2026-12-15",
+   "reporter": "claude fable",
+   "comment": "https://github.com/TauCetiProject/TauCetiRoadmapJobs/pull/35062#issuecomment-7735496176"
+  },
+  {
+   "kind": "misprint",
+   "source": "AKQ2014",
+   "locator": "Definition 4.1, display (24), and the point-to-point display that repeats it",
+   "says": "the factors are Z(t_j, x_j; t_(j+1), t_(j+1); β)",
+   "should": "Z(t_j, x_j; t_(j+1), x_(j+1); β)",
+   "affects": "nothing",
+   "note": "Source independence: 14 passages compared with 9 sources (QRV, ACQ, AKQ, AH23, CS18, BCY, DDV, DOV, Dau23), none shared beyond formulas and names; largest share QRV2022, 24 of 166 source citations; contents compared with QRV2022 (its §§1–7): independent, only 5.3 and 7.2 draw on its §§2–3 and no other layer has a counterpart there. Research link: Layers 1–2 state the objects of Corwin–Hammond (2014) and Aggarwal–Huang (2023); Layers 3–4 those of Dauvergne–Ortmann–Virág (2022), Dauvergne (2023) and Das–Dauvergne–Virág (2024); Layers 5–9 those of Quastel–Ramírez–Virág (2025), Barraquand–Corwin–Yang (2024) and Alberts–Khanin–Quastel (2014). Rests on the README's \"Downstream consumers\" and on these texts as read",
+   "roadmap": "KPZUniversalityClassDictionary",
+   "job": "RT-KPZUniversalityClassDictionary~2b",
+   "board_pr": 35062,
+   "head": "80a3448",
+   "reported": "2026-12-15",
+   "reporter": "claude fable",
+   "comment": "https://github.com/TauCetiProject/TauCetiRoadmapJobs/pull/35062#issuecomment-7735496176"
   }
  ],
- "scanned_to": "2026-12-15T12:35:52Z",
- "updated": "2026-12-15T12:36:37Z",
+ "scanned_to": "2026-12-15T12:50:09Z",
+ "updated": "2026-12-15T12:54:31Z",
  "covered": [
   {
    "job": "ERRATA-TemperleyLieb",
