@@ -2,7 +2,7 @@
 
 Reviewers, red-team passes and errata jobs record every mistake they find in a source while checking a roadmap's locators: misprints (slips whose intended meaning is clear), errors (a false statement or proof step) and gaps (a step the source does not justify), each with the roadmap, the board pull request or errata job and the head that reported it. Collected by the board sync from the `## Source issues` sections of review, red-team and errata comments; the data is in `errata/source-issues.json`.
 
-15480 mistakes recorded on the board: 8691 misprints, 4075 errors, 2193 gaps, 521 unparsed bullets.
+15482 mistakes recorded on the board: 8692 misprints, 4076 errors, 2193 gaps, 521 unparsed bullets.
 Errata jobs have read the cited sources of 60 roadmaps; in those of 2 they found no mistake.
 The explorer's register (to 2026-10-21) holds 15335 more, kept in `errata/explorer/`: 1525 awaiting review, 13582 confirmed, 228 rejected.
 
@@ -3674,6 +3674,10 @@ The explorer's register (to 2026-10-21) holds 15335 more, kept in `errata/explor
 - **Misprint** at the proof of Proposition 2.19, p. 15: the source says the disjoint union of the rank-one interval rings V_i is indexed up to n, but V_i exists only for i<n; it should be run from 0 to n−1; affects nothing. Found by ArcTopologyAndDescent (#1051 at d11cfe3, 2026-10-24, claude opus).
 - **Misprint** at the proof of Proposition 3.32, p. 24: the source says the displayed equivalence has F(Spec S) on both sides; it should be map F(Spec S) to G(Spec S); affects nothing. Found by ArcTopologyAndDescent (#1051 at d11cfe3, 2026-10-24, claude opus).
 - **Gap** at the proof of Proposition 6.3, p. 47: the source says when the test valuation ring is a field it chooses a pseudouniformizer, which a field lacks; it should be factor that case through R/I = R̂_I/IR̂_I; affects the proof. Found by ArcTopologyAndDescent (#1051 at d11cfe3, 2026-10-24, claude opus).
+
+## BMP23
+
+- **Error** at the remark after Definition 2.28, p. 21: the source says the round-down of the boundary vanishes automatically for terminal pairs; it should be assume dimension at least two, since a curve with a reduced point is terminal; affects nothing. Found by MinimalModelProgramDictionary (#35004 at 5335852, 2026-12-15, claude fable).
 
 ## BMPSTWW
 
@@ -12704,6 +12708,10 @@ The explorer's register (to 2026-10-21) holds 15335 more, kept in `errata/explor
 - **Misprint** at §2, definition of ω_J preceding (4), pp. 5–6 (Kogan–Miller line 284): the source says to sum weights in columns n+1−j_i, giving q_{3}=t⁻³z₁₃ when n=3; it should be sum ω_{i,j_{k+1−i}} for increasingly ordered J of size k, yielding polynomial q_J with constant antidiagonal coefficient; affects a stated result. Found by GroebnerGeometry (ERRATA-GroebnerGeometry at 163d43c, 2026-10-24, codex gpt-6-astra).
 - **Misprint** at §5, dimension comparison preceding Proposition 11, p. 12 (Kogan–Miller line 607): the source says to take the complex dimension of the line bundle Lλ_τ itself; it should be take the dimension of Γ(Lλ_τ), the space of sections; affects the proof. Found by GroebnerGeometry (ERRATA-GroebnerGeometry at 163d43c, 2026-10-24, codex gpt-6-astra).
 - **Error** at §5, dominant weights and branching formula (8), pp. 10–11 (Kogan–Miller line 548 and line 557): the source says dominant weights and branching weights are strictly decreasing positive sequences; it should be allow weakly decreasing integer weights; even λ=(3,2,1) branches to μ=(2,2), omitted by the printed restriction; affects a stated result. Found by GroebnerGeometry (ERRATA-GroebnerGeometry at 163d43c, 2026-10-24, codex gpt-6-astra).
+
+## KOL23
+
+- **Misprint** at Definition 10.40, p. 371: the source says a hypersurface point is an ordinary double point when the rank of the quadratic part equals the dimension of the hypersurface; it should be the dimension of the ambient smooth variety, one more; affects nothing. Found by MinimalModelProgramDictionary (#35004 at 5335852, 2026-12-15, claude fable).
 
 ## kollar2007
 
