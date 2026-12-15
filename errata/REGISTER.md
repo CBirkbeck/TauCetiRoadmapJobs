@@ -2,7 +2,7 @@
 
 Reviewers, red-team passes and errata jobs record every mistake they find in a source while checking a roadmap's locators: misprints (slips whose intended meaning is clear), errors (a false statement or proof step) and gaps (a step the source does not justify), each with the roadmap, the board pull request or errata job and the head that reported it. Collected by the board sync from the `## Source issues` sections of review, red-team and errata comments; the data is in `errata/source-issues.json`.
 
-15406 mistakes recorded on the board: 8642 misprints, 4067 errors, 2181 gaps, 516 unparsed bullets.
+15413 mistakes recorded on the board: 8647 misprints, 4068 errors, 2181 gaps, 517 unparsed bullets.
 Errata jobs have read the cited sources of 60 roadmaps; in those of 2 they found no mistake.
 The explorer's register (to 2026-10-21) holds 15335 more, kept in `errata/explorer/`: 1525 awaiting review, 13582 confirmed, 228 rejected.
 
@@ -524,6 +524,7 @@ The explorer's register (to 2026-10-21) holds 15335 more, kept in `errata/explor
 - **Unparsed** (CoarseGeometryOfGroupsDictionary, #34471 at a446ca5, 2026-12-14): Gap** in DK18 at Lemma 11.28, printed page 370: Part 1 of the proof keeps one of the two cases of Gromov's inequality; the other case gives `4δ`, so the argument proves `4δ`-thin triangles, not `2δ`; affects a stated result.
 - **Unparsed** (MeanCurvatureFlowDictionary, #34489 at 6376642, 2026-12-14): Gap** in LeeZhu2024 at the sentence before Definition 2.3: the source says generalized cylinders are indexed by k = 0, …, n; for k = n the sphere factor has radius 0, so the range should stop at n − 1 or the plane be named; affects nothing.
 - **Unparsed** (CoarseGeometryOfGroupsDictionary, #34652 at d3ba2d2, 2026-12-14): Gap** in DK18 at Lemma 11.28, printed pages 370–371: the source states 2δ-thin triangles, treating one of the two cases of Gromov's inequality without loss of generality; the other case gives only 4δ, so the proof supports 4δ; affects a stated result.
+- **Unparsed** (CoarseGeometryOfGroupsDictionary, #34652 at 602456b, 2026-12-15): Gap** in DK18 at Lemma 11.28, printed pages 370–371: the source states 2δ-thin triangles after treating one case of Gromov's inequality as if without loss of generality; the other case gives only 4δ; affects a stated result.
 
 ## A
 
@@ -3756,6 +3757,7 @@ The explorer's register (to 2026-10-21) holds 15335 more, kept in `errata/explor
 ## Bow99
 
 - **Error** at §2, the paragraph defining the limit set, printed page 12: the source says x is a limit point when some net of translates of a point y other than x converges to x; it should be require the net to be wandering, else a constant net makes every non-fixed point a limit point; affects nothing. Found by CoarseGeometryOfGroupsDictionary (#34652 at d3ba2d2, 2026-12-14, claude fable).
+- **Error** at §2, the paragraph defining the limit set, printed page 12: the source says x is a limit point when a net of translates of some other point converges to x; it should be require a wandering net, else constant nets qualify; affects nothing. Found by CoarseGeometryOfGroupsDictionary (#34652 at 602456b, 2026-12-15, claude fable).
 
 ## BowenRuelle1975
 
@@ -4660,6 +4662,7 @@ The explorer's register (to 2026-10-21) holds 15335 more, kept in `errata/explor
 
 - **Misprint** at Definition 3.8, printed p. 22: the source says the closed face is the intersection of the convex set itself with the supporting hyperplanes, which is empty for an open set; it should be use the closure of the set; affects nothing. Found by HigherTeichmullerTheoryDictionary (#34554 at c626617, 2026-12-14, claude fable).
 - **Misprint** at Definition 6.7: the source says the source names the conical point `p` and then states the condition for a point `x`; it should be use one letter; affects nothing. Found by CoarseGeometryOfGroupsDictionary (#34471 at 48da03d, 2026-12-14, claude fable).
+- **Misprint** at Definition 6.7, printed page 49: the source says the source calls a point p conical and writes the condition for a point named x; it should be name p throughout; affects nothing. Found by CoarseGeometryOfGroupsDictionary (#34652 at 602456b, 2026-12-15, claude fable).
 - **Misprint** at Definition 6.7, printed page 49 of arXiv v1: the source says a point p is conical and then writes the condition for a point named x; it should be name p throughout; affects nothing. Found by CoarseGeometryOfGroupsDictionary (#34652 at d3ba2d2, 2026-12-14, claude fable).
 
 ## BW
@@ -7442,14 +7445,18 @@ The explorer's register (to 2026-10-21) holds 15335 more, kept in `errata/explor
 ## DK18
 
 - **Misprint** at Definition 8.9, equation (8.3), printed page 255: the source says the source compares `f ∘ f̄` with the distance function of `Y`; it should be the identity map of `Y`; affects nothing. Found by CoarseGeometryOfGroupsDictionary (#34471 at 48da03d, 2026-12-14, claude fable).
+- **Misprint** at Definition 8.9, equation (8.3), printed page 255: the source says the source compares the composite on Y with the distance function of Y; it should be the identity map of Y; affects nothing. Found by CoarseGeometryOfGroupsDictionary (#34652 at 602456b, 2026-12-15, claude fable).
 - **Misprint** at Example 8.6(1), printed page 254: the source says the floor function is `(0, 1)`-coarse Lipschitz; it should be `(1, 1)`-coarse Lipschitz, since no map with unbounded image is `(0, C)`; affects nothing. Found by CoarseGeometryOfGroupsDictionary (#34471 at 48da03d, 2026-12-14, claude fable).
 - **Misprint** at Example 8.6(1), printed page 254: the source says the floor function is coarse Lipschitz with constants (0, 1); it should be (1, 1), since no multiplicative constant 0 bounds the floor of distant points; affects nothing. Found by CoarseGeometryOfGroupsDictionary (#34652 at d3ba2d2, 2026-12-14, claude fable).
 - **Misprint** at Exercise 11.26, printed page 370: the source says the source's minimum has `(x, z)_p` as middle term, which makes the claim immediate; it should be presumably be `(y, z)_p`; affects nothing. Found by CoarseGeometryOfGroupsDictionary (#34471 at 48da03d, 2026-12-14, claude fable).
 - **Misprint** at Exercise 11.26, printed page 370: the source says the minimum has middle term the product of x and z; it should be the product of y and z, otherwise the inequality is immediate; affects nothing. Found by CoarseGeometryOfGroupsDictionary (#34652 at d3ba2d2, 2026-12-14, claude fable).
+- **Misprint** at Exercise 11.26, printed page 370: the source says the middle term of the minimum is the product of x and z; it should be the product of y and z, otherwise the claim is immediate; affects nothing. Found by CoarseGeometryOfGroupsDictionary (#34652 at 602456b, 2026-12-15, claude fable).
 - **Misprint** at Lemma 11.100, printed page 399: the source says the extended inequality with `+ δ`; it should be `− δ`, as its use in Lemma 11.101 shows; affects nothing. Found by CoarseGeometryOfGroupsDictionary (#34471 at 48da03d, 2026-12-14, claude fable).
 - **Misprint** at Lemma 11.100, printed page 399: the source says the extended Gromov inequality holds with plus δ on the right; it should be minus δ, as its own proof of Lemma 11.101 uses; affects nothing. Found by CoarseGeometryOfGroupsDictionary (#34652 at d3ba2d2, 2026-12-14, claude fable).
+- **Misprint** at Lemma 11.100, printed page 399: the source says the extended inequality holds with plus δ; it should be minus δ, as the proof of Lemma 11.101 uses it; affects nothing. Found by CoarseGeometryOfGroupsDictionary (#34652 at 602456b, 2026-12-15, claude fable).
 - **Misprint** at Lemma 11.27, printed page 370: the source says the proof quotes Lemma 11.22 with `− 2δ` and concludes with `− 3δ` on the wrong side; it should be `dist(p, xy) ≤ (x, y)_p + 2δ` and `(y, z)_p ≤ (x, y)_p + 3δ`; affects nothing. Found by CoarseGeometryOfGroupsDictionary (#34471 at 48da03d, 2026-12-14, claude fable).
 - **Misprint** at the proof of Lemma 11.27, printed page 370: the source says the distance to the geodesic is at most the Gromov product minus 2δ, and concludes with minus 3δ; it should be plus 2δ and plus 3δ; affects nothing. Found by CoarseGeometryOfGroupsDictionary (#34652 at d3ba2d2, 2026-12-14, claude fable).
+- **Misprint** at the proof of Lemma 11.27, printed page 370: the source says the source bounds the distance to the geodesic by the Gromov product minus 2δ and concludes with minus 3δ; it should be plus 2δ and plus 3δ; affects nothing. Found by CoarseGeometryOfGroupsDictionary (#34652 at 602456b, 2026-12-15, claude fable).
 
 ## DKV16
 
