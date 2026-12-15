@@ -1,0 +1,33 @@
+{
+ "review": {
+  "status": "needs_changes",
+  "reviewer": "independent-review-PRREVIEW-LanglandsParametersAndPacketsDictionary~2",
+  "head": "1664d81a7568ef0b2acf3d9a35e55e0044345871",
+  "pr": 6318,
+  "folder": "LanglandsParametersAndPacketsDictionary",
+  "date": "2026-12-15",
+  "findings": 1,
+  "blocking": 1,
+  "corrections": 6,
+  "format_notes": 2,
+  "notes": "Full review at the head the previous review read (no change, so its six small corrections are unrepaired and repeated). Seeded sample of 15 targets (0.1, 0.2, 0.3, 1.1, 1.2, 1.4, 1.5, 1.6, 1.7, 1.8, 2.2, 4.2, 5.1, 6.1, 6.2) plus 8 further targets checked at the cited places in Kaletha (rigid, isocrystals), Kottwitz, Haines, Gross-Reeder, GGP, Mok, Arthur (unipotent, outline) and Flicker; 2.2 rests on Borel alone (not verifiable, statement recomputed). Adversarial pass over every section, the three headlines and both supplier additions. One finding (P2): part (ii) of the added AutomorphicLFunctionsAndLocalFactors AL.4.1.3 (continuation and boundary nonvanishing of the Asai L-functions) is taken from the sources through Langlands-Shahidi theory that no section reachable from that roadmap provides; AutomorphicSpectralTheory, which has Eisenstein series, is later in the merge order and consumes it. Automatic checks: all passed; dependency check 25 roadmaps, 109 edges, 0 problems; Suggested.lean elaborates with no error or warning (no declaration, no sorry, no set_option); 26 cited Tau Ceti names opened at the pin; outside-folder diff only the two supplier READMEs, insertions only; every cross-roadmap citation resolved on main or in this pull request. Corrections: 9D.10 id shared with #3027, two passages of the description, arXiv pagination unstated, two missing locators. Format notes: two page numbers off by one, an unexplained superscript in 1.6. Two source errors recorded (Kaletha rigid Cor. 5.4; Kaletha isocrystals p. 13), both handled correctly by the README.",
+  "text": "1e3fc8c2aa89e1d3",
+  "supplier_gaps": "add",
+  "deferred": [
+   {
+    "id": "D01",
+    "severity": "",
+    "title": "C01: both pull requests give their new ReductiveGroups section the next free id after §9D.9, as the supplier-addition rule requires, so neither can take another number now.",
+    "where": "ReductiveGroups §9D.10, renumbered by whichever of #3027, #6318 merges second",
+    "raised": "PRREVIEW-LanglandsParametersAndPacketsDictionary~2"
+   },
+   {
+    "id": "D02",
+    "severity": "",
+    "title": "C02: the sentence naming #3027 as a prerequisite is in the merge-order block, which is generated from the merge order rather than written by the author, so it changes only where that block is generate",
+    "where": "the generated merge-order block of the pull-request description",
+    "raised": "PRREVIEW-LanglandsParametersAndPacketsDictionary~2"
+   }
+  ]
+ }
+}
