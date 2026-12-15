@@ -1,0 +1,2217 @@
+{
+  "roadmap": "MinimalModelProgramDictionary",
+  "title": "The minimal model program, a dictionary",
+  "parent": null,
+  "summary": "A dictionary of the minimal model program at the generality of recent papers: pairs on normal excellent schemes with dualizing complexes, discrepancies and the singularity classes, birational contractions, flips, flops, divisorial contractions and Mori fibre spaces, the competing model conventions, runs with and without scaling, Cox sheaves, Mori dream spaces and Mori fans, cDV points and contraction algebras, Fano threefolds, slope and Gieseker stability and Mukai bundles, ℚ-Gorenstein families and T-singularities, and slc pairs, KSB families and the moduli pseudo-functor of stable pairs. Headlines: uniqueness of log pullbacks, the Atiyah flop, a run with scaling on Bl_p ℙ², and non-uniqueness of Cox sheaves over ℝ. No existence, termination or moduli theorem is stated.",
+  "baseline": {
+    "mathlib": "9a422c5b432b4aff2bbb4f8c6a3dd49f0c778e52",
+    "tauceti": "f98bd9c3c208db35fc8f57a4d28b8c152fb83008"
+  },
+  "layers": [
+    {
+      "key": "0",
+      "title": "Divisors, canonical divisors and singularities of pairs",
+      "targets": [
+        {
+          "id": "0.1",
+          "kind": "definition",
+          "name": "TauCeti.MMP.RealWeilDivisor",
+          "statement": "ℝ-Weil divisors WDiv(X) ⊗ ℝ on a normal integral Noetherian scheme, principal divisors div(g) through Scheme.ord, ℝ-linear and relative numerical equivalence, ℝ-Cartier and ℚ-Cartier divisors, ℚ-factoriality, the pullback of ℝ-Cartier divisors along dominant morphisms from normal integral schemes, and the pushforward of ℝ-divisors along proper birational morphisms.",
+          "hypotheses": [
+            "X normal integral Noetherian",
+            "pullback: f dominant with normal integral Noetherian source",
+            "pushforward: f proper birational"
+          ],
+          "locator": {
+            "source": "BMP23",
+            "where": "Definitions 2.24 and 2.27, pp. 19-20"
+          },
+          "prerequisites": [
+            "tauceti:TauCeti.AlgebraicGeometry.SchemeWeilDivisor",
+            "tauceti:TauCeti.AlgebraicGeometry.CodimensionOnePoint",
+            "tauceti:TauCeti.AlgebraicGeometry.Scheme.CartierDivisor",
+            "tauceti:TauCeti.AlgebraicGeometry.Scheme.CartierDivisor.toWeilDivisorHom",
+            "mathlib:AlgebraicGeometry.Scheme.ord",
+            "mathlib:AlgebraicGeometry.Scheme.functionField",
+            "roadmap:AlgebraicModuliForArithmeticGeometryPartII §0.7",
+            "roadmap:SchemeAndStackFoundations §0.6",
+            "roadmap:SchemeAndStackFoundations §3.4",
+            "roadmap:SchemeAndStackFoundations §4.11"
+          ],
+          "api": [
+            {
+              "name": "cartierToWeil_real_injective",
+              "role": "well-definedness",
+              "statement": "The real extension Div(X)_ℝ → WDiv(X)_ℝ of the Cartier-to-Weil map is injective, since ℝ is flat over ℤ."
+            },
+            {
+              "name": "realCartier_rat_isRatCartier",
+              "role": "comparison",
+              "statement": "A ℚ-divisor that is ℝ-Cartier is ℚ-Cartier."
+            },
+            {
+              "name": "isIso_over_codim_le_one",
+              "role": "structure",
+              "statement": "A proper birational morphism of normal integral Noetherian schemes is an isomorphism over an open set containing every point of codimension at most one."
+            },
+            {
+              "name": "pushforward_principal",
+              "role": "compatibility",
+              "statement": "f_* div_Y(g) = div_X(g), and f_* f^* B = B for ℝ-Cartier B."
+            },
+            {
+              "name": "div_real_kernel",
+              "role": "exactness",
+              "statement": "An element of K^× ⊗ ℝ with zero divisor lies in Γ(X, O_X)^× ⊗ ℝ."
+            }
+          ],
+          "tests": [
+            {
+              "name": "quadric_cone_Q_factorial",
+              "kind": "computation",
+              "statement": "On V(xy − z²), L = V(x, z) has 2L = div(x) and L is not Cartier at the vertex; √2·L is ℝ-Cartier and not a ℚ-divisor."
+            },
+            {
+              "name": "node_not_Q_factorial",
+              "kind": "non-example",
+              "statement": "V(xy − zw) is not ℚ-factorial: a Cartier multiple of P = V(x, z) would pull back to a multiple of F, which has degree −1 on the exceptional curve."
+            },
+            {
+              "name": "blowup_pullback_line",
+              "kind": "computation",
+              "statement": "For the blow-up of the origin of 𝔸², f^*div(x) = x̃ + E, f_*f^*div(x) = div(x) and f_*E = 0."
+            },
+            {
+              "name": "regular_Q_factorial",
+              "kind": "degenerate",
+              "statement": "A regular scheme is ℚ-factorial."
+            }
+          ]
+        },
+        {
+          "id": "0.2",
+          "kind": "definition",
+          "name": "TauCeti.MMP.canonicalSheaf",
+          "statement": "For a normal integral Noetherian scheme with a dualizing complex ω•, dimension function δ and generic point η, the canonical sheaf is ω_X = H^(−δ(η))(ω•); canonical divisors are Weil divisors K_X with O_X(K_X) ≅ ω_X, one linear equivalence class; the fixed choices are π^!ω•_S for schemes of finite type over a base and f^!ω•_X for proper birational f, giving f_*K_Y = K_X.",
+          "hypotheses": [
+            "X normal integral Noetherian with a dualizing complex"
+          ],
+          "locator": {
+            "source": "BMP23",
+            "where": "Section 2.1, p. 10, and p. 20"
+          },
+          "prerequisites": [
+            "target:0.1",
+            "roadmap:SchemeAndStackFoundations §0.6",
+            "roadmap:SchemeAndStackFoundations §2.19",
+            "roadmap:SchemeAndStackFoundations §2.20",
+            "roadmap:SchemeAndStackFoundations §2.21",
+            "tauceti:TauCeti.AlgebraicGeometry.SchemeWeilDivisor.sheaf",
+            "tauceti:TauCeti.AlgebraicGeometry.SchemeWeilDivisor.nonempty_iso_sheaf_of_linearlyEquivalent"
+          ],
+          "api": [
+            {
+              "name": "canonicalSheaf_reflexive_rank_one",
+              "role": "structure",
+              "statement": "ω_X is coherent, reflexive of rank one and invertible in codimension one."
+            },
+            {
+              "name": "exists_canonicalDivisor",
+              "role": "existence",
+              "statement": "There is a Weil divisor K_X with O_X(K_X) ≅ ω_X, unique up to linear equivalence."
+            },
+            {
+              "name": "canonicalClass_twist",
+              "role": "compatibility",
+              "statement": "Replacing ω• by ω• ⊗ L[n] changes the canonical class by the class of L."
+            }
+          ],
+          "tests": [
+            {
+              "name": "smooth_canonical",
+              "kind": "compatibility",
+              "statement": "For X smooth of dimension n over a field, ω_X ≅ Ω^n_X, the relative dualizing module of SchemeAndStackFoundations §2.20."
+            },
+            {
+              "name": "curve_agreement",
+              "kind": "compatibility",
+              "statement": "For a smooth proper curve over k with k integrally closed in k(X), the canonical divisors for ω• = π^!k are the divisors linearly equivalent to Tau Ceti's canonicalDivisorOfSeparating, the divisor of dt for a separating t."
+            },
+            {
+              "name": "projective_space",
+              "kind": "computation",
+              "statement": "K_(ℙⁿ) = −(n + 1)H."
+            },
+            {
+              "name": "quadric_cone_gorenstein",
+              "kind": "computation",
+              "statement": "On V(xy − z²), ω is generated by a residue form, so K = 0 is Cartier."
+            },
+            {
+              "name": "shift_invariance",
+              "kind": "degenerate",
+              "statement": "Replacing ω• by ω•[1] leaves ω_X unchanged; a fixed degree H^(−dim X) fails for Spec of a DVR with ω• = R[3]."
+            }
+          ]
+        },
+        {
+          "id": "0.3",
+          "kind": "theorem",
+          "name": "TauCeti.MMP.logPullback_unique",
+          "statement": "For a sub-pair (X, Δ) with K_X + Δ ℝ-Cartier and f : Y → X proper birational with Y normal integral, ω•_Y = f^!ω•_X and f_*K_Y = K_X, Δ_Y := f^*(K_X + Δ) − K_Y is the unique ℝ-divisor B with K_Y + B ∼_ℝ f^*(K_X + Δ) and f_*B = Δ; the discrepancy a(E, X, Δ) = −mult_E Δ_Y depends only on ord_E; discrep and totaldiscrep are the infima over exceptional and over all divisors over X.",
+          "hypotheses": [
+            "X normal integral Noetherian excellent with a dualizing complex",
+            "K_X + Δ ℝ-Cartier",
+            "f proper birational, Y normal integral"
+          ],
+          "locator": {
+            "source": "KOL97",
+            "where": "Definitions 3.3-3.4, pp. 15-16"
+          },
+          "prerequisites": [
+            "target:0.1",
+            "target:0.2",
+            "roadmap:SchemeAndStackFoundations §2.19",
+            "roadmap:SchemeAndStackFoundations §2.21",
+            "roadmap:SchemeAndStackFoundations §4.11",
+            "tauceti:TauCeti.AlgebraicGeometry.IsModification",
+            "mathlib:AlgebraicGeometry.Scheme.ord"
+          ],
+          "api": [
+            {
+              "name": "logPullback_choice_free",
+              "role": "well-definedness",
+              "statement": "Δ_Y does not depend on the rational section of ω_X nor on twisting ω•_X by L[n]."
+            },
+            {
+              "name": "discrepancy_valuation",
+              "role": "well-definedness",
+              "statement": "a(E, X, Δ) depends only on the valuation ord_E."
+            },
+            {
+              "name": "discrepancy_prime",
+              "role": "computation",
+              "statement": "For a prime divisor E of X, a(E, X, Δ) = −mult_E Δ."
+            },
+            {
+              "name": "discrepancy_add",
+              "role": "compatibility",
+              "statement": "a(E, X, Δ + Γ) = a(E, X, Δ) − mult_E f^*Γ for ℝ-Cartier Γ."
+            }
+          ],
+          "tests": [
+            {
+              "name": "blowup_plane",
+              "kind": "computation",
+              "statement": "Blow-up of the origin of 𝔸²: a(E, 𝔸², 0) = 1 and a(E, 𝔸², L₁ + L₂) = −1."
+            },
+            {
+              "name": "node_vertex_blowup",
+              "kind": "computation",
+              "statement": "Blow-up of the vertex of V(xy − zw): a(E, Z, 0) = 1 with E ≅ ℙ¹ × ℙ¹."
+            },
+            {
+              "name": "twisted_dualizing_wrong",
+              "kind": "non-example",
+              "statement": "Twisting f^!ω•_X by O_Y(E) keeps f_*K_Y = K_X but gives a(E) = 2 instead of 1."
+            },
+            {
+              "name": "pushforward_condition_needed",
+              "kind": "non-example",
+              "statement": "On ℙ¹ with f = id and Δ = 0, both 0 and [0] − [∞] satisfy the linear equivalence; only 0 has f_*B = Δ."
+            },
+            {
+              "name": "agrees_LogCalabiYau",
+              "kind": "compatibility",
+              "statement": "For normal varieties and ℚ-divisors, a(E, X, Δ) is the discrepancy of LogCalabiYauPairs §2.2, and in characteristic zero that of MultiplierIdealsOfPairsAndPointSeparation §9.10a."
+            }
+          ]
+        },
+        {
+          "id": "0.4",
+          "kind": "definition",
+          "name": "TauCeti.MMP.PairClass",
+          "statement": "For a pair (X, Δ) with K_X + Δ ℝ-Cartier and coefficients at most 1: terminal (a > 0), canonical (a ≥ 0), klt (a > −1 and ⌊Δ⌋ = 0), plt (a > −1), dlt (a > −1 for exceptional E with centre outside the snc locus) and lc (a ≥ −1), each over divisors exceptional over X; plt with irreducible reduced boundary is a separate class.",
+          "hypotheses": [
+            "(X, Δ) a pair in the pair setting",
+            "K_X + Δ ℝ-Cartier",
+            "coefficients of Δ at most 1"
+          ],
+          "locator": {
+            "source": "BMP23",
+            "where": "Definition 2.28, p. 21"
+          },
+          "prerequisites": [
+            "target:0.3",
+            "roadmap:SchemeAndStackFoundations §4.17",
+            "tauceti:AlgebraicGeometry.Scheme.IsSNCSupport",
+            "tauceti:AlgebraicGeometry.Scheme.IdealSheafData.IsStrictNormalCrossings",
+            "roadmap:LogCalabiYauPairs §2.3"
+          ],
+          "api": [
+            {
+              "name": "klt_plt_dlt_lc",
+              "role": "implication",
+              "statement": "klt ⇒ plt ⇒ dlt ⇒ lc and terminal ⇒ canonical."
+            },
+            {
+              "name": "klt_iff_total",
+              "role": "characterisation",
+              "statement": "klt iff a > −1 for every divisor over X; lc iff totaldiscrep ≥ −1."
+            }
+          ],
+          "tests": [
+            {
+              "name": "crossing_lines",
+              "kind": "computation",
+              "statement": "(𝔸², two lines through the origin) is dlt and lc but not plt."
+            },
+            {
+              "name": "disjoint_lines",
+              "kind": "compatibility",
+              "statement": "(𝔸², two disjoint lines) is plt in BMP23's sense but not plt with irreducible reduced boundary."
+            },
+            {
+              "name": "three_lines",
+              "kind": "non-example",
+              "statement": "Three concurrent lines give a = −2, not lc."
+            },
+            {
+              "name": "cones_over_curves",
+              "kind": "computation",
+              "statement": "The cone over a smooth plane curve of degree d has a = 2 − d: canonical non-terminal for d = 2, lc non-klt for d = 3, not lc for d ≥ 4."
+            },
+            {
+              "name": "affine_line_point",
+              "kind": "degenerate",
+              "statement": "(𝔸¹, [0]) is terminal but not klt."
+            },
+            {
+              "name": "agrees_LCY_MIPS",
+              "kind": "compatibility",
+              "statement": "Over a perfect field with ℚ-coefficients lc and dlt agree with LogCalabiYauPairs §2.3; in characteristic zero klt and lc agree with MultiplierIdealsOfPairsAndPointSeparation §9.10a."
+            }
+          ]
+        },
+        {
+          "id": "0.5",
+          "kind": "definition",
+          "name": "TauCeti.MMP.IsDuValPoint",
+          "statement": "A closed point with algebraically closed residue field of a normal two-dimensional scheme in the pair setting is Du Val when it is singular and some open neighbourhood is canonical.",
+          "hypotheses": [
+            "X normal two-dimensional in the pair setting",
+            "p closed with algebraically closed residue field"
+          ],
+          "locator": {
+            "source": "KOL23",
+            "where": "2.18, p. 75"
+          },
+          "prerequisites": [
+            "target:0.4",
+            "roadmap:AlgebraicModuliForArithmeticGeometryPartII §4.5",
+            "roadmap:McKaySkewGroup §7.3"
+          ],
+          "api": [],
+          "tests": [
+            {
+              "name": "A1_quadric_cone",
+              "kind": "computation",
+              "statement": "The vertex of V(xy − z²) is Du Val, with a = 0 on the blow-up."
+            },
+            {
+              "name": "kleinian_C2_C3",
+              "kind": "compatibility",
+              "statement": "ℂ²/C₂ and ℂ²/C₃ are Du Val, from McKaySkewGroup §7.3's minimal resolutions by negative definiteness."
+            },
+            {
+              "name": "cubic_cone",
+              "kind": "non-example",
+              "statement": "The cone over a smooth plane cubic is not Du Val (a = −1)."
+            },
+            {
+              "name": "smooth_point",
+              "kind": "degenerate",
+              "statement": "A smooth point is not Du Val."
+            }
+          ]
+        },
+        {
+          "id": "0.6",
+          "kind": "definition",
+          "name": "TauCeti.MMP.IsOrdinaryDoublePoint",
+          "statement": "For X locally of finite type over a field of characteristic ≠ 2, p is an ordinary double point when X is near p a hypersurface V(g) in a smooth scheme Y with g ∈ m² and quadratic part of rank dim_p Y; it is a cA point when the rank is at least 2.",
+          "hypotheses": [
+            "X locally of finite type over a field k",
+            "char k ≠ 2"
+          ],
+          "locator": {
+            "source": "KOL23",
+            "where": "Definition 10.40, p. 371"
+          },
+          "prerequisites": [
+            "mathlib:QuadraticMap",
+            "mathlib:AlgebraicGeometry.Smooth"
+          ],
+          "api": [],
+          "tests": [
+            {
+              "name": "plane_node",
+              "kind": "computation",
+              "statement": "xy = 0 in 𝔸² is an ordinary double point of rank 2 = dim 𝔸²; under the printed rank_p X = dim_p X it would not be."
+            },
+            {
+              "name": "threefold_node",
+              "kind": "computation",
+              "statement": "xy = zw in 𝔸⁴ is an ordinary double point of rank 4."
+            },
+            {
+              "name": "cA_not_odp",
+              "kind": "non-example",
+              "statement": "x² + y² + z² + t^m with m ≥ 3 is cA of rank 3 and not an ordinary double point."
+            },
+            {
+              "name": "cusp",
+              "kind": "non-example",
+              "statement": "y² = x³ has rank 1: neither ordinary nor cA."
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "key": "1",
+      "title": "Birational maps, contractions and cones",
+      "targets": [
+        {
+          "id": "1.1",
+          "kind": "definition",
+          "name": "TauCeti.MMP.IsBirationalContraction",
+          "statement": "For proper birational f the exceptional locus, small and divisorial morphisms, and crepant morphisms; for birational maps of normal integral schemes proper over S, exceptional divisors, isomorphisms in codimension one, birational contractions and small ℚ-factorial modifications.",
+          "hypotheses": [
+            "f proper birational between normal integral Noetherian schemes",
+            "birational maps between normal integral schemes proper over S"
+          ],
+          "locator": {
+            "source": "BCHM",
+            "where": "Section 3.1; HK00 Definition 1.8, p. 4"
+          },
+          "prerequisites": [
+            "target:0.1",
+            "target:0.3",
+            "tauceti:TauCeti.AlgebraicGeometry.IsModification",
+            "roadmap:SchemeAndStackFoundations §4.11"
+          ],
+          "api": [
+            {
+              "name": "small_no_exceptional_divisor",
+              "role": "structure",
+              "statement": "A small morphism has no exceptional divisor, so pushforward and strict transform are inverse bijections on prime divisors."
+            }
+          ],
+          "tests": [
+            {
+              "name": "small_resolution_node",
+              "kind": "computation",
+              "statement": "Each small resolution of V(xy − zw) is small and crepant with exceptional curve of codimension 2."
+            },
+            {
+              "name": "point_blowup_divisorial",
+              "kind": "non-example",
+              "statement": "The blow-up of a smooth surface point is divisorial and not crepant."
+            },
+            {
+              "name": "flop_is_SQM",
+              "kind": "computation",
+              "statement": "The Atiyah flop X ⇢ X⁺ is an SQM over Z."
+            },
+            {
+              "name": "blowdown_contraction",
+              "kind": "characterisation",
+              "statement": "Bl_p ℙ² → ℙ² is a birational contraction and its inverse is not."
+            }
+          ]
+        },
+        {
+          "id": "1.2",
+          "kind": "definition",
+          "name": "TauCeti.MMP.IsDNegative",
+          "statement": "A birational contraction φ with D and φ_*D ℝ-Cartier is D-non-positive when p^*D = q^*φ_*D + E with E ≥ 0 q-exceptional on a common resolution, and D-negative when moreover E contains the strict transforms of the φ-exceptional divisors.",
+          "hypotheses": [
+            "φ a birational contraction over S",
+            "D and φ_*D ℝ-Cartier"
+          ],
+          "locator": {
+            "source": "BCHM",
+            "where": "Definition 3.6.1, p. 32"
+          },
+          "prerequisites": [
+            "target:0.1",
+            "target:1.1"
+          ],
+          "api": [
+            {
+              "name": "independent_of_resolution",
+              "role": "well-definedness",
+              "statement": "Both conditions are independent of the common resolution W."
+            }
+          ],
+          "tests": [
+            {
+              "name": "identity",
+              "kind": "degenerate",
+              "statement": "The identity is D-non-positive and D-negative for every D."
+            },
+            {
+              "name": "blowdown_K_negative",
+              "kind": "computation",
+              "statement": "Bl_p ℙ² → ℙ² is K-negative: K = f^*K + E."
+            }
+          ]
+        },
+        {
+          "id": "1.3",
+          "kind": "definition",
+          "name": "TauCeti.MMP.relativeCones",
+          "statement": "For π : X → S projective with X normal integral: π-big ℝ-Cartier divisors, and inside N¹(X/S) the effective, pseudo-effective, movable, nef and ample cones.",
+          "hypotheses": [
+            "π : X → S projective",
+            "X normal integral"
+          ],
+          "locator": {
+            "source": "OHT22",
+            "where": "Definition 2.1, p. 4; LM22 Definitions 4.13, 5.8 and 5.10"
+          },
+          "prerequisites": [
+            "roadmap:AlgebraicModuliForArithmeticGeometryPartII §1.1",
+            "roadmap:AlgebraicModuliForArithmeticGeometryPartII §1.5",
+            "roadmap:AlgebraicModuliForArithmeticGeometryPartII §1.6",
+            "roadmap:AlgebraicModuliForArithmeticGeometryPartII §1.7",
+            "roadmap:AlgebraicModuliForArithmeticGeometryPartII §3.3",
+            "target:0.1",
+            "mathlib:PointedCone"
+          ],
+          "api": [
+            {
+              "name": "semiample_movable",
+              "role": "inclusion",
+              "statement": "A π-semiample Cartier divisor is π-movable."
+            },
+            {
+              "name": "movable_le_pseff",
+              "role": "inclusion",
+              "statement": "Mov(X/S) lies in the closure of Eff(X/S)."
+            }
+          ],
+          "tests": [
+            {
+              "name": "blowup_cones",
+              "kind": "computation",
+              "statement": "On Bl_p ℙ², Nef = Mov = ⟨H, H − E⟩ and Eff = ⟨E, H − E⟩."
+            },
+            {
+              "name": "big_over_field",
+              "kind": "compatibility",
+              "statement": "Over Spec k, π-big agrees with AlgebraicModuliForArithmeticGeometryPartII §1.6."
+            },
+            {
+              "name": "node_relative_cones",
+              "kind": "computation",
+              "statement": "For X → V(xy − zw), N¹(X/Z) = ℝ[F], Eff = Mov = N¹ and Nef = ℝ_(≥0)[−F]."
+            }
+          ]
+        },
+        {
+          "id": "1.4",
+          "kind": "definition",
+          "name": "TauCeti.MMP.IsContractionOfFace",
+          "statement": "A (K_X + Δ)-negative extremal face is H^⊥ ∩ NE(X/S) ≠ 0 for a π-nef Cartier H with K_X + Δ negative off 0, a ray when it spans a line; a contraction of the face contracts exactly the π-contracted curves with class in it.",
+          "hypotheses": [
+            "π projective",
+            "(X, Δ) a pair with K_X + Δ ℝ-Cartier"
+          ],
+          "locator": {
+            "source": "LM22",
+            "where": "Definitions 11.5 and 11.6, p. 52"
+          },
+          "prerequisites": [
+            "roadmap:AlgebraicModuliForArithmeticGeometryPartII §1.3",
+            "roadmap:AlgebraicModuliForArithmeticGeometryPartII §1.4",
+            "roadmap:AlgebraicModuliForArithmeticGeometryPartII §1.5",
+            "roadmap:AlgebraicModuliForArithmeticGeometryPartII §3.1",
+            "roadmap:AlgebraicModuliForArithmeticGeometryPartII §3.2",
+            "target:0.3"
+          ],
+          "api": [
+            {
+              "name": "contraction_iso_iff",
+              "role": "characterisation",
+              "statement": "A contraction of F is an isomorphism iff F contains no class of a π-contracted curve."
+            },
+            {
+              "name": "ray_spanned",
+              "role": "structure",
+              "statement": "A non-isomorphic contraction of a ray R has R = ℝ_(≥0)[C] for every contracted C."
+            },
+            {
+              "name": "contraction_unique",
+              "role": "uniqueness",
+              "statement": "Two contractions of F are isomorphic under X, by rigidity."
+            }
+          ],
+          "tests": [
+            {
+              "name": "blowup_ray",
+              "kind": "computation",
+              "statement": "On Bl_p ℙ², ℝ_(≥0)[E] is K-negative extremal and the blow-down contracts it."
+            },
+            {
+              "name": "P1xP1_rulings",
+              "kind": "computation",
+              "statement": "On ℙ¹ × ℙ¹ the two rulings span K-negative rays contracted by the projections."
+            },
+            {
+              "name": "curve_genus_pos",
+              "kind": "non-example",
+              "statement": "On a curve of genus ≥ 1 no face is K-negative."
+            }
+          ]
+        },
+        {
+          "id": "1.5",
+          "kind": "definition",
+          "name": "TauCeti.MMP.divisorialSectionRing",
+          "statement": "R(X/S, D) = ⊕_(m ≥ 0) π_*O_X(⌊mD⌋) for an ℝ-Weil divisor, a sheaf of ℕ-graded O_S-algebras; the log canonical ring R(X/S, K_X + Δ) and Veronese subrings.",
+          "hypotheses": [
+            "π projective",
+            "X normal integral",
+            "D an ℝ-Weil divisor"
+          ],
+          "locator": {
+            "source": "KOL23",
+            "where": "1.38, p. 30"
+          },
+          "prerequisites": [
+            "target:0.1",
+            "target:0.2",
+            "roadmap:AlgebraicModuliForArithmeticGeometryPartII §3.3",
+            "tauceti:TauCeti.AlgebraicGeometry.SchemeWeilDivisor.sheaf",
+            "tauceti:TauCeti.AlgebraicGeometry.SchemeWeilDivisor.sheafMul",
+            "mathlib:GradedAlgebra"
+          ],
+          "api": [
+            {
+              "name": "sectionRing_cartier",
+              "role": "compatibility",
+              "statement": "For Cartier D it is AlgebraicModuliForArithmeticGeometryPartII §3.3's section ring of O_X(D)."
+            },
+            {
+              "name": "sectionRing_linEquiv",
+              "role": "invariance",
+              "statement": "Linearly equivalent ℤ-divisors give isomorphic graded algebras."
+            }
+          ],
+          "tests": [
+            {
+              "name": "P1_canonical",
+              "kind": "computation",
+              "statement": "R(ℙ¹/k, K) is k in degree 0."
+            },
+            {
+              "name": "P1_half_point",
+              "kind": "computation",
+              "statement": "R(ℙ¹/k, ½[0]) has second Veronese k[x₀, x₁]."
+            },
+            {
+              "name": "curve_genus_g",
+              "kind": "computation",
+              "statement": "For genus g ≥ 2, the degree-one piece of R(C/k, K_C) has dimension g."
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "key": "2",
+      "title": "Elementary birational operations",
+      "targets": [
+        {
+          "id": "2.1",
+          "kind": "definition",
+          "name": "TauCeti.MMP.IsDFlip",
+          "statement": "For f : X → Z small projective birational and D ℝ-Cartier with −D f-ample, a D-flip is a small projective birational f⁺ : X⁺ → Z with the strict transform D⁺ ℝ-Cartier and f⁺-ample; flipping contractions take D = K_X + Δ with no Picard condition; the extremal variant adds ℚ-factoriality and ρ(X/Z) = 1; the foliated instance takes D = K_ℱ + Δ.",
+          "hypotheses": [
+            "f small projective birational over S",
+            "X, Z normal integral in the pair setting",
+            "−D f-ample"
+          ],
+          "locator": {
+            "source": "HK00",
+            "where": "Definition 1.9, p. 5; BMP23 Definitions 2.39-2.40, p. 23; BCHM Definition 3.10.1, p. 46; CS25 Theorem 1.1"
+          },
+          "prerequisites": [
+            "target:0.1",
+            "target:1.1",
+            "roadmap:AlgebraicModuliForArithmeticGeometryPartII §1.3",
+            "roadmap:AlgebraicModuliForArithmeticGeometryPartII §1.7",
+            "roadmap:AlgebraicFoliations §7.5"
+          ],
+          "api": [
+            {
+              "name": "flip_iso_codim_one",
+              "role": "structure",
+              "statement": "f and f⁺ are isomorphisms off the images of their exceptional loci, and X ⇢ X⁺ is an isomorphism in codimension one."
+            },
+            {
+              "name": "flip_scale",
+              "role": "invariance",
+              "statement": "D-flips and cD-flips agree for c > 0."
+            },
+            {
+              "name": "flip_symm",
+              "role": "symmetry",
+              "statement": "If f⁺ is a D-flip of f then f is a (−D⁺)-flip of f⁺."
+            }
+          ],
+          "tests": [
+            {
+              "name": "trivial_degree_no_flip",
+              "kind": "non-example",
+              "statement": "If D·C = 0 for a contracted curve then −D is not f-ample and there is no D-flip."
+            },
+            {
+              "name": "atiyah_F_flip",
+              "kind": "computation",
+              "statement": "The Atiyah flop is an F-flip with F·ℓ = −1 and F⁺·ℓ⁺ = +1."
+            },
+            {
+              "name": "atiyah_2F",
+              "kind": "invariance",
+              "statement": "X⁺ is also the 2F-flip."
+            }
+          ]
+        },
+        {
+          "id": "2.2",
+          "kind": "definition",
+          "name": "TauCeti.MMP.IsDivisorialContraction",
+          "statement": "A divisorial contraction of a pair projective over S is a birational contraction f : X → Z with Z normal, X ℚ-factorial, ρ(X/Z) = 1, Exc(f) a prime divisor and −(K_X + Δ) f-ample.",
+          "hypotheses": [
+            "(X, Δ) projective over S"
+          ],
+          "locator": {
+            "source": "BCHM",
+            "where": "Definition 3.10.4, p. 47"
+          },
+          "prerequisites": [
+            "target:1.1",
+            "target:1.4",
+            "roadmap:AlgebraicModuliForArithmeticGeometryPartII §1.3",
+            "roadmap:AlgebraicModuliForArithmeticGeometryPartII §1.7",
+            "roadmap:AlgebraicModuliForArithmeticGeometryPartII §3.1"
+          ],
+          "api": [],
+          "tests": [
+            {
+              "name": "blowdown",
+              "kind": "computation",
+              "statement": "Bl_p ℙ² → ℙ² is divisorial with K·E = −1 and ρ = 1."
+            },
+            {
+              "name": "small_not_divisorial",
+              "kind": "non-example",
+              "statement": "The small resolution of V(xy − zw) is not divisorial."
+            }
+          ]
+        },
+        {
+          "id": "2.3",
+          "kind": "definition",
+          "name": "TauCeti.MMP.IsFloppingContraction",
+          "statement": "A flopping contraction is a birational small contraction f : X → Y in the pair setting with K_X ℚ-Cartier and K_X ≡_Y 0; Y may be Spec of a complete local ring.",
+          "hypotheses": [
+            "X, Y in the pair setting"
+          ],
+          "locator": {
+            "source": "BW25",
+            "where": "Section 1.5, p. 6; KM98 Chapter 6"
+          },
+          "prerequisites": [
+            "target:0.2",
+            "target:1.1",
+            "roadmap:AlgebraicModuliForArithmeticGeometryPartII §0.7",
+            "roadmap:AlgebraicModuliForArithmeticGeometryPartII §1.5",
+            "roadmap:AlgebraicModuliForArithmeticGeometryPartII §3.1"
+          ],
+          "api": [],
+          "tests": [
+            {
+              "name": "small_resolution_node",
+              "kind": "computation",
+              "statement": "X → V(xy − zw) is flopping: K_X = f^*K_Z = 0."
+            },
+            {
+              "name": "point_blowup_not",
+              "kind": "non-example",
+              "statement": "The blow-up of a smooth surface point is not small."
+            },
+            {
+              "name": "minus_one_minus_one_curve",
+              "kind": "computation",
+              "statement": "A smooth rational curve with normal bundle O(−1) ⊕ O(−1) in a smooth threefold has K·C = 0."
+            }
+          ]
+        },
+        {
+          "id": "2.4",
+          "kind": "theorem",
+          "name": "TauCeti.MMP.atiyahFlop",
+          "statement": "Over any field k, with Z = V(xy − zw) ⊂ 𝔸⁴, X = Bl_(x,z) Z and X⁺ = Bl_(x,w) Z are small crepant resolutions with exceptional curve ℙ¹, F·ℓ = −1 for the strict transform F of V(x, z), and X⁺ → Z is the F-flop of X → Z.",
+          "hypotheses": [
+            "k a field"
+          ],
+          "locator": {
+            "source": "DW16",
+            "where": "Example 3.10 with n = 1, p. 19; KM98 Chapter 6"
+          },
+          "prerequisites": [
+            "target:2.1",
+            "target:2.3",
+            "tauceti:AlgebraicGeometry.Scheme.IdealSheafData.blowup",
+            "roadmap:SchemeAndStackFoundations §0.3",
+            "roadmap:AlgebraicVectorBundles §4.1"
+          ],
+          "api": [
+            {
+              "name": "atiyah_charts",
+              "role": "computation",
+              "statement": "X is covered by the charts (x, u, w) and (z, v, y) with z = xu, y = uw and x = zv, w = vy."
+            },
+            {
+              "name": "atiyah_relative_O1",
+              "role": "computation",
+              "statement": "(x, z)O_X = O_X(−F), so −F is ample over Z and F·ℓ = −1."
+            },
+            {
+              "name": "atiyah_div_x",
+              "role": "computation",
+              "statement": "div(x) = P + P′, so F⁺ ∼ −F′ on X⁺."
+            }
+          ],
+          "tests": [
+            {
+              "name": "swap_z_w",
+              "kind": "symmetry",
+              "statement": "Swapping z and w exchanges X and X⁺."
+            },
+            {
+              "name": "total_space_curve",
+              "kind": "computation",
+              "statement": "The exceptional curve of Bl_p ℙ² in Tot(K) has normal bundle O(−1) ⊕ O(−1)."
+            },
+            {
+              "name": "flop_twice",
+              "kind": "degenerate",
+              "statement": "Flopping X⁺ along −F⁺ ∼ F′ returns X."
+            }
+          ]
+        },
+        {
+          "id": "2.5",
+          "kind": "definition",
+          "name": "TauCeti.MMP.IsMoriFibreSpace",
+          "statement": "A Mori fibre space structure on a ℚ-factorial dlt pair projective over S is a contraction φ : Y → V with dim V < dim Y, ρ(Y/V) = 1 and −(K_Y + Δ_Y) φ-ample; a Mori fibre space for (X, Δ) is a log birational model carrying one, under BMP23's or Birkar's conditions as two predicates.",
+          "hypotheses": [
+            "(Y, Δ_Y) ℚ-factorial dlt, projective over S"
+          ],
+          "locator": {
+            "source": "BCHM",
+            "where": "Definition 3.10.6, p. 47; BMP23 Definition 2.37, p. 23; BIR12 Definition 2.2, p. 4"
+          },
+          "prerequisites": [
+            "target:0.3",
+            "target:0.4",
+            "target:1.1",
+            "roadmap:AlgebraicModuliForArithmeticGeometryPartII §1.3",
+            "roadmap:AlgebraicModuliForArithmeticGeometryPartII §1.7",
+            "roadmap:AlgebraicModuliForArithmeticGeometryPartII §3.1"
+          ],
+          "api": [],
+          "tests": [
+            {
+              "name": "projective_space",
+              "kind": "computation",
+              "statement": "ℙⁿ → Spec k is a Mori fibre space structure."
+            },
+            {
+              "name": "P1xP1_over_P1",
+              "kind": "computation",
+              "statement": "ℙ¹ × ℙ¹ → ℙ¹ is a Mori fibre space structure."
+            },
+            {
+              "name": "birational_never",
+              "kind": "non-example",
+              "statement": "A birational contraction is never one, since dim V = dim Y."
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "key": "3",
+      "title": "Models",
+      "targets": [
+        {
+          "id": "3.1",
+          "kind": "definition",
+          "name": "TauCeti.MMP.IsLogMinimalModel",
+          "statement": "Log birational models of (X, Δ) over S with extracted divisors of coefficient one, and four separately named model conventions: (a) BMP23 log minimal models, (b) Birkar's weak lc and log minimal models, (c) BCHM's weak log canonical and log terminal models, (d) terminal minimal models.",
+          "hypotheses": [
+            "(X, Δ) a pair projective over S",
+            "K_X + Δ ℝ-Cartier"
+          ],
+          "locator": {
+            "source": "BMP23",
+            "where": "Definition 2.37 and Remark 2.38, p. 23; BIR12 Definition 2.1, p. 4; BCHM Definition 3.6.6 and Remark 3.6.7, p. 35"
+          },
+          "prerequisites": [
+            "target:0.3",
+            "target:0.4",
+            "target:1.1",
+            "target:1.2",
+            "roadmap:AlgebraicModuliForArithmeticGeometryPartII §1.5",
+            "roadmap:AlgebraicModuliForArithmeticGeometryPartII §3.3"
+          ],
+          "api": [
+            {
+              "name": "bmp_imp_birkar",
+              "role": "comparison",
+              "statement": "A log minimal model in sense (a) is one in sense (b)."
+            },
+            {
+              "name": "birkar_imp_bmp",
+              "role": "comparison",
+              "statement": "A log minimal model in sense (b) is one in sense (a) exactly when φ⁻¹ contracts no divisor."
+            },
+            {
+              "name": "model_iso_invariant",
+              "role": "invariance",
+              "statement": "The conditions are invariant under isomorphism of Y over S compatible with φ."
+            }
+          ],
+          "tests": [
+            {
+              "name": "curve_positive_genus",
+              "kind": "degenerate",
+              "statement": "A smooth projective curve of genus ≥ 1 is its own log minimal model in every convention."
+            },
+            {
+              "name": "P1_none",
+              "kind": "non-example",
+              "statement": "ℙ¹ has no log minimal model with Δ = 0."
+            },
+            {
+              "name": "three_lines_blowup",
+              "kind": "compatibility",
+              "statement": "(ℙ², three lines) blown up at a node with Δ_Y including E is a log minimal model in sense (b) but not in senses (a) or (c)."
+            }
+          ]
+        },
+        {
+          "id": "3.2",
+          "kind": "definition",
+          "name": "TauCeti.MMP.IsDltModification",
+          "statement": "A dlt modification of (X, Δ) is a projective birational f : Y → X with (Y, f⁻¹_*Δ + Ex(f)) dlt and K_Y + Δ_Y nef over X, with a ℚ-factoriality flag; a crepant one has K_Y + Δ_Y = f^*(K_X + Δ).",
+          "hypotheses": [
+            "coefficients of Δ at most 1",
+            "K_X + Δ ℝ-Cartier"
+          ],
+          "locator": {
+            "source": "HW23",
+            "where": "Corollary 4.7, p. 22"
+          },
+          "prerequisites": [
+            "target:0.3",
+            "target:0.4",
+            "target:1.1",
+            "roadmap:AlgebraicModuliForArithmeticGeometryPartII §1.5"
+          ],
+          "api": [
+            {
+              "name": "crepant_is_dlt_mod",
+              "role": "implication",
+              "statement": "A crepant dlt modification is a dlt modification."
+            }
+          ],
+          "tests": [
+            {
+              "name": "identity",
+              "kind": "degenerate",
+              "statement": "The identity of a ℚ-factorial dlt pair is a crepant dlt modification."
+            },
+            {
+              "name": "node_blowup_crepant",
+              "kind": "computation",
+              "statement": "The blow-up of the crossing of (𝔸², V(xy)) with x̃ + ỹ + E is crepant."
+            },
+            {
+              "name": "smooth_point_not",
+              "kind": "non-example",
+              "statement": "The blow-up of the origin of (𝔸², 0) with Δ_Y = E has (K_Y + E)·E = −2, so it is not a dlt modification."
+            }
+          ]
+        },
+        {
+          "id": "3.3",
+          "kind": "definition",
+          "name": "TauCeti.MMP.IsTerminalization",
+          "statement": "A terminalization is a projective birational g : Y → X with effective log pullback Δ_Y and (Y, Δ_Y) terminal; a ℚ-factorial terminalization has Y ℚ-factorial.",
+          "hypotheses": [
+            "K_X + Δ ℝ-Cartier"
+          ],
+          "locator": {
+            "source": "BMP23",
+            "where": "Definition 2.31, p. 21"
+          },
+          "prerequisites": [
+            "target:0.1",
+            "target:0.3",
+            "target:0.4"
+          ],
+          "api": [],
+          "tests": [
+            {
+              "name": "identity",
+              "kind": "degenerate",
+              "statement": "The identity of a ℚ-factorial terminal pair is one."
+            },
+            {
+              "name": "quadric_cone",
+              "kind": "computation",
+              "statement": "The minimal resolution of V(xy − z²) is a ℚ-factorial terminalization."
+            },
+            {
+              "name": "node_small_vs_blowup",
+              "kind": "non-example",
+              "statement": "Small resolutions of V(xy − zw) are ℚ-factorial terminalizations; the vertex blow-up is not, since Δ_Y = −E."
+            }
+          ]
+        },
+        {
+          "id": "3.4",
+          "kind": "definition",
+          "name": "TauCeti.MMP.logCanonicalModel",
+          "statement": "If the log canonical ring of (X, Δ) over S is finitely generated, X_can = Proj_S R; (X, Δ) is of log general type when X ⇢ X_can is birational, and then (X_can, φ_*Δ) is the log canonical model; BCHM's ample model is a separately named notion.",
+          "hypotheses": [
+            "(X, Δ) projective over S",
+            "K_X + Δ ℚ-Cartier",
+            "R(X/S, K_X + Δ) finitely generated"
+          ],
+          "locator": {
+            "source": "KOL23",
+            "where": "1.38, p. 30; BCHM Definition 3.6.4, p. 33"
+          },
+          "prerequisites": [
+            "target:1.5",
+            "target:3.1",
+            "roadmap:SchemeAndStackFoundations §0.3",
+            "tauceti:CategoryTheory.CommMon.relativeProj",
+            "roadmap:AlgebraicModuliForArithmeticGeometryPartII §1.7",
+            "roadmap:AlgebraicModuliForArithmeticGeometryPartII §3.3"
+          ],
+          "api": [
+            {
+              "name": "proj_veronese",
+              "role": "invariance",
+              "statement": "Proj_S R ≅ Proj_S R^(m) for every m ≥ 1."
+            },
+            {
+              "name": "ample_is_own_model",
+              "role": "characterisation",
+              "statement": "If K_X + Δ is ample over S then X ≅ X_can."
+            }
+          ],
+          "tests": [
+            {
+              "name": "ample_case",
+              "kind": "degenerate",
+              "statement": "For K_X + Δ ample the model is X, and the identity is BCHM's ample model."
+            },
+            {
+              "name": "hyperelliptic",
+              "kind": "compatibility",
+              "statement": "A hyperelliptic curve of genus ≥ 2 is its own canonical model, unlike the canonical image of CanonicalModelsAndGonality §3.3."
+            },
+            {
+              "name": "blown_up_surface",
+              "kind": "computation",
+              "statement": "For S of general type with K ample, Bl_p S has canonical model S."
+            },
+            {
+              "name": "P1_not_general_type",
+              "kind": "non-example",
+              "statement": "(ℙ¹, 0) is not of log general type."
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "key": "4",
+      "title": "The program",
+      "targets": [
+        {
+          "id": "4.1",
+          "kind": "definition",
+          "name": "TauCeti.MMP.MMPRun",
+          "statement": "A run of the (K_X + Δ)-MMP over S: a finite or ℕ-indexed sequence of ℚ-factorial pairs with steps given by divisorial contractions or extremal flips of (K + Δ)-negative extremal rays, terminating in a nef K + Δ or a Mori fibre space structure.",
+          "hypotheses": [
+            "(X, Δ) projective over S",
+            "X ℚ-factorial",
+            "K_X + Δ ℝ-Cartier"
+          ],
+          "locator": {
+            "source": "BCHM",
+            "where": "Section 3.10, pp. 46-49"
+          },
+          "prerequisites": [
+            "target:1.2",
+            "target:1.4",
+            "target:2.1",
+            "target:2.2",
+            "target:2.5"
+          ],
+          "api": [
+            {
+              "name": "run_append",
+              "role": "composition",
+              "statement": "Two finite runs, the last pair of the first being the first of the second, concatenate to a run."
+            }
+          ],
+          "tests": [
+            {
+              "name": "nef_zero_step",
+              "kind": "degenerate",
+              "statement": "If K + Δ is nef the zero-step run terminates."
+            },
+            {
+              "name": "blowup_run",
+              "kind": "computation",
+              "statement": "Bl_p ℙ² → ℙ² followed by ℙ² → Spec k is a terminating run."
+            },
+            {
+              "name": "zero_ray_excluded",
+              "kind": "non-example",
+              "statement": "A step never contracts a (K + Δ)-trivial ray."
+            }
+          ]
+        },
+        {
+          "id": "4.2",
+          "kind": "theorem",
+          "name": "TauCeti.MMP.runWithScaling_blowupPlane",
+          "statement": "Runs with scaling of A record λ_i = inf{t : K + Δ + tA nef}, a ray with (K + Δ + λ_iA)·R = 0 and nefness of K + Δ + λ_iA after the step; on Bl_p ℙ² with A = 4H − E the unique run has λ₀ = 1, contracts E, has λ₁ = 3/4 and ends with ℙ² → Spec k.",
+          "hypotheses": [
+            "(X, Δ) ℚ-factorial dlt projective over S",
+            "A ≥ 0 ℝ-Cartier with K + Δ + A nef over S"
+          ],
+          "locator": {
+            "source": "BCHM",
+            "where": "Remark 3.10.9, pp. 48-49; BIR12 Definition 2.4, p. 5"
+          },
+          "prerequisites": [
+            "target:4.1",
+            "roadmap:AlgebraicModuliForArithmeticGeometryPartII §1.4",
+            "roadmap:AlgebraicModuliForArithmeticGeometryPartII §1.5"
+          ],
+          "api": [
+            {
+              "name": "lambda_antitone",
+              "role": "monotonicity",
+              "statement": "λ₀ ≤ 1 and λ_(i+1) ≤ λ_i."
+            }
+          ],
+          "tests": [
+            {
+              "name": "nef_lambda_zero",
+              "kind": "degenerate",
+              "statement": "λ₀ = 0 when K + Δ is nef."
+            },
+            {
+              "name": "blowup_lambdas",
+              "kind": "computation",
+              "statement": "λ₀ = 1 and λ₁ = 3/4 on Bl_p ℙ² with A = 4H − E."
+            },
+            {
+              "name": "inadmissible_scaling",
+              "kind": "non-example",
+              "statement": "A = 2H − E has K + A = −H not nef, so it is not admissible."
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "key": "5",
+      "title": "Cox rings, Mori dream spaces and Mori fans",
+      "targets": [
+        {
+          "id": "5.1",
+          "kind": "construction",
+          "name": "TauCeti.MMP.coxSheaf",
+          "statement": "For a normal integral Noetherian scheme over a field with finitely generated class group, choice data K ⊆ WDiv(X) onto Cl(X) and χ : K⁰ → k(X)^× give S_K = ⊕ O_X(D) and the Cox sheaf S_K/I_χ graded by Cl(X), with Cox ring its global sections.",
+          "hypotheses": [
+            "X normal integral Noetherian over a field k",
+            "Cl(X) finitely generated"
+          ],
+          "locator": {
+            "source": "ADHL",
+            "where": "Constructions 4.1.1 and 4.2.1, pp. 25 and 28; BGLM24 Definition 2.7 and Construction 2.9, pp. 9-10"
+          },
+          "prerequisites": [
+            "target:0.1",
+            "roadmap:SchemeAndStackFoundations §3.4",
+            "tauceti:TauCeti.AlgebraicGeometry.SchemeWeilDivisor.sheaf",
+            "tauceti:TauCeti.AlgebraicGeometry.SchemeWeilDivisor.sheafMul",
+            "roadmap:AnalyticToricGeometryPartII §0.6",
+            "mathlib:GradedAlgebra"
+          ],
+          "api": [
+            {
+              "name": "ideal_homogeneous",
+              "role": "structure",
+              "statement": "I_χ is homogeneous for the Cl(X)-grading."
+            },
+            {
+              "name": "component_iso",
+              "role": "structure",
+              "statement": "O_X(D) → R_[D] is an isomorphism for D ∈ K."
+            },
+            {
+              "name": "cox_unique_alg_closed",
+              "role": "uniqueness",
+              "statement": "Over algebraically closed k with Γ(O^×) = k^×, any two choice data give isomorphic graded Cox sheaves."
+            }
+          ],
+          "tests": [
+            {
+              "name": "P1",
+              "kind": "computation",
+              "statement": "ℙ¹ has Cox ring k[x₀, x₁]."
+            },
+            {
+              "name": "P1xP1",
+              "kind": "computation",
+              "statement": "ℙ¹ × ℙ¹ has Cox ring k[x₀, x₁, y₀, y₁] in the free case."
+            },
+            {
+              "name": "real_quadric_cone",
+              "kind": "non-example",
+              "statement": "On V(xy − z²) over ℝ, χ(2L) = x and χ(2L) = −x give non-isomorphic Cox sheaves."
+            }
+          ]
+        },
+        {
+          "id": "5.2",
+          "kind": "definition",
+          "name": "TauCeti.MMP.IsMoriDreamSpace",
+          "statement": "Four separately named predicates: (a) projective Mori dream spaces, (b) relative Mori dream spaces over S, (c) algebraizable formal Mori dream spaces over Spf A, (d) Cox-finite schemes.",
+          "hypotheses": [
+            "(a) normal ℚ-factorial projective variety",
+            "(b) π projective, X normal integral ℚ-factorial",
+            "(c) A Noetherian and I-adically complete, V ≅ P̂",
+            "(d) Cl(X) finitely generated"
+          ],
+          "locator": {
+            "source": "HK00",
+            "where": "Definition 1.10, p. 5; OHT22 Definition 3.1, p. 9; AAB25 Definition 3.35, p. 35; BGLM24 Section 1.5, p. 4"
+          },
+          "prerequisites": [
+            "target:1.1",
+            "target:1.3",
+            "target:5.1",
+            "roadmap:AlgebraicModuliForArithmeticGeometryPartII §1.1",
+            "roadmap:AlgebraicModuliForArithmeticGeometryPartII §3.3",
+            "roadmap:SchemeAndStackFoundations §4.7",
+            "roadmap:SchemeAndStackFoundations §4.8",
+            "roadmap:SchemeAndStackFoundations §4.10",
+            "mathlib:IsAdicComplete"
+          ],
+          "api": [
+            {
+              "name": "formal_independent_of_algebraization",
+              "role": "well-definedness",
+              "statement": "Sense (c) does not depend on the algebraization P."
+            }
+          ],
+          "tests": [
+            {
+              "name": "projective_space",
+              "kind": "computation",
+              "statement": "ℙⁿ satisfies (a)."
+            },
+            {
+              "name": "P1xP1_cox",
+              "kind": "computation",
+              "statement": "ℙ¹ × ℙ¹ satisfies (d)."
+            },
+            {
+              "name": "blowup_plane",
+              "kind": "computation",
+              "statement": "Bl_p ℙ² satisfies (a) with Nef = Mov = ⟨H, H − E⟩."
+            },
+            {
+              "name": "node_relative",
+              "kind": "computation",
+              "statement": "The small resolution of V(xy − zw) satisfies (b) over Z."
+            }
+          ]
+        },
+        {
+          "id": "5.3",
+          "kind": "definition",
+          "name": "TauCeti.MMP.moriFan",
+          "statement": "For a Mori dream space over S, the cones C_g = g^*Nef(X′/S) + ⟨g-exceptional divisors⟩ over birational contractions onto ℚ-factorial X′, and their faces.",
+          "hypotheses": [
+            "X a Mori dream space in sense (a) or (b)"
+          ],
+          "locator": {
+            "source": "HK00",
+            "where": "Proposition 1.11, p. 5; AAB25 Section 3.6, pp. 35-36"
+          },
+          "prerequisites": [
+            "target:1.1",
+            "target:1.3",
+            "target:5.2",
+            "mathlib:PointedCone"
+          ],
+          "api": [
+            {
+              "name": "pullback_independent",
+              "role": "well-definedness",
+              "statement": "g^* does not depend on the resolution."
+            },
+            {
+              "name": "identity_cone",
+              "role": "computation",
+              "statement": "C_id = Nef(X/S)."
+            },
+            {
+              "name": "sqm_cone",
+              "role": "inclusion",
+              "statement": "For an SQM g, C_g = g^*Nef(X′/S) ⊆ Mov(X/S)."
+            }
+          ],
+          "tests": [
+            {
+              "name": "P1xP1",
+              "kind": "computation",
+              "statement": "ℙ¹ × ℙ¹ has one maximal cone Nef = Eff."
+            },
+            {
+              "name": "blowup_plane",
+              "kind": "computation",
+              "statement": "Bl_p ℙ² has maximal cones ⟨H, H − E⟩ and ⟨H, E⟩, with union Eff."
+            },
+            {
+              "name": "node_complete_fan",
+              "kind": "computation",
+              "statement": "The node over Z has the two half-lines ℝ_(≥0)[−F] and ℝ_(≥0)[F], a complete fan."
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "key": "6",
+      "title": "Threefold singularities and contractions of curves",
+      "targets": [
+        {
+          "id": "6.1",
+          "kind": "definition",
+          "name": "TauCeti.MMP.IsCompoundDuVal",
+          "statement": "Over an algebraically closed field, a closed point of a three-dimensional scheme of finite type or complete local is cDV when some section Ô/(g) is smooth or Du Val; for char ≠ 2, cA when Ô ≅ k[[x₁..x₄]]/(h) with h of order 2 and quadratic part of rank ≥ 2.",
+          "hypotheses": [
+            "k algebraically closed",
+            "dim O_(X,p) = 3, κ(p) = k"
+          ],
+          "locator": {
+            "source": "BW25",
+            "where": "Section 1.5, p. 6; KOL23 Definition 10.40, p. 371; REI83 §0; KM98 Chapter 5"
+          },
+          "prerequisites": [
+            "target:0.5",
+            "target:0.6",
+            "mathlib:MvPowerSeries",
+            "mathlib:IsAdicComplete"
+          ],
+          "api": [],
+          "tests": [
+            {
+              "name": "node_cDV_cA",
+              "kind": "computation",
+              "statement": "xy = zw is cDV (section an A₁ point) and cA of rank 4."
+            },
+            {
+              "name": "cA_rank3",
+              "kind": "computation",
+              "statement": "x² + y² + z² + t^m is cDV and cA of rank 3, not an ordinary double point."
+            },
+            {
+              "name": "smooth_point",
+              "kind": "degenerate",
+              "statement": "A smooth point is cDV."
+            },
+            {
+              "name": "cubic_cone",
+              "kind": "non-example",
+              "statement": "In characteristic zero the cone over a smooth cubic surface is not cDV."
+            }
+          ]
+        },
+        {
+          "id": "6.2",
+          "kind": "construction",
+          "name": "TauCeti.MMP.resolvedConifold",
+          "statement": "Y = Tot(O_(ℙ¹)(−1)^(⊕2)) with Y → V(xy − zw) given by x = as, y = bt, z = at, w = bs, and over ℂ the reduction of ℂ⁴ by the circle of weights (1, 1, −1, −1) at a regular level.",
+          "hypotheses": [
+            "any field k for the algebraic side",
+            "over ℂ for the symplectic side"
+          ],
+          "locator": {
+            "source": "DW16",
+            "where": "Example 3.10, p. 19; KM98 Chapter 6"
+          },
+          "prerequisites": [
+            "target:2.4",
+            "roadmap:AlgebraicVectorBundles §4.1",
+            "roadmap:AlgebraicVectorBundles §4.2",
+            "roadmap:HamiltonianReduction §R1.3",
+            "roadmap:HamiltonianReduction §R3.0a"
+          ],
+          "api": [
+            {
+              "name": "conifold_is_blowup",
+              "role": "comparison",
+              "statement": "Y → Z is Bl_(x,z) Z → Z of 2.4."
+            },
+            {
+              "name": "conifold_K_trivial",
+              "role": "computation",
+              "statement": "K_Y is trivial."
+            },
+            {
+              "name": "circle_free",
+              "role": "structure",
+              "statement": "The circle acts freely on a regular level set."
+            },
+            {
+              "name": "reduced_space_map",
+              "role": "construction",
+              "statement": "The invariants descend to Q_τ → Z(ℂ) with fibre ℙ¹ over the vertex."
+            }
+          ],
+          "tests": [
+            {
+              "name": "vertex_fibre",
+              "kind": "computation",
+              "statement": "The fibre over the vertex is the zero section ℙ¹."
+            },
+            {
+              "name": "small",
+              "kind": "structure",
+              "statement": "Y → Z is an isomorphism off the vertex."
+            },
+            {
+              "name": "crepant",
+              "kind": "compatibility",
+              "statement": "K_Y trivial matches the crepancy of 2.4."
+            }
+          ]
+        },
+        {
+          "id": "6.3",
+          "kind": "definition",
+          "name": "TauCeti.MMP.IsSimpleAt",
+          "statement": "A birational contraction morphism f : X → Y is simple at a closed point p with κ(p) = k when (f⁻¹(p))_red ≅ ℙ¹_k; a simple flopping contraction is moreover small.",
+          "hypotheses": [
+            "k algebraically closed",
+            "X, Y normal integral Noetherian"
+          ],
+          "locator": {
+            "source": "BW25",
+            "where": "Section 1.5, p. 6"
+          },
+          "prerequisites": [
+            "target:1.1",
+            "target:2.3",
+            "target:6.1"
+          ],
+          "api": [],
+          "tests": [
+            {
+              "name": "node_simple",
+              "kind": "computation",
+              "statement": "Each small resolution of the node is a simple flopping contraction."
+            },
+            {
+              "name": "point_blowup_simple",
+              "kind": "computation",
+              "statement": "The blow-up of a smooth surface point is simple and not crepant."
+            },
+            {
+              "name": "A2_not_simple",
+              "kind": "non-example",
+              "statement": "The minimal resolution of an A₂ point is not simple."
+            },
+            {
+              "name": "A1_times_line",
+              "kind": "compatibility",
+              "statement": "Over ℂ, the blow-up of the singular line of A₁ × 𝔸¹, completed, is simple, crepant and divisorial with contraction algebra ℂ[[y]]."
+            }
+          ]
+        },
+        {
+          "id": "6.4",
+          "kind": "construction",
+          "name": "TauCeti.MMP.contractionAlgebra",
+          "statement": "For f : U → Spec R projective over a complete local Noetherian k-algebra with Rf_*O_U = O and closed fibre with reduced ℙ¹, the bundle N dual to VDB04's extension M and N_R = H⁰(N); A_con = End_R(R ⊕ N_R)/[R], where [R] are the endomorphisms factoring through finite free modules.",
+          "hypotheses": [
+            "R complete local Noetherian with residue field k ⊂ R algebraically closed",
+            "fibres of dimension ≤ 1",
+            "C_red ≅ ℙ¹"
+          ],
+          "locator": {
+            "source": "DW16",
+            "where": "Definitions 2.9 and 2.12, pp. 12-13; VDB04 (3.10) and (3.11), pp. 14-15"
+          },
+          "prerequisites": [
+            "target:6.3",
+            "mathlib:Module.End",
+            "mathlib:TwoSidedIdeal",
+            "mathlib:IsLocalRing",
+            "mathlib:IsAdicComplete"
+          ],
+          "api": [
+            {
+              "name": "factorsThroughFree_twoSided",
+              "role": "structure",
+              "statement": "[R] is a two-sided ideal."
+            },
+            {
+              "name": "contractionAlgebra_corner",
+              "role": "comparison",
+              "statement": "A_con ≅ End_R(N_R)/[R]_N."
+            }
+          ],
+          "tests": [
+            {
+              "name": "atiyah_k",
+              "kind": "computation",
+              "statement": "For the Atiyah flop A_con ≅ R/m = k, via I·I⁻¹ = (x², xw, xz, zw)/x = m."
+            },
+            {
+              "name": "pagoda",
+              "kind": "computation",
+              "statement": "For uv = (x − yⁿ)(x + yⁿ), A_con ≅ ℂ[y]/(yⁿ)."
+            },
+            {
+              "name": "quotient_needed",
+              "kind": "non-example",
+              "statement": "In the Atiyah case End_R(R ⊕ I) has two orthogonal idempotents; [R] contains three of its four components and its End(I)-component is m."
+            },
+            {
+              "name": "pagoda_width_one",
+              "kind": "compatibility",
+              "statement": "The pagoda with n = 1 is the Atiyah flop, with normal bundle O(−1) ⊕ O(−1), not O ⊕ O(−2)."
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "key": "7",
+      "title": "Fano threefolds and Mukai bundles",
+      "targets": [
+        {
+          "id": "7.1",
+          "kind": "definition",
+          "name": "TauCeti.MMP.fanoIndex",
+          "statement": "A Fano variety over a field is a normal projective variety with K ℚ-Cartier and −K ample; for Gorenstein X the Fano index is the largest r with ω⁻¹ ≅ L^(⊗r).",
+          "hypotheses": [
+            "X normal projective over a field k"
+          ],
+          "locator": {
+            "source": "KS25",
+            "where": "Section 1.1, p. 1"
+          },
+          "prerequisites": [
+            "target:0.1",
+            "target:0.2",
+            "roadmap:AlgebraicModuliForArithmeticGeometryPartII §1.7",
+            "roadmap:SchemeAndStackFoundations §5.3",
+            "tauceti:TauCeti.AlgebraicGeometry.LineBundleClass.IsAmple"
+          ],
+          "api": [
+            {
+              "name": "fanoIndex_exists",
+              "role": "existence",
+              "statement": "The index exists: r ≤ ((−K)^n)^(1/n)."
+            }
+          ],
+          "tests": [
+            {
+              "name": "P3",
+              "kind": "computation",
+              "statement": "ℙ³ has index 4."
+            },
+            {
+              "name": "quadric",
+              "kind": "computation",
+              "statement": "The smooth quadric threefold has index 3, from (−K)³ = 54."
+            },
+            {
+              "name": "cubic",
+              "kind": "computation",
+              "statement": "The cubic threefold has index 2."
+            },
+            {
+              "name": "X22",
+              "kind": "computation",
+              "statement": "X₂,₂ ⊂ ℙ⁵ has index 2, since 32 is not 27 times an integer."
+            },
+            {
+              "name": "quartic",
+              "kind": "computation",
+              "statement": "The quartic threefold has index 1."
+            }
+          ]
+        },
+        {
+          "id": "7.2",
+          "kind": "definition",
+          "name": "TauCeti.MMP.IsPrimeFanoThreefold",
+          "statement": "Over an algebraically closed field: nodal Fano threefolds; del Pezzo threefolds (index 2, degree H³) and KS25's subclass Pic = ℤH; prime Fano threefolds Pic = ℤ(−K) with genus ½(−K)³ + 1; and families over S by geometric fibres.",
+          "hypotheses": [
+            "k algebraically closed"
+          ],
+          "locator": {
+            "source": "KS25",
+            "where": "Section 1.1, p. 1; Definition 1.1, p. 3; Conventions, p. 9"
+          },
+          "prerequisites": [
+            "target:0.6",
+            "target:7.1",
+            "roadmap:SchemeAndStackFoundations §1.18",
+            "roadmap:SchemeAndStackFoundations §3.4",
+            "roadmap:AlgebraicModuliForArithmeticGeometryPartII §1.7"
+          ],
+          "api": [
+            {
+              "name": "degree_independent",
+              "role": "well-definedness",
+              "statement": "d(Y) does not depend on the choice of H."
+            },
+            {
+              "name": "families_pseudofunctor",
+              "role": "functoriality",
+              "statement": "Families with fibre-product pullback form a pseudo-functor to groupoids."
+            }
+          ],
+          "tests": [
+            {
+              "name": "cubic_X22",
+              "kind": "computation",
+              "statement": "The cubic threefold has d = 3 and X₂,₂ has d = 4."
+            },
+            {
+              "name": "P3_quadric",
+              "kind": "non-example",
+              "statement": "ℙ³ and the quadric threefold are not del Pezzo threefolds."
+            },
+            {
+              "name": "P1_cubed",
+              "kind": "non-example",
+              "statement": "ℙ¹ × ℙ¹ × ℙ¹ is a del Pezzo threefold of degree 6 outside KS25's class."
+            },
+            {
+              "name": "quartic_X23",
+              "kind": "computation",
+              "statement": "X₄ and X₂,₃ have (−K)³ = 4 and 6, hence genus 3 and 4 once their Picard groups are ℤ."
+            }
+          ]
+        },
+        {
+          "id": "7.3",
+          "kind": "definition",
+          "name": "TauCeti.MMP.IsSlopeStable",
+          "statement": "For a torsion-free sheaf F of rank r on a normal projective variety with ample Cartier H: c₁(F) from the reflexive determinant, deg_H through c₁(O(H))^(n−1) ∩, μ_H = deg_H/r, slope (semi)stability against subsheaves of smaller rank, and Gieseker (semi)stability through reduced Hilbert functions χ(F(mH))/r for m ≫ 0.",
+          "hypotheses": [
+            "X normal projective of dimension n over a field",
+            "H ample Cartier",
+            "F torsion-free of rank r > 0"
+          ],
+          "locator": {
+            "source": "HL10",
+            "where": "Section 1.2; KS25 Lemma 2.12, p. 15"
+          },
+          "prerequisites": [
+            "target:0.1",
+            "target:0.2",
+            "roadmap:SchemeAndStackFoundations §0.6",
+            "roadmap:SchemeAndStackFoundations §2.6",
+            "roadmap:SchemeAndStackFoundations §5.1",
+            "roadmap:SchemeAndStackFoundations §5.2",
+            "roadmap:SchemeAndStackFoundations §5.3",
+            "tauceti:TauCeti.AlgebraicGeometry.SchemeWeilDivisor.sheaf"
+          ],
+          "api": [
+            {
+              "name": "degree_well_defined",
+              "role": "well-definedness",
+              "statement": "deg_H and μ_H are well defined on linear equivalence classes."
+            },
+            {
+              "name": "degree_additive",
+              "role": "additivity",
+              "statement": "deg_H is additive on short exact sequences of torsion-free sheaves."
+            },
+            {
+              "name": "invertible_slope_stable",
+              "role": "characterisation",
+              "statement": "Invertible sheaves are μ_H-stable."
+            }
+          ],
+          "tests": [
+            {
+              "name": "P1_line_bundles",
+              "kind": "computation",
+              "statement": "On ℙ¹, μ(O(a)) = a and p(O(a), m) = a + m + 1."
+            },
+            {
+              "name": "P1_unbalanced",
+              "kind": "non-example",
+              "statement": "O(1) ⊕ O(−1) is not μ-semistable."
+            },
+            {
+              "name": "trivial_rank_two",
+              "kind": "degenerate",
+              "statement": "O ⊕ O is semistable and not stable in both senses."
+            },
+            {
+              "name": "invertible_gieseker",
+              "kind": "characterisation",
+              "statement": "Invertible sheaves are Gieseker-stable."
+            }
+          ]
+        },
+        {
+          "id": "7.4",
+          "kind": "definition",
+          "name": "TauCeti.MMP.IsMukaiBundle",
+          "statement": "On a prime Fano threefold of even genus over an algebraically closed field, a Mukai bundle is a Gieseker (−K)-stable locally free sheaf U of rank 2 with det U ≅ ω_X, H^i(U) = 0 for all i, H⁰(End U) = k and H^i(End U) = 0 for i > 0.",
+          "hypotheses": [
+            "X a prime Fano threefold of even genus",
+            "k algebraically closed"
+          ],
+          "locator": {
+            "source": "KS25",
+            "where": "Definition 1.2, p. 3"
+          },
+          "prerequisites": [
+            "target:7.2",
+            "target:7.3",
+            "roadmap:SchemeAndStackFoundations §2.6",
+            "tauceti:Module.Grassmannian.pluckerHom",
+            "roadmap:AlgebraicModuliForArithmeticGeometry §1.3"
+          ],
+          "api": [
+            {
+              "name": "dual_twist",
+              "role": "structure",
+              "statement": "U^∨ ≅ U ⊗ ω_X⁻¹."
+            },
+            {
+              "name": "ext_vanishing",
+              "role": "computation",
+              "statement": "Ext^i(U^∨, O_X) = H^i(X, U) = 0 for every i."
+            }
+          ],
+          "tests": [
+            {
+              "name": "genus_four",
+              "kind": "computation",
+              "statement": "On X = Q ∩ C ⊂ ℙ⁵ with Q ≅ Gr(2, 4), the restricted tautological subbundle has det O_X(−1) = ω_X and globally generated dual."
+            },
+            {
+              "name": "split_not_mukai",
+              "kind": "non-example",
+              "statement": "O_X ⊕ ω_X has determinant ω_X but is not stable."
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "key": "8",
+      "title": "ℚ-Gorenstein families and T-singularities",
+      "targets": [
+        {
+          "id": "8.1",
+          "kind": "definition",
+          "name": "TauCeti.MMP.IsQGorensteinFamily",
+          "statement": "For f : X → S flat of finite type with (S₂) fibres and an open U of fibrewise codimension-two complement with Gorenstein fibres, ω^([m])_(X/S) = j_*(ω_(U/S)^(⊗m)); f is ℚ-Gorenstein when every ω^([m]) commutes with every base change (Kollár's condition); ℚ-Gorenstein smoothings are over local rings of smooth curves with smooth generic fibre.",
+          "hypotheses": [
+            "S locally Noetherian",
+            "f flat of finite type with (S₂) fibres of pure dimension",
+            "U ⊂ X with fibrewise codimension ≥ 2 complement and Gorenstein fibres"
+          ],
+          "locator": {
+            "source": "HP10",
+            "where": "Definition 2.1, Remarks 2.2-2.3, pp. 3-4; KOL23 Definition 3.40, p. 138"
+          },
+          "prerequisites": [
+            "target:0.2",
+            "roadmap:SchemeAndStackFoundations §0.6",
+            "roadmap:SchemeAndStackFoundations §0.17",
+            "roadmap:SchemeAndStackFoundations §2.6",
+            "roadmap:SchemeAndStackFoundations §2.19",
+            "roadmap:SchemeAndStackFoundations §2.20"
+          ],
+          "api": [
+            {
+              "name": "reflexivePower_independent",
+              "role": "well-definedness",
+              "statement": "ω^([m])_(X/S) does not depend on U."
+            },
+            {
+              "name": "qGorenstein_baseChange",
+              "role": "functoriality",
+              "statement": "Base changes of ℚ-Gorenstein families are ℚ-Gorenstein."
+            },
+            {
+              "name": "gorenstein_fibres",
+              "role": "implication",
+              "statement": "Families with Gorenstein fibres are ℚ-Gorenstein."
+            }
+          ],
+          "tests": [
+            {
+              "name": "A1_smoothing",
+              "kind": "computation",
+              "statement": "V(xy − z² − t) → 𝔸¹ is a ℚ-Gorenstein smoothing of A₁."
+            },
+            {
+              "name": "product_family",
+              "kind": "degenerate",
+              "statement": "Products X₀ × S → S with X₀ normal are ℚ-Gorenstein."
+            }
+          ]
+        },
+        {
+          "id": "8.2",
+          "kind": "definition",
+          "name": "TauCeti.MMP.IsTSingularity",
+          "statement": "Over an algebraically closed field of characteristic 0: cyclic quotients 1/n(1, a), quotient surface singularities, the T_d-singularities 1/(dn²)(1, dna − 1), and T-singularities as quotient surface singularities with a ℚ-Gorenstein smoothing.",
+          "hypotheses": [
+            "k algebraically closed of characteristic 0",
+            "gcd(a, n) = 1"
+          ],
+          "locator": {
+            "source": "HP10",
+            "where": "Definition 2.6 and Proposition 2.7, p. 4; T_d-singularities, p. 5"
+          },
+          "prerequisites": [
+            "target:0.5",
+            "target:8.1",
+            "mathlib:rootsOfUnity",
+            "mathlib:MvPowerSeries"
+          ],
+          "api": [
+            {
+              "name": "classT_coprime",
+              "role": "arithmetic",
+              "statement": "gcd(dna − 1, dn²) = 1."
+            },
+            {
+              "name": "classT_n_one",
+              "role": "computation",
+              "statement": "For n = 1, 1/d(1, −1) is A_(d−1): xy = z^d."
+            }
+          ],
+          "tests": [
+            {
+              "name": "quarter_one_one",
+              "kind": "computation",
+              "statement": "1/4(1, 1) has the ℚ-Gorenstein smoothing (xy = z² + t)/μ₂, free off the central fibre."
+            },
+            {
+              "name": "third_one_one",
+              "kind": "non-example",
+              "statement": "1/3(1, 1) has no class-T presentation of order 3: 1/3(1, 2) = A₂ has embedding dimension 3, 1/3(1, 1) has 4."
+            },
+            {
+              "name": "A1_T",
+              "kind": "compatibility",
+              "statement": "A₁ is class T with d = 2, n = 1 and a T-singularity."
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "key": "9",
+      "title": "slc pairs, stable pairs and their families",
+      "targets": [
+        {
+          "id": "9.1",
+          "kind": "definition",
+          "name": "TauCeti.MMP.IsSlc",
+          "statement": "In characteristic ≠ 2, for X reduced locally of finite type of pure dimension: nodes, demi-normal schemes, conductors, Mumford ℝ-divisors, canonical divisors and ℝ-Cartier Mumford divisors, and slc pairs: K_X + Δ ℝ-Cartier and every component of the normalization with D̄ + Δ̄ lc.",
+          "hypotheses": [
+            "k a field with char k ≠ 2",
+            "X reduced, locally of finite type, pure dimensional"
+          ],
+          "locator": {
+            "source": "KOL23",
+            "where": "Definitions 11.9-11.11, pp. 404-405"
+          },
+          "prerequisites": [
+            "target:0.1",
+            "target:0.2",
+            "target:0.4",
+            "target:0.6",
+            "roadmap:SchemeAndStackFoundations §0.17",
+            "roadmap:SchemeAndStackFoundations §0.20",
+            "roadmap:SchemeAndStackFoundations §2.19",
+            "roadmap:SchemeAndStackFoundations §2.21",
+            "tauceti:TauCeti.AlgebraicGeometry.SchemeWeilDivisor",
+            "tauceti:TauCeti.AlgebraicGeometry.CodimensionOnePoint",
+            "tauceti:TauCeti.AlgebraicGeometry.Scheme.CartierDivisor"
+          ],
+          "api": [
+            {
+              "name": "slc_normal_iff_lc",
+              "role": "comparison",
+              "statement": "For normal X, slc is lc."
+            },
+            {
+              "name": "node_split",
+              "role": "computation",
+              "statement": "Over an algebraically closed residue field a node is y₁y₂ = 0."
+            }
+          ],
+          "tests": [
+            {
+              "name": "plane_node",
+              "kind": "computation",
+              "statement": "V(xy) ⊂ 𝔸² has a node at the origin."
+            },
+            {
+              "name": "nodal_curve_slc",
+              "kind": "computation",
+              "statement": "A nodal curve with Δ = 0 is slc."
+            },
+            {
+              "name": "cusp_not_demi_normal",
+              "kind": "non-example",
+              "statement": "The cusp is not demi-normal."
+            },
+            {
+              "name": "boundary_at_node",
+              "kind": "non-example",
+              "statement": "A boundary point at a node is not allowed."
+            },
+            {
+              "name": "two_planes",
+              "kind": "computation",
+              "statement": "Two planes meeting along a line form an slc pair with Δ = 0."
+            }
+          ]
+        },
+        {
+          "id": "9.2",
+          "kind": "definition",
+          "name": "TauCeti.MMP.IsStablePair",
+          "statement": "Over a field of characteristic ≠ 2: locally stable pairs (proper, pure dimensional, geometrically reduced, slc), stable pairs (moreover K + Δ ample ℝ-Cartier) and stable varieties (Δ = 0).",
+          "hypotheses": [
+            "k a field with char k ≠ 2"
+          ],
+          "locator": {
+            "source": "KOL23",
+            "where": "Definition 2.1, p. 68; Definition 1.41, pp. 31-32"
+          },
+          "prerequisites": [
+            "target:9.1",
+            "roadmap:AlgebraicModuliForArithmeticGeometryPartII §1.7",
+            "roadmap:SchemeAndStackFoundations §4.15"
+          ],
+          "api": [
+            {
+              "name": "stable_variety",
+              "role": "comparison",
+              "statement": "Stable pairs with Δ = 0 are KOL23 1.41's stable varieties."
+            }
+          ],
+          "tests": [
+            {
+              "name": "pointed_curves",
+              "kind": "compatibility",
+              "statement": "Connected one-dimensional stable pairs with Δ a sum of distinct smooth points are SchemeAndStackFoundations §4.15's stable pointed curves."
+            },
+            {
+              "name": "weighted_curves",
+              "kind": "compatibility",
+              "statement": "Hassett's weighted pointed stable curves give stable pairs, forgetting the labelling."
+            },
+            {
+              "name": "P1_examples",
+              "kind": "computation",
+              "statement": "(ℙ¹, 0) is not stable, (ℙ¹, three points) is, ½ of four points is not, ⅔ of four points is."
+            },
+            {
+              "name": "genus_two_curve",
+              "kind": "degenerate",
+              "statement": "A smooth projective curve of genus ≥ 2 is a stable variety."
+            }
+          ]
+        },
+        {
+          "id": "9.3",
+          "kind": "definition",
+          "name": "TauCeti.MMP.IsKSBStableFamily",
+          "statement": "Locally stable and stable families over regular one-dimensional bases, over reduced bases by the valuative test without boundary, and over arbitrary characteristic-0 bases: without boundary (ℚ-Gorenstein with slc fibres) and with standard or major coefficients in KOL23's basic set-up with reflexive pluricanonical sheaves commuting with base change and ω^([M])(MΔ) f-ample.",
+          "hypotheses": [
+            "(a) C regular one-dimensional",
+            "(b) S reduced",
+            "(c) S locally Noetherian over a field of characteristic 0"
+          ],
+          "locator": {
+            "source": "KOL23",
+            "where": "Definitions 2.2-2.3, p. 68; 2.44, p. 92; 3.1, p. 123; 3.40, p. 138; 4.78, p. 178; 6.11, p. 227; 6.19-6.21, pp. 229-230; 6.25-6.26, p. 231"
+          },
+          "prerequisites": [
+            "target:0.3",
+            "target:8.1",
+            "target:9.1",
+            "target:9.2",
+            "roadmap:SchemeAndStackFoundations §2.19",
+            "roadmap:SchemeAndStackFoundations §2.20",
+            "roadmap:AlgebraicModuliForArithmeticGeometryPartII §1.7",
+            "mathlib:AlgebraicGeometry.IsProper",
+            "mathlib:IsDiscreteValuationRing"
+          ],
+          "api": [
+            {
+              "name": "locally_stable_demi_normal",
+              "role": "implication",
+              "statement": "A locally stable family over a regular curve has (X, Δ) slc and X demi-normal."
+            },
+            {
+              "name": "ksb_baseChange",
+              "role": "functoriality",
+              "statement": "Base changes of (locally) KSB-stable families are (locally) KSB-stable."
+            }
+          ],
+          "tests": [
+            {
+              "name": "xy_equals_t",
+              "kind": "computation",
+              "statement": "V(xy − t) → 𝔸¹ is locally stable."
+            },
+            {
+              "name": "stable_curves_family",
+              "kind": "compatibility",
+              "statement": "Families of stable curves without markings in characteristic 0 are stable without boundary."
+            },
+            {
+              "name": "product_family",
+              "kind": "degenerate",
+              "statement": "Products of a stable pair with standard coefficients with S are KSB-stable."
+            }
+          ]
+        },
+        {
+          "id": "9.4",
+          "kind": "construction",
+          "name": "TauCeti.MMP.stablePairsPseudofunctor",
+          "statement": "Over a field of characteristic 0, for n, a coefficient set and a rational volume v, the pseudo-functor sending S to the groupoid of KSB-stable families of relative dimension n with that volume at geometric points, with fibre-product pullback; nothing further is asserted.",
+          "hypotheses": [
+            "k of characteristic 0",
+            "n ≥ 1",
+            "v ∈ ℚ, v > 0"
+          ],
+          "locator": {
+            "source": "KOL23",
+            "where": "6.10-6.11, pp. 226-227; 6.20-6.21, pp. 229-230; 6.25-6.27, p. 231"
+          },
+          "prerequisites": [
+            "target:9.3",
+            "roadmap:SchemeAndStackFoundations §1.18",
+            "roadmap:SchemeAndStackFoundations §5.3",
+            "roadmap:AlgebraicModuliForArithmeticGeometryPartII §1.7"
+          ],
+          "api": [
+            {
+              "name": "volume_well_defined",
+              "role": "well-definedness",
+              "statement": "The volume does not depend on M and is invariant under extension of the base field."
+            },
+            {
+              "name": "moduli_pseudofunctor",
+              "role": "functoriality",
+              "statement": "With fibre-product pullbacks it is a pseudo-functor from locally Noetherian k-schemes to groupoids."
+            }
+          ],
+          "tests": [
+            {
+              "name": "stable_curves",
+              "kind": "compatibility",
+              "statement": "For n = 1 and empty boundary its objects over algebraically closed fields include SchemeAndStackFoundations §4.15's stable curves, of volume 2g − 2."
+            },
+            {
+              "name": "weighted_P1",
+              "kind": "computation",
+              "statement": "(ℙ¹, ⅔(four points)) has volume 2/3."
+            },
+            {
+              "name": "half_excluded",
+              "kind": "non-example",
+              "statement": "A coefficient 1/2 lies in neither coefficient set."
+            }
+          ]
+        }
+      ]
+    }
+  ],
+  "suppliers": [
+    {
+      "roadmap": "AlgebraicModuliForArithmeticGeometryPartII",
+      "sections": [
+        "§0.7",
+        "§1.1",
+        "§1.3",
+        "§1.4",
+        "§1.5",
+        "§1.6",
+        "§1.7",
+        "§3.1",
+        "§3.2",
+        "§3.3",
+        "§4.5"
+      ],
+      "what": "ℚ- and ℝ-Cartier divisors and the curve pairing, N¹, ρ, NE, relative nefness, bigness over a field, ampleness with Kleiman and intersection numbers, contractions, rigidity, semiample sheaves and section rings, negative definiteness."
+    },
+    {
+      "roadmap": "SchemeAndStackFoundations",
+      "sections": [
+        "§0.3",
+        "§0.6",
+        "§0.17",
+        "§0.20",
+        "§1.18",
+        "§2.6",
+        "§2.19",
+        "§2.20",
+        "§2.21",
+        "§3.4",
+        "§4.7",
+        "§4.8",
+        "§4.10",
+        "§4.11",
+        "§4.15",
+        "§4.17",
+        "§5.1",
+        "§5.2",
+        "§5.3"
+      ],
+      "what": "Relative Proj, reflexive hulls, Serre's conditions, finite normalization, pseudo-functors to groupoids, coherent cohomology, upper shriek, relative dualizing modules, dualizing complexes, class groups, formal schemes and algebraization, modifications, stable pointed curves, snc divisors, Chow groups and c₁."
+    },
+    {
+      "roadmap": "LogCalabiYauPairs",
+      "sections": [
+        "§2.2",
+        "§2.3"
+      ],
+      "what": "Discrepancies, lc and dlt over fields, for agreement Checks in 0.3 and 0.4."
+    },
+    {
+      "roadmap": "MultiplierIdealsOfPairsAndPointSeparation",
+      "sections": [
+        "§9.10a"
+      ],
+      "what": "Discrepancies, klt and lc in characteristic zero, for agreement Checks in 0.3 and 0.4."
+    },
+    {
+      "roadmap": "McKaySkewGroup",
+      "sections": [
+        "§7.3"
+      ],
+      "what": "Minimal resolutions of Kleinian quotients, for Checks in 0.5 and 6.3."
+    },
+    {
+      "roadmap": "AlgebraicVectorBundles",
+      "sections": [
+        "§4.1",
+        "§4.2"
+      ],
+      "what": "Total spaces of vector bundles, for 6.2 and the Checks of 2.4."
+    },
+    {
+      "roadmap": "HamiltonianReduction",
+      "sections": [
+        "§R1.3",
+        "§R3.0a"
+      ],
+      "what": "Moment maps and regular reduction, for the symplectic side of 6.2."
+    },
+    {
+      "roadmap": "AnalyticToricGeometryPartII",
+      "sections": [
+        "§0.6"
+      ],
+      "what": "Toric class groups, for 5.1."
+    },
+    {
+      "roadmap": "AlgebraicModuliForArithmeticGeometry",
+      "sections": [
+        "§1.3"
+      ],
+      "what": "Grassmannians and the Plücker embedding, for the Check of 7.4."
+    },
+    {
+      "roadmap": "CanonicalModelsAndGonality",
+      "sections": [
+        "§3.3"
+      ],
+      "what": "The canonical map of a curve, for the Check of 3.4."
+    },
+    {
+      "roadmap": "AlgebraicFoliations",
+      "sections": [
+        "§7.5"
+      ],
+      "what": "The canonical divisor of a foliation, for the foliated instance of 2.1."
+    }
+  ],
+  "consumers": [
+    {
+      "roadmap": "TriangulatedGenerationAndDecompositionsDictionary",
+      "sections": [
+        "§1.1",
+        "§7.2",
+        "§7.4"
+      ],
+      "what": "Crepant morphisms, del Pezzo and prime Fano threefolds and Mukai bundles for Kuznetsov components and crepant categorical resolutions."
+    },
+    {
+      "roadmap": "DonaldsonThomasTheoryDictionary",
+      "sections": [
+        "§2.4",
+        "§6.2",
+        "§6.4"
+      ],
+      "what": "Flops, the resolved conifold and contraction algebras."
+    }
+  ],
+  "gaps": []
+}

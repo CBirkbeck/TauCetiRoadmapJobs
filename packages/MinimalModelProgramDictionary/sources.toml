@@ -28,7 +28,7 @@ year = 2006
 venue = "J. Amer. Math. Soc. 23 (2010) 405-468"
 arxiv = "math/0610203v2"
 locator_scheme = "theorem"
-locator = "Section 3.1, p. 26; Definitions 3.6.1, 3.6.4, 3.6.6, 3.10.1, 3.10.4 and 3.10.6, Remarks 3.6.7 and 3.10.9, pp. 32-49"
+locator = "Section 3.1, p. 26; Definition 3.6.1 and Lemma 3.6.2, p. 32; Lemma 3.6.3, pp. 32-33; Definition 3.6.4 and Lemma 3.6.5, p. 33; Definition 3.6.6 and Remark 3.6.7, p. 35; Definition 3.10.1, p. 46; Definitions 3.10.4 and 3.10.6, p. 47; Remark 3.10.9, pp. 48-49"
 url = "https://arxiv.org/abs/math/0610203v2"
 fetched_from = "https://arxiv.org/pdf/math/0610203v2"
 fetched_at = "2026-12-15T06:12:43Z"
@@ -37,7 +37,7 @@ licence_class = "open-repository"
 status = "certified"
 accessed = "2026-12-15"
 version_note = "arXiv v2; numbering and pages as printed in the arXiv version"
-cited_for = ["birational contractions and D-negative maps", "weak lc, lc and log terminal models; the remark that conventions differ", "flipping contractions, flips, divisorial contractions and Mori fibre spaces", "minimal model program with scaling"]
+cited_for = ["birational contractions and D-negative maps", "the negativity lemma and the discrepancy form of D-negativity", "ample models and their uniqueness", "weak lc, lc and log terminal models; the remark that conventions differ", "flipping contractions, flips, divisorial contractions and Mori fibre spaces", "minimal model program with scaling"]
 
 [[source]]
 id = "HW23"
@@ -66,7 +66,7 @@ year = 2020
 venue = "Publications mathématiques de l'IHÉS 138 (2023)"
 arxiv = "2012.15801v3"
 locator_scheme = "section"
-locator = "Section 2.1, p. 10; Definitions 2.24, 2.27, 2.28, 2.31, 2.37, 2.39 and 2.40, pp. 19-23"
+locator = "Section 2.1, p. 10; Remark 2.23, Definitions 2.24, 2.27, 2.28, 2.31, 2.37, 2.39 and 2.40, Remark 2.38, pp. 19-23; Section 9, p. 94"
 url = "https://arxiv.org/abs/2012.15801v3"
 fetched_from = "https://arxiv.org/pdf/2012.15801v3"
 fetched_at = "2026-12-15T06:13:31Z"
@@ -75,7 +75,7 @@ licence_class = "open-repository"
 status = "certified"
 accessed = "2026-12-15"
 version_note = "arXiv v3; numbering and pages as printed in the arXiv version"
-cited_for = ["the canonical sheaf from a normalised dualizing complex", "pairs on normal excellent schemes with dualizing complexes and their singularity classes", "small and divisorial morphisms and relative bigness in mixed characteristic", "terminalizations, log minimal models, Mori fibre spaces and flips without the Picard-number-one condition"]
+cited_for = ["the canonical sheaf from a normalised dualizing complex", "codimension through local dimension in mixed characteristic", "pairs on normal excellent schemes with dualizing complexes and their singularity classes", "small and divisorial morphisms and relative bigness in mixed characteristic", "terminalizations, log minimal models, Mori fibre spaces and flips without the Picard-number-one condition", "the minimal model program for threefolds in mixed characteristic"]
 
 [[source]]
 id = "BIR12"
@@ -85,7 +85,7 @@ year = 2011
 venue = "Publications mathématiques de l'IHÉS 115 (2012) 325-368"
 arxiv = "1104.4981v3"
 locator_scheme = "theorem"
-locator = "Definitions 2.1 and 2.2, p. 4"
+locator = "Definitions 2.1 and 2.2, p. 4; Definition 2.4, p. 5"
 url = "https://arxiv.org/abs/1104.4981v3"
 fetched_from = "https://arxiv.org/pdf/1104.4981v3"
 fetched_at = "2026-12-15T06:12:34Z"
@@ -94,7 +94,7 @@ licence_class = "open-repository"
 status = "certified"
 accessed = "2026-12-15"
 version_note = "arXiv v3"
-cited_for = ["log minimal models with reduced extracted boundary and good log minimal models", "Mori fibre spaces as outputs with discrepancy inequalities"]
+cited_for = ["log minimal models with reduced extracted boundary and good log minimal models", "Mori fibre spaces as outputs with discrepancy inequalities", "runs of the log minimal model program with scaling"]
 
 [[source]]
 id = "HK00"
@@ -104,7 +104,7 @@ year = 2000
 venue = "Michigan Math. J. 48 (2000) 331-348"
 arxiv = "math/0004017v1"
 locator_scheme = "theorem"
-locator = "Definition 1.8, p. 4; Definition 1.10 and Proposition 1.11, p. 5; Proposition 2.9, p. 14"
+locator = "Definition 1.8, p. 4; Definitions 1.9 and 1.10 and Proposition 1.11, p. 5; Proposition 2.9, p. 14"
 url = "https://arxiv.org/abs/math/0004017v1"
 fetched_from = "https://arxiv.org/pdf/math/0004017v1"
 fetched_at = "2026-12-15T06:12:57Z"
@@ -113,7 +113,7 @@ licence_class = "open-repository"
 status = "certified"
 accessed = "2026-12-15"
 version_note = "arXiv v1; pages as printed in the arXiv version, not the journal's"
-cited_for = ["small Q-factorial modifications", "projective Mori dream spaces", "Mori chamber decomposition", "comparison with finite generation of the Cox ring"]
+cited_for = ["small Q-factorial modifications", "D-flips and their uniqueness", "projective Mori dream spaces", "Mori chamber decomposition", "comparison with finite generation of the Cox ring"]
 
 [[source]]
 id = "ADHL"
@@ -123,7 +123,7 @@ year = 2010
 venue = "Cambridge Studies in Advanced Mathematics 144, (2014), 530 pp"
 arxiv = "1003.4229v2"
 locator_scheme = "theorem"
-locator = "Constructions 4.1.1 and 4.2.1, pp. 25 and 28"
+locator = "Construction 4.1.1, p. 25; Construction 4.2.1, p. 28; Proposition 4.2.2, p. 29"
 url = "https://arxiv.org/abs/1003.4229v2"
 fetched_from = "https://arxiv.org/pdf/1003.4229v2"
 fetched_at = "2026-12-15T06:13:22Z"
@@ -132,7 +132,7 @@ licence_class = "open-repository"
 status = "certified"
 accessed = "2026-12-15"
 version_note = "arXiv v2, a draft of Chapter I of the book; construction numbers of the draft"
-cited_for = ["Cox sheaf and Cox ring with choice data K and character"]
+cited_for = ["Cox sheaf and Cox ring with choice data K and character", "independence of the Cox ring from the choice data"]
 
 [[source]]
 id = "VDB04"
@@ -142,7 +142,7 @@ year = 2002
 venue = "Duke Math. J. 122 (2004) 423-455"
 arxiv = "math/0207170v1"
 locator_scheme = "theorem"
-locator = "Section 3.4, p. 11; (3.10), Proposition 3.5.4 and Theorem 3.5.5, pp. 14-15"
+locator = "Section 3.4 and Lemma 3.4.3, pp. 11-12; (3.10), p. 14; (3.11), p. 15"
 url = "https://arxiv.org/abs/math/0207170v1"
 fetched_from = "https://arxiv.org/pdf/math/0207170v1"
 fetched_at = "2026-12-15T06:13:36Z"
@@ -151,7 +151,7 @@ licence_class = "open-repository"
 status = "certified"
 accessed = "2026-12-15"
 version_note = "arXiv v1"
-cited_for = ["the vector bundles N_i of a contraction with fibres of dimension at most one over a complete local base"]
+cited_for = ["the vector bundles N_i of a contraction with fibres of dimension at most one over a complete local base", "the Picard group of the source by degrees on the exceptional curves"]
 
 [[source]]
 id = "DW16"
@@ -162,7 +162,7 @@ venue = "Duke Math. J. 165, no. 8 (2016), 1397-1474"
 doi = "10.1215/00127094-3449887"
 arxiv = "1309.0698v5"
 locator_scheme = "theorem"
-locator = "Section 2.2, p. 9; Definitions 2.9 and 2.12, pp. 12-13; Example 3.10, p. 19; proof of Theorem 3.15, p. 21"
+locator = "Theorem 1.2; Definitions 2.9 and 2.12, pp. 12-13; Lemma 3.9, p. 18; Example 3.10, p. 19"
 url = "https://arxiv.org/abs/1309.0698v5"
 fetched_from = "https://arxiv.org/pdf/1309.0698v5"
 fetched_at = "2026-12-15T06:12:37Z"
@@ -171,7 +171,7 @@ licence_class = "open-repository"
 status = "certified"
 accessed = "2026-12-15"
 version_note = "arXiv v5"
-cited_for = ["contraction algebra of a contraction of an irreducible rational curve", "pagoda and Atiyah flop contraction algebras", "generic hyperplane sections of cDV singularities"]
+cited_for = ["contraction algebra of a contraction of an irreducible rational curve", "intrinsic description of the contraction algebra", "pagoda and Atiyah flop contraction algebras"]
 
 [[source]]
 id = "BW25"
@@ -182,7 +182,7 @@ venue = "Forum of Mathematics, Pi 13 (2025) e8"
 doi = "10.1017/fmp.2025.2"
 arxiv = "2111.05900v4"
 locator_scheme = "section"
-locator = "Section 1.5, p. 6"
+locator = "Section 1.5, pp. 5-6; Corollary 5.2 and its proof"
 url = "https://arxiv.org/abs/2111.05900v4"
 fetched_from = "https://arxiv.org/pdf/2111.05900v4"
 fetched_at = "2026-12-15T06:13:01Z"
@@ -191,7 +191,7 @@ licence_class = "open-repository"
 status = "certified"
 accessed = "2026-12-15"
 version_note = "arXiv v4"
-cited_for = ["simple contractions", "ADE type of a cDV singularity via a generic hyperplane section"]
+cited_for = ["simple contractions", "ADE type of a cDV singularity via a generic hyperplane section", "the contraction algebra of a divisorial contraction to a curve of A_1 points"]
 
 [[source]]
 id = "KS25"
@@ -202,7 +202,7 @@ venue = "Inventiones mathematicae 239 (2025)"
 doi = "10.1007/s00222-024-01304-x"
 arxiv = "2305.17213v4"
 locator_scheme = "section"
-locator = "Section 1.1, p. 1; Definitions 1.1 and 1.2, p. 3; Lemma 2.12, p. 15"
+locator = "Section 1.1, p. 1; Definitions 1.1-1.3, p. 3; Conventions, p. 9; Lemma 2.12, p. 15"
 url = "https://arxiv.org/abs/2305.17213v4"
 fetched_from = "https://arxiv.org/pdf/2305.17213v4"
 fetched_at = "2026-12-15T06:13:25Z"
@@ -211,7 +211,7 @@ licence_class = "open-repository"
 status = "certified"
 accessed = "2026-12-15"
 version_note = "arXiv v4"
-cited_for = ["del Pezzo threefolds and prime Fano threefolds", "nodal Fano threefolds", "Mukai bundles"]
+cited_for = ["del Pezzo threefolds and prime Fano threefolds", "nodal Fano threefolds and their moduli stacks", "Mukai bundles and Fano-Mukai stacks", "(-K)-stability as Gieseker stability", "ground field conventions"]
 
 [[source]]
 id = "HP10"
@@ -222,7 +222,7 @@ venue = "Compositio Math. 146 (2010) 169-192"
 doi = "10.1112/S0010437X09004370"
 arxiv = "0808.1550v2"
 locator_scheme = "section"
-locator = "Definition 2.1 and Remarks 2.2-2.3, p. 3; Definition 2.6 and Proposition 2.7, p. 4"
+locator = "Definition 2.1 and Remark 2.2, p. 3; Remark 2.3, pp. 3-4; Definition 2.6 and Proposition 2.7, p. 4; T_d-singularities, p. 5"
 url = "https://arxiv.org/abs/0808.1550v2"
 fetched_from = "https://arxiv.org/pdf/0808.1550v2"
 fetched_at = "2026-12-15T06:13:39Z"
@@ -231,7 +231,7 @@ licence_class = "open-repository"
 status = "certified"
 accessed = "2026-12-15"
 version_note = "arXiv v2"
-cited_for = ["ℚ-Gorenstein deformations and Kollár's condition", "T-singularities and the notation 1/n(1,a)"]
+cited_for = ["ℚ-Gorenstein deformations and Kollár's condition", "canonical covers and the index-one cover", "T-singularities and the notation 1/n(1,a)", "ℚ-Gorenstein smoothings of T-singularities"]
 
 [[source]]
 id = "AAB25"
@@ -242,7 +242,7 @@ venue = "Forum of Mathematics, Pi 13 (2025)"
 doi = "10.1017/fmp.2025.10014"
 arxiv = "2402.15117v3"
 locator_scheme = "section"
-locator = "Definition 3.35 and Section 3.6, pp. 35-36"
+locator = "Remark 3.34, Definition 3.35 and Section 3.6, pp. 35-36"
 url = "https://arxiv.org/abs/2402.15117v3"
 fetched_from = "https://arxiv.org/pdf/2402.15117v3"
 fetched_at = "2026-12-15T06:12:41Z"
@@ -251,7 +251,7 @@ licence_class = "open-repository"
 status = "certified"
 accessed = "2026-12-15"
 version_note = "arXiv v3; printed page = PDF page - 16"
-cited_for = ["Mori dream spaces over formal bases", "Mori fan of a relative Mori dream space"]
+cited_for = ["Mori dream spaces over formal bases", "Mori fan of a relative Mori dream space", "algebraizability of the formal bases in its cases"]
 
 [[source]]
 id = "HAS03"
@@ -281,7 +281,7 @@ venue = "Forum of Mathematics, Pi 13 (2025) e20"
 doi = "10.1017/fmp.2025.10013"
 arxiv = "2012.11433v2"
 locator_scheme = "section"
-locator = "Theorem 1.1 and Sections 2.1 and 2.12"
+locator = "Theorem 1.1"
 url = "https://arxiv.org/abs/2012.11433v2"
 fetched_at = "2026-12-15T06:13:16Z"
 sha256 = "5272aa995fc3dc79e964e1d5b44761ef8970af8ec89eafb2c21f4dd894e0e49f"
@@ -298,7 +298,7 @@ title = "Families of varieties of general type"
 year = 2023
 venue = "Cambridge Tracts in Mathematics 231, Cambridge University Press (2023)"
 locator_scheme = "theorem"
-locator = "Definitions 1.41, 2.1, 3.1, 3.40, 4.6, 10.40, 11.10, 11.11 and paragraphs 2.18, 6.11, 6.20-6.21, 6.25-6.27; pp. 31, 68, 75, 123, 138, 146, 227-231, 371, 404-405"
+locator = "1.38, p. 30; Definition 1.41, pp. 31-32; Definitions 2.1-2.3, p. 68; 2.18, p. 75; Definition 2.44, p. 92; Definition 3.1, p. 123; 3.26, pp. 132-133; Definition 3.40, p. 138; Definition 4.78, p. 178; 6.10, pp. 226-227; 6.11 and 6.11.5, p. 227; Definition 6.19, p. 229; 6.20-6.21, pp. 229-230; 6.25-6.26 and Conjecture 6.27, p. 231; Definition 10.40, p. 371; Definitions 11.9-11.10, p. 404; Definition 11.11, p. 405"
 url = "https://web.math.princeton.edu/~kollar/FromMyHomePage/modbook.pdf"
 fetched_from = "https://web.math.princeton.edu/~kollar/FromMyHomePage/modbook.pdf"
 fetched_at = "2026-12-15T06:13:25Z"
@@ -307,7 +307,7 @@ licence_class = "author-page"
 status = "certified"
 accessed = "2026-12-15"
 version_note = "author-page draft dated 30 August 2021; numbering and pages of the draft, which may differ from the 2023 book"
-cited_for = ["demi-normal schemes and slc pairs", "stable pairs and locally stable and stable families", "Kollár's condition on reflexive powers and KSB-stable families", "nodes", "Du Val surface singularities as canonical surface singularities"]
+cited_for = ["demi-normal schemes and slc pairs", "Mumford divisors", "stable pairs and locally stable and stable families over regular curves, reduced bases and arbitrary bases", "Kollár's condition on reflexive powers and KSB-stable families", "flat families of divisorial sheaves", "standard and major coefficient sets", "properties of a good moduli theory", "nodes", "Du Val surface singularities as canonical surface singularities", "moduli pseudo-functors of stable pairs with fixed volume"]
 
 [[source]]
 id = "LM22"
@@ -316,7 +316,7 @@ title = "The relative minimal model program for excellent algebraic spaces and a
 year = 2022
 arxiv = "2209.08732v4"
 locator_scheme = "section"
-locator = "Section 1, p. 3; Definitions 4.13, 5.8, 5.10, 6.4, 6.6, 6.7, 11.5 and 11.6; pp. 23, 30, 38-39, 52"
+locator = "Definitions 4.13, 5.8 and 5.10, pp. 23 and 30; Definitions 11.5 and 11.6, p. 52; Section 11"
 url = "https://arxiv.org/abs/2209.08732v4"
 fetched_from = "https://arxiv.org/pdf/2209.08732v4"
 fetched_at = "2026-12-15T06:14:46Z"
@@ -325,7 +325,7 @@ licence_class = "open-repository"
 status = "certified"
 accessed = "2026-12-15"
 version_note = "arXiv v4"
-cited_for = ["relative nef cones, relative bigness and pseudo-effectivity for proper morphisms of algebraic spaces", "pairs and discrepancies on normal schemes and algebraic spaces with dualizing complexes", "extremal faces, their contractions and small contractions", "formal-scheme generality of the relative minimal model program"]
+cited_for = ["relative nef cones, relative bigness and pseudo-effectivity for proper morphisms of algebraic spaces", "extremal faces, their contractions and small contractions", "formal-scheme generality of the relative minimal model program"]
 
 [[source]]
 id = "OHT22"
@@ -334,7 +334,7 @@ title = "On the relative version of Mori dream spaces"
 year = 2020
 arxiv = "2012.10894v2"
 locator_scheme = "theorem"
-locator = "Definitions 2.1, 2.8 and 3.1, pp. 4, 7 and 9"
+locator = "Definition 2.1, p. 4; Section 3; Definition 3.1, p. 9"
 url = "https://arxiv.org/abs/2012.10894v2"
 fetched_from = "https://arxiv.org/pdf/2012.10894v2"
 fetched_at = "2026-12-15T06:14:50Z"
@@ -372,13 +372,13 @@ title = "Birational geometry of algebraic varieties"
 year = 1998
 venue = "Cambridge Tracts in Mathematics 134, Cambridge University Press (1998)"
 doi = "10.1017/CBO9780511662560"
-locator_scheme = "section"
-locator = "Chapters 2, 4, 5 and 6"
+locator_scheme = "chapter"
+locator = "Chapters 3, 5 and 6"
 url = "https://doi.org/10.1017/CBO9780511662560"
 licence_class = "none"
 status = "uncertified"
 version_note = "paywalled; cited by its locator without the text"
-cited_for = ["standard definitions of discrepancy, flips, flops, Du Val and cDV singularities"]
+cited_for = ["terminal minimal models", "Du Val and cDV singularities", "flopping contractions and flops"]
 
 [[source]]
 id = "REI83"
@@ -408,4 +408,4 @@ url = "https://doi.org/10.1017/CBO9780511711985"
 licence_class = "none"
 status = "uncertified"
 version_note = "paywalled; cited by its locator without the text"
-cited_for = ["slope stability of torsion-free sheaves"]
+cited_for = ["slope and Gieseker stability of torsion-free sheaves"]
