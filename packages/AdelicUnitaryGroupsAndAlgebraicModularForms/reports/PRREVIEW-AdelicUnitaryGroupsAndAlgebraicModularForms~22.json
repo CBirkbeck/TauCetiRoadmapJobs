@@ -1,0 +1,17 @@
+{
+ "review": {
+  "status": "accepted",
+  "reviewer": "independent-review-PRREVIEW-AdelicUnitaryGroupsAndAlgebraicModularForms~22",
+  "head": "7bccc7488c27f76d551a0558b3532ec74d072e87",
+  "pr": 6490,
+  "folder": "ShortGRH/AdelicUnitaryGroupsAndAlgebraicModularForms",
+  "date": "2026-12-15",
+  "findings": 0,
+  "blocking": 0,
+  "corrections": 4,
+  "format_notes": 1,
+  "notes": "review of the change against main: 33 changed lines since 1f77b74. Checked: 3.3 (a) and (b) for every CM field, recomputed over Q(i) and derived from HermitianFormsAndLattices §3.1 and §3.5 (a) at that generality; both new Checks; the docstring of FramedSpace.landherr against its elaborated type; the Tau Ceti names at the pin (two absent, C01); the Origin attribution (C02); (c)'s unused 5040 hypothesis (C03); the description (C04). Previous correction repaired on main. Seeded sample: no target in changed text. Automatic checks all pass; elaboration gives only the sorry warning; depcheck 0 problems; nothing outside the folder.",
+  "text": "c61c286036c8d339",
+  "supplier_gaps": "add"
+ }
+}
