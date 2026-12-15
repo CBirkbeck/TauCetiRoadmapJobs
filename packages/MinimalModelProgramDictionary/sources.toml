@@ -1,0 +1,411 @@
+schema = "tauceti-roadmap-sources/v1"
+roadmap = "MinimalModelProgramDictionary"
+
+[[source]]
+id = "KOL97"
+authors = "János Kollár"
+title = "Singularities of Pairs"
+year = 1996
+venue = "Algebraic geometry (Santa Cruz 1995), Proc. Sympos. Pure Math. 62, Part 1, Amer. Math. Soc. (1997) 221-287"
+arxiv = "alg-geom/9601026v2"
+locator_scheme = "theorem"
+locator = "Definitions 3.3, 3.4 and 3.5, pp. 15-17"
+url = "https://arxiv.org/abs/alg-geom/9601026v2"
+fetched_from = "https://arxiv.org/pdf/alg-geom/9601026v2"
+fetched_at = "2026-12-15T06:12:19Z"
+sha256 = "a7cb696d003c6eb64212a23796ae5dffdea4250ec7fe58f35924180c704e4883"
+licence_class = "open-repository"
+status = "certified"
+accessed = "2026-12-15"
+version_note = "arXiv v2; definition numbers and pages as printed in the arXiv version"
+cited_for = ["discrepancy of an ℝ-divisor on a normal scheme along a divisor over it", "terminal, canonical, klt, plt and lc pairs"]
+
+[[source]]
+id = "BCHM"
+authors = "Caucher Birkar, Paolo Cascini, Christopher D. Hacon, James McKernan"
+title = "Existence of minimal models for varieties of log general type"
+year = 2006
+venue = "J. Amer. Math. Soc. 23 (2010) 405-468"
+arxiv = "math/0610203v2"
+locator_scheme = "theorem"
+locator = "Section 3.1, p. 26; Definitions 3.6.1, 3.6.4, 3.6.6, 3.10.1, 3.10.4 and 3.10.6, Remarks 3.6.7 and 3.10.9, pp. 32-49"
+url = "https://arxiv.org/abs/math/0610203v2"
+fetched_from = "https://arxiv.org/pdf/math/0610203v2"
+fetched_at = "2026-12-15T06:12:43Z"
+sha256 = "5cb857f6c4d4f060f05628e349051a60a9e7b64a2aaced80314c089da78edc34"
+licence_class = "open-repository"
+status = "certified"
+accessed = "2026-12-15"
+version_note = "arXiv v2; numbering and pages as printed in the arXiv version"
+cited_for = ["birational contractions and D-negative maps", "weak lc, lc and log terminal models; the remark that conventions differ", "flipping contractions, flips, divisorial contractions and Mori fibre spaces", "minimal model program with scaling"]
+
+[[source]]
+id = "HW23"
+authors = "Christopher Hacon, Jakub Witaszek"
+title = "On the relative Minimal Model Program for fourfolds in positive and mixed characteristic"
+year = 2020
+venue = "Forum of Mathematics, Pi (2023)"
+arxiv = "2009.02631v2"
+locator_scheme = "section"
+locator = "Section 2, p. 5; Corollary 4.7, p. 22"
+url = "https://arxiv.org/abs/2009.02631v2"
+fetched_from = "https://arxiv.org/pdf/2009.02631v2"
+fetched_at = "2026-12-15T06:13:07Z"
+sha256 = "161c63089dadc8f9aecd3da1753563fe8f7f9fc2b2722952307cd19bacda7c66"
+licence_class = "open-repository"
+status = "certified"
+accessed = "2026-12-15"
+version_note = "arXiv v2; pages as printed in the arXiv version"
+cited_for = ["pairs, log discrepancies and the klt, plt, dlt and lc classes over excellent bases in positive and mixed characteristic", "dlt modifications"]
+
+[[source]]
+id = "BMP23"
+authors = "Bhargav Bhatt, Linquan Ma, Zsolt Patakfalvi, Karl Schwede, Kevin Tucker, Joe Waldron, Jakub Witaszek"
+title = "Globally +-regular varieties and the minimal model program for threefolds in mixed characteristic"
+year = 2020
+venue = "Publications mathématiques de l'IHÉS 138 (2023)"
+arxiv = "2012.15801v3"
+locator_scheme = "section"
+locator = "Section 2.1, p. 10; Definitions 2.24, 2.27, 2.28, 2.31, 2.37, 2.39 and 2.40, pp. 19-23"
+url = "https://arxiv.org/abs/2012.15801v3"
+fetched_from = "https://arxiv.org/pdf/2012.15801v3"
+fetched_at = "2026-12-15T06:13:31Z"
+sha256 = "533218825ca5045a9e8e04da1f78ef51e05c90dd83ca4ecb7cd6e8c68dff3d80"
+licence_class = "open-repository"
+status = "certified"
+accessed = "2026-12-15"
+version_note = "arXiv v3; numbering and pages as printed in the arXiv version"
+cited_for = ["the canonical sheaf from a normalised dualizing complex", "pairs on normal excellent schemes with dualizing complexes and their singularity classes", "small and divisorial morphisms and relative bigness in mixed characteristic", "terminalizations, log minimal models, Mori fibre spaces and flips without the Picard-number-one condition"]
+
+[[source]]
+id = "BIR12"
+authors = "Caucher Birkar"
+title = "Existence of log canonical flips and a special LMMP"
+year = 2011
+venue = "Publications mathématiques de l'IHÉS 115 (2012) 325-368"
+arxiv = "1104.4981v3"
+locator_scheme = "theorem"
+locator = "Definitions 2.1 and 2.2, p. 4"
+url = "https://arxiv.org/abs/1104.4981v3"
+fetched_from = "https://arxiv.org/pdf/1104.4981v3"
+fetched_at = "2026-12-15T06:12:34Z"
+sha256 = "c988e91c5f422676bcc2bbf5554728fe664ab39f6f8950216511cff786f6a3ab"
+licence_class = "open-repository"
+status = "certified"
+accessed = "2026-12-15"
+version_note = "arXiv v3"
+cited_for = ["log minimal models with reduced extracted boundary and good log minimal models", "Mori fibre spaces as outputs with discrepancy inequalities"]
+
+[[source]]
+id = "HK00"
+authors = "Yi Hu, Sean Keel"
+title = "Mori Dream Spaces and GIT"
+year = 2000
+venue = "Michigan Math. J. 48 (2000) 331-348"
+arxiv = "math/0004017v1"
+locator_scheme = "theorem"
+locator = "Definition 1.8, p. 4; Definition 1.10 and Proposition 1.11, p. 5; Proposition 2.9, p. 14"
+url = "https://arxiv.org/abs/math/0004017v1"
+fetched_from = "https://arxiv.org/pdf/math/0004017v1"
+fetched_at = "2026-12-15T06:12:57Z"
+sha256 = "1237fd3cdaaf2f1662a56cc3833f6479e903984bc4e01bc98a4b8fbdbe80d8e6"
+licence_class = "open-repository"
+status = "certified"
+accessed = "2026-12-15"
+version_note = "arXiv v1; pages as printed in the arXiv version, not the journal's"
+cited_for = ["small Q-factorial modifications", "projective Mori dream spaces", "Mori chamber decomposition", "comparison with finite generation of the Cox ring"]
+
+[[source]]
+id = "ADHL"
+authors = "Ivan Arzhantsev, Ulrich Derenthal, Juergen Hausen, Antonio Laface"
+title = "Cox Rings"
+year = 2010
+venue = "Cambridge Studies in Advanced Mathematics 144, (2014), 530 pp"
+arxiv = "1003.4229v2"
+locator_scheme = "theorem"
+locator = "Constructions 4.1.1 and 4.2.1, pp. 25 and 28"
+url = "https://arxiv.org/abs/1003.4229v2"
+fetched_from = "https://arxiv.org/pdf/1003.4229v2"
+fetched_at = "2026-12-15T06:13:22Z"
+sha256 = "67262f6cdffbbcd3f862645d6fe01ae442046ad5122bfeda1bcd7f8cc579d341"
+licence_class = "open-repository"
+status = "certified"
+accessed = "2026-12-15"
+version_note = "arXiv v2, a draft of Chapter I of the book; construction numbers of the draft"
+cited_for = ["Cox sheaf and Cox ring with choice data K and character"]
+
+[[source]]
+id = "VDB04"
+authors = "Michel Van den Bergh"
+title = "Three-dimensional flops and non-commutative rings"
+year = 2002
+venue = "Duke Math. J. 122 (2004) 423-455"
+arxiv = "math/0207170v1"
+locator_scheme = "theorem"
+locator = "Section 3.4, p. 11; (3.10), Proposition 3.5.4 and Theorem 3.5.5, pp. 14-15"
+url = "https://arxiv.org/abs/math/0207170v1"
+fetched_from = "https://arxiv.org/pdf/math/0207170v1"
+fetched_at = "2026-12-15T06:13:36Z"
+sha256 = "511d1edcfe363ddfa5d55ec798d4a4d34c7de81eced72f9e636da069ca75b3da"
+licence_class = "open-repository"
+status = "certified"
+accessed = "2026-12-15"
+version_note = "arXiv v1"
+cited_for = ["the vector bundles N_i of a contraction with fibres of dimension at most one over a complete local base"]
+
+[[source]]
+id = "DW16"
+authors = "Will Donovan, Michael Wemyss"
+title = "Noncommutative deformations and flops"
+year = 2013
+venue = "Duke Math. J. 165, no. 8 (2016), 1397-1474"
+doi = "10.1215/00127094-3449887"
+arxiv = "1309.0698v5"
+locator_scheme = "theorem"
+locator = "Section 2.2, p. 9; Definitions 2.9 and 2.12, pp. 12-13; Example 3.10, p. 19; proof of Theorem 3.15, p. 21"
+url = "https://arxiv.org/abs/1309.0698v5"
+fetched_from = "https://arxiv.org/pdf/1309.0698v5"
+fetched_at = "2026-12-15T06:12:37Z"
+sha256 = "62aea24176c3f628ba8baa864add40b6a8fa84ad56390b78c8d34e5196b12976"
+licence_class = "open-repository"
+status = "certified"
+accessed = "2026-12-15"
+version_note = "arXiv v5"
+cited_for = ["contraction algebra of a contraction of an irreducible rational curve", "pagoda and Atiyah flop contraction algebras", "generic hyperplane sections of cDV singularities"]
+
+[[source]]
+id = "BW25"
+authors = "Gavin Brown, Michael Wemyss"
+title = "Local Normal Forms of Noncommutative Functions"
+year = 2021
+venue = "Forum of Mathematics, Pi 13 (2025) e8"
+doi = "10.1017/fmp.2025.2"
+arxiv = "2111.05900v4"
+locator_scheme = "section"
+locator = "Section 1.5, p. 6"
+url = "https://arxiv.org/abs/2111.05900v4"
+fetched_from = "https://arxiv.org/pdf/2111.05900v4"
+fetched_at = "2026-12-15T06:13:01Z"
+sha256 = "87e86751b7e8fbe77f359d470bdfab024435a5649460c54aa2a479c9778cb351"
+licence_class = "open-repository"
+status = "certified"
+accessed = "2026-12-15"
+version_note = "arXiv v4"
+cited_for = ["simple contractions", "ADE type of a cDV singularity via a generic hyperplane section"]
+
+[[source]]
+id = "KS25"
+authors = "Alexander Kuznetsov, Evgeny Shinder"
+title = "Derived categories of Fano threefolds and degenerations"
+year = 2023
+venue = "Inventiones mathematicae 239 (2025)"
+doi = "10.1007/s00222-024-01304-x"
+arxiv = "2305.17213v4"
+locator_scheme = "section"
+locator = "Section 1.1, p. 1; Definitions 1.1 and 1.2, p. 3; Lemma 2.12, p. 15"
+url = "https://arxiv.org/abs/2305.17213v4"
+fetched_from = "https://arxiv.org/pdf/2305.17213v4"
+fetched_at = "2026-12-15T06:13:25Z"
+sha256 = "673f2f0640bf8baf295b5d07eb11c5443570d4a6987801252eeaf1d2262ae8e5"
+licence_class = "open-repository"
+status = "certified"
+accessed = "2026-12-15"
+version_note = "arXiv v4"
+cited_for = ["del Pezzo threefolds and prime Fano threefolds", "nodal Fano threefolds", "Mukai bundles"]
+
+[[source]]
+id = "HP10"
+authors = "Paul Hacking, Yuri Prokhorov"
+title = "Smoothable del Pezzo surfaces with quotient singularities"
+year = 2008
+venue = "Compositio Math. 146 (2010) 169-192"
+doi = "10.1112/S0010437X09004370"
+arxiv = "0808.1550v2"
+locator_scheme = "section"
+locator = "Definition 2.1 and Remarks 2.2-2.3, p. 3; Definition 2.6 and Proposition 2.7, p. 4"
+url = "https://arxiv.org/abs/0808.1550v2"
+fetched_from = "https://arxiv.org/pdf/0808.1550v2"
+fetched_at = "2026-12-15T06:13:39Z"
+sha256 = "75079fb486af386ded1f0c5a4981bad228f7f701a89bdb65529a2364bbc67a96"
+licence_class = "open-repository"
+status = "certified"
+accessed = "2026-12-15"
+version_note = "arXiv v2"
+cited_for = ["ℚ-Gorenstein deformations and Kollár's condition", "T-singularities and the notation 1/n(1,a)"]
+
+[[source]]
+id = "AAB25"
+authors = "Valery Alexeev, Hülya Argüz, Pierrick Bousseau"
+title = "The KSBA moduli space of stable log Calabi-Yau surfaces"
+year = 2024
+venue = "Forum of Mathematics, Pi 13 (2025)"
+doi = "10.1017/fmp.2025.10014"
+arxiv = "2402.15117v3"
+locator_scheme = "section"
+locator = "Definition 3.35 and Section 3.6, pp. 35-36"
+url = "https://arxiv.org/abs/2402.15117v3"
+fetched_from = "https://arxiv.org/pdf/2402.15117v3"
+fetched_at = "2026-12-15T06:12:41Z"
+sha256 = "7132bf1523ab085a588ccd34c3afd378b3e4e240ad0fc778b902c5d00958f843"
+licence_class = "open-repository"
+status = "certified"
+accessed = "2026-12-15"
+version_note = "arXiv v3; printed page = PDF page - 16"
+cited_for = ["Mori dream spaces over formal bases", "Mori fan of a relative Mori dream space"]
+
+[[source]]
+id = "HAS03"
+authors = "Brendan Hassett"
+title = "Moduli spaces of weighted pointed stable curves"
+year = 2002
+venue = "Adv. Math. 173 (2003) 316-352"
+arxiv = "math/0205009v1"
+locator_scheme = "theorem"
+locator = "Section 2, pp. 3-4"
+url = "https://arxiv.org/abs/math/0205009v1"
+fetched_from = "https://arxiv.org/pdf/math/0205009v1"
+fetched_at = "2026-12-15T06:13:03Z"
+sha256 = "c390f1780ff1c6c9b3b1b4f8c5fc06381de48bbc078a2040c3aef138056b0b02"
+licence_class = "open-repository"
+status = "certified"
+accessed = "2026-12-15"
+version_note = "arXiv v1"
+cited_for = ["weighted pointed stable curves"]
+
+[[source]]
+id = "CS25"
+authors = "Paolo Cascini, Calum Spicer"
+title = "On the MMP for rank one foliations on threefolds"
+year = 2020
+venue = "Forum of Mathematics, Pi 13 (2025) e20"
+doi = "10.1017/fmp.2025.10013"
+arxiv = "2012.11433v2"
+locator_scheme = "section"
+locator = "Theorem 1.1 and Sections 2.1 and 2.12"
+url = "https://arxiv.org/abs/2012.11433v2"
+fetched_at = "2026-12-15T06:13:16Z"
+sha256 = "5272aa995fc3dc79e964e1d5b44761ef8970af8ec89eafb2c21f4dd894e0e49f"
+licence_class = "operator-local"
+status = "certified"
+accessed = "2026-12-15"
+version_note = "arXiv v2 text without printed page numbers; cited by theorem and section"
+cited_for = ["flips of rank one foliated pairs on ℚ-factorial klt threefolds"]
+
+[[source]]
+id = "KOL23"
+authors = "János Kollár"
+title = "Families of varieties of general type"
+year = 2023
+venue = "Cambridge Tracts in Mathematics 231, Cambridge University Press (2023)"
+locator_scheme = "theorem"
+locator = "Definitions 1.41, 2.1, 3.1, 3.40, 4.6, 10.40, 11.10, 11.11 and paragraphs 2.18, 6.11, 6.20-6.21, 6.25-6.27; pp. 31, 68, 75, 123, 138, 146, 227-231, 371, 404-405"
+url = "https://web.math.princeton.edu/~kollar/FromMyHomePage/modbook.pdf"
+fetched_from = "https://web.math.princeton.edu/~kollar/FromMyHomePage/modbook.pdf"
+fetched_at = "2026-12-15T06:13:25Z"
+sha256 = "f207a615b1333474ff9dcd9798366d94b55bfc9696bfd73f06dbf898f14956ad"
+licence_class = "author-page"
+status = "certified"
+accessed = "2026-12-15"
+version_note = "author-page draft dated 30 August 2021; numbering and pages of the draft, which may differ from the 2023 book"
+cited_for = ["demi-normal schemes and slc pairs", "stable pairs and locally stable and stable families", "Kollár's condition on reflexive powers and KSB-stable families", "nodes", "Du Val surface singularities as canonical surface singularities"]
+
+[[source]]
+id = "LM22"
+authors = "Shiji Lyu, Takumi Murayama"
+title = "The relative minimal model program for excellent algebraic spaces and analytic spaces in equal characteristic zero"
+year = 2022
+arxiv = "2209.08732v4"
+locator_scheme = "section"
+locator = "Section 1, p. 3; Definitions 4.13, 5.8, 5.10, 6.4, 6.6, 6.7, 11.5 and 11.6; pp. 23, 30, 38-39, 52"
+url = "https://arxiv.org/abs/2209.08732v4"
+fetched_from = "https://arxiv.org/pdf/2209.08732v4"
+fetched_at = "2026-12-15T06:14:46Z"
+sha256 = "27d4e2d21aae49dd25463f17e92eef4030506719d9516c44f702eb21c70ee022"
+licence_class = "open-repository"
+status = "certified"
+accessed = "2026-12-15"
+version_note = "arXiv v4"
+cited_for = ["relative nef cones, relative bigness and pseudo-effectivity for proper morphisms of algebraic spaces", "pairs and discrepancies on normal schemes and algebraic spaces with dualizing complexes", "extremal faces, their contractions and small contractions", "formal-scheme generality of the relative minimal model program"]
+
+[[source]]
+id = "OHT22"
+authors = "Rikito Ohta"
+title = "On the relative version of Mori dream spaces"
+year = 2020
+arxiv = "2012.10894v2"
+locator_scheme = "theorem"
+locator = "Definitions 2.1, 2.8 and 3.1, pp. 4, 7 and 9"
+url = "https://arxiv.org/abs/2012.10894v2"
+fetched_from = "https://arxiv.org/pdf/2012.10894v2"
+fetched_at = "2026-12-15T06:14:50Z"
+sha256 = "e1dad079fa1f2ce7162a0d9642edc8bc2624f067f9942b54696d3b60f7daf088"
+licence_class = "open-repository"
+status = "certified"
+accessed = "2026-12-15"
+version_note = "arXiv v2"
+cited_for = ["relative Mori dream spaces (Mori dream morphisms)", "relative semiample and movable divisors and rational contractions"]
+
+[[source]]
+id = "BGLM24"
+authors = "Lukas Braun, Daniel Greb, Kevin Langlois, Joaquín Moraga"
+title = "Reductive quotients of klt singularities"
+year = 2021
+venue = "Inventiones mathematicae 237 (2024), 1643-1682"
+doi = "10.1007/s00222-024-01280-2"
+arxiv = "2111.02812v3"
+locator_scheme = "section"
+locator = "Section 1.5, p. 4; Definition 2.7, p. 9; Construction 2.9 and Remark 2.10, p. 10"
+url = "https://arxiv.org/abs/2111.02812v3"
+fetched_from = "https://arxiv.org/pdf/2111.02812v3"
+fetched_at = "2026-12-15T06:23:02Z"
+sha256 = "8e3fef0bdee0fa5d8d2bbcc0747f36c7437775fa7da8eddd6e6b0500877cc023"
+licence_class = "open-repository"
+status = "certified"
+accessed = "2026-12-15"
+version_note = "arXiv v3"
+cited_for = ["Cox-finite Mori dream space convention", "Cox sheaves for a finitely generated subgroup of Weil divisors with character data"]
+
+[[source]]
+id = "KM98"
+authors = "János Kollár, Shigefumi Mori"
+title = "Birational geometry of algebraic varieties"
+year = 1998
+venue = "Cambridge Tracts in Mathematics 134, Cambridge University Press (1998)"
+doi = "10.1017/CBO9780511662560"
+locator_scheme = "section"
+locator = "Chapters 2, 4, 5 and 6"
+url = "https://doi.org/10.1017/CBO9780511662560"
+licence_class = "none"
+status = "uncertified"
+version_note = "paywalled; cited by its locator without the text"
+cited_for = ["standard definitions of discrepancy, flips, flops, Du Val and cDV singularities"]
+
+[[source]]
+id = "REI83"
+authors = "Miles Reid"
+title = "Minimal models of canonical 3-folds"
+year = 1983
+venue = "Algebraic varieties and analytic varieties, Adv. Stud. Pure Math. 1 (1983) 131-180"
+doi = "10.2969/aspm/00110131"
+locator_scheme = "section"
+locator = "Section 0"
+url = "https://doi.org/10.2969/aspm/00110131"
+licence_class = "none"
+status = "uncertified"
+version_note = "no legal copy found (publisher page offers no PDF); cited by its locator without the text"
+cited_for = ["compound Du Val points"]
+
+[[source]]
+id = "HL10"
+authors = "Daniel Huybrechts, Manfred Lehn"
+title = "The geometry of moduli spaces of sheaves"
+year = 2010
+venue = "Cambridge Mathematical Library, 2nd edition, Cambridge University Press (2010)"
+doi = "10.1017/CBO9780511711985"
+locator_scheme = "section"
+locator = "Section 1.2"
+url = "https://doi.org/10.1017/CBO9780511711985"
+licence_class = "none"
+status = "uncertified"
+version_note = "paywalled; cited by its locator without the text"
+cited_for = ["slope stability of torsion-free sheaves"]
