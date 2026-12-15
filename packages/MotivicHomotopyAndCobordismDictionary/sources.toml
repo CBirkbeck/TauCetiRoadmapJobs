@@ -1,0 +1,504 @@
+schema = "tauceti-roadmap-sources/v1"
+roadmap = "MotivicHomotopyAndCobordismDictionary"
+
+[[source]]
+id = "Lev02"
+authors = "Marc Levine"
+title = "Algebraic cobordism"
+year = 2002
+venue = "Proceedings of the ICM 2002, Vol. III"
+arxiv = "math/0304206v1"
+locator_scheme = "section"
+locator = "§1 and Remarks 1.2 (pp. 57–58); §2 (formal group law of an oriented theory); §3 (construction of Ω_* in four steps, Theorem 3.6, pp. 59–60)"
+url = "https://arxiv.org/abs/math/0304206v1"
+fetched_from = "https://arxiv.org/pdf/math/0304206v1"
+fetched_at = "2026-12-15T15:31:31Z"
+sha256 = "61766e19ae811c039eb57efa203f8d9d9f72865cdcc64fe71a970b219ee29c9a"
+licence_class = "open-repository"
+status = "certified"
+accessed = "2026-12-15"
+version_note = "arXiv v1"
+cited_for = ["T1: oriented cohomology and Borel–Moore theories, c_1 via the zero section", "T2: generators-and-relations construction of Ω_*"]
+
+[[source]]
+id = "Vis19"
+authors = "Alexander Vishik"
+title = "Stable and Unstable operations in Algebraic Cobordism"
+year = 2012
+arxiv = "1209.5793v7"
+locator_scheme = "theorem"
+locator = "Definition 2.1"
+url = "https://arxiv.org/abs/1209.5793v7"
+fetched_from = "https://arxiv.org/pdf/1209.5793v7"
+fetched_at = "2026-12-15T15:31:11Z"
+sha256 = "80086107e5c9a410cb8fcebfa3b8c60edbc325a6592c29f214590ba58ecc9df1"
+licence_class = "open-repository"
+status = "certified"
+accessed = "2026-12-15"
+version_note = "arXiv v7"
+cited_for = ["T1: oriented cohomology theory with localisation = Levine–Morel Definition 1.1.2 plus (EXCI)"]
+
+[[source]]
+id = "Vis24"
+authors = "Alexander Vishik"
+title = "Isotropic and numerical equivalence for Chow groups and Morava K-theories"
+year = 2023
+venue = "Inventiones Math. 237 (2024), 779-808"
+doi = "10.1007/s00222-024-01267-z"
+arxiv = "2307.15148v2"
+locator_scheme = "section"
+locator = "§2 (theories with localisation; Definition 2.1, Observation 2.2, Definition 2.5); §3.1 (free theories); §3.2 (BP, P(m), K(p,m), P{m})"
+url = "https://arxiv.org/abs/2307.15148v2"
+fetched_from = "https://arxiv.org/pdf/2307.15148v2"
+fetched_at = "2026-12-15T15:29:24Z"
+sha256 = "f008e08eca69acbd8fa1b9a06578b934404224e3856dcca95790952c94d15806"
+licence_class = "open-repository"
+status = "certified"
+accessed = "2026-12-15"
+version_note = "arXiv v2"
+cited_for = ["T1: oriented cohomology theory with localisation", "T3: BP, P(m) for 0 ≤ m ≤ ∞, Morava K-theories", "T4: degree pairing and numerical quotient"]
+
+[[source]]
+id = "LP09"
+authors = "Marc Levine, Rahul Pandharipande"
+title = "Algebraic cobordism revisited"
+year = 2009
+venue = "Inventiones Mathematicae 176 (2009)"
+arxiv = "math/0605196"
+locator_scheme = "section"
+locator = "§0.6 (double point cobordism ω_*); Theorem 1 (ω_* ≅ Ω_*)"
+url = "https://arxiv.org/abs/math/0605196"
+fetched_from = "https://arxiv.org/pdf/math/0605196"
+fetched_at = "2026-12-15T15:29:06Z"
+sha256 = "c8a6547cd13fd4e176644661996de881bf737a63fb978161bacba7fec884cdd3"
+licence_class = "open-repository"
+status = "certified"
+accessed = "2026-12-15"
+version_note = "arXiv, latest version"
+cited_for = ["T2: double point presentation of algebraic cobordism (comparison, char 0)"]
+
+[[source]]
+id = "MV99"
+authors = "Fabien Morel, Vladimir Voevodsky"
+title = "A1-homotopy theory of schemes"
+year = 1999
+venue = "Publications Mathématiques de l'IHÉS 90 (1999), 45–143"
+locator_scheme = "section"
+locator = "§3.2 Definition 2.1 (p. 106); §3.2 pp. 110–113 (A1-homotopy sheaves and A1-connectedness p. 110, Lemma 2.13, Lemma 2.15, Definition 2.16, Proposition 2.17, Corollary 2.18, Example 2.20); §3.3 Lemmas 3.4–3.6 (pp. 119–122); §4 Propositions 3.7–3.8 (p. 138)"
+url = "https://www.numdam.org/item/PMIHES_1999__90__45_0.pdf"
+fetched_from = "https://www.numdam.org/item/PMIHES_1999__90__45_0.pdf"
+fetched_at = "2026-12-15T15:27:19Z"
+sha256 = "170d4a97b4ac3d0b11319b7bdbc04060e6c6daf93fbd1662534d47ecd2d63216"
+licence_class = "open-repository"
+status = "certified"
+accessed = "2026-12-15"
+cited_for = ["T5, T6: A1-local objects and A1-weak equivalences over a Noetherian base of finite Krull dimension", "T7: spheres S^(p,q), (P1,∞) ≃ T, A^n − 0 ≃ S^(2n−1,n), Thom spaces", "T8: BGL_n ≃ Gr(n,∞), BG_m ≃ P^∞ as colimits", "T9: A1-homotopy sheaves and A1-connectedness", "T10: complex and real realization functors"]
+
+[[source]]
+id = "PPR09K"
+authors = "Ivan Panin, Konstantin Pimenov, Oliver Röndigs"
+title = "On Voevodsky's algebraic K-theory spectrum"
+year = 2009
+venue = "Algebraic Topology, Abel Symposia 4, Springer (2009)"
+arxiv = "0709.3905"
+locator_scheme = "section"
+locator = "Definition 2.1, Remark 2.2 (BGL); Appendix A: Definition A.13, Theorems A.17, A.19, A.23, Definitions A.25, A.28, A.29, Theorem A.30, Definition A.35, Theorem A.38, Theorem A.45, Proposition A.47"
+url = "https://arxiv.org/abs/0709.3905"
+fetched_from = "https://arxiv.org/pdf/0709.3905"
+fetched_at = "2026-12-15T15:29:15Z"
+sha256 = "e205d447e15ee27ffa874cf45e93a8b120ee15df30bc9bdf694218be659db749"
+licence_class = "open-repository"
+status = "certified"
+accessed = "2026-12-15"
+version_note = "arXiv, latest version"
+cited_for = ["T5: closed motivic model structure over a Noetherian base of finite Krull dimension", "T11–T13: P1-spectra, closed stably fibrant spectra, stable equivalences, symmetric P1-spectra", "T10, T17: complex realization of spaces and spectra", "T14: base change f^*", "T22: KGL"]
+
+[[source]]
+id = "Hov01"
+authors = "Mark Hovey"
+title = "Spectra and symmetric spectra in general model categories"
+year = 2001
+venue = "Journal of Pure and Applied Algebra 165 (2001), 63–127"
+arxiv = "math/0004051"
+locator_scheme = "section"
+locator = "Definition 1.1; §3 (Definition 3.1, stable equivalences as S-local equivalences, Theorem 3.4); §§6–7 (symmetric spectra, Theorem 7.8)"
+url = "https://arxiv.org/abs/math/0004051"
+fetched_from = "https://arxiv.org/pdf/math/0004051"
+fetched_at = "2026-12-15T15:27:33Z"
+sha256 = "aff62c63a8d4cc3ba62886bd66a8ca0cbaae9018feab50b8b5b2759d8e970081"
+licence_class = "open-repository"
+status = "certified"
+accessed = "2026-12-15"
+version_note = "arXiv, latest version"
+cited_for = ["T11, T12: prespectra in a model category, U-spectra (Ω-spectra), stable equivalences", "T13: symmetric spectra and the smash product"]
+
+[[source]]
+id = "Rob15"
+authors = "Marco Robalo"
+title = "Noncommutative Motives I: A Universal Characterization of the Motivic Stable Homotopy Theory of Schemes"
+year = 2012
+arxiv = "1206.3645v3"
+locator_scheme = "theorem"
+locator = "Definition 5.10 (arXiv v3 numbering)"
+url = "https://arxiv.org/abs/1206.3645v3"
+fetched_from = "https://arxiv.org/pdf/1206.3645v3"
+fetched_at = "2026-12-15T15:27:44Z"
+sha256 = "604edce59fa9979a789229151d68ae8d04dbca63d7d0717e7146fac01d08c66d"
+licence_class = "open-repository"
+status = "certified"
+accessed = "2026-12-15"
+version_note = "arXiv v3"
+cited_for = ["T14: SH(S) as the presentably symmetric monoidal ∞-category inverting (P1,∞), and its comparison with the model-categorical SH(S)"]
+
+[[source]]
+id = "BH21"
+authors = "Tom Bachmann, Marc Hoyois"
+title = "Norms in motivic homotopy theory"
+year = 2021
+venue = "Astérisque 425 (2021)"
+arxiv = "1711.03061"
+locator_scheme = "section"
+locator = "§2.2 (motivic spaces); §4.1 (motivic spectra); §16.2 (algebraic cobordism as a Thom spectrum); Remark 13.5"
+url = "https://arxiv.org/abs/1711.03061"
+fetched_from = "https://arxiv.org/pdf/1711.03061"
+fetched_at = "2026-12-15T15:29:11Z"
+sha256 = "3d6e138353aa7b7233aac1db9996e110f9dce1048ddb785a47448974dcef6efd"
+licence_class = "open-repository"
+status = "certified"
+accessed = "2026-12-15"
+version_note = "arXiv, latest version"
+cited_for = ["T5, T14: motivic spaces and spectra over a qcqs base, ∞-categorical form", "T21: E∞ structure on MGL"]
+
+[[source]]
+id = "Hoy15"
+authors = "Marc Hoyois"
+title = "From algebraic cobordism to motivic cohomology"
+year = 2012
+venue = "J. reine angew. Math. 702 (2015), 173-226"
+doi = "10.1515/crelle-2013-0038"
+arxiv = "1210.7182v5"
+locator_scheme = "section"
+locator = "Conventions (p. 4: homotopy sheaves π_(p,q)); §2.1 (Lemma 2.2, Theorem 2.3, Corollary 2.4, Remarks 2.5–2.6)"
+url = "https://arxiv.org/abs/1210.7182v5"
+fetched_from = "https://arxiv.org/pdf/1210.7182v5"
+fetched_at = "2026-12-15T15:28:03Z"
+sha256 = "7f35ebaccf2172d984531abc5e30cd19dc2bbd87a796102369fbb79ee94e3410"
+licence_class = "open-repository"
+status = "certified"
+accessed = "2026-12-15"
+version_note = "arXiv v5"
+cited_for = ["T16: stable homotopy sheaves", "T27: homotopy t-structure over any base and Morel's characterisation over a field"]
+
+[[source]]
+id = "AM11"
+authors = "Aravind Asok, Fabien Morel"
+title = "Smooth varieties up to A^1-homotopy and algebraic h-cobordisms"
+year = 2008
+arxiv = "0810.0324v5"
+locator_scheme = "section"
+locator = "Definitions 2.1.2, 2.1.4, 2.1.8; Lemma 2.1.9, Example 2.1.10, Lemma 2.1.11; Definition 2.2.2, Remark 2.2.3; Theorem 2.4.3, Corollary 2.4.4 (arXiv v5 numbering)"
+url = "https://arxiv.org/abs/0810.0324v5"
+fetched_from = "https://arxiv.org/pdf/0810.0324v5"
+fetched_at = "2026-12-15T15:28:28Z"
+sha256 = "f95ced0787c67f380c559a20183ffeec8526b17b1ebb2868506875dbc590026a"
+licence_class = "open-repository"
+status = "certified"
+accessed = "2026-12-15"
+version_note = "arXiv v5"
+cited_for = ["T9: π_0^(A1), A1-connected and A1-rigid schemes; curves of positive genus are not A1-connected", "T9: A1-chain connectedness and the comparison theorem (recorded, not a definition)"]
+
+[[source]]
+id = "DI13"
+authors = "Daniel Dugger, Daniel C. Isaksen"
+title = "Motivic Hopf elements and relations"
+year = 2013
+venue = "New York Journal of Mathematics 19 (2013)"
+arxiv = "1307.6596"
+locator_scheme = "section"
+locator = "§2.1, Remark 2.8, Example 2.12 (orientations of spheres); Remarks 4.3, 4.4; Definition 4.7; Proposition 4.10; Remark 4.14"
+url = "https://arxiv.org/abs/1307.6596"
+fetched_from = "https://arxiv.org/pdf/1307.6596"
+fetched_at = "2026-12-15T15:28:51Z"
+sha256 = "4942abbd28acec2698313f3bdd1ccdde17e779d7c4da09a43adb69b2c933c241"
+licence_class = "open-repository"
+status = "certified"
+accessed = "2026-12-15"
+version_note = "arXiv, latest version"
+cited_for = ["T17: Hopf elements η, ν, σ and their dependence on chosen sphere identifications"]
+
+[[source]]
+id = "PPR08"
+authors = "Ivan Panin, Konstantin Pimenov, Oliver Röndigs"
+title = "A universality theorem for Voevodsky's algebraic cobordism spectrum"
+year = 2008
+venue = "Homology, Homotopy and Applications 10 (2008)"
+arxiv = "0709.4116"
+locator_scheme = "section"
+locator = "§1.1 (P1-ring spectra as monoids in SH(S)); Definition 1.2.1 and Example 1.2.3 (Chern and Thom orientations); Definition 2.1.1 (MGL)"
+url = "https://arxiv.org/abs/0709.4116"
+fetched_from = "https://arxiv.org/pdf/0709.4116"
+fetched_at = "2026-12-15T15:27:53Z"
+sha256 = "e4a965454c476327eef455a8473a73569f2caf4dca06402abf487901c03d8e14"
+licence_class = "open-repository"
+status = "certified"
+accessed = "2026-12-15"
+version_note = "arXiv, latest version"
+cited_for = ["T19: motivic ring spectra", "T20: orientations (sign convention c|P1 = −Σ(1))", "T21: MGL"]
+
+[[source]]
+id = "NSO09"
+authors = "Niko Naumann, Paul Arne Østvær, Markus Spitzweck"
+title = "Motivic Landweber Exactness"
+year = 2008
+arxiv = "0806.0274v3"
+locator_scheme = "section"
+locator = "§6.2 (orientations, pp. 16–17); §10 (orientation of the motivic Eilenberg–MacLane spectrum)"
+url = "https://arxiv.org/abs/0806.0274v3"
+fetched_from = "https://arxiv.org/pdf/0806.0274v3"
+fetched_at = "2026-12-15T15:28:36Z"
+sha256 = "a1c0dee773dafc8f3dd4feee8d802e8644d30d32370e74cc25d770a65736bffb"
+licence_class = "open-repository"
+status = "certified"
+accessed = "2026-12-15"
+version_note = "arXiv v3"
+cited_for = ["T20: orientations with the unsigned normalisation", "T24: orientation of MZ"]
+
+[[source]]
+id = "CD19"
+authors = "Denis-Charles Cisinski, Frédéric Déglise"
+title = "Triangulated categories of mixed motives"
+year = 2009
+venue = "Springer Monographs in Mathematics, Springer, 2019"
+doi = "10.1007/978-3-030-33242-6"
+arxiv = "0912.2110v4"
+locator_scheme = "section"
+locator = "§11.1 (DM(S,R)); §11.2.c (motivic cohomology ring spectrum); §§12.1–12.2 (ring spectra, orientation); §13.1 (K-theory spectrum)"
+url = "https://arxiv.org/abs/0912.2110v4"
+fetched_from = "https://arxiv.org/pdf/0912.2110v4"
+fetched_at = "2026-12-15T15:30:04Z"
+sha256 = "ef936de6073bd1108673610fb767d1aad19c73b57ea0762d5fdc240962bdc477"
+licence_class = "open-repository"
+status = "certified"
+accessed = "2026-12-15"
+version_note = "arXiv v4"
+cited_for = ["T23: big DM(k,R) and the motive functor", "T24: MR as the image of the unit under the right adjoint"]
+
+[[source]]
+id = "Sch17"
+authors = "Marco Schlichting"
+title = "Hermitian K-theory, derived equivalences and Karoubi's Fundamental Theorem"
+year = 2012
+doi = "10.1016/j.jpaa.2016.12.026"
+arxiv = "1209.0848v3"
+locator_scheme = "section"
+locator = "Theorems 6.1, 6.2; Definition 9.1 (pp. 77–78); Theorems 9.7, 9.8 (p. 82)"
+url = "https://arxiv.org/abs/1209.0848v3"
+fetched_from = "https://arxiv.org/pdf/1209.0848v3"
+fetched_at = "2026-12-15T15:29:29Z"
+sha256 = "f18bf8e3950871bfc00ef1e51a11e17c2c9107b473f1ff7a5c36e2fac53e4dc0"
+licence_class = "open-repository"
+status = "certified"
+accessed = "2026-12-15"
+version_note = "arXiv v3"
+cited_for = ["T25: shifted Grothendieck–Witt spectra GW^[n] of schemes, Nisnevich descent, homotopy invariance"]
+
+[[source]]
+id = "PW18"
+authors = "Ivan Panin, Charles Walter"
+title = "On the motivic commutative ring spectrum BO"
+year = 2018
+venue = "St. Petersburg Mathematical Journal 30 (2019)"
+arxiv = "1011.0650"
+locator_scheme = "section"
+locator = "Theorem 1.1; §2 (standing hypotheses on S); Definition 7.1; Theorems 7.2, 7.5"
+url = "https://arxiv.org/abs/1011.0650"
+fetched_from = "https://arxiv.org/pdf/1011.0650"
+fetched_at = "2026-12-15T15:28:54Z"
+sha256 = "b970c8f93dcec99cb30a8de8efcb4bf49533e6a19acf35fcd485302b27cea4ab"
+licence_class = "open-repository"
+status = "certified"
+accessed = "2026-12-15"
+version_note = "arXiv, latest version"
+cited_for = ["T26: KQ (= BO) as a T-spectrum of shifted Grothendieck–Witt spaces over regular S with 1/2, (8,4)-periodicity"]
+
+[[source]]
+id = "Voe02"
+authors = "Vladimir Voevodsky"
+title = "A possible new approach to the motivic spectral sequence for algebraic K-theory"
+year = 2002
+venue = "Recent progress in homotopy theory, Contemporary Mathematics 293 (2002)"
+locator_scheme = "section"
+locator = "§§1–2"
+url = "https://www.math.ias.edu/Voevodsky/files/files-original/Dropbox/Published%20versions/a_possible_new_approach_published.pdf"
+fetched_from = "https://www.math.ias.edu/Voevodsky/files/files-original/Dropbox/Published%20versions/a_possible_new_approach_published.pdf"
+fetched_at = "2026-12-15T15:32:16Z"
+sha256 = "be5a5f8476838eef1b479421b2cbdeb0db8e25b0bfe07260a083d1e403f98eea"
+licence_class = "author-page"
+status = "certified"
+accessed = "2026-12-15"
+cited_for = ["T28: effective spectra, effective covers f_q and slices s_q"]
+
+[[source]]
+id = "SO12"
+authors = "Markus Spitzweck, Paul Arne Østvær"
+title = "Motivic twisted K-theory"
+year = 2010
+arxiv = "1008.4915v1"
+locator_scheme = "theorem"
+locator = "§5: Definition 5.5, Lemma 5.6, Theorem 5.7"
+url = "https://arxiv.org/abs/1008.4915v1"
+fetched_from = "https://arxiv.org/pdf/1008.4915v1"
+fetched_at = "2026-12-15T15:27:56Z"
+sha256 = "b853cff4832b1c4e746c2119e6a636a8583105d6fc53cba2fc106474995cd597"
+licence_class = "open-repository"
+status = "certified"
+accessed = "2026-12-15"
+version_note = "arXiv v1"
+cited_for = ["T29: very effective spectra (not triangulated), closure under smash product, MGL very effective"]
+
+[[source]]
+id = "Bac17"
+authors = "Tom Bachmann"
+title = "The generalized slices of hermitian K-theory"
+year = 2017
+venue = "Journal of Topology 10 (2017)"
+arxiv = "1610.01346"
+locator_scheme = "section"
+locator = "§3, Proposition 4"
+url = "https://arxiv.org/abs/1610.01346"
+fetched_from = "https://arxiv.org/pdf/1610.01346"
+fetched_at = "2026-12-15T15:28:17Z"
+sha256 = "d054dbe90c10cbc1c9ed603e3ead99ad92ed40470d53bda56c39288d7f2fe3fe"
+licence_class = "open-repository"
+status = "certified"
+accessed = "2026-12-15"
+version_note = "arXiv, latest version"
+cited_for = ["T28, T29: effective homotopy t-structure; SH(k)^eff_(≥0) is generated by the Σ^∞X_+ ∧ S^n, so it is the very effective subcategory (perfect field; recorded comparison)"]
+
+[[source]]
+id = "ARO20"
+authors = "Alexey Ananyevskiy, Oliver Röndigs, Paul Arne Østvær"
+title = "On very effective hermitian $K$-theory"
+year = 2017
+arxiv = "1712.01349v1"
+locator_scheme = "theorem"
+locator = "Definition 2.1; Remark 2.2; Lemma 2.13; standing hypotheses (1.6)"
+url = "https://arxiv.org/abs/1712.01349v1"
+fetched_from = "https://arxiv.org/pdf/1712.01349v1"
+fetched_at = "2026-12-15T15:28:45Z"
+sha256 = "9314f3f5fc61a34aa0b475d7ae30efcecea738e94234b83614ec6bd1b87a11bb"
+licence_class = "open-repository"
+status = "certified"
+accessed = "2026-12-15"
+version_note = "arXiv v1"
+cited_for = ["T30: kq as the very effective cover of KQ", "T29: f̃_0 E ≃ f_0(E_(≥0)) over a perfect field (recorded comparison)"]
+
+[[source]]
+id = "RSO24"
+authors = "Oliver Röndigs, Markus Spitzweck, Paul Arne Østvær"
+title = "The second stable homotopy groups of motivic spheres"
+year = 2024
+venue = "Duke Mathematical Journal 173 (2024)"
+arxiv = "2103.17116"
+locator_scheme = "section"
+locator = "§1 (Theorem 1.1; Λ = Z[1/c]); §2 (very effective hermitian K-theory); §3 (slice filtration on the sphere spectrum)"
+url = "https://arxiv.org/abs/2103.17116"
+fetched_from = "https://arxiv.org/pdf/2103.17116"
+fetched_at = "2026-12-15T15:27:45Z"
+sha256 = "a946739342d7f4dfd3024b7e973586ba1e8277c79abf41f31243bdd8ebf8c470"
+licence_class = "open-repository"
+status = "certified"
+accessed = "2026-12-15"
+version_note = "arXiv, latest version"
+cited_for = ["consumer: motivic stable stems; uses T15–T17, T19, T27–T30"]
+
+[[source]]
+id = "DV25"
+authors = "Peng Du, Alexander Vishik"
+title = "On the Balmer spectrum of the Morel–Voevodsky category"
+year = 2025
+venue = "Duke Mathematical Journal 174 (2025)"
+arxiv = "2309.09077"
+locator_scheme = "section"
+locator = "§2 (oriented cohomology theories and isotropic equivalence); Theorem 1.1"
+url = "https://arxiv.org/abs/2309.09077"
+fetched_from = "https://arxiv.org/pdf/2309.09077"
+fetched_at = "2026-12-15T15:29:36Z"
+sha256 = "9c4146c0e7c4daee6868f4afff2d42990a0ccb1f8e909ef061a516c3dbfb61b4"
+licence_class = "open-repository"
+status = "certified"
+accessed = "2026-12-15"
+version_note = "arXiv, latest version"
+cited_for = ["consumer: Balmer spectrum of SH(k); uses T1, T14, T21"]
+
+[[source]]
+id = "Fas25"
+authors = "Jean Fasel"
+title = "Suslin's cancellation conjecture in the smooth case"
+year = 2025
+venue = "Duke Mathematical Journal 174 (2025)"
+arxiv = "2111.13088"
+locator_scheme = "section"
+locator = "Introduction (A1-homotopy sheaves π^(A1)_d(A^d − 0) and their Nisnevich cohomology)"
+url = "https://arxiv.org/abs/2111.13088"
+fetched_from = "https://arxiv.org/pdf/2111.13088"
+fetched_at = "2026-12-15T15:28:57Z"
+sha256 = "dbb7172a4de3119c75d70a6c5709b52eaafdaac81ab09810d754cc0c939c5ed0"
+licence_class = "open-repository"
+status = "certified"
+accessed = "2026-12-15"
+version_note = "arXiv, latest version"
+cited_for = ["consumer: uses T9 (A1-homotopy sheaves, contracted and bigraded forms)"]
+
+[[source]]
+id = "LS25"
+authors = "Jan Lange, Stefan Schreieder"
+title = "On the rationality problem for low degree hypersurfaces"
+year = 2025
+venue = "Forum of Mathematics, Pi 13 (2025)"
+arxiv = "2409.12834"
+locator_scheme = "section"
+locator = "Introduction, Theorem 1.1"
+url = "https://arxiv.org/abs/2409.12834"
+fetched_from = "https://arxiv.org/pdf/2409.12834"
+fetched_at = "2026-12-15T15:29:21Z"
+sha256 = "fee29d526e1a7aca53c66aa9326771fdfcf287f155ca60b82238a594d390e50a"
+licence_class = "open-repository"
+status = "certified"
+accessed = "2026-12-15"
+version_note = "arXiv, latest version"
+cited_for = ["consumer: uses T9 (A1-connected smooth proper varieties)"]
+
+[[source]]
+id = "AHI25"
+authors = "Toni Annala, Marc Hoyois, Ryomei Iwasa"
+title = "Algebraic cobordism and a Conner-Floyd isomorphism for algebraic K-theory"
+year = 2023
+venue = "Journal of the American Mathematical Society 38 (2025)"
+arxiv = "2303.02051v2"
+locator_scheme = "section"
+locator = "§6 (Definition 6.5, Remark 6.10); §7"
+url = "https://arxiv.org/abs/2303.02051v2"
+fetched_from = "https://arxiv.org/pdf/2303.02051v2"
+fetched_at = "2026-12-15T15:28:15Z"
+sha256 = "e6c2fe1893e98b8649a88d80daa45d57461f67b9bfed3c15333b549c27729019"
+licence_class = "open-repository"
+status = "certified"
+accessed = "2026-12-15"
+version_note = "arXiv v2"
+cited_for = ["out of scope: orientations and MGL in non-A1-invariant motivic spectra MS_S"]
+
+[[source]]
+id = "LM07"
+authors = "Marc Levine, Fabien Morel"
+title = "Algebraic Cobordism"
+year = 2007
+venue = "Springer Monographs in Mathematics, Springer (2007)"
+doi = "10.1007/3-540-36824-8"
+locator_scheme = "section"
+locator = "Definition 1.1.2 (oriented cohomology theory); Chapter 2 (construction of algebraic cobordism); Chapter 4 (universality and the coefficient ring, characteristic zero)"
+url = "https://doi.org/10.1007/3-540-36824-8"
+licence_class = "none"
+status = "uncertified"
+version_note = "paywalled; cited by its locator without the text; Definition 1.1.2 confirmed through Vis24 §2 and Vis19 Definition 2.1"
+cited_for = ["T1: Levine–Morel oriented cohomology theory", "T2: algebraic cobordism Ω^*"]
