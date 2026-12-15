@@ -107,3 +107,20 @@ licence_class = "author-page"
 status = "certified"
 accessed = "2026-11-24"
 cited_for = ["7.6"]
+
+[[source]]
+id = "Milne-LEC"
+authors = "J. S. Milne"
+title = "Lectures on Étale Cohomology"
+year = 2013
+locator_scheme = "theorem"
+locator = "Theorem 23.4"
+url = "https://www.jmilne.org/math/CourseNotes/LEC.pdf"
+fetched_from = "https://www.jmilne.org/math/CourseNotes/LEC.pdf"
+fetched_at = "2026-12-15T23:02:19Z"
+sha256 = "ac4f122f371d38a44c58c296b7dbf88081d89d2de2334070bff3606771c01077"
+licence_class = "open-repository"
+status = "certified"
+accessed = "2026-12-15"
+version_note = "Version 2.21, 22 March 2013; printed page = PDF page"
+cited_for = ["1.4"]
