@@ -1,0 +1,17 @@
+{
+ "review": {
+  "status": "accepted",
+  "reviewer": "independent-review-PRREVIEW-IdelicReciprocityCountsAndCyclotomicClassGroups~36",
+  "head": "17bb72ade3fdd06af3e9a8d3fa5aed65fbe31c8a",
+  "pr": 6292,
+  "folder": "ShortGRH/IdelicReciprocityCountsAndCyclotomicClassGroups",
+  "date": "2026-12-15",
+  "findings": 0,
+  "blocking": 0,
+  "corrections": 0,
+  "format_notes": 0,
+  "notes": "review of the change against main: 10 changed lines since c50442c. Checked: the new sentence of 7.2 identifying its quadratic idele character with ClassFieldTheory 11.3 (kernel compared with item 2 there; values recomputed on three ideles of Q(i)/Q and at real places and inert uniformisers); all 9 supplier citations of 7.2 resolved at this head; of the seeded sample only 7.2 lies in changed text, its sources Raghuram arXiv:2207.03399 section 4 and the formal proof's CMSplittingCharacters and WeilData files opened (Weil 1956 not readable); merge-base README compared (11 layers kept); dependency check 0 problems; automatic checks all passed; Suggested.lean elaborates with no warning; description matches the diff.",
+  "text": "308a3c7a720f306d",
+  "supplier_gaps": "add"
+ }
+}
