@@ -1,0 +1,17 @@
+{
+ "review": {
+  "status": "accepted",
+  "reviewer": "independent-review-PRREVIEW-AdicCoefficientsAndComparisons~10",
+  "head": "37ab8307fed65147489f64f8bac53a1992203f34",
+  "pr": 4629,
+  "folder": "AdicCoefficientsAndComparisons",
+  "date": "2026-12-15",
+  "findings": 0,
+  "blocking": 0,
+  "corrections": 0,
+  "format_notes": 3,
+  "notes": "incremental re-review of 0 changed lines since 58e8cbd; the pull request's title and description read against this head (the entry for this roadmap agrees sentence by sentence; the previous C01 is repaired in the description); previous N01-N03 not repaired and written again as format notes; adversarial rows computed for the three statements the description's sentences cite (restrictUnbounded on a non-finitely-presented closed immersion, the dropped Cartier refinement against TauCeti.Compactification.exists_strict_cartierBoundary at the pin, L2.11's opening sentence); the seeded sample lies in untouched text; elaboration gives two sorry warnings only; the worker's automatic checks all passed; depcheck 0 problems; the files changed outside the folder are in other folders of the pull request that this README does not cite.",
+  "text": "e0b1cc329ca1fc81",
+  "supplier_gaps": "add"
+ }
+}
