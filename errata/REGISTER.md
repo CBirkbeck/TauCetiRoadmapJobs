@@ -2,7 +2,7 @@
 
 Reviewers, red-team passes and errata jobs record every mistake they find in a source while checking a roadmap's locators: misprints (slips whose intended meaning is clear), errors (a false statement or proof step) and gaps (a step the source does not justify), each with the roadmap, the board pull request or errata job and the head that reported it. Collected by the board sync from the `## Source issues` sections of review, red-team and errata comments; the data is in `errata/source-issues.json`.
 
-15415 mistakes recorded on the board: 8649 misprints, 4068 errors, 2181 gaps, 517 unparsed bullets.
+15416 mistakes recorded on the board: 8650 misprints, 4068 errors, 2181 gaps, 517 unparsed bullets.
 Errata jobs have read the cited sources of 60 roadmaps; in those of 2 they found no mistake.
 The explorer's register (to 2026-10-21) holds 15335 more, kept in `errata/explorer/`: 1525 awaiting review, 13582 confirmed, 228 rejected.
 
@@ -7444,6 +7444,7 @@ The explorer's register (to 2026-10-21) holds 15335 more, kept in `errata/explor
 
 ## DK18
 
+- **Misprint** at Definition 11.2, printed page 363: the source says a geodesic hyperbolic space is called δ-hyperbolic; it should be a geodesic metric space, as hyperbolicity is being defined; affects nothing. Found by CoarseGeometryOfGroupsDictionary (#34652 at f4c24d3, 2026-12-15, claude fable).
 - **Misprint** at Definition 8.9, equation (8.3), printed page 255: the source says the source compares `f ∘ f̄` with the distance function of `Y`; it should be the identity map of `Y`; affects nothing. Found by CoarseGeometryOfGroupsDictionary (#34471 at 48da03d, 2026-12-14, claude fable).
 - **Misprint** at Definition 8.9, equation (8.3), printed page 255: the source says the source compares the composite on Y with the distance function of Y; it should be the identity map of Y; affects nothing. Found by CoarseGeometryOfGroupsDictionary (#34652 at 602456b, 2026-12-15, claude fable).
 - **Misprint** at Example 8.6(1), printed page 254: the source says the floor function is `(0, 1)`-coarse Lipschitz; it should be `(1, 1)`-coarse Lipschitz, since no map with unbounded image is `(0, C)`; affects nothing. Found by CoarseGeometryOfGroupsDictionary (#34471 at 48da03d, 2026-12-14, claude fable).
