@@ -1,0 +1,17 @@
+{
+ "review": {
+  "status": "accepted",
+  "reviewer": "independent-review-PRREVIEW-ArithmeticStatisticsPartI~12",
+  "head": "b02b7ee56db708c9e1be9f701c98cb8bc01afd92",
+  "pr": 4629,
+  "folder": "ArithmeticStatisticsPartI",
+  "date": "2026-12-15",
+  "findings": 0,
+  "blocking": 0,
+  "corrections": 0,
+  "format_notes": 0,
+  "notes": "incremental re-review of 0 changed lines since 58e8cbd. Checked: the pull request's title and full description against the head (the entry for this roadmap now states the repointed EllipticCurves §8.1/§8.2 citations, the Needs item and the rewritten proof-route sentence; previous C01 repaired); EllipticCurves §§8.1-8.2 resolved at this head; the Tau Ceti theorem finite_minimalPairEquations_bounded_height opened at the pin; automatic checks all passed; dependency check 0 problems; Suggested.lean elaborates with 13 sorry warnings only. The seeded sample falls in no changed passage.",
+  "text": "e0b1cc329ca1fc81",
+  "supplier_gaps": "add"
+ }
+}
