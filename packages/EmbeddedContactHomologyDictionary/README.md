@@ -35,7 +35,9 @@ nearest neighbours are these. ContactGeometry supplies the Reeb field and the sy
 AlgebraicTopology supplies relative homology, the Wang sequence of a mapping torus and Poincaré
 duality. HeegaardFloer supplies the local intersection theory of holomorphic curves in dimension
 four, and its Conley–Zehnder normalization, of the opposite sign, is compared with the one used
-here. MorseNovikov supplies the Novikov completion of twisted PFH.
+here. MorseNovikov supplies the Novikov completion of twisted PFH. SurfacesInFourManifolds supplies
+the neat surfaces of `[−1, 1] × Y`, their intersection numbers and their relative normal Euler
+numbers, on which the relative intersection pairing is built.
 
 The layers below build up in this order. Layer 1 treats stable Hamiltonian structures, Reeb
 orbits, orbit sets, relative classes and cobordisms; Layer 2 trivializations, Conley–Zehnder
@@ -65,16 +67,19 @@ action filtrations and spectral invariants.
   (`TauCeti.SmoothForm.characteristicVectorField_mextDerivₗ`). The symplectization is `ℝ × Y`
   with coordinate `s` and form `d(e^s λ)`. This form is the exterior derivative of Tau Ceti's
   `TauCeti.SmoothForm.symplectization λ`. ContactGeometry §4.1 writes the same form as `−dλ′` for
-  the primitive `λ′ = −e^s λ`. For a general stable Hamiltonian structure the symplectization
-  carries `ds ∧ λ + ω`; on a mapping torus this is HS05's `ω + ds ∧ dt` and CGHS's `ds ∧ dr + ω_φ`
-  (CGHS, (15)).
+  the primitive `λ′ = −e^s λ`. For a general stable Hamiltonian structure `ℝ × Y` carries the
+  nondegenerate 2-form `ds ∧ λ + ω`, used here only pointwise, to tame almost complex structures
+  (1.5). Since `d(ds ∧ λ + ω) = −ds ∧ dλ`, it is closed exactly when `dλ = 0`, as on a mapping
+  torus, where it is HS05's `ω + ds ∧ dt` and CGHS's `ds ∧ dr + ω_φ` (CGHS, (15)). In the contact
+  case it is `e^{−s} d(e^s λ)`, which is not closed.
 
   Witness. At `s = 0`, `d(e^s λ) = ds ∧ λ + dλ`, and its square `2 ds ∧ λ ∧ dλ` is positive for
   the orientation `ds` followed by that of `Y`.
 - **Mapping tori.** `Y_φ` is Tau Ceti's `TauCeti.SmoothMappingTorus φ`, the quotient of `ℝ × Σ` by
   `(t, x) ∼ (t + 1, φ⁻¹ x)`. So `[1, x] = [0, φ x]`, and the time-one map of the suspension flow on
-  the fibre over `0` is `φ`. Hut09 (Example 2.3), Hut02 and CGHS (Example 3.2) write
-  `[0, 1] × Σ / (1, x) ∼ (0, φ(x))`, which is the same identification.
+  the fibre over `0` is `φ`. Hut09 (Example 2.3) and CGHS (Example 3.2) write
+  `[0, 1] × Σ / (1, x) ∼ (0, φ(x))`, and Hut02 (1) writes `Σ × ℝ / (x, t + 1) ∼ (φ(x), t)`; both
+  are the same identification.
 
   Witness. The suspension flow at time `1` sends `[t, x]` to `[t, φ x]`
   (`TauCeti.SmoothMappingTorus.flow_one_mk`), as in the Check of
@@ -172,24 +177,30 @@ positivity for the orientation of `Y`. Prove the following.
 - *Contact forms.* A contact form `λ` with `λ ∧ dλ > 0` gives the stable Hamiltonian structure
   `(λ, dλ)`, whose `R` is the Reeb field (Hut09, Example 2.2). This uses Tau Ceti's
   `TauCeti.SmoothForm.IsContactForm.isStableHamiltonian`.
-- *Mapping tori.* This holds in every dimension. Let `M` be a Hausdorff, locally compact smooth
-  manifold, possibly with boundary, with a symplectic form `σ` (closed and nondegenerate,
-  `TauCeti.SmoothTwoForm.IsSymplectic`), and let `φ` be a diffeomorphism of `M` with `φ*σ = σ`.
-  Then the time form `dt` and the fibre form `σ_v` of `TauCeti.SmoothMappingTorus φ` form a stable
-  Hamiltonian structure, and every orbit `s ↦ [t + s, x]` of the suspension flow
-  `TauCeti.SmoothMappingTorus.flow φ` is an integral curve of its characteristic field
-  (`isStableHamiltonian_timeForm_fiberForm`). A route: `dt` is closed, and `σ_v` is closed because
-  `σ` is. The kernel of `σ_v` at each point is the line of the suspension field `T = ∂_t`
-  (`TauCeti.SmoothMappingTorus.ker_bilinFormAt_fiberForm`), and `dt(T) = 1`
-  (`TauCeti.SmoothMappingTorus.timeForm_timeVectorField`); so `dt` vanishes nowhere and `σ_v` is
-  nondegenerate on `Ker dt`, and `TauCeti.SmoothForm.isStableHamiltonian_of_isClosed` applies. The
-  characterization `TauCeti.SmoothForm.eq_characteristicVectorField_iff`, with `ι_T σ_v = 0`
-  (`TauCeti.SmoothMappingTorus.eval₂_fiberForm_timeVectorField_left`), gives `R = T`, whose integral
-  curves are the flow lines (`TauCeti.SmoothMappingTorus.isMIntegralCurve_flow`). For a surface
-  oriented by `o`, with `σ` positive for `o` and `φ` preserving `o`, the structure is positive for
-  the orientation of the mapping torus given by `dt` followed by `o`
-  (`TauCeti.SmoothMappingTorus.orientation`), since `(dt ∧ σ_v)(T, e₁, e₂) = σ(e₁, e₂)` for vertical
-  `e₁, e₂` (Hut09, Example 2.3; CGHS, Example 3.2).
+- *Mapping tori.* This holds in every dimension, for manifolds modelled on any real normed space.
+  Let `M` be a Hausdorff, locally compact smooth manifold, possibly with boundary, with a
+  symplectic form `σ` (closed and nondegenerate, `TauCeti.SmoothTwoForm.IsSymplectic`), and let `φ`
+  be a diffeomorphism of `M` with `φ*σ = σ`. Then the time form `dt` and the fibre form `σ_v` of
+  `TauCeti.SmoothMappingTorus φ` form a stable Hamiltonian structure, and every orbit
+  `s ↦ [t + s, x]` of the suspension flow `TauCeti.SmoothMappingTorus.flow φ` is an integral curve
+  of its characteristic field (`isStableHamiltonian_timeForm_fiberForm`). A route: `dt` is closed,
+  and `σ_v` is closed because `σ` is. The kernel of `σ_v` at each point is the line of the
+  suspension field `T = ∂_t` (`TauCeti.SmoothMappingTorus.ker_bilinFormAt_fiberForm`), and
+  `dt(T) = 1` (`TauCeti.SmoothMappingTorus.timeForm_timeVectorField`); so `dt` vanishes nowhere and
+  `σ_v` is nondegenerate on `Ker dt`, and `TauCeti.SmoothForm.isStableHamiltonian_of_isClosed`
+  applies. At each point the characteristic field is the Reeb vector of `dt` for `σ_v`
+  (`TauCeti.SmoothForm.characteristicVectorField_def`). As `dt(T) = 1` and `ι_T σ_v = 0`
+  (`TauCeti.SmoothMappingTorus.eval₂_fiberForm_timeVectorField_left`), that Reeb vector also has
+  these two properties (`Module.Dual.reebVector_spec_of_exists`). Two vectors with them differ by a
+  vector of `Ker dt` that is `σ_v`-orthogonal to `Ker dt`, which is zero because the alternating
+  form `σ_v` is nondegenerate on `Ker dt` (`Module.Dual.isContact_iff_of_isRefl`). So `R = T`, whose
+  integral curves are the flow lines (`TauCeti.SmoothMappingTorus.isMIntegralCurve_flow`). No
+  finite dimension is used; over a finite-dimensional model the same step is
+  `TauCeti.SmoothForm.eq_characteristicVectorField_iff`. For a surface oriented by `o`, with `σ`
+  positive for `o` and `φ` preserving `o`, the structure is positive for the orientation of the
+  mapping torus given by `dt` followed by `o` (`TauCeti.SmoothMappingTorus.orientation`), since
+  `(dt ∧ σ_v)(T, e₁, e₂) = σ(e₁, e₂)` for vertical `e₁, e₂` (Hut09, Example 2.3; CGHS,
+  Example 3.2).
 - *Same 2-form.* Let `(α₀, ω)` and `(α₁, ω)` be stable Hamiltonian structures with the same
   orientation. Then `R₀ = η R₁` for a positive function `η`, and
   `((1 − t)α₀ + t α₁, ω)` is a stable Hamiltonian structure for `t ∈ [0, 1]`. CGHS §3.1.1,
@@ -219,8 +230,9 @@ positivity for the orientation of `Y`. Prove the following.
   `(dt, σ₀)` of the first Checks, with characteristic field `∂_t`.
 
 *Needs:* Tau Ceti `TauCeti.SmoothForm.IsStableHamiltonian`,
-`TauCeti.SmoothForm.characteristicVectorField`,
-`TauCeti.SmoothForm.eq_characteristicVectorField_iff`,
+`TauCeti.SmoothForm.characteristicVectorField`, `TauCeti.SmoothForm.characteristicVectorField_def`,
+`Module.Dual.reebVector_spec_of_exists`, `Module.Dual.isContact_iff_of_isRefl`,
+`TauCeti.SmoothForm.eq_characteristicVectorField_iff` (finite-dimensional models),
 `TauCeti.SmoothForm.IsContactForm.isStableHamiltonian`,
 `TauCeti.SmoothForm.isStableHamiltonian_of_isClosed` (the mapping-torus case: the time form is
 closed), `TauCeti.SmoothTwoForm.IsSymplectic`, `TauCeti.SmoothMappingTorus`,
@@ -261,12 +273,14 @@ Prove the following.
 - If `γ` is negative hyperbolic, then every even iterate is positive hyperbolic.
 - *Contact interface.* For a contact form, nondegeneracy of `γ` is Tau Ceti's
   `TauCeti.SmoothForm.IsContactForm.IsNondegenerateOrbit`.
-- *Finiteness.* A nondegenerate contact form has finitely many orbits of action at most `L`
-  (`TauCeti.SmoothForm.IsContactForm.finite_setOf_closedOrbit_isPrimitive_and_period_le`).
+- *Finiteness.* For a contact form on a closed three-manifold whose orbits of action at most `L`,
+  iterates included, are nondegenerate, there are finitely many embedded orbits of action at most
+  `L` (`TauCeti.SmoothForm.IsContactForm.finite_setOf_closedOrbit_isPrimitive_and_period_le`), and
+  so finitely many orbits of action at most `L`, iterates included.
 - *Mapping-torus interface.* The orbits of the suspension flow of degree `p` are the periodic
   orbits of `φ` of period `p` (`TauCeti.SmoothMappingTorus.closedOrbit`), and `P_γ` is conjugate to
-  `dφ^p`. If `φ` is `d`-nondegenerate (`TauCeti.IsNondegenerateUpToPeriod φ d`), there are finitely
-  many orbits of degree at most `d`
+  `dφ^p`. If `φ` is `d`-nondegenerate (`TauCeti.IsNondegenerateUpToPeriod I φ d`), there are
+  finitely many orbits of degree at most `d`
   (`TauCeti.IsNondegenerateUpToPeriod.finite_setOf_range_closedOrbit`).
 
 **Checks.**
@@ -344,8 +358,9 @@ which need not be a Reeb orbit. For weighted links `α` and `β` with support `|
 This is the chain-level set of Hut09, Definition 2.5: 2-chains with boundary `Σ mᵢ αᵢ − Σ nⱼ βⱼ`
 modulo boundaries of 3-chains. It also agrees with HutLN §3.1. Prove the following.
 
-- The chain-level set of Hut09 maps bijectively onto `H₂(Y, α, β)`. The fundamental chain of a
-  parametrized circle is unique up to boundaries in the circle, because `H₂(S¹) = 0`.
+- The chain-level set of Hut09 maps bijectively onto `H₂(Y, α, β)`. It maps onto, because two
+  fundamental cycles of a parametrized circle have the same class in `H₁(S¹)` and so differ by a
+  boundary in the circle; it is one to one because `H₂(|α| ∪ |β|) = 0`.
 - `H₂(Y, α, β)` is nonempty exactly when `[α] = [β]` in `H₁(Y)`. `H₂(Y)` acts on it freely and
   transitively, by the exact sequence of the pair and `H₂(|α| ∪ |β|) = 0`.
 - Concatenation `H₂(Y, α, β) × H₂(Y, β, γ) → H₂(Y, α, γ)` is associative and equivariant, and
@@ -572,9 +587,22 @@ For small `ε`, the slices `S ∩ ({±(1 − ε)} × Y)` are braids `ζᵢ⁺` a
 `βⱼ`. They are well defined up to isotopy. The asymptotic writhe is
 `w_τ(S) = Σ w_τ(ζᵢ⁺) − Σ w_τ(ζⱼ⁻)` (Hut02 §3.1). A `τ`-representative is one whose projection to
 `Y` is an immersion near `∂S` and whose end braids are `τ`-trivial parallel strands in distinct
-rays (Hut02, Definition 2.3). Prove the following.
+rays (Hut02, Definition 2.3).
 
-- Every class has an admissible representative and a `τ`-representative.
+The product `[a, b] × Y` carries the smooth structure of SurfacesInFourManifolds §1.1 and is
+oriented by `ds` followed by the orientation of `Y`, as the symplectization is (Conventions); this
+is the interval-first orientation of that roadmap's Conventions. The part `S_ε` of `S` in
+`[−1 + ε, 1 − ε] × Y` is a compact oriented neat surface (SurfacesInFourManifolds §1.2). Its
+boundary, oriented outward normal first, is the union of the braids `ζᵢ⁺`, oriented like the `αᵢ`,
+and of the braids `ζⱼ⁻`, oriented against the `βⱼ`. Prove the following.
+
+- Every class has an admissible representative and a `τ`-representative. A route: let `L` be the
+  link in `{±(1 − ε)} × Y` made of `mᵢ` and `nⱼ` `τ`-trivial push-offs of the `αᵢ` and the `βⱼ` in
+  distinct rays, oriented as above. Bands over these push-offs that shrink onto the orbits as
+  `|s| → 1`, as in the Checks, join `L` to the ends; corrected by their projections, `Z` gives a
+  class of `H₂([−1 + ε, 1 − ε] × Y, L)` whose boundary is the fundamental class of `L`. That class
+  is the relative class of a surface bounded by `L` (SurfacesInFourManifolds §6.1,
+  representability), which the bands extend to a `τ`-representative.
 - The end braids are well defined up to isotopy.
 
 **Checks.**
@@ -588,7 +616,9 @@ rays (Hut02, Definition 2.3). Prove the following.
 - A positive end whose braid is the counterclockwise half twist contributes `+1` to `w_τ(S)`, and a
   negative end with the same braid contributes `−1`. A `τ`-representative has `w_τ(S) = 0`.
 
-*Needs:* 1.4, 2.2.
+*Needs:* 1.4, 2.2; SurfacesInFourManifolds §1.1 (the products `[a, b] × Y`, their interval-first
+orientation and product collars), §1.2 (neat embeddings) and §6.1 (surfaces bounded by a link and
+the representability of relative classes).
 
 ### Examples
 
@@ -598,7 +628,7 @@ The two orbits of `∂E(1, √2)` with `θ₁ = 1/√2` and `θ₂ = √2`; hype
 ### Dependencies
 
 2.1 uses 1.2 and Tau Ceti's Conley–Zehnder indices. 2.2 uses 2.1 and GeometricTopology's
-Conventions and §4.2. 2.3 uses 1.4 and 2.2.
+Conventions and §4.2. 2.3 uses 1.4, 2.2 and SurfacesInFourManifolds §§1.1, 1.2, 6.1.
 
 ## Layer 3: The ECH index
 
@@ -607,7 +637,8 @@ Conventions and §4.2. 2.3 uses 1.4 and 2.2.
 Let `α, β` be positively transverse weighted links (1.4), for instance orbit sets, let
 `Z ∈ H₂(Y, α, β)`, and let `τ` be trivializations over the components of `α` and `β`. The relative
 first Chern number `c_τ(Z) ∈ ℤ` is the signed count of zeros of a generic section `ψ` of `f*ξ`,
-where `f : S → Y` represents `Z`. On `∂S` the section must be nonvanishing with winding number zero
+where `f : S → Y` represents `Z`, for instance the projection of an admissible representative of
+`Z` (2.3). On `∂S` the section must be nonvanishing with winding number zero
 relative to `τ` (Hut09, Definition 2.6, for orbit sets). Prove the following.
 
 - `c_τ(Z)` is well defined.
@@ -628,8 +659,9 @@ so they hold for positively transverse weighted links.
   Exercise 3.10). With `τ′ = ρ⁻¹ ∘ τ` on `γ₁`, `c_{τ′}(γ₁) = 1 + 1 = 2`.
 - On `S¹ × S²` with `ξ = TS²`, replacing `Z` by `Z + [S²]` raises `c_τ` by `χ(S²) = 2`.
 
-*Needs:* 1.4, 2.1; CharacteristicClasses §2.2 (C2.2, Euler classes) and §2.3 (C2.3, transverse
-sections and local indices).
+*Needs:* 1.4, 2.1, 2.3 (admissible representatives, whose projections represent `Z`);
+CharacteristicClasses §2.2 (C2.2, Euler classes) and §2.3 (C2.3, transverse sections and local
+indices).
 
 ### 3.2 The relative intersection pairing
 
@@ -640,19 +672,32 @@ distinct embedded Reeb orbits are disjoint, and for `α′ = α`, `β′ = β`. 
 `Z′ ∈ H₂(Y, α′, β′)`. Choose admissible representatives `S, S′` whose interiors are transverse and
 disjoint near the boundary. The linking term is
 `ℓ_τ(S, S′) = Σ ℓ_τ(ζᵢ⁺, ζᵢ⁺′) − Σ ℓ_τ(ζⱼ⁻, ζⱼ⁻′)`, and the relative intersection pairing is
-`Q_τ(Z, Z′) = #(Ṡ ∩ Ṡ′) − ℓ_τ(S, S′)` (Hut09, Definition 2.12). Here `#` is the signed count of
-transverse intersection points. Put `Q_τ(Z) = Q_τ(Z, Z)`. Prove the following.
+`Q_τ(Z, Z′) = #(Ṡ ∩ Ṡ′) − ℓ_τ(S, S′)` (Hut09, Definition 2.12). Here `#(Ṡ ∩ Ṡ′)` is the
+intersection number of SurfacesInFourManifolds §5.4 of the neat surfaces `S_ε` and `S′_ε` of 2.3,
+for `ε` so small that `Ṡ` and `Ṡ′` do not meet outside `[−1 + ε, 1 − ε] × Y`: the sum of the signs
+of that roadmap's Conventions over the intersection points, for the orientation of 2.3. Put
+`Q_τ(Z) = Q_τ(Z, Z)`. Prove the following.
 
 - `Q_τ` is well defined (Hut02, Lemma 2.5(a)) and symmetric (Hut09, after Definition 2.12;
-  Hut02 §2.4).
+  Hut02 §2.4). By SurfacesInFourManifolds §5.4, `#(Ṡ ∩ Ṡ′)` depends only on the relative classes of
+  `S_ε` and `S′_ε`, and does not change when the end braids of `S` move by an isotopy that keeps
+  them disjoint from those of `S′`; the linking term accounts for the other changes of the end
+  braids (Hut02, Lemma 2.5(a)).
 - `Q_τ(Z₁, Z′) − Q_τ(Z₂, Z′) = (Z₁ − Z₂) · [α′]` (Hut09 (2.10)), hence
   `Q_τ(Z + A) = Q_τ(Z) + 2A · Γ` for `A ∈ H₂(Y)`.
 - `Q_τ(Z, Z′) − Q_{τ′}(Z, Z′) = Σ mᵢm′ᵢ(τᵢ⁺ − τᵢ⁺′) − Σ nⱼn′ⱼ(τⱼ⁻ − τⱼ⁻′)` (Hut09 (2.11)).
 - *Representative formula.* For every admissible representative `S` of `Z`, with normal bundle
-  `N`, `c₁(N, τ) = w_τ(S) + Q_τ(Z)` (Hut02, Proposition 3.1(b), (13)).
+  `N`, `c₁(N, τ) = w_τ(S) + Q_τ(Z)` (Hut02, Proposition 3.1(b), (13)). The projection identifies
+  `N` with `ξ` near `∂S` (Hut02, proof of Proposition 3.1), so `τ` gives a nowhere-zero section of
+  `N` along the end braids, and `c₁(N, τ)` is the relative normal Euler number of `S_ε` for that
+  boundary section (SurfacesInFourManifolds §3.2; its normal Euler number of §3.1 when `S` is
+  closed). A route, as in Hut02: count the intersections of a `τ`-representative with its push-off
+  along a section that is `τ`-trivial on the ends (SurfacesInFourManifolds §4.1), and split the
+  zero count at the levels `±(1 − ε)` (its §6.3).
 - *Additivity.* If `W ∈ H₂(Y, β, γ)` and the trivializations over the components of `β` agree,
   then `Q_τ(Z + W) = Q_τ(Z) + Q_τ(W)`, by gluing `τ`-representatives along their common end
-  (Hut02 §3.3, proof of Proposition 1.6(b)). With `Q_τ(0) = 0` this gives `Q_τ(−Z) = −Q_τ(Z)`.
+  (Hut02 §3.3, proof of Proposition 1.6(b); the gluing of pairs of SurfacesInFourManifolds §6.3,
+  with the stacking of its §1.1). With `Q_τ(0) = 0` this gives `Q_τ(−Z) = −Q_τ(Z)`.
 
 Hut09 and Hut02 state these for orbit sets. The proofs use the end braids only through the
 identification of 2.2 given by `τ`, so they hold for positively transverse weighted links under
@@ -665,7 +710,11 @@ well defined (Checks).
 - The zero class in `H₂(Y, α, α)` has `Q_τ = 0`: two families of `τ`-trivial push-offs do not meet
   and have total linking `0`.
 - On `∂E(a, b)`, `Q_τ(γ₁^{m₁}γ₂^{m₂}) = 2m₁m₂` (HutLN, Exercise 3.10). For `γ₁γ₂` this is `2`,
-  twice the linking number of the Hopf link formed by `γ₁` and `γ₂`.
+  twice the linking number of the Hopf link formed by `γ₁` and `γ₂`: the union of two discs
+  representing the classes of `γ₁` and `γ₂` represents that of `γ₁γ₂`, and the discs meet
+  algebraically once, with sign `+1` for the orientation of 2.3 (the Hopf discs of
+  SurfacesInFourManifolds §3.3), so `Q_τ(γ₁γ₂) = 0 + 0 + 2 · 1`. Orienting `[−1, 1] × Y` with `Y`
+  first, which differs by `(−1)³`, would give `−2`.
 - On `S¹ × S²`, `Q_τ(Z + [S²]) − Q_τ(Z) = 2[S²] · Γ = 2d`.
 - With `τ′ = ρ⁻¹ ∘ τ` on `γ₁` and `m₁ = 1`, `Q_{τ′}(γ₁) = 0 + 1 = 1`.
 - *Crossing components.* Let a component `K` of `α` and a component `K′ ≠ K` of `α′` cross at a
@@ -680,7 +729,10 @@ well defined (Checks).
   is the same for both, because `S′` has no strand around `K`. So `#(Ṡ ∩ Ṡ′) − ℓ_τ(S, S′)` changes
   by `±1`, and the hypothesis on components is needed.
 
-*Needs:* 2.2, 2.3, 3.1; AlgebraicTopology §6.4.
+*Needs:* 2.2, 2.3, 3.1; AlgebraicTopology §6.4; SurfacesInFourManifolds §§3.1–3.2 (normal Euler
+numbers, relative to a boundary section), §3.3 (the Hopf discs of the Checks), §4.1 (push-offs),
+§5.4 (intersection numbers of neat surfaces with disjoint boundaries) and §6.3 (gluing pairs along
+their boundaries, with the stacking of §1.1).
 
 ### 3.3 The ECH index and its gradings
 
@@ -778,8 +830,9 @@ at a point.
 
 ### Dependencies
 
-3.1 uses 1.4, 2.1 and CharacteristicClasses §§2.2–2.3. 3.2 uses 2.2, 2.3, 3.1 and
-AlgebraicTopology §6.4. 3.3 uses 2.1, 3.1 and 3.2. 3.4 uses 1.5 and 3.3.
+3.1 uses 1.4, 2.1, 2.3 and CharacteristicClasses §§2.2–2.3. 3.2 uses 2.2, 2.3, 3.1,
+AlgebraicTopology §6.4 and SurfacesInFourManifolds §§1.1, 3.1–3.3, 4.1, 5.4, 6.3. 3.3 uses 2.1, 3.1
+and 3.2. 3.4 uses 1.5 and 3.3.
 
 ## Layer 4: Holomorphic curves and currents
 
@@ -834,8 +887,8 @@ The relative adjunction formula `c_τ(C) = χ(C) + Q_τ(C) + w_τ(C) − 2δ(C)`
 Proposition 4.9; HutLN (3.3)) rests on the asymptotic description of the ends. Here `δ(C) ≥ 0`
 counts the singular points of `C`, each weighted by the number of double points of a local
 perturbation of `C` to an immersion, the local intersection multiplicity of HeegaardFloer §4.6e. It
-is cited, not proved here. The index inequality `ind(C) ≤ I(C) − 2δ(C)` (Hut09, Theorem 4.15;
-HutLN (3.8)) is also cited.
+is cited, not proved here. For simple `C`, the index inequality `ind(C) ≤ I(C) − 2δ(C)` (Hut09,
+Theorem 4.15; HutLN (3.8)) is also cited.
 
 **Checks.**
 
@@ -1240,7 +1293,9 @@ following.
 
 - `I_j` preserves the class in `H₁(N, ∂N)`, because `[e] = 0` there, and raises the page
   intersection by one.
-- `F_h` is well defined because `H₂(S) = 0`, and it depends only on `[ζ]`.
+- `F_h` is well defined because `H₂(S) = 0`, and it depends only on `[ζ]`: replacing `ζ` by
+  `ζ + ∂D` changes the integral by `∫_D (ω − h*ω)`, which is `0` because `h` preserves the area
+  form `ω` of `S` (CGH1 §3.3).
 - By the Wang sequence, `H₂(N) ≅ ker(h_* − 1 : H₁(S) → H₁(S))`. The torus `(ζ × [0, 1]) ∪ B`,
   oriented by `B`, represents the class over `[ζ]`, and `ω` integrates over it to `F_h(ζ)`, because
   `ι_{∂_t} ω = 0` kills the part `ζ × [0, 1]`.
@@ -1377,7 +1432,8 @@ Two research roadmaps, planned separately, would cite this dictionary.
 
   Its own notions are open book decompositions, the isomorphism `H₁(M) ≅ H₁(N, ∂N)` of CGH1,
   Lemma 2.3.1, and the ECH-type index of HF curves with Lagrangian boundary (CGH1 §4.5).
-- *The simplicity conjecture.* This is CGHS, Theorems 1.10–1.11. It would cite:
+- *The simplicity conjecture.* This is CGHS, Theorem 1.2, proved through the properties of PFH
+  spectral invariants in its Theorems 1.10–1.11. It would cite:
   - 1.1–1.5 for mapping tori, their orbits, relative classes and admissible `J`;
   - 3.3 for the twisted grading;
   - 5.3 for twisted PFH;
@@ -1430,6 +1486,11 @@ Stated elsewhere and used here, not restated:
   homomorphism with its periods on smooth cycles (DifferentialGeometry §§8.3–8.4; Tau Ceti has
   them), from which 1.4 builds the integrals of closed 2-forms over relative classes;
 - crossing signs, linking numbers and braid closures (GeometricTopology Conventions and §4.2);
+- the products `[a, b] × Y` with their interval-first orientation, neat surfaces, surfaces bounded
+  by a link and the representability of relative classes, normal Euler numbers relative to a
+  boundary section, intersection numbers of neat surfaces with disjoint boundaries, push-offs and
+  the gluing of pairs (SurfacesInFourManifolds §§1.1–1.2, 3.1–3.3, 4.1, 5.4, 6.1, 6.3), on which
+  2.3 and 3.2 build admissible representatives and the relative intersection pairing;
 - almost complex foundations, somewhere injectivity and local intersection multiplicities of
   holomorphic branches in dimension four (HeegaardFloer §§4.1, 4.6b, 4.6e);
 - Novikov completion (MorseNovikov §1.1);
@@ -1495,11 +1556,13 @@ Not treated here:
 
 - `TauCeti/Geometry/Contact/StableHamiltonian.lean`: `TauCeti.SmoothForm.IsStableHamiltonian`
   (closed, nondegenerate on `Ker λ`, kernel condition; no orientation),
-  `TauCeti.SmoothForm.characteristicVectorField`,
+  `TauCeti.SmoothForm.characteristicVectorField`, `TauCeti.SmoothForm.characteristicVectorField_def`
+  (pointwise, the Reeb vector of `λ` for `ω`),
   `TauCeti.SmoothForm.IsContactForm.isStableHamiltonian`,
   `TauCeti.SmoothForm.isStableHamiltonian_of_isClosed` (closed `λ`: the stability condition is
-  empty), `TauCeti.SmoothForm.eq_characteristicVectorField_iff` (the characteristic field is the
-  unique vector with `λ(R) = 1` and `ι_R ω = 0`). `TauCeti/Geometry/Contact/Reeb.lean`:
+  empty), `TauCeti.SmoothForm.eq_characteristicVectorField_iff` (over a finite-dimensional model,
+  the characteristic field is the unique vector with `λ(R) = 1` and `ι_R ω = 0`).
+  `TauCeti/Geometry/Contact/Reeb.lean`:
   `TauCeti.SmoothForm.reebVectorField`,
   `TauCeti.SmoothForm.characteristicVectorField_mextDerivₗ`.
 - `TauCeti/Geometry/Contact/StableHamiltonian/Flow.lean`:
@@ -1565,7 +1628,10 @@ Not treated here:
   `ConleyZehnder/Parity.lean`: `TauCeti.GLSymplectic.sign_det_one_sub_eq_negOnePow`.
 - `TauCeti/Geometry/Contact/Symplectization/Basic.lean`: `TauCeti.SmoothForm.symplectization`.
 - `TauCeti/LinearAlgebra/BilinearForm/Contact.lean`: `Module.Dual.IsContact` (a nonzero covector
-  on whose kernel the form is nondegenerate).
+  on whose kernel the form is nondegenerate), `Module.Dual.reebVector_spec_of_exists` (if some
+  vector has `a(r) = 1` and annihilates `Ker a`, so does the Reeb vector),
+  `Module.Dual.isContact_iff_of_isRefl` (for a reflexive form, nondegenerate on `Ker a` means
+  that no nonzero vector of `Ker a` annihilates `Ker a`).
   `TauCeti/Geometry/Contact/Symplectization/Cylindrical.lean`:
   `Module.Dual.IsCylindricalComplexStructure` (pointwise on `ℝ × V`: `J(1, 0) = (0, R)`, `J`
   preserves `{0} × ker a`, and `B` is positive and `J`-invariant on `ker a`; translation invariance
@@ -1625,6 +1691,23 @@ Not treated here:
 
 - §1.1: `Nov(R, H, N)` with the support condition `{h : a(h) ≠ 0 ∧ N(h) < C}` finite. Used in 5.3
   with `H = H₂(Y_φ)` and `N = −⟨[ω_φ], ·⟩`.
+
+### From TauCetiRoadmap.SurfacesInFourManifolds
+
+- §1.1: the product `[a, b] × Y` of a closed oriented three-manifold with an interval, its smooth
+  structure, product collar and stacking, oriented interval first, which is `ds` followed by `Y`.
+  §1.2: neat embeddings. Used in 2.3 and 3.2.
+- §6.1: surfaces bounded by a link in the boundary of a compact oriented four-manifold, and the
+  representability of every relative class whose boundary is the fundamental class of the link.
+  Used in 2.3.
+- §§3.1–3.2: the normal Euler number, and the relative normal Euler number of a neat surface for a
+  nowhere-zero boundary section, depending only on its homotopy class. §3.3: signs of transverse
+  intersections, and linking numbers as intersections in `D⁴`. §4.1: push-offs along sections,
+  meeting the surface at the zeros with their signs. §5.4: for compact oriented neat surfaces with
+  disjoint boundary links in a compact oriented four-manifold, the intersection number is
+  symmetric, depends only on their relative classes, and is unchanged by a boundary-moving isotopy
+  keeping the boundaries disjoint. §6.3: gluing pairs along their boundaries, with relative normal
+  Euler numbers adding. Used in 3.2.
 
 ### From TauCetiRoadmap.SymplecticFieldTheory
 

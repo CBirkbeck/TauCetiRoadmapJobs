@@ -1489,5 +1489,17 @@
    "what": "A planned research roadmap for CGHS Theorems 1.10-1.11; it would cite 1.1-1.5, 3.3, 5.3 and 8.2."
   }
  ],
- "gaps": []
+ "gaps": [
+  {
+   "slug": "neat-surface-intersection-numbers",
+   "title": "Intersection numbers of neat surfaces with disjoint boundaries",
+   "neededBy": [
+    "3.2"
+   ],
+   "detail": "SurfacesInFourManifolds §3.3 shows that the algebraic intersection number depends only on homology classes for two closed surfaces and for a neat surface against a closed one, and in D⁴ identifies it with a linking number. The relative intersection pairing of 3.2 counts the intersections of two truncated admissible representatives, neat surfaces of [−1 + ε, 1 − ε] × Y with disjoint boundary braids, and needs that count to depend only on their relative classes and on the isotopy classes of the braids.",
+   "needs": "For compact oriented neat surfaces F, G with disjoint boundary links in a compact oriented four-manifold W: F · G = G · F depends only on the classes of F in H₂(W, ∂F; ℤ) and of G in H₂(W, ∂G; ℤ), and is unchanged by a boundary-moving neat isotopy of F whose boundary links stay disjoint from ∂G.",
+   "supplier": "SurfacesInFourManifolds",
+   "section": "§5.4 (new, at the end of Layer 5: isotopy)"
+  }
+ ]
 }
