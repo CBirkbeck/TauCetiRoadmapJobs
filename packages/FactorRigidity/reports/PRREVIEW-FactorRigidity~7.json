@@ -1,0 +1,31 @@
+{
+ "review": {
+  "status": "accepted",
+  "reviewer": "independent-review-PRREVIEW-FactorRigidity~7",
+  "head": "6be1d5062fdaf2297b1b28b87c4d2551e03487b6",
+  "pr": 6303,
+  "folder": "FactorRigidity",
+  "date": "2026-12-15",
+  "findings": 0,
+  "blocking": 0,
+  "corrections": 6,
+  "format_notes": 1,
+  "notes": "incremental re-review of 13 changed lines since 98088af: the previous review's C01 (five layer Dependencies blocks now name ClassicalErgodicTheory §0.9) and C02 (6.2 now takes its relations Borel on a standard Borel model after discarding a null set) are repaired and the repairs checked against ClassicalErgodicTheory §0.9 at this head and VonNeumannAlgebras on main; its five corrections and one format note on untouched text are carried. The title and the quoted part of the description were read against the head: one new small correction (the description does not state the 6.2 rewording or the Dependencies lines). Dependency check 0 problems; the worker's automatic checks all pass; Suggested.lean elaborates with three sorry warnings only. No source locator lies in the changed lines; the seeded sample stands as in the previous review.",
+  "text": "5a3bbf1802f182e8",
+  "supplier_gaps": "add",
+  "carried": {
+   "from": "6be1d5062fdaf2297b1b28b87c4d2551e03487b6",
+   "head": "12eefdace6bee10034b866c9452dff147c744f1b",
+   "findings": 6,
+   "lines": 84,
+   "folders": [
+    "FactorRigidity"
+   ],
+   "corrections": true
+  },
+  "rewrote": {
+   "from": "06cd7308186847f5",
+   "to": "8dad95ecfdf4da1b"
+  }
+ }
+}
